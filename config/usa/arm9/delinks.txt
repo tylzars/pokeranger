@@ -669,6 +669,46 @@ libs/NitroSDK/card/src/card_removal_handling.c:
     .text       start:0x020d08c8 end:0x020d096c
 
 // provisional: file name and boundaries
+libs/NitroSDK/wm/src/wireless_system_commands.c:
+    complete
+    .text       start:0x020d096c end:0x020d0988
+
+// provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_020d0d28.c:
+    complete
+    .text       start:0x020d0d28 end:0x020d0e48
+
+// provisional: file name and boundaries
+libs/NitroSDK/wm/src/wireless_init_and_command_send.c:
+    complete
+    .text       start:0x020d0fac end:0x020d1038
+
+// provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_020d1218.c:
+    complete
+    .text       start:0x020d1218 end:0x020d140c
+
+// provisional: file name and boundaries
+libs/NitroSDK/wm/src/wireless_link_control.c:
+    complete
+    .text       start:0x020d14b4 end:0x020d14e0
+
+// provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_020d1864.c:
+    complete
+    .text       start:0x020d1864 end:0x020d18ac
+
+// provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_020d1a1c.c:
+    complete
+    .text       start:0x020d1a1c end:0x020d1c64
+
+// provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_020d1cf4.c:
+    complete
+    .text       start:0x020d1cf4 end:0x020d1da8
+
+// provisional: file name and boundaries
 libs/NitroSDK/ctrdg/src/code_020d23c4.c:
     complete
     .text       start:0x020d23c4 end:0x020d2668
