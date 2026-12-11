@@ -9,7 +9,12 @@
 #define reg_G2_BG1CNT (*(vu16 *) 0x0400000a)
 #define reg_G2_BG2CNT (*(vu16 *) 0x0400000c)
 #define reg_G2_BG3CNT (*(vu16 *) 0x0400000e)
+#define reg_G2_BG2PA (*(vu16 *) 0x04000020)
+#define reg_G2_BG2PD (*(vu16 *) 0x04000026)
+#define reg_G2_BG3PA (*(vu16 *) 0x04000030)
+#define reg_G2_BG3PD (*(vu16 *) 0x04000036)
 #define reg_G3X_DISP3DCNT (*(vu16 *) 0x04000060)
+#define reg_GX_MASTER_BRIGHT (*(vu16 *) 0x0400006c)
 #define reg_MI_DMA0SAD (*(vu32 *) 0x040000b0)
 #define reg_MI_DMA0CNT (*(vu32 *) 0x040000b8)
 #define reg_MI_DMA0_CLR_DATA (*(vu32 *) 0x040000e0)
@@ -68,6 +73,10 @@
 #define reg_G2S_DB_BG1CNT (*(vu16 *) 0x0400100a)
 #define reg_G2S_DB_BG2CNT (*(vu16 *) 0x0400100c)
 #define reg_G2S_DB_BG3CNT (*(vu16 *) 0x0400100e)
+#define reg_G2S_DB_BG2PA (*(vu16 *) 0x04001020)
+#define reg_G2S_DB_BG2PD (*(vu16 *) 0x04001026)
+#define reg_G2S_DB_BG3PA (*(vu16 *) 0x04001030)
+#define reg_G2S_DB_BG3PD (*(vu16 *) 0x04001036)
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_EMU_PORT (*(vu32 *) 0x04fff200)
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
@@ -75,4 +84,5 @@
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000
 #define REG_CP_SQRTCNT_BUSY_MASK 0x8000
 #define REG_G3X_DISP3DCNT_GO_MASK 0x2000
+#define REG_G3X_DISP3DCNT_PRI_MASK 0x4000
 #define REG_G3X_DISP3DCNT_RO_MASK 0x1000

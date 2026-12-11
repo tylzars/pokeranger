@@ -1,0 +1,31 @@
+#pragma once
+
+#include "registers.h"
+#include "types.h"
+#include "matrix_3x3_basic_3.h"
+
+// Four rows of four words.
+typedef struct MtxFx44 {
+    /* 00 */ Vec4 mRows[4];
+} MtxFx44;
+
+// Matrix of three direction vectors and a position.
+typedef struct MtxFx43 {
+    union {
+        /* 00 */ Vec3 mRows[4];
+        /* 00 */ MtxFx33 mAxes;
+    };
+} MtxFx43;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void G3i_LookAt_(const Vec3 *camPos, const Vec3 *camUp, const Vec3 *target, int draw, MtxFx43 *mtx);
+void G3i_OrthoW_(s32 top, s32 bottom, s32 left, s32 right, s32 nearPlane, s32 farPlane, s32 scaleW, int draw,
+                 MtxFx44 *mtx);
+void LoadOrWriteMatrix44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx44 *h);
+
+#ifdef __cplusplus
+}
+#endif

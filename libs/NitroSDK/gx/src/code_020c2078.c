@@ -1,0 +1,25 @@
+#include "code_020c2078.h"
+
+u32 GX_HBlankIntr(s32 a) {
+    u32 r;
+
+    r = reg_GX_DISPSTAT & 0x10;
+    if (a != 0) {
+        reg_GX_DISPSTAT |= 0x10;
+    } else {
+        reg_GX_DISPSTAT &= ~0x10;
+    }
+    return r;
+}
+
+u32 GX_VBlankIntr(s32 enable) {
+    u32 previous;
+
+    previous = reg_GX_DISPSTAT & 0x8;
+    if (enable != 0) {
+        reg_GX_DISPSTAT |= 0x8;
+    } else {
+        reg_GX_DISPSTAT &= ~0x8;
+    }
+    return previous;
+}
