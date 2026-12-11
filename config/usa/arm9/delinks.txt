@@ -539,6 +539,21 @@ libs/NitroSDK/cp/src/coprocessor_context_save.c:
     .text       start:0x020cd050 end:0x020cd130
 
 // provisional: file name and boundaries
+libs/NitroSDK/tp/src/touch_panel_sampling.c:
+    complete
+    .text       start:0x020cd130 end:0x020cd50c
+
+// provisional: file name and boundaries
+libs/NitroSDK/tp/src/code_020cd5c8.c:
+    complete
+    .text       start:0x020cd5c8 end:0x020cd824
+
+// provisional: file name and boundaries
+libs/NitroSDK/tp/src/code_020cd8d0.c:
+    complete
+    .text       start:0x020cd8d0 end:0x020cdc20
+
+// provisional: file name and boundaries
 libs/msl/src/microphone_sampling_2.c:
     complete
     .text       start:0x020cdc38 end:0x020cdc48
