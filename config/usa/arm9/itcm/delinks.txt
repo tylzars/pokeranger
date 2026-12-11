@@ -1,2 +1,11 @@
     .text       start:0x01ff8000 end:0x01fff754 kind:code align:32
     .bss        start:0x01fff760 end:0x01fff760 kind:bss align:32
+
+// provisional: file name and boundaries
+libs/itcm/src/boot_jump.s:
+    .text       start:0x01fff31c end:0x01fff3cc
+
+// provisional: file name and boundaries
+libs/itcm/src/code_01fff3e0.c:
+    complete
+    .text       start:0x01fff3e0 end:0x01fff754

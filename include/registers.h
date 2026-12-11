@@ -78,6 +78,7 @@
 #define reg_G2S_DB_BG3PA (*(vu16 *) 0x04001030)
 #define reg_G2S_DB_BG3PD (*(vu16 *) 0x04001036)
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
+#define reg_MI_MCD1 (*(vu32 *) 0x04100010)
 #define reg_EMU_PORT (*(vu32 *) 0x04fff200)
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
 #define HW_REAL_TIME_CLOCK_BUF 0x027ffde8
