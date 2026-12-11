@@ -44,3 +44,5 @@ typedef s32 BOOL;
 #define NULL 0
 
 #define TRUE 1
+
+typedef signed char s8;
