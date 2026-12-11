@@ -53,6 +53,40 @@ libs/NitroSystem/g3d/src/sound_fader.c:
     .text       start:0x020c1308 end:0x020c1378
 
 // provisional: file name and boundaries
+libs/NitroSDK/fx/src/identity_and_copy_matrices.s:
+    .text       start:0x020c1404 end:0x020c141c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/matrix_3x3_basic_3.c:
+    complete
+    .text       start:0x020c1428 end:0x020c14ac
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/fixed_vector_math.c:
+    complete
+    .text       start:0x020c14ac end:0x020c1504
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_020c1504.c:
+    complete
+    .text       start:0x020c1504 end:0x020c1718
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_020c1750.c:
+    complete
+    .text       start:0x020c1750 end:0x020c1838
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/fixed_vector_math_4.c:
+    complete
+    .text       start:0x020c1838 end:0x020c1b28
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/fixed_arctangent.c:
+    complete
+    .text       start:0x020c1d04 end:0x020c1ed8
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/interrupt_control_7.c:
     complete
     .text       start:0x020c5a2c end:0x020c5a3c
