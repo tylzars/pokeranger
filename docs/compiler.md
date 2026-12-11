@@ -1,0 +1,41 @@
+# Compiler
+
+## Result
+- Game code (main and overlays): CodeWarrior for DS 1.2 sp3, `-O4,s`; Thumb (`-thumb` for `src/`), some ARM.
+- Library code (`libs/`): CodeWarrior for DS 1.2 base, `-O4,p`, ARM.
+- Common flags: `tools/project.py` CC_FLAGS. Flags not listed under Evidence are unverified.
+
+## Evidence
+- Family: 1129 Thumb functions (837 in main, 292 in overlays) push an odd number of registers and then pad the frame
+  with `sub sp, #4`; no function pads by pushing r3. That frame padding is 1.2 codegen; 2.0 pushes r3 instead.
+- Game code, 7 Thumb functions in main and overlay 2 (func_0201df3c, func_0201dae4, func_02044b28, func_02007650,
+  func_020af304, func_ov002_021078a8, func_ov002_0210762c), one file, `-inline on,noauto` unless stated:
+  - `-O4,s`, `-O3,s`, `-O2`, and `-O4,s -inline auto`: 1.2 sp3 and sp4 7/7; 1.2 base, b56, sp2, sp2p3 0/7; every 2.0
+    and DSi build 0/7.
+  - `-O4,p`: 1.2 sp3 and sp4 2/7; every other build 0/7.
+- ARM game code, 6 functions in main and overlay 8 (func_ov008_020fbe64, func_ov008_020fbe94, func_02029f1c,
+  func_0204fd08, func_0201f700, func_0202dc30), `-inline on,noauto`:
+  - `-O4,s` and `-O2`: 1.2 sp3 and sp4 6/6; 1.2 base, sp2, sp2p3 3/6; 1.2 b56 2/6; every 2.0 and DSi build 1/6.
+  - `-O4,p`: 1.2 sp3 and sp4 5/6 (func_0201f700 differs).
+  - An ARM game file is built without `-thumb` (an empty `PATH_ADD_FLAGS` entry, or `#pragma thumb off`).
+- Library code, 6 ARM functions in main from the GX and FX modules (func_020c3b04, func_020c3558, func_020c15f4,
+  func_020c19e0, func_020c2078, func_020c3ad8):
+  - `-O4,p` and `-O4,s`: 1.2 base, b56, sp2, sp2p3 6/6; 1.2 sp3 and sp4 5/6 (func_020c19e0 4 bytes shorter).
+  - `-O2`: every 1.2 build 5/6 (func_020c19e0 differs).
+  - `-O4,p`: every 2.0 build 0/6.
+
+## Not Separated
+- 1.2 sp3 vs sp4 for game code: sp3 is used until a function separates them.
+- 1.2 base vs b56, sp2, sp2p3 for library code: base is used.
+- `-O4,s` vs `-O3,s` vs `-O2` for game code; `-O4,p` vs `-O4,s` for library code (`-O4,p` is used).
+- `-inline on,noauto` vs `-inline auto` (no probed function makes a same-file call).
+
+## Open
+- Library modules other than GX and FX (ITCM code, sound, file system, NitroSystem, the C runtime) are not probed.
+- C vs C++ for game code: func_0201dae4 matches both as a C call through a function-pointer table and as a C++
+  virtual call; func_0201df3c matches only as the C++ virtual call so far.
+
+## Method
+- Small functions are written as plain C or C++ and compiled with every installed build and flag set; a function
+  matches when its bytes equal the ROM's with only relocated words masked (`tools/probe_compilers.py`).
+- A miss that every build shares is a spelling of the probe, not a compiler signal, and is rewritten before counting.
