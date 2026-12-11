@@ -1,0 +1,42 @@
+#pragma once
+
+typedef unsigned short u16;
+
+// Fixed-width integer types.
+typedef unsigned char u8;
+
+typedef unsigned int u32;
+
+typedef signed int s32;
+
+// x, y and z as fixed-point numbers (12 fractional bits).
+typedef struct Vec3 {
+    /* 0 */ s32 x;
+    /* 4 */ s32 y;
+    /* 8 */ s32 z;
+} Vec3;
+
+typedef signed long long s64;
+
+typedef signed short s16;
+
+typedef volatile u16 vu16;
+
+typedef volatile u32 vu32;
+
+// x, y, z and wComponent as fixed-point numbers (12 fractional bits): a quaternion or a matrix row.
+typedef struct Vec4 {
+    /* 0 */ s32 x;
+    /* 4 */ s32 y;
+    /* 8 */ s32 z;
+    /* c */ s32 wComponent;
+} Vec4;
+
+typedef unsigned long long u64;
+
+typedef volatile u64 vu64;
+
+typedef volatile u8 vu8;
+
+// A flag: TRUE (1) or FALSE (0); an s32.
+typedef s32 BOOL;

@@ -164,6 +164,15 @@ class Symbols:
             renumbered = numbered(name) and numbered(new) and numbered(name).group(1) == numbered(new).group(1)
             # the same function with other parameter types (its signature was fixed): renamed too
             retyped = qualified(name) is not None and qualified(name) == qualified(new)
+            # a constructor or destructor of the same class and kind with other parameter types (a typedef changed what
+            # a parameter's type mangles as): the same function at this address, renamed too
+            def structor_of(x):
+                m2 = re.match(r"_ZN(\d+)", x)
+                if not m2:
+                    return None
+                n2 = int(m2.group(1)); k2 = re.match(r"(C[12]|D[012])E", x[m2.end() + n2:])
+                return (x[m2.end():m2.end() + n2], k2.group(1)) if k2 else None
+            retyped = retyped or (structor_of(name) is not None and structor_of(name) == structor_of(new))
             # a placeholder method of a class that is that class's constructor or destructor: renamed too
             st_ = re.match(r"_ZN(\d+)", new)
             structor = st_ and same_ph(name) and re.fullmatch(r"(C[12]|D[012])E\w*", new[st_.end() + int(st_.group(1)):]) \
@@ -511,8 +520,12 @@ def main() -> None:
                     if xm.group(3) == "2":
                         continue   # the link dropped this copy: the complete-object name has the one there is
                     hits = pick[0]
-            elif group and re.search(r"[CD]2E", sym.name) and re.sub(r"([CD])2E", r"\g<1>1E", sym.name) in names:
+            elif group and re.search(r"[CD]2E", sym.name) and re.sub(r"([CD])2E", r"\g<1>1E", sym.name) in names \
+                    and sym.name not in assumed:
                 continue
+            if sym.name in assumed and assumed[sym.name] in hits:
+                # the names file pins it (identical structor copies with parameters, C1 and C2): its address
+                hits = [assumed[sym.name]]
             if len(hits) > 1 and (emb := re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?([0-9a-f]{8})", sym.name)):
                 # identical twins: a placeholder name (plain or inside a mangled name) carries its own address
                 hits = [h for h in hits if h == int(emb.group(1), 16)] or hits

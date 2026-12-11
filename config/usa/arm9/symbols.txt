@@ -6127,7 +6127,7 @@ func_020d8548 kind:function(arm,size=0x1e0) addr:0x020d8548
 func_020d8734 kind:function(arm,size=0x278) addr:0x020d8734
 func_020d89ac kind:function(arm,size=0x58) addr:0x020d89ac
 .L_020d89b8 kind:label(arm) addr:0x020d89b8
-func_020d8a04 kind:function(arm,size=0x1b0) addr:0x020d8a04
+_ll_sdiv kind:function(arm,size=0x1b0) addr:0x020d8a04
 func_020d8bb4 kind:function(arm,size=0x20) addr:0x020d8bb4
 func_020d8bd4 kind:function(arm,size=0x20c) addr:0x020d8bd4
 func_020d8de0 kind:function(arm,size=0x1e4) addr:0x020d8de0
