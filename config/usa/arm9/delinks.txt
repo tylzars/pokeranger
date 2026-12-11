@@ -415,6 +415,26 @@ libs/NitroSDK/mi/src/decompression_context_and_init.c:
     .text       start:0x020c8b94 end:0x020c8be8
 
 // provisional: file name and boundaries
+libs/NitroSDK/snd/src/sound_command_requests.c:
+    complete
+    .text       start:0x020c8be8 end:0x020c8db8
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_020c8de4.c:
+    complete
+    .text       start:0x020c8de4 end:0x020c9098
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_020c90c0.c:
+    complete
+    .text       start:0x020c90c0 end:0x020c929c
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_020c931c.c:
+    complete
+    .text       start:0x020c931c end:0x020c9fb8
+
+// provisional: file name and boundaries
 libs/NitroSDK/pxi/src/code_020c9fc4.c:
     complete
     .text       start:0x020c9fc4 end:0x020ca0e8

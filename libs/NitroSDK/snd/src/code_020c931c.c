@@ -1,0 +1,526 @@
+#include "code_020c931c.h"
+
+void func_020c9098(void);
+void DC_StoreRange(const void *startAddr, u32 nBytes);
+void func_020c90ac(void);
+extern u8 VolumeTable[724];
+void DC_InvalidateRange(void *startAddr, u32 nBytes);
+extern SNDSharedWork *SNDi_SharedWork;
+void DC_FlushRange(const void *startAddr, u32 nBytes);
+extern AlarmCallbackInfo sCallbackTable[8];
+extern SNDCommand *sFreeList;
+extern u32 sFinishedTag;
+extern u8 sSharedWork[640];
+extern SNDCommand *sReserveList;
+extern s32 sWaitingCommandListQueueWrite;
+void InitPXI(void);
+extern SNDCommand *sFreeListEnd;
+extern SNDCommand sCommandArray[256];
+extern s32 sWaitingCommandListQueue;
+extern SNDCommand *sReserveListEnd;
+extern s32 sWaitingCommandListCount;
+extern u32 sCurrentTag;
+void OS_SpinWait(u32 a);
+u32 OS_RestoreInterrupts(u32 a);
+u32 OS_DisableInterrupts(void);
+extern SNDCommand *sWaitingCommandListQueueRead[11];
+SNDCommand *AllocCommand(void);
+void RequestCommandProc(void);
+s32 SND_CountWaitingCommand(void);
+u32 IsCommandAvailable(void);
+s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
+
+void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
+    SNDWaveArc *oldArc;
+    SNDWaveArcLink *cur;
+    SNDWaveArcLink *link;
+    SNDWaveArcLink *top;
+    SNDWaveArcLink *next;
+
+    func_020c90ac();
+    oldArc = bank->mWaveArcLink[index].mWaveArc;
+    if (oldArc != 0) {
+        if (waveArc == oldArc) {
+            func_020c9098();
+            return;
+        }
+        cur = oldArc->mTopLink;
+        link = &bank->mWaveArcLink[index];
+        if (link == cur) {
+            oldArc->mTopLink = bank->mWaveArcLink[index].mNext;
+            DC_StoreRange(bank->mWaveArcLink[index].mWaveArc, 0x3c);
+        } else {
+            while (cur != 0) {
+                next = cur->mNext;
+                if (link == next) {
+                    break;
+                }
+                cur = next;
+            }
+            cur->mNext = bank->mWaveArcLink[index].mNext;
+            DC_StoreRange(cur, 8);
+        }
+    }
+    top = waveArc->mTopLink;
+    waveArc->mTopLink = &bank->mWaveArcLink[index];
+    bank->mWaveArcLink[index].mNext = top;
+    bank->mWaveArcLink[index].mWaveArc = waveArc;
+    func_020c9098();
+    DC_StoreRange(bank, 0x3c);
+    DC_StoreRange(waveArc, 0x3c);
+}
+
+// Takes each of the four entries of bank out of the list of the wave archive it is in.
+void SND_DestroyBank(SNDBankData *bank) {
+    s32 linkIndex;
+    SNDWaveArc *waveArchive;
+    SNDWaveArcLink *cur;
+    SNDWaveArcLink *link;
+    SNDWaveArcLink *next;
+
+    func_020c90ac();
+    link = &bank->mWaveArcLink[0];
+    for (linkIndex = 0; linkIndex < 4; linkIndex++) {
+        waveArchive = bank->mWaveArcLink[linkIndex].mWaveArc;
+        if (waveArchive != 0) {
+            cur = waveArchive->mTopLink;
+            if (link == cur) {
+                waveArchive->mTopLink = bank->mWaveArcLink[linkIndex].mNext;
+                DC_StoreRange(waveArchive, 0x3c);
+            } else {
+                while (cur != 0) {
+                    next = cur->mNext;
+                    if (link == next) {
+                        break;
+                    }
+                    cur = next;
+                }
+                cur->mNext = bank->mWaveArcLink[linkIndex].mNext;
+                DC_StoreRange(cur, 8);
+            }
+        }
+        link++;
+    }
+    func_020c9098();
+}
+
+// Clears every entry in the list of waveArc.
+void SND_DestroyWaveArc(SNDWaveArc *waveArc) {
+    SNDWaveArcLink *cur;
+    SNDWaveArcLink *next;
+
+    func_020c90ac();
+    cur = waveArc->mTopLink;
+    if (cur != 0) {
+        do {
+            next = cur->mNext;
+            cur->mWaveArc = 0;
+            cur->mNext = 0;
+            DC_StoreRange(cur, 8);
+            cur = next;
+        } while (next != 0);
+    }
+    func_020c9098();
+}
+
+// Sets pos to the start of the instrument entries.
+void SND_GetFirstInstDataPos(SNDInstPos *pos) {
+    SNDInstPos first;
+
+    first.mPrgNo = 0;
+    first.mIndex = 0;
+    *pos = first;
+}
+
+// Copies the instrument entry at pos into inst and moves pos on; returns 0 when there are no more.
+u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
+    u32 entry;
+    InstSimple *simple;
+    InstDrumSet *drumTable;
+    InstKeySplit *keyTable;
+
+    while (pos->mPrgNo < bank->mInstCount) {
+        entry = bank->mInstOffset[pos->mPrgNo];
+        inst->mType = entry;
+        switch (inst->mType) {
+            case INSTRUMENT_KIND_SIMPLE_FIRST:
+            case INSTRUMENT_KIND_SIMPLE_SECOND:
+            case INSTRUMENT_KIND_SIMPLE_THIRD:
+            case INSTRUMENT_KIND_SIMPLE_FOURTH:
+            case INSTRUMENT_KIND_SIMPLE_FIFTH:
+                simple = PTR_AT(InstSimple, bank, (entry >> 8));
+                inst->mWave = simple->mWave;
+                inst->mKeyAndEnvelope = simple->mKeyAndEnvelope;
+                inst->mReleaseAndPan = simple->mReleaseAndPan;
+                pos->mPrgNo++;
+                return 1;
+            case INSTRUMENT_KIND_DRUM_SET:
+                drumTable = PTR_AT(InstDrumSet, bank, (entry >> 8));
+                while (pos->mIndex < drumTable->mMax - drumTable->mMin + 1) {
+                    *inst = drumTable->mInstOffset[pos->mIndex];
+                    pos->mIndex++;
+                    return 1;
+                }
+                break;
+            case INSTRUMENT_KIND_KEY_SPLIT:
+                keyTable = PTR_AT(InstKeySplit, bank, (entry >> 8));
+                while (pos->mIndex < KEY_SPLIT_ARRAY_LENGTH) {
+                    if (keyTable->mKey[pos->mIndex] == 0) {
+                        break;
+                    }
+                    *inst = keyTable->mInstOffset[pos->mIndex];
+                    pos->mIndex++;
+                    return 1;
+                }
+                break;
+        }
+        pos->mPrgNo++;
+        pos->mIndex = 0;
+    }
+    return 0;
+}
+
+// Returns the number of wave data entries of waveArc.
+u32 SND_GetWaveDataCount(SNDWaveArc *waveArc) {
+    return waveArc->mWaveCount;
+}
+
+void SND_SetWaveDataAddress(SNDWaveArc *waveArc, u32 index, void *address) {
+    func_020c90ac();
+    waveArc->mWaveOffset[index] = (u32) address;
+    DC_StoreRange(&waveArc->mWaveOffset[index], 4);
+    func_020c9098();
+}
+
+void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index) {
+    u32 entry;
+    u8 *address;
+
+    func_020c90ac();
+    entry = waveArc->mWaveOffset[index];
+    if (entry != 0) {
+        address = (u8 *) entry;
+        if (entry < 0x2000000) {
+            address = (u8 *) waveArc + entry;
+        }
+    } else {
+        address = 0;
+    }
+    func_020c9098();
+    return address;
+}
+
+u16 SND_CalcChannelVolume(s32 dB) {
+    u32 b;
+    u32 h;
+
+    if (dB < -723) {
+        dB = -723;
+    } else if (dB > 0) {
+        dB = 0;
+    }
+    b = VolumeTable[dB + 723];
+    if (dB < -240) {
+        h = 3;
+    } else if (dB < -120) {
+        h = 2;
+    } else if (dB < -60) {
+        h = 1;
+    } else {
+        h = 0;
+    }
+    return b | (h << 8);
+}
+
+u32 SND_GetPlayerStatus(void) {
+    DC_InvalidateRange(&SNDi_SharedWork->mPlayerStatus, 4);
+    return SNDi_SharedWork->mPlayerStatus;
+}
+
+u32 SNDi_GetFinishedCommandTag(void) {
+    DC_InvalidateRange(SNDi_SharedWork, 4);
+    return SNDi_SharedWork->mFinishCommandTag;
+}
+
+// Clears the status words, the tick counters and sets every variable to -1, then writes the area back to memory.
+void SNDi_InitSharedWork(SNDSharedWork *work) {
+    s32 playerNo;
+    s32 variableNo;
+
+    work->mPlayerStatus = 0;
+    work->mChannelStatus = 0;
+    work->mCaptureStatus = 0;
+    work->mFinishCommandTag = 0;
+    for (playerNo = 0; playerNo < 16; playerNo++) {
+        work->mPlayer[playerNo].mTickCounter = 0;
+        for (variableNo = 0; variableNo < 16; variableNo++) {
+            work->mPlayer[playerNo].mVariable[variableNo] = -1;
+        }
+    }
+    for (variableNo = 0; variableNo < 16; variableNo++) {
+        work->mGlobalVariable[variableNo] = -1;
+    }
+    DC_FlushRange(work, 0x280);
+}
+
+// Clears the handler, argument and id of each of the 8 alarm table entries.
+void SND_AlarmInit(void) {
+    s32 alarmNo;
+
+    for (alarmNo = 0; alarmNo < 8; alarmNo++) {
+        sCallbackTable[alarmNo].mFunc = 0;
+        sCallbackTable[alarmNo].mArg = 0;
+        sCallbackTable[alarmNo].mId = 0;
+    }
+}
+
+// Raises the id byte of alarm table entry alarmNo and returns it.
+u32 SNDi_IncAlarmId(u32 alarmNo) {
+    AlarmCallbackInfo *info;
+    u32 id;
+
+    info = &sCallbackTable[alarmNo];
+    id = info->mId + 1;
+    info->mId = id;
+    return id;
+}
+
+// Stores handler and arg in the alarm table entry for alarmNo and returns the id byte of that entry after raising it.
+u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg) {
+    AlarmCallbackInfo *info;
+
+    info = &sCallbackTable[alarmNo];
+    info->mFunc = handler;
+    info->mArg = arg;
+    info->mId++;
+    return info->mId;
+}
+
+// Calls the handler of the alarm in the low byte of alarmNo when the id byte in the next byte is still the entry's id.
+void SNDi_CallAlarmHandler(int alarmNo) {
+    AlarmCallbackInfo *info;
+
+    info = &sCallbackTable[alarmNo & 0xff];
+    if (((alarmNo >> 8) & 0xff) != info->mId) {
+        return;
+    }
+    if (info->mFunc == 0) {
+        return;
+    }
+    info->mFunc(info->mArg);
+}
+
+void SND_CommandInit(void) {
+    SNDCommand *c;
+    s32 i;
+
+    InitPXI();
+    sFreeList = sCommandArray;
+    for (i = 0; i < 255; i++) {
+        sCommandArray[i].mNext = &sCommandArray[i + 1];
+    }
+    sCommandArray[255].mNext = 0;
+    sFreeListEnd = &sCommandArray[255];
+    sReserveList = 0;
+    sReserveListEnd = 0;
+    sWaitingCommandListCount = 0;
+    sWaitingCommandListQueue = 0;
+    sWaitingCommandListQueueWrite = 0;
+    sCurrentTag = 1;
+    sFinishedTag = 0;
+    SNDi_SharedWork = (SNDSharedWork *) sSharedWork;
+    SNDi_InitSharedWork((SNDSharedWork *)sSharedWork);
+    c = SND_AllocCommand(1);
+    if (c == 0) {
+        return;
+    }
+    c->mId = 29;
+    c->mArg[0] = (u32) SNDi_SharedWork;
+    SND_PushCommand(c);
+    SND_FlushCommand(1);
+}
+
+SNDCommand *SND_RecvCommandReply(u32 flags) {
+    u32 s = OS_DisableInterrupts();
+    SNDCommand *n;
+    SNDCommand *l;
+    s32 i;
+    if (flags & 1) {
+        if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
+            do {
+                OS_RestoreInterrupts(s);
+                OS_SpinWait(100);
+                s = OS_DisableInterrupts();
+            } while (sFinishedTag == SNDi_GetFinishedCommandTag());
+        }
+    } else {
+        if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
+            OS_RestoreInterrupts(s);
+            return 0;
+        }
+    }
+    i = sWaitingCommandListQueue;
+    n = sWaitingCommandListQueueRead[i];
+    sWaitingCommandListQueue = i + 1;
+    if (i + 1 > 8) {
+        sWaitingCommandListQueue = 0;
+    }
+    l = n;
+    if (n->mNext != 0) {
+        do {
+            l = l->mNext;
+        } while (l->mNext != 0);
+    }
+    if (sFreeListEnd != 0) {
+        sFreeListEnd->mNext = n;
+    } else {
+        sFreeList = n;
+    }
+    sFreeListEnd = l;
+    sWaitingCommandListCount = sWaitingCommandListCount - 1;
+    sFinishedTag = sFinishedTag + 1;
+    OS_RestoreInterrupts(s);
+    return n;
+}
+
+// Returns a record from the free list. When there is none and flags bit 0 is set, it flushes or collects replies until
+// one is free; without the bit it returns 0.
+SNDCommand *SND_AllocCommand(u32 flags) {
+    SNDCommand *allocated;
+
+    if (IsCommandAvailable() == 0) {
+        return 0;
+    }
+    allocated = AllocCommand();
+    if (allocated != 0) {
+        return allocated;
+    }
+    if ((flags & 1) == 0) {
+        return 0;
+    }
+    if (SND_CountWaitingCommand() > 0) {
+        while (SND_RecvCommandReply(0) != 0) {
+        }
+        allocated = AllocCommand();
+        if (allocated != 0) {
+            return allocated;
+        }
+    } else {
+        SND_FlushCommand(1);
+    }
+    RequestCommandProc();
+    do {
+        SND_RecvCommandReply(1);
+        allocated = AllocCommand();
+    } while (allocated == 0);
+    return allocated;
+}
+
+void SND_PushCommand(SNDCommand *command) {
+    u32 s = OS_DisableInterrupts();
+
+    if (sReserveListEnd == 0) {
+        sReserveListEnd = command;
+        sReserveList = command;
+    } else {
+        sReserveListEnd->mNext = command;
+        sReserveListEnd = command;
+    }
+    command->mNext = 0;
+    OS_RestoreInterrupts(s);
+}
+
+u32 SND_FlushCommand(u32 flags) {
+    u32 s = OS_DisableInterrupts();
+    if (sReserveList == 0) {
+        OS_RestoreInterrupts(s);
+        return 1;
+    }
+    if (sWaitingCommandListCount >= 8) {
+        if (!(flags & 1)) {
+            OS_RestoreInterrupts(s);
+            return 0;
+        }
+        do {
+            SND_RecvCommandReply(1);
+        } while (sWaitingCommandListCount >= 8);
+    }
+    DC_FlushRange(sCommandArray, 0x1800);
+    if (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0) {
+        if (!(flags & 1)) {
+            OS_RestoreInterrupts(s);
+            return 0;
+        }
+        if (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0) {
+            do {
+                OS_RestoreInterrupts(s);
+                OS_SpinWait(100);
+                s = OS_DisableInterrupts();
+            } while (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0);
+        }
+    }
+    if (flags & 2) {
+        RequestCommandProc();
+    }
+    sWaitingCommandListQueueRead[sWaitingCommandListQueueWrite] = sReserveList;
+    sWaitingCommandListQueueWrite++;
+    if (sWaitingCommandListQueueWrite > 8) {
+        sWaitingCommandListQueueWrite = 0;
+    }
+    sReserveList = 0;
+    sReserveListEnd = 0;
+    sWaitingCommandListCount++;
+    sCurrentTag++;
+    OS_RestoreInterrupts(s);
+    return 1;
+}
+
+// Returns once the other processor has finished the commands up to tag.
+void SND_WaitForCommandProc(u32 tag) {
+    if (SND_IsFinishedCommandTag(tag) != 0) {
+        return;
+    }
+    while (SND_RecvCommandReply(0) != 0) {
+    }
+    if (SND_IsFinishedCommandTag(tag) != 0) {
+        return;
+    }
+    RequestCommandProc();
+    if (SND_IsFinishedCommandTag(tag) != 0) {
+        return;
+    }
+    do {
+        SND_RecvCommandReply(1);
+    } while (SND_IsFinishedCommandTag(tag) == 0);
+}
+
+s32 SND_GetCurrentCommandTag(void) {
+    u32 r;
+    u32 s = OS_DisableInterrupts();
+
+    if (sReserveList == 0) {
+        r = sFinishedTag;
+    } else {
+        r = sCurrentTag;
+    }
+    OS_RestoreInterrupts(s);
+    return r;
+}
+
+u32 SND_IsFinishedCommandTag(u32 tag) {
+    u32 r;
+    u32 s = OS_DisableInterrupts();
+    u32 t = sFinishedTag;
+
+    if (tag > t) {
+        if ((tag - t) < 0x80000000) {
+            r = 0;
+        } else {
+            r = 1;
+        }
+    } else {
+        r = (t - tag) < 0x80000000;
+    }
+    OS_RestoreInterrupts(s);
+    return r;
+}
