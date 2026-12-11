@@ -1,0 +1,19 @@
+#pragma once
+
+#include "types.h"
+#include "interrupt_control_4.h"
+#include "code_020c6950.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void StopDmaSendPxiThenWaitForReset(u32 a);
+void SendPxiWordUntilResultZero(u32 a);
+void OSi_CommonCallback(u32 tag, u32 data);
+void OS_InitReset(void);
+void OS_GetMacAddress(void *macAddress);
+
+#ifdef __cplusplus
+}
+#endif

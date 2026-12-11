@@ -1,0 +1,26 @@
+#pragma once
+
+#include "registers.h"
+#include "types.h"
+#include "interrupt_control_4.h"
+
+typedef struct Unk020c7d94 {
+    /* 00 */ u16 mUnk_00;
+    /* 04 */ u64 mUnk_04;
+} Unk020c7d94;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void OSi_SetTimerReserved(u32 timerNum);
+u32 OS_GetTickLo(void);
+u64 OS_GetTick(void);
+void OSi_CountUpTick(void);
+void OS_InitTick(void);
+void OS_InitAlarm(void);
+void OS_InitVAlarm(void);
+
+#ifdef __cplusplus
+}
+#endif
