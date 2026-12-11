@@ -222,3 +222,73 @@ libs/NitroSDK/os/src/model_texture_bind.s:
 libs/NitroSDK/os/src/model_texture_bind_2.c:
     complete
     .text       start:0x020c8280 end:0x020c833c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/file_command_handlers.c:
+    complete
+    .text       start:0x020ca4b8 end:0x020ca51c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/archive_load_and_table_reading.c:
+    complete
+    .text       start:0x020cae94 end:0x020caef8
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/file_archive_access_2.c:
+    complete
+    .text       start:0x020cb308 end:0x020cb358
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/file_archive_access_3.c:
+    complete
+    .text       start:0x020cb53c end:0x020cb628
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020cb898.c:
+    complete
+    .text       start:0x020cb898 end:0x020cb8fc
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/file_archive_access_7.c:
+    complete
+    .text       start:0x020cb9c4 end:0x020cbb2c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/overlay_rom_loader.c:
+    complete
+    .text       start:0x020cbe64 end:0x020cbea0
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020cbea0.c:
+    complete
+    .text       start:0x020cbea0 end:0x020cbec0
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020cbf14.c:
+    complete
+    .text       start:0x020cbf14 end:0x020cc0b4
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020cc0b4.c:
+    complete
+    .text       start:0x020cc0b4 end:0x020cc0bc
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020cc0c4.c:
+    complete
+    .text       start:0x020cc0c4 end:0x020cc154
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020cc15c.c:
+    complete
+    .text       start:0x020cc15c end:0x020cc1a8
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020cc1b8.c:
+    complete
+    .text       start:0x020cc1b8 end:0x020cc52c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020cc7f0.c:
+    complete
+    .text       start:0x020cc7f0 end:0x020cc878

@@ -1,1 +1,2 @@
 # place / alias / inner edits for the linker script, see tools/lcf_force_active.py.
+alias data_020f1694 SDK_OVERLAY_DIGEST_END 0
