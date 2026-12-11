@@ -356,3 +356,28 @@ libs/NitroSDK/card/src/code_020d0824.c:
 libs/NitroSDK/card/src/card_removal_handling.c:
     complete
     .text       start:0x020d08c8 end:0x020d096c
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_020d23c4.c:
+    complete
+    .text       start:0x020d23c4 end:0x020d2668
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/cartridge_slot_access.c:
+    complete
+    .text       start:0x020d275c end:0x020d27bc
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_020d281c.c:
+    complete
+    .text       start:0x020d281c end:0x020d2858
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/hash_digest_and_scan_match.c:
+    complete
+    .text       start:0x020d2ac0 end:0x020d2b04
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/type_string_match_and_global_object_register.c:
+    complete
+    .text       start:0x020da984 end:0x020da9a4
