@@ -69,6 +69,8 @@
 #define reg_G2S_DB_BG3CNT (*(vu16 *) 0x0400100e)
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_EMU_PORT (*(vu32 *) 0x04fff200)
+#define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
+#define PAD_DETECT_FOLD_MASK 0x8000
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000
 #define REG_CP_SQRTCNT_BUSY_MASK 0x8000
 #define REG_G3X_DISP3DCNT_GO_MASK 0x2000

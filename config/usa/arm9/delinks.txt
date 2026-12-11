@@ -307,3 +307,33 @@ libs/NitroSDK/fs/src/code_020cc1b8.c:
 libs/NitroSDK/fs/src/code_020cc7f0.c:
     complete
     .text       start:0x020cc7f0 end:0x020cc878
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/card_enable_and_lock.c:
+    complete
+    .text       start:0x020cf58c end:0x020cf5cc
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_020cf668.c:
+    complete
+    .text       start:0x020cf668 end:0x020cf694
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/card_backup_identify_and_requests.c:
+    complete
+    .text       start:0x020cfc5c end:0x020cfc70
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/card_rom_backup_access.c:
+    complete
+    .text       start:0x020d04ec end:0x020d058c
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_020d0824.c:
+    complete
+    .text       start:0x020d0824 end:0x020d08c8
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/card_removal_handling.c:
+    complete
+    .text       start:0x020d08c8 end:0x020d096c
