@@ -564,6 +564,36 @@ libs/NitroSDK/pm/src/code_020ceb20.c:
     .text       start:0x020ceb20 end:0x020cebe4
 
 // provisional: file name and boundaries
+libs/NitroSDK/rtc/src/clock_chip_access_2.c:
+    complete
+    .text       start:0x020cebfc end:0x020cec90
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/clock_chip_access.c:
+    complete
+    .text       start:0x020cec90 end:0x020cf220
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/code_020cf338.c:
+    complete
+    .text       start:0x020cf338 end:0x020cf3b4
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/code_020cf3f8.c:
+    complete
+    .text       start:0x020cf3f8 end:0x020cf470
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/code_020cf4f8.c:
+    complete
+    .text       start:0x020cf4f8 end:0x020cf54c
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/code_020cf54c.c:
+    complete
+    .text       start:0x020cf54c end:0x020cf55c
+
+// provisional: file name and boundaries
 libs/NitroSDK/card/src/card_enable_and_lock.c:
     complete
     .text       start:0x020cf58c end:0x020cf5cc

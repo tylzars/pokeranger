@@ -42,3 +42,5 @@ typedef volatile u8 vu8;
 typedef s32 BOOL;
 
 #define NULL 0
+
+#define TRUE 1
