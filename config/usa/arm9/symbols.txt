@@ -5869,10 +5869,10 @@ func_020cd960 kind:function(arm,size=0x2c0) addr:0x020cd960
 func_020cdc20 kind:function(arm,size=0x18) addr:0x020cdc20
 MicGetResultCallback kind:function(arm,size=0x10) addr:0x020cdc38
 func_020cdc48 kind:function(arm,size=0x38) addr:0x020cdc48
-func_020cdc80 kind:function(arm,size=0x140) addr:0x020cdc80
+MicCommonCallback kind:function(arm,size=0x140) addr:0x020cdc80
 func_020cddc0 kind:function(arm,size=0x44) addr:0x020cddc0
 func_020cde04 kind:function(arm,size=0xdc) addr:0x020cde04
-func_020cdee0 kind:function(arm,size=0x8c) addr:0x020cdee0
+MIC_Init kind:function(arm,size=0x8c) addr:0x020cdee0
 func_020cdf6c kind:function(arm,size=0x18) addr:0x020cdf6c
 func_020cdf84 kind:function(arm,size=0x18) addr:0x020cdf84
 func_020cdf9c kind:function(arm,size=0x18) addr:0x020cdf9c
@@ -8788,7 +8788,7 @@ fsi_arc_rom kind:bss addr:0x020f88f4
 data_020f8944 kind:bss addr:0x020f8944
 data_020f8948 kind:bss addr:0x020f8948
 data_020f8960 kind:bss addr:0x020f8960
-data_020f8980 kind:bss addr:0x020f8980
+micInitialized kind:bss addr:0x020f8980
 micWork kind:bss addr:0x020f8984
 data_020f89a0 kind:bss addr:0x020f89a0
 data_020f89a4 kind:bss addr:0x020f89a4
