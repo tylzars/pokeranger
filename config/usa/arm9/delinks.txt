@@ -6,3 +6,48 @@
     .ctor       start:0x020e3e40 end:0x020e3e58 kind:rodata align:4
     .data       start:0x020e3e60 end:0x020f16a0 kind:data align:32
     .bss        start:0x020f16a0 end:0x020fa3a0 kind:bss align:32
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/linked_list_ops.c:
+    complete
+    .text       start:0x020bc128 end:0x020bc154
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/heap_frame_allocator.c:
+    complete
+    .text       start:0x020bc498 end:0x020bc4f4
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/code_020bc62c.c:
+    complete
+    .text       start:0x020bc62c end:0x020bc674
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/sound_main_init_and_channel_locks.c:
+    complete
+    .text       start:0x020bc8e4 end:0x020bc990
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/sound_player_control.c:
+    complete
+    .text       start:0x020bd3a4 end:0x020bd3c4
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/sound_archive_load.c:
+    complete
+    .text       start:0x020bdd04 end:0x020bdd10
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/code_020bdd1c.c:
+    complete
+    .text       start:0x020bdd1c end:0x020bdd28
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/code_020be190.c:
+    complete
+    .text       start:0x020be190 end:0x020be1a8
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/sound_fader.c:
+    complete
+    .text       start:0x020c1308 end:0x020c1378

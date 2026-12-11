@@ -40,3 +40,5 @@ typedef volatile u8 vu8;
 
 // A flag: TRUE (1) or FALSE (0); an s32.
 typedef s32 BOOL;
+
+#define NULL 0
