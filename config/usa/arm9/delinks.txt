@@ -21,14 +21,44 @@ libs/NitroSystem/g3d/src/linked_list_ops.c:
     .text       start:0x020bc128 end:0x020bc154
 
 // provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_020bc154.c:
+    complete
+    .text       start:0x020bc154 end:0x020bc30c
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/linked_list_init.c:
+    complete
+    .text       start:0x020bc30c end:0x020bc350
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/heap_list_common_head.c:
+    complete
+    .text       start:0x020bc350 end:0x020bc498
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/heap_frame_allocator.c:
     complete
     .text       start:0x020bc498 end:0x020bc4f4
 
 // provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_020bc4f4.c:
+    complete
+    .text       start:0x020bc4f4 end:0x020bc5d4
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_020bc5e0.c:
+    complete
+    .text       start:0x020bc5e0 end:0x020bc62c
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_020bc62c.c:
     complete
     .text       start:0x020bc62c end:0x020bc674
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_020bc674.c:
+    complete
+    .text       start:0x020bc674 end:0x020bc7c0
 
 // provisional: file name and boundaries
 libs/NitroSystem/g3d/src/sound_main_init_and_channel_locks.c:

@@ -1,0 +1,21 @@
+#pragma once
+
+#include "types.h"
+#include "heap_frame_allocator.h"
+#include "linked_list_ops.h"
+
+// Mask of the option flags in NNSiFndHeapHead.mAttribute; bit 0 makes the heap clear the memory it hands out.
+#define HEAP_OPTION_FLAG_MASK 0xff
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void NNSi_FndFinalizeHeap(NNSiFndHeapHead *heap);
+void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
+NNSFndList *FindListContainHeap(NNSiFndHeapHead *heap);
+NNSiFndHeapHead *FindContainHeap(NNSFndList *list, const void *memBlock);
+
+#ifdef __cplusplus
+}
+#endif
