@@ -14,6 +14,7 @@
 #define reg_MI_DMA0_CLR_DATA (*(vu32 *) 0x040000e0)
 #define reg_OS_TM0CNT_L (*(vu16 *) 0x04000100)
 #define reg_OS_TM0CNT_H (*(vu16 *) 0x04000102)
+#define reg_PXI_SUBPINTF (*(vu16 *) 0x04000180)
 #define reg_PXI_SUBP_FIFO_CNT (*(vu16 *) 0x04000184)
 #define reg_PXI_SEND_FIFO (*(vu32 *) 0x04000188)
 #define reg_MI_MCCNT0_B1 (*(vu8 *) 0x040001a1)
@@ -66,6 +67,7 @@
 #define reg_G2S_DB_BG1CNT (*(vu16 *) 0x0400100a)
 #define reg_G2S_DB_BG2CNT (*(vu16 *) 0x0400100c)
 #define reg_G2S_DB_BG3CNT (*(vu16 *) 0x0400100e)
+#define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_EMU_PORT (*(vu32 *) 0x04fff200)
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000
 #define REG_CP_SQRTCNT_BUSY_MASK 0x8000

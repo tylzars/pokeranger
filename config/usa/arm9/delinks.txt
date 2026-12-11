@@ -224,6 +224,21 @@ libs/NitroSDK/os/src/model_texture_bind_2.c:
     .text       start:0x020c8280 end:0x020c833c
 
 // provisional: file name and boundaries
+libs/NitroSDK/pxi/src/code_020c9fc4.c:
+    complete
+    .text       start:0x020c9fc4 end:0x020ca0e8
+
+// provisional: file name and boundaries
+libs/NitroSDK/pxi/src/arm_fifo_messaging.c:
+    complete
+    .text       start:0x020ca0e8 end:0x020ca19c
+
+// provisional: file name and boundaries
+libs/NitroSDK/pxi/src/code_020ca19c.c:
+    complete
+    .text       start:0x020ca19c end:0x020ca33c
+
+// provisional: file name and boundaries
 libs/NitroSDK/fs/src/file_command_handlers.c:
     complete
     .text       start:0x020ca4b8 end:0x020ca51c

@@ -5777,11 +5777,11 @@ func_020c9df0 kind:function(arm,size=0x4c) addr:0x020c9df0
 func_020c9e3c kind:function(arm,size=0xa0) addr:0x020c9e3c
 func_020c9edc kind:function(arm,size=0xdc) addr:0x020c9edc
 func_020c9fb8 kind:function(arm,size=0xc) addr:0x020c9fb8
-func_020c9fc4 kind:function(arm,size=0x124) addr:0x020c9fc4
+PXIi_HandlerRecvFifoNotEmpty kind:function(arm,size=0x124) addr:0x020c9fc4
 PXI_SendWordByFifo kind:function(arm,size=0xb4) addr:0x020ca0e8
 PXI_IsCallbackReady kind:function(arm,size=0x28) addr:0x020ca19c
 PXI_SetFifoRecvCallback kind:function(arm,size=0x6c) addr:0x020ca1c4
-func_020ca230 kind:function(arm,size=0x10c) addr:0x020ca230
+PXI_InitFifo kind:function(arm,size=0x10c) addr:0x020ca230
 func_020ca33c kind:function(arm,size=0x17c) addr:0x020ca33c
 FSi_ReleaseCommand kind:function(arm,size=0x64) addr:0x020ca4b8
 func_020ca51c kind:function(arm,size=0x8) addr:0x020ca51c
@@ -8775,8 +8775,8 @@ data_020f7fe0 kind:bss addr:0x020f7fe0
 data_020f87c8 kind:bss addr:0x020f87c8
 data_020f87e0 kind:bss addr:0x020f87e0
 data_020f8840 kind:bss addr:0x020f8840
-data_020f8844 kind:bss addr:0x020f8844
-data_020f8848 kind:bss addr:0x020f8848
+FifoCtrlInit kind:bss addr:0x020f8844
+FifoRecvCallbackTable kind:bss addr:0x020f8848
 arc_list kind:bss addr:0x020f88c8
 data_020f88cc kind:bss addr:0x020f88cc
 is_init kind:bss addr:0x020f88d8
