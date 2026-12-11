@@ -549,6 +549,11 @@ libs/NitroSDK/tp/src/code_020cd5c8.c:
     .text       start:0x020cd5c8 end:0x020cd824
 
 // provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_020cd824.c:
+    complete
+    .text       start:0x020cd824 end:0x020cd8d0
+
+// provisional: file name and boundaries
 libs/NitroSDK/tp/src/code_020cd8d0.c:
     complete
     .text       start:0x020cd8d0 end:0x020cdc20
@@ -592,6 +597,11 @@ libs/NitroSDK/pm/src/code_020ce710.c:
 libs/NitroSDK/pm/src/code_020ce7cc.c:
     complete
     .text       start:0x020ce7cc end:0x020ce970
+
+// provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_020ce970.c:
+    complete
+    .text       start:0x020ce970 end:0x020cea5c
 
 // provisional: file name and boundaries
 libs/NitroSDK/pm/src/code_020ceb20.c:
