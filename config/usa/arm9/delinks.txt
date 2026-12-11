@@ -293,6 +293,10 @@ libs/NitroSDK/os/src/thread_scheduler_2.c:
     .text       start:0x020c6370 end:0x020c63a4
 
 // provisional: file name and boundaries
+libs/msl/src/thread_context_init.s:
+    .text       start:0x020c685c end:0x020c68c0
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/thread_sync_and_console_info_2.s:
     .text       start:0x020c68c0 end:0x020c690c
 
@@ -515,6 +519,11 @@ libs/NitroSDK/cp/src/coprocessor_context_save.c:
     .text       start:0x020cd050 end:0x020cd130
 
 // provisional: file name and boundaries
+libs/msl/src/microphone_sampling_2.c:
+    complete
+    .text       start:0x020cdc38 end:0x020cdc48
+
+// provisional: file name and boundaries
 libs/NitroSDK/card/src/card_enable_and_lock.c:
     complete
     .text       start:0x020cf58c end:0x020cf5cc
@@ -563,6 +572,89 @@ libs/NitroSDK/ctrdg/src/code_020d281c.c:
 libs/NitroSDK/ctrdg/src/hash_digest_and_scan_match.c:
     complete
     .text       start:0x020d2ac0 end:0x020d2b04
+
+// provisional: file name and boundaries
+libs/msl/src/code_020d2d1c.c:
+    complete
+    .text       start:0x020d2d1c end:0x020d2d28
+
+// provisional: file name and boundaries
+libs/msl/src/print_memory_multibyte_write.c:
+    complete
+    .text       start:0x020d2dbc end:0x020d2df0
+
+// provisional: file name and boundaries
+libs/msl/src/mbstring.c:
+    complete
+    .text       start:0x020d3388 end:0x020d339c
+
+// provisional: file name and boundaries
+libs/msl/src/code_020d3510.c:
+    complete
+    .text       start:0x020d3510 end:0x020d3544
+
+// provisional: file name and boundaries
+libs/msl/src/flush_memcmp_raise_and_string_copy.c:
+    complete
+    .text       start:0x020d5a74 end:0x020d5a90
+
+// provisional: file name and boundaries
+libs/msl/src/wide_char_search.c:
+    complete
+    .text       start:0x020d5a90 end:0x020d5b04
+
+// provisional: file name and boundaries
+libs/msl/src/s_copysign.c:
+    complete
+    .text       start:0x020d5b04 end:0x020d5b2c
+
+// provisional: file name and boundaries
+libs/msl/src/double_digits_math_functions.c:
+    complete
+    .text       start:0x020d5b2c end:0x020d5ef4
+
+// provisional: file name and boundaries
+libs/msl/src/rt_float_nan.c:
+    complete
+    .text       start:0x020d7724 end:0x020d772c
+
+// provisional: file name and boundaries
+libs/msl/src/float_compare.s:
+    .text       start:0x020d772c end:0x020d7a1c
+
+// provisional: file name and boundaries
+libs/msl/src/double_compare_unordered.s:
+    .text       start:0x020d8020 end:0x020d80c0
+
+// provisional: file name and boundaries
+libs/msl/src/float_int_convert_multiply.s:
+    .text       start:0x020d84b8 end:0x020d8548
+
+// provisional: file name and boundaries
+libs/msl/src/float_subtract_int64_muldiv.s:
+    .text       start:0x020d89ac end:0x020d8bb4
+
+// provisional: file name and boundaries
+libs/msl/src/signed_unsigned_division.s:
+    .text       start:0x020d8bd4 end:0x020d8fc4
+
+// provisional: file name and boundaries
+libs/msl/src/init_function_run_and_nops.c:
+    complete
+    .text       start:0x020d8fd0 end:0x020d8fd8
+
+// provisional: file name and boundaries
+libs/msl/src/restore_registers_and_rethrow.s:
+    .text       start:0x020d8fe4 end:0x020d9060
+
+// provisional: file name and boundaries
+libs/msl/src/swi_runtime_support_2.s:
+    .text       start:0x020d91b0 end:0x020d91e8
+
+// provisional: file name and boundaries
+libs/msl/src/swi_runtime_support_4.c:
+    complete
+    .text       start:0x020da588 end:0x020da5a4
 
 // provisional: file name and boundaries
 libs/NitroSDK/ctrdg/src/type_string_match_and_global_object_register.c:
