@@ -8,6 +8,14 @@
     .bss        start:0x020f16a0 end:0x020fa3a0 kind:bss align:32
 
 // provisional: file name and boundaries
+src/main/backward_decompress_and_autoload.s:
+    .text       start:0x02000934 end:0x02000a58
+
+// provisional: file name and boundaries
+src/main/cp15_init.s:
+    .text       start:0x02000a5c end:0x02000b44
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/linked_list_ops.c:
     complete
     .text       start:0x020bc128 end:0x020bc154
@@ -260,6 +268,37 @@ libs/NitroSDK/os/src/model_texture_bind.s:
 libs/NitroSDK/os/src/model_texture_bind_2.c:
     complete
     .text       start:0x020c8280 end:0x020c833c
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_020c833c.c:
+    complete
+    .text       start:0x020c833c end:0x020c87c4
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/cpu_copy_fill.s:
+    .text       start:0x020c87d8 end:0x020c883c
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/cpu_copy_fill_2.s:
+    .text       start:0x020c883c end:0x020c8a00
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/cpu_copy_fill_4.s:
+    .text       start:0x020c8a00 end:0x020c8a08
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/card_dma_copy.c:
+    complete
+    .text       start:0x020c8a08 end:0x020c8a94
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/lz_stream_decompress.s:
+    .text       start:0x020c8a94 end:0x020c8b94
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/decompression_context_and_init.c:
+    complete
+    .text       start:0x020c8b94 end:0x020c8be8
 
 // provisional: file name and boundaries
 libs/NitroSDK/pxi/src/code_020c9fc4.c:

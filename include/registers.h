@@ -11,6 +11,7 @@
 #define reg_G2_BG3CNT (*(vu16 *) 0x0400000e)
 #define reg_G3X_DISP3DCNT (*(vu16 *) 0x04000060)
 #define reg_MI_DMA0SAD (*(vu32 *) 0x040000b0)
+#define reg_MI_DMA0CNT (*(vu32 *) 0x040000b8)
 #define reg_MI_DMA0_CLR_DATA (*(vu32 *) 0x040000e0)
 #define reg_OS_TM0CNT_L (*(vu16 *) 0x04000100)
 #define reg_OS_TM0CNT_H (*(vu16 *) 0x04000102)
