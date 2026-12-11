@@ -534,6 +534,36 @@ libs/NitroSDK/mic/src/code_020cdee0.c:
     .text       start:0x020cdee0 end:0x020cdf6c
 
 // provisional: file name and boundaries
+libs/NitroSDK/pm/src/power_management_commands.c:
+    complete
+    .text       start:0x020cdfcc end:0x020ce440
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_020ce480.c:
+    complete
+    .text       start:0x020ce480 end:0x020ce564
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_020ce5a0.c:
+    complete
+    .text       start:0x020ce5a0 end:0x020ce6d4
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_020ce710.c:
+    complete
+    .text       start:0x020ce710 end:0x020ce790
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_020ce7cc.c:
+    complete
+    .text       start:0x020ce7cc end:0x020ce970
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_020ceb20.c:
+    complete
+    .text       start:0x020ceb20 end:0x020cebe4
+
+// provisional: file name and boundaries
 libs/NitroSDK/card/src/card_enable_and_lock.c:
     complete
     .text       start:0x020cf58c end:0x020cf5cc
