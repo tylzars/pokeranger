@@ -248,7 +248,6 @@ u32 func_0204ff5c(Unk02003260C *a, u32 b);
 void func_020058f0(Unk02003260A *a, u32 b);
 void func_0200568c(Unk02003260A *a);
 void func_020021e8(void *a, u32 b, u32 c);
-s32 func_0201c21c(Unk02003260A *a, u32 b);
 Vec3 func_02053e88(u8 *a);
 void func_020025a0(UnkStruct_02003b30 *a);
 void func_02007590(void *a, u32 b, u32 c);

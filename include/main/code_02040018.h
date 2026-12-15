@@ -309,13 +309,11 @@ void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a);
 
 void func_02040b80(Vec3 *o, UnkStruct_020346f0 *a);
 int func_0204119c(UnkStruct_020346f0 *a, Vec3 *b);
-int func_0204124c(UnkStruct_020346f0 *a);
 int func_020413f0(UnkStruct_020346f0 *a, int b);
 int func_020414c8(UnkStruct_020346f0 *a, Vec3 *b);
 int func_02040e78(UnkStruct_020346f0 *a, Vec3 *b);
 void func_02042be8(UnkStruct_020346f0 *a, s32 *b, s32 *c);
 u32 func_02042bb8(UnkStruct_020346f0 *a);
-int func_02042b98(UnkStruct_020346f0 *a);
 int func_02044044(UnkStruct_020346f0 *a);
 int func_02043d44(UnkStruct_020346f0 *a);
 int func_020449f4(Vec3 *a);

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020346f0.h"
+#include "main/code_0202c330.h"
 
 class UnkStruct_02074ad4;
 
@@ -157,8 +158,8 @@ public:
     /* 6f24 */ u8 mUnk_6f24[0x1824];
     /* 8748 */ void *mUnk_8748;
     /* 874c */ void *mUnk_874c;
-    /* 8750 */ u8 mUnk_8750[0x28];
-    /* 8778 */ u8 mUnk_8778[0x28];
+    /* 8750 */ Unk0202c330 mUnk_8750;
+    /* 8778 */ Unk0202c330 mUnk_8778;
     /* 87a0 */ UnkStruct_02074ad4C mUnk_87a0;
     /* 95f8 */ UnkStruct_02074ad4D mUnk_95f8;
     /* a2c0 */ void *mUnk_a2c0;
@@ -210,7 +211,6 @@ void func_0208fffc(void *a);
 void func_0202a2b8(void *a);
 void func_0202a830(void *a, int b);
 void func_0202c23c(void *a);
-void func_0202c2e0(void *a, int b);
 void func_02096640(void *a);
 void func_02096654(void *a);
 void func_0208a028(UnkStruct_02074ad4 *a);

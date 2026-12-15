@@ -1,4 +1,5 @@
 #include "main/code_02074ad4.h"
+#include "main/code_0202c2e0.h"
 
 int UnkStruct_02074ad4::func_02074ad4(int a, int b) {
     if (func_02001af4(data_020f1878->mUnk_1c) & 0x4000) {
@@ -222,8 +223,8 @@ UnkStruct_02074ad4::~UnkStruct_02074ad4() {
     func_0208da60(&mUnk_a2dc);
     func_0208fbf8(&mUnk_95f8);
     func_0202a2b8(&mUnk_87a0.mUnk_0e00);
-    func_0202c23c(mUnk_8778);
-    func_0202c23c(mUnk_8750);
+    func_0202c23c(&mUnk_8778);
+    func_0202c23c(&mUnk_8750);
     func_02096640(mUnk_6f24);
 }
 
@@ -235,8 +236,8 @@ UnkStruct_02074ad4::UnkStruct_02074ad4() {
     func_02096654(mUnk_6f24);
     mUnk_8748 = 0;
     mUnk_874c = 0;
-    func_0202c2e0(mUnk_8750, 0);
-    func_0202c2e0(mUnk_8778, 0);
+    func_0202c2e0(&mUnk_8750, 0);
+    func_0202c2e0(&mUnk_8778, 0);
     c = &mUnk_87a0;
     func_0202a830(&c->mUnk_0e00, 0x20);
     c->mUnk_0e4c = 0;
