@@ -81,7 +81,7 @@ typedef struct Unk020f18ac {
     /* 56e1 */ u8 pad_56e1[0x1];
     /* 56e2 */ u16 mUnk_56e2;
     /* 56e4 */ u16 mUnk_56e4;
-    /* 56e6 */ u16 mUnk_56e6;
+    /* 56e6 */ u16 mUnk_56e6[1];
     /* 56e8 */ u8 pad_56e8[0x4];
     /* 56ec */ u8 mUnk_56ec;
     /* 56ed */ u8 pad_56ed[0x9d3];
@@ -140,7 +140,10 @@ extern Unk020f18ac *data_020f18ac;
 typedef struct Unk020f18b4 {
     /* 000 */ s16 mUnk_000;
     /* 002 */ s16 mUnk_002;
-    /* 004 */ u8 pad_004[0x130];
+    /* 004 */ u32 mUnk_004[1];
+    /* 008 */ u8 pad_008[0x7c];
+    /* 084 */ u32 mUnk_084[1][32];
+    /* 104 */ u8 pad_104[0x30];
     /* 134 */ void *mUnk_134;
     /* 138 */ u8 pad_138[0x14];
     /* 14c */ void *mUnk_14c;
@@ -192,7 +195,7 @@ extern Unk020f194c data_020f194c;
 typedef struct Unk020f398c {
     /* 00 */ void *mUnk_00;
     /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ u8 *mUnk_08;
 } Unk020f398c;
 extern Unk020f398c *data_020f398c;
 
@@ -4976,7 +4979,8 @@ extern s32 data_020f186c;
 
 extern s32 data_020f188c;
 
-extern void *data_020f1894;
+struct Unk02007354;
+extern struct Unk02007354 *data_020f1894;
 
 extern s32 data_020f18d0;
 
@@ -5078,8 +5082,7 @@ extern Unk020e826c *data_020e826c;
 typedef struct Unk020f1888 Unk020f1888;
 extern Unk020f1888 *data_020f1888;
 
-typedef struct Unk020f1890 Unk020f1890;
-extern Unk020f1890 *data_020f1890;
+extern s32 data_020f1890;
 
 typedef struct Unk020f18cc Unk020f18cc;
 extern Unk020f18cc *data_020f18cc;
@@ -5188,7 +5191,25 @@ extern Unk020f9e4c *data_020f9e4c;
 
 typedef struct Unk020f18c4 Unk020f18c4;
 
-typedef struct Unk020f1984 Unk020f1984;
+typedef struct Unk020f1984B {
+    /* 0x0 */ u8 pad_0[6];
+    /* 0x6 */ s16 mUnk_06;
+} Unk020f1984B;
+
+typedef struct Unk020f1984C {
+    /* 0x00 */ Unk020f1984B mUnk_00[4];
+} Unk020f1984C;
+
+typedef struct Unk020f1984 {
+    /* 0x0000 */ u8 pad_0000[8];
+    /* 0x0008 */ Unk020f1984C mUnk_08[32];
+    /* 0x0408 */ u32 mUnk_408;
+    /* 0x040c */ u32 mUnk_40c;
+    /* 0x0410 */ u32 mUnk_410;
+    /* 0x0414 */ u32 mUnk_414;
+    /* 0x0418 */ u8 pad_0418[0x3820];
+    /* 0x3c38 */ u32 mUnk_3c38;
+} Unk020f1984;
 
 extern Unk020f18c4 *data_020f18c4;
 

@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk0201a5c8 {
-    /* 0x000 */ u8 pad_000[8];
+    /* 0x000 */ u64 mUnk_00;
     /* 0x008 */ u32 mUnk_08[1];
     /* 0x00c */ u8 pad_00c[0xa0];
     /* 0x0ac */ u32 mUnk_ac[1];

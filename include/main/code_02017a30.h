@@ -4,7 +4,8 @@
 
 struct Unk02017a30B {
     /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u8 pad_04[0xa];
+    /* 0x04 */ u32 mUnk_04;
+    /* 0x08 */ u8 pad_08[6];
     /* 0x0e */ u16 mUnk_0e;
     /* 0x10 */ u8 pad_10[0x58];
 };

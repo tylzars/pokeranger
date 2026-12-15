@@ -2,8 +2,8 @@
 
 #pragma thumb off
 
-u8 *func_0202c35c() {
-    return (u8 *) data_020f3988 + 4;
+Unk0202c330 **func_0202c35c() {
+    return (Unk0202c330 **) ((u8 *) data_020f3988 + 4);
 }
 
 void func_0202c330(Unk0202c330 *a, Unk0202c330 **b) {
