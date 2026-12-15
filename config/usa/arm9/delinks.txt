@@ -24,6 +24,14 @@ src/main/code_020346f0.cpp:
     .text       start:0x020346f0 end:0x020353cc
 
 // provisional: file name and boundaries
+src/main/code_02040018.cpp:
+    .text       start:0x02040018 end:0x02040b80
+
+// provisional: file name and boundaries
+src/main/code_02074ad4.cpp:
+    .text       start:0x02074ad4 end:0x020756c4
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/linked_list_ops.c:
     complete
     .text       start:0x020bc128 end:0x020bc154
