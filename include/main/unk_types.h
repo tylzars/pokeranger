@@ -104,6 +104,12 @@ extern Unk020f18c0 *data_020f18c0;
 
 typedef struct Unk020f194c {
     /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0xc];
+    /* 10 */ s16 mUnk_10;
+    /* 12 */ s16 mUnk_12;
+    /* 14 */ u8 pad_14[0x14];
+    /* 28 */ s16 mUnk_28;
+    /* 2a */ s16 mUnk_2a;
 } Unk020f194c;
 extern Unk020f194c data_020f194c;
 
@@ -4915,7 +4921,7 @@ extern s32 data_020f186c;
 
 extern s32 data_020f188c;
 
-extern s32 data_020f1894;
+extern void *data_020f1894;
 
 extern s32 data_020f18d0;
 
@@ -5127,3 +5133,8 @@ extern Unk020f88e0 *fsi_default_dma_no;
 
 typedef struct Unk020f9e4c Unk020f9e4c;
 extern Unk020f9e4c *data_020f9e4c;
+
+extern s32 data_020f1910;
+extern Unk020f1984 *data_020f197c;
+extern u32 data_020dd784[];
+extern u8 data_020e4c0c[];

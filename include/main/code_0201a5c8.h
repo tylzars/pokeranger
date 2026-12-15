@@ -1,0 +1,17 @@
+#pragma once
+
+#include "types.h"
+
+struct Unk0201a5c8 {
+    /* 0x000 */ u8 pad_000[8];
+    /* 0x008 */ u32 mUnk_08[1];
+    /* 0x00c */ u8 pad_00c[0xa0];
+    /* 0x0ac */ u32 mUnk_ac[1];
+    /* 0x0b0 */ u8 pad_0b0[0x48];
+    /* 0x0f8 */ u32 mUnk_f8[1];
+    /* 0x0fc */ u8 pad_0fc[0x354];
+    /* 0x450 */ u32 mUnk_450[1];
+};
+
+u32 func_0201a5c8(Unk0201a5c8 *a, u32 b, u32 c);
+u32 func_0201a62c(Unk0201a5c8 *a, u32 b);

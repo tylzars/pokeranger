@@ -40,13 +40,13 @@ int UnkStruct_02074ad4::func_02074b84() {
     s32 e;
     s32 v2;
     s32 f1;
-    s16 t1;
+    s32 t1;
     s32 u1;
     s32 h1;
     s32 f2;
     s32 h2;
     s32 f3;
-    s16 t3;
+    s32 t3;
     s32 u3;
     s32 h3;
     s32 f4;
@@ -111,7 +111,7 @@ int UnkStruct_02074ad4::func_02074b84() {
                         } else {
                             func_02073eb8(this, r, (signed char) e);
                             t2 = func_02029ef4(mUnk_a2cc[0]);
-                            func_0208e140(mUnk_a2cc[r], t2, 0xd0);
+                            func_0208e140(mUnk_a2cc[r], (s16) t2, 0xd0);
                             f2 = 0;
                             h2 = 0;
                             for (i = 0; i < 4; i++) {
@@ -139,7 +139,7 @@ int UnkStruct_02074ad4::func_02074b84() {
                         } else {
                             func_02073eb8(this, r, (signed char) (d - 1));
                             t4 = func_02029ef4(mUnk_a2cc[0]);
-                            func_0208e140(mUnk_a2cc[r], t4, 16);
+                            func_0208e140(mUnk_a2cc[r], (s16) t4, 16);
                             f4 = 0;
                             h4 = 0;
                             for (i = 0; i < 4; i++) {
