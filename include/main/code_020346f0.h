@@ -210,7 +210,9 @@ public:
     /* 8e */ u8 mUnk_8e[0x21a];
     /* 2a8 */ u8 mUnk_2a8[0xe];
     /* 2b6 */ u8 mUnk_2b6;
-    /* 2b7 */ u8 mUnk_2b7[0x161];
+    /* 2b7 */ u8 mUnk_2b7[8];
+    /* 2bf */ u8 mUnk_2bf;
+    /* 2c0 */ u8 mUnk_2c0[0x158];
     /* 418 */ u32 mUnk_418;
     /* 41c */ u8 mUnk_41c[3];
     /* 41f */ u8 mUnk_41f;

@@ -327,7 +327,7 @@ void func_02040720(Vec3 *o, UnkStruct_020346f0 *a) {
 
 int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
     Unk02040018C *x = (Unk02040018C *) a;
-    s32 v3 = func_02043d44();
+    s32 v3 = func_02043d44(a);
     s32 d1;
     s32 d2;
     s32 g1;

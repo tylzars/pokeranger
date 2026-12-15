@@ -1,0 +1,17 @@
+#pragma once
+
+#include "types.h"
+
+struct Unk02045a44B {
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ Unk02045a44B *mUnk_04;
+    /* 08 */ Unk02045a44B *mUnk_08;
+};
+
+struct Unk02045a44A {
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ Unk02045a44B *mUnk_04;
+};
+
+void func_02045a44(Unk02045a44A *a, Unk02045a44B *b);
+void func_02045a78(Unk02045a44A *a, Unk02045a44B *b);

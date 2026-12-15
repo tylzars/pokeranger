@@ -46,6 +46,10 @@ public:
     /* 04 */ u8 mUnk_04[0x19ac];
     /* 19b0 */ u8 mUnk_19b0[0x34];
     /* 19e4 */ void *mUnk_19e4;
+    /* 19e8 */ u8 pad_19e8[4];
+    /* 19ec */ Vec3 mUnk_19ec;
+    /* 19f8 */ u8 pad_19f8[0x18];
+    /* 1a10 */ Vec3 mUnk_1a10;
 };
 
 class Unk02040018O {
@@ -313,7 +317,7 @@ void func_02042be8(UnkStruct_020346f0 *a, s32 *b, s32 *c);
 u32 func_02042bb8(UnkStruct_020346f0 *a);
 int func_02042b98(UnkStruct_020346f0 *a);
 int func_02044044(UnkStruct_020346f0 *a);
-int func_02043d44();
+int func_02043d44(UnkStruct_020346f0 *a);
 int func_020449f4(Vec3 *a);
 int func_02044728(int a, int b, int c);
 u32 func_02044ab4(int a);
