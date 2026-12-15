@@ -10,3 +10,4 @@ struct Unk02001af4 {
 };
 
 u16 func_02001af8(Unk02001af4 *a);
+u32 func_02001af4(void *a);

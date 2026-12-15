@@ -179,11 +179,10 @@ extern void *data_020f5008;
 extern u8 data_020ea48c[];
 extern s32 data_020eaa10[];
 
-u32 func_02001af4(void *a);
 int func_0208fd3c(void *a, int b, int c);
 int func_02020278(UnkStruct_02074ad4 *a);
 int func_0202025c(UnkStruct_02074ad4 *a);
-void func_0208cca4(UnkStruct_02074ad4 *a, int b, int c, int d, int e);
+void func_0208cca4(void *a, int b, int c, int d, int e);
 void func_0208cc78(UnkStruct_02074ad4 *a, int b);
 void func_0208e6f4(void *a);
 void func_0208a04c(UnkStruct_02074ad4 *a);
