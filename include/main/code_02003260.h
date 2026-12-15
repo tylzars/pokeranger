@@ -157,9 +157,12 @@ struct UnkStruct_02003b30 {
     /* 0x0094 */ u8 mUnk_94[0x6e88];
 };
 
+struct UnkStruct_020f44bc_2;
+
 struct Unk02003260F {
     /* 0x0000 */ u8 mUnk_00[0x6f1c];
     /* 0x6f1c */ Unk02003260C *mUnk_6f1c[4];
+    /* 0x6f2c */ UnkStruct_020f44bc_2 *mUnk_6f2c;
 };
 
 struct Unk02003260E {

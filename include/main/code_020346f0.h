@@ -1,17 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02003260.h"
 
 class UnkStruct_020346f0;
 
 struct UnkStruct_020f44bc_2 {
     /* 00 */ u8 mUnk_00[0x19e8];
     /* 19e8 */ void *mUnk_19e8;
-};
-
-struct UnkStruct_020f44bc {
-    /* 00 */ u8 mUnk_00[0x6f2c];
-    /* 6f2c */ UnkStruct_020f44bc_2 *mUnk_6f2c;
 };
 
 class UnkStruct_020f18c8 {
@@ -258,7 +254,6 @@ public:
 };
 
 extern UnkStruct_020f18c8 *data_020f18c8;
-extern UnkStruct_020f44bc *data_020f44bc;
 extern void *data_020f4fb8;
 extern s16 data_020df688[];
 
