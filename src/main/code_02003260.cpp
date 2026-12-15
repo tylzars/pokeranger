@@ -1,4 +1,5 @@
 #include "main/code_02003260.h"
+#include "main/code_020075cc.h"
 
 s32 func_02003e48(Unk02003260A *a) {
     if (data_020f18b8 != 0) {

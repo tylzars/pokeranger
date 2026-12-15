@@ -295,7 +295,6 @@ void func_020b1468(Vec3 *a, s32 b, s32 c, s32 d);
 void func_020b13b4(Vec3 *a, s32 b);
 Vec3 *func_020b1434(Vec3 *a, Vec3 *b);
 Vec3 *func_020b141c(Vec3 *a, Vec3 *b);
-void func_0203fffc(void *a, UnkStruct_020346f0 *b, int c, Vec3 *d, int e, int f);
 s32 func_02007818(void *a);
 int func_020043d8(UnkStruct_020346f0 *a);
 int func_020403d0(UnkStruct_020346f0 *a);

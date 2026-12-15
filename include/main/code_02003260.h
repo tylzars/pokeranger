@@ -252,6 +252,5 @@ s32 func_0201c21c(Unk02003260A *a, u32 b);
 Vec3 func_02053e88(u8 *a);
 void func_020025a0(UnkStruct_02003b30 *a);
 void func_02007590(void *a, u32 b, u32 c);
-void func_020075fc(void *a);
 void func_020b6480(void *a);
 void func_020b6494(void *a);
