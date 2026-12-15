@@ -22,12 +22,33 @@ struct Unk0203f27cC {
     /* 0x11 */ u8 mUnk_11;
 };
 
+struct Unk0203f27cD {
+    /* 0x00 */ u8 pad_00[6];
+    /* 0x06 */ u8 mUnk_06;
+    /* 0x07 */ signed char mUnk_07;
+};
+
+struct Unk0203f27cI {
+    /* 0x0 */ signed char mUnk_00;
+    /* 0x1 */ signed char mUnk_01;
+    /* 0x2 */ signed char mUnk_02;
+};
+
+struct Unk0203f27cE {
+    /* 0x00 */ u8 pad_00[12];
+    /* 0x0c */ Unk0203f27cI mUnk_0c[2];
+};
+
 struct Unk02042c50A {
     /* 0x00 */ u8 pad_00[4];
     /* 0x04 */ u8 mUnk_04;
     /* 0x05 */ u8 mUnk_05;
     /* 0x06 */ s16 mUnk_06;
-    /* 0x08 */ u8 pad_08[0x10];
+    /* 0x08 */ u8 pad_08[6];
+    /* 0x0e */ u16 mUnk_0e;
+    /* 0x10 */ u16 mUnk_10;
+    /* 0x12 */ u8 pad_12[4];
+    /* 0x16 */ u16 mUnk_16;
     /* 0x18 */ u8 mUnk_18;
     /* 0x19 */ u8 mUnk_19;
     /* 0x1a */ u8 pad_1a[3];
@@ -39,23 +60,40 @@ struct Unk02042c50B {
     /* 0x04 */ u8 mUnk_04;
     /* 0x05 */ u8 mUnk_05;
     /* 0x06 */ s16 mUnk_06;
-    /* 0x08 */ u8 pad_08[0x16];
+    /* 0x08 */ u8 pad_08[9];
+    /* 0x11 */ u8 mUnk_11;
+    /* 0x12 */ u8 pad_12[4];
+    /* 0x16 */ u16 mUnk_16;
+    /* 0x18 */ u16 mUnk_18;
+    /* 0x1a */ u8 pad_1a[4];
     /* 0x1e */ u8 mUnk_1e;
     /* 0x1f */ u8 pad_1f[3];
     /* 0x22 */ u8 mUnk_22;
 };
 
 struct Unk02042c50C {
-    /* 0x00 */ u8 pad_00[0xe];
+    /* 0x00 */ u8 pad_00[4];
+    /* 0x04 */ u16 mUnk_04;
+    /* 0x06 */ u16 mUnk_06;
+    /* 0x08 */ u8 pad_08[4];
+    /* 0x0c */ u16 mUnk_0c;
     /* 0x0e */ u8 mUnk_0e;
     /* 0x0f */ u8 pad_0f[2];
     /* 0x11 */ u8 mUnk_11;
 };
 
 struct Unk0203f27cB {
-    /* 0x00 */ u8 pad_00[8];
+    /* 0x00 */ u8 pad_00[2];
+    /* 0x02 */ u8 mUnk_02;
+    /* 0x03 */ u8 pad_03[5];
     /* 0x08 */ u8 mUnk_08;
-    /* 0x09 */ u8 pad_09[0x23];
+    /* 0x09 */ u8 pad_09[3];
+    /* 0x0c */ s16 mUnk_0c;
+    /* 0x0e */ u8 pad_0e[2];
+    /* 0x10 */ u16 mUnk_10;
+    /* 0x12 */ u8 pad_12[0x12];
+    /* 0x24 */ Unk0203f27cD *mUnk_24;
+    /* 0x28 */ Unk0203f27cE *mUnk_28;
     /* 0x2c */ Unk02042c50A *mUnk_2c;
     /* 0x30 */ Unk02042c50B *mUnk_30;
     /* 0x34 */ Unk02042c50C *mUnk_34;
