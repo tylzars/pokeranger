@@ -2081,4 +2081,8 @@ alias func_020a86a0 _Z13func_020a86a0P18UnkStruct_020a7828P12Unk020a7828C 0
 
 alias _Z13func_020af244P12Unk020a9b4cAPP12Unk020a9b4cB12Unk020a9b4cG func_020af244 0
 alias func_020a9b4c _Z13func_020a9b4cPvP12Unk020a9b4cA 0
+
+alias _Z13func_020ac32cP12Unk020a9b4cFiiiiiii func_020ac32c 0
+alias _Z13func_020ac358P12Unk020a9b4cAPP12Unk020a9b4cB func_020ac358 0
+alias func_020ab8ac _Z13func_020ab8acPvP12Unk020a9b4cA 0
 alias data_020f1694 SDK_OVERLAY_DIGEST_END 0

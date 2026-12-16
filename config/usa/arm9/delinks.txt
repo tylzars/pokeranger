@@ -2148,6 +2148,10 @@ src/main/code_020a9b4c.cpp:
     .text       start:0x020a9b4c end:0x020ab8ac
 
 // provisional: file name and boundaries
+src/main/code_020ab8ac.cpp:
+    .text       start:0x020ab8ac end:0x020ac32c
+
+// provisional: file name and boundaries
 src/main/code_020b11c4.cpp:
     .text       start:0x020b11c4 end:0x020b1218
 
