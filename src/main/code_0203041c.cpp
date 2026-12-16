@@ -373,7 +373,7 @@ void UnkStruct_0203041c::func_020307ac() {
                     q = 0;
                 }
                 if (q != 0) {
-                    func_02067cc0(&mUnk_610);
+                    func_02067cc0((Unk02067cc0 *) &mUnk_610);
                 }
             }
             if (mUnk_4e0) {

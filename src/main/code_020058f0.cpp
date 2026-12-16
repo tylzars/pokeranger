@@ -20,7 +20,7 @@ extern u8 data_020e4530[];
 #pragma thumb on
 
 inline Unk02007048::Unk02007048() {
-    func_020b6494((Unk020b6494 *) &pad_03c);
+    func_020b6494((Unk020b6494 *) &mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);

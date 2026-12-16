@@ -5,6 +5,7 @@
 #include "main/code_02003260.h"
 #include "main/code_02090bd4.h"
 #include "main/code_020655e0.h"
+#include "main/code_0206a318.h"
 #include "main/code_020a5d28.h"
 #include "code_020c1b28.h"
 
@@ -289,7 +290,8 @@ public:
     /* 4d0 */ u8 mUnk_4d0[0x50];
     /* 520 */ Unk02090bd4 mUnk_520;
     /* 553 */ u8 mUnk_553;
-    /* 554 */ u8 mUnk_554[0x10];
+    /* 554 */ u8 mUnk_554[0x8];
+    /* 55c */ Unk0206a318C mUnk_55c;
     /* 564 */ Unk020655e0C mUnk_564;
     /* 56c */ u8 mUnk_56c[0x88];
     /* 5f4 */ s32 mUnk_5f4;

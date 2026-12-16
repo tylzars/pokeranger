@@ -22,6 +22,7 @@
 #include "main/code_02016000.h"
 #include "main/code_02005400.h"
 #include "main/code_020050cc.h"
+#include "main/code_02004f14.h"
 #include "main/code_02013910.h"
 #include "main/code_02002970.h"
 #include "main/code_02006e80.h"
@@ -357,7 +358,7 @@ Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c) {
             func_02004fb0((UnkStruct_02007bc4 *) a, 1);
         }
         if (a->mUnk_5fa != 0) {
-            func_02004f14((UnkStruct_02007bc4 *) a, 1);
+            func_02004f14(a, 1);
             func_02010b58((UnkStruct_02007bc4 *) a);
         }
         if ((a->mUnk_5fe & 1) > 0) {

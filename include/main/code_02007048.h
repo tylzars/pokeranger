@@ -4,14 +4,32 @@
 #include "main/code_020020d4.h"
 #include "main/code_02007558.h"
 #include "main/code_02007354.h"
+#include "main/code_020b60f8.h"
+
+struct Unk02007048D {
+    /* 0x00 */ s32 mUnk_00;
+    /* 0x04 */ u16 mUnk_04;
+};
+
+struct Unk02007048C {
+    /* 0x00 */ Unk020b60f8B *mUnk_00;
+    /* 0x04 */ u16 mUnk_04;
+};
+
+struct Unk02007048B {
+    /* 0x00 */ u8 pad_00[4];
+    /* 0x04 */ Unk02007048C *mUnk_04;
+    /* 0x08 */ Unk02007048C *mUnk_08;
+    /* 0x0c */ Unk02007048D *mUnk_0c;
+};
 
 struct Unk02007048 : public Unk02007354 {
     Unk02007048();
 
-    /* 0x030 */ void *mUnk_30;
-    /* 0x034 */ s32 mUnk_34;
-    /* 0x038 */ s32 mUnk_38;
-    /* 0x03c */ u8 pad_03c[0xc];
+    /* 0x030 */ Unk02007048B *mUnk_30;
+    /* 0x034 */ Unk020b60f8B *mUnk_34;
+    /* 0x038 */ Unk020b60f8B *mUnk_38;
+    /* 0x03c */ Unk020b60f8 mUnk_3c;
     /* 0x048 */ s32 mUnk_48;
     /* 0x04c */ s32 mUnk_4c;
     /* 0x050 */ s32 mUnk_50;
@@ -29,7 +47,7 @@ struct Unk02007048 : public Unk02007354 {
     /* 0x07e */ s16 mUnk_7e;
     /* 0x080 */ s16 mUnk_80;
     /* 0x082 */ s16 mUnk_82;
-    /* 0x084 */ s16 mUnk_84;
+    /* 0x084 */ u16 mUnk_84;
     /* 0x086 */ u8 mUnk_86;
     /* 0x087 */ u8 mUnk_87;
     /* 0x088 */ u16 mUnk_88;

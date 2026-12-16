@@ -69,8 +69,8 @@ public:
     /* c9c */ u8 mUnk_0c9c;
     /* ca0 */ s32 mUnk_0ca0;
     /* ca4 */ s32 mUnk_0ca4;
-    /* ca8 */ s16 mUnk_0ca8;
-    /* caa */ s16 mUnk_0caa;
+    /* ca8 */ u16 mUnk_0ca8;
+    /* caa */ u16 mUnk_0caa;
     /* cac */ s32 mUnk_0cac;
     /* cb0 */ s32 mUnk_0cb0;
     /* cb4 */ s32 mUnk_0cb4;
