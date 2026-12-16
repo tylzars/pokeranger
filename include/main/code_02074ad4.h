@@ -43,11 +43,21 @@ struct UnkStruct_02074ad4G {
     /* 19 */ u8 mUnk_19[0x1b];
 };
 
+struct Unk02001af4 {
+    /* 0x0 */ u8 pad_00[6];
+    /* 0x6 */ u16 mUnk_06;
+    /* 0x8 */ u16 mUnk_08;
+    /* 0xa */ u8 mUnk_0a[0xa];
+    /* 0x14 */ Unk020346f0D mUnk_14;
+};
+
 struct UnkStruct_020f1878 {
     /* 00 */ u8 mUnk_00[0x1c];
     /* 1c */ u8 mUnk_1c[2];
     /* 1e */ u16 mUnk_1e;
     /* 20 */ u16 mUnk_20;
+    /* 22 */ u8 mUnk_22[0x4e];
+    /* 70 */ Unk02001af4 mUnk_70[1];
 };
 
 class UnkStruct_020f18c8B {

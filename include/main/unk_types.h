@@ -307,9 +307,25 @@ typedef struct Unk020f46b8 {
 } Unk020f46b8;
 extern Unk020f46b8 data_020f46b8;
 
+class Unk020f4724B {
+public:
+    virtual void vfunc_0();
+    virtual void vfunc_1();
+    virtual void vfunc_2();
+    virtual void vfunc_3();
+    virtual void vfunc_4();
+    virtual void vfunc_5();
+    virtual void vfunc_6();
+    virtual void vfunc_7();
+    virtual void vfunc_8();
+    virtual void vfunc_9();
+    virtual void vfunc_10();
+    virtual void vfunc_11(s32 a);
+};
+
 typedef struct Unk020f4724 {
     /* 000 */ u8 pad_000[0x9c];
-    /* 09c */ void *mUnk_09c;
+    /* 09c */ Unk020f4724B *mUnk_09c;
     /* 0a0 */ s32 mUnk_0a0;
     /* 0a4 */ s32 mUnk_0a4;
     /* 0a8 */ void *mUnk_0a8;

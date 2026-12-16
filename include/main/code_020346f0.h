@@ -150,6 +150,15 @@ public:
     virtual void vfunc_102();
     virtual void vfunc_103();
     virtual void vfunc_104(s32 a);
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113(s32 a, s32 b, s32 c, s32 d);
 };
 
 class UnkStruct_020346f0 {
@@ -166,7 +175,7 @@ public:
     virtual void vfunc_9();
     virtual void vfunc_10();
     virtual void vfunc_11();
-    virtual void vfunc_12();
+    virtual int vfunc_12();
     virtual int vfunc_13();
     virtual void vfunc_14();
     virtual void vfunc_15();
