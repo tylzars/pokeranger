@@ -258,7 +258,6 @@ void func_02043ba8(void *a);
 void func_02043bcc(void *a, int b);
 void func_02043c00(void *a, UnkStruct_020346f0 *b);
 void func_02043a2c(UnkStruct_020346f0 *a);
-void func_02041584(UnkStruct_020346f0 *a);
 int func_020415d8(UnkStruct_020346f0 *a);
 void func_02041424(UnkStruct_020346f0 *a, int b);
 int func_02044844(int a);

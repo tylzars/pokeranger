@@ -1,6 +1,6 @@
 #include "main/code_0204124c.h"
 
-u32 func_0204127c(UnkStruct_020346f0 *a) {
+s32 func_0204127c(UnkStruct_020346f0 *a) {
     s32 s = a->mUnk_4a0;
     if (s == 0) {
         Unk02042c50A *p = a->mUnk_4b8->mUnk_2c;

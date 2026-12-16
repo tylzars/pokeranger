@@ -45,4 +45,6 @@ typedef s32 BOOL;
 
 #define TRUE 1
 
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+
 typedef signed char s8;
