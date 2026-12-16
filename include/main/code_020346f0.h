@@ -106,10 +106,10 @@ public:
     virtual void vfunc_57();
     virtual void vfunc_58();
     virtual void vfunc_59();
-    virtual void vfunc_60();
+    virtual void vfunc_60(s32 a, s32 b);
     virtual void vfunc_61();
-    virtual void vfunc_62();
-    virtual void vfunc_63();
+    virtual void vfunc_62(s32 a, s32 b);
+    virtual s32 vfunc_63(s32 a);
     virtual void vfunc_64();
     virtual int vfunc_65(int a);
     virtual int vfunc_66();
