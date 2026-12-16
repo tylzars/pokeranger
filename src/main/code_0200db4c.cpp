@@ -11,8 +11,8 @@ void func_0200db74(UnkStruct_02007bc4 *a) {
         a->mUnk_5fa = a->mUnk_5fa - 1;
         if (a->mUnk_5fa == 0) {
             func_0200dc0c(a);
-        } else if (*(u16 *) a->mUnk_6e4 != 0) {
-            *(u16 *) a->mUnk_6e4 = *(u16 *) a->mUnk_6e4 - 1;
+        } else if (a->mUnk_6e4 != 0) {
+            a->mUnk_6e4 = a->mUnk_6e4 - 1;
         } else {
             func_02010b58(a);
         }

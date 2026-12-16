@@ -1,13 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020117bc.h"
 #include "main/code_02007bc4.h"
 #include "main/code_0200e000.h"
 #include "main/code_0200f000.h"
 
 void func_0200ee64(UnkStruct_02007bc4 *a, s32 b, s32 c);
 void func_0200eed4(UnkStruct_02007bc4 *a, Vec3 *b, s32 c, s32 d, s32 e);
-void func_02011fb8(UnkStruct_02007bc4 *a);
 void func_0200f1cc(UnkStruct_02007bc4 *a);
 void func_0200f184(UnkStruct_02007bc4 *a);
 void func_0200f13c(UnkStruct_02007bc4 *a);

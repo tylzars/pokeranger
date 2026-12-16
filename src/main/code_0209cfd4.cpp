@@ -160,7 +160,7 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
         case 16: {
             Unk02003260A *o = func_02003758(data_020f1884, a->mUnk_34[a->mUnk_28--]);
             if (o != 0) {
-                ((UnkStruct_02007bc4 *) o)->func_02008364((Unk02003260A *) o->vfunc_130(), 0, 0);
+                ((UnkStruct_02007bc4 *) o)->func_02008364(o->vfunc_130(), 0, 0);
             }
             a->mUnk_34[++a->mUnk_28] = 0;
             break;

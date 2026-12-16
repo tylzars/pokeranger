@@ -72,7 +72,7 @@ public:
     void func_020090d8();
     void func_0200a03c();
     void func_02008308(s32 param_1);
-    s32 func_02008364(Unk02003260A *param_1, s32 param_2, s32 param_3);
+    s32 func_02008364(Vec3 *param_1, s32 param_2, s32 param_3);
     Unk02003260A *func_02008488();
     s32 func_02008618(Unk02003260A *param_1);
     s32 func_02008744(Vec3 *param_1);
@@ -112,12 +112,10 @@ extern UnkStruct_T data_020dcd61[];
 extern UnkStruct_T data_020dcd62[];
 extern UnkStruct_T data_020dcd63[];
 
-void func_020117f4();
 s32 func_020583fc(void *param_1, Vec3 *param_2);
-s32 func_02010fdc();
 void func_0200e9dc(UnkStruct_02007bc4 *param_1);
 s32 func_0200e998(UnkStruct_02007bc4 *param_1);
-void func_0200f29c(UnkStruct_02007bc4 *param_1, Unk02003260A *param_2);
+void func_0200f29c(UnkStruct_02007bc4 *param_1, Vec3 *param_2);
 void func_0200dc84(UnkStruct_02007bc4 *param_1);
 void func_0200f3a0(UnkStruct_02007bc4 *param_1);
 void func_02014094(UnkStruct_02007bc4 *param_1, s32 param_2);

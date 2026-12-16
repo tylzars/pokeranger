@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02007bc4.h"
+#include "main/code_0201082c.h"
 #include "main/code_02017a30.h"
 #include "main/code_02003e88.h"
 #include "main/code_02019218.h"
@@ -34,7 +35,6 @@ void func_020587e8(void *a);
 void func_01ffc46c(Vec3 *a, void *b);
 s32 func_01ffc51c(void *a, Vec3 *b, Vec3 *c);
 s32 func_0205777c(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
-s32 func_02010c5c(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
 Vec3 func_02056824(Unk02040018E **a);
 void func_0201a104(Unk0201a5c8 *a, u32 b, s64 c);
 s32 func_02013f80();

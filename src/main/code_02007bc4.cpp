@@ -1,5 +1,6 @@
 #include "main/code_02007bc4.h"
 #include "main/code_0200f410.h"
+#include "main/code_0201082c.h"
 #include "code_020c1504.h"
 #include "fixed_vector_math_4.h"
 
@@ -141,7 +142,7 @@ static inline s32 func_02008364_inline(Unk02017a30B *e) {
 
 // non-matching: size, frame: 8 bytes smaller, pushes r4-r8 not r4-fp, the entry address folds the 0x24 offset into the
 // pool add, not kept as the load offset
-s32 UnkStruct_02007bc4::func_02008364(Unk02003260A *param_1, s32 param_2, s32 param_3) {
+s32 UnkStruct_02007bc4::func_02008364(Vec3 *param_1, s32 param_2, s32 param_3) {
     mUnk_75c = param_3;
     func_02007830(&mUnk_754, 0);
     if (mUnk_48c == 1) {
@@ -230,12 +231,11 @@ s32 UnkStruct_02007bc4::func_0200820c(s32 param_1) {
 void UnkStruct_02007bc4::func_02008194() {
     s32 v = mUnk_5f0;
     if (v == 30) {
-        func_020117f4();
+        func_020117f4(this);
         func_0200ff9c(this);
-        func_020583fc(&mUnk_2fc, vfunc_130());
-        mUnk_508.vfunc_2(func_02010fdc());
+        mUnk_508.vfunc_2(func_02010fdc(func_020583fc(&mUnk_2fc, vfunc_130())));
     } else if (v == 31) {
-        func_020117f4();
+        func_020117f4(this);
         func_0200fda4(this);
     }
 }

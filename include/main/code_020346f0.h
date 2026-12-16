@@ -160,6 +160,8 @@ public:
     virtual void vfunc_111();
     virtual void vfunc_112(s32 a, s32 b, void *c, s32 d);
     virtual void vfunc_113(s32 a, s32 b, s32 c, s32 d);
+    virtual void vfunc_114();
+    virtual void vfunc_115(s32 a);
 };
 
 class UnkStruct_020346f0 {

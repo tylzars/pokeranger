@@ -307,7 +307,7 @@ void func_0200f254(UnkStruct_02007bc4 *a) {
     func_02010184(a);
 }
 
-void func_0200f29c(UnkStruct_02007bc4 *a, Unk02003260A *b) {
+void func_0200f29c(UnkStruct_02007bc4 *a, Vec3 *b) {
     Vec3 v;
     func_0201044c(a);
     a->mUnk_5f0 = 25;

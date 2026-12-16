@@ -1,4 +1,5 @@
 #include "main/code_0200d250.h"
+#include "main/code_0201082c.h"
 #include "fixed_vector_math_4.h"
 
 #pragma thumb off
@@ -101,7 +102,7 @@ void func_0200d250(UnkStruct_02007bc4 *a) {
                 }
             } else if (k == 8) {
                 if (func_0200d250_inline(h, j, l, 0x8000) != 0 || func_0200d250_inline(h, j, l, 0x19000) != 0) {
-                    f = func_02010fdc();
+                    f = func_02010fdc(e);
                     if (f != 0) {
                         g = 1;
                     }

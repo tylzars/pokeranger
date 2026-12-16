@@ -15,7 +15,8 @@ typedef struct Unk0206549c {
     /* 40 */ u8 pad_40[4];
     /* 44 */ u8 mUnk_44;
     /* 45 */ u8 mUnk_45;
-    /* 46 */ u8 pad_46[6];
+    /* 46 */ u8 pad_46[0x2];
+    /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
 } Unk0206549c;
 

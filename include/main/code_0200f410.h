@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02007bc4.h"
+#include "main/code_020117bc.h"
 #include "main/code_02003260.h"
 #include "main/code_02004000.h"
 #include "main/code_020054e0.h"
@@ -37,7 +38,6 @@ extern u8 data_020dc784[];
 
 // Declared here until the code that defines them is added.
 void func_02012c44(UnkStruct_02007bc4 *a);
-void func_02011f04(UnkStruct_02007bc4 *a, void *b);
 s32 func_02058a94(void *a);
 s32 func_02058af4(void *a, s32 b);
 

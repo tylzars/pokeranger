@@ -1,5 +1,6 @@
 #include "main/code_0200a0d8.h"
 #include "main/code_0200f410.h"
+#include "main/code_0201082c.h"
 #include "code_020c1734.h"
 #include "fixed_vector_math_4.h"
 #include "code_020c1b28.h"
@@ -344,8 +345,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 mUnk_388 = mUnk_73c;
                 mUnk_38c = mUnk_740;
                 func_0200ff9c(this);
-                func_020583fc(&mUnk_2fc, vfunc_130());
-                mUnk_508.vfunc_2(func_02010fdc());
+                mUnk_508.vfunc_2(func_02010fdc(func_020583fc(&mUnk_2fc, vfunc_130())));
             }
             break;
         case 30:
@@ -548,7 +548,13 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                     }
                 } else {
                     Unk0205f51cC *n = mUnk_2f8->mUnk_1a68;
-                    if (n != 0 && n->mUnk_16 != 0) {
+                    s32 t;
+                    if (n != 0) {
+                        t = n->mUnk_16 != 0 ? 1 : 0;
+                    } else {
+                        t = 0;
+                    }
+                    if (t != 0) {
                         func_0200dd6c(this);
                     }
                 }
