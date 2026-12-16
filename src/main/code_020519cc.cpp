@@ -1,4 +1,5 @@
 #include "main/code_020519cc.h"
+#include "main/code_020555a8.h"
 #include "main/code_02006e80.h"
 #include "main/code_0201c21c.h"
 #include "main/code_020b20e8.h"
@@ -45,7 +46,7 @@ UnkStruct_020519cc::UnkStruct_020519cc(Unk0204efa8A *a, Unk020519ccB *b, s32 c, 
     s32 g;
     s32 j;
     s32 k;
-    Unk020519ccK s;
+    Unk02096248C s;
     func_020075f0(&mUnk_1a7c[0], 0x7fff, 31);
     func_020075f0(&mUnk_1a7c[1], 0x7fff, 31);
     func_020075f0(&mUnk_1a7c[2], 0x7fff, 0);

@@ -2,7 +2,6 @@
 #include "main/code_02006e80.h"
 #include "main/code_02049e1c.h"
 #include "main/code_0204e000.h"
-#include "main/code_02052000.h"
 #include "main/code_02020000.h"
 #include "main/code_02028000.h"
 #include "main/code_02064000.h"
@@ -17,19 +16,14 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: the two vtable stores come before the call to func_020529bc, not after it; 12 bytes
-// smaller; the constructor call on mUnk_1b38 gets r1 from the leftover add r1 value, not a mov
-UnkStruct_02049e1c::UnkStruct_02049e1c(Unk0204efa8A *a) {
-    s32 c;
+// non-matching: regs, order: from +0x70 on, a mov r4, #0 sits before the strb at +0xaf9 where this has none, and the
+// byte stores that follow use shifted registers; the constructor call on mUnk_1b38 gets r1 from the leftover add r1
+// value, not a mov
+UnkStruct_02049e1c::UnkStruct_02049e1c(Unk0204efa8A *a)
+    : UnkStruct_020519cc(a, 0, 0x2e, 14, a->mUnk_20 != 0 ? 0xfc00 : 0x1c800) {
     s32 d;
     s32 e;
     s32 f;
-    if (a->mUnk_20 != 0) {
-        c = 0xfc00;
-    } else {
-        c = 0x1c800;
-    }
-    func_020529bc(this, a, 0, 0x2e, 14, c);
     mUnk_1aec = 0;
     mUnk_1af2 = 0;
     mUnk_1af8 = 0;
@@ -121,9 +115,9 @@ UnkStruct_02049e1c::UnkStruct_02049e1c(Unk0204efa8A *a) {
         mUnk_1b48 = g;
     }
     vfunc_8();
-    mUnk_1b88 = mUnk_1a04;
-    mUnk_1b8c = mUnk_1a08;
-    mUnk_1b90 = mUnk_1a0c;
+    mUnk_1b88 = mUnk_1a04.x;
+    mUnk_1b8c = mUnk_1a04.y;
+    mUnk_1b90 = mUnk_1a04.z;
     mUnk_1af0 = a->mUnk_14;
     if (a->mUnk_28 != 0) {
         func_0204fb34(this, 1, 0, 0xffff);
@@ -176,7 +170,7 @@ UnkStruct_02049e1c::UnkStruct_02049e1c(Unk0204efa8A *a) {
                 mUnk_1bc8[e].mUnk_0e = 0;
             }
         }
-        func_020648bc(mUnk_19d8, data_020e6ee8);
+        func_020648bc(mUnk_19b0.mUnk_0028, data_020e6ee8);
     }
     {
         Vec3 w = {0, 0, 0};
