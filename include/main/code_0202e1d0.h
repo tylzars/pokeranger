@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "main/code_020346f0.h"
+#include "main/code_0203f838.h"
+#include "main/code_02041d88.h"
 
 void func_0202e1d0(UnkStruct_020346f0 *a);
 int func_0202e2e4(UnkStruct_020346f0 *a);
@@ -20,9 +22,3 @@ void func_0202f15c(UnkStruct_020346f0 *a, Vec3 *b);
 void func_0202f1f4(UnkStruct_020346f0 *a, Vec3 *b);
 void func_0202f314(UnkStruct_020346f0 *a, Vec3 *b);
 void func_0202f58c(UnkStruct_020346f0 *a, Vec3 *b);
-
-// Declared here until the code that defines them is added.
-extern "C" {
-void func_02041e98(UnkStruct_020346f0 *a);
-void func_0203f858(UnkStruct_020346f0 *a, UnkStruct_020346f0 *b);
-}

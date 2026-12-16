@@ -83,7 +83,8 @@ struct Unk02042c50B {
     /* 0x08 */ u8 pad_08[0x5];
     /* 0x0d */ u8 mUnk_0d;
     /* 0x0e */ u8 mUnk_0e;
-    /* 0x0f */ u8 pad_0f[0x2];
+    /* 0x0f */ u8 pad_0f;
+    /* 0x10 */ u8 mUnk_10;
     /* 0x11 */ u8 mUnk_11;
     /* 0x12 */ u16 mUnk_12;
     /* 0x14 */ u16 mUnk_14;

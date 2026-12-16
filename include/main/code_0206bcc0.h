@@ -1,0 +1,7 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_020346f0.h"
+#include "main/code_020698d4.h"
+
+void func_0206bcc0(Unk020698d4 *a, UnkStruct_020346f0 *b);

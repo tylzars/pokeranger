@@ -166,7 +166,7 @@ void func_0203d8fc(UnkStruct_020346f0 *a, int b) {
     }
     if (a->mUnk_8c & 2) {
         if (func_0206efd8((Unk020655e0C *) &a->mUnk_554) == 0) {
-            func_02041e34(a, &a->mUnk_554);
+            func_02041e34(a, (Unk0206a318C *) &a->mUnk_554);
         }
         if (func_0206efd8((Unk020655e0C *) &a->mUnk_554) != 0) {
             Vec3 g;
