@@ -288,7 +288,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
             break;
         case 15:
             mUnk_1b01 = 0;
-            if (func_020434f8(mUnk_1b70) != 0) {
+            if (func_020434f8((UnkStruct_020346f0 *) mUnk_1b70) != 0) {
                 mUnk_1b74 = 0;
                 if (mUnk_1b70 != 0) {
                     mUnk_1b70->vfunc_1();
@@ -306,7 +306,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
             break;
         case 16:
             mUnk_1b01 = 0;
-            if (func_02043490(mUnk_1b70) != 0) {
+            if (func_02043490((UnkStruct_020346f0 *) mUnk_1b70) != 0) {
                 mUnk_1b75 = 0;
                 if (mUnk_1b70 != 0) {
                     mUnk_1b70->vfunc_1();
@@ -323,7 +323,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
             break;
         case 17:
             mUnk_1b01 = 0;
-            if (func_02043460(mUnk_1b70) != 0) {
+            if (func_02043460((UnkStruct_020346f0 *) mUnk_1b70) != 0) {
                 c = mUnk_1b70->vfunc_12();
                 func_0204eb14(this, 0xd60017, c, mUnk_1b82, mUnk_1b84);
                 if (mUnk_1b70 != 0) {
@@ -349,7 +349,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
             break;
         case 20:
             mUnk_1b01 = 0;
-            if (func_02043430(mUnk_1b70) != 0) {
+            if (func_02043430((UnkStruct_020346f0 *) mUnk_1b70) != 0) {
                 mUnk_1b77 = 0;
                 if (mUnk_1b70 != 0) {
                     mUnk_1b70->vfunc_1();

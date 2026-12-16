@@ -14,6 +14,9 @@
 #include "main/code_02040ddc.h"
 #include "main/code_020413f0.h"
 #include "main/code_02041d88.h"
+#include "main/code_02042b8c.h"
+#include "main/code_0204307c.h"
+#include "main/code_020438f4.h"
 
 class UnkStruct_0203041cE {
 public:
@@ -56,16 +59,10 @@ struct UnkStruct_0203041cF {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_02043ba8(void *a);
-void func_02043bcc(void *a, int b);
-void func_02043c00(void *a, UnkStruct_020346f0 *b);
-void func_02043a2c(UnkStruct_020346f0 *a);
 int func_020415d8(UnkStruct_020346f0 *a);
 int func_02044844(int a);
-void func_0204371c(void *a, int b);
 int func_02067c70(void *a);
 UnkStruct_0203041cF func_020676ec(void *a, Vec3 *b, Vec3 *c, UnkStruct_020346f0 *d, int e, int f, int g, int h);
-int func_02042b8c(UnkStruct_020346f0 *a);
 void func_020426a4(UnkStruct_020346f0 *a);
 Vec3 func_02041028(UnkStruct_020346f0 *a, int b);
 Vec3 func_020447c0(s32 a);

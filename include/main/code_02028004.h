@@ -8,6 +8,7 @@
 #include "main/code_020020d4.h"
 #include "main/code_020021e8.h"
 #include "main/code_02027f94.h"
+#include "main/code_020438f4.h"
 
 struct Unk02027124C {
     /* 0x000 */ s32 mUnk_000;
@@ -66,7 +67,6 @@ struct Unk02028d70 {
 
 // Declared here until the code that defines them is added.
 s32 func_020b117c(u32 *a, u32 *b);
-s32 func_02043c40(UnkStruct_020346f0 *a);
 void func_0206fb14(u8 *a);
 void func_02002970(void *a);
 void func_0202904c(Unk02028d70 *a);

@@ -479,7 +479,9 @@ public:
     /* 4f4 */ s32 mUnk_4f4;
     /* 4f8 */ s32 mUnk_4f8;
     /* 4fc */ u8 mUnk_4fc;
-    /* 4fd */ u8 mUnk_4fd[0x23];
+    /* 4fd */ u8 mUnk_4fd[0x1f];
+    /* 51c */ u8 mUnk_51c;
+    /* 51d */ u8 mUnk_51d[0x3];
     /* 520 */ Unk02090bd4 mUnk_520;
     /* 553 */ u8 mUnk_553;
     /* 554 */ struct Unk020655e0B *mUnk_554;
@@ -686,7 +688,6 @@ void func_02040518(UnkStruct_020346f0 *a);
 int func_020411d0(UnkStruct_020346f0 *a);
 void func_02041624(UnkStruct_020346f0 *a, int b);
 void func_02042e3c(UnkStruct_020346f0 *a, int b);
-void func_02042e7c(UnkStruct_020346f0 *a);
 Vec3 *func_02044934();
 int func_02044948(Vec3 *a);
 int func_02044854(int a);

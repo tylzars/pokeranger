@@ -10,6 +10,8 @@
 #include "main/code_02006fc8.h"
 #include "main/code_020075cc.h"
 #include "main/unk_types.h"
+#include "main/code_0204307c.h"
+#include "main/code_020438f4.h"
 
 struct Unk02092d04;
 
@@ -319,8 +321,6 @@ void func_02091280(Unk02092d04 *a);
 s16 func_02058e0c(void *a);
 int func_02058c70(void *a);
 int func_02058cf0(void *a, void *b);
-void func_02043b2c(Unk02003260A *a);
-void func_020436d4(void *a, int b);
 int func_0205b688(u16 a);
 void func_02091574(Unk02092d04 *a, u16 b);
 void func_02091548(Unk02092d04 *a, int b);

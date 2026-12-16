@@ -5,6 +5,7 @@
 #include "main/code_02040018.h"
 #include "main/code_0203a618.h"
 #include "main/code_0203e81c.h"
+#include "main/code_02042e7c.h"
 
 UnkStruct_020346f0 *UnkStruct_020346f0::func_02031034() {
     UnkStruct_020346f0 *p;
@@ -500,7 +501,7 @@ void UnkStruct_020346f0::func_0203041c(Vec3 *p) {
             mUnk_68c = v->y;
             mUnk_690 = v->z;
             if (func_020411d0(this) < (mUnk_4b8->mUnk_04 << 9) + 0x1000) {
-                func_02043c00(func_02007818(&mUnk_608) ? mUnk_608 : 0, this);
+                func_02043c00(func_02007818(&mUnk_608) ? mUnk_608 : 0, (Unk02003260A *) this);
                 func_02041724(this, 3);
                 func_02042e7c(this);
                 mUnk_61c = 300;

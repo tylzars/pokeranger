@@ -204,11 +204,11 @@ void Unk02092d04::vfunc_43() {
                         sl = func_0202d20c(sl, &S, mUnk_2f8);
                     }
                     if (func_02092d04_inline(mUnk_494)) {
-                        func_02043b2c(sl);
+                        func_02043b2c((UnkStruct_020346f0 *) sl);
                     } else if (mUnk_5e4[i].mUnk_0a == 1) {
-                        func_0204371c(sl, func_0205b688(mUnk_5e4[i].mUnk_08));
+                        func_0204371c((UnkStruct_020346f0 *) sl, func_0205b688(mUnk_5e4[i].mUnk_08));
                     } else if (mUnk_5e4[i].mUnk_0a == 2) {
-                        func_020436d4(sl, func_0205b688(mUnk_5e4[i].mUnk_08));
+                        func_020436d4((UnkStruct_020346f0 *) sl, func_0205b688(mUnk_5e4[i].mUnk_08));
                     }
                     if (vfunc_23() != 0) {
                         if (mUnk_51c->mUnk_1f != 0) {

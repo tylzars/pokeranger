@@ -37,6 +37,7 @@
 #include "main/code_02062000.h"
 #include "main/code_02070000.h"
 #include "main/unk_types.h"
+#include "main/code_02042e7c.h"
 
 #pragma thumb on
 void func_0203431c(UnkStruct_020346f0 *a, Vec3 *b) {

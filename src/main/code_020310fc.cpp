@@ -67,6 +67,7 @@
 #include "main/code_02042000.h"
 #include "main/code_02043000.h"
 #include "main/code_02044000.h"
+#include "main/code_02042e7c.h"
 
 #pragma thumb on
 
@@ -176,7 +177,7 @@ void func_020312d8(UnkStruct_020346f0 *a) {
         }
     }
     if (p != 0) {
-        func_02043b6c(a, p);
+        func_02043b6c(a, (Unk02003260A *) p);
         return;
     }
     a->mUnk_65b = 1;
@@ -187,7 +188,7 @@ void func_020312d8(UnkStruct_020346f0 *a) {
             x = t->x;
             z = t->z;
             if (func_020446f0(a->vfunc_76()->x - x, a->vfunc_76()->z - z) < 0xc000) {
-                func_02043b6c(q, a);
+                func_02043b6c(q, (Unk02003260A *) a);
             }
         }
     }
