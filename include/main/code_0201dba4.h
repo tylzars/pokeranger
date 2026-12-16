@@ -17,6 +17,9 @@
 #include "registers.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b6714.h"
+#include "main/code_0201ce4c.h"
+#include "main/code_0201cff4.h"
+#include "main/code_0201d4e4.h"
 
 void func_0201ef40();
 void func_0201eec4(Unk0201e8d0C *a);
@@ -67,18 +70,12 @@ void func_020b0820(void *a);
 void func_02090c28(void *a);
 void func_0202c454(void *a);
 void func_020a5e8c(void *a);
-void func_0201d02c(void *a);
-void func_0201ce50(void *a);
-void func_0201d4e4(void *a);
 extern u8 data_020e59f4[];
 extern u8 data_020e60a4[];
 extern u8 data_020e60d4[];
 extern u8 data_020e6108[];
 extern u8 data_020e6094[];
 
-void func_0201d4f8(void *a);
-void func_0201ce8c(void *a);
-void func_0201d054(void *a);
 void func_0202ab60(void *a, s32 b);
 void func_0202aab8(void *a, s32 b);
 void func_020a5ec8(void *a);

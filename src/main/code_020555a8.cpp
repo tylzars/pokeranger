@@ -1,13 +1,16 @@
 #include "main/code_020555a8.h"
 #include "main/code_020b20e8.h"
+#include "main/code_02006e80.h"
+#include "main/code_0201d69c.h"
 #include "main/code_020878ac.h"
 #include "cpu_copy_fill_2.h"
 #include "code_020c833c.h"
 
 #pragma thumb on
 
-// non-matching: size, frame: sub sp is #100 against #92; the halfwords at +0xe4 and +0xe6 are loaded into r7 and a
-// stack slot before the branch, where the loads are from memory through adds and ldrh; 20 bytes smaller
+// non-matching: size, frame: sub sp is #100 against #92; cmp r5, #0 / beq.n precedes the constructor call; the
+// halfwords at +0xe4 and +0xe6 are loaded into r7 and a stack slot before the branch, where the loads are from memory
+// through adds and ldrh; 16 bytes smaller
 Unk02096248B *func_020555a8(Unk02096248B *a, Unk02096248C *b) {
     s32 c;
     s32 d;
@@ -19,7 +22,7 @@ Unk02096248B *func_020555a8(Unk02096248B *a, Unk02096248C *b) {
     s32 j;
     s32 k;
     Unk02096248D t;
-    func_0201d69c(a);
+    new (a) UnkStruct_0201d69c();
     a->mUnk_00 = data_020e6fe4;
     a->mUnk_0c = 0;
     a->mUnk_10 = *b;

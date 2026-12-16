@@ -23,10 +23,12 @@ class UnkStruct_0201d69c {
 public:
     UnkStruct_0201d69c();
     virtual ~UnkStruct_0201d69c();
+    virtual void func_v2();
+    virtual void func_v3();
     /* 451c */ u8 mUnk_451c;
     /* 451d */ u8 mUnk_451d;
     /* 451e */ s16 mUnk_451e;
-    /* 4520 */ s32 mUnk_4520;
+    /* 4520 */ u32 mUnk_4520;
     /* 4524 */ u8 pad_4524[0x2a00];
 };
 
@@ -194,7 +196,6 @@ void func_0208e19c(void *a);
 void func_020b20cc(void *a);
 void func_020b20b0(void *a);
 void func_0201d5a8(UnkStruct_0201d69c &a);
-void func_0201d5e0(UnkStruct_0201d69c &a, int b);
 void func_0208da60(void *a);
 void func_0208daa8(void *a, int b);
 void func_0208fffc(void *a);

@@ -60,9 +60,9 @@ UnkStruct_0201ea2c::UnkStruct_0201ea2c() {
     mUnk_00064 = NULL;
     mUnk_00068 = 0;
     mUnk_0006c = 0;
-    func_0201d4f8((u8 *) this + 0x70);
-    func_0201ce8c((u8 *) this + 0x170);
-    func_0201d054((u8 *) this + 0x1030);
+    func_0201d4f8((Unk0201d38c *) ((u8 *) this + 0x70));
+    func_0201ce8c((Unk0201c9c4 *) ((u8 *) this + 0x170));
+    func_0201d054((Unk0201cf54 *) ((u8 *) this + 0x1030));
     q = (u8 *) this + 0x1360;
     func_0202ab60(q, 0x10000);
     func_0202aab8(q + 0x5a78, 0x4000);
@@ -118,9 +118,9 @@ UnkStruct_0201ea2c::~UnkStruct_0201ea2c() {
     data_020f473c = 0;
     *(s32 *) ((u8 *) this + 0x4f9c) = (s32) data_020e6194;
     *(void **) ((u8 *) this + 0x1360) = data_020e6108;
-    func_0201d02c((u8 *) this + 0x1030);
-    func_0201ce50((u8 *) this + 0x170);
-    func_0201d4e4((u8 *) this + 0x70);
+    func_0201d02c((Unk0201cf54 *) ((u8 *) this + 0x1030));
+    func_0201ce50((Unk0201c9c4 *) ((u8 *) this + 0x170));
+    func_0201d4e4((Unk0201d38c *) ((u8 *) this + 0x70));
     *(void **) ((u8 *) this + 8) = data_020e6094;
 }
 

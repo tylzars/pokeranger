@@ -6,6 +6,7 @@
 #include "main/code_0201c184.h"
 #include "main/code_02003260.h"
 #include "main/code_02040018.h"
+#include "main/code_0201bf74.h"
 
 struct Unk0201b854A {
     /* 0x0000 */ u8 pad_0000[0x1544];
@@ -17,7 +18,7 @@ struct Unk0201b854D {
     /* 0x00 */ s32 mUnk_00;
     /* 0x04 */ u16 mUnk_04;
     /* 0x06 */ u16 mUnk_06;
-    /* 0x08 */ u8 pad_08[0x20];
+    /* 0x08 */ s32 mUnk_08[8];
     /* 0x28 */ Unk0201c184 mUnk_28;
     /* 0x34 */ Unk0201c184 mUnk_34;
     /* 0x40 */ Unk0201c184 mUnk_40;
@@ -42,7 +43,6 @@ extern u8 data_020e533c[];
 
 // Declared here until the code that defines them is added.
 s32 func_02057d9c(Vec3 *a, s32 b);
-s32 func_0201bf74(Unk02003260A *a, Unk0201b854D *b, Vec3 *c, Vec3 *d);
 
 void func_0201b854(Unk0201b174 *a);
 void func_0201b8c0(Unk0201b174 *a);
