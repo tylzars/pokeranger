@@ -97,6 +97,7 @@ struct Unk02042c50B {
     /* 0x22 */ u8 mUnk_22;
     /* 0x23 */ u8 mUnk_23[0x2];
     /* 0x25 */ u8 mUnk_25;
+    /* 0x26 */ u8 mUnk_26;
 };
 
 struct Unk02042c50C {

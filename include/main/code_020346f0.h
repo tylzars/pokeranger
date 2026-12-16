@@ -440,7 +440,12 @@ public:
     /* 418 */ u32 mUnk_418;
     /* 41c */ u8 mUnk_41c[3];
     /* 41f */ u8 mUnk_41f;
-    /* 420 */ u8 mUnk_420[0x60];
+    /* 420 */ u8 mUnk_420[0x44];
+    /* 464 */ s32 mUnk_464;
+    /* 468 */ s32 mUnk_468;
+    /* 46c */ u8 mUnk_46c[0x8];
+    /* 474 */ s32 mUnk_474;
+    /* 478 */ u8 mUnk_478[0x8];
     /* 480 */ s32 mUnk_480;
     /* 484 */ s32 mUnk_484;
     /* 488 */ UnkStruct_020346f0 *mUnk_488;
@@ -458,7 +463,9 @@ public:
     /* 4b1 */ u8 mUnk_4b1[0x3];
     /* 4b4 */ s32 mUnk_4b4;
     /* 4b8 */ struct Unk0203f27cB *mUnk_4b8;
-    /* 4bc */ u8 mUnk_4bc[0x10];
+    /* 4bc */ s32 mUnk_4bc;
+    /* 4c0 */ u8 mUnk_4c0[0x8];
+    /* 4c8 */ s32 mUnk_4c8;
     /* 4cc */ s32 mUnk_4cc;
     /* 4d0 */ s32 mUnk_4d0;
     /* 4d4 */ s32 mUnk_4d4;
@@ -467,7 +474,8 @@ public:
     /* 4e0 */ s32 mUnk_4e0;
     /* 4e4 */ s32 mUnk_4e4;
     /* 4e8 */ s32 mUnk_4e8;
-    /* 4ec */ u8 mUnk_4ec[0x8];
+    /* 4ec */ s32 mUnk_4ec;
+    /* 4f0 */ u8 mUnk_4f0[0x4];
     /* 4f4 */ s32 mUnk_4f4;
     /* 4f8 */ s32 mUnk_4f8;
     /* 4fc */ u8 mUnk_4fc;
@@ -654,6 +662,7 @@ public:
 extern UnkStruct_020f18c8 *data_020f18c8;
 extern struct Unk020a5c54 *data_020f4fb8;
 extern s16 data_020df688[];
+extern s32 data_020dd8ac[];
 
 int func_02041324(UnkStruct_020346f0 *a);
 int func_020414fc(UnkStruct_020346f0 *a);

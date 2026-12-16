@@ -6,6 +6,7 @@
 #include "main/code_020346f0.h"
 #include "main/unk_types.h"
 #include "main/code_0202cb30.h"
+#include "main/code_0203bfa4.h"
 
 class Unk0202d20cB {
 public:
@@ -38,6 +39,4 @@ struct Unk0202d20cE {
 Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c);
 
 // Declared here until the code that defines them is added.
-extern "C" {
-void func_0203c3c8(UnkStruct_020346f0 *a);
-}
+extern "C" {}

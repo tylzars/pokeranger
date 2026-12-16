@@ -7,6 +7,8 @@
 class UnkStruct_020346f0;
 
 // Declared here until the code that defines them is added.
+void func_0204307c(UnkStruct_020346f0 *a);
+void func_02043af4(UnkStruct_020346f0 *a);
 int func_02043430(Unk02049e1cF *a);
 int func_02043460(Unk02049e1cF *a);
 int func_02043490(Unk02049e1cF *a);

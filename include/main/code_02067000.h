@@ -10,4 +10,5 @@ struct Unk0206763cA {
 };
 
 // Declared here until the code that defines them is added.
+void func_02067c20(void *a, Vec3 *b);
 Unk0206763cA func_0206763c(Unk020f46b0 *a, Unk02003260A *b, s32 c);
