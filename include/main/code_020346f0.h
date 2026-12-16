@@ -361,7 +361,8 @@ public:
     /* 4d8 */ s32 mUnk_4d8;
     /* 4dc */ s32 mUnk_4dc;
     /* 4e0 */ s32 mUnk_4e0;
-    /* 4e4 */ u8 mUnk_4e4[0x14];
+    /* 4e4 */ u8 mUnk_4e4[0x10];
+    /* 4f4 */ s32 mUnk_4f4;
     /* 4f8 */ s32 mUnk_4f8;
     /* 4fc */ u8 mUnk_4fc;
     /* 4fd */ u8 mUnk_4fd[0x23];
