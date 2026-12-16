@@ -20,7 +20,6 @@ extern UnkStruct_T data_020dcd5b[];
 extern UnkStruct_T data_020dcd5c[];
 extern UnkStruct_T data_020dcd5d[];
 extern UnkStruct_T data_020dcd66[];
-s32 func_0201bd74(Unk02003260A *a, s32 b, void *c, Vec3 *d, Vec3 *e, s32 f);
 s32 func_02058360(void *a, Vec3 *b);
 s32 func_02058338(Vec3 *a);
 void func_0200cd7c(UnkStruct_02007bc4 *a);

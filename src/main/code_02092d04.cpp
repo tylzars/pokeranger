@@ -1,4 +1,5 @@
 #include "main/code_02092d04.h"
+#include "main/code_0201a654.h"
 #include "main/code_02004238.h"
 #include "main/code_02004768.h"
 #include "main/code_020346f0.h"
@@ -257,7 +258,7 @@ void Unk02092d04::vfunc_43() {
                 if (mUnk_504 != 0) {
                     data_020f18c8->vfunc_33(mUnk_51a, mUnk_504);
                 } else if (data_020f18b8 != 0) {
-                    void *r2 = func_0201a92c(data_020f18b4, this);
+                    s32 r2 = func_0201a92c(data_020f18b4, this);
                     if (r2 != 0) {
                         data_020f18c8->vfunc_33(mUnk_51a, r2);
                     }

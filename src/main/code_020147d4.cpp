@@ -28,6 +28,7 @@
 #include "main/code_0201800c.h"
 #include "main/code_02019000.h"
 #include "main/code_0201a000.h"
+#include "main/code_0201a654.h"
 #include "main/code_0201a3d8.h"
 #include "main/code_0201a5c8.h"
 #include "main/code_02019218.h"

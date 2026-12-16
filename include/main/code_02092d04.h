@@ -129,9 +129,9 @@ struct Unk02092d04E {
 struct Unk02092d04 {
     virtual void vfunc_0();
     virtual void vfunc_1();
-    virtual void vfunc_2();
+    virtual s32 vfunc_2();
     virtual void vfunc_3();
-    virtual void vfunc_4();
+    virtual s32 vfunc_4();
     virtual void vfunc_5();
     virtual void vfunc_6();
     virtual void vfunc_7();
@@ -280,7 +280,7 @@ struct Unk02092d04 {
     /* 4f8 */ void *mUnk_4f8;
     /* 4fc */ u8 pad_4fc[0x4];
     /* 500 */ s32 mUnk_500;
-    /* 504 */ void *mUnk_504;
+    /* 504 */ s32 mUnk_504;
     /* 508 */ u32 mUnk_508;
     /* 50c */ s32 mUnk_50c;
     /* 510 */ Unk02092d04K *mUnk_510;
@@ -322,7 +322,6 @@ int func_02058cf0(void *a, void *b);
 void func_02043b2c(Unk02003260A *a);
 void func_020436d4(void *a, int b);
 int func_0205b688(u16 a);
-void *func_0201a92c(Unk020f18b4 *a, Unk02092d04 *b);
 void func_02091574(Unk02092d04 *a, u16 b);
 void func_02091548(Unk02092d04 *a, int b);
 void func_0209587c(Unk02092d04B *a);

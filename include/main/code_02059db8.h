@@ -81,7 +81,6 @@ Unk02003260A *func_0205ae30(Unk02059db8 *a, s32 b, s32 c, s32 d, s32 e, Unk02040
 void func_0205af0c(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, Unk02059db8E *g);
 void func_0205afc8(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Unk02040018E *d, s32 e);
 Vec3 func_0205b12c(s32 a);
-s32 func_0201ad40(Unk020f18b4 *a, Unk02003260A *b);
 void func_02043198(Unk02003260A *a, s32 b);
 
 static inline s32 func_02059db8_inline(Vec3 *u) {

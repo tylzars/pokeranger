@@ -20,6 +20,7 @@ struct Unk020dc6ac {
 
 class Unk02040018E;
 struct Unk02006dbc;
+struct Unk0201b854E;
 struct Unk02002e6cA;
 struct Unk0206450cB;
 struct Unk0209b788B;
@@ -405,7 +406,11 @@ struct Unk02003260A {
     virtual s32 vfunc_138();
     /* 0x004 */ u32 mUnk_04;
     /* 0x008 */ u32 mUnk_08;
-    /* 0x00c */ u8 mUnk_0c[0x28];
+    /* 0x00c */ u8 mUnk_0c[0x4];
+    /* 0x010 */ Unk0201b854E *mUnk_10;
+    /* 0x014 */ u8 mUnk_14[0x18];
+    /* 0x02c */ s32 mUnk_2c;
+    /* 0x030 */ s32 mUnk_30;
     /* 0x034 */ u8 mUnk_34;
     /* 0x035 */ u8 mUnk_35[0x3];
     /* 0x038 */ void *mUnk_38;

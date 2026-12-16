@@ -130,7 +130,7 @@ void func_02019de8(Unk020f18ac *a) {
 }
 
 void func_02019d14(Unk020f18ac *a, Unk02014c24 *b) {
-    func_0201a654(data_020f18b0);
+    func_0201a654(data_020f18b0, b);
     MI_CpuCopy8(b, a->pad_260c, 0x30d4);
     a->mUnk_56e4 = 0;
     func_0201800c(a);
