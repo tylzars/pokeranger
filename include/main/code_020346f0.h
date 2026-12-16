@@ -487,7 +487,7 @@ public:
     /* 6d5 */ u8 mUnk_6d5;
     /* 6d6 */ s16 mUnk_6d6;
     /* 6d8 */ u16 mUnk_6d8;
-    /* 6da */ u16 mUnk_6da;
+    /* 6da */ s16 mUnk_6da;
     /* 6dc */ s32 mUnk_6dc;
     /* 6e0 */ s32 mUnk_6e0;
     /* 6e4 */ s32 mUnk_6e4[2];
