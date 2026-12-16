@@ -5,4 +5,4 @@
 
 extern u8 data_020e485c[];
 
-void func_02002e00(void *a, Unk02002e6cB *b);
+void func_02002e00(void *a, Unk02003260A *b);

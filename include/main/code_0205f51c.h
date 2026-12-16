@@ -17,6 +17,8 @@ public:
 struct Unk0205f51cC {
     /* 00 */ u8 pad_00[0xd];
     /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 pad_0e[0x2];
+    /* 10 */ u8 mUnk_10;
 };
 
 struct Unk0205f51cB {

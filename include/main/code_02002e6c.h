@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02003260.h"
 
 struct Unk02002e6cA {
     virtual void vfunc_00();
@@ -13,4 +14,4 @@ struct Unk02002e6cB {
     /* 0x464 */ Unk02002e6cA *mUnk_464;
 };
 
-void func_02002e6c(void *a, Unk02002e6cB *b);
+void func_02002e6c(void *a, Unk02003260A *b);

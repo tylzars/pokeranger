@@ -160,7 +160,7 @@ s32 func_020a353c(UnkStruct_020a2fb4 *p) {
     UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02017b74(
         (Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + p->mUnk_160 * 0x1340), 0);
     if (o != 0) {
-        func_02002e00(data_020f1884, (Unk02002e6cB *) o);
+        func_02002e00(data_020f1884, (Unk02003260A *) o);
     }
     return 3;
 }

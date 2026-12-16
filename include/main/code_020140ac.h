@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02003260.h"
 
 struct Unk020140ac {
     /* 0x000 */ u8 pad_000[0x3cc];
@@ -13,4 +14,4 @@ struct Unk020140ac {
     /* 0x6a8 */ s32 mUnk_6a8;
 };
 
-void func_020140ac(Unk020140ac *a, s32 b);
+void func_020140ac(Unk02003260A *a, s32 b);

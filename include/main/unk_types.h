@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02017a30.h"
 
 class UnkStruct_0209a610;
 
@@ -97,23 +98,7 @@ typedef struct Unk020f18ac {
     /* 60ce */ u16 mUnk_60ce;
     /* 60d0 */ u16 mUnk_60d0;
     /* 60d2 */ u8 pad_60d2[0xa];
-    /* 60dc */ s32 mUnk_60dc;
-    /* 60e0 */ s32 mUnk_60e0;
-    /* 60e4 */ s32 mUnk_60e4;
-    /* 60e8 */ s32 mUnk_60e8;
-    /* 60ec */ s32 mUnk_60ec;
-    /* 60f0 */ s32 mUnk_60f0;
-    /* 60f4 */ s32 mUnk_60f4;
-    /* 60f8 */ s32 mUnk_60f8;
-    /* 60fc */ s32 mUnk_60fc;
-    /* 6100 */ u8 pad_6100[0x9c0];
-    /* 6ac0 */ void *mUnk_6ac0;
-    /* 6ac4 */ void *mUnk_6ac4;
-    /* 6ac8 */ s32 mUnk_6ac8;
-    /* 6acc */ s32 mUnk_6acc;
-    /* 6ad0 */ s32 mUnk_6ad0;
-    /* 6ad4 */ s16 mUnk_6ad4;
-    /* 6ad6 */ u8 pad_6ad6[0x946];
+    /* 60dc */ Unk02017a30 mUnk_60dc[1];
     /* 741c */ s32 mUnk_741c;
     /* 7420 */ s32 mUnk_7420;
     /* 7424 */ s32 mUnk_7424;

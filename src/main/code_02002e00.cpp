@@ -1,7 +1,7 @@
 #include "main/code_02002e00.h"
 #include "main/code_02003260.h"
 
-void func_02002e00(void *a, Unk02002e6cB *b) {
+void func_02002e00(void *a, Unk02003260A *b) {
     Unk02003260B *r;
     if (b != 0) {
         func_02002e6c(a, b);

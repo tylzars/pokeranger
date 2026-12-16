@@ -1,0 +1,436 @@
+#include "main/code_02007bc4.h"
+#include "code_020c1504.h"
+#include "fixed_vector_math_4.h"
+
+#pragma thumb off
+
+s32 UnkStruct_02007bc4::func_02008878() {
+    mUnk_65c = 0;
+    func_0200dc84(this);
+    func_0200ebf4(this);
+    return 1;
+}
+
+// non-matching: regs: the smull uses r0, r1 as inputs and r2, r1 as result, not r1, r0 and r3, r2; the adds and adc
+// follow
+s32 UnkStruct_02007bc4::func_02008744(Vec3 *param_1) {
+    mUnk_65c = 0;
+    func_0200dc84(this);
+    Vec3 a;
+    a.x = param_1->x;
+    a.y = param_1->y;
+    a.z = param_1->z;
+    Vec3 b;
+    Vec3 *w = vfunc_130();
+    b.x = w->x;
+    b.y = w->y;
+    b.z = w->z;
+    func_020b141c(&a, &b);
+    a.y = 0;
+    s32 m = VEC_Mag(&a);
+    s32 q = (mUnk_62c->mUnk_be << 9) / 3600;
+    s64 r = (s64) (m * 2) * q;
+    mUnk_664 = FX_Sqrt((s32) ((r + 0x800) >> 12));
+    mUnk_724 = param_1->x;
+    mUnk_728 = param_1->y;
+    mUnk_72c = param_1->z;
+    mUnk_708 = mUnk_664;
+    Unk02003260L *l = mUnk_62c;
+    s32 c = ((l->mUnk_be << 9) / 3600) * 2;
+    s32 d = (l->mUnk_c4 << 9) / 3600;
+    if (d >= c) {
+        mUnk_70c = c;
+    } else {
+        mUnk_70c = d;
+    }
+    mUnk_710 = 0;
+    func_02004ed4(this, 1);
+    func_0200eb30(this, param_1);
+    return 1;
+}
+
+s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
+    s32 k;
+    s32 v = param_1->vfunc_10();
+    if (v == 56) {
+        k = 1;
+    } else if (v == 57) {
+        k = 2;
+    } else if (v == 90) {
+        k = 3;
+    } else {
+        k = 0;
+    }
+    func_02007830(&mUnk_754, param_1);
+    if (k != 3) {
+        Vec3 t = *vfunc_130();
+        t.z -= 0x200;
+        func_02002af4(data_020f1884, param_1, &t);
+        param_1->mUnk_2fc = 1;
+        param_1->mUnk_2bf &= ~0x20;
+    }
+    mUnk_65c = 0;
+    func_0200dc84(this);
+    s32 q;
+    if (mUnk_6a8 > 0) {
+        q = 0x25b3;
+    } else {
+        q = -0x25b3;
+    }
+    if (k != 3) {
+        func_0200f50c(this);
+    } else {
+        func_0200f3a0(this);
+    }
+    func_020102f4(this, k, 1);
+    func_020140ac(this, q);
+    func_02014094(this, q);
+    return 1;
+}
+
+// non-matching: size, frame: 8 bytes smaller, the entry address folds the 0x24 offset into the add with 0x60dc, not
+// kept as the load and store offset
+Unk02003260A *UnkStruct_02007bc4::func_02008488() {
+    Unk02003260A *a;
+    if (func_02007818(&mUnk_754) != 0) {
+        a = mUnk_754.mUnk_00;
+    } else {
+        a = 0;
+    }
+    if (a) {
+        s32 i = func_02017af0(&data_020f18ac->mUnk_60dc[mUnk_558], a);
+        if (data_020f18ac->mUnk_60dc[mUnk_558].mUnk_24[i].mUnk_00 == 1) {
+            data_020f18ac->mUnk_60dc[mUnk_558].mUnk_24[i].mUnk_64 = 0;
+        }
+        a->vfunc_d0();
+        a->vfunc_128(vfunc_130());
+    } else {
+        Unk02040018S q;
+        if (mUnk_750 == 1) {
+            q.mUnk_00 = 56;
+        } else if (mUnk_750 == 2) {
+            q.mUnk_00 = 57;
+        }
+        q.mUnk_04 = 0;
+        q.mUnk_08 = 0;
+        q.mUnk_0c = *vfunc_130();
+        q.mUnk_0c.z += 0x200;
+        q.mUnk_18 = 0;
+        q.mUnk_24 = 0;
+        q.mUnk_26 = -1;
+        q.mUnk_28 = 0;
+        q.mUnk_2c = 0;
+        a = func_020038b0(data_020f1884);
+        if (a) {
+            a = func_0202d20c(a, &q, mUnk_2f8);
+        }
+        func_02002e00(data_020f1884, a);
+    }
+    return a;
+}
+
+static inline s32 func_02008364_inline(Unk02017a30B *e) {
+    if (e->mUnk_00 == 1) {
+        if (e->mUnk_64 != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// non-matching: size, frame: 8 bytes smaller, pushes r4-r8 not r4-fp, the entry address folds the 0x24 offset into the
+// pool add, not kept as the load offset
+s32 UnkStruct_02007bc4::func_02008364(Unk02003260A *param_1, s32 param_2, s32 param_3) {
+    mUnk_75c = param_3;
+    func_02007830(&mUnk_754, 0);
+    if (mUnk_48c == 1) {
+        s32 v1 = data_020f18ac->mUnk_60dc[mUnk_558].mUnk_20;
+        s32 i;
+        for (i = 0; i < v1; i++) {
+            if (func_02008364_inline(&data_020f18ac->mUnk_60dc[mUnk_558].mUnk_24[i])) {
+                func_02007830(&mUnk_754, func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_558], i));
+                break;
+            }
+        }
+    }
+    if (param_2) {
+        if (mUnk_750 == 3) {
+            func_0200f29c(this, param_1);
+        } else {
+            func_0200f410(this);
+        }
+    } else {
+        func_02008488();
+        func_0201044c(this);
+        func_02010114(this);
+    }
+    return 1;
+}
+
+// non-matching: regs: the load of mUnk_5f0 uses ip and the mul result r3, not r3 and ip
+void UnkStruct_02007bc4::func_02008308(s32 param_1) {
+    s32 v = mUnk_5f0;
+    if (data_020dcd63[v].mUnk_00 != 0) {
+        if (param_1) {
+            vfunc_3c(10);
+        } else {
+            vfunc_3c(9);
+        }
+    }
+}
+
+void UnkStruct_02007bc4::func_020082d4() {
+    if ((u32) (mUnk_5f0 - 9) > 1) {
+        return;
+    }
+    func_020102b4(this);
+    mUnk_2b7 &= ~1;
+    func_02010114(this);
+}
+
+void UnkStruct_02007bc4::func_02008298(s32 param_1) {
+    if (param_1) {
+        vfunc_3c(2);
+    } else {
+        vfunc_3c(1);
+    }
+}
+
+s32 UnkStruct_02007bc4::func_0200828c() {
+    return func_0200e998(this);
+}
+
+s32 UnkStruct_02007bc4::func_0200827c() {
+    return func_0200fb18(this, 10);
+}
+
+s32 UnkStruct_02007bc4::func_02008238() {
+    if (mUnk_48c == 1) {
+        return 1;
+    }
+    if (mUnk_48c == 2) {
+        if (vfunc_18c() == 0xff) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+s32 UnkStruct_02007bc4::func_0200820c(s32 param_1) {
+    if (param_1 == 0) {
+        param_1 = 0x2000;
+    }
+    func_0200e9dc(this);
+    mUnk_6e8 = param_1;
+    return 1;
+}
+
+// non-matching: regs: the load of mUnk_5f0 and its two compares use r1, not r0
+void UnkStruct_02007bc4::func_02008194() {
+    s32 v = mUnk_5f0;
+    if (v == 30) {
+        func_020117f4();
+        func_0200ff9c(this);
+        func_020583fc(&mUnk_2fc, vfunc_130());
+        mUnk_508.vfunc_2(func_02010fdc());
+    } else if (v == 31) {
+        func_020117f4();
+        func_0200fda4(this);
+    }
+}
+
+s32 UnkStruct_02007bc4::func_0200818c() {
+    return 0;
+}
+
+// non-matching: regs: the vtable load and the slot load use ip, not r1
+s32 UnkStruct_02007bc4::func_02008160() {
+    if (mUnk_64) {
+        return mUnk_64->vfunc_51();
+    }
+    return 0;
+}
+
+s32 UnkStruct_02007bc4::func_02008158() {
+    return 0;
+}
+
+// non-matching: regs: the vtable load and the slot load use ip, not r1
+s32 UnkStruct_02007bc4::func_0200812c() {
+    if (mUnk_64) {
+        return mUnk_64->vfunc_52();
+    }
+    return 0;
+}
+
+// non-matching: regs, order: the load of mUnk_5f0 before each mul uses r1, not r2; the add of 16 before the first
+// indirect call is 1 instruction earlier
+void UnkStruct_02007bc4::func_02007bc4(UnkStruct_B *param_1) {
+    u8 t = param_1->mUnk_04;
+    s32 a;
+    Vec3 v;
+    Vec3 c3;
+    Vec3 c;
+    Vec3 d;
+    Vec3 d3;
+    if (mUnk_48c == 1) {
+        if (mUnk_615 != 0) {
+            return;
+        }
+        if (mUnk_617 != 0) {
+            return;
+        }
+        if (mUnk_61a != 0) {
+            return;
+        }
+        if (t == 2) {
+            if (param_1->vfunc_3() != 0) {
+                return;
+            }
+        }
+        if (t != 32) {
+            return;
+        }
+        if (param_1->vfunc_3() == 0) {
+            return;
+        }
+        if (mUnk_2f8 == 0) {
+            return;
+        }
+        Unk0205f51cC *k = mUnk_2f8->mUnk_1a68;
+        s32 f;
+        if (k) {
+            f = k->mUnk_10 != 0;
+        } else {
+            f = 0;
+        }
+        if (f) {
+            return;
+        }
+        u8 v1 = param_1->mUnk_06;
+        UnkStruct_02007bc4 *v2 = param_1->mUnk_34;
+        if (v1 == 1) {
+            if (data_020dcd5f[mUnk_5f0].mUnk_00 == 0) {
+                return;
+            }
+            if (mUnk_418 & 0x80000) {
+                return;
+            }
+            if (v2->mUnk_418 & 0x80000) {
+                return;
+            }
+            data_020f18c8->vfunc_51(mUnk_558, &data_020f18ac->mUnk_60dc[mUnk_558].mUnk_10, v2);
+            mUnk_61a = 60;
+        } else if (v1 == 2) {
+            if (data_020dcd60[mUnk_5f0].mUnk_00 == 0) {
+                return;
+            }
+            a = 0;
+            v.z = 0;
+            v.y = 0;
+            v.x = 0;
+            if (v2) {
+                v2->vfunc_98(&v, &a);
+                a = (s32) (((s64) a * ((mUnk_62c->mUnk_a6 << 12) / 100) + 0x800) >> 12);
+            } else {
+                Vec3 *w = vfunc_140();
+                c.x = w->x;
+                c.y = w->y;
+                c.z = w->z;
+                func_020b144c(&v, &c);
+                Vec3 *u = param_1->vfunc_4();
+                d.x = u->x;
+                d.y = u->y;
+                d.z = u->z;
+                func_020b141c(&v, &d);
+                v.y = 0;
+                a = (mUnk_62c->mUnk_a8 << 12) / 100;
+            }
+            if (func_020b1228(&v) == 0) {
+                func_020b12fc(&v, a);
+                v.y = (mUnk_62c->mUnk_aa << 9) / 60;
+                if (mUnk_750 != 0) {
+                    func_0200f8f8(this, &v, (mUnk_62c->mUnk_ac << 9) / 3600);
+                } else {
+                    func_0200f9dc(this, &v, (mUnk_62c->mUnk_ac << 9) / 3600);
+                }
+            } else {
+                if (mUnk_750 != 0) {
+                    func_0200f984(this);
+                } else {
+                    func_0200fa74(this);
+                }
+            }
+            func_02004ed4(this, 1);
+            mUnk_610 = mUnk_62c->mUnk_a4;
+            s32 x = mUnk_62c->mUnk_ae;
+            mUnk_618 = x;
+            if (x > 0) {
+                mUnk_615 = 1;
+            } else {
+                mUnk_615 = 0;
+            }
+        } else if (v1 == 3) {
+            if (data_020dcd61[mUnk_5f0].mUnk_00 == 0) {
+                return;
+            }
+            if (v2 == 0) {
+                return;
+            }
+            Vec3 *w = vfunc_140();
+            c3.x = w->x;
+            c3.y = w->y;
+            c3.z = w->z;
+            Vec3 *u = param_1->vfunc_4();
+            d3.x = u->x;
+            d3.y = u->y;
+            d3.z = u->z;
+            func_020b1434(&c3, &d3);
+            func_020b13b4(&c3, 0x800);
+            data_020f18c8->vfunc_52(mUnk_558, &c3, v2);
+            mUnk_61a = 3;
+        } else if (v1 == 4) {
+            if (data_020dcd62[mUnk_5f0].mUnk_00 == 0) {
+                return;
+            }
+            if (v2 == 0) {
+                return;
+            }
+            if (v2->vfunc_170(this) != 0) {
+                vfunc_174();
+            }
+        }
+    } else if (mUnk_48c == 2) {
+        if ((mUnk_418 & 0x80000) == 0) {
+            return;
+        }
+        if (mUnk_615 != 0) {
+            return;
+        }
+        if (mUnk_617 != 0) {
+            return;
+        }
+        if (mUnk_61a != 0) {
+            return;
+        }
+        if (t != 32) {
+            return;
+        }
+        if (param_1->vfunc_3() == 0) {
+            return;
+        }
+        u8 v1 = param_1->mUnk_06;
+        UnkStruct_02007bc4 *v2 = param_1->mUnk_34;
+        if (v1 != 1) {
+            if (v1 != 2) {
+                return;
+            }
+        }
+        {
+            if (data_020dcd5f[mUnk_5f0].mUnk_00 != 0) {
+                UnkStruct_020f18c8 *g = data_020f18c8;
+                g->vfunc_51(mUnk_558, vfunc_130(), v2);
+            }
+        }
+    }
+}

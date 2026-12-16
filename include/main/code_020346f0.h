@@ -65,8 +65,8 @@ public:
     virtual void vfunc_48();
     virtual void vfunc_49();
     virtual void vfunc_50();
-    virtual void vfunc_51();
-    virtual void vfunc_52();
+    virtual void vfunc_51(s16 a, Vec3 *b, Unk02003260A *c);
+    virtual void vfunc_52(s16 a, Vec3 *b, Unk02003260A *c);
     virtual void vfunc_53();
     virtual void vfunc_54();
     virtual void vfunc_55();

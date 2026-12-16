@@ -1,14 +1,15 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0205f51c.h"
 #include "main/code_020346f0.h"
+#include "main/code_02003260.h"
 
 class Unk02040018C;
 struct Unk02003260A;
 struct UnkStruct_02003b30;
 
 extern UnkStruct_02003b30 *data_020f1884;
-Unk02003260A *func_020038b0(UnkStruct_02003b30 *a);
 
 class Unk02040018E {
 public:
@@ -50,6 +51,8 @@ public:
     /* 19ec */ Vec3 mUnk_19ec;
     /* 19f8 */ u8 pad_19f8[0x18];
     /* 1a10 */ Vec3 mUnk_1a10;
+    /* 1a1c */ u8 mUnk_1a1c[0x4c];
+    /* 1a68 */ Unk0205f51cC *mUnk_1a68;
 };
 
 class Unk02040018O {
@@ -324,7 +327,7 @@ Vec3 func_0205683c(Unk02040018E **a);
 Unk02040018F func_020567c4(Unk02040018E **a, Vec3 *b);
 Unk02040018G *func_02094888(Unk02003260A *a, Unk02040018R *b, Unk02040018E *c);
 void func_02058c0c(void *a, Unk02040018G *b, int c);
-void func_0202d20c(Unk02003260A *a, Unk02040018S *b, Unk02040018E *c);
+Unk02003260A *func_0202d20c(Unk02003260A *a, Unk02040018S *b, Unk02040018E *c);
 int func_0206a390(void *a, u32 b, UnkStruct_020346f0 *c, Vec3 *d, int e, int f, u16 g, u16 h, u8 i, int j);
 void func_0206f048(void *a, int b);
 void func_0206e8b8(void *a, int b);
