@@ -1,14 +1,14 @@
 #include "code_020c5344.h"
 #include "code_020c833c.h"
+#include "code_020c2540.h"
 
 extern u32 gClearImageLoadBankMask;
-u16 func_020c25cc(void);
 extern u8 *gClearImageLoadBase;
 extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GX_BeginLoadClearImage(void) {
-    u32 mask = func_020c25cc();
+    u32 mask = GX_ResetBankForClearImage();
     gClearImageLoadBankMask = mask;
     switch (mask) {
         case VRAM_BANK_B:

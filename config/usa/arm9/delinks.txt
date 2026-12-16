@@ -2688,6 +2688,10 @@ libs/NitroSDK/gx/src/vram_bank_display_setup_4.c:
     complete
     .text       start:0x020c245c end:0x020c2540
 
+libs/NitroSDK/gx/src/code_020c2540.c:
+    complete
+    .text       start:0x020c2540 end:0x020c2678
+
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_020c2678.c:
     complete

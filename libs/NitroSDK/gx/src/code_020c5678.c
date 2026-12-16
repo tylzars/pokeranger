@@ -1,11 +1,11 @@
 #include "code_020c5678.h"
+#include "code_020c2540.h"
 
 extern u32 sTexLCDCBlk1;
 extern u32 sTexLCDCBlk2;
 extern Unk020c5678 gTextureBlockTable[16];
 extern u32 sTex;
 extern u32 gTextureLoadBankMask;
-u32 func_020c25f4(void);
 void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (*callback)(u32), u32 arg);
 void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 extern u32 GXi_DmaId;
@@ -14,7 +14,7 @@ void MI_WaitDma(u32 dmaNo);
 void GX_SetBankForTex(s32 tex);
 
 void GX_BeginLoadTex(void) {
-    s32 r = func_020c25f4();
+    s32 r = GX_ResetBankForTex();
 
     gTextureLoadBankMask = r;
     sTexLCDCBlk1 = gTextureBlockTable[r].mUnk_00 << 12;

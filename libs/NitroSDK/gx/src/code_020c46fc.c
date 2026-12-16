@@ -1,20 +1,19 @@
 #include "code_020c46fc.h"
+#include "code_020c2540.h"
 
 extern u32 gBgExtPaletteLoadBaseOffset;
 extern u32 sBGExtPltt;
 extern u32 gBgExtPaletteLoadBase;
-u32 func_020c262c(void);
 void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (*callback)(u32), u32 arg);
 extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 void MI_WaitDma(u32 dmaNo);
 void GX_SetBankForBGExtPltt(s32 bgExtPltt);
-u32 func_020c2608(void);
 extern u32 sOBJExtPltt;
 extern u32 gObjExtPaletteLoadBase;
 
 void GX_BeginLoadBGExtPltt(void) {
-    s32 r = func_020c262c();
+    s32 r = GX_ResetBankForBGExtPltt();
 
     sBGExtPltt = r;
     switch (r) {
@@ -57,7 +56,7 @@ void GX_EndLoadBGExtPltt(void) {
 }
 
 void GX_BeginLoadOBJExtPltt(void) {
-    s32 r = func_020c2608();
+    s32 r = GX_ResetBankForOBJExtPltt();
 
     sOBJExtPltt = r;
     if (r == 0) {
