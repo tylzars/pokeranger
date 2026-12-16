@@ -10,6 +10,26 @@ own dump of the game; see [INSTALL.md](INSTALL.md).
 | --- | --- | --- |
 | USA | `ARGE` | `b45be8df861a8bc8e2361ff02b9b0f08c0498ac6` |
 
+## Progress
+The section below is recorded from a build (`python3 tools/configure.py`):
+`ninja report && python3 tools/progress.py update`.
+
+### USA
+<!-- progress:usa:start -->
+![USA: function bytes by module](progress/usa/treemap.svg)
+
+| Measure | Progress |
+|---|---|
+| Matched code | 7.24% (84,440 / 1,166,864 bytes) |
+| Linked code (complete units) | 4.46% (52,036 bytes) |
+| Overall accuracy (fuzzy) | 7.73% |
+| Matched functions | 836 / 7,301 |
+| Matched data | 0.00% (0 / 150,376 bytes) |
+| Linked data (complete units) | 0.00% (0 bytes) |
+
+_Last updated 2026-12-16. Over time: [graph](progress/usa/progress.svg), [`progress/usa/history.csv`](progress/usa/history.csv)._
+<!-- progress:usa:end -->
+
 ## Documentation
 - [INSTALL.md](INSTALL.md): setting up and building
 - [CONTRIBUTING.md](CONTRIBUTING.md): repository layout, naming and workflow
