@@ -1,6 +1,6 @@
 #include "main/code_02026ff0.h"
 
-void func_02026ff0(Unk02026ff0 *a, s32 b) {
+void func_02026ff0(Unk02026ff0 *a, void *b) {
     s32 i;
     s32 j;
     s32 t = 0;
@@ -19,7 +19,7 @@ void func_02026ff0(Unk02026ff0 *a, s32 b) {
             } else {
                 x = t;
             }
-            if (b == x) {
+            if ((s32) b == x) {
                 func_02007830(&p->mUnk_00, u);
             }
         }
@@ -33,7 +33,7 @@ void func_02026ff0(Unk02026ff0 *a, s32 b) {
             } else {
                 x = v;
             }
-            if (b == x) {
+            if ((s32) b == x) {
                 func_02007830(&q->mUnk_00, w);
             }
         }

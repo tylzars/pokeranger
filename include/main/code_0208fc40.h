@@ -4,7 +4,6 @@
 
 class Unk0208fc40 : public Unk020295fc {
 public:
-    /* 44 */ u8 pad_44[8];
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;

@@ -9,9 +9,9 @@ struct Unk020020d4 {
     /* 0x02 */ s16 mUnk_02;
     /* 0x04 */ s16 mUnk_04;
     /* 0x06 */ s16 mUnk_06;
-    /* 0x08 */ u16 mUnk_08;
-    /* 0x0a */ u16 mUnk_0a;
-    /* 0x0c */ u16 mUnk_0c;
+    /* 0x08 */ s16 mUnk_08;
+    /* 0x0a */ s16 mUnk_0a;
+    /* 0x0c */ s16 mUnk_0c;
     /* 0x0e */ signed char mUnk_0e;
     /* 0x0f */ u8 mUnk_0f;
 };

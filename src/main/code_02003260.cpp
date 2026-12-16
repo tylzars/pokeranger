@@ -3,6 +3,7 @@
 #include "main/code_020daa10.h"
 #include "main/code_020075cc.h"
 #include "main/code_0201c21c.h"
+#include "main/code_020021e8.h"
 
 s32 func_02003e48(Unk02003260A *a) {
     if (data_020f18b8 != 0) {

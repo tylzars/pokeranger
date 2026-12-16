@@ -1,4 +1,5 @@
 #include "main/code_020346f0.h"
+#include "main/code_02040d7c.h"
 #include "main/code_0203ffe0.h"
 
 void UnkStruct_020346f0::func_0203526c(Vec3 *p) {

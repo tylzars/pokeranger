@@ -18,7 +18,10 @@ class UnkStruct_0201d69c {
 public:
     UnkStruct_0201d69c();
     virtual ~UnkStruct_0201d69c();
-    /* 451c */ u8 mUnk_451c[0x2a08];
+    /* 451c */ u8 mUnk_451c;
+    /* 451d */ u8 mUnk_451d;
+    /* 451e */ s16 mUnk_451e;
+    /* 4520 */ u8 pad_4520[0x2a04];
 };
 
 struct UnkStruct_02074ad4C {

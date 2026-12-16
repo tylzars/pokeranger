@@ -7,7 +7,6 @@
 #include "main/code_0202a140.h"
 
 struct Unk02063924 : public Unk020295fc {
-    /* 44 */ u8 pad_44[8];
     /* 4c */ s32 mUnk_4c;
     /* 50 */ u8 mUnk_50;
     /* 51 */ u8 mUnk_51;
