@@ -8,7 +8,7 @@
 
 // non-matching: frame, regs, order: the three loads from [sp, #48], [sp, #52], [sp, #56] sit in r3, r2, r1 ahead of the
 // stores at +0xc0..+0xd0; each load is followed by its own store
-int func_0203f704(UnkStruct_020346f0 *a) {
+u16 func_0203f704(UnkStruct_020346f0 *a) {
     UnkStruct_020346f0 *v1[10];
     Vec3 v;
     s32 n;

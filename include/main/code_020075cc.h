@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02003260.h"
 
 struct Unk020075cc {
     /* 0x00 */ u16 mUnk_00;

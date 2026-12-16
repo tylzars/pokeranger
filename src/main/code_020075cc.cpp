@@ -1,4 +1,5 @@
 #include "main/code_020075cc.h"
+#include "main/code_02003260.h"
 
 Unk020075cc *func_020075fc(Unk020075cc *a) {
     func_02007590(a, 0x7fff, 31);

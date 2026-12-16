@@ -1,4 +1,5 @@
 #include "main/code_020878ac.h"
+#include "main/code_020b46d8.h"
 #include "main/code_02003260.h"
 #include "main/code_02001af4.h"
 #include "main/code_0208e938.h"
@@ -19,8 +20,6 @@ UnkStruct_0208802c::~UnkStruct_0208802c() {
     if (mUnk_1c2c != 0) {
         func_020b20b0(mUnk_1c2c);
     }
-    func_0202c23c(&mUnk_1c58);
-    func_0202c23c(&mUnk_1c30);
 }
 
 static inline s32 func_0208802c_inline(FSFile *f) {
@@ -32,7 +31,7 @@ void UnkStruct_0208802c::func_0208802c() {
     UnkStruct_0208802cC *p = (UnkStruct_0208802cC *) *(void **) ((u8 *) data_020f44bc + 0x6f38) + mUnk_14;
     FSFile f;
     u32 n;
-    void *u;
+    const u8 *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;

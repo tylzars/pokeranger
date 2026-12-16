@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0202c330.h"
 #include "file_archive_access_7.h"
 #include "main/unk_types.h"
 #include "main/code_02001af4.h"
@@ -55,7 +56,7 @@ struct UnkStruct_0208802cC {
 
 struct UnkStruct_020e89dc {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ void *mUnk_04;
+    /* 04 */ const u8 *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
@@ -178,8 +179,9 @@ public:
     /* 428 */ u8 mUnk_0428[0x1800];
     /* 1c28 */ void *mUnk_1c28;
     /* 1c2c */ void *mUnk_1c2c;
-    /* 1c30 */ u8 mUnk_1c30[0x28];
-    /* 1c58 */ u8 mUnk_1c58[0x2c];
+    /* 1c30 */ Unk0202c330 mUnk_1c30;
+    /* 1c58 */ Unk0202c330 mUnk_1c58;
+    /* 1c80 */ u8 pad_1c80[0x4];
     /* 1c84 */ void *mUnk_1c84;
     /* 1c88 */ UnkStruct_0208802cB *mUnk_1c88[22];
     /* 1ce0 */ u8 mUnk_1ce0[0x804];
@@ -217,7 +219,6 @@ public:
 };
 
 // callees without a header yet
-void func_0202c23c(void *a);
 void func_02029f10(void *a, s32 b, s32 c);
 s32 func_02029ef4(void *a);
 void func_0208e6e0(void *a, s32 b, s32 c);
@@ -232,7 +233,6 @@ void func_0202b5c8(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_0202b708(void *a, void *b, s32 c, s32 d);
 void func_020b44a0(void *a, void *b, s32 c);
 u32 func_020b4554(void *a);
-void func_020b46d8(void *a, void *b);
 void DC_FlushRange(const void *a, u32 b);
 
 extern UnkStruct_020e89dc data_020e89dc[];

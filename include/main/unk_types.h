@@ -190,7 +190,9 @@ typedef struct Unk020f194c {
     /* 04 */ u8 pad_04[0xc];
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
-    /* 14 */ u8 pad_14[0x14];
+    /* 14 */ u8 pad_14[0x4];
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 pad_1c[0xc];
     /* 28 */ s16 mUnk_28;
     /* 2a */ s16 mUnk_2a;
 } Unk020f194c;

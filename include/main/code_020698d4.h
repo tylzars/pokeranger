@@ -32,7 +32,10 @@ typedef struct Unk020698d4_Q {
     /* 14 */ u8 mUnk_14[0x3a - 0x14];
     /* 3a */ u8 mUnk_3a;
     /* 3b */ u8 mUnk_3b[5];
-    /* 40 */ u8 mUnk_40[4];
+    /* 40 */ u8 mUnk_40;
+    /* 41 */ u8 mUnk_41_0 : 7;
+    /* 41 */ u8 mUnk_41_7 : 1;
+    /* 42 */ u8 mUnk_42[2];
     /* 44 */ u16 mUnk_44;
     /* 46 */ u8 mUnk_46[2];
     /* 48 */ s32 mUnk_48;
@@ -47,7 +50,6 @@ typedef struct Unk020698d4_R {
     /* 08 */ Vec3 mUnk_08;
 } Unk020698d4_R;
 
-void func_0206e734(Unk020698d4_Q *a, Unk020698d4_P *b);
 s32 func_020b11c4(void);
 void func_02067214(Unk020698d4_R *r, void *a, Vec3 *b, s32 c, u8 d, s32 e, Unk02003260A *f, s32 g, u16 h, s32 i, s32 j,
                    s32 k, u8 l);
