@@ -4,7 +4,7 @@
 
 struct Unk020079b0 {
     /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u8 pad_04[4];
+    /* 0x04 */ u8 *mUnk_04;
     /* 0x08 */ u8 mUnk_08;
     /* 0x09 */ u8 pad_09;
     /* 0x0a */ s16 mUnk_0a;

@@ -1,4 +1,5 @@
 #include "main/code_02007bc4.h"
+#include "main/code_0200f410.h"
 #include "code_020c1504.h"
 #include "fixed_vector_math_4.h"
 
@@ -200,8 +201,8 @@ s32 UnkStruct_02007bc4::func_0200828c() {
     return func_0200e998(this);
 }
 
-s32 UnkStruct_02007bc4::func_0200827c() {
-    return func_0200fb18(this, 10);
+void UnkStruct_02007bc4::func_0200827c() {
+    func_0200fb18(this, 10);
 }
 
 s32 UnkStruct_02007bc4::func_02008238() {

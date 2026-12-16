@@ -13,6 +13,9 @@ struct Unk0206450c {
 };
 
 struct Unk0206450cB {
+    Unk0206450cB() {
+        mUnk_00 = 0;
+    }
     /* 0x00 */ Unk0206450c *mUnk_00;
 };
 

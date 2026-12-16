@@ -64,7 +64,7 @@ public:
     void func_02008194();
     s32 func_0200820c(s32 param_1);
     s32 func_02008238();
-    s32 func_0200827c();
+    void func_0200827c();
     s32 func_0200828c();
     void func_02008298(s32 param_1);
     void func_020082d4();
@@ -113,32 +113,18 @@ extern UnkStruct_T data_020dcd62[];
 extern UnkStruct_T data_020dcd63[];
 
 void func_020117f4();
-void func_0200ff9c(UnkStruct_02007bc4 *param_1);
-void func_0200fda4(UnkStruct_02007bc4 *param_1);
 s32 func_020583fc(void *param_1, Vec3 *param_2);
 s32 func_02010fdc();
 void func_0200e9dc(UnkStruct_02007bc4 *param_1);
-s32 func_0200fb18(UnkStruct_02007bc4 *param_1, s32 param_2);
 s32 func_0200e998(UnkStruct_02007bc4 *param_1);
-void func_020102b4(UnkStruct_02007bc4 *param_1);
-void func_02010114(UnkStruct_02007bc4 *param_1);
 void func_0200f29c(UnkStruct_02007bc4 *param_1, Unk02003260A *param_2);
-void func_0200f410(UnkStruct_02007bc4 *param_1);
-void func_0201044c(UnkStruct_02007bc4 *param_1);
 void func_0200dc84(UnkStruct_02007bc4 *param_1);
-void func_0200f50c(UnkStruct_02007bc4 *param_1);
 void func_0200f3a0(UnkStruct_02007bc4 *param_1);
-void func_020102f4(UnkStruct_02007bc4 *param_1, s32 param_2, s32 param_3);
 void func_02014094(UnkStruct_02007bc4 *param_1, s32 param_2);
 void func_0200eb30(UnkStruct_02007bc4 *param_1, Vec3 *param_2);
 void func_0200ebf4(UnkStruct_02007bc4 *param_1);
 s32 func_020b1228(Vec3 *param_1);
 Vec3 *func_020b13b4(Vec3 *param_1, s32 param_2);
-
-void func_0200f8f8(UnkStruct_02007bc4 *param_1, Vec3 *param_2, s32 param_3);
-void func_0200f9dc(UnkStruct_02007bc4 *param_1, Vec3 *param_2, s32 param_3);
-void func_0200f984(UnkStruct_02007bc4 *param_1);
-void func_0200fa74(UnkStruct_02007bc4 *param_1);
 
 #pragma thumb on
 s32 func_02017af0(Unk02017a30 *param_1, Unk02003260A *param_2);

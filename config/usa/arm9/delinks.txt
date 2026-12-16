@@ -444,6 +444,10 @@ src/main/code_0200e998.cpp:
     .text       start:0x0200e998 end:0x0200f410
 
 // provisional: file name and boundaries
+src/main/code_0200f410.cpp:
+    .text       start:0x0200f410 end:0x0201082c
+
+// provisional: file name and boundaries
 src/main/code_020111fc.cpp:
     .text       start:0x020111fc end:0x020117bc
 

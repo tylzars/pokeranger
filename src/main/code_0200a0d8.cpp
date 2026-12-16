@@ -1,4 +1,5 @@
 #include "main/code_0200a0d8.h"
+#include "main/code_0200f410.h"
 #include "code_020c1734.h"
 #include "fixed_vector_math_4.h"
 #include "code_020c1b28.h"
@@ -366,8 +367,9 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         case 39:
             mUnk_600 = 0;
             if (func_02011c64(this) != 0) {
-                if (*(u16 *) ((u8 *) mUnk_62c + mUnk_704 * 12 + 0x6c) > 0) {
-                    func_0200facc(this);
+                u32 c = *(u16 *) ((u8 *) mUnk_62c + mUnk_704 * 12 + 0x6c);
+                if (c > 0) {
+                    func_0200facc(this, c);
                 } else {
                     func_02010114(this);
                 }
