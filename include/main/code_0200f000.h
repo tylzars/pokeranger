@@ -14,3 +14,4 @@ void func_0200f8b8(UnkStruct_02007bc4 *a);
 void func_0200f5d4(UnkStruct_02007bc4 *a);
 void func_0200f4cc(UnkStruct_02007bc4 *a);
 void func_0200fbd8(UnkStruct_02007bc4 *a);
+void func_0200fcb8(UnkStruct_02007bc4 *a);

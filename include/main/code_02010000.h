@@ -12,3 +12,4 @@ void func_02010060(UnkStruct_02007bc4 *a);
 void func_0201001c(UnkStruct_02007bc4 *a);
 void func_02010534(Unk02003260I *a);
 void func_020104e4(Unk02003260I *a);
+void func_02010b58(UnkStruct_02007bc4 *a);

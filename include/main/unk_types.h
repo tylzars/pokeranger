@@ -136,9 +136,18 @@ typedef struct Unk020f18b4C {
     /* 08 */ s32 mUnk_08;
 } Unk020f18b4C;
 
+typedef struct Unk020f18b4D {
+    /* 00 */ u8 pad_00[0xc];
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
+} Unk020f18b4D;
+
 typedef struct Unk020f18b4B {
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ Unk020f18b4C *mUnk_14;
+    /* 18 */ u8 mUnk_18[0x4];
+    /* 1c */ Unk020f18b4D *mUnk_1c;
+    /* 20 */ u8 *mUnk_20;
 } Unk020f18b4B;
 
 typedef struct Unk020f18b4 {
@@ -2064,7 +2073,7 @@ public:
 
 class UnkStruct_02013910 : public UnkStruct_020b7ac8 {
 public:
-    UnkStruct_02013910(s32 a);
+    UnkStruct_02013910(s32 a = 0);
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
