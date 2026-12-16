@@ -850,8 +850,8 @@ func_02019100 kind:function(thumb,size=0x24) addr:0x02019100
 func_02019124 kind:function(thumb,size=0x20) addr:0x02019124
 func_02019144 kind:function(thumb,size=0x20) addr:0x02019144
 func_02019164 kind:function(thumb,size=0xa4) addr:0x02019164
-_Z13func_02019208v kind:function(thumb,size=0x4) addr:0x02019208
-_Z13func_0201920cv kind:function(thumb,size=0x4) addr:0x0201920c
+_Z13func_02019208P11Unk02019218j kind:function(thumb,size=0x4) addr:0x02019208
+_Z13func_0201920cP11Unk02019218j kind:function(thumb,size=0x4) addr:0x0201920c
 func_02019210 kind:function(thumb,size=0x2) addr:0x02019210
 func_02019214 kind:function(thumb,size=0x2) addr:0x02019214
 _Z13func_02019218P11Unk02019218j kind:function(thumb,size=0x38) addr:0x02019218
@@ -4343,7 +4343,7 @@ func_02099388 kind:function(thumb,size=0x8) addr:0x02099388
 func_02099390 kind:function(thumb,size=0x74) addr:0x02099390
 _Z13func_02099404P18UnkStruct_0209a610 kind:function(thumb,size=0x73c) addr:0x02099404
 func_02099b40 kind:function(thumb,size=0x40) addr:0x02099b40
-_Z13func_02099b80P11Unk02099b80ii kind:function(thumb,size=0x56) addr:0x02099b80
+_Z13func_02099b80P18UnkStruct_0209a610ii kind:function(thumb,size=0x56) addr:0x02099b80
 func_02099bd8 kind:function(thumb,size=0xb8) addr:0x02099bd8
 _Z13func_02099c90P11Unk02099c90hh kind:function(thumb,size=0x2e) addr:0x02099c90
 func_02099cc0 kind:function(thumb,size=0x54) addr:0x02099cc0
@@ -4436,7 +4436,7 @@ _Z13func_0209cfd4P18UnkStruct_020a2fb4i kind:function(thumb,size=0x92c) addr:0x0
 .L_0209d8da kind:label(thumb) addr:0x0209d8da local
 _Z13func_0209d900P18UnkStruct_020a2fb4 kind:function(thumb,size=0x6a0) addr:0x0209d900
 _Z13func_0209dfa0P18UnkStruct_020a2fb4i kind:function(thumb,size=0x6d4) addr:0x0209dfa0
-func_0209e674 kind:function(thumb,size=0xb34) addr:0x0209e674
+_Z13func_0209e674P18UnkStruct_020a2fb4i kind:function(thumb,size=0xb34) addr:0x0209e674
 .L_0209f16a kind:label(thumb) addr:0x0209f16a
 .L_0209f17a kind:label(thumb) addr:0x0209f17a local
 func_0209f1a8 kind:function(thumb,size=0x104) addr:0x0209f1a8
@@ -4446,7 +4446,7 @@ func_0209f4f0 kind:function(thumb,size=0xe4) addr:0x0209f4f0
 func_0209f5d4 kind:function(thumb,size=0x134) addr:0x0209f5d4
 func_0209f708 kind:function(thumb,size=0x120) addr:0x0209f708
 func_0209f828 kind:function(thumb,size=0x58) addr:0x0209f828
-func_0209f880 kind:function(thumb,size=0x864) addr:0x0209f880
+_Z13func_0209f880P18UnkStruct_020a2fb4 kind:function(thumb,size=0x864) addr:0x0209f880
 .L_020a00d2 kind:label(thumb) addr:0x020a00d2 local
 .L_020a00d4 kind:label(thumb) addr:0x020a00d4 local
 func_020a00e4 kind:function(thumb,size=0xf4) addr:0x020a00e4

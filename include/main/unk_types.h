@@ -178,7 +178,9 @@ typedef struct Unk020f18b4 {
     /* 084 */ u32 mUnk_084[1][32];
     /* 104 */ u8 pad_104[0x30];
     /* 134 */ Unk020f18b4B *mUnk_134;
-    /* 138 */ u8 pad_138[0x14];
+    /* 138 */ u8 pad_138[0xc];
+    /* 144 */ u8 *mUnk_144;
+    /* 148 */ u8 pad_148[0x4];
     /* 14c */ void *mUnk_14c;
     /* 150 */ void *mUnk_150;
     /* 154 */ void *mUnk_154;
@@ -380,7 +382,9 @@ typedef struct Unk020f4724 {
     /* 0a0 */ s32 mUnk_0a0;
     /* 0a4 */ s32 mUnk_0a4;
     /* 0a8 */ void *mUnk_0a8;
-    /* 0ac */ u8 pad_0ac[0x60];
+    /* 0ac */ u8 pad_0ac[0x8];
+    /* 0b4 */ u8 mUnk_0b4;
+    /* 0b5 */ u8 pad_0b5[0x57];
     /* 10c */ void *mUnk_10c;
     /* 110 */ u8 pad_110[0x14];
     /* 124 */ void *mUnk_124;
@@ -3767,7 +3771,9 @@ public:
     /* 52 */ u8 mUnk_52;
     /* 53 */ u8 mUnk_53;
     /* 54 */ u8 mUnk_54;
-    /* 55 */ u8 pad_55[0x5];
+    /* 55 */ u8 mUnk_55;
+    /* 56 */ u8 mUnk_56;
+    /* 57 */ u8 pad_57[0x3];
     /* 5a */ u8 mUnk_5a;
     /* 5b */ u8 mUnk_5b;
     /* 5c */ void *mUnk_5c;

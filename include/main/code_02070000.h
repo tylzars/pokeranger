@@ -8,3 +8,6 @@ void func_02070aac(Unk020f4724 *a, s32 b, s32 c, s32 d, s32 e);
 void func_020707c8(Unk020f4724 *a);
 int func_020708b0(Unk020f4724 *a);
 void func_02070878(Unk020f4724 *a, s32 b);
+void func_020709e4(Unk020f4724 *a, s32 b, s32 c, s32 d, s32 e);
+void func_02070c4c(Unk020f4724 *a, s32 b);
+void func_02070950(Unk020f4724 *a);

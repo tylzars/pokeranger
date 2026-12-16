@@ -105,11 +105,19 @@ public:
 };
 
 struct UnkStruct_020a2fb4 {
-    /* 0x00 */ u8 mUnk_00[0x28];
+    /* 0x00 */ u8 mUnk_00[0x8];
+    /* 0x08 */ void *mUnk_08;
+    /* 0x0c */ u8 mUnk_0c[0x1c];
     /* 0x28 */ s32 mUnk_28;
     /* 0x2c */ u8 mUnk_2c[8];
     /* 0x34 */ s32 mUnk_34[75];
     /* 0x160 */ s32 mUnk_160;
+    /* 0x164 */ s32 mUnk_164;
+    /* 0x168 */ u8 mUnk_168[0x28];
+    /* 0x190 */ UnkStruct_0209a610 *mUnk_190;
+    /* 0x194 */ u8 mUnk_194[0x4];
+    /* 0x198 */ s32 mUnk_198;
+    /* 0x19c */ s32 mUnk_19c;
 };
 
 extern s16 data_020df688[];
