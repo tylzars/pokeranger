@@ -224,33 +224,9 @@ UnkStruct_02074ad4::~UnkStruct_02074ad4() {
     func_0201d5a8(*this);
     func_020b6714(data_020f5008, 0x56, 1);
     func_0208da60(&mUnk_a2dc);
-    func_0208fbf8(&mUnk_95f8);
 }
 
-// non-matching: regs: the halfword stores of 24 and 19 use r1, not r2 (3 words)
 UnkStruct_02074ad4::UnkStruct_02074ad4() : mUnk_8748(0), mUnk_874c(0), mUnk_8750(0), mUnk_8778(0) {
-    UnkStruct_02074ad4D *d;
-
-    d = &mUnk_95f8;
-    func_0208fffc(&d->mUnk_0c24);
-    d->mUnk_0c90 = 0;
-    d->mUnk_0c94 = 0;
-    d->mUnk_0c98 = 0;
-    d->mUnk_0c9c = 0;
-    d->mUnk_0ca0 = 0;
-    d->mUnk_0ca4 = 0;
-    d->mUnk_0ca8 = 0;
-    d->mUnk_0caa = 0;
-    d->mUnk_0cac = 0;
-    d->mUnk_0cb0 = 0;
-    d->mUnk_0cb4 = 0;
-    d->mUnk_0cb8 = 0;
-    d->mUnk_0cba = 0;
-    d->mUnk_0cbc = 0;
-    d->mUnk_0cbe = 0;
-    d->mUnk_0cc0 = 0;
-    d->mUnk_0cc1 = 0;
-    d->mUnk_0cc4 = 0;
     mUnk_a2c0 = 0;
     mUnk_a2c4 = 0;
     mUnk_a2c8 = 0;

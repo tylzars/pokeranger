@@ -134,7 +134,7 @@ alias _Z13func_0208e19cPv func_0208e19c 0
 alias _Z13func_0208e468Pvssii func_0208e468 0
 alias _Z13func_0208e6f4Pv _Z13func_0208e6f4P18UnkStruct_0208e818 0
 alias _Z13func_0208e818Pvi func_0208e818 0
-alias _Z13func_0208fbf8Pv func_0208fbf8 0
+alias _Z13func_0208fbf8Pv _ZN18UnkStruct_0208fbf8D1Ev 0
 alias _Z13func_0208fd3cPvii _Z13func_0208fd3cP11Unk0208fc40ii 0
 alias _Z13func_0208fffcPv _ZN18UnkStruct_0208fffcC1Et 0
 alias _Z13func_02096640Pv _ZN11Unk02096248D1Ev 0
@@ -199,7 +199,7 @@ alias func_0201a5c8 _Z13func_0201a5c8P11Unk0201a5c8jj 0
 alias func_0201a62c _Z13func_0201a62cP11Unk0201a5c8j 0
 alias func_0201c968 _Z13func_0201c968Pv 0
 alias func_0201c970 _Z13func_0201c970Pv 0
-alias func_0201cf50 _Z13func_0201cf50P11Unk0201cf50 0
+alias func_0201cf50 _Z13func_0201cf50P12Unk0201c9c4B 0
 alias func_0201d5a8 _Z13func_0201d5a8R18UnkStruct_0201d69c 0
 alias func_020200cc _Z13func_020200ccPvi 0
 alias func_0202025c _Z13func_0202025cP18UnkStruct_02074ad4 0
@@ -230,9 +230,9 @@ alias func_0202ac2c _Z13func_0202ac2cPji 0
 alias func_0202ac44 _Z13func_0202ac44Pj 0
 alias func_0202acd0 _Z13func_0202acd0P12Unk020f1984CPi 0
 alias func_0202b680 _Z13func_0202b680P11Unk0202b680 0
-alias func_0202b6cc _Z13func_0202b6ccP11Unk0202b6cct 0
-alias func_0202b6e0 _Z13func_0202b6e0P11Unk0202b6cct 0
-alias func_0202b6f4 _Z13func_0202b6f4P11Unk0202b6cct 0
+alias func_0202b6cc _Z13func_0202b6ccP11Unk0202ba08t 0
+alias func_0202b6e0 _Z13func_0202b6e0P11Unk0202ba08t 0
+alias func_0202b6f4 _Z13func_0202b6f4P11Unk0202ba08t 0
 alias func_0202b990 _Z13func_0202b990P11Unk0202b990i 0
 alias func_0202b99c _Z13func_0202b99cP11Unk0202b990i 0
 alias func_0202bbb0 _Z13func_0202bbb0P11Unk0202bbb0Pv 0
@@ -385,10 +385,10 @@ alias func_02030f0c _ZN18UnkStruct_0203041c13func_02030f0cEP4Vec3 0
 alias func_02031034 _ZN18UnkStruct_0203041c13func_02031034Ev 0
 
 alias _Z13DC_FlushRangePKvj DC_FlushRange 0
-alias _Z13func_0201cf50v _Z13func_0201cf50P11Unk0201cf50 0
-alias _Z13func_0202b5c8Pviiii func_0202b5c8 0
+alias _Z13func_0201cf50v _Z13func_0201cf50P12Unk0201c9c4B 0
+alias _Z13func_0202b5c8Pviiii _Z13func_0202b5c8P11Unk0202ba08jttt 0
 alias _Z13func_0202b688PvS_ _Z13func_0202b688P11Unk0202ba08Pv 0
-alias _Z13func_0202b708PvS_ii func_0202b708 0
+alias _Z13func_0202b708PvS_ii _Z13func_0202b708P11Unk0202ba08P12Unk0202ba08Bjii 0
 alias _Z13func_0208cca4Pviiii func_0208cca4 0
 alias _Z13func_0208e6e0Pvii func_0208e6e0 0
 alias _Z13func_0208e8bcPv _Z13func_0208e8bcP18UnkStruct_0208eebc 0
@@ -400,7 +400,7 @@ alias _Z13func_0208eac8Pvi _Z13func_0208eac8P18UnkStruct_0208eebci 0
 alias _Z13func_0208ee58Pviiiii func_0208ee58 0
 alias _Z13func_02096468PvS_ _Z13func_02096468P11Unk02096248P12Unk02096248B 0
 alias _Z13func_02096524Pv _Z13func_02096524P11Unk02096248 0
-alias _Z13func_02096594PvS_ func_02096594 0
+alias _Z13func_02096594PvS_ _Z13func_02096594P11Unk02096248Pt 0
 alias _Z13func_020965e8Pvii _Z13func_020965e8P11Unk02096248hh 0
 alias _Z13func_020965f8Pvii _Z13func_020965f8P11Unk02096248hh 0
 alias _Z13func_02096608Pviii _Z13func_02096608P11Unk02096248hhh 0
@@ -424,7 +424,6 @@ alias _ZN18UnkStruct_0202c2e0C1Ev _ZN11Unk0202c330C1Et 0
 alias _ZN18UnkStruct_0202c2e0D1Ev _ZN11Unk0202c330D1Ev 0
 alias _ZN18UnkStruct_0208802cC2Ev func_020883b0 0
 alias _ZN18UnkStruct_0208eebcD1Ev func_0208ee74 0
-alias _ZN18UnkStruct_0208fbf8D1Ev func_0208fbf8 0
 alias _ZN18UnkStruct_020b7b10D1Ev _ZN18UnkStruct_020b7ac8C2Ev 0
 alias func_020878ac _ZN18UnkStruct_020878ac13func_020878acEv 0
 alias func_020878cc _ZN18UnkStruct_020878ac13func_020878ccEv 0
@@ -499,7 +498,6 @@ alias func_02087dbc _ZN18UnkStruct_02087a38C1Ev 0
 alias _Z13func_0206549cPvi _Z13func_0206549cP12Unk0206549cBi 0
 alias _Z13func_02067214P13Unk020698d4_RPvP4Vec3ihiP12Unk02003260Aitiiih func_02067214 0
 alias _Z13func_02067418PvS_i func_02067418 0
-alias _Z13func_02067d10P11Unk02068fa4 func_02067d10 0
 alias _Z13func_0206e29cP13Unk020698d4_N _Z13func_0206e29cP12Unk020655e0B 0
 alias _Z13func_0206ec18PvP4Vec3 _Z13func_0206ec18P12Unk020655e0CP4Vec3 0
 alias _Z13func_020b11e8ii _Z13func_020b11e8jj 0
@@ -922,7 +920,7 @@ alias func_020058f0 _Z13func_020058f0P12Unk02003260Ai 0
 alias func_0201c9a8 _Z13func_0201c9a8P11Unk0201c9c4ijj 0
 alias func_0201c9b8 _Z13func_0201c9b8P11Unk0201c9c4ijj 0
 alias func_02020294 _Z13func_02020294Pvi 0
-alias func_0202b7d4 _Z13func_0202b7d4P11Unk0202b7d4 0
+alias func_0202b7d4 _Z13func_0202b7d4P11Unk0202ba08 0
 alias func_0202b9a8 _Z13func_0202b9a8P11Unk0202ba08jii 0
 alias func_0202c23c _ZN11Unk0202c330D1Ev 0
 alias func_0203bb90 _Z13func_0203bb90P18UnkStruct_020346f0 0
@@ -1027,7 +1025,7 @@ alias func_02029de4 _Z13func_02029de4P11Unk020295fc 0
 alias func_0202a160 _ZN11Unk020295fcD2Ev 0
 alias func_0202a208 _ZN11Unk020295fcD0Ev 0
 alias func_0202a2b8 _ZN11Unk020295fcD1Ev 0
-alias func_0202b89c _Z13func_0202b89cP11Unk0202b89cj 0
+alias func_0202b89c _Z13func_0202b89cP11Unk0202ba08j 0
 alias func_0203bf48 _Z13func_0203bf48P18UnkStruct_020346f0 0
 alias func_02044e20 _Z13func_02044e20P11Unk02044bd4PiP4Vec3S1_ 0
 alias func_02062718 _Z13func_02062718P11Unk02062244i 0
@@ -1068,4 +1066,20 @@ alias _Z13func_020100d8P18UnkStruct_02007bc4 func_020100d8 0
 alias _Z13func_02011fb8P18UnkStruct_02007bc4 func_02011fb8 0
 alias func_0200d250 _Z13func_0200d250P18UnkStruct_02007bc4 0
 alias func_0200e164 _Z13func_0200e164P18UnkStruct_02007bc4i 0
+
+alias func_02004f54 _Z13func_02004f54P12Unk02003260Ai 0
+alias func_020050cc _Z13func_020050ccP12Unk02003260Ai 0
+alias func_0201c184 _Z13func_0201c184PvP11Unk0201c184 0
+alias func_0201d528 _Z13func_0201d528P18UnkStruct_0201d69ci 0
+alias func_0202a088 _Z13func_0202a088P11Unk020295fciji 0
+alias func_0202b5c8 _Z13func_0202b5c8P11Unk0202ba08jttt 0
+alias func_0202b708 _Z13func_0202b708P11Unk0202ba08P12Unk0202ba08Bjii 0
+alias func_0203ff9c _Z13func_0203ff9cP12Unk0206a318CP18UnkStruct_020346f0jP4Vec3S4_S4_t 0
+alias func_020452c4 _Z13func_020452c4P11Unk02044bd4 0
+alias func_02057ffc _Z13func_02057ffcPiP12Unk02040018EP4Vec3 0
+alias func_02067d10 _Z13func_02067d10P11Unk02068fa4 0
+alias func_0208fb60 _ZN18UnkStruct_0208fbf813func_0208fb60Ev 0
+alias func_0208fbf8 _ZN18UnkStruct_0208fbf8D1Ev 0
+alias func_02096594 _Z13func_02096594P11Unk02096248Pt 0
+alias func_020b5f7c _Z13func_020b5f7cP11Unk020b60f8ij 0
 alias data_020f1694 SDK_OVERLAY_DIGEST_END 0

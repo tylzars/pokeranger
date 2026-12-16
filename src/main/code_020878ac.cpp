@@ -74,7 +74,7 @@ void UnkStruct_0208802c::func_0208802c() {
     func_02096468(&mUnk_0404, g->mUnk_00);
     func_02096608(&mUnk_0404, 3, 2, 1);
     mUnk_0404.mUnk_00 &= ~2;
-    void *t = func_02097f74(data_020f474c, 5, p->mUnk_04);
+    u16 *t = func_02097f74(data_020f474c, 5, p->mUnk_04);
     func_020965f8(&mUnk_0404, 0, 0);
     func_020965e8(&mUnk_0404, 0, 3);
     func_02096524(&mUnk_0404);
@@ -92,7 +92,7 @@ void UnkStruct_0208802c::func_0208802c() {
 UnkStruct_02087a38::UnkStruct_02087a38() : mUnk_24e4(0), mUnk_2510(0, 3) {
     Unk020b4f84 a;
     FSFile f;
-    void *b;
+    Unk0202ba08B *b;
     mUnk_40a1 = 0;
     mUnk_40a2 = 0;
     func_020b5124(&a);
@@ -102,11 +102,11 @@ UnkStruct_02087a38::UnkStruct_02087a38() : mUnk_24e4(0), mUnk_2510(0, 3) {
     func_020b44a0(&f, mUnk_24e4, 0);
     DC_FlushRange(mUnk_24e4, func_020b4554(&f));
     func_020b5148(&a, mUnk_24e4, func_020b4554(&f));
-    b = func_020b4fb0(&a, data_020eb568);
-    func_0202b6f4((Unk0202b6cc *) &mUnk_24e8, 0x400);
+    b = (Unk0202ba08B *) func_020b4fb0(&a, data_020eb568);
+    func_0202b6f4(&mUnk_24e8, 0x400);
     func_0202b688(&mUnk_24e8, &mUnk_1ce0[2]);
     func_0202b5c8(&mUnk_24e8, 1, 0x2c00, 0x20, 0x400);
-    func_0202b708(&mUnk_24e8, b, 1, 0);
+    func_0202b708(&mUnk_24e8, b, 1, 0, 0);
     if (func_0208802c_inline(&f) != 0) {
         FS_CloseFile(&f);
     }

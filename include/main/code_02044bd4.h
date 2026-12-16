@@ -2,12 +2,36 @@
 
 #include "types.h"
 
+struct Unk02003260A;
+struct Unk02007048;
+
+struct Unk02044bd4D {
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[4];
+};
+
+struct Unk02044bd4B {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[6];
+    /* 08 */ Unk02044bd4D *mUnk_08;
+};
+
+struct Unk02044bd4C {
+    /* 00 */ Unk02007048 *mUnk_00;
+    /* 04 */ u8 pad_04[0x24];
+};
+
 struct Unk02044bd4 {
-    /* 00 */ u8 pad_00[0x64];
+    /* 00 */ Unk02044bd4B *mUnk_00;
+    /* 04 */ Unk02003260A *mUnk_04;
+    /* 08 */ u8 pad_08[0x58];
+    /* 60 */ s32 mUnk_60;
     /* 64 */ u8 mUnk_64;
     /* 65 */ u8 mUnk_65;
     /* 66 */ u8 pad_66[0x2e];
     /* 94 */ Vec3 mUnk_94[32];
+    /* 214 */ Unk02044bd4C mUnk_214[1];
 };
 
 Vec3 *func_02044bd4(Unk02044bd4 *a);

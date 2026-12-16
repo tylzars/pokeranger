@@ -5241,7 +5241,8 @@ extern Unk020f88e0 *fsi_default_dma_no;
 typedef struct Unk020f9e4c Unk020f9e4c;
 extern Unk020f9e4c *data_020f9e4c;
 
-typedef struct Unk020f18c4 Unk020f18c4;
+struct Unk0201d38c;
+typedef struct Unk0201d38c Unk020f18c4;
 
 struct Unk020295fc;
 

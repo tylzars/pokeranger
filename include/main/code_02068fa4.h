@@ -4,6 +4,7 @@
 #include "main/code_020b2bb8.h"
 #include "main/code_020655e0.h"
 #include "main/code_0206549c.h"
+#include "main/code_0206b4ac.h"
 #include "matrix_3x3_basic_3.h"
 #include "code_020c1750.h"
 #include "fixed_vector_math_4.h"
@@ -34,10 +35,19 @@ typedef struct Unk02068fa4_B {
 } Unk02068fa4_B;
 
 typedef struct Unk02068fa4 {
-    /* 00 */ u8 mUnk_00[0x38];
+    /* 00 */ u8 mUnk_00[0x34];
+    /* 34 */ u8 mUnk_34;
+    /* 35 */ u8 mUnk_35;
+    /* 36 */ u8 mUnk_36[2];
     /* 38 */ u16 mUnk_38;
     /* 3a */ u8 mUnk_3a[2];
     /* 3c */ Unk02068fa4_B mUnk_3c;
+    /* 6c */ u8 pad_6c[0x44];
+    /* b0 */ u8 mUnk_b0;
+    /* b1 */ u8 pad_b1[3];
+    /* b4 */ s32 mUnk_b4[4];
+    /* c4 */ u8 pad_c4[0x6c];
+    /* 130 */ Unk0206b4acB mUnk_130;
 } Unk02068fa4;
 
 typedef struct Unk02068fa4_E {
@@ -113,7 +123,6 @@ extern u8 data_020e843c[];
 
 BOOL func_02007818(void *a);
 Unk02068fa4_L func_02067418(void *a, void *b, s32 c);
-void func_02067d10(Unk02068fa4 *a);
 extern "C" s32 _u32_div_f(s32 a, s32 b);
 void func_020695b0(s32 a, s32 b, Vec3 *c);
 

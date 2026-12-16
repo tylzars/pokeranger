@@ -1,10 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0201c9c4.h"
 
-struct Unk0201cf50 {
-    /* 0x0 */ u8 pad_00[4];
-    /* 0x4 */ u32 mUnk_04;
-};
+typedef Unk0201c9c4B Unk0201cf50;
 
 u32 func_0201cf50(Unk0201cf50 *a);

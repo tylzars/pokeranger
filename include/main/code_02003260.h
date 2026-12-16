@@ -217,7 +217,7 @@ struct Unk02003260A {
     virtual void vfunc_118();
     virtual void vfunc_11c();
     virtual void vfunc_120();
-    virtual void vfunc_124();
+    virtual Vec3 vfunc_124();
     virtual void vfunc_128(Vec3 *a);
     virtual void vfunc_12c();
     virtual Vec3 *vfunc_130();
@@ -297,12 +297,14 @@ struct Unk02003260A {
     /* 0x413 */ u8 pad_413;
     /* 0x414 */ s32 mUnk_414;
     /* 0x418 */ u32 mUnk_418;
-    /* 0x41c */ s16 mUnk_41c;
+    /* 0x41c */ u16 mUnk_41c;
     /* 0x41e */ u8 mUnk_41e;
     /* 0x41f */ u8 mUnk_41f;
     /* 0x420 */ Unk020075cc mUnk_420;
     /* 0x434 */ Unk020075cc mUnk_434;
-    /* 0x448 */ u8 mUnk_448[0x3];
+    /* 0x448 */ u8 mUnk_448;
+    /* 0x449 */ u8 mUnk_449;
+    /* 0x44a */ u8 mUnk_44a;
     /* 0x44b */ u8 mUnk_44b;
     /* 0x44c */ s32 mUnk_44c;
     /* 0x450 */ s32 mUnk_450;

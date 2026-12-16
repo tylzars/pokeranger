@@ -113,7 +113,7 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
             r = (u16 *) func_0202b99c((Unk0202b990 *) a, i);
         }
         for (j = 0; j < f; j++) {
-            y = a->mUnk_0c->mUnk_00->mUnk_00;
+            y = (*a->mUnk_0c)->mUnk_00;
             r[j] = e[k++] + ((y >> 5) << 12) + (func_0201cf50(a->mUnk_08) >> 5);
         }
         if (i >= v1[0]) {
