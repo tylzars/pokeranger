@@ -112,7 +112,9 @@ struct Unk0203f27cB {
     /* 0x06 */ signed char mUnk_06;
     /* 0x07 */ signed char mUnk_07;
     /* 0x08 */ u8 mUnk_08;
-    /* 0x09 */ u8 pad_09[3];
+    /* 0x09 */ s8 mUnk_09;
+    /* 0x0a */ s8 mUnk_0a;
+    /* 0x0b */ s8 mUnk_0b;
     /* 0x0c */ s16 mUnk_0c;
     /* 0x0e */ u8 pad_0e[2];
     /* 0x10 */ u16 mUnk_10;

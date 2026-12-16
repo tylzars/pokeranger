@@ -52,7 +52,7 @@ Unk02040018G *func_020400c8(UnkStruct_020346f0 *a, int b, Vec3 *c) {
     return r;
 }
 
-void func_02040140(UnkStruct_020346f0 *a, int b, Vec3 *c, int d) {
+UnkStruct_020346f0 *func_02040140(UnkStruct_020346f0 *a, int b, Vec3 *c, int d) {
     Unk02040018C *x = (Unk02040018C *) a;
     Unk02040018S s;
     s.mUnk_00 = b;
@@ -69,8 +69,9 @@ void func_02040140(UnkStruct_020346f0 *a, int b, Vec3 *c, int d) {
     s.mUnk_2c = a;
     Unk02003260A *t = func_020038b0(data_020f1884);
     if (t != 0) {
-        func_0202d20c(t, &s, x->mUnk_2f8);
+        return (UnkStruct_020346f0 *) func_0202d20c(t, &s, x->mUnk_2f8);
     }
+    return (UnkStruct_020346f0 *) t;
 }
 
 int func_02040198(UnkStruct_020346f0 *a) {

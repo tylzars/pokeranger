@@ -118,7 +118,7 @@ void func_020378d0(UnkStruct_020346f0 *a, Vec3 *b) {
                     }
                 }
                 if (a->mUnk_4b8->mUnk_28->mUnk_08 != 0) {
-                    func_020448fc();
+                    func_020448fc(a->mUnk_4b8->mUnk_28->mUnk_08);
                 }
                 a->mUnk_61a = 11;
             }

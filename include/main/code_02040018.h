@@ -7,6 +7,8 @@
 #include "main/code_02003260.h"
 #include "main/code_0206a318.h"
 #include "main/code_0206a390.h"
+#include "main/code_0205f738.h"
+#include "main/code_020698d4.h"
 
 class Unk02040018C;
 struct Unk02003260A;
@@ -68,10 +70,13 @@ public:
     /* 32a */ u16 mUnk_32a;
     /* 32c */ u8 mUnk_32c[0x28];
     /* 354 */ Unk0201b854G *mUnk_354;
-    /* 358 */ u8 mUnk_358[0x1648];
+    /* 358 */ u8 mUnk_358[0x1c];
+    /* 374 */ Unk0205f738 mUnk_374;
+    /* 4b4 */ u8 mUnk_4b4[0x14ec];
     /* 19a0 */ UnkStruct_020346f0 *mUnk_19a0;
     /* 19a4 */ u8 mUnk_19a4[0xc];
-    /* 19b0 */ u8 mUnk_19b0[0x34];
+    /* 19b0 */ Unk020698d4 mUnk_19b0;
+    /* 19cc */ u8 pad_19cc[0x18];
     /* 19e4 */ void *mUnk_19e4;
     /* 19e8 */ u8 pad_19e8[4];
     /* 19ec */ Vec3 mUnk_19ec;
@@ -333,7 +338,7 @@ struct Unk02040018R {
 u16 func_02040098(UnkStruct_020346f0 *a);
 void func_02040018(Unk0206a318C *p, UnkStruct_020346f0 *a, u32 b, Vec3 *c, Vec3 *d, Vec3 *e, u16 f);
 Unk02040018G *func_020400c8(UnkStruct_020346f0 *a, int b, Vec3 *c);
-void func_02040140(UnkStruct_020346f0 *a, int b, Vec3 *c, int d);
+UnkStruct_020346f0 *func_02040140(UnkStruct_020346f0 *a, int b, Vec3 *c, int d);
 int func_02040198(UnkStruct_020346f0 *a);
 void func_020401cc(UnkStruct_020346f0 *a);
 int func_020401d8(UnkStruct_020346f0 *a);
