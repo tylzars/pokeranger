@@ -5,7 +5,10 @@
 typedef struct Unk020b6714B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x10];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 pad_14[0x4];
 } Unk020b6714B;
 
 typedef struct Unk020b6714 {
@@ -17,3 +20,6 @@ typedef struct Unk020b6714 {
 
 void func_020b6750(Unk020b6714 *a, s32 b);
 void func_020b6714(Unk020b6714 *a, s32 b, s32 c);
+void func_020b6618(Unk020b6714 *a, s32 b, s32 c, s32 d, s32 e, s32 f);
+void func_020b6674(Unk020b6714 *a, s32 b, s32 c, s32 d, s32 e);
+void func_020b66c8(Unk020b6714 *a, s32 b, s32 c, s32 d);

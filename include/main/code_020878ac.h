@@ -10,6 +10,10 @@
 #include "main/code_0202b6cc.h"
 #include "main/code_0208eac8.h"
 #include "main/code_020b6714.h"
+#include "main/code_02096248.h"
+#include "main/code_020b11c4.h"
+#include "main/code_020b4f84.h"
+#include "code_020cbe2c.h"
 
 class UnkStruct_020b7b10 {
 public:
@@ -173,10 +177,8 @@ public:
     /* 36 */ u8 mUnk_36;
     /* 37 */ u8 mUnk_37[0xd];
     /* 44 */ u8 mUnk_44[0x3c0];
-    /* 404 */ u8 mUnk_0404[4];
-    /* 408 */ void *mUnk_0408;
-    /* 40c */ u16 mUnk_040c;
-    /* 40e */ u8 mUnk_040e[0x181a];
+    /* 404 */ Unk02096248 mUnk_0404;
+    /* 428 */ u8 mUnk_0428[0x1800];
     /* 1c28 */ void *mUnk_1c28;
     /* 1c2c */ void *mUnk_1c2c;
     /* 1c30 */ u8 mUnk_1c30[0x28];
@@ -230,30 +232,23 @@ void func_0208e938(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 void func_0208ea0c(void *a);
 s32 func_0208ea70(void *a, u32 b, u32 c);
 void func_0208ee58(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
-void func_02096468(void *a, void *b);
-void func_020965e8(void *a, s32 b, s32 c);
-void func_020965f8(void *a, s32 b, s32 c);
-void func_02096608(void *a, s32 b, s32 c, s32 d);
 void func_02096610(void *a, s32 b, s32 c, void *d);
 void func_02096524(void *a);
 void func_02096594(void *a, void *b);
 void func_02096640(void *a);
 void *func_02097f74(void *a, s32 b, u32 c);
-void *func_020b2118(u32 a);
+Unk02096248B *func_020b2118(u32 a);
 u32 func_0201cf50();
 void func_0202b688(void *a, void *b);
 void func_0202b5c8(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_0202b708(void *a, void *b, s32 c, s32 d);
-void func_020b5124(void *a);
 void func_020b5148(void *a, void *b, u32 c);
 void *func_020b4fb0(void *a, void *b);
 void func_020b44a0(void *a, void *b, s32 c);
 u32 func_020b4554(void *a);
 void func_020b45b8(void *a, void *b);
 void func_020b46d8(void *a, void *b);
-void func_020cbe2c(FSFile *a);
 void DC_FlushRange(const void *a, u32 b);
-void func_020b6674(void *a, s32 b, void *c, u32 d, u32 e);
 
 extern UnkStruct_020e89dc data_020e89dc[];
 extern UnkStruct_020ea990 data_020ea990;

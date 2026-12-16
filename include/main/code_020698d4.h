@@ -2,6 +2,7 @@
 
 #include "main/code_020697bc.h"
 #include "main/code_02007818.h"
+#include "main/code_020b11c4.h"
 
 typedef struct Unk020698d4_N {
     /* 000 */ u8 mUnk_00[0x2b6];
@@ -58,7 +59,6 @@ typedef struct Unk020698d4_R {
 
 void func_0206e29c(Unk020698d4_N *a);
 void func_0206e734(Unk020698d4_Q *a, Unk020698d4_P *b);
-void func_020b11e8(s32 a, s32 b);
 s32 func_020b11c4(void);
 void func_02067214(Unk020698d4_R *r, void *a, Vec3 *b, s32 c, u8 d, s32 e, Unk02003260A *f, s32 g, u16 h, s32 i, s32 j,
                    s32 k, u8 l);

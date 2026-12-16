@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "fixed_vector_math_4.h"
+#include "main/code_020b2bfc.h"
+#include "main/code_020b6494.h"
 
 class Unk02040018E;
 struct Unk02002e6cA;
@@ -292,7 +294,9 @@ struct UnkStruct_02003b30 {
 struct UnkStruct_020f44bc_2;
 
 struct Unk02003260F {
-    /* 0x0000 */ u8 mUnk_00[0x6f1c];
+    /* 0x0000 */ u8 mUnk_00[0x4];
+    /* 0x0004 */ Unk020b2bfc mUnk_04;
+    /* 0x000c */ u8 pad_0c[0x6f10];
     /* 0x6f1c */ Unk02003260C *mUnk_6f1c[4];
     /* 0x6f2c */ UnkStruct_020f44bc_2 *mUnk_6f2c;
 };
@@ -382,4 +386,3 @@ Vec3 func_02053e88(u8 *a);
 void func_020025a0(UnkStruct_02003b30 *a);
 void func_02007590(void *a, u32 b, u32 c);
 void func_020b6480(void *a);
-void func_020b6494(void *a);

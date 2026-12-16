@@ -37,7 +37,7 @@ void UnkStruct_0208802c::func_0208802c() {
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     s32 i;
-    void *r;
+    Unk02096248B *r;
     func_02096610(&mUnk_0404, 14, 2, &mUnk_44);
     g = data_020f4fd0;
     if (g->mUnk_00 == 0) {
@@ -51,22 +51,21 @@ void UnkStruct_0208802c::func_0208802c() {
         }
         r = func_020b2118(12);
         if (r != 0) {
-            u32 *q = (u32 *) r;
             u8 a = e->mUnk_0d;
             s = e->mUnk_08;
             u = e->mUnk_04;
-            ((u8 *) r)[8] = e->mUnk_0c;
-            ((u8 *) r)[9] = a;
+            r->mUnk_08 = e->mUnk_0c;
+            r->mUnk_09 = a;
             func_020b46d8(&f, u);
             n = func_020b4554(&f);
-            q[0] = (u32) func_020b20e8(n);
-            func_020b44a0(&f, (void *) q[0], 0);
-            DC_FlushRange((void *) q[0], n);
+            r->mUnk_00 = (u8 *) func_020b20e8(n);
+            func_020b44a0(&f, r->mUnk_00, 0);
+            DC_FlushRange(r->mUnk_00, n);
             func_020b45b8(&f, (void *) s);
             n = func_020b4554(&f);
-            q[1] = (u32) func_020b20e8(n);
-            func_020b44a0(&f, (void *) q[1], 0);
-            DC_FlushRange((void *) q[1], n);
+            r->mUnk_04 = (u8 *) func_020b20e8(n);
+            func_020b44a0(&f, r->mUnk_04, 0);
+            DC_FlushRange(r->mUnk_04, n);
             if (func_0208802c_inline(&f) != 0) {
                 FS_CloseFile(&f);
             }
@@ -75,36 +74,36 @@ void UnkStruct_0208802c::func_0208802c() {
     }
     func_02096468(&mUnk_0404, g->mUnk_00);
     func_02096608(&mUnk_0404, 3, 2, 1);
-    mUnk_0404[0] &= ~2;
+    mUnk_0404.mUnk_00 &= ~2;
     void *t = func_02097f74(data_020f474c, 5, p->mUnk_04);
     func_020965f8(&mUnk_0404, 0, 0);
     func_020965e8(&mUnk_0404, 0, 3);
     func_02096524(&mUnk_0404);
     func_02096594(&mUnk_0404, t);
-    DC_FlushRange(mUnk_0408, mUnk_040c);
-    void *w = mUnk_0408;
-    u16 z = mUnk_040c;
+    DC_FlushRange(mUnk_0404.mUnk_04, mUnk_0404.mUnk_08);
+    void *w = mUnk_0404.mUnk_04;
+    u16 z = mUnk_0404.mUnk_08;
     func_0202b680((Unk0202b680 *) &mUnk_1c30);
     u32 q = func_0201cf50() + 0xfa0;
-    func_020b6674(data_020f5008, 0x70, w, q, z);
+    func_020b6674(data_020f5008, 0x70, (s32) w, q, z);
 }
 
 // non-matching: regs, size: this is in r4 and the member pointer in r5 (r5 and r4 in the other order); the stores of 24
 // and 19 use r1, not r2; the movs r1, #1 and muls before the call after the shift are missing; 12 bytes smaller
 UnkStruct_02087a38::UnkStruct_02087a38() : mUnk_24e4(0), mUnk_2510(0, 3) {
-    u8 a[0x3c];
+    Unk020b4f84 a;
     FSFile f;
     void *b;
     mUnk_40a1 = 0;
     mUnk_40a2 = 0;
-    func_020b5124(a);
+    func_020b5124(&a);
     func_020cbe2c(&f);
     func_020b45b8(&f, data_020eb550);
     mUnk_24e4 = func_020b20e8((((func_020b4554(&f) >> 2) + 1) << 2) * 1);
     func_020b44a0(&f, mUnk_24e4, 0);
     DC_FlushRange(mUnk_24e4, func_020b4554(&f));
-    func_020b5148(a, mUnk_24e4, func_020b4554(&f));
-    b = func_020b4fb0(a, data_020eb568);
+    func_020b5148(&a, mUnk_24e4, func_020b4554(&f));
+    b = func_020b4fb0(&a, data_020eb568);
     func_0202b6f4((Unk0202b6cc *) &mUnk_24e8, 0x400);
     func_0202b688(&mUnk_24e8, &mUnk_1ce0[2]);
     func_0202b5c8(&mUnk_24e8, 1, 0x2c00, 0x20, 0x400);

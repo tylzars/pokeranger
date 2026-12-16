@@ -7,6 +7,7 @@
 #include "fixed_vector_math_4.h"
 #include "main/unk_types.h"
 #include "main/code_020346f0.h"
+#include "main/code_020b2bfc.h"
 
 typedef struct Unk02068fa4_B {
     /* 00 */ s32 mUnk_00;
@@ -106,7 +107,6 @@ extern s16 data_020df688[];
 extern u8 data_020e8434[];
 extern u8 data_020e843c[];
 
-u32 func_020b2bfc(void *a);
 s32 func_020b2bb8(void *a, s32 b);
 s32 func_020b2bd4(void *a, s32 b);
 BOOL func_02007818(void *a);

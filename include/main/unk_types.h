@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02017a30.h"
 #include "main/unk_c_types.h"
+#include "main/code_02096248.h"
 
 class UnkStruct_0209a610;
 
@@ -431,7 +432,7 @@ typedef struct Unk020f4fc8 {
 extern Unk020f4fc8 *data_020f4fc8;
 
 typedef struct Unk020f4fd0 {
-    /* 00 */ void *mUnk_00;
+    /* 00 */ Unk02096248B *mUnk_00;
 } Unk020f4fd0;
 extern Unk020f4fd0 *data_020f4fd0;
 
