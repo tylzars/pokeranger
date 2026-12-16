@@ -23,7 +23,16 @@ struct Unk0204efa8C {
 };
 
 struct Unk0204efa8A {
-    /* 000 */ u8 pad_000[0x14];
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ s16 mUnk_04;
+    /* 006 */ u8 pad_006[0x2];
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ u8 mUnk_0c;
+    /* 00d */ u8 mUnk_0d;
+    /* 00e */ u8 mUnk_0e;
+    /* 00f */ u8 mUnk_0f;
+    /* 010 */ u8 mUnk_10;
+    /* 011 */ u8 pad_011[0x3];
     /* 014 */ u16 mUnk_14;
     /* 016 */ u8 pad_016[0x2];
     /* 018 */ s32 mUnk_18;
