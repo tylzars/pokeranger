@@ -14,7 +14,6 @@
 #include "code_020c1b28.h"
 
 // Declared here until the code that defines them is added.
-void func_02012574(UnkStruct_02007bc4 *a);
 s32 func_020583e8(void *a, Vec3 *b, s32 c);
 void func_0205bfa4(Unk02040018E *a, Vec3 *b);
 

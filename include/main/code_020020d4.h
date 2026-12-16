@@ -19,3 +19,4 @@ struct Unk020020d4 {
 void func_020021c4(Unk020020d4 *a);
 void func_020021b0(Unk020020d4 *a);
 void func_02002194(Unk020020d4 *a);
+int func_020020d4(void *a, void *b);

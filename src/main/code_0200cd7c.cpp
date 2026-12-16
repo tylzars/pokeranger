@@ -1,4 +1,5 @@
 #include "main/code_0200cd7c.h"
+#include "main/code_02014158.h"
 
 #pragma thumb off
 
@@ -84,7 +85,7 @@ void func_0200cedc(UnkStruct_02007bc4 *a) {
             a->mUnk_3fc = 0;
             a->mUnk_400 = 0;
         } else {
-            func_0201417c(((Unk0200cd7cA *) &a->mUnk_490), a, a->mUnk_558);
+            func_0201417c(((Unk0200cd7cA *) &a->mUnk_490), a, a->mUnk_558, r);
             a->mUnk_3fc = ((Unk0200cd7cA *) &a->mUnk_490)->vfunc_3();
             a->mUnk_400 = ((Unk0200cd7cA *) &a->mUnk_490)->vfunc_4();
         }
@@ -97,7 +98,7 @@ void func_0200cedc(UnkStruct_02007bc4 *a) {
             a->mUnk_3fc = 0;
             a->mUnk_400 = 0;
         } else {
-            func_0201417c(((Unk0200cd7cA *) &a->mUnk_490), a, a->mUnk_558);
+            func_0201417c(((Unk0200cd7cA *) &a->mUnk_490), a, a->mUnk_558, r);
             a->mUnk_3fc = ((Unk0200cd7cA *) &a->mUnk_490)->vfunc_3();
             a->mUnk_400 = ((Unk0200cd7cA *) &a->mUnk_490)->vfunc_4();
         }
