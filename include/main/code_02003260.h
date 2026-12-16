@@ -360,7 +360,10 @@ struct Unk02003260A {
     /* 0x30c */ s32 mUnk_30c;
     /* 0x310 */ u8 mUnk_310;
     /* 0x311 */ u8 mUnk_311;
-    /* 0x312 */ u8 mUnk_312[0x26];
+    /* 0x312 */ u8 mUnk_312[0x2];
+    /* 0x314 */ Vec3 mUnk_314;
+    /* 0x320 */ u8 mUnk_320[0xc];
+    /* 0x32c */ Vec3 mUnk_32c;
     /* 0x338 */ s32 mUnk_338;
     /* 0x33c */ s32 mUnk_33c;
     /* 0x340 */ s32 mUnk_340;

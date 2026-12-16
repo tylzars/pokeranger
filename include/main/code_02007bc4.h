@@ -69,6 +69,8 @@ public:
     void func_02008298(s32 param_1);
     void func_020082d4();
     void func_0200a0d8();
+    void func_020090d8();
+    void func_0200a03c();
     void func_02008308(s32 param_1);
     s32 func_02008364(Unk02003260A *param_1, s32 param_2, s32 param_3);
     Unk02003260A *func_02008488();
