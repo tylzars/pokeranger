@@ -75,11 +75,11 @@ void func_02018188(Unk020f18ac *a) {
     func_02018830(&a->mUnk_60dc[0], 0);
     func_020186dc(&a->mUnk_60dc[a->mUnk_56e4], 0);
     data_020f18b4->mUnk_002 = 0x1010;
-    func_0201e754((u8 *) data_020f18c8 + 8);
-    func_0201e590((u8 *) data_020f18c8 + 8, 3);
-    func_0201e590((u8 *) data_020f18c8 + 8, 2);
-    func_0201e584((u8 *) data_020f18c8 + 8, 6);
-    func_0201e578((u8 *) data_020f18c8 + 8, 32);
+    func_0201e754(&data_020f18c8->mUnk_08);
+    func_0201e590(&data_020f18c8->mUnk_08, 3);
+    func_0201e590(&data_020f18c8->mUnk_08, 2);
+    func_0201e584(&data_020f18c8->mUnk_08, 6);
+    func_0201e578(&data_020f18c8->mUnk_08, 32);
     v.mUnk_00 = 0;
     v.mUnk_05 = 0;
     v.mUnk_04 = 0;

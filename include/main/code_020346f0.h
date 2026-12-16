@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0201e754.h"
 #include "main/code_0206549c.h"
 #include "main/code_02003260.h"
 #include "main/code_02090bd4.h"
@@ -155,6 +156,8 @@ public:
     virtual void vfunc_113(s32 a, s32 b, s32 c, s32 d);
     virtual void vfunc_114();
     virtual void vfunc_115(s32 a);
+    /* 04 */ u8 pad_04[0x4];
+    /* 08 */ Unk0201e754 mUnk_08;
 };
 
 class UnkStruct_020346f0 {
