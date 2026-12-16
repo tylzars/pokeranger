@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
 
 struct Unk02007354 {
     Unk02007354();

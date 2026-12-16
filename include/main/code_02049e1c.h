@@ -64,6 +64,11 @@ public:
         return func_020b2118(a);
     }
     UnkStruct_02049e1c(Unk0204efa8A *a);
+    virtual void vfunc_70(s32 a);
+    virtual void vfunc_72(s32 a);
+    virtual void vfunc_73();
+    virtual s32 vfunc_74();
+    virtual s32 vfunc_75();
     int func_02049e1c(UnkStruct_020346f0 *a);
     int func_0204ac68();
     s32 *func_0204736c();
@@ -172,7 +177,7 @@ public:
     /* 1ba4 */ s32 mUnk_1ba4;
     /* 1ba8 */ s32 mUnk_1ba8;
     /* 1bac */ s32 mUnk_1bac;
-    /* 1bb0 */ u8 pad_1bb0[0x4];
+    /* 1bb0 */ u32 mUnk_1bb0;
     /* 1bb4 */ s32 mUnk_1bb4;
     /* 1bb8 */ s32 mUnk_1bb8;
     /* 1bbc */ s32 mUnk_1bbc;

@@ -12,6 +12,8 @@
 #include "main/code_020b20e8.h"
 
 class UnkStruct_020519cc;
+class UnkStruct_020346f0;
+struct Unk020346f0C;
 struct Unk02022808;
 
 struct Unk020519ccB {
@@ -175,7 +177,7 @@ public:
     virtual void vfunc_7();
     virtual void vfunc_8();
     virtual void vfunc_9();
-    virtual void vfunc_10();
+    virtual Unk020346f0C *vfunc_10();
     virtual void vfunc_11();
     virtual void vfunc_12();
     virtual void vfunc_13();
@@ -188,7 +190,7 @@ public:
     virtual void vfunc_20();
     virtual void vfunc_21();
     virtual void vfunc_22();
-    virtual void vfunc_23();
+    virtual s32 vfunc_23();
     virtual s32 vfunc_24();
     virtual s32 vfunc_25();
     virtual void vfunc_26(s32 a);
@@ -235,18 +237,18 @@ public:
     virtual void vfunc_67();
     virtual void vfunc_68();
     virtual void vfunc_69();
-    virtual void vfunc_70();
+    virtual void vfunc_70(s32 a);
     virtual void vfunc_71();
-    virtual void vfunc_72();
+    virtual void vfunc_72(s32 a);
     virtual void vfunc_73();
-    virtual void vfunc_74();
-    virtual void vfunc_75();
+    virtual s32 vfunc_74();
+    virtual s32 vfunc_75();
     virtual void vfunc_76();
     virtual void vfunc_77();
     virtual void vfunc_78();
     virtual void vfunc_79();
     virtual void vfunc_80();
-    virtual void vfunc_81();
+    virtual s32 vfunc_81(UnkStruct_020346f0 *a);
     virtual void vfunc_82();
     virtual void vfunc_83();
 

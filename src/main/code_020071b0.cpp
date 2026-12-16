@@ -1,4 +1,5 @@
 #include "main/code_020071b0.h"
+#include "main/unk_types.h"
 
 #pragma thumb off
 

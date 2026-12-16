@@ -123,7 +123,7 @@ s32 func_02028b14(Unk02028004 *a) {
     return -1024;
 }
 
-static inline Vec3 func_02028a74_inline(UnkStruct_020f44bc_2 *p) {
+static inline Vec3 func_02028a74_inline(Unk02003260C *p) {
     return p->mUnk_19ec;
 }
 
