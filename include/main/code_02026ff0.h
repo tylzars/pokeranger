@@ -5,7 +5,10 @@
 
 struct Unk02026ff0B {
     /* 0x00 */ Unk02003260G mUnk_00;
-    /* 0x08 */ u32 mUnk_08;
+    /* 0x08 */ u8 mUnk_08;
+    /* 0x09 */ u8 mUnk_09;
+    /* 0x0a */ u8 mUnk_0a;
+    /* 0x0b */ u8 pad_0b;
 };
 
 struct Unk02026ff0 {

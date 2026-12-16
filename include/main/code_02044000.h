@@ -1,0 +1,14 @@
+#pragma once
+
+#include "types.h"
+
+class UnkStruct_020346f0;
+
+// Declared here until the code that defines them is added.
+s32 func_02044070(UnkStruct_020346f0 *a);
+void func_02044264(UnkStruct_020346f0 *a, u8 b, s32 c);
+void func_020440e4(UnkStruct_020346f0 *a);
+s32 func_02044038(UnkStruct_020346f0 *a);
+void func_02044148(UnkStruct_020346f0 *a, s32 b);
+s32 func_02044060(UnkStruct_020346f0 *a);
+s32 func_020444cc(UnkStruct_020346f0 *a);

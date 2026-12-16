@@ -7,7 +7,9 @@ typedef struct Unk0206549c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x20];
+    /* 0c */ u8 pad_0c[0x18];
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ u8 pad_28[0x4];
     /* 2c */ Unk02003260G mUnk_2c;
     /* 34 */ u8 pad_34[0x4];
     /* 38 */ struct Unk0206549c *mUnk_38;
@@ -15,7 +17,8 @@ typedef struct Unk0206549c {
     /* 40 */ u8 pad_40[4];
     /* 44 */ u8 mUnk_44;
     /* 45 */ u8 mUnk_45;
-    /* 46 */ u8 pad_46[0x2];
+    /* 46 */ u8 mUnk_46;
+    /* 47 */ u8 pad_47;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
 } Unk0206549c;
