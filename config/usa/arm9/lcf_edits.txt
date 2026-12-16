@@ -1112,4 +1112,11 @@ alias func_0208ddd4 _Z13func_0208ddd4P18UnkStruct_0208ddd4 0
 alias func_0208de00 _Z13func_0208de00P18UnkStruct_0208ddd4i 0
 alias func_0208ee74 _ZN18UnkStruct_0208eebcD1Ev 0
 alias func_0208f0e8 _Z13func_0208f0e8P18UnkStruct_0208fbf8 0
+
+alias _Z13func_02001fb0P11Unk020f187cPKh func_02001fb0 0
+alias _Z13func_02002000P11Unk020f187cPvjPKh func_02002000 0
+alias _Z13func_0201950cPv func_0201950c 0
+alias _Z13func_020d579cPhi func_020d579c 0
+alias func_02018864 _Z13func_02018864P11Unk02018864i 0
+alias func_0201b174 _Z13func_0201b174P11Unk0201b174 0
 alias data_020f1694 SDK_OVERLAY_DIGEST_END 0

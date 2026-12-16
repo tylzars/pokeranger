@@ -172,7 +172,7 @@ void func_0208ee58(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 u16 *func_02097f74(void *a, s32 b, u32 c);
 Unk02096248B *func_020b2118(u32 a);
 u32 func_0201cf50();
-void func_020b44a0(void *a, void *b, s32 c);
+s32 func_020b44a0(void *a, void *b, s32 c);
 u32 func_020b4554(void *a);
 void DC_FlushRange(const void *a, u32 b);
 
