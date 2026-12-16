@@ -13,3 +13,5 @@ void func_02044148(UnkStruct_020346f0 *a, s32 b);
 s32 func_02044060(UnkStruct_020346f0 *a);
 s32 func_020444cc(UnkStruct_020346f0 *a);
 s32 func_02044064(UnkStruct_020346f0 *a);
+void func_020448d8(s32 a, UnkStruct_020346f0 *b);
+Vec3 *func_02044b28(Unk02044bd4 *a, s32 b);
