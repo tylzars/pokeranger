@@ -460,7 +460,7 @@ public:
     /* 4b8 */ struct Unk0203f27cB *mUnk_4b8;
     /* 4bc */ u8 mUnk_4bc[0x10];
     /* 4cc */ s32 mUnk_4cc;
-    /* 4d0 */ u8 mUnk_4d0[0x4];
+    /* 4d0 */ s32 mUnk_4d0;
     /* 4d4 */ s32 mUnk_4d4;
     /* 4d8 */ s32 mUnk_4d8;
     /* 4dc */ s32 mUnk_4dc;
@@ -478,8 +478,7 @@ public:
     /* 558 */ s32 mUnk_558;
     /* 55c */ Unk0206a318C mUnk_55c;
     /* 564 */ Unk020655e0C mUnk_564;
-    /* 56c */ Unk020655e0B *mUnk_56c;
-    /* 570 */ s32 mUnk_570;
+    /* 56c */ Unk020655e0C mUnk_56c;
     /* 574 */ Unk020346f0D mUnk_574[15];
     /* 5ec */ s32 mUnk_5ec;
     /* 5f0 */ u8 mUnk_5f0;

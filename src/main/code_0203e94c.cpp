@@ -30,14 +30,14 @@ void func_0203e94c(UnkStruct_020346f0 *a) {
             a->mUnk_614 = 0;
         }
     }
-    if (func_0206efd8((Unk020655e0C *) &a->mUnk_56c) != 0) {
+    if (func_0206efd8(&a->mUnk_56c) != 0) {
         func_0206e858((Unk0206b4acB *) &a->mUnk_56c);
         r = 0;
-        a->mUnk_56c = r;
+        a->mUnk_56c.mUnk_00 = r;
         if (r != 0) {
-            a->mUnk_570 = r->mUnk_4c;
+            a->mUnk_56c.mUnk_04 = r->mUnk_4c;
         } else {
-            a->mUnk_570 = 0;
+            a->mUnk_56c.mUnk_04 = 0;
         }
     }
     func_02041bf4(a, 0);

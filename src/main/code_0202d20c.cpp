@@ -61,8 +61,8 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     a->mUnk_55c.mUnk_04 = 0;
     a->mUnk_564.mUnk_00 = 0;
     a->mUnk_564.mUnk_04 = 0;
-    a->mUnk_56c = 0;
-    a->mUnk_570 = 0;
+    a->mUnk_56c.mUnk_00 = 0;
+    a->mUnk_56c.mUnk_04 = 0;
     for (i = 0; i < 15; i++) {
         a->mUnk_574[i].mUnk_00 = 0;
         a->mUnk_574[i].mUnk_04 = 0;

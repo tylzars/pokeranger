@@ -3,10 +3,10 @@
 #include "types.h"
 #include "main/code_020346f0.h"
 #include "main/code_02027124.h"
+#include "main/code_0203e94c.h"
 
 void func_020355a4(UnkStruct_020346f0 *a);
 void func_02035678(UnkStruct_020346f0 *a);
-void func_0203e94c(UnkStruct_020346f0 *a);
 int func_02043f8c(UnkStruct_020346f0 *a);
 void func_020439cc(UnkStruct_020346f0 *a);
 void func_0203fe28(UnkStruct_020346f0 *a);

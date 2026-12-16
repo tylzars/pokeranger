@@ -4,6 +4,7 @@
 #include "main/code_02004768.h"
 #include "main/code_020346f0.h"
 #include "main/code_0203041c.h"
+#include "main/code_0202d20c.h"
 
 static inline int func_02092d04_inline(Unk02092d04I *p) {
     int r = 0;
