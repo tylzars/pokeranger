@@ -119,8 +119,8 @@ UnkStruct_02003b30 *func_02003b30(UnkStruct_02003b30 *a, u32 b) {
     a->mUnk_20 = 0;
     a->mUnk_24 = 0;
     a->mUnk_28 = -1;
-    func_020dab14(a->mUnk_30, 5, 20, (void *) func_020075fc, func_02003a78);
-    func_020dab14(a->mUnk_94, 5, 12, (void *) func_020b6494, func_020b6480);
+    func_020dab14(a->mUnk_30, 5, 20, (void (*)(void *)) func_020075fc, func_02003a78);
+    func_020dab14(a->mUnk_94, 5, 12, (void (*)(void *)) func_020b6494, func_020b6480);
     data_020f1884 = a;
     a->mUnk_08 = (Unk02003260A *) func_020b20e8(a->mUnk_04 * 0x920);
     q = a->mUnk_08;

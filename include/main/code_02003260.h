@@ -4,6 +4,7 @@
 #include "fixed_vector_math_4.h"
 #include "main/code_020b2bfc.h"
 #include "main/code_020b6494.h"
+#include "main/code_020dab14.h"
 
 class Unk02040018E;
 struct Unk02002e6cA;
@@ -101,6 +102,11 @@ struct Unk02003260C {
     virtual void vfunc_2c();
     virtual void vfunc_30();
     virtual s32 vfunc_34(Vec3 *a);
+    /* 0x04 */ u8 pad_04[0x4];
+    /* 0x08 */ s32 mUnk_08;
+    /* 0x0c */ u8 pad_0c[0x19e0];
+    /* 0x19ec */ Vec3 mUnk_19ec;
+    /* 0x19f8 */ Vec3 mUnk_19f8;
 };
 
 struct Unk02003260G {
@@ -375,7 +381,6 @@ Vec3 *func_020b141c(Vec3 *a, Vec3 *b);
 void func_020b20b0(void *a);
 void func_020b20cc(void *a);
 void *func_020b20e8(u32 a);
-void func_020dab14(void *a, s32 b, s32 c, void *d, void *e);
 void *func_020dac8c(u32 a, u32 b, s32 c, void *d, s32 e);
 Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c);
 u32 func_0204ff5c(Unk02003260C *a, u32 b);

@@ -26,7 +26,8 @@ struct Unk02096248 {
     /* 0x13 */ u8 mUnk_13;
     /* 0x14 */ u8 mUnk_14;
     /* 0x15 */ u8 mUnk_15;
-    /* 0x16 */ u8 pad_16[0x4];
+    /* 0x16 */ u8 pad_16[0x2];
+    /* 0x18 */ u16 mUnk_18;
     /* 0x1a */ u8 mUnk_1a;
     /* 0x1b */ u8 mUnk_1b;
     /* 0x1c */ u8 mUnk_1c;

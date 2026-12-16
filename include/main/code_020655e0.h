@@ -2,8 +2,21 @@
 
 #include "types.h"
 
+struct Unk020655e0;
+
 typedef struct Unk020655e0B {
-    /* 000 */ u8 pad_000[0x70];
+    /* 000 */ u16 mUnk_00;
+    /* 002 */ u8 pad_002[0x2];
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
+    /* 010 */ u8 pad_010[0x18];
+    /* 028 */ u16 mUnk_28;
+    /* 02a */ u8 pad_02a[0x22];
+    /* 04c */ s32 mUnk_4c;
+    /* 050 */ u8 pad_050[0x8];
+    /* 058 */ struct Unk020655e0 *mUnk_58;
+    /* 05c */ u8 pad_05c[0x14];
     /* 070 */ s32 mUnk_70;
     /* 074 */ s32 mUnk_74;
     /* 078 */ s32 mUnk_78;
@@ -44,7 +57,7 @@ typedef struct Unk020655e0 {
 } Unk020655e0;
 
 typedef struct Unk020655e0C {
-    /* 00 */ u8 pad_00[4];
+    /* 00 */ struct Unk020655e0B *mUnk_00;
     /* 04 */ s32 mUnk_04;
 } Unk020655e0C;
 

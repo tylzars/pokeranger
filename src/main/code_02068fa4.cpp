@@ -87,7 +87,7 @@ void func_020691fc(Unk020691fc *p) {
 void func_02069260(Unk02068fa4_F *p) {
     Unk02068fa4_C *q = &p->mUnk_3c;
     s32 i;
-    void *r = &data_020f44bc->mUnk_04;
+    Unk020b2bfc *r = &data_020f44bc->mUnk_04;
     s32 a;
     s32 b;
 

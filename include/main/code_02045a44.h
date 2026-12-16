@@ -6,6 +6,7 @@ struct Unk02045a44B {
     /* 00 */ u8 pad_00[4];
     /* 04 */ Unk02045a44B *mUnk_04;
     /* 08 */ Unk02045a44B *mUnk_08;
+    /* 0c */ u8 mUnk_0c;
 };
 
 struct Unk02045a44A {

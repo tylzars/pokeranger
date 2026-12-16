@@ -17,7 +17,8 @@ public:
     virtual u32 vfunc_28();
     virtual void vfunc_2c();
     virtual void vfunc_30();
-    virtual void vfunc_34();
+    virtual void *vfunc_34(u32 a);
+    virtual void vfunc_38(u32 a);
 
     /* 0x04 */ u8 pad_04[0x14];
     /* 0x18 */ UnkStruct_020b2690 *mUnk_18;
@@ -25,7 +26,8 @@ public:
 
 struct Unk020b2690B {
     /* 0x00 */ UnkStruct_020b2690 *mUnk_00;
+    /* 0x04 */ UnkStruct_020b2690 mUnk_04;
 };
 
-void func_020b2690(Unk020b2690B *a);
+void *func_020b2690(Unk020b2690B *a, u32 b);
 UnkStruct_020b2690 *func_020b26b0(void *a, u32 b, u32 c, UnkStruct_020b2690 *d);

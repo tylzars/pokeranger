@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0206549c.h"
 #include "main/code_02003260.h"
+#include "main/code_02090bd4.h"
 
 class UnkStruct_020346f0;
 
@@ -236,7 +237,7 @@ public:
     /* 4bc */ u8 mUnk_4bc[0x10];
     /* 4cc */ s32 mUnk_4cc;
     /* 4d0 */ u8 mUnk_4d0[0x50];
-    /* 520 */ u8 mUnk_520[0x33];
+    /* 520 */ Unk02090bd4 mUnk_520;
     /* 553 */ u8 mUnk_553;
     /* 554 */ u8 mUnk_554[0xb0];
     /* 604 */ s32 mUnk_604;
@@ -348,6 +349,5 @@ int func_020446f0(int a, int b);
 int func_020c1b28(int a, int b);
 void func_020273bc(void *a, int b, int c, int d);
 void func_020a5d28(void *a, int b);
-void func_02090bd4(void *a);
 void func_0203e924(UnkStruct_020346f0 *a);
 void func_02035630(UnkStruct_020346f0 *a);

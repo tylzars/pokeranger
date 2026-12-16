@@ -62,7 +62,7 @@ void UnkStruct_020346f0::func_02035230() {
         u8 *q = &mUnk_41f;
         if (c > 1) {
             *q = c - 1;
-            func_02090bd4(&mUnk_520);
+            func_02090bd4(&mUnk_520, c - 1);
         } else {
             func_0203e924(this);
         }

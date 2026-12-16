@@ -14,6 +14,9 @@
 #include "main/code_020b11c4.h"
 #include "main/code_020b4f84.h"
 #include "code_020cbe2c.h"
+#include "main/code_02096524.h"
+#include "main/code_020b4fb0.h"
+#include "main/code_020b5148.h"
 
 class UnkStruct_020b7b10 {
 public:
@@ -230,10 +233,8 @@ void func_0208e6e0(void *a, s32 b, s32 c);
 void func_0208e818(void *a, s32 b);
 void func_0208e938(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 void func_0208ea0c(void *a);
-s32 func_0208ea70(void *a, u32 b, u32 c);
 void func_0208ee58(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void func_02096610(void *a, s32 b, s32 c, void *d);
-void func_02096524(void *a);
 void func_02096594(void *a, void *b);
 void func_02096640(void *a);
 void *func_02097f74(void *a, s32 b, u32 c);
@@ -242,8 +243,6 @@ u32 func_0201cf50();
 void func_0202b688(void *a, void *b);
 void func_0202b5c8(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_0202b708(void *a, void *b, s32 c, s32 d);
-void func_020b5148(void *a, void *b, u32 c);
-void *func_020b4fb0(void *a, void *b);
 void func_020b44a0(void *a, void *b, s32 c);
 u32 func_020b4554(void *a);
 void func_020b45b8(void *a, void *b);
@@ -255,3 +254,5 @@ extern UnkStruct_020ea990 data_020ea990;
 extern u8 data_020eb550[];
 extern u8 data_020eb568[];
 extern Unk020b6714 *data_020f5008;
+
+#include "main/code_0208ea70.h"

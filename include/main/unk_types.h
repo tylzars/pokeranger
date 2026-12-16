@@ -4,8 +4,13 @@
 #include "main/code_02017a30.h"
 #include "main/unk_c_types.h"
 #include "main/code_02096248.h"
+#include "main/code_02045a44.h"
+#include "main/code_020b2690.h"
+#include "main/code_020b567c.h"
+#include "main/code_020651f8.h"
 
 class UnkStruct_0209a610;
+class UnkStruct_02064f60;
 
 typedef struct Unk020eab90 {
     /* 00 */ u8 pad_00[0x58];
@@ -36,7 +41,7 @@ typedef struct Unk020f1864 {
     /* 08 */ u8 pad_08[0x14];
     /* 1c */ s32 mUnk_1c;
 } Unk020f1864;
-extern Unk020f1864 *data_020f1864;
+extern Unk020b2690B *data_020f1864;
 
 typedef struct Unk020f1874 {
     /* 00 */ void *mUnk_00;
@@ -124,6 +129,17 @@ typedef struct Unk020f18ac {
 } Unk020f18ac;
 extern Unk020f18ac *data_020f18ac;
 
+typedef struct Unk020f18b4C {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+} Unk020f18b4C;
+
+typedef struct Unk020f18b4B {
+    /* 00 */ u8 pad_00[0x14];
+    /* 14 */ Unk020f18b4C *mUnk_14;
+} Unk020f18b4B;
+
 typedef struct Unk020f18b4 {
     /* 000 */ s16 mUnk_000;
     /* 002 */ s16 mUnk_002;
@@ -131,7 +147,7 @@ typedef struct Unk020f18b4 {
     /* 008 */ u8 pad_008[0x7c];
     /* 084 */ u32 mUnk_084[1][32];
     /* 104 */ u8 pad_104[0x30];
-    /* 134 */ void *mUnk_134;
+    /* 134 */ Unk020f18b4B *mUnk_134;
     /* 138 */ u8 pad_138[0x14];
     /* 14c */ void *mUnk_14c;
     /* 150 */ void *mUnk_150;
@@ -190,7 +206,7 @@ typedef struct Unk020f44b4 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
 } Unk020f44b4;
-extern Unk020f44b4 *data_020f44b4;
+extern Unk02045a44A *data_020f44b4;
 
 typedef struct Unk020f44cc {
     /* 00 */ u8 pad_00[0x40];
@@ -232,7 +248,7 @@ typedef struct Unk020f44d0 {
 extern Unk020f44d0 *data_020f44d0;
 
 typedef struct Unk020f4584 {
-    /* 00 */ void *mUnk_00;
+    /* 00 */ UnkStruct_02064f60 *mUnk_00;
 } Unk020f4584;
 extern Unk020f4584 *data_020f4584;
 
@@ -465,7 +481,7 @@ typedef struct Unk020f5004 {
     /* 0010 */ u8 pad_0010[0x280c];
     /* 281c */ s32 mUnk_281c;
 } Unk020f5004;
-extern Unk020f5004 *data_020f5004;
+extern Unk020b567c *data_020f5004;
 
 typedef struct Unk020f500c {
     /* 00 */ u8 pad_00[0x8c];
@@ -1153,10 +1169,10 @@ public:
     /* 05 */ u8 mUnk_05;
     /* 06 */ u8 mUnk_06;
     /* 07 */ u8 mUnk_07;
-    /* 08 */ u8 pad_08[0x2c];
+    /* 08 */ Unk020651f8 mUnk_08;
     /* 34 */ s32 mUnk_34;
-    /* 38 */ void *mUnk_38;
-    /* 3c */ void *mUnk_3c;
+    /* 38 */ UnkStruct_02064f60 *mUnk_38;
+    /* 3c */ UnkStruct_02064f60 *mUnk_3c;
 };
 
 class UnkStruct_02071058 {

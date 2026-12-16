@@ -21,7 +21,11 @@ public:
     /* 68 */ u8 mUnk_68;
     /* 69 */ u8 mUnk_69;
     /* 6a */ u8 mUnk_6a;
-    /* 6b */ u8 pad_6b[0x10];
+    /* 6b */ u8 pad_6b[0x5];
+    /* 70 */ Unk020295fc *mUnk_70;
+    /* 74 */ u8 pad_74[0x4];
+    /* 78 */ u8 mUnk_78;
+    /* 79 */ u8 pad_79[2];
     /* 7b */ u8 mUnk_7b;
     /* 7c */ u8 mUnk_7c;
     /* 7d */ u8 pad_7d[3];

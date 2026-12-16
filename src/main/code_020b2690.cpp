@@ -23,8 +23,7 @@ UnkStruct_020b2690 *func_020b26b0(void *a, u32 b, u32 c, UnkStruct_020b2690 *d) 
     return 0;
 }
 
-// non-matching: regs: the vtable word and the slot load at +0xc..+0x10 use r1 instead of r2; same size
-void func_020b2690(Unk020b2690B *a) {
+void *func_020b2690(Unk020b2690B *a, u32 b) {
     UnkStruct_020b2690 *p = a->mUnk_00;
-    p->vfunc_34();
+    return p->vfunc_34(b);
 }

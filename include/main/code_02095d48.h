@@ -2,8 +2,13 @@
 
 #include "types.h"
 
+struct Unk02095d48;
+
 typedef struct Unk02095d48B {
-    /* 00 */ u8 pad_00[0x18];
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 mUnk_04;
+    /* 05 */ u8 pad_05[0xf];
+    /* 14 */ struct Unk02095d48 *mUnk_14;
     /* 18 */ struct Unk02095d48B *mUnk_18;
     /* 1c */ struct Unk02095d48B *mUnk_1c;
 } Unk02095d48B;
