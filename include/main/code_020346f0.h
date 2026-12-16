@@ -6,7 +6,9 @@
 class UnkStruct_020346f0;
 
 struct UnkStruct_020f44bc_2 {
-    /* 00 */ u8 mUnk_00[0x19e8];
+    /* 00 */ u8 mUnk_00[0x798];
+    /* 798 */ void *mUnk_798;
+    /* 79c */ u8 mUnk_79c[0x124c];
     /* 19e8 */ void *mUnk_19e8;
 };
 
