@@ -320,6 +320,8 @@ struct Unk02003260A {
     virtual void vfunc_128(Vec3 *a);
     virtual void vfunc_12c();
     virtual Vec3 *vfunc_130();
+    virtual void vfunc_134(s32 a);
+    virtual s32 vfunc_138();
     /* 0x004 */ u32 mUnk_04;
     /* 0x008 */ u32 mUnk_08;
     /* 0x00c */ u8 mUnk_0c[0x2c];

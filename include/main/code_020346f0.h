@@ -9,6 +9,7 @@
 #include "main/code_020a5d28.h"
 #include "code_020c1b28.h"
 
+struct Unk02092d04E;
 class UnkStruct_020346f0;
 struct Unk02044bd4;
 
@@ -77,8 +78,8 @@ public:
     virtual void vfunc_29();
     virtual s32 vfunc_30(s32 a, s32 b, void *c);
     virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
+    virtual void vfunc_32(s32 a, s32 b, void *c, void *d, void *e);
+    virtual void vfunc_33(s32 a, void *b);
     virtual void vfunc_34();
     virtual s32 vfunc_35(s32 a);
     virtual void vfunc_36();
@@ -95,10 +96,10 @@ public:
     virtual void vfunc_47();
     virtual void vfunc_48();
     virtual void vfunc_49();
-    virtual void vfunc_50();
+    virtual Unk02092d04E vfunc_50(Vec3 *a, void *b);
     virtual void vfunc_51(s16 a, Vec3 *b, Unk02003260A *c);
     virtual void vfunc_52(s16 a, Vec3 *b, Unk02003260A *c);
-    virtual void vfunc_53();
+    virtual void vfunc_53(Unk02092d04E *a);
     virtual void vfunc_54();
     virtual void vfunc_55();
     virtual void vfunc_56();
