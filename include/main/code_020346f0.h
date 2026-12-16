@@ -102,7 +102,7 @@ struct UnkStruct_020f44bc_2 {
     virtual void vfunc_59();
     virtual void vfunc_60();
     virtual void vfunc_61();
-    virtual void vfunc_62();
+    virtual void vfunc_62(UnkStruct_020346f0 *a);
     virtual void vfunc_63();
     virtual void vfunc_64();
     virtual void vfunc_65();
@@ -508,7 +508,7 @@ public:
     /* 62b */ u8 mUnk_62b;
     /* 62c */ u8 mUnk_62c;
     /* 62d */ u8 mUnk_62d;
-    /* 62e */ u16 mUnk_62e;
+    /* 62e */ s16 mUnk_62e;
     /* 630 */ u16 mUnk_630;
     /* 632 */ u8 mUnk_632;
     /* 633 */ u8 mUnk_633;
