@@ -5,8 +5,6 @@
 #include "main/code_020b2bd4.h"
 #include "registers.h"
 
-#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
-
 #pragma thumb off
 
 // non-matching: size, frame: 96 bytes larger; the locals held in r5..r9 are assigned to different registers (the

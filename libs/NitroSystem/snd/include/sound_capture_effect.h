@@ -38,6 +38,9 @@ typedef struct CaptureParam {
     /* 50 */ s32 mVolume;
 } CaptureParam;
 
+#define SOUND_CAPTURE_CHANNEL_BITS 0xa
+#define SOUND_CAPTURE_UNIT_BITS 0x3
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -44,6 +44,19 @@ typedef struct Unk020da588E {
     /* 18 */ Unk020da588D mUnk_18;
 } Unk020da588E;
 
+#define FORMAT_MAX_LENGTH 0x1fd
+#define FORMAT_SPEC_INVALID 0xff
+#define FORMAT_FLOAT_DEFAULT_PRECISION 6
+#define FORMAT_HEX_FLOAT_DEFAULT_PRECISION 0xd
+#define FORMAT_POINTER_DIGITS 8
+#define SCAN_SPEC_INVALID 0xff
+#define FORMAT_WIDE_MAX_LENGTH 0x1fd
+#define FORMAT_WIDE_SPEC_INVALID 0xffff
+#define FORMAT_WIDE_FLOAT_DEFAULT_PRECISION 6
+#define FORMAT_WIDE_POINTER_DIGITS 8
+#define va_start(ap, parm) ((ap) = (va_list) (((unsigned) &(parm) & ~3) + 4))
+#define offsetof(type, member) ((size_t) & ((type *) 0)->member)
+
 #ifdef __cplusplus
 extern "C" {
 #endif

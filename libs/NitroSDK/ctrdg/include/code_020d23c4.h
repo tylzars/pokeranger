@@ -10,6 +10,9 @@ typedef struct CTRDGLockByProc {
     /* 04 */ u32 mUnk_04;
 } CTRDGLockByProc;
 
+#define CARTRIDGE_NO_ID_HALFWORD 0xffff
+#define CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD 0x96
+
 #ifdef __cplusplus
 extern "C" {
 #endif

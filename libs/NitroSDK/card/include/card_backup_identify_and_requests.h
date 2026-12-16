@@ -50,6 +50,12 @@ typedef struct CARDiCommon {
     /* 120 */ u8 mBackupCachePageBuf[0x100];
 } CARDiCommon;
 
+#define HW_CARD_ROM_HEADER ((CARDRomHeader *) 0x027ffa80)
+#define BACKUP_DEVICE_LARGE_SECTOR_SIZE 0x10000
+#define ACCESS_TASK_THREAD_PRIORITY 4
+#define ROM_READ_PAGE_SIZE 0x200
+#define ROM_CARD_LAST_DMA_CHANNEL 3
+
 #ifdef __cplusplus
 extern "C" {
 #endif

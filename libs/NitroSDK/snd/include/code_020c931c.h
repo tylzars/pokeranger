@@ -106,6 +106,9 @@ struct SNDWaveArc {
     /* 3c */ u32 mWaveOffset[];
 };
 
+#define KEY_SPLIT_ENTRY_COUNT 8
+#define SOUND_COMMAND_ID_PASS_WORK_POINTER 0x1d
+
 #ifdef __cplusplus
 extern "C" {
 #endif

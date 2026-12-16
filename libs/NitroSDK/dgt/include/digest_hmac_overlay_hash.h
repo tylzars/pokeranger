@@ -13,6 +13,9 @@ typedef struct DGTHash2Context {
     /* 60 */ u8 mUnk_60[8];
 } DGTHash2Context;
 
+#define HASH_BLOCK_BIT_COUNT_OFFSET 0x38
+#define HASH_BLOCK_OFFSET_MASK 0x3f
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -15,6 +15,8 @@ enum {
     ARCHIVE_COMMAND_RESULT_NOT_HANDLED = 8,
 };
 
+#define ARCHIVE_SYNC_COMMAND_BITS_MASK 0x1fc
+
 #ifdef __cplusplus
 extern "C" {
 #endif

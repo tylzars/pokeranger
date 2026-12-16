@@ -25,6 +25,13 @@ static inline int __fpclassifyd(double value) {
     return 4;
 }
 
+#define DIGIT_RECORD_MAX_DIGITS 32
+#define FP_NAN 1
+#define FP_INFINITE 2
+#define FP_ZERO 3
+#define FP_NORMAL 4
+#define FP_SUBNORMAL 5
+
 #ifdef __cplusplus
 extern "C" {
 #endif

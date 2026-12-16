@@ -7,6 +7,8 @@
 // Mask of the option flags in NNSiFndHeapHead.mAttribute; bit 0 makes the heap clear the memory it hands out.
 #define HEAP_OPTION_FLAG_MASK 0xff
 
+#define HEAP_SIGNATURE_EXP_HEAP 0x45585048
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -9,6 +9,22 @@ typedef struct Unk020c7d94 {
     /* 04 */ u64 mUnk_04;
 } Unk020c7d94;
 
+#define reg_OS_TM1CNT_L (*(vu16 *) 0x04000104)
+#define reg_OS_TM1CNT_H (*(vu16 *) 0x04000106)
+#define REG_EXMEMCNT (*(vu16 *) 0x4000204)
+#define REG_IME (*(vu16 *) 0x4000208)
+#define REG_IE (*(vu32 *) 0x4000210)
+#define REG_IF (*(vu32 *) 0x4000214)
+#define THREAD_STATE_PARKED 0
+#define THREAD_STATE_RUNNABLE 1
+#define THREAD_STATE_FINISHED 2
+#define MEM_REGION_MAIN_RAM 0
+#define MEM_REGION_MAIN_RAM_EXTRA 2
+#define MEM_REGION_ITCM 3
+#define MEM_REGION_DTCM 4
+#define MEM_REGION_SHARED 5
+#define MEM_REGION_WRAM 6
+
 #ifdef __cplusplus
 extern "C" {
 #endif

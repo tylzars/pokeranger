@@ -241,6 +241,12 @@ typedef struct OSSystemWork {
 
 #define SYSTEM_WORK_PTR ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
 
+#define BOOT_TYPE_MULTIBOOT 2
+#define SYSTEM_BUTTON_XY_CLOSED 0x8000
+#define gBootInfo (&SYSTEM_WORK->mWmBootBuf)
+#define UNK_ENTRY(g) (((Unk0209804c *) ((u8 *) mbc + (g) * sizeof(Unk02074b6cE)))->mEntries[0])
+#define BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD 2
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-#define DOT3_Q12(leftFirst, rightFirst, leftSecond, rightSecond, leftThird, rightThird)                            \
+#define DOT3_Q12(leftFirst, rightFirst, leftSecond, rightSecond, leftThird, rightThird)                                \
     (((s64) (leftFirst) * (rightFirst) + (s64) (leftSecond) * (rightSecond) + (s64) (leftThird) * (rightThird)) >> 12)
 
 // Three rows of three words.
@@ -12,6 +12,8 @@ typedef struct MtxFx33 {
         /* 00 */ s32 mElements[9];
     };
 } MtxFx33;
+
+#define MUL_Q12_TRUNC(a, b) ((s32) ((s64) (a) * (b) >> 12))
 
 #ifdef __cplusplus
 extern "C" {

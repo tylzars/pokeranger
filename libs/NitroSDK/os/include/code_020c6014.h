@@ -7,6 +7,10 @@
 
 #define SYSTEM_WORK ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
 
+#define HW_EXCP_VECTOR_MAIN ((u32 *) 0x027ffd9c)
+#define STACK_CHECK_BOTTOM 0xfddb597d
+#define STACK_CHECK_TOP 0x7bf9dd5b
+
 #ifdef __cplusplus
 extern "C" {
 #endif

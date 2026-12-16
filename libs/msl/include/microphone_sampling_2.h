@@ -12,6 +12,8 @@ typedef struct MICWork {
     /* 18 */ u16 *mDstBuf;
 } MICWork;
 
+#define RAISE_HANDLER_IGNORE ((RaiseHandlerFunc) 1)
+
 #ifdef __cplusplus
 extern "C" {
 #endif

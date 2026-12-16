@@ -12,6 +12,9 @@ typedef struct CPContext {
     /* 1a */ u16 mSqrtMode;
 } CPContext;
 
+#define reg_CP_DIVREM_RESULT_L (*(vu32 *) 0x040002a8)
+#define reg_CP_SQRT_PARAM_L (*(vu32 *) 0x040002b8)
+
 #ifdef __cplusplus
 extern "C" {
 #endif

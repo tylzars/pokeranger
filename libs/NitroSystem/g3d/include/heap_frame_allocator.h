@@ -34,6 +34,8 @@ typedef struct NNSiFndFrmHeapHead {
 // The frame heap head sits right after the common head.
 #define FRM_HEAP_BODY(heap) ((NNSiFndFrmHeapHead *) (1 + (heap)))
 
+#define EXP_HEAP_BODY(heap) ((NNSiFndExpHeapHead *) (1 + (heap)))
+
 #ifdef __cplusplus
 extern "C" {
 #endif

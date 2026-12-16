@@ -69,6 +69,11 @@ typedef enum NNSSndArcLoadResult {
     NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_WAVE
 } NNSSndArcLoadResult;
 
+#define SOUND_OUTPUT_EFFECT_NONE 0
+#define SOUND_OUTPUT_EFFECT_SURROUND 1
+#define SOUND_OUTPUT_EFFECT_HEADPHONE 2
+#define SOUND_OUTPUT_EFFECT_MONO 3
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -76,12 +81,10 @@ extern "C" {
 void *NNSi_SndArcLoadFile(u32 fileId, NNSSndHeapDisposeCallback callback, void *data1, u32 data2, NNSSndHeap *heap);
 NNSSndArcLoadResult NNSi_SndArcLoadWaveArc(s32 waveArcNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr,
                                            SNDWaveArc **pData);
-NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr,
-                                        SNDBankData **pData);
+NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, SNDBankData **pData);
 NNSSndArcLoadResult NNSi_SndArcLoadSeqArc(s32 seqArcNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr,
                                           NNSSndSeqArc **pData);
-NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr,
-                                       NNSSndSeqData **pData);
+NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, NNSSndSeqData **pData);
 NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap);
 
 #ifdef __cplusplus

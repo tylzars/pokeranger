@@ -111,6 +111,12 @@ typedef struct RTCWork {
     /* 20 */ RTCResult mCommonResult;
 } RTCWork;
 
+#define CLOCK_YEAR_COUNT 100
+#define CLOCK_MONTH_MAX 12
+#define CLOCK_DAY_MAX 31
+#define CLOCK_LEAP_YEAR_MASK 3
+#define CLOCK_MARCH 3
+
 #ifdef __cplusplus
 extern "C" {
 #endif
