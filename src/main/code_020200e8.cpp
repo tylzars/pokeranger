@@ -19,7 +19,7 @@ void func_02020130(void *a, s32 b) {
     func_02020388((s32) a, 0, 2, 90, 0);
 }
 
-void func_02020114(s32 a, s32 b) {
+void func_02020114(UnkStruct_020f18c8 *a, s32 b) {
     data_020f190c = b;
     func_020b6714(data_020f5008, 40, data_020f190c);
 }

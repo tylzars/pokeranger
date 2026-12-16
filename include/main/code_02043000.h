@@ -14,3 +14,4 @@ int func_020434f8(Unk02049e1cF *a);
 s32 func_02043e38(UnkStruct_020346f0 *a);
 void func_02043e5c(UnkStruct_020346f0 *a);
 void func_020436b8(UnkStruct_020346f0 *a, Vec3 *b);
+void func_020431a4(UnkStruct_020346f0 *a);

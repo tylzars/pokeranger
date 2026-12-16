@@ -87,7 +87,7 @@ void func_02021130(Unk02022808 *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
             func_02028814(a->mUnk_5b48, c);
             c->mUnk_72c = 1;
             UnkStruct_020f44bc_2 *m = data_020f44bc->mUnk_6f2c;
-            m->vfunc_50(c);
+            m->vfunc_50(c, 1);
             func_02007830(&a->mUnk_4cb8[k].mUnk_00, u);
             x = 53;
         }

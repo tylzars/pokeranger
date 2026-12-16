@@ -12,3 +12,4 @@ s32 func_02044038(UnkStruct_020346f0 *a);
 void func_02044148(UnkStruct_020346f0 *a, s32 b);
 s32 func_02044060(UnkStruct_020346f0 *a);
 s32 func_020444cc(UnkStruct_020346f0 *a);
+s32 func_02044064(UnkStruct_020346f0 *a);

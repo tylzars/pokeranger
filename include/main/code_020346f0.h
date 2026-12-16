@@ -82,7 +82,7 @@ struct UnkStruct_020f44bc_2 {
     virtual void vfunc_47();
     virtual void vfunc_48();
     virtual void vfunc_49();
-    virtual void vfunc_50(UnkStruct_020346f0 *a);
+    virtual void vfunc_50(UnkStruct_020346f0 *a, s32 b);
     /* 04 */ u8 pad_04[0x794];
     /* 798 */ Unk0206549cB mUnk_798;
     /* 79c */ u8 mUnk_79c[0x1214];

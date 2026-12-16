@@ -16,3 +16,4 @@ void func_0207082c(Unk020f4724 *a, s32 b);
 void func_02070820(Unk020f4724 *a, s32 b);
 void func_02070814(Unk020f4724 *a, s32 b);
 void func_0207089c(Unk020f4724 *a, s32 b, s32 c);
+void func_02070808(Unk020f4724 *a, s32 b);
