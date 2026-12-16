@@ -14,6 +14,8 @@
 #include "main/code_02041110.h"
 #include "main/code_020413f0.h"
 #include "main/code_02042bb8.h"
+#include "main/code_02043e5c.h"
+#include "main/code_02044948.h"
 
 class Unk02040018C;
 struct Unk02003260A;
@@ -379,9 +381,7 @@ int func_02040310(UnkStruct_020346f0 *a);
 int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d);
 void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a);
 
-int func_02044044(UnkStruct_020346f0 *a);
 int func_02043d44(UnkStruct_020346f0 *a);
-int func_020449f4(Vec3 *a);
 int func_02044728(int a, int b, int c);
 int func_02044aa0(int a);
 Vec3 func_0205683c(Unk02040018E **a);

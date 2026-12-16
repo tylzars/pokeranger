@@ -8,6 +8,8 @@
 #include "main/code_0200568c.h"
 #include "main/code_02044bd4.h"
 #include "main/code_02045748.h"
+#include "main/code_020456cc.h"
+#include "main/code_02044ac8.h"
 
 extern u8 data_020dd80c[];
 extern u8 data_020e6890[];
@@ -18,8 +20,6 @@ extern u8 data_020e6930[];
 extern u8 data_020e66ec[];
 
 // Declared here until the code that defines them is added.
-void func_020456cc(Unk02044bd4 *a);
-void func_02044ac8(Unk02044bd4 *a);
 
 UnkStruct_020346f0 *func_0202d120(UnkStruct_020346f0 *a);
 UnkStruct_020346f0 *func_0202d034(UnkStruct_020346f0 *a);

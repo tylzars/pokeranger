@@ -9,6 +9,7 @@
 #include "main/code_0206a318.h"
 #include "main/code_020a5d28.h"
 #include "code_020c1b28.h"
+#include "main/code_02044948.h"
 
 struct Unk02092d04E;
 class UnkStruct_020346f0;
@@ -117,7 +118,9 @@ struct UnkStruct_020f44bc_2 {
     /* 19b0 */ u8 mUnk_19b0[0x38];
     /* 19e8 */ struct Unk02022808 *mUnk_19e8;
     /* 19ec */ Vec3 mUnk_19ec;
-    /* 19f8 */ u8 mUnk_19f8[0x33];
+    /* 19f8 */ u8 mUnk_19f8[0x18];
+    /* 1a10 */ Vec3 mUnk_1a10;
+    /* 1a1c */ u8 mUnk_1a1c[0xf];
     /* 1a2b */ u8 mUnk_1a2b;
 };
 
@@ -689,7 +692,6 @@ int func_020411d0(UnkStruct_020346f0 *a);
 void func_02041624(UnkStruct_020346f0 *a, int b);
 void func_02042e3c(UnkStruct_020346f0 *a, int b);
 Vec3 *func_02044934();
-int func_02044948(Vec3 *a);
 int func_02044854(int a);
 s32 func_0204487c(s32 a);
 int func_020446f0(int a, int b);

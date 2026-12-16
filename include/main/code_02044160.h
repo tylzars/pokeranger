@@ -2,5 +2,4 @@
 
 #include "types.h"
 #include "main/code_020346f0.h"
-
-void func_02044160(UnkStruct_020346f0 *a);
+#include "main/code_02043e5c.h"

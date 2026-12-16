@@ -145,7 +145,8 @@ struct Unk0203f27cB {
     /* 0x16 */ u16 mUnk_16;
     /* 0x18 */ u16 mUnk_18;
     /* 0x1a */ u16 mUnk_1a;
-    /* 0x1c */ u8 pad_1c[0x3];
+    /* 0x1c */ u16 mUnk_1c;
+    /* 0x1e */ u8 mUnk_1e;
     /* 0x1f */ u8 mUnk_1f;
     /* 0x20 */ u8 pad_20[0x2];
     /* 0x22 */ u16 mUnk_22;

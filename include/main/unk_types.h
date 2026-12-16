@@ -1069,7 +1069,7 @@ public:
     virtual s32 func_v13();
     virtual s32 func_v14();
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ UnkStruct_02046b58 *mUnk_04;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;

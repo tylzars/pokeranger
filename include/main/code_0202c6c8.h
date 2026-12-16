@@ -5,10 +5,10 @@
 #include "main/code_020346f0.h"
 #include "main/code_02044b58.h"
 #include "main/code_0202df28.h"
+#include "main/code_020452a0.h"
+#include "main/code_02045384.h"
 
 // Declared here until the code that defines them is added.
-void func_02045384(Unk02044bd4 *a);
-void func_020452a0(Unk02044bd4 *a);
 extern "C" {
 void func_01ffb1d4(UnkStruct_020346f0 *a);
 void func_01ffb280(UnkStruct_020346f0 *a);

@@ -16,7 +16,7 @@ void func_020452c4(Unk02044bd4 *a) {
     u32 i;
 
     if ((a->mUnk_65 & 0x80) == 0) {
-        h = a->mUnk_04->vfunc_130();
+        h = a->mUnk_04->vfunc_76();
         Vec3 g = *h;
         a->mUnk_60 = func_020451d0(a, &g);
     }
@@ -32,6 +32,6 @@ void func_020452c4(Unk02044bd4 *a) {
         Vec3 f;
         b = a->mUnk_60;
         func_02044e20(a, &b, &f, &d);
-        a->mUnk_04->vfunc_128(&f);
+        a->mUnk_04->vfunc_74(&f);
     }
 }
