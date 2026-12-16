@@ -1,4 +1,5 @@
 #include "main/code_0201dba4.h"
+#include "main/code_0202aab8.h"
 #include "main/code_0201efe8.h"
 
 extern "C" void DC_FlushAll(void);
@@ -179,12 +180,12 @@ void UnkStruct_0201ea2c::func_0201e8d0() {
             mUnk_14608 = 0;
         }
     }
-    func_02029354((u8 *) this + 0x1360);
-    func_02029354((u8 *) this + 0x6dd8);
-    func_02029328((u8 *) this + 0x1360);
-    func_02029328((u8 *) this + 0x6dd8);
-    func_020292a0((u8 *) this + 0x1360);
-    func_020292a0((u8 *) this + 0x6dd8);
+    func_02029354((Unk020f1984 *) ((u8 *) this + 0x1360));
+    func_02029354((Unk020f1984 *) ((u8 *) this + 0x6dd8));
+    func_02029328((Unk020f1984 *) ((u8 *) this + 0x1360));
+    func_02029328((Unk020f1984 *) ((u8 *) this + 0x6dd8));
+    func_020292a0((Unk020f1984 *) ((u8 *) this + 0x1360));
+    func_020292a0((Unk020f1984 *) ((u8 *) this + 0x6dd8));
     func_0201ffac(this);
     func_020a5a50((u8 *) this + 0xcf14);
     func_02065f9c((u8 *) this + 0xceec);

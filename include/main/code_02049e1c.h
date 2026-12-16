@@ -6,6 +6,7 @@
 #include "main/code_02074ad4.h"
 #include "main/code_02003260.h"
 #include "main/code_020519cc.h"
+#include "main/code_02028da8.h"
 
 struct Unk0204efa8A;
 
@@ -119,7 +120,7 @@ public:
     /* 1b34 */ s16 mUnk_1b34;
     /* 1b36 */ u8 pad_1b36[0x2];
     /* 1b38 */ u8 mUnk_1b38[0x10];
-    /* 1b48 */ Unk02096248B *mUnk_1b48;
+    /* 1b48 */ UnkStruct_02028da8 *mUnk_1b48;
     /* 1b4c */ s32 mUnk_1b4c;
     /* 1b50 */ s32 mUnk_1b50;
     /* 1b54 */ s32 mUnk_1b54;

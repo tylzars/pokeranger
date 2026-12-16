@@ -109,11 +109,7 @@ UnkStruct_02049e1c::UnkStruct_02049e1c(Unk0204efa8A *a)
     mUnk_2024 = 0;
     mUnk_1bbc = func_020200e8(data_020f18c8);
     if (mUnk_1b03 != 0) {
-        Unk02096248B *g = func_020b2118(0xcc);
-        if (g != 0) {
-            g = func_02028e28(g);
-        }
-        mUnk_1b48 = g;
+        mUnk_1b48 = new UnkStruct_02028da8;
     }
     vfunc_8();
     mUnk_1b88 = mUnk_1a04.x;

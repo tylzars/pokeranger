@@ -1,0 +1,49 @@
+#include "main/code_02029c5c.h"
+
+#pragma thumb off
+
+u32 func_02029c5c(u32 a, u32 b) {
+    switch (a) {
+        case 0:
+            switch (b) {
+                case 0:
+                    return 0;
+                case 1:
+                    return 0x8000;
+                case 2:
+                    return 0x40008000;
+            }
+            break;
+        case 1:
+            switch (b) {
+                case 0:
+                    return 0x4000;
+                case 1:
+                    return 0x40000000;
+                case 2:
+                    return 0x80008000;
+            }
+            break;
+        case 2:
+            switch (b) {
+                case 0:
+                    return 0x40004000;
+                case 1:
+                    return 0x80004000;
+                case 2:
+                    return 0x80000000;
+                case 3:
+                    return 0xc0008000;
+            }
+            break;
+        case 3:
+            switch (b) {
+                case 2:
+                    return 0xc0004000;
+                case 3:
+                    return 0xc0000000;
+            }
+            break;
+    }
+    return 0;
+}

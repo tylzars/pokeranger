@@ -812,7 +812,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
                         mUnk_1b18 = 0x14996ff;
                     }
                     if (d > 1) {
-                        func_02028da8(mUnk_1b48, r->vfunc_76(), d);
+                        mUnk_1b48->func_02028da8(r->vfunc_76(), d);
                         j = j * d;
                     }
                     if (j > 0) {

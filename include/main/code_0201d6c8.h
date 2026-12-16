@@ -3,13 +3,12 @@
 #include "types.h"
 #include "main/unk_types.h"
 #include "main/code_02003e88.h"
+#include "main/code_020296f4.h"
 
 struct Unk0201d6c8A {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
 };
-
-void func_0202971c(void *a);
 
 void func_0201d784(UnkStruct_0201f3d0 *a);
 void func_0201d6cc(void *a);
