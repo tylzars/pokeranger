@@ -21,6 +21,13 @@ public:
     virtual void vfunc_0();
     virtual void vfunc_1();
     virtual void vfunc_2(s32 a);
+    virtual void vfunc_3();
+    virtual void vfunc_4(s32 a);
+    virtual s32 vfunc_5();
+    virtual s32 vfunc_6();
+    virtual s32 vfunc_7(s32 a);
+    virtual void vfunc_8(s32 a);
+    /* 0x04 */ u8 mUnk_04[0x1c];
 };
 
 class Unk02003260H {
@@ -89,7 +96,13 @@ struct Unk02003260L {
     /* 0x80 */ u8 mUnk_80[0x4];
     /* 0x84 */ u16 mUnk_84;
     /* 0x86 */ u16 mUnk_86;
-    /* 0x88 */ u8 mUnk_88[0x1c];
+    /* 0x88 */ u8 mUnk_88[0x8];
+    /* 0x90 */ u16 mUnk_90;
+    /* 0x92 */ u16 mUnk_92;
+    /* 0x94 */ u8 mUnk_94[0x8];
+    /* 0x9c */ u16 mUnk_9c;
+    /* 0x9e */ u16 mUnk_9e;
+    /* 0xa0 */ u8 mUnk_a0[0x4];
     /* 0xa4 */ u16 mUnk_a4;
     /* 0xa6 */ u16 mUnk_a6;
     /* 0xa8 */ u16 mUnk_a8;
@@ -309,7 +322,10 @@ struct Unk02003260A {
     /* 0x4a9 */ u8 mUnk_4a9;
     /* 0x4aa */ u8 mUnk_4aa[0x5e];
     /* 0x508 */ Unk02003260I mUnk_508;
-    /* 0x50c */ u8 mUnk_50c[0x4c];
+    /* 0x528 */ Unk02003260I mUnk_528;
+    /* 0x548 */ s32 mUnk_548;
+    /* 0x54c */ s32 mUnk_54c;
+    /* 0x550 */ u8 mUnk_550[0x8];
     /* 0x558 */ s16 mUnk_558;
     /* 0x55a */ u8 mUnk_55a[0x96];
     /* 0x5f0 */ s32 mUnk_5f0;
@@ -361,7 +377,10 @@ struct Unk02003260A {
     /* 0x694 */ u8 mUnk_694;
     /* 0x695 */ u8 mUnk_695;
     /* 0x696 */ s16 mUnk_696;
-    /* 0x698 */ u8 mUnk_698[0x8];
+    /* 0x698 */ u8 mUnk_698[0x2];
+    /* 0x69a */ s16 mUnk_69a;
+    /* 0x69c */ s16 mUnk_69c;
+    /* 0x69e */ u8 mUnk_69e[0x2];
     /* 0x6a0 */ s32 mUnk_6a0;
     /* 0x6a4 */ u8 mUnk_6a4[0x4];
     /* 0x6a8 */ s32 mUnk_6a8;
