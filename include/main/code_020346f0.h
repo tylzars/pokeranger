@@ -39,7 +39,7 @@ struct Unk020346f0C {
 
 struct UnkStruct_020f44bc_2 {
     /* 00 */ u8 mUnk_00[0x798];
-    /* 798 */ Unk0206549cB *mUnk_798;
+    /* 798 */ Unk0206549cB mUnk_798;
     /* 79c */ u8 mUnk_79c[0x124c];
     /* 19e8 */ struct Unk02026ff0 *mUnk_19e8;
 };
@@ -62,8 +62,8 @@ public:
     virtual void vfunc_13();
     virtual void vfunc_14();
     virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
+    virtual s32 vfunc_16(s32 a, s32 b, s32 c, s32 d);
+    virtual s32 vfunc_17(s32 a, s32 b, s32 c, s32 d);
     virtual void vfunc_18();
     virtual void vfunc_19();
     virtual void vfunc_20();
@@ -428,8 +428,7 @@ public:
     /* 644 */ u8 mUnk_644;
     /* 645 */ u8 mUnk_645;
     /* 646 */ u8 mUnk_646[0x2];
-    /* 648 */ s32 mUnk_648;
-    /* 64c */ u8 mUnk_64c[0x4];
+    /* 648 */ Unk02003260G mUnk_648;
     /* 650 */ u8 mUnk_650;
     /* 651 */ u8 mUnk_651;
     /* 652 */ u8 mUnk_652;

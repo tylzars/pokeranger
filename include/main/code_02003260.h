@@ -56,8 +56,8 @@ public:
     virtual void vfunc_13();
     virtual void vfunc_14();
     virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
+    virtual s32 vfunc_16(s32 a, s32 b, s32 c, s32 d);
+    virtual s32 vfunc_17(s32 a, s32 b, s32 c, s32 d);
     virtual void vfunc_18();
     virtual void vfunc_19();
     virtual void vfunc_20();
@@ -262,7 +262,7 @@ struct Unk02003260A {
     virtual void vfunc_40();
     virtual void vfunc_44();
     virtual void vfunc_48();
-    virtual void vfunc_4c();
+    virtual void vfunc_4c(s32 a, s32 b);
     virtual void vfunc_50();
     virtual void vfunc_54();
     virtual void vfunc_58();
@@ -270,7 +270,7 @@ struct Unk02003260A {
     virtual void vfunc_60();
     virtual void vfunc_64();
     virtual void vfunc_68();
-    virtual void vfunc_6c();
+    virtual void vfunc_6c(s32 a, s32 b, s32 c);
     virtual void vfunc_70();
     virtual void vfunc_74();
     virtual void vfunc_78();
@@ -324,7 +324,9 @@ struct Unk02003260A {
     virtual s32 vfunc_138();
     /* 0x004 */ u32 mUnk_04;
     /* 0x008 */ u32 mUnk_08;
-    /* 0x00c */ u8 mUnk_0c[0x2c];
+    /* 0x00c */ u8 mUnk_0c[0x28];
+    /* 0x034 */ u8 mUnk_34;
+    /* 0x035 */ u8 mUnk_35[0x3];
     /* 0x038 */ void *mUnk_38;
     /* 0x03c */ u8 mUnk_3c[0x8];
     /* 0x044 */ Unk02007558 mUnk_44;
@@ -341,7 +343,9 @@ struct Unk02003260A {
     /* 0x090 */ u8 mUnk_90[0x4];
     /* 0x094 */ Unk02007558 mUnk_94;
     /* 0x0a6 */ u8 mUnk_a6[0x202];
-    /* 0x2a8 */ u8 mUnk_2a8[0xf];
+    /* 0x2a8 */ u8 mUnk_2a8[0x4];
+    /* 0x2ac */ s16 mUnk_2ac;
+    /* 0x2ae */ u8 mUnk_2ae[0x9];
     /* 0x2b7 */ u8 mUnk_2b7;
     /* 0x2b8 */ u32 mUnk_2b8;
     /* 0x2bc */ u8 mUnk_2bc[0x3];
@@ -491,7 +495,8 @@ struct Unk02003260A {
     /* 0x5fc */ u16 mUnk_5fc;
     /* 0x5fe */ u16 mUnk_5fe;
     /* 0x600 */ u8 mUnk_600;
-    /* 0x601 */ u8 mUnk_601[0x3];
+    /* 0x601 */ u8 mUnk_601;
+    /* 0x602 */ u8 mUnk_602[0x2];
     /* 0x604 */ s32 mUnk_604;
     /* 0x608 */ u16 mUnk_608;
     /* 0x60a */ s16 mUnk_60a;
@@ -769,9 +774,6 @@ s32 func_02003e48(Unk02003260A *a);
 
 // callees without a header yet
 s32 func_02007818(void *a);
-s32 func_020077fc(Unk02003260G *a);
-u32 func_020077e0(Unk02003260G *a);
-u32 func_020077ec(Unk02003260G *a);
 Vec3 *func_020077c8(Unk02003260G *a);
 void func_02007830(Unk02003260G *a, Unk02003260A *b);
 Vec3 *func_020b141c(Vec3 *a, Vec3 *b);
@@ -781,3 +783,5 @@ void *func_020b20e8(u32 a);
 u32 func_0204ff5c(Unk02003260C *a, u32 b);
 Vec3 func_02053e88(u8 *a);
 void func_02007590(void *a, u32 b, u32 c);
+
+#include "main/code_020077e0.h"

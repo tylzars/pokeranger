@@ -95,7 +95,7 @@ Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c) {
     new (&a->mUnk_508) Unk02012ef4D;
     a->mUnk_54c = 0;
     a->mUnk_600 = 1;
-    a->mUnk_601[0] = 0;
+    a->mUnk_601 = 0;
     a->mUnk_604 = 0;
     a->mUnk_608 = 0;
     a->mUnk_60c = 0;

@@ -103,7 +103,8 @@ void func_020378d0(UnkStruct_020346f0 *a, Vec3 *b) {
             if (func_02041714(a) == 3 && a->mUnk_61c == 0) {
                 func_020375f0(a, &a->mUnk_564, func_020415d8(a), 0, &k0);
                 if (a->mUnk_643 != 0 && a->mUnk_641 == 0 && func_02007818(&a->mUnk_648) != 0) {
-                    UnkStruct_020346f0 *p = func_02007818(&a->mUnk_648) ? (UnkStruct_020346f0 *) a->mUnk_648 : 0;
+                    UnkStruct_020346f0 *p =
+                        func_02007818(&a->mUnk_648) ? (UnkStruct_020346f0 *) a->mUnk_648.mUnk_00 : 0;
                     k1 = p->vfunc_39(a->vfunc_17());
                     if (func_0206efd8(&a->mUnk_564) != 0) {
                         c = func_0204119c(a, &k1);

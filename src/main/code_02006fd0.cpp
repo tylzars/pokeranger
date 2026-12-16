@@ -1,0 +1,16 @@
+#include "main/code_02006fd0.h"
+
+#pragma thumb off
+
+// non-matching: size: the halfword at +0x84 is loaded once and kept in r2; r0 is copied to r2 first and the halfword is
+// loaded before the mask and again before the bic; 8 bytes larger
+s32 func_02006fd0(Unk02007048 *a) {
+    s32 r;
+    if ((a->mUnk_84 & 0x100) > 0) {
+        a->mUnk_84 &= ~0x100;
+        r = func_01ff8cf0(&a->mUnk_8c, a->mUnk_30);
+    } else {
+        r = 0;
+    }
+    return r;
+}

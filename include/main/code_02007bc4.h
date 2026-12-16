@@ -37,7 +37,7 @@ public:
     virtual Vec3 *vfunc_140();
     virtual void vfunc_144();
     virtual void vfunc_148();
-    virtual void vfunc_14c();
+    virtual void vfunc_14c(struct Unk0206549c *a);
     virtual void vfunc_150();
     virtual void vfunc_154();
     virtual void vfunc_158();
@@ -75,6 +75,28 @@ public:
     s32 func_02008618(Unk02003260A *param_1);
     s32 func_02008744(Vec3 *param_1);
     s32 func_02008878();
+    s32 func_020079d4();
+    s32 func_020079e8();
+    s32 func_02007a00();
+    s32 func_02007a08();
+    s32 func_02007a1c();
+    s32 func_02007a24();
+    void func_02007a30(s32 a);
+    s32 func_02007a44(s32 a, s32 b, s32 c);
+    u8 *func_02007a70();
+    s32 func_0200889c();
+    s32 func_020088b0();
+    s32 func_020088c0(Unk02003260A *a);
+    s32 func_020088f4();
+    s32 func_02008918();
+    s32 func_02008940();
+    s32 func_02008968(s32 a);
+    s32 func_02008a48(s32 a, s32 b, s32 c, u8 d);
+    s32 func_02008a7c();
+    s32 func_02008a84(s32 a, s32 b, s32 c, s32 d);
+    s32 func_02008ab8();
+    s32 func_02008ac0();
+    void func_02008ae4();
 };
 
 struct UnkStruct_T {

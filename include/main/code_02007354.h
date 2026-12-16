@@ -5,9 +5,8 @@
 
 struct Unk02007354 {
     Unk02007354();
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual s32 *vfunc_08();
+    virtual ~Unk02007354();
+    virtual s32 *vfunc_08() = 0;
     virtual void vfunc_0c();
     /* 0x04 */ Unk02007354 *mUnk_04;
     /* 0x08 */ Unk02007354 *mUnk_08;
