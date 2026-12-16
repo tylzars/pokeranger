@@ -4,6 +4,7 @@
 #include "main/code_020b63a0.h"
 #include "main/code_02026ff0.h"
 #include "main/code_02007048.h"
+#include "main/code_02028004.h"
 
 struct Unk02024a4c;
 
@@ -91,11 +92,17 @@ struct Unk02022808L {
 struct Unk02022808 {
     /* 0x0000 */ u8 pad_0000[0x4];
     /* 0x0004 */ Unk02022808F mUnk_0004;
-    /* 0x0008 */ u8 pad_0008[0x44];
+    /* 0x0008 */ u8 pad_0008[0x2c];
+    /* 0x0034 */ s32 mUnk_34;
+    /* 0x0038 */ s32 mUnk_38;
+    /* 0x003c */ s32 mUnk_3c;
+    /* 0x0040 */ s32 mUnk_40;
+    /* 0x0044 */ s32 mUnk_44;
+    /* 0x0048 */ void *mUnk_48;
     /* 0x004c */ u32 mUnk_004c[18];
     /* 0x0094 */ Unk020b63a0 mUnk_0094[18];
     /* 0x016c */ Unk020b63a0 mUnk_016c;
-    /* 0x0178 */ u8 pad_0178[0x20];
+    /* 0x0178 */ u8 mUnk_0178[0x20];
     /* 0x0198 */ Unk02022808G mUnk_0198;
     /* 0x019c */ u8 pad_019c[0x5c];
     /* 0x01f8 */ u8 mUnk_01f8;
@@ -135,16 +142,15 @@ struct Unk02022808 {
     /* 0x4dc0 */ Unk02022808K mUnk_4dc0[128];
     /* 0x55c0 */ Vec3 mUnk_55c0;
     /* 0x55cc */ Unk02007048 mUnk_55cc;
-    /* 0x587c */ u8 pad_587c[0x8];
+    /* 0x587c */ struct Unk02027124B **mUnk_587c;
+    /* 0x5880 */ u8 pad_5880[0x4];
     /* 0x5884 */ Unk02007048B *mUnk_5884;
     /* 0x5888 */ Unk02007048 mUnk_5888;
     /* 0x5b38 */ u8 pad_5b38[0x8];
     /* 0x5b40 */ Unk02007048B *mUnk_5b40;
     /* 0x5b44 */ u8 pad_5b44[0x4];
-    /* 0x5b48 */ u8 mUnk_5b48[0x1c];
-    /* 0x5b64 */ u16 mUnk_5b64;
-    /* 0x5b66 */ u16 mUnk_5b66;
-    /* 0x5b68 */ u8 pad_5b68[0x81e8];
+    /* 0x5b48 */ Unk02028004 mUnk_5b48;
+    /* 0xdd48 */ u8 pad_dd48[0x8];
     /* 0xdd50 */ s32 mUnk_dd50;
     /* 0xdd54 */ s32 mUnk_dd54;
     /* 0xdd58 */ u8 pad_dd58[0x8];
@@ -167,9 +173,9 @@ struct Unk02022808 {
     /* 0xe1e0 */ Vec3 mUnk_e1e0;
     /* 0xe1ec */ Vec3 mUnk_e1ec;
     /* 0xe1f8 */ s32 mUnk_e1f8;
-    /* 0xe1fc */ u8 pad_e1fc[0x4];
+    /* 0xe1fc */ s32 mUnk_e1fc;
     /* 0xe200 */ u32 mUnk_e200;
-    /* 0xe204 */ u8 pad_e204[0x4];
+    /* 0xe204 */ s32 mUnk_e204;
     /* 0xe208 */ Unk02022808D mUnk_e208[10];
     /* 0xe2a8 */ s32 mUnk_e2a8;
     /* 0xe2ac */ u8 mUnk_e2ac;
@@ -194,7 +200,6 @@ void func_01ff9f88(Unk02022808 *a, Unk02022808B *b, s32 c, s32 d);
 }
 
 // Declared here until the code that defines them is added.
-void func_02028228(u8 *a);
 s32 func_020669bc(Unk02007048 *a);
 s32 func_020669c4(Unk02007048 *a);
 Vec3 *func_0206ebb0(Unk020655e0C *a);

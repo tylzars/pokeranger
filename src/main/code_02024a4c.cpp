@@ -138,7 +138,7 @@ void func_020254e8(Unk02022808 *a) {
     Vec3 d;
     Vec3 v;
     s32 m;
-    func_02027570(&v, a);
+    v = func_02027570(a);
     w.x = v.x;
     w.y = v.y;
     w.z = v.z;
@@ -252,7 +252,7 @@ void func_02025140(Unk02022808 *a) {
             if (a->mUnk_4c82 != 0 && a->mUnk_e1cc >= 0x4000) {
                 for (i = 0; i < 6; i++) {
                     if (func_0206efd8(&a->mUnk_e168[i]) == 0) {
-                        func_02027570(&v, a);
+                        v = func_02027570(a);
                         w.x = v.x;
                         w.y = v.y;
                         w.z = v.z;
@@ -313,7 +313,7 @@ void func_02024edc(Unk02022808 *a) {
             if (a->mUnk_4c82 != 0 && a->mUnk_e1d0 >= 0x4000) {
                 for (i = 0; i < 6; i++) {
                     if (func_0206efd8(&a->mUnk_e198[i]) == 0) {
-                        func_02027570(&v, a);
+                        v = func_02027570(a);
                         w.x = v.x;
                         w.y = v.y;
                         w.z = v.z;

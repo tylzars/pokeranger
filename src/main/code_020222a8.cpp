@@ -158,7 +158,7 @@ void func_020222a8(Unk02022808 *a) {
         if (k == 0) {
             e->mUnk_639 = v2 + 1;
             if (func_02043f8c(e) != 0) {
-                func_02028814(a->mUnk_5b48, e);
+                func_02028814(&a->mUnk_5b48, e);
             }
         }
     }

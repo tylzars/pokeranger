@@ -26,6 +26,7 @@
 #include "main/code_020202dc.h"
 #include "main/code_020a5000.h"
 #include "main/code_020a5c54.h"
+#include "main/code_02027124.h"
 
 #pragma thumb off
 
@@ -274,12 +275,12 @@ int UnkStruct_02049e1c::func_0204ac68() {
                 } else if (mUnk_1cb4 == 16) {
                     c = q->vfunc_34();
                     d = q->vfunc_35();
-                    func_020273bc(mUnk_19e8, mUnk_1cb4, c, d);
+                    func_020273bc((Unk02022808 *) mUnk_19e8, mUnk_1cb4, c, d);
                     mUnk_1b76 = 1;
                 } else {
                     c = q->vfunc_34();
                     d = q->vfunc_35();
-                    func_020273bc(mUnk_19e8, mUnk_1cb4, c, d);
+                    func_020273bc((Unk02022808 *) mUnk_19e8, mUnk_1cb4, c, d);
                 }
                 mUnk_1ba2 = 40;
                 mUnk_1aec = 7;

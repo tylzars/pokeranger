@@ -17,17 +17,17 @@ void func_02021130(Unk02022808 *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
     Unk02026ff0B *q;
     s32 x;
     if (e > 1) {
-        a->mUnk_5b66 = 0x3e0;
+        a->mUnk_5b48.mUnk_1e = 0x3e0;
     } else {
-        a->mUnk_5b66 = 0x25f;
+        a->mUnk_5b48.mUnk_1e = 0x25f;
     }
     if (func_02043e38(c) != 0) {
         if (a->mUnk_e1f8 == 1 && func_02044044(c) < 100) {
-            a->mUnk_5b64 = 0x51df;
+            a->mUnk_5b48.mUnk_1c = 0x51df;
         } else {
-            a->mUnk_5b64 = 0x7dc0;
+            a->mUnk_5b48.mUnk_1c = 0x7dc0;
         }
-        func_020288b0(a->mUnk_5b48, c);
+        func_020288b0(&a->mUnk_5b48, c);
     }
     k = -1;
     f = func_02044070(c);
@@ -84,7 +84,7 @@ void func_02021130(Unk02022808 *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
         } else {
             func_02044148(c, 0);
             c->mUnk_639 = k + 1;
-            func_02028814(a->mUnk_5b48, c);
+            func_02028814(&a->mUnk_5b48, c);
             c->mUnk_72c = 1;
             UnkStruct_020f44bc_2 *m = data_020f44bc->mUnk_6f2c;
             m->vfunc_50(c, 1);

@@ -17,4 +17,6 @@ struct Unk02026ff0 {
     /* 0x4d30 */ Unk02026ff0B mUnk_4d30[10];
 };
 
-void func_02026ff0(Unk02026ff0 *a, void *b);
+struct Unk02022808;
+
+void func_02026ff0(Unk02022808 *a, void *b);

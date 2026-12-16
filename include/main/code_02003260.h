@@ -803,7 +803,8 @@ struct Unk02003260F {
     /* 0x6f18 */ void *mUnk_6f18;
     /* 0x6f1c */ Unk02003260C *mUnk_6f1c[4];
     /* 0x6f2c */ UnkStruct_020f44bc_2 *mUnk_6f2c;
-    /* 0x6f30 */ u8 pad_6f30[0x8];
+    /* 0x6f30 */ UnkStruct_020f44bc_2 *mUnk_6f30;
+    /* 0x6f34 */ u8 pad_6f34[0x4];
     /* 0x6f38 */ Unk02003260P *mUnk_6f38;
     /* 0x6f3c */ Unk02003260X mUnk_6f3c[32];
     /* 0x73bc */ u8 pad_73bc[0x4];

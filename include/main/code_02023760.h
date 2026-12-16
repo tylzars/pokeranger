@@ -6,13 +6,13 @@
 #include "main/code_020346f0.h"
 #include "main/code_020655e0.h"
 #include "main/code_0206a318.h"
+#include "main/code_02027124.h"
 
 struct Unk0206ba70 {
     /* 000 */ u8 pad_000[0x334];
     /* 334 */ u16 mUnk_334;
 };
 
-void func_02027570(Vec3 *a, Unk02022808 *b);
 Unk0206ba70 *func_0206ba70(void *a, s32 b, s32 c);
 Unk0206ba70 *func_0206b9d8(void *a, s32 b, s32 c);
 s32 func_0206b98c(void *a, s32 b);

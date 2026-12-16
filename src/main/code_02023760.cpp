@@ -12,6 +12,7 @@
 #include "fixed_arctangent.h"
 #include "code_020c1504.h"
 #include "main/code_02026444.h"
+#include "main/code_02027124.h"
 
 #pragma thumb off
 
@@ -68,7 +69,7 @@ void func_020247a8(Unk02022808 *a) {
                 Unk0206a318C u;
                 a->mUnk_dd50 = x;
                 a->mUnk_dd54 = y;
-                func_02027570(&v, a);
+                v = func_02027570(a);
                 w = v;
                 func_020248fc(&u, a, 0x8c, &w, a->mUnk_df40, 8, 0, 4);
             }
@@ -92,7 +93,7 @@ void func_02024698(Unk02022808 *a) {
                 Unk0206a318C u;
                 a->mUnk_dd50 = x;
                 a->mUnk_dd54 = y;
-                func_02027570(&v, a);
+                v = func_02027570(a);
                 w = v;
                 func_020248fc(&u, a, 0x83, &w, a->mUnk_dfa0, 10, 0, 4);
             }
@@ -116,7 +117,7 @@ void func_02024550(Unk02022808 *a) {
                 Unk0206a318C u;
                 a->mUnk_dd50 = x;
                 a->mUnk_dd54 = y;
-                func_02027570(&v, a);
+                v = func_02027570(a);
                 w = v;
                 w.y += func_0206b98c((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x151);
                 func_020248fc(&u, a, 0x151, &w, a->mUnk_e018, 8, 0, 4);
@@ -166,7 +167,7 @@ void func_020242a0(Unk02022808 *a) {
                             Vec3 z;
                             Vec3 w;
                             Unk0206a318C u;
-                            func_02027570(&w, a);
+                            w = func_02027570(a);
                             z = w;
                             z.y += func_0206b98c((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x84);
                             func_0206f048(&u, func_0206a390((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x84, 0, &z, &v,
@@ -221,7 +222,7 @@ void func_02024114(Unk02022808 *a) {
                 Vec3 w;
                 Vec3 v;
                 Unk0206a318C u;
-                func_02027570(&v, a);
+                v = func_02027570(a);
                 w = v;
                 func_020248fc(&u, a, 0x162, &w, a->mUnk_e078, 10, 0, 4);
             }
@@ -255,7 +256,7 @@ void func_02023fc8(Unk02022808 *a) {
             Vec3 w;
             Vec3 v;
             Unk0206a318C u;
-            func_02027570(&v, a);
+            v = func_02027570(a);
             w = v;
             func_0206f048(
                 &u, func_0206a390((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x15e, 0, &w, 0, 0, 0xffff, 0x44, 0, 6));

@@ -107,8 +107,10 @@ struct UnkStruct_020f44bc_2 {
     /* 798 */ Unk0206549cB mUnk_798;
     /* 79c */ u8 mUnk_79c[0x1214];
     /* 19b0 */ u8 mUnk_19b0[0x38];
-    /* 19e8 */ struct Unk02026ff0 *mUnk_19e8;
+    /* 19e8 */ struct Unk02022808 *mUnk_19e8;
     /* 19ec */ Vec3 mUnk_19ec;
+    /* 19f8 */ u8 mUnk_19f8[0x33];
+    /* 1a2b */ u8 mUnk_1a2b;
 };
 
 class UnkStruct_020f18c8 {
@@ -654,6 +656,5 @@ int func_02044948(Vec3 *a);
 int func_02044854(int a);
 s32 func_0204487c(s32 a);
 int func_020446f0(int a, int b);
-void func_020273bc(void *a, int b, int c, int d);
 void func_0203e924(UnkStruct_020346f0 *a);
 void func_02035630(UnkStruct_020346f0 *a);
