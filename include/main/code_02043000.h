@@ -17,3 +17,4 @@ void func_020436b8(UnkStruct_020346f0 *a, Vec3 *b);
 void func_020431a4(UnkStruct_020346f0 *a);
 void func_02043b6c(UnkStruct_020346f0 *a, UnkStruct_020346f0 *b);
 void func_02043418(UnkStruct_020346f0 *a);
+void func_02043a78(UnkStruct_020346f0 *a, Vec3 *b);
