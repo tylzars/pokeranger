@@ -9,6 +9,7 @@
 #include "main/code_020295fc.h"
 #include "main/code_0208e818.h"
 #include "main/code_02029f5c.h"
+#include "main/code_0208e6f4.h"
 
 class UnkStruct_02074ad4;
 
@@ -175,7 +176,6 @@ int func_02020278(UnkStruct_02074ad4 *a);
 int func_0202025c(UnkStruct_02074ad4 *a);
 void func_0208cca4(void *a, int b, int c, int d, int e);
 void func_0208cc78(UnkStruct_02074ad4 *a, int b);
-void func_0208e6f4(void *a);
 void func_0208a04c(UnkStruct_02074ad4 *a);
 void func_020745ec(UnkStruct_02074ad4 *a);
 void func_020746f8(UnkStruct_02074ad4 *a);

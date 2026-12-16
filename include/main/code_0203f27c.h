@@ -59,7 +59,9 @@ struct Unk02042c50A {
     /* 0x16 */ u16 mUnk_16;
     /* 0x18 */ u8 mUnk_18;
     /* 0x19 */ u8 mUnk_19;
-    /* 0x1a */ u8 pad_1a[3];
+    /* 0x1a */ u8 pad_1a;
+    /* 0x1b */ u8 mUnk_1b;
+    /* 0x1c */ u8 mUnk_1c;
     /* 0x1d */ u8 mUnk_1d;
 };
 
@@ -76,7 +78,9 @@ struct Unk02042c50B {
     /* 0x18 */ u16 mUnk_18;
     /* 0x1a */ u8 pad_1a[4];
     /* 0x1e */ u8 mUnk_1e;
-    /* 0x1f */ u8 pad_1f[3];
+    /* 0x1f */ u8 pad_1f;
+    /* 0x20 */ u8 mUnk_20;
+    /* 0x21 */ u8 mUnk_21;
     /* 0x22 */ u8 mUnk_22;
 };
 
@@ -88,7 +92,8 @@ struct Unk02042c50C {
     /* 0x08 */ u8 pad_08[4];
     /* 0x0c */ u16 mUnk_0c;
     /* 0x0e */ u8 mUnk_0e;
-    /* 0x0f */ u8 pad_0f[2];
+    /* 0x0f */ u8 mUnk_0f;
+    /* 0x10 */ u8 mUnk_10;
     /* 0x11 */ u8 mUnk_11;
 };
 

@@ -3,20 +3,10 @@
 #include "main/code_020697bc.h"
 #include "main/code_02007818.h"
 #include "main/code_020b11c4.h"
+#include "main/code_020655e0.h"
+#include "main/code_0206e29c.h"
 
-typedef struct Unk020698d4_N {
-    /* 000 */ u8 mUnk_00[0x2b6];
-    /* 2b6 */ u16 mUnk_2b6;
-    /* 2b8 */ u8 mUnk_2b8[0x339 - 0x2b8];
-    /* 339 */ u8 mUnk_339_0 : 3;
-    /* 339 */ u8 mUnk_339_3 : 5;
-    /* 33a */ u8 mUnk_33a[3];
-    /* 33d */ u8 mUnk_33d;
-    /* 33e */ u8 mUnk_33e[0x34c - 0x33e];
-    /* 34c */ s32 mUnk_34c;
-    /* 350 */ u8 mUnk_350[0x360 - 0x350];
-    /* 360 */ struct Unk020698d4_N *mUnk_360;
-} Unk020698d4_N;
+typedef Unk020655e0B Unk020698d4_N;
 
 typedef struct Unk020698d4 {
     /* 00 */ u8 mUnk_00[0xc];
@@ -57,7 +47,6 @@ typedef struct Unk020698d4_R {
     /* 08 */ Vec3 mUnk_08;
 } Unk020698d4_R;
 
-void func_0206e29c(Unk020698d4_N *a);
 void func_0206e734(Unk020698d4_Q *a, Unk020698d4_P *b);
 s32 func_020b11c4(void);
 void func_02067214(Unk020698d4_R *r, void *a, Vec3 *b, s32 c, u8 d, s32 e, Unk02003260A *f, s32 g, u16 h, s32 i, s32 j,

@@ -5,6 +5,8 @@
 #include "main/code_020b2bfc.h"
 #include "main/code_020b6494.h"
 #include "main/code_020dab14.h"
+#include "main/code_020dac8c.h"
+#include "main/code_020b6480.h"
 
 class Unk02040018E;
 struct Unk02002e6cA;
@@ -381,7 +383,6 @@ Vec3 *func_020b141c(Vec3 *a, Vec3 *b);
 void func_020b20b0(void *a);
 void func_020b20cc(void *a);
 void *func_020b20e8(u32 a);
-void *func_020dac8c(u32 a, u32 b, s32 c, void *d, s32 e);
 Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c);
 u32 func_0204ff5c(Unk02003260C *a, u32 b);
 void func_020058f0(Unk02003260A *a, u32 b);
@@ -389,4 +390,3 @@ void func_0200568c(Unk02003260A *a);
 Vec3 func_02053e88(u8 *a);
 void func_020025a0(UnkStruct_02003b30 *a);
 void func_02007590(void *a, u32 b, u32 c);
-void func_020b6480(void *a);

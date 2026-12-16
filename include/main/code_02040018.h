@@ -46,7 +46,9 @@ public:
     virtual void vfunc_28();
     virtual void vfunc_29();
     virtual u32 vfunc_30();
-    /* 04 */ u8 mUnk_04[0x19ac];
+    /* 04 */ u8 mUnk_04[0x199c];
+    /* 19a0 */ UnkStruct_020346f0 *mUnk_19a0;
+    /* 19a4 */ u8 mUnk_19a4[0xc];
     /* 19b0 */ u8 mUnk_19b0[0x34];
     /* 19e4 */ void *mUnk_19e4;
     /* 19e8 */ u8 pad_19e8[4];

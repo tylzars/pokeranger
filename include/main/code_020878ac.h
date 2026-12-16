@@ -19,6 +19,7 @@
 #include "main/code_02096524.h"
 #include "main/code_020b4fb0.h"
 #include "main/code_020b5148.h"
+#include "main/code_0202ba08.h"
 
 class UnkStruct_020b7b10 {
 public:
@@ -66,12 +67,10 @@ struct UnkStruct_020ea990 {
     /* 18 */ s32 mUnk_18;
 };
 
-class UnkStruct_0202c2e0 {
+class UnkStruct_0202c2e0 : public Unk0202ba08 {
 public:
     UnkStruct_0202c2e0();
     ~UnkStruct_0202c2e0();
-
-    /* 00 */ u8 mUnk_00[0x28];
 };
 
 struct Unk0208e938C {
@@ -221,7 +220,6 @@ public:
 void func_0202c23c(void *a);
 void func_02029f10(void *a, s32 b, s32 c);
 s32 func_02029ef4(void *a);
-void func_0208e6f4(void *a);
 void func_0208e6e0(void *a, s32 b, s32 c);
 void func_0208e818(void *a, s32 b);
 void func_0208ea0c(void *a);
@@ -230,12 +228,10 @@ void func_02096594(void *a, void *b);
 void *func_02097f74(void *a, s32 b, u32 c);
 Unk02096248B *func_020b2118(u32 a);
 u32 func_0201cf50();
-void func_0202b688(void *a, void *b);
 void func_0202b5c8(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_0202b708(void *a, void *b, s32 c, s32 d);
 void func_020b44a0(void *a, void *b, s32 c);
 u32 func_020b4554(void *a);
-void func_020b45b8(void *a, void *b);
 void func_020b46d8(void *a, void *b);
 void DC_FlushRange(const void *a, u32 b);
 
@@ -248,3 +244,6 @@ extern Unk020b6714 *data_020f5008;
 #include "main/code_0208ea70.h"
 #include "main/code_02029f5c.h"
 #include "main/code_02096610.h"
+#include "main/code_0208e6f4.h"
+#include "main/code_020b45b8.h"
+#include "main/code_0202b688.h"

@@ -17,8 +17,9 @@ struct Unk02090a0c {
     /* 2e */ s16 mUnk_2e;
     /* 30 */ u8 mUnk_30_0 : 4;
     /* 30 */ u8 mUnk_30_4 : 4;
-    /* 31 */ u8 pad_31;
+    /* 31 */ u8 mUnk_31;
     /* 32 */ u8 mUnk_32;
+    /* 33 */ u8 mUnk_33;
 };
 
 extern s32 data_020de4a0[];

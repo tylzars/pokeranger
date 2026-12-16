@@ -8,8 +8,9 @@ struct Unk0209b1a4B {
     /* 0x04 */ u32 mUnk_04;
 };
 
-struct Unk0209b1a4 {
-    /* 0x00 */ u8 pad_00[0x1c];
+struct Unk0209b1a4 : public Unk0209b118B {
+    /* 0x0c */ Unk0209b118B mUnk_0c;
+    /* 0x18 */ u8 pad_18[0x4];
     /* 0x1c */ Unk0209b1a4B **mUnk_1c;
 };
 

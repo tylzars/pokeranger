@@ -1,13 +1,18 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020b5214.h"
 
 struct Unk02095d48;
 
 typedef struct Unk02095d48B {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ Unk020b5214B *mUnk_00;
     /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 pad_05[0xf];
+    /* 05 */ u8 mUnk_05;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
+    /* 10 */ signed char *mUnk_10;
     /* 14 */ struct Unk02095d48 *mUnk_14;
     /* 18 */ struct Unk02095d48B *mUnk_18;
     /* 1c */ struct Unk02095d48B *mUnk_1c;
