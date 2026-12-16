@@ -4,6 +4,8 @@
 #include "main/unk_types.h"
 
 struct Unk0202c330 {
+    Unk0202c330(u16 b);
+    ~Unk0202c330();
     /* 0x00 */ u32 mUnk_00;
     /* 0x04 */ u32 mUnk_04;
     /* 0x08 */ u32 mUnk_08;

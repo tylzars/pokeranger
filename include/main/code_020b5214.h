@@ -1,0 +1,23 @@
+#pragma once
+
+#include "types.h"
+
+struct Unk020b5214;
+
+struct Unk020b5214B {
+    /* 0x00 */ u32 mUnk_00;
+    /* 0x04 */ u32 mUnk_04;
+    /* 0x08 */ Unk020b5214B *mUnk_08;
+    /* 0x0c */ Unk020b5214B *mUnk_0c;
+    /* 0x10 */ Unk020b5214 *mUnk_10;
+};
+
+struct Unk020b5214 {
+    /* 0x00 */ u32 mUnk_00;
+    /* 0x04 */ u32 mUnk_04;
+    /* 0x08 */ Unk020b5214B *mUnk_08;
+    /* 0x0c */ Unk020b5214B *mUnk_0c;
+};
+
+Unk020b5214B *func_020b5214(Unk020b5214 *a, Unk020b5214B *b, u32 c, u32 d);
+Unk020b5214B *func_020b5354(Unk020b5214 *a, Unk020b5214B *b, u32 c, u32 d);

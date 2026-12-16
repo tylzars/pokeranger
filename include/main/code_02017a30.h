@@ -3,10 +3,11 @@
 #include "types.h"
 
 struct Unk02003260A;
+class UnkStruct_02007bc4;
 
 struct Unk02017a30B {
     /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ Unk02003260A *mUnk_04;
+    /* 0x04 */ UnkStruct_02007bc4 *mUnk_04;
     /* 0x08 */ u8 pad_08[6];
     /* 0x0e */ u16 mUnk_0e;
     /* 0x10 */ u8 pad_10[0x54];

@@ -1,14 +1,17 @@
 #include "main/code_02017b34.h"
 #include "main/code_02003260.h"
+#include "main/code_02007bc4.h"
 
-Unk02003260A *func_02017b74(Unk02017a30 *a, u32 b) {
+#pragma thumb on
+
+UnkStruct_02007bc4 *func_02017b74(Unk02017a30 *a, u32 b) {
     if (func_02007818((u8 *) &a->mUnk_24[b] + 4)) {
         return a->mUnk_24[b].mUnk_04;
     }
     return 0;
 }
 
-Unk02003260A *func_02017b34(Unk02017a30 *a) {
+UnkStruct_02007bc4 *func_02017b34(Unk02017a30 *a) {
     u32 i = 0;
     u32 n = a->mUnk_20;
     for (; i < n; i++) {

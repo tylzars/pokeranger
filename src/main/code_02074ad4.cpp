@@ -225,29 +225,12 @@ UnkStruct_02074ad4::~UnkStruct_02074ad4() {
     func_020b6714(data_020f5008, 0x56, 1);
     func_0208da60(&mUnk_a2dc);
     func_0208fbf8(&mUnk_95f8);
-    func_0202a2b8(&mUnk_87a0.mUnk_0e00);
-    func_0202c23c(&mUnk_8778);
-    func_0202c23c(&mUnk_8750);
-    func_02096640(&mUnk_6f24);
 }
 
 // non-matching: regs: the halfword stores of 24 and 19 use r1, not r2 (3 words)
-UnkStruct_02074ad4::UnkStruct_02074ad4() {
-    UnkStruct_02074ad4C *c;
+UnkStruct_02074ad4::UnkStruct_02074ad4() : mUnk_8748(0), mUnk_874c(0), mUnk_8750(0), mUnk_8778(0) {
     UnkStruct_02074ad4D *d;
 
-    func_02096654(&mUnk_6f24);
-    mUnk_8748 = 0;
-    mUnk_874c = 0;
-    func_0202c2e0(&mUnk_8750, 0);
-    func_0202c2e0(&mUnk_8778, 0);
-    c = &mUnk_87a0;
-    func_0202a830(&c->mUnk_0e00, 0x20);
-    c->mUnk_0e4c = 0;
-    c->mUnk_0e50 = 0;
-    c->mUnk_0e52 = 0;
-    c->mUnk_0e54 = 24;
-    c->mUnk_0e56 = 19;
     d = &mUnk_95f8;
     func_0208fffc(&d->mUnk_0c24);
     d->mUnk_0c90 = 0;

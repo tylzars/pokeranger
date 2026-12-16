@@ -3,9 +3,11 @@
 #include "types.h"
 #include "main/code_020020d4.h"
 #include "main/code_02007558.h"
+#include "main/code_02007354.h"
 
-struct Unk02007048 {
-    /* 0x000 */ u8 pad_000[0x30];
+struct Unk02007048 : public Unk02007354 {
+    Unk02007048();
+
     /* 0x030 */ void *mUnk_30;
     /* 0x034 */ s32 mUnk_34;
     /* 0x038 */ s32 mUnk_38;

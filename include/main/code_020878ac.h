@@ -5,6 +5,8 @@
 #include "main/unk_types.h"
 #include "main/code_02001af4.h"
 #include "main/code_02074ad4.h"
+#include "main/code_0208e818.h"
+#include "main/code_020295fc.h"
 #include "main/code_02029ee4.h"
 #include "main/code_0202b680.h"
 #include "main/code_0202b6cc.h"
@@ -72,31 +74,17 @@ public:
     /* 00 */ u8 mUnk_00[0x28];
 };
 
-class UnkStruct_0202a830 {
-public:
-    UnkStruct_0202a830(s32 a);
-    ~UnkStruct_0202a830();
-
-    /* 00 */ u8 mUnk_00[0x4c];
+struct Unk0208e938C {
+    /* 00 */ u32 mUnk_00;
 };
 
-class UnkStruct_0208e818 {
-public:
-    UnkStruct_0208e818() : mUnk_0e00(0x20) {
-        mUnk_0e4c = 0;
-        mUnk_0e50 = 0;
-        mUnk_0e52 = 0;
-        mUnk_0e54 = 24;
-        mUnk_0e56 = 19;
-    }
+struct Unk0208e938D {
+    /* 00 */ Unk0208e938C *mUnk_00;
+};
 
-    /* 000 */ u8 mUnk_00[0xe00];
-    /* e00 */ UnkStruct_0202a830 mUnk_0e00;
-    /* e4c */ s32 mUnk_0e4c;
-    /* e50 */ s16 mUnk_0e50;
-    /* e52 */ s16 mUnk_0e52;
-    /* e54 */ s16 mUnk_0e54;
-    /* e56 */ s16 mUnk_0e56;
+struct Unk0208e938B {
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ Unk0208e938D *mUnk_04;
 };
 
 class UnkStruct_0208eebc {
@@ -104,20 +92,27 @@ public:
     UnkStruct_0208eebc(s32 a, s32 b);
     ~UnkStruct_0208eebc();
 
-    /* 00 */ u8 mUnk_00[0x48];
+    /* 00 */ u8 mUnk_00[0x44];
+    /* 44 */ Unk0208e938B *mUnk_44;
     /* 48 */ UnkStruct_0208802cD *mUnk_48[10];
 };
 
-class UnkStruct_0208fffc {
+class UnkStruct_0208fffc : public Unk020295fc {
 public:
-    UnkStruct_0208fffc();
+    UnkStruct_0208fffc(u16 a);
 
-    /* 00 */ u8 mUnk_00[0x6c];
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ s32 mUnk_54;
+    /* 58 */ s32 mUnk_58;
+    /* 5c */ u16 mUnk_5c;
+    /* 5e */ u16 mUnk_5e;
+    /* 60 */ u8 mUnk_60[0xb];
 };
 
 class UnkStruct_0208fbf8 {
 public:
-    UnkStruct_0208fbf8() {
+    UnkStruct_0208fbf8() : mUnk_0c24(0) {
         mUnk_0c90 = 0;
         mUnk_0c94 = 0;
         mUnk_0c98 = 0;
@@ -179,7 +174,7 @@ public:
     /* 20 */ u8 mUnk_20[0x16];
     /* 36 */ u8 mUnk_36;
     /* 37 */ u8 mUnk_37[0xd];
-    /* 44 */ u8 mUnk_44[0x3c0];
+    /* 44 */ u32 mUnk_44[0xf0];
     /* 404 */ Unk02096248 mUnk_0404;
     /* 428 */ u8 mUnk_0428[0x1800];
     /* 1c28 */ void *mUnk_1c28;
@@ -223,20 +218,15 @@ public:
 };
 
 // callees without a header yet
-void func_0202a2b8(void *a);
 void func_0202c23c(void *a);
 void func_02029f10(void *a, s32 b, s32 c);
-void func_02029f5c(void *a, s32 b);
 s32 func_02029ef4(void *a);
 void func_0208e6f4(void *a);
 void func_0208e6e0(void *a, s32 b, s32 c);
 void func_0208e818(void *a, s32 b);
-void func_0208e938(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 void func_0208ea0c(void *a);
 void func_0208ee58(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
-void func_02096610(void *a, s32 b, s32 c, void *d);
 void func_02096594(void *a, void *b);
-void func_02096640(void *a);
 void *func_02097f74(void *a, s32 b, u32 c);
 Unk02096248B *func_020b2118(u32 a);
 u32 func_0201cf50();
@@ -256,3 +246,5 @@ extern u8 data_020eb568[];
 extern Unk020b6714 *data_020f5008;
 
 #include "main/code_0208ea70.h"
+#include "main/code_02029f5c.h"
+#include "main/code_02096610.h"

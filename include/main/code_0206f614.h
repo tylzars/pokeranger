@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_0206f614(s32 *p, s32 q);
+void func_0206f614(u8 **p, u8 *q);

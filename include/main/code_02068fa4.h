@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020b2bb8.h"
+#include "main/code_020655e0.h"
 #include "main/code_0206549c.h"
 #include "matrix_3x3_basic_3.h"
 #include "code_020c1750.h"
@@ -9,6 +11,7 @@
 #include "main/code_020346f0.h"
 #include "main/code_020b2bfc.h"
 #include "main/code_020b2bd4.h"
+#include "main/code_0206ec18.h"
 
 typedef struct Unk02068fa4_B {
     /* 00 */ s32 mUnk_00;
@@ -77,7 +80,7 @@ typedef struct Unk02068fa4_H {
     /* 03c */ u32 mUnk_3c;
     /* 40 */ u8 mUnk_40[0x84];
     /* c4 */ u8 mUnk_c4[0x6c];
-    /* 130 */ u8 mUnk_130[1];
+    /* 130 */ Unk020655e0C mUnk_130;
 } Unk02068fa4_H;
 
 typedef struct Unk02068fa4_J {
@@ -108,11 +111,9 @@ extern s16 data_020df688[];
 extern u8 data_020e8434[];
 extern u8 data_020e843c[];
 
-s32 func_020b2bb8(void *a, s32 b);
 BOOL func_02007818(void *a);
 Unk02068fa4_L func_02067418(void *a, void *b, s32 c);
 void func_02067d10(Unk02068fa4 *a);
-void func_0206ec18(void *a, Vec3 *b);
 extern "C" s32 _u32_div_f(s32 a, s32 b);
 void func_020695b0(s32 a, s32 b, Vec3 *c);
 

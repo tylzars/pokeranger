@@ -20,6 +20,7 @@ struct Unk020295fcB {
 struct Unk020295fc {
     Unk020295fc(u16 a);
     Unk020295fc(Unk020295fc &a);
+    ~Unk020295fc();
     virtual void vfunc_00();
     virtual void vfunc_04();
     virtual void vfunc_08();

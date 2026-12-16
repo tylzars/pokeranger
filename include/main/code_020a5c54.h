@@ -15,6 +15,8 @@ struct Unk020a5c54 {
     /* 134 */ NNSSndSeqPlayer *mUnk_134[2];
     /* 13c */ s32 mUnk_13c[2];
     /* 144 */ s32 mUnk_144[2];
+    /* 14c */ s32 mUnk_14c;
+    /* 150 */ u8 mUnk_150;
 };
 
 s32 func_020a5c54(Unk020a5c54 *a);

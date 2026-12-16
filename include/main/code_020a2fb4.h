@@ -9,6 +9,7 @@
 #include "main/code_02017b34.h"
 #include "main/code_02040018.h"
 #include "code_020c80ec.h"
+#include "main/code_0209b054.h"
 
 class UnkStruct_020a2fb4B {
 public:
@@ -117,7 +118,6 @@ void func_02002c68(UnkStruct_02003b30 *a, UnkStruct_020a2fb4B *b, Unk02003260A *
 void func_02002d48(UnkStruct_02003b30 *a, UnkStruct_020a2fb4B *b, s32 c, s32 d);
 int func_020c1b28(int a, int b);
 s32 func_020a5304(s32 a);
-Vec3 func_0209b054(void *a, s32 b);
 s32 func_02003128(UnkStruct_02003b30 *a, s32 b);
 s32 func_0205687c(void *a, s32 b);
 Vec3 func_02050244(void *a, s32 b);

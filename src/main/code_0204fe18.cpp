@@ -4,7 +4,7 @@
 
 // non-matching: frame, regs, sched: push list has r6 and sub sp is #16, not #12; loads of the three members of b and c
 // come in another order
-void func_0204fe18(Unk0204fe90 *a, Vec3 *b, Vec3 *c) {
+int func_0204fe18(Unk0204fe90 *a, Vec3 *b, Vec3 *c) {
     Vec3 v;
     s32 h = b->x;
     s32 i = c->x;
@@ -21,5 +21,5 @@ void func_0204fe18(Unk0204fe90 *a, Vec3 *b, Vec3 *c) {
     v.x = (h + i) >> 1;
     v.y = (j + k) >> 1;
     v.z = 0;
-    func_0204fe90(a, &v, f >> 9, g >> 9);
+    return func_0204fe90(a, &v, f >> 9, g >> 9);
 }

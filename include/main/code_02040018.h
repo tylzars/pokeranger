@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02044ab4.h"
 #include "main/code_0205f51c.h"
 #include "main/code_020346f0.h"
 #include "main/code_02003260.h"
@@ -322,7 +323,6 @@ int func_02044044(UnkStruct_020346f0 *a);
 int func_02043d44(UnkStruct_020346f0 *a);
 int func_020449f4(Vec3 *a);
 int func_02044728(int a, int b, int c);
-u32 func_02044ab4(int a);
 int func_02044aa0(int a);
 Vec3 func_0205683c(Unk02040018E **a);
 Unk02040018F func_020567c4(Unk02040018E **a, Vec3 *b);

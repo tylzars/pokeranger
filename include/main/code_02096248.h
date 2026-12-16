@@ -10,6 +10,8 @@ struct Unk02096248B {
 };
 
 struct Unk02096248 {
+    Unk02096248();
+    ~Unk02096248();
     /* 0x00 */ u8 mUnk_00;
     /* 0x01 */ u8 pad_01[0x3];
     /* 0x04 */ u32 *mUnk_04;
@@ -26,7 +28,7 @@ struct Unk02096248 {
     /* 0x13 */ u8 mUnk_13;
     /* 0x14 */ u8 mUnk_14;
     /* 0x15 */ u8 mUnk_15;
-    /* 0x16 */ u8 pad_16[0x2];
+    /* 0x16 */ u16 mUnk_16;
     /* 0x18 */ u16 mUnk_18;
     /* 0x1a */ u8 mUnk_1a;
     /* 0x1b */ u8 mUnk_1b;
@@ -42,4 +44,3 @@ void func_02096468(Unk02096248 *a, Unk02096248B *b);
 void func_020965e8(Unk02096248 *a, u8 b, u8 c);
 void func_020965f8(Unk02096248 *a, u8 b, u8 c);
 void func_02096608(Unk02096248 *a, u8 b, u8 c, u8 d);
-void func_02096654(Unk02096248 *a);

@@ -95,7 +95,11 @@ struct Unk02042c50C {
 struct Unk0203f27cB {
     /* 0x00 */ u8 pad_00[2];
     /* 0x02 */ u8 mUnk_02;
-    /* 0x03 */ u8 pad_03[5];
+    /* 0x03 */ u8 pad_03;
+    /* 0x04 */ u8 mUnk_04;
+    /* 0x05 */ signed char mUnk_05;
+    /* 0x06 */ signed char mUnk_06;
+    /* 0x07 */ signed char mUnk_07;
     /* 0x08 */ u8 mUnk_08;
     /* 0x09 */ u8 pad_09[3];
     /* 0x0c */ s16 mUnk_0c;

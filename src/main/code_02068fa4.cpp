@@ -152,7 +152,7 @@ void func_020693b8(Unk02068fa4_H *p) {
     func_020695b0(_u32_div_f(p->mUnk_3c << 12, 69), 0x1000, &v30);
     MTX_MultVec33(&v30, &m, &v30);
     VEC_Add(&v30, &q->mUnk_14, &v30);
-    func_0206ec18(p->mUnk_130, &v30);
+    func_0206ec18(&p->mUnk_130, &v30);
     q2 = q;
     if (q2->mUnk_74 != 0 && data_020f44bc->mUnk_6f2c != 0) {
         for (i = 0; i < 4; i++) {

@@ -1,0 +1,12 @@
+#include "main/code_020b20b0.h"
+#include "main/code_020b2658.h"
+
+#pragma thumb off
+
+void func_020b20cc(void *a) {
+    func_020b2658(data_020f1864, (u32) a);
+}
+
+void func_020b20b0(void *a) {
+    func_020b2658(data_020f1864, (u32) a);
+}

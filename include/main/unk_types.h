@@ -8,6 +8,7 @@
 #include "main/code_020b2690.h"
 #include "main/code_020b567c.h"
 #include "main/code_020651f8.h"
+#include "main/code_020b63a0.h"
 
 class UnkStruct_0209a610;
 class UnkStruct_02064f60;
@@ -334,9 +335,20 @@ typedef struct Unk020f4724 {
 } Unk020f4724;
 extern Unk020f4724 *data_020f4724;
 
+typedef struct Unk020f4730B {
+    /* 00 */ signed char mUnk_00;
+    /* 01 */ signed char mUnk_01;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+    /* 04 */ u8 pad_04[0x10];
+} Unk020f4730B;
+
 typedef struct Unk020f4730 {
     /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x93];
+    /* 01 */ u8 pad_01[3];
+    /* 04 */ Unk020b63a0 mUnk_04[4];
+    /* 34 */ Unk020f4730B mUnk_34[4];
+    /* 84 */ u8 pad_84[0x10];
     /* 94 */ s32 mUnk_94;
 } Unk020f4730;
 extern Unk020f4730 *data_020f4730;
@@ -395,13 +407,20 @@ typedef struct Unk020f4754 {
 } Unk020f4754;
 extern Unk020f4754 *data_020f4754;
 
+typedef struct Unk0209b054B {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
+} Unk0209b054B;
+
 typedef struct Unk020f475c {
     /* 000 */ s32 mUnk_000;
     /* 004 */ u8 pad_004[0x4];
     /* 008 */ s32 mUnk_008;
     /* 00c */ u8 pad_00c[0x20];
     /* 02c */ s32 mUnk_02c;
-    /* 030 */ u8 pad_030[0x400];
+    /* 030 */ Unk0209b054B mUnk_030[0x80];
     /* 430 */ void *mUnk_430;
     /* 434 */ u8 pad_434[0x20];
     /* 454 */ s32 mUnk_454;
@@ -1530,6 +1549,7 @@ public:
 class UnkStruct_020b7ac8 {
 public:
     UnkStruct_020b7ac8();
+    UnkStruct_020b7ac8(s32 a);
     virtual ~UnkStruct_020b7ac8();
     virtual s32 func_v2(s32 a);
     virtual s32 func_v3(s32 a);
@@ -5104,7 +5124,16 @@ extern Unk020f18f8 *data_020f18f8;
 typedef struct Unk020f18fc Unk020f18fc;
 extern Unk020f18fc *data_020f18fc;
 
-typedef struct Unk020f3988 Unk020f3988;
+typedef struct Unk020f3988B {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ s32 mUnk_04;
+} Unk020f3988B;
+
+typedef struct Unk020f3988 {
+    /* 00 */ u8 pad_00[8];
+    /* 08 */ Unk020f3988B mUnk_08[1];
+} Unk020f3988;
 extern Unk020f3988 *data_020f3988;
 
 typedef struct Unk020f3990 Unk020f3990;
