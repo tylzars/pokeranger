@@ -23,6 +23,7 @@
 #include "main/code_020446f0.h"
 #include "main/code_0204487c.h"
 #include "main/code_020414fc.h"
+#include "main/code_0203e81c.h"
 
 #pragma thumb on
 

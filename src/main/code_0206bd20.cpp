@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void func_0206bd20(Unk020698d4 *a, u16 b, s32 c) {
+void func_0206bd20(Unk020698d4 *a, s16 b, s32 c) {
     Unk020655e0B *p;
     for (p = a->mUnk_0c; p != 0; p = p->mUnk_360) {
         s32 d;
