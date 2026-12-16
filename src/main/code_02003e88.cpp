@@ -1,0 +1,84 @@
+#include "main/code_02003e88.h"
+
+#pragma thumb on
+
+s32 UnkStruct_0202d034::func_02002408() {
+    if ((mUnk_4a8 & 0x200) != 0) {
+        return 1;
+    }
+    return 0;
+}
+
+void func_02004038() {}
+
+void func_02004018(Unk02004000 *a, s32 b, s32 c, void *d, u8 e) {
+    if (a->mUnk_64 != 0) {
+        a->mUnk_64->vfunc_112(b, c, d, e);
+    }
+}
+
+s32 func_02004014() {
+    return 0;
+}
+
+s32 func_02004000(Unk02004000 *a, s32 b, s32 c, void *d) {
+    if (a->mUnk_64 != 0) {
+        return a->mUnk_64->vfunc_30(b, c, d);
+    }
+    return 0;
+}
+
+s32 UnkStruct_0200568c::func_02003e88(s32 a) {
+    s32 b;
+    s32 c;
+    Unk02040018E *g;
+    void *h;
+    s32 d;
+    if ((mUnk_418 & 0xe000) != 0 || ((func_02002290() == 3 || func_02002290() == 4) && func_02002408() != 0)) {
+        return 0;
+    }
+    if (mUnk_46c != 0) {
+        data_020f18c8->vfunc_112(a, mUnk_46c, this, 1);
+        return 1;
+    }
+    if (data_020f18b8 != 0) {
+        b = func_0201aa88(data_020f18b4, this);
+        if (b != 0) {
+            data_020f18c8->vfunc_112(a, b, this, 1);
+            return 1;
+        }
+    }
+    if (mUnk_470 != 0) {
+        data_020f18c8->vfunc_30(a, mUnk_470, this);
+        return 1;
+    }
+    if (data_020f18b8 != 0) {
+        b = func_0201abe4(data_020f18b4, this);
+        if (b != 0) {
+            data_020f18c8->vfunc_30(a, b, this);
+            return 1;
+        }
+    }
+    g = mUnk_2f8;
+    if (g != 0) {
+        h = g->mUnk_19e4;
+        if (h != 0) {
+            b = func_02058a80(h, this);
+            c = func_02058ae0(h, this);
+            if (b != 0) {
+                data_020f18c8->vfunc_112(a, b, this, 1);
+                return 1;
+            }
+            if (c != 0) {
+                data_020f18c8->vfunc_30(a, c, this);
+                return 1;
+            }
+        }
+        d = func_0204f5ec(g, this);
+        if (d != 0) {
+            data_020f18c8->vfunc_30(a, d, this);
+            return 1;
+        }
+    }
+    return 0;
+}

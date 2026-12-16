@@ -75,7 +75,7 @@ public:
     virtual void vfunc_27();
     virtual void vfunc_28();
     virtual void vfunc_29();
-    virtual void vfunc_30();
+    virtual s32 vfunc_30(s32 a, s32 b, void *c);
     virtual void vfunc_31();
     virtual void vfunc_32();
     virtual void vfunc_33();
@@ -157,7 +157,7 @@ public:
     virtual s32 vfunc_109(s32 a);
     virtual void vfunc_110();
     virtual void vfunc_111();
-    virtual void vfunc_112();
+    virtual void vfunc_112(s32 a, s32 b, void *c, s32 d);
     virtual void vfunc_113(s32 a, s32 b, s32 c, s32 d);
 };
 

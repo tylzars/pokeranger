@@ -1,4 +1,5 @@
 #include "main/code_02003260.h"
+#include "main/code_02002398.h"
 #include "main/code_020058f0.h"
 #include "main/code_02012ef4.h"
 #include "main/code_020d93b4.h"
@@ -122,8 +123,8 @@ UnkStruct_02003b30 *func_02003b30(UnkStruct_02003b30 *a, u32 b) {
     a->mUnk_20 = 0;
     a->mUnk_24 = 0;
     a->mUnk_28 = -1;
-    func_020dab14(a->mUnk_30, 5, 20, (void (*)(void *)) func_020075fc, func_02003a78);
-    func_020dab14(a->mUnk_94, 5, 12, (void (*)(void *)) func_020b6494, (void (*)(void *)) func_020b6480);
+    func_020dab14((u8 *) a->mUnk_30, 5, 20, (void (*)(void *)) func_020075fc, func_02003a78);
+    func_020dab14((u8 *) a->mUnk_94, 5, 12, (void (*)(void *)) func_020b6494, (void (*)(void *)) func_020b6480);
     data_020f1884 = a;
     a->mUnk_08 = (Unk02003260A *) func_020b20e8(a->mUnk_04 * 0x920);
     q = a->mUnk_08;
@@ -158,7 +159,7 @@ UnkStruct_02003b30 *func_02003b30(UnkStruct_02003b30 *a, u32 b) {
         }
     }
     for (k = 0; k < 5; k++) {
-        func_02007590(a->mUnk_30 + k * 20, data_020dc6ac[k][0], 31);
+        func_02007590(&a->mUnk_30[k], data_020dc6ac[k].mUnk_00, 31);
     }
     return a;
 }
@@ -170,8 +171,8 @@ UnkStruct_02003b30 *func_02003ad8(UnkStruct_02003b30 *a) {
     func_020b20b0(a->mUnk_14);
     func_020b20b0(a->mUnk_10);
     func_020b20b0(a->mUnk_0c);
-    func_020daa10(a->mUnk_94, 5, 12, (void (*)(void *)) func_020b6480);
-    func_020daa10(a->mUnk_30, 5, 20, func_02003a78);
+    func_020daa10((u8 *) a->mUnk_94, 5, 12, (void (*)(void *)) func_020b6480);
+    func_020daa10((u8 *) a->mUnk_30, 5, 20, func_02003a78);
     return a;
 }
 
@@ -182,8 +183,8 @@ UnkStruct_02003b30 *func_02003a7c(UnkStruct_02003b30 *a) {
     func_020b20b0(a->mUnk_14);
     func_020b20b0(a->mUnk_10);
     func_020b20b0(a->mUnk_0c);
-    func_020daa10(a->mUnk_94, 5, 12, (void (*)(void *)) func_020b6480);
-    func_020daa10(a->mUnk_30, 5, 20, func_02003a78);
+    func_020daa10((u8 *) a->mUnk_94, 5, 12, (void (*)(void *)) func_020b6480);
+    func_020daa10((u8 *) a->mUnk_30, 5, 20, func_02003a78);
     func_020b20cc(a);
     return a;
 }

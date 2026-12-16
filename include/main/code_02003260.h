@@ -4,12 +4,19 @@
 #include "fixed_vector_math_4.h"
 #include "main/code_020b2bfc.h"
 #include "main/code_020b6494.h"
+#include "main/code_020b63a0.h"
 #include "main/code_020dab14.h"
 #include "main/code_020dac8c.h"
 #include "main/code_020b6480.h"
 #include "main/code_020075cc.h"
 #include "main/code_02046e8c.h"
 #include "main/code_020079b0.h"
+
+struct Unk020dc6ac {
+    /* 0x00 */ u16 mUnk_00;
+    /* 0x02 */ u16 mUnk_02;
+    /* 0x04 */ u32 mUnk_04;
+};
 
 class Unk02040018E;
 struct Unk02006dbc;
@@ -603,9 +610,11 @@ struct UnkStruct_02003b30 {
     /* 0x0020 */ Unk02003260A *mUnk_20;
     /* 0x0024 */ s32 mUnk_24;
     /* 0x0028 */ s32 mUnk_28;
-    /* 0x002c */ u8 mUnk_2c[4];
-    /* 0x0030 */ u8 mUnk_30[0x64];
-    /* 0x0094 */ u8 mUnk_94[0x6e88];
+    /* 0x002c */ u32 mUnk_2c;
+    /* 0x0030 */ Unk020075cc mUnk_30[5];
+    /* 0x0094 */ Unk020b63a0 mUnk_94[5];
+    /* 0x00d0 */ u16 mUnk_d0[5][64];
+    /* 0x0350 */ u8 mUnk_350[0x6bcc];
 };
 
 struct UnkStruct_020f44bc_2;
@@ -723,7 +732,7 @@ extern u8 data_020e4768[];
 extern u8 data_020e4780[];
 extern u8 data_020e47a8[];
 extern u8 data_020e48a8[];
-extern u16 data_020dc6ac[][4];
+extern Unk020dc6ac data_020dc6ac[5];
 
 s32 func_02003260(UnkStruct_02003b30 *a, u32 b, Vec3 *c, s32 d);
 s32 func_0200345c(UnkStruct_02003b30 *a, u32 b);
@@ -765,5 +774,4 @@ void func_020b20cc(void *a);
 void *func_020b20e8(u32 a);
 u32 func_0204ff5c(Unk02003260C *a, u32 b);
 Vec3 func_02053e88(u8 *a);
-void func_020025a0(UnkStruct_02003b30 *a);
 void func_02007590(void *a, u32 b, u32 c);

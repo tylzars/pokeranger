@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020029a8.h"
+#include "main/code_02002e90.h"
 #include "main/code_020b132c.h"
 #include "main/code_02003260.h"
 #include "code_020c1750.h"
@@ -113,12 +115,7 @@ struct UnkStruct_020a2fb4 {
 extern s16 data_020df688[];
 extern s32 data_020df228[];
 
-void func_02002bcc(UnkStruct_02003b30 *a, UnkStruct_020a2fb4B *b, Vec3 *c);
-void func_02002cd8(UnkStruct_02003b30 *a, UnkStruct_020a2fb4B *b, Unk02003260A *c, s32 d);
-void func_02002c68(UnkStruct_02003b30 *a, UnkStruct_020a2fb4B *b, Unk02003260A *c, s32 d);
-void func_02002d48(UnkStruct_02003b30 *a, UnkStruct_020a2fb4B *b, s32 c, s32 d);
 s32 func_020a5304(s32 a);
-s32 func_02003128(UnkStruct_02003b30 *a, s32 b);
 s32 func_0205687c(void *a, s32 b);
 Vec3 func_02050244(void *a, s32 b);
 s32 func_020501e4(void *a, s32 b);

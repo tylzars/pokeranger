@@ -7,11 +7,11 @@ s32 UnkStruct_0200568c::func_02002394(s32 a, s32 b) {
 }
 
 Vec3 UnkStruct_0200568c::func_02002374() {
-    return *func_v76();
+    return *func_02002544();
 }
 
 Vec3 UnkStruct_0200568c::func_02002354() {
-    return *func_v76();
+    return *func_02002544();
 }
 
 void UnkStruct_0200568c::func_02002350() {}
@@ -142,8 +142,8 @@ s32 UnkStruct_0200568c::func_020022a4() {
     return -1;
 }
 
-void UnkStruct_0200568c::func_02002294() {
-    func_02002290();
+s32 UnkStruct_0200568c::func_02002294() {
+    return func_02002290();
 }
 
 s32 UnkStruct_0200568c::func_02002290() {

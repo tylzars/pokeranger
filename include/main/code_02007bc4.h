@@ -10,6 +10,7 @@
 #include "main/code_02017b34.h"
 #include "main/code_020b12fc.h"
 #include "main/code_020b132c.h"
+#include "main/code_020029a8.h"
 
 class UnkStruct_02007bc4;
 
@@ -117,6 +118,5 @@ void func_0200fa74(UnkStruct_02007bc4 *param_1);
 
 #pragma thumb on
 s32 func_02017af0(Unk02017a30 *param_1, Unk02003260A *param_2);
-void func_02002af4(UnkStruct_02003b30 *param_1, Unk02003260A *param_2, Vec3 *param_3);
 void func_02004ed4(UnkStruct_02007bc4 *param_1, s32 param_2);
 #pragma thumb off
