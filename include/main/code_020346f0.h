@@ -496,7 +496,7 @@ public:
     /* 6d4 */ u8 mUnk_6d4;
     /* 6d5 */ u8 mUnk_6d5;
     /* 6d6 */ s16 mUnk_6d6;
-    /* 6d8 */ u16 mUnk_6d8;
+    /* 6d8 */ s16 mUnk_6d8;
     /* 6da */ s16 mUnk_6da;
     /* 6dc */ s32 mUnk_6dc;
     /* 6e0 */ s32 mUnk_6e0;
@@ -538,7 +538,6 @@ extern s16 data_020df688[];
 int func_02041324(UnkStruct_020346f0 *a);
 int func_020414fc(UnkStruct_020346f0 *a);
 void func_0203a5d0(UnkStruct_020346f0 *a);
-int func_0203a618(UnkStruct_020346f0 *a, Vec3 *b, int c);
 void func_0203a91c(UnkStruct_020346f0 *a, Vec3 *b, int c, int d);
 void func_0203a99c(UnkStruct_020346f0 *a, Vec3 *b);
 void func_02041724(UnkStruct_020346f0 *a, int b);

@@ -3,6 +3,7 @@
 #include "main/code_02041584.h"
 #include "main/code_0203ffe0.h"
 #include "main/code_02040018.h"
+#include "main/code_0203a618.h"
 
 UnkStruct_0203041c *UnkStruct_0203041c::func_02031034() {
     UnkStruct_0203041c *p;
