@@ -98,8 +98,8 @@ s32 func_0200305c(UnkStruct_02003b30 *a, u32 b, Vec3 *c) {
             s.mUnk_08 = 0;
             s.mUnk_0c = *c;
             s.mUnk_18 = 0;
-            *(s32 *) &s.mUnk_1c[0] = 0;
-            *(s32 *) &s.mUnk_1c[4] = 1;
+            s.mUnk_1c = 0;
+            s.mUnk_20 = 1;
             s.mUnk_24 = 0;
             s.mUnk_26 = -1;
             s.mUnk_28 = 1;

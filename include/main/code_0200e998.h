@@ -12,10 +12,10 @@
 #include "main/code_020b132c.h"
 #include "fixed_vector_math_4.h"
 #include "code_020c1b28.h"
+#include "main/code_0205bd74.h"
 
 // Declared here until the code that defines them is added.
 s32 func_020583e8(void *a, Vec3 *b, s32 c);
-void func_0205bfa4(Unk02040018E *a, Vec3 *b);
 
 s32 func_0200e998(UnkStruct_02007bc4 *a);
 void func_0200e9dc(UnkStruct_02007bc4 *a);

@@ -11,3 +11,9 @@ struct Unk0205f738 {
 };
 
 void func_0205f738(Unk0205f738 *a, int b, int c);
+void func_0205f7b0(Unk0205f738 *a, s32 b);
+void func_0205f7bc(Unk0205f738 *a, s32 b);
+void func_0205f7d8(Unk0205f738 *a, s32 b);
+void func_0205f7e0(Unk0205f738 *a, s32 b);
+void func_0205f7fc(Unk0205f738 *a, s32 b, s32 c);
+void func_0205f804(Unk0205f738 *a, s32 b);

@@ -116,7 +116,8 @@ public:
     /* 1a20 */ u16 mUnk_1a20;
     /* 1a22 */ u8 pad_1a22[0x8];
     /* 1a2a */ u8 mUnk_1a2a;
-    /* 1a2b */ u8 pad_1a2b[0x2];
+    /* 1a2b */ u8 mUnk_1a2b;
+    /* 1a2c */ u8 pad_1a2c[0x1];
     /* 1a2d */ u8 mUnk_1a2d;
     /* 1a2e */ u8 pad_1a2e[0x3a];
     /* 1a68 */ Unk0205f51cC *mUnk_1a68;
@@ -349,7 +350,8 @@ struct Unk02040018S {
     /* 08 */ s32 mUnk_08;
     /* 0c */ Vec3 mUnk_0c;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[8];
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
     /* 24 */ s16 mUnk_24;
     /* 26 */ s16 mUnk_26;
     /* 28 */ s16 mUnk_28;

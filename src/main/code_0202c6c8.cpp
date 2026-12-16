@@ -28,7 +28,7 @@ void func_0202ca28(UnkStruct_020346f0 *a) {
     VEC_Add(&t, &a->mUnk_3b4, &u);
     VEC_Add(&u, &a->mUnk_370, &u);
     a->mUnk_370.x = a->mUnk_370.y = a->mUnk_370.z = 0;
-    a->mUnk_627 = func_01ffbab0(a->mUnk_2fc, &t, &u, &u);
+    a->mUnk_627 = func_01ffbab0(&a->mUnk_2fc, &t, &u, &u);
     a->vfunc_74(&u);
 }
 

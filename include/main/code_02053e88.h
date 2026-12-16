@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-Vec3 func_02053e88(u8 *a);
+Vec3 func_02053e88(void *a);

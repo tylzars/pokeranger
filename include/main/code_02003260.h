@@ -891,7 +891,7 @@ void func_020b20b0(void *a);
 void func_020b20cc(void *a);
 void *func_020b20e8(u32 a);
 u32 func_0204ff5c(Unk02003260C *a, u32 b);
-Vec3 func_02053e88(u8 *a);
 void func_02007590(void *a, u32 b, u32 c);
 
 #include "main/code_020077e0.h"
+#include "main/code_02053e88.h"
