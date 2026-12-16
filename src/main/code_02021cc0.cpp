@@ -11,6 +11,7 @@
 #include "fixed_vector_math.h"
 #include "code_020c1504.h"
 #include "registers.h"
+#include "main/code_02024a4c.h"
 
 #pragma thumb off
 
