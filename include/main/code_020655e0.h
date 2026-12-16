@@ -65,10 +65,12 @@ typedef struct Unk020655e0B {
 } Unk020655e0B;
 
 typedef struct Unk020655e0 {
-    /* 00 */ u8 pad_00[0xc];
+    /* 00 */ Vec3 mUnk_00;
     /* 0c */ Unk020655e0B *mUnk_0c;
     /* 10 */ u8 pad_10[0x34 - 0x10];
     /* 34 */ Unk020655e0B *mUnk_34;
+    /* 38 */ u8 mUnk_38[0xe];
+    /* 46 */ u8 mUnk_46;
 } Unk020655e0;
 
 typedef struct Unk020655e0C {

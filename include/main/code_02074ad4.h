@@ -26,7 +26,8 @@ public:
     /* 451c */ u8 mUnk_451c;
     /* 451d */ u8 mUnk_451d;
     /* 451e */ s16 mUnk_451e;
-    /* 4520 */ u8 pad_4520[0x2a04];
+    /* 4520 */ s32 mUnk_4520;
+    /* 4524 */ u8 pad_4524[0x2a00];
 };
 
 struct UnkStruct_02074ad4E {

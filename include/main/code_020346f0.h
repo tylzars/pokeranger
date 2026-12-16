@@ -310,7 +310,8 @@ public:
     /* 3a8 */ s32 mUnk_3a8;
     /* 3ac */ s32 mUnk_3ac;
     /* 3b0 */ s32 mUnk_3b0;
-    /* 3b4 */ u8 mUnk_3b4[0x1c];
+    /* 3b4 */ Vec3 mUnk_3b4;
+    /* 3c0 */ u8 mUnk_3c0[0x10];
     /* 3d0 */ s32 mUnk_3d0;
     /* 3d4 */ s32 mUnk_3d4;
     /* 3d8 */ s32 mUnk_3d8;
