@@ -144,7 +144,7 @@ public:
     virtual void vfunc_95();
     virtual void vfunc_96(s32 a, s32 b);
     virtual s32 vfunc_97();
-    virtual void vfunc_98();
+    virtual void vfunc_98(struct Unk02014c24 *a);
     virtual void vfunc_99();
     virtual void vfunc_100(s32 a);
     virtual void vfunc_101(s32 a);
