@@ -72,7 +72,7 @@ def load_sizes():
 
 
 def load_aliases():
-    """{name: base} of the `alias NAME ((UnkStruct_020346f0 *) this) 0` lines in lcf_edits.txt (other spellings of one function)."""
+    """{name: base} of the `alias NAME BASE 0` lines in lcf_edits.txt (other spellings of one function)."""
     p = ROOT / f"config/{VERSION}/arm9/lcf_edits.txt"
     out = {}
     for line in p.read_text().splitlines() if p.is_file() else ():

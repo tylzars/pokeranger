@@ -28,7 +28,7 @@ void func_02040efc(UnkStruct_020346f0 *a, s32 b) {
         y = (y + t) << 9;
         z = z << 9;
         if (a->mUnk_62a != 0) {
-            d = a->mUnk_78 / 16;
+            d = a->mUnk_78.x / 16;
             a->mUnk_3e8 = ((d * a->mUnk_4b8->mUnk_04) >> 12) << 9;
             x = (x * d) >> 12;
             y = (y * d) >> 12;

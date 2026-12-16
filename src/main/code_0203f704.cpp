@@ -15,7 +15,7 @@ u16 func_0203f704(UnkStruct_020346f0 *a) {
     s32 v2;
     s32 d;
     u32 k;
-    Unk020346f0B *q;
+    UnkStruct_020346f0 *q;
     UnkStruct_020346f0 *p;
     Vec3 *r;
     Vec3 *s;

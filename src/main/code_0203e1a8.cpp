@@ -131,42 +131,42 @@ void func_0203e1a8(UnkStruct_020346f0 *a) {
                     a->func_02035230(&v);
                     break;
                 case 32:
-                    ((UnkStruct_0203041c *) a)->func_02030f0c(&v);
+                    a->func_02030f0c(&v);
                     break;
                 case 33:
-                    ((UnkStruct_0203041c *) a)->func_02030e4c(&v);
+                    a->func_02030e4c(&v);
                     break;
                 case 34:
-                    ((UnkStruct_0203041c *) a)->func_02030be0(&v);
+                    a->func_02030be0(&v);
                     break;
                 case 35:
-                    ((UnkStruct_0203041c *) a)->func_02030b74(&v);
+                    a->func_02030b74(&v);
                     break;
                 case 36:
-                    ((UnkStruct_0203041c *) a)->func_02030a78(&v);
+                    a->func_02030a78(&v);
                     break;
                 case 37:
-                    ((UnkStruct_0203041c *) a)->func_02030a20(&v);
+                    a->func_02030a20(&v);
                     break;
                 case 38:
                     if (!func_0203b884(a, 1)) {
-                        ((UnkStruct_0203041c *) a)->func_02030a20(&v);
+                        a->func_02030a20(&v);
                     }
                     break;
                 case 39:
-                    ((UnkStruct_0203041c *) a)->func_0203097c(&v);
+                    a->func_0203097c(&v);
                     break;
                 case 14:
-                    ((UnkStruct_0203041c *) a)->func_020307ac(&v);
+                    a->func_020307ac(&v);
                     break;
                 case 40:
-                    ((UnkStruct_0203041c *) a)->func_0203071c(&v);
+                    a->func_0203071c(&v);
                     break;
                 case 41:
-                    ((UnkStruct_0203041c *) a)->func_02030684(&v);
+                    a->func_02030684(&v);
                     break;
                 case 42:
-                    ((UnkStruct_0203041c *) a)->func_02030648(&v);
+                    a->func_02030648(&v);
                     break;
                 case 43:
                     a->func_0203515c(&v);
@@ -267,7 +267,7 @@ void func_0203e1a8(UnkStruct_020346f0 *a) {
                     func_02032854(a, &v);
                     break;
                 case 75:
-                    ((UnkStruct_0203041c *) a)->func_0203041c(&v);
+                    a->func_0203041c(&v);
                     break;
                 case 76:
                     func_02030120(a, &v);

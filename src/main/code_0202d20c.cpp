@@ -209,7 +209,7 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
             if (a->mUnk_490 != 0) {
                 a->mUnk_490->mUnk_494 = a->mUnk_494;
             }
-            if (a->mUnk_48c->mUnk_00 == (Unk020346f0B *) a) {
+            if (a->mUnk_48c->mUnk_00 == a) {
                 a->mUnk_48c->mUnk_00 = a->mUnk_490;
             }
             a->mUnk_48c = 0;
@@ -217,9 +217,9 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
         a->mUnk_490 = e->mUnk_00;
         a->mUnk_494 = 0;
         if (e->mUnk_00 != 0) {
-            e->mUnk_00->mUnk_494 = (Unk020346f0B *) a;
+            e->mUnk_00->mUnk_494 = a;
         }
-        e->mUnk_00 = (Unk020346f0B *) a;
+        e->mUnk_00 = a;
         a->mUnk_48c = e;
     }
     a->mUnk_4a0 = b->mUnk_04;
@@ -252,9 +252,9 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     a->mUnk_4ac = b->mUnk_26;
     a->mUnk_4ae = b->mUnk_24;
     func_020b1468(&t, 0x10000, 0x10000, 0x1000);
-    a->mUnk_78 = t.x;
-    a->mUnk_7c = t.y;
-    a->mUnk_80 = t.z;
+    a->mUnk_78.x = t.x;
+    a->mUnk_78.y = t.y;
+    a->mUnk_78.z = t.z;
     a->mUnk_418 |= 0x10;
     func_02040efc(a, 1);
     a->mUnk_6bc = a->mUnk_5f4;
