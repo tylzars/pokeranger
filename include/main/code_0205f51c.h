@@ -19,6 +19,8 @@ struct Unk0205f51cC {
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 pad_0e[0x2];
     /* 10 */ u8 mUnk_10;
+    /* 11 */ u8 mUnk_11[0x5];
+    /* 16 */ u8 mUnk_16;
 };
 
 struct Unk0205f51cB {

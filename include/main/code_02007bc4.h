@@ -29,8 +29,8 @@ public:
 
 class UnkStruct_02007bc4 : public Unk02003260A {
 public:
-    virtual void vfunc_134();
-    virtual void vfunc_138();
+    virtual void vfunc_134(s32 a);
+    virtual s32 vfunc_138();
     virtual void vfunc_13c();
     virtual Vec3 *vfunc_140();
     virtual void vfunc_144();
@@ -66,6 +66,7 @@ public:
     s32 func_0200828c();
     void func_02008298(s32 param_1);
     void func_020082d4();
+    void func_0200a0d8();
     void func_02008308(s32 param_1);
     s32 func_02008364(Unk02003260A *param_1, s32 param_2, s32 param_3);
     Unk02003260A *func_02008488();
@@ -88,7 +89,7 @@ extern UnkStruct_T data_020dcd63[];
 void func_020117f4();
 void func_0200ff9c(UnkStruct_02007bc4 *param_1);
 void func_0200fda4(UnkStruct_02007bc4 *param_1);
-void func_020583fc(void *param_1, Vec3 *param_2);
+s32 func_020583fc(void *param_1, Vec3 *param_2);
 s32 func_02010fdc();
 void func_0200e9dc(UnkStruct_02007bc4 *param_1);
 s32 func_0200fb18(UnkStruct_02007bc4 *param_1, s32 param_2);
@@ -107,7 +108,7 @@ void func_0200eb30(UnkStruct_02007bc4 *param_1, Vec3 *param_2);
 void func_0200ebf4(UnkStruct_02007bc4 *param_1);
 s32 func_020b1228(Vec3 *param_1);
 void func_020b144c(Vec3 *param_1, Vec3 *param_2);
-void func_020b13b4(Vec3 *param_1, s32 param_2);
+Vec3 *func_020b13b4(Vec3 *param_1, s32 param_2);
 
 void func_0200f8f8(UnkStruct_02007bc4 *param_1, Vec3 *param_2, s32 param_3);
 void func_0200f9dc(UnkStruct_02007bc4 *param_1, Vec3 *param_2, s32 param_3);

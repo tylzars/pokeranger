@@ -26,7 +26,7 @@ Vec3 *func_020b141c(Vec3 *a, Vec3 *b) {
     return a;
 }
 
-void func_020b13b4(Vec3 *a, s32 b) {
+Vec3 *func_020b13b4(Vec3 *a, s32 b) {
     a->x = (s32) (((s64) a->x * b + 0x800) >> 12);
     a->y = (s32) (((s64) a->y * b + 0x800) >> 12);
     a->z = (s32) (((s64) a->z * b + 0x800) >> 12);

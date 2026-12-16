@@ -37,13 +37,13 @@ public:
     virtual void vfunc_19();
     virtual void vfunc_20();
     virtual void vfunc_21();
-    virtual void vfunc_22();
+    virtual Vec3 vfunc_22();
     virtual void vfunc_23();
     virtual void vfunc_24();
     virtual void vfunc_25();
     virtual void vfunc_26();
     virtual void vfunc_27();
-    virtual void vfunc_28();
+    virtual void vfunc_28(s32 a);
     virtual void vfunc_29();
     virtual u32 vfunc_30();
     virtual void vfunc_31();
@@ -69,6 +69,8 @@ public:
     /* 1a10 */ Vec3 mUnk_1a10;
     /* 1a1c */ u8 mUnk_1a1c[0x4c];
     /* 1a68 */ Unk0205f51cC *mUnk_1a68;
+    /* 1a6c */ u8 mUnk_1a6c[0x74];
+    /* 1ae0 */ Unk02040018E *mUnk_1ae0;
 };
 
 class Unk02040018O {

@@ -5113,7 +5113,7 @@ typedef struct Unk020e826c Unk020e826c;
 extern Unk020e826c *data_020e826c;
 
 typedef struct Unk020f1888 Unk020f1888;
-extern Unk020f1888 *data_020f1888;
+extern u32 *data_020f1888;
 
 extern s32 data_020f1890;
 
