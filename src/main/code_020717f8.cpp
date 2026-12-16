@@ -46,7 +46,7 @@ s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
             func_020731a0(this, mUnk_75ec->mUnk_01);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x600;
-            func_020202dc(this, (void *) 10);
+            func_020202dc(this, 10);
             func_02020294(this, 10);
             mUnk_764a = 1;
             break;

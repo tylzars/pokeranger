@@ -84,7 +84,7 @@ s32 func_0209d900(UnkStruct_020a2fb4 *a) {
             s32 x = a->mUnk_34[a->mUnk_28--];
             r->mUnk_1a1c = 2;
             r->mUnk_1a20 = x;
-            func_0202017c(data_020f18c8, a->mUnk_160);
+            func_0202017c(data_020f18c8, a->mUnk_160, x);
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         }
@@ -92,7 +92,7 @@ s32 func_0209d900(UnkStruct_020a2fb4 *a) {
             s32 x = a->mUnk_34[a->mUnk_28--];
             r->mUnk_1a1c = 1;
             r->mUnk_1a20 = x;
-            func_02020150(data_020f18c8, a->mUnk_160);
+            func_02020150(data_020f18c8, a->mUnk_160, x);
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         }

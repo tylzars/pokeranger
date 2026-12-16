@@ -88,7 +88,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
             if (func_02020278((UnkStruct_02074ad4 *) data_020f18c8) != 0) {
                 data_020f1908 = 1;
                 data_020f1904 = 1;
-                func_020202dc(data_020f18c8, (void *) 10);
+                func_020202dc(data_020f18c8, 10);
                 func_0204d010(this);
                 mUnk_1ba4 = 0;
                 a = 1;
@@ -170,7 +170,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
                 vfunc_56(0);
                 func_02049bf4(this);
                 func_0204d8e0(this);
-                func_020202dc(data_020f18c8, (void *) 10);
+                func_020202dc(data_020f18c8, 10);
                 func_0204d010(this);
                 mUnk_1b2f = 1;
                 func_0204ea7c(this);

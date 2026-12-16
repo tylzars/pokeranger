@@ -57,7 +57,10 @@ struct Unk02022808 {
     /* 0x4c14 */ Unk02022808C mUnk_4c14[5];
     /* 0x4c78 */ s32 mUnk_4c78;
     /* 0x4c7c */ s32 mUnk_4c7c;
-    /* 0x4c80 */ u8 pad_4c80[0x14];
+    /* 0x4c80 */ u8 pad_4c80[0x8];
+    /* 0x4c88 */ s32 mUnk_4c88;
+    /* 0x4c8c */ s32 mUnk_4c8c;
+    /* 0x4c90 */ s32 mUnk_4c90;
     /* 0x4c94 */ s32 mUnk_4c94;
     /* 0x4c98 */ u8 pad_4c98[0x4];
     /* 0x4c9c */ s32 mUnk_4c9c;
@@ -85,7 +88,6 @@ void func_01ffa4f4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 *
 void func_01ff9f88(Unk02022808 *a, Unk02022808B *b, s32 c, s32 d);
 void func_02026570(Unk02022808 *a);
 void func_020232e0(Unk02022808 *a, s32 b, s32 c, s32 d);
-void func_02020788(Unk02022808 *a);
 }
 
 void func_02022808(Unk02022808 *a);

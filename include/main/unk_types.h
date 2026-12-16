@@ -1658,13 +1658,13 @@ public:
     virtual ~UnkStruct_020b7ac8();
     virtual s32 func_v2(s32 a);
     virtual s32 func_v3(s32 a);
-    virtual void func_v4();
+    virtual void func_v4(s32 a);
     virtual void func_v5();
     virtual void func_v6();
-    virtual s32 func_v7();
+    virtual s32 func_v7(s32 a);
     virtual void func_v8(s32 a);
-    virtual void func_v9();
-    virtual void func_v10();
+    virtual void func_v9(s32 a);
+    virtual void func_v10(s32 a);
     UnkStruct_020b7ac8(s32 a);
 
     /* 04 */ void *mUnk_04;
@@ -1678,11 +1678,43 @@ public:
     virtual ~UnkStruct_020db2ac();
 };
 
+struct Unk0201f3d0B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 mUnk_09;
+    /* 0a */ u8 pad_0a[0x2];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+};
+
 class UnkStruct_0201f3d0 {
 public:
     UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a);
 
-    /* 00 */ u8 pad_00[0xd0];
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ u16 mUnk_24;
+    /* 26 */ u8 mUnk_26;
+    /* 27 */ u8 mUnk_27;
+    /* 28 */ u8 mUnk_28;
+    /* 29 */ u8 mUnk_29;
+    /* 2a */ u8 mUnk_2a;
+    /* 2b */ u8 mUnk_2b;
+    /* 2c */ u8 mUnk_2c;
+    /* 2d */ u8 mUnk_2d;
+    /* 2e */ u8 mUnk_2e;
+    /* 2f */ u8 mUnk_2f;
+    /* 30 */ Unk0201f3d0B mUnk_30[8];
 };
 
 class UnkStruct_020e5454 {
@@ -2604,7 +2636,7 @@ class UnkStruct_0201ee4c : public UnkStruct_0201f518 {
 public:
     UnkStruct_0201ee4c();
     virtual ~UnkStruct_0201ee4c();
-    virtual s32 func_v2(s32 a, s32 b);
+    virtual void func_v2(s32 a, s32 b);
     virtual void func_v3(s32 a, s32 b);
 
     /* 0004 */ s32 mUnk_0004;
@@ -2621,7 +2653,7 @@ class UnkStruct_0201ee88 : public UnkStruct_0201f518 {
 public:
     UnkStruct_0201ee88();
     virtual ~UnkStruct_0201ee88();
-    virtual s32 func_v2(s32 a, s32 b);
+    virtual void func_v2(s32 a, s32 b);
     virtual void func_v3(s32 a, s32 b);
 
     /* 0004 */ s32 mUnk_0004;
@@ -4988,11 +5020,17 @@ extern Unk020f18cc *data_020f18cc;
 typedef struct Unk020f18d4 Unk020f18d4;
 extern Unk020f18d4 *data_020f18d4;
 
+typedef struct Unk020f18d8 Unk020f18d8;
+extern Unk020f18d8 *data_020f18d8;
+
 typedef struct Unk020f18dc Unk020f18dc;
 extern Unk020f18dc *data_020f18dc;
 
 typedef struct Unk020f18e0 Unk020f18e0;
 extern Unk020f18e0 *data_020f18e0;
+
+typedef struct Unk020f18e8 Unk020f18e8;
+extern Unk020f18e8 *data_020f18e8;
 
 typedef struct Unk020f18ec Unk020f18ec;
 extern Unk020f18ec *data_020f18ec;

@@ -4,6 +4,8 @@
 #include "code_020c2540.h"
 
 // Declared here until the code that defines them is added.
+u16 func_020c22f0(void);
+u16 func_020c2300(void);
 void func_020c2310(void);
 void func_020c2338(void);
 void func_020c2360(void);

@@ -9,10 +9,9 @@ struct Unk0201d6c8A {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_0201f4d4(void *a);
 void func_0202971c(void *a);
 
-void func_0201d784(void *a);
+void func_0201d784(UnkStruct_0201f3d0 *a);
 void func_0201d6cc(void *a);
 s32 func_0201db88(Unk02004000 *a, s32 b);
 s32 func_0201db6c(Unk02004000 *a, s32 b);

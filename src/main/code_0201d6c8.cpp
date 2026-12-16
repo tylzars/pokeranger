@@ -1,4 +1,5 @@
 #include "main/code_0201d6c8.h"
+#include "main/code_0201f150.h"
 
 #pragma thumb on
 
@@ -397,7 +398,7 @@ s32 func_0201d78c() {
     return 0;
 }
 
-void func_0201d784(void *a) {
+void func_0201d784(UnkStruct_0201f3d0 *a) {
     func_0201f4d4(a);
 }
 

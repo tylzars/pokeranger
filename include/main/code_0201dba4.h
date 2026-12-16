@@ -20,6 +20,8 @@
 #include "main/code_0201ce4c.h"
 #include "main/code_0201cff4.h"
 #include "main/code_0201d4e4.h"
+#include "main/code_0201f8d4.h"
+#include "main/code_020201cc.h"
 
 void func_0201ef40();
 void func_0201eec4(Unk0201e8d0C *a);
@@ -85,11 +87,9 @@ void func_020b0838(void *a);
 void func_020a92d8(void *a);
 void func_020662ec(void *a);
 void func_020a5b44(void *a);
-void func_020201cc(void *a, s32 b);
 
 void func_02029354(void *a);
 void func_02029328(void *a);
 void func_020292a0(void *a);
-void func_0201ffac(void *a);
 void func_02065f9c(void *a);
 void func_020a5a50(void *a);

@@ -4,6 +4,7 @@
 #include "main/unk_types.h"
 #include "main/code_02000f90.h"
 #include "main/code_02074ad4.h"
+#include "main/code_0201f8d4.h"
 
 struct Unk02001378B;
 
@@ -166,7 +167,6 @@ struct Unk020011fc {
 Unk020011fc *func_020015a4(Unk020011fc *a);
 void func_020b7ec8(void *a);
 void func_0201eb84(void *a);
-void func_0201f8d4(void *a);
 void func_020b7df0();
 void func_020b5530();
 extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
