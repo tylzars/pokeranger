@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_020d93b4(void *a, u32 b);
+u8 *func_020d93b4(void *a, u32 b);
