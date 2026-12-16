@@ -90,10 +90,7 @@ void func_02018280(Unk02017a30 *a);
 void func_020182c8(Unk02017a30 *a, Unk02014c24 *b);
 
 // Declared here until the code that defines them is added.
-void func_0201947c(u8 *a, s32 b);
-void func_020186dc(Unk02017a30 *a, s32 b);
 void func_0201e754(u8 *a);
 void func_0201e590(u8 *a, s32 b);
 void func_0201e584(u8 *a, s32 b);
 void func_0201e578(u8 *a, s32 b);
-void func_0201a1b4(Unk0201a5c8 *a, s32 b, s32 c);

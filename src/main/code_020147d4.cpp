@@ -1,4 +1,6 @@
 #include "main/code_020147d4.h"
+#include "main/code_020184c8.h"
+#include "main/code_0201950c.h"
 #include "main/code_020878ac.h"
 #include "main/code_020b45b8.h"
 #include "main/code_020b46d8.h"
@@ -243,16 +245,16 @@ void func_0201592c(Unk02017a30 *a) {
 
 void func_02015834(Unk02017a30 *a) {
     Unk020f18ac *g = data_020f18ac;
-    func_02070884(data_020f4724, ((Unk020194b0 *) (&g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00] * 0x9f0))->mUnk_9e4);
+    func_02070884(data_020f4724, (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9e4);
     g = data_020f18ac;
-    func_02070878(data_020f4724, ((Unk020194b0 *) (&g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00] * 0x9f0))->mUnk_9ec);
+    func_02070878(data_020f4724, (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9ec);
     if (func_02017a04(a) != -1) {
         g = data_020f18ac;
-        func_0207082c(data_020f4724, ((Unk020194b0 *) (&g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00] * 0x9f0))->mUnk_9dc);
+        func_0207082c(data_020f4724, (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9dc);
         g = data_020f18ac;
-        func_02070820(data_020f4724, ((Unk020194b0 *) (&g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00] * 0x9f0))->mUnk_9dd);
+        func_02070820(data_020f4724, (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9dd);
         g = data_020f18ac;
-        func_02070814(data_020f4724, ((Unk020194b0 *) (&g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00] * 0x9f0))->mUnk_9e1);
+        func_02070814(data_020f4724, (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9e1);
     } else {
         func_0207082c(data_020f4724, 0);
         func_02070820(data_020f4724, 0);
@@ -273,7 +275,7 @@ void func_020157b4(Unk020f18ac *a, Unk02014c24 *b) {
     func_02019e10(b);
     data_020f18c8->vfunc_98(b);
     func_020184c8(a->mUnk_60dc, b);
-    func_02019960(&a->mUnk_56ec, b);
+    func_02019960(a->mUnk_56ec, b);
     func_0201a6cc(data_020f18b0, b);
 }
 
@@ -630,7 +632,7 @@ s32 func_02015244(Unk020f18ac *a) {
     return 0;
 }
 
-void func_02014de0(void *a, s32 b) {
+void func_02014de0(Unk020f18ac *a, s32 b) {
     Unk02014de0A l;
     Unk02014c24 *t = (Unk02014c24 *) func_020b2118(0x30d4);
     Unk02014c24 *s = func_02019d08(data_020f18ac);
@@ -846,7 +848,7 @@ Unk020f18ac *func_02014974(Unk020f18ac *a) {
     u32 s;
     u8 *t;
     a->mUnk_56e0 = 0;
-    p = (Unk020194b0 *) &a->mUnk_56ec;
+    p = a->mUnk_56ec;
     p->mUnk_000 = 0;
     p->mUnk_9d4 = 0;
     p->mUnk_9d8 = 1;
@@ -916,7 +918,7 @@ Unk02017a30 *func_02014918(Unk02017a30 *a) {
     return a;
 }
 
-s32 func_02014908(Unk02014908 *a) {
+s32 func_02014908(Unk020f18acB *a) {
     return a->mUnk_06 * 43 / 100;
 }
 

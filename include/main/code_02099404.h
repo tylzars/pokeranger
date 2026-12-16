@@ -19,4 +19,3 @@ void func_02099d5c(UnkStruct_0209a610 *a, s32 b, s32 c);
 void func_02099ea4(UnkStruct_0209a610 *a, s32 b, s32 c, s32 d, s32 e);
 void func_020a60ec(void *a, u32 b, s32 c);
 void func_020a5b90(u32 a);
-void func_02019144(void *a, u32 b);

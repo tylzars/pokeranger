@@ -325,7 +325,7 @@ s32 func_0201795c(Unk02017a30 *a) {
 
 s32 func_02017984(Unk02017a30 *a) {
     Unk020f18ac *g = data_020f18ac;
-    s32 r = ((Unk020194b0 *) (&g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00] * 0x9f0))->mUnk_9ee;
+    s32 r = (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9ee;
     if (func_02017a04(a) != -1) {
         r++;
     }

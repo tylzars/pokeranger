@@ -25,5 +25,3 @@ struct Unk020893d8B {
 void func_020893d8(UnkStruct_0208a0b4 *a);
 
 // callees without a header yet
-s32 func_02018fcc(u8 *a);
-u32 func_02019754(u8 *a);

@@ -1,4 +1,6 @@
 #include "main/code_020893d8.h"
+#include "main/code_02018fcc.h"
+#include "main/code_0201950c.h"
 
 #pragma thumb on
 
@@ -97,7 +99,8 @@ void func_020893d8(UnkStruct_0208a0b4 *a) {
     t = func_02097f74(data_020f474c, 22, 0xd4001f);
     func_020965c8((Unk02096248 *) &a->mUnk_1e04, t);
     a->mUnk_1e0f = 100;
-    if (func_02018fcc(((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0)) == 0x1000) {
+    if (func_02018fcc((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0)) ==
+        0x1000) {
         t = func_02097f74(data_020f474c, 22, 0xd40020);
         func_020965c8((Unk02096248 *) &a->mUnk_1e04, t);
     } else {
@@ -120,9 +123,9 @@ void func_020893d8(UnkStruct_0208a0b4 *a) {
     z = a->mUnk_1e0c;
     q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &a->mUnk_3630)) + 0x2580;
     func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e08, q2, z);
-    k = func_02019754(((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0));
+    k = func_02019754((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0));
     r4 = ((Unk020893d8B *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0))->mUnk_9d4;
-    l = func_0201979c(((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0));
+    l = func_0201979c((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0));
     if (l != 0) {
         if (r4 >= k) {
             r4 -= k;

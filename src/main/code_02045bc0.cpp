@@ -1,4 +1,5 @@
 #include "main/code_02045bc0.h"
+#include "main/code_02019288.h"
 #include "main/code_02001000.h"
 #include "main/code_02019000.h"
 #include "main/code_02045000.h"
@@ -73,8 +74,7 @@ found:
             if ((r8 | r7 | r6) & 0x4000) {
                 func_020460e4(this, a, &v, r8, r6, r7, 0, 0);
             } else if (func_02001a04(&data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]])) {
-                if (func_020193c8((Unk020194b0 *) (&data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[i] * 0x9f0),
-                                  12)) {
+                if (func_020193c8(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[i], 12)) {
                     if (func_020465b4(this, i)) {
                         func_020460e4(this, a, &v, r8 | 0x4000, r6, r7, 1, 0);
                     }

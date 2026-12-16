@@ -1,4 +1,5 @@
 #include "main/code_02099404.h"
+#include "main/code_02018fcc.h"
 #include "main/code_02001af4.h"
 #include "main/code_02001afc.h"
 #include "main/code_02097e5c.h"
@@ -190,7 +191,7 @@ void func_02099404(UnkStruct_0209a610 *a) {
                 break;
             case 0xfff4:
                 a->mUnk_88 = a->mUnk_88 + 1;
-                func_02019144(&data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0, *a->mUnk_88);
+                func_02019144(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0], *a->mUnk_88);
                 break;
             case 0xfff5: {
                 u32 h;

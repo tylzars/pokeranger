@@ -1,7 +1,7 @@
 #include "main/code_020194b0.h"
 
-u32 func_020194f4(u8 *a) {
-    u32 v = *a;
+u32 func_020194f4(Unk020194b0 *a) {
+    u32 v = a->mUnk_000;
     if (v == 0) {
         return 0xc1;
     }

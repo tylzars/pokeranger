@@ -1,4 +1,5 @@
 #include "main/code_02049e1c.h"
+#include "main/code_0201950c.h"
 #include "main/code_0201a000.h"
 #include "main/code_0201e000.h"
 #include "main/code_02007bc4.h"
@@ -28,8 +29,8 @@
 
 #pragma thumb off
 
-static inline u8 *func_0204ac68_inline(s16 a) {
-    return (u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[a] * 0x9f0;
+static inline Unk020194b0 *func_0204ac68_inline(s16 a) {
+    return data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a];
 }
 
 // non-matching: size: 4 bytes smaller, 241 words differ (first +0xe64); loop locals in other registers
@@ -49,7 +50,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
     UnkStruct_020346f0 *r;
     Unk020f4724B *o;
     Unk020f18acB *g;
-    u8 *x;
+    Unk020194b0 *x;
     func_02050dc8(this);
     o = data_020f4724->mUnk_09c;
     if (o == 0) {
@@ -487,7 +488,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
             mUnk_1b01 = 0;
             if (mUnk_1ba2 == 0) {
                 Unk020f18acB *h;
-                e = *(u16 *) (func_0204ac68_inline(mUnk_1af0) + 0x9da);
+                e = func_0204ac68_inline(mUnk_1af0)->mUnk_9da;
                 if (e < 1) {
                     e = 1;
                 } else if (e > data_020f18ac->mUnk_743c) {
@@ -536,7 +537,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
             mUnk_1b01 = 0;
             g = func_02019664(func_0204ac68_inline(mUnk_1af0));
             x = func_0204ac68_inline(mUnk_1af0);
-            *(u16 *) (x + 0x9da) = g->mUnk_00;
+            x->mUnk_9da = g->mUnk_00;
             func_02019550(x);
             func_02019520(x);
             func_02019920(func_0204ac68_inline(mUnk_1af0), data_020f4724->mUnk_204);

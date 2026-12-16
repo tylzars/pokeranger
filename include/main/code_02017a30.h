@@ -5,6 +5,17 @@
 struct Unk02003260A;
 class UnkStruct_02007bc4;
 
+struct Unk02017a30I {
+    /* 0x00 */ s16 mUnk_00;
+    /* 0x02 */ s16 mUnk_02;
+};
+
+struct Unk02017a30J {
+    /* 0x00 */ s16 mUnk_00;
+    /* 0x02 */ u8 mUnk_02;
+    /* 0x03 */ u8 pad_03;
+};
+
 struct Unk02017a30C {
     /* 0x00 */ Unk02017a30C *mUnk_00;
     /* 0x04 */ Unk02017a30C *mUnk_04;

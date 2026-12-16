@@ -88,14 +88,50 @@ struct Unk02014c24O {
     /* 0x000 */ Unk02014c24N mUnk_000[65];
 };
 
+struct Unk02014c24W {
+    /* 0x00 */ u8 mUnk_00;
+    /* 0x01 */ u8 mUnk_01;
+    /* 0x02 */ u8 pad_02[0x2];
+    /* 0x04 */ union {
+        s16 mUnk_04;
+        s32 mUnk_04w;
+    };
+    /* 0x08 */ u32 mUnk_08;
+    /* 0x0c */ u32 mUnk_0c;
+    /* 0x10 */ union {
+        u16 mUnk_10[6];
+        Unk02017450B mUnk_10D;
+    };
+    /* 0x1c */ Unk02017450B mUnk_1c;
+    /* 0x28 */ union {
+        u32 mUnk_28;
+        Unk02017a30I mUnk_28b;
+    };
+    /* 0x2c */ union {
+        u32 mUnk_2c;
+        Unk02017a30J mUnk_2cb;
+    };
+    /* 0x30 */ u32 mUnk_30;
+    /* 0x34 */ u8 mUnk_34;
+    /* 0x35 */ u8 mUnk_35;
+    /* 0x36 */ u8 pad_36[0x2];
+    /* 0x38 */ s16 mUnk_38;
+    /* 0x3a */ u16 mUnk_3a;
+    /* 0x3c */ u32 mUnk_3c;
+};
+
 struct Unk02014c24P {
     union {
         u32 mUnk_raw[0x187];
         struct {
+            /* 0x000 */ u8 pad_rows[0x1c];
+            /* 0x01c */ Unk02014c24W mUnk_rows[24];
+        };
+        struct {
             /* 0x000 */ u8 mUnk_000;
             /* 0x001 */ u8 pad_001[0x1];
             /* 0x002 */ u16 mUnk_002;
-            /* 0x004 */ u8 pad_004[0x18];
+            /* 0x004 */ u32 mUnk_004[6];
             /* 0x01c */ u8 mUnk_01c;
             /* 0x01d */ u8 mUnk_01d;
             /* 0x01e */ u8 pad_01e[0x2];
@@ -266,7 +302,7 @@ struct Unk020155c8 {
 
 Unk020f1898 *func_020147d4(Unk020f1898 *a);
 s32 func_020148d4(Unk020f18ac *a);
-s32 func_02014908(Unk02014908 *a);
+s32 func_02014908(Unk020f18acB *a);
 Unk02017a30 *func_02014918(Unk02017a30 *a);
 void func_02014938(void *a);
 Unk020f18ac *func_0201493c(Unk020f18ac *a);
@@ -278,7 +314,7 @@ void func_02014be4(Unk020f18ac *a);
 void func_02014c18(Unk020f18ac *a);
 void func_02014c24(Unk020f18ac *a, Unk02014c24 *b);
 s32 func_02014dc0(u32 a);
-void func_02014de0(void *a, s32 b);
+void func_02014de0(Unk020f18ac *a, s32 b);
 s32 func_02015244(Unk020f18ac *a);
 void func_02015254(Unk020f18ac *a);
 s32 func_02015260(Unk020f18ac *a);

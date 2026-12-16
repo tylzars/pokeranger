@@ -1,4 +1,5 @@
 #include "main/code_0209cfd4.h"
+#include "main/code_0201950c.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02003260.h"
 #include "main/code_02012ef4.h"
@@ -57,8 +58,8 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
             break;
         case 4: {
             s32 v = *(u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60c4);
-            u8 *r = &data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0;
-            *(u16 *) (r + 0x9d8) = a->mUnk_34[a->mUnk_28--];
+            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mUnk_160];
+            r->mUnk_9d8 = a->mUnk_34[a->mUnk_28--];
             func_02019550(r);
             func_02019520(r);
             func_02070878(data_020f4724,
@@ -69,8 +70,8 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
         case 5: {
             s32 v = *(u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60c4);
             s32 n = v + a->mUnk_34[a->mUnk_28--];
-            u8 *r = &data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0;
-            *(u16 *) (r + 0x9d8) = n;
+            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mUnk_160];
+            r->mUnk_9d8 = n;
             func_02019550(r);
             func_02019520(r);
             func_02070878(data_020f4724,
@@ -179,8 +180,8 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
             break;
         case 19: {
             s32 x = a->mUnk_28--;
-            u8 *r = &data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0;
-            *(u16 *) (r + 0x9da) = a->mUnk_34[x];
+            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mUnk_160];
+            r->mUnk_9da = a->mUnk_34[x];
             func_02019550(r);
             func_02019520(r);
             a->mUnk_34[++a->mUnk_28] = 0;
@@ -191,8 +192,7 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
                 *(s32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60c0);
             break;
         case 21:
-            a->mUnk_34[++a->mUnk_28] =
-                func_0201979c(&data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0);
+            a->mUnk_34[++a->mUnk_28] = func_0201979c(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mUnk_160]);
             break;
         case 22: {
             s32 x = a->mUnk_34[a->mUnk_28--];

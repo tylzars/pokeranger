@@ -1,4 +1,7 @@
 #include "main/code_0201800c.h"
+#include "main/code_020184c8.h"
+#include "main/code_02019288.h"
+#include "main/code_0201a104.h"
 #include "main/code_02019218.h"
 #include "main/code_020147d4.h"
 #include "main/code_02016f20.h"
@@ -32,7 +35,7 @@ void func_0201802c(u8 *a) {
 // their reloads are folded into constants
 void func_02018058(Unk020f18ac *a) {
     Unk0201800cD v;
-    func_0201947c(&a->mUnk_56ec + a->mUnk_56e4 * 0x9f0, 12);
+    func_0201947c(a->mUnk_56ec + a->mUnk_56e4, 12);
     func_02018830(&a->mUnk_60dc[0], 0);
     func_020186dc(&a->mUnk_60dc[a->mUnk_56e4], 1);
     data_020f18b4->mUnk_002 = 0x1012;
@@ -50,7 +53,7 @@ void func_02018058(Unk020f18ac *a) {
 // their reloads are folded into constants
 void func_020180f0(Unk020f18ac *a) {
     Unk0201800cD v;
-    func_0201947c(&a->mUnk_56ec + a->mUnk_56e4 * 0x9f0, 12);
+    func_0201947c(a->mUnk_56ec + a->mUnk_56e4, 12);
     func_02018830(&a->mUnk_60dc[0], 0);
     func_020186dc(&a->mUnk_60dc[a->mUnk_56e4], 1);
     data_020f18b4->mUnk_002 = 0x1011;
@@ -68,7 +71,7 @@ void func_020180f0(Unk020f18ac *a) {
 // their reloads are folded into constants
 void func_02018188(Unk020f18ac *a) {
     Unk0201800cD v;
-    func_0201947c(&a->mUnk_56ec + a->mUnk_56e4 * 0x9f0, 12);
+    func_0201947c(a->mUnk_56ec + a->mUnk_56e4, 12);
     func_02018830(&a->mUnk_60dc[0], 0);
     func_020186dc(&a->mUnk_60dc[a->mUnk_56e4], 0);
     data_020f18b4->mUnk_002 = 0x1010;
