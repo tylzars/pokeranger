@@ -1,5 +1,6 @@
 #include "main/code_02002398.h"
 #include "main/code_02004000.h"
+#include "main/code_02004768.h"
 #include "main/code_020075cc.h"
 #include "main/code_020b132c.h"
 #include "main/code_01ff8000.h"
@@ -263,7 +264,7 @@ s32 UnkStruct_0200568c::func_020023c4() {
 }
 
 void UnkStruct_0200568c::func_020023b8() {
-    func_02004a24(this);
+    func_02004a24((UnkStruct_02007bc4 *) this);
 }
 
 s32 UnkStruct_0200568c::func_020023c0() {

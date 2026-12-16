@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02004000.h"
+#include "main/code_02004768.h"
 #include "main/code_02005000.h"
 #include "main/code_0200c000.h"
 #include "main/code_0200d000.h"

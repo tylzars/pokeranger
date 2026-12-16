@@ -11,6 +11,7 @@
 #include "main/code_0202d20c.h"
 #include "main/code_020b20e8.h"
 #include "main/code_02004000.h"
+#include "main/code_02004768.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02007818.h"
 

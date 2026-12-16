@@ -274,7 +274,8 @@ Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c) {
                 y = data_020e5038;
             }
         }
-        func_02005420(&a->mUnk_45c, func_02012ef4_inline(a), y, data_020dc784, 31, &a->mUnk_574, 1);
+        func_02005420((Unk0206450cB *) &a->mUnk_45c, func_02012ef4_inline(a), y, (Unk020054e0B *) data_020dc784, 31,
+                      (Unk02005450B **) &a->mUnk_574, 1);
         Unk02007048 *z = func_02012ef4_inline(a);
         func_020079b0((Unk020079b0 *) &a->mUnk_68c);
         a->mUnk_68c = z;

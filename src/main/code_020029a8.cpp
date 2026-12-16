@@ -1,4 +1,5 @@
 #include "main/code_020029a8.h"
+#include "main/code_02005fe8.h"
 #include "main/code_02002e00.h"
 #include "main/code_02002e6c.h"
 #include "main/code_02006e80.h"
@@ -165,7 +166,7 @@ void func_02002a50(UnkStruct_02003b30 *a, Unk02003260A *b, Vec3 *c, s32 d) {
         p = (UnkStruct_020060c8 *) new (data_020f1884) UnkStruct_020067ac((Unk020067acB *) c, 0x200);
         if (p != 0) {
             *(const void **) p = data_020e4ad0;
-            p->mUnk_5c = (void *) d;
+            p->mUnk_5c = d;
         }
         b->mUnk_464 = (Unk02002e6cA *) p;
     }

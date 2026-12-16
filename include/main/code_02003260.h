@@ -22,6 +22,7 @@ class Unk02040018E;
 struct Unk02006dbc;
 struct Unk02002e6cA;
 struct Unk0206450cB;
+struct Unk0209b788B;
 
 class Unk02003260I {
 public:
@@ -205,6 +206,9 @@ struct Unk02012ef4B {
     virtual void vfunc_00();
     virtual void vfunc_04();
     virtual void vfunc_08(struct Unk02003260A *a);
+    virtual s32 vfunc_0c();
+    virtual s32 vfunc_10();
+    virtual s32 vfunc_14();
 };
 
 struct Unk02003260G {
@@ -429,7 +433,7 @@ struct Unk02003260A {
     /* 0x468 */ Unk02003260A *mUnk_468;
     /* 0x46c */ s32 mUnk_46c;
     /* 0x470 */ s32 mUnk_470;
-    /* 0x474 */ s32 mUnk_474;
+    /* 0x474 */ Unk0209b788B *mUnk_474;
     /* 0x478 */ u16 mUnk_478;
     /* 0x47a */ u8 mUnk_47a[0x6];
     /* 0x480 */ Unk02003260G *mUnk_480;
