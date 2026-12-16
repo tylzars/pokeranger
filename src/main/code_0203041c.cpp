@@ -79,7 +79,7 @@ void UnkStruct_0203041c::func_02030f0c(Vec3 *p) {
     }
 }
 
-void UnkStruct_0203041c::func_02030e4c() {
+void UnkStruct_0203041c::func_02030e4c(Vec3 *p) {
     u8 c = mUnk_63d;
     if (c == 0) {
         func_0203fd6c(((UnkStruct_020346f0 *) this), 2);
@@ -181,7 +181,7 @@ void UnkStruct_0203041c::func_02030d64() {
     }
 }
 
-void UnkStruct_0203041c::func_02030be0() {
+void UnkStruct_0203041c::func_02030be0(Vec3 *p) {
     switch (mUnk_61a) {
         case 0: {
             Unk0206a318C e;
@@ -231,7 +231,7 @@ void UnkStruct_0203041c::func_02030be0() {
     }
 }
 
-void UnkStruct_0203041c::func_02030b74() {
+void UnkStruct_0203041c::func_02030b74(Vec3 *q) {
     Unk0206a318C e;
     Vec3 z;
     Vec3 v;
@@ -286,7 +286,7 @@ void UnkStruct_0203041c::func_02030a78(Vec3 *p) {
     }
 }
 
-void UnkStruct_0203041c::func_02030a20() {
+void UnkStruct_0203041c::func_02030a20(Vec3 *p) {
     switch (mUnk_61a) {
         case 0:
             func_02041724(((UnkStruct_020346f0 *) this), 5);
@@ -304,7 +304,7 @@ void UnkStruct_0203041c::func_02030a20() {
     }
 }
 
-void UnkStruct_0203041c::func_0203097c() {
+void UnkStruct_0203041c::func_0203097c(Vec3 *p) {
     switch (mUnk_61a) {
         case 0: {
             Vec3 w;
@@ -328,7 +328,7 @@ void UnkStruct_0203041c::func_0203097c() {
 
 // non-matching: frame, regs, order: the two loads from the 8-byte result at sp+0x14 and sp+0x18 come before the first
 // store to mUnk_610 instead of one load, one store, one load, one store
-void UnkStruct_0203041c::func_020307ac() {
+void UnkStruct_0203041c::func_020307ac(Vec3 *p) {
     switch (mUnk_61a) {
         case 0:
             if (mUnk_4dc) {
@@ -406,7 +406,7 @@ void UnkStruct_0203041c::func_020307ac() {
 // non-matching: size, frame: 0x48 bytes smaller; the block under if (0) is missing: movs r0, #0; cmp r0, #0; beq,
 // then ldrb/subs/strb, an ldmia/stmia copy to sp+0 and two calls, plus push {r4, r5, lr} and sub sp, #12 in the
 // prologue
-void UnkStruct_0203041c::func_0203071c() {
+void UnkStruct_0203041c::func_0203071c(Vec3 *p) {
     switch (mUnk_61a) {
         case 0:
             func_02041724(((UnkStruct_020346f0 *) this), 5);
@@ -429,7 +429,7 @@ void UnkStruct_0203041c::func_0203071c() {
     }
 }
 
-void UnkStruct_0203041c::func_02030684() {
+void UnkStruct_0203041c::func_02030684(Vec3 *p) {
     switch (mUnk_61a) {
         case 0:
             if (func_020415d8(((UnkStruct_020346f0 *) this)) == 0) {
@@ -455,7 +455,7 @@ void UnkStruct_0203041c::func_02030684() {
     }
 }
 
-void UnkStruct_0203041c::func_02030648() {
+void UnkStruct_0203041c::func_02030648(Vec3 *p) {
     if (func_020020d4(mUnk_2a8, mUnk_38)) {
         if ((s32) mUnk_682 < 240) {
             mUnk_682 = 240;

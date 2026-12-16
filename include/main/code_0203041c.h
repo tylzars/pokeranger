@@ -165,19 +165,19 @@ public:
     virtual void vfunc_91();
 
     void func_0203041c(Vec3 *p);
-    void func_02030648();
-    void func_02030684();
-    void func_0203071c();
-    void func_020307ac();
-    void func_0203097c();
-    void func_02030a20();
+    void func_02030648(Vec3 *p);
+    void func_02030684(Vec3 *p);
+    void func_0203071c(Vec3 *p);
+    void func_020307ac(Vec3 *p);
+    void func_0203097c(Vec3 *p);
+    void func_02030a20(Vec3 *p);
     void func_02030a78(Vec3 *p);
-    void func_02030b74();
-    void func_02030be0();
+    void func_02030b74(Vec3 *q);
+    void func_02030be0(Vec3 *p);
     void func_02030d64();
     int func_02030de8(int a);
     int func_02030e2c(int a);
-    void func_02030e4c();
+    void func_02030e4c(Vec3 *p);
     void func_02030f0c(Vec3 *p);
     UnkStruct_0203041c *func_02031034();
 

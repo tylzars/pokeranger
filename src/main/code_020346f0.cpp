@@ -57,7 +57,7 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
 }
 
 // non-matching: regs: the address of the byte and the byte value use swapped registers (r1/r2) at +0x10..+0x20
-void UnkStruct_020346f0::func_02035230() {
+void UnkStruct_020346f0::func_02035230(Vec3 *p) {
     if ((mUnk_620 & 3) == 0) {
         u8 c = mUnk_41f;
         u8 *q = &mUnk_41f;
@@ -70,7 +70,7 @@ void UnkStruct_020346f0::func_02035230() {
     }
 }
 
-void UnkStruct_020346f0::func_0203515c() {
+void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
     switch (mUnk_61a) {
         case 0:
             func_02041724(this, 5);
@@ -326,7 +326,7 @@ int UnkStruct_020346f0::func_02034ab0() {
     return vfunc_7() == 0x70 ? 0x38 : 0;
 }
 
-void UnkStruct_020346f0::func_02034a44() {
+void UnkStruct_020346f0::func_02034a44(Vec3 *p) {
     switch (mUnk_61a) {
         case 0:
             mUnk_2b6 = 1;
@@ -346,7 +346,7 @@ void UnkStruct_020346f0::func_02034a44() {
     }
 }
 
-void UnkStruct_020346f0::func_020349d4() {
+void UnkStruct_020346f0::func_020349d4(Vec3 *p) {
     switch (mUnk_61a) {
         case 0:
             func_02042e7c(this);
@@ -367,7 +367,7 @@ void UnkStruct_020346f0::func_020349d4() {
     }
 }
 
-void UnkStruct_020346f0::func_020349a8() {
+void UnkStruct_020346f0::func_020349a8(Vec3 *p) {
     switch (mUnk_61a) {
         case 0:
             mUnk_2b6 = 1;

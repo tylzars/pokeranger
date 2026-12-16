@@ -111,7 +111,7 @@ public:
     virtual void vfunc_63();
     virtual void vfunc_64();
     virtual int vfunc_65(int a);
-    virtual void vfunc_66();
+    virtual int vfunc_66();
     virtual void vfunc_67();
     virtual void vfunc_68();
     virtual void vfunc_69();
@@ -256,17 +256,17 @@ public:
     virtual s32 vfunc_99();
 
     void func_020346f0(Vec3 *p);
-    void func_020349a8();
-    void func_020349d4();
-    void func_02034a44();
+    void func_020349a8(Vec3 *p);
+    void func_020349d4(Vec3 *p);
+    void func_02034a44(Vec3 *p);
     int func_02034ab0();
     int func_02034ac8();
     void func_02034bcc(Vec3 *p);
     void func_02034ca0(Vec3 *p);
     void func_02034de8(Vec3 *p);
     void func_02034f78(Vec3 *p);
-    void func_0203515c();
-    void func_02035230();
+    void func_0203515c(Vec3 *p);
+    void func_02035230(Vec3 *p);
     void func_0203526c(Vec3 *p);
 
     /* 04 */ u8 mUnk_04[0x4];
@@ -347,7 +347,8 @@ public:
     /* 4b8 */ struct Unk0203f27cB *mUnk_4b8;
     /* 4bc */ u8 mUnk_4bc[0x10];
     /* 4cc */ s32 mUnk_4cc;
-    /* 4d0 */ u8 mUnk_4d0[0x8];
+    /* 4d0 */ u8 mUnk_4d0[0x4];
+    /* 4d4 */ s32 mUnk_4d4;
     /* 4d8 */ s32 mUnk_4d8;
     /* 4dc */ s32 mUnk_4dc;
     /* 4e0 */ s32 mUnk_4e0;
