@@ -80,7 +80,7 @@ public:
     virtual void vfunc_32();
     virtual void vfunc_33();
     virtual void vfunc_34();
-    virtual void vfunc_35();
+    virtual s32 vfunc_35(s32 a);
     virtual void vfunc_36();
     virtual void vfunc_37();
     virtual void vfunc_38();

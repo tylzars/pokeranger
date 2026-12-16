@@ -1823,4 +1823,20 @@ alias func_02006394 _ZN18UnkStruct_020060987func_v2Ei 0
 alias func_02006430 _Z13func_02006430Pviii 0
 alias func_020064c0 _ZN18UnkStruct_020060c87func_v2Ei 0
 alias func_02006588 _ZN18UnkStruct_020028f47func_v2Ei 0
+
+alias _Z13func_02018fccPh func_02018fcc 0
+alias _Z13func_02019754Ph func_02019754 0
+alias _Z13func_02088990P18UnkStruct_02089174ii func_02088990 0
+alias _Z13func_02088a1cP18UnkStruct_02089174 func_02088a1c 0
+alias _Z13func_02089a0cP18UnkStruct_02089174 func_02089a0c 0
+alias _Z13func_0208e910P18UnkStruct_0208eebc func_0208e910 0
+alias _Z13func_02097b48Pv func_02097b48 0
+alias _Z13func_02097c38Pv func_02097c38 0
+alias _Z13func_02097c3cPvi func_02097c3c 0
+alias _Z13func_02098a3cP11Unk020f4754P18UnkStruct_0209a610 func_02098a3c 0
+alias _Z13func_0209abe0i func_0209abe0 0
+alias _Z13func_0209ac08i func_0209ac08 0
+alias _Z13func_0209ac38iiiiii func_0209ac38 0
+alias func_02088c34 _ZN18UnkStruct_0208917413func_02088c34Ev 0
+alias func_020893d8 _Z13func_020893d8P18UnkStruct_0208a0b4 0
 alias data_020f1694 SDK_OVERLAY_DIGEST_END 0

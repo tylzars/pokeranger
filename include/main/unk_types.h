@@ -111,7 +111,7 @@ typedef struct Unk020f18ac {
     /* 000d */ u8 mUnk_000d;
     /* 000e */ u8 mUnk_000e;
     /* 000f */ u8 mUnk_000f;
-    /* 0010 */ void *mUnk_0010;
+    /* 0010 */ u32 mUnk_0010;
     /* 0014 */ s32 mUnk_0014;
     /* 0018 */ u8 pad_0018[0x56c8];
     /* 56e0 */ u8 mUnk_56e0;
@@ -1370,14 +1370,18 @@ public:
     UnkStruct_0208a0b4();
     virtual ~UnkStruct_0208a0b4();
 
-    /* 0004 */ u8 pad_0004[0x14];
+    /* 0004 */ void *mUnk_0004;
+    /* 0008 */ u8 pad_0008[0x10];
     /* 0018 */ s16 mUnk_0018;
     /* 001a */ s16 mUnk_001a;
     /* 001c */ s16 mUnk_001c;
     /* 001e */ s16 mUnk_001e;
     /* 0020 */ u8 pad_0020[0x15];
     /* 0035 */ u8 mUnk_0035;
-    /* 0036 */ u8 pad_0036[0x1dce];
+    /* 0036 */ u8 mUnk_0036;
+    /* 0037 */ u8 pad_0037[0xd];
+    /* 0044 */ u32 mUnk_0044[0x680];
+    /* 1a44 */ u8 pad_1a44[0x3c0];
     /* 1e04 */ u8 mUnk_1e04;
     /* 1e05 */ u8 pad_1e05[0x3];
     /* 1e08 */ void *mUnk_1e08;
@@ -1387,7 +1391,8 @@ public:
     /* 1e10 */ u8 pad_1e10[0x1818];
     /* 3628 */ void *mUnk_3628;
     /* 362c */ void *mUnk_362c;
-    /* 3630 */ u8 pad_3630[0x50];
+    /* 3630 */ u8 mUnk_3630;
+    /* 3631 */ u8 pad_3631[0x4f];
     /* 3680 */ void *mUnk_3680;
     /* 3684 */ void *mUnk_3684;
     /* 3688 */ void *mUnk_3688;
@@ -3604,7 +3609,7 @@ class UnkStruct_02089174 : public UnkStruct_0208a0b4 {
 public:
     UnkStruct_02089174();
     virtual ~UnkStruct_02089174();
-    virtual s32 func_v2();
+    virtual s32 func_02088c34();
     virtual void func_v3();
     virtual void func_v4();
     virtual s32 func_v5();
@@ -3634,7 +3639,9 @@ public:
     /* 4d1c */ u8 pad_4d1c[0x28];
     /* 4d44 */ void *mUnk_4d44;
     /* 4d48 */ UnkStruct_0209a610 *mUnk_4d48;
-    /* 4d4c */ u8 pad_4d4c[0x70];
+    /* 4d4c */ u8 mUnk_4d4c;
+    /* 4d4d */ u8 pad_4d4d[0x6b];
+    /* 4db8 */ s32 mUnk_4db8;
     /* 4dbc */ u8 mUnk_4dbc;
     /* 4dbd */ u8 mUnk_4dbd;
 };
