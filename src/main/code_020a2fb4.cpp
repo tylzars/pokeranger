@@ -1,4 +1,5 @@
 #include "main/code_020a2fb4.h"
+#include "main/code_020d93b4.h"
 
 s32 func_020a2fb4(UnkStruct_020a2fb4 *p) {
     UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02017b74(

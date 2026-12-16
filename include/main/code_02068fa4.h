@@ -105,8 +105,6 @@ typedef struct Unk020691fc {
 extern s16 data_020df688[];
 extern u8 data_020e8434[];
 extern u8 data_020e843c[];
-void func_020d59ac(void *a, void *b);
-void func_020d5918(void *a, void *b);
 
 u32 func_020b2bfc(void *a);
 s32 func_020b2bb8(void *a, s32 b);
@@ -124,4 +122,4 @@ void func_020691fc(Unk020691fc *p);
 void func_02069260(Unk02068fa4_F *p);
 void func_020693b8(Unk02068fa4_H *p);
 void func_0206957c(Unk02068fa4 *p);
-void *func_02069788(void *p, void *q);
+u8 *func_02069788(u8 *p, const u8 *q);

@@ -1291,6 +1291,10 @@ libs/NitroSDK/os/src/reset_interrupts_halt_4.s:
     .text       start:0x020c80e0 end:0x020c80ec
 
 // provisional: file name and boundaries
+libs/NitroSDK/os/src/code_020c80ec.c:
+    .text       start:0x020c80ec end:0x020c8100
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020c8100.c:
     complete
     .text       start:0x020c8100 end:0x020c8278
@@ -1339,6 +1343,10 @@ libs/NitroSDK/mi/src/decompression_context_and_init.c:
 libs/NitroSDK/snd/src/sound_command_requests.c:
     complete
     .text       start:0x020c8be8 end:0x020c8db8
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_020c8db8.c:
+    .text       start:0x020c8db8 end:0x020c8de4
 
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_020c8de4.c:
@@ -1396,9 +1404,21 @@ libs/NitroSDK/fs/src/code_020cb898.c:
     .text       start:0x020cb898 end:0x020cb8fc
 
 // provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020cb8fc.c:
+    .text       start:0x020cb8fc end:0x020cb968
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020cb978.c:
+    .text       start:0x020cb978 end:0x020cb9c4
+
+// provisional: file name and boundaries
 libs/NitroSDK/fs/src/file_archive_access_7.c:
     complete
     .text       start:0x020cb9c4 end:0x020cbb2c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020cbe2c.c:
+    .text       start:0x020cbe2c end:0x020cbe54
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/overlay_rom_loader.c:
@@ -1670,6 +1690,18 @@ libs/msl/src/code_020d3510.c:
     .text       start:0x020d3510 end:0x020d3544
 
 // provisional: file name and boundaries
+src/main/code_020d5758.cpp:
+    .text       start:0x020d5758 end:0x020d579c
+
+// provisional: file name and boundaries
+src/main/code_020d580c.cpp:
+    .text       start:0x020d580c end:0x020d5948
+
+// provisional: file name and boundaries
+src/main/code_020d59ac.cpp:
+    .text       start:0x020d59ac end:0x020d5a74
+
+// provisional: file name and boundaries
 libs/msl/src/flush_memcmp_raise_and_string_copy.c:
     complete
     .text       start:0x020d5a74 end:0x020d5a90
@@ -1740,6 +1772,14 @@ libs/msl/src/swi_runtime_support_2.s:
     .text       start:0x020d91b0 end:0x020d91e8
 
 // provisional: file name and boundaries
+src/main/code_020d93b4.cpp:
+    .text       start:0x020d93b4 end:0x020d93dc
+
+// provisional: file name and boundaries
+src/main/code_020d93dc.cpp:
+    .text       start:0x020d93dc end:0x020d9418
+
+// provisional: file name and boundaries
 libs/msl/src/swi_runtime_support_4.c:
     complete
     .text       start:0x020da588 end:0x020da5a4
@@ -1748,3 +1788,11 @@ libs/msl/src/swi_runtime_support_4.c:
 libs/NitroSDK/ctrdg/src/type_string_match_and_global_object_register.c:
     complete
     .text       start:0x020da984 end:0x020da9a4
+
+// provisional: file name and boundaries
+src/main/code_020daa10.cpp:
+    .text       start:0x020daa10 end:0x020daa60
+
+// provisional: file name and boundaries
+src/main/code_020dad4c.cpp:
+    .text       start:0x020dad4c end:0x020dad94

@@ -1,10 +1,12 @@
 #include "main/code_020697bc.h"
+#include "main/code_020d580c.h"
+#include "main/code_020d59ac.h"
 
 #pragma thumb on
 
-Unk020697bc_Y *func_020697bc(Unk020697bc_X *p, void *q) {
-    func_020d59ac(&p->mUnk_08, data_020e843c);
-    func_020d5918(&p->mUnk_08, q);
+Unk020697bc_Y *func_020697bc(Unk020697bc_X *p, u8 *q) {
+    func_020d59ac(p->mUnk_08.mUnk_00, data_020e843c);
+    func_020d5918(p->mUnk_08.mUnk_00, q);
     return &p->mUnk_08;
 }
 

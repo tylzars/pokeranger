@@ -1,4 +1,6 @@
 #include "main/code_02068fa4.h"
+#include "main/code_020d580c.h"
+#include "main/code_020d59ac.h"
 #include "main/code_02003260.h"
 
 #pragma thumb off
@@ -215,7 +217,7 @@ void func_020695b0(s32 a, s32 b, Vec3 *c) {
     }
 }
 
-void *func_02069788(void *p, void *q) {
+u8 *func_02069788(u8 *p, const u8 *q) {
     func_020d59ac(p, data_020e8434);
     func_020d5918(p, q);
     return p;
