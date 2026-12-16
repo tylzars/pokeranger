@@ -23,6 +23,7 @@
 #include "main/code_02017b34.h"
 #include "main/code_02017fd0.h"
 #include "main/code_02018000.h"
+#include "main/code_0201800c.h"
 #include "main/code_02019000.h"
 #include "main/code_0201a000.h"
 #include "main/code_0201a3d8.h"
@@ -820,13 +821,13 @@ void func_02014bd0(void *a) {}
 Unk02017a30 *func_02014b78(Unk02017a30 *a) {
     Unk02017a30B *p = a->mUnk_24;
     do {
-        p->mUnk_04 = 0;
-        p->mUnk_14 = 0;
-        p->mUnk_1c = 0;
-        p->mUnk_20 = 0;
-        p->mUnk_24.z = 0;
-        p->mUnk_24.y = p->mUnk_24.z;
-        p->mUnk_24.x = p->mUnk_24.y;
+        p->mUnk_04.mUnk_00 = 0;
+        p->mUnk_14.mUnk_00 = 0;
+        p->mUnk_14.mUnk_08 = 0;
+        p->mUnk_14.mUnk_0c = 0;
+        p->mUnk_14.mUnk_10.z = 0;
+        p->mUnk_14.mUnk_10.y = p->mUnk_14.mUnk_10.z;
+        p->mUnk_14.mUnk_10.x = p->mUnk_14.mUnk_10.y;
         func_02017fd0((Unk02017fd0 *) p);
         p++;
     } while (p != &a->mUnk_24[24]);

@@ -1,0 +1,22 @@
+#include "main/code_02017af0.h"
+#include "main/code_02007818.h"
+#include "main/code_02007bc4.h"
+
+#pragma thumb on
+
+static inline UnkStruct_02007bc4 *func_02017b74_inline(Unk02017a30 *a, u32 b) {
+    if (func_02007818((u8 *) &a->mUnk_24[b] + 4)) {
+        return a->mUnk_24[b].mUnk_04.mUnk_00;
+    }
+    return 0;
+}
+
+s32 func_02017af0(Unk02017a30 *a, Unk02003260A *b) {
+    u32 i;
+    for (i = 0; i < a->mUnk_20; i++) {
+        if (func_02017b74_inline(a, i) == b) {
+            return i;
+        }
+    }
+    return -1;
+}

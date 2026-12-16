@@ -84,7 +84,7 @@ s32 func_0209f880(UnkStruct_020a2fb4 *a) {
                 UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0);
                 s.mUnk_00 = o->vfunc_10();
                 s.mUnk_08 = 0;
-                s.mUnk_0c = *o->vfunc_130();
+                s.mUnk_0c.mUnk_00 = *o->vfunc_130();
                 s.mUnk_24 = o->vfunc_2c();
                 s.mUnk_26 = o->vfunc_28();
                 s.mUnk_2c = 0;

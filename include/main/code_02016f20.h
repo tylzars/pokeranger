@@ -1,0 +1,29 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_02017a30.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02017fd0.h"
+#include "main/code_02017af0.h"
+#include "main/unk_types.h"
+
+struct Unk02040018E;
+
+void func_02016f20(Unk02017a30 *a, Unk02003260A *b, s32 c);
+void func_02017244(Unk02017a30 *a, Unk02003260A *b);
+void func_020172b4(Unk02017a30 *a, u32 b);
+s32 func_02017364(Unk02017a30 *a, Unk02003260A *b, s32 c);
+s32 func_02017450(Unk02017a30 *a, Unk02017450A *b, u16 c, s32 d);
+s32 func_020175a8(Unk02017a30 *a, Unk020175a8A *b, u16 c, s32 d);
+s32 func_020176e4(Unk02017a30 *a);
+void func_02017708(Unk02017a30 *a, Unk02003260A *b, s32 c);
+void func_0201772c(Unk02017a30 *a, s32 b, s32 c);
+s32 func_02017794(Unk02017a30 *a, Unk02003260A *b);
+s32 func_020177fc(Unk02017a30 *a, u32 b);
+s32 func_020178b8(Unk02003260A *a);
+s32 func_020178c4(Unk02017a30 *a);
+s32 func_0201795c(Unk02017a30 *a);
+s32 func_02017984(Unk02017a30 *a);
+
+// Declared here until the code that defines it is added.
+BOOL func_0202c43c(Unk020f398c *a, s32 b);

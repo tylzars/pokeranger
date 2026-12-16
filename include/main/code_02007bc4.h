@@ -8,6 +8,7 @@
 #include "main/code_02002e00.h"
 #include "main/code_020140ac.h"
 #include "main/code_02017b34.h"
+#include "main/code_02017af0.h"
 #include "main/code_020b12fc.h"
 #include "main/code_020b132c.h"
 #include "main/code_020029a8.h"
@@ -124,7 +125,4 @@ void func_0200ebf4(UnkStruct_02007bc4 *param_1);
 s32 func_020b1228(Vec3 *param_1);
 Vec3 *func_020b13b4(Vec3 *param_1, s32 param_2);
 
-#pragma thumb on
-s32 func_02017af0(Unk02017a30 *param_1, Unk02003260A *param_2);
 void func_02004ed4(UnkStruct_02007bc4 *param_1, s32 param_2);
-#pragma thumb off

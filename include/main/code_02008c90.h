@@ -4,6 +4,7 @@
 #include "main/code_02007bc4.h"
 #include "main/code_0201082c.h"
 #include "main/code_02017a30.h"
+#include "main/code_02017b9c.h"
 #include "main/code_02003e88.h"
 #include "main/code_02019218.h"
 #include "main/code_020519cc.h"
@@ -38,8 +39,6 @@ s32 func_0205777c(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
 Vec3 func_02056824(Unk02040018E **a);
 void func_0201a104(Unk0201a5c8 *a, u32 b, s64 c);
 s32 func_02013f80();
-void func_02017ce8(Unk02017a30B *a);
-void func_02017c34(Unk02017a30B *a, Vec3 *b);
 
 s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
 s32 func_020090a4(Unk02004000 *a, s32 b, s32 c, s32 d);
