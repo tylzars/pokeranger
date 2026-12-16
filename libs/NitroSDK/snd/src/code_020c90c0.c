@@ -14,8 +14,8 @@ extern SNDCommand *sFreeList;
 u32 func_020c6ad0(void);
 extern u32 sSndInitialized;
 void SND_CommandInit(void);
-void func_020c6f30(OSMutex *mutex);
-extern OSMutex sSndMutex;
+#include "code_020c6f30.h"
+extern Unk020c6f30 sSndMutex;
 void SND_AlarmInit(void);
 
 // Counts the records that were sent and not yet taken back.

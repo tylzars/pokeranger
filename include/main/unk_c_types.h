@@ -1,0 +1,62 @@
+#pragma once
+
+#include "types.h"
+#include "thread_scheduler_2.h"
+
+typedef struct Unk020f5a6cC {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ void *mUnk_08;
+    /* 0c */ u32 mUnk_0c;
+} Unk020f5a6cC;
+
+typedef struct Unk020f5a6cB {
+    /* 00 */ u8 pad_00[8];
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ Unk020f5a6cC mUnk_0c[1];
+} Unk020f5a6cB;
+
+typedef struct Unk020f5a6cE {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04[1];
+} Unk020f5a6cE;
+
+typedef struct Unk020f5a6cD {
+    /* 00 */ u8 pad_00[0x20];
+    /* 20 */ u32 mUnk_20;
+    /* 24 */ u32 mUnk_24;
+} Unk020f5a6cD;
+
+typedef struct Unk020f5a6cF {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+} Unk020f5a6cF;
+
+typedef struct Unk020f5a6c {
+    /* 00 */ u8 pad_00[0x78];
+    /* 78 */ Unk020f5a6cF mUnk_78;
+    /* 80 */ Unk020f5a6cB *mUnk_80;
+    /* 84 */ u8 pad_84[0x4];
+    /* 88 */ Unk020f5a6cD *mUnk_88;
+} Unk020f5a6c;
+
+typedef struct Unk020f68d0 {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[6];
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+} Unk020f68d0;
+
+typedef struct Unk020f699c {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u8 pad_04[8];
+    /* 0c */ OSThread *mUnk_0c;
+    /* 10 */ u8 pad_10[4];
+    /* 14 */ OSThread *mUnk_14[16];
+} Unk020f699c;
+
+extern Unk020f5a6c *sCurrent;
+extern Unk020f68d0 gVramBankMasks;
+extern Unk020f699c data_020f699c;
+extern s32 sChannelLock;

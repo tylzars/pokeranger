@@ -8,7 +8,7 @@
 // belongs to.
 typedef struct LoadCommand {
     /* 00 */ u8 mLink[8];
-    /* 08 */ void *mPlayer;
+    /* 08 */ struct NNSSndStrmPlayer *mPlayer;
 } LoadCommand;
 
 #ifdef __cplusplus

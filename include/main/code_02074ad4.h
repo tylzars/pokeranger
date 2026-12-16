@@ -4,6 +4,7 @@
 #include "main/code_020346f0.h"
 #include "main/code_0202c330.h"
 #include "main/code_0208fc40.h"
+#include "main/code_020b6714.h"
 
 class UnkStruct_02074ad4;
 
@@ -168,7 +169,7 @@ public:
 };
 
 extern UnkStruct_020f1878 *data_020f1878;
-extern void *data_020f5008;
+extern Unk020b6714 *data_020f5008;
 extern u8 data_020ea48c[];
 extern s32 data_020eaa10[];
 
@@ -193,7 +194,6 @@ void func_020b20cc(void *a);
 void func_020b20b0(void *a);
 void func_0201d5a8(UnkStruct_0201d69c &a);
 void func_0201d5e0(UnkStruct_0201d69c &a, int b);
-void func_020b6714(void *a, int b, int c);
 void func_0208da60(void *a);
 void func_0208daa8(void *a, int b);
 void func_0208fbf8(void *a);

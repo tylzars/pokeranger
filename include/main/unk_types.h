@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02017a30.h"
+#include "main/unk_c_types.h"
 
 class UnkStruct_0209a610;
 
@@ -485,31 +486,10 @@ typedef struct Unk020f5a18 {
 } Unk020f5a18;
 extern Unk020f5a18 sCapParam;
 
-typedef struct Unk020f5a6c {
-    /* 00 */ u8 pad_00[0x78];
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ void *mUnk_80;
-    /* 84 */ u8 pad_84[0x4];
-    /* 88 */ void *mUnk_88;
-} Unk020f5a6c;
-extern Unk020f5a6c *sCurrent;
-
-typedef struct Unk020f68d0 {
-    /* 00 */ u16 mUnk_00;
-} Unk020f68d0;
-extern Unk020f68d0 gVramBankMasks;
-
 typedef struct Unk020f6994 {
     /* 00 */ void *mUnk_00;
 } Unk020f6994;
 extern Unk020f6994 *data_020f6994;
-
-typedef struct Unk020f699c {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-} Unk020f699c;
-extern Unk020f699c data_020f699c;
 
 typedef struct Unk020f6ca4 {
     /* 00 */ s32 mUnk_00;
@@ -5028,8 +5008,6 @@ extern s32 data_020f5014;
 extern s32 sCaptureLock;
 
 extern s32 sAlarmLock;
-
-extern s32 sChannelLock;
 
 extern u16 gVramLockId;
 

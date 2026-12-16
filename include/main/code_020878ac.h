@@ -9,6 +9,7 @@
 #include "main/code_0202b680.h"
 #include "main/code_0202b6cc.h"
 #include "main/code_0208eac8.h"
+#include "main/code_020b6714.h"
 
 class UnkStruct_020b7b10 {
 public:
@@ -258,4 +259,4 @@ extern UnkStruct_020e89dc data_020e89dc[];
 extern UnkStruct_020ea990 data_020ea990;
 extern u8 data_020eb550[];
 extern u8 data_020eb568[];
-extern void *data_020f5008;
+extern Unk020b6714 *data_020f5008;
