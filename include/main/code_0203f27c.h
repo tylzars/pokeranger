@@ -38,9 +38,12 @@ struct Unk0203f27cI {
 
 struct Unk0203f27cE {
     /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u8 pad_02[0x5];
+    /* 0x02 */ u16 mUnk_02;
+    /* 0x04 */ u8 mUnk_04;
+    /* 0x05 */ u8 mUnk_05;
+    /* 0x06 */ u8 mUnk_06;
     /* 0x07 */ u8 mUnk_07;
-    /* 0x08 */ u8 pad_08;
+    /* 0x08 */ u8 mUnk_08;
     /* 0x09 */ u8 mUnk_09;
     /* 0x0a */ u8 pad_0a[0x2];
     /* 0x0c */ Unk0203f27cI mUnk_0c[2];
@@ -64,6 +67,8 @@ struct Unk02042c50A {
     /* 0x1b */ u8 mUnk_1b;
     /* 0x1c */ u8 mUnk_1c;
     /* 0x1d */ u8 mUnk_1d;
+    /* 0x1e */ u8 mUnk_1e;
+    /* 0x1f */ u8 mUnk_1f;
 };
 
 struct Unk02042c50B {
