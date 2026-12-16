@@ -11,7 +11,7 @@
 // the asrs #12 and the add of the stack word come after the first store and the stack words are read after them
 u16 func_0203bb90(UnkStruct_020346f0 *a) {
     u32 b = func_02042db4(a);
-    u32 c = *(u16 *) a->mUnk_682;
+    u32 c = a->mUnk_682;
     if (a->mUnk_618 == 0) {
         b = 100;
         c = 0;

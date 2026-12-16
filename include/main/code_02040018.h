@@ -26,7 +26,7 @@ public:
     virtual void vfunc_7();
     virtual void vfunc_8();
     virtual void vfunc_9();
-    virtual void vfunc_10();
+    virtual Unk020346f0C *vfunc_10();
     virtual void vfunc_11();
     virtual void vfunc_12();
     virtual void vfunc_13();

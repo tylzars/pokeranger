@@ -10,10 +10,11 @@ void func_020b1468(Vec3 *a, s32 b, s32 c, s32 d) {
     a->z = d;
 }
 
-void func_020b144c(Vec3 *a, Vec3 *b) {
+Vec3 *func_020b144c(Vec3 *a, Vec3 *b) {
     a->x = b->x;
     a->y = b->y;
     a->z = b->z;
+    return a;
 }
 
 Vec3 *func_020b1434(Vec3 *a, Vec3 *b) {
