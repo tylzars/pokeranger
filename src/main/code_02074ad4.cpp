@@ -5,15 +5,15 @@
 #include "main/code_02001af4.h"
 
 int UnkStruct_02074ad4::func_02074ad4(int a, int b) {
-    if (func_02001af4(data_020f1878->mUnk_1c) & 0x4000) {
+    if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
         if (func_0208fd3c(mUnk_a2c8, a, b)) {
             return 1;
         }
     } else {
-        if (func_02001af4(data_020f1878->mUnk_1c) & 2) {
+        if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
             return 1;
         }
-        if (func_02001af4(data_020f1878->mUnk_1c) & 8) {
+        if (func_02001af4(&data_020f1878->mUnk_1c) & 8) {
             mUnk_36 = 1;
             return 1;
         }
@@ -76,8 +76,8 @@ int UnkStruct_02074ad4::func_02074b84() {
             if (func_02020278(this) == 0) {
                 break;
             }
-            a = data_020f1878->mUnk_1e;
-            b = data_020f1878->mUnk_20;
+            a = data_020f1878->mUnk_1c.mUnk_02;
+            b = data_020f1878->mUnk_1c.mUnk_04;
             func_0208dc20(&mUnk_a2dc, a, b);
             if (mUnk_a315 == 1) {
                 for (i = 0; i < 4; i++) {

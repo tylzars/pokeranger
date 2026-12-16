@@ -92,13 +92,13 @@ s32 func_0201b174(Unk0201b174 *a) {
         if (r == 0) {
             q = func_020d579c(a->mUnk_164, 0x2f);
             func_020d59ac(n, q != 0 ? q + 1 : a->mUnk_164);
-            r6 = func_02001fb0(data_020f187c, n);
+            r6 = func_02001fb0(data_020f187c, (const char *) n);
             if (r6 == 0) {
                 a->mUnk_138 = (u32 *) func_020b20e8(0x20);
             } else {
                 a->mUnk_138 = (u32 *) func_020b20e8(r6);
             }
-            switch (func_02002000(data_020f187c, a->mUnk_138, r6, n)) {
+            switch (func_02002000(data_020f187c, a->mUnk_138, r6, (const char *) n)) {
                 case 0:
                     if (r6 > 0) {
                         DC_FlushRange(a->mUnk_138, r6);

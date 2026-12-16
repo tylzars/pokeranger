@@ -417,7 +417,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
         case 8:
             if (mUnk_1ba2 == 0) {
                 vfunc_79();
-                data_020f1878->mUnk_55 = 1;
+                data_020f1878->mUnk_54.mUnk_01 = 1;
                 func_0204a894(this, 1);
                 vfunc_26(0);
                 vfunc_52(1);
@@ -471,7 +471,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
         case 9:
             mUnk_1b01 = 0;
             vfunc_79();
-            data_020f1878->mUnk_55 = 1;
+            data_020f1878->mUnk_54.mUnk_01 = 1;
             func_0204a894(this, 1);
             if (mUnk_1ba2 == 0) {
                 mUnk_1a1c = 2;
@@ -545,7 +545,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
                 mUnk_1aec = 29;
             } else {
                 func_0204a894(this, 0);
-                u8 *x = &data_020f1878->mUnk_54;
+                u8 *x = &data_020f1878->mUnk_54.mUnk_00;
                 *x = 0;
                 x[1] = *x;
                 mUnk_1a1c = 1;

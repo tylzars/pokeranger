@@ -20,6 +20,7 @@
 #define reg_MI_DMA0_CLR_DATA (*(vu32 *) 0x040000e0)
 #define reg_OS_TM0CNT_L (*(vu16 *) 0x04000100)
 #define reg_OS_TM0CNT_H (*(vu16 *) 0x04000102)
+#define reg_PAD_KEYINPUT (*(vu16 *) 0x04000130)
 #define reg_PXI_SUBPINTF (*(vu16 *) 0x04000180)
 #define reg_PXI_SUBP_FIFO_CNT (*(vu16 *) 0x04000184)
 #define reg_PXI_SEND_FIFO (*(vu32 *) 0x04000188)
@@ -67,6 +68,7 @@
 #define reg_G3_POLYGON_ATTR (*(vu32 *) 0x040004a4)
 #define reg_G3_TEXIMAGE_PARAM (*(vu32 *) 0x040004a8)
 #define reg_G3_TEXPLTT_BASE (*(vu32 *) 0x040004ac)
+#define reg_G3_SWAP_BUFFERS (*(vu32 *) 0x04000540)
 #define reg_G3X_GXSTAT (*(vu32 *) 0x04000600)
 #define reg_GXS_DB_DISPCNT (*(vu32 *) 0x04001000)
 #define reg_G2S_DB_BG0CNT (*(vu16 *) 0x04001008)
@@ -88,3 +90,4 @@
 #define REG_G3X_DISP3DCNT_GO_MASK 0x2000
 #define REG_G3X_DISP3DCNT_PRI_MASK 0x4000
 #define REG_G3X_DISP3DCNT_RO_MASK 0x1000
+#define REG_G3X_DISP3DCNT_TME_MASK 0x0001

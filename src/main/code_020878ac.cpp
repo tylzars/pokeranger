@@ -144,7 +144,7 @@ s32 UnkStruct_02087a38::func_02087a7c() {
             break;
         case 2:
             if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-                mUnk_40a1 = func_0208ea70(&mUnk_2510, data_020f1878->mUnk_1e, data_020f1878->mUnk_20);
+                mUnk_40a1 = func_0208ea70(&mUnk_2510, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
             } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
                 mUnk_36 = 1;
                 mUnk_40a1 = 6;
