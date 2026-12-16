@@ -613,7 +613,8 @@ struct UnkStruct_020f44bc_2;
 struct Unk02003260F {
     /* 0x0000 */ u8 mUnk_00[0x4];
     /* 0x0004 */ Unk020b2bfc mUnk_04;
-    /* 0x000c */ u8 pad_0c[0x6f10];
+    /* 0x000c */ u8 pad_0c[0x6f0c];
+    /* 0x6f18 */ void *mUnk_6f18;
     /* 0x6f1c */ Unk02003260C *mUnk_6f1c[4];
     /* 0x6f2c */ UnkStruct_020f44bc_2 *mUnk_6f2c;
 };

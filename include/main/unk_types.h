@@ -70,6 +70,14 @@ typedef struct Unk020f1898 {
 } Unk020f1898;
 extern Unk020f1898 *data_020f1898;
 
+typedef struct Unk020f18acB {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u8 pad_04[0x4];
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u8 pad_0a[0x6];
+} Unk020f18acB;
+
 typedef struct Unk020f18ac {
     /* 0000 */ u8 mUnk_0000;
     /* 0001 */ u8 mUnk_0001;
@@ -112,7 +120,8 @@ typedef struct Unk020f18ac {
     /* 7424 */ s32 mUnk_7424;
     /* 7428 */ u8 mUnk_7428;
     /* 7429 */ u8 mUnk_7429;
-    /* 742a */ u8 pad_742a[0x12];
+    /* 742a */ u8 pad_742a[0xe];
+    /* 7438 */ Unk020f18acB *mUnk_7438;
     /* 743c */ s32 mUnk_743c;
     /* 7440 */ u8 mUnk_7440;
     /* 7441 */ u8 pad_7441[0x3];
@@ -319,8 +328,16 @@ public:
     virtual void vfunc_7();
     virtual void vfunc_8();
     virtual void vfunc_9();
-    virtual void vfunc_10();
+    virtual void vfunc_10(s32 a);
     virtual void vfunc_11(s32 a);
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual s32 vfunc_19();
 };
 
 typedef struct Unk020f4724 {

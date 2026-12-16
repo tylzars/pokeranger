@@ -56,7 +56,10 @@ struct UnkStruct_020f1878 {
     /* 1c */ u8 mUnk_1c[2];
     /* 1e */ u16 mUnk_1e;
     /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 mUnk_22[0x4e];
+    /* 22 */ u8 mUnk_22[0x32];
+    /* 54 */ u8 mUnk_54;
+    /* 55 */ u8 mUnk_55;
+    /* 56 */ u8 pad_56[0x1a];
     /* 70 */ Unk02001af4 mUnk_70[1];
 };
 

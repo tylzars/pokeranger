@@ -7,8 +7,6 @@
 
 #pragma thumb off
 
-// non-matching: regs: in the second loop the -1 init and the 24 constant swap r0 and r1 (the ldrsh at +0x390 loads r0,
-// not r1), which moves the registers at the strh, ldrsh and smlabb that follow; 12 words differ
 int UnkStruct_02049e1c::func_02049e1c(UnkStruct_020346f0 *a) {
     s32 j;
     s32 i;
@@ -109,7 +107,7 @@ int UnkStruct_02049e1c::func_02049e1c(UnkStruct_020346f0 *a) {
             if (j != -1) {
                 k = mUnk_1cb0;
                 mUnk_1cb0 = j;
-                if (func_020177fc(&data_020f18ac->mUnk_60dc[mUnk_1af0]) == 0) {
+                if (func_020177fc(&data_020f18ac->mUnk_60dc[mUnk_1af0], j) == 0) {
                     a->mUnk_418 &= ~0x200;
                     mUnk_1af8 = 200;
                     mUnk_1af4 = a->vfunc_12();
