@@ -522,11 +522,6 @@ typedef struct Unk020f5a18 {
 } Unk020f5a18;
 extern Unk020f5a18 sCapParam;
 
-typedef struct Unk020f6994 {
-    /* 00 */ void *mUnk_00;
-} Unk020f6994;
-extern Unk020f6994 *data_020f6994;
-
 typedef struct Unk020f6ca4 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -5058,8 +5053,6 @@ extern s32 gBgExtPaletteLoadBase;
 
 extern s32 sTexLCDCBlk1;
 
-extern s32 sTexPltt;
-
 extern s32 sTexLCDCBlk2;
 
 extern s32 data_020f6c0c;
@@ -5154,9 +5147,6 @@ extern Unk020f46b0 *data_020f46b0;
 typedef struct Unk020f4738 Unk020f4738;
 extern Unk020f4738 *data_020f4738;
 
-typedef struct Unk020f5ab0 Unk020f5ab0;
-extern Unk020f5ab0 *data_020f5ab0;
-
 typedef struct Unk020f68ec Unk020f68ec;
 extern Unk020f68ec *data_020f68ec;
 
@@ -5171,9 +5161,6 @@ extern Unk020f6904 *data_020f6904;
 
 typedef struct Unk020f6908 Unk020f6908;
 extern Unk020f6908 *gClearImageLoadBankMask;
-
-typedef struct Unk020f6914 Unk020f6914;
-extern Unk020f6914 *gTexturePaletteLoadBankMask;
 
 typedef struct Unk020f6918 Unk020f6918;
 extern Unk020f6918 *gClearImageLoadBase;

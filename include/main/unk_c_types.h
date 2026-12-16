@@ -47,16 +47,32 @@ typedef struct Unk020f68d0 {
     /* 0a */ u16 mUnk_0a;
 } Unk020f68d0;
 
+typedef void (*Unk020f699cB)(OSThread *a, OSThread *b);
+
 typedef struct Unk020f699c {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[8];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ OSThread *mUnk_08;
     /* 0c */ OSThread *mUnk_0c;
-    /* 10 */ u8 pad_10[4];
+    /* 10 */ Unk020f699cB mUnk_10;
     /* 14 */ OSThread *mUnk_14[16];
 } Unk020f699c;
 
 extern Unk020f5a6c *sCurrent;
 extern Unk020f68d0 gVramBankMasks;
 extern Unk020f699c data_020f699c;
+extern Unk020f699cB data_020f698c;
+
+typedef struct Unk020f6994 {
+    /* 00 */ void *mUnk_00;
+} Unk020f6994;
+extern Unk020f6994 *data_020f6994;
+
+extern s32 sTexPltt;
+extern u32 gTexturePaletteLoadBankMask;
+
+typedef struct Unk020f5ab0 Unk020f5ab0;
+extern Unk020f5ab0 *data_020f5ab0;
 extern s32 sChannelLock;

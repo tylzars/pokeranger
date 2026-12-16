@@ -6,6 +6,7 @@
 #include "main/code_02090bd4.h"
 #include "main/code_020655e0.h"
 #include "main/code_020a5d28.h"
+#include "code_020c1b28.h"
 
 class UnkStruct_020346f0;
 
@@ -363,7 +364,6 @@ int func_02044948(Vec3 *a);
 int func_02044854(int a);
 s32 func_0204487c(s32 a);
 int func_020446f0(int a, int b);
-int func_020c1b28(int a, int b);
 void func_020273bc(void *a, int b, int c, int d);
 void func_0203e924(UnkStruct_020346f0 *a);
 void func_02035630(UnkStruct_020346f0 *a);
