@@ -22,6 +22,10 @@ public:
 
     /* 0x04 */ u8 pad_04[0x14];
     /* 0x18 */ UnkStruct_020b2690 *mUnk_18;
+    /* 0x1c */ u8 mUnk_1c[0x4];
+    /* 0x20 */ u8 mUnk_20;
+    /* 0x21 */ u8 mUnk_21;
+    /* 0x22 */ u8 mUnk_22;
 };
 
 struct Unk020b2690B {

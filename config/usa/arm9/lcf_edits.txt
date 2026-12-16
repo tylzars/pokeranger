@@ -2104,3 +2104,5 @@ alias func_020107b0 _Z13func_020107b0P18UnkStruct_02007bc4 0
 alias func_020107c0 _Z13func_020107c0P18UnkStruct_02007bc4 0
 alias func_02010828 _Z13func_02010828v 0
 alias data_020f1694 SDK_OVERLAY_DIGEST_END 0
+
+alias func_020ad118 _Z13func_020ad118PvP12Unk020a9b4cA 0

@@ -1,0 +1,40 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_020a9b4c.h"
+#include "main/unk_types.h"
+#include "main/code_020621c0.h"
+
+class UnkStruct_020ad118 {
+public:
+    UnkStruct_020ad118() {
+        u8 x[2];
+        x[0] = 0;
+        mUnk_00 = data_020f1864->mUnk_00;
+        x[1] = 4;
+        mUnk_04 = func_020621c0(&mUnk_00->mUnk_20, &x[1]);
+        mUnk_05 = func_020621cc(&mUnk_00->mUnk_22, &x[0]);
+    }
+    ~UnkStruct_020ad118() {
+        mUnk_00->mUnk_22 = mUnk_05;
+        mUnk_00->mUnk_20 = mUnk_04;
+    }
+
+    /* 00 */ UnkStruct_020b2690 *mUnk_00;
+    /* 04 */ u8 mUnk_04;
+    /* 05 */ u8 mUnk_05;
+};
+extern u32 data_020ef404[];
+extern u32 data_020ef410[];
+extern u32 data_020ef41c[];
+extern u32 data_020ef428[];
+extern u32 data_020ef434[];
+extern u32 data_020ef440[];
+extern u32 data_020ef44c[];
+extern u32 data_020ef458[];
+extern u32 data_020ef464[];
+extern u32 data_020ef470[];
+extern u32 data_020ef47c[];
+extern u32 data_020ef488[];
+
+void func_020ad118(void *param_1, Unk020a9b4cA *b);
