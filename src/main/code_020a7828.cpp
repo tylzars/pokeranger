@@ -297,7 +297,7 @@ void func_020a7828(UnkStruct_020a7828 *a) {
     if (a->mUnk_300 != -1) {
         s.mUnk_01c = a->mUnk_300;
     }
-    a->mUnk_318 = func_0204774c(data_020f44bc, &s);
+    a->mUnk_318 = (UnkStruct_0204774c *) func_0204774c(data_020f44bc, (Unk0204efa8A *) &s);
     a->mUnk_318->func_v46(v);
     a->mUnk_374 = s.mUnk_02e;
     j = 0;

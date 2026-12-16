@@ -6,6 +6,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_02003e88.h"
 #include "main/code_02003260.h"
+#include "main/code_02047210.h"
 
 struct Unk0201c78c {
     /* 00 */ s32 mUnk_00;
@@ -49,7 +50,6 @@ struct Unk02040018E;
 void func_0209b390(Unk02096248B *a);
 void func_0209b3c8(Unk02096248B *a);
 Unk02096248B *func_0209b45c(Unk02096248B *a, s32 b, s32 c);
-Unk02040018E *func_02047814(Unk02003260F *a, Unk0201c46cA *b, s32 c);
 
 Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c);
 Unk0201c78c *func_0201c760(Unk0201c78c *a);

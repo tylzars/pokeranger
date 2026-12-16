@@ -10,13 +10,6 @@
 
 struct Unk0204efa8A;
 
-struct Unk0204ea54A {
-    /* 0000 */ u8 pad_0000[0x1010];
-    /* 1010 */ s32 mUnk_1010;
-    /* 1014 */ u8 pad_1014[0x3d94];
-    /* 4da8 */ u8 mUnk_4da8;
-};
-
 struct Unk02049e1cC {
     /* 00 */ Unk02003260G mUnk_00;
     /* 08 */ s16 mUnk_08;
@@ -67,9 +60,35 @@ public:
 
 class UnkStruct_02049e1c : public UnkStruct_020519cc {
 public:
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
     UnkStruct_02049e1c(Unk0204efa8A *a);
     int func_02049e1c(UnkStruct_020346f0 *a);
     int func_0204ac68();
+    s32 *func_0204736c();
+    s32 func_0204737c();
+    void func_02047398(u8 a);
+    void func_020473a4(u8 a);
+    s32 func_020473b0();
+    s32 func_020473d8();
+    s32 func_020473e4();
+    void func_02047420(s32 a);
+    s32 func_02047434();
+    void func_02047474(u8 a);
+    void func_02047480();
+    void func_02047490(s32 a);
+    u16 func_020474a8();
+    void func_020474b4(u8 a);
+    void func_020474c0(u8 a);
+    s64 func_020474cc();
+    s32 *func_020474e4();
+    Unk02003260A *func_020474f4(s32 a);
+    void func_02047534(u8 a);
+    void func_02047548();
+    s32 func_0204755c();
+    s32 func_02047574();
+    s32 func_0204758c();
 
     /* 1aec */ s32 mUnk_1aec;
     /* 1af0 */ s16 mUnk_1af0;

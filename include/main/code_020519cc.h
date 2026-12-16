@@ -8,9 +8,11 @@
 #include "main/code_020b4f84.h"
 #include "main/code_0204efa8.h"
 #include "main/code_0204e000.h"
+#include "main/code_02022808.h"
+#include "main/code_020b20e8.h"
 
 class UnkStruct_020519cc;
-struct Unk0204ea54A;
+struct Unk02022808;
 
 struct Unk020519ccB {
     /* 0000 */ u8 pad_0000[0x1e48];
@@ -62,7 +64,7 @@ public:
     virtual void vfunc_6();
     virtual void vfunc_7();
     virtual void vfunc_8();
-    virtual void vfunc_9();
+    virtual s32 vfunc_9(s32 a, s32 b);
     virtual void vfunc_10();
     virtual void vfunc_11();
     virtual void vfunc_12();
@@ -178,7 +180,7 @@ public:
     virtual void vfunc_12();
     virtual void vfunc_13();
     virtual void vfunc_14();
-    virtual void vfunc_15();
+    virtual Vec3 *vfunc_15();
     virtual void vfunc_16();
     virtual void vfunc_17();
     virtual void vfunc_18();
@@ -188,12 +190,12 @@ public:
     virtual void vfunc_22();
     virtual void vfunc_23();
     virtual s32 vfunc_24();
-    virtual void vfunc_25();
+    virtual s32 vfunc_25();
     virtual void vfunc_26(s32 a);
     virtual void vfunc_27();
     virtual void vfunc_28();
     virtual void vfunc_29();
-    virtual void vfunc_30();
+    virtual s32 vfunc_30();
     virtual void vfunc_31();
     virtual void vfunc_32();
     virtual void vfunc_33();
@@ -248,7 +250,68 @@ public:
     virtual void vfunc_82();
     virtual void vfunc_83();
 
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
     UnkStruct_020519cc(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e);
+    s32 func_02047210();
+    s32 func_0204723c();
+    s32 func_02047248();
+    s32 func_02047250();
+    s32 func_02047258();
+    s32 func_02047268();
+    s32 func_02047270();
+    s32 func_0204727c();
+    s32 func_02047290();
+    s32 func_02047298();
+    s32 func_020472a0();
+    s32 func_020472a8();
+    s32 func_020472d0();
+    s32 func_020472dc();
+    s32 func_020472e8();
+    s32 func_020472f0();
+    s32 func_020472f8();
+    s32 func_02047304();
+    s32 func_02047310();
+    s32 func_02047324();
+    s32 func_02047334();
+    s32 func_0204733c();
+    s32 func_02047348();
+    s32 func_02047350();
+    s32 func_0204735c();
+    s32 func_02047364();
+    s32 func_020475a4(s32 a, s32 b);
+    s32 func_020475d4();
+    void func_02047234();
+    void func_02047238();
+    void func_02047244();
+    void func_02047260();
+    void func_02047264();
+    void func_02047278();
+    void func_02047284();
+    void func_02047288();
+    void func_0204728c();
+    void func_020472b0();
+    void func_020472b4();
+    void func_020472b8();
+    void func_020472bc();
+    void func_020472c0();
+    void func_020472c4();
+    void func_020472c8();
+    void func_020472cc();
+    void func_020472d8();
+    void func_020472e4();
+    void func_02047300();
+    void func_0204730c();
+    void func_0204732c();
+    void func_02047330();
+    void func_02047344();
+    void func_02047358();
+    Vec3 *func_02047218();
+    s64 func_02047318();
+    void func_020475dc(Vec3 *a);
+    Vec3 *func_02047634();
+    void func_02047644(Vec3 *a);
 
     /* 036c */ s32 mUnk_036c;
     /* 0370 */ s32 mUnk_0370;
@@ -272,7 +335,7 @@ public:
     /* 19dc */ Unk02096248B *mUnk_19dc;
     /* 19e0 */ Unk02096248B *mUnk_19e0;
     /* 19e4 */ Unk02096248B *mUnk_19e4;
-    /* 19e8 */ Unk0204ea54A *mUnk_19e8;
+    /* 19e8 */ Unk02022808 *mUnk_19e8;
     /* 19ec */ Vec3 mUnk_19ec;
     /* 19f8 */ u8 pad_19f8[0xc];
     /* 1a04 */ Vec3 mUnk_1a04;

@@ -8,6 +8,7 @@
 #include "main/code_020346f0.h"
 #include "main/code_02074ad4.h"
 #include "main/code_02070000.h"
+#include "main/code_02047210.h"
 
 struct Unk020a7828B;
 struct Unk020a7828C {
@@ -220,7 +221,6 @@ struct UnkStruct_020a7828 {
 };
 
 // Declared here until the code that defines them is added.
-UnkStruct_0204774c *func_0204774c(Unk02003260F *a, Unk020a7828B *b);
 s32 func_020a7420(UnkStruct_020a7828 *a, u16 b, s32 c, Unk020a7828D *d, s32 e);
 void func_020a71a4(UnkStruct_020a7828 *a, u16 b, u16 c, s32 d, s32 e, s32 f);
 void func_020a8df0(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c);

@@ -213,7 +213,7 @@ Unk02040018E *func_0201c46c(Unk0201c46c *a) {
         l.mUnk_04 = y;
         l.mUnk_10 = 0;
     }
-    r = func_02047814(data_020f44bc, &l, 0);
+    r = (Unk02040018E *) func_02047814(data_020f44bc, (Unk0204efa8A *) &l, (Unk020519ccB *) 0);
     z.x = 0;
     z.y = 0;
     z.z = 0;

@@ -15,10 +15,41 @@ struct Unk02045bc0B {
     /* 8c */ s32 mUnk_8c;
 };
 
+class UnkStruct_02046c30 {
+public:
+    UnkStruct_02046c30();
+    ~UnkStruct_02046c30();
+
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+    /* 04 */ u8 mUnk_04;
+    /* 05 */ u8 mUnk_05;
+    /* 06 */ u8 mUnk_06[7];
+    /* 0d */ u8 pad_0d[3];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 mUnk_14;
+    /* 15 */ u8 mUnk_15;
+    /* 16 */ u8 mUnk_16;
+    /* 17 */ u8 pad_17;
+    /* 18 */ u8 mUnk_18[0x30];
+    /* 48 */ s32 mUnk_48;
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ s32 mUnk_54;
+    /* 58 */ s32 mUnk_58;
+    /* 5c */ Vec3 mUnk_5c;
+    /* 68 */ Vec3 mUnk_68;
+    /* 74 */ u8 pad_74[4];
+    /* 78 */ s32 mUnk_78;
+    /* 7c */ u8 pad_7c[0x10];
+};
+
 class UnkStruct_02045bc0 {
 public:
-    virtual void vfunc_0();
-    virtual void vfunc_1();
+    UnkStruct_02045bc0();
+    virtual ~UnkStruct_02045bc0();
     virtual void vfunc_2(s32 a);
     virtual void vfunc_3();
     virtual void vfunc_4(s32 a);
@@ -35,10 +66,6 @@ public:
 
     void func_02045bc0(s32 a);
 
-    /* 04 */ UnkStruct_02046b58 *mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 pad_09[0x1];
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 pad_0b[0x85];
-    /* 90 */ u8 mUnk_90;
+    /* 04 */ UnkStruct_02046e18 *mUnk_04;
+    /* 08 */ UnkStruct_02046c30 mUnk_08[1];
 };

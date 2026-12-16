@@ -35,26 +35,26 @@ found:
         v = data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]].mUnk_14;
         u32 f = func_02046518(this, a) == 0;
         v1 = a * 0x8c;
-        if ((&mUnk_0a)[v1] == 0) {
+        if (mUnk_08[a].mUnk_02 == 0) {
             if (f) {
-                (&mUnk_0a)[v1] = 1;
-                *(u32 *) (&mUnk_90 + v1) = r6;
+                mUnk_08[a].mUnk_02 = 1;
+                *(u32 *) ((u8 *) this + 0x90 + v1) = r6;
             }
-        } else if (*(u32 *) (&mUnk_90 + v1) != 0) {
-            *(u32 *) (&mUnk_90 + v1) = 0;
+        } else if (*(u32 *) ((u8 *) this + 0x90 + v1) != 0) {
+            *(u32 *) ((u8 *) this + 0x90 + v1) = 0;
         } else if (r8 == 0 && r6 == 0 && r7 == 0) {
-            (&mUnk_0a)[v1] = 0;
+            mUnk_08[a].mUnk_02 = 0;
         }
-        if ((&mUnk_0a)[v1] != 0) {
+        if (mUnk_08[a].mUnk_02 != 0) {
             r8 = 0;
             r6 = r8;
-            r7 = *(u32 *) (&mUnk_90 + v1);
+            r7 = *(u32 *) ((u8 *) this + 0x90 + v1);
         } else if (f) {
             r8 = 0;
             r7 = r8;
             r6 = r8;
         }
-        p = &(&mUnk_08)[v1];
+        p = &mUnk_08[a].mUnk_00;
         if (*p != 0) {
             o = &data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]];
             u32 t = func_02001af8(o);

@@ -49,7 +49,7 @@ void func_02045b4c(UnkStruct_02045bc0 *a) {
 }
 
 void func_02045b7c(UnkStruct_02045bc0 *a) {
-    UnkStruct_02046b58 *p;
+    UnkStruct_02046e18 *p;
     for (p = a->mUnk_04; p != 0; p = p->mUnk_04) {
         p->func_v5();
     }
