@@ -13,7 +13,7 @@ UnkStruct_0208eebc::UnkStruct_0208eebc(u16 a, s32 b) {
     s32 j;
     mUnk_40 = 0;
     mUnk_44 = 0;
-    mUnk_48[9] = 0;
+    mUnk_6c = 0;
     for (i = 0; i < 9; i++) {
         mUnk_48[i] = 0;
     }

@@ -273,7 +273,8 @@ typedef struct Unk020f46b4A {
     /* 2f */ u8 mUnk_2f;
     /* 30 */ s16 mUnk_30;
     /* 32 */ u16 mUnk_32;
-    /* 34 */ u8 pad_34[4];
+    /* 34 */ u16 mUnk_34;
+    /* 36 */ u16 mUnk_36;
     /* 38 */ u32 mUnk_38_0 : 11;
     /* 38 */ u32 mUnk_38_11 : 11;
     /* 38 */ u32 mUnk_38_22 : 10;

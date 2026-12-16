@@ -97,7 +97,8 @@ public:
     /* 20 */ u16 mUnk_20[0x10];
     /* 40 */ Unk0208e938B *mUnk_40;
     /* 44 */ Unk0208e938B *mUnk_44;
-    /* 48 */ UnkStruct_0208802cD *mUnk_48[10];
+    /* 48 */ UnkStruct_0208802cD *mUnk_48[9];
+    /* 6c */ s32 mUnk_6c;
 };
 
 class UnkStruct_0208802c : public UnkStruct_0202025c {
@@ -167,7 +168,6 @@ void func_02029f10(void *a, s32 b, s32 c);
 s32 func_02029ef4(void *a);
 void func_0208e6e0(void *a, s32 b, s32 c);
 void func_0208e818(void *a, s32 b);
-void func_0208ea0c(void *a);
 void func_0208ee58(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 u16 *func_02097f74(void *a, s32 b, u32 c);
 Unk02096248B *func_020b2118(u32 a);
