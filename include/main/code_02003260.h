@@ -14,6 +14,7 @@
 class Unk02040018E;
 struct Unk02006dbc;
 struct Unk02002e6cA;
+struct Unk0206450cB;
 
 class Unk02003260I {
 public:
@@ -394,7 +395,7 @@ struct Unk02003260A {
     /* 0x754 */ Unk02003260G mUnk_754;
     /* 0x75c */ u8 mUnk_75c;
     /* 0x75d */ u8 mUnk_75d[0x3];
-    /* 0x760 */ void *mUnk_760;
+    /* 0x760 */ Unk0206450cB *mUnk_760;
     /* 0x764 */ u8 mUnk_764[0x8c];
     /* 0x7f0 */ s32 mUnk_7f0;
     /* 0x7f4 */ s32 mUnk_7f4;

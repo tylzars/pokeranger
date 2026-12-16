@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-void func_02040018(Unk0206a318C *p, UnkStruct_020346f0 *a, u32 b, Vec3 *c, int d, int e, u16 f) {
+void func_02040018(Unk0206a318C *p, UnkStruct_020346f0 *a, u32 b, Vec3 *c, Vec3 *d, Vec3 *e, u16 f) {
     Unk02040018C *x = (Unk02040018C *) a;
     u16 u = func_02040098(a);
     if (b == 0x123) {

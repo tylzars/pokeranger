@@ -89,10 +89,12 @@ struct Unk0208e938B {
 
 class UnkStruct_0208eebc {
 public:
-    UnkStruct_0208eebc(s32 a, s32 b);
+    UnkStruct_0208eebc(u16 a, s32 b);
     ~UnkStruct_0208eebc();
 
-    /* 00 */ u8 mUnk_00[0x44];
+    /* 00 */ u16 mUnk_00[0x10];
+    /* 20 */ u16 mUnk_20[0x10];
+    /* 40 */ Unk0208e938B *mUnk_40;
     /* 44 */ Unk0208e938B *mUnk_44;
     /* 48 */ UnkStruct_0208802cD *mUnk_48[10];
 };
@@ -131,6 +133,26 @@ public:
         mUnk_0cc0 = 0;
         mUnk_0cc1 = 0;
         mUnk_0cc4 = 0;
+    }
+    UnkStruct_0208fbf8(u16 a) : mUnk_0c24(a) {
+        mUnk_0c90 = 0;
+        mUnk_0c94 = 0;
+        mUnk_0c98 = 0;
+        mUnk_0c9c = 0;
+        mUnk_0ca0 = 0;
+        mUnk_0ca4 = 0;
+        mUnk_0ca8 = 0;
+        mUnk_0caa = 0;
+        mUnk_0cac = 0;
+        mUnk_0cb0 = 0;
+        mUnk_0cb4 = 0;
+        mUnk_0cb8 = 0;
+        mUnk_0cba = 0;
+        mUnk_0cbc = 0;
+        mUnk_0cbe = 0;
+        mUnk_0cc0 = 0;
+        mUnk_0cc1 = 0;
+        mUnk_0cc4 = a;
     }
     ~UnkStruct_0208fbf8();
 

@@ -17,6 +17,18 @@ struct Unk020295fcB {
     /* 04 */ Unk020295fcC *mUnk_04;
 };
 
+struct Unk020295fcF {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ u16 mUnk_04;
+};
+
+struct Unk020295fcE {
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ Unk020295fcF *mUnk_04;
+    /* 08 */ Unk020295fcF *mUnk_08;
+    /* 0c */ Unk020295fcF *mUnk_0c;
+};
+
 struct Unk020295fc {
     Unk020295fc(u16 a);
     Unk020295fc(Unk020295fc &a);

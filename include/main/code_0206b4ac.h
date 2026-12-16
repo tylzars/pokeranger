@@ -19,8 +19,13 @@ struct Unk0206b4ac {
     /* 0x1a */ u16 mUnk_1a;
 };
 
+struct Unk0206b4acD {
+    /* 0x00 */ u8 pad_00[0x58];
+    /* 0x58 */ Unk0206b4ac *mUnk_58;
+};
+
 struct Unk0206b4acB {
-    /* 0x00 */ u8 pad_00[4];
+    /* 0x00 */ Unk0206b4acD *mUnk_00;
     /* 0x04 */ s32 mUnk_04;
 };
 

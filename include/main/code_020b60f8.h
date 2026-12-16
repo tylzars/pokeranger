@@ -20,6 +20,7 @@ struct Unk020b60f8C {
 struct Unk020b60f8 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ Unk020b60f8C *mUnk_04;
+    /* 08 */ Unk020b60f8C *mUnk_08;
 };
 
 extern u32 GXi_DmaId;

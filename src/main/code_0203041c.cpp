@@ -197,7 +197,7 @@ void UnkStruct_0203041c::func_02030be0() {
                 Vec3 c = func_02041078(((UnkStruct_020346f0 *) this), func_020415d8(((UnkStruct_020346f0 *) this)));
                 c.z = 0;
                 c.x = 0;
-                func_0203ffe0(&e, ((UnkStruct_020346f0 *) this), r, &a, (int) &b, (int) &c, 0xffff);
+                func_0203ffe0(&e, ((UnkStruct_020346f0 *) this), r, &a, &b, &c, 0xffff);
             }
             if (mUnk_4a0 == 0) {
                 Vec3 n;
@@ -242,7 +242,7 @@ void UnkStruct_0203041c::func_02030b74() {
     v.x = p->x;
     v.y = p->y;
     v.z = p->z;
-    func_0203fffc(&e, ((UnkStruct_020346f0 *) this), r, &v, (int) &z, 0xffff);
+    func_0203fffc(&e, ((UnkStruct_020346f0 *) this), r, &v, &z, 0xffff);
     func_0203fd6c(((UnkStruct_020346f0 *) this), 2);
 }
 
@@ -313,7 +313,7 @@ void UnkStruct_0203041c::func_0203097c() {
             func_020426a4(((UnkStruct_020346f0 *) this));
             w = func_020447c0(mUnk_6bc);
             Vec3 u = func_02041028(((UnkStruct_020346f0 *) this), func_020415d8(((UnkStruct_020346f0 *) this)));
-            func_0203fffc(&e, ((UnkStruct_020346f0 *) this), func_02042d84(((UnkStruct_020346f0 *) this)), &u, (int) &w, 0xffff);
+            func_0203fffc(&e, ((UnkStruct_020346f0 *) this), func_02042d84(((UnkStruct_020346f0 *) this)), &u, &w, 0xffff);
             mUnk_61a = 1;
             break;
         }

@@ -120,7 +120,10 @@ public:
     /* 0004 */ UnkStruct_02074ad4B mUnk_04;
     /* 001c */ u16 mUnk_1c;
     /* 001e */ s16 mUnk_1e;
-    /* 0020 */ u8 mUnk_20[0x16];
+    /* 0020 */ u8 mUnk_20[0x12];
+    /* 0032 */ u8 mUnk_32;
+    /* 0033 */ u8 mUnk_33;
+    /* 0034 */ u8 pad_34[2];
     /* 0036 */ u8 mUnk_36;
     /* 0037 */ u8 mUnk_37[0x140d];
     /* 1444 */ UnkStruct_02074ad4E *mUnk_1444[5];
