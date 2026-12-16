@@ -1,0 +1,13 @@
+#include "main/code_02066ea4.h"
+
+#pragma thumb off
+
+Unk02066ea4 *func_02066ea4(Unk02066ea4 *p, s32 q) {
+    u32 i;
+    for (i = 0; i < 12; i++) {
+        if (q == p[i].mUnk_30 && p[i].mUnk_34 != 0) {
+            return &p[i];
+        }
+    }
+    return 0;
+}

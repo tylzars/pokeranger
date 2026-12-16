@@ -8,6 +8,7 @@
 #include "main/code_02029ee4.h"
 #include "main/code_0202b680.h"
 #include "main/code_0202b6cc.h"
+#include "main/code_0208eac8.h"
 
 class UnkStruct_020b7b10 {
 public:
@@ -39,11 +40,6 @@ struct UnkStruct_0208802cC {
     /* 00 */ u8 mUnk_00[4];
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 mUnk_06[0x56];
-};
-
-struct UnkStruct_0208802cD {
-    /* 00 */ u8 mUnk_00[0xc24];
-    /* c24 */ u8 mUnk_0c24[4];
 };
 
 struct UnkStruct_020e89dc {
@@ -229,12 +225,9 @@ s32 func_02029ef4(void *a);
 void func_0208e6f4(void *a);
 void func_0208e6e0(void *a, s32 b, s32 c);
 void func_0208e818(void *a, s32 b);
-s32 func_0208e8e8(void *a);
-s32 func_0208e8bc(void *a);
 void func_0208e938(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 void func_0208ea0c(void *a);
 s32 func_0208ea70(void *a, u32 b, u32 c);
-s32 func_0208eac8(void *a, s32 b);
 void func_0208ee58(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void func_02096468(void *a, void *b);
 void func_020965e8(void *a, s32 b, s32 c);

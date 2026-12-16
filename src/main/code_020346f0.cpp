@@ -378,7 +378,7 @@ void UnkStruct_020346f0::func_020349a8() {
 }
 
 void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
-    u8 q[8];
+    Unk0206a318C q;
     Vec3 m;
     Vec3 w;
     Vec3 o1;
@@ -446,7 +446,7 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
             w.x = r->x;
             w.y = r->y;
             w.z = r->z;
-            func_0203fffc(q, this, k, &w, 0, 0xffff);
+            func_0203fffc(&q, this, k, &w, 0, 0xffff);
             func_02041724(this, 3);
             mUnk_61a = 11;
             break;

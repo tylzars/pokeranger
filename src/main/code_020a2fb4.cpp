@@ -366,13 +366,14 @@ s32 func_020a3b44(UnkStruct_020a2fb4 *p) {
             if (c != 0) {
                 if (b != -1) {
                     Vec3 w = func_0209b054(data_020f475c, b);
-                    u8 g1[8];
-                    func_0206f048(g1, func_0206a390(f, e, (UnkStruct_020346f0 *) u, 0, 0, (int) &w, (u16) a, 0, 0, 6));
+                    Unk0206a318C g1;
+                    func_0206f048(&g1, func_0206a390(f, e, (UnkStruct_020346f0 *) u, 0, 0, (int) &w, (u16) a, 0, 0, 6));
                 } else {
                     Vec3 m = *u->vfunc_130();
                     Vec3 n = u->vfunc_124();
-                    u8 g2[8];
-                    func_0206f048(g2, func_0206a390(f, e, (UnkStruct_020346f0 *) u, &m, 0, (int) &n, (u16) a, 0, 0, 6));
+                    Unk0206a318C g2;
+                    func_0206f048(&g2,
+                                  func_0206a390(f, e, (UnkStruct_020346f0 *) u, &m, 0, (int) &n, (u16) a, 0, 0, 6));
                 }
             } else {
                 func_0206be10(f, u);

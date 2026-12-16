@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_020346f0.h"
 #include "main/code_0202c330.h"
+#include "main/code_0208fc40.h"
 
 class UnkStruct_02074ad4;
 
@@ -56,14 +57,6 @@ struct UnkStruct_02074ad4D {
 struct UnkStruct_02074ad4E {
     /* 00 */ u8 mUnk_00[0x2d];
     /* 2d */ u8 mUnk_2d;
-};
-
-struct UnkStruct_02074ad4F {
-    /* 00 */ u8 mUnk_00[0x64];
-    /* 64 */ signed char mUnk_64;
-    /* 65 */ u8 mUnk_65[0x16];
-    /* 7b */ u8 mUnk_7b;
-    /* 7c */ u8 mUnk_7c;
 };
 
 struct UnkStruct_02074ad4G {
@@ -164,8 +157,8 @@ public:
     /* 95f8 */ UnkStruct_02074ad4D mUnk_95f8;
     /* a2c0 */ void *mUnk_a2c0;
     /* a2c4 */ void *mUnk_a2c4;
-    /* a2c8 */ UnkStruct_02074ad4F *mUnk_a2c8;
-    /* a2cc */ UnkStruct_02074ad4F *mUnk_a2cc[4];
+    /* a2c8 */ Unk0208fc40 *mUnk_a2c8;
+    /* a2cc */ Unk0208fc40 *mUnk_a2cc[4];
     /* a2dc */ UnkStruct_02074ad4G mUnk_a2dc;
     /* a310 */ u16 mUnk_a310;
     /* a312 */ u8 mUnk_a312;
@@ -179,7 +172,6 @@ extern void *data_020f5008;
 extern u8 data_020ea48c[];
 extern s32 data_020eaa10[];
 
-int func_0208fd3c(void *a, int b, int c);
 int func_02020278(UnkStruct_02074ad4 *a);
 int func_0202025c(UnkStruct_02074ad4 *a);
 void func_0208cca4(void *a, int b, int c, int d, int e);
@@ -194,7 +186,6 @@ void func_02073e00(UnkStruct_02074ad4 *a, int b);
 void func_02073e3c(UnkStruct_02074ad4 *a);
 void func_0208e020(void *a, int b);
 s32 func_02029ef4(void *a);
-void func_0208e140(void *a, s32 b, int c);
 void func_0208e468(void *a, s16 b, s16 c, int d, int e);
 void func_0208df44(void *a, int b, int c, int d, int e, int f);
 void func_0208e19c(void *a);

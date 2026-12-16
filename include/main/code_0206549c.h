@@ -1,0 +1,24 @@
+#pragma once
+
+#include "types.h"
+
+typedef struct Unk0206549c {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u8 pad_0c[0x2c];
+    /* 38 */ struct Unk0206549c *mUnk_38;
+    /* 3c */ struct Unk0206549c *mUnk_3c;
+    /* 40 */ u8 pad_40[4];
+    /* 44 */ u8 mUnk_44;
+    /* 45 */ u8 pad_45[7];
+    /* 4c */ s32 mUnk_4c;
+} Unk0206549c;
+
+typedef struct Unk0206549cB {
+    /* 00 */ Unk0206549c *mUnk_00;
+} Unk0206549cB;
+
+Unk0206549c *func_0206549c(Unk0206549cB *p, s32 q);
+void func_020656c8(Unk0206549c *p, Unk0206549cB *q);
+void func_02065700(Unk0206549c *p, Unk0206549cB *q);

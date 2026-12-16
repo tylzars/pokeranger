@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0206549c.h"
 #include "matrix_3x3_basic_3.h"
 #include "code_020c1750.h"
 #include "fixed_vector_math_4.h"
@@ -77,14 +78,6 @@ typedef struct Unk02068fa4_H {
     /* 130 */ u8 mUnk_130[1];
 } Unk02068fa4_H;
 
-typedef struct Unk02068fa4_I {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c[0x38];
-    /* 44 */ u8 mUnk_44;
-} Unk02068fa4_I;
-
 typedef struct Unk02068fa4_J {
     /* 000 */ u8 mUnk_00[0x798];
     /* 798 */ u8 mUnk_798[1];
@@ -119,7 +112,6 @@ u32 func_020b2bfc(void *a);
 s32 func_020b2bb8(void *a, s32 b);
 s32 func_020b2bd4(void *a, s32 b);
 BOOL func_02007818(void *a);
-Unk02068fa4_I *func_0206549c(void *a, s32 b);
 Unk02068fa4_L func_02067418(void *a, void *b, s32 c);
 void func_02067d10(Unk02068fa4 *a);
 void func_0206ec18(void *a, Vec3 *b);

@@ -1,0 +1,10 @@
+#pragma once
+
+#include "main/code_02066ea4.h"
+
+typedef struct Unk02067cf4 {
+    /* 00 */ Unk02066ea4 *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+} Unk02067cf4;
+
+void func_02067cf4(Unk02067cf4 *p, Unk02066ea4 *q);

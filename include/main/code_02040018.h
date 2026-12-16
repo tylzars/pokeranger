@@ -4,6 +4,7 @@
 #include "main/code_0205f51c.h"
 #include "main/code_020346f0.h"
 #include "main/code_02003260.h"
+#include "main/code_0206a318.h"
 
 class Unk02040018C;
 struct Unk02003260A;
@@ -296,7 +297,7 @@ struct Unk02040018R {
 };
 
 u16 func_02040098(UnkStruct_020346f0 *a);
-void func_02040018(void *p, UnkStruct_020346f0 *a, u32 b, Vec3 *c, int d, int e, u16 f);
+void func_02040018(Unk0206a318C *p, UnkStruct_020346f0 *a, u32 b, Vec3 *c, int d, int e, u16 f);
 Unk02040018G *func_020400c8(UnkStruct_020346f0 *a, int b, Vec3 *c);
 void func_02040140(UnkStruct_020346f0 *a, int b, Vec3 *c, int d);
 int func_02040198(UnkStruct_020346f0 *a);
@@ -328,6 +329,5 @@ Unk02040018F func_020567c4(Unk02040018E **a, Vec3 *b);
 Unk02040018G *func_02094888(Unk02003260A *a, Unk02040018R *b, Unk02040018E *c);
 void func_02058c0c(void *a, Unk02040018G *b, int c);
 Unk02003260A *func_0202d20c(Unk02003260A *a, Unk02040018S *b, Unk02040018E *c);
-int func_0206a390(void *a, u32 b, UnkStruct_020346f0 *c, Vec3 *d, int e, int f, u16 g, u16 h, u8 i, int j);
-void func_0206f048(void *a, int b);
+Unk0206a318B *func_0206a390(void *a, u32 b, UnkStruct_020346f0 *c, Vec3 *d, int e, int f, u16 g, u16 h, u8 i, int j);
 void func_0206e8b8(void *a, int b);

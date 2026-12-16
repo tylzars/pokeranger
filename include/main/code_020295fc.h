@@ -18,7 +18,7 @@ struct Unk020295fc {
     /* 0x2a */ signed char mUnk_2a;
     /* 0x2b */ signed char mUnk_2b;
     /* 0x2c */ u8 mUnk_2c;
-    /* 0x2d */ u8 pad_2d;
+    /* 0x2d */ u8 mUnk_2d;
     /* 0x2e */ u8 mUnk_2e;
     /* 0x2f */ u8 pad_2f;
     /* 0x30 */ s32 mUnk_30;

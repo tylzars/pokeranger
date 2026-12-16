@@ -39,7 +39,7 @@ void func_02068fa4(Unk02068fa4 *p) {
     if (q->mUnk_1b != 0 && data_020f44bc->mUnk_6f2c != 0) {
         t = (q->mUnk_0d & 7) << 12;
         for (i = 0; i < 4; i++) {
-            Unk02068fa4_I *e = func_0206549c(data_020f44bc->mUnk_6f2c->mUnk_798, q->mUnk_20[i]);
+            Unk0206549c *e = func_0206549c(data_020f44bc->mUnk_6f2c->mUnk_798, q->mUnk_20[i]);
             if (e != 0) {
                 if (t >= q->mUnk_1c) {
                     e->mUnk_44 &= ~1;
@@ -154,7 +154,7 @@ void func_020693b8(Unk02068fa4_H *p) {
     q2 = q;
     if (q2->mUnk_74 != 0 && data_020f44bc->mUnk_6f2c != 0) {
         for (i = 0; i < 4; i++) {
-            Unk02068fa4_I *e = func_0206549c(data_020f44bc->mUnk_6f2c->mUnk_798, q2->mUnk_78[i]);
+            Unk0206549c *e = func_0206549c(data_020f44bc->mUnk_6f2c->mUnk_798, q2->mUnk_78[i]);
             if (e != 0) {
                 e->mUnk_44 |= 1;
                 VEC_Subtract(&v30, &q->mUnk_14, &v1);

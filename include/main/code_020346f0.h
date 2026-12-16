@@ -1,13 +1,14 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0206549c.h"
 #include "main/code_02003260.h"
 
 class UnkStruct_020346f0;
 
 struct UnkStruct_020f44bc_2 {
     /* 00 */ u8 mUnk_00[0x798];
-    /* 798 */ void *mUnk_798;
+    /* 798 */ Unk0206549cB *mUnk_798;
     /* 79c */ u8 mUnk_79c[0x124c];
     /* 19e8 */ void *mUnk_19e8;
 };
