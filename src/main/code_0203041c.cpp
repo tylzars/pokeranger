@@ -1,4 +1,5 @@
 #include "main/code_0203041c.h"
+#include "main/code_020375f0.h"
 #include "main/code_02041584.h"
 #include "main/code_0203ffe0.h"
 #include "main/code_02040018.h"
@@ -268,10 +269,10 @@ void UnkStruct_0203041c::func_02030a78(Vec3 *p) {
             mUnk_68c = w.y;
             mUnk_690 = w.z;
             if ((mUnk_620 & 0x3f) == 0) {
-                s32 z[2];
-                z[0] = 0;
-                z[1] = 0;
-                func_020375f0(((UnkStruct_020346f0 *) this), z, func_020415d8(((UnkStruct_020346f0 *) this)), 0, 0);
+                Unk020655e0C z;
+                z.mUnk_00 = 0;
+                z.mUnk_04 = 0;
+                func_020375f0(((UnkStruct_020346f0 *) this), &z, func_020415d8(((UnkStruct_020346f0 *) this)), 0, 0);
             }
             func_0203a618(((UnkStruct_020346f0 *) this), p, func_02041324(((UnkStruct_020346f0 *) this)));
             if (mUnk_61c == 0) {

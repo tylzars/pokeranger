@@ -171,7 +171,7 @@ public:
     virtual void vfunc_14();
     virtual void vfunc_15();
     virtual void vfunc_16();
-    virtual int vfunc_17();
+    virtual u32 vfunc_17();
     virtual int vfunc_18();
     virtual void vfunc_19();
     virtual void vfunc_20();
