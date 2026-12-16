@@ -89,8 +89,8 @@ public:
     virtual void vfunc_40();
     virtual void vfunc_41();
     virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
+    virtual void vfunc_43(s32 a, s32 b);
+    virtual void vfunc_44(s32 a, s32 b);
     virtual void vfunc_45();
     virtual void vfunc_46();
     virtual void vfunc_47();
