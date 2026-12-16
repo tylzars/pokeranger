@@ -11,6 +11,7 @@
 #include "fixed_vector_math_4.h"
 #include "fixed_arctangent.h"
 #include "code_020c1504.h"
+#include "main/code_02026444.h"
 
 #pragma thumb off
 

@@ -1,6 +1,8 @@
 #include "main/code_02021cc0.h"
 #include "main/code_02023760.h"
 #include "main/code_02021460.h"
+#include "main/code_02026570.h"
+#include "main/code_02025bbc.h"
 #include "main/code_02020ea8.h"
 #include "main/code_020207ac.h"
 #include "main/code_020222a8.h"
@@ -64,7 +66,7 @@ void func_02022078(Unk02022808 *a) {
     func_0202360c(a);
     func_02023168(a);
     func_02022ffc(a);
-    func_02026ca8(&a->mUnk_4dc0, 0x80);
+    func_02026ca8(a->mUnk_4dc0, 0x80);
     func_02022f98(a);
     func_0206fa94(&a->mUnk_01f8);
     if (func_0206fab8(&a->mUnk_01f8) != 0) {
@@ -159,6 +161,6 @@ void func_02021cc0(Unk02022808 *a) {
         a->mUnk_5888.vfunc_0c();
     }
     func_02021830(a);
-    func_02026864(&a->mUnk_4dc0, 0x80, a->mUnk_e2b8);
+    func_02026864(a->mUnk_4dc0, 0x80, a->mUnk_e2b8);
     a->mUnk_0004.vfunc_04();
 }
