@@ -73,7 +73,7 @@ public:
     virtual void vfunc_29();
     virtual void vfunc_30();
     virtual void vfunc_31();
-    virtual void vfunc_32();
+    virtual s32 vfunc_32(u32 a);
     virtual void vfunc_33();
     virtual void vfunc_34();
     virtual void vfunc_35();
@@ -142,7 +142,7 @@ public:
     virtual void vfunc_98();
     virtual void vfunc_99();
     virtual void vfunc_100();
-    virtual void vfunc_101();
+    virtual Vec3 vfunc_101(s32 a);
     virtual void vfunc_102();
     virtual void vfunc_103();
     virtual void vfunc_104();

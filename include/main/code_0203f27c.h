@@ -30,6 +30,7 @@ struct Unk0203f27cD {
     /* 0x07 */ signed char mUnk_07;
     /* 0x08 */ u8 pad_08;
     /* 0x09 */ u8 mUnk_09;
+    /* 0x0a */ u16 mUnk_0a;
 };
 
 struct Unk0203f27cI {
@@ -94,6 +95,8 @@ struct Unk02042c50B {
     /* 0x20 */ u8 mUnk_20;
     /* 0x21 */ u8 mUnk_21;
     /* 0x22 */ u8 mUnk_22;
+    /* 0x23 */ u8 mUnk_23[0x2];
+    /* 0x25 */ u8 mUnk_25;
 };
 
 struct Unk02042c50C {

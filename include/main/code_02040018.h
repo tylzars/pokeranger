@@ -107,7 +107,9 @@ public:
     /* 1a10 */ Vec3 mUnk_1a10;
     /* 1a1c */ s32 mUnk_1a1c;
     /* 1a20 */ u16 mUnk_1a20;
-    /* 1a22 */ u8 pad_1a22[0xb];
+    /* 1a22 */ u8 pad_1a22[0x8];
+    /* 1a2a */ u8 mUnk_1a2a;
+    /* 1a2b */ u8 pad_1a2b[0x2];
     /* 1a2d */ u8 mUnk_1a2d;
     /* 1a2e */ u8 pad_1a2e[0x3a];
     /* 1a68 */ Unk0205f51cC *mUnk_1a68;

@@ -684,4 +684,3 @@ int func_02044854(int a);
 s32 func_0204487c(s32 a);
 int func_020446f0(int a, int b);
 void func_0203e924(UnkStruct_020346f0 *a);
-void func_02035630(UnkStruct_020346f0 *a);
