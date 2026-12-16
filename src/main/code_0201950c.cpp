@@ -377,10 +377,8 @@ u32 func_02019754(Unk020194b0 *a) {
     return 0;
 }
 
-// non-matching: regs: the pointer loaded from the data symbol is in r2 and the clamped value in r3 (r3 and r2 in the
-// other order); same size
 void func_020196dc(Unk020194b0 *a, u32 b) {
-    u64 s = (u64) (u32) a->mUnk_9d4 + b;
+    u64 s = (u64) ((u32) a->mUnk_9d4) + b;
     s32 n;
     Unk020f18ac *d;
     if (s > 0x7fffffff) {
@@ -395,8 +393,11 @@ void func_020196dc(Unk020194b0 *a, u32 b) {
         u32 v;
         if (e < 1) {
             e = 1;
-        } else if (e > d->mUnk_743c) {
-            e = d->mUnk_743c;
+        } else {
+            d = data_020f18ac;
+            if (e > d->mUnk_743c) {
+                e = d->mUnk_743c;
+            }
         }
         v = (d->mUnk_7438 + e)[-1].mUnk_0c;
         if (a->mUnk_9d4 >= v) {
@@ -440,14 +441,13 @@ Unk020f18acB *func_02019664(Unk020194b0 *a) {
     return d->mUnk_7438 + i - 1;
 }
 
-// non-matching: regs, order: the pointer loaded from the data symbol is in r2 and the first clamped value in r0 (r0 and
-// r1 for the pointer and the value, the pool loads in another order); same size
 void func_02019550(Unk020194b0 *a) {
-    s32 e = a->mUnk_9d8;
-    Unk020f18ac *d = data_020f18ac;
     u8 *p;
-    s32 f;
     Unk020f18acB *q;
+    s32 f;
+    s32 e;
+    Unk020f18ac *d = data_020f18ac;
+    e = a->mUnk_9d8;
     if (e < 1) {
         e = 1;
     } else if (e > d->mUnk_7434) {

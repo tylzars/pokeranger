@@ -20,8 +20,6 @@
 
 #pragma thumb on
 
-// non-matching: pool, order: the stores to mUnk_688 and mUnk_68c are at +0x60..+0x66 before the second division, not
-// after the +1 index load; the pool words shift by 4 bytes
 void func_02043764(UnkStruct_020346f0 *a, s32 b) {
     s32 c;
     s32 d;
@@ -44,7 +42,7 @@ void func_02043764(UnkStruct_020346f0 *a, s32 b) {
     if (b < 0) {
         b = -b;
     }
-    g = e - data_020df688[(((b << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    g = e - ((const s16 *) data_020df688)[(((b << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     a->mUnk_688 = c;
     a->mUnk_68c = d;
     a->mUnk_690 = g;

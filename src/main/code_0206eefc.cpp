@@ -3,12 +3,13 @@
 
 #pragma thumb off
 
-// non-matching: regs: the two flags are zeroed in r2 then r3, not r3 then r2
 void func_0206eefc(Unk020655e0C *a, Vec3 *b) {
-    Unk020655e0B *p = a->mUnk_00;
+    Unk020655e0B *p;
     int c;
     int d;
-    c = d = 0;
+    c = 0;
+    d = 0;
+    p = a->mUnk_00;
     if (p && p->mUnk_00 != 0) {
         d = 1;
     }

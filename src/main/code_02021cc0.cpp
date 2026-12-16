@@ -80,8 +80,6 @@ void func_02022078(Unk02022808 *a) {
     a->mUnk_e2b8++;
 }
 
-// non-matching: regs, sched: the ldrsh at +0x58 and +0x5c load the halfword at offset 0 first and offset 2 second, and
-// the two subtracts at +0x60 and +0x68 use r8 first and r7 second; 4 words
 void func_02021f0c(Unk02022808 *a, s32 b, s32 c, s32 d) {
     s32 r5 = 0;
     s32 r4 = a->mUnk_1000;
@@ -89,11 +87,11 @@ void func_02021f0c(Unk02022808 *a, s32 b, s32 c, s32 d) {
         if (a->mUnk_4c81 != 0) {
             a->mUnk_1000 = r5;
         } else if (r4 >= 0) {
-            s32 y = (s16) a->mUnk_0400[r4].mUnk_02;
             s32 x = (s16) a->mUnk_0400[r4].mUnk_00;
-            s32 v1 = c - y;
+            s32 y = (s16) a->mUnk_0400[r4].mUnk_02;
             s32 v2 = b - x;
-            r5 = FX_Sqrt((v1 * v1 + v2 * v2) << 12);
+            s32 v1 = c - y;
+            r5 = FX_Sqrt(v2 * v2 + v1 * v1 << 12);
             if (r5 >= d) {
                 if (a->mUnk_1000 < 127) {
                     a->mUnk_1000++;

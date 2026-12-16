@@ -40,8 +40,6 @@
 
 #pragma thumb on
 
-// non-matching: regs: the pointer parameter is in r5 and the first local in r4, not r4 and r5; the three byte-loaded
-// locals at +0x52..+0x5a use r4, r6, r7 where the order is r5, r7, r6; same size
 void func_0202e1d0(UnkStruct_020346f0 *a) {
     s32 x;
     Vec3 v;
@@ -69,12 +67,13 @@ void func_0202e1d0(UnkStruct_020346f0 *a) {
         s32 p = a->mUnk_4b8->mUnk_09;
         s32 q = a->mUnk_4b8->mUnk_0a;
         s32 k = a->mUnk_4b8->mUnk_0b;
+        z = k;
         if ((u32) func_020415d8(a) >= 2) {
             p = -p;
         }
-        x = (p + (a->mUnk_2b2 >> 8)) << 9;
-        y = (q - (a->mUnk_2b4 >> 8)) << 9;
-        z = k << 9;
+        x = p + (a->mUnk_2b2 >> 8) << 9;
+        y = q - (a->mUnk_2b4 >> 8) << 9;
+        z <<= 9;
         t = a->mUnk_4b8->mUnk_08;
         a->mUnk_354 = 0;
         a->mUnk_368 = t;
@@ -776,8 +775,6 @@ void func_0202f1f4(UnkStruct_020346f0 *a, Vec3 *b) {
     }
 }
 
-// non-matching: order: in the call with the Vec3 at sp+0x4, the load of the word at sp+0x20 comes before the add of
-// sp+0x4 into r0; two words swapped
 void func_0202f314(UnkStruct_020346f0 *a, Vec3 *b) {
     s32 k;
     Vec3 w;
@@ -788,6 +785,7 @@ void func_0202f314(UnkStruct_020346f0 *a, Vec3 *b) {
     s32 c;
     s32 *p;
     u16 *q;
+    Vec3 *d;
     switch (a->mUnk_61a) {
         case 0:
             func_02041724(a, 8);
@@ -802,25 +800,28 @@ void func_0202f314(UnkStruct_020346f0 *a, Vec3 *b) {
             a->mUnk_710 = *p;
             a->mUnk_61a = 1;
             break;
+
         case 1:
             if (func_020020d4(&a->mUnk_2a8, a->mUnk_38) != 0) {
                 func_02041724(a, 3);
                 a->mUnk_6a0 = a->mUnk_4b8->mUnk_28->mUnk_07;
                 a->mUnk_2be = 2;
                 t = func_02041078(a, func_020415d8(a));
-                e = t.y;
+                d = &t;
+                e = d->y;
                 func_020b1468(&w, 0, e, 0);
                 func_020375f0(a, &a->mUnk_564, func_020415d8(a), &w, 0);
                 a->mUnk_61c = 180;
                 a->mUnk_61a = 2;
             }
             break;
+
         case 2:
             m = func_02041324(a);
             p = &a->mUnk_710;
             *p = func_0204487c(*p - 428);
-            b->x = b->x + (-(m * (*p >= 0 ? data_020df688[(((*p << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                                          : -data_020df688[(((-*p << 16) / 0x6488 & 0xffff) >> 4) * 2])) >>
+            b->x = b->x + (-(m * ((*p >= 0) ? (data_020df688[(((*p << 16) / 0x6488 & 0xffff) >> 4) * 2])
+                                            : (-data_020df688[(((-(*p) << 16) / 0x6488 & 0xffff) >> 4) * 2]))) >>
                            12);
             c = a->mUnk_710;
             if (c < 0) {
@@ -846,6 +847,7 @@ void func_0202f314(UnkStruct_020346f0 *a, Vec3 *b) {
                 a->mUnk_61a = 3;
             }
             break;
+
         case 3:
             if (func_020020d4(&a->mUnk_2a8, a->mUnk_38) != 0) {
                 func_02042acc(a);

@@ -68,13 +68,13 @@ void func_0202e094(UnkStruct_020346f0 *a, Unk0202e094B *b) {
     }
 }
 
-// non-matching: size: the flag for the compare with a is set with movs r0, #1 and tested in r0, not r3; 4 bytes larger
 s32 func_0202dfa0(UnkStruct_020346f0 *a) {
     s32 n;
     Unk0206549c *p;
     s32 f;
     UnkStruct_020346f0 *z;
     s32 y;
+    u8 b;
     if ((a->mUnk_2bf & 1) == 0) {
         return 0;
     }
@@ -90,8 +90,11 @@ s32 func_0202dfa0(UnkStruct_020346f0 *a) {
     if (&data_020f44bc->mUnk_6f2c->mUnk_798 != 0) {
         for (p = data_020f44bc->mUnk_6f2c->mUnk_798.mUnk_00; p != 0; p = func_020655d8(p)) {
             if ((p->mUnk_44 & 1) != 0) {
-                f = (func_02007818(&p->mUnk_2c) != 0 ? (UnkStruct_020346f0 *) p->mUnk_2c.mUnk_00 : z) == a ? 1 : y;
-                if ((f != 0 && (p->mUnk_45 & 2) != 0) || (f == 0 && (p->mUnk_45 & 4) != 0)) {
+                f = (((func_02007818(&p->mUnk_2c) != 0) ? ((UnkStruct_020346f0 *) p->mUnk_2c.mUnk_00) : (z)) == a)
+                        ? (1)
+                        : (y);
+                b = p->mUnk_45;
+                if (f != 0 && (b & 2) != 0 || f == 0 && (b & 4) != 0) {
                     func_02064e58((u32 *) ((u8 *) a + 0x2b8));
                     n++;
                     if (func_01ffea60(p, (u8 *) a + 0x2c0) != 0) {

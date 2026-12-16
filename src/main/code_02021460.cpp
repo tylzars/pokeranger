@@ -162,43 +162,46 @@ static inline Vec3 func_02021460_inline() {
     return u;
 }
 
-// non-matching: frame, regs, order: the Vec3 local is at sp+0x58 (sp+0x54 there) and the pointer loaded from +0x6f2c is
-// kept in r4 across the call at slot 10 where it is loaded again there; the frame is 0x74 bytes, not 0x6c; the loops
-// use other registers; 158 words
 s32 func_02021460(Unk02022808 *a, Unk02022808B *b, s32 c) {
     Vec3 v;
     UnkStruct_020346f0 *l[10];
     UnkStruct_020346f0 *p;
-    s32 n = 0;
+    s32 n;
     s32 m;
     s32 i;
-    s32 j;
     s32 k;
+    Unk02022808B *f;
     v = func_02021460_inline();
-    for (p = data_020f44bc->mUnk_6f2c->vfunc_10()->mUnk_00; p != 0; p = p->mUnk_490) {
+    n = 0;
+    for (p = ((const Unk02003260F *) data_020f44bc)->mUnk_6f2c->vfunc_10()->mUnk_00; p != 0; p = p->mUnk_490) {
         if ((p->mUnk_418 & 16) != 0 && (p->mUnk_2bf & 1) != 0 && p->mUnk_636 == 0 && p->mUnk_639 == 0 &&
             func_020444cc(p) != 0) {
             Vec3 *q = p->vfunc_80();
-            s32 x = (q->x - v.x - 0x1000) >> 9;
-            s32 z = (q->z - q->y - v.z - 0x600) >> 9;
+            s32 x = q->x - v.x - 0x1000 >> 9;
+            s32 z = q->z - q->y - v.z - 0x600 >> 9;
             s32 h = 0;
             s32 e;
-            for (j = 0; j < c - 1; j++) {
-                if (func_01ffa668(x, z, -100, z, (s16) b[j].mUnk_00, (s16) b[j].mUnk_02, (s16) b[j + 1].mUnk_00,
-                                  (s16) b[j + 1].mUnk_02)) {
+            s32 d;
+            for (d = 0; d < c - 1; d++) {
+                f = (Unk02022808B *) (&b[d]);
+                if (func_01ffa668(x, z, -100, z, (s16) f->mUnk_00, (s16) f->mUnk_02, (s16) b[d + 1].mUnk_00,
+                                  (s16) b[d + 1].mUnk_02)) {
                     h++;
                 }
             }
+
             if ((h & 1) == 0) {
                 e = 0;
             } else {
                 h = 0;
-                for (j = 0; j < c - 1; j++) {
-                    if (func_01ffa668(x, z, x, -100, (s16) b[j].mUnk_00, (s16) b[j].mUnk_02, (s16) b[j + 1].mUnk_00,
-                                      (s16) b[j + 1].mUnk_02)) {
+                for (d = 0; d < c - 1; d++) {
+                    f = (Unk02022808B *) (&b[d]);
+                    if (func_01ffa668(x, z, x, -100, (s16) f->mUnk_00, (s16) f->mUnk_02, (s16) b[d + 1].mUnk_00,
+                                      (s16) b[d + 1].mUnk_02)) {
                         h++;
                     }
                 }
+
                 if ((h & 1) != 0) {
                     e = 1;
                 } else {
@@ -211,6 +214,7 @@ s32 func_02021460(Unk02022808 *a, Unk02022808B *b, s32 c) {
             }
         }
     }
+
     m = -1;
     for (i = 0; i < n; i++) {
         UnkStruct_020346f0 *r = l[i];
@@ -219,6 +223,7 @@ s32 func_02021460(Unk02022808 *a, Unk02022808B *b, s32 c) {
             func_02020ea8(a, r, n);
         }
     }
+
     if (n <= 0) {
         return 0;
     }

@@ -324,15 +324,13 @@ void func_0202857c(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e) {
     }
 }
 
-// non-matching: regs, sched: the first three loads use r6, r7 against r7, r6 and the stores to sp+4 .. sp+12 are
-// ordered differently
 void func_020284d4(Unk02028004 *a, Unk02027124C *b) {
-    Vec3 v;
+    s32 e;
+    s32 f;
     s32 d = b->mUnk_018;
     s32 c = b->mUnk_014;
-    s32 e;
     e = b->mUnk_01c[0].mUnk_54;
-    s32 f;
+    Vec3 v;
     if (func_020020d4(&b->mUnk_adc.mUnk_2a0, b->mUnk_adc.mUnk_30) == 0) {
         func_01ff8b04(&b->mUnk_adc);
     }

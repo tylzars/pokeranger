@@ -11,15 +11,13 @@ s32 func_0201f4e8() {
     return func_020c2300() != 0;
 }
 
-// non-matching: regs, sched: the 0 store value is in r1 and the end pointer in r2, with the `movs` after the end
-// pointer sum; the zero is in r2 and the end pointer in r1 with the `movs r2, #0` before it
 UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a) {
     Unk0201f3d0B *p = a->mUnk_30;
     Unk0201f3d0B *q = &a->mUnk_30[8];
     do {
         p->mUnk_0c = 0;
         p++;
-    } while (p != q);
+    } while (p != &a->mUnk_30[8]);
     return a;
 }
 

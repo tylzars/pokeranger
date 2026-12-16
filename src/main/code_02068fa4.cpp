@@ -179,40 +179,45 @@ void func_0206957c(Unk02068fa4 *p) {
     }
 }
 
-// non-matching: size, frame: 8 bytes larger; r6 is not saved (3 registers pushed, not 4, plus a 4-byte stack pad); the
-// shifted values and the table loads are scheduled in another order and use other registers in all three branches
 void func_020695b0(s32 a, s32 b, Vec3 *c) {
     s32 t;
     s32 m;
     s32 i;
-
+    s16 d;
+    s16 e;
+    s16 h;
+    s64 j;
     if (a < 0x800) {
-        t = ((s64) b * (a << 1) + 0x800) >> 12;
-        m = data_020df688[((t << 3) >> 4) * 2];
-        i = (((t << 6) & 0xffff) >> 4) * 2;
-        c->x = ((s64) data_020df688[i] * m + 0x800) >> 12;
-        c->y = ((s64) data_020df688[i + 1] * m + 0x800) >> 12;
+        t = (s64) b * (a << 1) + 0x800 >> 12;
+        m = data_020df688[(t << 3 >> 4) * 2];
+        i = ((t << 6 & 0xffff) >> 4) * 2;
+        e = data_020df688[i + 1];
+        j = (s64) data_020df688[i];
+        c->x = j * m + 0x800 >> 12;
+        c->y = (s64) e * m + 0x800 >> 12;
         c->z = t;
         return;
     }
     if (a < 0xc00) {
-        s32 u = 0x1000 - ((a - 0x800) << 2);
-        s32 f = (((s64) u << 18) + 0x800) >> 12;
-        s32 g = ((s64) f * b + 0x800) >> 12;
-        m = data_020df688[((b << 3) >> 4) * 2];
-        i = (((0x40000 - f + g) & 0xffff) >> 4) * 2;
-        c->x = ((s64) data_020df688[i] * m + 0x800) >> 12;
-        c->y = ((s64) data_020df688[i + 1] * m + 0x800) >> 12;
+        s32 u = 0x1000 - (a - 0x800 << 2);
+        s32 f = ((s64) u << 18) + 0x800 >> 12;
+        s32 g = (s64) f * b + 0x800 >> 12;
+        m = data_020df688[(b << 3 >> 4) * 2];
+        i = ((0x40000 - f + g & 0xffff) >> 4) * 2;
+        d = data_020df688[i];
+        h = data_020df688[i + 1];
+        c->x = (s64) d * m + 0x800 >> 12;
+        c->y = (s64) h * m + 0x800 >> 12;
         c->z = b;
         return;
     }
     {
-        s32 u = (a - 0x3000) & ~3;
+        s32 u = a - 0x3000 & ~3;
         s32 f;
-        i = (((u << 6) & 0xffff) >> 4) * 2;
-        m = data_020df688[((b << 3) >> 4) * 2];
-        f = ((s64) m * data_020df688[i] + 0x800) >> 12;
-        c->x = ((s64) f * (0x1000 - u) + 0x800) >> 12;
+        i = ((u << 6 & 0xffff) >> 4) * 2;
+        m = data_020df688[(b << 3 >> 4) * 2];
+        f = (s64) m * data_020df688[i] + 0x800 >> 12;
+        c->x = (s64) f * (0x1000 - u) + 0x800 >> 12;
         c->y = 0;
         c->z = b;
     }

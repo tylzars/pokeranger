@@ -242,27 +242,37 @@ s32 func_02001cc4(Unk020f187c *a) {
     return 0;
 }
 
-// non-matching: order: the last compare at +0x64 branches with beq to the return of 1 instead of bne to the return of
-// 1, with the return of 0 swapped
 s32 func_02001c50(Unk020f187c *a) {
+    u32 c;
     if (a->mUnk_78 == 0) {
         Unk02001c50B b = data_020dc698;
         switch (func_020b33e8(a->mUnk_7c, &b)) {
             case 0:
                 a->mUnk_78 = 2;
                 return 0;
+
             case 2:
                 a->mUnk_78 = 1;
                 return 1;
+
             case 6:
                 return 5;
+
             case 4:
                 return 4;
+
             default:
                 return 5;
         }
     }
-    return a->mUnk_78 == 2 ? 0 : 1;
+    c = a->mUnk_78;
+    switch (c) {
+        case 2:
+            return 0;
+
+        default:
+            return 1;
+    }
 }
 
 void func_02001c34(Unk020f187c *a) {

@@ -32,14 +32,17 @@ s32 func_020585a8(Unk02058450E *a, Unk02058450D *b) {
     return v;
 }
 
-// non-matching: size: the and with -0x1000 is computed once; the Abs result uses r3, not r0; 12 bytes smaller
 s32 func_02058668(s32 a, s32 b) {
     s32 t = b - (b & -0x1000);
-    if ((t < 0 ? -t : t) < 0x200) {
+    u32 c;
+    if (((t < 0) ? (-t) : (t)) < 0x200) {
+        c = b;
+        c = (u32) (c & -0x1000);
         if (t > 0) {
-            b = (b & -0x1000) + 0x200;
+            c += 0x200;
+            b = c;
         } else {
-            b = (b & -0x1000) - 0x200;
+            b = c - 0x200;
         }
     }
     return b;

@@ -13,15 +13,29 @@
 #include "main/code_02041954.h"
 #include "main/code_0204186c.h"
 
-// non-matching: frame, regs, order: the three-word copy from the offset-12 member loads r2, r1, r0 first then stores to
-// the stack; here it loads and stores one word at a time with r1 as the base
 void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
     u8 f = a->mUnk_66a;
     s32 v = 0;
     u16 g = a->mUnk_618;
-    s32 h1, h2, h3, h4, h5, h6, h7, h8, h9, h10;
-    Vec3 t1, t2, t3, t4, t5, t6, t7;
+    s32 h1;
+    s32 h2;
+    s32 h3;
+    s32 h4;
+    s32 h5;
+    s32 h6;
+    s32 h7;
+    s32 h8;
+    s32 h9;
+    s32 h10;
+    Vec3 t1;
+    Vec3 t2;
+    Vec3 t3;
+    Vec3 t4;
+    Vec3 t5;
+    Vec3 t6;
+    Vec3 t7;
     Vec3 *w;
+    Vec3 d;
     switch (b & 0x67ffff) {
         case 0x400: {
             s32 h = func_0203f224(a, 14);
@@ -33,6 +47,7 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             }
             break;
         }
+
         case 0x2: {
             if (a->mUnk_677 != 0) {
                 break;
@@ -59,6 +74,7 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             func_02043054(a, c->mUnk_46);
             break;
         }
+
         case 0x10: {
             if (a->mUnk_623 != 0) {
                 break;
@@ -92,6 +108,7 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             func_0203fd6c(a, 60);
             break;
         }
+
         case 0x100: {
             if (a->mUnk_623 != 0) {
                 break;
@@ -125,6 +142,7 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             func_0203fd6c(a, 61);
             break;
         }
+
         case 0x800: {
             h5 = func_0203f224(a, 5);
             if (f != 0 || h5 == 0) {
@@ -151,6 +169,7 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             func_0203fd6c(a, 63);
             break;
         }
+
         case 0x1000: {
             h4 = func_0203f224(a, 6);
             if (f != 0 || h4 == 0) {
@@ -171,7 +190,7 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
                 func_02065688(c);
             }
             if (c != 0) {
-                w = (Vec3 *) &c->mUnk_0c;
+                w = (Vec3 *) (&c->mUnk_0c);
                 t1 = *w;
                 func_020b144c(&a->mUnk_6b0, &t1);
                 a->mUnk_2be = 0;
@@ -179,6 +198,7 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             }
             break;
         }
+
         case 0x4: {
             h9 = func_0203f224(a, 10);
             if (f != 0 || h9 == 0 || c == 0) {
@@ -205,6 +225,7 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             }
             break;
         }
+
         case 0x200: {
             if (g == 68) {
                 break;
@@ -218,14 +239,16 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             if (func_020655e0(c) == 0) {
                 func_02065688(c);
             }
-            w = (Vec3 *) &c->mUnk_0c;
-            t5 = *w;
+            w = (Vec3 *) (&c->mUnk_0c);
+            d = *w;
+            t5 = d;
             t4 = *func_020b1344(&t5, 0x4000);
             func_020b144c(&a->mUnk_6b0, &t4);
             a->mUnk_2be = 0;
             func_0203fd6c(a, 68);
             break;
         }
+
         case 0x20: {
             if (a->mUnk_676 != 0) {
                 break;
@@ -260,6 +283,7 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             func_0203fd6c(a, 69);
             break;
         }
+
         case 0x80: {
             h2 = func_0203f224(a, 2);
             if (f != 0 || h2 == 0) {
@@ -287,6 +311,7 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             func_0203fd6c(a, 64);
             break;
         }
+
         case 0x2000: {
             h1 = func_0203f224(a, 7);
             if (f != 0 || h1 == 0) {
@@ -310,20 +335,26 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             func_0203fd6c(a, 62);
             break;
         }
+
         case 0x8:
+
         case 0x20000:
+
         case 0x40000:
             switch (b & 0x67ffff) {
                 case 8:
                     v = func_0203f224(a, 11);
                     break;
+
                 case 0x20000:
                     v = func_0203f224(a, 17);
                     break;
+
                 case 0x40000:
                     v = func_0203f224(a, 18);
                     break;
             }
+
             if (f != 0 || v == 0) {
                 break;
             }
@@ -338,6 +369,7 @@ void func_0203ea1c(UnkStruct_020346f0 *a, u32 b, Unk020655e0 *c) {
             a->mUnk_2be = 0;
             func_0203fd6c(a, 71);
             break;
+
         default:
             v = func_0203f224(a, 0);
             if (f != 0 || v == 0) {

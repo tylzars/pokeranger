@@ -26,8 +26,8 @@
 
 #pragma thumb on
 
-// non-matching: size: the call result is copied to r1 before the add of the saved value at +0x6c; 4 bytes larger
 int func_0203ce74(UnkStruct_020346f0 *a) {
+    s32 f;
     if (func_020043d8(a) == 0) {
         int b = a->vfunc_13();
         s32 c = a->vfunc_99();
@@ -35,9 +35,12 @@ int func_0203ce74(UnkStruct_020346f0 *a) {
             Vec3 d = func_020160c0(&data_020f18ac->mUnk_60dc[b], c);
             s32 e = a->mUnk_4b8->mUnk_08;
             s32 g = e / 2;
-            if (func_02044678(&d, e + g) == 0) {
+            f = 0;
+            f = (s32) (f + e);
+            f += g;
+            if (func_02044678(&d, f) == 0) {
                 a->vfunc_74(&d);
-                func_0200702c((Unk02007010 *) &a->mUnk_08, &d);
+                func_0200702c((Unk02007010 *) (&a->mUnk_08), &d);
                 func_02016048(&data_020f18ac->mUnk_60dc[b], c);
                 return 1;
             }

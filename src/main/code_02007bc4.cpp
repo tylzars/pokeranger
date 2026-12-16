@@ -14,8 +14,6 @@ s32 UnkStruct_02007bc4::func_02008878() {
     return 1;
 }
 
-// non-matching: regs: the smull uses r0, r1 as inputs and r2, r1 as result, not r1, r0 and r3, r2; the adds and adc
-// follow
 s32 UnkStruct_02007bc4::func_02008744(Vec3 *param_1) {
     mUnk_65c = 0;
     func_0200dc84(this);
@@ -32,14 +30,14 @@ s32 UnkStruct_02007bc4::func_02008744(Vec3 *param_1) {
     a.y = 0;
     s32 m = VEC_Mag(&a);
     s32 q = (mUnk_62c->mUnk_be << 9) / 3600;
-    s64 r = (s64) (m * 2) * q;
-    mUnk_664 = FX_Sqrt((s32) ((r + 0x800) >> 12));
+    s64 r = (s64) (m << 1) * q;
+    mUnk_664 = FX_Sqrt((s32) (r + 0x800 >> 12));
     mUnk_724 = param_1->x;
     mUnk_728 = param_1->y;
     mUnk_72c = param_1->z;
     mUnk_708 = mUnk_664;
     Unk02003260L *l = mUnk_62c;
-    s32 c = ((l->mUnk_be << 9) / 3600) * 2;
+    s32 c = (l->mUnk_be << 9) / 3600 * 2;
     s32 d = (l->mUnk_c4 << 9) / 3600;
     if (d >= c) {
         mUnk_70c = c;

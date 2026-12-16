@@ -52,14 +52,13 @@ s32 func_02011824(UnkStruct_02007bc4 *a, Vec3 *b) {
     return 1;
 }
 
-// non-matching: size: 4 bytes smaller; the load of the value at sp+0x38 uses r4 and is reused after the join, not
-// reloaded into r0 at each use; the compare at the end of the loop uses r0 and r1 swapped
 s32 func_0201194c(UnkStruct_02007bc4 *a) {
     Vec3 v0;
     Vec3 v1;
     Vec3 v2;
     Vec3 v3;
     Vec3 *p = a->vfunc_130();
+    Vec3 *b;
     v0.x = p->x;
     v0.y = p->y;
     v0.z = p->z;
@@ -74,6 +73,7 @@ s32 func_0201194c(UnkStruct_02007bc4 *a) {
             break;
         }
     }
+
     v2.x = v0.x;
     v2.y = v0.y;
     v2.z = v0.z;
@@ -84,7 +84,8 @@ s32 func_0201194c(UnkStruct_02007bc4 *a) {
             break;
         }
     }
-    v0.x = (v1.x + v2.x) >> 1;
+
+    v0.x = v1.x + v2.x >> 1;
     v3.x = v0.x;
     v3.y = v0.y;
     v3.z = v0.z;
@@ -96,6 +97,7 @@ s32 func_0201194c(UnkStruct_02007bc4 *a) {
             break;
         }
     }
+
     s32 g = v0.z & -0x1000;
     v0.z = g;
     Vec3 v4 = v0;
@@ -121,6 +123,7 @@ s32 func_0201194c(UnkStruct_02007bc4 *a) {
                 v5.z -= 0x1000;
             }
         }
+
         v5.z -= 0x1000;
         if (v5.z < v4.z) {
             v5.z = v4.z;
@@ -130,7 +133,8 @@ s32 func_0201194c(UnkStruct_02007bc4 *a) {
         a->mUnk_728 = r->y;
         a->mUnk_72c = r->z;
     } else {
-        a->mUnk_724 = v4.x;
+        b = (Vec3 *) (&v4);
+        a->mUnk_724 = b->x;
         a->mUnk_728 = v4.y;
         a->mUnk_72c = v4.z;
     }

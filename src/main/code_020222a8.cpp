@@ -18,8 +18,6 @@
 
 #pragma thumb off
 
-// non-matching: regs: in the second copy loop the value r4 - 1 is in r9 and the element address from the mla in r8; r8
-// and r9 are the other way round (+0x18c, +0x1a0, +0x1b4, +0x1c0, +0x1e0, +0x1f0); 7 words
 void func_020225a0(Unk02022808 *a) {
     s32 r4;
     s32 r8;
@@ -28,6 +26,7 @@ void func_020225a0(Unk02022808 *a) {
     s32 k;
     s32 d;
     s32 m;
+    s32 b;
     if (a->mUnk_1000 < 0) {
         return;
     }
@@ -45,12 +44,13 @@ void func_020225a0(Unk02022808 *a) {
         for (i = 1; i <= a->mUnk_1000; i++) {
             a->mUnk_0400[i - 1].mUnk_00 = a->mUnk_0400[i].mUnk_00;
             a->mUnk_0400[i - 1].mUnk_02 = a->mUnk_0400[i].mUnk_02;
-            *(Unk02003260W *) &a->mUnk_0400[i - 1].mUnk_04 = *(Unk02003260W *) &a->mUnk_0400[i].mUnk_04;
+            *((Unk02003260W *) (&a->mUnk_0400[i - 1].mUnk_04)) = *((Unk02003260W *) (&a->mUnk_0400[i].mUnk_04));
             a->mUnk_0400[i - 1].mUnk_14 = a->mUnk_0400[i].mUnk_14;
         }
+
         a->mUnk_0400[0].mUnk_14 = 0;
-        a->mUnk_55c0.x = ((s16) a->mUnk_0400[0].mUnk_00 - 128) << 5;
-        a->mUnk_55c0.y = ((s16) a->mUnk_0400[0].mUnk_02 - 96) << 5;
+        a->mUnk_55c0.x = (s16) a->mUnk_0400[0].mUnk_00 - 128 << 5;
+        a->mUnk_55c0.y = (s16) a->mUnk_0400[0].mUnk_02 - 96 << 5;
         func_0200702c(&a->mUnk_5888, &a->mUnk_55c0);
         a->mUnk_1000--;
     } else {
@@ -62,16 +62,21 @@ void func_020225a0(Unk02022808 *a) {
             a->mUnk_e2b4 += t;
             d = r8 - FX_DivS32(a->mUnk_1008, a->mUnk_100c);
         }
-        m = k - 1;
+
+        m = k;
+        m -= 1;
         for (j = 1; j <= a->mUnk_1000 - m; j++) {
             a->mUnk_0400[j - 1].mUnk_00 = a->mUnk_0400[j + m].mUnk_00;
             a->mUnk_0400[j - 1].mUnk_02 = a->mUnk_0400[j + m].mUnk_02;
-            *(Unk02003260W *) &a->mUnk_0400[j - 1].mUnk_04 = *(Unk02003260W *) &a->mUnk_0400[j + m].mUnk_04;
+            b = j;
+            b += m;
+            *((Unk02003260W *) (&a->mUnk_0400[j - 1].mUnk_04)) = *((Unk02003260W *) (&a->mUnk_0400[b].mUnk_04));
             a->mUnk_0400[j - 1].mUnk_14 = a->mUnk_0400[j + m].mUnk_14;
         }
+
         a->mUnk_0400[0].mUnk_14 = 0;
-        a->mUnk_55c0.x = ((s16) a->mUnk_0400[0].mUnk_00 - 128) << 5;
-        a->mUnk_55c0.y = ((s16) a->mUnk_0400[0].mUnk_02 - 96) << 5;
+        a->mUnk_55c0.x = (s16) a->mUnk_0400[0].mUnk_00 - 128 << 5;
+        a->mUnk_55c0.y = (s16) a->mUnk_0400[0].mUnk_02 - 96 << 5;
         func_0200702c(&a->mUnk_5888, &a->mUnk_55c0);
         a->mUnk_1000 -= k;
     }

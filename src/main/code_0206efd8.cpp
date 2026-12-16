@@ -3,12 +3,10 @@
 
 #pragma thumb off
 
-// non-matching: regs: the two flags are zeroed in r2 then ip, not ip then r2
 BOOL func_0206efd8(Unk020655e0C *a) {
-    int c;
-    int b;
+    int c = 0;
+    int b = 0;
     Unk020655e0B *p = a->mUnk_00;
-    c = b = 0;
     if (p && p->mUnk_00 != 0) {
         b = 1;
     }

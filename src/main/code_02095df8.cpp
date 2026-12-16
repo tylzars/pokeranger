@@ -4,8 +4,6 @@
 
 #pragma thumb off
 
-// non-matching: size: the byte-compare loop uses r4 and r3 for its two pointers and r2 for its counter, not fp, r4
-// and r3; mov r2, #0 sits inside the list loop, not once before it with a mov r3, r2 per pass; 4 bytes smaller
 Unk02095ff4B *func_02095e3c(Unk02095df8 *a, signed char *b, s32 c, u32 d) {
     Unk02095d48B *f;
     s32 e = 0;
@@ -14,7 +12,6 @@ Unk02095ff4B *func_02095e3c(Unk02095df8 *a, signed char *b, s32 c, u32 d) {
     signed char *p;
     signed char *q;
     u32 i;
-
     if (c == 0x100) {
         if (a->func_v0() != 0) {
             e = 1;
@@ -22,11 +19,7 @@ Unk02095ff4B *func_02095e3c(Unk02095df8 *a, signed char *b, s32 c, u32 d) {
     }
     f = 0;
     if (b != 0) {
-        if (e != 0) {
-            f = a->mUnk_08;
-        } else {
-            f = a->mUnk_04;
-        }
+        f = (e != 0) ? (a->mUnk_08) : (a->mUnk_04);
         for (; f != 0; f = f->mUnk_1c) {
             p = f->mUnk_10;
             if (p == b) {
@@ -35,10 +28,11 @@ Unk02095ff4B *func_02095e3c(Unk02095df8 *a, signed char *b, s32 c, u32 d) {
             if (p != 0 && f->mUnk_08 == d) {
                 q = b;
                 for (i = 0; i < d; i++) {
-                    if (*p++ != *q++) {
+                    if (*(p++) != *(q++)) {
                         break;
                     }
                 }
+
                 if (i == d) {
                     break;
                 }

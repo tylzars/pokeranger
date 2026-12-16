@@ -2,8 +2,6 @@
 
 #pragma thumb off
 
-// non-matching: size: the product at +0x138 is `mul r2, r1, r0` then `asr r3, r2, #1` where it is `mul r0, r1, r0`
-// then `asr r3, r0, #1` (+0x13c); the later words shift, 4 bytes larger
 void func_020205ac(Unk02022808 *a, s32 b, s32 c) {
     s32 d;
     s32 e;
@@ -15,12 +13,14 @@ void func_020205ac(Unk02022808 *a, s32 b, s32 c) {
                 ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x178))->func_v2(0x62);
             }
             break;
+
         case 1:
             if (((UnkStruct_020b7ac8 *) ((u8 *) a + 0x178))->func_v7(0x6d) != 0) {
                 ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x178))->func_v4(10);
                 ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x178))->func_v2(0x6d);
             }
             break;
+
         default:
             if (((UnkStruct_020b7ac8 *) ((u8 *) a + 0x178))->func_v7(1) != 0) {
                 ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x178))->func_v4(10);
@@ -28,6 +28,7 @@ void func_020205ac(Unk02022808 *a, s32 b, s32 c) {
             }
             break;
     }
+
     ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x178))->func_v10(b - 0x80);
     d = a->mUnk_4c88 - b;
     if (d < 0) {
@@ -37,12 +38,12 @@ void func_020205ac(Unk02022808 *a, s32 b, s32 c) {
     if (e < 0) {
         e = -e;
     }
-    f = ((d + e) * 3) >> 1;
-    a->mUnk_4c88 = b;
-    a->mUnk_4c8c = c;
+    f = (d + e) * 3 >> 1;
     if (f > 30) {
         f = 30;
     }
+    a->mUnk_4c88 = b;
+    a->mUnk_4c8c = c;
     a->mUnk_4c90 += f;
     if (a->mUnk_4c90 > 0x3ff) {
         a->mUnk_4c90 = 0x3ff;

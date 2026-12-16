@@ -151,15 +151,13 @@ void func_0200ded8(Unk02040018E *a, Vec3 *b, s32 c) {
     }
 }
 
-// non-matching: size: the five instructions after the first strbeq are movne, strbne, ldrhne, subne, strhne;
-// a bxeq lr after the strbeq and then unpredicated mov, strb, ldrh, sub, strh (4 bytes more)
 void func_0200e0d8(UnkStruct_02007bc4 *a) {
-    if (a->mUnk_610 == 0) {
+    if (a->mUnk_610 != 0) {
+        a->mUnk_60e = 1;
+        a->mUnk_610 = a->mUnk_610 - 1;
+    } else {
         a->mUnk_60e = 0;
-        return;
     }
-    a->mUnk_60e = 1;
-    a->mUnk_610 = a->mUnk_610 - 1;
 }
 
 void func_0200e108(UnkStruct_02007bc4 *a) {

@@ -4,15 +4,15 @@
 
 #pragma thumb on
 
-// non-matching: regs: in the three second adds/strb/ldrb/strb groups after the load of data_020f1878 the base is in r2
-// and the first address in r1, where the base is in r1 and the first address in r2
 Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
     s32 k;
     s32 i;
     UnkStruct_0204774c *q;
     UnkStruct_020f1878 *d;
     Unk02001af4 *t;
-
+    Unk02001af4 *b;
+    Unk02001af4 *e;
+    Unk02001af4 *f;
     switch (c->mUnk_00) {
         case 3:
             a->mUnk_2f4 = 1;
@@ -31,6 +31,7 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
             a->mUnk_330 = 0;
             c++;
             break;
+
         case 4:
             if (c->mUnk_02 == 7) {
                 a->mUnk_330 = c->mUnk_04;
@@ -44,10 +45,12 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
             }
             c++;
             break;
+
         case 5:
             a->mUnk_336 = c->mUnk_04;
             c++;
             break;
+
         case 6:
             if (c->mUnk_02 == 9) {
                 a->mUnk_2ef = 1;
@@ -60,14 +63,18 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
                 a->mUnk_2f1 = 1;
             }
             break;
+
         case 7:
+
         case 8:
             func_020a71a4(a, c->mUnk_00, c->mUnk_02, c->mUnk_04, c->mUnk_08, c->mUnk_0c);
             c++;
             break;
+
         case 10:
             c++;
             break;
+
         case 11:
             if (c->mUnk_02 == 16) {
                 a->mUnk_2eb = 1;
@@ -85,12 +92,13 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
             }
             c++;
             break;
+
         case 15:
             if (c->mUnk_02 == 16) {
                 a->mUnk_2ed = 1;
                 k = c->mUnk_04;
                 if (k <= 0) {
-                    k = *(u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_000] * 0x9f0 + 0x60d8);
+                    k = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_000] * 0x9f0 + 0x60d8));
                 }
                 func_02070884(data_020f4724, k);
                 func_02070878(data_020f4724, k);
@@ -99,17 +107,18 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
             } else if (c->mUnk_02 == 91) {
                 k = c->mUnk_04;
                 if (k == 0) {
-                    k = *(u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x60d8);
+                    k = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x60d8));
                 }
                 func_02070878(data_020f4724, k);
             } else if (c->mUnk_02 == 76) {
                 k = c->mUnk_04;
                 if (k == 0) {
-                    k = *(u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x60d0);
+                    k = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x60d0));
                 }
                 func_02070884(data_020f4724, k);
             }
             c++;
+
         case 2:
             if (c->mUnk_02 != 21 && c->mUnk_02 != 9 && c->mUnk_02 != 10) {
                 if (c->mUnk_02 == 22) {
@@ -130,7 +139,9 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
             }
             c++;
             break;
+
         case 23:
+
         case 24:
             i = c->mUnk_00 - 22;
             if (c->mUnk_02 == 66) {
@@ -144,6 +155,7 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
             }
             c++;
             break;
+
         case 21:
             if (c->mUnk_02 == 17) {
                 data_020f1878->mUnk_1c.mUnk_00 = 1;
@@ -151,10 +163,11 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
             } else if (c->mUnk_02 == 16) {
                 d = data_020f1878;
                 t = &d->mUnk_1c;
-                t->mUnk_01 = d->mUnk_1c.mUnk_00 = 0;
+                t->mUnk_01 = (d->mUnk_1c.mUnk_00 = 0);
                 d = data_020f1878;
                 t = &d->mUnk_54;
-                t->mUnk_01 = d->mUnk_54.mUnk_00 = 0;
+                f = t;
+                t->mUnk_01 = (f->mUnk_00 = 0);
             } else if (c->mUnk_02 == 80) {
                 data_020f1878->mUnk_1c.mUnk_01 = 1;
                 data_020f1878->mUnk_54.mUnk_01 = 1;
@@ -163,10 +176,11 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
                 func_0200188c(data_020f1878, 0);
                 d = data_020f1878;
                 t = &d->mUnk_1c;
-                t->mUnk_01 = d->mUnk_1c.mUnk_00 = 0;
+                t->mUnk_01 = (d->mUnk_1c.mUnk_00 = 0);
                 d = data_020f1878;
                 t = &d->mUnk_54;
-                t->mUnk_01 = d->mUnk_54.mUnk_00 = 0;
+                e = t;
+                t->mUnk_01 = (e->mUnk_00 = 0);
             } else if (c->mUnk_02 == 61) {
                 a->mUnk_2e7 = 1;
                 a->mUnk_2e8 = 1;
@@ -174,13 +188,15 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
                 func_02001870(data_020f1878, c->mUnk_04);
                 d = data_020f1878;
                 t = &d->mUnk_1c;
-                t->mUnk_01 = d->mUnk_1c.mUnk_00 = 0;
+                t->mUnk_01 = (d->mUnk_1c.mUnk_00 = 0);
                 d = data_020f1878;
                 t = &d->mUnk_54;
-                t->mUnk_01 = d->mUnk_54.mUnk_00 = 0;
+                b = t;
+                t->mUnk_01 = (b->mUnk_00 = 0);
             }
             c++;
             break;
+
         case 28:
             if (c->mUnk_02 == 77) {
                 data_020f18c8->vfunc_84(c->mUnk_08, c->mUnk_0c);
@@ -189,6 +205,7 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
             }
             c++;
             break;
+
         case 29:
             if (c->mUnk_02 == 79) {
                 while ((c - 1)->mUnk_00 != 3) {
@@ -196,6 +213,7 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
                 }
             }
             break;
+
         case 31:
             if (c->mUnk_02 == 16) {
                 a->mUnk_318->func_v72(0);
@@ -204,6 +222,7 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
             }
             c++;
             break;
+
         case 32:
             if (c->mUnk_02 == 16) {
                 a->mUnk_318->func_v76(1);
@@ -213,6 +232,7 @@ Unk020a7828C *func_020a86a0(UnkStruct_020a7828 *a, Unk020a7828C *c) {
             c++;
             break;
     }
+
     return c;
 }
 

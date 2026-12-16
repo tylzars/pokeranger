@@ -216,8 +216,6 @@ void UnkStruct_02005fe8::func_v2(s32 a) {
     mUnk_0c = (s32) (((s64) s * 0x155 + 0x800) >> 12);
 }
 
-// non-matching: regs: in the case that tests mask 2 the byte at +4 is loaded into r2 and copied to r1, where r1 and r2
-// are used the other way round (the ands, cmp, orrs and strb at +0xf2..+0x110)
 void func_02006c08(UnkStruct_0200568c *a) {
     Unk020065d0A *p = a->mUnk_47c;
     if (p == 0) {
@@ -240,12 +238,15 @@ void func_02006c08(UnkStruct_0200568c *a) {
         switch (e[q->mUnk_00].mUnk_00) {
             case 0:
                 break;
+
             case 1:
                 q->mUnk_01 = r->mUnk_01;
                 break;
+
             case 2:
                 q->mUnk_03 = q->mUnk_00;
                 break;
+
             case 3:
                 if ((q->mUnk_04 & 0x10) != 0) {
                     if (q->mUnk_02 == 1) {
@@ -263,31 +264,36 @@ void func_02006c08(UnkStruct_0200568c *a) {
                     q->mUnk_00 = q->mUnk_03;
                 }
                 break;
+
             case 4:
                 q->mUnk_00 = r->mUnk_01;
                 q->mUnk_04 = q->mUnk_04 | 8;
                 break;
+
             case 5: {
                 Unk020b60f8 *o = func_02006fb8(&a->mUnk_008);
                 Unk02007048B *g = a->mUnk_008.mUnk_30;
-                u16 *d = (u16 *) (*(u32 *) &g->mUnk_0c->mUnk_00 + r->mUnk_01 * 32);
+                u16 *d = (u16 *) (*((u32 *) (&g->mUnk_0c->mUnk_00)) + r->mUnk_01 * 32);
                 u32 j;
                 for (j = 0; j < 16; j++) {
                     d[j] = ((u16 *) g->mUnk_0c->mUnk_00)[(r->mUnk_02 << 4) + j];
                 }
+
                 DC_FlushRange(d, 32);
                 func_020b5f7c(o, g->mUnk_0c->mUnk_00, g->mUnk_0c->mUnk_04);
                 break;
             }
+
             case 6:
                 if ((q->mUnk_04 & 2) != 0) {
                     q->mUnk_00 = 0;
                     q->mUnk_04 = q->mUnk_04 | 8;
                 } else {
-                    q->mUnk_04 = q->mUnk_04 | 4;
+                    q->mUnk_04 |= 4;
                 }
                 break;
         }
+
         if ((q->mUnk_04 & 4) != 0) {
             return;
         }

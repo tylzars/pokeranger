@@ -13,14 +13,15 @@
 
 #pragma thumb on
 
-// non-matching: regs: the add after the mul is adds r1, r3, r0 against adds r1, r0, r3
 void func_020355a4(UnkStruct_020346f0 *a) {
+    s32 g;
     if (a->mUnk_714 == 0) {
         a->mUnk_710 = a->mUnk_710 + 1;
         s32 b = a->mUnk_4b8->mUnk_24->mUnk_0a;
         s32 c = (s16) a->mUnk_88;
-        s32 d = ((a->mUnk_710 >> 2) & 1) != 0 ? 1 : -1;
-        a->mUnk_88 = b * d + c;
+        s32 d = ((a->mUnk_710 >> 2 & 1) != 0) ? (1) : (-1);
+        g = b * d;
+        a->mUnk_88 = g + c;
         s32 e = a->mUnk_3b0;
         s32 f = a->mUnk_3a8;
         a->mUnk_84 = f;
