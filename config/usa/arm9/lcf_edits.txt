@@ -1953,4 +1953,17 @@ alias func_02008a84 _ZN18UnkStruct_02007bc413func_02008a84Eiiii 0
 alias func_02008ab8 _ZN18UnkStruct_02007bc413func_02008ab8Ev 0
 alias func_02008ac0 _ZN18UnkStruct_02007bc413func_02008ac0Ev 0
 alias func_02008ae4 _ZN18UnkStruct_02007bc413func_02008ae4Ev 0
+
+alias _Z13func_02020130Pvi func_02020130 0
+alias _Z13func_02020150Pvi func_02020150 0
+alias _Z13func_0202017cPvi func_0202017c 0
+alias _Z13func_0204f810Pvi func_0204f810 0
+alias _Z13func_0204f8ccPvi func_0204f8cc 0
+alias _Z13func_0204f90cPvi func_0204f90c 0
+alias _Z13func_0204f930Pvii func_0204f930 0
+alias _Z13func_020502bcPvi func_020502bc 0
+alias _Z13func_02050318Pvii func_02050318 0
+alias _Z13func_020a54eciii func_020a54ec 0
+alias func_0209d900 _Z13func_0209d900P18UnkStruct_020a2fb4 0
+alias func_0209dfa0 _Z13func_0209dfa0P18UnkStruct_020a2fb4i 0
 alias data_020f1694 SDK_OVERLAY_DIGEST_END 0

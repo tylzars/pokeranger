@@ -4434,8 +4434,8 @@ func_0209ced4 kind:function(thumb,size=0x84) addr:0x0209ced4
 func_0209cf58 kind:function(thumb,size=0x7c) addr:0x0209cf58
 _Z13func_0209cfd4P18UnkStruct_020a2fb4i kind:function(thumb,size=0x92c) addr:0x0209cfd4
 .L_0209d8da kind:label(thumb) addr:0x0209d8da local
-func_0209d900 kind:function(thumb,size=0x6a0) addr:0x0209d900
-func_0209dfa0 kind:function(thumb,size=0x6d4) addr:0x0209dfa0
+_Z13func_0209d900P18UnkStruct_020a2fb4 kind:function(thumb,size=0x6a0) addr:0x0209d900
+_Z13func_0209dfa0P18UnkStruct_020a2fb4i kind:function(thumb,size=0x6d4) addr:0x0209dfa0
 func_0209e674 kind:function(thumb,size=0xb34) addr:0x0209e674
 .L_0209f16a kind:label(thumb) addr:0x0209f16a
 .L_0209f17a kind:label(thumb) addr:0x0209f17a local

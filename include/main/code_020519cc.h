@@ -330,4 +330,4 @@ u8 *func_02057210(s32 a);
 Unk02096248B *func_02059a24(Unk02096248B *a, UnkStruct_020519cc *b, u8 *c, Unk020519ccB *d);
 Unk020519ccL *func_0205e488(UnkStruct_020519cc *a, Unk020519ccB *b);
 Unk02096248B *func_0205ed54(Unk02096248B *a, UnkStruct_020519cc *b);
-void func_0204f90c(UnkStruct_020519cc *a, s32 b);
+void func_0204f90c(void *a, s32 b);

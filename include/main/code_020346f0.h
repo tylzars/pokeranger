@@ -50,8 +50,8 @@ public:
     virtual void vfunc_1();
     virtual void vfunc_2();
     virtual void vfunc_3();
-    virtual void vfunc_4();
-    virtual void vfunc_5();
+    virtual void vfunc_4(s32 a, s32 b);
+    virtual void vfunc_5(s32 a, s32 b);
     virtual void vfunc_6();
     virtual void vfunc_7();
     virtual void vfunc_8();
@@ -59,12 +59,12 @@ public:
     virtual void vfunc_10();
     virtual void vfunc_11();
     virtual void vfunc_12();
-    virtual void vfunc_13();
+    virtual void vfunc_13(s32 a, s32 b, s32 c);
     virtual void vfunc_14();
-    virtual void vfunc_15();
+    virtual void vfunc_15(s32 a, s32 b, Unk02003260A *c, s32 d, s32 e);
     virtual s32 vfunc_16(s32 a, s32 b, s32 c, s32 d);
     virtual s32 vfunc_17(s32 a, s32 b, s32 c, s32 d);
-    virtual void vfunc_18();
+    virtual void vfunc_18(s32 a, s32 b, s32 c);
     virtual void vfunc_19();
     virtual void vfunc_20();
     virtual void vfunc_21();
@@ -104,8 +104,8 @@ public:
     virtual void vfunc_55();
     virtual void vfunc_56();
     virtual void vfunc_57();
-    virtual void vfunc_58();
-    virtual void vfunc_59();
+    virtual void vfunc_58(s32 a, s32 b);
+    virtual s32 vfunc_59(s32 a);
     virtual void vfunc_60(s32 a, s32 b);
     virtual void vfunc_61();
     virtual void vfunc_62(s32 a, s32 b);

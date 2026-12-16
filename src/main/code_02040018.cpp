@@ -104,7 +104,7 @@ int func_020401ec(UnkStruct_020346f0 *a) {
     if (o->vfunc_65(0) != 0) {
         return 0;
     }
-    if (x->mUnk_2f8->vfunc_30() < 60) {
+    if (((Unk02040018O *) x->mUnk_2f8)->vfunc_30() < 60) {
         return 1;
     }
     if (x->mUnk_686 == 0) {
