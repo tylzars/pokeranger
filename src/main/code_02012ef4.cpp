@@ -20,7 +20,7 @@
 #include "main/code_0200f000.h"
 #include "main/code_02012000.h"
 #include "main/code_02058000.h"
-#include "main/code_02016000.h"
+#include "main/code_02015cb4.h"
 #include "main/code_02005400.h"
 #include "main/code_020050cc.h"
 #include "main/code_02004f14.h"
@@ -187,7 +187,7 @@ Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c) {
                 }
             } else {
                 if (b->mUnk_08 == 4) {
-                    func_02016ea4((u8 *) data_020f18ac + 0x60dc + a->mUnk_558 * 0x1340);
+                    func_02016ea4(&data_020f18ac->mUnk_60dc[a->mUnk_558]);
                 }
                 for (i = 0; i < 3; i++) {
                     if ((s32) a->mUnk_554 == data_020dc730[i * 2]) {

@@ -824,9 +824,9 @@ Unk02017a30 *func_02014b78(Unk02017a30 *a) {
         p->mUnk_14 = 0;
         p->mUnk_1c = 0;
         p->mUnk_20 = 0;
-        p->mUnk_2c = 0;
-        p->mUnk_28 = p->mUnk_2c;
-        p->mUnk_24 = p->mUnk_28;
+        p->mUnk_24.z = 0;
+        p->mUnk_24.y = p->mUnk_24.z;
+        p->mUnk_24.x = p->mUnk_24.y;
         func_02017fd0((Unk02017fd0 *) p);
         p++;
     } while (p != &a->mUnk_24[24]);

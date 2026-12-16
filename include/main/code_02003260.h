@@ -361,7 +361,7 @@ struct Unk02003260A {
     virtual void vfunc_88();
     virtual void vfunc_8c();
     virtual void vfunc_90();
-    virtual void vfunc_94();
+    virtual s32 vfunc_94(Vec3 *a, s32 b);
     virtual void vfunc_98(Vec3 *a, s32 *b);
     virtual void vfunc_9c();
     virtual void vfunc_a0();
