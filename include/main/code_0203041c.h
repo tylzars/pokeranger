@@ -10,6 +10,7 @@
 #include "main/code_02041078.h"
 #include "main/code_02042d84.h"
 #include "main/code_02067cc0.h"
+#include "main/code_0202c42c.h"
 
 class UnkStruct_0203041cE {
 public:
@@ -69,5 +70,4 @@ Vec3 func_020447c0(s32 a);
 void func_0203fe78(UnkStruct_020346f0 *a);
 void func_02041de0(UnkStruct_020346f0 *a);
 void func_02040eb0(UnkStruct_020346f0 *a);
-int func_0202c42c(void *a, int b);
 int func_02043d44(UnkStruct_020346f0 *a);

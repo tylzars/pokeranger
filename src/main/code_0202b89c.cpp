@@ -4,15 +4,13 @@
 
 #pragma thumb off
 
-// non-matching: regs: the load of mUnk_1a at +0x18 and the compare at +0x50 use r1, not r3; the load of mUnk_08 at
-// +0x44 uses r0, not r1
 void func_0202b89c(Unk0202b89c *a, u32 b) {
     u16 c = a->mUnk_14;
     if ((c & 0x400) == 0) {
         u16 d = a->mUnk_1a;
         u16 e = d != 0 ? d : a->mUnk_04->mUnk_04->mUnk_04;
         if (a->mUnk_04 != 0 && (c & 0x40) == 0 && a->mUnk_08 != 0 && d != e) {
-            func_0201c970(data_020f18bc);
+            func_0201c970((Unk0201c9c4 *) data_020f18bc, (Unk020b5214B **) a->mUnk_08);
             a->mUnk_08 = 0;
         }
         if (a->mUnk_08 == 0) {

@@ -69,7 +69,7 @@ UnkStruct_0201ea2c::UnkStruct_0201ea2c() {
     func_0202aab8(q + 0x5a78, 0x4000);
     func_020a5ec8((u8 *) this + 0xc850);
     data_020f18b0 = (Unk0201a5c8 *) ((u8 *) this + 0xc9a4);
-    func_0202c47c((u8 *) this + 0xce9c);
+    func_0202c47c((Unk020f398c *) ((u8 *) this + 0xce9c));
     func_02090c44((u8 *) this + 0xceac);
     func_020b0838((u8 *) this + 0xcec0);
     func_020a92d8((u8 *) this + 0xced4);
@@ -104,7 +104,7 @@ UnkStruct_0201ea2c::~UnkStruct_0201ea2c() {
     func_020a92b4((u8 *) this + 0xced4);
     func_020b0820((u8 *) this + 0xcec0);
     func_02090c28((u8 *) this + 0xceac);
-    func_0202c454((u8 *) this + 0xce9c);
+    func_0202c454((Unk020f398c *) ((u8 *) this + 0xce9c));
     data_020f18b0 = NULL;
     func_020a5e8c((u8 *) this + 0xc850);
     *(void **) ((u8 *) this + 0x6dd8) = data_020e60a4;

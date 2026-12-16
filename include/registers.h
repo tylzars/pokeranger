@@ -84,6 +84,7 @@
 #define reg_G3_DIF_AMB (*(vu32 *) 0x040004c0)
 #define reg_G3_SPE_EMI (*(vu32 *) 0x040004c4)
 #define reg_G3_LIGHT_VECTOR (*(vu32 *) 0x040004c8)
+#define reg_G3_LIGHT_COLOR (*(vu32 *) 0x040004cc)
 #define reg_G3_BEGIN_VTXS (*(vu32 *) 0x04000500)
 #define reg_G3_END_VTXS (*(vu32 *) 0x04000504)
 #define reg_G3_SWAP_BUFFERS (*(vu32 *) 0x04000540)

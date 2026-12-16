@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-Unk0202c330 **func_0202c35c() {
+Unk0202c330 **func_0202c35c(Unk0202c330 *a) {
     return (Unk0202c330 **) ((u8 *) data_020f3988 + 4);
 }
 

@@ -6,6 +6,7 @@
 #include "main/code_02017fd0.h"
 #include "main/code_02017af0.h"
 #include "main/unk_types.h"
+#include "main/code_0202c42c.h"
 
 struct Unk02040018E;
 
@@ -26,4 +27,3 @@ s32 func_0201795c(Unk02017a30 *a);
 s32 func_02017984(Unk02017a30 *a);
 
 // Declared here until the code that defines it is added.
-BOOL func_0202c43c(Unk020f398c *a, s32 b);

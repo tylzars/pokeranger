@@ -9,4 +9,4 @@ struct Unk020f39bc {
 
 extern Unk020f39bc data_020f39bc[];
 
-void *func_02044af8();
+void *func_02044af8(u32 a);

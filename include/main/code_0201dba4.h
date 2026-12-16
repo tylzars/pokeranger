@@ -23,6 +23,7 @@
 #include "main/code_0201f8d4.h"
 #include "main/code_020201cc.h"
 #include "main/code_02029284.h"
+#include "main/code_0202c42c.h"
 
 void func_0201ef40();
 void func_0201eec4(Unk0201e8d0C *a);
@@ -71,7 +72,6 @@ void func_020a5b24(void *a);
 void func_020a92b4(void *a);
 void func_020b0820(void *a);
 void func_02090c28(void *a);
-void func_0202c454(void *a);
 void func_020a5e8c(void *a);
 extern u8 data_020e59f4[];
 extern u8 data_020e60a4[];
@@ -80,7 +80,6 @@ extern u8 data_020e6108[];
 extern u8 data_020e6094[];
 
 void func_020a5ec8(void *a);
-void func_0202c47c(void *a);
 void func_02090c44(void *a);
 void func_020b0838(void *a);
 void func_020a92d8(void *a);
