@@ -37,7 +37,8 @@ struct Unk0203f27cI {
 };
 
 struct Unk0203f27cE {
-    /* 0x00 */ u8 pad_00[0x7];
+    /* 0x00 */ u16 mUnk_00;
+    /* 0x02 */ u8 pad_02[0x5];
     /* 0x07 */ u8 mUnk_07;
     /* 0x08 */ u8 pad_08;
     /* 0x09 */ u8 mUnk_09;

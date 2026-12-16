@@ -1,4 +1,5 @@
 #include "main/code_020a2fb4.h"
+#include "main/code_0206be10.h"
 #include "main/code_020d93b4.h"
 
 s32 func_020a2fb4(UnkStruct_020a2fb4 *p) {
@@ -376,7 +377,7 @@ s32 func_020a3b44(UnkStruct_020a2fb4 *p) {
                     func_0206f048(&g2, func_0206a390(f, e, (UnkStruct_020346f0 *) u, &m, 0, &n, (u16) a, 0, 0, 6));
                 }
             } else {
-                func_0206be10(f, u);
+                func_0206be10((Unk020698d4 *) f, (s32) u);
             }
         }
     }

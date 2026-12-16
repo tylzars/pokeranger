@@ -8,4 +8,4 @@ struct Unk02064694 {
     /* 0x08 */ Unk020b4f84 mUnk_08;
 };
 
-u8 *func_02064694(Unk02064694 *a, s32 b);
+u8 *func_02064694(Unk02064694 *a, u8 *b);

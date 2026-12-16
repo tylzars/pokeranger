@@ -122,4 +122,3 @@ s32 func_02003128(UnkStruct_02003b30 *a, s32 b);
 s32 func_0205687c(void *a, s32 b);
 Vec3 func_02050244(void *a, s32 b);
 s32 func_020501e4(void *a, s32 b);
-void func_0206be10(void *a, UnkStruct_020a2fb4B *b);

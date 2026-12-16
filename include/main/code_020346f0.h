@@ -138,7 +138,7 @@ public:
     virtual void vfunc_1();
     virtual int vfunc_2();
     virtual void vfunc_3();
-    virtual void vfunc_4();
+    virtual int vfunc_4();
     virtual void vfunc_5();
     virtual void vfunc_6();
     virtual int vfunc_7();
@@ -214,7 +214,7 @@ public:
     virtual void vfunc_77();
     virtual void vfunc_78();
     virtual void vfunc_79();
-    virtual void vfunc_80();
+    virtual Vec3 *vfunc_80();
     virtual void vfunc_81();
     virtual void vfunc_82();
     virtual void vfunc_83();
