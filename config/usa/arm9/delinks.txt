@@ -1908,8 +1908,16 @@ src/main/code_02047c6c.cpp:
     .text       start:0x02047c6c end:0x0204917c
 
 // provisional: file name and boundaries
+src/main/code_0204917c.cpp:
+    .text       start:0x0204917c end:0x02049e1c
+
+// provisional: file name and boundaries
 src/main/code_02049e1c.cpp:
     .text       start:0x02049e1c end:0x0204a378
+
+// provisional: file name and boundaries
+src/main/code_0204a378.cpp:
+    .text       start:0x0204a378 end:0x0204ac28
 
 // provisional: file name and boundaries
 src/main/code_0204ac68.cpp:

@@ -99,7 +99,7 @@ UnkStruct_02049e1c::UnkStruct_02049e1c(Unk0204efa8A *a)
     } while (q != &mUnk_1bc8[8]);
     Unk02049e1cD *q2 = mUnk_1c48;
     do {
-        q2->mUnk_00 = 0;
+        q2->mUnk_00.mUnk_00 = 0;
         q2++;
     } while (q2 != &mUnk_1c48[8]);
     mUnk_1ca8 = 0;

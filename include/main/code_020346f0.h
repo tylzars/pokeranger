@@ -184,7 +184,7 @@ public:
     virtual void vfunc_42();
     virtual void vfunc_43(s32 a, s32 b);
     virtual void vfunc_44(s32 a, s32 b);
-    virtual void vfunc_45();
+    virtual void vfunc_45(s32 a, s32 b);
     virtual void vfunc_46();
     virtual void vfunc_47();
     virtual void vfunc_48();

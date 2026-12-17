@@ -18,3 +18,4 @@ void func_0204eac0(UnkStruct_02049e1c *a, s32 b);
 void func_0204eae8(UnkStruct_02049e1c *a, s32 b, s32 c, s32 d, s32 e);
 void func_0204eb14(UnkStruct_02049e1c *a, s32 b, s32 c, s32 d, s32 e);
 int func_0204eb40(UnkStruct_02049e1c *a);
+void func_0204eb94(UnkStruct_02049e1c *a);
