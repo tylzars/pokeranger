@@ -169,7 +169,7 @@ UnkStruct_02049e1c::UnkStruct_02049e1c(Unk0204efa8A *a)
                 mUnk_1bc8[e].mUnk_0e = 0;
             }
         }
-        func_020648bc(mUnk_19b0.mUnk_0028, data_020e6ee8);
+        func_020648bc(mUnk_19b0.mUnk_0024.mUnk_04, data_020e6ee8);
     }
     {
         Vec3 w = {0, 0, 0};

@@ -285,7 +285,6 @@ public:
     /* 001e */ u16 mUnk_001e;
     /* 0020 */ Unk02048accH *mUnk_0020;
     /* 0024 */ Unk0206f078 mUnk_0024;
-    /* 0028 */ Unk02064824 *mUnk_0028;
 };
 
 class UnkStruct_020519cc : public UnkStruct_0205399c, public Unk020519ccP {

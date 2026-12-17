@@ -13,6 +13,7 @@
 #include "main/code_020a5d28.h"
 #include "code_020c1b28.h"
 #include "main/code_02044948.h"
+#include "main/code_02065784.h"
 
 struct Unk02092d04E;
 class UnkStruct_020346f0;
@@ -61,7 +62,7 @@ struct UnkStruct_020f44bc_2 {
     virtual void vfunc_14();
     virtual void vfunc_15();
     virtual void vfunc_16();
-    virtual void vfunc_17();
+    virtual Vec3 *vfunc_17();
     virtual void vfunc_18();
     virtual void vfunc_19();
     virtual void vfunc_20();
@@ -130,7 +131,9 @@ struct UnkStruct_020f44bc_2 {
     virtual void vfunc_83();
     /* 04 */ u8 pad_04[0x794];
     /* 798 */ Unk0206549cB mUnk_798;
-    /* 79c */ u8 mUnk_79c[0x1214];
+    /* 79c */ u8 mUnk_79c[0x11ac];
+    /* 1948 */ Unk02065784 mUnk_1948;
+    /* 197c */ u8 pad_197c[0x34];
     /* 19b0 */ Unk020698d4 mUnk_19b0;
     /* 19cc */ u8 pad_19cc[0x1c];
     /* 19e8 */ struct Unk02022808 *mUnk_19e8;

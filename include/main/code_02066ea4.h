@@ -20,7 +20,10 @@ struct Unk02066ea4 : public Unk02007354 {
     /* 03c */ u32 mUnk_3c;
     /* 040 */ s32 mUnk_40;
     /* 044 */ s32 mUnk_44;
-    /* 048 */ s32 mUnk_48;
+    union {
+        /* 048 */ s32 mUnk_48;
+        /* 048 */ u16 mUnk_48_h[2];
+    };
     /* 04c */ s32 mUnk_4c;
     /* 050 */ Vec3 mUnk_50;
     /* 05c */ Vec3 mUnk_5c;

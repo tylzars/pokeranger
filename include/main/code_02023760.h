@@ -8,13 +8,9 @@
 #include "main/code_0206a318.h"
 #include "main/code_02027124.h"
 #include "main/code_0206b98c.h"
-
-void func_0206e1d4(Unk020655e0B *a, Vec3 *b, u32 c);
-s32 func_0206ea58(Unk020655e0C *a);
-s32 func_0206e9e0(Unk020655e0C *a);
-s32 func_0206e968(Unk020655e0C *a);
-void func_0206ead0(Unk020655e0C *a, Vec3 *b);
-Vec3 *func_0206ebb0(Unk020655e0C *a);
+#include "main/code_0206df10.h"
+#include "main/code_0206e888.h"
+#include "main/code_0206eb40.h"
 
 void func_02023760(Unk02022808 *a);
 void func_02023c5c(Unk02022808 *a, s32 b, s32 c);

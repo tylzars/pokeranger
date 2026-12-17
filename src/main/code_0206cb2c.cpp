@@ -36,7 +36,7 @@ void func_0206cba4(Unk020655e0B *a) {
     ((UnkStruct_0206cb2c *) a)->func_v2();
     r = 0;
     if (a->mUnk_358 != 0) {
-        a->mUnk_332 = a->mUnk_358->mUnk_15 | (a->mUnk_358->mUnk_16 << 5) | (a->mUnk_358->mUnk_17 << 10);
+        a->mUnk_332 = a->mUnk_358->mUnk_15[0] | (a->mUnk_358->mUnk_15[1] << 5) | (a->mUnk_358->mUnk_15[2] << 10);
         if (func_0206f1c8(a->mUnk_358) == 0) {
             a->mUnk_358 = 0;
         }
@@ -86,7 +86,7 @@ void func_0206ccd0(Unk020655e0B *a) {
 void func_0206cd50(Unk020655e0B *a) {
     func_0206e29c(a);
     if (a->mUnk_330 != 0xffff) {
-        func_0206fa4c((Unk0206fa4c *) data_020f4720, a->mUnk_330);
+        func_0206fa4c(data_020f4720, a->mUnk_330);
     }
     if (a->mUnk_2fe != 0) {
         func_0206cdc0(a, a->mUnk_2fe, 0);

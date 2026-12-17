@@ -17,6 +17,7 @@
 #include "main/code_02043e5c.h"
 #include "main/code_02044948.h"
 #include "main/code_020075cc.h"
+#include "main/code_0206e888.h"
 
 class Unk02040018C;
 struct Unk02003260A;
@@ -406,4 +407,3 @@ int func_02044aa0(int a);
 Vec3 func_0205683c(Unk02040018E **a);
 Unk02040018F func_020567c4(Unk02040018E **a, Vec3 *b);
 Unk02040018G *func_02094888(Unk02003260A *a, Unk02040018R *b, Unk02040018E *c);
-void func_0206e8b8(void *a, int b);

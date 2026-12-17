@@ -25,11 +25,10 @@
 #include "main/code_02022808.h"
 #include "fixed_vector_math.h"
 #include "main/code_02066774.h"
-
-// Declared here until the code that defines them is added.
-void func_0206f520(Unk0206f4cc *a, Unk020519ccH *b);
-void func_0206fa00(s32 a);
-u8 func_0206e634(s32 a);
+#include "main/code_0206e34c.h"
+#include "main/code_0206f520.h"
+#include "main/code_0206fa00.h"
+#include "main/code_02066ef0.h"
 
 s32 func_0206ca98(s32 a);
 void func_0206c838(Unk020655e0B *a, s32 b);

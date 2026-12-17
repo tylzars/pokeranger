@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/unk_types.h"
+#include "main/code_0206fa70.h"
 #include "main/code_0206b158.h"
 #include "main/code_0206b98c.h"
 #include "main/code_020b63a0.h"
@@ -10,6 +11,9 @@
 #include "main/code_02028004.h"
 #include "main/code_02065670.h"
 #include "main/code_02066774.h"
+#include "main/code_0206e888.h"
+#include "main/code_0206eb40.h"
+#include "main/code_0206efac.h"
 
 struct Unk02024a4c;
 
@@ -122,8 +126,7 @@ struct Unk02022808 {
     /* 0x0178 */ u8 mUnk_0178[0x20];
     /* 0x0198 */ Unk02022808G mUnk_0198;
     /* 0x019c */ u8 pad_019c[0x5c];
-    /* 0x01f8 */ u8 mUnk_01f8;
-    /* 0x01f9 */ u8 pad_01f9[0x207];
+    /* 0x01f8 */ Unk0206fa94 mUnk_01f8;
     /* 0x0400 */ Unk02022808B mUnk_0400[128];
     /* 0x1000 */ s32 mUnk_1000;
     /* 0x1004 */ s32 mUnk_1004;
@@ -214,14 +217,8 @@ void func_01ff9f88(Unk02022808 *a, Unk02022808B *b, s32 c, s32 d);
 }
 
 // Declared here until the code that defines them is added.
-Vec3 *func_0206ebb0(Unk020655e0C *a);
-s32 func_0206ea58(Unk020655e0C *a);
-s32 func_0206efac(Unk020655e0C *a);
-void func_0206e888(Unk020655e0C *a);
 void func_02020550(Unk02022808 *a);
 void func_02020764(Unk02022808 *a);
 void func_020205ac(Unk02022808 *a, s32 b, s32 c);
-void func_0206fa94(u8 *a);
-s32 func_0206fab8(u8 *a);
 
 void func_02022808(Unk02022808 *a);

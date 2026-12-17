@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02003260.h"
 #include "main/code_020b2bfc.h"
 #include "main/code_02053f40.h"
 #include "main/code_02053f70.h"
@@ -8,6 +9,9 @@
 #include "main/code_0205399c.h"
 #include "main/code_02067a20.h"
 #include "main/code_020b20e8.h"
+#include "main/code_0206f0a8.h"
+#include "main/code_0206f4cc.h"
+#include "main/code_0206fa4c.h"
 
 struct Unk02048accH : public Unk020b2bfc {
     static void *operator new(unsigned long a) {
@@ -79,25 +83,21 @@ struct Unk02048accD {
     /* 0x10 */ Unk02048accL *mUnk_10;
 };
 
-struct Unk02048accJ {
+struct Unk02048accJ : public Unk0206f0a8 {
     Unk02048accJ();
     ~Unk02048accJ();
-
-    /* 0x00 */ u8 pad_00[0x14];
 };
 
 struct Unk02048accE {
     Unk02048accE();
     ~Unk02048accE();
 
-    /* 0x00 */ u8 pad_00[0xc];
+    /* 0x00 */ Unk0206fa4c mUnk_00[3];
 };
 
-struct Unk02048accF {
+struct Unk02048accF : public Unk0206f4cc {
     Unk02048accF();
     ~Unk02048accF();
-
-    /* 0x00 */ u8 pad_00[0xe8];
 };
 
 class Unk02003260F : public UnkStruct_0205399c {

@@ -54,7 +54,7 @@ typedef struct Unk0206a944 {
     /* 00 */ Unk0206549cB *mUnk_00;
     /* 04 */ Unk0206a318B *mUnk_04;
     /* 08 */ Unk020655e0B *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ Unk020655e0B *mUnk_0c;
     /* 10 */ u8 pad_10[0xa];
     /* 1a */ u16 mUnk_1a;
     /* 1c */ u8 pad_1c[2];

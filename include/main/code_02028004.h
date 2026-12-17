@@ -5,6 +5,7 @@
 class Unk02022808M;
 class Unk02022808N;
 #include "main/code_02007048.h"
+#include "main/code_0206fa70.h"
 #include "main/code_020346f0.h"
 #include "main/code_02007010.h"
 #include "main/code_02007354.h"
@@ -70,7 +71,7 @@ struct Unk02028d70 {
 
 // Declared here until the code that defines them is added.
 s32 func_020b117c(u32 *a, u32 *b);
-void func_0206fb14(u8 *a);
+void func_0206fb14(Unk0206fa94 *a);
 void func_02002970(void *a);
 void func_0202904c(Unk02028d70 *a);
 void func_02029078(Unk02028d70 *a);
