@@ -2,14 +2,9 @@
 
 #include "types.h"
 #include "main/code_02092d04.h"
-
-struct Unk02091280A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
+#include "main/code_02058084.h"
 
 // Declared here until the code that defines them is added.
-void func_02058298(u8 *a, Unk02040018E *b, Unk02091280A *c, Unk0204fc00B *d);
 void func_02095240(Unk02092d04B *a, s32 b, s32 c, Unk02092d04 *d);
 void func_020951d8(Unk02092d04B *a, s32 b);
 void func_020937bc(Unk02092d04 *a);

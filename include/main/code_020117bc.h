@@ -13,6 +13,7 @@
 #include "code_020c1734.h"
 #include "fixed_vector_math_4.h"
 #include "code_020c1b28.h"
+#include "main/code_02058510.h"
 
 struct Unk020117bcA {
     /* 0x00 */ u16 mUnk_00;
@@ -35,4 +36,3 @@ s32 func_02012310(UnkStruct_02007bc4 *a);
 
 // Declared here until the code that defines them is added.
 s32 func_0201233c(UnkStruct_02007bc4 *a);
-s32 func_02058510(void *a, Vec3 *b, s32 c);

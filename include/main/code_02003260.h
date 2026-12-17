@@ -12,6 +12,8 @@
 #include "main/code_020075cc.h"
 #include "main/code_02046e8c.h"
 #include "main/code_020079b0.h"
+#include "main/code_02058450.h"
+#include "main/code_0204fc00.h"
 
 struct Unk020dc6ac {
     /* 0x00 */ u16 mUnk_00;
@@ -299,6 +301,32 @@ struct Unk02012ef4B {
     virtual void vfunc_24(u8 *a);
 };
 
+class Unk02003260Y {
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0c();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1c();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+    virtual Vec3 vfunc_28(Vec3 *a);
+    virtual void vfunc_2c();
+    virtual void vfunc_30();
+    virtual void vfunc_34();
+    virtual void vfunc_38();
+    virtual s32 vfunc_3c();
+    virtual s32 vfunc_40(s32 a);
+    virtual void vfunc_44();
+    virtual void vfunc_48();
+    virtual s32 vfunc_4c(s32 a);
+    virtual s32 vfunc_50(s32 a);
+    virtual s32 vfunc_54(s32 a);
+};
+
 struct Unk02003260C {
     virtual void vfunc_00();
     virtual void vfunc_04();
@@ -386,7 +414,10 @@ struct Unk02003260C {
     virtual void vfunc_14c();
     /* 0x04 */ u8 pad_04[0x4];
     /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ u8 pad_0c[0x1914];
+    /* 0x0c */ Unk02058450D mUnk_0c;
+    /* 0x14 */ u8 pad_14[0x340];
+    /* 0x354 */ Unk02058450M *mUnk_354;
+    /* 0x358 */ u8 pad_358[0x15c8];
     /* 0x1920 */ Unk02003260G mUnk_1920;
     /* 0x1928 */ u8 pad_1928[0xbc];
     /* 0x19e4 */ Unk02059db8E *mUnk_19e4;
@@ -400,6 +431,10 @@ struct Unk02003260C {
     /* 0x1a33 */ u8 mUnk_1a33[0x31];
     /* 0x1a64 */ s32 mUnk_1a64;
     /* 0x1a68 */ Unk02003260N *mUnk_1a68;
+    /* 0x1a6c */ u8 mUnk_1a6c[0x74];
+    /* 0x1ae0 */ Unk02003260Y *mUnk_1ae0;
+    /* 0x1ae4 */ u8 mUnk_1ae4[0x4];
+    /* 0x1ae8 */ Unk0204fc00B *mUnk_1ae8;
 };
 
 struct Unk02003260A {

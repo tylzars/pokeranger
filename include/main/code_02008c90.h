@@ -10,6 +10,10 @@
 #include "main/code_020519cc.h"
 #include "main/code_02064a28.h"
 #include "main/code_02056824.h"
+#include "main/code_02057214.h"
+#include "main/code_02058084.h"
+#include "main/code_02058510.h"
+#include "main/code_020586a8.h"
 
 struct Unk02009520 {
     /* 0x00 */ s32 mUnk_00;
@@ -22,20 +26,12 @@ extern UnkStruct_T data_020dcd5b[];
 extern UnkStruct_T data_020dcd5c[];
 extern UnkStruct_T data_020dcd5d[];
 extern UnkStruct_T data_020dcd66[];
-s32 func_02058360(void *a, Vec3 *b);
-s32 func_02058338(Vec3 *a);
 void func_0200cd7c(UnkStruct_02007bc4 *a);
 Vec3 func_01ff91f0(UnkStruct_02007bc4 *a);
-s32 func_02058540(void *a, Vec3 *b, u32 c);
 s32 func_01ffbab0(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
 s32 func_01ffbe68(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
-s32 func_0205768c(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
-s32 func_02057738(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
-s32 func_020587ec(void *a);
-void func_020587e8(void *a);
 void func_01ffc46c(Vec3 *a, void *b);
 s32 func_01ffc51c(void *a, Vec3 *b, Vec3 *c);
-s32 func_0205777c(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
 s32 func_02013f80();
 
 s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);

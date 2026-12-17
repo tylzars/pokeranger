@@ -2,15 +2,12 @@
 
 #include "types.h"
 
+struct Unk02003260C;
+struct Unk0204fc00B;
+
 struct Unk02058450D {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-};
-
-struct Unk02058450G {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ Unk02058450D *mUnk_0c;
-    /* 10 */ u8 pad_10[4];
 };
 
 struct Unk02058450M {
@@ -26,12 +23,29 @@ struct Unk02058450A {
     /* 0014 */ u8 pad_0014[0x340];
     /* 0354 */ Unk02058450M *mUnk_0354;
     /* 0358 */ u8 pad_0358[0x1790];
-    /* 1ae8 */ Unk02058450G *mUnk_1ae8;
+    /* 1ae8 */ Unk0204fc00B *mUnk_1ae8;
+};
+
+struct Unk02058450R {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 mUnk_09;
+    /* 0a */ u8 pad_0a[2];
 };
 
 struct Unk02058450E {
-    /* 00 */ u8 pad_00[0x44];
-    /* 44 */ Unk02058450A *mUnk_44;
+    /* 00 */ u8 pad_00[8];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 pad_14[4];
+    /* 18 */ Vec3 mUnk_18;
+    /* 24 */ u8 pad_24[0x20];
+    /* 44 */ Unk02003260C *mUnk_44;
+    /* 48 */ u8 pad_48[4];
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ Unk02058450R mUnk_50[1];
 };
 
 s32 func_02058450(Unk02058450E *a, Unk02058450D *b);

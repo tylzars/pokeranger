@@ -431,7 +431,7 @@ s32 func_0209149c(Unk02092d04 *a) {
 // non-matching: regs: the object pointer is in r5 where r7, the first local in r4 where r6, the pointer loaded from
 // data_020f44bc in r7 where r4, the loop counter in r6 where r5, the four div results in r9/r8/r7/r6 where r5/r4/r9/r8
 s32 func_02091280(Unk02092d04 *a) {
-    Unk02040018E *r6;
+    Unk02003260C *r6;
     if ((a->mUnk_418 & 4) != 0) {
         return 0;
     }
@@ -439,7 +439,7 @@ s32 func_02091280(Unk02092d04 *a) {
         return 0;
     }
     if (a->mUnk_494 != 0 && a->mUnk_494->mUnk_23 == 1) {
-        r6 = a->mUnk_2f8;
+        r6 = (Unk02003260C *) a->mUnk_2f8;
         if (r6 == 0) {
             Unk02003260F *g = data_020f44bc;
             Vec3 *v = a->vfunc_76();
@@ -447,7 +447,7 @@ s32 func_02091280(Unk02092d04 *a) {
             for (i = 0; i < 4; i++) {
                 if (g->mUnk_6f1c[i] != 0) {
                     if (g->mUnk_6f1c[i]->vfunc_34(v) != 0) {
-                        r6 = (Unk02040018E *) g->mUnk_6f1c[i];
+                        r6 = g->mUnk_6f1c[i];
                         goto found;
                     }
                 }
@@ -465,8 +465,8 @@ s32 func_02091280(Unk02092d04 *a) {
             s32 z1;
             s32 j;
             s32 k;
-            a->mUnk_648 = a->mUnk_494->mUnk_24;
-            a->mUnk_64c = a->mUnk_494->mUnk_28;
+            a->mUnk_648.mUnk_00 = a->mUnk_494->mUnk_24;
+            a->mUnk_648.mUnk_04 = a->mUnk_494->mUnk_28;
             p = a->mUnk_494;
             x0 = (w.x + (p->mUnk_2e << 9)) / 0x1000;
             x1 = (w.x + (p->mUnk_30 << 9)) / 0x1000;
@@ -485,7 +485,7 @@ s32 func_02091280(Unk02092d04 *a) {
         }
         {
             Unk0204fc00B *n;
-            Unk02091280A s;
+            Unk02058450D s;
             for (n = a->mUnk_644; n != 0; n = n->mUnk_04) {
                 s.mUnk_00 = n->mUnk_08;
                 s.mUnk_04 = n->mUnk_0a;

@@ -2048,28 +2048,60 @@ src/main/code_02056854.cpp:
     .text       start:0x02056854 end:0x020568dc
 
 // provisional: file name and boundaries
+src/main/code_020568dc.cpp:
+    .text       start:0x020568dc end:0x020569d0
+
+// provisional: file name and boundaries
 src/main/code_020569d0.cpp:
     .text       start:0x020569d0 end:0x02057210
+
+// provisional: file name and boundaries
+src/main/code_02057210.cpp:
+    .text       start:0x02057210 end:0x02057214
+
+// provisional: file name and boundaries
+src/main/code_02057214.cpp:
+    .text       start:0x02057214 end:0x02057ffc
 
 // provisional: file name and boundaries
 src/main/code_02057ffc.cpp:
     .text       start:0x02057ffc end:0x02058084
 
 // provisional: file name and boundaries
+src/main/code_02058084.cpp:
+    .text       start:0x02058084 end:0x02058450
+
+// provisional: file name and boundaries
 src/main/code_02058450.cpp:
     .text       start:0x02058450 end:0x02058510
+
+// provisional: file name and boundaries
+src/main/code_02058510.cpp:
+    .text       start:0x02058510 end:0x020585a8
 
 // provisional: file name and boundaries
 src/main/code_020585a8.cpp:
     .text       start:0x020585a8 end:0x020586a8
 
 // provisional: file name and boundaries
+src/main/code_020586a8.cpp:
+    .text       start:0x020586a8 end:0x02058828
+
+// provisional: file name and boundaries
 src/main/code_02058848.cpp:
     .text       start:0x02058848 end:0x02058870
 
 // provisional: file name and boundaries
+src/main/code_02058870.cpp:
+    .text       start:0x02058870 end:0x020588cc
+
+// provisional: file name and boundaries
 src/main/code_020588cc.cpp:
     .text       start:0x020588cc end:0x020588e0
+
+// provisional: file name and boundaries
+src/main/code_020588e0.cpp:
+    .text       start:0x020588e0 end:0x02058918
 
 // provisional: file name and boundaries
 src/main/code_02058918.cpp:

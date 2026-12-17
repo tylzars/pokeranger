@@ -341,8 +341,7 @@ struct Unk02092d04 {
     /* 5e4 */ Unk02092d04M mUnk_5e4[3];
     /* 638 */ u8 pad_638[0xc];
     /* 644 */ Unk0204fc00B *mUnk_644;
-    /* 648 */ s32 mUnk_648;
-    /* 64c */ s32 mUnk_64c;
+    /* 648 */ Unk02058450D mUnk_648;
     /* 650 */ Unk02007048B *mUnk_650[19];
     /* 69c */ s32 mUnk_69c;
     /* 6a0 */ Unk02007048B *mUnk_6a0[19];

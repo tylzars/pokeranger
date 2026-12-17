@@ -12,6 +12,7 @@
 #include "main/code_020b12fc.h"
 #include "main/code_020b132c.h"
 #include "main/code_020029a8.h"
+#include "main/code_02058084.h"
 
 class UnkStruct_02007bc4;
 
@@ -113,7 +114,6 @@ extern UnkStruct_T data_020dcd61[];
 extern UnkStruct_T data_020dcd62[];
 extern UnkStruct_T data_020dcd63[];
 
-s32 func_020583fc(void *param_1, Vec3 *param_2);
 void func_0200e9dc(UnkStruct_02007bc4 *param_1);
 s32 func_0200e998(UnkStruct_02007bc4 *param_1);
 void func_0200f29c(UnkStruct_02007bc4 *param_1, Vec3 *param_2);

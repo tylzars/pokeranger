@@ -5,6 +5,7 @@
 #include "main/code_0205399c.h"
 #include "main/code_02003260.h"
 #include "main/code_02065784.h"
+#include "main/code_02058848.h"
 #include "main/code_0206549c.h"
 #include "main/code_020075cc.h"
 #include "main/code_020b4f84.h"
@@ -19,6 +20,7 @@
 #include "main/code_0206f078.h"
 #include "main/code_0205f2c4.h"
 #include "main/code_0205f778.h"
+#include "main/code_02057210.h"
 
 struct Unk02048accH;
 class UnkStruct_020519cc;
@@ -182,13 +184,13 @@ public:
     /* 00 */ Unk020519ccQ *mUnk_00;
 };
 
-class Unk020519ccU {
+class Unk020519ccU : public Unk02058848A {
 public:
-    Unk020519ccU(s32 a, s32 b) : mUnk_00(a), mUnk_04(b) {}
+    Unk020519ccU(Unk02058848B *a, s32 b) {
+        mUnk_00 = a;
+        mUnk_04 = b;
+    }
     ~Unk020519ccU();
-
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
 };
 
 struct Unk020519ccO {
@@ -523,5 +525,4 @@ extern u8 data_020e6f9c[];
 extern u8 data_020e6fa8[];
 extern u8 data_020e6fb0[];
 
-u8 *func_02057210(s32 a);
 Unk020519ccL *func_0205e488(UnkStruct_020519cc *a, Unk020519ccB *b);

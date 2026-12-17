@@ -1,12 +1,13 @@
 #include "main/code_02058450.h"
+#include "main/code_02003260.h"
 
 #pragma thumb off
 
 s32 func_02058450(Unk02058450E *a, Unk02058450D *b) {
-    Unk02058450A *p = a->mUnk_44;
+    Unk02003260C *p = a->mUnk_44;
     s32 v;
     if (p != 0) {
-        Unk02058450M *m = p->mUnk_0354;
+        Unk02058450M *m = p->mUnk_354;
         s32 y = b->mUnk_04;
         s32 x = b->mUnk_00;
         Unk02058450D *d;
@@ -19,12 +20,12 @@ s32 func_02058450(Unk02058450E *a, Unk02058450D *b) {
                 d = &m->mUnk_0c[e & 0xff];
             }
         } else {
-            d = &p->mUnk_000c;
+            d = &p->mUnk_0c;
         }
         if (d != 0) {
             v = d->mUnk_04;
         } else {
-            v = p->mUnk_000c.mUnk_04;
+            v = p->mUnk_0c.mUnk_04;
         }
     } else {
         v = 0;

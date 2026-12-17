@@ -15,6 +15,7 @@
 #include "main/code_020b132c.h"
 #include "main/code_020567c4.h"
 #include "code_020c1b28.h"
+#include "main/code_02057214.h"
 
 struct Unk0200db4cA {
     /* 0x00 */ u16 mUnk_00;
@@ -22,7 +23,6 @@ struct Unk0200db4cA {
 };
 
 // Declared here until the code that defines them is added.
-s32 func_02057c68(Vec3 *a);
 
 s32 func_0200db4c(Unk02003260A *a, s32 b);
 void func_0200db74(UnkStruct_02007bc4 *a);

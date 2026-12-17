@@ -6,6 +6,7 @@
 #include "main/code_020b132c.h"
 #include "main/code_020054e0.h"
 #include "main/code_02010000.h"
+#include "main/code_020586a8.h"
 
 class Unk0200cd7cA {
 public:
@@ -29,7 +30,6 @@ public:
 };
 
 // Declared here until the code that defines them is added.
-s32 func_020587c8(void *a, Vec3 *b);
 
 void func_0200cd7c(UnkStruct_02007bc4 *a);
 void func_0200cedc(UnkStruct_02007bc4 *a);
