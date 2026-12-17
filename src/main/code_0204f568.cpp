@@ -109,7 +109,7 @@ void func_0204f818(UnkStruct_020519cc *a, Unk02003260A *b) {
 }
 
 void func_0204f8cc(Unk02040018E *a, s32 b) {
-    Unk02096248B *p = a->mUnk_19dc;
+    UnkStruct_020555a8 *p = a->mUnk_19dc;
     if (p != 0) {
         Unk02096248F *c = a->mUnk_360 != 0 ? a->mUnk_360[b] : 0;
         if (c != 0) {

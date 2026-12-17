@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0201d69c.h"
 
 struct Unk02096248F {
     /* 00 */ u16 mUnk_00;
@@ -49,11 +50,24 @@ struct Unk02096248E {
 };
 
 struct Unk02096248B {
-    /* 000 */ u8 *mUnk_00;
-    /* 004 */ u8 *mUnk_04;
-    /* 008 */ u8 mUnk_08;
-    /* 009 */ u8 mUnk_09;
-    /* 00a */ u8 pad_00a[0x2];
+    /* 00 */ u8 *mUnk_00;
+    /* 04 */ u8 *mUnk_04;
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 mUnk_09;
+    /* 0a */ u8 pad_0a[0x2];
+};
+
+Unk02096248B *func_020b2118(u32 a);
+
+class UnkStruct_020555a8 : public UnkStruct_0201d69c {
+public:
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
+    UnkStruct_020555a8(Unk02096248C *b);
+    virtual ~UnkStruct_020555a8();
+    virtual void func_v2();
+    virtual void func_v3();
     /* 00c */ s32 mUnk_0c;
     /* 010 */ Unk02096248C mUnk_10;
     /* 040 */ u8 mUnk_40;
@@ -65,7 +79,7 @@ struct Unk02096248B {
     /* 046 */ s16 mUnk_46;
     /* 048 */ s16 mUnk_48;
     /* 04a */ s16 mUnk_4a;
-    /* 04c */ u8 pad_04c[0x4];
+    /* 04c */ s32 mUnk_4c;
     /* 050 */ s16 mUnk_50;
     /* 052 */ s16 mUnk_52;
     /* 054 */ s16 mUnk_54;

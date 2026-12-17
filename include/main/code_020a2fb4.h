@@ -14,6 +14,7 @@
 #include "main/code_0209b054.h"
 #include "code_020c1b28.h"
 #include "main/code_0204fef8.h"
+#include "main/code_02056854.h"
 
 class UnkStruct_020a2fb4B {
 public:
@@ -125,4 +126,3 @@ extern s16 data_020df688[];
 extern s32 data_020df228[];
 
 s32 func_020a5304(s32 a);
-s32 func_0205687c(void *a, s32 b);

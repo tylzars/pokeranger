@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0201d69c.h"
 #include "main/code_020346f0.h"
 #include "main/code_0202c330.h"
 #include "main/code_0208fc40.h"
@@ -17,19 +18,6 @@ class UnkStruct_02074ad4;
 struct UnkStruct_02074ad4B {
     /* 00 */ void **mUnk_00;
     /* 04 */ u8 mUnk_04[0x14];
-};
-
-class UnkStruct_0201d69c {
-public:
-    UnkStruct_0201d69c();
-    virtual ~UnkStruct_0201d69c();
-    virtual void func_v2();
-    virtual void func_v3();
-    /* 451c */ u8 mUnk_451c;
-    /* 451d */ u8 mUnk_451d;
-    /* 451e */ s16 mUnk_451e;
-    /* 4520 */ u32 mUnk_4520;
-    /* 4524 */ u8 pad_4524[0x2a00];
 };
 
 struct UnkStruct_02074ad4E {
@@ -152,6 +140,7 @@ public:
     void func_0207548c();
     void func_02075528();
 
+    /* 4524 */ u8 pad_4524[0x2a00];
     /* 6f24 */ Unk02096248 mUnk_6f24;
     /* 6f48 */ u8 mUnk_6f48[0x1800];
     /* 8748 */ void *mUnk_8748;

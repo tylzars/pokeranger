@@ -3,6 +3,8 @@
 #include "types.h"
 #include "matrix_2x2_identity.h"
 #include "main/code_02096248.h"
+#include "main/code_02054d9c.h"
+#include "main/code_02055b0c.h"
 
 typedef struct Unk020f44ccA {
     /* 00 */ Unk020c1404 mUnk_00[4];
@@ -38,31 +40,26 @@ union Unk02053f70D {
     /* 00 */ Unk02053f70C mUnk_00C;
 };
 
-void func_02054070(Unk02096248B *a, Unk02096248F *b);
-void func_0205407c(Unk02096248B *a, Unk02096248F *b);
-s32 func_020540ec(Unk02096248B *a, s32 b);
-s32 func_02054120(Unk02096248B *a, Unk02096248F *b);
-void func_02054190(Unk02096248B *a, u8 b);
-void func_020541b8(Unk02096248B *a, u16 b);
-void func_020541e0(Unk02096248B *a);
-void func_020542f8(Unk02096248B *a, s32 b, s32 c);
-void func_0205430c(Unk02096248B *a);
-void func_0205435c(Unk02096248B *a);
-void func_02054598(Unk02096248B *a);
-s32 func_0205459c(Unk02096248B *a, s32 b, s32 c);
-void func_020545e0(Unk02096248B *a, s32 b, s32 c);
+void func_02054070(UnkStruct_020555a8 *a, Unk02096248F *b);
+void func_0205407c(UnkStruct_020555a8 *a, Unk02096248F *b);
+s32 func_020540ec(UnkStruct_020555a8 *a, s32 b);
+s32 func_02054120(UnkStruct_020555a8 *a, Unk02096248F *b);
+void func_02054190(UnkStruct_020555a8 *a, u8 b);
+void func_020541b8(UnkStruct_020555a8 *a, u16 b);
+void func_020541e0(UnkStruct_020555a8 *a);
+void func_020542f8(UnkStruct_020555a8 *a, s32 b, s32 c);
+void func_02054598(UnkStruct_020555a8 *a);
+s32 func_0205459c(UnkStruct_020555a8 *a, s32 b, s32 c);
+void func_020545e0(UnkStruct_020555a8 *a, s32 b, s32 c);
 void func_020546b4(s32 a, s32 b, s32 c);
 void func_020546e4(s32 a, s32 b, s32 c);
-void func_02054714(Unk02096248B *a, s32 b, s32 c);
-void func_02054be0(Unk02096248B *a, s32 b, s32 c);
-void func_02054d74(Unk02096248B *a);
-void func_02054d80(Unk02096248B *a);
-u8 func_02054d8c(Unk02096248B *a);
-u8 func_02054d94(Unk02096248B *a);
+void func_02054714(UnkStruct_020555a8 *a, s32 b, s32 c);
+void func_02054be0(UnkStruct_020555a8 *a, s32 b, s32 c);
+void func_02054d74(UnkStruct_020555a8 *a);
+void func_02054d80(UnkStruct_020555a8 *a);
+u8 func_02054d8c(UnkStruct_020555a8 *a);
+u8 func_02054d94(UnkStruct_020555a8 *a);
 
 // Declared here until the code that defines them is added.
-s32 func_02054f8c(Unk02096248B *a);
-s32 func_02054d9c(Unk02096248B *a);
-s32 func_02055b0c(s32 a);
 struct Unk020f458c;
-extern "C" void func_01ffb4f0(Unk02096248B *a);
+extern "C" void func_01ffb4f0(UnkStruct_020555a8 *a);

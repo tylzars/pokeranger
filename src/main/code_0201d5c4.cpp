@@ -12,7 +12,7 @@ UnkStruct_0201d69c::~UnkStruct_0201d69c() {
 
 void func_0201d5e0(UnkStruct_0201d69c &a, int b) {
     func_0201d528(&a, 0);
-    a.mUnk_451e = b;
+    a.mUnk_06 = b;
     func_0201d528(&a, 1);
 }
 

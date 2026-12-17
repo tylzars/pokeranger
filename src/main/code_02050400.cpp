@@ -337,7 +337,7 @@ void UnkStruct_020519cc::func_0205094c(s32 a, s32 b) {
 }
 
 void UnkStruct_020519cc::func_0205088c(s32 a, s32 b) {
-    Unk02096248B *p = mUnk_19e0;
+    UnkStruct_020555a8 *p = mUnk_19e0;
     if (p == 0) {
         return;
     }

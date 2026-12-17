@@ -10,6 +10,7 @@
 #include "main/code_020346f0.h"
 #include "main/code_02007818.h"
 #include "main/code_0201082c.h"
+#include "main/code_0205611c.h"
 
 void func_02058918(UnkStruct_02002970 *a, s32 b);
 void func_0205893c(UnkStruct_02002970 *a);
@@ -46,10 +47,6 @@ void func_02059d7c(Unk02059db8E *a);
 s32 func_020588e0(UnkStruct_02002970 *a);
 void func_020b79dc(UnkStruct_02002970 *a, s32 b);
 s32 func_020b7a70(UnkStruct_02002970 *a, s32 b);
-void func_0205611c(Unk02059db8I *a, Unk02003260A *b, s32 c);
-void func_02056588(Unk02059db8I *a);
-void func_0205658c(Unk02059db8I *a);
-void func_020561ec(Unk02059db8I *a, UnkStruct_020519cc *b);
 void func_0205b3ec(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, UnkStruct_020519cc *d, s32 e);
 void func_0205b5cc(Unk02059db8 *a, Unk02059db8E *b, UnkStruct_020519cc *c, s32 d);
 void func_0205b38c(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8H *c, UnkStruct_020519cc *d, s32 e);

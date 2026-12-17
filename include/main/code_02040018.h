@@ -20,7 +20,7 @@
 
 class Unk02040018C;
 struct Unk02003260A;
-struct Unk02096248B;
+class UnkStruct_020555a8;
 struct Unk02096248F;
 struct Unk02003260R;
 struct Unk0201b854D;
@@ -116,7 +116,7 @@ public:
     /* 19a4 */ u8 mUnk_19a4[0xc];
     /* 19b0 */ Unk020698d4 mUnk_19b0;
     /* 19cc */ u8 pad_19cc[0x10];
-    /* 19dc */ Unk02096248B *mUnk_19dc;
+    /* 19dc */ UnkStruct_020555a8 *mUnk_19dc;
     /* 19e0 */ u8 pad_19e0[0x4];
     /* 19e4 */ Unk02059db8E *mUnk_19e4;
     /* 19e8 */ u8 pad_19e8[4];

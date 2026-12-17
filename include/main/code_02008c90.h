@@ -9,6 +9,7 @@
 #include "main/code_02019218.h"
 #include "main/code_020519cc.h"
 #include "main/code_02064a28.h"
+#include "main/code_02056824.h"
 
 struct Unk02009520 {
     /* 0x00 */ s32 mUnk_00;
@@ -35,7 +36,6 @@ void func_020587e8(void *a);
 void func_01ffc46c(Vec3 *a, void *b);
 s32 func_01ffc51c(void *a, Vec3 *b, Vec3 *c);
 s32 func_0205777c(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
-Vec3 func_02056824(Unk02040018E **a);
 s32 func_02013f80();
 
 s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);

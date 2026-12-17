@@ -158,13 +158,13 @@ int UnkStruct_02074ad4::func_02074b84() {
                     }
                     mUnk_a315 = 1;
                     if (mUnk_a2dc.mUnk_18 != 0) {
-                        p = &mUnk_04;
+                        p = &this->UnkStruct_0208a3b0::mUnk_04;
                         ((void (*)(UnkStruct_02074ad4B *, int)) p->mUnk_00[2])(p, 0x25);
                     }
                 }
             }
             if (func_02074ad4(a, b)) {
-                p = &mUnk_04;
+                p = &this->UnkStruct_0208a3b0::mUnk_04;
                 ((void (*)(UnkStruct_02074ad4B *, int)) p->mUnk_00[2])(p, 0x20);
                 func_0208df44(mUnk_a2c8, 0, 1, 1, 0, 0);
                 mUnk_87a0.mUnk_0e4c = 4;

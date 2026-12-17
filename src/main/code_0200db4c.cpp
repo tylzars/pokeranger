@@ -1,4 +1,5 @@
 #include "main/code_0200db4c.h"
+#include "main/code_0205611c.h"
 #include "main/code_0204fc68.h"
 
 #pragma thumb off
@@ -47,7 +48,7 @@ s32 func_0200dc24(Unk02003260A *a) {
 }
 
 s32 func_0200dc54(UnkStruct_02007bc4 *a, s32 b) {
-    s32 r = func_02056750(&a->mUnk_2f8);
+    s32 r = func_02056750(&a->mUnk_2f8, b);
     switch (a->mUnk_750) {
         case 1:
         case 2:

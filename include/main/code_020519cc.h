@@ -433,8 +433,8 @@ public:
     /* 19a0 */ Unk020519ccF mUnk_19a0;
     /* 19a4 */ Unk020519ccG mUnk_19a4;
     /* 19b0 */ Unk020519ccH mUnk_19b0;
-    /* 19dc */ Unk02096248B *mUnk_19dc;
-    /* 19e0 */ Unk02096248B *mUnk_19e0;
+    /* 19dc */ UnkStruct_020555a8 *mUnk_19dc;
+    /* 19e0 */ UnkStruct_020555a8 *mUnk_19e0;
     /* 19e4 */ Unk02059db8E *mUnk_19e4;
     /* 19e8 */ Unk02022808 *mUnk_19e8;
     /* 19ec */ Vec3 mUnk_19ec;

@@ -14,7 +14,7 @@
 #include "main/code_0206bfb4.h"
 
 // Declared here until the code that defines them is added.
-void func_01ffb8b4(Unk02096248B *a);
+void func_01ffb8b4(UnkStruct_020555a8 *a);
 void func_020904dc(Unk020f4730 *a);
 void func_02090d78(Unk020519ccF *a);
 void func_020908d0(Unk020f4730 *a);
