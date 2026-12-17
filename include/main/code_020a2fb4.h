@@ -71,7 +71,7 @@ public:
     virtual void vfunc_c8();
     virtual void vfunc_cc();
     virtual void vfunc_d0();
-    virtual void vfunc_d4();
+    virtual s32 vfunc_d4();
     virtual void vfunc_d8();
     virtual void vfunc_dc();
     virtual void vfunc_e0();
