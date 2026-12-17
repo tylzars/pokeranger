@@ -227,7 +227,7 @@ public:
     virtual void vfunc_43(s32 a, s32 b);
     virtual void vfunc_44(s32 a, s32 b);
     virtual void vfunc_45(s32 a, s32 b);
-    virtual void vfunc_46();
+    virtual void vfunc_46(s32 a);
     virtual void vfunc_47();
     virtual void vfunc_48();
     virtual void vfunc_49(s32 a);
@@ -249,7 +249,7 @@ public:
     virtual int vfunc_65(int a);
     virtual int vfunc_66();
     virtual void vfunc_67(s32 a);
-    virtual void vfunc_68();
+    virtual void vfunc_68(s32 a, s32 b, s32 c);
     virtual void vfunc_69();
     virtual void vfunc_70(s32 a, s32 b, s32 c, s32 d);
     virtual s32 vfunc_71(s32 a);
@@ -280,7 +280,7 @@ public:
     virtual void vfunc_96(s32 a, s32 b);
     virtual s32 vfunc_97();
     virtual void vfunc_98(struct Unk02014c24 *a);
-    virtual void vfunc_99();
+    virtual void vfunc_99(s32 a);
     virtual void vfunc_100(s32 a);
     virtual void vfunc_101(s32 a);
     virtual void vfunc_102(s32 a);

@@ -121,10 +121,24 @@ public:
 struct UnkStruct_020a2fb4 {
     /* 0x00 */ u8 mUnk_00[0x8];
     /* 0x08 */ void *mUnk_08;
-    /* 0x0c */ u8 mUnk_0c[0x1c];
+    /* 0x0c */ u8 mUnk_0c[0x4];
+    /* 0x10 */ s32 mUnk_10;
+    /* 0x14 */ u8 *mUnk_14;
+    /* 0x18 */ u8 mUnk_18[0x4];
+    /* 0x1c */ u8 *mUnk_1c;
+    /* 0x20 */ s32 mUnk_20;
+    /* 0x24 */ s32 mUnk_24;
     /* 0x28 */ s32 mUnk_28;
-    /* 0x2c */ u8 mUnk_2c[8];
-    /* 0x34 */ s32 mUnk_34[75];
+    /* 0x2c */ u8 mUnk_2c[4];
+    /* 0x30 */ s32 mUnk_30;
+    /* 0x34 */ s32 mUnk_34[20];
+    /* 0x84 */ s32 mUnk_84[30];
+    /* 0xfc */ s32 mUnk_fc[16];
+    /* 0x13c */ s32 mUnk_13c;
+    /* 0x140 */ s32 mUnk_140[4];
+    /* 0x150 */ s32 mUnk_150;
+    /* 0x154 */ s32 mUnk_154;
+    /* 0x158 */ u8 mUnk_158[8];
     /* 0x160 */ s32 mUnk_160;
     /* 0x164 */ s32 mUnk_164;
     /* 0x168 */ u8 mUnk_168[0x8];
@@ -146,5 +160,3 @@ struct UnkStruct_020a2fb4 {
 
 extern s16 data_020df688[];
 extern s32 data_020df228[];
-
-s32 func_020a5304(s32 a);

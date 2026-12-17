@@ -2349,6 +2349,14 @@ public:
 
 typedef Vec3 Unk020067acB;
 
+struct Unk020067acC {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 pad_01[0x3];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+};
+
 class UnkStruct_020067ac : public UnkStruct_02002760 {
 public:
     UnkStruct_020067ac();
@@ -2360,7 +2368,7 @@ public:
     virtual s32 func_v6();
     virtual s32 func_v7(s32 a, s32 b, s32 c);
     virtual s32 func_v8(s32 a);
-    virtual void func_v9(s32 a);
+    virtual void func_v9(Unk020067acC *a);
     void func_0200673c(Unk02003260A *a);
     UnkStruct_020067ac(s32 a, s32 b) : mUnk_08(0), mUnk_0c(0), mUnk_10(b), mUnk_14(0), mUnk_24() {
         mUnk_44 = 0;
@@ -5175,7 +5183,7 @@ public:
     virtual void func_v2(s32 a);
     virtual s32 func_v7(s32 a, s32 b, s32 c);
     virtual s32 func_v8(s32 a);
-    virtual void func_v9(s32 a);
+    virtual void func_v9(Unk020067acC *a);
 
     /* 5c */ u8 mUnk_5c;
     /* 5d */ u8 pad_5d[0x3];
