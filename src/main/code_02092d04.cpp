@@ -5,6 +5,7 @@
 #include "main/code_020346f0.h"
 #include "main/code_0203041c.h"
 #include "main/code_0202d20c.h"
+#include "main/code_02058918.h"
 
 static inline int func_02092d04_inline(Unk02092d04I *p) {
     int r = 0;
@@ -147,7 +148,7 @@ void Unk02092d04::vfunc_43() {
                 mUnk_520.mUnk_1c = 0;
                 func_02093704(r8, mUnk_51a);
             }
-            void *r5 = mUnk_2f8->mUnk_19e4;
+            Unk02059db8E *r5 = mUnk_2f8->mUnk_19e4;
             if (mUnk_51c->mUnk_18 != 0) {
                 int i;
                 if (mUnk_50c == 2) {
@@ -178,7 +179,7 @@ void Unk02092d04::vfunc_43() {
                 int skip = 0;
                 if (mUnk_510 != 0) {
                     if (mUnk_510->mUnk_08 != -1) {
-                        if (func_02058c70(r5) != 0) {
+                        if (func_02058c70(r5, mUnk_510->mUnk_08) != 0) {
                             skip = 1;
                         }
                     }
@@ -235,9 +236,9 @@ void Unk02092d04::vfunc_43() {
                 if (r4 != 0) {
                     if (r5 != 0) {
                         if ((mUnk_418 & 4) != 0) {
-                            int r2 = func_02058cf0(r5, this);
+                            int r2 = func_02058cf0(r5, (Unk02003260A *) this);
                             if (r2 != -1) {
-                                func_02058c0c(r5, r4, r2);
+                                func_02058c0c(r5, (Unk02003260A *) r4, r2);
                             }
                             if (mUnk_478 != 0) {
                                 r4->mUnk_478 = mUnk_478;
@@ -248,7 +249,7 @@ void Unk02092d04::vfunc_43() {
                                 r2 = mUnk_510->mUnk_08;
                             }
                             if (r2 != -1) {
-                                func_02058c0c(r5, r4, r2);
+                                func_02058c0c(r5, (Unk02003260A *) r4, r2);
                             }
                         }
                     }

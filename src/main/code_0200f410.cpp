@@ -1,5 +1,6 @@
 #include "main/code_0200f410.h"
 #include "main/code_0201233c.h"
+#include "main/code_02058918.h"
 
 #pragma thumb off
 
@@ -552,7 +553,7 @@ void func_02010564(UnkStruct_02007bc4 *a) {
 }
 
 s32 func_020105f4(UnkStruct_02007bc4 *a, s32 b) {
-    void *d;
+    Unk02059db8E *d;
     s32 e;
     s32 f;
     if (a->mUnk_48c == 2) {
@@ -567,7 +568,7 @@ s32 func_020105f4(UnkStruct_02007bc4 *a, s32 b) {
         if (a->mUnk_560 != -1) {
             d = a->mUnk_2f8->mUnk_19e4;
             if (d != 0) {
-                e = func_02058a94(d);
+                e = func_02058a94(d, a->mUnk_560);
                 f = func_02058af4(d, a->mUnk_560);
                 if (e != 0) {
                     data_020f18c8->vfunc_112(b, e, a, 0);

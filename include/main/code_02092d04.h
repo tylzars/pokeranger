@@ -139,7 +139,7 @@ struct Unk02092d04 {
     virtual void vfunc_7();
     virtual void vfunc_8();
     virtual void vfunc_9();
-    virtual void vfunc_10();
+    virtual s32 vfunc_10();
     virtual void vfunc_11();
     virtual void vfunc_12();
     virtual void vfunc_13();
@@ -318,9 +318,6 @@ void func_02093c1c(Unk02092d04 *a);
 void func_02093704(Unk02092d04 *a, s32 b);
 int func_02091160(Unk02092d04 *a);
 void func_02091280(Unk02092d04 *a);
-s16 func_02058e0c(void *a);
-int func_02058c70(void *a);
-int func_02058cf0(void *a, void *b);
 int func_0205b688(u16 a);
 void func_02091574(Unk02092d04 *a, u16 b);
 void func_02091548(Unk02092d04 *a, int b);

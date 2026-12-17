@@ -1,3 +1,4 @@
+#include "main/code_02058918.h"
 #include "main/code_02016f20.h"
 #include "main/code_02007818.h"
 #include "main/code_02017a88.h"
@@ -82,7 +83,7 @@ s32 func_02017364(Unk02017a30 *a, Unk02003260A *b, s32 c) {
     s32 i;
     s32 x;
     s32 k;
-    void *r;
+    Unk02059db8E *r;
     s32 m = b->vfunc_08();
     if (m != 1 && m == 2) {
         r = b->mUnk_2f8->mUnk_19e4;

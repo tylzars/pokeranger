@@ -291,6 +291,10 @@ struct Unk02012ef4B {
     virtual s32 vfunc_0c();
     virtual s32 vfunc_10();
     virtual s32 vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1c();
+    virtual void vfunc_20(u8 *a);
+    virtual void vfunc_24(u8 *a);
 };
 
 struct Unk02003260G {
@@ -448,8 +452,8 @@ struct Unk02003260A {
     virtual void vfunc_b4();
     virtual void vfunc_b8();
     virtual void vfunc_bc(s32 a);
-    virtual void vfunc_c0();
-    virtual void vfunc_c4();
+    virtual void vfunc_c0(u32 a);
+    virtual s32 vfunc_c4();
     virtual void vfunc_c8();
     virtual void vfunc_cc();
     virtual void vfunc_d0();

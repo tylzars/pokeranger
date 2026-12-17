@@ -11,8 +11,6 @@ struct Unk02004000 {
 };
 
 // Declared here until the code that defines them is added.
-s32 func_02058a80(void *a, void *b);
-s32 func_02058ae0(void *a, void *b);
 s32 func_0204f5ec(Unk02040018E *a, void *b);
 
 s32 func_02004000(Unk02004000 *a, s32 b, s32 c, void *d);

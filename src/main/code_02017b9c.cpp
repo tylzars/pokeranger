@@ -6,6 +6,7 @@
 #include "main/code_02012ef4.h"
 #include "main/code_0202d20c.h"
 #include "main/code_02092d04.h"
+#include "main/code_02058918.h"
 
 #pragma thumb on
 
@@ -169,7 +170,7 @@ void func_02017e9c(Unk02017a30B *a) {}
 UnkStruct_02007bc4 *func_02017ea0(Unk02017a30B *a, Unk02040018E *b) {
     UnkStruct_02007bc4 *o = 0;
     if (a->mUnk_00 == 2) {
-        void *p;
+        Unk02059db8E *p;
         o = (UnkStruct_02007bc4 *) func_020038b0(data_020f1884);
         if (o != 0) {
             o = (UnkStruct_02007bc4 *) func_02012ef4(o, (Unk02003260D *) &a->mUnk_34.mUnk_00, (Unk02003260C *) b);
@@ -177,17 +178,17 @@ UnkStruct_02007bc4 *func_02017ea0(Unk02017a30B *a, Unk02040018E *b) {
         if (a->mUnk_34.mUnk_00.mUnk_00B.mUnk_04 == 2 && a->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 != -1) {
             p = b->mUnk_19e4;
             if (p != 0) {
-                void *q = (void *) func_02058c70(p);
+                void *q = (void *) func_02058c70(p, a->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04);
                 if (q != 0) {
                     if (q != 0) {
                         ((UnkStruct_02007bc4 *) q)->vfunc_04();
                     }
                 }
-                func_02058c0c(p, (Unk02040018G *) o, a->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04);
+                func_02058c0c(p, (Unk02003260A *) o, a->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04);
             }
         }
     } else if (a->mUnk_00 == 1) {
-        void *p;
+        Unk02059db8E *p;
         o = (UnkStruct_02007bc4 *) func_020038b0(data_020f1884);
         if (o != 0) {
             o = (UnkStruct_02007bc4 *) func_0202d20c(o, (Unk02040018S *) &a->mUnk_34.mUnk_00, b);
@@ -195,13 +196,13 @@ UnkStruct_02007bc4 *func_02017ea0(Unk02017a30B *a, Unk02040018E *b) {
         if (a->mUnk_34.mUnk_00.mUnk_00.mUnk_24 == b->mUnk_08 && a->mUnk_34.mUnk_00.mUnk_00.mUnk_26 != -1) {
             p = b->mUnk_19e4;
             if (p != 0) {
-                void *q = (void *) func_02058c70(p);
+                void *q = (void *) func_02058c70(p, a->mUnk_34.mUnk_00.mUnk_00.mUnk_26);
                 if (q != 0) {
                     if (q != 0) {
                         ((UnkStruct_02007bc4 *) q)->vfunc_04();
                     }
                 }
-                func_02058c0c(p, (Unk02040018G *) o, a->mUnk_34.mUnk_00.mUnk_00.mUnk_26);
+                func_02058c0c(p, (Unk02003260A *) o, a->mUnk_34.mUnk_00.mUnk_00.mUnk_26);
             }
         }
         if (a->mUnk_34.mUnk_30 != 0) {

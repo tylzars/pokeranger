@@ -1,4 +1,5 @@
 #include "main/code_02012ef4.h"
+#include "main/code_02059db8.h"
 #include "main/code_0200f410.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02007048.h"
@@ -224,7 +225,7 @@ Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c) {
                     s32 k = b->mUnk_2c - 0x1000;
                     s32 n = 0;
                     Unk020f18b4B *t = data_020f18b4->mUnk_134;
-                    Unk020f18b4D *q = (t != 0) ? t->mUnk_1c : 0;
+                    Unk02059db8B *q = (t != 0) ? t->mUnk_1c : 0;
                     if (q != 0) {
                         if (q->mUnk_0c != 0 && q->mUnk_0e != 0) {
                             n = *(s32 *) ((u8 *) q + k * 0x5c + 0x28);

@@ -2000,6 +2000,10 @@ src/main/code_020588cc.cpp:
     .text       start:0x020588cc end:0x020588e0
 
 // provisional: file name and boundaries
+src/main/code_02058918.cpp:
+    .text       start:0x02058918 end:0x02059db8
+
+// provisional: file name and boundaries
 src/main/code_02059db8.cpp:
     .text       start:0x02059db8 end:0x0205a33c
 

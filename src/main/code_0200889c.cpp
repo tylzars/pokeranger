@@ -1,3 +1,4 @@
+#include "main/code_02058918.h"
 #include "main/code_0200889c.h"
 #include "main/code_0200f410.h"
 #include "main/code_020201f0.h"
@@ -47,7 +48,7 @@ s32 UnkStruct_02007bc4::func_02008968(s32 a) {
     Unk02040018E *q = mUnk_2f8;
     s32 r = 0;
     if (a != -1) {
-        Unk0200889cA *x = func_02058e9c(q->mUnk_19e4);
+        Unk0200889cA *x = (Unk0200889cA *) func_02058e9c(q->mUnk_19e4, a);
         if (x != 0) {
             Unk0200889cB *y = x->mUnk_10;
             if (y != 0 && y->mUnk_0a != 0 && y->mUnk_0c != 0) {

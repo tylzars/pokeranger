@@ -38,8 +38,6 @@ extern u8 data_020dc784[];
 
 // Declared here until the code that defines them is added.
 void func_02012c44(UnkStruct_02007bc4 *a);
-s32 func_02058a94(void *a);
-s32 func_02058af4(void *a, s32 b);
 
 void func_0200f410(UnkStruct_02007bc4 *a);
 void func_0200f4cc(UnkStruct_02007bc4 *a);

@@ -25,6 +25,8 @@ struct UnkStruct_02003b30;
 
 extern UnkStruct_02003b30 *data_020f1884;
 
+struct Unk02059db8E;
+
 class Unk02040018E {
 public:
     virtual void vfunc_0();
@@ -106,7 +108,7 @@ public:
     /* 19a4 */ u8 mUnk_19a4[0xc];
     /* 19b0 */ Unk020698d4 mUnk_19b0;
     /* 19cc */ u8 pad_19cc[0x18];
-    /* 19e4 */ void *mUnk_19e4;
+    /* 19e4 */ Unk02059db8E *mUnk_19e4;
     /* 19e8 */ u8 pad_19e8[4];
     /* 19ec */ Vec3 mUnk_19ec;
     /* 19f8 */ Vec3 mUnk_19f8;
@@ -389,5 +391,4 @@ int func_02044aa0(int a);
 Vec3 func_0205683c(Unk02040018E **a);
 Unk02040018F func_020567c4(Unk02040018E **a, Vec3 *b);
 Unk02040018G *func_02094888(Unk02003260A *a, Unk02040018R *b, Unk02040018E *c);
-void func_02058c0c(void *a, Unk02040018G *b, int c);
 void func_0206e8b8(void *a, int b);

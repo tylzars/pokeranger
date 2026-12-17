@@ -18,6 +18,7 @@
 #include "main/code_020b2bd4.h"
 #include "fixed_vector_math_4.h"
 #include "code_020c1734.h"
+#include "main/code_02058918.h"
 
 #pragma thumb on
 
@@ -415,7 +416,7 @@ void UnkStruct_0205b6a0::func_v3(Unk0205dbd4A *a) {
 }
 
 UnkStruct_020346f0 *UnkStruct_0205b6a0::func_0205c7c8(UnkStruct_020346f0 *a, s32 b) {
-    void *k = mUnk_08->mUnk_19e4;
+    Unk02059db8E *k = mUnk_08->mUnk_19e4;
     u16 v1 = a->mUnk_478;
     Unk02040018R s;
     Vec3 *p;
@@ -427,7 +428,7 @@ UnkStruct_020346f0 *UnkStruct_0205b6a0::func_0205c7c8(UnkStruct_020346f0 *a, s32
     s.mUnk_08 = p->y;
     s.mUnk_0c = p->z;
     s.mUnk_10 = mUnk_08->mUnk_08;
-    s.mUnk_12 = func_02058cf0(k, a);
+    s.mUnk_12 = func_02058cf0(k, (Unk02003260A *) a);
     q = (s32 *) func_02095a88((Unk02095a88 *) data_020f4738, s.mUnk_10, s.mUnk_12);
     if (q != 0 && b != *q) {
         *q = b;
@@ -440,7 +441,7 @@ UnkStruct_020346f0 *UnkStruct_0205b6a0::func_0205c7c8(UnkStruct_020346f0 *a, s32
         t = (UnkStruct_020346f0 *) func_02094888((Unk02003260A *) t, &s, mUnk_08);
     }
     t->mUnk_478 = v1;
-    func_02058c0c(k, (Unk02040018G *) t, s.mUnk_12);
+    func_02058c0c(k, (Unk02003260A *) t, s.mUnk_12);
     return t;
 }
 
@@ -452,14 +453,14 @@ void UnkStruct_0205b6a0::func_0205c70c(s32 a, s32 b) {
     s32 u;
     UnkStruct_020346f0 **v2;
     UnkStruct_020346f0 *v3;
-    void *k;
+    Unk02059db8E *k;
     UnkStruct_020346f0 *r6;
     UnkStruct_020346f0 *r4;
     k = mUnk_08->mUnk_19e4;
     v2 = &mUnk_08->mUnk_19a0;
     r6 = 0;
     if (mUnk_80 != -1) {
-        r6 = (UnkStruct_020346f0 *) func_02058c70(k);
+        r6 = (UnkStruct_020346f0 *) func_02058c70(k, mUnk_80);
     }
     v1 = data_020ddb5c[a].mUnk_00;
     r4 = *v2;
@@ -496,12 +497,12 @@ s32 Unk02092d04::vfunc_4() {
 // re-loaded from sp+4; locals sit at sp+0..sp+8 where they sit at sp+12..sp+28; 8 bytes larger
 void UnkStruct_0205b6a0::func_v4() {
     UnkStruct_020346f0 *r6;
-    void *k;
+    Unk02059db8E *k;
     UnkStruct_0205dbd4::func_v4();
     r6 = 0;
     k = mUnk_08->mUnk_19e4;
     if (mUnk_80 != -1) {
-        r6 = (UnkStruct_020346f0 *) func_02058c70(k);
+        r6 = (UnkStruct_020346f0 *) func_02058c70(k, mUnk_80);
     }
     if (r6 != 0) {
         if (func_0201c21c(data_020f18b8, 0x1000f) == 0) {
@@ -571,7 +572,7 @@ void UnkStruct_0205b6a0::func_v4() {
                                     f1 = 1;
                                     break;
                                 }
-                                mUnk_80 = func_02058cf0(k, r5);
+                                mUnk_80 = func_02058cf0(k, (Unk02003260A *) r5);
                                 break;
                             }
                         }

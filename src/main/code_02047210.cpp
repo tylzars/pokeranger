@@ -64,7 +64,7 @@ void func_02047960(Unk02003260F *a) {
     for (i = 0; i < 4; i++) {
         UnkStruct_020519cc *p = (UnkStruct_020519cc *) a->mUnk_6f1c[i];
         if (p != 0 && p->mUnk_19e4 != 0) {
-            func_02058ebc(p->mUnk_19e4, (Unk02003260C *) p, 1);
+            func_02058ebc(p->mUnk_19e4, (Unk02040018E *) p, 1);
         }
     }
 }

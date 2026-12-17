@@ -1,3 +1,4 @@
+#include "main/code_02058918.h"
 #include "main/code_02003e88.h"
 #include "main/code_0201a654.h"
 
@@ -33,7 +34,7 @@ s32 UnkStruct_0200568c::func_02003e88(s32 a) {
     s32 b;
     s32 c;
     Unk02040018E *g;
-    void *h;
+    Unk02059db8E *h;
     s32 d;
     if ((mUnk_418 & 0xe000) != 0 || ((func_02002290() == 3 || func_02002290() == 4) && func_02002408() != 0)) {
         return 0;
@@ -64,8 +65,8 @@ s32 UnkStruct_0200568c::func_02003e88(s32 a) {
     if (g != 0) {
         h = g->mUnk_19e4;
         if (h != 0) {
-            b = func_02058a80(h, this);
-            c = func_02058ae0(h, this);
+            b = func_02058a80(h, (Unk02003260A *) this);
+            c = func_02058ae0(h, (Unk02003260A *) this);
             if (b != 0) {
                 data_020f18c8->vfunc_112(a, b, this, 1);
                 return 1;

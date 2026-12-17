@@ -9,6 +9,7 @@
 #include "main/code_020075cc.h"
 #include "main/code_02003260.h"
 #include "fixed_vector_math_4.h"
+#include "main/code_02058918.h"
 
 #pragma thumb off
 
@@ -340,9 +341,9 @@ UnkStruct_020519cc::UnkStruct_020519cc(Unk0204efa8A *a, Unk020519ccB *b, s32 c, 
     if (func_02057210(a->mUnk_00) != 0) {
         x = func_02057210(a->mUnk_00);
     }
-    Unk02096248B *y = func_020b2118(0x27c);
+    Unk02059db8E *y = (Unk02059db8E *) func_020b2118(0x27c);
     if (y != 0) {
-        y = func_02059a24(y, this, x, b);
+        y = func_02059a24(y, this, (Unk02059db8J *) x, b);
     }
     mUnk_19e4 = y;
     mUnk_1ae0 = func_0205e488(this, b);

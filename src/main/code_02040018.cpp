@@ -3,6 +3,7 @@
 #include "main/code_02040d7c.h"
 #include "main/code_02042b98.h"
 #include "main/code_0202d20c.h"
+#include "main/code_02058918.h"
 
 #pragma thumb on
 
@@ -48,7 +49,7 @@ Unk02040018G *func_020400c8(UnkStruct_020346f0 *a, int b, Vec3 *c) {
     if (t != 0) {
         r = func_02094888(t, &s, x->mUnk_2f8);
     }
-    func_02058c0c(x->mUnk_2f8->mUnk_19e4, r, x->mUnk_4ac);
+    func_02058c0c(x->mUnk_2f8->mUnk_19e4, (Unk02003260A *) r, x->mUnk_4ac);
     r->mUnk_478 = x->mUnk_478;
     return r;
 }

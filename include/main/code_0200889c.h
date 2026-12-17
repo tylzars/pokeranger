@@ -17,7 +17,6 @@ struct Unk0200889cA {
 };
 
 // Declared here until the code that defines them is added.
-Unk0200889cA *func_02058e9c(void *a);
 void func_0200ed4c(UnkStruct_02007bc4 *a);
 void func_0200eda4(UnkStruct_02007bc4 *a);
 void func_0200edec(UnkStruct_02007bc4 *a);
