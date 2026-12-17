@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
 #include "main/code_020b5214.h"
 
 struct Unk0202c330 {
@@ -24,3 +23,5 @@ struct Unk0202c330 {
 
 void func_0202c330(Unk0202c330 *a, Unk0202c330 **b);
 Unk0202c330 **func_0202c35c(Unk0202c330 *a);
+
+#include "main/unk_types.h"

@@ -23,27 +23,6 @@
 #include "main/code_0202ba08.h"
 #include "main/code_0208fbf8.h"
 
-class UnkStruct_020b7b10 {
-public:
-    virtual ~UnkStruct_020b7b10();
-    virtual void func_v2(s32 a);
-
-    /* 04 */ u8 mUnk_04[0xc];
-};
-
-class UnkStruct_02020470 {
-public:
-    virtual ~UnkStruct_02020470();
-};
-
-class UnkStruct_0202025c : public UnkStruct_02020470 {
-public:
-    s32 func_0202025c();
-    s32 func_02020278();
-
-    /* 04 */ UnkStruct_020b7b10 mUnk_04;
-};
-
 class UnkStruct_0208802cB {
 public:
     virtual ~UnkStruct_0208802cB();
@@ -69,6 +48,8 @@ struct UnkStruct_020ea990 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ u8 pad_1c[0x2c];
     /* 48 */ s32 mUnk_48;
+    /* 4c */ u8 pad_4c[0x14];
+    /* 60 */ s32 mUnk_60;
 };
 
 class UnkStruct_0202c2e0 : public Unk0202ba08 {

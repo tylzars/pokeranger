@@ -1,4 +1,5 @@
 #include "main/code_02088c34.h"
+#include "main/code_02089a2c.h"
 
 #pragma thumb on
 
@@ -8,12 +9,12 @@ s32 UnkStruct_02089174::func_02088c34() {
         func_0208cc78((UnkStruct_02074ad4 *) this, 10);
         mUnk_4dbc = 3;
     } else {
-        func_0208a04c((UnkStruct_02074ad4 *) this);
+        func_0208a04c(this);
         func_0208ea0c((UnkStruct_0208eebc *) &mUnk_4d4c);
         switch (mUnk_4dbc) {
             case 3:
-                if (func_02020278(this) != 0) {
-                    if (func_0202025c(this) != 0) {
+                if (func_02020278() != 0) {
+                    if (func_0202025c() != 0) {
                         if (func_0208e8bc((UnkStruct_0208eebc *) &mUnk_4d4c) != 0) {
                             mUnk_4dbc = 4;
                             mUnk_4dbd = 0;
@@ -36,7 +37,7 @@ s32 UnkStruct_02089174::func_02088c34() {
                     func_0208eac8((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) mUnk_4dbd);
                     switch (mUnk_4dbd) {
                         case 5:
-                            ((UnkStruct_020b7ac8 *) &mUnk_0004)->func_v2(31);
+                            mUnk_04.func_v2(31);
                             func_0208e938((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) mUnk_4dbd, 6, 6, 2, 10, 5);
                             mUnk_4dbc = 6;
                             break;
@@ -45,7 +46,7 @@ s32 UnkStruct_02089174::func_02088c34() {
                         case 8:
                         case 9:
                         case 20:
-                            ((UnkStruct_020b7ac8 *) &mUnk_0004)->func_v2(31);
+                            mUnk_04.func_v2(31);
                             func_02089a0c(this);
                             mUnk_001c = 24;
                             mUnk_001e = -32;
@@ -54,7 +55,7 @@ s32 UnkStruct_02089174::func_02088c34() {
                             break;
                         case 1:
                         case 7:
-                            ((UnkStruct_020b7ac8 *) &mUnk_0004)->func_v2(31);
+                            mUnk_04.func_v2(31);
                             func_02089a0c(this);
                             mUnk_001c = 24;
                             mUnk_001e = -32;
@@ -63,7 +64,7 @@ s32 UnkStruct_02089174::func_02088c34() {
                             break;
                         case 6:
                             if ((data_020f18c8)->vfunc_35(0) != 0) {
-                                ((UnkStruct_020b7ac8 *) &mUnk_0004)->func_v2(30);
+                                mUnk_04.func_v2(30);
                                 func_0208cca4(this, 0, 1, 10, 0);
                                 func_02089a0c(this);
                                 func_0208e938((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) mUnk_4dbd, 6, 6, 2, 10,
@@ -140,13 +141,13 @@ s32 UnkStruct_02089174::func_02088c34() {
                 }
                 switch (r5) {
                     case 14:
-                        ((UnkStruct_020b7ac8 *) &mUnk_0004)->func_v2(36);
+                        mUnk_04.func_v2(36);
                         func_0208e938((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) (u8) r5, 6, 6, 2, 10, 5);
                         mUnk_4dbc = 9;
                         func_0209abe0(6);
                         break;
                     case 15:
-                        ((UnkStruct_020b7ac8 *) &mUnk_0004)->func_v2(37);
+                        mUnk_04.func_v2(37);
                         func_0208e938((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) (u8) r5, 6, 6, 2, 10, 5);
                         mUnk_4dbc = 11;
                         func_0209abe0(6);
