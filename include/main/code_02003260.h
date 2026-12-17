@@ -450,7 +450,7 @@ struct Unk02003260A {
     virtual s32 vfunc_24();
     virtual s32 vfunc_28();
     virtual s32 vfunc_2c();
-    virtual void vfunc_30();
+    virtual s32 vfunc_30();
     virtual s32 vfunc_34();
     virtual void vfunc_38(s32 a);
     virtual void vfunc_3c(s32 a);

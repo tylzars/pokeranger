@@ -163,6 +163,22 @@ struct Unk020346f0G {
     /* 0b */ u8 pad_0b[0x15];
 };
 
+struct Unk020346f0I {
+    /* 0x00 */ s32 mUnk_00;
+    /* 0x04 */ u8 mUnk_04;
+    /* 0x05 */ u8 pad_05[0xb];
+};
+
+struct Unk020346f0H {
+    /* 0x00 */ u8 pad_00[0x6];
+    /* 0x06 */ s16 mUnk_06;
+    /* 0x08 */ s16 mUnk_08;
+    /* 0x0a */ s16 mUnk_0a;
+    /* 0x0c */ s16 mUnk_0c;
+    /* 0x0e */ u8 pad_0e[0x2];
+    /* 0x10 */ Unk020346f0I mUnk_10[1];
+};
+
 class UnkStruct_020f18c8 {
 public:
     virtual void vfunc_0();
@@ -214,12 +230,12 @@ public:
     virtual void vfunc_46();
     virtual void vfunc_47();
     virtual void vfunc_48();
-    virtual void vfunc_49();
+    virtual void vfunc_49(s32 a);
     virtual Unk02092d04E vfunc_50(Vec3 *a, void *b);
     virtual void vfunc_51(s16 a, Vec3 *b, Unk02003260A *c);
     virtual void vfunc_52(s16 a, Vec3 *b, Unk02003260A *c);
     virtual void vfunc_53(Unk02092d04E *a);
-    virtual void vfunc_54();
+    virtual Unk020346f0H *vfunc_54(s32 a);
     virtual s32 vfunc_55(Unk020346f0G *a);
     virtual Unk020346f0F *vfunc_56(s32 a);
     virtual Unk020346f0F *vfunc_57(s32 a);
@@ -235,24 +251,24 @@ public:
     virtual void vfunc_67(s32 a);
     virtual void vfunc_68();
     virtual void vfunc_69();
-    virtual void vfunc_70();
-    virtual void vfunc_71();
-    virtual void vfunc_72();
-    virtual void vfunc_73();
+    virtual void vfunc_70(s32 a, s32 b, s32 c, s32 d);
+    virtual s32 vfunc_71(s32 a);
+    virtual void vfunc_72(s32 a, s32 b, s32 c);
+    virtual s32 vfunc_73(s32 a);
     virtual void vfunc_74(s32 a, s32 b);
-    virtual void vfunc_75();
+    virtual void vfunc_75(s32 a, s32 b);
     virtual s32 vfunc_76(s32 a, UnkStruct_020346f0 *b);
     virtual void vfunc_77(s32 a, UnkStruct_020346f0 *b, s32 c);
     virtual void vfunc_78(int a, UnkStruct_020346f0 *b);
     virtual void vfunc_79(int a);
     virtual void vfunc_80(s32 a);
     virtual void vfunc_81(s32 a);
-    virtual void vfunc_82();
-    virtual void vfunc_83();
+    virtual void vfunc_82(s32 a, s32 b);
+    virtual void vfunc_83(s32 a, s32 b);
     virtual void vfunc_84(s32 a, s32 b);
     virtual void vfunc_85(s32 a);
     virtual s32 vfunc_86();
-    virtual void vfunc_87();
+    virtual s32 vfunc_87();
     virtual void vfunc_88();
     virtual void vfunc_89();
     virtual void vfunc_90();
