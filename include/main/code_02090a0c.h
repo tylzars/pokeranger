@@ -4,7 +4,7 @@
 
 struct Unk02090a0c {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
+    /* 04 */ Vec3 mUnk_04;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;

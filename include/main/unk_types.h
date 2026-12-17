@@ -452,6 +452,7 @@ typedef struct Unk020f4730 {
     /* 34 */ Unk020f4730B mUnk_34[4];
     /* 84 */ u8 pad_84[0x10];
     /* 94 */ s32 mUnk_94;
+    /* 98 */ u8 mUnk_98[0xc];
 } Unk020f4730;
 extern Unk020f4730 *data_020f4730;
 

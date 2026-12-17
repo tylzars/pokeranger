@@ -82,7 +82,7 @@ Unk020655e0B *func_0206a944(Unk0206a944 *a, Unk0206a318B *b) {
                 func_020669d0(o, o->mUnk_2f0_0);
             }
             o->mUnk_2f6_0 = 0;
-            func_020021e8(o->mUnk_2a0, o->mUnk_30, o->mUnk_2f6_0);
+            func_020021e8(&o->mUnk_2a0, o->mUnk_30, o->mUnk_2f6_0);
             o->mUnk_310 = func_020b11c4();
             func_020b11e8(q->mUnk_08_7 << 16, 100);
             o->mUnk_2f6_4 = q->mUnk_00_23;
