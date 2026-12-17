@@ -357,7 +357,6 @@ int func_020950cc(Unk02040018E *a, s32 b);
 void func_02093e28(Unk02092d04 *a);
 void func_02093c1c(Unk02092d04 *a);
 void func_02093704(Unk02092d04 *a, s32 b);
-int func_02091160(Unk02092d04 *a);
 void func_0209587c(Unk02092d04B *a);
 u8 *func_02095a44(Unk02095a88 *a, s32 b, s32 c);
 void func_02094104(Unk02092d04 *a);

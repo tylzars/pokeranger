@@ -254,12 +254,14 @@ public:
     /* 0055 */ u8 pad_0055[0x3];
 };
 
+struct Unk02092d04;
+
 class Unk020519ccF {
 public:
     Unk020519ccF();
     ~Unk020519ccF();
 
-    /* 0000 */ u8 pad_0000[0x4];
+    /* 0000 */ Unk02092d04 *mUnk_0000;
 };
 
 class Unk020519ccG {

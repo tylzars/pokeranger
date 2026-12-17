@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/unk_types.h"
+#include "main/code_02090068.h"
 #include "main/code_020878ac.h"
 #include "main/code_02018fcc.h"
 #include "main/code_020200cc.h"
@@ -44,7 +45,6 @@ void func_0208a028(UnkStruct_0208a0b4 *a);
 void func_0208a04c(UnkStruct_0208a0b4 *a);
 
 // callees without a header yet
-void func_02090108(s32 a, u16 *b, s32 c, s32 d, u8 e, u8 f);
 void func_020b66c8(Unk020b6714 *a, s32 b, s32 c, s32 d);
 
 extern u8 data_020eb5f0[];

@@ -4,20 +4,24 @@
 
 class Unk0208fc40 : public Unk020295fc {
 public:
+    Unk0208fc40(u16 a);
+    Unk0208fc40(Unk0208fc40 &a);
+    Unk0208fc40(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g);
+
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mUnk_58;
-    /* 5c */ u16 mUnk_5c;
-    /* 5e */ u16 mUnk_5e;
-    /* 60 */ u8 mUnk_60;
-    /* 61 */ u8 mUnk_61;
-    /* 62 */ u8 mUnk_62;
-    /* 63 */ u8 mUnk_63;
+    /* 5c */ s16 mUnk_5c;
+    /* 5e */ s16 mUnk_5e;
+    /* 60 */ signed char mUnk_60;
+    /* 61 */ signed char mUnk_61;
+    /* 62 */ signed char mUnk_62;
+    /* 63 */ signed char mUnk_63;
     /* 64 */ signed char mUnk_64;
-    /* 65 */ u8 mUnk_65;
-    /* 66 */ u8 mUnk_66;
-    /* 67 */ u8 pad_67;
+    /* 65 */ signed char mUnk_65;
+    /* 66 */ signed char mUnk_66;
+    /* 67 */ signed char mUnk_67;
     /* 68 */ u8 mUnk_68;
     /* 69 */ u8 mUnk_69;
     /* 6a */ u8 mUnk_6a;

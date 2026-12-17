@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02090c28.h"
 #include "main/unk_types.h"
 #include "main/code_0201e754.h"
 #include "main/code_02062280.h"
@@ -72,7 +73,6 @@ extern u8 data_020e6164[];
 void func_020a5b24(void *a);
 void func_020a92b4(void *a);
 void func_020b0820(void *a);
-void func_02090c28(void *a);
 void func_020a5e8c(void *a);
 extern u8 data_020e59f4[];
 extern u8 data_020e60a4[];
@@ -81,7 +81,6 @@ extern u8 data_020e6108[];
 extern u8 data_020e6094[];
 
 void func_020a5ec8(void *a);
-void func_02090c44(void *a);
 void func_020b0838(void *a);
 void func_020a92d8(void *a);
 void func_020a5b44(void *a);

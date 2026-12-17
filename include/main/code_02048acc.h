@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02003260.h"
+#include "main/code_020f4730.h"
 #include "main/code_020b2bfc.h"
 #include "main/code_02053f40.h"
 #include "main/code_02053f70.h"
@@ -28,11 +29,9 @@ struct Unk02048accA {
     /* 0x08 */ Unk02007048 mUnk_08[32];
 };
 
-struct Unk02048accB {
+struct Unk02048accB : public Unk020f4730 {
     Unk02048accB();
     ~Unk02048accB();
-
-    /* 0x00 */ u8 pad_00[0xa4];
 };
 
 struct Unk02048accM {
