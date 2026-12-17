@@ -18,7 +18,8 @@ struct Unk020a9b4cD : Unk020a9b4cB {
 
 struct Unk020a9b4cE : Unk020a9b4cB {
     /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x8];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
 };
@@ -28,7 +29,8 @@ struct Unk020a9b4cF : Unk020a9b4cB {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x8];
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
 };
@@ -64,4 +66,3 @@ extern u32 data_020ef4c0[];
 extern u32 data_020ef4e4[];
 
 void func_020a9b4c(void *param_1, Unk020a9b4cA *b);
-void func_020af244(Unk020a9b4cA *a, Unk020a9b4cB **b, Unk020a9b4cG c);

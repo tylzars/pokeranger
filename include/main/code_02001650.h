@@ -4,13 +4,6 @@
 #include "main/unk_types.h"
 #include "main/code_02074ad4.h"
 
-// Declared here until the code that defines them is added.
-void func_020aecc0(void *a);
-s32 func_020aec90(void *a);
-void func_020aecb4(void *a, s32 b);
-void *func_020aed98(void *a);
-void func_020aed28(void *a);
-
 extern "C" s32 func_020cf2f4(void *a);
 
 u32 func_02001650();

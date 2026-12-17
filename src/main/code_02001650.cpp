@@ -1,5 +1,6 @@
 #include "main/code_02001650.h"
 #include "main/code_02001af4.h"
+#include "main/code_020aea9c.h"
 #include "main/code_02001afc.h"
 #include "main/code_020b2bfc.h"
 #include "main/code_020b20e8.h"
@@ -104,7 +105,7 @@ UnkStruct_020f1878 *func_02001960(UnkStruct_020f1878 *a) {
     a->mUnk_b2[0] = 0;
     a->mUnk_b2[1] = 0;
     a->mUnk_b2[2] = 0;
-    a->mUnk_bc = func_020b20e8(4);
+    a->mUnk_bc = (Unk020aef18C *) func_020b20e8(4);
     return a;
 }
 
@@ -134,7 +135,7 @@ void func_0200188c(UnkStruct_020f1878 *a, s32 b) {
     a->mUnk_b2[2] = c[2];
     if (b != 0) {
         if (a->mUnk_b8 == 0) {
-            void *d = a->mUnk_bc;
+            Unk020aef18C *d = a->mUnk_bc;
             if (d != 0) {
                 d = func_020aed98(d);
             }

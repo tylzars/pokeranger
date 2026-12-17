@@ -49,6 +49,8 @@ struct Unk02001af4 {
     /* 0x14 */ Unk020346f0D mUnk_14;
 };
 
+struct Unk020aef18C;
+
 struct UnkStruct_020f1878 {
     /* 00 */ Unk02001af4 mUnk_00;
     /* 1c */ Unk02001af4 mUnk_1c;
@@ -61,8 +63,8 @@ struct UnkStruct_020f1878 {
     /* b0 */ u8 mUnk_b0;
     /* b1 */ u8 mUnk_b1;
     /* b2 */ u16 mUnk_b2[3];
-    /* b8 */ void *mUnk_b8;
-    /* bc */ void *mUnk_bc;
+    /* b8 */ Unk020aef18C *mUnk_b8;
+    /* bc */ Unk020aef18C *mUnk_bc;
 };
 
 class UnkStruct_020f18c8B {
