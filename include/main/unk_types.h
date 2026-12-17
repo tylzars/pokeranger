@@ -3447,10 +3447,23 @@ public:
 class Unk0208fc40;
 struct Unk020295fc;
 
+struct Unk0207e554H {
+    /* 00 */ u8 pad_00[0x50];
+    /* 50 */ u16 mUnk_50;
+    /* 52 */ u16 mUnk_52;
+};
+
 struct Unk0207e554D {
     /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x80];
-    /* 84 */ s32 mUnk_84;
+    /* 04 */ u8 pad_04[0x64];
+    /* 68 */ signed char mUnk_68;
+    /* 69 */ u8 pad_69[0x7];
+    /* 70 */ Unk020295fc *mUnk_70;
+    /* 74 */ u8 pad_74[0xb];
+    /* 7f */ u8 mUnk_7f;
+    /* 80 */ u8 mUnk_80;
+    /* 81 */ u8 pad_81[0x3];
+    /* 84 */ Unk0207e554H *mUnk_84;
 };
 
 struct Unk0207e554C {
@@ -3532,6 +3545,22 @@ public:
     void func_0207acdc();
     void func_0207b038();
     void func_0207b554();
+    void func_0207b724(s32 a);
+    void func_0207b7c0(s32 a, s32 b);
+    void func_0207ba68(s32 a);
+    void func_0207babc();
+    void func_0207bb48();
+    void func_0207bc10();
+    void func_0207bd4c();
+    void func_0207be3c();
+    void func_0207bf94();
+    void func_0207bfe8();
+    void func_0207c088();
+    void func_0207c108();
+    void func_0207c338();
+    void func_0207c418();
+    void func_0207c450();
+    void func_0207c718();
     void func_0207dae0();
     UnkStruct_0207e554();
     virtual ~UnkStruct_0207e554();
