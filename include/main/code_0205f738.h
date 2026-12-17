@@ -2,11 +2,19 @@
 
 #include "types.h"
 #include "main/code_02061324.h"
+#include "main/code_0205f2c4.h"
 
 struct Unk0205f738 {
-    /* 000 */ u8 pad_000[0x45];
+    /* 000 */ u8 pad_000[0x42];
+    /* 042 */ u8 mUnk_42;
+    /* 043 */ u8 mUnk_43;
+    /* 044 */ u8 mUnk_44;
     /* 045 */ u8 mUnk_45;
-    /* 046 */ u8 pad_046[0xd2];
+    /* 046 */ u8 pad_046[0xa];
+    /* 050 */ Unk0205f2c4B mUnk_50;
+    /* 07c */ Unk0205f2c4C mUnk_7c;
+    /* 0a8 */ Unk0205f2c4E mUnk_a8;
+    /* 0e0 */ Unk0205f2c4D mUnk_e0;
     /* 118 */ Unk02061324 mUnk_118;
 };
 

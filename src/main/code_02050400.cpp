@@ -1,4 +1,6 @@
 #include "main/code_02050400.h"
+#include "main/code_0205e7f4.h"
+#include "main/code_0205f2c4.h"
 #include "main/code_020649b8.h"
 #include "main/code_020079d4.h"
 #include "main/code_0202c6c8.h"
@@ -30,7 +32,7 @@ UnkStruct_020519cc::~UnkStruct_020519cc() {
             func_020b20cc(p);
         }
     }
-    Unk02096248B *q = mUnk_0364;
+    Unk0205e7f4 *q = mUnk_0364;
     if (q != 0) {
         if (q != 0) {
             func_0205ed34(q);
@@ -390,7 +392,7 @@ void UnkStruct_020519cc::vfunc_7(UnkStruct_02053f40 *a) {
             a->func_02053b44();
         }
         func_02050970();
-        if ((mUnk_1a30 == 0 && mUnk_1a2f == 0) || mUnk_0374.mUnk_03e0 != 0) {
+        if ((mUnk_1a30 == 0 && mUnk_1a2f == 0) || mUnk_0374.mUnk_03c4.mUnk_1c != 0) {
             if (mUnk_1ae0 != 0) {
                 mUnk_1ae0->vfunc_5();
             }

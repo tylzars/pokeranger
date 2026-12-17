@@ -1,5 +1,6 @@
 #include "main/code_020529bc.h"
 #include "main/code_0204f568.h"
+#include "main/code_0205e7f4.h"
 #include "main/code_020555a8.h"
 #include "main/code_020519cc.h"
 #include "main/code_02006e80.h"
@@ -244,7 +245,7 @@ UnkStruct_020519cc::UnkStruct_020519cc(Unk0204efa8A *a, Unk020519ccB *b, s32 c, 
     mUnk_1a10.z = 0xc000;
     VEC_Add(&mUnk_19ec, &mUnk_1a10, &mUnk_1a04);
     if (mUnk_1a68->mUnk_0d == 0) {
-        Unk02096248B *t = func_020b2118(0x20);
+        Unk0205e7f4 *t = (Unk0205e7f4 *) func_020b2118(0x20);
         if (t != 0) {
             t = func_0205ed54(t, this);
         }

@@ -4,6 +4,7 @@
 #include "main/code_02040018.h"
 #include "main/code_020519cc.h"
 #include "main/code_02053f70.h"
+#include "main/code_0205f778.h"
 
 struct Unk020dd9cc {
     /* 00 */ u16 mUnk_00[21];
@@ -30,4 +31,3 @@ void func_0204fb34(UnkStruct_020519cc *a, s32 b, s32 c, s32 d);
 void func_0204fbb4(UnkStruct_020519cc *a, Unk020519ccI *b);
 
 // Declared here until the code that defines them is added.
-void func_0205fbe8(void *a);

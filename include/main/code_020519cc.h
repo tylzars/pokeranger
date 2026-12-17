@@ -17,6 +17,8 @@
 #include "main/code_020655e0.h"
 #include "main/code_0206e77c.h"
 #include "main/code_0206f078.h"
+#include "main/code_0205f2c4.h"
+#include "main/code_0205f778.h"
 
 struct Unk02048accH;
 class UnkStruct_020519cc;
@@ -26,6 +28,7 @@ struct Unk020346f0C;
 struct Unk02022808;
 
 struct Unk02059db8E;
+struct Unk0205e7f4;
 
 struct Unk020519ccV {
     /* 00 */ s32 mUnk_00;
@@ -158,7 +161,7 @@ public:
     /* 0358 */ s32 mUnk_0358;
     /* 035c */ s32 mUnk_035c;
     /* 0360 */ s32 mUnk_0360;
-    /* 0364 */ Unk02096248B *mUnk_0364;
+    /* 0364 */ Unk0205e7f4 *mUnk_0364;
 };
 
 // Declared here until the code that defines them is added.
@@ -188,16 +191,44 @@ public:
     /* 04 */ s32 mUnk_04;
 };
 
+struct Unk020519ccO {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ void *mUnk_08;
+};
+
 class Unk020519ccC {
 public:
     Unk020519ccC(UnkStruct_020519cc *a);
     ~Unk020519ccC();
 
-    /* 0000 */ u8 pad_0000[0x3e0];
-    /* 03e0 */ s32 mUnk_03e0;
-    /* 03e4 */ u8 pad_03e4[0x24];
-    /* 0408 */ u8 mUnk_0408;
-    /* 0409 */ u8 pad_0409[0x1b];
+    /* 0000 */ Unk020519ccO mUnk_0000[5];
+    /* 003c */ u8 pad_003c[0x4];
+    /* 0040 */ u8 mUnk_0040;
+    /* 0041 */ u8 mUnk_0041;
+    /* 0042 */ u8 mUnk_0042;
+    /* 0043 */ u8 mUnk_0043;
+    /* 0044 */ u8 mUnk_0044;
+    /* 0045 */ u8 mUnk_0045;
+    /* 0046 */ u8 mUnk_0046;
+    /* 0047 */ u8 mUnk_0047;
+    /* 0048 */ u8 pad_0048[0x4];
+    /* 004c */ UnkStruct_020519cc *mUnk_004c;
+    /* 0050 */ Unk0205f2c4B mUnk_0050;
+    /* 007c */ Unk0205f2c4C mUnk_007c;
+    /* 00a8 */ Unk0205f2c4E mUnk_00a8;
+    /* 00e0 */ Unk0205f2c4D mUnk_00e0;
+    /* 0118 */ Unk02061324 mUnk_0118;
+    /* 0140 */ u8 pad_0140[0xc];
+    /* 014c */ Unk0205f2c4F mUnk_014c;
+    /* 0208 */ Unk0205f2c4G mUnk_0208;
+    /* 0244 */ Unk0205f2c4H mUnk_0244;
+    /* 02a4 */ Unk0205f2c4H mUnk_02a4;
+    /* 0304 */ Unk0205f2c4H mUnk_0304;
+    /* 0364 */ Unk0205f2c4H mUnk_0364;
+    /* 03c4 */ Unk0205f778B mUnk_03c4;
+    /* 03e4 */ Unk0205f778C mUnk_03e4;
+    /* 0408 */ Unk0205f778D mUnk_0408;
 };
 
 class Unk020519ccD {
@@ -495,4 +526,3 @@ extern u8 data_020e6fb0[];
 
 u8 *func_02057210(s32 a);
 Unk020519ccL *func_0205e488(UnkStruct_020519cc *a, Unk020519ccB *b);
-Unk02096248B *func_0205ed54(Unk02096248B *a, UnkStruct_020519cc *b);
