@@ -3684,6 +3684,11 @@ class UnkStruct_02085060 : public UnkStruct_0208a0b4 {
 public:
     UnkStruct_02085060();
     virtual ~UnkStruct_02085060();
+    void func_02084888();
+    void func_02084af8();
+    void func_02084df8(u8 a);
+    void func_02084e0c();
+    s32 func_02084ec4();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -3708,17 +3713,20 @@ public:
     virtual void func_v23();
     virtual void func_v24();
     virtual void func_v25();
+    virtual s32 func_v26() = 0;
+    virtual void func_v27() = 0;
 
-    /* 4516 */ u8 pad_4516[0x2ac2];
+    /* 4516 */ u8 pad_4516[0x2];
+    /* 4518 */ u8 mUnk_4518[0x140];
+    /* 4658 */ u8 pad_4658[0x2980];
     /* 6fd8 */ void *mUnk_6fd8;
     /* 6fdc */ void *mUnk_6fdc;
     /* 6fe0 */ u8 pad_6fe0[0x50];
     /* 7030 */ void *mUnk_7030;
     /* 7034 */ s32 mUnk_7034;
     /* 7038 */ void *mUnk_7038;
-    /* 703c */ u8 pad_703c[0x8];
-    /* 7044 */ void *mUnk_7044;
-    /* 7048 */ u8 pad_7048[0x10];
+    /* 703c */ void *mUnk_703c[2];
+    /* 7044 */ void *mUnk_7044[5];
     /* 7058 */ u8 mUnk_7058;
     /* 7059 */ u8 mUnk_7059;
     /* 705a */ u8 mUnk_705a;
@@ -3732,6 +3740,7 @@ class UnkStruct_02085adc : public UnkStruct_02071058 {
 public:
     UnkStruct_02085adc();
     virtual ~UnkStruct_02085adc();
+    s32 func_020858b8(u16 a, u16 b);
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -3739,8 +3748,8 @@ public:
     virtual s32 func_v6();
     virtual s32 func_v7();
     virtual s32 func_v8(s32 a);
-    virtual s32 func_v9();
-    virtual s32 func_v10();
+    virtual s32 func_v9(s32 a, s32 b);
+    virtual void func_v10();
     virtual void func_v11();
     virtual void func_v12();
     virtual void func_v13();
@@ -3756,6 +3765,8 @@ public:
     virtual void func_v23();
     virtual void func_v24();
     virtual void func_v25();
+    virtual void func_v26() = 0;
+    virtual void func_v27() = 0;
 
     /* 4516 */ u8 pad_4516[0x276];
     /* 478c */ s32 mUnk_478c;
