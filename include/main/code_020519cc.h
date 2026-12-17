@@ -303,7 +303,7 @@ public:
     virtual Unk020346f0C *vfunc_10();
     virtual void vfunc_11();
     virtual void vfunc_12();
-    virtual void vfunc_13();
+    virtual s32 vfunc_13(Vec3 *a);
     virtual void vfunc_14();
     virtual Vec3 *vfunc_15();
     virtual void vfunc_16();

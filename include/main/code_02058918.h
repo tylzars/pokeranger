@@ -4,6 +4,7 @@
 #include "main/unk_types.h"
 #include "main/code_02058848.h"
 #include "main/code_02059db8.h"
+#include "main/code_0205a898.h"
 #include "main/code_020519cc.h"
 #include "main/code_02003260.h"
 #include "main/code_02040018.h"
@@ -47,10 +48,4 @@ void func_02059d7c(Unk02059db8E *a);
 // Declared here until the code that defines them is added.
 void func_020b79dc(UnkStruct_02002970 *a, s32 b);
 s32 func_020b7a70(UnkStruct_02002970 *a, s32 b);
-void func_0205b3ec(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, UnkStruct_020519cc *d, s32 e);
-void func_0205b5cc(Unk02059db8 *a, Unk02059db8E *b, UnkStruct_020519cc *c, s32 d);
-void func_0205b38c(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8H *c, UnkStruct_020519cc *d, s32 e);
-void func_0205b184(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8B *c, UnkStruct_020519cc *d, s32 e);
 void func_020da9d0(void *a, u32 b, u32 c, void (*d)(void *));
-void func_0205b154(void *a);
-void func_0205b5e4(void *a);

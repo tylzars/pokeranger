@@ -14,6 +14,7 @@
 #include "main/code_020438f4.h"
 #include "main/code_02007048.h"
 #include "main/code_0204fc00.h"
+#include "main/code_0205a898.h"
 
 struct Unk02092d04;
 
@@ -357,7 +358,6 @@ void func_02093e28(Unk02092d04 *a);
 void func_02093c1c(Unk02092d04 *a);
 void func_02093704(Unk02092d04 *a, s32 b);
 int func_02091160(Unk02092d04 *a);
-int func_0205b688(u16 a);
 void func_0209587c(Unk02092d04B *a);
 u8 *func_02095a44(Unk02095a88 *a, s32 b, s32 c);
 void func_02094104(Unk02092d04 *a);

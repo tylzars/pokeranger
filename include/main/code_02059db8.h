@@ -8,12 +8,19 @@
 #include "main/code_0204307c.h"
 
 struct Unk02059db8H {
-    /* 00 */ u8 pad_00[0x4];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s16 mUnk_10;
+    /* 12 */ u8 pad_12[0x2];
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x34];
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ Unk0201c184 mUnk_20;
+    /* 2c */ Unk0201c184 mUnk_2c;
+    /* 38 */ Unk0201c184 mUnk_38;
+    /* 44 */ Unk0201c184 mUnk_44;
 };
 
 struct Unk02059db8K {
@@ -68,7 +75,8 @@ struct Unk02059db8 {
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u16 mUnk_0e;
     /* 10 */ s16 mUnk_10;
-    /* 12 */ u8 pad_12[0x4];
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
     /* 18 */ u16 mUnk_18;
     /* 1a */ u8 pad_1a[0x2];
@@ -77,11 +85,13 @@ struct Unk02059db8 {
 
 struct Unk02059db8F {
     /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01;
+    /* 01 */ u8 mUnk_01;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 mUnk_05;
     /* 06 */ u16 mUnk_06;
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 pad_09[0x3];
 };
 
 struct Unk02059db8D {
@@ -128,15 +138,7 @@ struct Unk02059db8E {
 
 void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e);
 
-// Declared here until the code that defines them is added.
-void func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c);
-void func_0205abc8(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f);
-Unk02003260A *func_0205ac88(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, s32 g);
-void func_0205ad54(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, s32 g, s32 h);
-Unk02003260A *func_0205ae30(Unk02059db8 *a, s32 b, s32 c, s32 d, s32 e, Unk02040018E *f, s32 g, s32 h, s32 i);
-void func_0205af0c(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, Unk02059db8E *g);
-void func_0205afc8(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Unk02040018E *d, s32 e);
-Vec3 func_0205b12c(s32 a);
+#include "main/code_0205a898.h"
 
 static inline s32 func_02059db8_inline(Vec3 *u) {
     s32 i;

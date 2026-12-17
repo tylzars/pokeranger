@@ -10,7 +10,9 @@ struct Unk0205f738 {
     /* 043 */ u8 mUnk_43;
     /* 044 */ u8 mUnk_44;
     /* 045 */ u8 mUnk_45;
-    /* 046 */ u8 pad_046[0xa];
+    /* 046 */ u8 pad_046[0x2];
+    /* 048 */ u8 mUnk_48;
+    /* 049 */ u8 pad_049[0x7];
     /* 050 */ Unk0205f2c4B mUnk_50;
     /* 07c */ Unk0205f2c4C mUnk_7c;
     /* 0a8 */ Unk0205f2c4E mUnk_a8;

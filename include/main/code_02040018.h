@@ -50,7 +50,7 @@ public:
     virtual void vfunc_12();
     virtual void vfunc_13();
     virtual void vfunc_14();
-    virtual void vfunc_15();
+    virtual Vec3 *vfunc_15();
     virtual s32 vfunc_16(s32 a);
     virtual void vfunc_17(s32 a, s32 b);
     virtual void vfunc_18(s32 a);
@@ -119,7 +119,7 @@ public:
     /* 19b0 */ Unk020698d4 mUnk_19b0;
     /* 19cc */ u8 pad_19cc[0x10];
     /* 19dc */ UnkStruct_020555a8 *mUnk_19dc;
-    /* 19e0 */ u8 pad_19e0[0x4];
+    /* 19e0 */ UnkStruct_020555a8 *mUnk_19e0;
     /* 19e4 */ Unk02059db8E *mUnk_19e4;
     /* 19e8 */ u8 pad_19e8[4];
     /* 19ec */ Vec3 mUnk_19ec;
@@ -136,7 +136,8 @@ public:
     /* 1a2e */ u8 mUnk_1a2e;
     /* 1a2f */ u8 pad_1a2f[0x5];
     /* 1a34 */ u8 *mUnk_1a34;
-    /* 1a38 */ u8 pad_1a38[0x30];
+    /* 1a38 */ u8 *mUnk_1a38;
+    /* 1a3c */ u8 pad_1a3c[0x2c];
     /* 1a68 */ Unk0205f51cC *mUnk_1a68;
     /* 1a6c */ s32 mUnk_1a6c;
     /* 1a70 */ Unk0201b854D *mUnk_1a70;
