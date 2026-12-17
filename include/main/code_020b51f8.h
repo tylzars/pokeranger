@@ -8,7 +8,8 @@ struct Unk020b51f8B {
 };
 
 struct Unk020b51f8 {
-    /* 0x00 */ u8 pad_00[0x8];
+    /* 0x00 */ u32 mUnk_00;
+    /* 0x04 */ u32 mUnk_04;
     /* 0x08 */ Unk020b51f8B *mUnk_08;
 };
 

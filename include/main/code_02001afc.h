@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020b3b5c.h"
 #include "main/unk_types.h"
 #include "main/code_02074ad4.h"
 
@@ -17,17 +18,6 @@ extern "C" void func_020b2e8c(void *a, void *b, void *c, u32 d);
 s32 func_020b33e8(void *a, void *b);
 s32 func_020b3354(void *a);
 s32 func_020b2ed4(void *a);
-void func_020b446c(void *a);
-s32 func_020b4224(void *a, const char *b, void *c, u32 d, s32 e, s32 f, s32 g);
-void func_020b4448(void *a, const char *b);
-s32 func_020b4434(void *a);
-s32 func_020b43c8(void *a);
-s32 func_020b4334(void *a, void *b, s32 c);
-s32 func_020b42e8(void *a, void *b);
-s32 func_020b42b4(void *a, void *b);
-u32 func_020b43f4(void *a);
-s32 func_020b4284(void *a);
-s32 func_020b4384(void *a, void *b);
 void func_020b34a8(void *a);
 void func_020b34c8(void *a);
 

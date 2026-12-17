@@ -1,4 +1,7 @@
 #include "main/code_020b0be8.h"
+#include "main/code_020b46fc.h"
+#include "main/code_020b494c.h"
+#include "main/code_020b5a14.h"
 #include "registers.h"
 
 #pragma thumb on
@@ -121,7 +124,7 @@ void func_020b0dc0() {
 UnkStruct_02000f90::UnkStruct_02000f90(Unk02000b88B *a) {
     data_020f1868 = this;
     data_020f1870 = mUnk_04;
-    func_020b4988(&mUnk_1c);
+    func_020b4988((s32) &mUnk_1c);
     data_020f186c = &mUnk_20;
     func_020b2e34(&mUnk_24);
     func_020b0d20();
@@ -149,7 +152,7 @@ void UnkStruct_02000f90::func_020b0d20() {
 UnkStruct_02000e64::UnkStruct_02000e64(Unk02000b88B *a) : UnkStruct_02000f90(a) {
     func_020b0c68();
     if (a->mUnk_0c != 0) {
-        func_020b46fc(mUnk_40);
+        func_020b46fc((Unk020b46fc *) mUnk_40);
     }
     if (a->mUnk_08 != -1) {
         func_020cbec0(a->mUnk_08);
@@ -168,7 +171,7 @@ void UnkStruct_02000e64::func_020b0c68() {
     mUnk_3c = r;
     r = func_020b0e4c(4, 0);
     if (r != 0) {
-        r = func_020b4734(r, -1);
+        r = func_020b4734((Unk020b4734 *) r, -1);
     }
     mUnk_40 = r;
     Unk020b6714 *m = (Unk020b6714 *) func_020b0e4c(0x300c, 0);
@@ -182,7 +185,7 @@ void UnkStruct_02000e64::func_020b0c68() {
     mUnk_44 = m;
     r = func_020b0e4c(0x38, 0);
     if (r != 0) {
-        r = func_020b4878(r);
+        r = func_020b4878((Unk020b4780 *) r);
     }
     mUnk_4c = r;
     mUnk_38 = 0;
@@ -197,7 +200,7 @@ void UnkStruct_02000e64::func_020b0c2c() {
     if (mUnk_38 != 0) {
         void *p = mUnk_38;
         if (p != 0) {
-            func_020b5a14(p);
+            func_020b5a14((Unk020b5504 *) p);
             func_020b20cc(p);
         }
     }

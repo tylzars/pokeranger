@@ -29,18 +29,18 @@ Unk020f187c::~Unk020f187c() {
 }
 
 s32 func_02002000(Unk020f187c *a, void *b, u32 c, const char *d) {
-    u8 e[12];
+    Unk020b4408 e;
     s32 f = func_02001c50(a);
     if (f == 5) {
         a->mUnk_78 = 1;
     }
     if (f == 0) {
-        func_020b4448(e, d);
-        if (func_020b4434(e) != 0) {
-            if (func_020b43f4(e) > c) {
+        func_020b4448(&e, d);
+        if (func_020b4434(&e) != 0) {
+            if (func_020b43f4(&e) > c) {
                 return 2;
             }
-            switch (func_020b4384(e, b)) {
+            switch (func_020b4384(&e, b)) {
                 case 0:
                     DC_FlushRange(b, c);
                     return 0;
@@ -57,10 +57,10 @@ s32 func_02002000(Unk020f187c *a, void *b, u32 c, const char *d) {
 }
 
 s32 func_02001fd4(Unk020f187c *a, const char *b) {
-    u8 c[12];
-    func_020b4448(c, b);
-    if (func_020b4434(c) != 0) {
-        if (func_020b4284(c) != 0) {
+    Unk020b4408 c;
+    func_020b4448(&c, b);
+    if (func_020b4434(&c) != 0) {
+        if (func_020b4284(&c) != 0) {
             return 0;
         }
         return 3;
@@ -69,10 +69,10 @@ s32 func_02001fd4(Unk020f187c *a, const char *b) {
 }
 
 s32 func_02001fb0(Unk020f187c *a, const char *b) {
-    u8 c[12];
-    func_020b4448(c, b);
-    if (func_020b4434(c) != 0) {
-        return func_020b43f4(c);
+    Unk020b4408 c;
+    func_020b4448(&c, b);
+    if (func_020b4434(&c) != 0) {
+        return func_020b43f4(&c);
     }
     return 0;
 }
@@ -90,33 +90,33 @@ s32 func_02001f80(Unk020f187c *a) {
 }
 
 s32 func_02001f54(Unk020f187c *a, void *b, u32 c) {
-    u8 d[12];
-    func_020b4448(d, func_020020a8(c));
-    if (func_020b42b4(d, b) != 0) {
+    Unk020b4408 d;
+    func_020b4448(&d, func_020020a8(c));
+    if (func_020b42b4(&d, b) != 0) {
         return 0;
     }
     return 3;
 }
 
 s32 func_02001ecc(Unk020f187c *a, void *b, u32 c, const char *d, u8 e) {
-    u8 f[12];
+    Unk020b4408 f;
     s32 g = func_02001f80(a);
     if (g == 0 || g == 1 || g == 5) {
         g = func_02001cc4(a);
         if (g == 0) {
-            func_020b4448(f, d);
+            func_020b4448(&f, d);
             DC_FlushRange(b, c);
-            if (func_020b4434(f) != 0) {
-                if (func_020b43c8(f) == 0) {
+            if (func_020b4434(&f) != 0) {
+                if (func_020b43c8(&f) == 0) {
                     return 4;
                 }
                 if (e == 0) {
-                    if (func_020b4334(f, b, 1) != 0) {
+                    if (func_020b4334(&f, b, 1) != 0) {
                         return 0;
                     }
                     return 3;
                 } else {
-                    if (func_020b42e8(f, b) != 0) {
+                    if (func_020b42e8(&f, b) != 0) {
                         return 0;
                     }
                     return 3;
@@ -144,7 +144,7 @@ s32 func_02001e8c(Unk020f187c *a, void *b, u32 c, const char *d, s32 e) {
 
 s32 func_02001dd8(Unk020f187c *a, void *b, u32 c, s32 d, u8 e) {
     u32 f;
-    u8 g[12];
+    Unk020b4408 g;
     s32 h = func_02001e8c(a, b, c, 0, d);
     if (h != 0) {
         return h;
@@ -153,16 +153,16 @@ s32 func_02001dd8(Unk020f187c *a, void *b, u32 c, s32 d, u8 e) {
     if (h != 2) {
         return h;
     }
-    func_020b446c(g);
+    func_020b446c(&g);
     switch (d) {
         case 0:
-            f = func_020b4224(g, data_020e4204, b, c, 2, 0, 1);
+            f = func_020b4224(&g, data_020e4204, b, c, 2, 0, 1);
             break;
         case 1:
-            f = func_020b4224(g, data_020e41ec, b, c, 2, 0, 1);
+            f = func_020b4224(&g, data_020e41ec, b, c, 2, 0, 1);
             break;
         case 2:
-            f = func_020b4224(g, data_020e41f8, b, c, 2, 0, 1);
+            f = func_020b4224(&g, data_020e41f8, b, c, 2, 0, 1);
             break;
     }
     if (f != 0) {
@@ -180,9 +180,9 @@ s32 func_02001d80(Unk020f187c *a, void *b, u32 c, const char *d) {
     if (e != 2) {
         return e;
     }
-    u8 g[12];
-    func_020b446c(g);
-    if (func_020b4224(g, d, b, c, 1, 0, 1) != 0) {
+    Unk020b4408 g;
+    func_020b446c(&g);
+    if (func_020b4224(&g, d, b, c, 1, 0, 1) != 0) {
         return 0;
     }
     return 3;

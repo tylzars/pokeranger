@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020b44a0.h"
 #include "main/code_0202c330.h"
 #include "file_archive_access_7.h"
 #include "main/unk_types.h"
@@ -129,9 +130,7 @@ void func_0208e818(void *a, s32 b);
 void func_0208ee58(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 Unk02096248B *func_020b2118(u32 a);
 u32 func_0201cf50();
-s32 func_020b44a0(void *a, void *b, s32 c);
-u32 func_020b4554(void *a);
-void DC_FlushRange(const void *a, u32 b);
+extern "C" void DC_FlushRange(const void *a, u32 b);
 
 extern UnkStruct_020e89dc data_020e89dc[];
 extern UnkStruct_020ea990 data_020ea990;
