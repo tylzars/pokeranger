@@ -3,8 +3,8 @@
 
 #pragma thumb on
 
-void func_020701d0(Unk020701d0 *p, s32 q, s32 r) {
-    if (p->mUnk_a8 != 0) {
-        func_02029f10(p->mUnk_a8, q, r);
+void func_020701d0(Unk020f4724 *p, s32 q, s32 r) {
+    if (p->mUnk_0a8 != 0) {
+        func_02029f10(p->mUnk_0a8, q, r);
     }
 }

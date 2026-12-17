@@ -89,7 +89,7 @@ s32 UnkStruct_02077694::func_v2() {
                         func_0208cca4(this, 0, 1, 8, 0);
                         t->mUnk_3dc0 = 16;
                         func_02065d68(data_020f458c, 16, 11, 5, 127);
-                        func_02065ccc((s32) data_020f458c, 16);
+                        func_02065ccc(data_020f458c, 16);
                         break;
                     case 18:
                     case 22:
@@ -139,7 +139,7 @@ s32 UnkStruct_02077694::func_v2() {
 // destructor; 12 bytes smaller
 UnkStruct_02077694::~UnkStruct_02077694() {
     Unk02077694C *t = (Unk02077694C *) this;
-    func_0207018c((Unk0207018c *) data_020f4724, 1);
+    func_0207018c(data_020f4724, 1);
     func_020701e4(data_020f4724);
     if (t->mUnk_3c20 != 0) {
         func_020b20b0(t->mUnk_3c20);

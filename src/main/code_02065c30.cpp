@@ -4,7 +4,7 @@
 #pragma thumb off
 
 // non-matching: regs: the mla result is in r3 and the add #12 result in r0, not r0 and r3; the later loads use r0
-void func_02065c30(int a, u32 b) {
+void func_02065c30(Unk020f458c *a, u32 b) {
     u32 i;
     s32 *c;
     for (i = 0; i < 8; i++, b >>= 1) {
@@ -23,7 +23,7 @@ void func_02065c30(int a, u32 b) {
 }
 
 // non-matching: regs: the mla result is in r3 and the add #12 result in r0, not r0 and r3; the later loads use r0
-void func_02065ccc(int a, u32 b) {
+void func_02065ccc(Unk020f458c *a, u32 b) {
     u32 i;
     s32 *c;
     for (i = 0; i < 8; i++, b >>= 1) {
