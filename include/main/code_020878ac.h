@@ -67,6 +67,8 @@ struct UnkStruct_020e89dc {
 struct UnkStruct_020ea990 {
     /* 00 */ u8 mUnk_00[0x18];
     /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 pad_1c[0x2c];
+    /* 48 */ s32 mUnk_48;
 };
 
 class UnkStruct_0202c2e0 : public Unk0202ba08 {

@@ -276,7 +276,9 @@ typedef struct Unk020f398cE {
 typedef struct Unk020f398cC {
     /* 00 */ u8 pad_00[0x2];
     /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x29];
+    /* 03 */ u8 pad_03[0x1f];
+    /* 22 */ u16 mUnk_22;
+    /* 24 */ u8 pad_24[0x8];
     /* 2c */ Unk020f398cD *mUnk_2c;
     /* 30 */ Unk020f398cE *mUnk_30;
 } Unk020f398cC;
@@ -3654,7 +3656,12 @@ public:
     /* 502c */ void *mUnk_502c;
     /* 5030 */ void *mUnk_5030;
     /* 5034 */ void *mUnk_5034;
-    /* 5038 */ u8 pad_5038[0x110];
+    /* 5038 */ u8 pad_5038[0x28];
+    /* 5060 */ Unk0202ba08 mUnk_5060;
+    /* 5088 */ Unk0202ba08 mUnk_5088;
+    /* 50b0 */ Unk0202ba08 mUnk_50b0;
+    /* 50d8 */ u8 mUnk_50d8;
+    /* 50d9 */ u8 pad_50d9[0x6f];
     /* 5148 */ s32 mUnk_5148;
     /* 514c */ s32 mUnk_514c;
     /* 5150 */ s32 mUnk_5150;
@@ -4571,7 +4578,7 @@ public:
 
     /* 5fbe */ u8 pad_5fbe[0x2];
     /* 5fc0 */ void *mUnk_5fc0;
-    /* 5fc4 */ void *mUnk_5fc4;
+    /* 5fc4 */ Unk020295fc *mUnk_5fc4[12];
 };
 
 class UnkStruct_020806b0 : public UnkStruct_020837b4 {
@@ -4589,7 +4596,7 @@ public:
 
     /* 5fbe */ u8 pad_5fbe[0x2];
     /* 5fc0 */ void *mUnk_5fc0;
-    /* 5fc4 */ void *mUnk_5fc4;
+    /* 5fc4 */ Unk020295fc *mUnk_5fc4[3];
 };
 
 class UnkStruct_02081964 : public UnkStruct_020837b4 {
