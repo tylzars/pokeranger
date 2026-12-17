@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020295fc.h"
+#include "main/code_0208eebc.h"
 #include "main/code_0208ddd4.h"
 #include "main/code_02053f40.h"
 #include "main/code_02053f70.h"
@@ -1361,7 +1362,8 @@ public:
     /* 001e */ s16 mUnk_001e;
     /* 0020 */ u8 pad_0020[0x13];
     /* 0033 */ u8 mUnk_0033;
-    /* 0034 */ u8 pad_0034[0x2];
+    /* 0034 */ u8 mUnk_0034;
+    /* 0035 */ u8 pad_0035[0x1];
     /* 0036 */ u8 mUnk_0036;
     /* 0037 */ u8 pad_0037[0x1];
     /* 0038 */ s32 mUnk_0038;
@@ -3660,11 +3662,10 @@ public:
     /* 5060 */ Unk0202ba08 mUnk_5060;
     /* 5088 */ Unk0202ba08 mUnk_5088;
     /* 50b0 */ Unk0202ba08 mUnk_50b0;
-    /* 50d8 */ u8 mUnk_50d8;
-    /* 50d9 */ u8 pad_50d9[0x6f];
+    /* 50d8 */ UnkStruct_0208eebc mUnk_50d8;
     /* 5148 */ s32 mUnk_5148;
     /* 514c */ s32 mUnk_514c;
-    /* 5150 */ s32 mUnk_5150;
+    /* 5150 */ void *mUnk_5150;
     /* 5154 */ s32 mUnk_5154;
     /* 5158 */ s32 mUnk_5158;
     /* 515c */ s32 mUnk_515c;
@@ -4652,25 +4653,19 @@ public:
     /* 5fbe */ u8 pad_5fbe[0x2];
     /* 5fc0 */ void *mUnk_5fc0;
     /* 5fc4 */ void *mUnk_5fc4;
-    /* 5fc8 */ void *mUnk_5fc8;
-    /* 5fcc */ void *mUnk_5fcc;
-    /* 5fd0 */ void *mUnk_5fd0;
-    /* 5fd4 */ void *mUnk_5fd4;
-    /* 5fd8 */ void *mUnk_5fd8;
-    /* 5fdc */ void *mUnk_5fdc;
-    /* 5fe0 */ u8 pad_5fe0[0x8];
+    /* 5fc8 */ Unk020295fc *mUnk_5fc8[5];
+    /* 5fdc */ Unk020295fc *mUnk_5fdc[3];
     /* 5fe8 */ s32 mUnk_5fe8;
     /* 5fec */ s32 mUnk_5fec;
-    /* 5ff0 */ u8 pad_5ff0[0x6c];
-    /* 605c */ s32 mUnk_605c;
-    /* 6060 */ u8 pad_6060[0x70];
+    /* 5ff0 */ UnkStruct_0208eebc mUnk_5ff0;
+    /* 6060 */ UnkStruct_0208eebc mUnk_6060;
     /* 60d0 */ s32 mUnk_60d0;
     /* 60d4 */ s32 mUnk_60d4;
-    /* 60d8 */ void *mUnk_60d8;
-    /* 60dc */ void *mUnk_60dc;
+    /* 60d8 */ s32 mUnk_60d8;
+    /* 60dc */ s32 mUnk_60dc;
     /* 60e0 */ s32 mUnk_60e0;
     /* 60e4 */ s32 mUnk_60e4;
-    /* 60e8 */ void *mUnk_60e8;
+    /* 60e8 */ s32 mUnk_60e8;
     /* 60ec */ u8 mUnk_60ec;
     /* 60ed */ u8 mUnk_60ed;
 };
