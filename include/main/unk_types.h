@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020295fc.h"
+#include "main/code_0208ddd4.h"
 #include "main/code_02053f40.h"
 #include "main/code_02053f70.h"
 #include "main/code_02017a30.h"
@@ -360,6 +361,26 @@ typedef struct Unk020f46b8 {
 } Unk020f46b8;
 extern Unk020f46b8 data_020f46b8;
 
+struct Unk020700dc {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 mUnk_1c;
+    /* 1d */ signed char mUnk_1d;
+    /* 1e */ u8 mUnk_1e;
+    /* 1f */ u8 mUnk_1f;
+    /* 20 */ u8 mUnk_20;
+    /* 21 */ u8 mUnk_21;
+    /* 22 */ u8 mUnk_22;
+    /* 23 */ u8 pad_23;
+};
+
 class Unk020f4724B {
 public:
     virtual void vfunc_0();
@@ -370,8 +391,8 @@ public:
     virtual void vfunc_5();
     virtual void vfunc_6();
     virtual void vfunc_7();
-    virtual void vfunc_8();
-    virtual void vfunc_9();
+    virtual void vfunc_8(Unk020700dc *a);
+    virtual s32 vfunc_9();
     virtual void vfunc_10(s32 a);
     virtual void vfunc_11(s32 a);
     virtual void vfunc_12(s32 a);
@@ -380,7 +401,7 @@ public:
     virtual void vfunc_15();
     virtual void vfunc_16(s32 a);
     virtual void vfunc_17(s32 a, s32 b);
-    virtual void vfunc_18();
+    virtual s32 vfunc_18();
     virtual s32 vfunc_19();
 };
 
@@ -389,8 +410,9 @@ typedef struct Unk020f4724 {
     /* 09c */ Unk020f4724B *mUnk_09c;
     /* 0a0 */ s32 mUnk_0a0;
     /* 0a4 */ s32 mUnk_0a4;
-    /* 0a8 */ void *mUnk_0a8;
-    /* 0ac */ u8 pad_0ac[0x8];
+    /* 0a8 */ UnkStruct_0208ddd4 *mUnk_0a8;
+    /* 0ac */ s32 mUnk_0ac;
+    /* 0b0 */ s32 mUnk_0b0;
     /* 0b4 */ u8 mUnk_0b4;
     /* 0b5 */ u8 pad_0b5[0x57];
     /* 10c */ void *mUnk_10c;
@@ -414,24 +436,31 @@ typedef struct Unk020f4724 {
     /* 208 */ u8 pad_208[0x60];
     /* 268 */ signed char mUnk_268;
     /* 269 */ u8 mUnk_269;
-    /* 26a */ u8 pad_26a[0x3e];
+    /* 26a */ u8 pad_26a[0x6];
+    /* 270 */ u32 mUnk_270[7];
+    /* 28c */ u32 mUnk_28c[7];
     /* 2a8 */ u16 mUnk_2a8;
     /* 2aa */ u8 mUnk_2aa;
-    /* 2ab */ u8 pad_2ab[0x5];
+    /* 2ab */ u8 pad_2ab;
+    /* 2ac */ s32 mUnk_2ac;
     /* 2b0 */ u16 mUnk_2b0;
     /* 2b2 */ u16 mUnk_2b2;
     /* 2b4 */ u16 mUnk_2b4;
-    /* 2b6 */ u16 mUnk_2b6;
+    /* 2b6 */ s16 mUnk_2b6;
     /* 2b8 */ s32 mUnk_2b8;
     /* 2bc */ s32 mUnk_2bc;
-    /* 2c0 */ u8 pad_2c0[0x8];
+    /* 2c0 */ s32 mUnk_2c0;
+    /* 2c4 */ s32 mUnk_2c4;
     /* 2c8 */ u8 mUnk_2c8;
     /* 2c9 */ u8 mUnk_2c9;
-    /* 2ca */ u8 pad_2ca[0x2];
+    /* 2ca */ u8 mUnk_2ca;
+    /* 2cb */ u8 mUnk_2cb;
     /* 2cc */ u8 mUnk_2cc;
     /* 2cd */ u8 mUnk_2cd;
     /* 2ce */ u8 mUnk_2ce;
-    /* 2cf */ u8 pad_2cf[0x5];
+    /* 2cf */ u8 pad_2cf;
+    /* 2d0 */ u8 mUnk_2d0;
+    /* 2d1 */ u8 pad_2d1[0x3];
     /* 2d4 */ void *mUnk_2d4;
     /* 2d8 */ s32 mUnk_2d8;
     /* 2dc */ u8 mUnk_2dc;
@@ -461,7 +490,8 @@ extern Unk020f4730 *data_020f4730;
 typedef struct Unk020f4734B {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
+    /* 08 */ void **mUnk_08;
+    /* 0c */ u8 pad_0c[0x4];
     /* 10 */ void *mUnk_10;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
@@ -3107,12 +3137,17 @@ public:
     /* 138 */ s32 mUnk_138;
 };
 
-class UnkStruct_0206fdb4 : public Unk020295fc {
+class UnkStruct_0206fd84 : public Unk020295fc {
+public:
+    virtual ~UnkStruct_0206fd84() {}
+    virtual void func_v4();
+};
+
+class UnkStruct_0206fdb4 : public UnkStruct_0206fd84 {
 public:
     UnkStruct_0206fdb4();
     virtual ~UnkStruct_0206fdb4();
     virtual s32 func_v2();
-    virtual void func_v4();
 
     /* 4c */ u8 pad_4c[0x20];
     /* 6c */ void *mUnk_6c;
@@ -3137,11 +3172,10 @@ public:
     /* 4c */ void *mUnk_4c;
 };
 
-class UnkStruct_0206fe3c : public Unk020295fc {
+class UnkStruct_0206fe3c : public UnkStruct_0206fd84 {
 public:
     virtual ~UnkStruct_0206fe3c();
     virtual s32 func_v2();
-    virtual void func_v4();
 
     /* 4c */ u8 pad_4c[0x18];
     /* 64 */ signed char mUnk_64;
@@ -3645,7 +3679,7 @@ public:
     virtual void func_v16();
     virtual void func_v17();
     virtual s32 func_v18();
-    virtual s32 func_v19(s32 a, s32 b, s32 c);
+    virtual s32 func_v19();
     virtual void func_v20();
     virtual void func_v21();
     virtual void func_v22();
