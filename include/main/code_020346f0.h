@@ -213,7 +213,7 @@ public:
     virtual void vfunc_64();
     virtual int vfunc_65(int a);
     virtual int vfunc_66();
-    virtual void vfunc_67();
+    virtual void vfunc_67(s32 a);
     virtual void vfunc_68();
     virtual void vfunc_69();
     virtual void vfunc_70();

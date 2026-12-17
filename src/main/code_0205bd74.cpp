@@ -9,7 +9,7 @@
 #include "main/code_02053e88.h"
 #include "main/code_0205f738.h"
 #include "main/code_02015cb4.h"
-#include "main/code_02091000.h"
+#include "main/code_02091280.h"
 #include "main/code_02092d04.h"
 #include "main/code_02095a88.h"
 #include "main/code_020b126c.h"
@@ -41,7 +41,7 @@ void UnkStruct_0205d34c::func_0205d254(s32 a) {
                 if (func_02007818(&mUnk_88[i]) != 0) {
                     Unk02003260G *g = &mUnk_88[i];
                     Unk02003260A *o = func_02007818(g) != 0 ? g->mUnk_00 : z;
-                    func_020914f8(o, 1, n);
+                    func_020914f8((Unk02092d04 *) o, 1, n);
                 }
             }
         }
@@ -481,7 +481,7 @@ void UnkStruct_0205b6a0::func_0205c70c(s32 a, s32 b) {
                 r4 = func_0205c7c8(r4, t);
             }
             if (u != 0) {
-                func_020914e4((Unk02003260A *) r4, u);
+                func_020914e4((Unk02092d04 *) r4, u);
             }
         }
         r4 = v3;

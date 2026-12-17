@@ -1,4 +1,5 @@
 #include "main/code_02092d04.h"
+#include "main/code_02091280.h"
 #include "main/code_020058f0.h"
 #include "main/code_02090c04.h"
 #include "main/code_02090a4c.h"
@@ -200,9 +201,9 @@ Unk02040018G *func_02094888(Unk02003260A *a, Unk02040018R *b, Unk02040018E *c) {
     }
     if (x->mUnk_494 != 0) {
         if (x->mUnk_494->mUnk_00 == 0 && x->mUnk_494->mUnk_10 != 0) {
-            func_02091548(x, 0);
+            func_02091548(x, 0, x->mUnk_494->mUnk_10);
         } else if (x->mUnk_490 != 0 && x->mUnk_490->mUnk_18 != 0) {
-            func_02091548(x, 0);
+            func_02091548(x, 0, x->mUnk_490->mUnk_18);
         }
     }
     x->mUnk_404 = 0;

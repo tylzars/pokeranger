@@ -10,6 +10,7 @@
 #include "main/code_0205f738.h"
 #include "main/code_020698d4.h"
 #include "main/code_02040b80.h"
+#include "main/code_0204fc00.h"
 #include "main/code_02040ddc.h"
 #include "main/code_02041110.h"
 #include "main/code_020413f0.h"
@@ -143,6 +144,7 @@ public:
     /* 1a78 */ Unk02003260R *mUnk_1a78;
     /* 1a7c */ Unk020075cc mUnk_1a7c[5];
     /* 1ae0 */ Unk02040018E *mUnk_1ae0;
+    /* 1ae4 */ Unk0204fc00B *mUnk_1ae4;
 };
 
 class Unk02040018O {

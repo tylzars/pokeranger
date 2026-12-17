@@ -6,7 +6,7 @@
 #include "main/code_02007bc4.h"
 #include "main/code_02017000.h"
 #include "main/code_02017b34.h"
-#include "main/code_02091000.h"
+#include "main/code_02091280.h"
 #include "main/code_0209b054.h"
 #include "main/code_020346f0.h"
 #include "main/code_020b132c.h"
@@ -158,12 +158,12 @@ s32 func_0209f880(UnkStruct_020a2fb4 *a) {
             a->mUnk_34[++a->mUnk_28] = (o->mUnk_418 & 0x40000000) != 0 ? 1 : 0;
             break;
         case 22:
-            func_02091a84(o, 0, -1);
+            func_02091a84((Unk02092d04 *) o, 0, -1);
             func_02002e6c(data_020f1884, o);
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         case 28:
-            func_02091a84(o, a->mUnk_34[a->mUnk_28--], -1);
+            func_02091a84((Unk02092d04 *) o, a->mUnk_34[a->mUnk_28--], -1);
             func_02002e6c(data_020f1884, o);
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
@@ -221,11 +221,11 @@ s32 func_0209f880(UnkStruct_020a2fb4 *a) {
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         case 30:
-            func_020914e4(o, a->mUnk_34[a->mUnk_28--]);
+            func_020914e4((Unk02092d04 *) o, a->mUnk_34[a->mUnk_28--]);
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         case 31:
-            if (func_0209149c(o) == 1) {
+            if (func_0209149c((Unk02092d04 *) o) == 1) {
                 return 1;
             }
             a->mUnk_34[++a->mUnk_28] = 0;

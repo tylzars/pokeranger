@@ -487,6 +487,21 @@ typedef struct Unk020f4730 {
 } Unk020f4730;
 extern Unk020f4730 *data_020f4730;
 
+typedef struct Unk020f4734D {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+} Unk020f4734D;
+
+typedef struct Unk020f4734C {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ Unk020f4734D mUnk_04[4];
+} Unk020f4734C;
+
+typedef struct Unk020f4734E {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+} Unk020f4734E;
+
 typedef struct Unk020f4734B {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
@@ -497,14 +512,14 @@ typedef struct Unk020f4734B {
     /* 16 */ u16 mUnk_16;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x30];
+    /* 20 */ Unk020f4734C mUnk_20[4];
 } Unk020f4734B;
 
 typedef struct Unk020f4734 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ Unk020f4734B *mUnk_04;
     /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
+    /* 0c */ Unk020f4734E *mUnk_0c;
 } Unk020f4734;
 extern Unk020f4734 *data_020f4734;
 
