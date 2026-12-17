@@ -31,7 +31,7 @@ struct Unk02077694C {
     /* 3c24 */ Unk0202ba08B *mUnk_3c24;
     /* 3c28 */ void *mUnk_3c28;
     /* 3c2c */ u8 **mUnk_3c2c;
-    /* 3c30 */ void *mUnk_3c30;
+    /* 3c30 */ u8 **mUnk_3c30;
     /* 3c34 */ UnkStruct_02078580 mUnk_3c34;
     /* 3c5c */ UnkStruct_02078384 mUnk_3c5c;
     /* 3c94 */ UnkStruct_020780b4 mUnk_3c94;
@@ -73,11 +73,4 @@ extern u8 data_020eb108[];
 extern u8 data_020eb120[];
 extern u8 data_020eb138[];
 
-void func_02076424(void *a);
-void func_02076984(void *a);
-void func_0207675c(void *a);
-void func_02076adc(void *a);
-void func_02076dd0(void *a, u16 b, u16 c, s32 d);
-void func_020765e0(void *a, s32 b);
-void func_02076508(void *a, s32 b);
 Unk020f4724B *func_02077980(Unk020f4724B *a, s32 *b);

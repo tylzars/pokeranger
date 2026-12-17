@@ -35,6 +35,7 @@
 #include "main/code_020b6714.h"
 #include "main/code_020346f0.h"
 #include "registers.h"
+#include "main/code_02075fcc.h"
 
 #pragma thumb on
 

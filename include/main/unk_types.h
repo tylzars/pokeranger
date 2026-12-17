@@ -3359,13 +3359,13 @@ public:
     virtual ~UnkStruct_02077694();
     virtual s32 func_v2();
     virtual void func_v3();
-    virtual s32 func_v4();
+    virtual void func_v4();
     virtual s32 func_v5();
     virtual s32 func_v6();
     virtual s32 func_v7();
     virtual s32 func_v8(s32 a);
     virtual s32 func_v9(s32 a, s32 b);
-    virtual s32 func_v10(s32 a);
+    virtual void func_v10(s32 a);
     virtual void func_v11(s32 a);
     virtual void func_v12(s32 a);
     virtual void func_v13(s32 a);
@@ -3377,9 +3377,9 @@ public:
     virtual s32 func_v19();
     virtual void func_v20();
     virtual void func_v21(s32 a, s32 b);
-    virtual s32 func_v22();
-    virtual s32 func_v23(s32 a);
-    virtual s32 func_v24();
+    virtual void func_v22();
+    virtual void func_v23(s32 *a);
+    virtual void func_v24();
     virtual void func_v25();
 };
 

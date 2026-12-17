@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void func_0208f5ec(UnkStruct_0208802cD *p, u16 q, u16 r) {
+void func_0208f5ec(UnkStruct_0208802cD *p, s16 q, s16 r) {
     p->mUnk_cb8 = q;
     p->mUnk_cba = r;
 }

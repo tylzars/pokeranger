@@ -8,6 +8,7 @@
 #include "main/code_02074ad4.h"
 #include "main/code_0207107c.h"
 #include "main/code_02077398.h"
+#include "main/code_02075fcc.h"
 
 // Declared here until the code that defines them is added.
 void func_020627e0(Unk02063384 *a, s32 b);
@@ -29,7 +30,6 @@ Unk020f4724B *func_02081a48(Unk020f4724B *a, s32 *b, s32 c);
 Unk020f4724B *func_02080748(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_0207fc68(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_02084428(Unk020f4724B *a, s32 *b);
-Unk020f4724B *func_0207632c(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_020862a8(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_02085d20(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_020855f0(Unk020f4724B *a, s32 *b);
