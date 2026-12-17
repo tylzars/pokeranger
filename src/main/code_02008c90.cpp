@@ -436,7 +436,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
     return g;
 }
 
-s32 func_02009aa4(Unk02004000 *a, s32 b) {
+class UnkStruct_02053f40 *func_02009aa4(Unk02004000 *a, s32 b) {
     if (a->mUnk_64 == 0) {
         return 0;
     }

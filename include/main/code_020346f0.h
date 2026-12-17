@@ -259,8 +259,8 @@ public:
     virtual s32 vfunc_91(s32 a, s32 b);
     virtual void vfunc_92(s32 a, s32 b);
     virtual void vfunc_93();
-    virtual s32 vfunc_94(s32 a);
-    virtual void vfunc_95();
+    virtual class UnkStruct_02053f40 *vfunc_94(s32 a);
+    virtual void vfunc_95(s32 a, s32 b);
     virtual void vfunc_96(s32 a, s32 b);
     virtual s32 vfunc_97();
     virtual void vfunc_98(struct Unk02014c24 *a);

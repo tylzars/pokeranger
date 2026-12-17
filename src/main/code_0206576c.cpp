@@ -6,6 +6,6 @@ void func_0206576c(Unk020519ccE *a) {
     func_02065784(a, 3);
 }
 
-void func_02065778(Unk020519ccE *a) {
+void func_02065778(Unk02065784 *a) {
     func_02065784(a, 2);
 }
