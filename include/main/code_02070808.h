@@ -10,6 +10,7 @@
 #include "main/code_02077398.h"
 #include "main/code_02075fcc.h"
 #include "main/code_02084888.h"
+#include "main/code_02085d20.h"
 
 // Declared here until the code that defines them is added.
 void func_020627e0(Unk02063384 *a, s32 b);
@@ -23,14 +24,11 @@ Unk020f4724B *func_0208ab64(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_0208b514(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_02089290(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_02088878(Unk020f4724B *a, s32 *b);
-Unk020f4724B *func_020868bc(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_0207eb30(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_020834ec(Unk020f4724B *a, s32 *b, s32 c, s32 d);
 Unk020f4724B *func_02080748(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_0207fc68(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_02084428(Unk020f4724B *a, s32 *b);
-Unk020f4724B *func_020862a8(Unk020f4724B *a, s32 *b);
-Unk020f4724B *func_02085d20(Unk020f4724B *a, s32 *b);
 
 void func_02070808(Unk020f4724 *a, s32 b);
 void func_02070814(Unk020f4724 *a, s32 b);

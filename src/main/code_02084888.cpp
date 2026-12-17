@@ -638,15 +638,15 @@ s32 UnkStruct_0206ff30::func_v28() {
     return 1;
 }
 
-void UnkStruct_0206ff30::func_v27(s32 a, s32 b, s32 c) {
+void UnkStruct_0206ff30::func_v27(s32 a) {
     mUnk_54d0 = 0x1000;
 }
 
 s32 UnkStruct_0206ff30::func_v26() {
     s32 r;
     if (mUnk_54dc == 0) {
-        if (::func_0202025c(this) != 0) {
-            r = func_02086aec(this, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+        if (func_0202025c(this) != 0) {
+            r = func_02086aec(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
             switch (r) {
                 case 14:
                     mUnk_54d8 = 0;

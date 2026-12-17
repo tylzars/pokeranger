@@ -63,7 +63,6 @@ extern u8 data_020eb4c4[];
 
 // callees without a header yet
 void func_020845ac(UnkStruct_02085060 *a, s32 b, s32 c);
-s32 func_02086aec(void *a, u16 b, u16 c);
 
 Unk020f4724B *func_020855f0(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_02085324(Unk020f4724B *a, s32 *b);

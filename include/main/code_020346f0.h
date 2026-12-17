@@ -256,7 +256,7 @@ public:
     virtual void vfunc_107();
     virtual void vfunc_108(s32 a, s32 b, s32 c);
     virtual s32 vfunc_109(s32 a);
-    virtual void vfunc_110();
+    virtual void vfunc_110(s32 a);
     virtual void vfunc_111(s32 a, s32 b, s32 c);
     virtual void vfunc_112(s32 a, s32 b, void *c, s32 d);
     virtual void vfunc_113(s32 a, s32 b, s32 c, s32 d);
