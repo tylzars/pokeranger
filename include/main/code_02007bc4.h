@@ -39,7 +39,7 @@ public:
     virtual void vfunc_144();
     virtual void vfunc_148();
     virtual void vfunc_14c(struct Unk0206549c *a);
-    virtual void vfunc_150();
+    virtual void vfunc_150(struct Unk0206549c *a, UnkStruct_02007bc4 *b);
     virtual void vfunc_154();
     virtual void vfunc_158();
     virtual void vfunc_15c();

@@ -1301,8 +1301,12 @@ class UnkStruct_02064f60 {
 public:
     UnkStruct_02064f60();
     virtual ~UnkStruct_02064f60();
-    virtual void func_v2();
+    virtual void func_v2(UnkStruct_02064f60 *a);
     virtual s32 func_v3();
+    virtual Vec3 *func_v4();
+    virtual Vec3 *func_v5();
+    virtual s32 func_v6();
+    virtual s32 func_v7();
 
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 mUnk_05;
@@ -5136,10 +5140,13 @@ extern UnkStruct_0202b57c *data_020f3988;
 
 extern s32 data_020f3990;
 
-typedef struct Unk020f4588 Unk020f4588;
-extern Unk020f4588 *data_020f4588;
+extern s32 data_020f4588;
 
-typedef struct Unk020f458c Unk020f458c;
+typedef struct Unk020f458c {
+    /* 00 */ u32 mUnk_00[8];
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ u8 mUnk_24;
+} Unk020f458c;
 extern Unk020f458c *data_020f458c;
 
 typedef struct Unk020f46b0 Unk020f46b0;

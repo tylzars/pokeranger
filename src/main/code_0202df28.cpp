@@ -95,7 +95,7 @@ s32 func_0202dfa0(UnkStruct_020346f0 *a) {
                         : (y);
                 b = p->mUnk_45;
                 if (f != 0 && (b & 2) != 0 || f == 0 && (b & 4) != 0) {
-                    func_02064e58((u32 *) ((u8 *) a + 0x2b8));
+                    func_02064e58((UnkStruct_02064f60 *) ((u32 *) ((u8 *) a + 0x2b8)));
                     n++;
                     if (func_01ffea60(p, (u8 *) a + 0x2c0) != 0) {
                         func_02065610(p, (UnkStruct_02007bc4 *) a);

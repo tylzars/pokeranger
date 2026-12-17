@@ -284,7 +284,7 @@ void UnkStruct_02007bc4::func_020090d8() {
 
 s32 func_020094ec(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
     if (a->mUnk_48c == 1) {
-        if (func_02064a28(&a->mUnk_2b8, b, c) != 0) {
+        if (func_02064a28((UnkStruct_02064f60 *) &a->mUnk_2b8, b, c) != 0) {
             return 1;
         }
     }

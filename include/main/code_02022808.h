@@ -5,6 +5,7 @@
 #include "main/code_02026ff0.h"
 #include "main/code_02007048.h"
 #include "main/code_02028004.h"
+#include "main/code_02065670.h"
 
 struct Unk02024a4c;
 
@@ -208,7 +209,6 @@ s32 func_0206ea58(Unk020655e0C *a);
 s32 func_0206efac(Unk020655e0C *a);
 void func_0206e888(Unk020655e0C *a);
 void func_0206b41c(void *a, Unk020655e0C *b, void (*c)(Unk02024a4c *, Unk020655e0 *));
-u32 func_02065670(void *a);
 void func_02020550(Unk02022808 *a);
 void func_02020764(Unk02022808 *a);
 void func_020205ac(Unk02022808 *a, s32 b, s32 c);

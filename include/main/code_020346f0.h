@@ -314,7 +314,7 @@ public:
     virtual void *vfunc_50();
     virtual void vfunc_51();
     virtual void vfunc_52();
-    virtual void vfunc_53();
+    virtual s32 vfunc_53();
     virtual void vfunc_54();
     virtual void vfunc_55();
     virtual void vfunc_56();

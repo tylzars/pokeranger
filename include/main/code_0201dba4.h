@@ -24,6 +24,7 @@
 #include "main/code_020201cc.h"
 #include "main/code_02029284.h"
 #include "main/code_0202c42c.h"
+#include "main/code_02065d68.h"
 
 void func_0201ef40();
 void func_0201eec4(Unk0201e8d0C *a);
@@ -83,8 +84,6 @@ void func_020a5ec8(void *a);
 void func_02090c44(void *a);
 void func_020b0838(void *a);
 void func_020a92d8(void *a);
-void func_020662ec(void *a);
 void func_020a5b44(void *a);
 
-void func_02065f9c(void *a);
 void func_020a5a50(void *a);

@@ -4,6 +4,9 @@
 #include "main/code_02007bc4.h"
 #include "main/code_0200e000.h"
 #include "main/code_0206549c.h"
+#include "main/code_02064a28.h"
+#include "main/code_020654c4.h"
+#include "main/code_02065610.h"
 
 struct Unk0200889cB {
     /* 00 */ u8 pad_00[0xa];
@@ -20,7 +23,3 @@ struct Unk0200889cA {
 void func_0200ed4c(UnkStruct_02007bc4 *a);
 void func_0200eda4(UnkStruct_02007bc4 *a);
 void func_0200edec(UnkStruct_02007bc4 *a);
-Unk0206549c *func_020655d8(Unk0206549c *a);
-void func_02064e58(u32 *a);
-s32 func_01ffea60(Unk0206549c *a, u8 *b);
-void func_02065610(Unk0206549c *a, UnkStruct_02007bc4 *b);

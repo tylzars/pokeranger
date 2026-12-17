@@ -4,6 +4,7 @@
 #include "main/unk_types.h"
 #include "main/code_02003260.h"
 #include "main/code_02065784.h"
+#include "main/code_0206549c.h"
 #include "main/code_020075cc.h"
 #include "main/code_020b4f84.h"
 #include "main/code_02064824.h"
@@ -191,14 +192,21 @@ class Unk020519ccD {
 public:
     Unk020519ccD();
 
-    /* 0000 */ u8 pad_0000[0x1188];
+    /* 0000 */ Unk0206549cB mUnk_0000;
+    /* 0004 */ Unk0206549cB mUnk_0004;
+    /* 0008 */ Unk0206549c mUnk_0008[56];
 };
 
 class Unk020519ccE : public Unk02065784 {
 public:
     Unk020519ccE();
 
-    /* 0034 */ u8 pad_0034[0x24];
+    /* 0034 */ Vec3 mUnk_0034;
+    /* 0040 */ Vec3 mUnk_0040;
+    /* 004c */ s32 mUnk_004c;
+    /* 0050 */ s32 mUnk_0050;
+    /* 0054 */ u8 mUnk_0054;
+    /* 0055 */ u8 pad_0055[0x3];
 };
 
 class Unk020519ccF {
