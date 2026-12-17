@@ -1,4 +1,5 @@
 #include "main/code_0207107c.h"
+#include "main/code_0208cca4.h"
 #include "main/code_02070808.h"
 #include "main/code_0200140c.h"
 #include "main/code_02019288.h"
@@ -87,7 +88,7 @@ Unk020f4724 *func_020711a0(Unk020f4724 *a) {
         }
         a->mUnk_09c = 0;
     }
-    func_0208d09c(OFFSET_PTR(Unk020f4724C, a, 0x208));
+    OFFSET_PTR(UnkStruct_0208d038, a, 0x208)->UnkStruct_0208d038::~UnkStruct_0208d038();
     func_020636ac(OFFSET_PTR(Unk02063384, a, 0xb4));
     OFFSET_PTR(UnkStruct_020b7ac8, a, 0x8c)->UnkStruct_020b7ac8::~UnkStruct_020b7ac8();
     *(void **) OFFSET_PTR(void, a, 0x3c) = data_020e64dc;
@@ -120,7 +121,7 @@ Unk020f4724 *func_02071268(Unk020f4724 *a) {
         }
         a->mUnk_09c = 0;
     }
-    func_0208d09c(OFFSET_PTR(Unk020f4724C, a, 0x208));
+    OFFSET_PTR(UnkStruct_0208d038, a, 0x208)->UnkStruct_0208d038::~UnkStruct_0208d038();
     func_020636ac(OFFSET_PTR(Unk02063384, a, 0xb4));
     OFFSET_PTR(UnkStruct_020b7ac8, a, 0x8c)->UnkStruct_020b7ac8::~UnkStruct_020b7ac8();
     *(void **) OFFSET_PTR(void, a, 0x3c) = data_020e64dc;
@@ -181,7 +182,7 @@ Unk020f4724 *func_0207132c(Unk020f4724 *a) {
     a->mUnk_0b0 = 0;
     func_0206371c(OFFSET_PTR(Unk02063384, a, 0xb4));
     a->mUnk_204 = 0;
-    func_0208d0f8(OFFSET_PTR(Unk020f4724C, a, 0x208));
+    func_0208d0f8(OFFSET_PTR(UnkStruct_0208d038, a, 0x208));
     a->mUnk_2d0 = 0;
     a->mUnk_2d4 = 1;
     a->mUnk_2d8 = 46;
@@ -192,9 +193,9 @@ Unk020f4724 *func_0207132c(Unk020f4724 *a) {
     func_02065f48(data_020f458c, 1);
     func_02065d68(data_020f458c, 16, 8, 7, 127);
     func_02063534(OFFSET_PTR(Unk02063384, a, 0xb4));
-    func_0208ce24(OFFSET_PTR(Unk020f4724C, a, 0x208));
+    func_0208ce24(OFFSET_PTR(UnkStruct_0208d038, a, 0x208));
     func_02070750(a);
-    func_0208ccec(OFFSET_PTR(void, a, 0x2ac));
+    func_0208ccec(OFFSET_PTR(Unk0208ccecB, a, 0x2ac));
     a->mUnk_2cb = 1;
     e = (u32) b;
     f = func_0200140c((u32 *) data_020f1864, &e);

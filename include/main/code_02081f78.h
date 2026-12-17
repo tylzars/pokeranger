@@ -61,8 +61,6 @@ void func_02081c00(UnkStruct_020837b4 *a);
 void func_02081d50(UnkStruct_020837b4 *a);
 void func_02081bc8(UnkStruct_020837b4 *a, s32 b);
 s32 func_02081b3c(UnkStruct_020837b4 *a, s32 b, s32 c);
-s32 func_0208cc18(UnkStruct_020837b4 *a, s32 b, u16 *c);
-s32 func_0208cb18(UnkStruct_020837b4 *a);
 
 extern u8 data_020eb2a0[];
 extern u8 data_020eb2b8[];

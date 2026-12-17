@@ -1,4 +1,5 @@
 #include "main/code_02072d54.h"
+#include "main/code_0208cca4.h"
 #include "main/code_0207208c.h"
 #include "main/code_0207dae0.h"
 #include "main/code_0207107c.h"
@@ -393,7 +394,7 @@ UnkStruct_020737c8::~UnkStruct_020737c8() {
     }
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
     func_0201d5a8(*OFFSET_PTR(UnkStruct_0201d69c, this, 0x44));
-    func_0208d59c(OFFSET_PTR(void, this, 0x75b4));
+    func_0208d59c(OFFSET_PTR(UnkStruct_0208d59c, this, 0x75b4));
     OFFSET_PTR(Unk0202c330, this, 0x7510)->~Unk0202c330();
     OFFSET_PTR(Unk0202c330, this, 0x74e8)->~Unk0202c330();
     OFFSET_PTR(Unk0202c330, this, 0x74c0)->~Unk0202c330();
@@ -446,7 +447,7 @@ UnkStruct_020737c8::UnkStruct_020737c8(const Unk020737c8D &a) {
     mUnk_75a0 = 0;
     mUnk_75ac = 0;
     mUnk_75b0 = 0;
-    func_0208d5e4(OFFSET_PTR(void, this, 0x75b4), 5);
+    func_0208d5e4(OFFSET_PTR(UnkStruct_0208d59c, this, 0x75b4), 5);
     mUnk_75e8 = 0;
     mUnk_75ec = 0;
     mUnk_7640 = 0;

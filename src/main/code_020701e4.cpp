@@ -1,4 +1,5 @@
 #include "main/code_020701e4.h"
+#include "main/code_0208cca4.h"
 #include "main/code_02029ee4.h"
 #include "main/code_02029f5c.h"
 #include "main/code_0208de00.h"
@@ -221,12 +222,12 @@ void func_02070750(Unk020f4724 *a) {
 }
 
 void func_02070788(Unk020f4724 *a) {
-    func_0208cd44(OFFSET_PTR(void, a, 0x208));
+    func_0208cd44(OFFSET_PTR(UnkStruct_0208d038, a, 0x208));
 }
 
 void func_02070798(Unk020f4724 *a, s32 b) {
     if (data_020f18c8->vfunc_21(0)) {
-        func_0208cd80(OFFSET_PTR(void, a, 0x208), b);
+        func_0208cd80(OFFSET_PTR(UnkStruct_0208d038, a, 0x208), b);
     }
 }
 

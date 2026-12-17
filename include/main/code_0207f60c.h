@@ -17,7 +17,6 @@ void func_020809a4(UnkStruct_02081964 *a);
 s32 func_0207efd0(UnkStruct_020837b4 *a, u16 b, u16 c);
 void func_02083a4c(UnkStruct_020837b4 *a);
 s32 func_02083be0(void *a, s32 b);
-void func_0208c9d4(void *a, s32 b);
 
 extern u8 data_020eb158[];
 extern u8 data_020eb170[];

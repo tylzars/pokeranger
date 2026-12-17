@@ -20,10 +20,6 @@ extern u8 data_020e9024[];
 
 // Declared here until the code that defines them is added.
 void func_020629d0(Unk02063384 *a);
-void func_0208d09c(Unk020f4724C *a);
-void func_0208d0f8(Unk020f4724C *a);
-void func_0208ce24(Unk020f4724C *a);
-void func_0208ccec(void *a);
 
 void func_0207107c(Unk020f4724 *a, s32 b);
 void func_020710ec(Unk020f4724 *a);
