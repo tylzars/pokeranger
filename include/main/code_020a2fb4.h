@@ -120,6 +120,14 @@ struct UnkStruct_020a2fb4 {
     /* 0x194 */ u8 mUnk_194[0x4];
     /* 0x198 */ s32 mUnk_198;
     /* 0x19c */ s32 mUnk_19c;
+    /* 0x1a0 */ u8 mUnk_1a0[0x294];
+    /* 0x434 */ s32 mUnk_434[8];
+    /* 0x454 */ s32 mUnk_454;
+    /* 0x458 */ s32 mUnk_458;
+    /* 0x45c */ s32 mUnk_45c;
+    /* 0x460 */ s32 mUnk_460;
+    /* 0x464 */ s32 mUnk_464;
+    /* 0x468 */ s16 mUnk_468;
 };
 
 extern s16 data_020df688[];
