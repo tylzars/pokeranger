@@ -10,6 +10,7 @@
 #include "main/code_02019218.h"
 #include "main/code_02062000.h"
 #include "main/code_02067000.h"
+#include "main/code_02066ef0.h"
 #include "main/code_02070000.h"
 #include "main/code_02074ad4.h"
 #include "main/code_020346f0.h"
@@ -193,7 +194,8 @@ s32 func_0209e674(UnkStruct_020a2fb4 *a, s32 b) {
         case 22: {
             Unk02003260A *o = func_02003758(data_020f1884, a->mUnk_34[a->mUnk_28--]);
             if (o != 0) {
-                func_0206763c(data_020f46b0, o, a->mUnk_34[a->mUnk_28--]);
+                Unk02067cf4 r;
+                func_0206763c(&r, data_020f46b0, o, a->mUnk_34[a->mUnk_28--]);
             }
             a->mUnk_34[++a->mUnk_28] = 0;
             break;

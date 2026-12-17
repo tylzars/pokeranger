@@ -1,4 +1,5 @@
 #include "main/code_02028004.h"
+#include "main/code_02022808.h"
 #include "main/code_02027124.h"
 #include "main/code_02006fc8.h"
 #include "main/code_01ff8000.h"
@@ -534,16 +535,14 @@ void func_0202803c(Unk02028004 *a) {
     }
 }
 
-UnkStruct_02066b4c *func_02028020(UnkStruct_02066b4c *a) {
-    *(void **) a = data_020e636c;
-    a->UnkStruct_02066b4c::~UnkStruct_02066b4c();
+Unk02022808N *func_02028020(Unk02022808N *a) {
+    a->Unk02022808N::~Unk02022808N();
     func_020b20cc(a);
     return a;
 }
 
-UnkStruct_02066b4c *func_02028004(UnkStruct_02066b4c *a) {
-    *(void **) a = data_020e639c;
-    a->UnkStruct_02066b4c::~UnkStruct_02066b4c();
+Unk02022808M *func_02028004(Unk02022808M *a) {
+    a->Unk02022808M::~Unk02022808M();
     func_020b20cc(a);
     return a;
 }

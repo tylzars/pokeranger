@@ -1,6 +1,9 @@
 #pragma once
 
 #include "types.h"
+
+class Unk02022808M;
+class Unk02022808N;
 #include "main/code_02007048.h"
 #include "main/code_020346f0.h"
 #include "main/code_02007010.h"
@@ -72,8 +75,8 @@ void func_02002970(void *a);
 void func_0202904c(Unk02028d70 *a);
 void func_02029078(Unk02028d70 *a);
 
-UnkStruct_02066b4c *func_02028004(UnkStruct_02066b4c *a);
-UnkStruct_02066b4c *func_02028020(UnkStruct_02066b4c *a);
+Unk02022808M *func_02028004(Unk02022808M *a);
+Unk02022808N *func_02028020(Unk02022808N *a);
 void func_0202803c(Unk02028004 *a);
 void func_02028064(Unk02028004 *a, Unk02027124C *b);
 void func_020280a4(Unk02028004 *a, Unk02027124C *b, u16 c);

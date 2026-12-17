@@ -4,7 +4,8 @@
 
 typedef struct Unk020f4590 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
+    /* 04 */ u8 pad_04[0x4];
+    /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;

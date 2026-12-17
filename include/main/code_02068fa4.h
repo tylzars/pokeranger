@@ -122,7 +122,6 @@ extern u8 data_020e8434[];
 extern u8 data_020e843c[];
 
 BOOL func_02007818(void *a);
-Unk02068fa4_L func_02067418(void *a, void *b, s32 c);
 extern "C" s32 _u32_div_f(s32 a, s32 b);
 void func_020695b0(s32 a, s32 b, Vec3 *c);
 

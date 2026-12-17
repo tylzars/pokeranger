@@ -48,7 +48,7 @@ void func_0206c838(Unk020655e0B *a, s32 b) {
     if (func_0206cb2c(a) == 0) {
         return;
     }
-    h = func_020669bc(a);
+    h = func_020669bc((UnkStruct_02066b4c *) a);
     if (h == 0) {
         return;
     }
@@ -112,7 +112,7 @@ void func_0206c7d0(Unk020655e0B *a) {
     p = &a->mUnk_32a;
     while (a->mUnk_32a >= 0x1000) {
         func_0206cba4(a);
-        func_02066a68(a);
+        func_02066a68((UnkStruct_02066b4c *) a);
         *p = *p - 0x1000;
     }
 }
@@ -407,5 +407,5 @@ void func_0206bfcc(Unk020519ccH *a, s32 b) {
 }
 
 void func_0206bfb4(Unk020519ccH *a, s32 b) {
-    func_02067118(data_020f46b0, b);
+    func_02067118(data_020f46b0);
 }

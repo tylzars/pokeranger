@@ -19,6 +19,7 @@
 #include "main/code_020daa10.h"
 #include "main/code_020b20b0.h"
 #include "main/code_02027f94.h"
+#include "main/code_02066774.h"
 
 extern u8 data_020e6338[];
 extern u8 data_020e62d4[];
@@ -32,9 +33,6 @@ extern char *data_020e3ec4[];
 extern char data_020e6414[];
 extern char data_020e6404[];
 extern u8 data_020dc684[];
-
-void func_02066aa8(Unk02007048 *a, char *b);
-Unk02007048B *func_02066a98(Unk02007048 *a, char *b);
 
 void func_02027124(Unk02022808 *a, Vec3 *b);
 void func_02027274(Unk02022808 *a, Vec3 *b);

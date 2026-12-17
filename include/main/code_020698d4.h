@@ -1,6 +1,7 @@
 #pragma once
 
 #include "main/code_020697bc.h"
+#include "main/code_02067cf4.h"
 #include "main/code_02007818.h"
 #include "main/code_020b11c4.h"
 #include "main/code_020655e0.h"
@@ -38,17 +39,12 @@ typedef struct Unk020698d4_Q {
     /* 58 */ s32 mUnk_58;
 } Unk020698d4_Q;
 
-typedef struct Unk020698d4_R {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+typedef struct Unk020698d4_R : public Unk02067cf4 {
     /* 08 */ Vec3 mUnk_08;
 } Unk020698d4_R;
 
 s32 func_020b11c4(void);
-void func_02067214(Unk020698d4_R *r, void *a, Vec3 *b, s32 c, u8 d, s32 e, Unk02003260A *f, s32 g, u16 h, s32 i, s32 j,
-                   s32 k, u8 l);
-
 BOOL func_020698d4(Unk020698d4 *p, u32 q);
 void func_02069928(Unk020698d4 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-BOOL func_020699d0(s32 a, s32 b, Unk02003260A *c, Vec3 *d, s32 e, s32 f, u16 g, Unk020698d4_Q *h, Unk020698d4_P *i);
+BOOL func_020699d0(s32 a, s32 b, Unk02003260A *c, Vec3 *d, Vec3 *e, s32 f, u16 g, Unk020698d4_Q *h, Unk020698d4_P *i);
 s32 func_02069bec(s32 a);

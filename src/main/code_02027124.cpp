@@ -1,4 +1,5 @@
 #include "main/code_02027124.h"
+#include "main/code_0206450c.h"
 
 #pragma thumb on
 
@@ -23,10 +24,8 @@ Unk02022808 *func_020277a4(Unk02022808 *a) {
     func_020b20b0(a->mUnk_5b48.mUnk_14);
     func_020b20b0(a->mUnk_5b48.mUnk_10);
     func_020daa10((u8 *) a->mUnk_5b48.mUnk_20, 8, 0x103c, (void (*)(void *)) func_020276ec);
-    *(void **) &a->mUnk_5888 = data_020e636c;
-    ((UnkStruct_02066b4c *) &a->mUnk_5888)->UnkStruct_02066b4c::~UnkStruct_02066b4c();
-    *(void **) &a->mUnk_55cc = data_020e639c;
-    ((UnkStruct_02066b4c *) &a->mUnk_55cc)->UnkStruct_02066b4c::~UnkStruct_02066b4c();
+    a->mUnk_5888.Unk02022808N::~Unk02022808N();
+    a->mUnk_55cc.Unk02022808M::~Unk02022808M();
     func_0206fb14(&a->mUnk_01f8);
     func_020daa10(a->mUnk_0178, 4, 0x20, (void (*)(void *)) func_02002970);
     func_020daa10((u8 *) a->mUnk_0094, 0x13, 0xc, (void (*)(void *)) func_020b6480);
@@ -176,13 +175,13 @@ void func_020273bc(Unk02022808 *a, s32 b, s32 c, s32 d) {
             break;
     }
     sprintf(v1, data_020e6414, data_020e3ec4[a->mUnk_e1f8]);
-    p = *a->mUnk_587c;
+    p = (Unk02027124B *) a->mUnk_55cc.mUnk_2b0->mUnk_00;
     func_02064494();
     if (p) {
         p->mUnk_52 |= 1;
     }
     func_02066aa8(&a->mUnk_55cc, v1);
-    p = *a->mUnk_587c;
+    p = (Unk02027124B *) a->mUnk_55cc.mUnk_2b0->mUnk_00;
     func_02064494();
     if (p) {
         p->mUnk_52 &= ~1;

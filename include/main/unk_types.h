@@ -19,6 +19,7 @@
 #include "main/code_02003260.h"
 #include "main/code_020194b0.h"
 #include "main/code_02006fb8.h"
+#include "main/code_02007048.h"
 
 typedef struct Unk020f18b4C Unk020f18b4C;
 typedef struct Unk020f18b4D Unk020f18b4D;
@@ -3077,15 +3078,16 @@ public:
     virtual ~UnkStruct_02062e84();
 };
 
-class UnkStruct_02066b4c : public UnkStruct_020074ec {
+class UnkStruct_02066b4c : public Unk02007048 {
 public:
     UnkStruct_02066b4c();
+    UnkStruct_02066b4c(const void *b, s32 c);
+    UnkStruct_02066b4c(char *b);
     virtual ~UnkStruct_02066b4c();
-    virtual s32 func_v2();
-    virtual s32 func_v3();
 
-    /* 02d */ u8 pad_02d[0x283];
-    /* 2b0 */ void *mUnk_2b0;
+    /* 2b0 */ Unk0206450cB *mUnk_2b0;
+    /* 2b4 */ s8 mUnk_2b4;
+    /* 2b5 */ u8 mUnk_2b5;
 };
 
 class UnkStruct_02066e28 : public UnkStruct_020074ec {
@@ -4358,7 +4360,6 @@ public:
     UnkStruct_0206e34c();
     virtual ~UnkStruct_0206e34c();
 
-    /* 2b4 */ u8 pad_2b4[0x2];
     /* 2b6 */ u16 mUnk_2b6;
     /* 2b8 */ u16 mUnk_2b8;
     /* 2ba */ u8 pad_2ba[0x7f];

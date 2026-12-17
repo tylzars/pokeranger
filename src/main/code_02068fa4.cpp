@@ -1,6 +1,7 @@
 #include "main/code_02068fa4.h"
 #include "main/code_02067a20.h"
 #include "main/code_02067d10.h"
+#include "main/code_02066ef0.h"
 #include "main/code_020d580c.h"
 #include "main/code_020d59ac.h"
 #include "main/code_02003260.h"
@@ -76,13 +77,13 @@ void func_020691d4(Unk02068fa4 *p) {
 }
 
 void func_020691fc(Unk020691fc *p) {
-    Unk02068fa4_L r;
+    Unk02067cf4 r;
     u16 *q = &p->mUnk_3c;
 
     p->mUnk_3c += 1;
     if (p->mUnk_3c == 20) {
         *q = 0;
-        r = func_02067418(data_020f46b0, func_02007818(&p->mUnk_138) ? p->mUnk_138 : 0, 300);
+        func_02067418(&r, data_020f46b0, (Unk02003260A *) (func_02007818(&p->mUnk_138) ? p->mUnk_138 : 0), 300);
     }
 }
 

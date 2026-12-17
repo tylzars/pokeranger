@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/unk_types.h"
 #include "main/code_0206b158.h"
 #include "main/code_0206b98c.h"
 #include "main/code_020b63a0.h"
@@ -8,6 +9,7 @@
 #include "main/code_02007048.h"
 #include "main/code_02028004.h"
 #include "main/code_02065670.h"
+#include "main/code_02066774.h"
 
 struct Unk02024a4c;
 
@@ -92,6 +94,18 @@ struct Unk02022808L {
     /* 0x14 */ Unk020655e0C mUnk_14;
 };
 
+// the member at 0x55cc (vtable data_020e639c)
+class Unk02022808M : public UnkStruct_02066b4c {
+public:
+    virtual ~Unk02022808M() {}
+};
+
+// the member at 0x5888 (vtable data_020e636c)
+class Unk02022808N : public UnkStruct_02066b4c {
+public:
+    virtual ~Unk02022808N() {}
+};
+
 struct Unk02022808 {
     /* 0x0000 */ u8 pad_0000[0x4];
     /* 0x0004 */ Unk02022808F mUnk_0004;
@@ -144,12 +158,9 @@ struct Unk02022808 {
     /* 0x4dbc */ s32 mUnk_4dbc;
     /* 0x4dc0 */ Unk02022808K mUnk_4dc0[128];
     /* 0x55c0 */ Vec3 mUnk_55c0;
-    /* 0x55cc */ Unk02007048 mUnk_55cc;
-    /* 0x587c */ struct Unk02027124B **mUnk_587c;
-    /* 0x5880 */ u8 pad_5880[0x4];
+    /* 0x55cc */ Unk02022808M mUnk_55cc;
     /* 0x5884 */ Unk02007048B *mUnk_5884;
-    /* 0x5888 */ Unk02007048 mUnk_5888;
-    /* 0x5b38 */ u8 pad_5b38[0x8];
+    /* 0x5888 */ Unk02022808N mUnk_5888;
     /* 0x5b40 */ Unk02007048B *mUnk_5b40;
     /* 0x5b44 */ u8 pad_5b44[0x4];
     /* 0x5b48 */ Unk02028004 mUnk_5b48;
@@ -203,8 +214,6 @@ void func_01ff9f88(Unk02022808 *a, Unk02022808B *b, s32 c, s32 d);
 }
 
 // Declared here until the code that defines them is added.
-s32 func_020669bc(void *a);
-s32 func_020669c4(Unk02007048 *a);
 Vec3 *func_0206ebb0(Unk020655e0C *a);
 s32 func_0206ea58(Unk020655e0C *a);
 s32 func_0206efac(Unk020655e0C *a);

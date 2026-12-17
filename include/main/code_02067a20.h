@@ -12,7 +12,8 @@ struct Unk02067a20 {
 
     /* 00 */ void *mUnk_00;
     /* 04 */ void *mUnk_04;
-    /* 08 */ u8 pad_08[8];
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
     /* 10 */ u8 mUnk_10[0xc];
     /* 1c */ s8 mUnk_1c;
     /* 1d */ u8 pad_1d[3];
@@ -29,7 +30,8 @@ struct Unk020f46b0 {
     /* 0f00 */ Unk02067a20 mUnk_0f00[3];
     /* 0f60 */ void *mUnk_0f60;
     /* 0f64 */ void *mUnk_0f64;
-    /* 0f68 */ u8 pad_0f68[8];
+    /* 0f68 */ u32 mUnk_0f68;
+    /* 0f6c */ u32 mUnk_0f6c;
     /* 0f70 */ u8 mUnk_0f70[0x18];
 };
 

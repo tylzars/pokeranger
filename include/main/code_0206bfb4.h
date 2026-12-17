@@ -9,6 +9,7 @@
 #include "main/code_0206e3f8.h"
 #include "main/code_0206e430.h"
 #include "main/code_02069c40.h"
+#include "main/code_02066ef0.h"
 #include "main/code_020698d4.h"
 #include "main/code_020dac8c.h"
 #include "main/code_020b20b0.h"
@@ -23,12 +24,9 @@
 #include "main/code_0206cb2c.h"
 #include "main/code_02022808.h"
 #include "fixed_vector_math.h"
+#include "main/code_02066774.h"
 
 // Declared here until the code that defines them is added.
-void func_02067118(Unk020f46b0 *a, s32 b);
-void func_02067164(Unk020f46b0 *a);
-void func_020671b0(Unk020f46b0 *a);
-void func_02066e70(Unk020f46b0 *a);
 void func_0206f520(Unk0206f4cc *a, Unk020519ccH *b);
 void func_0206fa00(s32 a);
 u8 func_0206e634(s32 a);

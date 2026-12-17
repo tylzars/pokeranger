@@ -97,8 +97,8 @@ Unk0206a318B *func_0206a390(void *a, u32 b, UnkStruct_020346f0 *c, Vec3 *d, Vec3
             e = &p;
         }
         if (func_0206e848((u32) (b << 16) >> 16) != 0) {
-            if (func_020699d0((s32) a, b, (Unk02003260A *) c, d, (s32) e, s, h, (Unk020698d4_Q *) m,
-                              (Unk020698d4_P *) l) != 0) {
+            if (func_020699d0((s32) a, b, (Unk02003260A *) c, d, e, s, h, (Unk020698d4_Q *) m, (Unk020698d4_P *) l) !=
+                0) {
                 if (l->mUnk_38_11 != 0) {
                     func_0206f048(&q, func_0206a390(a, l->mUnk_38_11, c, d, w, 0, 0xffff, 0, 0, 6));
                 }

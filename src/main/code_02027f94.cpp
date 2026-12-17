@@ -1,15 +1,14 @@
 #include "main/code_02027f94.h"
+#include "main/code_02022808.h"
 
 #pragma thumb on
 
-UnkStruct_02066b4c *func_02027f94(UnkStruct_02066b4c *a) {
-    *(void **) a = data_020e636c;
-    a->UnkStruct_02066b4c::~UnkStruct_02066b4c();
+Unk02022808N *func_02027f94(Unk02022808N *a) {
+    a->Unk02022808N::~Unk02022808N();
     return a;
 }
 
-UnkStruct_02066b4c *func_02027fa8(UnkStruct_02066b4c *a) {
-    *(void **) a = data_020e639c;
-    a->UnkStruct_02066b4c::~UnkStruct_02066b4c();
+Unk02022808M *func_02027fa8(Unk02022808M *a) {
+    a->Unk02022808M::~Unk02022808M();
     return a;
 }

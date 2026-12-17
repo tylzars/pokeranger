@@ -1,5 +1,6 @@
 #include "main/code_020698d4.h"
 #include "main/code_02067a20.h"
+#include "main/code_02066ef0.h"
 #include "main/code_0206e734.h"
 
 #pragma thumb off
@@ -37,7 +38,7 @@ void func_02069928(Unk020698d4 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
 // non-matching: size, frame: 12 bytes larger; the incoming r0, r2 and r3 are kept in fp, r8, r7; the 12-byte copy to
 // the stack at +0x2c is three ldr/str pairs placed before the call setup, not an ldm/stm after the last call; the pool
 // address loads come in another order
-BOOL func_020699d0(s32 a, s32 b, Unk02003260A *c, Vec3 *d, s32 e, s32 f, u16 g, Unk020698d4_Q *h, Unk020698d4_P *i) {
+BOOL func_020699d0(s32 a, s32 b, Unk02003260A *c, Vec3 *d, Vec3 *e, s32 f, u16 g, Unk020698d4_Q *h, Unk020698d4_P *i) {
     Unk020f46b4B *t = func_020697ec(data_020f46b4, b);
     s32 m;
     s32 k;
