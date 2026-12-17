@@ -420,7 +420,7 @@ Unk020f4724B *func_02085324(Unk020f4724B *a, s32 *b) {
     Unk02085324C *t = (Unk02085324C *) a;
     func_02020474(a);
     *(void **) a = data_020eb7b8;
-    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8((s32) b);
+    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8();
     *OFFSET_PTR(Unk02077980B, a, 0x14) = *(Unk02077980B *) b;
     ((UnkStruct_02071058 *) a)->mUnk_0038 = 0;
     ((UnkStruct_02071058 *) a)->mUnk_003c = 0;
@@ -485,7 +485,7 @@ Unk020f4724B *func_020855f0(Unk020f4724B *a, s32 *b) {
     Unk02085324C *t = (Unk02085324C *) a;
     func_02020474(a);
     *(void **) a = data_020eb7b8;
-    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8((s32) b);
+    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8();
     *OFFSET_PTR(Unk02077980B, a, 0x14) = *(Unk02077980B *) b;
     ((UnkStruct_02071058 *) a)->mUnk_0038 = 0;
     ((UnkStruct_02071058 *) a)->mUnk_003c = 0;
@@ -620,10 +620,6 @@ void UnkStruct_02085adc::func_v2() {
     func_v6();
 }
 
-// non-matching: size: after the last member destructor call the tail is ldr r0, [pc] (data_020eb7b8) / str r0, [r4, #0]
-// / adds r0, r4, #4 / bl / adds r0, r4, #0 / bl func_02020470; here it is adds r0, r4, #0 / bl, one call to the base
-// destructor; 16 bytes smaller in the deleting form, 12 bytes smaller in the complete form; the base-object form is not
-// emitted
 UnkStruct_02085adc::~UnkStruct_02085adc() {
     Unk02085324C *t = (Unk02085324C *) this;
     if (t->mUnk_38e8 != 0) {
@@ -636,7 +632,6 @@ UnkStruct_02085adc::~UnkStruct_02085adc() {
     t->mUnk_3940.UnkStruct_0208e818::~UnkStruct_0208e818();
     t->mUnk_3918.Unk0202c330::~Unk0202c330();
     t->mUnk_38f0.Unk0202c330::~Unk0202c330();
-    t->mUnk_20c4.Unk02096248::~Unk02096248();
 }
 
 s32 UnkStruct_0206ff30::func_v28() {

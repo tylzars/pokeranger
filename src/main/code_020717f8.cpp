@@ -180,7 +180,7 @@ s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
                 ((Unk020737c8C *) &mUnk_0050)->vfunc_2(29);
                 mUnk_764a = 3;
             } else {
-                if (func_0207211c(this, a, b) != 0 || mUnk_0036 == 1) {
+                if (func_0207211c(this, a, b) != 0 || mUnk_0014.mUnk_22 == 1) {
                     func_0208df44(mUnk_75a0, 0, 2, 1, 0, 0);
                     ((Unk020737c8C *) &mUnk_0050)->vfunc_2(32);
                     mUnk_764a = 5;

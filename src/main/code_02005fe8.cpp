@@ -11,7 +11,7 @@ inline UnkStruct_02002760::~UnkStruct_02002760() {
 
 UnkStruct_02005fe8::~UnkStruct_02005fe8() {}
 
-inline UnkStruct_02013910::UnkStruct_02013910(s32 a) : UnkStruct_020b7ac8(a) {
+inline UnkStruct_02013910::UnkStruct_02013910() {
     mUnk_10 = 0;
     mUnk_14 = 0;
     mUnk_18 = 0;
@@ -53,7 +53,7 @@ void *func_02006430(void *a, s32 b, s32 c, s32 d) {
     p->mUnk_0c = 0;
     p->mUnk_10 = d;
     p->mUnk_14 = 0;
-    new (&p->mUnk_24) UnkStruct_02013910(b);
+    new (&p->mUnk_24) UnkStruct_02013910();
     p->mUnk_44 = 0;
     p->mUnk_48.mUnk_00 = 0;
     p->mUnk_50 = 0;
@@ -102,7 +102,7 @@ void *func_020062f8(void *a, s32 b, s32 c, s32 d, s32 e) {
     p->mUnk_0c = 0;
     p->mUnk_10 = e;
     p->mUnk_14 = 0;
-    new (&p->mUnk_24) UnkStruct_02013910(0);
+    new (&p->mUnk_24) UnkStruct_02013910();
     p->mUnk_44 = 0;
     p->mUnk_48.mUnk_00 = 0;
     p->mUnk_50 = 0;

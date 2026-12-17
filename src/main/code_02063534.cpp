@@ -118,7 +118,7 @@ Unk02063384 *func_0206371c(Unk02063384 *a) {
     a->mUnk_128 = 0;
     a->mUnk_12c = 0;
     a->mUnk_130 = 0;
-    new (a->mUnk_134) UnkStruct_020b7ac8(0);
+    new (a->mUnk_134) UnkStruct_020b7ac8();
     a->mUnk_144 = 0;
     a->mUnk_148 = 0;
     a->mUnk_149 = 8;

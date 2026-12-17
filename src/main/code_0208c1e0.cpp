@@ -45,13 +45,6 @@ static inline s32 func_0208c1e0_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-inline UnkStruct_02071058::~UnkStruct_02071058() {
-    OFFSET_PTR(UnkStruct_020b7ac8, this, 4)->UnkStruct_020b7ac8::~UnkStruct_020b7ac8();
-    func_02020470(this);
-}
-
-// non-matching: size: after the call to func_02020470 one more call on the member at +0x3f90 (ldr r0, [pc] / adds r0,
-// r5, r0 / bl); 12 bytes larger
 UnkStruct_0208bf1c::~UnkStruct_0208bf1c() {
     s32 i;
     if (mUnk_57a8 != 0) {
@@ -101,7 +94,6 @@ UnkStruct_0208bf1c::~UnkStruct_0208bf1c() {
     OFFSET_PTR(Unk0202c330, this, 0x5808)->~Unk0202c330();
     OFFSET_PTR(Unk0202c330, this, 0x57e0)->~Unk0202c330();
     OFFSET_PTR(Unk0202c330, this, 0x57b8)->~Unk0202c330();
-    OFFSET_PTR(Unk02096248, this, 0x2f84)->~Unk02096248();
 }
 
 // non-matching: size, frame: each constructor call on a member (+0x4, +0x2f84, +0x57b8, +0x57e0, +0x5808, +0x5830,
@@ -114,7 +106,7 @@ Unk020f4724B *func_0208c340(Unk020f4724B *a, s32 *b) {
     UnkStruct_0208bf1c *t = (UnkStruct_0208bf1c *) a;
     func_02020474(a);
     *(void **) a = data_020eb7b8;
-    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8((s32) b);
+    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8();
     *OFFSET_PTR(Unk02077980B, a, 0x14) = *(Unk02077980B *) b;
     ((UnkStruct_02071058 *) a)->mUnk_0038 = 0;
     ((UnkStruct_02071058 *) a)->mUnk_003c = 0;
@@ -222,7 +214,7 @@ s32 func_0208c744(UnkStruct_0208c8b4 *a, s32 b, s32 c) {
             }
         }
         if (data_020e50e0 == 1) {
-            if (a->mUnk_08dc == 0) {
+            if (a->mUnk_0870.mUnk_6c == 0) {
                 if ((func_02001af4(&data_020f1878->mUnk_1c) & 1) != 0) {
                     return 14;
                 }
@@ -248,7 +240,7 @@ s32 UnkStruct_0208c8b4::func_v5() {
 }
 
 void UnkStruct_0208c8b4::func_v4() {
-    mUnk_0033 = 1;
+    mUnk_0014.mUnk_1f = 1;
     mUnk_08e4 = 1;
 }
 
@@ -271,4 +263,10 @@ s32 UnkStruct_0208c8b4::func_v2() {
         }
     }
     return 1;
+}
+
+UnkStruct_0208c8b4::~UnkStruct_0208c8b4() {
+    if (mUnk_0844 != 0) {
+        func_020b20b0(mUnk_0844);
+    }
 }

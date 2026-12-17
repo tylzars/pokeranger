@@ -173,7 +173,7 @@ Unk020f4724 *func_0207132c(Unk020f4724 *a) {
     b->mUnk_030 = 0x22500;
     *(void **) b = data_020e7e2c;
     new (OFFSET_PTR(UnkStruct_0202b57c, a, 0x3c)) UnkStruct_0202b57c();
-    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 0x8c)) UnkStruct_020b7ac8(0);
+    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 0x8c)) UnkStruct_020b7ac8();
     a->mUnk_09c = 0;
     a->mUnk_0a0 = 0;
     a->mUnk_0a4 = 0;

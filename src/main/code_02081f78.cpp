@@ -93,7 +93,7 @@ void UnkStruct_0208339c::func_v31() {
     if (mUnk_60dc != 0) {
         r = func_0208cc4c(this, data_020f398c->mUnk_00[mUnk_60dc].mUnk_00->mUnk_2c->mUnk_08);
     }
-    if (r != -1 && mUnk_0034 == 0 &&
+    if (r != -1 && mUnk_0014.mUnk_20 == 0 &&
         func_02019218((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0),
                       mUnk_60d8) == 1) {
         n = func_0202c408(data_020f398c, mUnk_60dc);
@@ -138,9 +138,6 @@ void UnkStruct_0208339c::func_v30() {
     }
 }
 
-// (+0x2804 is read through OFFSET_PTR until UnkStruct_02071058 is split: an Unk02096248 member in the base adds
-// its constructor and destructor to every structor of the base; that costs this function the this+0x2804 sharing,
-// so it is further apart than the note below says, which holds with a member there)
 // non-matching: size, frame: the second call to func_02096610 loads the sum 0x12c0 and adds #4 to the offset 0xf0*4
 // where the first loads 0x12c4 and adds 0xf0*4; one extra pool word, 4 bytes larger
 void UnkStruct_0208339c::func_v29() {
@@ -150,54 +147,51 @@ void UnkStruct_0208339c::func_v29() {
     s32 r;
     s32 q;
     Unk020f4fd0 *g;
-    func_02096610(OFFSET_PTR(Unk02096248, this, 0x2804), 15, 2, OFFSET_PTR(u32, this, 0x12c4));
+    func_02096610(&mUnk_2804, 15, 2, OFFSET_PTR(u32, this, 0x12c4));
     g = data_020f4fd0;
     func_02082234_inline(g);
-    func_02096468(OFFSET_PTR(Unk02096248, this, 0x2804), g->mUnk_00);
-    func_02096608(OFFSET_PTR(Unk02096248, this, 0x2804), 2, 3, 1);
-    OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_00 &= ~2;
-    func_020965f8(OFFSET_PTR(Unk02096248, this, 0x2804), 2, 0);
-    func_020965e8(OFFSET_PTR(Unk02096248, this, 0x2804), 0, 3);
-    func_02096524(OFFSET_PTR(Unk02096248, this, 0x2804));
+    func_02096468(&mUnk_2804, g->mUnk_00);
+    func_02096608(&mUnk_2804, 2, 3, 1);
+    mUnk_2804.mUnk_00 &= ~2;
+    func_020965f8(&mUnk_2804, 2, 0);
+    func_020965e8(&mUnk_2804, 0, 3);
+    func_02096524(&mUnk_2804);
     t = func_02097f74(data_020f474c, 22, 0xd40014);
-    func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), t);
+    func_020965c8(&mUnk_2804, t);
     r = func_0208cc18(this, 0, b);
     r = func_02090248(r, b, 0xd40015, 0);
     func_02090248(func_020901d4(r, b, func_0208cb18(this), 1, 0, 0), b, 0xd40016, 1);
-    OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_0b = 80;
-    func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), b);
-    DC_FlushRange(OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
-    r = OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08;
+    mUnk_2804.mUnk_0b = 80;
+    func_020965c8(&mUnk_2804, b);
+    DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
+    r = mUnk_2804.mUnk_08;
     q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 32;
-    func_020b6674(data_020f5008, 111, (s32) OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, q, r);
+    func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mUnk_04, q, r);
     p = OFFSET_PTR(u32, this, 0x12c0) + 1;
-    func_02096610(OFFSET_PTR(Unk02096248, this, 0x2804), 28, 5, p + 0xf0);
+    func_02096610(&mUnk_2804, 28, 5, p + 0xf0);
     g = data_020f4fd0;
     func_02082234_inline(g);
-    func_02096468(OFFSET_PTR(Unk02096248, this, 0x2804), g->mUnk_00);
-    func_02096608(OFFSET_PTR(Unk02096248, this, 0x2804), 2, 3, 1);
-    OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_00 &= ~2;
+    func_02096468(&mUnk_2804, g->mUnk_00);
+    func_02096608(&mUnk_2804, 2, 3, 1);
+    mUnk_2804.mUnk_00 &= ~2;
     if (func_02019218((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0),
                       mUnk_60d8) == 1 &&
-        mUnk_0034 == 0) {
+        mUnk_0014.mUnk_20 == 0) {
         t = func_02097f74(data_020f474c, 20, mUnk_60d8);
     } else {
         t = func_02097f74(data_020f474c, 22, 0xd40070);
     }
-    func_020965f8(OFFSET_PTR(Unk02096248, this, 0x2804), 2, 3);
-    func_020965e8(OFFSET_PTR(Unk02096248, this, 0x2804), 0, 5);
-    func_02096524(OFFSET_PTR(Unk02096248, this, 0x2804));
-    func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), t);
-    DC_FlushRange(OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
-    r = OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08;
+    func_020965f8(&mUnk_2804, 2, 3);
+    func_020965e8(&mUnk_2804, 0, 5);
+    func_02096524(&mUnk_2804);
+    func_020965c8(&mUnk_2804, t);
+    DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
+    r = mUnk_2804.mUnk_08;
     q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 0x3e0;
-    func_020b6674(data_020f5008, 111, (s32) OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, q, r);
+    func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mUnk_04, q, r);
     func_020b20b0(b);
 }
 
-// (+0x2804 is read through OFFSET_PTR until UnkStruct_02071058 is split: an Unk02096248 member in the base adds
-// its constructor and destructor to every structor of the base; that costs this function the this+0x2804 sharing,
-// so it is further apart than the note below says, which holds with a member there)
 // non-matching: size, frame: in the two branches that index data_020e94d0 and data_020e9560, the load of the word
 // at +0x60dc comes after the load of data_020f398c and its first member, where it comes before them
 void UnkStruct_0208339c::func_v28() {
@@ -208,89 +202,84 @@ void UnkStruct_0208339c::func_v28() {
     s32 r;
     s32 k;
     Unk020f4fd0 *g;
-    func_02096610(OFFSET_PTR(Unk02096248, this, 0x2804), 16, 2, OFFSET_PTR(u32, this, 0x44));
+    func_02096610(&mUnk_2804, 16, 2, OFFSET_PTR(u32, this, 0x44));
     g = data_020f4fd0;
     func_02082234_inline(g);
-    func_02096468(OFFSET_PTR(Unk02096248, this, 0x2804), g->mUnk_00);
-    func_02096608(OFFSET_PTR(Unk02096248, this, 0x2804), 2, 3, 1);
-    OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_00 &= ~2;
-    func_020965f8(OFFSET_PTR(Unk02096248, this, 0x2804), 2, 0);
-    func_020965e8(OFFSET_PTR(Unk02096248, this, 0x2804), 0, 3);
+    func_02096468(&mUnk_2804, g->mUnk_00);
+    func_02096608(&mUnk_2804, 2, 3, 1);
+    mUnk_2804.mUnk_00 &= ~2;
+    func_020965f8(&mUnk_2804, 2, 0);
+    func_020965e8(&mUnk_2804, 0, 3);
     func_020901d4(func_02090248(func_02090248(0, b, 0xd40073, 0), b, 0xd4007e, 0), b, i, 3, 1, 1);
-    func_02096524(OFFSET_PTR(Unk02096248, this, 0x2804));
-    func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), b);
-    DC_FlushRange(OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
-    func_020b6674(data_020f5008, 112, (s32) OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, 0xfa0,
-                  OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
+    func_02096524(&mUnk_2804);
+    func_020965c8(&mUnk_2804, b);
+    DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
+    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mUnk_04, 0xfa0, mUnk_2804.mUnk_08);
     p = OFFSET_PTR(u32, this, 0x44);
-    func_02096610(OFFSET_PTR(Unk02096248, this, 0x2804), 16, 2, p + 0x100);
-    func_02096524(OFFSET_PTR(Unk02096248, this, 0x2804));
+    func_02096610(&mUnk_2804, 16, 2, p + 0x100);
+    func_02096524(&mUnk_2804);
     t = func_02097f74(data_020f474c, 22, 0xd40079);
-    func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), t);
-    OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_0b = 75;
+    func_020965c8(&mUnk_2804, t);
+    mUnk_2804.mUnk_0b = 75;
     if (func_02019218((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0),
                       mUnk_60d8) == 1 &&
-        mUnk_0034 == 0) {
+        mUnk_0014.mUnk_20 == 0) {
         k = mUnk_60dc;
         t = func_02097f74(data_020f474c, 22, data_020e94d0[data_020f398c->mUnk_00[k].mUnk_00->mUnk_02]);
-        func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), t);
+        func_020965c8(&mUnk_2804, t);
     } else {
         t = func_02097f74(data_020f474c, 22, 0xd40070);
-        func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), t);
+        func_020965c8(&mUnk_2804, t);
     }
-    DC_FlushRange(OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
-    func_020b6674(data_020f5008, 112, (s32) OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, 0x13a0,
-                  OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
+    DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
+    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mUnk_04, 0x13a0, mUnk_2804.mUnk_08);
     p = OFFSET_PTR(u32, this, 0x44);
-    func_02096610(OFFSET_PTR(Unk02096248, this, 0x2804), 16, 2, p + 0x200);
-    func_02096524(OFFSET_PTR(Unk02096248, this, 0x2804));
+    func_02096610(&mUnk_2804, 16, 2, p + 0x200);
+    func_02096524(&mUnk_2804);
     t = func_02097f74(data_020f474c, 22, 0xd40075);
-    func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), t);
+    func_020965c8(&mUnk_2804, t);
     if (func_02019250((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0),
                       mUnk_60d8) == 1 ||
-        mUnk_0034 == 1) {
-        OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_0b = 75;
+        mUnk_0014.mUnk_20 == 1) {
+        mUnk_2804.mUnk_0b = 75;
         t = func_02097f74(data_020f474c, 22, 0xd40070);
-        func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), t);
+        func_020965c8(&mUnk_2804, t);
     } else if (mUnk_60dc != 0 && data_020f398c->mUnk_00[mUnk_60dc].mUnk_00->mUnk_2c->mUnk_08 == 0) {
-        OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_0b = 75;
+        mUnk_2804.mUnk_0b = 75;
         t = func_02097f74(data_020f474c, 22, 0xd40056);
-        func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), t);
+        func_020965c8(&mUnk_2804, t);
     }
-    DC_FlushRange(OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
-    func_020b6674(data_020f5008, 112, (s32) OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, 0x17a0,
-                  OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
+    DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
+    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mUnk_04, 0x17a0, mUnk_2804.mUnk_08);
     p = OFFSET_PTR(u32, this, 0x44);
-    func_02096610(OFFSET_PTR(Unk02096248, this, 0x2804), 16, 2, p + 0x300);
-    func_02096524(OFFSET_PTR(Unk02096248, this, 0x2804));
+    func_02096610(&mUnk_2804, 16, 2, p + 0x300);
+    func_02096524(&mUnk_2804);
     t = func_02097f74(data_020f474c, 22, 0xd40076);
-    func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), t);
-    OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_0b = 75;
+    func_020965c8(&mUnk_2804, t);
+    mUnk_2804.mUnk_0b = 75;
     if (func_02019218((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0),
                       mUnk_60d8) == 1 &&
-        mUnk_0034 == 0) {
+        mUnk_0014.mUnk_20 == 0) {
         k = mUnk_60dc;
         func_02090248(0, b, data_020e9560[data_020f398c->mUnk_00[k].mUnk_00->mUnk_30->mUnk_0c], 1);
-        func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), b);
+        func_020965c8(&mUnk_2804, b);
     } else {
         t = func_02097f74(data_020f474c, 22, 0xd40070);
-        func_020965c8(OFFSET_PTR(Unk02096248, this, 0x2804), t);
+        func_020965c8(&mUnk_2804, t);
     }
-    DC_FlushRange(OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
-    func_020b6674(data_020f5008, 112, (s32) OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, 0x1ba0,
-                  OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
+    DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
+    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mUnk_04, 0x1ba0, mUnk_2804.mUnk_08);
     p = OFFSET_PTR(u32, this, 0x44);
-    func_02096610(OFFSET_PTR(Unk02096248, this, 0x2804), 10, 2, p + 0x400);
-    if (mUnk_0034 == 0) {
+    func_02096610(&mUnk_2804, 10, 2, p + 0x400);
+    if (mUnk_0014.mUnk_20 == 0) {
         t = func_02098000(data_020f474c, (u16) mUnk_60d8, 0);
     } else {
         t = func_02097f74(data_020f474c, 22, 0xd40070);
     }
-    func_02096524(OFFSET_PTR(Unk02096248, this, 0x2804));
-    func_02096594(OFFSET_PTR(Unk02096248, this, 0x2804), t);
-    DC_FlushRange(OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
-    func_020b6674(data_020f5008, 112, (s32) OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_04, 0x1fa0,
-                  OFFSET_PTR(Unk02096248, this, 0x2804)->mUnk_08);
+    func_02096524(&mUnk_2804);
+    func_02096594(&mUnk_2804, t);
+    DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
+    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mUnk_04, 0x1fa0, mUnk_2804.mUnk_08);
     func_020b20b0(b);
 }
 
@@ -398,7 +387,7 @@ s32 UnkStruct_0208339c::func_v26() {
                         i = func_0208ea70(&mUnk_50d8, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
                     } else if (func_02001af4(&data_020f1878->mUnk_1c) & 8) {
                         i = 24;
-                        mUnk_0036 = 1;
+                        mUnk_0014.mUnk_22 = 1;
                     } else if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
                         i = 24;
                     }
@@ -438,8 +427,8 @@ s32 UnkStruct_0208339c::func_v26() {
                 if (mUnk_5fe8 == 16) {
                     data_020f18c8->vfunc_80(0);
                 }
-                mUnk_001c = 24;
-                mUnk_001e = -32;
+                mUnk_0014.mUnk_08 = 24;
+                mUnk_0014.mUnk_0a = -32;
                 return mUnk_5fec;
             }
             break;

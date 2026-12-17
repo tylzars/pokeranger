@@ -175,11 +175,9 @@ void func_02096ba8(UnkStruct_02096c74 *a) {
     func_02029d60(a);
 }
 
-// non-matching: regs: in the first seven stores the zero is in r1 and the pool-loaded offset in r0, not r0 and r1; 9
-// words differ
 UnkStruct_02096674::UnkStruct_02096674()
-    : mUnk_2404(-1), mUnk_2408(0), mUnk_240c(0), mUnk_2420(0xff), mUnk_2424(0), mUnk_2428(0), mUnk_2429(0),
-      mUnk_2430(0), mUnk_2440() {
+    : mUnk_2404(-1), mUnk_2408(0), mUnk_240c(0), mUnk_2420(0xff), mUnk_2424(0), mUnk_2428(0), mUnk_2429(0), mUnk_2430(),
+      mUnk_2440() {
     mUnk_0000 = new UnkStruct_020979b0;
 }
 

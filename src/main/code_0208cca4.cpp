@@ -386,7 +386,7 @@ UnkStruct_0208d59c *func_0208d59c(UnkStruct_0208d59c *a) {
 UnkStruct_0208d59c *func_0208d5e4(UnkStruct_0208d59c *a, s32 b) {
     s32 i;
     *(void **) a = data_020eb828;
-    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8(b);
+    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8();
     a->mUnk_14 = 0;
     a->mUnk_15 = 0;
     a->mUnk_16 = b;

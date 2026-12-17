@@ -7,7 +7,7 @@
 #include "main/code_02006fc8.h"
 #include "main/code_02005450.h"
 #include "main/code_020054e0.h"
-#include "main/code_020b7b10.h"
+#include "main/code_020b7ac8.h"
 #include "main/code_02006e80.h"
 #include "main/code_020075cc.h"
 #include "main/code_02046d9c.h"
@@ -38,7 +38,7 @@ Unk02040018G *func_02094888(Unk02003260A *a, Unk02040018R *b, Unk02040018E *c) {
     x->mUnk_484 = 0;
     x->mUnk_488 = 0;
     func_02090c04(&x->mUnk_49c, 0);
-    new ((void *) &x->mUnk_4d0) UnkStruct_020b7ac8(0);
+    new ((void *) &x->mUnk_4d0) UnkStruct_020b7ac8();
     x->mUnk_4d0 = data_020e71a0;
     x->mUnk_4e0 = 0;
     x->mUnk_4e4 = 0;

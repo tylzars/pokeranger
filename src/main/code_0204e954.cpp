@@ -176,5 +176,5 @@ UnkStruct_02049e1c::~UnkStruct_02049e1c() {
         }
     }
     ((Unk020519ccK *) &mUnk_1b4c)->~Unk020519ccK();
-    new (mUnk_1b38) UnkStruct_020b7ac8();
+    ((UnkStruct_020b7ac8 *) mUnk_1b38)->UnkStruct_020b7ac8::~UnkStruct_020b7ac8();
 }

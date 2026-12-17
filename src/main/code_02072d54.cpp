@@ -292,8 +292,8 @@ s32 UnkStruct_020737c8::func_v5() {
 
 void UnkStruct_020737c8::func_v4() {
     func_0208cca4(this, 1, 1, 10, 0);
-    mUnk_001c = 24;
-    mUnk_001e = -32;
+    mUnk_0014.mUnk_08 = 24;
+    mUnk_0014.mUnk_0a = -32;
 }
 
 void UnkStruct_020737c8::func_v2() {
@@ -326,16 +326,8 @@ void UnkStruct_020737c8::func_v26() {
     }
 }
 
-inline UnkStruct_02071058::~UnkStruct_02071058() {
-    OFFSET_PTR(UnkStruct_020b7ac8, this, 4)->UnkStruct_020b7ac8::~UnkStruct_020b7ac8();
-    func_02020470(this);
-}
-
-// non-matching: size: after the call to func_02020470 an extra call on the member at +0x3f90 (ldr r0, [pc]; adds r0,
-// r4, r0; bl); 12 bytes larger
 UnkStruct_020737c8::~UnkStruct_020737c8() {
     Unk0208fc40 *p;
-    *(void **) OFFSET_PTR(void, this, 0x44) = data_020ea3fc;
     data_020f4724->mUnk_2dd = mUnk_764d;
     func_02072b4c(this);
     func_02072b10(this);
@@ -393,36 +385,20 @@ UnkStruct_020737c8::~UnkStruct_020737c8() {
         func_020b20b0(mUnk_75e8);
     }
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
-    func_0201d5a8(*OFFSET_PTR(UnkStruct_0201d69c, this, 0x44));
+    func_0201d5a8(*this);
     func_0208d59c(OFFSET_PTR(UnkStruct_0208d59c, this, 0x75b4));
     OFFSET_PTR(Unk0202c330, this, 0x7510)->~Unk0202c330();
     OFFSET_PTR(Unk0202c330, this, 0x74e8)->~Unk0202c330();
     OFFSET_PTR(Unk0202c330, this, 0x74c0)->~Unk0202c330();
     OFFSET_PTR(Unk0202c330, this, 0x7498)->~Unk0202c330();
-    OFFSET_PTR(Unk02096248, this, 0x4460)->~Unk02096248();
-    OFFSET_PTR(UnkStruct_020b7ac8, this, 0x50)->UnkStruct_020b7ac8::~UnkStruct_020b7ac8();
-    OFFSET_PTR(UnkStruct_0201d69c, this, 0x44)->UnkStruct_0201d69c::~UnkStruct_0201d69c();
 }
 
-inline UnkStruct_02071058::UnkStruct_02071058() {
-    func_02020474(this);
-    ::new (OFFSET_PTR(UnkStruct_020b7ac8, this, 4)) UnkStruct_020b7ac8(0);
-}
-
-// non-matching: size: an extra constructor call on the member at +0x3f90 before the call to func_02020474; a cmp
-// r0, #0 / beq.n precedes each constructor call at +0x4, +0x44, +0x50, +0x4460, +0x7498, +0x74c0, +0x74e8 and +0x7510;
-// 52 bytes larger
-UnkStruct_020737c8::UnkStruct_020737c8(const Unk020737c8D &a) {
+// non-matching: size: a cmp r0, #0 / beq.n precedes each constructor call at +0x7498, +0x74c0, +0x74e8 and +0x7510
+// (placement new: those members are Unk0202ba08, not Unk0202c330); movs r4, #1 sits later and the ldrb before the
+// last strb uses r0 where r1 is used; 16 bytes larger
+UnkStruct_020737c8::UnkStruct_020737c8(const Unk020737c8D &a) : UnkStruct_02071058(a) {
     s32 i;
     u8 *p;
-    *OFFSET_PTR(Unk020737c8D, this, 0x14) = a;
-    mUnk_0038 = 0;
-    mUnk_003c = 0;
-    mUnk_0040 = 0;
-    ::new (OFFSET_PTR(UnkStruct_0201d69c, this, 0x44)) UnkStruct_0201d69c();
-    *(void **) OFFSET_PTR(void, this, 0x44) = data_020ea3fc;
-    ::new (OFFSET_PTR(UnkStruct_020b7ac8, this, 0x50)) UnkStruct_020b7ac8(0);
-    ::new (OFFSET_PTR(Unk02096248, this, 0x4460)) Unk02096248();
     mUnk_7484 = 0;
     mUnk_7488 = 0;
     mUnk_748c = 0;
@@ -458,7 +434,7 @@ UnkStruct_020737c8::UnkStruct_020737c8(const Unk020737c8D &a) {
     mUnk_764c = 0;
     mUnk_764d = 0;
     mUnk_764e = 0;
-    func_0201d5e0(*OFFSET_PTR(UnkStruct_0201d69c, this, 0x44), 2);
+    func_0201d5e0(*this, 2);
     for (i = 0; i < 6; i++) {
         mUnk_7570[i] = 0;
         mUnk_7588[i] = 0;

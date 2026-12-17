@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-inline UnkStruct_02013910::UnkStruct_02013910(s32 a) : UnkStruct_020b7ac8(a) {
+inline UnkStruct_02013910::UnkStruct_02013910() {
     mUnk_10 = 0;
     mUnk_14 = 0;
     mUnk_18 = 0;

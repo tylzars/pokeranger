@@ -41,10 +41,10 @@
 // non-matching: size: the constructor calls at +0x4, +0x848 and +0x870 are each preceded by cmp r0, #0 / beq.n, and the
 // call at +0x4 by an extra adds r1, r4, #0; 16 bytes larger
 Unk020f4724B *func_0208c954(Unk020f4724B *a, s32 *b) {
-    UnkStruct_02071058 *t = (UnkStruct_02071058 *) a;
+    UnkStruct_0208c8b4 *t = (UnkStruct_0208c8b4 *) a;
     func_02020474(a);
     *(void **) a = data_020eb7b8;
-    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8((s32) b);
+    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8();
     *OFFSET_PTR(Unk02077980B, a, 0x14) = *(Unk02077980B *) b;
     t->mUnk_0038 = 0;
     t->mUnk_003c = 0;

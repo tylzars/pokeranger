@@ -432,11 +432,4 @@ void func_02070fc4(Unk020f4724 *a, s32 b) {
     func_02070c90(a, b, &a->mUnk_2ac);
 }
 
-// non-matching: size: the call to func_02020470 comes first, then a call on the member at +0x3f90 (ldr r0, [pc]; adds
-// r0, r4, r0); the other order is a call on the member at +0x4 (adds r0, r4, #4; bl), then func_02020470, with no call
-// on +0x3f90; 4 bytes larger
-UnkStruct_02071058::~UnkStruct_02071058() {
-    func_02020470(this);
-}
-
 #pragma thumb off

@@ -249,11 +249,9 @@ UnkStruct_02063c04::~UnkStruct_02063c04() {
     func_020641a4();
 }
 
-// non-matching: regs: the stores at +0x76 to +0x92 keep zero in r1 and the offset in r0, where zero is in r0 and the
-// offset in r1; 8 words differ
 UnkStruct_02063c04::UnkStruct_02063c04(s32 a)
     : mUnk_000(0), mUnk_004(0), mUnk_5b0(0x1000), mUnk_5b4(0), mUnk_5b8(0), mUnk_5bc(0), mUnk_5cc(0), mUnk_5ce(0),
-      mUnk_5d0(0), mUnk_5d4(0), mUnk_5d8(0) {
+      mUnk_5d0(0), mUnk_5d4(0), mUnk_5d8() {
     Vec4 l = data_020dddfc;
     Vec3 t1;
     Vec3 t2;

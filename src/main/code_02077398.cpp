@@ -70,7 +70,7 @@ s32 UnkStruct_02077694::func_v2() {
             func_02076984(this);
             func_0207675c(this);
             if (func_020193c8(&data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]], 12) == 0) {
-                mUnk_0033 = 0;
+                mUnk_0014.mUnk_1f = 0;
             }
             func_0208cc78((UnkStruct_02074ad4 *) this, 10);
             t->mUnk_3dc4 = 1;
@@ -135,9 +135,6 @@ s32 UnkStruct_02077694::func_v2() {
     return 20;
 }
 
-// non-matching: size: after the last member destructor call the tail is ldr r0, [pc] (data_020eb7b8) / str r0, [r4, #0]
-// / adds r0, r4, #4 / bl / adds r0, r4, #0 / bl func_02020470; here it is adds r0, r4, #0 / bl, one call to the base
-// destructor; 12 bytes smaller
 UnkStruct_02077694::~UnkStruct_02077694() {
     Unk02077694C *t = (Unk02077694C *) this;
     func_0207018c(data_020f4724, 1);
@@ -177,7 +174,6 @@ UnkStruct_02077694::~UnkStruct_02077694() {
     t->mUnk_3bc8.Unk0202c330::~Unk0202c330();
     t->mUnk_3ba0.Unk0202c330::~Unk0202c330();
     t->mUnk_3b78.Unk0202c330::~Unk0202c330();
-    t->mUnk_1344.Unk02096248::~Unk02096248();
 }
 
 // non-matching: size: each of the 13 constructor calls on members (placement new) is preceded by cmp r0, #0 / beq;
@@ -189,7 +185,7 @@ Unk020f4724B *func_02077980(Unk020f4724B *a, s32 *b) {
     Unk02077694C *t = (Unk02077694C *) a;
     func_02020474(a);
     *(void **) a = data_020eb7b8;
-    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8((s32) b);
+    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8();
     *OFFSET_PTR(Unk02077980B, a, 0x14) = *(Unk02077980B *) b;
     ((UnkStruct_02071058 *) a)->mUnk_0038 = 0;
     ((UnkStruct_02071058 *) a)->mUnk_003c = 0;

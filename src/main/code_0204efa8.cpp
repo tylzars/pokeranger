@@ -69,7 +69,7 @@ UnkStruct_02049e1c::UnkStruct_02049e1c(Unk0204efa8A *a)
     mUnk_1b2f = 0;
     mUnk_1b30 = 0;
     mUnk_1b34 = 0;
-    new (mUnk_1b38) UnkStruct_020b7ac8(0);
+    new (mUnk_1b38) UnkStruct_020b7ac8();
     mUnk_1b48 = 0;
     mUnk_1b4c = 0;
     mUnk_1b50 = 0;
