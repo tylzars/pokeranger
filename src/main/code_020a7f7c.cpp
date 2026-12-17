@@ -1,4 +1,6 @@
 #include "main/code_020a7f7c.h"
+#include "main/code_020a6d18.h"
+#include "main/code_020a8bb4.h"
 #include "main/code_020b2bb8.h"
 #include "main/code_02007010.h"
 #include "main/code_01ff8000.h"
@@ -54,7 +56,7 @@ Unk020a7828C *func_020a7f7c(UnkStruct_020a7828 *a, Unk020a7828C *c) {
                     }
                 } else if (c->mUnk_02 == 52) {
                     if (c->mUnk_08 > 0) {
-                        a->mUnk_33c = data_020f4fbc->mUnk_14 + (c->mUnk_04 - 1000) * 8;
+                        a->mUnk_33c = data_020f4fbc->mUnk_14 + (c->mUnk_04 - 1000);
                         a->mUnk_340 = 0;
                         a->mUnk_342 = c->mUnk_08;
                     } else {
@@ -62,7 +64,7 @@ Unk020a7828C *func_020a7f7c(UnkStruct_020a7828 *a, Unk020a7828C *c) {
                     }
                 } else if (c->mUnk_02 == 37) {
                     if (c->mUnk_08 > 0) {
-                        a->mUnk_360 = data_020f4fbc->mUnk_14 + (c->mUnk_04 - 1000) * 8;
+                        a->mUnk_360 = data_020f4fbc->mUnk_14 + (c->mUnk_04 - 1000);
                         a->mUnk_364 = c->mUnk_08;
                         a->mUnk_366 = c->mUnk_0c;
                     } else {

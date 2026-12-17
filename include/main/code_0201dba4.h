@@ -71,7 +71,6 @@ extern u8 data_020e6194[];
 extern u8 data_020e6164[];
 
 void func_020a5b24(void *a);
-void func_020a92b4(void *a);
 void func_020b0820(void *a);
 void func_020a5e8c(void *a);
 extern u8 data_020e59f4[];
@@ -82,7 +81,6 @@ extern u8 data_020e6094[];
 
 void func_020a5ec8(void *a);
 void func_020b0838(void *a);
-void func_020a92d8(void *a);
 void func_020a5b44(void *a);
 
 void func_020a5a50(void *a);
