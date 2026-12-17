@@ -52,7 +52,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
     Unk020f4724B *o;
     Unk020f18acB *g;
     Unk020194b0 *x;
-    func_02050dc8(this);
+    UnkStruct_020519cc::vfunc_2();
     o = data_020f4724->mUnk_09c;
     if (o == 0) {
         b = -1;

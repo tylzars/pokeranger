@@ -1688,7 +1688,7 @@ public:
     virtual s32 func_v3(s32 a);
     virtual void func_v4(s32 a);
     virtual void func_v5();
-    virtual void func_v6();
+    virtual s32 func_v6();
     virtual s32 func_v7(s32 a);
     virtual void func_v8(s32 a);
     virtual void func_v9(s32 a);
@@ -5131,9 +5131,6 @@ class UnkStruct_0202b57c;
 extern UnkStruct_0202b57c *data_020f3988;
 
 extern s32 data_020f3990;
-
-typedef struct Unk020f44d4 Unk020f44d4;
-extern Unk020f44d4 *data_020f44d4;
 
 typedef struct Unk020f4588 Unk020f4588;
 extern Unk020f4588 *data_020f4588;

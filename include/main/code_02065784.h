@@ -3,7 +3,7 @@
 #include "types.h"
 
 typedef struct Unk02065784 {
-    /* 00 */ u8 pad_00;
+    /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 pad_02[0x26];
     /* 28 */ s32 mUnk_28;
