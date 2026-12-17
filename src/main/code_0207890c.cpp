@@ -9,6 +9,7 @@
 #include "main/code_020701e4.h"
 #include "main/code_02065c30.h"
 #include "main/code_0206b4ac.h"
+#include "main/code_02029ee4.h"
 
 #pragma thumb on
 

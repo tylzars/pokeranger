@@ -6,6 +6,7 @@
 #include "main/unk_types.h"
 #include "main/code_02001af4.h"
 #include "main/code_02074ad4.h"
+#include "main/code_02097f74.h"
 #include "main/code_0208e818.h"
 #include "main/code_020295fc.h"
 #include "main/code_02029ee4.h"
@@ -123,12 +124,9 @@ public:
 };
 
 // callees without a header yet
-void func_02029f10(void *a, s32 b, s32 c);
-s32 func_02029ef4(void *a);
 void func_0208e6e0(void *a, s32 b, s32 c);
 void func_0208e818(void *a, s32 b);
 void func_0208ee58(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
-u16 *func_02097f74(void *a, s32 b, u32 c);
 Unk02096248B *func_020b2118(u32 a);
 u32 func_0201cf50();
 s32 func_020b44a0(void *a, void *b, s32 c);

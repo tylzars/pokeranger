@@ -170,7 +170,7 @@ u32 func_0209836c(Unk02097f4c *a, u32 b, u16 *c) {
             u32 i = b & 0xffff;
             u32 j = d.mUnk_04[i];
             g = (d.mUnk_04[i + 1] - j) << 2;
-            func_020b447c((s32) &f, d.mUnk_00 + (j << 2) + 4);
+            func_020b447c(&f, d.mUnk_00 + (j << 2) + 4);
             func_020b44a0(&f, c, g);
         }
         d.mUnk_00 = 0;
@@ -190,7 +190,7 @@ u32 func_0209836c(Unk02097f4c *a, u32 b, u16 *c) {
     return g;
 }
 
-u16 *func_02098350(Unk020f474c *a, Unk020982c0B *b, s32 c) {
+u16 *func_02098350(UnkStruct_02097f74 *a, Unk020982c0B *b, s32 c) {
     s32 d = b->mUnk_00;
     return (u16 *) ((u8 *) b + (d + (b->mUnk_04[c & 0xffff] << 2) + 4));
 }

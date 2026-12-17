@@ -42,7 +42,7 @@ void func_02099388(UnkStruct_0209a610 *a) {
 static inline s32 func_02099278_inline(UnkStruct_0209a610 *a, s32 g) {
     s32 h;
     if ((a->mUnk_04 & 2) != 0) {
-        Unk0209a610C *p = a->mUnk_18;
+        Unk02096248B *p = a->mUnk_18;
         if (g < 32) {
             h = 0;
         } else {
@@ -206,16 +206,16 @@ Unk020f4754 *func_02098f18(Unk020f4754 *a) {
     }
     func_020b20b0(a->mUnk_2c);
     if (a->mUnk_54 != 0) {
-        func_0201cf54((Unk0201cf54 *) data_020f18c0, a->mUnk_54);
+        func_0201cf54(data_020f18c0, a->mUnk_54);
     }
     if (a->mUnk_5c != 0) {
-        func_0201cf54((Unk0201cf54 *) data_020f18c0, a->mUnk_5c);
+        func_0201cf54(data_020f18c0, a->mUnk_5c);
     }
     if (a->mUnk_58 != 0) {
-        func_0201cf54((Unk0201cf54 *) data_020f18c0, a->mUnk_58);
+        func_0201cf54(data_020f18c0, a->mUnk_58);
     }
     if (a->mUnk_60 != 0) {
-        func_0201cf54((Unk0201cf54 *) data_020f18c0, a->mUnk_60);
+        func_0201cf54(data_020f18c0, a->mUnk_60);
     }
     if (a->mUnk_64 != 0) {
         func_020b20b0(a->mUnk_64);
@@ -231,11 +231,11 @@ void func_02098e70(Unk020f4754 *a, UnkStruct_0209a610 *b, s32 c) {
     s32 i;
     if (func_0209ab90(b->mUnk_4e) != 0) {
         if (a->mUnk_54 == 0) {
-            a->mUnk_54 = func_0201cf80((Unk0201cf54 *) data_020f18c0, 32, 1);
+            a->mUnk_54 = func_0201cf80(data_020f18c0, 32, 1);
             func_020b6674(data_020f5008, 54, (s32) func_02098da8(a, 1), (*a->mUnk_54)->mUnk_00, 32);
         }
     } else if (a->mUnk_5c == 0) {
-        a->mUnk_5c = func_0201cf80((Unk0201cf54 *) data_020f18c0, 32, 0);
+        a->mUnk_5c = func_0201cf80(data_020f18c0, 32, 0);
         func_020b6674(data_020f5008, 103, (s32) func_02098da8(a, 1), (*a->mUnk_5c)->mUnk_00, 32);
     }
     if (c == 0) {
@@ -284,9 +284,9 @@ void *func_02098da8(Unk020f4754 *a, s32 b) {
 
 Unk020b5214B **func_02098d78(Unk020f4754 *a, u32 b) {
     if (func_0209ab90(b) != 0) {
-        return func_0201cf80((Unk0201cf54 *) data_020f18c0, 32, 1);
+        return func_0201cf80(data_020f18c0, 32, 1);
     }
-    return func_0201cf80((Unk0201cf54 *) data_020f18c0, 32, 0);
+    return func_0201cf80(data_020f18c0, 32, 0);
 }
 
 void func_02098d1c(Unk020f4754 *a, s32 b, u32 c) {

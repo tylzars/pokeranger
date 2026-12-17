@@ -160,22 +160,14 @@ s32 UnkStruct_02089174::func_02088c34() {
                     delete mUnk_4d48;
                 }
                 if (func_0208e8e8((UnkStruct_0208eebc *) &mUnk_4d4c) == 0) {
-                    void *p = func_020b2118(12);
-                    if (p != 0) {
-                        p = func_02097c3c(p, 1);
-                    }
-                    mUnk_4d44 = p;
+                    mUnk_4d44 = new UnkStruct_02097b48(1);
                     mUnk_4dbc = 10;
                 }
                 break;
             case 10:
                 if (func_02097b48(mUnk_4d44) == 1) {
-                    void *p = mUnk_4d44;
-                    if (p != 0) {
-                        if (p != 0) {
-                            func_02097c38(p);
-                            func_020b20cc(p);
-                        }
+                    if (mUnk_4d44 != 0) {
+                        delete mUnk_4d44;
                         mUnk_4d44 = 0;
                     }
                     mUnk_4dbc = 12;

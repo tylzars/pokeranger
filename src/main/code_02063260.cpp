@@ -1,4 +1,5 @@
 #include "main/code_02063260.h"
+#include "main/code_02029ee4.h"
 
 void func_02063260(Unk02063384 *a) {
     u32 i;

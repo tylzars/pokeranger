@@ -4,6 +4,7 @@
 #include "main/code_02001af4.h"
 #include "main/code_0208e938.h"
 #include "main/code_0208ea0c.h"
+#include "main/code_02029ee4.h"
 
 UnkStruct_0208802c::~UnkStruct_0208802c() {
     for (s32 i = 0; i < 22; i++) {

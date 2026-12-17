@@ -43,6 +43,7 @@
 #include "code_020cbe2c.h"
 #include "code_020c5034.h"
 #include "file_archive_access_7.h"
+#include "main/code_02029ee4.h"
 
 #pragma thumb on
 

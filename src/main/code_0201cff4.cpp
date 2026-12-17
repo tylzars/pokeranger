@@ -26,7 +26,7 @@ Unk0201cf54 *func_0201d054(Unk0201cf54 *a) {
     a->mUnk_020.mUnk_08 = 0;
     a->mUnk_020.mUnk_0c = 0;
     func_020dab14((u8 *) a->mUnk_2b0, 32, 4, (void (*)(void *)) func_0201d0d4, (void (*)(void *)) func_0201d028);
-    data_020f18c0 = (Unk020f18c0 *) a;
+    data_020f18c0 = a;
     if (a->mUnk_020.mUnk_08 != 0) {
         func_020b51f8((Unk020b51f8 *) &a->mUnk_020);
     }

@@ -39,7 +39,7 @@ void func_02099df4(UnkStruct_0209a610 *a, s32 b) {
 static inline s32 func_02099d5c_inline(UnkStruct_0209a610 *a, s32 g) {
     s32 h;
     if ((a->mUnk_04 & 2) != 0) {
-        Unk0209a610C *p = a->mUnk_18;
+        Unk02096248B *p = a->mUnk_18;
         if (g < 32) {
             h = 0;
         } else {
@@ -60,7 +60,7 @@ void func_02099d5c(UnkStruct_0209a610 *a, s32 b, s32 c) {
     s32 f = a->mUnk_08 << 3;
     s32 g = a->mUnk_09 << 3;
     s32 h;
-    Unk0209a610C *p;
+    Unk02096248B *p;
     if ((a->mUnk_04 & 2) != 0) {
         p = a->mUnk_18;
         if (b < 32) {

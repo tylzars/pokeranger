@@ -24,9 +24,9 @@ void func_02029f10(void *a, int b, int c) {
     x->mUnk_08 = c;
 }
 
-void func_02029efc(Unk020295fc *a, Unk02029efc *b) {
-    a->mUnk_04 = b->mUnk_00;
-    a->mUnk_08 = b->mUnk_04;
+void func_02029efc(Unk020295fc *a, Vec3 *b) {
+    a->mUnk_04 = b->x;
+    a->mUnk_08 = b->y;
 }
 
 s32 func_02029ef4(void *a) {
