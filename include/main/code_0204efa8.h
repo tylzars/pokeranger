@@ -55,5 +55,5 @@ struct Unk0204efa8A {
     /* 030 */ u16 mUnk_30;
     /* 032 */ u8 pad_032[0x2];
     /* 034 */ Unk0204efa8D mUnk_34[8];
-    /* 134 */ Unk0204efa8C mUnk_134[1];
+    /* 134 */ Unk0204efa8C mUnk_134[32];
 };

@@ -132,6 +132,18 @@ public:
     s32 func_0204755c();
     s32 func_02047574();
     s32 func_0204758c();
+    void func_0204d028();
+    void func_0204d040();
+    int func_0204df44();
+    int func_0204df5c();
+    int func_0204df84();
+    int func_0204dfac();
+    int func_0204dff4();
+    int func_0204e050();
+    int func_0204e858();
+    int func_0204e8bc();
+    void func_0204e8d4();
+    void func_0204e8e0();
 
     /* 1aec */ s32 mUnk_1aec;
     /* 1af0 */ s16 mUnk_1af0;
@@ -172,13 +184,13 @@ public:
     /* 1b22 */ u8 mUnk_1b22;
     /* 1b23 */ u8 mUnk_1b23;
     /* 1b24 */ s32 mUnk_1b24;
-    /* 1b28 */ u8 pad_1b28[0x4];
+    /* 1b28 */ s32 mUnk_1b28;
     /* 1b2c */ u8 mUnk_1b2c;
     /* 1b2d */ u8 mUnk_1b2d;
     /* 1b2e */ u8 mUnk_1b2e;
     /* 1b2f */ u8 mUnk_1b2f;
-    /* 1b30 */ s16 mUnk_1b30;
-    /* 1b32 */ u8 pad_1b32[0x2];
+    /* 1b30 */ u16 mUnk_1b30;
+    /* 1b32 */ u16 mUnk_1b32;
     /* 1b34 */ u16 mUnk_1b34;
     /* 1b36 */ u8 pad_1b36[0x2];
     /* 1b38 */ u8 mUnk_1b38[0x10];
