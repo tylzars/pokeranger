@@ -45,9 +45,6 @@ struct Unk0205ed84 {
 };
 
 // Declared here until the code that defines them is added.
-void func_020b187c(Vec3 *a, Unk0205ed84B *b, s32 c);
-void func_020b1b08(Vec3 *a, Unk0205ed84B *b, s32 c);
-void func_020b1dd8(Vec3 *a, Unk0205ed84B *b, s32 c);
 
 void func_0205ed84(Unk0205ed84 *a, s32 b);
 Unk0205ed84C *func_0205eda8(Unk0205ed84 *a);

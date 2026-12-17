@@ -11,7 +11,6 @@ struct Unk02000b88B {
 };
 
 // Declared here until the code that defines them is added.
-u32 *func_020b0ef0(s32 a, s32 b);
 extern "C" s32 func_020c7510(s32 a, u32 *b);
 
 void main();

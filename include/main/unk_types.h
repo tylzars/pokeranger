@@ -22,6 +22,7 @@
 #include "main/code_0202b680.h"
 #include "main/code_0202ba08.h"
 #include "main/code_020b2624.h"
+#include "main/code_020b20b0.h"
 #include "main/code_02003260.h"
 #include "main/code_020194b0.h"
 #include "main/code_02006fb8.h"
@@ -813,15 +814,28 @@ public:
     virtual ~UnkStruct_02000dc8();
 };
 
+struct Unk02000b88B;
+
+struct Unk020b0e6cB {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+};
+
 class UnkStruct_02000f90 {
 public:
     UnkStruct_02000f90();
+    UnkStruct_02000f90(Unk02000b88B *a);
+    static void operator delete(void *a) {
+        func_020b20cc(a);
+    }
     virtual ~UnkStruct_02000f90();
     virtual void func_02000fe0();
+    void func_020b0d20();
 
-    /* 04 */ u8 pad_04[0x18];
+    /* 04 */ Unk020b0e6cB mUnk_04[2];
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x4];
+    /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ u16 mUnk_28;
     /* 2a */ u16 mUnk_2a;
@@ -1944,19 +1958,23 @@ public:
     /* 1c */ s32 mUnk_1c;
 };
 
+struct Unk020b6714;
+
 class UnkStruct_02000e64 : public UnkStruct_02000f90 {
 public:
     UnkStruct_02000e64();
-    UnkStruct_02000e64(void *a);
+    UnkStruct_02000e64(Unk02000b88B *a);
     virtual ~UnkStruct_02000e64();
     virtual void func_02000fe0();
+    void func_020b0c2c();
+    void func_020b0c68();
 
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 38 */ void *mUnk_38;
+    /* 3c */ void *mUnk_3c;
     /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mUnk_44;
+    /* 44 */ Unk020b6714 *mUnk_44;
     /* 48 */ u8 pad_48[0x4];
-    /* 4c */ s32 mUnk_4c;
+    /* 4c */ void *mUnk_4c;
 };
 
 class UnkStruct_02000e10B {
@@ -5092,8 +5110,8 @@ public:
     virtual s32 func_02001104();
     virtual s32 func_0200110c();
     virtual s32 func_0200111c();
-    virtual s32 func_02001130(s32 a);
-    virtual s32 func_02001164();
+    virtual u32 *func_02001130(s32 a);
+    virtual void func_02001164(u32 *a);
     virtual s32 func_02001174();
 
     /* 20 */ u8 mUnk_20;
@@ -5200,11 +5218,11 @@ extern s32 data_020f11e8;
 
 extern s32 data_020f1860;
 
-extern s32 data_020f1868;
+extern UnkStruct_02000f90 *data_020f1868;
 
-extern s32 data_020f186c;
+extern s32 *data_020f186c;
 
-extern s32 data_020f1870;
+extern Unk020b0e6cB *data_020f1870;
 
 extern s32 data_020f188c;
 
@@ -5240,7 +5258,7 @@ extern s32 data_020f4fc4;
 
 extern s32 data_020f4fcc;
 
-extern s32 data_020f4fd4;
+extern void (*data_020f4fd4)();
 
 extern s32 data_020f4fec;
 

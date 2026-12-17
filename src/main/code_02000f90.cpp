@@ -1,4 +1,5 @@
 #include "main/code_02000f90.h"
+#include "main/code_020b2148.h"
 #include "main/code_020b2bfc.h"
 
 #pragma thumb off
@@ -7,11 +8,11 @@ s32 UnkStruct_02000dd8::func_02001174() {
     return func_020b2380(&mUnk_24);
 }
 
-s32 UnkStruct_02000dd8::func_02001164() {
-    return func_020b2148(&mUnk_24);
+void UnkStruct_02000dd8::func_02001164(u32 *a) {
+    func_020b2148(&mUnk_24, a);
 }
 
-s32 UnkStruct_02000dd8::func_02001130(s32 a) {
+u32 *UnkStruct_02000dd8::func_02001130(s32 a) {
     return func_020b21f8(&mUnk_24, a, mUnk_22, mUnk_20, mUnk_21, mUnk_23);
 }
 

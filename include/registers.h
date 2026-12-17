@@ -60,6 +60,7 @@
 #define reg_CP_DIV_DENOM (*(vu64 *) 0x04000298)
 #define reg_CP_DIV_RESULT (*(vu64 *) 0x040002a0)
 #define reg_CP_DIV_RESULT_L (*(vu32 *) 0x040002a0)
+#define reg_CP_DIVREM_RESULT_L (*(vu32 *) 0x040002a8)
 #define reg_CP_SQRTCNT (*(vu16 *) 0x040002b0)
 #define reg_CP_SQRT_RESULT (*(vu32 *) 0x040002b4)
 #define reg_CP_SQRT_PARAM (*(vu64 *) 0x040002b8)
@@ -113,7 +114,10 @@
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_MI_MCD1 (*(vu32 *) 0x04100010)
 #define reg_EMU_PORT (*(vu32 *) 0x04fff200)
+#define HW_BG_PLTT 0x05000000
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
+#define HW_LCDC_VRAM_A 0x06800000
+#define HW_OAM 0x07000000
 #define HW_REAL_TIME_CLOCK_BUF 0x027ffde8
 #define PAD_DETECT_FOLD_MASK 0x8000
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000

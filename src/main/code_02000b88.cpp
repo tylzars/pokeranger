@@ -8,6 +8,7 @@
 #include "main/code_020b2760.h"
 #include "main/code_020b2624.h"
 #include "registers.h"
+#include "main/code_020b0be8.h"
 
 #pragma thumb on
 
