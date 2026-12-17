@@ -9,7 +9,7 @@ s32 func_02020450() {
     return 0;
 }
 
-s32 func_02020430() {
+s32 func_02020430(void *a) {
     if (((Unk0202004c *) &data_020f194c)[1].mUnk_04 == 2 && ((Unk0202004c *) &data_020f194c)[1].mUnk_0c == 0x1000) {
         return 1;
     }

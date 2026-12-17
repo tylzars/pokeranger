@@ -9,9 +9,6 @@ struct Unk0207fe9cA {
 };
 
 s32 func_020807f4(UnkStruct_02081964 *a, s32 b, s32 c);
-void func_02080880(UnkStruct_02081964 *a);
-void func_020808d8(UnkStruct_02081964 *a);
-void func_020809a4(UnkStruct_02081964 *a);
 
 // Declared here until the code that defines them is added.
 s32 func_0207efd0(UnkStruct_020837b4 *a, u16 b, u16 c);

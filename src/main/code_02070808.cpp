@@ -320,11 +320,7 @@ void func_02070c90(Unk020f4724 *a, s32 b, s32 *c) {
             a->mUnk_09c = d;
             break;
         case 14:
-            d = (Unk020f4724B *) func_020b2118(0x5fe8);
-            if (d != 0) {
-                d = func_02081a48(d, c, 14);
-            }
-            a->mUnk_09c = d;
+            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x5fe8)) UnkStruct_02081964(c, 14);
             break;
         case 15:
             d = (Unk020f4724B *) func_020b2118(0x60f0);
@@ -341,11 +337,7 @@ void func_02070c90(Unk020f4724 *a, s32 b, s32 *c) {
             a->mUnk_09c = d;
             break;
         case 17:
-            d = (Unk020f4724B *) func_020b2118(0x5fe8);
-            if (d != 0) {
-                d = func_02081a48(d, c, 17);
-            }
-            a->mUnk_09c = d;
+            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x5fe8)) UnkStruct_02081964(c, 17);
             break;
         case 18:
             d = (Unk020f4724B *) func_020b2118(0x5fd0);

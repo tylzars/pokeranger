@@ -260,7 +260,7 @@ public:
     virtual void vfunc_111(s32 a, s32 b, s32 c);
     virtual void vfunc_112(s32 a, s32 b, void *c, s32 d);
     virtual void vfunc_113(s32 a, s32 b, s32 c, s32 d);
-    virtual void vfunc_114();
+    virtual s32 vfunc_114(s32 a);
     virtual void vfunc_115(s32 a);
     /* 04 */ u8 pad_04[0x4];
     /* 08 */ Unk0201e754 mUnk_08;

@@ -3,6 +3,7 @@
 #include "registers.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#include "main/code_02080a50.h"
 
 #pragma thumb on
 
@@ -546,7 +547,7 @@ s32 UnkStruct_0208339c::func_v10(s32 a, s32 b, s32 c) {
 }
 
 s32 UnkStruct_0208339c::func_v5() {
-    return func_02020430();
+    return func_02020430(this);
 }
 
 void UnkStruct_0208339c::func_v4() {

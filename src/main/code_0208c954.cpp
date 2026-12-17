@@ -134,7 +134,7 @@ s32 func_0208cb44() {
     return r;
 }
 
-s32 func_0208cb8c() {
+s32 func_0208cb8c(void *a) {
     s32 r = func_0208cbb8();
     if (func_02017a04(data_020f18ac->mUnk_60dc) != -1) {
         r--;
