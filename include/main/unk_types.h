@@ -504,7 +504,7 @@ typedef struct Unk020f4734E {
 } Unk020f4734E;
 
 typedef struct Unk020f4734B {
-    /* 00 */ u8 pad_00[0x4];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ void **mUnk_08;
     /* 0c */ u8 pad_0c[0x4];

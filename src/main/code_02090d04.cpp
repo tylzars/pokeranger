@@ -14,6 +14,7 @@
 #include "main/code_02048acc.h"
 #include "main/code_02003260.h"
 #include "main/unk_types.h"
+#include "main/code_020935ec.h"
 
 #pragma thumb off
 

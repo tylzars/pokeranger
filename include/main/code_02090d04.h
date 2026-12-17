@@ -6,6 +6,7 @@
 #include "main/code_0200405c.h"
 #include "main/code_020519cc.h"
 #include "main/code_020346f0.h"
+#include "main/code_020925bc.h"
 
 struct Unk02090d04B {
     /* 0x00 */ u8 pad_00[0x48];
@@ -15,7 +16,6 @@ struct Unk02090d04B {
 extern u8 *data_020eba74[];
 
 // Declared here until the code that defines it is added.
-void func_02092c24(Unk02092d04 *a);
 
 s32 func_02090d04(Unk02092d04 *a);
 s32 func_02090d18(Unk02092d04 *a);
