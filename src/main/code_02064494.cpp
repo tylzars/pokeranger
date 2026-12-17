@@ -1,5 +1,5 @@
 #include "main/code_02064494.h"
 
-Unk0206450cB *func_02064494() {
-    return (Unk0206450cB *) data_020f4580;
+UnkStruct_02064648 *func_02064494() {
+    return (UnkStruct_02064648 *) data_020f4580;
 }

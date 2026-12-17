@@ -1669,12 +1669,13 @@ public:
     virtual s32 func_v0();
     virtual s32 func_v1();
 
-    /* 04 */ u8 pad_04[0x24];
+    /* 04 */ u8 pad_04[0xc];
+    /* 10 */ Vec3 mUnk_10;
+    /* 1c */ u8 pad_1c[0xc];
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u8 pad_36[0x2];
+    /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 mUnk_40;
@@ -5008,8 +5009,6 @@ extern u8 data_020f1904;
 extern u8 data_020f1908;
 
 extern s32 data_020f190c;
-
-extern s32 data_020f44b8;
 
 extern s32 data_020f4580;
 

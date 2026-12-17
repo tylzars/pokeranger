@@ -9,6 +9,7 @@
 struct Unk02063b84 : public Unk020295fc {
     Unk02063b84(u16 a) : Unk020295fc(a) {}
     Unk02063b84(Unk02063b84 &a) : Unk020295fc(a) {}
+    ~Unk02063b84();
 };
 
 struct Unk02063924 : public Unk02063b84 {

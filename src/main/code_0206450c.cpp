@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-void func_0206450c(Unk0206450cB *a, Unk0206450c *b) {
+void func_0206450c(UnkStruct_02064648 *a, Unk0206450c *b) {
     Unk0206450c *p;
     u32 c = 4;
     for (p = a->mUnk_00; p != 0; p = p->mUnk_04) {

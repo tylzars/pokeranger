@@ -32,7 +32,6 @@ void func_02090df4(Unk020519ccF *a);
 void func_020afaf4(Unk020519ccG *a);
 void func_0206c054(Unk020519ccH *a);
 void func_02065244(Unk020519ccD *a);
-void func_020649c4(s32 *a);
 void func_020657c4(Unk020519ccE *a);
 void func_02058f48(Unk02096248B *a, UnkStruct_020519cc *b);
 void func_02058888(Unk020519ccU *a, s32 b);

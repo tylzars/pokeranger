@@ -6,6 +6,7 @@
 #include "main/code_02065784.h"
 #include "main/code_020075cc.h"
 #include "main/code_020b4f84.h"
+#include "main/code_02064824.h"
 #include "main/code_0204efa8.h"
 #include "main/code_0204e000.h"
 #include "main/code_02022808.h"
@@ -202,7 +203,7 @@ public:
     ~Unk020519ccH();
 
     /* 0000 */ u8 pad_0000[0x28];
-    /* 0028 */ s32 mUnk_0028;
+    /* 0028 */ Unk02064824 *mUnk_0028;
 };
 
 class UnkStruct_020519cc : public Unk020519ccO, public Unk020519ccP {

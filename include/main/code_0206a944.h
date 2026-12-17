@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020655e0.h"
+#include "main/code_02064824.h"
 #include "main/code_0206a7d4.h"
 
 typedef struct Unk0206a944B {
@@ -54,7 +55,7 @@ typedef struct Unk0206a944 {
     /* 10 */ u8 pad_10[0xe];
     /* 1e */ u16 mUnk_1e;
     /* 20 */ u8 pad_20[8];
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ Unk02064824 *mUnk_28;
 } Unk0206a944;
 
 Unk020655e0B *func_0206a944(Unk0206a944 *a, Unk0206a7d4 *b);

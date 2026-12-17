@@ -38,7 +38,7 @@ Unk020655e0B *func_0206a944(Unk0206a944 *a, Unk0206a7d4 *b) {
     o = a->mUnk_08;
     if (o != 0) {
         p = (Unk0206a944B *) func_020697e4(data_020f46b4, b->mUnk_00);
-        h = func_020648bc(a->mUnk_28, func_020697f8((Unk020697bc_X *) data_020f46b4, (u8 *) p));
+        h = func_020648bc(a->mUnk_28, func_020697f8((Unk020697bc_X *) data_020f46b4, (u8 *) p)->mUnk_00);
         if (h != 0) {
             q = (Unk0206a944C *) func_020697ec(data_020f46b4, b->mUnk_00);
             func_020b11e8(q->mUnk_0c_11 << 12, 100);

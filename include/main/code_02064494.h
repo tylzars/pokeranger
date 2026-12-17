@@ -2,6 +2,6 @@
 
 #include "types.h"
 #include "main/unk_types.h"
-#include "main/code_0206450c.h" // Unk0206450cB
+#include "main/code_02064648.h"
 
-Unk0206450cB *func_02064494();
+UnkStruct_02064648 *func_02064494();

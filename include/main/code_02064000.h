@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "main/code_02064440.h"
+#include "main/code_02064824.h"
 
-extern char data_020e6ee8[];
-
-// Declared here until the code that defines them is added.
-struct Unk02007048B *func_020648bc(s32 a, void *b);
+extern u8 data_020e6ee8[];
