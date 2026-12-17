@@ -385,10 +385,10 @@ class Unk020f4724B {
 public:
     virtual void vfunc_0();
     virtual void vfunc_1();
-    virtual void vfunc_2();
+    virtual s32 vfunc_2();
     virtual void vfunc_3();
     virtual void vfunc_4();
-    virtual void vfunc_5();
+    virtual s32 vfunc_5();
     virtual void vfunc_6();
     virtual void vfunc_7();
     virtual void vfunc_8(Unk020700dc *a);
@@ -461,7 +461,7 @@ typedef struct Unk020f4724 {
     /* 2cf */ u8 pad_2cf;
     /* 2d0 */ u8 mUnk_2d0;
     /* 2d1 */ u8 pad_2d1[0x3];
-    /* 2d4 */ void *mUnk_2d4;
+    /* 2d4 */ s32 mUnk_2d4;
     /* 2d8 */ s32 mUnk_2d8;
     /* 2dc */ u8 mUnk_2dc;
     /* 2dd */ signed char mUnk_2dd;
@@ -1389,7 +1389,9 @@ public:
     /* 38f0 */ u8 pad_38f0[0x6a0];
     /* 3f90 */ Unk02096248 mUnk_3f90;
     /* 3fb4 */ u32 mUnk_3fb4;
-    /* 3fb8 */ u8 pad_3fb8[0x550];
+    /* 3fb8 */ u8 pad_3fb8[0x4a8];
+    /* 4460 */ u8 mUnk_4460[0x24];
+    /* 4484 */ u8 pad_4484[0x84];
     /* 4508 */ s32 mUnk_4508;
     /* 450c */ u16 mUnk_450c;
     /* 450e */ u16 mUnk_450e;
@@ -3202,7 +3204,7 @@ struct Unk020737c8B {
     /* 00 */ signed char mUnk_00;
     /* 01 */ signed char mUnk_01;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x2];
+    /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
 };
 
@@ -3269,7 +3271,7 @@ public:
     /* 7570 */ Unk0208fc40 *mUnk_7570[6];
     /* 7588 */ Unk020295fc *mUnk_7588[6];
     /* 75a0 */ Unk0208fc40 *mUnk_75a0;
-    /* 75a4 */ u8 pad_75a4[0x8];
+    /* 75a4 */ Unk0208fc40 *mUnk_75a4[2];
     /* 75ac */ void *mUnk_75ac;
     /* 75b0 */ void *mUnk_75b0;
     /* 75b4 */ void *mUnk_75b4;

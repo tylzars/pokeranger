@@ -6,9 +6,9 @@
 #include "main/code_02063384.h"
 #include "main/code_020878ac.h"
 #include "main/code_02074ad4.h"
+#include "main/code_0207107c.h"
 
 // Declared here until the code that defines them is added.
-void func_0207107c(Unk020f4724 *a, s32 b);
 void func_020627e0(Unk02063384 *a, s32 b);
 void func_020628f8(Unk02063384 *a, s32 b);
 void func_02062908(Unk02063384 *a, s32 b);

@@ -13,6 +13,7 @@ void func_020c4954(const void *src, u32 offset, u32 size);
 void func_020c49bc(const void *src, u32 offset, u32 size);
 void func_020c4a24(const void *src, u32 offset, u32 size);
 void func_020c4a8c(const void *src, u32 offset, u32 size);
+void func_020c4af4(const void *src, u32 offset, u32 size);
 void func_020c4b5c(const void *src, u32 offset, u32 size);
 void func_020c4c2c(const void *src, u32 offset, u32 size);
 void func_020c4c94(const void *src, u32 offset, u32 size);

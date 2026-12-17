@@ -5,9 +5,11 @@
 
 class UnkStruct_0208ddd4 : public Unk020295fc {
 public:
-    /* 4c */ u8 pad_4c[4];
+    UnkStruct_0208ddd4();
+    /* 4c */ void *mUnk_4c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ u8 mUnk_54;
+    /* 58 */ s32 mUnk_58;
 };
 
 void func_0208ddd4(UnkStruct_0208ddd4 *a);
