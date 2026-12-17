@@ -23,11 +23,11 @@ void func_02029908(Unk020295fc *a, s32 b, u32 c, s32 d) {
     }
     if (a->mUnk_20 == 0) {
         if ((a->mUnk_28 & 0x40) == 0) {
-            a->mUnk_20 = (s32) func_02095b9c((Unk02095b54 *) ((u8 *) data_020f197c + 0x418),
-                                             ((Unk020295fcE *) a->mUnk_1c)->mUnk_08->mUnk_04, 0x20);
+            a->mUnk_20 = (Unk020295fcH *) func_02095b9c((Unk02095b54 *) ((u8 *) data_020f197c + 0x418),
+                                                        ((Unk020295fcE *) a->mUnk_1c)->mUnk_08->mUnk_04, 0x20);
         } else {
-            a->mUnk_20 = (s32) func_02095b9c((Unk02095b54 *) ((u8 *) data_020f197c + 0x418),
-                                             ((Unk020295fcE *) a->mUnk_1c)->mUnk_04->mUnk_04 << 5, 0x20);
+            a->mUnk_20 = (Unk020295fcH *) func_02095b9c((Unk02095b54 *) ((u8 *) data_020f197c + 0x418),
+                                                        ((Unk020295fcE *) a->mUnk_1c)->mUnk_04->mUnk_04 << 5, 0x20);
         }
     }
     if (d != 0) {
@@ -68,11 +68,11 @@ void func_020297c0(Unk020295fc *a, s32 b, u32 c, s32 d) {
         }
     }
     if ((a->mUnk_28 & 0x40) == 0) {
-        a->mUnk_20 = (s32) func_02095b9c((Unk02095b54 *) ((u8 *) data_020f1984 + 0x418),
-                                         ((Unk020295fcE *) a->mUnk_1c)->mUnk_08->mUnk_04, 0x20);
+        a->mUnk_20 = (Unk020295fcH *) func_02095b9c((Unk02095b54 *) ((u8 *) data_020f1984 + 0x418),
+                                                    ((Unk020295fcE *) a->mUnk_1c)->mUnk_08->mUnk_04, 0x20);
     } else {
-        a->mUnk_20 = (s32) func_02095b9c((Unk02095b54 *) ((u8 *) data_020f1984 + 0x418),
-                                         ((Unk020295fcE *) a->mUnk_1c)->mUnk_04->mUnk_04 << 5, 0x20);
+        a->mUnk_20 = (Unk020295fcH *) func_02095b9c((Unk02095b54 *) ((u8 *) data_020f1984 + 0x418),
+                                                    ((Unk020295fcE *) a->mUnk_1c)->mUnk_04->mUnk_04 << 5, 0x20);
     }
     if (d != 0) {
         func_02029b74((Unk02029ab4 *) a, ((Unk020295fcE *) a->mUnk_1c)->mUnk_08->mUnk_00,

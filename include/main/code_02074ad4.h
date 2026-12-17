@@ -14,6 +14,7 @@
 #include "main/code_0208fbf8.h"
 
 class UnkStruct_02074ad4;
+struct UnkStruct_02074ad4G;
 
 struct UnkStruct_02074ad4B {
     /* 00 */ void **mUnk_00;
@@ -26,7 +27,8 @@ struct UnkStruct_02074ad4E {
 };
 
 struct UnkStruct_02074ad4G {
-    /* 00 */ u8 mUnk_00[0x15];
+    /* 00 */ void (**mUnk_00)(UnkStruct_02074ad4G *);
+    /* 04 */ u8 pad_04[0x11];
     /* 15 */ u8 mUnk_15;
     /* 16 */ u8 mUnk_16[2];
     /* 18 */ u8 mUnk_18;
@@ -115,9 +117,17 @@ public:
     /* 0033 */ u8 mUnk_33;
     /* 0034 */ u8 pad_34[2];
     /* 0036 */ u8 mUnk_36;
-    /* 0037 */ u8 mUnk_37[0x140d];
-    /* 1444 */ UnkStruct_02074ad4E *mUnk_1444[5];
-    /* 1458 */ UnkStruct_02074ad4E *mUnk_1458[3];
+    /* 0037 */ u8 mUnk_37[0xaf1];
+    /* 0b28 */ u32 mUnk_b28;
+    /* 0b2c */ u8 mUnk_b2c[0x7fc];
+    /* 1328 */ void *mUnk_1328;
+    /* 132c */ Unk0202ba08 mUnk_132c;
+    /* 1354 */ u8 mUnk_1354[0xe4];
+    /* 1438 */ u32 mUnk_1438;
+    /* 143c */ u32 mUnk_143c;
+    /* 1440 */ Unk020295fc *mUnk_1440;
+    /* 1444 */ Unk020295fc *mUnk_1444[5];
+    /* 1458 */ Unk020295fc *mUnk_1458[3];
     /* 1464 */ Unk020295fc *mUnk_1464[7];
     /* 1480 */ Unk020295fc *mUnk_1480[4];
     /* 1490 */ u32 mUnk_1490;
@@ -140,7 +150,12 @@ public:
     void func_0207548c();
     void func_02075528();
 
-    /* 4524 */ u8 pad_4524[0x2a00];
+    /* 4524 */ u32 mUnk_4524;
+    /* 4528 */ u8 pad_4528[0x2fc];
+    /* 4824 */ u32 mUnk_4824;
+    /* 4828 */ u8 pad_4828[0xfc];
+    /* 4924 */ u32 mUnk_4924;
+    /* 4928 */ u8 pad_4928[0x25fc];
     /* 6f24 */ Unk02096248 mUnk_6f24;
     /* 6f48 */ u8 mUnk_6f48[0x1800];
     /* 8748 */ void *mUnk_8748;
@@ -171,10 +186,7 @@ int func_0202025c(void *a);
 void func_0208cca4(void *a, int b, int c, int d, int e);
 void func_0208cc78(UnkStruct_02074ad4 *a, int b);
 void func_0208a04c(UnkStruct_02074ad4 *a);
-void func_020745ec(UnkStruct_02074ad4 *a);
-void func_020746f8(UnkStruct_02074ad4 *a);
 void func_0208dc20(void *a, int b, int c);
-void func_02073eb8(UnkStruct_02074ad4 *a, int b, signed char c);
 void func_02073e00(UnkStruct_02074ad4 *a, int b);
 void func_02073e3c(UnkStruct_02074ad4 *a);
 void func_0208e020(void *a, int b);

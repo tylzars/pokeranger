@@ -29,6 +29,14 @@ struct Unk020295fcE {
     /* 0c */ Unk020295fcF *mUnk_0c;
 };
 
+struct Unk020295fcG {
+    /* 00 */ s32 mUnk_00;
+};
+
+struct Unk020295fcH {
+    /* 00 */ Unk020295fcG *mUnk_00;
+};
+
 struct Unk020295fc {
     Unk020295fc(u16 a);
     Unk020295fc(Unk020295fc &a);
@@ -45,7 +53,7 @@ struct Unk020295fc {
     /* 0x14 */ u32 mUnk_14;
     /* 0x18 */ u32 mUnk_18;
     /* 0x1c */ s32 mUnk_1c;
-    /* 0x20 */ s32 mUnk_20;
+    /* 0x20 */ Unk020295fcH *mUnk_20;
     /* 0x24 */ Unk020295fcB *mUnk_24;
     /* 0x28 */ u16 mUnk_28;
     /* 0x2a */ signed char mUnk_2a;

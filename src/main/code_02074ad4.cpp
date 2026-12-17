@@ -4,6 +4,7 @@
 #include "main/code_0202c2e0.h"
 #include "main/code_02001af4.h"
 #include "main/code_0201d5c4.h"
+#include "main/code_02073eb8.h"
 
 int UnkStruct_02074ad4::func_02074ad4(int a, int b) {
     if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {

@@ -364,7 +364,7 @@ s32 func_0201a788(s64 a) {
     return b;
 }
 
-u64 func_0201a764(s64 a) {
+s32 func_0201a764(s64 a) {
     return (u64) ((a >> 12) * 62) / 0xa00;
 }
 
