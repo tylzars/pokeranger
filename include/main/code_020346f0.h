@@ -226,8 +226,8 @@ public:
     virtual void vfunc_77(s32 a, UnkStruct_020346f0 *b, s32 c);
     virtual void vfunc_78(int a, UnkStruct_020346f0 *b);
     virtual void vfunc_79(int a);
-    virtual void vfunc_80();
-    virtual void vfunc_81();
+    virtual void vfunc_80(s32 a);
+    virtual void vfunc_81(s32 a);
     virtual void vfunc_82();
     virtual void vfunc_83();
     virtual void vfunc_84(s32 a, s32 b);
