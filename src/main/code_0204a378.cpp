@@ -149,7 +149,7 @@ s32 func_0204a7fc(UnkStruct_02049e1c *a) {
     return 0;
 }
 
-void UnkStruct_02049e1c::vfunc_7(void *a) {
+void UnkStruct_02049e1c::vfunc_7(UnkStruct_02053f40 *a) {
     s32 x = mUnk_1a10.x >> 9;
     s32 z = mUnk_1a10.z >> 9;
     func_0204cdc8(this);
@@ -160,23 +160,23 @@ void UnkStruct_02049e1c::vfunc_7(void *a) {
         func_01ffb8b4(mUnk_19e0);
     }
     if (mUnk_1a28 == 0) {
-        if (func_02053b5c(a, this) != 0) {
+        if (a->func_02053b5c(this) != 0) {
             func_020904dc(data_020f4730);
             func_0202c7cc((Unk020346f0C *) &mUnk_1924);
             func_0202c7cc((Unk020346f0C *) &mUnk_1b4c);
             func_020908d0(data_020f4730);
-            func_02053b44(a);
+            a->func_02053b44();
         }
-        if (func_02053b5c(a, this) != 0) {
+        if (a->func_02053b5c(this) != 0) {
             func_0202c880((Unk020346f0C *) &mUnk_1924);
             func_0202c880((Unk020346f0C *) &mUnk_1b4c);
             func_0206bfcc(&mUnk_19b0, 0x7fff);
-            func_02053b44(a);
+            a->func_02053b44();
         }
-        if (func_02053b5c(a, this) != 0) {
+        if (a->func_02053b5c(this) != 0) {
             func_0202c7f0((Unk020346f0C *) &mUnk_1924);
             func_0202c7f0((Unk020346f0C *) &mUnk_1b4c);
-            func_02053b44(a);
+            a->func_02053b44();
         }
         if (mUnk_1aec != 1 && mUnk_1aec != 4 && mUnk_1aec != 5 && mUnk_1aec != 6 && mUnk_1aec != 7 && mUnk_1aec != 23 &&
             mUnk_1aec != 24 && mUnk_1aec != 25 && mUnk_1aec != 26 && mUnk_1aec != 27 && mUnk_1aec != 28) {
@@ -193,11 +193,11 @@ void UnkStruct_02049e1c::vfunc_7(void *a) {
                 ((Unk02022808F *) mUnk_19e8)->vfunc_00();
             }
         }
-        if (func_02053b5c(a, this) != 0) {
+        if (a->func_02053b5c(this) != 0) {
             if (mUnk_1b48 != 0) {
                 func_02028d70((Unk02028d70 *) mUnk_1b48);
             }
-            func_02053b44(a);
+            a->func_02053b44();
         }
         func_02050970();
     }

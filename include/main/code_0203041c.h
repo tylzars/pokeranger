@@ -54,15 +54,8 @@ public:
     virtual void vfunc_31(int a, UnkStruct_020346f0 *b, UnkStruct_020346f0 *c);
 };
 
-struct UnkStruct_0203041cF {
-    /* 00 */ Unk020346f0E *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 int func_020415d8(UnkStruct_020346f0 *a);
 int func_02044844(int a);
-int func_02067c70(void *a);
-UnkStruct_0203041cF func_020676ec(void *a, Vec3 *b, Vec3 *c, UnkStruct_020346f0 *d, int e, int f, int g, int h);
 void func_020426a4(UnkStruct_020346f0 *a);
 Vec3 func_02041028(UnkStruct_020346f0 *a, int b);
 Vec3 func_020447c0(s32 a);

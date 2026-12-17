@@ -177,50 +177,50 @@ UnkStruct_020519cc::UnkStruct_020519cc(Unk0204efa8A *a, Unk020519ccB *b, s32 c, 
             x = func_020b4fb0(mUnk_0314, data_020e6f0c);
         }
         if (x != 0) {
-            func_02054070(mUnk_19dc, x);
+            func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
         x = func_020b4fb0(mUnk_0314, data_020e6f14);
         if (x == 0) {
             x = func_020b4fb0(mUnk_0314, data_020e6f24);
         }
         if (x != 0) {
-            func_02054070(mUnk_19dc, x);
+            func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
         x = func_020b4fb0(mUnk_0314, data_020e6f30);
         if (x != 0) {
-            func_02054070(mUnk_19dc, x);
+            func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
         x = func_020b4fb0(mUnk_0314, data_020e6f3c);
         if (x != 0) {
-            func_02054070(mUnk_19dc, x);
+            func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
         x = func_020b4fb0(mUnk_0314, data_020e6f48);
         if (x != 0) {
-            func_02054070(mUnk_19dc, x);
+            func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
         x = func_020b4fb0(mUnk_0314, data_020e6f54);
         if (x != 0) {
-            func_02054070(mUnk_19dc, x);
+            func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
         x = func_020b4fb0(mUnk_0314, data_020e6f60);
         if (x != 0) {
-            func_02054070(mUnk_19dc, x);
+            func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
         x = func_020b4fb0(mUnk_0314, data_020e6f6c);
         if (x != 0) {
-            func_02054070(mUnk_19dc, x);
+            func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
         x = func_020b4fb0(mUnk_0314, data_020e6f78);
         if (x != 0) {
-            func_02054070(mUnk_19dc, x);
+            func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
         x = func_020b4fb0(mUnk_0314, data_020e6f84);
         if (x != 0) {
-            func_02054070(mUnk_19dc, x);
+            func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
         x = func_020b4fb0(mUnk_0314, data_020e6f90);
         if (x != 0) {
-            func_02054070(mUnk_19dc, x);
+            func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
     }
     if (mUnk_04 == 199) {

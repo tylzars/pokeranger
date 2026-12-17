@@ -1,5 +1,7 @@
 #pragma once
 
+#include "main/code_02067cf4.h"
+
 #include "types.h"
 #include "main/code_0201e754.h"
 #include "main/code_0206549c.h"
@@ -517,8 +519,7 @@ public:
     /* 604 */ s32 mUnk_604;
     /* 608 */ UnkStruct_020346f0 *mUnk_608;
     /* 60c */ u8 mUnk_60c[0x4];
-    /* 610 */ struct Unk020346f0E *mUnk_610;
-    /* 614 */ s32 mUnk_614;
+    /* 610 */ Unk02067cf4 mUnk_610;
     /* 618 */ u16 mUnk_618;
     /* 61a */ u16 mUnk_61a;
     /* 61c */ u16 mUnk_61c;

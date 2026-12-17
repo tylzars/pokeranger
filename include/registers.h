@@ -72,6 +72,7 @@
 #define reg_G3_MTX_LOAD_4x4 (*(vu32 *) 0x04000458)
 #define reg_G3_MTX_LOAD_4x3 (*(vu32 *) 0x0400045c)
 #define reg_G3_MTX_MULT_3x3 (*(vu32 *) 0x04000468)
+#define reg_G3_MTX_SCALE (*(vu32 *) 0x0400046c)
 #define reg_G3_MTX_TRANS (*(vu32 *) 0x04000470)
 #define reg_G3_COLOR (*(vu32 *) 0x04000480)
 #define reg_G3_TEXCOORD (*(vu32 *) 0x04000488)

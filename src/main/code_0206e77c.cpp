@@ -1,4 +1,5 @@
 #include "main/code_0206e77c.h"
+#include "main/code_02067a20.h"
 #include "main/code_02066ea4.h"
 #include "main/code_02067d10.h"
 #include "main/code_0206e29c.h"

@@ -26,7 +26,7 @@
 // non-matching: size, frame: 20 bytes smaller; 4 bytes of stack instead of 12 (the 8-byte local loaded from +0x50 is
 // not kept); the byte stored to the 3-bit field at +0x33a lacks the and #255 before the and #7; the pool words are
 // ordered differently
-Unk020655e0B *func_0206a944(Unk0206a944 *a, Unk0206a7d4 *b) {
+Unk020655e0B *func_0206a944(Unk0206a944 *a, Unk0206a318B *b) {
     Unk0206a944B *p;
     Unk02007048B *h;
     Unk0206a944C *q;

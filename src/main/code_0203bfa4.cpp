@@ -1,3 +1,5 @@
+#include "main/code_02066ea4.h"
+#include "main/code_02067a20.h"
 #include "main/code_0203bfa4.h"
 #include "main/code_0203b534.h"
 #include "main/code_0203bf48.h"
@@ -495,8 +497,8 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
         a->mUnk_8c |= 1;
         a->mUnk_553 = 1;
     }
-    Unk020346f0E *e = a->mUnk_610;
-    if (e == 0 || a->mUnk_614 != e->mUnk_30 || e->mUnk_34 == 0) {
+    Unk02066ea4 *e = a->mUnk_610.mUnk_00;
+    if (e == 0 || a->mUnk_610.mUnk_04 != e->mUnk_30 || e->mUnk_34 == 0) {
         e = 0;
     }
     if (e != 0) {

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/unk_types.h"
+#include "main/code_0205399c.h"
 #include "main/code_02003260.h"
 #include "main/code_02065784.h"
 #include "main/code_0206549c.h"
@@ -12,9 +13,11 @@
 #include "main/code_0204e000.h"
 #include "main/code_02022808.h"
 #include "main/code_020b20e8.h"
+#include "main/code_02053f70.h"
 
 class UnkStruct_020519cc;
 class UnkStruct_020346f0;
+class UnkStruct_02053f40;
 struct Unk020346f0C;
 struct Unk02022808;
 
@@ -104,11 +107,6 @@ public:
     virtual void vfunc_15();
     virtual void vfunc_16();
     virtual void vfunc_17(s32 a, s32 b);
-};
-
-class Unk020519ccO {
-public:
-    virtual ~Unk020519ccO() {}
 };
 
 class Unk020519ccP {
@@ -234,7 +232,7 @@ public:
     /* 0028 */ Unk02064824 *mUnk_0028;
 };
 
-class UnkStruct_020519cc : public Unk020519ccO, public Unk020519ccP {
+class UnkStruct_020519cc : public UnkStruct_0205399c, public Unk020519ccP {
 public:
     virtual ~UnkStruct_020519cc();
     virtual s32 vfunc_2();
@@ -242,7 +240,7 @@ public:
     virtual s32 vfunc_4();
     virtual void vfunc_5();
     virtual void vfunc_6();
-    virtual void vfunc_7(void *a);
+    virtual void vfunc_7(UnkStruct_02053f40 *a);
     virtual void vfunc_8();
     virtual void vfunc_9();
     virtual Unk020346f0C *vfunc_10();
@@ -470,7 +468,6 @@ extern u8 data_020e6f9c[];
 extern u8 data_020e6fa8[];
 extern u8 data_020e6fb0[];
 
-void func_02054070(Unk02096248B *a, u8 *b);
 u8 *func_02057210(s32 a);
 Unk020519ccL *func_0205e488(UnkStruct_020519cc *a, Unk020519ccB *b);
 Unk02096248B *func_0205ed54(Unk02096248B *a, UnkStruct_020519cc *b);

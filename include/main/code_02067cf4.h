@@ -1,9 +1,11 @@
 #pragma once
 
-#include "main/code_02066ea4.h"
+#include "types.h"
+
+struct Unk02066ea4;
 
 typedef struct Unk02067cf4 {
-    /* 00 */ Unk02066ea4 *mUnk_00;
+    /* 00 */ struct Unk02066ea4 *mUnk_00;
     /* 04 */ s32 mUnk_04;
 } Unk02067cf4;
 

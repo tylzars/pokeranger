@@ -72,8 +72,8 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     a->mUnk_5f4 = 0;
     a->mUnk_604 = -409;
     a->mUnk_608 = 0;
-    a->mUnk_610 = 0;
-    a->mUnk_614 = 0;
+    a->mUnk_610.mUnk_00 = 0;
+    a->mUnk_610.mUnk_04 = 0;
     a->mUnk_618 = 0;
     a->mUnk_61a = 0;
     a->mUnk_61c = 0;

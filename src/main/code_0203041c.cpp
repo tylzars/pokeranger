@@ -1,3 +1,6 @@
+#include "main/code_02066ea4.h"
+#include "main/code_020676ec.h"
+#include "main/code_02067a20.h"
 #include "main/code_0203041c.h"
 #include "main/code_020375f0.h"
 #include "main/code_02041584.h"
@@ -331,7 +334,7 @@ void UnkStruct_020346f0::func_0203097c(Vec3 *p) {
 }
 
 // non-matching: frame, regs, order: the two loads from the 8-byte result at sp+0x14 and sp+0x18 come before the first
-// store to mUnk_610 instead of one load, one store, one load, one store
+// store to mUnk_610.mUnk_00 instead of one load, one store, one load, one store
 void UnkStruct_020346f0::func_020307ac(Vec3 *p) {
     switch (mUnk_61a) {
         case 0:
@@ -350,21 +353,21 @@ void UnkStruct_020346f0::func_020307ac(Vec3 *p) {
             }
             break;
         case 2: {
-            UnkStruct_0203041cF o;
+            Unk02067cf4 o;
             func_02042e7c(this);
             func_020426a4(this);
             Vec3 v = func_02041028(this, func_020415d8(this));
             Vec3 w = *(Vec3 *) &mUnk_688;
-            void *g = data_020f46b0;
-            o = func_020676ec(g, &v, &w, this, 16, func_02040098(this), 0, 10);
-            mUnk_610 = o.mUnk_00;
-            mUnk_614 = o.mUnk_04;
+            Unk020f46b0 *g = data_020f46b0;
+            func_020676ec(&o, g, &v, &w, this, 16, func_02040098(this), 0, 10);
+            mUnk_610.mUnk_00 = o.mUnk_00;
+            mUnk_610.mUnk_04 = o.mUnk_04;
             mUnk_61a = 3;
             break;
         }
         case 3: {
-            Unk020346f0E *p = mUnk_610;
-            if (!(p != 0 && mUnk_614 == p->mUnk_30 && p->mUnk_34 != 0)) {
+            Unk02066ea4 *p = mUnk_610.mUnk_00;
+            if (!(p != 0 && mUnk_610.mUnk_04 == p->mUnk_30 && p->mUnk_34 != 0)) {
                 p = 0;
             }
             if (p != 0) {
@@ -373,12 +376,12 @@ void UnkStruct_020346f0::func_020307ac(Vec3 *p) {
                 }
             }
             if (mUnk_4a0 != 1) {
-                Unk020346f0E *q = mUnk_610;
-                if (!(q != 0 && mUnk_614 == q->mUnk_30 && q->mUnk_34 != 0)) {
+                Unk02066ea4 *q = mUnk_610.mUnk_00;
+                if (!(q != 0 && mUnk_610.mUnk_04 == q->mUnk_30 && q->mUnk_34 != 0)) {
                     q = 0;
                 }
                 if (q != 0) {
-                    func_02067cc0((Unk02067cc0 *) &mUnk_610);
+                    func_02067cc0(&mUnk_610);
                 }
             }
             if (mUnk_4e0) {

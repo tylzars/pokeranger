@@ -106,7 +106,7 @@ public:
     virtual s32 vfunc_81(UnkStruct_020346f0 *a);
     virtual s32 vfunc_3();
     virtual void vfunc_6();
-    virtual void vfunc_7(void *a);
+    virtual void vfunc_7(UnkStruct_02053f40 *a);
     int func_02049e1c(UnkStruct_020346f0 *a);
     int func_0204ac68();
     s32 *func_0204736c();

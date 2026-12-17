@@ -4,6 +4,8 @@
 #include "main/code_020655e0.h"
 #include "main/code_02064824.h"
 #include "main/code_0206a7d4.h"
+#include "main/code_0206a318.h"
+#include "main/code_020b2bfc.h"
 
 typedef struct Unk0206a944B {
     /* 00 */ u32 mUnk_00_0 : 11;
@@ -49,13 +51,17 @@ typedef struct Unk0206a944C {
 } Unk0206a944C;
 
 typedef struct Unk0206a944 {
-    /* 00 */ u8 pad_00[8];
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ Unk0206a318B *mUnk_04;
     /* 08 */ Unk020655e0B *mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0xe];
+    /* 10 */ u8 pad_10[0xa];
+    /* 1a */ u16 mUnk_1a;
+    /* 1c */ u8 pad_1c[2];
     /* 1e */ u16 mUnk_1e;
-    /* 20 */ u8 pad_20[8];
+    /* 20 */ Unk020b2bfc *mUnk_20;
+    /* 24 */ u8 pad_24[4];
     /* 28 */ Unk02064824 *mUnk_28;
 } Unk0206a944;
 
-Unk020655e0B *func_0206a944(Unk0206a944 *a, Unk0206a7d4 *b);
+Unk020655e0B *func_0206a944(Unk0206a944 *a, Unk0206a318B *b);

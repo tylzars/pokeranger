@@ -776,7 +776,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
         Vec3 v = mUnk_19ec;
         v.x += 0x11000;
         v.z += mUnk_1ba4 + 0xc800;
-        func_02053adc(data_020f44bc->mUnk_6f18, &v, 0);
+        ((UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18)->func_02053adc(&v, 0);
     }
     if (mUnk_1aec == 2 || mUnk_1aec == 8 || mUnk_1aec == 19 || mUnk_1aec == 21 || mUnk_1aec == 22 || mUnk_1aec == 29) {
         func_0205f42c(&mUnk_0374);

@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+struct Unk02096248F {
+    /* 00 */ u16 mUnk_00;
+};
+
 struct Unk02096248C {
     union {
         struct {
@@ -38,10 +42,10 @@ struct Unk02096248D {
 
 struct Unk02096248E {
     /* 00 */ u8 pad_00[0x30];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 30 */ Unk02096248F *mUnk_30;
+    /* 34 */ Unk02096248F *mUnk_34;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ u8 pad_3c[0x4];
+    /* 3c */ s32 mUnk_3c;
 };
 
 struct Unk02096248B {
@@ -57,10 +61,19 @@ struct Unk02096248B {
     /* 042 */ u8 mUnk_42;
     /* 043 */ u8 mUnk_43;
     /* 044 */ u8 mUnk_44;
-    /* 045 */ u8 pad_045[0x13];
+    /* 045 */ u8 pad_045[0x1];
+    /* 046 */ s16 mUnk_46;
+    /* 048 */ s16 mUnk_48;
+    /* 04a */ s16 mUnk_4a;
+    /* 04c */ u8 pad_04c[0x4];
+    /* 050 */ s16 mUnk_50;
+    /* 052 */ s16 mUnk_52;
+    /* 054 */ s16 mUnk_54;
+    /* 056 */ s16 mUnk_56;
     /* 058 */ s16 mUnk_58;
     /* 05a */ s16 mUnk_5a;
-    /* 05c */ u8 pad_05c[0x4];
+    /* 05c */ s16 mUnk_5c;
+    /* 05e */ s16 mUnk_5e;
     /* 060 */ void *mUnk_60;
     /* 064 */ void *mUnk_64;
     /* 068 */ void *mUnk_68;
@@ -77,7 +90,7 @@ struct Unk02096248B {
     /* 090 */ s32 mUnk_90;
     /* 094 */ s32 mUnk_94;
     /* 098 */ u8 mUnk_98[0x40];
-    /* 0d8 */ s16 mUnk_d8;
+    /* 0d8 */ u16 mUnk_d8;
     /* 0da */ u8 pad_0da[0x2];
     /* 0dc */ void *mUnk_dc;
     /* 0e0 */ s32 mUnk_e0;

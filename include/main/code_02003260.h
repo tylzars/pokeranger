@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02003260G.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_020b2bfc.h"
 #include "main/code_020b6494.h"
@@ -295,11 +296,6 @@ struct Unk02012ef4B {
     virtual void vfunc_1c();
     virtual void vfunc_20(u8 *a);
     virtual void vfunc_24(u8 *a);
-};
-
-struct Unk02003260G {
-    /* 0x0 */ struct Unk02003260A *mUnk_00;
-    /* 0x4 */ u32 mUnk_04;
 };
 
 struct Unk02003260C {
@@ -793,6 +789,9 @@ struct Unk02003260B {
 };
 
 struct UnkStruct_02003b30 {
+    UnkStruct_02003b30(u32 b);
+    ~UnkStruct_02003b30();
+
     /* 0x0000 */ const void *mUnk_00;
     /* 0x0004 */ u32 mUnk_04;
     /* 0x0008 */ Unk02003260A *mUnk_08;
@@ -936,8 +935,6 @@ void func_02003a20(UnkStruct_02003b30 *a, Unk02003260A *b);
 void func_02003a4c(UnkStruct_02003b30 *a, Unk02003260A *b);
 void func_02003a78(void *a);
 UnkStruct_02003b30 *func_02003a7c(UnkStruct_02003b30 *a);
-UnkStruct_02003b30 *func_02003ad8(UnkStruct_02003b30 *a);
-UnkStruct_02003b30 *func_02003b30(UnkStruct_02003b30 *a, u32 b);
 void func_02003c88(Unk02003260B *a);
 void func_02003ca0(u32 *a);
 Unk02003260A *func_02003ca8(Unk02003260A *a);

@@ -1,3 +1,4 @@
+#include "main/code_02066ea4.h"
 #include "main/code_0203e94c.h"
 #include "main/code_02041a28.h"
 #include "main/code_02041ab0.h"
@@ -12,22 +13,22 @@
 #include "main/code_0206b4ac.h"
 
 void func_0203e94c(UnkStruct_020346f0 *a) {
-    Unk020346f0E *p;
-    Unk020346f0E *q;
+    Unk02066ea4 *p;
+    Unk02066ea4 *q;
     Unk020655e0B *r;
     func_02042acc(a);
-    p = a->mUnk_610;
-    if (!(p != 0 && a->mUnk_614 == p->mUnk_30 && p->mUnk_34 != 0)) {
+    p = a->mUnk_610.mUnk_00;
+    if (!(p != 0 && a->mUnk_610.mUnk_04 == p->mUnk_30 && p->mUnk_34 != 0)) {
         p = 0;
     }
     if (p != 0) {
-        func_02067cc0((Unk02067cc0 *) &a->mUnk_610);
+        func_02067cc0(&a->mUnk_610);
         q = 0;
-        a->mUnk_610 = q;
+        a->mUnk_610.mUnk_00 = q;
         if (q != 0) {
-            a->mUnk_614 = q->mUnk_30;
+            a->mUnk_610.mUnk_04 = q->mUnk_30;
         } else {
-            a->mUnk_614 = 0;
+            a->mUnk_610.mUnk_04 = 0;
         }
     }
     if (func_0206efd8(&a->mUnk_56c) != 0) {
