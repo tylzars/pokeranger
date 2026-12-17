@@ -308,7 +308,7 @@ void func_02015730(Unk020f18ac *a, Unk020f18ac *b) {
 s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
     u8 *p = (u8 *) b + b->mUnk_10;
     u32 n = b->mUnk_14;
-    u8 *q = (u8 *) b + b->mUnk_18;
+    Unk020982c0B *q = (Unk020982c0B *) ((u8 *) b + b->mUnk_18);
     Unk020b4f84 d;
     Unk020f18acC *v1;
     Unk020f18acC *e;

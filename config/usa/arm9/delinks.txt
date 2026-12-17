@@ -3180,6 +3180,10 @@ src/main/code_020981dc.cpp:
     .text       start:0x020981dc end:0x020982c0
 
 // provisional: file name and boundaries
+src/main/code_020982c0.cpp:
+    .text       start:0x020982c0 end:0x02098814
+
+// provisional: file name and boundaries
 src/main/code_02098814.cpp:
     .text       start:0x02098814 end:0x02098900
 
@@ -3192,28 +3196,56 @@ src/main/code_02098914.cpp:
     .text       start:0x02098914 end:0x0209892c
 
 // provisional: file name and boundaries
+src/main/code_0209892c.cpp:
+    .text       start:0x0209892c end:0x02098950
+
+// provisional: file name and boundaries
 src/main/code_02098950.cpp:
     .text       start:0x02098950 end:0x02098a3c
+
+// provisional: file name and boundaries
+src/main/code_02098a3c.cpp:
+    .text       start:0x02098a3c end:0x02098a8c
 
 // provisional: file name and boundaries
 src/main/code_02098a8c.cpp:
     .text       start:0x02098a8c end:0x02098ad4
 
 // provisional: file name and boundaries
+src/main/code_02098ad4.cpp:
+    .text       start:0x02098ad4 end:0x02099404
+
+// provisional: file name and boundaries
 src/main/code_02099404.cpp:
     .text       start:0x02099404 end:0x02099b40
+
+// provisional: file name and boundaries
+src/main/code_02099b40.cpp:
+    .text       start:0x02099b40 end:0x02099b80
 
 // provisional: file name and boundaries
 src/main/code_02099b80.cpp:
     .text       start:0x02099b80 end:0x02099bd8
 
 // provisional: file name and boundaries
+src/main/code_02099bd8.cpp:
+    .text       start:0x02099bd8 end:0x02099c90
+
+// provisional: file name and boundaries
 src/main/code_02099c90.cpp:
     .text       start:0x02099c90 end:0x02099cc0
 
 // provisional: file name and boundaries
+src/main/code_02099cc0.cpp:
+    .text       start:0x02099cc0 end:0x02099e88
+
+// provisional: file name and boundaries
 src/main/code_02099e88.cpp:
     .text       start:0x02099e88 end:0x02099ea4
+
+// provisional: file name and boundaries
+src/main/code_02099ea4.cpp:
+    .text       start:0x02099ea4 end:0x0209a0ac
 
 // provisional: file name and boundaries
 src/main/code_0209a2b0.cpp:
