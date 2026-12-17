@@ -413,11 +413,7 @@ void func_02070c90(Unk020f4724 *a, s32 b, s32 *c) {
             a->mUnk_09c = d;
             break;
         case 29:
-            d = (Unk020f4724B *) func_020b2118(0x7650);
-            if (d != 0) {
-                d = func_02073b78(d, c);
-            }
-            a->mUnk_09c = d;
+            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x7650)) UnkStruct_020737c8(*(Unk020737c8D *) c);
             break;
     }
     a->mUnk_0a0 = b;

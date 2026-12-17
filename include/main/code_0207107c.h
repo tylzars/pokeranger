@@ -6,6 +6,7 @@
 #include "main/code_0208ddd4.h"
 #include "main/code_02063534.h"
 #include "main/code_0202c370.h"
+#include "main/code_02072d54.h"
 
 class Unk020f4724C {
 public:
@@ -23,8 +24,6 @@ void func_0208d09c(Unk020f4724C *a);
 void func_0208d0f8(Unk020f4724C *a);
 void func_0208ce24(Unk020f4724C *a);
 void func_0208ccec(void *a);
-void func_020732d8(void *a);
-void func_020732fc(void *a);
 
 void func_0207107c(Unk020f4724 *a, s32 b);
 void func_020710ec(Unk020f4724 *a);

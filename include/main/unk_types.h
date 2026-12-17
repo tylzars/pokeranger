@@ -1354,7 +1354,10 @@ public:
     UnkStruct_02071058();
     virtual ~UnkStruct_02071058();
 
-    /* 0004 */ u8 pad_0004[0x2f];
+    /* 0004 */ u8 pad_0004[0x18];
+    /* 001c */ s16 mUnk_001c;
+    /* 001e */ s16 mUnk_001e;
+    /* 0020 */ u8 pad_0020[0x13];
     /* 0033 */ u8 mUnk_0033;
     /* 0034 */ u8 pad_0034[0x2];
     /* 0036 */ u8 mUnk_0036;
@@ -3228,14 +3231,18 @@ public:
     virtual void vfunc_2(s32 a);
 };
 
+struct Unk020737c8D {
+    /* 00 */ u32 mUnk_00[9];
+};
+
 class UnkStruct_020737c8 : public UnkStruct_02071058 {
 public:
     s32 func_020717f8(u16 a, u16 b);
-    UnkStruct_020737c8();
+    UnkStruct_020737c8(const Unk020737c8D &a);
     virtual ~UnkStruct_020737c8();
     virtual void func_v2();
     virtual void func_v3();
-    virtual s32 func_v4();
+    virtual void func_v4();
     virtual s32 func_v5();
     virtual s32 func_v6();
     virtual s32 func_v7();
@@ -3260,15 +3267,20 @@ public:
     virtual void func_v26();
     virtual void func_v27();
 
-    /* 4516 */ u8 pad_4516[0x2f6e];
+    /* 4516 */ u8 pad_4516[0x176e];
+    /* 5c84 */ u8 mUnk_5c84[0x1000];
+    /* 6c84 */ u8 pad_6c84[0x800];
     /* 7484 */ void *mUnk_7484;
     /* 7488 */ void *mUnk_7488;
     /* 748c */ void *mUnk_748c;
     /* 7490 */ void *mUnk_7490;
     /* 7494 */ void *mUnk_7494;
-    /* 7498 */ u8 pad_7498[0xa0];
+    /* 7498 */ Unk0202ba08 mUnk_7498;
+    /* 74c0 */ Unk0202ba08 mUnk_74c0;
+    /* 74e8 */ Unk0202ba08 mUnk_74e8;
+    /* 7510 */ Unk0202ba08 mUnk_7510;
     /* 7538 */ void *mUnk_7538;
-    /* 753c */ u8 pad_753c[0x4];
+    /* 753c */ void *mUnk_753c;
     /* 7540 */ void *mUnk_7540;
     /* 7544 */ void *mUnk_7544;
     /* 7548 */ void *mUnk_7548;
@@ -3285,8 +3297,8 @@ public:
     /* 7588 */ Unk020295fc *mUnk_7588[6];
     /* 75a0 */ Unk0208fc40 *mUnk_75a0;
     /* 75a4 */ Unk0208fc40 *mUnk_75a4[2];
-    /* 75ac */ void *mUnk_75ac;
-    /* 75b0 */ void *mUnk_75b0;
+    /* 75ac */ Unk020295fc *mUnk_75ac;
+    /* 75b0 */ Unk020295fc *mUnk_75b0;
     /* 75b4 */ void *mUnk_75b4;
     /* 75b8 */ u8 pad_75b8[0x11];
     /* 75c9 */ u8 mUnk_75c9;
