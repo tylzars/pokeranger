@@ -6,8 +6,12 @@
 #include "main/code_02007048.h"
 #include "main/code_0205399c.h"
 #include "main/code_02067a20.h"
+#include "main/code_020b20e8.h"
 
 struct Unk02048accH : public Unk020b2bfc {
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
     Unk02048accH();
 };
 

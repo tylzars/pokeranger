@@ -3,11 +3,12 @@
 
 #pragma thumb off
 
-void func_02007484(Unk02007354 *a, s32 b, s32 c) {
-    if (a->mUnk_20 == 31 || a->mUnk_20 == 0) {
-        a->vfunc_0c();
+void func_02007484(void *a, s32 b, s32 c) {
+    Unk02007354 *p = (Unk02007354 *) a;
+    if (p->mUnk_20 == 31 || p->mUnk_20 == 0) {
+        p->vfunc_0c();
     } else {
-        a->mUnk_28 = b;
-        func_020073a0(a);
+        p->mUnk_28 = b;
+        func_020073a0(p);
     }
 }

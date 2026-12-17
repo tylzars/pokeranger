@@ -7,16 +7,9 @@
 #include "main/code_020655e0.h"
 #include "main/code_0206a318.h"
 #include "main/code_02027124.h"
+#include "main/code_0206b98c.h"
 
-struct Unk0206ba70 {
-    /* 000 */ u8 pad_000[0x334];
-    /* 334 */ u16 mUnk_334;
-};
-
-Unk0206ba70 *func_0206ba70(void *a, s32 b, s32 c);
-Unk0206ba70 *func_0206b9d8(void *a, s32 b, s32 c);
-s32 func_0206b98c(void *a, s32 b);
-void func_0206e1d4(Unk0206ba70 *a, Vec3 *b, u32 c);
+void func_0206e1d4(Unk020655e0B *a, Vec3 *b, u32 c);
 s32 func_0206ea58(Unk020655e0C *a);
 s32 func_0206e9e0(Unk020655e0C *a);
 s32 func_0206e968(Unk020655e0C *a);

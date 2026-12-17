@@ -644,7 +644,7 @@ void func_02033690(UnkStruct_020346f0 *a, Vec3 *b) {
         v.y = w->y;
         v.z = w->z;
         Unk0206a318C t;
-        func_0206f048(&t, func_0206a390(data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xa5, 0, &v, 0, 0, 0xffff, 0, 0, 6));
+        func_0206f048(&t, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xa5, 0, &v, 0, 0, 0xffff, 0, 0, 6));
     }
 }
 

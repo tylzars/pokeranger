@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02007818.h"
+#include "main/code_0206549c.h"
 
 typedef struct Unk0206a7d4B {
     /* 00 */ u32 mUnk_00_0 : 19;
@@ -54,7 +55,7 @@ typedef struct Unk0206a7d4 {
     /* 4c */ s32 mUnk_4c;
     /* 50 */ Unk02003260G mUnk_50;
     /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
+    /* 5c */ void (*mUnk_5c)(struct Unk0206549c *, struct Unk0206549c *);
 } Unk0206a7d4;
 
 void func_0206a7d4(s32 a, u16 b, Unk02003260A *c, u16 d, u16 e, Unk0206a7d4 *f, Unk0206a7d4B *g);

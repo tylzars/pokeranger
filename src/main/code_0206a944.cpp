@@ -66,9 +66,9 @@ Unk020655e0B *func_0206a944(Unk0206a944 *a, Unk0206a318B *b) {
             o->mUnk_2c0 = b->mUnk_1c.x;
             o->mUnk_2c4 = b->mUnk_1c.y;
             o->mUnk_2c8 = b->mUnk_1c.z;
-            o->mUnk_2d8 = b->mUnk_10.x;
-            o->mUnk_2dc = b->mUnk_10.y;
-            o->mUnk_2e0 = b->mUnk_10.z;
+            o->mUnk_2d8.x = b->mUnk_10.x;
+            o->mUnk_2d8.y = b->mUnk_10.y;
+            o->mUnk_2d8.z = b->mUnk_10.z;
             o->mUnk_30c = func_020b11c4();
             func_020b11e8(q->mUnk_0c_21 << 12, 100);
             o->mUnk_2f0_0 = q->mUnk_04_0;

@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-void func_02006fc8(Unk02006fc8 *a, u16 b) {
-    a->mUnk_88 = b;
+void func_02006fc8(void *a, u16 b) {
+    ((Unk02006fc8 *) a)->mUnk_88 = b;
 }

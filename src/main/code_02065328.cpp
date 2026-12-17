@@ -5,7 +5,7 @@
 
 #pragma thumb off
 
-s32 func_02065328(Unk0206549cB *a, UnkStruct_020346f0 *b, Vec3 *c, Vec3 *d, s32 e, s32 f, s32 g) {
+s32 func_02065328(Unk0206549cB *a, void *b, Vec3 *c, Vec3 *d, s32 e, s32 f, s32 g) {
     Unk0206549c *n = a[1].mUnk_00;
     if (n != 0) {
         func_020656c8(n, &a[1]);

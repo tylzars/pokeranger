@@ -336,7 +336,8 @@ typedef struct Unk020f46b4A {
 typedef struct Unk020f46b4B {
     /* 00 */ u8 mUnk_00[8];
     /* 08 */ u32 mUnk_8_0 : 7;
-    /* 08 */ u32 mUnk_8_7 : 25;
+    /* 08 */ u32 mUnk_8_7 : 12;
+    /* 08 */ u32 mUnk_8_19 : 13;
     /* 0c */ u32 mUnk_c_0 : 11;
     /* 0c */ u32 mUnk_c_11 : 10;
     /* 0c */ u32 mUnk_c_21 : 11;

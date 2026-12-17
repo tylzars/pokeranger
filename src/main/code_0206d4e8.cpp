@@ -76,9 +76,9 @@ void func_0206d6ac(Unk020655e0B *a) {
     if (p != 0) {
         Vec3 v = *((UnkStruct_0206cb2c *) a)->func_v2();
         Vec3 w = *p->vfunc_76();
-        w.x += a->mUnk_2d8;
+        w.x += a->mUnk_2d8.x;
         w.y = v.y;
-        w.z += a->mUnk_2e0;
+        w.z += a->mUnk_2d8.z;
         func_0206d810(a, 0, &w);
         func_0200702c((Unk02007010 *) a, &w);
         func_0206c2fc(a, p->mUnk_2a8[1], p->mUnk_404);
@@ -89,9 +89,9 @@ void func_0206d768(Unk020655e0B *a) {
     UnkStruct_020346f0 *p = (UnkStruct_020346f0 *) (func_02007818(&a->mUnk_34c) != 0 ? a->mUnk_34c : 0);
     if (p != 0) {
         Vec3 v = *p->vfunc_76();
-        v.x += a->mUnk_2d8;
-        v.y += a->mUnk_2dc;
-        v.z += a->mUnk_2e0;
+        v.x += a->mUnk_2d8.x;
+        v.y += a->mUnk_2d8.y;
+        v.z += a->mUnk_2d8.z;
         func_0206d810(a, p, &v);
         func_0200702c((Unk02007010 *) a, &v);
         func_0206c2fc(a, p->mUnk_2a8[1], p->mUnk_404);

@@ -2372,28 +2372,56 @@ src/main/code_0206a944.cpp:
     .text       start:0x0206a944 end:0x0206b158
 
 // provisional: file name and boundaries
+src/main/code_0206b158.cpp:
+    .text       start:0x0206b158 end:0x0206b4ac
+
+// provisional: file name and boundaries
 src/main/code_0206b4ac.cpp:
     .text       start:0x0206b4ac end:0x0206b530
+
+// provisional: file name and boundaries
+src/main/code_0206b530.cpp:
+    .text       start:0x0206b530 end:0x0206b564
 
 // provisional: file name and boundaries
 src/main/code_0206b564.cpp:
     .text       start:0x0206b564 end:0x0206b59c
 
 // provisional: file name and boundaries
+src/main/code_0206b59c.cpp:
+    .text       start:0x0206b59c end:0x0206b748
+
+// provisional: file name and boundaries
 src/main/code_0206b748.cpp:
     .text       start:0x0206b748 end:0x0206b798
+
+// provisional: file name and boundaries
+src/main/code_0206b798.cpp:
+    .text       start:0x0206b798 end:0x0206b8cc
 
 // provisional: file name and boundaries
 src/main/code_0206b8cc.cpp:
     .text       start:0x0206b8cc end:0x0206b90c
 
 // provisional: file name and boundaries
+src/main/code_0206b90c.cpp:
+    .text       start:0x0206b90c end:0x0206b94c
+
+// provisional: file name and boundaries
 src/main/code_0206b94c.cpp:
     .text       start:0x0206b94c end:0x0206b98c
 
 // provisional: file name and boundaries
+src/main/code_0206b98c.cpp:
+    .text       start:0x0206b98c end:0x0206bc64
+
+// provisional: file name and boundaries
 src/main/code_0206bc64.cpp:
     .text       start:0x0206bc64 end:0x0206bcc0
+
+// provisional: file name and boundaries
+src/main/code_0206bcc0.cpp:
+    .text       start:0x0206bcc0 end:0x0206bd20
 
 // provisional: file name and boundaries
 src/main/code_0206bd20.cpp:
@@ -2410,6 +2438,10 @@ src/main/code_0206be10.cpp:
 // provisional: file name and boundaries
 src/main/code_0206be70.cpp:
     .text       start:0x0206be70 end:0x0206bfb4
+
+// provisional: file name and boundaries
+src/main/code_0206bfb4.cpp:
+    .text       start:0x0206bfb4 end:0x0206cb2c
 
 // provisional: file name and boundaries
 src/main/code_0206cb2c.cpp:

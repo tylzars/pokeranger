@@ -13,4 +13,4 @@ struct Unk020071f8 {
     /* 0x24 */ s32 mUnk_24;
 };
 
-void func_020071f8(Unk020071f8 *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+void func_020071f8(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);

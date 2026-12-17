@@ -12,12 +12,12 @@ typedef struct Unk0206a318B {
     /* 28 */ u16 mUnk_28;
     /* 2a */ u16 mUnk_2a;
     /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 pad_2e[2];
+    /* 2e */ u16 mUnk_2e;
     /* 30 */ s32 mUnk_30;
     /* 34 */ s16 mUnk_34;
     /* 36 */ s16 mUnk_36;
     /* 38 */ s16 mUnk_38;
-    /* 3a */ u8 pad_3a;
+    /* 3a */ u8 mUnk_3a;
     /* 3b */ u8 mUnk_3b;
     /* 3c */ u8 mUnk_3c;
     /* 3d */ u8 mUnk_3d_0 : 4;
@@ -37,7 +37,8 @@ typedef struct Unk0206a318B {
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ Unk02003260G mUnk_50;
-    /* 58 */ u8 pad_58[8];
+    /* 58 */ s32 mUnk_58;
+    /* 5c */ void (*mUnk_5c)(struct Unk0206549c *, struct Unk0206549c *);
 } Unk0206a318B;
 
 typedef struct Unk0206a318 {

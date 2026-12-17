@@ -26,8 +26,8 @@ void func_020261d0(Unk02022808 *a) {
     func_0202601c(a);
     if (a->mUnk_4c94 != 0) {
         v = a->mUnk_4cac;
-        func_0206f048(&p, func_0206a390(data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xbb, 0, &v, 0, 0, 0xffff, 0, 0, 6));
-        func_0206f048(&q, func_0206a390(data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xbc, 0, &v, 0, 0, 0xffff, 0, 0, 6));
+        func_0206f048(&p, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xbb, 0, &v, 0, 0, 0xffff, 0, 0, 6));
+        func_0206f048(&q, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xbc, 0, &v, 0, 0, 0xffff, 0, 0, 6));
         for (i = 0; i < a->mUnk_4c94; i++) {
             data_020f44bc->mUnk_6f2c->vfunc_61();
         }

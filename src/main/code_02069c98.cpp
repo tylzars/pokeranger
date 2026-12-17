@@ -195,7 +195,8 @@ void func_0206a0d0(Unk0206a944 *a, Unk0206a318B *b, s32 c) {
     }
 }
 
-void func_0206a190(Unk0206a944 *a) {
+void func_0206a190(void *b) {
+    Unk0206a944 *a = (Unk0206a944 *) b;
     s32 i;
     s32 z0 = 0;
     s32 z1 = 0;

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0206b158.h"
+#include "main/code_0206b98c.h"
 #include "main/code_020b63a0.h"
 #include "main/code_02026ff0.h"
 #include "main/code_02007048.h"
@@ -201,19 +203,16 @@ void func_01ff9f88(Unk02022808 *a, Unk02022808B *b, s32 c, s32 d);
 }
 
 // Declared here until the code that defines them is added.
-s32 func_020669bc(Unk02007048 *a);
+s32 func_020669bc(void *a);
 s32 func_020669c4(Unk02007048 *a);
 Vec3 *func_0206ebb0(Unk020655e0C *a);
-s32 func_0206b98c(void *a, s32 b);
 s32 func_0206ea58(Unk020655e0C *a);
 s32 func_0206efac(Unk020655e0C *a);
 void func_0206e888(Unk020655e0C *a);
-void func_0206b41c(void *a, Unk020655e0C *b, void (*c)(Unk02024a4c *, Unk020655e0 *));
 void func_02020550(Unk02022808 *a);
 void func_02020764(Unk02022808 *a);
 void func_020205ac(Unk02022808 *a, s32 b, s32 c);
 void func_0206fa94(u8 *a);
 s32 func_0206fab8(u8 *a);
-void func_0206bbec(u8 *a, s32 b, s32 c);
 
 void func_02022808(Unk02022808 *a);

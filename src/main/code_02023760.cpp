@@ -2,6 +2,7 @@
 #include "main/code_02023168.h"
 #include "main/code_0206efd8.h"
 #include "main/code_0206b4ac.h"
+#include "main/code_0206b98c.h"
 #include "main/code_0206a390.h"
 #include "main/code_0206eb08.h"
 #include "main/code_0206ec18.h"
@@ -119,7 +120,7 @@ void func_02024550(Unk02022808 *a) {
                 a->mUnk_dd54 = y;
                 v = func_02027570(a);
                 w = v;
-                w.y += func_0206b98c((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x151);
+                w.y += func_0206b98c(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x151);
                 func_020248fc(&u, a, 0x151, &w, a->mUnk_e018, 8, 0, 4);
             }
         }
@@ -146,7 +147,7 @@ void func_020242a0(Unk02022808 *a) {
                 func_020b1468(&v, (x - *(s16 *) &k->mUnk_00) << 9, 0, (y - *(s16 *) &k->mUnk_02) << 9);
                 m = VEC_Mag(&v);
                 if (m > 0) {
-                    Unk0206ba70 *p;
+                    Unk020655e0B *p;
                     s32 i;
                     a->mUnk_dd50 = x;
                     a->mUnk_dd54 = y;
@@ -157,10 +158,10 @@ void func_020242a0(Unk02022808 *a) {
                         m = 0x800;
                     }
                     func_020b12fc(&v, m);
-                    p = func_0206ba70((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x84, 0);
+                    p = func_0206ba70(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84, 0);
                     while (p != 0) {
                         func_0206e1d4(p, &v, 0x1000U / (((u32) p->mUnk_334 + 1) << 4));
-                        p = func_0206b9d8((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x84, 0);
+                        p = func_0206b9d8(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84, 0);
                     }
                     for (i = 0; i < 6; i++) {
                         if (func_0206efd8(&a->mUnk_e138[i]) == 0) {
@@ -169,7 +170,7 @@ void func_020242a0(Unk02022808 *a) {
                             Unk0206a318C u;
                             w = func_02027570(a);
                             z = w;
-                            z.y += func_0206b98c((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x84);
+                            z.y += func_0206b98c(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84);
                             func_0206f048(&u, func_0206a390((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x84, 0, &z, &v,
                                                             0, 0xffff, 4, 0, 6));
                             a->mUnk_e138[i].mUnk_00 = (Unk020655e0B *) u.mUnk_00;

@@ -5,9 +5,12 @@
 #include "main/code_0206549c.h"
 #include "main/code_0206f484.h"
 #include "main/code_020020d4.h"
+#include "main/code_0206e77c.h"
+#include "main/code_020b20e8.h"
 #include "main/code_020b2bfc.h"
 
 struct Unk020655e0;
+class Unk020519ccH;
 
 struct Unk020655e0D {
     /* 00 */ Unk0206549cB *mUnk_00;
@@ -15,9 +18,23 @@ struct Unk020655e0D {
     /* 20 */ Unk020b2bfc *mUnk_20;
 };
 
+struct Unk020655e0B;
+
+struct Unk020655e0F {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ void (*mUnk_04)(struct Unk020655e0B *);
+    /* 08 */ Vec3 *(*mUnk_08)(struct Unk020655e0B *);
+};
+
 typedef struct Unk020655e0B {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u8 pad_002[0x2];
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
+    Unk020655e0B(Unk020519ccH *a);
+    union {
+        /* 000 */ u16 mUnk_00;
+        /* 000 */ Unk020655e0F *mUnk_00_v;
+    };
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
@@ -52,9 +69,7 @@ typedef struct Unk020655e0B {
     /* 2cc */ s32 mUnk_2cc;
     /* 2d0 */ s32 mUnk_2d0;
     /* 2d4 */ s32 mUnk_2d4;
-    /* 2d8 */ s32 mUnk_2d8;
-    /* 2dc */ s32 mUnk_2dc;
-    /* 2e0 */ s32 mUnk_2e0;
+    /* 2d8 */ Vec3 mUnk_2d8;
     /* 2e4 */ s32 mUnk_2e4;
     /* 2e8 */ s16 mUnk_2e8;
     /* 2ea */ s16 mUnk_2ea;
@@ -117,7 +132,7 @@ typedef struct Unk020655e0B {
     /* 350 */ s32 mUnk_350;
     /* 354 */ s32 mUnk_354;
     /* 358 */ Unk0206f484 *mUnk_358;
-    /* 35c */ u8 pad_35c[0x4];
+    /* 35c */ struct Unk020655e0B *mUnk_35c;
     /* 360 */ struct Unk020655e0B *mUnk_360;
     /* 364 */ Unk020655e0D *mUnk_364;
 } Unk020655e0B;

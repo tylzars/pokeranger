@@ -8,6 +8,7 @@
 #include "main/code_02003260.h"
 #include "main/code_02090bd4.h"
 #include "main/code_020655e0.h"
+#include "main/code_0206e77c.h"
 #include "main/code_0206a318.h"
 #include "main/code_020a5d28.h"
 #include "code_020c1b28.h"
@@ -130,7 +131,8 @@ struct UnkStruct_020f44bc_2 {
     /* 04 */ u8 pad_04[0x794];
     /* 798 */ Unk0206549cB mUnk_798;
     /* 79c */ u8 mUnk_79c[0x1214];
-    /* 19b0 */ u8 mUnk_19b0[0x38];
+    /* 19b0 */ Unk020698d4 mUnk_19b0;
+    /* 19cc */ u8 pad_19cc[0x1c];
     /* 19e8 */ struct Unk02022808 *mUnk_19e8;
     /* 19ec */ Vec3 mUnk_19ec;
     /* 19f8 */ u8 mUnk_19f8[0x18];

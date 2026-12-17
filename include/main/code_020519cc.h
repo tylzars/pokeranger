@@ -14,7 +14,11 @@
 #include "main/code_02022808.h"
 #include "main/code_020b20e8.h"
 #include "main/code_02053f70.h"
+#include "main/code_020655e0.h"
+#include "main/code_0206e77c.h"
+#include "main/code_0206f078.h"
 
+struct Unk02048accH;
 class UnkStruct_020519cc;
 class UnkStruct_020346f0;
 class UnkStruct_02053f40;
@@ -238,7 +242,18 @@ public:
     Unk020519ccH(s32 a, s32 b, s32 c, Unk020519ccD *d);
     ~Unk020519ccH();
 
-    /* 0000 */ u8 pad_0000[0x28];
+    /* 0000 */ Unk020519ccD *mUnk_0000;
+    /* 0004 */ Unk0206e77c *mUnk_0004;
+    /* 0008 */ Unk020655e0B *mUnk_0008;
+    /* 000c */ Unk020655e0B *mUnk_000c;
+    /* 0010 */ Unk020655e0B *mUnk_0010;
+    /* 0014 */ s32 mUnk_0014;
+    /* 0018 */ u16 mUnk_0018;
+    /* 001a */ u16 mUnk_001a;
+    /* 001c */ u16 mUnk_001c;
+    /* 001e */ u16 mUnk_001e;
+    /* 0020 */ Unk02048accH *mUnk_0020;
+    /* 0024 */ Unk0206f078 mUnk_0024;
     /* 0028 */ Unk02064824 *mUnk_0028;
 };
 

@@ -7,17 +7,6 @@
 #include "main/code_0206e29c.h"
 #include "main/code_0206e77c.h"
 
-typedef Unk020655e0B Unk020698d4_N;
-
-typedef struct Unk020698d4 {
-    /* 00 */ u8 mUnk_00[0x4];
-    /* 04 */ Unk0206e77c *mUnk_04;
-    /* 08 */ u8 mUnk_08[0x4];
-    /* 0c */ Unk020698d4_N *mUnk_0c;
-    /* 10 */ u8 mUnk_10[0xa];
-    /* 1a */ u16 mUnk_1a;
-} Unk020698d4;
-
 typedef struct Unk020698d4_P {
     /* 00 */ u8 mUnk_00[4];
     /* 04 */ s32 mUnk_04;

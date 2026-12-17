@@ -1,5 +1,6 @@
 #include "main/code_02067e08.h"
 #include "main/code_0206c000.h"
+#include "main/code_0206bfb4.h"
 #include "main/code_020687d0.h"
 #include "main/code_02067f04.h"
 #include "main/code_020071f8.h"
@@ -17,7 +18,7 @@ void func_02067e28(Unk02066ea4 *a) {
     s32 b;
     if (a->mUnk_35 == 2 || a->mUnk_35 == 5) {
         if (a->mUnk_36 != 1) {
-            b = func_0206ca98();
+            b = func_0206ca98(a->mUnk_36);
         } else {
             b = a->vfunc_08()[2];
         }
