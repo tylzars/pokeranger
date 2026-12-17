@@ -12,6 +12,7 @@
 #include "main/code_0204c000.h"
 #include "main/code_0204d000.h"
 #include "main/code_0204e000.h"
+#include "main/code_0204e954.h"
 
 #pragma thumb off
 

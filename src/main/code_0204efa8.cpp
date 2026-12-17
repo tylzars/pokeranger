@@ -1,4 +1,5 @@
 #include "main/code_0204efa8.h"
+#include "main/code_0204f568.h"
 #include "main/code_02006e80.h"
 #include "main/code_02049e1c.h"
 #include "main/code_0204e000.h"
@@ -14,6 +15,7 @@
 #include "main/code_02004768.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02007818.h"
+#include "main/code_0204e954.h"
 
 #pragma thumb off
 
@@ -173,7 +175,7 @@ UnkStruct_02049e1c::UnkStruct_02049e1c(Unk0204efa8A *a)
         Vec3 w = {0, 0, 0};
         mUnk_1cb8 = a->mUnk_30;
         for (f = 0; f < mUnk_1cb8; f++) {
-            mUnk_1cbc[f].mUnk_00 = func_0204e954(this, a->mUnk_134[f].mUnk_00, &w, 0);
+            mUnk_1cbc[f].mUnk_00 = (UnkStruct_020346f0 *) func_0204e954(this, a->mUnk_134[f].mUnk_00, &w, 0);
             mUnk_1cbc[f].mUnk_04.x = w.x;
             mUnk_1cbc[f].mUnk_04.y = w.y;
             mUnk_1cbc[f].mUnk_04.z = w.z;

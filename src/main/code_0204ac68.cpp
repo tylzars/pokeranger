@@ -27,6 +27,7 @@
 #include "main/code_020a5000.h"
 #include "main/code_020a5c54.h"
 #include "main/code_02027124.h"
+#include "main/code_0204e954.h"
 
 #pragma thumb off
 
@@ -34,7 +35,7 @@ static inline Unk020194b0 *func_0204ac68_inline(s16 a) {
     return data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a];
 }
 
-// non-matching: size: 4 bytes smaller, 241 words differ (first +0xe64); loop locals in other registers
+// non-matching: size: 4 bytes smaller, 225 words differ (first +0xe4); loop locals in other registers
 int UnkStruct_02049e1c::func_0204ac68() {
     s32 a;
     s32 b;
@@ -406,7 +407,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
             if (mUnk_1ba2 < 60) {
                 mUnk_1ba2 = mUnk_1ba2 + 1;
             } else if (mUnk_1ba2 == 60) {
-                func_0204eac0(this, 0xda0019);
+                func_0204eac0(this, 0xda0019, 0);
                 mUnk_1ba2 = mUnk_1ba2 + 1;
             } else {
                 if (func_0204eb40(this) == 0) {

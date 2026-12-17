@@ -4,6 +4,7 @@
 #include "code_020c1504.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_0202d20c.h"
+#include "main/code_0200db4c.h"
 
 #pragma thumb off
 

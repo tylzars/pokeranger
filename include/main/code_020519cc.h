@@ -81,6 +81,11 @@ struct Unk020519ccM {
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
     /* 0b */ u8 mUnk_0b;
+    /* 0c */ u8 mUnk_0c[0x8];
+    /* 14 */ u16 mUnk_14;
+    /* 16 */ u16 mUnk_16;
+    /* 18 */ u16 mUnk_18;
+    /* 1a */ u16 mUnk_1a;
 };
 
 struct Unk020519ccN {
@@ -107,6 +112,9 @@ public:
     virtual void vfunc_15();
     virtual void vfunc_16();
     virtual void vfunc_17(s32 a, s32 b);
+
+    /* 04 */ u8 pad_04[0x10];
+    /* 14 */ void *mUnk_14;
 };
 
 class Unk020519ccP {
@@ -183,7 +191,9 @@ public:
 
     /* 0000 */ u8 pad_0000[0x3e0];
     /* 03e0 */ s32 mUnk_03e0;
-    /* 03e4 */ u8 pad_03e4[0x40];
+    /* 03e4 */ u8 pad_03e4[0x24];
+    /* 0408 */ u8 mUnk_0408;
+    /* 0409 */ u8 pad_0409[0x1b];
 };
 
 class Unk020519ccD {
@@ -251,7 +261,7 @@ public:
     virtual Vec3 *vfunc_15();
     virtual void vfunc_16();
     virtual void vfunc_17();
-    virtual void vfunc_18();
+    virtual void vfunc_18(u8 a);
     virtual void vfunc_19(s32 a);
     virtual void vfunc_20();
     virtual void vfunc_21();
@@ -471,4 +481,3 @@ extern u8 data_020e6fb0[];
 u8 *func_02057210(s32 a);
 Unk020519ccL *func_0205e488(UnkStruct_020519cc *a, Unk020519ccB *b);
 Unk02096248B *func_0205ed54(Unk02096248B *a, UnkStruct_020519cc *b);
-void func_0204f90c(void *a, s32 b);

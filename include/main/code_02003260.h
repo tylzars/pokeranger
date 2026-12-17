@@ -20,6 +20,7 @@ struct Unk020dc6ac {
 };
 
 class Unk02040018E;
+struct Unk02059db8E;
 struct Unk02006dbc;
 struct Unk0201b854E;
 struct Unk02002e6cA;
@@ -387,7 +388,9 @@ struct Unk02003260C {
     /* 0x08 */ s32 mUnk_08;
     /* 0x0c */ u8 pad_0c[0x1914];
     /* 0x1920 */ Unk02003260G mUnk_1920;
-    /* 0x1928 */ u8 pad_1928[0xc4];
+    /* 0x1928 */ u8 pad_1928[0xbc];
+    /* 0x19e4 */ Unk02059db8E *mUnk_19e4;
+    /* 0x19e8 */ u8 pad_19e8[0x4];
     /* 0x19ec */ Vec3 mUnk_19ec;
     /* 0x19f8 */ Vec3 mUnk_19f8;
     /* 0x1a04 */ u8 mUnk_1a04[0x27];
@@ -854,7 +857,9 @@ struct Unk02003260P {
     /* 0x1e */ u8 mUnk_1e;
     /* 0x1f */ u8 pad_1f;
     /* 0x20 */ struct Unk02003260U *mUnk_20;
-    /* 0x24 */ u8 pad_24[0x38];
+    /* 0x24 */ u8 pad_24[0x4];
+    /* 0x28 */ s32 mUnk_28;
+    /* 0x2c */ u8 pad_2c[0x30];
 };
 
 struct Unk02003260S {
@@ -953,7 +958,6 @@ Vec3 *func_020b141c(Vec3 *a, Vec3 *b);
 void func_020b20b0(void *a);
 void func_020b20cc(void *a);
 void *func_020b20e8(u32 a);
-u32 func_0204ff5c(Unk02003260C *a, u32 b);
 void func_02007590(void *a, u32 b, u32 c);
 
 #include "main/code_020077e0.h"

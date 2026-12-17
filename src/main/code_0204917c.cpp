@@ -14,6 +14,7 @@
 #include "main/code_0204f000.h"
 #include "main/code_02070000.h"
 #include "main/code_0201950c.h"
+#include "main/code_0204e954.h"
 
 #pragma thumb off
 
@@ -126,7 +127,8 @@ void UnkStruct_02049e1c::vfunc_43(Unk0204efa8A *a) {
             if (n < 32) {
                 Vec3 w;
                 func_020b1468(&w, 0, 0, 0);
-                mUnk_1cbc[n].mUnk_00 = func_0204e954(this, a->mUnk_134[k].mUnk_00, &w, 0);
+                mUnk_1cbc[n].mUnk_00 =
+                    (UnkStruct_020346f0 *) func_0204e954(this, a->mUnk_134[k].mUnk_00, &w, (Unk02003260A *) 0);
                 mUnk_1cbc[n].mUnk_14 = a->mUnk_134[k].mUnk_00;
                 mUnk_1cbc[n].mUnk_10 = -1;
                 mUnk_1cbc[n].mUnk_12 = 0;
@@ -146,8 +148,8 @@ void UnkStruct_02049e1c::vfunc_44() {
     mUnk_1ba0 = 0;
 }
 
-void UnkStruct_02049e1c::vfunc_18() {
-    func_0204fef8(this);
+void UnkStruct_02049e1c::vfunc_18(u8 a) {
+    func_0204fef8(this, a);
 }
 
 void UnkStruct_02049e1c::vfunc_19(s32 a) {

@@ -4,6 +4,7 @@
 #include "main/unk_types.h"
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
+#include "main/code_0204f568.h"
 
 struct Unk02004000 {
     /* 0x00 */ u8 pad_00[0x64];
@@ -11,7 +12,6 @@ struct Unk02004000 {
 };
 
 // Declared here until the code that defines them is added.
-s32 func_0204f5ec(Unk02040018E *a, void *b);
 
 s32 func_02004000(Unk02004000 *a, s32 b, s32 c, void *d);
 s32 func_02004014();

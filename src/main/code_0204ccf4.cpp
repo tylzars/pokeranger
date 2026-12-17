@@ -26,6 +26,7 @@
 #include "main/code_020b6714.h"
 #include "main/code_02074ad4.h"
 #include "registers.h"
+#include "main/code_0204e954.h"
 
 #pragma thumb off
 
@@ -556,7 +557,8 @@ void func_0204dd20(UnkStruct_02049e1c *a) {
             if (a->mUnk_1cbc[i].mUnk_00 != NULL) {
                 a->mUnk_1cbc[i].mUnk_00->mUnk_418 |= 4;
             }
-            e->mUnk_00 = func_0204e954(a, a->mUnk_1cbc[i].mUnk_14, &a->mUnk_1cbc[i].mUnk_04, 0);
+            e->mUnk_00 = (UnkStruct_020346f0 *) func_0204e954(a, a->mUnk_1cbc[i].mUnk_14, &a->mUnk_1cbc[i].mUnk_04,
+                                                              (Unk02003260A *) 0);
             return;
         }
     }

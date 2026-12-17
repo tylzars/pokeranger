@@ -117,7 +117,6 @@ s32 func_020583fc(void *param_1, Vec3 *param_2);
 void func_0200e9dc(UnkStruct_02007bc4 *param_1);
 s32 func_0200e998(UnkStruct_02007bc4 *param_1);
 void func_0200f29c(UnkStruct_02007bc4 *param_1, Vec3 *param_2);
-void func_0200dc84(UnkStruct_02007bc4 *param_1);
 void func_0200f3a0(UnkStruct_02007bc4 *param_1);
 void func_02014094(UnkStruct_02007bc4 *param_1, s32 param_2);
 void func_0200eb30(UnkStruct_02007bc4 *param_1, Vec3 *param_2);

@@ -74,7 +74,7 @@ u8 func_020589d4(Unk02059db8E *a, s32 b) {
     return 255;
 }
 
-void func_02058a00(Unk02059db8E *a, s32 b, s32 c) {
+void func_02058a00(Unk02059db8E *a, Unk02003260A *b, s32 c) {
     s32 v = 0;
     if (c >= 0) {
         if (c < 0x1000) {

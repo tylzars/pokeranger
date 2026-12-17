@@ -28,6 +28,7 @@
 #include "main/code_02013910.h"
 #include "main/code_02002970.h"
 #include "main/code_02006e80.h"
+#include "main/code_0200db4c.h"
 
 extern u8 data_020e4e20[];
 extern u8 data_020e4fc4[];

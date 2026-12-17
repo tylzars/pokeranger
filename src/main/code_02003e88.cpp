@@ -76,7 +76,7 @@ s32 UnkStruct_0200568c::func_02003e88(s32 a) {
                 return 1;
             }
         }
-        d = func_0204f5ec(g, this);
+        d = func_0204f5ec(g, (Unk02003260A *) this);
         if (d != 0) {
             data_020f18c8->vfunc_30(a, d, this);
             return 1;
