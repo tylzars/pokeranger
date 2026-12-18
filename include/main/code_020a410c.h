@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0209b1dc.h"
+#include "main/code_0209b2f0.h"
 #include "main/unk_types.h"
 #include "main/code_020a2fb4.h"
 #include "main/code_02003260.h"
@@ -130,6 +132,3 @@ s32 func_020a555c(s32 a);
 s32 func_020a5570(s32 a);
 
 // callees without a header yet
-s32 func_0209b1e4(void *a, s32 b);
-s32 func_0209b2f0(void *a, s32 b, s32 c, s32 d);
-void func_0209b748(UnkStruct_020a2fb4 *a, s32 b);

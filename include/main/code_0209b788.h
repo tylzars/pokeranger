@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0209b2f0.h"
 
 struct Unk0209b788B {
     /* 0x000 */ u8 pad_000[0x168];
@@ -11,4 +12,3 @@ struct Unk0209b788B {
 struct Unk02003260A;
 
 // Declared here until the code that defines it is added.
-void func_0209b788(Unk0209b788B *a, Unk02003260A *b);

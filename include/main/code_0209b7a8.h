@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0209af3c.h"
 #include "main/code_020a2fb4.h"
 #include "main/code_02092d04.h"
 #include "main/code_02099cc0.h"
@@ -8,7 +9,6 @@
 extern s32 data_020eef04[];
 
 // Declared here until the code that defines them is added.
-s32 func_0209af74(Unk020f475c *a, Vec3 b, s32 c, s32 d, s32 e, s32 f);
 void func_020d342c(void *a, s32 b, u32 c);
 
 s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b);

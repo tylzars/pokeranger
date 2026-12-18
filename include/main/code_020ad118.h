@@ -10,10 +10,11 @@ public:
     UnkStruct_020ad118() {
         u8 x[2];
         x[0] = 0;
-        mUnk_00 = data_020f1864->mUnk_00;
+        UnkStruct_020b2690 *p = data_020f1864->mUnk_00;
+        mUnk_00 = p;
         x[1] = 4;
-        mUnk_04 = func_020621c0(&mUnk_00->mUnk_20, &x[1]);
-        mUnk_05 = func_020621cc(&mUnk_00->mUnk_22, &x[0]);
+        mUnk_04 = func_020621c0(&p->mUnk_20, &x[1]);
+        mUnk_05 = func_020621cc(&p->mUnk_22, &x[0]);
     }
     ~UnkStruct_020ad118() {
         mUnk_00->mUnk_22 = mUnk_05;

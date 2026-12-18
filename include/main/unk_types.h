@@ -55,6 +55,10 @@ class UnkStruct_02096d18;
 class UnkStruct_02097b48;
 class UnkStruct_02097f74;
 class UnkStruct_0208ddd4;
+class UnkStruct_0209a850;
+struct Unk02096248B;
+Unk02096248B *func_020b2118(u32 a);
+struct Unk0209a3a8;
 
 typedef struct Unk020eab90 {
     /* 00 */ u8 pad_00[0x58];
@@ -554,7 +558,7 @@ typedef struct Unk0209b054B {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
+    /* 06 */ u16 mUnk_06;
 } Unk0209b054B;
 
 typedef struct Unk020f475c {
@@ -564,7 +568,7 @@ typedef struct Unk020f475c {
     /* 00c */ u8 pad_00c[0x20];
     /* 02c */ s32 mUnk_02c;
     /* 030 */ Unk0209b054B mUnk_030[0x80];
-    /* 430 */ void *mUnk_430;
+    /* 430 */ s32 mUnk_430;
     /* 434 */ u8 pad_434[0x20];
     /* 454 */ s32 mUnk_454;
     /* 458 */ s32 mUnk_458;
@@ -4229,7 +4233,12 @@ struct Unk0209a610B {
 
 class UnkStruct_0209a610 : public UnkStruct_02097ef0 {
 public:
-    UnkStruct_0209a610();
+    UnkStruct_0209a610(s32 b, s32 c, s32 d, s32 e, s32 f);
+    UnkStruct_0209a610(Unk0209a3a8 *b);
+
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
     virtual void func_v0();
     virtual s32 func_v1();
     ~UnkStruct_0209a610();
@@ -4279,8 +4288,8 @@ public:
     /* de */ u8 pad_de[0x2];
     /* e0 */ s32 mUnk_e0;
     /* e4 */ s32 mUnk_e4;
-    /* e8 */ UnkStruct_02099e88 *mUnk_e8;
-    /* ec */ UnkStruct_02099e88 *mUnk_ec;
+    /* e8 */ UnkStruct_0209a850 *mUnk_e8;
+    /* ec */ UnkStruct_0209a850 *mUnk_ec;
     /* f0 */ u8 mUnk_f0[0x4];
     /* f4 */ u16 mUnk_f4;
     /* f6 */ u16 mUnk_f6;
@@ -4289,10 +4298,15 @@ public:
 
 class UnkStruct_0209a850 : public Unk020295fc {
 public:
-    UnkStruct_0209a850();
+    UnkStruct_0209a850(Unk020295fc &a, s32 b, s32 c, s32 d);
+    UnkStruct_0209a850(s32 b, s32 c, s32 d, u8 *e);
     virtual ~UnkStruct_0209a850();
 
-    /* 4c */ u8 pad_4c[0x4];
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
+
+    /* 4c */ UnkStruct_0209a850 *mUnk_4c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ void *mUnk_54;
     /* 58 */ u8 mUnk_58;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0209af3c.h"
 #include "main/code_020a2fb4.h"
 
 s32 func_020a00e4(UnkStruct_020a2fb4 *a);
@@ -22,5 +23,3 @@ s32 func_020a096c(UnkStruct_020a2fb4 *a);
 s32 func_020a09ec(UnkStruct_020a2fb4 *a);
 s32 func_020a0a30(UnkStruct_020a2fb4 *a);
 s32 func_020a0a58(UnkStruct_020a2fb4 *a);
-s32 func_0209af74(Unk020f475c *a, Vec3 b, s32 c, s32 d, s32 e, s32 f);
-s32 func_0209b00c(Unk020f475c *a, s32 b, s32 c, s32 d, s32 e);

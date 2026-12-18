@@ -5,6 +5,7 @@
 struct Unk02098a8cB {
     /* 0x00 */ u8 pad_00[0x4c];
     /* 0x4c */ u8 mUnk_4c;
+    /* 0x4d */ u8 mUnk_4d;
 };
 
 struct Unk02098a8c {

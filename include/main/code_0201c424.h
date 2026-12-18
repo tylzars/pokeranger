@@ -7,6 +7,7 @@
 #include "main/code_02003e88.h"
 #include "main/code_02003260.h"
 #include "main/code_02047210.h"
+#include "main/code_0209b2f0.h"
 
 struct Unk0201c78c {
     /* 00 */ s32 mUnk_00;
@@ -16,7 +17,7 @@ struct Unk0201c78c {
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 pad_0e[0x2];
     /* 10 */ s32 mUnk_10;
-    /* 14 */ Unk02096248B *mUnk_14;
+    /* 14 */ Unk0209b1a4 *mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
@@ -46,10 +47,6 @@ struct Unk0201c46cA {
 };
 
 struct Unk02040018E;
-
-void func_0209b390(Unk02096248B *a);
-void func_0209b3c8(Unk02096248B *a);
-Unk02096248B *func_0209b45c(Unk02096248B *a, s32 b, s32 c);
 
 Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c);
 Unk0201c78c *func_0201c760(Unk0201c78c *a);

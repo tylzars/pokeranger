@@ -4,6 +4,6 @@
 #include "main/unk_types.h"
 
 void func_02099ea4(UnkStruct_0209a610 *a, s32 b, s32 c, s32 d, s32 e);
-UnkStruct_02099e88 *func_02099f18(UnkStruct_0209a610 *a, s32 b, s32 c, s32 d);
+UnkStruct_0209a850 *func_02099f18(UnkStruct_0209a610 *a, s32 b, s32 c, s32 d);
 void func_02099f88(UnkStruct_0209a610 *a, s32 b);
 void func_0209a054(UnkStruct_0209a610 *a, s32 b);

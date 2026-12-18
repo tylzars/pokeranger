@@ -118,9 +118,11 @@ public:
     /* 0x04 */ u8 mUnk_04[0x1c];
 };
 
+struct Unk0209b1a4;
+
 struct UnkStruct_020a2fb4 {
     /* 0x00 */ u8 mUnk_00[0x8];
-    /* 0x08 */ void *mUnk_08;
+    /* 0x08 */ Unk0209b1a4 *mUnk_08;
     /* 0x0c */ u8 mUnk_0c[0x4];
     /* 0x10 */ s32 mUnk_10;
     /* 0x14 */ u8 *mUnk_14;

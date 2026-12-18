@@ -89,7 +89,7 @@ void func_02099d14(UnkStruct_0209a610 *a) {
     u8 b = a->mUnk_50;
     a->mUnk_13 = a->mUnk_4f;
     a->mUnk_14 = b;
-    func_02099e88(a, a->mUnk_e8);
+    func_02099e88(a, (UnkStruct_02099e88 *) a->mUnk_e8);
     a->mUnk_e8 = 0;
     a->mUnk_ec = 0;
     func_02099388(a);
