@@ -89,9 +89,11 @@ void UnkStruct_0208802c::func_0208802c() {
     func_020b6674(data_020f5008, 0x70, (s32) w, q, z);
 }
 
-// non-matching: regs, size: this is in r4 and the member pointer in r5 (r5 and r4 in the other order); the stores of 24
-// and 19 use r1, not r2; the movs r1, #1 and muls before the call after the shift are missing; 12 bytes smaller
-UnkStruct_02087a38::UnkStruct_02087a38() : mUnk_24e4(0), mUnk_2510(0, 3) {
+static inline u32 func_02087dbc_inline(FSFile *f, s32 n) {
+    return (((func_020b4554(f) >> 2) + 1) << 2) * n;
+}
+
+UnkStruct_02087a38::UnkStruct_02087a38(s32 *param_1) : UnkStruct_0208802c(param_1), mUnk_24e4(0), mUnk_2510(0, 3) {
     Unk020b4f84 a;
     FSFile f;
     Unk0202ba08B *b;
@@ -100,7 +102,7 @@ UnkStruct_02087a38::UnkStruct_02087a38() : mUnk_24e4(0), mUnk_2510(0, 3) {
     func_020b5124(&a);
     func_020cbe2c(&f);
     func_020b45b8(&f, data_020eb550);
-    mUnk_24e4 = func_020b20e8((((func_020b4554(&f) >> 2) + 1) << 2) * 1);
+    mUnk_24e4 = func_020b20e8(func_02087dbc_inline(&f, 1));
     func_020b44a0(&f, mUnk_24e4, 0);
     DC_FlushRange(mUnk_24e4, func_020b4554(&f));
     func_020b5148(&a, mUnk_24e4, func_020b4554(&f));
@@ -238,7 +240,7 @@ s32 UnkStruct_02087a38::func_02087a38() {
     return 0;
 }
 
-UnkStruct_020878ac::UnkStruct_020878ac() : mUnk_24e4(0) {
+UnkStruct_020878ac::UnkStruct_020878ac(s32 *a) : UnkStruct_0208802c(a), mUnk_24e4(0) {
     func_0208e818(&mUnk_2510, data_020ea990.mUnk_18);
     func_02029f10(&mUnk_2510.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_2510.mUnk_0e00, 0);

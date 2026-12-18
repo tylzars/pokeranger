@@ -1,11 +1,13 @@
 #include "main/code_02088c34.h"
 #include "main/code_02089a2c.h"
+#include "main/code_020883b0.h"
+#include "main/code_020899f4.h"
 
 #pragma thumb on
 
 s32 UnkStruct_02089174::func_02088c34() {
     if (mUnk_4dbc == 0) {
-        func_020899f4((UnkStruct_02074ad4 *) this);
+        func_020899f4(this);
         func_0208cc78((UnkStruct_02074ad4 *) this, 10);
         mUnk_4dbc = 3;
     } else {
@@ -131,7 +133,7 @@ s32 UnkStruct_02089174::func_02088c34() {
                 s32 r5 = func_02088990(this, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
                 if (r5 == 0) {
                     if (func_0208e8bc((UnkStruct_0208eebc *) &mUnk_4d4c) != 0) {
-                        if (mUnk_4db8 == 0) {
+                        if (mUnk_4d4c.mUnk_6c == 0) {
                             if ((func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
                                 mUnk_0036 = 1;
                                 r5 = 15;

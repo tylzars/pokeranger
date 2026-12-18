@@ -1,5 +1,6 @@
 #include "main/code_02074ad4.h"
 #include "main/code_02089a2c.h"
+#include "main/code_020899f4.h"
 #include "main/code_0208e140.h"
 #include "main/code_0208fcd0.h"
 #include "main/code_0202c2e0.h"
@@ -243,7 +244,7 @@ UnkStruct_02074ad4::UnkStruct_02074ad4() : mUnk_8748(0), mUnk_874c(0), mUnk_8750
     mUnk_a315 = 0;
     func_0201d5e0(*this, 2);
     func_0208a028((UnkStruct_0208a0b4 *) this);
-    func_020899f4(this);
+    func_020899f4((UnkStruct_0208a0b4 *) this);
     func_0208e818(&mUnk_87a0, data_020eaa10[22]);
     func_02029f10(&mUnk_87a0.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_87a0.mUnk_0e00, 0);

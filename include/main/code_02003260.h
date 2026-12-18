@@ -896,7 +896,8 @@ struct Unk02003260P {
     /* 0x17 */ u8 mUnk_17;
     /* 0x18 */ u16 mUnk_18;
     /* 0x1a */ u16 mUnk_1a;
-    /* 0x1c */ u8 pad_1c[0x2];
+    /* 0x1c */ u8 mUnk_1c;
+    /* 0x1d */ u8 pad_1d;
     /* 0x1e */ u8 mUnk_1e;
     /* 0x1f */ u8 pad_1f;
     /* 0x20 */ struct Unk02003260U *mUnk_20;

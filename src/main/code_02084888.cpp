@@ -1,4 +1,5 @@
 #include "main/code_02084888.h"
+#include "main/code_020899f4.h"
 #include "main/code_02074ad4.h"
 #include "main/code_02006e80.h"
 #include "main/code_02001af4.h"
@@ -281,7 +282,7 @@ s32 UnkStruct_02085060::func_v5() {
 void UnkStruct_02085060::func_v4() {
     if (mUnk_7060 == 3) {
         func_0208cca4(this, 1, 0, 10, 0);
-        func_02089a0c((UnkStruct_02089174 *) this);
+        func_02089a0c(this);
     } else {
         func_0208cca4(this, 0, 1, 10, 0);
     }

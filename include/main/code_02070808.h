@@ -22,8 +22,6 @@ void func_02062940(Unk02063384 *a, s32 b);
 void func_02062970(Unk02063384 *a, s32 b, s32 c);
 Unk020f4724B *func_0208ab64(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_0208b514(Unk020f4724B *a, s32 *b);
-Unk020f4724B *func_02089290(Unk020f4724B *a, s32 *b);
-Unk020f4724B *func_02088878(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_0207eb30(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_020834ec(Unk020f4724B *a, s32 *b, s32 c, s32 d);
 Unk020f4724B *func_02080748(Unk020f4724B *a, s32 *b);

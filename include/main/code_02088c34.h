@@ -13,8 +13,5 @@
 #include "main/code_0209abc0.h"
 
 // callees without a header yet
-u8 func_02088990(UnkStruct_02089174 *a, s32 b, s32 c);
-void func_02088a1c(UnkStruct_02089174 *a);
-void func_02089a0c(UnkStruct_02089174 *a);
 s32 func_0208e910(UnkStruct_0208eebc *a);
 s32 func_02098a3c(Unk020f4754 *a, UnkStruct_0209a610 *b);
