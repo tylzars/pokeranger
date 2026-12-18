@@ -21,3 +21,5 @@ public:
     /* e54 */ s16 mUnk_0e54;
     /* e56 */ s16 mUnk_0e56;
 };
+
+void func_0208e818(UnkStruct_0208e818 *a, s32 b);

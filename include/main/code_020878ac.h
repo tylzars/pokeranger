@@ -127,9 +127,6 @@ public:
 };
 
 // callees without a header yet
-void func_0208e6e0(void *a, s32 b, s32 c);
-void func_0208e818(void *a, s32 b);
-void func_0208ee58(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 Unk02096248B *func_020b2118(u32 a);
 u32 func_0201cf50();
 extern "C" void DC_FlushRange(const void *a, u32 b);
@@ -149,3 +146,6 @@ extern Unk020b6714 *data_020f5008;
 #include "main/code_0202b5c8.h"
 #include "main/code_0202b708.h"
 #include "main/code_02096594.h"
+#include "main/code_0208e160.h"
+#include "main/code_0208e818.h"
+#include "main/code_0208eb20.h"

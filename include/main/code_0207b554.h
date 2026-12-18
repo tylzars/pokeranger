@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/unk_types.h"
+#include "main/code_0208e160.h"
 
 struct Unk020ea5ccB {
     /* 00 */ s16 mUnk_00;
@@ -26,9 +27,3 @@ struct Unk020ea5cc {
 
 extern u8 data_020ea5c8[];
 extern Unk020ea5cc data_020ea5cc[];
-
-void func_0208e350(void *a, s32 b);
-void func_0208e334(void *a, s32 b);
-void func_0208e2c4(void *a, s32 b);
-void func_0208e458(void *a);
-void func_0208e1d4(void *a, s32 b, s32 c, s32 d, s32 e);

@@ -1,4 +1,5 @@
 #include "main/code_02074ad4.h"
+#include "main/code_0208d6bc.h"
 #include "main/code_02089a2c.h"
 #include "main/code_020899f4.h"
 #include "main/code_0208e140.h"
@@ -84,7 +85,7 @@ int UnkStruct_02074ad4::func_02074b84() {
             }
             a = data_020f1878->mUnk_1c.mUnk_02;
             b = data_020f1878->mUnk_1c.mUnk_04;
-            func_0208dc20(&mUnk_a2dc, a, b);
+            func_0208dc20(OFFSET_PTR(UnkStruct_0208d59c, this, 0xa2dc), a, b);
             if (mUnk_a315 == 1) {
                 for (i = 0; i < 4; i++) {
                     if (mUnk_a2cc[i]->mUnk_7c != 0) {
@@ -197,7 +198,7 @@ int UnkStruct_02074ad4::func_02074b84() {
 
 UnkStruct_02074ad4::~UnkStruct_02074ad4() {
     s32 i;
-    void *p;
+    Unk0208fc40 *p;
 
     p = mUnk_a2c8;
     if (p != 0) {
@@ -229,14 +230,14 @@ UnkStruct_02074ad4::~UnkStruct_02074ad4() {
     }
     func_0201d5a8(*this);
     func_020b6714(data_020f5008, 0x56, 1);
-    func_0208da60(&mUnk_a2dc);
+    func_0208da60(OFFSET_PTR(UnkStruct_0208da60, this, 0xa2dc));
 }
 
 UnkStruct_02074ad4::UnkStruct_02074ad4() : mUnk_8748(0), mUnk_874c(0), mUnk_8750(0), mUnk_8778(0) {
     mUnk_a2c0 = 0;
     mUnk_a2c4 = 0;
     mUnk_a2c8 = 0;
-    func_0208daa8(&mUnk_a2dc, 3);
+    func_0208daa8(OFFSET_PTR(UnkStruct_0208da60, this, 0xa2dc), 3);
     mUnk_a310 = 0;
     mUnk_a312 = 0;
     mUnk_a313 = 0;

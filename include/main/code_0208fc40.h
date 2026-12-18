@@ -2,6 +2,8 @@
 
 #include "main/code_020295fc.h"
 
+class Unk0208f8c8A;
+
 class Unk0208fc40 : public Unk020295fc {
 public:
     Unk0208fc40(u16 a);
@@ -25,7 +27,8 @@ public:
     /* 68 */ u8 mUnk_68;
     /* 69 */ u8 mUnk_69;
     /* 6a */ u8 mUnk_6a;
-    /* 6b */ u8 pad_6b[0x5];
+    /* 6b */ u8 pad_6b;
+    /* 6c */ s32 mUnk_6c;
     /* 70 */ Unk020295fc *mUnk_70;
     /* 74 */ u8 pad_74[0x4];
     /* 78 */ u8 mUnk_78;
@@ -33,7 +36,7 @@ public:
     /* 7b */ u8 mUnk_7b;
     /* 7c */ u8 mUnk_7c;
     /* 7d */ u8 pad_7d[3];
-    /* 80 */ void *mUnk_80;
+    /* 80 */ Unk0208f8c8A *mUnk_80;
 };
 
 void func_0208fc40(Unk0208fc40 *p);

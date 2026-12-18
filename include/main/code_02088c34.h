@@ -11,7 +11,7 @@
 #include "main/code_02001af4.h"
 #include "main/code_02098a3c.h"
 #include "main/code_0209abc0.h"
+#include "main/code_0208e910.h"
 
 // callees without a header yet
-s32 func_0208e910(UnkStruct_0208eebc *a);
 s32 func_02098a3c(Unk020f4754 *a, UnkStruct_0209a610 *b);

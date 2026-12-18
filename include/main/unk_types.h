@@ -1656,7 +1656,7 @@ class UnkStruct_0208da60 {
 public:
     UnkStruct_0208da60();
     virtual void func_v0();
-    virtual s32 func_v1(s32 a);
+    virtual void func_v1(s32 a);
     virtual void func_v2(s32 a, s32 b);
     virtual void func_v3();
     virtual s32 func_v4(s32 a, s32 b);
@@ -1673,9 +1673,7 @@ public:
     /* 1b */ u8 mUnk_1b;
     /* 1c */ void *mUnk_1c;
     /* 20 */ void *mUnk_20;
-    /* 24 */ void *mUnk_24;
-    /* 28 */ void *mUnk_28;
-    /* 2c */ void *mUnk_2c;
+    /* 24 */ Unk0208fc40 *mUnk_24[3];
     /* 30 */ s16 mUnk_30;
 };
 
@@ -3568,7 +3566,7 @@ struct Unk0207e554D {
     /* 7f */ u8 mUnk_7f;
     /* 80 */ u8 mUnk_80;
     /* 81 */ u8 pad_81[0x3];
-    /* 84 */ Unk0207e554H *mUnk_84;
+    /* 84 */ Unk0208f8c8A *mUnk_84;
 };
 
 struct Unk0207e554C {
@@ -3913,7 +3911,7 @@ public:
     /* 7034 */ s32 mUnk_7034;
     /* 7038 */ void *mUnk_7038;
     /* 703c */ void *mUnk_703c[2];
-    /* 7044 */ void *mUnk_7044[5];
+    /* 7044 */ Unk0208fc40 *mUnk_7044[5];
     /* 7058 */ u8 mUnk_7058;
     /* 7059 */ u8 mUnk_7059;
     /* 705a */ u8 mUnk_705a;

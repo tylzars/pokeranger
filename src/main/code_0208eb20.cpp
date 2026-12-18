@@ -1,0 +1,199 @@
+#include "main/code_0208eb20.h"
+#include "main/code_0208e8bc.h"
+#include "main/code_0208e938.h"
+#include "main/code_0208ea70.h"
+#include "main/code_0208eac8.h"
+#include "main/code_0208f0e8.h"
+#include "main/code_0208f5ec.h"
+#include "main/code_0208f724.h"
+#include "main/code_0208f75c.h"
+#include "main/code_0208f7d4.h"
+#include "main/code_0208f7e8.h"
+#include "main/code_0208f830.h"
+#include "main/code_0208f878.h"
+#include "main/code_0208fbcc.h"
+#include "main/code_0208fbf8.h"
+#include "main/code_020878ac.h"
+#include "main/code_020d93b4.h"
+
+#pragma thumb on
+
+static inline Unk0208eb20B *func_0208eb20_inline(s32 i) {
+    return (Unk0208eb20B *) &data_020ea804[i];
+}
+
+// non-matching: size, frame: the address of the element of data_020ea804 is a constant, so the multiply by 12 is
+// missing and a local sits in a register, not in the stack; frame 20 bytes, not 28; 4 bytes smaller
+void func_0208eb20(UnkStruct_0208eebc *a, s32 b) {
+    u8 c[3];
+    u8 d = 0;
+    s32 i;
+    s32 e;
+    s32 f;
+    s32 g;
+    s32 h;
+    s32 j;
+    Unk0208eb20B *k;
+    func_020d93b4(c, 3);
+    for (i = 0; i < 4; i++) {
+        if (b != data_020e85c0[i * 2]) {
+            c[d++] = data_020e85c0[i * 2 + 1];
+        }
+    }
+    k = func_0208eb20_inline(32);
+    if (k != 0) {
+        f = 0;
+        g = 0;
+        h = 0;
+        for (i = 0; i < k->mUnk_08; i++) {
+            e = func_0208eaf4(a);
+            if (e != ~h) {
+                if (k->mUnk_04[i] == 32) {
+                    j = 32;
+                } else {
+                    j = c[i];
+                }
+                func_0208edf8(a, e, j, 1, k->mUnk_09);
+                if (a->mUnk_48[e] != 0) {
+                    func_0208f5ec(a->mUnk_48[e], 128, 96);
+                }
+                if (a->mUnk_48[e] != 0) {
+                    func_0208f878((Unk0208f878 *) a->mUnk_48[e], f);
+                }
+                if (a->mUnk_48[e] != 0) {
+                    a->mUnk_48[e]->mUnk_c98 = 32;
+                }
+                if (a->mUnk_48[e] != 0) {
+                    func_0208f7e8((Unk0208f7e8 *) a->mUnk_48[e], j);
+                }
+                if (a->mUnk_48[e] != 0) {
+                    func_0208fbcc(a->mUnk_48[e], 128, 96);
+                }
+                if (a->mUnk_48[e] != 0) {
+                    func_0208f600(a->mUnk_48[e], k->mUnk_00[i * 2], *(k->mUnk_00 + i * 2 + 1));
+                }
+                if (a->mUnk_48[e] != 0) {
+                    func_0208f848((Unk0208f830 *) a->mUnk_48[e], 1);
+                }
+                if (a->mUnk_48[e] != 0 && a->mUnk_48[e]->mUnk_cc1 == 1) {
+                    a->mUnk_48[e]->mUnk_ca0 = 1;
+                }
+                if (a->mUnk_48[e] != 0) {
+                    func_0208f7d4(a->mUnk_48[e], 8, g);
+                }
+                if (a->mUnk_48[e] != 0) {
+                    func_0208f724(a->mUnk_48[e], 0x100);
+                }
+                if (a->mUnk_48[e] != 0) {
+                    func_0208f75c((Unk0208f75c *) a->mUnk_48[e], 0x5000, 0x1000, -0x800);
+                }
+            }
+        }
+    }
+}
+
+// non-matching: sched: before the calls at +0x8c, +0xb0, +0x112 and +0x124 the byte loads of the arguments come after
+// the cmp r0, #0 / beq.n, not before; 15 words differ
+void func_0208ec74(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, s32 f) {
+    s32 g;
+    s32 h;
+    u8 i;
+    s32 j;
+    s32 k;
+    s32 l;
+    s32 m;
+    u8 n;
+    s32 t;
+    Unk0208eb20B *o;
+    o = (Unk0208eb20B *) &data_020ea804[b];
+    if (o != 0) {
+        h = 0;
+        i = 0;
+        j = 0;
+        k = 0;
+        l = 0;
+        for (g = 0; g < o->mUnk_08; g++) {
+            m = func_0208eaf4(a);
+            if (m != ~l) {
+                if (f == o->mUnk_04[g] || f == 0) {
+                    n = 1;
+                } else {
+                    n = i;
+                }
+                func_0208edf8(a, m, o->mUnk_04[g], n, o->mUnk_09);
+                if (a->mUnk_48[m] != 0) {
+                    func_0208f5ec(a->mUnk_48[m], c, d);
+                }
+                if (a->mUnk_48[m] != 0) {
+                    func_0208f878((Unk0208f878 *) a->mUnk_48[m], j);
+                }
+                if (a->mUnk_48[m] != 0) {
+                    a->mUnk_48[m]->mUnk_c98 = b;
+                }
+                if (a->mUnk_48[m] != 0) {
+                    func_0208f7e8((Unk0208f7e8 *) a->mUnk_48[m], o->mUnk_04[g]);
+                }
+                if (e != 0) {
+                    if (a->mUnk_48[m] != 0) {
+                        func_0208fbcc(a->mUnk_48[m], c, d);
+                    }
+                    if (a->mUnk_48[m] != 0) {
+                        func_0208f600(a->mUnk_48[m], o->mUnk_00[g * 2], *(o->mUnk_00 + g * 2 + 1));
+                    }
+                    if (a->mUnk_48[m] != 0) {
+                        func_0208f848((Unk0208f830 *) a->mUnk_48[m], 1);
+                    }
+                    if (a->mUnk_48[m] != 0 && a->mUnk_48[m]->mUnk_cc1 == 1) {
+                        a->mUnk_48[m]->mUnk_ca0 = 1;
+                    }
+                    if (a->mUnk_48[m] != 0) {
+                        func_0208f7d4(a->mUnk_48[m], 8, h);
+                    }
+                    if (a->mUnk_48[m] != 0) {
+                        func_0208f724(a->mUnk_48[m], 0x100);
+                    }
+                    if (a->mUnk_48[m] != 0) {
+                        func_0208f75c((Unk0208f75c *) a->mUnk_48[m], 0x5000, 0x1000, -0x800);
+                    }
+                } else {
+                    t = g * 2;
+                    if (a->mUnk_48[m] != 0) {
+                        func_0208fbcc(a->mUnk_48[m], o->mUnk_00[t], *(o->mUnk_00 + t + 1));
+                    }
+                    if (a->mUnk_48[m] != 0) {
+                        func_0208f600(a->mUnk_48[m], o->mUnk_00[t], *(o->mUnk_00 + t + 1));
+                    }
+                    if (a->mUnk_48[m] != 0) {
+                        func_0208f848((Unk0208f830 *) a->mUnk_48[m], k);
+                    }
+                    if (a->mUnk_48[m] != 0 && a->mUnk_48[m]->mUnk_cc1 == 1) {
+                        a->mUnk_48[m]->mUnk_ca0 = 2;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void func_0208edf8(UnkStruct_0208eebc *a, s32 b, s32 c, u8 d, u8 e) {
+    s32 f;
+    UnkStruct_0208802cD *p = a->mUnk_48[b];
+    if (p != 0) {
+        if (a->mUnk_40 != 0) {
+            f = a->mUnk_40->mUnk_04->mUnk_00->mUnk_00 / (((u8 *) a->mUnk_40->mUnk_04)[5] * 2);
+        } else {
+            f = 0;
+        }
+        ((UnkStruct_0208fbf8 *) p)->func_0208f8c8(c, (signed char) f, 1, d, e);
+    }
+}
+
+void func_0208ee40(UnkStruct_0208eebc *a, s32 b, s32 c) {
+    a->mUnk_6c = c;
+    func_0208ec74(a, b, 0, 0, 0, 0);
+}
+
+void func_0208ee58(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, u8 f) {
+    a->mUnk_6c = e;
+    func_0208ec74(a, b, c, d, 1, f);
+}

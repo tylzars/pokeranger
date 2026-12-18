@@ -14,7 +14,7 @@ struct UnkStruct_0208802cD {
     /* c89 */ u8 pad_c89[7];
     /* c90 */ void *mUnk_c90;
     /* c94 */ Unk020295fc *mUnk_c94;
-    /* c98 */ u8 pad_c98[4];
+    /* c98 */ s32 mUnk_c98;
     /* c9c */ u8 mUnk_c9c;
     /* c9d */ u8 pad_c9d[3];
     /* ca0 */ s32 mUnk_ca0;

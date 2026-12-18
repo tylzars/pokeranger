@@ -1,4 +1,5 @@
 #include "main/code_02073eb8.h"
+#include "main/code_0208d6bc.h"
 #include "main/code_0201a104.h"
 #include "main/code_0201a2ec.h"
 #include "main/code_0201a5c8.h"
@@ -294,7 +295,7 @@ void func_020746f8(UnkStruct_02074ad4 *a) {
     }
     func_02074308(a);
     a->mUnk_a2dc.mUnk_00[0](&a->mUnk_a2dc);
-    func_0208dc04(&a->mUnk_a2dc, 16, 0);
+    func_0208dc04(OFFSET_PTR(UnkStruct_0208d59c, a, 0xa2dc), 16, 0);
     if (func_02073eb8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }

@@ -495,16 +495,16 @@ void func_02072b4c(UnkStruct_020737c8 *a) {
 void func_02072bb8(UnkStruct_020737c8 *a) {
     Unk020b4f84 g;
     FSFile f;
-    void *p;
+    Unk0208fc40 *p;
     func_020b5124(&g);
     func_020cbe2c(&f);
     if (a->mUnk_75a4[0] == 0) {
-        p = func_020b2118(0xa4);
+        p = (Unk0208fc40 *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
-            ((Unk0208fc40 *) p)->mUnk_80 = 0;
+            p->mUnk_80 = 0;
         }
-        a->mUnk_75a4[0] = (Unk0208fc40 *) p;
+        a->mUnk_75a4[0] = p;
         func_0208e074(a->mUnk_75a4[0], a->mUnk_7564, 0, 2, 2, 1, 0);
         func_0208df64(a->mUnk_75a4[0], 0, 2, 1);
         func_0208e140(a->mUnk_75a4[0], 234, 176);
@@ -514,12 +514,12 @@ void func_02072bb8(UnkStruct_020737c8 *a) {
         a->mUnk_75a4[0]->mUnk_69 = 1;
     }
     if (a->mUnk_75a4[1] == 0) {
-        p = func_020b2118(0xa4);
+        p = (Unk0208fc40 *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e5cc(p, a->mUnk_75a4[0]);
-            ((Unk0208fc40 *) p)->mUnk_80 = 0;
+            p->mUnk_80 = 0;
         }
-        a->mUnk_75a4[1] = (Unk0208fc40 *) p;
+        a->mUnk_75a4[1] = p;
         func_0208df64(a->mUnk_75a4[1], 0, 2, 3);
         func_0208e140(a->mUnk_75a4[1], 22, 176);
         func_0208e160(a->mUnk_75a4[1], 2);

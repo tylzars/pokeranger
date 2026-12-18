@@ -361,7 +361,7 @@ void UnkStruct_02085060::func_v2() {
 
 UnkStruct_02085060::~UnkStruct_02085060() {
     s32 i;
-    void *p;
+    Unk0208fc40 *p;
     UnkStruct_0208802cB *q;
     for (i = 0; i < 5; i++) {
         p = mUnk_7044[i];

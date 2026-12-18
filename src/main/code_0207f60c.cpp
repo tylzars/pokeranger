@@ -227,7 +227,7 @@ UnkStruct_0207fbd0::UnkStruct_0207fbd0(const Unk020737c8D &a) : UnkStruct_020837
     func_v27();
     func_v31();
     func_v32();
-    func_0208e818(OFFSET_PTR(void, this, 0x5164), data_020ea990.mUnk_48);
+    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), data_020ea990.mUnk_48);
     func_02029f10(OFFSET_PTR(void, this, 0x5f64), *OFFSET_PTR(s16, this, 0x1c), *OFFSET_PTR(s16, this, 0x1e));
     func_02029f5c(OFFSET_PTR(Unk020295fc, this, 0x5f64), 0);
     mUnk_5164.mUnk_0e4c = 3;
@@ -469,7 +469,7 @@ UnkStruct_020806b0::UnkStruct_020806b0(const Unk020737c8D &a) : UnkStruct_020837
     func_v27();
     func_v31();
     func_v32();
-    func_0208e818(OFFSET_PTR(void, this, 0x5164), data_020ea990.mUnk_48);
+    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), data_020ea990.mUnk_48);
     func_02029f10(OFFSET_PTR(void, this, 0x5f64), *OFFSET_PTR(s16, this, 0x1c), *OFFSET_PTR(s16, this, 0x1e));
     func_02029f5c(OFFSET_PTR(Unk020295fc, this, 0x5f64), 0);
     mUnk_5164.mUnk_0e4c = 3;

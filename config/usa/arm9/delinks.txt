@@ -2928,24 +2928,56 @@ src/main/code_0208cca4.cpp:
     .text       start:0x0208ccec end:0x0208d6bc
 
 // provisional: file name and boundaries
+src/main/code_0208d6bc.cpp:
+    .text       start:0x0208d6bc end:0x0208ddd4
+
+// provisional: file name and boundaries
 src/main/code_0208ddd4.cpp:
     .text       start:0x0208ddd4 end:0x0208ddec
+
+// provisional: file name and boundaries
+src/main/code_0208ddec.cpp:
+    .text       start:0x0208ddec end:0x0208de00
 
 // provisional: file name and boundaries
 src/main/code_0208de00.cpp:
     .text       start:0x0208de00 end:0x0208de18
 
 // provisional: file name and boundaries
+src/main/code_0208de18.cpp:
+    .text       start:0x0208de18 end:0x0208e140
+
+// provisional: file name and boundaries
 src/main/code_0208e140.cpp:
     .text       start:0x0208e140 end:0x0208e160
+
+// provisional: file name and boundaries
+src/main/code_0208e160.cpp:
+    .text       start:0x0208e160 end:0x0208e180
+
+// provisional: file name and boundaries
+src/main/code_0208e1d4.cpp:
+    .text       start:0x0208e1d4 end:0x0208e3bc
+
+// provisional: file name and boundaries
+src/main/code_0208e448.cpp:
+    .text       start:0x0208e448 end:0x0208e6f4
 
 // provisional: file name and boundaries
 src/main/code_0208e6f4.cpp:
     .text       start:0x0208e6f4 end:0x0208e818
 
 // provisional: file name and boundaries
+src/main/code_0208e818.cpp:
+    .text       start:0x0208e818 end:0x0208e8bc
+
+// provisional: file name and boundaries
 src/main/code_0208e8bc.cpp:
     .text       start:0x0208e8bc end:0x0208e910
+
+// provisional: file name and boundaries
+src/main/code_0208e910.cpp:
+    .text       start:0x0208e910 end:0x0208e938
 
 // provisional: file name and boundaries
 src/main/code_0208e938.cpp:
@@ -2962,6 +2994,10 @@ src/main/code_0208ea70.cpp:
 // provisional: file name and boundaries
 src/main/code_0208eac8.cpp:
     .text       start:0x0208eac8 end:0x0208eb20
+
+// provisional: file name and boundaries
+src/main/code_0208eb20.cpp:
+    .text       start:0x0208eb20 end:0x0208ee74
 
 // provisional: file name and boundaries
 src/main/code_0208ee74.cpp:

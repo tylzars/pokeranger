@@ -432,7 +432,7 @@ void UnkStruct_02085060::func_020845f4() {
     s32 h = 1;
     s32 j = 1;
     s32 k = 0;
-    void **q;
+    Unk0208fc40 **q;
     Unk0208fc40 *p;
     u8 *r;
     u8 v;

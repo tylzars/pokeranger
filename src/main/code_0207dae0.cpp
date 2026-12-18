@@ -85,7 +85,7 @@ void UnkStruct_0207e554::func_0207dae0() {
     q = (Unk0207e554D *) func_020b2118(0x88);
     if (q != 0) {
         q->mUnk_00 = data_020e88e4;
-        func_0208e640(&q->pad_04, 1, 0, 0, 0x40, 0x1c, 0x800);
+        func_0208e640(OFFSET_PTR(Unk0208fc40, q, 4), 1, 0, 0, 0x40, 0x1c, 0x800);
         q->mUnk_84 = 0;
     }
     mUnk_7088[0] = q;
@@ -108,7 +108,7 @@ void UnkStruct_0207e554::func_0207dae0() {
         if (q != 0) {
             Unk0207e554D *s = mUnk_7088[0];
             q->mUnk_00 = data_020e88e4;
-            func_0208e5cc(&q->pad_04, &s->pad_04);
+            func_0208e5cc(OFFSET_PTR(Unk0208fc40, q, 4), OFFSET_PTR(Unk0208fc40, s, 4));
             q->mUnk_84 = 0;
             func_0208e238(q);
         }

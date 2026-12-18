@@ -176,7 +176,7 @@ u8 func_02088990(UnkStruct_02089174 *a, s32 b, s32 c) {
 
 void func_02088a1c(UnkStruct_02089174 *a) {
     Unk020f18ac *g;
-    s32 r4 = 0;
+    u8 r4 = 0;
     if (a->mUnk_0035 != 0) {
         r4 = 20;
     }

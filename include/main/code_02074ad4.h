@@ -12,6 +12,9 @@
 #include "main/code_02029f5c.h"
 #include "main/code_0208e6f4.h"
 #include "main/code_0208fbf8.h"
+#include "main/code_0208de18.h"
+#include "main/code_0208e160.h"
+#include "main/code_0208e818.h"
 
 class UnkStruct_02074ad4;
 struct UnkStruct_02074ad4G;
@@ -187,16 +190,8 @@ int func_02020278(void *a);
 int func_0202025c(void *a);
 void func_0208cca4(void *a, int b, int c, int d, int e);
 void func_0208cc78(UnkStruct_02074ad4 *a, int b);
-void func_0208dc20(void *a, int b, int c);
-void func_0208e020(void *a, int b);
-void func_0208e468(void *a, s16 b, s16 c, int d, int e);
-void func_0208df44(void *a, int b, int c, int d, int e, int f);
-void func_0208e19c(void *a);
 void func_020b20cc(void *a);
 void func_020b20b0(void *a);
 void func_0201d5a8(UnkStruct_0201d69c &a);
-void func_0208da60(void *a);
-void func_0208daa8(void *a, int b);
 void func_0208fffc(void *a);
-void func_0208e818(void *a, int b);
 void func_0202a148(void *a, int b);

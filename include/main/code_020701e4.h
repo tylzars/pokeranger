@@ -5,6 +5,7 @@
 #include "main/code_0208ddd4.h"
 #include "main/code_020b45b8.h"
 #include "code_020cbe2c.h"
+#include "main/code_0208de18.h"
 
 extern u8 data_020ead08[];
 extern u8 data_020ead1c[];
@@ -13,8 +14,6 @@ extern u8 data_020ead48[];
 extern u8 data_020ead60[];
 
 // Declared here until the code that defines them is added.
-void func_0208de18(UnkStruct_0208ddd4 *a, const u8 *b, s32 c);
-void func_0208dea0(UnkStruct_0208ddd4 *a, const u8 *b, const u8 *c, s32 d);
 
 void func_020701e4(Unk020f4724 *a);
 void func_02070208(Unk020f4724 *a, s32 b, s32 c);

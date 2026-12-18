@@ -7,6 +7,7 @@
 #include "main/code_02063534.h"
 #include "main/code_020b2760.h"
 #include "main/code_020b2624.h"
+#include "main/code_0208d6bc.h"
 
 struct Unk0208ccecB {
     /* 00 */ s32 mUnk_00;
@@ -53,9 +54,7 @@ extern u8 data_020eb760[];
 // Declared here until the code that defines them is added.
 void func_02090068(Unk0208fc40 *a, s32 b);
 void func_0208fec8(Unk0208fc40 *a, Unk0208fc40 *b);
-void func_0208db1c(Unk0208fc40 *a, s32 b);
-void func_0208daf4(Unk0208fc40 *a, s32 b, s32 c, s32 d);
-s32 func_0208db44(UnkStruct_0208d59c *a, u32 b, s32 c, s32 d);
+void func_0208ff78(Unk0208fc40 *a, u8 b, s32 c, s32 d, s32 e, s32 f, u32 g);
 
 void func_0208ccec(Unk0208ccecB *a);
 void func_0208cd18(UnkStruct_0208d038 *a);
