@@ -15,6 +15,8 @@ _ll_udiv:
     mov r4, #0
     b _ll_udiv_test_divisor
     // entry 2, unsigned remainder: r4 = 1
+    .global _ull_mod
+_ull_mod:
     stmfd sp!, {r4, r5, r6, r7, fp, ip, lr}
     mov r4, #1
 _ll_udiv_test_divisor:

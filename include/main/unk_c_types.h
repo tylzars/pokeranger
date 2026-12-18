@@ -52,8 +52,10 @@ typedef void (*Unk020f699cB)(OSThread *a, OSThread *b);
 typedef struct Unk020f699c {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
+    union {
+        /* 04 */ u16 mUnk_04;
+        /* 04 */ OSThread *mUnk_04B;
+    };
     /* 08 */ OSThread *mUnk_08;
     /* 0c */ OSThread *mUnk_0c;
     /* 10 */ Unk020f699cB mUnk_10;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020d579c.h"
 #include "main/code_020519cc.h"
 
 struct Unk020569d0B {
@@ -46,6 +47,3 @@ extern u8 data_020e7140[];
 extern u8 data_020e7148[];
 extern u8 data_020e7150[];
 extern u8 data_020e7158[];
-
-// Declared here until the code that defines them is added.
-s32 func_020d57d8(const void *a, const void *b, u32 c);
