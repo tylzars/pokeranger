@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02092d04.h"
+#include "main/code_020a604c.h"
 
 struct Unk020935ecD {
     /* 00 */ u16 mUnk_00;
@@ -27,7 +28,6 @@ struct Unk020935ecB {
 };
 
 // Declared here until the code that defines them is added.
-void func_020a60cc(void *a, u32 b);
 
 s32 func_02094288(Unk02092d04 *a, Vec3 *b);
 void func_02094104(Unk02092d04 *a);

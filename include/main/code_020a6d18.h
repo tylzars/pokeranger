@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020a7828.h"
+#include "main/code_020a604c.h"
 
 s32 func_020a6d18(UnkStruct_020a7828 *a);
 void func_020a71a4(UnkStruct_020a7828 *a, u16 b, u16 c, s32 d, s32 e, s32 f);
@@ -13,4 +14,3 @@ void func_020a7714(UnkStruct_020a7828 *a);
 void func_020a77a8(UnkStruct_020a7828 *a);
 
 // Declared here until the code that defines them is added.
-s32 func_020a696c(UnkStruct_020a7828 *a);

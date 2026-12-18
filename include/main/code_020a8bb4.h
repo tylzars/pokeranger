@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020a7828.h"
+#include "main/code_020a604c.h"
 
 extern char data_020ef204[];
 extern char data_020ef1f4[];
@@ -24,4 +25,3 @@ Unk020f4fbc *func_020a92b4(Unk020f4fbc *a);
 Unk020f4fbc *func_020a92d8(Unk020f4fbc *a);
 
 // Declared here until the code that defines them is added.
-void func_020a6224(UnkStruct_020a7828 *a);

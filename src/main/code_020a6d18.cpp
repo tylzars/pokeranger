@@ -304,7 +304,7 @@ s32 func_020a6d18(UnkStruct_020a7828 *a) {
         switch (p->mUnk_08.mUnk_02 - 39) {
             case 0:
                 for (v = data_020f398c->mUnk_00[p->mUnk_08.mUnk_04].mUnk_00->mUnk_22, j = 0; j < 32; j++) {
-                    if (v == a->mUnk_5b4[j].mUnk_00 && (e ^ a->mUnk_5b4[j].mUnk_04) != 0) {
+                    if (v == a->mUnk_5b0[j].mUnk_04 && (e ^ a->mUnk_5b0[j].mUnk_08) != 0) {
                         r = 1;
                         p->mUnk_01 = 1;
                         p->mUnk_04 = p->mUnk_08.mUnk_08;
@@ -354,7 +354,7 @@ s32 func_020a6d18(UnkStruct_020a7828 *a) {
                 k = 0;
                 v = data_020f398c->mUnk_00[p->mUnk_08.mUnk_04].mUnk_00->mUnk_22;
                 for (j = 0; j < 32; j++) {
-                    if (v == a->mUnk_5b4[j].mUnk_00 && a->mUnk_5b4[j].mUnk_04 != 0) {
+                    if (v == a->mUnk_5b0[j].mUnk_04 && a->mUnk_5b0[j].mUnk_08 != 0) {
                         k++;
                     }
                 }

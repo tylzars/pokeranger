@@ -223,7 +223,7 @@ public:
     virtual s32 vfunc_39(s32 a);
     virtual s32 vfunc_40(s32 a);
     virtual void vfunc_41();
-    virtual void vfunc_42();
+    virtual void vfunc_42(s32 a);
     virtual void vfunc_43(s32 a, s32 b);
     virtual void vfunc_44(s32 a, s32 b);
     virtual void vfunc_45(s32 a, s32 b);
@@ -274,7 +274,7 @@ public:
     virtual void vfunc_90();
     virtual s32 vfunc_91(s32 a, s32 b);
     virtual void vfunc_92(s32 a, s32 b);
-    virtual void vfunc_93();
+    virtual s32 vfunc_93();
     virtual class UnkStruct_02053f40 *vfunc_94(s32 a);
     virtual void vfunc_95(s32 a, s32 b);
     virtual void vfunc_96(s32 a, s32 b);

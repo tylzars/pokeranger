@@ -16,6 +16,7 @@
 #include "main/code_02053dd0.h"
 #include "main/code_02092d04.h"
 #include "main/code_02007818.h"
+#include "main/code_020a5df4.h"
 
 s32 func_020a0a80(UnkStruct_020a2fb4 *p);
 s32 func_020a0b14(UnkStruct_020a2fb4 *p);
@@ -66,4 +67,3 @@ s32 func_020a1e40(UnkStruct_020a2fb4 *p);
 s32 func_020a1ed4(UnkStruct_020a2fb4 *p);
 
 // Declared here until the code that defines it is added.
-void func_020a5fa8(Unk020f4fb4 *a, s32 b, s32 c);

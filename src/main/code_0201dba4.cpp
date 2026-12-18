@@ -68,14 +68,14 @@ UnkStruct_0201ea2c::UnkStruct_0201ea2c() {
     q = (u8 *) this + 0x1360;
     func_0202ab60(q, 0x10000);
     func_0202aab8(q + 0x5a78, 0x4000);
-    func_020a5ec8((u8 *) this + 0xc850);
+    func_020a5ec8((Unk020a5c54 *) ((u8 *) this + 0xc850));
     data_020f18b0 = (Unk0201a5c8 *) ((u8 *) this + 0xc9a4);
     func_0202c47c((Unk020f398c *) ((u8 *) this + 0xce9c));
     func_02090c44(&mUnk_0ceac);
     func_020b0838((u8 *) this + 0xcec0);
     func_020a92d8((Unk020f4fbc *) ((u8 *) this + 0xced4));
     func_020662ec((Unk020f458c *) ((u8 *) this + 0xceec));
-    func_020a5b44((u8 *) this + 0xcf14);
+    func_020a5b44((Unk020f4fb0 *) ((u8 *) this + 0xcf14));
     func_02014974((Unk020f18ac *) ((u8 *) this + 0xcf64));
     func_0201b944((Unk0201b174 *) ((u8 *) this + 0x143e0));
     mUnk_14604 = 1;
@@ -100,14 +100,14 @@ UnkStruct_0201ea2c::~UnkStruct_0201ea2c() {
     data_020f18c8 = NULL;
     func_0201b900((Unk0201b174 *) ((u8 *) this + 0x143e0));
     func_0201493c((Unk020f18ac *) ((u8 *) this + 0xcf64));
-    func_020a5b24((u8 *) this + 0xcf14);
+    func_020a5b24((Unk020f4fb0 *) ((u8 *) this + 0xcf14));
     data_020f458c = NULL;
     func_020a92b4((Unk020f4fbc *) ((u8 *) this + 0xced4));
     func_020b0820((u8 *) this + 0xcec0);
     func_02090c28(&mUnk_0ceac);
     func_0202c454((Unk020f398c *) ((u8 *) this + 0xce9c));
     data_020f18b0 = NULL;
-    func_020a5e8c((u8 *) this + 0xc850);
+    func_020a5e8c((Unk020a5c54 *) ((u8 *) this + 0xc850));
     *(void **) ((u8 *) this + 0x6dd8) = data_020e60a4;
     data_020f1984 = NULL;
     *(s32 *) ((u8 *) this + 0xaa14) = (s32) data_020e6138;
@@ -188,7 +188,7 @@ void UnkStruct_0201ea2c::func_0201e8d0() {
     func_020292a0((Unk020f1984 *) ((u8 *) this + 0x1360));
     func_020292a0((Unk020f1984 *) ((u8 *) this + 0x6dd8));
     func_0201ffac(this);
-    func_020a5a50((u8 *) this + 0xcf14);
+    func_020a5a50((Unk020f4fb0 *) ((u8 *) this + 0xcf14));
     func_02065f9c((Unk020f458c *) ((u8 *) this + 0xceec));
 }
 
