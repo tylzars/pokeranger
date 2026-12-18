@@ -1,6 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020da798.h"
+#include "main/code_020da1f4.h"
+#include "main/code_020da9a4.h"
+#include "main/code_020da5a4.h"
 #include "swi_runtime_support_4.h"
 
 typedef struct Unk020d9560 {
@@ -15,11 +19,7 @@ typedef struct Unk020d97a4 {
     /* 04 */ u32 mUnk_04;
 } Unk020d97a4;
 
-extern "C" s32 func_020da798(u32 a, u32 b, u32 *c);
-extern "C" void func_020da9a4();
-extern "C" void func_020da5a4(u32 a, Unk020da588B *b);
 extern "C" void func_020d90b0(Unk020da588D *a, Unk020da588B *b);
-extern "C" u8 func_020da1f4(Unk020da588E *a);
 extern "C" void func_020d9978(Unk020da588D *a, Unk020da588B *b, u8 *c);
 extern "C" void RestoreSavedRegistersAndJump(Unk020da588D *a, Unk020da588B *b, u32 c);
 

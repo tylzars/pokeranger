@@ -22,7 +22,7 @@ struct Unk0201fb7c {
     /* 04 */ s32 mUnk_04;
 };
 
-extern Unk020b63a0 data_020f191c;
+extern Unk020b63a0C data_020f191c;
 
 void func_0201f8d4(void *a);
 void func_0201f934(void *a, s32 b);
@@ -35,7 +35,7 @@ void func_0201ff94(void *a, s32 b);
 void func_0201ffac(void *a);
 void func_0201ffbc(void *a);
 extern s32 data_020f1914[];
-extern Unk020b63a0 data_020f1934;
+extern Unk020b63a0C data_020f1934;
 extern u8 data_020dd314[];
 extern u8 data_020dd2f0[];
 extern u8 data_020dd354[];

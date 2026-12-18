@@ -318,3 +318,6 @@ void func_0201f8d4(void *a) {
         }
     }
 }
+
+Unk020b63a0C data_020f191c;
+Unk020b63a0C data_020f1934;

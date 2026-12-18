@@ -62,7 +62,7 @@ s32 func_020d97a4(u32 a, Unk020d9560 *b) {
     f = b->mUnk_0c;
     for (d = 0; d < b->mUnk_00; d++) {
         c.mUnk_00 = f[0] | f[1] << 8 | f[2] << 16 | f[3] << 24;
-        if (func_020da798(a, c.mUnk_00, &c.mUnk_04) != 0) {
+        if (func_020da798((const u8 *) a, (const u8 *) c.mUnk_00, &c.mUnk_04) != 0) {
             return 1;
         }
         f += 4;
@@ -100,7 +100,7 @@ u8 *func_020d9560(Unk020da588D *a, Unk020da588B *b, u32 *c) {
                 k = d.mUnk_00.mUnk_08;
                 e.mUnk_00 = k[1] | k[2] << 8 | k[3] << 16 | k[4] << 24;
                 func_020d931c(func_020d9284(k + 5, &e.mUnk_04), (s32 *) &e.mUnk_08);
-                if (func_020da798(a->mUnk_00, e.mUnk_00, c) != 0) {
+                if (func_020da798((const u8 *) a->mUnk_00, (const u8 *) e.mUnk_00, c) != 0) {
                     return d.mUnk_00.mUnk_08;
                 }
                 break;

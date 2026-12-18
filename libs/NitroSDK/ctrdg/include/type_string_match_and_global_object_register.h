@@ -12,6 +12,8 @@ typedef struct Unk020da984 {
 extern "C" {
 #endif
 
+extern Unk020da984 *gGlobalDestructorChain;
+
 void __register_global_object(u32 a, u32 b, Unk020da984 *c);
 
 #ifdef __cplusplus

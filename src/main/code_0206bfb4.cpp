@@ -411,3 +411,5 @@ void func_0206bfcc(Unk020519ccH *a, s32 b) {
 void func_0206bfb4(Unk020519ccH *a, s32 b) {
     func_02067118(data_020f46b0);
 }
+
+Unk020f46b8 data_020f46b8;

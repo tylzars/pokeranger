@@ -51,7 +51,8 @@ Unk020b5504 *func_020b5a58(Unk020b5504 *a) {
         func_020b5354(&a->mUnk_2814, p, 1, 1);
         p++;
     }
-    q = func_020dabc8(func_020b6508(0x2808, 0), 0x200, 0x14, 8, func_020b5bdc, func_020b5ba8);
+    q = (Unk020b5504B *) func_020dabc8((u8 *) func_020b6508(0x2808, 0), 0x200, 0x14, 8,
+                                       (void (*)(void *)) func_020b5bdc, (void (*)(void *)) func_020b5ba8);
     for (i = 0; i < 0x200; i++) {
         q->mUnk_0c = a->mUnk_0008;
         if (q->mUnk_0c != 0) {

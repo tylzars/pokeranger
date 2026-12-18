@@ -13,6 +13,7 @@
 #include "main/code_0201082c.h"
 #include "main/code_0205611c.h"
 #include "main/code_020588e0.h"
+#include "main/code_020da9a4.h"
 
 void func_02058918(UnkStruct_02002970 *a, s32 b);
 void func_0205893c(UnkStruct_02002970 *a);
@@ -46,4 +47,3 @@ Unk02059db8E *func_02059a24(Unk02059db8E *a, UnkStruct_020519cc *b, Unk02059db8J
 void func_02059d7c(Unk02059db8E *a);
 
 // Declared here until the code that defines them is added.
-void func_020da9d0(void *a, u32 b, u32 c, void (*d)(void *));

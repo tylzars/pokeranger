@@ -364,7 +364,14 @@ typedef struct Unk020f44d0 {
 } Unk020f44d0;
 extern Unk020f44d0 *data_020f44d0;
 
+struct Unk020f4584;
+extern Unk020f4584 *data_020f4584;
+
 typedef struct Unk020f4584 {
+    Unk020f4584() {
+        mUnk_00 = 0;
+        data_020f4584 = this;
+    }
     ~Unk020f4584();
 
     /* 00 */ UnkStruct_02064f60 *mUnk_00;
@@ -409,6 +416,9 @@ typedef struct Unk020f46b4 {
 extern Unk020f46b4 *data_020f46b4;
 
 typedef struct Unk020f46b8 {
+    Unk020f46b8() {
+        mUnk_50 = 0;
+    }
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0x4e];
     /* 50 */ s32 mUnk_50;
@@ -1870,8 +1880,12 @@ public:
 
 class UnkStruct_020db2ac {
 public:
+    static void operator delete(void *a) {
+        func_020b20cc(a);
+    }
     UnkStruct_020db2ac();
     virtual ~UnkStruct_020db2ac();
+    /* 04 */ const u8 *mUnk_04;
 };
 
 struct Unk0201f3d0B {
