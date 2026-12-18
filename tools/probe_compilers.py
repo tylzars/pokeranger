@@ -113,6 +113,22 @@ def orig_size(module: str, addr: int) -> int:
     return orig_function(module, addr)[0]
 
 
+def mangled_prefix(sym):
+    """The part of a mangled name before its parameter types (`_Z13func_020b6618Pv` -> `_Z13func_020b6618`,
+    `_ZN3Foo3barEi` -> `_ZN3Foo3barE`, `_ZN3FooC1Ei` -> `_ZN3FooC1E`); None for anything else."""
+    m = re.match(r"_Z(N?)", sym)
+    if not m:
+        return None
+    i = m.end()
+    while (n := re.match(r"\d+", sym[i:])):
+        i += len(n.group(0)) + int(n.group(0))
+        if not m.group(1):
+            return sym[:i] if i <= len(sym) else None
+    if m.group(1) and (k := re.match(r"(?:[CD][0-2])?E", sym[i:])) and i > m.end():
+        return sym[:i + k.end()]
+    return None
+
+
 def elf_functions(obj: Path) -> dict[str, tuple[bytes, set[int], bool]]:
     """Returns {symbol: (code bytes, byte offsets covered by that section's relocations, Thumb?)}.
 
@@ -372,6 +388,10 @@ def main() -> None:
                 if sym not in funcs:  # allow a bare or mis-mangled name: match on the identifier
                     ident = re.sub(r"^_Z\d+|^_ZN\d+", "", sym).split("E")[0]
                     cands = [f for f in funcs if ident and ident in f]
+                    if len(cands) != 1 and (pre := mangled_prefix(sym)):
+                        # a mangled name whose parameter types changed since symbols.txt was synced (a retype in the
+                        # unit): the object's one function with the same (qualified) name before its parameters
+                        cands = [f for f in funcs if f.startswith(pre)]
                     if len(cands) == 1:
                         sym = cands[0]
                 if sym not in funcs:

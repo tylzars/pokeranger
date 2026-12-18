@@ -3,10 +3,11 @@
 
 For each unit: the range starts at a function and is 4-byte aligned at both ends, no function runs past its end,
 bytes after the last function are zero padding, units don't overlap, and the compiled object defines exactly the
-original functions in the range (labels excepted; a stub unit named by an lcf_edits.txt `place` edit is checked
-against the object of the unit it places). A function the source defines that the link strips (absent from the
-linked build/<ver>/arm9.o) is not a problem: it is listed as a note (layout placeholders). Checks every module with a
-delinks.txt (main, ITCM, DTCM). Run `ninja report` first so the objects exist. Exit status 1 on any problem.
+original functions in the range and in the unit's .init range (labels excepted; a stub unit named by an lcf_edits.txt
+`place` edit is checked against the object of the unit it places). A function the source defines that the link strips
+(absent from the linked build/<ver>/arm9.o) is not a problem: it is listed as a note (layout placeholders). Checks
+every module with a delinks.txt (main, ITCM, DTCM). Run `ninja report` first so the objects exist. Exit status 1 on any
+problem.
 
   check_units.py
 """
@@ -47,6 +48,18 @@ def linked_names():
         return names
 
 
+_MAIN_FUNCS = None
+
+
+def main_inits(lo, hi):
+    """Names of main's functions in [lo, hi): the static initializers an autoload unit places in main."""
+    global _MAIN_FUNCS
+    if _MAIN_FUNCS is None:
+        cfg, _, _ = module_paths("main")
+        _MAIN_FUNCS = [(int(m.group(3), 16), m.group(1)) for m in SYM.finditer((cfg / "symbols.txt").read_text())]
+    return {n for a, n in _MAIN_FUNCS if lo <= a < hi}
+
+
 def load_module(module, linked):
     """What check_unit reads for one module, or None for a module without a delinks.txt."""
     cfg, extracted, _ = module_paths(module)
@@ -68,8 +81,15 @@ def load_module(module, linked):
     units = []
     for m in re.finditer(r"^(\S+\.(?:c|cpp|s)):\n((?:    .*\n?)+)", (cfg / "delinks.txt").read_text(), re.M):
         t = re.search(r"\.text\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", m.group(2))
+        # the unit's static initializer (`__sinit_<file>`) sits in the module's .init section, in its own range
+        i = re.search(r"\.init\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", m.group(2))
+        # an autoload unit's static initializer sits in main's .init section, given as `.maininit`; its rows are in
+        # main's symbols.txt
+        mi = re.search(r"\.maininit\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", m.group(2))
         if t:
-            units.append((int(t.group(1), 16), int(t.group(2), 16), m.group(1), "complete" in m.group(2)))
+            units.append((int(t.group(1), 16), int(t.group(2), 16), m.group(1), "complete" in m.group(2),
+                          (int(i.group(1), 16), int(i.group(2), 16)) if i else None,
+                          main_inits(int(mi.group(1), 16), int(mi.group(2), 16)) if mi else set()))
     units.sort()
     return (module, linked, funcs, [f[0] for f in funcs], labels, data_starts, placed, sources, units,
             module_base(module), extracted.read_bytes())
@@ -85,7 +105,7 @@ def check_unit(job):
     """(True if the unit has problems, its line) for job (module index in MODS, unit index)."""
     module, linked, funcs, addrs, labels, data_starts, placed, sources, units, base, code = MODS[job[0]]
     i = job[1]
-    start, end, src, done = units[i]
+    start, end, src, done, init, maininits = units[i]
     probs = []
     stripped = []
     orig = funcs[bisect_left(addrs, start):bisect_left(addrs, end)]
@@ -127,6 +147,16 @@ def check_unit(job):
             defined &= {place[0]}  # one function placed from a unit defining others
         # a data-only unit holds every data symbol in its range
         names = {f[2] for f in orig} | ({n for a, n in data_starts.items() if start <= a < end} if data_only else set())
+        if init or maininits:
+            inits = ({f[2] for f in funcs[bisect_left(addrs, init[0]):bisect_left(addrs, init[1])]} if init else set()) | maininits
+            # dsd names a static initializer __sinit_<addr>, and a row can carry an older file name; the link renames
+            # the one row to the compiled __sinit_<file> (sync_linked_symbols.py), so the unit's one compiled
+            # initializer stands for it
+            dsd = {n for n in inits if n.startswith("__sinit_") and n not in defined}
+            own = {n for n in defined if n.startswith("__sinit_")}
+            if len(dsd) == 1 and len(own) == 1:
+                inits = inits - dsd | own
+            names |= inits
         # numbered compiler names (`__arraydtor$N`, `x$N`) renumber after any source edit; dsd's symbol check and
         # sync_linked_symbols.py let `x$N` stand for any `x$M`, so pair them by name without the number here too
         for key in {NUMBERED.sub("$", n) for n in names | defined if NUMBERED.search(n)}:

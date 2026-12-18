@@ -537,6 +537,20 @@ def main() -> None:
             if len(hits) != 1 and sym.name.startswith("__sinit_") and sym.name not in assumed:
                 report.append(f"{sym.name}: a static initializer, left as dsd names it (tied to its unit when linking)")
                 continue
+            if not hits and sym.name not in assumed and (q := qualified(sym.name)) and \
+                    sum(1 for s_ in symtab.iter_symbols() if s_["st_info"]["type"] == "STT_FUNC" and isinstance(s_["st_shndx"], int)
+                        and qualified(s_.name) == q) == 1 and (rng := tu_text_range(a.obj, a.module)):
+                # a retyped function that does not match by bytes and carries no address in its name (a noted near
+                # miss whose parameter types changed): the unit's range holds exactly one row of the same qualified
+                # name that this object no longer defines; it is that row, renamed by its address
+                tb = tables[a.module]
+                rows_q = {fa for _, fa, _ in rom_funcs if rng[0] <= fa < rng[1]
+                          for i in tb.by_addr.get(fa, []) if (m_ := LINE.match(tb.lines[i]))
+                          and m_.group(1) not in names and qualified(m_.group(1)) == q}
+                if len(rows_q) == 1:
+                    hits, only_name = sorted(rows_q), True
+                    report.append(f"{sym.name}: no byte match; {q} with other parameter types is the unit's row at "
+                                  f"{hits[0]:#010x}: renamed by its address")
             if len(hits) != 1:
                 report.append(f"{sym.name}: {'no' if not hits else 'ambiguous'} match in {a.module}, skipped")
                 continue

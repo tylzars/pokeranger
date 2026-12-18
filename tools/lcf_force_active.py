@@ -5,7 +5,7 @@ In a game with overlays it keeps each overlay's entry function (looked up by add
 main reaches every overlay through one shared load address, which dsd links against the first overlay only, so
 -dead would strip the others. This game has no overlays.
 
-It keeps the data symbols listed in <config-dir>/force_active.txt (one per line, `#` comments): objects the
+It keeps the symbols (data or functions) listed in <config-dir>/force_active.txt (one per line, `#` comments): objects the
 original link kept although nothing references them, which -dead would otherwise strip from a unit linked from
 source.
 
@@ -112,6 +112,9 @@ if extra.exists():
             entries.append(name)
 
 lcf = args.lcf_in.read_text()
+# The runtime walks the main static initializer table from __sinit__, the start of the ARM9 .ctor section (dsd names
+# its words .p__sinit_<addr>, which no object defines: code that reads the table names __sinit__)
+lcf = lcf.replace("        ARM9_CTOR_START = .;\n", "        ARM9_CTOR_START = .;\n        __sinit__ = .;\n", 1)
 # Linker-defined constants the linker script has to provide (values read from the original's literal pools):
 # overlay ids under their SDK names, and the IRQ/system stack sizes.
 sdk = [f"    SDK_OVERLAY_OV{n:03d}_ID = {n};" for n in range(lcf.count("_ID = "))]

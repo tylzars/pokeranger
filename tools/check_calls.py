@@ -13,6 +13,9 @@ data have no address before linking; check_strings.py and data_ranges.py cover t
 Only fully matching functions are checked (from build/<ver>/report.json; run `ninja report` first).
 
 Usage: check_calls.py [object.o ...]   (default: every object under build/<ver>/src and build/<ver>/libs)
+       check_calls.py --objdir DIR object.o ...   objects compiled outside the build (DIR/<source path>.o):
+       a function counts as matching when its code equals the original's with relocated words masked (no report.json
+       needed)
 """
 import json
 import re
@@ -27,6 +30,7 @@ from probe_compilers import module_bytes, thumb_branch_target  # noqa: E402
 from project import VERSION, module_paths, modules  # noqa: E402  (tools/project.py)
 
 ROOT = Path(__file__).resolve().parent.parent
+OBJROOT = ROOT / f"build/{VERSION}"   # where objects sit by their source path (--objdir moves it)
 LINE = re.compile(r"^(\S+) kind:(\S+).* addr:(0x[0-9a-f]+)")
 
 
@@ -45,7 +49,7 @@ def load_symbols() -> dict[str, dict[str, int]]:
 
 def module_of(obj: Path) -> str | None:
     for ext in (".cpp", ".c"):
-        rel = obj.relative_to(ROOT / f"build/{VERSION}").with_suffix(ext).as_posix()
+        rel = obj.relative_to(OBJROOT).with_suffix(ext).as_posix()
         for module in modules():
             path = module_paths(module)[0] / "delinks.txt"
             if path.is_file() and f"{rel}:" in path.read_text():
@@ -55,7 +59,7 @@ def module_of(obj: Path) -> str | None:
 
 def unit_range(obj: Path, module: str):
     """(start, end) of the .text range of the delinks entry that produces obj, or None."""
-    rel = obj.relative_to(ROOT / f"build/{VERSION}").with_suffix("").as_posix()
+    rel = obj.relative_to(OBJROOT).with_suffix("").as_posix()
     path = module_paths(module)[0] / "delinks.txt"
     cur = None
     for line in path.read_text().splitlines() if path.is_file() else ():
@@ -98,7 +102,7 @@ def check_pointer(obj, r, funcs, syms, code, local, tables, base, blob) -> int:
     if (actual | 1) == ((want + addend) | 1):  # a Thumb function pointer carries the Thumb bit
         return 0
     names = [n for t in tables.values() for n, a in t.items() if a == actual & ~1]
-    print(f"{obj.relative_to(ROOT)}: {fn.name}+{off - fn['st_value']:#x} points to {target.name} "
+    print(f"{obj.relative_to(OBJROOT if not obj.is_relative_to(ROOT) else ROOT)}: {fn.name}+{off - fn['st_value']:#x} points to {target.name} "
           f"({want + addend:#010x}); the original points to {actual:#010x} {names[:1]}")
     return 1
 
@@ -107,9 +111,14 @@ def main():
     if any(a in ("-h", "--help") for a in sys.argv[1:]):
         print(__doc__)
         sys.exit(0)
+    global OBJROOT
+    args = sys.argv[1:]
+    bytes_match = "--objdir" in args
+    if bytes_match:
+        i = args.index("--objdir"); OBJROOT = Path(args[i + 1]).resolve(); del args[i:i + 2]
     tables = load_symbols()
-    matched = matched_functions()
-    objs = [Path(p).resolve() for p in sys.argv[1:]] or sorted([*(ROOT / f"build/{VERSION}/src").rglob("*.o"), *(ROOT / f"build/{VERSION}/libs").rglob("*.o")])
+    matched = matched_functions() if not bytes_match else None
+    objs = [Path(p).resolve() for p in args] or sorted([*(ROOT / f"build/{VERSION}/src").rglob("*.o"), *(ROOT / f"build/{VERSION}/libs").rglob("*.o")])
     problems = 0
     for obj in objs:
         module = module_of(obj)
@@ -121,6 +130,23 @@ def main():
         with open(obj, "rb") as fh:
             elf = ELFFile(fh)
             syms = list(elf.get_section_by_name(".symtab").iter_symbols())
+            if bytes_match:   # the functions whose code is the original's, relocated words masked
+                matched = set()
+                rels = {}
+                for sec in elf.iter_sections():
+                    if sec.name.startswith(".rel"):
+                        rels.setdefault(sec["sh_info"], []).extend(r["r_offset"] for r in sec.iter_relocations())
+                for s_ in syms:
+                    if s_["st_info"]["type"] != "STT_FUNC" or not isinstance(s_["st_shndx"], int) or not s_["st_size"] \
+                            or s_.name not in local:
+                        continue
+                    v, n, a = s_["st_value"] & ~1, s_["st_size"], local[s_.name] & ~1
+                    if not base <= a <= base + len(blob) - n:
+                        continue
+                    code = elf.get_section(s_["st_shndx"]).data()[v:v + n]
+                    mask = {o - v + k for o in rels.get(s_["st_shndx"], ()) if v <= o < v + n for k in range(4)}
+                    if all(i in mask or code[i] == blob[a - base + i] for i in range(n)):
+                        matched.add(s_.name)
             for sec in elf.iter_sections():
                 if not sec.name.startswith(".rel"):
                     continue
@@ -141,6 +167,9 @@ def main():
                         continue
                     target = syms[r["r_info_sym"]].name
                     want = local.get(target, tables["main"].get(target))
+                    if want is None:   # a TCM, autoload or other module's function: when one address has that name
+                        found = {t[target] for t in tables.values() if target in t}
+                        want = found.pop() if len(found) == 1 else None
                     if want is None:
                         continue
                     site = local[fn.name] + r["r_offset"] - fn["st_value"]
@@ -163,7 +192,7 @@ def main():
                             actual += (word >> 24 & 1) * 2
                     if (actual | 1) != (want | 1):  # ignore the Thumb bit
                         names = [n for t in tables.values() for n, a in t.items() if a == actual]
-                        print(f"{obj.relative_to(ROOT)}: {fn.name}+{r['r_offset'] - fn['st_value']:#x} calls {target} "
+                        print(f"{obj.relative_to(OBJROOT if not obj.is_relative_to(ROOT) else ROOT)}: {fn.name}+{r['r_offset'] - fn['st_value']:#x} calls {target} "
                               f"({want:#010x}); the original calls {actual:#010x} {names[:1]}")
                         problems += 1
     print(f"{problems} call(s) or pointer(s) differ")
