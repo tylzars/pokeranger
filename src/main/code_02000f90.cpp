@@ -32,16 +32,16 @@ s32 UnkStruct_02000dd8::func_020010fc() {
     return mUnk_2c;
 }
 
-s32 UnkStruct_02000dd8::func_020010ec() {
-    return func_020b23ec(&mUnk_24);
+s32 UnkStruct_02000dd8::func_020010ec(u32 a) {
+    return func_020b23ec(&mUnk_24, a);
 }
 
-s32 UnkStruct_02000dd8::func_020010dc() {
-    return func_020b2470(&mUnk_24);
+s32 UnkStruct_02000dd8::func_020010dc(u32 a) {
+    return func_020b2470(&mUnk_24, a);
 }
 
-s32 UnkStruct_02000dd8::func_020010cc() {
-    return func_020b249c(&mUnk_24);
+s32 UnkStruct_02000dd8::func_020010cc(u32 a) {
+    return func_020b249c(&mUnk_24, a);
 }
 
 s32 UnkStruct_02000dd8::func_020010bc() {

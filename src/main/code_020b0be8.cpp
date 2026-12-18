@@ -1,5 +1,8 @@
 #include "main/code_020b0be8.h"
+#include "main/code_020b2c1c.h"
 #include "main/code_020b46fc.h"
+#include "main/code_02006e80.h"
+#include "main/code_020b27dc.h"
 #include "main/code_020b494c.h"
 #include "main/code_020b5a14.h"
 #include "registers.h"
@@ -161,12 +164,12 @@ UnkStruct_02000e64::UnkStruct_02000e64(Unk02000b88B *a) : UnkStruct_02000f90(a) 
 
 #pragma optimization_level 4
 // non-matching: size: one movs r1, #0 is shared by the four stores where the other side repeats movs r1, #0 before
-// each; the pool load of the size comes at +0x2c, not before the call; 8 bytes smaller
+// each; the pool load of the size comes at +0x2c, not before the call; 4 bytes smaller
 void UnkStruct_02000e64::func_020b0c68() {
     void *r;
     r = func_020b0e4c(0x48, 0);
     if (r != 0) {
-        r = func_020b28d8(r);
+        r = ::new (r) UnkStruct_020b28d8();
     }
     mUnk_3c = r;
     r = func_020b0e4c(4, 0);

@@ -1,4 +1,5 @@
 #include "main/code_02001afc.h"
+#include "main/code_020b2c1c.h"
 #include "main/code_020346f0.h"
 
 #pragma thumb on
@@ -18,14 +19,14 @@ const char *func_020020a8(u32 a) {
 
 Unk020f187c::Unk020f187c() {
     mUnk_78 = 0;
-    func_020b34c8(mUnk_7c);
+    func_020b34c8(&mUnk_7c);
     data_020f187c = this;
     func_02001c34(this);
 }
 
 Unk020f187c::~Unk020f187c() {
     data_020f187c = 0;
-    func_020b34a8(mUnk_7c);
+    func_020b34a8(&mUnk_7c);
 }
 
 s32 func_02002000(Unk020f187c *a, void *b, u32 c, const char *d) {
@@ -130,7 +131,7 @@ s32 func_02001ecc(Unk020f187c *a, void *b, u32 c, const char *d, u8 e) {
 }
 
 s32 func_02001e8c(Unk020f187c *a, void *b, u32 c, const char *d, s32 e) {
-    s32 f = func_020b2ed4(a->mUnk_7c);
+    s32 f = func_020b2ed4(&a->mUnk_7c);
     if (f == 1) {
         if (func_02001bec(a, b, c, d, e) != 0) {
             return 6;
@@ -195,7 +196,7 @@ s32 func_02001d70(Unk020f187c *a) {
 // non-matching: size: 2 bytes smaller; the load at +0x22 goes to r3 instead of loading r0 and reloading r3 before the
 // call; the three branches after the switch compare sit 2 bytes earlier
 u32 func_02001d0c(Unk020f187c *a) {
-    switch (func_020b2ed4(a->mUnk_7c)) {
+    switch (func_020b2ed4(&a->mUnk_7c)) {
         case 0: {
             Unk02001bbcB *b = func_02001bbc(a);
             if (b != 0) {
@@ -222,7 +223,7 @@ u32 func_02001d0c(Unk020f187c *a) {
 
 s32 func_02001cc4(Unk020f187c *a) {
     if (a->mUnk_78 == 1) {
-        switch (func_020b3354(a->mUnk_7c)) {
+        switch (func_020b3354(&a->mUnk_7c)) {
             case 0:
                 a->mUnk_78 = 2;
                 return 0;
@@ -246,7 +247,7 @@ s32 func_02001c50(Unk020f187c *a) {
     u32 c;
     if (a->mUnk_78 == 0) {
         Unk02001c50B b = data_020dc698;
-        switch (func_020b33e8(a->mUnk_7c, &b)) {
+        switch (func_020b33e8(&a->mUnk_7c, &b)) {
             case 0:
                 a->mUnk_78 = 2;
                 return 0;
@@ -292,7 +293,7 @@ s32 func_02001bec(Unk020f187c *a, void *b, u32 c, const char *d, s32 e) {
             f->mUnk_04 = c;
             f->mUnk_08 = b;
             if (d != 0) {
-                func_020b2e8c(a->mUnk_7c, f->mUnk_0c, (void *) d, 28);
+                func_020b2e8c(&a->mUnk_7c, f->mUnk_0c, d, 28);
             }
             return 1;
         }

@@ -55,6 +55,7 @@ void TP_GetCalibratedPoint(TPData *disp, TPData *raw);
 u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
                           u16 dx2, u16 dy2);
 u32 TP_GetLatestIndexInAuto(void);
+void func_020cd50c(u32 a, u32 b);
 
 #ifdef __cplusplus
 }

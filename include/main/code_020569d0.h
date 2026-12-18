@@ -48,4 +48,4 @@ extern u8 data_020e7150[];
 extern u8 data_020e7158[];
 
 // Declared here until the code that defines them is added.
-s32 func_020d57d8(const u8 *a, const u8 *b, u32 c);
+s32 func_020d57d8(const void *a, const void *b, u32 c);

@@ -1,4 +1,5 @@
 #include "main/code_020b3b5c.h"
+#include "main/code_020b2c1c.h"
 #include "code_020c7d94.h"
 #include "cpu_copy_fill_2.h"
 
@@ -141,7 +142,7 @@ s32 func_020b4224(Unk020b4408 *a, const char *b, void *c, u32 d, s32 e, u16 f, u
     return 0;
 }
 
-u8 func_020b41fc(void *a, u16 d, u32 e, void *f, ...) {
+u8 func_020b41fc(Unk020b4178 *a, u16 d, u32 e, void *f, ...) {
     u32 b;
     b = GetCRC16(0, f, e);
     if (b == d) {
@@ -173,7 +174,7 @@ s32 func_020b4178(Unk020b4178 *a, s32 f, ...) {
     return 4;
 }
 
-s32 func_020b4130(void *a, Unk020b3d7c *b) {
+s32 func_020b4130(Unk020b4178 *a, Unk020b3d7c *b) {
     s32 c;
     s32 d;
     c = func_020b2f34(a, b, 0, 1);
@@ -184,7 +185,7 @@ s32 func_020b4130(void *a, Unk020b3d7c *b) {
     return 0;
 }
 
-s32 func_020b40e8(void *a, Unk020b3d7c *b, void *e, s32 f, ...) {
+s32 func_020b40e8(Unk020b4178 *a, Unk020b3d7c *b, void *e, s32 f, ...) {
     u8 d;
     s32 c;
     c = func_020b2f34(a, b, f, 1);
@@ -195,7 +196,7 @@ s32 func_020b40e8(void *a, Unk020b3d7c *b, void *e, s32 f, ...) {
     return 0;
 }
 
-s32 func_020b40bc(void *a, s32 b, s32 c, void *d, ...) {
+s32 func_020b40bc(Unk020b4178 *a, s32 b, s32 c, void *d, ...) {
     s32 e;
     e = func_020b2d58(data_020f4fd8, b, d, c);
     if (e == 0) {
@@ -204,7 +205,7 @@ s32 func_020b40bc(void *a, s32 b, s32 c, void *d, ...) {
     return 0;
 }
 
-s32 func_020b4058(void *a, Unk020b3d7c *b, Unk020b4058 *c, u32 *d, s32 e, ...) {
+s32 func_020b4058(Unk020b4178 *a, Unk020b3d7c *b, Unk020b4058 *c, u32 *d, s32 e, ...) {
     s32 f;
     f = func_020b40e8(a, b, c, e);
     if (f != 0) {
@@ -226,7 +227,7 @@ s32 func_020b4058(void *a, Unk020b3d7c *b, Unk020b4058 *c, u32 *d, s32 e, ...) {
     return f;
 }
 
-s32 func_020b3f84(void *a, Unk020b3d7c *b, Unk020b4058 *c, void *d, s32 e, s32 f, ...) {
+s32 func_020b3f84(Unk020b4178 *a, Unk020b3d7c *b, Unk020b4058 *c, void *d, s32 e, s32 f, ...) {
     u8 g;
     s32 h;
     s32 i;
@@ -258,7 +259,7 @@ s32 func_020b3f84(void *a, Unk020b3d7c *b, Unk020b4058 *c, void *d, s32 e, s32 f
     return 0;
 }
 
-void func_020b3f44(void *a, Unk020b3d7c *b, s32 c, ...) {
+void func_020b3f44(Unk020b4178 *a, Unk020b3d7c *b, s32 c, ...) {
     u8 e[24];
     s32 d;
     d = b->mUnk_20 + func_020b2f34(a, b, c, 1);
@@ -269,7 +270,7 @@ void func_020b3f44(void *a, Unk020b3d7c *b, s32 c, ...) {
 // non-matching: size, frame: the first parameter is in r5 and the second in r4 with every other local at [sp, #8] and
 // up (sub sp, #92); here the first parameter is read from [sp, #96], the second is in r5 and the local at [sp, #12] is
 // in r4 (sub sp, #84); 16 bytes larger
-s32 func_020b3d7c(Unk020f4fdc *a, Unk020b3d7c *b, void *c, Unk020b4058 *d, ...) {
+s32 func_020b3d7c(Unk020b4178 *a, Unk020b3d7c *b, void *c, Unk020b4058 *d, ...) {
     s32 e;
     Unk020b4058 *f;
     u32 g;
@@ -341,7 +342,7 @@ s32 func_020b3d7c(Unk020f4fdc *a, Unk020b3d7c *b, void *c, Unk020b4058 *d, ...) 
 }
 
 void func_020b3d58(void *a, ...) {
-    Unk020b3d58 *b = (Unk020b3d58 *) a;
+    Unk020b392c *b = (Unk020b392c *) a;
     if (func_020b3998(b) != 0) {
         b->mUnk_10 = 0;
     } else {
@@ -349,7 +350,7 @@ void func_020b3d58(void *a, ...) {
     }
 }
 
-s32 func_020b3d04(void *a, Unk020b3d7c *b, u8 *c, s32 d, ...) {
+s32 func_020b3d04(Unk020b4178 *a, Unk020b3d7c *b, u8 *c, s32 d, ...) {
     s32 e;
     s32 f;
     e = b->mUnk_20 + func_020b2f34(a, b, d, 1);
@@ -365,20 +366,20 @@ s32 func_020b3d04(void *a, Unk020b3d7c *b, u8 *c, s32 d, ...) {
 
 // non-matching: frame, order: the data_020f4fd8 load into r0 comes before the stack argument stores, which use r1; here
 // the stores use r0 and come first
-void func_020b3c88(Unk020b3c88 *a, Unk020b3d7c *b, void *c, s32 d, s32 e, u8 f, ...) {
+void func_020b3c88(Unk020b4178 *a, Unk020b3d7c *b, void *c, s32 d, s32 e, u8 f, ...) {
     s32 g;
     s32 h;
-    a->mUnk_51 = 2;
+    a->mUnk_40.mUnk_11 = 2;
     g = b->mUnk_20 + func_020b2f34(a, b, d, 1) + 24;
     h = b->mUnk_24;
     if (f != 0) {
-        a->mUnk_4c = 1;
+        a->mUnk_40.mUnk_0c = 1;
     } else {
-        a->mUnk_4c = 0;
+        a->mUnk_40.mUnk_0c = 0;
     }
     func_020b3504(a, e, h, c);
-    a->mUnk_50 = 2;
-    func_020b2c1c(data_020f4fd8, g, c, h - 64, func_020b3d58, a->mUnk_40);
+    a->mUnk_40.mUnk_10 = 2;
+    func_020b2c1c(data_020f4fd8, g, c, h - 64, func_020b3d58, &a->mUnk_40);
 }
 
 u32 func_020b3c74(void *a) {
@@ -402,7 +403,7 @@ u8 func_020b3bcc(void *a, Unk020b3bccA *b, Unk020b3bccB *c) {
     return 0;
 }
 
-s32 func_020b3b5c(void *a) {
+s32 func_020b3b5c(Unk020b4178 *a) {
     Unk020b3b5c *b;
     u8 c;
     b = func_020b3058(a);

@@ -61,6 +61,15 @@ extern "C" {
 #endif
 
 u32 CARD_GetBackupTotalSize(void);
+void func_020cfaf4(void);
+void func_020cf57c(u32 a);
+void func_020cf56c(u32 a);
+u32 func_020cfb00(u32 a);
+u32 func_020cf5e0(void);
+u32 func_020cf5cc(void);
+void func_020cff10(void);
+u32 func_020cfc48(void *a);
+u32 func_020cfc70(u32 a, u32 b, u32 c, void (*d)(void), u32 e, u32 f, u32 g, u32 h, u32 i);
 
 #ifdef __cplusplus
 }

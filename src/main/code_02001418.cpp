@@ -22,7 +22,7 @@ Unk020011fc *func_02001568(Unk020011fc *a) {
 s32 func_020014c0() {
     u16 a[6];
     u16 *b;
-    data_020f1874->vfunc_0();
+    data_020f1874->func_v0();
     a[2] = data_020f1874->mUnk_16;
     a[0] = func_020b2948(&data_020f1874->mUnk_18);
     a[1] = func_020b2940(&data_020f1874->mUnk_18);

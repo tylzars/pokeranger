@@ -2,24 +2,15 @@
 
 #include "types.h"
 #include "main/code_020b3b5c.h"
+#include "main/code_020b2c1c.h"
 #include "main/unk_types.h"
 #include "main/code_02074ad4.h"
 
 // Declared here until the code that defines them is added.
-struct Unk02001c50B {
-    /* 00 */ u32 mUnk_00[5];
-};
-extern Unk02001c50B data_020dc698;
 extern char data_020e4204[];
 extern char data_020e41ec[];
 extern char data_020e41f8[];
 extern "C" void DC_FlushRange(const void *a, u32 b);
-extern "C" void func_020b2e8c(void *a, void *b, void *c, u32 d);
-s32 func_020b33e8(void *a, void *b);
-s32 func_020b3354(void *a);
-s32 func_020b2ed4(void *a);
-void func_020b34a8(void *a);
-void func_020b34c8(void *a);
 
 s32 func_02001afc(Unk02001af4 *a);
 u32 func_02001b18(Unk02001af4 *a);
