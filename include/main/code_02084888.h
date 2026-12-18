@@ -4,6 +4,7 @@
 #include "main/unk_types.h"
 #include "main/code_020878ac.h"
 #include "main/code_02077398.h"
+#include "main/code_020834ec.h"
 
 struct UnkStruct_020e9c34 {
     /* 00 */ s32 mUnk_00;
@@ -62,7 +63,6 @@ extern u8 data_020eb4a4[];
 extern u8 data_020eb4c4[];
 
 // callees without a header yet
-void func_020845ac(UnkStruct_02085060 *a, s32 b, s32 c);
 
 Unk020f4724B *func_020855f0(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_02085324(Unk020f4724B *a, s32 *b);

@@ -389,26 +389,11 @@ UnkStruct_02085060::~UnkStruct_02085060() {
     if (mUnk_6fdc != 0) {
         func_020b20b0(mUnk_6fdc);
     }
-    OFFSET_PTR(Unk0202c330, this, 0x7008)->Unk0202c330::~Unk0202c330();
-    OFFSET_PTR(Unk0202c330, this, 0x6fe0)->Unk0202c330::~Unk0202c330();
 }
 
-// non-matching: size: each of the two member constructor calls (placement new) is preceded by cmp r0, #0 / beq; the
-// calls follow adds r0, r4, r0 directly; 8 bytes larger
-UnkStruct_02085060::UnkStruct_02085060(s32 *a) : UnkStruct_0208a0b4(a) {
-    mUnk_6fd8 = 0;
-    mUnk_6fdc = 0;
-    ::new (OFFSET_PTR(Unk0202c330, this, 0x6fe0)) Unk0202c330(0);
-    ::new (OFFSET_PTR(Unk0202c330, this, 0x7008)) Unk0202c330(0);
-    mUnk_7034 = 0;
-    mUnk_7038 = 0;
-    mUnk_7058 = 1;
-    mUnk_7059 = 2;
-    mUnk_705a = 0;
-    mUnk_705b = 0;
-    mUnk_705c = 0;
-    mUnk_7060 = 3;
-}
+UnkStruct_02085060::UnkStruct_02085060(s32 *a)
+    : UnkStruct_0208a0b4(a), mUnk_6fd8(0), mUnk_6fdc(0), mUnk_6fe0(0), mUnk_7008(0), mUnk_7034(0), mUnk_7038(0),
+      mUnk_7058(1), mUnk_7059(2), mUnk_705a(0), mUnk_705b(0), mUnk_705c(0), mUnk_7060(3) {}
 
 void UnkStruct_0206ffa8::func_v26() {}
 

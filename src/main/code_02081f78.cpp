@@ -130,7 +130,7 @@ void UnkStruct_0208339c::func_v30() {
     if (mUnk_60d8 != 0) {
         i = func_02083be0(&mUnk_514c, mUnk_60d8);
         if (i != -1) {
-            s = ((Unk02082178A *) mUnk_5150)[i];
+            s = ((Unk02082178A *) mUnk_514c.mUnk_04)[i];
             func_020701d0(data_020f4724, (s.mUnk_00[5] + 67 - mUnk_60e8) & 0x1ff, s.mUnk_00[6] + 114);
         } else {
             func_020701d0(data_020f4724, (67 - mUnk_60e8) & 0x1ff, 114);
@@ -296,9 +296,9 @@ void UnkStruct_0208339c::func_v27() {
     func_020b5148(&u, mUnk_502c, func_020b4554(&f));
     b = (Unk0202ba08B *) func_020b4fb0(&u, data_020eb2b8);
     func_0202b6f4((Unk0202b6cc *) &mUnk_5060, 0x400);
-    func_0202b688(&mUnk_5060, OFFSET_PTR(void, this, 0x3028));
-    func_0202b5c8(&mUnk_5060, 4, 0x4000, 32, 0x400);
-    func_0202b708(&mUnk_5060, b, 4, 0, 0);
+    func_0202b688((Unk0202ba08 *) &mUnk_5060, OFFSET_PTR(void, this, 0x3028));
+    func_0202b5c8((Unk0202ba08 *) &mUnk_5060, 4, 0x4000, 32, 0x400);
+    func_0202b708((Unk0202ba08 *) &mUnk_5060, b, 4, 0, 0);
     func_020b45b8(&f, data_020eb158);
     mUnk_5030 = func_020b20e8(func_02081f78_inline2(&f, 1));
     func_020b44a0(&f, mUnk_5030, 0);
@@ -307,9 +307,9 @@ void UnkStruct_0208339c::func_v27() {
     b = (Unk0202ba08B *) func_020b4fb0(&u, data_020eb300);
     b->mUnk_04->mUnk_04 = 0xfa0;
     func_0202b6f4((Unk0202b6cc *) &mUnk_5088, 0x800);
-    func_0202b688(&mUnk_5088, OFFSET_PTR(void, this, 0x3828));
-    func_0202b5c8(&mUnk_5088, 5, 0x3c00, 64, 0x800);
-    func_0202b708(&mUnk_5088, b, 5, 0, 0);
+    func_0202b688((Unk0202ba08 *) &mUnk_5088, OFFSET_PTR(void, this, 0x3828));
+    func_0202b5c8((Unk0202ba08 *) &mUnk_5088, 5, 0x3c00, 64, 0x800);
+    func_0202b708((Unk0202ba08 *) &mUnk_5088, b, 5, 0, 0);
     func_020b45b8(&f, data_020eb2d8);
     mUnk_5034 = func_020b20e8(func_02081f78_inline2(&f, 1));
     func_020b44a0(&f, mUnk_5034, 0);
@@ -317,9 +317,9 @@ void UnkStruct_0208339c::func_v27() {
     func_020b5148(&u, mUnk_5034, func_020b4554(&f));
     b = (Unk0202ba08B *) func_020b4fb0(&u, data_020eb2f0);
     func_0202b6f4((Unk0202b6cc *) &mUnk_50b0, 0x400);
-    func_0202b688(&mUnk_50b0, OFFSET_PTR(void, this, 0x4828));
-    func_0202b5c8(&mUnk_50b0, 6, 0x400, 128, 0x400);
-    func_0202b708(&mUnk_50b0, b, 6, 0, 0);
+    func_0202b688((Unk0202ba08 *) &mUnk_50b0, OFFSET_PTR(void, this, 0x4828));
+    func_0202b5c8((Unk0202ba08 *) &mUnk_50b0, 6, 0x400, 128, 0x400);
+    func_0202b708((Unk0202ba08 *) &mUnk_50b0, b, 6, 0, 0);
     if (func_02081f78_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -349,9 +349,9 @@ s32 UnkStruct_0208339c::func_v26() {
                     func_v31();
                     func_v32();
                     mUnk_60ec = 4;
-                    mUnk_5fb0 = 3;
-                    mUnk_5fb4 = 8;
-                    mUnk_5fb6 = 0;
+                    mUnk_5164.mUnk_0e4c = 3;
+                    mUnk_5164.mUnk_0e50 = 8;
+                    mUnk_5164.mUnk_0e52 = 0;
                     func_02065c30(data_020f458c, 16);
                 }
                 mUnk_60e0 = 214;
@@ -499,7 +499,7 @@ static inline void func_02083114_inline(UnkStruct_0208eebc *p, s32 i, s32 x) {
 // non-matching: size: the tested pointer is loaded into r1 and copied to r0 before each of the five calls, where it is
 // loaded into r0; the array base and index use r2 and r1 where they use r1 and r0; the jump table index is in r1, not
 // r0; 28 bytes larger
-s32 UnkStruct_0208339c::func_v10(s32 a, s32 b, s32 c) {
+void UnkStruct_0208339c::func_v10(s32 a) {
     s32 i;
     switch (a) {
         case 12:

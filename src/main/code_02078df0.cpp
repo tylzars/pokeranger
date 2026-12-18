@@ -66,7 +66,7 @@ static inline Unk020f4fd0 *func_02078df0_inline2() {
 
 void UnkStruct_0207e554::func_02078df0(u16 a) {
     u16 *r = (u16 *) func_020b20e8(200);
-    Unk0207e554B v = mUnk_7158[a];
+    Unk0207e554B v = mUnk_7150.mUnk_08[a];
     Unk020f4fd0 *g;
     u16 *t;
     void *w;
@@ -107,7 +107,7 @@ void UnkStruct_0207e554::func_02078df0(u16 a) {
     DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
     func_020c4af4(mUnk_3f90.mUnk_04, 0x1760, mUnk_3f90.mUnk_08);
     func_02096610(&mUnk_3f90, 15, 2, &mUnk_0050);
-    func_020901d4(func_02090248(0, r, 0xd4007f, 0), r, mUnk_7160, 2, 0, 1);
+    func_020901d4(func_02090248(0, r, 0xd4007f, 0), r, mUnk_7150.mUnk_10, 2, 0, 1);
     mUnk_3f90.mUnk_00 &= ~2;
     func_02096608(&mUnk_3f90, 2, 4, 1);
     func_02096524(&mUnk_3f90);

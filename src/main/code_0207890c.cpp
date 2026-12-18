@@ -31,8 +31,8 @@ void UnkStruct_0207e554::func_020789b4() {
     s32 c;
     s32 d;
     s32 e;
-    if (mUnk_7164 != 0) {
-        Unk0207e554C v = mUnk_7154[a];
+    if (mUnk_7150.mUnk_14 != 0) {
+        Unk0207e554C v = mUnk_7150.mUnk_04[a];
         u32 b = v.mUnk_00;
         s32 i;
         for (i = 0; i < 3; i++) {
@@ -61,7 +61,7 @@ void UnkStruct_0207e554::func_020789b4() {
 // non-matching: regs, sched: the halfword loads at +0x38 and +0x3a are swapped (the load into r1 comes first, then r6)
 void UnkStruct_0207e554::func_02078ac0() {
     u16 a = mUnk_7fca[mUnk_81a0 + mUnk_81a4];
-    Unk0207e554C v = mUnk_7154[a];
+    Unk0207e554C v = mUnk_7150.mUnk_04[a];
     u16 b = v.mUnk_00;
     u16 c = v.mUnk_02;
     if (b != 0 && (func_0207a018(a) != 0 || func_02079fbc(a) != 0)) {
@@ -94,11 +94,11 @@ void UnkStruct_0207e554::func_02078b74() {
         }
     }
     a = mUnk_7fca[mUnk_81a0 + mUnk_81a4];
-    if (mUnk_7164 != 0) {
-        Unk0207e554C v = mUnk_7154[a];
+    if (mUnk_7150.mUnk_14 != 0) {
+        Unk0207e554C v = mUnk_7150.mUnk_04[a];
         func_020701d0(data_020f4724, (v.mUnk_0a + 67 - mUnk_8194) & 0x1ff, v.mUnk_0c + 112);
     } else {
-        Unk0207e554B v = mUnk_7158[a];
+        Unk0207e554B v = mUnk_7150.mUnk_08[a];
         func_020701d0(data_020f4724, (v.mUnk_04 + 63 - mUnk_8194) & 0x1ff, v.mUnk_06 + 106);
     }
 }

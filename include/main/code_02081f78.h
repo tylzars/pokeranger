@@ -50,13 +50,13 @@
 #include "main/code_0208ee74.h"
 #include "main/code_020346f0.h"
 #include "main/code_020203f8.h"
+#include "main/code_020834ec.h"
 
 struct Unk02082178A {
     /* 00 */ s16 mUnk_00[7];
 };
 
 // callees without a header yet
-s32 func_02083be0(void *a, s32 b);
 
 extern u8 data_020eb2a0[];
 extern u8 data_020eb2b8[];
