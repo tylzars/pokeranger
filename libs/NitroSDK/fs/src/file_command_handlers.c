@@ -1,8 +1,8 @@
 #include "file_command_handlers.h"
+#include "code_020c63a4.h"
 
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
-void func_020c63a4(OSThreadQueue *queue);
 
 void FSi_ReleaseCommand(FSFile *file, s32 result) {
     u32 enabled;
@@ -22,6 +22,6 @@ void FSi_ReleaseCommand(FSFile *file, s32 result) {
     file->mLink.mNext = file->mLink.mPrev;
     file->mStat &= ~FILE_STATUS_BIT_COMMAND_MASK;
     file->mError = result;
-    func_020c63a4(&file->mQueue);
+    func_020c63a4((u16 *) &file->mQueue);
     OS_RestoreInterrupts(enabled);
 }

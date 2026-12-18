@@ -9,6 +9,10 @@
 typedef struct LoadCommand {
     /* 00 */ u8 mLink[8];
     /* 08 */ struct NNSSndStrmPlayer *mPlayer;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ void *mUnk_14[6];
+    /* 2c */ s32 mUnk_2c;
 } LoadCommand;
 
 #ifdef __cplusplus

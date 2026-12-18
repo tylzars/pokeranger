@@ -1,3 +1,3 @@
 #include "code_020bf958.h"
 
-void func_020bf958(void) {}
+u32 func_020bf958(NNSSndStrmPlayer *a) {}

@@ -3,14 +3,12 @@
 #include "types.h"
 #include "main/unk_types.h"
 #include "main/code_020b7b9c.h"
+#include "code_020be1a8.h"
+#include "code_020bf404.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-s32 func_020bf43c(s32 a, NNSSndHeap *b);
-void func_020be1a8(Unk020f500c *a, NNSSndHeap *b, s32 c);
-void func_020be3c4(Unk020f500c *a, s32 b, NNSSndHeap *c, s32 d);
 
 #ifdef __cplusplus
 }

@@ -21,7 +21,7 @@ typedef struct NNSSndStrm {
     /* 34 */ void *mCallbackArg;
     /* 38 */ s32 mCurBuffer;
     /* 3c */ s32 mVolume;
-    /* 40 */ u32 mAlarmNo;
+    /* 40 */ s32 mAlarmNo;
     /* 44 */ u32 mChBitMask;
     /* 48 */ s32 mNumChannels;
     /* 4c */ u8 mChannelNo[0x10];

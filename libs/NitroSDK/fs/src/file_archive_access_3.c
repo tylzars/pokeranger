@@ -1,10 +1,10 @@
 #include "file_archive_access_3.h"
+#include "code_020c63a4.h"
 
 s32 func_020ca33c(FSFile *file, u32 command);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 FSFile *func_020cb628(FSArchive *archive);
-void func_020c63a4(OSThreadQueue *queue);
 void FSi_ReleaseCommand(FSFile *file, s32 result);
 
 // Runs the given command and then the following queued ones, until one continues in the background or one has a thread
@@ -21,7 +21,7 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
         savedInterrupts = OS_DisableInterrupts();
         file->mStat |= FILE_STATUS_BIT_STARTED;
         if (((file->mStat & FILE_STATUS_BIT_SYNC) ? 1 : 0) != 0) {
-            func_020c63a4(&file->mQueue);
+            func_020c63a4((u16 *) &file->mQueue);
             OS_RestoreInterrupts(savedInterrupts);
             return;
         }

@@ -3,14 +3,13 @@
 #include "types.h"
 #include "code_020bc990.h"
 #include "main/unk_types.h"
+#include "code_020bf404.h"
+#include "code_020bd17c.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void func_020bd17c(NNSSndSeqPlayer **a, u32 b, s32 c);
-void func_020bd1ac(NNSSndSeqPlayer **a, u32 b, s32 c);
-s32 func_020bf404(u32 a, NNSSndHeap *b);
 #ifdef __cplusplus
 }
 #endif

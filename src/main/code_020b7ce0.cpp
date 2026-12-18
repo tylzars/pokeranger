@@ -31,14 +31,14 @@ Unk020f500c *func_020b7ec8(Unk020f500c *a) {
 
 s32 func_020b7e90(Unk020f500c *a, s32 b, ...) {
     s32 r;
-    func_020be3c4(a, b, a->mUnk_8c, 0);
+    func_020be3c4((Unk020f5a6c *) a, (const u8 *) b, a->mUnk_8c, 0);
     r = NNS_SndArcPlayerSetup(a->mUnk_8c) != 0;
     return r;
 }
 
 void func_020b7e74(Unk020f500c *a) {
     NNS_SndHeapClear(a->mUnk_8c);
-    func_020be1a8(a, a->mUnk_8c, 0);
+    func_020be1a8((Unk020f5a6c *) a, a->mUnk_8c, 0);
 }
 
 // non-matching: size, frame: the branch pair after the compare of the result (beq to the next instruction, then b to

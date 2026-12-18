@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "thread_scheduler_2.h"
+#include "code_020c6f30.h"
+#include "linked_list_ops.h"
 
 typedef struct Unk020f5a6cC {
     /* 00 */ u32 mUnk_00;
@@ -22,21 +24,26 @@ typedef struct Unk020f5a6cE {
 } Unk020f5a6cE;
 
 typedef struct Unk020f5a6cD {
-    /* 00 */ u8 pad_00[0x20];
+    /* 00 */ u8 pad_00[0x8];
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
+    /* 10 */ u32 mUnk_10;
+    /* 14 */ u32 mUnk_14;
+    /* 18 */ u32 mUnk_18;
+    /* 1c */ u32 mUnk_1c;
     /* 20 */ u32 mUnk_20;
     /* 24 */ u32 mUnk_24;
 } Unk020f5a6cD;
 
-typedef struct Unk020f5a6cF {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk020f5a6cF;
+typedef FSFileID Unk020f5a6cF;
 
 typedef struct Unk020f5a6c {
-    /* 00 */ u8 pad_00[0x78];
+    /* 00 */ NNSSndArcHeader mUnk_00;
+    /* 30 */ u32 mUnk_30;
+    /* 34 */ u8 mUnk_34[0x44];
     /* 78 */ Unk020f5a6cF mUnk_78;
     /* 80 */ Unk020f5a6cB *mUnk_80;
-    /* 84 */ u8 pad_84[0x4];
+    /* 84 */ void *mUnk_84;
     /* 88 */ Unk020f5a6cD *mUnk_88;
 } Unk020f5a6c;
 
@@ -75,6 +82,15 @@ extern Unk020f6994 *data_020f6994;
 extern s32 sTexPltt;
 extern u32 gTexturePaletteLoadBankMask;
 
+struct Unk020f5ab0 {
+    /* 000 */ OSThread mUnk_00;
+    /* 0c0 */ u8 pad_c0[0x494 - 0xc0];
+    /* 494 */ u16 mUnk_494;
+    /* 496 */ u8 pad_496[2];
+    /* 498 */ Unk020c6f30 mUnk_498;
+    /* 4a4 */ u8 pad_4a4[8];
+    /* 4ac */ NNSFndList mUnk_4ac;
+};
 typedef struct Unk020f5ab0 Unk020f5ab0;
 extern Unk020f5ab0 *data_020f5ab0;
 extern s32 sChannelLock;

@@ -1,4 +1,5 @@
 #include "code_020be510.h"
+#include "code_020bc5d4.h"
 #include "code_020c931c.h"
 #include "heap_frame_allocator.h"
 #include "linked_list_ops.h"
@@ -9,7 +10,6 @@ void DC_StoreRange(const void *startAddr, u32 nBytes);
 s32 func_020bdd8c(u32 fileId, void *buffer, u32 size, u32 offset);
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
 BOOL InitHeap(NNSSndHeap *heap, void *handle);
-void func_020bc5d4(NNSFndHeapHandle heap);
 void EraseSync(void);
 void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 BOOL NewSection(NNSSndHeap *heap);

@@ -1,4 +1,5 @@
 #include "sound_system_main.h"
+#include "code_020bc7c0.h"
 #include "code_020c90c0.h"
 #include "code_020c931c.h"
 #include "sound_main_init_and_channel_locks.h"
@@ -8,7 +9,6 @@ extern u32 sDriverInfoFirstFlag;
 void BeginSleep(void *arg);
 extern PMSleepCallbackInfo sPostSleepCallback;
 void NNSi_SndPlayerInit(void);
-void func_020bc7c0(void *arg);
 void func_020bdce4(void);
 void func_020cdfb4(PMSleepCallbackInfo *info);
 void func_020cdf9c(PMSleepCallbackInfo *info);
@@ -27,7 +27,7 @@ void NNS_SndInit(void) {
     SND_Init();
     sPreSleepCallback.mCallback = BeginSleep;
     sPreSleepCallback.mArg = 0;
-    sPostSleepCallback.mCallback = func_020bc7c0;
+    sPostSleepCallback.mCallback = (PMSleepCallback) func_020bc7c0;
     sPostSleepCallback.mArg = 0;
     func_020cdfb4(&sPreSleepCallback);
     func_020cdf9c(&sPostSleepCallback);

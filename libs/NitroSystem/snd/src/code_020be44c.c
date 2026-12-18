@@ -1,8 +1,8 @@
 #include "code_020be44c.h"
+#include "code_020be500.h"
 #include "code_020c931c.h"
 #include "linked_list_init.h"
 
-void func_020be500(NNSSndHeapSection *section);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
 
@@ -19,7 +19,7 @@ BOOL NewSection(NNSSndHeap *heap) {
     if (newSection == 0) {
         return 0;
     }
-    func_020be500(newSection);
+    func_020be500(&newSection->mBlockList);
     NNS_FndAppendListObject(&heap->mSectionList, newSection);
     return 1;
 }

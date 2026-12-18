@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020b45b8.h"
+#include "code_020cb968.h"
 #include "decompression_context_and_init.h"
 
 struct Unk020b4554 {
@@ -10,7 +11,6 @@ struct Unk020b4554 {
 
 extern "C" {
 void DC_FlushRange(const void *a, u32 b);
-s32 func_020cb968(void *a, void *b, s32 c);
 s32 MI_ReadUncompLZ8(MIUncompContextLZ *a, void *b, s32 c);
 }
 

@@ -16,7 +16,7 @@ u32 func_020b4554(FSFile *a) {
             b = a->mProp.w.mUnk_04 - a->mProp.w.mUnk_00;
         } else {
             Unk020b4554 c = *(Unk020b4554 *) a;
-            func_020cb968(&c, &data_020f4fec, 4);
+            func_020cb968((FSFile *) &c, &data_020f4fec, 4);
             DC_FlushRange(&data_020f4fec, 4);
             b = (u32) data_020f4fec >> 8;
         }

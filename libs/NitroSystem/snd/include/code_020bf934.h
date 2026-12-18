@@ -1,12 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "code_020c07bc.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void func_020bf934(void);
+void func_020bf934(NNSSndStrmPlayer *a);
 
 #ifdef __cplusplus
 }
