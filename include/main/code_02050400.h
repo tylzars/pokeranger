@@ -17,10 +17,8 @@
 #include "main/code_02058870.h"
 #include "main/code_020904dc.h"
 #include "main/code_02090d04.h"
+#include "main/code_020af688.h"
 
 // Declared here until the code that defines them is added.
 void func_01ffb8b4(UnkStruct_020555a8 *a);
-void func_020afaa8(Unk020519ccG *a);
-void func_020afacc(Unk020519ccG *a);
-void func_020afaf4(Unk020519ccG *a);
 void func_02047d24(Vec3 *a, Unk02003260F *b, Vec3 *c);

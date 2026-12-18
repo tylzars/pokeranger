@@ -1,4 +1,5 @@
 #include "main/code_0201dba4.h"
+#include "main/code_020af688.h"
 #include "main/code_020a8bb4.h"
 #include "main/code_0202aab8.h"
 #include "main/code_0201efe8.h"
@@ -72,7 +73,7 @@ UnkStruct_0201ea2c::UnkStruct_0201ea2c() {
     data_020f18b0 = (Unk0201a5c8 *) ((u8 *) this + 0xc9a4);
     func_0202c47c((Unk020f398c *) ((u8 *) this + 0xce9c));
     func_02090c44(&mUnk_0ceac);
-    func_020b0838((u8 *) this + 0xcec0);
+    func_020b0838((Unk020f4fc8 *) ((u8 *) this + 0xcec0));
     func_020a92d8((Unk020f4fbc *) ((u8 *) this + 0xced4));
     func_020662ec((Unk020f458c *) ((u8 *) this + 0xceec));
     func_020a5b44((Unk020f4fb0 *) ((u8 *) this + 0xcf14));
@@ -103,7 +104,7 @@ UnkStruct_0201ea2c::~UnkStruct_0201ea2c() {
     func_020a5b24((Unk020f4fb0 *) ((u8 *) this + 0xcf14));
     data_020f458c = NULL;
     func_020a92b4((Unk020f4fbc *) ((u8 *) this + 0xced4));
-    func_020b0820((u8 *) this + 0xcec0);
+    func_020b0820((Unk020f4fc8 *) ((u8 *) this + 0xcec0));
     func_02090c28(&mUnk_0ceac);
     func_0202c454((Unk020f398c *) ((u8 *) this + 0xce9c));
     data_020f18b0 = NULL;

@@ -241,7 +241,7 @@ void UnkStruct_0200568c::func_02002404() {}
 
 void UnkStruct_0200568c::func_02002400() {}
 
-s32 UnkStruct_0200568c::func_020023fc(s32 a) {
+s32 UnkStruct_0200568c::func_020023fc() {
     return 0;
 }
 

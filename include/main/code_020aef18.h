@@ -53,6 +53,11 @@ public:
 typedef s32 (*Unk020aef18F)(Unk020a9b4cB *a, u32 b, Vec3 *c);
 
 struct Unk020af558B {
+    Unk020af558B() {
+        mUnk_00.mUnk_00 = 0;
+        mUnk_00.mUnk_04 = 0;
+    }
+
     union {
         /* 00 */ Unk0206a318C mUnk_00;
         /* 00 */ Unk020655e0C mUnk_00_b;
@@ -60,10 +65,19 @@ struct Unk020af558B {
     };
 };
 
+struct Unk020af558C : public Unk02003260G {
+    Unk020af558C() {
+        mUnk_00 = 0;
+    }
+};
+
 struct Unk020af558A {
+    Unk020af558A();
+    ~Unk020af558A();
+
     /* 00 */ Unk020af558B mUnk_00[20];
-    /* a0 */ Unk02003260G mUnk_a0;
-    /* a8 */ u8 pad_a8[0x10];
+    /* a0 */ Unk020af558C mUnk_a0;
+    /* a8 */ UnkStruct_020b7ac8 mUnk_a8;
     /* b8 */ u32 mUnk_b8;
     /* bc */ s16 mUnk_bc;
     /* be */ u16 mUnk_be;
