@@ -27,7 +27,6 @@ struct Unk020935ecB {
 };
 
 // Declared here until the code that defines them is added.
-Unk020935ecB *func_02095104(void *a, s32 b);
 void func_020a60cc(void *a, u32 b);
 
 s32 func_02094288(Unk02092d04 *a, Vec3 *b);

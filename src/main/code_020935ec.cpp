@@ -21,6 +21,7 @@
 #include "main/unk_types.h"
 #include "fixed_vector_math.h"
 #include "fixed_vector_math_4.h"
+#include "main/code_020950cc.h"
 
 #pragma thumb off
 

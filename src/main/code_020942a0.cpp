@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-BOOL func_020942a0(Unk020942a0 *p) {
+BOOL func_020942a0(Unk02092d04 *p) {
     return p->mUnk_4f8 != 0;
 }

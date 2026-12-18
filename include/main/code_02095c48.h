@@ -1,6 +1,6 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02095b54.h"
 
-// Declared here until the code that defines it is added.
-void func_02095c48(u8 *a);
+Unk02095b54 *func_02095c48(Unk02095b54 *a, u32 b);

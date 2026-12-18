@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/unk_types.h"
 #include "main/code_020b0a74.h"
+#include "main/code_02096674.h"
 
 class UnkStruct_02096d18 : public UnkStruct_020b0a74 {
 public:
@@ -28,7 +29,6 @@ public:
     /* 35e0 */ UnkStruct_020972e8 *mUnk_35e0;
 };
 
-void func_02096890(UnkStruct_02096674 *a);
 void func_02096ba8(UnkStruct_02096c74 *a);
 u8 func_02096c58(UnkStruct_02096c74 *a);
 void func_02096c60(UnkStruct_02096c74 *a);

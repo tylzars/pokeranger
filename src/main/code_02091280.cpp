@@ -300,7 +300,7 @@ void func_020918e4(Unk02092d04 *a, s32 b) {
     }
 }
 
-void func_02091574(Unk02092d04 *a, u16 b) {
+void func_02091574(Unk02092d04 *a, s32 b) {
     a->mUnk_500 = b;
     a->mUnk_404 = 0;
     a->mUnk_2b7 &= ~1;
@@ -414,11 +414,11 @@ void func_020914e4(Unk02092d04 *a, s32 b) {
 }
 
 s32 func_0209149c(Unk02092d04 *a) {
-    if (a->mUnk_520.mUnk_00 == 0) {
+    if (a->mUnk_520.mUnk_00[0].mUnk_00 == 0) {
         return 1;
     }
-    if (a->mUnk_520.mUnk_0a == -1) {
-        s32 x = a->mUnk_520.mUnk_00->mUnk_00;
+    if (a->mUnk_520.mUnk_00[0].mUnk_0a == -1) {
+        s32 x = a->mUnk_520.mUnk_00[0].mUnk_00->mUnk_00;
         s32 r = 1;
         if (x != 2 && x != 24) {
             r = 0;

@@ -4,10 +4,9 @@
 #include "main/code_02092d04.h"
 #include "main/code_02058084.h"
 #include "main/code_020935ec.h"
+#include "main/code_020951d8.h"
 
 // Declared here until the code that defines them is added.
-void func_02095240(Unk02092d04B *a, s32 b, s32 c, Unk02092d04 *d);
-void func_020951d8(Unk02092d04B *a, s32 b);
 void func_01ffef2c(Unk02090a0c *a);
 
 s32 func_02091280(Unk02092d04 *a);
@@ -15,7 +14,7 @@ s32 func_0209149c(Unk02092d04 *a);
 void func_020914e4(Unk02092d04 *a, s32 b);
 s32 func_020914f8(Unk02092d04 *a, s32 b, s32 c);
 s32 func_02091548(Unk02092d04 *a, s32 b, s32 c);
-void func_02091574(Unk02092d04 *a, u16 b);
+void func_02091574(Unk02092d04 *a, s32 b);
 void func_020918e4(Unk02092d04 *a, s32 b);
 s32 func_02091910(Unk02092d04 *a);
 void func_0209193c(Unk02092d04 *a, s32 b);

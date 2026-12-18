@@ -173,8 +173,8 @@ void Unk02092d04::vfunc_70() {
                 mUnk_5c0->mUnk_8c.mUnk_0c = c5;
                 mUnk_5c0->mUnk_84 |= 0x100;
             }
-            mUnk_41f = (((mUnk_59c << 8) / 30) * mUnk_498->mUnk_0c) >> 8;
-            v = mUnk_5ac;
+            mUnk_41f = (((mUnk_520.mUnk_7c << 8) / 30) * mUnk_498->mUnk_0c) >> 8;
+            v = mUnk_520.mUnk_8c;
             if (v == 0) {
                 mUnk_8c &= ~2;
             } else {

@@ -88,7 +88,7 @@ void func_020922dc(Unk02092d04 *a) {
                 v.z -= a->mUnk_498->mUnk_12 << 9;
             }
             a->mUnk_49c.mUnk_04 = v;
-            r5 = a->mUnk_59c;
+            r5 = a->mUnk_520.mUnk_7c;
             r1 = (func_02090bfc() - 1) * 10000;
             r1 = ((r5 - 1) * r1 / 29) / 10000 + 1;
             if (r1 > 30) {

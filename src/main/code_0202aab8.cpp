@@ -15,11 +15,11 @@ void *func_0202ab60(void *a, s32 b) {
     t->mUnk_040c = 0;
     t->mUnk_0410 = 0;
     t->mUnk_0414 = 0;
-    func_02095c48(&t->mUnk_0418);
+    func_02095c48((Unk02095b54 *) &t->mUnk_0418, b);
     func_0202ac88(&t->mUnk_3c38);
     *(void **) t = data_020e60d4;
     s32 *p = &t->mUnk_3c3c;
-    func_02096064(p);
+    func_02096064((Unk02096064 *) p);
     t->mUnk_3c3c = (s32) data_020e6164;
     data_020f473c = p;
     data_020f197c = (Unk020f1984 *) t;
@@ -35,11 +35,11 @@ void *func_0202aab8(void *a, s32 b) {
     t->mUnk_040c = 0;
     t->mUnk_0410 = 0;
     t->mUnk_0414 = 0;
-    func_02095c48(&t->mUnk_0418);
+    func_02095c48((Unk02095b54 *) &t->mUnk_0418, b);
     func_0202ac88(&t->mUnk_3c38);
     *(void **) t = data_020e60a4;
     s32 *p = &t->mUnk_3c3c;
-    func_02096064(p);
+    func_02096064((Unk02096064 *) p);
     t->mUnk_3c3c = (s32) data_020e6138;
     data_020f4740 = p;
     data_020f1984 = (Unk020f1984 *) t;
