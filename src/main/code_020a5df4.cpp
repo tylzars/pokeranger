@@ -28,12 +28,12 @@ void func_020a5df4(Unk020a5c54 *a) {
         a->mUnk_0c[i] = func_020b20e8(0x6f00);
         a->mUnk_14[i] = NNS_SndHeapCreate((void *) (((u32) a->mUnk_0c[i] + 31) & ~31), 0x6ee0);
         arc = (NNSSndArc *) a->mUnk_1c[i];
-        func_020be3c4(arc, data_020ef1a8, a->mUnk_14[i], l1);
+        func_020be3c4((Unk020f500c *) arc, (s32) data_020ef1a8, a->mUnk_14[i], l1);
         NNS_SndArcSetCurrent(arc);
         NNS_SndArcPlayerSetup(a->mUnk_14[i]);
-        func_020be1a8(arc, a->mUnk_14[i], l2);
+        func_020be1a8((Unk020f500c *) arc, a->mUnk_14[i], l2);
         func_020bf404(l3, a->mUnk_14[i]);
-        func_020bd28c((s32 *) &a->mUnk_134[i]);
+        func_020bd28c(&a->mUnk_134[i]);
         a->mUnk_13c[i] = NNS_SndHeapSaveState(a->mUnk_14[i]);
     }
     a->mUnk_04 = 0;

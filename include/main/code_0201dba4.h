@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02090c28.h"
+#include "main/code_020b7ce0.h"
 #include "main/unk_types.h"
 #include "main/code_0201e754.h"
 #include "main/code_02062280.h"
@@ -58,15 +59,6 @@ void func_0201e754(Unk0201e754 *a);
 s32 func_0201e784(Unk0201e754 *a, s32 b);
 s32 func_0201e7a4(Unk0201e754 *a, s32 b, s32 c);
 s32 func_0201e7cc(Unk0201e754 *a, s32 b);
-
-void func_020b7ce0(Unk020f500c *a, s32 b);
-s32 func_020b7cfc(Unk020f500c *a);
-s32 func_020b7d1c(Unk020f500c *a);
-s32 func_020b7d44(Unk020f500c *a, s32 b, s32 c);
-void func_020b7dfc(Unk020f500c *a, s32 b);
-s32 func_020b7e20(Unk020f500c *a);
-void func_020b7e40(Unk020f500c *a, s32 b);
-void func_020b7e74(Unk020f500c *a);
 
 extern u8 data_020e6138[];
 extern u8 data_020e6194[];

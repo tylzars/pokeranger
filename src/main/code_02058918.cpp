@@ -28,13 +28,13 @@ void func_02058918(UnkStruct_02002970 *a, s32 b) {
 }
 
 void func_0205893c(UnkStruct_02002970 *a) {
-    func_020b79dc(a, func_020589b0(a));
+    a->UnkStruct_020b7ac8::func_v8(func_020589b0(a));
 }
 
 s32 func_02058950(UnkStruct_02002970 *a, s32 b) {
     func_020588e0(a);
-    if (func_020b7a70(a, b) != 0) {
-        func_020b79dc(a, func_020589b0(a));
+    if (a->UnkStruct_020b7ac8::func_v3(b) != 0) {
+        a->UnkStruct_020b7ac8::func_v8(func_020589b0(a));
         return 1;
     }
     return 0;
@@ -42,8 +42,8 @@ s32 func_02058950(UnkStruct_02002970 *a, s32 b) {
 
 s32 func_02058980(UnkStruct_02002970 *a, s32 b) {
     func_020588e0(a);
-    if (func_020b7a94(a, b) != 0) {
-        func_020b79dc(a, func_020589b0(a));
+    if (a->UnkStruct_020b7ac8::func_v2(b) != 0) {
+        a->UnkStruct_020b7ac8::func_v8(func_020589b0(a));
         return 1;
     }
     return 0;

@@ -35,7 +35,6 @@ void *func_020c777c(s32 a, void *b, void *c, s32 d);
 extern Unk020b6714 *data_020f5008;
 
 // callees without a header yet
-void *func_020b5a58(void *a);
 
 void func_020b0dc0();
 void func_020b0e14();

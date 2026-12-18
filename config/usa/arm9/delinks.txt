@@ -3864,6 +3864,10 @@ src/main/code_020b5a14.cpp:
     .text       start:0x020b5a14 end:0x020b5a58
 
 // provisional: file name and boundaries
+src/main/code_020b5a58.cpp:
+    .text       start:0x020b5a58 end:0x020b5bec
+
+// provisional: file name and boundaries
 src/main/code_020b5bec.cpp:
     .text       start:0x020b5bec end:0x020b5c34
 
@@ -3932,6 +3936,10 @@ src/main/code_020b6494.cpp:
     .text       start:0x020b6494 end:0x020b6508
 
 // provisional: file name and boundaries
+src/main/code_020b6508.cpp:
+    .text       start:0x020b6508 end:0x020b6618
+
+// provisional: file name and boundaries
 src/main/code_020b6618.cpp:
     .text       start:0x020b6618 end:0x020b6714
 
@@ -3944,12 +3952,20 @@ src/main/code_020b6780.cpp:
     .text       start:0x020b6780 end:0x020b799c
 
 // provisional: file name and boundaries
+src/main/code_020b799c.cpp:
+    .text       start:0x020b799c end:0x020b7ac8
+
+// provisional: file name and boundaries
 src/main/code_020b7ac8.cpp:
     .text       start:0x020b7ac8 end:0x020b7b88
 
 // provisional: file name and boundaries
 src/main/code_020b7b88.cpp:
     .text       start:0x020b7b88 end:0x020b7b9c
+
+// provisional: file name and boundaries
+src/main/code_020b7b9c.cpp:
+    .text       start:0x020b7b9c end:0x020b7ca4
 
 // provisional: file name and boundaries
 src/main/code_020b7ca4.cpp:
@@ -3962,6 +3978,10 @@ src/main/code_020b7cb8.cpp:
 // provisional: file name and boundaries
 src/main/code_020b7ccc.cpp:
     .text       start:0x020b7ccc end:0x020b7ce0
+
+// provisional: file name and boundaries
+src/main/code_020b7ce0.cpp:
+    .text       start:0x020b7ce0 end:0x020b7f44
 
 // provisional: file name and boundaries
 libs/NitroSystem/g3d/src/linked_list_ops.c:

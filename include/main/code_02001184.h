@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/unk_types.h"
+#include "main/code_020b7ce0.h"
 #include "main/code_02000f90.h"
 #include "main/code_02074ad4.h"
 #include "main/code_0201f8d4.h"
@@ -147,7 +148,7 @@ public:
 };
 
 struct Unk020011fc {
-    /* 00000 */ void *mUnk_00;
+    /* 00000 */ Unk020f500c *mUnk_00;
     /* 00004 */ u8 pad_00004[0x8];
     /* 0000c */ UnkStruct_020f1878 mUnk_0c;
     /* 000cc */ u8 mUnk_cc[1];
@@ -165,9 +166,7 @@ struct Unk020011fc {
 
 // Declared here until the code that defines them is added.
 Unk020011fc *func_020015a4(Unk020011fc *a);
-void func_020b7ec8(void *a);
 void func_0201eb84(void *a);
-void func_020b7df0();
 void func_020b5530();
 extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
 void func_020b1178();

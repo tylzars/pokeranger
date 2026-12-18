@@ -217,8 +217,5 @@ void func_01ff9f88(Unk02022808 *a, Unk02022808B *b, s32 c, s32 d);
 }
 
 // Declared here until the code that defines them is added.
-void func_02020550(Unk02022808 *a);
-void func_02020764(Unk02022808 *a);
-void func_020205ac(Unk02022808 *a, s32 b, s32 c);
 
 void func_02022808(Unk02022808 *a);

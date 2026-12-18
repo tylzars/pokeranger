@@ -4,5 +4,5 @@
 #pragma thumb on
 
 void func_020b7cb8(s32 a, ...) {
-    func_020bd28c(*(s32 **) (&a + 1));
+    func_020bd28c(*(NNSSndSeqPlayer ***) (&a + 1));
 }

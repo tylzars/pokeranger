@@ -8,7 +8,7 @@
 #pragma thumb on
 
 Unk020011fc *func_02001568(Unk020011fc *a) {
-    void *b = a->mUnk_00;
+    Unk020f500c *b = a->mUnk_00;
     if (b != 0) {
         func_020b7ec8(b);
         func_020b20cc(b);

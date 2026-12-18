@@ -8,7 +8,7 @@ typedef struct Unk020b6714B {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x4];
+    /* 14 */ s32 mUnk_14;
 } Unk020b6714B;
 
 typedef struct Unk020b6714 {
@@ -16,7 +16,7 @@ typedef struct Unk020b6714 {
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ u32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ u32 mUnk_08;
     /* 0c */ Unk020b6714B mUnk_0c[0x200];
 } Unk020b6714;
 

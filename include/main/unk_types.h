@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "touch_panel_sampling.h"
+#include "code_020bc990.h"
 #include "main/code_020295fc.h"
 #include "main/code_0201d69c.h"
 #include "main/code_0208fbf8.h"
@@ -735,8 +736,12 @@ extern Unk020b567c *data_020f5004;
 
 typedef struct Unk020f500c {
     /* 00 */ u8 pad_00[0x8c];
-    /* 8c */ void *mUnk_8c;
+    /* 8c */ NNSSndHeap *mUnk_8c;
     /* 90 */ s32 mUnk_90;
+    /* 94 */ NNSSndSeqPlayer *mUnk_94[2];
+    /* 9c */ void *mUnk_9c;
+    /* a0 */ u32 mUnk_a0;
+    /* a4 */ s32 mUnk_a4;
 } Unk020f500c;
 extern Unk020f500c *data_020f500c;
 
@@ -1801,19 +1806,19 @@ class UnkStruct_020b7ac8 {
 public:
     UnkStruct_020b7ac8();
     virtual ~UnkStruct_020b7ac8();
-    virtual s32 func_v2(s32 a);
-    virtual s32 func_v3(s32 a);
-    virtual void func_v4(s32 a);
-    virtual void func_v5();
-    virtual s32 func_v6();
+    virtual s32 func_v2(s32 a, ...);
+    virtual s32 func_v3(s32 a, ...);
+    virtual void func_v4(s32 a, ...);
+    virtual s32 func_v5(s32 a, ...);
+    virtual s32 func_v6(...);
     virtual s32 func_v7(s32 a);
-    virtual void func_v8(s32 a);
-    virtual void func_v9(s32 a);
-    virtual void func_v10(s32 a);
+    virtual void func_v8(s32 a, ...);
+    virtual void func_v9(s32 a, ...);
+    virtual void func_v10(s32 a, ...);
 
-    /* 04 */ void *mUnk_04;
+    /* 04 */ u32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ NNSSndSeqPlayer *mUnk_0c;
 };
 
 struct Unk020737c8D {
@@ -2094,9 +2099,9 @@ class UnkStruct_02002970 : public UnkStruct_020b7ac8 {
 public:
     UnkStruct_02002970();
     virtual ~UnkStruct_02002970();
-    virtual s32 func_v2(s32 a);
-    virtual s32 func_v3(s32 a);
-    virtual void func_v8(s32 a);
+    virtual s32 func_v2(s32 a, ...);
+    virtual s32 func_v3(s32 a, ...);
+    virtual void func_v8(s32 a, ...);
 
     /* 10 */ Unk02058848A *mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -5364,9 +5369,9 @@ extern s32 data_020f4fec;
 
 extern s32 data_020f5000;
 
-extern s32 data_020f5010;
+extern void *(*data_020f5010)(u32 a);
 
-extern s32 data_020f5014;
+extern void (*data_020f5014)(void *a);
 
 extern s32 sCaptureLock;
 

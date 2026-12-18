@@ -405,7 +405,7 @@ void func_0201e4d4(Unk0201e754 *a, s32 b, s32 c, s32 d) {
 }
 
 s32 func_0201e4c4(Unk0201e754 *a, s32 b) {
-    return func_020b7d1c(data_020f500c);
+    return func_020b7d1c(data_020f500c, b);
 }
 
 s32 func_0201e4b4(Unk0201e754 *a) {

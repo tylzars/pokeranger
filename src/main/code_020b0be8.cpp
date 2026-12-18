@@ -5,6 +5,7 @@
 #include "main/code_020b27dc.h"
 #include "main/code_020b494c.h"
 #include "main/code_020b5a14.h"
+#include "main/code_020b5a58.h"
 #include "registers.h"
 
 #pragma thumb on
@@ -207,7 +208,7 @@ void UnkStruct_02000e64::func_020b0c2c() {
             func_020b20cc(p);
         }
     }
-    void *r = func_020b0e4c(0x2844, 1);
+    Unk020b5504 *r = (Unk020b5504 *) func_020b0e4c(0x2844, 1);
     if (r != 0) {
         r = func_020b5a58(r);
     }

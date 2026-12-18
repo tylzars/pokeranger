@@ -88,7 +88,7 @@ void func_02020478(Unk02022808 *a) {
             }
         } else {
             UnkStruct_020b7ac8 t;
-            func_020b7a94(&t, 0x3e);
+            t.UnkStruct_020b7ac8::func_v2(0x3e);
         }
     } else {
         ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x198))->func_v2(0x58);
