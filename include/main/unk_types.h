@@ -5310,7 +5310,15 @@ extern s16 data_020e61b8;
 
 extern s16 data_020e61bc;
 
+extern s32 data_020e7b6c;
+
 extern s32 data_020e7b70;
+
+extern s32 data_020e7b74;
+
+extern s32 data_020e7b78;
+
+extern s32 data_020e7b7c;
 
 extern s32 data_020e7b80;
 

@@ -220,8 +220,7 @@ public:
     /* 007c */ Unk0205f2c4C mUnk_007c;
     /* 00a8 */ Unk0205f2c4E mUnk_00a8;
     /* 00e0 */ Unk0205f2c4D mUnk_00e0;
-    /* 0118 */ Unk02061324 mUnk_0118;
-    /* 0140 */ u8 pad_0140[0xc];
+    /* 0118 */ Unk02061324B mUnk_0118;
     /* 014c */ Unk0205f2c4F mUnk_014c;
     /* 0208 */ Unk0205f2c4G mUnk_0208;
     /* 0244 */ Unk0205f2c4H mUnk_0244;
