@@ -164,11 +164,11 @@ s32 UnkStruct_020519cc::func_020475d4() {
     return 0;
 }
 
-s32 UnkStruct_020519cc::func_020475a4(s32 a, s32 b) {
+s32 UnkStruct_020519cc::func_020475a4(UnkStruct_02053f40 *a, s32 b) {
     if (mUnk_1ae0 == 0) {
         return 0;
     }
-    return mUnk_1ae0->vfunc_9(a, b);
+    return mUnk_1ae0->func_v9(a, b);
 }
 
 s32 UnkStruct_02049e1c::func_0204758c() {

@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void *func_020dac8c(u32 a, u32 b, u32 c, void (*d)(void *), void (*e)(void *));
+extern "C" void *__cxa_vec_new(u32 a, u32 b, u32 c, void (*d)(void *), void (*e)(void *));

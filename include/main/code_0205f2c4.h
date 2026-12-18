@@ -30,7 +30,11 @@ struct Unk0205f2c4D {
 struct Unk0205f2c4E : public Unk0205f2c4D {};
 
 struct Unk0205f2c4F {
-    /* 00 */ u8 pad_00[0xbc];
+    /* 00 */ u8 pad_00[0xc];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 pad_18[0xa4];
 };
 
 struct Unk0205f2c4G {

@@ -37,4 +37,3 @@ Vec3 func_0205032c(Unk02040018E *a, s32 b);
 void func_020503b4(UnkStruct_020519cc *a, s32 b);
 
 // Declared here until the code that defines them is added.
-void func_0205e2bc(void *a, s32 b);

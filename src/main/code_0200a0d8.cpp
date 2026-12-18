@@ -544,9 +544,9 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             if (mUnk_750 == 4) {
                 if (func_0200dd00(this) != 0) {
                     func_0200ea34(this);
-                    Unk02040018E *n = mUnk_2f8->mUnk_1ae0;
+                    UnkStruct_0205dbd4 *n = mUnk_2f8->mUnk_1ae0;
                     if (n != 0) {
-                        n->vfunc_28(1);
+                        n->func_v28(1);
                     }
                 } else {
                     Unk0205f51cC *n = mUnk_2f8->mUnk_1a68;
@@ -826,11 +826,11 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             }
             func_020140ac(this, l - z);
             Vec3 *o = vfunc_130();
-            Unk02040018E *p = mUnk_2f8->mUnk_1ae0;
+            UnkStruct_0205dbd4 *p = mUnk_2f8->mUnk_1ae0;
             if (p == 0) {
                 q = *o;
             } else {
-                q = p->vfunc_22();
+                q = p->func_v22(o);
             }
             Vec3 r = q;
             Vec3 s;

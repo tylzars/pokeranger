@@ -266,7 +266,7 @@ void Unk02003260F::func_020486f4() {
         mUnk_73cc = 0;
         mUnk_73c8 = 0;
     }
-    mUnk_73bc = func_020b4fb0(&d, data_020e6ee0);
+    mUnk_73bc = (Unk02048accN *) func_020b4fb0(&d, data_020e6ee0);
     if (func_020486f4_inline2(&f)) {
         FS_CloseFile(&f);
     }

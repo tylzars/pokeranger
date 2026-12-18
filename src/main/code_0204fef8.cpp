@@ -155,7 +155,7 @@ Vec3 func_0205032c(Unk02040018E *a, s32 b) {
 }
 
 void func_020503b4(UnkStruct_020519cc *a, s32 b) {
-    Unk020519ccL *p = a->mUnk_1ae0;
+    UnkStruct_0205dbd4 *p = a->mUnk_1ae0;
     if (p != 0) {
         s32 c = (b * 127) >> 12;
         if (c < 0) {
@@ -164,7 +164,7 @@ void func_020503b4(UnkStruct_020519cc *a, s32 b) {
             c = 127;
         }
         if (p->mUnk_14 != 0) {
-            func_0205e2bc(p->mUnk_14, c);
+            p->mUnk_14->func_0205e2bc(c);
         }
     }
 }

@@ -225,7 +225,7 @@ void UnkStruct_02081964::func_v29() {
     func_020b20b0(b);
 }
 
-// non-matching: size, frame: the sum of the object pointer and 0x2804 is formed again at each call (ldr r0, pool;
+// non-matching: size: the sum of the object pointer and 0x2804 is formed again at each call (ldr r0, pool;
 // adds r0, r5, r0); here it is kept in registers and stack slots; 88 bytes smaller
 void UnkStruct_02081964::func_v28() {
     u16 *r = (u16 *) func_020b20e8(200);

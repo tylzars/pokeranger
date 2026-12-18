@@ -99,6 +99,23 @@ struct Unk02048accF : public Unk0206f4cc {
     ~Unk02048accF();
 };
 
+struct Unk02048accO {
+    /* 00 */ Vec3 mUnk_00;
+    /* 0c */ Vec3 mUnk_0c;
+};
+
+struct Unk02048accN {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ Unk02048accO mUnk_14;
+};
+
 class Unk02003260F : public UnkStruct_0205399c {
 public:
     Unk02003260F();
@@ -131,7 +148,7 @@ public:
     /* 0x6f34 */ void *mUnk_6f34;
     /* 0x6f38 */ Unk02003260P *mUnk_6f38;
     /* 0x6f3c */ Unk02003260X mUnk_6f3c[32];
-    /* 0x73bc */ u8 *mUnk_73bc;
+    /* 0x73bc */ Unk02048accN *mUnk_73bc;
     /* 0x73c0 */ s32 mUnk_73c0;
     /* 0x73c4 */ Unk02003260Q *mUnk_73c4;
     /* 0x73c8 */ s32 mUnk_73c8;

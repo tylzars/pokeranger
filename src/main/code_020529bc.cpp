@@ -1,4 +1,5 @@
 #include "main/code_020529bc.h"
+#include "main/code_0205d2e4.h"
 #include "main/code_0204f568.h"
 #include "main/code_0205e7f4.h"
 #include "main/code_020555a8.h"
@@ -340,19 +341,19 @@ UnkStruct_020519cc::UnkStruct_020519cc(Unk0204efa8A *a, Unk020519ccB *b, s32 c, 
         y = func_02059a24(y, this, (Unk02059db8J *) x, b);
     }
     mUnk_19e4 = y;
-    mUnk_1ae0 = func_0205e488(this, b);
+    mUnk_1ae0 = func_0205e488((Unk02040018E *) this, b);
     if (h != 0 || i != 0) {
         if (mUnk_1ae0 != 0) {
-            mUnk_1ae0->vfunc_17(0, 0);
+            mUnk_1ae0->func_v17(0, 0);
         }
         if (mUnk_1ae0 != 0) {
-            mUnk_1ae0->vfunc_17(1, 0);
+            mUnk_1ae0->func_v17(1, 0);
         }
         if (mUnk_1ae0 != 0) {
-            mUnk_1ae0->vfunc_17(2, 0);
+            mUnk_1ae0->func_v17(2, 0);
         }
         if (mUnk_1ae0 != 0) {
-            mUnk_1ae0->vfunc_17(3, 0);
+            mUnk_1ae0->func_v17(3, 0);
         }
     }
     g = data_020f44bc->mUnk_73c0;

@@ -37,9 +37,6 @@ struct Unk0205e7f4 {
 extern u8 data_020ddcf4[];
 extern u8 data_020ddcfc[];
 
-// Declared here until the code that defines it is added.
-u8 func_0205e7ec(Unk0205e7f4 *a);
-
 void func_0205e7f4(Unk0205e7f4 *a);
 void func_0205e9fc(Unk0205e7f4 *a);
 void func_0205eab0(Unk0205e7f4 *a);

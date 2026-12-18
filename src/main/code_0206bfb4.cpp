@@ -329,7 +329,7 @@ Unk020519ccH::Unk020519ccH(s32 a, s32 b, s32 c, Unk020519ccD *d)
     for (i = 0; i < mUnk_0018; i++) {
         new Unk020655e0B(this);
     }
-    mUnk_0004 = (Unk0206e77c *) func_020dac8c(mUnk_001a, 0x60, 0, (void (*)(void *)) func_0206c2f0, 0);
+    mUnk_0004 = (Unk0206e77c *) __cxa_vec_new(mUnk_001a, 0x60, 0, (void (*)(void *)) func_0206c2f0, 0);
     for (j = 0; j < mUnk_001a; j++) {
         u32 o = j * 96;
         ((Unk0206e77c *) ((u8 *) mUnk_0004 + o))->mUnk_00 = 0;

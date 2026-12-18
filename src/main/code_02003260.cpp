@@ -143,8 +143,8 @@ UnkStruct_02003b30::UnkStruct_02003b30(u32 b) {
             p->vfunc_04();
         }
     }
-    mUnk_10 = (Unk02003260G *) func_020dac8c(mUnk_04, 8, 0, (void (*)(void *)) func_02003ca0, 0);
-    mUnk_14 = (Unk02003260G *) func_020dac8c(8, 8, 0, (void (*)(void *)) func_02003ca0, 0);
+    mUnk_10 = (Unk02003260G *) __cxa_vec_new(mUnk_04, 8, 0, (void (*)(void *)) func_02003ca0, 0);
+    mUnk_14 = (Unk02003260G *) __cxa_vec_new(8, 8, 0, (void (*)(void *)) func_02003ca0, 0);
     mUnk_18 = 0;
     mUnk_0c = (Unk02003260B *) func_020b20e8(mUnk_04 * 0x74);
     s = mUnk_0c;

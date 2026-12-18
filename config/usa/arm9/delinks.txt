@@ -2124,6 +2124,14 @@ src/main/code_0205bd74.cpp:
     .text       start:0x0205bd74 end:0x0205d2e4
 
 // provisional: file name and boundaries
+src/main/code_0205d2e4.cpp:
+    .text       start:0x0205d2e4 end:0x0205e79c
+
+// provisional: file name and boundaries
+src/main/code_0205e7d4.cpp:
+    .text       start:0x0205e7d4 end:0x0205e7f4
+
+// provisional: file name and boundaries
 src/main/code_0205e7f4.cpp:
     .text       start:0x0205e7f4 end:0x0205ed84
 

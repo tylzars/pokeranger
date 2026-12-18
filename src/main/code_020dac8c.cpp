@@ -7,7 +7,7 @@
 #pragma optimize_for_size off
 #pragma exceptions on
 
-void *func_020dac8c(u32 a, u32 b, u32 c, void (*d)(void *), void (*e)(void *)) {
+extern "C" void *__cxa_vec_new(u32 a, u32 b, u32 c, void (*d)(void *), void (*e)(void *)) {
     u8 *p;
     u8 *q;
     u8 *r;

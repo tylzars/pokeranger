@@ -197,7 +197,7 @@ Unk02048accJ::Unk02048accJ() {
         func_020b5148(p, t, s);
     }
     mUnk_0c = p;
-    mUnk_00 = (Unk0206f484 *) func_020dac8c(48, 40, 0, (void (*)(void *)) func_0206f460, 0);
+    mUnk_00 = (Unk0206f484 *) __cxa_vec_new(48, 40, 0, (void (*)(void *)) func_0206f460, 0);
     if (func_0206f130_inline2(&f)) {
         FS_CloseFile(&f);
     }

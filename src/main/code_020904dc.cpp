@@ -30,7 +30,7 @@ Unk02048accB::Unk02048accB() {
     mUnk_00 = 0;
     func_0209053c(this);
     MI_CpuFill8(mUnk_98, 0, 12);
-    mUnk_94 = (s32) func_020dac8c(12, 0x34, 0, (void (*)(void *)) func_020909fc, 0);
+    mUnk_94 = (s32) __cxa_vec_new(12, 0x34, 0, (void (*)(void *)) func_020909fc, 0);
 }
 
 Unk02048accB::~Unk02048accB() {

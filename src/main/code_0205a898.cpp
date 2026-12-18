@@ -28,6 +28,8 @@
 
 #pragma thumb on
 
+inline UnkStruct_0205bf34::~UnkStruct_0205bf34() {}
+
 // non-matching: size, frame: the flag set by the test at +0x38 should be in r4 and the one set by the test at +0x44 in
 // the stack slot at sp+8; here they are swapped and the stack slots shift by 4; 4 bytes smaller
 Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c) {
@@ -933,7 +935,7 @@ UnkStruct_0205bc3c::UnkStruct_0205bc3c(Unk02040018E *a, s32 b, s32 c) : UnkStruc
     mUnk_88 = 0;
 }
 
-UnkStruct_0205bd04::UnkStruct_0205bd04(Unk02040018E *a) : UnkStruct_0205b704(), UnkStruct_0205bf34(a, 1) {}
+UnkStruct_0205bd04::UnkStruct_0205bd04(Unk02040018E *a) : UnkStruct_0205b704(a), UnkStruct_0205bf34(a, 1) {}
 
 void UnkStruct_0205b738::func_v4() {
     UnkStruct_0205dbd4::func_v4();

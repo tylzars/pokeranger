@@ -132,7 +132,7 @@ s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d) {
 // non-matching: size, frame: sub sp is #44 against #52; the first count loop keeps its index in r1 where it is in r0
 // and stores the 0 for the count from r0; the read of the 3-word value at +0x19ec is at sp+16 and the z word is loaded
 // into r0 once before the fill loop; 0x14 bytes larger
-UnkStruct_0205ceb0::UnkStruct_0205ceb0() {
+UnkStruct_0205ceb0::UnkStruct_0205ceb0(Unk02040018E *a) : UnkStruct_0205dbd4(a) {
     Unk0205ceb0A *t = 0;
     s32 k = mUnk_08->mUnk_08;
     s32 i;
@@ -214,7 +214,7 @@ void UnkStruct_0205ceb0::func_v5() {
     }
 }
 
-UnkStruct_0205cdb0::UnkStruct_0205cdb0() {
+UnkStruct_0205cdb0::UnkStruct_0205cdb0(Unk02040018E *a) : UnkStruct_0205dbd4(a) {
     if (func_0201c21c(data_020f18b8, 0x100064) > 0) {
         func_0205f7e0(&mUnk_08->mUnk_374, 1);
         mUnk_80 = 2;
@@ -292,7 +292,7 @@ void UnkStruct_0205cdb0::func_v5() {
     }
 }
 
-UnkStruct_0205cb68::UnkStruct_0205cb68() {
+UnkStruct_0205cb68::UnkStruct_0205cb68(Unk02040018E *a) : UnkStruct_0205dbd4(a) {
     if (func_0201c21c(data_020f18b8, 0x100073) > 0) {
         func_0205f7bc(&mUnk_08->mUnk_374, 1);
         mUnk_80 = 2;
@@ -370,7 +370,7 @@ void UnkStruct_0205cb68::func_v5() {
     }
 }
 
-UnkStruct_0205b6a0::UnkStruct_0205b6a0() {
+UnkStruct_0205b6a0::UnkStruct_0205b6a0(Unk02040018E *a) : UnkStruct_0205dbd4(a) {
     s32 i;
     mUnk_80 = -1;
     if (func_0201c21c(data_020f18b8, 0x1000f) == 2) {
@@ -817,7 +817,7 @@ UnkStruct_020346f0 *func_0205bea8(Unk02040018E *a, Vec3 *b) {
     return o;
 }
 
-UnkStruct_0205b704::UnkStruct_0205b704() {
+UnkStruct_0205b704::UnkStruct_0205b704(Unk02040018E *a) : UnkStruct_0205dbd4(a) {
     mUnk_80.mUnk_00 = 0;
     if (mUnk_08->mUnk_08 == 100) {
         func_v26();
