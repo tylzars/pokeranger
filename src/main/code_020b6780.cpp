@@ -472,7 +472,7 @@ void func_020b6780(void *a, Unk020b6780 *b) {
             GX_EndLoadTex();
             return;
         case 135:
-            func_020c58cc(b->mUnk_04, b->mUnk_08, b->mUnk_0c, b->mUnk_10);
+            func_020c58cc(b->mUnk_04, (const void *) b->mUnk_08, b->mUnk_0c, b->mUnk_10);
             return;
         case 136:
             GX_BeginLoadTexPltt();
@@ -484,7 +484,7 @@ void func_020b6780(void *a, Unk020b6780 *b) {
             func_020c54f0();
             return;
         case 139:
-            func_020c5604(b->mUnk_04, b->mUnk_08, b->mUnk_0c, b->mUnk_10);
+            func_020c5604(b->mUnk_04, (const void *) b->mUnk_08, b->mUnk_0c, b->mUnk_10);
             return;
         case 140:
             GX_BeginLoadClearImage();

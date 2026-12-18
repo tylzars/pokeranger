@@ -21,6 +21,7 @@ extern "C" {
 #endif
 
 void OSi_IrqCallback(int index);
+u32 OS_EnableInterrupts(void);
 
 #ifdef __cplusplus
 }

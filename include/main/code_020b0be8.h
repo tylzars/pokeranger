@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020c22f0.h"
 #include "main/unk_types.h"
 #include "main/code_020b6714.h"
 #include "main/code_020b20b0.h"
@@ -16,12 +17,10 @@
 #include "arena_cache_init_2.h"
 #include "code_020c7350.h"
 #include "code_020c7530.h"
+#include "code_020c1ed8.h"
 
 extern "C" {
 void func_020c7040();
-void func_020c1ed8();
-void func_020c1edc(s32 a);
-void func_020c2388();
 u32 OS_GetLockID();
 void RTC_Init();
 void func_020cbec0(s32 a);

@@ -5528,17 +5528,11 @@ extern Unk020f458c *data_020f458c;
 typedef struct Unk020f4738 Unk020f4738;
 extern Unk020f4738 *data_020f4738;
 
-typedef struct Unk020f68ec Unk020f68ec;
-extern Unk020f68ec *data_020f68ec;
-
 typedef struct Unk020f68f4 Unk020f68f4;
 extern Unk020f68f4 *sOBJExtPltt;
 
 typedef struct Unk020f6900 Unk020f6900;
 extern Unk020f6900 *sBGExtPltt;
-
-typedef struct Unk020f6904 Unk020f6904;
-extern Unk020f6904 *data_020f6904;
 
 typedef struct Unk020f6908 Unk020f6908;
 extern Unk020f6908 *gClearImageLoadBankMask;

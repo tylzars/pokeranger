@@ -103,7 +103,7 @@ void func_020c04e4(s32 a, s32 b, void **c, s32 d, s32 g1, NNSSndStrmPlayer *e) {
 }
 
 void func_020c0638(s32 a, s32 b, NNSSndStrmPlayer *c) {
-    if (a != c->mUnk_128) {
+    if (a != (s32) c->mUnk_128) {
         return;
     }
     func_020c6ea4(&data_020f62f8);

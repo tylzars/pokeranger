@@ -6,11 +6,8 @@
 #include "main/code_020b6714.h"
 #include "code_020c5b4c.h"
 #include "interrupt_control_9.h"
+#include "interrupt_control_4.h"
 #include "code_020c2078.h"
-
-extern "C" {
-u32 OS_EnableInterrupts(void);
-}
 
 extern Unk020b6714 *data_020f5008;
 void func_020b6524();
