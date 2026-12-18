@@ -1,4 +1,5 @@
 #include "main/code_020657c4.h"
+#include "main/code_02063218.h"
 #include "main/code_020b132c.h"
 #include "main/code_020b12fc.h"
 #include "main/code_020b2bd4.h"
@@ -93,7 +94,7 @@ void func_020657c4(Unk020519ccE *a) {
             q->mUnk_84 = v.z;
         }
         if (data_020f4724 != 0) {
-            func_0206323c(&data_020f4724->mUnk_0b4, &v);
+            func_0206323c(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4), &v);
         }
     } else {
         func_020b1468(&w, 0, 0, 0);
@@ -105,7 +106,7 @@ void func_020657c4(Unk020519ccE *a) {
             q->mUnk_84 = w.z;
         }
         if (data_020f4724 != 0) {
-            func_02063218(&data_020f4724->mUnk_0b4);
+            func_02063218(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4));
         }
     }
     if (a->mUnk_0054 != 0) {

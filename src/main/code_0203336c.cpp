@@ -1,4 +1,5 @@
 #include "main/code_0203336c.h"
+#include "main/code_020621d8.h"
 #include "main/code_0203fe78.h"
 #include "main/code_0203e94c.h"
 #include "main/code_0203fd6c.h"
@@ -126,12 +127,12 @@ void func_0203431c(UnkStruct_020346f0 *a, Vec3 *b) {
                     a->mUnk_61e = 0;
                 }
                 if (a->mUnk_61e <= 0) {
-                    func_02062218(&data_020f4724->mUnk_0b4, 0);
+                    func_02062218(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4), 0);
                     a->mUnk_61a = 14;
                 } else {
                     if (a->mUnk_710 == 0) {
                         a->mUnk_710 = 1;
-                        func_02062218(&data_020f4724->mUnk_0b4, 1);
+                        func_02062218(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4), 1);
                     }
                     a->mUnk_61c = 10;
                 }

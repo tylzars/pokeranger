@@ -194,9 +194,9 @@ public:
 };
 
 struct Unk020519ccO {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
+    /* 00 */ u8 *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ s32 mUnk_08;
 };
 
 class Unk020519ccC {
@@ -204,8 +204,8 @@ public:
     Unk020519ccC(UnkStruct_020519cc *a);
     ~Unk020519ccC();
 
-    /* 0000 */ Unk020519ccO mUnk_0000[5];
-    /* 003c */ u8 pad_003c[0x4];
+    /* 0000 */ s32 mUnk_0000;
+    /* 0004 */ Unk020519ccO mUnk_0004[5];
     /* 0040 */ u8 mUnk_0040;
     /* 0041 */ u8 mUnk_0041;
     /* 0042 */ u8 mUnk_0042;

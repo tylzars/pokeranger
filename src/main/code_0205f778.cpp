@@ -66,10 +66,10 @@ void func_0205f804(Unk0205f738 *a, s32 b) {
 Unk020519ccC::~Unk020519ccC() {
     s32 i;
 
-    for (i = 0; i < mUnk_0000[0].mUnk_00; i++) {
-        func_020b20b0(mUnk_0000[i].mUnk_08);
+    for (i = 0; i < mUnk_0000; i++) {
+        func_020b20b0(mUnk_0004[i].mUnk_04);
     }
-    mUnk_0000[0].mUnk_00 = 0;
+    mUnk_0000 = 0;
     func_0205fee8(&mUnk_0408);
     func_0205fbb4(&mUnk_03e4);
     func_02060290(&mUnk_03c4);
@@ -110,7 +110,7 @@ Unk020519ccC::Unk020519ccC(UnkStruct_020519cc *a) {
     func_020602a0(&mUnk_03c4, a);
     func_0205fbc4(&mUnk_03e4, a);
     func_0205fef8(&mUnk_0408, a);
-    mUnk_0000[0].mUnk_00 = 0;
+    mUnk_0000 = 0;
 }
 
 void func_0205f9e0(Unk0205f778C *a) {

@@ -1,4 +1,5 @@
 #include "main/code_0208acc4.h"
+#include "main/code_02062700.h"
 #include "main/code_020203f8.h"
 #include "main/code_02089a2c.h"
 #include "main/code_02029ee4.h"
@@ -680,7 +681,7 @@ s32 UnkStruct_0208bf1c::func_v2() {
                 break;
             case 5:
                 if (func_0208e8e8((UnkStruct_0208eebc *) pad_592c) == 0) {
-                    if (func_02062700(OFFSET_PTR(void, data_020f4724, 0xb4)) != 0) {
+                    if (func_02062700(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4)) != 0) {
                         func_020707e8((Unk020707e8 *) data_020f4724);
                     }
                     mUnk_599c = mUnk_59a0;
@@ -696,7 +697,7 @@ s32 UnkStruct_0208bf1c::func_v2() {
                     }
                 }
                 if (func_0208e8e8((UnkStruct_0208eebc *) pad_592c) == 0) {
-                    if (func_02062700(OFFSET_PTR(void, data_020f4724, 0xb4)) != 0) {
+                    if (func_02062700(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4)) != 0) {
                         func_020707e8((Unk020707e8 *) data_020f4724);
                     }
                 }

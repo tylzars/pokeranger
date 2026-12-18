@@ -3,17 +3,23 @@
 #include "types.h"
 #include "main/code_02061324.h"
 #include "main/code_020b63a0.h"
+#include "main/code_0200298c.h"
 
 struct Unk0205ed84H;
 class Unk020519ccC;
 class UnkStruct_020519cc;
 
 struct Unk0205f2c4B {
-    /* 00 */ u8 pad_00[0x14];
+    /* 00 */ UnkStruct_020519cc *mUnk_00;
+    /* 04 */ Unk020b63a0 mUnk_04;
+    /* 10 */ u8 mUnk_10;
+    /* 11 */ u8 pad_11[0x3];
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0xc];
+    /* 20 */ Unk0200298c *mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
 };
 
 struct Unk0205f2c4C {
@@ -23,17 +29,28 @@ struct Unk0205f2c4C {
     /* 11 */ u8 mUnk_11;
     /* 12 */ u8 pad_12[0x2];
     /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0xc];
+    /* 18 */ u16 mUnk_18;
+    /* 1a */ u16 mUnk_1a;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
 };
 
 struct Unk0205f2c4D {
-    /* 00 */ u8 pad_00[0x1d];
+    /* 00 */ UnkStruct_020519cc *mUnk_00;
+    /* 04 */ Unk020b63a0 mUnk_04;
+    /* 10 */ Unk020b63a0 mUnk_10;
+    /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 mUnk_1d;
-    /* 1e */ u8 pad_1e[0xa];
+    /* 1e */ u8 pad_1e[0x2];
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 pad_2c[0xc];
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ u16 mUnk_34;
+    /* 36 */ u8 pad_36[0x2];
 };
 
 struct Unk0205f2c4E : public Unk0205f2c4D {};
@@ -138,17 +155,6 @@ struct Unk0205f778D;
 extern Unk0205ed84H data_020e7b5c;
 extern Unk0205f2c4V data_020e7bcc;
 extern Unk0205f2c4V data_020e7bf0;
-
-// Declared here until the code that defines them is added.
-void func_02061c34(Unk0205f2c4B *a);
-void func_02061e9c(Unk0205f2c4B *a);
-void func_02061eec(Unk0205f2c4B *a);
-void func_0206159c(Unk0205f2c4C *a);
-void func_02061604(Unk0205f2c4C *a);
-void func_02061718(Unk0205f2c4D *a);
-void func_02061b08(Unk0205f2c4D *a);
-void func_02061b0c(Unk0205f2c4D *a);
-void func_02062064(Unk020519ccC *a);
 
 Unk0205ed84H *func_0205f2c4();
 void func_0205f2cc(Unk020519ccC *a);

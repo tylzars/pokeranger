@@ -1,6 +1,6 @@
 #include "main/code_02062958.h"
 
-void func_02062958(Unk02062958 *a, s32 b) {
+void func_02062958(Unk02063384 *a, s32 b) {
     if (b > 90) {
         b = 90;
     }

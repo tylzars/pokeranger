@@ -21,5 +21,3 @@ extern Unk020657c4B *data_020e822c[];
 
 void func_020657c4(Unk020519ccE *a);
 void func_02065ac4(Unk020519ccE *a);
-void func_0206323c(u8 *a, Vec3 *b);
-void func_02063218(u8 *a);

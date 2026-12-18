@@ -1,4 +1,5 @@
 #include "main/code_0209e674.h"
+#include "main/code_020627e0.h"
 #include "main/code_02067a20.h"
 #include "main/code_02019210.h"
 #include "main/code_02019288.h"
@@ -296,7 +297,7 @@ s32 func_0209e674(UnkStruct_020a2fb4 *a, s32 b) {
             s32 v = *((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60cd) - 1;
             Unk020f4724 *t = data_020f4724;
             if (v >= 0) {
-                func_020628b8(&t->mUnk_0b4);
+                func_020628b8(OFFSET_PTR(Unk02063384, t, 0xb4), v);
             }
             a->mUnk_34[++a->mUnk_28] = 0;
             break;

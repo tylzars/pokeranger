@@ -1,4 +1,6 @@
 #include "main/code_02070808.h"
+#include "main/code_02062970.h"
+#include "main/code_020627e0.h"
 #include "main/code_0208c1e0.h"
 #include "main/code_020701e4.h"
 #include "main/code_0206facc.h"
@@ -29,7 +31,7 @@ void func_02070838(Unk020f4724 *a) {
     if (a->mUnk_204 < 90) {
         a->mUnk_204 = a->mUnk_204 + 1;
     }
-    func_02062958(OFFSET_PTR(Unk02062958, a, 0xb4), a->mUnk_204);
+    func_02062958(OFFSET_PTR(Unk02063384, a, 0xb4), a->mUnk_204);
 }
 
 void func_0207085c(Unk020f4724 *a) {
@@ -45,7 +47,7 @@ void func_02070878(Unk020f4724 *a, s32 b) {
 
 void func_02070884(Unk020f4724 *a, s32 b) {
     a->mUnk_204 = b;
-    func_02062958(OFFSET_PTR(Unk02062958, a, 0xb4), a->mUnk_204);
+    func_02062958(OFFSET_PTR(Unk02063384, a, 0xb4), a->mUnk_204);
 }
 
 void func_0207089c(Unk020f4724 *a, s32 b, s32 c) {

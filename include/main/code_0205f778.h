@@ -5,6 +5,7 @@
 #include "main/code_0205f2c4.h"
 #include "main/code_020b63a0.h"
 #include "main/code_0206136c.h"
+#include "main/code_020613cc.h"
 
 class Unk020519ccC;
 class UnkStruct_020519cc;
@@ -51,19 +52,6 @@ extern u8 data_020e7ca8[];
 extern u8 data_020e7cbc[];
 extern u8 data_020e7ccc[];
 extern u8 data_020e7ce0[];
-
-// Declared here until the code that defines them is added.
-void func_02061f70(Unk020519ccC *a, Unk020b63a0 *b, u8 *c, s32 d);
-void func_02061694(Unk0205f2c4C *a, s32 b);
-void func_020616b0(Unk0205f2c4C *a, s32 b);
-void func_02061ef0(Unk0205f2c4B *a);
-void func_02061f08(Unk0205f2c4B *a, UnkStruct_020519cc *b);
-void func_020616d4(Unk0205f2c4C *a);
-void func_020616e4(Unk0205f2c4C *a, UnkStruct_020519cc *b);
-void func_02061b88(Unk0205f2c4E *a);
-void func_02061b9c(Unk0205f2c4E *a, UnkStruct_020519cc *b, s32 c, s32 d, s32 e);
-void func_02061b74(Unk0205f2c4D *a);
-void func_02061700(Unk0205f2c4D *a, UnkStruct_020519cc *b);
 
 void func_0205f778(Unk0205f738 *a, s32 b, s32 c);
 void func_0205f9e0(Unk0205f778C *a);
