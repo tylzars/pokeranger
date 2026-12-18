@@ -179,14 +179,14 @@ Unk020f4724B *func_0208c340(Unk020f4724B *a, s32 *b) {
             t->mUnk_58b4[i] = 0;
         }
     }
-    func_0208b800(a);
-    func_0208b708(a);
+    func_0208b800(t);
+    func_0208b708(t);
     *OFFSET_PTR(s32, a, 0x28) = 0;
     *OFFSET_PTR(s32, a, 0x2c) = 0;
     if (((signed char *) a)[0x31] == 29) {
         t->mUnk_59b0 = 1;
     }
-    func_0208b920(a);
+    func_0208b920(t);
     func_02065c30(data_020f458c, 16);
     func_0208cc78((UnkStruct_02074ad4 *) a, 10);
     if (func_0208c1e0_inline2(&d)) {

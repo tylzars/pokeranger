@@ -33,7 +33,9 @@ public:
 struct UnkStruct_0208802cC {
     /* 00 */ u8 mUnk_00[4];
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06[0x56];
+    /* 06 */ u8 mUnk_06[0x16];
+    /* 1c */ u8 mUnk_1c;
+    /* 1d */ u8 mUnk_1d[0x3f];
 };
 
 struct UnkStruct_020e89dc {
