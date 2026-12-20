@@ -5744,3 +5744,5 @@ alias func_ov015_0210a640 _Z19func_ov015_0210a640v 0
 alias func_ov015_0210a648 _Z19func_ov015_0210a648v 0
 alias func_ov015_0210a660 _Z19func_ov015_0210a660v 0
 alias func_ov015_0210a664 _Z19func_ov015_0210a664v 0
+
+alias func_ov014_020fbf08 _ZN18UnkStruct_020fc49819func_ov014_020fbf08Ej 0

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/unk_types.h"
+#include "main/code_0202ba08.h"
 
 class UnkStruct_0206fdb4;
 
@@ -17,19 +18,23 @@ public:
     virtual ~UnkStruct_020fc498();
     virtual UnkStruct_0201e8d0B * func_v118();
     virtual void func_v119();
+    void func_ov014_020fbf08(u32 a);
 
     /* 0034 */ u8 pad_0034[0x4468];
     /* 449c */ u8 mUnk_449c;
     /* 449d */ u8 pad_449d[0x3];
     /* 44a0 */ void *mUnk_44a0;
     /* 44a4 */ u16 mUnk_44a4;
-    /* 44a6 */ u8 pad_44a6[0x562e];
+    /* 44a6 */ u8 pad_44a6[0x4e2e];
+    /* 92d4 */ u8 mUnk_92d4;
+    /* 92d5 */ u8 pad_92d5[0x7ff];
     /* 9ad4 */ void *mUnk_9ad4;
     /* 9ad8 */ void *mUnk_9ad8;
     /* 9adc */ void *mUnk_9adc;
     /* 9ae0 */ void *mUnk_9ae0;
     /* 9ae4 */ void *mUnk_9ae4;
-    /* 9ae8 */ u8 pad_9ae8[0xa0];
+    /* 9ae8 */ u8 pad_9ae8[0x78];
+    /* 9b60 */ Unk0202ba08 mUnk_9b60;
     /* 9b88 */ s32 mUnk_9b88;
     /* 9b8c */ void *mUnk_9b8c;
     /* 9b90 */ void *mUnk_9b90;
