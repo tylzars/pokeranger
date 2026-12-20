@@ -4013,7 +4013,10 @@ public:
 
     /* 0042 */ u8 pad_0042[0x2082];
     /* 20c4 */ Unk02096248 mUnk_20c4;
-    /* 20e8 */ u8 pad_20e8[0x242e];
+    /* 20e8 */ u8 pad_20e8[0x1800];
+    /* 38e8 */ void *mUnk_38e8;
+    /* 38ec */ void *mUnk_38ec;
+    /* 38f0 */ u8 pad_38f0[0xc26];
     /* 4516 */ u8 pad_4516[0x276];
     /* 478c */ s32 mUnk_478c;
     /* 4790 */ u16 mUnk_4790;
@@ -5613,7 +5616,10 @@ typedef struct Unk020f1984 {
     /* 0x040c */ Unk020295fc *mUnk_40c;
     /* 0x0410 */ Unk020295fc *mUnk_410;
     /* 0x0414 */ Unk020295fc *mUnk_414;
-    /* 0x0418 */ u8 pad_0418[0x3820];
+    /* 0x0418 */ u8 pad_0418[0x4];
+    /* 0x041c */ s32 mUnk_041c;
+    /* 0x0420 */ void *mUnk_0420;
+    /* 0x0424 */ u8 pad_0424[0x3814];
     /* 0x3c38 */ u32 mUnk_3c38;
 } Unk020f1984;
 
