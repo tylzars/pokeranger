@@ -1,5 +1,4 @@
 #pragma once
 
 #include "types.h"
-
-s32 func_ov000_02100f84(s32 a);
+#include "ov000/code_02100b68.h"

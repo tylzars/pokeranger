@@ -12,6 +12,7 @@ static inline void func_ov000_020fdf3c_inline(u32 d, s32 c, s32 b, u32 a, u32 e)
 class UnkStruct_02101820 {
 public:
     UnkStruct_02101820();
+    virtual void func_v0(s32 a);
     virtual ~UnkStruct_02101820();
 
     /* 04 */ u8 pad_04[0x4d];

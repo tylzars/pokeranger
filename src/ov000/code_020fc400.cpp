@@ -44,6 +44,7 @@
 #include "main/code_020a2fb4.h"
 #include "main/code_02063534.h"
 #include "main/code_0201ce4c.h"
+#include "ov000/code_020ff6f0.h"
 
 void func_ov000_020fcb50(s32 a, s32 b) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
@@ -71,7 +72,7 @@ void UnkStruct_020fdb7c::func_ov000_020fca8c() {
     if (mUnk_0e != 0) {
         u32 x = mUnk_08 % 0xc6c;
         if (x < 0x12c) {
-            func_ov000_021005d0(mUnk_00);
+            func_ov000_021005d0(mUnk_00, x);
         } else if (x < 0x168) {
             func_ov000_020fcb50(0, 0x1000);
         } else {
