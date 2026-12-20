@@ -5917,3 +5917,11 @@ alias func_ov014_020fbfe0 _ZN18UnkStruct_020fc49819func_ov014_020fbfe0Ev 0
 alias func_ov014_020fc03c _ZN18UnkStruct_020fc49819func_ov014_020fc03cEv 0
 
 alias func_ov010_020fa54c _ZN18UnkStruct_020fa4acC1Ev 0
+
+alias func_ov015_021096bc _Z19func_ov015_021096bcPt 0
+alias func_ov015_02109f48 _Z19func_ov015_02109f48Pt 0
+alias func_ov015_0210a1e0 _Z19func_ov015_0210a1e0P11Unk0210a1e0 0
+alias func_ov015_0210a514 _Z19func_ov015_0210a514v 0
+alias func_ov015_0210a51c _Z19func_ov015_0210a51cv 0
+
+alias func_ov008_020facb0 _ZN18UnkStruct_020fae889func_v118Ev 0
