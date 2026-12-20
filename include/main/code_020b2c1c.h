@@ -29,7 +29,7 @@ u8 func_020b2d58(Unk020f4fd8 *a, s32 b, void *c, s32 d, ...);
 void func_020b2dec(Unk020f4fd8 *a, u32 b);
 void func_020b2e10(Unk020f4fd8 *a);
 Unk020f4fd8 *func_020b2e34(Unk020f4fd8 *a);
-void func_020b2e54();
+void func_020b2e54(void *a);
 void *func_020b2e8c(void *a, void *b, const char *c, u32 d, ...);
 s32 func_020b2ed4(Unk020b4178 *a);
 s32 func_020b2f34(Unk020b4178 *a, Unk020b3d7c *b, s32 c, u8 d, ...);

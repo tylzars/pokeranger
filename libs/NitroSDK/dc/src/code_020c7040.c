@@ -8,6 +8,7 @@
 #include "code_020c9fb8.h"
 #include "main/code_0209ade8.h"
 #include "card_backup_identify_and_requests.h"
+#include "code_020cfc70.h"
 #include "decompression_context_and_init.h"
 #include "model_texture_bind_2.h"
 

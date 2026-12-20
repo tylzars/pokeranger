@@ -2,6 +2,7 @@
 #include "main/code_020b2c1c.h"
 #include "code_020c7d94.h"
 #include "cpu_copy_fill_2.h"
+#include "code_020cf220.h"
 
 #pragma thumb on
 #pragma optimization_level 0

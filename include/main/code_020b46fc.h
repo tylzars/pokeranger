@@ -32,8 +32,6 @@ extern s32 data_020f4ff4;
 
 extern "C" {
 s32 _u32_div_f(s32 a, s32 b);
-u32 func_020cddc0(u32 a, s32 *b);
-u32 func_020ce440(u32 *a);
 void DC_FlushRange(const void *a, u32 b);
 s32 _ll_udiv(u64 a, u64 b);
 u64 func_020d8bb4(u64 a, u64 b);

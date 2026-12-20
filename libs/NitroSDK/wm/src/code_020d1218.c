@@ -1,8 +1,8 @@
 #include "code_020d1218.h"
+#include "code_020cf220.h"
 
 void OS_GetMacAddress(void *macAddress);
 extern u32 tgid_bak;
-s32 func_020cf2f4(void *time);
 void RTC_Init(void);
 s32 func_020d1038(void *wmSysBuf, u16 dmaNo, u32 bufSize);
 extern WMArm9Buf *wm9buf;

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "sound_archive_load.h"
+#include "code_020cf55c.h"
 
 typedef struct Unk020cfc5c {
     /* 00 */ s32 mUnk_00;
@@ -30,7 +31,7 @@ typedef struct CARDiCommon {
     /* 008 */ volatile s32 mLockOwner;
     /* 00c */ volatile s32 mLockRef;
     /* 010 */ u16 mLockQueue;
-    /* 012 */ u8 pad_012[2];
+    /* 012 */ u8 mUnk_012[2];
     /* 014 */ u32 mLockTarget;
     /* 018 */ u8 *mSrc;
     /* 01c */ u8 *mDst;
@@ -46,9 +47,9 @@ typedef struct CARDiCommon {
     /* 0d4 */ OSThread *mCurTh;
     /* 0d8 */ s32 mPriority;
     /* 0dc */ u16 mBusyQ;
-    /* 0de */ u8 pad_0de[2];
+    /* 0de */ u8 mUnk_0de[2];
     /* 0e0 */ vu32 mFlag;
-    /* 0e4 */ u8 pad_0e4[0x1c];
+    /* 0e4 */ u8 mUnk_0e4[0x1c];
     /* 100 */ u8 mBackupCachePageBuf[0x100];
 } CARDiCommon;
 
@@ -63,15 +64,6 @@ extern "C" {
 #endif
 
 u32 CARD_GetBackupTotalSize(void);
-void func_020cfaf4(void);
-void func_020cf57c(u32 a);
-void func_020cf56c(u32 a);
-u32 func_020cfb00(u32 a);
-u32 func_020cf5e0(void);
-u32 func_020cf5cc(void);
-void func_020cff10(void);
-u32 func_020cfc48(void *a);
-u32 func_020cfc70(u32 a, u32 b, u32 c, void (*d)(void), u32 e, u32 f, u32 g, u32 h, u32 i);
 
 #ifdef __cplusplus
 }

@@ -3,6 +3,7 @@
 #include "code_020cc0bc.h"
 #include "code_020caef8.h"
 #include "code_020cb358.h"
+#include "code_020cfc70.h"
 
 extern FSArchive fsi_arc_rom;
 s32 FSi_EmptyArchiveProc(FSFile *file, u32 command);

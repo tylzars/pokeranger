@@ -76,7 +76,6 @@ extern u32 data_020f4fe0;
 
 extern "C" {
 u32 GetCRC16(u32 a, void *b, u32 c);
-s32 func_020cf220(s32 *a, s32 *b);
 }
 
 u32 func_020b3c74(void *a);

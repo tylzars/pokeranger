@@ -5514,7 +5514,7 @@ alias func_020b2d58 _Z13func_020b2d58P11Unk020f4fd8iPviz 0
 alias func_020b2dec _Z13func_020b2decP11Unk020f4fd8j 0
 alias func_020b2e10 _Z13func_020b2e10P11Unk020f4fd8 0
 alias func_020b2e34 _Z13func_020b2e34P11Unk020f4fd8 0
-alias func_020b2e54 _Z13func_020b2e54v 0
+alias func_020b2e54 _Z13func_020b2e54Pv 0
 alias func_020b2e8c _Z13func_020b2e8cPvS_PKcjz 0
 alias func_020b2ed4 _Z13func_020b2ed4P11Unk020b4178 0
 alias func_020b2f34 _Z13func_020b2f34P11Unk020b4178P11Unk020b3d7cihz 0

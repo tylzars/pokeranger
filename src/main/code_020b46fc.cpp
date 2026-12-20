@@ -8,6 +8,8 @@
 #include "main/code_02000b88.h"
 #include "main/code_020b0be8.h"
 #include "code_020cbe54.h"
+#include "code_020cddc0.h"
+#include "code_020ce440.h"
 
 #pragma thumb on
 #pragma optimization_level 0

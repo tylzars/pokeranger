@@ -4,6 +4,9 @@
 #include "main/code_0209b7a8.h"
 #include "main/code_020569d0.h"
 #include "card_backup_identify_and_requests.h"
+#include "code_020cf5cc.h"
+#include "code_020cf694.h"
+#include "code_020cfc70.h"
 #include "main/code_020b3b5c.h"
 #include "main/code_02000b88.h"
 
@@ -657,7 +660,7 @@ static inline void func_020b2e54_inline(Unk020f4fd8 *p) {
     }
 }
 
-void func_020b2e54() {
+void func_020b2e54(void *a) {
     func_020cf56c(data_020f4fd8->mUnk_04);
     data_020f4fd8->mUnk_06 &= ~1;
     func_020b2e54_inline(data_020f4fd8);
