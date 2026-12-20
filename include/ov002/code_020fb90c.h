@@ -4,6 +4,7 @@
 #include "main/code_0209b244.h"
 #include "main/code_020a7828.h"
 #include "main/code_0201f150.h"
+#include "main/code_02092d04.h"
 
 struct Unk02003260C;
 struct Unk02014c24;
@@ -342,16 +343,18 @@ struct Unk020fb90c {
     /* 48a */ u16 mUnk_48a;
     /* 48c */ Unk020fb90cB mUnk_48c[6];
     /* 4d4 */ s32 mUnk_4d4;
-    /* 4d8 */ u8 pad_4d8[0x4];
+    /* 4d8 */ Unk02092d04 *mUnk_4d8;
     /* 4dc */ u8 mUnk_4dc;
-    /* 4dd */ u8 pad_4dd[0x3];
+    /* 4dd */ u8 mUnk_4dd;
+    /* 4de */ u8 mUnk_4de;
+    /* 4df */ u8 mUnk_4df;
     /* 4e0 */ s32 mUnk_4e0;
     /* 4e4 */ s32 mUnk_4e4;
     /* 4e8 */ s32 mUnk_4e8;
     /* 4ec */ s32 mUnk_4ec;
     /* 4f0 */ s32 mUnk_4f0;
     /* 4f4 */ Unk020fb90cG mUnk_4f4[2];
-    /* 574 */ u8 pad_574[0xc];
+    /* 574 */ Vec3 mUnk_574;
     /* 580 */ s32 mUnk_580;
     /* 584 */ s32 mUnk_584;
     /* 588 */ s32 mUnk_588;

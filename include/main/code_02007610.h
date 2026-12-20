@@ -11,7 +11,7 @@ void func_020076c0(Unk02003260G *a, s32 b);
 s32 func_020076f8(Unk02003260G *a);
 s32 func_02007708(Unk02003260G *a);
 void func_02007718(Unk02003260G *a);
-void func_02007728(Unk02003260G *a);
+s32 func_02007728(Unk02003260G *a);
 s32 func_02007738(Unk02003260G *a);
 void func_02007748(Unk02003260G *a, s32 b, s32 c, s32 d);
 void func_02007754(Unk02003260G *a);

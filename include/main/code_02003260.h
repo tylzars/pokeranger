@@ -314,7 +314,7 @@ public:
     virtual void vfunc_14();
     virtual void vfunc_18();
     virtual void vfunc_1c(s32 a);
-    virtual void vfunc_20();
+    virtual void vfunc_20(s32 a);
     virtual void vfunc_24();
     virtual Vec3 vfunc_28(Vec3 *a);
     virtual void vfunc_2c();
@@ -430,7 +430,8 @@ struct Unk02003260C {
     /* 0x354 */ Unk02058450M *mUnk_354;
     /* 0x358 */ u8 pad_358[0x5c];
     /* 0x3b4 */ u8 mUnk_3b4;
-    /* 0x3b5 */ u8 pad_3b5[0x156b];
+    /* 0x3b5 */ u8 mUnk_3b5;
+    /* 0x3b6 */ u8 pad_3b6[0x156a];
     /* 0x1920 */ Unk02003260G mUnk_1920;
     /* 0x1928 */ u8 pad_1928[0x78];
     /* 0x19a0 */ Unk02003260A *mUnk_19a0;
@@ -488,7 +489,7 @@ struct Unk02003260A {
     virtual void vfunc_58();
     virtual void vfunc_5c();
     virtual s32 vfunc_60();
-    virtual void vfunc_64();
+    virtual s32 vfunc_64();
     virtual s32 vfunc_68(s32 a, s32 b, s32 c);
     virtual void vfunc_6c(s32 a, s32 b, s32 c);
     virtual void vfunc_70();

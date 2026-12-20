@@ -61,8 +61,8 @@ void func_02007718(Unk02003260G *a) {
     a->mUnk_00->vfunc_70();
 }
 
-void func_02007728(Unk02003260G *a) {
-    a->mUnk_00->vfunc_64();
+s32 func_02007728(Unk02003260G *a) {
+    return a->mUnk_00->vfunc_64();
 }
 
 s32 func_02007738(Unk02003260G *a) {

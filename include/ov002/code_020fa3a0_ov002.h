@@ -5,6 +5,7 @@
 #include "main/code_02046e3c.h"
 #include "main/code_02053f40.h"
 #include "main/code_02096248.h"
+#include "main/code_020b7ac8.h"
 
 struct Unk02003260A;
 struct Unk02007048;
@@ -45,13 +46,6 @@ struct Unk0210b9d8D {
     /* 09 */ u8 mUnk_09;
 };
 
-class Unk020fb560B {
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08(s32 a);
-};
-
 class UnkStruct_020fb560 : public Unk02003260G {
 public:
     void func_ov002_020fb560();
@@ -66,7 +60,7 @@ public:
     /* 1c */ Vec3 mUnk_1c;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ Unk020fb560B mUnk_30;
+    /* 30 */ UnkStruct_020b7ac8 mUnk_30;
 };
 
 class UnkStruct_020fb778 {

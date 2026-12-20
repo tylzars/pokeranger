@@ -200,7 +200,7 @@ void UnkStruct_020fb560::func_ov002_020fb560() {
         return;
     }
     if (mUnk_0a == 0 && mUnk_0c == 1) {
-        mUnk_30.vfunc_08(47);
+        mUnk_30.func_v2(47);
     }
     v0.z = 0;
     v0.y = 0;
