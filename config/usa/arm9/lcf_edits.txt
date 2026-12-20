@@ -5608,3 +5608,7 @@ alias func_020db2bc _ZN18UnkStruct_020db2acD0Ev 0
 alias func_020db2dc _ZN18UnkStruct_020db2acD1Ev 0
 
 alias _ZN11Unk0201f034C2Ev _ZN11Unk0201f034C1Ev 0
+
+alias _Z19func_ov001_020fcf98P19UnkStruct_020fb6ccCiiiiii func_ov001_020fcf98 0
+alias _Z19func_ov001_020fd128P19UnkStruct_020fb6ccCiiii func_ov001_020fd128 0
+alias _Z19func_ov001_020feaf0j func_ov001_020feaf0 0
