@@ -246,7 +246,7 @@ public:
     UnkStruct_020fbf4c();
     virtual ~UnkStruct_020fbf4c();
     virtual UnkStruct_0201e8d0B * func_v118();
-    virtual s32 func_v119(s32 a, s32 b, s32 c);
+    virtual void func_v119();
 
     /* 0034 */ u8 pad_0034[0x58];
     /* 008c */ void *mUnk_008c;

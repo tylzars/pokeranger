@@ -14,7 +14,7 @@ public:
     UnkStruct_020fa8b4();
     virtual ~UnkStruct_020fa8b4();
     virtual UnkStruct_0201e8d0B * func_v118();
-    virtual s32 func_v119(s32 a, s32 b, s32 c);
+    virtual void func_v119();
 
     /* 034 */ s32 mUnk_034;
     /* 038 */ s32 mUnk_038;

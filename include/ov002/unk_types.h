@@ -165,7 +165,7 @@ public:
     virtual void func_v115(s32 a);
     virtual ~UnkStruct_0210b9d8();
     virtual UnkStruct_0201e8d0B * func_v118();
-    virtual s32 func_v119(s32 a, s32 b, s32 c);
+    virtual void func_v119();
     virtual s32 func_v120(s32 a);
     virtual s32 func_v121(s32 a, s32 b);
     virtual s32 func_v122(s32 a);
