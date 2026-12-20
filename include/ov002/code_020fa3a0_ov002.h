@@ -58,12 +58,6 @@
 
 // Declared here until the code that defines them is added.
 s32 func_ov002_02106d04(Unk020fb90c *a, s32 b);
-s32 func_ov002_020fe558(Unk020fb90c *a, s32 b);
-s32 func_ov002_020fe510(Unk020fb90c *a, s32 b);
-s32 func_ov002_020fe4ec(Unk020fb90c *a, s32 b);
-s32 func_ov002_020fe5c0(Unk020fb90c *a, s32 b);
-s32 func_ov002_020fe5a0(Unk020fb90c *a);
-s32 func_ov002_020fe580(Unk020fb90c *a, s32 b);
 
 extern u8 data_ov002_0210c884[];
 extern u8 data_ov002_0210c894[];

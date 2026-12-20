@@ -1,6 +1,7 @@
 #include "ov002/code_020fa3a0_ov002.h"
 #include "ov002/code_020fb90c.h"
 #include "ov002/code_020ff9c8.h"
+#include "main/code_02007818.h"
 
 static inline s32 func_ov002_020fae10_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
@@ -808,16 +809,16 @@ void UnkStruct_0210b9d8::func_ov002_020fa524(s32 a, s32 b) {
     p->mUnk_62c = b;
 }
 
-s32 UnkStruct_0210b9d8::func_ov002_020fa50c(s32 a, s32 b) {
-    return func_ov002_020fe580(mUnk_bfa4[a], b);
+void UnkStruct_0210b9d8::func_ov002_020fa50c(s32 a, s32 b) {
+    mUnk_bfa4[a]->func_ov002_020fe580(b);
 }
 
 s32 UnkStruct_0210b9d8::func_ov002_020fa4f8(s32 a) {
-    return func_ov002_020fe5a0(mUnk_bfa4[a]);
+    return mUnk_bfa4[a]->func_ov002_020fe5a0();
 }
 
-s32 UnkStruct_0210b9d8::func_ov002_020fa4e0(s32 a, s32 b) {
-    return func_ov002_020fe5c0(mUnk_bfa4[a], b);
+void UnkStruct_0210b9d8::func_ov002_020fa4e0(s32 a, s32 b) {
+    mUnk_bfa4[a]->func_ov002_020fe5c0(b);
 }
 
 u8 *UnkStruct_0210b9d8::func_ov002_020fa4c8(s32 a) {
@@ -849,15 +850,15 @@ void UnkStruct_0210b9d8::func_ov002_020fa454() {
 }
 
 s32 UnkStruct_0210b9d8::func_ov002_020fa444(s32 a) {
-    return func_ov002_020fe4ec(mUnk_bfa4[0], a);
+    return mUnk_bfa4[0]->func_ov002_020fe4ec(a);
 }
 
 s32 UnkStruct_0210b9d8::func_ov002_020fa434(s32 a) {
-    return func_ov002_020fe510(mUnk_bfa4[0], a);
+    return mUnk_bfa4[0]->func_ov002_020fe510(a);
 }
 
 s32 UnkStruct_0210b9d8::func_ov002_020fa424(s32 a) {
-    return func_ov002_020fe558(mUnk_bfa4[0], a);
+    return mUnk_bfa4[0]->func_ov002_020fe558(a);
 }
 
 s32 UnkStruct_0210b9d8::func_ov002_020fa40c(s32 a, s32 b) {

@@ -105,7 +105,10 @@ struct Unk020519ccM {
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
     /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c[0x8];
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 pad_0e[0x2];
+    /* 10 */ s32 mUnk_10;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
     /* 18 */ u16 mUnk_18;

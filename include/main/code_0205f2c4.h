@@ -9,6 +9,11 @@ struct Unk0205ed84H;
 class Unk020519ccC;
 class UnkStruct_020519cc;
 
+struct Unk0205f2c4J {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
 struct Unk0205f2c4B {
     /* 00 */ UnkStruct_020519cc *mUnk_00;
     /* 04 */ Unk020b63a0 mUnk_04;
@@ -160,4 +165,4 @@ Unk0205ed84H *func_0205f2c4();
 void func_0205f2cc(Unk020519ccC *a);
 void func_0205f37c(Unk020519ccC *a);
 void func_0205f42c(Unk020519ccC *a);
-void func_0205f4e0(Unk020519ccC *a, Vec3 *b);
+void func_0205f4e0(Unk020519ccC *a, Unk0205f2c4J *b);

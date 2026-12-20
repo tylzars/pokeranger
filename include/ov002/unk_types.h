@@ -299,9 +299,9 @@ public:
     u8 *func_ov002_020fa498(s32 a);
     u8 func_ov002_020fa4b0(s32 a);
     u8 *func_ov002_020fa4c8(s32 a);
-    s32 func_ov002_020fa4e0(s32 a, s32 b);
+    void func_ov002_020fa4e0(s32 a, s32 b);
     s32 func_ov002_020fa4f8(s32 a);
-    s32 func_ov002_020fa50c(s32 a, s32 b);
+    void func_ov002_020fa50c(s32 a, s32 b);
     void func_ov002_020fa524(s32 a, s32 b);
     void func_ov002_020fa544(s32 a, u8 b);
     void func_ov002_020fa564(s32 a, s32 b, u8 c);

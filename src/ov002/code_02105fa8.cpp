@@ -243,7 +243,7 @@ void func_ov002_021063cc(Unk020fb90c *a) {
         func_0204ff28(a->mUnk_1cC, 0x7fff, 10);
         func_ov002_021080ac(a->mUnk_00, 0, 0);
         a->mUnk_00->func_v0((&data_020f18ac->mUnk_56e8)[a->mUnk_0c], 1);
-        func_ov002_020fe4a4(a, 1);
+        a->func_ov002_020fe4a4(1);
         func_0201e754(OFFSET_PTR(Unk0201e754, data_020f18c8, 8));
         func_0201e590(OFFSET_PTR(Unk0201e754, data_020f18c8, 8), 3);
         func_0201e590(OFFSET_PTR(Unk0201e754, data_020f18c8, 8), 2);

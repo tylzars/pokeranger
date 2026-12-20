@@ -484,7 +484,7 @@ s32 func_ov002_020fbdac(Unk020fb90c *a) {
                     f = 0;
                 }
                 if (f != 0) {
-                    func_ov002_020febf0(a, i);
+                    a->func_ov002_020febf0(i);
                     return 1;
                 }
                 r = func_ov002_020fbf24(a, v1, k2);

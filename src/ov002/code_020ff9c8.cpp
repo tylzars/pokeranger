@@ -180,7 +180,7 @@ void func_ov002_020ffe4c(Unk020fb90c *a, Vec3 *b, void *c, u8 d) {
     if (d != 0) {
         a->mUnk_1f2 = 1;
     }
-    if (func_ov002_020fe738(a) != 0) {
+    if (a->func_ov002_020fe738() != 0) {
         a->mUnk_215 = 1;
         a->mUnk_213 = 1;
     }
@@ -308,7 +308,7 @@ void func_ov002_020ff9c8(Unk020fb90c *a) {
     s32 i;
     Unk02003260A *t = 0;
     func_020644a0(func_02064494(), 1);
-    a->mUnk_1d8 = func_ov002_020fed34(a);
+    a->mUnk_1d8 = a->func_ov002_020fed34();
     switch (a->mUnk_210) {
         case 0:
             b.mUnk_00 = 0;

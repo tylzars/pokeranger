@@ -13,6 +13,7 @@
 #include "main/code_02092d04.h"
 #include "main/code_0201950c.h"
 #include "main/code_02020478.h"
+#include "main/code_02007818.h"
 
 #pragma thumb on
 

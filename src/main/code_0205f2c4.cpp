@@ -72,12 +72,12 @@ void func_0205f42c(Unk020519ccC *a) {
 
 // non-matching: size, frame: 4 bytes smaller (0x38 vs 0x3c); the frame is sp #4, not sp #12; the stores of the two
 // loaded words at sp+0 and sp+4 and the reload of the second are missing; 10 words differ
-void func_0205f4e0(Unk020519ccC *a, Vec3 *b) {
+void func_0205f4e0(Unk020519ccC *a, Unk0205f2c4J *b) {
     func_0205ff30(&a->mUnk_03c4);
     a->mUnk_03c4.mUnk_11 = 0;
     Vec3 v;
-    v.x = b->x;
-    v.y = b->y;
+    v.x = b->mUnk_00;
+    v.y = b->mUnk_04;
     a->mUnk_03c4.mUnk_14 = v.x;
     a->mUnk_03c4.mUnk_18 = v.y;
 }

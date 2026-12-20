@@ -1,4 +1,5 @@
 #include "main/code_02017fd0.h"
+#include "main/code_02007818.h"
 
 void func_02017fd0(Unk02017fd0 *a) {
     a->mUnk_00 = 0;

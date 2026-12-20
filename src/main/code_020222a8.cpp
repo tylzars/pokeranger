@@ -15,6 +15,7 @@
 #include "fixed_vector_math.h"
 #include "main/code_02026444.h"
 #include "main/code_02026f58.h"
+#include "main/code_02007818.h"
 
 #pragma thumb off
 

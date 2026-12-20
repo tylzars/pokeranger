@@ -9,6 +9,7 @@
 #include "main/code_0203a618.h"
 #include "main/code_0203e81c.h"
 #include "main/code_02042e7c.h"
+#include "main/code_02007818.h"
 
 UnkStruct_020346f0 *UnkStruct_020346f0::func_02031034() {
     UnkStruct_020346f0 *p;

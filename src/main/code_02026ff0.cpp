@@ -1,5 +1,6 @@
 #include "main/code_02026ff0.h"
 #include "main/code_02022808.h"
+#include "main/code_02007818.h"
 
 void func_02026ff0(Unk02022808 *a, void *b) {
     s32 i;

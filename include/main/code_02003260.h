@@ -457,6 +457,8 @@ struct Unk02003260C {
     /* 0x1ae8 */ Unk0204fc00B *mUnk_1ae8;
 };
 
+class UnkStruct_02007bc4;
+
 struct Unk02003260A {
     virtual void vfunc_00();
     virtual void vfunc_04();
@@ -482,7 +484,7 @@ struct Unk02003260A {
     virtual void vfunc_54();
     virtual void vfunc_58();
     virtual void vfunc_5c();
-    virtual void vfunc_60();
+    virtual s32 vfunc_60();
     virtual void vfunc_64();
     virtual s32 vfunc_68(s32 a, s32 b, s32 c);
     virtual void vfunc_6c(s32 a, s32 b, s32 c);
@@ -491,7 +493,7 @@ struct Unk02003260A {
     virtual s32 vfunc_78();
     virtual void vfunc_7c();
     virtual void vfunc_80();
-    virtual void vfunc_84();
+    virtual s32 vfunc_84();
     virtual void vfunc_88();
     virtual void vfunc_8c();
     virtual s32 vfunc_90();
@@ -521,7 +523,7 @@ struct Unk02003260A {
     virtual void vfunc_f0();
     virtual void vfunc_f4();
     virtual void vfunc_f8();
-    virtual void vfunc_fc();
+    virtual void vfunc_fc(UnkStruct_02007bc4 *a, Vec3 *b);
     virtual void vfunc_100();
     virtual void vfunc_104();
     virtual void vfunc_108();
@@ -1025,7 +1027,6 @@ s32 func_02003e48(Unk02003260A *a);
 // callees without a header yet
 s32 func_02007818(void *a);
 Vec3 *func_020077c8(Unk02003260G *a);
-void func_02007830(Unk02003260G *a, Unk02003260A *b);
 Vec3 *func_020b141c(Vec3 *a, Vec3 *b);
 void func_020b20b0(void *a);
 void func_020b20cc(void *a);
