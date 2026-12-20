@@ -5,16 +5,32 @@
     .bss        start:0x021083e0 end:0x02108400 kind:bss align:32
 
 // provisional: file name and boundaries
+src/ov013/code_020fa3a0_ov013.cpp:
+    .text       start:0x020fa3a0 end:0x020fa420
+
+// provisional: file name and boundaries
 src/ov013/code_020fa420.cpp:
     .text       start:0x020fa420 end:0x020fa440
+
+// provisional: file name and boundaries
+src/ov013/code_020fa440.cpp:
+    .text       start:0x020fa440 end:0x020fa55c
 
 // provisional: file name and boundaries
 src/ov013/code_020fa55c.cpp:
     .text       start:0x020fa55c end:0x020fa598
 
 // provisional: file name and boundaries
+src/ov013/code_020fa598.cpp:
+    .text       start:0x020fa598 end:0x020fac8c
+
+// provisional: file name and boundaries
 src/ov013/code_020fac8c.cpp:
     .text       start:0x020fac8c end:0x020faeec
+
+// provisional: file name and boundaries
+src/ov013/code_020faeec.cpp:
+    .text       start:0x020faeec end:0x020faf54
 
 // provisional: file name and boundaries
 src/ov013/code_020faf54.cpp:
@@ -23,6 +39,10 @@ src/ov013/code_020faf54.cpp:
 // provisional: file name and boundaries
 src/ov013/code_020fafb4.cpp:
     .text       start:0x020fafb4 end:0x020faff0
+
+// provisional: file name and boundaries
+src/ov013/code_020faff0.cpp:
+    .text       start:0x020faff0 end:0x020fb840
 
 // provisional: file name and boundaries
 src/ov013/code_020fb840.cpp:
@@ -39,6 +59,10 @@ src/ov013/code_020fc504.cpp:
 // provisional: file name and boundaries
 src/ov013/code_020fcb10.cpp:
     .text       start:0x020fcb10 end:0x020fd164
+
+// provisional: file name and boundaries
+src/ov013/code_020fd164.cpp:
+    .text       start:0x020fd164 end:0x020fd4c4
 
 // provisional: file name and boundaries
 src/ov013/code_020feab8.cpp:
