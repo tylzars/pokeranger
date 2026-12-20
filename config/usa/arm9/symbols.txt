@@ -5181,8 +5181,8 @@ func_020b9f68 kind:function(arm,size=0x15c) addr:0x020b9f68
 func_020ba0c4 kind:function(arm,size=0x5c) addr:0x020ba0c4
 func_020ba120 kind:function(arm,size=0x34) addr:0x020ba120
 func_020ba154 kind:function(arm,size=0x5a0) addr:0x020ba154
-func_020ba6f4 kind:function(arm,size=0x118) addr:0x020ba6f4
-func_020ba80c kind:function(arm,size=0xc) addr:0x020ba80c
+func_020ba6f4 kind:function(arm,size=0x124) addr:0x020ba6f4
+.L_020ba80c kind:label(arm) addr:0x020ba80c
 func_020ba818 kind:function(arm,size=0x100) addr:0x020ba818
 func_020ba918 kind:function(arm,size=0x144) addr:0x020ba918
 func_020baa5c kind:function(arm,size=0x164) addr:0x020baa5c
