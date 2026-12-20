@@ -10,6 +10,7 @@ public:
     UnkStruct_02096d18();
     ~UnkStruct_02096d18();
 
+    /* 074 */ u8 pad_074[0x4b0];
     /* 524 */ Unk020f4fd0 mUnk_524;
     /* 528 */ u8 mUnk_528;
     /* 529 */ u8 pad_529[0x3];
