@@ -24,9 +24,6 @@ static inline Vec3 func_0200e164_inline(UnkStruct_02007bc4 *a) {
     return e;
 }
 
-// non-matching: frame: the two Vec3 locals of each of the four ldm/stm blocks alternate at +28, +40, +52, ... where the
-// other has the four field-wise copies at +28 to +64 and the four ldm/stm copies at +76 to +112; 40 words differ, sp
-// offsets only
 s32 func_0200e164(UnkStruct_02007bc4 *a, s32 b) {
     s32 r = 0;
     switch (b) {
@@ -81,11 +78,8 @@ s32 func_0200e164(UnkStruct_02007bc4 *a, s32 b) {
             break;
         }
         case 46: {
-            Vec3 f1 = func_0200e164_inline(a);
             Vec3 g1;
-            g1.x = f1.x;
-            g1.y = f1.y;
-            g1.z = f1.z;
+            g1 = func_0200e164_inline(a);
             func_020b13b4(&g1, -((a->mUnk_62c->mUnk_a8 << 12) / 100));
             g1.y = (a->mUnk_62c->mUnk_aa << 9) / 60;
             func_0200f9dc(a, &g1, (a->mUnk_62c->mUnk_ac << 9) / 3600);
@@ -94,11 +88,8 @@ s32 func_0200e164(UnkStruct_02007bc4 *a, s32 b) {
             break;
         }
         case 49: {
-            Vec3 f2 = func_0200e164_inline(a);
             Vec3 g2;
-            g2.x = f2.x;
-            g2.y = f2.y;
-            g2.z = f2.z;
+            g2 = func_0200e164_inline(a);
             func_020b13b4(&g2, -((a->mUnk_62c->mUnk_9c << 12) / 100));
             g2.y = (a->mUnk_62c->mUnk_9e << 9) / 60;
             func_0200f6fc(a, &g2);
@@ -107,11 +98,8 @@ s32 func_0200e164(UnkStruct_02007bc4 *a, s32 b) {
             break;
         }
         case 48: {
-            Vec3 f3 = func_0200e164_inline(a);
             Vec3 g3;
-            g3.x = f3.x;
-            g3.y = f3.y;
-            g3.z = f3.z;
+            g3 = func_0200e164_inline(a);
             func_020b13b4(&g3, -((a->mUnk_62c->mUnk_90 << 12) / 100));
             g3.y = (a->mUnk_62c->mUnk_92 << 9) / 60;
             func_0200f7e0(a, &g3);
@@ -120,11 +108,8 @@ s32 func_0200e164(UnkStruct_02007bc4 *a, s32 b) {
             break;
         }
         case 50: {
-            Vec3 f4 = func_0200e164_inline(a);
             Vec3 g4;
-            g4.x = f4.x;
-            g4.y = f4.y;
-            g4.z = f4.z;
+            g4 = func_0200e164_inline(a);
             func_020b13b4(&g4, -409);
             g4.y = 0x300;
             func_0200f628(a, &g4);

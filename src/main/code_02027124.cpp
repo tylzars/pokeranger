@@ -197,7 +197,8 @@ void func_020273bc(Unk02022808 *a, s32 b, s32 c, s32 d) {
     }
 }
 
-// non-matching: regs, order: the loop counter is in r5 against r4, and the temporaries are shifted by one register
+// non-matching: regs, order: the loop counter is r4 and the products land in r0 (muls r0, r7) vs counter r5 and muls
+// r4, r0; the later temporaries r7, r5, r6 vs r4, r6, r7
 void func_02027274(Unk02022808 *a, Vec3 *b) {
     Vec3 v;
     s16 c;

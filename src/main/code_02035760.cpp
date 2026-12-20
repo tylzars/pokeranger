@@ -18,17 +18,14 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: 100-byte frame, not 108; the Vec3 loaded from the call result at case 1 is read word by
-// word, not copied with ldmia/stmia; 24 bytes smaller
+// non-matching: size, frame: sub sp #100 vs #108; the Vec3 locals k, k2, k3 sit at +80 and up vs +12, +24, +36; 16
+// bytes smaller
 void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
     Vec3 h;
     Vec3 g;
     Vec3 f;
     Vec3 l;
     Vec3 k4;
-    Vec3 k3;
-    Vec3 k2;
-    Vec3 k;
     int c;
     int d;
     int e;
@@ -100,7 +97,7 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
                 d = (data_020f18ac->mUnk_7478 * 500) >> 12;
                 q = &f;
                 func_02040d7c(q, a);
-                k = *q;
+                Vec3 k = *q;
                 g = k;
                 c = func_020414c8(a, &g);
                 h = k;
@@ -152,8 +149,8 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
                 a->mUnk_61a = 30;
             }
             break;
-        case 20:
-            k2 = *a->vfunc_76();
+        case 20: {
+            Vec3 k2 = *a->vfunc_76();
             if (a->mUnk_61c == 0) {
                 a->mUnk_6c8 = a->mUnk_6c8 - 0x199;
             }
@@ -185,8 +182,9 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
             }
             a->vfunc_74(&k2);
             break;
-        case 30:
-            k3 = *a->vfunc_76();
+        }
+        case 30: {
+            Vec3 k3 = *a->vfunc_76();
             a->mUnk_6c8 = a->mUnk_6c8 - 0x199;
             k3.y = k3.y + a->mUnk_6c8;
             if (k3.y <= 0) {
@@ -199,6 +197,7 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
             }
             a->vfunc_74(&k3);
             break;
+        }
         case 31:
             if (func_020020d4(a->mUnk_2a8, a->mUnk_38) != 0) {
                 func_02041724(a, 7);

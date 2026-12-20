@@ -25,9 +25,8 @@ extern u8 data_020e6930[];
 
 #pragma thumb on
 
-// non-matching: size, frame: the placement-new array construction is preceded by cmp r0, #0 / beq.n; the loop over the
-// 15 member pairs scales the index by 8 (lsls) instead of stepping a pointer by 8 against an end pointer; 8 bytes
-// larger
+// non-matching: size, frame: the 15-pair loop steps a pointer by 8 and ends on bne vs a bcc compare; the placement-
+// new array construction has cmp r0, #0 / beq.n vs none; 8 bytes larger
 Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     UnkStruct_020346f0 *a = (UnkStruct_020346f0 *) p;
     Vec3 v;

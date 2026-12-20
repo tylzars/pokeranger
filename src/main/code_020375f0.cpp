@@ -11,9 +11,6 @@
 #include "main/code_0203ea1c.h"
 #include "main/code_020043d8.h"
 
-// non-matching: size: 4 bytes smaller; in the data_020dd88c loop the first member is loaded into r2 and reused (adds
-// r5, r2, #0), not loaded into r0 with a later reload (ldr r0, pool; ldrsh r5, [r0, r2]); all later branch offsets
-// differ by 4
 void func_020375f0(UnkStruct_020346f0 *a, Unk020655e0C *b, int c, Vec3 *d, Vec3 *e) {
     Unk0206a318C k;
     Unk0206a318C l;
@@ -83,7 +80,7 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk020655e0C *b, int c, Vec3 *d, Vec3 
         for (; data_020dd88c[p].mUnk_00 != 0; p++) {
             q += data_020dd88c[p].mUnk_02;
             if (q >= r) {
-                c = data_020dd88c[p].mUnk_00;
+                c = ((Unk020375f0A *) data_020dd88c)[p].mUnk_00;
                 break;
             }
         }
@@ -112,9 +109,6 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk020655e0C *b, int c, Vec3 *d, Vec3 
             Unk0205f51c *s = (Unk0205f51c *) ((u8 *) a->mUnk_2f8 + 0x374);
             if (s != 0) {
                 switch (c) {
-                    case 47:
-                        func_0205f51c(s, &g);
-                        break;
                     case 51:
                         func_0205f588(s, &g);
                         break;
@@ -123,6 +117,9 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk020655e0C *b, int c, Vec3 *d, Vec3 
                         break;
                     case 53:
                         func_0205f5f4(s, &g);
+                        break;
+                    case 47:
+                        func_0205f51c(s, &g);
                         break;
                 }
             }

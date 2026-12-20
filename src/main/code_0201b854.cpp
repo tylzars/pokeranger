@@ -125,14 +125,8 @@ s32 func_0201bc7c(Unk02003260A *a, s32 b, Unk02040018E *c, Vec3 *d) {
     return 0;
 }
 
-// non-matching: size, frame: the 12-byte copies from the members at +0x19ec and +0x19f8 are three ldr/str pairs each,
-// where the disassembly has ldmia/stmia through r3 and r2; sub sp is #108 (#124 in the disassembly); 4 bytes smaller
 Vec3 func_0201bac8(Unk02040018E *a) {
     Vec3 v;
-    Vec3 p;
-    Vec3 q;
-    Vec3 w1;
-    Vec3 w2;
     s32 o1;
     s32 o2;
     s32 v1;
@@ -155,8 +149,10 @@ Vec3 func_0201bac8(Unk02040018E *a) {
         v = func_02050244(a, func_0205687c(a->mUnk_04, 1));
         return v;
     }
-    p = a->mUnk_19ec;
-    q = a->mUnk_19f8;
+    Vec3 p = a->mUnk_19ec;
+    Vec3 q = a->mUnk_19f8;
+    Vec3 w1;
+    Vec3 w2;
     o1 = 0;
     o2 = 0;
     if ((a->mUnk_328 & 1) == 0) {

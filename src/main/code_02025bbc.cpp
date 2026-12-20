@@ -109,17 +109,17 @@ void func_0202601c(Unk02022808 *a) {
     }
 }
 
-// non-matching: size, frame: 4 bytes larger; the value added to the first inner-loop variable is held in fp where the
-// other keeps it at [sp+0x10], stack slots from +0x18 are 8 bytes lower, r5 to r8 hold other values in the inner loop
+// non-matching: frame, regs, order: k lives in fp and sl=j vs k spilled at [sp,#44]; the i-1 and i elements loaded
+// together vs loaded in separate steps; l and m in r7, r6 vs r6, r5
 void func_02025bbc(Unk02022808 *a) {
     s32 z;
-    s32 t;
     s32 u;
+    s32 t;
     s32 p;
     s32 q;
-    s32 v;
     s32 c0;
     s32 c1;
+    s32 v;
     s32 c2;
     s32 c3;
     s32 j;
@@ -129,11 +129,11 @@ void func_02025bbc(Unk02022808 *a) {
     s32 m;
     s32 n;
     s32 o;
-    s32 r;
-    s32 s;
     s32 w;
     s32 x;
     s32 y;
+    s32 r;
+    s32 s;
     s32 b;
     s32 c;
     j = 0;

@@ -58,12 +58,11 @@ void func_02023590(Unk02022808 *a) {
     }
 }
 
-// non-matching: size, frame: 0x24 bytes smaller (sub sp, #68 vs #92); the 12-byte member at offset 0x19ec is loaded by
-// field (ldr at +0x2c, +0x34) where the other side has ldm/stm into a stack slot and two ldr from that slot, and the
-// stores of the zero Vec3 followed by ldm/stm are missing; 51 words
+// non-matching: size, frame: the 12-byte member at offset 0x19ec is loaded by field (ldr at +0x34, +0x3c, +0x44) vs
+// ldm/stm into a stack slot; 4 bytes larger
 void func_020232e0(Unk02022808 *a, s32 b, s32 c, s32 d) {
-    Vec3 v;
     Vec3 v1;
+    Vec3 v;
     Unk0206a318C t1;
     Unk0206a318C t2;
     Unk0206a318C t3;
@@ -73,8 +72,11 @@ void func_020232e0(Unk02022808 *a, s32 b, s32 c, s32 d) {
     if (p != 0) {
         v = p->mUnk_19ec;
     } else {
-        Vec3 z = {0, 0, 0};
-        v = z;
+        Vec3 z;
+        z.z = 0;
+        z.y = 0;
+        z.x = 0;
+        __memcpy(&v, &z, 12);
     }
     func_020b1468(&v1, v.x + ((b + 8) << 9), 0, v.z + ((c + 3) << 9));
     switch (a->mUnk_e1f8) {

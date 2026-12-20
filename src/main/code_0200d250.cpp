@@ -28,12 +28,11 @@ static inline s32 func_0200d250_inline(s32 a, s32 b, s32 c, s32 d) {
     return r;
 }
 
-// non-matching: size, frame: 84 bytes smaller; sub sp is #76, not #68; each 0/1 result after a compare pair is
-// movgt/movlt then a branch where the other has separate mov blocks each followed by b; this is r5, not r4, and the
-// zero local r4, not r5
+// non-matching: size: each 0/1 result after a compare pair is movgt/movlt then a branch vs separate mov blocks each
+// followed by b; r5 vs r4 for a and r4 vs r5 for the zero local; the product constant loaded before the subtract vs
+// after the multiply by 127
 void func_0200d250(UnkStruct_02007bc4 *a) {
-    Unk02040018F t = func_020567c4(&a->mUnk_2f8, a->vfunc_130());
-    Unk02040018F u = t;
+    Unk02040018F u = func_020567c4(&a->mUnk_2f8, a->vfunc_130());
     s32 b = u.mUnk_00 - 128;
     if (b < 0) {
         b = -b;

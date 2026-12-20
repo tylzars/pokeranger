@@ -61,8 +61,8 @@ UnkStruct_020346f0 *func_0202d120(UnkStruct_020346f0 *a) {
     return a;
 }
 
-// non-matching: size: the stores of 0 at mUnk_354, mUnk_626 and mUnk_65d use r2 and r3, not r5, and the switch index
-// and loop registers differ from +0xc6 on; 8 bytes smaller
+// non-matching: size: the zero stores at mUnk_354, mUnk_626, mUnk_65d use one shared r5 vs r2/r3; the func_02045998
+// loop reads a->mUnk_498 through a register (r5) vs reloading; 4 bytes smaller
 void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     s32 i;
     Unk02045748 *q;

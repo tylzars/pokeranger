@@ -22,9 +22,9 @@ static inline Vec3 func_020209b0_inline() {
     return u;
 }
 
-// non-matching: frame, regs, order: the locals read from the Vec3 at the first stack slot and the one holding the
-// result of the call at slot 10 differ: r7/r6/r5 here, r6/r5/r7 there; the first 6 words are ordered differently; the
-// Vec3 copy is at sp+0x88, not sp+0x70; 42 words
+// non-matching: frame, regs, order: the Vec3 holding the inline call result at sp+136 vs sp+112, the zero Vec3 in the
+// second block at sp+112 vs sp+136; the locals read from it in r7/r6/r5 vs r6/r5/r7; mov r9 after the first compare vs
+// before
 s32 func_020209b0(Unk02022808 *a) {
     s32 f = 0;
     s32 g = 0;
@@ -35,7 +35,6 @@ s32 func_020209b0(Unk02022808 *a) {
     Vec3 t;
     Vec3 w;
     Vec3 v;
-    Vec3 y;
     Vec3 y2;
     Unk0206a318C m;
     UnkStruct_020346f0 *c;
@@ -103,6 +102,7 @@ s32 func_020209b0(Unk02022808 *a) {
                         if (a->mUnk_4c94 == 0) {
                             func_020b144c(&a->mUnk_4ca0, &r);
                             s = c->vfunc_80();
+                            Vec3 y;
                             y.x = s->x;
                             y.y = s->y;
                             y.z = s->z;

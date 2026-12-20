@@ -19,9 +19,8 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: loop counter and the value returned by func_0204487c swap r4/r6, the spilled locals swap
-// sp+4/sp+8; loads before the stores to mUnk_688, mUnk_68c, mUnk_690 read the second and third members of mUnk_694
-// first; the test against 4 and 5 is a subtract and unsigned compare, not two compares; 4 bytes smaller
+// non-matching: frame, regs, order: loop counter is r6 and the func_0204487c result r4 vs counter r4 and result r6,
+// spill slots sp+4/sp+8 swapped; the mUnk_694 stores load x, y, z one by one vs y and z loaded first
 void func_020384c8(UnkStruct_020346f0 *a, Vec3 *b) {
     int c;
     int d;
@@ -194,8 +193,11 @@ void func_020384c8(UnkStruct_020346f0 *a, Vec3 *b) {
                 }
                 switch (a->mUnk_618) {
                     case 50:
-                        if (c == 4 || c == 5) {
-                            c = 2;
+                        switch (c) {
+                            case 4:
+                            case 5:
+                                c = 2;
+                                break;
                         }
                         break;
                     case 11:

@@ -2,8 +2,8 @@
 #include "main/code_01ff8000.h"
 #include "main/code_020346f0.h"
 
-// non-matching: order: the loop at +0xd0 loads the +0x2a0 pool word into r0 each pass, not once into r7 before the
-// loop; the movs r6 at +0x70 comes after the adds r7 setup, not before it
+// non-matching: order: the third loop (+0xd0) reloads the +0x2a0 pool word each pass vs ldr r7 once in a preheader
+// before it
 void func_0200783c(Unk0200783c *a) {
     s32 b;
     s32 c;
@@ -35,10 +35,11 @@ void func_0200783c(Unk0200783c *a) {
             return;
         }
         if (b > 0) {
+            c = 0;
             e = 0;
             f = 0;
             q = &a->mUnk_0e;
-            for (c = 0; c < b; c++) {
+            for (; c < b; c++) {
                 func_01ff8b04(a->mUnk_00);
                 if (func_020020d4(&a->mUnk_00->mUnk_2a0, a->mUnk_00->mUnk_30) != 0) {
                     a->mUnk_0e = e;
