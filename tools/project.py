@@ -75,6 +75,7 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
     "libs/": "1.2/base",  # 6 probed GX/FX functions: base/b56/sp2/sp2p3 6/6, sp3/sp4 5/6; other library modules unprobed
+    "libs/msl/": "1.2/sp3",  # msl returns with pop {pc}: every libs/msl unit probed, sp3 0 worse, 9 units better than base
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {

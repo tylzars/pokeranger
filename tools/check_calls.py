@@ -44,7 +44,26 @@ def load_symbols() -> dict[str, dict[str, int]]:
             if m := LINE.match(line):
                 table.setdefault(m.group(1), int(m.group(3), 16))
         tables[module] = table
+    for name, addr in linker_names().items():
+        tables["main"].setdefault(name, addr)
     return tables
+
+
+def linker_names() -> dict[str, int]:
+    """Names the linker script defines at a section's edge, by the section lines of the main delinks.txt: source names
+    the exception table and the static initializer table by them, so a pointer to one is checked like any other."""
+    path = module_paths("main")[0] / "delinks.txt"
+    out = {}
+    for line in path.read_text().splitlines() if path.is_file() else ():
+        if line and not line[0].isspace():
+            break   # the first unit: the section lines are over
+        if m := re.match(r"\s+(\.\w+)\s+start:(0x[0-9a-f]+)\s+end:(0x[0-9a-f]+)", line):
+            if m.group(1) == ".exceptix" and m.group(2) != m.group(3):
+                out["__exception_table_start__"] = int(m.group(2), 16)
+                out["__exception_table_end__"] = int(m.group(3), 16)
+            elif m.group(1) == ".ctor":
+                out["__sinit__"] = int(m.group(2), 16)
+    return out
 
 
 def module_of(obj: Path) -> str | None:
