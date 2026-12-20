@@ -5372,7 +5372,7 @@ extern struct Unk02007354 *data_020f1894;
 
 extern s32 data_020f18d0;
 
-extern s32 data_020f18e4;
+extern UnkStruct_0201e8d0B *data_020f18e4;
 
 extern s32 data_020f18f0;
 

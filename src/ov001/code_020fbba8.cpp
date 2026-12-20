@@ -2,6 +2,8 @@
 #include "ov001/code_020fd240.h"
 #include "ov001/code_020fe6b8.h"
 #include "ov001/code_020feaf0.h"
+#include "ov001/code_020fb59c.h"
+#include "ov001/code_020fce5c.h"
 #include "code_020c39b8.h"
 #include "registers.h"
 
@@ -287,7 +289,8 @@ void func_ov001_020fbba8(Unk020fbba8 *a, s32 b) {
     t = u / 10;
     v20 *= 10;
     w = v20 / 10 % 192;
-    func_ov001_020fba8c(a, t & 0xff, w, 0x1000, v60 + func_ov001_020feabc(v60));
+    func_ov001_020fba8c((UnkStruct_020fb6ccC *) a, (s16) (t & 0xff), (s16) w, 0x1000,
+                        (s16) (v60 + func_ov001_020feabc(v60)));
 
     func_ov001_020fbba8_inline(&(a->mUnk_90), 0x200f0000);
     reg_G3_POLYGON_ATTR = ((func_ov001_020fead4(v64) + 0x1000) / 2 * 7 / 0x1000 + 24) << 16 | 0xc0;
@@ -297,12 +300,12 @@ void func_ov001_020fbba8(Unk020fbba8 *a, s32 b) {
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = 0x011f00c0;
     b *= 96;
-    func_ov001_020fce5c(192, 120, 64, 96, b + 0xdcc6, &o1, &o2, &o3);
-    func_ov001_020fb964(a, o1, o2, -3, 0x1000, o3, 0);
-    func_ov001_020fce5c(70, 155, 170, 160, v16 + 0xd477, &o1, &o2, &o3);
-    func_ov001_020fb964(a, o1, o2, -3, 0x800, o3, 1);
-    func_ov001_020fce5c(192, 100, 116, 160, v16 + 0xb3b2, &o1, &o2, &o3);
-    func_ov001_020fb964(a, o1, o2, -1, 0x800, o3, 0);
+    func_ov001_020fce5c(192, 120, 64, 96, (s16) (b + 0xdcc6), &o1, &o2, &o3);
+    func_ov001_020fb964((UnkStruct_020fb6ccC *) a, o1, o2, -3, 0x1000, o3, 0);
+    func_ov001_020fce5c(70, 155, 170, 160, (s16) (v16 + 0xd477), &o1, &o2, &o3);
+    func_ov001_020fb964((UnkStruct_020fb6ccC *) a, o1, o2, -3, 0x800, o3, 1);
+    func_ov001_020fce5c(192, 100, 116, 160, (s16) (v16 + 0xb3b2), &o1, &o2, &o3);
+    func_ov001_020fb964((UnkStruct_020fb6ccC *) a, o1, o2, -1, 0x800, o3, 0);
 }
 
 #pragma thumb off

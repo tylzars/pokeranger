@@ -21,7 +21,4 @@ struct Unk020fbba8 {
     /* 180 */ Unk020fb59cC mUnk_180;
 };
 
-void func_ov001_020fb964(Unk020fbba8 *a, s16 b, s16 c, s32 d, s32 e, s16 f, s32 g);
-void func_ov001_020fba8c(Unk020fbba8 *a, s16 b, s16 c, s32 d, s16 e);
 void func_ov001_020fbba8(Unk020fbba8 *a, s32 b);
-void func_ov001_020fce5c(s32 a, s32 b, s32 c, s32 d, s16 e, s32 *f, s32 *g, s32 *h);
