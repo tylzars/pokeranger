@@ -1,4 +1,5 @@
 #include "code_020ba6f4.h"
+#include "code_020badb8.h"
 
 s32 func_020bacdc(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c) {
     Unk020ba6f4 *t;

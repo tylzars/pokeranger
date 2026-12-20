@@ -4011,6 +4011,10 @@ libs/NitroSystem/fnd/src/code_020ba6f4.c:
     .text       start:0x020ba6f4 end:0x020badb8
 
 // provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_020badb8.c:
+    .text       start:0x020badb8 end:0x020bc128
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/linked_list_ops.c:
     complete
     .text       start:0x020bc128 end:0x020bc154
@@ -5470,6 +5474,10 @@ libs/msl/src/code_020d339c.c:
 libs/msl/src/code_020d3510.c:
     complete
     .text       start:0x020d3510 end:0x020d3544
+
+// provisional: file name and boundaries
+libs/msl/src/code_020d3544.c:
+    .text       start:0x020d3544 end:0x020d3740
 
 // provisional: file name and boundaries
 src/main/code_020d3740.cpp:

@@ -1,4 +1,5 @@
 #include "main/code_020d3740.h"
+#include "main/code_020d3fc0.h"
 #include "main/code_020d4618.h"
 #include "main/code_020d579c.h"
 #include "code_020d2df0.h"

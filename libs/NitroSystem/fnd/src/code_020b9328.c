@@ -1,6 +1,7 @@
 #include "code_020b9328.h"
 #include "main/code_020b85d4.h"
 #include "main/code_020ba154.h"
+#include "code_020badb8.h"
 
 s32 func_020ba120(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4B *d) {
     return func_020ba154(0, a, b, c, d);

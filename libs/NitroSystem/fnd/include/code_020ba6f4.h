@@ -32,15 +32,6 @@ s32 func_020baa5c(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c);
 s32 func_020babc0(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c);
 s32 func_020bacdc(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c);
 
-s32 func_020bbaa4(Unk020ba6f4 *a, Unk020ba6f4 *b);
-s32 func_020bbc88(Unk020ba6f4 *a, s32 b);
-s32 func_020bbd30(Unk020ba6f4 *a, Unk020ba6f4 *b);
-Unk020ba6f4 *func_020bbdc8(Unk020ba6f4 *a, s32 b);
-void func_020bbf4c(Unk020ba6f4 *a);
-u32 func_020bb374(u32 *a, u32 *b, u32 *c, s32 d);
-u32 func_020bb618(u32 *a, u32 *b, s32 c, u32 d);
-u32 func_020bb7b8(u32 *a, u32 *b, s32 c, u32 d);
-
 #ifdef __cplusplus
 }
 #endif

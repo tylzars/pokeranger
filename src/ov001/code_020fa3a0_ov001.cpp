@@ -33,6 +33,7 @@
 #include "main/code_020b44a0.h"
 #include "code_020d2b04.h"
 #include "code_020d339c.h"
+#include "code_020d3544.h"
 #include "main/code_020d93b4.h"
 
 #pragma thumb on

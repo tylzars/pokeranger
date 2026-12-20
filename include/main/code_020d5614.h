@@ -1,15 +1,10 @@
 #pragma once
 
 #include "types.h"
-
-typedef struct Unk020f9f74 {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 mUnk_1c;
-} Unk020f9f74;
+#include "code_020d2b04.h"
 
 typedef void (*Unk020fa370)(s32 a);
 
-extern Unk020f9f74 data_020f9f74;
 extern u8 data_020fa040[];
 extern Unk020fa370 data_020fa370[];
 

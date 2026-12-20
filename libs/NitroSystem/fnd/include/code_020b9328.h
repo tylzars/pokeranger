@@ -54,18 +54,6 @@ void *func_020b7fa8(s32 a);
 void func_020b8dd8(void *a, void *b, void *c, Unk020ba6f4 *d, void *e);
 u32 func_020b916c(u32 a, u32 b, u32 c);
 s32 func_020b92ac(Unk020ba6f4 *a, Unk020b9328B *b, s32 c, Unk020ba6f4B *d);
-void func_020badb8(Unk020ba6f4 *a, s32 b);
-s32 func_020baf18(Unk020ba6f4 *a, s32 b);
-s32 func_020bb040(Unk020ba6f4 *a, Unk020ba6f4 *b, s32 c);
-s32 func_020bb15c(Unk020ba6f4 *a, Unk020ba6f4 *b, s32 c);
-void func_020bb260(u32 *a, u32 *b, u32 *c, s32 d);
-u32 func_020bb374(u32 *a, u32 *b, u32 *c, s32 d);
-void func_020bb4c4(u32 *a, u32 *b, s32 c);
-void func_020bbf38(Unk020ba6f4 *a);
-void func_020bbf98(Unk020ba6f4 *a, s32 b);
-void func_020bc018(Unk020ba6f4 *a);
-s32 func_020bc094(Unk020ba6f4 *a);
-s32 func_020bba08(Unk020ba6f4 *a, s32 b);
 
 #ifdef __cplusplus
 }

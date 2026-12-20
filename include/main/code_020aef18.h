@@ -96,10 +96,6 @@ struct Unk020aef18C {
     /* 00 */ Unk020aef18B *mUnk_00;
 };
 
-extern "C" {
-void func_020d35ac(void *a, void *b);
-}
-
 extern u8 data_020ef51c[];
 extern u8 data_020ef530[];
 extern u8 data_020ef56c[];

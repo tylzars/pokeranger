@@ -10,7 +10,6 @@ extern Unk020f12f8 data_020f12f8;
 extern FILE data_020f123c;
 extern FILE data_020f1288;
 extern Unk020f9f98 data_020f9f98[];
-extern s32 data_020f9f74[];
 u8 *func_020d5948(u8 *a, const u8 *b, u32 c);
 
 u32 func_020d3364(u8 *a, u16 b) {
@@ -94,17 +93,17 @@ u32 func_020d30c0(const u8 *a, u32 b, u32 c, FILE *d) {
     m = &data_020f9f98[i];
     if (func_020c6d70(&m->mUnk_00) == 0) {
         (&data_020f9f50.mUnk_00)[i] = data_020f699c.mUnk_04B->mId;
-        data_020f9f74[i] = 1;
+        (&data_020f9f74.mUnk_00)[i] = 1;
     } else if ((&data_020f9f50.mUnk_00)[i] == data_020f699c.mUnk_04B->mId) {
-        data_020f9f74[i]++;
+        (&data_020f9f74.mUnk_00)[i]++;
     } else {
         func_020c6ea4(&m->mUnk_00);
         (&data_020f9f50.mUnk_00)[i] = data_020f699c.mUnk_04B->mId;
-        data_020f9f74[i] = 1;
+        (&data_020f9f74.mUnk_00)[i] = 1;
     }
     r = func_020d2df4(a, b, c, d);
-    data_020f9f74[i]--;
-    if (data_020f9f74[i] == 0) {
+    (&data_020f9f74.mUnk_00)[i]--;
+    if ((&data_020f9f74.mUnk_00)[i] == 0) {
         func_020c6e34(&m->mUnk_00);
     }
     return r;

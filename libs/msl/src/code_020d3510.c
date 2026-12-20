@@ -1,7 +1,6 @@
 #include "code_020d3510.h"
-
-int func_020d3544(char *buf, u32 size, const char *fmt, char *va);
+#include "code_020d3544.h"
 
 int sprintf(char *buf, const char *fmt, ...) {
-    return func_020d3544(buf, -1, fmt, (char *) (((int) &fmt & ~3) + 4));
+    return func_020d3544(buf, -1, fmt, (u8 *) (((int) &fmt & ~3) + 4));
 }

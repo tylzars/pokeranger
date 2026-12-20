@@ -15,6 +15,7 @@
 #include "ov008/code_020fb0c0_ov008.h"
 #include "main/code_02096248.h"
 #include "code_020d2b04.h"
+#include "code_020d3544.h"
 
 #pragma thumb on
 
