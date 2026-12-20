@@ -1,6 +1,7 @@
 #include "ov000/code_020fb98c.h"
 #include "ov000/code_020fa3a0.h"
 #include "ov000/code_020fc000.h"
+#include "ov000/code_020fcc28.h"
 #include "main/code_02074ad4.h"
 #include "main/code_020295fc.h"
 #include "main/code_020b20b0.h"
@@ -25,7 +26,7 @@
 s32 UnkStruct_020fc400::func_ov000_020fc344() {
     s32 r;
     s32 t;
-    func_ov000_020fcc28(OFFSET_PTR(void, this, 0x12c));
+    func_ov000_020fcc28(OFFSET_PTR(Unk020fcc28, this, 0x12c));
     func_02098b48(OFFSET_PTR(Unk020f4754, this, 0xc0));
     {
         Unk020aef18E l(OFFSET_PTR(void, this, 0x15c));
@@ -54,7 +55,7 @@ s32 UnkStruct_020fc400::func_ov000_020fc344() {
 }
 
 void UnkStruct_020fc400::func_ov000_020fc334() {
-    func_ov000_020fca8c(OFFSET_PTR(void, this, 0x12c));
+    func_ov000_020fca8c(OFFSET_PTR(Unk020fcc28, this, 0x12c));
 }
 
 void UnkStruct_020fc400::func_ov000_020fc298(s32 a, s32 b) {
@@ -84,7 +85,7 @@ void UnkStruct_020fc400::func_ov000_020fc26c(s32 a, s32 b) {
         mUnk_198 = a;
         mUnk_19c = b;
     } else {
-        func_ov000_020fca74(OFFSET_PTR(void, this, 0x12c), a);
+        func_ov000_020fca74(OFFSET_PTR(Unk020fcc28, this, 0x12c), a);
     }
 }
 
@@ -93,7 +94,7 @@ void UnkStruct_020fc400::func_ov000_020fc20c() {
     s32 b;
     s32 c;
     if (mUnk_19c != 0) {
-        a = func_ov000_020fca78(OFFSET_PTR(void, this, 0x12c));
+        a = func_ov000_020fca78(OFFSET_PTR(Unk020fcc28, this, 0x12c));
         b = mUnk_198;
         c = (b - a) / mUnk_19c;
         if (b > a) {
@@ -108,7 +109,7 @@ void UnkStruct_020fc400::func_ov000_020fc20c() {
             }
         }
         mUnk_19c--;
-        func_ov000_020fca74(OFFSET_PTR(void, this, 0x12c), a);
+        func_ov000_020fca74(OFFSET_PTR(Unk020fcc28, this, 0x12c), a);
     }
 }
 

@@ -37,22 +37,22 @@ public:
     /* 109 */ u8 mUnk_109;
 };
 class UnkStruct_021017fc;
-struct Unk020fdb7cB {
-    static void *operator new(unsigned long a) {
-        return func_020b2118(a);
-    }
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[0x14];
-    /* 1c */ u8 mUnk_1c[0x14];
-};
-
 struct Unk02101820B {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
+};
+
+struct Unk020fdb7cB {
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ Unk02101820B mUnk_08;
+    /* 1c */ Unk02101820B mUnk_1c;
 };
 
 class UnkStruct_02101820 {
@@ -296,4 +296,4 @@ extern u8 data_ov000_02101c38[];
 extern u8 data_ov000_02101c24[];
 extern u8 data_ov000_02101c0c[];
 extern u8 data_ov000_02101bf4[];
-extern void *data_ov000_02101ec4;
+extern Unk020fdb7cB *data_ov000_02101ec4;

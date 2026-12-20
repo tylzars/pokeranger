@@ -63,12 +63,18 @@ void UnkStruct_021017fc::func_ov000_020fde14(s32 a, s32 b, s32 c, s16 d, s32 e, 
 }
 
 UnkStruct_02101820::UnkStruct_02101820() {
-    func_ov000_02100d68(OFFSET_PTR(void, this, 4), 1, data_ov000_02101e34, 0xc4, 0x66, data_ov000_02101e14, 0x200);
-    func_ov000_02100d68(OFFSET_PTR(void, this, 0x18), 1, data_ov000_02101df0, 0xb5, 0x73, data_ov000_02101dcc, 0x200);
-    func_ov000_02100d68(OFFSET_PTR(void, this, 0x2c), 1, data_ov000_02101dac, 0x82, 0x5a, data_ov000_02101d8c, 0x40);
-    func_ov000_02100d68(OFFSET_PTR(void, this, 0x40), 6, data_ov000_02101d6c, 0xfd, 0x32, data_ov000_02101d4c, 0x40);
-    func_ov000_02100ebc(OFFSET_PTR(void, this, 0x54), 6, data_ov000_02101008, 0x10, 8, data_ov000_02100fc4, 0x10);
-    func_ov000_02100d68(OFFSET_PTR(void, this, 0x68), 3, data_ov000_02101d34, 0x100, 0x20, data_ov000_02101d1c, 0x20);
+    func_ov000_02100d68(OFFSET_PTR(Unk02101820B, this, 4), 1, data_ov000_02101e34, 0xc4, 0x66, data_ov000_02101e14,
+                        0x200);
+    func_ov000_02100d68(OFFSET_PTR(Unk02101820B, this, 0x18), 1, data_ov000_02101df0, 0xb5, 0x73, data_ov000_02101dcc,
+                        0x200);
+    func_ov000_02100d68(OFFSET_PTR(Unk02101820B, this, 0x2c), 1, data_ov000_02101dac, 0x82, 0x5a, data_ov000_02101d8c,
+                        0x40);
+    func_ov000_02100d68(OFFSET_PTR(Unk02101820B, this, 0x40), 6, data_ov000_02101d6c, 0xfd, 0x32, data_ov000_02101d4c,
+                        0x40);
+    func_ov000_02100ebc(OFFSET_PTR(Unk02101820B, this, 0x54), 6, data_ov000_02101008, 0x10, 8, data_ov000_02100fc4,
+                        0x10);
+    func_ov000_02100d68(OFFSET_PTR(Unk02101820B, this, 0x68), 3, data_ov000_02101d34, 0x100, 0x20, data_ov000_02101d1c,
+                        0x20);
 }
 
 // non-matching: size, frame: the constructor of the member at +0x20 follows cmp r0, #0 / beq.n, which is absent; 4
@@ -92,28 +98,40 @@ UnkStruct_020fdb7c *UnkStruct_020fdb7c::func_ov000_020fdb7c() {
         a->mUnk_00 = 0;
         a->mUnk_04 = 0;
         data_ov000_02101ec4 = a;
-        func_ov000_02100d68(a->mUnk_08, 1, data_ov000_02101e94, 0x80, 0x80, data_ov000_02101e7c, 0x40);
-        func_ov000_02100d68(a->mUnk_1c, 1, data_ov000_02101e68, 0x20, 0x20, data_ov000_02101e54, 0x40);
+        func_ov000_02100d68(&a->mUnk_08, 1, data_ov000_02101e94, 0x80, 0x80, data_ov000_02101e7c, 0x40);
+        func_ov000_02100d68(&a->mUnk_1c, 1, data_ov000_02101e68, 0x20, 0x20, data_ov000_02101e54, 0x40);
     }
     mUnk_00 = a;
     mUnk_04 = (UnkStruct_021017fc *) UnkStruct_021017fc::operator new(0x1a8);
     UnkStruct_021017fc *b = mUnk_04;
     if (b != 0) {
         *(void **) b = data_ov000_02101820;
-        func_ov000_02100d68(OFFSET_PTR(void, b, 4), 1, data_ov000_02101e34, 0xc4, 0x66, data_ov000_02101e14, 0x200);
-        func_ov000_02100d68(OFFSET_PTR(void, b, 0x18), 1, data_ov000_02101df0, 0xb5, 0x73, data_ov000_02101dcc, 0x200);
-        func_ov000_02100d68(OFFSET_PTR(void, b, 0x2c), 1, data_ov000_02101dac, 0x82, 0x5a, data_ov000_02101d8c, 0x40);
-        func_ov000_02100d68(OFFSET_PTR(void, b, 0x40), 6, data_ov000_02101d6c, 0xfd, 0x32, data_ov000_02101d4c, 0x40);
-        func_ov000_02100ebc(OFFSET_PTR(void, b, 0x54), 6, data_ov000_02101008, 0x10, 8, data_ov000_02100fc4, 0x10);
-        func_ov000_02100d68(OFFSET_PTR(void, b, 0x68), 3, data_ov000_02101d34, 0x100, 0x20, data_ov000_02101d1c, 0x20);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 4), 1, data_ov000_02101e34, 0xc4, 0x66, data_ov000_02101e14,
+                            0x200);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0x18), 1, data_ov000_02101df0, 0xb5, 0x73, data_ov000_02101dcc,
+                            0x200);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0x2c), 1, data_ov000_02101dac, 0x82, 0x5a, data_ov000_02101d8c,
+                            0x40);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0x40), 6, data_ov000_02101d6c, 0xfd, 0x32, data_ov000_02101d4c,
+                            0x40);
+        func_ov000_02100ebc(OFFSET_PTR(Unk02101820B, b, 0x54), 6, data_ov000_02101008, 0x10, 8, data_ov000_02100fc4,
+                            0x10);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0x68), 3, data_ov000_02101d34, 0x100, 0x20, data_ov000_02101d1c,
+                            0x20);
         *(void **) b = data_ov000_021017fc;
-        func_ov000_02100d68(OFFSET_PTR(void, b, 0x7c), 4, data_ov000_02101d04, 0x100, 0xc0, data_ov000_02101cec, 0x200);
-        func_ov000_02100d68(OFFSET_PTR(void, b, 0x90), 1, data_ov000_02101cd8, 0x6c, 0x2f, data_ov000_02101cc4, 0x40);
-        func_ov000_02100d68(OFFSET_PTR(void, b, 0xa4), 1, data_ov000_02101cb0, 0x6c, 0x2f, data_ov000_02101c9c, 0x40);
-        func_ov000_02100d68(OFFSET_PTR(void, b, 0xb8), 1, data_ov000_02101c88, 0x6c, 0x2f, data_ov000_02101c74, 0x40);
-        func_ov000_02100d68(OFFSET_PTR(void, b, 0xcc), 1, data_ov000_02101c60, 0x12, 0x17, data_ov000_02101c4c, 0x40);
-        func_ov000_02100d68(OFFSET_PTR(void, b, 0xe0), 1, data_ov000_02101c38, 6, 7, data_ov000_02101c24, 0x40);
-        func_ov000_02100d68(OFFSET_PTR(void, b, 0xf4), 1, data_ov000_02101c0c, 0x24, 0xb4, data_ov000_02101bf4, 0x40);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0x7c), 4, data_ov000_02101d04, 0x100, 0xc0, data_ov000_02101cec,
+                            0x200);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0x90), 1, data_ov000_02101cd8, 0x6c, 0x2f, data_ov000_02101cc4,
+                            0x40);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0xa4), 1, data_ov000_02101cb0, 0x6c, 0x2f, data_ov000_02101c9c,
+                            0x40);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0xb8), 1, data_ov000_02101c88, 0x6c, 0x2f, data_ov000_02101c74,
+                            0x40);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0xcc), 1, data_ov000_02101c60, 0x12, 0x17, data_ov000_02101c4c,
+                            0x40);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0xe0), 1, data_ov000_02101c38, 6, 7, data_ov000_02101c24, 0x40);
+        func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0xf4), 1, data_ov000_02101c0c, 0x24, 0xb4, data_ov000_02101bf4,
+                            0x40);
     }
     return this;
 }
