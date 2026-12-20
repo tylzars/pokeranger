@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020d5044.h"
 
 struct Unk020d4618 {
     /* 0x00 */ u8 mUnk_00;
@@ -11,17 +12,6 @@ struct Unk020d4618 {
 };
 
 void func_020d4618(Unk020d4618 *a, s32 b);
-
-struct Unk020d4de0 {
-    /* 0x00 */ u8 mUnk_00;
-    /* 0x01 */ u8 mUnk_01;
-    /* 0x02 */ u8 mUnk_02;
-    /* 0x03 */ u8 mUnk_03;
-    /* 0x04 */ u8 mUnk_04;
-    /* 0x05 */ u8 mUnk_05;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_12;
-};
 
 u8 *func_020d4de0(s32 a, u8 *b, Unk020d4de0 c);
 u8 *func_020d4af8(s64 a, u8 *b, Unk020d4de0 c);

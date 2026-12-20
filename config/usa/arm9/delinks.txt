@@ -5476,8 +5476,16 @@ src/main/code_020d3740.cpp:
     .text       start:0x020d3740 end:0x020d3fc0
 
 // provisional: file name and boundaries
+src/main/code_020d3fc0.cpp:
+    .text       start:0x020d3fc0 end:0x020d4618
+
+// provisional: file name and boundaries
 src/main/code_020d4618.cpp:
     .text       start:0x020d4618 end:0x020d5044
+
+// provisional: file name and boundaries
+libs/msl/src/code_020d5044.c:
+    .text       start:0x020d5044 end:0x020d5614
 
 // provisional: file name and boundaries
 src/main/code_020d5614.cpp:
@@ -5608,6 +5616,10 @@ src/main/code_020d93dc.cpp:
 // provisional: file name and boundaries
 src/main/code_020d9418.cpp:
     .text       start:0x020d9418 end:0x020d9978
+
+// provisional: file name and boundaries
+src/main/code_020d9978.cpp:
+    .text       start:0x020d9978 end:0x020da1ec
 
 // provisional: file name and boundaries
 src/main/code_020da1f4.cpp:

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_020da798.h"
 #include "main/code_020da1f4.h"
+#include "main/code_020d9978.h"
 #include "main/code_020da9a4.h"
 #include "main/code_020da5a4.h"
 #include "swi_runtime_support_4.h"
@@ -20,7 +21,6 @@ typedef struct Unk020d97a4 {
 } Unk020d97a4;
 
 extern "C" void func_020d90b0(Unk020da588D *a, Unk020da588B *b);
-extern "C" void func_020d9978(Unk020da588D *a, Unk020da588B *b, u8 *c);
 extern "C" void RestoreSavedRegistersAndJump(Unk020da588D *a, Unk020da588B *b, u32 c);
 
 void func_020d9418(Unk020da588D *a);
