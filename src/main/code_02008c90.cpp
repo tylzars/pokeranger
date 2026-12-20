@@ -1,4 +1,5 @@
 #include "main/code_02008c90.h"
+#include "itcm/code_01ff8a34.h"
 #include "main/code_0201a104.h"
 #include "main/code_0201b854.h"
 #include "main/code_0201233c.h"

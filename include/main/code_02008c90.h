@@ -27,7 +27,6 @@ extern UnkStruct_T data_020dcd5c[];
 extern UnkStruct_T data_020dcd5d[];
 extern UnkStruct_T data_020dcd66[];
 void func_0200cd7c(UnkStruct_02007bc4 *a);
-Vec3 func_01ff91f0(UnkStruct_02007bc4 *a);
 s32 func_01ffbab0(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
 s32 func_01ffbe68(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
 void func_01ffc46c(Vec3 *a, void *b);

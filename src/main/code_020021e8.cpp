@@ -1,14 +1,14 @@
 #include "main/code_020021e8.h"
 #include "main/code_020d93b4.h"
-#include "main/code_01ff8000.h"
+#include "itcm/code_01ff8000.h"
 
 #pragma thumb off
 
 s32 func_020021e8(void *a, u32 b, s32 c) {
     Unk020020d4 *x = (Unk020020d4 *) a;
-    Unk020021e8 *y = (Unk020021e8 *) b;
-    u8 d[8];
-    u8 e[8];
+    Unk02007048B *y = (Unk02007048B *) b;
+    u32 d[2];
+    u32 e[2];
     s32 f;
     s16 g;
     if (x->mUnk_01 == c) {

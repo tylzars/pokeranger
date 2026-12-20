@@ -3,8 +3,13 @@
 #include "types.h"
 #include "main/code_020020d4.h"
 
+struct Unk020021e8C {
+    /* 0x00 */ s16 mUnk_00;
+    /* 0x02 */ s16 mUnk_02;
+};
+
 struct Unk020021e8B {
-    /* 0x00 */ u8 pad_00[4];
+    /* 0x00 */ Unk020021e8C ***mUnk_00;
     /* 0x04 */ u16 mUnk_04;
 };
 

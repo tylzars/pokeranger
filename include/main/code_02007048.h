@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020020d4.h"
+#include "main/code_020021e8.h"
 #include "main/code_02007558.h"
 #include "main/code_02007354.h"
 #include "main/code_020b60f8.h"
@@ -17,7 +18,7 @@ struct Unk02007048C {
 };
 
 struct Unk02007048B {
-    /* 0x00 */ u8 pad_00[4];
+    /* 0x00 */ Unk020021e8B *mUnk_00;
     /* 0x04 */ Unk02007048C *mUnk_04;
     /* 0x08 */ Unk02007048C *mUnk_08;
     /* 0x0c */ Unk02007048D *mUnk_0c;

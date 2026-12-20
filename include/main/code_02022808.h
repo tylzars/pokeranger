@@ -217,9 +217,7 @@ struct Unk02022808 {
 };
 
 // Declared here until the code that defines them is added.
-extern "C" {
-void func_01ff9f88(Unk02022808 *a, Unk02022808B *b, s32 c, s32 d);
-}
+extern "C" {}
 
 // Declared here until the code that defines them is added.
 

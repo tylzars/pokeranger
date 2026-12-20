@@ -680,7 +680,9 @@ struct Unk02003260A {
     /* 0x4bc */ u8 mUnk_4bc[0x14];
     /* 0x4d0 */ s32 mUnk_4d0;
     /* 0x4d4 */ u8 mUnk_4d4;
-    /* 0x4d5 */ u8 mUnk_4d5[0x1f];
+    /* 0x4d5 */ u8 mUnk_4d5[0x3];
+    /* 0x4d8 */ Vec3 mUnk_4d8;
+    /* 0x4e4 */ u8 pad_4e4[0x10];
     /* 0x4f4 */ u8 mUnk_4f4;
     /* 0x4f5 */ u8 mUnk_4f5[0x13];
     /* 0x508 */ Unk02003260I mUnk_508;
