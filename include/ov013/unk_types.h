@@ -260,6 +260,16 @@ struct Unk020fa500B {
     /* 18 */ s32 mUnk_18;
 };
 
+struct Unk021033d4D {
+    /* 00 */ u8 pad_00[0x20];
+    /* 20 */ u32 **mUnk_20;
+};
+
+struct Unk021033d4C {
+    /* 00 */ u8 pad_00[0x1c];
+    /* 1c */ Unk021033d4D *mUnk_1c;
+};
+
 class UnkStruct_021033d4 : public UnkStruct_02104588 {
 public:
     static void *operator new(unsigned long a) {
@@ -448,6 +458,7 @@ extern u8 data_ov013_02107ec8[];
 extern u8 data_ov013_02107f10[];
 extern u8 data_ov013_02107ee0[];
 extern u8 data_ov013_02107ef8[];
+extern u8 data_ov013_021072a8[];
 
 void func_ov013_020fa848(UnkStruct_021033d4 *a, s32 b, s32 c, u16 **d);
 s32 func_ov013_020ffa38(UnkStruct_021033d4 *a, s32 b, s32 c);
