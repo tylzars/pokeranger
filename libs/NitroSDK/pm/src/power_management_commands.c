@@ -1,4 +1,5 @@
 #include "power_management_commands.h"
+#include "code_020c5c00.h"
 
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 void OS_SpinWait(u32 a);
@@ -11,7 +12,6 @@ u32 OS_DisableInterrupts(void);
 s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData);
 extern PMSleepCallbackInfo *PMi_PreSleepCallbackList;
 extern PMSleepCallbackInfo *PMi_PostSleepCallbackList;
-OSIrqMask OS_SetIrqMask(OSIrqMask intr);
 u32 PMi_SetLED(u32 status);
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 u32 PM_GetBackLight(u32 *top, u32 *bottom);

@@ -1,6 +1,6 @@
 #include "code_020c4fd4.h"
+#include "code_020c833c.h"
 
-void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 

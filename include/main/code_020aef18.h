@@ -10,6 +10,8 @@
 #include "main/code_0206b4ac.h"
 #include "main/code_02003260G.h"
 #include "main/code_02007818.h"
+#include "code_020d339c.h"
+#include "code_020d2b04.h"
 
 struct Unk020aef18D {
     Unk020aef18D() {}
@@ -90,8 +92,6 @@ struct Unk020aef18C {
 
 extern "C" {
 void func_020d35ac(void *a, void *b);
-void func_020d2c84();
-void func_020d3440(void *a, void *b, u32 c);
 }
 
 extern u8 data_020ef51c[];

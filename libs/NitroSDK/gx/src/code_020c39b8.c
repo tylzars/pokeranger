@@ -1,6 +1,5 @@
 #include "code_020c39b8.h"
-
-void MIi_CpuCopy16(const void *srcp, void *destp, s32 size);
+#include "code_020c833c.h"
 
 void G3_RotZ(s32 a, s32 b) {
     reg_G3_MTX_MULT_3x3 = b;

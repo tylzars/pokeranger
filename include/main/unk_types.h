@@ -860,15 +860,6 @@ typedef struct Unk020f9d60 {
 } Unk020f9d60;
 extern Unk020f9d60 CTRDGi_Work;
 
-typedef struct Unk020f9f50 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0xc];
-    /* 1c */ s32 mUnk_1c;
-} Unk020f9f50;
-extern Unk020f9f50 data_020f9f50;
-
 typedef struct Unk0210a820 {
     /* 0000 */ u8 pad_0000[0xfc0];
     /* 0fc0 */ s32 mUnk_0fc0;
@@ -5573,7 +5564,6 @@ typedef struct Unk020f88e0 Unk020f88e0;
 extern Unk020f88e0 *fsi_default_dma_no;
 
 typedef struct Unk020f9e4c Unk020f9e4c;
-extern Unk020f9e4c *data_020f9e4c;
 
 typedef struct Unk020f18b4C {
     /* 00 */ s32 mUnk_00;

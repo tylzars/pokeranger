@@ -1,8 +1,8 @@
 #include "code_020cdee0.h"
+#include "code_020ca19c.h"
 
 void MicCommonCallback(u32 tag, u32 data, u32 err);
 void func_020c9fb8(void);
-void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 callback));
 s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
 extern u16 micInitialized;
 extern MICWork micWork;

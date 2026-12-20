@@ -1,9 +1,10 @@
 #include "code_020c8100.h"
+#include "code_020c5c00.h"
+#include "code_020ca19c.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void func_020c9fb8(void);
 extern u16 OSi_IsInitReset;
-void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 callback));
 s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
 extern vu16 OSi_IsResetOccurred;
 void func_020c80ec(void);
@@ -11,7 +12,6 @@ s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 void CARD_LockRom(u16 lockId);
 void MI_StopDma(u32 dmaNo);
 s32 OS_GetLockID(void);
-OSIrqMask OS_SetIrqMask(OSIrqMask intr);
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 void WaitForResetThenReadCardAndBoot(void);
 

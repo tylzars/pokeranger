@@ -11,7 +11,9 @@ typedef struct WMStatus {
     /* 10 */ u8 mUnk_10[0x2c];
     /* 3c */ u16 mUnk_3c;
     /* 3e */ u16 mMpRecvBufSize;
-    /* 40 */ u8 mUnk_40[0x32];
+    /* 40 */ u8 mUnk_40[0x10];
+    /* 50 */ u32 mUnk_50;
+    /* 54 */ u8 mUnk_54[0x1e];
     /* 72 */ u16 mUnk_72;
     /* 74 */ u8 mUnk_74[8];
     /* 7c */ void *mUnk_7c;
@@ -21,17 +23,24 @@ typedef struct WMStatus {
     /* 9c */ u16 mUnk_9c;
     /* 9e */ u8 mUnk_9e[0x1e];
     /* bc */ u16 mLinkLevel;
-    /* be */ u8 mUnk_be[8];
+    /* be */ u8 mUnk_be[0x4];
+    /* c2 */ u16 mUnk_c2;
+    /* c4 */ u8 mUnk_c4[0x2];
     /* c6 */ u16 mUnk_c6;
     /* c8 */ u8 mUnk_c8[0x30];
     /* f8 */ u16 mMaxEntry;
-    /* fa */ u8 mUnk_fa[0x88];
+    /* fa */ u8 mUnk_fa[0x84];
+    /* 17e */ u16 mUnk_17e;
+    /* 180 */ u8 mUnk_180[0x2];
     // Bit n is set while child n is connected.
     /* 182 */ u16 mConnectedChildren;
-    /* 184 */ u8 mUnk_184[4];
+    /* 184 */ u16 mUnk_184w;
+    /* 186 */ u8 mUnk_186[0x2];
     // This station's number: 0 for the parent.
     /* 188 */ u16 mOwnMemberIndex;
-    /* 18a */ u8 mUnk_18a[0x636];
+    /* 18a */ u8 mUnk_18a[0x4];
+    /* 18e */ u16 mUnk_18e;
+    /* 190 */ u8 mUnk_190[0x630];
 } WMStatus;
 
 // Called with the message of the port; each user reads it through its own view of it (for example data sharing, ROM

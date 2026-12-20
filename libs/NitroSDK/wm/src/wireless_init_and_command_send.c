@@ -1,9 +1,9 @@
 #include "wireless_init_and_command_send.h"
+#include "code_020ca19c.h"
 
 extern u16 wmInitialized;
 void WmClearFifoRecvFlag(void);
 s32 WMi_CheckInitialized(void);
-void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 callback));
 extern WMArm9Buf *wm9buf;
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 

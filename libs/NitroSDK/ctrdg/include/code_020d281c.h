@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void CTRDGi_CallbackForInitModuleInfo(s32 a, u32 b, s32 c);
+void CTRDGi_CallbackForInitModuleInfo(u32 a, u32 b);
 
 #ifdef __cplusplus
 }

@@ -5701,3 +5701,5 @@ alias func_ov002_020fdb98 _Z19func_ov002_020fdb98P18UnkStruct_020346f0P11Unk0209
 alias func_ov002_020fdbd0 _Z19func_ov002_020fdbd0P12Unk02040018EP4Vec3 0
 alias func_ov002_020fdc80 _Z19func_ov002_020fdc80PvP12Unk02003260AS1_ 0
 alias func_ov002_020fdcb4 _Z19func_ov002_020fdcb4PvP12Unk02003260AS1_ 0
+
+alias func_020da718 _Z13func_020da718v 0

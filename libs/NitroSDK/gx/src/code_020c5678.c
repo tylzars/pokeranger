@@ -1,5 +1,6 @@
 #include "code_020c5678.h"
 #include "code_020c2540.h"
+#include "code_020c833c.h"
 
 extern u32 sTexLCDCBlk1;
 extern u32 sTexLCDCBlk2;
@@ -7,7 +8,6 @@ extern Unk020c5678 gTextureBlockTable[16];
 extern u32 sTex;
 extern u32 gTextureLoadBankMask;
 void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (*callback)(u32), u32 arg);
-void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 void MI_WaitDma(u32 dmaNo);

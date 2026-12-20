@@ -1,10 +1,10 @@
 #include "code_020cd8d0.h"
+#include "code_020ca19c.h"
 
 void func_020c80ec(void);
 extern TouchPanelSamplingState gTouchPanelState;
 void func_020c9fb8(void);
 s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
-void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 callback));
 extern u16 gTouchPanelInitialized;
 
 void TPi_TpCallback(u32 tag, u32 data, u32 err) {

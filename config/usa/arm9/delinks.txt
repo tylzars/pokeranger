@@ -5272,9 +5272,21 @@ libs/NitroSDK/wm/src/code_020d1cf4.c:
     .text       start:0x020d1cf4 end:0x020d1da8
 
 // provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_020d1da8.c:
+    .text       start:0x020d1da8 end:0x020d2128
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_020d2128.c:
+    .text       start:0x020d2128 end:0x020d23c4
+
+// provisional: file name and boundaries
 libs/NitroSDK/ctrdg/src/code_020d23c4.c:
     complete
     .text       start:0x020d23c4 end:0x020d2668
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_020d2668.c:
+    .text       start:0x020d2668 end:0x020d275c
 
 // provisional: file name and boundaries
 libs/NitroSDK/ctrdg/src/cartridge_slot_access.c:
@@ -5282,9 +5294,17 @@ libs/NitroSDK/ctrdg/src/cartridge_slot_access.c:
     .text       start:0x020d275c end:0x020d27bc
 
 // provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_020d27bc.c:
+    .text       start:0x020d27bc end:0x020d281c
+
+// provisional: file name and boundaries
 libs/NitroSDK/ctrdg/src/code_020d281c.c:
     complete
     .text       start:0x020d281c end:0x020d2858
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_020d2858.c:
+    .text       start:0x020d2858 end:0x020d2ac0
 
 // provisional: file name and boundaries
 libs/NitroSDK/ctrdg/src/hash_digest_and_scan_match.c:
@@ -5292,9 +5312,17 @@ libs/NitroSDK/ctrdg/src/hash_digest_and_scan_match.c:
     .text       start:0x020d2ac0 end:0x020d2b04
 
 // provisional: file name and boundaries
+libs/msl/src/code_020d2b04.c:
+    .text       start:0x020d2b04 end:0x020d2d1c
+
+// provisional: file name and boundaries
 libs/msl/src/code_020d2d1c.c:
     complete
     .text       start:0x020d2d1c end:0x020d2d28
+
+// provisional: file name and boundaries
+libs/msl/src/code_020d2d28.c:
+    .text       start:0x020d2d28 end:0x020d2dbc
 
 // provisional: file name and boundaries
 libs/msl/src/print_memory_multibyte_write.c:
@@ -5302,9 +5330,17 @@ libs/msl/src/print_memory_multibyte_write.c:
     .text       start:0x020d2dbc end:0x020d2df0
 
 // provisional: file name and boundaries
+libs/msl/src/code_020d2df0.c:
+    .text       start:0x020d2df0 end:0x020d3388
+
+// provisional: file name and boundaries
 libs/msl/src/mbstring.c:
     complete
     .text       start:0x020d3388 end:0x020d339c
+
+// provisional: file name and boundaries
+libs/msl/src/code_020d339c.c:
+    .text       start:0x020d339c end:0x020d3510
 
 // provisional: file name and boundaries
 libs/msl/src/code_020d3510.c:
@@ -5358,6 +5394,10 @@ libs/msl/src/s_copysign.c:
 libs/msl/src/double_digits_math_functions.c:
     complete
     .text       start:0x020d5b2c end:0x020d5ef4
+
+// provisional: file name and boundaries
+libs/msl/src/code_020d5ef4.c:
+    .text       start:0x020d5ef4 end:0x020d5fb0
 
 // provisional: file name and boundaries
 libs/msl/src/rt_float_nan.c:

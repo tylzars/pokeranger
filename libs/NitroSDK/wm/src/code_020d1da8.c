@@ -1,0 +1,121 @@
+#include "code_020d1da8.h"
+
+s32 func_020d0e58(u32 id, u16 paramNum, ...);
+WMArm9Buf *func_020d0e48(void);
+void DC_InvalidateRange(void *startAddr, u32 nBytes);
+void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
+void DC_StoreRange(const void *startAddr, u32 nBytes);
+s32 func_020d14e0(void);
+s32 func_020d15cc(void);
+
+s32 func_020d20b0(WirelessMessageCallback a, u16 b, u16 c, u16 d, u16 e) {
+    WMArm9Buf *work;
+    u16 *p;
+    s32 r;
+
+    work = func_020d0e48();
+    r = WMi_CheckStateEx(1, 2);
+    if (r != 0) {
+        return r;
+    }
+    WMi_SetCallbackTable(30, (void (*)(void *)) a);
+    p = (u16 *) work->mRequestArea;
+    p[0] = 30;
+    p[1] = b;
+    p[2] = c;
+    p[3] = d;
+    p[4] = e;
+    r = func_020d0e58(30, 0);
+    if (r == 0) {
+        return 2;
+    }
+    return r;
+}
+
+s32 func_020d1f30(WirelessMessageCallback a, void *b, s32 c, void *d, u16 e, u16 f, u16 g, u32 h, u32 i, u32 j, u32 k) {
+    WMArm9Buf *work;
+    s32 r;
+
+    work = func_020d0e48();
+    r = WMi_CheckStateEx(2, 7, 8);
+    if (r != 0) {
+        return r;
+    }
+    DC_InvalidateRange(&work->mStatusArea->mUnk_184w, 2);
+    DC_InvalidateRange(&work->mStatusArea->mUnk_c2, 2);
+    if (work->mStatusArea->mUnk_184w != 0) {
+        if (work->mStatusArea->mUnk_c2 != 1) {
+            return 3;
+        }
+    }
+    DC_InvalidateRange(&work->mStatusArea->mMpFlag, 4);
+    if (work->mStatusArea->mMpFlag == 1) {
+        return 3;
+    }
+    if (c < func_020d14e0()) {
+        return 6;
+    }
+    if (c & 0x3f) {
+        return 6;
+    }
+    if (e < func_020d15cc()) {
+        return 6;
+    }
+    if ((e & 0x1f) != 0) {
+        return 6;
+    }
+    WMi_SetCallbackTable(14, (void (*)(void *)) a);
+    r = func_020d0e58(14, 10, b, (u32) c >> 1, d, (u16) e, f, g, h, i, j, k);
+    if (r == 0) {
+        return 2;
+    }
+    return r;
+}
+
+s32 func_020d1da8(WirelessMessageCallback a, void *b, void *c, s32 d, u16 e, u16 f, u16 g) {
+    WMArm9Buf *work;
+    s32 r;
+    s32 v7;
+    u16 v6;
+    u16 v5;
+    WMStatus *s;
+
+    v5 = 1;
+    work = func_020d0e48();
+    s = work->mStatusArea;
+    r = WMi_CheckStateEx(2, 9, 10);
+    if (r != 0) {
+        return r;
+    }
+    DC_InvalidateRange(&s->mUnk_18e, 2);
+    v6 = s->mUnk_18e;
+    DC_InvalidateRange(&s->mUnk_184w, 2);
+    v7 = s->mUnk_184w == 0;
+    if (v7 == 1) {
+        DC_InvalidateRange(&s->mUnk_17e, 2);
+        v5 = s->mUnk_17e;
+        DC_InvalidateRange(&s->mMpReadyBitmap, 2);
+    }
+    if (c == 0) {
+        return 6;
+    }
+    if (v5 == 0) {
+        return 7;
+    }
+    DC_InvalidateRange(&s->mUnk_50, 2);
+    if ((u32) c == s->mUnk_50) {
+        return 6;
+    }
+    if (d + (v7 != 0 ? 4 : 2) > v6) {
+        return 6;
+    }
+    if (d == 0) {
+        return 6;
+    }
+    DC_StoreRange(c, d);
+    r = func_020d0e58(15, 7, c, d, e, f, g, a, b);
+    if (r == 0) {
+        return 2;
+    }
+    return r;
+}
