@@ -5698,3 +5698,7 @@ src/main/code_020db5d8.cpp:
 // provisional: file name and boundaries
 src/main/code_020db790.cpp:
     .init       start:0x020db790 end:0x020db794
+
+// provisional: file name and boundaries
+src/main/code_020db7a8.cpp:
+    .init       start:0x020db7a8 end:0x020dc684
