@@ -18,6 +18,10 @@ src/itcm/code_01ffa148.cpp:
     .text       start:0x01ffa148 end:0x01ffb4d0
 
 // provisional: file name and boundaries
+src/itcm/code_01ffe2dc.cpp:
+    .text       start:0x01ffe2dc end:0x01ffe930
+
+// provisional: file name and boundaries
 libs/itcm/src/boot_jump.s:
     .text       start:0x01fff31c end:0x01fff3cc
 
