@@ -299,6 +299,9 @@ public:
     virtual void vfunc_115(s32 a);
     /* 04 */ u8 pad_04[0x4];
     /* 08 */ Unk0201e754 mUnk_08;
+    /* 64 */ u8 pad_64[0x145a0];
+    /* 14604 */ u8 mUnk_14604;
+    /* 14605 */ u8 mUnk_14605;
 };
 
 class UnkStruct_020346f0 {

@@ -7,6 +7,8 @@
 #include "main/code_0208fc40.h"
 #include "main/code_02096248.h"
 #include "main/code_02007048.h"
+#include "main/code_0208e818.h"
+#include "main/code_020b20e8.h"
 
 class UnkStruct_0206fdb4;
 class UnkStruct_0209a610;
@@ -113,6 +115,22 @@ public:
     virtual ~UnkStruct_02104588();
 };
 
+class UnkStruct_0208e818B : public UnkStruct_0208e818 {
+public:
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
+};
+
+class UnkStruct_ov013_020fcb10B {
+public:
+    virtual void func_v0();
+    virtual void func_v1(s32 a);
+    virtual void func_v2(s32 a);
+    virtual void func_v3();
+    virtual void func_v4(s32 a);
+};
+
 class UnkStruct_021033d4 : public UnkStruct_02104588 {
 public:
     UnkStruct_021033d4();
@@ -190,7 +208,7 @@ public:
     /* b538 */ void *mUnk_b538;
     /* b53c */ void *mUnk_b53c;
     /* b540 */ UnkStruct_0208eebc mUnk_b540;
-    /* b5b0 */ void *mUnk_b5b0;
+    /* b5b0 */ UnkStruct_0208e818 *mUnk_b5b0;
     /* b5b4 */ void *mUnk_b5b4;
     /* b5b8 */ void *mUnk_b5b8;
     /* b5bc */ void *mUnk_b5bc;
@@ -200,14 +218,15 @@ public:
     /* b5cc */ void *mUnk_b5cc;
     /* b5d0 */ void *mUnk_b5d0;
     /* b5d4 */ void *mUnk_b5d4;
-    /* b5d8 */ u8 pad_b5d8[0x20];
+    /* b5d8 */ Unk0208fc40 *mUnk_b5d8[3];
+    /* b5e4 */ Unk0208fc40 *mUnk_b5e4[5];
     /* b5f8 */ Unk0208fc40 *mUnk_b5f8;
     /* b5fc */ Unk0208fc40 *mUnk_b5fc;
     /* b600 */ Unk0208fc40 *mUnk_b600;
-    /* b604 */ u8 pad_b604[0x14];
-    /* b618 */ void *mUnk_b618;
+    /* b604 */ Unk020295fc *mUnk_b604[5];
+    /* b618 */ UnkStruct_ov013_020fa3a0 *mUnk_b618;
     /* b61c */ void *mUnk_b61c;
-    /* b620 */ void *mUnk_b620;
+    /* b620 */ UnkStruct_ov013_020fa3a0 *mUnk_b620;
     /* b624 */ Unk020295fc *mUnk_b624;
     /* b628 */ void *mUnk_b628;
     /* b62c */ void *mUnk_b62c;
@@ -241,8 +260,8 @@ public:
     /* bc60 */ s32 mUnk_bc60;
     /* bc64 */ u8 mUnk_bc64;
     /* bc65 */ u8 pad_bc65[0xcb];
-    /* bd30 */ void *mUnk_bd30;
-    /* bd34 */ u8 pad_bd34[0x20];
+    /* bd30 */ u16 **mUnk_bd30;
+    /* bd34 */ s32 mUnk_bd34[8];
     /* bd54 */ u8 mUnk_bd54;
     /* bd55 */ u8 pad_bd55[0x3];
     /* bd58 */ void *mUnk_bd58;
@@ -273,7 +292,7 @@ public:
     /* bd90 */ s32 mUnk_bd90;
     /* bd94 */ u8 mUnk_bd94;
     /* bd95 */ u8 pad_bd95[0x3];
-    /* bd98 */ void *mUnk_bd98;
+    /* bd98 */ Unk020f18ac *mUnk_bd98;
     /* bd9c */ s32 mUnk_bd9c;
     /* bda0 */ u8 mUnk_bda0;
     /* bda1 */ u8 mUnk_bda1;
