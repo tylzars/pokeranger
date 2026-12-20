@@ -1,6 +1,7 @@
 #include "main/code_0201f6b0.h"
 #include "ov010/unk_types.h"
 #include "ov013/unk_types.h"
+#include "ov009/unk_types.h"
 
 #pragma thumb off
 
@@ -73,11 +74,7 @@ UnkStruct_0201f360 *func_0201f74c() {
 }
 
 UnkStruct_0201f360 *func_0201f728() {
-    UnkStruct_0201f360 *p = (UnkStruct_0201f360 *) func_020b2118(0xe8);
-    if (p != NULL) {
-        p = func_ov009_020fb044(p);
-    }
-    return p;
+    return new UnkStruct_020faf60();
 }
 
 UnkStruct_0201f360 *func_0201f700() {
