@@ -55,7 +55,7 @@ void func_020a60cc(void *a, s32 b) {
     func_020a5f58(data_020f4fb4, b);
 }
 
-s32 func_020a60dc() {
+s32 func_020a60dc(void *a) {
     return func_020a5f7c(data_020f4fb4);
 }
 

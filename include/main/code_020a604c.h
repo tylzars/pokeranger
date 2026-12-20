@@ -7,7 +7,7 @@
 void func_020a604c(Unk020f4fb4 *a);
 Unk020f4fb4 *func_020a6084(Unk020f4fb4 *a);
 void func_020a60cc(void *a, s32 b);
-s32 func_020a60dc();
+s32 func_020a60dc(void *a);
 void func_020a60ec(void *a, s32 b, s32 c);
 UnkStruct_0204774c *func_020a60fc(UnkStruct_020a7828 *a);
 void func_020a6108(UnkStruct_020a7828 *a);
