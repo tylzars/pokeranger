@@ -157,7 +157,7 @@ public:
 class UnkStruct_0206fe3c : public UnkStruct_0206fd84 {
 public:
     virtual ~UnkStruct_0206fe3c();
-    virtual s32 func_v2();
+    virtual void func_v2();
 
     /* 4c */ u8 pad_4c[0x18];
     /* 64 */ signed char mUnk_64;

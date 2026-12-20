@@ -5,7 +5,7 @@
 #include "main/code_02064648.h"
 #include "main/code_02097f74.h"
 #include "ov013/code_02106ed4.h"
-#include "ov013/code_02105420.h"
+#include "ov013/code_02105468.h"
 #include "ov013/code_0210574c.h"
 #include "ov013/code_02105e58.h"
 #include "ov013/code_02106a00.h"
@@ -70,9 +70,21 @@ public:
     virtual void func_v1();
 };
 
-class UnkStruct_02105468 : public UnkStruct_02105420 {
+class UnkStruct_02105468 : public UnkStruct_02105468B {
 public:
     UnkStruct_02105468(s32 a);
+
+    /* 04 */ UnkStruct_020b7ac8 mUnk_04;
+    /* 14 */ u8 mUnk_14;
+    /* 15 */ u8 mUnk_15;
+    /* 16 */ u8 mUnk_16;
+    /* 17 */ u8 mUnk_17;
+    /* 18 */ u8 mUnk_18;
+    /* 19 */ u8 mUnk_19;
+    /* 1a */ u8 mUnk_1a;
+    /* 1b */ u8 mUnk_1b;
+    /* 1c */ void *mUnk_1c;
+    /* 20 */ Unk0208fc40 *mUnk_20[4];
 };
 
 class UnkStruct_021033d4 : public UnkStruct_02104588 {

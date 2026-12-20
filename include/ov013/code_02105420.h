@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020295fc;
+class Unk0208fc40;
 
 extern void *data_ov013_02107400[];
 
@@ -10,7 +10,7 @@ class UnkStruct_02105420 {
 public:
     UnkStruct_02105420();
     virtual void func_v0();
-    virtual s32 func_v1(s32 a);
+    virtual void func_v1(s32 a);
     virtual void func_v2(s32 a, s32 b);
     virtual void func_v3();
     virtual s32 func_v4(s32 a, s32 b);
@@ -26,7 +26,7 @@ public:
     /* 1a */ u8 mUnk_1a;
     /* 1b */ u8 mUnk_1b;
     /* 1c */ void *mUnk_1c;
-    /* 20 */ Unk020295fc *mUnk_20[4];
+    /* 20 */ Unk0208fc40 *mUnk_20[4];
 };
 
 UnkStruct_02105420 *func_ov013_02105420(UnkStruct_02105420 *a);

@@ -26,6 +26,7 @@ extern "C" char SDK_OVERLAY_OV011_ID[];
 extern "C" char SDK_OVERLAY_OV012_ID[];
 extern "C" char SDK_OVERLAY_OV013_ID[];
 extern "C" char SDK_OVERLAY_OV014_ID[];
+extern "C" char SDK_OVERLAY_OV015_ID[];
 
 struct Unk0201f158 {
     /* 00 */ u8 pad_00[0x6c];

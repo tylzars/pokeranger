@@ -12,6 +12,7 @@
 #include "main/code_0208e160.h"
 #include "main/code_0208e140.h"
 #include "ov013/code_02103cf8.h"
+#include "ov013/code_02105420.h"
 #include "ov013/code_020ffa38.h"
 #include "ov013/code_0210153c.h"
 #include "ov013/code_02101b54.h"
@@ -238,7 +239,7 @@ void func_ov013_020fabac(UnkStruct_021033d4 *a, s32 b, u16 **c) {
     if ((u32) b < 5) {
         n = b;
         func_0208dc04(OFFSET_PTR(UnkStruct_0208d59c, a, 0xb648), 0, 0);
-        a->mUnk_b648.func_v1(1);
+        ((UnkStruct_02105420 *) &a->mUnk_b648)->func_v1(1);
     } else {
         func_0208dc04(OFFSET_PTR(UnkStruct_0208d59c, a, 0xb648), b - 4, 0);
     }

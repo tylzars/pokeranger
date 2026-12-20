@@ -10,6 +10,8 @@ public:
         func_020b20cc(a);
     }
     virtual ~UnkStruct_021073c4();
+    virtual void func_v2();
+    void func_ov013_021054b0();
 
     /* 70 */ void *mUnk_70;
 };
