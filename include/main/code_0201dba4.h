@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_02090c28.h"
 #include "main/code_02029640.h"
+#include "main/code_02095c48.h"
+#include "main/code_0202ac88.h"
 
 struct Unk0201e754;
 struct Unk02003260A;
@@ -90,6 +92,15 @@ typedef struct Unk020f4fbc {
 
 class UnkStruct_0201f518 {
 public:
+    UnkStruct_0201f518(s32 b) {
+        mUnk_0004 = -1;
+        mUnk_0408 = 0;
+        mUnk_040c = 0;
+        mUnk_0410 = 0;
+        mUnk_0414 = 0;
+        func_02095c48((Unk02095b54 *) &mUnk_0418, b);
+        func_0202ac88(&mUnk_3c38);
+    }
     virtual ~UnkStruct_0201f518();
     virtual void func_v2(s32 a, s32 b) = 0;
     virtual void func_v3(s32 a, s32 b) = 0;
@@ -488,7 +499,7 @@ public:
 
 class UnkStruct_0201ee4c : public UnkStruct_0201f518 {
 public:
-    UnkStruct_0201ee4c();
+    UnkStruct_0201ee4c(s32 b);
     virtual ~UnkStruct_0201ee4c();
     virtual void func_v2(s32 a, s32 b);
     virtual void func_v3(s32 a, s32 b);
@@ -498,7 +509,7 @@ public:
 
 class UnkStruct_0201ee88 : public UnkStruct_0201f518 {
 public:
-    UnkStruct_0201ee88();
+    UnkStruct_0201ee88(s32 b);
     virtual ~UnkStruct_0201ee88();
     virtual void func_v2(s32 a, s32 b);
     virtual void func_v3(s32 a, s32 b);

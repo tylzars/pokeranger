@@ -236,15 +236,13 @@ UnkStruct_020fc498::~UnkStruct_020fc498() {
     }
     func_020644b8(func_02064494());
     func_020b1074(1, 0);
-    func_0208d59c(OFFSET_PTR(UnkStruct_0208d59c, this, 0x9bf4));
 }
 
 UnkStruct_020fc498::UnkStruct_020fc498()
     : mUnk_9ad4(0), mUnk_9ad8(0), mUnk_9adc(0), mUnk_9ae0(0), mUnk_9ae4(0), mUnk_9ae8(0), mUnk_9b10(0), mUnk_9b38(0),
       mUnk_9b60(0), mUnk_9b90(0), mUnk_9b94(0), mUnk_9b98(0), mUnk_9b9c(0), mUnk_9ba0(0), mUnk_9ba4(0), mUnk_9ba8(0),
-      mUnk_9bac(0), mUnk_9bb0(0), mUnk_9bb4(0), mUnk_9be8(0), mUnk_9bec(0), mUnk_9bf0(0) {
+      mUnk_9bac(0), mUnk_9bb0(0), mUnk_9bb4(0), mUnk_9be8(0), mUnk_9bec(0), mUnk_9bf0(0), mUnk_9bf4(5) {
     s32 i;
-    func_0208d5e4(OFFSET_PTR(UnkStruct_0208d59c, this, 0x9bf4), 5);
     mUnk_9c28 = 0;
     mUnk_9c2c = 0;
     mUnk_9c80 = 0;

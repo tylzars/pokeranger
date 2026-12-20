@@ -427,7 +427,7 @@ void UnkStruct_020fc498::func_ov014_020fbb28() {
         mUnk_9be8->mUnk_69 = 1;
     }
     func_ov014_020fb1d8();
-    OFFSET_PTR(UnkStruct_0208d59c, this, 0x9bf4)->func_v0();
+    mUnk_9bf4.func_v0();
     if (func_ov014_020fb038_inline2(&f) != 0) {
         FS_CloseFile(&f);
     }

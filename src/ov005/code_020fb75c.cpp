@@ -210,7 +210,24 @@ inline UnkStruct_0202b57c::~UnkStruct_0202b57c() {
     data_020f3988 = 0;
 }
 
-UnkStruct_020fbf4c::UnkStruct_020fbf4c() : mUnk_190(0), mUnk_1194(0), mUnk_1198(0), mUnk_119c(0), mUnk_11c4(0) {
+inline UnkStruct_020636ac::UnkStruct_020636ac(u32 a) : UnkStruct_020aee8cB(a), UnkStruct_02000dd8((u32 *) mUnk_00, a) {}
+
+inline UnkStruct_020636ac::~UnkStruct_020636ac() {}
+
+inline UnkStruct_02000dd8::~UnkStruct_02000dd8() {}
+
+inline UnkStruct_02000ef0::~UnkStruct_02000ef0() {}
+
+inline UnkStruct_02000d88::~UnkStruct_02000d88() {}
+
+inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+    func_v8();
+}
+
+inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+
+UnkStruct_020fbf4c::UnkStruct_020fbf4c()
+    : mUnk_158(0x3d000), mUnk_190(0), mUnk_1194(0), mUnk_1198(0), mUnk_119c(0), mUnk_11c4(0) {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *x;

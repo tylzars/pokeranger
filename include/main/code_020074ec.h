@@ -4,7 +4,6 @@
 
 class UnkStruct_020074ec {
 public:
-    UnkStruct_020074ec();
     virtual ~UnkStruct_020074ec();
     virtual s32 func_v2() = 0;
     virtual s32 func_v3();

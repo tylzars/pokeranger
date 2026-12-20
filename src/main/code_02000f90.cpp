@@ -9,78 +9,78 @@
 
 #pragma thumb off
 
-s32 UnkStruct_02000dd8::func_02001174() {
-    return func_020b2380(&mUnk_24);
+void UnkStruct_02000dd8::func_v15() {
+    func_020b2380(&mUnk_24);
 }
 
-void UnkStruct_02000dd8::func_02001164(u32 *a) {
+void UnkStruct_02000dd8::func_v14(u32 *a) {
     func_020b2148(&mUnk_24, a);
 }
 
-u32 *UnkStruct_02000dd8::func_02001130(s32 a) {
+u32 *UnkStruct_02000dd8::func_v13(s32 a) {
     return func_020b21f8(&mUnk_24, a, mUnk_22, mUnk_20, mUnk_21, mUnk_23);
 }
 
-s32 UnkStruct_02000dd8::func_0200111c() {
+s32 UnkStruct_02000dd8::func_v12() {
     return func_020b2598(&mUnk_24, mUnk_20);
 }
 
-s32 UnkStruct_02000dd8::func_0200110c() {
+s32 UnkStruct_02000dd8::func_v11() {
     return func_020b25c8(&mUnk_24);
 }
 
-s32 UnkStruct_02000dd8::func_02001104() {
+s32 UnkStruct_02000dd8::func_v10() {
     return mUnk_30;
 }
 
-s32 UnkStruct_02000dd8::func_020010fc() {
+s32 UnkStruct_02000dd8::func_v9() {
     return mUnk_2c;
 }
 
-s32 UnkStruct_02000dd8::func_020010ec(u32 a) {
+s32 UnkStruct_02000dd8::func_v19(u32 a) {
     return func_020b23ec(&mUnk_24, a);
 }
 
-s32 UnkStruct_02000dd8::func_020010dc(u32 a) {
+s32 UnkStruct_02000dd8::func_v18(u32 a) {
     return func_020b2470(&mUnk_24, a);
 }
 
-s32 UnkStruct_02000dd8::func_020010cc(u32 a) {
+s32 UnkStruct_02000dd8::func_v17(u32 a) {
     return func_020b249c(&mUnk_24, a);
 }
 
-s32 UnkStruct_02000dd8::func_020010bc() {
+s32 UnkStruct_02000dd8::func_v16() {
     return func_020b2530(&mUnk_24);
 }
 
-void UnkStruct_0200103c::func_020010b8() {}
+void UnkStruct_02000d88::func_v15() {}
 
-void UnkStruct_0200103c::func_020010b4(s32 a) {}
+void UnkStruct_02000d88::func_v14(u32 *a) {}
 
-s32 UnkStruct_0200103c::func_020010ac(s32 a) {
+u32 *UnkStruct_02000d88::func_v13(s32 a) {
     return 0;
 }
 
-s32 UnkStruct_0200103c::func_020010a4() {
+s32 UnkStruct_02000d88::func_v12() {
     return 0;
 }
 
-s32 UnkStruct_0200103c::func_0200109c() {
+s32 UnkStruct_02000d88::func_v11() {
     return 0;
 }
 
-s32 UnkStruct_0200103c::func_02001094() {
+s32 UnkStruct_02000d88::func_v10() {
     return -16;
 }
 
-s32 UnkStruct_0200103c::func_0200108c() {
+s32 UnkStruct_02000d88::func_v9() {
     return 0;
 }
 
 // non-matching: size: the D1 copy this definition emits is 0x28 bytes (ARM) where the function at its address is 0x18
 // bytes (Thumb)
 UnkStruct_0200103c::~UnkStruct_0200103c() {
-    func_020010b8();
+    func_v8();
 }
 
 UnkStruct_02000dc8::~UnkStruct_02000dc8() {}

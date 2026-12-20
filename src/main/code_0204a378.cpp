@@ -231,7 +231,7 @@ int func_0204a378(UnkStruct_02049e1c *a, s32 b) {
         v = p->vfunc_33();
         if (a->mUnk_1cbc[a->mUnk_1cb0].mUnk_12 != 0) {
             v = p->vfunc_4();
-            if (data_020f4724->mUnk_1be < 1) {
+            if (data_020f4724->mUnk_0b4.mUnk_10a < 1) {
                 if (v == 191) {
                     r4 = 0xd6001e;
                 } else if (v == 193) {

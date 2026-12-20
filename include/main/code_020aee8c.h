@@ -1,8 +1,27 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02063384.h"
-#include "main/code_02063534.h"
+#include "main/code_02000dd8.h"
 #include "main/code_020b20e8.h"
 
-Unk02063384 *func_020aee8c(Unk02063384 *a, u32 b);
+class UnkStruct_020aee8cB {
+public:
+    UnkStruct_020aee8cB(u32 a);
+    ~UnkStruct_020aee8cB();
+
+    /* 00 */ void *mUnk_00;
+};
+
+inline UnkStruct_020aee8cB::UnkStruct_020aee8cB(u32 a) {
+    mUnk_00 = func_020b20e8(a);
+}
+
+inline UnkStruct_020aee8cB::~UnkStruct_020aee8cB() {
+    func_020b20cc(mUnk_00);
+}
+
+class UnkStruct_020636ac : public UnkStruct_020aee8cB, public UnkStruct_02000dd8 {
+public:
+    UnkStruct_020636ac(u32 a);
+    virtual ~UnkStruct_020636ac();
+};

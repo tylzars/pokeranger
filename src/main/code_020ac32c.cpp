@@ -16,15 +16,5 @@ void func_020ac358(Unk020a9b4cA *a, Unk020a9b4cB **b) {
     }
 }
 
-Unk020a9b4cF *func_020ac32c(Unk020a9b4cF *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h) {
-    a->mUnk_00 = data_020ef4e4;
-    a->mUnk_04 = b;
-    a->mUnk_00 = data_020ef2a4;
-    a->mUnk_08 = c;
-    a->mUnk_0c = d;
-    a->mUnk_10 = e;
-    a->mUnk_14 = f;
-    a->mUnk_20 = g;
-    a->mUnk_24 = h;
-    return a;
-}
+UnkStruct_020ac32c::UnkStruct_020ac32c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
+    : Unk020a9b4cB(a), mUnk_08(b), mUnk_0c(c), mUnk_10(d), mUnk_14(e), mUnk_20(f), mUnk_24(g) {}

@@ -20,7 +20,7 @@
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "main/code_020b2624.h"
-#include "main/code_020b2760.h"
+#include "main/code_020aee8c.h"
 #include "main/code_020b46fc.h"
 #include "main/code_020b6714.h"
 #include "registers.h"
@@ -167,26 +167,23 @@ inline UnkStruct_0202b57c::~UnkStruct_0202b57c() {
     data_020f3988 = 0;
 }
 
-UnkStruct_020fc400::UnkStruct_020fc400() {
-    func_02098fac(&mUnk_c0);
-    OFFSET_PTR(UnkStruct_020fdb7c, this, 0x12c)->func_ov000_020fdb7c();
-    UnkStruct_020fc400B *a = OFFSET_PTR(UnkStruct_020fc400B, this, 0x15c);
-    a->mUnk_34 = func_020b20e8(0x20000);
-    void *b = a->mUnk_34;
-    func_020b2760(a, (u32) b, 0x20000);
-    *(void **) a = data_020e401c;
-    a->mUnk_20 = 4;
-    a->mUnk_21 = 0;
-    a->mUnk_22 = 1;
-    a->mUnk_23 = 0;
-    *(void **) a = data_020e3fa8;
-    func_020b2624(&a->mUnk_24, (u32 *) b, 0x20000);
-    a->mUnk_2c = b;
-    a->mUnk_30 = 0x20000;
-    *(void **) a = data_020e7e2c;
-    mUnk_194 = 0;
-    mUnk_198 = -1;
-    mUnk_19c = 0;
+inline UnkStruct_020636ac::UnkStruct_020636ac(u32 a) : UnkStruct_020aee8cB(a), UnkStruct_02000dd8((u32 *) mUnk_00, a) {}
+
+inline UnkStruct_020636ac::~UnkStruct_020636ac() {}
+
+inline UnkStruct_02000dd8::~UnkStruct_02000dd8() {}
+
+inline UnkStruct_02000ef0::~UnkStruct_02000ef0() {}
+
+inline UnkStruct_02000d88::~UnkStruct_02000d88() {}
+
+inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+    func_v8();
+}
+
+inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+
+UnkStruct_020fc400::UnkStruct_020fc400() : mUnk_15c(0x20000), mUnk_194(0), mUnk_198(-1), mUnk_19c(0) {
     func_ov000_020fc298(30, 1);
     func_0201e754(&data_020f18c8->mUnk_08);
     func_0201e590(&data_020f18c8->mUnk_08, 3);
@@ -212,14 +209,4 @@ UnkStruct_020fc400::~UnkStruct_020fc400() {
         mUnk_194 = 0;
     }
     func_020644b8(func_02064494());
-    mUnk_15c = data_020e7e2c;
-    mUnk_15c = data_020e3fa8;
-    mUnk_15c = data_020e401c;
-    mUnk_15c = data_020e4094;
-    mUnk_16c = data_020e40f8;
-    mUnk_15c = data_020e4134;
-    OFFSET_PTR(UnkStruct_020fc400B, this, 0x15c)->vfunc_20();
-    func_020b20cc(mUnk_190);
-    OFFSET_PTR(UnkStruct_020fdb7c, this, 0x12c)->func_ov000_020fdb38();
-    func_02098f18(&mUnk_c0);
 }

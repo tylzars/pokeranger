@@ -8,23 +8,25 @@ class UnkStruct_02000dd8 : public UnkStruct_02000ef0 {
 public:
     UnkStruct_02000dd8(u32 *a, s32 b);
     virtual ~UnkStruct_02000dd8();
-    virtual s32 func_020010bc();
-    virtual s32 func_020010cc(u32 a);
-    virtual s32 func_020010dc(u32 a);
-    virtual s32 func_020010ec(u32 a);
-    virtual s32 func_020010fc();
-    virtual s32 func_02001104();
-    virtual s32 func_0200110c();
-    virtual s32 func_0200111c();
-    virtual u32 *func_02001130(s32 a);
-    virtual void func_02001164(u32 *a);
-    virtual s32 func_02001174();
+    virtual s32 func_v9();
+    virtual s32 func_v10();
+    virtual s32 func_v11();
+    virtual s32 func_v12();
+    virtual u32 *func_v13(s32 a);
+    virtual void func_v14(u32 *a);
+    virtual void func_v15();
+    virtual s32 func_v16();
+    virtual s32 func_v17(u32 a);
+    virtual s32 func_v18(u32 a);
+    virtual s32 func_v19(u32 a);
 
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 mUnk_22;
-    /* 23 */ u8 mUnk_23;
     /* 24 */ Unk020b2624 mUnk_24;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
 };
+
+inline UnkStruct_02000dd8::UnkStruct_02000dd8(u32 *a, s32 b) : UnkStruct_02000ef0(a, b) {
+    func_020b2624(&mUnk_24, a, b);
+    mUnk_2c = (s32) a;
+    mUnk_30 = b;
+}

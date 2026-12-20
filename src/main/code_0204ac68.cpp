@@ -545,7 +545,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
             } else if (mUnk_1ba2 < 60) {
                 mUnk_1ba2 = mUnk_1ba2 + 1;
             } else if (mUnk_1ba2 == 60) {
-                data_020f18c8->vfunc_108(mUnk_1af0, data_020f4724->mUnk_1b8, 0);
+                data_020f18c8->vfunc_108(mUnk_1af0, data_020f4724->mUnk_0b4.mUnk_104, 0);
                 mUnk_1ba2 = 100;
             } else if (mUnk_1ba2 == 100) {
                 if (data_020f18c8->vfunc_109(mUnk_1af0) != 0) {

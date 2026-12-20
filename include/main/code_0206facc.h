@@ -188,7 +188,7 @@ public:
 
 class UnkStruct_0206ff74 : public UnkStruct_02085adc {
 public:
-    UnkStruct_0206ff74();
+    UnkStruct_0206ff74(s32 *a);
     virtual ~UnkStruct_0206ff74();
     virtual s32 func_v6();
     virtual void func_v26();
@@ -196,7 +196,7 @@ public:
 
 class UnkStruct_0206ffa8 : public UnkStruct_02085adc {
 public:
-    UnkStruct_0206ffa8();
+    UnkStruct_0206ffa8(s32 *a);
     virtual ~UnkStruct_0206ffa8();
     virtual s32 func_v6();
     virtual void func_v26();

@@ -40,18 +40,6 @@ inline UnkStruct_02000e10B::UnkStruct_02000e10B() {
 
 inline UnkStruct_02000e10::UnkStruct_02000e10() {}
 
-inline UnkStruct_02000ef0::UnkStruct_02000ef0(u32 *a, s32 b) : UnkStruct_02000d88(a, b) {}
-
-inline UnkStruct_02000dd8::UnkStruct_02000dd8(u32 *a, s32 b) : UnkStruct_02000ef0(a, b) {
-    mUnk_20 = 4;
-    mUnk_21 = 0;
-    mUnk_22 = 1;
-    mUnk_23 = 0;
-    func_020b2624(&mUnk_24, a, b);
-    mUnk_2c = (s32) a;
-    mUnk_30 = b;
-}
-
 inline UnkStruct_02001184::UnkStruct_02001184() {
     data_020f1860 = (s32) this;
 }

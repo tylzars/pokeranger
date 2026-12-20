@@ -342,7 +342,7 @@ s32 UnkStruct_0208ab34::func_v29(s32 b) {
             func_020965c8((Unk02096248 *) &mUnk_2f84, x);
             DC_FlushRange(((Unk02096248 *) &mUnk_2f84)->mUnk_04, ((Unk02096248 *) &mUnk_2f84)->mUnk_08);
             z = ((Unk02096248 *) &mUnk_2f84)->mUnk_08;
-            q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) ((u8 *) this + 0x5808))) + (s << 5);
+            q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5808)) + (s << 5);
             func_020b6674(data_020f5008, 112, (s32) ((Unk02096248 *) &mUnk_2f84)->mUnk_04, q2, z);
             s += 30;
             t += 30;
@@ -429,7 +429,7 @@ void UnkStruct_0208ab34::func_v28() {
     func_02096594((Unk02096248 *) (&mUnk_2f84), w);
     DC_FlushRange(((Unk02096248 *) (&mUnk_2f84))->mUnk_04, ((Unk02096248 *) (&mUnk_2f84))->mUnk_08);
     z = ((Unk02096248 *) (&mUnk_2f84))->mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680(&mUnk_57e0)) + 0x180;
+    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_57e0)) + 0x180;
     func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) (&mUnk_2f84))->mUnk_04, q2, z);
     func_02090248(func_020901d4(0, buf, data_020f4724->mUnk_2a8, 3, 0, 0), buf, 0xd40016, 1);
     p = (u32 *) ((u8 *) this + 0x44);
@@ -443,7 +443,7 @@ void UnkStruct_0208ab34::func_v28() {
     func_020965c8((Unk02096248 *) (&mUnk_2f84), buf);
     DC_FlushRange(((Unk02096248 *) (&mUnk_2f84))->mUnk_04, ((Unk02096248 *) (&mUnk_2f84))->mUnk_08);
     z = ((Unk02096248 *) (&mUnk_2f84))->mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680(&mUnk_57e0)) + 0x500;
+    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_57e0)) + 0x500;
     func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) (&mUnk_2f84))->mUnk_04, q2, z);
     x = func_02097f74(data_020f474c, 22, 0xd40017);
     p = (u32 *) ((u8 *) this + 0x44);
@@ -493,7 +493,7 @@ void UnkStruct_0208ab34::func_v28() {
     func_020965c8((Unk02096248 *) (&mUnk_2f84), buf);
     DC_FlushRange(((Unk02096248 *) (&mUnk_2f84))->mUnk_04, ((Unk02096248 *) (&mUnk_2f84))->mUnk_08);
     z = ((Unk02096248 *) (&mUnk_2f84))->mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680(&mUnk_57e0)) + 0x880;
+    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_57e0)) + 0x880;
     func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) (&mUnk_2f84))->mUnk_04, q2, z);
     func_020b20b0(buf);
 }

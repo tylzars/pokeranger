@@ -122,7 +122,7 @@ void func_0203431c(UnkStruct_020346f0 *a, Vec3 *b) {
         }
         case 13:
             if (a->mUnk_61c == 0) {
-                if (a->mUnk_61e > 0 && data_020f4724->mUnk_204 < data_020f4724->mUnk_1b8) {
+                if (a->mUnk_61e > 0 && data_020f4724->mUnk_204 < data_020f4724->mUnk_0b4.mUnk_104) {
                     func_02070838(data_020f4724);
                     ((Unk0202d20cE *) &a->mUnk_4fc)->mUnk_00[0].func_v2(0x3a);
                     a->mUnk_61e--;

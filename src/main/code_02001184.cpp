@@ -18,78 +18,78 @@
 
 #pragma thumb on
 
-void func_020013bc(Unk02001378 *a) {
-    Unk02001378 *b = a->mUnk_08;
+void UnkStruct_0200103c::func_v8() {
+    UnkStruct_0200103c *b = mUnk_08;
     if (b == 0) {
-        a->mUnk_04->mUnk_08 = a->mUnk_0c;
-        Unk02001378B *c = a->mUnk_04;
-        Unk02001378 *d = c->mUnk_08;
+        mUnk_04->mUnk_08 = mUnk_0c;
+        Unk02001378B *c = mUnk_04;
+        UnkStruct_0200103c *d = c->mUnk_08;
         if (d != 0) {
             d->mUnk_08 = 0;
         }
     } else {
-        b->mUnk_0c = a->mUnk_0c;
+        b->mUnk_0c = mUnk_0c;
     }
-    Unk02001378 *e = a->mUnk_0c;
+    UnkStruct_0200103c *e = mUnk_0c;
     if (e == 0) {
-        a->mUnk_04->mUnk_0c = a->mUnk_08;
-        Unk02001378B *f = a->mUnk_04;
-        Unk02001378 *g = f->mUnk_0c;
+        mUnk_04->mUnk_0c = mUnk_08;
+        Unk02001378B *f = mUnk_04;
+        UnkStruct_0200103c *g = f->mUnk_0c;
         if (g != 0) {
             g->mUnk_0c = 0;
         }
     } else {
-        e->mUnk_08 = a->mUnk_08;
+        e->mUnk_08 = mUnk_08;
     }
-    a->mUnk_0c = 0;
-    a->mUnk_08 = a->mUnk_0c;
-    a->mUnk_04->mUnk_04--;
-    a->mUnk_04 = 0;
+    mUnk_0c = 0;
+    mUnk_08 = mUnk_0c;
+    mUnk_04->mUnk_04--;
+    mUnk_04 = 0;
 }
 
-void func_02001398(Unk02001378 *a, Unk02001378B *b) {
-    a->mUnk_04 = b;
+void UnkStruct_0200103c::func_v7(Unk02001378B *b) {
+    mUnk_04 = b;
     if (b->mUnk_08 != 0) {
-        a->mUnk_08 = b->mUnk_0c;
-        b->mUnk_0c->mUnk_0c = a;
-        b->mUnk_0c = a;
+        mUnk_08 = b->mUnk_0c;
+        b->mUnk_0c->mUnk_0c = this;
+        b->mUnk_0c = this;
     } else {
-        b->mUnk_0c = a;
+        b->mUnk_0c = this;
         b->mUnk_08 = b->mUnk_0c;
     }
     b->mUnk_04++;
 }
 
-void func_02001378(Unk02001378 *a, Unk02001378B *b) {
-    a->mUnk_04 = b;
-    Unk02001378 *c = b->mUnk_08;
+void UnkStruct_0200103c::func_v6(Unk02001378B *b) {
+    mUnk_04 = b;
+    UnkStruct_0200103c *c = b->mUnk_08;
     if (c != 0) {
-        a->mUnk_0c = c;
-        b->mUnk_08->mUnk_08 = a;
-        b->mUnk_08 = a;
+        mUnk_0c = c;
+        b->mUnk_08->mUnk_08 = this;
+        b->mUnk_08 = this;
     } else {
-        b->mUnk_0c = a;
+        b->mUnk_0c = this;
         b->mUnk_08 = b->mUnk_0c;
     }
     b->mUnk_04++;
 }
 
-void func_02001368(UnkStruct_0200103c *a, s32 b) {
-    a->func_020010b4(b);
+void UnkStruct_0200103c::func_v5(Unk02001378B *b) {
+    func_v7(b);
 }
 
-u32 func_02001364(Unk02001378B *a) {
-    return (u32) a->mUnk_0c;
+UnkStruct_0200103c *UnkStruct_0200103c::func_v4() {
+    return mUnk_0c;
 }
 
-u32 func_02001360(Unk02001378B *a) {
-    return (u32) a->mUnk_08;
+UnkStruct_0200103c *UnkStruct_0200103c::func_v3() {
+    return mUnk_08;
 }
 
 // non-matching: size: the D0 copy this definition emits is 0x1c bytes (Thumb) where the function at its address is 0x30
 // bytes (ARM)
 UnkStruct_0200103c::~UnkStruct_0200103c() {
-    func_020010b8();
+    func_v8();
 }
 
 // non-matching: size, frame: the zero stores to the stack locals at [sp,#12], [sp,#8], [sp,#4], [sp,#24], [sp,#20],

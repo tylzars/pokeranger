@@ -10,6 +10,7 @@
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
 #include "main/code_0202d20c.h"
+#include "main/code_0202dbec.h"
 #include "main/code_0203f27c.h"
 #include "main/code_02016f20.h"
 #include "main/code_020935ec.h"
@@ -34,8 +35,8 @@ s32 func_0202c628() {
     return 0x1000;
 }
 
-void Unk0202d20cC::vfunc_5() {
-    vfunc_7();
+void UnkStruct_0202dbec::func_0202c618() {
+    func_0202dcd4();
 }
 
 s32 UnkStruct_0202d034::func_02002348() {

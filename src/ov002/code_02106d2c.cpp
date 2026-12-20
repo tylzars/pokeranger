@@ -989,7 +989,7 @@ void func_ov002_02106d2c(UnkStruct_0210b9d8 *a) {
         a->mUnk_b9a2 = 20;
         if (a->mUnk_b99b == 0) {
             t = 1;
-            a->mUnk_bfa8->mUnk_1e4 = t;
+            a->mUnk_bfa8->mUnk_0b4.mUnk_130 = t;
             a->mUnk_b99b = t;
             a->mUnk_b9a4 = 20;
         }
@@ -998,7 +998,7 @@ void func_ov002_02106d2c(UnkStruct_0210b9d8 *a) {
             if (a->mUnk_b9a2 == 0) {
                 if (a->mUnk_bfa4[i]->mUnk_12 == 0) {
                     t = 3;
-                    a->mUnk_bfa8->mUnk_1e4 = t;
+                    a->mUnk_bfa8->mUnk_0b4.mUnk_130 = t;
                     a->mUnk_b99b = 0;
                     func_020707e8((Unk020707e8 *) a->mUnk_bfa8);
                 }

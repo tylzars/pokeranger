@@ -391,16 +391,15 @@ UnkStruct_020737c8::~UnkStruct_020737c8() {
     }
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
     func_0201d5a8(*this);
-    func_0208d59c(OFFSET_PTR(UnkStruct_0208d59c, this, 0x75b4));
+    OFFSET_PTR(UnkStruct_0208d59c, this, 0x75b4)->~UnkStruct_0208d59c();
     OFFSET_PTR(Unk0202c330, this, 0x7510)->~Unk0202c330();
     OFFSET_PTR(Unk0202c330, this, 0x74e8)->~Unk0202c330();
     OFFSET_PTR(Unk0202c330, this, 0x74c0)->~Unk0202c330();
     OFFSET_PTR(Unk0202c330, this, 0x7498)->~Unk0202c330();
 }
 
-// non-matching: size: a cmp r0, #0 / beq.n precedes each constructor call at +0x7498, +0x74c0, +0x74e8 and +0x7510
-// (placement new: those members are Unk0202ba08, not Unk0202c330); movs r4, #1 sits later and the ldrb before the
-// last strb uses r0 where r1 is used; 16 bytes larger
+// non-matching: size: cmp r0, #0 / beq.n at each constructor call at +0x7498, +0x74c0, +0x74e8, +0x7510 and +0x75b4 vs
+// no cmp; movs r4, #1 later vs earlier; the ldrb before the last strb: r0 vs r1; 20 bytes larger
 UnkStruct_020737c8::UnkStruct_020737c8(const Unk020737c8D &a) : UnkStruct_02071058(a) {
     s32 i;
     u8 *p;
@@ -428,7 +427,7 @@ UnkStruct_020737c8::UnkStruct_020737c8(const Unk020737c8D &a) : UnkStruct_020710
     mUnk_75a0 = 0;
     mUnk_75ac = 0;
     mUnk_75b0 = 0;
-    func_0208d5e4(OFFSET_PTR(UnkStruct_0208d59c, this, 0x75b4), 5);
+    ::new (OFFSET_PTR(UnkStruct_0208d59c, this, 0x75b4)) UnkStruct_0208d59c(5);
     mUnk_75e8 = 0;
     mUnk_75ec = 0;
     mUnk_7640 = 0;

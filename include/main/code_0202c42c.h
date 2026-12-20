@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02002398.h"
+#include "main/code_0202dbec.h"
 
 struct Unk0203f27cB;
 struct Unk020f398c;
@@ -26,7 +27,7 @@ typedef struct Unk020f398cB {
     /* 04 */ u32 mUnk_04;
 } Unk020f398cB;
 
-class UnkStruct_0202d034 : public UnkStruct_0200568c {
+class UnkStruct_0202d034 : public UnkStruct_0200568c, public UnkStruct_0202dbec {
 public:
     UnkStruct_0202d034();
     virtual ~UnkStruct_0202d034();
@@ -72,9 +73,6 @@ public:
     virtual s32 func_020024a0();
     virtual void func_0200465c();
 
-    /* 480 */ u8 pad_480[0x4];
-    /* 484 */ s32 mUnk_484;
-    /* 488 */ s32 mUnk_488;
     /* 48c */ void *mUnk_48c;
     /* 490 */ void *mUnk_490;
     /* 494 */ void *mUnk_494;

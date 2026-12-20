@@ -2,6 +2,7 @@
 #include "main/code_02005c60.h"
 #include "main/code_020daa10.h"
 #include "main/code_0202d20c.h"
+#include "main/code_0202dbec.h"
 #include "main/code_02005420.h"
 #include "main/code_02005450.h"
 #include "main/code_020053c8.h"
@@ -66,7 +67,7 @@ UnkStruct_020346f0 *func_0202d120(UnkStruct_020346f0 *a) {
     }
     func_020daa10(&a->mUnk_4fc, 1, 32, 0);
     *(const void **) &a->mUnk_480 = data_020e6930;
-    ((Unk0202d20cC *) &a->mUnk_480)->vfunc_8();
+    ((UnkStruct_0202dbec *) &a->mUnk_480)->func_0202dd28();
     func_0200568c((Unk02003260A *) a);
     return a;
 }
@@ -262,7 +263,7 @@ UnkStruct_020346f0 *func_0202d034(UnkStruct_020346f0 *a) {
     }
     func_020daa10(&a->mUnk_4fc, 1, 32, 0);
     *(const void **) &a->mUnk_480 = data_020e6930;
-    ((Unk0202d20cC *) &a->mUnk_480)->vfunc_8();
+    ((UnkStruct_0202dbec *) &a->mUnk_480)->func_0202dd28();
     func_0200568c((Unk02003260A *) a);
     return a;
 }

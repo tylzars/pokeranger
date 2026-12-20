@@ -44,25 +44,9 @@
 
 #pragma thumb on
 
-// non-matching: size: the constructor calls at +0x4, +0x848 and +0x870 are each preceded by cmp r0, #0 / beq.n, and the
-// call at +0x4 by an extra adds r1, r4, #0; 16 bytes larger
-Unk020f4724B *func_0208c954(Unk020f4724B *a, s32 *b) {
-    UnkStruct_0208c8b4 *t = (UnkStruct_0208c8b4 *) a;
-    func_02020474(a);
-    *(void **) a = data_020eb7b8;
-    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8();
-    *OFFSET_PTR(Unk02077980B, a, 0x14) = *(Unk02077980B *) b;
-    t->mUnk_0038 = 0;
-    t->mUnk_003c = 0;
-    t->mUnk_0040 = 0;
-    *(void **) a = data_020e98a8;
-    t->mUnk_0844 = 0;
-    new (OFFSET_PTR(Unk0202c330, a, 0x848)) Unk0202c330(0);
-    new (OFFSET_PTR(UnkStruct_0208eebc, a, 0x870)) UnkStruct_0208eebc(0, 2);
-    t->mUnk_08e0 = -1;
-    t->mUnk_08e4 = 0;
-    return a;
-}
+UnkStruct_0208c8b4::UnkStruct_0208c8b4(s32 *a)
+    : UnkStruct_02071058(*(Unk020737c8D *) a), mUnk_0844(0), mUnk_0848(0), mUnk_0870(0, 2), mUnk_08e0(-1),
+      mUnk_08e4(0) {}
 
 // non-matching: size: the address of data_020f18ac is kept in r3 for the whole function (ldr r3, [pc] / ldr r4,
 // [r3, #0]), here each use loads it again (ldr r5, [pc] / ldr r7, [r5, #0]); the loop counter is r5 where r4 is used

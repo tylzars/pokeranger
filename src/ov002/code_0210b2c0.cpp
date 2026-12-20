@@ -222,10 +222,7 @@ UnkStruct_0210b9d8::UnkStruct_0210b9d8()
     Unk020f4724 *p;
     q[0] = q[6];
     q[1] = q[7];
-    p = (Unk020f4724 *) func_020b2118(0x2e0);
-    if (p != 0) {
-        p = func_0207132c(p);
-    }
+    p = (Unk020f4724 *) ::new (func_020b2118(0x2e0)) Unk020f4724();
     mUnk_bfa8 = p;
     func_02015834(&data_020f18ac->mUnk_60dc[0]);
     mUnk_bf98 = 0;
@@ -240,9 +237,7 @@ UnkStruct_0210b9d8::UnkStruct_0210b9d8()
 
 UnkStruct_0210b9d8::~UnkStruct_0210b9d8() {
     Unk0201c78c *p;
-    if (mUnk_bfa8 != 0) {
-        mUnk_bfa8->func_v1();
-    }
+    delete mUnk_bfa8;
     p = mUnk_00d0;
     if (p != 0) {
         if (p != 0) {

@@ -1,4 +1,5 @@
 #include "main/code_020aea9c.h"
+#include "main/code_020ac32c.h"
 #include "main/code_020aee8c.h"
 #include "main/code_020ad118.h"
 #include "main/code_02063534.h"
@@ -11,6 +12,8 @@
 #include "code_020c1504.h"
 #include "code_020c1734.h"
 #include "fixed_arctangent.h"
+
+UnkStruct_020636ac *func_020aee8c(UnkStruct_020636ac *a, u32 b);
 
 #pragma thumb on
 
@@ -48,7 +51,7 @@ Unk020aef18C *func_020aed98(Unk020aef18C *a) {
         b->mUnk_54 = 0;
         b->mUnk_58 = 0;
         func_020aef18(&b->mUnk_5c);
-        func_020aee8c(OFFSET_PTR(Unk02063384, b, 0x68), 0x800);
+        func_020aee8c(OFFSET_PTR(UnkStruct_020636ac, b, 0x68), 0x800);
         func_020aee80(&b->mUnk_a0);
         func_020aee7c(&b->mUnk_ac);
         func_020aee68(&b->mUnk_a0, 0x80);
@@ -68,7 +71,7 @@ Unk020aef18C *func_020aed28(Unk020aef18C *a) {
     if (b != 0) {
         func_020aecec(func_020aed20(&b->mUnk_a0), func_020aed14(&b->mUnk_a0), *(Unk020aef18G *) func_020d93b4(&e, 1));
         func_020aece0(&b->mUnk_a0);
-        func_020638e0(OFFSET_PTR(Unk02063384, b, 0x68));
+        OFFSET_PTR(UnkStruct_020636ac, b, 0x68)->UnkStruct_020636ac::~UnkStruct_020636ac();
         b->UnkStruct_020aeccc::~UnkStruct_020aeccc();
         func_020b20cc(b);
     }
@@ -120,24 +123,24 @@ s32 func_020aec90(Unk020aef18C *a) {
     return 0;
 }
 
-s32 func_020aec40(Unk020a9b4cE *a, u32 b, Vec3 *c) {
+s32 UnkStruct_020ef298::func_v0(u32 b, Vec3 *c) {
     s32 d;
     if (b == 0) {
-        a->mUnk_0c = c->x;
-        a->mUnk_10 = c->y;
+        mUnk_0c = c->x;
+        mUnk_10 = c->y;
     } else {
-        d = func_020c1734(b << 12, a->mUnk_04 << 12);
-        c->x = func_020af1f8(a->mUnk_0c, a->mUnk_14, d);
-        c->y = func_020af1f8(a->mUnk_10, a->mUnk_18, d);
+        d = func_020c1734(b << 12, mUnk_04 << 12);
+        c->x = func_020af1f8(mUnk_0c, mUnk_14, d);
+        c->y = func_020af1f8(mUnk_10, mUnk_18, d);
     }
-    c->z = a->mUnk_08;
-    if (b >= a->mUnk_04) {
+    c->z = mUnk_08;
+    if (b >= mUnk_04) {
         return 1;
     }
     return 0;
 }
 
-s32 func_020aea9c(Unk020a9b4cF *a, u32 b, Vec3 *c) {
+s32 UnkStruct_020ac32c::func_v0(u32 b, Vec3 *c) {
     s32 d;
     s32 e;
     s64 f;
@@ -146,27 +149,27 @@ s32 func_020aea9c(Unk020a9b4cF *a, u32 b, Vec3 *c) {
     s32 i;
     s32 j;
     if (b == 0) {
-        d = TO_FIXED12(c->x - a->mUnk_0c);
-        e = TO_FIXED12(c->y - a->mUnk_10);
-        a->mUnk_18 = FROM_FIXED12(FX_Sqrt(MUL_FIXED12_ROUNDED(d, d) + MUL_FIXED12_ROUNDED(e, e)));
-        a->mUnk_1c = FX_Atan2Idx(e, d) >> 4;
+        d = TO_FIXED12(c->x - mUnk_0c);
+        e = TO_FIXED12(c->y - mUnk_10);
+        mUnk_18 = FROM_FIXED12(FX_Sqrt(MUL_FIXED12_ROUNDED(d, d) + MUL_FIXED12_ROUNDED(e, e)));
+        mUnk_1c = FX_Atan2Idx(e, d) >> 4;
     } else {
-        f = func_020c1734(b << 12, a->mUnk_04 << 12);
-        g = a->mUnk_1c + MUL_FIXED12_ROUNDED(a->mUnk_20, f);
+        f = func_020c1734(b << 12, mUnk_04 << 12);
+        g = mUnk_1c + MUL_FIXED12_ROUNDED(mUnk_20, f);
         h = ((g << 4) & 0xffff) >> 4;
         i = data_020df688[h * 2 + 1];
         j = data_020df688[h * 2];
-        c->x = a->mUnk_0c + MUL_FIXED12_ROUNDED(i, a->mUnk_14);
-        c->y = a->mUnk_10 + MUL_FIXED12_ROUNDED(j, a->mUnk_14);
-        g = a->mUnk_1c + MUL_FIXED12_ROUNDED(a->mUnk_24, f);
+        c->x = mUnk_0c + MUL_FIXED12_ROUNDED(i, mUnk_14);
+        c->y = mUnk_10 + MUL_FIXED12_ROUNDED(j, mUnk_14);
+        g = mUnk_1c + MUL_FIXED12_ROUNDED(mUnk_24, f);
         h = ((g << 4) & 0xffff) >> 4;
         i = data_020df688[h * 2 + 1];
         j = data_020df688[h * 2];
-        c->x += MUL_FIXED12_ROUNDED(i, a->mUnk_18 - a->mUnk_14);
-        c->y += MUL_FIXED12_ROUNDED(j, a->mUnk_18 - a->mUnk_14);
+        c->x += MUL_FIXED12_ROUNDED(i, mUnk_18 - mUnk_14);
+        c->y += MUL_FIXED12_ROUNDED(j, mUnk_18 - mUnk_14);
     }
-    c->z = a->mUnk_08;
-    if (b >= a->mUnk_04) {
+    c->z = mUnk_08;
+    if (b >= mUnk_04) {
         return 1;
     }
     return 0;

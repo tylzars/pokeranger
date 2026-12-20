@@ -1,4 +1,5 @@
 #include "main/code_0202d20c.h"
+#include "main/code_0202dbec.h"
 #include "main/code_02041584.h"
 #include "main/code_020058f0.h"
 #include "main/code_020053c8.h"
@@ -42,7 +43,7 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     *(const void **) &a->mUnk_480 = data_020e6930;
     a->mUnk_484 = 0;
     a->mUnk_488 = 0;
-    ((Unk0202d20cC *) &a->mUnk_480)->vfunc_5();
+    ((UnkStruct_0202dbec *) &a->mUnk_480)->func_0202c618();
     *(const void **) a = data_020e66ec;
     a->mUnk_08 = (s32) data_020e6890;
     a->mUnk_2b8 = (s32) data_020e68a8;

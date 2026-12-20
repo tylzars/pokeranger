@@ -4,8 +4,9 @@
 #include "main/code_020b2624.h"
 #include "main/code_02064648.h"
 #include "main/code_02097f74.h"
-#include "main/code_020b2760.h"
+#include "main/code_020aee8c.h"
 #include "main/code_02088c34.h"
+#include "main/code_02098ad4.h"
 #include "main/code_0207208c.h"
 #include "main/code_0201f150.h"
 #include "main/code_0202ad04.h"
@@ -53,20 +54,24 @@ public:
     /* 20 */ UnkStruct_020b7ac8 mUnk_20;
 };
 
-class UnkStruct_020fc400B : public UnkStruct_020b2760 {
-public:
-    virtual void vfunc_18();
-    virtual void vfunc_1c();
-    virtual void vfunc_20();
+struct Unk020f4754B : public Unk020f4754 {
+    Unk020f4754B() {
+        func_02098fac(this);
+    }
+    ~Unk020f4754B() {
+        func_02098f18(this);
+    }
+};
 
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 mUnk_22;
-    /* 23 */ u8 mUnk_23;
-    /* 24 */ Unk020b2624 mUnk_24;
-    /* 2c */ void *mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ void *mUnk_34;
+struct Unk020fdb7cC {
+    Unk020fdb7cC() {
+        ((UnkStruct_020fdb7c *) this)->func_ov000_020fdb7c();
+    }
+    ~Unk020fdb7cC() {
+        ((UnkStruct_020fdb7c *) this)->func_ov000_020fdb38();
+    }
+
+    /* 00 */ u8 pad_00[0x30];
 };
 
 class UnkStruct_020fc400 : public UnkStruct_020fc7f8 {
@@ -85,13 +90,9 @@ public:
     /* 03c */ UnkStruct_0202b57c mUnk_3c;
     /* 08c */ Unk020f4fd0 mUnk_8c;
     /* 090 */ UnkStruct_02097f74 mUnk_90;
-    /* 0c0 */ Unk020f4754 mUnk_c0;
-    /* 12c */ u8 mUnk_12c[0x30];
-    /* 15c */ void *mUnk_15c;
-    /* 160 */ u8 pad_160[0xc];
-    /* 16c */ void *mUnk_16c;
-    /* 170 */ u8 pad_170[0x20];
-    /* 190 */ void *mUnk_190;
+    /* 0c0 */ Unk020f4754B mUnk_c0;
+    /* 12c */ Unk020fdb7cC mUnk_12c;
+    /* 15c */ UnkStruct_020636ac mUnk_15c;
     /* 194 */ Unk020f4724B *mUnk_194;
     /* 198 */ s32 mUnk_198;
     /* 19c */ s32 mUnk_19c;

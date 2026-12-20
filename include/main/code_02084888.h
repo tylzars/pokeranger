@@ -65,9 +65,6 @@ extern u8 data_020eb490[];
 extern u8 data_020eb4a4[];
 extern u8 data_020eb4c4[];
 
-Unk020f4724B *func_020855f0(Unk020f4724B *a, s32 *b);
-Unk020f4724B *func_02085324(Unk020f4724B *a, s32 *b);
-
 class UnkStruct_02085060 : public UnkStruct_0208a0b4 {
 public:
     UnkStruct_02085060(s32 *a);
@@ -127,7 +124,9 @@ public:
 
 class UnkStruct_02085adc : public UnkStruct_02071058 {
 public:
-    UnkStruct_02085adc();
+    UnkStruct_02085adc(s32 *a)
+        : UnkStruct_02071058(*(Unk020737c8D *) a), mUnk_38e8(0), mUnk_38ec(0), mUnk_38f0(0), mUnk_3918(0),
+          mUnk_4798(0, 2), mUnk_4808(0), mUnk_480c(-1), mUnk_4810(0), mUnk_4811(1) {}
     virtual ~UnkStruct_02085adc();
     s32 func_020858b8(u16 a, u16 b);
     virtual void func_v2();
@@ -155,24 +154,20 @@ public:
     virtual void func_v24();
     virtual void func_v25();
     virtual void func_v26() = 0;
-    virtual void func_v27() = 0;
 
     /* 0042 */ u8 pad_0042[0x2082];
     /* 20c4 */ Unk02096248 mUnk_20c4;
-    /* 20e8 */ u8 pad_20e8[0x1800];
+    /* 20e8 */ u8 mUnk_20e8[0x1000];
+    /* 30e8 */ u8 mUnk_30e8[0x800];
     /* 38e8 */ void *mUnk_38e8;
     /* 38ec */ void *mUnk_38ec;
-    /* 38f0 */ u8 pad_38f0[0xc26];
-    /* 4516 */ u8 pad_4516[0x276];
-    /* 478c */ s32 mUnk_478c;
-    /* 4790 */ u16 mUnk_4790;
-    /* 4792 */ u16 mUnk_4792;
-    /* 4794 */ u16 mUnk_4794;
-    /* 4796 */ u16 mUnk_4796;
-    /* 4798 */ u8 pad_4798[0x6c];
-    /* 4804 */ s32 mUnk_4804;
-    /* 4808 */ u8 pad_4808[0x4];
+    /* 38f0 */ Unk0202c330 mUnk_38f0;
+    /* 3918 */ Unk0202c330 mUnk_3918;
+    /* 3940 */ UnkStruct_0208e818 mUnk_3940;
+    /* 4798 */ UnkStruct_0208eebc mUnk_4798;
+    /* 4808 */ s32 mUnk_4808;
     /* 480c */ s32 mUnk_480c;
     /* 4810 */ u8 mUnk_4810;
     /* 4811 */ u8 mUnk_4811;
+    /* 4812 */ u8 pad_4812[2];
 };

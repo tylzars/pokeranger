@@ -1,8 +1,23 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0202d20c.h"
-#include "main/code_0202cb30.h"
 #include "main/code_020b20b0.h"
 
-Unk0202d20cC *func_0202dbec(Unk0202d20cC *a);
+class UnkStruct_0202dbec {
+public:
+    static void operator delete(void *a) {
+        func_020b20cc(a);
+    }
+    virtual ~UnkStruct_0202dbec();
+    virtual s32 func_0202dc30();
+    virtual void *func_0202dc6c();
+    virtual void *func_0202dc7c();
+    virtual void func_0202c618();
+    virtual void func_0202dc8c();
+    virtual void func_0202dcd4();
+    virtual void func_0202dd28();
+    virtual void func_0202ddb8(UnkStruct_0202dbec *a);
+
+    /* 04 */ UnkStruct_0202dbec *mUnk_04;
+    /* 08 */ UnkStruct_0202dbec *mUnk_08;
+};

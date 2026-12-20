@@ -26,20 +26,21 @@
 #include "main/code_0205e7d4.h"
 #include "main/code_0201a654.h"
 #include "main/code_02002970.h"
-#include "main/code_02013910.h"
 #include "main/code_0205a898.h"
 #include "main/code_02003e88.h"
 
 #pragma thumb on
 
-inline UnkStruct_02013910::UnkStruct_02013910() {
+// non-matching: size, call: 0x20 bytes vs 0x38; the base constructor inline in a thumb copy vs a blx at +8 in an arm
+// function
+inline UnkStruct_02002970::UnkStruct_02002970() {
     mUnk_10 = 0;
     mUnk_14 = 0;
     mUnk_18 = 0;
     mUnk_1c = 0x7f;
 }
 
-inline UnkStruct_02013910::~UnkStruct_02013910() {
+inline UnkStruct_02002970::~UnkStruct_02002970() {
     func_020588cc((Unk02058848B *) this);
 }
 
@@ -333,7 +334,7 @@ void UnkStruct_0205dbd4::func_0205d9e0() {
             mUnk_08->vfunc_82();
         }
         if (mUnk_18[0].mUnk_00 != 0) {
-            UnkStruct_02013910 *o = (UnkStruct_02013910 *) mUnk_18[0].mUnk_04;
+            UnkStruct_02002970 *o = (UnkStruct_02002970 *) mUnk_18[0].mUnk_04;
             if (o->func_v6() == 0) {
                 o->func_v2(mUnk_18[0].mUnk_00);
             }
@@ -348,11 +349,11 @@ void UnkStruct_0205dbd4::func_0205da40(s32 a, s32 b) {
     if (a != 0) {
         if (a == mUnk_18[0].mUnk_00) {
             mUnk_18[0].mUnk_00 = 0;
-            ((UnkStruct_02013910 *) mUnk_18[0].mUnk_04)->func_v4(b);
+            ((UnkStruct_02002970 *) mUnk_18[0].mUnk_04)->func_v4(b);
         }
     } else if (mUnk_18[0].mUnk_00 != 0) {
         mUnk_18[0].mUnk_00 = 0;
-        ((UnkStruct_02013910 *) mUnk_18[0].mUnk_04)->func_v4(b);
+        ((UnkStruct_02002970 *) mUnk_18[0].mUnk_04)->func_v4(b);
     }
 }
 
@@ -439,7 +440,7 @@ UnkStruct_0205dbd4::~UnkStruct_0205dbd4() {
 }
 
 Unk0205dbd4E *func_0205dc08(Unk0205dbd4E *a) {
-    ((UnkStruct_02013910 *) a->mUnk_04)->UnkStruct_02013910::~UnkStruct_02013910();
+    ((UnkStruct_02002970 *) a->mUnk_04)->UnkStruct_02002970::~UnkStruct_02002970();
     return a;
 }
 
@@ -533,7 +534,7 @@ UnkStruct_0205dbd4::UnkStruct_0205dbd4(Unk02040018E *a) {
 // non-matching: size: 4 bytes larger; a compare of r4 with zero and a branch over the call at +0xc is emitted before
 // the call
 Unk0205dbd4E *func_0205ded4(Unk0205dbd4E *a, s32 b) {
-    new (&a->mUnk_04) UnkStruct_02013910();
+    new (&a->mUnk_04) UnkStruct_02002970();
     return a;
 }
 

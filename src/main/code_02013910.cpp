@@ -1,8 +1,8 @@
-#include "main/code_02013910.h"
+#include "main/code_02002970.h"
 
 #pragma thumb off
 
-UnkStruct_02013910::UnkStruct_02013910() {
+UnkStruct_02002970::UnkStruct_02002970() {
     mUnk_10 = 0;
     mUnk_14 = 0;
     mUnk_18 = 0;

@@ -123,7 +123,7 @@ void func_020629d0(Unk02063384 *a) {
     if (a->mUnk_148 != 0) {
         a->mUnk_148--;
         if (a->mUnk_148 == 0 && a->mUnk_100 != 0) {
-            a->mUnk_134[0].func_v2(a->mUnk_144);
+            a->mUnk_134.func_v2(a->mUnk_144);
         }
     }
     if (f != 0 || a->mUnk_10c != a->mUnk_10d || a->mUnk_10a != a->mUnk_10b || a->mUnk_110 != a->mUnk_10e) {

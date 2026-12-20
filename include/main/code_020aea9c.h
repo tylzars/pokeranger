@@ -3,8 +3,21 @@
 #include "types.h"
 #include "main/code_020aef18.h"
 
-s32 func_020aea9c(Unk020a9b4cF *a, u32 b, Vec3 *c);
-s32 func_020aec40(Unk020a9b4cE *a, u32 b, Vec3 *c);
+class UnkStruct_020ef298 : public Unk020a9b4cB {
+public:
+    UnkStruct_020ef298(s32 a, s32 b, s32 c, s32 d) : Unk020a9b4cB(a), mUnk_08(b), mUnk_14(c), mUnk_18(d) {}
+    virtual s32 func_v0(u32 a, Vec3 *b);
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
+
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+};
+
 s32 func_020aec90(Unk020aef18C *a);
 void func_020aecb4(Unk020aef18C *a, s32 b);
 void func_020aecc0(Unk020aef18C *a);

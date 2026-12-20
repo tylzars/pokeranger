@@ -93,7 +93,7 @@ void func_020a6108(UnkStruct_020a7828 *a) {
             a->mUnk_34c--;
         } else {
             Unk020f4724 *d = data_020f4724;
-            if (d->mUnk_204 == d->mUnk_1b8) {
+            if (d->mUnk_204 == d->mUnk_0b4.mUnk_104) {
                 a->mUnk_34a = 0;
                 a->mUnk_34c = 0;
                 r = 1;

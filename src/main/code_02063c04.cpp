@@ -1,4 +1,5 @@
 #include "main/code_02063c04.h"
+#include "main/code_020aee8c.h"
 #include "main/code_02001afc.h"
 #include "main/code_02002274.h"
 #include "main/code_02006e80.h"
@@ -34,6 +35,20 @@
 
 #pragma thumb on
 
+inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+
+inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+    func_v8();
+}
+
+inline UnkStruct_02000d88::~UnkStruct_02000d88() {}
+
+inline UnkStruct_02000ef0::~UnkStruct_02000ef0() {}
+
+inline UnkStruct_02000dd8::~UnkStruct_02000dd8() {}
+
+UnkStruct_020636ac::~UnkStruct_020636ac() {}
+
 inline Unk02007048::Unk02007048() {
     func_020b6494((Unk020b6494 *) &mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
@@ -48,19 +63,6 @@ inline Unk02007048::~Unk02007048() {
 
 static inline s32 func_02063c70_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
-}
-
-Unk02063384 *func_02063c04(Unk02063384 *a) {
-    *(void **) a = data_020e7e2c;
-    *(void **) a = data_020e3fa8;
-    *(void **) a = data_020e401c;
-    *(void **) a = data_020e4094;
-    a->mUnk_10 = data_020e40f8;
-    *(void **) a = data_020e4134;
-    a->vfunc_20();
-    func_020b20cc(a->mUnk_034);
-    func_020b20cc(a);
-    return a;
 }
 
 Unk02063b84::~Unk02063b84() {}

@@ -44,9 +44,9 @@ UnkStruct_0201e8d0B *UnkStruct_020fc498::func_ov014_020fa744(s32 a, s32 b) {
                                                 : 0);
             }
             if (mUnk_9c80 > 6) {
-                func_0208dc04(OFFSET_PTR(UnkStruct_0208d59c, this, 0x9bf4), mUnk_9c80 - 6, mUnk_9c90);
+                func_0208dc04(&mUnk_9bf4, mUnk_9c80 - 6, mUnk_9c90);
             } else {
-                func_0208dc04(OFFSET_PTR(UnkStruct_0208d59c, this, 0x9bf4), 0, 0);
+                func_0208dc04(&mUnk_9bf4, 0, 0);
             }
             func_ov014_020fb344(func_02097f74(data_020f474c, 18, mUnk_9c2c->mUnk_06));
             func_ov014_020fc03c();
@@ -64,7 +64,7 @@ UnkStruct_0201e8d0B *UnkStruct_020fc498::func_ov014_020fa744(s32 a, s32 b) {
             }
             break;
         case 2:
-            func_0208dc20(OFFSET_PTR(UnkStruct_0208d59c, this, 0x9bf4), a, b);
+            func_0208dc20(&mUnk_9bf4, a, b);
             if (mUnk_9c91 == 1) {
                 for (i = 0; i < 6; i++) {
                     if (mUnk_9bb8[i]->mUnk_7c != 0) {
@@ -79,7 +79,7 @@ UnkStruct_0201e8d0B *UnkStruct_020fc498::func_ov014_020fa744(s32 a, s32 b) {
                 }
             }
             if (mUnk_9c91 == 0) {
-                v5 = mUnk_9c09;
+                v5 = mUnk_9bf4.mUnk_15;
                 v6 = mUnk_9c90;
                 if (v5 != v6) {
                     n = (v6 + 5) % 6;
@@ -165,7 +165,7 @@ UnkStruct_0201e8d0B *UnkStruct_020fc498::func_ov014_020fa744(s32 a, s32 b) {
                         }
                     }
                     mUnk_9c91 = 1;
-                    if (mUnk_9c0c != 0) {
+                    if (mUnk_9bf4.mUnk_18 != 0) {
                         OFFSET_PTR(Unk020737c8C, this, 0x8c)->vfunc_2(37);
                     }
                 } else {
@@ -200,7 +200,7 @@ UnkStruct_0201e8d0B *UnkStruct_020fc498::func_ov014_020fa744(s32 a, s32 b) {
                         func_0208e020(mUnk_9bb8[i], 1);
                         func_02029f5c(mUnk_9bd0[i], 1);
                     }
-                    OFFSET_PTR(Unk020737c8C, this, 0x9bf4)->vfunc_1(1);
+                    mUnk_9bf4.func_v1(1);
                     func_ov014_020fa3a0(mUnk_9c2c[mUnk_9c8c].mUnk_00);
                 }
             }

@@ -62,5 +62,4 @@ public:
     /* 5d8 */ UnkStruct_020b7ac8 mUnk_5d8;
 };
 
-Unk02063384 *func_02063c04(Unk02063384 *a);
 u8 *func_02064400(Unk02064420 *a, u32 b);

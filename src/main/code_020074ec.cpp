@@ -2,4 +2,4 @@
 
 #pragma thumb off
 
-UnkStruct_020074ec::UnkStruct_020074ec() {}
+UnkStruct_020074ec::~UnkStruct_020074ec() {}

@@ -5,21 +5,15 @@
 #include "main/code_0202a140.h"
 #include "main/code_02063924.h"
 #include "main/code_020b2624.h"
-#include "main/code_020b2760.h"
+#include "main/code_020aee8c.h"
 #include "main/code_020b7ac8.h"
 
-struct Unk02063384 : public UnkStruct_020b2760 {
-    virtual void vfunc_18();
-    virtual void vfunc_1c();
-    virtual void vfunc_20();
-    /* 020 */ u8 mUnk_020;
-    /* 021 */ u8 mUnk_021;
-    /* 022 */ u8 mUnk_022;
-    /* 023 */ u8 mUnk_023;
-    /* 024 */ Unk020b2624 mUnk_024;
-    /* 02c */ void *mUnk_02c;
-    /* 030 */ s32 mUnk_030;
-    /* 034 */ void *mUnk_034;
+struct Unk02063384 {
+    Unk02063384();
+    ~Unk02063384();
+
+    /* 000 */ UnkStruct_020636ac mUnk_000;
+
     /* 038 */ s32 mUnk_038;
     /* 03c */ s32 mUnk_03c;
     /* 040 */ s32 mUnk_040;
@@ -60,7 +54,7 @@ struct Unk02063384 : public UnkStruct_020b2760 {
     /* 12c */ s32 mUnk_12c;
     /* 130 */ u16 mUnk_130;
     /* 132 */ u8 pad_132[2];
-    /* 134 */ UnkStruct_020b7ac8 mUnk_134[1];
+    /* 134 */ UnkStruct_020b7ac8 mUnk_134;
     /* 144 */ s32 mUnk_144;
     /* 148 */ u8 mUnk_148;
     /* 149 */ u8 mUnk_149;

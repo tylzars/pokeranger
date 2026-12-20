@@ -71,9 +71,9 @@ void Unk020fb90c::func_ov002_020ff7ec() {
     mUnk_1d4 = 0;
     func_02070798(mUnk_00->mUnk_bfa8, data_020f18ac->mUnk_0001);
     func_020707e8((Unk020707e8 *) mUnk_00->mUnk_bfa8);
-    mUnk_00->mUnk_bfa8->mUnk_1e4 = 3;
-    if (mUnk_00->mUnk_bfa8->mUnk_268 != -1) {
-        mUnk_00->mUnk_bfa8->mUnk_269 = 1;
+    mUnk_00->mUnk_bfa8->mUnk_0b4.mUnk_130 = 3;
+    if (mUnk_00->mUnk_bfa8->mUnk_208.mUnk_60 != -1) {
+        mUnk_00->mUnk_bfa8->mUnk_208.mUnk_61 = 1;
     }
     mUnk_00->func_v42(mUnk_0c);
     mUnk_1d8C->vfunc_26(1);

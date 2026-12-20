@@ -21,6 +21,28 @@ struct Unk020aef18G {
     /* 00 */ s8 mUnk_00;
 };
 
+class UnkStruct_020ef49c : public Unk020a9b4cB {
+public:
+    UnkStruct_020ef49c(s32 a, s32 b) : Unk020a9b4cB(a), mUnk_08(b) {}
+    virtual s32 func_v0(u32 a, Vec3 *b);
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
+
+    /* 08 */ s32 mUnk_08;
+};
+
+class UnkStruct_020ef4c0 : public Unk020a9b4cB {
+public:
+    UnkStruct_020ef4c0(s32 a, u32 *b) : Unk020a9b4cB(a), mUnk_08(b) {}
+    virtual s32 func_v0(u32 a, Vec3 *b);
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
+
+    /* 08 */ u32 *mUnk_08;
+};
+
 class UnkStruct_020aeccc : public UnkStruct_02029434 {
 public:
     UnkStruct_020aeccc();
@@ -57,8 +79,6 @@ public:
 
     /* 00 */ u32 mUnk_00;
 };
-
-typedef s32 (*Unk020aef18F)(Unk020a9b4cB *a, u32 b, Vec3 *c);
 
 struct Unk020af558B {
     Unk020af558B() {
@@ -106,8 +126,6 @@ extern s32 data_020f4fc0;
 void func_020aef18(Vec3 *a);
 void func_020aef80(Unk020aef18B *a, s32 b);
 void func_020af0d0(Unk020aef18B *a);
-s32 func_020af1d0(Unk020a9b4cD *a, u32 b, Vec3 *c);
-s32 func_020af1e4(Unk020a9b4cC *a, u32 b, Vec3 *c);
 s32 func_020af1f8(s32 a, s32 b, s32 c);
 Unk020a9b4cA *func_020af21c(Unk020a9b4cA *a);
 void func_020af244(Unk020a9b4cA *a, Unk020a9b4cB **b, Unk020a9b4cG c);

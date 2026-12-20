@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0208cca4.h"
 #include "main/code_0202c330.h"
 #include "main/code_02064648.h"
 #include "main/code_02096af4.h"
@@ -109,11 +110,7 @@ public:
     /* 9be8 */ Unk0208fc40 *mUnk_9be8;
     /* 9bec */ Unk020295fc *mUnk_9bec;
     /* 9bf0 */ Unk020295fc *mUnk_9bf0;
-    /* 9bf4 */ u8 pad_9bf4[0x15];
-    /* 9c09 */ u8 mUnk_9c09;
-    /* 9c0a */ u8 pad_9c0a[0x2];
-    /* 9c0c */ u8 mUnk_9c0c;
-    /* 9c0d */ u8 pad_9c0d[0x1b];
+    /* 9bf4 */ UnkStruct_0208d59c mUnk_9bf4;
     /* 9c28 */ void *mUnk_9c28;
     /* 9c2c */ Unk020fc498B *mUnk_9c2c;
     /* 9c30 */ u8 mUnk_9c30[0x50];

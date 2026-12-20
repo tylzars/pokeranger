@@ -2,9 +2,7 @@
 
 #pragma thumb on
 
-Unk0202d20cC *func_0202dbec(Unk0202d20cC *a) {
-    *(const void **) a = data_020e6930;
-    a->vfunc_8();
-    func_020b20cc(a);
-    return a;
+// non-matching: size: D1 copy 0x18 bytes vs 0x28
+UnkStruct_0202dbec::~UnkStruct_0202dbec() {
+    func_0202dd28();
 }

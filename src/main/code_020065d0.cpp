@@ -23,7 +23,7 @@ inline UnkStruct_02002760::~UnkStruct_02002760() {
     mUnk_04 = 0;
 }
 
-inline UnkStruct_02013910::~UnkStruct_02013910() {
+inline UnkStruct_02002970::~UnkStruct_02002970() {
     func_020588cc((Unk02058848B *) this);
 }
 

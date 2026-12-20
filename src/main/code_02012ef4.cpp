@@ -25,7 +25,6 @@
 #include "main/code_02005400.h"
 #include "main/code_020050cc.h"
 #include "main/code_02004f14.h"
-#include "main/code_02013910.h"
 #include "main/code_02002970.h"
 #include "main/code_02006e80.h"
 #include "main/code_0200db4c.h"
@@ -50,7 +49,7 @@ extern s32 data_020dc730[];
 extern s32 data_020dc734[];
 
 struct Unk02012ef4D {
-    UnkStruct_02013910 mUnk_00[2];
+    UnkStruct_02002970 mUnk_00[2];
 };
 
 #pragma thumb on

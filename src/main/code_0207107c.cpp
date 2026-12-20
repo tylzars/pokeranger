@@ -17,7 +17,7 @@
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "main/code_020b2624.h"
-#include "main/code_020b2760.h"
+#include "main/code_020aee8c.h"
 #include "main/code_020b7ac8.h"
 #include "main/code_020717f8.h"
 #include "main/code_02096248.h"
@@ -36,6 +36,28 @@
 #include "main/code_02000b88.h"
 
 #pragma thumb on
+
+inline UnkStruct_020636ac::UnkStruct_020636ac(u32 a) : UnkStruct_020aee8cB(a), UnkStruct_02000dd8((u32 *) mUnk_00, a) {}
+
+inline UnkStruct_020636ac::~UnkStruct_020636ac() {}
+
+inline UnkStruct_02000dd8::~UnkStruct_02000dd8() {}
+
+inline UnkStruct_02000ef0::~UnkStruct_02000ef0() {}
+
+inline UnkStruct_02000d88::~UnkStruct_02000d88() {}
+
+inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+    func_v8();
+}
+
+inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+
+inline UnkStruct_0202b5b0::~UnkStruct_0202b5b0() {}
+
+inline UnkStruct_0202b57c::~UnkStruct_0202b57c() {
+    data_020f3988 = 0;
+}
 
 void func_0207107c(Unk020f4724 *a, s32 b) {
     if (a->mUnk_09c != 0) {
@@ -87,69 +109,19 @@ void func_02071104(Unk020f4724 *a) {
     func_0200140c((u32 *) data_020f1864, &d);
 }
 
-Unk020f4724 *func_020711a0(Unk020f4724 *a) {
-    *(void **) a = data_020e89d4;
-    if (a->mUnk_0a8 != 0) {
-        if (a->mUnk_0a8 != 0) {
-            a->mUnk_0a8->vfunc_04();
+Unk020f4724::~Unk020f4724() {
+    if (mUnk_0a8 != 0) {
+        if (mUnk_0a8 != 0) {
+            mUnk_0a8->vfunc_04();
         }
-        a->mUnk_0a8 = 0;
+        mUnk_0a8 = 0;
     }
-    if (a->mUnk_09c != 0) {
-        if (a->mUnk_09c != 0) {
-            a->mUnk_09c->vfunc_1();
+    if (mUnk_09c != 0) {
+        if (mUnk_09c != 0) {
+            mUnk_09c->vfunc_1();
         }
-        a->mUnk_09c = 0;
+        mUnk_09c = 0;
     }
-    OFFSET_PTR(UnkStruct_0208d038, a, 0x208)->UnkStruct_0208d038::~UnkStruct_0208d038();
-    func_020636ac(OFFSET_PTR(Unk02063384, a, 0xb4));
-    OFFSET_PTR(UnkStruct_020b7ac8, a, 0x8c)->UnkStruct_020b7ac8::~UnkStruct_020b7ac8();
-    *(void **) OFFSET_PTR(void, a, 0x3c) = data_020e64dc;
-    data_020f3988 = 0;
-    *(void **) OFFSET_PTR(void, a, 0x3c) = data_020e6500;
-    *(void **) OFFSET_PTR(void, a, 4) = data_020e7e2c;
-    *(void **) OFFSET_PTR(void, a, 4) = data_020e3fa8;
-    *(void **) OFFSET_PTR(void, a, 4) = data_020e401c;
-    *(void **) OFFSET_PTR(void, a, 4) = data_020e4094;
-    OFFSET_PTR(Unk02063384, a, 4)->mUnk_10 = data_020e40f8;
-    *(void **) OFFSET_PTR(void, a, 4) = data_020e4134;
-    OFFSET_PTR(Unk02063384, a, 4)->vfunc_20();
-    func_020b20cc(OFFSET_PTR(Unk02063384, a, 4)->mUnk_034);
-    func_02020470(a);
-    func_020b20cc(a);
-    return a;
-}
-
-Unk020f4724 *func_02071268(Unk020f4724 *a) {
-    *(void **) a = data_020e89d4;
-    if (a->mUnk_0a8 != 0) {
-        if (a->mUnk_0a8 != 0) {
-            a->mUnk_0a8->vfunc_04();
-        }
-        a->mUnk_0a8 = 0;
-    }
-    if (a->mUnk_09c != 0) {
-        if (a->mUnk_09c != 0) {
-            a->mUnk_09c->vfunc_1();
-        }
-        a->mUnk_09c = 0;
-    }
-    OFFSET_PTR(UnkStruct_0208d038, a, 0x208)->UnkStruct_0208d038::~UnkStruct_0208d038();
-    func_020636ac(OFFSET_PTR(Unk02063384, a, 0xb4));
-    OFFSET_PTR(UnkStruct_020b7ac8, a, 0x8c)->UnkStruct_020b7ac8::~UnkStruct_020b7ac8();
-    *(void **) OFFSET_PTR(void, a, 0x3c) = data_020e64dc;
-    data_020f3988 = 0;
-    *(void **) OFFSET_PTR(void, a, 0x3c) = data_020e6500;
-    *(void **) OFFSET_PTR(void, a, 4) = data_020e7e2c;
-    *(void **) OFFSET_PTR(void, a, 4) = data_020e3fa8;
-    *(void **) OFFSET_PTR(void, a, 4) = data_020e401c;
-    *(void **) OFFSET_PTR(void, a, 4) = data_020e4094;
-    OFFSET_PTR(Unk02063384, a, 4)->mUnk_10 = data_020e40f8;
-    *(void **) OFFSET_PTR(void, a, 4) = data_020e4134;
-    OFFSET_PTR(Unk02063384, a, 4)->vfunc_20();
-    func_020b20cc(OFFSET_PTR(Unk02063384, a, 4)->mUnk_034);
-    func_02020470(a);
-    return a;
 }
 
 inline UnkStruct_0208ddd4::UnkStruct_0208ddd4() : Unk020295fc(0x60) {
@@ -159,66 +131,35 @@ inline UnkStruct_0208ddd4::UnkStruct_0208ddd4() : Unk020295fc(0x60) {
     mUnk_4c = func_020b20e8(0x6400);
 }
 
-// non-matching: size: a cmp r0, #0 / beq.n precedes each of the two constructor calls (the members at +0x3c and +0x8c);
-// a movs r1, #0 precedes the call at +0x8c (r1 is not set there); 16 bytes larger
-Unk020f4724 *func_0207132c(Unk020f4724 *a) {
-    Unk02063384 *b;
-    void *c;
-    void *d;
+// non-matching: size: the inline constructor of UnkStruct_0208ddd4 stores its vtable once more before the member stores
+// vs one store; 8 bytes larger
+Unk020f4724::Unk020f4724()
+    : mUnk_004(0x22500), mUnk_09c(0), mUnk_0a0(0), mUnk_0a4(0), mUnk_0a8(0), mUnk_0ac(0), mUnk_0b0(0), mUnk_204(0) {
     volatile u32 f;
     u32 e;
     u32 g;
-    func_02020474(a);
-    *(void **) a = data_020e89d4;
-    b = OFFSET_PTR(Unk02063384, a, 4);
-    c = func_020b20e8(0x22500);
-    b->mUnk_034 = c;
-    d = b->mUnk_034;
-    func_020b2760(b, (u32) d, 0x22500);
-    *(void **) b = data_020e401c;
-    b->mUnk_020 = 4;
-    b->mUnk_021 = 0;
-    b->mUnk_022 = 1;
-    b->mUnk_023 = 0;
-    *(void **) b = data_020e3fa8;
-    func_020b2624(&b->mUnk_024, (u32 *) d, 0x22500);
-    b->mUnk_02c = d;
-    b->mUnk_030 = 0x22500;
-    *(void **) b = data_020e7e2c;
-    new (OFFSET_PTR(UnkStruct_0202b57c, a, 0x3c)) UnkStruct_0202b57c();
-    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 0x8c)) UnkStruct_020b7ac8();
-    a->mUnk_09c = 0;
-    a->mUnk_0a0 = 0;
-    a->mUnk_0a4 = 0;
-    a->mUnk_0a8 = 0;
-    a->mUnk_0ac = 0;
-    a->mUnk_0b0 = 0;
-    func_0206371c(OFFSET_PTR(Unk02063384, a, 0xb4));
-    a->mUnk_204 = 0;
-    func_0208d0f8(OFFSET_PTR(UnkStruct_0208d038, a, 0x208));
-    a->mUnk_2d0 = 0;
-    a->mUnk_2d4 = 1;
-    a->mUnk_2d8 = 46;
-    a->mUnk_2dc = 0;
-    a->mUnk_2dd = 0;
-    data_020f4724 = a;
-    func_020706f4(a);
+    mUnk_2d0 = 0;
+    mUnk_2d4 = 1;
+    mUnk_2d8 = 46;
+    mUnk_2dc = 0;
+    mUnk_2dd = 0;
+    data_020f4724 = this;
+    func_020706f4(this);
     func_02065f48(data_020f458c, 1);
     func_02065d68(data_020f458c, 16, 8, 7, 127);
-    func_02063534(OFFSET_PTR(Unk02063384, a, 0xb4));
-    func_0208ce24(OFFSET_PTR(UnkStruct_0208d038, a, 0x208));
-    func_02070750(a);
-    func_0208ccec(OFFSET_PTR(Unk0208ccecB, a, 0x2ac));
-    a->mUnk_2cb = 1;
-    e = (u32) b;
+    func_02063534(&mUnk_0b4);
+    func_0208ce24(&mUnk_208);
+    func_02070750(this);
+    func_0208ccec(OFFSET_PTR(Unk0208ccecB, this, 0x2ac));
+    mUnk_2cb = 1;
+    e = (u32) &mUnk_004;
     f = func_0200140c((u32 *) data_020f1864, &e);
-    if (a->mUnk_0a8 == 0) {
-        a->mUnk_0a8 = new UnkStruct_0208ddd4();
+    if (mUnk_0a8 == 0) {
+        mUnk_0a8 = new UnkStruct_0208ddd4();
     }
     g = f;
     func_0200140c((u32 *) data_020f1864, &g);
     reg_GXS_DB_DISPCNT |= 0x10000;
-    return a;
 }
 
 void func_020714f8(UnkStruct_020737c8 *a, s32 b) {

@@ -34,14 +34,14 @@ void func_02022ffc(Unk02022808 *a) {
         func_02020550(a);
     }
     if (a->mUnk_1000 >= 0) {
-        data_020f4724->mUnk_1e4 = 2;
-        if (data_020f4724->mUnk_268 != -1) {
-            data_020f4724->mUnk_269 = 3;
+        data_020f4724->mUnk_0b4.mUnk_130 = 2;
+        if (data_020f4724->mUnk_208.mUnk_60 != -1) {
+            data_020f4724->mUnk_208.mUnk_61 = 3;
         }
     } else {
-        data_020f4724->mUnk_1e4 = 3;
-        if (data_020f4724->mUnk_268 != -1) {
-            data_020f4724->mUnk_269 = 1;
+        data_020f4724->mUnk_0b4.mUnk_130 = 3;
+        if (data_020f4724->mUnk_208.mUnk_60 != -1) {
+            data_020f4724->mUnk_208.mUnk_61 = 1;
         }
     }
 }

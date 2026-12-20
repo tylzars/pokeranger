@@ -1,4 +1,5 @@
 #include "main/code_02001418.h"
+#include "main/code_02000f90.h"
 #include "main/code_02001650.h"
 #include "main/code_02001afc.h"
 #include "main/code_020346f0.h"
@@ -89,8 +90,8 @@ s32 func_02001434(Unk020011fc *a) {
     return 1;
 }
 
-s32 func_02001418(Unk02001378 *a) {
-    if (a->mUnk_08 != 0 || a->mUnk_0c != 0 || a->mUnk_04->mUnk_08 == a) {
+s32 UnkStruct_0200103c::func_v2() {
+    if (mUnk_08 != 0 || mUnk_0c != 0 || mUnk_04->mUnk_08 == this) {
         return 1;
     }
     return 0;

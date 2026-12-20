@@ -300,8 +300,8 @@ void func_020746f8(UnkStruct_02074ad4 *a) {
         }
     }
     func_02074308(a);
-    a->mUnk_a2dc.mUnk_00[0](&a->mUnk_a2dc);
-    func_0208dc04(OFFSET_PTR(UnkStruct_0208d59c, a, 0xa2dc), 16, 0);
+    a->mUnk_a2dc.func_v0();
+    func_0208dc04(&a->mUnk_a2dc, 16, 0);
     if (func_02073eb8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }

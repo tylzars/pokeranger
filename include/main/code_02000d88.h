@@ -14,13 +14,13 @@ public:
     UnkStruct_02000d88();
     UnkStruct_02000d88(u32 *a, s32 b);
     virtual ~UnkStruct_02000d88();
-    virtual s32 func_020010bc();
-    virtual s32 func_020010cc(u32 a);
-    virtual s32 func_020010dc(u32 a);
-    virtual s32 func_020010ec(u32 a);
-    virtual s32 func_020010fc();
-    virtual s32 func_02001104();
-    virtual s32 func_0200110c();
+    virtual s32 func_v9();
+    virtual s32 func_v10();
+    virtual s32 func_v11();
+    virtual s32 func_v12();
+    virtual u32 *func_v13(s32 a);
+    virtual void func_v14(u32 *a);
+    virtual void func_v15();
 
     /* 10 */ UnkStruct_02000dc8 mUnk_10;
     /* 14 */ s32 mUnk_14;

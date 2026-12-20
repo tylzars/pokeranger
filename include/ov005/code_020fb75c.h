@@ -5,7 +5,7 @@
 #include "main/code_0202c330.h"
 #include "main/code_02064648.h"
 #include "main/code_02097f74.h"
-#include "main/code_020b2760.h"
+#include "main/code_020aee8c.h"
 #include "ov005/code_020fcac8.h"
 #include "main/code_02063534.h"
 #include "main/code_0209892c.h"
@@ -99,64 +99,6 @@ struct Unk020f4754B : public Unk020f4754 {
     }
 };
 
-class UnkStruct_020fbf4cB : public UnkStruct_020b2760 {
-public:
-    virtual void vfunc_18();
-    virtual void vfunc_1c();
-    virtual void vfunc_20();
-
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 mUnk_22;
-    /* 23 */ u8 mUnk_23;
-    /* 24 */ Unk020b2624 mUnk_24;
-    /* 2c */ void *mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ void *mUnk_34;
-};
-
-struct UnkStruct_020fbf4cE {
-    UnkStruct_020fbf4cE() {
-        UnkStruct_020fbf4cE *a = this;
-        a->mUnk_34 = func_020b20e8(0x3d000);
-        void *b = a->mUnk_34;
-        func_020b2760((UnkStruct_020b2760 *) a, (u32) b, 0x3d000);
-        mUnk_00 = data_020e401c;
-        a->mUnk_20 = 4;
-        a->mUnk_21 = 0;
-        a->mUnk_22 = 1;
-        a->mUnk_23 = 0;
-        mUnk_00 = data_020e3fa8;
-        func_020b2624(&a->mUnk_24, (u32 *) b, 0x3d000);
-        a->mUnk_2c = b;
-        a->mUnk_30 = 0x3d000;
-        mUnk_00 = data_020e7e2c;
-    }
-    ~UnkStruct_020fbf4cE() {
-        mUnk_00 = data_020e7e2c;
-        mUnk_00 = data_020e3fa8;
-        mUnk_00 = data_020e401c;
-        mUnk_00 = data_020e4094;
-        mUnk_10 = data_020e40f8;
-        mUnk_00 = data_020e4134;
-        ((UnkStruct_020fbf4cB *) this)->vfunc_20();
-        func_020b20cc(mUnk_34);
-    }
-
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ void *mUnk_10;
-    /* 14 */ u8 pad_14[0xc];
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 mUnk_22;
-    /* 23 */ u8 mUnk_23;
-    /* 24 */ Unk020b2624 mUnk_24;
-    /* 2c */ void *mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ void *mUnk_34;
-};
-
 class UnkStruct_020fbf4cC {
 public:
     virtual ~UnkStruct_020fbf4cC();
@@ -183,7 +125,7 @@ public:
     /* 090 */ Unk02097f4cB mUnk_90;
     /* 0bc */ UnkStruct_02097f74 mUnk_bc;
     /* 0ec */ Unk020f4754B mUnk_ec;
-    /* 158 */ UnkStruct_020fbf4cE mUnk_158;
+    /* 158 */ UnkStruct_020636ac mUnk_158;
     /* 190 */ UnkStruct_020fbf4cC *mUnk_190;
     /* 194 */ u8 mUnk_194[0x1000];
     /* 1194 */ u8 *mUnk_1194;

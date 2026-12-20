@@ -294,15 +294,15 @@ s32 func_020af1f8(s32 a, s32 b, s32 c) {
     return a + MUL_FIXED12_ROUNDED(d, c);
 }
 
-s32 func_020af1e4(Unk020a9b4cC *a, u32 b, Vec3 *c) {
-    c->z = a->mUnk_08;
-    if (b >= a->mUnk_04) {
+s32 UnkStruct_020ef49c::func_v0(u32 b, Vec3 *c) {
+    c->z = mUnk_08;
+    if (b >= mUnk_04) {
         return 1;
     }
     return 0;
 }
 
-s32 func_020af1d0(Unk020a9b4cD *a, u32 b, Vec3 *c) {
+s32 UnkStruct_020ef4c0::func_v0(u32 b, Vec3 *c) {
     data_020f4fc0 = data_020f4fc4;
     return 1;
 }
@@ -324,7 +324,7 @@ void func_020af0d0(Unk020aef18B *a) {
     p = &a->mUnk_ac;
     for (;;) {
         v1 = a->mUnk_ac.mUnk_00;
-        if (((Unk020aef18F *) (*v1)->mUnk_00)[0](*v1, a->mUnk_58++, &a->mUnk_5c) == 0) {
+        if ((*v1)->func_v0(a->mUnk_58++, &a->mUnk_5c) == 0) {
             break;
         }
         e = a->mUnk_a0.mUnk_00 + a->mUnk_a0.mUnk_04;

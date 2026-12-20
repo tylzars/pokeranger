@@ -4,7 +4,7 @@
 #include "main/code_02003260G.h"
 #include "main/code_020027b8.h"
 #include "main/code_02002760.h"
-#include "main/code_02013910.h"
+#include "main/code_02002970.h"
 
 struct Unk02003260A;
 struct Unk020067acC;
@@ -69,7 +69,7 @@ public:
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ Unk020067acB mUnk_18;
-    /* 24 */ UnkStruct_02013910 mUnk_24;
+    /* 24 */ UnkStruct_02002970 mUnk_24;
     /* 44 */ s32 mUnk_44;
     /* 48 */ Unk02003260G mUnk_48;
     /* 50 */ u8 mUnk_50;

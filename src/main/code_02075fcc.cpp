@@ -209,42 +209,17 @@ UnkStruct_02076100::~UnkStruct_02076100() {
     if (t->mUnk_143c != 0) {
         func_020b20b0((void *) t->mUnk_143c);
     }
-    OFFSET_PTR(UnkStruct_0208eebc, this, 0x13c4)->UnkStruct_0208eebc::~UnkStruct_0208eebc();
-    OFFSET_PTR(UnkStruct_0208eebc, this, 0x1354)->UnkStruct_0208eebc::~UnkStruct_0208eebc();
-    OFFSET_PTR(Unk0202c330, this, 0x132c)->Unk0202c330::~Unk0202c330();
 }
 
-// non-matching: size: each of the 4 constructor calls on members (placement new) is preceded by cmp r0, #0 / beq; the
-// calls follow adds r0, r4, r0 directly; 24 bytes larger
-Unk020f4724B *func_0207632c(Unk020f4724B *a, s32 *b) {
-    func_02020474(a);
-    *(void **) a = data_020eb7b8;
-    new (OFFSET_PTR(UnkStruct_020b7ac8, a, 4)) UnkStruct_020b7ac8();
-    *OFFSET_PTR(Unk02077980B, a, 0x14) = *(Unk02077980B *) b;
-    ((UnkStruct_02071058 *) a)->mUnk_0038 = 0;
-    ((UnkStruct_02071058 *) a)->mUnk_003c = 0;
-    ((UnkStruct_02071058 *) a)->mUnk_0040 = 0;
-    *(void **) a = data_020e9918;
-    new (OFFSET_PTR(Unk02096248, a, 0xb04)) Unk02096248;
-    *OFFSET_PTR(s32, a, 0x1328) = 0;
-    new (OFFSET_PTR(Unk0202c330, a, 0x132c)) Unk0202c330(0);
-    new (OFFSET_PTR(UnkStruct_0208eebc, a, 0x1354)) UnkStruct_0208eebc(0, 3);
-    new (OFFSET_PTR(UnkStruct_0208eebc, a, 0x13c4)) UnkStruct_0208eebc(0, 2);
-    *OFFSET_PTR(s32, a, 0x1434) = -1;
-    *OFFSET_PTR(s32, a, 0x1438) = 0;
-    *OFFSET_PTR(s32, a, 0x143c) = 0;
-    *OFFSET_PTR(s32, a, 0x1440) = 0;
-    *OFFSET_PTR(s32, a, 0x1490) = -1;
-    *OFFSET_PTR(s32, a, 0x1494) = -1;
-    *OFFSET_PTR(s32, a, 0x1498) = -1;
-    *OFFSET_PTR(s32, a, 0x149c) = 0;
-    *OFFSET_PTR(u8, a, 0x14a0) = 0;
-    func_020200cc(a, 20);
-    func_02075bf4((UnkStruct_02074ad4 *) a);
-    func_020759fc((UnkStruct_02074ad4 *) a);
-    func_020756c4((UnkStruct_02074ad4 *) a);
-    func_0208cc78((UnkStruct_02074ad4 *) a, 10);
-    return a;
+UnkStruct_02076100::UnkStruct_02076100(s32 *a)
+    : UnkStruct_02071058(*(Unk020737c8D *) a), mUnk_1328(0), mUnk_132c(0), mUnk_1354(0, 3), mUnk_13c4(0, 2),
+      mUnk_1434(-1), mUnk_1438(0), mUnk_143c(0), mUnk_1440(0), mUnk_1490(-1), mUnk_1494(-1), mUnk_1498(-1),
+      mUnk_149c(0), mUnk_14a0(0) {
+    func_020200cc(this, 20);
+    func_02075bf4((UnkStruct_02074ad4 *) this);
+    func_020759fc((UnkStruct_02074ad4 *) this);
+    func_020756c4((UnkStruct_02074ad4 *) this);
+    func_0208cc78((UnkStruct_02074ad4 *) this, 10);
 }
 
 void func_02076424(void *a) {

@@ -6,22 +6,6 @@
 struct Unk020b567c;
 class UnkStruct_0200103c;
 
-struct Unk02001378B;
-
-struct Unk02001378 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ Unk02001378B *mUnk_04;
-    /* 08 */ Unk02001378 *mUnk_08;
-    /* 0c */ Unk02001378 *mUnk_0c;
-};
-
-struct Unk02001378B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ Unk02001378 *mUnk_08;
-    /* 0c */ Unk02001378 *mUnk_0c;
-};
-
 class UnkStruct_020011fcB {
 public:
     virtual void vfunc_0();
@@ -182,13 +166,6 @@ extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
 void func_020b1178();
 extern "C" void VBlankIntrWait();
 void func_020011fc();
-void func_02001348(UnkStruct_0200103c *a);
-u32 func_02001360(Unk02001378B *a);
-u32 func_02001364(Unk02001378B *a);
-void func_02001368(UnkStruct_0200103c *a, s32 b);
-void func_02001378(Unk02001378 *a, Unk02001378B *b);
-void func_02001398(Unk02001378 *a, Unk02001378B *b);
-void func_020013bc(Unk02001378 *a);
 
 extern Unk020b567c *data_020f5004;
 extern Unk020f500c *data_020f500c;

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_0201d69c.h"
+#include "main/code_0208d6bc.h"
 #include "main/code_020346f0.h"
 #include "main/code_0202c330.h"
 #include "main/code_0208fc40.h"
@@ -18,7 +19,6 @@
 #include "main/code_0202ba08.h"
 
 class UnkStruct_02074ad4;
-struct UnkStruct_02074ad4G;
 
 struct UnkStruct_02074ad4B {
     /* 00 */ void **mUnk_00;
@@ -28,15 +28,6 @@ struct UnkStruct_02074ad4B {
 struct UnkStruct_02074ad4E {
     /* 00 */ u8 mUnk_00[0x2d];
     /* 2d */ u8 mUnk_2d;
-};
-
-struct UnkStruct_02074ad4G {
-    /* 00 */ void (**mUnk_00)(UnkStruct_02074ad4G *);
-    /* 04 */ u8 pad_04[0x11];
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16[2];
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19[0x1b];
 };
 
 struct Unk02001af4 {
@@ -174,7 +165,7 @@ public:
     /* a2c4 */ void *mUnk_a2c4;
     /* a2c8 */ Unk0208fc40 *mUnk_a2c8;
     /* a2cc */ Unk0208fc40 *mUnk_a2cc[4];
-    /* a2dc */ UnkStruct_02074ad4G mUnk_a2dc;
+    /* a2dc */ UnkStruct_0208da60 mUnk_a2dc;
     /* a310 */ u16 mUnk_a310;
     /* a312 */ u8 mUnk_a312;
     /* a313 */ u8 mUnk_a313;

@@ -8,7 +8,7 @@
 inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
 
 inline UnkStruct_0200103c::~UnkStruct_0200103c() {
-    func_020010b8();
+    func_v8();
 }
 
 // non-matching: size, call: the D0 copy is 0x1c bytes instead of 0x3c; it calls the UnkStruct_02000ef0 destructor with

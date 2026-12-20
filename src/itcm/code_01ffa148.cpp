@@ -566,7 +566,7 @@ extern "C" void func_01ffa148(Unk02022808 *a, UnkStruct_020346f0 *b) {
         }
     }
     if (func_02044070(b) == 0) {
-        func_02062d74((Unk02063384 *) &data_020f4724->mUnk_0b4, &x, &y);
+        func_02062d74(&data_020f4724->mUnk_0b4, &x, &y);
         x = u0 + ((x + 8) << 9);
         y = u1 + ((y + 3) << 9);
         func_020b1468(&q, x, 0, y);

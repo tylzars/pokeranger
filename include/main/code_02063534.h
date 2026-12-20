@@ -22,6 +22,3 @@ extern u8 data_020e401c[];
 extern u8 data_020e7e2c[];
 
 void func_02063534(Unk02063384 *a);
-Unk02063384 *func_020636ac(Unk02063384 *a);
-Unk02063384 *func_0206371c(Unk02063384 *a);
-Unk02063384 *func_020638e0(Unk02063384 *a);
