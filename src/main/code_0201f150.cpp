@@ -78,7 +78,7 @@ void func_0201f15c(Unk0201f158 *a) {
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e6028;
-        data_020f18fc = (Unk020f18fc *) p;
+        data_020f18fc = (UnkStruct_0201e8d0B *) p;
         *p = data_020e5ff8;
     }
     p = (void **) func_020b2118(4);

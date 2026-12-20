@@ -10,7 +10,6 @@ UnkStruct_0201f360 *func_ov012_020faca4(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov009_020fb044(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov008_020fb0c0(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov011_020fa9b0(UnkStruct_0201f360 *a);
-UnkStruct_0201f360 *func_ov010_020fa54c(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov001_020fa684(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov006_020fa800(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov007_020fab94(UnkStruct_0201f360 *a);

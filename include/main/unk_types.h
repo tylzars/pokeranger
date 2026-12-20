@@ -5495,8 +5495,7 @@ extern Unk020f18f4 *data_020f18f4;
 typedef struct Unk020f18f8 Unk020f18f8;
 extern Unk020f18f8 *data_020f18f8;
 
-typedef struct Unk020f18fc Unk020f18fc;
-extern Unk020f18fc *data_020f18fc;
+extern UnkStruct_0201e8d0B *data_020f18fc;
 
 typedef struct Unk020f1984 Unk020f1984;
 extern Unk020f1984 *data_020f1984;
