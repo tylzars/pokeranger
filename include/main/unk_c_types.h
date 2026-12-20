@@ -84,7 +84,7 @@ extern u32 gTexturePaletteLoadBankMask;
 
 struct Unk020f5ab0 {
     /* 000 */ OSThread mUnk_00;
-    /* 0c0 */ u8 pad_c0[0x494 - 0xc0];
+    /* 094 */ u8 pad_94[0x494 - 0x94];
     /* 494 */ u16 mUnk_494;
     /* 496 */ u8 pad_496[2];
     /* 498 */ OSMutex mUnk_498;

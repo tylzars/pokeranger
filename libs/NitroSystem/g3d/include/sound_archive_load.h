@@ -217,13 +217,7 @@ struct OSThread {
     /* 88 */ u8 *mStackTop;
     /* 8c */ u32 mStackWarningOffset;
     /* 90 */ u16 mUnk_90;
-    /* 92 */ u8 pad_92[10];
-    /* 9c */ OSThreadQueue mJoinQueue;
-    /* a4 */ u8 mSpecific[0xc];
-    /* b0 */ u32 mAlarmForSleep;
-    /* b4 */ void (*mDestructor)(u32);
-    /* b8 */ u32 mUnk_b8;
-    /* bc */ u32 mUnk_bc;
+    /* 92 */ u8 pad_92[2];
 };
 
 #define TEX_PATTERN_KEEP_PALETTE 0xff
