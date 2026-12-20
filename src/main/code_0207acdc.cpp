@@ -150,7 +150,7 @@ void UnkStruct_0207e554::func_0207acdc() {
         func_020965c8(&mUnk_3f90, o);
         DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
         v = mUnk_3f90.mUnk_08;
-        q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) pad_6fec));
+        q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_6fec));
         func_020b6674(data_020f5008, 64, (s32) mUnk_3f90.mUnk_04, (a << 5) + q, v);
         a += 38;
         b += 38;

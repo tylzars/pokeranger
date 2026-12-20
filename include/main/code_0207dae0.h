@@ -18,7 +18,9 @@ struct Unk0207e554D {
     /* 00 */ void *mUnk_00;
     /* 04 */ u8 pad_04[0x64];
     /* 68 */ signed char mUnk_68;
-    /* 69 */ u8 pad_69[0x7];
+    /* 69 */ u8 pad_69[0x4];
+    /* 6d */ u8 mUnk_6d;
+    /* 6e */ u8 pad_6e[0x2];
     /* 70 */ Unk020295fc *mUnk_70;
     /* 74 */ u8 pad_74[0xb];
     /* 7f */ u8 mUnk_7f;

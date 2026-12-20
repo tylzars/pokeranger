@@ -4,9 +4,11 @@
 #include "main/code_0202b680.h"
 #include "main/code_0202ba08.h"
 #include "main/code_020834ec.h"
+#include "main/code_0201d69c.h"
 
 struct Unk0207e554D;
 class Unk0208fc40;
+class UnkStruct_0208fbf8;
 
 extern u8 data_020eb158[];
 extern u8 data_020eb170[];
@@ -39,7 +41,7 @@ public:
     virtual void func_v2(s32 a);
 };
 
-class UnkStruct_0207e554 : public UnkStruct_02071058 {
+class UnkStruct_0207e554 : public UnkStruct_02071058, public UnkStruct_0201d69c {
 public:
     void func_02078df0(u16 a);
     void func_0207932c(s32 a);
@@ -116,12 +118,12 @@ public:
     s32 func_0207e15c();
     void func_0207e20c();
     void func_0207dae0();
-    UnkStruct_0207e554();
+    UnkStruct_0207e554(const Unk020737c8D &a);
     virtual ~UnkStruct_0207e554();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5();
+    virtual s32 func_v5();
     virtual s32 func_v6();
     virtual s32 func_v7();
     virtual s32 func_v8(s32 a);
@@ -142,12 +144,9 @@ public:
     virtual void func_v23();
     virtual void func_v24();
     virtual void func_v25();
-    virtual void func_v26();
-    virtual void func_v27();
+    virtual void vfunc_2();
+    virtual void vfunc_3();
 
-    /* 0042 */ u8 pad_0042[0x2];
-    /* 0044 */ u8 mUnk_0044;
-    /* 0045 */ u8 pad_0045[0xb];
     /* 0050 */ u32 mUnk_0050;
     /* 0054 */ u8 pad_0054[0x117c];
     /* 11d0 */ u32 mUnk_11d0;
@@ -162,7 +161,7 @@ public:
     /* 6fbc */ void *mUnk_6fbc;
     /* 6fc0 */ void *mUnk_6fc0;
     /* 6fc4 */ Unk0202ba08 mUnk_6fc4;
-    /* 6fec */ u8 pad_6fec[0x28];
+    /* 6fec */ Unk0202ba08 mUnk_6fec;
     /* 7014 */ Unk0202ba08 mUnk_7014;
     /* 703c */ Unk0202b680 mUnk_703c;
     /* 7048 */ u8 pad_7048[0x1c];
@@ -185,7 +184,7 @@ public:
     /* 7fba */ u16 mUnk_7fba;
     /* 7fbc */ u16 mUnk_7fbc;
     /* 7fbe */ u16 mUnk_7fbe;
-    /* 7fc0 */ void *mUnk_7fc0;
+    /* 7fc0 */ UnkStruct_0208fbf8 *mUnk_7fc0;
     /* 7fc4 */ u16 mUnk_7fc4;
     /* 7fc6 */ u16 mUnk_7fc6;
     /* 7fc8 */ u8 mUnk_7fc8;

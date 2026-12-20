@@ -274,7 +274,7 @@ s32 func_0205459c(UnkStruct_020555a8 *a, s32 b, s32 c) {
 
 void func_02054598(UnkStruct_020555a8 *a) {}
 
-void UnkStruct_020555a8::func_v2() {
+void UnkStruct_020555a8::vfunc_2() {
     Unk02053f70D b;
     volatile Unk02053f70D c;
     c.mUnk_00 = reg_GX_DISPCNT;
@@ -324,9 +324,9 @@ void UnkStruct_020555a8::func_v2() {
     }
 }
 
-void UnkStruct_020555a8::func_v3() {
+void UnkStruct_020555a8::vfunc_3() {
     mUnk_41 = 1;
-    func_0201c970((Unk0201c9c4 *) data_020f18bc, (Unk020b5214B **) mUnk_0c);
+    func_0201c970(data_020f18bc, (Unk020b5214B **) mUnk_0c);
     mUnk_0c = 0;
     Unk020f458c *p = data_020f458c;
     func_02065bc8(p, func_02055b0c(mUnk_46));

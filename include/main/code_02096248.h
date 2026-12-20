@@ -88,8 +88,8 @@ public:
     }
     UnkStruct_020555a8(Unk02096248C *b);
     virtual ~UnkStruct_020555a8();
-    virtual void func_v2();
-    virtual void func_v3();
+    virtual void vfunc_2();
+    virtual void vfunc_3();
     /* 00c */ s32 mUnk_0c;
     /* 010 */ Unk02096248C mUnk_10;
     /* 040 */ u8 mUnk_40;

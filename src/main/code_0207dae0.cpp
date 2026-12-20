@@ -57,7 +57,7 @@ void UnkStruct_0207e554::func_0207dae0() {
     func_0202b5c8(&mUnk_6fc4, 1, 0x2c00, 0x20, 0x400);
     func_0202b708(&mUnk_6fc4, b, 1, 0, 0);
     func_020b6714(data_020f5008, 86, 1);
-    func_0201d5c4((UnkStruct_0201d69c *) &mUnk_0044);
+    func_0201d5c4(&(UnkStruct_0201d69c &) *this);
     func_020b45b8(&f, data_020eb200);
     mUnk_706c = func_020b20e8(func_0207dae0_inline2(&f, 1));
     func_020b44a0(&f, mUnk_706c, 0);

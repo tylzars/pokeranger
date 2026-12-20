@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020834ec.h"
+#include "main/code_0207e270.h"
 
 class UnkStruct_02081964;
 
@@ -12,7 +13,6 @@ struct Unk0207fe9cA {
 s32 func_020807f4(UnkStruct_02081964 *a, s32 b, s32 c);
 
 // Declared here until the code that defines them is added.
-s32 func_0207efd0(UnkStruct_020837b4 *a, u16 b, u16 c);
 
 extern u8 data_020eb158[];
 extern u8 data_020eb170[];
