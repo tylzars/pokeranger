@@ -355,7 +355,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
             Vec3 p2 = *(Vec3 *) &a->mUnk_314;
             e = p2;
             Vec3 p3;
-            func_01ffc46c(&p3, &a->mUnk_2fc);
+            p3 = func_01ffc46c(&a->mUnk_2fc);
             l = p3;
             Vec3 p4 = *(Vec3 *) &a->mUnk_32c;
             m = p4;

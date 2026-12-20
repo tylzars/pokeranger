@@ -5,6 +5,7 @@
 #include "main/code_02058084.h"
 #include "main/code_020935ec.h"
 #include "main/code_020951d8.h"
+#include "itcm/code_01ffece4.h"
 
 // Declared here until the code that defines them is added.
 void func_01ffef2c(void *a);

@@ -88,6 +88,7 @@
 #define reg_G3_COLOR (*(vu32 *) 0x04000480)
 #define reg_G3_TEXCOORD (*(vu32 *) 0x04000488)
 #define reg_G3_VTX_16 (*(vu32 *) 0x0400048c)
+#define reg_G3_VTX_10 (*(vu32 *) 0x04000490)
 #define reg_G3_VTX_XY (*(vu32 *) 0x04000494)
 #define reg_G3_VTX_XZ (*(vu32 *) 0x04000498)
 #define reg_G3_POLYGON_ATTR (*(vu32 *) 0x040004a4)

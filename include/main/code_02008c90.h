@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "itcm/code_01ffb4f0.h"
 #include "main/code_02007bc4.h"
 #include "main/code_0201082c.h"
 #include "main/code_02017a30.h"
@@ -27,9 +28,6 @@ extern UnkStruct_T data_020dcd5c[];
 extern UnkStruct_T data_020dcd5d[];
 extern UnkStruct_T data_020dcd66[];
 void func_0200cd7c(UnkStruct_02007bc4 *a);
-s32 func_01ffbab0(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
-s32 func_01ffbe68(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
-void func_01ffc46c(Vec3 *a, void *b);
 s32 func_01ffc51c(void *a, Vec3 *b, Vec3 *c);
 s32 func_02013f80();
 

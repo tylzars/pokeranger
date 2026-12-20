@@ -41,7 +41,9 @@ struct Unk02058450E {
     /* 10 */ s32 mUnk_10;
     /* 14 */ u8 pad_14[4];
     /* 18 */ Vec3 mUnk_18;
-    /* 24 */ u8 pad_24[0x20];
+    /* 24 */ Vec3 mUnk_24;
+    /* 30 */ Vec3 mUnk_30;
+    /* 3c */ u8 pad_3c[0x8];
     /* 44 */ Unk02003260C *mUnk_44;
     /* 48 */ u8 pad_48[4];
     /* 4c */ s32 mUnk_4c;

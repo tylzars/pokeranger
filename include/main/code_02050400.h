@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "itcm/code_01ffb4f0.h"
 #include "main/unk_types.h"
 #include "main/code_020519cc.h"
 #include "main/code_02003260.h"
@@ -20,5 +21,4 @@
 #include "main/code_020af688.h"
 
 // Declared here until the code that defines them is added.
-void func_01ffb8b4(UnkStruct_020555a8 *a);
 void func_02047d24(Vec3 *a, Unk02003260F *b, Vec3 *c);

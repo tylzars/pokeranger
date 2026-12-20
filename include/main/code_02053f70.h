@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "itcm/code_01ffb4f0.h"
 #include "matrix_2x2_identity.h"
 #include "main/code_02096248.h"
 #include "main/code_02054d9c.h"
@@ -60,6 +61,4 @@ void func_02054d80(UnkStruct_020555a8 *a);
 u8 func_02054d8c(UnkStruct_020555a8 *a);
 u8 func_02054d94(UnkStruct_020555a8 *a);
 
-// Declared here until the code that defines them is added.
 struct Unk020f458c;
-extern "C" void func_01ffb4f0(UnkStruct_020555a8 *a);

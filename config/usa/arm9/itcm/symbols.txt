@@ -21,6 +21,8 @@ func_01ffabfc kind:function(arm,size=0x328) addr:0x01ffabfc
 func_01ffaf24 kind:function(arm,size=0x2b0) addr:0x01ffaf24
 func_01ffb1d4 kind:function(arm,size=0xac) addr:0x01ffb1d4
 func_01ffb280 kind:function(arm,size=0x250) addr:0x01ffb280
+data_01ffb4d0 kind:data(any) addr:0x01ffb4d0
+data_01ffb4e0 kind:data(any) addr:0x01ffb4e0
 func_01ffb4f0 kind:function(arm,size=0x3c4) addr:0x01ffb4f0
 func_01ffb8b4 kind:function(arm,size=0x1fc) addr:0x01ffb8b4
 func_01ffbab0 kind:function(arm,size=0x3b8) addr:0x01ffbab0

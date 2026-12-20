@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "itcm/code_01ffb4f0.h"
 #include "main/code_02003260.h"
 #include "main/code_02058450.h"
 #include "main/code_02048acc.h"
@@ -12,9 +13,6 @@ struct Unk02057214B {
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
 };
-
-// Declared here until the code that defines them is added.
-s32 func_01ffc280(Unk02058450E *a, Vec3 *b, s32 c);
 
 s32 func_02057214(Unk02058450E *a, Vec3 *b);
 u8 func_02057304(Unk02058450E *a, s32 b);
