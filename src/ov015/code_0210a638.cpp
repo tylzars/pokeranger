@@ -4,8 +4,8 @@ u8 *func_ov015_0210a638() {
     return data_ov015_0210a83c;
 }
 
-u8 *func_ov015_0210a640() {
-    return data_ov015_0210a7e0;
+Unk0210a640 *func_ov015_0210a640() {
+    return (Unk0210a640 *) data_ov015_0210a7e0;
 }
 
-void func_ov015_0210a648() {}
+void func_ov015_0210a648(Unk0210a210 *param_1) {}

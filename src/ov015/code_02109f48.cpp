@@ -15,7 +15,7 @@ void func_ov015_02109f48(u16 *param_1) {
             func_ov015_0210a61c(1);
         }
     } else {
-        func_ov015_0210a664();
+        func_ov015_0210a664(param_1[1]);
         func_ov015_0210a61c(4);
         func_020c80ec();
     }

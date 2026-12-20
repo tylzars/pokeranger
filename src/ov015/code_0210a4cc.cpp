@@ -1,0 +1,11 @@
+#include "ov015/code_0210a4cc.h"
+#include "ov015/code_0210a4ec.h"
+#include "ov015/code_0210a638.h"
+
+void func_ov015_0210a4dc() {
+    func_ov015_0210a4ec()[24] = 0;
+}
+
+u32 func_ov015_0210a4cc() {
+    return *(u32 *) (func_ov015_0210a638() + 4);
+}

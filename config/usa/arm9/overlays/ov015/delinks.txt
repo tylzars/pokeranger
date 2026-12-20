@@ -8,8 +8,16 @@ src/ov015/code_021096bc.cpp:
     .text       start:0x021096bc end:0x021096e8
 
 // provisional: file name and boundaries
+src/ov015/code_021099b8.cpp:
+    .text       start:0x021099b8 end:0x02109f48
+
+// provisional: file name and boundaries
 src/ov015/code_02109f48.cpp:
     .text       start:0x02109f48 end:0x02109f88
+
+// provisional: file name and boundaries
+src/ov015/code_02109f88.cpp:
+    .text       start:0x02109f88 end:0x0210a1c0
 
 // provisional: file name and boundaries
 src/ov015/code_0210a1c0.cpp:
@@ -20,24 +28,48 @@ src/ov015/code_0210a1e0.cpp:
     .text       start:0x0210a1e0 end:0x0210a210
 
 // provisional: file name and boundaries
+src/ov015/code_0210a210.cpp:
+    .text       start:0x0210a210 end:0x0210a2f0
+
+// provisional: file name and boundaries
 src/ov015/code_0210a2f0.cpp:
     .text       start:0x0210a2f0 end:0x0210a338
+
+// provisional: file name and boundaries
+src/ov015/code_0210a338.cpp:
+    .text       start:0x0210a338 end:0x0210a350
 
 // provisional: file name and boundaries
 src/ov015/code_0210a350.cpp:
     .text       start:0x0210a350 end:0x0210a354
 
 // provisional: file name and boundaries
+src/ov015/code_0210a354.cpp:
+    .text       start:0x0210a354 end:0x0210a484
+
+// provisional: file name and boundaries
 src/ov015/code_0210a484.cpp:
     .text       start:0x0210a484 end:0x0210a494
+
+// provisional: file name and boundaries
+src/ov015/code_0210a494.cpp:
+    .text       start:0x0210a494 end:0x0210a4a8
 
 // provisional: file name and boundaries
 src/ov015/code_0210a4a8.cpp:
     .text       start:0x0210a4a8 end:0x0210a4cc
 
 // provisional: file name and boundaries
+src/ov015/code_0210a4cc.cpp:
+    .text       start:0x0210a4cc end:0x0210a4ec
+
+// provisional: file name and boundaries
 src/ov015/code_0210a4ec.cpp:
     .text       start:0x0210a4ec end:0x0210a500
+
+// provisional: file name and boundaries
+src/ov015/code_0210a500.cpp:
+    .text       start:0x0210a500 end:0x0210a514
 
 // provisional: file name and boundaries
 src/ov015/code_0210a514.cpp:
@@ -48,20 +80,40 @@ src/ov015/code_0210a524.cpp:
     .text       start:0x0210a524 end:0x0210a584
 
 // provisional: file name and boundaries
+src/ov015/code_0210a584.cpp:
+    .text       start:0x0210a584 end:0x0210a5c4
+
+// provisional: file name and boundaries
 src/ov015/code_0210a5c4.cpp:
     .text       start:0x0210a5c4 end:0x0210a5d4
+
+// provisional: file name and boundaries
+src/ov015/code_0210a5d4.cpp:
+    .text       start:0x0210a5d4 end:0x0210a5f0
 
 // provisional: file name and boundaries
 src/ov015/code_0210a5f0.cpp:
     .text       start:0x0210a5f0 end:0x0210a600
 
 // provisional: file name and boundaries
+src/ov015/code_0210a600.cpp:
+    .text       start:0x0210a600 end:0x0210a60c
+
+// provisional: file name and boundaries
 src/ov015/code_0210a60c.cpp:
     .text       start:0x0210a60c end:0x0210a628
 
 // provisional: file name and boundaries
+src/ov015/code_0210a628.cpp:
+    .text       start:0x0210a628 end:0x0210a638
+
+// provisional: file name and boundaries
 src/ov015/code_0210a638.cpp:
     .text       start:0x0210a638 end:0x0210a64c
+
+// provisional: file name and boundaries
+src/ov015/code_0210a64c.cpp:
+    .text       start:0x0210a64c end:0x0210a660
 
 // provisional: file name and boundaries
 src/ov015/code_0210a660.cpp:
