@@ -10,9 +10,6 @@ extern u8 data_020e48a8[];
 extern u8 data_020e4b30[];
 extern u8 data_020e4a70[];
 
-void *func_02006430(void *a, s32 b, s32 c, s32 d);
-void *func_020062f8(void *a, s32 b, s32 c, s32 d, s32 e);
-
 class UnkStruct_02005fe8 : public UnkStruct_02002760 {
 public:
     virtual ~UnkStruct_02005fe8();
@@ -55,7 +52,7 @@ public:
 
 class UnkStruct_02006098 : public UnkStruct_020067ac {
 public:
-    UnkStruct_02006098();
+    UnkStruct_02006098(s32 a, s32 b, s32 c);
     virtual ~UnkStruct_02006098();
     virtual void func_v2(s32 a);
 
@@ -65,6 +62,7 @@ public:
 
 class UnkStruct_020060c8 : public UnkStruct_020067ac {
 public:
+    UnkStruct_020060c8(Unk020067acB *a, s32 b, s32 c) : UnkStruct_020067ac(a, b), mUnk_5c(c) {}
     virtual ~UnkStruct_020060c8();
     virtual void func_v2(s32 a);
 
@@ -73,7 +71,7 @@ public:
 
 class UnkStruct_020060f8 : public UnkStruct_020067ac {
 public:
-    UnkStruct_020060f8();
+    UnkStruct_020060f8(s32 a, s32 b, s32 c, s32 d);
     virtual ~UnkStruct_020060f8();
     virtual void func_v2(s32 a);
 

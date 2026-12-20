@@ -1472,9 +1472,9 @@ alias func_02006184 _ZN18UnkStruct_02005fe87func_v4Ev 0
 alias func_02006188 _ZN18UnkStruct_02005fe87func_v5Ev 0
 alias func_0200618c _ZN18UnkStruct_020061287func_v2Ei 0
 alias func_02006208 _ZN18UnkStruct_020060f87func_v2Ei 0
-alias func_020062f8 _Z13func_020062f8Pviiii 0
+alias func_020062f8 _ZN18UnkStruct_020060f8C1Eiiii 0
 alias func_02006394 _ZN18UnkStruct_020060987func_v2Ei 0
-alias func_02006430 _Z13func_02006430Pviii 0
+alias func_02006430 _ZN18UnkStruct_02006098C1Eiii 0
 alias func_020064c0 _ZN18UnkStruct_020060c87func_v2Ei 0
 alias func_02006588 _ZN18UnkStruct_020028f47func_v2Ei 0
 

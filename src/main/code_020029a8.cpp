@@ -132,40 +132,25 @@ void func_02002b94(UnkStruct_02003b30 *a, Unk02003260A *b, s32 c, s32 d) {
     void *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = func_02003878(data_020f1884);
-        if (p != 0) {
-            p = func_02006430(p, c, d, 0x100);
-        }
+        p = new (data_020f1884) UnkStruct_02006098(c, d, 0x100);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }
 
-// non-matching: size: the call at +0x46 is preceded by ldr r1, [r4, #28], where r1 holds no loaded value before that
-// call; a cmp r4, #0 / beq.n precedes the final vtable store
 void func_02002af4(UnkStruct_02003b30 *a, Unk02003260A *b, Vec3 *c) {
     UnkStruct_020060c8 *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = (UnkStruct_020060c8 *) new (data_020f1884) UnkStruct_020067ac((Unk020067acB *) c, 0x200);
-        if (p != 0) {
-            *(const void **) p = data_020e4ad0;
-            p->mUnk_5c = 0;
-        }
+        p = new (data_020f1884) UnkStruct_020060c8((Unk020067acB *) c, 0x200, 0);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }
 
-// non-matching: size: the call at +0x4a is preceded by ldr r1, [r4, #28], where r1 holds no loaded value before that
-// call; a cmp r4, #0 / beq.n precedes the final vtable store
 void func_02002a50(UnkStruct_02003b30 *a, Unk02003260A *b, Vec3 *c, s32 d) {
     UnkStruct_020060c8 *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = (UnkStruct_020060c8 *) new (data_020f1884) UnkStruct_020067ac((Unk020067acB *) c, 0x200);
-        if (p != 0) {
-            *(const void **) p = data_020e4ad0;
-            p->mUnk_5c = d;
-        }
+        p = new (data_020f1884) UnkStruct_020060c8((Unk020067acB *) c, 0x200, d);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }
@@ -174,10 +159,7 @@ void func_02002a0c(UnkStruct_02003b30 *a, Unk02003260A *b, s32 c, s32 d) {
     void *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = func_02003878(data_020f1884);
-        if (p != 0) {
-            p = func_020062f8(p, c, d, 0x1000, 0x200);
-        }
+        p = new (data_020f1884) UnkStruct_020060f8(c, d, 0x1000, 0x200);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }

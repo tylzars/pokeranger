@@ -45,29 +45,8 @@ void UnkStruct_020060c8::func_v2(s32 a) {
     }
 }
 
-// non-matching: size: new (&p->mUnk_24) UnkStruct_02013910() with cmp r4, #0 / beq.n before the member constructor call
-// and the stored arguments in r6 and r7 vs the call without a check and the arguments in r4 and r6
-void *func_02006430(void *a, s32 b, s32 c, s32 d) {
-    UnkStruct_02006098 *p = (UnkStruct_02006098 *) a;
-    *(void **) p = data_020e48a8;
-    p->mUnk_04 = 1;
-    *(void **) p = data_020e4aa0;
-    p->mUnk_08 = 0;
-    p->mUnk_0c = 0;
-    p->mUnk_10 = d;
-    p->mUnk_14 = 0;
-    new (&p->mUnk_24) UnkStruct_02013910();
-    p->mUnk_44 = 0;
-    p->mUnk_48.mUnk_00 = 0;
-    p->mUnk_50 = 0;
-    p->mUnk_51 = 0;
-    p->mUnk_52 = 0;
-    p->mUnk_53 = 0;
-    *(void **) p = data_020e4b30;
-    p->mUnk_5c = b;
-    p->mUnk_60 = c;
-    *(Vec3 *) &p->mUnk_18 = func_02047acc((int) data_020f44bc, p->mUnk_5c);
-    return p;
+UnkStruct_02006098::UnkStruct_02006098(s32 a, s32 b, s32 c) : UnkStruct_020067ac(0, c), mUnk_5c(a), mUnk_60(b) {
+    mUnk_18 = func_02047acc((int) data_020f44bc, mUnk_5c);
 }
 
 // non-matching: regs: the byte at +0x50 is loaded through r1 where r0 is used; the two words compared at +0x5c and
@@ -94,30 +73,9 @@ void UnkStruct_02006098::func_v2(s32 a) {
     mUnk_0c = (s32) (((s64) mUnk_0c * 0x955 + 0x800) >> 12);
 }
 
-// non-matching: size, frame: a cmp r4, #0 / beq.n precedes the call at +0x2c; the stored arguments are held in r6, r7
-// and sp instead of r4, r6 and r7; 4 bytes larger
-void *func_020062f8(void *a, s32 b, s32 c, s32 d, s32 e) {
-    UnkStruct_020060f8 *p = (UnkStruct_020060f8 *) a;
-    *(void **) p = data_020e48a8;
-    p->mUnk_04 = 1;
-    *(void **) p = data_020e4aa0;
-    p->mUnk_08 = 0;
-    p->mUnk_0c = 0;
-    p->mUnk_10 = e;
-    p->mUnk_14 = 0;
-    new (&p->mUnk_24) UnkStruct_02013910();
-    p->mUnk_44 = 0;
-    p->mUnk_48.mUnk_00 = 0;
-    p->mUnk_50 = 0;
-    p->mUnk_51 = 0;
-    p->mUnk_52 = 0;
-    p->mUnk_53 = 0;
-    *(void **) p = data_020e4a70;
-    p->mUnk_5c = d;
-    p->mUnk_60 = b;
-    p->mUnk_64 = c;
-    *(Vec3 *) &p->mUnk_18 = func_02047acc((int) data_020f44bc, p->mUnk_60);
-    return p;
+UnkStruct_020060f8::UnkStruct_020060f8(s32 a, s32 b, s32 c, s32 d)
+    : UnkStruct_020067ac(0, d), mUnk_5c(c), mUnk_60(a), mUnk_64(b) {
+    mUnk_18 = func_02047acc((int) data_020f44bc, mUnk_60);
 }
 
 // non-matching: regs, order: the byte at +0x50 is loaded through r1 where r0 is used; the two words compared at +0x60
