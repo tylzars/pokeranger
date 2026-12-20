@@ -5,6 +5,7 @@
 #include "main/code_020b7ce0.h"
 #include "main/unk_types.h"
 #include "main/code_0201e754.h"
+#include "main/code_0201f034.h"
 #include "main/code_02062280.h"
 #include "main/code_020147d4.h"
 #include "main/code_020184c8.h"
@@ -30,7 +31,7 @@
 #include "main/code_020a56a0.h"
 #include "main/code_020a5df4.h"
 
-void func_0201ef40();
+void func_0201ef40(Unk0201f034 *a);
 void func_0201eec4(Unk0201e8d0C *a);
 
 struct Unk0201e330 {

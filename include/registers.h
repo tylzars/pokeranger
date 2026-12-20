@@ -20,6 +20,7 @@
 #define reg_G2_BG3PD (*(vu16 *) 0x04000036)
 #define reg_G2_BG3X (*(vu32 *) 0x04000038)
 #define reg_G2_MOSAIC (*(vu16 *) 0x0400004c)
+#define reg_G2_BLDCNT (*(vu16 *) 0x04000050)
 #define reg_G3X_DISP3DCNT (*(vu16 *) 0x04000060)
 #define reg_GX_MASTER_BRIGHT (*(vu16 *) 0x0400006c)
 #define reg_MI_DMA0SAD (*(vu32 *) 0x040000b0)

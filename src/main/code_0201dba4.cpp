@@ -13,7 +13,7 @@ inline UnkStruct_0201f518::~UnkStruct_0201f518() {}
 
 // non-matching: size, frame: 0x400, 0xc0 and the pointers to func_0201f008 and func_0201efe8 are loaded again at each
 // call instead of held in r5, r4, r6, r7; push {r4, r5, lr} where the push is {r4, r5, r6, r7, lr}; 8 bytes larger
-void func_0201ef40() {
+void func_0201ef40(Unk0201f034 *a) {
     func_020b6714(data_020f5008, 13, 0x1ff);
     func_020b6674(data_020f5008, 149, (s32) func_0201f008, 0x6800000, 0xa4000);
     func_020b6750(data_020f5008, 38);
