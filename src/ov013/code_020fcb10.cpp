@@ -165,8 +165,7 @@ void *func_ov013_020fcb10(UnkStruct_021033d4 *a, s32 b, s32 c) {
                                 r = func_ov015_02108e5c();
                                 if (r == 1) {
                                     a->mUnk_bc60 = 0;
-                                    func_ov015_02108e24();
-                                    func_ov015_02108ec0();
+                                    func_ov015_02108ec0(func_ov015_02108e24(0));
                                     a->mUnk_bd6e = 8;
                                 } else {
                                     a->mUnk_bc60 = r;

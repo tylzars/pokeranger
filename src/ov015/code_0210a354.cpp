@@ -27,7 +27,7 @@ void func_ov015_0210a410(u32 param_1, u32 *param_2, u32 *param_3) {
     *param_3 = param_1 / 10000 % 10000;
 }
 
-void func_ov015_0210a354(u32 param_1) {
+u16 *func_ov015_0210a354(u32 param_1) {
     u32 a;
     u32 b;
     func_ov015_0210a410(param_1, &a, &b);
@@ -47,4 +47,5 @@ void func_ov015_0210a354(u32 param_1) {
     b %= 10;
     data_ov015_0210a828[8] = b + 48;
     data_ov015_0210a828[9] = 0;
+    return data_ov015_0210a828;
 }
