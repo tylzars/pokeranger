@@ -26,8 +26,8 @@ inline Unk02007048::Unk02007048() {
     func_02006f38(this);
 }
 
-// non-matching: size: the inlined constructor body at +0x22 is preceded by cmp r4, #0 / beq.n; the call at +0x54 has
-// movs r0, #0 where r0 holds an address; 4 bytes larger
+// non-matching: size: new (&a->mUnk_08) Unk02007048 with cmp r4, #0 / beq.n before the inlined constructor body vs the
+// body without a check; movs r0, #0 before the call vs movs r2, #0
 Unk02003260A *func_020058f0(Unk02003260A *a, s32 b) {
     *(const void **) a = data_020e48ec;
     a->mUnk_04 = data_020e4210;

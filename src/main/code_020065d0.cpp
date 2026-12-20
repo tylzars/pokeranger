@@ -31,9 +31,12 @@ static inline s32 func_02006984_inline(s32 c) {
     return c;
 }
 
-// non-matching: frame: the three-word copy by ldmia/stmia is at sp+24 and the three words stored from the returned
-// pointer are at sp+12, where sp+12 and sp+24 are used the other way round (the stores at +0x2a, +0x2e, +0x32 and the
-// adds of sp at +0x36, +0xc8, +0xde, +0xe2)
+inline void func_v2_inline(Vec3 *v, Unk02003260A *p) {
+    Vec3 w;
+    w = *p->vfunc_130();
+    func_020b141c(v, &w);
+}
+
 void UnkStruct_020067ac::func_v2(s32 a) {
     Unk02003260A *p = (Unk02003260A *) a;
     Vec3 v;
@@ -44,11 +47,7 @@ void UnkStruct_020067ac::func_v2(s32 a) {
     v.x = mUnk_18.x;
     v.y = mUnk_18.y;
     v.z = mUnk_18.z;
-    {
-        Vec3 w;
-        w = *p->vfunc_130();
-        func_020b141c(&v, &w);
-    }
+    func_v2_inline(&v, p);
     v.y = 0;
     l = func_020b126c(&v);
     if (mUnk_53 < 2) {

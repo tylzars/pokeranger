@@ -86,9 +86,9 @@ UnkStruct_0200103c::~UnkStruct_0200103c() {
     func_020010b8();
 }
 
-// non-matching: size, frame: 4 bytes larger; the zero stores to the stack locals go to [sp,#12], [sp,#8], [sp,#4],
-// [sp,#24], [sp,#20], [sp,#16] instead of [sp,#8], [sp,#4], [sp,#20], [sp,#16], [sp,#12]; the test of the value at
-// [sp,#0] is cmp r5, #0 instead of a load of [sp,#0] first
+// non-matching: size, frame: the zero stores to the stack locals at [sp,#12], [sp,#8], [sp,#4], [sp,#24], [sp,#20],
+// [sp,#16] vs [sp,#8], [sp,#4], [sp,#20], [sp,#16], [sp,#12]; the first flag lives in r5 and the second in [sp,#0] vs
+// the reverse (cmp r5, #0 vs ldr r0, [sp,#0] / cmp r0, #0); 4 bytes larger
 void func_020011fc() {
     u32 r5 = 0;
     u32 v0 = r5;

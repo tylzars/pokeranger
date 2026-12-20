@@ -56,8 +56,8 @@ static inline Unk02007048 *func_02012ef4_inline(Unk02003260A *p) {
     return q;
 }
 
-// non-matching: size, frame: cmp r0, #0 / beq.n precedes the movs r1, #2 / movs r2, #32 of the call that takes
-// the constructor and destructor pointers; 4 bytes larger
+// non-matching: size, frame: cmp r0, #0 / beq.n before the movs r1, #2 / movs r2, #32 of the array construction vs
+// none (the member array is constructed unconditionally, this is a real constructor); 4 bytes larger
 Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c) {
     Vec3 v;
     s32 e;

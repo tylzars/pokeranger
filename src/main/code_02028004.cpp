@@ -90,12 +90,13 @@ s32 func_02028c7c(u32 a) {
     }
 }
 
-// non-matching: size: cmp r4, #0 / beq before the base constructor call; 4 bytes larger
-Unk02007048 *func_02028c3c(Unk02007048 *a) {
-    new (a) Unk02007048;
-    *(void **) a = data_020e6338;
-    return a;
-}
+class UnkStruct_02028c3c : public Unk02007048 {
+public:
+    UnkStruct_02028c3c();
+    virtual ~UnkStruct_02028c3c();
+};
+
+UnkStruct_02028c3c::UnkStruct_02028c3c() {}
 
 // non-matching: size: each of the two member sequences starts with cmp r5, #0 / beq and stores the vtable pointer with
 // str r0, [r5, #0] against str r1, [r4, r0] with the offset in a register

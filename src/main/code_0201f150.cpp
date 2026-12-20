@@ -21,16 +21,15 @@ UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a) {
     return a;
 }
 
-// non-matching: sched: `movs r4, #0` is after the end pointer sum (adds r2, #208) where it is before it (+0x8); the
-// loads at +0x3c and +0x40 of the last copy are each followed by their store where both loads come first
+// non-matching: sched: the last copy stores +0x40 then +0x3c after loading both (ldr +0x3c, ldr +0x40, str +0x40, str
+// +0x3c) vs ldr +0x3c, ldr +0x40, str +0x3c, str +0x40; 1 words differ (first +0xf4)
 UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
     s32 i;
     Unk0201f3d0B *p = mUnk_30;
-    Unk0201f3d0B *q = &mUnk_30[8];
     do {
         p->mUnk_0c = 0;
         p++;
-    } while (p != q);
+    } while (p != &mUnk_30[8]);
     mUnk_00 = a.mUnk_00;
     mUnk_02 = a.mUnk_02;
     mUnk_04 = a.mUnk_04;
@@ -58,8 +57,9 @@ UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
         mUnk_30[i].mUnk_04 = a.mUnk_30[i].mUnk_04;
         mUnk_30[i].mUnk_08 = a.mUnk_30[i].mUnk_08;
         mUnk_30[i].mUnk_09 = a.mUnk_30[i].mUnk_09;
-        mUnk_30[i].mUnk_0c = a.mUnk_30[i].mUnk_0c;
+        s32 t = a.mUnk_30[i].mUnk_0c;
         mUnk_30[i].mUnk_10 = a.mUnk_30[i].mUnk_10;
+        mUnk_30[i].mUnk_0c = t;
     }
 }
 

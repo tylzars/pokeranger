@@ -84,17 +84,19 @@ s32 func_0200dd00(UnkStruct_02007bc4 *a) {
 
 void func_0200dd6c(UnkStruct_02007bc4 *a) {}
 
-// non-matching: frame: the Vec3 result buffer of the func_02053dd0 call sits at +24 and the Vec3 stored from the
-// mUnk_7f0 words at +12; the two are swapped; 8 words differ
+inline void func_0200dd70_inline(Vec3 *q, UnkStruct_02007bc4 *a) {
+    Vec3 w;
+    w.x = a->mUnk_7f0;
+    w.y = a->mUnk_7f4;
+    w.z = a->mUnk_7f8;
+    func_020b141c(q, &w);
+}
+
 s32 func_0200dd70(UnkStruct_02007bc4 *a, s32 *b) {
     if (a->mUnk_7fc != 0) {
         Vec3 q;
         q = func_02053dd0((u8 *) data_020f18c8->vfunc_94(a->mUnk_558), (Unk02003260C *) a->mUnk_2f8);
-        Vec3 w;
-        w.x = a->mUnk_7f0;
-        w.y = a->mUnk_7f4;
-        w.z = a->mUnk_7f8;
-        func_020b141c(&q, &w);
+        func_0200dd70_inline(&q, a);
         if (func_020b126c(&q) > 0) {
             q.y = 0;
             func_020b132c(&q);

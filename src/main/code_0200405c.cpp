@@ -48,9 +48,8 @@ void func_0200411c(UnkStruct_0200568c *a, s32 b) {
     func_02004238(a);
 }
 
-// non-matching: size, frame: the first branch lacks the stores of the two loaded values to [sp, #16], [sp, #20], [sp,
-// #0] and [sp, #4] and the frame is 16 bytes smaller (sub sp, #8 instead of #24); the second branch reads its call
-// result from [sp, #8] and [sp, #12] where this one reads [sp, #0] and [sp, #4]; 8 bytes smaller
+// non-matching: size, frame: sub sp, #8 with the first branch writing only p vs sub sp, #24 with the first branch
+// storing q at [sp, #16] and p at [sp, #0] and the second branch reading its call result from [sp, #8]
 s32 func_0200405c(UnkStruct_0200568c *a) {
     Unk02040018F p;
     Unk02040018F q;

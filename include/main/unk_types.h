@@ -1974,7 +1974,7 @@ public:
     virtual s32 func_v47(s32 a);
     virtual s32 func_v48(s32 a);
     virtual s32 func_v49(s32 a);
-    virtual UnkStruct_0201f3d0 func_v50();
+    virtual UnkStruct_0201f3d0 func_v50(s32 a, s32 b);
     virtual s32 func_v51(s32 a, s32 b, s32 c);
     virtual s32 func_v52(s32 a, s32 b, s32 c);
     virtual s32 func_v53(s32 a);
@@ -2656,7 +2656,7 @@ public:
     virtual s32 func_v47(s32 a);
     virtual s32 func_v48(s32 a);
     virtual s32 func_v49(s32 a);
-    virtual UnkStruct_0201f3d0 func_v50();
+    virtual UnkStruct_0201f3d0 func_v50(s32 a, s32 b);
     virtual s32 func_v51(s32 a, s32 b, s32 c);
     virtual s32 func_v52(s32 a, s32 b, s32 c);
     virtual s32 func_v53(s32 a);
@@ -5278,6 +5278,8 @@ public:
 
 class UnkStruct_020a5624 : public UnkStruct_020028f4 {
 public:
+    static void *operator new(unsigned long a);
+    UnkStruct_020a5624(Unk020067acB *a);
     virtual ~UnkStruct_020a5624();
     virtual void func_v2(s32 a);
     virtual s32 func_v7(s32 a, s32 b, s32 c);

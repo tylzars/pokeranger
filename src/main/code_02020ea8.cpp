@@ -5,8 +5,6 @@
 
 #pragma thumb off
 
-// non-matching: regs: the constant 1 stored at +0x72c is in r1, not r2, and the vtable slot load before the call at
-// slot 50 uses r2, not r3; 5 words
 void func_02021130(Unk02022808 *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) {
     s32 k;
     s32 f;

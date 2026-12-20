@@ -3,8 +3,8 @@
 
 #pragma thumb off
 
-// non-matching: size: the halfword at +0x84 is loaded once and kept in r2; r0 is copied to r2 first and the halfword is
-// loaded before the mask and again before the bic; 8 bytes larger
+// non-matching: size: the halfword at +0x84 is loaded once, mask and bic reuse it vs two loads (r0 copied to r2 first,
+// ldrh before the mask and again before the bic); 8 bytes smaller; a volatile read in the test vs a plain read matches
 s32 func_02006fd0(Unk02007048 *a) {
     s32 r;
     if ((a->mUnk_84 & 0x100) > 0) {

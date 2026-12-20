@@ -42,8 +42,8 @@ void UnkStruct_020060c8::func_v2(s32 a) {
     }
 }
 
-// non-matching: size: a cmp r4, #0 / beq.n precedes the call at +0x28; the two stored arguments are held in r6 and r7
-// instead of r4 and r6; 8 bytes larger
+// non-matching: size: new (&p->mUnk_24) UnkStruct_02013910() with cmp r4, #0 / beq.n before the member constructor call
+// and the stored arguments in r6 and r7 vs the call without a check and the arguments in r4 and r6
 void *func_02006430(void *a, s32 b, s32 c, s32 d) {
     UnkStruct_02006098 *p = (UnkStruct_02006098 *) a;
     *(void **) p = data_020e48a8;

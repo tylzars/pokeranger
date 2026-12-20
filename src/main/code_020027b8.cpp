@@ -6,10 +6,18 @@
 
 #pragma thumb on
 
-// non-matching: pool, order: the constructor call at +0xe6 is preceded by cmp r4, #0 / beq.n; 4 bytes larger
+inline void *UnkStruct_020a5624::operator new(unsigned long a) {
+    return func_02003878(data_020f1884);
+}
+
+inline UnkStruct_020a5624::UnkStruct_020a5624(Unk020067acB *a) : UnkStruct_020028f4(a, 0x100) {
+    *((u8 *) this + 0x5c) = 1;
+    *((u8 *) this + 0x50) = 1;
+}
+
 Unk020027b8 *func_020027b8(void *a, s32 b) {
     Unk020027b8 *p;
-    UnkStruct_020028f4 *q;
+    UnkStruct_020a5624 *q;
     Unk0200298c c;
     if (b == 0x8000) {
         p = (Unk020027b8 *) func_02003878(data_020f1884);
@@ -62,14 +70,7 @@ Unk020027b8 *func_020027b8(void *a, s32 b) {
         }
         return p;
     } else if (b == 0x8003) {
-        q = (UnkStruct_020028f4 *) func_02003878(data_020f1884);
-        if (q != 0) {
-            func_0200298c(&c);
-            new (q) UnkStruct_020028f4((Unk020067acB *) &c, 1);
-            *(const void **) q = data_020ef150;
-            *((u8 *) q + 0x5c) = 1;
-            *((u8 *) q + 0x50) = 1;
-        }
+        q = new UnkStruct_020a5624((func_0200298c(&c), (Unk020067acB *) &c));
         return (Unk020027b8 *) q;
     }
     return 0;

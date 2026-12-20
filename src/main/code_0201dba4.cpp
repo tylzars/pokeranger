@@ -840,10 +840,8 @@ s32 UnkStruct_0201ea2c::func_v53(s32 a) {
     return 0;
 }
 
-// non-matching: frame, regs: the pointer loaded from +0x64 and the vtable word are held in r2 where r5 is used (push
-// {r4, lr}, sub sp, #416 instead of push {r4, r5, lr}, sub sp, #420); 4 bytes smaller
-UnkStruct_0201f3d0 UnkStruct_0201ea2c::func_v50() {
-    return mUnk_00064 != NULL ? mUnk_00064->func_v50() : func_v50();
+UnkStruct_0201f3d0 UnkStruct_0201ea2c::func_v50(s32 a, s32 b) {
+    return mUnk_00064 != NULL ? mUnk_00064->func_v50(a, b) : func_v50(a, b);
 }
 
 s32 UnkStruct_0201ea2c::func_v49(s32 a) {

@@ -116,16 +116,13 @@ void func_02002c68(UnkStruct_02003b30 *a, Unk02003260A *b, Unk02003260A *c, s32 
     }
 }
 
-// non-matching: size: the call at +0x46 is preceded by ldr r1, [r4, #28], where r1 holds no loaded value before that
-// call; a cmp r4, #0 / beq.n precedes the final vtable store
+inline UnkStruct_020028f4::UnkStruct_020028f4(Unk020067acB *a, s32 b) : UnkStruct_020067ac(a, b) {}
+
 void func_02002bcc(UnkStruct_02003b30 *a, Unk02003260A *b, Vec3 *c) {
     UnkStruct_020067ac *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = new (data_020f1884) UnkStruct_020067ac((Unk020067acB *) c, 0x100);
-        if (p != 0) {
-            *(const void **) p = data_020e4a10;
-        }
+        p = new (data_020f1884) UnkStruct_020028f4((Unk020067acB *) c, 0x100);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }

@@ -245,10 +245,9 @@ s32 UnkStruct_02007bc4::func_0200818c() {
     return 0;
 }
 
-// non-matching: regs: the vtable load and the slot load use ip, not r1
-s32 UnkStruct_02007bc4::func_02008160() {
+s32 UnkStruct_02007bc4::func_02008160(s32 a, s32 b, s32 c) {
     if (mUnk_64) {
-        return mUnk_64->vfunc_51();
+        return mUnk_64->vfunc_51(a, b, c);
     }
     return 0;
 }
@@ -257,10 +256,9 @@ s32 UnkStruct_02007bc4::func_02008158() {
     return 0;
 }
 
-// non-matching: regs: the vtable load and the slot load use ip, not r1
-s32 UnkStruct_02007bc4::func_0200812c() {
+s32 UnkStruct_02007bc4::func_0200812c(s32 a, s32 b, s32 c) {
     if (mUnk_64) {
-        return mUnk_64->vfunc_52();
+        return mUnk_64->vfunc_52(a, b, c);
     }
     return 0;
 }

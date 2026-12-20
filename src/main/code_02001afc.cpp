@@ -193,8 +193,6 @@ s32 func_02001d70(Unk020f187c *a) {
     return func_02001fd4(a, data_020e41f8);
 }
 
-// non-matching: size: 2 bytes smaller; the load at +0x22 goes to r3 instead of loading r0 and reloading r3 before the
-// call; the three branches after the switch compare sit 2 bytes earlier
 u32 func_02001d0c(Unk020f187c *a) {
     switch (func_020b2ed4(&a->mUnk_7c)) {
         case 0: {
@@ -205,7 +203,7 @@ u32 func_02001d0c(Unk020f187c *a) {
                         func_02001d80(a, b->mUnk_08, b->mUnk_04, b->mUnk_0c);
                         break;
                     default:
-                        func_02001dd8(a, b->mUnk_08, b->mUnk_04, b->mUnk_00, 0);
+                        func_02001dd8(a, b->mUnk_08, b->mUnk_04, *(u32 *) b, 0);
                         break;
                 }
                 b->mUnk_00 = 4;
