@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/unk_types.h"
+#include "main/code_020147d4.h"
 
 class UnkStruct_0209a610;
 
@@ -18,9 +19,13 @@ public:
     virtual UnkStruct_0201e8d0B * func_v118();
     virtual void func_v119();
 
-    /* 0034 */ u8 pad_0034[0x5734];
+    /* 0034 */ u8 mUnk_0034[0x260c];
+    /* 2640 */ Unk02014c24 mUnk_2640;
+    /* 5714 */ s32 mUnk_5714;
+    /* 5718 */ u8 pad_5718[0x50];
     /* 5768 */ void *mUnk_5768;
-    /* 576c */ u8 pad_576c[0x9c];
+    /* 576c */ u8 pad_576c[0x30];
+    /* 579c */ Unk020f4754 mUnk_579c;
     /* 5808 */ UnkStruct_0209a610 *mUnk_5808;
     /* 580c */ u8 pad_580c[0x800];
     /* 600c */ void *mUnk_600c;

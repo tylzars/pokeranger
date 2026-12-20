@@ -2,3 +2,7 @@
     .ctor       start:0x020faf2c end:0x020faf2c kind:rodata align:4
     .data       start:0x020faf40 end:0x020fb380 kind:data align:32
     .bss        start:0x020fb380 end:0x020fb3a0 kind:bss align:32
+
+// provisional: file name and boundaries
+src/ov012/code_020fa484.cpp:
+    .text       start:0x020fa484 end:0x020faa78
