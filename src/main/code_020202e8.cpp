@@ -2,11 +2,11 @@
 
 #pragma thumb on
 
-void func_0202036c(s32 a, s16 b) {
+void func_0202036c(void *a, s16 b) {
     ((Unk0202004c *) &data_020f194c)[0].mUnk_14 = b;
 }
 
-void func_02020360(s32 a, s16 b) {
+void func_02020360(void *a, s16 b) {
     ((Unk0202004c *) &data_020f194c)[1].mUnk_14 = b;
 }
 
