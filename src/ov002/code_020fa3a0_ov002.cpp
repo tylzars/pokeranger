@@ -51,38 +51,39 @@ BOOL Unk020fb90c::func_ov002_020fb82c() {
     return FALSE;
 }
 
-// non-matching: size: 4 bytes larger; first argument in r4 vs r5; the pointer to the 12-byte entry in r5 vs r4; loop
-// counter and result in r7 and r6 vs r6 and r7
 BOOL Unk020fb90c::func_ov002_020fb780() {
     s32 i = 0;
-    BOOL r7 = FALSE;
+    BOOL r7 = 0;
     s32 z = 0;
     s32 j;
     s32 y;
     for (i = 0; i < 4; i++) {
         if (mUnk_19c[i].mUnk_04 != 0 && mUnk_19c[i].mUnk_00 == 0) {
             func_0209b2f0((Unk0209b1a4 *) data_020f475c, mUnk_19c[i].mUnk_04, mUnk_0c, mUnk_19c[i].mUnk_08);
-            r7 = TRUE;
+            r7 = 1;
             mUnk_19c[i].mUnk_04 = z;
             mUnk_19c[i].mUnk_08 = (Unk02003260A *) z;
             mUnk_19c[i].mUnk_00 = z;
         }
     }
+
     if (r7) {
         func_ov002_020fb854(1);
-        return r7;
+        goto done;
     }
     j = 0;
     y = 0;
     for (j = 0; j < 4; j++) {
         if (mUnk_19c[j].mUnk_04 != 0 && mUnk_19c[j].mUnk_00 != 0) {
             func_0209b2f0((Unk0209b1a4 *) data_020f475c, mUnk_19c[j].mUnk_04, mUnk_0c, mUnk_19c[j].mUnk_08);
-            r7 = TRUE;
+            r7 = 1;
             mUnk_19c[j].mUnk_04 = y;
             mUnk_19c[j].mUnk_08 = (Unk02003260A *) y;
             mUnk_19c[j].mUnk_00 = y;
         }
     }
+
+done:
     return r7;
 }
 

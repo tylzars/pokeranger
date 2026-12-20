@@ -95,13 +95,10 @@ void *func_020c78e8(s32 a, s32 b, s32 c) {
     return (u8 *) q + 32;
 }
 
-// non-matching: regs: the first three parameters and the interrupt state use r7, r5, r4, r6; here each is in another of
-// r4-r6; same instructions
 void func_020c7874(s32 a, s32 b, void *c) {
+    Unk020c7530E *e;
     u32 s = OS_DisableInterrupts();
     Unk020c7530 *h = data_020f6be8[a];
-    Unk020c7530E *e;
-
     if (b < 0) {
         b = h->mUnk_00;
     }
@@ -122,27 +119,30 @@ s32 func_020c7838(s32 a, s32 b) {
     return r;
 }
 
-// non-matching: regs: the -1 store value is in r4 and the entry pointer in ip, here ip and r4
 void *func_020c777c(s32 a, void *b, void *c, s32 d) {
     Unk020c7530 *h = b;
     s32 i;
     s32 t;
     Unk020c7530E *e;
     u32 s = OS_DisableInterrupts();
-
+    Unk020c7530E *f;
+    Unk020c7530E *g;
     data_020f6be8[a] = h;
-    h->mUnk_10 = (Unk020c7530E *) (h + 1);
+    f = (Unk020c7530E *) (h + 1);
+    h->mUnk_10 = f;
     h->mUnk_04 = d;
     t = d * 12;
     for (i = 0; i < h->mUnk_04; i++) {
         e = h->mUnk_10;
-        e[i].mUnk_00 = -1;
-        e = &e[i];
+        g = &e[i];
+        g->mUnk_00 = -1;
+        e = g;
         e->mUnk_08 = 0;
         e->mUnk_04 = e->mUnk_08;
     }
+
     h->mUnk_00 = -1;
-    h->mUnk_08 = (Unk020c7530N *) (((u32) h->mUnk_10 + t + 31) & ~31);
+    h->mUnk_08 = (Unk020c7530N *) ((u32) h->mUnk_10 + t + 31 & ~31);
     h->mUnk_0c = (Unk020c7530N *) ((u32) c & ~31);
     OS_RestoreInterrupts(s);
     return h->mUnk_08;

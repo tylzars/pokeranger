@@ -110,8 +110,6 @@ u32 func_020d30c0(const u8 *a, u32 b, u32 c, FILE *d) {
     return r;
 }
 
-// non-matching: regs, sched: after the call at +0x1ac the reload of the stack word at sp+8 is r1 where it is r2, and
-// the word at +0x28 is loaded before it, with the subtract of the two ordered before the subtract from r8
 u32 func_020d2df4(const u8 *a, u32 b, u32 c, FILE *d) {
     u32 t;
     u32 r;
@@ -122,7 +120,6 @@ u32 func_020d2df4(const u8 *a, u32 b, u32 c, FILE *d) {
     u32 *e;
     u8 *buf;
     u32 sz;
-
     if (fwide(d, 0) == 0) {
         fwide(d, -1);
     }
@@ -168,8 +165,8 @@ u32 func_020d2df4(const u8 *a, u32 b, u32 c, FILE *d) {
             if (n != 0) {
                 func_020d3440(d->mBufferNext, a, n);
                 a += n;
-                d->mBufferNext += n;
                 t -= n;
+                d->mBufferNext += n;
                 d->mBufferRemaining -= n;
             }
             if (d->mBufferRemaining == 0 || p != 0 || d->mBufferMode == 0) {

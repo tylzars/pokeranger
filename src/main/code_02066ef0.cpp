@@ -179,15 +179,11 @@ void func_02067214(Unk020698d4_R *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s32
     func_02067cf4(a, p);
 }
 
-// non-matching: regs: the pointer to the member at +4 of data_020f44bc is in r8 and the loop counter in r7, where the
-// pointer is in r7 and the counter in r8 (the add at +0x20, the counter set at +0xa4, the increment at +0x1ac and each
-// r0 argument move)
 void func_02067418(Unk02067cf4 *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
     Unk02066ea4 *p;
+    s32 n;
     Unk02066ea4D *s;
     Unk020b2bfc *r = &data_020f44bc->mUnk_04;
-    s32 n;
-
     p = func_020679ec(b->mUnk_0000);
     if (p != 0) {
         data_020e826c++;
@@ -212,27 +208,35 @@ void func_02067418(Unk02067cf4 *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
                 case 0:
                     s->mUnk_50[n].mUnk_08 = 31;
                     break;
+
                 case 1:
                     s->mUnk_50[n].mUnk_08 = 992;
                     break;
+
                 case 2:
                     s->mUnk_50[n].mUnk_08 = 31744;
                     break;
+
                 case 3:
                     s->mUnk_50[n].mUnk_08 = 0x3ff;
                     break;
+
                 case 4:
                     s->mUnk_50[n].mUnk_08 = 0x7fe0;
                     break;
+
                 case 5:
                     s->mUnk_50[n].mUnk_08 = 0x7c1f;
                     break;
+
                 default:
                     s->mUnk_50[n].mUnk_08 = 0x7fff;
                     break;
             }
+
             s->mUnk_50[n].mUnk_0c = 0;
         }
+
         s->mUnk_48[0] = func_020b2bfc(r);
         s->mUnk_48[1] = func_020b2bfc(r);
         s->mUnk_48[2] = func_020b2bfc(r);

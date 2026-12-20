@@ -7,21 +7,16 @@
 extern "C" Unk020da588 __exception_table_start__;
 extern "C" Unk020da588 __exception_table_end__;
 
-// non-matching: regs, sched: the load at +0x60 is in ip, not r4, and the counter in r4, not ip; the load at +0x18 comes
-// before mov #15, not after it
 u32 func_020d9150(Unk020da588D *a, Unk020da588B *b) {
     s32 c;
-    s32 i;
     u32 *p;
-    u32 d;
-
+    s32 i;
     c = a->mUnk_1c.mUnk_44;
     i = 15;
-    d = a->mUnk_18 + c;
-    p = (u32 *) (d - (a->mUnk_1c.mUnk_4e != 0 ? 16 : 0));
+    p = (u32 *) (a->mUnk_18 + c - ((a->mUnk_1c.mUnk_4e != 0) ? (16) : (0)));
     do {
-        if (a->mUnk_1c.mUnk_4c & (1 << i)) {
-            a->mUnk_1c.mUnk_00[i] = *--p;
+        if (a->mUnk_1c.mUnk_4c & 1 << i) {
+            a->mUnk_1c.mUnk_00[i] = *(--p);
         }
     } while (--i >= 0);
     a->mUnk_14 = a->mUnk_18 + c;

@@ -124,13 +124,11 @@ s32 func_02058ae0(Unk02059db8E *a, Unk02003260A *b) {
     return func_02058af4(a, func_02058cf0(a, b));
 }
 
-// non-matching: size: the subtracted value is in r3 where it is in r4, and the pointer loaded from +0x274 is in r1
-// where it is in r3; 4 bytes smaller
 s32 func_02058af4(Unk02059db8E *a, s32 b) {
-    s32 r = 0;
-    Unk02059db8B *p;
-    Unk020f18ac *d;
     s32 i;
+    Unk02059db8B *p;
+    s32 r = 0;
+    Unk020f18ac *d;
     if (b == -1) {
         return r;
     }
@@ -144,10 +142,7 @@ s32 func_02058af4(Unk02059db8E *a, s32 b) {
     p = a->mUnk_274;
     if (p != 0) {
         d = data_020f18ac;
-        if (d->mUnk_56ec[d->mUnk_56e6[d->mUnk_56e4]].mUnk_000 == 0 && p[i].mUnk_14 != 0) {
-            return p[i].mUnk_14;
-        }
-        if (p[i].mUnk_18 == 0) {
+        if (d->mUnk_56ec[d->mUnk_56e6[d->mUnk_56e4]].mUnk_000 == 0 && p[i].mUnk_14 != 0 || p[i].mUnk_18 == 0) {
             return p[i].mUnk_14;
         }
         return p[i].mUnk_18;

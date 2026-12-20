@@ -30,9 +30,6 @@ void func_020646b4(Unk0206450c *a, const void *b) {
     }
 }
 
-// non-matching: regs, order: the value of (b >> 2) + 1 shifted left by 2 is kept in r4 and stored at +0x4c, where the
-// value before the shift is kept in r4 and the shift is repeated after the call (lsls r0, r4, #2 at +0x2e); 3 words
-// differ
 Unk0206450c *func_0206473c(Unk0206450c *a, u32 b, s32 c) {
     u32 d;
     a->mUnk_00 = 0;
@@ -44,7 +41,7 @@ Unk0206450c *func_0206473c(Unk0206450c *a, u32 b, s32 c) {
     a->mUnk_50 = 1;
     a->mUnk_52 = c;
     d = (b >> 2) + 1;
-    a->mUnk_44 = func_020b20e8(d << 2);
+    a->mUnk_44 = func_020b20e8(d * 4);
     a->mUnk_4c = d << 2;
     return a;
 }

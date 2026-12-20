@@ -86,24 +86,26 @@ Unk02048accD::~Unk02048accD() {
     }
 }
 
-// non-matching: regs: the second loop keeps its pointer in r2 and the halfword it loads in r3, where r3 and r2 are used
 u32 func_02056650(Unk02048accD *a, s32 b) {
     s32 s = 0;
     s32 n;
     Unk02048accK *r = &a->mUnk_0c[b];
     Unk02048accM *p = r->mUnk_04;
+    Unk02048accM *c;
     while (p->mUnk_00 != 0) {
         s += p->mUnk_02;
         p++;
     }
+
     n = func_020b2bd4(&a->mUnk_00, s);
-    for (p = r->mUnk_04; p->mUnk_00 != 0; p++) {
-        if (n > p->mUnk_02) {
-            n -= p->mUnk_02;
+    for (c = r->mUnk_04; c->mUnk_00 != 0; c++) {
+        if (n > c->mUnk_02) {
+            n -= c->mUnk_02;
         } else {
-            return p->mUnk_00;
+            return c->mUnk_00;
         }
     }
+
     return 0;
 }
 

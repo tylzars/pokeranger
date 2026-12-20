@@ -319,9 +319,6 @@ s32 UnkStruct_0208ab34::func_v29(s32 b) {
     return r;
 }
 
-// non-matching: regs, order: at +0x182 and +0x1c4 the adds #0x44 into r3 comes before the movs r1/r2 and the second
-// operand of the final add is r4 loaded from the pool; the other order has adds r4, r5, #0 / adds r4, #0x44 after the
-// movs and the final add is adds r3, r4, r3
 void UnkStruct_0208ab34::func_v28() {
     s32 v;
     s32 v2;
@@ -347,13 +344,15 @@ void UnkStruct_0208ab34::func_v28() {
     u32 n1;
     FSFile f;
     FSFile f2;
-
+    u32 *a;
     buf = (u16 *) func_020b20e8(200);
     w = func_02097f74(
         data_020f474c, 5,
-        ((UnkStruct_0208802cC *) *(void **) ((u8 *) data_020f44bc + 0x6f38) + *(s32 *) ((u8 *) this + 0x14))->mUnk_04);
-    p = (u32 *) ((u8 *) this + 0x44);
-    func_02096610((Unk02096248 *) &mUnk_2f84, 14, 2, p);
+        ((UnkStruct_0208802cC *) (*((void **) ((u8 *) data_020f44bc + 0x6f38))) + *((s32 *) ((u8 *) this + 0x14)))
+            ->mUnk_04);
+    a = (u32 *) ((u8 *) this + 0x44);
+    p = a;
+    func_02096610((Unk02096248 *) (&mUnk_2f84), 14, 2, p);
     g = data_020f4fd0;
     if (g->mUnk_00 == 0) {
         e = data_020e89dc;
@@ -364,6 +363,7 @@ void UnkStruct_0208ab34::func_v28() {
                 break;
             }
         }
+
         q = func_020b2118(12);
         if (q != 0) {
             u8 d = e->mUnk_0d;
@@ -387,34 +387,34 @@ void UnkStruct_0208ab34::func_v28() {
         }
         g->mUnk_00 = q;
     }
-    func_02096468((Unk02096248 *) &mUnk_2f84, g->mUnk_00);
-    func_02096608((Unk02096248 *) &mUnk_2f84, 2, 3, 1);
-    ((Unk02096248 *) &mUnk_2f84)->mUnk_00 &= ~2;
-    func_020965f8((Unk02096248 *) &mUnk_2f84, 2, 0);
-    func_020965e8((Unk02096248 *) &mUnk_2f84, 0, 3);
-    func_02096524((Unk02096248 *) &mUnk_2f84);
-    func_02096594((Unk02096248 *) &mUnk_2f84, w);
-    DC_FlushRange(((Unk02096248 *) &mUnk_2f84)->mUnk_04, ((Unk02096248 *) &mUnk_2f84)->mUnk_08);
-    z = ((Unk02096248 *) &mUnk_2f84)->mUnk_08;
+    func_02096468((Unk02096248 *) (&mUnk_2f84), g->mUnk_00);
+    func_02096608((Unk02096248 *) (&mUnk_2f84), 2, 3, 1);
+    ((Unk02096248 *) (&mUnk_2f84))->mUnk_00 &= ~2;
+    func_020965f8((Unk02096248 *) (&mUnk_2f84), 2, 0);
+    func_020965e8((Unk02096248 *) (&mUnk_2f84), 0, 3);
+    func_02096524((Unk02096248 *) (&mUnk_2f84));
+    func_02096594((Unk02096248 *) (&mUnk_2f84), w);
+    DC_FlushRange(((Unk02096248 *) (&mUnk_2f84))->mUnk_04, ((Unk02096248 *) (&mUnk_2f84))->mUnk_08);
+    z = ((Unk02096248 *) (&mUnk_2f84))->mUnk_08;
     q2 = func_0201cf50((Unk0201cf50 *) func_0202b680(&mUnk_57e0)) + 0x180;
-    func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) &mUnk_2f84)->mUnk_04, q2, z);
+    func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) (&mUnk_2f84))->mUnk_04, q2, z);
     func_02090248(func_020901d4(0, buf, data_020f4724->mUnk_2a8, 3, 0, 0), buf, 0xd40016, 1);
     p = (u32 *) ((u8 *) this + 0x44);
-    func_02096610((Unk02096248 *) &mUnk_2f84, 14, 2, (u32 *) ((u8 *) p + 0x380));
-    func_020965f8((Unk02096248 *) &mUnk_2f84, 0, 0);
-    func_020965e8((Unk02096248 *) &mUnk_2f84, 0, 3);
-    func_02096524((Unk02096248 *) &mUnk_2f84);
+    func_02096610((Unk02096248 *) (&mUnk_2f84), 14, 2, (u32 *) ((u8 *) p + 0x380));
+    func_020965f8((Unk02096248 *) (&mUnk_2f84), 0, 0);
+    func_020965e8((Unk02096248 *) (&mUnk_2f84), 0, 3);
+    func_02096524((Unk02096248 *) (&mUnk_2f84));
     w = func_02097f74(data_020f474c, 22, 0xd4008c);
-    func_020965c8((Unk02096248 *) &mUnk_2f84, w);
-    ((Unk02096248 *) &mUnk_2f84)->mUnk_0b = 92;
-    func_020965c8((Unk02096248 *) &mUnk_2f84, buf);
-    DC_FlushRange(((Unk02096248 *) &mUnk_2f84)->mUnk_04, ((Unk02096248 *) &mUnk_2f84)->mUnk_08);
-    z = ((Unk02096248 *) &mUnk_2f84)->mUnk_08;
+    func_020965c8((Unk02096248 *) (&mUnk_2f84), w);
+    ((Unk02096248 *) (&mUnk_2f84))->mUnk_0b = 92;
+    func_020965c8((Unk02096248 *) (&mUnk_2f84), buf);
+    DC_FlushRange(((Unk02096248 *) (&mUnk_2f84))->mUnk_04, ((Unk02096248 *) (&mUnk_2f84))->mUnk_08);
+    z = ((Unk02096248 *) (&mUnk_2f84))->mUnk_08;
     q2 = func_0201cf50((Unk0201cf50 *) func_0202b680(&mUnk_57e0)) + 0x500;
-    func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) &mUnk_2f84)->mUnk_04, q2, z);
+    func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) (&mUnk_2f84))->mUnk_04, q2, z);
     x = func_02097f74(data_020f474c, 22, 0xd40017);
     p = (u32 *) ((u8 *) this + 0x44);
-    func_02096610((Unk02096248 *) &mUnk_2f84, 28, 4, (u32 *) ((u8 *) p + 0x700));
+    func_02096610((Unk02096248 *) (&mUnk_2f84), 28, 4, (u32 *) ((u8 *) p + 0x700));
     g2 = data_020f4fd0;
     if (g2->mUnk_00 == 0) {
         e1 = data_020e89dc;
@@ -425,6 +425,7 @@ void UnkStruct_0208ab34::func_v28() {
                 break;
             }
         }
+
         q1 = func_020b2118(12);
         if (q1 != 0) {
             u8 d = e1->mUnk_0d;
@@ -448,19 +449,19 @@ void UnkStruct_0208ab34::func_v28() {
         }
         g2->mUnk_00 = q1;
     }
-    func_02096468((Unk02096248 *) &mUnk_2f84, g2->mUnk_00);
-    func_020965f8((Unk02096248 *) &mUnk_2f84, 2, 0);
-    func_020965e8((Unk02096248 *) &mUnk_2f84, 0, 3);
-    func_02096524((Unk02096248 *) &mUnk_2f84);
-    func_020965c8((Unk02096248 *) &mUnk_2f84, x);
-    func_020964f8((Unk02096248 *) &mUnk_2f84);
+    func_02096468((Unk02096248 *) (&mUnk_2f84), g2->mUnk_00);
+    func_020965f8((Unk02096248 *) (&mUnk_2f84), 2, 0);
+    func_020965e8((Unk02096248 *) (&mUnk_2f84), 0, 3);
+    func_02096524((Unk02096248 *) (&mUnk_2f84));
+    func_020965c8((Unk02096248 *) (&mUnk_2f84), x);
+    func_020964f8((Unk02096248 *) (&mUnk_2f84));
     func_02090248(func_020901d4(0, buf, data_020f18c8->vfunc_22(0), 6, 0, 0), buf, 0xd40018, 1);
-    ((Unk02096248 *) &mUnk_2f84)->mUnk_0b = 162;
-    func_020965c8((Unk02096248 *) &mUnk_2f84, buf);
-    DC_FlushRange(((Unk02096248 *) &mUnk_2f84)->mUnk_04, ((Unk02096248 *) &mUnk_2f84)->mUnk_08);
-    z = ((Unk02096248 *) &mUnk_2f84)->mUnk_08;
+    ((Unk02096248 *) (&mUnk_2f84))->mUnk_0b = 162;
+    func_020965c8((Unk02096248 *) (&mUnk_2f84), buf);
+    DC_FlushRange(((Unk02096248 *) (&mUnk_2f84))->mUnk_04, ((Unk02096248 *) (&mUnk_2f84))->mUnk_08);
+    z = ((Unk02096248 *) (&mUnk_2f84))->mUnk_08;
     q2 = func_0201cf50((Unk0201cf50 *) func_0202b680(&mUnk_57e0)) + 0x880;
-    func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) &mUnk_2f84)->mUnk_04, q2, z);
+    func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) (&mUnk_2f84))->mUnk_04, q2, z);
     func_020b20b0(buf);
 }
 

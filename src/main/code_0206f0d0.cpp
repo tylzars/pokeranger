@@ -48,11 +48,11 @@ void func_0206f428(Unk0206f484 *a) {
     a->mUnk_24 = 0;
 }
 
-// non-matching: size: the muls at +6 has r0 as destination and no adds r0, r1, #0 follows it; 4 bytes smaller, with no
-// nop before the pool word
 u8 func_0206f3fc(s32 a, s32 b, s32 c) {
     s32 t;
-    b = (b - c) * a;
+    u32 d;
+    d = b - c;
+    b = d * a;
     t = b / 0x1000 + c;
     if (t > 31) {
         t = 31;

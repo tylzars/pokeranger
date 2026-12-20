@@ -89,10 +89,8 @@ s32 func_020a02a0(UnkStruct_020a2fb4 *a) {
     return 3;
 }
 
-// non-matching: regs: the first popped value is in r6 and the result of func_0200305c in r4, here r4 and r6; the
-// address of the copied Vec3 is kept in r7 and passed with adds r2, r7, #0; 7 words differ
 s32 func_020a02e8(UnkStruct_020a2fb4 *a) {
-    s32 r6 = a->mUnk_34[a->mUnk_28--];
+    s64 r6 = a->mUnk_34[a->mUnk_28--];
     s32 r2 = a->mUnk_34[a->mUnk_28--];
     s32 c = a->mUnk_34[a->mUnk_28--];
     Vec3 t = func_0209b054(data_020f475c, r2);

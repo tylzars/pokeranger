@@ -14,15 +14,12 @@
 
 #pragma thumb off
 
-// non-matching: regs: the element pointer is in r6 where r7, the row pointer in r5 where r6, the flag in r4 where r5,
-// the first inner counter in r7 where r4, the second inner counter in r7 where r5; 14 words differ
 Unk02092d04L *func_0209202c(Unk02092d04 *a, s32 b, s32 c) {
     Unk02092d04L *v1;
     s32 v2;
     s32 f;
     s32 i;
     s32 j;
-    s32 k;
     if (a->mUnk_490 != 0 && a->mUnk_494 != 0) {
         v1 = 0;
         v2 = 0;
@@ -36,7 +33,9 @@ Unk02092d04L *func_0209202c(Unk02092d04 *a, s32 b, s32 c) {
                     break;
                 }
             }
+
             if (f == 0) {
+                s32 k;
                 for (k = 0; k < 4; k++) {
                     if (b == v3->mUnk_04[k].mUnk_00) {
                         if (v3->mUnk_00 != 0) {
@@ -59,6 +58,7 @@ Unk02092d04L *func_0209202c(Unk02092d04 *a, s32 b, s32 c) {
                 }
             }
         }
+
         return v1;
     }
     return 0;

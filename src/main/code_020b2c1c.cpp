@@ -97,14 +97,16 @@ void func_020b3974(Unk020b392c *a, ...) {
     }
 }
 
-// non-matching: order: the pool load of data_020f4fd8 and its ldr come before the pool load of the callback and the two
-// stack stores (str at +0x14 and +0x16); here the callback load and stack stores come first
+static inline Unk020f4fd8 *func_020b392c_inline(void) {
+    return data_020f4fd8;
+}
+
 void func_020b392c(Unk020b392c *a) {
     Unk020b392c *b = a;
     if (b->mUnk_08 != 0) {
         b->mUnk_10 = 3;
-        func_020b2c1c(data_020f4fd8, b->mUnk_04, (void *) b->mUnk_00, b->mUnk_08, (void (*)(void *, ...)) func_020b3974,
-                      a);
+        func_020b2c1c(func_020b392c_inline(), b->mUnk_04, (void *) b->mUnk_00, b->mUnk_08,
+                      (void (*)(void *, ...)) func_020b3974, a);
     } else if (func_020b3998(b) != 0) {
         b->mUnk_10 = 0;
     } else {
@@ -112,8 +114,10 @@ void func_020b392c(Unk020b392c *a) {
     }
 }
 
-// non-matching: frame, order: the ldr of data_020f4fd8 into r0 and its dereference come before the callback pool load
-// and the two stack stores; here the callback load and the stack stores (at +0x7c and +0x80) come first
+static inline Unk020f4fd8 *func_020b3888_inline(void) {
+    return data_020f4fd8;
+}
+
 void func_020b3888(Unk020b4178 *a, Unk020b3d7c *b, void *c, u32 d, u32 e, u8 f, ...) {
     s32 y;
     s32 z;
@@ -134,7 +138,7 @@ void func_020b3888(Unk020b4178 *a, Unk020b3d7c *b, void *c, u32 d, u32 e, u8 f, 
     }
     func_020b3504(a, e, z, c);
     a->mUnk_40.mUnk_10 = 2;
-    func_020b2c1c(data_020f4fd8, y, c, z, (void (*)(void *, ...)) func_020b392c, &a->mUnk_40);
+    func_020b2c1c(func_020b3888_inline(), y, c, z, (void (*)(void *, ...)) func_020b392c, &a->mUnk_40);
 }
 
 s32 func_020b37e4(Unk020b4178 *a, Unk020b3d7c *b, u32 *c, u32 *d, u32 *e, ...) {

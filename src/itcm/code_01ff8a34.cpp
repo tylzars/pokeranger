@@ -135,20 +135,16 @@ void func_01ff8bbc(Unk01ff8bbc *a) {
     reg_G3_MTX_POP = 1;
 }
 
-// non-matching: size, frame: sub sp #60 vs #52; the str at +0x6c: str to the stack vs mov r5; the asr at +0xf4: asr vs
-// lsr; the movgt at +0x160: r4 vs r3; 8 bytes larger
 s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b) {
     s32 h;
     s32 j;
     s32 q;
+    s32 f;
     s32 q0;
     s32 q1;
     s32 q2;
     s32 q3;
     s32 q4;
-    s32 f;
-    s32 t;
-    u16 *s;
     u16 *d;
     s32 n;
     s32 i;
@@ -156,7 +152,8 @@ s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b) {
     s32 r;
     s32 g;
     s32 l;
-
+    u16 *s;
+    u32 c;
     h = a->mUnk_0e != 0;
     j = a->mUnk_0c != 0;
     if (h == 0 && j == 0) {
@@ -165,28 +162,29 @@ s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b) {
     }
     if (h != 0) {
         q = FX_DivS32((a->mUnk_0e & 0x1f) << 14, 31);
-        q0 = FX_DivS32(((a->mUnk_0e & 0x3e0) >> 5) << 14, 31);
-        q1 = FX_DivS32(((a->mUnk_0e & 0x7c00) >> 10) << 14, 31);
+        q0 = FX_DivS32((a->mUnk_0e & 0x3e0) >> 5 << 14, 31);
+        q1 = FX_DivS32((a->mUnk_0e & 0x7c00) >> 10 << 14, 31);
     }
     if (j != 0) {
-        t = a->mUnk_10;
-        q2 = (t & 0x3e0) >> 5;
-        q3 = (t & 0x7c00) >> 10;
-        f = t & 0x1f;
+        n = a->mUnk_10;
+        q2 = (n & 0x3e0) >> 5;
+        f = n & 0x1f;
+        q3 = (n & 0x7c00) >> 10;
         q4 = FX_DivS32(a->mUnk_0c << 14, 31);
     }
-    n = b->mUnk_0c->mUnk_04 >> 1;
+    c = b->mUnk_0c->mUnk_04;
+    n = c >> 1;
     d = a->mUnk_14;
     s = (u16 *) b->mUnk_0c->mUnk_00;
     if (j == 0) {
         for (i = 0; i < n; i++) {
-            v = *s++;
+            v = *(s++);
             r = v & 0x1f;
             g = (v & 0x3e0) >> 5;
             l = (v & 0x7c00) >> 10;
-            r = r + (((31 - r) * q) >> 14);
-            g = g + (((31 - g) * q0) >> 14);
-            l = l + (((31 - l) * q1) >> 14);
+            r = r + ((31 - r) * q >> 14);
+            g = g + ((31 - g) * q0 >> 14);
+            l = l + ((31 - l) * q1 >> 14);
             if (r > 31) {
                 r = 31;
             } else if (r < 0) {
@@ -202,17 +200,18 @@ s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b) {
             } else if (l < 0) {
                 l = 0;
             }
-            *d++ = r | (g << 5) | (l << 10);
+            *(d++) = r | g << 5 | l << 10;
         }
+
     } else if (h == 0) {
         for (i = 0; i < n; i++) {
-            v = *s++;
+            v = *(s++);
             r = v & 0x1f;
             g = (v & 0x3e0) >> 5;
             l = (v & 0x7c00) >> 10;
-            r = r + (((f - r) * q4) >> 14);
-            g = g + (((q2 - g) * q4) >> 14);
-            l = l + (((q3 - l) * q4) >> 14);
+            r = r + ((f - r) * q4 >> 14);
+            g = g + ((q2 - g) * q4 >> 14);
+            l = l + ((q3 - l) * q4 >> 14);
             if (r > 31) {
                 r = 31;
             } else if (r < 0) {
@@ -228,20 +227,21 @@ s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b) {
             } else if (l < 0) {
                 l = 0;
             }
-            *d++ = r | (g << 5) | (l << 10);
+            *(d++) = r | g << 5 | l << 10;
         }
+
     } else {
         for (i = 0; i < n; i++) {
-            v = *s++;
+            v = *(s++);
             r = v & 0x1f;
             g = (v & 0x3e0) >> 5;
             l = (v & 0x7c00) >> 10;
-            r = r + (((31 - r) * q) >> 14);
-            g = g + (((31 - g) * q0) >> 14);
-            l = l + (((31 - l) * q1) >> 14);
-            r = r + (((f - r) * q4) >> 14);
-            g = g + (((q2 - g) * q4) >> 14);
-            l = l + (((q3 - l) * q4) >> 14);
+            r = r + ((31 - r) * q >> 14);
+            g = g + ((31 - g) * q0 >> 14);
+            l = l + ((31 - l) * q1 >> 14);
+            r = r + ((f - r) * q4 >> 14);
+            g = g + ((q2 - g) * q4 >> 14);
+            l = l + ((q3 - l) * q4 >> 14);
             if (r > 31) {
                 r = 31;
             } else if (r < 0) {
@@ -257,7 +257,7 @@ s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b) {
             } else if (l < 0) {
                 l = 0;
             }
-            *d++ = r | (g << 5) | (l << 10);
+            *(d++) = r | g << 5 | l << 10;
         }
     }
     DC_FlushRange(a->mUnk_14, b->mUnk_0c->mUnk_04);

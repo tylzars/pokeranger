@@ -107,16 +107,15 @@ Unk020021e8C *func_01ff8294(Unk020020d4 *a, Unk02007048B *b) {
     return p;
 }
 
-// non-matching: regs: the ldr at +0x28: ip vs lr; the ldrsh at +0x2c: lr vs ip; the add at +0x40: lr vs ip
 Unk020021e8C *func_01ff8334(Unk020020d4 *a, Unk02007048B *b, Unk020021e8C *c) {
     s16 *p;
-
     p = &a->mUnk_04;
     a->mUnk_06 = c->mUnk_02;
     while (c != b->mUnk_00->mUnk_00[a->mUnk_01][a->mUnk_04]) {
         *p = *p + 1;
     }
-    a->mUnk_04 = a->mUnk_04 + 1;
+
+    a->mUnk_04 += 1;
     a->mUnk_08 = a->mUnk_04;
     return c + 1;
 }

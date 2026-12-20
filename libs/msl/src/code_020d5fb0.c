@@ -23,24 +23,22 @@ extern const u8 data_020f15ac[];
 extern const u8 data_020f15b0[];
 extern const u8 data_020f15b4[];
 
-// non-matching: size: the byte pointer is r3, not r2; the loop reloads the byte once less per pass; mov r0, #32 sits
-// before the loop, not after it; 4 bytes smaller
 u32 func_020d69b8(u32 x, ...) {
     u8 *p;
     u32 n;
-
     if (x != 0) {
-        p = (u8 *) &x;
+        p = (u8 *) (&x);
         n = 0;
         while (*p == 0) {
             p++;
             n += 8;
         }
-        *p = ~*p;
+
+        *p = ~(*p);
         if (*p & 1) {
             do {
                 n++;
-                *p = *p >> 1;
+                *p >>= 1;
             } while (*p & 1);
         }
         return n;

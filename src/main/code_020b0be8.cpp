@@ -24,18 +24,18 @@ void func_020b1018(void *a, Unk020b0e6cB *b, OSArenaId c, u32 d, ...) {
 }
 
 #pragma optimization_level 0
-// non-matching: regs, sched: the two arena calls feeding the fourth call's arguments are evaluated in the other order
-// (the first call's result is held in r6, the second in r0 and moved to r1); the final call loads its second argument
-// before the zero
+static inline Unk020b0e6cB *func_020b0fa4_inline(void) {
+    return data_020f1870;
+}
+
 void func_020b0fa4(Unk020b0e6cB *a, u32 b, ...) {
     void *r;
     func_020b104c(a);
-    r = func_020c777c(ARENA_SLOT_MAIN_RAM, OS_GetArenaLo(ARENA_SLOT_MAIN_RAM), OS_GetArenaHi(ARENA_SLOT_MAIN_RAM),
-                      b + 2);
-    OS_SetArenaLo(ARENA_SLOT_MAIN_RAM, r);
+    OS_SetArenaLo(ARENA_SLOT_MAIN_RAM, r = func_020c777c(ARENA_SLOT_MAIN_RAM, OS_GetArenaLo(ARENA_SLOT_MAIN_RAM),
+                                                         OS_GetArenaHi(ARENA_SLOT_MAIN_RAM), b + 2));
     func_020b1018(a, a, ARENA_SLOT_MAIN_RAM, 0x13000);
     func_020b1018(a, a + 1, ARENA_SLOT_MAIN_RAM, 0x28c0);
-    func_020c7838(ARENA_SLOT_MAIN_RAM, data_020f1870[1].mUnk_04);
+    func_020c7838(ARENA_SLOT_MAIN_RAM, func_020b0fa4_inline()[1].mUnk_04);
     func_020b104c(a);
 }
 

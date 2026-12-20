@@ -2,15 +2,14 @@
 
 #pragma thumb off
 
-// non-matching: size: 4 bytes larger; the byte at [r0, #14] is loaded into r0 and compared, then a separate mov r0, #0
-// / bx lr follows, not mov r0, #0 before the compare with bxeq lr
 int func_02045a9c(UnkStruct_02045bc0 *a, s32 b, s32 c) {
     u8 *p = (u8 *) a + b * 0x8c;
     u8 *q = p + c;
     u8 t = q[0xe];
     s32 r = 0;
-    if (t != 0) {
-        if (c <= *(s32 *) (p + 0x18)) {
+    if (t == 0) {
+    } else {
+        if (c <= *((s32 *) (p + 0x18))) {
             r = 1;
         }
     }

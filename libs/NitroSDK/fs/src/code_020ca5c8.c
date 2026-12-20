@@ -40,32 +40,30 @@ s32 func_020cadbc(FSFile *a, u32 b) {
     return func_020ca33c(a, 2);
 }
 
-// non-matching: regs, sched: the first parameter is moved to ip and the loaded pointer is in r0, where the pointer is
-// in lr and the parameter stays in r0; the load of the last argument at +0x20 is after the add
 s32 func_020cad84(FSFile *a) {
     FSArchive *b;
     u32 c;
     u32 d;
-
+    u32 e;
     c = a->mPosition;
     d = a->mArg.w.mUnk_08;
     b = a->mArc;
+    e = a->mArg.w.mUnk_00;
     a->mPosition = c + d;
-    return b->mRead(b, (void *) a->mArg.w.mUnk_00, c, d);
+    return b->mRead(b, (void *) e, c, d);
 }
 
-// non-matching: regs, sched: the first parameter is moved to ip and the loaded pointer is in r0, where the pointer is
-// in lr and the parameter stays in r0; the load of the last argument at +0x20 is after the add
 s32 func_020cad4c(FSFile *a) {
     FSArchive *b;
     u32 c;
     u32 d;
-
+    u32 e;
     c = a->mPosition;
     d = a->mArg.w.mUnk_08;
     b = a->mArc;
+    e = a->mArg.w.mUnk_00;
     a->mPosition = c + d;
-    return b->mWrite(b, (const void *) a->mArg.w.mUnk_00, c, d);
+    return b->mWrite(b, (const void *) e, c, d);
 }
 
 s32 func_020cacb4(FSFile *a) {

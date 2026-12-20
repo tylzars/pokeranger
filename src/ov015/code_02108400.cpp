@@ -713,8 +713,6 @@ BOOL func_ov015_02108b84() {
     return TRUE;
 }
 
-// non-matching: regs: the channel value in r6 vs r4; the pointer in r4 vs r6; the lsls at +0x5a: r6 vs r4; 7 words
-// differ
 BOOL func_ov015_02108a84() {
     if (data_ov015_0210a820->mUnk_104c != 2) {
         func_020c80ec();
@@ -723,11 +721,11 @@ BOOL func_ov015_02108a84() {
     s32 i;
     if (a == 0x8000) {
         func_ov015_02108c14(3);
-        return FALSE;
+        return 0;
     }
     if (a == 0) {
         func_ov015_02108c14(22);
-        return FALSE;
+        return 0;
     }
     u16 *b = &data_ov015_0210a820->mUnk_1072;
     s32 c = *b;
@@ -735,11 +733,12 @@ BOOL func_ov015_02108a84() {
         c -= 16;
         for (i = 0; i < 13; i++) {
             c = (c + 1) % 13;
-            if (a & (1 << c)) {
+            if (a & 1 << c) {
                 break;
             }
         }
-        *b = c + 16;
+
+        data_ov015_0210a820->mUnk_1072 = c + 16;
         data_ov015_0210a820->mUnk_0fc4 = c + 1;
     } else {
         data_ov015_0210a820->mUnk_0fc4 = c;
@@ -755,9 +754,9 @@ BOOL func_ov015_02108a84() {
     s32 d = func_020d18ac(func_ov015_02108940, &data_ov015_0210a820->mUnk_0fc0);
     if (d != 2) {
         func_ov015_02108c14(d);
-        return FALSE;
+        return 0;
     }
-    return TRUE;
+    return 1;
 }
 
 void func_ov015_02108940(WirelessMessage *param_1) {

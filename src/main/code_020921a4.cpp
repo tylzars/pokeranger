@@ -123,11 +123,9 @@ Unk02092d04L *func_02092260(Unk02092d04 *a, s32 b) {
     return 0;
 }
 
-// non-matching: regs: the row pointer is in lr where r4 and the inner counter in r4 where lr; 6 words differ
 s32 Unk02092d04::vfunc_26(s32 a, u32 b, s32 c) {
     s32 r = -1;
     s32 i;
-    s32 j;
     if (mUnk_50c != 1) {
         return -1;
     }
@@ -138,6 +136,7 @@ s32 Unk02092d04::vfunc_26(s32 a, u32 b, s32 c) {
     if (p != 0 && mUnk_494 != 0) {
         for (i = 0; i < 4; i++) {
             Unk020f4734C *row = &p->mUnk_20[i];
+            s32 j;
             for (j = 0; j < 4; j++) {
                 if (a == row->mUnk_04[j].mUnk_00) {
                     if (b >= row->mUnk_04[j].mUnk_01) {

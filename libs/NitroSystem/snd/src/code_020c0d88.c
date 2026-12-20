@@ -19,13 +19,11 @@ s32 func_020c0f48(NNSSndStrmPlayer **a) {
     return x / (u64) p->mUnk_c0;
 }
 
-// non-matching: regs: the add at +0xb0 is add r6, r1, r6 (operands swapped)
 void func_020c0e30(void) {
     s32 i;
     s32 v;
-    s32 w;
+    u32 w;
     NNSSndStrmPlayer *p = data_020f6318;
-
     for (i = 0; i < 4; i++, p++) {
         if (!p->mActiveFlag) {
             continue;

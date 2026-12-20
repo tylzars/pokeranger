@@ -153,8 +153,6 @@ void func_0205e9fc(Unk0205e7f4 *a) {
     }
 }
 
-// non-matching: sched: the ldr r6, [sp, #32] and the movs r0, #0 / str r0, [sp, #4] pair at +0x32 are in the other
-// order; 2 words differ
 void func_0205eab0(Unk0205e7f4 *a) {
     UnkStruct_02007bc4 *p = func_02017b34(&data_020f18ac->mUnk_60dc[data_020f18ac->mUnk_56e4]);
     Vec3 v = *p->vfunc_130();
@@ -164,8 +162,6 @@ void func_0205eab0(Unk0205e7f4 *a) {
     s32 z2 = 0;
     s32 z4 = 0;
     s32 v1;
-    v1 = v.z;
-
     for (i = 0; i < a->mUnk_18; i++) {
         Unk0205e7f4B *q = &a->mUnk_1c[i];
         s32 g;
@@ -175,30 +171,35 @@ void func_0205eab0(Unk0205e7f4 *a) {
         if (q->mUnk_18 == 0) {
             continue;
         }
-        if (q->mUnk_00 <= v.x && q->mUnk_08 >= v.x && q->mUnk_04 <= v1 && q->mUnk_0c >= v1) {
+        if (q->mUnk_00 <= v.x && q->mUnk_08 >= v.x && q->mUnk_04 <= (v1 = v.z) && q->mUnk_0c >= v1) {
             g = p->vfunc_138();
             switch (q->mUnk_1a) {
                 case 1:
                     t = z1;
                     break;
+
                 case 2:
                     t = -0x3244;
                     break;
+
                 case 3:
                     t = -0x1922;
                     break;
+
                 case 4:
                     t = 0x1922;
                     break;
+
                 default:
                     f = z2;
                     goto done;
             }
+
             d = t - g;
             if (d > 0x3244) {
-                d -= ((d + 0x3244) / 0x6488) * 0x6488;
+                d -= (d + 0x3244) / 0x6488 * 0x6488;
             } else if (d < -0x3244) {
-                d += (((d < 0 ? -d : d) + 0x3244) / 0x6488) * 0x6488;
+                d += (((d < 0) ? (-d) : (d)) + 0x3244) / 0x6488 * 0x6488;
             }
             if (d < 0) {
                 d = -d;

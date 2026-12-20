@@ -206,13 +206,14 @@ UnkStruct_020a7828::UnkStruct_020a7828(Unk020a8f84B *b) : mUnk_004(7), mUnk_01c(
     func_020a7714(this);
 }
 
-// non-matching: regs: the global's table pointer is held in r3 and the member address in r1 (adds r1, r3, #4); r1 and
-// r3 swapped between the two
 UnkStruct_020a7828::~UnkStruct_020a7828() {
     Unk02003260F *g = data_020f44bc;
-    Unk020b2bfc *t = &g->mUnk_04;
+    Unk020b2bfc *t;
+    Unk02048accH *a;
+    t = &g->mUnk_04;
+    a = (Unk02048accH *) t;
     t->mUnk_04 = mUnk_2dc;
-    g->mUnk_04.mUnk_00 = t->mUnk_04;
+    a->mUnk_00 = t->mUnk_04;
     if (mUnk_318 != 0) {
         func_020476d4(data_020f44bc, (Unk02003260C *) mUnk_318);
     }

@@ -236,8 +236,6 @@ s32 func_0209f5d4(UnkStruct_020a2fb4 *a) {
     return 3;
 }
 
-// non-matching: order: the movs r0, #3 and movs r0, #1 blocks at the tail are swapped and the offsets of the two bgt
-// branches differ; 4 words differ
 s32 func_0209f708(UnkStruct_020a2fb4 *a, s32 b) {
     s32 r7 = a->mUnk_34[a->mUnk_28--];
     s32 y = a->mUnk_34[a->mUnk_28--];
@@ -271,10 +269,10 @@ s32 func_0209f708(UnkStruct_020a2fb4 *a, s32 b) {
         return 1;
     }
     u8 v = a->mUnk_190->mUnk_4d;
-    if ((v & 2) > 0 || (v & 8) > 0) {
-        return 3;
+    if ((v & 2) <= 0 && (v & 8) <= 0) {
+        return 1;
     }
-    return 1;
+    return 3;
 }
 
 s32 func_0209f828(UnkStruct_020a2fb4 *a) {

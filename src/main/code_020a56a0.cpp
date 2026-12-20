@@ -32,8 +32,6 @@ s32 UnkStruct_020a5624::func_v8(Unk020067acC *a) {
     return r;
 }
 
-// non-matching: size: this is in r5 and the shifted word in r4 where r4 and r5; the pointer to the word at +4 of the
-// generator in the first block is in r6 where r3; the mask is loaded into r2 where r6; 4 bytes larger
 void UnkStruct_020a5624::func_v2(s32 a) {
     Unk02003260A *p = (Unk02003260A *) a;
     if (mUnk_5c != 0) {
@@ -71,8 +69,7 @@ void UnkStruct_020a5624::func_v2(s32 a) {
         mUnk_18.y = mUnk_68;
         mUnk_18.z = mUnk_6c;
         m = n * 2 - 1;
-        n = n - 1;
-        mUnk_18.x += func_020a56b8_inline(&data_020f44bc->mUnk_04, m) - n;
+        mUnk_18.x += func_020a56b8_inline(&data_020f44bc->mUnk_04, m) - (n = n - 1u);
         mUnk_18.z += func_020a56b8_inline(&data_020f44bc->mUnk_04, m) - n;
         mUnk_50 = 0;
     }

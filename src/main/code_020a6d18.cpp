@@ -100,20 +100,19 @@ s32 func_020a7638(UnkStruct_020a7828 *a, Unk020f4fbcC *b, Unk020a7828D *c, s32 d
     return d;
 }
 
-// non-matching: regs: from +0x30 the first loop counter is r2 and its bound r3 (adds r2, r5, #0 / ldrh r3, [r0, #6]);
-// the counter should be r3 and the bound r2; 6 words differ
 s32 func_020a74f0(UnkStruct_020a7828 *a, Unk020f4fbcC *b, Unk020a7828D *c, s32 d) {
     s32 g[16];
     Unk020f4fbcD *e;
+    s32 k;
     s32 i;
     s32 j;
-    s32 k;
     s32 m;
     s32 n;
+    s32 h;
     if (a->mUnk_418 != b) {
         a->mUnk_418 = b;
-        for (i = 0; i < 16; i++) {
-            a->mUnk_41c[i] = 0;
+        for (h = 0; h < 16; h++) {
+            a->mUnk_41c[h] = 0;
         }
     }
     e = b->mUnk_00;
@@ -128,6 +127,7 @@ s32 func_020a74f0(UnkStruct_020a7828 *a, Unk020f4fbcC *b, Unk020a7828D *c, s32 d
             k++;
         }
     }
+
     if (d > k) {
         d = k;
     }
@@ -142,6 +142,7 @@ s32 func_020a74f0(UnkStruct_020a7828 *a, Unk020f4fbcC *b, Unk020a7828D *c, s32 d
                 d++;
             }
         }
+
     } else {
         for (i = 0; i < d; i++) {
             Unk020f4fbcD *f;
@@ -152,6 +153,7 @@ s32 func_020a74f0(UnkStruct_020a7828 *a, Unk020f4fbcC *b, Unk020a7828D *c, s32 d
                     break;
                 }
             }
+
             n = g[j];
             f = &e[n];
             c[i].mUnk_00 = f->mUnk_02;
