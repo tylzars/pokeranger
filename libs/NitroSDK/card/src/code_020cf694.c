@@ -7,6 +7,7 @@
 #include "code_020c64f4.h"
 #include "thread_scheduler_2.h"
 #include "code_020c615c.h"
+#include "code_020d058c.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
@@ -18,9 +19,6 @@ void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void MI_CpuFill8(void *dstp, u32 b, u32 c);
 void DC_FlushRange(const void *startAddr, u32 nBytes);
 void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 callback));
-u32 func_020d0624(CARDiCommon *a, u32 b, u32 c);
-void func_020d0778(void *a);
-void func_020d07d4(u32 a, u32 b);
 extern CARDiCommon gAccessState;
 extern Unk020cfc5c data_020f8a40;
 extern u8 BuildInfo[];
@@ -221,9 +219,9 @@ void func_020cf6a4(void) {
     p->mLockQueue = 0;
     p->mBusyQ = 0;
     p->mPriority = 4;
-    func_020c64f4(&p->mThread, func_020d0778, 0, &data_020f9080, 0x400, p->mPriority);
+    func_020c64f4(&p->mThread, (void (*)(void *)) func_020d0778, 0, &data_020f9080, 0x400, p->mPriority);
     OS_WakeupThreadDirect(&p->mThread);
-    PXI_SetFifoRecvCallback(11, func_020d07d4);
+    PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b)) func_020d07d4);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
         func_020cf658(1);
     }

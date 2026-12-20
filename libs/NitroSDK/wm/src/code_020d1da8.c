@@ -1,12 +1,11 @@
 #include "code_020d1da8.h"
+#include "code_020d14e0.h"
 
 s32 func_020d0e58(u32 id, u16 paramNum, ...);
 WMArm9Buf *func_020d0e48(void);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-s32 func_020d14e0(void);
-s32 func_020d15cc(void);
 
 s32 func_020d20b0(WirelessMessageCallback a, u16 b, u16 c, u16 d, u16 e) {
     WMArm9Buf *work;

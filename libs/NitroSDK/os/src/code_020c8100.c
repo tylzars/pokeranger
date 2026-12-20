@@ -1,6 +1,7 @@
 #include "code_020c8100.h"
 #include "code_020c5c00.h"
 #include "code_020ca19c.h"
+#include "code_020c5b4c.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void func_020c9fb8(void);
@@ -12,7 +13,6 @@ s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 void CARD_LockRom(u16 lockId);
 void MI_StopDma(u32 dmaNo);
 s32 OS_GetLockID(void);
-OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 void WaitForResetThenReadCardAndBoot(void);
 
 // Copies the 6-byte MAC address from the fixed system block into macAddress.

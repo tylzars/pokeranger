@@ -18,6 +18,9 @@ void func_020cff10(void);
 typedef struct Unk020f90a0 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u8 mUnk_0c[0x14];
+    /* 20 */ u32 mUnk_20[0x80];
 } Unk020f90a0;
 
 extern Unk020f90a0 data_020f90a0;

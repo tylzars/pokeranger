@@ -1,10 +1,10 @@
 #include "code_020d1218.h"
 #include "code_020cf220.h"
+#include "code_020d1038.h"
 
 void OS_GetMacAddress(void *macAddress);
 extern u32 tgid_bak;
 void RTC_Init(void);
-s32 func_020d1038(void *wmSysBuf, u16 dmaNo, u32 bufSize);
 extern WMArm9Buf *wm9buf;
 
 u16 WM_GetDispersionBeaconPeriod(void) {

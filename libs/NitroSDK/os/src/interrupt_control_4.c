@@ -1,6 +1,6 @@
 #include "interrupt_control_4.h"
+#include "code_020c5b4c.h"
 
-OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[];
 extern u16 OSi_IrqCallbackInfoIndex[];
 

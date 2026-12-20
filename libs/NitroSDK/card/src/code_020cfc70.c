@@ -5,6 +5,8 @@
 #include "main/code_02000b44.h"
 #include "thread_scheduler_2.h"
 #include "code_020c615c.h"
+#include "code_020cff94.h"
+#include "code_020d058c.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
@@ -14,8 +16,6 @@ void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void DC_FlushRange(const void *startAddr, u32 nBytes);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_WaitWriteBufferEmpty(void);
-u32 func_020d0624(CARDiCommon *a, u32 b, u32 c);
-void func_020d0160(void);
 extern CARDiCommon gAccessState;
 extern u8 BuildInfo[];
 

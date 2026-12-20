@@ -1,7 +1,7 @@
 #include "dma_callback_idle_and_fifo_recv.h"
+#include "code_020c5b4c.h"
 
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[];
-OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 
 void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg) {
     u32 d;

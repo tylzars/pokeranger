@@ -11,7 +11,9 @@ typedef struct WMStatus {
     /* 10 */ u8 mUnk_10[0x2c];
     /* 3c */ u16 mUnk_3c;
     /* 3e */ u16 mMpRecvBufSize;
-    /* 40 */ u8 mUnk_40[0x10];
+    /* 40 */ u8 mUnk_40[6];
+    /* 46 */ u16 mUnk_46;
+    /* 48 */ u8 mUnk_48[8];
     /* 50 */ u32 mUnk_50;
     /* 54 */ u8 mUnk_54[0x1e];
     /* 72 */ u16 mUnk_72;
@@ -19,28 +21,33 @@ typedef struct WMStatus {
     /* 7c */ void *mUnk_7c;
     /* 80 */ u8 mUnk_80[6];
     /* 86 */ u16 mMpReadyBitmap;
-    /* 88 */ u8 mUnk_88[0x14];
-    /* 9c */ u16 mUnk_9c;
-    /* 9e */ u8 mUnk_9e[0x1e];
-    /* bc */ u16 mLinkLevel;
+    /* 88 */ u8 mUnk_88[0x10];
+    /* 98 */ u16 mUnk_98;
+    /* 9a */ u8 mUnk_9a[0x1e];
+    /* b8 */ u16 mLinkLevel;
+    /* ba */ u8 mUnk_ba[0x4];
     /* be */ u8 mUnk_be[0x4];
     /* c2 */ u16 mUnk_c2;
-    /* c4 */ u8 mUnk_c4[0x2];
-    /* c6 */ u16 mUnk_c6;
-    /* c8 */ u8 mUnk_c8[0x30];
-    /* f8 */ u16 mMaxEntry;
+    /* c4 */ u8 mUnk_c4[0x30];
+    /* f4 */ u16 mMaxEntry;
+    /* f6 */ u8 mUnk_f6[0x4];
     /* fa */ u8 mUnk_fa[0x84];
-    /* 17e */ u16 mUnk_17e;
-    /* 180 */ u8 mUnk_180[0x2];
     // Bit n is set while child n is connected.
-    /* 182 */ u16 mConnectedChildren;
-    /* 184 */ u16 mUnk_184w;
-    /* 186 */ u8 mUnk_186[0x2];
+    union {
+        /* 17e */ u16 mUnk_17e;
+        /* 17e */ u16 mConnectedChildren;
+    };
+    /* 180 */ u8 mUnk_180[4];
     // This station's number: 0 for the parent.
-    /* 188 */ u16 mOwnMemberIndex;
+    union {
+        /* 184 */ u16 mUnk_184w;
+        /* 184 */ u16 mOwnMemberIndex;
+    };
+    /* 186 */ u8 mUnk_186[0x4];
     /* 18a */ u8 mUnk_18a[0x4];
     /* 18e */ u16 mUnk_18e;
-    /* 190 */ u8 mUnk_190[0x630];
+    /* 190 */ u16 mUnk_190;
+    /* 192 */ u8 mUnk_192[0x62e];
 } WMStatus;
 
 // Called with the message of the port; each user reads it through its own view of it (for example data sharing, ROM
@@ -56,12 +63,12 @@ typedef struct WMArm9Buf {
     /* 010 */ WirelessMessage *mMessageArea;
     /* 014 */ u16 mDmaNo;
     /* 016 */ u16 mScanOnlyFlag;
-    /* 018 */ void (*mCommandCallbacks[0x2c])(void *a);
-    /* 0c8 */ void (*mIndicationCallback)(void *a);
-    /* 0cc */ WirelessPortCallback mPortCallbacks[16];
-    /* 10c */ void *mPortCallbackArgs[16];
-    /* 14c */ u32 mUnk_14c;
-    /* 150 */ u16 mUnk_150;
+    /* 018 */ void (*mCommandCallbacks[0x29])(void *a);
+    /* 0bc */ void (*mIndicationCallback)(void *a);
+    /* 0c0 */ WirelessPortCallback mPortCallbacks[16];
+    /* 100 */ void *mPortCallbackArgs[16];
+    /* 140 */ u32 mUnk_140;
+    /* 144 */ u16 mUnk_144;
 } WMArm9Buf;
 
 // The name part of UserGameDetails: mName.

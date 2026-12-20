@@ -4,11 +4,11 @@
 #include "sound_command_requests.h"
 #include "sound_fader.h"
 #include "sound_main_init_and_channel_locks.h"
+#include "code_020c6ad0.h"
 
 extern CaptureParam sCapParam;
 s32 NNSi_SndFaderGet(NNSSndFader *fade);
 extern OSMessageQueue sMesgQ;
-BOOL func_020c6b8c(OSMessageQueue *queue, OSMessage *message, s32 flags);
 void NNS_SndUnlockChannel(u32 channels);
 void DC_FlushRange(const void *startAddr, u32 nBytes);
 void func_020c87c4(u32 data, void *destp, u32 size);

@@ -1,6 +1,6 @@
 #include "code_020c7d94.h"
+#include "code_020c5b4c.h"
 
-OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 extern u32 OSi_VAlarmQueue[2];
 extern u32 OSi_PreviousVCount;
 extern u32 OSi_VFrameCount;
@@ -11,7 +11,6 @@ extern volatile u64 data_020f6ca4;
 void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));
 extern u16 OSi_UseTick;
 extern u32 OSi_NeedResetTimer;
-OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 void OSi_EnterTimerCallback(s32 timerNo, void (*callback)(u32), s32 arg);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

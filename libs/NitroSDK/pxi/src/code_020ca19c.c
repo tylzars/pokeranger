@@ -1,12 +1,11 @@
 #include "code_020ca19c.h"
+#include "code_020c5b4c.h"
 
-OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));
 u32 OS_RestoreInterrupts(u32 a);
 extern u16 FifoCtrlInit;
 u32 OS_DisableInterrupts(void);
 void PXIi_HandlerRecvFifoNotEmpty(void);
-OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 
 void PXI_InitFifo(void) {
     u32 s;
