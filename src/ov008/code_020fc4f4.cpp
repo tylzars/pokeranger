@@ -287,7 +287,7 @@ Unk020fc4f4A *func_ov008_020fc560(Unk020fc4f4A *a) {
     return a;
 }
 
-void func_ov008_020fc510(Unk020a9b4cA *a, u32 b) {
+void func_ov008_020fc510(Unk020a9b4cA *a, u32 b, Unk020fc4f4G c) {
     u8 e[4];
     u32 f;
     if (b > a->mUnk_08 || a->mUnk_04 > a->mUnk_08 - b) {

@@ -1,4 +1,5 @@
 #include "ov008/code_020fa8b0.h"
+#include "ov008/code_020fa3a0_ov008.h"
 #include "ov008/code_020fbe64.h"
 #include "ov008/code_020fc4f4.h"
 #include "main/code_020b6714.h"
@@ -13,8 +14,6 @@
 #include "code_020c1734.h"
 #include "code_020c39b8.h"
 #include "registers.h"
-
-extern Unk020a9b4cB *data_ov008_020fd320;
 
 #pragma thumb off
 

@@ -10,6 +10,18 @@ struct Unk020fa8b0A {
 };
 
 struct Unk020fa8b0B {
+    Unk020fa8b0B(s32 a, s32 b, u16 c, u8 d) {
+        mUnk_00 = a;
+        mUnk_04 = b;
+        mUnk_08 = 0;
+        mUnk_0c = 0;
+        mUnk_10 = 0;
+        mUnk_14 = 0;
+        mUnk_18 = 0;
+        mUnk_1c = 0;
+        mUnk_20 = c;
+        mUnk_22 = d;
+    }
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -61,6 +73,6 @@ public:
     /* 40 */ u32 mUnk_40;
     /* 44 */ void *mUnk_44;
     /* 48 */ Unk020a9b4cA mUnk_48;
-    /* 54 */ void *mUnk_54;
-    /* 58 */ void *mUnk_58;
+    /* 54 */ Unk020fa8b0A *mUnk_54;
+    /* 58 */ Unk020fa8b0A *mUnk_58;
 };
