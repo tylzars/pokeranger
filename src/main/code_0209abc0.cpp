@@ -26,7 +26,7 @@ UnkStruct_0209a610 *func_0209accc(u8 a) {
     if (e == 0) {
         e = new UnkStruct_0209a610(1, data_020f4758->mUnk_00, data_020f4758->mUnk_01, data_020f4758->mUnk_02,
                                    data_020f4758->mUnk_03);
-        func_02099c90((Unk02099c90 *) e, data_020f4758->mUnk_04, data_020f4758->mUnk_05);
+        func_02099c90(e, data_020f4758->mUnk_04, data_020f4758->mUnk_05);
         p = data_020f4758;
         h = p->mUnk_06;
         i = p->mUnk_07;

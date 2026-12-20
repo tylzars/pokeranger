@@ -110,6 +110,7 @@
 #define reg_G2S_DB_BG3PD (*(vu16 *) 0x04001036)
 #define reg_G2S_DB_BG3X (*(vu32 *) 0x04001038)
 #define reg_G2S_DB_MOSAIC (*(vu16 *) 0x0400104c)
+#define reg_G2S_DB_BLDCNT (*(vu16 *) 0x04001050)
 #define reg_GXS_DB_MASTER_BRIGHT (*(vu16 *) 0x0400106c)
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_MI_MCD1 (*(vu32 *) 0x04100010)

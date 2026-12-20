@@ -453,8 +453,8 @@ public:
     virtual void vfunc_3();
     virtual void vfunc_4();
     virtual s32 vfunc_5();
-    virtual void vfunc_6();
-    virtual void vfunc_7();
+    virtual s32 vfunc_6();
+    virtual s32 vfunc_7();
     virtual void vfunc_8(Unk020700dc *a);
     virtual s32 vfunc_9();
     virtual void vfunc_10(s32 a);
@@ -3956,7 +3956,6 @@ public:
     virtual void func_v24();
     virtual void func_v25();
     virtual s32 func_v26() = 0;
-    virtual void func_v27() = 0;
 
     /* 4516 */ u8 pad_4516[0x2];
     /* 4518 */ u8 mUnk_4518[0x140];
