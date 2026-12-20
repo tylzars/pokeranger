@@ -1,10 +1,9 @@
 #include "code_020bf8c4.h"
+#include "code_020bfaf0.h"
 #include "code_020c071c.h"
 #include "code_020c6418.h"
 #include "code_020c6e34.h"
 #include "code_020c6ea4.h"
-
-void func_020bfaf0(void);
 
 void func_020bf8c4(void *a) {
     Unk020f5ab0 *p = a;
@@ -19,7 +18,7 @@ void func_020bf8c4(void *a) {
                 func_020c6e34(&p->mUnk_498);
                 break;
             }
-            func_020bfaf0();
+            func_020bfaf0(c);
             FreeCommandBuffer(c);
             func_020c6e34(&p->mUnk_498);
         }

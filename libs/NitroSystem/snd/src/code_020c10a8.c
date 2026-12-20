@@ -1,4 +1,5 @@
 #include "code_020c10a8.h"
+#include "code_020bfaf0.h"
 #include "linked_list_init.h"
 #include "code_020bc154.h"
 #include "code_020c0aac.h"
@@ -15,8 +16,6 @@
 extern s32 data_020f5aac;
 extern NNSFndList sFreeCommandList;
 extern u8 data_020f5ad8[8][0x30];
-extern Unk020c6f30 data_020f5ac4;
-extern u8 *data_020f5ab4;
 extern u8 data_020f5c60[];
 extern Unk020f5ab0 data_020f5e60;
 extern NNSSndStrmPlayer data_020f6318[4];

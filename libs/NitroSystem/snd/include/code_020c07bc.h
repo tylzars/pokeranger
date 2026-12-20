@@ -8,6 +8,12 @@
 #include "sound_stream_control.h"
 #include "sound_archive_stream.h"
 
+typedef struct Unk020c07bcB {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+} Unk020c07bcB;
+
 // A stream player: its stream, file, fader and the active, play, start and fade out flags.
 typedef struct NNSSndStrmPlayer {
     /* 00 */ NNSSndStrm mStream;
@@ -19,9 +25,17 @@ typedef struct NNSSndStrmPlayer {
     /* bf */ u8 mUnk_bf;
     /* c0 */ u16 mUnk_c0;
     /* c2 */ u16 mUnk_c2;
-    /* c4 */ u8 mUnk_c4[0x20];
+    /* c4 */ u32 mUnk_c4;
+    /* c8 */ u8 mUnk_c8[4];
+    /* cc */ u32 mUnk_cc;
+    /* d0 */ u32 mUnk_d0;
+    /* d4 */ u32 mUnk_d4;
+    /* d8 */ u32 mUnk_d8;
+    /* dc */ u32 mUnk_dc;
+    /* e0 */ u32 mUnk_e0;
     /* e4 */ NNSSndFader mFader;
-    /* f4 */ u8 mUnk_f4[0x18];
+    /* f4 */ Unk020c07bcB mUnk_f4[4];
+    /* 104 */ u8 mUnk_104[8];
     /* 10c */ s32 mActiveFlag : 1;
     /* 10c */ s32 mPlayFlag : 1;
     /* 10c */ s32 mStartFlag : 1;
@@ -39,7 +53,7 @@ typedef struct NNSSndStrmPlayer {
     /* 122 */ u8 mUnk_122[6];
     /* 128 */ void *mUnk_128;
     /* 12c */ u32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
+    /* 130 */ void (*mUnk_130)(s32 a, s32 b, void *c[], s32 d, s32 e, s32 f);
     /* 134 */ s32 mUnk_134;
     /* 138 */ BOOL (*mUnk_138)(s32 a, u32 *b, u32 *c, void *d);
     /* 13c */ void *mUnk_13c;

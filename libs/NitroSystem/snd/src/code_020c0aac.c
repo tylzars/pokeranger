@@ -10,7 +10,8 @@
 #include "sound_fader_init.h"
 #include "code_020c1378.h"
 
-BOOL func_020c0aac(NNSSndStrmPlayer **a, Unk020c0aac *b, s32 c, s32 d, s32 e, u32 f, s32 g, s32 h,
+BOOL func_020c0aac(NNSSndStrmPlayer **a, Unk020c0aac *b, s32 c, s32 d, s32 e, u32 f,
+                   void (*g)(s32 a, s32 b, void *c[], s32 d, s32 e, s32 f), s32 h,
                    BOOL (*i)(s32 a, u32 *b, u32 *c, void *d), void *j) {
     NNSSndStrmPlayer *p;
     s32 k;
