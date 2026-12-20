@@ -14,13 +14,15 @@
 #include "main/code_02097f74.h"
 #include "main/code_02097160.h"
 #include "main/code_02098ad4.h"
+#include "main/code_020295fc.h"
 
 struct Unk020fa3a0B {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 mUnk_02;
     /* 03 */ s8 mUnk_03;
-    /* 04 */ u8 pad_04[0x8];
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
 };
 
 class UnkStruct_020fb98c : public UnkStruct_0209a610 {
@@ -146,7 +148,10 @@ public:
     /* 184c */ UnkStruct_020fb98c *mUnk_184c[4];
     /* 185c */ UnkStruct_0209a610 *mUnk_185c;
     /* 1860 */ UnkStruct_0208eebc mUnk_1860;
-    /* 18d0 */ u8 pad_18d0[0x56e0];
+    /* 18d0 */ u8 pad_18d0[0x2610];
+    /* 3ee0 */ u32 mUnk_3ee0;
+    /* 3ee4 */ u32 mUnk_3ee4;
+    /* 3ee8 */ u8 pad_3ee8[0x30c8];
     /* 6fb0 */ s32 mUnk_6fb0;
     /* 6fb4 */ void *mUnk_6fb4;
     /* 6fb8 */ void *mUnk_6fb8;
