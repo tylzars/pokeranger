@@ -55,7 +55,7 @@ public:
     virtual void vfunc_17c();
     virtual void vfunc_180();
     virtual void vfunc_184();
-    virtual void vfunc_188();
+    virtual void vfunc_188(s32 a);
     virtual s32 vfunc_18c();
     virtual void vfunc_190(s32 a);
 

@@ -48,7 +48,22 @@ struct Unk020519ccV {
 };
 
 struct Unk020519ccB {
-    /* 0000 */ u8 pad_0000[0x1e48];
+    /* 0000 */ u8 pad_0000[0x14e0];
+    /* 14e0 */ u8 mUnk_14e0;
+    /* 14e1 */ u8 pad_14e1[0x3];
+    /* 14e4 */ s32 mUnk_14e4;
+    /* 14e8 */ s32 mUnk_14e8;
+    /* 14ec */ s32 mUnk_14ec;
+    /* 14f0 */ u8 mUnk_14f0;
+    /* 14f1 */ u8 pad_14f1[0x3];
+    /* 14f4 */ s32 mUnk_14f4;
+    /* 14f8 */ s32 mUnk_14f8;
+    /* 14fc */ u8 mUnk_14fc;
+    /* 14fd */ u8 pad_14fd[0x3];
+    /* 1500 */ s32 mUnk_1500;
+    /* 1504 */ s32 mUnk_1504;
+    /* 1508 */ s32 mUnk_1508;
+    /* 150c */ u8 pad_150c[0x93c];
     /* 1e48 */ u8 mUnk_1e48;
     /* 1e49 */ u8 mUnk_1e49;
     /* 1e4a */ u8 pad_1e4a[0x2];
@@ -308,7 +323,7 @@ public:
     virtual void vfunc_9();
     virtual Unk020346f0C *vfunc_10();
     virtual void vfunc_11();
-    virtual void vfunc_12();
+    virtual s32 vfunc_12(void *a, s32 b);
     virtual s32 vfunc_13(Vec3 *a);
     virtual void vfunc_14();
     virtual Vec3 *vfunc_15();

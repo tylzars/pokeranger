@@ -54,14 +54,13 @@
 #include "fixed_vector_math_4.h"
 #include "code_020c1b28.h"
 #include "code_020cbe2c.h"
+#include "ov002/code_020ff9c8.h"
 
 // Declared here until the code that defines them is added.
-s32 func_ov002_0210009c(Unk020fb90c *a);
 s32 func_ov002_02106d04(Unk020fb90c *a, s32 b);
 s32 func_ov002_020fe558(Unk020fb90c *a, s32 b);
 s32 func_ov002_020fe510(Unk020fb90c *a, s32 b);
 s32 func_ov002_020fe4ec(Unk020fb90c *a, s32 b);
-s32 func_ov002_02100084(Unk020fb90c *a);
 s32 func_ov002_020fe5c0(Unk020fb90c *a, s32 b);
 s32 func_ov002_020fe5a0(Unk020fb90c *a);
 s32 func_ov002_020fe580(Unk020fb90c *a, s32 b);

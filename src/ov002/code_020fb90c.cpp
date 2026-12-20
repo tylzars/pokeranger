@@ -21,6 +21,8 @@
 #include "main/code_02048acc.h"
 #include "main/code_02019218.h"
 #include "main/code_020f4730.h"
+#include "ov002/code_020ff9c8.h"
+#include "ov002/code_02105fa8.h"
 
 s32 func_ov002_020fc784(Unk020fb90c *a, Unk02003260A *b) {
     s32 i;

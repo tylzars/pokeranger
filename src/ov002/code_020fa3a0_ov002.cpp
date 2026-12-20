@@ -1,5 +1,6 @@
 #include "ov002/code_020fa3a0_ov002.h"
 #include "ov002/code_020fb90c.h"
+#include "ov002/code_020ff9c8.h"
 
 static inline s32 func_ov002_020fae10_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;

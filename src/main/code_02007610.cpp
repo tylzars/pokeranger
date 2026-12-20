@@ -10,7 +10,7 @@ s32 func_02007610(Unk02003260G *a) {
     return 0;
 }
 
-void func_02007634(Unk02003260G *a, u8 b) {
+void func_02007634(Unk02003260G *a, s32 b) {
     if (func_02007818(a) != 0) {
         a->mUnk_00->mUnk_34 = b;
     }
@@ -97,6 +97,6 @@ void func_020077a8(Unk02003260G *a) {
     a->mUnk_00->vfunc_48();
 }
 
-void func_020077b8(Unk02003260G *a) {
-    a->mUnk_00->vfunc_44();
+s32 func_020077b8(Unk02003260G *a) {
+    return a->mUnk_00->vfunc_44();
 }

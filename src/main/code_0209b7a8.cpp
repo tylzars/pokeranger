@@ -598,8 +598,8 @@ s32 func_0209ba30(UnkStruct_020a2fb4 *a, s32 b) {
     return 0;
 }
 
-// non-matching: size, frame: sub sp is #436 not #260; the Vec3 and the 188-byte struct results are loaded from
-// temporaries; the spill of data_020f18c8 and the store of the func_02017b74 result sit in other slots
+// non-matching: size, frame: 0x308 vs 0x288; sub sp #436 vs #260; str r0, [sp, #8] at +0x4c vs str r0, [sp, #36];
+// seven ldr/str pairs from [sp, #252..#276] to [sp, #64..#88] at +0xa4 vs none; 91 words differ (first +0x4c)
 void func_0209b7a8(UnkStruct_020a2fb4 *a, s32 b, s32 c, s32 d) {
     s32 n = 0;
     s32 i;
