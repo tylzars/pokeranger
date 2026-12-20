@@ -7,6 +7,7 @@
 #include "main/code_02015cb4.h"
 #include "code_020c1b28.h"
 #include "main/code_020346f0.h"
+#include "main/code_02007bc4.h"
 #include "ov002/code_020fd920.h"
 #include "ov002/code_020ff9c8.h"
 #include "main/code_02002e6c.h"
@@ -73,11 +74,11 @@ void func_ov002_021088dc(s32 a) {
     }
 }
 
-UnkStruct_020346f0 *func_ov002_0210893c(Unk02003260C *a) {
-    UnkStruct_020346f0 *p = (UnkStruct_020346f0 *) *a->vfunc_28();
+UnkStruct_02007bc4 *func_ov002_0210893c(Unk02003260C *a) {
+    UnkStruct_02007bc4 *p = (UnkStruct_02007bc4 *) *a->vfunc_28();
     s32 k;
     while (p != 0) {
-        s32 v = p->vfunc_4();
+        s32 v = p->vfunc_10();
         if (v == 0x38) {
             k = 1;
         } else if (v == 0x39) {
@@ -90,7 +91,7 @@ UnkStruct_020346f0 *func_ov002_0210893c(Unk02003260C *a) {
         if (k != 0 && p->mUnk_4a0 == 0) {
             return p;
         }
-        p = p->mUnk_490;
+        p = p->mUnk_490B;
     }
     return 0;
 }

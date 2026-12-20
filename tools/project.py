@@ -113,7 +113,7 @@ CC_FLAGS = [
     "-gccext,on",
     "-fp soft",
     "-Cpp_exceptions off",
-    "-RTTI off",          # vtables without a typeinfo pointer
+    "-RTTI on",           # vtables carry a typeinfo pointer
     "-interworking",      # leaf returns are bx lr
     "-w off",
     "-sym on",

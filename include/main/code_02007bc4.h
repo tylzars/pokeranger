@@ -32,7 +32,7 @@ public:
     virtual void vfunc_148();
     virtual void vfunc_14c(struct Unk0206549c *a);
     virtual void vfunc_150(struct Unk0206549c *a, UnkStruct_02007bc4 *b);
-    virtual void vfunc_154();
+    virtual s32 vfunc_154(UnkStruct_02007bc4 *a);
     virtual void vfunc_158();
     virtual void vfunc_15c();
     virtual void vfunc_160();
@@ -48,6 +48,8 @@ public:
     virtual void vfunc_188(s32 a);
     virtual s32 vfunc_18c();
     virtual void vfunc_190(s32 a);
+    virtual void vfunc_194();
+    virtual s32 vfunc_198();
 
     void func_02007bc4(UnkStruct_B *param_1);
     s32 func_0200812c(s32 a, s32 b, s32 c);

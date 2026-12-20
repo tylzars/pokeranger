@@ -9,6 +9,7 @@
 #include "main/code_02092d04.h"
 #include "main/code_0209b1a4.h"
 #include "ov001/code_020fad9c.h"
+#include "main/code_02007bc4.h"
 #include "main/code_020a2fb4.h"
 #include "ov001/code_020fb59c.h"
 #include "main/code_0201dba4.h"

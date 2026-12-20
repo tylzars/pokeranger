@@ -168,7 +168,7 @@ _Z19func_ov002_0210009cP11Unk020fb90c kind:function(thumb,size=0xe) addr:0x02100
 _Z19func_ov002_021000acP11Unk020fb90c kind:function(thumb,size=0x44) addr:0x021000ac
 _Z19func_ov002_021000f0P11Unk020fb90c kind:function(thumb,size=0x20) addr:0x021000f0
 _Z19func_ov002_02100110P11Unk020fb90c kind:function(thumb,size=0x94) addr:0x02100110
-func_ov002_021001a4 kind:function(thumb,size=0x5e04) addr:0x021001a4
+_Z19func_ov002_021001a4P11Unk020fb90c kind:function(thumb,size=0x5e04) addr:0x021001a4
 .L_02105f66 kind:label(thumb) addr:0x02105f66 local
 .L_02105f94 kind:label(thumb) addr:0x02105f94 local
 _Z19func_ov002_02105fa8v kind:function(thumb,size=0xc) addr:0x02105fa8

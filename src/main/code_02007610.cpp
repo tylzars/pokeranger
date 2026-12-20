@@ -49,12 +49,12 @@ void func_020076c0(Unk02003260G *a, s32 b) {
     }
 }
 
-void func_020076f8(Unk02003260G *a) {
-    a->mUnk_00->vfunc_30();
+s32 func_020076f8(Unk02003260G *a) {
+    return a->mUnk_00->vfunc_30();
 }
 
-void func_02007708(Unk02003260G *a) {
-    a->mUnk_00->vfunc_78();
+s32 func_02007708(Unk02003260G *a) {
+    return a->mUnk_00->vfunc_78();
 }
 
 void func_02007718(Unk02003260G *a) {
@@ -81,8 +81,8 @@ void func_02007764(Unk02003260G *a) {
     a->mUnk_00->vfunc_54();
 }
 
-void func_02007774(Unk02003260G *a) {
-    a->mUnk_00->vfunc_50();
+s32 func_02007774(Unk02003260G *a) {
+    return a->mUnk_00->vfunc_50();
 }
 
 void func_02007784(Unk02003260G *a, s32 b, s32 c) {

@@ -149,7 +149,7 @@ public:
     s32 func_ov002_020fa434(s32 a);
     s32 func_ov002_020fa444(s32 a);
     void func_ov002_020fa454();
-    u8 *func_ov002_020fa460(s32 a);
+    s32 *func_ov002_020fa460(s32 a);
     u8 func_ov002_020fa478(s32 a);
     s32 func_ov002_020fa488();
     u8 *func_ov002_020fa498(s32 a);

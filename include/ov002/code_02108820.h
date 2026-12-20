@@ -5,13 +5,14 @@
 struct Unk02003260A;
 struct Unk02003260C;
 struct Unk020fb90c;
+class UnkStruct_02007bc4;
 class UnkStruct_020346f0;
 class UnkStruct_0210b9d8;
 
 s32 func_ov002_02108820(s32 a);
 s32 func_ov002_02108898(s32 a);
 void func_ov002_021088dc(s32 a);
-UnkStruct_020346f0 *func_ov002_0210893c(Unk02003260C *a);
+UnkStruct_02007bc4 *func_ov002_0210893c(Unk02003260C *a);
 void func_ov002_02108994(s32 a, Vec3 b, u8 c, u8 d);
 void func_ov002_021089dc(s32 a, Unk02003260A *b);
 s32 func_ov002_02108aac(s32 a);

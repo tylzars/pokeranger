@@ -135,7 +135,7 @@ public:
     virtual s32 func_v66();
     virtual void func_v67(s32 a);
     virtual s32 func_v68();
-    virtual void func_v69();
+    virtual u64 func_v69();
     virtual void func_v70();
     virtual void func_v71();
     virtual void func_v72(s32 a);

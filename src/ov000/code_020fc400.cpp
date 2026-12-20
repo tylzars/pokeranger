@@ -41,6 +41,7 @@
 #include "main/code_0209b1a4.h"
 #include "main/code_02047c6c.h"
 #include "main/code_02007bc4.h"
+#include "main/code_02007bc4.h"
 #include "main/code_020a2fb4.h"
 #include "main/code_02063534.h"
 #include "main/code_0201ce4c.h"
