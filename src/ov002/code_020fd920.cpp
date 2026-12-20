@@ -80,8 +80,9 @@ void func_ov002_020fdc80(void *a, Unk02003260A *b, Unk02003260A *c) {
     func_02002af4(d, b, c->vfunc_130());
 }
 
-// non-matching: size, frame: 4 bytes smaller; the subtraction at +0x70 is subs r0, r0, r1 after loading r0 from [r0,
-// #8] then r1 from [sp, #28]; the other form is subs r0, r1, r0 after loading r1 from [r0, #8] then r0 from [sp, #28]
+// non-matching: size, frame: 0xac bytes vs 0xb0; at +0x6c the sub order of ldr r0 [r0, #8] then ldr r1 [sp, #28] then
+// subs r0, r0, r1 vs ldr r1 [r0, #8] then ldr r0 [sp, #28] then subs r0, r1, r0; the load of [sp, #4] at +0x76 into r2
+// vs r1; 24 words differ
 Vec3 func_ov002_020fdbd0(Unk02040018E *a, Vec3 *b) {
     Vec3 v1 = *b;
     s32 v2;
@@ -269,6 +270,6 @@ s32 func_ov002_020fd924(Unk020fb90c *a) {
     return 0;
 }
 
-s32 func_ov002_020fd920() {
+s32 func_ov002_020fd920(Unk020fb90c *a) {
     return 0;
 }

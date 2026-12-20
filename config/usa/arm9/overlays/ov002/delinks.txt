@@ -29,5 +29,17 @@ src/ov002/code_02105fa8.cpp:
     .text       start:0x02105fa8 end:0x02106d2c
 
 // provisional: file name and boundaries
+src/ov002/code_02108820.cpp:
+    .text       start:0x02108820 end:0x021098f0
+
+// provisional: file name and boundaries
+src/ov002/code_0210a5c8.cpp:
+    .text       start:0x0210a5c8 end:0x0210a8c0
+
+// provisional: file name and boundaries
 src/ov002/code_0210a8c0.cpp:
     .text       start:0x0210a8c0 end:0x0210b130
+
+// provisional: file name and boundaries
+src/ov002/code_0210b130.cpp:
+    .text       start:0x0210b130 end:0x0210b2c0

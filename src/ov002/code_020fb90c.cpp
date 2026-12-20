@@ -1,5 +1,7 @@
 #include "ov002/code_020fb90c.h"
 #include "ov002/code_020fd920.h"
+#include "ov002/code_02108820.h"
+#include "ov002/code_0210a5c8.h"
 #include "main/code_0205611c.h"
 #include "main/code_020701e4.h"
 #include "main/code_0201950c.h"
@@ -23,6 +25,8 @@
 #include "main/code_020f4730.h"
 #include "ov002/code_020ff9c8.h"
 #include "ov002/code_02105fa8.h"
+#include "ov002/code_02108820.h"
+#include "ov002/code_0210a5c8.h"
 
 s32 func_ov002_020fc784(Unk020fb90c *a, Unk02003260A *b) {
     s32 i;
@@ -87,7 +91,7 @@ s32 func_ov002_020fc6e8(Unk020fb90c *a, Unk02003260A *b) {
     return 0;
 }
 
-s32 func_ov002_020fc6e4() {
+s32 func_ov002_020fc6e4(Unk020fb90c *a, Unk02003260A *b) {
     return 0;
 }
 

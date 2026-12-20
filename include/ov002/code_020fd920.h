@@ -24,7 +24,7 @@ struct Unk020fd920B {
     /* 44 */ s32 mUnk_44;
 };
 
-s32 func_ov002_020fd920();
+s32 func_ov002_020fd920(Unk020fb90c *a);
 s32 func_ov002_020fd924(Unk020fb90c *a);
 s32 func_ov002_020fd938(Unk020fb90c *a);
 Vec3 func_ov002_020fd94c(Unk02003260C *a, Vec3 *b, Vec3 *c);

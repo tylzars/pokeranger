@@ -456,7 +456,7 @@ public:
     virtual s32 vfunc_6();
     virtual s32 vfunc_7();
     virtual void vfunc_8(Unk020700dc *a);
-    virtual s32 vfunc_9();
+    virtual s32 vfunc_9(s32 a, s32 b);
     virtual void vfunc_10(s32 a);
     virtual void vfunc_11(s32 a);
     virtual void vfunc_12(s32 a);

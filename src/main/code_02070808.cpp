@@ -63,11 +63,9 @@ int func_020708b0(Unk020f4724 *a) {
     return b->vfunc_18();
 }
 
-// non-matching: regs: the slot load at +0xc and +0xe uses r1 (ldr r1, [r0, #0]; ldr r1, [r1, #36]; blx r1), not r3 (2
-// words)
-int func_020708cc(Unk020f4724 *a) {
-    Unk020f4724B *b = a->mUnk_09c;
-    if (b != 0 && b->vfunc_9() != -1) {
+int func_020708cc(Unk020f4724 *a, s32 b, s32 c) {
+    Unk020f4724B *d = a->mUnk_09c;
+    if (d != 0 && d->vfunc_9(b, c) != -1) {
         return 1;
     }
     return 0;

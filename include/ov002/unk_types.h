@@ -12,6 +12,48 @@
 #include "main/code_02053f40.h"
 #include "main/code_0205f51c.h"
 
+struct Unk020fb90c;
+struct Unk02003260A;
+
+class Unk02108820B {
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual Unk02003260A *vfunc_0c();
+};
+
+class Unk02108820D {
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0c();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1c();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+    virtual void vfunc_28();
+    virtual void vfunc_2c();
+    virtual void vfunc_30();
+    virtual void vfunc_34();
+    virtual void vfunc_38();
+    virtual void vfunc_3c();
+    virtual void vfunc_40();
+    virtual void vfunc_44();
+    virtual void vfunc_48();
+    virtual void vfunc_4c();
+    virtual void vfunc_50();
+    virtual s32 vfunc_54(Unk02003260A *a);
+};
+
+struct Unk02108820C {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
 class UnkStruct_020fa8f8 : public UnkStruct_02046e18 {
 public:
     virtual ~UnkStruct_020fa8f8();

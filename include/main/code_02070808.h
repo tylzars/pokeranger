@@ -29,7 +29,7 @@ void func_02070878(Unk020f4724 *a, s32 b);
 void func_02070884(Unk020f4724 *a, s32 b);
 void func_0207089c(Unk020f4724 *a, s32 b, s32 c);
 int func_020708b0(Unk020f4724 *a);
-int func_020708cc(Unk020f4724 *a);
+int func_020708cc(Unk020f4724 *a, s32 b, s32 c);
 int func_020708f0(Unk020f4724 *a);
 int func_02070920(Unk020f4724 *a);
 void func_02070950(Unk020f4724 *a);
