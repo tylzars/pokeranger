@@ -5,6 +5,16 @@
 #include "main/code_0202ba08.h"
 
 class UnkStruct_0206fdb4;
+class Unk0208fc40;
+struct Unk020295fc;
+
+struct Unk020fc498B {
+    /* 00 */ signed char mUnk_00;
+    /* 01 */ signed char mUnk_01;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+};
 
 class UnkStruct_020fcb04 : public UnkStruct_0201f360 {
 public:
@@ -19,6 +29,14 @@ public:
     virtual UnkStruct_0201e8d0B * func_v118();
     virtual void func_v119();
     void func_ov014_020fbf08(u32 a);
+    s32 func_ov014_020fa744(s32 a, s32 b);
+    void func_ov014_020fa3a0(signed char a);
+    s32 func_ov014_020faf70(s32 a, s32 b);
+    s32 func_ov014_020fafd8(s32 a, s32 b);
+    void func_ov014_020fb038(s32 a, u16 *b);
+    void func_ov014_020fb344(u16 *a);
+    void func_ov014_020fbf08(signed char a);
+    void func_ov014_020fc03c();
 
     /* 0034 */ u8 pad_0034[0x4468];
     /* 449c */ u8 mUnk_449c;
@@ -47,18 +65,20 @@ public:
     /* 9bac */ void *mUnk_9bac;
     /* 9bb0 */ void *mUnk_9bb0;
     /* 9bb4 */ void *mUnk_9bb4;
-    /* 9bb8 */ void *mUnk_9bb8;
-    /* 9bbc */ u8 pad_9bbc[0x14];
-    /* 9bd0 */ void *mUnk_9bd0;
-    /* 9bd4 */ u8 pad_9bd4[0x14];
-    /* 9be8 */ UnkStruct_0206fdb4 *mUnk_9be8;
+    /* 9bb8 */ Unk0208fc40 *mUnk_9bb8[6];
+    /* 9bd0 */ Unk020295fc *mUnk_9bd0[6];
+    /* 9be8 */ Unk0208fc40 *mUnk_9be8;
     /* 9bec */ void *mUnk_9bec;
     /* 9bf0 */ void *mUnk_9bf0;
     /* 9bf4 */ void *mUnk_9bf4;
-    /* 9bf8 */ u8 pad_9bf8[0x30];
+    /* 9bf8 */ u8 pad_9bf8[0x11];
+    /* 9c09 */ u8 mUnk_9c09;
+    /* 9c0a */ u8 pad_9c0a[0x2];
+    /* 9c0c */ u8 mUnk_9c0c;
+    /* 9c0d */ u8 pad_9c0d[0x1b];
     /* 9c28 */ void *mUnk_9c28;
-    /* 9c2c */ s32 mUnk_9c2c;
-    /* 9c30 */ u8 pad_9c30[0x50];
+    /* 9c2c */ Unk020fc498B *mUnk_9c2c;
+    /* 9c30 */ u8 mUnk_9c30[0x50];
     /* 9c80 */ u8 mUnk_9c80;
     /* 9c81 */ u8 pad_9c81[0x3];
     /* 9c84 */ s32 mUnk_9c84;
