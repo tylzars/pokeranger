@@ -203,13 +203,13 @@ s32 Unk02092d04::vfunc_16(s32 a) {
     return ((UnkStruct_0200568c *) this)->UnkStruct_0200568c::func_02003e88(a);
 }
 
-// non-matching: size: the 8-byte copy at +0x34 loads into r3/r0 where ip/r3, and the second ldrsb follows the
-// first store with the stack copy read again, where both ldrsb precede the first add; 4 bytes larger
 void func_02091b6c(Unk02092d04 *a) {
+    Unk02040018F *b;
     if (a->mUnk_2f8 != 0) {
         Unk02040018F u = func_020567c4(&a->mUnk_2f8, a->vfunc_76());
         s32 x = u.mUnk_00;
-        s32 y = u.mUnk_04;
+        b = (Unk02040018F *) (&u);
+        s32 y = b->mUnk_04;
         s32 c = a->mUnk_498->mUnk_14;
         s32 d = a->mUnk_498->mUnk_15;
         a->mUnk_35c = x + c;

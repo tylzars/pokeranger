@@ -219,17 +219,18 @@ up:
     func_020d68f8(out, out->mUnk_04);
 }
 
-// non-matching: size: each return ends ldmfd {lr}; bx lr, not ldmfd {pc}; 0xc bytes larger, other instructions in the
-// same order
 void func_020d658c(Unk020d5ef4 *out, const u8 *s, s16 e) {
     s32 n;
-
+    const u8 *a;
+    u32 b;
+    u32 d;
     out->mUnk_02 = e;
     out->mUnk_00[0] = 0;
     n = 0;
     while (n < 32 && *s != 0) {
-        out->mUnk_05[n++] = *s++ - '0';
+        out->mUnk_05[n++] = *(s++) - '0';
     }
+
     out->mUnk_04 = n;
     if (*s == 0) {
         return;
@@ -237,13 +238,19 @@ void func_020d658c(Unk020d5ef4 *out, const u8 *s, s16 e) {
     if (*s < 5) {
         return;
     }
-    if (*s <= 5) {
-        s++;
-        while (*s != 0) {
-            if (*s != '0') {
-                goto up;
-            }
-            s++;
+    b = *s;
+    if (b <= 5) {
+        a = s;
+        a += 1;
+        s = a;
+        d = *s;
+        if (d != 0) {
+            do {
+                if (d != '0') {
+                    goto up;
+                }
+                s++;
+            } while ((d = *s) != 0);
         }
         if ((out->mUnk_05[n - 1] & 1) == 0) {
             return;

@@ -111,9 +111,6 @@ static inline Unk02001af4 *func_02014378_inline(UnkStruct_020138ec *a) {
     return &data_020f1878->mUnk_8c + *(u16 *) ((u8 *) data_020f18ac + a->mUnk_10 * 2 + 0x56e8);
 }
 
-// non-matching: size, frame: the stack adjustment is 36 bytes where it is 52; the two pairs of stores at sp+20/sp+24
-// and sp+28/sp+32 of the values used for the two products are not emitted, so every later stack offset is 16 bytes
-// lower
 void UnkStruct_020138ec::func_v2(s32 a) {
     Unk02003260A *p = (Unk02003260A *) a;
     Unk0201233cB w;
@@ -130,33 +127,35 @@ void UnkStruct_020138ec::func_v2(s32 a) {
     Unk02001af4 *t;
     s32 k;
     Unk02040018E *q;
+    Unk0201233cB *j;
+    u16 l;
     func_020b1468(&v, 0, 0, 0);
     b = func_02001af4(func_02014378_inline(this)) & 0x4000;
     t = func_02014378_inline(this);
     k = (func_02001af4(t) & func_02001b68(t)) != 0;
-    b |= k ? 0x40 : 0;
+    b |= (k) ? (0x40) : (0);
     t = func_02014378_inline(this);
     k = (func_02001af4(t) & func_02001b50(t)) != 0;
-    b |= k ? 0x80 : 0;
+    b |= (k) ? (0x80) : (0);
     t = func_02014378_inline(this);
     k = (func_02001af4(t) & func_02001b34(t)) != 0;
-    b |= k ? 0x20 : 0;
+    b |= (k) ? (0x20) : (0);
     t = func_02014378_inline(this);
     k = (func_02001af4(t) & func_02001b1c(t)) != 0;
-    b |= k ? 0x10 : 0;
+    b |= (k) ? (0x10) : (0);
     c = func_02001af8(func_02014378_inline(this)) & 0x4000;
     t = func_02014378_inline(this);
     k = (func_02001af8(t) & func_02001b68(t)) != 0;
-    c |= k ? 0x40 : 0;
+    c |= (k) ? (0x40) : (0);
     t = func_02014378_inline(this);
     k = (func_02001af8(t) & func_02001b50(t)) != 0;
-    c |= k ? 0x80 : 0;
+    c |= (k) ? (0x80) : (0);
     t = func_02014378_inline(this);
     k = (func_02001af8(t) & func_02001b34(t)) != 0;
-    c |= k ? 0x20 : 0;
+    c |= (k) ? (0x20) : (0);
     t = func_02014378_inline(this);
     k = (func_02001af8(t) & func_02001b1c(t)) != 0;
-    c |= k ? 0x10 : 0;
+    c |= (k) ? (0x10) : (0);
     mUnk_18 = 0;
     if (c != 0 && (mUnk_1a != 0 || (c & 0xf0) == 0)) {
         if (mUnk_14 == 0 && (b & c) == 0) {
@@ -176,20 +175,22 @@ void UnkStruct_020138ec::func_v2(s32 a) {
         c = 0;
     }
     if ((c & 0x4000) != 0) {
-        q = *(Unk02040018E **) ((u8 *) p + 0x2f8);
+        q = *((Unk02040018E **) ((u8 *) p + 0x2f8));
         if (q != 0) {
             Vec3 *r = p->vfunc_130();
-            d = (r->z - q->mUnk_1a10.z - q->mUnk_19ec.z) >> 9;
-            e = (r->y - q->mUnk_1a10.y - q->mUnk_19ec.y) >> 9;
+            d = r->z - q->mUnk_1a10.z - q->mUnk_19ec.z >> 9;
+            e = r->y - q->mUnk_1a10.y - q->mUnk_19ec.y >> 9;
             d = d - e;
-            e = ((r->x - q->mUnk_1a10.x - q->mUnk_19ec.x) >> 9) + 0x80;
+            e = (r->x - q->mUnk_1a10.x - q->mUnk_19ec.x >> 9) + 0x80;
             u.mUnk_00 = e;
+            j = (Unk0201233cB *) (&u);
             d = d + 0x60;
-            u.mUnk_04 = d;
-            w.mUnk_00 = e;
-            w.mUnk_04 = d;
-            v.x = (data_020f1878->mUnk_1c.mUnk_02 - e) << 12;
-            v.y = -(data_020f1878->mUnk_1c.mUnk_04 - d) << 12;
+            j->mUnk_04 = d;
+            ((Unk0201233cB *) (&w))->mUnk_00 = e;
+            ((Unk0201233cB *) (&w))->mUnk_04 = d;
+            l = data_020f1878->mUnk_1c.mUnk_04;
+            v.x = data_020f1878->mUnk_1c.mUnk_02 - e << 12;
+            v.y = -(l - d) << 12;
             mUnk_18 = 1;
         }
     } else {

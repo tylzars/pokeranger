@@ -12,20 +12,21 @@ void func_020ba0c4(void *a, void *b, void *c, Unk020ba6f4 *d, void *e) {
     func_020b8dd8(a, b, c, d, e);
 }
 
-// non-matching: regs, sched: the ldr at +0x8: r4 vs r5; the mla at +0x28: r5 vs r4; the cmp at +0x34: r4 vs r5
 s32 func_020b9f68(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4B *c) {
     Unk020ba6f4 *e;
     s32 g;
     s32 x;
-    Unk020ba6f4 *d;
     s32 f;
+    Unk020ba6f4 *d;
     u32 h[24];
+    Unk020ba6f4 *i;
     x = c->mUnk_00;
-    d = &c->mUnk_04[x];
-    if (b == a) {
-        e = &c->mUnk_04[x + 1];
-    } else {
+    i = c->mUnk_04;
+    d = &i[x];
+    if (b != a) {
         e = a;
+    } else {
+        e = &c->mUnk_04[x + 1];
     }
     f = b->mUnk_04;
     if (f <= 0) {
@@ -33,7 +34,7 @@ s32 func_020b9f68(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4B *c) {
         return 1;
     }
     g = f * 2;
-    if ((g <= e->mUnk_08 ? e : func_020bbdc8(e, g)) == 0) {
+    if (((g <= e->mUnk_08) ? (e) : (func_020bbdc8(e, g))) == 0) {
         return 0;
     }
     e->mUnk_04 = g;
@@ -43,7 +44,7 @@ s32 func_020b9f68(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4B *c) {
     } else if (f == 8) {
         func_020b9e7c(e->mUnk_00, b->mUnk_00, 8, h + 8);
     } else {
-        if ((g <= d->mUnk_08 ? d : func_020bbdc8(d, g)) == 0) {
+        if (((g <= d->mUnk_08) ? (d) : (func_020bbdc8(d, g))) == 0) {
             return 0;
         }
         func_020b9e7c(e->mUnk_00, b->mUnk_00, f, d->mUnk_00);

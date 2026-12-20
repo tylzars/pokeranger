@@ -14,8 +14,6 @@
 #include "main/code_02001afc.h"
 #include "main/code_02017b34.h"
 
-// non-matching: regs, order: the zero for the first halfword store in r1 vs r0, and the byte test that follows in r0 vs
-// r1; 4 words differ (first +0x4)
 s32 Unk020fb90c::func_ov002_020ff694() {
     mUnk_34e = 0;
     if (mUnk_219 != 0) {
@@ -30,9 +28,11 @@ s32 Unk020fb90c::func_ov002_020ff694() {
                 mUnk_350[mUnk_34e++] = v;
             }
         }
+
         if (mUnk_34e != 0) {
             return 1;
         }
+        return 0;
     }
     return 0;
 }

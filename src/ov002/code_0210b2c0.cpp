@@ -264,24 +264,20 @@ UnkStruct_02047104::~UnkStruct_02047104() {
     ((UnkStruct_02066b4c *) mUnk_68)->UnkStruct_02066b4c::~UnkStruct_02066b4c();
 }
 
-// non-matching: regs: the zero constant in r2 vs r1; the pointer loaded from data_020f18b4 in r0 vs r2; the pool
-// constant in r1 vs r0; the multiply by 100 as muls r1, r0 vs muls r0, r1; the loaded value at +0x24 in r2 vs r1;
-// 11 words differ (first +0x14)
 void func_ov002_0210b8cc(UnkStruct_0210b9d8 *a, Unk02014c24 *b) {
     Unk020fb90c *p = a->mUnk_bfa4[data_020f18ac->mUnk_56e4];
-    s32 v = 0;
-    s32 i;
     s16 w;
     Unk020f18b4 *d;
+    s32 v = 0;
     b->mUnk_0003 = 0;
-    d = data_020f18b4;
+    d = *((Unk020f18b4 *volatile *) (&data_020f18b4));
     w = d->mUnk_000;
     if (w >= 0x1000) {
-        i = w - 0x1000;
+        s32 i = w - 0x1000;
         if (i < 0) {
             i = 0;
         }
-        v = *(s32 *) (d->mUnk_144 + i * 100 + 0x24);
+        v = *((s32 *) (d->mUnk_144 + i * 100 + 0x24));
     }
     if (v > 0) {
         b->mUnk_0004 = v;
@@ -379,11 +375,16 @@ void func_ov002_0210b6a0(UnkStruct_0210b9d8 *a, s32 b, s32 c) {
     func_ov002_0210b854(a, n, b);
 }
 
-// non-matching: regs: the first loaded halfword in r5 vs r4; the signed halfword in r4 vs r5; the compares at +0x18,
-// +0x20, +0x26, +0x42, +0x52: r4 vs r5; the subs at +0x46 and the adds at +0x6c: r4 vs r5; the lsls at +0x32 and +0x74:
-// r5 vs r4; 12 words differ (first +0xc)
+static inline Unk020194b0 *func_ov002_0210b5e0_inline(u16 i) {
+    return &data_020f18ac->mUnk_56ec[i];
+}
+
+static inline u16 func_ov002_0210b5e0_inline2(Unk020f18ac *g) {
+    return g->mUnk_56e4;
+}
+
 void func_ov002_0210b5e0(UnkStruct_0210b9d8 *a) {
-    u16 n = data_020f18ac->mUnk_56e4;
+    u16 n = func_ov002_0210b5e0_inline2(data_020f18ac);
     s16 v = data_020f18b4->mUnk_000;
     Unk020194b0 *q;
     Unk020fb90c *p;
@@ -391,7 +392,7 @@ void func_ov002_0210b5e0(UnkStruct_0210b9d8 *a) {
         v = 0;
     }
     if (v >= 0x1039 && v <= 0x103f) {
-        q = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[n]];
+        q = func_ov002_0210b5e0_inline(data_020f18ac->mUnk_56e6[n]);
         if (v > 0x1000) {
             q->mUnk_7cc[v - 0x1000].mUnk_00 = 5;
             if (v > 0x1000) {

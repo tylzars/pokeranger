@@ -27,21 +27,23 @@ static inline Unk02003260C *func_0209af74_inline(s32 g, Unk02003260F *p) {
     return 0;
 }
 
-// non-matching: frame, regs, order: the stack word at +0x58 is loaded into r1 at +0x1c after the table pointer; here it
-// is loaded into r5 at +0x8 before the first call, and the first argument copy is r6 (r5); 18 words differ
+static inline Unk02003260F *func_0209af74_inline2(void) {
+    return data_020f44bc;
+}
+
 s32 func_0209af74(Unk020f475c *a, Vec3 b, s32 c, s32 d, s32 e, s32 f) {
     Vec3 v;
     Vec3 w;
     Unk02003260C *t;
     s32 z = b.z;
     func_020b1468(&v, 0, 0, 0);
-    t = func_0209af74_inline(e, data_020f44bc);
+    t = func_0209af74_inline((s64) e, func_0209af74_inline2());
     if (t != 0) {
         Vec3 u = t->mUnk_19ec;
         w = u;
         func_020b144c(&v, &w);
     }
-    return func_0209b00c(a, c + ((b.x - v.x) >> 9), d + ((z - v.z) >> 9), e, f);
+    return func_0209b00c(a, c + (b.x - v.x >> 9), d + (z - v.z >> 9), e, f);
 }
 
 void func_0209af58(Unk020f475c *a) {

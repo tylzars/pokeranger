@@ -55,22 +55,22 @@ void func_02069c98(Unk0206a944 *a, Unk0206a318B *b) {
     }
 }
 
-// non-matching: size: 12 bytes larger; the 12-byte copy from the member at +0x4 is three ldr/str pairs, not an ldm/stm
-// pair, and the member's address is held in r7 not r6
 void func_02069d5c(Unk0206a944 *a, Unk0206a318B *b) {
     u32 i;
-    s32 m = b->mUnk_1c.x;
     s32 z = 0;
-    Vec3 v;
+    s32 m = b->mUnk_1c.x;
+    s32 d;
     Vec3 *s = &b->mUnk_04;
-    Unk020655e0B *o;
-
     if (m < 0) {
         m = -m;
     }
-    m = -m;
+    d = -m;
+    m = d;
+    m = m;
     for (i = 0; i < 4; i++) {
-        v = *s;
+        Unk020655e0B *o;
+        Vec3 c = b->mUnk_04;
+        Vec3 v = c;
         o = func_0206a944(a, b);
         v.x += func_020b2bb8(a->mUnk_20, 0x1000) << 4;
         v.y += func_020b2bb8(a->mUnk_20, 0x1000) << 2;
