@@ -117,10 +117,10 @@ void *func_ov013_020ff10c(UnkStruct_021033d4 *a, s32 b, s32 c) {
                     a->mUnk_bd6e = 8;
                     OFFSET_PTR(UnkStruct_ov013_020fcb10B, a, 0x8c)->func_v2(29);
                     if (a->mUnk_bd5c == 1) {
-                        func_ov013_02106840(OFFSET_PTR(void, a, 0xb678), 10);
+                        a->mUnk_b678.func_ov013_02106840(10);
                         a->mUnk_bd6b = 16;
                     } else if (a->mUnk_bd5c == 2) {
-                        func_ov013_02106840(OFFSET_PTR(void, a, 0xb678), 10);
+                        a->mUnk_b678.func_ov013_02106840(10);
                         a->mUnk_bd6b = 16;
                     }
                 }

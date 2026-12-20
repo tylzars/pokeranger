@@ -1,0 +1,19 @@
+#include "ov013/code_020faf54.h"
+#include "main/code_020b20b0.h"
+#include "main/code_020201f0.h"
+
+void UnkStruct_021033d4::func_ov013_020faf98(u8 a) {
+    func_ov013_020fafb4(9);
+    mUnk_bd74 = a;
+}
+
+void UnkStruct_021033d4::func_ov013_020faf54() {
+    if (mUnk_bd98 != 0) {
+        func_020b20cc(mUnk_bd98);
+        mUnk_bd98 = 0;
+    }
+    func_02020214(this, 60);
+    func_020201f0(this, 60);
+    func_v85(60);
+    func_ov013_020fafb4(10);
+}
