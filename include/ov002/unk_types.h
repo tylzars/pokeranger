@@ -48,6 +48,7 @@ public:
 };
 
 class UnkStruct_0210b9d8;
+struct Unk020b5214B;
 struct Unk020fb90c;
 class UnkStruct_020fae10;
 class UnkStruct_020fb560;
@@ -426,8 +427,8 @@ public:
     /* b964 */ void *mUnk_b964;
     /* b968 */ u8 pad_b968[0xc];
     /* b974 */ s32 mUnk_b974;
-    /* b978 */ void *mUnk_b978;
-    /* b97c */ void *mUnk_b97c;
+    /* b978 */ s32 mUnk_b978;
+    /* b97c */ s32 mUnk_b97c;
     /* b980 */ s32 mUnk_b980;
     /* b984 */ s32 mUnk_b984;
     /* b988 */ s32 mUnk_b988;
@@ -450,7 +451,7 @@ public:
     /* b9a4 */ u16 mUnk_b9a4;
     /* b9a6 */ u8 mUnk_b9a6;
     /* b9a7 */ u8 mUnk_b9a7;
-    /* b9a8 */ void *mUnk_b9a8;
+    /* b9a8 */ Unk020b5214B **mUnk_b9a8;
     /* b9ac */ void *mUnk_b9ac;
     /* b9b0 */ void *mUnk_b9b0;
     /* b9b4 */ s32 mUnk_b9b4;

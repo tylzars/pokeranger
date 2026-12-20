@@ -336,7 +336,7 @@ func_ov002_0210a5d8 kind:function(thumb,size=0x10) addr:0x0210a5d8
 func_ov002_0210a5e8 kind:function(thumb,size=0x1ec) addr:0x0210a5e8
 func_ov002_0210a7d4 kind:function(thumb,size=0x84) addr:0x0210a7d4
 func_ov002_0210a858 kind:function(thumb,size=0x68) addr:0x0210a858
-func_ov002_0210a8c0 kind:function(thumb,size=0x870) addr:0x0210a8c0
+_ZN18UnkStruct_0210b9d89func_v118Ev kind:function(thumb,size=0x870) addr:0x0210a8c0
 .L_0210b104 kind:label(thumb) addr:0x0210b104
 func_ov002_0210b130 kind:function(thumb,size=0x190) addr:0x0210b130
 func_ov002_0210b2c0 kind:function(thumb,size=0x3c) addr:0x0210b2c0

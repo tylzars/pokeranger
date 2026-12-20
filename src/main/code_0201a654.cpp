@@ -10,7 +10,7 @@
 // non-matching: pool, regs, order: the first load of the 16-bit member at offset 0 uses r3 as the zero index and r0 as
 // the value (r0 zero index, r1 value); the compares and the second path have r0, r1, r2 where r1, r2, r3 stand; 18
 // words differ, same size
-void func_0201b088(Unk0201b174 *a) {
+s32 func_0201b088(Unk0201b174 *a) {
     s32 c;
     u8 *p;
 
@@ -40,8 +40,9 @@ void func_0201b088(Unk0201b174 *a) {
                 func_020d5918(a->mUnk_164, p + 0x2c);
             }
         }
-        func_0201b174(a);
+        return func_0201b174(a);
     }
+    return 0;
 }
 
 void func_0201afe4(Unk0201b174 *a, s32 b, s32 c) {
