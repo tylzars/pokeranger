@@ -327,6 +327,14 @@ public:
     virtual s32 vfunc_54(s32 a);
 };
 
+struct Unk02003260J {
+    /* 0x00 */ s32 mUnk_00;
+    /* 0x04 */ s32 mUnk_04;
+    /* 0x08 */ s32 mUnk_08;
+};
+
+class UnkStruct_020346f0;
+
 struct Unk02003260C {
     virtual void vfunc_00();
     virtual void vfunc_04();
@@ -356,9 +364,9 @@ struct Unk02003260C {
     virtual void vfunc_64();
     virtual void vfunc_68();
     virtual void vfunc_6c();
-    virtual void vfunc_70();
+    virtual s32 vfunc_70();
     virtual void vfunc_74();
-    virtual void vfunc_78();
+    virtual s32 vfunc_78();
     virtual void vfunc_7c();
     virtual void vfunc_80();
     virtual void vfunc_84();
@@ -386,7 +394,7 @@ struct Unk02003260C {
     virtual void vfunc_dc();
     virtual void vfunc_e0();
     virtual void vfunc_e4();
-    virtual void vfunc_e8();
+    virtual s32 vfunc_e8();
     virtual void vfunc_ec();
     virtual void vfunc_f0();
     virtual void vfunc_f4();
@@ -397,9 +405,9 @@ struct Unk02003260C {
     virtual void vfunc_108();
     virtual void vfunc_10c();
     virtual void vfunc_110();
-    virtual void vfunc_114();
+    virtual s64 vfunc_114();
     virtual void vfunc_118();
-    virtual void vfunc_11c();
+    virtual class UnkStruct_020346f0 *vfunc_11c(s32 a);
     virtual void vfunc_120();
     virtual void vfunc_124();
     virtual void vfunc_128();
@@ -408,7 +416,7 @@ struct Unk02003260C {
     virtual void vfunc_134();
     virtual void vfunc_138();
     virtual void vfunc_13c();
-    virtual void vfunc_140();
+    virtual s32 vfunc_140(struct Unk02003260J **a);
     virtual void vfunc_144();
     virtual s32 vfunc_148();
     virtual void vfunc_14c();
@@ -427,7 +435,9 @@ struct Unk02003260C {
     /* 0x19e8 */ u8 pad_19e8[0x4];
     /* 0x19ec */ Vec3 mUnk_19ec;
     /* 0x19f8 */ Vec3 mUnk_19f8;
-    /* 0x1a04 */ u8 mUnk_1a04[0x1e];
+    /* 0x1a04 */ u8 mUnk_1a04[0x18];
+    /* 0x1a1c */ s32 mUnk_1a1c;
+    /* 0x1a20 */ s16 mUnk_1a20;
     /* 0x1a22 */ u16 mUnk_1a22;
     /* 0x1a24 */ u8 mUnk_1a24[0x7];
     /* 0x1a2b */ u8 mUnk_1a2b;
