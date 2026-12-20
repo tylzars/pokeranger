@@ -1,0 +1,151 @@
+#include "code_020c63a4.h"
+#include "code_020c615c.h"
+#include "code_020c64f4.h"
+#include "code_020c6258.h"
+#include "code_020c677c.h"
+#include "code_020c6d00.h"
+#include "code_020c6d70.h"
+#include "code_020c80ec.h"
+#include "main/unk_c_types.h"
+
+u32 OS_DisableInterrupts(void);
+u32 OS_RestoreInterrupts(u32 a);
+void ThreadInitContext(OSThread *a, void (*b)(void *), u8 *c);
+void func_020c87c4(u32 data, void *destp, u32 size);
+Unk020f699cB func_020c6170(Unk020f699cB a);
+extern u32 data_020f6990;
+extern OSThread data_020f6a84;
+extern OSThread data_020f69f0;
+extern u8 OSi_Initialized[];
+
+// non-matching: size, frame: the compared constant is a pool word of 0 with no relocation, a number here (the branch
+// folds); 0x44 bytes smaller; push is {lr}, not {r4, r5, lr}; the pool words for the base address and 0x400 are shared
+void func_020c65fc(void) {
+    Unk020f699c *p = &data_020f699c;
+    OSThread *t;
+    s32 i;
+    u8 *a;
+    s32 c = 0;
+    u8 *b;
+
+    if (data_020f6990 != 0) {
+        return;
+    }
+    data_020f6990 = 1;
+    for (i = 0; i < 16; i++) {
+        p->mUnk_14[i] = 0;
+    }
+    t = &data_020f6a84;
+    t->mPriority = 16;
+    t->mId = 0;
+    t->mState = 1;
+    t->mNext = 0;
+    t->mProfiler = 0;
+    p->mUnk_14[0] = t;
+    p->mUnk_0c = t;
+    p->mUnk_08 = t;
+    data_020f6994 = (Unk020f6994 *) &p->mUnk_08;
+    if (c <= 0) {
+        a = (u8 *) (0x027c0060 - c);
+    } else {
+        a = (u8 *) ((u32) data_027c0000 + 0x3f80 - 0x400 - c);
+    }
+    b = (u8 *) ((u32) data_027c0000 + 0x3f80 - 0x400);
+    t->mStackTop = b;
+    t->mStackBottom = a;
+    t->mStackWarningOffset = 0;
+    *(u32 *) (b - 4) = 0xfddb597d;
+    *(u32 *) t->mStackBottom = 0x7bf9dd5b;
+    t->mUnk_90 = 0;
+    p->mUnk_02 = 16;
+    p->mUnk_00 = 0;
+    p->mUnk_04 = 0;
+    *(u32 *) 0x027fffa0 = (u32) p;
+    func_020c6170(0);
+    func_020c64f4(&data_020f69f0, (void (*)(void *)) func_020c615c, 0, OSi_Initialized, 200, 31);
+    data_020f69f0.mPriority = 32;
+    data_020f69f0.mState = 1;
+}
+
+void func_020c64f4(OSThread *a, void (*b)(void *), void *c, void *dv, u32 e, u32 f) {
+    u32 s = OS_DisableInterrupts();
+    s32 i = func_020c682c();
+    u8 *d = (u8 *) dv;
+    u8 *p;
+    volatile u32 z;
+
+    if (i < 0) {
+        OS_RestoreInterrupts(s);
+        return;
+    }
+    a->mPriority = f;
+    a->mId = i;
+    a->mState = 0;
+    a->mProfiler = 0;
+    data_020f699c.mUnk_14[i] = a;
+    func_020c67c4(a);
+    a->mStackTop = d;
+    p = d - e;
+    a->mStackBottom = p;
+    a->mStackWarningOffset = 0;
+    *(u32 *) (a->mStackTop - 4) = 0xfddb597d;
+    *(u32 *) a->mStackBottom = 0x7bf9dd5b;
+    a->mUnk_90 = 0;
+    ThreadInitContext(a, b, d - 4);
+    a->mR0 = (u32) c;
+    a->mLr = func_020c64d8;
+    z = 0;
+    func_020c87c4(z, p + 4, e - 8);
+    a->mQueue = 0;
+    a->mMutexQueue.mHead = 0;
+    a->mMutexQueue.mTail = 0;
+    OS_RestoreInterrupts(s);
+}
+
+void func_020c64d8(void) {
+    OS_DisableInterrupts();
+    func_020c6480();
+}
+
+void func_020c6480(void) {
+    OSThread *t = data_020f6994->mUnk_00;
+
+    func_020c6de4(t);
+    func_020c677c(t);
+    data_020f699c.mUnk_14[t->mId] = 0;
+    t->mState = 2;
+    func_020c63a4(&t->mUnk_90);
+    func_020c6258();
+    func_020c80ec();
+}
+
+void func_020c6418(u16 *a) {
+    u32 s = OS_DisableInterrupts();
+    OSThread *t = data_020f6994->mUnk_00;
+
+    if (a != 0) {
+        *a |= (u16) (1 << t->mId);
+    }
+    t->mState = 0;
+    func_020c6258();
+    OS_RestoreInterrupts(s);
+}
+
+void func_020c63a4(u16 *a) {
+    u32 s = OS_DisableInterrupts();
+    u32 m = *a;
+
+    if (m != 0) {
+        OSThread *p = data_020f699c.mUnk_0c;
+
+        while (p != 0) {
+            if (m & (1 << p->mId)) {
+                p->mState = 1;
+            }
+            p = p->mNext;
+        }
+        *a = 0;
+        func_020c6258();
+    }
+    OS_RestoreInterrupts(s);
+}

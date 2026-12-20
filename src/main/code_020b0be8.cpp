@@ -88,7 +88,7 @@ void *func_020b0e98(Unk020b0e6cB *a, s32 b, s32 c, ...) {
 }
 
 #pragma optimization_level 0
-void func_020b0e6c(Unk020b0e6cB *a, s32 b, s32 c, ...) {
+void func_020b0e6c(Unk020b0e6cB *a, s32 b, void *c, ...) {
     func_020c7874(a[b].mUnk_08, a[b].mUnk_04, c);
 }
 

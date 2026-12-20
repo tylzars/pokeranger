@@ -169,13 +169,15 @@ typedef struct NNSSndArc {
     /* 8c */ NNSSndArcInfo *mInfo;
 } NNSSndArc;
 
-// A mutex: its thread queue, the holder, the lock count and the links into the mutex queue of the holder thread.
+// A mutex (0x14 bytes in this game): the word the wait functions take as a u16 pointer at 0, the holder, the lock count
+// and the links into the mutex queue of the holder thread.
 typedef struct OSMutex {
-    /* 00 */ OSThreadQueue mQueue;
-    /* 08 */ OSThread *mHolder;
-    /* 0c */ u32 mLockCount;
-    /* 10 */ struct OSMutex *mNext;
-    /* 14 */ struct OSMutex *mPrev;
+    /* 00 */ u16 mQueue;
+    /* 02 */ u8 pad_02[2];
+    /* 04 */ OSThread *mHolder;
+    /* 08 */ u32 mLockCount;
+    /* 0c */ struct OSMutex *mNext;
+    /* 10 */ struct OSMutex *mPrev;
 } OSMutex;
 
 // Head and tail of the mutexes a thread holds.
@@ -209,14 +211,13 @@ struct OSThread {
     /* 6c */ u32 mId;
     /* 70 */ u32 mPriority;
     /* 74 */ u32 mProfiler;
-    /* 78 */ OSThreadQueue *mQueue;
-    /* 7c */ OSThread *mLinkPrev;
-    /* 80 */ OSThread *mLinkNext;
-    /* 84 */ OSMutex *mMutex;
-    /* 88 */ OSMutexQueue mMutexQueue;
-    /* 90 */ u8 *mStackTop;
-    /* 94 */ u8 *mStackBottom;
-    /* 98 */ u32 mStackWarningOffset;
+    /* 78 */ u16 *mQueue;
+    /* 7c */ OSMutexQueue mMutexQueue;
+    /* 84 */ u8 *mStackBottom;
+    /* 88 */ u8 *mStackTop;
+    /* 8c */ u32 mStackWarningOffset;
+    /* 90 */ u16 mUnk_90;
+    /* 92 */ u8 pad_92[10];
     /* 9c */ OSThreadQueue mJoinQueue;
     /* a4 */ u8 mSpecific[0xc];
     /* b0 */ u32 mAlarmForSleep;

@@ -19,16 +19,12 @@
 #include "code_020c7530.h"
 #include "code_020c1ed8.h"
 #include "code_020cbec0.h"
+#include "code_020c76dc.h"
+#include "code_020c7040.h"
 
 extern "C" {
-void func_020c7040();
 u32 OS_GetLockID();
 void RTC_Init();
-void func_020c7874(s32 a, s32 b, s32 c);
-void *func_020c78e8(s32 a, s32 b, u32 c);
-void func_020c7838(s32 a, s32 b);
-s32 func_020c76dc(s32 a, void *b, void *c);
-void *func_020c777c(s32 a, void *b, void *c, s32 d);
 }
 
 extern Unk020b6714 *data_020f5008;
@@ -38,7 +34,7 @@ extern Unk020b6714 *data_020f5008;
 void func_020b0dc0();
 void func_020b0e14();
 void *func_020b0e4c(s32 a, s32 b, ...);
-void func_020b0e6c(Unk020b0e6cB *a, s32 b, s32 c, ...);
+void func_020b0e6c(Unk020b0e6cB *a, s32 b, void *c, ...);
 void *func_020b0e98(Unk020b0e6cB *a, s32 b, s32 c, ...);
 u32 *func_020b0ef0(Unk020b0e6cB *a, u32 b, ...);
 u32 *func_020b0f08(Unk020b0e6cB *a, u32 b, OSArenaId c, ...);

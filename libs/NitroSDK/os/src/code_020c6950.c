@@ -1,6 +1,6 @@
 #include "code_020c6950.h"
+#include "code_020c6ad0.h"
 
-u32 func_020c6ad0(void);
 extern u32 OSi_ConsoleTypeCache;
 s32 OS_GetLockID(void);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);

@@ -1,12 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "os_alloc.h"
 
-typedef struct Unk020c7530N {
-    /* 00 */ struct Unk020c7530N *mUnk_00;
-    /* 04 */ struct Unk020c7530N *mUnk_04;
-    /* 08 */ u32 mUnk_08;
-} Unk020c7530N;
+typedef Cell Unk020c7530N;
 
 typedef struct Unk020c7530E {
     /* 00 */ s32 mUnk_00;
@@ -15,12 +12,14 @@ typedef struct Unk020c7530E {
 } Unk020c7530E;
 
 typedef struct Unk020c7530 {
-    /* 00 */ u8 pad_00[4];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ Unk020c7530N *mUnk_08;
     /* 0c */ Unk020c7530N *mUnk_0c;
     /* 10 */ Unk020c7530E *mUnk_10;
 } Unk020c7530;
+
+extern Unk020c7530 *data_020f6be8[];
 
 #ifdef __cplusplus
 extern "C" {

@@ -3,17 +3,7 @@
 #include "types.h"
 #include "sound_archive_load.h"
 #include "sound_fader.h"
-
-typedef void *OSMessage;
-
-typedef struct OSMessageQueue {
-    /* 00 */ OSThreadQueue mFullWaiters;
-    /* 08 */ OSThreadQueue mEmptyWaiters;
-    /* 10 */ OSMessage *mBuffer;
-    /* 14 */ s32 mCapacity;
-    /* 18 */ s32 mHeadIndex;
-    /* 1c */ s32 mCount;
-} OSMessageQueue;
+#include "code_020c6ad0.h"
 
 typedef void (*NNSSndCaptureCallback)(void *bufferL, void *bufferR, u32 len, u32 format, void *arg);
 

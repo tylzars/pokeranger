@@ -5,6 +5,7 @@
 #include "main/code_02053f40.h"
 #include "code_020c3de4.h"
 #include "code_020c1504.h"
+#include "code_020c7ce8.h"
 
 struct Unk020b4998 {
     /* 00 */ u8 pad_00[0x80];
@@ -21,7 +22,7 @@ extern Vec3 data_020df538;
 extern Vec3 data_020df544;
 
 extern "C" {
-void func_020c7ce8(void (*a)(Unk020b4998 *), s32 b);
+
 void DC_FlushAll(void);
 void DC_WaitWriteBufferEmpty(void);
 }

@@ -329,7 +329,7 @@ Unk020b4178 *func_020b34c8(Unk020b4178 *a) {
 
 Unk020b4178 *func_020b34a8(Unk020b4178 *a) {
     if (a->mUnk_04 != 0) {
-        func_020b0e6c(data_020f1870, 0, (s32) a->mUnk_04);
+        func_020b0e6c(data_020f1870, 0, a->mUnk_04);
     }
     return a;
 }

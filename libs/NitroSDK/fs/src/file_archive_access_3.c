@@ -1,7 +1,7 @@
 #include "file_archive_access_3.h"
+#include "code_020ca33c.h"
 #include "code_020c63a4.h"
 
-s32 func_020ca33c(FSFile *file, u32 command);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 FSFile *func_020cb628(FSArchive *archive);

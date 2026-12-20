@@ -1,13 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "sound_archive_load.h"
 
-typedef struct Unk020c6f30 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-} Unk020c6f30;
+// The mutex (0x14 bytes); this was a 12-byte view of its first three words.
+typedef struct OSMutex Unk020c6f30;
 
 #ifdef __cplusplus
 extern "C" {

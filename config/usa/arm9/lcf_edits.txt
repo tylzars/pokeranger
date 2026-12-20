@@ -4946,7 +4946,7 @@ alias func_020b0d54 _ZN18UnkStruct_02000f90C2EP12Unk02000b88B 0
 alias func_020b0dc0 _Z13func_020b0dc0v 0
 alias func_020b0e14 _Z13func_020b0e14v 0
 alias func_020b0e4c _Z13func_020b0e4ciiz 0
-alias func_020b0e6c _Z13func_020b0e6cP12Unk020b0e6cBiiz 0
+alias func_020b0e6c _Z13func_020b0e6cP12Unk020b0e6cBiPvz 0
 alias func_020b0e98 _Z13func_020b0e98P12Unk020b0e6cBiiz 0
 alias func_020b0ef0 _Z13func_020b0ef0P12Unk020b0e6cBjz 0
 alias func_020b0f08 _Z13func_020b0f08P12Unk020b0e6cBj9OSArenaIdz 0

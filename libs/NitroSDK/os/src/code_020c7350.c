@@ -1,9 +1,9 @@
 #include "code_020c7350.h"
+#include "code_020c713c.h"
 
 void OS_SetArenaLo(OSArenaId id, void *newLo);
 void OS_SetArenaHi(OSArenaId id, void *newHi);
 void *func_020c713c(u32 id);
-void *func_020c7224(s32 id);
 extern u32 OSi_Initialized;
 void OS_SetProtectionRegion1(u32 a);
 extern u32 OSi_MainExArenaEnabled;

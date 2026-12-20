@@ -36,7 +36,7 @@ s32 func_020c7530(s32 a, s32 b) {
         goto done;
     }
     n = e->mUnk_08;
-    if (n != 0 && n->mUnk_00 != 0) {
+    if (n != 0 && n->prev != 0) {
         goto done;
     }
     while (n != 0) {
@@ -49,17 +49,17 @@ s32 func_020c7530(s32 a, s32 b) {
         if ((u32) n & 31) {
             goto done;
         }
-        m = n->mUnk_04;
-        if (m != 0 && m->mUnk_00 != n) {
+        m = n->next;
+        if (m != 0 && m->prev != n) {
             goto done;
         }
-        if (n->mUnk_08 < 0x40) {
+        if ((u32) n->size < 0x40) {
             goto done;
         }
-        if (n->mUnk_08 & 31) {
+        if (n->size & 31) {
             goto done;
         }
-        total += n->mUnk_08;
+        total += n->size;
         if (total <= 0) {
             goto done;
         }
@@ -69,7 +69,7 @@ s32 func_020c7530(s32 a, s32 b) {
         n = m;
     }
     n = e->mUnk_04;
-    if (n != 0 && n->mUnk_00 != 0) {
+    if (n != 0 && n->prev != 0) {
         goto done;
     }
     while (n != 0) {
@@ -82,21 +82,21 @@ s32 func_020c7530(s32 a, s32 b) {
         if ((u32) n & 31) {
             goto done;
         }
-        q = n->mUnk_04;
-        if (q != 0 && q->mUnk_00 != n) {
+        q = n->next;
+        if (q != 0 && q->prev != n) {
             goto done;
         }
-        if (n->mUnk_08 < 0x40) {
+        if ((u32) n->size < 0x40) {
             goto done;
         }
-        if (n->mUnk_08 & 31) {
+        if (n->size & 31) {
             goto done;
         }
-        if (q != 0 && (u8 *) n + n->mUnk_08 >= (u8 *) q) {
+        if (q != 0 && (u8 *) n + n->size >= (u8 *) q) {
             goto done;
         }
-        total += n->mUnk_08;
-        x += n->mUnk_08 - 32;
+        total += n->size;
+        x += n->size - 32;
         if (total <= 0) {
             goto done;
         }

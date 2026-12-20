@@ -75,7 +75,7 @@ extern Unk020f699c data_020f699c;
 extern Unk020f699cB data_020f698c;
 
 typedef struct Unk020f6994 {
-    /* 00 */ void *mUnk_00;
+    /* 00 */ OSThread *mUnk_00;
 } Unk020f6994;
 extern Unk020f6994 *data_020f6994;
 
@@ -87,8 +87,7 @@ struct Unk020f5ab0 {
     /* 0c0 */ u8 pad_c0[0x494 - 0xc0];
     /* 494 */ u16 mUnk_494;
     /* 496 */ u8 pad_496[2];
-    /* 498 */ Unk020c6f30 mUnk_498;
-    /* 4a4 */ u8 pad_4a4[8];
+    /* 498 */ OSMutex mUnk_498;
     /* 4ac */ NNSFndList mUnk_4ac;
 };
 typedef struct Unk020f5ab0 Unk020f5ab0;

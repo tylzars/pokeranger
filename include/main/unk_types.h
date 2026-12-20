@@ -5433,7 +5433,7 @@ extern s32 sTexLCDCBlk1;
 
 extern s32 sTexLCDCBlk2;
 
-extern s32 data_020f6c0c;
+extern void (*data_020f6c0c)(struct Unk020b4998 *a);
 
 extern s32 OSi_UserExceptionHandlerArg;
 
