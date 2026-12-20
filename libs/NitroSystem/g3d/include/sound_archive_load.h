@@ -58,6 +58,8 @@ typedef union FileCommandData {
     } p;
 } FileCommandData;
 
+typedef FileCommandData Unk020f88cc;
+
 typedef struct FSFileLink {
     /* 00 */ FSFile *mPrev;
     /* 04 */ FSFile *mNext;
@@ -76,41 +78,42 @@ struct FSFile {
     /* 0c */ volatile u32 mStat;
     /* 10 */ u32 mCommand;
     /* 14 */ s32 mError;
-    /* 18 */ OSThreadQueue mQueue;
-    /* 20 */ FileCommandData mProp;
+    /* 18 */ u32 mQueue;
+    /* 1c */ FileCommandData mProp;
     union {
-        /* 2c */ u32 mPosition;
-        /* 2c */ u32 mParentId;
+        /* 28 */ u32 mPosition;
+        /* 28 */ u32 mParentId;
     };
-    /* 30 */ FileCommandData mArg;
-    /* 3c */ const u8 *mPath;
-    /* 40 */ u32 mFindDirectory;
-    /* 44 */ FileCommandData *mResult;
+    /* 2c */ FileCommandData mArg;
+    /* 38 */ const u8 *mPath;
+    /* 3c */ u32 mFindDirectory;
+    /* 40 */ FileCommandData *mResult;
+    /* 44 */ FileCommandData *mUnk_44;
 };
 
-// A file system archive: its name, links to other archives, flags, file list, thread queues, base address, FAT and FNT
-// offsets and sizes with their backups, load memory, access functions and mProcFlag.
+// A file system archive: its name, links to other archives, two thread queues, flags, file list, base address, FAT and
+// FNT offsets and sizes with their backups, load memory, access functions and mProcFlag.
 struct FSArchive {
     /* 00 */ u32 mName;
     /* 04 */ FSArchive *mNext;
     /* 08 */ FSArchive *mPrev;
-    /* 0c */ OSThreadQueue mSyncQ;
-    /* 14 */ OSThreadQueue mStatQ;
-    /* 1c */ volatile u32 mFlag;
-    /* 20 */ FSFileLink mList;
-    /* 28 */ u8 *mBase;
-    /* 2c */ u32 mFat;
-    /* 30 */ u32 mFatSize;
-    /* 34 */ u32 mFnt;
-    /* 38 */ u32 mFntSize;
-    /* 3c */ u32 mFatBak;
-    /* 40 */ u32 mFntBak;
-    /* 44 */ u32 mLoadMem;
-    /* 48 */ FS_ARCHIVE_READ_FUNC mRead;
-    /* 4c */ FS_ARCHIVE_WRITE_FUNC mWrite;
-    /* 50 */ FS_ARCHIVE_READ_FUNC mTable;
-    /* 54 */ FS_ARCHIVE_PROC_FUNC mProc;
-    /* 58 */ u32 mProcFlag;
+    /* 0c */ u16 mSyncQ;
+    /* 0e */ u16 mStatQ;
+    /* 10 */ volatile u32 mFlag;
+    /* 14 */ FSFileLink mList;
+    /* 1c */ u8 *mBase;
+    /* 20 */ u32 mFat;
+    /* 24 */ u32 mFatSize;
+    /* 28 */ u32 mFnt;
+    /* 2c */ u32 mFntSize;
+    /* 30 */ u32 mFatBak;
+    /* 34 */ u32 mFntBak;
+    /* 38 */ u32 mLoadMem;
+    /* 3c */ FS_ARCHIVE_READ_FUNC mRead;
+    /* 40 */ FS_ARCHIVE_WRITE_FUNC mWrite;
+    /* 44 */ FS_ARCHIVE_READ_FUNC mTable;
+    /* 48 */ FS_ARCHIVE_PROC_FUNC mProc;
+    /* 4c */ u32 mProcFlag;
 };
 
 // File table entry: offset and size in the archive file, and the address it is loaded at.

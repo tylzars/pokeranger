@@ -8,6 +8,7 @@
 #include "code_020cdee0.h"
 #include "overlay_rom_loader.h"
 #include "main/code_020b0be8.h"
+#include "code_020cbe54.h"
 
 struct Unk020b46fc {
     /* 00 */ u32 mUnk_00;
@@ -39,7 +40,6 @@ extern s32 data_020f4ff4;
 
 extern "C" {
 s32 _u32_div_f(s32 a, s32 b);
-s32 func_020cbe54(void);
 u32 func_020cddc0(u32 a, s32 *b);
 u32 func_020ce440(u32 *a);
 void DC_FlushRange(const void *a, u32 b);

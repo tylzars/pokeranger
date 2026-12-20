@@ -2,12 +2,11 @@
 
 #include "types.h"
 #include "sound_archive_load.h"
+#include "code_020cbb2c.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-u32 func_020cbc00(FSFileID *fileID, const u8 *path);
 
 #ifdef __cplusplus
 }

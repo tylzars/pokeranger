@@ -21,7 +21,7 @@ BOOL func_020bf9e8(NNSSndStrmPlayer *a, u32 b) {
     if (func_020cbb2c(&a->mFile, c) == 0) {
         return 0;
     }
-    a->mFile.mResult = (FileCommandData *) func_020bde38(b);
+    a->mFile.mUnk_44 = (FileCommandData *) func_020bde38(b);
     return 1;
 }
 

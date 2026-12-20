@@ -18,12 +18,12 @@
 #include "code_020c7350.h"
 #include "code_020c7530.h"
 #include "code_020c1ed8.h"
+#include "code_020cbec0.h"
 
 extern "C" {
 void func_020c7040();
 u32 OS_GetLockID();
 void RTC_Init();
-void func_020cbec0(s32 a);
 void func_020c7874(s32 a, s32 b, s32 c);
 void *func_020c78e8(s32 a, s32 b, u32 c);
 void func_020c7838(s32 a, s32 b);

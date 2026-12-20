@@ -13,7 +13,7 @@ u32 func_020b4554(FSFile *a) {
     u32 b;
     if (func_020b4554_inline(a) != 0) {
         if (((Unk020b45b8 *) a)->mUnk_44_0 == 0) {
-            b = a->mProp.w.mUnk_04 - a->mProp.w.mUnk_00;
+            b = a->mProp.w.mUnk_08 - a->mProp.w.mUnk_04;
         } else {
             Unk020b4554 c = *(Unk020b4554 *) a;
             func_020cb968((FSFile *) &c, &data_020f4fec, 4);

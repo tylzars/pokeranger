@@ -5,8 +5,8 @@
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
 BOOL func_020bf95c(NNSSndStrmPlayer *player, u32 a) {
-    player->mFile.mResult = (FileCommandData *) func_020bdd44(a);
-    MI_CpuCopy8(player->mFile.mResult, player->mUnk_a4, 0x40);
+    player->mFile.mUnk_44 = (FileCommandData *) func_020bdd44(a);
+    MI_CpuCopy8(player->mFile.mUnk_44, player->mUnk_a4, 0x40);
     return 1;
 }
 

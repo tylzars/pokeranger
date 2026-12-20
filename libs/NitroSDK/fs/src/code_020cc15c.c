@@ -1,6 +1,6 @@
 #include "code_020cc15c.h"
+#include "code_020cc1a8.h"
 
-void func_020cc1a8(void *arg);
 extern u32 fsi_default_dma_no;
 void func_020cff94(u32 dma, u32 src, u32 dst, u32 len, CARDCallback callback, void *callbackArg, u32 isAsync);
 

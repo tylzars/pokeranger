@@ -801,12 +801,6 @@ typedef struct Unk020f8840 {
 } Unk020f8840;
 extern Unk020f8840 *SNDi_SharedWork;
 
-typedef struct Unk020f88cc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-} Unk020f88cc;
 extern Unk020f88cc data_020f88cc;
 
 typedef struct Unk020f88f4 {

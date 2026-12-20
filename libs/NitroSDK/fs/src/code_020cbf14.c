@@ -1,16 +1,14 @@
 #include "code_020cbf14.h"
+#include "code_020cc154.h"
+#include "code_020cc0bc.h"
+#include "code_020caef8.h"
+#include "code_020cb358.h"
 
-s32 func_020cc154(FSArchive *archive, const void *src, u32 dst, u32 len);
 extern FSArchive fsi_arc_rom;
 s32 FSi_EmptyArchiveProc(FSFile *file, u32 command);
 s32 FSi_RomArchiveProc(FSFile *file, u32 command);
 s32 OS_GetLockID(void);
-u32 func_020cb1d0(FSArchive *archive, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize,
-                   FS_ARCHIVE_READ_FUNC readFunc, FS_ARCHIVE_WRITE_FUNC writeFunc);
 extern u32 fsi_default_dma_no;
-s32 func_020cc0bc(FSArchive *archive, void *dst, u32 src, u32 len);
-u32 func_020cb248(FSArchive *archive, const u8 *name, s32 nameLen);
-void func_020cb358(FSArchive *archive);
 void func_020cff10(void);
 extern u32 fsi_card_lock_id;
 s32 FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
