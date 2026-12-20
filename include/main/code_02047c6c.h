@@ -79,4 +79,6 @@ public:
     virtual s32 vfunc_18();
     virtual s32 vfunc_19();
     virtual void vfunc_20(s32 a, s32 b);
+    virtual void vfunc_21(s32 a, s32 b);
+    virtual void vfunc_22();
 };

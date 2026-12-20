@@ -439,7 +439,7 @@ s32 Unk020fb90c::func_ov002_020fe7e8(s32 a, u8 b) {
     return 0;
 }
 
-s32 Unk020fb90c::func_ov002_020fe81c(s32 a, const u8 *b, u16 c) {
+s32 Unk020fb90c::func_ov002_020fe81c(s32 a, const u8 *b, s32 c) {
     if (mUnk_68 == 0) {
         mUnk_68 = a;
         func_020d59ac(mUnk_6c, b);
@@ -518,7 +518,7 @@ s32 Unk020fb90c::func_ov002_020fe8b8(s32 a, UnkStruct_020346f0 *b, u8 c, u8 d) {
 }
 
 // non-matching: order: load of [r4+28] and its +8 member after the add of sp+12 vs before; 4 words differ (first +0x10)
-s32 Unk020fb90c::func_ov002_020fe9e4(s32 a, const u8 *b, u16 c) {
+s32 Unk020fb90c::func_ov002_020fe9e4(s32 a, const u8 *b, s32 c) {
     if (mUnk_68 == 0) {
         u8 e;
         u32 f;

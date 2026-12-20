@@ -1,4 +1,5 @@
 #include "ov002/code_020fb90c.h"
+#include "ov002/code_02106d2c.h"
 #include "ov002/code_020fd920.h"
 #include "ov002/code_02108820.h"
 #include "ov002/code_0210a5c8.h"
@@ -248,8 +249,8 @@ s32 func_ov002_020fc3a8(Unk020fb90c *a) {
     return r;
 }
 
-// non-matching: size, frame: 8 bytes larger; the element address at +0x4c..+0x66 is rebuilt with extra adds, the value
-// loaded from [sp, #20] and the flag set at +0x74 are in r3, the other form has r2 for both
+// non-matching: size, frame: 8 bytes larger; sub sp #132 vs #124; the two stores at +0x2a: [sp, #28] and [sp, #32] vs
+// [sp, #20] and [sp, #24]; ldr r2, [pc, #260] at +0x30 vs adds r1, r4, #0; 62 words differ
 s32 func_ov002_020fc264(Unk020fb90c *a, s32 *b, s32 c) {
     s32 n = 0;
     s32 i;
@@ -388,8 +389,9 @@ void func_ov002_020fc014(Unk020fb90c *a, s32 b, Unk02003260A *c, Unk02003260A *d
     }
 }
 
-// non-matching: frame, regs: the stack slots [sp, #48] and [sp, #60] are swapped between the call result of the first
-// call and the three stores before the call at +0x7a; 7 words differ
+// non-matching: frame, regs: add r0 and add r3 at +0x24 and +0x2a: sp, #60 vs sp, #48; the three stores at
+// +0x6e..+0x76: [sp, #48..#56] vs [sp, #60..#68]; add r1 at +0x7a: sp, #48 vs sp, #60; adds r0, r4, r4 at +0xdc vs
+// adds r0, r4, r6; 7 words differ (first +0x24)
 Unk02003260A *func_ov002_020fbf24(Unk020fb90c *a, s32 b, s32 c) {
     s32 v1;
     Unk02003260A *v2;

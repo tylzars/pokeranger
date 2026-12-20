@@ -128,7 +128,7 @@ struct UnkStruct_020f44bc_2 {
     virtual void vfunc_76();
     virtual void vfunc_77();
     virtual void vfunc_78();
-    virtual void vfunc_79();
+    virtual s32 vfunc_79();
     virtual void vfunc_80();
     virtual void vfunc_81();
     virtual s32 vfunc_82();
@@ -316,12 +316,12 @@ public:
     virtual void vfunc_0();
     virtual void vfunc_1();
     virtual int vfunc_2();
-    virtual void vfunc_3();
+    virtual s32 vfunc_3();
     virtual int vfunc_4();
     virtual s32 vfunc_5();
-    virtual void vfunc_6();
+    virtual s32 vfunc_6();
     virtual int vfunc_7();
-    virtual void vfunc_8();
+    virtual s32 vfunc_8();
     virtual void vfunc_9();
     virtual s32 vfunc_10();
     virtual void vfunc_11();
@@ -369,7 +369,7 @@ public:
     virtual s32 vfunc_53();
     virtual s32 vfunc_54();
     virtual void vfunc_55();
-    virtual void vfunc_56();
+    virtual s32 vfunc_56();
     virtual void vfunc_57();
     virtual void vfunc_58();
     virtual void vfunc_59();
@@ -391,7 +391,7 @@ public:
     virtual void vfunc_75(s32 a, s32 b, s32 c);
     virtual Vec3 *vfunc_76();
     virtual void vfunc_77(s32 a);
-    virtual void vfunc_78();
+    virtual s32 vfunc_78();
     virtual s32 vfunc_79();
     virtual Vec3 *vfunc_80();
     virtual void vfunc_81();

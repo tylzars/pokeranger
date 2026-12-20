@@ -63,7 +63,7 @@ static inline s32 func_ov002_020fae10_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void UnkStruct_020fb908::func_ov002_020fb908() {}
+void Unk020fb90c::func_ov002_020fb908(s32 b) {}
 
 void Unk020fb90c::func_ov002_020fb8f4() {
     mUnk_5ec = data_020f18b8->mUnk_24;

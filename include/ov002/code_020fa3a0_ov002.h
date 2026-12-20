@@ -77,11 +77,6 @@ public:
     /* 15 */ u8 mUnk_15;
 };
 
-class UnkStruct_020fb908 {
-public:
-    void func_ov002_020fb908();
-};
-
 class Unk020fae10D : public UnkStruct_020b4d5c {
 public:
     Unk020fae10D() {}
