@@ -7,6 +7,16 @@
 #include "main/code_02007354.h"
 #include "main/code_020b60f8.h"
 
+struct Unk02007048E {
+    /* 0x00 */ u16 mUnk_00;
+    /* 0x02 */ u8 mUnk_02;
+    /* 0x03 */ u8 mUnk_03;
+    /* 0x04 */ u16 mUnk_04;
+    /* 0x06 */ u16 mUnk_06;
+    /* 0x08 */ s16 mUnk_08;
+    /* 0x0a */ s16 mUnk_0a;
+};
+
 struct Unk02007048D {
     /* 0x00 */ s32 mUnk_00;
     /* 0x04 */ u16 mUnk_04;
