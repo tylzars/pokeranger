@@ -467,10 +467,14 @@ public:
     virtual void vfunc_17(s32 a, s32 b);
     virtual s32 vfunc_18();
     virtual s32 vfunc_19();
+    virtual void vfunc_20(s32 a, s32 b);
 };
 
 typedef struct Unk020f4724 {
-    /* 000 */ u8 pad_000[0x9c];
+    virtual void func_v0();
+    virtual void func_v1();
+
+    /* 004 */ u8 pad_004[0x98];
     /* 09c */ Unk020f4724B *mUnk_09c;
     /* 0a0 */ s32 mUnk_0a0;
     /* 0a4 */ s32 mUnk_0a4;
@@ -1936,7 +1940,7 @@ public:
     virtual s32 func_v13(s32 a, s32 b, s32 c);
     virtual s32 func_v14(s32 a, s32 b, s32 c);
     virtual s32 func_v15(s32 a, s32 b, s32 c);
-    virtual s32 func_v16(s32 a, s32 b, s32 c);
+    virtual s32 func_v16(s32 a, s32 b, s32 c, s32 d);
     virtual s32 func_v17(s32 a, s32 b, s32 c);
     virtual s32 func_v18(s32 a, s32 b, s32 c);
     virtual s32 func_v19(s32 a, s32 b);
@@ -2618,7 +2622,7 @@ public:
     virtual s32 func_v13(s32 a, s32 b, s32 c);
     virtual s32 func_v14(s32 a, s32 b, s32 c);
     virtual s32 func_v15(s32 a, s32 b, s32 c);
-    virtual s32 func_v16(s32 a, s32 b, s32 c);
+    virtual s32 func_v16(s32 a, s32 b, s32 c, s32 d);
     virtual s32 func_v17(s32 a, s32 b, s32 c);
     virtual s32 func_v18(s32 a, s32 b, s32 c);
     virtual s32 func_v19(s32 a, s32 b);

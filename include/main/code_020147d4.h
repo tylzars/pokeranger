@@ -196,6 +196,11 @@ struct Unk02014c24R {
         u32 mUnk_raw[4];
         struct {
             /* 0x00 */ u8 mUnk_00;
+            /* 0x01 */ u8 mUnk_01;
+            /* 0x02 */ u8 pad_02[0x2];
+            /* 0x04 */ s32 mUnk_04;
+            /* 0x08 */ s32 mUnk_08;
+            /* 0x0c */ s32 mUnk_0c;
         };
     };
 };

@@ -276,6 +276,7 @@ struct Unk020fb90c {
     /* 643 */ u8 pad_643;
     /* 644 */ s32 mUnk_644;
     /* 648 */ s32 mUnk_648;
+    /* 64c */ u8 pad_64c[0x10];
 };
 
 s32 func_ov002_02106fb8(UnkStruct_0210b9d8 *a, u8 b);

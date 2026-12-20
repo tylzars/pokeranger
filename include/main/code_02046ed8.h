@@ -11,6 +11,7 @@ extern u8 data_020e6b08[];
 class UnkStruct_02047104 {
 public:
     UnkStruct_02047104();
+    ~UnkStruct_02047104();
     void func_02046ed8();
 
     /* 00 */ u8 mUnk_00;

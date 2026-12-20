@@ -268,7 +268,9 @@ struct Unk02003260M {
 };
 
 struct Unk02003260N {
-    /* 0x00 */ u8 mUnk_00[0x16];
+    /* 0x00 */ u8 mUnk_00[0x4];
+    /* 0x04 */ u16 mUnk_04;
+    /* 0x06 */ u8 pad_06[0x10];
     /* 0x16 */ u8 mUnk_16;
 };
 
