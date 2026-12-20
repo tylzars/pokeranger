@@ -861,32 +861,33 @@ typedef struct Unk020f9d60 {
 extern Unk020f9d60 CTRDGi_Work;
 
 typedef struct Unk0210a820 {
-    /* 0000 */ u8 pad_0000[0xfc0];
-    /* 0fc0 */ s32 mUnk_0fc0;
+    /* 0000 */ u8 pad_0000[0xf00];
+    /* 0f00 */ u8 mUnk_0f00[0xc0];
+    /* 0fc0 */ u8 *mUnk_0fc0;
     /* 0fc4 */ u16 mUnk_0fc4;
     /* 0fc6 */ u16 mUnk_0fc6;
-    /* 0fc8 */ u8 pad_0fc8[0x1];
-    /* 0fc9 */ u8 mUnk_0fc9;
-    /* 0fca */ u8 pad_0fca[0x1];
-    /* 0fcb */ u8 mUnk_0fcb;
-    /* 0fcc */ u8 pad_0fcc[0x1];
-    /* 0fcd */ u8 mUnk_0fcd;
-    /* 0fce */ u8 pad_0fce[0x7a];
+    union {
+        /* 0fc8 */ u8 mUnk_0fc8[6];
+        /* 0fc8 */ u16 mUnk_0fc8_h[3];
+    };
+    /* 0fce */ u8 pad_0fce[0x12];
+    /* 0fe0 */ u8 mUnk_0fe0[0x68];
     /* 1048 */ s32 mUnk_1048;
-    /* 104c */ void *mUnk_104c;
+    /* 104c */ u32 mUnk_104c;
     /* 1050 */ s32 mUnk_1050;
     /* 1054 */ u16 mUnk_1054;
     /* 1056 */ u16 mUnk_1056;
     /* 1058 */ u16 mUnk_1058;
     /* 105a */ u16 mUnk_105a;
-    /* 105c */ void *mUnk_105c;
-    /* 1060 */ s32 mUnk_1060;
+    /* 105c */ u32 mUnk_105c;
+    /* 1060 */ u32 mUnk_1060;
     /* 1064 */ s32 mUnk_1064;
     /* 1068 */ s32 mUnk_1068;
-    /* 106c */ u8 pad_106c[0x6];
+    /* 106c */ u8 mUnk_106c[6];
     /* 1072 */ u16 mUnk_1072;
-    /* 1074 */ void *mUnk_1074;
-    /* 1078 */ s32 mUnk_1078;
+    /* 1074 */ u8 *mUnk_1074;
+    /* 1078 */ void (*mUnk_1078)(u32);
+    /* 107c */ u8 mUnk_107c[0x284];
 } Unk0210a820;
 extern Unk0210a820 *data_ov015_0210a820;
 

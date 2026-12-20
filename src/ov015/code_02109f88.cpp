@@ -1,5 +1,5 @@
 #include "ov015/code_02109f88.h"
-#include "ov015/code_02109000.h"
+#include "ov015/code_02108400.h"
 #include "ov015/code_0210a354.h"
 #include "ov015/code_0210a514.h"
 #include "ov015/code_0210a524.h"
@@ -80,15 +80,15 @@ BOOL func_ov015_0210a084() {
 }
 
 void func_ov015_0210a06c() {
-    Unk0210a640 *a = func_ov015_0210a640();
-    a->mUnk_18 = WM_GetDispersionBeaconPeriod();
-    a->mUnk_0c = WM_GetNextTgid();
+    ParentParameter *a = func_ov015_0210a640();
+    a->mBeaconPeriod = WM_GetDispersionBeaconPeriod();
+    a->mTgid = WM_GetNextTgid();
 }
 
 void func_ov015_0210a040() {
     Unk0210a5c4 *a = func_ov015_0210a5c4();
     a->mUnk_00 = func_ov015_0210a574();
-    a->mUnk_04 = func_ov015_0210a640()->mUnk_32;
+    a->mUnk_04 = func_ov015_0210a640()->mChannel;
     a->mUnk_06 = WM_GetDispersionScanPeriod();
     a->mUnk_08 = 0xff;
     a->mUnk_09 = 0xff;
@@ -112,23 +112,23 @@ void func_ov015_0210a000() {
     }
 }
 
-void func_ov015_02109fe4(Unk021099b8 *param_1) {
-    func_ov015_0210a660(param_1->mUnk_04);
-    if (param_1->mUnk_02 == 8) {
-        func_ov015_0210a664(param_1->mUnk_02);
+void func_ov015_02109fe4(WirelessMessage *param_1) {
+    func_ov015_0210a660(param_1->mState);
+    if (param_1->mResultCode == 8) {
+        func_ov015_0210a664(param_1->mResultCode);
         func_ov015_0210a1ac();
     }
 }
 
-void func_ov015_02109fcc(Unk021099b8 *param_1) {
-    func_ov015_0210a660(param_1->mUnk_08);
-    if (param_1->mUnk_02 != 0) {
-        func_ov015_0210a664(param_1->mUnk_02);
+void func_ov015_02109fcc(WirelessMessage *param_1) {
+    func_ov015_0210a660(param_1->mReplyState);
+    if (param_1->mResultCode != 0) {
+        func_ov015_0210a664(param_1->mResultCode);
     }
 }
 
-void func_ov015_02109f88(Unk021099b8 *param_1) {
-    if (param_1->mUnk_02 == 0) {
+void func_ov015_02109f88(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
         func_ov015_0210a61c(2);
         if (func_ov015_0210a60c() == 12) {
             func_ov015_02109638();
@@ -138,7 +138,7 @@ void func_ov015_02109f88(Unk021099b8 *param_1) {
             func_ov015_0210a61c(2);
         }
     } else {
-        func_ov015_0210a664(param_1->mUnk_02);
+        func_ov015_0210a664(param_1->mResultCode);
         func_ov015_02109638();
     }
 }

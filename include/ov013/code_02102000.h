@@ -15,6 +15,4 @@ void func_ov013_021029d0(UnkStruct_021033d4 *a);
 void func_ov013_02102af8(UnkStruct_021033d4 *a);
 void func_ov013_02102570(UnkStruct_021033d4 *a);
 s32 func_ov013_020fa61c(UnkStruct_021033d4 *a);
-u32 func_ov015_02109360();
-u32 func_ov015_02108424();
 void func_ov013_02106b24(UnkStruct_0210600c *a, s32 b, s32 c, s32 d);

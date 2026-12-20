@@ -5,8 +5,8 @@
 #include "code_020c80ec.h"
 #include "wireless_init_and_command_send.h"
 
-void func_ov015_02109f48(u16 *param_1) {
-    if (param_1[1] == 0) {
+void func_ov015_02109f48(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
         if (func_ov015_0210a60c() == 12) {
             WM_Finish();
             func_ov015_0210a61c(12);
@@ -15,7 +15,7 @@ void func_ov015_02109f48(u16 *param_1) {
             func_ov015_0210a61c(1);
         }
     } else {
-        func_ov015_0210a664(param_1[1]);
+        func_ov015_0210a664(param_1->mResultCode);
         func_ov015_0210a61c(4);
         func_020c80ec();
     }

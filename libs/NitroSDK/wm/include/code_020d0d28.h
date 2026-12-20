@@ -119,6 +119,12 @@ typedef struct UserGameInfo {
             };
             /* 1c */ u8 mUnk_1c[0x54];
         };
+        struct {
+            /* 00 */ u16 mUnk_00_h;
+            /* 02 */ u16 mUnk_02_h;
+            /* 04 */ u32 mUnk_04_w;
+            /* 08 */ u8 mUnk_08_b[0x68];
+        };
     };
 } UserGameInfo;
 

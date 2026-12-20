@@ -7,6 +7,7 @@ extern "C" {
 #endif
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
+void DC_FlushRange(const void *startAddr, u32 nBytes);
 
 #ifdef __cplusplus
 }

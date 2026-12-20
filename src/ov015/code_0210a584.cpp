@@ -9,10 +9,10 @@ u32 func_ov015_0210a5a4() {
     return *(u32 *) (func_ov015_0210a638() + 0x30);
 }
 
-u32 func_ov015_0210a594() {
-    return *(u32 *) (func_ov015_0210a638() + 0x38);
+void *func_ov015_0210a594() {
+    return *(void **) (func_ov015_0210a638() + 0x38);
 }
 
-u32 func_ov015_0210a584() {
-    return *(u32 *) (func_ov015_0210a638() + 0x3c);
+void *func_ov015_0210a584() {
+    return *(void **) (func_ov015_0210a638() + 0x3c);
 }

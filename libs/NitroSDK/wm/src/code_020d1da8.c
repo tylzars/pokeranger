@@ -72,7 +72,7 @@ s32 func_020d1f30(WirelessMessageCallback a, void *b, s32 c, void *d, u16 e, u16
     return r;
 }
 
-s32 func_020d1da8(WirelessMessageCallback a, void *b, void *c, s32 d, u16 e, u16 f, u16 g) {
+s32 func_020d1da8(WirelessMessageCallback a, void *b, void *c, u16 d, u16 e, u16 f, u16 g) {
     WMArm9Buf *work;
     s32 r;
     s32 v7;
