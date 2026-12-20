@@ -3,6 +3,7 @@
 #include "types.h"
 #include "itcm/code_01ffb4f0.h"
 #include "main/code_02007bc4.h"
+#include "itcm/code_01ffc51c.h"
 #include "main/code_0201082c.h"
 #include "main/code_02017a30.h"
 #include "main/code_02017b9c.h"
@@ -28,7 +29,6 @@ extern UnkStruct_T data_020dcd5c[];
 extern UnkStruct_T data_020dcd5d[];
 extern UnkStruct_T data_020dcd66[];
 void func_0200cd7c(UnkStruct_02007bc4 *a);
-s32 func_01ffc51c(void *a, Vec3 *b, Vec3 *c);
 s32 func_02013f80();
 
 s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
