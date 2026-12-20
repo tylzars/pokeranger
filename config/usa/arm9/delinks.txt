@@ -225,11 +225,7 @@ src/main/code_020054e0.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0200568c.cpp:
-    .text       start:0x0200568c end:0x02005758
-
-// provisional: file name and boundaries
-src/main/code_02005758.cpp:
-    .text       start:0x02005758 end:0x020058f0
+    .text       start:0x0200568c end:0x020058f0
 
 // provisional: file name and boundaries
 src/main/code_020058f0.cpp:

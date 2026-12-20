@@ -108,7 +108,7 @@ s32 UnkStruct_0200568c::func_020043f4(Vec3 *a, s32 b) {
     Vec3 v;
     Vec3 p;
     Vec3 q;
-    if (mUnk_2f8 != 0) {
+    if (UnkStruct_020e421c::mUnk_00 != 0) {
         v = *a;
         if (b > 0) {
             p.x = v.x + b;
@@ -125,7 +125,7 @@ s32 UnkStruct_0200568c::func_020043f4(Vec3 *a, s32 b) {
             q.y = v.y;
             q.z = v.z - 0x3000;
         }
-        if (func_0204fe18((Unk0204fe90 *) mUnk_2f8, &p, &q) == 0) {
+        if (func_0204fe18((Unk0204fe90 *) UnkStruct_020e421c::mUnk_00, &p, &q) == 0) {
             return 0;
         }
     }

@@ -72,7 +72,7 @@ s32 UnkStruct_0200568c::func_02003e88(s32 a) {
             return 1;
         }
     }
-    g = mUnk_2f8;
+    g = UnkStruct_020e421c::mUnk_00;
     if (g != 0) {
         h = g->mUnk_19e4;
         if (h != 0) {

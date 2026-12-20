@@ -5,6 +5,8 @@
 #include "main/code_02040018.h"
 #include "main/code_02007bc4.h"
 #include "main/code_020af688.h"
+#include "main/code_02006e80.h"
+#include "main/code_02058918.h"
 
 #pragma thumb on
 
@@ -224,10 +226,7 @@ s32 func_02002e90(UnkStruct_02003b30 *a, u32 b, Vec3 *c) {
             s.mUnk_0c = c->z;
             s.mUnk_10 = 0;
             s.mUnk_12 = -1;
-            r = func_020038b0(data_020f1884);
-            if (r != 0) {
-                r = func_020b0364(r, &s, o, 0);
-            }
+            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) UnkStruct_020b0264(&s, o, 0);
             if (h != 0) {
                 r->mUnk_478 = h;
             }

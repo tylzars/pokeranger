@@ -1,4 +1,5 @@
 #include "main/code_0200db4c.h"
+#include "main/code_02002398.h"
 #include "main/code_0205611c.h"
 #include "main/code_0204fc68.h"
 #include "main/code_0204efa8.h"
@@ -45,7 +46,7 @@ s32 func_0200dc24(Unk02003260A *a) {
     if (a->mUnk_5f0 == 10) {
         return 0;
     }
-    return func_02005668(a);
+    return ((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_02005668();
 }
 
 s32 func_0200dc54(UnkStruct_02007bc4 *a, s32 b) {

@@ -464,10 +464,7 @@ Unk02003260A *func_020590e0(Unk02059db8E *a, Unk020519ccB *b, u32 c, UnkStruct_0
         s.mUnk_0c = b->mUnk_1e60[c].mUnk_08.z;
         s.mUnk_10 = 0;
         s.mUnk_12 = -1;
-        r = func_020038b0(data_020f1884);
-        if (r != 0) {
-            r = func_020b0364(r, &s, (Unk02003260C *) d, 0);
-        }
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) UnkStruct_020b0264(&s, (Unk02003260C *) d, 0);
     }
     func_020592fc(b, c, r);
     return r;

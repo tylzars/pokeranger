@@ -54,7 +54,6 @@ public:
     virtual void func_02002350();
     virtual void func_02002404();
     virtual s32 func_02002408();
-    virtual void func_v52();
     virtual s32 func_0200240c();
     virtual void func_02002414(s32 a, s32 b, s32 c);
     virtual s32 func_02002418(s32 a, s32 b, s32 c);

@@ -31,6 +31,7 @@ void func_02005dd0();
 
 class UnkStruct_02005d5c {
 public:
+    UnkStruct_02005d5c();
     virtual ~UnkStruct_02005d5c();
 
     /* 04 */ s32 mUnk_04;
@@ -51,6 +52,7 @@ public:
 
 class UnkStruct_02005c68 : public UnkStruct_02046e18 {
 public:
+    UnkStruct_02005c68();
     virtual ~UnkStruct_02005c68();
     virtual void func_v2(s32 a);
     virtual s32 func_v3();

@@ -1034,7 +1034,6 @@ s32 func_02003ce0(Unk02003260A *a);
 s32 func_02003d00(void);
 s32 func_02003d04(Unk02003260A *a, u32 b, s32 c);
 void func_02003d4c(Unk02003260A *a, s32 b);
-s32 func_02003d78(Unk02003260A *a);
 s32 func_02003e48(Unk02003260A *a);
 
 // callees without a header yet

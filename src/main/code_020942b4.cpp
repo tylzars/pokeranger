@@ -47,7 +47,7 @@ s32 Unk02092d04::vfunc_54() {
                 return 6;
         }
     }
-    return func_02003d78((Unk02003260A *) this);
+    return ((UnkStruct_0200568c *) this)->UnkStruct_0200568c::func_02003d78();
 }
 
 s32 Unk02092d04::vfunc_55() {

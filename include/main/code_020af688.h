@@ -55,8 +55,6 @@ void func_020afdf0(UnkStruct_020b0264 *a);
 void func_020b0018(UnkStruct_020b0264 *a);
 void func_020b003c(UnkStruct_020b0264 *a);
 s32 func_020b024c(UnkStruct_020b0264 *a);
-UnkStruct_020b0264 *func_020b0264(UnkStruct_020b0264 *a);
-UnkStruct_020b0264 *func_020b02e4(UnkStruct_020b0264 *a);
 Unk02003260A *func_020b0364(Unk02003260A *a, Unk02040018R *b, Unk02003260C *c, Unk02003260A *d);
 Unk020f4fc8 *func_020b0820(Unk020f4fc8 *a);
 Unk020f4fc8 *func_020b0838(Unk020f4fc8 *a);

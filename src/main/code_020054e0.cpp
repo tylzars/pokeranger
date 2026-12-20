@@ -1,4 +1,5 @@
 #include "main/code_020054e0.h"
+#include "main/code_02002398.h"
 #include "main/code_02064420.h"
 #include "main/code_02064440.h"
 #include "main/code_02064478.h"
@@ -11,9 +12,9 @@ s32 func_02005688() {
     return 1;
 }
 
-s32 func_02005668(Unk02003260A *a) {
-    if (a->mUnk_464 != 0) {
-        return ((Unk02012ef4B *) a->mUnk_464)->vfunc_14();
+s32 UnkStruct_0200568c::func_02005668() {
+    if (mUnk_464 != 0) {
+        return ((Unk02012ef4B *) mUnk_464)->vfunc_14();
     }
     return 1;
 }

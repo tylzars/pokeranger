@@ -276,8 +276,8 @@ void func_02006c08(UnkStruct_0200568c *a) {
                 break;
 
             case 5: {
-                Unk020b60f8 *o = func_02006fb8(&a->mUnk_008);
-                Unk02007048B *g = a->mUnk_008.mUnk_30;
+                Unk020b60f8 *o = func_02006fb8((Unk02006fb8 *) ((u8 *) a + 8));
+                Unk02007048B *g = a->mUnk_30;
                 u16 *d = (u16 *) (*((u32 *) (&g->mUnk_0c->mUnk_00)) + r->mUnk_01 * 32);
                 u32 j;
                 for (j = 0; j < 16; j++) {

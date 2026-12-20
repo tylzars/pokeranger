@@ -24,14 +24,14 @@ s32 func_02003e48(Unk02003260A *a) {
     return 0;
 }
 
-s32 func_02003d78(Unk02003260A *a) {
+s32 UnkStruct_0200568c::func_02003d78() {
     u32 f;
-    if (func_02003e48(a) != 0) {
-        if ((a->mUnk_418 & 0x400000) != 0) {
+    if (func_02003e48((Unk02003260A *) this) != 0) {
+        if ((mUnk_418 & 0x400000) != 0) {
             return 7;
         }
-        if (a->vfunc_dc() != 0) {
-            f = a->mUnk_418;
+        if (func_0200240c() != 0) {
+            f = mUnk_418;
             if ((f & 0x4000000) != 0) {
                 return 2;
             }
@@ -44,19 +44,19 @@ s32 func_02003d78(Unk02003260A *a) {
             if ((f & 0x20000000) != 0) {
                 return 5;
             }
-            if (a->vfunc_08() == 1) {
+            if (func_02002290() == 1) {
                 return 1;
             }
-            if (a->vfunc_08() == 2) {
+            if (func_02002290() == 2) {
                 return 2;
             }
-            if (a->vfunc_08() == 4) {
+            if (func_02002290() == 4) {
                 return 4;
             }
-            if (a->vfunc_08() == 3) {
+            if (func_02002290() == 3) {
                 return 3;
             }
-            if (a->vfunc_08() == 5) {
+            if (func_02002290() == 5) {
                 return 5;
             }
         }

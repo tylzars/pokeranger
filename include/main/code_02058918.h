@@ -5,6 +5,8 @@
 #include "main/code_02002398.h"
 
 struct Unk02003260A;
+struct Unk02003260C;
+struct Unk02040018R;
 struct Unk02005450B;
 class Unk02040018E;
 struct Unk020519ccB;
@@ -51,7 +53,7 @@ void func_02059d7c(Unk02059db8E *a);
 
 class UnkStruct_020b0264 : public UnkStruct_0200568c {
 public:
-    UnkStruct_020b0264();
+    UnkStruct_020b0264(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d);
     virtual ~UnkStruct_020b0264();
     virtual s32 func_02002290();
     virtual s32 func_020022a4();

@@ -190,7 +190,7 @@ s32 func_0201abe4(Unk020f18b4 *a, UnkStruct_0200568c *b) {
             if (e->mUnk_06 == 0) {
                 continue;
             }
-            t = b->mUnk_2f8 != 0 ? b->mUnk_2f8->mUnk_08 : z0;
+            t = b->UnkStruct_020e421c::mUnk_00 != 0 ? b->UnkStruct_020e421c::mUnk_00->mUnk_08 : z0;
             if (e->mUnk_04 != 0 && e->mUnk_04 != t) {
                 continue;
             }
@@ -244,7 +244,7 @@ s32 func_0201aa88(Unk020f18b4 *a, UnkStruct_0200568c *b) {
             if (e->mUnk_0a == 0) {
                 continue;
             }
-            t = b->mUnk_2f8 != 0 ? b->mUnk_2f8->mUnk_08 : z0;
+            t = b->UnkStruct_020e421c::mUnk_00 != 0 ? b->UnkStruct_020e421c::mUnk_00->mUnk_08 : z0;
             if (e->mUnk_04 != 0 && e->mUnk_04 != t) {
                 continue;
             }
