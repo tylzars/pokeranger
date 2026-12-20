@@ -5474,7 +5474,7 @@ extern Unk020f18cc *data_020f18cc;
 typedef struct Unk020f18d4 Unk020f18d4;
 extern Unk020f18d4 *data_020f18d4;
 
-typedef struct Unk020f18d8 Unk020f18d8;
+class Unk020f18d8 : public UnkStruct_0201e8d0B {};
 extern Unk020f18d8 *data_020f18d8;
 
 typedef struct Unk020f18dc Unk020f18dc;

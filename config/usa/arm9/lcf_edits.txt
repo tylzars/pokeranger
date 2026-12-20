@@ -5840,3 +5840,6 @@ alias func_ov005_020fb3e8 _ZN18UnkStruct_020fb264C1ERK12Unk020737c8D 0
 alias func_ov005_020fb6c4 _ZN18UnkStruct_020fa3a07func_v4Ev 0
 alias func_ov005_020fb6dc _ZN18UnkStruct_020fa3a07func_v5Ev 0
 alias func_ov005_020fb6e4 _ZN18UnkStruct_020fa3a08func_v26Ev 0
+
+alias func_ov008_020fae88 _ZN18UnkStruct_020fae88D0Ev 0
+alias func_ov008_020fafa8 _ZN18UnkStruct_020fae88D1Ev 0
