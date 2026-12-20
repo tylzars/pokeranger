@@ -18,7 +18,7 @@
 
 #pragma thumb on
 
-s32 UnkStruct_020fc498::func_ov014_020fa744(s32 a, s32 b) {
+UnkStruct_0201e8d0B *UnkStruct_020fc498::func_ov014_020fa744(s32 a, s32 b) {
     s32 i;
     s32 m;
     s32 n;
@@ -211,7 +211,7 @@ s32 UnkStruct_020fc498::func_ov014_020fa744(s32 a, s32 b) {
         case 6:
             if (func_02020278(this) != 0) {
                 if (func_0202025c(this) != 0) {
-                    return (s32) data_020f18f8;
+                    return data_020f18f8;
                 }
             }
             break;

@@ -5492,7 +5492,7 @@ extern Unk020f18ec *data_020f18ec;
 typedef struct Unk020f18f4 Unk020f18f4;
 extern Unk020f18f4 *data_020f18f4;
 
-typedef struct Unk020f18f8 Unk020f18f8;
+class Unk020f18f8 : public UnkStruct_0201e8d0B {};
 extern Unk020f18f8 *data_020f18f8;
 
 extern UnkStruct_0201e8d0B *data_020f18fc;

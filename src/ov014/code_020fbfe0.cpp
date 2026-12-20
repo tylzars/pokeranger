@@ -6,13 +6,13 @@
 
 #pragma thumb on
 void UnkStruct_020fc498::func_ov014_020fbfe0() {
-    func_0202b708(&mUnk_9b10, mUnk_9b8c, 2, 0, 0);
+    func_0202b708((Unk0202ba08 *) &mUnk_9b10, mUnk_9b8c, 2, 0, 0);
     reg_G2_BG2OFS = 0;
     func_ov014_020fb494(func_02097f74(data_020f474c, 18, mUnk_9c2c[mUnk_9c8c].mUnk_04));
 }
 
 void UnkStruct_020fc498::func_ov014_020fc03c() {
-    func_0202b708(&mUnk_9b10, mUnk_9b88, 2, 0, 0);
+    func_0202b708((Unk0202ba08 *) &mUnk_9b10, mUnk_9b88, 2, 0, 0);
     if (data_020f18ac->mUnk_0001 == 0) {
         reg_G2_BG2OFS = 212;
     } else {

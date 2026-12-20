@@ -18,7 +18,7 @@ void UnkStruct_020fc498::func_ov014_020fa3a0(signed char a) {
     mUnk_9c84 = -1;
 }
 
-s32 UnkStruct_020fc498::func_ov014_020fa3c0() {
+UnkStruct_0201e8d0B *UnkStruct_020fc498::func_ov014_020fa3c0() {
     s32 p;
     s32 q;
     switch (mUnk_9c8a) {
@@ -66,7 +66,7 @@ s32 UnkStruct_020fc498::func_ov014_020fa3c0() {
     return 0;
 }
 
-s32 UnkStruct_020fc498::func_ov014_020fa50c() {
+UnkStruct_0201e8d0B *UnkStruct_020fc498::func_ov014_020fa50c() {
     s32 p;
     s32 q;
     switch (mUnk_9c8a) {
@@ -110,7 +110,7 @@ s32 UnkStruct_020fc498::func_ov014_020fa50c() {
     return 0;
 }
 
-s32 UnkStruct_020fc498::func_ov014_020fa628() {
+UnkStruct_0201e8d0B *UnkStruct_020fc498::func_ov014_020fa628() {
     s32 p;
     s32 q;
     switch (mUnk_9c8a) {
