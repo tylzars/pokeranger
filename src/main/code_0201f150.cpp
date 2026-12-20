@@ -63,14 +63,12 @@ UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
     }
 }
 
-UnkStruct_0201f360 *func_0201f3a4(UnkStruct_0201f360 *a) {
-    func_0201f134((Unk0201f034 *) ((u8 *) a + 8));
-    *(void **) a = data_020e5454;
-    *(s32 *) ((u8 *) a + 4) = -0x10000;
-    func_02020474(a);
-    *(void **) a = data_020e562c;
-    return a;
+inline UnkStruct_020e5454::UnkStruct_020e5454() {
+    mUnk_04 = -0x10000;
+    func_02020474(this);
 }
+
+UnkStruct_0201f360::UnkStruct_0201f360() {}
 
 UnkStruct_0201f360::~UnkStruct_0201f360() {}
 

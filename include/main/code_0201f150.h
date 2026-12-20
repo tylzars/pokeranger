@@ -63,7 +63,6 @@ extern u8 data_020e5454[];
 void func_0201f150(Unk0201f158 *a, void *b);
 void func_0201f158(Unk0201f158 *a, void *b);
 void func_0201f15c(Unk0201f158 *a);
-UnkStruct_0201f360 *func_0201f3a4(UnkStruct_0201f360 *a);
 UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a);
 s32 func_0201f4e8();
 s32 func_0201f500();
