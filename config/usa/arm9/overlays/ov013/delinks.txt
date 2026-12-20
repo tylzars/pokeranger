@@ -181,16 +181,24 @@ src/ov013/code_02105a88.cpp:
     .text       start:0x02105a88 end:0x02105adc
 
 // provisional: file name and boundaries
+src/ov013/code_02105b1c.cpp:
+    .text       start:0x02105b1c end:0x02105d88
+
+// provisional: file name and boundaries
 src/ov013/code_02105d88.cpp:
     .text       start:0x02105d88 end:0x02105e58
+
+// provisional: file name and boundaries
+src/ov013/code_02105e58.cpp:
+    .text       start:0x02105e58 end:0x02105ef4
 
 // provisional: file name and boundaries
 src/ov013/code_02105ef4.cpp:
     .text       start:0x02105ef4 end:0x02105f34
 
 // provisional: file name and boundaries
-src/ov013/code_02106050.cpp:
-    .text       start:0x02106050 end:0x02106090
+src/ov013/code_02105f34.cpp:
+    .text       start:0x02105f34 end:0x02106228
 
 // provisional: file name and boundaries
 src/ov013/code_02106228.cpp:
@@ -205,17 +213,37 @@ src/ov013/code_02106840.cpp:
     .text       start:0x02106840 end:0x0210685c
 
 // provisional: file name and boundaries
+src/ov013/code_0210685c.cpp:
+    .text       start:0x0210685c end:0x02106a00
+
+// provisional: file name and boundaries
 src/ov013/code_02106a00.cpp:
     .text       start:0x02106a00 end:0x02106a30
+
+// provisional: file name and boundaries
+src/ov013/code_02106a30.cpp:
+    .text       start:0x02106a30 end:0x02106b00
 
 // provisional: file name and boundaries
 src/ov013/code_02106b00.cpp:
     .text       start:0x02106b00 end:0x02106b24
 
 // provisional: file name and boundaries
+src/ov013/code_02106b24.cpp:
+    .text       start:0x02106b24 end:0x02106bc0
+
+// provisional: file name and boundaries
 src/ov013/code_02106bc0.cpp:
     .text       start:0x02106bc0 end:0x02106be8
 
 // provisional: file name and boundaries
+src/ov013/code_02106be8.cpp:
+    .text       start:0x02106be8 end:0x02106eb8
+
+// provisional: file name and boundaries
 src/ov013/code_02106eb8.cpp:
     .text       start:0x02106eb8 end:0x02106ed4
+
+// provisional: file name and boundaries
+src/ov013/code_02106ed4.cpp:
+    .text       start:0x02106ed4 end:0x0210702c
