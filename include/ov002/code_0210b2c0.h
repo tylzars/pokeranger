@@ -285,7 +285,7 @@ public:
     virtual s32 func_v35(s32 a);
     virtual void func_v36(s32 a, s32 b);
     virtual s32 func_v37(s32 a);
-    virtual s32 func_v38(s32 a, s32 b);
+    virtual s32 func_v38(s32 a, Unk02003260A *b);
     virtual s32 func_v39(s32 a);
     virtual s32 func_v40(s32 a);
     virtual s32 func_v41(s32 a);

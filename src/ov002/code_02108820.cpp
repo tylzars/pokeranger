@@ -32,6 +32,8 @@
 #include "main/code_020b1218.h"
 #include "main/code_020b12fc.h"
 #include "main/code_020b132c.h"
+#include "ov002/code_021098f0.h"
+#include "ov002/code_02109f14.h"
 
 s32 func_ov002_02108820(s32 a) {
     if (a == 0x3f) {

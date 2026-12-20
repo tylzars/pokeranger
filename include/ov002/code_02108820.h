@@ -31,7 +31,7 @@ public:
     virtual void vfunc_00();
     virtual void vfunc_04();
     virtual void vfunc_08();
-    virtual Unk02003260A *vfunc_0c();
+    virtual class UnkStruct_02007bc4 *vfunc_0c();
 };
 
 s32 func_ov002_02108fe0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
@@ -43,7 +43,6 @@ struct Unk02108820C {
 };
 
 s32 func_ov002_02109194(UnkStruct_0210b9d8 *a, s32 b, Unk02108820C *c, Unk02108820B *d);
-s32 func_ov002_02109f14(UnkStruct_0210b9d8 *a, s32 b, Unk02108820C *c, Unk02108820B *d);
 s32 func_ov002_021092a0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
 s32 func_ov002_02109314(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
 s32 func_ov002_02109318(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
@@ -55,4 +54,3 @@ s32 func_ov002_021094b8(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
 s32 func_ov002_021094d4(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
 s32 func_ov002_0210955c(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
 s32 func_ov002_02109684(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_021098f0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);

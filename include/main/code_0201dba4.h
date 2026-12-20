@@ -5,6 +5,7 @@
 #include "main/code_02029640.h"
 
 struct Unk0201e754;
+struct Unk02003260A;
 struct Unk0201f034;
 struct Unk020f1984;
 struct Unk020f4fbcB;
@@ -145,7 +146,7 @@ public:
     virtual s32 func_v35(s32 a);
     virtual void func_v36(s32 a, s32 b);
     virtual s32 func_v37(s32 a);
-    virtual s32 func_v38(s32 a, s32 b);
+    virtual s32 func_v38(s32 a, Unk02003260A *b);
     virtual s32 func_v39(s32 a);
     virtual s32 func_v40(s32 a);
     virtual s32 func_v41(s32 a);
@@ -274,7 +275,7 @@ public:
     virtual s32 func_v35(s32 a);
     virtual void func_v36(s32 a, s32 b);
     virtual s32 func_v37(s32 a);
-    virtual s32 func_v38(s32 a, s32 b);
+    virtual s32 func_v38(s32 a, Unk02003260A *b);
     virtual s32 func_v39(s32 a);
     virtual s32 func_v40(s32 a);
     virtual s32 func_v41(s32 a);
