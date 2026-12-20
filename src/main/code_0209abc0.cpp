@@ -9,6 +9,12 @@
 #include "main/code_02003260.h"
 #include "main/code_020ad118.h"
 #include "main/code_020b20e8.h"
+#include "main/code_020b5214.h"
+#include "main/code_020147d4.h"
+#include "main/code_02088c34.h"
+#include "main/code_02097ef0.h"
+#include "main/code_0209a708.h"
+#include "main/code_02085d20.h"
 
 #pragma thumb on
 

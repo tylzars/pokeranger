@@ -1,9 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_0208fc40.h"
-#include "main/code_0208e818.h"
+
+struct Unk020295fc;
+struct Unk0207e554D;
+class Unk0208fc40;
+class UnkStruct_0208e818;
 
 extern void *data_020eb848[];
 extern void *data_020e8fec[];

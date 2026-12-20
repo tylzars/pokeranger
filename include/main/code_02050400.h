@@ -1,24 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "itcm/code_01ffb4f0.h"
-#include "main/unk_types.h"
-#include "main/code_020519cc.h"
-#include "main/code_02003260.h"
-#include "main/code_020346f0.h"
-#include "main/code_02096248.h"
-#include "main/code_02065784.h"
-#include "main/code_02058918.h"
-#include "main/code_02065244.h"
-#include "main/code_020657c4.h"
-#include "main/code_02053f70.h"
-#include "main/code_0206bfb4.h"
-#include "main/code_0205e7f4.h"
-#include "main/code_0205f2c4.h"
-#include "main/code_02058870.h"
-#include "main/code_020904dc.h"
-#include "main/code_02090d04.h"
-#include "main/code_020af688.h"
+
+class Unk02003260F;
 
 // Declared here until the code that defines them is added.
 void func_02047d24(Vec3 *a, Unk02003260F *b, Vec3 *c);

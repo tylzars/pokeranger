@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
+
+class Unk020f4724B;
+class UnkStruct_02071058;
 
 Unk020f4724B *func_0208c954(Unk020f4724B *a, s32 *b);
 void func_0208c9d4(UnkStruct_02071058 *a, s32 b);

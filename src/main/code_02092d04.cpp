@@ -12,6 +12,18 @@
 #include "main/code_020950cc.h"
 #include "main/code_020951d8.h"
 #include "main/code_02007818.h"
+#include "main/code_02002e6c.h"
+#include "main/code_02005450.h"
+#include "main/code_02006dbc.h"
+#include "main/code_020147d4.h"
+#include "main/code_02040018.h"
+#include "main/code_02044bd4.h"
+#include "main/code_0204efa8.h"
+#include "main/code_02059db8.h"
+#include "main/code_020701e4.h"
+#include "main/code_02003e88.h"
+#include "main/code_0204307c.h"
+#include "main/code_020438f4.h"
 
 #pragma thumb off
 

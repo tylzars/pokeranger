@@ -1,7 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "ov001/unk_types.h"
+
+struct Unk020fb59cC;
+class Unk020fb6ccB;
+class UnkStruct_020fb59c;
+class UnkStruct_020fb6ccC;
 
 void func_ov001_020fd6c8(s32 a, s16 b, s16 c);
 void func_ov001_020fd744(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);

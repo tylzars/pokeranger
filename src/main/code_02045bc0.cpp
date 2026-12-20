@@ -5,6 +5,9 @@
 #include "main/code_02045000.h"
 #include "main/code_02046000.h"
 #include "main/unk_020dd000.h"
+#include "main/code_020194b0.h"
+#include "main/code_020147d4.h"
+#include "main/code_02046e3c.h"
 
 #pragma thumb off
 

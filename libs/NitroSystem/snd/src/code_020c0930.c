@@ -1,7 +1,8 @@
 #include "code_020c0930.h"
 #include "code_020c08a8.h"
 #include "code_020c0d4c.h"
-#include "main/unk_c_types.h"
+#include "code_020bf8c4.h"
+#include "code_020c0380.h"
 
 extern NNSFndList data_020f630c;
 

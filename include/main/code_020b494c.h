@@ -1,11 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02053f40.h"
-#include "code_020c3de4.h"
-#include "code_020c1504.h"
-#include "code_020c7ce8.h"
+
+class UnkStruct_020b4d5c;
 
 struct Unk020b4998 {
     /* 00 */ u8 pad_00[0x80];
@@ -33,3 +30,5 @@ void func_020b4988(s32 a);
 void func_020b4998(Unk020b4998 *a);
 void func_020b49e0(UnkStruct_020b4d5c *a, Vec3 *b);
 void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, Unk020b4a14 *h);
+
+extern s32 data_020f5000;

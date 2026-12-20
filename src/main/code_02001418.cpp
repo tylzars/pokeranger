@@ -4,6 +4,18 @@
 #include "main/code_020346f0.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
+#include "touch_panel_sampling.h"
+#include "main/code_02001184.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02092d04.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_020b27dc.h"
+#include "main/code_02007bc4.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_0201f8d4.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 

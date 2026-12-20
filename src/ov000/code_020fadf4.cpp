@@ -25,6 +25,16 @@
 #include "code_020c833c.h"
 #include "code_020c39b8.h"
 #include "registers.h"
+#include "main/code_0209a3a8.h"
+#include "ov000/code_020fcc28.h"
+#include "ov000/code_020fb98c.h"
+#include "ov000/code_020fc400.h"
+#include "ov000/code_020fda54.h"
+#include "main/code_02097160.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02001418.h"
+#include "main/code_02085d20.h"
 
 #pragma thumb on
 

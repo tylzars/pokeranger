@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_c_types.h"
-#include "main/unk_types.h"
 
 typedef struct Unk020f9f74 {
     /* 00 */ u8 pad_00[0x1c];
@@ -19,5 +17,4 @@ extern "C" s32 func_020c6d70(void *a);
 extern "C" void func_020c6ea4(void *a);
 extern "C" void func_020c6e34(void *a);
 extern "C" void func_020d2c34(s32 a);
-
 s32 func_020d5614(s32 a);

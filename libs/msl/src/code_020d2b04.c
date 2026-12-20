@@ -3,9 +3,8 @@
 #include "code_020c6d70.h"
 #include "code_020c6e34.h"
 #include "code_020c6ea4.h"
-#include "main/unk_c_types.h"
+#include "code_020c615c.h"
 
-extern Unk020f699c data_020f699c;
 extern Unk020f9f98 data_020f9f98[];
 extern s32 data_020f9f74;
 extern s32 data_020f9e48;

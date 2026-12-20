@@ -3,6 +3,9 @@
 #include "main/code_020a2fb4.h"
 #include "matrix_2x2_identity.h"
 #include "registers.h"
+#include "main/code_02053f70.h"
+#include "main/code_0206672c.h"
+#include "itcm/code_01ffece4.h"
 
 #pragma thumb off
 

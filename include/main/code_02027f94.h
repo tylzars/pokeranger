@@ -4,7 +4,6 @@
 
 class Unk02022808M;
 class Unk02022808N;
-#include "main/unk_types.h"
 
 extern u8 data_020e636c[];
 extern u8 data_020e639c[];

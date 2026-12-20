@@ -9,7 +9,6 @@
 #include "code_020bf99c.h"
 #include "code_020bf9d8.h"
 #include "code_020cbb2c.h"
-#include "main/unk_c_types.h"
 
 BOOL func_020bf9e8(NNSSndStrmPlayer *a, u32 b) {
     Unk020f5a6cF c;

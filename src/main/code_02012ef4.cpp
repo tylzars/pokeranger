@@ -29,6 +29,13 @@
 #include "main/code_02002970.h"
 #include "main/code_02006e80.h"
 #include "main/code_0200db4c.h"
+#include "main/code_0203f27c.h"
+#include "main/code_02044bd4.h"
+#include "main/code_0204efa8.h"
+#include "main/code_0201a654.h"
+#include "main/code_02047acc.h"
+#include "main/code_0201c424.h"
+#include "main/code_02003e88.h"
 
 extern u8 data_020e4e20[];
 extern u8 data_020e4fc4[];

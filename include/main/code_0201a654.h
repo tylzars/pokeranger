@@ -1,13 +1,16 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_0201a5c8.h"
-#include "main/code_020147d4.h"
-#include "main/code_0201b174.h"
 #include "main/code_0201c184.h"
-#include "main/code_02003260.h"
-#include "main/code_02092d04.h"
+
+struct Unk02003260A;
+struct Unk02014c24;
+struct Unk02014c24M;
+struct Unk0201a5c8;
+struct Unk0201b174;
+struct Unk02092d04;
+struct Unk020f18b4B;
+class UnkStruct_0200568c;
 
 struct Unk0201a654A {
     /* 0x00 */ u8 mUnk_00[32];
@@ -67,6 +70,25 @@ void func_0201a74c(Unk02014c24M *a);
 s32 func_0201a764(s64 a);
 s32 func_0201a788(s64 a);
 s32 func_0201a7b0(s64 a);
+
+typedef struct Unk020f18b4 {
+    /* 000 */ s16 mUnk_000;
+    /* 002 */ s16 mUnk_002;
+    /* 004 */ u32 mUnk_004[1];
+    /* 008 */ u8 pad_008[0x7c];
+    /* 084 */ u32 mUnk_084[1][32];
+    /* 104 */ u8 pad_104[0x30];
+    /* 134 */ Unk020f18b4B *mUnk_134;
+    /* 138 */ u8 pad_138[0xc];
+    /* 144 */ u8 *mUnk_144;
+    /* 148 */ u8 pad_148[0x4];
+    /* 14c */ void *mUnk_14c;
+    /* 150 */ void *mUnk_150;
+    /* 154 */ void *mUnk_154;
+    /* 158 */ void *mUnk_158;
+    /* 15c */ void *mUnk_15c;
+} Unk020f18b4;
+
 void func_0201a7d8(Unk020f18b4 *a);
 s32 func_0201a8a8(Unk020f18b4 *a, s32 b, s32 c, s32 d);
 s32 func_0201a904(Unk020f18b4 *a, s32 b, s32 c, u8 *d, u8 *e, u8 *f);

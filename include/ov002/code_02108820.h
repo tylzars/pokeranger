@@ -1,8 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02007bc4.h"
-#include "ov002/code_020fb90c.h"
+
+struct Unk02003260A;
+struct Unk02003260C;
+struct Unk020fb90c;
+class UnkStruct_020346f0;
+class UnkStruct_0210b9d8;
 
 s32 func_ov002_02108820(s32 a);
 s32 func_ov002_02108898(s32 a);
@@ -20,8 +24,23 @@ void func_ov002_02108cdc(s32 a, Vec3 *b);
 void func_ov002_02108d70(s32 a, Unk02003260A *b);
 void func_ov002_02108e14(Unk020fb90c *a, s32 b);
 void func_ov002_02108e3c(Unk020fb90c *a, u32 b);
+
+class Unk02108820B {
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual Unk02003260A *vfunc_0c();
+};
+
 s32 func_ov002_02108fe0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
 s32 func_ov002_021090c4(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
+
+struct Unk02108820C {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
 s32 func_ov002_02109194(UnkStruct_0210b9d8 *a, s32 b, Unk02108820C *c, Unk02108820B *d);
 s32 func_ov002_02109f14(UnkStruct_0210b9d8 *a, s32 b, Unk02108820C *c, Unk02108820B *d);
 s32 func_ov002_021092a0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);

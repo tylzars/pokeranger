@@ -7,8 +7,8 @@
 #include "main/code_020687d0.h"
 #include "main/code_02067a20.h"
 #include "main/code_02003260.h"
-#include "main/unk_types.h"
 #include "fixed_vector_math_4.h"
+#include "main/code_02066ef0.h"
 
 #pragma thumb off
 

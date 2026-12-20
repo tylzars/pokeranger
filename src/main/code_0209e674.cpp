@@ -24,6 +24,21 @@
 #include "main/code_02017b34.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02040018.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_0206facc.h"
+#include "main/code_02092d04.h"
+#include "main/code_0201a654.h"
+#include "main/code_0207018c.h"
+#include "main/code_02047c6c.h"
+#include "main/code_0209af3c.h"
+#include "main/code_02097ef0.h"
+#include "main/code_0209a708.h"
+#include "main/code_02001afc.h"
+#include "main/code_02003e88.h"
+#include "main/code_02002708.h"
+#include "main/code_0209abc0.h"
+#include "main/code_020a410c.h"
 
 #pragma thumb on
 

@@ -23,6 +23,7 @@
 #include "code_020d3510.h"
 #include "file_archive_access_7.h"
 #include "registers.h"
+#include "main/code_020a2fb4.h"
 
 static inline s32 func_ov010_020fa54c_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;

@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02064648.h"
+
+class UnkStruct_02064648;
 
 UnkStruct_02064648 *func_02064494();
+
+extern s32 data_020f4580;

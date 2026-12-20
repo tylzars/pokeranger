@@ -9,6 +9,8 @@
 #include "main/code_020646b4.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
+#include "main/code_02096248.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb off
 

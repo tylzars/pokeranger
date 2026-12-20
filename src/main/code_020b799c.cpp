@@ -1,4 +1,8 @@
 #include "main/code_020b799c.h"
+#include "code_020bc990.h"
+#include "main/code_02001184.h"
+#include "main/code_020b7ac8.h"
+#include "main/code_020b7b9c.h"
 
 #pragma thumb on
 #pragma optimization_level 0

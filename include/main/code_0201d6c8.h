@@ -1,9 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02003e88.h"
-#include "main/code_020296f4.h"
+
+struct Unk02003260A;
+struct Unk02004000;
+class UnkStruct_0201f3d0;
 
 struct Unk0201d6c8A {
     /* 00 */ u8 pad_00[0x4];

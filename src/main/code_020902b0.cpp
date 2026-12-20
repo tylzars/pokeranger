@@ -2,7 +2,6 @@
 #include "main/code_02029ee4.h"
 #include "main/code_02074ad4.h"
 #include "main/code_02020470.h"
-#include "main/unk_types.h"
 
 #pragma thumb on
 

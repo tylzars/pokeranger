@@ -41,6 +41,10 @@
 #include "main/code_020b132c.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#include "main/code_0201a654.h"
+#include "main/code_020b0820.h"
+#include "main/code_020b0a74.h"
+#include "main/code_02003e88.h"
 
 #pragma thumb on
 

@@ -1,5 +1,7 @@
 #include "ov013/code_02106a00.h"
 #include "main/code_020b20b0.h"
+#include "ov013/code_02106be8.h"
+#include "main/code_020b2bfc.h"
 
 UnkStruct_02106a30::~UnkStruct_02106a30() {
     s32 i;

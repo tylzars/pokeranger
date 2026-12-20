@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct Unk02006dbc;
+
 class UnkStruct_020346f0;
 struct Unk02007048;
 

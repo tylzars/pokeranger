@@ -12,7 +12,6 @@
 #include "callees_020ca000.h"
 #include "cpu_copy_fill_2.h"
 
-extern Unk020f88cc data_020f88cc;
 
 extern FSArchive *arc_list;
 

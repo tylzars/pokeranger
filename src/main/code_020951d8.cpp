@@ -13,6 +13,9 @@
 #include "main/code_02048acc.h"
 #include "main/code_02003260.h"
 #include "main/code_020075cc.h"
+#include "main/code_02040018.h"
+#include "main/code_020519cc.h"
+#include "main/code_02007bc4.h"
 
 #pragma thumb on
 

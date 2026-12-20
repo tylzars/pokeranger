@@ -4,6 +4,8 @@
 #include "main/code_0209b7a8.h"
 #include "main/code_020569d0.h"
 #include "card_backup_identify_and_requests.h"
+#include "main/code_020b3b5c.h"
+#include "main/code_02000b88.h"
 
 #pragma thumb on
 

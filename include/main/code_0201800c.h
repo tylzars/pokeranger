@@ -2,13 +2,9 @@
 
 #include "types.h"
 #include "main/code_02017a30.h"
-#include "main/unk_types.h"
-#include "main/code_0201a5c8.h"
-#include "main/code_020346f0.h"
-#include "main/code_02018000.h"
-#include "main/code_020147d4.h"
-#include "main/code_02017a30.h"
-#include "main/code_0201dba4.h"
+
+struct Unk02014c24;
+struct Unk020f18ac;
 
 struct Unk0201802cA {
     /* 0x00 */ s32 mUnk_00;
@@ -89,5 +85,3 @@ void func_02018188(Unk020f18ac *a);
 void func_02018260(Unk02017a30 *a);
 void func_02018280(Unk02017a30 *a);
 void func_020182c8(Unk02017a30 *a, Unk02014c24 *b);
-
-// Declared here until the code that defines them is added.

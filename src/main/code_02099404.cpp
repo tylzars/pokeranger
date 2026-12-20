@@ -8,6 +8,15 @@
 #include "main/code_0201c21c.h"
 #include "main/code_02003260.h"
 #include "main/code_02019218.h"
+#include "main/code_02099bd8.h"
+#include "main/code_020147d4.h"
+#include "main/code_02097ef0.h"
+#include "main/code_0209a708.h"
+#include "main/code_02098ad4.h"
+#include "main/code_02099cc0.h"
+#include "main/code_02099ea4.h"
+#include "main/code_020a56a0.h"
+#include "main/code_020a604c.h"
 
 #pragma thumb on
 

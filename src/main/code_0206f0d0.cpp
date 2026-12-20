@@ -10,6 +10,7 @@
 #include "main/code_020dac8c.h"
 #include "fixed_vector_math.h"
 #include "file_archive_access_7.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

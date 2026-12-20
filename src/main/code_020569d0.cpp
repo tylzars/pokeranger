@@ -7,6 +7,7 @@
 #include "main/code_02003260.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

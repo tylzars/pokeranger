@@ -1,7 +1,10 @@
 #include "main/code_02047acc.h"
-#include "main/unk_types.h"
 #include "main/code_02003260.h"
 #include "main/code_020b132c.h"
+#include "main/code_0201a654.h"
+#include "main/code_02012ef4.h"
+#include "main/code_0201c424.h"
+#include "main/code_02003e88.h"
 
 #pragma thumb off
 

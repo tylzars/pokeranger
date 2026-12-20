@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_0209b118.h"
+
+struct Unk0209b118;
+struct Unk020f475c;
 
 class Unk02002708B {
 public:
@@ -17,3 +18,5 @@ struct Unk02002708 {
 };
 
 void func_02002708(void *a, Unk02002708 *b);
+
+extern Unk020f475c *data_020f475c;

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02013eb4.h"
+#include "main/code_02002970.h"
 
 struct Unk0201233cE {
     UnkStruct_02002970 mUnk_00[2];

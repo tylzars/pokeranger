@@ -5,6 +5,10 @@
 #include "main/code_020b6714.h"
 #include "main/code_02001afc.h"
 #include "code_020c5034.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
+#include "main/code_0208fc40.h"
+#include "main/code_02096610.h"
 
 // non-matching: frame, pool, regs, order: the parameter at +0x6 in r6 vs str r1 to sp #8; the parameter at +0x8 at sp
 // #8 vs sp #12; the pointer at +0x28 spilled to sp #16 vs held in r7; the register at +0x30: r7 vs r6

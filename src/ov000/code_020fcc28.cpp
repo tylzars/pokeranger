@@ -7,13 +7,11 @@
 #include "main/code_020a604c.h"
 #include "main/code_020346f0.h"
 #include "registers.h"
+#include "main/code_0201dba4.h"
+#include "main/code_0201f8d4.h"
 
-extern u8 data_ov000_02100fc4[];
-extern u8 data_ov000_02101008[];
 extern u8 data_ov000_021017f0[];
-extern u8 data_ov000_021017fc[];
 extern u8 data_ov000_02101814[];
-extern u8 data_ov000_02101820[];
 extern u8 data_ov000_02101824[];
 extern u8 data_ov000_02101838[];
 extern u8 data_ov000_0210184c[];
@@ -56,34 +54,6 @@ extern u8 data_ov000_02101b9c[];
 extern u8 data_ov000_02101bb0[];
 extern u8 data_ov000_02101bc4[];
 extern u8 data_ov000_02101bdc[];
-extern u8 data_ov000_02101bf4[];
-extern u8 data_ov000_02101c0c[];
-extern u8 data_ov000_02101c24[];
-extern u8 data_ov000_02101c38[];
-extern u8 data_ov000_02101c4c[];
-extern u8 data_ov000_02101c60[];
-extern u8 data_ov000_02101c74[];
-extern u8 data_ov000_02101c88[];
-extern u8 data_ov000_02101c9c[];
-extern u8 data_ov000_02101cb0[];
-extern u8 data_ov000_02101cc4[];
-extern u8 data_ov000_02101cd8[];
-extern u8 data_ov000_02101cec[];
-extern u8 data_ov000_02101d04[];
-extern u8 data_ov000_02101d1c[];
-extern u8 data_ov000_02101d34[];
-extern u8 data_ov000_02101d4c[];
-extern u8 data_ov000_02101d6c[];
-extern u8 data_ov000_02101d8c[];
-extern u8 data_ov000_02101dac[];
-extern u8 data_ov000_02101dcc[];
-extern u8 data_ov000_02101df0[];
-extern u8 data_ov000_02101e14[];
-extern u8 data_ov000_02101e34[];
-extern u8 data_ov000_02101e54[];
-extern u8 data_ov000_02101e68[];
-extern u8 data_ov000_02101e7c[];
-extern u8 data_ov000_02101e94[];
 
 #pragma thumb on
 

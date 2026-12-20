@@ -10,9 +10,9 @@
 #include "main/code_020b4fb0.h"
 #include "main/code_020b5148.h"
 #include "main/code_020b45b8.h"
-#include "main/unk_types.h"
 #include "code_020cbe2c.h"
 #include "code_020c833c.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

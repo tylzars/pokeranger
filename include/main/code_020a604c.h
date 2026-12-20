@@ -1,8 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_020a7828.h"
+
+struct Unk02003260A;
+struct Unk020f4fb4;
+class UnkStruct_0204774c;
+struct UnkStruct_020a7828;
 
 void func_020a604c(Unk020f4fb4 *a);
 Unk020f4fb4 *func_020a6084(Unk020f4fb4 *a);

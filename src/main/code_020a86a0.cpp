@@ -3,6 +3,15 @@
 #include "main/code_020a8bb4.h"
 #include "main/code_02001650.h"
 #include "main/code_02088c34.h"
+#include "main/code_02074ad4.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_020147d4.h"
+#include "main/code_0207018c.h"
+#include "main/code_0209a708.h"
+#include "main/code_02001afc.h"
+#include "main/code_02070808.h"
+#include "main/code_0209abc0.h"
 
 #pragma thumb on
 

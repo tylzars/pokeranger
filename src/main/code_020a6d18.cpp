@@ -12,6 +12,22 @@
 #include "main/code_02003260G.h"
 #include "main/code_02048acc.h"
 #include "main/code_0201dba4.h"
+#include "main/code_02074ad4.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201b854.h"
+#include "main/code_02092d04.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_02016f20.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_0207018c.h"
+#include "main/code_02007bc4.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02001afc.h"
+#include "main/code_02085d20.h"
+#include "main/code_0209abc0.h"
+#include "main/code_020a604c.h"
 
 #pragma thumb on
 

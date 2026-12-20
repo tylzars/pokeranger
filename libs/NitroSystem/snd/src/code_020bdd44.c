@@ -1,4 +1,5 @@
 #include "code_020bdd44.h"
+#include "code_020bdd28.h"
 
 void func_020bdd6c(Unk020f5a6cF *a) {
     *a = sCurrent->mUnk_78;

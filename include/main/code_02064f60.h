@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
+
+class UnkStruct_02064f60;
 
 extern void *data_020e820c[];
 

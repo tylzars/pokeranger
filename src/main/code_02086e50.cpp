@@ -16,6 +16,14 @@
 #include "main/code_0208ea0c.h"
 #include "main/code_0208ea70.h"
 #include "main/code_0208e6f4.h"
+#include "main/code_0201a654.h"
+#include "main/code_0207208c.h"
+#include "main/code_0208ddd4.h"
+#include "main/code_02001afc.h"
+#include "main/code_02003e88.h"
+#include "main/code_0208eb20.h"
+#include "main/code_020b44a0.h"
+#include "code_020c4954.h"
 
 static inline s32 func_02086e50_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;

@@ -14,6 +14,8 @@
 #include "file_archive_access_7.h"
 #include "code_020cbe2c.h"
 #include "registers.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
 
 void UnkStruct_021033d4::func_ov013_02102ee8(const u8 *a, s16 b, s32 c) {
     Unk020b4f84 u;

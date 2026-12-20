@@ -10,6 +10,10 @@
 #include "main/code_020b6480.h"
 #include "hash_digest_and_scan_match.h"
 #include "cpu_copy_fill_2.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
+#include "ov013/code_02105b1c.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 inline Unk02007048::Unk02007048() {
     func_020b6494((Unk020b6494 *) &mUnk_3c);

@@ -1,9 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_020194b0.h"
-#include "main/code_0201a5c8.h"
+
+struct Unk020194b0;
+struct Unk0201a5c8;
+struct Unk020f18ac;
+struct Unk020f18acB;
 
 struct Unk02014c24;
 
@@ -20,6 +22,7 @@ struct Unk020dd284 {
 };
 
 extern Unk020dd284 data_020dd284[13];
+
 struct Unk020dd264 {
     /* 0x00 */ const u8 *mUnk_00[8];
 };

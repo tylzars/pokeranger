@@ -36,6 +36,23 @@
 #include "main/code_020c4000.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#include "main/code_02084888.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201a654.h"
+#include "main/code_0201dba4.h"
+#include "main/code_020a8bb4.h"
+#include "main/code_0207208c.h"
+#include "main/code_0206facc.h"
+#include "main/code_02097ef0.h"
+#include "main/code_02097f74.h"
+#include "main/code_0209a708.h"
+#include "main/code_020756c4.h"
+#include "main/code_02012ef4.h"
+#include "main/code_02001afc.h"
+#include "main/code_02003e88.h"
+#include "main/code_0208eb20.h"
+#include "main/code_0209abc0.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

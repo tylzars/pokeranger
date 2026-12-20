@@ -1,9 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_020655e0.h"
-#include "main/code_02007010.h"
 
 extern u8 data_020e6af4[];
 extern u8 data_020e6b08[];

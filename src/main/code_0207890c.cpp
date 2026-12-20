@@ -10,6 +10,13 @@
 #include "main/code_02065c30.h"
 #include "main/code_0206b4ac.h"
 #include "main/code_02029ee4.h"
+#include "main/code_02070808.h"
+#include "main/code_02079d88.h"
+#include "main/code_02016f20.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_0201dba4.h"
+#include "main/code_020147d4.h"
 
 #pragma thumb on
 

@@ -1,14 +1,17 @@
 #pragma once
 
 #include "types.h"
-#include "ov002/unk_types.h"
-#include "main/code_02003260.h"
-#include "main/code_020a604c.h"
-#include "main/code_02049e1c.h"
 #include "main/code_0209b244.h"
-#include "main/code_020aef18.h"
 #include "main/code_020a7828.h"
 #include "main/code_0201f150.h"
+
+struct Unk02003260C;
+class UnkStruct_02049e1c;
+class UnkStruct_020519cc;
+
+struct Unk020af558A;
+class UnkStruct_020fae10;
+class UnkStruct_0210b9d8;
 
 struct Unk020fb90cB {
     Unk020fb90cB() {
@@ -95,6 +98,35 @@ struct Unk020fb90cJ {
     }
 
     /* 00 */ s16 mUnk_00;
+};
+
+class Unk0210b9d8C {
+public:
+    virtual void func_v0();
+    virtual void func_v1();
+    virtual void func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
+    virtual void func_v5();
+    virtual void func_v6();
+    virtual void func_v7();
+    virtual void func_v8();
+    virtual void func_v9();
+    virtual void func_v10();
+    virtual void func_v11();
+    virtual void func_v12();
+    virtual void func_v13();
+    virtual void func_v14();
+    virtual void func_v15();
+    virtual void func_v16();
+    virtual void func_v17(s32 a, s32 b);
+};
+
+struct Unk0210b9d8E {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 pad_01[0x3];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ Unk02003260A *mUnk_08;
 };
 
 struct Unk020fb90c {
@@ -358,7 +390,6 @@ struct Unk020fb90c {
 
 s32 func_ov002_02106fb8(UnkStruct_0210b9d8 *a, u8 b);
 s32 func_ov002_02106fc8(UnkStruct_0210b9d8 *a, u8 b);
-
 s32 func_ov002_020fb90c(Unk020fb90c *a);
 s32 func_ov002_0210727c(UnkStruct_0210b9d8 *a, s32 b, Unk02003260C *c);
 s32 func_ov002_021080ac(UnkStruct_0210b9d8 *a, s32 b, s32 c);
@@ -392,7 +423,6 @@ void func_ov002_021000f0(Unk020fb90c *a);
 s32 func_ov002_020fc6e8(Unk020fb90c *a, Unk02003260A *b);
 void func_ov002_020fc738(Unk020fb90c *a, Unk02003260A *b);
 s32 func_ov002_020fc784(Unk020fb90c *a, Unk02003260A *b);
-
 void func_ov002_020fe204(UnkStruct_02049e1c *a);
 void func_ov002_020fe244(UnkStruct_02049e1c *a);
 void func_ov002_020ff76c(s32 a);

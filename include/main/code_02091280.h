@@ -1,11 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02092d04.h"
-#include "main/code_02058084.h"
-#include "main/code_020935ec.h"
-#include "main/code_020951d8.h"
-#include "itcm/code_01ffece4.h"
+
+struct Unk02092d04;
+struct Unk02092d04L;
 
 // Declared here until the code that defines them is added.
 void func_01ffef2c(void *a);
@@ -25,3 +23,13 @@ void func_02091abc(Unk02092d04 *a, Unk02092d04L *b, s32 c);
 void func_02091b6c(Unk02092d04 *a);
 Vec3 func_02091d78(Unk02092d04 *a);
 Unk02092d04L *func_0209202c(Unk02092d04 *a, s32 b, s32 c);
+
+typedef struct Unk020f4734D {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+} Unk020f4734D;
+
+typedef struct Unk020f4734C {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ Unk020f4734D mUnk_04[4];
+} Unk020f4734C;

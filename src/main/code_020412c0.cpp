@@ -1,5 +1,4 @@
 #include "main/code_020412c0.h"
-#include "main/unk_types.h"
 #include "main/code_0203f27c.h"
 #include "main/code_02044ab4.h"
 

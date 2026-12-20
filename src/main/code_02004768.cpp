@@ -14,6 +14,12 @@
 #include "main/code_0206e8f0.h"
 #include "main/code_02056768.h"
 #include "main/code_020b11c4.h"
+#include "main/code_02002e6c.h"
+#include "main/code_02040018.h"
+#include "main/code_020519cc.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_0209b244.h"
+#include "main/code_02002398.h"
 
 #pragma thumb on
 

@@ -6,6 +6,10 @@
 #include "main/code_020b6714.h"
 #include "main/code_02001afc.h"
 #include "code_020c5034.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
+#include "main/code_0208fc40.h"
+#include "main/code_02096610.h"
 
 void UnkStruct_021033d4::func_ov013_021013d0(u32 a) {
     func_02096610(&mUnk_61b8, 10, 2, OFFSET_PTR(u32, this, 0x48b8));

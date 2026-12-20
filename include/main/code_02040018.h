@@ -20,6 +20,8 @@
 #include "main/code_020075cc.h"
 #include "main/code_0206e888.h"
 
+class UnkStruct_0205dbd4;
+
 class Unk02040018C;
 struct Unk02003260A;
 class UnkStruct_020555a8;

@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_02003260G.h"
 
+struct Unk0206549c;
+
 typedef struct Unk0206a318B {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

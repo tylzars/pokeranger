@@ -1,5 +1,7 @@
 #include "ov013/code_02105618.h"
 #include "main/code_02007010.h"
+#include "ov013/code_02105b1c.h"
+#include "ov013/code_0210574c.h"
 
 void UnkStruct_02105784::func_ov013_02105618(s32 a) {
     Vec3 v;

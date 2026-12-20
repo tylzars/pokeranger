@@ -5,11 +5,11 @@
 #include "code_020c5c00.h"
 #include "code_020ca19c.h"
 #include "cpu_copy_fill.h"
+#include "code_020d23c4.h"
 
 extern u16 CTRDGi_Work[2];
 extern s32 data_020f9d64;
 extern s32 data_020f9d68;
-extern s32 data_020f9d6c;
 extern Unk020f9d80 data_020f9d80;
 extern u8 data_020f9d84[];
 void DC_InvalidateRange(void *a, u32 b);

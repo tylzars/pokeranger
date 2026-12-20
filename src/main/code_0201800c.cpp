@@ -5,6 +5,20 @@
 #include "main/code_02019218.h"
 #include "main/code_020147d4.h"
 #include "main/code_02016f20.h"
+#include "main/code_02003260.h"
+#include "main/code_0201b854.h"
+#include "main/code_0201e754.h"
+#include "main/code_020346f0.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02092d04.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_0201a654.h"
+#include "main/code_02007bc4.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02003e88.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 

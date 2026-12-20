@@ -1,4 +1,13 @@
 #include "main/code_020b46fc.h"
+#include "overlay_rom_loader.h"
+#include "code_020cbea0.h"
+#include "code_020cdee0.h"
+#include "code_020c7d94.h"
+#include "code_020ce480.h"
+#include "main/code_02000f90.h"
+#include "main/code_02000b88.h"
+#include "main/code_020b0be8.h"
+#include "code_020cbe54.h"
 
 #pragma thumb on
 #pragma optimization_level 0

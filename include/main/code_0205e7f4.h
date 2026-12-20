@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_020519cc.h"
 #include "main/code_020b63a0.h"
+
+class UnkStruct_020519cc;
 
 struct Unk0205e7f4C {
     /* 00 */ u16 mUnk_00;

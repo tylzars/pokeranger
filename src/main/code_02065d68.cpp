@@ -2,6 +2,11 @@
 #include "interrupt_control_9.h"
 #include "code_020c5b4c.h"
 #include "code_020c2078.h"
+#include "main/code_0201dba4.h"
+#include "main/code_0206672c.h"
+#include "itcm/code_01ffe930.h"
+#include "main/code_02065b34.h"
+#include "main/code_0206634c.h"
 
 #pragma thumb off
 

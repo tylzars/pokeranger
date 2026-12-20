@@ -2,7 +2,6 @@
 #include "code_020c833c.h"
 
 extern u16 gVramBankMasks[13];
-extern u16 gVramLockId;
 s32 OS_GetLockID(void);
 void func_020c80ec(void);
 void func_020c87c4(u32 data, void *destp, u32 size);

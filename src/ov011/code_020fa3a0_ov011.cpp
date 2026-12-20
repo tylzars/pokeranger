@@ -29,6 +29,16 @@
 #include "vram_load_3d_graphics.h"
 #include "file_archive_access_7.h"
 #include "registers.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201b854.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02092d04.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02001afc.h"
 
 inline UnkStruct_020fb6e0::UnkStruct_020fb6e0() {
     mUnk_00 = 0;

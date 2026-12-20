@@ -1,6 +1,22 @@
 #include "main/code_02027124.h"
 #include "main/code_0206450c.h"
 #include "main/code_02020478.h"
+#include "fixed_vector_math.h"
+#include "main/code_020021e8.h"
+#include "main/code_02048acc.h"
+#include "main/code_02022808.h"
+#include "main/code_0206facc.h"
+#include "main/code_0207018c.h"
+#include "main/code_02047c6c.h"
+#include "main/code_0200568c.h"
+#include "main/code_020147d4.h"
+#include "main/code_020070c8.h"
+#include "main/code_02026558.h"
+#include "main/code_02026570.h"
+#include "main/code_02064494.h"
+#include "main/code_020b2bb8.h"
+#include "main/code_020daa10.h"
+#include "code_020d3510.h"
 
 #pragma thumb on
 

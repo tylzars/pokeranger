@@ -8,6 +8,11 @@
 #include "main/code_02001afc.h"
 #include "main/code_0208e8bc.h"
 #include "code_020c5034.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
+#include "main/code_0208fc40.h"
+#include "main/code_0208eac8.h"
+#include "main/code_02096610.h"
 
 void UnkStruct_021033d4::func_ov013_02101260() {
     func_02096610(&mUnk_61b8, 8, 4, OFFSET_PTR(u32, this, 0x48b8));

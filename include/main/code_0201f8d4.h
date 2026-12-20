@@ -1,21 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_0202004c.h"
-#include "main/code_02020388.h"
-#include "main/code_02007558.h"
-#include "main/code_020b5f7c.h"
-#include "main/code_020b5fcc.h"
-#include "main/code_020b63a0.h"
-#include "code_020c3de4.h"
-#include "code_020c1734.h"
-#include "main/code_02017b34.h"
-#include "main/code_02007bc4.h"
-#include "main/code_020a5000.h"
-#include "main/code_020a5c54.h"
-#include "main/code_020b6714.h"
-#include "main/code_02062280.h"
+
+struct Unk020b63a0C;
+struct Unk020f4fb4;
 
 struct Unk0201fb7c {
     /* 00 */ s32 mUnk_00;
@@ -34,9 +22,30 @@ void func_0201ff7c(void *a, s32 b);
 void func_0201ff94(void *a, s32 b);
 void func_0201ffac(void *a);
 void func_0201ffbc(void *a);
+
 extern s32 data_020f1914[];
 extern Unk020b63a0C data_020f1934;
 extern u8 data_020dd314[];
 extern u8 data_020dd2f0[];
 extern u8 data_020dd354[];
 extern u8 data_020dd2ec[];
+
+typedef struct Unk020f194c {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0xc];
+    /* 10 */ s16 mUnk_10;
+    /* 12 */ s16 mUnk_12;
+    /* 14 */ u8 pad_14[0x4];
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 pad_1c[0xc];
+    /* 28 */ s16 mUnk_28;
+    /* 2a */ s16 mUnk_2a;
+} Unk020f194c;
+
+extern Unk020f194c data_020f194c;
+extern Unk020f4fb4 *data_020f4fb4;
+extern s16 data_020e61b8;
+extern s16 data_020e61bc;
+extern u8 data_020f1900;
+extern u8 data_020f1904;
+extern u8 data_020f1908;

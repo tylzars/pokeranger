@@ -18,6 +18,8 @@
 #include "main/code_02044ab4.h"
 #include "main/code_02044934.h"
 #include "main/code_020446f0.h"
+#include "main/code_020147d4.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb on
 

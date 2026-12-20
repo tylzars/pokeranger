@@ -6,6 +6,20 @@
 #include "main/code_020d59ac.h"
 #include "cpu_copy_fill_2.h"
 #include "flush_memcmp_raise_and_string_copy.h"
+#include "main/code_02003260.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201a5c8.h"
+#include "main/code_0201b174.h"
+#include "main/code_020346f0.h"
+#include "main/code_02040018.h"
+#include "main/code_02059db8.h"
+#include "main/code_02092d04.h"
+#include "main/code_02012ef4.h"
+#include "main/code_0201c424.h"
+#include "main/code_02002398.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02003e88.h"
+#include "main/code_0201950c.h"
 
 // non-matching: pool, regs, order: the first load of the 16-bit member at offset 0 uses r3 as the zero index and r0 as
 // the value (r0 zero index, r1 value); the compares and the second path have r0, r1, r2 where r1, r2, r3 stand; 18

@@ -7,6 +7,8 @@
 #include "ov000/code_02100f6c.h"
 #include "ov000/code_02100f84.h"
 #include "ov000/code_02100fa0.h"
+#include "ov000/code_020fcc28.h"
+#include "ov000/code_020fda54.h"
 
 #pragma thumb on
 

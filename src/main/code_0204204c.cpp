@@ -1,9 +1,9 @@
 #include "main/code_0204204c.h"
-#include "main/unk_types.h"
 #include "main/code_0203ff9c.h"
 #include "main/code_02040018.h"
 #include "main/code_02042d84.h"
 #include "main/code_02007bc4.h"
+#include "main/code_02058084.h"
 
 #pragma thumb on
 

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
 
 struct Unk0209a350 {
     /* 0x00 */ u8 pad_00[0x24];

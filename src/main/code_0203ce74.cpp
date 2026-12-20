@@ -1,5 +1,4 @@
 #include "main/code_0203ce74.h"
-#include "main/unk_types.h"
 #include "main/code_02015cb4.h"
 #include "main/code_02007010.h"
 #include "main/code_0203f27c.h"
@@ -23,6 +22,8 @@
 #include "main/code_02044000.h"
 #include "main/code_0206bd20.h"
 #include "fixed_vector_math.h"
+#include "main/code_020147d4.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb on
 

@@ -14,6 +14,20 @@
 #include "main/code_020d579c.h"
 #include "main/code_020d59ac.h"
 #include "code_020cbe2c.h"
+#include "main/code_02040018.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_0201a654.h"
+#include "main/code_02012ef4.h"
+#include "main/code_0201c424.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02001418.h"
+#include "main/code_02003e88.h"
+#include "main/code_0201bf74.h"
+#include "main/code_0204fef8.h"
+#include "main/code_02056854.h"
+#include "main/code_02057214.h"
+#include "main/code_020b44a0.h"
 
 BOOL func_0201bf2c(void *a, Unk0201b854D *b) {
     if (func_0201c184(a, &b->mUnk_28) && func_0201c184(a, &b->mUnk_34) && func_0201c184(a, &b->mUnk_40) &&

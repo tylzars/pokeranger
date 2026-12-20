@@ -2,16 +2,14 @@
 
 #include "types.h"
 #include "main/code_020a9b4c.h"
-#include "main/unk_types.h"
 #include "main/code_0200140c.h"
-#include "main/code_020b20e8.h"
 #include "main/code_0206a318.h"
 #include "main/code_020655e0.h"
 #include "main/code_0206b4ac.h"
 #include "main/code_02003260G.h"
-#include "main/code_02007818.h"
-#include "code_020d339c.h"
-#include "code_020d2b04.h"
+#include "main/code_02029284.h"
+#include "main/code_020b7ac8.h"
+#include "main/code_02000b88.h"
 
 struct Unk020aef18D {
     Unk020aef18D() {}
@@ -21,6 +19,14 @@ struct Unk020aef18D {
 
 struct Unk020aef18G {
     /* 00 */ s8 mUnk_00;
+};
+
+class UnkStruct_020aeccc : public UnkStruct_02029434 {
+public:
+    UnkStruct_020aeccc();
+    virtual ~UnkStruct_020aeccc();
+
+    /* 50 */ void *mUnk_50;
 };
 
 class Unk020aef18B : public UnkStruct_020aeccc {
@@ -122,3 +128,5 @@ void func_020af558(Unk020af558A *a);
 s32 func_020af57c(Unk020af558A *a);
 s32 func_020af59c(Unk020af558A *a);
 void func_020af5cc(Unk020af558A *a, Unk02003260A *b, u32 c);
+
+extern s32 data_020f4fc4;

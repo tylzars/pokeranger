@@ -26,6 +26,10 @@
 #include "main/code_02043e5c.h"
 #include "main/code_02003260.h"
 #include "fixed_arctangent.h"
+#include "main/code_0201dba4.h"
+#include "main/code_0207018c.h"
+#include "main/code_02007bc4.h"
+#include "main/code_020147d4.h"
 
 #pragma thumb off
 

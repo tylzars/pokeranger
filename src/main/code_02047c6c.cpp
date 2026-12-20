@@ -26,6 +26,18 @@
 #include "main/code_020878ac.h"
 #include "registers.h"
 #include "main/code_0204e954.h"
+#include "main/code_0204efa8.h"
+#include "main/code_0206facc.h"
+#include "main/code_02092d04.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_0207018c.h"
+#include "main/code_02007bc4.h"
+#include "main/code_0201dba4.h"
+#include "main/code_0201f150.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02001afc.h"
+#include "main/code_0204f568.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb off
 

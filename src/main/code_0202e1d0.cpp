@@ -37,6 +37,9 @@
 #include "main/code_02004058.h"
 #include "main/code_020378d0.h"
 #include "main/code_02042e7c.h"
+#include "main/code_02096248.h"
+#include "main/code_0202cb30.h"
+#include "main/code_02042b8c.h"
 
 #pragma thumb on
 

@@ -1,6 +1,9 @@
 #include "ov013/code_02101a54.h"
 #include "main/code_0208e160.h"
 #include "main/code_020b20b0.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
+#include "main/code_0208fc40.h"
 
 void UnkStruct_021033d4::func_ov013_02101b18() {
     s32 i;

@@ -30,6 +30,19 @@
 #include "main/code_02048acc.h"
 #include "main/code_020346f0.h"
 #include "main/code_020b44a0.h"
+#include "ov002/code_0210b2c0.h"
+#include "main/code_0201b174.h"
+#include "main/code_0206450c.h"
+#include "main/code_02092d04.h"
+#include "main/code_020b567c.h"
+#include "main/code_0207018c.h"
+#include "main/code_02097ef0.h"
+#include "main/code_0209a708.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02001418.h"
+#include "main/code_02003e88.h"
+#include "main/code_0201cff4.h"
+#include "main/code_02001184.h"
 
 static inline s32 func_ov002_0210a8c0_inline(Unk020f18b4 *h) {
     s32 r = 0;

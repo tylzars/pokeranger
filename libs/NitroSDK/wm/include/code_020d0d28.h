@@ -193,7 +193,6 @@ struct WirelessMessage {
     /* 36 */ u16 mGameInfoLength;
     /* 38 */ WMGameInfo mGameInfo;
 };
-
 #define WIRELESS_DATA_SHARING_MAX_SET_LENGTH 0x1fc
 #define WIRELESS_DATA_SHARING_RING_LAST_INDEX 3
 #define WIRELESS_SEQ_NO_NONE 0xffff
@@ -212,7 +211,6 @@ struct WirelessMessage {
 #define WIRELESS_OTHER_ELEMENTS_MAX_COUNT 0x10
 #define WIRELESS_ARM9_BUF_AREA_SIZE 0x200
 #define DATA_SET_BYTES_LIMIT 0x1fc
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -224,3 +222,4 @@ s32 WMi_CheckInitialized(void);
 #ifdef __cplusplus
 }
 #endif
+extern u16 wmInitialized;

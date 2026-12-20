@@ -1,12 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02063384.h"
-#include "main/code_0208ddd4.h"
-#include "main/code_02063534.h"
-#include "main/code_0202c370.h"
-#include "main/code_02072d54.h"
+
+struct Unk020f4724;
+class UnkStruct_020737c8;
 
 class Unk020f4724C {
 public:
@@ -17,8 +14,6 @@ public:
 
 extern u8 data_020e89d4[];
 extern u8 data_020e9024[];
-
-// Declared here until the code that defines them is added.
 
 void func_0207107c(Unk020f4724 *a, s32 b);
 void func_020710ec(Unk020f4724 *a);

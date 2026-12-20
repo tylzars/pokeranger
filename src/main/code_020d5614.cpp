@@ -1,4 +1,7 @@
 #include "main/code_020d5614.h"
+#include "sound_archive_load.h"
+#include "code_020c615c.h"
+#include "code_020d2b04.h"
 
 #pragma thumb off
 #pragma optimize_for_size off

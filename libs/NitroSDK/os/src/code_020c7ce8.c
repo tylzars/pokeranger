@@ -7,10 +7,7 @@ typedef struct Unk027c3000 {
     /* fdc */ u32 mUnk_fdc;
 } Unk027c3000;
 
-extern void (*data_020f6c0c)(struct Unk020b4998 *a);
-extern s32 OSi_UserExceptionHandlerArg;
 typedef struct Unk020f6c14 Unk020f6c14;
-extern Unk020f6c14 *data_020f6c14;
 void OSi_ExceptionHandler(void);
 
 void func_020c7d04(void) {

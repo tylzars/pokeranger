@@ -1,5 +1,7 @@
 #include "main/code_020899f4.h"
 #include "main/code_020893d8.h"
+#include "main/code_020878ac.h"
+#include "main/code_02089a2c.h"
 
 void func_02089a0c(UnkStruct_0208a0b4 *a) {
     a->mUnk_36bc.mUnk_0e4c = 4;

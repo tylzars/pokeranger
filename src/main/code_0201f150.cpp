@@ -1,5 +1,8 @@
 #include "main/code_0201f150.h"
 #include "registers.h"
+#include "main/code_02096248.h"
+#include "main/code_02020470.h"
+#include "code_020c22f0.h"
 
 #pragma thumb on
 

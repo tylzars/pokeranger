@@ -6,6 +6,8 @@
 #include "main/code_02003260.h"
 #include "main/code_02048acc.h"
 #include "fixed_vector_math_4.h"
+#include "main/code_0207018c.h"
+#include "main/code_020147d4.h"
 
 #pragma thumb on
 

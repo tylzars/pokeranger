@@ -11,6 +11,7 @@
 #include "main/code_020b45b8.h"
 #include "main/code_020b7ac8.h"
 #include "code_020cbe2c.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

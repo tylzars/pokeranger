@@ -1,12 +1,13 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
 #include "main/code_02007048.h"
-#include "main/code_02063384.h"
-#include "main/code_02063924.h"
-#include "main/code_020b4f84.h"
-#include "main/code_02064420.h"
+#include "main/code_02053f40.h"
+#include "main/code_020b7ac8.h"
+
+struct Unk02063384;
+struct Unk02064420;
+struct Unk020b4f84;
 
 struct Unk02063c04B {
     /* 00 */ const u8 *mUnk_00;

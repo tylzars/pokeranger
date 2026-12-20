@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02017a30.h"
-#include "main/code_02007bc4.h"
-#include "main/code_02017fd0.h"
-#include "main/code_02017af0.h"
-#include "main/unk_types.h"
-#include "main/code_0202c42c.h"
+
+struct Unk02003260A;
+struct Unk02017450A;
+struct Unk020175a8A;
+struct Unk02017a30;
+struct Unk020f398cB;
 
 struct Unk02040018E;
 
@@ -26,4 +26,11 @@ s32 func_020178c4(Unk02017a30 *a);
 s32 func_0201795c(Unk02017a30 *a);
 s32 func_02017984(Unk02017a30 *a);
 
-// Declared here until the code that defines it is added.
+typedef struct Unk020f398c {
+    /* 00 */ Unk020f398cB *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ u8 *mUnk_08;
+    /* 0c */ void *mUnk_0c;
+} Unk020f398c;
+
+extern Unk020f398c *data_020f398c;

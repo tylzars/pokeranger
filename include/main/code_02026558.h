@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02022808.h"
+
+struct Unk02022808;
 
 u32 func_02026558(Unk02022808 *a);
+
+extern u32 data_020dd784[];

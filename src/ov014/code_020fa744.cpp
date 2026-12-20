@@ -15,6 +15,11 @@
 #include "main/code_02029f5c.h"
 #include "main/code_02029ee4.h"
 #include "registers.h"
+#include "ov014/code_020fc080.h"
+#include "ov014/code_020fa3a0_ov014.h"
+#include "main/code_020147d4.h"
+#include "main/code_0208cca4.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb on
 

@@ -5,6 +5,9 @@
 #include "main/code_020a604c.h"
 #include "main/code_020346f0.h"
 #include "registers.h"
+#include "ov001/code_020fe6b8.h"
+#include "main/code_0201dba4.h"
+#include "main/code_0201f8d4.h"
 
 #pragma thumb on
 

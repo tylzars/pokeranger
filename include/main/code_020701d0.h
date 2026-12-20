@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
+
+struct Unk020f4724;
 
 typedef struct Unk020701d0 {
     /* 00 */ u8 pad_00[0xa8];

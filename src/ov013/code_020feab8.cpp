@@ -20,6 +20,16 @@
 #include "main/code_02074ad4.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
+#include "ov013/code_020faff0.h"
+#include "ov013/code_020ffa38.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02092d04.h"
+#include "main/code_02007bc4.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb on
 void *func_ov013_020feab8(UnkStruct_021033d4 *a, s32 b, s32 c) {

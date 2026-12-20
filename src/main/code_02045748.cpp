@@ -12,7 +12,7 @@
 #include "main/code_020459c4.h"
 #include "main/code_020b132c.h"
 #include "main/code_020dab14.h"
-#include "main/unk_types.h"
+#include "main/code_0200a0d8.h"
 
 #pragma thumb on
 

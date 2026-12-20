@@ -6,6 +6,9 @@
 #include "main/code_020b4fb0.h"
 #include "main/code_020b5148.h"
 #include "main/code_020982c0.h"
+#include "main/code_02097f74.h"
+#include "ov013/code_02103cf8.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb on
 void func_ov013_020fa440(UnkStruct_021033d4 *a) {

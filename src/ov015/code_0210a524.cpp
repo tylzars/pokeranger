@@ -1,5 +1,6 @@
 #include "ov015/code_0210a524.h"
 #include "ov015/code_0210a638.h"
+#include "ov015/code_02108400.h"
 
 Unk0210a574 *func_ov015_0210a574() {
     return *(Unk0210a574 **) (func_ov015_0210a638() + 0x28);

@@ -5,6 +5,13 @@
 #include "main/code_02017b34.h"
 #include "main/code_020b4d5c.h"
 #include "main/unk_020dd000.h"
+#include "main/code_02002e6c.h"
+#include "main/code_020346f0.h"
+#include "main/code_02040018.h"
+#include "main/code_02045a44.h"
+#include "main/code_020147d4.h"
+#include "main/code_02046e3c.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb off
 

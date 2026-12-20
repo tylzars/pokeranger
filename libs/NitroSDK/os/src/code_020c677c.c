@@ -1,5 +1,5 @@
 #include "code_020c677c.h"
-#include "main/unk_c_types.h"
+#include "code_020c615c.h"
 
 s32 func_020c682c(void) {
     s32 i;

@@ -29,6 +29,8 @@
 #include "main/code_01ff8000.h"
 #include "code_020cbe2c.h"
 #include "registers.h"
+#include "main/code_020b44a0.h"
+#include "main/code_020b494c.h"
 
 #pragma thumb on
 

@@ -1,15 +1,17 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
 #include "main/code_0201f034.h"
-#include "main/code_020b20e8.h"
-#include "main/code_020b20b0.h"
-#include "main/code_02020470.h"
-#include "main/code_020c2000.h"
-#include "main/code_02062280.h"
-#include "main/code_020b6714.h"
-#include "registers.h"
+#include "main/code_0201dba4.h"
+
+struct Unk020f18cc;
+struct Unk020f18d4;
+struct Unk020f18dc;
+struct Unk020f18e0;
+struct Unk020f18e8;
+struct Unk020f18ec;
+struct Unk020f18f4;
+class UnkStruct_0201f3d0;
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
 extern "C" char SDK_OVERLAY_OV001_ID[];
@@ -79,3 +81,70 @@ s32 func_0201f690();
 s32 func_0201f698();
 s32 func_0201f6a0();
 s32 func_0201f6a8();
+
+struct Unk0201f3d0B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 mUnk_09;
+    /* 0a */ u8 pad_0a[0x2];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+};
+
+class UnkStruct_0201f3d0 {
+public:
+    UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a);
+
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ u16 mUnk_24;
+    /* 26 */ u8 mUnk_26;
+    /* 27 */ u8 mUnk_27;
+    /* 28 */ u8 mUnk_28;
+    /* 29 */ u8 mUnk_29;
+    /* 2a */ u8 mUnk_2a;
+    /* 2b */ u8 mUnk_2b;
+    /* 2c */ u8 mUnk_2c;
+    /* 2d */ u8 mUnk_2d;
+    /* 2e */ u8 mUnk_2e;
+    /* 2f */ u8 mUnk_2f;
+    /* 30 */ Unk0201f3d0B mUnk_30[8];
+};
+
+class UnkStruct_0201f360 : public Unk0201f034, public UnkStruct_020e5454 {
+public:
+    UnkStruct_0201f360();
+    virtual ~UnkStruct_0201f360();
+    virtual UnkStruct_0201e8d0B *func_v118() = 0;
+    virtual void func_v119();
+};
+
+extern s32 data_020f18d0;
+extern UnkStruct_0201e8d0B *data_020f18e4;
+extern s32 data_020f18f0;
+extern Unk020f18cc *data_020f18cc;
+extern Unk020f18d4 *data_020f18d4;
+
+class Unk020f18d8 : public UnkStruct_0201e8d0B {};
+
+extern Unk020f18d8 *data_020f18d8;
+extern Unk020f18dc *data_020f18dc;
+extern Unk020f18e0 *data_020f18e0;
+extern Unk020f18e8 *data_020f18e8;
+extern Unk020f18ec *data_020f18ec;
+extern Unk020f18f4 *data_020f18f4;
+
+class Unk020f18f8 : public UnkStruct_0201e8d0B {};
+
+extern Unk020f18f8 *data_020f18f8;
+extern UnkStruct_0201e8d0B *data_020f18fc;

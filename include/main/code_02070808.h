@@ -1,24 +1,17 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02062958.h"
-#include "main/code_02063384.h"
-#include "main/code_020878ac.h"
-#include "main/code_02074ad4.h"
-#include "main/code_0207107c.h"
-#include "main/code_02077398.h"
-#include "main/code_02075fcc.h"
-#include "main/code_02084888.h"
-#include "main/code_02085d20.h"
+
+struct Unk020f4724;
+class Unk020f4724B;
 
 // Declared here until the code that defines them is added.
 Unk020f4724B *func_0208ab64(Unk020f4724B *a, s32 *b);
+
 Unk020f4724B *func_0208b514(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_0207eb30(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_02080748(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_0207fc68(Unk020f4724B *a, s32 *b);
-
 void func_02070808(Unk020f4724 *a, s32 b);
 void func_02070814(Unk020f4724 *a, s32 b);
 void func_02070820(Unk020f4724 *a, s32 b);
@@ -43,3 +36,24 @@ void func_02070c4c(Unk020f4724 *a, s32 b);
 void func_02070c74(Unk020f4724 *a, s32 b);
 void func_02070c90(Unk020f4724 *a, s32 b, s32 *c);
 void func_02070fc4(Unk020f4724 *a, s32 b);
+
+struct Unk020737c8D {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
+    /* 0c */ u8 pad_0c[0x13];
+    /* 1f */ u8 mUnk_1f;
+    /* 20 */ u8 mUnk_20;
+    /* 21 */ u8 pad_21[0x1];
+    /* 22 */ u8 mUnk_22;
+    /* 23 */ u8 pad_23[0x1];
+};
+
+class Unk020737c8C {
+public:
+    virtual void vfunc_0();
+    virtual void vfunc_1(s32 a);
+    virtual void vfunc_2(s32 a);
+};

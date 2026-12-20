@@ -1,4 +1,6 @@
 #include "main/code_0202025c.h"
+#include "main/code_0201f8d4.h"
+#include "main/code_02074ad4.h"
 
 int func_02020278(void *a) {
     if (data_020f194c.mUnk_10 == data_020f194c.mUnk_12) {

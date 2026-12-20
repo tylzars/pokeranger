@@ -9,6 +9,12 @@
 #include "power_management_commands.h"
 #include "registers.h"
 #include "arena_cache_init_2.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_020b567c.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02000b88.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 

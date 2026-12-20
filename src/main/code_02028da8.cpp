@@ -14,13 +14,14 @@
 #include "main/code_020b4f84.h"
 #include "main/code_020b5148.h"
 #include "main/code_020b2bd4.h"
-#include "main/unk_types.h"
 #include "main/code_020daa10.h"
 #include "main/code_020dab14.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
 #include "main/code_01ff8000.h"
 #include "registers.h"
+#include "main/code_0200a0d8.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

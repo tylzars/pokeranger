@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "ov001/code_020fe6b8.h"
 
 class UnkStruct_020fad9cB {
 public:
@@ -17,9 +15,28 @@ public:
     virtual void func_v8(s32 a);
 };
 
+struct Unk020fb59cC {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+};
+
 struct Unk020fad9cE {
     /* 00 */ void *mUnk_00;
     /* 04 */ Unk020fb59cC mUnk_04[21];
+};
+
+class Unk020fb6ccB {
+public:
+    Unk020fb6ccB();
+    ~Unk020fb6ccB();
+
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ Unk020fb59cC mUnk_08;
+    /* 1c */ Unk020fb59cC mUnk_1c;
 };
 
 struct Unk020fad9c {

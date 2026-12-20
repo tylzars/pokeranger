@@ -1,11 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "itcm/code_01ffb4f0.h"
 #include "matrix_2x2_identity.h"
-#include "main/code_02096248.h"
-#include "main/code_02054d9c.h"
-#include "main/code_02055b0c.h"
+
+struct Unk02096248F;
+class UnkStruct_020555a8;
 
 typedef struct Unk020f44ccA {
     /* 00 */ Unk020c1404 mUnk_00[4];
@@ -62,3 +61,5 @@ u8 func_02054d8c(UnkStruct_020555a8 *a);
 u8 func_02054d94(UnkStruct_020555a8 *a);
 
 struct Unk020f458c;
+
+extern Unk020f44cc *data_020f44cc;

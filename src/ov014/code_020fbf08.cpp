@@ -10,6 +10,9 @@
 #include "main/code_0202b708.h"
 #include "file_archive_access_7.h"
 #include "code_020cbe2c.h"
+#include "main/code_0202c330.h"
+#include "ov014/code_020fc080.h"
+#include "ov014/code_020fa3a0_ov014.h"
 
 static inline s32 func_ov014_020fbf08_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;

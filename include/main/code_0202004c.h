@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
 
 struct Unk0202004c {
     /* 0x00 */ s32 mUnk_00;

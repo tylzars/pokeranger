@@ -1,4 +1,5 @@
 #include "main/code_0202004c.h"
+#include "main/code_0201f8d4.h"
 
 void func_0202004c() {
     s32 i;

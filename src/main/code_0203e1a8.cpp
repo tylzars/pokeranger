@@ -20,6 +20,7 @@
 #include "main/code_0203d000.h"
 #include "main/code_0203e000.h"
 #include "main/code_020384c8.h"
+#include "main/code_02002398.h"
 
 #pragma thumb on
 void func_0203e1a8(UnkStruct_020346f0 *a) {

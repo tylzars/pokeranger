@@ -12,6 +12,17 @@
 #include "main/code_020b20b0.h"
 #include "fixed_vector_math.h"
 #include "registers.h"
+#include "main/code_0204efa8.h"
+#include "main/code_02059db8.h"
+#include "main/code_02074ad4.h"
+#include "main/code_02058870.h"
+#include "main/code_02065244.h"
+#include "main/code_0206576c.h"
+#include "main/code_020657c4.h"
+#include "main/code_0206bfb4.h"
+#include "main/code_020904dc.h"
+#include "main/code_02090d04.h"
+#include "main/code_020af688.h"
 
 #pragma thumb off
 

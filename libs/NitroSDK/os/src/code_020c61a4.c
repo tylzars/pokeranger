@@ -1,7 +1,6 @@
 #include "code_020c61a4.h"
 #include "code_020c6258.h"
 #include "code_020c677c.h"
-#include "main/unk_c_types.h"
 
 extern OSThread data_020f69f0;
 u32 OS_DisableInterrupts(void);

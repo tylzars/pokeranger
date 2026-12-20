@@ -3,6 +3,9 @@
 #include "main/code_02007010.h"
 #include "main/code_020b132c.h"
 #include "main/code_020b2bd4.h"
+#include "ov013/code_02106a00.h"
+#include "ov013/code_02106be8.h"
+#include "ov013/code_02106b24.h"
 
 static inline void func_ov013_02106340_inline(Vec3 *a, s32 *b) {
     Vec3 c;

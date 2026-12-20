@@ -12,6 +12,9 @@
 #include "main/code_02040018.h"
 #include "main/code_02048acc.h"
 #include "main/code_0201b854.h"
+#include "ov002/code_0210b2c0.h"
+#include "main/code_0204efa8.h"
+#include "main/code_02002398.h"
 
 // non-matching: size, frame: the three 12-byte member copies at +0x114..+0x13c load and store each word through r1; the
 // other form is ldmia/stmia of two words plus one ldr/str through r3 and r4; 36 bytes larger

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_020b20e8.h"
+
+class UnkStruct_0201f360;
 
 UnkStruct_0201f360 *func_ov014_020fc8e0(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov012_020faca4(UnkStruct_0201f360 *a);
@@ -13,7 +13,6 @@ UnkStruct_0201f360 *func_ov007_020fab94(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov005_020fc250(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov002_0210bc28(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov000_020fc6bc(UnkStruct_0201f360 *a);
-
 UnkStruct_0201f360 *func_0201f878();
 UnkStruct_0201f360 *func_0201f850();
 UnkStruct_0201f360 *func_0201f828();

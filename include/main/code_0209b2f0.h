@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_0209b244.h"
-#include "main/code_0209b1a4.h"
-#include "main/code_02003260.h"
+
+struct Unk02003260A;
+struct Unk0209b1a4;
+struct Unk0209b244B;
 
 s32 func_0209b2f0(Unk0209b1a4 *a, s32 b, s32 c, Unk02003260A *d);
 void func_0209b34c(Unk0209b1a4 *a);

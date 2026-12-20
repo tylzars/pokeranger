@@ -1,6 +1,9 @@
 #include "code_020bdff0.h"
-#include "main/unk_c_types.h"
 #include "linked_list_ops.h"
+#include "sound_archive_load.h"
+#include "code_020bdd10.h"
+#include "code_020bde60.h"
+#include "code_020bdd28.h"
 
 NNSSndArcWaveArcInfo *func_020bdff0(s32 a) {
     Unk020f5a6c *p = sCurrent;

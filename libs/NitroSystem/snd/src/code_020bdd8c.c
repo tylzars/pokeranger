@@ -1,7 +1,8 @@
 #include "code_020bdd8c.h"
-#include "main/unk_c_types.h"
 #include "code_020cb8fc.h"
 #include "code_020cb968.h"
+#include "code_020bdd10.h"
+#include "code_020bdd28.h"
 
 s32 func_020bdd8c(u32 a, void *b, u32 c, u32 d) {
     Unk020f5a6c *p = sCurrent;

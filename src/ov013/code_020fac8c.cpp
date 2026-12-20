@@ -8,6 +8,9 @@
 #include "main/code_0208eb20.h"
 #include "code_020c39b8.h"
 #include "registers.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
+#include "main/code_020756c4.h"
 
 void UnkStruct_021033d4::func_ov013_020faeac() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff);

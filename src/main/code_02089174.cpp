@@ -8,6 +8,20 @@
 #include "main/code_0201c21c.h"
 #include "main/code_02018fcc.h"
 #include "main/code_020147d4.h"
+#include "file_archive_access_7.h"
+#include "main/code_0202b6cc.h"
+#include "main/code_02097b48.h"
+#include "main/code_02097ef0.h"
+#include "main/code_0209a708.h"
+#include "main/code_02085d20.h"
+#include "main/code_0202b5c8.h"
+#include "main/code_0202b688.h"
+#include "main/code_0202b708.h"
+#include "main/code_020b44a0.h"
+#include "main/code_020b45b8.h"
+#include "main/code_020b4fb0.h"
+#include "main/code_020b5148.h"
+#include "code_020cbe2c.h"
 
 static inline u32 func_02089290_inline(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;

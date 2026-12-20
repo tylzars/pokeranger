@@ -4,7 +4,9 @@
 #include "code_020c1378.h"
 #include "code_020c6e34.h"
 #include "code_020c6ea4.h"
-#include "main/unk_c_types.h"
+#include "code_020c6f30.h"
+#include "code_020bf8c4.h"
+#include "code_020c0380.h"
 
 extern Unk020c6f30 data_020f62f8;
 

@@ -1,4 +1,9 @@
 #include "main/code_0206b98c.h"
+#include "fixed_vector_math.h"
+#include "main/code_0206549c.h"
+#include "main/code_020655e0.h"
+#include "main/code_020697bc.h"
+#include "main/code_020346f0.h"
 
 #pragma thumb off
 

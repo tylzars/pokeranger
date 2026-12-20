@@ -1,4 +1,9 @@
 #include "main/code_0201c21c.h"
+#include "main/code_020194b0.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201a654.h"
+#include "main/code_02001afc.h"
+#include "main/code_02003e88.h"
 
 // non-matching: order: in the branch before the data_020f18ac one, the and and lsls come before the load of
 // data_020f18b4; 2 words

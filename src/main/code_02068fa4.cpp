@@ -5,6 +5,11 @@
 #include "main/code_020d580c.h"
 #include "main/code_020d59ac.h"
 #include "main/code_02003260.h"
+#include "matrix_3x3_basic_3.h"
+#include "main/code_020346f0.h"
+#include "code_020c1750.h"
+#include "main/code_0206ec18.h"
+#include "main/code_020b2bb8.h"
 
 #pragma thumb off
 

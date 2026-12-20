@@ -1,13 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020346f0.h"
-#include "main/code_0202d20c.h"
-#include "main/code_0202c634.h"
-#include "main/code_0202cb30.h"
-#include "main/code_0202c42c.h"
-#include "main/code_0202df28.h"
-#include "main/code_0202e1d0.h"
+
+class Unk0202d20cC;
+class Unk0202e094B;
+class UnkStruct_020346f0;
 
 extern Unk0202d20cC *data_020f3994;
 extern Unk0202d20cC *data_020f3998;
@@ -27,3 +24,5 @@ void *func_0202dc7c(Unk0202d20cC *a);
 void *func_0202dc6c(Unk0202d20cC *a);
 s32 func_0202dc30(Unk0202d20cC *a);
 Unk0202d20cC *func_0202dc08(Unk0202d20cC *a);
+
+extern s32 data_020f3990;

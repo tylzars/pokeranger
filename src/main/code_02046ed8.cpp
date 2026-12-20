@@ -11,6 +11,7 @@
 #include "main/unk_020dd000.h"
 #include "code_020c1504.h"
 #include "code_020c1734.h"
+#include "main/code_02007010.h"
 
 #pragma thumb on
 

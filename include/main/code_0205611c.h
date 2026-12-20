@@ -1,14 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02059db8.h"
-#include "main/code_020519cc.h"
-#include "main/code_02003260.h"
-#include "main/code_02048acc.h"
-#include "main/code_02040018.h"
-#include "main/code_020346f0.h"
-#include "main/code_0204fc68.h"
-#include "main/code_0204fef8.h"
+
+struct Unk02003260A;
+class Unk02040018E;
+struct Unk02048accD;
+struct Unk02059db8I;
+class UnkStruct_020519cc;
 
 class Unk0205611cA {
 public:
@@ -61,3 +59,13 @@ u32 func_02056784(Unk02040018E **a);
 s32 func_020567a0(Unk02040018E **a, s32 b);
 s32 func_020567ac(Unk02040018E **a, s32 b);
 s32 func_020567b8(Unk02040018E **a, s32 b);
+
+typedef struct Unk020f44d0 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x4];
+    /* 0c */ void *mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+} Unk020f44d0;
+
+extern Unk020f44d0 *data_020f44d0;

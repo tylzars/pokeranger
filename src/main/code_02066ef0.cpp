@@ -22,6 +22,9 @@
 #include "cpu_copy_fill.h"
 #include "fixed_vector_math_4.h"
 #include "registers.h"
+#include "main/code_020698d4.h"
+#include "main/code_020346f0.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb off
 

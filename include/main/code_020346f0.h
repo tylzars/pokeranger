@@ -15,6 +15,10 @@
 #include "main/code_02044948.h"
 #include "main/code_02065784.h"
 
+struct Unk02014c24;
+struct Unk02022808;
+struct Unk0203f27cB;
+
 struct Unk02092d04E;
 class UnkStruct_020346f0;
 struct Unk02044bd4;

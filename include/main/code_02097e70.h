@@ -1,8 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_020b20e8.h"
+#include "main/code_02006e80.h"
+#include "main/code_02003260.h"
+
+class UnkStruct_02097ef0;
 
 struct Unk02097e70 {
     static void *operator new[](unsigned long a) {

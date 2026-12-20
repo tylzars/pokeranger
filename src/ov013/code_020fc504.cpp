@@ -9,6 +9,17 @@
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "code_020c833c.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_020fa598.h"
+#include "ov013/code_02103cf8.h"
+#include "ov013/code_020fb840.h"
+#include "ov013/code_020faeec.h"
+#include "ov013/code_020ffa38.h"
+#include "ov013/code_021004f0.h"
+#include "ov013/code_02101a54.h"
+#include "ov013/code_02101b54.h"
+#include "ov013/code_020fbebc.h"
+#include "ov015/code_02108400.h"
 
 #pragma thumb on
 s32 func_ov013_020fc504(UnkStruct_021033d4 *a, s32 b, s32 c) {

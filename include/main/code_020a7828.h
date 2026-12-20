@@ -1,16 +1,17 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02003260.h"
-#include "main/code_02007048.h"
 #include "main/code_020b2bfc.h"
-#include "main/code_020346f0.h"
-#include "main/code_02074ad4.h"
-#include "main/code_02070000.h"
-#include "main/code_02047210.h"
+#include "main/code_02003260G.h"
+#include "main/code_020a8bb4.h"
+#include "main/code_020b7ac8.h"
+
+struct Unk02003260A;
+struct Unk020f4fbcC;
+class UnkStruct_020346f0;
 
 struct Unk020a7828B;
+
 struct Unk020a7828C {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

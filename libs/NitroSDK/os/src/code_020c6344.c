@@ -1,5 +1,5 @@
 #include "code_020c6344.h"
-#include "main/unk_c_types.h"
+#include "code_020c615c.h"
 
 OSThread *func_020c6344(void) {
     OSThread *t;

@@ -1,6 +1,13 @@
 #include "ov001/code_020fb59c.h"
 #include "registers.h"
 #include "main/code_02006e80.h"
+#include "code_020c39b8.h"
+#include "main/code_020b6714.h"
+#include "main/code_02074ad4.h"
+#include "ov001/code_020fe6b8.h"
+#include "main/code_020a604c.h"
+#include "ov001/code_020fd240.h"
+#include "ov001/code_020feaf0.h"
 
 #pragma thumb on
 #pragma auto_inline on

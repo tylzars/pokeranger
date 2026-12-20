@@ -1,5 +1,7 @@
 #include "main/code_0203f224.h"
 #include "fixed_vector_math.h"
+#include "main/code_0203f27c.h"
+#include "main/code_02016f20.h"
 
 // non-matching: regs, order: the byte load through mUnk_4b8 comes before the load of data_020f398c; r1, r2 and r5 hold
 // different values; 6 words

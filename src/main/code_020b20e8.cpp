@@ -1,5 +1,7 @@
 #include "main/code_020b20e8.h"
-#include "main/unk_types.h"
+#include "main/code_02096248.h"
+#include "main/code_020b2690.h"
+#include "main/code_02000b88.h"
 
 #pragma thumb off
 

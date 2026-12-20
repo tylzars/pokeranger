@@ -12,6 +12,18 @@
 #include "main/code_02096248.h"
 #include "main/code_02003260G.h"
 #include "ov002/code_020fa3a0_ov002.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201b854.h"
+#include "main/code_0206450c.h"
+#include "main/code_020a2fb4.h"
+#include "ov002/code_0210b2c0.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020b2690.h"
+#include "main/code_020a6d18.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02049e1c.h"
+#include "main/code_02000b88.h"
+#include "main/code_02006e80.h"
 
 // non-matching: size: 0xb2 vs 0x94; bhi.n range check and a jump table of 78 entries vs cmp chain with jump table of 27
 // entries

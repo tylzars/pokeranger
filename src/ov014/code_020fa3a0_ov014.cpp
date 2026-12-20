@@ -10,6 +10,7 @@
 #include "main/code_020202dc.h"
 #include "main/code_02020294.h"
 #include "main/code_02029f5c.h"
+#include "main/code_020147d4.h"
 
 #pragma thumb on
 void UnkStruct_020fc498::func_ov014_020fa3a0(signed char a) {

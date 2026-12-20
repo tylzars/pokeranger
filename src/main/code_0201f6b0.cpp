@@ -1,8 +1,8 @@
 #include "main/code_0201f6b0.h"
-#include "ov010/unk_types.h"
-#include "ov013/unk_types.h"
-#include "ov009/unk_types.h"
-#include "ov006/unk_types.h"
+#include "ov006/code_020fa3a0_ov006.h"
+#include "ov009/code_020fabfc.h"
+#include "ov010/code_020fa3a0_ov010.h"
+#include "ov013/code_02103cf8.h"
 
 #pragma thumb off
 

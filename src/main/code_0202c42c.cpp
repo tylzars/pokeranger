@@ -9,6 +9,12 @@
 #include "main/code_020878ac.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#include "main/code_0202d20c.h"
+#include "main/code_0203f27c.h"
+#include "main/code_02016f20.h"
+#include "main/code_020935ec.h"
+#include "main/code_0202c408.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

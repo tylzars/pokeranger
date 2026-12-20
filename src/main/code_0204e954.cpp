@@ -12,12 +12,18 @@
 #include "main/code_02019218.h"
 #include "main/code_0201a3d8.h"
 #include "main/code_020b20e8.h"
-#include "main/unk_types.h"
 #include "main/code_02074ad4.h"
 #include "main/code_02027124.h"
 #include "main/code_020b20b0.h"
 #include "registers.h"
 #include "main/code_02006e80.h"
+#include "main/code_0204efa8.h"
+#include "main/code_02028da8.h"
+#include "main/code_02097ef0.h"
+#include "main/code_02097f74.h"
+#include "main/code_0209a708.h"
+#include "main/code_020147d4.h"
+#include "main/code_0209abc0.h"
 
 #pragma thumb off
 

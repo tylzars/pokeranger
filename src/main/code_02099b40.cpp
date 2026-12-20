@@ -2,6 +2,13 @@
 #include "main/code_02098ad4.h"
 #include "main/code_0209a2b0.h"
 #include "main/code_0209a000.h"
+#include "main/code_020b5214.h"
+#include "main/code_02088c34.h"
+#include "main/code_02097ef0.h"
+#include "main/code_0209a708.h"
+#include "main/code_02085d20.h"
+#include "main/code_0209a0ac.h"
+#include "main/code_0209a314.h"
 
 #pragma thumb on
 

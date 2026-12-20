@@ -1,14 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "code_020c7d94.h"
-#include "code_020ce480.h"
-#include "code_020cbea0.h"
-#include "code_020cdee0.h"
-#include "overlay_rom_loader.h"
-#include "main/code_020b0be8.h"
-#include "code_020cbe54.h"
 
 struct Unk020b46fc {
     /* 00 */ u32 mUnk_00;

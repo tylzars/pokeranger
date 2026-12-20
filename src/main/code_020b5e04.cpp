@@ -1,6 +1,10 @@
 #include "main/code_020b5e04.h"
 #include "main/code_020b603c.h"
 #include "main/code_020b56d0.h"
+#include "main/code_020b567c.h"
+#include "main/code_020b5d48.h"
+#include "main/code_020b63d0.h"
+#include "main/code_02001184.h"
 
 #pragma optimize_for_size off
 #pragma thumb off

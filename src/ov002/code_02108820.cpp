@@ -19,6 +19,17 @@
 #include "main/code_02007818.h"
 #include "main/code_02001650.h"
 #include "main/code_02074ad4.h"
+#include "main/code_02045bc0.h"
+#include "ov002/code_0210b2c0.h"
+#include "main/code_0204efa8.h"
+#include "main/code_0207018c.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02049e1c.h"
+#include "main/code_02001afc.h"
+#include "main/code_020029a8.h"
+#include "main/code_020b1218.h"
+#include "main/code_020b12fc.h"
+#include "main/code_020b132c.h"
 
 s32 func_ov002_02108820(s32 a) {
     if (a == 0x3f) {

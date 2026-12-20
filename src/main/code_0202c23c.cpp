@@ -1,4 +1,11 @@
 #include "main/code_0202c23c.h"
+#include "main/code_0201c9c4.h"
+#include "main/code_0201cf54.h"
+#include "main/code_0202c330.h"
+#include "main/code_0201ce4c.h"
+#include "main/code_0201cff4.h"
+#include "main/code_0201c968.h"
+#include "main/code_02003260.h"
 
 #pragma thumb off
 

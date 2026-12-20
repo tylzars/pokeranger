@@ -58,6 +58,20 @@
 #include "file_archive_access_7.h"
 #include "code_020c39b8.h"
 #include "code_020c1f28.h"
+#include "ov005/code_020fa3a0_ov005.h"
+#include "main/code_020194b0.h"
+#include "main/code_0201cf54.h"
+#include "main/code_0206450c.h"
+#include "main/code_0206facc.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_020b2690.h"
+#include "main/code_020b567c.h"
+#include "main/code_020147d4.h"
+#include "main/code_0209a708.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_0201ce4c.h"
+#include "main/code_02001184.h"
 
 extern UnkStruct_020e89dc data_ov005_020fd780[];
 extern u32 data_ov005_020fd8d4[];

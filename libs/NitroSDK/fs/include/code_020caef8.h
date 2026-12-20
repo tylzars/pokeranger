@@ -19,3 +19,4 @@ u32 func_020cb248(FSArchive *arc, const u8 *name, s32 nameLen);
 #ifdef __cplusplus
 }
 #endif
+extern Unk020f88cc data_020f88cc;

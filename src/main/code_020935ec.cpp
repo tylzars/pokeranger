@@ -18,10 +18,19 @@
 #include "main/code_02099404.h"
 #include "main/code_02048acc.h"
 #include "main/code_02003260.h"
-#include "main/unk_types.h"
 #include "fixed_vector_math.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_020950cc.h"
+#include "main/code_02006dbc.h"
+#include "main/code_020147d4.h"
+#include "main/code_02016f20.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020701e4.h"
+#include "main/code_02007bc4.h"
+#include "main/code_020b7ac8.h"
+#include "main/code_0200a0d8.h"
+#include "main/code_02001afc.h"
+#include "main/code_020a604c.h"
 
 #pragma thumb off
 

@@ -12,11 +12,13 @@
 #include "main/code_0203fd6c.h"
 #include "main/code_020a5d28.h"
 #include "fixed_vector_math.h"
-#include "main/unk_types.h"
 #include "main/code_0204487c.h"
 #include "main/code_020411d0.h"
 #include "main/code_02040fe0.h"
 #include "main/code_020b132c.h"
+#include "main/code_02016f20.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
 
 #pragma thumb on
 

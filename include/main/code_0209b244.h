@@ -2,9 +2,10 @@
 
 #include "types.h"
 #include "main/code_0209b1a4.h"
-#include "main/code_02003260.h"
 #include "main/code_020588cc.h"
-#include "main/unk_types.h"
+#include "main/code_02003260G.h"
+#include "main/code_020b7ac8.h"
+#include "main/code_02096248.h"
 
 class UnkStruct_020e71a0 : public UnkStruct_020b7ac8 {
 public:

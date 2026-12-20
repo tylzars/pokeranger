@@ -10,6 +10,7 @@
 #include "main/code_02073eb8.h"
 #include "main/code_02072d54.h"
 #include "main/code_02029ee4.h"
+#include "main/code_0208cca4.h"
 
 int UnkStruct_02074ad4::func_02074ad4(int a, int b) {
     if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {

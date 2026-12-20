@@ -14,6 +14,7 @@
 #include "code_020c1734.h"
 #include "code_020c39b8.h"
 #include "registers.h"
+#include "main/code_02001184.h"
 
 #pragma thumb off
 

@@ -1,22 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020b132c.h"
-#include "main/code_020346f0.h"
-#include "main/unk_types.h"
-#include "main/code_02003260.h"
-#include "main/code_0203ffe0.h"
-#include "main/code_02040018.h"
-#include "main/code_02041078.h"
-#include "main/code_02042d84.h"
-#include "main/code_02067cc0.h"
-#include "main/code_0202c42c.h"
-#include "main/code_02040ddc.h"
-#include "main/code_020413f0.h"
-#include "main/code_02041d88.h"
-#include "main/code_02042b8c.h"
-#include "main/code_0204307c.h"
-#include "main/code_020438f4.h"
+
+class UnkStruct_020346f0;
 
 class UnkStruct_0203041cE {
 public:

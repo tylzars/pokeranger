@@ -3,7 +3,6 @@
 #include "code_020c6418.h"
 #include "code_020c6e34.h"
 #include "code_020c6ea4.h"
-#include "main/unk_c_types.h"
 
 void func_020bfaf0(void);
 

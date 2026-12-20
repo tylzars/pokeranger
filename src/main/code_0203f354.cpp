@@ -1,6 +1,5 @@
 #include "main/code_0203f354.h"
 #include "main/code_0203f838.h"
-#include "main/unk_types.h"
 #include "main/code_0202cb30.h"
 #include "main/code_02040018.h"
 #include "main/code_02042000.h"

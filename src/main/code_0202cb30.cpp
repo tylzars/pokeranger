@@ -20,6 +20,16 @@
 #include "main/code_020b11c4.h"
 #include "fixed_vector_math.h"
 #include "code_020c39b8.h"
+#include "main/code_02044bd4.h"
+#include "main/code_02045748.h"
+#include "main/code_02090a0c.h"
+#include "main/code_02016f20.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_0200568c.h"
+#include "main/code_0202c634.h"
+#include "main/code_02044ac8.h"
+#include "main/code_020456cc.h"
 
 #pragma thumb on
 

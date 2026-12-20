@@ -14,6 +14,19 @@
 #include "main/code_0201950c.h"
 #include "main/code_02020478.h"
 #include "main/code_02007818.h"
+#include "main/code_0204efa8.h"
+#include "main/code_0201a654.h"
+#include "main/code_02047acc.h"
+#include "main/code_0201c424.h"
+#include "main/code_0205611c.h"
+#include "main/code_020701e4.h"
+#include "main/code_02002970.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02003e88.h"
+#include "main/code_0201082c.h"
+#include "main/code_020588e0.h"
+#include "main/code_020af688.h"
+#include "main/code_020da9a4.h"
 
 #pragma thumb on
 

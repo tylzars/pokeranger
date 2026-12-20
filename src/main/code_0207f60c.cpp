@@ -44,6 +44,20 @@
 #include "code_020c5034.h"
 #include "file_archive_access_7.h"
 #include "main/code_02029ee4.h"
+#include "main/code_02017a30.h"
+#include "main/code_0207890c.h"
+#include "main/code_020147d4.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_0207018c.h"
+#include "main/code_02090c28.h"
+#include "main/code_0207208c.h"
+#include "main/code_02080a50.h"
+#include "main/code_02097f74.h"
+#include "main/code_020756c4.h"
+#include "main/code_02001afc.h"
+#include "main/code_02090248.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

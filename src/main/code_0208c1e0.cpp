@@ -34,6 +34,17 @@
 #include "registers.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#include "main/code_0206facc.h"
+#include "main/code_02077398.h"
+#include "main/code_0201dba4.h"
+#include "main/code_02047c6c.h"
+#include "main/code_02097ef0.h"
+#include "main/code_0209a708.h"
+#include "main/code_020756c4.h"
+#include "main/code_02085d20.h"
+#include "main/code_0208acc4.h"
+#include "main/code_0208eb20.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

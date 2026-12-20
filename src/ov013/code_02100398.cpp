@@ -6,6 +6,9 @@
 #include "main/code_0202b680.h"
 #include "main/code_02001afc.h"
 #include "code_020c4954.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
+#include "main/code_02096610.h"
 
 void UnkStruct_021033d4::func_ov013_02100398(u16 *a) {
     u32 *q;

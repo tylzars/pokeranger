@@ -8,6 +8,9 @@
 #include "code_020cbe2c.h"
 #include "main/code_0209a000.h"
 #include "main/unk_020ed000.h"
+#include "main/code_02097ef0.h"
+#include "main/code_0209a708.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

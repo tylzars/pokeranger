@@ -1,25 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02022808.h"
-#include "main/code_02028004.h"
-#include "main/code_02026570.h"
-#include "main/code_020346f0.h"
-#include "main/code_020b2bd4.h"
-#include "main/code_020b2bb8.h"
-#include "main/code_02064494.h"
-#include "main/code_020070c8.h"
-#include "main/code_02026558.h"
-#include "main/unk_types.h"
-#include "code_020d3510.h"
-#include "fixed_vector_math.h"
-#include "main/code_02007048.h"
-#include "main/code_0200568c.h"
-#include "main/code_020b6480.h"
-#include "main/code_020daa10.h"
-#include "main/code_020b20b0.h"
-#include "main/code_02027f94.h"
-#include "main/code_02066774.h"
+
+struct Unk02007048;
+struct Unk02022808;
+struct Unk02027124C;
 
 extern u8 data_020e6338[];
 extern u8 data_020e62d4[];

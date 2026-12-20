@@ -1,6 +1,17 @@
 #include "main/code_020a0a80.h"
 #include "main/code_020a410c.h"
 #include "main/code_02007818.h"
+#include "main/code_0204efa8.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_020147d4.h"
+#include "main/code_0209af3c.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02001afc.h"
+#include "main/code_0201f8d4.h"
+#include "main/code_020029a8.h"
+#include "main/code_02017b34.h"
+#include "main/code_020b132c.h"
 
 #pragma thumb on
 

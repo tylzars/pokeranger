@@ -1,5 +1,9 @@
 #include "main/code_020b1064.h"
 #include "registers.h"
+#include "code_020c2078.h"
+#include "code_020c5b4c.h"
+#include "interrupt_control_9.h"
+#include "main/code_020b6714.h"
 
 #pragma thumb off
 

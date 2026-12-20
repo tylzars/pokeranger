@@ -4,7 +4,8 @@
 #include "main/code_0201a564.h"
 #include "main/code_02019218.h"
 #include "main/code_02003260.h"
-#include "main/unk_types.h"
+#include "main/code_0201a654.h"
+#include "main/code_02003e88.h"
 
 #pragma thumb on
 

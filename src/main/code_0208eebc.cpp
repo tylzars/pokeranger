@@ -4,6 +4,9 @@
 #include "main/code_0208f878.h"
 #include "code_020c5034.h"
 #include "code_020c4fd4.h"
+#include "main/code_020b6714.h"
+#include "main/code_0201dba4.h"
+#include "main/code_0208e8bc.h"
 
 #pragma thumb on
 

@@ -9,6 +9,13 @@
 #include "main/code_020b2624.h"
 #include "registers.h"
 #include "main/code_020b0be8.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_020b2690.h"
+#include "main/code_02000d88.h"
+#include "main/code_02000dd8.h"
+#include "main/code_02000e10.h"
+#include "main/code_020a2fb4.h"
 
 #pragma thumb on
 

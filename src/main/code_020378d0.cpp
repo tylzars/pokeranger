@@ -16,6 +16,7 @@
 #include "main/code_02044ab4.h"
 #include "main/code_02044844.h"
 #include "main/code_02042e7c.h"
+#include "main/code_02042b8c.h"
 
 #pragma thumb on
 

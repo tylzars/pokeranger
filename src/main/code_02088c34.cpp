@@ -2,6 +2,20 @@
 #include "main/code_02089a2c.h"
 #include "main/code_020883b0.h"
 #include "main/code_020899f4.h"
+#include "main/code_02074ad4.h"
+#include "main/code_02089174.h"
+#include "main/code_02097b48.h"
+#include "main/code_0209a708.h"
+#include "main/code_02085d20.h"
+#include "main/code_02001af4.h"
+#include "main/code_0208e8bc.h"
+#include "main/code_0208e910.h"
+#include "main/code_0208e938.h"
+#include "main/code_0208ea0c.h"
+#include "main/code_0208ea70.h"
+#include "main/code_0208eac8.h"
+#include "main/code_0208eb20.h"
+#include "main/code_0209abc0.h"
 
 #pragma thumb on
 

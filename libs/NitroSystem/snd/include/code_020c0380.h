@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_020c07bc.h"
-#include "sound_archive_stream.h"
+#include "code_020bf8c4.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,3 +15,4 @@ void func_020c0638(s32 a, s32 b, NNSSndStrmPlayer *c);
 #ifdef __cplusplus
 }
 #endif
+extern Unk020f5ab0 *data_020f5ab0;

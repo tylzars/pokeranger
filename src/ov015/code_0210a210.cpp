@@ -6,6 +6,7 @@
 #include "ov015/code_0210a638.h"
 #include "main/code_020b3b5c.h"
 #include "callees_020ca000.h"
+#include "ov015/code_02108400.h"
 
 void func_ov015_0210a210(Unk0210a210 *param_1, void *param_2, u32 param_3, u32 param_4, u32 param_5) {
     Unk0210a210B *a = func_ov015_0210a484();

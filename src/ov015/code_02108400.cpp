@@ -26,7 +26,6 @@
 #include "ov015/code_0210a628.h"
 #include "ov015/code_0210a638.h"
 #include "ov015/code_0210a660.h"
-#include "main/unk_types.h"
 #include "code_020c6fb0.h"
 #include "code_020c80ec.h"
 #include "code_020c8100.h"
@@ -40,6 +39,7 @@
 #include "code_020d1a1c.h"
 #include "code_020d1cf4.h"
 #include "code_020d1da8.h"
+#include "ov013/code_020fa440.h"
 
 // non-matching: sched: str r4, [sp, #0] at +0xe vs str r4, [sp, #0] at +0x12; lsls/lsrs at +0x10 vs +0xe
 BOOL func_ov015_0210967c(void *param_1, u32 param_2, u16 param_3) {

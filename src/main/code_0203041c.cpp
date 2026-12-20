@@ -10,6 +10,18 @@
 #include "main/code_0203e81c.h"
 #include "main/code_02042e7c.h"
 #include "main/code_02007818.h"
+#include "main/code_0203f27c.h"
+#include "main/code_02016f20.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_02041078.h"
+#include "main/code_02041d88.h"
+#include "main/code_02042b8c.h"
+#include "main/code_02042d84.h"
+#include "main/code_0204307c.h"
+#include "main/code_020438f4.h"
+#include "main/code_02067cc0.h"
+#include "main/code_020b132c.h"
 
 UnkStruct_020346f0 *UnkStruct_020346f0::func_02031034() {
     UnkStruct_020346f0 *p;

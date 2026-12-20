@@ -1,18 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "ov002/unk_types.h"
-#include "main/code_02003260.h"
-#include "main/code_02007610.h"
-#include "main/code_020346f0.h"
-#include "main/code_02049e1c.h"
-#include "main/code_020519cc.h"
-#include "main/code_02007bc4.h"
-#include "main/code_020194b0.h"
-#include "main/code_0204efa8.h"
-#include "main/code_02047210.h"
-#include "ov002/code_020fb90c.h"
-#include "ov002/code_020fd920.h"
 
 class Unk020fdeb4B {
 public:

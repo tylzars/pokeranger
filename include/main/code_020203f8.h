@@ -1,9 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_0202004c.h"
-#include "main/code_020346f0.h"
+
+class UnkStruct_020f18c8;
 
 s32 func_020203f8();
 s32 func_02020414(UnkStruct_020f18c8 *a);

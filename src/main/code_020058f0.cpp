@@ -8,6 +8,8 @@
 #include "main/code_020585a8.h"
 #include "main/code_02046e8c.h"
 #include "main/code_02006d48.h"
+#include "main/code_020651f8.h"
+#include "main/code_0200568c.h"
 
 extern u8 data_020e48ec[];
 extern u32 data_020e4210;

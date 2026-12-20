@@ -10,6 +10,17 @@
 #include "main/code_0208fcd0.h"
 #include "code_020c39b8.h"
 #include "registers.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_020fa598.h"
+#include "ov013/code_02103cf8.h"
+#include "ov013/code_020fb840.h"
+#include "ov013/code_020faeec.h"
+#include "ov013/code_020ffa38.h"
+#include "ov013/code_021004f0.h"
+#include "ov013/code_02100cc0.h"
+#include "ov013/code_02101a54.h"
+#include "ov013/code_02101b54.h"
+#include "ov015/code_02108400.h"
 
 #pragma thumb on
 // non-matching: size: 24 bytes smaller; one orrs at +0xce vs two orrs; store of the 5th call argument at +0xe2 vs

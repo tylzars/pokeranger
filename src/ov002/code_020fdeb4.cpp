@@ -29,6 +29,21 @@
 #include "main/code_020147d4.h"
 #include "main/code_02007818.h"
 #include "ov002/code_0210a5c8.h"
+#include "ov002/code_0210b2c0.h"
+#include "ov002/code_020fd920.h"
+#include "main/code_0201b854.h"
+#include "main/code_02059db8.h"
+#include "main/code_02012ef4.h"
+#include "main/code_02047acc.h"
+#include "main/code_0201c424.h"
+#include "main/code_0207018c.h"
+#include "main/code_0209af3c.h"
+#include "main/code_02002970.h"
+#include "main/code_02007bc4.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02019218.h"
+#include "main/code_02003e88.h"
+#include "main/code_02002708.h"
 
 // non-matching: size, frame: 0x34c vs 0x350; sub sp #56 vs #64; 60 words differ
 s32 Unk020fb90c::func_ov002_020fdeb4() {

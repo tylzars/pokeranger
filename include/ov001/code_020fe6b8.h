@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov001/unk_types.h"
+
+struct Unk020fb59cC;
+class Unk020fb6ccB;
 
 extern Unk020fb6ccB *data_ov001_020ff620;
 

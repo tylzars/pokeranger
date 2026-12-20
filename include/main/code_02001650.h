@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02074ad4.h"
+
+struct Unk02001af4;
+struct UnkStruct_020f1878;
 
 extern "C" s32 func_020cf2f4(void *a);
-
 u32 func_02001650();
 void func_020016e0(u32 a, u32 *b, u32 *c);
 u32 func_02001708(u8 *a);

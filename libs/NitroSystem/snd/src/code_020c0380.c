@@ -10,7 +10,7 @@
 #include "code_020c6e34.h"
 #include "code_020c6ea4.h"
 #include "cpu_copy_fill_2.h"
-#include "main/unk_c_types.h"
+#include "code_020c6f30.h"
 
 extern NNSFndList data_020f630c;
 extern Unk020f5ab0 data_020f5e60;

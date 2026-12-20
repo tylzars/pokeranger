@@ -1,6 +1,7 @@
 #include "ov015/code_0210a1e0.h"
 #include "ov015/code_0210a2f0.h"
 #include "ov015/code_0210a484.h"
+#include "ov015/code_02108400.h"
 
 struct Unk0210a1e0 {
     u32 mUnk_00_0 : 12;

@@ -3,6 +3,11 @@
 #include "main/code_0200f410.h"
 #include "main/code_020201f0.h"
 #include "main/code_0200db4c.h"
+#include "main/code_0204efa8.h"
+#include "main/code_02059db8.h"
+#include "main/code_020651f8.h"
+#include "main/code_0200568c.h"
+#include "itcm/code_01ffe930.h"
 
 #pragma thumb off
 

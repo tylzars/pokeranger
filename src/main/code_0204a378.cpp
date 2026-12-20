@@ -13,6 +13,17 @@
 #include "main/code_0204d000.h"
 #include "main/code_0204e000.h"
 #include "main/code_0204e954.h"
+#include "main/code_0204efa8.h"
+#include "main/code_02096248.h"
+#include "main/code_0207018c.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02028da8.h"
+#include "main/code_020147d4.h"
+#include "itcm/code_01ffb4f0.h"
+#include "main/code_02065244.h"
+#include "main/code_020657c4.h"
+#include "main/code_0206bfb4.h"
+#include "main/code_020904dc.h"
 
 #pragma thumb off
 

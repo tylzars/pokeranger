@@ -1,6 +1,5 @@
 #include "code_020c6258.h"
 #include "code_020c6344.h"
-#include "main/unk_c_types.h"
 
 extern u32 data_020f6998;
 u32 OS_GetProcMode(void);

@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
 #include "main/code_02097f4c.h"
-#include "main/code_020982c0.h"
 
 class UnkStruct_02097f74 : public Unk02097f4c {
 public:

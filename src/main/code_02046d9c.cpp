@@ -1,5 +1,5 @@
 #include "main/code_02046d9c.h"
-#include "main/unk_types.h"
+#include "main/code_02046518.h"
 
 #pragma thumb off
 

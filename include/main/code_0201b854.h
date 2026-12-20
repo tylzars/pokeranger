@@ -1,13 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_0201b174.h"
 #include "main/code_0201c184.h"
-#include "main/code_02003260.h"
-#include "main/code_02040018.h"
-#include "main/code_0201bf74.h"
-#include "main/code_02057214.h"
+
+struct Unk02003260A;
+struct Unk0201b174;
+class Unk02040018E;
 
 struct Unk0201b854A {
     /* 0x0000 */ u8 pad_0000[0x1544];
@@ -42,8 +40,6 @@ struct Unk0201b854G {
 extern u8 data_020e5310[];
 extern u8 data_020e532c[];
 extern u8 data_020e533c[];
-
-// Declared here until the code that defines them is added.
 
 void func_0201b854(Unk0201b174 *a);
 void func_0201b8c0(Unk0201b174 *a);

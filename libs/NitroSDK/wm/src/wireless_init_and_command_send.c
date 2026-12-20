@@ -1,7 +1,6 @@
 #include "wireless_init_and_command_send.h"
 #include "code_020ca19c.h"
 
-extern u16 wmInitialized;
 void WmClearFifoRecvFlag(void);
 s32 WMi_CheckInitialized(void);
 extern WMArm9Buf *wm9buf;

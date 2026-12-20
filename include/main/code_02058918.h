@@ -1,19 +1,22 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02058848.h"
-#include "main/code_02059db8.h"
-#include "main/code_0205a898.h"
-#include "main/code_020519cc.h"
-#include "main/code_02003260.h"
-#include "main/code_02040018.h"
-#include "main/code_020346f0.h"
-#include "main/code_02007818.h"
-#include "main/code_0201082c.h"
-#include "main/code_0205611c.h"
-#include "main/code_020588e0.h"
-#include "main/code_020da9a4.h"
+#include "main/code_02003260G.h"
+#include "main/code_02002398.h"
+
+struct Unk02003260A;
+struct Unk02005450B;
+class Unk02040018E;
+struct Unk020519ccB;
+class Unk020519ccG;
+struct Unk02059db8;
+struct Unk02059db8D;
+struct Unk02059db8E;
+struct Unk02059db8J;
+struct Unk020f4fc8B;
+struct Unk020f4fc8D;
+class UnkStruct_02002970;
+class UnkStruct_020519cc;
 
 void func_02058918(UnkStruct_02002970 *a, s32 b);
 void func_0205893c(UnkStruct_02002970 *a);
@@ -46,4 +49,31 @@ Unk02059db8E *func_020599e4(Unk02059db8E *a);
 Unk02059db8E *func_02059a24(Unk02059db8E *a, UnkStruct_020519cc *b, Unk02059db8J *c, Unk020519ccB *d);
 void func_02059d7c(Unk02059db8E *a);
 
-// Declared here until the code that defines them is added.
+class UnkStruct_020b0264 : public UnkStruct_0200568c {
+public:
+    UnkStruct_020b0264();
+    virtual ~UnkStruct_020b0264();
+    virtual s32 func_02002290();
+    virtual s32 func_020022a4();
+    virtual s32 func_020022cc();
+    virtual s32 func_020022e4(s32 a, s32 b, s32 c);
+    virtual s32 func_020022f0(s32 a, s32 b);
+    virtual void func_v70();
+
+    /* 480 */ Unk020519ccG *mUnk_480;
+    /* 484 */ Unk02003260A *mUnk_484;
+    /* 488 */ Unk02003260A *mUnk_488;
+    /* 48c */ s32 mUnk_48c;
+    /* 490 */ s32 mUnk_490;
+    /* 494 */ Unk020f4fc8B *mUnk_494;
+    /* 498 */ Unk020f4fc8D *mUnk_498;
+    /* 49c */ u16 mUnk_49c;
+    /* 49e */ s16 mUnk_49e;
+    /* 4a0 */ s16 mUnk_4a0;
+    /* 4a2 */ u8 mUnk_4a2;
+    /* 4a3 */ u8 mUnk_4a3;
+    /* 4a4 */ Unk02003260G mUnk_4a4;
+    /* 4ac */ s32 mUnk_4ac;
+    /* 4b0 */ s32 mUnk_4b0;
+    /* 4b4 */ Unk02005450B *mUnk_4b4[2];
+};

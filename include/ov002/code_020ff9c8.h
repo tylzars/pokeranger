@@ -1,18 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov002/code_020fb90c.h"
-#include "ov002/unk_types.h"
-#include "main/code_02003260.h"
-#include "main/code_02092d04.h"
-#include "main/code_020346f0.h"
-#include "main/code_02049e1c.h"
-#include "main/code_02007bc4.h"
-#include "main/code_020a7828.h"
-#include "main/code_0209b244.h"
-#include "main/code_020aef18.h"
-#include "main/code_0201f150.h"
-#include "main/code_02048acc.h"
+
+struct Unk02092d04E;
+struct Unk020fb90c;
 
 struct Unk020ff9c8K {
     /* 00 */ u8 mUnk_00;

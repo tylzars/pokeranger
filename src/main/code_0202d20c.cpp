@@ -15,6 +15,9 @@
 #include "main/code_02046d9c.h"
 #include "main/code_020b132c.h"
 #include "main/code_020346f0.h"
+#include "main/code_02040018.h"
+#include "main/code_0202cb30.h"
+#include "main/code_0203bfa4.h"
 
 extern u8 data_020e66ec[];
 extern u8 data_020e6890[];

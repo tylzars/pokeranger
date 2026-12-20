@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov008/unk_types.h"
-#include "main/code_020878ac.h"
+
+struct UnkStruct_020e89dc;
 
 struct Unk020fb0c0A {
     /* 00 */ void *mUnk_00;
@@ -16,3 +16,7 @@ extern u8 data_ov008_020fd1d4[];
 extern u8 data_ov008_020fd1f4[];
 extern u8 data_ov008_020fd210[];
 extern u8 data_ov008_020fd21c[];
+
+struct Unk020fc4f4G {
+    /* 00 */ u8 mUnk_00;
+};

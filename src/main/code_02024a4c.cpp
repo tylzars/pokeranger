@@ -19,10 +19,13 @@
 #include "main/code_020b12fc.h"
 #include "main/code_020b132c.h"
 #include "main/code_020b2bd4.h"
-#include "main/unk_types.h"
 #include "fixed_vector_math_4.h"
 #include "code_020c1504.h"
 #include "code_020c1b28.h"
+#include "main/code_0207018c.h"
+#include "main/code_020147d4.h"
+#include "main/code_02065670.h"
+#include "main/code_0206efac.h"
 
 #pragma thumb off
 

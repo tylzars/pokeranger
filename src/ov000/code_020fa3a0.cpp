@@ -34,6 +34,13 @@
 #include "code_020c4954.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#include "main/code_0209a3a8.h"
+#include "ov000/code_020fb98c.h"
+#include "main/code_02097160.h"
+#include "main/code_02088c34.h"
+#include "main/code_020756c4.h"
+#include "main/code_02001afc.h"
+#include "main/code_02085d20.h"
 
 static inline s32 func_020fa5ac_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;

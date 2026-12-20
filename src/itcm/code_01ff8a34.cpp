@@ -20,13 +20,19 @@
 #include "main/code_020117bc.h"
 #include "main/code_0201233c.h"
 #include "main/code_02091280.h"
-#include "main/unk_types.h"
 #include "code_020c5c00.h"
 #include "code_020c6fb0.h"
 #include "code_020c1504.h"
 #include "fixed_vector_math.h"
 #include "fixed_vector_math_4.h"
 #include "registers.h"
+#include "main/code_02002e6c.h"
+#include "main/code_0204efa8.h"
+#include "main/code_02090a0c.h"
+#include "main/code_02092d04.h"
+#include "main/code_020073a0.h"
+#include "main/code_020071b0.h"
+#include "main/code_02074ad4.h"
 
 #pragma thumb off
 

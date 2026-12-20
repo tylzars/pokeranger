@@ -1,6 +1,8 @@
 #include "code_020bdf28.h"
-#include "main/unk_c_types.h"
 #include "linked_list_ops.h"
+#include "code_020bdd10.h"
+#include "code_020bde60.h"
+#include "code_020bdd28.h"
 
 NNSSndArcPlayerInfo *func_020bdf28(s32 a) {
     Unk020f5a6c *p = sCurrent;

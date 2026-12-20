@@ -1,10 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_020b7b9c.h"
-#include "code_020be1a8.h"
-#include "code_020bf404.h"
+
+struct Unk020f500c;
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,7 +11,6 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
-
 void func_020b7ce0(Unk020f500c *a, ...);
 s32 func_020b7cfc(Unk020f500c *a);
 u32 func_020b7d1c(Unk020f500c *a, u32 b, ...);

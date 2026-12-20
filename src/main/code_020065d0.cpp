@@ -10,6 +10,12 @@
 #include "fixed_vector_math.h"
 #include "code_020c1b28.h"
 #include "main/code_020878ac.h"
+#include "main/code_020a410c.h"
+#include "main/code_0206549c.h"
+#include "main/code_02002398.h"
+#include "main/code_02007bc4.h"
+#include "main/code_020346f0.h"
+#include "main/code_020b1218.h"
 
 #pragma thumb on
 

@@ -5,6 +5,12 @@
 #include "main/code_0201950c.h"
 #include "main/code_020346f0.h"
 #include "main/code_020893d8.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02092d04.h"
+#include "main/code_020147d4.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb on
 

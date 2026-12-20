@@ -41,6 +41,11 @@
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
 #include "registers.h"
+#include "ov008/code_020fa8b0.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_020878ac.h"
 
 extern s16 data_020df688[];
 

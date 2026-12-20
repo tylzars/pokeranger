@@ -8,8 +8,10 @@
 #include "main/code_020b20b0.h"
 #include "main/code_020b6714.h"
 #include "main/code_020555a8.h"
-#include "main/unk_types.h"
 #include "main/code_020878ac.h"
+#include "main/code_0201dba4.h"
+#include "main/code_0201ce4c.h"
+#include "main/code_02055b0c.h"
 
 #pragma thumb off
 

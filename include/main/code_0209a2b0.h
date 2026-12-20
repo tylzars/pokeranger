@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020b5214.h"
-#include "main/unk_types.h"
+
+struct Unk020b5214B;
 
 struct Unk0209a2b0 {
     /* 0x00 */ u8 pad_00[0x4e];

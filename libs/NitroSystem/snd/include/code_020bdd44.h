@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_c_types.h"
+#include "code_020bdd10.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,11 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_020b7ce0.h"
-#include "main/code_02000f90.h"
 #include "main/code_02074ad4.h"
-#include "main/code_0201f8d4.h"
+
+struct Unk020b567c;
+class UnkStruct_0200103c;
 
 struct Unk02001378B;
 
@@ -147,6 +146,16 @@ public:
     virtual void vfunc_119();
 };
 
+typedef struct Unk020f500c {
+    /* 00 */ u8 pad_00[0x8c];
+    /* 8c */ NNSSndHeap *mUnk_8c;
+    /* 90 */ s32 mUnk_90;
+    /* 94 */ NNSSndSeqPlayer *mUnk_94[2];
+    /* 9c */ void *mUnk_9c;
+    /* a0 */ u32 mUnk_a0;
+    /* a4 */ s32 mUnk_a4;
+} Unk020f500c;
+
 struct Unk020011fc {
     /* 00000 */ Unk020f500c *mUnk_00;
     /* 00004 */ u8 pad_00004[0x8];
@@ -166,12 +175,12 @@ struct Unk020011fc {
 
 // Declared here until the code that defines them is added.
 Unk020011fc *func_020015a4(Unk020011fc *a);
+
 void func_0201eb84(void *a);
 void func_020b5530();
 extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
 void func_020b1178();
 extern "C" void VBlankIntrWait();
-
 void func_020011fc();
 void func_02001348(UnkStruct_0200103c *a);
 u32 func_02001360(Unk02001378B *a);
@@ -180,3 +189,19 @@ void func_02001368(UnkStruct_0200103c *a, s32 b);
 void func_02001378(Unk02001378 *a, Unk02001378B *b);
 void func_02001398(Unk02001378 *a, Unk02001378B *b);
 void func_020013bc(Unk02001378 *a);
+
+extern Unk020b567c *data_020f5004;
+extern Unk020f500c *data_020f500c;
+
+class UnkStruct_02001184 {
+public:
+    UnkStruct_02001184();
+    virtual ~UnkStruct_02001184();
+    virtual void func_v2();
+};
+
+class UnkStruct_020011a4 : public UnkStruct_02001184 {
+public:
+    UnkStruct_020011a4();
+    virtual ~UnkStruct_020011a4();
+};

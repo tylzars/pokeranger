@@ -1,12 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_0202004c.h"
-#include "main/code_02007558.h"
-#include "main/code_020b63a0.h"
-#include "main/code_02020378.h"
-#include "main/code_02020388.h"
+
+struct Unk020b63a0C;
 
 extern Unk020b63a0C data_020f191c;
 extern Unk020b63a0C data_020f1934;

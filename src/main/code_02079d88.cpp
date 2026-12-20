@@ -20,6 +20,16 @@
 #include "code_020cbe2c.h"
 #include "cpu_copy_fill_2.h"
 #include "file_archive_access_7.h"
+#include "main/code_0207890c.h"
+#include "main/code_020147d4.h"
+#include "main/code_02016f20.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_0202c408.h"
+#include "main/code_0207018c.h"
+#include "main/code_02090c28.h"
+#include "main/code_02001afc.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

@@ -18,6 +18,11 @@
 #include "main/code_02048acc.h"
 #include "main/code_02003260.h"
 #include "main/code_020935ec.h"
+#include "main/code_020651f8.h"
+#include "main/code_02002398.h"
+#include "main/code_0200568c.h"
+#include "itcm/code_01ffe930.h"
+#include "main/code_020951d8.h"
 
 #pragma thumb off
 

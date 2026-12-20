@@ -1,9 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020a9b4c.h"
-#include "main/unk_types.h"
 #include "main/code_020621c0.h"
+#include "main/code_020b2690.h"
+#include "main/code_02000b88.h"
+
+struct Unk020a9b4cA;
 
 class UnkStruct_020ad118 {
 public:
@@ -25,6 +27,7 @@ public:
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 mUnk_05;
 };
+
 extern u32 data_020ef404[];
 extern u32 data_020ef410[];
 extern u32 data_020ef41c[];

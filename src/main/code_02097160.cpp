@@ -23,6 +23,10 @@
 #include "code_020c4fd4.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#include "main/code_02096af4.h"
+#include "main/code_0201ce4c.h"
+#include "main/code_02096674.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

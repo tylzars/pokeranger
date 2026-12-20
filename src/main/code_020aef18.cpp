@@ -20,6 +20,8 @@
 #include "main/code_020077e0.h"
 #include "main/code_02040018.h"
 #include "main/code_02007818.h"
+#include "code_020d2b04.h"
+#include "code_020d339c.h"
 
 #pragma thumb on
 

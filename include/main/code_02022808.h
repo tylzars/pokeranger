@@ -1,20 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
 #include "main/code_0206fa70.h"
-#include "main/code_0206b158.h"
-#include "main/code_0206b98c.h"
 #include "main/code_020b63a0.h"
 #include "main/code_02026ff0.h"
-#include "main/code_02007048.h"
 #include "main/code_02028004.h"
-#include "main/code_02065670.h"
 #include "main/code_02066774.h"
-#include "main/code_0206e888.h"
-#include "main/code_0206eb40.h"
-#include "main/code_0206efac.h"
-#include "itcm/code_01ffa148.h"
 
 struct Unk02024a4c;
 
@@ -218,7 +209,5 @@ struct Unk02022808 {
 
 // Declared here until the code that defines them is added.
 extern "C" {}
-
-// Declared here until the code that defines them is added.
 
 void func_02022808(Unk02022808 *a);

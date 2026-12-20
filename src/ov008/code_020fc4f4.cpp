@@ -12,6 +12,9 @@
 #include "cpu_copy_fill.h"
 #include "vram_load_3d_graphics.h"
 #include "registers.h"
+#include "ov008/code_020fb0c0_ov008.h"
+#include "main/code_02096248.h"
+#include "code_020d2b04.h"
 
 #pragma thumb on
 

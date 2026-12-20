@@ -1,4 +1,8 @@
 #include "ov001/code_020fce5c.h"
+#include "code_020c39b8.h"
+#include "main/code_020b46fc.h"
+#include "ov001/code_020fe6b8.h"
+#include "ov001/code_020feaf0.h"
 
 #pragma thumb on
 

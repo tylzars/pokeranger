@@ -4,11 +4,11 @@
 #include "main/code_02019000.h"
 #include "main/code_020194b0.h"
 #include "main/code_020d93b4.h"
-#include "main/unk_types.h"
 #include "main/code_02017fd0.h"
 #include "main/code_02015cb4.h"
 #include "main/code_0201950c.h"
 #include "main/code_02017b9c.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb on
 

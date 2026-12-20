@@ -11,6 +11,16 @@
 #include "main/code_02063c04.h"
 #include "main/code_020b132c.h"
 #include "main/code_020b126c.h"
+#include "ov002/code_02108820.h"
+#include "ov002/code_0210b2c0.h"
+#include "main/code_020346f0.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_020935ec.h"
+#include "main/code_0207018c.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02049e1c.h"
+#include "main/code_02001afc.h"
 
 s32 func_ov002_0210a5c8(UnkStruct_0210b9d8 *a, s32 b, s32 c) {
     func_02045ae8((UnkStruct_02045bc0 *) ((u8 *) a + 0x34), b, c);

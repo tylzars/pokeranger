@@ -1,13 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "itcm/code_01ffa148.h"
-#include "main/unk_types.h"
-#include "main/code_020346f0.h"
-#include "main/code_02044b58.h"
-#include "main/code_0202df28.h"
-#include "main/code_020452a0.h"
-#include "main/code_02045384.h"
+
+struct Unk020346f0C;
+class UnkStruct_020346f0;
 
 // Declared here until the code that defines them is added.
 extern "C" {}

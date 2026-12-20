@@ -22,6 +22,13 @@
 #include "fixed_vector_math_4.h"
 #include "code_020c1734.h"
 #include "code_020c1b28.h"
+#include "main/code_0204efa8.h"
+#include "main/code_0205e7d4.h"
+#include "main/code_0201a654.h"
+#include "main/code_02002970.h"
+#include "main/code_02013910.h"
+#include "main/code_0205a898.h"
+#include "main/code_02003e88.h"
 
 #pragma thumb on
 

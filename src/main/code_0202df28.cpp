@@ -4,6 +4,17 @@
 #include "main/code_020426a4.h"
 #include "main/code_02065658.h"
 #include "main/code_020b132c.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02002398.h"
+#include "main/code_02007bc4.h"
+#include "main/code_0202c42c.h"
+#include "main/code_0200568c.h"
+#include "itcm/code_01ffe930.h"
+#include "main/code_02064a28.h"
+#include "main/code_020654c4.h"
+#include "main/code_02065610.h"
+#include "main/code_020b1218.h"
 
 #pragma thumb on
 

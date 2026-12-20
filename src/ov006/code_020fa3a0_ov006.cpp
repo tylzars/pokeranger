@@ -32,6 +32,12 @@
 #include "vram_load_3d_graphics.h"
 #include "file_archive_access_7.h"
 #include "registers.h"
+#include "main/code_02097160.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_020147d4.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb on
 

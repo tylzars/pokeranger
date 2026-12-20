@@ -8,6 +8,18 @@
 #include "main/code_02020470.h"
 #include "main/code_020346f0.h"
 #include "main/code_020b20e8.h"
+#include "main/code_0207018c.h"
+#include "main/code_02047c6c.h"
+#include "main/code_02080a50.h"
+#include "main/code_02081f78.h"
+#include "main/code_02085d20.h"
+#include "main/code_020883b0.h"
+#include "main/code_02089174.h"
+#include "main/code_02062958.h"
+#include "main/code_0207107c.h"
+#include "main/code_02075fcc.h"
+#include "main/code_02077398.h"
+#include "main/code_0208c954.h"
 
 #pragma thumb on
 

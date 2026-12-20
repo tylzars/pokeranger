@@ -15,6 +15,12 @@
 #include "main/code_02029f5c.h"
 #include "main/code_02029ee4.h"
 #include "code_020c833c.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
+#include "ov013/code_020fa3a0_ov013.h"
+#include "ov013/code_020faff0.h"
+#include "ov013/code_020ffa38.h"
+#include "ov013/code_021004f0.h"
 
 #pragma thumb on
 // non-matching: regs: at +0x23c the store through the pointer at mUnk_b618 keeps the constant in r2 and the pointer in

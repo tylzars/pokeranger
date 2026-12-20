@@ -21,6 +21,8 @@
 #include "main/code_020020d4.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#include "main/code_020b7ac8.h"
+#include "main/code_020701e4.h"
 
 #pragma thumb on
 

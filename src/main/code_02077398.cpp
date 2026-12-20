@@ -36,6 +36,13 @@
 #include "main/code_020346f0.h"
 #include "registers.h"
 #include "main/code_02075fcc.h"
+#include "main/code_020194b0.h"
+#include "main/code_0206facc.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201dba4.h"
+#include "main/code_02047c6c.h"
+#include "main/code_020b44a0.h"
+#include "code_020cbe2c.h"
 
 #pragma thumb on
 

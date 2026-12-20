@@ -7,6 +7,7 @@
 #include "fixed_vector_math.h"
 #include "code_020c1504.h"
 #include "main/code_02026570.h"
+#include "itcm/code_01ffa148.h"
 
 #pragma thumb off
 

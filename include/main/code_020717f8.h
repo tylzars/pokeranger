@@ -1,10 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_0207107c.h"
-#include "main/code_02072d54.h"
-#include "main/code_0208e160.h"
+
+class UnkStruct_020737c8;
 
 void func_020729b8(UnkStruct_020737c8 *a, u16 *b);
 void func_020721ec(UnkStruct_020737c8 *a, s32 b, u16 *c);

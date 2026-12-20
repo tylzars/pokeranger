@@ -41,6 +41,19 @@
 #include "main/code_020b132c.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#include "main/code_02005450.h"
+#include "main/code_020054e0.h"
+#include "main/code_02006fb8.h"
+#include "main/code_020194b0.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02096248.h"
+#include "main/code_020aef18.h"
+#include "main/code_020147d4.h"
+#include "main/code_0207018c.h"
+#include "main/code_020b0820.h"
+#include "main/code_02002398.h"
+#include "main/code_02058918.h"
 
 #pragma thumb on
 

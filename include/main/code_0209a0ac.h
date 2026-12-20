@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
+
+class UnkStruct_0209a610;
 
 extern const u8 *data_020eda80[];
 extern const u8 *data_020eda84[];

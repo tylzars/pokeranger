@@ -9,6 +9,9 @@
 #include "main/code_02001fb0.h"
 #include "main/code_02002000.h"
 #include "code_020cbe2c.h"
+#include "main/code_02001afc.h"
+#include "main/code_02001418.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

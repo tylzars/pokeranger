@@ -3,7 +3,7 @@
 #include "code_020c6ea4.h"
 #include "code_020c63a4.h"
 #include "code_020c6d00.h"
-#include "main/unk_c_types.h"
+#include "code_020c615c.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

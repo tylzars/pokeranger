@@ -15,6 +15,14 @@
 #include "main/code_02074ad4.h"
 #include "registers.h"
 #include "code_020c39b8.h"
+#include "ov013/code_02103cf8.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_020faff0.h"
+#include "ov013/code_020fb840.h"
+#include "ov013/code_020ffa38.h"
+#include "ov013/code_02101b54.h"
+#include "main/code_0209a708.h"
+#include "main/code_02085d20.h"
 
 #pragma thumb on
 s32 func_ov013_020fd164(UnkStruct_021033d4 *a, s32 b, s32 c) {

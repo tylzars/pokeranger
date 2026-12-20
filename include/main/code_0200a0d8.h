@@ -1,25 +1,5 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02007bc4.h"
-#include "main/code_02004000.h"
-#include "main/code_02004768.h"
-#include "main/code_02005000.h"
-#include "main/code_0200cc8c.h"
-#include "main/code_0200d000.h"
-#include "main/code_0200e000.h"
-#include "main/code_0200f000.h"
-#include "main/code_02010000.h"
-#include "main/code_02011000.h"
-#include "main/code_020111fc.h"
-#include "main/code_02012000.h"
-#include "main/code_020147d4.h"
-#include "main/code_02016000.h"
-#include "main/code_02056000.h"
-#include "main/code_02058000.h"
-#include "main/code_02064000.h"
-#include "main/code_020b1000.h"
-#include "main/unk_020dc000.h"
-#include "main/code_020b126c.h"
-#include "main/code_020b132c.h"
-#include "main/code_02006dbc.h"
+
+extern u32 *data_020f1888;

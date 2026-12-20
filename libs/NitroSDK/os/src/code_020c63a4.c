@@ -6,7 +6,7 @@
 #include "code_020c6d00.h"
 #include "code_020c6d70.h"
 #include "code_020c80ec.h"
-#include "main/unk_c_types.h"
+#include "interrupt_control_4.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

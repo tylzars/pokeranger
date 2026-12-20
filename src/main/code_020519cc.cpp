@@ -12,6 +12,12 @@
 #include "main/code_02003260.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_02058918.h"
+#include "main/code_02022808.h"
+#include "main/code_0204efa8.h"
+#include "main/code_02059db8.h"
+#include "main/code_02002970.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02057210.h"
 
 #pragma thumb off
 

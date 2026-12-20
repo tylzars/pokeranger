@@ -1,7 +1,6 @@
 #include "code_020c1f28.h"
+#include "registers.h"
 
-extern u16 gDispOn;
-extern u16 gSavedDispMode;
 
 void GX_DispOn(void) {
     u16 a;

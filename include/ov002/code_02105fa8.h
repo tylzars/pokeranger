@@ -1,15 +1,30 @@
 #pragma once
 
 #include "types.h"
-#include "ov002/code_020ff9c8.h"
-#include "main/unk_types.h"
-#include "main/code_02003260.h"
-#include "main/code_020346f0.h"
-#include "main/code_020519cc.h"
-#include "main/code_02063384.h"
-#include "main/code_0201c424.h"
-#include "main/code_0201a5c8.h"
-#include "main/code_02019218.h"
+
+struct Unk02003260A;
+class Unk02003260F;
+struct Unk02017a30;
+struct Unk020194b0;
+struct Unk0201a5c8;
+struct Unk020519ccB;
+class Unk020519ccF;
+class Unk020519ccG;
+class Unk020519ccH;
+class Unk020519ccK;
+struct Unk02063384;
+struct Unk020f18ac;
+struct Unk020f18b4;
+struct Unk020f4724;
+struct Unk020f4fb4;
+struct Unk020f4fbc;
+struct Unk020fb90c;
+class UnkStruct_020346f0;
+class UnkStruct_020519cc;
+struct UnkStruct_020f1878;
+class UnkStruct_020f18c8;
+
+class UnkStruct_0210b9d8;
 
 struct Unk02105fa8C {
     /* 00 */ s32 mUnk_00;

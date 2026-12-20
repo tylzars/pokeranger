@@ -5,7 +5,7 @@
 #include "main/code_020b51f8.h"
 #include "main/code_020daa10.h"
 #include "main/code_020dab14.h"
-#include "main/unk_types.h"
+#include "main/code_0201c9c4.h"
 
 #pragma thumb on
 

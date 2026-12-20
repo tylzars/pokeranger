@@ -1,11 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02048acc.h"
-#include "main/code_02090a0c.h"
-#include "main/code_020b60f8.h"
-#include "main/code_020b63a0.h"
+
+struct Unk02090a0c;
+struct Unk020b60f8B;
+struct Unk020f4730;
 
 struct Unk02090798E {
     /* 0x00 */ u8 pad_00[2];
@@ -52,3 +51,5 @@ extern u8 data_020eb87c[];
 extern u8 data_020eb88c[];
 extern u8 data_020eb89c[];
 extern u8 data_020eb8ac[];
+extern u16 data_020f4728;
+extern u16 data_020f472c;

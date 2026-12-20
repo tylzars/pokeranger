@@ -1,29 +1,15 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020b44a0.h"
 #include "main/code_0202c330.h"
-#include "file_archive_access_7.h"
-#include "main/unk_types.h"
-#include "main/code_02001af4.h"
-#include "main/code_02074ad4.h"
-#include "main/code_02097f74.h"
 #include "main/code_0208e818.h"
-#include "main/code_020295fc.h"
-#include "main/code_02029ee4.h"
-#include "main/code_0202b680.h"
-#include "main/code_0202b6cc.h"
-#include "main/code_0208eac8.h"
-#include "main/code_020b6714.h"
 #include "main/code_02096248.h"
-#include "main/code_020b11c4.h"
-#include "main/code_020b4f84.h"
-#include "code_020cbe2c.h"
-#include "main/code_02096524.h"
-#include "main/code_020b4fb0.h"
-#include "main/code_020b5148.h"
 #include "main/code_0202ba08.h"
 #include "main/code_0208fbf8.h"
+#include "main/code_0208eebc.h"
+#include "main/code_02072d54.h"
+
+struct Unk020b6714;
 
 class UnkStruct_0208802cB {
 public:
@@ -62,7 +48,32 @@ public:
     ~UnkStruct_0202c2e0();
 };
 
-#include "main/code_0208eebc.h"
+class UnkStruct_020b7b10 {
+public:
+    UnkStruct_020b7b10();
+    virtual ~UnkStruct_020b7b10();
+    virtual void func_v2(s32 a);
+
+    /* 04 */ u8 mUnk_04[0xc];
+};
+
+struct Unk0208a0b4B {
+    /* 00 */ u32 mUnk_00[9];
+};
+
+class UnkStruct_0202025c : public UnkStruct_02020470 {
+public:
+    UnkStruct_0202025c(s32 *a) {
+        *(Unk0208a0b4B *) ((u8 *) this + 0x14) = *(Unk0208a0b4B *) a;
+        *(s32 *) ((u8 *) this + 0x38) = 0;
+        *(s32 *) ((u8 *) this + 0x3c) = 0;
+        *(u16 *) ((u8 *) this + 0x40) = 0;
+    }
+    s32 func_0202025c();
+    s32 func_02020278();
+
+    /* 04 */ UnkStruct_020b7b10 mUnk_04;
+};
 
 class UnkStruct_0208802c : public UnkStruct_0202025c {
 public:
@@ -128,6 +139,7 @@ public:
 
 // callees without a header yet
 Unk02096248B *func_020b2118(u32 a);
+
 u32 func_0201cf50();
 extern "C" void DC_FlushRange(const void *a, u32 b);
 
@@ -136,16 +148,3 @@ extern UnkStruct_020ea990 data_020ea990;
 extern u8 data_020eb550[];
 extern u8 data_020eb568[];
 extern Unk020b6714 *data_020f5008;
-
-#include "main/code_0208ea70.h"
-#include "main/code_02029f5c.h"
-#include "main/code_02096610.h"
-#include "main/code_0208e6f4.h"
-#include "main/code_020b45b8.h"
-#include "main/code_0202b688.h"
-#include "main/code_0202b5c8.h"
-#include "main/code_0202b708.h"
-#include "main/code_02096594.h"
-#include "main/code_0208e160.h"
-#include "main/code_0208e818.h"
-#include "main/code_0208eb20.h"

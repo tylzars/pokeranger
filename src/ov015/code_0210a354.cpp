@@ -1,6 +1,5 @@
 #include "ov015/code_0210a354.h"
 #include "ov015/code_0210a638.h"
-#include "ov015/unk_types.h"
 
 u8 *func_ov015_0210a474() {
     return func_ov015_0210a638() + 0x78;

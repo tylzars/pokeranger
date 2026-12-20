@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02003260.h"
-#include "main/code_02017a30.h"
-#include "main/code_02040018.h"
 #include "code_020c7d94.h"
-#include "main/code_02053ea8.h"
+#include "main/code_02048acc.h"
+#include "main/code_0200a0d8.h"
+
+class Unk02040018E;
+struct Unk020700dc;
 
 class UnkStruct_02049e1c;
 
@@ -54,5 +54,29 @@ void func_02048fa8(UnkStruct_02049e1c *a);
 int func_02049090(UnkStruct_02049e1c *a);
 int func_020490d8(UnkStruct_02049e1c *a);
 int func_020490f4(UnkStruct_02049e1c *a);
-
 s32 func_020510f8(Unk02003260C *a);
+
+class Unk020f4724B {
+public:
+    virtual void vfunc_0();
+    virtual void vfunc_1();
+    virtual s32 vfunc_2();
+    virtual void vfunc_3();
+    virtual void vfunc_4();
+    virtual s32 vfunc_5();
+    virtual s32 vfunc_6();
+    virtual s32 vfunc_7();
+    virtual void vfunc_8(Unk020700dc *a);
+    virtual s32 vfunc_9(s32 a, s32 b);
+    virtual void vfunc_10(s32 a);
+    virtual void vfunc_11(s32 a);
+    virtual void vfunc_12(s32 a);
+    virtual void vfunc_13(s32 a);
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16(s32 a);
+    virtual void vfunc_17(s32 a, s32 b);
+    virtual s32 vfunc_18();
+    virtual s32 vfunc_19();
+    virtual void vfunc_20(s32 a, s32 b);
+};

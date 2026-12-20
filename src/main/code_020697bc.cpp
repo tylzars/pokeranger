@@ -1,6 +1,13 @@
 #include "main/code_020697bc.h"
 #include "main/code_020d580c.h"
 #include "main/code_020d59ac.h"
+#include "main/code_020878ac.h"
+#include "file_command_handlers.h"
+#include "file_archive_access_7.h"
+#include "main/code_02068fa4.h"
+#include "main/code_020b44a0.h"
+#include "main/code_020b45b8.h"
+#include "code_020cbe2c.h"
 
 #pragma thumb on
 

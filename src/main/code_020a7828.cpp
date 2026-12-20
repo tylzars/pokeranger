@@ -7,6 +7,14 @@
 #include "main/code_02001650.h"
 #include "main/code_02002e00.h"
 #include "main/code_02007818.h"
+#include "main/code_02074ad4.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020147d4.h"
+#include "main/code_0207018c.h"
+#include "main/code_0201dba4.h"
+#include "main/code_02001afc.h"
+#include "main/code_02085d20.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 

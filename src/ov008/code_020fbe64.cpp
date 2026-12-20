@@ -11,6 +11,9 @@
 #include "code_020c1734.h"
 #include "code_020c1504.h"
 #include "code_020c1734.h"
+#include "ov008/code_020fa3a0_ov008.h"
+#include "ov008/code_020fa8b0.h"
+#include "ov008/code_020fb0c0_ov008.h"
 
 extern s16 data_020df688[];
 extern u8 data_ov008_020fd228[];

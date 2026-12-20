@@ -6,6 +6,23 @@
 #include "main/code_020a2fb4.h"
 #include "main/code_02017b9c.h"
 #include "main/code_020346f0.h"
+#include "main/code_02003e88.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201b174.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02096248.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_0201a654.h"
+#include "main/code_02012ef4.h"
+#include "main/code_02047acc.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02001afc.h"
+#include "main/code_02047210.h"
+#include "main/code_0204fef8.h"
+#include "main/code_02056854.h"
+#include "main/code_0209b2f0.h"
 
 #pragma thumb on
 

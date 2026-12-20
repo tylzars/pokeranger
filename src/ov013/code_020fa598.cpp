@@ -11,6 +11,13 @@
 #include "main/code_0208de18.h"
 #include "main/code_0208e160.h"
 #include "main/code_0208e140.h"
+#include "ov013/code_02103cf8.h"
+#include "ov013/code_020ffa38.h"
+#include "ov013/code_0210153c.h"
+#include "ov013/code_02101b54.h"
+#include "main/code_0208cca4.h"
+#include "main/code_02012ef4.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb on
 s32 UnkStruct_021033d4::func_ov013_020fa598(s32 a) {

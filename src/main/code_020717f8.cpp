@@ -10,6 +10,11 @@
 #include "main/code_020878ac.h"
 #include "registers.h"
 #include "main/code_02029ee4.h"
+#include "main/code_020147d4.h"
+#include "main/code_0208cca4.h"
+#include "main/code_02097f74.h"
+#include "main/code_02001afc.h"
+#include "main/code_0207107c.h"
 
 #pragma thumb on
 

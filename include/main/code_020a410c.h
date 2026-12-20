@@ -1,31 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0209b1dc.h"
-#include "main/code_0209b2f0.h"
-#include "main/unk_types.h"
-#include "main/code_020a2fb4.h"
-#include "main/code_02003260.h"
-#include "main/code_020029a8.h"
-#include "main/code_02002398.h"
-#include "main/code_020346f0.h"
-#include "main/code_02047acc.h"
-#include "main/code_0209b054.h"
-#include "main/code_0209a000.h"
-#include "main/code_02099b80.h"
-#include "main/code_0209aaf8.h"
-#include "main/code_02088c34.h"
-#include "main/code_02017b34.h"
-#include "main/code_0204f568.h"
-#include "main/code_0201a2bc.h"
-#include "main/code_0201a104.h"
-#include "main/code_0201a5c8.h"
-#include "main/code_0201f150.h"
-#include "main/code_02019218.h"
-#include "main/code_02092d04.h"
-#include "main/code_02070808.h"
-#include "main/code_02068fa4.h"
-#include "main/code_020d93b4.h"
+#include "main/code_020027b8.h"
+#include "main/code_02005fe8.h"
+
+struct UnkStruct_020a2fb4;
 
 typedef s32 (UnkStruct_020a2fb4::*Unk020a410cA)();
 typedef s32 (UnkStruct_020a2fb4::*Unk020a410cB)(s32 a);
@@ -131,4 +110,49 @@ void func_020a54ec(s32 a, s32 b, s32 c);
 s32 func_020a555c(s32 a);
 s32 func_020a5570(s32 a);
 
-// callees without a header yet
+struct Unk020067acC {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 pad_01[0x3];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+};
+
+class UnkStruct_020a5584 : public UnkStruct_02005fe8 {
+public:
+    virtual ~UnkStruct_020a5584();
+    virtual void func_v2(s32 a);
+    virtual s32 func_v7(s32 a, s32 b);
+
+    /* 20 */ u8 mUnk_20;
+    /* 21 */ u8 pad_21[0x3];
+    /* 24 */ s32 mUnk_24;
+};
+
+class UnkStruct_020a55cc : public UnkStruct_02006020 {
+public:
+    virtual ~UnkStruct_020a55cc();
+    virtual void func_v2(s32 a);
+    virtual s32 func_v7(s32 a, s32 b);
+
+    /* 29 */ u8 mUnk_29;
+    /* 2a */ u8 mUnk_2a;
+};
+
+class UnkStruct_020a5624 : public UnkStruct_020028f4 {
+public:
+    static void *operator new(unsigned long a);
+    UnkStruct_020a5624(Unk020067acB *a);
+    virtual ~UnkStruct_020a5624();
+    virtual void func_v2(s32 a);
+    virtual s32 func_v7(s32 a, s32 b, s32 c);
+    virtual s32 func_v8(Unk020067acC *a);
+    virtual void func_v9(Unk020067acC *a);
+
+    /* 5c */ u8 mUnk_5c;
+    /* 5d */ u8 pad_5d[0x3];
+    /* 60 */ s32 mUnk_60;
+    /* 64 */ s32 mUnk_64;
+    /* 68 */ s32 mUnk_68;
+    /* 6c */ s32 mUnk_6c;
+};

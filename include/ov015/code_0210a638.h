@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "ov015/unk_types.h"
 #include "code_020d1a1c.h"
+
+struct Unk0210a210;
 
 extern u8 data_ov015_0210a83c[];
 extern u8 data_ov015_0210a7e0[];

@@ -1,4 +1,6 @@
 #include "ov013/code_021059c8.h"
+#include "main/code_02007048.h"
+#include "ov013/code_02105b1c.h"
 
 extern void *data_ov013_02107260[];
 

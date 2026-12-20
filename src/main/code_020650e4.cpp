@@ -1,4 +1,7 @@
 #include "main/code_020650e4.h"
+#include "main/code_020651f8.h"
+#include "itcm/code_01ffe930.h"
+#include "main/code_020b1478.h"
 
 #pragma thumb off
 

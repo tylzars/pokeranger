@@ -1,6 +1,8 @@
 #include "ov013/code_020faf54.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020201f0.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
 
 void UnkStruct_021033d4::func_ov013_020faf98(u8 a) {
     func_ov013_020fafb4(9);

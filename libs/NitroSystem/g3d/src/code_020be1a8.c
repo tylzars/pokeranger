@@ -1,5 +1,4 @@
 #include "code_020be1a8.h"
-#include "main/unk_c_types.h"
 #include "code_020bdd10.h"
 #include "code_020bdd1c.h"
 #include "code_020be510.h"
@@ -8,6 +7,7 @@
 #include "code_020cbb2c.h"
 #include "code_020cbc00.h"
 #include "code_020cbe2c.h"
+#include "code_020bdd28.h"
 
 BOOL func_020be1a8(Unk020f5a6c *a, NNSSndHeap *b, BOOL c) {
     s32 n;

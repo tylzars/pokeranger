@@ -2,6 +2,20 @@
 #include "main/code_02048acc.h"
 #include "main/code_0206f520.h"
 #include "main/code_0206fa00.h"
+#include "fixed_vector_math.h"
+#include "main/code_020655e0.h"
+#include "main/code_02066774.h"
+#include "main/code_02069c40.h"
+#include "main/code_0206e29c.h"
+#include "main/code_02006fc8.h"
+#include "main/code_020071f8.h"
+#include "main/code_02007484.h"
+#include "main/code_02066ef0.h"
+#include "main/code_02069c98.h"
+#include "main/code_0206cb2c.h"
+#include "main/code_0206d4e8.h"
+#include "main/code_020698d4.h"
+#include "main/code_020b2bd4.h"
 
 #pragma thumb off
 

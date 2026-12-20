@@ -4,6 +4,10 @@
 #include "main/code_02042b98.h"
 #include "main/code_0202d20c.h"
 #include "main/code_02058918.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02059db8.h"
+#include "main/code_02007bc4.h"
 
 #pragma thumb on
 

@@ -9,9 +9,20 @@
 #include "main/code_020b4fb0.h"
 #include "main/code_020b5148.h"
 #include "main/code_020878ac.h"
-#include "main/unk_types.h"
 #include "code_020c833c.h"
 #include "file_archive_access_7.h"
+#include "main/code_02003260.h"
+#include "main/code_020346f0.h"
+#include "main/code_02040018.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02059db8.h"
+#include "main/code_02002970.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02049e1c.h"
+#include "main/code_0204fc68.h"
+#include "main/code_0204fef8.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

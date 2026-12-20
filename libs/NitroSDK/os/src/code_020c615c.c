@@ -1,4 +1,5 @@
 #include "code_020c615c.h"
+#include "interrupt_control_4.h"
 
 void OS_Halt(void);
 u32 OS_DisableInterrupts(void);

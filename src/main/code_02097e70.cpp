@@ -1,6 +1,7 @@
 #include "main/code_02097e70.h"
 #include "main/code_020b20e8.h"
 #include "cpu_copy_fill_2.h"
+#include "main/code_02097ef0.h"
 
 #pragma thumb on
 

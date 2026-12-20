@@ -1,7 +1,15 @@
 #pragma once
 
 #include "types.h"
-#include "ov014/unk_types.h"
+
+struct Unk020fce18 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ const u8 *mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 pad_0e[0x2];
+};
 
 extern Unk020fce18 data_ov014_020fce18[];
 extern u8 data_ov014_020fd17c[];

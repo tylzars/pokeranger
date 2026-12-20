@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02006fc8.h"
+
+struct Unk02006fc8;
+class UnkStruct_0200568c;
 
 // Declared here until the code that defines them is added.
 u16 func_02006fc0(Unk02006fc8 *a);

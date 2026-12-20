@@ -1,5 +1,4 @@
 #include "main/code_02044264.h"
-#include "main/unk_types.h"
 #include "main/code_02003260.h"
 #include "main/code_0202cb30.h"
 #include "main/code_02015cb4.h"
@@ -17,6 +16,10 @@
 #include "main/code_020a5d28.h"
 #include "main/code_020b132c.h"
 #include "main/code_02022808.h"
+#include "main/code_020147d4.h"
+#include "main/code_02016f20.h"
+#include "main/code_02001afc.h"
+#include "main/code_0206eb40.h"
 
 #pragma thumb on
 

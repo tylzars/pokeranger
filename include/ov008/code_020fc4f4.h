@@ -1,9 +1,13 @@
 #pragma once
 
 #include "types.h"
-#include "ov008/unk_types.h"
+#include "main/code_020a9b4c.h"
+#include "ov008/code_020fbe64.h"
+
+struct Unk020fc4f4G;
 
 extern u8 data_ov008_020fd288[];
+
 struct Unk020fc4f4D {
     /* 00 */ s8 mUnk_00;
     /* 01 */ s8 mUnk_01;
@@ -33,3 +37,13 @@ void func_ov008_020fc8d8(void *a, u32 b);
 void func_ov008_020fc994(s32 a, s32 b, s32 c, u32 d);
 void func_ov008_020fca00(u32 a);
 void func_ov008_020fca90(s32 a, s32 b, s32 c, s32 d, s32 e);
+
+struct Unk020fc4f4E : Unk020fc4f4A {
+    /* 0c */ u32 *mUnk_0c;
+    /* 10 */ u32 mUnk_10;
+};
+
+struct Unk020fc4f4F : Unk020a9b4cA {
+    /* 0c */ u32 *mUnk_0c;
+    /* 10 */ u32 mUnk_10;
+};

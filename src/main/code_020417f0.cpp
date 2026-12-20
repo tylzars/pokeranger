@@ -1,7 +1,7 @@
 #include "main/code_020417f0.h"
-#include "main/unk_types.h"
 #include "main/code_0202d20c.h"
 #include "main/code_02007bc4.h"
+#include "main/code_02058084.h"
 
 #pragma thumb on
 

@@ -1,4 +1,5 @@
 #include "main/code_0201082c.h"
+#include "main/code_020b1218.h"
 
 #pragma thumb off
 

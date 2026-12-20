@@ -17,6 +17,8 @@
 #include "main/code_020b6494.h"
 #include "cpu_copy_fill_2.h"
 #include "registers.h"
+#include "main/code_02048acc.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb off
 

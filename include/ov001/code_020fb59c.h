@@ -1,18 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "ov001/unk_types.h"
-#include "ov001/code_020fe6b8.h"
-#include "ov001/code_020feaf0.h"
-#include "ov001/code_020fd240.h"
-#include "main/code_020346f0.h"
-#include "main/code_020b20b0.h"
-#include "main/code_020b20e8.h"
-#include "main/code_020b6714.h"
-#include "main/code_020a604c.h"
-#include "main/code_020b46fc.h"
-#include "code_020c39b8.h"
-#include "ov001/code_020fe6b8.h"
+#include "ov001/code_020fad9c.h"
+#include "main/code_020b7ac8.h"
+
+class UnkStruct_020fb6ccC;
 
 extern u8 data_ov001_020feafc[];
 extern u8 data_ov001_020feb40[];
@@ -49,3 +41,54 @@ extern u8 data_ov001_020ff604[];
 
 void func_ov001_020fba8c(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov001_020fb964(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s16 e, s32 f, u8 g);
+
+class UnkStruct_020fb59c {
+public:
+    UnkStruct_020fb59c();
+    virtual void func_v0(s32 a);
+
+    /* 04 */ Unk020fb59cC mUnk_04;
+    /* 18 */ Unk020fb59cC mUnk_18;
+    /* 2c */ Unk020fb59cC mUnk_2c;
+    /* 40 */ Unk020fb59cC mUnk_40;
+    /* 54 */ Unk020fb59cC mUnk_54;
+    /* 68 */ Unk020fb59cC mUnk_68;
+};
+
+class UnkStruct_020fb6ccC : public UnkStruct_020fb59c {
+public:
+    UnkStruct_020fb6ccC();
+    /* 7c */ Unk020fb59cC mUnk_7c;
+    /* 90 */ Unk020fb59cC mUnk_90;
+    /* a4 */ Unk020fb59cC mUnk_a4;
+    /* b8 */ Unk020fb59cC mUnk_b8;
+    /* cc */ Unk020fb59cC mUnk_cc;
+    /* e0 */ Unk020fb59cC mUnk_e0;
+    /* f4 */ Unk020fb59cC mUnk_f4;
+    /* 108 */ Unk020fb59cC mUnk_108;
+    /* 11c */ Unk020fb59cC mUnk_11c;
+    /* 130 */ Unk020fb59cC mUnk_130;
+    /* 144 */ Unk020fb59cC mUnk_144;
+    /* 158 */ Unk020fb59cC mUnk_158;
+    /* 16c */ Unk020fb59cC mUnk_16c;
+    /* 180 */ Unk020fb59cC mUnk_180;
+    /* 194 */ Unk020fb59cC mUnk_194;
+};
+
+class UnkStruct_020fb6cc {
+public:
+    UnkStruct_020fb6cc();
+    ~UnkStruct_020fb6cc();
+
+    /* 00 */ Unk020fb6ccB *mUnk_00;
+    /* 04 */ UnkStruct_020fb6ccC *mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u8 mUnk_0e;
+    /* 0f */ u8 mUnk_0f;
+    /* 10 */ u8 mUnk_10[0x4];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 mUnk_1c;
+    /* 20 */ UnkStruct_020b7ac8 mUnk_20;
+};

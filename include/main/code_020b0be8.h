@@ -1,26 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "code_020c22f0.h"
-#include "main/unk_types.h"
-#include "main/code_020b6714.h"
-#include "main/code_020b20b0.h"
-#include "main/code_020b1064.h"
 #include "main/code_02000f90.h"
-#include "main/code_02000b88.h"
-#include "registers.h"
-#include "code_020c7d94.h"
-#include "code_020c20d8.h"
-#include "code_020c273c.h"
-#include "cpu_copy_fill.h"
-#include "vram_bank_display_setup.h"
-#include "arena_cache_init_2.h"
-#include "code_020c7350.h"
-#include "code_020c7530.h"
-#include "code_020c1ed8.h"
-#include "code_020cbec0.h"
-#include "code_020c76dc.h"
-#include "code_020c7040.h"
+#include "code_020c6950.h"
+
+struct Unk02000b88B;
+struct Unk020b6714;
 
 extern "C" {
 u32 OS_GetLockID();
@@ -28,8 +13,6 @@ void RTC_Init();
 }
 
 extern Unk020b6714 *data_020f5008;
-
-// callees without a header yet
 
 void func_020b0dc0();
 void func_020b0e14();
@@ -42,3 +25,20 @@ s32 func_020b0f78(void *a, OSArenaId b, u32 c, ...);
 void func_020b0fa4(Unk020b0e6cB *a, u32 b, ...);
 void func_020b1018(void *a, Unk020b0e6cB *b, OSArenaId c, u32 d, ...);
 void func_020b104c(void *a);
+
+class UnkStruct_02000e64 : public UnkStruct_02000f90 {
+public:
+    UnkStruct_02000e64();
+    UnkStruct_02000e64(Unk02000b88B *a);
+    virtual ~UnkStruct_02000e64();
+    virtual void func_02000fe0();
+    void func_020b0c2c();
+    void func_020b0c68();
+
+    /* 38 */ void *mUnk_38;
+    /* 3c */ void *mUnk_3c;
+    /* 40 */ void *mUnk_40;
+    /* 44 */ Unk020b6714 *mUnk_44;
+    /* 48 */ u8 pad_48[0x4];
+    /* 4c */ void *mUnk_4c;
+};

@@ -5,6 +5,7 @@
 #include "main/code_0202a360.h"
 #include "main/code_02095df8.h"
 #include "main/code_020961bc.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb off
 

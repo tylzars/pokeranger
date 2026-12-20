@@ -1,5 +1,18 @@
 #include "ov002/code_020ff694.h"
 #include "ov002/code_0210a5c8.h"
+#include "ov002/code_020fa3a0_ov002.h"
+#include "ov002/code_0210b2c0.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02092d04.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_0207018c.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02049e1c.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02001afc.h"
+#include "main/code_02017b34.h"
 
 // non-matching: regs, order: the zero for the first halfword store in r1 vs r0, and the byte test that follows in r0 vs
 // r1; 4 words differ (first +0x4)

@@ -12,6 +12,12 @@
 #include "code_020c7d94.h"
 #include "code_020c8100.h"
 #include "registers.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_020fa3a0_ov013.h"
+#include "main/code_0208fc40.h"
+#include "main/code_0208ddd4.h"
+#include "main/code_0209a708.h"
+#include "main/code_02001afc.h"
 
 static inline void func_ov013_02103cf8_inline(Vec3 *a, Vec3 *b) {
     Vec3 c;

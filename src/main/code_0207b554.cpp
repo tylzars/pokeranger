@@ -26,6 +26,12 @@
 #include "main/code_0202b680.h"
 #include "file_archive_access_7.h"
 #include "code_020c5034.h"
+#include "main/code_02079d88.h"
+#include "main/code_0201dba4.h"
+#include "main/code_0207208c.h"
+#include "main/code_02097f74.h"
+#include "main/code_020147d4.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

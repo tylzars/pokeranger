@@ -16,6 +16,10 @@
 #include "main/code_02007bc4.h"
 #include "main/code_02007818.h"
 #include "main/code_0204e954.h"
+#include "main/code_02022808.h"
+#include "main/code_020147d4.h"
+#include "main/code_02028da8.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb off
 

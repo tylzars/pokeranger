@@ -4,7 +4,7 @@
 #include "wide_char_search.h"
 #include "code_020d339c.h"
 #include "code_020c6d70.h"
-#include "main/unk_c_types.h"
+#include "code_020c615c.h"
 
 extern Unk020f12f8 data_020f12f8;
 extern FILE data_020f123c;

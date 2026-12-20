@@ -1,9 +1,13 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0205f778.h"
-#include "main/code_0205f2c4.h"
-#include "main/code_02061324.h"
+
+struct Unk0205f2c4F;
+struct Unk0205f2c4G;
+struct Unk0205f2c4H;
+struct Unk0205f778B;
+struct Unk02061324B;
+class UnkStruct_020519cc;
 
 void func_0205ff3c(Unk0205f778B *a);
 void func_020601ec(Unk0205f778B *a, s32 b);
@@ -39,3 +43,10 @@ Unk0205f2c4H *func_02060fd4(Unk0205f2c4H *a, UnkStruct_020519cc *b);
 void func_02061058(Unk02061324B *a);
 void func_0206118c(Unk02061324B *a);
 void func_02061278(Unk02061324B *a);
+
+extern s32 data_020e7b6c;
+extern s32 data_020e7b70;
+extern s32 data_020e7b74;
+extern s32 data_020e7b78;
+extern s32 data_020e7b7c;
+extern s32 data_020e7b80;

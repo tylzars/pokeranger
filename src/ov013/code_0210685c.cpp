@@ -1,5 +1,8 @@
 #include "ov013/code_0210685c.h"
 #include "main/code_020020d4.h"
+#include "main/code_02007048.h"
+#include "ov013/code_02106a00.h"
+#include "ov013/code_02106be8.h"
 
 void UnkStruct_02106a30::func_ov013_02106878(s32 a, s32 b) {
     s32 i;

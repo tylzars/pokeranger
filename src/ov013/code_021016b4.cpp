@@ -5,6 +5,10 @@
 #include "main/code_020b6714.h"
 #include "main/code_02001afc.h"
 #include "code_020c5034.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_02103cf8.h"
+#include "main/code_0208fc40.h"
+#include "main/code_02096610.h"
 
 void UnkStruct_021033d4::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
     if (c != 0 && a != 0) {

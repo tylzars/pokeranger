@@ -1,6 +1,5 @@
 #pragma once
 
-#include "registers.h"
 #include "types.h"
 
 #ifdef __cplusplus
@@ -15,3 +14,5 @@ void GX_DispOn(void);
 #ifdef __cplusplus
 }
 #endif
+extern u16 gDispOn;
+extern u16 gSavedDispMode;

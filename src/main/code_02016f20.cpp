@@ -8,7 +8,14 @@
 #include "main/code_020194b0.h"
 #include "main/code_02092d04.h"
 #include "main/code_020d93b4.h"
-#include "main/unk_types.h"
+#include "main/code_020346f0.h"
+#include "main/code_02040018.h"
+#include "main/code_02059db8.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_0202c408.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02017af0.h"
 
 #pragma thumb on
 

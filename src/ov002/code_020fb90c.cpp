@@ -27,6 +27,18 @@
 #include "ov002/code_02105fa8.h"
 #include "ov002/code_02108820.h"
 #include "ov002/code_0210a5c8.h"
+#include "ov002/code_020fa3a0_ov002.h"
+#include "ov002/code_0210b2c0.h"
+#include "main/code_020a604c.h"
+#include "main/code_0204efa8.h"
+#include "main/code_0206facc.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_0207018c.h"
+#include "main/code_02047c6c.h"
+#include "main/code_020a6d18.h"
+#include "main/code_02049e1c.h"
+#include "main/code_02001afc.h"
 
 s32 func_ov002_020fc784(Unk020fb90c *a, Unk02003260A *b) {
     s32 i;

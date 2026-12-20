@@ -1,6 +1,10 @@
 #include "main/code_0200f410.h"
 #include "main/code_0201233c.h"
 #include "main/code_02058918.h"
+#include "main/code_0204efa8.h"
+#include "main/code_02059db8.h"
+#include "main/code_02096248.h"
+#include "main/code_0200a0d8.h"
 
 #pragma thumb off
 

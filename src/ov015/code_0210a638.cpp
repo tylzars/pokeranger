@@ -1,4 +1,5 @@
 #include "ov015/code_0210a638.h"
+#include "ov015/code_02108400.h"
 
 u8 *func_ov015_0210a638() {
     return data_ov015_0210a83c;

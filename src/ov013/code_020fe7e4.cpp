@@ -8,6 +8,12 @@
 #include "main/code_020201f0.h"
 #include "main/code_02029ee4.h"
 #include "ov015/code_02108400.h"
+#include "ov013/code_020fa440.h"
+#include "ov013/code_020fa598.h"
+#include "ov013/code_02103cf8.h"
+#include "ov013/code_02106be8.h"
+#include "ov013/code_020fa3a0_ov013.h"
+#include "ov013/code_020faff0.h"
 
 #pragma thumb on
 UnkStruct_0201e8d0B *func_ov013_020fe7e4(UnkStruct_021033d4 *a, s32 b, s32 c) {

@@ -22,6 +22,14 @@
 #include "code_020c833c.h"
 #include "cpu_copy_fill_2.h"
 #include "registers.h"
+#include "ov000/code_020fc400.h"
+#include "main/code_02097160.h"
+#include "main/code_0206facc.h"
+#include "main/code_02047c6c.h"
+#include "main/code_02001418.h"
+#include "main/code_0201ce4c.h"
+#include "main/code_0201cff4.h"
+#include "main/code_02085d20.h"
 
 s32 UnkStruct_020fc400::func_ov000_020fc344() {
     s32 r;

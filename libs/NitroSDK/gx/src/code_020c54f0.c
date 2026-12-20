@@ -4,7 +4,6 @@
 #include "code_020c273c.h"
 #include "code_020c2910.h"
 #include "code_020c2b08.h"
-#include "main/unk_c_types.h"
 
 extern u32 GXi_DmaId;
 void MI_WaitDma(u32 dmaNo);

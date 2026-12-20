@@ -31,6 +31,19 @@
 #include "cpu_copy_fill_2.h"
 #include "file_archive_access_7.h"
 #include "registers.h"
+#include "ov014/code_020fa3a0_ov014.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201cf54.h"
+#include "main/code_0204efa8.h"
+#include "main/code_020519cc.h"
+#include "main/code_02092d04.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_020b567c.h"
+#include "main/code_02007bc4.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02001afc.h"
+#include "main/code_0201ce4c.h"
+#include "main/code_02001184.h"
 
 #pragma thumb on
 

@@ -1,6 +1,5 @@
 #include "code_020d0d28.h"
 
-extern u16 wmInitialized;
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 extern WMArm9Buf *wm9buf;
 

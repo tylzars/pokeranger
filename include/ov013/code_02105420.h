@@ -1,8 +1,32 @@
 #pragma once
 
 #include "types.h"
-#include "ov013/unk_types.h"
+
+struct Unk020295fc;
 
 extern void *data_ov013_02107400[];
+
+class UnkStruct_02105420 {
+public:
+    UnkStruct_02105420();
+    virtual void func_v0();
+    virtual s32 func_v1(s32 a);
+    virtual void func_v2(s32 a, s32 b);
+    virtual void func_v3();
+    virtual s32 func_v4(s32 a, s32 b);
+    virtual s32 func_v5(s32 a, s32 b);
+
+    /* 04 */ u8 pad_04[0x10];
+    /* 14 */ s8 mUnk_14;
+    /* 15 */ s8 mUnk_15;
+    /* 16 */ u8 mUnk_16;
+    /* 17 */ u8 mUnk_17;
+    /* 18 */ u8 mUnk_18;
+    /* 19 */ u8 mUnk_19;
+    /* 1a */ u8 mUnk_1a;
+    /* 1b */ u8 mUnk_1b;
+    /* 1c */ void *mUnk_1c;
+    /* 20 */ Unk020295fc *mUnk_20[4];
+};
 
 UnkStruct_02105420 *func_ov013_02105420(UnkStruct_02105420 *a);

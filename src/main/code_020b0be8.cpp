@@ -7,6 +7,23 @@
 #include "main/code_020b5a14.h"
 #include "main/code_020b5a58.h"
 #include "registers.h"
+#include "vram_bank_display_setup.h"
+#include "code_020c20d8.h"
+#include "code_020c273c.h"
+#include "cpu_copy_fill.h"
+#include "arena_cache_init_2.h"
+#include "code_020c7350.h"
+#include "code_020c7d94.h"
+#include "main/code_02000b88.h"
+#include "main/code_020b6714.h"
+#include "main/code_02000e10.h"
+#include "main/code_020b1064.h"
+#include "code_020c1ed8.h"
+#include "code_020c22f0.h"
+#include "code_020c7040.h"
+#include "code_020c7530.h"
+#include "code_020c76dc.h"
+#include "code_020cbec0.h"
 
 #pragma thumb on
 

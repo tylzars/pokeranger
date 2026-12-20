@@ -2,6 +2,22 @@
 #include "main/code_0206be10.h"
 #include "main/code_020d93b4.h"
 #include "main/code_020a410c.h"
+#include "main/code_02017a30.h"
+#include "main/code_02040018.h"
+#include "main/code_020147d4.h"
+#include "main/code_0209af3c.h"
+#include "main/code_02007bc4.h"
+#include "code_020c1750.h"
+#include "main/code_02001afc.h"
+#include "main/code_02002708.h"
+#include "main/code_020029a8.h"
+#include "main/code_02002e00.h"
+#include "main/code_02002e90.h"
+#include "main/code_02017b34.h"
+#include "main/code_0204fef8.h"
+#include "main/code_02056854.h"
+#include "main/code_020b132c.h"
+#include "code_020c80ec.h"
 
 s32 func_020a2fb4(UnkStruct_020a2fb4 *p) {
     UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02017b74(

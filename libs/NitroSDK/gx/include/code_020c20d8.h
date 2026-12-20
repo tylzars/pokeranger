@@ -1,6 +1,5 @@
 #pragma once
 
-#include "registers.h"
 #include "types.h"
 
 #ifdef __cplusplus
@@ -13,3 +12,4 @@ void GX_InitGXState(void);
 #ifdef __cplusplus
 }
 #endif
+extern u16 gVramLockId;

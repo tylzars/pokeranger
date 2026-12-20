@@ -2,6 +2,8 @@
 #include "main/code_02074ad4.h"
 #include "main/code_02001af4.h"
 #include "code_020c7d94.h"
+#include "ov013/code_02106a00.h"
+#include "ov013/code_02106be8.h"
 
 UnkStruct_02106a30::UnkStruct_02106a30() {
     s32 i;

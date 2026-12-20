@@ -2,6 +2,7 @@
 #include "main/code_020aef18.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020daa78.h"
+#include "code_020d2b04.h"
 
 #pragma thumb off
 #pragma optimize_for_size off

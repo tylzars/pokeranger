@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02003260.h"
 
 extern u8 data_020e480c[];
 extern u8 data_020e4b00[];
@@ -30,3 +28,5 @@ struct Unk020027b8 {
 };
 
 Unk020027b8 *func_020027b8(void *a, s32 b);
+
+typedef Vec3 Unk020067acB;

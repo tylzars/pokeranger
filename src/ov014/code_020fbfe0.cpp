@@ -1,8 +1,11 @@
 #include "ov014/code_020fbfe0.h"
-#include "main/unk_types.h"
 #include "main/code_0202b708.h"
 #include "main/code_02097f74.h"
 #include "registers.h"
+#include "ov014/code_020fc080.h"
+#include "ov014/code_020fa3a0_ov014.h"
+#include "main/code_020147d4.h"
+#include "main/code_02001afc.h"
 
 #pragma thumb on
 void UnkStruct_020fc498::func_ov014_020fbfe0() {

@@ -20,6 +20,15 @@
 #include "main/code_02017b9c.h"
 #include "main/code_02019218.h"
 #include "main/code_020346f0.h"
+#include "main/code_020a2fb4.h"
+#include "ov002/code_0210b2c0.h"
+#include "main/code_02059db8.h"
+#include "main/code_0206450c.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_0202c408.h"
+#include "main/code_0207018c.h"
+#include "main/code_0201f8d4.h"
 
 // non-matching: pool, regs, order: the add of 0x24 into the argument is folded into the pool constant 0x6100 vs a
 // separate add of #36 after the 0x1340 multiply; 72 words differ (first +0x458)

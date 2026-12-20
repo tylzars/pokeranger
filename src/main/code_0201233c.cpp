@@ -11,6 +11,13 @@
 #include "main/code_0200568c.h"
 #include "main/code_02006dbc.h"
 #include "main/code_02064440.h"
+#include "main/code_02002e6c.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201a654.h"
+#include "main/code_0201c424.h"
+#include "main/code_0200a0d8.h"
+#include "main/code_02001afc.h"
+#include "main/code_02003e88.h"
 
 #pragma thumb off
 

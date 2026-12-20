@@ -42,6 +42,19 @@
 #include "main/code_02070000.h"
 #include "cpu_copy_fill_2.h"
 #include "file_archive_access_7.h"
+#include "main/code_02002e6c.h"
+#include "main/code_0201b854.h"
+#include "main/code_0204efa8.h"
+#include "main/code_02092d04.h"
+#include "main/code_020982c0.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_0207018c.h"
+#include "main/code_02097f74.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02012ef4.h"
+#include "main/code_02001afc.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

@@ -8,6 +8,7 @@
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "file_archive_access_7.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

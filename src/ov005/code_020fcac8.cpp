@@ -21,6 +21,9 @@
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
 #include "registers.h"
+#include "ov005/code_020fb75c.h"
+#include "main/code_020147d4.h"
+#include "main/code_02001afc.h"
 
 extern u8 data_ov005_020fdd84[];
 extern u8 data_ov005_020fdef8[];

@@ -1,10 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
-#include "main/code_02003260.h"
-#include "main/code_02040018.h"
-#include "main/code_020af688.h"
+
+struct Unk02003260C;
+struct UnkStruct_02003b30;
 
 s32 func_02002e90(UnkStruct_02003b30 *a, u32 b, Vec3 *c);
 s32 func_02002f4c(Unk02003260C *a, Vec3 *b);

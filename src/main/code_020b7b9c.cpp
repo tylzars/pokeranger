@@ -1,9 +1,11 @@
 #include "main/code_020b7b9c.h"
 #include "main/code_020b7b88.h"
-#include "main/unk_types.h"
 #include "code_020bd20c.h"
 #include "code_020bd298.h"
 #include "code_020bf474.h"
+#include "main/code_02001184.h"
+#include "code_020bd17c.h"
+#include "code_020bf404.h"
 
 #pragma thumb on
 #pragma optimization_level 0

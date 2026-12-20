@@ -15,6 +15,7 @@
 #include "main/code_0208de18.h"
 #include "main/code_0208e160.h"
 #include "main/code_0208e818.h"
+#include "main/code_0202ba08.h"
 
 class UnkStruct_02074ad4;
 struct UnkStruct_02074ad4G;

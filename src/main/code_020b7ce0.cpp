@@ -6,6 +6,11 @@
 #include "code_020be510.h"
 #include "code_020bf474.h"
 #include "sound_system_main.h"
+#include "main/code_02001184.h"
+#include "code_020bdd10.h"
+#include "main/code_020b7b9c.h"
+#include "code_020be1a8.h"
+#include "code_020bf404.h"
 
 #pragma thumb on
 #pragma optimization_level 0

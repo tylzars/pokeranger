@@ -50,6 +50,13 @@
 #include "code_020c833c.h"
 #include "file_archive_access_7.h"
 #include "registers.h"
+#include "main/code_0206facc.h"
+#include "main/code_020147d4.h"
+#include "main/code_02097ef0.h"
+#include "main/code_0209a708.h"
+#include "main/code_020756c4.h"
+#include "main/code_02001afc.h"
+#include "main/code_02085d20.h"
 
 extern u8 data_ov005_020fdd68[];
 extern u8 data_ov005_020fdd84[];

@@ -1,11 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
 #include "main/code_02003260.h"
 #include "main/code_02040018.h"
 #include "main/code_0201c184.h"
-#include "main/code_0204307c.h"
+#include "main/code_0205a898.h"
+#include "main/code_020147d4.h"
+#include "main/code_02001afc.h"
 
 struct Unk02059db8H {
     /* 00 */ s32 mUnk_00;
@@ -137,8 +138,6 @@ struct Unk02059db8E {
 };
 
 void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e);
-
-#include "main/code_0205a898.h"
 
 static inline s32 func_02059db8_inline(Vec3 *u) {
     s32 i;

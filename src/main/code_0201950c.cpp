@@ -18,6 +18,16 @@
 #include "cpu_copy_fill_2.h"
 #include "code_020c7d94.h"
 #include "code_020cbe2c.h"
+#include "main/code_0209b118.h"
+#include "main/code_0209b1a4.h"
+#include "main/code_0201a654.h"
+#include "main/code_02019288.h"
+#include "main/code_020b0820.h"
+#include "main/code_020af688.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02001afc.h"
+#include "main/code_02003e88.h"
+#include "main/code_020b44a0.h"
 
 #pragma thumb on
 

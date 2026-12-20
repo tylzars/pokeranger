@@ -1,7 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
+
+struct Unk0209a610B;
+struct Unk020b5214B;
+struct Unk020f4754;
+class UnkStruct_0209a610;
 
 typedef void (*Unk020eda40)(void *a, u32 b, u32 c);
 

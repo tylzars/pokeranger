@@ -1,19 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/unk_types.h"
 #include "main/code_02003260.h"
-#include "main/code_020346f0.h"
-#include "main/code_02040018.h"
-#include "main/code_02002e00.h"
-#include "main/code_020140ac.h"
-#include "main/code_02017b34.h"
-#include "main/code_02017af0.h"
-#include "main/code_020b12fc.h"
-#include "main/code_020b132c.h"
-#include "main/code_020029a8.h"
-#include "main/code_02058084.h"
-#include "main/code_020b1218.h"
+
+struct Unk0206549c;
 
 class UnkStruct_02007bc4;
 
@@ -123,5 +113,4 @@ void func_02014094(UnkStruct_02007bc4 *param_1, s32 param_2);
 void func_0200eb30(UnkStruct_02007bc4 *param_1, Vec3 *param_2);
 void func_0200ebf4(UnkStruct_02007bc4 *param_1);
 Vec3 *func_020b13b4(Vec3 *param_1, s32 param_2);
-
 void func_02004ed4(UnkStruct_02007bc4 *param_1, s32 param_2);

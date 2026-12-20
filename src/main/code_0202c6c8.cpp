@@ -4,6 +4,14 @@
 #include "main/code_02008c90.h"
 #include "fixed_vector_math_4.h"
 #include "registers.h"
+#include "main/code_02044bd4.h"
+#include "main/code_020147d4.h"
+#include "main/code_02002398.h"
+#include "main/code_02001afc.h"
+#include "itcm/code_01ffa148.h"
+#include "main/code_0202df28.h"
+#include "main/code_020452a0.h"
+#include "main/code_02045384.h"
 
 #pragma thumb off
 

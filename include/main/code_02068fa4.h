@@ -1,18 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020b2bb8.h"
 #include "main/code_020655e0.h"
-#include "main/code_0206549c.h"
 #include "main/code_0206b4ac.h"
-#include "matrix_3x3_basic_3.h"
-#include "code_020c1750.h"
-#include "fixed_vector_math_4.h"
-#include "main/unk_types.h"
-#include "main/code_020346f0.h"
-#include "main/code_020b2bfc.h"
-#include "main/code_020b2bd4.h"
-#include "main/code_0206ec18.h"
 
 typedef struct Unk02068fa4_B {
     /* 00 */ s32 mUnk_00;
@@ -124,7 +114,6 @@ extern u8 data_020e843c[];
 BOOL func_02007818(void *a);
 extern "C" s32 _u32_div_f(s32 a, s32 b);
 void func_020695b0(s32 a, s32 b, Vec3 *c);
-
 void func_02068fa4(Unk02068fa4 *p);
 void func_020691d4(Unk02068fa4 *p);
 void func_020691fc(Unk020691fc *p);

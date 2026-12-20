@@ -1,25 +1,21 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02040018.h"
-#include "main/code_02003260.h"
-#include "main/code_02005450.h"
 #include "main/code_02090a0c.h"
-#include "main/code_02095a88.h"
 #include "main/code_02095940.h"
-#include "main/code_0206a318.h"
-#include "main/code_02006fb8.h"
-#include "main/code_02006fc8.h"
 #include "main/code_020075cc.h"
-#include "main/unk_types.h"
-#include "main/code_0204307c.h"
-#include "main/code_020438f4.h"
-#include "main/code_02007048.h"
-#include "main/code_0204fc00.h"
-#include "main/code_0205a898.h"
-#include "main/code_02044bd4.h"
-#include "main/code_02065610.h"
-#include "main/code_02095958.h"
+#include "main/code_02003260G.h"
+#include "main/code_02058450.h"
+
+struct Unk02005450B;
+struct Unk02007048;
+struct Unk02007048B;
+class Unk02040018E;
+struct Unk02044bd4;
+struct Unk0204fc00B;
+struct Unk0206549c;
+struct Unk0206a318B;
+struct Unk020f4734B;
 
 struct Unk02092d04;
 

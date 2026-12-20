@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d23c4.h"
-#include "cartridge_slot_access.h"
 
 typedef struct Unk020f9d80 {
     /* 00 */ u8 mUnk_00[0x80];
@@ -14,7 +12,6 @@ typedef struct Unk020f9d80 {
     /* b8 */ u8 mUnk_b8[6];
     /* be */ u16 mUnk_be;
 } Unk020f9d80;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -25,3 +22,4 @@ void func_020d2a24(void);
 #ifdef __cplusplus
 }
 #endif
+extern s32 data_020f9d6c;

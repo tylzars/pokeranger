@@ -12,6 +12,8 @@
 #include "main/code_020b46fc.h"
 #include "registers.h"
 #include "code_020c39b8.h"
+#include "ov000/code_020fc400.h"
+#include "main/code_020b0be8.h"
 
 // non-matching: regs, order: the word at +0x16c is loaded through r6 after the shifts, not through r0 before them with
 // its address kept in r2; the compare against 2 loads it again through r0, not [r2,#0]; 17 words differ
