@@ -29,10 +29,10 @@ void UnkStruct_021033d4::func_ov013_02102ee8(const u8 *a, s16 b, s32 c) {
     if (c != 0) {
         p->mUnk_04->mUnk_04 = c << 5;
     }
-    func_0202b6f4(&mUnk_b41c, 0x800);
-    func_0202b688(&mUnk_b41c, mUnk_6400);
-    func_0202b5c8(&mUnk_b41c, 1, 0x4000, 0x40, 0x800);
-    func_0202b708(&mUnk_b41c, p, 1, 0, 0);
+    func_0202b6f4((Unk0202ba08 *) &mUnk_b41c, 0x800);
+    func_0202b688((Unk0202ba08 *) &mUnk_b41c, mUnk_6400);
+    func_0202b5c8((Unk0202ba08 *) &mUnk_b41c, 1, 0x4000, 0x40, 0x800);
+    func_0202b708((Unk0202ba08 *) &mUnk_b41c, p, 1, 0, 0);
     mUnk_bd64 = b;
     reg_G2_BG1OFS = (mUnk_bd64 << 16) & 0x1ff0000;
     if (func_ov013_02100398_inline2(&f) != 0) {

@@ -5,6 +5,7 @@
 
 #define reg_GX_DISPCNT (*(vu32 *) 0x04000000)
 #define reg_GX_DISPSTAT (*(vu16 *) 0x04000004)
+#define reg_GX_VCOUNT (*(vu16 *) 0x04000006)
 #define reg_G2_BG0CNT (*(vu16 *) 0x04000008)
 #define reg_G2_BG1CNT (*(vu16 *) 0x0400000a)
 #define reg_G2_BG2CNT (*(vu16 *) 0x0400000c)

@@ -5,7 +5,6 @@
 #include "main/code_020b20e8.h"
 
 UnkStruct_0201f360 *func_ov014_020fc8e0(UnkStruct_0201f360 *a);
-UnkStruct_0201f360 *func_ov013_02103cf8(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov012_020faca4(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov009_020fb044(UnkStruct_0201f360 *a);
 UnkStruct_0201f360 *func_ov008_020fb0c0(UnkStruct_0201f360 *a);

@@ -3,7 +3,7 @@
 // non-matching: size: the products with the two 1/0 values (m at sp+4, q) have the sum as destination (muls r6, r5 and
 // muls r0, r2) and no store back; the 1/0 value is the destination here (muls r5, r6 with str r5, [sp, #4]; muls r2,
 // r0); 2 bytes larger
-s32 UnkStruct_0210600c::func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h) {
+s32 UnkStruct_02106a30::func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h) {
     s32 i;
     s32 j;
     s32 k;
