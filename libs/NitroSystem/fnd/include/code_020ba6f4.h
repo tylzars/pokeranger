@@ -14,9 +14,15 @@ typedef struct Unk020ba6f4 {
     /* 0x10 */ s32 mUnk_10;
 } Unk020ba6f4;
 
+typedef struct Unk020ba6f4C {
+    /* 0x00 */ s32 (*mUnk_00)(struct Unk020ba6f4C *, s32, s32);
+} Unk020ba6f4C;
+
 typedef struct Unk020ba6f4B {
     /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ Unk020ba6f4 mUnk_04[1];
+    /* 0x04 */ Unk020ba6f4 mUnk_04[13];
+    /* 0x108 */ u32 mUnk_108;
+    /* 0x10c */ Unk020ba6f4C *mUnk_10c;
 } Unk020ba6f4B;
 
 void func_020ba6f4(u32 *a, u32 *b, s32 c, u32 *d, s32 e);

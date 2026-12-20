@@ -5159,7 +5159,7 @@ func_020b8134 kind:function(arm,size=0x1a4) addr:0x020b8134
 func_020b82d8 kind:function(arm,size=0xc4) addr:0x020b82d8
 func_020b839c kind:function(arm,size=0xd4) addr:0x020b839c
 func_020b8470 kind:function(arm,size=0x164) addr:0x020b8470
-func_020b85d4 kind:function(arm,size=0x804) addr:0x020b85d4
+_Z13func_020b85d4P11Unk020ba6f4S0_S0_S0_P12Unk020ba6f4BP11Unk020b9328 kind:function(arm,size=0x804) addr:0x020b85d4
 func_020b8dd8 kind:function(arm,size=0x394) addr:0x020b8dd8
 func_020b916c kind:function(arm,size=0x140) addr:0x020b916c
 func_020b92ac kind:function(arm,size=0x7c) addr:0x020b92ac
@@ -5180,7 +5180,7 @@ func_020b9e7c kind:function(arm,size=0xec) addr:0x020b9e7c
 func_020b9f68 kind:function(arm,size=0x15c) addr:0x020b9f68
 func_020ba0c4 kind:function(arm,size=0x5c) addr:0x020ba0c4
 func_020ba120 kind:function(arm,size=0x34) addr:0x020ba120
-func_020ba154 kind:function(arm,size=0x5a0) addr:0x020ba154
+_Z13func_020ba154P11Unk020ba6f4S0_S0_S0_P12Unk020ba6f4B kind:function(arm,size=0x5a0) addr:0x020ba154
 func_020ba6f4 kind:function(arm,size=0x124) addr:0x020ba6f4
 .L_020ba80c kind:label(arm) addr:0x020ba80c
 func_020ba818 kind:function(arm,size=0x100) addr:0x020ba818
