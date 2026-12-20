@@ -283,22 +283,22 @@ s32 func_ov002_020fc264(Unk020fb90c *a, s32 *b, s32 c) {
 }
 
 s32 func_ov002_020fc1e4(Unk020fb90c *a, s32 b) {
-    Unk0210b9d8C *x;
+    Unk020f4724B *x;
     if (a->mUnk_0c != data_020f18ac->mUnk_56e4) {
         return 0;
     }
     if (b != 0) {
         if ((a->mUnk_10 != 0 && a->mUnk_213 == 0) || a->mUnk_3f0 != 0) {
-            x = a->mUnk_00->mUnk_bfa8->mUnk_9c;
+            x = a->mUnk_00->mUnk_bfa8->mUnk_09c;
             if (x != 0) {
-                x->func_v17(19, 0);
+                x->vfunc_17(19, 0);
             }
             return 1;
         }
     } else {
-        x = a->mUnk_00->mUnk_bfa8->mUnk_9c;
+        x = a->mUnk_00->mUnk_bfa8->mUnk_09c;
         if (x != 0) {
-            x->func_v17(19, 1);
+            x->vfunc_17(19, 1);
         }
         return 1;
     }
@@ -306,22 +306,22 @@ s32 func_ov002_020fc1e4(Unk020fb90c *a, s32 b) {
 }
 
 s32 func_ov002_020fc164(Unk020fb90c *a, s32 b) {
-    Unk0210b9d8C *x;
+    Unk020f4724B *x;
     if (a->mUnk_0c != data_020f18ac->mUnk_56e4) {
         return 0;
     }
     if (b != 0) {
         if ((a->mUnk_10 != 0 && a->mUnk_212 == 0) || a->mUnk_3f0 != 0) {
-            x = a->mUnk_00->mUnk_bfa8->mUnk_9c;
+            x = a->mUnk_00->mUnk_bfa8->mUnk_09c;
             if (x != 0) {
-                x->func_v17(18, 0);
+                x->vfunc_17(18, 0);
             }
             return 1;
         }
     } else {
-        x = a->mUnk_00->mUnk_bfa8->mUnk_9c;
+        x = a->mUnk_00->mUnk_bfa8->mUnk_09c;
         if (x != 0) {
-            x->func_v17(18, 1);
+            x->vfunc_17(18, 1);
         }
         return 1;
     }
@@ -547,16 +547,17 @@ s32 func_ov002_020fbc38(Unk020fb90c *a) {
     return 0;
 }
 
-// non-matching: size, frame: the 12-byte copy at +0x24 is ldmia/stmia of two words plus one ldr/str with no loop, push
-// {r4, lr} and no sub sp; the copy is a two-iteration ldmia/stmia loop with the count in r3, source r5, destination r4,
-// push {r4, r5, lr}, sub sp, #4; 12 bytes smaller
+// non-matching: size: three ldr/str pairs at +0x24 vs a two-iteration ldmia/stmia loop plus one ldr/str; no push {r4,
+// r5, lr} and no sub sp vs push {r4, r5, lr}, sub sp, #4; 8 bytes smaller
 void func_ov002_020fbbd4(Unk020fb90c *a, Unk020fb90cC *b) {
-    a->mUnk_3f4 = b->mUnk_00;
-    a->mUnk_3f8 = b->mUnk_04;
-    a->mUnk_3fc = b->mUnk_08;
-    a->mUnk_3fd = b->mUnk_09;
-    a->mUnk_3fe = b->mUnk_0a;
-    a->mUnk_400 = b->mUnk_0c;
+    a->mUnk_3f4.mUnk_00 = b->mUnk_00;
+    a->mUnk_3f4.mUnk_04 = b->mUnk_04;
+    a->mUnk_3f4.mUnk_08 = b->mUnk_08;
+    a->mUnk_3f4.mUnk_09 = b->mUnk_09;
+    a->mUnk_3f4.mUnk_0a = b->mUnk_0a;
+    a->mUnk_3f4.mUnk_0c = b->mUnk_0c.mUnk_00[0];
+    a->mUnk_3f4.mUnk_10 = b->mUnk_0c.mUnk_00[1];
+    a->mUnk_3f4.mUnk_14 = b->mUnk_0c.mUnk_00[2];
     a->mUnk_3f0 = 1;
 }
 

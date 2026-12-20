@@ -403,7 +403,7 @@ struct Unk02003260C {
     virtual void vfunc_120();
     virtual void vfunc_124();
     virtual void vfunc_128();
-    virtual void vfunc_12c();
+    virtual s32 vfunc_12c();
     virtual void vfunc_130();
     virtual void vfunc_134();
     virtual void vfunc_138();
@@ -526,7 +526,9 @@ struct Unk02003260A {
     /* 0x008 */ u32 mUnk_08;
     /* 0x00c */ u8 mUnk_0c[0x4];
     /* 0x010 */ Unk0201b854E *mUnk_10;
-    /* 0x014 */ u8 mUnk_14[0x18];
+    /* 0x014 */ u8 mUnk_14[0x10];
+    /* 0x024 */ s32 mUnk_24;
+    /* 0x028 */ u8 mUnk_28[0x4];
     /* 0x02c */ s32 mUnk_2c;
     /* 0x030 */ s32 mUnk_30;
     /* 0x034 */ u8 mUnk_34;

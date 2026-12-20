@@ -10,30 +10,30 @@
 
 // non-matching: size, frame: 8 bytes smaller; the byte stores between +0x4c and +0x78 sit in another order and the test
 // of the byte at +0xa2b of the second argument is later
-Unk020479acA func_020479ac(s16 a, UnkStruct_020519cc *b, Vec3 *c) {
-    Unk020479acA r;
-    r.mUnk_000 = 2;
+Unk0204efa8A func_020479ac(s16 a, UnkStruct_020519cc *b, Vec3 *c) {
+    Unk0204efa8A r;
+    r.mUnk_00 = 2;
     if (c != 0) {
-        r.mUnk_000 = func_0204fd08(b, func_02057c68(c));
+        r.mUnk_00 = func_0204fd08(b, func_02057c68(c));
     }
     s32 t = 1;
     s32 u = 0;
-    r.mUnk_008 = 1;
-    r.mUnk_00c = 0;
-    r.mUnk_00d = 0;
+    r.mUnk_08 = 1;
+    r.mUnk_0c = 0;
+    r.mUnk_0d = 0;
     u8 g = b->mUnk_1a2b;
-    r.mUnk_00f = g;
-    r.mUnk_020 = 1;
-    r.mUnk_01c = 0;
+    r.mUnk_0f = g;
+    r.mUnk_20 = 1;
+    r.mUnk_1c = 0;
     if (g != 0) {
         t = 0;
     }
-    r.mUnk_021 = 0;
-    r.mUnk_022 = 0;
-    r.mUnk_023 = 0;
-    r.mUnk_024 = 0;
-    r.mUnk_028 = b->mUnk_1a2d;
-    r.mUnk_027 = b->mUnk_1a2e;
+    r.mUnk_21 = 0;
+    r.mUnk_22 = 0;
+    r.mUnk_23 = 0;
+    r.mUnk_24 = 0;
+    r.mUnk_28 = b->mUnk_1a2d;
+    r.mUnk_27 = b->mUnk_1a2e;
     if (t != 0) {
         s32 v;
         if (b->mUnk_1a68 != 0) {
@@ -45,17 +45,17 @@ Unk020479acA func_020479ac(s16 a, UnkStruct_020519cc *b, Vec3 *c) {
             u = 1;
         }
     }
-    r.mUnk_029 = u;
-    r.mUnk_02e = 0;
-    r.mUnk_030 = 0;
-    r.mUnk_014 = a;
-    r.mUnk_025 = 1;
-    r.mUnk_026 = t;
-    r.mUnk_02a = 1;
-    r.mUnk_02b = 0;
-    r.mUnk_018 = 0;
-    r.mUnk_02c = 0;
-    r.mUnk_02d = 1;
+    r.mUnk_29 = u;
+    r.mUnk_2e = 0;
+    r.mUnk_30 = 0;
+    r.mUnk_14 = a;
+    r.mUnk_25 = 1;
+    r.mUnk_26 = t;
+    r.mUnk_2a = 1;
+    r.mUnk_2b = 0;
+    r.mUnk_18 = 0;
+    r.mUnk_2c = 0;
+    r.mUnk_2d = 1;
     return r;
 }
 

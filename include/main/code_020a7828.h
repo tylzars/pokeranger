@@ -155,6 +155,8 @@ public:
     /* 19f8 */ u8 pad_19f8[0x24];
     /* 1a1c */ s32 mUnk_1a1c;
     /* 1a20 */ u16 mUnk_1a20;
+    /* 1a22 */ u8 mUnk_1a22[0xf];
+    /* 1a31 */ u8 mUnk_1a31;
 };
 
 struct Unk020a7828G {

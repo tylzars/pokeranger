@@ -649,12 +649,16 @@ struct Unk020a7828C;
 typedef struct Unk020f4fbcB {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ Unk020a7828C *mUnk_04;
-    /* 08 */ u8 pad_08[0x9];
+    /* 08 */ u8 pad_08[0x2];
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 pad_10;
     /* 11 */ u8 mUnk_11;
     /* 12 */ u8 mUnk_12;
     /* 13 */ u8 pad_13[0x2];
     /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 pad_16[0x2];
+    /* 16 */ u8 pad_16;
+    /* 17 */ u8 mUnk_17;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
