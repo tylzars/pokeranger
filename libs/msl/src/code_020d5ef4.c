@@ -1,14 +1,12 @@
 #include "code_020d5ef4.h"
+#include "code_020d5fb0.h"
 
-void func_020d5fb0(Unk020d5ef4 *a);
-void func_020d68a4(Unk020d5ef4 *a, s32 b);
-
-void func_020d5ef4(Unk020d5ef4B *a, s32 b, s32 c, Unk020d5ef4 *d) {
+void func_020d5ef4(Unk020d5ef4B *a, double b, Unk020d5ef4 *d) {
     s32 n;
     s32 i;
 
     n = a->mUnk_02;
-    func_020d5fb0(d);
+    func_020d5fb0(d, b);
     if (d->mUnk_05[0] > 9) {
         return;
     }

@@ -5400,6 +5400,10 @@ libs/msl/src/code_020d5ef4.c:
     .text       start:0x020d5ef4 end:0x020d5fb0
 
 // provisional: file name and boundaries
+libs/msl/src/code_020d5fb0.c:
+    .text       start:0x020d5fb0 end:0x020d6a34
+
+// provisional: file name and boundaries
 libs/msl/src/rt_float_nan.c:
     complete
     .text       start:0x020d7724 end:0x020d772c
@@ -5437,13 +5441,25 @@ libs/msl/src/signed_unsigned_division.s:
     .text       start:0x020d8bd4 end:0x020d8fc4
 
 // provisional: file name and boundaries
+libs/msl/src/code_020d8fc4.c:
+    .text       start:0x020d8fc4 end:0x020d8fd0
+
+// provisional: file name and boundaries
 libs/msl/src/init_function_run_and_nops.c:
     complete
     .text       start:0x020d8fd0 end:0x020d8fd8
 
 // provisional: file name and boundaries
+src/main/code_020d8fd8.cpp:
+    .text       start:0x020d8fd8 end:0x020d8fe4
+
+// provisional: file name and boundaries
 libs/msl/src/restore_registers_and_rethrow.s:
     .text       start:0x020d8fe4 end:0x020d9060
+
+// provisional: file name and boundaries
+src/main/code_020d9060.cpp:
+    .text       start:0x020d9060 end:0x020d91b0
 
 // provisional: file name and boundaries
 libs/msl/src/swi_runtime_support_2.s:

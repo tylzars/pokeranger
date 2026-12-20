@@ -18,7 +18,7 @@ typedef struct Unk020d5ef4B {
 extern "C" {
 #endif
 
-void func_020d5ef4(Unk020d5ef4B *a, s32 b, s32 c, Unk020d5ef4 *d);
+void func_020d5ef4(Unk020d5ef4B *a, double b, Unk020d5ef4 *d);
 
 #ifdef __cplusplus
 }
