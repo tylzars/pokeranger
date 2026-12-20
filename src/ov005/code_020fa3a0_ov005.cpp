@@ -514,7 +514,7 @@ s32 UnkStruct_020faa88::func_ov005_020fa66c(s32 a, s32 b) {
     return -1;
 }
 
-UnkStruct_020fa4b0::UnkStruct_020fa4b0() {
+UnkStruct_020fa4b0::UnkStruct_020fa4b0(const Unk020737c8D &a) : UnkStruct_020fba4c(a) {
     Unk020b4f84 u;
     FSFile f;
     s32 x;
