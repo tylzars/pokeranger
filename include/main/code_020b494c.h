@@ -21,6 +21,7 @@ extern Vec3 data_020df544;
 extern "C" {
 
 void DC_FlushAll(void);
+void IC_InvalidateAll(void);
 void DC_WaitWriteBufferEmpty(void);
 }
 
