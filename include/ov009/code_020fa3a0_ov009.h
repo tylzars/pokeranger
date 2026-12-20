@@ -19,6 +19,8 @@ struct Unk020fa3a0 {
     static void operator delete(void *a) {
         func_020b20cc(a);
     }
+    Unk020fa3a0() {}
+    Unk020fa3a0(s32 a);
     void func_reset(UnkStruct_0209a610 *a) {
         UnkStruct_0209a610 *b = a;
         UnkStruct_0209a610 *o = mUnk_00;
@@ -82,6 +84,12 @@ struct Unk020fa3a0B {
 
 class UnkStruct_020fb920 {
 public:
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
+    static void operator delete(void *a) {
+        func_020b20cc(a);
+    }
     virtual ~UnkStruct_020fb920() {}
     virtual s32 func_v2();
 };
@@ -110,6 +118,7 @@ public:
 
 class UnkStruct_020fb614 : public UnkStruct_020fb920 {
 public:
+    UnkStruct_020fb614(void *a);
     virtual ~UnkStruct_020fb614();
     virtual s32 func_v2();
 

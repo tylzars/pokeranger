@@ -19,21 +19,25 @@ struct Unk020fb044C {
 
 class UnkStruct_020fb864 : public UnkStruct_020fb628 {
 public:
+    UnkStruct_020fb864(s32 a);
     virtual ~UnkStruct_020fb864();
 };
 
 class UnkStruct_020fb894 : public UnkStruct_020fb628 {
 public:
+    UnkStruct_020fb894(s32 a);
     virtual ~UnkStruct_020fb894();
 };
 
 class UnkStruct_020fb8c4 : public UnkStruct_020fb628 {
 public:
+    UnkStruct_020fb8c4(s32 a);
     virtual ~UnkStruct_020fb8c4();
 };
 
 class UnkStruct_020fb83c : public UnkStruct_020fb920 {
 public:
+    UnkStruct_020fb83c(s32 a);
     virtual ~UnkStruct_020fb83c();
     virtual s32 func_v2();
 
@@ -43,10 +47,14 @@ public:
 
 class UnkStruct_020fb8f4 : public UnkStruct_020fb920 {
 public:
+    UnkStruct_020fb8f4();
     virtual ~UnkStruct_020fb8f4();
     virtual s32 func_v2();
 
-    /* 04 */ u8 pad_04[0x4];
+    union {
+        /* 04 */ u8 pad_04[0x4];
+        /* 04 */ u32 mUnk_04;
+    };
     /* 08 */ Unk020fa3a0B mUnk_08;
 };
 
@@ -73,5 +81,8 @@ public:
     /* 44 */ Unk020f4fd0 mUnk_44;
     /* 48 */ UnkStruct_02097f74 mUnk_48;
     /* 78 */ Unk020f4754 mUnk_78;
-    /* e4 */ s32 mUnk_e4;
+    union {
+        /* e4 */ s32 mUnk_e4;
+        /* e4 */ UnkStruct_020fb920 *mUnk_e4B;
+    };
 };
