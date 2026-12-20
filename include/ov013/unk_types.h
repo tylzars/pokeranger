@@ -285,7 +285,10 @@ public:
     s32 func_ov013_020ff9e4(s32 a, s32 b);
     void func_ov013_02100398(u16 *a);
     void func_ov013_021009ac(u16 *a);
+    void func_ov013_02100f94();
+    void func_ov013_02101260();
     void func_ov013_021013d0(u32 a);
+    void func_ov013_0210153c(u32 a, u16 *b);
     void func_ov013_021016b4(u32 a, u16 *b, s32 c);
     void func_ov013_02101878(u32 a);
     void func_ov013_021019e4();
@@ -294,6 +297,7 @@ public:
     void func_ov013_02101a98();
     void func_ov013_02101adc();
     void func_ov013_02101b18();
+    void func_ov013_0210214c();
     void func_ov013_02102c84(s32 a);
     void func_ov013_02102ee8(const u8 *a, s16 b, s32 c);
 
@@ -473,7 +477,7 @@ void func_ov013_02101bc8(UnkStruct_021033d4 *a);
 void func_ov013_02101c38(UnkStruct_021033d4 *a, s32 b, s32 c);
 void func_ov013_02101c6c(UnkStruct_021033d4 *a);
 void func_ov013_02101d70(UnkStruct_021033d4 *a);
-void func_ov013_02101ff8(UnkStruct_021033d4 *a, u32 b, s32 c, s32 d, s32 e);
+void func_ov013_02101ff8(UnkStruct_021033d4 *a, u32 b, s32 c, s32 d, u8 e);
 void func_ov013_02102964(UnkStruct_021033d4 *a, s32 b);
 void func_ov013_021055fc(void *a, s32 b);
 
