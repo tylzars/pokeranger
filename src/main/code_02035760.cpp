@@ -302,7 +302,7 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
             }
             a->mUnk_65d = 1;
             a->mUnk_8c |= 1;
-            a->mUnk_553 = 1;
+            a->mUnk_520.mUnk_33 = 1;
             a->mUnk_418 &= ~0x10;
             ((Unk0202d20cE *) &a->mUnk_4fc)->mUnk_00[0].func_v2(54);
             func_0203fd6c(a, 115);

@@ -27,7 +27,9 @@ struct Unk0203f27cC {
 struct Unk0203f27cD {
     /* 0x00 */ u8 pad_00[0x2];
     /* 0x02 */ u8 mUnk_02;
-    /* 0x03 */ u8 pad_03[0x3];
+    /* 0x03 */ u8 pad_03;
+    /* 0x04 */ signed char mUnk_04;
+    /* 0x05 */ signed char mUnk_05;
     /* 0x06 */ u8 mUnk_06;
     /* 0x07 */ signed char mUnk_07;
     /* 0x08 */ u8 pad_08;

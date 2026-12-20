@@ -43,7 +43,7 @@ void func_0203f858(UnkStruct_020346f0 *a, UnkStruct_020346f0 *b) {
     a->mUnk_65d = 1;
     func_02042e3c(a, 0);
     a->mUnk_8c |= 1;
-    a->mUnk_553 = 1;
+    a->mUnk_520.mUnk_33 = 1;
     if ((b->mUnk_418 & 0x20000) != 0) {
         a->mUnk_418 |= 0x20000;
     } else {

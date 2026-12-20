@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "itcm/code_01ffa148.h"
 #include "main/unk_types.h"
 #include "main/code_020346f0.h"
 #include "main/code_02044b58.h"
@@ -9,10 +10,7 @@
 #include "main/code_02045384.h"
 
 // Declared here until the code that defines them is added.
-extern "C" {
-void func_01ffb1d4(UnkStruct_020346f0 *a);
-void func_01ffb280(UnkStruct_020346f0 *a);
-}
+extern "C" {}
 
 void func_0202ca28(UnkStruct_020346f0 *a);
 void func_0202c984(Unk020346f0C *a);

@@ -130,7 +130,7 @@ void func_02035f40(UnkStruct_020346f0 *a, Vec3 *b) {
         case 100:
             a->mUnk_65d = 1;
             a->mUnk_8c = a->mUnk_8c | 1;
-            a->mUnk_553 = 1;
+            a->mUnk_520.mUnk_33 = 1;
             a->mUnk_418 = a->mUnk_418 & ~0x10;
             a->mUnk_626 = 0;
             a->mUnk_4a8 = a->mUnk_4a8 & ~0x400;

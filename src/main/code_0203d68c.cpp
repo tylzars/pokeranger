@@ -116,11 +116,11 @@ void func_0203d758(UnkStruct_020346f0 *a) {
 void func_0203d86c(UnkStruct_020346f0 *a) {
     if (a->mUnk_65d != 0) {
         a->mUnk_8c |= 1;
-        a->mUnk_553 = 1;
+        a->mUnk_520.mUnk_33 = 1;
     } else {
         a->mUnk_8c &= ~1;
         if (a->mUnk_4a4 != 28) {
-            a->mUnk_553 = 0;
+            a->mUnk_520.mUnk_33 = 0;
         }
     }
     if (a->mUnk_65d != 0) {
@@ -153,15 +153,15 @@ void func_0203d8fc(UnkStruct_020346f0 *a, int b) {
             a->mUnk_8c |= 1;
             a->mUnk_665 = 1;
         }
-        a->mUnk_553 = 1;
+        a->mUnk_520.mUnk_33 = 1;
     } else {
         a->mUnk_8c &= ~2;
         a->mUnk_8c &= ~1;
         u32 f = a->mUnk_618;
         if (f == 43 || f == 52 || f == 54) {
-            a->mUnk_553 = 1;
+            a->mUnk_520.mUnk_33 = 1;
         } else {
-            a->mUnk_553 = 0;
+            a->mUnk_520.mUnk_33 = 0;
         }
     }
     if (a->mUnk_8c & 2) {
@@ -186,7 +186,7 @@ void func_0203d8fc(UnkStruct_020346f0 *a, int b) {
 }
 
 void func_0203daa0(UnkStruct_020346f0 *a) {
-    if (a->mUnk_553 == 0) {
+    if (a->mUnk_520.mUnk_33 == 0) {
         s32 b = a->vfunc_76()->y;
         if (a->mUnk_4a4 == 20) {
             b = 0;

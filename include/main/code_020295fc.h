@@ -4,12 +4,19 @@
 #include "main/code_020020d4.h"
 
 struct Unk020295fcD {
-    /* 00 */ u32 mUnk_00_0 : 5;
-    /* 00 */ s32 mUnk_00_5 : 8;
+    union {
+        /* 00 */ s32 mUnk_00;
+        struct {
+            /* 00 */ u32 mUnk_00_0 : 5;
+            /* 00 */ s32 mUnk_00_5 : 8;
+        };
+    };
 };
 
 struct Unk020295fcC {
     /* 00 */ Unk020295fcD *mUnk_00;
+    /* 04 */ u8 pad_04;
+    /* 05 */ u8 mUnk_05;
 };
 
 struct Unk020295fcB {
@@ -31,6 +38,50 @@ struct Unk020295fcE {
 
 struct Unk020295fcG {
     /* 00 */ s32 mUnk_00;
+};
+
+struct Unk020295fcJ {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
+};
+
+struct Unk020295fcL {
+    /* 00 */ Unk020295fcJ *mUnk_00;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
+};
+
+struct Unk020295fcM {
+    /* 00 */ u32 *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
+struct Unk020295fcI {
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ Unk020295fcL **mUnk_04;
+    /* 08 */ Unk020295fcM **mUnk_08;
+};
+
+struct Unk020295fcP {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+};
+
+struct Unk020295fcO {
+    /* 00 */ Unk020295fcP *mUnk_00;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
+};
+
+struct Unk020295fcN {
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ Unk020295fcO **mUnk_04;
 };
 
 struct Unk020295fcH {

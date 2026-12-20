@@ -7,7 +7,7 @@
 #include "main/code_020951d8.h"
 
 // Declared here until the code that defines them is added.
-void func_01ffef2c(Unk02090a0c *a);
+void func_01ffef2c(void *a);
 
 s32 func_02091280(Unk02092d04 *a);
 s32 func_0209149c(Unk02092d04 *a);

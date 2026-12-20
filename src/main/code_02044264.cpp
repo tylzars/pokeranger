@@ -174,7 +174,7 @@ void func_02044504(UnkStruct_020346f0 *a, u32 b) {
     } else if ((b & 0x400) != 0) {
         a->mUnk_65d = 1;
         a->mUnk_8c |= 1;
-        a->mUnk_553 = 1;
+        a->mUnk_520.mUnk_33 = 1;
         func_02041f44(a, 1);
     }
 }

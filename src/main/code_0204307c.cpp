@@ -81,7 +81,7 @@ void func_02043650(UnkStruct_020346f0 *a) {
     func_02042e3c(a, 0);
     a->mUnk_65d = 1;
     a->mUnk_8c |= 1;
-    a->mUnk_553 = 1;
+    a->mUnk_520.mUnk_33 = 1;
     a->mUnk_418 &= ~0x10;
     a->mUnk_2be = 0;
     func_02040fe0(a, 0);
@@ -93,7 +93,7 @@ void func_020435f8(UnkStruct_020346f0 *a) {
     func_02042e3c(a, 1);
     a->mUnk_65d = 0;
     a->mUnk_8c &= ~1;
-    a->mUnk_553 = 0;
+    a->mUnk_520.mUnk_33 = 0;
     a->mUnk_418 |= 0x10;
     func_0203fd6c(a, 0);
 }

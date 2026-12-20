@@ -14,6 +14,7 @@
 #include "main/code_0206e888.h"
 #include "main/code_0206eb40.h"
 #include "main/code_0206efac.h"
+#include "itcm/code_01ffa148.h"
 
 struct Unk02024a4c;
 
@@ -25,8 +26,14 @@ struct Unk02022808D {
 };
 
 struct Unk02022808B {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
+    union {
+        /* 0x00 */ u16 mUnk_00;
+        /* 0x00 */ s16 mUnk_00_s;
+    };
+    union {
+        /* 0x02 */ u16 mUnk_02;
+        /* 0x02 */ s16 mUnk_02_s;
+    };
     /* 0x04 */ Unk02022808D mUnk_04;
     /* 0x14 */ s32 mUnk_14;
 };
@@ -211,8 +218,6 @@ struct Unk02022808 {
 
 // Declared here until the code that defines them is added.
 extern "C" {
-s32 func_01ffa668(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
-void func_01ffa4f4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 *i, s32 *j);
 void func_01ff9f88(Unk02022808 *a, Unk02022808B *b, s32 c, s32 d);
 }
 

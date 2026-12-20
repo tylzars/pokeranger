@@ -547,7 +547,6 @@ public:
     /* 51c */ u8 mUnk_51c;
     /* 51d */ u8 mUnk_51d[0x3];
     /* 520 */ Unk02090bd4 mUnk_520;
-    /* 553 */ u8 mUnk_553;
     /* 554 */ struct Unk020655e0B *mUnk_554;
     /* 558 */ s32 mUnk_558;
     /* 55c */ Unk0206a318C mUnk_55c;

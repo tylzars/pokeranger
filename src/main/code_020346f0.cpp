@@ -43,7 +43,7 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
             if (func_020020d4(&mUnk_2a8, mUnk_38)) {
                 mUnk_65d = 1;
                 mUnk_8c = mUnk_8c | 1;
-                mUnk_553 = 1;
+                mUnk_520.mUnk_33 = 1;
                 mUnk_61a = 10;
             }
             break;
@@ -52,7 +52,7 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
             o->vfunc_78(vfunc_13(), this);
             mUnk_65d = 1;
             mUnk_8c = mUnk_8c | 1;
-            mUnk_553 = 1;
+            mUnk_520.mUnk_33 = 1;
             func_02042e3c(this, 0);
             mUnk_418 &= ~0x10;
             func_0203fd6c(this, 115);

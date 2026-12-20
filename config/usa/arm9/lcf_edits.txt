@@ -6104,3 +6104,5 @@ alias _Z19func_ov013_020fa500P18UnkStruct_021033d4Ph _ZN18UnkStruct_021033d419fu
 
 alias _Z19func_ov013_020fa758P18UnkStruct_021033d4 _ZN18UnkStruct_021033d419func_ov013_020fa758Ev 0
 alias _Z19func_ov013_02106f20j func_ov013_02106f20 0
+
+alias _Z13func_01ffef2cPv func_01ffef2c 0
