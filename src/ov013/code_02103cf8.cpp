@@ -14,10 +14,14 @@
 #include "registers.h"
 #include "ov013/code_020fa440.h"
 #include "ov013/code_020fa3a0_ov013.h"
+#include "main/code_0202ba08.h"
 #include "main/code_0208fc40.h"
 #include "main/code_0208ddd4.h"
 #include "main/code_0209a708.h"
 #include "main/code_02001afc.h"
+#include "ov013/code_02102570.h"
+#include "ov013/code_02102e28.h"
+#include "ov013/code_02102fd0.h"
 
 static inline void func_ov013_02103cf8_inline(Vec3 *a, Vec3 *b) {
     Vec3 c;

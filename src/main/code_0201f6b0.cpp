@@ -3,6 +3,7 @@
 #include "ov009/code_020fabfc.h"
 #include "ov010/code_020fa3a0_ov010.h"
 #include "ov013/code_02103cf8.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb off
 

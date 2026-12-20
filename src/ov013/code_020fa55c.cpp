@@ -3,6 +3,7 @@
 #include "main/code_020d59ac.h"
 #include "ov013/code_020fa440.h"
 #include "ov013/code_02103cf8.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 s32 UnkStruct_021033d4::func_ov013_020fa55c(u8 *a) {
     char b[16];

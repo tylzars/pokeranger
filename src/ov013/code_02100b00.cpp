@@ -10,6 +10,7 @@
 #include "ov013/code_020fa440.h"
 #include "ov013/code_02103cf8.h"
 #include "main/code_02096610.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
 void func_ov013_02100b00(UnkStruct_021033d4 *a, u16 *b) {

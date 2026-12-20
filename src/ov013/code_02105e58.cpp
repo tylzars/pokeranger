@@ -1,5 +1,6 @@
 #include "ov013/code_02105e58.h"
 #include "main/code_02007010.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 UnkStruct_02105e88::UnkStruct_02105e88() : mUnk_00(1), mUnk_2c8(0) {
     Vec3 v;

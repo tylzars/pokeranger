@@ -22,6 +22,7 @@
 #include "ov013/code_02101b54.h"
 #include "ov015/code_02108400.h"
 #include "main/code_02001418.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
 // non-matching: size: 12 bytes smaller; one orrs at +0xc2 vs two orrs (constants in r1 and r5); first copy loop

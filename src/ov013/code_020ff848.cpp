@@ -6,6 +6,7 @@
 #include "registers.h"
 #include "ov013/code_020fa440.h"
 #include "ov013/code_02103cf8.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
 void func_ov013_020ff940(UnkStruct_021033d4 *a) {

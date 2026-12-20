@@ -2,6 +2,7 @@
 #include "main/code_02007010.h"
 #include "ov013/code_02105b1c.h"
 #include "ov013/code_0210574c.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 void UnkStruct_02105784::func_ov013_02105618(s32 a) {
     Vec3 v;

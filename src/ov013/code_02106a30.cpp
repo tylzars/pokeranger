@@ -4,6 +4,8 @@
 #include "code_020c7d94.h"
 #include "ov013/code_02106a00.h"
 #include "ov013/code_02106be8.h"
+#include "main/code_02006e80.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 UnkStruct_02106a30::UnkStruct_02106a30() {
     s32 i;

@@ -32,12 +32,15 @@
 #include "ov013/code_020ffa38.h"
 #include "main/code_0204efa8.h"
 #include "main/code_020519cc.h"
+#include "main/code_02007bc4.h"
 #include "main/code_0209a708.h"
 #include "main/code_02001418.h"
 #include "main/code_02085d20.h"
+#include "ov013/code_02102fd0.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-void *func_ov013_020ff10c(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020ff10c(UnkStruct_021033d4 *a, s32 b, s32 c) {
     s32 i;
     switch (a->mUnk_bd6e) {
         case 0:

@@ -1,6 +1,7 @@
 #include "ov013/code_0210574c.h"
 #include "main/code_020b20b0.h"
 #include "ov013/code_02105b1c.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 UnkStruct_02105784::~UnkStruct_02105784() {
     u8 i;

@@ -14,6 +14,7 @@
 #include "code_020cbe2c.h"
 #include "code_020c6fb0.h"
 #include "registers.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 inline Unk02007048::Unk02007048() {
     func_020b6494((Unk020b6494 *) &mUnk_3c);

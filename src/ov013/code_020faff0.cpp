@@ -28,9 +28,10 @@
 #include "main/code_0209a708.h"
 #include "main/code_02001418.h"
 #include "main/code_02085d20.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-s32 func_ov013_020faff0(UnkStruct_021033d4 *a) {
+UnkStruct_0201e8d0B *func_ov013_020faff0(UnkStruct_021033d4 *a, s32 b, s32 c) {
     s32 s;
     if (a->mUnk_bc34 != 0) {
         func_ov013_02104b70(a->mUnk_bc34, a->mUnk_bc38, a->mUnk_bd64, a->mUnk_bd66);
@@ -121,7 +122,7 @@ s32 func_ov013_020faff0(UnkStruct_021033d4 *a) {
 
 // non-matching: size, frame: push {r4, lr} vs push {r4, r5, lr}; sub sp #8 vs #4; the movs #32 at +0x6c: r1 vs r5; the
 // or at +0x7a: r2 vs r3 with a movs r1, #31 before it; 4 bytes smaller
-s32 func_ov013_020fb2ac(UnkStruct_021033d4 *a) {
+UnkStruct_0201e8d0B *func_ov013_020fb2ac(UnkStruct_021033d4 *a, s32 b, s32 c) {
     if (a->mUnk_bc34 != 0) {
         func_ov013_02104b70(a->mUnk_bc34, a->mUnk_bc38, a->mUnk_bd64, a->mUnk_bd66);
     }
@@ -170,7 +171,7 @@ s32 func_ov013_020fb2ac(UnkStruct_021033d4 *a) {
     return 0;
 }
 
-s32 func_ov013_020fb490(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fb490(UnkStruct_021033d4 *a, s32 b, s32 c) {
     s32 e = 0;
     void *p;
     vu16 z;

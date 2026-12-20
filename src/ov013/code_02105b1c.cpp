@@ -9,6 +9,7 @@
 #include "main/code_020b6494.h"
 #include "main/code_020b6480.h"
 #include "ov013/code_021059c8.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 inline Unk02007048::Unk02007048() {
     func_020b6494((Unk020b6494 *) &mUnk_3c);

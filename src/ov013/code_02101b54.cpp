@@ -15,6 +15,7 @@
 #include "main/code_02029ee4.h"
 #include "main/code_020b5148.h"
 #include "code_020cbe2c.h"
+#include "main/code_02006e80.h"
 
 void func_ov013_021023dc(UnkStruct_021033d4 *a) {
     Unk0208fc40 *p;

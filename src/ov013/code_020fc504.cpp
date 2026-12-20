@@ -1,4 +1,5 @@
 #include "ov013/code_020fc504.h"
+#include "ov013/code_02102570.h"
 #include "ov015/code_0210a354.h"
 #include "main/code_0208de18.h"
 #include "main/code_02074ad4.h"
@@ -11,6 +12,7 @@
 #include "code_020c833c.h"
 #include "ov013/code_020fa440.h"
 #include "ov013/code_020fa598.h"
+#include "main/code_0201dba4.h"
 #include "ov013/code_02103cf8.h"
 #include "ov013/code_020fb840.h"
 #include "ov013/code_020faeec.h"
@@ -18,11 +20,11 @@
 #include "ov013/code_021004f0.h"
 #include "ov013/code_02101a54.h"
 #include "ov013/code_02101b54.h"
-#include "ov013/code_020fbebc.h"
+#include "ov013/code_020fa3a0_ov013.h"
 #include "ov015/code_02108400.h"
 
 #pragma thumb on
-s32 func_ov013_020fc504(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fc504(UnkStruct_021033d4 *a, s32 b, s32 c) {
     s32 f = 1;
     s32 i;
     s32 j;

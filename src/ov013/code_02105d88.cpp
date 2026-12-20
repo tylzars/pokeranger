@@ -3,6 +3,7 @@
 #include "main/code_020021e8.h"
 #include "main/code_02007010.h"
 #include "ov013/code_02105e58.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 void UnkStruct_02105e88::func_ov013_02105e08(s32 a) {
     if (a == 0) {

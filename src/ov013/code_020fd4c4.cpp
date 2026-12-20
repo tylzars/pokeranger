@@ -39,12 +39,13 @@
 #include "ov013/code_02101b54.h"
 #include "main/code_0204efa8.h"
 #include "main/code_020519cc.h"
+#include "main/code_02007bc4.h"
 #include "main/code_0209a708.h"
 #include "main/code_02001418.h"
 #include "main/code_02085d20.h"
 
 #pragma thumb on
-void *func_ov013_020fe45c(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fe45c(UnkStruct_021033d4 *a, s32 b, s32 c) {
     u8 *p = func_ov015_02108400();
     switch (a->mUnk_bd6e) {
         case 0:
@@ -150,7 +151,7 @@ void *func_ov013_020fe45c(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return 0;
 }
 
-void *func_ov013_020fe158(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fe158(UnkStruct_021033d4 *a, s32 b, s32 c) {
     if (a->mUnk_bc40 != 0) {
         a->mUnk_bc40 -= 1;
     }
@@ -243,7 +244,7 @@ void *func_ov013_020fe158(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return 0;
 }
 
-void *func_ov013_020fdcec(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fdcec(UnkStruct_021033d4 *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0: {
             Unk020b0aa8A s;
@@ -386,7 +387,7 @@ void *func_ov013_020fdcec(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return 0;
 }
 
-void *func_ov013_020fdb10(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fdb10(UnkStruct_021033d4 *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0:
             a->mUnk_bd6e = 4;
@@ -453,7 +454,7 @@ void *func_ov013_020fdb10(UnkStruct_021033d4 *a, s32 b, s32 c) {
 
 // non-matching: size, frame: mov r1 #32 at +0x8e vs mov r5 #32; one orrs at +0xa0 vs two orrs at +0x9e and +0xa0; 4
 // bytes smaller
-s32 func_ov013_020fd7b0(UnkStruct_021033d4 *a) {
+UnkStruct_0201e8d0B *func_ov013_020fd7b0(UnkStruct_021033d4 *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0:
             OFFSET_PTR(UnkStruct_ov013_020fcb10B, a, 0x8c)->func_v2(0x88);
@@ -557,7 +558,7 @@ s32 func_ov013_020fd7b0(UnkStruct_021033d4 *a) {
     return 0;
 }
 
-s32 func_ov013_020fd61c(UnkStruct_021033d4 *a) {
+UnkStruct_0201e8d0B *func_ov013_020fd61c(UnkStruct_021033d4 *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0:
             a->mUnk_bd62 = 0x1c20;
@@ -602,7 +603,7 @@ s32 func_ov013_020fd61c(UnkStruct_021033d4 *a) {
     return 0;
 }
 
-void *func_ov013_020fd4c4(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fd4c4(UnkStruct_021033d4 *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0:
             a->mUnk_bd6e = 4;

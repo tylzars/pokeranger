@@ -1,4 +1,5 @@
 #include "ov013/code_020fbebc.h"
+#include "ov013/code_02102570.h"
 #include "main/code_0208de18.h"
 #include "main/code_02074ad4.h"
 #include "main/code_02097f74.h"
@@ -12,6 +13,7 @@
 #include "registers.h"
 #include "ov013/code_020fa440.h"
 #include "ov013/code_020fa598.h"
+#include "main/code_0201dba4.h"
 #include "ov013/code_02103cf8.h"
 #include "ov013/code_020fb840.h"
 #include "ov013/code_020faeec.h"
@@ -21,11 +23,12 @@
 #include "ov013/code_02101a54.h"
 #include "ov013/code_02101b54.h"
 #include "ov015/code_02108400.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
 // non-matching: size: 24 bytes smaller; one orrs at +0xce vs two orrs; store of the 5th call argument at +0xe2 vs
 // before the argument loads
-s32 func_ov013_020fbebc(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fbebc(UnkStruct_021033d4 *a, s32 b, s32 c) {
     s32 r;
     func_ov013_02101c38(a, 0x80, 0x6e);
     func_ov013_02101b54(a);

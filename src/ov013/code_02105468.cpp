@@ -1,4 +1,3 @@
-#include "ov013/code_02105468.h"
 #include "ov013/code_02105420.h"
 #include "main/code_02006e80.h"
 #include "main/code_0208cca4.h"
@@ -85,7 +84,7 @@ void UnkStruct_021073c4::func_ov013_021054b0() {
     func_0208fdcc((Unk0208fc40 *) this, 0);
 }
 
-UnkStruct_02105468::UnkStruct_02105468(s32 a) {
+UnkStruct_02105420::UnkStruct_02105420(s32 a) {
     s32 i;
     mUnk_14 = 0;
     mUnk_15 = 0;

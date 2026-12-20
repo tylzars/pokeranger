@@ -23,9 +23,11 @@
 #include "ov013/code_02101b54.h"
 #include "main/code_0209a708.h"
 #include "main/code_02085d20.h"
+#include "ov013/code_02102e28.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-s32 func_ov013_020fd164(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fd164(UnkStruct_021033d4 *a, s32 b, s32 c) {
     func_ov013_02101bc8(a);
     switch (a->mUnk_bd6e) {
         case 0:
@@ -108,7 +110,7 @@ s32 func_ov013_020fd164(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return 0;
 }
 
-s32 func_ov013_020fd3dc(UnkStruct_021033d4 *a) {
+UnkStruct_0201e8d0B *func_ov013_020fd3dc(UnkStruct_021033d4 *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0:
             if (func_02020278(a)) {

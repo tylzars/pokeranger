@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+class UnkStruct_0201e8d0B;
 class UnkStruct_021033d4;
 
-void *func_ov013_020fcb10(UnkStruct_021033d4 *a, s32 b, s32 c);
+UnkStruct_0201e8d0B *func_ov013_020fcb10(UnkStruct_021033d4 *a, s32 b, s32 c);

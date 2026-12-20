@@ -16,17 +16,19 @@
 #include "main/code_02029ee4.h"
 #include "code_020c833c.h"
 #include "ov013/code_020fa440.h"
+#include "main/code_0201dba4.h"
 #include "ov013/code_02103cf8.h"
 #include "ov013/code_020fa3a0_ov013.h"
 #include "ov013/code_020faff0.h"
 #include "ov013/code_020ffa38.h"
 #include "ov013/code_021004f0.h"
+#include "ov013/code_02102570.h"
 
 #pragma thumb on
 // non-matching: regs: at +0x23c the store through the pointer at mUnk_b618 keeps the constant in r2 and the pointer in
 // r1 where r1 and r2 are the other way round; at +0x4c8 the store of 0 to mUnk_bc60 uses r1 for the value and r0 for
 // the offset where r0 and r1 are the other way round
-void *func_ov013_020fcb10(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fcb10(UnkStruct_021033d4 *a, s32 b, s32 c) {
     func_ov013_02101c04(a);
     func_ov013_02101b54(a);
     switch (a->mUnk_bd6e) {

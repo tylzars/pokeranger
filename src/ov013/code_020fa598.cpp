@@ -19,6 +19,8 @@
 #include "main/code_0208cca4.h"
 #include "main/code_02012ef4.h"
 #include "main/code_02001afc.h"
+#include "main/code_02006e80.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
 s32 UnkStruct_021033d4::func_ov013_020fa598(s32 a) {
