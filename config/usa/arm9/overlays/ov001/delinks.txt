@@ -5,6 +5,10 @@
     .bss        start:0x020ff620 end:0x020ff640 kind:bss align:32
 
 // provisional: file name and boundaries
+src/ov001/code_020fbba8.cpp:
+    .text       start:0x020fbba8 end:0x020fce5c
+
+// provisional: file name and boundaries
 src/ov001/code_020fd240.cpp:
     .text       start:0x020fd240 end:0x020fe6b8
 
