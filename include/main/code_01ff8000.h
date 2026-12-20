@@ -12,7 +12,7 @@ struct Unk020075cc;
 
 // Declared here until the code that defines them is added.
 extern "C" {
-void func_01ff90a0(Unk020075cc *a);
+s32 func_01ff90a0(Unk020075cc *a);
 void func_01ff838c(Unk02007048 *a);
 void func_01ff8b04(Unk02007048 *a);
 void func_01ff9620(Unk02003260A *a);
