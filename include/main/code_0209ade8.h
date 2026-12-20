@@ -19,4 +19,4 @@ extern u32 data_020edc08[];
 s32 func_0209aecc(void);
 s32 func_0209ae80(void);
 u32 func_0209ae50(void);
-s32 func_0209ade8(s32 a, s32 b);
+s32 func_0209ade8(u8 *a, s32 b);

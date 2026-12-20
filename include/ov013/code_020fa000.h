@@ -14,3 +14,4 @@ void func_ov013_020fade4(UnkStruct_021033d4 *a, s32 b, s32 c, s32 d, s32 e, s32 
 s32 func_ov013_020fac8c(UnkStruct_021033d4 *a);
 void func_ov013_020faeac(UnkStruct_021033d4 *a);
 void func_ov013_020faf54(UnkStruct_021033d4 *a);
+void func_ov013_020fa500(UnkStruct_021033d4 *a, u8 *b);

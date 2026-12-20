@@ -363,7 +363,7 @@ public:
     /* b600 */ Unk0208fc40 *mUnk_b600;
     /* b604 */ Unk020295fc *mUnk_b604[5];
     /* b618 */ UnkStruct_ov013_020fa3a0 *mUnk_b618;
-    /* b61c */ void *mUnk_b61c;
+    /* b61c */ UnkStruct_ov013_020fa3a0 *mUnk_b61c;
     /* b620 */ UnkStruct_ov013_020fa3a0 *mUnk_b620;
     /* b624 */ Unk020295fc *mUnk_b624;
     /* b628 */ Unk020295fc *mUnk_b628;
@@ -384,8 +384,8 @@ public:
     /* bc3c */ s32 mUnk_bc3c;
     /* bc40 */ s32 mUnk_bc40;
     /* bc44 */ void *mUnk_bc44;
-    /* bc48 */ void *mUnk_bc48;
-    /* bc4c */ void *mUnk_bc4c;
+    /* bc48 */ u8 *mUnk_bc48;
+    /* bc4c */ u32 mUnk_bc4c;
     /* bc50 */ u8 mUnk_bc50;
     /* bc51 */ u8 pad_bc51[0x3];
     /* bc54 */ void *mUnk_bc54;

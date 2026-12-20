@@ -35,17 +35,17 @@ u8 *func_020b0b58(Unk020b0aa8A *a, s32 b) {
     return (u8 *) d + (s32) p;
 }
 
-u8 *func_020b0b3c(Unk020b0aa8A *a, s32 b) {
+const char *func_020b0b3c(Unk020b0aa8A *a, s32 b) {
     Unk020b0aa8B *p = (Unk020b0aa8B *) (a->mUnk_00 + 0x80);
-    return (u8 *) &p[b + 1].pad_04[0];
+    return (const char *) &p[b + 1].pad_04[0];
 }
 
-u8 *func_020b0b28(Unk020b0aa8A *a) {
+u16 *func_020b0b28(Unk020b0aa8A *a) {
     u8 *p = a->mUnk_00 + 0x80;
-    return p + *(s32 *) p;
+    return (u16 *) (p + *(s32 *) p);
 }
 
-s32 func_020b0b0c(Unk020b0aa8A *a, s32 b, u8 *c) {
+s32 func_020b0b0c(Unk020b0aa8A *a) {
     return func_020b0aa8(a->mUnk_00 + 0x80, a->mUnk_04 - 0x80, a->mUnk_00);
 }
 

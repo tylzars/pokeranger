@@ -153,9 +153,9 @@ UnkStruct_021033d4::UnkStruct_021033d4()
     mUnk_bd66 = 0x100;
     reg_G2S_DB_BG0OFS = mUnk_bd66 & 0x1ff;
     reg_G2S_DB_BG1OFS = mUnk_bd66 & 0x1ff;
-    mUnk_bc4c = (void *) func_0209ae50();
+    mUnk_bc4c = func_0209ae50();
     if (mUnk_bc4c != 0) {
-        mUnk_bc48 = func_020b20e8((u32) mUnk_bc4c);
+        mUnk_bc48 = (u8 *) func_020b20e8(mUnk_bc4c);
         mUnk_bd6c = 5;
         mUnk_bd6d = 5;
     } else {
@@ -163,7 +163,7 @@ UnkStruct_021033d4::UnkStruct_021033d4()
         mUnk_bc58 = func_020b2118(0x30);
         mUnk_bc5c = func_020b2118(0x30);
         mUnk_bc44 = func_020b20e8(func_ov013_02103cf8_inline2(1));
-        mUnk_bc48 = func_020b20e8(0xf000);
+        mUnk_bc48 = (u8 *) func_020b20e8(0xf000);
         if (func_02015270(data_020f18ac) != 0) {
             mUnk_bd90 = func_ov013_020fa61c(this);
             if (mUnk_bd90 < 22) {

@@ -36,7 +36,7 @@ u32 func_0209ae50(void) {
     return a;
 }
 
-s32 func_0209ade8(s32 a, s32 b) {
+s32 func_0209ade8(u8 *a, s32 b) {
     s32 c;
     if (func_0209ae80() == 0) {
         return 0;
@@ -44,7 +44,7 @@ s32 func_0209ade8(s32 a, s32 b) {
     if (b == 0) {
         b = func_0209ae50();
     }
-    c = func_020d2390(0x08100010, a, b) != 0 ? 1 : 0;
+    c = func_020d2390(0x08100010, (u32) a, b) != 0 ? 1 : 0;
     if (CTRDG_IsExisting() == 0) {
         return 0;
     }
