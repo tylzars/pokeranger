@@ -34,7 +34,7 @@ public:
     UnkStruct_020fa8f8();
     virtual ~UnkStruct_020fa8f8();
     virtual s32 func_v4(s32 a, s32 b);
-    virtual s32 func_v6(s32 a, s32 b);
+    virtual s32 func_v70(s32 a, s32 b);
 };
 
 struct Unk0210b9d8D {

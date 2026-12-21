@@ -26,9 +26,10 @@ void func_02005f78(void *a) {
     ((UnkStruct_0200568c *) ((u8 *) a - 0x2b8))->UnkStruct_0200568c::~UnkStruct_0200568c();
 }
 
-// non-matching: size: the thunk of 4 words vs the receiver adjust and the branch of 7 words
-void func_02005f5c(void *a) {
-    ((UnkStruct_0200568c *) ((u8 *) a - 0x2b8))->UnkStruct_0200568c::func_0200259c();
+// non-matching: size: the thunk of 4 words vs the receiver adjust and the branch of 7 words; 3 words differ (first
+// +0x0)
+void func_02005f5c(void *a, UnkStruct_02064f60 *b) {
+    ((UnkStruct_0200568c *) ((u8 *) a - 0x2b8))->UnkStruct_0200568c::func_v2(b);
 }
 
 // non-matching: size: the thunk of 4 words vs the receiver adjust and the branch of 7 words
@@ -53,7 +54,7 @@ void func_02005eec(void *a) {
 
 // non-matching: size: the thunk of 4 words vs the receiver adjust and the branch of 7 words
 void func_02005ed0(void *a) {
-    ((UnkStruct_0200568c *) ((u8 *) a - 0x8))->UnkStruct_0200568c::func_0200426c();
+    ((UnkStruct_0200568c *) ((u8 *) a - 0x8))->UnkStruct_0200568c::vfunc_0c();
 }
 
 // non-matching: size: the thunk of 4 words vs the receiver adjust and the branch of 7 words

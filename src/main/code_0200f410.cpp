@@ -588,7 +588,7 @@ s32 func_020105f4(UnkStruct_02007bc4 *a, s32 b) {
     return 0;
 }
 
-s32 func_02010700() {
+s32 func_02010700(UnkStruct_02007bc4 *a, s32 b, s32 c) {
     func_02004058();
     return 1;
 }

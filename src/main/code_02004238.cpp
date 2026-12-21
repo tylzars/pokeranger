@@ -17,7 +17,7 @@ void func_02004388(UnkStruct_0200568c *a) {
     }
 }
 
-void UnkStruct_0200568c::func_0200426c() {
+void UnkStruct_0200568c::vfunc_0c() {
     u16 h;
     Vec3 *p;
     func_01ff838c((Unk02007048 *) ((u8 *) this + 8));

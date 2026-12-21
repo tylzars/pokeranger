@@ -140,7 +140,7 @@ found:
             return 0;
         }
         q = v1[v2];
-        if (q->func_v6(i, c)) {
+        if (q->func_v70(i, c)) {
             return (Unk02003260A *) q;
         }
         v1[v2] = 0;

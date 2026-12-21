@@ -40,8 +40,8 @@ s32 UnkStruct_02007bc4::func_02007a44(s32 a, s32 b, s32 c) {
     vfunc_128(&v);
 }
 
-u8 *UnkStruct_02007bc4::func_02007a70() {
-    return &mUnk_574;
+Unk02005450B **UnkStruct_02007bc4::func_02007a70() {
+    return (Unk02005450B **) &mUnk_574;
 }
 
 void func_02007a80(Unk02003260G *a) {

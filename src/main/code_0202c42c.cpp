@@ -64,15 +64,15 @@ s32 UnkStruct_0202d034::func_020024a0() {
     return mUnk_6bc;
 }
 
-s32 UnkStruct_0202d034::func_020023fc() {
-    return (s32) mUnk_4bc;
+Unk02005450B **UnkStruct_0202d034::func_020023fc() {
+    return (Unk02005450B **) mUnk_4bc;
 }
 
 s32 UnkStruct_0202d034::func_020022ec() {
     return mUnk_4ae;
 }
 
-s32 UnkStruct_0202d034::func_020022e4(s32 a, s32 b, s32 c) {
+s32 UnkStruct_0202d034::func_020022e4() {
     return mUnk_4ac;
 }
 
@@ -80,7 +80,7 @@ s32 UnkStruct_0202d034::func_020022f4() {
     return mUnk_4b0;
 }
 
-s32 UnkStruct_0202d034::func_020022f0(s32 a, s32 b) {
+s32 UnkStruct_0202d034::func_020022f0() {
     if (mUnk_4b8 != 0) {
         return mUnk_4b8->mUnk_22;
     }

@@ -58,9 +58,9 @@ public:
     virtual s32 func_02002290();
     virtual s32 func_020022a4();
     virtual s32 func_020022cc();
-    virtual s32 func_020022e4(s32 a, s32 b, s32 c);
-    virtual s32 func_020022f0(s32 a, s32 b);
-    virtual void func_v70();
+    virtual s32 func_020022e4();
+    virtual s32 func_020022f0();
+    virtual s32 func_v70(s32 a, s32 b);
     virtual void func_v2(UnkStruct_02064f60 *b);
 
     /* 480 */ Unk020519ccG *mUnk_480;

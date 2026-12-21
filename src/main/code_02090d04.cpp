@@ -19,6 +19,7 @@
 #include "main/code_02002398.h"
 #include "main/code_02007bc4.h"
 #include "main/code_0200a0d8.h"
+#include "main/code_0206549c.h"
 
 #pragma thumb off
 
@@ -58,9 +59,9 @@ s32 func_02091160(Unk02092d04 *a) {
     return 0;
 }
 
-void func_0209115c() {}
+void func_0209115c(Unk02092d04 *a, UnkStruct_02064f60 *b) {}
 
-void func_0209110c(Unk02092d04 *a, Unk02090d04B *b) {
+void func_0209110c(Unk02092d04 *a, Unk0206549c *b) {
     if (b != 0) {
         s32 f = 0;
         if (a->mUnk_494 != 0) {
@@ -194,8 +195,8 @@ Vec3 func_02090d34() {
     return v;
 }
 
-Unk02007048B **func_02090d2c(Unk02092d04 *a) {
-    return a->mUnk_650;
+Unk02005450B **func_02090d2c(Unk02092d04 *a) {
+    return (Unk02005450B **) a->mUnk_650;
 }
 
 s32 func_02090d18(Unk02092d04 *a) {

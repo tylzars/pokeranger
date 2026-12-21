@@ -415,7 +415,7 @@ void UnkStruct_020b0264::func_v2(UnkStruct_02064f60 *b) {
     }
 }
 
-s32 func_020afdcc(UnkStruct_020b0264 *a) {
+s32 func_020afdcc(UnkStruct_020b0264 *a, s32 b, s32 c) {
     func_02004058();
     return 1;
 }
@@ -674,8 +674,8 @@ void func_020af688(Unk020af558A *a) {
 
 // non-matching: size: the sub and the bx at +0x0: 4 words vs 7 words; the receiver offset in the pool: 0x10 bytes vs
 // 0x1c bytes
-s32 func_020b07b0(void *a) {
-    return func_020afdcc((UnkStruct_020b0264 *) ((u8 *) a - 0x344));
+s32 func_020b07b0(void *a, s32 b, s32 c) {
+    return func_020afdcc((UnkStruct_020b0264 *) ((u8 *) a - 0x344), b, c);
 }
 
 // non-matching: size: the sub and the bx at +0x0: 4 words vs 7 words; the receiver offset in the pool: 0x10 bytes vs

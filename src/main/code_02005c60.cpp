@@ -55,7 +55,7 @@ UnkStruct_02005d5c::~UnkStruct_02005d5c() {
     mUnk_04 = 0;
 }
 
-s32 UnkStruct_02046e18::func_v6(s32 a, s32 b) {
+s32 UnkStruct_02046e18::func_v70(s32 a, s32 b) {
     return 0;
 }
 

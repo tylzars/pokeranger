@@ -39,7 +39,7 @@ Vec3 *func_02094474(Unk02092d04 *a) {
     return func_02044bd4(a->mUnk_4f8);
 }
 
-s32 func_02094498(Unk02092d04 *a, Vec3 *b) {
+s32 func_02094498(Unk02092d04 *a, Vec3 *b, s32 c) {
     if (a->mUnk_2f8 != 0) {
         if (a->mUnk_498 != 0) {
             Vec3 v = *b;

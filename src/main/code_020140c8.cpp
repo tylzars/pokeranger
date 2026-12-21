@@ -23,10 +23,10 @@ void func_02014128(UnkStruct_02007bc4 *a) {
     func_02010564((UnkStruct_02007bc4 *) ((u8 *) a - 0x344));
 }
 
-// non-matching: size: the sub at +0x4: sub r0, r0, #836 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// non-matching: order: the sub at +0x4: sub r0, r0, #836 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
 // +0xc: the callee address vs -0x344
-s32 func_02014118(void *a) {
-    return func_02010700();
+s32 func_02014118(void *a, s32 b, s32 c) {
+    return func_02010700((UnkStruct_02007bc4 *) ((u8 *) a - 0x344), b, c);
 }
 
 // non-matching: order: the sub at +0x4: sub r0, r0, #696 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at

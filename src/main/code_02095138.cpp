@@ -26,8 +26,8 @@ void func_020951a8(void *a) {
 
 // non-matching: order: the sub at +0x4: sub r0 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at +0xc: the
 // callee address vs -0x344
-s32 func_02095198(void *a) {
-    return ((Unk02092d04 *) ((u8 *) a - 0x344))->Unk02092d04::vfunc_72();
+s32 func_02095198(void *a, s32 b, s32 c) {
+    return ((Unk02092d04 *) ((u8 *) a - 0x344))->Unk02092d04::vfunc_72(b, c);
 }
 
 // non-matching: order: the sub at +0x4: sub r0 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at +0xc: the
@@ -36,10 +36,10 @@ Unk02092d04 *func_02095188(void *a) {
     return func_020946d8(((Unk02092d04 *) ((u8 *) a - 0x2b8)));
 }
 
-// non-matching: size: the sub at +0x4: sub r0 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at +0xc: the
+// non-matching: order: the sub at +0x4: sub r0 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at +0xc: the
 // callee address vs -0x2b8
-void func_02095178(void *a) {
-    func_0209115c();
+void func_02095178(void *a, UnkStruct_02064f60 *b) {
+    func_0209115c((Unk02092d04 *) ((u8 *) a - 0x2b8), b);
 }
 
 // non-matching: order: the sub at +0x4: sub r0 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at +0xc: the

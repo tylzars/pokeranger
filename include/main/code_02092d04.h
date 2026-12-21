@@ -18,6 +18,7 @@ struct Unk0206a318B;
 struct Unk020f4734B;
 
 struct Unk02092d04;
+class UnkStruct_02064f60;
 
 struct Unk02092d04D {
     virtual void vfunc_0();
@@ -221,7 +222,7 @@ struct Unk02092d04 {
     virtual void vfunc_9();
     virtual s32 vfunc_10();
     virtual void vfunc_11();
-    virtual void vfunc_12();
+    virtual s32 vfunc_12();
     virtual void vfunc_13();
     virtual void vfunc_14();
     virtual void vfunc_15();
@@ -246,11 +247,11 @@ struct Unk02092d04 {
     virtual void vfunc_34();
     virtual void vfunc_35();
     virtual void vfunc_36();
-    virtual void vfunc_37();
+    virtual s32 vfunc_37(Vec3 *a, s32 b);
     virtual void vfunc_38();
     virtual Vec3 vfunc_39(s32 a);
     virtual Vec3 vfunc_40(s32 a);
-    virtual void vfunc_41();
+    virtual s32 vfunc_41();
     virtual Vec3 vfunc_42();
     virtual void vfunc_43();
     virtual void vfunc_44();
@@ -281,8 +282,8 @@ struct Unk02092d04 {
     virtual void vfunc_69();
     virtual void vfunc_70();
     virtual void vfunc_71();
-    virtual s32 vfunc_72();
-    virtual void vfunc_73();
+    virtual s32 vfunc_72(s32 a, s32 b);
+    virtual Vec3 vfunc_73();
     virtual void vfunc_74(Vec3 *a);
     virtual void vfunc_75();
     virtual Vec3 *vfunc_76();
@@ -291,7 +292,7 @@ struct Unk02092d04 {
     virtual void vfunc_79();
     virtual void vfunc_80();
     virtual void vfunc_81();
-    virtual void vfunc_82();
+    virtual void vfunc_82(UnkStruct_02064f60 *a);
     virtual void vfunc_83(Unk0206549c *a);
     virtual void vfunc_84();
     virtual void vfunc_85();

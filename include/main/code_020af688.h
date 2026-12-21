@@ -47,7 +47,7 @@ void func_020afacc(Unk020519ccG *a);
 void func_020afaf4(Unk020519ccG *a);
 void func_020afb60(UnkStruct_020b0264 *a, UnkStruct_02007bc4 *b);
 void func_020afd14(UnkStruct_020b0264 *a);
-s32 func_020afdcc(UnkStruct_020b0264 *a);
+s32 func_020afdcc(UnkStruct_020b0264 *a, s32 b, s32 c);
 void func_020afc34(UnkStruct_020b0264 *a, UnkStruct_02007bc4 *b);
 s32 func_020afd70(UnkStruct_020b0264 *a, s32 b);
 void func_020afdf0(UnkStruct_020b0264 *a);

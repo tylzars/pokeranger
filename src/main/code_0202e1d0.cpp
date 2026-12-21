@@ -90,8 +90,8 @@ void func_0202e1d0(UnkStruct_020346f0 *a) {
     a->mUnk_364 = v.z;
 }
 
-// non-matching: regs: the load of the member at +0x4a0 and the compare with 2 use r3, not r0
-int func_0202e2e4(UnkStruct_020346f0 *a) {
+// non-matching: regs: the load of the member at +0x4a0 and the compare with 2: r3 vs r0; 2 words differ (first +0x4)
+int func_0202e2e4(UnkStruct_020346f0 *a, s32 b, s32 c) {
     if (a->mUnk_4a0 == 2) {
         return 0;
     }

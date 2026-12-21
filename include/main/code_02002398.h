@@ -12,6 +12,8 @@ struct Unk020065d0A;
 struct Unk02003260A;
 struct Unk02002e6cA;
 struct Unk0209b244B;
+struct Unk02005450B;
+struct Unk0206549c;
 class Unk02040018E;
 struct UnkStruct_02003b30;
 
@@ -72,13 +74,13 @@ public:
     virtual s32 func_02002294();
     virtual s32 func_020022a4();
     virtual void func_020022ac();
-    virtual void func_020022bc();
+    virtual s32 func_020022bc();
     virtual s32 func_020022cc();
-    virtual void func_020022d0();
+    virtual s32 func_020022d0();
     virtual s32 func_020022e0();
-    virtual s32 func_020022e4(s32 a, s32 b, s32 c);
+    virtual s32 func_020022e4();
     virtual s32 func_020022ec();
-    virtual s32 func_020022f0(s32 a, s32 b);
+    virtual s32 func_020022f0();
     virtual s32 func_020022f4();
     virtual void func_020022f8(s32 a);
     virtual s32 func_020022fc(s32 a);
@@ -98,16 +100,16 @@ public:
     virtual s32 func_02002330();
     virtual s32 func_02002334();
     virtual s32 func_02002338(s32 a, s32 b);
-    virtual s32 func_0200233c();
+    virtual s32 func_0200233c(s32 a);
     virtual s32 func_02002340(s32 a);
     virtual s32 func_02002344();
     virtual s32 func_02002348();
     virtual s32 func_0200234c();
     virtual s32 func_020043f4(Vec3 *a, s32 b);
     virtual void func_02002350();
-    virtual Vec3 func_02002354();
-    virtual Vec3 func_02002374();
-    virtual s32 func_02002394(s32 a, s32 b);
+    virtual Vec3 func_02002354(s32 a);
+    virtual Vec3 func_02002374(s32 a);
+    virtual s32 func_02002394();
     virtual Vec3 func_02002398();
     virtual void func_020023b8();
     virtual s32 func_02005668();
@@ -116,7 +118,7 @@ public:
     virtual void func_020023c8(s32 a);
     virtual void func_020023f4();
     virtual s32 func_020023f8(s32 a, s32 b, s32 c);
-    virtual s32 func_020023fc();
+    virtual Unk02005450B **func_020023fc();
     virtual void func_02002400();
     virtual void func_02002404();
     virtual s32 func_02002408();
@@ -137,8 +139,8 @@ public:
     virtual void func_020045c0();
     virtual void func_020045d4();
     virtual void func_0200455c();
-    virtual void func_0200426c();
-    virtual void func_v70();
+    virtual void vfunc_0c();
+    virtual s32 func_v70(s32 a, s32 b);
     virtual Vec3 func_02002434();
     virtual void func_02002474(Vec3 *a);
     virtual void func_02002458(s32 a, s32 b, s32 c);
@@ -148,8 +150,8 @@ public:
     virtual s32 func_02002550();
     virtual s32 *func_02002590();
     virtual s32 *func_02002584();
-    virtual void func_0200259c();
-    virtual void func_020024ac();
+    virtual void func_v2(UnkStruct_02064f60 *a);
+    virtual void func_020024ac(Unk0206549c *a);
     virtual void func_020024b0();
     virtual s32 func_020024b4(s32 a);
     virtual s32 func_020024b8(s32 a, s32 b);
@@ -167,7 +169,7 @@ public:
     virtual void func_020024e8();
     virtual s32 func_020024ec();
     virtual void func_020024f8(s32 a);
-    virtual Vec3 func_02002504();
+    virtual Vec3 func_02002504(s32 a);
     virtual s32 func_02002524();
 
     /* 370 */ s32 mUnk_370;

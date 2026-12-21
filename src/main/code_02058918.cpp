@@ -679,7 +679,7 @@ s32 UnkStruct_020b0264::func_02002290() {
     return 6;
 }
 
-s32 UnkStruct_020b0264::func_020022e4(s32 a, s32 b, s32 c) {
+s32 UnkStruct_020b0264::func_020022e4() {
     return mUnk_49e;
 }
 

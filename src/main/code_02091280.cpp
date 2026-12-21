@@ -194,7 +194,7 @@ Vec3 Unk02092d04::vfunc_42() {
     return v;
 }
 
-s32 Unk02092d04::vfunc_72() {
+s32 Unk02092d04::vfunc_72(s32 a, s32 b) {
     func_02004058();
     return 1;
 }

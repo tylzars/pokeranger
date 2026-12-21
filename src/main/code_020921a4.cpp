@@ -52,7 +52,7 @@ void Unk02092d04::vfunc_71() {
     s32 i;
     s32 f;
     func_020937bc(this);
-    ((UnkStruct_0200568c *) this)->UnkStruct_0200568c::func_0200426c();
+    ((UnkStruct_0200568c *) this)->UnkStruct_0200568c::vfunc_0c();
     if ((mUnk_418 & 0x3e0) == 0) {
         return;
     }
