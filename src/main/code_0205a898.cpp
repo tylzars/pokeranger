@@ -1,4 +1,5 @@
 #include "main/code_0205a898.h"
+#include "main/code_02092d04.h"
 #include "main/code_020140c8.h"
 #include "main/code_0201a654.h"
 #include "main/code_02002770.h"
@@ -351,10 +352,7 @@ Unk02003260A *func_0205af0c(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
         s.mUnk_0c = u.z;
         s.mUnk_10 = e->mUnk_08;
         s.mUnk_12 = f;
-        o = func_020038b0(data_020f1884);
-        if (o != 0) {
-            o = (Unk02003260A *) func_02094888(o, &s, e);
-        }
+        o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Unk02092d04(&s, e);
         func_02007830(&a->mUnk_1c, o);
         return o;
     }

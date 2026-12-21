@@ -47,16 +47,16 @@ void func_0209248c(Billboard *a, s32 b, s32 c) {
     func_0200702c(a, &v);
 }
 
-void Unk02092d04::vfunc_71() {
+void Unk02092d04::vfunc_0c() {
     s32 r6;
     s32 i;
     s32 f;
     func_020937bc(this);
-    ((Character *) this)->Character::vfunc_0c();
+    Character::vfunc_0c();
     if ((mUnk_418 & 0x3e0) == 0) {
         return;
     }
-    r6 = func_0200446c((Character *) this);
+    r6 = func_0200446c(this);
     if (r6 == 0) {
         return;
     }
@@ -86,7 +86,7 @@ void func_020922dc(Unk02092d04 *a) {
     s32 r1;
     if (func_020043d8((UnkStruct_020346f0 *) a) != 0) {
         if ((a->mUnk_418 & 0xe000) == 0) {
-            Vec3 v = *a->vfunc_76();
+            Vec3 v = *a->vfunc_08();
             v.y = 0;
             if (a->mUnk_498 != 0) {
                 v.x += a->mUnk_498->mUnk_11 << 9;
@@ -127,7 +127,7 @@ Unk02092d04L *func_02092260(Unk02092d04 *a, s32 b) {
     return 0;
 }
 
-s32 Unk02092d04::vfunc_26(s32 a, u32 b, s32 c) {
+s32 Unk02092d04::func_02002324(s32 a, u32 b, s32 c) {
     s32 r = -1;
     s32 i;
     if (mUnk_50c != 1) {
@@ -139,12 +139,12 @@ s32 Unk02092d04::vfunc_26(s32 a, u32 b, s32 c) {
     Unk020f4734B *p = mUnk_490;
     if (p != 0 && mUnk_494 != 0) {
         for (i = 0; i < 4; i++) {
-            Unk020f4734C *row = &p->mUnk_20[i];
+            Unk020f4734C *q = &p->mUnk_20[i];
             s32 j;
             for (j = 0; j < 4; j++) {
-                if (a == row->mUnk_04[j].mUnk_00) {
-                    if (b >= row->mUnk_04[j].mUnk_01) {
-                        if (row->mUnk_00 != 0 || c == 1) {
+                if (a == q->mUnk_04[j].mUnk_00) {
+                    if (b >= q->mUnk_04[j].mUnk_01) {
+                        if (q->mUnk_00 != 0 || c == 1) {
                             return 1;
                         }
                     }

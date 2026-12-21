@@ -57,7 +57,7 @@ s32 Character::func_02002328(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-s32 Character::func_02002324() {
+s32 Character::func_02002324(s32 a, u32 b, s32 c) {
     return 0;
 }
 

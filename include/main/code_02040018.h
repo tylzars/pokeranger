@@ -448,4 +448,3 @@ int func_02044728(int a, int b, int c);
 int func_02044aa0(int a);
 Vec3 func_0205683c(Unk02040018E **a);
 Unk02040018F func_020567c4(Unk02040018E **a, Vec3 *b);
-Unk02040018G *func_02094888(Unk02003260A *a, Unk02040018R *b, Unk02040018E *c);

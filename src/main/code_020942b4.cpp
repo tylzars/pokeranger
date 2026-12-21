@@ -6,28 +6,28 @@
 
 #pragma thumb off
 
-s32 Unk02092d04::vfunc_3() {
+s32 Unk02092d04::func_02002294() {
     if (mUnk_494 != 0 && mUnk_494->mUnk_04 != 0) {
         return 3;
     }
-    return vfunc_2();
+    return func_02002290();
 }
 
-s32 Unk02092d04::vfunc_6() {
+s32 Unk02092d04::func_020022bc() {
     if (mUnk_494 != 0 && mUnk_494->mUnk_04 != 0) {
         return mUnk_494->mUnk_04;
     }
-    return vfunc_4();
+    return func_020022a4();
 }
 
-s32 Unk02092d04::vfunc_8() {
+s32 Unk02092d04::func_020022d0() {
     if (mUnk_494 != 0 && mUnk_494->mUnk_04 != 0) {
         return data_020f398c->mUnk_00[mUnk_494->mUnk_04].mUnk_00->mUnk_22;
     }
-    return vfunc_7();
+    return func_020022cc();
 }
 
-s32 Unk02092d04::vfunc_54() {
+s32 Unk02092d04::func_02003d78() {
     if (func_02003e48((Unk02003260A *) this) != 0 && mUnk_494 != 0) {
         switch (mUnk_494->mUnk_1a) {
             case 1:
@@ -47,10 +47,10 @@ s32 Unk02092d04::vfunc_54() {
                 return 6;
         }
     }
-    return ((Character *) this)->Character::func_02003d78();
+    return Character::func_02003d78();
 }
 
-s32 Unk02092d04::vfunc_55() {
+s32 Unk02092d04::func_0200240c() {
     if (mUnk_494 != 0 && mUnk_494->mUnk_1a != 0) {
         return 1;
     }

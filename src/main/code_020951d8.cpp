@@ -168,7 +168,7 @@ void func_020953ec(Unk02092d04B *a, Unk02095940 *b, Unk02092d04 *c) {
                 break;
             }
             case 9:
-                c->mUnk_88 = c->mUnk_88 - (b->mUnk_00->mUnk_04 << 16) / 360;
+                c->mUnk_80 = c->mUnk_80 - (b->mUnk_00->mUnk_04 << 16) / 360;
                 break;
             case 10:
                 a->mUnk_8e = a->mUnk_8c;
@@ -256,7 +256,7 @@ void func_02095738(Unk02092d04B *a, Unk02092d04C *b) {
 }
 
 void func_02095758(Unk02092d04B *a, Unk02092d04 *b, u32 c) {
-    Vec3 v = *b->vfunc_76();
+    Vec3 v = *b->vfunc_08();
     Vec3 u = func_02091d78(b);
     Unk0206a318C e;
     v.z -= 0x200;
@@ -265,9 +265,9 @@ void func_02095758(Unk02092d04B *a, Unk02092d04 *b, u32 c) {
     v.y += a->mUnk_50 << 9;
     u.x += a->mUnk_4e << 9;
     u.y += a->mUnk_50 << 9;
-    if (b->mUnk_2f8 != 0) {
-        func_0206f048(&e,
-                      func_0206a390(&b->mUnk_2f8->mUnk_19b0, c, (UnkStruct_020346f0 *) b, &v, 0, &u, 0xffff, 16, 0, 6));
+    if (b->UnkStruct_020e421c::mUnk_00 != 0) {
+        func_0206f048(&e, func_0206a390(&b->UnkStruct_020e421c::mUnk_00->mUnk_19b0, c, (UnkStruct_020346f0 *) b, &v, 0,
+                                        &u, 0xffff, 16, 0, 6));
         if (func_0206efd8((Unk020655e0C *) &e)) {
             a->mUnk_20 = a->mUnk_20 + 1;
             if (a->mUnk_20 == 3) {

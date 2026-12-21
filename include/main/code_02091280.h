@@ -20,7 +20,6 @@ void func_0209193c(Unk02092d04 *a, s32 b);
 s32 func_02091a38(Unk02092d04 *a, s32 b);
 void func_02091a84(Unk02092d04 *a, s32 b, s32 c);
 void func_02091abc(Unk02092d04 *a, Unk02092d04L *b, s32 c);
-void func_02091b6c(Unk02092d04 *a);
 Vec3 func_02091d78(Unk02092d04 *a);
 Unk02092d04L *func_0209202c(Unk02092d04 *a, s32 b, s32 c);
 

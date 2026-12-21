@@ -16,11 +16,12 @@
 #include "main/code_0206bcc0.h"
 #include "main/code_02016f20.h"
 #include "main/code_020935ec.h"
+#include "main/code_02092d04.h"
 
 #pragma thumb on
 
-int func_0203f838(UnkStruct_020346f0 *a) {
-    UnkStruct_020346f0 *p = a->mUnk_494;
+s32 Unk02092d04::func_02002394() {
+    Unk02092d04I *p = mUnk_494;
     int r;
     if (p != 0) {
         r = p->mUnk_15;

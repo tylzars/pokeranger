@@ -1,4 +1,5 @@
 #include "ov002/code_021001a4.h"
+#include "main/code_02006e80.h"
 #include "registers.h"
 #include "ov002/code_02108820.h"
 #include "ov002/code_0210a5c8.h"
@@ -109,7 +110,7 @@
 #include "main/code_02001184.h"
 
 #pragma thumb on
-// non-matching: size, frame, call: 0x5eb4 vs 0x5e04; sub sp #284 vs #300; 4560 words differ (first +0x0)
+// non-matching: size, frame, call: 0x5eb0 vs 0x5e04; sub sp #284 vs #300; 4565 words differ (first +0x0)
 s32 func_ov002_021001a4(Unk020fb90c *a) {
     s32 b = 0;
     s32 c = 0;
@@ -1868,11 +1869,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 v4.mUnk_10 = 0;
                 v4.mUnk_12 = -1;
                 {
-                    Unk02003260A *u = func_020038b0(data_020f1884);
-                    UnkStruct_020b7ac8 *w = 0;
-                    if (u != 0) {
-                        w = (UnkStruct_020b7ac8 *) func_02094888(u, &v4, a->mUnk_1cD);
-                    }
+                    UnkStruct_020b7ac8 *w =
+                        (UnkStruct_020b7ac8 *) new (func_020038b0(data_020f1884)) Unk02092d04(&v4, a->mUnk_1cD);
                     a->mUnk_600 = w;
                 }
                 func_02007784(&a->mUnk_5f8B, (s32) a->mUnk_600, 0);

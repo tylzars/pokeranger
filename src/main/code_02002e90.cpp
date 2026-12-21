@@ -1,4 +1,5 @@
 #include "main/code_02002e90.h"
+#include "main/code_02092d04.h"
 #include "main/code_0202d20c.h"
 #include "main/code_0204fef8.h"
 #include "main/code_020346f0.h"
@@ -163,11 +164,7 @@ s32 func_02002fa4(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_0c = c->z;
             s.mUnk_10 = 0;
             s.mUnk_12 = -1;
-            t = func_020038b0(data_020f1884);
-            r = (Unk02040018G *) t;
-            if (t != 0) {
-                r = func_02094888(t, &s, (Unk02040018E *) o);
-            }
+            r = (Unk02040018G *) new (func_020038b0(data_020f1884)) Unk02092d04(&s, (Unk02040018E *) o);
             if (h != 0) {
                 r->mUnk_478 = h;
             }

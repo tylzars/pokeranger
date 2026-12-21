@@ -20,7 +20,7 @@
 #include "main/code_02003260.h"
 #include "fixed_vector_math.h"
 #include "fixed_vector_math_4.h"
-#include "main/code_020950cc.h"
+#include "main/code_0209442c.h"
 #include "main/code_02006dbc.h"
 #include "main/code_020147d4.h"
 #include "main/code_02016f20.h"
@@ -74,7 +74,7 @@ void func_02094104(Unk02092d04 *a) {
     s32 z;
     if (a->mUnk_494 != 0 && a->mUnk_494->mUnk_36 != 4 && a->mUnk_494->mUnk_36 == 5) {
         Unk02045748 *p;
-        Vec3 v = *a->vfunc_76();
+        Vec3 v = *a->vfunc_08();
         p = (Unk02045748 *) func_02044af8(0x3a4);
         if (p != 0) {
             p = func_02045748(p, (UnkStruct_020346f0 *) a, 119);
@@ -113,7 +113,7 @@ void func_02094104(Unk02092d04 *a) {
 
 static inline void *func_02093ec8_inline(Unk02092d04 *a) {
     MapMgr *d = data_020f44bc;
-    Vec3 *v = a->vfunc_76();
+    Vec3 *v = a->vfunc_08();
     s32 i;
     for (i = 0; i < 4; i++) {
         if (d->mUnk_6f1c[i] != 0) {
@@ -131,7 +131,7 @@ void func_02093ec8(Unk02092d04 *a) {
     s32 k;
     r9 = 0;
     if (a->mUnk_516 != -1) {
-        void *s = a->mUnk_2f8;
+        void *s = a->UnkStruct_020e421c::mUnk_00;
         if (s == 0) {
             s = func_02093ec8_inline(a);
         }
@@ -174,9 +174,9 @@ void func_02093ec8(Unk02092d04 *a) {
                 }
                 if (a->mUnk_5e4[i].mUnk_00 != 0) {
                     Unk020f398cC *f = data_020f398c->mUnk_00[a->mUnk_5e4[i].mUnk_00].mUnk_00;
-                    if (a->mUnk_2f8 != 0) {
+                    if (a->UnkStruct_020e421c::mUnk_00 != 0) {
                         u16 x = f->mUnk_22;
-                        u8 *g = a->mUnk_2f8->mUnk_1a38;
+                        u8 *g = a->UnkStruct_020e421c::mUnk_00->mUnk_1a38;
                         if (g != 0) {
                             g[x] &= 1;
                         }
@@ -188,7 +188,7 @@ void func_02093ec8(Unk02092d04 *a) {
     a->mUnk_4f3 = 1;
 }
 
-void Unk02092d04::vfunc_64() {
+void Unk02092d04::func_02002430() {
     mUnk_3fc = 0;
     mUnk_400 = 0;
 }
@@ -208,7 +208,7 @@ void func_02093e28(Unk02092d04 *a) {
     }
 }
 
-Vec3 Unk02092d04::vfunc_101(s32 a) {
+Vec3 Unk02092d04::func_02002504(s32 a) {
     Vec3 v;
     Unk02092d04I *p;
     v.z = 0;
@@ -256,7 +256,7 @@ s32 func_02093c1c(Unk02092d04 *a) {
                 u.x = d->x;
                 u.y = d->y;
                 u.z = d->z;
-                c = a->vfunc_76();
+                c = a->vfunc_08();
                 v.x = c->x;
                 v.y = c->y;
                 v.z = c->z;
@@ -303,11 +303,11 @@ void func_02093a2c(Unk02092d04 *a) {
                     p->mUnk_70 = f.x;
                     p->mUnk_74 = f.y;
                     p->mUnk_78 = f.z;
-                    Vec3 w = *a->vfunc_76();
+                    Vec3 w = *a->vfunc_08();
                     w.x += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x7fff) - 0x3fff;
                     w.z += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x7fff) - 0x3fff;
                     func_0200702c(p, &w);
-                    p->mUnk_87 = a->mUnk_8f;
+                    p->mUnk_87 = a->mUnk_87;
                 }
             }
             a->mUnk_5d0 = 0;
@@ -323,14 +323,14 @@ void func_02093818(Unk02092d04 *a) {
             if (p != 0) {
                 func_01ff8b04(p);
                 if (func_020020d4(&p->mUnk_2a0, p->mUnk_30) != 0) {
-                    Vec3 v = *a->vfunc_76();
+                    Vec3 v = *a->vfunc_08();
                     v.x += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
                     v.z += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
                     func_0200702c(p, &v);
                 }
             }
         }
-        if (func_020020d4(&a->mUnk_2a8, a->mUnk_38) != 0) {
+        if (func_020020d4(&a->mUnk_2a0, a->mUnk_30) != 0) {
             a->mUnk_5b8 = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
             a->mUnk_5bc = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
         }
@@ -353,11 +353,11 @@ void func_02093704(Unk02092d04 *a, s32 b) {
     if (b == -1) {
         return;
     }
-    if (a->vfunc_7() == 0) {
+    if (a->func_020022cc() == 0) {
         return;
     }
     p = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[b]];
-    func_02019210(p, a->vfunc_7());
+    func_02019210(p, a->func_020022cc());
     if (a->mUnk_490 != 0 && a->mUnk_490->mUnk_00 != 0) {
         func_02019210(&data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[b]], a->mUnk_490->mUnk_00);
     }
@@ -379,7 +379,7 @@ void func_02093698(Unk02092d04 *a, s32 b) {
 // non-matching: size: the product (x - 200) * 127 * 10000 is one multiply by a single pool word where the other has
 // mov r0, #127, a multiply, and a second multiply by a pool word of 10000; 8 bytes smaller
 void func_020935ec(Unk02092d04 *a) {
-    Unk02040018F q = func_020567c4(&a->mUnk_2f8, a->vfunc_76());
+    Unk02040018F q = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
     s32 x = q.mUnk_00 - 128;
     s32 y;
     if (x < 0) {

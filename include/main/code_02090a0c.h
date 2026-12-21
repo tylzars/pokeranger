@@ -3,6 +3,8 @@
 #include "types.h"
 
 struct Unk02090a0c {
+    Unk02090a0c(s32 a);
+
     /* 00 */ s32 mUnk_00;
     /* 04 */ Vec3 mUnk_04;
     /* 10 */ s32 mUnk_10;

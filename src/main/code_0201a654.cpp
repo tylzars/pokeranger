@@ -298,25 +298,25 @@ s32 func_0201a92c(Unk020f18b4 *a, Unk02092d04 *b) {
             if (e->mUnk_0c == 0) {
                 continue;
             }
-            t = b->mUnk_2f8 != 0 ? b->mUnk_2f8->mUnk_08 : z0;
+            t = b->UnkStruct_020e421c::mUnk_00 != 0 ? b->UnkStruct_020e421c::mUnk_00->mUnk_08 : z0;
             if (e->mUnk_04 != 0 && e->mUnk_04 != t) {
                 continue;
             }
-            if (e->mUnk_02 != 0 && (b->vfunc_2() == 3 || b->vfunc_2() == 4)) {
+            if (e->mUnk_02 != 0 && (b->func_02002290() == 3 || b->func_02002290() == 4)) {
                 if (e->mUnk_02 >= 0x4000) {
                     r = e->mUnk_02 == b->mUnk_478 ? 1 : z1;
                 } else {
-                    r = e->mUnk_02 == b->vfunc_4() ? 1 : z2;
+                    r = e->mUnk_02 == b->func_020022a4() ? 1 : z2;
                 }
                 if (r != 0) {
                     goto L_match;
                 }
             }
-            if (e->mUnk_00 != 0 && b->vfunc_2() == 5) {
+            if (e->mUnk_00 != 0 && b->func_02002290() == 5) {
                 if (e->mUnk_00 >= 0x4000) {
                     r = e->mUnk_00 == b->mUnk_478 ? 1 : z3;
                 } else {
-                    r = e->mUnk_00 == b->vfunc_4() ? 1 : z4;
+                    r = e->mUnk_00 == b->func_020022a4() ? 1 : z4;
                 }
                 if (r != 0) {
                     goto L_match;

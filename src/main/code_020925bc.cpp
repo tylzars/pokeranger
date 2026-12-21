@@ -53,10 +53,10 @@ void func_02092c24(Unk02092d04 *a) {
         if ((p->mUnk_44 & 1) != 0) {
             if ((p->mUnk_45 & 8) != 0) {
                 if (((func_02007818(&p->mUnk_2c) != 0) ? ((Unk02092d04 *) p->mUnk_2c.mUnk_00) : (z)) != a) {
-                    func_02064e58((CollCommon *) &a->mUnk_2b8);
-                    if (func_01ffea60(p, &a->mUnk_2c0) != 0) {
+                    func_02064e58((CollCommon *) ((u8 *) a + 0x2b8));
+                    if (func_01ffea60(p, &a->CollCommon::mUnk_08) != 0) {
                         func_02065610(p, (UnkStruct_02007bc4 *) a);
-                        a->vfunc_83(p);
+                        a->func_020024ac(p);
                     }
                 }
             }
@@ -64,14 +64,14 @@ void func_02092c24(Unk02092d04 *a) {
     }
 }
 
-void Unk02092d04::vfunc_69() {
+void Unk02092d04::func_020045d4() {
     if (mUnk_494 != 0 && mUnk_494->mUnk_14 != 0 && mUnk_50c == 1 && func_020043d8((UnkStruct_020346f0 *) this) == 0) {
         return;
     }
     if (mUnk_650[mUnk_3f8] == 0) {
         return;
     }
-    ((Character *) this)->Character::func_020045d4();
+    Character::func_020045d4();
     if (mUnk_5c0 != 0 && (mUnk_418 & 0x400) != 0) {
         func_01ff8b04(mUnk_5c0);
     }
@@ -80,8 +80,8 @@ void Unk02092d04::vfunc_69() {
     }
     func_02093818(this);
     if (func_02092a58_inline(mUnk_500) != 0) {
-        if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
-            mUnk_2b7 |= 1;
+        if (func_020020d4(&mUnk_2a0, mUnk_30) != 0) {
+            mUnk_2a0.mUnk_0f |= 1;
         }
         if (func_02091910(this) == 0) {
             return;
@@ -101,20 +101,19 @@ void Unk02092d04::vfunc_69() {
         if ((u32) (mUnk_500 - 8) > 1) {
             return;
         }
-        mUnk_2b7 |= 1;
+        mUnk_2a0.mUnk_0f |= 1;
         func_020918e4(this, 1);
     }
 }
 
-// non-matching: frame, regs, order: the push list lacks r8 and the frame is 28 bytes where 24; the first blend
-// loads the second halfword before the first; the products of the second blend are computed after the call that
-// precedes them and are not held in r8; 4 bytes larger
-void Unk02092d04::vfunc_70() {
+// non-matching: frame, regs, order: push at +0x0: {r4, r5, r6, r7, lr} vs {r4, r5, r6, r7, r8, lr}; sub sp at +0x4: #28
+// vs #24; at +0x5c: ldrh #136 then ldrh #12 vs ldrh #12 then ldrh #136; 117 words differ (first +0x0)
+void Unk02092d04::func_0200455c() {
     s32 t;
     s32 i;
     Vec3 w;
     if (func_020043d8((UnkStruct_020346f0 *) this) == 0) {
-        func_0200702c(&mUnk_08, vfunc_76());
+        func_0200702c((Billboard *) ((u8 *) this + 8), vfunc_08());
         return;
     }
     if ((mUnk_418 & 0xe000) == 0) {
@@ -147,8 +146,8 @@ void Unk02092d04::vfunc_70() {
                 b = 31;
             }
             c3 = r | (g << 5) | (b << 10);
-            mUnk_a2 = c3;
-            mUnk_8c |= 0x100;
+            Billboard::mUnk_8c.mUnk_0e = c3;
+            mUnk_84 |= 0x100;
             if (mUnk_5c0 != 0) {
                 mUnk_5c0->mUnk_8c.mUnk_0e = c3;
                 mUnk_5c0->mUnk_84 |= 0x100;
@@ -164,15 +163,15 @@ void Unk02092d04::vfunc_70() {
             z = FX_DivS32(p, 31);
             x |= y << 5;
             c4 = (z << 10) | x;
-            func_02006fc8(&mUnk_08, c4);
+            func_02006fc8((Billboard *) ((u8 *) this + 8), c4);
             if (mUnk_5c0 != 0) {
                 func_02006fc8(mUnk_5c0, c4);
             }
             c3 = mUnk_410;
             c5 = mUnk_412;
-            mUnk_a4 = c3;
-            mUnk_a0 = c5;
-            mUnk_8c |= 0x100;
+            Billboard::mUnk_8c.mUnk_10 = c3;
+            Billboard::mUnk_8c.mUnk_0c = c5;
+            mUnk_84 |= 0x100;
             if (mUnk_5c0 != 0) {
                 mUnk_5c0->mUnk_8c.mUnk_10 = c3;
                 mUnk_5c0->mUnk_8c.mUnk_0c = c5;
@@ -181,45 +180,45 @@ void Unk02092d04::vfunc_70() {
             mUnk_41f = (((mUnk_520.mUnk_7c << 8) / 30) * mUnk_498->mUnk_0c) >> 8;
             v = mUnk_520.mUnk_8c;
             if (v == 0) {
-                mUnk_8c &= ~2;
+                mUnk_84 &= ~2;
             } else {
-                mUnk_8c |= 2;
-                mUnk_8a = v;
+                mUnk_84 |= 2;
+                mUnk_82 = v;
             }
-            w = *vfunc_76();
+            w = *vfunc_08();
             w.x += mUnk_498->mUnk_08 << 9;
             w.z -= mUnk_498->mUnk_0a << 9;
             w.x += mUnk_5b8;
             w.z += mUnk_5bc;
             w.x += mUnk_520.mUnk_48 << 9;
             w.y += (mUnk_520.mUnk_4a - v) << 9;
-            func_0200702c(&mUnk_08, &w);
+            func_0200702c((Billboard *) ((u8 *) this + 8), &w);
             if (mUnk_5c0 != 0) {
                 func_0200702c(mUnk_5c0, &w);
             }
             t = mUnk_41f;
             if (mUnk_4f8 != 0) {
-                if (func_02094288(this, vfunc_76()) != 0) {
+                if (func_02094288(this, vfunc_08()) != 0) {
                     t = 0;
                 }
             }
             if (t > 0) {
-                func_020071f8(&mUnk_08, 0, 0, 3, 1, t, 0);
+                func_020071f8((Billboard *) ((u8 *) this + 8), 0, 0, 3, 1, t, 0);
                 if (mUnk_5c0 != 0) {
                     func_020071f8(mUnk_5c0, 0, 0, 3, 1, t, 0);
                 }
                 if (mUnk_498->mUnk_0d == 0) {
-                    func_02007484(&mUnk_08, w.z, 3);
+                    func_02007484((Billboard *) ((u8 *) this + 8), w.z, 3);
                     if (mUnk_5c0 != 0) {
                         func_02007484(mUnk_5c0, w.z, 3);
                     }
                 } else if (mUnk_498->mUnk_0d == 1) {
-                    func_02007484(&mUnk_08, w.z - 0x1f4000, 3);
+                    func_02007484((Billboard *) ((u8 *) this + 8), w.z - 0x1f4000, 3);
                     if (mUnk_5c0 != 0) {
                         func_02007484(mUnk_5c0, w.z - 0x1f4000, 3);
                     }
                 } else if (mUnk_498->mUnk_0d == 2) {
-                    func_02007484(&mUnk_08, w.z + 0x1f4000, 3);
+                    func_02007484((Billboard *) ((u8 *) this + 8), w.z + 0x1f4000, 3);
                     if (mUnk_5c0 != 0) {
                         func_02007484(mUnk_5c0, w.z + 0x1f4000, 3);
                     }

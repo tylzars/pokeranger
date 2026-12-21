@@ -250,7 +250,7 @@ s32 Character::func_020023f8(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-void Character::func_020023f4() {}
+void Character::func_020023f4(s32 a) {}
 
 void Character::func_020023c8(s32 a) {
     if (a != 0) {
