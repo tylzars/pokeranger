@@ -7,6 +7,7 @@
 #include "main/code_020295fc.h"
 #include "main/code_02084888.h"
 #include "main/code_02086e50.h"
+#include "main/code_0208fc40.h"
 
 struct Unk0207018c;
 
@@ -119,19 +120,13 @@ void func_0207016c(void *a);
 void func_02070170(void *a);
 s32 func_02070174(Unk0207018c *a);
 
-class UnkStruct_0206fd84 : public Obj {
-public:
-    virtual ~UnkStruct_0206fd84() {}
-    virtual void func_v4();
-};
+class TouchShadowObj;
 
-class CursorObjBase : public UnkStruct_0206fd84 {
+class CursorObjBase : public TouchObj {
 public:
-    CursorObjBase();
     virtual ~CursorObjBase();
-    virtual s32 func_v2();
+    virtual void vfunc_08();
 
-    /* 4c */ u8 pad_4c[0x20];
     /* 6c */ void *mUnk_6c;
     /* 70 */ s16 mUnk_70;
     /* 72 */ s16 mUnk_72;
@@ -142,7 +137,7 @@ public:
     /* 7b */ u8 mUnk_7b;
     /* 7c */ u8 mUnk_7c;
     /* 7d */ u8 pad_7d[0x3];
-    /* 80 */ void *mUnk_80;
+    /* 80 */ TouchShadowObj *mUnk_80;
 };
 
 class SubTextureObj : public Obj {
@@ -154,15 +149,18 @@ public:
     /* 4c */ void *mUnk_4c;
 };
 
-class UnkStruct_0206fe3c : public UnkStruct_0206fd84 {
+class UnkStruct_0206fe3c : public TouchObj {
 public:
+    UnkStruct_0206fe3c(u16 a) : TouchObj(a) {
+        mUnk_6c = 0;
+    }
+    UnkStruct_0206fe3c(UnkStruct_0206fe3c &a) : TouchObj(a) {
+        mUnk_6c = a.mUnk_6c;
+    }
     virtual ~UnkStruct_0206fe3c();
-    virtual void func_v2();
+    virtual void vfunc_08();
 
-    /* 4c */ u8 pad_4c[0x18];
-    /* 64 */ signed char mUnk_64;
-    /* 65 */ u8 pad_65[0x7];
-    /* 6c */ void *mUnk_6c;
+    /* 6c */ s32 mUnk_6c;
 };
 
 class MenuRangerTest : public MenuMissionQuestBase {

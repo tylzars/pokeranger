@@ -1,4 +1,4 @@
-#include "main/code_0208fde8.h"
+#include "main/code_0208fc40.h"
 #include "main/code_0208fcd0.h"
 #include "main/code_02074ad4.h"
 #include "main/code_02029ee4.h"
@@ -42,41 +42,41 @@ TouchObj::TouchObj(TouchObj &a) : Obj(a) {
     mUnk_6a = a.mUnk_6a;
 }
 
-void func_0208fde8(TouchObj *p) {
-    if (p->mUnk_64 != 0) {
-        if (p->mUnk_6a == 0 || p->mUnk_64 > p->mUnk_65) {
-            p->mUnk_64--;
+void TouchObj::vfunc_08() {
+    if (mUnk_64 != 0) {
+        if (mUnk_6a == 0 || mUnk_64 > mUnk_65) {
+            mUnk_64--;
         }
-        if (p->mUnk_62 != 0 || p->mUnk_63 != 0) {
-            s32 v = p->mUnk_64;
+        if (mUnk_62 != 0 || mUnk_63 != 0) {
+            s32 v = mUnk_64;
             if (v == 0) {
-                p->mUnk_60 = 0;
-                p->mUnk_61 = 0;
+                mUnk_60 = 0;
+                mUnk_61 = 0;
             } else {
                 s32 x = 0;
                 s32 y = 0;
-                if (v >= p->mUnk_65) {
-                    x = p->mUnk_62;
-                    y = p->mUnk_63;
+                if (v >= mUnk_65) {
+                    x = mUnk_62;
+                    y = mUnk_63;
                 }
-                if (p->mUnk_60 < x) {
-                    p->mUnk_60 = p->mUnk_60 + 1;
-                } else if (p->mUnk_60 > x) {
-                    p->mUnk_60 = p->mUnk_60 - 1;
+                if (mUnk_60 < x) {
+                    mUnk_60 = mUnk_60 + 1;
+                } else if (mUnk_60 > x) {
+                    mUnk_60 = mUnk_60 - 1;
                 }
-                if (p->mUnk_61 < y) {
-                    p->mUnk_61 = p->mUnk_61 + 1;
-                } else if (p->mUnk_61 > y) {
-                    p->mUnk_61 = p->mUnk_61 - 1;
+                if (mUnk_61 < y) {
+                    mUnk_61 = mUnk_61 + 1;
+                } else if (mUnk_61 > y) {
+                    mUnk_61 = mUnk_61 - 1;
                 }
             }
-            func_02029f10(p, p->mUnk_5c + p->mUnk_60, p->mUnk_5e + p->mUnk_61);
+            func_02029f10(this, mUnk_5c + mUnk_60, mUnk_5e + mUnk_61);
         }
     }
-    if (p->mUnk_66 != 0) {
-        p->mUnk_66 = p->mUnk_66 - 1;
-        if (p->mUnk_66 == 0) {
-            p->mUnk_2d = p->mUnk_67;
+    if (mUnk_66 != 0) {
+        mUnk_66 = mUnk_66 - 1;
+        if (mUnk_66 == 0) {
+            mUnk_2d = mUnk_67;
         }
     }
 }

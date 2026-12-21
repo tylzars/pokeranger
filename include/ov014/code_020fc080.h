@@ -10,7 +10,7 @@
 #include "main/code_0202ad04.h"
 
 struct Unk0202ba08B;
-class TouchObj;
+class CursorObjBase;
 
 extern u8 data_ov014_020fd234[];
 extern u8 data_ov014_020fd254[];
@@ -105,9 +105,9 @@ public:
     /* 9bac */ u8 *mUnk_9bac;
     /* 9bb0 */ u8 *mUnk_9bb0;
     /* 9bb4 */ u8 *mUnk_9bb4;
-    /* 9bb8 */ TouchObj *mUnk_9bb8[6];
+    /* 9bb8 */ CursorObjBase *mUnk_9bb8[6];
     /* 9bd0 */ Obj *mUnk_9bd0[6];
-    /* 9be8 */ TouchObj *mUnk_9be8;
+    /* 9be8 */ CursorObjBase *mUnk_9be8;
     /* 9bec */ Obj *mUnk_9bec;
     /* 9bf0 */ Obj *mUnk_9bf0;
     /* 9bf4 */ DictionaryScrollBarCtrl mUnk_9bf4;

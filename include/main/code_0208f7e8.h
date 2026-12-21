@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0208fc40.h"
+#include "main/code_0208f6ec.h"
 
 struct Unk0208f7e8 {
     /* 000 */ u8 pad_000[0xc24];
-    /* c24 */ TouchObj mUnk_0c24;
+    /* c24 */ Unk0208f6ecB mUnk_0c24;
 };
 
 extern s32 data_020ea994[][6];

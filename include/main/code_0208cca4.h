@@ -7,6 +7,7 @@
 
 struct Obj;
 class TouchObj;
+class UnkStruct_0206fe3c;
 
 struct Unk0208ccecB {
     /* 00 */ s32 mUnk_00;
@@ -118,6 +119,6 @@ public:
 
     /* 1c */ void *mUnk_1c;
     /* 20 */ void *mUnk_20;
-    /* 24 */ Obj *mUnk_24[3];
+    /* 24 */ UnkStruct_0206fe3c *mUnk_24[3];
     /* 30 */ s16 mUnk_30;
 };

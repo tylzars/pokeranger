@@ -21,7 +21,7 @@
 #include "main/code_020b7ac8.h"
 
 struct Unk0202ba08B;
-class TouchObj;
+class CursorObjBase;
 class UnkStruct_0208ddd4;
 class UnkStruct_0208e818;
 
@@ -195,11 +195,11 @@ public:
     /* b5cc */ void *mUnk_b5cc;
     /* b5d0 */ void *mUnk_b5d0;
     /* b5d4 */ void *mUnk_b5d4;
-    /* b5d8 */ TouchObj *mUnk_b5d8[3];
-    /* b5e4 */ TouchObj *mUnk_b5e4[5];
-    /* b5f8 */ TouchObj *mUnk_b5f8;
-    /* b5fc */ TouchObj *mUnk_b5fc;
-    /* b600 */ TouchObj *mUnk_b600;
+    /* b5d8 */ CursorObjBase *mUnk_b5d8[3];
+    /* b5e4 */ CursorObjBase *mUnk_b5e4[5];
+    /* b5f8 */ CursorObjBase *mUnk_b5f8;
+    /* b5fc */ CursorObjBase *mUnk_b5fc;
+    /* b600 */ CursorObjBase *mUnk_b600;
     /* b604 */ Obj *mUnk_b604[5];
     /* b618 */ CommuAntennaObj *mUnk_b618;
     /* b61c */ CommuAntennaObj *mUnk_b61c;

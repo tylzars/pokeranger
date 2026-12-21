@@ -35,7 +35,7 @@ static inline u32 func_ov013_02102570_inline(FSFile *f, s32 n) {
 void func_ov013_02102570(ModeCommu *a) {
     Unk020b4f84 u;
     FSFile f;
-    TouchObj *p;
+    CursorObjBase *p;
     Obj *q;
     CommuAntennaObj *r;
     s32 t;
@@ -60,7 +60,7 @@ void func_ov013_02102570(ModeCommu *a) {
     DC_FlushRange(a->mUnk_b5b4, 4);
     func_020b5148(&u, a->mUnk_b5b4, func_020b4554(&f));
     t = (s32) func_020b4f84(&u, 0);
-    p = (TouchObj *) func_020b2118(0xa4);
+    p = (CursorObjBase *) func_020b2118(0xa4);
     if (p != 0) {
         func_0208e698(p, 0x800);
         p->mUnk_80 = 0;

@@ -362,7 +362,7 @@ void MenuSetUpBase::func_v2() {
 
 MenuSetUpBase::~MenuSetUpBase() {
     s32 i;
-    TouchObj *p;
+    CursorObjBase *p;
     UnkStruct_0208802cB *q;
     for (i = 0; i < 5; i++) {
         p = mUnk_7044[i];

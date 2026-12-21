@@ -414,7 +414,7 @@ s32 MenuSetUpBase::func_v9(s32 a, s32 b) {
     s32 i;
     if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
         for (i = 0; i < 5; i++) {
-            if (func_0208fd3c((TouchObj *) mUnk_7044[i], a, b) != 0) {
+            if (func_0208fd3c((CursorObjBase *) mUnk_7044[i], a, b) != 0) {
                 return i;
             }
         }
@@ -442,8 +442,8 @@ void MenuSetUpBase::func_020845f4() {
     s32 h = 1;
     s32 j = 1;
     s32 k = 0;
-    TouchObj **q;
-    TouchObj *p;
+    CursorObjBase **q;
+    CursorObjBase *p;
     u8 *r;
     u8 v;
     if (mUnk_7038 == 0) {
@@ -455,7 +455,7 @@ void MenuSetUpBase::func_020845f4() {
         DC_FlushRange(mUnk_7038, func_020b4554(&d));
         func_020b5148(&c, mUnk_7038, func_020b4554(&d));
         r = func_020b4f84(&c, 0);
-        p = (TouchObj *) func_020b2118(0xa4);
+        p = (CursorObjBase *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, mUnk_705a | 0x800);
             *OFFSET_PTR(s32, p, 0x80) = 0;
@@ -465,13 +465,13 @@ void MenuSetUpBase::func_020845f4() {
         func_0208e074(*q, (s32) r, 2, 2, 4, 1, 0);
         func_0208e020(*q, 0);
         func_0208e160(*q, 3);
-        func_0208e140((TouchObj *) *q, 102, 56);
+        func_0208e140((CursorObjBase *) *q, 102, 56);
         func_0208df64(*q, 2, 2, 10);
-        func_0208fdb4((TouchObj *) *q, 1, -2, -2, 34, 18);
+        func_0208fdb4((CursorObjBase *) *q, 1, -2, -2, 34, 18);
         i = 1;
         *OFFSET_PTR(u8, *q, 0x69) = i;
         for (; i < 5; i++) {
-            p = (TouchObj *) func_020b2118(0xa4);
+            p = (CursorObjBase *) func_020b2118(0xa4);
             if (p != 0) {
                 func_0208e5cc(p, mUnk_7044[0]);
                 *OFFSET_PTR(s32, p, 0x80) = 0;
@@ -487,16 +487,16 @@ void MenuSetUpBase::func_020845f4() {
             *OFFSET_PTR(u8, *q, 0x69) = e;
             if (i < 3) {
                 func_0208df64(*q, 2, 2, 10);
-                func_0208e140((TouchObj *) *q, i * 45 + 102, 56);
-                func_0208fdb4((TouchObj *) *q, f, g, g, 34, 18);
+                func_0208e140((CursorObjBase *) *q, i * 45 + 102, 56);
+                func_0208fdb4((CursorObjBase *) *q, f, g, g, 34, 18);
             } else {
                 func_0208df64(*q, 2, 2, 11);
                 if (i == 3) {
-                    func_0208e140((TouchObj *) *q, 102, 90);
-                    func_0208fdb4((TouchObj *) *q, h, g, g, 66, 18);
+                    func_0208e140((CursorObjBase *) *q, 102, 90);
+                    func_0208fdb4((CursorObjBase *) *q, h, g, g, 66, 18);
                 } else if (i == 4) {
-                    func_0208e140((TouchObj *) *q, 170, 120);
-                    func_0208fdb4((TouchObj *) *q, j, g, g, 66, 18);
+                    func_0208e140((CursorObjBase *) *q, 170, 120);
+                    func_0208fdb4((CursorObjBase *) *q, j, g, g, 66, 18);
                 }
             }
         }

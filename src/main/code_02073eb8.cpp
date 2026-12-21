@@ -254,8 +254,8 @@ void func_020746f8(MenuClearChecker *a) {
     Unk020b4f84 u;
     FSFile f;
     u8 *t;
-    TouchObj *p;
-    TouchObj *q;
+    CursorObjBase *p;
+    CursorObjBase *q;
     s32 i;
     func_020b5124(&u);
     func_020cbe2c(&f);
@@ -266,7 +266,7 @@ void func_020746f8(MenuClearChecker *a) {
         DC_FlushRange(a->mUnk_a2c0, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_a2c0, func_020b4554(&f));
         t = func_020b4f84(&u, 0);
-        p = (TouchObj *) func_020b2118(0xa4);
+        p = (CursorObjBase *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -285,7 +285,7 @@ void func_020746f8(MenuClearChecker *a) {
         DC_FlushRange(a->mUnk_a2c4, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_a2c4, func_020b4554(&f));
         t = func_020b4f84(&u, 0);
-        p = (TouchObj *) func_020b2118(0xa4);
+        p = (CursorObjBase *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -297,7 +297,7 @@ void func_020746f8(MenuClearChecker *a) {
         func_0208e114(a->mUnk_a2cc[0], 1, 1);
         func_02073eb8(a, 0, 0);
         for (i = 1; i < 4; i++) {
-            q = (TouchObj *) func_020b2118(0xa4);
+            q = (CursorObjBase *) func_020b2118(0xa4);
             if (q != 0) {
                 func_0208e5cc(q, a->mUnk_a2cc[0]);
                 q->mUnk_80 = 0;

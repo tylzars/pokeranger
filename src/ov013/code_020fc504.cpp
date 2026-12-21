@@ -33,7 +33,7 @@ UnkStruct_0201e8d0B *func_ov013_020fc504(ModeCommu *a, s32 b, s32 c) {
     vu16 z;
     u8 z2;
     u16 *e;
-    TouchObj *o;
+    CursorObjBase *o;
     func_ov013_02101b54(a);
     switch (a->mUnk_bd6e) {
         case 0:

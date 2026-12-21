@@ -117,7 +117,7 @@ UnkStruct_0206fb6c::UnkStruct_0206fb6c() {
     mUnk_3c = 0;
 }
 
-void UnkStruct_0206fd84::func_v4() {
+void TouchObj::vfunc_10() {
     if (func_02029e68(this) == 0) {
         Obj::vfunc_10();
     }

@@ -69,19 +69,19 @@ void UnkStruct_02105784::func_ov013_021054e4(s32 a) {
     }
 }
 
-void UnkStruct_021073c4::func_v2() {
-    func_0208db28((TouchObj *) this);
-    if (*OFFSET_PTR(s32, this, 0x70) != 0) {
-        *OFFSET_PTR(s32, this, 0x70) -= 1;
-        if (*OFFSET_PTR(s32, this, 0x70) == 0) {
-            func_0208fdcc((TouchObj *) this, 1);
+void UnkStruct_021073c4::vfunc_08() {
+    UnkStruct_0206fe3c::vfunc_08();
+    if (mUnk_70 != 0) {
+        mUnk_70 -= 1;
+        if (mUnk_70 == 0) {
+            func_0208fdcc(this, 1);
         }
     }
 }
 
 void UnkStruct_021073c4::func_ov013_021054b0() {
-    *OFFSET_PTR(s32, this, 0x70) = 10;
-    func_0208fdcc((TouchObj *) this, 0);
+    mUnk_70 = 10;
+    func_0208fdcc(this, 0);
 }
 
 CommuScrollBarCtrl::CommuScrollBarCtrl(s32 a) : UnkStruct_020eb828(a) {

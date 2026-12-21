@@ -9,132 +9,131 @@
 #include "main/code_0202a140.h"
 #include "main/code_0202a088.h"
 #include "main/code_0208fcd0.h"
-#include "main/code_0208fde8.h"
 #include "main/code_0208fdcc.h"
 #include "main/code_020b20b0.h"
 
 #pragma thumb on
 
-void func_0208e448(TouchObj *a, Obj *b, s32 c, s32 d) {
-    a->mUnk_6c = (s32) b;
-    *OFFSET_PTR(s16, a, 0x70) = c;
-    *OFFSET_PTR(s16, a, 0x72) = d;
+void func_0208e448(CursorObjBase *a, Obj *b, s32 c, s32 d) {
+    a->mUnk_6c = b;
+    a->mUnk_70 = c;
+    a->mUnk_72 = d;
 }
 
-void func_0208e458(TouchObj *a) {
+void func_0208e458(CursorObjBase *a) {
     a->mUnk_7b = 0;
     a->mUnk_7c = 0;
 }
 
-void func_0208e468(TouchObj *a, s16 b, s16 c, u8 d, s16 e) {
-    *OFFSET_PTR(s16, a, 0x74) = b;
-    *OFFSET_PTR(s16, a, 0x76) = c;
-    *OFFSET_PTR(s16, a, 0x78) = e;
+void func_0208e468(CursorObjBase *a, s16 b, s16 c, u8 d, s16 e) {
+    a->mUnk_74 = b;
+    a->mUnk_76 = c;
+    a->mUnk_78 = e;
     a->mUnk_7b = 1;
     if (d != 0) {
-        *OFFSET_PTR(u8, a, 0x7a) = d;
+        a->mUnk_7a = d;
         a->mUnk_7c = 1;
     } else {
         a->mUnk_7c = 0;
     }
 }
 
-void func_0208e4a8(TouchObj *a) {
+void CursorObjBase::vfunc_08() {
     s16 b;
     s16 c;
     s32 d;
     s32 e;
-    func_0208fde8(a);
-    if (a->mUnk_7c == 1) {
-        if (*OFFSET_PTR(u8, a, 0x7a) != 0) {
-            (*OFFSET_PTR(u8, a, 0x7a))--;
-            if (*OFFSET_PTR(u8, a, 0x7a) == 0) {
-                a->mUnk_7c = 0;
+    TouchObj::vfunc_08();
+    if (mUnk_7c == 1) {
+        if (mUnk_7a != 0) {
+            mUnk_7a--;
+            if (mUnk_7a == 0) {
+                mUnk_7c = 0;
             }
         } else {
-            a->mUnk_7c = 0;
+            mUnk_7c = 0;
         }
-    } else if (a->mUnk_7b == 1) {
-        b = func_02029ef4(a);
-        c = func_02029eec(a);
-        if (*OFFSET_PTR(s16, a, 0x74) != b || *OFFSET_PTR(s16, a, 0x76) != c) {
-            if (*OFFSET_PTR(s16, a, 0x74) > b) {
-                b = b + *OFFSET_PTR(s16, a, 0x78);
-                if (*OFFSET_PTR(s16, a, 0x74) < b) {
-                    b = *OFFSET_PTR(s16, a, 0x74);
+    } else if (mUnk_7b == 1) {
+        b = func_02029ef4(this);
+        c = func_02029eec(this);
+        if (mUnk_74 != b || mUnk_76 != c) {
+            if (mUnk_74 > b) {
+                b = b + mUnk_78;
+                if (mUnk_74 < b) {
+                    b = mUnk_74;
                 }
-            } else if (*OFFSET_PTR(s16, a, 0x74) < b) {
-                b = b - *OFFSET_PTR(s16, a, 0x78);
-                if (*OFFSET_PTR(s16, a, 0x74) > b) {
-                    b = *OFFSET_PTR(s16, a, 0x74);
-                }
-            }
-            if (*OFFSET_PTR(s16, a, 0x76) > c) {
-                c = c + *OFFSET_PTR(s16, a, 0x78);
-                if (*OFFSET_PTR(s16, a, 0x76) < c) {
-                    c = *OFFSET_PTR(s16, a, 0x76);
-                }
-            } else if (*OFFSET_PTR(s16, a, 0x76) < c) {
-                c = c - *OFFSET_PTR(s16, a, 0x78);
-                if (*OFFSET_PTR(s16, a, 0x76) > c) {
-                    c = *OFFSET_PTR(s16, a, 0x76);
+            } else if (mUnk_74 < b) {
+                b = b - mUnk_78;
+                if (mUnk_74 > b) {
+                    b = mUnk_74;
                 }
             }
-            func_02029f10(a, b, c);
-            if (*OFFSET_PTR(s16, a, 0x74) == b && *OFFSET_PTR(s16, a, 0x76) == c) {
-                a->mUnk_7b = 0;
+            if (mUnk_76 > c) {
+                c = c + mUnk_78;
+                if (mUnk_76 < c) {
+                    c = mUnk_76;
+                }
+            } else if (mUnk_76 < c) {
+                c = c - mUnk_78;
+                if (mUnk_76 > c) {
+                    c = mUnk_76;
+                }
+            }
+            func_02029f10(this, b, c);
+            if (mUnk_74 == b && mUnk_76 == c) {
+                mUnk_7b = 0;
             }
         } else {
-            a->mUnk_7b = 0;
+            mUnk_7b = 0;
         }
     }
-    if (a->mUnk_6c != 0) {
-        d = func_02029ef4(a);
-        e = func_02029eec(a);
-        func_02029f10((void *) a->mUnk_6c, *OFFSET_PTR(s16, a, 0x70) + d, *OFFSET_PTR(s16, a, 0x72) + e);
+    if (mUnk_6c != 0) {
+        d = func_02029ef4(this);
+        e = func_02029eec(this);
+        func_02029f10(mUnk_6c, mUnk_70 + d, mUnk_72 + e);
     }
 }
 
-TouchObj *func_0208e5cc(TouchObj *a, TouchObj *b) {
+CursorObjBase *func_0208e5cc(CursorObjBase *a, CursorObjBase *b) {
     func_0208fec8(a, b);
     *(void **) a = data_020e8fec;
     a->mUnk_6c = b->mUnk_6c;
-    *OFFSET_PTR(s16, a, 0x70) = *OFFSET_PTR(s16, b, 0x70);
-    *OFFSET_PTR(s16, a, 0x72) = *OFFSET_PTR(s16, b, 0x72);
-    *OFFSET_PTR(s16, a, 0x74) = *OFFSET_PTR(s16, b, 0x74);
-    *OFFSET_PTR(s16, a, 0x76) = *OFFSET_PTR(s16, b, 0x76);
-    *OFFSET_PTR(s16, a, 0x78) = *OFFSET_PTR(s16, b, 0x78);
-    *OFFSET_PTR(u8, a, 0x7a) = *OFFSET_PTR(u8, b, 0x7a);
+    a->mUnk_70 = b->mUnk_70;
+    a->mUnk_72 = b->mUnk_72;
+    a->mUnk_74 = b->mUnk_74;
+    a->mUnk_76 = b->mUnk_76;
+    a->mUnk_78 = b->mUnk_78;
+    a->mUnk_7a = b->mUnk_7a;
     a->mUnk_7b = b->mUnk_7b;
     a->mUnk_7c = b->mUnk_7c;
     return a;
 }
 
-TouchObj *func_0208e640(TouchObj *a, u8 b, s32 c, s32 d, s32 e, s32 f, u32 g) {
+CursorObjBase *func_0208e640(CursorObjBase *a, u8 b, s32 c, s32 d, s32 e, s32 f, u32 g) {
     func_0208ff78(a, b, c, d, e, f, g);
     *(void **) a = data_020e8fec;
     a->mUnk_6c = 0;
-    *OFFSET_PTR(s16, a, 0x70) = 0;
-    *OFFSET_PTR(s16, a, 0x72) = 0;
-    *OFFSET_PTR(s16, a, 0x74) = 0;
-    *OFFSET_PTR(s16, a, 0x76) = 0;
-    *OFFSET_PTR(s16, a, 0x78) = 0;
-    *OFFSET_PTR(u8, a, 0x7a) = 0;
+    a->mUnk_70 = 0;
+    a->mUnk_72 = 0;
+    a->mUnk_74 = 0;
+    a->mUnk_76 = 0;
+    a->mUnk_78 = 0;
+    a->mUnk_7a = 0;
     a->mUnk_7b = 0;
     a->mUnk_7c = 0;
     return a;
 }
 
-TouchObj *func_0208e698(TouchObj *a, s32 b) {
+CursorObjBase *func_0208e698(CursorObjBase *a, s32 b) {
     func_02090068(a, b);
     *(void **) a = data_020e8fec;
     a->mUnk_6c = 0;
-    *OFFSET_PTR(s16, a, 0x70) = 0;
-    *OFFSET_PTR(s16, a, 0x72) = 0;
-    *OFFSET_PTR(s16, a, 0x74) = 0;
-    *OFFSET_PTR(s16, a, 0x76) = 0;
-    *OFFSET_PTR(s16, a, 0x78) = 0;
-    *OFFSET_PTR(u8, a, 0x7a) = 0;
+    a->mUnk_70 = 0;
+    a->mUnk_72 = 0;
+    a->mUnk_74 = 0;
+    a->mUnk_76 = 0;
+    a->mUnk_78 = 0;
+    a->mUnk_7a = 0;
     a->mUnk_7b = 0;
     a->mUnk_7c = 0;
     return a;

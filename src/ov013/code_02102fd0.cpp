@@ -198,7 +198,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_v118() {
 inline ModeCommuInit::~ModeCommuInit() {}
 
 ModeCommu::~ModeCommu() {
-    TouchObj *p;
+    CursorObjBase *p;
     Obj *q;
     Unk020519ccH *r;
     s32 i;

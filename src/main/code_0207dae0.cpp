@@ -41,7 +41,7 @@ void MenuFile::func_0207dae0() {
     s32 t;
     s32 i;
     Unk0207e554D *q;
-    TouchObj *a;
+    CursorObjBase *a;
     func_020b5124(&u);
     func_020cbe2c(&f);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
@@ -88,7 +88,7 @@ void MenuFile::func_0207dae0() {
     q = (Unk0207e554D *) func_020b2118(0x88);
     if (q != 0) {
         q->mUnk_00 = data_020e88e4;
-        func_0208e640(OFFSET_PTR(TouchObj, q, 4), 1, 0, 0, 0x40, 0x1c, 0x800);
+        func_0208e640(OFFSET_PTR(CursorObjBase, q, 4), 1, 0, 0, 0x40, 0x1c, 0x800);
         q->mUnk_84 = 0;
     }
     mUnk_7088[0] = q;
@@ -111,7 +111,7 @@ void MenuFile::func_0207dae0() {
         if (q != 0) {
             Unk0207e554D *s = mUnk_7088[0];
             q->mUnk_00 = data_020e88e4;
-            func_0208e5cc(OFFSET_PTR(TouchObj, q, 4), OFFSET_PTR(TouchObj, s, 4));
+            func_0208e5cc(OFFSET_PTR(CursorObjBase, q, 4), OFFSET_PTR(CursorObjBase, s, 4));
             q->mUnk_84 = 0;
             func_0208e238(q);
         }
@@ -136,7 +136,7 @@ void MenuFile::func_0207dae0() {
     DC_FlushRange(mUnk_7064, func_020b4554(&f));
     func_020b5148(&u, mUnk_7064, func_020b4554(&f));
     t = (s32) func_020b4f84(&u, 0);
-    a = (TouchObj *) func_020b2118(0xa4);
+    a = (CursorObjBase *) func_020b2118(0xa4);
     if (a != 0) {
         func_0208e698(a, 0x800);
         a->mUnk_80 = 0;
@@ -146,7 +146,7 @@ void MenuFile::func_0207dae0() {
     func_0208e160(mUnk_707c[0], 0);
     func_0208fdb4(mUnk_707c[0], 1, 0, 0, 0x26, 0x14);
     for (i = 1; i < 3; i++) {
-        a = (TouchObj *) func_020b2118(0xa4);
+        a = (CursorObjBase *) func_020b2118(0xa4);
         if (a != 0) {
             func_0208e5cc(a, mUnk_707c[0]);
             a->mUnk_80 = 0;

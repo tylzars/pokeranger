@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_0208cca4.h"
 
-class TouchObj;
+class UnkStruct_0206fe3c;
 class UnkStruct_020eb828;
 
 extern void *data_020e91bc[];
@@ -22,13 +22,12 @@ public:
 
     /* 1c */ void *mUnk_1c;
     /* 20 */ void *mUnk_20;
-    /* 24 */ TouchObj *mUnk_24[3];
+    /* 24 */ UnkStruct_0206fe3c *mUnk_24[3];
     /* 30 */ s16 mUnk_30;
 };
 
-void func_0208daf4(TouchObj *a, s32 b, s32 c, s32 d);
-void func_0208db1c(TouchObj *a, s32 b);
-void func_0208db28(TouchObj *a);
+void func_0208daf4(UnkStruct_0206fe3c *a, s32 b, s32 c, s32 d);
+void func_0208db1c(UnkStruct_0206fe3c *a, s32 b);
 u8 func_0208db44(UnkStruct_020eb828 *a, u32 b, s32 c, s32 d);
 s32 func_0208dba8(UnkStruct_020eb828 *a, s32 b);
 s32 func_0208dbd4(UnkStruct_020eb828 *a, s32 b);

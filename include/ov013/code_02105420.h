@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_0208cca4.h"
 
-class TouchObj;
+class UnkStruct_021073c4;
 
 class CommuScrollBarCtrl : public UnkStruct_020eb828 {
 public:
@@ -17,5 +17,5 @@ public:
     virtual s32 func_v5(u32 a, u32 b);
 
     /* 1c */ void *mUnk_1c;
-    /* 20 */ TouchObj *mUnk_20[4];
+    /* 20 */ UnkStruct_021073c4 *mUnk_20[4];
 };

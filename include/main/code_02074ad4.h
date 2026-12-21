@@ -174,8 +174,8 @@ public:
     /* 95f8 */ UnkStruct_0208fbf8 mUnk_95f8;
     /* a2c0 */ void *mUnk_a2c0;
     /* a2c4 */ void *mUnk_a2c4;
-    /* a2c8 */ TouchObj *mUnk_a2c8;
-    /* a2cc */ TouchObj *mUnk_a2cc[4];
+    /* a2c8 */ CursorObjBase *mUnk_a2c8;
+    /* a2cc */ CursorObjBase *mUnk_a2cc[4];
     /* a2dc */ ScrollBarCtrl mUnk_a2dc;
     /* a310 */ u16 mUnk_a310;
     /* a312 */ u8 mUnk_a312;

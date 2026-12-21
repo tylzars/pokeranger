@@ -6,7 +6,7 @@
 #include "main/code_02072d54.h"
 #include "main/code_02089a2c.h"
 
-class TouchObj;
+class CursorObjBase;
 class Unk020f4724B;
 
 struct UnkStruct_020e9c34 {
@@ -112,7 +112,7 @@ public:
     /* 7034 */ s32 mUnk_7034;
     /* 7038 */ void *mUnk_7038;
     /* 703c */ void *mUnk_703c[2];
-    /* 7044 */ TouchObj *mUnk_7044[5];
+    /* 7044 */ CursorObjBase *mUnk_7044[5];
     /* 7058 */ u8 mUnk_7058;
     /* 7059 */ u8 mUnk_7059;
     /* 705a */ u8 mUnk_705a;

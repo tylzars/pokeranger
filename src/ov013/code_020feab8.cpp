@@ -82,7 +82,7 @@ UnkStruct_0201e8d0B *func_ov013_020feab8(ModeCommu *a, s32 b, s32 c) {
         case 1: {
             s32 i;
             for (i = 0; i < 4; i++) {
-                TouchObj *p = a->mUnk_b5e4[i];
+                CursorObjBase *p = a->mUnk_b5e4[i];
                 if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
                     d = 0;
                 }
@@ -180,7 +180,7 @@ UnkStruct_0201e8d0B *func_ov013_020feab8(ModeCommu *a, s32 b, s32 c) {
             s32 h = a->mUnk_bd7c;
             s32 z = 0;
             for (; i < 4; i++) {
-                TouchObj *p = a->mUnk_b5e4[(h + i) % 5];
+                CursorObjBase *p = a->mUnk_b5e4[(h + i) % 5];
                 if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
                     d = z;
                 }

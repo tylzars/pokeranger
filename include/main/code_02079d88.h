@@ -9,7 +9,7 @@
 #include "main/code_0201d69c.h"
 
 struct Unk0207e554D;
-class TouchObj;
+class CursorObjBase;
 class UnkStruct_0208fbf8;
 
 extern u8 data_020eb158[];
@@ -172,7 +172,7 @@ public:
     /* 7070 */ void *mUnk_7070;
     /* 7074 */ void *mUnk_7074;
     /* 7078 */ void *mUnk_7078;
-    /* 707c */ TouchObj *mUnk_707c[3];
+    /* 707c */ CursorObjBase *mUnk_707c[3];
     /* 7088 */ Unk0207e554D *mUnk_7088[16];
     /* 70c8 */ Obj *mUnk_70c8[14];
     /* 7100 */ Obj *mUnk_7100[10];

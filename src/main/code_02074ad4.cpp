@@ -194,7 +194,7 @@ int MenuClearChecker::func_02074b84() {
 
 MenuClearChecker::~MenuClearChecker() {
     s32 i;
-    TouchObj *p;
+    CursorObjBase *p;
 
     p = mUnk_a2c8;
     if (p != 0) {

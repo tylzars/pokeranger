@@ -687,28 +687,28 @@ void MenuFile::func_0207d860() {
                     if (i == 0) {
                         func_0208e350(mUnk_7088[i], 1);
                         func_0208e2fc(mUnk_7088[i], 0x102, p->mUnk_08[i].mUnk_02);
-                        func_0208e468(OFFSET_PTR(TouchObj, mUnk_7088[i], 4), p->mUnk_08[i].mUnk_00,
+                        func_0208e468(OFFSET_PTR(CursorObjBase, mUnk_7088[i], 4), p->mUnk_08[i].mUnk_00,
                                       p->mUnk_08[i].mUnk_02, (u8) (p->mUnk_04 << 2), 18);
                     } else if (i == 4) {
                         func_0208e350(mUnk_7088[i], b);
                         func_0208e2fc(mUnk_7088[i], 0x102, p->mUnk_08[i].mUnk_02);
-                        func_0208e468(OFFSET_PTR(TouchObj, mUnk_7088[i], 4), p->mUnk_08[i].mUnk_00,
+                        func_0208e468(OFFSET_PTR(CursorObjBase, mUnk_7088[i], 4), p->mUnk_08[i].mUnk_00,
                                       p->mUnk_08[i].mUnk_02, (u8) ((i - 1) << 2), 18);
                     } else {
                         if (mUnk_818c == 2) {
                             func_0208e350(mUnk_7088[i], 7);
-                            func_0208fdb4((TouchObj *) ((u8 *) mUnk_7088[i] + 4), 1, c, c, 74, 28);
+                            func_0208fdb4((CursorObjBase *) ((u8 *) mUnk_7088[i] + 4), 1, c, c, 74, 28);
                         } else {
                             func_0208e350(mUnk_7088[i], 4);
-                            func_0208fdb4((TouchObj *) ((u8 *) mUnk_7088[i] + 4), 1, d, d, 64, 28);
+                            func_0208fdb4((CursorObjBase *) ((u8 *) mUnk_7088[i] + 4), 1, d, d, 64, 28);
                         }
                         func_0208e2fc(mUnk_7088[i], 0x102, p->mUnk_08[i].mUnk_02);
-                        func_0208e468(OFFSET_PTR(TouchObj, mUnk_7088[i], 4), p->mUnk_08[i].mUnk_00,
+                        func_0208e468(OFFSET_PTR(CursorObjBase, mUnk_7088[i], 4), p->mUnk_08[i].mUnk_00,
                                       p->mUnk_08[i].mUnk_02, (u8) ((i - 1) << 2), 18);
                     }
                     func_0208e334(mUnk_7088[i], e);
                 } else {
-                    func_0208e458(OFFSET_PTR(TouchObj, mUnk_7088[i], 4));
+                    func_0208e458(OFFSET_PTR(CursorObjBase, mUnk_7088[i], 4));
                     func_0208e2fc(mUnk_7088[i], f, 200);
                     func_0208e334(mUnk_7088[i], 1);
                 }

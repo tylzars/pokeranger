@@ -8,7 +8,7 @@
 
 void ModeCommu::func_ov013_02101b18() {
     s32 i;
-    TouchObj *p;
+    CursorObjBase *p;
     for (i = 0; i < 3; i++) {
         p = mUnk_b5d8[i];
         if (p != 0) {
@@ -23,7 +23,7 @@ void ModeCommu::func_ov013_02101b18() {
 
 void ModeCommu::func_ov013_02101adc() {
     s32 i;
-    TouchObj *p;
+    CursorObjBase *p;
     for (i = 0; i < 5; i++) {
         p = mUnk_b5e4[i];
         if (p != 0) {
@@ -37,7 +37,7 @@ void ModeCommu::func_ov013_02101adc() {
 }
 
 void ModeCommu::func_ov013_02101a98() {
-    TouchObj *p = mUnk_b5f8;
+    CursorObjBase *p = mUnk_b5f8;
     if (p != 0) {
         if (p != 0) {
             func_0208e19c(p);
@@ -52,7 +52,7 @@ void ModeCommu::func_ov013_02101a98() {
 }
 
 void ModeCommu::func_ov013_02101a54() {
-    TouchObj *p = mUnk_b5fc;
+    CursorObjBase *p = mUnk_b5fc;
     if (p != 0) {
         if (p != 0) {
             func_0208e19c(p);

@@ -58,8 +58,7 @@ void CommuScrollBarCtrl::func_v2(s32 a, s32 b) {
 void CommuScrollBarCtrl::func_v0() {
     Unk020b4f84 c;
     FSFile d;
-    TouchObj *p;
-    TouchObj *q;
+    UnkStruct_021073c4 *p;
     u8 *r;
     func_020b5124(&c);
     func_020cbe2c(&d);
@@ -72,14 +71,7 @@ void CommuScrollBarCtrl::func_v0() {
     func_020b5148(&c, mUnk_1c, func_020b4554(&d));
     r = func_020b4f84(&c, 0);
     if (mUnk_20[0] == 0) {
-        p = (TouchObj *) func_020b2118(0x74);
-        if (p != 0) {
-            func_02090068(p, 0);
-            *(void **) p = data_020e9008;
-            p->mUnk_6c = 0;
-            *(void **) p = data_ov013_021073c4;
-            *OFFSET_PTR(s32, p, 0x70) = 0;
-        }
+        p = new UnkStruct_021073c4(0);
         mUnk_20[0] = p;
         func_0202a088(mUnk_20[0], (s32) r, 2, 1);
         func_02029f10(mUnk_20[0], 240, 50);
@@ -90,45 +82,21 @@ void CommuScrollBarCtrl::func_v0() {
         func_02029ee4(mUnk_20[0], 2);
     }
     if (mUnk_20[1] == 0) {
-        p = (TouchObj *) func_020b2118(0x74);
-        if (p != 0) {
-            q = mUnk_20[0];
-            func_0208fec8(p, q);
-            *(void **) p = data_020e9008;
-            p->mUnk_6c = q->mUnk_6c;
-            *(void **) p = data_ov013_021073c4;
-            *OFFSET_PTR(s32, p, 0x70) = *OFFSET_PTR(s32, q, 0x70);
-        }
+        p = new UnkStruct_021073c4(*mUnk_20[0]);
         mUnk_20[1] = p;
         func_0208db1c(mUnk_20[1], 3);
         func_02029f10(mUnk_20[1], 240, 36);
         func_0208fdb4(mUnk_20[1], 1, -12, -8, 6, 8);
     }
     if (mUnk_20[2] == 0) {
-        p = (TouchObj *) func_020b2118(0x74);
-        if (p != 0) {
-            q = mUnk_20[0];
-            func_0208fec8(p, q);
-            *(void **) p = data_020e9008;
-            p->mUnk_6c = q->mUnk_6c;
-            *(void **) p = data_ov013_021073c4;
-            *OFFSET_PTR(s32, p, 0x70) = *OFFSET_PTR(s32, q, 0x70);
-        }
+        p = new UnkStruct_021073c4(*mUnk_20[0]);
         mUnk_20[2] = p;
         func_0208db1c(mUnk_20[2], 4);
         func_02029f10(mUnk_20[2], 240, 138);
         func_0208fdb4(mUnk_20[2], 1, -12, -8, 6, 8);
     }
     if (mUnk_20[3] == 0) {
-        p = (TouchObj *) func_020b2118(0x74);
-        if (p != 0) {
-            q = mUnk_20[0];
-            func_0208fec8(p, q);
-            *(void **) p = data_020e9008;
-            p->mUnk_6c = q->mUnk_6c;
-            *(void **) p = data_ov013_021073c4;
-            *OFFSET_PTR(s32, p, 0x70) = *OFFSET_PTR(s32, q, 0x70);
-        }
+        p = new UnkStruct_021073c4(*mUnk_20[0]);
         mUnk_20[3] = p;
         func_0208db1c(mUnk_20[3], 0);
         func_02029f10(mUnk_20[3], 231, 29);

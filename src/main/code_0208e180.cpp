@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-TouchObj *func_0208e19c(TouchObj *a) {
+CursorObjBase *func_0208e19c(CursorObjBase *a) {
     TouchShadowObj *p = a->mUnk_80;
     if (p != 0) {
         if (p != 0) {

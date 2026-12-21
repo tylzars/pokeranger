@@ -91,68 +91,6 @@ static inline Unk020f4fd0 *func_ov014_020fb038_inline() {
     return g;
 }
 
-static inline void func_020fb494_inline(ModeDictionary *p, u16 *a, s32 b) {
-    Unk020f4fd0 *g;
-    u32 *q;
-    FSFile f;
-    u32 n;
-    Unk020fce18 *e;
-    s32 s;
-    const u8 *u;
-    Unk020fce18 *h;
-    s32 i;
-    Unk02096248B *r;
-    func_02096610(&p->mUnk_449c, 25, 2, &p->mUnk_9c);
-    g = data_020f4fd0;
-    if (g->mUnk_00 == 0) {
-        e = data_ov014_020fce18;
-        for (i = 0; i < 1; i++) {
-            h = &data_ov014_020fce18[i];
-            if (h->mUnk_00 == 0) {
-                e = h;
-                break;
-            }
-        }
-        r = func_020b2118(12);
-        if (r != 0) {
-            u8 b = e->mUnk_0d;
-            s = e->mUnk_08;
-            u = e->mUnk_04;
-            r->mUnk_08 = e->mUnk_0c;
-            r->mUnk_09 = b;
-            func_020b46d8(&f, u);
-            n = func_020b4554(&f);
-            r->mUnk_00 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_00, 0);
-            DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
-            n = func_020b4554(&f);
-            r->mUnk_04 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_04, 0);
-            DC_FlushRange(r->mUnk_04, n);
-            if (((f.mStat & 0x10) != 0 ? 1 : 0) != 0) {
-                FS_CloseFile(&f);
-            }
-        }
-        g->mUnk_00 = r;
-    }
-    func_02096468(&p->mUnk_449c, g->mUnk_00);
-    if ((b & 1) != 0) {
-        func_02096608(&p->mUnk_449c, 1, 4, 3);
-    } else {
-        func_02096608(&p->mUnk_449c, 1, 4, 2);
-    }
-    p->mUnk_449c.mUnk_00 &= ~2;
-    func_020965f8(&p->mUnk_449c, 0, 2);
-    func_020965e8(&p->mUnk_449c, 0, 3);
-    func_02096524(&p->mUnk_449c);
-    func_020965c8(&p->mUnk_449c, a);
-    DC_FlushRange(p->mUnk_449c.mUnk_04, p->mUnk_449c.mUnk_08);
-    q = p->mUnk_449c.mUnk_04;
-    func_020c4a8c(q, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &p->mUnk_9b10)) + b * 0x640,
-                  p->mUnk_449c.mUnk_08);
-}
-
 #pragma thumb on
 s32 ModeDictionary::func_ov014_020faf70(s32 a, s32 b) {
     if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
@@ -238,13 +176,31 @@ void ModeDictionary::func_ov014_020fb344(u16 *a) {
                   mUnk_449c.mUnk_08);
 }
 
-// non-matching: frame: the value at +0xa8 at sp #12 vs #16 (also +0xde); the pointer at +0x206 at sp #16 vs #12 (also
-// +0x21a to +0x23e); 8 words differ (first +0xa8)
 void ModeDictionary::func_ov014_020fb494(u16 *a) {
     u16 *v1;
     s32 v2;
     s32 v3;
     s32 n;
+    FSFile f;
+    FSFile f2;
+    Unk020fce18 *e;
+    Unk020fce18 *e2;
+    Unk020fce18 *h;
+    Unk020fce18 *h2;
+    s32 m;
+    s32 m2;
+    s32 s;
+    s32 s2;
+    Unk020f4fd0 *g;
+    Unk020f4fd0 *g2;
+    u32 n1;
+    u32 n2;
+    const u8 *u;
+    const u8 *u2;
+    Unk02096248B *r;
+    Unk02096248B *r2;
+    u32 *q;
+    u32 *q2;
     v1 = (u16 *) func_020b20e8(40);
     v3 = 0;
     n = 0;
@@ -253,7 +209,55 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
         v1[n++] = a[v3++];
         if (n == 19 || a[v3] == 10 || a[v3] == 0) {
             v1[n] = 0;
-            func_020fb494_inline(this, v1, v2);
+            func_02096610(&mUnk_449c, 25, 2, &mUnk_9c);
+            g = data_020f4fd0;
+            if (g->mUnk_00 == 0) {
+                e = data_ov014_020fce18;
+                for (m = 0; m < 1; m++) {
+                    h = &data_ov014_020fce18[m];
+                    if (h->mUnk_00 == 0) {
+                        e = h;
+                        break;
+                    }
+                }
+                r = func_020b2118(12);
+                if (r != 0) {
+                    u8 d = e->mUnk_0d;
+                    s = e->mUnk_08;
+                    u = e->mUnk_04;
+                    r->mUnk_08 = e->mUnk_0c;
+                    r->mUnk_09 = d;
+                    func_020b46d8(&f, u);
+                    n1 = func_020b4554(&f);
+                    r->mUnk_00 = (u8 *) func_020b20e8(n1);
+                    func_020b44a0(&f, r->mUnk_00, 0);
+                    DC_FlushRange(r->mUnk_00, n1);
+                    func_020b45b8(&f, (u8 *) s);
+                    n1 = func_020b4554(&f);
+                    r->mUnk_04 = (u8 *) func_020b20e8(n1);
+                    func_020b44a0(&f, r->mUnk_04, 0);
+                    DC_FlushRange(r->mUnk_04, n1);
+                    if (((f.mStat & 0x10) != 0 ? 1 : 0) != 0) {
+                        FS_CloseFile(&f);
+                    }
+                }
+                g->mUnk_00 = r;
+            }
+            func_02096468(&mUnk_449c, g->mUnk_00);
+            if ((v2 & 1) != 0) {
+                func_02096608(&mUnk_449c, 1, 4, 3);
+            } else {
+                func_02096608(&mUnk_449c, 1, 4, 2);
+            }
+            mUnk_449c.mUnk_00 &= ~2;
+            func_020965f8(&mUnk_449c, 0, 2);
+            func_020965e8(&mUnk_449c, 0, 3);
+            func_02096524(&mUnk_449c);
+            func_020965c8(&mUnk_449c, v1);
+            DC_FlushRange(mUnk_449c.mUnk_04, mUnk_449c.mUnk_08);
+            q = mUnk_449c.mUnk_04;
+            func_020c4a8c(q, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_9b10)) + v2 * 0x640,
+                          mUnk_449c.mUnk_08);
             n = 0;
             v2++;
             if (a[v3] == 10) {
@@ -263,7 +267,55 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
     }
     v1[0] = 0;
     for (; v2 < 9; v2++) {
-        func_020fb494_inline(this, v1, v2);
+        func_02096610(&mUnk_449c, 25, 2, &mUnk_9c);
+        g2 = data_020f4fd0;
+        if (g2->mUnk_00 == 0) {
+            e2 = data_ov014_020fce18;
+            for (m2 = 0; m2 < 1; m2++) {
+                h2 = &data_ov014_020fce18[m2];
+                if (h2->mUnk_00 == 0) {
+                    e2 = h2;
+                    break;
+                }
+            }
+            r2 = func_020b2118(12);
+            if (r2 != 0) {
+                u8 d2 = e2->mUnk_0d;
+                s2 = e2->mUnk_08;
+                u2 = e2->mUnk_04;
+                r2->mUnk_08 = e2->mUnk_0c;
+                r2->mUnk_09 = d2;
+                func_020b46d8(&f2, u2);
+                n2 = func_020b4554(&f2);
+                r2->mUnk_00 = (u8 *) func_020b20e8(n2);
+                func_020b44a0(&f2, r2->mUnk_00, 0);
+                DC_FlushRange(r2->mUnk_00, n2);
+                func_020b45b8(&f2, (u8 *) s2);
+                n2 = func_020b4554(&f2);
+                r2->mUnk_04 = (u8 *) func_020b20e8(n2);
+                func_020b44a0(&f2, r2->mUnk_04, 0);
+                DC_FlushRange(r2->mUnk_04, n2);
+                if (((f2.mStat & 0x10) != 0 ? 1 : 0) != 0) {
+                    FS_CloseFile(&f2);
+                }
+            }
+            g2->mUnk_00 = r2;
+        }
+        func_02096468(&mUnk_449c, g2->mUnk_00);
+        if ((v2 & 1) != 0) {
+            func_02096608(&mUnk_449c, 1, 4, 3);
+        } else {
+            func_02096608(&mUnk_449c, 1, 4, 2);
+        }
+        mUnk_449c.mUnk_00 &= ~2;
+        func_020965f8(&mUnk_449c, 0, 2);
+        func_020965e8(&mUnk_449c, 0, 3);
+        func_02096524(&mUnk_449c);
+        func_020965c8(&mUnk_449c, v1);
+        DC_FlushRange(mUnk_449c.mUnk_04, mUnk_449c.mUnk_08);
+        q2 = mUnk_449c.mUnk_04;
+        func_020c4a8c(q2, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_9b10)) + v2 * 0x640,
+                      mUnk_449c.mUnk_08);
     }
     func_020b20b0(v1);
 }
@@ -334,7 +386,7 @@ void ModeDictionary::func_ov014_020fbb28() {
     s32 i;
     s32 a;
     s32 b;
-    TouchObj *p;
+    CursorObjBase *p;
     Obj *q;
     func_020b5124(&u);
     func_020cbe2c(&f);
@@ -354,7 +406,7 @@ void ModeDictionary::func_ov014_020fbb28() {
         mUnk_9ba4 = func_020b4fb0(&u, data_ov014_020fd1e4);
     }
     if (mUnk_9bb8[0] == 0) {
-        p = (TouchObj *) func_020b2118(0xa4);
+        p = (CursorObjBase *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -369,7 +421,7 @@ void ModeDictionary::func_ov014_020fbb28() {
     }
     for (i = 1; i < 6; i++) {
         if (mUnk_9bb8[i] == 0) {
-            p = (TouchObj *) func_020b2118(0xa4);
+            p = (CursorObjBase *) func_020b2118(0xa4);
             if (p != 0) {
                 func_0208e5cc(p, mUnk_9bb8[0]);
                 p->mUnk_80 = 0;
@@ -413,7 +465,7 @@ void ModeDictionary::func_ov014_020fbb28() {
         mUnk_9bac = func_020b4fb0(&u, data_ov014_020fd1e4);
     }
     if (mUnk_9be8 == 0) {
-        p = (TouchObj *) func_020b2118(0xa4);
+        p = (CursorObjBase *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;

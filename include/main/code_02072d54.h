@@ -10,7 +10,7 @@
 
 struct Obj;
 struct Unk020737c8B;
-class TouchObj;
+class CursorObjBase;
 class MenuDictionary;
 class MenuClearChecker;
 
@@ -123,10 +123,10 @@ public:
     /* 7564 */ s32 mUnk_7564;
     /* 7568 */ s32 mUnk_7568;
     /* 756c */ s32 mUnk_756c;
-    /* 7570 */ TouchObj *mUnk_7570[6];
+    /* 7570 */ CursorObjBase *mUnk_7570[6];
     /* 7588 */ Obj *mUnk_7588[6];
-    /* 75a0 */ TouchObj *mUnk_75a0;
-    /* 75a4 */ TouchObj *mUnk_75a4[2];
+    /* 75a0 */ CursorObjBase *mUnk_75a0;
+    /* 75a4 */ CursorObjBase *mUnk_75a4[2];
     /* 75ac */ Obj *mUnk_75ac;
     /* 75b0 */ Obj *mUnk_75b0;
     /* 75b4 */ DictionaryScrollBarCtrl mUnk_75b4;

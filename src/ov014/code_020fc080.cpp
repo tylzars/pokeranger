@@ -165,7 +165,7 @@ UnkStruct_0201e8d0B *ModeDictionary::func_v118() {
 
 ModeDictionary::~ModeDictionary() {
     s32 i;
-    TouchObj *p;
+    CursorObjBase *p;
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2_BG2OFS = 0;
     for (i = 0; i < 6; i++) {

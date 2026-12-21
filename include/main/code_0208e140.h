@@ -1,5 +1,5 @@
 #pragma once
 
-#include "main/code_0208fc40.h"
+#include "main/code_0206facc.h"
 
-void func_0208e140(TouchObj *p, s32 q, s32 r);
+void func_0208e140(CursorObjBase *p, s32 q, s32 r);

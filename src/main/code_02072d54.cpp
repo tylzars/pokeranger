@@ -55,13 +55,13 @@ static inline u32 func_02072d54_inline2(FSFile *f, s32 n) {
 void func_02072d54(MenuDictionary *a) {
     Unk020b4f84 u;
     FSFile f;
-    TouchObj *p;
+    CursorObjBase *p;
     Obj *q;
     s32 i;
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (a->mUnk_7570[0] == 0) {
-        p = (TouchObj *) func_020b2118(0xa4);
+        p = (CursorObjBase *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -76,7 +76,7 @@ void func_02072d54(MenuDictionary *a) {
     }
     for (i = 1; i < 6; i++) {
         if (a->mUnk_7570[i] == 0) {
-            p = (TouchObj *) func_020b2118(0xa4);
+            p = (CursorObjBase *) func_020b2118(0xa4);
             if (p != 0) {
                 func_0208e5cc(p, a->mUnk_7570[0]);
                 p->mUnk_80 = 0;
@@ -109,7 +109,7 @@ void func_02072d54(MenuDictionary *a) {
 void func_02072f14(MenuDictionary *a) {
     Unk020b4f84 u;
     FSFile f;
-    TouchObj *p;
+    CursorObjBase *p;
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (a->mUnk_7540 == 0) {
@@ -137,7 +137,7 @@ void func_02072f14(MenuDictionary *a) {
         a->mUnk_7560 = func_020b4fb0(&u, data_020ead1c);
     }
     if (a->mUnk_75a0 == 0) {
-        p = (TouchObj *) func_020b2118(0xa4);
+        p = (CursorObjBase *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -332,7 +332,7 @@ void MenuDictionary::vfunc_2() {
 }
 
 MenuDictionary::~MenuDictionary() {
-    TouchObj *p;
+    CursorObjBase *p;
     data_020f4724->mUnk_2dd = mUnk_764d;
     func_02072b4c(this);
     func_02072b10(this);

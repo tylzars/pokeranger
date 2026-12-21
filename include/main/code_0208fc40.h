@@ -1,14 +1,19 @@
 #pragma once
 
 #include "main/code_020295fc.h"
-
-class TouchShadowObj;
+#include "main/code_020b20e8.h"
 
 class TouchObj : public Obj {
 public:
     TouchObj(u16 a);
     TouchObj(TouchObj &a);
     TouchObj(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g);
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
+    virtual ~TouchObj() {}
+    virtual void vfunc_10();
+    virtual void vfunc_08();
 
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
@@ -28,15 +33,6 @@ public:
     /* 69 */ u8 mUnk_69;
     /* 6a */ u8 mUnk_6a;
     /* 6b */ u8 pad_6b;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ Obj *mUnk_70;
-    /* 74 */ u8 pad_74[0x4];
-    /* 78 */ u8 mUnk_78;
-    /* 79 */ u8 pad_79[2];
-    /* 7b */ u8 mUnk_7b;
-    /* 7c */ u8 mUnk_7c;
-    /* 7d */ u8 pad_7d[3];
-    /* 80 */ TouchShadowObj *mUnk_80;
 };
 
 void func_0208fc40(TouchObj *p);

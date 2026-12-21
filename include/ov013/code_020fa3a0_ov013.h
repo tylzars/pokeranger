@@ -10,11 +10,17 @@ public:
     static void operator delete(void *a) {
         func_020b20cc(a);
     }
+    UnkStruct_021073c4(u16 a) : UnkStruct_0206fe3c(a) {
+        mUnk_70 = 0;
+    }
+    UnkStruct_021073c4(UnkStruct_021073c4 &a) : UnkStruct_0206fe3c(a) {
+        mUnk_70 = a.mUnk_70;
+    }
     virtual ~UnkStruct_021073c4();
-    virtual void func_v2();
+    virtual void vfunc_08();
     void func_ov013_021054b0();
 
-    /* 70 */ void *mUnk_70;
+    /* 70 */ s32 mUnk_70;
 };
 
 class CommuAntennaObj : public Obj {

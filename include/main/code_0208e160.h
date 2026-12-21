@@ -2,9 +2,9 @@
 
 #include "types.h"
 #include "main/code_020295fc.h"
+#include "main/code_0206facc.h"
 
 struct Unk0207e554D;
-class TouchObj;
 class UnkStruct_0208e818;
 
 extern void *data_020eb848[];
@@ -26,8 +26,8 @@ public:
 inline Unk0208e19cB::~Unk0208e19cB() {}
 inline Unk0208e19cA::~Unk0208e19cA() {}
 
-void func_0208e160(TouchObj *a, s32 b);
-TouchObj *func_0208e19c(TouchObj *a);
+void func_0208e160(CursorObjBase *a, s32 b);
+CursorObjBase *func_0208e19c(CursorObjBase *a);
 void func_0208e1d4(Unk0207e554D *a, s32 b, s32 c, s32 d, signed char e);
 void func_0208e238(Unk0207e554D *a);
 void func_0208e2a8(Unk0207e554D *a, s32 b, s32 c);
@@ -37,11 +37,10 @@ void func_0208e334(Unk0207e554D *a, s32 b);
 void func_0208e350(Unk0207e554D *a, s32 b);
 Unk0207e554D *func_0208e3bc(Unk0207e554D *a);
 Unk0207e554D *func_0208e404(Unk0207e554D *a);
-void func_0208e448(TouchObj *a, Obj *b, s32 c, s32 d);
-void func_0208e458(TouchObj *a);
-void func_0208e468(TouchObj *a, s16 b, s16 c, u8 d, s16 e);
-void func_0208e4a8(TouchObj *a);
-TouchObj *func_0208e5cc(TouchObj *a, TouchObj *b);
-TouchObj *func_0208e640(TouchObj *a, u8 b, s32 c, s32 d, s32 e, s32 f, u32 g);
-TouchObj *func_0208e698(TouchObj *a, s32 b);
+CursorObjBase *func_0208e5cc(CursorObjBase *a, CursorObjBase *b);
+CursorObjBase *func_0208e640(CursorObjBase *a, u8 b, s32 c, s32 d, s32 e, s32 f, u32 g);
+CursorObjBase *func_0208e698(CursorObjBase *a, s32 b);
+void func_0208e448(CursorObjBase *a, Obj *b, s32 c, s32 d);
+void func_0208e458(CursorObjBase *a);
+void func_0208e468(CursorObjBase *a, s16 b, s16 c, u8 d, s16 e);
 void func_0208e6e0(UnkStruct_0208e818 *a, s16 b, s16 c);

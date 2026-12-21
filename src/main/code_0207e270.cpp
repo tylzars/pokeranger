@@ -163,7 +163,7 @@ s32 MenuFile::func_v9(s32 a, s32 b) {
                     return 0;
                 }
                 if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
-                    if (func_0208fd3c(OFFSET_PTR(TouchObj, mUnk_7088[i], 4), a, b) != 0) {
+                    if (func_0208fd3c(OFFSET_PTR(CursorObjBase, mUnk_7088[i], 4), a, b) != 0) {
                         return i;
                     }
                 } else if (func_02001af4(&data_020f1878->mUnk_1c) & 8) {
@@ -222,7 +222,7 @@ MenuFile::~MenuFile() {
     func_0207018c(data_020f4724, 1);
     func_020701e4(data_020f4724);
     for (i = 0; i < 3; i++) {
-        TouchObj *p = mUnk_707c[i];
+        CursorObjBase *p = mUnk_707c[i];
         if (p != 0) {
             if (p != 0) {
                 func_0208e19c(p);
