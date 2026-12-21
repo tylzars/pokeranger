@@ -234,7 +234,6 @@ void func_020039e0(CharacterMgr *a, Unk02003260A *b) {
 static inline s32 func_020038c8_inline(Unk02003260A *a, u8 *b) {
     Vec3 v;
     Vec3 w;
-    Vec3 t;
     Vec3 *p;
 
     p = a->vfunc_130();
@@ -243,8 +242,8 @@ static inline s32 func_020038c8_inline(Unk02003260A *a, u8 *b) {
         return 0;
     }
     v.y = 0;
-    t = func_02053e88(b);
-    w = t;
+    const Vec3 &u = func_02053e88(b);
+    w = u;
     func_020b141c(&v, &w);
     if ((v.x < 0 ? -v.x : v.x) < 0x1f400 && (v.z < 0 ? -v.z : v.z) < 0x1f400) {
         return 1;

@@ -231,8 +231,6 @@ void func_02027274(CaptureLine *a, Vec3 *b) {
     }
 }
 
-// non-matching: regs, order: argument f converted by lsls/asrs into r0 and stored, g negated into r1 vs f stored from
-// r6 and g converted into r1 after the negate: 2 words differ (first +0xf8)
 void func_02027124(CaptureLine *a, Vec3 *b) {
     Vec3 v;
     s16 c;
@@ -244,7 +242,7 @@ void func_02027124(CaptureLine *a, Vec3 *b) {
     d = (s16) ((b->z - b->y - v.z - 0x600 >> 9) - 96 << 5);
     for (i = 0; i < 24; i++) {
         s32 e;
-        s32 f;
+        s16 f;
         s32 g;
         s32 h;
         Unk020b2bfc *p = &data_020f44bc->mUnk_04;
@@ -256,14 +254,14 @@ void func_02027124(CaptureLine *a, Vec3 *b) {
             e = -data_020df688[(((-k << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
         e *= func_020b2bd4(p, 20) + 20;
-        f = e << 4 >> 16;
+        f = (s16) (e >> 12);
         q = &data_020f44bc->mUnk_04;
         h = func_020b2bb8(q, 0x1922);
         h = (h < 0) ? (-h) : (h);
         g = func_020b2bd4(q, 20);
-        g = (u32) (data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * func_02027124_inline2(g)) >> 12;
-        g = (u32) (-g);
-        if (func_02026608(a, 11, c, d, (s16) f, (s16) (g * 3), 60) == ~j) {
+        g = (s16) -
+            ((u32) (data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * func_02027124_inline2(g)) >> 12);
+        if (func_02026608(a, 11, c, d, f, g * 3, 60) == ~j) {
             break;
         }
     }

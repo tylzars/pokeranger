@@ -16,9 +16,9 @@ static inline void func_ov000_020fe058_inline(Unk020ffee4 d, s32 c, s32 b, u32 a
     reg_G3_TEXIMAGE_PARAM = (b << 23) | ((c << 20) | ((a >> 3) | (d << 26) | 0x40000000)) | e;
 }
 
-// non-matching: size, frame: 10 bytes larger; sub sp #140 vs #108; the multiply result at +0x6a8 and +0x74c stored
-// to sp+92 and sp+96 vs kept in r7; the parameter times 100 at +0x63a: mul in r6 vs ldr from sp+36; the
-// 64-bit product operands at +0x66c: asrs r3,r7 vs asrs r3,r6
+// non-matching: size, frame: sub sp #132 vs #108; the parameter times 100 at +0x63e in r6 vs ldr from sp+36; the
+// multiply result at +0x6a6 and +0x74a stored to sp+92 and sp+96 vs kept in r7; the 64-bit product operands at +0x66c:
+// asrs r3,r7 vs asrs r3,r6; size 0x12b6 vs 0x12b4
 void UnkStruct_021017fc::func_ov000_020fe058(s32 a) {
     func_ov000_020fe058_inline((Unk020ffee4) mUnk_7c.mUnk_00, func_ov000_02100fa0(mUnk_7c.mUnk_04 - 1) - 2,
                                func_ov000_02100fa0(mUnk_7c.mUnk_08 - 1) - 2, mUnk_7c.mUnk_0c, 0x000f0000);
@@ -124,8 +124,9 @@ void UnkStruct_021017fc::func_ov000_020fe058(s32 a) {
         reg_G3_TEXPLTT_BASE = mUnk_108.mUnk_10 >> (4 - (mUnk_108.mUnk_00 == 2));
     }
     reg_G3_BEGIN_VTXS = 1;
+    s32 u = h;
+    q = ((func_ov000_02100f84(u) + 0x1800) / 3);
     s32 p = a * 0x1f40;
-    q = ((func_ov000_02100f84(h) + 0x1800) / 3);
     w = ((func_ov000_02100f84(p) + 0x1000) / (50));
     r = MUL_FIXED12_ROUNDED(w, q) * 30 / 2;
     reg_G3_MTX_MODE = 2;

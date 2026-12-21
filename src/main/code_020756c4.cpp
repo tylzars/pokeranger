@@ -48,16 +48,40 @@ static inline u32 func_020756c4_inline2(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-static inline Unk020f4fd0 *func_020756c4_inline3() {
+static inline Unk02096248B *func_020756c4_inline4(UnkStruct_020e89dc *e) {
     FSFile f;
     u32 n;
-    s32 s;
     const u8 *u;
+    s32 s;
+    Unk02096248B *r = func_020b2118(12);
+    if (r != 0) {
+        u8 b = e->mUnk_0d;
+        s = e->mUnk_08;
+        u = e->mUnk_04;
+        r->mUnk_08 = e->mUnk_0c;
+        r->mUnk_09 = b;
+        func_020b46d8(&f, u);
+        n = func_020b4554(&f);
+        r->mUnk_00 = (u8 *) func_020b20e8(n);
+        func_020b44a0(&f, r->mUnk_00, 0);
+        DC_FlushRange(r->mUnk_00, n);
+        func_020b45b8(&f, (u8 *) s);
+        n = func_020b4554(&f);
+        r->mUnk_04 = (u8 *) func_020b20e8(n);
+        func_020b44a0(&f, r->mUnk_04, 0);
+        DC_FlushRange(r->mUnk_04, n);
+        if (func_020756c4_inline(&f) != 0) {
+            FS_CloseFile(&f);
+        }
+    }
+    return r;
+}
+
+static inline Unk020f4fd0 *func_020756c4_inline3() {
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     s32 i;
-    Unk02096248B *r;
     g = data_020f4fd0;
     if (g->mUnk_00 == 0) {
         e = data_020e89dc;
@@ -68,28 +92,7 @@ static inline Unk020f4fd0 *func_020756c4_inline3() {
                 break;
             }
         }
-        r = func_020b2118(12);
-        if (r != 0) {
-            u8 b = e->mUnk_0d;
-            s = e->mUnk_08;
-            u = e->mUnk_04;
-            r->mUnk_08 = e->mUnk_0c;
-            r->mUnk_09 = b;
-            func_020b46d8(&f, u);
-            n = func_020b4554(&f);
-            r->mUnk_00 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_00, 0);
-            DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
-            n = func_020b4554(&f);
-            r->mUnk_04 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_04, 0);
-            DC_FlushRange(r->mUnk_04, n);
-            if (func_020756c4_inline(&f) != 0) {
-                FS_CloseFile(&f);
-            }
-        }
-        g->mUnk_00 = r;
+        g->mUnk_00 = func_020756c4_inline4(e);
     }
     return g;
 }

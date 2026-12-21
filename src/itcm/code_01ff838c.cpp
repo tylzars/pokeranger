@@ -9,14 +9,12 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: sub sp #124 vs #108; 0x6e8 vs 0x6a8; mov r9, r0 vs mov sl, r0; ldr fp, [r9, #72] vs ldr
-// r9, [sl, #72]; the 12-byte copy at +0x8c: ldr r0, [r9, #76] vs add r0, sl, #76 and ldm
+// non-matching: size, frame: 0x6b4 vs 0x6a8; 269 words differ (first +0x48); ldr r8 vs ldr r9 at +0x48; the
+// first loop counter and the sum in registers r0 and r7 vs r0 and a stack word
 extern "C" void func_01ff838c(Billboard *a) {
-    Unk02007048E *p, *q;
-    Vec3 v, *pv;
-    s32 b, c, d, e, f, g, h, i, j, k, l, m, n, o, r, s, t, u, w;
-    s16 *x;
-    s32 y, z, y1, z1, z2, y2, y3, y4, y5, y6, y7;
+    Unk02007048E *q;
+    Vec3 *pv;
+    s32 b, c, d, e, f, g, h, i;
 
     if (a->mUnk_30 == 0) {
         return;
@@ -40,7 +38,7 @@ extern "C" void func_01ff838c(Billboard *a) {
         return;
     }
     pv = (Vec3 *) &a->mUnk_4c;
-    v = *pv;
+    Vec3 v = *pv;
     reg_G3_COLOR = a->mUnk_88;
     d = (a->mUnk_84 & 0x20) == 0;
     q = (Unk02007048E *) a->mUnk_38[a->mUnk_2a0.mUnk_00].mUnk_00;
@@ -56,10 +54,11 @@ extern "C" void func_01ff838c(Billboard *a) {
     }
     h = 0;
     for (i = 0; i < e; i++) {
-        j = i;
+        s32 j = i;
         if ((a->mUnk_84 & 4) != 0) {
             j = e - i - 1;
         }
+        Unk02007048E *p;
         if ((a->mUnk_84 & 0x10) != 0) {
             if ((a->mUnk_84 & 4) != 0) {
                 h = f;
@@ -78,16 +77,16 @@ extern "C" void func_01ff838c(Billboard *a) {
                 (d << 29) | (((b + h) >> 3) | 0x4c000000 | (p->mUnk_02 << 20) | (p->mUnk_03 << 23) | 0xf0000);
         }
         reg_G3_TEXPLTT_BASE = (u32) (c + p->mUnk_04 + (a->mUnk_87 << 5)) >> 4;
-        k = 0;
-        l = 0;
-        m = (a->mUnk_80 & 0xffff) >> 4;
-        x = data_020df688;
-        n = x[m * 2 + 1];
-        o = x[m * 2];
-        r = (p->mUnk_06 & 2) ? 0 : 1;
-        s = 8 << p->mUnk_02;
+        s32 k = 0;
+        s32 l = 0;
+        s32 m = (a->mUnk_80 & 0xffff) >> 4;
+        s16 *x = data_020df688;
+        s32 n = x[m * 2 + 1];
+        s32 o = x[m * 2];
+        s32 r = (p->mUnk_06 & 2) ? 0 : 1;
+        s32 s = 8 << p->mUnk_02;
         s <<= 12;
-        t = 8 << p->mUnk_03;
+        s32 t = 8 << p->mUnk_03;
         t <<= 12;
         if ((p->mUnk_06 & 1) == 0) {
             k = s;
@@ -109,14 +108,13 @@ extern "C" void func_01ff838c(Billboard *a) {
                 t += 0x1000;
             }
         }
-        u = ((0x1000 << p->mUnk_02) << 12) >> 16;
-        w = (-(0x1000 << p->mUnk_03) << 12) >> 16;
+        s32 u = ((0x1000 << p->mUnk_02) << 12) >> 16;
+        s32 w = (-(0x1000 << p->mUnk_03) << 12) >> 16;
         l -= 0x1000;
         t -= 0x1000;
-        y = (p->mUnk_08 + (a->mUnk_2a0.mUnk_0a >> 8)) << 5;
-        z = (p->mUnk_0a + (a->mUnk_2a0.mUnk_0c >> 8)) << 5;
+        s32 z = (p->mUnk_0a + (a->mUnk_2a0.mUnk_0c >> 8)) << 5;
         if ((a->mUnk_84 & 2) != 0) {
-            y1 = a->mUnk_82;
+            s32 y1 = a->mUnk_82;
             if ((z >> 5) >= -y1) {
                 continue;
             }
@@ -128,8 +126,8 @@ extern "C" void func_01ff838c(Billboard *a) {
         }
         reg_G3_MTX_PUSH = 0;
         reg_G3_MTX_MODE = 2;
-        z1 = MUL_FIXED12_ROUNDED(y, a->mUnk_70);
-        z2 = MUL_FIXED12_ROUNDED(z, a->mUnk_74);
+        s32 z1 = MUL_FIXED12_ROUNDED((p->mUnk_08 + (a->mUnk_2a0.mUnk_0a >> 8)) << 5, a->mUnk_70);
+        s32 z2 = MUL_FIXED12_ROUNDED(z, a->mUnk_74);
         if (a->mUnk_80 == 0) {
             reg_G3_MTX_TRANS = v.x + z1;
             reg_G3_MTX_TRANS = v.y - z2;
@@ -143,12 +141,12 @@ extern "C" void func_01ff838c(Billboard *a) {
             reg_G3_MTX_TRANS = a->mUnk_7e - z2;
             reg_G3_MTX_TRANS = 0;
         }
-        y2 = (u16) ((t << 8) >> 16);
-        y3 = (u16) (((s - 0x1000) << 8) >> 16);
-        y4 = (u16) ((l << 8) >> 16);
-        y5 = (u16) (s16) (w - 8);
-        y6 = (u16) (((k - 0x1000) << 8) >> 16);
-        y7 = (u16) u;
+        s32 y2 = (u16) ((t << 8) >> 16);
+        s32 y3 = (u16) (((s - 0x1000) << 8) >> 16);
+        s32 y4 = (u16) ((l << 8) >> 16);
+        s32 y5 = (u16) (s16) (w - 8);
+        s32 y6 = (u16) (((k - 0x1000) << 8) >> 16);
+        s32 y7 = (u16) u;
         reg_G3_MTX_MODE = 1;
         reg_G3_MTX_TRANS = -16;
         reg_G3_MTX_TRANS = 16;

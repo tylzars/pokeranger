@@ -29,11 +29,10 @@
 
 #pragma thumb on
 
-// non-matching: frame, order: the add of the source base at +0x58c: sp #12 and offsets #52 to #58 vs sp #60 and offsets
-// #4 to #10; the base of the four halfword loads of the copy of d.mUnk_30 vs the address of d.mUnk_30
 s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
     Vec3 v;
-    Unk02003260D d;
+    Unk0209cfd4C d;
+    Unk02003260E e;
     switch (a->mUnk_34[a->mUnk_28--]) {
         case 0: {
             Unk02003260A *o = func_02003758(data_020f1884, a->mUnk_34[a->mUnk_28--]);
@@ -160,16 +159,17 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
             v = func_0209b054(data_020f475c, a->mUnk_34[a->mUnk_28--]);
             d.mUnk_04 = 2;
             d.mUnk_08 = 2;
-            func_020d93b4(&d.mUnk_30, 12);
-            d.mUnk_0c = d.mUnk_30;
+            func_020d93b4(&e, 12);
+            d.mUnk_0c = e;
             d.mUnk_00 = -1;
             d.mUnk_28 = a->mUnk_34[a->mUnk_28--];
             d.mUnk_2a = -1;
             d.mUnk_2c = -1;
             d.mUnk_18 = v;
             d.mUnk_24 = 0;
-            Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884)) UnkStruct_02012c6c(
-                &d, (Unk02003260C *) func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0)->mUnk_2f8);
+            Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884))
+                UnkStruct_02012c6c((Unk02003260D *) &d,
+                                   (Unk02003260C *) func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0)->mUnk_2f8);
             a->mUnk_34[++a->mUnk_28] = func_02003810(data_020f1884, (s32) o);
             break;
         }

@@ -26,9 +26,13 @@ struct Unk02035760A {
     Vec3 m;
 };
 
-// non-matching: size, frame: case 1 loop and stack slots, d kept in r6 vs d in [sp,#0] with y, z of k in r6, r7; loop
-// at +0x60a i in r1 with 40 loaded inside vs i in r3 with 40 hoisted; size 0x7d8 vs 0x7dc; 236 words differ (first
-// +0x1da)
+static inline int func_02035760_inline(UnkStruct_020346f0 *a, const Vec3 &b) {
+    Vec3 g = b;
+    return func_0204119c(a, &g);
+}
+
+// non-matching: size, frame: case 1 stack slots: the second Vec3 copy an ldmia from k at sp+4 vs three member stores
+// from r7 and two spill words at sp+0, sp+4 with k at sp+12; size 0x7d8 vs 0x7dc; 181 words differ (first +0x1dc)
 void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
     Unk02035760A k;
     Unk02035760A k2;
@@ -37,7 +41,6 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
     Unk02035760A l;
     Vec3 f;
     Vec3 g;
-    Vec3 h;
     int c;
     int d;
     int e;
@@ -112,8 +115,7 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
                 k = *(Unk02035760A *) q;
                 g = k.m;
                 c = func_020414c8(a, &g);
-                h = k.m;
-                if (func_0204119c(a, &h) > 0x2000) {
+                if (func_02035760_inline(a, k.m) > 0x2000) {
                     func_0203a91c(a, b, 1000, c);
                 }
                 if (a->vfunc_76()->y > 0x2000) {

@@ -22,8 +22,14 @@ static inline Vec3 func_020209b0_inline() {
     return u;
 }
 
-// non-matching: frame, order: the Vec3 holding the inline call result at sp+136 vs sp+112, the zero Vec3 in the
-// inline at sp+112 vs sp+136; 9 words differ (first +0x44)
+static inline void func_020209b0_inline2(Vec3 *o, Vec3 *s) {
+    Vec3 y;
+    y.x = s->x;
+    y.y = s->y;
+    y.z = s->z;
+    func_020b144c(o, &y);
+}
+
 s32 func_020209b0(CaptureLine *a) {
     s32 f;
     s32 g;
@@ -34,7 +40,6 @@ s32 func_020209b0(CaptureLine *a) {
     Vec3 t;
     Vec3 w;
     Vec3 v;
-    Vec3 y2;
     Unk0206a318C m;
     UnkStruct_020346f0 *c;
     s32 h;
@@ -98,26 +103,17 @@ s32 func_020209b0(CaptureLine *a) {
                     if (a->mUnk_4c9c == 0 && c->mUnk_668 == 0) {
                         if (a->mUnk_4c94 == 0) {
                             func_020b144c(&a->mUnk_4ca0, &r);
-                            s = c->vfunc_80();
-                            Vec3 y;
-                            y.x = s->x;
-                            y.y = s->y;
-                            y.z = s->z;
-                            func_020b144c(&a->mUnk_4cac, &y);
+                            func_020209b0_inline2(&a->mUnk_4cac, c->vfunc_80());
                         }
                         if (c->mUnk_2be == 2) {
                             h = c->mUnk_6a0 / 10;
                             if (a->mUnk_4c94 < h) {
                                 func_020b144c(&a->mUnk_4ca0, &r);
-                                s = c->vfunc_80();
-                                y2.x = s->x;
-                                y2.y = s->y;
-                                y2.z = s->z;
-                                func_020b144c(&a->mUnk_4cac, &y2);
+                                func_020209b0_inline2(&a->mUnk_4cac, c->vfunc_80());
                                 a->mUnk_4c94 = h;
                             }
-                            f = 1;
                         }
+                        f = 1;
                     }
                 }
             }

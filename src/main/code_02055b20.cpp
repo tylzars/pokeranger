@@ -8,7 +8,7 @@
 #pragma thumb off
 
 // non-matching: frame, regs, order: case 7 e, g, h in r6, r2, r1 vs r4, r3, r2 and n loaded after the f/h swap vs
-// before it; case 8 counter and pointer in r1, r0 vs fp, r1; 59 words differ (first +0x1b0)
+// before it; case 8 counter and pointer in r1, r0 vs fp, r1; 36 words differ (first +0x218)
 s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
     s32 r = 0;
     s32 i;
@@ -105,7 +105,7 @@ s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
                         m -= n;
                         x = a->mUnk_2e * (g - m + 1);
                         v = a->mUnk_1c - n + 1;
-                        for (u = 0; u < o; u++) {
+                        for (u = 0; u < (u32) o; u++) {
                             w = a->mUnk_2e * (k + (l + u << 4));
                             y = a->mUnk_28 + w;
                             MI_CpuCopy8(a->mUnk_08 + a->mUnk_2e * (v * (f + u) + m), y, x);

@@ -8,6 +8,7 @@ struct Unk020f4fb4;
 struct Unk0201fb7c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
+    ~Unk0201fb7c() {}
 };
 
 extern Unk020b63a0C data_020f191c;

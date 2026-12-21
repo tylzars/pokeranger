@@ -336,20 +336,29 @@ s32 func_01ff90a0(Unk020075cc *a) {
     return 0;
 }
 
-// non-matching: size, frame: push {r4-sl, lr} vs push {r4-r9, lr}; sub sp #160 vs #220; the mov at +0x8: r4 vs r5; the
-// ldr at +0x3c: sl vs r4; 60 bytes larger
+enum Unk01ff91f0B { Unk01ff91f0B_0, Unk01ff91f0B_1 };
+
+static inline s32 func_01ff91f0_inline(Unk02058450E *a, Vec3 *b) {
+    s32 r = func_02058540(a, b, 0x80000033);
+    if ((r & 0x80000000) == 0) {
+        r = 0;
+    }
+    return r;
+}
+
+// non-matching: frame, regs, order: ldr r8, [sp, #204] and ldr r7, [sp, #208] at +0x39c vs ldr r8, [sp, #172] before
+// them and ldr r7, [sp, #204]; the stores at +0x3b4 to +0x3c4 use r8, r7, r3, r2 vs r7, r3, r2, r8; 9 words differ
+// (first +0x39c)
 Vec3 func_01ff91f0(Unk02003260A *b) {
     Vec3 v;
     Vec3 w;
     Vec3 x;
     Vec3 y;
     Vec3 z;
-    Vec3 t;
-    Vec3 u;
     s32 r;
     s32 m;
-    s32 f;
-    s32 e;
+    Unk01ff91f0B e;
+    Unk01ff91f0B f;
     ZSortCamera *p;
     s32 v1;
     s32 v2;
@@ -364,27 +373,26 @@ Vec3 func_01ff91f0(Unk02003260A *b) {
         func_020b12fc(&w, r);
     }
     if (b->mUnk_750 == 4) {
-        k = 0;
         h = ((Unk02003260C *) b->mUnk_2f8)->mUnk_1a68;
-        if (h != 0) {
-            k = h->mUnk_16 != 0;
-        }
+        k = h != 0 ? h->mUnk_16 != 0 : 0;
         if (k != 0) {
             p = data_020f18c8->vfunc_94(b->mUnk_558);
             if (b->mUnk_7fc == 0) {
-                t = func_02053dd0((u8 *) p, (Unk02003260C *) b->mUnk_2f8);
+                Unk02053e88A t = func_02053dd0((u8 *) p, (Unk02003260C *) b->mUnk_2f8);
                 b->mUnk_7f0 = t.x;
                 b->mUnk_7f4 = t.y;
                 b->mUnk_7f8 = t.z;
             }
-            t = func_02053dd0((u8 *) p, (Unk02003260C *) b->mUnk_2f8);
+            Unk02053e88A t = func_02053dd0((u8 *) p, (Unk02003260C *) b->mUnk_2f8);
             w.z = 0;
             w.y = 0;
             w.x = 0;
             v1 = t.x;
             v2 = t.y;
             v3 = t.z;
-            u = func_02053e88(p);
+            Vec3 u;
+            Unk02053e88A e = func_02053e88(p);
+            u = e;
             func_020b144c(&v, &u);
             b->mUnk_7f0 = v1;
             b->mUnk_7f4 = v2;
@@ -393,19 +401,19 @@ Vec3 func_01ff91f0(Unk02003260A *b) {
         }
     }
     if ((b->mUnk_464 == 0 || (b->mUnk_418 & 0x40000) != 0) && b->mUnk_48c == 1) {
-        t = func_02057314((Unk02058450E *) &b->mUnk_2fc, b->vfunc_130(), b->mUnk_600);
+        Unk02053e88A t = func_02057314((Unk02058450E *) &b->mUnk_2fc, b->vfunc_130(), b->mUnk_600);
         x = t;
         m = VEC_Mag(&x);
-        e = 0;
-        f = 0;
+        e = Unk01ff91f0B_0;
+        f = Unk01ff91f0B_0;
         if (m > 0) {
-            if (func_02058540(&b->mUnk_2fc, &v, 0x80000033) & 0x80000000) {
-                f = 1;
+            if (func_01ff91f0_inline((Unk02058450E *) &b->mUnk_2fc, &v) & 0x80000000) {
+                f = Unk01ff91f0B_1;
             }
         }
         if (f != 0) {
             if (func_02057214((Unk02058450E *) &b->mUnk_2fc, &v) != 0) {
-                e = 1;
+                e = Unk01ff91f0B_1;
             }
         }
         if (e != 0) {
@@ -426,10 +434,14 @@ Vec3 func_01ff91f0(Unk02003260A *b) {
                         r = -r;
                     }
                     func_020b12fc(&y, r);
+                    Vec3 u;
+                    Vec3 t;
                     t = w;
                     u = *func_020b141c(&t, &y);
                     func_020b144c(&y, &u);
                 }
+                Vec3 u;
+                Vec3 t;
                 t = y;
                 u = *func_020b1434(&t, &x);
                 func_020b144c(&w, &u);
@@ -442,25 +454,28 @@ Vec3 func_01ff91f0(Unk02003260A *b) {
         v.y = 0;
     }
     if (b->mUnk_2f8 != 0) {
-        t = func_0205683c(&b->mUnk_2f8);
+        const Vec3 &t = func_0205683c(&b->mUnk_2f8);
         v1 = t.x;
         v2 = t.y;
         v3 = t.z;
+        Vec3 a1;
+        Vec3 u;
         u = func_02056824(&b->mUnk_2f8);
-        x = u;
-        y.x = v1;
-        y.y = v2;
-        y.z = v3;
-        z = *func_020b1434(&y, &x);
+        a1.x = v1;
+        a1.y = v2;
+        a1.z = v3;
+        Vec3 *q = func_020b1434(&a1, &u);
+        s32 g = q->x;
+        s32 h = q->z;
         if (v.x < v1) {
             v.x = v1;
-        } else if (v.x > z.x - 1) {
-            v.x = z.x - 1;
+        } else if (v.x > g - 1) {
+            v.x = g - 1;
         }
         if (v.z < v3) {
             v.z = v3;
-        } else if (v.z > z.z - 1) {
-            v.z = z.z - 1;
+        } else if (v.z > h - 1) {
+            v.z = h - 1;
         }
     }
     return v;

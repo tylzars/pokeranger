@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-s32 func_02090bfc(void) {
+s32 func_02090bfc(void *a) {
     return 16;
 }

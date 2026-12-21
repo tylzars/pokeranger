@@ -97,7 +97,8 @@ inline void func_0200dd70_inline(Vec3 *q, UnkStruct_02007bc4 *a) {
 s32 func_0200dd70(UnkStruct_02007bc4 *a, s32 *b) {
     if (a->mUnk_7fc != 0) {
         Vec3 q;
-        q = func_02053dd0((u8 *) data_020f18c8->vfunc_94(a->mUnk_558), (Unk02003260C *) a->mUnk_2f8);
+        const Vec3 &r = func_02053dd0((u8 *) data_020f18c8->vfunc_94(a->mUnk_558), (Unk02003260C *) a->mUnk_2f8);
+        q = r;
         func_0200dd70_inline(&q, a);
         if (func_020b126c(&q) > 0) {
             q.y = 0;

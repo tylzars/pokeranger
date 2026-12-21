@@ -357,13 +357,12 @@ void func_02023c5c(CaptureLine *a, s32 b, s32 c) {
     }
 }
 
-// non-matching: size, frame: the +0x1a10/+0x19ec reads, the three-word copy and the two table loads are in other order
-// and registers; 0x110 bytes smaller
+// non-matching: size, frame: the pair copy chain through sp+0x5c .. +0x44 absent and a word copy of the Vec3 at +0x9c
+// vs the chain and an ldm / stm copy; the table address stores at +0xf8 .. +0x110 vs +0x104 .. +0x13c; 0x48c bytes vs
+// 0x4fc bytes, 189 words differ (first +0x4)
 void func_02023760(CaptureLine *a) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        Unk02022808H *e = &a->mUnk_ddd8[i];
-        Unk020655e0C *p = &e->mUnk_20;
         Vec3 *v1;
         Vec3 v2;
         Vec3 v3;
@@ -373,10 +372,10 @@ void func_02023760(CaptureLine *a) {
         s32 r7;
         s32 r6;
         s32 r4;
-        if (func_0206efd8(p) == 0) {
+        if (func_0206efd8(&a->mUnk_ddd8[i].mUnk_20) == 0) {
             continue;
         }
-        v1 = func_0206ebb0(p);
+        v1 = func_0206ebb0(&a->mUnk_ddd8[i].mUnk_20);
         if (v1 == 0) {
             continue;
         }
@@ -390,13 +389,13 @@ void func_02023760(CaptureLine *a) {
             v5 = (((v2.z - *(s32 *) (q + 0x1a18)) - *(s32 *) (q + 0x19f4)) >> 9) -
                  ((v2.y - *(s32 *) (q + 0x1a14) - *(s32 *) (q + 0x19f0)) >> 9) + 0x60;
         }
-        r8 = e->mUnk_00;
-        r7 = e->mUnk_04;
-        r6 = e->mUnk_08;
-        r4 = e->mUnk_14;
-        v3.x = func_0206ea58(p);
-        v3.y = func_0206e9e0(p);
-        v3.z = func_0206e968(p);
+        r8 = a->mUnk_ddd8[i].mUnk_00;
+        r7 = a->mUnk_ddd8[i].mUnk_04;
+        r6 = a->mUnk_ddd8[i].mUnk_08;
+        r4 = a->mUnk_ddd8[i].mUnk_14;
+        v3.x = func_0206ea58(&a->mUnk_ddd8[i].mUnk_20);
+        v3.y = func_0206e9e0(&a->mUnk_ddd8[i].mUnk_20);
+        v3.z = func_0206e968(&a->mUnk_ddd8[i].mUnk_20);
         switch (r8) {
             case 0:
                 r4 = (v4 < 0x80) ? -0x1922 : 0x1922;
@@ -418,7 +417,7 @@ void func_02023760(CaptureLine *a) {
                 r6 -= 0x100;
                 if (v2.y <= 0) {
                     v2.y = 0;
-                    if (e->mUnk_0c == 0) {
+                    if (a->mUnk_ddd8[i].mUnk_0c == 0) {
                         r6 = (-r6 * 0xb2f) >> 12;
                     } else {
                         r4 = 7;
@@ -451,24 +450,25 @@ void func_02023760(CaptureLine *a) {
                 }
                 v2.y += r6;
                 if (v2.y > 0x18000) {
-                    if (e->mUnk_0c) {
-                        func_020273bc(a, e->mUnk_0c, e->mUnk_10, 0);
-                        func_02007818(&e->mUnk_18);
+                    if (a->mUnk_ddd8[i].mUnk_0c) {
+                        func_020273bc(a, a->mUnk_ddd8[i].mUnk_0c, a->mUnk_ddd8[i].mUnk_10, 0);
+                        func_02007818(&a->mUnk_ddd8[i].mUnk_18);
                     }
-                    func_0206b4ac((Unk0206b4ac *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0), (Unk0206b4acB *) p);
-                    p->mUnk_00 = 0;
-                    e->mUnk_20.mUnk_04 = 0;
+                    func_0206b4ac((Unk0206b4ac *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0),
+                                  (Unk0206b4acB *) &a->mUnk_ddd8[i].mUnk_20);
+                    a->mUnk_ddd8[i].mUnk_20.mUnk_00 = 0;
+                    a->mUnk_ddd8[i].mUnk_20.mUnk_04 = 0;
                 }
                 break;
             }
         }
-        if (func_0206efd8(p)) {
-            e->mUnk_00 = r8;
-            e->mUnk_04 = r7;
-            e->mUnk_08 = r6;
-            e->mUnk_14 = r4;
-            func_0206ec18(p, &v2);
-            func_0206ead0(p, &v3);
+        if (func_0206efd8(&a->mUnk_ddd8[i].mUnk_20)) {
+            a->mUnk_ddd8[i].mUnk_00 = r8;
+            a->mUnk_ddd8[i].mUnk_04 = r7;
+            a->mUnk_ddd8[i].mUnk_08 = r6;
+            a->mUnk_ddd8[i].mUnk_14 = r4;
+            func_0206ec18(&a->mUnk_ddd8[i].mUnk_20, &v2);
+            func_0206ead0(&a->mUnk_ddd8[i].mUnk_20, &v3);
         }
     }
 }

@@ -249,28 +249,28 @@ s32 func_ov002_020fc3a8(Unk020fb90c *a) {
     return r;
 }
 
-// non-matching: pool, regs, order: adds r2, r1, r0 at +0x4a vs adds r3, r1, r0; adds r3, r2, r1 at +0x52 vs adds r3,
-// r3, r1 after ldr r2, [sp, #20]; at +0x9e the pool load of the base before the ldrb of the field and the muls vs ldrb
-// and muls first; 9 words differ (first +0x48)
+static inline Unk02017a30 *func_ov002_020fc264_inline(s32 n) {
+    return &data_020f18ac->mUnk_60dc[n];
+}
+
+// non-matching: regs, sched: adds r2, r1, r0 at +0x4a vs adds r3, r1, r0; adds r3, r2, r1 at +0x52 before ldr r2, [sp,
+// #20] vs adds r3, r3, r1 after muls r7, r0; 4 words differ (first +0x48)
 s32 func_ov002_020fc264(Unk020fb90c *a, s32 *b, s32 c) {
     s32 n = 0;
     s32 i;
-    s32 z0;
     s32 z1;
     s32 v1[24];
     UnkStruct_02007bc4 *o;
     Unk02017a30 *m;
-    Unk02017a30 *g;
     Unk02017a30 *h;
     if (func_020176e4(&data_020f18ac->mUnk_60dc[a->mUnk_0c]) != 0) {
-        z0 = 0;
         z1 = 0;
         for (i = 0; h = &data_020f18ac->mUnk_60dc[a->mUnk_0c], (u32) i < h->mUnk_20; i++) {
             o = func_02017b74(h, i);
             if (o != 0) {
                 if (o->vfunc_08() == 4) {
-                    g = &data_020f18ac->mUnk_60dc[a->mUnk_0c];
-                    s32 f = z0;
+                    Unk02017a30 *g = &data_020f18ac->mUnk_60dc[a->mUnk_0c];
+                    s32 f = 0;
                     if (g->mUnk_24[i].mUnk_00 == 1) {
                         if (g->mUnk_24[i].mUnk_34.mUnk_30 != 0) {
                             f = 1;
@@ -279,9 +279,9 @@ s32 func_ov002_020fc264(Unk020fb90c *a, s32 *b, s32 c) {
                     if (f != 0) {
                         func_ov002_02108994(a->mUnk_0c, *func_02017b34(g)->vfunc_130(), 1, z1);
                     } else if (func_ov002_0210a7d4(o) != 0) {
-                        m = &data_020f18ac->mUnk_60dc[a->mUnk_0c];
-                        if (m->mUnk_24[i].mUnk_31 != 0) {
-                            func_02017c34(&m->mUnk_24[i], &m->mUnk_04);
+                        if (func_ov002_020fc264_inline(a->mUnk_0c)->mUnk_24[i].mUnk_31 != 0) {
+                            func_02017c34(&func_ov002_020fc264_inline(a->mUnk_0c)->mUnk_24[i],
+                                          &func_ov002_020fc264_inline(a->mUnk_0c)->mUnk_04);
                         } else {
                             if (o->vfunc_d4() != 0) {
                                 o->vfunc_d0();

@@ -276,8 +276,6 @@ extern "C" s32 func_01ffbab0(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
     return g;
 }
 
-// non-matching: size, frame: the add at +0x8: sp+4 vs sp+8; mov at +0x30: r6 vs r7; mov sl, fp at +0x54 vs str r0, [sp]
-// and ldr r5, [sp]; str r0, [sp] at +0x60 vs str r0, [sp, #4]; 4 bytes smaller
 extern "C" s32 func_01ffbe68(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
     Unk02058450E *a = (Unk02058450E *) p;
     Vec3 e = *b;
@@ -286,6 +284,7 @@ extern "C" s32 func_01ffbe68(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
     Vec3 m;
     Vec3 o;
     Vec3 q;
+    s32 r;
     s32 h;
     s32 g;
     s32 i;
@@ -293,6 +292,7 @@ extern "C" s32 func_01ffbe68(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
     s32 k;
     s32 n;
     f = *c;
+    r = f.y;
     g = 0;
     if (func_020587ec(a) != 0) {
         k = g;
@@ -315,8 +315,7 @@ extern "C" s32 func_01ffbe68(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
             }
             Vec3 p4 = a->mUnk_18;
             e = p4;
-            Unk01ffc46cA p5;
-            p5 = func_01ffc46c(a);
+            Unk01ffc46cA p5 = func_01ffc46c(a);
             l = p5;
             Vec3 p6 = a->mUnk_30;
             m = p6;
@@ -372,13 +371,13 @@ extern "C" s32 func_01ffbe68(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
                 p18 = e;
                 p17 = *func_020b1434(&p18, &p19);
                 func_020b144c(&f, &p17);
+                k = 1;
             }
-            k = 1;
             h++;
         }
         func_020587e8(a);
     }
-    f.y = c->y;
+    f.y = r;
     *d = f;
     return g;
 }

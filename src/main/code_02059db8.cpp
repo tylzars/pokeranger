@@ -8,8 +8,18 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: sub sp #196 vs #188; ldrh r0 at +0xea vs ldrh r6; str to sp+48 at +0xec vs str to sp+52 at
-// +0xf0; movs r3, #0 at +0xf2 vs no movs; the result of the range test in r3 at +0x16c vs r1; 4 bytes larger
+static inline s32 func_02059db8_inline2(Unk02040018E *c, s32 n, s32 m) {
+    if (c != 0) {
+        Vec3 v = c->mUnk_19ec;
+        v.x += n << 9;
+        v.y = 0;
+        v.z += m << 9;
+        return func_02059db8_inline_b(c, v.x, v.y, v.z);
+    }
+    return 0;
+}
+// non-matching: frame, pool, regs, order: the ldrh at +0xea: r0 vs r6; the str at +0xec: sp+48 vs sp+52; the Vec3 copy
+// at +0xfa: pointer in r6 vs r3; 129 words differ (first +0xec)
 void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e) {
     Unk02059db8B *p;
     Unk02003260A *r;
@@ -70,17 +80,7 @@ void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e
             return;
         }
         if (d == 0 && e == 0) {
-            u16 m = a->mUnk_04->mUnk_0e;
-            u16 n = a->mUnk_04->mUnk_0c;
-            s32 t = 0;
-            if (c != 0) {
-                Vec3 v = c->mUnk_19ec;
-                v.x += n << 9;
-                v.y = 0;
-                v.z += m << 9;
-                t = func_02059db8_inline_b(c, v.x, v.y, v.z);
-            }
-            if (t != 0) {
+            if (func_02059db8_inline2(c, a->mUnk_04->mUnk_0c, a->mUnk_04->mUnk_0e) != 0) {
                 return;
             }
         }

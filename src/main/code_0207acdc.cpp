@@ -33,16 +33,40 @@ static inline void func_0207acdc_inline(Unk02096248 *a, u8 *p, u32 o) {
     func_02096610(a, 19, 2, (u32 *) (p + o));
 }
 
-static inline Unk020f4fd0 *func_0207acdc_inline2() {
+static inline Unk02096248B *func_0207acdc_inline3(UnkStruct_020e89dc *e) {
     FSFile f;
     u32 n;
-    s32 s;
     const u8 *u;
+    s32 s;
+    Unk02096248B *r = func_020b2118(12);
+    if (r != 0) {
+        u8 a = e->mUnk_0d;
+        s = e->mUnk_08;
+        u = e->mUnk_04;
+        r->mUnk_08 = e->mUnk_0c;
+        r->mUnk_09 = a;
+        func_020b46d8(&f, u);
+        n = func_020b4554(&f);
+        r->mUnk_00 = (u8 *) func_020b20e8(n);
+        func_020b44a0(&f, r->mUnk_00, 0);
+        DC_FlushRange(r->mUnk_00, n);
+        func_020b45b8(&f, (u8 *) s);
+        n = func_020b4554(&f);
+        r->mUnk_04 = (u8 *) func_020b20e8(n);
+        func_020b44a0(&f, r->mUnk_04, 0);
+        DC_FlushRange(r->mUnk_04, n);
+        if ((f.mStat & 0x10) != 0 ? 1 : 0) {
+            FS_CloseFile(&f);
+        }
+    }
+    return r;
+}
+
+static inline Unk020f4fd0 *func_0207acdc_inline2() {
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     s32 i;
-    Unk02096248B *r;
     g = data_020f4fd0;
     if (g->mUnk_00 == 0) {
         e = data_020e89dc;
@@ -53,34 +77,18 @@ static inline Unk020f4fd0 *func_0207acdc_inline2() {
                 break;
             }
         }
-        r = func_020b2118(12);
-        if (r != 0) {
-            u8 a = e->mUnk_0d;
-            s = e->mUnk_08;
-            u = e->mUnk_04;
-            r->mUnk_08 = e->mUnk_0c;
-            r->mUnk_09 = a;
-            func_020b46d8(&f, u);
-            n = func_020b4554(&f);
-            r->mUnk_00 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_00, 0);
-            DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
-            n = func_020b4554(&f);
-            r->mUnk_04 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_04, 0);
-            DC_FlushRange(r->mUnk_04, n);
-            if ((f.mStat & 0x10) != 0 ? 1 : 0) {
-                FS_CloseFile(&f);
-            }
-        }
-        g->mUnk_00 = r;
+        g->mUnk_00 = func_0207acdc_inline3(e);
     }
     return g;
 }
 
-// non-matching: size, frame: ldrh from sp+124 plus str to [sp, #32] at +0x18c vs ldrh [r0, #10] at the use; the zero
-// stores at +0x18: [sp, #80] vs [sp, #72]; copy destination add r2, sp, #124 vs #120; 4 bytes smaller
+static inline s32 func_0207acdc_inline4(u16 *w, s32 v) {
+    s32 t = func_02090248(0, w, 0xd4007e, 0);
+    t = func_020901d4(t, w, v, 3, 1, 0);
+    t = func_02090248(t, w, 0xd40071, 0);
+    return t;
+}
+
 void MenuFile::func_0207acdc() {
     Unk020f4fd0 *g;
     u16 *p;
@@ -91,8 +99,6 @@ void MenuFile::func_0207acdc() {
     s32 t;
     u16 v1;
     u16 v;
-    Unk0207e554C c;
-    Unk0207e554B d;
     u16 *w;
     u32 q;
     w = (u16 *) func_020b20e8(200);
@@ -111,10 +117,9 @@ void MenuFile::func_0207acdc() {
         v1 = mUnk_7fca[mUnk_81a0 + i];
         if (v1 != 0) {
             if (mUnk_8178 < 11) {
-                Unk0207e554C c2 = mUnk_7150.mUnk_04[v1];
-                c = c2;
+                Unk0207e554C c = mUnk_7150.mUnk_04[v1];
                 if (v1 != 0) {
-                    t = func_02090248(func_020901d4(func_02090248(0, w, 0xd4007e, 0), w, v1, 3, 1, 0), w, 0xd40071, 0);
+                    t = func_0207acdc_inline4(w, v1);
                     if (func_0207a018(v1) != 0 || func_02079fbc(v1) != 0) {
                         if (c.mUnk_02 == 213) {
                             p = func_02098000(data_020f474c, c.mUnk_02, mUnk_81ac);
@@ -129,7 +134,7 @@ void MenuFile::func_0207acdc() {
                     func_0209026c(0, w, data_020e8548, 1);
                 }
             } else {
-                d = mUnk_7150.mUnk_08[v1];
+                Unk0207e554B d = mUnk_7150.mUnk_08[v1];
                 if (v1 != 0) {
                     t = func_02090248(func_020901d4(0, w, v1, 2, 1, 0), w, 0xd40071, 0);
                     p = func_02097f74(data_020f474c, 1, data_020f4734->mUnk_04[d.mUnk_00].mUnk_04);
@@ -148,8 +153,8 @@ void MenuFile::func_0207acdc() {
         func_020965c8(&mUnk_3f90, o);
         DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
         v = mUnk_3f90.mUnk_08;
-        q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_6fec));
-        func_020b6674(data_020f5008, 64, (s32) mUnk_3f90.mUnk_04, (a << 5) + q, v);
+        q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_6fec)) + (a << 5);
+        func_020b6674(data_020f5008, 64, (s32) mUnk_3f90.mUnk_04, q, v);
         a += 38;
         b += 38;
     }

@@ -62,16 +62,14 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
     const u8 *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
-    UnkStruct_020e89dc *h;
     s32 i;
     Unk02096248B *r;
     g = data_020f4fd0;
     if (g->mUnk_00 == 0) {
         e = data_ov008_020fcfac;
         for (i = 0; i < 1; i++) {
-            h = &data_ov008_020fcfac[i];
-            if (h->mUnk_00 == 0) {
-                e = h;
+            if (data_ov008_020fcfac[i].mUnk_00 == 0) {
+                e = &data_ov008_020fcfac[i];
                 break;
             }
         }
@@ -101,7 +99,8 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
     return g;
 }
 
-// non-matching: size: the local at fp+104 vs fp+92; the local at fp+108 vs fp+96; 0xdf0 bytes vs 0xda4
+// non-matching: size: the local at fp+108 vs fp+96; the local at fp+104 vs fp+92; 16 stores to fp+16..fp+96 vs 14
+// stores to fp+16..fp+88; 0xdf0 bytes vs 0xda4; 331 words differ (first +0x150)
 ModeStaffroll::ModeStaffroll() {
     Unk020fc4f4G m[3];
     u32 *r7;

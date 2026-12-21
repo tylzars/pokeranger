@@ -77,79 +77,80 @@ void func_ov000_02100910(Unk02101820B *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32
     reg_G3_VTX_XY = w | v;
 }
 
-// non-matching: frame, pool, regs, order: the or chain after the shifts at +0x2e to +0x4a and again at +0x23e ends in
-// r2 and stores r2 vs ends in r3 and stores r3; at +0xce movs r1, #0 and lsls r1, r1, #16 before lsrs r4, r0, #16 vs
-// lsrs r1, r0, #16 first, then movs r0, #0 and lsls r4, r0, #16; the stores to sp+56, sp+60 and sp+64 in that order vs
-// sp+60, sp+56 and sp+64; the multiply by 5 at +0x12c: ldr r1,[sp,#16] / movs r0,#5 / muls r1,r0 vs ldr r0,[sp,#16] /
-// movs r1,#5 / muls r0,r1; the 64-bit product operands at +0x134 and +0x168: result in r2 and r4 in r0 vs result in r0
-// and r4 in r2; the stores at +0x1e4 to +0x1f8 hold the second product in r4 and r0 vs r0 and r4; ldr r1, [pc, #556] at
-// +0xe2 vs ldr r1, [pc, #548]
+static inline s32 func_ov000_021005d0_inline(Unk020b2bfc *r, u32 n) {
+    u32 a;
+    r->mUnk_04 *= 0x5d588b65;
+    a = r->mUnk_04;
+    r->mUnk_04 *= 0x5d588b65;
+    return ((u64) ((a & 0xffff0000) | (r->mUnk_04 >> 16)) * n) >> 32;
+}
+
 void func_ov000_021005d0(Unk020fdb7cB *a, s32 b) {
-    Unk020b2bfc m;
-    s32 v;
-    Vec3 c;
-    Vec3 d;
-    Vec3 e;
-    s32 f;
-    s32 g;
-    s32 h;
+    Unk020b2bfc r;
+    s32 q;
+    s32 n;
+    s32 k;
     u32 i;
+    s32 x;
+    s32 w;
+    s32 y;
+    s32 z;
+    s32 c;
+    Vec3 u;
+    Vec3 v;
+    Vec3 p;
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     func_ov000_020ffee4_inline(&a->mUnk_1c, 0x200f0000);
     reg_G3_POLYGON_ATTR = 0x021f00c0;
-    f = _s32_div_f((b + 0x12c) * ((b + 0x12c) * (b + 0x12c)), 0x493e0);
-    g = _s32_div_f(f - 250, 50);
-    i = func_ov000_02100500_inline(g, data_ov000_0210179c);
-    h = _s32_div_f(f, 50);
-    for (; i <= h; i++) {
-        s32 n = i * 130 + 0x10e1;
-        m.mUnk_00 = n;
-        m.mUnk_04 = n;
-        func_020d93b4(&e, 12);
-        m.mUnk_04 *= 0x5d588b65;
-        u32 o = m.mUnk_04;
-        m.mUnk_04 *= 0x5d588b65;
-        u32 p = ((o & 0xffff0000) | (m.mUnk_04 >> 16)) >> 16;
-        c.x = func_ov000_02100f84(p);
-        c.y = func_ov000_02100f6c(p);
-        c.z = func_020b2bd4(&m, 0x1000) - 0x800;
-        VEC_Normalize(&c, &c);
-        d.x = 0;
-        d.y = 0;
-        d.z = 0x1000;
-        VEC_CrossProduct(&c, &d, &d);
-        VEC_Normalize(&d, &d);
-        u32 q = _u32_div_f((f - i * 50) << 12, 0x12c);
-        s32 r = (0x1000 - q) << 8;
-        q *= 5;
-        VEC_MultAdd((s32) (((s64) func_ov000_02100f84(q) * r + 0x800) >> 12), &c, &e, &e);
-        VEC_MultAdd((s32) (((s64) func_ov000_02100f6c(q) * r + 0x800) >> 12), &d, &e, &e);
-        s32 s;
-        if (r < 100000) {
-            s = func_ov000_02100f6c(_s32_div_f(r << 14, 100000));
+    x = (b + 300) * (b + 300) * (b + 300) / 0x493e0;
+    y = (x - 250) / 50;
+    i = func_ov000_02100500_inline(y, data_ov000_0210179c);
+    z = x / 50;
+    for (; i <= z; i++) {
+        r.mUnk_00 = i * 130 + 0x10e1;
+        r.mUnk_04 = i * 130 + 0x10e1;
+        func_020d93b4(&p, 12);
+        n = func_ov000_021005d0_inline(&r, 0x10000);
+        u.x = func_ov000_02100f84(n);
+        u.y = func_ov000_02100f6c(n);
+        u.z = func_020b2bd4(&r, 0x1000) - 0x800;
+        VEC_Normalize(&u, &u);
+        v.y = 0;
+        v.x = 0;
+        v.z = 0x1000;
+        VEC_CrossProduct(&u, &v, &v);
+        VEC_Normalize(&v, &v);
+        q = (u32) (x - i * 50 << 12) / 300;
+        n = 0x1000 - q << 8;
+        VEC_MultAdd(func_020d8bb4(func_ov000_02100f84(q = q * 5), n) + 0x800 >> 12, &u, &p, &p);
+        VEC_MultAdd(func_020d8bb4(func_ov000_02100f6c(q), n) + 0x800 >> 12, &v, &p, &p);
+        if (n < 100000) {
+            n = func_ov000_02100f6c((n << 14) / 100000);
         } else {
-            s = 0x1000;
+            n = 0x1000;
         }
-        func_ov000_02100500(a, func_020b2bd4(&m, 4), e.x, e.y, _s32_div_f(e.z, 32), s);
+        k = func_020b2bd4(&r, 4);
+        func_ov000_02100500(a, k, p.x, p.y, p.z / 32, n);
     }
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = 0x031f00c0;
-    s32 t = 0x1000 - _u32_div_f(b << 12, 0x12c);
-    s32 u = FX_Sqrt(FX_Sqrt(FX_Sqrt(FX_Sqrt(t))));
-    v = (s32) (((s64) FX_Sqrt(FX_Sqrt(t)) * u + 0x800) >> 12);
-    if (v > 0) {
-        v = func_020c1718(v);
+    w = (u32) (b << 12) / 300;
+    w = 0x1000 - w;
+    z = FX_Sqrt(FX_Sqrt(FX_Sqrt(FX_Sqrt(w))));
+    w = func_020d8bb4(FX_Sqrt(FX_Sqrt(w)), z) + 0x800 >> 12;
+    if (w > 0) {
+        w = func_020c1718(w);
     }
     func_ov000_020ffee4_inline(&a->mUnk_08, 0x200f0000);
-    v = func_ov000_020ffb78_inline(data_ov000_021017a0, v);
-    s32 w = v - 0x1000;
-    reg_G3_MTX_SCALE = _s32_div_f(w, 4);
-    reg_G3_MTX_SCALE = _s32_div_f(w, 8);
+    w = func_ov000_020ffb78_inline(data_ov000_021017a0, w);
+    c = w - 0x1000;
+    reg_G3_MTX_SCALE = c / 4;
+    reg_G3_MTX_SCALE = c / 8;
     reg_G3_MTX_SCALE = 0x1000;
     reg_G3_COLOR = 0x7fff;
     reg_G3_BEGIN_VTXS = 1;
-    func_ov000_02100b68(&a->mUnk_08, 0x80000, 0x60000, -4, v);
+    func_ov000_02100b68(&a->mUnk_08, 0x80000, 0x60000, -4, w);
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
 }
@@ -316,93 +317,92 @@ void func_ov000_020ffb78(s32 a, s16 b, s16 c) {
     reg_G3_TEXCOORD = (u16) (h << 8 >> 16) | (u16) (g << 8 >> 16) << 16;
 }
 
-static inline u64 func_ov000_020ff6f0_inline2(Unk020b2bfc *r) {
-    u32 a;
-    r->mUnk_04 *= 0x5d588b65;
-    a = r->mUnk_04;
-    r->mUnk_04 *= 0x5d588b65;
-    return (a & 0xffff0000) | (r->mUnk_04 >> 16);
-}
-
-static inline s32 func_ov000_020ff6f0_inline(Unk020b2bfc *r, u32 n) {
-    return (func_ov000_020ff6f0_inline2(r) * n) >> 32;
-}
-
-// non-matching: size, frame: 2 bytes larger; sub sp #164 vs #172; the stores of 13 at +0x1be to sp+156 and sp+160 vs
-// sp+164 and sp+168; the store of ~r4 at +0x1fc to sp+152 vs sp+160; the first loop locals at sp+36, 40 and 44 vs
-// sp+44, 48 and 52; the constant 0x5d588b65 held in r7 vs r4 in the second and third loops
+// non-matching: frame: the slot of the word stored from b*8 is sp+64 vs sp+28, the slot of the loop counter sp+28 vs
+// sp+64; 5 words differ (first +0x288)
 void func_ov000_020ff6f0(UnkStruct_021017fc *a, s32 b) {
-    Vec3 d;
-    u64 e;
-    u64 f;
-    s32 g;
-    s32 h;
+    u32 k;
+    s32 t5;
+    s32 t6;
+    s32 s40;
+    u32 v1;
+    u32 v2;
+    u32 v3;
+    s32 s56;
+    s32 s60;
+    s32 z0;
+    s32 z1;
+    s32 z2;
+    s32 t3;
+    s32 t1;
+    s32 t2;
+    s32 c1;
+    s32 c2;
+    u32 n;
+    s32 t4;
+    s32 s28;
     s32 i;
     s32 j;
-    s32 m;
-    u32 k;
-    u32 l;
-    func_ov000_020ffee4_inline(&a->mUnk_7c, 0x000f0000);
+    u32 m;
+    u32 b6;
+    func_ov000_020ffee4_inline(&a->mUnk_7c, 0xf0000);
     reg_G3_POLYGON_ATTR = 0x021f00d0;
-    d.x = 0;
-    d.y = 0;
-    d.z = 0;
+    z1 = 0;
+    z2 = 0;
+    z0 = 0;
     for (i = 0; i < 12; i++) {
         reg_G3_BEGIN_VTXS = 3;
-        j = d.x;
-        u32 p = (u16) (s16) _s32_div_f((0x60 - i * 16) << 12, 0x60) << 16;
-        u32 q = (u16) (s16) _s32_div_f((0x60 - (i + 1) * 16) << 12, 0x60) << 16;
-        for (; j < 17; j++) {
+        j = z0;
+        v1 = (u16) (s16) (((96 - i * 16) << 12) / 96) << 16;
+        v2 = (u16) (s16) (((96 - (i + 1) * 16) << 12) / 96) << 16;
+        do {
             func_ov000_020ffb78(b, j, i);
-            u32 r = (u16) (s16) _s32_div_f((j * 16 - 128) << 12, 128);
-            reg_G3_VTX_16 = r | p;
-            reg_G3_VTX_16 = d.y;
+            v3 = (u16) (s16) (((j * 16 - 128) << 12) / 128);
+            reg_G3_VTX_16 = v3 | v1;
+            reg_G3_VTX_16 = z1;
             func_ov000_020ffb78(b, j, i + 1);
-            r |= q;
-            reg_G3_VTX_16 = r;
-            reg_G3_VTX_16 = d.z;
-        }
-        reg_G3_END_VTXS = d.z;
+            v3 = v3 | v2;
+            reg_G3_VTX_16 = v3;
+            reg_G3_VTX_16 = z2;
+            j++;
+        } while (j < 17);
+        reg_G3_END_VTXS = z2;
     }
     func_ov000_020ffee4_inline(&a->mUnk_90, 0x200f0000);
-    reg_G3_POLYGON_ATTR =
-        ((_s32_div_f(func_ov000_02100f84(b * 0xfa0) + 0x1000, 2) * 12 / 0x1000) + 19 << 16) | 0x010000c0;
+    reg_G3_POLYGON_ATTR = ((func_ov000_02100f84(b * 0xfa0) + 0x1000) / 2 * 12 / 0x1000 + 19 << 16) | 0x010000c0;
     reg_G3_BEGIN_VTXS = 1;
     func_ov000_02100c84(&a->mUnk_90, 0x5e000, 0x55000, -1);
     reg_G3_END_VTXS = 0;
-    Unk020b2bfc c(13);
-    g = b * 16;
-    a->func_ov000_020ff448(0, func_ov000_02100f84(g) * 2, _s32_div_f(-func_ov000_02100f6c(g), 2), -2, 0x1000, 0x4000);
-    m = -1;
-    e = 0;
-    f = 0;
-    for (k = 0; k < 8; k++) {
-        s32 p = func_ov000_020ff6f0_inline(&c, 0x9c4);
-        s32 q = func_ov000_020ff6f0_inline(&c, 0x9c4);
-        s32 r = func_ov000_02100f6c(g);
-        s32 s = _s32_div_f(-func_ov000_02100f84(g), 2);
-        a->func_ov000_020ff448(1, q + r * 2, s + p, m, 0x1000, 0xc000);
+    Unk020b2bfc r(13);
+    s56 = b * 16;
+    c1 = func_ov000_02100f84(s56);
+    a->func_ov000_020ff448(0, c1 * 2, -func_ov000_02100f6c(s56) / 2, -2, 0x1000, 0x4000);
+    for (m = 0; m < 8; m++) {
+        t1 = func_ov000_021005d0_inline(&r, 0x9c4);
+        t2 = func_ov000_021005d0_inline(&r, 0x9c4);
+        t3 = func_ov000_02100f6c(s56);
+        t4 = -func_ov000_02100f84(s56) / 2;
+        a->func_ov000_020ff448(1, t2 + t3 * 2, t4 + t1, -1, 0x1000, 0xc000);
     }
-    h = b * 8;
+    s28 = b * 8;
     reg_G3_POLYGON_ATTR = 0x021f00c0;
-    for (l = 0; l < 32; l++) {
-        u32 p = (h + func_020b2bd4(&c, 0x8000)) & 0xfff;
-        s32 q = func_ov000_020ff6f0_inline(&c, 0x1f4000);
-        s32 r = p * 500;
-        s32 s = q + func_ov000_02100f84(r) * 2;
-        s32 t = func_ov000_020ff6f0_inline(&c, 0x1f4000);
-        s32 u = t + func_ov000_02100f6c(r) * 2;
-        a->func_ov000_020ff5d8(s, u, p, 0x1000 - func_020b2bd4(&c, 0x800));
-        s32 v = p * 800;
-        u32 w;
-        for (w = 0; w < func_020b2bd4(&c, 4); w++) {
-            s32 x = func_ov000_020ff6f0_inline2(&c) >> 26;
-            s32 y = func_ov000_020ff6f0_inline2(&c) >> 14;
-            s32 z = func_ov000_020ff6f0_inline2(&c) >> 14;
-            s32 v1 = func_ov000_02100f84(v);
-            s32 v2 = func_ov000_02100f6c(v);
-            a->func_ov000_020ff5d8(s + z - 0x20000 + v1 * 5, u + y + 0x20000 - v2 * 5, p + x - 32,
-                                   (0x1000 - func_020b2bd4(&c, 0x800)) >> 2);
+    for (k = 0; k < 32; k++) {
+        b6 = (s28 + func_020b2bd4(&r, 0x8000)) & 0xfff;
+        t1 = func_ov000_021005d0_inline(&r, 0x1f4000);
+        s60 = b6 * 500;
+        t5 = t1 + func_ov000_02100f84(s60) * 2;
+        t2 = func_ov000_021005d0_inline(&r, 0x1f4000);
+        t6 = t2 + func_ov000_02100f6c(s60) * 2;
+        a->func_ov000_020ff5d8(t5, t6, b6, 0x1000 - func_020b2bd4(&r, 0x800));
+        n = 0;
+        s40 = b6 * 800;
+        for (; n < func_020b2bd4(&r, 4); n++) {
+            t1 = func_ov000_021005d0_inline(&r, 0x40);
+            t2 = func_ov000_021005d0_inline(&r, 0x40000);
+            t3 = func_ov000_021005d0_inline(&r, 0x40000);
+            c1 = func_ov000_02100f84(s40);
+            c2 = func_ov000_02100f6c(s40);
+            a->func_ov000_020ff5d8(t5 + t3 - 0x20000 + c1 * 5, t6 + t2 - 0x20000 + c2 * 5, b6 + t1 - 32,
+                                   (0x1000 - func_020b2bd4(&r, 0x800)) >> 2);
         }
     }
 }

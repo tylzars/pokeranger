@@ -68,7 +68,7 @@ void func_02025a54(CaptureLine *a) {
 }
 
 // non-matching: regs, order: the ldrh at +0xd4 into r0 vs r2; the add of i*3072 at +0xd8 into r1 vs r3; the ldrh at
-// +0xec from [r9, #22] vs [r8, #2]; 22 words differ
+// +0xec from [r9, #22] vs [r8, #2]; 22 words differ (first +0xd0)
 void func_02025858(CaptureLine *a) {
     s32 i;
     for (i = 0; i < 5; i++) {
@@ -348,21 +348,18 @@ void func_02024d84(CaptureLine *a, Vec3 *b) {
     }
 }
 
-// non-matching: size, frame: sub sp, #52 vs #84; the values stored to sp+4, sp+12 and sp+28 and loaded back are kept in
-// registers vs loaded from the stack; the Vec3 copies are single loads and stores vs ldm/stm; the element address comes
-// from mla vs mul and add; size 0x2d0 vs 0x338; 137 words differ (first +0x4)
+// non-matching: size, frame: sub sp, #60 vs #84; the constant 76 stored at [sp, #32] vs held in fp (+0x38); the
+// mUnk_14 address in r6 and the mUnk_08 pointers in r7, fp vs r8 and r7, r6; the Vec3 t at sp+48 vs sp+32; size 0x314
+// vs 0x338; 98 words differ (first +0x38)
 void func_02024a4c(CaptureLine *a) {
     s32 i;
     s32 k[8];
     Unk020655e0B *p;
     s32 m;
     s32 v1;
-    Vec3 t;
     Vec3 o;
-    Vec3 g;
-    Vec3 z;
-    Unk02022808L *e;
     Vec3 *q;
+    Vec3 *w;
     i = 0;
     k[3] = 0;
     k[7] = 0;
@@ -372,18 +369,20 @@ void func_02024a4c(CaptureLine *a) {
     k[6] = 192;
     k[2] = 1;
     for (; i < 4; i++) {
-        e = &a->mUnk_dd60[i];
-        if (func_0206efd8(&e->mUnk_14)) {
+        if (func_0206efd8(&a->mUnk_dd60[i].mUnk_14)) {
             k[0] = k[1];
-            q = func_0206ebb0(&e->mUnk_14);
+            q = func_0206ebb0(&a->mUnk_dd60[i].mUnk_14);
             if (q) {
-                t = *q;
-                e->mUnk_04--;
-                if (e->mUnk_04 <= 0) {
+                Vec3 t = *q;
+                w = &a->mUnk_dd60[i].mUnk_08;
+                a->mUnk_dd60[i].mUnk_04--;
+                if (a->mUnk_dd60[i].mUnk_04 <= 0) {
                     k[0] = k[2];
                 } else {
-                    if (FX_Sqrt(MUL_FIXED12_NO_ROUND(e->mUnk_08.x - t.x, e->mUnk_08.x - t.x) +
-                                MUL_FIXED12_NO_ROUND(e->mUnk_08.z - t.z, e->mUnk_08.z - t.z)) < 0x800) {
+                    if (FX_Sqrt(MUL_FIXED12_NO_ROUND(w->x - t.x, w->x - t.x) +
+                                MUL_FIXED12_NO_ROUND(w->z - t.z, w->z - t.z)) < 0x800) {
+                        Vec3 z;
+                        Vec3 g;
                         if (data_020f44bc->mUnk_6f2c) {
                             g = data_020f44bc->mUnk_6f2c->mUnk_19ec;
                         } else {
@@ -395,9 +394,9 @@ void func_02024a4c(CaptureLine *a) {
                         k[5] = func_020b2bd4(&data_020f44bc->mUnk_04, k[4]);
                         m = func_020b2bd4(&data_020f44bc->mUnk_04, k[6]);
                         func_020b1468(&o, g.x + ((k[5] + 8) << 9), k[7], g.z + ((m + 3) << 9));
-                        func_020b144c(&e->mUnk_08, &o);
+                        func_020b144c(w, &o);
                     }
-                    v1 = func_020c1b28(t.x - e->mUnk_08.x, t.z - e->mUnk_08.z);
+                    v1 = func_020c1b28(t.x - w->x, t.z - w->z);
                     if (v1 >= 0) {
                         m = data_020df688[(((v1 << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
@@ -408,14 +407,15 @@ void func_02024a4c(CaptureLine *a) {
                         v1 = -v1;
                     }
                     t.z += -(data_020df688[(((v1 << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 8) >> 12;
-                    func_0206ec18(&e->mUnk_14, &t);
+                    func_0206ec18(&a->mUnk_dd60[i].mUnk_14, &t);
                 }
             }
             if (k[0] != 0) {
-                if (func_0206efd8(&e->mUnk_14)) {
-                    func_0206b4ac((Unk0206b4ac *) &data_020f44bc->mUnk_6f2c->mUnk_19b0, (Unk0206b4acB *) &e->mUnk_14);
+                if (func_0206efd8(&a->mUnk_dd60[i].mUnk_14)) {
+                    func_0206b4ac((Unk0206b4ac *) &data_020f44bc->mUnk_6f2c->mUnk_19b0,
+                                  (Unk0206b4acB *) &a->mUnk_dd60[i].mUnk_14);
                 }
-                func_020253a4_inline(&e->mUnk_14, p);
+                func_020253a4_inline(&a->mUnk_dd60[i].mUnk_14, p);
             }
         }
     }

@@ -32,9 +32,6 @@ void func_02065d68(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e) {
     }
 }
 
-// non-matching: regs, sched: ldr r1, [sp, #40] at +0x88 vs ldr r5, [sp, #40] at +0x8; mov r5, #1 and mov r4, #36 at
-// +0x20 vs mov r4, #1 and mov r1, #36 at +0x88; mov r1, r5 vs mov r1, r4 at +0x64 and +0x70; 18 words differ (first
-// +0x8)
 void func_02065e30(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     u32 i = 0;
     for (; i < 8; i++, b >>= 1) {
@@ -47,7 +44,7 @@ void func_02065e30(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
                 func_020666e4(i, t);
                 data_020f4590[i].mUnk_0c = 0;
                 data_020f4590[i].mUnk_10 = 0;
-                data_020f4590[i].mUnk_14 = e;
+                data_020f4590[i].mUnk_14 = (s32) e;
                 data_020f4590[i].mUnk_18 = d;
                 data_020f4590[i].mUnk_1c = c;
                 data_020f4590[i].mUnk_20 = f;

@@ -43,9 +43,15 @@ static inline s32 func_0201c21c_inline(u32 a) {
     return 0;
 }
 
-// non-matching: size, frame: the length n in sl and the later loop counter in r5 vs r5 and sl (+0x8d4); the counts in
-// the two element-copy sections in r6/fp/sl/r9 vs fp/r6/sl/r4 (+0xc30); the first section's count in a register vs
-// sp+4; size 0xfe4 vs 0xfe0; 233 words differ (first +0x8d4)
+static inline s32 func_020519cc_inline2(u8 *p, s32 i) {
+    if (p != 0) {
+        return (p[i] & 1) > 0;
+    }
+    return 0;
+}
+
+// non-matching: regs: the length n in sl and the counter of the loop after it in r5 vs r5 and sl (+0x8d4); the element
+// count in r5 and the array pointer in fp vs fp and r5 (+0xc30); 27 words differ (first +0x8d4)
 Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     : MapData(a->mUnk_00), mUnk_036c(0, 127), mUnk_0374(this), mUnk_1920(0), mUnk_1924(0), mUnk_1928(0), mUnk_192c(0),
       mUnk_1930(0), mUnk_1934(0), mUnk_1938(0), mUnk_193c(0), mUnk_1940(0), mUnk_1944(0),
@@ -56,7 +62,6 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     s32 f;
     s32 n;
     s32 g;
-    s32 j;
     Unk020519ccI *p;
     s32 k;
     Unk02096248C s;
@@ -264,7 +269,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     n = mUnk_0360;
     if (n > 0) {
         mUnk_1a34 = (u8 *) func_020b20e8(n);
-        for (j = 0; j < n; j++) {
+        for (s32 j = 0; j < n; j++) {
             mUnk_1a34[j] = 1;
         }
     } else {
@@ -274,7 +279,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         if (mUnk_04 == 45) {
             mUnk_1a34[1] = 0;
         }
-        for (j = 0; j < n; j++) {
+        for (s32 j = 0; j < n; j++) {
             Unk020519ccM *m = func_020568dc(j);
             if (m != 0) {
                 if (m->mUnk_08 == 100) {
@@ -286,19 +291,8 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     if (mUnk_1a68->mUnk_0d == 0) {
         mUnk_1a38 = (u8 *) func_020b20e8(0xd6);
         if (mUnk_1a38 != 0) {
-            for (j = 0; j < 0xd6; j++) {
-                u8 *p = mUnk_1a38;
-                u8 v;
-                if (p != 0) {
-                    if ((p[j] & 1) > 0) {
-                        v = 1;
-                    } else {
-                        v = 0;
-                    }
-                } else {
-                    v = 0;
-                }
-                p[j] = v;
+            for (s32 j = 0; j < 0xd6; j++) {
+                mUnk_1a38[j] = func_020519cc_inline2(mUnk_1a38, j);
             }
         }
     } else {
@@ -366,54 +360,54 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     g = data_020f44bc->mUnk_73c0;
     if (g > 0) {
         Unk02003260Q *k = data_020f44bc->mUnk_73c4;
-        f = 0;
-        for (j = 0; j < g; j++) {
+        s32 f1 = 0;
+        for (s32 j = 0; j < g; j++) {
             if (k[j].mUnk_04 == mUnk_04) {
-                f++;
+                f1++;
             }
         }
-        if (f > 0) {
-            Unk02003260Q *l = (Unk02003260Q *) func_020b20e8(f * 0x58);
-            h = 0;
-            for (j = 0; j < g; j++) {
+        if (f1 > 0) {
+            s32 q = 0;
+            Unk02003260Q *l = (Unk02003260Q *) func_020b20e8(f1 * 0x58);
+            for (s32 j = 0; j < g; j++) {
                 Unk02003260Q *m = &k[j];
                 if (m->mUnk_04 == mUnk_04) {
-                    Unk02003260Q *n = &l[h];
+                    Unk02003260Q *n = &l[q];
                     n->mUnk_00 = m->mUnk_00;
                     n->mUnk_04 = m->mUnk_04;
                     n->mUnk_06 = m->mUnk_06;
                     n->mUnk_08 = m->mUnk_08;
+                    q++;
                     n->mUnk_28 = m->mUnk_28;
-                    h++;
                 }
             }
             mUnk_1a70 = l;
-            mUnk_1a6c = f;
+            mUnk_1a6c = f1;
         }
     }
     g = data_020f44bc->mUnk_73c8;
     if (g > 0) {
         Unk02003260R *k = data_020f44bc->mUnk_73cc;
         f = 0;
-        for (j = 0; j < g; j++) {
+        for (s32 j = 0; j < g; j++) {
             if (k[j].mUnk_04 == mUnk_04) {
                 f++;
             }
         }
         if (f > 0) {
+            s32 q = 0;
             Unk02003260R *l = (Unk02003260R *) func_020b20e8(f * 0x3c);
-            h = 0;
-            for (j = 0; j < g; j++) {
+            for (s32 j = 0; j < g; j++) {
                 Unk02003260R *m = &k[j];
                 if (m->mUnk_04 == mUnk_04) {
-                    Unk02003260R *n = &l[h];
+                    Unk02003260R *n = &l[q];
                     n->mUnk_00 = m->mUnk_00;
                     n->mUnk_04 = m->mUnk_04;
                     n->mUnk_06 = m->mUnk_06;
                     n->mUnk_08 = m->mUnk_08;
                     n->mUnk_0a = m->mUnk_0a;
+                    q++;
                     n->mUnk_0c = m->mUnk_0c;
-                    h++;
                 }
             }
             mUnk_1a78 = l;

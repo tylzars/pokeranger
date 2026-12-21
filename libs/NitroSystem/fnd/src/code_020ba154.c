@@ -2,7 +2,8 @@
 #include "code_020badb8.h"
 #include "code_020b916c.h"
 
-// non-matching: size, frame: 0x59c vs 0x5a0; 186 words differ
+// non-matching: frame, regs, order: the parameter a in r7 vs r8; the two halves of v9 kept in r6 and r7 with v10 at
+// [sp, #44] vs the halves at [sp, #44] and [sp, #48] with v10 in fp; 126 words differ (first +0x10)
 s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d, Unk020ba6f4B *e) {
     s32 v1;
     s32 j;
@@ -13,9 +14,7 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     u32 *v2;
     u32 v3;
     s32 v4;
-    u32 v5;
-    u32 v6;
-    s32 v7;
+    u32 v7;
     Unk020ba6f4 t;
     s32 v8;
     s32 r1;
@@ -23,17 +22,19 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     u32 *r7;
     u32 v10;
     u32 w;
-    u32 v11;
-    u32 v12;
     u32 v13;
     u32 v14;
     u32 v15;
-    u32 v16;
-    u32 v17;
-    u32 x;
     u32 y;
-    u32 z;
     u32 q;
+    u32 xa;
+    u32 ya;
+    u32 ma;
+    u32 na;
+    u32 xb;
+    u32 yb;
+    u32 mb;
+    u32 nb;
 
     if (d->mUnk_04 == 0 || (d->mUnk_04 == 1 && d->mUnk_00[0] == 0)) {
         return 0;
@@ -90,7 +91,7 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     }
     if (func_020bbaa4(&t, p2) >= 0) {
         if (!func_020baa5c(&t, &t, p2)) {
-            return 0;
+            goto fail;
         }
         *v2 = 1;
         a->mUnk_00[a->mUnk_04 - 1] = 1;
@@ -100,11 +101,7 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     v2 = v2 - 1;
     j = 0;
     if (m - 1 > 0) {
-        v5 = v9 & 0xffff;
-        v6 = (v9 >> 16) & 0xffff;
-        v11 = v3 & 0xffff;
-        v12 = (v3 >> 16) & 0xffff;
-        do {
+        for (; j < m - 1; j++) {
             t.mUnk_00 = t.mUnk_00 - 1;
             t.mUnk_04 = t.mUnk_04 + 1;
             v10 = *r7;
@@ -115,31 +112,33 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
                 v7 = func_020b916c(v10, w, v3);
             }
             for (;;) {
-                v16 = v7 & 0xffff;
-                v17 = (v7 >> 16) & 0xffff;
-                v13 = v5 * v16;
-                x = v16 * v6;
-                v14 = v6 * v17;
-                y = v12 * v17;
-                z = v17 * v5 + x;
-                if (z < x) {
+                xa = v7 & 0xffff;
+                ya = (v7 >> 16) & 0xffff;
+                ma = ((v9 >> 16) & 0xffff) * xa;
+                na = (v9 & 0xffff) * ya + ma;
+                v14 = ((v9 >> 16) & 0xffff) * ya;
+                v13 = (v9 & 0xffff) * xa;
+                if (na < ma) {
                     v14 += 0x10000;
                 }
-                v14 += (z >> 16) & 0xffff;
-                v13 += (z & 0xffff) << 16;
-                if (v13 < ((z & 0xffff) << 16)) {
-                    v14 += 1;
+                v14 += (na >> 16) & 0xffff;
+                v13 += (na & 0xffff) << 16;
+                if (v13 < ((na & 0xffff) << 16)) {
+                    v14++;
                 }
-                x = v16 * v12;
-                v15 = v11 * v16;
-                z = v17 * v11 + x;
-                if (z < x) {
+                xb = v7 & 0xffff;
+                yb = (v7 >> 16) & 0xffff;
+                mb = ((v3 >> 16) & 0xffff) * xb;
+                nb = (v3 & 0xffff) * yb + mb;
+                y = ((v3 >> 16) & 0xffff) * yb;
+                v15 = (v3 & 0xffff) * xb;
+                if (nb < mb) {
                     y += 0x10000;
                 }
-                y += (z >> 16) & 0xffff;
-                v15 += (z & 0xffff) << 16;
-                if (v15 < ((z & 0xffff) << 16)) {
-                    y += 1;
+                y += (nb >> 16) & 0xffff;
+                v15 += (nb & 0xffff) << 16;
+                if (v15 < ((nb & 0xffff) << 16)) {
+                    y++;
                 }
                 v15 = w - v15;
                 if (v15 > w) {
@@ -157,9 +156,10 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
                 v7 = v7 - 1;
             }
             p0->mUnk_00[v4] = func_020bb618(p0->mUnk_00, p2->mUnk_00, v4, v7);
-            r1 = v4 + 1;
-            while (r1 > 0 && p0->mUnk_00[r1 - 1] == 0) {
-                r1 = r1 - 1;
+            for (r1 = v4 + 1; r1 > 0; r1--) {
+                if (p0->mUnk_00[r1 - 1] != 0) {
+                    break;
+                }
             }
             p0->mUnk_04 = r1;
             q = t.mUnk_04;
@@ -173,8 +173,7 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
             }
             *v2-- = v7;
             r7 = r7 - 1;
-            j = j + 1;
-        } while (j < m - 1);
+        }
     }
     func_020bbf4c(p1);
     if (b) {

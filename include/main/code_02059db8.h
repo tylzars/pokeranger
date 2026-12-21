@@ -143,7 +143,8 @@ static inline s32 func_02059db8_inline(Vec3 *u) {
     s32 i;
     s32 n = data_020f18ac->mUnk_56e2;
     for (i = 0; i < n; i++) {
-        Vec3 w = func_0205b12c(i);
+        Vec3 w;
+        w = func_0205b12c(i);
         Vec3 t;
         t.x = u->x;
         t.y = u->y;

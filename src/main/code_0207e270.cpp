@@ -432,19 +432,21 @@ s32 func_0207efd0(MenuPokemonBase *a, u16 b, u16 c) {
     return -1;
 }
 
-// non-matching: regs, sched: the load of the word at +4 before the load of the word at +0x20 vs after it; the loaded
-// bytes in r1 and r0 vs r2 and r1
+enum Unk0207e270E { Unk0207e270E_0 };
+
+static inline Unk020f4734B *func_0207e270_inline6(Unk0207e270E n) {
+    return &data_020f4734->mUnk_04[n];
+}
+
 void MenuYakumono::func_v31() {
     Unk020b4f84 u;
     FSFile f;
     Unk0207e270B v;
     u8 w[4];
-    Unk020f4734 *g;
     u8 *q;
     s32 m = 1;
     s32 i;
     s32 j;
-    s32 k;
     s32 e;
     u8 x;
     u8 y;
@@ -453,14 +455,12 @@ void MenuYakumono::func_v31() {
     v = *(Unk0207e270B *) data_020de488;
     func_020d93b4(w, 4);
     i = 0;
-    g = data_020f4734;
     for (; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            s32 n = *OFFSET_PTR(s32, this, 0x20);
-            x = g->mUnk_04[n].mUnk_20[i].mUnk_04[j].mUnk_00;
-            y = g->mUnk_04[n].mUnk_20[i].mUnk_04[j].mUnk_01;
+            x = func_0207e270_inline6(*OFFSET_PTR(Unk0207e270E, this, 0x20))->mUnk_20[i].mUnk_04[j].mUnk_00;
+            y = func_0207e270_inline6(*OFFSET_PTR(Unk0207e270E, this, 0x20))->mUnk_20[i].mUnk_04[j].mUnk_01;
             if (x != 0) {
-                for (k = 0; k < 4; k++) {
+                for (s32 k = 0; k < 4; k++) {
                     if (v.mUnk_00[k] == 50) {
                         v.mUnk_00[k] = x;
                         w[k] = y;
@@ -532,16 +532,17 @@ static inline void func_0207e270_inline4(s32 c, u16 e, s32 d) {
     func_020b6674(data_020f5008, 111, c, d, e);
 }
 
-// non-matching: frame, regs, order: the object pointer at [sp, #4] vs [sp, #12]; the constants at [sp, #8] vs [sp, #4];
-// ldr r3, [r5, #32] after ldr r0, [r0, #0] at +0x266 vs ldr r2, [r5, #32] before it at +0x25a; 12 words differ (first
-// +0x14)
+static inline Unk0207e270C *func_0207e270_inline5(s32 n) {
+    return &(*OFFSET_PTR(Unk0207e270C *, data_020f44bc, 0x6f38))[n];
+}
+
 void MenuYakumono::func_v29() {
     Unk020f4fd0 *g;
     u32 *w;
     u16 v;
     u16 *t;
     u32 *x;
-    Unk0207e270C *p = *OFFSET_PTR(Unk0207e270C *, data_020f44bc, 0x6f38) + *OFFSET_PTR(s32, this, 0x14);
+    Unk0207e270C *p = func_0207e270_inline5(*OFFSET_PTR(s32, this, 0x14));
     func_02096610(&mUnk_2804, 15, 2, OFFSET_PTR(u32, this, 0x12c4));
     g = func_0207e270_inline3();
     func_02096468(&mUnk_2804, g->mUnk_00);
@@ -565,7 +566,8 @@ void MenuYakumono::func_v29() {
     func_020965f8(&mUnk_2804, 2, 3);
     func_020965e8(&mUnk_2804, 0, 5);
     func_02096524(&mUnk_2804);
-    t = func_02097f74(data_020f474c, 2, data_020f4734->mUnk_04[*OFFSET_PTR(s32, this, 0x20)].mUnk_1c);
+    Unk0207e270E n = *OFFSET_PTR(Unk0207e270E, this, 0x20);
+    t = func_02097f74(data_020f474c, 2, data_020f4734->mUnk_04[n].mUnk_1c);
     func_020965c8(&mUnk_2804, t);
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     w = mUnk_2804.mUnk_04;

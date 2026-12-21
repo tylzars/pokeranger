@@ -5,6 +5,7 @@
 #include "main/code_02003260.h"
 #include "main/code_02058450.h"
 #include "main/code_02048acc.h"
+#include "main/code_02053e88.h"
 
 struct Unk02057214B {
     /* 00 */ u8 pad_00[0x3c];
@@ -16,7 +17,7 @@ struct Unk02057214B {
 
 s32 func_02057214(Unk02058450E *a, Vec3 *b);
 u8 func_02057304(Unk02058450E *a, s32 b);
-Vec3 func_02057314(Unk02058450E *a, Vec3 *b, s32 c);
+Unk02053e88A func_02057314(Unk02058450E *a, Vec3 *b, s32 c);
 u8 func_02057610(Unk02058450E *a, s32 b);
 s32 func_02057620(Unk02058450E *a, s32 b);
 s32 func_02057630(Unk02058450E *a, s32 b);

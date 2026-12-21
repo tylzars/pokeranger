@@ -435,26 +435,22 @@ UnkStruct_020346f0 *func_0202d120(UnkStruct_020346f0 *a) {
     return a;
 }
 
-// non-matching: size: the zero stores at +0xc2 to +0xf6 use r2 and r3 vs r5; the loop counter in r3, the pool word in
-// r7 and the constant 1 in r6 vs the counter in r0, the constant 40 in r7, the pool word in r1, the constant 1 in r2
-// and a pointer in r3; the loop body reloads the mUnk_498 member vs r5; 8 bytes smaller; 84 words differ (first +0x6)
+// non-matching: frame, pool, regs, order: the vfunc_50 call at +0x22 before the table pool word load vs after
+// the table loads; its result in r6 vs [sp, #4]; the table word in r3 at +0x4c vs r5 held from before the calls;
+// 130 words differ (first +0x1c)
 void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     s32 i;
     Unk02045748 *q;
-    const void *c;
     Unk02005450B **f;
     Billboard *g;
     a->mUnk_49c = b;
     if (a->mUnk_49c <= 0 && a->mUnk_49c >= 236) {
         a->mUnk_49c = 19;
     }
-    c = (const void *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_04;
     f = (Unk02005450B **) a->vfunc_50();
-    g = (Billboard *) a;
-    if (a != 0) {
-        g = (Billboard *) ((u8 *) g + 8);
-    }
-    func_02005420((Unk0206450cB *) ((u8 *) a + 0x45c), g, c, (Unk020054e0B *) data_020dd80c, 16, f, 1);
+    g = (Billboard *) (a != 0 ? (u8 *) a + 8 : (u8 *) a);
+    func_02005420((Unk0206450cB *) ((u8 *) a + 0x45c), g, (const void *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_04,
+                  (Unk020054e0B *) data_020dd80c, 16, f, 1);
     a->mUnk_4b8 = (Unk0203f27cB *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_00;
     func_02090a4c((Unk02090a0c *) &a->mUnk_520, (a->mUnk_4b8->mUnk_24->mUnk_02 << 9) / 2);
     a->mUnk_3e8 = a->mUnk_4b8->mUnk_04 << 9;

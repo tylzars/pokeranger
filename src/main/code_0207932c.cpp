@@ -35,16 +35,40 @@ static inline s32 func_0207932c_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline Unk020f4fd0 *func_0207932c_inline2() {
+static inline Unk02096248B *func_0207932c_inline3(UnkStruct_020e89dc *e) {
     FSFile f;
     u32 n;
     const u8 *u;
-    UnkStruct_020e89dc *e;
     s32 s;
-    UnkStruct_020e89dc *h;
+    Unk02096248B *r = func_020b2118(12);
+    if (r != 0) {
+        u8 a = e->mUnk_0d;
+        s = e->mUnk_08;
+        u = e->mUnk_04;
+        r->mUnk_08 = e->mUnk_0c;
+        r->mUnk_09 = a;
+        func_020b46d8(&f, u);
+        n = func_020b4554(&f);
+        r->mUnk_00 = (u8 *) func_020b20e8(n);
+        func_020b44a0(&f, r->mUnk_00, 0);
+        DC_FlushRange(r->mUnk_00, n);
+        func_020b45b8(&f, (u8 *) s);
+        n = func_020b4554(&f);
+        r->mUnk_04 = (u8 *) func_020b20e8(n);
+        func_020b44a0(&f, r->mUnk_04, 0);
+        DC_FlushRange(r->mUnk_04, n);
+        if (func_0207932c_inline(&f) != 0) {
+            FS_CloseFile(&f);
+        }
+    }
+    return r;
+}
+
+static inline Unk020f4fd0 *func_0207932c_inline2() {
     Unk020f4fd0 *g;
+    UnkStruct_020e89dc *e;
+    UnkStruct_020e89dc *h;
     s32 i;
-    Unk02096248B *r;
     g = data_020f4fd0;
     if (g->mUnk_00 == 0) {
         e = data_020e89dc;
@@ -55,34 +79,11 @@ static inline Unk020f4fd0 *func_0207932c_inline2() {
                 break;
             }
         }
-        r = func_020b2118(12);
-        if (r != 0) {
-            u8 a = e->mUnk_0d;
-            s = e->mUnk_08;
-            u = e->mUnk_04;
-            r->mUnk_08 = e->mUnk_0c;
-            r->mUnk_09 = a;
-            func_020b46d8(&f, u);
-            n = func_020b4554(&f);
-            r->mUnk_00 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_00, 0);
-            DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
-            n = func_020b4554(&f);
-            r->mUnk_04 = (u8 *) func_020b20e8(n);
-            func_020b44a0(&f, r->mUnk_04, 0);
-            DC_FlushRange(r->mUnk_04, n);
-            if (func_0207932c_inline(&f) != 0) {
-                FS_CloseFile(&f);
-            }
-        }
-        g->mUnk_00 = r;
+        g->mUnk_00 = func_0207932c_inline3(e);
     }
     return g;
 }
 
-// non-matching: frame: the slot of the first inlined load at sp+20 vs sp+24 and of the second at sp+24 vs sp+20; 10
-// words differ (first +0x90)
 void MenuFile::func_0207932c(s32 a) {
     u16 *r = (u16 *) func_020b20e8(200);
     u16 t = 125;

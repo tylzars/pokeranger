@@ -155,14 +155,20 @@ static inline s32 func_02046638_inline(s32 r) {
     return -data_020df688[((((-r << 16) / 0x6488) & 0xffff) >> 4) << 1];
 }
 
-// non-matching: size, frame: the two-word locals t and u kept in registers, frame 16 vs 32 with stores to sp+0, +4, +8
-// and +12 and a reload of the word at sp+4 for the store through the second argument; size 0x2a4 vs 0x2b8, 77 words
-// apart
+enum Unk02046638A { Unk02046638A_0, Unk02046638A_1, Unk02046638A_2 };
+
+static inline Unk020346f0D func_02046638_inline2(s32 x, Unk02046638A y) {
+    Unk020346f0D t;
+    t.mUnk_00 = x;
+    t.mUnk_04 = y;
+    return t;
+}
+
 int func_02046638(s32 a, Unk020346f0D *b, s32 c) {
-    UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[a], 0);
-    Unk02040018E *q;
     s32 d;
     s32 r;
+    UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[a], 0);
+    Unk02040018E *q;
     s32 s;
     if (p == 0) {
         return 0;
@@ -202,16 +208,14 @@ int func_02046638(s32 a, Unk020346f0D *b, s32 c) {
     }
     Vec3 w = *p->vfunc_130();
     s = -func_02046638_inline(r);
-    w.x += (c * s) >> 12;
+    w.x += c * s >> 12;
     if (r < 0) {
         r = -r;
     }
-    w.z += (c * -data_020df688[(((((r << 16) / 0x6488) & 0xffff) >> 4) << 1) + 1]) >> 12;
-    Unk020346f0D t;
-    Unk020346f0D u;
-    t.mUnk_00 = ((w.x - q->mUnk_1a10.x - q->mUnk_19ec.x) >> 9) + 128;
-    t.mUnk_04 = (((w.z - q->mUnk_1a10.z - q->mUnk_19ec.z) >> 9) - ((w.y - q->mUnk_1a10.y - q->mUnk_19ec.y) >> 9)) + 96;
-    u = t;
+    w.z += c * -data_020df688[(((r << 16) / 0x6488 & 0xffff) >> 4 << 1) + 1] >> 12;
+    Unk020346f0D u = func_02046638_inline2((w.x - q->mUnk_1a10.x - q->mUnk_19ec.x >> 9) + 128,
+                                           (Unk02046638A) ((w.z - q->mUnk_1a10.z - q->mUnk_19ec.z >> 9) -
+                                                           (w.y - q->mUnk_1a10.y - q->mUnk_19ec.y >> 9) + 96));
     *b = u;
     b->mUnk_04 -= 12;
     return 1;

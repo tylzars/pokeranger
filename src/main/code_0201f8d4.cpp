@@ -90,14 +90,13 @@ void func_0201ff08(void *a, s32 b) {
     func_0201ff40(a, b, (*(s32 *) ((u8 *) &data_020f1958 + b * 24) << 4) >> 12);
 }
 
-// non-matching: size, frame: sub sp, #76 vs #108; the load from data_020f1958 at +0x18 stride kept in [sp, #28] vs r4;
-// the three struct copies at [sp, #72] to [sp, #100] without a store vs a store of each struct copy; the sums and or-ed
-// halves without a store vs stored at [sp, #28] through [sp, #68]; size 0x368 vs 0x38c; 141 words differ (first +0x2)
+// non-matching: sched: ldr r0, str r0, ldr r1, str r1 for the copy s = p at +0x130 vs ldr r0, ldr r1, str r0, str r1; 2
+// words differ (first +0x130)
 void func_0201fb7c(void *a, s32 b) {
     Unk0201fb7c s;
     Unk0201fb7c p;
-    Unk0201fb7c u;
     Unk0201fb7c w;
+    Unk0201fb7c u;
     s32 t;
     s32 x;
     s32 y;
@@ -158,8 +157,8 @@ void func_0201fb7c(void *a, s32 b) {
                 }
             }
             s = p;
-            x = ((p.mUnk_00 - 0x80) << 21) >> 16;
-            y = ((-(p.mUnk_04 - 0x60)) << 21) >> 16;
+            x = ((s.mUnk_00 - 0x80) << 21) >> 16;
+            y = ((-(s.mUnk_04 - 0x60)) << 21) >> 16;
             reg_G3_BEGIN_VTXS = 1;
             m = (u16) ((t * 0x300) << 8 >> 16);
             c = m | (m << 16);

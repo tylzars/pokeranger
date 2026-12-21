@@ -20,8 +20,6 @@
 
 #pragma thumb on
 
-// non-matching: frame: the call-result Vec3 temps at sp+88 and sp+100 vs sp+40 and sp+64; the Vec3 copies at sp+40,
-// sp+76, sp+64, sp+52 vs sp+52, sp+100, sp+88, sp+76; 21 words differ (first +0x248)
 void func_020378d0(UnkStruct_020346f0 *a, Vec3 *b) {
     Vec3 k0;
     Vec3 k1;
@@ -107,7 +105,8 @@ void func_020378d0(UnkStruct_020346f0 *a, Vec3 *b) {
                 if (a->mUnk_643 != 0 && a->mUnk_641 == 0 && func_02007818(&a->mUnk_648) != 0) {
                     UnkStruct_020346f0 *p =
                         func_02007818(&a->mUnk_648) ? (UnkStruct_020346f0 *) a->mUnk_648.mUnk_00 : 0;
-                    k1 = p->vfunc_39(a->vfunc_17());
+                    const Vec3 &r = p->vfunc_39(a->vfunc_17());
+                    k1 = r;
                     if (func_0206efd8(&a->mUnk_564) != 0) {
                         c = func_0204119c(a, &k1);
                         Vec3 k2;
@@ -185,10 +184,11 @@ void func_020378d0(UnkStruct_020346f0 *a, Vec3 *b) {
                     func_0203fd6c(a, 2);
                 }
             } else if (a->mUnk_4a0 == 2 && func_02041714(a) == 3 && a->mUnk_4b8->mUnk_28->mUnk_00 == 4) {
+                const Vec3 &r2 = func_020447c0(func_0204487c(a->mUnk_6ec + 0x3244));
                 Vec3 k5;
                 Vec3 k4;
                 Vec3 k3;
-                k3 = func_020447c0(func_0204487c(a->mUnk_6ec + 0x3244));
+                k3 = r2;
                 k4 = *func_020b13b4(&k3, 64);
                 k5 = *func_020b1344(&k4, 0x1000);
                 func_020b144c(b, &k5);

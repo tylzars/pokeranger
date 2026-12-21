@@ -1856,7 +1856,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     break;
                 }
                 if (k == 7) {
-                    v = func_02053dd0(a->mUnk_20B, a->mUnk_1c);
+                    const Vec3 &r = func_02053dd0(a->mUnk_20B, a->mUnk_1c);
+                    v = r;
                 } else {
                     v = *func_020077c8(&a->mUnk_5f8B);
                 }

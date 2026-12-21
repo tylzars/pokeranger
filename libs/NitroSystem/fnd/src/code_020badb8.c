@@ -310,128 +310,157 @@ s32 func_020bb998(Unk020ba6f4 *a, s32 b) {
     return 0;
 }
 
-// non-matching: size, frame: 0x1dc vs 0x1e0 bytes; push of sl vs no sl; no sub sp vs sub sp #4; 86 words differ
 u32 func_020bb7b8(u32 *a, u32 *b, s32 c, u32 d) {
     u32 f;
     u32 g;
     u32 e = 0;
-    u32 x;
-    u32 y;
-    u32 m;
-    u32 n;
-    u32 l;
-    u32 h;
     if (c <= 0) {
         return e;
     }
     f = d & 0xffff;
     g = (d >> 16) & 0xffff;
     for (;;) {
-        x = b[0] & 0xffff;
-        y = (b[0] >> 16) & 0xffff;
-        m = f * y;
-        n = g * x + m;
-        h = y * g;
-        l = x * f;
-        if (n < m) {
-            h += 0x10000;
+        {
+            u32 h;
+            u32 x;
+            u32 y;
+            u32 m;
+            u32 n;
+            u32 l;
+            u32 v;
+            x = b[0] & 0xffff;
+            y = (b[0] >> 16) & 0xffff;
+            m = f * y;
+            n = g * x + m;
+            l = x * f;
+            h = y * g;
+            if (n < m) {
+                h += 0x10000;
+            }
+            h += n >> 16 & 0xffff;
+            l += (n & 0xffff) << 16;
+            if (l < ((n & 0xffff) << 16)) {
+                h++;
+            }
+            v = l + e;
+            if (v < e) {
+                h++;
+            }
+            v += a[0];
+            if (v < a[0]) {
+                h++;
+            }
+            a[0] = v;
+            e = h;
         }
-        l += (n & 0xffff) << 16;
-        h += (n >> 16) & 0xffff;
-        if (l < ((n & 0xffff) << 16)) {
-            h++;
-        }
-        l += e;
-        if (l < e) {
-            h++;
-        }
-        l += a[0];
-        if (l < a[0]) {
-            h++;
-        }
-        e = h;
-        a[0] = l;
         if (c - 1 == 0) {
             break;
         }
-        x = b[1] & 0xffff;
-        y = (b[1] >> 16) & 0xffff;
-        m = f * y;
-        n = g * x + m;
-        h = y * g;
-        l = x * f;
-        if (n < m) {
-            h += 0x10000;
+        {
+            u32 h;
+            u32 x;
+            u32 y;
+            u32 m;
+            u32 n;
+            u32 l;
+            u32 v;
+            x = b[1] & 0xffff;
+            y = (b[1] >> 16) & 0xffff;
+            m = f * y;
+            n = g * x + m;
+            l = x * f;
+            h = y * g;
+            if (n < m) {
+                h += 0x10000;
+            }
+            h += n >> 16 & 0xffff;
+            l += (n & 0xffff) << 16;
+            if (l < ((n & 0xffff) << 16)) {
+                h++;
+            }
+            v = l + e;
+            if (v < e) {
+                h++;
+            }
+            v += a[1];
+            if (v < a[1]) {
+                h++;
+            }
+            a[1] = v;
+            e = h;
         }
-        l += (n & 0xffff) << 16;
-        h += (n >> 16) & 0xffff;
-        if (l < ((n & 0xffff) << 16)) {
-            h++;
-        }
-        l += e;
-        if (l < e) {
-            h++;
-        }
-        l += a[1];
-        if (l < a[1]) {
-            h++;
-        }
-        e = h;
-        a[1] = l;
         if (c - 2 == 0) {
             break;
         }
-        x = b[2] & 0xffff;
-        y = (b[2] >> 16) & 0xffff;
-        m = f * y;
-        n = g * x + m;
-        h = y * g;
-        l = x * f;
-        if (n < m) {
-            h += 0x10000;
+        {
+            u32 h;
+            u32 x;
+            u32 y;
+            u32 m;
+            u32 n;
+            u32 l;
+            u32 v;
+            x = b[2] & 0xffff;
+            y = (b[2] >> 16) & 0xffff;
+            m = f * y;
+            n = g * x + m;
+            l = x * f;
+            h = y * g;
+            if (n < m) {
+                h += 0x10000;
+            }
+            h += n >> 16 & 0xffff;
+            l += (n & 0xffff) << 16;
+            if (l < ((n & 0xffff) << 16)) {
+                h++;
+            }
+            v = l + e;
+            if (v < e) {
+                h++;
+            }
+            v += a[2];
+            if (v < a[2]) {
+                h++;
+            }
+            a[2] = v;
+            e = h;
         }
-        l += (n & 0xffff) << 16;
-        h += (n >> 16) & 0xffff;
-        if (l < ((n & 0xffff) << 16)) {
-            h++;
-        }
-        l += e;
-        if (l < e) {
-            h++;
-        }
-        l += a[2];
-        if (l < a[2]) {
-            h++;
-        }
-        e = h;
-        a[2] = l;
         if (c - 3 == 0) {
             break;
         }
-        x = b[3] & 0xffff;
-        y = (b[3] >> 16) & 0xffff;
-        m = f * y;
-        n = g * x + m;
-        h = y * g;
-        l = x * f;
-        if (n < m) {
-            h += 0x10000;
+        {
+            u32 h;
+            u32 x;
+            u32 y;
+            u32 m;
+            u32 n;
+            u32 l;
+            u32 v;
+            x = b[3] & 0xffff;
+            y = (b[3] >> 16) & 0xffff;
+            m = f * y;
+            n = g * x + m;
+            l = x * f;
+            h = y * g;
+            if (n < m) {
+                h += 0x10000;
+            }
+            h += n >> 16 & 0xffff;
+            l += (n & 0xffff) << 16;
+            if (l < ((n & 0xffff) << 16)) {
+                h++;
+            }
+            v = l + e;
+            if (v < e) {
+                h++;
+            }
+            v += a[3];
+            if (v < a[3]) {
+                h++;
+            }
+            a[3] = v;
+            e = h;
         }
-        l += (n & 0xffff) << 16;
-        h += (n >> 16) & 0xffff;
-        if (l < ((n & 0xffff) << 16)) {
-            h++;
-        }
-        l += e;
-        if (l < e) {
-            h++;
-        }
-        l += a[3];
-        if (l < a[3]) {
-            h++;
-        }
-        e = h;
-        a[3] = l;
         c -= 4;
         if (c == 0) {
             break;
@@ -442,112 +471,110 @@ u32 func_020bb7b8(u32 *a, u32 *b, s32 c, u32 d) {
     return e;
 }
 
-// non-matching: size, frame: 0x19c vs 0x1a0 bytes; push of sl vs no sl; no sub sp vs sub sp #4; 89 words differ
 u32 func_020bb618(u32 *a, u32 *b, s32 c, u32 d) {
-    u32 f;
     u32 g;
+    u32 f;
     u32 e = 0;
     u32 x;
     u32 y;
     u32 m;
     u32 n;
-    u32 l;
     u32 h;
+    u32 i;
     if (c <= 0) {
         return e;
     }
-    f = d & 0xffff;
-    g = (d >> 16) & 0xffff;
     for (;;) {
+        u32 j;
         y = (b[0] >> 16) & 0xffff;
-        m = f * y;
+        m = (d & 0xffff) * y;
         x = b[0] & 0xffff;
-        n = g * x + m;
-        l = x * f;
-        h = y * g;
+        n = (d >> 16 & 0xffff) * x + m;
+        j = x * (d & 0xffff);
+        h = y * (d >> 16 & 0xffff);
         if (n < m) {
             h += 0x10000;
         }
-        l += (n & 0xffff) << 16;
-        h += (n >> 16) & 0xffff;
-        if (l < ((n & 0xffff) << 16)) {
+        h += n >> 16 & 0xffff;
+        j += (n & 0xffff) << 16;
+        if (j < ((n & 0xffff) << 16)) {
             h++;
         }
-        l += e;
-        if (l < e) {
+        j = (u32) (j + e);
+        if (j < e) {
             h++;
         }
-        a[0] = l;
+        a[0] = j;
         e = h;
         if (c - 1 == 0) {
             break;
         }
-        y = (b[1] >> 16) & 0xffff;
-        m = f * y;
+        i = (b[1] >> 16) & 0xffff;
+        m = (d & 0xffff) * i;
         x = b[1] & 0xffff;
-        n = g * x + m;
-        l = x * f;
-        h = y * g;
+        n = (d >> 16 & 0xffff) * x + m;
+        j = x * (d & 0xffff);
+        f = i * (d >> 16 & 0xffff);
         if (n < m) {
-            h += 0x10000;
+            f += 0x10000;
         }
-        l += (n & 0xffff) << 16;
-        h += (n >> 16) & 0xffff;
-        if (l < ((n & 0xffff) << 16)) {
-            h++;
+        f += n >> 16 & 0xffff;
+        j += (n & 0xffff) << 16;
+        if (j < ((n & 0xffff) << 16)) {
+            f++;
         }
-        l += e;
-        if (l < e) {
-            h++;
+        j += e;
+        a[1] = j;
+        if (j < e) {
+            f++;
         }
-        a[1] = l;
-        e = h;
+        e = f;
         if (c - 2 == 0) {
             break;
         }
-        y = (b[2] >> 16) & 0xffff;
-        m = f * y;
+        i = (b[2] >> 16) & 0xffff;
+        m = (d & 0xffff) * i;
         x = b[2] & 0xffff;
-        n = g * x + m;
-        l = x * f;
-        h = y * g;
+        n = (d >> 16 & 0xffff) * x + m;
+        j = x * (d & 0xffff);
+        f = i * (d >> 16 & 0xffff);
         if (n < m) {
-            h += 0x10000;
+            f += 0x10000;
         }
-        l += (n & 0xffff) << 16;
-        h += (n >> 16) & 0xffff;
-        if (l < ((n & 0xffff) << 16)) {
-            h++;
+        f += n >> 16 & 0xffff;
+        j += (n & 0xffff) << 16;
+        if (j < ((n & 0xffff) << 16)) {
+            f++;
         }
-        l += e;
-        if (l < e) {
-            h++;
+        j = (u32) (j + e);
+        if (j < e) {
+            f++;
         }
-        a[2] = l;
-        e = h;
+        a[2] = j;
+        e = f;
         if (c - 3 == 0) {
             break;
         }
-        y = (b[3] >> 16) & 0xffff;
-        m = f * y;
+        i = (b[3] >> 16) & 0xffff;
+        m = (d & 0xffff) * i;
         x = b[3] & 0xffff;
-        n = g * x + m;
-        l = x * f;
-        h = y * g;
+        n = (d >> 16 & 0xffff) * x + m;
+        j = x * (d & 0xffff);
+        g = i * (d >> 16 & 0xffff);
         if (n < m) {
-            h += 0x10000;
+            g += 0x10000;
         }
-        l += (n & 0xffff) << 16;
-        h += (n >> 16) & 0xffff;
-        if (l < ((n & 0xffff) << 16)) {
-            h++;
+        g += n >> 16 & 0xffff;
+        j += (n & 0xffff) << 16;
+        if (j < ((n & 0xffff) << 16)) {
+            g++;
         }
-        l += e;
-        if (l < e) {
-            h++;
+        j += e;
+        a[3] = j;
+        if (j < e) {
+            g++;
         }
-        a[3] = l;
-        e = h;
+        e = g;
         c -= 4;
         if (c == 0) {
             break;
@@ -558,7 +585,6 @@ u32 func_020bb618(u32 *a, u32 *b, s32 c, u32 d) {
     return e;
 }
 
-// non-matching: regs, sched: the ldr at +0x1c: r4 vs r5; the and at +0x24: r5 vs r4; the mul at +0x30: r4 vs r5
 void func_020bb4c4(u32 *a, u32 *b, s32 c) {
     u32 x;
     u32 y;
@@ -572,8 +598,10 @@ void func_020bb4c4(u32 *a, u32 *b, s32 c) {
         x = b[0] & 0xffff;
         y = (b[0] >> 16) & 0xffff;
         m = x * y;
-        l = x * x + ((m & 0xffff) << 17);
-        h = y * y + ((m & 0xffff8000) >> 15);
+        l = x * x;
+        h = y * y;
+        h += ((m & 0xffff8000) >> 15);
+        l += ((m & 0xffff) << 17);
         if (l < ((m & 0xffff) << 17)) {
             h++;
         }
@@ -585,8 +613,10 @@ void func_020bb4c4(u32 *a, u32 *b, s32 c) {
         x = b[1] & 0xffff;
         y = (b[1] >> 16) & 0xffff;
         m = x * y;
-        l = x * x + ((m & 0xffff) << 17);
-        h = y * y + ((m & 0xffff8000) >> 15);
+        l = x * x;
+        h = y * y;
+        h += ((m & 0xffff8000) >> 15);
+        l += ((m & 0xffff) << 17);
         if (l < ((m & 0xffff) << 17)) {
             h++;
         }
@@ -598,8 +628,10 @@ void func_020bb4c4(u32 *a, u32 *b, s32 c) {
         x = b[2] & 0xffff;
         y = (b[2] >> 16) & 0xffff;
         m = x * y;
-        l = x * x + ((m & 0xffff) << 17);
-        h = y * y + ((m & 0xffff8000) >> 15);
+        l = x * x;
+        h = y * y;
+        h += ((m & 0xffff8000) >> 15);
+        l += ((m & 0xffff) << 17);
         if (l < ((m & 0xffff) << 17)) {
             h++;
         }
@@ -611,14 +643,16 @@ void func_020bb4c4(u32 *a, u32 *b, s32 c) {
         x = b[3] & 0xffff;
         y = (b[3] >> 16) & 0xffff;
         m = x * y;
-        l = x * x + ((m & 0xffff) << 17);
-        h = y * y + ((m & 0xffff8000) >> 15);
+        l = x * x;
+        h = y * y;
+        h += ((m & 0xffff8000) >> 15);
+        l += ((m & 0xffff) << 17);
         if (l < ((m & 0xffff) << 17)) {
             h++;
         }
         a[6] = l;
-        c -= 4;
         a[7] = h;
+        c -= 4;
         if (c == 0) {
             break;
         }

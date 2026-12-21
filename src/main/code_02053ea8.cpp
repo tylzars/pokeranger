@@ -12,7 +12,7 @@ ZSortCamera::ZSortCamera() {
     func_02053ea8();
 }
 
-// non-matching: size: the vtable pointer is stored (ldr, str, bx lr plus a pool word); 0xa bytes larger
+// non-matching: size: ldr, str, bx lr, nop and 2 pool words vs bx lr; 0xa bytes larger; 3 words differ (first +0x0)
 ZSortCamera::~ZSortCamera() {}
 
 void ZSortCamera::func_02053ea8() {

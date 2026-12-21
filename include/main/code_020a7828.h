@@ -20,6 +20,10 @@ struct Unk020a7828C {
     /* 0c */ s32 mUnk_0c;
 };
 
+struct Unk020a7828J {
+    s32 mUnk_00[4];
+};
+
 struct Unk020a7828D {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

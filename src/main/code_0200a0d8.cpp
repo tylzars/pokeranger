@@ -83,24 +83,18 @@ static inline void func_0200a0d8_inline(UnkStruct_02007bc4 *a, Vec3 *b, s32 c, s
     func_020b144c(&a->mUnk_650, &o);
 }
 
-// non-matching: size, frame: sub sp #604 vs #628; 0x3c bytes smaller; the Vec3 locals of the three inline expansions at
-// sp+280 .. sp+376 vs sp+364 .. sp+436 with the copy and the result Vec3 at sp+136 / sp+124; mov r1 vs mov r0 at +0x5f8
-// and the registers of the mul/smull operands at +0x608 to +0x630; 698 words differ (first +0x4)
+// non-matching: size, frame: sub sp #620 vs #628; 0x2b90 vs 0x2bb4; 0x24 bytes smaller; the Vec3 locals of the three
+// inline expansions at sp+280 .. sp+376 vs sp+364 .. sp+436; mov r1 vs mov r0 at +0x5f8; the 12-byte copy at sp+16 vs
+// word copies at sp+136; 678 words differ (first +0x4)
 void UnkStruct_02007bc4::func_0200a0d8() {
-    s32 c;
-    s32 d;
-    s32 e;
-    s32 z;
     Vec3 q;
+    s32 c;
+    s32 z;
     Vec3 a;
-    Vec3 b;
     s32 f;
     s32 l;
     s32 j;
     s32 g;
-    s32 h;
-    s32 i;
-    s32 m;
     if (mUnk_48c == 1) {
         func_02010554(this);
     }
@@ -129,9 +123,10 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     vfunc_138();
     mUnk_604 = func_02058524(&mUnk_2fc, vfunc_130());
     func_02004768(this);
-    i = func_02005208(this);
+    s32 i = func_02005208(this);
     func_020b1468(&a, i, 0, -func_020051fc(this));
     f = func_020b126c(&a);
+    Vec3 b;
     b.x = b.y = b.z = 0;
     if (f < 0x2aa) {
         b.x = b.y = b.z = 0;
@@ -147,6 +142,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         mUnk_2bc[0] = 2;
     }
     if (mUnk_750 == 4) {
+        s32 e;
         if (func_0200dd70(this, &e) == 0) {
             e = func_020051a8(this);
         }
@@ -174,10 +170,10 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         }
     }
     mUnk_60d = 0;
-    d = func_020583fc(&mUnk_2fc, vfunc_130());
-    h = func_020567ac(&mUnk_2f8, d);
+    s32 d = func_020583fc(&mUnk_2fc, vfunc_130());
+    s32 h = func_020567ac(&mUnk_2f8, d);
     g = func_020567a0(&mUnk_2f8, d);
-    m = mUnk_5f0;
+    s32 m = mUnk_5f0;
     switch (m) {
         case 0:
             mUnk_600 = 1;
@@ -344,7 +340,9 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             z = (mUnk_62c->mUnk_84 << 9) / 60;
             {
                 Vec3 n = a;
-                func_020b144c(&mUnk_650, func_020b13b4(&n, z));
+                Vec3 t;
+                t = *func_020b13b4(&n, z);
+                func_020b144c(&mUnk_650, &t);
             }
             func_020140ac(this, func_020c1b28(-a.x, -a.z));
             if (a.z > 0) {

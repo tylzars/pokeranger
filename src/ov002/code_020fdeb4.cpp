@@ -176,9 +176,12 @@ static inline void func_ov002_020fe284_inline(Vec3 *d, Vec3 s) {
     d->z = s.z;
 }
 
-// non-matching: frame, pool, regs, order: the parameter copy at +0x6 in r6 vs r7; the first call result at +0x2c in r7
-// vs r6; ldr r6 and ldr r3 at +0x64 and +0x66 before the stores vs ldr r0 before each store at +0x7c and +0x7e; 15
-// words differ (first +0x4)
+static inline void func_ov002_020fe284_inline2(Unk02017a30 *g, const Vec3 &v) {
+    g->mUnk_10.x = v.x;
+    g->mUnk_10.y = v.y;
+    g->mUnk_10.z = v.z;
+}
+
 s32 Unk020fb90c::func_ov002_020fe284(s32 a, MapSnatch *b) {
     if (mUnk_a4B != 0) {
         UnkStruct_02007bc4 *r6 = func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_0c], 0);
@@ -191,12 +194,7 @@ s32 Unk020fb90c::func_ov002_020fe284(s32 a, MapSnatch *b) {
         s0.x = s96.x;
         s0.y = s96.y;
         s0.z = s96.z;
-        Vec3 s108;
-        s108 = func_ov002_020fe478(&s0);
-        Unk02017a30 *p = &data_020f18ac->mUnk_60dc[mUnk_0c];
-        p->mUnk_10.x = s108.x;
-        p->mUnk_10.y = s108.y;
-        p->mUnk_10.z = s108.z;
+        func_ov002_020fe284_inline2(&data_020f18ac->mUnk_60dc[mUnk_0c], func_ov002_020fe478(&s0));
         Vec3 s12 = s0;
         s12.x -= 0x14000;
         s12.y += 0x10000;

@@ -36,19 +36,19 @@ static inline s32 func_ov002_02109f14_inline(UnkStruct_02007bc4 *p) {
 }
 
 static inline s32 func_ov002_02109f14_inlineB(Unk02003260A *p) {
-    if (p != 0) {
-        if (p->vfunc_08() != 4) {
-            return 0;
-        }
-        if (p->vfunc_d4() != 0) {
-            return 0;
-        }
-        if (*OFFSET_PTR(u8, p, 0x65c) != 0) {
-            return 0;
-        }
-        return 1;
+    if (p == 0) {
+        return 0;
     }
-    return 0;
+    if (p->vfunc_08() != 4) {
+        return 0;
+    }
+    if (p->vfunc_d4() != 0) {
+        return 0;
+    }
+    if (*OFFSET_PTR(u8, p, 0x65c) != 0) {
+        return 0;
+    }
+    return 1;
 }
 
 static inline s32 func_ov002_02109f14_inlineC(s32 k) {
@@ -89,10 +89,38 @@ static inline s32 func_ov002_02109f14_inlineD(s32 k) {
     return 0;
 }
 
-// non-matching: size, frame: sub sp #116 vs #124; the loop counter at [sp, #44] vs [sp, #48]; the Vec3 locals at sp+80
-// and sp+104 vs sp+112 and sp+88; the loop over mUnk_6f1c leaves through its test vs a jump straight to the load of the
-// element; the data_020f18c8 pointer and the first result of the two virtual calls kept in registers vs stored at
-// [sp, #52] to [sp, #80]; 4 bytes smaller
+static inline Vec3 func_ov002_02109f14_inlineE(Unk02003260C *f, Unk02108820C *c) {
+    Vec3 v3;
+    v3.x = f->mUnk_19ec.x + (f->mUnk_1a10 + ((c->mUnk_00 - 128) << 9));
+    v3.y = 0;
+    v3.z = f->mUnk_19ec.y + (f->mUnk_1a18 + ((c->mUnk_04 - 96) << 9));
+    return v3;
+}
+
+static inline Unk02003260C *func_ov002_02109f14_inlineF(MapMgr *w) {
+    const Vec3 &v2 = func_02053e88(w->mUnk_6f18);
+    for (s32 i = 0; i < 4; i++) {
+        if (w->mUnk_6f1c[i] != 0 && w->mUnk_6f1c[i]->vfunc_34((Vec3 *) &v2) != 0) {
+            return w->mUnk_6f1c[i];
+        }
+    }
+    return 0;
+}
+
+static inline s32 func_ov002_02109f14_inlineG(UnkStruct_02007bc4 *x) {
+    UnkStruct_020f18c8 *o = data_020f18c8;
+    s32 m = x->vfunc_34();
+    s32 n = x->vfunc_18c();
+    return o->vfunc_11(m, n, 1);
+}
+
+static inline s32 func_ov002_02109f14_inlineH(UnkStruct_02007bc4 *x) {
+    UnkStruct_020f18c8 *o = data_020f18c8;
+    s32 m = x->vfunc_34();
+    s32 n = x->vfunc_18c();
+    return o->vfunc_12(m, n);
+}
+
 s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
     Unk020fb90c *p;
     s32 r;
@@ -101,7 +129,6 @@ s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
     s32 s;
     s32 e;
     s32 u;
-    s32 i;
     s32 k;
     Unk02003260A *g1;
     Unk02003260A *g2;
@@ -110,9 +137,6 @@ s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
     UnkStruct_02007bc4 *x;
     MapMgr *w;
     Unk02003260C *f;
-    Unk02003260C **v1;
-    UnkStruct_020f18c8 *o;
-    Vec3 v3;
     r = 0;
     q = 0;
     t = 0;
@@ -158,23 +182,9 @@ s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
                     s == 0) {
                     w = data_020f44bc;
                     if (w->mUnk_6f18 != 0) {
-                        const Vec3 &v2 = func_02053e88(w->mUnk_6f18);
-                        for (i = 0; i < 4; i++) {
-                            v1 = &w->mUnk_6f1c[i];
-                            if (*v1 != 0 && (*v1)->vfunc_34((Vec3 *) &v2) != 0) {
-                                break;
-                            }
-                        }
-                        if (i < 4) {
-                            f = *v1;
-                        } else {
-                            f = 0;
-                        }
+                        f = func_ov002_02109f14_inlineF(w);
                         if (f != 0) {
-                            v3.x = f->mUnk_19ec.x + (f->mUnk_1a10 + ((c->mUnk_00 - 128) << 9));
-                            v3.y = 0;
-                            v3.z = f->mUnk_19ec.y + (f->mUnk_1a18 + ((c->mUnk_04 - 96) << 9));
-                            Vec3 v4 = v3;
+                            Vec3 v4 = func_ov002_02109f14_inlineE(f, c);
                             if (func_0201bc7c(data_020f18b8, b, (Unk02040018E *) f, &v4) != 0) {
                                 func_02001ab8(&data_020f1878->mUnk_8c[*(&data_020f18ac->mUnk_56e8 + b)]);
                                 t = 1;
@@ -203,13 +213,13 @@ s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
                     k = x->vfunc_44();
                     if (k > 32 && k < 36 && b == x->vfunc_34() &&
                         (func_ov002_0210a7d4(x) != 0 || func_0201c21c(data_020f18b8, 0x10007b) != 0) &&
-                        data_020f18c8->vfunc_11(x->vfunc_34(), x->vfunc_18c(), 1) != 0) {
+                        func_ov002_02109f14_inlineG(x) != 0) {
                         g1 = 0;
                         g2 = 0;
                     } else {
                         if (func_ov002_02109f14_inlineC(x->vfunc_44()) != 0 && b == x->vfunc_34() &&
                             (func_ov002_0210a7d4(x) != 0 || func_0201c21c(data_020f18b8, 0x10007b) != 0) &&
-                            data_020f18c8->vfunc_12(x->vfunc_34(), x->vfunc_18c()) != 0) {
+                            func_ov002_02109f14_inlineH(x) != 0) {
                             g1 = 0;
                             g2 = 0;
                             q = 1;

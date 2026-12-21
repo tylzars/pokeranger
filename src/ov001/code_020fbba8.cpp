@@ -17,8 +17,8 @@ static inline void func_ov001_020fbba8_inline2(Unk020fd744 d, s32 c, s32 b, u32 
     reg_G3_TEXIMAGE_PARAM = (b << 23) | ((c << 20) | ((a >> 3) | (d << 26) | 0x40000000)) | e;
 }
 
-// non-matching: size, frame: 10 bytes larger; sub sp #140 vs #108; the multiply result stored to a sp slot vs kept
-// in r7; the parameter times 100 recomputed in r6 vs ldr from sp+36
+// non-matching: size, frame: sub sp #132 vs #108; the parameter times 100 in r6 vs ldr from sp+36; the multiply
+// result stored to a sp slot vs kept in r7; size 0x12b6 vs 0x12b4
 void func_ov001_020fbba8(Unk020fbba8 *a, s32 b) {
     func_ov001_020fbba8_inline2((Unk020fd744) a->mUnk_7c.mUnk_00, func_ov001_020feaf0(a->mUnk_7c.mUnk_04 - 1) - 2,
                                 func_ov001_020feaf0(a->mUnk_7c.mUnk_08 - 1) - 2, a->mUnk_7c.mUnk_0c, 0x000f0000);
@@ -124,8 +124,9 @@ void func_ov001_020fbba8(Unk020fbba8 *a, s32 b) {
         reg_G3_TEXPLTT_BASE = (u32) a->mUnk_108.mUnk_10 >> (4 - (a->mUnk_108.mUnk_00 == 2));
     }
     reg_G3_BEGIN_VTXS = 1;
+    s32 u = h;
+    q = ((func_ov001_020fead4(u) + 0x1800) / 3);
     s32 p = b * 0x1f40;
-    q = ((func_ov001_020fead4(h) + 0x1800) / 3);
     w = ((func_ov001_020fead4(p) + 0x1000) / (50));
     r = MUL_FIXED12_ROUNDED(w, q) * 30 / 2;
     reg_G3_MTX_MODE = 2;

@@ -144,18 +144,16 @@ Unk02003260A *UnkStruct_02007bc4::func_02008488() {
     return a;
 }
 
-static inline s32 func_02008364_inline(Unk02017a30 *p, s32 i) {
-    Unk02017a30B *e = &p->mUnk_24[i];
-    if (e->mUnk_00 == 1) {
-        if (e->mUnk_34.mUnk_30 != 0) {
-            return 1;
-        }
+enum Unk02008364A { Unk02008364A_0, Unk02008364A_1 };
+
+static inline Unk02008364A func_02008364_inline(Unk02017a30 *p, s32 i) {
+    Unk02008364A z = Unk02008364A_0;
+    if (p->mUnk_24[i].mUnk_00 == 1 && p->mUnk_24[i].mUnk_34.mUnk_30 != 0) {
+        z = Unk02008364A_1;
     }
-    return 0;
+    return z;
 }
 
-// non-matching: frame, regs, order: push {r4-r9, lr} vs push {r4-fp, lr}; loop address add r9, r0, #36 hoisted, mul and
-// ldr r7, [r9, r8] vs add data and pool word, mla lr and ldr ip, [lr, #36]; 42 words differ (first +0x0)
 s32 UnkStruct_02007bc4::func_02008364(Vec3 *param_1, s32 param_2, s32 param_3) {
     mUnk_75c = param_3;
     func_02007830(&mUnk_754, 0);

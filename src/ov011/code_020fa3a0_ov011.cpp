@@ -239,9 +239,6 @@ UnkStruct_0201e8d0B *ModeTravel::func_v118() {
     return 0;
 }
 
-// non-matching: size, frame: 6 bytes larger; the final store of r4 and the epilogue sit after the pool with the early
-// exits as b.n to them vs before the pool; in the second product by a data_020df688 entry the low word is in r7 and the
-// high word at sp+8 vs the low word at sp+8 and the high word in r7
 void ModeTravel::func_v119() {
     u32 c;
     s32 q;
@@ -261,7 +258,7 @@ void ModeTravel::func_v119() {
         c = mUnk_15c;
         if (c > 0x3a2 && c < 0x492) {
             func_02029f5c(&mUnk_0bc, 0);
-            q = ((240 - (c - 0x3a2)) << 9) / 240;
+            q = (s32) ((240 - (c - 0x3a2)) << 9) / 240;
             func_02029f10(&mUnk_0bc, q - 128,
                           data_020df688[((((s32) (mUnk_15c * 100) & 0xffff) >> 4) * 2)] / 0x400 + 100);
         } else {
@@ -289,9 +286,7 @@ void ModeTravel::func_v119() {
         } else if (c > 0x492 && c < 0x582) {
             s32 i;
             s32 j;
-            s32 k;
-            s32 w;
-            r7 = 0x1000 - (((c - 0x492) << 12) / 240);
+            r7 = 0x1000 - (s32) ((c - 0x492) << 12) / 240;
             func_02029f5c(&mUnk_10c, 0);
             r4 = 54;
             r6 = 144;
@@ -299,10 +294,9 @@ void ModeTravel::func_v119() {
             r4 += data_020df688[i + 1] * 256 / 0x1000 - 256;
             r6 += -data_020df688[i] * 256 / 0x1000;
             j = (((r7 * 36) & 0xffff) >> 4) * 2;
-            w = r7 * 10 / 0x200;
-            r4 += MUL_FIXED12_ROUNDED(-data_020df688[j], w);
-            k = r6 + MUL_FIXED12_ROUNDED(data_020df688[j + 1], w);
-            func_02029f10(&mUnk_10c, r4, k);
+            r4 += MUL_FIXED12_ROUNDED_S64(-data_020df688[j], (r7 * 10 / 0x200));
+            r6 += MUL_FIXED12_ROUNDED_S64(data_020df688[j + 1], (r7 * 10 / 0x200));
+            func_02029f10(&mUnk_10c, r4, r6);
         } else {
             func_02029f5c(&mUnk_10c, 1);
         }

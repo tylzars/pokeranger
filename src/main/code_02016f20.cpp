@@ -253,20 +253,24 @@ s32 func_02017794(Unk02017a30 *a, Unk02003260A *b) {
     return 1;
 }
 
-// non-matching: size, frame: 12 bytes smaller; the flag test and the three-way compare are folded into direct branches,
-// the flag in r6 and the result in r1 are not kept; r7 and the 52 byte frame are missing
+enum Unk020177fcA { Unk020177fcA_0, Unk020177fcA_1 };
+static inline Unk020177fcA func_020177fc_inline(Unk02017a30 *a, u32 b, u32 c) {
+    Unk020177fcA r = Unk020177fcA_0;
+    if (a->mUnk_24[b].mUnk_00 == 1 && a->mUnk_24[b].mUnk_0e == c) {
+        r = Unk020177fcA_1;
+    }
+    return r;
+}
 s32 func_020177fc(Unk02017a30 *a, u32 b) {
     Unk02017a30B *e = &a->mUnk_24[b];
     s32 t = e->mUnk_00;
     if (t == 1) {
-        s32 f = 0;
+        s32 f;
         s32 g;
         UnkStruct_02007bc4 *o;
         Unk020f398c *p;
         Unk02017a30D v;
-        if (t == 1 && a->mUnk_24[b].mUnk_0e == 0xff00) {
-            f = 1;
-        }
+        f = func_020177fc_inline(a, b, 0xff00);
         if (f) {
             g = 0;
         } else if (t == 1 && a->mUnk_24[b].mUnk_0e == 0xff02) {

@@ -33,8 +33,6 @@
 
 enum Unk0205dbd4F { Unk0205dbd4F_0 };
 
-// non-matching: size, call: 0x20 bytes vs 0x38; the base constructor inline in a thumb copy vs a blx at +8 in an arm
-// function
 inline MapFgmHandle::MapFgmHandle() {
     mUnk_10 = 0;
     mUnk_14 = 0;
@@ -435,8 +433,6 @@ MapSpecial::~MapSpecial() {
 
 Unk0205dbd4E::~Unk0205dbd4E() {}
 
-// non-matching: regs, order: the ldrb at +0x136 before the muls and adds at +0x142 to +0x146 vs after them; 6 words
-// differ (first +0x130)
 MapSpecial::MapSpecial(Unk02040018E *a)
     : mUnk_04(0), mUnk_05(0), mUnk_06(0), mUnk_08(a), mUnk_0c(7), mUnk_10(7), mUnk_14(0) {
     s32 i;
@@ -468,8 +464,6 @@ MapSpecial::MapSpecial(Unk02040018E *a)
         func_v12((p->mUnk_34 << 9) / 60);
     }
     if (p != 0) {
-        s32 d0 = 0;
-        s32 d1 = 0;
         for (i = 0; i < 4; i++) {
             if (p->mUnk_3c[i].mUnk_04 == 1) {
                 mUnk_50[i].mUnk_04 = 2;
@@ -478,9 +472,8 @@ MapSpecial::MapSpecial(Unk02040018E *a)
             } else {
                 mUnk_50[i].mUnk_04 = 1;
             }
-            u32 j = i;
-            mUnk_50[j].mUnk_08 = p->mUnk_3c[j].mUnk_05 != 0 ? 1 : d0;
-            mUnk_50[j].mUnk_09 = p->mUnk_3c[j].mUnk_06 != 0 ? 1 : d1;
+            mUnk_50[i].mUnk_08 = p->mUnk_3c[i].mUnk_05 != 0;
+            mUnk_50[i].mUnk_09 = p->mUnk_3c[i].mUnk_06 != 0;
             func_v18(i);
         }
     } else {

@@ -6,8 +6,13 @@
 
 #pragma thumb off
 
-// non-matching: frame, pool, regs, order: the stores at +0x10 and +0x14 go to sp+0x44, sp+0x48 vs
-// sp+0x3c, sp+0x40; the array base add at +0x38 is sp+88 vs sp+92; 367 words differ from +0x10
+struct Unk0204e0a4C {
+    Vec3 m;
+};
+
+// non-matching: frame, regs, order: the ldrb of byte 6 before byte 7 at +0x29c vs byte 7 before byte 6; the sum in r3
+// at +0x43c vs r4; add fp, sl, r0 and ldr r5, [fp, r6] at +0x484 vs mla r1 and ldr r5, [r2, #3260]; 200 words differ
+// (first +0x298)
 void func_0204e0a4(MapSnatch *a) {
     Unk020b2bfc x;
     Vec3 d;
@@ -28,6 +33,12 @@ void func_0204e0a4(MapSnatch *a) {
     s32 p;
     s32 q;
     s32 s;
+    s32 v9;
+    s32 l0;
+    s32 m0;
+    s32 m2;
+    s32 t2;
+    s32 z;
     s32 t;
     x.mUnk_00 = 1;
     x.mUnk_04 = 1;
@@ -75,80 +86,79 @@ void func_0204e0a4(MapSnatch *a) {
         b[j].mUnk_04 = b[j].mUnk_00->mUnk_368 + 4;
         n++;
     }
-    i = 0;
+    v9 = 0;
     if (n > 0) {
         c[0].mUnk_06 = 0;
         c[0].mUnk_00 = b[0].mUnk_00->vfunc_33();
         for (j = 1; j < n; j++) {
             UnkStruct_020346f0 *v = b[j].mUnk_00;
-            if (c[i].mUnk_00 != v->vfunc_33()) {
-                i++;
-                c[i - 1].mUnk_07 = j - 1;
-                c[i].mUnk_06 = j;
-                c[i].mUnk_00 = v->vfunc_33();
+            if (c[v9].mUnk_00 != v->vfunc_33()) {
+                c[v9].mUnk_07 = j - 1;
+                v9++;
+                c[v9].mUnk_06 = j;
+                c[v9].mUnk_00 = v->vfunc_33();
             }
         }
-        c[i].mUnk_07 = n - 1;
-        i++;
+        c[v9].mUnk_07 = n - 1;
+        v9++;
     }
-    for (j = 0; j < i; j++) {
-        l = c[j].mUnk_07 - c[j].mUnk_06 + 1;
-        if (l == 1) {
+    for (j = 0; j < v9; j++) {
+        l0 = c[j].mUnk_07 - c[j].mUnk_06 + 1;
+        if (l0 == 1) {
             Unk0204e0a4A *u = &b[c[j].mUnk_06];
             u->mUnk_08 = u->mUnk_04;
             u->mUnk_0a = func_020b2bb8(&x, f);
         } else {
-            for (m = h; m < l; m++) {
-                if (m & 1) {
-                    b[m + c[j].mUnk_06].mUnk_0a = f;
+            for (m0 = h; m0 < l0; m0++) {
+                if (m0 & 1) {
+                    b[m0 + c[j].mUnk_06].mUnk_0a = f;
                 } else {
-                    b[m + c[j].mUnk_06].mUnk_0a = g;
+                    b[m0 + c[j].mUnk_06].mUnk_0a = g;
                 }
             }
             b[c[j].mUnk_06].mUnk_08 = b[c[j].mUnk_06].mUnk_04;
-            for (m = k; m < l; m++) {
-                Unk0204e0a4A *u = &b[m + c[j].mUnk_06];
-                Unk0204e0a4A *v = &b[m + c[j].mUnk_06 - 1];
-                s32 y = u->mUnk_04;
-                s32 z = v->mUnk_04;
+            for (m0 = k; m0 < l0; m0++) {
+                s32 y = b[m0 + c[j].mUnk_06].mUnk_04;
+                z = b[m0 + c[j].mUnk_06 - 1].mUnk_04;
                 s32 w = z + y;
                 if (z < y) {
                     z = y;
                 }
+                s32 t;
                 if (w > 36) {
-                    s32 v1 = FX_Sqrt((w * w << 12) - 0x510000) >> 12;
-                    if (v1 < z) {
-                        v1 = z;
+                    t = FX_Sqrt((w * w << 12) - 0x510000) >> 12;
+                    if (t < z) {
+                        t = z;
                     }
-                    u->mUnk_08 = v1 + v->mUnk_08;
                 } else {
-                    u->mUnk_08 = z + v->mUnk_08;
+                    t = z;
                 }
+                b[m0 + c[j].mUnk_06].mUnk_08 = t + b[m0 + c[j].mUnk_06 - 1].mUnk_08;
             }
         }
         c[j].mUnk_04 =
             (b[c[j].mUnk_07].mUnk_08 + b[c[j].mUnk_07].mUnk_04) - (b[c[j].mUnk_06].mUnk_08 - b[c[j].mUnk_06].mUnk_04);
     }
     s = 0;
-    for (j = 0; j < i; j++) {
+    for (j = 0; j < v9; j++) {
         s += c[j].mUnk_04;
     }
     if (r != -1) {
         b[n].mUnk_00 = a->mUnk_1cbc[r].mUnk_00;
         b[n].mUnk_06 = r;
-        b[n].mUnk_04 = b[n].mUnk_00->mUnk_368 + 4;
+        b[n].mUnk_04 = a->mUnk_1cbc[r].mUnk_00->mUnk_368 + 4;
         b[n].mUnk_08 = b[n].mUnk_04;
         b[n].mUnk_0a = 0;
         p = s >> 1;
         l = 0;
         o = 0;
-        for (; l < i; l++) {
+        for (; l < v9; l++) {
             o += c[l].mUnk_04;
             if (o > p) {
                 break;
             }
         }
-        for (m = i; m > l; m--) {
+        for (m = v9; m > l; m--) {
             c[m].mUnk_00 = c[m - 1].mUnk_00;
             c[m].mUnk_04 = c[m - 1].mUnk_04;
             c[m].mUnk_06 = c[m - 1].mUnk_06;
@@ -158,14 +168,14 @@ void func_0204e0a4(MapSnatch *a) {
         c[l].mUnk_04 = b[n].mUnk_04 << 1;
         c[l].mUnk_06 = n;
         c[l].mUnk_07 = n;
-        i++;
+        v9++;
     }
     s = 0;
-    for (j = 0; j < i; j++) {
-        m = c[j].mUnk_06;
-        t = c[j].mUnk_07;
-        for (; m <= t; m++) {
-            b[m].mUnk_08 += 2;
+    for (j = 0; j < v9; j++) {
+        m2 = c[j].mUnk_06;
+        t2 = c[j].mUnk_07;
+        for (; m2 <= t2; m2++) {
+            b[m2].mUnk_08 += 2;
         }
         c[j].mUnk_04 += 4;
         s += c[j].mUnk_04;
@@ -180,12 +190,12 @@ void func_0204e0a4(MapSnatch *a) {
         o = 0x80000 / s;
         p = 0x8000;
     }
-    d = a->mUnk_19ec;
+    *(Unk0204e0a4C *) &d = *(Unk0204e0a4C *) &a->mUnk_19ec;
     d.x += 0x1000;
     d.z += 0x60800;
     d.x += p;
     d.z += 0xb400;
-    for (j = 0; j < i; j++) {
+    for (j = 0; j < v9; j++) {
         m = c[j].mUnk_06;
         t = c[j].mUnk_07;
         for (; m <= t; m++) {
@@ -197,9 +207,7 @@ void func_0204e0a4(MapSnatch *a) {
             e.z = v2 - (b[m].mUnk_0a << 9);
             q = b[m].mUnk_06 * v1;
             a->mUnk_1cbc[b[m].mUnk_06].mUnk_00->vfunc_74(&e);
-            a->mUnk_1cbc[b[m].mUnk_06].mUnk_04.x = e.x;
-            a->mUnk_1cbc[b[m].mUnk_06].mUnk_04.y = e.y;
-            a->mUnk_1cbc[b[m].mUnk_06].mUnk_04.z = e.z;
+            *(Unk0204e0a4C *) &a->mUnk_1cbc[b[m].mUnk_06].mUnk_04 = *(Unk0204e0a4C *) &e;
         }
         d.x += (s32) (((s64) (c[j].mUnk_04 << 9) * o + 0x800) >> 12);
     }

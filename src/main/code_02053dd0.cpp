@@ -10,7 +10,7 @@ static inline void func_02053dd0_inline(Vec3 *d, Vec3 p) {
     d->z = p.z;
 }
 
-Vec3 func_02053dd0(u8 *a, Unk02003260C *b) {
+Unk02053e88A func_02053dd0(u8 *a, Unk02003260C *b) {
     Vec3 v = func_02053e88(a);
     Vec3 q;
     Vec3 t;
@@ -33,5 +33,5 @@ Vec3 func_02053dd0(u8 *a, Unk02003260C *b) {
             v.z = t.z;
         }
     }
-    return v;
+    return (Unk02053e88A &) v;
 }

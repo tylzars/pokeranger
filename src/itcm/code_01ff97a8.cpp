@@ -20,14 +20,35 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: sub sp #76 vs #108; push {r4-r9, sl, fp, lr} vs push {r4-r9, lr}; 0x5fc vs 0x634; the copy
-// at +0x1f8: mov r0, sl vs ldm r0, {r0, r1, r2}; the copy at +0x490: beq vs ldm
+static inline Vec3 func_01ff97a8_inline(Vec3 *p) {
+    Vec3 x;
+    x.x = p->x & -0x200;
+    x.y = p->y & -0x200;
+    x.z = p->z & -0x200;
+    return x;
+}
+
+struct Unk01ff97a8A : Vec3 {
+    Unk01ff97a8A() {}
+};
+
+static inline Unk01ff97a8A func_01ff97a8_inline2(UnkStruct_02007bc4 *a) {
+    Unk01ff97a8A x;
+    x.x = a->mUnk_670;
+    x.y = a->mUnk_674;
+    x.z = a->mUnk_678;
+    return x;
+}
+
 extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
     Unk02006dbc *p;
-    Vec3 q, w, e, f, t, e2, f2;
+    Vec3 q;
     Unk0206a318C s;
-    s32 b, c, d, g, h, i, j, k, l, m;
-    u16 n, n2, n3;
+    u8 c;
+    u16 n;
+    u16 n2, n3;
+    s32 b;
+    s32 d, g, h, i, j, k, l, m;
 
     if (func_02012ac0(a) != 0) {
         return;
@@ -53,13 +74,11 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
     c = a->mUnk_412;
     if (b != 0) {
         d = (b << 14) / (b + c);
-        g = n & 0x3e0;
-        h = n & 0x7c00;
         i = n & 0x1f;
-        g >>= 5;
-        j = h >> 10;
         k = (31 - i) * d;
+        g = (n & 0x3e0) >> 5;
         l = (31 - g) * d;
+        j = (n & 0x7c00) >> 10;
         m = (31 - j) * d;
         h = i + (k >> 14);
         i = g + (l >> 14);
@@ -101,16 +120,13 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
             q.y += 0x400;
         }
     }
-    t.x = a->mUnk_670;
-    t.y = a->mUnk_674;
-    t.z = a->mUnk_678;
-    func_020b1434(&q, &t);
-    w = q;
-    d = func_02009ad8(a);
-    g = 1;
-    h = 0;
+    func_020b1434(&q, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline2(a));
+    Vec3 w = q;
+    s32 u = func_02009ad8(a);
+    s32 e = 1;
+    s32 f = 0;
     if (a->mUnk_750 == 3) {
-        g = h;
+        e = f;
     }
     i = func_02058154(&a->mUnk_2fc, &q);
     j = func_02058084((Unk02058450E *) &a->mUnk_2fc, &q);
@@ -121,9 +137,9 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
         a->mUnk_8a = l;
         a->mUnk_507 = 1;
         if (func_020580d0((Unk02058450E *) &a->mUnk_2fc, &q) != 0) {
-            h = 1;
+            f = 1;
         }
-    } else if (g != 0 && (m = j - k) > 0) {
+    } else if (e != 0 && (m = j - k) > 0) {
         a->mUnk_8c |= 2;
         a->mUnk_8a = m;
         q.y = -(m << 9);
@@ -145,7 +161,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
             a->mUnk_507 = 0;
         }
     }
-    if (h != 0) {
+    if (f != 0) {
         if (func_0206efd8((Unk020655e0C *) &a->mUnk_7e8) == 0) {
             func_0200de44(&s, a, i, a->mUnk_750 != 0);
             a->mUnk_7e8 = (s32) s.mUnk_00;
@@ -163,7 +179,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
             a->mUnk_6e0->mUnk_84 |= 2;
             a->mUnk_6e0->mUnk_82 = l;
             a->mUnk_507 = 1;
-        } else if (g != 0 && (j -= k) > 0) {
+        } else if (e != 0 && (j -= k) > 0) {
             a->mUnk_6e0->mUnk_84 |= 2;
             a->mUnk_6e0->mUnk_82 = j;
             w.y = -(j << 9);
@@ -172,38 +188,30 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
             a->mUnk_6e0->mUnk_84 &= ~2;
         }
     }
-    b = func_02090bfc() * d >> 5;
+    b = func_02090bfc(&a->mUnk_4d4) * u >> 5;
     if (b > 31) {
         b = 31;
     } else if (b < 0) {
         b = 0;
     }
     a->mUnk_505 = b;
-    e.x = q.x & -0x200;
-    e.y = q.y & -0x200;
-    e.z = q.z & -0x200;
-    f = e;
-    func_0200702c(&a->mUnk_08, &f);
+    func_0200702c(&a->mUnk_08, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline(&q));
     if (a->mUnk_614 != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable((const u16 *) func_02005c60());
-        func_020071f8(&a->mUnk_08, 0, 2, 3, 21, d, 0);
+        func_020071f8(&a->mUnk_08, 0, 2, 3, 21, u, 0);
     } else {
-        func_020071f8(&a->mUnk_08, 0, 0, 3, 21, d, 0);
+        func_020071f8(&a->mUnk_08, 0, 0, 3, 21, u, 0);
     }
     func_02007484(&a->mUnk_08, q.z, 3);
     if (a->mUnk_6e0 != 0) {
-        e2.x = w.x & -0x200;
-        e2.y = w.y & -0x200;
-        e2.z = w.z & -0x200;
-        f2 = e2;
-        func_0200702c(a->mUnk_6e0, &f2);
+        func_0200702c(a->mUnk_6e0, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline(&w));
         if (a->mUnk_614 != 0) {
             reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
             G3X_SetToonTable((const u16 *) func_02005c60());
-            func_020071f8(a->mUnk_6e0, 0, 2, 3, 21, d, 0);
+            func_020071f8(a->mUnk_6e0, 0, 2, 3, 21, u, 0);
         } else {
-            func_020071f8(a->mUnk_6e0, 0, 0, 3, 21, d, 0);
+            func_020071f8(a->mUnk_6e0, 0, 0, 3, 21, u, 0);
         }
         func_02007484(a->mUnk_6e0, a->vfunc_130()->z - 10, 3);
     }

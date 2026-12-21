@@ -78,7 +78,7 @@ static inline void func_02057314_inline2(Vec3 *a, Vec3 *p) {
     func_020b141c(a, &v);
 }
 
-Vec3 func_02057314(Unk02058450E *a, Vec3 *b, s32 c) {
+Unk02053e88A func_02057314(Unk02058450E *a, Vec3 *b, s32 c) {
     Vec3 r;
     Vec3 s;
     Vec3 t2;
@@ -163,7 +163,7 @@ Vec3 func_02057314(Unk02058450E *a, Vec3 *b, s32 c) {
         func_020b1434(&r, &s);
     }
 end:
-    return r;
+    return (Unk02053e88A &) r;
 }
 
 u8 func_02057610(Unk02058450E *a, s32 b) {

@@ -9,20 +9,22 @@
 #include "main/code_020147d4.h"
 #include "main/code_02046e3c.h"
 
+enum Unk02045bc0A { Unk02045bc0A_0, Unk02045bc0A_1 };
+
 #pragma thumb off
 
-// non-matching: size, frame: sub sp #52 vs #60; the add at +0x54 from r2 vs ldr of data_020f18ac and data_020f1878
-// before it; 2 pool loads at +0x78 and +0x7c vs 2 at +0x80 and +0x84 repeated before each of 3 calls; mul at +0x104
-// and add at +0x10c vs mla at +0x104 and ldr at +0x108; 16 bytes smaller
+// non-matching: frame, pool, regs, order: the add at +0x54 from r2 vs ldr of data_020f18ac and data_020f1878 before it;
+// the loop counter in r6 vs r5; ldr r2, [r3, #20] at +0x108 vs ldr r3, [r1, #132]; the flag f in r4 vs fp;
+// 240 words differ (first +0x54)
 void UnkStruct_02045bc0::func_02045bc0(s32 a) {
     u32 r8;
+    s32 v1;
     u32 r7;
     u32 r6;
     s32 i;
     Unk020346f0D v;
     Unk020346f0D w;
     Unk02001af4 *o;
-    s32 v1;
     u8 *p;
     for (i = 0; i < data_020f18ac->mUnk_56e2; i++) {
         if (a == (data_020f18ac->mUnk_56e6 + 1)[i]) {
@@ -35,7 +37,8 @@ found:
         r8 = func_02001af4(&data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]]) & 0x4000;
         r7 = func_02001af0(&data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]]) & 0x4000;
         r6 = func_02001af8(&data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]]) & 0x4000;
-        v = data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]].mUnk_14;
+        o = &data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]];
+        v = o->mUnk_14;
         u32 f = func_02046518(this, a) == 0;
         v1 = a * 0x8c;
         if (mUnk_08[a].mUnk_02 == 0) {
@@ -87,10 +90,12 @@ found:
                 u32 t = func_02001af4(o);
                 if ((t & func_02001ba4(o)) && f == 0) {
                     s32 k;
+                    Unk02045bc0A z0 = Unk02045bc0A_0;
+                    Unk02045bc0A z1 = Unk02045bc0A_1;
                     for (k = 0; k < 5; k++) {
                         if (func_02046638(i, &w, data_020dd96c[k])) {
                             r8 |= 0x4000;
-                            if (func_020460e4(this, a, &w, r8, r6, r7, 0, 1)) {
+                            if (func_020460e4(this, a, &w, r8, r6, r7, z0, z1)) {
                                 *p = 1;
                                 ((Unk02045bc0B *) ((u8 *) this + v1))->mUnk_88 = w.mUnk_00;
                                 ((Unk02045bc0B *) ((u8 *) this + v1))->mUnk_8c = w.mUnk_04;

@@ -19,9 +19,13 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: 4 bytes smaller (0x2ac vs 0x2b0), sub sp #44 where it has #52; the loads from +0x14 and
-// +0x18 are stored to sp+0x2c and sp+0x30 and not reloaded; the packed halves are spilled to other sp slots in a
-// different order
+struct Unk0205ff3cA {
+    s32 x;
+    s32 y;
+};
+
+// non-matching: frame, pool, regs, order: the asrs at +0x84: r5 vs r0; the negs at +0x88: r0 vs r1; the stores at +0xc8
+// and +0xd0 to sp+0 and sp+4 vs the store at +0xa8 to sp+0; 112 words differ (first +0x10)
 void func_0205ff3c(Unk0205f778B *a) {
     s32 k;
     s32 f;
@@ -71,8 +75,9 @@ void func_0205ff3c(Unk0205f778B *a) {
         reg_G3_POLYGON_ATTR = 0x021f0080;
         reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x59200000;
         reg_G3_TEXPLTT_BASE = t2 >> 4;
-        x = a->mUnk_14;
-        y = a->mUnk_18;
+        Unk0205ff3cA s = *(Unk0205ff3cA *) &a->mUnk_14;
+        x = s.x;
+        y = s.y;
         f = (x - 0x80) << 21 >> 16;
         y = -(y - 0x60) << 21 >> 16;
         reg_G3_BEGIN_VTXS = 1;
@@ -602,7 +607,6 @@ static inline void func_02060b3c_inline(MapWeatherSmokeWhite *a, Vec3 *w) {
 
 void MapWeatherSmokeWhite::vfunc_2() {
     Vec3 w;
-    Vec3 v;
     u8 *g;
     s32 t;
     s32 m;
@@ -611,8 +615,8 @@ void MapWeatherSmokeWhite::vfunc_2() {
     if (mUnk_4a != 0) {
         g = data_020f44bc->mUnk_6f18;
         if (g != 0) {
-            v = func_02053dd0(g, (Unk02003260C *) mUnk_34);
-            w = v;
+            const Vec3 &r = func_02053dd0(g, (Unk02003260C *) mUnk_34);
+            w = r;
             func_02060b3c_inline(this, &w);
             m = VEC_Mag(&w);
             if (m < 0x10000) {

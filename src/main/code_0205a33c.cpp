@@ -7,13 +7,31 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: sub sp #276 vs #252; ldrh at +0x72: spilled to a stack slot vs kept in r3; the str at
-// +0x70: sp+24 vs sp+68; the str at +0xce: sp+72 vs sp+96; 24 bytes larger
+static inline s32 func_0205a33c_inline(Unk02040018E *d, s32 n, s32 m) {
+    if (d == 0) {
+        return 0;
+    }
+    Vec3 v = d->mUnk_19ec;
+    v.x += n << 9;
+    v.y = 0;
+    v.z += m << 9;
+    return func_02059db8_inline_b(d, v.x, v.y, v.z);
+}
+static inline s32 func_0205a33c_inline2(Unk02040018E *d, Unk02059db8D *c) {
+    if (d != 0) {
+        Vec3 v = d->mUnk_19ec;
+        v.x += c->mUnk_00 << 9;
+        v.y = 0;
+        v.z += c->mUnk_02 << 9;
+        return func_02059db8_inline(&v);
+    }
+    return 0;
+}
+// non-matching: size, frame: the ldrh at +0x72: r7 vs r3; the Vec3 copy at +0x7e: pointer in r3 vs r7; the bne at +0x76
+// vs beq; size 0x560 vs 0x55c, 194 words apart
 void func_0205a33c(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Unk02040018E *d, s32 e) {
     Unk02003260A *o;
     Unk02003260A *r;
-    s32 m;
-    s32 n;
     s32 t;
     s32 s;
     Unk02059db8F *p;
@@ -38,31 +56,15 @@ void func_0205a33c(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Unk02040018
             a->mUnk_0e--;
             return;
         }
-        m = c->mUnk_02;
-        n = c->mUnk_00;
-        s = 0;
-        if (d != 0) {
-            Vec3 v = d->mUnk_19ec;
-            v.x += n << 9;
-            v.y = 0;
-            v.z += m << 9;
-            s = func_02059db8_inline_b(d, v.x, v.y, v.z);
-        }
+        s = func_0205a33c_inline(d, c->mUnk_00, c->mUnk_02);
         if (s != 0 && e == 0) {
             return;
         }
         if (c->mUnk_06 == 0) {
-            func_0205af0c(a, c->mUnk_0c, n, m, d, a->mUnk_10, b);
+            func_0205af0c(a, c->mUnk_0c, c->mUnk_00, c->mUnk_02, d, a->mUnk_10, b);
             a->mUnk_0e = 0x708;
         } else if (c->mUnk_06 == 1) {
-            s = 0;
-            if (d != 0) {
-                Vec3 v = d->mUnk_19ec;
-                v.x += n << 9;
-                v.y = 0;
-                v.z += m << 9;
-                s = func_02059db8_inline(&v);
-            }
+            s = func_0205a33c_inline2(d, c);
             if (s != 0 || e != 0) {
                 s32 q = c->mUnk_0c;
                 s32 f = 0;
@@ -98,20 +100,13 @@ void func_0205a33c(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Unk02040018
                 a->mUnk_0e = 0x708;
             }
         } else if (c->mUnk_06 == 2) {
-            s = 0;
-            if (d != 0) {
-                Vec3 v = d->mUnk_19ec;
-                v.x += n << 9;
-                v.y = 0;
-                v.z += m << 9;
-                s = func_02059db8_inline(&v);
-            }
+            s = func_0205a33c_inline2(d, c);
             if (s != 0 || e != 0) {
                 func_0205afc8(a, b, c, d, a->mUnk_10);
                 a->mUnk_0e = 600;
             }
         } else if (c->mUnk_06 == 5) {
-            func_0205abc8(a, c->mUnk_0c, n, m, d, a->mUnk_10);
+            func_0205abc8(a, c->mUnk_0c, c->mUnk_00, c->mUnk_02, d, a->mUnk_10);
         }
         o = func_02007818(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
         if (o == 0) {

@@ -54,8 +54,6 @@ static inline Unk020194b0 *func_0204ac68_inline(s16 a) {
     return data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a];
 }
 
-// non-matching: regs, order: the loop locals in r7/r8/r9 vs r9/r7/r8 (+0x1750 to +0x201c); 52 words differ (first
-// +0x1068)
 int MapSnatch::func_0204ac68() {
     s32 a;
     s32 b;
@@ -459,12 +457,10 @@ int MapSnatch::func_0204ac68() {
                     if (mUnk_1a2b == 0) {
                         if (mUnk_1b9c != 0) {
                             func_0204eb14(this, mUnk_1b9c, 0, mUnk_1b98, 0);
-                        } else if (mUnk_1b98 != 0) {
-                            if (func_0201979c(func_0204ac68_inline(mUnk_1af0)) == 0) {
-                                func_0204eb14(this, 0x12e0014, 0, mUnk_1b98, 0);
-                            } else {
-                                func_0204eb14(this, 0x12e000a, 0, mUnk_1b98, 0);
-                            }
+                        } else if (mUnk_1b98 == 0 || func_0201979c(func_0204ac68_inline(mUnk_1af0)) == 0) {
+                            func_0204eb14(this, 0x12e0014, 0, mUnk_1b98, 0);
+                        } else {
+                            func_0204eb14(this, 0x12e000a, 0, mUnk_1b98, 0);
                         }
                     }
                     if (c != 0) {
@@ -604,12 +600,12 @@ int MapSnatch::func_0204ac68() {
                 mUnk_1b22 = 2;
                 mUnk_1aec = 26;
             } else if (b == 1) {
-                c = func_0204f568(mUnk_1af0);
+                s32 n = func_0204f568(mUnk_1af0);
                 s32 i = mUnk_1cb8 - 1;
-                while (c > 0) {
+                while (n > 0) {
                     if (mUnk_1cbc[i].mUnk_00 != 0) {
                         if (func_020177fc(&data_020f18ac->mUnk_60dc[mUnk_1af0], mUnk_1cbc[i].mUnk_10) != 0) {
-                            c = c - 1;
+                            n = n - 1;
                             mUnk_1cbc[i].mUnk_00->mUnk_418 |= 0x200;
                         }
                     }
@@ -705,15 +701,15 @@ int MapSnatch::func_0204ac68() {
                     data_020f4724->mUnk_09c->vfunc_11(13);
                 }
                 mUnk_1afa = 0;
-                q = 0;
+                UnkStruct_020346f0 *n = 0;
                 for (s32 i = 0; i < mUnk_1cb8; i++) {
                     p = mUnk_1cbc[i].mUnk_00;
                     if (p != 0) {
                         if ((p->mUnk_418 & 0x3e0) != 0) {
-                            if (q == 0) {
-                                q = p;
+                            if (n == 0) {
+                                n = p;
                             } else {
-                                q = 0;
+                                n = 0;
                                 break;
                             }
                         }
@@ -729,27 +725,27 @@ int MapSnatch::func_0204ac68() {
                     }
                 }
                 func_0204eb6c(this);
-                if (q != 0) {
-                    func_0204ea98(this, 0x12e0006, q->vfunc_12());
+                if (n != 0) {
+                    func_0204ea98(this, 0x12e0006, n->vfunc_12());
                 } else {
                     func_0204ea98(this, 0x12e0007, 0);
                 }
                 mUnk_1aec = 28;
             }
             break;
-        case 28:
-            a = 0;
+        case 28: {
+            s32 n = 0;
             for (s32 i = 0; i < mUnk_1cb8; i++) {
                 if (mUnk_1cbc[i].mUnk_00 != 0) {
                     if (mUnk_1cbc[i].mUnk_14 == 0) {
                         if (mUnk_1cbc[i].mUnk_00->vfunc_30() == 0) {
-                            a = 1;
+                            n = 1;
                             break;
                         }
                     }
                 }
             }
-            if (a == 0) {
+            if (n == 0) {
                 for (s32 i = 0; i < mUnk_1cb8; i++) {
                     if (mUnk_1cbc[i].mUnk_00 != 0) {
                         if (mUnk_1cbc[i].mUnk_14 == 0) {
@@ -787,6 +783,7 @@ int MapSnatch::func_0204ac68() {
                 }
             }
             break;
+        }
         case 29:
             mUnk_1b01 = 0;
             break;
@@ -806,41 +803,36 @@ int MapSnatch::func_0204ac68() {
     func_0204ce38(this);
     func_0204dee8(this);
     for (s32 i = 0; i < 8; i++) {
-        s32 n = i * 12;
-        Unk02003260G *w = (Unk02003260G *) ((u8 *) this + 0x1c48 + n);
-        if (func_02007818(w) != 0) {
-            if (func_02007818(w) != 0) {
-                r = (UnkStruct_020346f0 *) w->mUnk_00;
-            } else {
-                r = 0;
-            }
-            if (r->mUnk_660 != 0) {
+        if (func_02007818(&mUnk_1c48[i]) != 0) {
+            UnkStruct_020346f0 *r2 =
+                func_02007818(&mUnk_1c48[i]) ? (UnkStruct_020346f0 *) mUnk_1c48[i].mUnk_00.mUnk_00 : 0;
+            if (r2->mUnk_660 != 0) {
                 if (mUnk_1b03 != 0) {
-                    c = r->mUnk_728 - 1;
-                    j = *(s16 *) ((u8 *) this + n + 0x1c50);
-                    k = *(s16 *) ((u8 *) this + n + 0x1c52);
-                    d = r->mUnk_72c;
-                    if (c < 0) {
-                        c = 0;
-                    } else if (c > 10) {
-                        c = 10;
+                    s32 j2 = mUnk_1c48[i].mUnk_08;
+                    s32 k2 = mUnk_1c48[i].mUnk_0a;
+                    s32 c2 = r2->mUnk_728 - 1;
+                    s32 d2 = r2->mUnk_72c;
+                    if (c2 < 0) {
+                        c2 = 0;
+                    } else if (c2 > 10) {
+                        c2 = 10;
                     }
-                    e = c * 60 + k;
+                    e = c2 * 60 + k2;
                     e = mUnk_1b18 + e;
                     if ((u32) e < 0x14996ff) {
                         mUnk_1b18 = e;
                     } else {
                         mUnk_1b18 = 0x14996ff;
                     }
-                    if (d > 1) {
-                        mUnk_1b48->func_02028da8(r->vfunc_76(), d);
-                        j = j * d;
+                    if (d2 > 1) {
+                        mUnk_1b48->func_02028da8(r2->vfunc_76(), d2);
+                        j2 = j2 * d2;
                     }
-                    if (j > 0) {
-                        data_020f18c8->vfunc_26(mUnk_1af0, j);
+                    if (j2 > 0) {
+                        data_020f18c8->vfunc_26(mUnk_1af0, j2);
                     }
                 }
-                func_02007830(w, 0);
+                func_02007830(&mUnk_1c48[i].mUnk_00, 0);
             }
         }
     }

@@ -12,6 +12,12 @@ BgMgr::BgMgr() {
     func_0202ad0c();
 }
 
+static inline Unk0202ad04B func_0202b290_inline(u16 a) {
+    Unk0202ad04B b;
+    b.mUnk_00 = a;
+    return b;
+}
+
 void func_0202b4f8(u32 a, Unk020f3988B *b) {
     switch (a) {
         case 0:
@@ -137,10 +143,7 @@ void BgMgr::func_0202b2cc() {
 }
 
 void BgMgr::func_0202b290() {
-    Unk0202ad04B b;
-    volatile Unk0202ad04B a;
-    a.mUnk_00 = reg_G2_BG3CNT;
-    b.mUnk_00 = a.mUnk_00;
+    Unk0202ad04B b = func_0202b290_inline(reg_G2_BG3CNT);
     func_0202b4f8(b.mUnk_00C.mUnk_00_14, &mUnk_08[3]);
 }
 
@@ -154,10 +157,7 @@ void BgMgr::func_0202b250() {
 }
 
 void BgMgr::func_0202b214() {
-    Unk0202ad04B b;
-    volatile Unk0202ad04B a;
-    a.mUnk_00 = reg_G2_BG3CNT;
-    b.mUnk_00 = a.mUnk_00;
+    Unk0202ad04B b = func_0202b290_inline(reg_G2_BG3CNT);
     func_0202b47c(b.mUnk_00C.mUnk_00_14, &mUnk_08[3]);
 }
 
@@ -182,15 +182,11 @@ void BgMgr::func_0202b19c() {
 void BgMgr::func_0202b12c() {
     Unk0202ad04B b1;
     Unk0202ad04B b2;
-    volatile Unk0202ad04B a1;
-    volatile Unk0202ad04B a2;
     if ((reg_G2_BG3CNT & 0x84) == 0) {
-        a1.mUnk_00 = reg_G2_BG3CNT;
-        b1.mUnk_00 = a1.mUnk_00;
+        b1 = func_0202b290_inline(reg_G2_BG3CNT);
         func_0202b400(b1.mUnk_00C.mUnk_00_14, &mUnk_08[3]);
     } else {
-        a2.mUnk_00 = reg_G2_BG3CNT;
-        b2.mUnk_00 = a2.mUnk_00;
+        b2 = func_0202b290_inline(reg_G2_BG3CNT);
         func_0202b380(b2.mUnk_00C.mUnk_00_14, &mUnk_08[3]);
     }
 }
@@ -219,10 +215,7 @@ void BgMgr::func_0202b07c() {
 }
 
 void BgMgr::func_0202b040() {
-    Unk0202ad04B b;
-    volatile Unk0202ad04B a;
-    a.mUnk_00 = reg_G2S_DB_BG3CNT;
-    b.mUnk_00 = a.mUnk_00;
+    Unk0202ad04B b = func_0202b290_inline(reg_G2S_DB_BG3CNT);
     func_0202b4f8(b.mUnk_00C.mUnk_00_14, &mUnk_08[7]);
 }
 
@@ -236,10 +229,7 @@ void BgMgr::func_0202b000() {
 }
 
 void BgMgr::func_0202afc4() {
-    Unk0202ad04B b;
-    volatile Unk0202ad04B a;
-    a.mUnk_00 = reg_G2S_DB_BG3CNT;
-    b.mUnk_00 = a.mUnk_00;
+    Unk0202ad04B b = func_0202b290_inline(reg_G2S_DB_BG3CNT);
     func_0202b47c(b.mUnk_00C.mUnk_00_14, &mUnk_08[7]);
 }
 
@@ -264,15 +254,11 @@ void BgMgr::func_0202af4c() {
 void BgMgr::func_0202aedc() {
     Unk0202ad04B b1;
     Unk0202ad04B b2;
-    volatile Unk0202ad04B a1;
-    volatile Unk0202ad04B a2;
     if ((reg_G2S_DB_BG3CNT & 0x84) == 0) {
-        a1.mUnk_00 = reg_G2S_DB_BG3CNT;
-        b1.mUnk_00 = a1.mUnk_00;
+        b1 = func_0202b290_inline(reg_G2S_DB_BG3CNT);
         func_0202b400(b1.mUnk_00C.mUnk_00_14, &mUnk_08[7]);
     } else {
-        a2.mUnk_00 = reg_G2S_DB_BG3CNT;
-        b2.mUnk_00 = a2.mUnk_00;
+        b2 = func_0202b290_inline(reg_G2S_DB_BG3CNT);
         func_0202b380(b2.mUnk_00C.mUnk_00_14, &mUnk_08[7]);
     }
 }

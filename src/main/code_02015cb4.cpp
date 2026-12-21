@@ -44,9 +44,10 @@ void func_02016ea4(Unk02017a30 *a) {
     }
 }
 
-// non-matching: frame, regs, sched: the spill words at +4 .. +0x14 hold the loop values in the order +0xc, +0x10, +4,
-// +0x14, +8 vs +4, +8, +0xc, +0x10, +0x14; the loaded flag and the second loop's counters are in r1 / r2 / r4 vs r0 /
-// r1 / r3; 66 words differ (first +0x4c)
+static inline Unk02017a30C *func_02016b30_inline(Unk02017a30 *a, s32 x) {
+    return &a->mUnk_a00[x];
+}
+
 void func_02016b30(Unk02017a30 *a) {
     Vec3 *v1;
     s32 n = func_02016740(a);
@@ -54,6 +55,10 @@ void func_02016b30(Unk02017a30 *a) {
     s32 p0 = 0;
     s32 p1 = 0;
     s32 p2 = 0;
+    s32 v5;
+    s32 d;
+    u32 v3;
+    u32 v4;
     for (; i < n; i++) {
         if (i < 3) {
             continue;
@@ -66,9 +71,9 @@ void func_02016b30(Unk02017a30 *a) {
         if (v == ~p2) {
             continue;
         }
-        u32 v3 = a->mUnk_a00[v].mUnk_08;
-        u32 v4 = a->mUnk_a00[r7].mUnk_08;
-        s32 v5 = a->mUnk_20;
+        v3 = a->mUnk_a00[v].mUnk_08;
+        v4 = a->mUnk_a00[r7].mUnk_08;
+        v5 = a->mUnk_20;
         s32 j = p0;
         for (; j < v5; j++) {
             s32 t = p1;
@@ -92,7 +97,7 @@ void func_02016b30(Unk02017a30 *a) {
         if (j != v5) {
             continue;
         }
-        s32 d = v - r7 - 2;
+        d = v - r7 - 2;
         if (d < 0) {
             d += 64;
         }
@@ -128,15 +133,18 @@ void func_02016b30(Unk02017a30 *a) {
         a->mUnk_1300[r7] = m1;
         a->mUnk_1300[r4] = m1;
         for (; i < n; i++) {
-            s32 x = a->mUnk_9f8 - i;
+            s32 x;
+            u32 v9;
+            s32 w;
+            x = a->mUnk_9f8 - i;
             if (x < 0) {
                 x += 64;
             }
-            s32 w = a->mUnk_1300[x];
+            w = a->mUnk_1300[x];
             if (w == ~0) {
                 continue;
             }
-            u32 v9 = a->mUnk_a00[w].mUnk_08;
+            v9 = a->mUnk_a00[w].mUnk_08;
             if (v3 > v9) {
                 if (v9 > v4) {
                     a->mUnk_1300[x] = m1;
@@ -144,17 +152,19 @@ void func_02016b30(Unk02017a30 *a) {
                 }
             }
             if (v9 <= v4) {
-                w += d;
-                if (w < 0) {
-                    w += 64;
-                } else if (w >= 64) {
-                    w -= 64;
+                s32 y = d + w;
+                if (y < 0) {
+                    y += 64;
+                } else if (y >= 64) {
+                    y -= 64;
                 }
-                a->mUnk_1300[x] = w;
+                a->mUnk_1300[x] = y;
             }
         }
-        for (s32 k = 0; k < v5; k++) {
-            s32 t = 0;
+        s32 t;
+        s32 k;
+        for (k = 0; k < v5; k++) {
+            t = 0;
             Unk02017a30C *v7 = a->mUnk_24[k].mUnk_14.mUnk_00;
             if (v7 != 0) {
                 u32 v12 = a->mUnk_24[k].mUnk_14.mUnk_04;
@@ -190,7 +200,7 @@ void func_02016b30(Unk02017a30 *a) {
                 r7 += 64;
             }
         }
-        for (s32 k = 0; k < v5; k++) {
+        for (k = 0; k < v5; k++) {
             if (v10[k] != 0) {
                 if (v11[k] <= v4) {
                     for (s32 l = 0; l < n - d; l++) {
@@ -199,12 +209,11 @@ void func_02016b30(Unk02017a30 *a) {
                             x += 64;
                         }
                         if (v11[k] == a->mUnk_a00[x].mUnk_08) {
-                            Unk02017a30C *g = &a->mUnk_a00[x];
-                            a->mUnk_24[k].mUnk_14.mUnk_00 = g;
-                            if (g != 0) {
+                            a->mUnk_24[k].mUnk_14.mUnk_00 = func_02016b30_inline(a, x);
+                            if (func_02016b30_inline(a, x) != 0) {
                                 a->mUnk_24[k].mUnk_14.mUnk_04 = a->mUnk_a00[x].mUnk_08;
                                 a->mUnk_24[k].mUnk_14.mUnk_0c = a->mUnk_a00[x].mUnk_1c;
-                                v1 = &g->mUnk_0c;
+                                v1 = &func_02016b30_inline(a, x)->mUnk_0c;
                                 a->mUnk_24[k].mUnk_14.mUnk_10 = *v1;
                                 a->mUnk_24[k].mUnk_14.mUnk_08 = 1;
                             }
