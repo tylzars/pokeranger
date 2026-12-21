@@ -4107,7 +4107,7 @@ libs/NitroSystem/fnd/src/code_020b7f44.c:
     .text       start:0x020b7f44 end:0x020b85d4
 
 // provisional: file name and boundaries
-src/main/code_020b85d4.cpp:
+libs/NitroSystem/fnd/src/code_020b85d4.c:
     .text       start:0x020b85d4 end:0x020b8dd8
 
 // provisional: file name and boundaries
@@ -4123,7 +4123,7 @@ libs/NitroSystem/fnd/src/code_020b9328.c:
     .text       start:0x020b9328 end:0x020ba154
 
 // provisional: file name and boundaries
-src/main/code_020ba154.cpp:
+libs/NitroSystem/fnd/src/code_020ba154.c:
     .text       start:0x020ba154 end:0x020ba6f4
 
 // provisional: file name and boundaries

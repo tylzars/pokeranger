@@ -1,12 +1,8 @@
-#include "main/code_020b85d4.h"
-#include "main/code_020555a8.h"
+#include "code_020b85d4.h"
 #include "code_020badb8.h"
+#include "cpu_copy_fill_2.h"
 
-#pragma optimize_for_size off
-#pragma thumb off
-
-// non-matching: size, frame: 0x7ec vs 0x804; 129 words differ (first +0x50); pop {r4-fp, pc} vs pop {r4-fp, lr} then bx
-// lr
+// non-matching: size, frame: 0x800 vs 0x804; 119 words differ
 s32 func_020b85d4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d, Unk020ba6f4B *e, Unk020b9328 *f) {
     s32 v1 = 0;
     s32 v2;

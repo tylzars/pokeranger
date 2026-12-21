@@ -1,6 +1,6 @@
 #include "code_020b916c.h"
 #include "code_020badb8.h"
-#include "main/code_020ba154.h"
+#include "code_020ba154.h"
 
 s32 func_020b92ac(Unk020ba6f4 *a, Unk020b9328B *b, s32 c, Unk020ba6f4B *d) {
     Unk020ba6f4 e;
