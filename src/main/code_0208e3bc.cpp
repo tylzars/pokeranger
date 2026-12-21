@@ -8,7 +8,7 @@
 
 Unk0207e554D *func_0208e404(Unk0207e554D *a) {
     a->mUnk_00 = data_020e88e4;
-    Unk0208f8c8A *p = a->mUnk_84;
+    TouchShadowObj *p = a->mUnk_84;
     if (p != 0) {
         if (p != 0) {
             p->vfunc_04();
@@ -21,7 +21,7 @@ Unk0207e554D *func_0208e404(Unk0207e554D *a) {
 
 Unk0207e554D *func_0208e3bc(Unk0207e554D *a) {
     a->mUnk_00 = data_020e88e4;
-    Unk0208f8c8A *p = a->mUnk_84;
+    TouchShadowObj *p = a->mUnk_84;
     if (p != 0) {
         if (p != 0) {
             p->vfunc_04();

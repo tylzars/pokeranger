@@ -53,14 +53,14 @@ static inline Unk020519ccH *func_ov013_02104588_inline(void *p) {
     return new (p) Unk020519ccH(0x2e, 14, 0x19000, 0);
 }
 
-inline Unk02007048::Unk02007048() {
+inline Billboard::Billboard() {
     func_020b6494((Unk020b6494 *) &mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
 }
 
-inline Unk02007048::~Unk02007048() {
+inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
     func_020b6480((Unk02007558 *) &mUnk_3c);
 }
@@ -215,7 +215,7 @@ void UnkStruct_02104a6c::func_ov013_02104918(u8 a, s32 b, s32 c, s32 d, s8 e) {
     func_0200702c(this, &v);
 }
 
-UnkStruct_021048e0::UnkStruct_021048e0(u8 *a) : Unk020295fc(32) {
+UnkStruct_021048e0::UnkStruct_021048e0(u8 *a) : Obj(32) {
     func_0202a088(this, (s32) a, 0, 1);
     func_0202a148(this, 0);
     func_02029f5c(this, 1);
@@ -223,7 +223,7 @@ UnkStruct_021048e0::UnkStruct_021048e0(u8 *a) : Unk020295fc(32) {
 
 UnkStruct_021048e0::~UnkStruct_021048e0() {}
 
-void func_ov013_02104890(Unk020295fc *a, s8 b, s32 c, s32 d) {
+void func_ov013_02104890(Obj *a, s8 b, s32 c, s32 d) {
     func_0202a148(a, b);
     func_02029f5c(a, 0);
     func_02029f10(a, c, d);
@@ -233,7 +233,7 @@ void func_ov013_02104878() {
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
-UnkStruct_02104588::UnkStruct_02104588() {
+ModeCommuInit::ModeCommuInit() {
     Unk020519ccH *p;
     FS_LoadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
     DC_FlushAll();

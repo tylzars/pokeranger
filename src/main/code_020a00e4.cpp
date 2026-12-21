@@ -274,14 +274,14 @@ s32 func_020a096c(UnkStruct_020a2fb4 *a) {
 
 s32 func_020a09ec(UnkStruct_020a2fb4 *a) {
     data_020f18c8->vfunc_49(0);
-    ((UnkStruct_0201ea2c *) data_020f18c8)->func_0201e834(1);
+    ((ModeMgr *) data_020f18c8)->func_0201e834(1);
     data_020f18c8->vfunc_105(0);
     func_020a5320(a->mUnk_160, 1);
     return 3;
 }
 
 s32 func_020a0a30(UnkStruct_020a2fb4 *a) {
-    ((UnkStruct_0201ea2c *) data_020f18c8)->func_0201e834(0);
+    ((ModeMgr *) data_020f18c8)->func_0201e834(0);
     data_020f18c8->vfunc_49(1);
     return 3;
 }

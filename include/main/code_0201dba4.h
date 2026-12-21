@@ -14,7 +14,7 @@ struct Unk020f1984;
 struct Unk020f4fbcB;
 struct Unk020f4fbcC;
 struct Unk020f4fbcE;
-class UnkStruct_0201f360;
+class Mode;
 class UnkStruct_0201f3d0;
 
 void func_0201ef40(Unk0201f034 *a);
@@ -91,9 +91,9 @@ typedef struct Unk020f4fbc {
     /* 14 */ Unk020f4fbcC *mUnk_14;
 } Unk020f4fbc;
 
-class UnkStruct_0201f518 {
+class ObjMgrBase {
 public:
-    UnkStruct_0201f518(s32 b) {
+    ObjMgrBase(s32 b) {
         mUnk_0004 = -1;
         mUnk_0408 = 0;
         mUnk_040c = 0;
@@ -102,7 +102,7 @@ public:
         func_02095c48((Unk02095b54 *) &mUnk_0418, b);
         func_0202ac88(&mUnk_3c38);
     }
-    virtual ~UnkStruct_0201f518();
+    virtual ~ObjMgrBase();
     virtual void func_v2(s32 a, s32 b) = 0;
     virtual void func_v3(s32 a, s32 b) = 0;
 
@@ -117,9 +117,9 @@ public:
     /* 3c38 */ u32 mUnk_3c38;
 };
 
-class UnkStruct_020e5454 {
+class ModeBase {
 public:
-    UnkStruct_020e5454();
+    ModeBase();
     virtual s32 func_v0(s32 a, s32 b);
     virtual s32 func_v1(s32 a, s32 b);
     virtual void func_v2(s32 a, s32 b);
@@ -236,20 +236,20 @@ public:
     virtual s32 func_v113(s32 a, s32 b, s32 c, s32 d);
     virtual s32 func_v114(s32 a);
     virtual void func_v115(s32 a);
-    virtual ~UnkStruct_020e5454();
+    virtual ~ModeBase();
 
     /* 04 */ s32 mUnk_04;
 };
 
 class UnkStruct_0201e8d0B {
 public:
-    virtual UnkStruct_0201f360 *func_v0();
+    virtual Mode *func_v0();
     virtual s32 func_v1();
 };
 
-class UnkStruct_0201ea2c : public UnkStruct_020e5454, public UnkStruct_0201f628 {
+class ModeMgr : public ModeBase, public ModeSoundLoad {
 public:
-    UnkStruct_0201ea2c();
+    ModeMgr();
     virtual s32 func_v0(s32 a, s32 b);
     virtual void func_v2(s32 a, s32 b);
     virtual void func_v3();
@@ -365,14 +365,14 @@ public:
     virtual s32 func_v113(s32 a, s32 b, s32 c, s32 d);
     virtual s32 func_v114(s32 a);
     virtual void func_v115(s32 a);
-    virtual ~UnkStruct_0201ea2c();
+    virtual ~ModeMgr();
     void func_0201e8d0();
     s32 func_0201e7f8(s32 a, s32 b);
     s32 func_0201e834(s32 a);
     s32 func_0201e868(s32 a, s32 b);
 
     /* 0000c */ u8 pad_0000c[0x58];
-    /* 00064 */ UnkStruct_0201f360 *mUnk_00064;
+    /* 00064 */ Mode *mUnk_00064;
     /* 00068 */ UnkStruct_0201e8d0B *mUnk_00068;
     /* 0006c */ UnkStruct_0201e8d0B *mUnk_0006c;
     /* 00070 */ u8 pad_00070[0xbb0];
@@ -498,20 +498,20 @@ public:
     /* 14608 */ u8 mUnk_14608;
 };
 
-class UnkStruct_0201ee4c : public UnkStruct_0201f518 {
+class ObjSubMgr : public ObjMgrBase {
 public:
-    UnkStruct_0201ee4c(s32 b);
-    virtual ~UnkStruct_0201ee4c();
+    ObjSubMgr(s32 b);
+    virtual ~ObjSubMgr();
     virtual void func_v2(s32 a, s32 b);
     virtual void func_v3(s32 a, s32 b);
 
     /* 3c3c */ s32 mUnk_3c3c;
 };
 
-class UnkStruct_0201ee88 : public UnkStruct_0201f518 {
+class ObjMainMgr : public ObjMgrBase {
 public:
-    UnkStruct_0201ee88(s32 b);
-    virtual ~UnkStruct_0201ee88();
+    ObjMainMgr(s32 b);
+    virtual ~ObjMainMgr();
     virtual void func_v2(s32 a, s32 b);
     virtual void func_v3(s32 a, s32 b);
 
@@ -537,10 +537,10 @@ typedef struct Unk020f1984 {
     virtual void vfunc_0c(void *a, u32 b);
     /* 0x0004 */ u32 mUnk_04;
     /* 0x0008 */ Unk020f1984C mUnk_08[32];
-    /* 0x0408 */ Unk020295fc *mUnk_408;
-    /* 0x040c */ Unk020295fc *mUnk_40c;
-    /* 0x0410 */ Unk020295fc *mUnk_410;
-    /* 0x0414 */ Unk020295fc *mUnk_414;
+    /* 0x0408 */ Obj *mUnk_408;
+    /* 0x040c */ Obj *mUnk_40c;
+    /* 0x0410 */ Obj *mUnk_410;
+    /* 0x0414 */ Obj *mUnk_414;
     /* 0x0418 */ u8 pad_0418[0x4];
     /* 0x041c */ s32 mUnk_041c;
     /* 0x0420 */ void *mUnk_0420;

@@ -16,7 +16,7 @@
 
 #pragma thumb off
 
-void func_02023634(Unk02022808 *a, Unk02003260A *b, s32 c, Vec3 *d, s32 e, s32 f) {
+void func_02023634(CaptureLine *a, Unk02003260A *b, s32 c, Vec3 *d, s32 e, s32 f) {
     Vec3 v = *d;
     Unk020655e0C t;
     s32 i;
@@ -38,14 +38,14 @@ void func_02023634(Unk02022808 *a, Unk02003260A *b, s32 c, Vec3 *d, s32 e, s32 f
     }
 }
 
-void func_0202360c(Unk02022808 *a) {
+void func_0202360c(CaptureLine *a) {
     if (a->mUnk_e1f8 == 16) {
         func_02026444(a);
         func_02023590(a);
     }
 }
 
-void func_02023590(Unk02022808 *a) {
+void func_02023590(CaptureLine *a) {
     u32 v = a->mUnk_e200;
     switch (v) {
         case 60:
@@ -59,7 +59,7 @@ void func_02023590(Unk02022808 *a) {
     }
 }
 
-void func_020232e0(Unk02022808 *a, s32 b, s32 c, s32 d) {
+void func_020232e0(CaptureLine *a, s32 b, s32 c, s32 d) {
     Vec3 v1;
     Vec3 v;
     Unk0206a318C t1;
@@ -107,7 +107,7 @@ void func_020232e0(Unk02022808 *a, s32 b, s32 c, s32 d) {
     }
 }
 
-void func_02023168(Unk02022808 *a) {
+void func_02023168(CaptureLine *a) {
     s32 x = a->mUnk_4c84;
     s32 y = a->mUnk_4c86;
     if (a->mUnk_4c80 != 0 && a->mUnk_1000 >= 0) {

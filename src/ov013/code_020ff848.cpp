@@ -9,7 +9,7 @@
 #include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-void func_ov013_020ff940(UnkStruct_021033d4 *a) {
+void func_ov013_020ff940(ModeCommu *a) {
     switch (a->mUnk_bd68) {
         case 1:
             a->mUnk_bd64 -= 10;
@@ -35,7 +35,7 @@ void func_ov013_020ff940(UnkStruct_021033d4 *a) {
     }
 }
 
-void func_ov013_020ff89c(UnkStruct_021033d4 *a) {
+void func_ov013_020ff89c(ModeCommu *a) {
     switch (a->mUnk_bd69) {
         case 1:
             a->mUnk_bd66 = (a->mUnk_bd66 - 32) & 0x1ff;
@@ -57,7 +57,7 @@ void func_ov013_020ff89c(UnkStruct_021033d4 *a) {
     a->func_ov013_020fa758();
 }
 
-void func_ov013_020ff848(UnkStruct_021033d4 *a) {
+void func_ov013_020ff848(ModeCommu *a) {
     s32 b = a->mUnk_bd6b;
     s32 c = a->mUnk_bd6a;
     if (c > b) {

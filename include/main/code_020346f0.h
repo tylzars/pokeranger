@@ -16,13 +16,12 @@
 #include "main/code_02065784.h"
 
 struct Unk02014c24;
-struct Unk02022808;
+struct CaptureLine;
 struct Unk0203f27cB;
 
 struct Unk02092d04E;
 class UnkStruct_020346f0;
 struct Unk02044bd4;
-
 
 struct Unk020346f0D {
     /* 0x00 */ s32 mUnk_00;
@@ -140,7 +139,7 @@ struct UnkStruct_020f44bc_2 {
     /* 197c */ u8 pad_197c[0x34];
     /* 19b0 */ Unk020698d4 mUnk_19b0;
     /* 19cc */ u8 pad_19cc[0x1c];
-    /* 19e8 */ struct Unk02022808 *mUnk_19e8;
+    /* 19e8 */ struct CaptureLine *mUnk_19e8;
     /* 19ec */ Vec3 mUnk_19ec;
     /* 19f8 */ u8 mUnk_19f8[0x18];
     /* 1a10 */ Vec3 mUnk_1a10;
@@ -279,7 +278,7 @@ public:
     virtual s32 vfunc_91(s32 a, s32 b);
     virtual void vfunc_92(s32 a, s32 b);
     virtual s32 vfunc_93();
-    virtual class UnkStruct_02053f40 *vfunc_94(s32 a);
+    virtual class ZSortCamera *vfunc_94(s32 a);
     virtual void vfunc_95(s32 a, s32 b);
     virtual void vfunc_96(s32 a, s32 b);
     virtual s32 vfunc_97();

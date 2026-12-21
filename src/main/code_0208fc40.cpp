@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-void func_0208fc40(Unk0208fc40 *p) {
+void func_0208fc40(TouchObj *p) {
     p->mUnk_5c = 0;
     p->mUnk_5e = 0;
     p->mUnk_60 = 0;

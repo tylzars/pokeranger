@@ -44,8 +44,8 @@ public:
     /* 000 */ Unk020b4f84 *mUnk_000;
     /* 004 */ void *mUnk_004;
     /* 008 */ u32 mUnk_008;
-    /* 00c */ Unk02007048 mUnk_00c;
-    /* 2bc */ Unk02007048 mUnk_2bc;
+    /* 00c */ Billboard mUnk_00c;
+    /* 2bc */ Billboard mUnk_2bc;
     /* 56c */ UnkStruct_020b4d5c mUnk_56c;
     /* 5b0 */ s32 mUnk_5b0;
     /* 5b4 */ s32 mUnk_5b4;

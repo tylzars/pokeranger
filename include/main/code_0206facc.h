@@ -119,16 +119,16 @@ void func_0207016c(void *a);
 void func_02070170(void *a);
 s32 func_02070174(Unk0207018c *a);
 
-class UnkStruct_0206fd84 : public Unk020295fc {
+class UnkStruct_0206fd84 : public Obj {
 public:
     virtual ~UnkStruct_0206fd84() {}
     virtual void func_v4();
 };
 
-class UnkStruct_0206fdb4 : public UnkStruct_0206fd84 {
+class CursorObjBase : public UnkStruct_0206fd84 {
 public:
-    UnkStruct_0206fdb4();
-    virtual ~UnkStruct_0206fdb4();
+    CursorObjBase();
+    virtual ~CursorObjBase();
     virtual s32 func_v2();
 
     /* 4c */ u8 pad_4c[0x20];
@@ -145,9 +145,9 @@ public:
     /* 80 */ void *mUnk_80;
 };
 
-class UnkStruct_0206fdf4 : public Unk020295fc {
+class SubTextureObj : public Obj {
 public:
-    virtual ~UnkStruct_0206fdf4();
+    virtual ~SubTextureObj();
     virtual void func_v3();
     virtual void func_v4();
 
@@ -165,10 +165,10 @@ public:
     /* 6c */ void *mUnk_6c;
 };
 
-class UnkStruct_0206fefc : public UnkStruct_020873ec {
+class MenuRangerTest : public MenuMissionQuestBase {
 public:
-    UnkStruct_0206fefc(s32 *a);
-    virtual ~UnkStruct_0206fefc();
+    MenuRangerTest(s32 *a);
+    virtual ~MenuRangerTest();
     virtual s32 func_v6();
     virtual s32 func_v26();
     virtual void func_v27(s32 a);
@@ -176,36 +176,36 @@ public:
     virtual void func_v29();
 };
 
-class UnkStruct_0206ff30 : public UnkStruct_020873ec {
+class MenuCaptureCompe : public MenuMissionQuestBase {
 public:
-    UnkStruct_0206ff30(s32 *a);
-    virtual ~UnkStruct_0206ff30();
+    MenuCaptureCompe(s32 *a);
+    virtual ~MenuCaptureCompe();
     virtual s32 func_v6();
     virtual s32 func_v26();
     virtual void func_v27(s32 a);
     virtual s32 func_v28();
 };
 
-class UnkStruct_0206ff74 : public UnkStruct_02085adc {
+class MenuRangerTestRanking : public MenuRankingBase {
 public:
-    UnkStruct_0206ff74(s32 *a);
-    virtual ~UnkStruct_0206ff74();
+    MenuRangerTestRanking(s32 *a);
+    virtual ~MenuRangerTestRanking();
     virtual s32 func_v6();
     virtual void func_v26();
 };
 
-class UnkStruct_0206ffa8 : public UnkStruct_02085adc {
+class MenuCaptureCompeRanking : public MenuRankingBase {
 public:
-    UnkStruct_0206ffa8(s32 *a);
-    virtual ~UnkStruct_0206ffa8();
+    MenuCaptureCompeRanking(s32 *a);
+    virtual ~MenuCaptureCompeRanking();
     virtual s32 func_v6();
     virtual void func_v26();
 };
 
-class UnkStruct_0206ffec : public UnkStruct_02085060 {
+class MenuSetUpSub : public MenuSetUpBase {
 public:
-    UnkStruct_0206ffec(s32 *a);
-    virtual ~UnkStruct_0206ffec();
+    MenuSetUpSub(s32 *a);
+    virtual ~MenuSetUpSub();
     void func_02083e1c();
     virtual s32 func_v26();
 };

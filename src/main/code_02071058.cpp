@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-static void unused_02071058(UnkStruct_02071058 *a) {
+static void unused_02071058(MenuBase *a) {
     delete a;
 }

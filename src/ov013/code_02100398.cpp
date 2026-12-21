@@ -11,7 +11,7 @@
 #include "main/code_02096610.h"
 #include "ov013/code_020fa3a0_ov013.h"
 
-void UnkStruct_021033d4::func_ov013_02100398(u16 *a) {
+void ModeCommu::func_ov013_02100398(u16 *a) {
     u32 *q;
     func_02096610(&mUnk_61b8, 25, 4, OFFSET_PTR(u32, this, 0x1238));
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);

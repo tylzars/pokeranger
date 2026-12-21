@@ -27,7 +27,7 @@
 
 #pragma thumb on
 
-void UnkStruct_0205d34c::func_0205d254(s32 a) {
+void MapSpecialDragonFire::func_0205d254(s32 a) {
     s32 n = 0;
     Unk02003260A *z = 0;
     s32 i;
@@ -58,9 +58,9 @@ struct Unk0205d34cZ {
     Unk0205dbd4B mUnk_8c;
 };
 
-void UnkStruct_0205d34c::func_v4() {
+void MapSpecialDragonFire::func_v4() {
     s32 i;
-    UnkStruct_0205dbd4::func_v4();
+    MapSpecial::func_v4();
     if (mUnk_05 == 0 && mUnk_04 == 0) {
         for (i = 0; i < 9; i++) {
             Unk0205d34cZ *p = (Unk0205d34cZ *) ((u8 *) this + i * 8);
@@ -87,7 +87,7 @@ void UnkStruct_0205d34c::func_v4() {
     }
 }
 
-void UnkStruct_0205d34c::func_v5() {}
+void MapSpecialDragonFire::func_v5() {}
 
 s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d) {
     s32 r = 0;
@@ -137,7 +137,7 @@ s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d) {
     return r;
 }
 
-UnkStruct_0205ceb0::UnkStruct_0205ceb0(Unk02040018E *a) : UnkStruct_0205dbd4(a) {
+MapSpecialForestSunlight::MapSpecialForestSunlight(Unk02040018E *a) : MapSpecial(a) {
     Unk0205ceb0A *t = 0;
     s32 k = mUnk_08->mUnk_08;
     s32 i;
@@ -204,15 +204,15 @@ UnkStruct_0205ceb0::UnkStruct_0205ceb0(Unk02040018E *a) : UnkStruct_0205dbd4(a) 
     }
 }
 
-UnkStruct_0205ceb0::~UnkStruct_0205ceb0() {
+MapSpecialForestSunlight::~MapSpecialForestSunlight() {
     func_020b20b0(mUnk_80);
 }
 
-void UnkStruct_0205ceb0::func_v4() {
-    UnkStruct_0205dbd4::func_v4();
+void MapSpecialForestSunlight::func_v4() {
+    MapSpecial::func_v4();
 }
 
-void UnkStruct_0205ceb0::func_v5() {
+void MapSpecialForestSunlight::func_v5() {
     if (mUnk_06 == 0) {
         void *g = data_020f44bc->mUnk_6f18;
         Unk0205f738 *p = &mUnk_08->mUnk_374;
@@ -226,7 +226,7 @@ void UnkStruct_0205ceb0::func_v5() {
     }
 }
 
-UnkStruct_0205cdb0::UnkStruct_0205cdb0(Unk02040018E *a) : UnkStruct_0205dbd4(a) {
+MapSpecialMountain::MapSpecialMountain(Unk02040018E *a) : MapSpecial(a) {
     if (func_0201c21c(data_020f18b8, 0x100064) > 0) {
         func_0205f7e0(&mUnk_08->mUnk_374, 1);
         mUnk_80 = 2;
@@ -236,9 +236,9 @@ UnkStruct_0205cdb0::UnkStruct_0205cdb0(Unk02040018E *a) : UnkStruct_0205dbd4(a) 
     }
 }
 
-UnkStruct_0205cdb0::~UnkStruct_0205cdb0() {}
+MapSpecialMountain::~MapSpecialMountain() {}
 
-void UnkStruct_0205cdb0::func_v29(s32 a) {
+void MapSpecialMountain::func_v29(s32 a) {
     if (mUnk_80 == 0) {
         if (a == 0) {
             mUnk_80 = 2;
@@ -252,7 +252,7 @@ void UnkStruct_0205cdb0::func_v29(s32 a) {
     }
 }
 
-void UnkStruct_0205cdb0::func_v30(s32 a) {
+void MapSpecialMountain::func_v30(s32 a) {
     if (mUnk_80 == 2) {
         if (a == 0) {
             mUnk_80 = 0;
@@ -266,8 +266,8 @@ void UnkStruct_0205cdb0::func_v30(s32 a) {
     }
 }
 
-void UnkStruct_0205cdb0::func_v4() {
-    UnkStruct_0205dbd4::func_v4();
+void MapSpecialMountain::func_v4() {
+    MapSpecial::func_v4();
     switch (mUnk_80) {
         case 3:
             if (mUnk_84 < mUnk_86) {
@@ -287,7 +287,7 @@ void UnkStruct_0205cdb0::func_v4() {
     }
 }
 
-void UnkStruct_0205cdb0::func_v5() {
+void MapSpecialMountain::func_v5() {
     if (data_020f44bc->mUnk_6f18 != 0) {
         s32 r;
         func_02053e88(data_020f44bc->mUnk_6f18);
@@ -304,7 +304,7 @@ void UnkStruct_0205cdb0::func_v5() {
     }
 }
 
-UnkStruct_0205cb68::UnkStruct_0205cb68(Unk02040018E *a) : UnkStruct_0205dbd4(a) {
+MapSpecialForest2::MapSpecialForest2(Unk02040018E *a) : MapSpecial(a) {
     if (func_0201c21c(data_020f18b8, 0x100073) > 0) {
         func_0205f7bc(&mUnk_08->mUnk_374, 1);
         mUnk_80 = 2;
@@ -314,9 +314,9 @@ UnkStruct_0205cb68::UnkStruct_0205cb68(Unk02040018E *a) : UnkStruct_0205dbd4(a) 
     }
 }
 
-UnkStruct_0205cb68::~UnkStruct_0205cb68() {}
+MapSpecialForest2::~MapSpecialForest2() {}
 
-void UnkStruct_0205cb68::func_v31(s32 a) {
+void MapSpecialForest2::func_v31(s32 a) {
     if (mUnk_80 == 0) {
         if (a == 0) {
             mUnk_80 = 2;
@@ -330,7 +330,7 @@ void UnkStruct_0205cb68::func_v31(s32 a) {
     }
 }
 
-void UnkStruct_0205cb68::func_v32(s32 a) {
+void MapSpecialForest2::func_v32(s32 a) {
     if (mUnk_80 == 2) {
         if (a == 0) {
             mUnk_80 = 0;
@@ -344,8 +344,8 @@ void UnkStruct_0205cb68::func_v32(s32 a) {
     }
 }
 
-void UnkStruct_0205cb68::func_v4() {
-    UnkStruct_0205dbd4::func_v4();
+void MapSpecialForest2::func_v4() {
+    MapSpecial::func_v4();
     switch (mUnk_80) {
         case 3:
             if (mUnk_84 < mUnk_86) {
@@ -365,7 +365,7 @@ void UnkStruct_0205cb68::func_v4() {
     }
 }
 
-void UnkStruct_0205cb68::func_v5() {
+void MapSpecialForest2::func_v5() {
     if (data_020f44bc->mUnk_6f18 != 0) {
         s32 r;
         func_02053e88(data_020f44bc->mUnk_6f18);
@@ -382,7 +382,7 @@ void UnkStruct_0205cb68::func_v5() {
     }
 }
 
-UnkStruct_0205b6a0::UnkStruct_0205b6a0(Unk02040018E *a) : UnkStruct_0205dbd4(a) {
+MapSpecialEnemybaseSensor::MapSpecialEnemybaseSensor(Unk02040018E *a) : MapSpecial(a) {
     s32 i;
     mUnk_80 = -1;
     if (func_0201c21c(data_020f18b8, 0x1000f) == 2) {
@@ -404,9 +404,9 @@ UnkStruct_0205b6a0::UnkStruct_0205b6a0(Unk02040018E *a) : UnkStruct_0205dbd4(a) 
     }
 }
 
-void UnkStruct_0205b6a0::func_v2(Unk0205dbd4A *a) {
+void MapSpecialEnemybaseSensor::func_v2(Unk0205dbd4A *a) {
     s32 i;
-    UnkStruct_0205dbd4::func_v2(a);
+    MapSpecial::func_v2(a);
     a->mUnk_50 = mUnk_80;
     a->mUnk_52 = mUnk_84;
     for (i = 0; i < 4; i++) {
@@ -415,9 +415,9 @@ void UnkStruct_0205b6a0::func_v2(Unk0205dbd4A *a) {
     }
 }
 
-void UnkStruct_0205b6a0::func_v3(Unk0205dbd4A *a) {
+void MapSpecialEnemybaseSensor::func_v3(Unk0205dbd4A *a) {
     s32 i;
-    UnkStruct_0205dbd4::func_v3(a);
+    MapSpecial::func_v3(a);
     mUnk_80 = a->mUnk_50;
     mUnk_84 = a->mUnk_52;
     for (i = 0; i < 4; i++) {
@@ -427,7 +427,7 @@ void UnkStruct_0205b6a0::func_v3(Unk0205dbd4A *a) {
     }
 }
 
-UnkStruct_020346f0 *UnkStruct_0205b6a0::func_0205c7c8(UnkStruct_020346f0 *a, s32 b) {
+UnkStruct_020346f0 *MapSpecialEnemybaseSensor::func_0205c7c8(UnkStruct_020346f0 *a, s32 b) {
     Unk02059db8E *k = mUnk_08->mUnk_19e4;
     u16 v1 = a->mUnk_478;
     Unk02040018R s;
@@ -457,7 +457,7 @@ UnkStruct_020346f0 *UnkStruct_0205b6a0::func_0205c7c8(UnkStruct_020346f0 *a, s32
     return t;
 }
 
-void UnkStruct_0205b6a0::func_0205c70c(s32 a, s32 b) {
+void MapSpecialEnemybaseSensor::func_0205c70c(s32 a, s32 b) {
     u16 v1;
     s32 t;
     s32 u;
@@ -507,13 +507,13 @@ struct Unk0205b6a0Z {
     Unk0205dbd4B mUnk_88;
 };
 
-void UnkStruct_0205b6a0::func_v4() {
+void MapSpecialEnemybaseSensor::func_v4() {
     s32 f0;
     s32 f1;
     u16 id;
     UnkStruct_020346f0 *r6;
     Unk02059db8E *k;
-    UnkStruct_0205dbd4::func_v4();
+    MapSpecial::func_v4();
     r6 = 0;
     k = mUnk_08->mUnk_19e4;
     if (mUnk_80 != -1) {
@@ -621,7 +621,7 @@ void UnkStruct_0205b6a0::func_v4() {
     }
 }
 
-s32 UnkStruct_0205c1fc::func_0205c3f4(Vec3 *a) {
+s32 MapSpecialSeaTide::func_0205c3f4(Vec3 *a) {
     s32 v1 = 0x7fffffff;
     s32 v2 = -1;
     s32 z = 0;
@@ -639,7 +639,7 @@ s32 UnkStruct_0205c1fc::func_0205c3f4(Vec3 *a) {
     return v2;
 }
 
-Vec3 UnkStruct_0205c1fc::func_v22(Vec3 *a) {
+Vec3 MapSpecialSeaTide::func_v22(Vec3 *a) {
     s32 i = func_0205c3f4(a);
     Vec3 r;
     if (i == -1) {
@@ -649,7 +649,7 @@ Vec3 UnkStruct_0205c1fc::func_v22(Vec3 *a) {
     return r;
 }
 
-UnkStruct_0205c1fc::UnkStruct_0205c1fc(Unk02040018E *a) {
+MapSpecialSeaTide::MapSpecialSeaTide(Unk02040018E *a) {
     s32 f = data_020f18b8->mUnk_0c[0];
     s32 n = 0;
     enum Unk0205c24cA { Unk0205c24cA_0 } i;
@@ -692,15 +692,15 @@ UnkStruct_0205c1fc::UnkStruct_0205c1fc(Unk02040018E *a) {
     func_0205f7e0(&mUnk_08->mUnk_374, 1);
 }
 
-UnkStruct_0205c1fc::~UnkStruct_0205c1fc() {
+MapSpecialSeaTide::~MapSpecialSeaTide() {
     if (mUnk_80 != 0) {
         func_020b20b0(mUnk_80);
     }
 }
 
-void UnkStruct_0205c1fc::func_v4() {
+void MapSpecialSeaTide::func_v4() {
     s32 i;
-    UnkStruct_0205dbd4::func_v4();
+    MapSpecial::func_v4();
     if (mUnk_05 == 0 && mUnk_04 == 0) {
         s32 n = data_020f18ac->mUnk_56e2;
         i = 0;
@@ -716,7 +716,7 @@ void UnkStruct_0205c1fc::func_v4() {
     }
 }
 
-void UnkStruct_0205c1fc::func_v5() {
+void MapSpecialSeaTide::func_v5() {
     if (data_020f44bc->mUnk_6f18 != 0) {
         const Vec3 &a = func_02053e88(data_020f44bc->mUnk_6f18);
         Unk02040018E *e = mUnk_08;
@@ -793,7 +793,7 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
 
 // non-matching: regs: the pointer loaded from data_020f18ac is in r1 where it is in r2, the add of 0x60dc uses r2 where
 // it uses r0, and the multiply by 0x1340 is done in r1 where it is in r2 (+0x10..+0x1e); 4 words differ
-UnkStruct_0205bf34::UnkStruct_0205bf34(Unk02040018E *a, s32 b) {
+MapSpecialLaplace::MapSpecialLaplace(Unk02040018E *a, s32 b) {
     Unk020f18ac *d = data_020f18ac;
     Unk02017a30 *t = d->mUnk_60dc;
     if (func_02016ed4(t + d->mUnk_56e4) != 3) {
@@ -824,7 +824,7 @@ UnkStruct_020346f0 *func_0205bea8(Unk02040018E *a, Vec3 *b) {
     return o;
 }
 
-UnkStruct_0205b704::UnkStruct_0205b704(Unk02040018E *a) : UnkStruct_0205dbd4(a) {
+MapSpecialZero1::MapSpecialZero1(Unk02040018E *a) : MapSpecial(a) {
     mUnk_80.mUnk_00 = 0;
     if (mUnk_08->mUnk_08 == 100) {
         func_v26();
@@ -835,7 +835,7 @@ static inline BOOL func_0205bd74_inline() {
     return func_0201c21c(data_020f18b8, 0x100002) > 0;
 }
 
-Unk02003260A *UnkStruct_0205b704::func_v26() {
+Unk02003260A *MapSpecialZero1::func_v26() {
     if (func_02007818(&mUnk_80) != 0) {
         if (func_02007818(&mUnk_80) != 0) {
             return mUnk_80.mUnk_00;

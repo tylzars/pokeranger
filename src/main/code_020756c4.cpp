@@ -96,7 +96,7 @@ static inline Unk020f4fd0 *func_020756c4_inline3() {
 
 // non-matching: pool, regs, order: the pool load of GXS_LoadOBJ into r4 comes before the load of the +0x20 member
 // chain vs after the chain and the add of 0x1280 at the first call of the five; 10 words differ (first +0x120)
-void func_020756c4(UnkStruct_02074ad4 *a) {
+void func_020756c4(MenuClearChecker *a) {
     Unk020f4fd0 *g;
     func_02096610(OFFSET_PTR(Unk02096248, a, 0xb04), 12, 2, OFFSET_PTR(u32, a, 0x44));
     g = func_020756c4_inline3();
@@ -136,7 +136,7 @@ void func_020756c4(UnkStruct_02074ad4 *a) {
                   a->mUnk_1440->mUnk_20->mUnk_00->mUnk_00 + 0x1c00, OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
 }
 
-void func_020759fc(UnkStruct_02074ad4 *a) {
+void func_020759fc(MenuClearChecker *a) {
     Unk020b4f84 u;
     FSFile f;
     s32 i;
@@ -155,14 +155,14 @@ void func_020759fc(UnkStruct_02074ad4 *a) {
         }
     }
     if (a->mUnk_1440 == 0) {
-        a->mUnk_1440 = new Unk020295fc(32);
+        a->mUnk_1440 = new Obj(32);
         func_0202a088(a->mUnk_1440, a->mUnk_1438, 4, 1);
         func_0202a148(a->mUnk_1440, 30);
         func_02029f10(a->mUnk_1440, 128, 96);
     }
     x = 40;
     for (i = 0; i < 5; i++) {
-        a->mUnk_1444[i] = new Unk020295fc(*a->mUnk_1440);
+        a->mUnk_1444[i] = new Obj(*a->mUnk_1440);
         func_02029f10(a->mUnk_1444[i], x, 60);
         if ((i & 1) == 0) {
             x += 48;
@@ -172,7 +172,7 @@ void func_020759fc(UnkStruct_02074ad4 *a) {
     }
     x = 60;
     for (i = 0; i < 3; i++) {
-        a->mUnk_1458[i] = new Unk020295fc(*a->mUnk_1440);
+        a->mUnk_1458[i] = new Obj(*a->mUnk_1440);
         func_0202a148(a->mUnk_1458[i], 31);
         func_02029f10(a->mUnk_1458[i], x, 32);
         if ((i & 1) == 0) {
@@ -182,11 +182,11 @@ void func_020759fc(UnkStruct_02074ad4 *a) {
         }
     }
     for (i = 0; i < 7; i++) {
-        a->mUnk_1464[i] = new Unk020295fc(*a->mUnk_1440);
+        a->mUnk_1464[i] = new Obj(*a->mUnk_1440);
         func_02029f10(a->mUnk_1464[i], i * 15 + 89, 122);
     }
     for (i = 0; i < 4; i++) {
-        a->mUnk_1480[i] = new Unk020295fc(*a->mUnk_1440);
+        a->mUnk_1480[i] = new Obj(*a->mUnk_1440);
         func_02029f10(a->mUnk_1480[i], i * 12 + 150, 166);
     }
     a->func_02075528();
@@ -194,7 +194,7 @@ void func_020759fc(UnkStruct_02074ad4 *a) {
     a->func_020753f0();
 }
 
-void func_02075bf4(UnkStruct_02074ad4 *a) {
+void func_02075bf4(MenuClearChecker *a) {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *b;
@@ -215,15 +215,15 @@ void func_02075bf4(UnkStruct_02074ad4 *a) {
     }
 }
 
-void UnkStruct_02076100::func_v25(s32 a) {
+void MenuContest::func_v25(s32 a) {
     *OFFSET_PTR(s32, this, 0x149c) += a;
 }
 
-void UnkStruct_02076100::func_v14() {
+void MenuContest::func_v14() {
     func_v13(18);
 }
 
-void UnkStruct_02076100::func_v13(s32 a) {
+void MenuContest::func_v13(s32 a) {
     s32 i = func_0208eac8(&mUnk_1354, (signed char) a);
     UnkStruct_0208802cD **t;
     if (i == -1 && a == 18) {
@@ -242,7 +242,7 @@ void UnkStruct_02076100::func_v13(s32 a) {
     }
 }
 
-void UnkStruct_02076100::func_v12(s32 a) {
+void MenuContest::func_v12(s32 a) {
     s32 i = func_0208eac8(&mUnk_1354, (signed char) a);
     UnkStruct_0208802cD **t;
     if (i == -1 && a == 18) {
@@ -264,7 +264,7 @@ void UnkStruct_02076100::func_v12(s32 a) {
     }
 }
 
-void UnkStruct_02076100::func_v11(s32 a) {
+void MenuContest::func_v11(s32 a) {
     switch (a) {
         case 19:
             func_0208e938(&mUnk_1354, 0, 6, 6, 2, 10, 5);
@@ -275,7 +275,7 @@ void UnkStruct_02076100::func_v11(s32 a) {
     }
 }
 
-void UnkStruct_02076100::func_v10(s32 a) {
+void MenuContest::func_v10(s32 a) {
     UnkStruct_0208802cD **t;
     s32 i;
     switch (a) {
@@ -297,7 +297,7 @@ void UnkStruct_02076100::func_v10(s32 a) {
     }
 }
 
-s32 func_02075eac(UnkStruct_02076100 *a, s32 b, s32 c) {
+s32 func_02075eac(MenuContest *a, s32 b, s32 c) {
     if (func_0208e8bc(&a->mUnk_13c4)) {
         if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
             u8 r = func_0208ea70(&a->mUnk_13c4, b, c);
@@ -317,7 +317,7 @@ s32 func_02075eac(UnkStruct_02076100 *a, s32 b, s32 c) {
     return -1;
 }
 
-s32 UnkStruct_02076100::func_v9(s32 a, s32 b) {
+s32 MenuContest::func_v9(s32 a, s32 b) {
     u8 r;
     if (func_0208e8e8(OFFSET_PTR(UnkStruct_0208eebc, this, 0x1354))) {
         r = func_0208ea70((UnkStruct_0208eebc *) ((u32) this + 0x1354), a, b);
@@ -334,7 +334,7 @@ s32 UnkStruct_02076100::func_v9(s32 a, s32 b) {
     return -1;
 }
 
-s32 UnkStruct_02076100::func_v5() {
+s32 MenuContest::func_v5() {
     if (func_02020278(this)) {
         if (func_0202025c(this)) {
             return 1;
@@ -343,7 +343,7 @@ s32 UnkStruct_02076100::func_v5() {
     return 0;
 }
 
-void UnkStruct_02076100::func_v4() {
+void MenuContest::func_v4() {
     func_0208cca4(this, 1, 1, 10, 0);
     *OFFSET_PTR(u8, this, 0x14a0) = 1;
 }

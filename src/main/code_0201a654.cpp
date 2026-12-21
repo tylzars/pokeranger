@@ -173,7 +173,7 @@ s32 func_0201ad40(Unk020f18b4 *a, Unk02003260A *b) {
     return 0;
 }
 
-s32 func_0201abe4(Unk020f18b4 *a, UnkStruct_0200568c *b) {
+s32 func_0201abe4(Unk020f18b4 *a, Character *b) {
     s32 i;
     s32 z0 = 0;
     s32 z1 = 0;
@@ -227,7 +227,7 @@ s32 func_0201abe4(Unk020f18b4 *a, UnkStruct_0200568c *b) {
     return 0;
 }
 
-s32 func_0201aa88(Unk020f18b4 *a, UnkStruct_0200568c *b) {
+s32 func_0201aa88(Unk020f18b4 *a, Character *b) {
     s32 i;
     s32 z0 = 0;
     s32 z1 = 0;

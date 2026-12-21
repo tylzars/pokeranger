@@ -208,7 +208,7 @@ struct UnkStruct_020a7828 {
     /* 010 */ s32 mUnk_010;
     /* 014 */ Unk020a7828C *mUnk_014;
     /* 018 */ Unk020a7828C *mUnk_018;
-    /* 01c */ UnkStruct_020a90fc mUnk_01c;
+    /* 01c */ DemoArrow mUnk_01c;
     /* 2d8 */ s32 mUnk_2d8;
     /* 2dc */ s32 mUnk_2dc;
     /* 2e0 */ s32 mUnk_2e0;

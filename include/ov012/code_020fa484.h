@@ -19,31 +19,31 @@ struct Unk020f4754B : public Unk020f4754 {
     }
 };
 
-class UnkStruct_020fad90 : public UnkStruct_0201f360 {
+class ModeCheckSystemInit : public Mode {
 public:
-    UnkStruct_020fad90();
-    virtual ~UnkStruct_020fad90();
+    ModeCheckSystemInit();
+    virtual ~ModeCheckSystemInit();
 };
 
-class UnkStruct_020faa78 : public UnkStruct_020fad90 {
+class ModeCheckSystem : public ModeCheckSystemInit {
 public:
-    UnkStruct_020faa78();
+    ModeCheckSystem();
     void func_ov012_020fa3a4();
-    virtual ~UnkStruct_020faa78();
-    virtual UnkStruct_0201e8d0B * func_v118();
+    virtual ~ModeCheckSystem();
+    virtual UnkStruct_0201e8d0B *func_v118();
     virtual void func_v119();
 
     /* 0034 */ u8 mUnk_0034[0x260c];
     /* 2640 */ Unk02014c24 mUnk_2640;
     /* 5714 */ s32 mUnk_5714;
-    /* 5718 */ UnkStruct_0202b57c mUnk_5718;
+    /* 5718 */ BgMgr mUnk_5718;
     /* 5768 */ Unk020f4fd0 mUnk_5768;
     /* 576c */ UnkStruct_02097f74 mUnk_576c;
     /* 579c */ Unk020f4754B mUnk_579c;
-    /* 5808 */ UnkStruct_0209a610 *mUnk_5808;
+    /* 5808 */ MessageWindow *mUnk_5808;
     /* 580c */ u8 pad_580c[0x800];
     /* 600c */ void *mUnk_600c;
-    /* 6010 */ Unk0202c330 mUnk_6010;
+    /* 6010 */ Bg mUnk_6010;
     /* 6038 */ s32 mUnk_6038;
     /* 603c */ void *mUnk_603c;
     /* 6040 */ void *mUnk_6040;

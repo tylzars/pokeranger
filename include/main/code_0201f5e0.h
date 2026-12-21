@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0201f628 {
+class ModeSoundLoad {
 public:
-    virtual ~UnkStruct_0201f628();
+    virtual ~ModeSoundLoad();
 };

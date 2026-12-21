@@ -56,7 +56,7 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
         case 2: {
             s32 x = a->mUnk_34[a->mUnk_28--];
             u32 y = a->mUnk_34[a->mUnk_28--];
-            UnkStruct_02003b30 *g = data_020f1884;
+            CharacterMgr *g = data_020f1884;
             Unk02003260A *o = func_02003758(g, func_02003568(g, y));
             if (o == 0) {
                 v = func_0209b054(data_020f475c, x);

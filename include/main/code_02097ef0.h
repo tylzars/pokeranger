@@ -4,12 +4,12 @@
 
 struct Unk02096248B;
 
-class UnkStruct_02097ef0 {
+class MessageBitmap {
 public:
-    UnkStruct_02097ef0();
+    MessageBitmap();
     virtual void func_v0();
     virtual s32 func_v1();
-    ~UnkStruct_02097ef0();
+    ~MessageBitmap();
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 mUnk_08;

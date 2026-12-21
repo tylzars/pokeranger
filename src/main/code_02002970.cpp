@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-UnkStruct_02002970::~UnkStruct_02002970() {
+MapFgmHandle::~MapFgmHandle() {
     func_020588cc((Unk02058848B *) this);
 }

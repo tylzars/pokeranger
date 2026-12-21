@@ -112,7 +112,7 @@ void func_02094104(Unk02092d04 *a) {
 }
 
 static inline void *func_02093ec8_inline(Unk02092d04 *a) {
-    Unk02003260F *d = data_020f44bc;
+    MapMgr *d = data_020f44bc;
     Vec3 *v = a->vfunc_76();
     s32 i;
     for (i = 0; i < 4; i++) {
@@ -276,7 +276,7 @@ s32 func_02093c1c(Unk02092d04 *a) {
 
 void func_02093a2c(Unk02092d04 *a) {
     s32 i;
-    Unk02007048 *p;
+    Billboard *p;
     if (func_02093818_inline(a) != 0) {
         a->mUnk_5d0++;
         if (a->mUnk_5d0 > 60) {
@@ -319,7 +319,7 @@ void func_02093818(Unk02092d04 *a) {
     s32 i;
     if (func_02093818_inline(a) != 0 && (a->mUnk_418 & 0x400) != 0) {
         for (i = 0; i < 3; i++) {
-            Unk02007048 *p = (Unk02007048 *) a->mUnk_5c4[i];
+            Billboard *p = (Billboard *) a->mUnk_5c4[i];
             if (p != 0) {
                 func_01ff8b04(p);
                 if (func_020020d4(&p->mUnk_2a0, p->mUnk_30) != 0) {
@@ -342,7 +342,7 @@ void func_020937bc(Unk02092d04 *a) {
     if (func_02093818_inline(a) != 0) {
         for (i = 0; i < 3; i++) {
             if (a->mUnk_5c4[i] != 0) {
-                func_01ff838c((Unk02007048 *) a->mUnk_5c4[i]);
+                func_01ff838c((Billboard *) a->mUnk_5c4[i]);
             }
         }
     }

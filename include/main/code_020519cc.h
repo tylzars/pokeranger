@@ -16,15 +16,15 @@
 struct Unk0204efa8A;
 struct Unk020655e0B;
 struct Unk0206e77c;
-class UnkStruct_020555a8;
-class UnkStruct_0205dbd4;
+class MapBg;
+class MapSpecial;
 
 struct Unk02048accH;
-class UnkStruct_020519cc;
+class Map;
 class UnkStruct_020346f0;
-class UnkStruct_02053f40;
+class ZSortCamera;
 struct Unk020346f0C;
-struct Unk02022808;
+struct CaptureLine;
 struct Unk02059db8E;
 struct Unk0205e7f4;
 
@@ -172,10 +172,10 @@ public:
     /* 14 */ void *mUnk_14;
 };
 
-class Unk020519ccP {
+class MapData {
 public:
-    Unk020519ccP(s32 a);
-    virtual ~Unk020519ccP();
+    MapData(s32 a);
+    virtual ~MapData();
     Unk020519ccM *func_020568dc(s32 a);
 
     /* 0004 */ s32 mUnk_04;
@@ -251,7 +251,7 @@ struct Unk020519ccW {
 
 class Unk020519ccC {
 public:
-    Unk020519ccC(UnkStruct_020519cc *a);
+    Unk020519ccC(Map *a);
     ~Unk020519ccC();
 
     /* 0000 */ s32 mUnk_0000;
@@ -265,7 +265,7 @@ public:
     /* 0046 */ u8 mUnk_0046;
     /* 0047 */ u8 mUnk_0047;
     /* 0048 */ u8 pad_0048[0x4];
-    /* 004c */ UnkStruct_020519cc *mUnk_004c;
+    /* 004c */ Map *mUnk_004c;
     /* 0050 */ Unk0205f2c4B mUnk_0050;
     /* 007c */ Unk0205f2c4C mUnk_007c;
     /* 00a8 */ Unk0205f2c4E mUnk_00a8;
@@ -345,15 +345,15 @@ public:
     /* 0024 */ Unk0206f078 mUnk_0024;
 };
 
-class UnkStruct_020519cc : public UnkStruct_0205399c, public Unk020519ccP {
+class Map : public MapBase, public MapData {
 public:
-    virtual ~UnkStruct_020519cc();
+    virtual ~Map();
     virtual s32 vfunc_2();
     virtual s32 vfunc_3();
     virtual s32 vfunc_4();
     virtual void vfunc_5();
     virtual void vfunc_6();
-    virtual void vfunc_7(UnkStruct_02053f40 *a);
+    virtual void vfunc_7(ZSortCamera *a);
     virtual void vfunc_8();
     virtual void vfunc_9();
     virtual Unk020346f0C *vfunc_10();
@@ -434,7 +434,7 @@ public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
-    UnkStruct_020519cc(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e);
+    Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e);
     void func_02050888();
     void func_0205088c(s32 a, s32 b);
     void func_0205094c(s32 a, s32 b);
@@ -470,7 +470,7 @@ public:
     s32 func_02047350();
     s32 func_0204735c();
     s32 func_02047364();
-    s32 func_020475a4(UnkStruct_02053f40 *a, s32 b);
+    s32 func_020475a4(ZSortCamera *a, s32 b);
     s32 func_020475d4();
     void func_02047234();
     void func_02047238();
@@ -521,10 +521,10 @@ public:
     /* 19a0 */ Unk020519ccF mUnk_19a0;
     /* 19a4 */ Unk020519ccG mUnk_19a4;
     /* 19b0 */ Unk020519ccH mUnk_19b0;
-    /* 19dc */ UnkStruct_020555a8 *mUnk_19dc;
-    /* 19e0 */ UnkStruct_020555a8 *mUnk_19e0;
+    /* 19dc */ MapBg *mUnk_19dc;
+    /* 19e0 */ MapBg *mUnk_19e0;
     /* 19e4 */ Unk02059db8E *mUnk_19e4;
-    /* 19e8 */ Unk02022808 *mUnk_19e8;
+    /* 19e8 */ CaptureLine *mUnk_19e8;
     /* 19ec */ Vec3 mUnk_19ec;
     /* 19f8 */ Vec3 mUnk_19f8;
     /* 1a04 */ Vec3 mUnk_1a04;
@@ -558,7 +558,7 @@ public:
     /* 1a74 */ s32 mUnk_1a74;
     /* 1a78 */ Unk02003260R *mUnk_1a78;
     /* 1a7c */ Unk020075cc mUnk_1a7c[5];
-    /* 1ae0 */ UnkStruct_0205dbd4 *mUnk_1ae0;
+    /* 1ae0 */ MapSpecial *mUnk_1ae0;
     /* 1ae4 */ Unk020519ccI *mUnk_1ae4;
     /* 1ae8 */ Unk020519ccI *mUnk_1ae8;
 };

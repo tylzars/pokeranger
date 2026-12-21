@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_021033d4;
+class ModeCommu;
 
-void func_ov013_020faeec(UnkStruct_021033d4 *a);
-void func_ov013_020faeec(UnkStruct_021033d4 *a);
+void func_ov013_020faeec(ModeCommu *a);
+void func_ov013_020faeec(ModeCommu *a);

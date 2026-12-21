@@ -2,4 +2,4 @@
 
 #pragma thumb off
 
-UnkStruct_0205399c::~UnkStruct_0205399c() {}
+MapBase::~MapBase() {}

@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-UnkStruct_0208fffc::UnkStruct_0208fffc(u16 a) : Unk020295fc(a) {
+UnkStruct_0208fffc::UnkStruct_0208fffc(u16 a) : Obj(a) {
     mUnk_4c = 0;
     mUnk_50 = 0;
     mUnk_54 = 0;

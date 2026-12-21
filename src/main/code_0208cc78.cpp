@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void func_0208cc78(UnkStruct_02074ad4 *a, int b) {
+void func_0208cc78(MenuClearChecker *a, int b) {
     if (a->mUnk_32 != 0) {
         func_020202dc(a, b);
     }

@@ -15,10 +15,10 @@ class Unk02022808N;
 #include "main/code_020438f4.h"
 #include "main/code_020b1064.h"
 
-class UnkStruct_02028c3c : public Unk02007048 {
+class CaptureEffect : public Billboard {
 public:
-    UnkStruct_02028c3c();
-    virtual ~UnkStruct_02028c3c();
+    CaptureEffect();
+    virtual ~CaptureEffect();
 };
 
 struct Unk02027124C {
@@ -38,9 +38,9 @@ struct Unk02027124C {
     u32 mUnk_010b : 22;
     /* 0x014 */ s32 mUnk_014;
     /* 0x018 */ s32 mUnk_018;
-    /* 0x01c */ UnkStruct_02028c3c mUnk_01c[4];
-    /* 0xadc */ UnkStruct_02028c3c mUnk_adc;
-    /* 0xd8c */ UnkStruct_02028c3c mUnk_d8c;
+    /* 0x01c */ CaptureEffect mUnk_01c[4];
+    /* 0xadc */ CaptureEffect mUnk_adc;
+    /* 0xd8c */ CaptureEffect mUnk_d8c;
 };
 
 struct Unk02028004 {
@@ -115,9 +115,9 @@ void func_02028924(Unk02028004 *a, Unk02027124C *b, UnkStruct_020346f0 *c, s32 d
 void func_02028a14(Vec3 *a, u32 b, s32 c);
 void func_02028a74(Unk02028004 *a, Vec3 *b, UnkStruct_020346f0 *c);
 s32 func_02028b14(Unk02028004 *a);
-Unk02007048 *func_02028c3c(Unk02007048 *a);
+Billboard *func_02028c3c(Billboard *a);
 s32 func_02028c7c(u32 a);
 void func_02028cd4(const u8 *a, void **b, Unk02007048B **c);
-void func_02028d54(Unk02007048 *a);
+void func_02028d54(Billboard *a);
 void func_02028d70(Unk02028d70 *a);
 void func_02028d8c(Unk02028d70 *a);

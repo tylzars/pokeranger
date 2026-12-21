@@ -11,7 +11,7 @@
 
 // non-matching: size, frame: sub sp #124 vs #108; 0x6e8 vs 0x6a8; mov r9, r0 vs mov sl, r0; ldr fp, [r9, #72] vs ldr
 // r9, [sl, #72]; the 12-byte copy at +0x8c: ldr r0, [r9, #76] vs add r0, sl, #76 and ldm
-extern "C" void func_01ff838c(Unk02007048 *a) {
+extern "C" void func_01ff838c(Billboard *a) {
     Unk02007048E *p, *q;
     Vec3 v, *pv;
     s32 b, c, d, e, f, g, h, i, j, k, l, m, n, o, r, s, t, u, w;

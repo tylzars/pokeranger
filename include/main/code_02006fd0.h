@@ -5,4 +5,4 @@
 
 // Declared here until the code that defines it is added.
 
-s32 func_02006fd0(Unk02007048 *a);
+s32 func_02006fd0(Billboard *a);

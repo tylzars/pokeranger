@@ -31,8 +31,8 @@ static inline s32 func_02089290_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-UnkStruct_02089174::UnkStruct_02089174(s32 *a)
-    : UnkStruct_0208a0b4(a), mUnk_4d18(0), mUnk_4d1c(0), mUnk_4d44(0), mUnk_4d48(0), mUnk_4d4c(0, 9) {
+MenuPlayer::MenuPlayer(s32 *a)
+    : MenuPlayerSub(a), mUnk_4d18(0), mUnk_4d1c(0), mUnk_4d44(0), mUnk_4d48(0), mUnk_4d4c(0, 9) {
     Unk020b4f84 c;
     FSFile d;
     Unk0202ba08B *e;
@@ -58,7 +58,7 @@ UnkStruct_02089174::UnkStruct_02089174(s32 *a)
     }
 }
 
-UnkStruct_02089174::~UnkStruct_02089174() {
+MenuPlayer::~MenuPlayer() {
     if (mUnk_4d18 != 0) {
         func_020b20b0(mUnk_4d18);
     }
@@ -66,9 +66,9 @@ UnkStruct_02089174::~UnkStruct_02089174() {
         delete mUnk_4d44;
     }
     if (func_02098a3c(data_020f4754, mUnk_4d48) != 0) {
-        UnkStruct_0209a610 *p = mUnk_4d48;
+        MessageWindow *p = mUnk_4d48;
         if (p != 0) {
-            p->UnkStruct_0209a610::~UnkStruct_0209a610();
+            p->MessageWindow::~MessageWindow();
             func_020b20cc(p);
         }
     }

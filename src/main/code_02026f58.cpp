@@ -3,7 +3,7 @@
 #include "main/code_02026ff0.h"
 #include "main/code_02007818.h"
 
-void func_02026f78(Unk02022808 *a) {
+void func_02026f78(CaptureLine *a) {
     s32 i;
     s32 j;
     UnkStruct_020346f0 *t = 0;
@@ -32,7 +32,7 @@ void func_02026f78(Unk02022808 *a) {
     }
 }
 
-s32 func_02026f58(Unk02022808 *a) {
+s32 func_02026f58(CaptureLine *a) {
     if (a->mUnk_e1f8 == 16) {
         return a->mUnk_1010 << 1;
     }

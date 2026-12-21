@@ -46,7 +46,7 @@ s32 func_0200dc24(Unk02003260A *a) {
     if (a->mUnk_5f0 == 10) {
         return 0;
     }
-    return ((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_02005668();
+    return ((Character *) a)->Character::func_02005668();
 }
 
 s32 func_0200dc54(UnkStruct_02007bc4 *a, s32 b) {

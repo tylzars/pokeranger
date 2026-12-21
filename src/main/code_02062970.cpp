@@ -259,4 +259,4 @@ void func_02062d9c(Unk02063384 *a) {
     }
 }
 
-Unk02063b84::~Unk02063b84() {}
+InfoHpGaugeObj::~InfoHpGaugeObj() {}

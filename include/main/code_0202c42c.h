@@ -27,10 +27,10 @@ typedef struct Unk020f398cB {
     /* 04 */ u32 mUnk_04;
 } Unk020f398cB;
 
-class UnkStruct_0202d034 : public UnkStruct_0200568c, public UnkStruct_0202dbec {
+class Pokemon : public Character, public UnkStruct_0202dbec {
 public:
-    UnkStruct_0202d034();
-    virtual ~UnkStruct_0202d034();
+    Pokemon();
+    virtual ~Pokemon();
     virtual s32 func_02002290();
     virtual s32 func_020022a4(s32 a, s32 b, s32 c);
     virtual void func_020022ac();

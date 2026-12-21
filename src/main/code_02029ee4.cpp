@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_02029f3c(Unk020295fc *a, s32 b) {
+void func_02029f3c(Obj *a, s32 b) {
     if (b != 0) {
         a->mUnk_28 |= 8;
     } else {
@@ -10,7 +10,7 @@ void func_02029f3c(Unk020295fc *a, s32 b) {
     }
 }
 
-void func_02029f1c(Unk020295fc *a, s32 b) {
+void func_02029f1c(Obj *a, s32 b) {
     if (b != 0) {
         a->mUnk_28 |= 0x400;
     } else {
@@ -19,24 +19,24 @@ void func_02029f1c(Unk020295fc *a, s32 b) {
 }
 
 void func_02029f10(void *a, int b, int c) {
-    Unk020295fc *x = (Unk020295fc *) a;
+    Obj *x = (Obj *) a;
     x->mUnk_04 = b;
     x->mUnk_08 = c;
 }
 
-void func_02029efc(Unk020295fc *a, Vec3 *b) {
+void func_02029efc(Obj *a, Vec3 *b) {
     a->mUnk_04 = b->x;
     a->mUnk_08 = b->y;
 }
 
 s32 func_02029ef4(void *a) {
-    return ((Unk020295fc *) a)->mUnk_04;
+    return ((Obj *) a)->mUnk_04;
 }
 
-s32 func_02029eec(Unk020295fc *a) {
+s32 func_02029eec(Obj *a) {
     return a->mUnk_08;
 }
 
-void func_02029ee4(Unk020295fc *a, s32 b) {
+void func_02029ee4(Obj *a, s32 b) {
     a->mUnk_2c = b;
 }

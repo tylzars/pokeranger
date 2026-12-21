@@ -32,7 +32,7 @@ static inline void func_ov013_020fb840_inline(s32 a, BOOL b) {
     reg_G2_WININ = t;
 }
 
-UnkStruct_0201e8d0B *func_ov013_020fb840(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fb840(ModeCommu *a, s32 b, s32 c) {
     vu16 z;
     s32 i;
     u16 *p;

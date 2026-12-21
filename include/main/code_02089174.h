@@ -5,12 +5,12 @@
 #include "main/code_02089a2c.h"
 
 class UnkStruct_02097b48;
-class UnkStruct_0209a610;
+class MessageWindow;
 
-class UnkStruct_02089174 : public UnkStruct_0208a0b4 {
+class MenuPlayer : public MenuPlayerSub {
 public:
-    UnkStruct_02089174(s32 *a);
-    virtual ~UnkStruct_02089174();
+    MenuPlayer(s32 *a);
+    virtual ~MenuPlayer();
     virtual s32 func_02088c34();
     virtual void func_v3();
     virtual void func_v4();
@@ -38,9 +38,9 @@ public:
 
     /* 4516 */ u8 pad_4516[0x802];
     /* 4d18 */ void *mUnk_4d18;
-    /* 4d1c */ Unk0202c330 mUnk_4d1c;
+    /* 4d1c */ Bg mUnk_4d1c;
     /* 4d44 */ UnkStruct_02097b48 *mUnk_4d44;
-    /* 4d48 */ UnkStruct_0209a610 *mUnk_4d48;
+    /* 4d48 */ MessageWindow *mUnk_4d48;
     /* 4d4c */ UnkStruct_0208eebc mUnk_4d4c;
     /* 4dbc */ u8 mUnk_4dbc;
     /* 4dbd */ u8 mUnk_4dbd;

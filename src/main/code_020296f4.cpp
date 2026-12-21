@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void func_0202971c(Unk020295fc *a) {
+void func_0202971c(Obj *a) {
     if ((a->mUnk_28 & 8) == 0) {
         if ((a->mUnk_28 & 0x1000) != 0) {
             func_01ff8000(&a->mUnk_34, (Unk02007048B *) a->mUnk_1c, &a->mUnk_0c, &a->mUnk_14, 1);
@@ -22,7 +22,7 @@ void func_0202971c(Unk020295fc *a) {
     }
 }
 
-void Unk020295fc::vfunc_10() {
+void Obj::vfunc_10() {
     if ((mUnk_28 & 0x40) != 0) {
         func_01ffabfc(this);
     } else {

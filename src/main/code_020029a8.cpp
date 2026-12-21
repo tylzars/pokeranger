@@ -8,18 +8,18 @@
 
 #pragma thumb on
 
-inline UnkStruct_02002970::UnkStruct_02002970() {
+inline MapFgmHandle::MapFgmHandle() {
     mUnk_10 = 0;
     mUnk_14 = 0;
     mUnk_18 = 0;
     mUnk_1c = 0x7f;
 }
 
-inline void *operator new(unsigned long a, UnkStruct_02003b30 *b) {
+inline void *operator new(unsigned long a, CharacterMgr *b) {
     return func_02003878(b);
 }
 
-void func_02002d98(UnkStruct_02003b30 *a, u32 b) {
+void func_02002d98(CharacterMgr *a, u32 b) {
     Unk02003260A *q = a->mUnk_08;
     u32 i = 0;
     s32 c = b & 1;
@@ -43,7 +43,7 @@ void func_02002d98(UnkStruct_02003b30 *a, u32 b) {
     }
 }
 
-void func_02002d48(UnkStruct_02003b30 *a, Unk02003260A *b, s32 c, s32 d) {
+void func_02002d48(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d) {
     Unk020027b8 *p;
     if (b != 0) {
         func_02002e6c(a, b);
@@ -65,7 +65,7 @@ void func_02002d48(UnkStruct_02003b30 *a, Unk02003260A *b, s32 c, s32 d) {
     }
 }
 
-void func_02002cd8(UnkStruct_02003b30 *a, Unk02003260A *b, Unk02003260A *c, s32 d) {
+void func_02002cd8(CharacterMgr *a, Unk02003260A *b, Unk02003260A *c, s32 d) {
     Unk020027b8 *p;
     if (b != 0) {
         func_02002e6c(a, b);
@@ -91,7 +91,7 @@ void func_02002cd8(UnkStruct_02003b30 *a, Unk02003260A *b, Unk02003260A *c, s32 
     }
 }
 
-void func_02002c68(UnkStruct_02003b30 *a, Unk02003260A *b, Unk02003260A *c, s32 d) {
+void func_02002c68(CharacterMgr *a, Unk02003260A *b, Unk02003260A *c, s32 d) {
     Unk020027b8 *p;
     if (b != 0) {
         func_02002e6c(a, b);
@@ -117,54 +117,54 @@ void func_02002c68(UnkStruct_02003b30 *a, Unk02003260A *b, Unk02003260A *c, s32 
     }
 }
 
-inline UnkStruct_020028f4::UnkStruct_020028f4(Unk020067acB *a, s32 b) : UnkStruct_020067ac(a, b) {}
+inline ControlWalk::ControlWalk(Unk020067acB *a, s32 b) : ControlMove(a, b) {}
 
-void func_02002bcc(UnkStruct_02003b30 *a, Unk02003260A *b, Vec3 *c) {
-    UnkStruct_020067ac *p;
+void func_02002bcc(CharacterMgr *a, Unk02003260A *b, Vec3 *c) {
+    ControlMove *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = new (data_020f1884) UnkStruct_020028f4((Unk020067acB *) c, 0x100);
+        p = new (data_020f1884) ControlWalk((Unk020067acB *) c, 0x100);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }
 
-void func_02002b94(UnkStruct_02003b30 *a, Unk02003260A *b, s32 c, s32 d) {
+void func_02002b94(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d) {
     void *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = new (data_020f1884) UnkStruct_02006098(c, d, 0x100);
+        p = new (data_020f1884) ControlWalkPoints(c, d, 0x100);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }
 
-void func_02002af4(UnkStruct_02003b30 *a, Unk02003260A *b, Vec3 *c) {
-    UnkStruct_020060c8 *p;
+void func_02002af4(CharacterMgr *a, Unk02003260A *b, Vec3 *c) {
+    ControlRun *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = new (data_020f1884) UnkStruct_020060c8((Unk020067acB *) c, 0x200, 0);
+        p = new (data_020f1884) ControlRun((Unk020067acB *) c, 0x200, 0);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }
 
-void func_02002a50(UnkStruct_02003b30 *a, Unk02003260A *b, Vec3 *c, s32 d) {
-    UnkStruct_020060c8 *p;
+void func_02002a50(CharacterMgr *a, Unk02003260A *b, Vec3 *c, s32 d) {
+    ControlRun *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = new (data_020f1884) UnkStruct_020060c8((Unk020067acB *) c, 0x200, d);
+        p = new (data_020f1884) ControlRun((Unk020067acB *) c, 0x200, d);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }
 
-void func_02002a0c(UnkStruct_02003b30 *a, Unk02003260A *b, s32 c, s32 d) {
+void func_02002a0c(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d) {
     void *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = new (data_020f1884) UnkStruct_020060f8(c, d, 0x1000, 0x200);
+        p = new (data_020f1884) ControlRunPoints(c, d, 0x1000, 0x200);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }
 
-void func_020029a8(UnkStruct_02003b30 *a, Unk02003260A *b, s32 c, s32 d, s32 e) {
+void func_020029a8(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d, s32 e) {
     Unk020027b8 *p;
     if (b != 0) {
         func_02002e6c(a, b);

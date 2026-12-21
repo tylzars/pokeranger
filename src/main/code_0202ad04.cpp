@@ -3,11 +3,11 @@
 
 #pragma thumb off
 
-UnkStruct_0202b5b0::UnkStruct_0202b5b0() {
+BgMgrBase::BgMgrBase() {
     mUnk_04 = 0;
 }
 
-UnkStruct_0202b57c::UnkStruct_0202b57c() {
+BgMgr::BgMgr() {
     data_020f3988 = this;
     func_0202ad0c();
 }
@@ -113,7 +113,7 @@ void func_0202b380(u32 a, Unk020f3988B *b) {
 }
 
 // non-matching: sched: ldrsh r0 then ldrh r0 in the second read vs ldrh r0 then ldrsh r2; 2 words differ (first +0x48)
-void UnkStruct_0202b57c::func_0202b30c() {
+void BgMgr::func_0202b30c() {
     Unk0202ad04B b1;
     volatile Unk0202ad04B a1;
     volatile Unk0202ad04B a2;
@@ -127,7 +127,7 @@ void UnkStruct_0202b57c::func_0202b30c() {
     func_0202b4f8(b2.mUnk_00C.mUnk_00_14, &mUnk_08[1]);
 }
 
-void UnkStruct_0202b57c::func_0202b2cc() {
+void BgMgr::func_0202b2cc() {
     Unk0202ad04B b;
     volatile Unk0202ad04B a;
     a.mUnk_00 = reg_G2_BG2CNT;
@@ -136,7 +136,7 @@ void UnkStruct_0202b57c::func_0202b2cc() {
     func_0202b4f8(b.mUnk_00C.mUnk_00_14, &mUnk_08[2]);
 }
 
-void UnkStruct_0202b57c::func_0202b290() {
+void BgMgr::func_0202b290() {
     Unk0202ad04B b;
     volatile Unk0202ad04B a;
     a.mUnk_00 = reg_G2_BG3CNT;
@@ -144,7 +144,7 @@ void UnkStruct_0202b57c::func_0202b290() {
     func_0202b4f8(b.mUnk_00C.mUnk_00_14, &mUnk_08[3]);
 }
 
-void UnkStruct_0202b57c::func_0202b250() {
+void BgMgr::func_0202b250() {
     Unk0202ad04B b;
     volatile Unk0202ad04B a;
     a.mUnk_00 = reg_G2_BG2CNT;
@@ -153,7 +153,7 @@ void UnkStruct_0202b57c::func_0202b250() {
     func_0202b47c(b.mUnk_00C.mUnk_00_14, &mUnk_08[2]);
 }
 
-void UnkStruct_0202b57c::func_0202b214() {
+void BgMgr::func_0202b214() {
     Unk0202ad04B b;
     volatile Unk0202ad04B a;
     a.mUnk_00 = reg_G2_BG3CNT;
@@ -161,7 +161,7 @@ void UnkStruct_0202b57c::func_0202b214() {
     func_0202b47c(b.mUnk_00C.mUnk_00_14, &mUnk_08[3]);
 }
 
-void UnkStruct_0202b57c::func_0202b19c() {
+void BgMgr::func_0202b19c() {
     Unk0202ad04B b1;
     Unk0202ad04B b2;
     volatile Unk0202ad04B a1;
@@ -179,7 +179,7 @@ void UnkStruct_0202b57c::func_0202b19c() {
     }
 }
 
-void UnkStruct_0202b57c::func_0202b12c() {
+void BgMgr::func_0202b12c() {
     Unk0202ad04B b1;
     Unk0202ad04B b2;
     volatile Unk0202ad04B a1;
@@ -196,7 +196,7 @@ void UnkStruct_0202b57c::func_0202b12c() {
 }
 
 // non-matching: sched: ldrsh r0 then ldrh r0 in the second read vs ldrh r0 then ldrsh r2; 2 words differ (first +0x44)
-void UnkStruct_0202b57c::func_0202b0bc() {
+void BgMgr::func_0202b0bc() {
     Unk0202ad04B b1;
     volatile Unk0202ad04B a1;
     volatile Unk0202ad04B a2;
@@ -209,7 +209,7 @@ void UnkStruct_0202b57c::func_0202b0bc() {
     func_0202b4f8(b2.mUnk_00C.mUnk_00_14, &mUnk_08[5]);
 }
 
-void UnkStruct_0202b57c::func_0202b07c() {
+void BgMgr::func_0202b07c() {
     Unk0202ad04B b;
     volatile Unk0202ad04B a;
     a.mUnk_00 = reg_G2S_DB_BG2CNT;
@@ -218,7 +218,7 @@ void UnkStruct_0202b57c::func_0202b07c() {
     func_0202b4f8(b.mUnk_00C.mUnk_00_14, &mUnk_08[6]);
 }
 
-void UnkStruct_0202b57c::func_0202b040() {
+void BgMgr::func_0202b040() {
     Unk0202ad04B b;
     volatile Unk0202ad04B a;
     a.mUnk_00 = reg_G2S_DB_BG3CNT;
@@ -226,7 +226,7 @@ void UnkStruct_0202b57c::func_0202b040() {
     func_0202b4f8(b.mUnk_00C.mUnk_00_14, &mUnk_08[7]);
 }
 
-void UnkStruct_0202b57c::func_0202b000() {
+void BgMgr::func_0202b000() {
     Unk0202ad04B b;
     volatile Unk0202ad04B a;
     a.mUnk_00 = reg_G2S_DB_BG2CNT;
@@ -235,7 +235,7 @@ void UnkStruct_0202b57c::func_0202b000() {
     func_0202b47c(b.mUnk_00C.mUnk_00_14, &mUnk_08[6]);
 }
 
-void UnkStruct_0202b57c::func_0202afc4() {
+void BgMgr::func_0202afc4() {
     Unk0202ad04B b;
     volatile Unk0202ad04B a;
     a.mUnk_00 = reg_G2S_DB_BG3CNT;
@@ -243,7 +243,7 @@ void UnkStruct_0202b57c::func_0202afc4() {
     func_0202b47c(b.mUnk_00C.mUnk_00_14, &mUnk_08[7]);
 }
 
-void UnkStruct_0202b57c::func_0202af4c() {
+void BgMgr::func_0202af4c() {
     Unk0202ad04B b1;
     Unk0202ad04B b2;
     volatile Unk0202ad04B a1;
@@ -261,7 +261,7 @@ void UnkStruct_0202b57c::func_0202af4c() {
     }
 }
 
-void UnkStruct_0202b57c::func_0202aedc() {
+void BgMgr::func_0202aedc() {
     Unk0202ad04B b1;
     Unk0202ad04B b2;
     volatile Unk0202ad04B a1;
@@ -277,7 +277,7 @@ void UnkStruct_0202b57c::func_0202aedc() {
     }
 }
 
-void UnkStruct_0202b57c::func_0202ad0c() {
+void BgMgr::func_0202ad0c() {
     u32 a = reg_GX_DISPCNT;
     volatile u32 c = a;
     c;

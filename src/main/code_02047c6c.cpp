@@ -41,7 +41,7 @@
 
 #pragma thumb off
 
-inline UnkStruct_0205399c::~UnkStruct_0205399c() {}
+inline MapBase::~MapBase() {}
 
 static inline u32 func_020486f4_inline(FSFile *f, s32 n) {
     return func_020b4554(f) * n;
@@ -51,7 +51,7 @@ static inline s32 func_020486f4_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-int func_020490f4(UnkStruct_02049e1c *a) {
+int func_020490f4(MapSnatch *a) {
     s32 r = 0;
     UnkStruct_020346f0 *p = a->vfunc_10()->mUnk_00;
     while (p != 0) {
@@ -68,11 +68,11 @@ int func_020490f4(UnkStruct_02049e1c *a) {
     return r;
 }
 
-int func_020490d8(UnkStruct_02049e1c *a) {
+int func_020490d8(MapSnatch *a) {
     return (u32) (a->mUnk_1aec - 9) <= 5 ? 1 : 0;
 }
 
-int func_02049090(UnkStruct_02049e1c *a) {
+int func_02049090(MapSnatch *a) {
     if (a->mUnk_1b0a != 0) {
         return 0;
     }
@@ -82,7 +82,7 @@ int func_02049090(UnkStruct_02049e1c *a) {
     return a->vfunc_23();
 }
 
-void UnkStruct_02049e1c::vfunc_70(s32 a) {
+void MapSnatch::vfunc_70(s32 a) {
     if (a == 0) {
         mUnk_1bac = 0;
         mUnk_1bb4 = 0;
@@ -108,14 +108,14 @@ void UnkStruct_02049e1c::vfunc_70(s32 a) {
     }
 }
 
-void func_02048fa8(UnkStruct_02049e1c *a) {
+void func_02048fa8(MapSnatch *a) {
     if (a->mUnk_1bb8 != 0) {
         a->mUnk_1bb8--;
     }
     a->mUnk_1bc4 = (u32) a->mUnk_1bb8 >> 2;
 }
 
-void func_02048e28(UnkStruct_02049e1c *a) {
+void func_02048e28(MapSnatch *a) {
     if (a->mUnk_1bac != 0) {
         if (a->mUnk_1bb4 != 0) {
             a->mUnk_1bb4--;
@@ -151,7 +151,7 @@ void func_02048e28(UnkStruct_02049e1c *a) {
     }
 }
 
-void UnkStruct_02049e1c::vfunc_72(s32 a) {
+void MapSnatch::vfunc_72(s32 a) {
     if (a != 0) {
         if (func_0204eb40(this) == 0) {
             return;
@@ -166,7 +166,7 @@ void UnkStruct_02049e1c::vfunc_72(s32 a) {
 
 void Unk020f4724B::vfunc_11(s32 a) {}
 
-void func_02048d0c(UnkStruct_02049e1c *a) {
+void func_02048d0c(MapSnatch *a) {
     s32 i;
     for (i = 0; i < a->mUnk_1cb8; i++) {
         if (a->mUnk_1cbc[i].mUnk_00 != 0) {
@@ -185,14 +185,14 @@ void func_02048d0c(UnkStruct_02049e1c *a) {
 
 void Unk020f4724B::vfunc_10(s32 a) {}
 
-void func_02048ca8(UnkStruct_02049e1c *a) {
+void func_02048ca8(MapSnatch *a) {
     data_020f18c8->vfunc_113(2, 0, 0, 0);
     if (data_020f4724->mUnk_09c != 0) {
         data_020f4724->mUnk_09c->vfunc_10(12);
     }
 }
 
-void UnkStruct_02049e1c::vfunc_73() {
+void MapSnatch::vfunc_73() {
     mUnk_1afb = func_0204f568(mUnk_1af0) > 0;
     if (mUnk_1afb != 0) {
         mUnk_1aec = 0x18;
@@ -201,11 +201,11 @@ void UnkStruct_02049e1c::vfunc_73() {
     }
 }
 
-s32 UnkStruct_02049e1c::vfunc_74() {
+s32 MapSnatch::vfunc_74() {
     return mUnk_1aec == 0x1d;
 }
 
-s32 UnkStruct_02049e1c::vfunc_75() {
+s32 MapSnatch::vfunc_75() {
     s32 r = 0;
     if (mUnk_1af9 != 0) {
         r = func_0204ccfc(this);
@@ -213,19 +213,19 @@ s32 UnkStruct_02049e1c::vfunc_75() {
     return r;
 }
 
-Unk02003260F::Unk02003260F() : mUnk_56b8(0x5c) {
+MapMgr::MapMgr() : mUnk_56b8(0x5c) {
     data_020f44bc = this;
     func_020486f4();
 }
 
-Unk02007048::Unk02007048() {
+Billboard::Billboard() {
     func_020b6494((Unk020b6494 *) &mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
 }
 
-void Unk02003260F::func_020486f4() {
+void MapMgr::func_020486f4() {
     FSFile f;
     Unk020b4f84 d;
     func_020b46d8(&f, data_020e6e78);
@@ -292,7 +292,7 @@ void Unk02003260F::func_020486f4() {
     }
 }
 
-Unk02003260F::~Unk02003260F() {
+MapMgr::~MapMgr() {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mUnk_6f1c[i] != 0) {
@@ -308,7 +308,7 @@ Unk02003260F::~Unk02003260F() {
 // non-matching: frame, regs: the call result at [sp, #8] and the copy at [sp, #20] vs the call result at [sp, #20] and
 // the copy at [sp, #8] (+0x78, +0x80, +0x84); r6, r7, r8 vs r8, r6, r7 in the first loop (+0xe0 to +0x1dc); 16 words
 // differ (first +0x78)
-void Unk02003260F::func_020480ec(s32 a) {
+void MapMgr::func_020480ec(s32 a) {
     u8 f[4];
     s32 z = 0;
     s32 i;
@@ -355,7 +355,7 @@ void Unk02003260F::func_020480ec(s32 a) {
                 mUnk_6b6c[i].func_02053c00();
             }
         }
-        if (((UnkStruct_0201ea2c *) data_020f18c8)->mUnk_14606 == 0 && (a & 2) != 0) {
+        if (((ModeMgr *) data_020f18c8)->mUnk_14606 == 0 && (a & 2) != 0) {
             for (i = 0; i < 4; i++) {
                 if (mUnk_6f1c[i] != 0) {
                     if (f[i] != 0 || mUnk_6f1c[i]->mUnk_1a64 != 2) {
@@ -383,19 +383,19 @@ void Unk02003260F::func_020480ec(s32 a) {
     func_020038c8(&mUnk_56b8, (u8 *) mUnk_6b6c, 5);
 }
 
-void Unk02003260F::func_020480dc() {
+void MapMgr::func_020480dc() {
     func_020480ec(3);
 }
 
-void Unk02003260F::func_020480cc() {
+void MapMgr::func_020480cc() {
     func_020480ec(2);
 }
 
-void Unk02003260F::func_020480bc() {
+void MapMgr::func_020480bc() {
     func_020480ec(0);
 }
 
-static inline Unk02003260C *func_02047f58_inline(Unk02003260F *p, Vec3 *v) {
+static inline Unk02003260C *func_02047f58_inline(MapMgr *p, Vec3 *v) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (p->mUnk_6f1c[i] != 0) {
@@ -407,7 +407,7 @@ static inline Unk02003260C *func_02047f58_inline(Unk02003260F *p, Vec3 *v) {
     return 0;
 }
 
-void Unk02003260F::func_02047f58() {
+void MapMgr::func_02047f58() {
     mUnk_6f30 = 0;
     if (mUnk_6f18 != 0) {
         Vec3 v = func_02053e88(mUnk_6f18);
@@ -429,7 +429,7 @@ void Unk02003260F::func_02047f58() {
     }
 }
 
-u8 *Unk02003260F::func_02047ee4(s32 a) {
+u8 *MapMgr::func_02047ee4(s32 a) {
     s32 i;
     for (i = 0; i < 5; i++) {
         s32 o = i * 0xbc;
@@ -437,7 +437,7 @@ u8 *Unk02003260F::func_02047ee4(s32 a) {
         u8 *f = &b[0x6bcc];
         if (b[0x6bcc] == 0) {
             u8 *p = (u8 *) mUnk_6b6c + o;
-            ((UnkStruct_02053f40 *) p)->func_02053a64(a, 0);
+            ((ZSortCamera *) p)->func_02053a64(a, 0);
             *f = 1;
             return p;
         }
@@ -445,7 +445,7 @@ u8 *Unk02003260F::func_02047ee4(s32 a) {
     return 0;
 }
 
-void Unk02003260F::func_02047e84(u8 *a) {
+void MapMgr::func_02047e84(u8 *a) {
     s32 i;
     for (i = 0; i < 5; i++) {
         if ((u8 *) &mUnk_6b6c[i] == a) {
@@ -461,7 +461,7 @@ void Unk02003260F::func_02047e84(u8 *a) {
 // non-matching: size, frame: the loop starts stored at [sp, #8] and [sp, #12] vs [sp, #12] and [sp, #16]; the sum of y
 // and the halved z in a register (add fp, r9, r5 at +0x40) vs add r0, r5, r6 and str r0, [sp, #8] at +0x34; r5 and r4
 // vs r7 and r6 for the halved values; 4 bytes smaller; 49 words differ (first +0x8)
-Vec3 Unk02003260F::func_02047d24(Vec3 *a) {
+Vec3 MapMgr::func_02047d24(Vec3 *a) {
     s32 x;
     s32 y;
     s32 i;

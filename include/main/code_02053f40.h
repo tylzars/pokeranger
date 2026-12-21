@@ -5,7 +5,7 @@
 #include "main/code_02003260G.h"
 
 struct Unk02003260A;
-class UnkStruct_020519cc;
+class Map;
 
 class UnkStruct_020b4e9c {
 public:
@@ -31,10 +31,10 @@ public:
     /* 40 */ s32 mUnk_40;
 };
 
-class UnkStruct_02053f40 : public UnkStruct_020b4d5c {
+class ZSortCamera : public UnkStruct_020b4d5c {
 public:
-    UnkStruct_02053f40();
-    ~UnkStruct_02053f40();
+    ZSortCamera();
+    ~ZSortCamera();
     virtual s32 func_v0();
     virtual void func_v1();
     void func_02053a20(Unk02003260A *a, s32 b);
@@ -43,9 +43,9 @@ public:
     void func_02053adc(Vec3 *a, s32 b);
     void func_02053b28(s32 a);
     void func_02053b44();
-    s32 func_02053b5c(UnkStruct_020519cc *a);
+    s32 func_02053b5c(Map *a);
     void func_02053c00();
-    void func_02053d2c(UnkStruct_020519cc *a);
+    void func_02053d2c(Map *a);
     void func_02053ea8();
 
     /* 44 */ u32 mUnk_44;

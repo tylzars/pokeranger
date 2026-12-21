@@ -7,12 +7,12 @@ struct Unk0205f2c4F;
 struct Unk0205f2c4G;
 struct Unk0205f778B;
 struct Unk02061324B;
-class UnkStruct_020519cc;
+class Map;
 
-class UnkStruct_02060fd4 {
+class MapWeatherSmoke {
 public:
-    UnkStruct_02060fd4(UnkStruct_020519cc *a);
-    virtual ~UnkStruct_02060fd4();
+    MapWeatherSmoke(Map *a);
+    virtual ~MapWeatherSmoke();
     virtual void vfunc_2();
     virtual void vfunc_3();
     virtual void vfunc_4();
@@ -33,7 +33,7 @@ public:
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
-    /* 34 */ UnkStruct_020519cc *mUnk_34;
+    /* 34 */ Map *mUnk_34;
     /* 38 */ u8 mUnk_38;
     /* 39 */ u8 mUnk_39;
     /* 3a */ u16 mUnk_3a;
@@ -49,10 +49,10 @@ public:
     /* 4b */ u8 mUnk_4b;
 };
 
-class UnkStruct_02060c48 : public UnkStruct_02060fd4 {
+class MapWeatherSmokeWhite : public MapWeatherSmoke {
 public:
-    UnkStruct_02060c48(UnkStruct_020519cc *a, s32 b);
-    virtual ~UnkStruct_02060c48();
+    MapWeatherSmokeWhite(Map *a, s32 b);
+    virtual ~MapWeatherSmokeWhite();
     virtual void vfunc_2();
 
     /* 4c */ s32 mUnk_4c;
@@ -60,25 +60,25 @@ public:
     /* 5c */ u8 pad_5c[0x4];
 };
 
-void *func_02060c48(void *a, UnkStruct_020519cc *b, s32 c);
+void *func_02060c48(void *a, Map *b, s32 c);
 void func_0205ff3c(Unk0205f778B *a);
 void func_020601ec(Unk0205f778B *a, s32 b);
 void func_0206025c(Unk0205f778B *a);
 void func_02060260(Unk0205f778B *a);
 Unk0205f778B *func_02060290(Unk0205f778B *a);
-Unk0205f778B *func_020602a0(Unk0205f778B *a, UnkStruct_020519cc *b);
+Unk0205f778B *func_020602a0(Unk0205f778B *a, Map *b);
 void func_020602c0(Unk0205f2c4G *a);
 void func_02060500(Unk0205f2c4G *a);
 void func_02060548(Unk0205f2c4G *a);
 Unk0205f2c4G *func_020605a8(Unk0205f2c4G *a);
-Unk0205f2c4G *func_020605b8(Unk0205f2c4G *a, UnkStruct_020519cc *b);
+Unk0205f2c4G *func_020605b8(Unk0205f2c4G *a, Map *b);
 void func_020605fc(Unk0205f2c4F *a);
 void func_02060960(Unk0205f2c4F *a);
 void func_020609d0(Unk0205f2c4F *a);
 void func_02060a44(Unk0205f2c4F *a, s32 b);
 void func_02060a60(Unk0205f2c4F *a, s32 b);
 Unk0205f2c4F *func_02060a7c(Unk0205f2c4F *a);
-Unk0205f2c4F *func_02060a94(Unk0205f2c4F *a, UnkStruct_020519cc *b);
+Unk0205f2c4F *func_02060a94(Unk0205f2c4F *a, Map *b);
 void func_02061058(Unk02061324B *a);
 void func_0206118c(Unk02061324B *a);
 void func_02061278(Unk02061324B *a);

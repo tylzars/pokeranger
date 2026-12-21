@@ -71,10 +71,10 @@ struct Unk0205c1fcA {
     /* 08 */ s32 mUnk_08;
 };
 
-class UnkStruct_0205c1fc : public UnkStruct_0205dbd4 {
+class MapSpecialSeaTide : public MapSpecial {
 public:
-    UnkStruct_0205c1fc(Unk02040018E *a);
-    virtual ~UnkStruct_0205c1fc();
+    MapSpecialSeaTide(Unk02040018E *a);
+    virtual ~MapSpecialSeaTide();
     s32 func_0205c3f4(Vec3 *a);
     virtual void func_v4();
     virtual void func_v5();
@@ -88,10 +88,10 @@ public:
     /* 88 */ s32 mUnk_88;
 };
 
-class UnkStruct_0205cb68 : public UnkStruct_0205dbd4 {
+class MapSpecialForest2 : public MapSpecial {
 public:
-    UnkStruct_0205cb68(Unk02040018E *a);
-    virtual ~UnkStruct_0205cb68();
+    MapSpecialForest2(Unk02040018E *a);
+    virtual ~MapSpecialForest2();
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v31(s32 a);
@@ -102,10 +102,10 @@ public:
     /* 86 */ u16 mUnk_86;
 };
 
-class UnkStruct_0205cdb0 : public UnkStruct_0205dbd4 {
+class MapSpecialMountain : public MapSpecial {
 public:
-    UnkStruct_0205cdb0(Unk02040018E *a);
-    virtual ~UnkStruct_0205cdb0();
+    MapSpecialMountain(Unk02040018E *a);
+    virtual ~MapSpecialMountain();
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v29(s32 a);
@@ -116,10 +116,10 @@ public:
     /* 86 */ u16 mUnk_86;
 };
 
-class UnkStruct_0205ceb0 : public UnkStruct_0205dbd4 {
+class MapSpecialForestSunlight : public MapSpecial {
 public:
-    UnkStruct_0205ceb0(Unk02040018E *a);
-    virtual ~UnkStruct_0205ceb0();
+    MapSpecialForestSunlight(Unk02040018E *a);
+    virtual ~MapSpecialForestSunlight();
     virtual void func_v4();
     virtual void func_v5();
 

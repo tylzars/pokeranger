@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-class UnkStruct_0209a610;
+class MessageWindow;
 
-void func_02099bd8(UnkStruct_0209a610 *a, s32 b);
+void func_02099bd8(MessageWindow *a, s32 b);
 
 struct Unk0209a610B {
     /* 00 */ u32 mUnk_00;

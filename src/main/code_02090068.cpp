@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-Unk0208fc40::Unk0208fc40(u16 a) : Unk020295fc(a) {
+TouchObj::TouchObj(u16 a) : Obj(a) {
     mUnk_4c = 0;
     mUnk_50 = 0;
     mUnk_54 = 0;

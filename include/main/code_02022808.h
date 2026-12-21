@@ -124,7 +124,7 @@ struct Unk02022808L {
 };
 
 // the member at 0x55cc (vtable data_020e639c)
-class Unk02022808M : public UnkStruct_02066b4c {
+class Unk02022808M : public EffectBase {
 public:
     Unk02022808M();
     virtual ~Unk02022808M() {}
@@ -133,7 +133,7 @@ public:
 };
 
 // the member at 0x5888 (vtable data_020e636c)
-class Unk02022808N : public UnkStruct_02066b4c {
+class Unk02022808N : public EffectBase {
 public:
     Unk02022808N();
     virtual ~Unk02022808N() {}
@@ -148,12 +148,12 @@ struct Unk02022808O : Vec3 {
     }
 };
 
-struct Unk02022808 {
+struct CaptureLine {
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
-    Unk02022808();
-    ~Unk02022808();
+    CaptureLine();
+    ~CaptureLine();
     virtual void func_02021cc0();
     virtual void func_02021c70();
 
@@ -161,7 +161,7 @@ struct Unk02022808 {
     /* 0x0048 */ void *mUnk_48;
     /* 0x004c */ u32 mUnk_004c[18];
     /* 0x0094 */ Unk020b63a0C mUnk_0094[19];
-    /* 0x0178 */ UnkStruct_02002970 mUnk_0178[4];
+    /* 0x0178 */ MapFgmHandle mUnk_0178[4];
     /* 0x01f8 */ UnkStruct_0206facc mUnk_01f8;
     /* 0x0400 */ Unk02022808B mUnk_0400[128];
     /* 0x1000 */ s32 mUnk_1000;
@@ -249,4 +249,4 @@ struct Unk02022808 {
 // Declared here until the code that defines them is added.
 extern "C" {}
 
-void func_02022808(Unk02022808 *a);
+void func_02022808(CaptureLine *a);

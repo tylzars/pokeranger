@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-inline UnkStruct_02002760::~UnkStruct_02002760() {
+inline Control::~Control() {
     mUnk_04 = 0;
 }
 
@@ -51,7 +51,7 @@ s32 func_02005da0() {
 
 void func_02005d9c() {}
 
-UnkStruct_02005d5c::~UnkStruct_02005d5c() {
+CharacterHandleKey::~CharacterHandleKey() {
     mUnk_04 = 0;
 }
 
@@ -70,9 +70,9 @@ Unk02003260A *func_02005d08(Unk02003260A *a) {
     return a;
 }
 
-UnkStruct_02005cd0::~UnkStruct_02005cd0() {}
+ScriptControlWait::~ScriptControlWait() {}
 
-UnkStruct_02005c98::~UnkStruct_02005c98() {}
+ControlWait::~ControlWait() {}
 
 UnkStruct_02005c68::~UnkStruct_02005c68() {}
 

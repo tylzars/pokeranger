@@ -15,7 +15,7 @@
 
 #pragma thumb off
 
-int UnkStruct_02049e1c::func_02049e1c(UnkStruct_020346f0 *a) {
+int MapSnatch::func_02049e1c(UnkStruct_020346f0 *a) {
     s32 j;
     s32 i;
     s32 n;

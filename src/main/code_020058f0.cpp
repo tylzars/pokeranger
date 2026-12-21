@@ -24,14 +24,14 @@ extern u8 data_020e4530[];
 
 #pragma thumb on
 
-inline Unk02007048::Unk02007048() {
+inline Billboard::Billboard() {
     func_020b6494((Unk020b6494 *) &mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
 }
 
-inline UnkStruct_02005d5c::UnkStruct_02005d5c() {
+inline CharacterHandleKey::CharacterHandleKey() {
     mUnk_04 = data_020e4210;
     data_020e4210++;
     if (data_020e4210 == 0) {
@@ -43,7 +43,7 @@ inline UnkStruct_02005c68::UnkStruct_02005c68() {
     mUnk_28 = 0;
 }
 
-UnkStruct_0200568c::UnkStruct_0200568c(Unk02040018E *b) : UnkStruct_02064f60(0, (s32) this), UnkStruct_020e421c(b) {
+Character::Character(Unk02040018E *b) : CollCommon(0, (s32) this), UnkStruct_020e421c(b) {
     mUnk_37c = 0;
     mUnk_380 = 0;
     mUnk_3cc = 0;

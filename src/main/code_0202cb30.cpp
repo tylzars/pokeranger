@@ -443,16 +443,16 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     Unk02045748 *q;
     const void *c;
     Unk02005450B **f;
-    Unk02007048 *g;
+    Billboard *g;
     a->mUnk_49c = b;
     if (a->mUnk_49c <= 0 && a->mUnk_49c >= 236) {
         a->mUnk_49c = 19;
     }
     c = (const void *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_04;
     f = (Unk02005450B **) a->vfunc_50();
-    g = (Unk02007048 *) a;
+    g = (Billboard *) a;
     if (a != 0) {
-        g = (Unk02007048 *) ((u8 *) g + 8);
+        g = (Billboard *) ((u8 *) g + 8);
     }
     func_02005420((Unk0206450cB *) ((u8 *) a + 0x45c), g, c, (Unk020054e0B *) data_020dd80c, 16, f, 1);
     a->mUnk_4b8 = (Unk0203f27cB *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_00;
@@ -528,7 +528,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
         }
     }
     func_020053c8((UnkStruct_020053c8 *) a, a->mUnk_3f8);
-    func_02007048((Unk02007048 *) ((u8 *) a + 8));
+    func_02007048((Billboard *) ((u8 *) a + 8));
     a->mUnk_3f4 = 0;
     func_020415bc(a);
 }
@@ -572,7 +572,7 @@ void func_0202cbec(UnkStruct_020346f0 *a) {
     } else {
         func_020071f8((Unk020071f8 *) ((u8 *) a + 8), 0, 0, 3, 16, a->mUnk_41f, 0);
     }
-    func_02007484((Unk02007354 *) ((u8 *) a + 8), a->vfunc_76()->z, 3);
+    func_02007484((ZSort *) ((u8 *) a + 8), a->vfunc_76()->z, 3);
 }
 
 void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {
@@ -591,7 +591,7 @@ void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {
     Vec3 v = a->mUnk_734[i];
     Vec3 w = *a->vfunc_76();
     func_0200702c((Unk02007010 *) ((u8 *) a + 8), &v);
-    func_01ff838c((Unk02007048 *) ((u8 *) a + 8));
+    func_01ff838c((Billboard *) ((u8 *) a + 8));
     func_0200702c((Unk02007010 *) ((u8 *) a + 8), &w);
 }
 

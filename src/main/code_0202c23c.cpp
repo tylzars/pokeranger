@@ -9,7 +9,7 @@
 
 #pragma thumb off
 
-Unk0202c330::~Unk0202c330() {
+Bg::~Bg() {
     *(const void **) this = data_020e64c4;
     if ((mUnk_14 & 0x200) == 0 && mUnk_10 != 0) {
         func_020b20b0(mUnk_10);

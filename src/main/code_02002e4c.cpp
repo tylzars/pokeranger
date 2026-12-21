@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void func_02002e4c(UnkStruct_02003b30 *a) {
+void func_02002e4c(CharacterMgr *a) {
     Unk02003260A *p = a->mUnk_1c;
     while (p != 0) {
         func_02002e6c(a, p);

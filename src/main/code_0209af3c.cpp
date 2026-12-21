@@ -15,7 +15,7 @@ s32 func_0209b00c(Unk020f475c *a, s32 b, s32 c, s32 d, s32 e) {
     return f;
 }
 
-static inline Unk02003260C *func_0209af74_inline(s32 g, Unk02003260F *p) {
+static inline Unk02003260C *func_0209af74_inline(s32 g, MapMgr *p) {
     s32 i;
     Unk02003260C *t;
     for (i = 0; i < 4; i++) {
@@ -27,7 +27,7 @@ static inline Unk02003260C *func_0209af74_inline(s32 g, Unk02003260F *p) {
     return 0;
 }
 
-static inline Unk02003260F *func_0209af74_inline2(void) {
+static inline MapMgr *func_0209af74_inline2(void) {
     return data_020f44bc;
 }
 

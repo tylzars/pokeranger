@@ -27,7 +27,7 @@
 
 #pragma thumb off
 
-s32 UnkStruct_02049e1c::vfunc_3() {
+s32 MapSnatch::vfunc_3() {
     s32 r;
     s32 b;
     func_0204eb94(this);
@@ -99,8 +99,8 @@ s32 UnkStruct_02049e1c::vfunc_3() {
     return r;
 }
 
-void UnkStruct_02049e1c::vfunc_6() {
-    Unk02022808 *p;
+void MapSnatch::vfunc_6() {
+    CaptureLine *p;
     func_0204d058(this);
     if (func_0204ac28(this) != 0) {
         return;
@@ -131,7 +131,7 @@ void UnkStruct_02049e1c::vfunc_6() {
     }
 }
 
-void func_0204a894(UnkStruct_02049e1c *a, s32 b) {
+void func_0204a894(MapSnatch *a, s32 b) {
     if (b != 0) {
         if (a->mUnk_1af2 == 0) {
             a->mUnk_1af2 = 1;
@@ -141,7 +141,7 @@ void func_0204a894(UnkStruct_02049e1c *a, s32 b) {
     }
 }
 
-void func_0204a874(UnkStruct_02049e1c *a) {
+void func_0204a874(MapSnatch *a) {
     if (a->mUnk_1af2 != 0) {
         if (a->mUnk_1af2 < 20) {
             a->mUnk_1af2++;
@@ -149,11 +149,11 @@ void func_0204a874(UnkStruct_02049e1c *a) {
     }
 }
 
-s32 func_0204a85c(UnkStruct_02049e1c *a) {
+s32 func_0204a85c(MapSnatch *a) {
     return a->mUnk_1af2 == 20;
 }
 
-s32 func_0204a7fc(UnkStruct_02049e1c *a) {
+s32 func_0204a7fc(MapSnatch *a) {
     if (a->mUnk_1aec == 2 || a->mUnk_1aec == 8 || a->mUnk_1aec == 9 || a->mUnk_1aec == 10 || a->mUnk_1aec == 11 ||
         a->mUnk_1aec == 12 || a->mUnk_1aec == 13 || a->mUnk_1aec == 14 || a->mUnk_1aec == 29) {
         return 1;
@@ -161,7 +161,7 @@ s32 func_0204a7fc(UnkStruct_02049e1c *a) {
     return 0;
 }
 
-void UnkStruct_02049e1c::vfunc_7(UnkStruct_02053f40 *a) {
+void MapSnatch::vfunc_7(ZSortCamera *a) {
     s32 x = mUnk_1a10.x >> 9;
     s32 z = mUnk_1a10.z >> 9;
     func_0204cdc8(this);
@@ -215,7 +215,7 @@ void UnkStruct_02049e1c::vfunc_7(UnkStruct_02053f40 *a) {
     }
 }
 
-int func_0204a378(UnkStruct_02049e1c *a, s32 b) {
+int func_0204a378(MapSnatch *a, s32 b) {
     s32 r8;
     UnkStruct_020346f0 *p;
     s32 r6;

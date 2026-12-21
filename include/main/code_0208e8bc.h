@@ -8,12 +8,12 @@ struct UnkStruct_0208eebc;
 struct UnkStruct_0208802cD {
     /* 000 */ u8 pad_000[0x48];
     /* 048 */ u8 pad_048[0xc24 - 0x48];
-    /* c24 */ Unk020295fc mUnk_0c24;
-    /* ??? */ u8 pad_c24b[0xc88 - 0xc24 - sizeof(Unk020295fc)];
+    /* c24 */ Obj mUnk_0c24;
+    /* ??? */ u8 pad_c24b[0xc88 - 0xc24 - sizeof(Obj)];
     /* c88 */ signed char mUnk_c88;
     /* c89 */ u8 pad_c89[7];
     /* c90 */ void *mUnk_c90;
-    /* c94 */ Unk020295fc *mUnk_c94;
+    /* c94 */ Obj *mUnk_c94;
     /* c98 */ s32 mUnk_c98;
     /* c9c */ u8 mUnk_c9c;
     /* c9d */ u8 pad_c9d[3];

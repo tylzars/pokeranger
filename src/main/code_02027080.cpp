@@ -1,7 +1,7 @@
 #include "main/code_02027080.h"
 #include "main/code_02023168.h"
 
-void func_02027080(Unk02022808 *a, Unk02003260A *b, Vec3 *c, s32 d, s32 e) {
+void func_02027080(CaptureLine *a, Unk02003260A *b, Vec3 *c, s32 d, s32 e) {
     s32 f = 0;
     switch (d) {
         case 2:

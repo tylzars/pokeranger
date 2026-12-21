@@ -14,7 +14,7 @@
 
 #pragma thumb off
 
-void func_0209248c(Unk02007048 *a, s32 b, s32 c) {
+void func_0209248c(Billboard *a, s32 b, s32 c) {
     u16 r4;
     a->mUnk_48 = b;
     Vec3 v = *(Vec3 *) &a->mUnk_4c;
@@ -52,11 +52,11 @@ void Unk02092d04::vfunc_71() {
     s32 i;
     s32 f;
     func_020937bc(this);
-    ((UnkStruct_0200568c *) this)->UnkStruct_0200568c::vfunc_0c();
+    ((Character *) this)->Character::vfunc_0c();
     if ((mUnk_418 & 0x3e0) == 0) {
         return;
     }
-    r6 = func_0200446c((UnkStruct_0200568c *) this);
+    r6 = func_0200446c((Character *) this);
     if (r6 == 0) {
         return;
     }
@@ -74,7 +74,7 @@ void Unk02092d04::vfunc_71() {
     }
     for (i = 0; i < 3; i++) {
         if (mUnk_5c4[i] != 0) {
-            func_0209248c((Unk02007048 *) mUnk_5c4[i], r6, mUnk_408);
+            func_0209248c((Billboard *) mUnk_5c4[i], r6, mUnk_408);
         }
     }
 }

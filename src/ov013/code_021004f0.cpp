@@ -16,7 +16,7 @@
 #include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-void func_ov013_02100858(UnkStruct_021033d4 *a, u16 *b) {
+void func_ov013_02100858(ModeCommu *a, u16 *b) {
     u32 *q;
     func_02096610(&a->mUnk_61b8, 22, 10, (u32 *) a->pad_1238);
     func_02096468(&a->mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
@@ -32,7 +32,7 @@ void func_ov013_02100858(UnkStruct_021033d4 *a, u16 *b) {
                   a->mUnk_61b8.mUnk_08);
 }
 
-void func_ov013_02100648(UnkStruct_021033d4 *a, s32 b) {
+void func_ov013_02100648(ModeCommu *a, s32 b) {
     u32 *q;
     func_02096610(&a->mUnk_61b8, 28, 6, (u32 *) a->pad_1238);
     func_02096468(&a->mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
@@ -60,7 +60,7 @@ void func_ov013_02100648(UnkStruct_021033d4 *a, s32 b) {
                   a->mUnk_61b8.mUnk_08);
 }
 
-void func_ov013_021004f0(UnkStruct_021033d4 *a, u16 *b) {
+void func_ov013_021004f0(ModeCommu *a, u16 *b) {
     u32 *q;
     func_02096610(&a->mUnk_61b8, 12, 2, (u32 *) a->pad_1238);
     func_02096468(&a->mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);

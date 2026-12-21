@@ -195,12 +195,12 @@ Vec3 Unk02092d04::vfunc_42() {
 }
 
 s32 Unk02092d04::vfunc_72(s32 a, s32 b) {
-    ((UnkStruct_0200568c *) this)->UnkStruct_0200568c::func_v70(a, b);
+    ((Character *) this)->Character::func_v70(a, b);
     return 1;
 }
 
 s32 Unk02092d04::vfunc_16(s32 a) {
-    return ((UnkStruct_0200568c *) this)->UnkStruct_0200568c::func_02003e88(a);
+    return ((Character *) this)->Character::func_02003e88(a);
 }
 
 void func_02091b6c(Unk02092d04 *a) {
@@ -285,7 +285,7 @@ void func_0209193c(Unk02092d04 *a, s32 b) {
             d = (d << 12) / 100;
         }
         func_020b1468(&v, d << 4, d << 4, 0x1000);
-        Unk02007048 *p = a->mUnk_5c0;
+        Billboard *p = a->mUnk_5c0;
         p->mUnk_70 = v.x;
         p->mUnk_74 = v.y;
         p->mUnk_78 = v.z;
@@ -295,7 +295,7 @@ void func_0209193c(Unk02092d04 *a, s32 b) {
 }
 
 s32 func_02091910(Unk02092d04 *a) {
-    Unk02007048 *p = a->mUnk_5c0;
+    Billboard *p = a->mUnk_5c0;
     if (p == 0) {
         return 1;
     }
@@ -303,7 +303,7 @@ s32 func_02091910(Unk02092d04 *a) {
 }
 
 void func_020918e4(Unk02092d04 *a, s32 b) {
-    Unk02007048 *p = a->mUnk_5c0;
+    Billboard *p = a->mUnk_5c0;
     if (p == 0) {
         return;
     }
@@ -453,7 +453,7 @@ s32 func_02091280(Unk02092d04 *a) {
     if (a->mUnk_494 != 0 && a->mUnk_494->mUnk_23 == 1) {
         r6 = (Unk02003260C *) a->mUnk_2f8;
         if (r6 == 0) {
-            Unk02003260F *g = data_020f44bc;
+            MapMgr *g = data_020f44bc;
             Vec3 *v = a->vfunc_76();
             s32 i;
             for (i = 0; i < 4; i++) {

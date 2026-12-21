@@ -15,7 +15,7 @@
 #include "ov013/code_020faff0.h"
 
 #pragma thumb on
-UnkStruct_0201e8d0B *func_ov013_020fe7e4(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fe7e4(ModeCommu *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0:
             a->mUnk_bd6e = 1;

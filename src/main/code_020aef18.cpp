@@ -295,7 +295,7 @@ s32 func_020af1f8(s32 a, s32 b, s32 c) {
     return a + MUL_FIXED12_ROUNDED(d, c);
 }
 
-s32 UnkStruct_020ef49c::func_v0(u32 b, Vec3 *c) {
+s32 ComWait::func_v0(u32 b, Vec3 *c) {
     c->z = mUnk_08;
     if (b >= mUnk_04) {
         return 1;
@@ -303,12 +303,12 @@ s32 UnkStruct_020ef49c::func_v0(u32 b, Vec3 *c) {
     return 0;
 }
 
-s32 UnkStruct_020ef4c0::func_v0(u32 b, Vec3 *c) {
+s32 ComDebug::func_v0(u32 b, Vec3 *c) {
     data_020f4fc0 = data_020f4fc4;
     return 1;
 }
 
-UnkStruct_020aeccc::~UnkStruct_020aeccc() {}
+DemoPen::~DemoPen() {}
 
 void func_020af0d0(Unk020aef18B *a) {
     Unk020aef18D *p;
@@ -409,7 +409,7 @@ void func_020aef80(Unk020aef18B *a, s32 b) {
     }
 }
 
-UnkStruct_020aeccc::UnkStruct_020aeccc() : UnkStruct_02029434(0, 0) {
+DemoPen::DemoPen() : ObjBase(0, 0) {
     Vec3 v;
     func_02029390(data_020ef55c);
     mUnk_50 = func_02029380(data_020ef54c);

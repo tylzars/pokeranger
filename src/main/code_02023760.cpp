@@ -18,7 +18,7 @@
 
 #pragma thumb off
 
-void func_020248fc(Unk0206a318C *a, Unk02022808 *b, s32 c, Vec3 *d, Unk02022808J *e, s32 f, Vec3 *g, u16 h) {
+void func_020248fc(Unk0206a318C *a, CaptureLine *b, s32 c, Vec3 *d, Unk02022808J *e, s32 f, Vec3 *g, u16 h) {
     s32 i;
     s32 j;
     s32 k;
@@ -49,7 +49,7 @@ void func_020248fc(Unk0206a318C *a, Unk02022808 *b, s32 c, Vec3 *d, Unk02022808J
     }
 }
 
-void func_020248b8(Unk02022808 *a, Unk02022808J *b, s32 c) {
+void func_020248b8(CaptureLine *a, Unk02022808J *b, s32 c) {
     s32 i;
     for (i = 0; i < c; i++) {
         if (func_0206efd8(&b[i].mUnk_04)) {
@@ -58,7 +58,7 @@ void func_020248b8(Unk02022808 *a, Unk02022808J *b, s32 c) {
     }
 }
 
-void func_020247a8(Unk02022808 *a) {
+void func_020247a8(CaptureLine *a) {
     if (a->mUnk_e1f8 == 12) {
         if (a->mUnk_4c80 != 0 && a->mUnk_1004 != a->mUnk_1000) {
             s16 x = a->mUnk_4c84;
@@ -82,7 +82,7 @@ void func_020247a8(Unk02022808 *a) {
     func_020248b8(a, a->mUnk_df40, 8);
 }
 
-void func_02024698(Unk02022808 *a) {
+void func_02024698(CaptureLine *a) {
     if (a->mUnk_e1f8 == 3) {
         if (a->mUnk_4c80 != 0 && a->mUnk_1004 != a->mUnk_1000) {
             s16 x = a->mUnk_4c84;
@@ -106,7 +106,7 @@ void func_02024698(Unk02022808 *a) {
     func_020248b8(a, a->mUnk_dfa0, 10);
 }
 
-void func_02024550(Unk02022808 *a) {
+void func_02024550(CaptureLine *a) {
     if (a->mUnk_e1f8 == 2) {
         if (a->mUnk_4c80 != 0 && a->mUnk_1004 != a->mUnk_1000) {
             s16 x = a->mUnk_4c84;
@@ -131,7 +131,7 @@ void func_02024550(Unk02022808 *a) {
     func_020248b8(a, a->mUnk_e018, 8);
 }
 
-void func_020242a0(Unk02022808 *a) {
+void func_020242a0(CaptureLine *a) {
     s16 x = a->mUnk_4c84;
     s16 y = a->mUnk_4c86;
     if (a->mUnk_e1f8 == 4) {
@@ -191,14 +191,14 @@ void func_020242a0(Unk02022808 *a) {
     }
 }
 
-void func_02024278(Unk02022808 *a) {
+void func_02024278(CaptureLine *a) {
     if (a->mUnk_e1f8 == 1) {
         func_02026444(a);
         func_02023590(a);
     }
 }
 
-void func_02024244(Unk02022808 *a) {
+void func_02024244(CaptureLine *a) {
     if (a->mUnk_e1f8 == 15) {
         a->mUnk_4c9c = 10;
         func_02026444(a);
@@ -206,14 +206,14 @@ void func_02024244(Unk02022808 *a) {
     }
 }
 
-void func_0202421c(Unk02022808 *a) {
+void func_0202421c(CaptureLine *a) {
     if (a->mUnk_e1f8 == 11) {
         func_02026444(a);
         func_02023590(a);
     }
 }
 
-void func_02024114(Unk02022808 *a) {
+void func_02024114(CaptureLine *a) {
     if (a->mUnk_e1f8 == 9) {
         if (a->mUnk_4c80 != 0 && a->mUnk_1004 != a->mUnk_1000) {
             s32 v2 = a->mUnk_dd50.x - a->mUnk_4c84;
@@ -233,7 +233,7 @@ void func_02024114(Unk02022808 *a) {
     func_020248b8(a, a->mUnk_e078, 10);
 }
 
-void func_02023fc8(Unk02022808 *a) {
+void func_02023fc8(CaptureLine *a) {
     if (a->mUnk_e1f8 == 13) {
         s16 x = a->mUnk_4c84;
         s16 y = a->mUnk_4c86;
@@ -269,7 +269,7 @@ void func_02023fc8(Unk02022808 *a) {
 
 // non-matching: regs, sched: the element base +0xde00 and the s16 table base sit in r3 and r2 vs r1 and r3, and the two
 // table loads are placed after the first store vs before it; 19 words differ
-void func_02023d78(Unk02022808 *a) {
+void func_02023d78(CaptureLine *a) {
     s32 i;
     for (i = 0; i < 10; i++) {
         Vec3 w;
@@ -319,7 +319,7 @@ void func_02023d78(Unk02022808 *a) {
 // non-matching: frame, regs, order: a in r9 vs sl; d, n, i in r7, r5, r6 vs r9, r7, r6; c in fp and b in r8 vs b in fp
 // and c at [sp, #0]; the slots at sp+0, sp+4, sp+8 vs sp+4, sp+8, sp+12; the table address formed in r4 early vs r5
 // after the loop setup: 54 words differ (first +0x8)
-void func_02023c5c(Unk02022808 *a, s32 b, s32 c) {
+void func_02023c5c(CaptureLine *a, s32 b, s32 c) {
     s32 t = a->mUnk_4c78;
     s32 d = a->mUnk_4c14[t].mUnk_00;
     s32 h = d >> 1;
@@ -361,7 +361,7 @@ void func_02023c5c(Unk02022808 *a, s32 b, s32 c) {
 
 // non-matching: size, frame: the +0x1a10/+0x19ec reads, the three-word copy and the two table loads are in other order
 // and registers; 0x110 bytes smaller
-void func_02023760(Unk02022808 *a) {
+void func_02023760(CaptureLine *a) {
     s32 i;
     for (i = 0; i < 4; i++) {
         Unk02022808H *e = &a->mUnk_ddd8[i];

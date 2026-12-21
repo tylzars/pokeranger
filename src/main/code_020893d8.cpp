@@ -29,7 +29,7 @@ static inline s32 func_020893d8_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_020893d8(UnkStruct_0208a0b4 *a) {
+void func_020893d8(MenuPlayerSub *a) {
     u16 *r6 = (u16 *) func_020b20e8(200);
     u32 d = data_020f18ac->mUnk_0010;
     u32 q = d / 10000;

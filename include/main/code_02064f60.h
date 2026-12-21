@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-class UnkStruct_02064f60;
+class CollCommon;
 
 extern void *data_020e820c[];
 
-UnkStruct_02064f60 *func_02064f60(UnkStruct_02064f60 *a);
+CollCommon *func_02064f60(CollCommon *a);

@@ -118,9 +118,9 @@ struct Unk020067acC {
     /* 0c */ s32 mUnk_0c;
 };
 
-class UnkStruct_020a5584 : public UnkStruct_02005fe8 {
+class ScriptControlRandomDir : public ControlTurn {
 public:
-    virtual ~UnkStruct_020a5584();
+    virtual ~ScriptControlRandomDir();
     virtual void func_v2(s32 a);
     virtual s32 func_v7(s32 a, s32 b);
 
@@ -129,9 +129,9 @@ public:
     /* 24 */ s32 mUnk_24;
 };
 
-class UnkStruct_020a55cc : public UnkStruct_02006020 {
+class ScriptControlLookPlayer : public ControlTurnChar {
 public:
-    virtual ~UnkStruct_020a55cc();
+    virtual ~ScriptControlLookPlayer();
     virtual void func_v2(s32 a);
     virtual s32 func_v7(s32 a, s32 b);
 
@@ -139,11 +139,11 @@ public:
     /* 2a */ u8 mUnk_2a;
 };
 
-class UnkStruct_020a5624 : public UnkStruct_020028f4 {
+class ScriptControlRandomWalk : public ControlWalk {
 public:
     static void *operator new(unsigned long a);
-    UnkStruct_020a5624(Unk020067acB *a);
-    virtual ~UnkStruct_020a5624();
+    ScriptControlRandomWalk(Unk020067acB *a);
+    virtual ~ScriptControlRandomWalk();
     virtual void func_v2(s32 a);
     virtual s32 func_v7(s32 a, s32 b, s32 c);
     virtual s32 func_v8(Unk020067acC *a);

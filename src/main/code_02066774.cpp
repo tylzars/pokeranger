@@ -65,25 +65,25 @@ void func_02066960(u32 *a, u32 *b) {
     *b = (reg_G2_BG0OFS & 0x1ff0000) >> 16;
 }
 
-void func_020669a4(UnkStruct_02066b4c *a) {
+void func_020669a4(EffectBase *a) {
     a->mUnk_2b0 = 0;
     a->mUnk_2b5 = 30;
     a->mUnk_2b4 = 0;
 }
 
-u8 func_020669bc(UnkStruct_02066b4c *a) {
+u8 func_020669bc(EffectBase *a) {
     return a->mUnk_2b5;
 }
 
-s8 func_020669c4(UnkStruct_02066b4c *a) {
+s8 func_020669c4(EffectBase *a) {
     return a->mUnk_2b4;
 }
 
-void func_020669d0(UnkStruct_02066b4c *a, s32 b) {
+void func_020669d0(EffectBase *a, s32 b) {
     a->mUnk_2b5 = b;
 }
 
-void func_020669d8(UnkStruct_02066b4c *a, s32 b) {
+void func_020669d8(EffectBase *a, s32 b) {
     a->mUnk_2b4 = b;
 }
 
@@ -92,7 +92,7 @@ static inline void func_020669e0_inline(Unk020669e0A x, Unk020669e0A y) {
     reg_G3_POLYGON_ATTR = (x << 24) | 0xc0 | (y << 16);
 }
 
-void func_020669e0(UnkStruct_02066b4c *a) {
+void func_020669e0(EffectBase *a) {
     if (a->mUnk_2b5 != 0) {
         reg_G3_DIF_AMB = 0x7fffffff;
         reg_G3_SPE_EMI = 0x7fff;
@@ -102,21 +102,21 @@ void func_020669e0(UnkStruct_02066b4c *a) {
     }
 }
 
-void func_02066a68(UnkStruct_02066b4c *a) {
+void func_02066a68(EffectBase *a) {
     if (a->mUnk_2b5 != 0) {
         func_01ff8b04(a);
     }
 }
 
-Unk02007048B *func_02066a88(UnkStruct_02066b4c *a, s32 b) {
+Unk02007048B *func_02066a88(EffectBase *a, s32 b) {
     return (Unk02007048B *) func_02064400((Unk02064420 *) a->mUnk_2b0, b);
 }
 
-Unk02007048B *func_02066a98(UnkStruct_02066b4c *a, char *b) {
+Unk02007048B *func_02066a98(EffectBase *a, char *b) {
     return (Unk02007048B *) func_02064420((Unk02064420 *) a->mUnk_2b0, (u8 *) b);
 }
 
-void func_02066aa8(UnkStruct_02066b4c *a, char *b) {
+void func_02066aa8(EffectBase *a, char *b) {
     Unk0206450cB *p = a->mUnk_2b0;
     if (p != 0) {
         Unk0206450c *q = p->mUnk_00;
@@ -144,19 +144,19 @@ void func_02066aa8(UnkStruct_02066b4c *a, char *b) {
     a->mUnk_2b0 = n;
 }
 
-inline Unk02007048::Unk02007048() {
+inline Billboard::Billboard() {
     func_020b6494((Unk020b6494 *) &mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
 }
 
-inline Unk02007048::~Unk02007048() {
+inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
     func_020b6480((Unk02007558 *) &mUnk_3c);
 }
 
-UnkStruct_02066b4c::~UnkStruct_02066b4c() {
+EffectBase::~EffectBase() {
     Unk0206450cB *p = mUnk_2b0;
     if (p != 0) {
         if (p != 0) {
@@ -166,11 +166,11 @@ UnkStruct_02066b4c::~UnkStruct_02066b4c() {
     }
 }
 
-UnkStruct_02066b4c::UnkStruct_02066b4c() {
+EffectBase::EffectBase() {
     func_020669a4(this);
 }
 
-UnkStruct_02066b4c::UnkStruct_02066b4c(const void *b, s32 c) {
+EffectBase::EffectBase(const void *b, s32 c) {
     func_020669a4(this);
     Unk0206450cB *n = (Unk0206450cB *) func_020b2118(4);
     if (n != 0) {
@@ -179,12 +179,12 @@ UnkStruct_02066b4c::UnkStruct_02066b4c(const void *b, s32 c) {
     mUnk_2b0 = n;
 }
 
-UnkStruct_02066b4c::UnkStruct_02066b4c(char *b) {
+EffectBase::EffectBase(char *b) {
     func_020669a4(this);
     func_02066aa8(this, b);
 }
 
-UnkStruct_02066e28::~UnkStruct_02066e28() {}
+PolygonEffect::~PolygonEffect() {}
 
 void func_02066e70(Unk020f46b0 *a) {
     for (u32 i = 0; i < 12; i++) {

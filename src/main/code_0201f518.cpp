@@ -3,4 +3,4 @@
 
 #pragma thumb on
 
-UnkStruct_0201f518::~UnkStruct_0201f518() {}
+ObjMgrBase::~ObjMgrBase() {}

@@ -5,8 +5,8 @@
 
 #pragma thumb on
 
-Unk0208fc40 *func_0208e19c(Unk0208fc40 *a) {
-    Unk0208f8c8A *p = a->mUnk_80;
+TouchObj *func_0208e19c(TouchObj *a) {
+    TouchShadowObj *p = a->mUnk_80;
     if (p != 0) {
         if (p != 0) {
             p->vfunc_04();
@@ -17,4 +17,4 @@ Unk0208fc40 *func_0208e19c(Unk0208fc40 *a) {
     return a;
 }
 
-Unk0208f8c8A::~Unk0208f8c8A() {}
+TouchShadowObj::~TouchShadowObj() {}

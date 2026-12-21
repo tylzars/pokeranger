@@ -10,7 +10,7 @@
 
 // non-matching: size, frame: sub sp is #100 against #92 (8 more bytes of locals); the code from the base constructor
 // call to the copy of *b is the same; 20 bytes smaller
-UnkStruct_020555a8::UnkStruct_020555a8(Unk02096248C *b) {
+MapBg::MapBg(Unk02096248C *b) {
     s32 c;
     s32 d;
     s32 e;
@@ -89,8 +89,7 @@ UnkStruct_020555a8::UnkStruct_020555a8(Unk02096248C *b) {
             f = f * (d * e);
             mUnk_60 = func_020b20e8(f);
             if (d == 16) {
-                MI_CpuCopy8((u8 *) mUnk_10.mUnk_08 +
-                                mUnk_10.mUnk_10 * (mUnk_e4.mUnk_0c[0] + mUnk_e4.mUnk_0c[1] * 16),
+                MI_CpuCopy8((u8 *) mUnk_10.mUnk_08 + mUnk_10.mUnk_10 * (mUnk_e4.mUnk_0c[0] + mUnk_e4.mUnk_0c[1] * 16),
                             mUnk_60, f);
             } else {
                 for (c = 0; c < e; c++) {
@@ -123,8 +122,7 @@ UnkStruct_020555a8::UnkStruct_020555a8(Unk02096248C *b) {
             j = h * i * 2;
             mUnk_68 = func_020b20e8(j * 2);
             if (h == mUnk_10.mUnk_20) {
-                MI_CpuCopy8((u8 *) mUnk_10.mUnk_1c +
-                                (mUnk_e4.mUnk_04[0] + mUnk_e4.mUnk_04[1] * mUnk_10.mUnk_20) * 2,
+                MI_CpuCopy8((u8 *) mUnk_10.mUnk_1c + (mUnk_e4.mUnk_04[0] + mUnk_e4.mUnk_04[1] * mUnk_10.mUnk_20) * 2,
                             mUnk_68, j);
             } else {
                 for (c = 0; c < i; c++) {

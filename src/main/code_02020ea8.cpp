@@ -8,7 +8,7 @@
 
 #pragma thumb off
 
-void func_02021130(Unk02022808 *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) {
+void func_02021130(CaptureLine *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) {
     s32 k;
     s32 f;
     s32 i;
@@ -109,7 +109,7 @@ void func_02021130(Unk02022808 *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
     }
 }
 
-s32 func_020210c0(Unk02022808 *a, s32 b, s32 c) {
+s32 func_020210c0(CaptureLine *a, s32 b, s32 c) {
     s32 d = c - b;
     if (d >= 5) {
         return 48;
@@ -129,7 +129,7 @@ s32 func_020210c0(Unk02022808 *a, s32 b, s32 c) {
     return 48 + b;
 }
 
-void func_02020f68(Unk02022808 *a) {
+void func_02020f68(CaptureLine *a) {
     s32 f = 0;
     s32 i;
     s32 t = 0;
@@ -175,7 +175,7 @@ void func_02020f68(Unk02022808 *a) {
     }
 }
 
-void func_02020ea8(Unk02022808 *a, UnkStruct_020346f0 *b, s32 c) {
+void func_02020ea8(CaptureLine *a, UnkStruct_020346f0 *b, s32 c) {
     s32 i;
     for (i = 0; i < 10; i++) {
         Unk02026ff0B *e = &a->mUnk_4d30[i];

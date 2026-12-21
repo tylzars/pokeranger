@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_020074c0(Unk02007354 *a) {
+void func_020074c0(ZSort *a) {
     a->mUnk_2c = -1;
     func_02007330(&a->mUnk_0c);
     a->mUnk_08 = 0;

@@ -9,7 +9,7 @@
 
 #pragma thumb off
 
-Unk0202c330 *func_0202c190(Unk0202c330 *a) {
+Bg *func_0202c190(Bg *a) {
     *(const void **) a = data_020e64c4;
     if ((a->mUnk_14 & 0x200) == 0 && a->mUnk_10 != 0) {
         func_020b20b0(a->mUnk_10);

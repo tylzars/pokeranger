@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-class UnkStruct_021033d4;
+class ModeCommu;
 
-void func_ov013_02102570(UnkStruct_021033d4 *a);
-void func_ov013_02102964(UnkStruct_021033d4 *a, s32 b);
-void func_ov013_021029d0(UnkStruct_021033d4 *a);
-void func_ov013_02102af8(UnkStruct_021033d4 *a);
+void func_ov013_02102570(ModeCommu *a);
+void func_ov013_02102964(ModeCommu *a, s32 b);
+void func_ov013_021029d0(ModeCommu *a);
+void func_ov013_02102af8(ModeCommu *a);
 
 extern u8 data_ov013_02107fb4[];
 extern u8 data_ov013_02107fd4[];

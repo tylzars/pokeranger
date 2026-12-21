@@ -7,5 +7,5 @@
 #include "main/code_02043000.h"
 #include "main/code_02065000.h"
 
-s32 func_020207ac(Unk02022808 *a);
-s32 func_020209b0(Unk02022808 *a);
+s32 func_020207ac(CaptureLine *a);
+s32 func_020209b0(CaptureLine *a);

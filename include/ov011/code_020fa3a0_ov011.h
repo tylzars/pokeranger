@@ -43,10 +43,10 @@ public:
     UnkStruct_020faf74(s32 a, const u8 *b, s32 c, s32 d, const u16 *e, s32 f);
 };
 
-class UnkStruct_020fa8b4 : public UnkStruct_020fabdc {
+class ModeTravel : public ModeTravelInit {
 public:
-    UnkStruct_020fa8b4();
-    virtual ~UnkStruct_020fa8b4();
+    ModeTravel();
+    virtual ~ModeTravel();
     virtual UnkStruct_0201e8d0B *func_v118();
     virtual void func_v119();
 
@@ -58,8 +58,8 @@ public:
     /* 08c */ UnkStruct_020faf74 mUnk_08c;
     /* 0a0 */ UnkStruct_020fae20 mUnk_0a0;
     /* 0b4 */ UnkStruct_02064648 mUnk_0b4;
-    /* 0bc */ UnkStruct_02029434 mUnk_0bc;
-    /* 10c */ UnkStruct_02029434 mUnk_10c;
+    /* 0bc */ ObjBase mUnk_0bc;
+    /* 10c */ ObjBase mUnk_10c;
     /* 15c */ u32 mUnk_15c;
     /* 160 */ UnkStruct_020b7ac8 mUnk_160;
     /* 170 */ u8 mUnk_170;

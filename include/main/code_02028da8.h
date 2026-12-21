@@ -20,7 +20,7 @@ public:
     void func_0202924c();
     void func_02029268();
 
-    /* 00 */ Unk02007048 *mUnk_00;
+    /* 00 */ Billboard *mUnk_00;
 };
 
 class UnkStruct_02028ee4 {

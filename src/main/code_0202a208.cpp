@@ -7,7 +7,7 @@
 
 #pragma thumb off
 
-Unk020295fc::~Unk020295fc() {
+Obj::~Obj() {
     func_02029640(this);
     if ((mUnk_28 & 0x10) != 0) {
         if (func_0202a3a8(this) == 0) {

@@ -88,10 +88,10 @@ struct Unk020295fcH {
     /* 00 */ Unk020295fcG *mUnk_00;
 };
 
-struct Unk020295fc {
-    Unk020295fc(u32 a);
-    Unk020295fc(Unk020295fc &a);
-    ~Unk020295fc();
+struct Obj {
+    Obj(u32 a);
+    Obj(Obj &a);
+    ~Obj();
     virtual void vfunc_00();
     virtual void vfunc_04();
     virtual void vfunc_08();
@@ -115,9 +115,9 @@ struct Unk020295fc {
     /* 0x2f */ u8 pad_2f;
     /* 0x30 */ s32 mUnk_30;
     /* 0x34 */ Unk020020d4 mUnk_34;
-    /* 0x44 */ Unk020295fc *mUnk_44;
-    /* 0x48 */ Unk020295fc *mUnk_48;
+    /* 0x44 */ Obj *mUnk_44;
+    /* 0x48 */ Obj *mUnk_48;
 };
 
-void func_02029eb4(Unk020295fc *a);
-void func_020295fc(Unk020295fc *a);
+void func_02029eb4(Obj *a);
+void func_020295fc(Obj *a);

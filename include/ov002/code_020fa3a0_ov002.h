@@ -8,12 +8,12 @@
 #include "main/code_020b7ac8.h"
 
 struct Unk02003260A;
-struct Unk02007048;
+struct Billboard;
 class UnkStruct_020b2690;
 
 struct Unk020fb90c;
 class UnkStruct_0204774c;
-class UnkStruct_020519cc;
+class Map;
 
 // Declared here until the code that defines them is added.
 s32 func_ov002_02106d04(Unk020fb90c *a, s32 b);
@@ -80,7 +80,7 @@ public:
 
 struct Unk020fae10B {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ UnkStruct_020519cc *mUnk_04;
+    /* 04 */ Map *mUnk_04;
     /* 08 */ UnkStruct_0204774c *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -101,10 +101,10 @@ public:
     BOOL func_ov002_020fad88();
     UnkStruct_020fae10 *func_ov002_020fad98();
 
-    /* 24 */ Unk02007048 *mUnk_24;
-    /* 28 */ Unk02007048 *mUnk_28;
-    /* 2c */ Unk02007048 *mUnk_2c;
-    /* 30 */ Unk02007048 *mUnk_30;
+    /* 24 */ Billboard *mUnk_24;
+    /* 28 */ Billboard *mUnk_28;
+    /* 2c */ Billboard *mUnk_2c;
+    /* 30 */ Billboard *mUnk_30;
     /* 34 */ u8 *mUnk_34;
     /* 38 */ u8 *mUnk_38;
     /* 3c */ Unk020fae10D mUnk_3c;

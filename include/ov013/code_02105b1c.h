@@ -7,7 +7,7 @@
 
 struct Unk0210570cB;
 
-class UnkStruct_0210570c : public Unk02007048 {
+class UnkStruct_0210570c : public Billboard {
 public:
     UnkStruct_0210570c(u8 a);
     virtual ~UnkStruct_0210570c();

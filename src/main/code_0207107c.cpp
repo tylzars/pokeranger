@@ -53,13 +53,13 @@ inline UnkStruct_0200103c::~UnkStruct_0200103c() {
 
 inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
 
-inline UnkStruct_0202b5b0::~UnkStruct_0202b5b0() {}
+inline BgMgrBase::~BgMgrBase() {}
 
-inline UnkStruct_0202b57c::~UnkStruct_0202b57c() {
+inline BgMgr::~BgMgr() {
     data_020f3988 = 0;
 }
 
-void func_0207107c(Unk020f4724 *a, s32 b) {
+void func_0207107c(MenuMgr *a, s32 b) {
     if (a->mUnk_09c != 0) {
         a->mUnk_09c->vfunc_4();
     }
@@ -75,13 +75,13 @@ void func_0207107c(Unk020f4724 *a, s32 b) {
     a->mUnk_2d0 = 1;
 }
 
-void func_020710ec(Unk020f4724 *a) {
+void func_020710ec(MenuMgr *a) {
     if (a->mUnk_09c != 0) {
         a->mUnk_09c->vfunc_3();
     }
 }
 
-void func_02071104(Unk020f4724 *a) {
+void func_02071104(MenuMgr *a) {
     volatile u32 c;
     u32 b;
     u32 d;
@@ -109,7 +109,7 @@ void func_02071104(Unk020f4724 *a) {
     func_0200140c((u32 *) data_020f1864, &d);
 }
 
-Unk020f4724::~Unk020f4724() {
+MenuMgr::~MenuMgr() {
     if (mUnk_0a8 != 0) {
         if (mUnk_0a8 != 0) {
             mUnk_0a8->vfunc_04();
@@ -124,13 +124,13 @@ Unk020f4724::~Unk020f4724() {
     }
 }
 
-inline UnkStruct_0208ddd4::UnkStruct_0208ddd4() : Unk020295fc(0x60) {
+inline UnkStruct_0208ddd4::UnkStruct_0208ddd4() : Obj(0x60) {
     mUnk_54 = 0;
     mUnk_58 = 0x6400;
     mUnk_4c = func_020b20e8(0x6400);
 }
 
-Unk020f4724::Unk020f4724()
+MenuMgr::MenuMgr()
     : mUnk_004(0x22500), mUnk_09c(0), mUnk_0a0(0), mUnk_0a4(0), mUnk_0a8(0), mUnk_0ac(0), mUnk_0b0(0), mUnk_204(0) {
     volatile u32 f;
     u32 e;
@@ -159,7 +159,7 @@ Unk020f4724::Unk020f4724()
     reg_GXS_DB_DISPCNT |= 0x10000;
 }
 
-void func_020714f8(UnkStruct_020737c8 *a, s32 b) {
+void func_020714f8(MenuDictionary *a, s32 b) {
     a->mUnk_7648 = b;
     a->mUnk_764a = 0;
     a->mUnk_7644 = -1;
@@ -170,7 +170,7 @@ void func_020714f8(UnkStruct_020737c8 *a, s32 b) {
     }
 }
 
-s32 func_0207152c(UnkStruct_020737c8 *a, u16 b, u16 c) {
+s32 func_0207152c(MenuDictionary *a, u16 b, u16 c) {
     switch (a->mUnk_764a) {
         case 0:
             func_02072650(a, func_02097f74(data_020f474c, 18, a->mUnk_75ec[a->mUnk_764b].mUnk_04));

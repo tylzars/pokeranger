@@ -32,10 +32,10 @@ void func_0202b400(u32 a, Unk020f3988B *b);
 void func_0202b47c(u32 a, Unk020f3988B *b);
 void func_0202b4f8(u32 a, Unk020f3988B *b);
 
-class UnkStruct_0202b5b0 {
+class BgMgrBase {
 public:
-    UnkStruct_0202b5b0();
-    virtual ~UnkStruct_0202b5b0();
+    BgMgrBase();
+    virtual ~BgMgrBase();
 
     /* 04 */ s32 mUnk_04;
 };
@@ -50,10 +50,10 @@ union Unk0202b57cD {
     /* 00 */ Unk0202b57cC mUnk_00C;
 };
 
-class UnkStruct_0202b57c : public UnkStruct_0202b5b0 {
+class BgMgr : public BgMgrBase {
 public:
-    UnkStruct_0202b57c();
-    virtual ~UnkStruct_0202b57c();
+    BgMgr();
+    virtual ~BgMgr();
     void func_0202ad0c();
     void func_0202aedc();
     void func_0202af4c();
@@ -75,4 +75,4 @@ public:
     /* 4c */ Unk0202b57cD mUnk_4c;
 };
 
-extern UnkStruct_0202b57c *data_020f3988;
+extern BgMgr *data_020f3988;

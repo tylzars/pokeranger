@@ -102,7 +102,7 @@ static inline u32 func_02073eb8_inline4(u32 n) {
     return (u32) n;
 }
 
-void func_02073eb8(UnkStruct_02074ad4 *a, int b, signed char c) {
+void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
     u32 v;
     u32 t;
     u32 m;
@@ -185,7 +185,7 @@ void func_02073eb8(UnkStruct_02074ad4 *a, int b, signed char c) {
                   n2 + a->mUnk_a2cc[0]->mUnk_20->mUnk_00->mUnk_00, a->mUnk_6f24.mUnk_08);
 }
 
-void func_02074308(UnkStruct_02074ad4 *a) {
+void func_02074308(MenuClearChecker *a) {
     Unk020f4fd0 *g;
     func_02096610(&a->mUnk_6f24, 4, 2, &a->mUnk_4824);
     g = func_02073eb8_inline2();
@@ -201,7 +201,7 @@ void func_02074308(UnkStruct_02074ad4 *a) {
                   a->mUnk_a2c8->mUnk_20->mUnk_00->mUnk_00 + 0x480, a->mUnk_6f24.mUnk_08);
 }
 
-void func_02074480(UnkStruct_02074ad4 *a) {
+void func_02074480(MenuClearChecker *a) {
     Unk020f4fd0 *g;
     u32 *p;
     func_02096610(&a->mUnk_6f24, 12, 2, &a->mUnk_4524);
@@ -223,7 +223,7 @@ static inline u32 func_020745ec_inline(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-void func_020745ec(UnkStruct_02074ad4 *a) {
+void func_020745ec(MenuClearChecker *a) {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *b;
@@ -244,18 +244,18 @@ void func_020745ec(UnkStruct_02074ad4 *a) {
     func_0202b708((Unk0202ba08 *) &a->mUnk_8750, b, 1, 0, 0);
     func_020b6714(data_020f5008, 86, 0);
     func_02074480(a);
-    func_0201d5c4(&(UnkStruct_0201d69c &) *a);
+    func_0201d5c4(&(BgHandle &) *a);
     if (func_02073eb8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
-void func_020746f8(UnkStruct_02074ad4 *a) {
+void func_020746f8(MenuClearChecker *a) {
     Unk020b4f84 u;
     FSFile f;
     u8 *t;
-    Unk0208fc40 *p;
-    Unk0208fc40 *q;
+    TouchObj *p;
+    TouchObj *q;
     s32 i;
     func_020b5124(&u);
     func_020cbe2c(&f);
@@ -266,7 +266,7 @@ void func_020746f8(UnkStruct_02074ad4 *a) {
         DC_FlushRange(a->mUnk_a2c0, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_a2c0, func_020b4554(&f));
         t = func_020b4f84(&u, 0);
-        p = (Unk0208fc40 *) func_020b2118(0xa4);
+        p = (TouchObj *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -285,7 +285,7 @@ void func_020746f8(UnkStruct_02074ad4 *a) {
         DC_FlushRange(a->mUnk_a2c4, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_a2c4, func_020b4554(&f));
         t = func_020b4f84(&u, 0);
-        p = (Unk0208fc40 *) func_020b2118(0xa4);
+        p = (TouchObj *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -297,7 +297,7 @@ void func_020746f8(UnkStruct_02074ad4 *a) {
         func_0208e114(a->mUnk_a2cc[0], 1, 1);
         func_02073eb8(a, 0, 0);
         for (i = 1; i < 4; i++) {
-            q = (Unk0208fc40 *) func_020b2118(0xa4);
+            q = (TouchObj *) func_020b2118(0xa4);
             if (q != 0) {
                 func_0208e5cc(q, a->mUnk_a2cc[0]);
                 q->mUnk_80 = 0;
@@ -316,14 +316,14 @@ void func_020746f8(UnkStruct_02074ad4 *a) {
     }
 }
 
-void UnkStruct_02074ad4::vfunc_3() {
+void MenuClearChecker::vfunc_3() {
     func_020b66c8(data_020f5008, 97, 0, 0);
     func_020b6674(data_020f5008, 39, 1, 5, 1);
     func_020b6618(data_020f5008, 76, 2, 0, 1, 4);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
 }
 
-void UnkStruct_02074ad4::vfunc_2() {
+void MenuClearChecker::vfunc_2() {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *b;

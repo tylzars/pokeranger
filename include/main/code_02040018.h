@@ -20,19 +20,19 @@
 #include "main/code_020075cc.h"
 #include "main/code_0206e888.h"
 
-class UnkStruct_0205dbd4;
+class MapSpecial;
 
 class Unk02040018C;
 struct Unk0205e7f4;
 struct Unk02003260A;
-class UnkStruct_020555a8;
+class MapBg;
 struct Unk02096248F;
 struct Unk02003260R;
 struct Unk0201b854D;
 struct Unk0201b854G;
-struct UnkStruct_02003b30;
+struct CharacterMgr;
 
-extern UnkStruct_02003b30 *data_020f1884;
+extern CharacterMgr *data_020f1884;
 
 struct Unk02059db8E;
 
@@ -146,8 +146,8 @@ public:
     /* 19a4 */ u8 mUnk_19a4[0xc];
     /* 19b0 */ Unk020698d4 mUnk_19b0;
     /* 19cc */ u8 pad_19cc[0x10];
-    /* 19dc */ UnkStruct_020555a8 *mUnk_19dc;
-    /* 19e0 */ UnkStruct_020555a8 *mUnk_19e0;
+    /* 19dc */ MapBg *mUnk_19dc;
+    /* 19e0 */ MapBg *mUnk_19e0;
     /* 19e4 */ Unk02059db8E *mUnk_19e4;
     /* 19e8 */ u8 pad_19e8[4];
     /* 19ec */ Vec3 mUnk_19ec;
@@ -179,7 +179,7 @@ public:
     /* 1a74 */ s32 mUnk_1a74;
     /* 1a78 */ Unk02003260R *mUnk_1a78;
     /* 1a7c */ Unk020075cc mUnk_1a7c[5];
-    /* 1ae0 */ UnkStruct_0205dbd4 *mUnk_1ae0;
+    /* 1ae0 */ MapSpecial *mUnk_1ae0;
     /* 1ae4 */ Unk0204fc00B *mUnk_1ae4;
 };
 

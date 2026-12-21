@@ -3,6 +3,6 @@
 #include "types.h"
 
 struct Unk0209a610B;
-class UnkStruct_02097ef0;
+class MessageBitmap;
 
-void func_02097e5c(UnkStruct_02097ef0 *a, Unk0209a610B b);
+void func_02097e5c(MessageBitmap *a, Unk0209a610B b);

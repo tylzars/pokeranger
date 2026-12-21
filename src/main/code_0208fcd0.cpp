@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void func_0208fcd0(Unk0208fc40 *p, s32 q, s32 r, s32 s, signed char t, signed char u) {
+void func_0208fcd0(TouchObj *p, s32 q, s32 r, s32 s, signed char t, signed char u) {
     if (p->mUnk_64 == 0) {
         p->mUnk_5c = func_02029ef4(p);
         p->mUnk_5e = func_02029eec(p);
@@ -18,7 +18,7 @@ void func_0208fcd0(Unk0208fc40 *p, s32 q, s32 r, s32 s, signed char t, signed ch
     p->mUnk_65 = t;
 }
 
-BOOL func_0208fd3c(Unk0208fc40 *p, s32 q, s32 r) {
+BOOL func_0208fd3c(TouchObj *p, s32 q, s32 r) {
     if (p->mUnk_69 == 1) {
         switch (p->mUnk_68) {
             case 1: {
@@ -39,7 +39,7 @@ BOOL func_0208fd3c(Unk0208fc40 *p, s32 q, s32 r) {
     return 0;
 }
 
-void func_0208fdb4(Unk0208fc40 *p, u8 q, s32 r, s32 s, s32 t, s32 u) {
+void func_0208fdb4(TouchObj *p, u8 q, s32 r, s32 s, s32 t, s32 u) {
     p->mUnk_68 = q;
     p->mUnk_4c = r;
     p->mUnk_50 = s;

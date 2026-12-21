@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-Unk02007354::Unk02007354() {
+ZSort::ZSort() {
     func_02007340(&mUnk_0c);
     func_020074c0(this);
 }

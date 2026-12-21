@@ -25,7 +25,7 @@ struct Unk02092d04E;
 struct Unk020fb90c;
 struct Unk020fb90cC;
 class UnkStruct_020346f0;
-class UnkStruct_0210b9d8;
+class ModeField;
 
 extern s32 data_ov002_0210c520;
 extern s32 data_ov002_0210c524;
@@ -49,39 +49,39 @@ struct Unk0210b870B {
 };
 
 void func_ov002_0210b2c0();
-s32 func_ov002_0210b2fc(UnkStruct_0210b9d8 *a, s32 b);
-void func_ov002_0210b31c(UnkStruct_0210b9d8 *a, s32 b);
-void func_ov002_0210b338(UnkStruct_0210b9d8 *a, s32 b, s32 c, Unk02003260A *d, u8 e);
+s32 func_ov002_0210b2fc(ModeField *a, s32 b);
+void func_ov002_0210b31c(ModeField *a, s32 b);
+void func_ov002_0210b338(ModeField *a, s32 b, s32 c, Unk02003260A *d, u8 e);
 s32 func_ov002_0210b364(void *a, s32 b, s32 c, Unk02003260A *d);
-s32 func_ov002_0210b37c(UnkStruct_0210b9d8 *a, Unk020fb90cC *b);
-s32 func_ov002_0210b3a0(UnkStruct_0210b9d8 *a, Unk02092d04E *b);
-s32 func_ov002_0210b3c8(UnkStruct_0210b9d8 *a, s32 b, Vec3 *c, Unk0210b404B *d);
-s32 func_ov002_0210b404(UnkStruct_0210b9d8 *a, s32 b, Vec3 *c, Unk0210b404B *d);
-void func_ov002_0210b4c0(UnkStruct_0210b9d8 *a);
-void func_ov002_0210b4f8(UnkStruct_0210b9d8 *a);
-void func_ov002_0210b530(UnkStruct_0210b9d8 *a);
-void func_ov002_0210b55c(UnkStruct_0210b9d8 *a, Unk02014c24 *b);
-void func_ov002_0210b598(UnkStruct_0210b9d8 *a);
-void func_ov002_0210b5e0(UnkStruct_0210b9d8 *a);
-void func_ov002_0210b6a0(UnkStruct_0210b9d8 *a, s32 b, s32 c);
-void func_ov002_0210b6f4(UnkStruct_0210b9d8 *a, s32 b, s32 c);
-void func_ov002_0210b710(UnkStruct_0210b9d8 *a);
-void func_ov002_0210b7a8(UnkStruct_0210b9d8 *a, s32 b);
-void func_ov002_0210b854(UnkStruct_0210b9d8 *a, s32 b, s32 c);
-void func_ov002_0210b870(UnkStruct_0210b9d8 *a, s32 b, s32 c);
-void func_ov002_0210b8cc(UnkStruct_0210b9d8 *a, Unk02014c24 *b);
+s32 func_ov002_0210b37c(ModeField *a, Unk020fb90cC *b);
+s32 func_ov002_0210b3a0(ModeField *a, Unk02092d04E *b);
+s32 func_ov002_0210b3c8(ModeField *a, s32 b, Vec3 *c, Unk0210b404B *d);
+s32 func_ov002_0210b404(ModeField *a, s32 b, Vec3 *c, Unk0210b404B *d);
+void func_ov002_0210b4c0(ModeField *a);
+void func_ov002_0210b4f8(ModeField *a);
+void func_ov002_0210b530(ModeField *a);
+void func_ov002_0210b55c(ModeField *a, Unk02014c24 *b);
+void func_ov002_0210b598(ModeField *a);
+void func_ov002_0210b5e0(ModeField *a);
+void func_ov002_0210b6a0(ModeField *a, s32 b, s32 c);
+void func_ov002_0210b6f4(ModeField *a, s32 b, s32 c);
+void func_ov002_0210b710(ModeField *a);
+void func_ov002_0210b7a8(ModeField *a, s32 b);
+void func_ov002_0210b854(ModeField *a, s32 b, s32 c);
+void func_ov002_0210b870(ModeField *a, s32 b, s32 c);
+void func_ov002_0210b8cc(ModeField *a, Unk02014c24 *b);
 void func_ov002_0210c0a4();
-s32 func_ov002_0210c0d4(UnkStruct_0210b9d8 *a);
-void func_ov002_0210c0f4(UnkStruct_0210b9d8 *a);
-s32 func_ov002_0210c2a8(UnkStruct_0210b9d8 *a, s32 b, s32 c, s32 d, s32 e);
+s32 func_ov002_0210c0d4(ModeField *a);
+void func_ov002_0210c0f4(ModeField *a);
+s32 func_ov002_0210c2a8(ModeField *a, s32 b, s32 c, s32 d, s32 e);
 
-class UnkStruct_0210be30 : public UnkStruct_0201f360 {
+class ModeFieldInit : public Mode {
 public:
     static void operator delete(void *a) {
         func_020b20cc(a);
     }
-    UnkStruct_0210be30();
-    virtual ~UnkStruct_0210be30() {}
+    ModeFieldInit();
+    virtual ~ModeFieldInit() {}
 };
 
 struct Unk0210b9d8F : public Unk020f46b4 {
@@ -134,9 +134,9 @@ struct Unk0210b9d8H : public Unk02095958A {
     }
 };
 
-class UnkStruct_0210b9d8 : public UnkStruct_0210be30, public UnkStruct_02045bc0 {
+class ModeField : public ModeFieldInit, public UnkStruct_02045bc0 {
 public:
-    UnkStruct_0210b9d8();
+    ModeField();
     s32 func_ov002_020fa88c(s32 a, s32 b);
     s32 func_ov002_020fa8e4(s32 a, s32 b);
     void func_ov002_020fa3a0();
@@ -191,7 +191,7 @@ public:
     void func_ov002_020fa834(s32 a);
     void func_ov002_020fa84c(s32 a, u8 b);
     void func_ov002_020fa860(s32 a);
-    virtual ~UnkStruct_0210b9d8();
+    virtual ~ModeField();
     s32 func_ov002_02107ed0(s32 a, s32 b);
     s32 func_ov002_02107da0(s32 a, UnkStruct_020346f0 *b, s32 c);
     s32 func_ov002_02107d38(s32 a, UnkStruct_020346f0 *b);
@@ -398,7 +398,7 @@ public:
     /* 00e4 */ Unk0210b9d8H mUnk_00e4;
     /* 00f4 */ u8 pad_00f4[0x7f0];
     /* 08e4 */ Unk0210b9d8F mUnk_08e4;
-    /* 0910 */ Unk02003260F mUnk_0910;
+    /* 0910 */ MapMgr mUnk_0910;
     /* 7ce0 */ UnkStruct_02096d18 mUnk_7ce0;
     /* b2c4 */ Unk02097f4cB mUnk_b2c4;
     /* b2f0 */ UnkStruct_02097f74 mUnk_b2f0;
@@ -447,6 +447,6 @@ public:
         u8 mUnk_bfa0B;
     };
     /* bfa4 */ Unk020fb90c *mUnk_bfa4[1];
-    /* bfa8 */ Unk020f4724 *mUnk_bfa8;
+    /* bfa8 */ MenuMgr *mUnk_bfa8;
     /* bfac */ UnkStruct_020fa8f8 mUnk_bfac;
 };

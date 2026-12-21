@@ -3,11 +3,11 @@
 #include "types.h"
 
 class UnkStruct_0201e8d0B;
-class UnkStruct_021033d4;
+class ModeCommu;
 
-UnkStruct_0201e8d0B *func_ov013_020faff0(UnkStruct_021033d4 *a, s32 b, s32 c);
-UnkStruct_0201e8d0B *func_ov013_020fb2ac(UnkStruct_021033d4 *a, s32 b, s32 c);
-UnkStruct_0201e8d0B *func_ov013_020fb490(UnkStruct_021033d4 *a, s32 b, s32 c);
+UnkStruct_0201e8d0B *func_ov013_020faff0(ModeCommu *a, s32 b, s32 c);
+UnkStruct_0201e8d0B *func_ov013_020fb2ac(ModeCommu *a, s32 b, s32 c);
+UnkStruct_0201e8d0B *func_ov013_020fb490(ModeCommu *a, s32 b, s32 c);
 
 class UnkStruct_ov013_020fcb10B {
 public:

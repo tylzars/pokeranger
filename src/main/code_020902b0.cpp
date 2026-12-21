@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-void Unk0208f8c8A::vfunc_00() {
+void TouchShadowObj::vfunc_00() {
     UnkStruct_0208fffc *p = mUnk_4c;
     signed char a = p->mUnk_60[1];
     signed char b = p->mUnk_60[0];
@@ -14,4 +14,4 @@ void Unk0208f8c8A::vfunc_00() {
     func_02029f10(this, mUnk_50 + (c - b), mUnk_52 + (d - a));
 }
 
-Unk0208f8c8A::~Unk0208f8c8A() {}
+TouchShadowObj::~TouchShadowObj() {}

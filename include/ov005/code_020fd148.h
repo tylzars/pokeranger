@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_020fd230;
+class NameselectPlayerS;
 
-void func_ov005_020fd148(UnkStruct_020fd230 *a);
+void func_ov005_020fd148(NameselectPlayerS *a);

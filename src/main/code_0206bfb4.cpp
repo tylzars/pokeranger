@@ -63,7 +63,7 @@ void func_0206c838(Unk020655e0B *a, s32 b) {
     if (func_0206cb2c(a) == 0) {
         return;
     }
-    h = func_020669bc((UnkStruct_02066b4c *) a);
+    h = func_020669bc((EffectBase *) a);
     if (h == 0) {
         return;
     }
@@ -127,7 +127,7 @@ void func_0206c7d0(Unk020655e0B *a) {
     p = &a->mUnk_32a;
     while (a->mUnk_32a >= 0x1000) {
         func_0206cba4(a);
-        func_02066a68((UnkStruct_02066b4c *) a);
+        func_02066a68((EffectBase *) a);
         *p = *p - 0x1000;
     }
 }

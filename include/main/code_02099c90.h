@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_0209a610;
+class MessageWindow;
 
-void func_02099c90(UnkStruct_0209a610 *a, u8 b, u8 c);
+void func_02099c90(MessageWindow *a, u8 b, u8 c);

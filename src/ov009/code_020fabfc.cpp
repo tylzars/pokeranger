@@ -35,9 +35,9 @@
 #include "main/code_02001418.h"
 #include "main/code_0201ce4c.h"
 
-inline UnkStruct_020fb628::~UnkStruct_020fb628() {}
+inline SaveDialog::~SaveDialog() {}
 
-s32 UnkStruct_020fb83c::func_v2() {
+s32 Error::func_v2() {
     mUnk_04++;
     if (mUnk_04 > 180) {
         return 1;
@@ -45,26 +45,26 @@ s32 UnkStruct_020fb83c::func_v2() {
     return 0;
 }
 
-s32 UnkStruct_020fb8f4::func_v2() {
+s32 RengerNet::func_v2() {
     if ((mUnk_08.mUnk_00->mUnk_00->mUnk_4d & 2) > 0) {
         return 1;
     }
     return 0;
 }
 
-UnkStruct_020fb83c::~UnkStruct_020fb83c() {}
+Error::~Error() {}
 
-UnkStruct_020fb864::~UnkStruct_020fb864() {}
+SaveDialog0::~SaveDialog0() {}
 
-UnkStruct_020fb894::~UnkStruct_020fb894() {}
+SaveDialog2::~SaveDialog2() {}
 
 UnkStruct_020fb8c4::~UnkStruct_020fb8c4() {}
 
-UnkStruct_020fb8f4::~UnkStruct_020fb8f4() {}
+RengerNet::~RengerNet() {}
 
-inline UnkStruct_020fb130::~UnkStruct_020fb130() {}
+inline ModeSaveCompleteInit::~ModeSaveCompleteInit() {}
 
-UnkStruct_020fb130::UnkStruct_020fb130() {
+ModeSaveCompleteInit::ModeSaveCompleteInit() {
     func_0201ef40(&(Unk0201f034 &) *this);
     func_0201f114(OFFSET_PTR(Unk0201f034, this, 8), 1);
     func_0201f0f4(OFFSET_PTR(Unk0201f034, this, 8), 2);
@@ -78,7 +78,7 @@ UnkStruct_020fb130::UnkStruct_020fb130() {
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
 }
 
-UnkStruct_020faf60::UnkStruct_020faf60() : mUnk_34(0), mUnk_38(0) {
+ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
     void *d;
     Unk020f18ac *e;
     func_02098fac(&mUnk_78);
@@ -95,7 +95,7 @@ UnkStruct_020faf60::UnkStruct_020faf60() : mUnk_34(0), mUnk_38(0) {
     func_0201cff4(data_020f18c0);
 }
 
-UnkStruct_020faf60::~UnkStruct_020faf60() {
+ModeSaveComplete::~ModeSaveComplete() {
     func_020b1074(1, 0);
     func_020b20cc(mUnk_3c);
     func_02098f18(&mUnk_78);
@@ -124,7 +124,7 @@ s32 UnkStruct_020fae84::func_ov009_020fae84() {
     return 0;
 }
 
-s32 UnkStruct_020fb628::func_v2() {
+s32 SaveDialog::func_v2() {
     s32 r = mUnk_0c.func_ov009_020fae84();
     if (mUnk_04 == 60) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x100;
@@ -147,7 +147,7 @@ s32 UnkStruct_020fb628::func_v2() {
     return 0;
 }
 
-s32 UnkStruct_020fb614::func_v2() {
+s32 Saving::func_v2() {
     if (mUnk_08 == 30) {
         DC_FlushRange(mUnk_10, 0x260c);
         if (func_02001dd8(data_020f187c, mUnk_10, 0x260c, 0, 0) == 0) {
@@ -196,8 +196,8 @@ s32 func_ov009_020facec() {
     return 0;
 }
 
-UnkStruct_020fb628::UnkStruct_020fb628(s32 a) : mUnk_04(0), mUnk_08(a) {}
+SaveDialog::SaveDialog(s32 a) : mUnk_04(0), mUnk_08(a) {}
 
-s32 UnkStruct_020fb920::func_v2() {
+s32 State::func_v2() {
     return 1;
 }

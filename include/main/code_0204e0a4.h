@@ -18,4 +18,4 @@ struct Unk0204e0a4B {
     /* 07 */ u8 mUnk_07;
 };
 
-void func_0204e0a4(UnkStruct_02049e1c *a);
+void func_0204e0a4(MapSnatch *a);

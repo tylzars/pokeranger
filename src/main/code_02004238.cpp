@@ -9,7 +9,7 @@
 
 #pragma thumb on
 
-void func_02004388(UnkStruct_0200568c *a) {
+void func_02004388(Character *a) {
     if (a->func_020043f4(a->vfunc_08(), a->mUnk_3ec) != 0) {
         a->mUnk_418 &= 0xfdffffff;
     } else {
@@ -17,10 +17,10 @@ void func_02004388(UnkStruct_0200568c *a) {
     }
 }
 
-void UnkStruct_0200568c::vfunc_0c() {
+void Character::vfunc_0c() {
     u16 h;
     Vec3 *p;
-    func_01ff838c((Unk02007048 *) ((u8 *) this + 8));
+    func_01ff838c((Billboard *) ((u8 *) this + 8));
     if ((mUnk_418 & 0x3e0) != 0) {
         s32 r = func_0200446c(this);
         if (r != 0) {
@@ -33,25 +33,25 @@ void UnkStruct_0200568c::vfunc_0c() {
             mUnk_408 = data_020f1884->mUnk_2c;
             w.x = w.x + mUnk_408;
             func_0200702c((Unk02007010 *) ((u8 *) this + 8), &w);
-            func_01ff838c((Unk02007048 *) ((u8 *) this + 8));
+            func_01ff838c((Billboard *) ((u8 *) this + 8));
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.y = w.y + mUnk_408;
             func_0200702c((Unk02007010 *) ((u8 *) this + 8), &w);
-            func_01ff838c((Unk02007048 *) ((u8 *) this + 8));
+            func_01ff838c((Billboard *) ((u8 *) this + 8));
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.x = w.x - mUnk_408;
             func_0200702c((Unk02007010 *) ((u8 *) this + 8), &w);
-            func_01ff838c((Unk02007048 *) ((u8 *) this + 8));
+            func_01ff838c((Billboard *) ((u8 *) this + 8));
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.y = w.y - mUnk_408;
             func_0200702c((Unk02007010 *) ((u8 *) this + 8), &w);
-            func_01ff838c((Unk02007048 *) ((u8 *) this + 8));
+            func_01ff838c((Billboard *) ((u8 *) this + 8));
             func_02006fc8((Unk02006fc8 *) ((u8 *) this + 8), h);
             mUnk_48 = 0;
             func_0200702c((Unk02007010 *) ((u8 *) this + 8), &v);
@@ -59,7 +59,7 @@ void UnkStruct_0200568c::vfunc_0c() {
     }
 }
 
-void func_02004238(UnkStruct_0200568c *a) {
+void func_02004238(Character *a) {
     if ((a->mUnk_418 & 0xe000) != 0) {
         a->UnkStruct_02046e18::mUnk_0c &= ~2;
     } else {

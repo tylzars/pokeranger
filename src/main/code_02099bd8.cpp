@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-void func_02099bd8(UnkStruct_0209a610 *a, s32 b) {
+void func_02099bd8(MessageWindow *a, s32 b) {
     switch (b) {
         case 0: {
             Unk0209a610B c = data_020df178;

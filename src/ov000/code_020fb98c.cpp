@@ -31,7 +31,7 @@
 #include "main/code_0201cff4.h"
 #include "main/code_02085d20.h"
 
-s32 UnkStruct_020fc400::func_ov000_020fc344() {
+s32 ModeTitle::func_ov000_020fc344() {
     s32 r;
     s32 t;
     func_ov000_020fcc28(OFFSET_PTR(Unk020fcc28, this, 0x12c));
@@ -62,11 +62,11 @@ s32 UnkStruct_020fc400::func_ov000_020fc344() {
     return 0;
 }
 
-void UnkStruct_020fc400::func_ov000_020fc334() {
+void ModeTitle::func_ov000_020fc334() {
     func_ov000_020fca8c(OFFSET_PTR(Unk020fcc28, this, 0x12c));
 }
 
-void UnkStruct_020fc400::func_ov000_020fc298(s32 a, s32 b) {
+void ModeTitle::func_ov000_020fc298(s32 a, s32 b) {
     Unk0208ccecB u;
     func_0208ccec(&u);
     if (mUnk_194 != 0) {
@@ -79,16 +79,16 @@ void UnkStruct_020fc400::func_ov000_020fc298(s32 a, s32 b) {
         Unk020aef18E l(OFFSET_PTR(void, this, 0x15c));
         switch (a) {
             case 21:
-                mUnk_194 = (Unk020f4724B *) new UnkStruct_0206ffec((s32 *) &u);
+                mUnk_194 = (Unk020f4724B *) new MenuSetUpSub((s32 *) &u);
                 break;
             case 30:
-                mUnk_194 = (Unk020f4724B *) new UnkStruct_020fb9a8(*(Unk020737c8D *) &u, b);
+                mUnk_194 = (Unk020f4724B *) new MenuFileSelect(*(Unk020737c8D *) &u, b);
                 break;
         }
     }
 }
 
-void UnkStruct_020fc400::func_ov000_020fc26c(s32 a, s32 b) {
+void ModeTitle::func_ov000_020fc26c(s32 a, s32 b) {
     if (b != 0) {
         mUnk_198 = a;
         mUnk_19c = b;
@@ -97,7 +97,7 @@ void UnkStruct_020fc400::func_ov000_020fc26c(s32 a, s32 b) {
     }
 }
 
-void UnkStruct_020fc400::func_ov000_020fc20c() {
+void ModeTitle::func_ov000_020fc20c() {
     s32 a;
     s32 b;
     s32 c;
@@ -121,21 +121,21 @@ void UnkStruct_020fc400::func_ov000_020fc20c() {
     }
 }
 
-UnkStruct_020fb9a8::UnkStruct_020fb9a8(const Unk020737c8D &a, s32 b)
-    : UnkStruct_02071058(a), mUnk_17e8(0), mUnk_17ec(0), mUnk_17f0(0), mUnk_1818(0), mUnk_1844(0), mUnk_1848(0),
-      mUnk_185c(0), mUnk_1860(32, 2), mUnk_6fb0(7), mUnk_6fb4(0), mUnk_6fb8(0), mUnk_6fbc(0), mUnk_6fc0(0),
-      mUnk_6fc4(0), mUnk_6fc8(0), mUnk_6ff4(0), mUnk_6ff8(0), mUnk_6ffc(0), mUnk_7000(0), mUnk_7004(0), mUnk_7006(1200),
-      mUnk_7008(0), mUnk_7009(60), mUnk_700a(2), mUnk_700b(0), mUnk_700c(5), mUnk_7050(1) {
+MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
+    : MenuBase(a), mUnk_17e8(0), mUnk_17ec(0), mUnk_17f0(0), mUnk_1818(0), mUnk_1844(0), mUnk_1848(0), mUnk_185c(0),
+      mUnk_1860(32, 2), mUnk_6fb0(7), mUnk_6fb4(0), mUnk_6fb8(0), mUnk_6fbc(0), mUnk_6fc0(0), mUnk_6fc4(0),
+      mUnk_6fc8(0), mUnk_6ff4(0), mUnk_6ff8(0), mUnk_6ffc(0), mUnk_7000(0), mUnk_7004(0), mUnk_7006(1200), mUnk_7008(0),
+      mUnk_7009(60), mUnk_700a(2), mUnk_700b(0), mUnk_700c(5), mUnk_7050(1) {
     vu16 z;
     Unk02014c24 *g;
     s32 i;
     Unk0209a3a8 t;
     Unk020fa3a0B *p;
     Unk020fa3a0B *row;
-    UnkStruct_020fb98c *o;
-    UnkStruct_020fb98c *x;
+    ModeTitleMsgWindow *o;
+    ModeTitleMsgWindow *x;
     u8 c1 = 0;
-    UnkStruct_020fb98c *c2 = 0;
+    ModeTitleMsgWindow *c2 = 0;
     s32 c3 = 0;
     s32 c4 = 0;
     mUnk_1840 = func_020b20e8(32);
@@ -206,7 +206,7 @@ UnkStruct_020fb9a8::UnkStruct_020fb9a8(const Unk020737c8D &a, s32 b)
         if (row->mUnk_01 != 0) {
             t.mUnk_08 += row->mUnk_00;
             t.mUnk_10 = row->mUnk_01 - 2;
-            o = new UnkStruct_020fb98c(&t, row->mUnk_02, c1);
+            o = new ModeTitleMsgWindow(&t, row->mUnk_02, c1);
             mUnk_184c[i] = o;
             func_02099c90(mUnk_184c[i], c3, c3);
             x = mUnk_184c[i];
@@ -229,7 +229,7 @@ UnkStruct_020fb9a8::UnkStruct_020fb9a8(const Unk020737c8D &a, s32 b)
     }
 }
 
-UnkStruct_020fb9a8::~UnkStruct_020fb9a8() {
+MenuFileSelect::~MenuFileSelect() {
     s32 i;
     if (func_02098a3c(data_020f4754, mUnk_185c) != 0) {
         delete mUnk_185c;
@@ -307,4 +307,4 @@ UnkStruct_020fb9a8::~UnkStruct_020fb9a8() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffff1fff;
 }
 
-UnkStruct_020fb98c::~UnkStruct_020fb98c() {}
+ModeTitleMsgWindow::~ModeTitleMsgWindow() {}

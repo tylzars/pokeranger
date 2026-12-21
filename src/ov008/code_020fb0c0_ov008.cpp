@@ -102,7 +102,7 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
 }
 
 // non-matching: size: the local at fp+104 vs fp+92; the local at fp+108 vs fp+96; 0xdf0 bytes vs 0xda4
-UnkStruct_020fae88::UnkStruct_020fae88() {
+ModeStaffroll::ModeStaffroll() {
     Unk020fc4f4G m[3];
     u32 *r7;
     u32 *r3;

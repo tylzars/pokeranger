@@ -4,12 +4,12 @@
 #include "ov013/code_02103cf8.h"
 #include "ov013/code_020fa3a0_ov013.h"
 
-void UnkStruct_021033d4::func_ov013_020faf98(u8 a) {
+void ModeCommu::func_ov013_020faf98(u8 a) {
     func_ov013_020fafb4(9);
     mUnk_bd74 = a;
 }
 
-void UnkStruct_021033d4::func_ov013_020faf54() {
+void ModeCommu::func_ov013_020faf54() {
     if (mUnk_bd98 != 0) {
         func_020b20cc(mUnk_bd98);
         mUnk_bd98 = 0;

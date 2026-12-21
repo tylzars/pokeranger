@@ -5,7 +5,7 @@
 #include "main/code_02003260G.h"
 #include "main/code_0206a318.h"
 
-struct Unk02066ea4 : public Unk02007354 {
+struct Unk02066ea4 : public ZSort {
     Unk02066ea4();
     virtual ~Unk02066ea4();
     virtual Vec3 *vfunc_08();

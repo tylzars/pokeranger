@@ -32,7 +32,7 @@ void func_02096ec8(UnkStruct_02096d18 *a) {
 }
 
 void func_02096e40(UnkStruct_02096d18 *a) {
-    UnkStruct_020979b0 *p;
+    MsgWindow *p;
     for (p = a->mUnk_1110; p != 0; p = p->mUnk_008) {
         func_020978d4(p);
     }
@@ -53,14 +53,14 @@ void func_02096e40(UnkStruct_02096d18 *a) {
 }
 
 void func_02096e24(UnkStruct_02096d18 *a) {
-    UnkStruct_020979b0 *p;
+    MsgWindow *p;
     for (p = a->mUnk_1110; p != 0; p = p->mUnk_008) {
         func_02097838(p);
     }
 }
 
-void func_02096df4(UnkStruct_02096d18 *a, UnkStruct_020979b0 *b) {
-    UnkStruct_020979b0 *p = a->mUnk_1110;
+void func_02096df4(UnkStruct_02096d18 *a, MsgWindow *b) {
+    MsgWindow *p = a->mUnk_1110;
     if (p == 0) {
         a->mUnk_1110 = b;
         b->mUnk_008 = 0;
@@ -76,7 +76,7 @@ void func_02096df4(UnkStruct_02096d18 *a, UnkStruct_020979b0 *b) {
     b->mUnk_00c = 1;
 }
 
-void func_02096dbc(UnkStruct_02096d18 *a, UnkStruct_020979b0 *b) {
+void func_02096dbc(UnkStruct_02096d18 *a, MsgWindow *b) {
     if (b->mUnk_00c != 0) {
         if (b->mUnk_008 != 0) {
             b->mUnk_008->mUnk_004 = b->mUnk_004;
@@ -93,7 +93,7 @@ void func_02096dbc(UnkStruct_02096d18 *a, UnkStruct_020979b0 *b) {
     }
 }
 
-void func_02096d84(UnkStruct_02096d18 *a, UnkStruct_020979b0 *b) {
+void func_02096d84(UnkStruct_02096d18 *a, MsgWindow *b) {
     Unk02001af4 *p = &data_020f1878->mUnk_1c;
     if ((func_02001af4(p) & func_02001b84(p)) != 0) {
         func_02097718(b);
@@ -104,7 +104,7 @@ void func_02096d84(UnkStruct_02096d18 *a, UnkStruct_020979b0 *b) {
 void func_02096d34(UnkStruct_02096d18 *a, s32 b, s32 c) {
     Vec3 v;
     if (a->mUnk_35e0 == 0) {
-        a->mUnk_35e0 = new UnkStruct_020972e8;
+        a->mUnk_35e0 = new KeyWaitObj;
     }
     func_020b1468(&v, b, c, 0x800);
     func_02029efc(a->mUnk_35e0, &v);
@@ -117,7 +117,7 @@ void func_02096d18(UnkStruct_02096d18 *a) {
     }
 }
 
-UnkStruct_02096c74::UnkStruct_02096c74() : UnkStruct_02029434(0, 0) {
+ObjOpenWin::ObjOpenWin() : ObjBase(0, 0) {
     mUnk_54 = 0;
     mUnk_58.z = 0;
     mUnk_58.y = mUnk_58.z;
@@ -130,22 +130,22 @@ UnkStruct_02096c74::UnkStruct_02096c74() : UnkStruct_02029434(0, 0) {
     mUnk_50 = (s32) func_02029380(data_020ec074);
 }
 
-UnkStruct_02096c74::~UnkStruct_02096c74() {
+ObjOpenWin::~ObjOpenWin() {
     if (mUnk_54 != 0) {
         func_02096ba8(this);
     }
 }
 
-void func_02096c60(UnkStruct_02096c74 *a) {
+void func_02096c60(ObjOpenWin *a) {
     func_02029f5c(a, 1);
     func_02096ba8(a);
 }
 
-u8 func_02096c58(UnkStruct_02096c74 *a) {
+u8 func_02096c58(ObjOpenWin *a) {
     return a->mUnk_54;
 }
 
-void UnkStruct_02096c74::vfunc_08() {
+void ObjOpenWin::vfunc_08() {
     if (mUnk_54 != 0) {
         mUnk_84 = mUnk_84 - 1;
         if (mUnk_84 > 10) {
@@ -167,13 +167,13 @@ void UnkStruct_02096c74::vfunc_08() {
     }
 }
 
-void UnkStruct_02096c74::vfunc_10() {
+void ObjOpenWin::vfunc_10() {
     if (func_02029e68(this) == 0) {
-        Unk020295fc::vfunc_10();
+        Obj::vfunc_10();
     }
 }
 
-void func_02096ba8(UnkStruct_02096c74 *a) {
+void func_02096ba8(ObjOpenWin *a) {
     func_02029de4(a);
     func_02029d60(a);
 }
@@ -181,7 +181,7 @@ void func_02096ba8(UnkStruct_02096c74 *a) {
 UnkStruct_02096674::UnkStruct_02096674()
     : mUnk_2404(-1), mUnk_2408(0), mUnk_240c(0), mUnk_2420(0xff), mUnk_2424(0), mUnk_2428(0), mUnk_2429(0), mUnk_2430(),
       mUnk_2440() {
-    mUnk_0000 = new UnkStruct_020979b0;
+    mUnk_0000 = new MsgWindow;
 }
 
 UnkStruct_02096674::~UnkStruct_02096674() {

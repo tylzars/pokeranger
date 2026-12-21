@@ -4,6 +4,6 @@
 
 #pragma thumb off
 
-UnkStruct_020519cc::~UnkStruct_020519cc() {}
+Map::~Map() {}
 
-UnkStruct_02049e1c::~UnkStruct_02049e1c() {}
+MapSnatch::~MapSnatch() {}

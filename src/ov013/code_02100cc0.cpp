@@ -15,7 +15,7 @@
 #include "main/code_02096610.h"
 #include "ov013/code_020fa3a0_ov013.h"
 
-void UnkStruct_021033d4::func_ov013_02101260() {
+void ModeCommu::func_ov013_02101260() {
     func_02096610(&mUnk_61b8, 8, 4, OFFSET_PTR(u32, this, 0x48b8));
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 2, 3, 0);
@@ -28,7 +28,7 @@ void UnkStruct_021033d4::func_ov013_02101260() {
                   mUnk_b5fc->mUnk_20->mUnk_00->mUnk_00 + 0x900, mUnk_61b8.mUnk_08);
 }
 
-void UnkStruct_021033d4::func_ov013_02100f94() {
+void ModeCommu::func_ov013_02100f94() {
     func_02096610(&mUnk_61b8, 14, 2, OFFSET_PTR(u32, this, 0x48b8));
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 1, 2, 0);
@@ -56,7 +56,7 @@ void UnkStruct_021033d4::func_ov013_02100f94() {
                   mUnk_b624->mUnk_20->mUnk_00->mUnk_00 + 0x380, mUnk_61b8.mUnk_08);
 }
 
-void func_ov013_02100cc0(UnkStruct_021033d4 *a) {
+void func_ov013_02100cc0(ModeCommu *a) {
     func_02096610(&a->mUnk_61b8, 5, 2, OFFSET_PTR(u32, a, 0x48b8));
     func_02096468(&a->mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&a->mUnk_61b8, 2, 3, 0);

@@ -15,10 +15,10 @@ struct Unk02061324 {
     /* 24 */ s32 mUnk_24;
 };
 
-class UnkStruct_020519cc;
+class Map;
 
 struct Unk02061324B {
-    /* 00 */ UnkStruct_020519cc *mUnk_00;
+    /* 00 */ Map *mUnk_00;
     /* 04 */ Unk020b63a0 mUnk_04;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;

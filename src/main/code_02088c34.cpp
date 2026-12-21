@@ -19,10 +19,10 @@
 
 #pragma thumb on
 
-s32 UnkStruct_02089174::func_02088c34() {
+s32 MenuPlayer::func_02088c34() {
     if (mUnk_4dbc == 0) {
         func_020899f4(this);
-        func_0208cc78((UnkStruct_02074ad4 *) this, 10);
+        func_0208cc78((MenuClearChecker *) this, 10);
         mUnk_4dbc = 3;
     } else {
         func_0208a04c(this);

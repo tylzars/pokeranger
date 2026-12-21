@@ -6,10 +6,10 @@
 
 #pragma thumb on
 
-UnkStruct_020737c8::~UnkStruct_020737c8() {}
+MenuDictionary::~MenuDictionary() {}
 
-UnkStruct_02074ad4::~UnkStruct_02074ad4() {}
+MenuClearChecker::~MenuClearChecker() {}
 
-UnkStruct_0207e554::~UnkStruct_0207e554() {}
+MenuFile::~MenuFile() {}
 
-UnkStruct_02084328::~UnkStruct_02084328() {}
+MenuSetUp::~MenuSetUp() {}

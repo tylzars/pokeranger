@@ -18,7 +18,7 @@
 
 #pragma thumb off
 
-UnkStruct_020fae88::~UnkStruct_020fae88() {
+ModeStaffroll::~ModeStaffroll() {
     u32 i;
     Unk020fc4f4B *e;
     for (i = 0; i < 12; i++) {
@@ -47,7 +47,7 @@ UnkStruct_020fae88::~UnkStruct_020fae88() {
     }
 }
 
-UnkStruct_0201e8d0B *UnkStruct_020fae88::func_v118() {
+UnkStruct_0201e8d0B *ModeStaffroll::func_v118() {
     Unk02001af4 *r4;
     s32 q;
     s32 c;
@@ -92,7 +92,7 @@ UnkStruct_0201e8d0B *UnkStruct_020fae88::func_v118() {
     return mUnk_40 >= 0x1a8a ? data_020f18d8 : 0;
 }
 
-void UnkStruct_020fae88::func_v119() {
+void ModeStaffroll::func_v119() {
     u32 r5;
     u32 v;
     u32 x = mUnk_40;

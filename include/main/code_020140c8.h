@@ -5,10 +5,10 @@
 #include "main/code_02002970.h"
 #include "main/code_02012ef4.h"
 
-class UnkStruct_02012c6c : public UnkStruct_0200568c {
+class UnkStruct_02012c6c : public Character {
 public:
     virtual ~UnkStruct_02012c6c();
-    virtual void func_v2(UnkStruct_02064f60 *a);
+    virtual void func_v2(CollCommon *a);
     virtual void vfunc_14();
     virtual s32 func_v70(s32 a, s32 b);
 
@@ -20,5 +20,5 @@ public:
     /* 48c */ s32 mUnk_48c;
     /* 490 */ Unk02012ef4C mUnk_490;
     /* 4d4 */ Unk02012ef4E mUnk_4d4;
-    /* 508 */ UnkStruct_02002970 mUnk_508[2];
+    /* 508 */ MapFgmHandle mUnk_508[2];
 };

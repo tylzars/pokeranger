@@ -36,7 +36,7 @@
 
 #pragma thumb off
 
-void func_01ff8a34(Unk02007048 *a, u32 b) {
+void func_01ff8a34(Billboard *a, u32 b) {
     s32 s;
     Unk01ff8a34B *p;
     u32 n;
@@ -63,7 +63,7 @@ void func_01ff8a34(Unk02007048 *a, u32 b) {
     OS_SetIrqMask(m);
 }
 
-void func_01ff8b04(Unk02007048 *a) {
+void func_01ff8b04(Billboard *a) {
     s32 r;
 
     if (a->mUnk_30 == 0) {
@@ -85,7 +85,7 @@ void func_01ff8b04(Unk02007048 *a) {
 }
 
 void func_01ff8bbc(Unk01ff8bbc *a) {
-    Unk02007354 *n;
+    ZSort *n;
     s32 v;
     s32 w;
     s32 w2;
@@ -93,7 +93,7 @@ void func_01ff8bbc(Unk01ff8bbc *a) {
     s32 x;
     s32 y;
     s32 z;
-    Unk02007354 *p;
+    ZSort *p;
     s32 k;
 
     func_020b11e8(data_020f1890 + data_020f188c, 3);
@@ -350,7 +350,7 @@ Vec3 func_01ff91f0(Unk02003260A *b) {
     s32 m;
     s32 f;
     s32 e;
-    UnkStruct_02053f40 *p;
+    ZSortCamera *p;
     s32 v1;
     s32 v2;
     s32 v3;

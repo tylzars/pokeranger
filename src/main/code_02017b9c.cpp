@@ -67,7 +67,7 @@ void func_02017c34(Unk02017a30B *a, Vec3 *b) {
                     o->vfunc_128(&v.mUnk_00);
                 }
             } else if (a->mUnk_00 == 2) {
-                func_0200411c((UnkStruct_0200568c *) o, 0);
+                func_0200411c((Character *) o, 0);
                 o->vfunc_128(b);
             }
         L1:
@@ -99,7 +99,7 @@ void func_02017ce8(Unk02017a30B *a) {
                 }
                 o->vfunc_cc();
             } else if (a->mUnk_00 == 2) {
-                func_0200411c((UnkStruct_0200568c *) o, 1);
+                func_0200411c((Character *) o, 1);
             }
         }
     L1:

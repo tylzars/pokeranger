@@ -23,11 +23,11 @@ static inline s32 func_02029390_inline(Unk0206450c *q) {
     return 0;
 }
 
-Unk020f1984B *func_020295e4(Unk020295fc *a) {
+Unk020f1984B *func_020295e4(Obj *a) {
     return func_02029284(func_0202ac08(a));
 }
 
-UnkStruct_02029434::UnkStruct_02029434(u16 a, const void *b) : Unk020295fc(a) {
+ObjBase::ObjBase(u16 a, const void *b) : Obj(a) {
     mUnk_4c = 0;
     if (b != 0) {
         Unk0206450cB *p = (Unk0206450cB *) func_020b2118(4);
@@ -38,7 +38,7 @@ UnkStruct_02029434::UnkStruct_02029434(u16 a, const void *b) : Unk020295fc(a) {
     }
 }
 
-UnkStruct_02029434::~UnkStruct_02029434() {
+ObjBase::~ObjBase() {
     Unk0206450cB *p = mUnk_4c;
     if (p != 0) {
         if (p != 0) {
@@ -48,7 +48,7 @@ UnkStruct_02029434::~UnkStruct_02029434() {
     }
 }
 
-void UnkStruct_02029434::func_02029390(const void *a) {
+void ObjBase::func_02029390(const void *a) {
     Unk0206450cB *p = mUnk_4c;
     if (p != 0) {
         Unk0206450c *q = p->mUnk_00;
@@ -74,12 +74,12 @@ void UnkStruct_02029434::func_02029390(const void *a) {
     mUnk_4c = n;
 }
 
-u8 *UnkStruct_02029434::func_02029380(u8 *a) {
+u8 *ObjBase::func_02029380(u8 *a) {
     return func_02064420((Unk02064420 *) mUnk_4c, a);
 }
 
 void func_02029354(Unk020f1984 *a) {
-    Unk020295fc *p = a->mUnk_408;
+    Obj *p = a->mUnk_408;
     while (p != 0) {
         p->vfunc_08();
         p = p->mUnk_44;
@@ -87,7 +87,7 @@ void func_02029354(Unk020f1984 *a) {
 }
 
 void func_02029328(Unk020f1984 *a) {
-    Unk020295fc *p = a->mUnk_408;
+    Obj *p = a->mUnk_408;
     while (p != 0) {
         p->vfunc_0c();
         p = p->mUnk_44;
@@ -95,7 +95,7 @@ void func_02029328(Unk020f1984 *a) {
 }
 
 void func_020292a0(Unk020f1984 *a) {
-    Unk020295fc *p = a->mUnk_408;
+    Obj *p = a->mUnk_408;
     u32 n = a->mUnk_04;
     a->mUnk_04 = 0;
     while (p != 0) {

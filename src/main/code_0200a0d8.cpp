@@ -557,7 +557,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             if (mUnk_750 == 4) {
                 if (func_0200dd00(this) != 0) {
                     func_0200ea34(this);
-                    UnkStruct_0205dbd4 *n = mUnk_2f8->mUnk_1ae0;
+                    MapSpecial *n = mUnk_2f8->mUnk_1ae0;
                     if (n != 0) {
                         n->func_v28(1);
                     }
@@ -839,7 +839,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             }
             func_020140ac(this, l - z);
             Vec3 *o = vfunc_130();
-            UnkStruct_0205dbd4 *p = mUnk_2f8->mUnk_1ae0;
+            MapSpecial *p = mUnk_2f8->mUnk_1ae0;
             if (p == 0) {
                 q = *o;
             } else {

@@ -61,29 +61,29 @@ void func_0208dea0(UnkStruct_0208ddd4 *a, const u8 *b, const u8 *c, s32 d) {
     }
 }
 
-void func_0208df2c(Unk0208fc40 *a) {
+void func_0208df2c(TouchObj *a) {
     func_0208fc84(a);
 }
 
-void func_0208df34(Unk0208fc40 *a, s32 b) {
+void func_0208df34(TouchObj *a, s32 b) {
     a->mUnk_2d = b;
 }
 
-void func_0208df3c(Unk0208fc40 *a, u8 b) {
+void func_0208df3c(TouchObj *a, u8 b) {
     func_0208fc8c(a, b);
 }
 
-void func_0208df44(Unk0208fc40 *a, s32 b, s32 c, signed char d, signed char e, u8 f) {
+void func_0208df44(TouchObj *a, s32 b, s32 c, signed char d, signed char e, u8 f) {
     func_0208fc94(a, b, c, 10, 5, d, e, f);
 }
 
-void func_0208df64(Unk0208fc40 *a, s32 b, s32 c, s32 d) {
+void func_0208df64(TouchObj *a, s32 b, s32 c, s32 d) {
     s32 e;
     s32 f;
-    Unk0208f8c8A *p;
-    Unk0208f8c8A *q;
+    TouchShadowObj *p;
+    TouchShadowObj *q;
     if (a->mUnk_80 == 0) {
-        p = new Unk0208f8c8A(*(UnkStruct_0208fffc *) a);
+        p = new TouchShadowObj(*(UnkStruct_0208fffc *) a);
         a->mUnk_80 = p;
         e = func_02029eec(a);
         f = func_02029ef4(a);
@@ -101,14 +101,14 @@ void func_0208df64(Unk0208fc40 *a, s32 b, s32 c, s32 d) {
     }
 }
 
-void func_0208e020(Unk0208fc40 *a, s32 b) {
+void func_0208e020(TouchObj *a, s32 b) {
     func_0208fdcc(a, b);
     if (a->mUnk_80 != 0) {
         func_02029f5c(a->mUnk_80, b);
     }
 }
 
-void func_0208e040(Unk0208fc40 *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
+void func_0208e040(TouchObj *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
     func_0202a088(a, b, e, f);
     func_02029f1c(a, 1);
     if (g != 0) {
@@ -116,7 +116,7 @@ void func_0208e040(Unk0208fc40 *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
     }
 }
 
-void func_0208e074(Unk0208fc40 *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
+void func_0208e074(TouchObj *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
     s32 i;
     func_0208e040(a, b, c, d, e, f, g);
     for (i = 0; i < 16; i++) {
@@ -132,7 +132,7 @@ void func_0208e074(Unk0208fc40 *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
     }
 }
 
-void func_0208e114(Unk0208fc40 *a, u32 b, s32 c) {
+void func_0208e114(TouchObj *a, u32 b, s32 c) {
     func_02029ee4(a, b);
     if (a->mUnk_80 != 0) {
         if (c == 0 || b == 3) {

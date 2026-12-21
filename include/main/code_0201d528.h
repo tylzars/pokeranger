@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_0201d69c;
+class BgHandle;
 
-void func_0201d528(UnkStruct_0201d69c *a, int b);
+void func_0201d528(BgHandle *a, int b);

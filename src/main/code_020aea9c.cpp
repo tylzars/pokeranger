@@ -47,7 +47,7 @@ Unk020aef18C *func_020aed98(Unk020aef18C *a) {
     Unk020aef18B *b;
     b = (Unk020aef18B *) func_020b2118(0xb0);
     if (b != 0) {
-        new (OFFSET_PTR(UnkStruct_020aeccc, b, 0)) UnkStruct_020aeccc;
+        new (OFFSET_PTR(DemoPen, b, 0)) DemoPen;
         b->mUnk_54 = 0;
         b->mUnk_58 = 0;
         func_020aef18(&b->mUnk_5c);
@@ -72,7 +72,7 @@ Unk020aef18C *func_020aed28(Unk020aef18C *a) {
         func_020aecec(func_020aed20(&b->mUnk_a0), func_020aed14(&b->mUnk_a0), *(Unk020aef18G *) func_020d93b4(&e, 1));
         func_020aece0(&b->mUnk_a0);
         OFFSET_PTR(UnkStruct_020636ac, b, 0x68)->UnkStruct_020636ac::~UnkStruct_020636ac();
-        b->UnkStruct_020aeccc::~UnkStruct_020aeccc();
+        b->DemoPen::~DemoPen();
         func_020b20cc(b);
     }
     return a;
@@ -106,7 +106,7 @@ Unk020a9b4cA *func_020aece0(Unk020a9b4cA *a) {
     return a;
 }
 
-UnkStruct_020aeccc::~UnkStruct_020aeccc() {}
+DemoPen::~DemoPen() {}
 
 void func_020aecc0(Unk020aef18C *a) {
     func_020af0d0(a->mUnk_00);
@@ -123,7 +123,7 @@ s32 func_020aec90(Unk020aef18C *a) {
     return 0;
 }
 
-s32 UnkStruct_020ef298::func_v0(u32 b, Vec3 *c) {
+s32 ComLinear::func_v0(u32 b, Vec3 *c) {
     s32 d;
     if (b == 0) {
         mUnk_0c = c->x;
@@ -140,7 +140,7 @@ s32 UnkStruct_020ef298::func_v0(u32 b, Vec3 *c) {
     return 0;
 }
 
-s32 UnkStruct_020ac32c::func_v0(u32 b, Vec3 *c) {
+s32 ComArc::func_v0(u32 b, Vec3 *c) {
     s32 d;
     s32 e;
     s64 f;

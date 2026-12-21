@@ -19,7 +19,7 @@ static inline s32 func_02057214_inline(Unk02058450E *a, Vec3 *b) {
 }
 
 static inline Unk02003260C *func_02057b8c_inline(Vec3 *a) {
-    Unk02003260F *g = data_020f44bc;
+    MapMgr *g = data_020f44bc;
     s32 i;
     for (i = 0; i < 4; i++) {
         if (g->mUnk_6f1c[i] != 0 && g->mUnk_6f1c[i]->vfunc_34(a) != 0) {

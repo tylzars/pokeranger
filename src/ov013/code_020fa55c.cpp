@@ -5,7 +5,7 @@
 #include "ov013/code_02103cf8.h"
 #include "ov013/code_020fa3a0_ov013.h"
 
-s32 UnkStruct_021033d4::func_ov013_020fa55c(u8 *a) {
+s32 ModeCommu::func_ov013_020fa55c(u8 *a) {
     char b[16];
     s32 r;
     u32 i;

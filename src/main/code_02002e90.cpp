@@ -10,7 +10,7 @@
 
 #pragma thumb on
 
-s32 func_02003128(UnkStruct_02003b30 *a, u32 b) {
+s32 func_02003128(CharacterMgr *a, u32 b) {
     Unk02003260G *p;
     u32 i;
     Unk02003260A *q;
@@ -68,7 +68,7 @@ s32 func_02003128(UnkStruct_02003b30 *a, u32 b) {
 }
 
 static inline Unk02003260C *func_0200305c_inline(Vec3 *c) {
-    Unk02003260F *m;
+    MapMgr *m;
     Unk02003260C **v1;
     s32 i;
 
@@ -85,7 +85,7 @@ static inline Unk02003260C *func_0200305c_inline(Vec3 *c) {
     return 0;
 }
 
-s32 func_0200305c(UnkStruct_02003b30 *a, u32 b, Vec3 *c) {
+s32 func_0200305c(CharacterMgr *a, u32 b, Vec3 *c) {
     Unk02003260C *o;
     Unk02040018S s;
     u16 h;
@@ -125,7 +125,7 @@ s32 func_0200305c(UnkStruct_02003b30 *a, u32 b, Vec3 *c) {
 }
 
 static inline Unk02003260C *func_02002fa4_inline(Vec3 *c) {
-    Unk02003260F *m;
+    MapMgr *m;
     Unk02003260C **v1;
     s32 i;
 
@@ -142,7 +142,7 @@ static inline Unk02003260C *func_02002fa4_inline(Vec3 *c) {
     return 0;
 }
 
-s32 func_02002fa4(UnkStruct_02003b30 *a, u32 b, Vec3 *c) {
+s32 func_02002fa4(CharacterMgr *a, u32 b, Vec3 *c) {
     Unk02003260C *o;
     Unk02040018R s;
     u16 h;
@@ -188,7 +188,7 @@ s32 func_02002f4c(Unk02003260C *a, Vec3 *b) {
 }
 
 static inline Unk02003260C *func_02002e90_inline(Vec3 *c) {
-    Unk02003260F *m;
+    MapMgr *m;
     Unk02003260C **v1;
     s32 i;
 
@@ -205,7 +205,7 @@ static inline Unk02003260C *func_02002e90_inline(Vec3 *c) {
     return 0;
 }
 
-s32 func_02002e90(UnkStruct_02003b30 *a, u32 b, Vec3 *c) {
+s32 func_02002e90(CharacterMgr *a, u32 b, Vec3 *c) {
     Unk02003260C *o;
     Unk02040018R s;
     u16 h;

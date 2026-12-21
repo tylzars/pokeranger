@@ -81,7 +81,7 @@ static inline Unk020f4fd0 *func_0207acdc_inline2() {
 
 // non-matching: size, frame: 16 bytes smaller; the 14-byte struct copy is a single halfword load at +2; the first
 // branch's field read comes from sp+0x70+10, not the copy slot
-void UnkStruct_0207e554::func_0207acdc() {
+void MenuFile::func_0207acdc() {
     Unk020f4fd0 *g;
     s32 i;
     u16 *p;

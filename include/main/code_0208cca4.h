@@ -5,8 +5,8 @@
 #include "main/code_020b2624.h"
 #include "main/code_020b7ac8.h"
 
-struct Unk020295fc;
-class Unk0208fc40;
+struct Obj;
+class TouchObj;
 
 struct Unk0208ccecB {
     /* 00 */ s32 mUnk_00;
@@ -35,10 +35,10 @@ extern u8 data_020eb778[];
 extern u8 data_020eb760[];
 
 // Declared here until the code that defines them is added.
-void func_02090068(Unk0208fc40 *a, s32 b);
+void func_02090068(TouchObj *a, s32 b);
 
-void func_0208fec8(Unk0208fc40 *a, Unk0208fc40 *b);
-void func_0208ff78(Unk0208fc40 *a, u8 b, s32 c, s32 d, s32 e, s32 f, u32 g);
+void func_0208fec8(TouchObj *a, TouchObj *b);
+void func_0208ff78(TouchObj *a, u8 b, s32 c, s32 d, s32 e, s32 f, u32 g);
 void func_0208ccec(Unk0208ccecB *a);
 
 struct Unk0208cca4A {
@@ -52,27 +52,27 @@ struct Unk0208cca4A {
 
 void func_0208cca4(void *a, int b, int c, int d, int e);
 
-class UnkStruct_0208d038 {
+class MenuCompeTimer {
 public:
-    UnkStruct_0208d038();
-    virtual ~UnkStruct_0208d038();
+    MenuCompeTimer();
+    virtual ~MenuCompeTimer();
     virtual void func_v2();
 
     /* 04 */ UnkStruct_020636ac mUnk_04;
     /* 3c */ void *mUnk_3c;
     /* 40 */ u8 *mUnk_40;
-    /* 44 */ Unk020295fc *mUnk_44[7];
+    /* 44 */ Obj *mUnk_44[7];
     /* 60 */ signed char mUnk_60;
     /* 61 */ u8 mUnk_61;
     /* 62 */ s16 mUnk_62;
     /* 64 */ s16 mUnk_64;
 };
 
-void func_0208cd18(UnkStruct_0208d038 *a);
-void func_0208cd44(UnkStruct_0208d038 *a);
-void func_0208cd80(UnkStruct_0208d038 *a, s32 b);
-void func_0208ce24(UnkStruct_0208d038 *a);
-void func_0208cf98(UnkStruct_0208d038 *a, s32 b);
+void func_0208cd18(MenuCompeTimer *a);
+void func_0208cd44(MenuCompeTimer *a);
+void func_0208cd80(MenuCompeTimer *a, s32 b);
+void func_0208ce24(MenuCompeTimer *a);
+void func_0208cf98(MenuCompeTimer *a, s32 b);
 
 class UnkStruct_020eb828 {
 public:
@@ -105,10 +105,10 @@ public:
     /* 1b */ u8 mUnk_1b;
 };
 
-class UnkStruct_0208d59c : public UnkStruct_020eb828 {
+class DictionaryScrollBarCtrl : public UnkStruct_020eb828 {
 public:
-    UnkStruct_0208d59c(s32 a);
-    ~UnkStruct_0208d59c();
+    DictionaryScrollBarCtrl(s32 a);
+    ~DictionaryScrollBarCtrl();
     virtual void func_v0();
     virtual void func_v1(s32 a);
     virtual void func_v2(s32 a, s32 b);
@@ -118,6 +118,6 @@ public:
 
     /* 1c */ void *mUnk_1c;
     /* 20 */ void *mUnk_20;
-    /* 24 */ Unk020295fc *mUnk_24[3];
+    /* 24 */ Obj *mUnk_24[3];
     /* 30 */ s16 mUnk_30;
 };

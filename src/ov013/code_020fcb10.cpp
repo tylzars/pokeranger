@@ -22,7 +22,7 @@
 #include "ov013/code_02102570.h"
 
 #pragma thumb on
-UnkStruct_0201e8d0B *func_ov013_020fcb10(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fcb10(ModeCommu *a, s32 b, s32 c) {
     func_ov013_02101c04(a);
     func_ov013_02101b54(a);
     switch (a->mUnk_bd6e) {

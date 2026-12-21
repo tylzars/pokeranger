@@ -6,7 +6,7 @@
 
 struct Unk02004000;
 struct Unk020f18ac;
-struct Unk020f4724;
+struct MenuMgr;
 class UnkStruct_02097f74;
 
 extern u8 data_020e5098[];
@@ -449,5 +449,5 @@ typedef struct Unk020f18ac {
     /* 7478 */ s32 mUnk_7478;
 } Unk020f18ac;
 
-extern Unk020f4724 *data_020f4724;
+extern MenuMgr *data_020f4724;
 extern UnkStruct_02097f74 *data_020f474c;

@@ -42,7 +42,7 @@
 #include "main/code_02085d20.h"
 
 #pragma thumb on
-UnkStruct_0201e8d0B *func_ov013_020fe45c(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fe45c(ModeCommu *a, s32 b, s32 c) {
     u8 *p = func_ov015_02108400();
     switch (a->mUnk_bd6e) {
         case 0:
@@ -148,7 +148,7 @@ UnkStruct_0201e8d0B *func_ov013_020fe45c(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *func_ov013_020fe158(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fe158(ModeCommu *a, s32 b, s32 c) {
     if (a->mUnk_bc40 != 0) {
         a->mUnk_bc40 -= 1;
     }
@@ -241,7 +241,7 @@ UnkStruct_0201e8d0B *func_ov013_020fe158(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *func_ov013_020fdcec(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fdcec(ModeCommu *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0: {
             Unk020b0aa8A s;
@@ -384,7 +384,7 @@ UnkStruct_0201e8d0B *func_ov013_020fdcec(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *func_ov013_020fdb10(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fdb10(ModeCommu *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0:
             a->mUnk_bd6e = 4;
@@ -457,7 +457,7 @@ static inline void func_ov013_020fd7b0_inline(s32 a, BOOL b) {
     reg_G2_WININ = t;
 }
 
-UnkStruct_0201e8d0B *func_ov013_020fd7b0(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fd7b0(ModeCommu *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0:
             OFFSET_PTR(UnkStruct_ov013_020fcb10B, a, 0x8c)->func_v2(0x88);
@@ -561,7 +561,7 @@ UnkStruct_0201e8d0B *func_ov013_020fd7b0(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *func_ov013_020fd61c(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fd61c(ModeCommu *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0:
             a->mUnk_bd62 = 0x1c20;
@@ -606,7 +606,7 @@ UnkStruct_0201e8d0B *func_ov013_020fd61c(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *func_ov013_020fd4c4(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fd4c4(ModeCommu *a, s32 b, s32 c) {
     switch (a->mUnk_bd6e) {
         case 0:
             a->mUnk_bd6e = 4;

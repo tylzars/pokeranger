@@ -7,7 +7,7 @@
 
 class Unk020519ccH;
 
-class UnkStruct_021048e0 : public Unk020295fc {
+class UnkStruct_021048e0 : public Obj {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
@@ -16,7 +16,7 @@ public:
     virtual ~UnkStruct_021048e0();
 };
 
-class UnkStruct_02104a6c : public Unk02007048 {
+class UnkStruct_02104a6c : public Billboard {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
@@ -39,4 +39,4 @@ extern Unk020519ccH *data_ov013_021083e4;
 extern u8 data_ov013_021080ac[];
 
 void func_ov013_02104878();
-void func_ov013_02104890(Unk020295fc *a, s8 b, s32 c, s32 d);
+void func_ov013_02104890(Obj *a, s8 b, s32 c, s32 d);

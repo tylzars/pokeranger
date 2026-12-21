@@ -15,18 +15,18 @@
 
 #pragma thumb on
 
-void func_0208e448(Unk0208fc40 *a, Unk020295fc *b, s32 c, s32 d) {
+void func_0208e448(TouchObj *a, Obj *b, s32 c, s32 d) {
     a->mUnk_6c = (s32) b;
     *OFFSET_PTR(s16, a, 0x70) = c;
     *OFFSET_PTR(s16, a, 0x72) = d;
 }
 
-void func_0208e458(Unk0208fc40 *a) {
+void func_0208e458(TouchObj *a) {
     a->mUnk_7b = 0;
     a->mUnk_7c = 0;
 }
 
-void func_0208e468(Unk0208fc40 *a, s16 b, s16 c, u8 d, s16 e) {
+void func_0208e468(TouchObj *a, s16 b, s16 c, u8 d, s16 e) {
     *OFFSET_PTR(s16, a, 0x74) = b;
     *OFFSET_PTR(s16, a, 0x76) = c;
     *OFFSET_PTR(s16, a, 0x78) = e;
@@ -39,7 +39,7 @@ void func_0208e468(Unk0208fc40 *a, s16 b, s16 c, u8 d, s16 e) {
     }
 }
 
-void func_0208e4a8(Unk0208fc40 *a) {
+void func_0208e4a8(TouchObj *a) {
     s16 b;
     s16 c;
     s32 d;
@@ -95,7 +95,7 @@ void func_0208e4a8(Unk0208fc40 *a) {
     }
 }
 
-Unk0208fc40 *func_0208e5cc(Unk0208fc40 *a, Unk0208fc40 *b) {
+TouchObj *func_0208e5cc(TouchObj *a, TouchObj *b) {
     func_0208fec8(a, b);
     *(void **) a = data_020e8fec;
     a->mUnk_6c = b->mUnk_6c;
@@ -110,7 +110,7 @@ Unk0208fc40 *func_0208e5cc(Unk0208fc40 *a, Unk0208fc40 *b) {
     return a;
 }
 
-Unk0208fc40 *func_0208e640(Unk0208fc40 *a, u8 b, s32 c, s32 d, s32 e, s32 f, u32 g) {
+TouchObj *func_0208e640(TouchObj *a, u8 b, s32 c, s32 d, s32 e, s32 f, u32 g) {
     func_0208ff78(a, b, c, d, e, f, g);
     *(void **) a = data_020e8fec;
     a->mUnk_6c = 0;
@@ -125,7 +125,7 @@ Unk0208fc40 *func_0208e640(Unk0208fc40 *a, u8 b, s32 c, s32 d, s32 e, s32 f, u32
     return a;
 }
 
-Unk0208fc40 *func_0208e698(Unk0208fc40 *a, s32 b) {
+TouchObj *func_0208e698(TouchObj *a, s32 b) {
     func_02090068(a, b);
     *(void **) a = data_020e8fec;
     a->mUnk_6c = 0;

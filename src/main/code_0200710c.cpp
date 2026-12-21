@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void func_0200710c(Unk02007048 *a, Unk02007048B *b) {
+void func_0200710c(Billboard *a, Unk02007048B *b) {
     a->mUnk_30 = b;
     a->mUnk_34 = a->mUnk_30->mUnk_08->mUnk_00;
     a->mUnk_38 = a->mUnk_30->mUnk_04->mUnk_00;

@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void func_02026444(Unk02022808 *a) {
+void func_02026444(CaptureLine *a) {
     s32 i;
     if (a->mUnk_e1f8 == 0) {
         return;

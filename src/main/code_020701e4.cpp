@@ -33,7 +33,7 @@ static inline s32 func_02070318_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_020701e4(Unk020f4724 *a) {
+void func_020701e4(MenuMgr *a) {
     if (a->mUnk_0a8 != 0) {
         func_02029eb4(a->mUnk_0a8);
         if (a->mUnk_0a8->mUnk_54 != 0) {
@@ -44,7 +44,7 @@ void func_020701e4(Unk020f4724 *a) {
 
 // non-matching: regs, sched: ldr r0, [r0] at +0x80 vs ldr r2, [r0]; ldr r2, [r0, #4] at +0x82 vs ldr r0, [r2, #4] at
 // +0x88; adds r1, r2, r1 at +0x8a vs adds r1, r0, r1; 3 words differ (first +0x80)
-void func_02070208(Unk020f4724 *a, s32 b, s32 c) {
+void func_02070208(MenuMgr *a, s32 b, s32 c) {
     if (b == 0) {
         if (a->mUnk_0a8->mUnk_54 != 0) {
             func_0208ddd4(a->mUnk_0a8);
@@ -81,7 +81,7 @@ void func_02070208(Unk020f4724 *a, s32 b, s32 c) {
     a->mUnk_0ac = 0;
 }
 
-void func_02070318(Unk020f4724 *a, s32 b) {
+void func_02070318(MenuMgr *a, s32 b) {
     Unk020b4f84 c;
     FSFile d;
     void *e;
@@ -109,7 +109,7 @@ void func_02070318(Unk020f4724 *a, s32 b) {
     a->mUnk_0b0 = 0;
 }
 
-void func_02070418(Unk020f4724 *a, s32 b, const u8 *c, s32 d) {
+void func_02070418(MenuMgr *a, s32 b, const u8 *c, s32 d) {
     Unk020b4f84 e;
     FSFile f;
     void *g;
@@ -152,7 +152,7 @@ void func_02070418(Unk020f4724 *a, s32 b, const u8 *c, s32 d) {
     a->mUnk_0b0 = 0;
 }
 
-void func_02070578(Unk020f4724 *a, s32 b, s32 c) {
+void func_02070578(MenuMgr *a, s32 b, s32 c) {
     Unk020b4f84 d;
     FSFile e;
     void *f;
@@ -201,11 +201,11 @@ void func_02070578(Unk020f4724 *a, s32 b, s32 c) {
     a->mUnk_0b0 = 0;
 }
 
-void func_020706f4(Unk020f4724 *a) {
+void func_020706f4(MenuMgr *a) {
     a->mUnk_2dc = 0;
 }
 
-void func_02070700(Unk020f4724 *a, s32 b, s32 c) {
+void func_02070700(MenuMgr *a, s32 b, s32 c) {
     s32 d;
     for (d = 6; d > 0; d--) {
         a->mUnk_270[d] = a->mUnk_270[d - 1];
@@ -217,7 +217,7 @@ void func_02070700(Unk020f4724 *a, s32 b, s32 c) {
     a->mUnk_2aa = 1;
 }
 
-void func_02070750(Unk020f4724 *a) {
+void func_02070750(MenuMgr *a) {
     s32 b = 0;
     s32 c;
     for (c = 0; c < 7; c++) {
@@ -228,17 +228,17 @@ void func_02070750(Unk020f4724 *a) {
     a->mUnk_2aa = b;
 }
 
-void func_02070788(Unk020f4724 *a) {
-    func_0208cd44(OFFSET_PTR(UnkStruct_0208d038, a, 0x208));
+void func_02070788(MenuMgr *a) {
+    func_0208cd44(OFFSET_PTR(MenuCompeTimer, a, 0x208));
 }
 
-void func_02070798(Unk020f4724 *a, s32 b) {
+void func_02070798(MenuMgr *a, s32 b) {
     if (data_020f18c8->vfunc_21(0)) {
-        func_0208cd80(OFFSET_PTR(UnkStruct_0208d038, a, 0x208), b);
+        func_0208cd80(OFFSET_PTR(MenuCompeTimer, a, 0x208), b);
     }
 }
 
-void func_020707c8(Unk020f4724 *a) {
+void func_020707c8(MenuMgr *a) {
     func_02062718(OFFSET_PTR(Unk02062244, a, 0xb4), 1);
     func_02063260(OFFSET_PTR(Unk02063384, a, 0xb4));
     func_02062d9c(OFFSET_PTR(Unk02063384, a, 0xb4));

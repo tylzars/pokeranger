@@ -13,14 +13,14 @@ extern u8 data_ov006_020faeb4[];
 
 void func_ov006_020fa3a0();
 
-class UnkStruct_020fa734 : public UnkStruct_0201f360 {
+class ModeLetter : public Mode {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
-    UnkStruct_020fa734();
-    virtual ~UnkStruct_020fa734();
-    virtual UnkStruct_0201e8d0B * func_v118();
+    ModeLetter();
+    virtual ~ModeLetter();
+    virtual UnkStruct_0201e8d0B *func_v118();
     virtual void func_v119();
 
     /* 34 */ s32 mUnk_34;
@@ -29,5 +29,5 @@ public:
     /* 40 */ u8 *mUnk_40;
 };
 
-extern UnkStruct_020fa734 *data_ov006_020faee0;
+extern ModeLetter *data_ov006_020faee0;
 extern s32 data_ov006_020faee4;

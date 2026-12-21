@@ -18,11 +18,11 @@ struct Unk020fc4f4B {
     /* 18 */ Unk020fc4f4A mUnk_18;
 };
 
-class UnkStruct_020fae88 : public UnkStruct_0201f360 {
+class ModeStaffroll : public Mode {
 public:
-    UnkStruct_020fae88();
-    virtual ~UnkStruct_020fae88();
-    virtual UnkStruct_0201e8d0B * func_v118();
+    ModeStaffroll();
+    virtual ~ModeStaffroll();
+    virtual UnkStruct_0201e8d0B *func_v118();
     virtual void func_v119();
 
     /* 34 */ Unk020fa8b0B *mUnk_34;

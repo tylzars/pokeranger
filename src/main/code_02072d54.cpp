@@ -52,16 +52,16 @@ static inline u32 func_02072d54_inline2(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-void func_02072d54(UnkStruct_020737c8 *a) {
+void func_02072d54(MenuDictionary *a) {
     Unk020b4f84 u;
     FSFile f;
-    Unk0208fc40 *p;
-    Unk020295fc *q;
+    TouchObj *p;
+    Obj *q;
     s32 i;
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (a->mUnk_7570[0] == 0) {
-        p = (Unk0208fc40 *) func_020b2118(0xa4);
+        p = (TouchObj *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -76,7 +76,7 @@ void func_02072d54(UnkStruct_020737c8 *a) {
     }
     for (i = 1; i < 6; i++) {
         if (a->mUnk_7570[i] == 0) {
-            p = (Unk0208fc40 *) func_020b2118(0xa4);
+            p = (TouchObj *) func_020b2118(0xa4);
             if (p != 0) {
                 func_0208e5cc(p, a->mUnk_7570[0]);
                 p->mUnk_80 = 0;
@@ -90,7 +90,7 @@ void func_02072d54(UnkStruct_020737c8 *a) {
         }
     }
     if (a->mUnk_7588[0] == 0) {
-        a->mUnk_7588[0] = new Unk020295fc(0);
+        a->mUnk_7588[0] = new Obj(0);
         func_0202a088(a->mUnk_7588[0], a->mUnk_755c, 1, 1);
         func_0202a148(a->mUnk_7588[0], 0);
         func_02029ee4(a->mUnk_7588[0], 2);
@@ -98,7 +98,7 @@ void func_02072d54(UnkStruct_020737c8 *a) {
     }
     for (i = 1; i < 6; i++) {
         if (a->mUnk_7588[i] == 0) {
-            a->mUnk_7588[i] = new Unk020295fc(*a->mUnk_7588[0]);
+            a->mUnk_7588[i] = new Obj(*a->mUnk_7588[0]);
         }
     }
     if (func_02072d54_inline(&f) != 0) {
@@ -106,10 +106,10 @@ void func_02072d54(UnkStruct_020737c8 *a) {
     }
 }
 
-void func_02072f14(UnkStruct_020737c8 *a) {
+void func_02072f14(MenuDictionary *a) {
     Unk020b4f84 u;
     FSFile f;
-    Unk0208fc40 *p;
+    TouchObj *p;
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (a->mUnk_7540 == 0) {
@@ -137,7 +137,7 @@ void func_02072f14(UnkStruct_020737c8 *a) {
         a->mUnk_7560 = func_020b4fb0(&u, data_020ead1c);
     }
     if (a->mUnk_75a0 == 0) {
-        p = (Unk0208fc40 *) func_020b2118(0xa4);
+        p = (TouchObj *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -159,13 +159,13 @@ void func_02072f14(UnkStruct_020737c8 *a) {
         func_020b5148(&u, a->mUnk_754c, func_020b4554(&f));
         a->mUnk_7564 = (s32) func_020b4fb0(&u, data_020ead1c);
     }
-    OFFSET_PTR(UnkStruct_0208d59c, a, 0x75b4)->func_v0();
+    OFFSET_PTR(DictionaryScrollBarCtrl, a, 0x75b4)->func_v0();
     if (func_02072d54_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
-void func_020731a0(UnkStruct_020737c8 *a, s32 b) {
+void func_020731a0(MenuDictionary *a, s32 b) {
     Unk020b4f84 u;
     FSFile f;
     void *p;
@@ -193,15 +193,15 @@ void func_020731a0(UnkStruct_020737c8 *a, s32 b) {
     }
 }
 
-void func_020732d8(UnkStruct_020737c8 *a) {
+void func_020732d8(MenuDictionary *a) {
     func_0202b708((Unk0202ba08 *) &a->mUnk_74c0, (Unk0202ba08B *) a->mUnk_753c, 2, 0, 0);
 }
 
-void func_020732fc(UnkStruct_020737c8 *a) {
+void func_020732fc(MenuDictionary *a) {
     func_0202b708((Unk0202ba08 *) &a->mUnk_74c0, (Unk0202ba08B *) a->mUnk_7538, 2, 0, 0);
 }
 
-void func_02073320(UnkStruct_020737c8 *a) {
+void func_02073320(MenuDictionary *a) {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *b;
@@ -236,13 +236,13 @@ void func_02073320(UnkStruct_020737c8 *a) {
         func_020b5148(&u, a->mUnk_748c, func_020b4554(&f));
         a->mUnk_753c = func_020b4fb0(&u, data_020eaec0);
     }
-    func_0201d5c4(OFFSET_PTR(UnkStruct_0201d69c, a, 0x44));
+    func_0201d5c4(OFFSET_PTR(BgHandle, a, 0x44));
     if (func_02072d54_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
-void func_020734f4(UnkStruct_020737c8 *a) {
+void func_020734f4(MenuDictionary *a) {
     vu16 z;
     Unk020b4f84 u;
     FSFile f;
@@ -266,7 +266,7 @@ void func_020734f4(UnkStruct_020737c8 *a) {
     }
 }
 
-void func_020735e8(UnkStruct_020737c8 *a) {
+void func_020735e8(MenuDictionary *a) {
     Unk020b4f84 u;
     FSFile f;
     if (a->mUnk_75ec == 0) {
@@ -286,7 +286,7 @@ void func_020735e8(UnkStruct_020737c8 *a) {
     }
 }
 
-s32 UnkStruct_020737c8::func_v5() {
+s32 MenuDictionary::func_v5() {
     if (func_02020278(this)) {
         if (func_0202025c(this)) {
             return 1;
@@ -295,13 +295,13 @@ s32 UnkStruct_020737c8::func_v5() {
     return 0;
 }
 
-void UnkStruct_020737c8::func_v4() {
+void MenuDictionary::func_v4() {
     func_0208cca4(this, 1, 1, 10, 0);
     mUnk_0014.mUnk_08 = 24;
     mUnk_0014.mUnk_0a = -32;
 }
 
-void UnkStruct_020737c8::func_v2() {
+void MenuDictionary::func_v2() {
     u16 b = data_020f1878->mUnk_1c.mUnk_02;
     u16 c = data_020f1878->mUnk_1c.mUnk_04;
     if (mUnk_7648 == 0) {
@@ -311,12 +311,12 @@ void UnkStruct_020737c8::func_v2() {
     }
 }
 
-void UnkStruct_020737c8::vfunc_3() {
+void MenuDictionary::vfunc_3() {
     func_020b6674(data_020f5008, 0x27, 1, 5, 1);
     func_020b6618(data_020f5008, 0x4c, 2, 0, 1, 4);
 }
 
-void UnkStruct_020737c8::vfunc_2() {
+void MenuDictionary::vfunc_2() {
     Unk020b4f84 u;
     FSFile f;
     func_020b5124(&u);
@@ -331,8 +331,8 @@ void UnkStruct_020737c8::vfunc_2() {
     }
 }
 
-UnkStruct_020737c8::~UnkStruct_020737c8() {
-    Unk0208fc40 *p;
+MenuDictionary::~MenuDictionary() {
+    TouchObj *p;
     data_020f4724->mUnk_2dd = mUnk_764d;
     func_02072b4c(this);
     func_02072b10(this);
@@ -393,11 +393,11 @@ UnkStruct_020737c8::~UnkStruct_020737c8() {
     func_0201d5a8(*this);
 }
 
-UnkStruct_020737c8::UnkStruct_020737c8(const Unk020737c8D &a)
-    : UnkStruct_02071058(a), mUnk_7484(0), mUnk_7488(0), mUnk_748c(0), mUnk_7490(0), mUnk_7494(0), mUnk_7498(0),
-      mUnk_74c0(0), mUnk_74e8(0), mUnk_7510(0), mUnk_7540(0), mUnk_7544(0), mUnk_7548(0), mUnk_754c(0), mUnk_7550(0),
-      mUnk_7554(0), mUnk_7558(0), mUnk_755c(0), mUnk_7560(0), mUnk_7564(0), mUnk_7568(0), mUnk_756c(0), mUnk_75a0(0),
-      mUnk_75ac(0), mUnk_75b0(0), mUnk_75b4(5) {
+MenuDictionary::MenuDictionary(const Unk020737c8D &a)
+    : MenuBase(a), mUnk_7484(0), mUnk_7488(0), mUnk_748c(0), mUnk_7490(0), mUnk_7494(0), mUnk_7498(0), mUnk_74c0(0),
+      mUnk_74e8(0), mUnk_7510(0), mUnk_7540(0), mUnk_7544(0), mUnk_7548(0), mUnk_754c(0), mUnk_7550(0), mUnk_7554(0),
+      mUnk_7558(0), mUnk_755c(0), mUnk_7560(0), mUnk_7564(0), mUnk_7568(0), mUnk_756c(0), mUnk_75a0(0), mUnk_75ac(0),
+      mUnk_75b0(0), mUnk_75b4(5) {
     s32 i;
     u8 *p;
     mUnk_75e8 = 0;
@@ -437,7 +437,7 @@ UnkStruct_020737c8::UnkStruct_020737c8(const Unk020737c8D &a)
     func_020714f8(this, 0);
 }
 
-void func_02073e00(UnkStruct_02074ad4 *a, int b) {
+void func_02073e00(MenuClearChecker *a, int b) {
     a->mUnk_a313 = b;
     if (b == 1) {
         a->mUnk_a310 = 0x30;
@@ -448,7 +448,7 @@ void func_02073e00(UnkStruct_02074ad4 *a, int b) {
     func_020b66c8(data_020f5008, 0x61, 0, a->mUnk_a310);
 }
 
-void func_02073e3c(UnkStruct_02074ad4 *a) {
+void func_02073e3c(MenuClearChecker *a) {
     switch (a->mUnk_a313) {
         case 1:
             a->mUnk_a310 = (a->mUnk_a310 - 16) & 0x1ff;

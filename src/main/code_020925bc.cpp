@@ -53,7 +53,7 @@ void func_02092c24(Unk02092d04 *a) {
         if ((p->mUnk_44 & 1) != 0) {
             if ((p->mUnk_45 & 8) != 0) {
                 if (((func_02007818(&p->mUnk_2c) != 0) ? ((Unk02092d04 *) p->mUnk_2c.mUnk_00) : (z)) != a) {
-                    func_02064e58((UnkStruct_02064f60 *) &a->mUnk_2b8);
+                    func_02064e58((CollCommon *) &a->mUnk_2b8);
                     if (func_01ffea60(p, &a->mUnk_2c0) != 0) {
                         func_02065610(p, (UnkStruct_02007bc4 *) a);
                         a->vfunc_83(p);
@@ -71,7 +71,7 @@ void Unk02092d04::vfunc_69() {
     if (mUnk_650[mUnk_3f8] == 0) {
         return;
     }
-    ((UnkStruct_0200568c *) this)->UnkStruct_0200568c::func_020045d4();
+    ((Character *) this)->Character::func_020045d4();
     if (mUnk_5c0 != 0 && (mUnk_418 & 0x400) != 0) {
         func_01ff8b04(mUnk_5c0);
     }
@@ -231,7 +231,7 @@ void Unk02092d04::vfunc_70() {
                     if (e != 0) {
                         s32 f = func_02094288(this, e);
                         if (mUnk_4f8->mUnk_00 != 0 && i <= mUnk_4f8->mUnk_00->mUnk_00) {
-                            Unk02007048 *h = mUnk_4f8->mUnk_214[i].mUnk_00;
+                            Billboard *h = mUnk_4f8->mUnk_214[i].mUnk_00;
                             if (f != 0) {
                                 h->mUnk_84 |= 1;
                             } else {

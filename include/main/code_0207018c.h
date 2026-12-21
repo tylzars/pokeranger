@@ -8,13 +8,13 @@
 #include "main/code_0208cca4.h"
 #include "main/code_02020470.h"
 
-struct Unk020295fc;
+struct Obj;
 class Unk020f4724B;
 class UnkStruct_0208ddd4;
 
 struct Unk0207018c {
     /* 0x00 */ u8 pad_00[0xa8];
-    /* 0xa8 */ Unk020295fc *mUnk_a8;
+    /* 0xa8 */ Obj *mUnk_a8;
 };
 
 class Unk020f4724E {
@@ -27,12 +27,12 @@ public:
     }
 };
 
-typedef struct Unk020f4724 : public Unk020f4724E {
-    Unk020f4724();
-    virtual ~Unk020f4724();
+typedef struct MenuMgr : public Unk020f4724E {
+    MenuMgr();
+    virtual ~MenuMgr();
 
     /* 004 */ UnkStruct_020636ac mUnk_004;
-    /* 03c */ UnkStruct_0202b57c mUnk_03c;
+    /* 03c */ BgMgr mUnk_03c;
     /* 08c */ UnkStruct_020b7ac8 mUnk_08c;
     /* 09c */ Unk020f4724B *mUnk_09c;
     /* 0a0 */ s32 mUnk_0a0;
@@ -42,7 +42,7 @@ typedef struct Unk020f4724 : public Unk020f4724E {
     /* 0b0 */ s32 mUnk_0b0;
     /* 0b4 */ Unk02063384 mUnk_0b4;
     /* 204 */ s32 mUnk_204;
-    /* 208 */ UnkStruct_0208d038 mUnk_208;
+    /* 208 */ MenuCompeTimer mUnk_208;
     /* 270 */ u32 mUnk_270[7];
     /* 28c */ u32 mUnk_28c[7];
     /* 2a8 */ u16 mUnk_2a8;
@@ -71,6 +71,6 @@ typedef struct Unk020f4724 : public Unk020f4724E {
     /* 2d8 */ s32 mUnk_2d8;
     /* 2dc */ u8 mUnk_2dc;
     /* 2dd */ signed char mUnk_2dd;
-} Unk020f4724;
+} MenuMgr;
 
-void func_0207018c(Unk020f4724 *a, s32 b);
+void func_0207018c(MenuMgr *a, s32 b);

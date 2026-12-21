@@ -55,7 +55,7 @@ static inline u32 func_ov014_020fc080_inline2(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-void UnkStruct_020fc498::func_ov014_020fc080() {
+void ModeDictionary::func_ov014_020fc080() {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *p;
@@ -100,7 +100,7 @@ void UnkStruct_020fc498::func_ov014_020fc080() {
     }
 }
 
-void UnkStruct_020fc498::func_ov014_020fc294() {
+void ModeDictionary::func_ov014_020fc294() {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *p;
@@ -124,7 +124,7 @@ void UnkStruct_020fc498::func_ov014_020fc294() {
     }
 }
 
-void UnkStruct_020fc498::func_ov014_020fc398() {
+void ModeDictionary::func_ov014_020fc398() {
     Unk020b4f84 u;
     FSFile f;
     if (mUnk_9c2c == 0) {
@@ -144,9 +144,9 @@ void UnkStruct_020fc498::func_ov014_020fc398() {
     }
 }
 
-void UnkStruct_020fc498::func_v119() {}
+void ModeDictionary::func_v119() {}
 
-UnkStruct_0201e8d0B *UnkStruct_020fc498::func_v118() {
+UnkStruct_0201e8d0B *ModeDictionary::func_v118() {
     u16 a = data_020f1878->mUnk_1c.mUnk_02;
     u16 b = data_020f1878->mUnk_1c.mUnk_04;
     switch (mUnk_9c88) {
@@ -163,9 +163,9 @@ UnkStruct_0201e8d0B *UnkStruct_020fc498::func_v118() {
     }
 }
 
-UnkStruct_020fc498::~UnkStruct_020fc498() {
+ModeDictionary::~ModeDictionary() {
     s32 i;
-    Unk0208fc40 *p;
+    TouchObj *p;
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2_BG2OFS = 0;
     for (i = 0; i < 6; i++) {
@@ -238,7 +238,7 @@ UnkStruct_020fc498::~UnkStruct_020fc498() {
     func_020b1074(1, 0);
 }
 
-UnkStruct_020fc498::UnkStruct_020fc498()
+ModeDictionary::ModeDictionary()
     : mUnk_9ad4(0), mUnk_9ad8(0), mUnk_9adc(0), mUnk_9ae0(0), mUnk_9ae4(0), mUnk_9ae8(0), mUnk_9b10(0), mUnk_9b38(0),
       mUnk_9b60(0), mUnk_9b90(0), mUnk_9b94(0), mUnk_9b98(0), mUnk_9b9c(0), mUnk_9ba0(0), mUnk_9ba4(0), mUnk_9ba8(0),
       mUnk_9bac(0), mUnk_9bb0(0), mUnk_9bb4(0), mUnk_9be8(0), mUnk_9bec(0), mUnk_9bf0(0), mUnk_9bf4(5) {
@@ -270,7 +270,7 @@ UnkStruct_020fc498::UnkStruct_020fc498()
     func_ov014_020fb964();
 }
 
-UnkStruct_020fcb04::UnkStruct_020fcb04() {
+ModeDictionaryInit::ModeDictionaryInit() {
     func_0201ef40(&(Unk0201f034 &) *this);
     func_0201f0b4(&(Unk0201f034 &) *this, 3);
     func_0201f074(&(Unk0201f034 &) *this, 4);

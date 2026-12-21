@@ -19,11 +19,11 @@
 
 #pragma thumb on
 
-inline UnkStruct_02002760::~UnkStruct_02002760() {
+inline Control::~Control() {
     mUnk_04 = 0;
 }
 
-inline UnkStruct_02002970::~UnkStruct_02002970() {
+inline MapFgmHandle::~MapFgmHandle() {
     func_020588cc((Unk02058848B *) this);
 }
 
@@ -43,7 +43,7 @@ inline void func_v2_inline(Vec3 *v, Unk02003260A *p) {
     func_020b141c(v, &w);
 }
 
-void UnkStruct_020067ac::func_v2(s32 a) {
+void ControlMove::func_v2(s32 a) {
     Unk02003260A *p = (Unk02003260A *) a;
     Vec3 v;
     s32 l;
@@ -106,7 +106,7 @@ void UnkStruct_020067ac::func_v2(s32 a) {
     func_0200673c(p);
 }
 
-void UnkStruct_020067ac::func_0200673c(Unk02003260A *a) {
+void ControlMove::func_0200673c(Unk02003260A *a) {
     if (a != 0 && (a->vfunc_08() == 3 || a->vfunc_08() == 4) && a->vfunc_10() == 0x38 && a->mUnk_3f8 == 1) {
         s32 b = mUnk_44;
         s32 c = a->mUnk_2ac;
@@ -119,7 +119,7 @@ void UnkStruct_020067ac::func_0200673c(Unk02003260A *a) {
     }
 }
 
-UnkStruct_020067ac::~UnkStruct_020067ac() {
+ControlMove::~ControlMove() {
     if (mUnk_52 == 0x5b && mUnk_51 == 0) {
         Unk02003260A *p = func_02007818(&mUnk_48) ? mUnk_48.mUnk_00 : 0;
         if (p != 0) {
@@ -128,7 +128,7 @@ UnkStruct_020067ac::~UnkStruct_020067ac() {
     }
 }
 
-void UnkStruct_02006020::func_v2(s32 a) {
+void ControlTurnChar::func_v2(s32 a) {
     Unk02003260A *p = (Unk02003260A *) a;
     Vec3 v;
     Vec3 w;
@@ -139,7 +139,7 @@ void UnkStruct_02006020::func_v2(s32 a) {
         if (func_020b1228(&w) == 0) {
             func_020b132c(&w);
             mUnk_10 = func_020c1b28(-w.x, -w.z);
-            UnkStruct_02005fe8::func_v2(a);
+            ControlTurn::func_v2(a);
             if (mUnk_28 != 0 && mUnk_1d != 0) {
                 func_02007830(&mUnk_20, 0);
             }
@@ -151,7 +151,7 @@ void UnkStruct_02006020::func_v2(s32 a) {
     }
 }
 
-void UnkStruct_02005fe8::func_v2(s32 a) {
+void ControlTurn::func_v2(s32 a) {
     UnkStruct_02007bc4 *p = (UnkStruct_02007bc4 *) a;
     s32 c;
     if (mUnk_1c != 0) {
@@ -221,7 +221,7 @@ void UnkStruct_02005fe8::func_v2(s32 a) {
     mUnk_0c = (s32) (((s64) s * 0x155 + 0x800) >> 12);
 }
 
-void func_02006c08(UnkStruct_0200568c *a) {
+void func_02006c08(Character *a) {
     Unk020065d0A *p = a->mUnk_47c;
     if (p == 0) {
         return;

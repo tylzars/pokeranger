@@ -6,7 +6,7 @@
 int func_020053c8(UnkStruct_020053c8 *a, int b) {
     Unk02007048B **p = a->vfunc_50();
     if (p != 0 && p[b] != 0) {
-        func_020070c8((Unk02007048 *) a->mUnk_08, p[b]);
+        func_020070c8((Billboard *) a->mUnk_08, p[b]);
         a->mUnk_3f8 = b;
         return 1;
     }

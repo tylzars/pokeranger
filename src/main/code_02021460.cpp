@@ -11,7 +11,7 @@ void func_02021cac() {
     reg_G3_MTX_POP = 1;
 }
 
-void Unk02022808::func_02021c70() {
+void CaptureLine::func_02021c70() {
     if (mUnk_0004.func_v0() == 0) {
         return;
     }
@@ -21,7 +21,7 @@ void Unk02022808::func_02021c70() {
 
 void func_02021c6c() {}
 
-void func_02021b80(Unk02022808 *a) {
+void func_02021b80(CaptureLine *a) {
     Unk020b63a0 *p;
     s32 i;
     s32 t = a->mUnk_e3c0 != 0;
@@ -42,17 +42,17 @@ void func_02021b80(Unk02022808 *a) {
     reg_G3_TEXPLTT_BASE = func_020b63a0(p) >> 4;
 }
 
-void func_02021b64(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
+void func_02021b64(CaptureLine *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
     func_020218ac(a, b, c, d, e);
 }
 
-void func_02021b40(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
+void func_02021b40(CaptureLine *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
     if (b != 0) {
         func_020218ac(a, b, c, d, e);
     }
 }
 
-void func_020218ac(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
+void func_020218ac(CaptureLine *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
     s32 f = 0xf800;
     s32 g;
     s32 h;
@@ -117,7 +117,7 @@ void func_020218ac(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
     }
 }
 
-void func_02021830(Unk02022808 *a) {
+void func_02021830(CaptureLine *a) {
     func_02021e14(a);
     func_02021b80(a);
     if (a->mUnk_1000 >= 1) {
@@ -129,7 +129,7 @@ void func_02021830(Unk02022808 *a) {
     }
 }
 
-void func_0202173c(Unk02022808 *a) {
+void func_0202173c(CaptureLine *a) {
     s32 i;
     s32 n;
     s32 z = 0;
@@ -162,7 +162,7 @@ static inline Vec3 func_02021460_inline() {
     return u;
 }
 
-s32 func_02021460(Unk02022808 *a, Unk02022808B *b, s32 c) {
+s32 func_02021460(CaptureLine *a, Unk02022808B *b, s32 c) {
     Vec3 v;
     UnkStruct_020346f0 *l[10];
     UnkStruct_020346f0 *p;
@@ -173,7 +173,7 @@ s32 func_02021460(Unk02022808 *a, Unk02022808B *b, s32 c) {
     Unk02022808B *f;
     v = func_02021460_inline();
     n = 0;
-    for (p = ((const Unk02003260F *) data_020f44bc)->mUnk_6f2c->vfunc_10()->mUnk_00; p != 0; p = p->mUnk_490) {
+    for (p = ((const MapMgr *) data_020f44bc)->mUnk_6f2c->vfunc_10()->mUnk_00; p != 0; p = p->mUnk_490) {
         if ((p->mUnk_418 & 16) != 0 && (p->mUnk_2bf & 1) != 0 && p->mUnk_636 == 0 && p->mUnk_639 == 0 &&
             func_020444cc(p) != 0) {
             Vec3 *q = p->vfunc_80();

@@ -4,7 +4,7 @@
 #pragma thumb on
 
 void func_0208f848(Unk0208f830 *a, s32 b) {
-    Unk020295fc *p = a->mUnk_c90;
+    Obj *p = a->mUnk_c90;
     if (p != 0) {
         if (a->mUnk_cc0 != 0) {
             func_02029f5c(p, b);

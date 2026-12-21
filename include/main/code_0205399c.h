@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0205399c {
+class MapBase {
 public:
-    virtual ~UnkStruct_0205399c();
+    virtual ~MapBase();
 };

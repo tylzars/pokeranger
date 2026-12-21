@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void func_02063a3c(Unk02063924 *a) {
+void func_02063a3c(InfoHpGaugePointObj *a) {
     s32 b[4];
     switch (a->mUnk_51) {
         case 0:

@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-class UnkStruct_02002760 {
+class Control {
 public:
-    virtual ~UnkStruct_02002760();
-    UnkStruct_02002760() {
+    virtual ~Control();
+    Control() {
         mUnk_04 = 1;
     }
 

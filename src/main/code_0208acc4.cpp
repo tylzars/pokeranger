@@ -71,7 +71,7 @@ static inline u32 func_0208acc4_inline2(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-s32 UnkStruct_0208b4d8::func_v29(s32 b) {
+s32 MenuMiniMapNormal::func_v29(s32 b) {
     s32 r = 1;
     u16 s;
     u16 t;
@@ -218,7 +218,7 @@ s32 UnkStruct_0208b4d8::func_v29(s32 b) {
     return r;
 }
 
-void UnkStruct_0208b4d8::func_v28() {
+void MenuMiniMapNormal::func_v28() {
     u16 *buf;
     s32 v;
     s32 v2;
@@ -362,7 +362,7 @@ void UnkStruct_0208b4d8::func_v28() {
     func_020b20b0(buf);
 }
 
-void UnkStruct_0208b4d8::func_v26() {
+void MenuMiniMapNormal::func_v26() {
     if (mUnk_59bc != 0) {
         if (func_0202a074(mUnk_59b8) != 0) {
             func_0208ab90();
@@ -371,18 +371,18 @@ void UnkStruct_0208b4d8::func_v26() {
     }
 }
 
-UnkStruct_0208b4d8::~UnkStruct_0208b4d8() {
+MenuMiniMapNormal::~MenuMiniMapNormal() {
     func_0208ab90();
 }
 
-UnkStruct_0208b4d8::UnkStruct_0208b4d8(s32 *a) : UnkStruct_0208bf1c(a), mUnk_59b4(0), mUnk_59b8(0), mUnk_59bc(0) {
+MenuMiniMapNormal::MenuMiniMapNormal(s32 *a) : MenuMiniMapBase(a), mUnk_59b4(0), mUnk_59b8(0), mUnk_59bc(0) {
     mUnk_59a8 = func_0208cb8c(this);
     mUnk_59ac = func_0208cb18(this);
     func_02070798(data_020f4724, 1);
     func_020707e8((Unk020707e8 *) data_020f4724);
 }
 
-void UnkStruct_0208bf1c::func_v10(s32 a) {
+void MenuMiniMapBase::func_v10(s32 a) {
     if (a == 29) {
         func_020707c8(data_020f4724);
         func_0208eb20(
@@ -402,7 +402,7 @@ void UnkStruct_0208bf1c::func_v10(s32 a) {
     }
 }
 
-s32 func_0208b610(UnkStruct_0208bf1c *a, s32 b, s32 c) {
+s32 func_0208b610(MenuMiniMapBase *a, s32 b, s32 c) {
     if (func_0208e8bc(OFFSET_PTR(UnkStruct_0208eebc, a, 0x592c)) != 0) {
         s32 r;
         if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
@@ -423,7 +423,7 @@ s32 func_0208b610(UnkStruct_0208bf1c *a, s32 b, s32 c) {
     return 0;
 }
 
-s32 UnkStruct_0208bf1c::func_v9(s32 a, s32 b) {
+s32 MenuMiniMapBase::func_v9(s32 a, s32 b) {
     u8 r;
     if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
         r = func_0208ea70(OFFSET_PTR(UnkStruct_0208eebc, this, 0x592c), a, b);
@@ -439,7 +439,7 @@ s32 UnkStruct_0208bf1c::func_v9(s32 a, s32 b) {
     return -1;
 }
 
-void func_0208b708(UnkStruct_0208bf1c *a) {
+void func_0208b708(MenuMiniMapBase *a) {
     Unk020b4f84 g;
     FSFile f;
     u8 *p;
@@ -453,12 +453,12 @@ void func_0208b708(UnkStruct_0208bf1c *a) {
     DC_FlushRange(a->mUnk_585c, func_020b4554(&f));
     func_020b5148(&g, a->mUnk_585c, func_020b4554(&f));
     p = func_020b4f84(&g, 0);
-    a->mUnk_58b4[0] = new Unk020295fc(32);
+    a->mUnk_58b4[0] = new Obj(32);
     func_0202a088(a->mUnk_58b4[0], (s32) p, 2, 1);
     func_02029f10(a->mUnk_58b4[0], 62, 88);
     func_0202a148(a->mUnk_58b4[0], 5);
     for (i = 1; i < 30; i++) {
-        a->mUnk_58b4[i] = new Unk020295fc(*a->mUnk_58b4[0]);
+        a->mUnk_58b4[i] = new Obj(*a->mUnk_58b4[0]);
         func_02029ee4(a->mUnk_58b4[i], 2);
     }
     if (func_0208acc4_inline(&f) != 0) {
@@ -466,7 +466,7 @@ void func_0208b708(UnkStruct_0208bf1c *a) {
     }
 }
 
-void func_0208b800(UnkStruct_0208bf1c *a) {
+void func_0208b800(MenuMiniMapBase *a) {
     Unk020b4f84 g;
     FSFile f;
     u8 *p;
@@ -481,11 +481,11 @@ void func_0208b800(UnkStruct_0208bf1c *a) {
     DC_FlushRange(a->mUnk_5858, func_020b4554(&f));
     func_020b5148(&g, a->mUnk_5858, func_020b4554(&f));
     p = func_020b4f84(&g, 0);
-    a->mUnk_5860[0] = new Unk020295fc(32);
+    a->mUnk_5860[0] = new Obj(32);
     func_0202a088(a->mUnk_5860[0], (s32) p, 4, 1);
     func_02029f5c(a->mUnk_5860[0], 1);
     for (i = 1; i < 21; i++) {
-        a->mUnk_5860[i] = new Unk020295fc(*a->mUnk_5860[0]);
+        a->mUnk_5860[i] = new Obj(*a->mUnk_5860[0]);
         func_02029f5c(a->mUnk_5860[i], 1);
     }
     for (i = 0; i < 7; i++) {
@@ -507,13 +507,13 @@ struct Unk0208b920A {
 // non-matching: size: the loop counter in r7 vs r6; the pointer to the member slot at [sp, #4] vs r7;
 // the case values in r6 vs str to [sp, #4]; the slot at sp+8 vs sp+28; 12 bytes smaller; 93 words differ (first
 // +0x2e)
-void func_0208b920(UnkStruct_0208bf1c *a) {
+void func_0208b920(MenuMiniMapBase *a) {
     Unk0208b920A t[74];
     Vec3 u;
     Vec3 *v1;
     Unk02040018E *o;
     s32 d;
-    Unk020295fc **w;
+    Obj **w;
     s32 e;
     UnkStruct_020346f0 *l;
     s32 v2;
@@ -631,11 +631,11 @@ void func_0208b920(UnkStruct_0208bf1c *a) {
     }
 }
 
-s32 UnkStruct_0208bf1c::func_v5() {
+s32 MenuMiniMapBase::func_v5() {
     return func_02020430(this);
 }
 
-void UnkStruct_0208bf1c::func_v4() {
+void MenuMiniMapBase::func_v4() {
     func_0208cca4(this, 0, 1, 10, 0);
     func_02065ccc(data_020f458c, 16);
     mUnk_0014.mUnk_08 = 24;
@@ -643,7 +643,7 @@ void UnkStruct_0208bf1c::func_v4() {
     func_v27();
 }
 
-s32 UnkStruct_0208bf1c::func_v2() {
+s32 MenuMiniMapBase::func_v2() {
     s32 r;
     func_0208ea0c(&mUnk_592c);
     if (mUnk_59b1 != 0) {
@@ -677,9 +677,9 @@ s32 UnkStruct_0208bf1c::func_v2() {
                     mUnk_59b0 = 2;
                     func_v10(29);
                     if (func_02098a3c(data_020f4754, mUnk_59a4) != 0) {
-                        UnkStruct_0209a610 *p = mUnk_59a4;
+                        MessageWindow *p = mUnk_59a4;
                         if (p != 0) {
-                            p->~UnkStruct_0209a610();
+                            p->~MessageWindow();
                             func_020b20cc(p);
                         }
                     }
@@ -728,9 +728,9 @@ s32 UnkStruct_0208bf1c::func_v2() {
                 break;
             case 6:
                 if (func_02098a3c(data_020f4754, mUnk_59a4) != 0) {
-                    UnkStruct_0209a610 *p = mUnk_59a4;
+                    MessageWindow *p = mUnk_59a4;
                     if (p != 0) {
-                        p->~UnkStruct_0209a610();
+                        p->~MessageWindow();
                         func_020b20cc(p);
                     }
                 }

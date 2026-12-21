@@ -20,7 +20,7 @@
 
 #pragma thumb on
 
-void func_ov013_021000f4(UnkStruct_021033d4 *a, s32 b) {
+void func_ov013_021000f4(ModeCommu *a, s32 b) {
     s32 n;
     if (b >= 0 && b < 7) {
         n = b + 0x1039;
@@ -57,7 +57,7 @@ void func_ov013_021000f4(UnkStruct_021033d4 *a, s32 b) {
     }
 }
 
-void func_ov013_020fff18(UnkStruct_021033d4 *a, s32 b, s32 c) {
+void func_ov013_020fff18(ModeCommu *a, s32 b, s32 c) {
     func_02096610(&a->mUnk_61b8, 26, 3, (u32 *) a->pad_1238);
     func_02096468(&a->mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&a->mUnk_61b8, 1, 2, 0);
@@ -79,7 +79,7 @@ void func_ov013_020fff18(UnkStruct_021033d4 *a, s32 b, s32 c) {
     func_020c4bc4(a->mUnk_61b8.mUnk_04, 0x9e0, a->mUnk_61b8.mUnk_08);
 }
 
-void func_ov013_020ffc40(UnkStruct_021033d4 *a, s32 b) {
+void func_ov013_020ffc40(ModeCommu *a, s32 b) {
     func_02096610(&a->mUnk_61b8, 26, 3, (u32 *) a->pad_1238);
     func_02096468(&a->mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&a->mUnk_61b8, 1, 2, 0);
@@ -117,7 +117,7 @@ void func_ov013_020ffc40(UnkStruct_021033d4 *a, s32 b) {
     func_020c4bc4(a->mUnk_61b8.mUnk_04, 0x1ee0, a->mUnk_61b8.mUnk_08);
 }
 
-void func_ov013_020ffaec(UnkStruct_021033d4 *a) {
+void func_ov013_020ffaec(ModeCommu *a) {
     func_02096610(&a->mUnk_61b8, 26, 3, (u32 *) a->pad_1238);
     func_02096468(&a->mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&a->mUnk_61b8, 1, 2, 0);
@@ -130,7 +130,7 @@ void func_ov013_020ffaec(UnkStruct_021033d4 *a) {
     func_020c4bc4(a->mUnk_61b8.mUnk_04, 32, a->mUnk_61b8.mUnk_08);
 }
 
-s32 func_ov013_020ffa98(UnkStruct_021033d4 *a, s32 b, s32 c) {
+s32 func_ov013_020ffa98(ModeCommu *a, s32 b, s32 c) {
     s32 r = -1;
     s32 i;
     if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
@@ -143,7 +143,7 @@ s32 func_ov013_020ffa98(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return r;
 }
 
-s32 func_ov013_020ffa38(UnkStruct_021033d4 *a, s32 b, s32 c) {
+s32 func_ov013_020ffa38(ModeCommu *a, s32 b, s32 c) {
     s32 r = -1;
     s32 i;
     for (i = 0; i < 4; i++) {

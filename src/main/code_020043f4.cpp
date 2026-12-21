@@ -15,13 +15,13 @@
 
 #pragma thumb on
 
-void UnkStruct_0200568c::func_02004718() {
+void Character::func_02004718() {
     mUnk_39c.x = mUnk_384.x + mUnk_3a8;
     mUnk_39c.y = mUnk_384.y + mUnk_3ac;
     mUnk_39c.z = mUnk_384.z + mUnk_3b0;
 }
 
-void UnkStruct_0200568c::func_0200465c() {
+void Character::func_0200465c() {
     mUnk_390 = mUnk_384.x;
     mUnk_394 = mUnk_384.y;
     mUnk_398 = mUnk_384.z;
@@ -36,8 +36,8 @@ void UnkStruct_0200568c::func_0200465c() {
     mUnk_384.z += mUnk_3b4.z;
 }
 
-void UnkStruct_0200568c::func_020045d4() {
-    Unk02007048 *s;
+void Character::func_020045d4() {
+    Billboard *s;
     s32 a;
     u32 b;
     if ((mUnk_418 & 0x400) != 0) {
@@ -48,25 +48,25 @@ void UnkStruct_0200568c::func_020045d4() {
                 func_02003d04((Unk02003260A *) this, a, 0);
             }
         }
-        s = (Unk02007048 *) ((u8 *) this + 8);
+        s = (Billboard *) ((u8 *) this + 8);
         func_01ff8b04(s);
         func_02006c08(this);
     }
 }
 
-void UnkStruct_0200568c::func_020045c0() {
+void Character::func_020045c0() {
     func_0200702c((Unk02007010 *) ((u8 *) this + 8), &mUnk_384);
 }
 
-void UnkStruct_0200568c::func_0200455c() {
+void Character::func_0200455c() {
     if ((mUnk_418 & 0xe000) == 0) {
         func_020071f8((Unk020071f8 *) ((u8 *) this + 8), 0, 0, 3, 0, mUnk_41f, 0);
         func_02006fc8((Unk02006fc8 *) ((u8 *) this + 8), 0x7fff);
-        func_02007484((Unk02007354 *) ((u8 *) this + 8), vfunc_08()->z, 3);
+        func_02007484((ZSort *) ((u8 *) this + 8), vfunc_08()->z, 3);
     }
 }
 
-s32 func_0200446c(UnkStruct_0200568c *a) {
+s32 func_0200446c(Character *a) {
     u32 f = a->mUnk_418;
     s32 k;
     if ((f & 0x80) != 0) {
@@ -103,7 +103,7 @@ s32 func_0200446c(UnkStruct_0200568c *a) {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_020043f4(Vec3 *a, s32 b) {
+s32 Character::func_020043f4(Vec3 *a, s32 b) {
     Vec3 v;
     Vec3 p;
     Vec3 q;

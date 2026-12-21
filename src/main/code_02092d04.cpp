@@ -47,7 +47,7 @@ void Unk02092d04::vfunc_43() {
     func_020935ec(this);
     if (mUnk_50c == 1) {
         if ((mUnk_418 & 3) == 0) {
-            func_02004388((UnkStruct_0200568c *) this);
+            func_02004388((Character *) this);
             return;
         }
     }

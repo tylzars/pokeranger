@@ -251,7 +251,7 @@ s32 func_0209f708(UnkStruct_020a2fb4 *a, s32 b) {
         if (p != 0) {
             p->mUnk_418 &= 0xfffffc1f;
             p->mUnk_418 |= 0x100;
-            UnkStruct_0209a610 *r4 = a->mUnk_190;
+            MessageWindow *r4 = a->mUnk_190;
             if (r4 != 0) {
                 delete r4;
             }
@@ -266,7 +266,7 @@ s32 func_0209f708(UnkStruct_020a2fb4 *a, s32 b) {
                 a->mUnk_19c = 0;
             }
             if (a->mUnk_194 == 0) {
-                UnkStruct_0209a610 *t = a->mUnk_190;
+                MessageWindow *t = a->mUnk_190;
                 t->mUnk_51 = 2;
                 t->mUnk_52 = 1;
             }

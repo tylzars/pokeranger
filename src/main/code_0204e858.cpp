@@ -9,7 +9,7 @@
 
 #pragma thumb off
 
-int UnkStruct_02049e1c::func_0204e858() {
+int MapSnatch::func_0204e858() {
     UnkStruct_020346f0 *p = vfunc_10()->mUnk_00;
     while (p != NULL) {
         if (p->mUnk_4a0 != 3) {
@@ -22,15 +22,15 @@ int UnkStruct_02049e1c::func_0204e858() {
     return 1;
 }
 
-int UnkStruct_02049e1c::func_0204e8bc() {
+int MapSnatch::func_0204e8bc() {
     return func_0202c794((Unk020346f0C *) &mUnk_1924);
 }
 
-void UnkStruct_02049e1c::func_0204e8d4() {
-    UnkStruct_020519cc::vfunc_9();
+void MapSnatch::func_0204e8d4() {
+    Map::vfunc_9();
 }
 
-void UnkStruct_02049e1c::func_0204e8e0() {
+void MapSnatch::func_0204e8e0() {
     mUnk_19f8.x = mUnk_0324 << 12;
     mUnk_19f8.y = 0;
     mUnk_19f8.z = 0x78000;

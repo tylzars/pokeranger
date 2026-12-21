@@ -152,9 +152,9 @@ void func_0206cf8c(Unk020655e0B *a) {
         }
     }
     if (a->mUnk_2f4_0 > a->mUnk_2f0_0) {
-        func_020669d0((UnkStruct_02066b4c *) a, a->mUnk_2f0_0);
+        func_020669d0((EffectBase *) a, a->mUnk_2f0_0);
     } else {
-        func_020669d0((UnkStruct_02066b4c *) a, a->mUnk_2f4_0);
+        func_020669d0((EffectBase *) a, a->mUnk_2f4_0);
     }
 }
 

@@ -15,7 +15,7 @@
 
 #pragma thumb on
 
-void func_0208e160(Unk0208fc40 *a, s32 b) {
+void func_0208e160(TouchObj *a, s32 b) {
     func_0202a148(a, b);
     if (a->mUnk_80 != 0) {
         func_0202a148(a->mUnk_80, b + 1);

@@ -60,7 +60,7 @@ static inline u32 func_ov013_02102fd0_inline(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-void func_ov013_02102fd0(UnkStruct_021033d4 *a, u32 b) {
+void func_ov013_02102fd0(ModeCommu *a, u32 b) {
     Unk020b4f84 u;
     FSFile f;
     func_020b5124(&u);
@@ -85,7 +85,7 @@ void func_ov013_02102fd0(UnkStruct_021033d4 *a, u32 b) {
     }
 }
 
-void UnkStruct_021033d4::func_v119() {
+void ModeCommu::func_v119() {
     if (mUnk_00ac.func_v0() != 0) {
         if (mUnk_bc34 != 0) {
             func_ov013_02104b64(mUnk_bc34);
@@ -101,7 +101,7 @@ void UnkStruct_021033d4::func_v119() {
     }
 }
 
-UnkStruct_0201e8d0B *UnkStruct_021033d4::func_v118() {
+UnkStruct_0201e8d0B *ModeCommu::func_v118() {
     UnkStruct_0201e8d0B *r = 0;
     u16 c;
     u16 b;
@@ -195,11 +195,11 @@ UnkStruct_0201e8d0B *UnkStruct_021033d4::func_v118() {
     return r;
 }
 
-inline UnkStruct_02104588::~UnkStruct_02104588() {}
+inline ModeCommuInit::~ModeCommuInit() {}
 
-UnkStruct_021033d4::~UnkStruct_021033d4() {
-    Unk0208fc40 *p;
-    Unk020295fc *q;
+ModeCommu::~ModeCommu() {
+    TouchObj *p;
+    Obj *q;
     Unk020519ccH *r;
     s32 i;
     if (func_02098a3c(data_020f4754, mUnk_627c) != 0) {

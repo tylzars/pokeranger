@@ -47,7 +47,7 @@
 
 enum Unk020fdeb4A { Unk020fdeb4A_0 };
 
-static inline Unk0205f2c4J func_ov002_020fdeb4_inline(Vec3 *q, UnkStruct_02049e1c *o) {
+static inline Unk0205f2c4J func_ov002_020fdeb4_inline(Vec3 *q, MapSnatch *o) {
     Unk0205f2c4J w;
     Unk020fdeb4A y = (Unk020fdeb4A) (((q->z - o->mUnk_1a10.z - o->mUnk_19ec.z) >> 9) -
                                      ((q->y - o->mUnk_1a10.y - o->mUnk_19ec.y) >> 9));
@@ -89,7 +89,7 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
         Unk020519ccC *p = &mUnk_1cC->mUnk_0374;
         if (mUnk_08 == 0) {
             Vec3 *q = func_020077c8(&mUnk_5f8B);
-            UnkStruct_02049e1c *o = mUnk_1cC;
+            MapSnatch *o = mUnk_1cC;
             Unk0205f2c4J v = func_ov002_020fdeb4_inline(q, o);
             func_0205f4e0(p, &v);
             mUnk_08++;
@@ -150,7 +150,7 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
     return 1;
 }
 
-void func_ov002_020fe204(UnkStruct_02049e1c *a) {
+void func_ov002_020fe204(MapSnatch *a) {
     UnkStruct_020346f0 *p = a->vfunc_10()->mUnk_00;
     while (p != 0) {
         if (p->vfunc_99() == 255) {
@@ -160,7 +160,7 @@ void func_ov002_020fe204(UnkStruct_02049e1c *a) {
     }
 }
 
-void func_ov002_020fe244(UnkStruct_02049e1c *a) {
+void func_ov002_020fe244(MapSnatch *a) {
     UnkStruct_020346f0 *p = a->vfunc_10()->mUnk_00;
     while (p != 0) {
         if (p->vfunc_99() == 255) {
@@ -172,7 +172,7 @@ void func_ov002_020fe244(UnkStruct_02049e1c *a) {
 
 // non-matching: frame, pool, regs, order: the parameter copy at +0x6 in r6 vs r7; the first call result at +0x2c in r7
 // vs r6; the locals at sp+120, 132, 24, 36 and 48 vs sp+96, 108, 120, 132 and 24; 43 words differ
-s32 Unk020fb90c::func_ov002_020fe284(s32 a, UnkStruct_02049e1c *b) {
+s32 Unk020fb90c::func_ov002_020fe284(s32 a, MapSnatch *b) {
     if (mUnk_a4B != 0) {
         UnkStruct_02007bc4 *r6 = func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_0c], 0);
         if (r6 == 0) {
@@ -338,7 +338,7 @@ s32 Unk020fb90c::func_ov002_020fe5d4() {
 s32 Unk020fb90c::func_ov002_020fe5dc() {
     if (mUnk_12 != 0) {
         func_0204ff28(mUnk_1cC, 0x7fff, 10);
-        UnkStruct_02049e1c *p = mUnk_1cC;
+        MapSnatch *p = mUnk_1cC;
         p->mUnk_1a1c = 1;
         p->mUnk_1a20 = 10;
     }
@@ -400,7 +400,7 @@ s32 Unk020fb90c::func_ov002_020fe710(s32 a, Unk02003260A *b) {
 }
 
 s32 Unk020fb90c::func_ov002_020fe738() {
-    UnkStruct_02049e1c *p = mUnk_1cC;
+    MapSnatch *p = mUnk_1cC;
     if (p != 0) {
         if (p->mUnk_1a2b != 0 && mUnk_608 != 0) {
             return 1;
@@ -575,10 +575,10 @@ s32 Unk020fb90c::func_ov002_020feac0(s32 a, s32 b) {
                 return 0;
             }
         }
-        UnkStruct_020519cc *r4 = 0;
+        Map *r4 = 0;
         s32 i;
         for (i = 0; i < 4; i++) {
-            UnkStruct_020519cc *t = (UnkStruct_020519cc *) data_020f44bc->mUnk_6f1c[i];
+            Map *t = (Map *) data_020f44bc->mUnk_6f1c[i];
             if (t != 0 && a == t->mUnk_04) {
                 r4 = t;
                 break;

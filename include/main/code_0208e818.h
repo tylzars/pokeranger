@@ -14,7 +14,7 @@ public:
     }
 
     /* 000 */ u8 mUnk_00[0xe00];
-    /* e00 */ Unk020295fc mUnk_0e00;
+    /* e00 */ Obj mUnk_0e00;
     /* e4c */ s32 mUnk_0e4c;
     /* e50 */ u16 mUnk_0e50;
     /* e52 */ u16 mUnk_0e52;

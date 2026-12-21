@@ -6,8 +6,8 @@
 
 #pragma thumb off
 
-void func_0202a088(Unk020295fc *a, s32 b, u32 c, s32 d) {
-    Unk020295fc **e;
+void func_0202a088(Obj *a, s32 b, u32 c, s32 d) {
+    Obj **e;
 
     if (a->mUnk_1c == 0) {
         func_0202a938(a);

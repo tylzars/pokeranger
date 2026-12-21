@@ -22,7 +22,7 @@ static inline Vec3 func_02044948_inline(UnkStruct_020f44bc_2 *q, s32 *l) {
 }
 
 int func_02044948(Vec3 *a) {
-    Unk02003260F *p = data_020f44bc;
+    MapMgr *p = data_020f44bc;
     UnkStruct_020f44bc_2 *q = p->mUnk_6f2c;
     s32 l[2];
     Vec3 w;
@@ -37,7 +37,7 @@ int func_02044948(Vec3 *a) {
 }
 
 int func_020449f4(Vec3 *a) {
-    Unk02003260F *p = data_020f44bc;
+    MapMgr *p = data_020f44bc;
     UnkStruct_020f44bc_2 *q = p->mUnk_6f2c;
     s32 l[2];
     Vec3 w;

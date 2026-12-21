@@ -77,7 +77,7 @@ void func_ov002_020fc814(Unk020fb90c *a) {
             } else if (a->mUnk_4df != 0) {
                 a->mUnk_4df--;
                 if (a->mUnk_4df == 0) {
-                    UnkStruct_0209a610 *w;
+                    MessageWindow *w;
                     w = func_0209ac38(3, 0x012e0043, func_020076f8(&a->mUnk_48c[0].mUnk_00), 0, 0, 0);
                     w->mUnk_f4 = 0;
                     w->mUnk_f6 = 0;
@@ -135,7 +135,7 @@ void func_ov002_020fc814(Unk020fb90c *a) {
                         g = 0;
                     }
                     func_ov002_020fdcb4(a, g, e);
-                    func_0204fa44((UnkStruct_020519cc *) a->mUnk_1c, 1, 0);
+                    func_0204fa44((Map *) a->mUnk_1c, 1, 0);
                     if (func_02007818(&a->mUnk_454) != 0) {
                         e = a->mUnk_454.mUnk_00;
                     } else {
@@ -164,7 +164,7 @@ void func_ov002_020fc814(Unk020fb90c *a) {
                         g = 0;
                     }
                     func_ov002_020fdc80(a, g, e);
-                    func_0204fa44((UnkStruct_020519cc *) a->mUnk_1c, 1, 0);
+                    func_0204fa44((Map *) a->mUnk_1c, 1, 0);
                     if (func_02007818(&a->mUnk_454) != 0) {
                         e = a->mUnk_454.mUnk_00;
                     } else {
@@ -197,7 +197,7 @@ void func_ov002_020fc814(Unk020fb90c *a) {
                         x = 0;
                     }
                     func_02002e6c(data_020f1884, x);
-                    func_0204fa44((UnkStruct_020519cc *) a->mUnk_1c, 1, 0);
+                    func_0204fa44((Map *) a->mUnk_1c, 1, 0);
                     if (func_02007818(&a->mUnk_454) != 0) {
                         x = a->mUnk_454.mUnk_00;
                     } else {
@@ -316,7 +316,7 @@ void func_ov002_020fc814(Unk020fb90c *a) {
     }
     if (a->mUnk_4d4 == 7) {
         if (a->mUnk_4e0 == 0 || func_0209ac08(5) == 0) {
-            func_0204fa44((UnkStruct_020519cc *) a->mUnk_1c, 0, 0);
+            func_0204fa44((Map *) a->mUnk_1c, 0, 0);
             func_ov002_020fc014(a, 0, 0, 0, 0, 0);
             a->mUnk_1c->mUnk_3b5 = 0;
             if (a->mUnk_4de != 0) {
@@ -365,7 +365,7 @@ void func_ov002_020fc814(Unk020fb90c *a) {
         a->mUnk_4d4 = 17;
     }
     if (a->mUnk_4d4 == 13 && func_ov002_02108aac(a->mUnk_0c) != 0) {
-        func_ov002_020fdb90(a->mUnk_4d8, (UnkStruct_0200568c *) func_02017b34(&data_020f18ac->mUnk_60dc[a->mUnk_0c]));
+        func_ov002_020fdb90(a->mUnk_4d8, (Character *) func_02017b34(&data_020f18ac->mUnk_60dc[a->mUnk_0c]));
         a->mUnk_4d4 = 14;
     }
     if (a->mUnk_4d4 == 17 && func_02007738(&a->mUnk_44c) != 0 && func_ov002_02108aac(a->mUnk_0c) != 0) {
@@ -387,7 +387,7 @@ void func_ov002_020fc814(Unk020fb90c *a) {
     }
     if (a->mUnk_4d4 == 14 && func_ov002_020fdb88(a->mUnk_4d8) != 0) {
         a->mUnk_574 = func_ov002_020fdbd0((Unk02040018E *) a->mUnk_1c, func_020077c8(&a->mUnk_454));
-        func_ov002_020fdb80(a->mUnk_4d8, (UnkStruct_0200568c *) func_02017b34(&data_020f18ac->mUnk_60dc[a->mUnk_0c]));
+        func_ov002_020fdb80(a->mUnk_4d8, (Character *) func_02017b34(&data_020f18ac->mUnk_60dc[a->mUnk_0c]));
         ((UnkStruct_020fb560 *) &a->mUnk_4f4[0])
             ->func_ov002_020fb6f8(func_02017b34(&data_020f18ac->mUnk_60dc[a->mUnk_0c]), &a->mUnk_574, 0);
         a->mUnk_4d4 = 15;
@@ -410,7 +410,7 @@ void func_ov002_020fc814(Unk020fb90c *a) {
                 q->mUnk_60c = 0;
             }
             func_0201665c(&data_020f18ac->mUnk_60dc[a->mUnk_0c]);
-            func_0204fa44((UnkStruct_020519cc *) a->mUnk_1c, 0, 0);
+            func_0204fa44((Map *) a->mUnk_1c, 0, 0);
             func_ov002_020fc014(a, 0, 0, 0, 0, 0);
             a->mUnk_1c->mUnk_3b5 = 0;
             if (a->mUnk_4de != 0) {
@@ -450,7 +450,7 @@ void func_ov002_020fc814(Unk020fb90c *a) {
                 q->mUnk_60c = 0;
             }
             func_0201665c(&data_020f18ac->mUnk_60dc[a->mUnk_0c]);
-            func_0204fa44((UnkStruct_020519cc *) a->mUnk_1c, 0, 0);
+            func_0204fa44((Map *) a->mUnk_1c, 0, 0);
             func_ov002_020fc014(a, 0, 0, 0, 0, 0);
             a->mUnk_1c->mUnk_3b5 = 0;
             if (a->mUnk_4de != 0) {
@@ -573,7 +573,7 @@ void func_ov002_020fc814(Unk020fb90c *a) {
     if (a->mUnk_4d4 == 10) {
         func_02007830(&a->mUnk_00->mUnk_b990, 0);
         func_ov002_02106ea4(a->mUnk_00, 0);
-        func_0204fa44((UnkStruct_020519cc *) a->mUnk_1c, 0, 0);
+        func_0204fa44((Map *) a->mUnk_1c, 0, 0);
         func_ov002_020fc014(a, 0, 0, 0, 0, 0);
         a->mUnk_1c->mUnk_3b5 = 0;
         if (a->mUnk_1c->mUnk_1ae0 != 0) {

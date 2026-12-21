@@ -108,9 +108,9 @@ void UnkStruct_020fdb7c::func_ov000_020fca74(s32 a) {
     mUnk_14 = a;
 }
 
-UnkStruct_020fb98c::~UnkStruct_020fb98c() {}
+ModeTitleMsgWindow::~ModeTitleMsgWindow() {}
 
-inline UnkStruct_020fc7f8::~UnkStruct_020fc7f8() {}
+inline ModeTitleInit::~ModeTitleInit() {}
 
 s32 UnkStruct_021017fc::func_ov000_020fc9e4(s32 a, s32 b) {
     if (mUnk_109 == 0) {
@@ -127,7 +127,7 @@ void func_ov000_020fc9cc() {
     *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
 }
 
-UnkStruct_020fc7f8::UnkStruct_020fc7f8() {
+ModeTitleInit::ModeTitleInit() {
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x20, -16);
     func_0201ef40(OFFSET_PTR(Unk0201f034, this, 8));
     func_0201f0b4(OFFSET_PTR(Unk0201f034, this, 8), 3);
@@ -161,9 +161,9 @@ UnkStruct_020fc7f8::UnkStruct_020fc7f8() {
     func_020b1074(1, func_ov000_020fc9cc);
 }
 
-inline UnkStruct_0202b5b0::~UnkStruct_0202b5b0() {}
+inline BgMgrBase::~BgMgrBase() {}
 
-inline UnkStruct_0202b57c::~UnkStruct_0202b57c() {
+inline BgMgr::~BgMgr() {
     data_020f3988 = 0;
 }
 
@@ -183,7 +183,7 @@ inline UnkStruct_0200103c::~UnkStruct_0200103c() {
 
 inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
 
-UnkStruct_020fc400::UnkStruct_020fc400() : mUnk_15c(0x20000), mUnk_194(0), mUnk_198(-1), mUnk_19c(0) {
+ModeTitle::ModeTitle() : mUnk_15c(0x20000), mUnk_194(0), mUnk_198(-1), mUnk_19c(0) {
     func_ov000_020fc298(30, 1);
     func_0201e754(&data_020f18c8->mUnk_08);
     func_0201e590(&data_020f18c8->mUnk_08, 3);
@@ -194,7 +194,7 @@ UnkStruct_020fc400::UnkStruct_020fc400() : mUnk_15c(0x20000), mUnk_194(0), mUnk_
     data_ov000_02101ec0 = this;
 }
 
-UnkStruct_020fc400::~UnkStruct_020fc400() {
+ModeTitle::~ModeTitle() {
     func_020b1074(1, 0);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2S_DB_BLDCNT = 0;

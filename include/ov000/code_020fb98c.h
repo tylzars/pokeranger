@@ -11,22 +11,22 @@
 extern Unk0209a610B data_ov000_02100fac;
 extern Unk0209a610B data_ov000_02100fb8;
 
-class UnkStruct_020fb98c : public UnkStruct_0209a610 {
+class ModeTitleMsgWindow : public MessageWindow {
 public:
-    UnkStruct_020fb98c(Unk0209a3a8 *a, u8 b, u8 c) : UnkStruct_0209a610(a) {
+    ModeTitleMsgWindow(Unk0209a3a8 *a, u8 b, u8 c) : MessageWindow(a) {
         mUnk_108 = b;
         mUnk_109 = c;
     }
-    virtual ~UnkStruct_020fb98c();
+    virtual ~ModeTitleMsgWindow();
 
     /* 108 */ u8 mUnk_108;
     /* 109 */ u8 mUnk_109;
 };
 
-class UnkStruct_020fb9a8 : public UnkStruct_02071058 {
+class MenuFileSelect : public MenuBase {
 public:
-    UnkStruct_020fb9a8(const Unk020737c8D &a, s32 b);
-    virtual ~UnkStruct_020fb9a8();
+    MenuFileSelect(const Unk020737c8D &a, s32 b);
+    virtual ~MenuFileSelect();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -70,13 +70,13 @@ public:
     /* 0fe8 */ u8 mUnk_0fe8[0x800];
     /* 17e8 */ void *mUnk_17e8;
     /* 17ec */ void *mUnk_17ec;
-    /* 17f0 */ Unk0202c330 mUnk_17f0;
-    /* 1818 */ Unk0202c330 mUnk_1818;
+    /* 17f0 */ Bg mUnk_17f0;
+    /* 1818 */ Bg mUnk_1818;
     /* 1840 */ void *mUnk_1840;
     /* 1844 */ Unk020b5214B **mUnk_1844;
     /* 1848 */ Unk020b5214B **mUnk_1848;
-    /* 184c */ UnkStruct_020fb98c *mUnk_184c[4];
-    /* 185c */ UnkStruct_0209a610 *mUnk_185c;
+    /* 184c */ ModeTitleMsgWindow *mUnk_184c[4];
+    /* 185c */ MessageWindow *mUnk_185c;
     /* 1860 */ UnkStruct_0208eebc mUnk_1860;
     /* 18d0 */ u8 pad_18d0[0x2610];
     /* 3ee0 */ u32 mUnk_3ee0;
@@ -89,11 +89,11 @@ public:
     /* 6fc0 */ void *mUnk_6fc0;
     /* 6fc4 */ void *mUnk_6fc4;
     /* 6fc8 */ void *mUnk_6fc8;
-    /* 6fcc */ Unk020295fc *mUnk_6fcc[10];
-    /* 6ff4 */ Unk020295fc *mUnk_6ff4;
-    /* 6ff8 */ Unk020295fc *mUnk_6ff8;
-    /* 6ffc */ Unk020295fc *mUnk_6ffc;
-    /* 7000 */ Unk020295fc *mUnk_7000;
+    /* 6fcc */ Obj *mUnk_6fcc[10];
+    /* 6ff4 */ Obj *mUnk_6ff4;
+    /* 6ff8 */ Obj *mUnk_6ff8;
+    /* 6ffc */ Obj *mUnk_6ffc;
+    /* 7000 */ Obj *mUnk_7000;
     /* 7004 */ u16 mUnk_7004;
     /* 7006 */ u16 mUnk_7006;
     /* 7008 */ u8 mUnk_7008;

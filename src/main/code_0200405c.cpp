@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-void func_02004150(UnkStruct_0200568c *a, s32 b) {
+void func_02004150(Character *a, s32 b) {
     s32 c;
     if ((a->mUnk_418 & 0xe000) != 0) {
         c = 1;
@@ -41,7 +41,7 @@ void func_02004150(UnkStruct_0200568c *a, s32 b) {
     func_02004238(a);
 }
 
-void func_0200411c(UnkStruct_0200568c *a, s32 b) {
+void func_0200411c(Character *a, s32 b) {
     if (b != 0) {
         a->mUnk_418 |= 0x8000;
     } else {
@@ -53,7 +53,7 @@ void func_0200411c(UnkStruct_0200568c *a, s32 b) {
 // non-matching: frame, order: the first branch stores q at [sp, #0] and [sp, #4] vs [sp, #16], [sp, #20], [sp, #0] and
 // [sp, #4]; the second branch stores the call result at [sp, #16] and copies to [sp, #8] vs the call result at [sp, #8]
 // with no copy; 9 words differ (first +0x20)
-s32 func_0200405c(UnkStruct_0200568c *a) {
+s32 func_0200405c(Character *a) {
     Unk02040018F p;
     Unk02040018F q;
     s32 b;

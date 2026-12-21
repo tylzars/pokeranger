@@ -32,12 +32,12 @@ static inline u32 func_ov013_02102570_inline(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-void func_ov013_02102570(UnkStruct_021033d4 *a) {
+void func_ov013_02102570(ModeCommu *a) {
     Unk020b4f84 u;
     FSFile f;
-    Unk0208fc40 *p;
-    Unk020295fc *q;
-    UnkStruct_ov013_020fa3a0 *r;
+    TouchObj *p;
+    Obj *q;
+    CommuAntennaObj *r;
     s32 t;
     s32 i;
     func_020b5124(&u);
@@ -60,7 +60,7 @@ void func_ov013_02102570(UnkStruct_021033d4 *a) {
     DC_FlushRange(a->mUnk_b5b4, 4);
     func_020b5148(&u, a->mUnk_b5b4, func_020b4554(&f));
     t = (s32) func_020b4f84(&u, 0);
-    p = (Unk0208fc40 *) func_020b2118(0xa4);
+    p = (TouchObj *) func_020b2118(0xa4);
     if (p != 0) {
         func_0208e698(p, 0x800);
         p->mUnk_80 = 0;
@@ -74,7 +74,7 @@ void func_ov013_02102570(UnkStruct_021033d4 *a) {
     a->func_ov013_02101878(0x00d50015);
     a->mUnk_b648.func_v0();
     for (i = 0; i < 5; i++) {
-        q = new Unk020295fc(*a->mUnk_b648.mUnk_20[0]);
+        q = new Obj(*a->mUnk_b648.mUnk_20[0]);
         a->mUnk_b604[i] = q;
         func_0202a148(a->mUnk_b604[i], 2);
         func_02029ee4(a->mUnk_b604[i], 2);
@@ -86,7 +86,7 @@ void func_ov013_02102570(UnkStruct_021033d4 *a) {
     DC_FlushRange(a->mUnk_b5cc, func_020b4554(&f));
     func_020b5148(&u, a->mUnk_b5cc, func_020b4554(&f));
     t = (s32) func_020b4f84(&u, 0);
-    a->mUnk_b620 = new Unk020295fc(0);
+    a->mUnk_b620 = new Obj(0);
     func_0202a088(a->mUnk_b620, t, 1, 1);
     func_0202a148(a->mUnk_b620, 0);
     func_02029ee4(a->mUnk_b620, 2);
@@ -97,13 +97,13 @@ void func_ov013_02102570(UnkStruct_021033d4 *a) {
     DC_FlushRange(a->mUnk_b5c8, func_020b4554(&f));
     func_020b5148(&u, a->mUnk_b5c8, func_020b4554(&f));
     t = (s32) func_020b4f84(&u, 0);
-    r = new UnkStruct_ov013_020fa3a0(32);
+    r = new CommuAntennaObj(32);
     a->mUnk_b618 = r;
     func_0202a088(a->mUnk_b618, t, 1, 1);
     func_0202a148(a->mUnk_b618, 0);
     func_02029ee4(a->mUnk_b618, 0);
     func_02029f10(a->mUnk_b618, 0, 0xe0);
-    r = new UnkStruct_ov013_020fa3a0(0);
+    r = new CommuAntennaObj(0);
     a->mUnk_b61c = r;
     func_0202a088(a->mUnk_b61c, t, 1, 1);
     func_0202a148(a->mUnk_b61c, 0);
@@ -115,14 +115,14 @@ void func_ov013_02102570(UnkStruct_021033d4 *a) {
     }
 }
 
-void func_ov013_02102964(UnkStruct_021033d4 *a, s32 b) {
+void func_ov013_02102964(ModeCommu *a, s32 b) {
     func_020b6674(data_020f5008, 0x67, (s32) a->mUnk_b538 + (b << 5),
                   (*func_0202b678((Unk0202ba08 *) &a->mUnk_b494))->mUnk_00, 0x20);
     func_020b6674(data_020f5008, 0x67, (s32) a->mUnk_b53c + ((b + 2) << 5),
                   (*func_0202b678((Unk0202ba08 *) &a->mUnk_b4bc))->mUnk_00 + 0x40, 0x20);
 }
 
-void func_ov013_021029d0(UnkStruct_021033d4 *a) {
+void func_ov013_021029d0(ModeCommu *a) {
     Unk020b4f84 u;
     FSFile f;
     void *p;
@@ -159,7 +159,7 @@ void func_ov013_021029d0(UnkStruct_021033d4 *a) {
     }
 }
 
-void func_ov013_02102af8(UnkStruct_021033d4 *a) {
+void func_ov013_02102af8(ModeCommu *a) {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *p;

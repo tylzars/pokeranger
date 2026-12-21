@@ -14,8 +14,8 @@ void func_ov009_020fa4fc() {
     reg_G3_END_VTXS = 0;
 }
 
-UnkStruct_020fb614::~UnkStruct_020fb614() {
+Saving::~Saving() {
     data_020f18c8->vfunc_85(0);
 }
 
-UnkStruct_020fb628::~UnkStruct_020fb628() {}
+SaveDialog::~SaveDialog() {}

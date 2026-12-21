@@ -9,14 +9,14 @@
 void func_02098a58(Unk020f4754 *a, s32 b) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        UnkStruct_0209a610 *c = a->mUnk_34[i];
+        MessageWindow *c = a->mUnk_34[i];
         if (c != 0 && b == c->mUnk_4e) {
             c->mUnk_4d |= 0x40;
         }
     }
 }
 
-s32 func_02098a3c(Unk020f4754 *a, UnkStruct_0209a610 *b) {
+s32 func_02098a3c(Unk020f4754 *a, MessageWindow *b) {
     s32 i;
     for (i = 0; i < 8; i++) {
         if (a->mUnk_34[i] == b) {

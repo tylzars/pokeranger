@@ -4,7 +4,7 @@
 #include "main/code_02007048.h"
 
 struct Unk0200783c {
-    /* 0x00 */ Unk02007048 *mUnk_00;
+    /* 0x00 */ Billboard *mUnk_00;
     /* 0x04 */ u8 pad_04[6];
     /* 0x0a */ s16 mUnk_0a;
     /* 0x0c */ s16 mUnk_0c;

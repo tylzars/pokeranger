@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02079d88.h"
 
-s32 func_0207efd0(UnkStruct_020837b4 *a, u16 b, u16 c);
+s32 func_0207efd0(MenuPokemonBase *a, u16 b, u16 c);
 
 extern u8 data_020eb278[];
 extern u8 data_020eb290[];

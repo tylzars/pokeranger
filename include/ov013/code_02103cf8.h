@@ -21,12 +21,12 @@
 #include "main/code_020b7ac8.h"
 
 struct Unk0202ba08B;
-class Unk0208fc40;
+class TouchObj;
 class UnkStruct_0208ddd4;
 class UnkStruct_0208e818;
 
 struct Unk020fa500B;
-class UnkStruct_ov013_020fa3a0;
+class CommuAntennaObj;
 
 struct Unk02007340B {
     Unk02007340B() {
@@ -96,14 +96,14 @@ public:
     virtual void func_v1();
 };
 
-class UnkStruct_021033d4 : public UnkStruct_02104588 {
+class ModeCommu : public ModeCommuInit {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
-    UnkStruct_021033d4();
-    virtual ~UnkStruct_021033d4();
-    virtual UnkStruct_0201e8d0B * func_v118();
+    ModeCommu();
+    virtual ~ModeCommu();
+    virtual UnkStruct_0201e8d0B *func_v118();
     virtual void func_v119();
     void func_ov013_020fa420(s32 a, s32 b);
     void func_ov013_020fa500(Unk020fa500B *a);
@@ -138,7 +138,7 @@ public:
     void func_ov013_02102ee8(const u8 *a, s16 b, s32 c);
 
     /* 0034 */ UnkStruct_02064648 mUnk_0034;
-    /* 003c */ UnkStruct_0202b57c mUnk_003c;
+    /* 003c */ BgMgr mUnk_003c;
     /* 008c */ UnkStruct_020b7ac8 mUnk_008c;
     /* 009c */ UnkStruct_020b7ac8 mUnk_009c;
     /* 00ac */ UnkStruct_020b4d5cB mUnk_00ac;
@@ -156,7 +156,7 @@ public:
     /* 61dc */ Unk020f4fd0B mUnk_61dc;
     /* 61e0 */ UnkStruct_02097f74 mUnk_61e0;
     /* 6210 */ Unk020f4754B mUnk_6210;
-    /* 627c */ UnkStruct_0209a610 *mUnk_627c;
+    /* 627c */ MessageWindow *mUnk_627c;
     /* 6280 */ u16 mUnk_6280[5][12];
     /* 62f8 */ u8 pad_62f8[0x108];
     /* 6400 */ u8 mUnk_6400[0x1000];
@@ -174,13 +174,13 @@ public:
     /* b410 */ void *mUnk_b410;
     /* b414 */ void *mUnk_b414;
     /* b418 */ void *mUnk_b418;
-    /* b41c */ Unk0202c330 mUnk_b41c;
-    /* b444 */ Unk0202c330 mUnk_b444;
-    /* b46c */ Unk0202c330 mUnk_b46c;
-    /* b494 */ Unk0202c330 mUnk_b494;
-    /* b4bc */ Unk0202c330 mUnk_b4bc;
-    /* b4e4 */ Unk0202c330 mUnk_b4e4;
-    /* b50c */ Unk0202c330 mUnk_b50c;
+    /* b41c */ Bg mUnk_b41c;
+    /* b444 */ Bg mUnk_b444;
+    /* b46c */ Bg mUnk_b46c;
+    /* b494 */ Bg mUnk_b494;
+    /* b4bc */ Bg mUnk_b4bc;
+    /* b4e4 */ Bg mUnk_b4e4;
+    /* b50c */ Bg mUnk_b50c;
     /* b534 */ Unk0202ba08B *mUnk_b534;
     /* b538 */ void *mUnk_b538;
     /* b53c */ void *mUnk_b53c;
@@ -195,17 +195,17 @@ public:
     /* b5cc */ void *mUnk_b5cc;
     /* b5d0 */ void *mUnk_b5d0;
     /* b5d4 */ void *mUnk_b5d4;
-    /* b5d8 */ Unk0208fc40 *mUnk_b5d8[3];
-    /* b5e4 */ Unk0208fc40 *mUnk_b5e4[5];
-    /* b5f8 */ Unk0208fc40 *mUnk_b5f8;
-    /* b5fc */ Unk0208fc40 *mUnk_b5fc;
-    /* b600 */ Unk0208fc40 *mUnk_b600;
-    /* b604 */ Unk020295fc *mUnk_b604[5];
-    /* b618 */ UnkStruct_ov013_020fa3a0 *mUnk_b618;
-    /* b61c */ UnkStruct_ov013_020fa3a0 *mUnk_b61c;
-    /* b620 */ Unk020295fc *mUnk_b620;
-    /* b624 */ Unk020295fc *mUnk_b624;
-    /* b628 */ Unk020295fc *mUnk_b628;
+    /* b5d8 */ TouchObj *mUnk_b5d8[3];
+    /* b5e4 */ TouchObj *mUnk_b5e4[5];
+    /* b5f8 */ TouchObj *mUnk_b5f8;
+    /* b5fc */ TouchObj *mUnk_b5fc;
+    /* b600 */ TouchObj *mUnk_b600;
+    /* b604 */ Obj *mUnk_b604[5];
+    /* b618 */ CommuAntennaObj *mUnk_b618;
+    /* b61c */ CommuAntennaObj *mUnk_b61c;
+    /* b620 */ Obj *mUnk_b620;
+    /* b624 */ Obj *mUnk_b624;
+    /* b628 */ Obj *mUnk_b628;
     /* b62c */ UnkStruct_0208ddd4 *mUnk_b62c;
     /* b630 */ s32 mUnk_b630;
     /* b634 */ s32 mUnk_b634;
@@ -213,7 +213,7 @@ public:
     /* b63c */ s32 mUnk_b63c;
     /* b640 */ s32 mUnk_b640;
     /* b644 */ s32 mUnk_b644;
-    /* b648 */ UnkStruct_02105420 mUnk_b648;
+    /* b648 */ CommuScrollBarCtrl mUnk_b648;
     /* b678 */ UnkStruct_02106a30 mUnk_b678;
     /* b688 */ UnkStruct_02105e88 mUnk_b688;
     /* bc18 */ UnkStruct_02105784 mUnk_bc18;
@@ -273,7 +273,7 @@ public:
     /* bda2 */ u8 mUnk_bda2;
 };
 
-extern UnkStruct_021033d4 *data_ov013_021083e0;
+extern ModeCommu *data_ov013_021083e0;
 extern Vec4 data_ov013_02107038;
 extern Vec4 data_ov013_02107048;
 extern u8 data_ov013_02108050[];

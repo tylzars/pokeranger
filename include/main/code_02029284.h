@@ -23,12 +23,12 @@ Unk020f1984B *func_02029284(Unk020f1984 *a);
 void func_020292a0(Unk020f1984 *a);
 void func_02029328(Unk020f1984 *a);
 void func_02029354(Unk020f1984 *a);
-Unk020f1984B *func_020295e4(Unk020295fc *a);
+Unk020f1984B *func_020295e4(Obj *a);
 
-class UnkStruct_02029434 : public Unk020295fc {
+class ObjBase : public Obj {
 public:
-    UnkStruct_02029434(u16 a, const void *b);
-    virtual ~UnkStruct_02029434();
+    ObjBase(u16 a, const void *b);
+    virtual ~ObjBase();
     u8 *func_02029380(u8 *a);
     void func_02029390(const void *a);
 

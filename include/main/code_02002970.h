@@ -5,10 +5,10 @@
 
 struct Unk02058848A;
 
-class UnkStruct_02002970 : public UnkStruct_020b7ac8 {
+class MapFgmHandle : public UnkStruct_020b7ac8 {
 public:
-    UnkStruct_02002970();
-    virtual ~UnkStruct_02002970();
+    MapFgmHandle();
+    virtual ~MapFgmHandle();
     virtual s32 func_v2(s32 a, ...);
     virtual s32 func_v3(s32 a, ...);
     virtual void func_v8(s32 a, ...);

@@ -28,15 +28,15 @@ s32 func_02005dc8();
 void func_02005dcc();
 void func_02005dd0();
 
-class UnkStruct_02005d5c {
+class CharacterHandleKey {
 public:
-    UnkStruct_02005d5c();
-    virtual ~UnkStruct_02005d5c();
+    CharacterHandleKey();
+    virtual ~CharacterHandleKey();
 
     /* 04 */ s32 mUnk_04;
 };
 
-class UnkStruct_02003c88 : public UnkStruct_02002760 {
+class UnkStruct_02003c88 : public Control {
 public:
     virtual ~UnkStruct_02003c88();
     virtual void func_v2();
@@ -59,9 +59,9 @@ public:
     /* 28 */ s32 mUnk_28;
 };
 
-class UnkStruct_02005c98 : public UnkStruct_02002760 {
+class ControlWait : public Control {
 public:
-    virtual ~UnkStruct_02005c98();
+    virtual ~ControlWait();
     virtual void func_v2();
     virtual s32 func_v3();
     virtual s32 func_v4();
@@ -72,9 +72,9 @@ public:
     virtual void func_v9();
 };
 
-class UnkStruct_02005cd0 : public UnkStruct_02002760 {
+class ScriptControlWait : public Control {
 public:
-    virtual ~UnkStruct_02005cd0();
+    virtual ~ScriptControlWait();
     virtual void func_v2();
     virtual s32 func_v3();
     virtual s32 func_v4();

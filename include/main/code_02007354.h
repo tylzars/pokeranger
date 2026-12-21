@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-struct Unk02007354 {
-    Unk02007354();
-    virtual ~Unk02007354();
+struct ZSort {
+    ZSort();
+    virtual ~ZSort();
     virtual Vec3 *vfunc_08() = 0;
     virtual void vfunc_0c();
-    /* 0x04 */ Unk02007354 *mUnk_04;
-    /* 0x08 */ Unk02007354 *mUnk_08;
+    /* 0x04 */ ZSort *mUnk_04;
+    /* 0x08 */ ZSort *mUnk_08;
     /* 0x0c */ u32 mUnk_0c;
     /* 0x10 */ u8 pad_10[0x10];
     /* 0x20 */ s32 mUnk_20;
@@ -17,4 +17,4 @@ struct Unk02007354 {
     /* 0x2c */ signed char mUnk_2c;
 };
 
-void func_02007354(Unk02007354 *a);
+void func_02007354(ZSort *a);

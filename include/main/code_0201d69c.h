@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-class UnkStruct_0201d69c {
+class BgHandle {
 public:
-    UnkStruct_0201d69c();
-    virtual ~UnkStruct_0201d69c();
+    BgHandle();
+    virtual ~BgHandle();
     virtual void vfunc_2();
     virtual void vfunc_3();
     /* 04 */ u8 mUnk_04;

@@ -149,7 +149,7 @@ struct Unk020011fc {
     /* 00008 */ u16 mUnk_08;
     /* 0000a */ u8 pad_0000a[0x2];
     /* 0000c */ UnkStruct_020f1878 mUnk_0c;
-    /* 000cc */ UnkStruct_0201ea2c mUnk_cc;
+    /* 000cc */ ModeMgr mUnk_cc;
     /* 146d8 */ void *mUnk_146d8;
     /* 146dc */ void (*mUnk_146dc)();
     /* 146e0 */ void *mUnk_146e0;
@@ -181,8 +181,8 @@ public:
     virtual void func_v2();
 };
 
-class UnkStruct_020011a4 : public UnkStruct_02001184 {
+class GameMainLoop : public UnkStruct_02001184 {
 public:
-    UnkStruct_020011a4();
-    virtual ~UnkStruct_020011a4();
+    GameMainLoop();
+    virtual ~GameMainLoop();
 };

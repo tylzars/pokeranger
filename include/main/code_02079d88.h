@@ -9,7 +9,7 @@
 #include "main/code_0201d69c.h"
 
 struct Unk0207e554D;
-class Unk0208fc40;
+class TouchObj;
 class UnkStruct_0208fbf8;
 
 extern u8 data_020eb158[];
@@ -43,7 +43,7 @@ public:
     virtual void func_v2(s32 a);
 };
 
-class UnkStruct_0207e554 : public UnkStruct_02071058, public UnkStruct_0201d69c {
+class MenuFile : public MenuBase, public BgHandle {
 public:
     void func_02078df0(u16 a);
     void func_0207932c(s32 a);
@@ -120,8 +120,8 @@ public:
     s32 func_0207e15c();
     void func_0207e20c();
     void func_0207dae0();
-    UnkStruct_0207e554(const Unk020737c8D &a);
-    virtual ~UnkStruct_0207e554();
+    MenuFile(const Unk020737c8D &a);
+    virtual ~MenuFile();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -162,22 +162,22 @@ public:
     /* 6fb8 */ void *mUnk_6fb8;
     /* 6fbc */ void *mUnk_6fbc;
     /* 6fc0 */ void *mUnk_6fc0;
-    /* 6fc4 */ Unk0202c330 mUnk_6fc4;
-    /* 6fec */ Unk0202c330 mUnk_6fec;
-    /* 7014 */ Unk0202c330 mUnk_7014;
-    /* 703c */ Unk0202c330 mUnk_703c;
+    /* 6fc4 */ Bg mUnk_6fc4;
+    /* 6fec */ Bg mUnk_6fec;
+    /* 7014 */ Bg mUnk_7014;
+    /* 703c */ Bg mUnk_703c;
     /* 7064 */ void *mUnk_7064;
     /* 7068 */ void *mUnk_7068;
     /* 706c */ void *mUnk_706c;
     /* 7070 */ void *mUnk_7070;
     /* 7074 */ void *mUnk_7074;
     /* 7078 */ void *mUnk_7078;
-    /* 707c */ Unk0208fc40 *mUnk_707c[3];
+    /* 707c */ TouchObj *mUnk_707c[3];
     /* 7088 */ Unk0207e554D *mUnk_7088[16];
-    /* 70c8 */ Unk020295fc *mUnk_70c8[14];
-    /* 7100 */ Unk020295fc *mUnk_7100[10];
-    /* 7128 */ Unk020295fc *mUnk_7128[7];
-    /* 7144 */ Unk020295fc *mUnk_7144[3];
+    /* 70c8 */ Obj *mUnk_70c8[14];
+    /* 7100 */ Obj *mUnk_7100[10];
+    /* 7128 */ Obj *mUnk_7128[7];
+    /* 7144 */ Obj *mUnk_7144[3];
     /* 7150 */ Unk02083c0c mUnk_7150;
     /* 7168 */ UnkStruct_0208e818 mUnk_7168;
     /* 7fc0 */ UnkStruct_0208fbf8 *mUnk_7fc0;

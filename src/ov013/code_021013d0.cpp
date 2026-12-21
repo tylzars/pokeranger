@@ -12,7 +12,7 @@
 #include "main/code_02096610.h"
 #include "ov013/code_020fa3a0_ov013.h"
 
-void UnkStruct_021033d4::func_ov013_021013d0(u32 a) {
+void ModeCommu::func_ov013_021013d0(u32 a) {
     func_02096610(&mUnk_61b8, 10, 2, OFFSET_PTR(u32, this, 0x48b8));
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 2, 3, 0);

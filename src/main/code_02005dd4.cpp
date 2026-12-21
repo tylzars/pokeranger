@@ -6,6 +6,6 @@
 
 #pragma thumb on
 
-UnkStruct_0200568c::~UnkStruct_0200568c() {}
+Character::~Character() {}
 
 UnkStruct_02003ca8::~UnkStruct_02003ca8() {}

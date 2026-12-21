@@ -13,13 +13,13 @@
 #include "main/code_020756c4.h"
 #include "ov013/code_020fa3a0_ov013.h"
 
-void UnkStruct_021033d4::func_ov013_020faeac() {
+void ModeCommu::func_ov013_020faeac() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff);
     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 31, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
 }
 
-void UnkStruct_021033d4::func_ov013_020fade4(s32 a, s32 b, s32 c, s32 d, s32 e) {
+void ModeCommu::func_ov013_020fade4(s32 a, s32 b, s32 c, s32 d, s32 e) {
     reg_G2_WIN0H = ((b << 8) & 0xff00) | (d & 0xff);
     reg_G2_WIN0V = ((c << 8) & 0xff00) | (e & 0xff);
     reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
@@ -35,7 +35,7 @@ void UnkStruct_021033d4::func_ov013_020fade4(s32 a, s32 b, s32 c, s32 d, s32 e) 
     }
 }
 
-s32 UnkStruct_021033d4::func_ov013_020fac8c() {
+s32 ModeCommu::func_ov013_020fac8c() {
     s32 r;
     if (func_0208e8bc(&mUnk_b540) && (mUnk_bd80 == -1)) {
         r = -1;

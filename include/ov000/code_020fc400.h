@@ -21,13 +21,13 @@ class UnkStruct_021017fc;
 void func_ov000_020fcb50(s32 a, s16 b);
 void func_ov000_020fc9cc();
 
-class UnkStruct_020fc7f8 : public UnkStruct_0201f360 {
+class ModeTitleInit : public Mode {
 public:
     static void operator delete(void *a) {
         func_020b20cc(a);
     }
-    UnkStruct_020fc7f8();
-    virtual ~UnkStruct_020fc7f8();
+    ModeTitleInit();
+    virtual ~ModeTitleInit();
 };
 
 class UnkStruct_020fdb7c {
@@ -63,10 +63,10 @@ struct Unk020f4754B : public Unk020f4754 {
     }
 };
 
-class UnkStruct_020fc400 : public UnkStruct_020fc7f8 {
+class ModeTitle : public ModeTitleInit {
 public:
-    UnkStruct_020fc400();
-    virtual ~UnkStruct_020fc400();
+    ModeTitle();
+    virtual ~ModeTitle();
     virtual UnkStruct_0201e8d0B *func_v118();
     virtual void func_v119();
     void func_ov000_020fc20c();
@@ -76,7 +76,7 @@ public:
     s32 func_ov000_020fc344();
 
     /* 034 */ UnkStruct_02064648 mUnk_34;
-    /* 03c */ UnkStruct_0202b57c mUnk_3c;
+    /* 03c */ BgMgr mUnk_3c;
     /* 08c */ Unk020f4fd0 mUnk_8c;
     /* 090 */ UnkStruct_02097f74 mUnk_90;
     /* 0c0 */ Unk020f4754B mUnk_c0;

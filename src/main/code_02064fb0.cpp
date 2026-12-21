@@ -6,7 +6,7 @@
 
 #pragma thumb off
 
-UnkStruct_02064f60 *func_02064fb0(UnkStruct_02064f60 *a) {
+CollCommon *func_02064fb0(CollCommon *a) {
     *(void **) a = data_020e820c;
     if (data_020f4584->mUnk_00 == a) {
         data_020f4584->mUnk_00 = a->mUnk_3c;
@@ -22,7 +22,7 @@ UnkStruct_02064f60 *func_02064fb0(UnkStruct_02064f60 *a) {
     return a;
 }
 
-UnkStruct_02064f60 *func_02065014(UnkStruct_02064f60 *a) {
+CollCommon *func_02065014(CollCommon *a) {
     *(void **) a = data_020e820c;
     if (data_020f4584->mUnk_00 == a) {
         data_020f4584->mUnk_00 = a->mUnk_3c;

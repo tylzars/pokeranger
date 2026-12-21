@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void func_0202967c(Unk020295fc *a, s32 *b) {
+void func_0202967c(Obj *a, s32 *b) {
     Unk020f1984 *p = func_0202ac08(a);
     Unk020f1984C *q;
     if (a->mUnk_2b == -1) {
@@ -17,7 +17,7 @@ void func_0202967c(Unk020295fc *a, s32 *b) {
     q->mUnk_00[3].mUnk_06 = b[3] >> 4;
 }
 
-void func_02029640(Unk020295fc *a) {
+void func_02029640(Obj *a) {
     if (a->mUnk_2b != -1) {
         u32 *p = &func_0202ac08(a)->mUnk_3c38;
         func_0202ac2c(p, a->mUnk_2b);

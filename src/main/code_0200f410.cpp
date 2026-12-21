@@ -437,7 +437,7 @@ void func_02010184(UnkStruct_02007bc4 *a) {
         if (a->mUnk_6e0 != 0) {
             func_02005450((Unk02005450 *) a->mUnk_6e0, (Unk02005450B **) &a->mUnk_574, 31, 1);
             func_020b1468(&v, 0x10000, 0x10000, 0x1000);
-            Unk02007048 *q = (Unk02007048 *) a->mUnk_6e0;
+            Billboard *q = (Billboard *) a->mUnk_6e0;
             q->mUnk_70 = v.x;
             q->mUnk_74 = v.y;
             q->mUnk_78 = v.z;
@@ -449,7 +449,7 @@ void func_02010184(UnkStruct_02007bc4 *a) {
             if (a->mUnk_6b8.mUnk_00 != 0) {
                 Unk02007048B *r = *(Unk02007048B **) (a->mUnk_6b8.mUnk_04 + 0x4c);
                 if (r != 0) {
-                    func_020070c8((Unk02007048 *) a->mUnk_6b8.mUnk_00, r);
+                    func_020070c8((Billboard *) a->mUnk_6b8.mUnk_00, r);
                     a->mUnk_6b8.mUnk_0a = 19;
                     a->mUnk_6b8.mUnk_10 = -1;
                     a->mUnk_6b8.mUnk_0e = 0;
@@ -483,10 +483,10 @@ void func_020102f4(UnkStruct_02007bc4 *a, s32 b, s32 c) {
                 if (a->mUnk_760 == 0) {
                     a->mUnk_760 = new (&a->mUnk_764) Unk0206450cB;
                 }
-                func_02005420(a->mUnk_760, (Unk02007048 *) a->mUnk_6e0, d, (Unk020054e0B *) data_020dc784, 31,
+                func_02005420(a->mUnk_760, (Billboard *) a->mUnk_6e0, d, (Unk020054e0B *) data_020dc784, 31,
                               (Unk02005450B **) ((u8 *) a + 0x76c), 1);
                 func_020b1468(&v, 0x10000, 0x10000, 0x1000);
-                Unk02007048 *q = (Unk02007048 *) a->mUnk_6e0;
+                Billboard *q = (Billboard *) a->mUnk_6e0;
                 q->mUnk_70 = v.x;
                 q->mUnk_74 = v.y;
                 q->mUnk_78 = v.z;
@@ -566,11 +566,11 @@ s32 func_020105f4(UnkStruct_02007bc4 *a, s32 b) {
     s32 e;
     s32 f;
     if (a->mUnk_48c == 2) {
-        if (func_0200405c((UnkStruct_0200568c *) a) == 0) {
+        if (func_0200405c((Character *) a) == 0) {
             return 0;
         }
     }
-    if (((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_02003e88(b) != 0) {
+    if (((Character *) a)->Character::func_02003e88(b) != 0) {
         return 1;
     }
     if (a->mUnk_48c != 1 && a->mUnk_48c == 2) {
@@ -594,7 +594,7 @@ s32 func_020105f4(UnkStruct_02007bc4 *a, s32 b) {
 }
 
 s32 UnkStruct_02012c6c::func_v70(s32 b, s32 c) {
-    UnkStruct_0200568c::func_v70(b, c);
+    Character::func_v70(b, c);
     return 1;
 }
 

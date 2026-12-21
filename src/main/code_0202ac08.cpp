@@ -20,7 +20,7 @@ void func_0202ac2c(u32 *a, s32 b) {
     *a = *a & ~(1 << b);
 }
 
-Unk020f1984 *func_0202ac08(Unk020295fc *a) {
+Unk020f1984 *func_0202ac08(Obj *a) {
     if (a->mUnk_28 & 0x20) {
         return data_020f1984;
     }

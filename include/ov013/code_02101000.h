@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-class UnkStruct_021033d4;
+class ModeCommu;
 
 // Declared here until the code that defines them is added.
-void func_ov013_02101c04(UnkStruct_021033d4 *a);
+void func_ov013_02101c04(ModeCommu *a);
 
-void func_ov013_02101b54(UnkStruct_021033d4 *a);
-void func_ov013_02101e78(UnkStruct_021033d4 *a);
-void func_ov013_02101a54(UnkStruct_021033d4 *a);
-void func_ov013_02101adc(UnkStruct_021033d4 *a);
-void func_ov013_02101b18(UnkStruct_021033d4 *a);
+void func_ov013_02101b54(ModeCommu *a);
+void func_ov013_02101e78(ModeCommu *a);
+void func_ov013_02101a54(ModeCommu *a);
+void func_ov013_02101adc(ModeCommu *a);
+void func_ov013_02101b18(ModeCommu *a);

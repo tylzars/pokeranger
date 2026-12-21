@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void func_0208ddec(Unk020295fc *a) {
+void func_0208ddec(Obj *a) {
     if (func_02029e68(a) == 0) {
         func_0202971c(a);
     }

@@ -24,7 +24,7 @@ struct Unk02083c0c {
 s32 func_02083bac(Unk02083c0c *a, s32 b);
 s32 func_02083be0(Unk02083c0c *a, s32 b);
 BOOL func_02083c0c(Unk02083c0c *a, s32 b);
-void func_020845ac(UnkStruct_02085060 *a, s32 b, s32 c);
+void func_020845ac(MenuSetUpBase *a, s32 b, s32 c);
 
 extern u8 data_020eb340[];
 extern u8 data_020eb35c[];
@@ -36,10 +36,10 @@ extern u8 data_020eb3c4[];
 extern u8 data_020eb3dc[];
 extern u8 data_020eb3ec[];
 
-class UnkStruct_020837b4 : public UnkStruct_02071058 {
+class MenuPokemonBase : public MenuBase {
 public:
-    UnkStruct_020837b4(const Unk020737c8D &a);
-    virtual ~UnkStruct_020837b4();
+    MenuPokemonBase(const Unk020737c8D &a);
+    virtual ~MenuPokemonBase();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -84,10 +84,10 @@ public:
     /* 502c */ void *mUnk_502c;
     /* 5030 */ void *mUnk_5030;
     /* 5034 */ void *mUnk_5034;
-    /* 5038 */ Unk0202c330 mUnk_5038;
-    /* 5060 */ Unk0202c330 mUnk_5060;
-    /* 5088 */ Unk0202c330 mUnk_5088;
-    /* 50b0 */ Unk0202c330 mUnk_50b0;
+    /* 5038 */ Bg mUnk_5038;
+    /* 5060 */ Bg mUnk_5060;
+    /* 5088 */ Bg mUnk_5088;
+    /* 50b0 */ Bg mUnk_50b0;
     /* 50d8 */ UnkStruct_0208eebc mUnk_50d8;
     /* 5148 */ s32 mUnk_5148;
     /* 514c */ Unk02083c0c mUnk_514c;
@@ -96,10 +96,10 @@ public:
     /* 5fbd */ u8 mUnk_5fbd;
 };
 
-class UnkStruct_02084328 : public UnkStruct_02085060, public UnkStruct_0201d69c {
+class MenuSetUp : public MenuSetUpBase, public BgHandle {
 public:
-    UnkStruct_02084328(s32 *a);
-    virtual ~UnkStruct_02084328();
+    MenuSetUp(s32 *a);
+    virtual ~MenuSetUp();
     void func_0208405c();
     virtual s32 func_v26();
     virtual void vfunc_2();

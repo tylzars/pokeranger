@@ -47,7 +47,7 @@ s32 func_02094498(Unk02092d04 *a, Vec3 *b, s32 c) {
             v.z -= a->mUnk_498->mUnk_1c << 9;
             return func_0204fe90((Unk0204fe90 *) a->mUnk_2f8, &v, a->mUnk_498->mUnk_19, a->mUnk_498->mUnk_1a);
         }
-        return ((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_020043f4(b, 0x9470);
+        return ((Character *) a)->Character::func_020043f4(b, 0x9470);
     }
     return 1;
 }

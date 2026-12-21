@@ -26,8 +26,7 @@
 // non-matching: regs, order: from +0x70 on, a mov r4, #0 sits before the strb at +0xaf9 where this has none, and the
 // byte stores that follow use shifted registers; the constructor call on mUnk_1b38 gets r1 from the leftover add r1
 // value, not a mov
-UnkStruct_02049e1c::UnkStruct_02049e1c(Unk0204efa8A *a)
-    : UnkStruct_020519cc(a, 0, 0x2e, 14, a->mUnk_20 != 0 ? 0xfc00 : 0x1c800) {
+MapSnatch::MapSnatch(Unk0204efa8A *a) : Map(a, 0, 0x2e, 14, a->mUnk_20 != 0 ? 0xfc00 : 0x1c800) {
     s32 d;
     s32 e;
     s32 f;

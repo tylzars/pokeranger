@@ -64,22 +64,22 @@
 
 #pragma thumb on
 
-inline UnkStruct_ov007_020fa3a0::UnkStruct_ov007_020fa3a0() {
+inline EffectFadeBase::EffectFadeBase() {
     mUnk_2b6 = 0;
     mUnk_2b8 = 0;
 }
 
-inline UnkStruct_ov007_020fa3a0::~UnkStruct_ov007_020fa3a0() {}
+inline EffectFadeBase::~EffectFadeBase() {}
 
-inline UnkStruct_020fb318::~UnkStruct_020fb318() {}
+inline DistselectPlayer::~DistselectPlayer() {}
 
-inline UnkStruct_020fadf8::~UnkStruct_020fadf8() {}
+inline ModeDistselectInit::~ModeDistselectInit() {}
 
-void UnkStruct_ov007_020fa3a0::func_v6() {
+void EffectFadeBase::func_v6() {
     func_020669e0(this);
 }
 
-static inline void func_ov007_020fb470_inline(UnkStruct_ov007_020fa3a0 *a) {
+static inline void func_ov007_020fb470_inline(EffectFadeBase *a) {
     if (a->mUnk_2b6 != 0) {
         a->mUnk_2b6--;
         s32 v = a->mUnk_2b6 * 30 / a->mUnk_2b8;
@@ -90,11 +90,11 @@ static inline void func_ov007_020fb470_inline(UnkStruct_ov007_020fa3a0 *a) {
     }
 }
 
-void UnkStruct_ov007_020fa3a0::func_v4() {
+void EffectFadeBase::func_v4() {
     func_ov007_020fb470_inline(this);
 }
 
-UnkStruct_020fb318::UnkStruct_020fb318(s32 b) {
+DistselectPlayer::DistselectPlayer(s32 b) {
     func_020075f0(&mUnk_2c0, 0, 0);
     mUnk_2d4.z = 0;
     mUnk_2d4.y = mUnk_2d4.z;
@@ -118,14 +118,14 @@ UnkStruct_020fb318::UnkStruct_020fb318(s32 b) {
     mUnk_84 |= 4;
 }
 
-void UnkStruct_020fb318::func_v4() {
+void DistselectPlayer::func_v4() {
     func_020fb1e4();
     func_020fb038();
     func_020fafcc();
     func_ov007_020fb470_inline(this);
 }
 
-void UnkStruct_020fb318::func_v6() {
+void DistselectPlayer::func_v6() {
     s32 a = func_020669bc(this);
     s8 b = func_020669c4(this);
     if (a != 0) {
@@ -134,7 +134,7 @@ void UnkStruct_020fb318::func_v6() {
     }
 }
 
-void UnkStruct_020fb318::func_020fb1e4() {
+void DistselectPlayer::func_020fb1e4() {
     Vec3 v;
     if (mUnk_2e0 != 0) {
         Vec3 *p = vfunc_08();
@@ -156,7 +156,7 @@ void UnkStruct_020fb318::func_020fb1e4() {
     }
 }
 
-void UnkStruct_020fb318::func_020fb0c0(s32 b) {
+void DistselectPlayer::func_020fb0c0(s32 b) {
     Vec3 *t;
     u16 c;
     mUnk_2e0 = 30;
@@ -203,7 +203,7 @@ void UnkStruct_020fb318::func_020fb0c0(s32 b) {
     }
 }
 
-void UnkStruct_020fb318::func_020fb038() {
+void DistselectPlayer::func_020fb038() {
     if (mUnk_2ec != 0) {
         Vec3 v = *(Vec3 *) &mUnk_70;
         if (mUnk_2ed != 0) {
@@ -224,7 +224,7 @@ void UnkStruct_020fb318::func_020fb038() {
     }
 }
 
-void UnkStruct_020fb318::func_020fb00c() {
+void DistselectPlayer::func_020fb00c() {
     mUnk_2ec = 1;
     mUnk_2ed = 150;
     mUnk_2e8 = 16;
@@ -233,7 +233,7 @@ void UnkStruct_020fb318::func_020fb00c() {
     mUnk_78 = 0x1000;
 }
 
-void UnkStruct_020fb318::func_020fafcc() {
+void DistselectPlayer::func_020fafcc() {
     if (func_01ff90a0(&mUnk_2c0) != 0) {
         u8 b = mUnk_2c0.mUnk_06;
         u16 a = mUnk_2c0.mUnk_00;
@@ -247,7 +247,7 @@ void func_ov007_020fafb4() {
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
-UnkStruct_020fadf8::UnkStruct_020fadf8() {
+ModeDistselectInit::ModeDistselectInit() {
     func_0201ef40(&(Unk0201f034 &) *this);
     func_0201f0b4(&(Unk0201f034 &) *this, 1);
     func_0201f114(&(Unk0201f034 &) *this, 2);
@@ -286,7 +286,7 @@ static inline u32 func_ov007_020fab94_inline2(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-UnkStruct_020fa8d4::UnkStruct_020fa8d4()
+ModeDistselect::ModeDistselect()
     : mUnk_90d4(0), mUnk_93c4(1), mUnk_96b4(0, 2), mUnk_329c(0), mUnk_3aa0(0), mUnk_3aa4(0) {
     Vec3 v;
     Vec3 w;
@@ -328,7 +328,7 @@ UnkStruct_020fa8d4::UnkStruct_020fa8d4()
     mUnk_93c4.mUnk_84 &= ~1;
 }
 
-UnkStruct_020fa8d4::~UnkStruct_020fa8d4() {
+ModeDistselect::~ModeDistselect() {
     if (mUnk_3aa0 != 0) {
         func_020b20b0(mUnk_3aa0);
         mUnk_3aa0 = 0;
@@ -340,11 +340,11 @@ UnkStruct_020fa8d4::~UnkStruct_020fa8d4() {
     func_020b1074(1, 0);
 }
 
-static inline s32 func_ov007_020fa4ac_inline(UnkStruct_020fb318 *p) {
+static inline s32 func_ov007_020fa4ac_inline(DistselectPlayer *p) {
     return p->mUnk_2e0 != 0 ? 1 : 0;
 }
 
-UnkStruct_0201e8d0B *UnkStruct_020fa8d4::func_v118() {
+UnkStruct_0201e8d0B *ModeDistselect::func_v118() {
     func_02098b48(&mUnk_3230);
     switch (mUnk_9728) {
         case 0:
@@ -355,7 +355,7 @@ UnkStruct_0201e8d0B *UnkStruct_020fa8d4::func_v118() {
         case 1:
             if (func_0202025c(this) != 0) {
                 if (func_02020278(this) != 0) {
-                    UnkStruct_0209a610 *p;
+                    MessageWindow *p;
                     mUnk_329c = func_0209ac38(6, 0xce0001, 0, 0, 0, 0);
                     p = mUnk_329c;
                     p->mUnk_f4 = 0;
@@ -469,7 +469,7 @@ UnkStruct_0201e8d0B *UnkStruct_020fa8d4::func_v118() {
     return 0;
 }
 
-void UnkStruct_020fa8d4::func_v119() {
+void ModeDistselect::func_v119() {
     if (mUnk_003c.func_v0() != 0) {
         mUnk_90d4.func_v6();
         mUnk_93c4.func_v6();
@@ -477,7 +477,7 @@ void UnkStruct_020fa8d4::func_v119() {
     }
 }
 
-s32 UnkStruct_020fa8d4::func_020fa3e8(s32 b, s32 c) {
+s32 ModeDistselect::func_020fa3e8(s32 b, s32 c) {
     if (func_0208e8bc(&mUnk_96b4) != 0) {
         if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
             u8 r = func_0208ea70(&mUnk_96b4, b, c);
@@ -497,6 +497,6 @@ s32 UnkStruct_020fa8d4::func_020fa3e8(s32 b, s32 c) {
     return -1;
 }
 
-void UnkStruct_ov007_020fa3a0::func_v5() {
+void EffectFadeBase::func_v5() {
     func_02066a68(this);
 }

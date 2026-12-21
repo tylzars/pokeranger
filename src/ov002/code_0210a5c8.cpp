@@ -22,12 +22,12 @@
 #include "main/code_02049e1c.h"
 #include "main/code_02001afc.h"
 
-s32 func_ov002_0210a5c8(UnkStruct_0210b9d8 *a, s32 b, s32 c) {
+s32 func_ov002_0210a5c8(ModeField *a, s32 b, s32 c) {
     func_02045ae8((UnkStruct_02045bc0 *) ((u8 *) a + 0x34), b, c);
     return 1;
 }
 
-s32 func_ov002_0210a5d8(UnkStruct_0210b9d8 *a, s32 b, u8 c) {
+s32 func_ov002_0210a5d8(ModeField *a, s32 b, u8 c) {
     func_02045af8((UnkStruct_02045bc0 *) ((u8 *) a + 0x34), b, c);
     return 1;
 }
@@ -35,7 +35,7 @@ s32 func_ov002_0210a5d8(UnkStruct_0210b9d8 *a, s32 b, u8 c) {
 // non-matching: size, frame: sub sp #148 vs #156; the stack struct t at sp+144 vs sp+108 and the call result w at sp+72
 // vs sp+120; ldmia/stmia pair at +0xd6 (q = the vfunc_130 result) vs three ldr/str pairs; 4 bytes smaller
 s32 func_ov002_0210a5e8(s32 a, Unk02108820C *b, Unk02003260A *c) {
-    Unk02003260F *d = data_020f44bc;
+    MapMgr *d = data_020f44bc;
     Unk02003260C *o;
     Vec3 v;
     Vec3 q;
@@ -130,15 +130,15 @@ s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a) {
     return 0;
 }
 
-void func_ov002_0210a858(UnkStruct_0210b9d8 *a) {
+void func_ov002_0210a858(ModeField *a) {
     s32 e = data_020f18ac->mUnk_56e4;
     Unk020fb90c **p;
-    func_020710ec((Unk020f4724 *) a->mUnk_bfa8);
+    func_020710ec((MenuMgr *) a->mUnk_bfa8);
     p = &a->mUnk_bfa4[e];
     if (*p != 0) {
         func_ov002_021000f0(*p);
     }
-    ((Unk02003260F *) ((u8 *) a + 0x910))->func_02047f58();
+    ((MapMgr *) ((u8 *) a + 0x910))->func_02047f58();
     if (*p != 0) {
         func_ov002_021000ac(*p);
     }

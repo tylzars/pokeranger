@@ -8,7 +8,7 @@
 class Unk02040018E;
 struct Unk020700dc;
 
-class UnkStruct_02049e1c;
+class MapSnatch;
 
 inline Unk02048accH::Unk02048accH() {
     u32 t = OS_GetTick() | 1;
@@ -47,13 +47,13 @@ extern u8 data_020e6ee0[];
 
 void func_02047c6c(void *a, s32 b, Unk02040018E *c, s32 d);
 void func_02047ce8(void *a, s32 b, s32 c, Unk02040018E *d);
-void func_02048ca8(UnkStruct_02049e1c *a);
-void func_02048d0c(UnkStruct_02049e1c *a);
-void func_02048e28(UnkStruct_02049e1c *a);
-void func_02048fa8(UnkStruct_02049e1c *a);
-int func_02049090(UnkStruct_02049e1c *a);
-int func_020490d8(UnkStruct_02049e1c *a);
-int func_020490f4(UnkStruct_02049e1c *a);
+void func_02048ca8(MapSnatch *a);
+void func_02048d0c(MapSnatch *a);
+void func_02048e28(MapSnatch *a);
+void func_02048fa8(MapSnatch *a);
+int func_02049090(MapSnatch *a);
+int func_020490d8(MapSnatch *a);
+int func_020490f4(MapSnatch *a);
 s32 func_020510f8(Unk02003260C *a);
 
 class Unk020f4724B {

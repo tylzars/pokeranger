@@ -92,7 +92,7 @@ void func_020a6108(UnkStruct_020a7828 *a) {
         if (a->mUnk_34c != 0) {
             a->mUnk_34c--;
         } else {
-            Unk020f4724 *d = data_020f4724;
+            MenuMgr *d = data_020f4724;
             if (d->mUnk_204 == d->mUnk_0b4.mUnk_104) {
                 a->mUnk_34a = 0;
                 a->mUnk_34c = 0;
@@ -175,9 +175,9 @@ void func_020a6254(UnkStruct_020a7828 *a) {
 
 void func_020a6364(UnkStruct_020a7828 *a) {
     if (a->mUnk_318 != 0) {
-        UnkStruct_02053f40 *p = (UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18;
+        ZSortCamera *p = (ZSortCamera *) data_020f44bc->mUnk_6f18;
         if (p != 0) {
-            if (p->func_02053b5c((UnkStruct_020519cc *) a->mUnk_318) != 0) {
+            if (p->func_02053b5c((Map *) a->mUnk_318) != 0) {
                 Vec3 *t = a->mUnk_01c.vfunc_08();
                 func_02007484(&a->mUnk_01c, t->z, 3);
                 p->func_02053b44();
@@ -293,7 +293,7 @@ u8 func_020a6594(UnkStruct_020a7828 *a) {
                 break;
             }
             if (a->mUnk_334++ > 10) {
-                UnkStruct_0209a610 *t = func_0209ac38(3, 0xda0015, 0, 0, 0, 0);
+                MessageWindow *t = func_0209ac38(3, 0xda0015, 0, 0, 0, 0);
                 t->mUnk_f4 = 0;
                 t->mUnk_f6 = 0;
                 func_02070aac(data_020f4724, 7, 0x80, 0x60, 0);

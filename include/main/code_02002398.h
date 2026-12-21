@@ -15,11 +15,11 @@ struct Unk0209b244B;
 struct Unk02005450B;
 struct Unk0206549c;
 class Unk02040018E;
-struct UnkStruct_02003b30;
+struct CharacterMgr;
 
-void func_020026c0(UnkStruct_02003b30 *a, s32 b);
-void func_0200267c(UnkStruct_02003b30 *a);
-void func_020025a0(UnkStruct_02003b30 *a);
+void func_020026c0(CharacterMgr *a, s32 b);
+void func_0200267c(CharacterMgr *a);
+void func_020025a0(CharacterMgr *a);
 s32 func_0200253c();
 s32 func_02002538();
 
@@ -60,16 +60,16 @@ public:
     /* 44 */ s32 mUnk_44;
 };
 
-class UnkStruct_0200568c : public UnkStruct_02005d5c,
-                           public Unk02007048,
-                           public UnkStruct_02064f60,
-                           public UnkStruct_020e421c,
-                           public UnkStruct_020e423c,
-                           public UnkStruct_02005c68 {
+class Character : public CharacterHandleKey,
+                  public Billboard,
+                  public CollCommon,
+                  public UnkStruct_020e421c,
+                  public UnkStruct_020e423c,
+                  public UnkStruct_02005c68 {
 public:
     static void operator delete(void *a) {}
-    UnkStruct_0200568c(Unk02040018E *b);
-    virtual ~UnkStruct_0200568c();
+    Character(Unk02040018E *b);
+    virtual ~Character();
     virtual s32 func_02002290();
     virtual s32 func_02002294();
     virtual s32 func_020022a4();
@@ -150,7 +150,7 @@ public:
     virtual s32 vfunc_6();
     virtual Vec3 *vfunc_4();
     virtual Vec3 *vfunc_5();
-    virtual void func_v2(UnkStruct_02064f60 *a);
+    virtual void func_v2(CollCommon *a);
     virtual void func_020024ac(Unk0206549c *a);
     virtual void func_020024b0();
     virtual s32 func_020024b4(s32 a);

@@ -34,7 +34,7 @@ static inline s32 func_0208d814_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-s32 UnkStruct_0208da60::func_v4(s32 a, s32 b) {
+s32 ScrollBarCtrl::func_v4(s32 a, s32 b) {
     s32 i;
     if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
         if (func_0208fd3c(mUnk_24[0], a, b) != 0) {
@@ -69,22 +69,22 @@ s32 UnkStruct_0208da60::func_v4(s32 a, s32 b) {
     return -1;
 }
 
-void UnkStruct_0208da60::func_v3() {
+void ScrollBarCtrl::func_v3() {
     func_02029f10(mUnk_24[0], mUnk_30, mUnk_15 * 77 / mUnk_14 + 73);
 }
 
-void UnkStruct_0208da60::func_v1(s32 a) {
+void ScrollBarCtrl::func_v1(s32 a) {
     func_0208fdcc(mUnk_24[0], a);
     func_0208fdcc(mUnk_24[1], a);
     func_0208fdcc(mUnk_24[2], a);
     mUnk_19 = a == 0 ? 1 : 0;
 }
 
-void UnkStruct_0208da60::func_v0() {
+void ScrollBarCtrl::func_v0() {
     Unk020b4f84 c;
     FSFile d;
-    Unk0208fc40 *p;
-    Unk0208fc40 *q;
+    TouchObj *p;
+    TouchObj *q;
     func_020b5124(&c);
     func_020cbe2c(&d);
     if (mUnk_1c == 0) {
@@ -96,7 +96,7 @@ void UnkStruct_0208da60::func_v0() {
         mUnk_20 = func_020b4fb0(&c, data_020ead1c);
     }
     if (mUnk_24[0] == 0) {
-        p = (Unk0208fc40 *) func_020b2118(0x70);
+        p = (TouchObj *) func_020b2118(0x70);
         if (p != 0) {
             func_02090068(p, 0);
             *(void **) p = data_020e9008;
@@ -112,7 +112,7 @@ void UnkStruct_0208da60::func_v0() {
         func_02029ee4(mUnk_24[0], 0);
     }
     if (mUnk_24[1] == 0) {
-        p = (Unk0208fc40 *) func_020b2118(0x70);
+        p = (TouchObj *) func_020b2118(0x70);
         if (p != 0) {
             q = mUnk_24[0];
             func_0208fec8(p, q);
@@ -125,7 +125,7 @@ void UnkStruct_0208da60::func_v0() {
         func_0208fdb4(mUnk_24[1], 1, -12, -8, 12, 8);
     }
     if (mUnk_24[2] == 0) {
-        p = (Unk0208fc40 *) func_020b2118(0x70);
+        p = (TouchObj *) func_020b2118(0x70);
         if (p != 0) {
             q = mUnk_24[0];
             func_0208fec8(p, q);
@@ -142,7 +142,7 @@ void UnkStruct_0208da60::func_v0() {
     }
 }
 
-void UnkStruct_0208da60::func_v2(s32 a, s32 b) {
+void ScrollBarCtrl::func_v2(s32 a, s32 b) {
     switch (a) {
         case 0:
             if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4000) == 0) {
@@ -170,7 +170,7 @@ void UnkStruct_0208da60::func_v2(s32 a, s32 b) {
     }
 }
 
-UnkStruct_0208da60::~UnkStruct_0208da60() {
+ScrollBarCtrl::~ScrollBarCtrl() {
     s32 i;
     for (i = 2; i >= 0; i--) {
         if (mUnk_24[i] != 0) {
@@ -184,7 +184,7 @@ UnkStruct_0208da60::~UnkStruct_0208da60() {
     }
 }
 
-UnkStruct_0208da60::UnkStruct_0208da60(s32 a) : UnkStruct_020eb828(a) {
+ScrollBarCtrl::ScrollBarCtrl(s32 a) : UnkStruct_020eb828(a) {
     s32 i;
     mUnk_1c = 0;
     mUnk_20 = 0;
@@ -194,17 +194,17 @@ UnkStruct_0208da60::UnkStruct_0208da60(s32 a) : UnkStruct_020eb828(a) {
     }
 }
 
-void func_0208daf4(Unk0208fc40 *a, s32 b, s32 c, s32 d) {
+void func_0208daf4(TouchObj *a, s32 b, s32 c, s32 d) {
     func_0202a148(a, b);
     func_0208fcd0(a, c, d, 10, 5, 0);
 }
 
-void func_0208db1c(Unk0208fc40 *a, s32 b) {
+void func_0208db1c(TouchObj *a, s32 b) {
     a->mUnk_6c = b;
     func_0202a148(a, a->mUnk_6c);
 }
 
-void func_0208db28(Unk0208fc40 *a) {
+void func_0208db28(TouchObj *a) {
     func_0208fde8(a);
     if (a->mUnk_64 == 0) {
         func_0202a148(a, a->mUnk_6c);

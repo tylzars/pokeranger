@@ -26,7 +26,7 @@ s32 func_02003e48(Unk02003260A *a) {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_02003d78() {
+s32 Character::func_02003d78() {
     u32 f;
     if (func_02003e48((Unk02003260A *) this) != 0) {
         if ((mUnk_418 & 0x400000) != 0) {
@@ -113,7 +113,7 @@ void func_02003c88(Unk02003260B *a) {
     a->mUnk_04 = 0;
 }
 
-UnkStruct_02003b30::UnkStruct_02003b30(u32 b) {
+CharacterMgr::CharacterMgr(u32 b) {
     u32 i;
     u32 j;
     Unk02003260A *p;
@@ -168,7 +168,7 @@ UnkStruct_02003b30::UnkStruct_02003b30(u32 b) {
     }
 }
 
-UnkStruct_02003b30::~UnkStruct_02003b30() {
+CharacterMgr::~CharacterMgr() {
     mUnk_00 = data_020e42d0;
     data_020f1884 = 0;
     func_020b20b0(mUnk_08);
@@ -179,7 +179,7 @@ UnkStruct_02003b30::~UnkStruct_02003b30() {
     func_020daa10((u8 *) mUnk_30, 5, 20, func_02003a78);
 }
 
-UnkStruct_02003b30 *func_02003a7c(UnkStruct_02003b30 *a) {
+CharacterMgr *func_02003a7c(CharacterMgr *a) {
     a->mUnk_00 = data_020e42d0;
     data_020f1884 = 0;
     func_020b20b0(a->mUnk_08);
@@ -194,7 +194,7 @@ UnkStruct_02003b30 *func_02003a7c(UnkStruct_02003b30 *a) {
 
 void func_02003a78(void *a) {}
 
-void func_02003a4c(UnkStruct_02003b30 *a, Unk02003260A *b) {
+void func_02003a4c(CharacterMgr *a, Unk02003260A *b) {
     b->mUnk_380 = 0;
     if (a->mUnk_1c == 0) {
         b->mUnk_37c = 0;
@@ -205,7 +205,7 @@ void func_02003a4c(UnkStruct_02003b30 *a, Unk02003260A *b) {
     a->mUnk_1c = b;
 }
 
-void func_02003a20(UnkStruct_02003b30 *a, Unk02003260A *b) {
+void func_02003a20(CharacterMgr *a, Unk02003260A *b) {
     b->mUnk_380 = 0;
     if (a->mUnk_20 == 0) {
         b->mUnk_37c = 0;
@@ -216,7 +216,7 @@ void func_02003a20(UnkStruct_02003b30 *a, Unk02003260A *b) {
     a->mUnk_20 = b;
 }
 
-void func_020039e0(UnkStruct_02003b30 *a, Unk02003260A *b) {
+void func_020039e0(CharacterMgr *a, Unk02003260A *b) {
     if (a->mUnk_1c == b) {
         a->mUnk_1c = b->mUnk_37c;
     }
@@ -252,7 +252,7 @@ static inline s32 func_020038c8_inline(Unk02003260A *a, u8 *b) {
     return 0;
 }
 
-void func_020038c8(UnkStruct_02003b30 *a, u8 *b, s32 c) {
+void func_020038c8(CharacterMgr *a, u8 *b, s32 c) {
     Unk02003260A *p;
     Unk02003260A *q;
     s32 i;
@@ -292,7 +292,7 @@ void func_020038c8(UnkStruct_02003b30 *a, u8 *b, s32 c) {
     }
 }
 
-Unk02003260A *func_020038b0(UnkStruct_02003b30 *a) {
+Unk02003260A *func_020038b0(CharacterMgr *a) {
     Unk02003260A *p;
 
     p = a->mUnk_20;
@@ -307,7 +307,7 @@ u8 func_020038ac(Unk02003260B *a) {
     return a->mUnk_04;
 }
 
-Unk02003260B *func_02003878(UnkStruct_02003b30 *a) {
+Unk02003260B *func_02003878(CharacterMgr *a) {
     Unk02003260B *p;
     u32 i;
     Unk02003260B *q;
@@ -322,7 +322,7 @@ Unk02003260B *func_02003878(UnkStruct_02003b30 *a) {
     return 0;
 }
 
-s32 func_02003810(UnkStruct_02003b30 *a, s32 b) {
+s32 func_02003810(CharacterMgr *a, s32 b) {
     Unk02003260G *p;
     u32 i;
     s32 r;
@@ -356,7 +356,7 @@ s32 func_02003810(UnkStruct_02003b30 *a, s32 b) {
     return -1;
 }
 
-Unk02003260A *func_02003758(UnkStruct_02003b30 *a, s32 b) {
+Unk02003260A *func_02003758(CharacterMgr *a, s32 b) {
     Unk02003260G *p;
     s32 i;
     Unk02003260A *q;
@@ -401,7 +401,7 @@ Unk02003260A *func_02003758(UnkStruct_02003b30 *a, s32 b) {
 }
 
 static inline Unk02003260C *func_02003674_inline(Vec3 *c) {
-    Unk02003260F *m;
+    MapMgr *m;
     Unk02003260C **v1;
     s32 i;
 
@@ -418,7 +418,7 @@ static inline Unk02003260C *func_02003674_inline(Vec3 *c) {
     return 0;
 }
 
-s32 func_02003674(UnkStruct_02003b30 *a, u32 b, Vec3 *c) {
+s32 func_02003674(CharacterMgr *a, u32 b, Vec3 *c) {
     Unk02003260C *o;
     Unk02003260D s;
     u16 h;
@@ -452,7 +452,7 @@ s32 func_02003674(UnkStruct_02003b30 *a, u32 b, Vec3 *c) {
     return -1;
 }
 
-s32 func_02003568(UnkStruct_02003b30 *a, u32 b) {
+s32 func_02003568(CharacterMgr *a, u32 b) {
     Unk02003260G *p;
     u32 i;
     Unk02003260A *q;
@@ -492,7 +492,7 @@ s32 func_02003568(UnkStruct_02003b30 *a, u32 b) {
     return -1;
 }
 
-s32 func_0200345c(UnkStruct_02003b30 *a, u32 b) {
+s32 func_0200345c(CharacterMgr *a, u32 b) {
     Unk02003260G *p;
     u32 i;
     Unk02003260A *q;
@@ -532,7 +532,7 @@ s32 func_0200345c(UnkStruct_02003b30 *a, u32 b) {
     return -1;
 }
 
-s32 func_02003260(UnkStruct_02003b30 *a, u32 b, Vec3 *c, s32 d) {
+s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d) {
     if (b >= 0x4000) {
         u32 v1 = (u16) b;
         s32 v2 = d << 9;

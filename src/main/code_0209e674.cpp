@@ -251,10 +251,10 @@ s32 func_0209e674(UnkStruct_020a2fb4 *a, s32 b) {
             s32 x = a->mUnk_34[a->mUnk_28--];
             a->mUnk_34[++a->mUnk_28] = 0;
             if (b == 0) {
-                UnkStruct_0209a610 *p = a->mUnk_190;
+                MessageWindow *p = a->mUnk_190;
                 if (p != 0) {
                     if (p != 0) {
-                        p->~UnkStruct_0209a610();
+                        p->~MessageWindow();
                         func_020b20cc(p);
                     }
                 }
@@ -280,7 +280,7 @@ s32 func_0209e674(UnkStruct_020a2fb4 *a, s32 b) {
             break;
         case 32: {
             Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0);
-            Unk020f4724 *t = data_020f4724;
+            MenuMgr *t = data_020f4724;
             func_02070c4c(t, o->vfunc_2c());
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
@@ -308,7 +308,7 @@ s32 func_0209e674(UnkStruct_020a2fb4 *a, s32 b) {
         case 37: {
             func_02015834(&data_020f18ac->mUnk_60dc[a->mUnk_160]);
             s32 v = *((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60cd) - 1;
-            Unk020f4724 *t = data_020f4724;
+            MenuMgr *t = data_020f4724;
             if (v >= 0) {
                 func_020628b8(OFFSET_PTR(Unk02063384, t, 0xb4), v);
             }

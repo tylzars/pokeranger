@@ -12,7 +12,7 @@
 #include "main/code_02029ee4.h"
 #include "main/code_0208cca4.h"
 
-int UnkStruct_02074ad4::func_02074ad4(int a, int b) {
+int MenuClearChecker::func_02074ad4(int a, int b) {
     if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
         if (func_0208fd3c(mUnk_a2c8, a, b)) {
             return 1;
@@ -29,7 +29,7 @@ int UnkStruct_02074ad4::func_02074ad4(int a, int b) {
     return 0;
 }
 
-int UnkStruct_02074ad4::func_02074b44() {
+int MenuClearChecker::func_02074b44() {
     if (func_02020278(this)) {
         if (func_0202025c(this)) {
             return 1;
@@ -38,12 +38,12 @@ int UnkStruct_02074ad4::func_02074b44() {
     return 0;
 }
 
-void UnkStruct_02074ad4::func_02074b64() {
+void MenuClearChecker::func_02074b64() {
     func_0208cca4(this, 1, 0, 10, 0);
     mUnk_a312 = 4;
 }
 
-int UnkStruct_02074ad4::func_02074b84() {
+int MenuClearChecker::func_02074b84() {
     s32 a;
     s32 b;
     s32 v1;
@@ -69,7 +69,7 @@ int UnkStruct_02074ad4::func_02074b84() {
     u8 d;
 
     func_0208e6f4(&mUnk_87a0);
-    func_0208a04c((UnkStruct_0208a0b4 *) this);
+    func_0208a04c((MenuPlayerSub *) this);
     switch (mUnk_a312) {
         case 0:
             func_020745ec(this);
@@ -192,9 +192,9 @@ int UnkStruct_02074ad4::func_02074b84() {
     return 27;
 }
 
-UnkStruct_02074ad4::~UnkStruct_02074ad4() {
+MenuClearChecker::~MenuClearChecker() {
     s32 i;
-    Unk0208fc40 *p;
+    TouchObj *p;
 
     p = mUnk_a2c8;
     if (p != 0) {
@@ -228,7 +228,7 @@ UnkStruct_02074ad4::~UnkStruct_02074ad4() {
     func_020b6714(data_020f5008, 0x56, 1);
 }
 
-UnkStruct_02074ad4::UnkStruct_02074ad4(s32 *a)
+MenuClearChecker::MenuClearChecker(s32 *a)
     : mUnk_8748(0), mUnk_874c(0), mUnk_8750(0), mUnk_8778(0), mUnk_a2c0(0), mUnk_a2c4(0), mUnk_a2c8(0), mUnk_a2dc(3) {
     mUnk_a310 = 0;
     mUnk_a312 = 0;
@@ -236,8 +236,8 @@ UnkStruct_02074ad4::UnkStruct_02074ad4(s32 *a)
     mUnk_a314 = 0;
     mUnk_a315 = 0;
     func_0201d5e0(*this, 2);
-    func_0208a028((UnkStruct_0208a0b4 *) this);
-    func_020899f4((UnkStruct_0208a0b4 *) this);
+    func_0208a028((MenuPlayerSub *) this);
+    func_020899f4((MenuPlayerSub *) this);
     func_0208e818(&mUnk_87a0, data_020eaa10[22]);
     func_02029f10(&mUnk_87a0.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_87a0.mUnk_0e00, 0);
@@ -246,7 +246,7 @@ UnkStruct_02074ad4::UnkStruct_02074ad4(s32 *a)
     mUnk_87a0.mUnk_0e52 = 0;
 }
 
-void UnkStruct_02074ad4::func_020753f0() {
+void MenuClearChecker::func_020753f0() {
     u32 v;
     s32 i;
     s32 f;
@@ -273,7 +273,7 @@ void UnkStruct_02074ad4::func_020753f0() {
     }
 }
 
-void UnkStruct_02074ad4::func_0207548c() {
+void MenuClearChecker::func_0207548c() {
     u32 v;
     s32 i;
     s32 f;
@@ -300,7 +300,7 @@ void UnkStruct_02074ad4::func_0207548c() {
     }
 }
 
-void UnkStruct_02074ad4::func_02075528() {
+void MenuClearChecker::func_02075528() {
     u32 v;
     u32 a;
     u32 h;

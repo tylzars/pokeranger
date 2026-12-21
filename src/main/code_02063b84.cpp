@@ -2,14 +2,14 @@
 
 #pragma thumb on
 
-Unk02063924::Unk02063924(u16 a) : Unk02063b84(a) {
+InfoHpGaugePointObj::InfoHpGaugePointObj(u16 a) : InfoHpGaugeObj(a) {
     mUnk_4c = 0x1000;
     mUnk_50 = 0;
     mUnk_51 = 0;
     mUnk_52 = 0;
 }
 
-Unk02063924::Unk02063924(Unk02063924 &a) : Unk02063b84(a) {
+InfoHpGaugePointObj::InfoHpGaugePointObj(InfoHpGaugePointObj &a) : InfoHpGaugeObj(a) {
     mUnk_4c = a.mUnk_4c;
     mUnk_50 = a.mUnk_50;
     mUnk_51 = a.mUnk_51;

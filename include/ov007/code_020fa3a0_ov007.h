@@ -31,9 +31,9 @@ extern char data_ov007_020fb82c[];
 
 void func_ov007_020fafb4();
 
-inline UnkStruct_0202b5b0::~UnkStruct_0202b5b0() {}
+inline BgMgrBase::~BgMgrBase() {}
 
-inline UnkStruct_0202b57c::~UnkStruct_0202b57c() {
+inline BgMgr::~BgMgr() {
     data_020f3988 = 0;
 }
 
@@ -66,10 +66,10 @@ public:
     virtual void func_v1();
 };
 
-class UnkStruct_ov007_020fa3a0 : public UnkStruct_02066b4c {
+class EffectFadeBase : public EffectBase {
 public:
-    UnkStruct_ov007_020fa3a0();
-    virtual ~UnkStruct_ov007_020fa3a0();
+    EffectFadeBase();
+    virtual ~EffectFadeBase();
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v6();
@@ -79,10 +79,10 @@ public:
     /* 2ba */ u8 mUnk_2ba;
 };
 
-class UnkStruct_020fb318 : public UnkStruct_ov007_020fa3a0 {
+class DistselectPlayer : public EffectFadeBase {
 public:
-    UnkStruct_020fb318(s32 b);
-    virtual ~UnkStruct_020fb318();
+    DistselectPlayer(s32 b);
+    virtual ~DistselectPlayer();
     virtual void func_v4();
     virtual void func_v6();
     void func_020fafcc();
@@ -102,16 +102,16 @@ public:
     /* 2ed */ u8 mUnk_2ed;
 };
 
-class UnkStruct_020fadf8 : public UnkStruct_0201f360 {
+class ModeDistselectInit : public Mode {
 public:
-    UnkStruct_020fadf8();
-    virtual ~UnkStruct_020fadf8();
+    ModeDistselectInit();
+    virtual ~ModeDistselectInit();
 };
 
-class UnkStruct_020fa8d4 : public UnkStruct_020fadf8 {
+class ModeDistselect : public ModeDistselectInit {
 public:
-    UnkStruct_020fa8d4();
-    virtual ~UnkStruct_020fa8d4();
+    ModeDistselect();
+    virtual ~ModeDistselect();
     virtual UnkStruct_0201e8d0B *func_v118();
     virtual void func_v119();
     s32 func_020fa3e8(s32 b, s32 c);
@@ -121,18 +121,18 @@ public:
     /* 0080 */ Unk02007340B mUnk_0080;
     /* 009c */ UnkStruct_020b7ac8 mUnk_009c;
     /* 00ac */ Unk02014c24 mUnk_00ac;
-    /* 3180 */ UnkStruct_0202b57c mUnk_3180;
+    /* 3180 */ BgMgr mUnk_3180;
     /* 31d0 */ Unk020f4fd0 mUnk_31d0;
     /* 31d4 */ Unk02097f4cB mUnk_31d4;
     /* 3200 */ UnkStruct_02097f74 mUnk_3200;
     /* 3230 */ Unk020f4754B mUnk_3230;
-    /* 329c */ UnkStruct_0209a610 *mUnk_329c;
+    /* 329c */ MessageWindow *mUnk_329c;
     /* 32a0 */ u8 mUnk_32a0[0x800];
     /* 3aa0 */ void *mUnk_3aa0;
-    /* 3aa4 */ Unk0202c330 mUnk_3aa4;
+    /* 3aa4 */ Bg mUnk_3aa4;
     /* 3acc */ Unk02048accA mUnk_3acc;
-    /* 90d4 */ UnkStruct_020fb318 mUnk_90d4;
-    /* 93c4 */ UnkStruct_020fb318 mUnk_93c4;
+    /* 90d4 */ DistselectPlayer mUnk_90d4;
+    /* 93c4 */ DistselectPlayer mUnk_93c4;
     /* 96b4 */ UnkStruct_0208eebc mUnk_96b4;
     /* 9724 */ s32 mUnk_9724;
     /* 9728 */ u8 mUnk_9728;

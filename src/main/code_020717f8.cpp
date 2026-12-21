@@ -22,7 +22,7 @@ static inline s32 func_020717f8_inline(void *a) {
     return func_02029ef4(a);
 }
 
-s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
+s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
     s32 i;
     s32 k;
     s32 m;
@@ -44,9 +44,9 @@ s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
             }
             if (mUnk_7640 > 5) {
-                func_0208dc04(OFFSET_PTR(UnkStruct_0208d59c, this, 0x75b4), mUnk_7640 - 5, mUnk_764d);
+                func_0208dc04(OFFSET_PTR(DictionaryScrollBarCtrl, this, 0x75b4), mUnk_7640 - 5, mUnk_764d);
             } else {
-                func_0208dc04(OFFSET_PTR(UnkStruct_0208d59c, this, 0x75b4), 0, 0);
+                func_0208dc04(OFFSET_PTR(DictionaryScrollBarCtrl, this, 0x75b4), 0, 0);
             }
             func_02072500(this, func_02097f74(data_020f474c, 18, mUnk_75ec->mUnk_06));
             func_020731a0(this, mUnk_75ec->mUnk_01);
@@ -64,7 +64,7 @@ s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
             }
             break;
         case 2:
-            func_0208dc20(OFFSET_PTR(UnkStruct_0208d59c, this, 0x75b4), a, b);
+            func_0208dc20(OFFSET_PTR(DictionaryScrollBarCtrl, this, 0x75b4), a, b);
             if (mUnk_764e == 1) {
                 for (i = 0; i < 6; i++) {
                     if (mUnk_7570[i]->mUnk_7c != 0) {

@@ -26,9 +26,9 @@
 
 #pragma thumb off
 
-inline UnkStruct_0205399c::~UnkStruct_0205399c() {}
+inline MapBase::~MapBase() {}
 
-UnkStruct_020519cc::~UnkStruct_020519cc() {
+Map::~Map() {
     if (mUnk_1a38 != 0) {
         func_020b20b0(mUnk_1a38);
     }
@@ -72,16 +72,16 @@ UnkStruct_020519cc::~UnkStruct_020519cc() {
     }
 }
 
-s32 UnkStruct_020519cc::vfunc_82() {
+s32 Map::vfunc_82() {
     data_020f44d4 = &mUnk_036c;
     return 1;
 }
 
-void UnkStruct_020519cc::vfunc_83() {
+void Map::vfunc_83() {
     data_020f44d4 = 0;
 }
 
-void UnkStruct_020519cc::func_02051260(Unk020519ccB *a) {
+void Map::func_02051260(Unk020519ccB *a) {
     a->mUnk_1e48 = 1;
     a->mUnk_1e4c = mUnk_04;
     a->mUnk_1e50 = 0;
@@ -106,7 +106,7 @@ void UnkStruct_020519cc::func_02051260(Unk020519ccB *a) {
     }
 }
 
-void UnkStruct_020519cc::vfunc_8() {
+void Map::vfunc_8() {
     mUnk_19f8.x = mUnk_0324 << 12;
     mUnk_19f8.y = 0;
     mUnk_19f8.z = mUnk_0326 << 12;
@@ -117,7 +117,7 @@ void UnkStruct_020519cc::vfunc_8() {
     mUnk_19ec.z = v.z;
 }
 
-void UnkStruct_020519cc::func_02051100() {
+void Map::func_02051100() {
     if (mUnk_1a29 != 0) {
         reg_G2_BG3CNT |= 0x40;
         if (mUnk_1a33 < 43) {
@@ -141,11 +141,11 @@ void UnkStruct_020519cc::func_02051100() {
     }
 }
 
-s32 UnkStruct_020519cc::func_020510f8() {
+s32 Map::func_020510f8() {
     return mUnk_036c.mUnk_04;
 }
 
-s32 UnkStruct_020519cc::vfunc_2() {
+s32 Map::vfunc_2() {
     if (mUnk_1a3c != 0) {
         if (mUnk_1a50[0].mUnk_00 != 0) {
             mUnk_1a50[0].mUnk_00 = mUnk_1a50[0].mUnk_00 - 1;
@@ -233,7 +233,7 @@ s32 UnkStruct_020519cc::vfunc_2() {
     return 0;
 }
 
-s32 UnkStruct_020519cc::vfunc_3() {
+s32 Map::vfunc_3() {
     s32 r = vfunc_2();
     func_0205f42c(&mUnk_0374);
     if (mUnk_1a31 != 0) {
@@ -258,7 +258,7 @@ s32 UnkStruct_020519cc::vfunc_3() {
     return r;
 }
 
-s32 UnkStruct_020519cc::vfunc_4() {
+s32 Map::vfunc_4() {
     UnkStruct_020f44bc_2 *p = data_020f44bc->mUnk_6f2c;
     data_020f44bc->mUnk_6f2c = (UnkStruct_020f44bc_2 *) this;
     if (mUnk_19e4 != 0) {
@@ -268,13 +268,13 @@ s32 UnkStruct_020519cc::vfunc_4() {
     return 0;
 }
 
-void UnkStruct_020519cc::vfunc_5() {
+void Map::vfunc_5() {
     if (mUnk_19e4 != 0) {
         func_02058f48(mUnk_19e4, this);
     }
 }
 
-void UnkStruct_020519cc::vfunc_6() {
+void Map::vfunc_6() {
     func_02007ad0((Unk02003260G *) &mUnk_1920);
     func_0202c938((Unk020346f0C *) &mUnk_1924);
     func_02090dc8(&mUnk_19a0);
@@ -286,11 +286,11 @@ void UnkStruct_020519cc::vfunc_6() {
     }
 }
 
-s32 UnkStruct_020519cc::func_02050bc4() {
+s32 Map::func_02050bc4() {
     return 1;
 }
 
-void UnkStruct_020519cc::func_02050a8c() {
+void Map::func_02050a8c() {
     s32 b = 0;
     u16 c;
     if (mUnk_1a30 != 0 || mUnk_1a2f != 0) {
@@ -320,7 +320,7 @@ void UnkStruct_020519cc::func_02050a8c() {
     }
 }
 
-s32 UnkStruct_020519cc::func_02050970() {
+s32 Map::func_02050970() {
     s32 b = mUnk_1a7c[4].mUnk_06;
     if (b > 0) {
         u32 d = 0x160000c0 | (b << 16);
@@ -347,14 +347,14 @@ s32 UnkStruct_020519cc::func_02050970() {
     return 0;
 }
 
-void UnkStruct_020519cc::func_0205094c(s32 a, s32 b) {
+void Map::func_0205094c(s32 a, s32 b) {
     if (mUnk_19dc != 0) {
         func_020542f8(mUnk_19dc, a, b);
     }
 }
 
-void UnkStruct_020519cc::func_0205088c(s32 a, s32 b) {
-    UnkStruct_020555a8 *p = mUnk_19e0;
+void Map::func_0205088c(s32 a, s32 b) {
+    MapBg *p = mUnk_19e0;
     if (p == 0) {
         return;
     }
@@ -370,9 +370,9 @@ void UnkStruct_020519cc::func_0205088c(s32 a, s32 b) {
     func_020542f8(p, (((a - 128) * x) >> 12) + 128, (((b - 96) * y) >> 12) + 96);
 }
 
-void UnkStruct_020519cc::func_02050888() {}
+void Map::func_02050888() {}
 
-void UnkStruct_020519cc::vfunc_7(UnkStruct_02053f40 *a) {
+void Map::vfunc_7(ZSortCamera *a) {
     s32 d = mUnk_1a10.x >> 9;
     s32 e = mUnk_1a10.z >> 9;
     func_0205094c(d, e);
@@ -430,7 +430,7 @@ void UnkStruct_020519cc::vfunc_7(UnkStruct_02053f40 *a) {
     }
 }
 
-void UnkStruct_020519cc::vfunc_9() {
+void Map::vfunc_9() {
     if (mUnk_1a1c == 2) {
         if (mUnk_1a20 <= 0) {
             mUnk_1a24 = 0;

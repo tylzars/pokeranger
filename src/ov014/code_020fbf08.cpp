@@ -19,7 +19,7 @@ static inline s32 func_ov014_020fbf08_inline(FSFile *f) {
 }
 
 #pragma thumb on
-void UnkStruct_020fc498::func_ov014_020fbf08(u32 a) {
+void ModeDictionary::func_ov014_020fbf08(u32 a) {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *p;

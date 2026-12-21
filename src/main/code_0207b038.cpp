@@ -75,7 +75,7 @@ static inline Unk020f4fd0 *func_0207b038_inline2() {
     return g;
 }
 
-void UnkStruct_0207e554::func_0207b038() {
+void MenuFile::func_0207b038() {
     u16 *r;
     u16 *p;
     u16 h;

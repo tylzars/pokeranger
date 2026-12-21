@@ -8,7 +8,7 @@
 
 #pragma thumb off
 
-void func_02022ffc(Unk02022808 *a) {
+void func_02022ffc(CaptureLine *a) {
     if (a->mUnk_4c80 != 0) {
         if (a->mUnk_4c81 != 0) {
             func_02020788(a);
@@ -46,7 +46,7 @@ void func_02022ffc(Unk02022808 *a) {
     }
 }
 
-void func_02022f98(Unk02022808 *a) {
+void func_02022f98(CaptureLine *a) {
     if (a->mUnk_e2c0 != 0) {
         a->mUnk_e2c0 = a->mUnk_e2c0 - 1;
         s32 t = a->mUnk_e2c0 >> 2;

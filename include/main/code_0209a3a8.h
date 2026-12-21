@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02099bd8.h"
 
-class UnkStruct_0209a610;
+class MessageWindow;
 
 struct Unk0209a3a8 {
     /* 0x00 */ s32 mUnk_00;
@@ -28,4 +28,4 @@ struct Unk0209a3a8B {
 
 extern Unk0209a3a8B data_020ed664[];
 
-void func_0209a3a8(UnkStruct_0209a610 *a, Unk0209a3a8 *b);
+void func_0209a3a8(MessageWindow *a, Unk0209a3a8 *b);

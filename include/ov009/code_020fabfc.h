@@ -17,38 +17,38 @@ struct Unk020fb044C {
     /* 00 */ u32 pad_00[0xc35];
 };
 
-class UnkStruct_020fb864 : public UnkStruct_020fb628 {
+class SaveDialog0 : public SaveDialog {
 public:
-    UnkStruct_020fb864(s32 a);
-    virtual ~UnkStruct_020fb864();
+    SaveDialog0(s32 a);
+    virtual ~SaveDialog0();
 };
 
-class UnkStruct_020fb894 : public UnkStruct_020fb628 {
+class SaveDialog2 : public SaveDialog {
 public:
-    UnkStruct_020fb894(s32 a);
-    virtual ~UnkStruct_020fb894();
+    SaveDialog2(s32 a);
+    virtual ~SaveDialog2();
 };
 
-class UnkStruct_020fb8c4 : public UnkStruct_020fb628 {
+class UnkStruct_020fb8c4 : public SaveDialog {
 public:
     UnkStruct_020fb8c4(s32 a);
     virtual ~UnkStruct_020fb8c4();
 };
 
-class UnkStruct_020fb83c : public UnkStruct_020fb920 {
+class Error : public State {
 public:
-    UnkStruct_020fb83c(s32 a);
-    virtual ~UnkStruct_020fb83c();
+    Error(s32 a);
+    virtual ~Error();
     virtual s32 func_v2();
 
     /* 04 */ u32 mUnk_04;
     /* 08 */ Unk020fa3a0 mUnk_08;
 };
 
-class UnkStruct_020fb8f4 : public UnkStruct_020fb920 {
+class RengerNet : public State {
 public:
-    UnkStruct_020fb8f4();
-    virtual ~UnkStruct_020fb8f4();
+    RengerNet();
+    virtual ~RengerNet();
     virtual s32 func_v2();
 
     union {
@@ -58,20 +58,20 @@ public:
     /* 08 */ Unk020fa3a0B mUnk_08;
 };
 
-class UnkStruct_020fb130 : public UnkStruct_0201f360 {
+class ModeSaveCompleteInit : public Mode {
 public:
-    UnkStruct_020fb130();
-    virtual ~UnkStruct_020fb130();
+    ModeSaveCompleteInit();
+    virtual ~ModeSaveCompleteInit();
 };
 
-class UnkStruct_020faf60 : public UnkStruct_020fb130 {
+class ModeSaveComplete : public ModeSaveCompleteInit {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
-    UnkStruct_020faf60();
-    virtual ~UnkStruct_020faf60();
-    virtual UnkStruct_0201e8d0B * func_v118();
+    ModeSaveComplete();
+    virtual ~ModeSaveComplete();
+    virtual UnkStruct_0201e8d0B *func_v118();
     virtual void func_v119();
 
     /* 34 */ s32 mUnk_34;
@@ -83,6 +83,6 @@ public:
     /* 78 */ Unk020f4754 mUnk_78;
     union {
         /* e4 */ s32 mUnk_e4;
-        /* e4 */ UnkStruct_020fb920 *mUnk_e4B;
+        /* e4 */ State *mUnk_e4B;
     };
 };

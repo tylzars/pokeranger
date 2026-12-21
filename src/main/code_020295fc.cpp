@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_020295fc(Unk020295fc *a) {
+void func_020295fc(Obj *a) {
     a->mUnk_1c = 0;
     a->mUnk_20 = 0;
     a->mUnk_24 = 0;

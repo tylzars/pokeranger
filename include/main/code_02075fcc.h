@@ -23,10 +23,10 @@ void func_02076984(void *a);
 void func_02076adc(void *a);
 void func_02076dd0(void *a, u16 b, u16 c, u8 d);
 
-class UnkStruct_02076100 : public UnkStruct_02071058 {
+class MenuContest : public MenuBase {
 public:
-    UnkStruct_02076100(s32 *a);
-    virtual ~UnkStruct_02076100();
+    MenuContest(s32 *a);
+    virtual ~MenuContest();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -56,7 +56,7 @@ public:
     /* 0b04 */ Unk02096248 mUnk_0b04;
     /* 0b28 */ u8 pad_0b28[0x800];
     /* 1328 */ s32 mUnk_1328;
-    /* 132c */ Unk0202c330 mUnk_132c;
+    /* 132c */ Bg mUnk_132c;
     /* 1354 */ UnkStruct_0208eebc mUnk_1354;
     /* 13c4 */ UnkStruct_0208eebc mUnk_13c4;
     /* 1434 */ s32 mUnk_1434;

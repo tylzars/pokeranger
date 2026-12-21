@@ -250,7 +250,7 @@ void func_02013948(UnkStruct_02007bc4 *a) {
 
 #pragma thumb off
 
-UnkStruct_02002970::UnkStruct_02002970() {
+MapFgmHandle::MapFgmHandle() {
     mUnk_10 = 0;
     mUnk_14 = 0;
     mUnk_18 = 0;
@@ -259,13 +259,13 @@ UnkStruct_02002970::UnkStruct_02002970() {
 
 #pragma thumb off
 
-inline UnkStruct_02002760::~UnkStruct_02002760() {
+inline Control::~Control() {
     mUnk_04 = 0;
 }
 
 // non-matching: size: the D0 copy this definition emits is 0x34 bytes (ARM) where the function at its address is 0x20
 // bytes (Thumb); the D1 copy matches
-UnkStruct_020138ec::~UnkStruct_020138ec() {}
+PlayerPad::~PlayerPad() {}
 
 #pragma thumb off
 
@@ -285,10 +285,10 @@ extern s32 data_020dc734[];
 
 #pragma thumb on
 
-static inline Unk02007048 *func_02012ef4_inline(Unk02003260A *p) {
-    Unk02007048 *q = (Unk02007048 *) p;
+static inline Billboard *func_02012ef4_inline(Unk02003260A *p) {
+    Billboard *q = (Billboard *) p;
     if (p != 0) {
-        q = (Unk02007048 *) ((u8 *) p + 8);
+        q = (Billboard *) ((u8 *) p + 8);
     }
     return q;
 }
@@ -327,7 +327,7 @@ inline Unk02012ef4E::Unk02012ef4E() {
 }
 
 UnkStruct_02012c6c::UnkStruct_02012c6c(Unk02003260D *b, Unk02003260C *c)
-    : UnkStruct_0200568c((Unk02040018E *) c), mUnk_480(0), mUnk_484(0), mUnk_488(0) {
+    : Character((Unk02040018E *) c), mUnk_480(0), mUnk_484(0), mUnk_488(0) {
     Unk02003260A *a = (Unk02003260A *) this;
     Vec3 v;
     s32 e;
@@ -522,7 +522,7 @@ UnkStruct_02012c6c::UnkStruct_02012c6c(Unk02003260D *b, Unk02003260C *c)
         }
         func_02005420((Unk0206450cB *) &a->mUnk_45c, func_02012ef4_inline(a), y, (Unk020054e0B *) data_020dc784, 31,
                       (Unk02005450B **) &a->mUnk_574, 1);
-        Unk02007048 *z = func_02012ef4_inline(a);
+        Billboard *z = func_02012ef4_inline(a);
         func_020079b0((Unk020079b0 *) &a->mUnk_68c);
         a->mUnk_68c = z;
         a->mUnk_690 = &a->mUnk_574;
@@ -569,7 +569,7 @@ UnkStruct_02012c6c::UnkStruct_02012c6c(Unk02003260D *b, Unk02003260C *c)
         a->mUnk_390 = w.x;
         a->mUnk_394 = w.y;
         a->mUnk_398 = w.z;
-        func_0200702c((Unk02007048 *) &a->mUnk_08, &w);
+        func_0200702c((Billboard *) &a->mUnk_08, &w);
         a->mUnk_3d0 = 0;
         a->mUnk_3dc = a->mUnk_630;
         Vec3 x;
@@ -815,7 +815,7 @@ s32 func_02012810(UnkStruct_02007bc4 *a, s32 b) {
             }
             a->mUnk_404 = data_020dc890[c].mUnk_00[a->mUnk_550->mUnk_04];
             if (a->mUnk_68c != 0 && ((s32 *) a->mUnk_690)[c] != 0) {
-                func_020070c8((Unk02007048 *) a->mUnk_68c, (Unk02007048B *) ((s32 *) a->mUnk_690)[c]);
+                func_020070c8((Billboard *) a->mUnk_68c, (Unk02007048B *) ((s32 *) a->mUnk_690)[c]);
                 a->mUnk_696 = c;
                 a->mUnk_69c = -1;
                 a->mUnk_69a = 0;
@@ -831,7 +831,7 @@ s32 func_02012810(UnkStruct_02007bc4 *a, s32 b) {
                 a->mUnk_6b8.mUnk_08 = 0;
             }
             if (a->mUnk_6b8.mUnk_00 != 0 && ((s32 *) a->mUnk_6b8.mUnk_04)[e] != 0) {
-                func_020070c8((Unk02007048 *) a->mUnk_6b8.mUnk_00, (Unk02007048B *) ((s32 *) a->mUnk_6b8.mUnk_04)[e]);
+                func_020070c8((Billboard *) a->mUnk_6b8.mUnk_00, (Unk02007048B *) ((s32 *) a->mUnk_6b8.mUnk_04)[e]);
                 a->mUnk_6b8.mUnk_0a = e;
                 a->mUnk_6b8.mUnk_10 = -1;
                 a->mUnk_6b8.mUnk_0e = 0;

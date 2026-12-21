@@ -26,7 +26,7 @@
 s32 func_02091160(Unk02092d04 *a) {
     Unk02003260C *r;
     Unk02058450D t;
-    Unk02003260F *g;
+    MapMgr *g;
     Unk0204fc00B *p;
     Vec3 *v;
     s32 i;
@@ -52,14 +52,14 @@ s32 func_02091160(Unk02092d04 *a) {
             t.mUnk_04 = p->mUnk_0a;
             func_02058244(&a->mUnk_2fc, r, &t, p);
         }
-        func_0204fbb4((UnkStruct_020519cc *) a->mUnk_2f8, (Unk020519ccI *) a->mUnk_644);
+        func_0204fbb4((Map *) a->mUnk_2f8, (Unk020519ccI *) a->mUnk_644);
         a->mUnk_644 = 0;
         return 1;
     }
     return 0;
 }
 
-void func_0209115c(Unk02092d04 *a, UnkStruct_02064f60 *b) {}
+void func_0209115c(Unk02092d04 *a, CollCommon *b) {}
 
 void func_0209110c(Unk02092d04 *a, Unk0206549c *b) {
     if (b != 0) {
@@ -79,7 +79,7 @@ void func_0209110c(Unk02092d04 *a, Unk0206549c *b) {
 
 Vec3 func_02090f98(Unk02092d04 *a, UnkStruct_020346f0 *b) {
     Vec3 t;
-    Unk02007048 *w;
+    Billboard *w;
     s32 i;
     a->mUnk_69c = b->vfunc_4();
     for (i = 0; i < 8; i++) {
@@ -108,7 +108,7 @@ Vec3 func_02090f98(Unk02092d04 *a, UnkStruct_020346f0 *b) {
     return u;
 }
 
-void func_02090f38(Unk02092d04 *a, UnkStruct_0200568c *b) {
+void func_02090f38(Unk02092d04 *a, Character *b) {
     if (a->mUnk_69c == 47 || a->mUnk_69c == 48) {
         func_02091574(a, 24);
         b->func_02002474(a->vfunc_76());
@@ -120,7 +120,7 @@ s32 func_02090f2c(Unk02092d04 *a) {
     return func_02091910(a);
 }
 
-void func_02090eb8(Unk02092d04 *a, UnkStruct_0200568c *b) {
+void func_02090eb8(Unk02092d04 *a, Character *b) {
     if (a->mUnk_69c == 47 || a->mUnk_69c == 48) {
         func_020021e8(&a->mUnk_5c0->mUnk_2a0, (u32) a->mUnk_5c0->mUnk_30, 1);
         func_02091574(a, 27);

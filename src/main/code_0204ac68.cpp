@@ -56,7 +56,7 @@ static inline Unk020194b0 *func_0204ac68_inline(s16 a) {
 
 // non-matching: regs, order: the loop locals in r7/r8/r9 vs r9/r7/r8 (+0x1750 to +0x201c); 52 words differ (first
 // +0x1068)
-int UnkStruct_02049e1c::func_0204ac68() {
+int MapSnatch::func_0204ac68() {
     s32 a;
     s32 b;
     s32 c;
@@ -73,7 +73,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
     Unk020f4724B *o;
     Unk020f18acB *g;
     Unk020194b0 *x;
-    UnkStruct_020519cc::vfunc_2();
+    Map::vfunc_2();
     o = data_020f4724->mUnk_09c;
     if (o == 0) {
         b = -1;
@@ -107,7 +107,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
         case 1:
             a = 0;
             mUnk_1b01 = 0;
-            if (func_02020278((UnkStruct_02074ad4 *) data_020f18c8) != 0) {
+            if (func_02020278((MenuClearChecker *) data_020f18c8) != 0) {
                 data_020f1908 = 1;
                 data_020f1904 = 1;
                 func_020202dc(data_020f18c8, 10);
@@ -182,7 +182,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
             break;
         case 3:
             mUnk_1b01 = 0;
-            if (func_02020278((UnkStruct_02074ad4 *) data_020f18c8) != 0) {
+            if (func_02020278((MenuClearChecker *) data_020f18c8) != 0) {
                 func_020a5f58(data_020f4fb4, 0);
                 data_020f1908 = 1;
                 data_020f1904 = 0;
@@ -296,12 +296,12 @@ int UnkStruct_02049e1c::func_0204ac68() {
                 } else if (mUnk_1cb4 == 16) {
                     c = q->vfunc_34();
                     d = q->vfunc_35();
-                    func_020273bc((Unk02022808 *) mUnk_19e8, mUnk_1cb4, c, d);
+                    func_020273bc((CaptureLine *) mUnk_19e8, mUnk_1cb4, c, d);
                     mUnk_1b76 = 1;
                 } else {
                     c = q->vfunc_34();
                     d = q->vfunc_35();
-                    func_020273bc((Unk02022808 *) mUnk_19e8, mUnk_1cb4, c, d);
+                    func_020273bc((CaptureLine *) mUnk_19e8, mUnk_1cb4, c, d);
                 }
                 mUnk_1ba2 = 40;
                 mUnk_1aec = 7;
@@ -797,7 +797,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
         Vec3 v = mUnk_19ec;
         v.x += 0x11000;
         v.z += mUnk_1ba4 + 0xc800;
-        ((UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18)->func_02053adc(&v, 0);
+        ((ZSortCamera *) data_020f44bc->mUnk_6f18)->func_02053adc(&v, 0);
     }
     if (mUnk_1aec == 2 || mUnk_1aec == 8 || mUnk_1aec == 19 || mUnk_1aec == 21 || mUnk_1aec == 22 || mUnk_1aec == 29) {
         func_0205f42c(&mUnk_0374);

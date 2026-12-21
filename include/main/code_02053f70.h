@@ -4,7 +4,7 @@
 #include "matrix_2x2_identity.h"
 
 struct Unk02096248F;
-class UnkStruct_020555a8;
+class MapBg;
 
 typedef struct Unk020f44ccA {
     /* 00 */ Unk020c1404 mUnk_00[4];
@@ -40,25 +40,25 @@ union Unk02053f70D {
     /* 00 */ Unk02053f70C mUnk_00C;
 };
 
-void func_02054070(UnkStruct_020555a8 *a, Unk02096248F *b);
-void func_0205407c(UnkStruct_020555a8 *a, Unk02096248F *b);
-s32 func_020540ec(UnkStruct_020555a8 *a, s32 b);
-s32 func_02054120(UnkStruct_020555a8 *a, Unk02096248F *b);
-void func_02054190(UnkStruct_020555a8 *a, u8 b);
-void func_020541b8(UnkStruct_020555a8 *a, u16 b);
-void func_020541e0(UnkStruct_020555a8 *a);
-void func_020542f8(UnkStruct_020555a8 *a, s32 b, s32 c);
-void func_02054598(UnkStruct_020555a8 *a);
-s32 func_0205459c(UnkStruct_020555a8 *a, s32 b, s32 c);
-void func_020545e0(UnkStruct_020555a8 *a, s32 b, s32 c);
+void func_02054070(MapBg *a, Unk02096248F *b);
+void func_0205407c(MapBg *a, Unk02096248F *b);
+s32 func_020540ec(MapBg *a, s32 b);
+s32 func_02054120(MapBg *a, Unk02096248F *b);
+void func_02054190(MapBg *a, u8 b);
+void func_020541b8(MapBg *a, u16 b);
+void func_020541e0(MapBg *a);
+void func_020542f8(MapBg *a, s32 b, s32 c);
+void func_02054598(MapBg *a);
+s32 func_0205459c(MapBg *a, s32 b, s32 c);
+void func_020545e0(MapBg *a, s32 b, s32 c);
 void func_020546b4(s32 a, s32 b, s32 c);
 void func_020546e4(s32 a, s32 b, s32 c);
-void func_02054714(UnkStruct_020555a8 *a, s32 b, s32 c);
-void func_02054be0(UnkStruct_020555a8 *a, s32 b, s32 c);
-void func_02054d74(UnkStruct_020555a8 *a);
-void func_02054d80(UnkStruct_020555a8 *a);
-u8 func_02054d8c(UnkStruct_020555a8 *a);
-u8 func_02054d94(UnkStruct_020555a8 *a);
+void func_02054714(MapBg *a, s32 b, s32 c);
+void func_02054be0(MapBg *a, s32 b, s32 c);
+void func_02054d74(MapBg *a);
+void func_02054d80(MapBg *a);
+u8 func_02054d8c(MapBg *a);
+u8 func_02054d94(MapBg *a);
 
 struct Unk020f458c;
 

@@ -61,17 +61,17 @@ Unk02096248B *func_02097440(Unk02096248B **a, s32 b);
 void func_02097160(UnkStruct_02096d18 *a, s32 b);
 void func_020972dc(UnkStruct_02096d18 *a);
 
-class UnkStruct_020979b0 {
+class MsgWindow {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
-    UnkStruct_020979b0();
-    virtual ~UnkStruct_020979b0();
+    MsgWindow();
+    virtual ~MsgWindow();
     virtual void func_v2();
 
-    /* 004 */ UnkStruct_020979b0 *mUnk_004;
-    /* 008 */ UnkStruct_020979b0 *mUnk_008;
+    /* 004 */ MsgWindow *mUnk_004;
+    /* 008 */ MsgWindow *mUnk_008;
     /* 00c */ u8 mUnk_00c;
     /* 00d */ u8 pad_00d[0x3];
     /* 010 */ u8 mUnk_010;
@@ -105,41 +105,41 @@ public:
     /* a68 */ void (*mUnk_a68)(void *, s32, s32);
 };
 
-u32 func_020975ec(UnkStruct_020979b0 *a);
-u32 func_02097604(UnkStruct_020979b0 *a);
-u32 func_02097614(UnkStruct_020979b0 *a);
-u32 func_02097620(UnkStruct_020979b0 *a);
-void func_02097598(UnkStruct_020979b0 *a);
-void func_0209762c(UnkStruct_020979b0 *a);
-u32 func_020976e0(UnkStruct_020979b0 *a);
-u32 func_020976f4(UnkStruct_020979b0 *a);
-void func_02097708(UnkStruct_020979b0 *a, u8 b, u8 c, u8 d);
-void func_02097718(UnkStruct_020979b0 *a);
-s32 func_02097724(UnkStruct_020979b0 *a);
-s32 func_02097738(UnkStruct_020979b0 *a);
-void func_0209774c(UnkStruct_020979b0 *a);
-void func_02097768(UnkStruct_020979b0 *a);
-void func_02097778(UnkStruct_020979b0 *a);
-void func_02097794(UnkStruct_020979b0 *a, s32 b);
-void func_020977b0(UnkStruct_020979b0 *a);
-void func_020977d0(UnkStruct_020979b0 *a);
-void func_02097808(UnkStruct_020979b0 *a);
-void func_0209782c(UnkStruct_020979b0 *a, u8 b, u8 c);
-void func_02097838(UnkStruct_020979b0 *a);
-void func_020978d4(UnkStruct_020979b0 *a);
+u32 func_020975ec(MsgWindow *a);
+u32 func_02097604(MsgWindow *a);
+u32 func_02097614(MsgWindow *a);
+u32 func_02097620(MsgWindow *a);
+void func_02097598(MsgWindow *a);
+void func_0209762c(MsgWindow *a);
+u32 func_020976e0(MsgWindow *a);
+u32 func_020976f4(MsgWindow *a);
+void func_02097708(MsgWindow *a, u8 b, u8 c, u8 d);
+void func_02097718(MsgWindow *a);
+s32 func_02097724(MsgWindow *a);
+s32 func_02097738(MsgWindow *a);
+void func_0209774c(MsgWindow *a);
+void func_02097768(MsgWindow *a);
+void func_02097778(MsgWindow *a);
+void func_02097794(MsgWindow *a, s32 b);
+void func_020977b0(MsgWindow *a);
+void func_020977d0(MsgWindow *a);
+void func_02097808(MsgWindow *a);
+void func_0209782c(MsgWindow *a, u8 b, u8 c);
+void func_02097838(MsgWindow *a);
+void func_020978d4(MsgWindow *a);
 
-class UnkStruct_020972e8 : public UnkStruct_02029434 {
+class KeyWaitObj : public ObjBase {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
-    UnkStruct_020972e8();
-    virtual ~UnkStruct_020972e8();
+    KeyWaitObj();
+    virtual ~KeyWaitObj();
 
     /* 50 */ s32 mUnk_50;
 };
 
-void func_02097aa8(UnkStruct_020972e8 *a, s32 b);
+void func_02097aa8(KeyWaitObj *a, s32 b);
 
 inline Unk020f4fd0::Unk020f4fd0() {
     data_020f4fd0 = this;

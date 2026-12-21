@@ -41,9 +41,9 @@ extern "C" char SDK_OVERLAY_OV015_ID[];
 
 #pragma thumb on
 
-inline UnkStruct_0202b5b0::~UnkStruct_0202b5b0() {}
+inline BgMgrBase::~BgMgrBase() {}
 
-inline UnkStruct_0202b57c::~UnkStruct_0202b57c() {
+inline BgMgr::~BgMgr() {
     data_020f3988 = 0;
 }
 
@@ -51,9 +51,9 @@ void func_ov012_020faee4() {
     *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
 }
 
-inline UnkStruct_020fad90::~UnkStruct_020fad90() {}
+inline ModeCheckSystemInit::~ModeCheckSystemInit() {}
 
-UnkStruct_020fad90::UnkStruct_020fad90() {
+ModeCheckSystemInit::ModeCheckSystemInit() {
     FS_LoadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
     DC_FlushAll();
     IC_InvalidateAll();
@@ -80,7 +80,7 @@ UnkStruct_020fad90::UnkStruct_020fad90() {
     reg_OS_IME = 1;
 }
 
-UnkStruct_020faa78::UnkStruct_020faa78() : mUnk_5808(0), mUnk_600c(0), mUnk_6010(0) {
+ModeCheckSystem::ModeCheckSystem() : mUnk_5808(0), mUnk_600c(0), mUnk_6010(0) {
     mUnk_6038 = 0;
     mUnk_603c = 0;
     mUnk_6040 = 0;
@@ -95,11 +95,11 @@ UnkStruct_020faa78::UnkStruct_020faa78() : mUnk_5808(0), mUnk_600c(0), mUnk_6010
     data_ov012_020fb380 = this;
 }
 
-UnkStruct_020faa78::~UnkStruct_020faa78() {
+ModeCheckSystem::~ModeCheckSystem() {
     if (func_02098a3c(data_020f4754, mUnk_5808) != 0) {
-        UnkStruct_0209a610 *p = mUnk_5808;
+        MessageWindow *p = mUnk_5808;
         if (p != 0) {
-            p->UnkStruct_0209a610::~UnkStruct_0209a610();
+            p->MessageWindow::~MessageWindow();
             func_020b20cc(p);
         }
     }

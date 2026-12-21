@@ -26,9 +26,9 @@ struct Unk0206e45c {
     /* 48 */ s32 mUnk_48;
 };
 
-class UnkStruct_0206e34c : public UnkStruct_02066b4c {
+class EffectControl : public EffectBase {
 public:
-    virtual ~UnkStruct_0206e34c();
+    virtual ~EffectControl();
 };
 
 void func_0206e3f8(Unk020655e0B *a, Unk020655e0B **b);

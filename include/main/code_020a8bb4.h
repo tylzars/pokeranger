@@ -54,10 +54,10 @@ typedef struct Unk020f4fbcE {
     /* 6 */ u16 mUnk_06;
 } Unk020f4fbcE;
 
-class UnkStruct_020a90fc : public UnkStruct_02066b4c {
+class DemoArrow : public EffectBase {
 public:
-    UnkStruct_020a90fc(char *a);
-    virtual ~UnkStruct_020a90fc();
+    DemoArrow(char *a);
+    virtual ~DemoArrow();
 
     /* 2b8 */ Unk02007048B *mUnk_2b8;
 };

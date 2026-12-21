@@ -123,7 +123,7 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
         if (func_02058360(&a->mUnk_2fc, b) == 0) {
             h = func_02058338(b);
             if (h != 0) {
-                m = ((Unk020519ccP *) ((u8 *) d + 4))->func_020568dc(h);
+                m = ((MapData *) ((u8 *) d + 4))->func_020568dc(h);
                 if (m->mUnk_08 != 0x69 && m->mUnk_0b != 0x69) {
                     i = func_020051fc(a);
                     j = func_02005208(a);
@@ -141,7 +141,7 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
         if (func_02058360(&a->mUnk_2fc, c) == 0) {
             h = func_02058338(c);
             if (h != 0) {
-                m = ((Unk020519ccP *) ((u8 *) d + 4))->func_020568dc(h);
+                m = ((MapData *) ((u8 *) d + 4))->func_020568dc(h);
                 if (m->mUnk_08 == 0x69 || m->mUnk_0b == 0x69) {
                     if (func_0201c21c(data_020f18b8, 0x100000) > 0) {
                         if (e != 0) {
@@ -292,7 +292,7 @@ void UnkStruct_02007bc4::func_020090d8() {
 
 s32 func_020094ec(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
     if (a->mUnk_48c == 1) {
-        if (func_02064a28((UnkStruct_02064f60 *) &a->mUnk_2b8, b, c) != 0) {
+        if (func_02064a28((CollCommon *) &a->mUnk_2b8, b, c) != 0) {
             return 1;
         }
     }
@@ -444,7 +444,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
     return g;
 }
 
-class UnkStruct_02053f40 *func_02009aa4(Unk02004000 *a, s32 b) {
+class ZSortCamera *func_02009aa4(Unk02004000 *a, s32 b) {
     if (a->mUnk_64 == 0) {
         return 0;
     }
@@ -500,7 +500,7 @@ void func_02009b68(Unk02003260A *a) {
     if (func_02012ac0(b) != 0) {
         return;
     }
-    ((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_020045c0();
+    ((Character *) a)->Character::func_020045c0();
     if (a->mUnk_60e != 0) {
         return;
     }

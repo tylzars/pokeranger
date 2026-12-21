@@ -61,7 +61,7 @@ struct Unk020fa800A {
     u8 *mUnk_00;
 };
 
-static inline void func_020fa800_inline(UnkStruct_020fa734 *t, Unk020fa800B a) {
+static inline void func_020fa800_inline(ModeLetter *t, Unk020fa800B a) {
     u8 *b = a.mUnk_00;
     u8 *o = t->mUnk_40;
     if (o != a.mUnk_00) {
@@ -74,7 +74,7 @@ static inline s32 func_ov006_020fa800_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-UnkStruct_020fa734::UnkStruct_020fa734() {
+ModeLetter::ModeLetter() {
     s32 i;
     mUnk_34 = 0;
     mUnk_38 = 0;
@@ -219,7 +219,7 @@ UnkStruct_020fa734::UnkStruct_020fa734() {
     reg_GXS_DB_DISPCNT |= 0x10000;
 }
 
-UnkStruct_020fa734::~UnkStruct_020fa734() {
+ModeLetter::~ModeLetter() {
     func_020b6750(data_020f5008, 30);
     func_020b6750(data_020f5008, 31);
     func_020b6750(data_020f5008, 26);
@@ -230,7 +230,7 @@ UnkStruct_020fa734::~UnkStruct_020fa734() {
     func_020b20cc(mUnk_40);
 }
 
-UnkStruct_0201e8d0B *UnkStruct_020fa734::func_v118() {
+UnkStruct_0201e8d0B *ModeLetter::func_v118() {
     u32 a = mUnk_38++;
     if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4001) != 0) {
         mUnk_34 = mUnk_38;
@@ -288,7 +288,7 @@ UnkStruct_0201e8d0B *UnkStruct_020fa734::func_v118() {
     return 0;
 }
 
-void UnkStruct_020fa734::func_v119() {
+void ModeLetter::func_v119() {
     if (mUnk_38 >= 0xf8c) {
         return;
     }

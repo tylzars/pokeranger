@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-UnkStruct_02097ef0::UnkStruct_02097ef0() {
+MessageBitmap::MessageBitmap() {
     data_020f4748 = this;
     mUnk_04 = 2;
 }

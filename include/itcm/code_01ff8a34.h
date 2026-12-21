@@ -21,8 +21,8 @@ struct Unk01ff8cf0 : Unk02007558 {
     /* 0x14 */ u16 mUnk_14[1];
 };
 
-void func_01ff8a34(Unk02007048 *a, u32 b);
-void func_01ff8b04(Unk02007048 *a);
+void func_01ff8a34(Billboard *a, u32 b);
+void func_01ff8b04(Billboard *a);
 void func_01ff8bbc(Unk01ff8bbc *a);
 s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b);
 s32 func_01ff90a0(Unk020075cc *a);

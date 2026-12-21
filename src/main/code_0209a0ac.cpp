@@ -24,7 +24,7 @@ static inline s32 func_0209a0ac_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_0209a0ac(UnkStruct_0209a610 *a) {
+void func_0209a0ac(MessageWindow *a) {
     UnkStruct_020ad118 g;
     FSFile f;
     s32 c;

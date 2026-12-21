@@ -4,13 +4,13 @@
 #include "main/code_020834ec.h"
 #include "main/code_0207e270.h"
 
-class UnkStruct_02081964;
+class MenuPokemonTap;
 
 struct Unk0207fe9cA {
     /* 00 */ s16 mUnk_00[7];
 };
 
-s32 func_020807f4(UnkStruct_02081964 *a, s32 b, s32 c);
+s32 func_020807f4(MenuPokemonTap *a, s32 b, s32 c);
 
 // Declared here until the code that defines them is added.
 
@@ -23,10 +23,10 @@ extern u8 data_020eb2d8[];
 extern u8 data_020eb2f0[];
 extern u8 data_020eb300[];
 
-class UnkStruct_0207fbd0 : public UnkStruct_020837b4 {
+class MenuYakumono : public MenuPokemonBase {
 public:
-    UnkStruct_0207fbd0(const Unk020737c8D &a);
-    virtual ~UnkStruct_0207fbd0();
+    MenuYakumono(const Unk020737c8D &a);
+    virtual ~MenuYakumono();
     virtual s32 func_v6(s32 a, s32 b, s32 c);
     virtual s32 func_v26();
     virtual void func_v27();
@@ -38,13 +38,13 @@ public:
 
     /* 5fbe */ u8 pad_5fbe[0x2];
     /* 5fc0 */ void *mUnk_5fc0;
-    /* 5fc4 */ Unk020295fc *mUnk_5fc4[12];
+    /* 5fc4 */ Obj *mUnk_5fc4[12];
 };
 
-class UnkStruct_020806b0 : public UnkStruct_020837b4 {
+class MenuPokemonNewEntry : public MenuPokemonBase {
 public:
-    UnkStruct_020806b0(const Unk020737c8D &a);
-    virtual ~UnkStruct_020806b0();
+    MenuPokemonNewEntry(const Unk020737c8D &a);
+    virtual ~MenuPokemonNewEntry();
     virtual s32 func_v6(s32 a, s32 b, s32 c);
     virtual s32 func_v26();
     virtual void func_v27();
@@ -56,5 +56,5 @@ public:
 
     /* 5fbe */ u8 pad_5fbe[0x2];
     /* 5fc0 */ void *mUnk_5fc0;
-    /* 5fc4 */ Unk020295fc *mUnk_5fc4[3];
+    /* 5fc4 */ Obj *mUnk_5fc4[3];
 };

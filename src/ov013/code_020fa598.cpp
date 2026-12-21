@@ -22,7 +22,7 @@
 #include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-s32 UnkStruct_021033d4::func_ov013_020fa598(s32 a) {
+s32 ModeCommu::func_ov013_020fa598(s32 a) {
     if ((a & 3) == 0) {
         if (a % 100 == 0) {
             if (a % 400 == 0) {
@@ -35,7 +35,7 @@ s32 UnkStruct_021033d4::func_ov013_020fa598(s32 a) {
     return 0;
 }
 
-s32 UnkStruct_021033d4::func_ov013_020fa5d0(s32 a, s32 b, s32 c) {
+s32 ModeCommu::func_ov013_020fa5d0(s32 a, s32 b, s32 c) {
     s32 r = 0;
     for (; b < c; b++) {
         if (b == 2) {
@@ -53,7 +53,7 @@ s32 UnkStruct_021033d4::func_ov013_020fa5d0(s32 a, s32 b, s32 c) {
     return r;
 }
 
-s32 func_ov013_020fa61c(UnkStruct_021033d4 *a) {
+s32 func_ov013_020fa61c(ModeCommu *a) {
     s32 r = 1;
     u32 b;
     s32 c;
@@ -87,7 +87,7 @@ s32 func_ov013_020fa61c(UnkStruct_021033d4 *a) {
     return r;
 }
 
-void UnkStruct_021033d4::func_ov013_020fa704(s32 a) {
+void ModeCommu::func_ov013_020fa704(s32 a) {
     switch (a) {
         case 0:
             mUnk_bc3c = 1;
@@ -111,19 +111,19 @@ void UnkStruct_021033d4::func_ov013_020fa704(s32 a) {
     }
 }
 
-void UnkStruct_021033d4::func_ov013_020fa758() {
+void ModeCommu::func_ov013_020fa758() {
     if (mUnk_b62c != 0) {
         func_02029f10(mUnk_b62c, (0xcb - mUnk_bd66) & 0x1ff, 0x4f);
     }
 }
 
-inline UnkStruct_0208ddd4::UnkStruct_0208ddd4() : Unk020295fc(0x60) {
+inline UnkStruct_0208ddd4::UnkStruct_0208ddd4() : Obj(0x60) {
     mUnk_54 = 0;
     mUnk_58 = 0x6400;
     mUnk_4c = func_020b20e8(0x6400);
 }
 
-void func_ov013_020fa788(UnkStruct_021033d4 *a, s32 b) {
+void func_ov013_020fa788(ModeCommu *a, s32 b) {
     if (a->mUnk_b62c == 0) {
         a->mUnk_b62c = new UnkStruct_0208ddd4();
     }
@@ -143,7 +143,7 @@ void func_ov013_020fa788(UnkStruct_021033d4 *a, s32 b) {
     func_02029ee4(a->mUnk_b62c, 1);
 }
 
-void func_ov013_020fa848(UnkStruct_021033d4 *a, s32 b, s32 c, u16 **d) {
+void func_ov013_020fa848(ModeCommu *a, s32 b, s32 c, u16 **d) {
     s32 e = 1;
     s32 i;
     s32 f;
@@ -151,7 +151,7 @@ void func_ov013_020fa848(UnkStruct_021033d4 *a, s32 b, s32 c, u16 **d) {
     s32 h;
     s32 z;
     s32 y;
-    func_0208dc20(OFFSET_PTR(UnkStruct_0208d59c, a, 0xb648), b, c);
+    func_0208dc20(OFFSET_PTR(DictionaryScrollBarCtrl, a, 0xb648), b, c);
     if (a->mUnk_bd7d == 1) {
         for (i = 0; i < 5; i++) {
             if (a->mUnk_b5e4[i]->mUnk_7c != 0 || a->mUnk_b5e4[i]->mUnk_7b != 0) {
@@ -231,7 +231,7 @@ void func_ov013_020fa848(UnkStruct_021033d4 *a, s32 b, s32 c, u16 **d) {
     }
 }
 
-void func_ov013_020fabac(UnkStruct_021033d4 *a, s32 b, u16 **c) {
+void func_ov013_020fabac(ModeCommu *a, s32 b, u16 **c) {
     s32 i;
     s32 n = 4;
     s32 z;
@@ -239,10 +239,10 @@ void func_ov013_020fabac(UnkStruct_021033d4 *a, s32 b, u16 **c) {
     a->func_ov013_0210214c();
     if ((u32) b < 5) {
         n = b;
-        func_0208dc04(OFFSET_PTR(UnkStruct_0208d59c, a, 0xb648), 0, 0);
-        ((UnkStruct_02105420 *) &a->mUnk_b648)->func_v1(1);
+        func_0208dc04(OFFSET_PTR(DictionaryScrollBarCtrl, a, 0xb648), 0, 0);
+        ((CommuScrollBarCtrl *) &a->mUnk_b648)->func_v1(1);
     } else {
-        func_0208dc04(OFFSET_PTR(UnkStruct_0208d59c, a, 0xb648), b - 4, 0);
+        func_0208dc04(OFFSET_PTR(DictionaryScrollBarCtrl, a, 0xb648), b - 4, 0);
     }
     z = 0;
     y = 0;

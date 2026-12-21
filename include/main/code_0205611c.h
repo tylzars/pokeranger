@@ -6,7 +6,7 @@ struct Unk02003260A;
 class Unk02040018E;
 struct Unk02048accD;
 struct Unk02059db8I;
-class UnkStruct_020519cc;
+class Map;
 
 class Unk0205611cA {
 public:
@@ -44,7 +44,7 @@ extern u8 data_020e7010[];
 
 void func_0205611c(Unk02059db8I *a, Unk02003260A *b, s32 c);
 s32 func_020561bc(Unk02059db8I *a, s32 b);
-void func_020561ec(Unk02059db8I *a, UnkStruct_020519cc *b);
+void func_020561ec(Unk02059db8I *a, Map *b);
 s32 func_0205657c();
 s32 func_02056580();
 s32 func_02056584();

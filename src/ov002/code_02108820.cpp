@@ -271,7 +271,7 @@ void func_ov002_02108e3c(Unk020fb90c *a, u32 b) {
     }
 }
 
-s32 func_ov002_02108fe0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_02108fe0(ModeField *a, s32 b, Unk02108820B *c) {
     s32 r = 0;
     Unk020f18ac *d;
     Unk020fb90c *o;
@@ -310,7 +310,7 @@ found:
     return r;
 }
 
-s32 func_ov002_021090c4(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_021090c4(ModeField *a, s32 b, Unk02108820B *c) {
     s32 r = 0;
     s32 i;
     Unk020f18ac *d;
@@ -346,13 +346,13 @@ found:
     return r;
 }
 
-s32 func_ov002_02109194(UnkStruct_0210b9d8 *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
+s32 func_ov002_02109194(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
     s32 r;
     s32 i;
     Unk020f18ac *e;
     Unk020fb90c *o;
     s32 n;
-    if (func_020708cc((Unk020f4724 *) a->mUnk_bfa8, c->mUnk_00, c->mUnk_04) != 0) {
+    if (func_020708cc((MenuMgr *) a->mUnk_bfa8, c->mUnk_00, c->mUnk_04) != 0) {
         return 0;
     }
     if (func_02062d28((Unk02063384 *) ((u8 *) a->mUnk_bfa8 + 0xb4), c->mUnk_00, c->mUnk_04) != 0) {
@@ -391,7 +391,7 @@ found:
     return r;
 }
 
-s32 func_ov002_021092a0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_021092a0(ModeField *a, s32 b, Unk02108820B *c) {
     Unk020fb90c *o = a->mUnk_bfa4[b];
     s32 r = 0;
     s32 v;
@@ -411,15 +411,15 @@ s32 func_ov002_021092a0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
     return r != 0 ? 2 : 0;
 }
 
-s32 func_ov002_02109314(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_02109314(ModeField *a, s32 b, Unk02108820B *c) {
     return 0;
 }
 
-s32 func_ov002_02109318(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_02109318(ModeField *a, s32 b, Unk02108820B *c) {
     return 0;
 }
 
-s32 func_ov002_0210931c(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_0210931c(ModeField *a, s32 b, Unk02108820B *c) {
     s32 r = 0;
     Unk020fb90c *o = a->mUnk_bfa4[b];
     Unk02003260A *y;
@@ -445,7 +445,7 @@ s32 func_ov002_0210931c(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
     return r != 0 ? 2 : 0;
 }
 
-s32 func_ov002_021093d4(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_021093d4(ModeField *a, s32 b, Unk02108820B *c) {
     Unk020fb90c *o = a->mUnk_bfa4[b];
     if (func_ov002_020fff98(o) != 0) {
         func_020076c0(&o->mUnk_43c, 0);
@@ -454,11 +454,11 @@ s32 func_ov002_021093d4(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
     return 0;
 }
 
-s32 func_ov002_02109408(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_02109408(ModeField *a, s32 b, Unk02108820B *c) {
     return 0;
 }
 
-s32 func_ov002_0210940c(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_0210940c(ModeField *a, s32 b, Unk02108820B *c) {
     s32 r = 0;
     Unk020fb90c *o = a->mUnk_bfa4[b];
     Unk02003260A *y;
@@ -485,12 +485,12 @@ s32 func_ov002_0210940c(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
     return r != 0 ? 2 : 0;
 }
 
-s32 func_ov002_021094b8(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_021094b8(ModeField *a, s32 b, Unk02108820B *c) {
     func_ov002_020fff98(a->mUnk_bfa4[b]);
     return 0;
 }
 
-s32 func_ov002_021094d4(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_021094d4(ModeField *a, s32 b, Unk02108820B *c) {
     Unk020fb90c *o = a->mUnk_bfa4[b];
     if (func_ov002_020fff98(o) != 0) {
         o->mUnk_488 = 0xf0;
@@ -504,7 +504,7 @@ s32 func_ov002_021094d4(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
     return 0;
 }
 
-s32 func_ov002_0210955c(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_0210955c(ModeField *a, s32 b, Unk02108820B *c) {
     Unk020fb90c *o = a->mUnk_bfa4[b];
     Unk02003260A *y;
     if (func_ov002_020fff98(o) != 0) {
@@ -540,7 +540,7 @@ s32 func_ov002_0210955c(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
     return 0;
 }
 
-s32 func_ov002_02109684(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_02109684(ModeField *a, s32 b, Unk02108820B *c) {
     s32 r = 0;
     Unk020fb90c *o = a->mUnk_bfa4[b];
     Unk02003260A *p1;

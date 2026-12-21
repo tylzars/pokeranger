@@ -5,7 +5,7 @@
 
 struct Unk020f4754;
 struct Unk020f4fbc;
-class UnkStruct_0209a610;
+class MessageWindow;
 
 extern void *data_020e9e34[];
 extern void *data_020e9eb4[];
@@ -28,16 +28,16 @@ extern Unk020eab90 data_020eab90;
 extern Unk020f4754 *data_020f4754;
 extern Unk020f4fbc *data_020f4fbc;
 
-class UnkStruct_02086828 : public UnkStruct_020873ec {
+class MenuMission : public MenuMissionQuestBase {
 public:
-    UnkStruct_02086828(s32 *a);
-    virtual ~UnkStruct_02086828();
+    MenuMission(s32 *a);
+    virtual ~MenuMission();
     virtual s32 func_v6();
     virtual s32 func_v26();
     virtual void func_v27(s32 a);
     virtual s32 func_v28();
 
     /* 54f5 */ u8 pad_54f5[0x3];
-    /* 54f8 */ UnkStruct_0209a610 *mUnk_54f8;
+    /* 54f8 */ MessageWindow *mUnk_54f8;
     /* 54fc */ u8 mUnk_54fc;
 };

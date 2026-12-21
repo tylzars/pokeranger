@@ -36,7 +36,7 @@ static inline s32 func_ov002_02108254_inlineB(Unk0205f51cC *p) {
 
 // non-matching: size, frame: sub sp #108 vs #92; the call result of func_02050244 copied to v with three ldr/str vs
 // ldmia/stmia from sp+80 to sp+68; the loop from 1: no ble guard vs cmp r5 #1 ble; 28 bytes smaller
-s32 func_ov002_02108254(UnkStruct_0210b9d8 *a, s32 b, s32 c, Unk02040018E *d, s32 e, s32 f) {
+s32 func_ov002_02108254(ModeField *a, s32 b, s32 c, Unk02040018E *d, s32 e, s32 f) {
     s32 i;
     s32 n;
     s32 r;

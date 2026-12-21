@@ -53,7 +53,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
     u32 l;
     u8 o;
     u8 q;
-    func_02004388((UnkStruct_0200568c *) a);
+    func_02004388((Character *) a);
     a->mUnk_40c = 0;
     a->mUnk_40e = 0x7fff;
     if ((a->mUnk_418 & 0x1000000) == 0) {

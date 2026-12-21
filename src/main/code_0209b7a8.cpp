@@ -75,7 +75,7 @@ s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b) {
                 if (o != 0) {
                     o->mUnk_418 &= 0xfffffc1f;
                     o->mUnk_418 |= 0x100;
-                    UnkStruct_0209a610 *u = a->mUnk_190;
+                    MessageWindow *u = a->mUnk_190;
                     if (u != 0) {
                         delete u;
                     }
@@ -98,7 +98,7 @@ s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b) {
             s32 r6 = a->mUnk_34[a->mUnk_28--];
             s32 r7 = a->mUnk_34[a->mUnk_28--];
             if (b == 0) {
-                UnkStruct_0209a610 *u = a->mUnk_190;
+                MessageWindow *u = a->mUnk_190;
                 if (u != 0) {
                     delete u;
                 }

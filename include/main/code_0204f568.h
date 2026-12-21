@@ -15,19 +15,19 @@ extern Unk020dd9cc data_020dd9ce[];
 extern Unk020dd9cc data_020dd9e2[];
 
 s32 func_0204f568(s32 a);
-void func_0204f5b4(UnkStruct_020519cc *a);
+void func_0204f5b4(Map *a);
 s32 func_0204f5ec(Unk02040018E *a, Unk02003260A *b);
-void func_0204f6b0(UnkStruct_020519cc *a, s32 b);
-void func_0204f760(UnkStruct_020519cc *a, s32 b);
+void func_0204f6b0(Map *a, s32 b);
+void func_0204f760(Map *a, s32 b);
 s32 func_0204f810(Unk02040018E *a, s32 b);
-void func_0204f818(UnkStruct_020519cc *a, Unk02003260A *b);
+void func_0204f818(Map *a, Unk02003260A *b);
 void func_0204f8cc(Unk02040018E *a, s32 b);
-void func_0204f90c(UnkStruct_020519cc *a, s32 b);
+void func_0204f90c(Map *a, s32 b);
 void func_0204f930(Unk02040018E *a, s32 b, s32 c);
-void func_0204f9b8(UnkStruct_020519cc *a, s32 b, s32 c);
-void func_0204fa44(UnkStruct_020519cc *a, s32 b, s32 c);
-void func_0204fad4(UnkStruct_020519cc *a, s32 b, s32 c, s32 d);
-void func_0204fb34(UnkStruct_020519cc *a, s32 b, s32 c, s32 d);
-void func_0204fbb4(UnkStruct_020519cc *a, Unk020519ccI *b);
+void func_0204f9b8(Map *a, s32 b, s32 c);
+void func_0204fa44(Map *a, s32 b, s32 c);
+void func_0204fad4(Map *a, s32 b, s32 c, s32 d);
+void func_0204fb34(Map *a, s32 b, s32 c, s32 d);
+void func_0204fbb4(Map *a, Unk020519ccI *b);
 
 // Declared here until the code that defines them is added.

@@ -14,7 +14,7 @@
 
 #pragma thumb on
 
-void func_0209a054(UnkStruct_0209a610 *a, s32 b) {
+void func_0209a054(MessageWindow *a, s32 b) {
     if (b != 0) {
         DC_FlushRange(a->mUnk_78, 32);
         func_0209aaa0(a->mUnk_4e, a->mUnk_78, (*a->mUnk_84)->mUnk_00, 32);
@@ -33,7 +33,7 @@ static inline u32 func_02099ea4_inline2(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-void func_02099f88(UnkStruct_0209a610 *a, s32 b) {
+void func_02099f88(MessageWindow *a, s32 b) {
     Unk020b4f84 c;
     FSFile f;
     func_020cbe2c(&f);
@@ -65,21 +65,21 @@ void func_02099f88(UnkStruct_0209a610 *a, s32 b) {
     }
 }
 
-UnkStruct_0209a850 *func_02099f18(UnkStruct_0209a610 *a, s32 b, s32 c, s32 d) {
-    UnkStruct_0209a850 *e;
+MessageWindowObject *func_02099f18(MessageWindow *a, s32 b, s32 c, s32 d) {
+    MessageWindowObject *e;
     if ((u32) (b - 1) <= 1) {
-        e = new UnkStruct_0209a850(b, c, d, a->mUnk_60);
+        e = new MessageWindowObject(b, c, d, a->mUnk_60);
     } else if (a->mUnk_ec != 0) {
-        e = new UnkStruct_0209a850(*a->mUnk_ec, b, c, d);
+        e = new MessageWindowObject(*a->mUnk_ec, b, c, d);
     } else {
-        e = new UnkStruct_0209a850(b, c, d, a->mUnk_60);
+        e = new MessageWindowObject(b, c, d, a->mUnk_60);
         a->mUnk_ec = e;
     }
     return e;
 }
 
-void func_02099ea4(UnkStruct_0209a610 *a, s32 b, s32 c, s32 d, s32 e) {
-    UnkStruct_0209a850 *f;
+void func_02099ea4(MessageWindow *a, s32 b, s32 c, s32 d, s32 e) {
+    MessageWindowObject *f;
     if (e == 1) {
         f = func_0209a818(a->mUnk_e8, b);
         if (f != 0) {
@@ -92,7 +92,7 @@ void func_02099ea4(UnkStruct_0209a610 *a, s32 b, s32 c, s32 d, s32 e) {
         a->mUnk_e8 = func_02099f18(a, b, c, d);
         a->mUnk_e8->mUnk_4c = 0;
     } else {
-        UnkStruct_0209a850 *g = func_02099f18(a, b, c, d);
+        MessageWindowObject *g = func_02099f18(a, b, c, d);
         g->mUnk_4c = a->mUnk_e8;
         a->mUnk_e8 = g;
     }

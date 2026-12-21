@@ -38,7 +38,7 @@ static inline void func_020253a4_inline(Unk020655e0C *e, Unk020655e0B *p) {
     }
 }
 
-void func_02025a54(Unk02022808 *a) {
+void func_02025a54(CaptureLine *a) {
     s32 x;
     s32 y;
     a->mUnk_4c81 = (func_02001af4(&data_020f1878->mUnk_54) & 0x4000) ? 1 : 0;
@@ -69,7 +69,7 @@ void func_02025a54(Unk02022808 *a) {
 
 // non-matching: regs, order: the ldrh at +0xd4 into r0 vs r2; the add of i*3072 at +0xd8 into r1 vs r3; the ldrh at
 // +0xec from [r9, #22] vs [r8, #2]; 22 words differ
-void func_02025858(Unk02022808 *a) {
+void func_02025858(CaptureLine *a) {
     s32 i;
     for (i = 0; i < 5; i++) {
         if (a->mUnk_4c14[i].mUnk_00 > 0) {
@@ -121,7 +121,7 @@ void func_020257e8(Unk02024a4c *a, Unk020655e0 *b) {
     }
 }
 
-void func_020254e8(Unk02022808 *a) {
+void func_020254e8(CaptureLine *a) {
     s32 x = a->mUnk_4c84;
     s32 y = a->mUnk_4c86;
     Unk020655e0C t;
@@ -183,7 +183,7 @@ void func_020254e8(Unk02022808 *a) {
     func_020248b8(a, a->mUnk_e0f0, 6);
 }
 
-void func_020253a4(Unk02022808 *a, Vec3 *b, Vec3 *c) {
+void func_020253a4(CaptureLine *a, Vec3 *b, Vec3 *c) {
     s32 r;
     Unk020655e0C t;
     if (func_0206efd8(&a->mUnk_ddd0)) {
@@ -202,7 +202,7 @@ void func_020253a4(Unk02022808 *a, Vec3 *b, Vec3 *c) {
     }
 }
 
-void func_02025140(Unk02022808 *a) {
+void func_02025140(CaptureLine *a) {
     s32 i;
     s32 m;
     Unk020655e0C t;
@@ -263,7 +263,7 @@ void func_02025140(Unk02022808 *a) {
     }
 }
 
-void func_02024edc(Unk02022808 *a) {
+void func_02024edc(CaptureLine *a) {
     s32 i;
     s32 m;
     Unk020655e0C t;
@@ -324,7 +324,7 @@ void func_02024edc(Unk02022808 *a) {
     }
 }
 
-void func_02024d84(Unk02022808 *a, Vec3 *b) {
+void func_02024d84(CaptureLine *a, Vec3 *b) {
     s32 i;
     Vec3 v;
     Unk020655e0C t;
@@ -351,7 +351,7 @@ void func_02024d84(Unk02022808 *a, Vec3 *b) {
 // non-matching: size, frame: sub sp, #52 vs #84; the values stored to sp+4, sp+12 and sp+28 and loaded back are kept in
 // registers vs loaded from the stack; the Vec3 copies are single loads and stores vs ldm/stm; the element address comes
 // from mla vs mul and add; size 0x2d0 vs 0x338; 137 words differ (first +0x4)
-void func_02024a4c(Unk02022808 *a) {
+void func_02024a4c(CaptureLine *a) {
     s32 i;
     s32 k[8];
     Unk020655e0B *p;

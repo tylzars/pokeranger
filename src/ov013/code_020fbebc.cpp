@@ -42,7 +42,7 @@ static inline void func_ov013_020fbebc_inline2(s32 a, BOOL b) {
     reg_G2_WINOUT = t;
 }
 
-UnkStruct_0201e8d0B *func_ov013_020fbebc(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fbebc(ModeCommu *a, s32 b, s32 c) {
     s32 r;
     func_ov013_02101c38(a, 0x80, 0x6e);
     func_ov013_02101b54(a);

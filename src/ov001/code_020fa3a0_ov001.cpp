@@ -38,7 +38,7 @@
 
 #pragma thumb on
 
-inline UnkStruct_020fa974::UnkStruct_020fa974() : mUnk_04(0), mUnk_08(0) {
+inline State0::State0() : mUnk_04(0), mUnk_08(0) {
     VBlankIntrWait();
     reg_G2S_DB_BG0OFS = 0xaa0000;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffff1fff) | 0x2000;
@@ -48,7 +48,7 @@ inline UnkStruct_020fa974::UnkStruct_020fa974() : mUnk_04(0), mUnk_08(0) {
     reg_G2S_DB_WIN0V = 0x5d67;
 }
 
-inline UnkStruct_020fa9a4::UnkStruct_020fa9a4() : mUnk_04(0), mUnk_08(0) {
+inline State1::State1() : mUnk_04(0), mUnk_08(0) {
     VBlankIntrWait();
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x100;
     reg_G2S_DB_BG0OFS = 0;
@@ -60,7 +60,7 @@ inline UnkStruct_020fa9a4::UnkStruct_020fa9a4() : mUnk_04(0), mUnk_08(0) {
     func_02020294(data_020f18c8, 30);
 }
 
-inline UnkStruct_020fa9d4::UnkStruct_020fa9d4() : mUnk_04(0) {
+inline State2::State2() : mUnk_04(0) {
     VBlankIntrWait();
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x100;
     reg_G2S_DB_BG0OFS = 0x840000;
@@ -150,7 +150,7 @@ Unk020fab80 *func_ov001_020fab58(Unk020fab80 *a) {
     return a;
 }
 
-s32 UnkStruct_020fa9d4::func_v2() {
+s32 State2::func_v2() {
     mUnk_04++;
     if (mUnk_04 == 270) {
         func_020201cc(data_020f18c8, 30);
@@ -159,7 +159,7 @@ s32 UnkStruct_020fa9d4::func_v2() {
     return mUnk_04 > 300;
 }
 
-s32 UnkStruct_020fa9a4::func_v2() {
+s32 State1::func_v2() {
     if (mUnk_08 == 0) {
         mUnk_04++;
         if (mUnk_04 > 120 && ((mUnk_04 / 30) & 1)) {
@@ -181,7 +181,7 @@ s32 UnkStruct_020fa9a4::func_v2() {
     return 0;
 }
 
-s32 UnkStruct_020fa974::func_v2() {
+s32 State0::func_v2() {
     if (mUnk_08 == 0) {
         mUnk_04++;
         if ((mUnk_04 / 30) & 1) {
@@ -205,11 +205,11 @@ s32 UnkStruct_020fa974::func_v2() {
 
 inline UnkStruct_020fa568::~UnkStruct_020fa568() {}
 
-inline UnkStruct_020fa9d4::~UnkStruct_020fa9d4() {}
+inline State2::~State2() {}
 
-inline UnkStruct_020fa9a4::~UnkStruct_020fa9a4() {}
+inline State1::~State1() {}
 
-inline UnkStruct_020fa974::~UnkStruct_020fa974() {}
+inline State0::~State0() {}
 
 static inline void func_ov001_020fa684_inline(Unk020fab80 *a, s32 n) {
     a->mUnk_00 = 0;
@@ -221,8 +221,8 @@ static inline void func_ov001_020fa684_inline(Unk020fab80 *a, s32 n) {
 // non-matching: size, frame: 0x2d4 bytes vs 0x2f0; sub sp #256 vs #268; zero stores to the three-word locals before
 // vs after the add forming their address (+0xd2 on); no pointer words vs three at sp+0; first call to func_0201ef40
 // without vs with r0 setup (adds r0, r5, #0; adds r0, #8); halfword or at +0x6c in r1/r2 vs r2/r1
-UnkStruct_020fa57c::UnkStruct_020fa57c() {
-    UnkStruct_020fa974 *p;
+ModeWarning::ModeWarning() {
+    State0 *p;
     UnkStruct_020fb6cc *q;
     Unk020fab80 g1;
     Unk020fab80 g2;
@@ -231,7 +231,7 @@ UnkStruct_020fa57c::UnkStruct_020fa57c() {
     FSFile f2;
     FSFile f3;
     mUnk_34 = 0;
-    p = new UnkStruct_020fa974;
+    p = new State0;
     mUnk_38 = p;
     reg_GX_POWCNT |= 0x8000;
     func_0201ef40(OFFSET_PTR(Unk0201f034, this, 8));
@@ -285,7 +285,7 @@ UnkStruct_020fa57c::UnkStruct_020fa57c() {
     func_02020294(data_020f18c8, 30);
 }
 
-UnkStruct_020fa57c::~UnkStruct_020fa57c() {
+ModeWarning::~ModeWarning() {
     VBlankIntrWait();
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffffe0ff;
@@ -298,19 +298,19 @@ UnkStruct_020fa57c::~UnkStruct_020fa57c() {
     delete mUnk_34;
 }
 
-void UnkStruct_020fa57c::func_v119() {
+void ModeWarning::func_v119() {
     func_ov001_020fac00(mUnk_34);
 }
 
-UnkStruct_0201e8d0B *UnkStruct_020fa57c::func_v118() {
+UnkStruct_0201e8d0B *ModeWarning::func_v118() {
     if (mUnk_38->func_v2()) {
-        if (dynamic_cast<UnkStruct_020fa974 *>(mUnk_38)) {
+        if (dynamic_cast<State0 *>(mUnk_38)) {
             delete mUnk_38;
-            mUnk_38 = new UnkStruct_020fa9a4;
-        } else if (dynamic_cast<UnkStruct_020fa9a4 *>(mUnk_38)) {
+            mUnk_38 = new State1;
+        } else if (dynamic_cast<State1 *>(mUnk_38)) {
             delete mUnk_38;
-            mUnk_38 = new UnkStruct_020fa9d4;
-        } else if (dynamic_cast<UnkStruct_020fa9d4 *>(mUnk_38)) {
+            mUnk_38 = new State2;
+        } else if (dynamic_cast<State2 *>(mUnk_38)) {
             return data_020f18e4;
         }
     }

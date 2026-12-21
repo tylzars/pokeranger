@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-void func_02097d10(UnkStruct_02097ef0 *a, s32 b) {
+void func_02097d10(MessageBitmap *a, s32 b) {
     s32 j;
     s32 w = 8 - (a->mUnk_13 & 7);
     u8 *s;
@@ -54,7 +54,7 @@ void func_02097d10(UnkStruct_02097ef0 *a, s32 b) {
     }
 }
 
-void func_02097cf4(UnkStruct_02097ef0 *a, s32 b) {
+void func_02097cf4(MessageBitmap *a, s32 b) {
     u8 x = a->mUnk_10;
     u8 y = a->mUnk_12;
     a->mUnk_10 = a->mUnk_11;
@@ -64,7 +64,7 @@ void func_02097cf4(UnkStruct_02097ef0 *a, s32 b) {
     a->mUnk_12 = y;
 }
 
-void func_02097c4c(UnkStruct_02097ef0 *a, s32 b, s32 c, s32 d, s32 e) {
+void func_02097c4c(MessageBitmap *a, s32 b, s32 c, s32 d, s32 e) {
     s32 i;
     s32 j;
     u32 *p;

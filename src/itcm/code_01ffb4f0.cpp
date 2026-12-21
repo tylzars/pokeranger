@@ -28,7 +28,7 @@ static inline s32 func_01ffb4f0_inline(s32 x) {
 
 // non-matching: size: the ldrsh at +0x170: r2 vs r0; no second ldrsh of the +0x38 member vs ldrsh r2 at +0x1f0; 8 bytes
 // smaller
-extern "C" void func_01ffb4f0(UnkStruct_020555a8 *a) {
+extern "C" void func_01ffb4f0(MapBg *a) {
     s32 e;
     s32 f;
     if ((a->mUnk_04 != 0) ? a->mUnk_05 : 0) {
@@ -131,7 +131,7 @@ static inline s32 func_01ffb8b4_inline(Unk02096248F *a) {
 // non-matching: size, frame: sub sp #28 vs #52; push of r4-fp vs r4-r9; ldrsh at +0x30 vs ldrh; ldr into sl, r9, r8 at
 // +0x38 vs ldr into r2, r1, r0 and str to sp+32; str r4, [sp, #4] at +0x1c vs mov r7, r4 and mov r8, #1; 32 bytes
 // smaller
-extern "C" void func_01ffb8b4(UnkStruct_020555a8 *a) {
+extern "C" void func_01ffb8b4(MapBg *a) {
     s32 i;
     u32 h;
     if (a->mUnk_0c != 0) {
@@ -399,7 +399,7 @@ extern "C" s32 func_01ffc280(Unk02058450E *a, Vec3 *b, s32 c) {
     Vec3 m;
     s32 o;
     if (a->mUnk_44 == 0) {
-        Unk02003260F *q = data_020f44bc;
+        MapMgr *q = data_020f44bc;
         for (i = 0; i < 4; i++) {
             if (q->mUnk_6f1c[i] != 0 && q->mUnk_6f1c[i]->vfunc_34(b) != 0) {
                 a->mUnk_44 = q->mUnk_6f1c[i];

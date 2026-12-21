@@ -5,7 +5,7 @@
 #include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-void func_ov013_020faeec(UnkStruct_021033d4 *a) {
+void func_ov013_020faeec(ModeCommu *a) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;

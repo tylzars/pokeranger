@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0209a610;
+class MessageWindow;
 
 struct Unk02099b80 {
     /* 00 */ u8 pad_00[0x4d];
@@ -15,4 +15,4 @@ struct Unk02099b80 {
     /* 56 */ u8 mUnk_56;
 };
 
-void func_02099b80(UnkStruct_0209a610 *a, s32 b, s32 c);
+void func_02099b80(MessageWindow *a, s32 b, s32 c);

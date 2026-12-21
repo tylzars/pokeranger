@@ -5,8 +5,8 @@
 
 struct Unk0208f830 {
     /* 0x000 */ u8 pad_000[0xc90];
-    /* 0xc90 */ Unk020295fc *mUnk_c90;
-    /* 0xc94 */ Unk020295fc *mUnk_c94;
+    /* 0xc90 */ Obj *mUnk_c90;
+    /* 0xc94 */ Obj *mUnk_c94;
     /* 0xc98 */ u8 pad_c98[0x28];
     /* 0xcc0 */ u8 mUnk_cc0;
 };

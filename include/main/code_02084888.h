@@ -6,7 +6,7 @@
 #include "main/code_02072d54.h"
 #include "main/code_02089a2c.h"
 
-class Unk0208fc40;
+class TouchObj;
 class Unk020f4724B;
 
 struct UnkStruct_020e9c34 {
@@ -41,8 +41,8 @@ struct Unk02085324C {
     /* 30e8 */ u8 mUnk_30e8[0x800];
     /* 38e8 */ void *mUnk_38e8;
     /* 38ec */ void *mUnk_38ec;
-    /* 38f0 */ Unk0202c330 mUnk_38f0;
-    /* 3918 */ Unk0202c330 mUnk_3918;
+    /* 38f0 */ Bg mUnk_38f0;
+    /* 3918 */ Bg mUnk_3918;
     /* 3940 */ UnkStruct_0208e818 mUnk_3940;
     /* 4798 */ UnkStruct_0208eebc mUnk_4798;
     /* 4808 */ s32 mUnk_4808;
@@ -65,10 +65,10 @@ extern u8 data_020eb490[];
 extern u8 data_020eb4a4[];
 extern u8 data_020eb4c4[];
 
-class UnkStruct_02085060 : public UnkStruct_0208a0b4 {
+class MenuSetUpBase : public MenuPlayerSub {
 public:
-    UnkStruct_02085060(s32 *a);
-    virtual ~UnkStruct_02085060();
+    MenuSetUpBase(s32 *a);
+    virtual ~MenuSetUpBase();
     void func_02084888();
     void func_02084af8();
     void func_02084df8(u8 a);
@@ -106,13 +106,13 @@ public:
     /* 4658 */ u8 pad_4658[0x2980];
     /* 6fd8 */ void *mUnk_6fd8;
     /* 6fdc */ void *mUnk_6fdc;
-    /* 6fe0 */ Unk0202c330 mUnk_6fe0;
-    /* 7008 */ Unk0202c330 mUnk_7008;
+    /* 6fe0 */ Bg mUnk_6fe0;
+    /* 7008 */ Bg mUnk_7008;
     /* 7030 */ void *mUnk_7030;
     /* 7034 */ s32 mUnk_7034;
     /* 7038 */ void *mUnk_7038;
     /* 703c */ void *mUnk_703c[2];
-    /* 7044 */ Unk0208fc40 *mUnk_7044[5];
+    /* 7044 */ TouchObj *mUnk_7044[5];
     /* 7058 */ u8 mUnk_7058;
     /* 7059 */ u8 mUnk_7059;
     /* 705a */ u8 mUnk_705a;
@@ -122,12 +122,12 @@ public:
     /* 7060 */ s32 mUnk_7060;
 };
 
-class UnkStruct_02085adc : public UnkStruct_02071058 {
+class MenuRankingBase : public MenuBase {
 public:
-    UnkStruct_02085adc(s32 *a)
-        : UnkStruct_02071058(*(Unk020737c8D *) a), mUnk_38e8(0), mUnk_38ec(0), mUnk_38f0(0), mUnk_3918(0),
-          mUnk_4798(0, 2), mUnk_4808(0), mUnk_480c(-1), mUnk_4810(0), mUnk_4811(1) {}
-    virtual ~UnkStruct_02085adc();
+    MenuRankingBase(s32 *a)
+        : MenuBase(*(Unk020737c8D *) a), mUnk_38e8(0), mUnk_38ec(0), mUnk_38f0(0), mUnk_3918(0), mUnk_4798(0, 2),
+          mUnk_4808(0), mUnk_480c(-1), mUnk_4810(0), mUnk_4811(1) {}
+    virtual ~MenuRankingBase();
     s32 func_020858b8(u16 a, u16 b);
     virtual void func_v2();
     virtual void func_v3();
@@ -161,8 +161,8 @@ public:
     /* 30e8 */ u8 mUnk_30e8[0x800];
     /* 38e8 */ void *mUnk_38e8;
     /* 38ec */ void *mUnk_38ec;
-    /* 38f0 */ Unk0202c330 mUnk_38f0;
-    /* 3918 */ Unk0202c330 mUnk_3918;
+    /* 38f0 */ Bg mUnk_38f0;
+    /* 3918 */ Bg mUnk_3918;
     /* 3940 */ UnkStruct_0208e818 mUnk_3940;
     /* 4798 */ UnkStruct_0208eebc mUnk_4798;
     /* 4808 */ s32 mUnk_4808;

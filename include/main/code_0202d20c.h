@@ -16,7 +16,7 @@ public:
 };
 
 struct Unk0202d20cE {
-    UnkStruct_02002970 mUnk_00[1];
+    MapFgmHandle mUnk_00[1];
 };
 
 Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c);

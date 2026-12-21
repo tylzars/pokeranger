@@ -2,7 +2,7 @@
 #include "main/code_02022808.h"
 #include "main/code_02007818.h"
 
-void func_02026ff0(Unk02022808 *a, void *b) {
+void func_02026ff0(CaptureLine *a, void *b) {
     s32 i;
     s32 j;
     s32 t = 0;

@@ -81,7 +81,7 @@ void UnkStruct_0202914c::func_020291b4(s16 a) {
 }
 
 void UnkStruct_0202914c::func_020291a4(s32 a, s32 b, s32 c) {
-    Unk02007048 *p = mUnk_00;
+    Billboard *p = mUnk_00;
     if (p != 0) {
         p->mUnk_70 = a;
         p->mUnk_74 = b;

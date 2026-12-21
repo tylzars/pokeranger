@@ -147,7 +147,7 @@ static inline void func_02080a50_inline3(Unk020f4fd0 *g) {
 
 enum Unk02081964A { Unk02081964A_0 };
 
-void UnkStruct_02081964::func_v31() {
+void MenuPokemonTap::func_v31() {
     Unk020b4f84 u;
     FSFile f;
     u8 *q;
@@ -166,10 +166,10 @@ void UnkStruct_02081964::func_v31() {
         DC_FlushRange(mUnk_5fc4, func_020b4554(&f));
         func_020b5148(&u, mUnk_5fc4, func_020b4554(&f));
         q = func_020b4f84(&u, 0);
-        mUnk_5fcc[0] = new Unk020295fc(32);
+        mUnk_5fcc[0] = new Obj(32);
         func_0202a088(mUnk_5fcc[0], (s32) q, 4, 1);
         for (j = 1; j < 3; j++) {
-            mUnk_5fcc[j] = new Unk020295fc(*mUnk_5fcc[0]);
+            mUnk_5fcc[j] = new Obj(*mUnk_5fcc[0]);
         }
     }
     Unk02081964A h = (Unk02081964A) mUnk_5fe0;
@@ -200,7 +200,7 @@ void UnkStruct_02081964::func_v31() {
         DC_FlushRange(mUnk_5fc0, func_020b4554(&f));
         func_020b5148(&u, mUnk_5fc0, func_020b4554(&f));
         q = func_020b4f84(&u, 0);
-        mUnk_5fc8 = new Unk020295fc(32);
+        mUnk_5fc8 = new Obj(32);
         func_0202a088(mUnk_5fc8, (s32) q, 1, 1);
         func_02029eb4(mUnk_5fc8);
         func_02029ee4(mUnk_5fc8, 1);
@@ -212,7 +212,7 @@ void UnkStruct_02081964::func_v31() {
     }
 }
 
-void UnkStruct_02081964::func_v32() {
+void MenuPokemonTap::func_v32() {
     if (mUnk_0014.mUnk_20 != 0) {
         func_0207018c(data_020f4724, 1);
         func_02029f5c(mUnk_5fc8, 0);
@@ -222,7 +222,7 @@ void UnkStruct_02081964::func_v32() {
     }
 }
 
-void UnkStruct_02081964::func_v29() {
+void MenuPokemonTap::func_v29() {
     u16 *b = (u16 *) func_020b20e8(200);
     u32 *p;
     u16 *t;
@@ -269,7 +269,7 @@ void UnkStruct_02081964::func_v29() {
 
 enum Unk02081964B { Unk02081964B_0 };
 
-void UnkStruct_02081964::func_v28() {
+void MenuPokemonTap::func_v28() {
     u16 *r = (u16 *) func_020b20e8(200);
     s32 e = func_02083be0(&mUnk_514c, mUnk_5fdc);
     Unk020f4fd0 *g;
@@ -354,7 +354,7 @@ void UnkStruct_02081964::func_v28() {
     func_020b20b0(r);
 }
 
-void UnkStruct_02081964::func_v27() {
+void MenuPokemonTap::func_v27() {
     Unk020b4f84 u;
     FSFile f;
     u8 *q;
@@ -397,7 +397,7 @@ void UnkStruct_02081964::func_v27() {
     }
 }
 
-s32 UnkStruct_02081964::func_v26() {
+s32 MenuPokemonTap::func_v26() {
     s32 r;
     switch (mUnk_5fe4) {
         case 0:
@@ -451,12 +451,12 @@ s32 UnkStruct_02081964::func_v26() {
 
 // non-matching: regs: the three parameters are not used; the stores at +0x20 and +0x24 use r2 and r1 where r1 and r0
 // are used (2 words)
-s32 UnkStruct_02081964::func_v11(s32 a, s32 b, s32 c) {
+s32 MenuPokemonTap::func_v11(s32 a, s32 b, s32 c) {
     func_0208e938(&mUnk_50d8, 0, 6, 6, 2, 10, 5);
     mUnk_5fe4 = 0;
 }
 
-void UnkStruct_02081964::func_v10(s32 a) {
+void MenuPokemonTap::func_v10(s32 a) {
     if (func_0208e8e8(&mUnk_50d8)) {
         func_0208e938(&mUnk_50d8, 0, 6, 6, 2, 10, 5);
     }
@@ -465,14 +465,14 @@ void UnkStruct_02081964::func_v10(s32 a) {
     mUnk_5fe4 = 1;
 }
 
-s32 UnkStruct_02081964::func_v5() {
+s32 MenuPokemonTap::func_v5() {
     if (func_02020278(this) != 0 && func_02020430(this) != 0 && func_0208e8e8(&mUnk_50d8) == 0) {
         return 1;
     }
     return 0;
 }
 
-void UnkStruct_02081964::func_v4() {
+void MenuPokemonTap::func_v4() {
     func_0208cca4(this, 0, 1, 10, 0);
     func_02065ccc(data_020f458c, 16);
     if (func_0208e8e8(&mUnk_50d8)) {
@@ -480,7 +480,7 @@ void UnkStruct_02081964::func_v4() {
     }
 }
 
-UnkStruct_02081964::~UnkStruct_02081964() {
+MenuPokemonTap::~MenuPokemonTap() {
     s32 i;
     if (mUnk_5fc8 != 0) {
         if (mUnk_5fc8 != 0) {
@@ -502,7 +502,7 @@ UnkStruct_02081964::~UnkStruct_02081964() {
     }
 }
 
-UnkStruct_02081964::UnkStruct_02081964(const Unk020737c8D &a, s32 b) : UnkStruct_020837b4(a) {
+MenuPokemonTap::MenuPokemonTap(const Unk020737c8D &a, s32 b) : MenuPokemonBase(a) {
     s32 i;
     mUnk_5fc0 = 0;
     mUnk_5fc4 = 0;
@@ -522,13 +522,13 @@ UnkStruct_02081964::UnkStruct_02081964(const Unk020737c8D &a, s32 b) : UnkStruct
     func_v32();
     func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), data_020ea990.mUnk_48);
     func_02029f10(OFFSET_PTR(void, this, 0x5f64), *OFFSET_PTR(s16, this, 0x1c), *OFFSET_PTR(s16, this, 0x1e));
-    func_02029f5c(OFFSET_PTR(Unk020295fc, this, 0x5f64), 0);
+    func_02029f5c(OFFSET_PTR(Obj, this, 0x5f64), 0);
     mUnk_5164.mUnk_0e4c = 3;
     mUnk_5164.mUnk_0e50 = 8;
     mUnk_5164.mUnk_0e52 = 0;
 }
 
-s32 func_02081b3c(UnkStruct_0208339c *a, s32 b, s32 c) {
+s32 func_02081b3c(MenuPokemon *a, s32 b, s32 c) {
     s32 r;
     if (func_0208e8bc(&a->mUnk_5ff0)) {
         if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
@@ -549,7 +549,7 @@ s32 func_02081b3c(UnkStruct_0208339c *a, s32 b, s32 c) {
     return -1;
 }
 
-void func_02081bc8(UnkStruct_0208339c *a, s32 b) {
+void func_02081bc8(MenuPokemon *a, s32 b) {
     a->mUnk_60ec = b;
     a->mUnk_5164.mUnk_0e4c = 4;
     a->mUnk_5164.mUnk_0e50 = 8;
@@ -557,7 +557,7 @@ void func_02081bc8(UnkStruct_0208339c *a, s32 b) {
     func_02065ccc(data_020f458c, 16);
 }
 
-void func_02081c00(UnkStruct_0208339c *a) {
+void func_02081c00(MenuPokemon *a) {
     switch (a->mUnk_60ec) {
         case 3:
             a->mUnk_60e8 -= 32;
@@ -604,12 +604,12 @@ void func_02081c00(UnkStruct_0208339c *a) {
     func_020b66c8(data_020f5008, 128, a->mUnk_60e8 & 0x1ff, 0);
 }
 
-void UnkStruct_0208339c::func_v20(s32 a, s32 b) {
+void MenuPokemon::func_v20(s32 a, s32 b) {
     mUnk_60e4 = a;
     mUnk_60e0 = b;
 }
 
-void func_02081d50(UnkStruct_0208339c *a) {
+void func_02081d50(MenuPokemon *a) {
     UnkStruct_020f18c8 *g;
     s32 t;
     s32 r;
@@ -650,7 +650,7 @@ void func_02081d50(UnkStruct_0208339c *a) {
     }
 }
 
-void func_02081e50(UnkStruct_0208339c *a) {
+void func_02081e50(MenuPokemon *a) {
     Unk020b4f84 u;
     FSFile f;
     s32 t;
@@ -665,11 +665,11 @@ void func_02081e50(UnkStruct_0208339c *a) {
         DC_FlushRange(a->mUnk_5fc0, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_5fc0, func_020b4554(&f));
         t = (s32) func_020b4f84(&u, 0);
-        a->mUnk_5fc8[0] = new Unk020295fc(0);
+        a->mUnk_5fc8[0] = new Obj(0);
         func_0202a088(a->mUnk_5fc8[0], t, 2, 1);
         func_02029f5c(a->mUnk_5fc8[0], 0);
         for (i = 1; i < 5; i++) {
-            a->mUnk_5fc8[i] = new Unk020295fc(*a->mUnk_5fc8[0]);
+            a->mUnk_5fc8[i] = new Obj(*a->mUnk_5fc8[0]);
         }
     }
     func_02081d50(a);

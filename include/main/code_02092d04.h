@@ -8,7 +8,7 @@
 #include "main/code_02058450.h"
 
 struct Unk02005450B;
-struct Unk02007048;
+struct Billboard;
 struct Unk02007048B;
 class Unk02040018E;
 struct Unk02044bd4;
@@ -18,7 +18,7 @@ struct Unk0206a318B;
 struct Unk020f4734B;
 
 struct Unk02092d04;
-class UnkStruct_02064f60;
+class CollCommon;
 
 struct Unk02092d04D {
     virtual void vfunc_0();
@@ -292,7 +292,7 @@ struct Unk02092d04 {
     virtual void vfunc_79();
     virtual void vfunc_80();
     virtual void vfunc_81();
-    virtual void vfunc_82(UnkStruct_02064f60 *a);
+    virtual void vfunc_82(CollCommon *a);
     virtual void vfunc_83(Unk0206549c *a);
     virtual void vfunc_84();
     virtual void vfunc_85();
@@ -418,7 +418,7 @@ struct Unk02092d04 {
     /* 520 */ Unk02092d04B mUnk_520;
     /* 5b8 */ s32 mUnk_5b8;
     /* 5bc */ s32 mUnk_5bc;
-    /* 5c0 */ Unk02007048 *mUnk_5c0;
+    /* 5c0 */ Billboard *mUnk_5c0;
     /* 5c4 */ s32 mUnk_5c4[3];
     /* 5d0 */ u16 mUnk_5d0;
     /* 5d2 */ u8 pad_5d2[0x12];

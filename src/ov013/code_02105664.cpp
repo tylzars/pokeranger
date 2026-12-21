@@ -8,7 +8,7 @@
 #include "ov013/code_02105b1c.h"
 #include "ov013/code_0210574c.h"
 
-inline Unk02007048::~Unk02007048() {
+inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
     func_020b6480((Unk02007558 *) &mUnk_3c);
 }

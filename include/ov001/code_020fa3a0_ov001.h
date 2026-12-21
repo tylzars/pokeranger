@@ -36,39 +36,39 @@ public:
     virtual s32 func_v2() = 0;
 };
 
-class UnkStruct_020fa974 : public UnkStruct_020fa568 {
+class State0 : public UnkStruct_020fa568 {
 public:
-    UnkStruct_020fa974();
-    virtual ~UnkStruct_020fa974();
+    State0();
+    virtual ~State0();
     virtual s32 func_v2();
 
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
-class UnkStruct_020fa9a4 : public UnkStruct_020fa568 {
+class State1 : public UnkStruct_020fa568 {
 public:
-    UnkStruct_020fa9a4();
-    virtual ~UnkStruct_020fa9a4();
+    State1();
+    virtual ~State1();
     virtual s32 func_v2();
 
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
-class UnkStruct_020fa9d4 : public UnkStruct_020fa568 {
+class State2 : public UnkStruct_020fa568 {
 public:
-    UnkStruct_020fa9d4();
-    virtual ~UnkStruct_020fa9d4();
+    State2();
+    virtual ~State2();
     virtual s32 func_v2();
 
     /* 04 */ u32 mUnk_04;
 };
 
-class UnkStruct_020fa57c : public UnkStruct_0201f360 {
+class ModeWarning : public Mode {
 public:
-    UnkStruct_020fa57c();
-    virtual ~UnkStruct_020fa57c();
+    ModeWarning();
+    virtual ~ModeWarning();
     virtual UnkStruct_0201e8d0B *func_v118();
     virtual void func_v119();
 

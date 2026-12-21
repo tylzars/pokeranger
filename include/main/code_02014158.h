@@ -15,9 +15,9 @@ void func_0201417c(Unk0200cd7cA *a, UnkStruct_02007bc4 *b, s32 c, s32 d);
 s32 func_020147b0();
 Unk020147b4A *func_020147b4(Unk020147b4A *a);
 
-class UnkStruct_020138ec : public UnkStruct_02002760 {
+class PlayerPad : public Control {
 public:
-    virtual ~UnkStruct_020138ec();
+    virtual ~PlayerPad();
     virtual void func_v2(s32 a);
     virtual s32 func_v3();
     virtual s32 func_v4();

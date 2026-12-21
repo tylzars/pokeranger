@@ -6,7 +6,7 @@
 
 #pragma thumb off
 
-void func_0201d528(UnkStruct_0201d69c *a, int b) {
+void func_0201d528(BgHandle *a, int b) {
     if (b) {
         if (a->mUnk_04 == 0) {
             func_0201d458(data_020f18c4, a);

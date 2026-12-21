@@ -6,7 +6,7 @@
 
 #pragma thumb off
 
-UnkStruct_02064f60 *func_02065064(UnkStruct_02064f60 *a, u8 b, s32 c) {
+CollCommon *func_02065064(CollCommon *a, u8 b, s32 c) {
     *(void **) a = data_020e820c;
     a->mUnk_04 = b;
     a->mUnk_05 = 0xff;
@@ -14,7 +14,7 @@ UnkStruct_02064f60 *func_02065064(UnkStruct_02064f60 *a, u8 b, s32 c) {
     a->mUnk_07 = 0x21;
     func_020651f8(&a->mUnk_08);
     a->mUnk_34 = c;
-    UnkStruct_02064f60 *d = data_020f4584->mUnk_00;
+    CollCommon *d = data_020f4584->mUnk_00;
     if (d) {
         d->mUnk_38 = a;
         a->mUnk_3c = d;

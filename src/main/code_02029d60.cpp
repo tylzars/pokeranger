@@ -5,7 +5,7 @@
 
 #pragma thumb off
 
-void func_02029de4(Unk020295fc *a) {
+void func_02029de4(Obj *a) {
     if (a->mUnk_20 == 0) {
         return;
     }
@@ -29,7 +29,7 @@ void func_02029de4(Unk020295fc *a) {
     }
 }
 
-void func_02029d60(Unk020295fc *a) {
+void func_02029d60(Obj *a) {
     if (a->mUnk_24 == 0) {
         return;
     }

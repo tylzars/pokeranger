@@ -24,7 +24,7 @@
 #include "ov015/code_02108400.h"
 
 #pragma thumb on
-UnkStruct_0201e8d0B *func_ov013_020fc504(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fc504(ModeCommu *a, s32 b, s32 c) {
     s32 f = 1;
     s32 i;
     s32 j;
@@ -33,7 +33,7 @@ UnkStruct_0201e8d0B *func_ov013_020fc504(UnkStruct_021033d4 *a, s32 b, s32 c) {
     vu16 z;
     u8 z2;
     u16 *e;
-    Unk0208fc40 *o;
+    TouchObj *o;
     func_ov013_02101b54(a);
     switch (a->mUnk_bd6e) {
         case 0:

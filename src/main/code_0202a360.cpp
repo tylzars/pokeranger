@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-int func_0202a3a8(Unk020295fc *a) {
+int func_0202a3a8(Obj *a) {
     if (func_0202a428(a, *func_0202aa98(a)) == 0) {
         if (func_0202a428(a, *func_0202aa78(a)) == 0) {
             return 0;
@@ -12,7 +12,7 @@ int func_0202a3a8(Unk020295fc *a) {
     return 1;
 }
 
-int func_0202a360(Unk020295fc *a) {
+int func_0202a360(Obj *a) {
     if (func_0202a3f0(a, *func_0202aa98(a)) == 0) {
         if (func_0202a3f0(a, *func_0202aa78(a)) == 0) {
             return 0;

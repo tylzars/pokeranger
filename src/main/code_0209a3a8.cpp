@@ -30,7 +30,7 @@ static inline s32 func_0209a3a8_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_0209a3a8(UnkStruct_0209a610 *a, Unk0209a3a8 *b) {
+void func_0209a3a8(MessageWindow *a, Unk0209a3a8 *b) {
     FSFile f;
     Unk02003260A *c;
     s32 i;

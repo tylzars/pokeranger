@@ -46,7 +46,7 @@ inline Unk02000b88C::Unk02000b88C() {
 
 inline UnkStruct_02001184::UnkStruct_02001184() {}
 
-inline UnkStruct_020011a4::UnkStruct_020011a4() {
+inline GameMainLoop::GameMainLoop() {
     VBlankIntrWait();
 }
 
@@ -67,7 +67,7 @@ void main() {
     b = (u32) &g;
     c = func_0200140c((u32 *) data_020f1864, &b);
     static Unk020f187c h;
-    static UnkStruct_020011a4 *i = new UnkStruct_020011a4;
+    static GameMainLoop *i = new GameMainLoop;
     i->func_v2();
     d2 = *(u32 *) &c;
     func_0200140c((u32 *) data_020f1864, &d2);

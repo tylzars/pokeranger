@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-s32 func_02006fd0(Unk02007048 *a) {
+s32 func_02006fd0(Billboard *a) {
     s32 r;
     if ((*(const u16 *) &a->mUnk_84 & 0x100) > 0) {
         a->mUnk_84 &= ~0x100;

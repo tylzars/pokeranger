@@ -193,7 +193,7 @@ void func_02026864(Unk02022808K *a, s32 b, s32 c) {
     }
 }
 
-s32 func_02026608(Unk02022808 *a, s32 b, s16 c, s16 d, s16 e, s16 f, u8 g) {
+s32 func_02026608(CaptureLine *a, s32 b, s16 c, s16 d, s16 e, s16 f, u8 g) {
     s32 i;
     for (i = a->mUnk_4dbc; i < 128; i++) {
         if (a->mUnk_4dc0[i].mUnk_00 == 0) {
@@ -268,14 +268,14 @@ s32 func_02026608(Unk02022808 *a, s32 b, s16 c, s16 d, s16 e, s16 f, u8 g) {
     return i;
 }
 
-void func_020265c8(Unk02022808 *a, Unk02022808B *b, s32 c, s32 d) {
+void func_020265c8(CaptureLine *a, Unk02022808B *b, s32 c, s32 d) {
     s32 i;
     for (i = 0; i < c; i++) {
         func_01ff9f88(a, b, i, d);
     }
 }
 
-void func_02026570(Unk02022808 *a) {
+void func_02026570(CaptureLine *a) {
     s32 i;
     s32 j;
     j = a->mUnk_4c78;

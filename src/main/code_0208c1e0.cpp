@@ -56,7 +56,7 @@ static inline s32 func_0208c1e0_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-UnkStruct_0208bf1c::~UnkStruct_0208bf1c() {
+MenuMiniMapBase::~MenuMiniMapBase() {
     s32 i;
     if (mUnk_57a8 != 0) {
         func_020b20b0(mUnk_57a8);
@@ -94,18 +94,18 @@ UnkStruct_0208bf1c::~UnkStruct_0208bf1c() {
     }
     func_020b66c8(data_020f5008, 129, 0, 0);
     if (func_02098a3c(data_020f4754, mUnk_59a4) != 0) {
-        UnkStruct_0209a610 *p = mUnk_59a4;
+        MessageWindow *p = mUnk_59a4;
         if (p != 0) {
-            p->~UnkStruct_0209a610();
+            p->~MessageWindow();
             func_020b20cc(p);
         }
     }
 }
 
-UnkStruct_0208bf1c::UnkStruct_0208bf1c(s32 *a)
-    : UnkStruct_02071058(*(Unk020737c8D *) a), mUnk_57a8(0), mUnk_57ac(0), mUnk_57b0(0), mUnk_57b4(0), mUnk_57b8(0),
-      mUnk_57e0(0), mUnk_5808(0), mUnk_5830(0), mUnk_592c(0, 4), mUnk_599c(-1), mUnk_59a0(-1), mUnk_59a8(0),
-      mUnk_59ac(0), mUnk_59b0(0), mUnk_59b1(1) {
+MenuMiniMapBase::MenuMiniMapBase(s32 *a)
+    : MenuBase(*(Unk020737c8D *) a), mUnk_57a8(0), mUnk_57ac(0), mUnk_57b0(0), mUnk_57b4(0), mUnk_57b8(0), mUnk_57e0(0),
+      mUnk_5808(0), mUnk_5830(0), mUnk_592c(0, 4), mUnk_599c(-1), mUnk_59a0(-1), mUnk_59a8(0), mUnk_59ac(0),
+      mUnk_59b0(0), mUnk_59b1(1) {
     Unk020b4f84 c;
     FSFile d;
     Unk0202ba08B *e;
@@ -169,13 +169,13 @@ UnkStruct_0208bf1c::UnkStruct_0208bf1c(s32 *a)
     }
     func_0208b920(this);
     func_02065c30(data_020f458c, 16);
-    func_0208cc78((UnkStruct_02074ad4 *) this, 10);
+    func_0208cc78((MenuClearChecker *) this, 10);
     if (func_0208c1e0_inline2(&d)) {
         FS_CloseFile(&d);
     }
 }
 
-void UnkStruct_0208c8b4::func_v10(s32 a) {
+void MenuMiniMapFirst::func_v10(s32 a) {
     if (a == 15) {
         func_0208ee58(OFFSET_PTR(UnkStruct_0208eebc, this, 0x870), a, 128, 96, 30, 0);
     } else {
@@ -184,7 +184,7 @@ void UnkStruct_0208c8b4::func_v10(s32 a) {
     mUnk_08e0 = -1;
 }
 
-s32 func_0208c744(UnkStruct_0208c8b4 *a, s32 b, s32 c) {
+s32 func_0208c744(MenuMiniMapFirst *a, s32 b, s32 c) {
     if (func_0208e8bc(OFFSET_PTR(UnkStruct_0208eebc, a, 0x870)) != 0) {
         u8 r;
         if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
@@ -207,7 +207,7 @@ s32 func_0208c744(UnkStruct_0208c8b4 *a, s32 b, s32 c) {
     return -1;
 }
 
-s32 UnkStruct_0208c8b4::func_v9(s32 a, s32 b) {
+s32 MenuMiniMapFirst::func_v9(s32 a, s32 b) {
     u8 r = func_0208ea70(OFFSET_PTR(UnkStruct_0208eebc, this, 0x870), a, b);
     if (r == 0) {
         return -1;
@@ -215,16 +215,16 @@ s32 UnkStruct_0208c8b4::func_v9(s32 a, s32 b) {
     return r;
 }
 
-s32 UnkStruct_0208c8b4::func_v5() {
+s32 MenuMiniMapFirst::func_v5() {
     return mUnk_08e4;
 }
 
-void UnkStruct_0208c8b4::func_v4() {
+void MenuMiniMapFirst::func_v4() {
     mUnk_0014.mUnk_1f = 1;
     mUnk_08e4 = 1;
 }
 
-s32 UnkStruct_0208c8b4::func_v2() {
+s32 MenuMiniMapFirst::func_v2() {
     s32 r;
     func_0208ea0c(OFFSET_PTR(UnkStruct_0208eebc, this, 0x870));
     if (mUnk_08e4 == 0) {
@@ -245,7 +245,7 @@ s32 UnkStruct_0208c8b4::func_v2() {
     return 1;
 }
 
-UnkStruct_0208c8b4::~UnkStruct_0208c8b4() {
+MenuMiniMapFirst::~MenuMiniMapFirst() {
     if (mUnk_0844 != 0) {
         func_020b20b0(mUnk_0844);
     }

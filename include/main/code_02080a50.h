@@ -3,21 +3,21 @@
 #include "types.h"
 #include "main/code_020834ec.h"
 
-class UnkStruct_0208339c;
+class MenuPokemon;
 
-s32 func_02081b3c(UnkStruct_0208339c *a, s32 b, s32 c);
-void func_02081bc8(UnkStruct_0208339c *a, s32 b);
-void func_02081c00(UnkStruct_0208339c *a);
-void func_02081d50(UnkStruct_0208339c *a);
-void func_02081e50(UnkStruct_0208339c *a);
+s32 func_02081b3c(MenuPokemon *a, s32 b, s32 c);
+void func_02081bc8(MenuPokemon *a, s32 b);
+void func_02081c00(MenuPokemon *a);
+void func_02081d50(MenuPokemon *a);
+void func_02081e50(MenuPokemon *a);
 
 extern u8 data_020eb310[];
 extern u8 data_020eb328[];
 
-class UnkStruct_02081964 : public UnkStruct_020837b4 {
+class MenuPokemonTap : public MenuPokemonBase {
 public:
-    UnkStruct_02081964(const Unk020737c8D &a, s32 b);
-    virtual ~UnkStruct_02081964();
+    MenuPokemonTap(const Unk020737c8D &a, s32 b);
+    virtual ~MenuPokemonTap();
     virtual void func_v4();
     virtual s32 func_v5();
     virtual s32 func_v6(s32 a, s32 b, s32 c);
@@ -36,8 +36,8 @@ public:
     /* 5fbe */ u8 pad_5fbe[0x2];
     /* 5fc0 */ void *mUnk_5fc0;
     /* 5fc4 */ void *mUnk_5fc4;
-    /* 5fc8 */ Unk020295fc *mUnk_5fc8;
-    /* 5fcc */ Unk020295fc *mUnk_5fcc[3];
+    /* 5fc8 */ Obj *mUnk_5fc8;
+    /* 5fcc */ Obj *mUnk_5fcc[3];
     /* 5fd8 */ s32 mUnk_5fd8;
     /* 5fdc */ s32 mUnk_5fdc;
     /* 5fe0 */ s32 mUnk_5fe0;

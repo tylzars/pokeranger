@@ -19,7 +19,7 @@ s32 func_02097b48(UnkStruct_02097b48 *a) {
         case 0:
             a->mUnk_04 = func_0209ac38(1, 0x012e0003, 0, 0, 0, 0);
             {
-                UnkStruct_0209a610 *p = a->mUnk_04;
+                MessageWindow *p = a->mUnk_04;
                 p->mUnk_f4 = 0;
                 p->mUnk_f6 = 0;
             }

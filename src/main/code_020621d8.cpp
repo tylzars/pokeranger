@@ -3,9 +3,9 @@
 
 #pragma thumb on
 
-inline Unk02063b84::~Unk02063b84() {}
+inline InfoHpGaugeObj::~InfoHpGaugeObj() {}
 
-Unk02063924::~Unk02063924() {}
+InfoHpGaugePointObj::~InfoHpGaugePointObj() {}
 
 void func_02062218(Unk02063384 *a, s32 b) {
     a->mUnk_14c = b;

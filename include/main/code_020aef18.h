@@ -21,9 +21,9 @@ struct Unk020aef18G {
     /* 00 */ s8 mUnk_00;
 };
 
-class UnkStruct_020ef49c : public Unk020a9b4cB {
+class ComWait : public Unk020a9b4cB {
 public:
-    UnkStruct_020ef49c(s32 a, s32 b) : Unk020a9b4cB(a), mUnk_08(b) {}
+    ComWait(s32 a, s32 b) : Unk020a9b4cB(a), mUnk_08(b) {}
     virtual s32 func_v0(u32 a, Vec3 *b);
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
@@ -32,9 +32,9 @@ public:
     /* 08 */ s32 mUnk_08;
 };
 
-class UnkStruct_020ef4c0 : public Unk020a9b4cB {
+class ComDebug : public Unk020a9b4cB {
 public:
-    UnkStruct_020ef4c0(s32 a, u32 *b) : Unk020a9b4cB(a), mUnk_08(b) {}
+    ComDebug(s32 a, u32 *b) : Unk020a9b4cB(a), mUnk_08(b) {}
     virtual s32 func_v0(u32 a, Vec3 *b);
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
@@ -43,15 +43,15 @@ public:
     /* 08 */ u32 *mUnk_08;
 };
 
-class UnkStruct_020aeccc : public UnkStruct_02029434 {
+class DemoPen : public ObjBase {
 public:
-    UnkStruct_020aeccc();
-    virtual ~UnkStruct_020aeccc();
+    DemoPen();
+    virtual ~DemoPen();
 
     /* 50 */ void *mUnk_50;
 };
 
-class Unk020aef18B : public UnkStruct_020aeccc {
+class Unk020aef18B : public DemoPen {
 public:
     inline Unk020aef18B();
     static void *operator new(unsigned long a) {

@@ -17,10 +17,10 @@
 #include "code_020cbe2c.h"
 #include "main/code_02006e80.h"
 
-void func_ov013_021023dc(UnkStruct_021033d4 *a) {
-    Unk0208fc40 *p;
+void func_ov013_021023dc(ModeCommu *a) {
+    TouchObj *p;
     if (a->mUnk_b5d8[0] == 0) {
-        p = (Unk0208fc40 *) func_020b2118(0xa4);
+        p = (TouchObj *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -37,7 +37,7 @@ void func_ov013_021023dc(UnkStruct_021033d4 *a) {
     }
     if (a->mUnk_bda2 != 0 && func_02015280(data_020f18ac) != 0 && func_02015244(data_020f18ac) == 0) {
         if (a->mUnk_b5d8[1] == 0) {
-            p = (Unk0208fc40 *) func_020b2118(0xa4);
+            p = (TouchObj *) func_020b2118(0xa4);
             if (p != 0) {
                 func_0208e5cc(p, a->mUnk_b5d8[0]);
                 p->mUnk_80 = 0;
@@ -57,10 +57,10 @@ void func_ov013_021023dc(UnkStruct_021033d4 *a) {
     a->mUnk_b5d8[2] = 0;
 }
 
-void func_ov013_02102278(UnkStruct_021033d4 *a) {
-    Unk0208fc40 *p;
+void func_ov013_02102278(ModeCommu *a) {
+    TouchObj *p;
     if (a->mUnk_b5d8[0] == 0) {
-        p = (Unk0208fc40 *) func_020b2118(0xa4);
+        p = (TouchObj *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -76,7 +76,7 @@ void func_ov013_02102278(UnkStruct_021033d4 *a) {
         a->func_ov013_021016b4(0, func_02097f74(data_020f474c, 17, 0x00d50002), 0);
     }
     if (a->mUnk_b5d8[1] == 0) {
-        p = (Unk0208fc40 *) func_020b2118(0xa4);
+        p = (TouchObj *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e5cc(p, a->mUnk_b5d8[0]);
             p->mUnk_80 = 0;
@@ -93,11 +93,11 @@ void func_ov013_02102278(UnkStruct_021033d4 *a) {
     a->mUnk_b5d8[2] = 0;
 }
 
-void UnkStruct_021033d4::func_ov013_0210214c() {
+void ModeCommu::func_ov013_0210214c() {
     s32 i;
-    Unk0208fc40 *p;
+    TouchObj *p;
     if (mUnk_b5e4[0] == 0) {
-        p = (Unk0208fc40 *) func_020b2118(0xa4);
+        p = (TouchObj *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -113,7 +113,7 @@ void UnkStruct_021033d4::func_ov013_0210214c() {
     }
     for (i = 1; i < 5; i++) {
         if (mUnk_b5e4[i] == 0) {
-            p = (Unk0208fc40 *) func_020b2118(0xa4);
+            p = (TouchObj *) func_020b2118(0xa4);
             if (p != 0) {
                 func_0208e5cc(p, mUnk_b5e4[0]);
                 p->mUnk_80 = 0;
@@ -129,10 +129,10 @@ void UnkStruct_021033d4::func_ov013_0210214c() {
     }
 }
 
-void func_ov013_02101ff8(UnkStruct_021033d4 *a, u32 b, s32 c, s32 d, u32 e) {
+void func_ov013_02101ff8(ModeCommu *a, u32 b, s32 c, s32 d, u32 e) {
     Unk020b4f84 u;
     FSFile f;
-    Unk0208fc40 *p;
+    TouchObj *p;
     if (a->mUnk_b5c0 == 0) {
         func_020b5124(&u);
         func_020cbe2c(&f);
@@ -147,7 +147,7 @@ void func_ov013_02101ff8(UnkStruct_021033d4 *a, u32 b, s32 c, s32 d, u32 e) {
         }
     }
     if (a->mUnk_b5f8 == 0) {
-        p = (Unk0208fc40 *) func_020b2118(0xa4);
+        p = (TouchObj *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -165,10 +165,10 @@ void func_ov013_02101ff8(UnkStruct_021033d4 *a, u32 b, s32 c, s32 d, u32 e) {
     a->func_ov013_021013d0(b);
 }
 
-void func_ov013_02101e78(UnkStruct_021033d4 *a) {
+void func_ov013_02101e78(ModeCommu *a) {
     Unk020b4f84 u;
     FSFile f;
-    Unk0208fc40 *p;
+    TouchObj *p;
     if (a->mUnk_b5c4 == 0) {
         func_020b5124(&u);
         func_020cbe2c(&f);
@@ -183,7 +183,7 @@ void func_ov013_02101e78(UnkStruct_021033d4 *a) {
         }
     }
     if (a->mUnk_b5fc == 0) {
-        p = (Unk0208fc40 *) func_020b2118(0xa4);
+        p = (TouchObj *) func_020b2118(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -206,10 +206,10 @@ void func_ov013_02101e78(UnkStruct_021033d4 *a) {
     }
 }
 
-void func_ov013_02101d70(UnkStruct_021033d4 *a) {
+void func_ov013_02101d70(ModeCommu *a) {
     Unk020b4f84 u;
     FSFile f;
-    Unk020295fc *p;
+    Obj *p;
     if (a->mUnk_b5d0 == 0) {
         func_020b5124(&u);
         func_020cbe2c(&f);
@@ -224,7 +224,7 @@ void func_ov013_02101d70(UnkStruct_021033d4 *a) {
         }
     }
     if (a->mUnk_b624 == 0) {
-        p = new Unk020295fc(0);
+        p = new Obj(0);
         a->mUnk_b624 = p;
         func_0202a088(a->mUnk_b624, a->mUnk_b640, 0, 1);
         func_02029f10(a->mUnk_b624, 0xa1, 0x84 - a->mUnk_bd64);
@@ -235,10 +235,10 @@ void func_ov013_02101d70(UnkStruct_021033d4 *a) {
     a->func_ov013_02100f94();
 }
 
-void func_ov013_02101c6c(UnkStruct_021033d4 *a) {
+void func_ov013_02101c6c(ModeCommu *a) {
     Unk020b4f84 u;
     FSFile f;
-    Unk020295fc *p;
+    Obj *p;
     if (a->mUnk_b5d4 == 0) {
         func_020b5124(&u);
         func_020cbe2c(&f);
@@ -253,7 +253,7 @@ void func_ov013_02101c6c(UnkStruct_021033d4 *a) {
         }
     }
     if (a->mUnk_b628 == 0) {
-        p = new Unk020295fc(32);
+        p = new Obj(32);
         a->mUnk_b628 = p;
         func_0202a088(a->mUnk_b628, a->mUnk_b644, 0, 1);
         func_02029f10(a->mUnk_b628, 0x80 - a->mUnk_bd66, 0x7c);
@@ -263,8 +263,8 @@ void func_ov013_02101c6c(UnkStruct_021033d4 *a) {
     }
 }
 
-void func_ov013_02101c38(UnkStruct_021033d4 *a, s32 b, s32 c) {
-    Unk0208fc40 *p = a->mUnk_b5f8;
+void func_ov013_02101c38(ModeCommu *a, s32 b, s32 c) {
+    TouchObj *p = a->mUnk_b5f8;
     if (p != 0) {
         c = c - a->mUnk_bd64;
         if (c < 0) {
@@ -277,8 +277,8 @@ void func_ov013_02101c38(UnkStruct_021033d4 *a, s32 b, s32 c) {
     }
 }
 
-void func_ov013_02101c04(UnkStruct_021033d4 *a) {
-    Unk0208fc40 *p = a->mUnk_b5fc;
+void func_ov013_02101c04(ModeCommu *a) {
+    TouchObj *p = a->mUnk_b5fc;
     s32 c;
     if (p != 0) {
         c = 0x58 - a->mUnk_bd64;
@@ -289,8 +289,8 @@ void func_ov013_02101c04(UnkStruct_021033d4 *a) {
     }
 }
 
-void func_ov013_02101bc8(UnkStruct_021033d4 *a) {
-    Unk020295fc *p = a->mUnk_b624;
+void func_ov013_02101bc8(ModeCommu *a) {
+    Obj *p = a->mUnk_b624;
     s32 c;
     if (p != 0) {
         c = 0x84 - a->mUnk_bd64;
@@ -304,8 +304,8 @@ void func_ov013_02101bc8(UnkStruct_021033d4 *a) {
     }
 }
 
-void func_ov013_02101b94(UnkStruct_021033d4 *a) {
-    Unk020295fc *p = a->mUnk_b628;
+void func_ov013_02101b94(ModeCommu *a) {
+    Obj *p = a->mUnk_b628;
     s32 c;
     if (p != 0) {
         c = 0x80 - a->mUnk_bd66;
@@ -316,8 +316,8 @@ void func_ov013_02101b94(UnkStruct_021033d4 *a) {
     }
 }
 
-void func_ov013_02101b54(UnkStruct_021033d4 *a) {
-    UnkStruct_ov013_020fa3a0 *p = a->mUnk_b618;
+void func_ov013_02101b54(ModeCommu *a) {
+    CommuAntennaObj *p = a->mUnk_b618;
     s32 c;
     if (p != 0 && p->mUnk_4d != 0) {
         c = 0xe4 - a->mUnk_bd66;

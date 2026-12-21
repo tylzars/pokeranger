@@ -1,6 +1,6 @@
 #include "main/code_02063924.h"
 
-void func_02063924(Unk02063924 *a, int b, int c) {
+void func_02063924(InfoHpGaugePointObj *a, int b, int c) {
     u8 s = a->mUnk_51;
     if (s == 2 || s == 4) {
         if (func_0202a140(a) != 2) {
@@ -21,7 +21,7 @@ void func_02063924(Unk02063924 *a, int b, int c) {
     a->mUnk_50 = b;
 }
 
-void func_020639a0(Unk02063924 *a, int b, int c) {
+void func_020639a0(InfoHpGaugePointObj *a, int b, int c) {
     if (a->mUnk_51 == 3) {
         if (func_0202a140(a) != 2) {
             func_0202a148(a, 1);

@@ -39,7 +39,7 @@ static inline s32 func_ov010_020fa54c_inline(FSFile *f) {
 
 #pragma thumb on
 
-UnkStruct_020fa4ac::UnkStruct_020fa4ac() {
+ModeCopyright::ModeCopyright() {
     u32 i;
     u32 j;
     s32 z1 = 0;
@@ -107,14 +107,14 @@ UnkStruct_020fa4ac::UnkStruct_020fa4ac() {
     }
 }
 
-UnkStruct_020fa4ac::~UnkStruct_020fa4ac() {
+ModeCopyright::~ModeCopyright() {
     func_020b6750(data_020f5008, 26);
     func_020b6750(data_020f5008, 33);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffffe0ff;
 }
 
-void UnkStruct_020fa4ac::func_v119() {
+void ModeCopyright::func_v119() {
     if (mUnk_34 > 1) {
         GX_DispOn();
         reg_GXS_DB_DISPCNT |= 0x10000;
@@ -128,7 +128,7 @@ void UnkStruct_020fa4ac::func_v119() {
     }
 }
 
-UnkStruct_0201e8d0B *UnkStruct_020fa4ac::func_v118() {
+UnkStruct_0201e8d0B *ModeCopyright::func_v118() {
     u32 r = mUnk_34 % 120;
     u32 n;
     mUnk_34 = mUnk_34 + 1;

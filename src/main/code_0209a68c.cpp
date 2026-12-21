@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-UnkStruct_0209a610::~UnkStruct_0209a610() {
+MessageWindow::~MessageWindow() {
     func_0209a2b0((Unk0209a2b0 *) this, 1);
     func_020b20b0(mUnk_48);
     func_020b20b0(mUnk_6c);

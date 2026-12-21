@@ -10,7 +10,7 @@
 #include "main/code_0202ad04.h"
 
 struct Unk0202ba08B;
-class Unk0208fc40;
+class TouchObj;
 
 extern u8 data_ov014_020fd234[];
 extern u8 data_ov014_020fd254[];
@@ -33,17 +33,17 @@ struct Unk020fc498B {
     /* 06 */ u16 mUnk_06;
 };
 
-class UnkStruct_020fcb04 : public UnkStruct_0201f360 {
+class ModeDictionaryInit : public Mode {
 public:
-    UnkStruct_020fcb04();
-    virtual ~UnkStruct_020fcb04();
+    ModeDictionaryInit();
+    virtual ~ModeDictionaryInit();
 };
 
-class UnkStruct_020fc498 : public UnkStruct_020fcb04 {
+class ModeDictionary : public ModeDictionaryInit {
 public:
-    UnkStruct_020fc498();
-    virtual ~UnkStruct_020fc498();
-    virtual UnkStruct_0201e8d0B * func_v118();
+    ModeDictionary();
+    virtual ~ModeDictionary();
+    virtual UnkStruct_0201e8d0B *func_v118();
     virtual void func_v119();
     void func_ov014_020fbf08(u32 a);
     UnkStruct_0201e8d0B *func_ov014_020fa744(s32 a, s32 b);
@@ -68,7 +68,7 @@ public:
     void func_ov014_020fc398();
 
     /* 0034 */ UnkStruct_02064648 mUnk_34;
-    /* 003c */ UnkStruct_0202b57c mUnk_3c;
+    /* 003c */ BgMgr mUnk_3c;
     /* 008c */ UnkStruct_020b7ac8 mUnk_8c;
     /* 009c */ u32 mUnk_9c;
     /* 00a0 */ u8 pad_00a0[0x207c];
@@ -89,10 +89,10 @@ public:
     /* 9adc */ void *mUnk_9adc;
     /* 9ae0 */ void *mUnk_9ae0;
     /* 9ae4 */ void *mUnk_9ae4;
-    /* 9ae8 */ Unk0202c330 mUnk_9ae8;
-    /* 9b10 */ Unk0202c330 mUnk_9b10;
-    /* 9b38 */ Unk0202c330 mUnk_9b38;
-    /* 9b60 */ Unk0202c330 mUnk_9b60;
+    /* 9ae8 */ Bg mUnk_9ae8;
+    /* 9b10 */ Bg mUnk_9b10;
+    /* 9b38 */ Bg mUnk_9b38;
+    /* 9b60 */ Bg mUnk_9b60;
     /* 9b88 */ Unk0202ba08B *mUnk_9b88;
     /* 9b8c */ Unk0202ba08B *mUnk_9b8c;
     /* 9b90 */ void *mUnk_9b90;
@@ -105,12 +105,12 @@ public:
     /* 9bac */ u8 *mUnk_9bac;
     /* 9bb0 */ u8 *mUnk_9bb0;
     /* 9bb4 */ u8 *mUnk_9bb4;
-    /* 9bb8 */ Unk0208fc40 *mUnk_9bb8[6];
-    /* 9bd0 */ Unk020295fc *mUnk_9bd0[6];
-    /* 9be8 */ Unk0208fc40 *mUnk_9be8;
-    /* 9bec */ Unk020295fc *mUnk_9bec;
-    /* 9bf0 */ Unk020295fc *mUnk_9bf0;
-    /* 9bf4 */ UnkStruct_0208d59c mUnk_9bf4;
+    /* 9bb8 */ TouchObj *mUnk_9bb8[6];
+    /* 9bd0 */ Obj *mUnk_9bd0[6];
+    /* 9be8 */ TouchObj *mUnk_9be8;
+    /* 9bec */ Obj *mUnk_9bec;
+    /* 9bf0 */ Obj *mUnk_9bf0;
+    /* 9bf4 */ DictionaryScrollBarCtrl mUnk_9bf4;
     /* 9c28 */ void *mUnk_9c28;
     /* 9c2c */ Unk020fc498B *mUnk_9c2c;
     /* 9c30 */ u8 mUnk_9c30[0x50];

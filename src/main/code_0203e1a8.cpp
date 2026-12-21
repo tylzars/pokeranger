@@ -28,7 +28,7 @@ void func_0203e1a8(UnkStruct_020346f0 *a) {
     a->mUnk_3b4.x = a->mUnk_3b4.y = a->mUnk_3b4.z = 0;
     if (a->mUnk_418 & 0x10) {
         if (a->mUnk_4a0 == 0 && (a->mUnk_418 & 3) == 0) {
-            func_02004388((UnkStruct_0200568c *) a);
+            func_02004388((Character *) a);
             return;
         }
         func_02004a24((UnkStruct_02007bc4 *) a);

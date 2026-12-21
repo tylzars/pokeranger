@@ -12,7 +12,7 @@ s32 func_02005688() {
     return 1;
 }
 
-s32 UnkStruct_0200568c::func_02005668() {
+s32 Character::func_02005668() {
     if (mUnk_464 != 0) {
         return ((Unk02012ef4B *) mUnk_464)->vfunc_14();
     }

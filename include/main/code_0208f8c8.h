@@ -7,15 +7,15 @@
 #include "main/code_02000b88.h"
 #include "main/code_02096248.h"
 
-class Unk0208f8c8A : public Unk020295fc {
+class TouchShadowObj : public Obj {
 public:
-    Unk0208f8c8A(UnkStruct_0208fffc &a) : Unk020295fc(a) {
+    TouchShadowObj(UnkStruct_0208fffc &a) : Obj(a) {
         mUnk_4c = 0;
         mUnk_50 = 2;
         mUnk_52 = 2;
         mUnk_4c = &a;
     }
-    ~Unk0208f8c8A();
+    ~TouchShadowObj();
     virtual void vfunc_00();
 
     static void *operator new(unsigned long a) {

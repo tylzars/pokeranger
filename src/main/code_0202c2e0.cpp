@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-Unk0202c330::Unk0202c330(u16 b) {
+Bg::Bg(u16 b) {
     *(const void **) this = data_020e64c4;
     mUnk_04 = 0;
     mUnk_08 = 0;

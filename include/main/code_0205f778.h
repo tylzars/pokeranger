@@ -8,10 +8,10 @@
 #include "main/code_020613cc.h"
 
 class Unk020519ccC;
-class UnkStruct_020519cc;
+class Map;
 
 struct Unk0205f778B {
-    /* 00 */ UnkStruct_020519cc *mUnk_00;
+    /* 00 */ Map *mUnk_00;
     /* 04 */ Unk020b63a0 mUnk_04;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
@@ -22,7 +22,7 @@ struct Unk0205f778B {
 };
 
 struct Unk0205f778C {
-    /* 00 */ UnkStruct_020519cc *mUnk_00;
+    /* 00 */ Map *mUnk_00;
     /* 04 */ Unk020b63a0 mUnk_04;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -36,7 +36,7 @@ struct Unk0205f778C {
 };
 
 struct Unk0205f778D {
-    /* 00 */ UnkStruct_020519cc *mUnk_00;
+    /* 00 */ Map *mUnk_00;
     /* 04 */ Unk020b63a0 mUnk_04;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
@@ -59,7 +59,7 @@ void func_0205f9e8(Unk0205f778C *a);
 void func_0205fb54(Unk0205f778C *a);
 void func_0205fb94(Unk0205f778C *a);
 Unk0205f778C *func_0205fbb4(Unk0205f778C *a);
-Unk0205f778C *func_0205fbc4(Unk0205f778C *a, UnkStruct_020519cc *b);
+Unk0205f778C *func_0205fbc4(Unk0205f778C *a, Map *b);
 void func_0205fbe8(Unk0205f778D *a);
 void func_0205fbf4(Unk0205f778D *a);
 void func_0205fbfc(Unk0205f778D *a);
@@ -67,6 +67,6 @@ void func_0205fc04(Unk0205f778D *a);
 void func_0205fe94(Unk0205f778D *a);
 void func_0205fed4(Unk0205f778D *a);
 Unk0205f778D *func_0205fee8(Unk0205f778D *a);
-Unk0205f778D *func_0205fef8(Unk0205f778D *a, UnkStruct_020519cc *b);
+Unk0205f778D *func_0205fef8(Unk0205f778D *a, Map *b);
 s32 func_0205ff18(Unk0205f778B *a);
 void func_0205ff30(Unk0205f778B *a);

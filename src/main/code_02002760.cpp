@@ -2,6 +2,6 @@
 
 #pragma thumb on
 
-UnkStruct_02002760::~UnkStruct_02002760() {
+Control::~Control() {
     mUnk_04 = 0;
 }

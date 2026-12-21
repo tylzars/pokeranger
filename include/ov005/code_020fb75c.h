@@ -19,13 +19,13 @@ struct Unk020700dc;
 
 void func_ov005_020fc8d8();
 
-class UnkStruct_020fba4c : public UnkStruct_02071058 {
+class MenuNameselectBase : public MenuBase {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
-    UnkStruct_020fba4c(const Unk020737c8D &a);
-    virtual ~UnkStruct_020fba4c();
+    MenuNameselectBase(const Unk020737c8D &a);
+    virtual ~MenuNameselectBase();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4() = 0;
@@ -61,11 +61,11 @@ public:
     /* 0de8 */ u8 mUnk_0de8[0x800];
     /* 15e8 */ void *mUnk_15e8;
     /* 15ec */ void *mUnk_15ec;
-    /* 15f0 */ Unk0202c330 mUnk_15f0;
-    /* 1618 */ Unk0202c330 mUnk_1618;
+    /* 15f0 */ Bg mUnk_15f0;
+    /* 1618 */ Bg mUnk_1618;
 };
 
-class UnkStruct_020fca30 : public Unk02007048 {
+class UnkStruct_020fca30 : public Billboard {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
@@ -111,16 +111,16 @@ public:
     virtual s32 func_v8(Unk020700dc *a);
 };
 
-class UnkStruct_020fbf4c : public UnkStruct_020fc698 {
+class ModeNameselect : public ModeNameselectInit {
 public:
-    UnkStruct_020fbf4c();
-    virtual ~UnkStruct_020fbf4c();
-    virtual UnkStruct_0201e8d0B * func_v118();
+    ModeNameselect();
+    virtual ~ModeNameselect();
+    virtual UnkStruct_0201e8d0B *func_v118();
     virtual void func_v119();
     void func_ov005_020fbdbc(s32 a);
 
     /* 034 */ UnkStruct_02064648 mUnk_34;
-    /* 03c */ UnkStruct_0202b57c mUnk_3c;
+    /* 03c */ BgMgr mUnk_3c;
     /* 08c */ Unk020f4fd0 mUnk_8c;
     /* 090 */ Unk02097f4cB mUnk_90;
     /* 0bc */ UnkStruct_02097f74 mUnk_bc;
@@ -130,10 +130,10 @@ public:
     /* 194 */ u8 mUnk_194[0x1000];
     /* 1194 */ u8 *mUnk_1194;
     /* 1198 */ u8 *mUnk_1198;
-    /* 119c */ Unk0202c330 mUnk_119c;
-    /* 11c4 */ Unk0202c330 mUnk_11c4;
+    /* 119c */ Bg mUnk_119c;
+    /* 11c4 */ Bg mUnk_11c4;
     /* 11ec */ u8 *mUnk_11ec;
-    /* 11f0 */ Unk020295fc *mUnk_11f0;
+    /* 11f0 */ Obj *mUnk_11f0;
     /* 11f4 */ u8 *mUnk_11f4;
-    /* 11f8 */ Unk020295fc *mUnk_11f8;
+    /* 11f8 */ Obj *mUnk_11f8;
 };

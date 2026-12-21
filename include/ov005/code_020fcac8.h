@@ -30,7 +30,7 @@ public:
 
 s32 func_ov005_020fcac8(UnkStruct_020fcf18 *a, u16 *b);
 
-class UnkStruct_020fd1fc : public Unk02007048 {
+class UnkStruct_020fd1fc : public Billboard {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
@@ -44,16 +44,16 @@ public:
 
 void func_ov005_020fd03c(UnkStruct_020fd1fc *a);
 
-class UnkStruct_020fd230 : public Unk02007048 {
+class NameselectPlayerS : public Billboard {
 public:
-    UnkStruct_020fd230(u8 a);
+    NameselectPlayerS(u8 a);
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
     static void operator delete(void *a) {
         func_020b20cc(a);
     }
-    virtual ~UnkStruct_020fd230();
+    virtual ~NameselectPlayerS();
 
     /* 2b0 */ void *mUnk_2b0;
     /* 2b4 */ UnkStruct_020fd1fc *mUnk_2b4;
@@ -65,32 +65,32 @@ public:
     /* 2d0 */ Unk02007048B *mUnk_2d0[4];
 };
 
-void func_ov005_020fd08c(UnkStruct_020fd230 *a, s32 b);
-void func_ov005_020fd148(UnkStruct_020fd230 *a);
-void func_ov005_020fd190(UnkStruct_020fd230 *a);
+void func_ov005_020fd08c(NameselectPlayerS *a, s32 b);
+void func_ov005_020fd148(NameselectPlayerS *a);
+void func_ov005_020fd190(NameselectPlayerS *a);
 
-class UnkStruct_020fd4a8 : public Unk02007048 {
+class NameselectPlayer : public Billboard {
 public:
-    UnkStruct_020fd4a8(u8 a);
+    NameselectPlayer(u8 a);
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
     static void operator delete(void *a) {
         func_020b20cc(a);
     }
-    virtual ~UnkStruct_020fd4a8();
+    virtual ~NameselectPlayer();
 
     /* 2b0 */ void *mUnk_2b0;
 };
 
-void func_ov005_020fd468(UnkStruct_020fd4a8 *a);
-void func_ov005_020fd4a0(UnkStruct_020fd4a8 *a);
+void func_ov005_020fd468(NameselectPlayer *a);
+void func_ov005_020fd4a0(NameselectPlayer *a);
 
-class UnkStruct_020fc698 : public UnkStruct_0201f360 {
+class ModeNameselectInit : public Mode {
 public:
     static void operator delete(void *a) {
         func_020b20cc(a);
     }
-    UnkStruct_020fc698();
-    virtual ~UnkStruct_020fc698();
+    ModeNameselectInit();
+    virtual ~ModeNameselectInit();
 };

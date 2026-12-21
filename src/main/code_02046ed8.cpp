@@ -23,17 +23,17 @@ UnkStruct_02047104::UnkStruct_02047104() {
     mUnk_04 = 16;
     func_020b4d5c(mUnk_08);
     mUnk_64 = 0;
-    func_02066c98((Unk02007048 *) mUnk_68);
-    func_02066c98((Unk02007048 *) mUnk_320);
-    func_02066aa8((UnkStruct_02066b4c *) mUnk_320, (char *) data_020e6af4);
-    func_020070c8((Unk02007048 *) mUnk_320, func_02066a88((UnkStruct_02066b4c *) mUnk_320, 1));
-    func_020669d0((UnkStruct_02066b4c *) mUnk_320, 30);
+    func_02066c98((Billboard *) mUnk_68);
+    func_02066c98((Billboard *) mUnk_320);
+    func_02066aa8((EffectBase *) mUnk_320, (char *) data_020e6af4);
+    func_020070c8((Billboard *) mUnk_320, func_02066a88((EffectBase *) mUnk_320, 1));
+    func_020669d0((EffectBase *) mUnk_320, 30);
     ((Unk020655e0B *) mUnk_320)->mUnk_70 = 0x1000;
     ((Unk020655e0B *) mUnk_320)->mUnk_74 = 0x1000;
     ((Unk020655e0B *) mUnk_320)->mUnk_78 = 0x1000;
-    func_02066aa8((UnkStruct_02066b4c *) mUnk_68, (char *) data_020e6b08);
-    func_020070c8((Unk02007048 *) mUnk_68, func_02066a88((UnkStruct_02066b4c *) mUnk_68, 0));
-    func_020669d0((UnkStruct_02066b4c *) mUnk_68, 30);
+    func_02066aa8((EffectBase *) mUnk_68, (char *) data_020e6b08);
+    func_020070c8((Billboard *) mUnk_68, func_02066a88((EffectBase *) mUnk_68, 0));
+    func_020669d0((EffectBase *) mUnk_68, 30);
     ((Unk020655e0B *) mUnk_68)->mUnk_70 = 0x1000;
     ((Unk020655e0B *) mUnk_68)->mUnk_74 = 0x1000;
     ((Unk020655e0B *) mUnk_68)->mUnk_78 = 0x1000;
@@ -103,9 +103,9 @@ void UnkStruct_02047104::func_02046ed8() {
     k = l - c.y;
     o = (s32) (((s64) j * j + 0x800) >> 12) + (s32) (((s64) k * k + 0x800) >> 12);
     if (o > 40) {
-        func_02066a68((UnkStruct_02066b4c *) mUnk_320);
-        func_0200702c((Unk02007048 *) mUnk_320, &c);
-        func_01ff838c((Unk02007048 *) mUnk_320);
+        func_02066a68((EffectBase *) mUnk_320);
+        func_0200702c((Billboard *) mUnk_320, &c);
+        func_01ff838c((Billboard *) mUnk_320);
     }
     if (o > 140) {
         q = FX_Sqrt(o);
@@ -122,7 +122,7 @@ void UnkStruct_02047104::func_02046ed8() {
         } else {
             mUnk_68[0x87] = 2;
         }
-        func_02066a68((UnkStruct_02066b4c *) mUnk_68);
+        func_02066a68((EffectBase *) mUnk_68);
         r = 0x400;
         f = func_020c1734(o, 0x8000);
         g = func_020c1734(e, 0x8000);
@@ -137,8 +137,8 @@ void UnkStruct_02047104::func_02046ed8() {
             d.z = 0;
             p -= f;
             o -= g;
-            func_0200702c((Unk02007048 *) mUnk_68, &d);
-            func_01ff838c((Unk02007048 *) mUnk_68);
+            func_0200702c((Billboard *) mUnk_68, &d);
+            func_01ff838c((Billboard *) mUnk_68);
         }
         mUnk_64 += 4;
         if (mUnk_64 > 32) {

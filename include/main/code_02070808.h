@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020f4724;
+struct MenuMgr;
 class Unk020f4724B;
 
 // Declared here until the code that defines them is added.
@@ -12,30 +12,30 @@ Unk020f4724B *func_0208b514(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_0207eb30(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_02080748(Unk020f4724B *a, s32 *b);
 Unk020f4724B *func_0207fc68(Unk020f4724B *a, s32 *b);
-void func_02070808(Unk020f4724 *a, s32 b);
-void func_02070814(Unk020f4724 *a, s32 b);
-void func_02070820(Unk020f4724 *a, s32 b);
-void func_0207082c(Unk020f4724 *a, s32 b);
-void func_02070838(Unk020f4724 *a);
-void func_0207085c(Unk020f4724 *a);
-void func_02070878(Unk020f4724 *a, s32 b);
-void func_02070884(Unk020f4724 *a, s32 b);
-void func_0207089c(Unk020f4724 *a, s32 b, s32 c);
-int func_020708b0(Unk020f4724 *a);
-int func_020708cc(Unk020f4724 *a, s32 b, s32 c);
-int func_020708f0(Unk020f4724 *a);
-int func_02070920(Unk020f4724 *a);
-void func_02070950(Unk020f4724 *a);
-int func_02070968(Unk020f4724 *a);
-void func_020709c4(Unk020f4724 *a, s32 b);
-void func_020709e4(Unk020f4724 *a, s32 b, s32 c, s32 d, u8 e);
-void func_02070a8c(Unk020f4724 *a, s32 b, s32 c, s32 d, u8 e);
-void func_02070aac(Unk020f4724 *a, s32 b, s32 c, s32 d, u8 e);
-void func_02070bfc(Unk020f4724 *a);
-void func_02070c4c(Unk020f4724 *a, s32 b);
-void func_02070c74(Unk020f4724 *a, s32 b);
-void func_02070c90(Unk020f4724 *a, s32 b, s32 *c);
-void func_02070fc4(Unk020f4724 *a, s32 b);
+void func_02070808(MenuMgr *a, s32 b);
+void func_02070814(MenuMgr *a, s32 b);
+void func_02070820(MenuMgr *a, s32 b);
+void func_0207082c(MenuMgr *a, s32 b);
+void func_02070838(MenuMgr *a);
+void func_0207085c(MenuMgr *a);
+void func_02070878(MenuMgr *a, s32 b);
+void func_02070884(MenuMgr *a, s32 b);
+void func_0207089c(MenuMgr *a, s32 b, s32 c);
+int func_020708b0(MenuMgr *a);
+int func_020708cc(MenuMgr *a, s32 b, s32 c);
+int func_020708f0(MenuMgr *a);
+int func_02070920(MenuMgr *a);
+void func_02070950(MenuMgr *a);
+int func_02070968(MenuMgr *a);
+void func_020709c4(MenuMgr *a, s32 b);
+void func_020709e4(MenuMgr *a, s32 b, s32 c, s32 d, u8 e);
+void func_02070a8c(MenuMgr *a, s32 b, s32 c, s32 d, u8 e);
+void func_02070aac(MenuMgr *a, s32 b, s32 c, s32 d, u8 e);
+void func_02070bfc(MenuMgr *a);
+void func_02070c4c(MenuMgr *a, s32 b);
+void func_02070c74(MenuMgr *a, s32 b);
+void func_02070c90(MenuMgr *a, s32 b, s32 *c);
+void func_02070fc4(MenuMgr *a, s32 b);
 
 struct Unk020737c8D {
     /* 00 */ u32 mUnk_00;

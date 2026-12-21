@@ -128,10 +128,10 @@ s32 func_0201f698();
 s32 func_0201f6a0();
 s32 func_0201f6a8();
 
-class UnkStruct_0201f360 : public Unk0201f034, public UnkStruct_020e5454 {
+class Mode : public Unk0201f034, public ModeBase {
 public:
-    UnkStruct_0201f360();
-    virtual ~UnkStruct_0201f360();
+    Mode();
+    virtual ~Mode();
     virtual UnkStruct_0201e8d0B *func_v118() = 0;
     virtual void func_v119();
 };

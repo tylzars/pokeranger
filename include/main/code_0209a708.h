@@ -17,17 +17,17 @@ extern Unk0209a610B data_020df16c;
 extern u8 data_020edbe0[];
 extern u8 data_020edbf4[];
 
-class UnkStruct_0209a850 : public Unk020295fc {
+class MessageWindowObject : public Obj {
 public:
-    UnkStruct_0209a850(Unk020295fc &a, s32 b, s32 c, s32 d);
-    UnkStruct_0209a850(s32 b, s32 c, s32 d, u8 *e);
-    virtual ~UnkStruct_0209a850();
+    MessageWindowObject(Obj &a, s32 b, s32 c, s32 d);
+    MessageWindowObject(s32 b, s32 c, s32 d, u8 *e);
+    virtual ~MessageWindowObject();
 
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
 
-    /* 4c */ UnkStruct_0209a850 *mUnk_4c;
+    /* 4c */ MessageWindowObject *mUnk_4c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ void *mUnk_54;
     /* 58 */ u8 mUnk_58;
@@ -36,8 +36,8 @@ public:
     /* 5c */ void *mUnk_5c;
 };
 
-UnkStruct_0209a850 *func_0209a818(UnkStruct_0209a850 *a, s32 b);
-void func_0209a830(Unk020295fc *a, s32 b, s32 c);
+MessageWindowObject *func_0209a818(MessageWindowObject *a, s32 b);
+void func_0209a830(Obj *a, s32 b, s32 c);
 void func_0209aaa0(s32 a, void *b, u32 c, s32 d);
 
 class Unk0209a708A {
@@ -47,17 +47,17 @@ public:
     }
 };
 
-class UnkStruct_0209a610 : public Unk0209a708A, public UnkStruct_02097ef0 {
+class MessageWindow : public Unk0209a708A, public MessageBitmap {
 public:
-    UnkStruct_0209a610(s32 b, s32 c, s32 d, s32 e, s32 f);
-    UnkStruct_0209a610(Unk0209a3a8 *b);
+    MessageWindow(s32 b, s32 c, s32 d, s32 e, s32 f);
+    MessageWindow(Unk0209a3a8 *b);
 
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
     virtual void func_v0();
     virtual s32 func_v1();
-    ~UnkStruct_0209a610();
+    ~MessageWindow();
 
     /* 1c */ Unk02097f4c mUnk_1c;
     /* 48 */ u16 *mUnk_48;
@@ -104,8 +104,8 @@ public:
     /* de */ u8 pad_de[0x2];
     /* e0 */ s32 mUnk_e0;
     /* e4 */ s32 mUnk_e4;
-    /* e8 */ UnkStruct_0209a850 *mUnk_e8;
-    /* ec */ UnkStruct_0209a850 *mUnk_ec;
+    /* e8 */ MessageWindowObject *mUnk_e8;
+    /* ec */ MessageWindowObject *mUnk_ec;
     /* f0 */ u8 mUnk_f0[0x4];
     /* f4 */ u16 mUnk_f4;
     /* f6 */ u16 mUnk_f6;

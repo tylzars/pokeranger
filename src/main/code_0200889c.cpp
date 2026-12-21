@@ -124,7 +124,7 @@ void UnkStruct_02007bc4::func_02008ae4() {
                 Unk02003260A *o = func_02007818(&e->mUnk_2c) ? e->mUnk_2c.mUnk_00 : 0;
                 if (o != this) {
                     if ((e->mUnk_45 & 0x10) != 0) {
-                        func_02064e58((UnkStruct_02064f60 *) &mUnk_2b8);
+                        func_02064e58((CollCommon *) &mUnk_2b8);
                         if (func_01ffea60(e, mUnk_2c0) != 0) {
                             func_02065610(e, this);
                             vfunc_14c(e);
@@ -140,7 +140,7 @@ void UnkStruct_02007bc4::func_02008ae4() {
                 Unk02003260A *o = func_02007818(&e->mUnk_2c) ? e->mUnk_2c.mUnk_00 : 0;
                 if (o != this) {
                     if ((e->mUnk_45 & 0x20) != 0) {
-                        func_02064e58((UnkStruct_02064f60 *) &mUnk_2b8);
+                        func_02064e58((CollCommon *) &mUnk_2b8);
                         if (func_01ffea60(e, mUnk_2c0) != 0) {
                             func_02065610(e, this);
                             vfunc_14c(e);

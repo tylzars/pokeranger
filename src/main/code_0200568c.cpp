@@ -11,18 +11,18 @@
 
 #pragma thumb on
 
-inline UnkStruct_02005d5c::~UnkStruct_02005d5c() {
+inline CharacterHandleKey::~CharacterHandleKey() {
     mUnk_04 = 0;
 }
 
 inline UnkStruct_02005c68::~UnkStruct_02005c68() {}
 
-inline Unk02007048::~Unk02007048() {
+inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
     func_020b6480((Unk02007558 *) &mUnk_3c);
 }
 
-UnkStruct_0200568c::~UnkStruct_0200568c() {
+Character::~Character() {
     if (UnkStruct_020e421c::mUnk_00) {
         func_0206be10((Unk020698d4 *) ((u8 *) UnkStruct_020e421c::mUnk_00 + 0x19b0), (s32) this);
     }

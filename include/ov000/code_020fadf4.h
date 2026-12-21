@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_020fc400;
+class ModeTitle;
 
-extern UnkStruct_020fc400 *data_ov000_02101ec0;
+extern ModeTitle *data_ov000_02101ec0;

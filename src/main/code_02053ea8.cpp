@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-UnkStruct_02053f40::UnkStruct_02053f40() {
+ZSortCamera::ZSortCamera() {
     func_02007340(&mUnk_44);
     mUnk_60 = 0;
     mUnk_b4.mUnk_00 = 0;
@@ -13,9 +13,9 @@ UnkStruct_02053f40::UnkStruct_02053f40() {
 }
 
 // non-matching: size: the vtable pointer is stored (ldr, str, bx lr plus a pool word); 0xa bytes larger
-UnkStruct_02053f40::~UnkStruct_02053f40() {}
+ZSortCamera::~ZSortCamera() {}
 
-void UnkStruct_02053f40::func_02053ea8() {
+void ZSortCamera::func_02053ea8() {
     mUnk_7c = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;

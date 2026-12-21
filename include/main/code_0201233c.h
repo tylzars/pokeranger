@@ -6,7 +6,7 @@
 #include "main/code_02002970.h"
 
 struct Unk0201233cE {
-    UnkStruct_02002970 mUnk_00[2];
+    MapFgmHandle mUnk_00[2];
 };
 
 extern u8 data_020e4e20[];

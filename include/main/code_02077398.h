@@ -7,17 +7,17 @@
 #include "main/code_0207890c.h"
 #include "main/code_0208eebc.h"
 
-struct Unk020295fc;
+struct Obj;
 class Unk020f4724B;
 
 struct Unk02077980B {
     /* 00 */ s32 mUnk_00[9];
 };
 
-class UnkStruct_020780b4 : public UnkStruct_0207890c {
+class CaptureExpWinObj : public CaptureWinObj {
 public:
-    UnkStruct_020780b4(s16 a, s16 b);
-    virtual ~UnkStruct_020780b4();
+    CaptureExpWinObj(s16 a, s16 b);
+    virtual ~CaptureExpWinObj();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -27,16 +27,16 @@ public:
 
     /* 1b */ u8 pad_1b[0x1];
     /* 1c */ void *mUnk_1c;
-    /* 20 */ Unk020295fc *mUnk_20;
+    /* 20 */ Obj *mUnk_20;
     /* 24 */ void *mUnk_24;
     /* 28 */ void **mUnk_28;
     /* 2c */ s16 mUnk_2c;
 };
 
-class UnkStruct_02078384 : public UnkStruct_0207890c {
+class CaptureTimeWinObj : public CaptureWinObj {
 public:
-    UnkStruct_02078384(s16 a, s16 b);
-    virtual ~UnkStruct_02078384();
+    CaptureTimeWinObj(s16 a, s16 b);
+    virtual ~CaptureTimeWinObj();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -48,14 +48,14 @@ public:
 
     /* 1b */ u8 pad_1b[0x1];
     /* 1c */ void *mUnk_1c;
-    /* 20 */ Unk020295fc *mUnk_20[5];
+    /* 20 */ Obj *mUnk_20[5];
     /* 34 */ u32 mUnk_34;
 };
 
-class UnkStruct_02078580 : public UnkStruct_0207890c {
+class CaptureNameWinObj : public CaptureWinObj {
 public:
-    UnkStruct_02078580(s16 a, s16 b);
-    virtual ~UnkStruct_02078580();
+    CaptureNameWinObj(s16 a, s16 b);
+    virtual ~CaptureNameWinObj();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -79,10 +79,10 @@ struct Unk02077694C {
     /* 3b6c */ void *mUnk_3b6c;
     /* 3b70 */ void *mUnk_3b70;
     /* 3b74 */ void *mUnk_3b74;
-    /* 3b78 */ Unk0202c330 mUnk_3b78;
-    /* 3ba0 */ Unk0202c330 mUnk_3ba0;
-    /* 3bc8 */ Unk0202c330 mUnk_3bc8;
-    /* 3bf0 */ Unk0202c330 mUnk_3bf0;
+    /* 3b78 */ Bg mUnk_3b78;
+    /* 3ba0 */ Bg mUnk_3ba0;
+    /* 3bc8 */ Bg mUnk_3bc8;
+    /* 3bf0 */ Bg mUnk_3bf0;
     /* 3c18 */ void *mUnk_3c18;
     /* 3c1c */ void *mUnk_3c1c;
     /* 3c20 */ void *mUnk_3c20;
@@ -90,9 +90,9 @@ struct Unk02077694C {
     /* 3c28 */ void *mUnk_3c28;
     /* 3c2c */ u8 **mUnk_3c2c;
     /* 3c30 */ u8 **mUnk_3c30;
-    /* 3c34 */ UnkStruct_02078580 mUnk_3c34;
-    /* 3c5c */ UnkStruct_02078384 mUnk_3c5c;
-    /* 3c94 */ UnkStruct_020780b4 mUnk_3c94;
+    /* 3c34 */ CaptureNameWinObj mUnk_3c34;
+    /* 3c5c */ CaptureTimeWinObj mUnk_3c5c;
+    /* 3c94 */ CaptureExpWinObj mUnk_3c94;
     /* 3cc4 */ u16 mUnk_3cc4;
     /* 3cc6 */ u8 mUnk_3cc6;
     /* 3cc7 */ u8 mUnk_3cc7;
@@ -131,10 +131,10 @@ extern u8 data_020eb108[];
 extern u8 data_020eb120[];
 extern u8 data_020eb138[];
 
-class UnkStruct_02077694 : public UnkStruct_02071058 {
+class MenuCapture : public MenuBase {
 public:
-    UnkStruct_02077694(s32 *a);
-    virtual ~UnkStruct_02077694();
+    MenuCapture(s32 *a);
+    virtual ~MenuCapture();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -170,10 +170,10 @@ public:
     /* 3b6c */ void *mUnk_3b6c;
     /* 3b70 */ void *mUnk_3b70;
     /* 3b74 */ void *mUnk_3b74;
-    /* 3b78 */ Unk0202c330 mUnk_3b78;
-    /* 3ba0 */ Unk0202c330 mUnk_3ba0;
-    /* 3bc8 */ Unk0202c330 mUnk_3bc8;
-    /* 3bf0 */ Unk0202c330 mUnk_3bf0;
+    /* 3b78 */ Bg mUnk_3b78;
+    /* 3ba0 */ Bg mUnk_3ba0;
+    /* 3bc8 */ Bg mUnk_3bc8;
+    /* 3bf0 */ Bg mUnk_3bf0;
     /* 3c18 */ void *mUnk_3c18;
     /* 3c1c */ void *mUnk_3c1c;
     /* 3c20 */ void *mUnk_3c20;
@@ -181,9 +181,9 @@ public:
     /* 3c28 */ void *mUnk_3c28;
     /* 3c2c */ u8 **mUnk_3c2c;
     /* 3c30 */ u8 **mUnk_3c30;
-    /* 3c34 */ UnkStruct_02078580 mUnk_3c34;
-    /* 3c5c */ UnkStruct_02078384 mUnk_3c5c;
-    /* 3c94 */ UnkStruct_020780b4 mUnk_3c94;
+    /* 3c34 */ CaptureNameWinObj mUnk_3c34;
+    /* 3c5c */ CaptureTimeWinObj mUnk_3c5c;
+    /* 3c94 */ CaptureExpWinObj mUnk_3c94;
     /* 3cc4 */ u16 mUnk_3cc4;
     /* 3cc6 */ u8 mUnk_3cc6;
     /* 3cc7 */ u8 mUnk_3cc7;

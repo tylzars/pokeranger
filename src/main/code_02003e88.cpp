@@ -15,7 +15,7 @@
 
 #pragma thumb on
 
-s32 UnkStruct_0202d034::func_02002408() {
+s32 Pokemon::func_02002408() {
     if ((mUnk_4a8 & 0x200) != 0) {
         return 1;
     }
@@ -41,7 +41,7 @@ s32 func_02004000(Unk02004000 *a, s32 b, s32 c, void *d) {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_02003e88(s32 a) {
+s32 Character::func_02003e88(s32 a) {
     s32 b;
     s32 c;
     Unk02040018E *g;

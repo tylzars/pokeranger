@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void func_02007354(Unk02007354 *a) {
+void func_02007354(ZSort *a) {
     if (a->mUnk_04 != 0) {
         a->mUnk_04->mUnk_08 = a->mUnk_08;
     }

@@ -84,7 +84,7 @@ static inline Unk020f4fd0 *func_0207932c_inline2() {
 // non-matching: frame: the halfword fields at +4 and +6 of the copy are spilled to +0x10 and +0x14 instead of +0x20 and
 // +0x24; the slots of the two inlined loads are at +0x18 to +0x24 instead of +0x10 to +0x1c; 22 words differ, no
 // instruction differs
-void UnkStruct_0207e554::func_0207932c(s32 a) {
+void MenuFile::func_0207932c(s32 a) {
     u16 *r = (u16 *) func_020b20e8(200);
     u16 t = 125;
     Unk0207e554C v = mUnk_7150.mUnk_04[a];

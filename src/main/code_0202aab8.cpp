@@ -7,7 +7,7 @@
 
 #pragma thumb off
 
-UnkStruct_0201ee88::UnkStruct_0201ee88(s32 b) : UnkStruct_0201f518(b) {
+ObjMainMgr::ObjMainMgr(s32 b) : ObjMgrBase(b) {
     s32 *p = &mUnk_3c3c;
     func_02096064((Unk02096064 *) p);
     mUnk_3c3c = (s32) data_020e6164;
@@ -15,7 +15,7 @@ UnkStruct_0201ee88::UnkStruct_0201ee88(s32 b) : UnkStruct_0201f518(b) {
     data_020f197c = (Unk020f1984 *) this;
 }
 
-UnkStruct_0201ee4c::UnkStruct_0201ee4c(s32 b) : UnkStruct_0201f518(b) {
+ObjSubMgr::ObjSubMgr(s32 b) : ObjMgrBase(b) {
     s32 *p = &mUnk_3c3c;
     func_02096064((Unk02096064 *) p);
     mUnk_3c3c = (s32) data_020e6138;

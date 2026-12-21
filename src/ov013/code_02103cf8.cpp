@@ -35,7 +35,7 @@ static inline u32 func_ov013_02103cf8_inline2(s32 n) {
     return func_ov015_02108424() * n;
 }
 
-UnkStruct_021033d4::UnkStruct_021033d4()
+ModeCommu::ModeCommu()
     : mUnk_627c(0), mUnk_b400(0), mUnk_b404(0), mUnk_b408(0), mUnk_b40c(0), mUnk_b410(0), mUnk_b414(0), mUnk_b418(0),
       mUnk_b41c(0), mUnk_b444(0), mUnk_b46c(0), mUnk_b494(0), mUnk_b4bc(0), mUnk_b4e4(0), mUnk_b50c(0), mUnk_b534(0),
       mUnk_b538(0), mUnk_b53c(0), mUnk_b540(0, 2), mUnk_b5b0(0), mUnk_b5b4(0), mUnk_b5b8(0), mUnk_b5bc(0), mUnk_b5c0(0),

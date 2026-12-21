@@ -44,14 +44,13 @@
 
 #pragma thumb on
 
-UnkStruct_0208c8b4::UnkStruct_0208c8b4(s32 *a)
-    : UnkStruct_02071058(*(Unk020737c8D *) a), mUnk_0844(0), mUnk_0848(0), mUnk_0870(0, 2), mUnk_08e0(-1),
-      mUnk_08e4(0) {}
+MenuMiniMapFirst::MenuMiniMapFirst(s32 *a)
+    : MenuBase(*(Unk020737c8D *) a), mUnk_0844(0), mUnk_0848(0), mUnk_0870(0, 2), mUnk_08e0(-1), mUnk_08e4(0) {}
 
 // non-matching: regs, order: the adds, adds, strh at +0x1e: r4 vs r1; lsls and lsrs at +0x24 vs adds r1, r5, #0; movs
 // at +0x86: r1 vs r5; adds r3, r1, #0 at +0x88 vs ldr r1, [pc] before adds r3, r5, #0; ldr r4, [r5, #0] at +0x8c vs ldr
 // r4, [r1, #0]; adds and cmp at +0xc0: r1 vs r5
-void func_0208c9d4(UnkStruct_02071058 *a, s32 b) {
+void func_0208c9d4(MenuBase *a, s32 b) {
     s32 n = data_020f18ac->mUnk_60dc[0].mUnk_20;
     s32 i;
     u16 c;

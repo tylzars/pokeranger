@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk020f4724;
-class UnkStruct_020737c8;
+struct MenuMgr;
+class MenuDictionary;
 
 class Unk020f4724C {
 public:
@@ -15,9 +15,9 @@ public:
 extern u8 data_020e89d4[];
 extern u8 data_020e9024[];
 
-void func_0207107c(Unk020f4724 *a, s32 b);
-void func_020710ec(Unk020f4724 *a);
-void func_02071104(Unk020f4724 *a);
+void func_0207107c(MenuMgr *a, s32 b);
+void func_020710ec(MenuMgr *a);
+void func_02071104(MenuMgr *a);
 
-void func_020714f8(UnkStruct_020737c8 *a, s32 b);
-s32 func_0207152c(UnkStruct_020737c8 *a, u16 b, u16 c);
+void func_020714f8(MenuDictionary *a, s32 b);
+s32 func_0207152c(MenuDictionary *a, u16 b, u16 c);

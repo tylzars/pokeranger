@@ -563,7 +563,7 @@ s32 func_0201d6d4() {
 }
 
 void func_0201d6cc(void *a) {
-    func_0202971c((Unk020295fc *) a);
+    func_0202971c((Obj *) a);
 }
 
 void func_0201d6c8() {}

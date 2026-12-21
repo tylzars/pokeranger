@@ -11,13 +11,13 @@ struct Unk02014c24;
 struct Unk0210b130A;
 class Unk02040018E;
 struct Unk020f18ac;
-class UnkStruct_02049e1c;
-class UnkStruct_020519cc;
+class MapSnatch;
+class Map;
 
 struct Unk020af558A;
-class UnkStruct_02053f40;
+class ZSortCamera;
 class UnkStruct_020fae10;
-class UnkStruct_0210b9d8;
+class ModeField;
 
 struct Unk020fb90cB {
     Unk020fb90cB() {
@@ -136,7 +136,7 @@ struct Unk0210b9d8E {
 };
 
 struct Unk020fb90c {
-    Unk020fb90c(s32 b, UnkStruct_0210b9d8 *c);
+    Unk020fb90c(s32 b, ModeField *c);
     ~Unk020fb90c();
 
     void func_ov002_020fb8f4();
@@ -150,7 +150,7 @@ struct Unk020fb90c {
     void func_ov002_020fb854(BOOL a);
     void func_ov002_020fb898(s32 a, Unk02003260A *b, u8 c);
     s32 func_ov002_020fdeb4();
-    s32 func_ov002_020fe284(s32 a, UnkStruct_02049e1c *b);
+    s32 func_ov002_020fe284(s32 a, MapSnatch *b);
     s32 func_ov002_020fe4a4(s32 a);
     s32 func_ov002_020fe4c8(s32 a);
     s32 func_ov002_020fe4ec(s32 a);
@@ -186,7 +186,7 @@ struct Unk020fb90c {
     void func_ov002_020ff938();
     BOOL func_ov002_020ff9ac();
 
-    /* 000 */ UnkStruct_0210b9d8 *mUnk_00;
+    /* 000 */ ModeField *mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ u8 mUnk_0c;
@@ -203,14 +203,14 @@ struct Unk020fb90c {
     /* 018 */ s32 mUnk_18;
     union {
         /* 01c */ Unk02003260C *mUnk_1c;
-        /* 01c */ UnkStruct_020519cc *mUnk_1cB;
-        /* 01c */ UnkStruct_02049e1c *mUnk_1cC;
+        /* 01c */ Map *mUnk_1cB;
+        /* 01c */ MapSnatch *mUnk_1cC;
         /* 01c */ Unk02040018E *mUnk_1cD;
     };
     union {
         /* 020 */ s32 mUnk_20;
         /* 020 */ u8 *mUnk_20B;
-        /* 020 */ UnkStruct_02053f40 *mUnk_20C;
+        /* 020 */ ZSortCamera *mUnk_20C;
     };
     /* 024 */ UnkStruct_020b7ac8 mUnk_24[4];
     /* 064 */ s32 mUnk_64;
@@ -419,10 +419,10 @@ struct Unk020fb90c {
     /* 658 */ u8 pad_658[0x4];
 };
 
-s32 func_ov002_02106fc8(UnkStruct_0210b9d8 *a, u8 b);
+s32 func_ov002_02106fc8(ModeField *a, u8 b);
 s32 func_ov002_020fb90c(Unk020fb90c *a);
-s32 func_ov002_0210727c(UnkStruct_0210b9d8 *a, s32 b, Unk02003260C *c);
-s32 func_ov002_021080ac(UnkStruct_0210b9d8 *a, s32 b, s32 c);
+s32 func_ov002_0210727c(ModeField *a, s32 b, Unk02003260C *c);
+s32 func_ov002_021080ac(ModeField *a, s32 b, s32 c);
 s32 func_ov002_020fb948(Unk020fb90c *a);
 void func_ov002_020fb980(Unk020fb90c *a, s32 b);
 s32 func_ov002_020fb99c(Unk020fb90c *a);
@@ -453,7 +453,7 @@ void func_ov002_021000f0(Unk020fb90c *a);
 s32 func_ov002_020fc6e8(Unk020fb90c *a, Unk02003260A *b);
 void func_ov002_020fc738(Unk020fb90c *a, Unk02003260A *b);
 s32 func_ov002_020fc784(Unk020fb90c *a, Unk02003260A *b);
-void func_ov002_020fe204(UnkStruct_02049e1c *a);
-void func_ov002_020fe244(UnkStruct_02049e1c *a);
+void func_ov002_020fe204(MapSnatch *a);
+void func_ov002_020fe244(MapSnatch *a);
 void func_ov002_020ff76c(s32 a);
 Vec3 func_ov002_020fe478(Vec3 *a);

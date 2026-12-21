@@ -63,7 +63,7 @@ static inline s32 func_020b0838_inline(FSFile *f) {
 
 enum Unk020b0364A { Unk020b0364A_0 };
 UnkStruct_020b0264::UnkStruct_020b0264(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d)
-    : UnkStruct_0200568c((Unk02040018E *) c) {
+    : Character((Unk02040018E *) c) {
     Unk020519ccG *g;
     Unk020f4fc8 *t;
     Unk020f4fc8B *e;
@@ -88,7 +88,7 @@ UnkStruct_020b0264::UnkStruct_020b0264(Unk02040018R *b, Unk02003260C *c, Unk0200
     mUnk_4ac = 0;
     mUnk_4b0 = 0;
     if (c != 0) {
-        g = &((UnkStruct_020519cc *) c)->mUnk_19a4;
+        g = &((Map *) c)->mUnk_19a4;
         mUnk_484 = g->mUnk_0000;
         if (mUnk_484 != 0) {
             mUnk_484->mUnk_488 = (Unk02003260A *) this;
@@ -123,7 +123,7 @@ UnkStruct_020b0264::UnkStruct_020b0264(Unk02040018R *b, Unk02003260C *c, Unk0200
     if (s != 0) {
         if (func_020054e0((Unk0206450cB *) &mUnk_45c, s, data_020df250, 2, (Unk02005450B **) func_020023fc()) != 0) {
             q = (Unk02005450B **) func_020023fc();
-            func_02005450((Unk02005450 *) (Unk02007048 *) this, q, 2, 1);
+            func_02005450((Unk02005450 *) (Billboard *) this, q, 2, 1);
         } else {
             goto l1;
         }
@@ -316,7 +316,7 @@ void UnkStruct_020b0264::func_020023b8() {
 
 void UnkStruct_020b0264::func_020045d4() {
     if (mUnk_4b4[mUnk_3f8] != 0) {
-        UnkStruct_0200568c::func_020045d4();
+        Character::func_020045d4();
     }
 }
 
@@ -414,19 +414,19 @@ void UnkStruct_020b0264::func_0200455c() {
     }
 }
 
-void UnkStruct_020b0264::func_v2(UnkStruct_02064f60 *b) {
+void UnkStruct_020b0264::func_v2(CollCommon *b) {
     if (b->mUnk_04 == 1) {
         func_020afb60(this, (UnkStruct_02007bc4 *) b->mUnk_34);
     }
 }
 
 s32 UnkStruct_020b0264::func_v70(s32 a, s32 b) {
-    UnkStruct_0200568c::func_v70(a, b);
+    Character::func_v70(a, b);
     return 1;
 }
 
 s32 UnkStruct_020b0264::func_02003e88(s32 a) {
-    if (UnkStruct_0200568c::func_02003e88(a) != 0) {
+    if (Character::func_02003e88(a) != 0) {
         return 1;
     }
     if (mUnk_494->mUnk_18 != 0 && func_0200405c(this) != 0 && data_020f18b8 != 0) {

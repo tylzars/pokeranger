@@ -17,7 +17,7 @@
 
 void func_0208e1d4(Unk0207e554D *a, s32 b, s32 c, s32 d, signed char e) {
     signed char f;
-    switch (func_0202a140(OFFSET_PTR(Unk020295fc, a, 4))) {
+    switch (func_0202a140(OFFSET_PTR(Obj, a, 4))) {
         case 0:
             f = 6;
             break;
@@ -40,31 +40,31 @@ void func_0208e1d4(Unk0207e554D *a, s32 b, s32 c, s32 d, signed char e) {
             f = 1;
             break;
     }
-    func_0208fcd0(OFFSET_PTR(Unk0208fc40, a, 4), b, c, d, e, f);
+    func_0208fcd0(OFFSET_PTR(TouchObj, a, 4), b, c, d, e, f);
 }
 
 void func_0208e238(Unk0207e554D *a) {
     s32 b;
     s32 c;
-    Unk0208f8c8A *p;
+    TouchShadowObj *p;
     if (a->mUnk_84 == 0) {
-        p = new Unk0208f8c8A(*OFFSET_PTR(UnkStruct_0208fffc, a, 4));
+        p = new TouchShadowObj(*OFFSET_PTR(UnkStruct_0208fffc, a, 4));
         a->mUnk_84 = p;
-        b = func_02029eec(OFFSET_PTR(Unk020295fc, a, 4));
-        c = func_02029ef4(OFFSET_PTR(Unk020295fc, a, 4));
+        b = func_02029eec(OFFSET_PTR(Obj, a, 4));
+        c = func_02029ef4(OFFSET_PTR(Obj, a, 4));
         func_02029f10(a->mUnk_84, c + 2, b + 2);
         func_02029ee4(a->mUnk_84, 2);
     }
 }
 
 void func_0208e2a8(Unk0207e554D *a, s32 b, s32 c) {
-    func_0202a088(OFFSET_PTR(Unk020295fc, a, 4), b, c, 1);
+    func_0202a088(OFFSET_PTR(Obj, a, 4), b, c, 1);
     func_0208e238(a);
     func_0208e2c4(a, 1);
 }
 
 void func_0208e2c4(Unk0207e554D *a, u8 b) {
-    func_02029ee4(OFFSET_PTR(Unk020295fc, a, 4), b);
+    func_02029ee4(OFFSET_PTR(Obj, a, 4), b);
     if (a->mUnk_70 != 0) {
         func_02029ee4(a->mUnk_70, b);
     }
@@ -78,8 +78,8 @@ void func_0208e2c4(Unk0207e554D *a, u8 b) {
 }
 
 void func_0208e2fc(Unk0207e554D *a, s32 b, s32 c) {
-    Unk0208f8c8A *p;
-    func_02029f10(OFFSET_PTR(Unk020295fc, a, 4), b, c);
+    TouchShadowObj *p;
+    func_02029f10(OFFSET_PTR(Obj, a, 4), b, c);
     func_0202a140(a->mUnk_84);
     func_02029f10(a->mUnk_84, b + 2, c + 2);
     p = a->mUnk_84;
@@ -88,14 +88,14 @@ void func_0208e2fc(Unk0207e554D *a, s32 b, s32 c) {
 }
 
 void func_0208e334(Unk0207e554D *a, s32 b) {
-    func_0208fdcc(OFFSET_PTR(Unk0208fc40, a, 4), b);
+    func_0208fdcc(OFFSET_PTR(TouchObj, a, 4), b);
     func_02029f5c(a->mUnk_84, b);
 }
 
 void func_0208e350(Unk0207e554D *a, s32 b) {
     s32 c;
-    Unk0208f8c8A *p;
-    func_0202a148(OFFSET_PTR(Unk020295fc, a, 4), b);
+    TouchShadowObj *p;
+    func_0202a148(OFFSET_PTR(Obj, a, 4), b);
     func_0202a148(a->mUnk_84, b);
     switch (b) {
         case 0:

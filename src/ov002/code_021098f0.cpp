@@ -82,7 +82,7 @@ static inline s32 func_ov002_021098f0_inlineD(s32 k) {
     return 0;
 }
 
-s32 func_ov002_021098f0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c) {
+s32 func_ov002_021098f0(ModeField *a, s32 b, Unk02108820B *c) {
     Unk020fb90c *p;
     s32 h;
     s32 r;

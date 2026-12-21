@@ -75,10 +75,10 @@ Unk020519ccC::~Unk020519ccC() {
     func_0205fee8(&mUnk_0408);
     func_0205fbb4(&mUnk_03e4);
     func_02060290(&mUnk_03c4);
-    ((UnkStruct_02060c48 *) &mUnk_0364)->UnkStruct_02060c48::~UnkStruct_02060c48();
-    ((UnkStruct_02060c48 *) &mUnk_0304)->UnkStruct_02060c48::~UnkStruct_02060c48();
-    ((UnkStruct_02060c48 *) &mUnk_02a4)->UnkStruct_02060c48::~UnkStruct_02060c48();
-    ((UnkStruct_02060c48 *) &mUnk_0244)->UnkStruct_02060c48::~UnkStruct_02060c48();
+    ((MapWeatherSmokeWhite *) &mUnk_0364)->MapWeatherSmokeWhite::~MapWeatherSmokeWhite();
+    ((MapWeatherSmokeWhite *) &mUnk_0304)->MapWeatherSmokeWhite::~MapWeatherSmokeWhite();
+    ((MapWeatherSmokeWhite *) &mUnk_02a4)->MapWeatherSmokeWhite::~MapWeatherSmokeWhite();
+    ((MapWeatherSmokeWhite *) &mUnk_0244)->MapWeatherSmokeWhite::~MapWeatherSmokeWhite();
     func_020605a8(&mUnk_0208);
     func_02060a7c(&mUnk_014c);
     func_0206136c(&mUnk_0118);
@@ -88,7 +88,7 @@ Unk020519ccC::~Unk020519ccC() {
     func_02061ef0(&mUnk_0050);
 }
 
-Unk020519ccC::Unk020519ccC(UnkStruct_020519cc *a) {
+Unk020519ccC::Unk020519ccC(Map *a) {
     mUnk_0040 = 0;
     mUnk_0041 = 0;
     mUnk_0042 = 0;
@@ -194,7 +194,7 @@ Unk0205f778C *func_0205fbb4(Unk0205f778C *a) {
     return a;
 }
 
-Unk0205f778C *func_0205fbc4(Unk0205f778C *a, UnkStruct_020519cc *b) {
+Unk0205f778C *func_0205fbc4(Unk0205f778C *a, Map *b) {
     a->mUnk_00 = b;
     func_020b6494((Unk020b6494 *) &a->mUnk_04);
     a->mUnk_10 = 7;
@@ -350,7 +350,7 @@ Unk0205f778D *func_0205fee8(Unk0205f778D *a) {
     return a;
 }
 
-Unk0205f778D *func_0205fef8(Unk0205f778D *a, UnkStruct_020519cc *b) {
+Unk0205f778D *func_0205fef8(Unk0205f778D *a, Map *b) {
     a->mUnk_00 = b;
     func_020b6494((Unk020b6494 *) &a->mUnk_04);
     a->mUnk_10 = 0;

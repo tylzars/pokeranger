@@ -11,7 +11,7 @@ enum Unk0209b054C { Unk0209b054C_0 };
 Vec3 func_0209b054(Unk020f475c *a, s32 b) {
     Vec3 v;
     Unk02003260C *c;
-    Unk02003260F *g;
+    MapMgr *g;
     Unk0209b054B *e;
     Unk0209b054C k;
     s32 i;

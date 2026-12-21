@@ -13,7 +13,7 @@
 
 // non-matching: size, frame: sub sp, #116 vs #100; the loaded halfword stored to [sp, #28] at +0x40 vs [sp, #88];
 // size 0x7a8 vs 0x790; 201 words differ (first +0x4)
-void func_02022808(Unk02022808 *a) {
+void func_02022808(CaptureLine *a) {
     s32 n = a->mUnk_1000;
     if (n >= 2) {
         s32 x = (s16) a->mUnk_0400[n].mUnk_00;

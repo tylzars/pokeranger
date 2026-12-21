@@ -15,7 +15,7 @@
 void func_ov009_020fa4fc();
 
 struct Unk020fa3a0E {
-    UnkStruct_0209a610 *mUnk_00;
+    MessageWindow *mUnk_00;
 };
 
 struct Unk020fa3a0 {
@@ -28,11 +28,11 @@ struct Unk020fa3a0 {
     Unk020fa3a0() {}
     Unk020fa3a0(s32 a);
     void func_reset(Unk020fa3a0E a) {
-        UnkStruct_0209a610 *b = a.mUnk_00;
-        UnkStruct_0209a610 *o = mUnk_00;
+        MessageWindow *b = a.mUnk_00;
+        MessageWindow *o = mUnk_00;
         if (o != a.mUnk_00) {
             if (o != 0) {
-                o->~UnkStruct_0209a610();
+                o->~MessageWindow();
                 func_020b20cc(o);
             }
             mUnk_00 = b;
@@ -40,34 +40,34 @@ struct Unk020fa3a0 {
     }
     ~Unk020fa3a0() {
         func_02098ab4((Unk02098a8c *) data_020f4754, (Unk02098a8cB *) mUnk_00);
-        UnkStruct_0209a610 *p = mUnk_00;
+        MessageWindow *p = mUnk_00;
         if (p != 0) {
-            p->~UnkStruct_0209a610();
+            p->~MessageWindow();
             func_020b20cc(p);
         }
     }
 
-    /* 00 */ UnkStruct_0209a610 *mUnk_00;
+    /* 00 */ MessageWindow *mUnk_00;
 };
 
 struct Unk020fa3a0D {
-    Unk020fa3a0D(UnkStruct_0209a610 *a) : mUnk_00(a) {}
+    Unk020fa3a0D(MessageWindow *a) : mUnk_00(a) {}
     ~Unk020fa3a0D() {
-        UnkStruct_0209a610 *p = mUnk_00;
+        MessageWindow *p = mUnk_00;
         if (p != 0) {
-            p->~UnkStruct_0209a610();
+            p->~MessageWindow();
             func_020b20cc(p);
         }
     }
     Unk020fa3a0E func_release() {
-        UnkStruct_0209a610 *p = mUnk_00;
+        MessageWindow *p = mUnk_00;
         mUnk_00 = 0;
         Unk020fa3a0E r;
         r.mUnk_00 = p;
         return r;
     }
 
-    /* 00 */ UnkStruct_0209a610 *mUnk_00;
+    /* 00 */ MessageWindow *mUnk_00;
 };
 
 inline Unk020fa3a0::Unk020fa3a0(s32 a) {
@@ -93,7 +93,7 @@ struct Unk020fa3a0B {
     /* 00 */ Unk020fa3a0 *mUnk_00;
 };
 
-class UnkStruct_020fb920 {
+class State {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
@@ -101,7 +101,7 @@ public:
     static void operator delete(void *a) {
         func_020b20cc(a);
     }
-    virtual ~UnkStruct_020fb920() {}
+    virtual ~State() {}
     virtual s32 func_v2();
 };
 
@@ -118,10 +118,10 @@ public:
     /* 74 */ UnkStruct_020b7ac8 mUnk_74;
 };
 
-class UnkStruct_020fb628 : public UnkStruct_020fb920 {
+class SaveDialog : public State {
 public:
-    UnkStruct_020fb628(s32 a);
-    virtual ~UnkStruct_020fb628();
+    SaveDialog(s32 a);
+    virtual ~SaveDialog();
     virtual s32 func_v2();
 
     /* 04 */ u32 mUnk_04;
@@ -129,10 +129,10 @@ public:
     /* 0c */ UnkStruct_020fae84 mUnk_0c;
 };
 
-class UnkStruct_020fb614 : public UnkStruct_020fb920 {
+class Saving : public State {
 public:
-    UnkStruct_020fb614(void *a);
-    virtual ~UnkStruct_020fb614();
+    Saving(void *a);
+    virtual ~Saving();
     virtual s32 func_v2();
 
     /* 04 */ u8 mUnk_04;

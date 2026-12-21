@@ -32,7 +32,7 @@
 #include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-UnkStruct_0201e8d0B *func_ov013_020feab8(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020feab8(ModeCommu *a, s32 b, s32 c) {
     s32 d = 1;
     if (a->mUnk_b5b0 != 0) {
         func_0208e6f4(a->mUnk_b5b0);
@@ -82,7 +82,7 @@ UnkStruct_0201e8d0B *func_ov013_020feab8(UnkStruct_021033d4 *a, s32 b, s32 c) {
         case 1: {
             s32 i;
             for (i = 0; i < 4; i++) {
-                Unk0208fc40 *p = a->mUnk_b5e4[i];
+                TouchObj *p = a->mUnk_b5e4[i];
                 if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
                     d = 0;
                 }
@@ -180,7 +180,7 @@ UnkStruct_0201e8d0B *func_ov013_020feab8(UnkStruct_021033d4 *a, s32 b, s32 c) {
             s32 h = a->mUnk_bd7c;
             s32 z = 0;
             for (; i < 4; i++) {
-                Unk0208fc40 *p = a->mUnk_b5e4[(h + i) % 5];
+                TouchObj *p = a->mUnk_b5e4[(h + i) % 5];
                 if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
                     d = z;
                 }
@@ -200,7 +200,7 @@ UnkStruct_0201e8d0B *func_ov013_020feab8(UnkStruct_021033d4 *a, s32 b, s32 c) {
                 if (a->mUnk_b5b0 != 0) {
                     UnkStruct_0208e818 *p = a->mUnk_b5b0;
                     if (p != 0) {
-                        p->mUnk_0e00.Unk020295fc::~Unk020295fc();
+                        p->mUnk_0e00.Obj::~Obj();
                         func_020b20cc(p);
                     }
                     a->mUnk_b5b0 = 0;

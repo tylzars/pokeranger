@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-Unk02007048::~Unk02007048() {
+Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
     func_020b6480((Unk02007558 *) &mUnk_3c);
 }

@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-class UnkStruct_021033d4;
+class ModeCommu;
 
-void func_ov013_02100b00(UnkStruct_021033d4 *a, u16 *b);
-void func_ov013_02100b00(UnkStruct_021033d4 *a, u16 *b);
+void func_ov013_02100b00(ModeCommu *a, u16 *b);
+void func_ov013_02100b00(ModeCommu *a, u16 *b);
 
 struct Unk021033d4D {
     /* 00 */ u8 pad_00[0x20];

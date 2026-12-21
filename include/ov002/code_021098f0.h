@@ -3,7 +3,7 @@
 #include "types.h"
 
 class Unk02108820B;
-class UnkStruct_0210b9d8;
+class ModeField;
 
 class Unk021098f0A {
 public:
@@ -12,4 +12,4 @@ public:
     virtual void vfunc_08(s32 a);
 };
 
-s32 func_ov002_021098f0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
+s32 func_ov002_021098f0(ModeField *a, s32 b, Unk02108820B *c);

@@ -38,7 +38,7 @@ Unk02092d04 *func_02095188(void *a) {
 
 // non-matching: order: the sub at +0x4: sub r0 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at +0xc: the
 // callee address vs -0x2b8
-void func_02095178(void *a, UnkStruct_02064f60 *b) {
+void func_02095178(void *a, CollCommon *b) {
     func_0209115c((Unk02092d04 *) ((u8 *) a - 0x2b8), b);
 }
 

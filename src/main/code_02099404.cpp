@@ -27,7 +27,7 @@ static inline s32 func_02099404_inline(UnkStruct_020f1878 *p) {
 
 // non-matching: size, frame: sub sp is 8 bytes smaller (no stack slots for the inline pointer), the pointer in a is in
 // r6 and the local at +4 uses r4, no hoisted 0 in r7; the pool word 0x100000 loaded where mov would do
-void func_02099404(UnkStruct_0209a610 *a) {
+void func_02099404(MessageWindow *a) {
     s32 d = 0;
     s32 e = 0;
     s32 t;

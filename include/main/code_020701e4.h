@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02091280.h"
 
-struct Unk020f4724;
+struct MenuMgr;
 struct Unk020f4734;
 
 extern u8 data_020ead08[];
@@ -12,17 +12,17 @@ extern u8 data_020ead2c[];
 extern u8 data_020ead48[];
 extern u8 data_020ead60[];
 
-void func_020701e4(Unk020f4724 *a);
-void func_02070208(Unk020f4724 *a, s32 b, s32 c);
-void func_02070318(Unk020f4724 *a, s32 b);
-void func_02070418(Unk020f4724 *a, s32 b, const u8 *c, s32 d);
-void func_02070578(Unk020f4724 *a, s32 b, s32 c);
-void func_020706f4(Unk020f4724 *a);
-void func_02070700(Unk020f4724 *a, s32 b, s32 c);
-void func_02070750(Unk020f4724 *a);
-void func_02070788(Unk020f4724 *a);
-void func_02070798(Unk020f4724 *a, s32 b);
-void func_020707c8(Unk020f4724 *a);
+void func_020701e4(MenuMgr *a);
+void func_02070208(MenuMgr *a, s32 b, s32 c);
+void func_02070318(MenuMgr *a, s32 b);
+void func_02070418(MenuMgr *a, s32 b, const u8 *c, s32 d);
+void func_02070578(MenuMgr *a, s32 b, s32 c);
+void func_020706f4(MenuMgr *a);
+void func_02070700(MenuMgr *a, s32 b, s32 c);
+void func_02070750(MenuMgr *a);
+void func_02070788(MenuMgr *a);
+void func_02070798(MenuMgr *a, s32 b);
+void func_020707c8(MenuMgr *a);
 
 typedef struct Unk020f4734B {
     /* 00 */ s32 mUnk_00;

@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-UnkStruct_0201d69c::UnkStruct_0201d69c() {
+BgHandle::BgHandle() {
     mUnk_04 = 0;
     mUnk_05 = 0;
     mUnk_06 = -1;

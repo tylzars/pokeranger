@@ -52,7 +52,7 @@ static inline u32 func_0209a910_inline2(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-UnkStruct_0209a850::UnkStruct_0209a850(s32 b, s32 c, s32 d, u8 *e) : Unk020295fc(0) {
+MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
     Unk020b4f84 g;
     FSFile f;
     func_020cbe2c(&f);
@@ -98,7 +98,7 @@ UnkStruct_0209a850::UnkStruct_0209a850(s32 b, s32 c, s32 d, u8 *e) : Unk020295fc
     }
 }
 
-UnkStruct_0209a850::UnkStruct_0209a850(Unk020295fc &a, s32 b, s32 c, s32 d) : Unk020295fc(a) {
+MessageWindowObject::MessageWindowObject(Obj &a, s32 b, s32 c, s32 d) : Obj(a) {
     mUnk_59 = 0;
     mUnk_54 = 0;
     func_0209a830(this, c - 10, d - 11);
@@ -107,7 +107,7 @@ UnkStruct_0209a850::UnkStruct_0209a850(Unk020295fc &a, s32 b, s32 c, s32 d) : Un
     mUnk_50 = b;
 }
 
-UnkStruct_0209a850::~UnkStruct_0209a850() {
+MessageWindowObject::~MessageWindowObject() {
     if (mUnk_54 != 0) {
         func_020b20b0(mUnk_54);
     }
@@ -118,13 +118,13 @@ UnkStruct_0209a850::~UnkStruct_0209a850() {
     }
 }
 
-void func_0209a830(Unk020295fc *a, s32 b, s32 c) {
+void func_0209a830(Obj *a, s32 b, s32 c) {
     Vec3 v;
     func_020b1468(&v, b, c, 0x800);
     func_02029efc(a, &v);
 }
 
-UnkStruct_0209a850 *func_0209a818(UnkStruct_0209a850 *a, s32 b) {
+MessageWindowObject *func_0209a818(MessageWindowObject *a, s32 b) {
     if (a == 0) {
         return 0;
     }
@@ -137,12 +137,12 @@ UnkStruct_0209a850 *func_0209a818(UnkStruct_0209a850 *a, s32 b) {
     return 0;
 }
 
-UnkStruct_0209a610::UnkStruct_0209a610(Unk0209a3a8 *b) {
+MessageWindow::MessageWindow(Unk0209a3a8 *b) {
     data_020f4750 = (s32) this;
     func_0209a3a8(this, b);
 }
 
-UnkStruct_0209a610::UnkStruct_0209a610(s32 b, s32 c, s32 d, s32 e, s32 f) {
+MessageWindow::MessageWindow(s32 b, s32 c, s32 d, s32 e, s32 f) {
     Unk0209a3a8 s;
     data_020f4750 = (s32) this;
     s.mUnk_00 = b;

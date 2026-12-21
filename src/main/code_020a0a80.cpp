@@ -20,7 +20,7 @@ s32 func_020a0a80(UnkStruct_020a2fb4 *p) {
     s32 b = p->mUnk_34[p->mUnk_28--];
     UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, p->mUnk_34[p->mUnk_28--]);
     if (o != 0) {
-        UnkStruct_02053f40 *q = data_020f18c8->vfunc_94(p->mUnk_160);
+        ZSortCamera *q = data_020f18c8->vfunc_94(p->mUnk_160);
         if (a != 0) {
             q->func_02053a20((Unk02003260A *) o, b);
         } else {
@@ -157,7 +157,7 @@ s32 func_020a0f08(UnkStruct_020a2fb4 *p) {
     s32 b = p->mUnk_34[p->mUnk_28--];
     Vec3 v = func_0209b054(data_020f475c, a);
     s32 r = func_02003674(data_020f1884, b, &v);
-    UnkStruct_02003b30 *t = data_020f1884;
+    CharacterMgr *t = data_020f1884;
     func_02002e00(t, func_02003758(t, r));
     p->mUnk_34[++p->mUnk_28] = r;
     return 3;
@@ -501,7 +501,7 @@ s32 func_020a1b34(UnkStruct_020a2fb4 *p) {
 s32 func_020a1b68(UnkStruct_020a2fb4 *p) {
     s32 a = p->mUnk_34[p->mUnk_28--];
     UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, p->mUnk_34[p->mUnk_28--]);
-    UnkStruct_02003b30 *t = data_020f1884;
+    CharacterMgr *t = data_020f1884;
     Unk02003260A *u = func_02003758(t, func_0200345c(t, a));
     if (o != 0) {
         o->vfunc_4c(u, 0);
@@ -571,7 +571,7 @@ s32 func_020a1d78(UnkStruct_020a2fb4 *p) {
 s32 func_020a1dd4(UnkStruct_020a2fb4 *p) {
     s32 a = p->mUnk_34[p->mUnk_28--];
     s32 j = p->mUnk_28--;
-    UnkStruct_02003b30 *t = data_020f1884;
+    CharacterMgr *t = data_020f1884;
     UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02003758(t, func_02003568(t, p->mUnk_34[j]));
     Vec3 v = func_0209b054(data_020f475c, a);
     o->vfunc_128(&v);

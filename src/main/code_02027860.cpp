@@ -53,7 +53,7 @@ static inline void func_02027860_inline2(Vec3 *a, Vec3 *b) {
     func_020b144c(a, &t);
 }
 
-inline Unk02022808M::Unk02022808M() : UnkStruct_02066b4c((const void *) 0x898, 0) {
+inline Unk02022808M::Unk02022808M() : EffectBase((const void *) 0x898, 0) {
     Vec3 v0;
     Unk02027124B *p;
     func_020b62ac((Unk020b62ac *) func_02006fb8((Unk02006fb8 *) this), 0x2800, 0x200);
@@ -71,7 +71,7 @@ inline Unk02022808M::Unk02022808M() : UnkStruct_02066b4c((const void *) 0x898, 0
     func_0200702c(this, &v0);
 }
 
-inline Unk02022808N::Unk02022808N() : UnkStruct_02066b4c(data_020e63f8) {
+inline Unk02022808N::Unk02022808N() : EffectBase(data_020e63f8) {
     Vec3 v1;
     func_02006fb8((Unk02006fb8 *) this)->mUnk_00 |= 0x20;
     func_020669d8(this, 0x15);
@@ -83,7 +83,7 @@ inline Unk02022808N::Unk02022808N() : UnkStruct_02066b4c(data_020e63f8) {
     func_0200702c(this, &v1);
 }
 
-Unk02022808::Unk02022808()
+CaptureLine::CaptureLine()
     : mUnk_48(0), mUnk_1000(-1), mUnk_1004(-1), mUnk_1008(0), mUnk_100c(0xb000), mUnk_1010(100), mUnk_4c78(0),
       mUnk_4c7c(5), mUnk_4c80(0), mUnk_4c81(0), mUnk_4c82(0), mUnk_4c83(0), mUnk_4c88(0), mUnk_4c8c(0), mUnk_4c90(0),
       mUnk_4c94(0), mUnk_4c98(0), mUnk_4c9c(0), mUnk_4ca0(0, 0, 0), mUnk_4cac(0, 0, 0), mUnk_4da8(0), mUnk_4dac(0),

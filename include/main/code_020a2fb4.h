@@ -4,7 +4,7 @@
 
 struct Unk02003260A;
 class Unk02040018E;
-class UnkStruct_0209a610;
+class MessageWindow;
 
 class UnkStruct_020a2fb4B {
 public:
@@ -135,7 +135,7 @@ struct UnkStruct_020a2fb4 {
     /* 0x164 */ s32 mUnk_164;
     /* 0x168 */ u8 mUnk_168[0x8];
     /* 0x170 */ Unk020a2fb4C mUnk_170;
-    /* 0x190 */ UnkStruct_0209a610 *mUnk_190;
+    /* 0x190 */ MessageWindow *mUnk_190;
     /* 0x194 */ u8 mUnk_194;
     /* 0x195 */ u8 pad_195[0x3];
     /* 0x198 */ s32 mUnk_198;

@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-Unk0208fc40::Unk0208fc40(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g) : Unk020295fc(g) {
+TouchObj::TouchObj(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g) : Obj(g) {
     mUnk_5c = 0;
     mUnk_5e = 0;
     mUnk_60 = 0;
@@ -22,7 +22,7 @@ Unk0208fc40::Unk0208fc40(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g) : Unk020295fc(
     func_0208fdb4(this, a, b, c, d, e);
 }
 
-Unk0208fc40::Unk0208fc40(Unk0208fc40 &a) : Unk020295fc(a) {
+TouchObj::TouchObj(TouchObj &a) : Obj(a) {
     mUnk_4c = a.mUnk_4c;
     mUnk_50 = a.mUnk_50;
     mUnk_54 = a.mUnk_54;
@@ -42,7 +42,7 @@ Unk0208fc40::Unk0208fc40(Unk0208fc40 &a) : Unk020295fc(a) {
     mUnk_6a = a.mUnk_6a;
 }
 
-void func_0208fde8(Unk0208fc40 *p) {
+void func_0208fde8(TouchObj *p) {
     if (p->mUnk_64 != 0) {
         if (p->mUnk_6a == 0 || p->mUnk_64 > p->mUnk_65) {
             p->mUnk_64--;

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020295fc.h"
 
-class UnkStruct_0208ddd4 : public Unk020295fc {
+class UnkStruct_0208ddd4 : public Obj {
 public:
     UnkStruct_0208ddd4();
     /* 4c */ void *mUnk_4c;

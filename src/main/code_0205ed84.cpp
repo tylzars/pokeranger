@@ -102,7 +102,7 @@ void func_0205ef9c(Unk0205ed84 *a, Vec3 *b) {
     a->mUnk_34 = b->z;
 }
 
-Unk0205ed84 *func_0205efb0(Unk0205ed84 *a, UnkStruct_020519cc *b) {
+Unk0205ed84 *func_0205efb0(Unk0205ed84 *a, Map *b) {
     a->mUnk_08 = 0;
     a->mUnk_0c = b;
     a->mUnk_10 = 0;
@@ -158,7 +158,7 @@ void func_0205f118(Unk0205ed84G *a, s32 b, Unk0205ed84B *c) {
     }
 }
 
-void func_0205f170(Unk0205ed84H *a, UnkStruct_020519cc *b) {
+void func_0205f170(Unk0205ed84H *a, Map *b) {
     s32 i;
     Unk0205ed84C **l;
     s32 z;

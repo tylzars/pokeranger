@@ -17,14 +17,14 @@ struct Unk02059db8E;
 struct Unk02059db8J;
 struct Unk020f4fc8B;
 struct Unk020f4fc8D;
-class UnkStruct_02002970;
-class UnkStruct_020519cc;
+class MapFgmHandle;
+class Map;
 
-void func_02058918(UnkStruct_02002970 *a, s32 b);
-void func_0205893c(UnkStruct_02002970 *a);
-s32 func_02058950(UnkStruct_02002970 *a, s32 b);
-s32 func_02058980(UnkStruct_02002970 *a, s32 b);
-s32 func_020589b0(UnkStruct_02002970 *a);
+void func_02058918(MapFgmHandle *a, s32 b);
+void func_0205893c(MapFgmHandle *a);
+s32 func_02058950(MapFgmHandle *a, s32 b);
+s32 func_02058980(MapFgmHandle *a, s32 b);
+s32 func_020589b0(MapFgmHandle *a);
 u8 func_020589d4(Unk02059db8E *a, s32 b);
 void func_02058a00(Unk02059db8E *a, Unk02003260A *b, s32 c);
 s32 func_02058a80(Unk02059db8E *a, Unk02003260A *b);
@@ -40,18 +40,18 @@ s32 func_02058e0c(Unk02059db8E *a);
 s32 func_02058e4c(Unk02059db8E *a, s32 b);
 Unk02059db8D *func_02058e9c(Unk02059db8E *a, s32 b);
 void func_02058ebc(Unk02059db8E *a, Unk02040018E *b, s32 c);
-void func_02058f48(Unk02059db8E *a, UnkStruct_020519cc *b);
-void func_02058f54(Unk02059db8E *a, Unk020519ccB *b, UnkStruct_020519cc *c);
-Unk02003260A *func_020590e0(Unk02059db8E *a, Unk020519ccB *b, u32 c, UnkStruct_020519cc *d, s32 e);
-void func_020592d4(Unk02059db8 *a, Unk020519ccB *b, u32 c, UnkStruct_020519cc *d);
+void func_02058f48(Unk02059db8E *a, Map *b);
+void func_02058f54(Unk02059db8E *a, Unk020519ccB *b, Map *c);
+Unk02003260A *func_020590e0(Unk02059db8E *a, Unk020519ccB *b, u32 c, Map *d, s32 e);
+void func_020592d4(Unk02059db8 *a, Unk020519ccB *b, u32 c, Map *d);
 void func_020592fc(Unk020519ccB *a, u32 b, Unk02003260A *c);
-void func_020594d8(Unk02059db8E *a, Unk020519ccB *b, UnkStruct_020519cc *c);
+void func_020594d8(Unk02059db8E *a, Unk020519ccB *b, Map *c);
 s32 func_0205978c(Unk02059db8E *a, Unk020519ccB *b, u32 c, Unk02059db8 *d, Unk02003260A *e);
 Unk02059db8E *func_020599e4(Unk02059db8E *a);
-Unk02059db8E *func_02059a24(Unk02059db8E *a, UnkStruct_020519cc *b, Unk02059db8J *c, Unk020519ccB *d);
+Unk02059db8E *func_02059a24(Unk02059db8E *a, Map *b, Unk02059db8J *c, Unk020519ccB *d);
 void func_02059d7c(Unk02059db8E *a);
 
-class UnkStruct_020b0264 : public UnkStruct_0200568c {
+class UnkStruct_020b0264 : public Character {
 public:
     UnkStruct_020b0264(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d);
     virtual ~UnkStruct_020b0264();
@@ -68,7 +68,7 @@ public:
     virtual void func_0200455c();
     virtual void vfunc_14();
     virtual s32 func_v70(s32 a, s32 b);
-    virtual void func_v2(UnkStruct_02064f60 *b);
+    virtual void func_v2(CollCommon *b);
 
     /* 480 */ Unk020519ccG *mUnk_480;
     /* 484 */ Unk02003260A *mUnk_484;

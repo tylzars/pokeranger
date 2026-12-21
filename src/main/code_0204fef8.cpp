@@ -13,21 +13,21 @@
 
 #pragma thumb off
 
-void func_0204fef8(UnkStruct_02049e1c *a, u8 b) {
+void func_0204fef8(MapSnatch *a, u8 b) {
     if (a->mUnk_19dc != 0) {
         func_02054190(a->mUnk_19dc, b);
     }
 }
 
-u16 func_0204ff1c(UnkStruct_02049e1c *a) {
+u16 func_0204ff1c(MapSnatch *a) {
     return a->mUnk_1a7c[0].mUnk_00;
 }
 
-void func_0204ff28(UnkStruct_02049e1c *a, u32 b, u32 c) {
+void func_0204ff28(MapSnatch *a, u32 b, u32 c) {
     func_020075cc(&a->mUnk_1a7c[3], b, 31, c);
 }
 
-u16 func_0204ff50(UnkStruct_02049e1c *a) {
+u16 func_0204ff50(MapSnatch *a) {
     return a->mUnk_1a7c[3].mUnk_00;
 }
 
@@ -39,7 +39,7 @@ u32 func_0204ff5c(Unk02003260C *a, u32 b) {
 }
 
 static inline Unk02003260X *func_0204ff84_inline(u32 b) {
-    Unk02003260F *g = data_020f44bc;
+    MapMgr *g = data_020f44bc;
     if (b != 0) {
         s32 i;
         for (i = 0; i < 32; i++) {
@@ -152,15 +152,15 @@ void func_02050318(Unk02040018E *a, s32 b, s32 c) {
 }
 
 Vec3 func_0205032c(Unk02040018E *a, s32 b) {
-    Unk020519ccM *m = ((Unk020519ccP *) ((u8 *) a + 4))->func_020568dc(b);
+    Unk020519ccM *m = ((MapData *) ((u8 *) a + 4))->func_020568dc(b);
     Vec3 v = a->mUnk_19ec;
     v.x = v.x + (((m->mUnk_14 + m->mUnk_18 + 1) << 12) >> 1);
     v.z = v.z + (((m->mUnk_16 + m->mUnk_1a + 1) << 12) >> 1);
     return v;
 }
 
-void func_020503b4(UnkStruct_020519cc *a, s32 b) {
-    UnkStruct_0205dbd4 *p = a->mUnk_1ae0;
+void func_020503b4(Map *a, s32 b) {
+    MapSpecial *p = a->mUnk_1ae0;
     if (p != 0) {
         s32 c = (b * 127) >> 12;
         if (c < 0) {

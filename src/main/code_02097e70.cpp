@@ -9,7 +9,7 @@ static inline void *func_02097ea4_inline(s32 n, s32 m) {
     return func_020b20e8(n * m);
 }
 
-void func_02097ed8(UnkStruct_02097ef0 *a, s32 b) {
+void func_02097ed8(MessageBitmap *a, s32 b) {
     if (b != 0) {
         a->mUnk_04 |= 2;
     } else {
@@ -17,7 +17,7 @@ void func_02097ed8(UnkStruct_02097ef0 *a, s32 b) {
     }
 }
 
-void func_02097ea4(UnkStruct_02097ef0 *a, s32 b, s32 c, u8 *d) {
+void func_02097ea4(MessageBitmap *a, s32 b, s32 c, u8 *d) {
     a->mUnk_04 = 2;
     a->mUnk_08 = b;
     a->mUnk_09 = c;
@@ -29,7 +29,7 @@ void func_02097ea4(UnkStruct_02097ef0 *a, s32 b, s32 c, u8 *d) {
     }
 }
 
-void UnkStruct_02097ef0::func_v0() {
+void MessageBitmap::func_v0() {
     u8 c = mUnk_11;
     s32 n = func_v1();
     MI_CpuFill8(mUnk_0c, (u8) (c | (c << 4)), n);
@@ -37,7 +37,7 @@ void UnkStruct_02097ef0::func_v0() {
     mUnk_14 = 0;
 }
 
-s32 UnkStruct_02097ef0::func_v1() {
+s32 MessageBitmap::func_v1() {
     return mUnk_08 * mUnk_09 * 32;
 }
 

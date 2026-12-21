@@ -25,7 +25,7 @@
 #include "main/code_020b5148.h"
 #include "code_020cbe2c.h"
 
-UnkStruct_0208802c::~UnkStruct_0208802c() {
+MenuNoteBase::~MenuNoteBase() {
     for (s32 i = 0; i < 22; i++) {
         if (mUnk_1c88[i] != 0) {
             delete mUnk_1c88[i];
@@ -47,7 +47,7 @@ static inline s32 func_0208802c_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void UnkStruct_0208802c::func_0208802c() {
+void MenuNoteBase::func_0208802c() {
     s32 s;
     UnkStruct_0208802cC *p = (UnkStruct_0208802cC *) *(void **) ((u8 *) data_020f44bc + 0x6f38) + mUnk_14;
     FSFile f;
@@ -112,7 +112,7 @@ static inline u32 func_02087dbc_inline(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-UnkStruct_02087a38::UnkStruct_02087a38(s32 *param_1) : UnkStruct_0208802c(param_1), mUnk_24e4(0), mUnk_2510(0, 3) {
+MenuNote::MenuNote(s32 *param_1) : MenuNoteBase(param_1), mUnk_24e4(0), mUnk_2510(0, 3) {
     Unk020b4f84 a;
     FSFile f;
     Unk0202ba08B *b;
@@ -143,13 +143,13 @@ UnkStruct_02087a38::UnkStruct_02087a38(s32 *param_1) : UnkStruct_0208802c(param_
     func_0208ee58(&mUnk_2510, 9, mUnk_18, mUnk_1a, 0, 0);
 }
 
-UnkStruct_02087a38::~UnkStruct_02087a38() {
+MenuNote::~MenuNote() {
     if (mUnk_24e4 != 0) {
         func_020b20b0(mUnk_24e4);
     }
 }
 
-s32 UnkStruct_02087a38::func_02087a7c() {
+s32 MenuNote::func_02087a7c() {
     s32 r5;
     UnkStruct_0208802cD **r6;
     s16 t;
@@ -182,7 +182,7 @@ s32 UnkStruct_02087a38::func_02087a7c() {
                         func_0208cca4(this, 1, 1, 10, 0);
                         r6 = &mUnk_2510.mUnk_48[r5];
                         if (*r6 != 0) {
-                            r5 = (s16) func_02029eec((Unk020295fc *) &(*r6)->mUnk_0c24);
+                            r5 = (s16) func_02029eec((Obj *) &(*r6)->mUnk_0c24);
                         } else {
                             r5 = 0;
                         }
@@ -201,7 +201,7 @@ s32 UnkStruct_02087a38::func_02087a7c() {
                         mUnk_04.func_v2(31);
                         r6 = &mUnk_2510.mUnk_48[r5];
                         if (*r6 != 0) {
-                            r5 = (s16) func_02029eec((Unk020295fc *) &(*r6)->mUnk_0c24);
+                            r5 = (s16) func_02029eec((Obj *) &(*r6)->mUnk_0c24);
                         } else {
                             r5 = 0;
                         }
@@ -244,11 +244,11 @@ s32 UnkStruct_02087a38::func_02087a7c() {
     return 5;
 }
 
-void UnkStruct_02087a38::func_02087a68() {
+void MenuNote::func_02087a68() {
     func_0208cca4(this, 0, 1, 10, 0);
 }
 
-s32 UnkStruct_02087a38::func_02087a38() {
+s32 MenuNote::func_02087a38() {
     if (func_02020278() != 0) {
         if (func_0202025c() != 0) {
             if (func_0208e8e8(&mUnk_2510) == 0) {
@@ -259,7 +259,7 @@ s32 UnkStruct_02087a38::func_02087a38() {
     return 0;
 }
 
-UnkStruct_020878ac::UnkStruct_020878ac(s32 *a) : UnkStruct_0208802c(a), mUnk_24e4(0) {
+MenuNoteTap::MenuNoteTap(s32 *a) : MenuNoteBase(a), mUnk_24e4(0) {
     func_0208e818(&mUnk_2510, data_020ea990.mUnk_18);
     func_02029f10(&mUnk_2510.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_2510.mUnk_0e00, 0);
@@ -268,22 +268,22 @@ UnkStruct_020878ac::UnkStruct_020878ac(s32 *a) : UnkStruct_0208802c(a), mUnk_24e
     mUnk_2510.mUnk_0e52 = 0;
 }
 
-UnkStruct_020878ac::~UnkStruct_020878ac() {
+MenuNoteTap::~MenuNoteTap() {
     if (mUnk_24e4 != 0) {
         func_020b20b0(mUnk_24e4);
     }
 }
 
-s32 UnkStruct_020878ac::func_020878e0() {
+s32 MenuNoteTap::func_020878e0() {
     func_0208e6f4(&mUnk_2510);
     return 6;
 }
 
-void UnkStruct_020878ac::func_020878cc() {
+void MenuNoteTap::func_020878cc() {
     func_0208cca4(this, 0, 1, 10, 0);
 }
 
-s32 UnkStruct_020878ac::func_020878ac() {
+s32 MenuNoteTap::func_020878ac() {
     if (func_02020278() != 0) {
         if (func_0202025c() != 0) {
             return 1;

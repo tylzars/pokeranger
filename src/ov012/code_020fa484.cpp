@@ -19,7 +19,7 @@
 
 #pragma thumb on
 
-UnkStruct_0201e8d0B *UnkStruct_020faa78::func_v118() {
+UnkStruct_0201e8d0B *ModeCheckSystem::func_v118() {
     func_02098b48(&mUnk_579c);
     switch (mUnk_6044) {
         case 1:

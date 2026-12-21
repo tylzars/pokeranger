@@ -25,7 +25,7 @@ static inline u32 func_ov012_020fa3a4_inline2(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-void UnkStruct_020faa78::func_ov012_020fa3a4() {
+void ModeCheckSystem::func_ov012_020fa3a4() {
     Unk020b4f84 u;
     FSFile f;
     func_020b5124(&u);

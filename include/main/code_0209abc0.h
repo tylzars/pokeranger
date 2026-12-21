@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0209a610;
+class MessageWindow;
 
 struct Unk0209accc {
     /* 0x00 */ u8 mUnk_00;
@@ -20,9 +20,9 @@ struct Unk0209accc {
 extern Unk0209accc data_020df1d8[];
 extern Unk0209accc *data_020f4758;
 
-UnkStruct_0209a610 *func_0209accc(u8 a);
-UnkStruct_0209a610 *func_0209ac60(u8 a, s32 b, s32 c);
-UnkStruct_0209a610 *func_0209ac38(u8 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+MessageWindow *func_0209accc(u8 a);
+MessageWindow *func_0209ac60(u8 a, s32 b, s32 c);
+MessageWindow *func_0209ac38(u8 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 s32 func_0209ac08(u8 a);
 void func_0209abe0(u8 a);
 s32 func_0209abc0(u8 a);

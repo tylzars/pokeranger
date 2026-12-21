@@ -45,7 +45,7 @@ Unk0200db4cA func_0204fcc8(Unk02040018E *a, s32 b) {
     return v;
 }
 
-s32 func_0204fd08(UnkStruct_020519cc *a, s32 b) {
+s32 func_0204fd08(Map *a, s32 b) {
     Unk0204fc68A *r = func_0204fd28(a, b);
     if (r != 0) {
         return r->mUnk_00;

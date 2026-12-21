@@ -20,7 +20,7 @@ void func_02058888(Unk020519ccU *a, s32 b) {
         a->mUnk_04 = b;
         p = a->mUnk_00;
         while (p != 0) {
-            func_0205893c((UnkStruct_02002970 *) p);
+            func_0205893c((MapFgmHandle *) p);
             p = p->mUnk_18;
         }
     }

@@ -68,14 +68,14 @@ UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
     }
 }
 
-inline UnkStruct_020e5454::UnkStruct_020e5454() {
+inline ModeBase::ModeBase() {
     mUnk_04 = -0x10000;
     func_02020474(this);
 }
 
-UnkStruct_0201f360::UnkStruct_0201f360() {}
+Mode::Mode() {}
 
-UnkStruct_0201f360::~UnkStruct_0201f360() {}
+Mode::~Mode() {}
 
 void func_0201f15c(Unk0201f158 *a) {
     void **p;

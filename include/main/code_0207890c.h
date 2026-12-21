@@ -2,18 +2,18 @@
 
 #include "types.h"
 
-struct Unk020295fc;
+struct Obj;
 
 class Unk0207890cB {
 public:
     virtual ~Unk0207890cB();
 };
 
-class UnkStruct_0207890c {
+class CaptureWinObj {
 public:
-    UnkStruct_0207890c();
-    UnkStruct_0207890c(s16 a, s16 b);
-    virtual ~UnkStruct_0207890c();
+    CaptureWinObj();
+    CaptureWinObj(s16 a, s16 b);
+    virtual ~CaptureWinObj();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -24,7 +24,7 @@ public:
     void func_020786ec(s32 a, s32 b, s32 c, u8 d);
     void func_02078718();
 
-    /* 04 */ Unk020295fc *mUnk_04;
+    /* 04 */ Obj *mUnk_04;
     /* 08 */ void *mUnk_08;
     /* 0c */ s16 mUnk_0c;
     /* 0e */ s16 mUnk_0e;

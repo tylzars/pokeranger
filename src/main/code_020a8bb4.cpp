@@ -43,7 +43,7 @@ static inline s32 func_020a92d8_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-inline UnkStruct_020a90fc::UnkStruct_020a90fc(char *a) : UnkStruct_02066b4c(a) {
+inline DemoArrow::DemoArrow(char *a) : EffectBase(a) {
     Vec3 v;
     mUnk_2b8 = func_02066a98(this, data_020ef1f4);
     func_020070c8(this, mUnk_2b8);
@@ -125,7 +125,7 @@ Unk020f4fbc *func_020a92b4(Unk020f4fbc *a) {
     return a;
 }
 
-inline UnkStruct_020a90fc::~UnkStruct_020a90fc() {}
+inline DemoArrow::~DemoArrow() {}
 
 void func_020a9110(UnkStruct_020a7828 *a) {
     Vec3 v;
@@ -210,7 +210,7 @@ UnkStruct_020a7828::UnkStruct_020a7828(Unk020a8f84B *b) : mUnk_004(7), mUnk_01c(
     mUnk_2dc = data_020f44bc->mUnk_04.mUnk_04;
     Unk020a8f84E i3 = (Unk020a8f84E) b->mUnk_04;
     if (data_020f4fbc->mUnk_0c[(s32) i3].mUnk_11 != 0) {
-        Unk02003260F *g = data_020f44bc;
+        MapMgr *g = data_020f44bc;
         Unk020b2bfc *t = &g->mUnk_04;
         t->mUnk_04 = 15;
         t->mUnk_00 = t->mUnk_04;
@@ -219,7 +219,7 @@ UnkStruct_020a7828::UnkStruct_020a7828(Unk020a8f84B *b) : mUnk_004(7), mUnk_01c(
 }
 
 UnkStruct_020a7828::~UnkStruct_020a7828() {
-    Unk02003260F *g = data_020f44bc;
+    MapMgr *g = data_020f44bc;
     Unk020b2bfc *t;
     Unk02048accH *a;
     t = &g->mUnk_04;

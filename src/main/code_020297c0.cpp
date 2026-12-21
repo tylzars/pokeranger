@@ -9,7 +9,7 @@
 
 #pragma thumb off
 
-void func_02029908(Unk020295fc *a, s32 b, u32 c, s32 d) {
+void func_02029908(Obj *a, s32 b, u32 c, s32 d) {
     a->mUnk_28 |= 0x80;
     a->mUnk_1c = b;
     if (a->mUnk_20 != 0) {
@@ -60,7 +60,7 @@ void func_02029908(Unk020295fc *a, s32 b, u32 c, s32 d) {
     }
 }
 
-void func_020297c0(Unk020295fc *a, s32 b, u32 c, s32 d) {
+void func_020297c0(Obj *a, s32 b, u32 c, s32 d) {
     a->mUnk_28 |= 0x80;
     a->mUnk_1c = b;
     if (a->mUnk_20 != 0) {

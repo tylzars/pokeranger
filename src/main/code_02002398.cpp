@@ -12,7 +12,7 @@
 
 #pragma thumb on
 
-void func_020026c0(UnkStruct_02003b30 *a, s32 b) {
+void func_020026c0(CharacterMgr *a, s32 b) {
     Unk02003260A *p = a->mUnk_1c;
     while (p != 0) {
         if (b != 0) {
@@ -25,7 +25,7 @@ void func_020026c0(UnkStruct_02003b30 *a, s32 b) {
     }
 }
 
-void func_0200267c(UnkStruct_02003b30 *a) {
+void func_0200267c(CharacterMgr *a) {
     Unk02003260A *p = a->mUnk_1c;
     while (p != 0) {
         p->mUnk_418 &= ~0x20;
@@ -36,7 +36,7 @@ void func_0200267c(UnkStruct_02003b30 *a) {
     }
 }
 
-void func_020025a0(UnkStruct_02003b30 *a) {
+void func_020025a0(CharacterMgr *a) {
     s32 i;
     u16 *q;
     s32 j;
@@ -70,21 +70,21 @@ void func_020025a0(UnkStruct_02003b30 *a) {
     }
 }
 
-void UnkStruct_0200568c::func_v2(UnkStruct_02064f60 *a) {}
+void Character::func_v2(CollCommon *a) {}
 
-Vec3 *UnkStruct_0200568c::vfunc_4() {
+Vec3 *Character::vfunc_4() {
     return &mUnk_39c;
 }
 
-Vec3 *UnkStruct_0200568c::vfunc_5() {
+Vec3 *Character::vfunc_5() {
     return &mUnk_3b4;
 }
 
-s32 UnkStruct_0200568c::vfunc_6() {
+s32 Character::vfunc_6() {
     return (s32) (((s64) mUnk_3e8 * (s64) mUnk_3e4 + 0x800) >> 12);
 }
 
-Vec3 *UnkStruct_0200568c::vfunc_08() {
+Vec3 *Character::vfunc_08() {
     return &mUnk_384;
 }
 
@@ -110,149 +110,149 @@ void UnkStruct_02005c68::func_v2(s32 a) {
     mUnk_28 = a;
 }
 
-s32 UnkStruct_0200568c::func_02002524() {
+s32 Character::func_02002524() {
     return 0;
 }
 
-Vec3 UnkStruct_0200568c::func_02002504(s32 a) {
+Vec3 Character::func_02002504(s32 a) {
     Vec3 v;
     func_020b1468(&v, 0, 0, 0);
     return v;
 }
 
-void UnkStruct_0200568c::func_020024f8(s32 a) {
+void Character::func_020024f8(s32 a) {
     mUnk_41e = a;
 }
 
-s32 UnkStruct_0200568c::func_020024ec() {
+s32 Character::func_020024ec() {
     return mUnk_41e;
 }
 
-void UnkStruct_0200568c::func_020024e8() {}
+void Character::func_020024e8() {}
 
-void UnkStruct_0200568c::func_020024e4() {}
+void Character::func_020024e4() {}
 
-void UnkStruct_0200568c::func_020024e0(s32 a) {}
+void Character::func_020024e0(s32 a) {}
 
-s32 UnkStruct_0200568c::func_020024dc() {
+s32 Character::func_020024dc() {
     return 1;
 }
 
-s32 UnkStruct_0200568c::func_020024d8() {
+s32 Character::func_020024d8() {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_020024d4() {
+s32 Character::func_020024d4() {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_020024d0(s32 a) {
+s32 Character::func_020024d0(s32 a) {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_020024cc() {
+s32 Character::func_020024cc() {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_020024c8() {
+s32 Character::func_020024c8() {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_020024c4(s32 a) {
+s32 Character::func_020024c4(s32 a) {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_020024c0() {
+s32 Character::func_020024c0() {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_020024bc() {
+s32 Character::func_020024bc() {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_020024b8(s32 a, s32 b) {
+s32 Character::func_020024b8(s32 a, s32 b) {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_020024b4(s32 a) {
+s32 Character::func_020024b4(s32 a) {
     return 0;
 }
 
-void UnkStruct_0200568c::func_020024b0() {}
+void Character::func_020024b0() {}
 
-void UnkStruct_0200568c::func_020024ac(Unk0206549c *a) {}
+void Character::func_020024ac(Unk0206549c *a) {}
 
-s32 UnkStruct_0200568c::func_020024a0() {
+s32 Character::func_020024a0() {
     return mUnk_3cc;
 }
 
-void UnkStruct_0200568c::func_02002494(s32 a) {
+void Character::func_02002494(s32 a) {
     mUnk_3cc = a;
 }
 
-void UnkStruct_0200568c::func_02002474(Vec3 *a) {
+void Character::func_02002474(Vec3 *a) {
     mUnk_384.x = a->x;
     mUnk_384.y = a->y;
     mUnk_384.z = a->z;
 }
 
-void UnkStruct_0200568c::func_02002458(s32 a, s32 b, s32 c) {
+void Character::func_02002458(s32 a, s32 b, s32 c) {
     mUnk_384.x = a;
     mUnk_384.y = b;
     mUnk_384.z = c;
 }
 
-Vec3 UnkStruct_0200568c::func_02002434() {
+Vec3 Character::func_02002434() {
     Vec3 v;
     func_020b1468(&v, 0, 0x4000, 0);
     return v;
 }
 
-void UnkStruct_0200568c::func_02002430() {}
+void Character::func_02002430() {}
 
-void UnkStruct_0200568c::func_0200242c() {}
+void Character::func_0200242c() {}
 
-void UnkStruct_0200568c::func_02002428() {}
+void Character::func_02002428() {}
 
-void UnkStruct_0200568c::func_02002424() {}
+void Character::func_02002424() {}
 
-void UnkStruct_0200568c::func_02002420(s32 a, s32 b, s32 c) {}
+void Character::func_02002420(s32 a, s32 b, s32 c) {}
 
-void UnkStruct_0200568c::func_0200241c(s32 a, s32 b) {}
+void Character::func_0200241c(s32 a, s32 b) {}
 
-s32 UnkStruct_0200568c::func_02002418(s32 a, s32 b, s32 c) {
+s32 Character::func_02002418(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-void UnkStruct_0200568c::func_02002414(s32 a, s32 b, s32 c) {}
+void Character::func_02002414(s32 a, s32 b, s32 c) {}
 
-s32 UnkStruct_0200568c::func_02002410() {
+s32 Character::func_02002410() {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_0200240c() {
+s32 Character::func_0200240c() {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_02002408() {
+s32 Character::func_02002408() {
     return 0;
 }
 
-void UnkStruct_0200568c::func_02002404() {}
+void Character::func_02002404() {}
 
-void UnkStruct_0200568c::func_02002400() {}
+void Character::func_02002400() {}
 
-Unk02005450B **UnkStruct_0200568c::func_020023fc() {
+Unk02005450B **Character::func_020023fc() {
     return 0;
 }
 
-s32 UnkStruct_0200568c::func_020023f8(s32 a, s32 b, s32 c) {
+s32 Character::func_020023f8(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-void UnkStruct_0200568c::func_020023f4() {}
+void Character::func_020023f4() {}
 
-void UnkStruct_0200568c::func_020023c8(s32 a) {
+void Character::func_020023c8(s32 a) {
     if (a != 0) {
         mUnk_418 |= 0x800;
     } else {
@@ -260,18 +260,18 @@ void UnkStruct_0200568c::func_020023c8(s32 a) {
     }
 }
 
-s32 UnkStruct_0200568c::func_020023c4() {
+s32 Character::func_020023c4() {
     return 1;
 }
 
-void UnkStruct_0200568c::func_020023b8() {
+void Character::func_020023b8() {
     func_02004a24((UnkStruct_02007bc4 *) this);
 }
 
-s32 UnkStruct_0200568c::func_020023c0() {
+s32 Character::func_020023c0() {
     return 0;
 }
 
-Vec3 UnkStruct_0200568c::func_02002398() {
+Vec3 Character::func_02002398() {
     return *vfunc_08();
 }

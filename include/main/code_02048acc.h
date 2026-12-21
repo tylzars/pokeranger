@@ -26,7 +26,7 @@ struct Unk02048accA {
     ~Unk02048accA();
 
     /* 0x00 */ u32 mUnk_00[2];
-    /* 0x08 */ Unk02007048 mUnk_08[32];
+    /* 0x08 */ Billboard mUnk_08[32];
 };
 
 struct Unk02048accB : public Unk020f4730 {
@@ -116,10 +116,10 @@ struct Unk02048accN {
     /* 14 */ Unk02048accO mUnk_14;
 };
 
-class Unk02003260F : public UnkStruct_0205399c {
+class MapMgr : public MapBase {
 public:
-    Unk02003260F();
-    virtual ~Unk02003260F();
+    MapMgr();
+    virtual ~MapMgr();
     Vec3 func_02047d24(Vec3 *a);
     void func_02047e84(u8 *a);
     u8 *func_02047ee4(s32 a);
@@ -133,14 +133,14 @@ public:
     /* 0x0004 */ Unk02048accH mUnk_04;
     /* 0x000c */ Unk02048accA mUnk_0c;
     /* 0x5614 */ Unk02048accB mUnk_5614;
-    /* 0x56b8 */ UnkStruct_02003b30 mUnk_56b8;
+    /* 0x56b8 */ CharacterMgr mUnk_56b8;
     /* 0x5a08 */ Unk020f44cc mUnk_5a08;
     /* 0x5ac8 */ Unk02048accD mUnk_5ac8;
     /* 0x5adc */ Unk02048accJ mUnk_5adc;
     /* 0x5af0 */ Unk02048accE mUnk_5af0;
     /* 0x5afc */ Unk02048accF mUnk_5afc;
     /* 0x5be4 */ Unk020f46b0 mUnk_5be4;
-    /* 0x6b6c */ UnkStruct_02053f40 mUnk_6b6c[5];
+    /* 0x6b6c */ ZSortCamera mUnk_6b6c[5];
     /* 0x6f18 */ u8 *mUnk_6f18;
     /* 0x6f1c */ Unk02003260C *mUnk_6f1c[4];
     /* 0x6f2c */ UnkStruct_020f44bc_2 *mUnk_6f2c;

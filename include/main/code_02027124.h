@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk02007048;
-struct Unk02022808;
+struct Billboard;
+struct CaptureLine;
 struct Unk02027124C;
 
 extern u8 data_020e6338[];
@@ -18,10 +18,10 @@ extern char data_020e6414[];
 extern char data_020e6404[];
 extern u8 data_020dc684[];
 
-void func_02027124(Unk02022808 *a, Vec3 *b);
-void func_02027274(Unk02022808 *a, Vec3 *b);
-void func_020273bc(Unk02022808 *a, s32 b, s32 c, s32 d);
-Vec3 func_02027570(Unk02022808 *b);
-s32 func_020275ec(Unk02022808 *a, s32 *b);
-s32 func_02027668(Unk02022808 *a, s32 *b);
-Unk02007048 *func_02027774(Unk02007048 *a);
+void func_02027124(CaptureLine *a, Vec3 *b);
+void func_02027274(CaptureLine *a, Vec3 *b);
+void func_020273bc(CaptureLine *a, s32 b, s32 c, s32 d);
+Vec3 func_02027570(CaptureLine *b);
+s32 func_020275ec(CaptureLine *a, s32 *b);
+s32 func_02027668(CaptureLine *a, s32 *b);
+Billboard *func_02027774(Billboard *a);

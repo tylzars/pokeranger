@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02003260.h"
 
-class UnkStruct_0209a610;
+class MessageWindow;
 
 class UnkStruct_02097b48 {
 public:
@@ -17,7 +17,7 @@ public:
     ~UnkStruct_02097b48();
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ UnkStruct_0209a610 *mUnk_04;
+    /* 04 */ MessageWindow *mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
 

@@ -8,11 +8,11 @@
 #include "main/code_02096248.h"
 #include "main/code_020b7ac8.h"
 
-struct Unk020295fc;
+struct Obj;
 struct Unk020737c8B;
-class Unk0208fc40;
-class UnkStruct_020737c8;
-class UnkStruct_02074ad4;
+class TouchObj;
+class MenuDictionary;
+class MenuClearChecker;
 
 extern u8 data_020ea3fc[];
 extern u8 data_020ead74[];
@@ -32,16 +32,16 @@ extern u8 data_020eaef0[];
 extern u8 data_020eaf00[];
 extern u8 data_020eaf1c[];
 
-void func_02072d54(UnkStruct_020737c8 *a);
-void func_02072f14(UnkStruct_020737c8 *a);
-void func_020731a0(UnkStruct_020737c8 *a, s32 b);
-void func_020732d8(UnkStruct_020737c8 *a);
-void func_020732fc(UnkStruct_020737c8 *a);
-void func_02073320(UnkStruct_020737c8 *a);
-void func_020734f4(UnkStruct_020737c8 *a);
-void func_020735e8(UnkStruct_020737c8 *a);
-void func_02073e00(UnkStruct_02074ad4 *a, int b);
-void func_02073e3c(UnkStruct_02074ad4 *a);
+void func_02072d54(MenuDictionary *a);
+void func_02072f14(MenuDictionary *a);
+void func_020731a0(MenuDictionary *a, s32 b);
+void func_020732d8(MenuDictionary *a);
+void func_020732fc(MenuDictionary *a);
+void func_02073320(MenuDictionary *a);
+void func_020734f4(MenuDictionary *a);
+void func_020735e8(MenuDictionary *a);
+void func_02073e00(MenuClearChecker *a, int b);
+void func_02073e3c(MenuClearChecker *a);
 
 class UnkStruct_02020470 {
 public:
@@ -49,10 +49,10 @@ public:
     virtual ~UnkStruct_02020470();
 };
 
-class UnkStruct_02071058 : public UnkStruct_02020470 {
+class MenuBase : public UnkStruct_02020470 {
 public:
-    UnkStruct_02071058(const Unk020737c8D &a) : mUnk_0014(a), mUnk_0038(0), mUnk_003c(0), mUnk_0040(0) {}
-    virtual ~UnkStruct_02071058() {}
+    MenuBase(const Unk020737c8D &a) : mUnk_0014(a), mUnk_0038(0), mUnk_003c(0), mUnk_0040(0) {}
+    virtual ~MenuBase() {}
 
     /* 04 */ UnkStruct_020b7ac8 mUnk_0004;
     /* 14 */ Unk020737c8D mUnk_0014;
@@ -61,11 +61,11 @@ public:
     /* 40 */ u16 mUnk_0040;
 };
 
-class UnkStruct_020737c8 : public UnkStruct_02071058, public UnkStruct_0201d69c {
+class MenuDictionary : public MenuBase, public BgHandle {
 public:
     s32 func_020717f8(u16 a, u16 b);
-    UnkStruct_020737c8(const Unk020737c8D &a);
-    virtual ~UnkStruct_020737c8();
+    MenuDictionary(const Unk020737c8D &a);
+    virtual ~MenuDictionary();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -105,10 +105,10 @@ public:
     /* 748c */ void *mUnk_748c;
     /* 7490 */ void *mUnk_7490;
     /* 7494 */ void *mUnk_7494;
-    /* 7498 */ Unk0202c330 mUnk_7498;
-    /* 74c0 */ Unk0202c330 mUnk_74c0;
-    /* 74e8 */ Unk0202c330 mUnk_74e8;
-    /* 7510 */ Unk0202c330 mUnk_7510;
+    /* 7498 */ Bg mUnk_7498;
+    /* 74c0 */ Bg mUnk_74c0;
+    /* 74e8 */ Bg mUnk_74e8;
+    /* 7510 */ Bg mUnk_7510;
     /* 7538 */ void *mUnk_7538;
     /* 753c */ void *mUnk_753c;
     /* 7540 */ void *mUnk_7540;
@@ -123,13 +123,13 @@ public:
     /* 7564 */ s32 mUnk_7564;
     /* 7568 */ s32 mUnk_7568;
     /* 756c */ s32 mUnk_756c;
-    /* 7570 */ Unk0208fc40 *mUnk_7570[6];
-    /* 7588 */ Unk020295fc *mUnk_7588[6];
-    /* 75a0 */ Unk0208fc40 *mUnk_75a0;
-    /* 75a4 */ Unk0208fc40 *mUnk_75a4[2];
-    /* 75ac */ Unk020295fc *mUnk_75ac;
-    /* 75b0 */ Unk020295fc *mUnk_75b0;
-    /* 75b4 */ UnkStruct_0208d59c mUnk_75b4;
+    /* 7570 */ TouchObj *mUnk_7570[6];
+    /* 7588 */ Obj *mUnk_7588[6];
+    /* 75a0 */ TouchObj *mUnk_75a0;
+    /* 75a4 */ TouchObj *mUnk_75a4[2];
+    /* 75ac */ Obj *mUnk_75ac;
+    /* 75b0 */ Obj *mUnk_75b0;
+    /* 75b4 */ DictionaryScrollBarCtrl mUnk_75b4;
     /* 75e8 */ void *mUnk_75e8;
     /* 75ec */ Unk020737c8B *mUnk_75ec;
     /* 75f0 */ u8 mUnk_75f0[0x50];

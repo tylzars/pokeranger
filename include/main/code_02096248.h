@@ -81,13 +81,13 @@ struct Unk02096248B {
 
 Unk02096248B *func_020b2118(u32 a);
 
-class UnkStruct_020555a8 : public UnkStruct_0201d69c {
+class MapBg : public BgHandle {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
-    UnkStruct_020555a8(Unk02096248C *b);
-    virtual ~UnkStruct_020555a8();
+    MapBg(Unk02096248C *b);
+    virtual ~MapBg();
     virtual void vfunc_2();
     virtual void vfunc_3();
     /* 00c */ s32 mUnk_0c;

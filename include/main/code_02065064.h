@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_02064f60;
+class CollCommon;
 
-UnkStruct_02064f60 *func_02065064(UnkStruct_02064f60 *a, u8 b, s32 c);
+CollCommon *func_02065064(CollCommon *a, u8 b, s32 c);

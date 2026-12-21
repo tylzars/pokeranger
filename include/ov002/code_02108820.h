@@ -7,7 +7,7 @@ struct Unk02003260C;
 struct Unk020fb90c;
 class UnkStruct_02007bc4;
 class UnkStruct_020346f0;
-class UnkStruct_0210b9d8;
+class ModeField;
 
 s32 func_ov002_02108820(s32 a);
 s32 func_ov002_02108898(s32 a);
@@ -34,23 +34,23 @@ public:
     virtual class UnkStruct_02007bc4 *vfunc_0c();
 };
 
-s32 func_ov002_02108fe0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_021090c4(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
+s32 func_ov002_02108fe0(ModeField *a, s32 b, Unk02108820B *c);
+s32 func_ov002_021090c4(ModeField *a, s32 b, Unk02108820B *c);
 
 struct Unk02108820C {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov002_02109194(UnkStruct_0210b9d8 *a, s32 b, Unk02108820C *c, Unk02108820B *d);
-s32 func_ov002_021092a0(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_02109314(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_02109318(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_0210931c(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_021093d4(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_02109408(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_0210940c(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_021094b8(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_021094d4(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_0210955c(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
-s32 func_ov002_02109684(UnkStruct_0210b9d8 *a, s32 b, Unk02108820B *c);
+s32 func_ov002_02109194(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d);
+s32 func_ov002_021092a0(ModeField *a, s32 b, Unk02108820B *c);
+s32 func_ov002_02109314(ModeField *a, s32 b, Unk02108820B *c);
+s32 func_ov002_02109318(ModeField *a, s32 b, Unk02108820B *c);
+s32 func_ov002_0210931c(ModeField *a, s32 b, Unk02108820B *c);
+s32 func_ov002_021093d4(ModeField *a, s32 b, Unk02108820B *c);
+s32 func_ov002_02109408(ModeField *a, s32 b, Unk02108820B *c);
+s32 func_ov002_0210940c(ModeField *a, s32 b, Unk02108820B *c);
+s32 func_ov002_021094b8(ModeField *a, s32 b, Unk02108820B *c);
+s32 func_ov002_021094d4(ModeField *a, s32 b, Unk02108820B *c);
+s32 func_ov002_0210955c(ModeField *a, s32 b, Unk02108820B *c);
+s32 func_ov002_02109684(ModeField *a, s32 b, Unk02108820B *c);

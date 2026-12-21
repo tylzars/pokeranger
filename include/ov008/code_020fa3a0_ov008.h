@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-class UnkStruct_020fae88;
+class ModeStaffroll;
 
-extern UnkStruct_020fae88 *data_ov008_020fd320;
+extern ModeStaffroll *data_ov008_020fd320;
 
 void func_ov008_020fa3a0();
 

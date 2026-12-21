@@ -15,7 +15,7 @@ Vec3 func_02047acc(int a, u32 b) {
     Unk020f18b4C *t = p ? p->mUnk_14 : 0;
     if (t) {
         Unk02003260C *c;
-        Unk02003260F *g = data_020f44bc;
+        MapMgr *g = data_020f44bc;
         s32 k = t[b].mUnk_00;
         int i;
         for (i = 0; i < 4; i++) {

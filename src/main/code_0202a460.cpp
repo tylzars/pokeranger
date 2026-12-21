@@ -8,9 +8,9 @@
 
 #pragma thumb off
 
-void func_0202a938(Unk020295fc *a) {
-    Unk020295fc *p;
-    Unk020295fc **q;
+void func_0202a938(Obj *a) {
+    Obj *p;
+    Obj **q;
 
     p = a->mUnk_48;
     if (p != 0) {
@@ -42,9 +42,9 @@ void func_0202a938(Unk020295fc *a) {
     }
 }
 
-Unk020295fc::Unk020295fc(u32 a) {
-    Unk020295fc **p;
-    Unk020295fc **q;
+Obj::Obj(u32 a) {
+    Obj **p;
+    Obj **q;
 
     mUnk_2d = 0;
     func_02002274(&mUnk_34);
@@ -59,11 +59,11 @@ Unk020295fc::Unk020295fc(u32 a) {
     }
 }
 
-Unk020295fc::Unk020295fc(Unk020295fc &a) {
+Obj::Obj(Obj &a) {
     s32 t[4];
     s32 c;
-    Unk020295fc **p;
-    Unk020295fc **q;
+    Obj **p;
+    Obj **q;
 
     mUnk_2d = 0;
     func_02002274(&mUnk_34);

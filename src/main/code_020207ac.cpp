@@ -25,7 +25,7 @@ static inline Vec3 func_020209b0_inline() {
 // non-matching: frame, regs, order: the Vec3 holding the inline call result at sp+136 vs sp+112, the zero Vec3 in the
 // second block at sp+112 vs sp+136; the division result h in r5 vs r7 and the locals read from the Vec3 in r6/r7 vs
 // r6/r5; a bne to 0x4b4 vs 0x4b0; 29 words differ (first +0x44)
-s32 func_020209b0(Unk02022808 *a) {
+s32 func_020209b0(CaptureLine *a) {
     s32 f;
     s32 g;
     s32 n = a->mUnk_1000;
@@ -131,7 +131,7 @@ s32 func_020209b0(Unk02022808 *a) {
     return f;
 }
 
-static inline Vec3 func_020207ac_inline(Unk02003260F *d) {
+static inline Vec3 func_020207ac_inline(MapMgr *d) {
     Vec3 u;
     if (d->mUnk_6f2c != 0) {
         return d->mUnk_6f2c->mUnk_19ec;
@@ -142,9 +142,9 @@ static inline Vec3 func_020207ac_inline(Unk02003260F *d) {
     return u;
 }
 
-s32 func_020207ac(Unk02022808 *a) {
+s32 func_020207ac(CaptureLine *a) {
     s32 f;
-    Unk02003260F *d;
+    MapMgr *d;
     Vec3 v;
     Vec3 t;
     Vec3 u;

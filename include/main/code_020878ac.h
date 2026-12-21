@@ -75,10 +75,10 @@ public:
     /* 04 */ UnkStruct_020b7b10 mUnk_04;
 };
 
-class UnkStruct_0208802c : public UnkStruct_0202025c {
+class MenuNoteBase : public UnkStruct_0202025c {
 public:
-    UnkStruct_0208802c(s32 *a);
-    virtual ~UnkStruct_0208802c();
+    MenuNoteBase(s32 *a);
+    virtual ~MenuNoteBase();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -98,18 +98,18 @@ public:
     /* 428 */ u8 mUnk_0428[0x1800];
     /* 1c28 */ void *mUnk_1c28;
     /* 1c2c */ void *mUnk_1c2c;
-    /* 1c30 */ Unk0202c330 mUnk_1c30;
-    /* 1c58 */ Unk0202c330 mUnk_1c58;
+    /* 1c30 */ Bg mUnk_1c30;
+    /* 1c58 */ Bg mUnk_1c58;
     /* 1c80 */ Unk0202ba08B *mUnk_1c80;
     /* 1c84 */ void *mUnk_1c84;
     /* 1c88 */ UnkStruct_0208802cB *mUnk_1c88[22];
     /* 1ce0 */ u8 mUnk_1ce0[0x804];
 };
 
-class UnkStruct_020878ac : public UnkStruct_0208802c {
+class MenuNoteTap : public MenuNoteBase {
 public:
-    UnkStruct_020878ac(s32 *a);
-    virtual ~UnkStruct_020878ac();
+    MenuNoteTap(s32 *a);
+    virtual ~MenuNoteTap();
     s32 func_020878ac();
     void func_020878cc();
     s32 func_020878e0();
@@ -119,10 +119,10 @@ public:
     /* 2510 */ UnkStruct_0208e818 mUnk_2510;
 };
 
-class UnkStruct_02087a38 : public UnkStruct_0208802c {
+class MenuNote : public MenuNoteBase {
 public:
-    UnkStruct_02087a38(s32 *a);
-    virtual ~UnkStruct_02087a38();
+    MenuNote(s32 *a);
+    virtual ~MenuNote();
     s32 func_02087a38();
     void func_02087a68();
     s32 func_02087a7c();

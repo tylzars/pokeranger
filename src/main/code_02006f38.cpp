@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void func_02006f38(Unk02007048 *a) {
+void func_02006f38(Billboard *a) {
     a->mUnk_87 = 0;
     a->mUnk_48 = 0;
     a->mUnk_30 = 0;

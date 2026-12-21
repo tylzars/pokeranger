@@ -24,7 +24,7 @@
 
 #pragma thumb on
 
-inline Unk02007048::Unk02007048() {
+inline Billboard::Billboard() {
     func_020b6494((Unk020b6494 *) &mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
@@ -49,7 +49,7 @@ void func_02028d70(Unk02028d70 *a) {
     }
 }
 
-void func_02028d54(Unk02007048 *a) {
+void func_02028d54(Billboard *a) {
     reg_G3_POLYGON_ATTR = 0x151e00c0;
     a->vfunc_0c();
 }
@@ -92,7 +92,7 @@ s32 func_02028c7c(u32 a) {
     }
 }
 
-inline UnkStruct_02028c3c::UnkStruct_02028c3c() {}
+inline CaptureEffect::CaptureEffect() {}
 
 Unk02027124C::Unk02027124C() {}
 
@@ -266,7 +266,7 @@ void func_02028780(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e) {
 void func_02028710(Unk02028004 *a, Unk02027124C *b, s32 c, s32 d) {
     u32 i;
     for (i = 0; i <= c; i++) {
-        Unk02007048 *e = &b->mUnk_01c[i];
+        Billboard *e = &b->mUnk_01c[i];
         if (func_020020d4(&e->mUnk_2a0, b->mUnk_01c[i].mUnk_30) == 0) {
             func_01ff8b04(e);
         }

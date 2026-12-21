@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_02097ef0;
+class MessageBitmap;
 
-extern UnkStruct_02097ef0 *data_020f4748;
+extern MessageBitmap *data_020f4748;

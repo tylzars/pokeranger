@@ -17,34 +17,34 @@ void func_020668d8(u32 *a, u32 *b);
 void func_0206691c(u32 *a, u32 *b);
 void func_02066960(u32 *a, u32 *b);
 
-class UnkStruct_02066b4c : public Unk02007048 {
+class EffectBase : public Billboard {
 public:
-    UnkStruct_02066b4c();
-    UnkStruct_02066b4c(const void *b, s32 c);
-    UnkStruct_02066b4c(char *b);
-    virtual ~UnkStruct_02066b4c();
+    EffectBase();
+    EffectBase(const void *b, s32 c);
+    EffectBase(char *b);
+    virtual ~EffectBase();
 
     /* 2b0 */ Unk0206450cB *mUnk_2b0;
     /* 2b4 */ s8 mUnk_2b4;
     /* 2b5 */ u8 mUnk_2b5;
 };
 
-void func_020669a4(UnkStruct_02066b4c *a);
-u8 func_020669bc(UnkStruct_02066b4c *a);
-s8 func_020669c4(UnkStruct_02066b4c *a);
-void func_020669d0(UnkStruct_02066b4c *a, s32 b);
-void func_020669d8(UnkStruct_02066b4c *a, s32 b);
-void func_020669e0(UnkStruct_02066b4c *a);
-void func_02066a68(UnkStruct_02066b4c *a);
-Unk02007048B *func_02066a88(UnkStruct_02066b4c *a, s32 b);
-Unk02007048B *func_02066a98(UnkStruct_02066b4c *a, char *b);
-void func_02066aa8(UnkStruct_02066b4c *a, char *b);
+void func_020669a4(EffectBase *a);
+u8 func_020669bc(EffectBase *a);
+s8 func_020669c4(EffectBase *a);
+void func_020669d0(EffectBase *a, s32 b);
+void func_020669d8(EffectBase *a, s32 b);
+void func_020669e0(EffectBase *a);
+void func_02066a68(EffectBase *a);
+Unk02007048B *func_02066a88(EffectBase *a, s32 b);
+Unk02007048B *func_02066a98(EffectBase *a, char *b);
+void func_02066aa8(EffectBase *a, char *b);
 void func_02066e70(Unk020f46b0 *a);
 
-class UnkStruct_02066e28 : public UnkStruct_020074ec {
+class PolygonEffect : public UnkStruct_020074ec {
 public:
-    UnkStruct_02066e28();
-    virtual ~UnkStruct_02066e28();
+    PolygonEffect();
+    virtual ~PolygonEffect();
     virtual s32 func_v2();
     virtual s32 func_v3();
 

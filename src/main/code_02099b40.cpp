@@ -12,7 +12,7 @@
 
 #pragma thumb on
 
-void func_02099b40(UnkStruct_0209a610 *a, u32 b) {
+void func_02099b40(MessageWindow *a, u32 b) {
     func_0209a2b0((Unk0209a2b0 *) a, 1);
     a->mUnk_4e = b;
     func_02098e70(data_020f4754, a, 1);

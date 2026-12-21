@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk02007048;
+struct Billboard;
 
 extern "C" {
-void func_01ff838c(Unk02007048 *a);
+void func_01ff838c(Billboard *a);
 }

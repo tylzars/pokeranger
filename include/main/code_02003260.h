@@ -863,9 +863,9 @@ struct Unk02003260B {
     /* 0x05 */ u8 mUnk_05[0x6f];
 };
 
-struct UnkStruct_02003b30 {
-    UnkStruct_02003b30(u32 b);
-    ~UnkStruct_02003b30();
+struct CharacterMgr {
+    CharacterMgr(u32 b);
+    ~CharacterMgr();
 
     /* 0x0000 */ const void *mUnk_00;
     /* 0x0004 */ u32 mUnk_04;
@@ -975,7 +975,7 @@ struct Unk02003260R {
     /* 0x0c */ Unk02003260T mUnk_0c;
 };
 
-class Unk02003260F;
+class MapMgr;
 
 struct Unk02003260E {
     /* 0x00 */ u16 mUnk_00;
@@ -1000,9 +1000,9 @@ struct Unk02003260D {
     /* 0x30 */ Unk02003260E mUnk_30;
 };
 
-extern UnkStruct_02003b30 *data_020f1884;
+extern CharacterMgr *data_020f1884;
 extern u16 data_020f1880;
-extern Unk02003260F *data_020f44bc;
+extern MapMgr *data_020f44bc;
 extern Unk02003260A *data_020f18b8;
 extern u8 data_020e42d0[];
 extern u8 data_020e4554[];
@@ -1013,21 +1013,21 @@ extern u8 data_020e47a8[];
 extern u8 data_020e48a8[];
 extern Unk020dc6ac data_020dc6ac[5];
 
-s32 func_02003260(UnkStruct_02003b30 *a, u32 b, Vec3 *c, s32 d);
-s32 func_0200345c(UnkStruct_02003b30 *a, u32 b);
-s32 func_02003568(UnkStruct_02003b30 *a, u32 b);
-s32 func_02003674(UnkStruct_02003b30 *a, u32 b, Vec3 *c);
-Unk02003260A *func_02003758(UnkStruct_02003b30 *a, s32 b);
-s32 func_02003810(UnkStruct_02003b30 *a, s32 b);
-Unk02003260B *func_02003878(UnkStruct_02003b30 *a);
+s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d);
+s32 func_0200345c(CharacterMgr *a, u32 b);
+s32 func_02003568(CharacterMgr *a, u32 b);
+s32 func_02003674(CharacterMgr *a, u32 b, Vec3 *c);
+Unk02003260A *func_02003758(CharacterMgr *a, s32 b);
+s32 func_02003810(CharacterMgr *a, s32 b);
+Unk02003260B *func_02003878(CharacterMgr *a);
 u8 func_020038ac(Unk02003260B *a);
-Unk02003260A *func_020038b0(UnkStruct_02003b30 *a);
-void func_020038c8(UnkStruct_02003b30 *a, u8 *b, s32 c);
-void func_020039e0(UnkStruct_02003b30 *a, Unk02003260A *b);
-void func_02003a20(UnkStruct_02003b30 *a, Unk02003260A *b);
-void func_02003a4c(UnkStruct_02003b30 *a, Unk02003260A *b);
+Unk02003260A *func_020038b0(CharacterMgr *a);
+void func_020038c8(CharacterMgr *a, u8 *b, s32 c);
+void func_020039e0(CharacterMgr *a, Unk02003260A *b);
+void func_02003a20(CharacterMgr *a, Unk02003260A *b);
+void func_02003a4c(CharacterMgr *a, Unk02003260A *b);
 void func_02003a78(void *a);
-UnkStruct_02003b30 *func_02003a7c(UnkStruct_02003b30 *a);
+CharacterMgr *func_02003a7c(CharacterMgr *a);
 void func_02003c88(Unk02003260B *a);
 void func_02003ca0(u32 *a);
 Unk02003260A *func_02003ca8(Unk02003260A *a);

@@ -50,7 +50,7 @@ inline UnkStruct_020fb6e0::~UnkStruct_020fb6e0() {
     data_ov011_020fb6e0 = 0;
 }
 
-inline UnkStruct_020fabdc::~UnkStruct_020fabdc() {}
+inline ModeTravelInit::~ModeTravelInit() {}
 
 static inline s32 func_ov011_020fae20_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
@@ -157,7 +157,7 @@ void UnkStruct_020fada8::func_ov011_020facc4(s32 a, s32 b, s32 c) {
     reg_G3_VTX_XY = (u16) (s16) (t1 - r4) | ((u16) (s16) (t2 - r2) << 16);
 }
 
-UnkStruct_020fabdc::UnkStruct_020fabdc() {
+ModeTravelInit::ModeTravelInit() {
     func_0201ef40(&(Unk0201f034 &) *this);
     VBlankIntrWait();
     func_0201f0b4(&(Unk0201f034 &) *this, 3);
@@ -180,7 +180,7 @@ void func_ov011_020fabc4() {
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
-UnkStruct_020fa8b4::UnkStruct_020fa8b4()
+ModeTravel::ModeTravel()
     : mUnk_03c(1, "/title/ranger_logo_final_t.dat", 196, 0x66, "/title/ranger_logo_final_p.dat", 0x200),
       mUnk_050(1, "/title/ranger_logo_final_back_t.dat", 181, 0x73, "/title/ranger_logo_final_back_p.dat", 0x200),
       mUnk_064(1, "/title/title_main_back_t.dat", 130, 0x5a, "/title/title_main_back_p.dat", 0x40),
@@ -204,7 +204,7 @@ UnkStruct_020fa8b4::UnkStruct_020fa8b4()
     reg_G3_VIEWPORT = 0xbfff0000;
 }
 
-UnkStruct_020fa8b4::~UnkStruct_020fa8b4() {
+ModeTravel::~ModeTravel() {
     func_020c23d8();
     func_020c23c4();
     func_020c2434();
@@ -213,7 +213,7 @@ UnkStruct_020fa8b4::~UnkStruct_020fa8b4() {
     func_020b1074(1, 0);
 }
 
-UnkStruct_0201e8d0B *UnkStruct_020fa8b4::func_v118() {
+UnkStruct_0201e8d0B *ModeTravel::func_v118() {
     if (mUnk_15c == 90) {
         func_020202dc(this, 60);
     } else if (mUnk_15c == 0x582) {
@@ -242,7 +242,7 @@ UnkStruct_0201e8d0B *UnkStruct_020fa8b4::func_v118() {
 // non-matching: size, frame: 6 bytes larger; the final store of r4 and the epilogue sit after the pool with the early
 // exits as b.n to them vs before the pool; in the second product by a data_020df688 entry the low word is in r7 and the
 // high word at sp+8 vs the low word at sp+8 and the high word in r7
-void UnkStruct_020fa8b4::func_v119() {
+void ModeTravel::func_v119() {
     u32 c;
     s32 q;
     s32 s;

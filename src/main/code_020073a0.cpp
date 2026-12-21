@@ -4,10 +4,10 @@
 
 #pragma thumb off
 
-void func_020073a0(Unk02007354 *a) {
-    Unk02007354 *p;
-    Unk02007354 *q;
-    Unk02007354 *h;
+void func_020073a0(ZSort *a) {
+    ZSort *p;
+    ZSort *q;
+    ZSort *h;
     s32 v;
 
     func_02007354(a);

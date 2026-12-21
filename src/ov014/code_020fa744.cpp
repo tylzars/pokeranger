@@ -23,7 +23,7 @@
 
 #pragma thumb on
 
-UnkStruct_0201e8d0B *UnkStruct_020fc498::func_ov014_020fa744(s32 a, s32 b) {
+UnkStruct_0201e8d0B *ModeDictionary::func_ov014_020fa744(s32 a, s32 b) {
     s32 i;
     s32 m;
     s32 n;

@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-UnkStruct_02097ef0::~UnkStruct_02097ef0() {
+MessageBitmap::~MessageBitmap() {
     if ((mUnk_04 & 1) != 0) {
         func_020b20b0(mUnk_0c);
     }

@@ -91,7 +91,7 @@ static inline s32 func_ov002_02109f14_inlineD(s32 k) {
 
 // non-matching: size, frame: sub sp #92 vs #124; the args at +0x6 and +0xa: r6 and r7 vs r7 and the stack; 48 bytes
 // smaller
-s32 func_ov002_02109f14(UnkStruct_0210b9d8 *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
+s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
     Unk020fb90c *p;
     s32 r;
     s32 q;
@@ -106,7 +106,7 @@ s32 func_ov002_02109f14(UnkStruct_0210b9d8 *a, s32 b, Unk02108820C *c, Unk021088
     Unk02003260A *g3;
     Unk02003260A *y;
     UnkStruct_02007bc4 *x;
-    Unk02003260F *w;
+    MapMgr *w;
     Unk02003260C *f;
     Unk02003260C **v1;
     UnkStruct_020f18c8 *o;

@@ -31,18 +31,18 @@ static inline Vec3 func_02027124_inline(UnkStruct_020f44bc_2 *p) {
     return t;
 }
 
-Unk02022808::~Unk02022808() {
+CaptureLine::~CaptureLine() {
     if (mUnk_48) {
         func_020b20cc(mUnk_48);
     }
     func_02020550(this);
 }
 
-inline Unk02007048::~Unk02007048() {
+inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
     func_020b6480((Unk02007558 *) &mUnk_3c);
 }
-inline UnkStruct_02028c3c::~UnkStruct_02028c3c() {}
+inline CaptureEffect::~CaptureEffect() {}
 
 inline Unk02028004::~Unk02028004() {
     func_020b20b0(mUnk_18);
@@ -52,7 +52,7 @@ inline Unk02028004::~Unk02028004() {
 
 Unk02027124C::~Unk02027124C() {}
 
-s32 func_02027668(Unk02022808 *a, s32 *b) {
+s32 func_02027668(CaptureLine *a, s32 *b) {
     s32 d;
     s32 e;
     s32 f;
@@ -76,7 +76,7 @@ s32 func_02027668(Unk02022808 *a, s32 *b) {
     return 0;
 }
 
-s32 func_020275ec(Unk02022808 *a, s32 *b) {
+s32 func_020275ec(CaptureLine *a, s32 *b) {
     s32 d;
     s32 e;
     s32 f;
@@ -100,7 +100,7 @@ s32 func_020275ec(Unk02022808 *a, s32 *b) {
     return 0;
 }
 
-Vec3 func_02027570(Unk02022808 *b) {
+Vec3 func_02027570(CaptureLine *b) {
     Vec3 v;
     Vec3 w;
     v = func_02027124_inline(data_020f44bc->mUnk_6f2c);
@@ -108,7 +108,7 @@ Vec3 func_02027570(Unk02022808 *b) {
     return w;
 }
 
-void func_020273bc(Unk02022808 *a, s32 b, s32 c, s32 d) {
+void func_020273bc(CaptureLine *a, s32 b, s32 c, s32 d) {
     char v1[36];
     Unk02027124B *p;
     a->mUnk_e1f8 = b;
@@ -194,7 +194,7 @@ void func_020273bc(Unk02022808 *a, s32 b, s32 c, s32 d) {
 
 // non-matching: regs, order: the loop counter is r4 and the products land in r0 (muls r0, r7) vs counter r5 and muls
 // r4, r0; the later temporaries r7, r5, r6 vs r4, r6, r7
-void func_02027274(Unk02022808 *a, Vec3 *b) {
+void func_02027274(CaptureLine *a, Vec3 *b) {
     Vec3 v;
     s16 c;
     s16 d;
@@ -237,7 +237,7 @@ static inline s32 func_02027124_inline2(s32 g) {
 
 // non-matching: regs, order: argument f converted by lsls/asrs into r0 and stored, g negated into r1 vs f stored from
 // r6 and g converted into r1 after the negate: 4 words differ (first +0xf8)
-void func_02027124(Unk02022808 *a, Vec3 *b) {
+void func_02027124(CaptureLine *a, Vec3 *b) {
     Vec3 v;
     s16 c;
     s16 d;

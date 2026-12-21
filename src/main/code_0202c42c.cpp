@@ -39,62 +39,62 @@ void UnkStruct_0202dbec::func_0202c618() {
     func_0202dcd4();
 }
 
-s32 UnkStruct_0202d034::func_02002348() {
+s32 Pokemon::func_02002348() {
     return mUnk_4b8->mUnk_30->mUnk_0e;
 }
 
-s32 UnkStruct_0202d034::func_02002344() {
+s32 Pokemon::func_02002344() {
     return mUnk_4b8->mUnk_30->mUnk_0d;
 }
 
-s32 UnkStruct_0202d034::func_02002304() {
+s32 Pokemon::func_02002304() {
     return mUnk_4b8->mUnk_2c->mUnk_09;
 }
 
-s32 UnkStruct_0202d034::func_02002300(s32 a) {
+s32 Pokemon::func_02002300(s32 a) {
     return mUnk_4b8->mUnk_2c->mUnk_08;
 }
 
-void UnkStruct_0202d034::func_02002494(s32 a) {
+void Pokemon::func_02002494(s32 a) {
     mUnk_3cc = a;
     mUnk_6bc = a;
 }
 
-s32 UnkStruct_0202d034::func_020024a0() {
+s32 Pokemon::func_020024a0() {
     return mUnk_6bc;
 }
 
-Unk02005450B **UnkStruct_0202d034::func_020023fc() {
+Unk02005450B **Pokemon::func_020023fc() {
     return (Unk02005450B **) mUnk_4bc;
 }
 
-s32 UnkStruct_0202d034::func_020022ec() {
+s32 Pokemon::func_020022ec() {
     return mUnk_4ae;
 }
 
-s32 UnkStruct_0202d034::func_020022e4() {
+s32 Pokemon::func_020022e4() {
     return mUnk_4ac;
 }
 
-s32 UnkStruct_0202d034::func_020022f4() {
+s32 Pokemon::func_020022f4() {
     return mUnk_4b0;
 }
 
-s32 UnkStruct_0202d034::func_020022f0() {
+s32 Pokemon::func_020022f0() {
     if (mUnk_4b8 != 0) {
         return mUnk_4b8->mUnk_22;
     }
     return 1;
 }
 
-s32 UnkStruct_0202d034::func_020022cc() {
+s32 Pokemon::func_020022cc() {
     if (mUnk_4b8 != 0) {
         return mUnk_4b8->mUnk_22;
     }
     return 0;
 }
 
-s32 UnkStruct_0202d034::func_02002290() {
+s32 Pokemon::func_02002290() {
     if (mUnk_4a0 == 0) {
         return 3;
     }

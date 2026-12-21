@@ -3,6 +3,6 @@
 
 #pragma thumb off
 
-u32 func_02026558(Unk02022808 *a) {
+u32 func_02026558(CaptureLine *a) {
     return data_020dd784[a->mUnk_e1f8];
 }

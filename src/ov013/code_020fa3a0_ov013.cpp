@@ -2,6 +2,6 @@
 
 inline UnkStruct_0206fe3c::~UnkStruct_0206fe3c() {}
 
-UnkStruct_ov013_020fa3a0::~UnkStruct_ov013_020fa3a0() {}
+CommuAntennaObj::~CommuAntennaObj() {}
 
 UnkStruct_021073c4::~UnkStruct_021073c4() {}

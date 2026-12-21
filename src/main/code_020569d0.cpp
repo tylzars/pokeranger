@@ -18,7 +18,7 @@ static inline s32 func_020569d0_inline(FSFile *f) {
 // non-matching: size, frame: sub sp #140 vs #132; six zero stores at six pool offsets vs a loop of two iterations
 // with stride 24 and three stores; the allocation result in r5 vs r6; the pool-offset load at +0xb8 in r6 vs r7; spill
 // slot sp+44 vs sp+36; the shift mask in r5 vs r3 at +0xd8; 32 bytes larger
-Unk020519ccP::Unk020519ccP(s32 a) {
+MapData::MapData(s32 a) {
     FSFile f;
     Unk020b4f84 *t;
     Unk02003260P *p;
@@ -74,7 +74,7 @@ Unk020519ccP::Unk020519ccP(s32 a) {
     }
     mUnk_0314 = t;
     for (i = 0; i < 32; i++) {
-        Unk02003260F *g = data_020f44bc;
+        MapMgr *g = data_020f44bc;
         e = 0;
         j = 0;
         m = 1 << i;

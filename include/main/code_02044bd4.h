@@ -5,7 +5,7 @@
 struct Unk02006dbc;
 
 class UnkStruct_020346f0;
-struct Unk02007048;
+struct Billboard;
 
 struct Unk02044bd4D {
     /* 00 */ u8 pad_00[4];
@@ -26,7 +26,7 @@ struct Unk02044bd4B {
 };
 
 struct Unk02044bd4C {
-    /* 00 */ Unk02007048 *mUnk_00;
+    /* 00 */ Billboard *mUnk_00;
     /* 04 */ u8 pad_04[0x24];
 };
 

@@ -8,7 +8,7 @@ extern u8 data_ov013_02108168[];
 extern u8 data_ov013_02108180[];
 extern u8 *data_ov013_02107460[];
 
-class UnkStruct_02106cf0 : public Unk02007048 {
+class UnkStruct_02106cf0 : public Billboard {
 public:
     UnkStruct_02106cf0(s32 a);
     virtual ~UnkStruct_02106cf0();

@@ -186,7 +186,7 @@ Unk0205f778B *func_02060290(Unk0205f778B *a) {
     return a;
 }
 
-Unk0205f778B *func_020602a0(Unk0205f778B *a, UnkStruct_020519cc *b) {
+Unk0205f778B *func_020602a0(Unk0205f778B *a, Map *b) {
     a->mUnk_00 = b;
     func_020b6494((Unk020b6494 *) &a->mUnk_04);
     a->mUnk_1c = 0;
@@ -330,7 +330,7 @@ Unk0205f2c4G *func_020605a8(Unk0205f2c4G *a) {
     return a;
 }
 
-Unk0205f2c4G *func_020605b8(Unk0205f2c4G *a, UnkStruct_020519cc *b) {
+Unk0205f2c4G *func_020605b8(Unk0205f2c4G *a, Map *b) {
     a->mUnk_00 = b;
     a->mUnk_28 = 7;
     a->mUnk_2c = 7;
@@ -558,7 +558,7 @@ Unk0205f2c4F *func_02060a7c(Unk0205f2c4F *a) {
 
 enum Unk02060a94A { Unk02060a94A_0 };
 
-Unk0205f2c4F *func_02060a94(Unk0205f2c4F *a, UnkStruct_020519cc *b) {
+Unk0205f2c4F *func_02060a94(Unk0205f2c4F *a, Map *b) {
     s32 i;
     Unk0205f2c4F *z;
 
@@ -594,13 +594,13 @@ Unk0205f2c4F *func_02060a94(Unk0205f2c4F *a, UnkStruct_020519cc *b) {
     return a;
 }
 
-static inline void func_02060b3c_inline(UnkStruct_02060c48 *a, Vec3 *w) {
+static inline void func_02060b3c_inline(MapWeatherSmokeWhite *a, Vec3 *w) {
     Vec3 u;
     u = a->mUnk_50;
     func_020b141c(w, &u);
 }
 
-void UnkStruct_02060c48::vfunc_2() {
+void MapWeatherSmokeWhite::vfunc_2() {
     Vec3 w;
     Vec3 v;
     u8 *g;
@@ -645,19 +645,19 @@ void UnkStruct_02060c48::vfunc_2() {
             }
         }
     }
-    UnkStruct_02060fd4::vfunc_2();
+    MapWeatherSmoke::vfunc_2();
 }
 
-UnkStruct_02060c48::~UnkStruct_02060c48() {}
+MapWeatherSmokeWhite::~MapWeatherSmokeWhite() {}
 
-UnkStruct_02060c48::UnkStruct_02060c48(UnkStruct_020519cc *a, s32 b) : UnkStruct_02060fd4(a) {
+MapWeatherSmokeWhite::MapWeatherSmokeWhite(Map *a, s32 b) : MapWeatherSmoke(a) {
     mUnk_3a = b;
     mUnk_4b = 0;
     mUnk_4a = 0;
     mUnk_4c = 0;
 }
 
-void UnkStruct_02060fd4::vfunc_4() {
+void MapWeatherSmoke::vfunc_4() {
     s32 p;
     s32 c;
     s32 e;
@@ -727,7 +727,7 @@ void UnkStruct_02060fd4::vfunc_4() {
 
 enum Unk02060df4A { Unk02060df4A_0 };
 
-void UnkStruct_02060fd4::vfunc_3() {
+void MapWeatherSmoke::vfunc_3() {
     Unk02060df4A t;
 
     if (mUnk_1c != mUnk_24) {
@@ -770,7 +770,7 @@ void UnkStruct_02060fd4::vfunc_3() {
     }
 }
 
-void UnkStruct_02060fd4::vfunc_2() {
+void MapWeatherSmoke::vfunc_2() {
     s32 s;
 
     if (mUnk_1c != mUnk_24) {
@@ -793,7 +793,7 @@ void UnkStruct_02060fd4::vfunc_2() {
     }
 }
 
-void UnkStruct_02060fd4::vfunc_6(s32 b) {
+void MapWeatherSmoke::vfunc_6(s32 b) {
     if (b == 0) {
         mUnk_24 = 0;
         mUnk_1c = mUnk_24;
@@ -805,7 +805,7 @@ void UnkStruct_02060fd4::vfunc_6(s32 b) {
     }
 }
 
-void UnkStruct_02060fd4::vfunc_5(s32 b) {
+void MapWeatherSmoke::vfunc_5(s32 b) {
     if (b == 0) {
         mUnk_24 = 0x1000;
         mUnk_1c = mUnk_24;
@@ -817,11 +817,11 @@ void UnkStruct_02060fd4::vfunc_5(s32 b) {
     }
 }
 
-UnkStruct_02060fd4::~UnkStruct_02060fd4() {
+MapWeatherSmoke::~MapWeatherSmoke() {
     func_020b6480((Unk02007558 *) &mUnk_04);
 }
 
-UnkStruct_02060fd4::UnkStruct_02060fd4(UnkStruct_020519cc *a) {
+MapWeatherSmoke::MapWeatherSmoke(Map *a) {
     func_020b6494((Unk020b6494 *) &mUnk_04);
     mUnk_34 = a;
     mUnk_1c = 0;

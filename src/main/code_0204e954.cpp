@@ -27,7 +27,7 @@
 
 #pragma thumb off
 
-Unk02003260A *func_0204e954(UnkStruct_02049e1c *a, s32 b, Vec3 *c, Unk02003260A *d) {
+Unk02003260A *func_0204e954(MapSnatch *a, s32 b, Vec3 *c, Unk02003260A *d) {
     Unk02040018S s;
     s.mUnk_00 = b;
     s.mUnk_04 = 3;
@@ -54,23 +54,23 @@ Unk02003260A *func_0204e954(UnkStruct_02049e1c *a, s32 b, Vec3 *c, Unk02003260A 
     return d;
 }
 
-Unk020346f0C *UnkStruct_02049e1c::vfunc_10() {
+Unk020346f0C *MapSnatch::vfunc_10() {
     if (mUnk_1b2e != 0) {
         return (Unk020346f0C *) &mUnk_1b4c;
     }
     return (Unk020346f0C *) &mUnk_1924;
 }
 
-Unk02022808 *func_0204ea54() {
-    return new Unk02022808;
+CaptureLine *func_0204ea54() {
+    return new CaptureLine;
 }
 
-void func_0204ea7c(UnkStruct_02049e1c *a) {
+void func_0204ea7c(MapSnatch *a) {
     a->mUnk_1cb0 = -1;
     a->mUnk_1cb4 = 0;
 }
 
-void func_0204ea98(UnkStruct_02049e1c *a, s32 b, s32 c) {
+void func_0204ea98(MapSnatch *a, s32 b, s32 c) {
     a->mUnk_2021 = 1;
     a->mUnk_2022 = 1;
     a->mUnk_2024 = b;
@@ -79,7 +79,7 @@ void func_0204ea98(UnkStruct_02049e1c *a, s32 b, s32 c) {
     a->mUnk_2030 = 0;
 }
 
-void func_0204eac0(UnkStruct_02049e1c *a, s32 b, s32 c) {
+void func_0204eac0(MapSnatch *a, s32 b, s32 c) {
     a->mUnk_2021 = 1;
     a->mUnk_2022 = 0;
     a->mUnk_2024 = b;
@@ -88,7 +88,7 @@ void func_0204eac0(UnkStruct_02049e1c *a, s32 b, s32 c) {
     a->mUnk_2030 = 0;
 }
 
-void func_0204eae8(UnkStruct_02049e1c *a, s32 b, s32 c, s32 d, s32 e) {
+void func_0204eae8(MapSnatch *a, s32 b, s32 c, s32 d, s32 e) {
     a->mUnk_2021 = 3;
     a->mUnk_2022 = 1;
     a->mUnk_2024 = b;
@@ -97,7 +97,7 @@ void func_0204eae8(UnkStruct_02049e1c *a, s32 b, s32 c, s32 d, s32 e) {
     a->mUnk_2030 = e;
 }
 
-void func_0204eb14(UnkStruct_02049e1c *a, s32 b, s32 c, s32 d, s32 e) {
+void func_0204eb14(MapSnatch *a, s32 b, s32 c, s32 d, s32 e) {
     a->mUnk_2021 = 3;
     a->mUnk_2022 = 0;
     a->mUnk_2024 = b;
@@ -106,20 +106,20 @@ void func_0204eb14(UnkStruct_02049e1c *a, s32 b, s32 c, s32 d, s32 e) {
     a->mUnk_2030 = e;
 }
 
-int func_0204eb40(UnkStruct_02049e1c *a) {
+int func_0204eb40(MapSnatch *a) {
     if (a->mUnk_2024 > 0) {
         return 1;
     }
     return func_0209ac08(3);
 }
 
-void func_0204eb6c(UnkStruct_02049e1c *a) {
+void func_0204eb6c(MapSnatch *a) {
     func_0209abe0(3);
     a->mUnk_2024 = 0;
     a->mUnk_2020 = 4;
 }
 
-void func_0204eb94(UnkStruct_02049e1c *a) {
+void func_0204eb94(MapSnatch *a) {
     u8 b = a->mUnk_2020;
     if (b != 0) {
         a->mUnk_2020 = b - 1;
@@ -129,7 +129,7 @@ void func_0204eb94(UnkStruct_02049e1c *a) {
             data_020f474c->mUnk_1c = a->mUnk_2030;
             if (a->mUnk_2021 == 3) {
                 if (a->mUnk_2022 != 0) {
-                    UnkStruct_0209a610 *r = func_0209ac38(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
+                    MessageWindow *r = func_0209ac38(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
                     r->mUnk_f4 = 0;
                     r->mUnk_f6 = 0;
                 } else {
@@ -137,7 +137,7 @@ void func_0204eb94(UnkStruct_02049e1c *a) {
                 }
             } else if (a->mUnk_2021 == 1) {
                 if (a->mUnk_2022 != 0) {
-                    UnkStruct_0209a610 *r = func_0209ac38(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
+                    MessageWindow *r = func_0209ac38(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
                     func_02099b80(r, 1, 0);
                     r->mUnk_f4 = 0;
                     r->mUnk_f6 = 0;
@@ -150,16 +150,16 @@ void func_0204eb94(UnkStruct_02049e1c *a) {
     }
 }
 
-UnkStruct_02049e1c::~UnkStruct_02049e1c() {
+MapSnatch::~MapSnatch() {
     reg_G2_BG3CNT &= ~0x40;
     Unk02001af4 *t = &data_020f1878->mUnk_54;
     t->mUnk_01 = t->mUnk_00 = 0;
     Unk02001af4 *u = &data_020f1878->mUnk_1c;
     u->mUnk_01 = u->mUnk_00 = 0;
-    Unk02022808 *p = mUnk_19e8;
+    CaptureLine *p = mUnk_19e8;
     if (p != 0) {
         if (p != 0) {
-            p->~Unk02022808();
+            p->~CaptureLine();
             func_020b20cc(p);
         }
     }

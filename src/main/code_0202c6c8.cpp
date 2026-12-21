@@ -18,7 +18,7 @@
 void func_0202ca28(UnkStruct_020346f0 *a) {
     Vec3 *v;
     if ((a->mUnk_2bf & 1) == 0) {
-        ((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_0200465c();
+        ((Character *) a)->Character::func_0200465c();
         a->mUnk_627 = 0;
         return;
     }

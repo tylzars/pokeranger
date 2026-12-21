@@ -26,10 +26,10 @@ public:
     /* 44 */ u32 mUnk_44;
 };
 
-class UnkStruct_020faa88 : public UnkStruct_02071058 {
+class MenuNameselectConfirm : public MenuBase {
 public:
-    UnkStruct_020faa88(const Unk020737c8D &a);
-    virtual ~UnkStruct_020faa88();
+    MenuNameselectConfirm(const Unk020737c8D &a);
+    virtual ~MenuNameselectConfirm();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -61,21 +61,21 @@ public:
     /* 0042 */ u8 pad_0042[0x1002];
     /* 1044 */ void *mUnk_1044;
     /* 1048 */ void *mUnk_1048;
-    /* 104c */ Unk0202c330 mUnk_104c;
-    /* 1074 */ Unk0202c330 mUnk_1074;
-    /* 109c */ UnkStruct_0209a610 *mUnk_109c;
+    /* 104c */ Bg mUnk_104c;
+    /* 1074 */ Bg mUnk_1074;
+    /* 109c */ MessageWindow *mUnk_109c;
     /* 10a0 */ UnkStruct_0208eebc mUnk_10a0;
     /* 1110 */ UnkStruct_020faa88B mUnk_1110;
     /* 1158 */ u8 pad_1158[0x18];
-    /* 1170 */ UnkStruct_020fd4a8 *mUnk_1170;
+    /* 1170 */ NameselectPlayer *mUnk_1170;
     /* 1174 */ s32 mUnk_1174;
     /* 1178 */ u8 mUnk_1178;
 };
 
-class UnkStruct_020fb264 : public UnkStruct_02071058 {
+class MenuNameselectInput : public MenuBase {
 public:
-    UnkStruct_020fb264(const Unk020737c8D &a);
-    virtual ~UnkStruct_020fb264();
+    MenuNameselectInput(const Unk020737c8D &a);
+    virtual ~MenuNameselectInput();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -106,23 +106,23 @@ public:
     /* 0042 */ u8 pad_0042[0x1002];
     /* 1044 */ void *mUnk_1044;
     /* 1048 */ void *mUnk_1048;
-    /* 104c */ Unk0202c330 mUnk_104c;
-    /* 1074 */ Unk0202c330 mUnk_1074;
-    /* 109c */ UnkStruct_0209a610 *mUnk_109c;
+    /* 104c */ Bg mUnk_104c;
+    /* 1074 */ Bg mUnk_1074;
+    /* 109c */ MessageWindow *mUnk_109c;
     /* 10a0 */ UnkStruct_020fcf18 mUnk_10a0;
     /* 10c8 */ UnkStruct_020faa88B mUnk_10c8;
     /* 1110 */ u8 pad_1110[0x18];
-    /* 1128 */ UnkStruct_020fd230 *mUnk_1128;
+    /* 1128 */ NameselectPlayerS *mUnk_1128;
     /* 112c */ s16 mUnk_112c;
     /* 112e */ u16 mUnk_112e[16];
     /* 114e */ u8 mUnk_114e;
     /* 114f */ u8 mUnk_114f;
 };
 
-class UnkStruct_020fa3a0 : public UnkStruct_020fba4c {
+class MenuNameselectFirst : public MenuNameselectBase {
 public:
-    UnkStruct_020fa3a0(const Unk020737c8D &a) : UnkStruct_020fba4c(a), mUnk_1640(120), mUnk_1644(0) {}
-    virtual ~UnkStruct_020fa3a0();
+    MenuNameselectFirst(const Unk020737c8D &a) : MenuNameselectBase(a), mUnk_1640(120), mUnk_1644(0) {}
+    virtual ~MenuNameselectFirst();
     virtual void func_v4();
     virtual s32 func_v5();
     virtual s32 func_v6();
@@ -151,10 +151,10 @@ public:
     /* 1644 */ u8 mUnk_1644;
 };
 
-class UnkStruct_020fa4b0 : public UnkStruct_020fba4c {
+class MenuNameselectFinish : public MenuNameselectBase {
 public:
-    UnkStruct_020fa4b0(const Unk020737c8D &a);
-    virtual ~UnkStruct_020fa4b0();
+    MenuNameselectFinish(const Unk020737c8D &a);
+    virtual ~MenuNameselectFinish();
     virtual void func_v4();
     virtual s32 func_v5();
     virtual s32 func_v6();
@@ -180,7 +180,7 @@ public:
     virtual s32 func_v26();
 
     /* 1640 */ void *mUnk_1640;
-    /* 1644 */ Unk020295fc *mUnk_1644;
+    /* 1644 */ Obj *mUnk_1644;
     /* 1648 */ UnkStruct_020b7ac8 mUnk_1648;
     /* 1658 */ s32 mUnk_1658;
     /* 165c */ s32 mUnk_165c;

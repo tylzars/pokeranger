@@ -84,7 +84,7 @@ void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c) {
 }
 
 void func_ov002_020fdc80(void *a, Unk02003260A *b, Unk02003260A *c) {
-    UnkStruct_02003b30 *d;
+    CharacterMgr *d;
     b->mUnk_2fc = 1;
     d = data_020f1884;
     func_02002af4(d, b, c->vfunc_130());
@@ -131,7 +131,7 @@ Vec3 func_ov002_020fdb98(UnkStruct_020346f0 *a, Unk02092d04 *b) {
     return t;
 }
 
-void func_ov002_020fdb90(Unk02092d04 *a, UnkStruct_0200568c *b) {
+void func_ov002_020fdb90(Unk02092d04 *a, Character *b) {
     func_02090f38(a, b);
 }
 
@@ -139,7 +139,7 @@ s32 func_ov002_020fdb88(Unk02092d04 *a) {
     return func_02090f2c(a);
 }
 
-void func_ov002_020fdb80(Unk02092d04 *a, UnkStruct_0200568c *b) {
+void func_ov002_020fdb80(Unk02092d04 *a, Character *b) {
     func_02090eb8(a, b);
 }
 

@@ -6,7 +6,7 @@
 
 #pragma thumb off
 
-void func_020205ac(Unk02022808 *a, s32 b, s32 c) {
+void func_020205ac(CaptureLine *a, s32 b, s32 c) {
     s32 d;
     s32 e;
     s32 f;
@@ -61,26 +61,26 @@ void func_020205ac(Unk02022808 *a, s32 b, s32 c) {
     }
 }
 
-void func_02020788(Unk02022808 *a) {
+void func_02020788(CaptureLine *a) {
     ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x198))->func_v2(0x2d);
 }
 
-void func_02020764(Unk02022808 *a) {
+void func_02020764(CaptureLine *a) {
     ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x198))->func_v2(3);
 }
 
-void func_02020550(Unk02022808 *a) {
+void func_02020550(CaptureLine *a) {
     ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x178))->func_v4(1);
     ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x178))->func_v4(0x6d);
     ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x178))->func_v4(0x62);
     ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x178))->func_v4(10);
 }
 
-void func_0202052c(Unk02022808 *a) {
+void func_0202052c(CaptureLine *a) {
     ((UnkStruct_020b7ac8 *) ((u8 *) a + 0x1b8))->func_v4(10);
 }
 
-void func_02020478(Unk02022808 *a) {
+void func_02020478(CaptureLine *a) {
     func_0202052c(a);
     func_02020550(a);
     if (a->mUnk_4c94 > 0) {

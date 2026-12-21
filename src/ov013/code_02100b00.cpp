@@ -13,7 +13,7 @@
 #include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-void func_ov013_02100b00(UnkStruct_021033d4 *a, u16 *b) {
+void func_ov013_02100b00(ModeCommu *a, u16 *b) {
     vu16 z;
     u16 d[2];
     s32 i;

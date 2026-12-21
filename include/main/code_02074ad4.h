@@ -19,7 +19,7 @@
 #include "main/code_0202ba08.h"
 #include "main/code_0208cca4.h"
 
-class UnkStruct_02074ad4;
+class MenuClearChecker;
 
 class UnkStruct_02074ad4B {
 public:
@@ -131,11 +131,11 @@ public:
     /* 1354 */ u8 mUnk_1354[0xe4];
     /* 1438 */ u32 mUnk_1438;
     /* 143c */ u32 mUnk_143c;
-    /* 1440 */ Unk020295fc *mUnk_1440;
-    /* 1444 */ Unk020295fc *mUnk_1444[5];
-    /* 1458 */ Unk020295fc *mUnk_1458[3];
-    /* 1464 */ Unk020295fc *mUnk_1464[7];
-    /* 1480 */ Unk020295fc *mUnk_1480[4];
+    /* 1440 */ Obj *mUnk_1440;
+    /* 1444 */ Obj *mUnk_1444[5];
+    /* 1458 */ Obj *mUnk_1458[3];
+    /* 1464 */ Obj *mUnk_1464[7];
+    /* 1480 */ Obj *mUnk_1480[4];
     /* 1490 */ u32 mUnk_1490;
     /* 1494 */ u32 mUnk_1494;
     /* 1498 */ u32 mUnk_1498;
@@ -143,10 +143,10 @@ public:
     /* 14a0 */ u8 mUnk_14a0[0x3078];
 };
 
-class UnkStruct_02074ad4 : public UnkStruct_0208a3b0, public UnkStruct_0201d69c {
+class MenuClearChecker : public UnkStruct_0208a3b0, public BgHandle {
 public:
-    UnkStruct_02074ad4(s32 *a);
-    virtual ~UnkStruct_02074ad4();
+    MenuClearChecker(s32 *a);
+    virtual ~MenuClearChecker();
     virtual void vfunc_2();
     virtual void vfunc_3();
 
@@ -168,15 +168,15 @@ public:
     /* 6f48 */ u8 mUnk_6f48[0x1800];
     /* 8748 */ void *mUnk_8748;
     /* 874c */ void *mUnk_874c;
-    /* 8750 */ Unk0202c330 mUnk_8750;
-    /* 8778 */ Unk0202c330 mUnk_8778;
+    /* 8750 */ Bg mUnk_8750;
+    /* 8778 */ Bg mUnk_8778;
     /* 87a0 */ UnkStruct_0208e818 mUnk_87a0;
     /* 95f8 */ UnkStruct_0208fbf8 mUnk_95f8;
     /* a2c0 */ void *mUnk_a2c0;
     /* a2c4 */ void *mUnk_a2c4;
-    /* a2c8 */ Unk0208fc40 *mUnk_a2c8;
-    /* a2cc */ Unk0208fc40 *mUnk_a2cc[4];
-    /* a2dc */ UnkStruct_0208da60 mUnk_a2dc;
+    /* a2c8 */ TouchObj *mUnk_a2c8;
+    /* a2cc */ TouchObj *mUnk_a2cc[4];
+    /* a2dc */ ScrollBarCtrl mUnk_a2dc;
     /* a310 */ u16 mUnk_a310;
     /* a312 */ u8 mUnk_a312;
     /* a313 */ u8 mUnk_a313;
@@ -191,9 +191,9 @@ extern s32 data_020eaa10[];
 
 int func_02020278(void *a);
 int func_0202025c(void *a);
-void func_0208cc78(UnkStruct_02074ad4 *a, int b);
+void func_0208cc78(MenuClearChecker *a, int b);
 void func_020b20cc(void *a);
 void func_020b20b0(void *a);
-void func_0201d5a8(UnkStruct_0201d69c &a);
+void func_0201d5a8(BgHandle &a);
 void func_0208fffc(void *a);
 void func_0202a148(void *a, int b);

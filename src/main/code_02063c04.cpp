@@ -49,14 +49,14 @@ inline UnkStruct_02000dd8::~UnkStruct_02000dd8() {}
 
 UnkStruct_020636ac::~UnkStruct_020636ac() {}
 
-inline Unk02007048::Unk02007048() {
+inline Billboard::Billboard() {
     func_020b6494((Unk020b6494 *) &mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
 }
 
-inline Unk02007048::~Unk02007048() {
+inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
     func_020b6480((Unk02007558 *) &mUnk_3c);
 }
@@ -65,7 +65,7 @@ static inline s32 func_02063c70_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-Unk02063b84::~Unk02063b84() {}
+InfoHpGaugeObj::~InfoHpGaugeObj() {}
 
 void UnkStruct_02063c04::func_02063c64(s32 a) {
     func_02063c70(a, 0);

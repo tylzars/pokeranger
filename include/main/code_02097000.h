@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0209a610;
+class MessageWindow;
 
 // Declared here until the code that defines them is added.
-void func_02097e7c(UnkStruct_0209a610 *a);
+void func_02097e7c(MessageWindow *a);

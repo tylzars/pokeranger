@@ -233,7 +233,7 @@ void func_0205ebf0(Unk0205e7f4 *a) {
     if (n == 0) {
         return;
     }
-    UnkStruct_020519cc *c = a->mUnk_00;
+    Map *c = a->mUnk_00;
     Vec3 v = c->mUnk_19ec;
     r = (Unk0205e7f4C *) c->mUnk_0354;
     a->mUnk_1c = (Unk0205e7f4B *) func_020b20e8(n * 28);
@@ -292,7 +292,7 @@ Unk0205e7f4 *func_0205ed34(Unk0205e7f4 *a) {
     return a;
 }
 
-Unk0205e7f4 *func_0205ed54(Unk0205e7f4 *a, UnkStruct_020519cc *b) {
+Unk0205e7f4 *func_0205ed54(Unk0205e7f4 *a, Map *b) {
     a->mUnk_00 = b;
     a->mUnk_04 = 0;
     a->mUnk_06 = 0;

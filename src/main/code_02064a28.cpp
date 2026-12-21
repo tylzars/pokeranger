@@ -11,11 +11,11 @@
 
 #pragma thumb off
 
-s32 func_02064a28(UnkStruct_02064f60 *a, Vec3 *b, Vec3 *c) {
+s32 func_02064a28(CollCommon *a, Vec3 *b, Vec3 *c) {
     s32 x[2];
     s32 z[2];
     s32 i;
-    UnkStruct_02064f60 *p;
+    CollCommon *p;
     if ((a->mUnk_07 & 1) == 0) {
         return 0;
     }
@@ -102,8 +102,8 @@ s32 func_02064a28(UnkStruct_02064f60 *a, Vec3 *b, Vec3 *c) {
     return i > 0;
 }
 
-void func_02064cd0(UnkStruct_02064f60 *a) {
-    UnkStruct_02064f60 *p;
+void func_02064cd0(CollCommon *a) {
+    CollCommon *p;
     Unk020651f8 *r;
     if ((a->mUnk_07 & 1) == 0) {
         return;
@@ -148,7 +148,7 @@ void func_02064cd0(UnkStruct_02064f60 *a) {
     }
 }
 
-void func_02064e58(UnkStruct_02064f60 *a) {
+void func_02064e58(CollCommon *a) {
     s32 f;
     s32 t;
     Vec3 *v;

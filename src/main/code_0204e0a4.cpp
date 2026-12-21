@@ -8,7 +8,7 @@
 
 // non-matching: frame, pool, regs, order: the stores at +0x10 and +0x14 go to sp+0x44, sp+0x48 vs
 // sp+0x3c, sp+0x40; the array base add at +0x38 is sp+88 vs sp+92; 367 words differ from +0x10
-void func_0204e0a4(UnkStruct_02049e1c *a) {
+void func_0204e0a4(MapSnatch *a) {
     Unk020b2bfc x;
     Vec3 d;
     Vec3 e;

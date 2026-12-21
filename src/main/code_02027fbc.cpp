@@ -6,7 +6,7 @@
 
 #pragma thumb off
 
-Unk02007048 *func_02027fbc(Unk02007048 *a) {
+Billboard *func_02027fbc(Billboard *a) {
     *(void **) a = data_020e6338;
     *(void **) a = data_020e4b90;
     func_020b6480(&a->mUnk_8c);

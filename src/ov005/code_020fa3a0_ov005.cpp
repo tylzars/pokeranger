@@ -85,7 +85,7 @@ static inline u32 func_020fa3a0_inline2(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-s32 UnkStruct_020fa3a0::func_v26() {
+s32 MenuNameselectFirst::func_v26() {
     if (mUnk_1644 == 0) {
         if (mUnk_1640 != 0) {
             mUnk_1640--;
@@ -100,18 +100,18 @@ s32 UnkStruct_020fa3a0::func_v26() {
     return 31;
 }
 
-s32 UnkStruct_020fa3a0::func_v5() {
+s32 MenuNameselectFirst::func_v5() {
     return func_02020278(this);
 }
 
-void UnkStruct_020fa3a0::func_v4() {
+void MenuNameselectFirst::func_v4() {
     func_02020214(this, 10);
     mUnk_1644 = 1;
 }
 
-UnkStruct_020fb264::UnkStruct_020fb264(const Unk020737c8D &a)
-    : UnkStruct_02071058(a), mUnk_1044(0), mUnk_1048(0), mUnk_104c(0), mUnk_1074(0), mUnk_109c(0), mUnk_10a0(7),
-      mUnk_1128(0), mUnk_112c(600), mUnk_114e(0), mUnk_114f(0) {
+MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
+    : MenuBase(a), mUnk_1044(0), mUnk_1048(0), mUnk_104c(0), mUnk_1074(0), mUnk_109c(0), mUnk_10a0(7), mUnk_1128(0),
+      mUnk_112c(600), mUnk_114e(0), mUnk_114f(0) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     func_020b6714(data_020f5008, 87, 0);
     vu16 z = 0;
@@ -129,13 +129,13 @@ UnkStruct_020fb264::UnkStruct_020fb264(const Unk020737c8D &a)
     s.mUnk_20 = u;
     s.mUnk_2c = 0;
     s.mUnk_30 = 0;
-    mUnk_109c = ::new (func_020b2118(0x10c)) UnkStruct_0209a610(&s);
+    mUnk_109c = ::new (func_020b2118(0x10c)) MessageWindow(&s);
     func_02099c90(mUnk_109c, 1, 0);
-    UnkStruct_0209a610 *p = mUnk_109c;
+    MessageWindow *p = mUnk_109c;
     p->mUnk_57 = 1;
     p->mUnk_58 = 0;
     mUnk_109c->mUnk_8e = 0;
-    UnkStruct_0209a610 *q = mUnk_109c;
+    MessageWindow *q = mUnk_109c;
     q->mUnk_f4 = 0;
     q->mUnk_f6 = 0;
     func_02097e5c(mUnk_109c, data_ov005_020fd6ac);
@@ -158,7 +158,7 @@ UnkStruct_020fb264::UnkStruct_020fb264(const Unk020737c8D &a)
     x.z = w.z;
     func_020b144c(&mUnk_10c8.mUnk_10, &x);
     func_020b1468(&y, -0x800, 0x400, 0x400);
-    mUnk_1128 = new UnkStruct_020fd230(data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000);
+    mUnk_1128 = new NameselectPlayerS(data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000);
     mUnk_1128->mUnk_84 &= ~1;
     func_0200702c(mUnk_1128, &y);
     mUnk_1128->mUnk_2a0.mUnk_0f &= ~1;
@@ -166,11 +166,11 @@ UnkStruct_020fb264::UnkStruct_020fb264(const Unk020737c8D &a)
     func_020202dc(this, 10);
 }
 
-UnkStruct_020fb264::~UnkStruct_020fb264() {
+MenuNameselectInput::~MenuNameselectInput() {
     if (func_02098a3c(data_020f4754, mUnk_109c) != 0) {
-        UnkStruct_0209a610 *p = mUnk_109c;
+        MessageWindow *p = mUnk_109c;
         if (p != 0) {
-            p->UnkStruct_0209a610::~UnkStruct_0209a610();
+            p->MessageWindow::~MessageWindow();
             func_020b20cc(p);
         }
     }
@@ -186,7 +186,7 @@ UnkStruct_020fb264::~UnkStruct_020fb264() {
     func_020b6714(data_020f5008, 87, 2);
 }
 
-s32 UnkStruct_020fb264::func_v2() {
+s32 MenuNameselectInput::func_v2() {
     if (mUnk_114f != 0) {
         if (func_v5() != 0) {
             return 33;
@@ -269,7 +269,7 @@ s32 UnkStruct_020fb264::func_v2() {
     return 32;
 }
 
-void UnkStruct_020fb264::func_v3() {
+void MenuNameselectInput::func_v3() {
     if (mUnk_10c8.func_v0() != 0) {
         if (mUnk_1128 != 0) {
             func_ov005_020fd148(mUnk_1128);
@@ -279,16 +279,16 @@ void UnkStruct_020fb264::func_v3() {
     }
 }
 
-s32 UnkStruct_020fb264::func_v5() {
+s32 MenuNameselectInput::func_v5() {
     return func_02020278(this);
 }
 
-void UnkStruct_020fb264::func_v4() {
+void MenuNameselectInput::func_v4() {
     func_02020214(this, 10);
     mUnk_114f = 1;
 }
 
-void UnkStruct_020fb264::func_ov005_020fadd4(s32 a) {
+void MenuNameselectInput::func_ov005_020fadd4(s32 a) {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *p;
@@ -336,9 +336,9 @@ void UnkStruct_020fb264::func_ov005_020fadd4(s32 a) {
     }
 }
 
-UnkStruct_020faa88::UnkStruct_020faa88(const Unk020737c8D &a)
-    : UnkStruct_02071058(a), mUnk_1044(0), mUnk_1048(0), mUnk_104c(0), mUnk_1074(0), mUnk_109c(0), mUnk_10a0(0, 2),
-      mUnk_1174(0), mUnk_1178(0) {
+MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
+    : MenuBase(a), mUnk_1044(0), mUnk_1048(0), mUnk_104c(0), mUnk_1074(0), mUnk_109c(0), mUnk_10a0(0, 2), mUnk_1174(0),
+      mUnk_1178(0) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     func_020b6714(data_020f5008, 87, 0);
     func_ov005_020fa6fc();
@@ -358,13 +358,13 @@ UnkStruct_020faa88::UnkStruct_020faa88(const Unk020737c8D &a)
     x.y = w.y;
     x.z = w.z;
     func_020b144c(&mUnk_1110.mUnk_10, &x);
-    mUnk_1170 = new UnkStruct_020fd4a8(data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000);
+    mUnk_1170 = new NameselectPlayer(data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000);
     func_020b1468(&y, 0, -0x3e0, 0x400);
     func_0200702c(mUnk_1170, &y);
     func_020202dc(this, 10);
 }
 
-UnkStruct_020faa88::~UnkStruct_020faa88() {
+MenuNameselectConfirm::~MenuNameselectConfirm() {
     if (mUnk_1044 != 0) {
         func_020b20b0(mUnk_1044);
     }
@@ -372,9 +372,9 @@ UnkStruct_020faa88::~UnkStruct_020faa88() {
         func_020b20b0(mUnk_1048);
     }
     if (func_02098a3c(data_020f4754, mUnk_109c) != 0) {
-        UnkStruct_0209a610 *p = mUnk_109c;
+        MessageWindow *p = mUnk_109c;
         if (p != 0) {
-            p->UnkStruct_0209a610::~UnkStruct_0209a610();
+            p->MessageWindow::~MessageWindow();
             func_020b20cc(p);
         }
     }
@@ -384,7 +384,7 @@ UnkStruct_020faa88::~UnkStruct_020faa88() {
     func_020b6714(data_020f5008, 87, 2);
 }
 
-s32 UnkStruct_020faa88::func_v2() {
+s32 MenuNameselectConfirm::func_v2() {
     func_ov005_020fd4a0(mUnk_1170);
     func_0208ea0c(&mUnk_10a0);
     switch (mUnk_1178) {
@@ -392,7 +392,7 @@ s32 UnkStruct_020faa88::func_v2() {
             if (func_02020278(this) != 0) {
                 mUnk_109c = func_0209ac38(6, 0xce0003, 0, 0, 0, 0);
                 func_02099b40(mUnk_109c, 2);
-                UnkStruct_0209a610 *q = mUnk_109c;
+                MessageWindow *q = mUnk_109c;
                 q->mUnk_f4 = 0;
                 q->mUnk_f6 = 0;
                 mUnk_1178 = 1;
@@ -430,9 +430,9 @@ s32 UnkStruct_020faa88::func_v2() {
             break;
         case 4:
             if (func_02098a3c(data_020f4754, mUnk_109c) != 0) {
-                UnkStruct_0209a610 *p = mUnk_109c;
+                MessageWindow *p = mUnk_109c;
                 if (p != 0) {
-                    p->UnkStruct_0209a610::~UnkStruct_0209a610();
+                    p->MessageWindow::~MessageWindow();
                     func_020b20cc(p);
                 }
             }
@@ -444,7 +444,7 @@ s32 UnkStruct_020faa88::func_v2() {
     return 33;
 }
 
-void UnkStruct_020faa88::func_v3() {
+void MenuNameselectConfirm::func_v3() {
     if (mUnk_1110.func_v0() != 0) {
         if (mUnk_1170 != 0) {
             func_ov005_020fd468(mUnk_1170);
@@ -453,16 +453,16 @@ void UnkStruct_020faa88::func_v3() {
     }
 }
 
-s32 UnkStruct_020faa88::func_v5() {
+s32 MenuNameselectConfirm::func_v5() {
     return func_02020278(this);
 }
 
-void UnkStruct_020faa88::func_v4() {
+void MenuNameselectConfirm::func_v4() {
     func_02020214(this, 10);
     mUnk_1178 = 4;
 }
 
-void UnkStruct_020faa88::func_ov005_020fa6fc() {
+void MenuNameselectConfirm::func_ov005_020fa6fc() {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *p;
@@ -497,7 +497,7 @@ void UnkStruct_020faa88::func_ov005_020fa6fc() {
     }
 }
 
-s32 UnkStruct_020faa88::func_ov005_020fa66c(s32 a, s32 b) {
+s32 MenuNameselectConfirm::func_ov005_020fa66c(s32 a, s32 b) {
     if (func_0208e8bc(&mUnk_10a0) != 0) {
         if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
             s32 r = func_0208ea70(&mUnk_10a0, a, b);
@@ -517,7 +517,7 @@ s32 UnkStruct_020faa88::func_ov005_020fa66c(s32 a, s32 b) {
     return -1;
 }
 
-UnkStruct_020fa4b0::UnkStruct_020fa4b0(const Unk020737c8D &a) : UnkStruct_020fba4c(a) {
+MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &a) : MenuNameselectBase(a) {
     Unk020b4f84 u;
     FSFile f;
     s32 x;
@@ -532,7 +532,7 @@ UnkStruct_020fa4b0::UnkStruct_020fa4b0(const Unk020737c8D &a) : UnkStruct_020fba
     DC_FlushRange(mUnk_1640, func_020b4554(&f));
     func_020b5148(&u, mUnk_1640, func_020b4554(&f));
     x = (s32) func_020b4fb0(&u, data_ov005_020fdd84);
-    mUnk_1644 = new Unk020295fc(64);
+    mUnk_1644 = new Obj(64);
     func_0202a088(mUnk_1644, x, 1, 1);
     func_0202a148(mUnk_1644, 0);
     func_02029ee4(mUnk_1644, 3);
@@ -544,7 +544,7 @@ UnkStruct_020fa4b0::UnkStruct_020fa4b0(const Unk020737c8D &a) : UnkStruct_020fba
     }
 }
 
-UnkStruct_020fa4b0::~UnkStruct_020fa4b0() {
+MenuNameselectFinish::~MenuNameselectFinish() {
     if (mUnk_1640 != 0) {
         func_020b20b0(mUnk_1640);
     }
@@ -555,7 +555,7 @@ UnkStruct_020fa4b0::~UnkStruct_020fa4b0() {
     }
 }
 
-s32 UnkStruct_020fa4b0::func_v26() {
+s32 MenuNameselectFinish::func_v26() {
     if (mUnk_1660 == 0) {
         switch (mUnk_165c) {
             case 0:
@@ -580,7 +580,7 @@ s32 UnkStruct_020fa4b0::func_v26() {
     return 34;
 }
 
-s32 UnkStruct_020fa4b0::func_v5() {
+s32 MenuNameselectFinish::func_v5() {
     if (func_02020278(this) != 0) {
         if (func_0202025c(this) != 0) {
             return 1;
@@ -589,28 +589,28 @@ s32 UnkStruct_020fa4b0::func_v5() {
     return 0;
 }
 
-void UnkStruct_020fa4b0::func_v4() {
+void MenuNameselectFinish::func_v4() {
     func_02020214(this, 30);
     func_020201f0(this, 30);
     mUnk_1660 = 1;
 }
 
-s32 UnkStruct_020fa4b0::func_v6() {
+s32 MenuNameselectFinish::func_v6() {
     return 34;
 }
 
-void UnkStruct_020fba4c::func_v3() {}
+void MenuNameselectBase::func_v3() {}
 
-s32 UnkStruct_020faa88::func_v6() {
+s32 MenuNameselectConfirm::func_v6() {
     return 33;
 }
 
-s32 UnkStruct_020fb264::func_v6() {
+s32 MenuNameselectInput::func_v6() {
     return 32;
 }
 
-s32 UnkStruct_020fa3a0::func_v6() {
+s32 MenuNameselectFirst::func_v6() {
     return 31;
 }
 
-inline UnkStruct_020fa3a0::~UnkStruct_020fa3a0() {}
+inline MenuNameselectFirst::~MenuNameselectFirst() {}

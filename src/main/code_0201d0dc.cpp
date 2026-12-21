@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_0201d248(Unk020f18c4 *a, UnkStruct_0201d69c *b) {
+void func_0201d248(Unk020f18c4 *a, BgHandle *b) {
     s32 c;
     s32 i;
     s32 j;
@@ -43,7 +43,7 @@ void func_0201d248(Unk020f18c4 *a, UnkStruct_0201d69c *b) {
     }
 }
 
-void func_0201d0e4(Unk020f18c4 *a, UnkStruct_0201d69c *b) {
+void func_0201d0e4(Unk020f18c4 *a, BgHandle *b) {
     s32 c;
     s32 i;
     s32 j;
@@ -65,7 +65,7 @@ void func_0201d0e4(Unk020f18c4 *a, UnkStruct_0201d69c *b) {
     }
     c = -1;
     for (j = 0; j < 32; j++) {
-        UnkStruct_0201d69c *p = a[j].mUnk_00;
+        BgHandle *p = a[j].mUnk_00;
         if (p != b && p != 0 && b->mUnk_06 == p->mUnk_06) {
             if (c == -1 || p->mUnk_08 > a[c].mUnk_00->mUnk_08 ||
                 (p->mUnk_08 == a[c].mUnk_00->mUnk_08 && a[j].mUnk_04 < a[c].mUnk_04)) {
@@ -89,6 +89,6 @@ void func_0201d0e4(Unk020f18c4 *a, UnkStruct_0201d69c *b) {
     }
 }
 
-void UnkStruct_0201d69c::vfunc_3() {}
+void BgHandle::vfunc_3() {}
 
-void UnkStruct_0201d69c::vfunc_2() {}
+void BgHandle::vfunc_2() {}

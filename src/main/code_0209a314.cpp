@@ -7,11 +7,11 @@
 
 #pragma thumb on
 
-s32 UnkStruct_0209a610::func_v1() {
+s32 MessageWindow::func_v1() {
     return (mUnk_53 * mUnk_54) << 5;
 }
 
-void func_0209a314(UnkStruct_0209a610 *a, s32 b, s32 c) {
+void func_0209a314(MessageWindow *a, s32 b, s32 c) {
     a->mUnk_68 = func_0209ab3c(a->mUnk_4e, 0x20);
     a->mUnk_64 = func_0209ab3c(a->mUnk_4e, (b * c) << 5);
     func_020991c4(a);

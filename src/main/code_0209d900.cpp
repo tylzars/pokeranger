@@ -27,7 +27,7 @@ s32 func_0209d900(UnkStruct_020a2fb4 *a) {
     Unk02040018E *r = func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0)->mUnk_2f8;
     switch (v) {
         case 0:
-            func_0204f90c((UnkStruct_020519cc *) r, a->mUnk_34[a->mUnk_28--]);
+            func_0204f90c((Map *) r, a->mUnk_34[a->mUnk_28--]);
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         case 1:
@@ -146,7 +146,7 @@ s32 func_0209d900(UnkStruct_020a2fb4 *a) {
             break;
         case 15: {
             s32 x = a->mUnk_34[a->mUnk_28--];
-            func_0204fb34((UnkStruct_020519cc *) r, x != 0 ? 1 : 0, 0, 0xffff);
+            func_0204fb34((Map *) r, x != 0 ? 1 : 0, 0, 0xffff);
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         }

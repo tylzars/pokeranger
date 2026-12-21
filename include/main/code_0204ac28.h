@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_02049e1c;
+class MapSnatch;
 
-int func_0204ac28(UnkStruct_02049e1c *a);
+int func_0204ac28(MapSnatch *a);

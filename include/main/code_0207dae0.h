@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk020295fc;
-class Unk0208f8c8A;
+struct Obj;
+class TouchShadowObj;
 
 extern u8 data_020eb1d8[];
 extern u8 data_020eb1f0[];
@@ -21,10 +21,10 @@ struct Unk0207e554D {
     /* 69 */ u8 pad_69[0x4];
     /* 6d */ u8 mUnk_6d;
     /* 6e */ u8 pad_6e[0x2];
-    /* 70 */ Unk020295fc *mUnk_70;
+    /* 70 */ Obj *mUnk_70;
     /* 74 */ u8 pad_74[0xb];
     /* 7f */ u8 mUnk_7f;
     /* 80 */ u8 mUnk_80;
     /* 81 */ u8 pad_81[0x3];
-    /* 84 */ Unk0208f8c8A *mUnk_84;
+    /* 84 */ TouchShadowObj *mUnk_84;
 };

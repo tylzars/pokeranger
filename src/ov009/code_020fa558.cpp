@@ -18,28 +18,28 @@
 
 #pragma thumb on
 
-inline UnkStruct_020fb614::UnkStruct_020fb614(void *a) : mUnk_04(0), mUnk_05(0), mUnk_08(0), mUnk_0c(0x012e0003) {
+inline Saving::Saving(void *a) : mUnk_04(0), mUnk_05(0), mUnk_08(0), mUnk_0c(0x012e0003) {
     mUnk_10 = a;
     data_020f18c8->vfunc_84(0x0031104f, 0);
 }
 
-inline UnkStruct_020fb83c::UnkStruct_020fb83c(s32 a) : mUnk_04(0), mUnk_08(a) {}
+inline Error::Error(s32 a) : mUnk_04(0), mUnk_08(a) {}
 
-inline UnkStruct_020fb8f4::UnkStruct_020fb8f4() : mUnk_04(0), mUnk_08(0x012e008c) {}
+inline RengerNet::RengerNet() : mUnk_04(0), mUnk_08(0x012e008c) {}
 
-inline UnkStruct_020fb864::UnkStruct_020fb864(s32 a) : UnkStruct_020fb628(a) {}
+inline SaveDialog0::SaveDialog0(s32 a) : SaveDialog(a) {}
 
-inline UnkStruct_020fb894::UnkStruct_020fb894(s32 a) : UnkStruct_020fb628(a) {}
+inline SaveDialog2::SaveDialog2(s32 a) : SaveDialog(a) {}
 
-inline UnkStruct_020fb8c4::UnkStruct_020fb8c4(s32 a) : UnkStruct_020fb628(a) {}
+inline UnkStruct_020fb8c4::UnkStruct_020fb8c4(s32 a) : SaveDialog(a) {}
 
 // non-matching: size, frame: sub sp #44 vs #84; the str at +0x5e: sp+20 vs sp+36; the str at +0x64: sp+24 vs sp+56; the
 // str at +0x160: sp+28 vs sp+20; 0x684 vs 0x6a4; 276 words differ (first +0x2)
-UnkStruct_0201e8d0B *UnkStruct_020faf60::func_v118() {
+UnkStruct_0201e8d0B *ModeSaveComplete::func_v118() {
     func_02098b48(data_020f4754);
     if (mUnk_e4B == 0) {
         if (func_02015338(data_020f18ac) == 0) {
-            mUnk_e4B = new UnkStruct_020fb8f4();
+            mUnk_e4B = new RengerNet();
             func_0201544c(data_020f18ac, 0x103a);
             func_02015320(data_020f18ac, 1);
             Unk020f18ac *s = data_020f18ac;
@@ -49,49 +49,49 @@ UnkStruct_0201e8d0B *UnkStruct_020faf60::func_v118() {
         } else if (func_ov009_020facec() != 0) {
             mUnk_e4B = new UnkStruct_020fb8c4(0x012e001d);
         } else {
-            mUnk_e4B = new UnkStruct_020fb614(mUnk_3c);
+            mUnk_e4B = new Saving(mUnk_3c);
         }
     }
     if (mUnk_e4B->func_v2() != 0) {
-        if (dynamic_cast<UnkStruct_020fb8f4 *>(mUnk_e4B) != 0) {
+        if (dynamic_cast<RengerNet *>(mUnk_e4B) != 0) {
             delete mUnk_e4B;
             if (func_ov009_020facec() != 0) {
                 mUnk_e4B = new UnkStruct_020fb8c4(0x012e001d);
             } else {
-                mUnk_e4B = new UnkStruct_020fb614(mUnk_3c);
+                mUnk_e4B = new Saving(mUnk_3c);
             }
         } else if (dynamic_cast<UnkStruct_020fb8c4 *>(mUnk_e4B) != 0) {
             u8 b = dynamic_cast<UnkStruct_020fb8c4 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
             delete mUnk_e4B;
             if (b != 0) {
-                mUnk_e4B = new UnkStruct_020fb894(0x012e008e);
+                mUnk_e4B = new SaveDialog2(0x012e008e);
             } else {
-                mUnk_e4B = new UnkStruct_020fb864(0x012e008f);
+                mUnk_e4B = new SaveDialog0(0x012e008f);
             }
-        } else if (dynamic_cast<UnkStruct_020fb894 *>(mUnk_e4B) != 0) {
-            u8 b = dynamic_cast<UnkStruct_020fb894 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
+        } else if (dynamic_cast<SaveDialog2 *>(mUnk_e4B) != 0) {
+            u8 b = dynamic_cast<SaveDialog2 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
             delete mUnk_e4B;
             if (b != 0) {
-                mUnk_e4B = new UnkStruct_020fb614(mUnk_3c);
+                mUnk_e4B = new Saving(mUnk_3c);
             } else {
-                mUnk_e4B = new UnkStruct_020fb864(0x012e008f);
+                mUnk_e4B = new SaveDialog0(0x012e008f);
             }
-        } else if (dynamic_cast<UnkStruct_020fb864 *>(mUnk_e4B) != 0) {
-            u8 b = dynamic_cast<UnkStruct_020fb864 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
+        } else if (dynamic_cast<SaveDialog0 *>(mUnk_e4B) != 0) {
+            u8 b = dynamic_cast<SaveDialog0 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
             delete mUnk_e4B;
             if (b != 0) {
                 return data_020f18fc;
             }
             mUnk_e4B = new UnkStruct_020fb8c4(0x012e001d);
-        } else if (dynamic_cast<UnkStruct_020fb614 *>(mUnk_e4B) != 0) {
-            u8 b = dynamic_cast<UnkStruct_020fb614 *>(mUnk_e4B)->mUnk_04;
+        } else if (dynamic_cast<Saving *>(mUnk_e4B) != 0) {
+            u8 b = dynamic_cast<Saving *>(mUnk_e4B)->mUnk_04;
             delete mUnk_e4B;
             if (b != 0) {
-                mUnk_e4B = new UnkStruct_020fb83c(0x012e0069);
+                mUnk_e4B = new Error(0x012e0069);
             } else {
                 return data_020f18fc;
             }
-        } else if (dynamic_cast<UnkStruct_020fb83c *>(mUnk_e4B) != 0) {
+        } else if (dynamic_cast<Error *>(mUnk_e4B) != 0) {
             delete mUnk_e4B;
             return data_020f18fc;
         }

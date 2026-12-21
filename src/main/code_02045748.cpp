@@ -55,7 +55,7 @@ Unk02045748 *func_02045748(Unk02045748 *a, UnkStruct_020346f0 *b, int c) {
     for (i = 0; i < a->mUnk_00->mUnk_00; i++) {
         s32 o;
         u8 **q;
-        Unk02007048 *r;
+        Billboard *r;
         Unk02045748B *e;
         u32 n;
         u32 k;

@@ -34,10 +34,10 @@ struct Unk02007048B {
     /* 0x0c */ Unk02007048D *mUnk_0c;
 };
 
-struct Unk02007048 : public Unk02007354 {
-    Unk02007048();
-    Unk02007048(Unk02007048B *b);
-    virtual ~Unk02007048();
+struct Billboard : public ZSort {
+    Billboard();
+    Billboard(Unk02007048B *b);
+    virtual ~Billboard();
     virtual Vec3 *vfunc_08();
 
     /* 0x030 */ Unk02007048B *mUnk_30;
@@ -71,5 +71,5 @@ struct Unk02007048 : public Unk02007354 {
     /* 0x2a0 */ Unk020020d4 mUnk_2a0;
 };
 
-void func_02007048(Unk02007048 *a);
-void func_02007088(Unk02007048 *a);
+void func_02007048(Billboard *a);
+void func_02007088(Billboard *a);

@@ -30,7 +30,7 @@
 #include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-UnkStruct_0201e8d0B *func_ov013_020faff0(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020faff0(ModeCommu *a, s32 b, s32 c) {
     s32 s;
     if (a->mUnk_bc34 != 0) {
         func_ov013_02104b70(a->mUnk_bc34, a->mUnk_bc38, a->mUnk_bd64, a->mUnk_bd66);
@@ -127,7 +127,7 @@ static inline void func_ov013_020fb2ac_inline(s32 a, BOOL b) {
     reg_G2_WININ = t;
 }
 
-UnkStruct_0201e8d0B *func_ov013_020fb2ac(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fb2ac(ModeCommu *a, s32 b, s32 c) {
     if (a->mUnk_bc34 != 0) {
         func_ov013_02104b70(a->mUnk_bc34, a->mUnk_bc38, a->mUnk_bd64, a->mUnk_bd66);
     }
@@ -176,7 +176,7 @@ UnkStruct_0201e8d0B *func_ov013_020fb2ac(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *func_ov013_020fb490(UnkStruct_021033d4 *a, s32 b, s32 c) {
+UnkStruct_0201e8d0B *func_ov013_020fb490(ModeCommu *a, s32 b, s32 c) {
     s32 e = 0;
     void *p;
     vu16 z;

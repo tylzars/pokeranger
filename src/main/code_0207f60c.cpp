@@ -119,7 +119,7 @@ enum Unk0207fbd0A { Unk0207fbd0A_0 };
 enum Unk0207fbd0B { Unk0207fbd0B_0 };
 enum Unk0207fbd0C { Unk0207fbd0C_0 };
 
-void UnkStruct_0207fbd0::func_v28() {
+void MenuYakumono::func_v28() {
     Unk020f4fd0 *g;
     func_02096610(&mUnk_2804, 14, 4, (u32 *) &mUnk_0044);
     g = func_0207f60c_inline2();
@@ -152,7 +152,7 @@ void UnkStruct_0207fbd0::func_v28() {
     func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mUnk_04, w2, (u16) t2);
 }
 
-void UnkStruct_0207fbd0::func_v27() {
+void MenuYakumono::func_v27() {
     Unk020b4f84 u;
     FSFile f;
     u8 *q;
@@ -194,7 +194,7 @@ void UnkStruct_0207fbd0::func_v27() {
     }
 }
 
-s32 UnkStruct_0207fbd0::func_v26() {
+s32 MenuYakumono::func_v26() {
     s32 r;
     if (func_0208e8e8(&mUnk_50d8)) {
         r = func_0207efd0(this, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
@@ -216,7 +216,7 @@ s32 UnkStruct_0207fbd0::func_v26() {
     return 19;
 }
 
-UnkStruct_0207fbd0::~UnkStruct_0207fbd0() {
+MenuYakumono::~MenuYakumono() {
     s32 i;
     for (i = 0; i < 12; i++) {
         if (mUnk_5fc4[i] != 0) {
@@ -230,7 +230,7 @@ UnkStruct_0207fbd0::~UnkStruct_0207fbd0() {
     }
 }
 
-UnkStruct_0207fbd0::UnkStruct_0207fbd0(const Unk020737c8D &a) : UnkStruct_020837b4(a) {
+MenuYakumono::MenuYakumono(const Unk020737c8D &a) : MenuPokemonBase(a) {
     s32 i;
     mUnk_5fc0 = 0;
     for (i = 0; i < 12; i++) {
@@ -242,7 +242,7 @@ UnkStruct_0207fbd0::UnkStruct_0207fbd0(const Unk020737c8D &a) : UnkStruct_020837
     func_v32();
     func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), data_020ea990.mUnk_48);
     func_02029f10(OFFSET_PTR(void, this, 0x5f64), *OFFSET_PTR(s16, this, 0x1c), *OFFSET_PTR(s16, this, 0x1e));
-    func_02029f5c(OFFSET_PTR(Unk020295fc, this, 0x5f64), 0);
+    func_02029f5c(OFFSET_PTR(Obj, this, 0x5f64), 0);
     mUnk_5164.mUnk_0e4c = 3;
     mUnk_5164.mUnk_0e50 = 8;
     mUnk_5164.mUnk_0e52 = 0;
@@ -250,7 +250,7 @@ UnkStruct_0207fbd0::UnkStruct_0207fbd0(const Unk020737c8D &a) : UnkStruct_020837
 
 enum Unk020806b0A { Unk020806b0A_0 };
 
-void UnkStruct_020806b0::func_v31() {
+void MenuPokemonNewEntry::func_v31() {
     Unk020b4f84 u;
     FSFile f;
     u8 *q;
@@ -268,10 +268,10 @@ void UnkStruct_020806b0::func_v31() {
         DC_FlushRange(mUnk_5fc0, func_020b4554(&f));
         func_020b5148(&u, mUnk_5fc0, func_020b4554(&f));
         q = func_020b4f84(&u, 0);
-        mUnk_5fc4[0] = new (func_020b2118(0x4c)) Unk020295fc(32);
+        mUnk_5fc4[0] = new (func_020b2118(0x4c)) Obj(32);
         func_0202a088(mUnk_5fc4[0], (s32) q, 4, 1);
         for (j = 1; j < 3; j++) {
-            mUnk_5fc4[j] = new (func_020b2118(0x4c)) Unk020295fc(*mUnk_5fc4[0]);
+            mUnk_5fc4[j] = new (func_020b2118(0x4c)) Obj(*mUnk_5fc4[0]);
         }
     }
     Unk020806b0A k = (Unk020806b0A) *OFFSET_PTR(s32, this, 0x24);
@@ -299,11 +299,11 @@ void UnkStruct_020806b0::func_v31() {
     }
 }
 
-void UnkStruct_020806b0::func_v32() {
+void MenuPokemonNewEntry::func_v32() {
     func_02070578(data_020f4724, *OFFSET_PTR(s32, this, 0x20), 0);
 }
 
-void UnkStruct_020806b0::func_v30() {
+void MenuPokemonNewEntry::func_v30() {
     u8 i;
     s32 e;
     Unk0207fe9cA v;
@@ -321,7 +321,7 @@ void UnkStruct_020806b0::func_v30() {
     }
 }
 
-void UnkStruct_020806b0::func_v29() {
+void MenuPokemonNewEntry::func_v29() {
     u16 *r = (u16 *) func_020b20e8(200);
     u32 *w;
     u16 v;
@@ -359,7 +359,7 @@ void UnkStruct_020806b0::func_v29() {
 
 enum Unk0207f60cA { Unk0207f60cA_0 };
 
-void UnkStruct_020806b0::func_v28() {
+void MenuPokemonNewEntry::func_v28() {
     u16 *r = (u16 *) func_020b20e8(200);
     s32 e = func_02083be0(&mUnk_514c, *OFFSET_PTR(s32, this, 0x20));
     Unk020f4fd0 *g;
@@ -413,7 +413,7 @@ void UnkStruct_020806b0::func_v28() {
     func_020b20b0(r);
 }
 
-void UnkStruct_020806b0::func_v27() {
+void MenuPokemonNewEntry::func_v27() {
     Unk020b4f84 u;
     FSFile f;
     u8 *q;
@@ -456,7 +456,7 @@ void UnkStruct_020806b0::func_v27() {
     }
 }
 
-UnkStruct_020806b0::~UnkStruct_020806b0() {
+MenuPokemonNewEntry::~MenuPokemonNewEntry() {
     s32 i;
     for (i = 0; i < 3; i++) {
         if (mUnk_5fc4[i] != 0) {
@@ -470,7 +470,7 @@ UnkStruct_020806b0::~UnkStruct_020806b0() {
     }
 }
 
-UnkStruct_020806b0::UnkStruct_020806b0(const Unk020737c8D &a) : UnkStruct_020837b4(a) {
+MenuPokemonNewEntry::MenuPokemonNewEntry(const Unk020737c8D &a) : MenuPokemonBase(a) {
     s32 i;
     mUnk_5fc0 = 0;
     for (i = 0; i < 3; i++) {
@@ -482,13 +482,13 @@ UnkStruct_020806b0::UnkStruct_020806b0(const Unk020737c8D &a) : UnkStruct_020837
     func_v32();
     func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), data_020ea990.mUnk_48);
     func_02029f10(OFFSET_PTR(void, this, 0x5f64), *OFFSET_PTR(s16, this, 0x1c), *OFFSET_PTR(s16, this, 0x1e));
-    func_02029f5c(OFFSET_PTR(Unk020295fc, this, 0x5f64), 0);
+    func_02029f5c(OFFSET_PTR(Obj, this, 0x5f64), 0);
     mUnk_5164.mUnk_0e4c = 3;
     mUnk_5164.mUnk_0e50 = 8;
     mUnk_5164.mUnk_0e52 = 0;
 }
 
-s32 func_020807f4(UnkStruct_02081964 *a, s32 b, s32 c) {
+s32 func_020807f4(MenuPokemonTap *a, s32 b, s32 c) {
     s32 r;
     if (func_0208e8bc(&a->mUnk_50d8)) {
         if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
@@ -509,7 +509,7 @@ s32 func_020807f4(UnkStruct_02081964 *a, s32 b, s32 c) {
     return -1;
 }
 
-void UnkStruct_02081964::func_v34() {
+void MenuPokemonTap::func_v34() {
     s32 v;
     if (mUnk_5fd8 == 14) {
         if (func_0201795c(data_020f18ac->mUnk_60dc) != 0) {
@@ -523,7 +523,7 @@ void UnkStruct_02081964::func_v34() {
     }
 }
 
-void UnkStruct_02081964::func_v33() {
+void MenuPokemonTap::func_v33() {
     s32 n;
     s32 i;
     s32 k;
@@ -552,7 +552,7 @@ void UnkStruct_02081964::func_v33() {
     }
 }
 
-void UnkStruct_02081964::func_v30() {
+void MenuPokemonTap::func_v30() {
     u8 i;
     s32 e;
     Unk0207fe9cA v;

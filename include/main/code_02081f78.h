@@ -14,10 +14,10 @@ extern u8 data_020eb300[];
 extern u8 data_020eb2d8[];
 extern u8 data_020eb2f0[];
 
-class UnkStruct_0208339c : public UnkStruct_020837b4 {
+class MenuPokemon : public MenuPokemonBase {
 public:
-    UnkStruct_0208339c(const Unk020737c8D &a, s32 b, s32 c);
-    virtual ~UnkStruct_0208339c();
+    MenuPokemon(const Unk020737c8D &a, s32 b, s32 c);
+    virtual ~MenuPokemon();
     virtual void func_v4();
     virtual s32 func_v5();
     virtual s32 func_v6(s32 a, s32 b, s32 c);
@@ -36,8 +36,8 @@ public:
     /* 5fbe */ u8 pad_5fbe[0x2];
     /* 5fc0 */ void *mUnk_5fc0;
     /* 5fc4 */ void *mUnk_5fc4;
-    /* 5fc8 */ Unk020295fc *mUnk_5fc8[5];
-    /* 5fdc */ Unk020295fc *mUnk_5fdc[3];
+    /* 5fc8 */ Obj *mUnk_5fc8[5];
+    /* 5fdc */ Obj *mUnk_5fdc[3];
     /* 5fe8 */ s32 mUnk_5fe8;
     /* 5fec */ s32 mUnk_5fec;
     /* 5ff0 */ UnkStruct_0208eebc mUnk_5ff0;

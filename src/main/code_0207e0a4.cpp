@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-s32 UnkStruct_0207e554::func_0207e0a4() {
+s32 MenuFile::func_0207e0a4() {
     if (func_02001af8(&data_020f1878->mUnk_1c) & 0x40) {
         if (mUnk_81a4 != 0) {
             return 5;
@@ -34,7 +34,7 @@ s32 UnkStruct_0207e554::func_0207e0a4() {
     return -1;
 }
 
-s32 UnkStruct_0207e554::func_0207e15c() {
+s32 MenuFile::func_0207e15c() {
     u16 a = data_020f1878->mUnk_1c.mUnk_02;
     u16 b = data_020f1878->mUnk_1c.mUnk_04;
     s32 i;
@@ -54,7 +54,7 @@ s32 UnkStruct_0207e554::func_0207e15c() {
     return -1;
 }
 
-void UnkStruct_0207e554::func_0207e20c() {
+void MenuFile::func_0207e20c() {
     u16 a = func_02001af8(&data_020f1878->mUnk_1c) & 0x40f0;
     if (mUnk_7fc4 != a) {
         mUnk_7fc6 = a;

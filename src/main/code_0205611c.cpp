@@ -40,14 +40,14 @@ s32 func_020567a0(Unk02040018E **a, s32 b) {
 
 u32 func_02056784(Unk02040018E **a) {
     if (*a != 0) {
-        return func_0204ff1c((UnkStruct_02049e1c *) *a);
+        return func_0204ff1c((MapSnatch *) *a);
     }
     return 0x7fff;
 }
 
 u32 func_02056768(Unk02040018E **a) {
     if (*a != 0) {
-        return func_0204ff50((UnkStruct_02049e1c *) *a);
+        return func_0204ff50((MapSnatch *) *a);
     }
     return 0x7fff;
 }
@@ -168,7 +168,7 @@ s32 func_0205657c() {
 
 // non-matching: regs: the register of the table element pointer in the four inner loops (+0x1e0, +0x1e2, +0x228,
 // +0x2b2) is r1 vs r0 and the counter r0 vs r1 (r3/r2 in the last two loops): 41 words differ (first +0x1e0)
-void func_020561ec(Unk02059db8I *a, UnkStruct_020519cc *b) {
+void func_020561ec(Unk02059db8I *a, Map *b) {
     s32 f0 = 0;
     s32 f1 = 0;
     s32 i;

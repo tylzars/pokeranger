@@ -7,7 +7,7 @@
 void func_02007960(Unk02007960 *a) {
     u8 b;
     s32 c;
-    Unk02007048 *p = a->mUnk_00;
+    Billboard *p = a->mUnk_00;
     if (p != 0) {
         if (a->mUnk_08 != 0 && a->mUnk_0c == a->mUnk_0a) {
             return;

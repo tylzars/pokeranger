@@ -29,7 +29,7 @@ static inline s32 func_02086e50_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void UnkStruct_020873ec::func_v29() {
+void MenuMissionQuestBase::func_v29() {
     u16 *a;
     u16 *f;
     u16 *b;
@@ -182,7 +182,7 @@ void UnkStruct_020873ec::func_v29() {
     func_020b20b0(a);
 }
 
-void UnkStruct_020873ec::func_020872ec(u16 *a, const u16 *b) {
+void MenuMissionQuestBase::func_020872ec(u16 *a, const u16 *b) {
     s32 i;
     for (i = 0;; i++) {
         a[i] = b[i];
@@ -192,12 +192,12 @@ void UnkStruct_020873ec::func_020872ec(u16 *a, const u16 *b) {
     }
 }
 
-void UnkStruct_020873ec::func_v10() {
+void MenuMissionQuestBase::func_v10() {
     func_0208ee58(&mUnk_4798, 15, 128, 96, 30, 0);
     mUnk_54d8 = -1;
 }
 
-s32 UnkStruct_020873ec::func_v9(s32 a, s32 b) {
+s32 MenuMissionQuestBase::func_v9(s32 a, s32 b) {
     s32 r = func_0208ea70(&mUnk_4798, a, b);
     if (r == 0) {
         r = -1;
@@ -205,7 +205,7 @@ s32 UnkStruct_020873ec::func_v9(s32 a, s32 b) {
     return r;
 }
 
-s32 UnkStruct_020873ec::func_v5() {
+s32 MenuMissionQuestBase::func_v5() {
     if (func_02020278(this) != 0) {
         if (func_0202025c(this) != 0) {
             if (func_0208e8e8(&mUnk_4798) == 0) {
@@ -216,16 +216,16 @@ s32 UnkStruct_020873ec::func_v5() {
     return 0;
 }
 
-void UnkStruct_020873ec::func_v4() {
+void MenuMissionQuestBase::func_v4() {
     func_0208cca4(this, 0, 1, 10, 0);
 }
 
-void UnkStruct_020873ec::func_v2() {
+void MenuMissionQuestBase::func_v2() {
     if (mUnk_54dd != 0) {
         func_v29();
         func_02086bd4();
         mUnk_54dd = 0;
-        func_0208cc78((UnkStruct_02074ad4 *) this, 10);
+        func_0208cc78((MenuClearChecker *) this, 10);
     }
     func_02086cec();
     func_02086ba4();
@@ -234,7 +234,7 @@ void UnkStruct_020873ec::func_v2() {
     func_v26();
 }
 
-UnkStruct_020873ec::~UnkStruct_020873ec() {
+MenuMissionQuestBase::~MenuMissionQuestBase() {
     s32 i;
     func_020b66c8(data_020f5008, 0x81, 0, 0);
     if (mUnk_54ec != 0) {
@@ -257,9 +257,9 @@ UnkStruct_020873ec::~UnkStruct_020873ec() {
     }
 }
 
-UnkStruct_020873ec::UnkStruct_020873ec(const Unk020737c8D &a)
-    : UnkStruct_02071058(a), mUnk_20c4(), mUnk_38e8(0), mUnk_38ec(0), mUnk_38f0(0), mUnk_3918(0), mUnk_3940(),
-      mUnk_4798(0, 4), mUnk_4808() {
+MenuMissionQuestBase::MenuMissionQuestBase(const Unk020737c8D &a)
+    : MenuBase(a), mUnk_20c4(), mUnk_38e8(0), mUnk_38ec(0), mUnk_38f0(0), mUnk_3918(0), mUnk_3940(), mUnk_4798(0, 4),
+      mUnk_4808() {
     s32 i;
     mUnk_54d0 = 0x1000;
     mUnk_54d4 = 0;

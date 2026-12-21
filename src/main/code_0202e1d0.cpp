@@ -94,7 +94,7 @@ int func_0202e2e4(UnkStruct_020346f0 *a, s32 b, s32 c) {
     if (a->mUnk_4a0 == 2) {
         return 0;
     }
-    if (((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_v70(b, c) != 0) {
+    if (((Character *) a)->Character::func_v70(b, c) != 0) {
         return 1;
     }
     switch (a->mUnk_618) {

@@ -14,15 +14,15 @@
 
 #pragma thumb on
 
-inline UnkStruct_02002760::~UnkStruct_02002760() {
+inline Control::~Control() {
     mUnk_04 = 0;
 }
 
 // non-matching: size: the D1 copy this definition emits is 0x18 bytes (Thumb) where the function at its address is 0x24
 // bytes (ARM); the D0 copy matches
-UnkStruct_020138ec::~UnkStruct_020138ec() {}
+PlayerPad::~PlayerPad() {}
 
-s32 UnkStruct_020138ec::func_v5() {
+s32 PlayerPad::func_v5() {
     return 0;
 }
 
@@ -108,11 +108,11 @@ void func_0201417c(Unk0200cd7cA *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
     }
 }
 
-static inline Unk02001af4 *func_02014378_inline(UnkStruct_020138ec *a) {
+static inline Unk02001af4 *func_02014378_inline(PlayerPad *a) {
     return &data_020f1878->mUnk_8c[0] + *(u16 *) ((u8 *) data_020f18ac + a->mUnk_10 * 2 + 0x56e8);
 }
 
-void UnkStruct_020138ec::func_v2(s32 a) {
+void PlayerPad::func_v2(s32 a) {
     Unk02003260A *p = (Unk02003260A *) a;
     Unk0201233cB w;
     Unk0201233cB u;

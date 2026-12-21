@@ -20,7 +20,7 @@
 
 #pragma thumb on
 
-UnkStruct_0207890c::~UnkStruct_0207890c() {
+CaptureWinObj::~CaptureWinObj() {
     if (mUnk_04 != 0) {
         delete (Unk0207890cB *) mUnk_04;
     }
@@ -29,11 +29,11 @@ UnkStruct_0207890c::~UnkStruct_0207890c() {
     }
 }
 
-UnkStruct_0207890c::UnkStruct_0207890c(s16 a, s16 b)
+CaptureWinObj::CaptureWinObj(s16 a, s16 b)
     : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_0e(a), mUnk_10(b), mUnk_12(0), mUnk_14(0), mUnk_16(0), mUnk_18(0),
       mUnk_1a(0) {}
 
-void UnkStruct_0207e554::func_020789b4() {
+void MenuFile::func_020789b4() {
     u16 a = mUnk_7fca[mUnk_81a0 + mUnk_81a4];
     s32 c;
     s32 d;
@@ -67,7 +67,7 @@ void UnkStruct_0207e554::func_020789b4() {
 
 enum Unk02078ac0A { Unk02078ac0A_0 };
 
-void UnkStruct_0207e554::func_02078ac0() {
+void MenuFile::func_02078ac0() {
     u16 a = mUnk_7fca[mUnk_81a0 + mUnk_81a4];
     Unk0207e554C v = mUnk_7150.mUnk_04[a];
     Unk02078ac0A g = (Unk02078ac0A) v.mUnk_00;
@@ -87,7 +87,7 @@ void UnkStruct_0207e554::func_02078ac0() {
     }
 }
 
-void UnkStruct_0207e554::func_02078b74() {
+void MenuFile::func_02078b74() {
     s32 i;
     u16 a;
     if (mUnk_81af != 0) {
@@ -111,7 +111,7 @@ void UnkStruct_0207e554::func_02078b74() {
     }
 }
 
-void UnkStruct_0207e554::func_02078c98(u8 a) {
+void MenuFile::func_02078c98(u8 a) {
     if (mUnk_81a6 == 0) {
         mUnk_81a6 = a;
         mUnk_7168.mUnk_0e4c = 4;
@@ -121,7 +121,7 @@ void UnkStruct_0207e554::func_02078c98(u8 a) {
     }
 }
 
-void UnkStruct_0207e554::func_02078cdc() {
+void MenuFile::func_02078cdc() {
     switch (mUnk_81a6) {
         case 1:
             mUnk_8194 -= 64;

@@ -11,5 +11,5 @@ void func_02004204(UnkStruct_02007bc4 *a, s32 b) {
     } else {
         a->mUnk_418 &= ~0x2000;
     }
-    func_02004238((UnkStruct_0200568c *) a);
+    func_02004238((Character *) a);
 }

@@ -3,4 +3,4 @@
 
 #pragma thumb on
 
-UnkStruct_0205b738::~UnkStruct_0205b738() {}
+MapSpecialHarbor::~MapSpecialHarbor() {}

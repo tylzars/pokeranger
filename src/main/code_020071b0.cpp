@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void Unk02007354::vfunc_0c() {}
+void ZSort::vfunc_0c() {}
 
 s32 func_020071b4(s32 a) {
     if (func_020b4c78(a) != 0) {

@@ -4,7 +4,7 @@
 #include "main/code_020295fc.h"
 #include "main/code_020b20e8.h"
 
-class UnkStruct_0208fffc : public Unk020295fc {
+class UnkStruct_0208fffc : public Obj {
 public:
     UnkStruct_0208fffc(u16 a);
 
@@ -85,8 +85,8 @@ public:
     /* 004 */ u8 mUnk_0004[0xc00];
     /* c04 */ u16 mUnk_0c04[16];
     /* c24 */ UnkStruct_0208fffc mUnk_0c24;
-    /* c90 */ Unk020295fc *mUnk_0c90;
-    /* c94 */ Unk020295fc *mUnk_0c94;
+    /* c90 */ Obj *mUnk_0c90;
+    /* c94 */ Obj *mUnk_0c94;
     /* c98 */ s32 mUnk_0c98;
     /* c9c */ u8 mUnk_0c9c;
     /* ca0 */ s32 mUnk_0ca0;

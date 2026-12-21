@@ -54,7 +54,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, s32 b, s32 c, u8 d, u8 e) {
         Unk0208f8c8E v;
         mUnk_0cc0 = data_020ea9a5[a * 24];
         if (mUnk_0c90 == 0) {
-            mUnk_0c90 = new Unk020295fc(mUnk_0c24);
+            mUnk_0c90 = new Obj(mUnk_0c24);
         }
         func_02029640(mUnk_0c90);
         func_02029eb4(mUnk_0c90);
@@ -69,7 +69,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, s32 b, s32 c, u8 d, u8 e) {
         }
         if (c != 0) {
             if (mUnk_0c94 == 0) {
-                mUnk_0c94 = new Unk0208f8c8A(mUnk_0c24);
+                mUnk_0c94 = new TouchShadowObj(mUnk_0c24);
             }
             func_0202a148(mUnk_0c94, data_020ea9a4[a * 24]);
             func_02029640(mUnk_0c94);

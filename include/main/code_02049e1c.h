@@ -64,13 +64,13 @@ public:
     virtual s32 vfunc_12();
 };
 
-class UnkStruct_02049e1c : public UnkStruct_020519cc {
+class MapSnatch : public Map {
 public:
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
-    UnkStruct_02049e1c(Unk0204efa8A *a);
-    virtual ~UnkStruct_02049e1c();
+    MapSnatch(Unk0204efa8A *a);
+    virtual ~MapSnatch();
     virtual Unk020346f0C *vfunc_10();
     virtual void vfunc_70(s32 a);
     virtual void vfunc_72(s32 a);
@@ -107,7 +107,7 @@ public:
     virtual s32 vfunc_81(UnkStruct_020346f0 *a);
     virtual s32 vfunc_3();
     virtual void vfunc_6();
-    virtual void vfunc_7(UnkStruct_02053f40 *a);
+    virtual void vfunc_7(ZSortCamera *a);
     int func_02049e1c(UnkStruct_020346f0 *a);
     int func_0204ac68();
     s32 *func_0204736c();

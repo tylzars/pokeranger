@@ -76,7 +76,7 @@ static inline Unk020f4fd0 *func_02078df0_inline2() {
     return g;
 }
 
-void UnkStruct_0207e554::func_02078df0(u16 a) {
+void MenuFile::func_02078df0(u16 a) {
     u16 *r = (u16 *) func_020b20e8(200);
     Unk0207e554B v = mUnk_7150.mUnk_08[a];
     Unk020f4fd0 *g;

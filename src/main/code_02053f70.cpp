@@ -29,23 +29,23 @@ static inline s32 func_0205407c_inline(Unk02096248F *a) {
     return r;
 }
 
-u8 func_02054d94(UnkStruct_020555a8 *a) {
+u8 func_02054d94(MapBg *a) {
     return a->mUnk_41;
 }
 
-u8 func_02054d8c(UnkStruct_020555a8 *a) {
+u8 func_02054d8c(MapBg *a) {
     return a->mUnk_42;
 }
 
-void func_02054d80(UnkStruct_020555a8 *a) {
+void func_02054d80(MapBg *a) {
     a->mUnk_41 = 0;
 }
 
-void func_02054d74(UnkStruct_020555a8 *a) {
+void func_02054d74(MapBg *a) {
     a->mUnk_42 = 0;
 }
 
-void func_02054be0(UnkStruct_020555a8 *a, s32 b, s32 c) {
+void func_02054be0(MapBg *a, s32 b, s32 c) {
     s16 *n;
     s32 d;
     s32 h;
@@ -102,7 +102,7 @@ void func_02054be0(UnkStruct_020555a8 *a, s32 b, s32 c) {
 // non-matching: size, frame: 0x4e8 vs 0x4cc; the ldrsh at +0xb8 before the bl at +0xc4 vs after it; the str at +0xe8
 // and +0xf8: [sp, #4] and [sp, #8] vs [sp, #12] and [sp, #16]; the mov r0, #0 at +0x300 vs a strh and an ldrh of sp+36
 // at +0x2e8 and +0x2f4; the str at +0x31c: [sp, #20] vs [sp, #4]
-void func_02054714(UnkStruct_020555a8 *a, s32 b, s32 c) {
+void func_02054714(MapBg *a, s32 b, s32 c) {
     s32 d;
     s32 e;
     s32 g;
@@ -239,7 +239,7 @@ void func_020546b4(s32 a, s32 b, s32 c) {
     func_020b6674(data_020f5008, 59, a, b, c);
 }
 
-void func_020545e0(UnkStruct_020555a8 *a, s32 b, s32 c) {
+void func_020545e0(MapBg *a, s32 b, s32 c) {
     void (*f)(s32, s32, s32);
     s32 i;
     a->mUnk_58 = (b / 8) << 3;
@@ -260,7 +260,7 @@ void func_020545e0(UnkStruct_020555a8 *a, s32 b, s32 c) {
     }
 }
 
-s32 func_0205459c(UnkStruct_020555a8 *a, s32 b, s32 c) {
+s32 func_0205459c(MapBg *a, s32 b, s32 c) {
     if (a->mUnk_10.mUnk_01 != 0) {
         func_020545e0(a, b, c);
     } else if (a->mUnk_10.mUnk_28 == 0) {
@@ -272,9 +272,9 @@ s32 func_0205459c(UnkStruct_020555a8 *a, s32 b, s32 c) {
     return 1;
 }
 
-void func_02054598(UnkStruct_020555a8 *a) {}
+void func_02054598(MapBg *a) {}
 
-void UnkStruct_020555a8::vfunc_2() {
+void MapBg::vfunc_2() {
     Unk02053f70D b;
     volatile Unk02053f70D c;
     c.mUnk_00 = reg_GX_DISPCNT;
@@ -324,7 +324,7 @@ void UnkStruct_020555a8::vfunc_2() {
     }
 }
 
-void UnkStruct_020555a8::vfunc_3() {
+void MapBg::vfunc_3() {
     mUnk_41 = 1;
     func_0201c970(data_020f18bc, (Unk020b5214B **) mUnk_0c);
     mUnk_0c = 0;
@@ -332,13 +332,13 @@ void UnkStruct_020555a8::vfunc_3() {
     func_02065bc8(p, func_02055b0c(mUnk_46));
 }
 
-void func_020542f8(UnkStruct_020555a8 *a, s32 b, s32 c) {
+void func_020542f8(MapBg *a, s32 b, s32 c) {
     a->mUnk_50 = b;
     a->mUnk_52 = c;
     func_01ffb4f0(a);
 }
 
-void func_020541e0(UnkStruct_020555a8 *a) {
+void func_020541e0(MapBg *a) {
     s32 n = (u32) a->mUnk_10.mUnk_18 >> 1;
     u16 *s = (u16 *) a->mUnk_88;
     u16 *d = (u16 *) a->mUnk_dc;
@@ -371,7 +371,7 @@ void func_020541e0(UnkStruct_020555a8 *a) {
     }
 }
 
-void func_020541b8(UnkStruct_020555a8 *a, u16 b) {
+void func_020541b8(MapBg *a, u16 b) {
     if (a->mUnk_d8 != b) {
         a->mUnk_d8 = b;
         func_020541e0(a);
@@ -379,7 +379,7 @@ void func_020541b8(UnkStruct_020555a8 *a, u16 b) {
     }
 }
 
-void func_02054190(UnkStruct_020555a8 *a, u8 b) {
+void func_02054190(MapBg *a, u8 b) {
     if (a->mUnk_44 != b) {
         a->mUnk_44 = b;
         func_020541e0(a);
@@ -387,7 +387,7 @@ void func_02054190(UnkStruct_020555a8 *a, u8 b) {
     }
 }
 
-s32 func_02054120(UnkStruct_020555a8 *a, Unk02096248F *b) {
+s32 func_02054120(MapBg *a, Unk02096248F *b) {
     s32 i;
     for (i = 0; i < 16; i++) {
         if (func_0205407c_inline(a->mUnk_f8[i].mUnk_34)) {
@@ -400,7 +400,7 @@ s32 func_02054120(UnkStruct_020555a8 *a, Unk02096248F *b) {
     return -1;
 }
 
-s32 func_020540ec(UnkStruct_020555a8 *a, s32 b) {
+s32 func_020540ec(MapBg *a, s32 b) {
     Unk02096248F **t = (Unk02096248F **) a->mUnk_10.mUnk_2c;
     if (t != 0) {
         Unk02096248F *p = t[b];
@@ -411,7 +411,7 @@ s32 func_020540ec(UnkStruct_020555a8 *a, s32 b) {
     return -1;
 }
 
-void func_0205407c(UnkStruct_020555a8 *a, Unk02096248F *b) {
+void func_0205407c(MapBg *a, Unk02096248F *b) {
     s32 i;
     for (i = 0; i < 16; i++) {
         if (!func_0205407c_inline(a->mUnk_f8[i].mUnk_34)) {
@@ -424,7 +424,7 @@ void func_0205407c(UnkStruct_020555a8 *a, Unk02096248F *b) {
     }
 }
 
-void func_02054070(UnkStruct_020555a8 *a, Unk02096248F *b) {
+void func_02054070(MapBg *a, Unk02096248F *b) {
     func_02054120(a, b);
 }
 

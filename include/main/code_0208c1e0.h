@@ -7,9 +7,9 @@
 #include "main/code_02072d54.h"
 #include "main/code_0208eebc.h"
 
-struct Unk020295fc;
+struct Obj;
 class Unk020f4724B;
-class UnkStruct_0209a610;
+class MessageWindow;
 
 extern void *data_020e9db4[];
 extern void *data_020e98a8[];
@@ -21,10 +21,10 @@ extern u8 data_020eb714[];
 extern u8 data_020eb730[];
 extern u8 data_020eb74c[];
 
-class UnkStruct_0208c8b4 : public UnkStruct_02071058 {
+class MenuMiniMapFirst : public MenuBase {
 public:
-    UnkStruct_0208c8b4(s32 *a);
-    virtual ~UnkStruct_0208c8b4();
+    MenuMiniMapFirst(s32 *a);
+    virtual ~MenuMiniMapFirst();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -52,18 +52,18 @@ public:
 
     /* 0042 */ u8 pad_0042[0x802];
     /* 0844 */ void *mUnk_0844;
-    /* 0848 */ Unk0202c330 mUnk_0848;
+    /* 0848 */ Bg mUnk_0848;
     /* 0870 */ UnkStruct_0208eebc mUnk_0870;
     /* 08e0 */ s32 mUnk_08e0;
     /* 08e4 */ u8 mUnk_08e4;
 };
 
-s32 func_0208c744(UnkStruct_0208c8b4 *a, s32 b, s32 c);
+s32 func_0208c744(MenuMiniMapFirst *a, s32 b, s32 c);
 
-class UnkStruct_0208bf1c : public UnkStruct_02071058 {
+class MenuMiniMapBase : public MenuBase {
 public:
-    UnkStruct_0208bf1c(s32 *a);
-    virtual ~UnkStruct_0208bf1c();
+    MenuMiniMapBase(s32 *a);
+    virtual ~MenuMiniMapBase();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -101,18 +101,18 @@ public:
     /* 57ac */ void *mUnk_57ac;
     /* 57b0 */ void *mUnk_57b0;
     /* 57b4 */ void *mUnk_57b4;
-    /* 57b8 */ Unk0202c330 mUnk_57b8;
-    /* 57e0 */ Unk0202c330 mUnk_57e0;
-    /* 5808 */ Unk0202c330 mUnk_5808;
-    /* 5830 */ Unk0202c330 mUnk_5830;
+    /* 57b8 */ Bg mUnk_57b8;
+    /* 57e0 */ Bg mUnk_57e0;
+    /* 5808 */ Bg mUnk_5808;
+    /* 5830 */ Bg mUnk_5830;
     /* 5858 */ void *mUnk_5858;
     /* 585c */ void *mUnk_585c;
-    /* 5860 */ Unk020295fc *mUnk_5860[0x15];
-    /* 58b4 */ Unk020295fc *mUnk_58b4[0x1e];
+    /* 5860 */ Obj *mUnk_5860[0x15];
+    /* 58b4 */ Obj *mUnk_58b4[0x1e];
     /* 592c */ UnkStruct_0208eebc mUnk_592c;
     /* 599c */ s32 mUnk_599c;
     /* 59a0 */ s32 mUnk_59a0;
-    /* 59a4 */ UnkStruct_0209a610 *mUnk_59a4;
+    /* 59a4 */ MessageWindow *mUnk_59a4;
     /* 59a8 */ s32 mUnk_59a8;
     /* 59ac */ s32 mUnk_59ac;
     /* 59b0 */ u8 mUnk_59b0;

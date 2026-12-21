@@ -5,9 +5,9 @@
 #include "main/code_020878ac.h"
 
 class UnkStruct_0201e8d0B;
-class UnkStruct_021033d4;
+class ModeCommu;
 
-UnkStruct_0201e8d0B *func_ov013_020feab8(UnkStruct_021033d4 *a, s32 b, s32 c);
+UnkStruct_0201e8d0B *func_ov013_020feab8(ModeCommu *a, s32 b, s32 c);
 
 class UnkStruct_0208e818B : public UnkStruct_0208e818 {
 public:

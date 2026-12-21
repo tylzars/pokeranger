@@ -160,7 +160,7 @@ void func_020011fc() {
 
 // non-matching: size: the D1 copy is 8 bytes smaller (0x14 vs 0x1c) and the D0 copy 12 bytes smaller (0x1c vs
 // 0x28); both call UnkStruct_02001184 D2 with bl instead of storing the vtable and data_020f1860 inline
-UnkStruct_020011a4::~UnkStruct_020011a4() {}
+GameMainLoop::~GameMainLoop() {}
 
 UnkStruct_02001184::~UnkStruct_02001184() {
     data_020f1860 = 0;

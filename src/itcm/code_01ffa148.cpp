@@ -105,7 +105,7 @@ extern "C" void func_01ffb1d4(UnkStruct_020346f0 *a) {
     }
 }
 
-extern "C" void func_01ffaf24(Unk020295fc *a, s32 b) {
+extern "C" void func_01ffaf24(Obj *a, s32 b) {
     Unk020295fcI *p;
     Unk020295fcL *q;
     Unk020295fcM *r;
@@ -181,7 +181,7 @@ extern "C" void func_01ffaf24(Unk020295fc *a, s32 b) {
 
 // non-matching: size: one add of the base with the index vs two adds; the select at +0x140..+0x160 predicated vs a beq
 // at +0x14c; the counters r4, r2, r5 vs r4, r0, r6; the register holding the +0x30 value r6 vs r5; 16 bytes smaller
-extern "C" void func_01ffabfc(Unk020295fc *a) {
+extern "C" void func_01ffabfc(Obj *a) {
     Unk020295fcL *q, *base;
     u32 q1;
     s32 idx;
@@ -285,7 +285,7 @@ extern "C" void func_01ffabfc(Unk020295fc *a) {
 
 // non-matching: size, frame: the index kept in a register vs held at sp+8; the flag at +0x24 kept in r9 vs stored at
 // sp+0; the multiply by 6 as movne r0 #6 and mlane vs movne r0 #3, mulne and add lsl #1; 4 bytes smaller
-extern "C" void func_01ffa804(Unk020295fc *a) {
+extern "C" void func_01ffa804(Obj *a) {
     Unk020295fcO *q;
     Unk020295fcP *e;
     Unk020f1984B *o;
@@ -492,7 +492,7 @@ extern "C" s32 func_01ffa4f4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s3
 
 // non-matching: size, frame: sub sp #108 vs #132; the str at +0x28 and +0x30 predicated vs one str after and #255; zero
 // stores via r0 at +0x4c vs str r1 at +0x64..; no ldm and stm vs two ldm and stm pairs; 20 bytes larger
-extern "C" void func_01ffa148(Unk02022808 *a, UnkStruct_020346f0 *b) {
+extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
     Vec3 v, w, z, q;
     Vec3 *p;
     Unk02022808B *e, *f;
