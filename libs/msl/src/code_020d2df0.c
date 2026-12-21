@@ -76,13 +76,11 @@ s32 func_020d31f0(FILE *a) {
     return 0;
 }
 
-// non-matching: regs: at +0x80 the pointer load, the array element load and the +0x6c load use r2, r0, r1 where
-// they use r0, r1, r0
 u32 func_020d30c0(const u8 *a, u32 b, u32 c, FILE *d) {
     s32 i;
     Unk020f9f98 *m;
     u32 r;
-
+    s32 e;
     if (d == &data_020f123c) {
         i = 3;
     } else if (d == &data_020f1288) {
@@ -94,12 +92,15 @@ u32 func_020d30c0(const u8 *a, u32 b, u32 c, FILE *d) {
     if (func_020c6d70(&m->mUnk_00) == 0) {
         (&data_020f9f50.mUnk_00)[i] = data_020f699c.mUnk_04B->mId;
         (&data_020f9f74.mUnk_00)[i] = 1;
-    } else if ((&data_020f9f50.mUnk_00)[i] == data_020f699c.mUnk_04B->mId) {
-        (&data_020f9f74.mUnk_00)[i]++;
     } else {
-        func_020c6ea4(&m->mUnk_00);
-        (&data_020f9f50.mUnk_00)[i] = data_020f699c.mUnk_04B->mId;
-        (&data_020f9f74.mUnk_00)[i] = 1;
+        e = (&data_020f9f50.mUnk_00)[i];
+        if (e == data_020f699c.mUnk_04B->mId) {
+            (&data_020f9f74.mUnk_00)[i]++;
+        } else {
+            func_020c6ea4(&m->mUnk_00);
+            (&data_020f9f50.mUnk_00)[i] = data_020f699c.mUnk_04B->mId;
+            (&data_020f9f74.mUnk_00)[i] = 1;
+        }
     }
     r = func_020d2df4(a, b, c, d);
     (&data_020f9f74.mUnk_00)[i]--;

@@ -41,13 +41,39 @@
 
 #pragma thumb on
 
+struct Unk020fa800B {
+    u8 *mUnk_00;
+};
+
+struct Unk020fa800A {
+    Unk020fa800A(u8 *a) : mUnk_00(a) {}
+    ~Unk020fa800A() {
+        func_020b20cc(mUnk_00);
+    }
+    Unk020fa800B func_release() {
+        u8 *p = mUnk_00;
+        mUnk_00 = 0;
+        Unk020fa800B r;
+        r.mUnk_00 = p;
+        return r;
+    }
+
+    u8 *mUnk_00;
+};
+
+static inline void func_020fa800_inline(UnkStruct_020fa734 *t, Unk020fa800B a) {
+    u8 *b = a.mUnk_00;
+    u8 *o = t->mUnk_40;
+    if (o != a.mUnk_00) {
+        func_020b20cc(o);
+        t->mUnk_40 = b;
+    }
+}
+
 static inline s32 func_ov006_020fa800_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: size, frame: sub sp #388 vs #404, 12 bytes smaller; no stack words vs three stored to sp+20/+24/+28
-// before the compare against the +0x40 member and reloaded after it; no spills vs the +0x40 member and the loop index
-// spilled to sp+8/+12; later locals at sp offsets N vs N+12; ldrh/ands of reg_GX_POWCNT in r1/r0 vs r2/r0
 UnkStruct_020fa734::UnkStruct_020fa734() {
     s32 i;
     mUnk_34 = 0;
@@ -55,7 +81,7 @@ UnkStruct_020fa734::UnkStruct_020fa734() {
     mUnk_40 = 0;
     data_ov006_020faee0 = this;
     data_ov006_020faee4 = 0;
-    reg_GX_POWCNT &= 0xffff7fff;
+    reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     func_0201ef40(&(Unk0201f034 &) *this);
     func_0201f114(&(Unk0201f034 &) *this, 2);
     func_0201f074(&(Unk0201f034 &) *this, 4);
@@ -82,6 +108,8 @@ UnkStruct_020fa734::UnkStruct_020fa734() {
     }
     UnkStruct_020b0a74 u(0x800);
     u16 *p = (u16 *) func_020b090c(&u, 0xd00006, 0xd0);
+    FSFile f1;
+    FSFile f2;
     Unk020f4fd0 l;
     Unk02096248 s;
     func_020965e8(&s, 0, 0);
@@ -127,12 +155,10 @@ UnkStruct_020fa734::UnkStruct_020fa734() {
             mUnk_3c++;
         }
     }
-    u8 *m = (u8 *) func_020b20e8(mUnk_3c * 0xc00);
-    if (mUnk_40 != m) {
-        func_020b20cc(mUnk_40);
-        mUnk_40 = m;
+    {
+        Unk020fa800A m((u8 *) func_020b20e8(mUnk_3c * 0xc00));
+        func_020fa800_inline(this, m.func_release());
     }
-    func_020b20cc(0);
     s32 z = 0;
     for (s32 j = 0; (u32) j < (u32) mUnk_3c; j++) {
         func_02096610(&s, 0x20, 3, (u32 *) (mUnk_40 + j * 0xc00));
@@ -163,7 +189,6 @@ UnkStruct_020fa734::UnkStruct_020fa734() {
         t++;
         i++;
     }
-    FSFile f1;
     func_020b46d8(&f1, data_ov006_020fae9c);
     u8 *buf = (u8 *) func_020b20e8(((func_020b4554(&f1) >> 2) + 1) << 2);
     func_020b44a0(&f1, buf, 0);
@@ -172,7 +197,6 @@ UnkStruct_020fa734::UnkStruct_020fa734() {
     GX_LoadTex(buf, 0, func_020b4554(&f1));
     GX_EndLoadTex();
     func_020b20cc(buf);
-    FSFile f2;
     func_020b46d8(&f2, data_ov006_020faeb4);
     buf = (u8 *) func_020b20e8(((func_020b4554(&f2) >> 2) + 1) << 2);
     func_020b44a0(&f2, buf, 0);

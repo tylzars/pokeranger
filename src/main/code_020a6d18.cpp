@@ -269,9 +269,9 @@ void func_020a7268(UnkStruct_020a7828 *a) {
     }
 }
 
-// non-matching: size, frame: 12 bytes larger; each compare reloads the field of the block at sp+4 into r7 and the
-// table field into r6 (ldrh r7, [r3, #8] / ldrh r6, [r1, #8] / cmp r7, r6) where the values stay in r5, r2, r3, r7
-// across the loop
+// non-matching: size, frame: each compare reloads the block field (ldrh r7, [r3, #8] / ldrh r6, [r1, #8] /
+// cmp r7, r6) vs the values held in r5, r2, r3, r7 across the loop; the 16-byte copy as ldrh, strh, ldr, str pairs
+// vs two ldmia/stmia pairs; 12 bytes larger; 42 words differ (first +0x4)
 void func_020a71a4(UnkStruct_020a7828 *a, u16 b, u16 c, s32 d, s32 e, s32 f) {
     Unk020a7828H h;
     Unk020a7828H *g = &h;
@@ -282,9 +282,11 @@ void func_020a71a4(UnkStruct_020a7828 *a, u16 b, u16 c, s32 d, s32 e, s32 f) {
     g->mUnk_08.mUnk_04 = d;
     g->mUnk_08.mUnk_08 = e;
     g->mUnk_08.mUnk_0c = f;
+    u16 j = g->mUnk_08.mUnk_00;
+    u16 k = g->mUnk_08.mUnk_02;
     for (i = 0; i < 16; i++) {
         Unk020a7828H *q = &a->mUnk_42c[i];
-        if (q->mUnk_00 == 1 && g->mUnk_08.mUnk_00 == q->mUnk_08.mUnk_00 && g->mUnk_08.mUnk_02 == q->mUnk_08.mUnk_02 &&
+        if (q->mUnk_00 == 1 && j == q->mUnk_08.mUnk_00 && k == q->mUnk_08.mUnk_02 &&
             g->mUnk_08.mUnk_04 == q->mUnk_08.mUnk_04 && g->mUnk_08.mUnk_08 == q->mUnk_08.mUnk_08 &&
             f == q->mUnk_08.mUnk_0c) {
             return;

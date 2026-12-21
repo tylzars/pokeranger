@@ -193,9 +193,6 @@ void func_02026864(Unk02022808K *a, s32 b, s32 c) {
     }
 }
 
-// non-matching: size: the value loaded for the +0x4dcc half is in lr and its pointer in r7 vs r7 and lr; the
-// fields at +0x4dc8 and +0x4dca are reached through add r2, r1, #19712 and an offset vs a pool constant plus the index
-// shifted by 4; size 0x24c vs 0x25c, 37 words apart
 s32 func_02026608(Unk02022808 *a, s32 b, s16 c, s16 d, s16 e, s16 f, u8 g) {
     s32 i;
     for (i = a->mUnk_4dbc; i < 128; i++) {
@@ -257,8 +254,8 @@ s32 func_02026608(Unk02022808 *a, s32 b, s16 c, s16 d, s16 e, s16 f, u8 g) {
             break;
         case 10:
         case 11:
-            a->mUnk_4dc0[i].mUnk_08 = a->mUnk_4dc0[i].mUnk_08 + e * func_020b2bd4(&data_020f44bc->mUnk_04, 8);
-            a->mUnk_4dc0[i].mUnk_0a = a->mUnk_4dc0[i].mUnk_0a + f * func_020b2bd4(&data_020f44bc->mUnk_04, 8);
+            a->mUnk_4dc0[i].mUnk_08 += e * func_020b2bd4(&data_020f44bc->mUnk_04, 8);
+            a->mUnk_4dc0[i].mUnk_0a += f * func_020b2bd4(&data_020f44bc->mUnk_04, 8);
             a->mUnk_4dc0[i].mUnk_06 = func_020b2bfc(&data_020f44bc->mUnk_04);
             a->mUnk_4dc0[i].mUnk_02 = func_020b2bd4(&data_020f44bc->mUnk_04, 128) + 256;
             if (b == 10) {

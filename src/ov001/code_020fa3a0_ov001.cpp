@@ -72,7 +72,7 @@ inline UnkStruct_020fa9d4::UnkStruct_020fa9d4() : mUnk_04(0) {
     func_02020294(data_020f18c8, 30);
 }
 
-void func_ov001_020facc4(s32 a, s32 b) {
+void func_ov001_020facc4(s32 a, s16 b) {
     s32 c;
     s32 *p;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;

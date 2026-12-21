@@ -124,9 +124,8 @@ s32 UnkStruct_020fb9a8::func_v9(s32 a, s32 b) {
     return -1;
 }
 
-// non-matching: size, frame: the frame is 12 bytes where it is 20; the product of the second parameter with 12, the sum
-// with it and the first of the two values at +0x34/+0x38 are kept in registers (r7, r4) instead of the stack slots at
-// sp+12, sp+8 and sp+16; this is in r5 and the second parameter in r6 where they are r4 and r7; 24 bytes smaller
+// non-matching: regs, order: lsls by 24 and asrs by 22 at +0x5c vs lsls by 2; the reload of the pointer and the adds
+// #28 before the strb at +0x8a vs after; 19 words differ (first +0x5c)
 void UnkStruct_020fb9a8::func_ov000_020fac28(s32 a, s32 b) {
     Unk020fa3a0B *p = data_ov000_02101104[mUnk_700a];
     u16 c;
@@ -137,6 +136,7 @@ void UnkStruct_020fb9a8::func_ov000_020fac28(s32 a, s32 b) {
     s8 *t;
     s8 *u;
     s32 n;
+    Unk02097f4c *f;
     if (mUnk_7010 >= 0x57e40) {
         d = 99;
         e = 59;
@@ -145,7 +145,7 @@ void UnkStruct_020fb9a8::func_ov000_020fac28(s32 a, s32 b) {
         d = c / 60;
         e = c % 60;
     }
-    q = &mUnk_184c[a];
+    q = &mUnk_184c[(s8) a];
     r = *q;
     if (r != 0) {
         n = a * 12;
@@ -155,10 +155,11 @@ void UnkStruct_020fb9a8::func_ov000_020fac28(s32 a, s32 b) {
             r->mUnk_1c.mUnk_20 = (u32) &mUnk_7018;
             (*q)->mUnk_1c.mUnk_18 = d;
             (*q)->mUnk_1c.mUnk_1c = e;
-            (*q)->mUnk_1c.mUnk_00 = 0;
-            (*q)->mUnk_1c.mUnk_04 = 2;
-            (*q)->mUnk_57 = 1;
-            (*q)->mUnk_58 = 1;
+            f = &(*q)->mUnk_1c;
+            f->mUnk_00 = 0;
+            f->mUnk_04 = 2;
+            r->mUnk_57 = 1;
+            r->mUnk_58 = 1;
         } else {
             r->mUnk_57 = 1;
             r->mUnk_58 = 0;

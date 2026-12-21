@@ -13,7 +13,7 @@ extern u8 data_ov001_020fede4[];
 extern u8 data_ov001_020fedfc[];
 extern u8 data_ov001_020fee14[];
 
-void func_ov001_020facc4(s32 a, s32 b);
+void func_ov001_020facc4(s32 a, s16 b);
 void func_ov001_020fac00(UnkStruct_020fb6cc *a);
 
 struct Unk020fab80B {

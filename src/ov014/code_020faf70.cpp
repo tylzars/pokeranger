@@ -238,8 +238,8 @@ void UnkStruct_020fc498::func_ov014_020fb344(u16 *a) {
                   mUnk_449c.mUnk_08);
 }
 
-// non-matching: frame, sched: the value at +0xa8 at sp #12 vs #16 (also +0xde); the pointer at +0x206 at sp #16 vs #12
-// (also +0x21a to +0x23e); the add at +0x1bc: before the ldr vs after it; 9 words differ (first +0xa8)
+// non-matching: frame: the value at +0xa8 at sp #12 vs #16 (also +0xde); the pointer at +0x206 at sp #16 vs #12 (also
+// +0x21a to +0x23e); 8 words differ (first +0xa8)
 void UnkStruct_020fc498::func_ov014_020fb494(u16 *a) {
     u16 *v1;
     s32 v2;
@@ -254,8 +254,8 @@ void UnkStruct_020fc498::func_ov014_020fb494(u16 *a) {
         if (n == 19 || a[v3] == 10 || a[v3] == 0) {
             v1[n] = 0;
             func_020fb494_inline(this, v1, v2);
-            v2++;
             n = 0;
+            v2++;
             if (a[v3] == 10) {
                 v3++;
             }

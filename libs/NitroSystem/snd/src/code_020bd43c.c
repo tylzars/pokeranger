@@ -22,17 +22,16 @@ void func_020bd43c(NNSSndStrm *stream) {
     SND_WaitForCommandProc(tag);
 }
 
-// non-matching: regs: the mul and the loop counter use ip and lr swapped
 void func_020bd490(NNSSndStrm *stream, s32 status) {
     s32 i;
     u32 len;
     u32 offset;
-
     len = _u32_div_f(stream->mChBufLen, stream->mInterval);
     offset = len * stream->mCurBuffer;
-    for (i = 0; i < stream->mNumChannels; i++) {
+    for (i = 0; (i = (s32) i) < stream->mNumChannels; i = i + 1u) {
         data_020f5940[i] = (u8 *) sStrmChannel[stream->mChannelNo[i]].mBuffer + offset;
     }
+
     stream->mCallback(status, stream->mNumChannels, data_020f5940, len, stream->mFormat, stream->mCallbackArg);
     stream->mCurBuffer++;
     if (stream->mCurBuffer >= stream->mInterval) {

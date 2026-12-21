@@ -11,12 +11,12 @@ void func_02021cac() {
     reg_G3_MTX_POP = 1;
 }
 
-void func_02021c70(Unk02022808 *a) {
-    if (a->mUnk_0004.func_v0() == 0) {
+void Unk02022808::func_02021c70() {
+    if (mUnk_0004.func_v0() == 0) {
         return;
     }
-    func_0202173c(a);
-    a->mUnk_0004.func_v1();
+    func_0202173c(this);
+    mUnk_0004.func_v1();
 }
 
 void func_02021c6c() {}
@@ -52,10 +52,6 @@ void func_02021b40(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
     }
 }
 
-// non-matching: frame, regs, order: sub r7, r7, #524288 at +0x60 vs sub r9, r7, #524288 at +0x58; lsl r3, r3, #16 at
-// +0x78 vs the same before the ldr r4, [r1, #16]; str sl, [sp, #24] at +0xb0 vs str r9, [sp, #24] at +0x8c; ldr r4,
-// [pc] at +0xd0 vs ldr r3, [pc]; mla of the element address before the store to reg_G3_POLYGON_ATTR vs after it; 53
-// words differ (first +0x58)
 void func_020218ac(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
     s32 f = 0xf800;
     s32 g;
@@ -64,19 +60,19 @@ void func_020218ac(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
     s32 j;
     s32 k;
     s32 l;
+    Unk02022808D *s;
     if (e != 0) {
         if (a->mUnk_e1f8 != 3 && a->mUnk_e1f8 != 6) {
-            f = (((a->mUnk_e2b4 >> 12) & 15) << 12) - 0x800;
+            f = ((a->mUnk_e2b4 >> 12 & 15) << 12) - 0x800;
         }
         a->mUnk_e2b4 = a->mUnk_e2b4 - 0x1000;
     }
     h = ((b->mUnk_04.mUnk_00 - 0x80000) << 9) >> 16;
-    i = ((b->mUnk_04.mUnk_04 - 0x60000) << 9) >> 16;
-    j = ((b->mUnk_04.mUnk_08 - 0x80000) << 9) >> 16;
+    i = (s16) (b->mUnk_04.mUnk_04 - 0x60000 >> 7);
+    j = (s16) (b->mUnk_04.mUnk_08 - 0x80000 >> 7);
     k = ((b->mUnk_04.mUnk_0c - 0x60000) << 9) >> 16;
     g = 4;
     for (l = 1; l <= c; l++) {
-        Unk02022808B *p = &b[l];
         s32 m;
         s32 n;
         s32 o;
@@ -87,12 +83,14 @@ void func_020218ac(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
         if (f > 0x20000) {
             f -= 0x20000;
         }
-        m = ((p->mUnk_04.mUnk_00 - 0x80000) << 9) >> 16;
-        n = ((p->mUnk_04.mUnk_04 - 0x60000) << 9) >> 16;
-        o = ((p->mUnk_04.mUnk_08 - 0x80000) << 9) >> 16;
-        q = ((p->mUnk_04.mUnk_0c - 0x60000) << 9) >> 16;
+        s = (Unk02022808D *) (&b[l].mUnk_04);
+        m = s->mUnk_00 - 0x80000 >> 7;
+        m = (s16) m;
+        n = b[l].mUnk_04.mUnk_04 - 0x60000 << 9 >> 16;
+        o = (s16) (b[l].mUnk_04.mUnk_08 - 0x80000 >> 7);
+        q = b[l].mUnk_04.mUnk_0c - 0x60000 << 9 >> 16;
         r = f;
-        f += p->mUnk_14;
+        f += b[l].mUnk_14;
         t = (u16) ((r << 8) >> 16);
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = 0xfff8 | (t << 16);

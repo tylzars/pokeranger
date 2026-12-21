@@ -54,7 +54,8 @@ static inline Unk020194b0 *func_0204ac68_inline(s16 a) {
     return data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a];
 }
 
-// non-matching: size: 4 bytes smaller, 225 words differ (first +0xe4); loop locals in other registers
+// non-matching: regs, order: the loop locals in r7/r8/r9 vs r9/r7/r8 (+0x1750 to +0x201c); 52 words differ (first
+// +0x1068)
 int UnkStruct_02049e1c::func_0204ac68() {
     s32 a;
     s32 b;
@@ -720,7 +721,7 @@ int UnkStruct_02049e1c::func_0204ac68() {
                 }
                 for (s32 i = 0; i < mUnk_1cb8; i++) {
                     if (mUnk_1cbc[i].mUnk_00 != 0) {
-                        if ((mUnk_1cbc[i].mUnk_00->mUnk_418 & 0x3e0) != 0) {
+                        if ((*(const u32 *) &mUnk_1cbc[i].mUnk_00->mUnk_418 & 0x3e0) != 0) {
                             mUnk_1cbc[i].mUnk_00->mUnk_418 &= ~0x200;
                             mUnk_1cbc[i].mUnk_00->vfunc_28();
                             mUnk_1cbc[i].mUnk_14 = 0;

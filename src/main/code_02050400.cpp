@@ -145,8 +145,6 @@ s32 UnkStruct_020519cc::func_020510f8() {
     return mUnk_036c.mUnk_04;
 }
 
-// non-matching: size: in each of the three blocks the bl to func_020b11c4 follows the bl to func_020b11e8 directly and
-// the and/asr/mul rows come after it; 16 bytes smaller
 s32 UnkStruct_020519cc::vfunc_2() {
     if (mUnk_1a3c != 0) {
         if (mUnk_1a50[0].mUnk_00 != 0) {
@@ -183,33 +181,39 @@ s32 UnkStruct_020519cc::vfunc_2() {
     s32 n;
     s32 o;
     func_020b11e8((f & 31) * (g & 31), 31);
-    h = ((f & 0x3e0) >> 5) * ((g & 0x3e0) >> 5);
+    h = (f & 0x3e0) >> 5;
+    h *= (g & 0x3e0) >> 5;
     m = func_020b11c4();
     func_020b11e8(h, 31);
-    i = ((f & 0x7c00) >> 10) * ((g & 0x7c00) >> 10);
+    i = (f & 0x7c00) >> 10;
+    i *= (g & 0x7c00) >> 10;
     n = func_020b11c4();
     o = FX_DivS32(i, 31);
-    f = m | (n << 5) | (o << 10);
+    u16 f2 = m | (n << 5) | (o << 10);
     func_01ff90a0(&mUnk_1a7c[2]);
     if (mUnk_1a7c[2].mUnk_0c == 0) {
         mUnk_1a30 = mUnk_1a2f;
     }
     g = mUnk_1a7c[2].mUnk_00;
-    func_020b11e8((f & 31) * (g & 31), 31);
-    h = ((f & 0x3e0) >> 5) * ((g & 0x3e0) >> 5);
+    func_020b11e8((f2 & 31) * (g & 31), 31);
+    h = (f2 & 0x3e0) >> 5;
+    h *= (g & 0x3e0) >> 5;
     m = func_020b11c4();
     func_020b11e8(h, 31);
-    i = ((f & 0x7c00) >> 10) * ((g & 0x7c00) >> 10);
+    i = (f2 & 0x7c00) >> 10;
+    i *= (g & 0x7c00) >> 10;
     n = func_020b11c4();
     o = FX_DivS32(i, 31);
     func_01ff90a0(&mUnk_1a7c[3]);
     f = m | (n << 5) | (o << 10);
     g = mUnk_1a7c[3].mUnk_00;
     func_020b11e8((f & 31) * (g & 31), 31);
-    h = ((f & 0x3e0) >> 5) * ((g & 0x3e0) >> 5);
+    h = (f & 0x3e0) >> 5;
+    h *= (g & 0x3e0) >> 5;
     m = func_020b11c4();
     func_020b11e8(h, 31);
-    i = ((f & 0x7c00) >> 10) * ((g & 0x7c00) >> 10);
+    i = (f & 0x7c00) >> 10;
+    i *= (g & 0x7c00) >> 10;
     n = func_020b11c4();
     o = FX_DivS32(i, 31);
     u16 c = m | (n << 5) | (o << 10);
@@ -316,34 +320,31 @@ void UnkStruct_020519cc::func_02050a8c() {
     }
 }
 
-// non-matching: pool, order: the pool loads and the orr with lsl #16 sit at +0x4c to +0xb8 after the stores to the
-// matrix registers vs the orr right after the fourth store with the pool loads between the stores; 21 words differ
-// (first +0x4c)
 s32 UnkStruct_020519cc::func_02050970() {
     s32 b = mUnk_1a7c[4].mUnk_06;
-    if (b <= 0) {
-        return 0;
+    if (b > 0) {
+        u32 d = 0x160000c0 | (b << 16);
+        u16 c = mUnk_1a7c[4].mUnk_00;
+        reg_G3_VIEWPORT = 0xbfff0000;
+        reg_G3_MTX_MODE = 0;
+        reg_G3_MTX_IDENTITY = 0;
+        reg_G3_MTX_STORE = 0;
+        reg_G3_MTX_PUSH = 0;
+        reg_G3_MTX_MODE = 2;
+        reg_G3_MTX_IDENTITY = 0;
+        reg_G3_COLOR = c;
+        reg_G3_POLYGON_ATTR = d;
+        reg_G3_TEXIMAGE_PARAM = 0x20000000;
+        reg_G3_BEGIN_VTXS = 1;
+        reg_G3_VTX_16 = 0x1000f000;
+        reg_G3_VTX_16 = 0xf00a;
+        reg_G3_VTX_XY = 0x10001000;
+        reg_G3_VTX_XY = 0xf0001000;
+        reg_G3_VTX_XY = 0xf000f000;
+        reg_G3_END_VTXS = 0;
+        return 1;
     }
-    u32 d = 0x160000c0 | (b << 16);
-    u16 c = mUnk_1a7c[4].mUnk_00;
-    reg_G3_VIEWPORT = 0xbfff0000;
-    reg_G3_MTX_MODE = 0;
-    reg_G3_MTX_IDENTITY = 0;
-    reg_G3_MTX_STORE = 0;
-    reg_G3_MTX_PUSH = 0;
-    reg_G3_MTX_MODE = 2;
-    reg_G3_MTX_IDENTITY = 0;
-    reg_G3_COLOR = c;
-    reg_G3_POLYGON_ATTR = d;
-    reg_G3_TEXIMAGE_PARAM = 0x20000000;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_VTX_16 = 0x1000f000;
-    reg_G3_VTX_16 = 0xf00a;
-    reg_G3_VTX_XY = 0x10001000;
-    reg_G3_VTX_XY = 0xf0001000;
-    reg_G3_VTX_XY = 0xf000f000;
-    reg_G3_END_VTXS = 0;
-    return 1;
+    return 0;
 }
 
 void UnkStruct_020519cc::func_0205094c(s32 a, s32 b) {

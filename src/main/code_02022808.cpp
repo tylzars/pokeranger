@@ -11,9 +11,8 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: sub sp, #92 vs #100; the 16-byte member copy in the j loop is four ldr/str pairs vs
-// ldm/stm; no store of the loaded halfword to [sp, #88] at +0x40 vs one; size 0x7d0 vs 0x790; 251 words differ (first
-// +0x4)
+// non-matching: size, frame: sub sp, #116 vs #100; the loaded halfword stored to [sp, #28] at +0x40 vs [sp, #88];
+// size 0x7a8 vs 0x790; 201 words differ (first +0x4)
 void func_02022808(Unk02022808 *a) {
     s32 n = a->mUnk_1000;
     if (n >= 2) {
@@ -55,10 +54,7 @@ void func_02022808(Unk02022808 *a) {
                 func_02026570(a);
                 while (j <= a->mUnk_1000) {
                     Unk02022808B *e = &a->mUnk_1014[a->mUnk_4c78][c];
-                    e->mUnk_00 = a->mUnk_0400[j].mUnk_00;
-                    e->mUnk_02 = a->mUnk_0400[j].mUnk_02;
-                    e->mUnk_04 = a->mUnk_0400[j].mUnk_04;
-                    e->mUnk_14 = a->mUnk_0400[j].mUnk_14;
+                    *e = a->mUnk_0400[j];
                     j++;
                     c++;
                     s1 += (s16) a->mUnk_0400[j - 1].mUnk_00;
@@ -76,10 +72,7 @@ void func_02022808(Unk02022808 *a) {
                 for (m = 0; m <= k; m++) {
                     func_01ff9f88(a, a->mUnk_1014[a->mUnk_4c78], m, 0x4000);
                 }
-                a->mUnk_1014[a->mUnk_4c78][k].mUnk_00 = a->mUnk_1014[a->mUnk_4c78][0].mUnk_00;
-                a->mUnk_1014[a->mUnk_4c78][k].mUnk_02 = a->mUnk_1014[a->mUnk_4c78][0].mUnk_02;
-                a->mUnk_1014[a->mUnk_4c78][k].mUnk_04 = a->mUnk_1014[a->mUnk_4c78][0].mUnk_04;
-                a->mUnk_1014[a->mUnk_4c78][k].mUnk_14 = a->mUnk_1014[a->mUnk_4c78][0].mUnk_14;
+                a->mUnk_1014[a->mUnk_4c78][k] = a->mUnk_1014[a->mUnk_4c78][0];
                 t = 0;
                 a->mUnk_1014[a->mUnk_4c78][0].mUnk_14 = 0;
                 for (m = 1; m <= k; m++) {

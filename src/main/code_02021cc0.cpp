@@ -44,8 +44,8 @@ void func_02022078(Unk02022808 *a) {
     }
     if (a->mUnk_4c82 != 0) {
         func_020222a8(a);
-        a->mUnk_dd54 = -100;
-        a->mUnk_dd50 = a->mUnk_dd54;
+        a->mUnk_dd50.y = -100;
+        a->mUnk_dd50.x = a->mUnk_dd50.y;
     }
     a->mUnk_4c94 = 0;
     r = func_020209b0(a);
@@ -145,26 +145,26 @@ void func_02021e14(Unk02022808 *a) {
     }
 }
 
-void func_02021cc0(Unk02022808 *a) {
+void Unk02022808::func_02021cc0() {
     func_02021c6c();
-    if (a->mUnk_0004.func_v0() == 0) {
+    if (mUnk_0004.func_v0() == 0) {
         return;
     }
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    func_02028228(&a->mUnk_5b48);
-    s32 t = func_020669bc(&a->mUnk_55cc);
+    func_02028228(&mUnk_5b48);
+    s32 t = func_020669bc(&mUnk_55cc);
     if (t != 0) {
-        reg_G3_POLYGON_ATTR = (func_020669c4(&a->mUnk_55cc) << 24) | 0xc0 | ((t & 0xff) << 16);
-        a->mUnk_55cc.vfunc_0c();
+        reg_G3_POLYGON_ATTR = (func_020669c4(&mUnk_55cc) << 24) | 0xc0 | ((t & 0xff) << 16);
+        mUnk_55cc.vfunc_0c();
     }
-    s32 u = func_020669bc(&a->mUnk_5888);
+    s32 u = func_020669bc(&mUnk_5888);
     if (u != 0) {
-        reg_G3_POLYGON_ATTR = (func_020669c4(&a->mUnk_5888) << 24) | 0xc0 | ((u & 0xff) << 16);
-        a->mUnk_5888.vfunc_0c();
+        reg_G3_POLYGON_ATTR = (func_020669c4(&mUnk_5888) << 24) | 0xc0 | ((u & 0xff) << 16);
+        mUnk_5888.vfunc_0c();
     }
-    func_02021830(a);
-    func_02026864(a->mUnk_4dc0, 0x80, a->mUnk_e2b8);
-    a->mUnk_0004.func_v1();
+    func_02021830(this);
+    func_02026864(mUnk_4dc0, 0x80, mUnk_e2b8);
+    mUnk_0004.func_v1();
 }

@@ -216,12 +216,13 @@ void func_ov002_020ffd24(Unk020fb90c *a, Unk02092d04E *b, u8 c) {
     a->mUnk_11 = c;
 }
 
-// non-matching: pool, regs, order: 24 words differ; ldr r1, [pc] at +0x1e vs adds r1, r5, r7; ldr r0, [pc] at +0x2c vs
-// ldr r0, [r6, r7]; pool words at +0x108 and +0x110 in the order 0x1f2, 0x228 vs 0x228, 0x1f2
+// non-matching: regs, order: the two row pointers of the copy loop in r2, r1 vs r1, r0; the pool offset loads in r0 vs
+// r2; the word loads in r3, r0 vs r3, r1; the muls at +0x54 vs +0x56; 11 words differ (first +0x50)
 s32 func_ov002_020ffbe8(Unk020fb90c *a) {
     s32 i;
     s32 j;
     UnkStruct_02007bc4 *t = 0;
+    Unk02003260A *d;
     for (i = 0; i < a->mUnk_1f2; i++) {
         if (a->mUnk_21c[i].mUnk_09 != 0) {
             UnkStruct_02007bc4 *x;
@@ -241,8 +242,9 @@ s32 func_ov002_020ffbe8(Unk020fb90c *a) {
                 a->mUnk_21c[j].mUnk_04 = a->mUnk_21c[j + 1].mUnk_04;
                 a->mUnk_21c[j].mUnk_08 = a->mUnk_21c[j + 1].mUnk_08;
                 a->mUnk_21c[j].mUnk_09 = a->mUnk_21c[j + 1].mUnk_09;
-                a->mUnk_21c[j].mUnk_0c.mUnk_00 = a->mUnk_21c[j + 1].mUnk_0c.mUnk_00;
+                d = a->mUnk_21c[j + 1].mUnk_0c.mUnk_00;
                 a->mUnk_21c[j].mUnk_0c.mUnk_04 = a->mUnk_21c[j + 1].mUnk_0c.mUnk_04;
+                a->mUnk_21c[j].mUnk_0c.mUnk_00 = d;
             }
             i--;
         }

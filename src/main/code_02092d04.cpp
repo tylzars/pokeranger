@@ -57,7 +57,7 @@ void Unk02092d04::vfunc_43() {
         func_02095264(&mUnk_520, this, r4);
     }
     if (mUnk_4f8 != 0) {
-        func_020452a0();
+        func_020452a0(mUnk_4f8);
     }
     func_02093a2c(this);
     if (r4 != 0) {

@@ -29,9 +29,9 @@ static inline s32 func_0200d250_inline(s32 a, s32 b, s32 c, s32 d) {
     return r;
 }
 
-// non-matching: size: each 0/1 result after a compare pair is movgt/movlt with a branch, the product constant loaded
-// before the subtract, a in r5 and the zero in r4 vs a separate mov block per result, the constant loaded after the
-// multiply by 127, a in r4 and the zero in r5; 0x8a4 bytes vs 0x8fc bytes, 244 words differ (first +0xc)
+// non-matching: size, frame: each 0/1 result after a compare pair is movgt/movlt with a branch, a in r5 and the zero in
+// r7 vs a separate mov block per result, a in r4 and the zero in r5; product in r2 and the pool word in r0 vs r0 and
+// r2; 0x8ac bytes vs 0x8fc bytes, 242 words differ (first +0xc)
 void func_0200d250(UnkStruct_02007bc4 *a) {
     Unk02040018F u = func_020567c4(&a->mUnk_2f8, a->vfunc_130());
     s32 b = u.mUnk_00 - 128;
@@ -51,7 +51,8 @@ void func_0200d250(UnkStruct_02007bc4 *a) {
     } else if (b > 200) {
         d = 0;
     } else {
-        d = ((b - 200) * 127 * 10000) / -1200000;
+        b = (b - 200) * 127;
+        d = b * 10000 / -1200000;
     }
     s32 i;
     for (i = 0; i < 2; i++) {

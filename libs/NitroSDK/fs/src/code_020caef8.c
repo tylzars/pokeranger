@@ -69,34 +69,33 @@ u32 func_020cb1d0(FSArchive *a, u8 *b, u32 c, u32 d, u32 e, u32 g, FS_ARCHIVE_RE
     return 1;
 }
 
-// non-matching: regs, order: the rounded sum: r4 vs r5; the rounded pointer: r5 vs r4; 14 words differ (first +0x24)
 u32 func_020cb0a4(FSArchive *a, u32 b, u32 c) {
-    u32 f[17];
-    u8 *e;
+    FSFile f;
     u32 d;
-
-    d = a->mFatSize + a->mFntSize + 0x20;
-    d = (d + 0x1f) & ~0x1f;
+    u32 g;
+    d = (u32) (a->mFatSize + a->mFntSize + 0x20);
+    g = (d + 0x1f) & ~0x1f;
+    d = g;
     if (d <= c) {
-        e = (u8 *) ((b + 0x1f) & ~0x1f);
-        func_020cbe2c((FSFile *) f);
-        if (func_020cbba8((FSFile *) f, a, a->mFat, a->mFat + a->mFatSize, -1) != 0) {
-            if (func_020cb968((FSFile *) f, e, a->mFatSize) < 0) {
+        u8 *e = (u8 *) ((b + 0x1f) & ~0x1f);
+        func_020cbe2c(&f);
+        if (func_020cbba8(&f, a, a->mFat, a->mFat + a->mFatSize, -1) != 0) {
+            if (func_020cb968(&f, e, a->mFatSize) < 0) {
                 MI_CpuFill8(e, 0, a->mFatSize);
             }
-            FS_CloseFile((FSFile *) f);
+            FS_CloseFile(&f);
         }
         a->mFat = (u32) e;
         e += a->mFatSize;
-        if (func_020cbba8((FSFile *) f, a, a->mFnt, a->mFnt + a->mFntSize, -1) != 0) {
-            if (func_020cb968((FSFile *) f, e, a->mFntSize) < 0) {
+        if (func_020cbba8(&f, a, a->mFnt, a->mFnt + a->mFntSize, -1) != 0) {
+            if (func_020cb968(&f, e, a->mFntSize) < 0) {
                 MI_CpuFill8(e, 0, a->mFntSize);
             }
-            FS_CloseFile((FSFile *) f);
+            FS_CloseFile(&f);
         }
         a->mFnt = (u32) e;
-        a->mTable = func_020cb820;
         a->mLoadMem = b;
+        a->mTable = func_020cb820;
         a->mFlag |= 4;
     }
     return d;

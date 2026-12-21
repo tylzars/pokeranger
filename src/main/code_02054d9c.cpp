@@ -76,9 +76,6 @@ s32 func_020552dc(UnkStruct_020555a8 *a) {
     return 0;
 }
 
-// non-matching: regs: the pointer loaded at +0x14c: lr vs ip; the mov at +0x188: ip vs lr; the add at +0x1ac: ip vs lr;
-// the cmp at +0x1b4: ip vs lr; the lsl and add at +0x1bc and +0x1c0: ip vs lr; the ldrsh at +0x198, +0x1c4 and +0x1cc:
-// [lr] vs [ip]
 s32 func_02055080(UnkStruct_020555a8 *a, s32 b) {
     void (*f)(s32, s32, s32);
     s32 m = a->mUnk_46;
@@ -89,6 +86,8 @@ s32 func_02055080(UnkStruct_020555a8 *a, s32 b) {
     s32 p;
     s32 q;
     s32 r;
+    s32 c;
+    s32 d;
     if (m == 2) {
         f = func_02055050;
     } else if (m == 3) {
@@ -125,19 +124,19 @@ s32 func_02055080(UnkStruct_020555a8 *a, s32 b) {
             f(x, y, z);
         }
     } else {
-        for (i = 0; i < n; i++) {
-            if (((s16 *) a->mUnk_7c)[i] != -1 && ((s16 *) a->mUnk_78)[i] != ((s16 *) a->mUnk_7c)[i]) {
-                s32 x = a->mUnk_10.mUnk_08 + o * ((s16 *) a->mUnk_7c)[i];
-                s32 y = r + 64 + i * o;
+        for (c = 0; c < n; c++) {
+            if (((s16 *) a->mUnk_7c)[c] != -1 && ((s16 *) a->mUnk_78)[c] != ((s16 *) a->mUnk_7c)[c]) {
+                s32 x = a->mUnk_10.mUnk_08 + o * ((s16 *) a->mUnk_7c)[c];
+                s32 y = r + 64 + c * o;
                 s32 z = o;
-                j = i;
-                while (j < n - 1 && ((s16 *) a->mUnk_7c)[j] + 1 == ((s16 *) a->mUnk_7c)[j + 1]) {
-                    if (((s16 *) a->mUnk_78)[i] == ((s16 *) a->mUnk_7c)[i]) {
+                d = c;
+                while (d < n - 1 && ((s16 *) a->mUnk_7c)[d] + 1 == ((s16 *) a->mUnk_7c)[d + 1]) {
+                    if (((s16 *) a->mUnk_78)[c] == ((s16 *) a->mUnk_7c)[c]) {
                         break;
                     }
                     z += o;
-                    i++;
-                    j++;
+                    c++;
+                    d++;
                 }
                 f(x, y, z);
             }

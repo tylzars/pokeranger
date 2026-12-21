@@ -56,23 +56,25 @@ u32 func_020cbccc(FSFile *a, const u8 *b, void *c, void *d) {
     return func_020cb380(a, 4);
 }
 
-// non-matching: sched: str of r2 to [r7, #48] and mov r5, r3 at +0x18 and +0x20, before the cmp vs at +0x30 and +0x34,
-// after the movlt; 10 words differ (first +0x10)
+// non-matching: regs: cmp r6, r0 at +0x20 vs cmp r2, r0; 1 word differs
 s32 func_020cbc44(FSFile *a, void *b, s32 c, u32 d) {
     s32 g;
     u32 h;
     u32 e;
-
+    s32 f;
+    s32 i;
     e = a->mPosition;
     g = c;
+    f = a->mProp.p.mUnk_08;
     a->mArg.w.mUnk_00 = (u32) b;
-    a->mArg.w.mUnk_04 = c;
-    if (g > (s32) (a->mProp.p.mUnk_08 - e)) {
-        g = a->mProp.p.mUnk_08 - e;
+    i = (u32) g;
+    if (i > (s32) (f - e)) {
+        g = f - e;
     }
     if (g < 0) {
         g = 0;
     }
+    a->mArg.w.mUnk_04 = c;
     h = d;
     a->mArg.w.mUnk_08 = g;
     if (h == 0) {

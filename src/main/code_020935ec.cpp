@@ -47,7 +47,7 @@ static inline int func_02093818_inline(Unk02092d04 *a) {
 
 static inline int func_02093e28_inline(Unk02092d04 *a) {
     int r = 0;
-    Unk02092d04I *p = a->mUnk_494;
+    Unk02092d04I *p = *(Unk02092d04I *const *) &a->mUnk_494;
     if (p != 0) {
         if (p->mUnk_1b != 0) {
             r = 1;
@@ -68,9 +68,6 @@ s32 func_02094288(Unk02092d04 *a, Vec3 *b) {
     return b->z < a->mUnk_4fc;
 }
 
-// non-matching: regs, sched: the word loaded from [sp, #8] is in r9 where r6; the outer counter is in r8 where r9, the
-// inner counter in r7 where r8, the shifted outer counter in r6 where r7; the rounding add of the 64-bit product is
-// scheduled later
 void func_02094104(Unk02092d04 *a) {
     s32 i;
     s32 j;
@@ -90,19 +87,25 @@ void func_02094104(Unk02092d04 *a) {
         }
         Vec3 w = v;
         z = v.z;
-        for (i = 5; i >= 0; i--) {
-            for (j = 3; j >= 0; j--) {
-                s32 t = j * 0x1922;
-                s32 s;
-                if (t >= 0) {
-                    s = data_020df688[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2];
-                } else {
-                    s = -data_020df688[(((-t << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        i = 5;
+        if (i >= 0) {
+            z = v.z;
+            do {
+                for (j = 3; j >= 0; j--) {
+                    s32 t = j * 0x1922;
+                    s32 s;
+                    if (t >= 0) {
+                        s = data_020df688[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    } else {
+                        s = -data_020df688[(((-t << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    }
+                    w.x = v.x + MUL_FIXED12_ROUNDED(s, 0x800);
+                    w.z = z - (j + (i << 2)) * 0x1800;
+                    func_020450c4(a->mUnk_4f8, &w);
                 }
-                w.z = z - (j + (i << 2)) * 0x1800;
-                w.x = v.x + MUL_FIXED12_ROUNDED(s, 0x800);
-                func_020450c4(a->mUnk_4f8, &w);
-            }
+
+                i--;
+            } while (i >= 0);
         }
         a->mUnk_4fc = z - 0xc000;
     }
@@ -190,8 +193,6 @@ void Unk02092d04::vfunc_64() {
     mUnk_400 = 0;
 }
 
-// non-matching: size: the second load of the pointer at +0x494 and the 0/1 flag (mov r3, #0; movne r3, #1; cmp r3, #0)
-// are not emitted; 16 bytes smaller
 void func_02093e28(Unk02092d04 *a) {
     s32 i;
     if (a->mUnk_50c == 1 && a->mUnk_494 != 0 && a->mUnk_490 != 0) {

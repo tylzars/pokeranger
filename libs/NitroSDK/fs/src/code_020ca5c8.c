@@ -126,9 +126,8 @@ s32 func_020caba4(FSFile *a) {
     return 0;
 }
 
-// non-matching: size, frame: 12 bytes smaller; fp holds sp+8 where it should hold sp+28 (sp+8 is then formed by add at
-// each use); the separator tests at +0x48 branch where movne sets r0; the loop jumps back from +0x7c where it should
-// jump into its test
+// non-matching: size, frame: 8 bytes larger; fp holds sp+8 vs sp+28 (sp+8 formed by add at each use); the separator
+// tests at +0x54 set r1 by movne vs a branch; the m copy in r2 vs r1
 s32 func_020ca988(FSFile *a) {
     struct FSDirEntry b;
     u32 c;
@@ -146,14 +145,7 @@ s32 func_020ca988(FSFile *a) {
     if (m != 0) {
         k = 2;
         do {
-            h = 0;
-            while (1) {
-                g = d[h];
-                n = g != 0 && g != 0x2f && g != 0x5c;
-                if (n == 0) {
-                    break;
-                }
-                h++;
+            for (h = 0; (n = (g = d[h]) != 0 && g != 0x2f && g != 0x5c) != 0; h++) {
             }
             if (g != 0 || c != 0) {
                 g = 1;
@@ -166,7 +158,7 @@ s32 func_020ca988(FSFile *a) {
                     d += 1;
                     goto next;
                 }
-                if (h == 2 && d[1] == 0x2e) {
+                if ((h == 2) & (d[1] == 0x2e)) {
                     if (a->mProp.h.mOwnId != 0) {
                         func_020cadbc(a, a->mPosition);
                     }
@@ -178,8 +170,8 @@ s32 func_020ca988(FSFile *a) {
                 return 1;
             }
             do {
-                a->mArg.e.mEntry = &b;
                 a->mArg.e.mSkipString = 0;
+                a->mArg.e.mEntry = &b;
                 if (func_020ca33c(a, 3) != 0) {
                     return 1;
                 }
@@ -208,9 +200,8 @@ s32 func_020ca988(FSFile *a) {
     return 0;
 }
 
-// non-matching: size, frame: 12 bytes smaller; the two values loaded from the stack and from +0x20 are in r4 and r5,
-// swapped, from +0x3c on; the first value of the name length chain is set with mov r9, #n, not add r9, r1, #n (mov r1,
-// #0 first)
+// non-matching: size, frame: sub sp #228 vs #220; 8 bytes smaller; h and e in r4 and r5 vs r5 and r4 from +0x3c on;
+// the second sum p + (m + n): add r1, r7, r8 vs add r1, r9, r8 with mov r9, #0 first
 s32 func_020ca5c8(FSFile *a) {
     struct FSDirEntry b;
     FSFile g;
@@ -266,12 +257,13 @@ s32 func_020ca5c8(FSFile *a) {
         return 1;
     }
     if (d->b.mTotalLen == 0) {
+        m = 0;
         if (c->mName <= 0xff) {
-            m = 1;
+            m += 1;
         } else if (c->mName <= 0xff00) {
-            m = 2;
+            m += 2;
         } else {
-            m = 3;
+            m += 3;
         }
         m += 2;
         if (e != 0x10000) {

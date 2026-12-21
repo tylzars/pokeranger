@@ -128,17 +128,13 @@ static inline void func_02067214_inline(Unk0206a318C *e, Unk0206a318B *x) {
     }
 }
 
-// non-matching: regs, sched: the and at +0x168: r6 vs r4; the mov at +0x16c: r4 vs r5; the mov at +0x170: r5 vs r6; the
-// str at +0x198: r5 vs r6; the movs at +0x1a8 and +0x1ac: r4 vs r5; the strbne at +0x1d8: r6 vs r4; 7 words differ
-// (first +0x168)
 void func_02067214(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s16 f, Unk02003260A *g, s32 h, u16 i, s32 j,
                    s32 k, s32 l, s32 m) {
     Unk02066ea4 *p;
     Unk02066ea4B *s;
     Vec3 *z = 0;
     s32 n;
-    u8 t;
-
+    u32 t;
     p = func_020679ec(b->mUnk_0000);
     if (p != 0) {
         data_020e826c++;

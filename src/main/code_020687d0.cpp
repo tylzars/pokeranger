@@ -122,10 +122,6 @@ void func_020687d0(Unk02066ea4 *a) {
     } while (i < 16);
 }
 
-// non-matching: frame, regs, order: ldr r7, [sl, #52] at +0x60 vs ldr r6, [sl, #52]; ldr r6, [sl, #28] at +0x64 vs
-// ldr r5, [sl, #28] after a sub; mov r2, #0 at +0xac vs mov r5, #0; ldr r1, [sp, #80] at +0x1f4 vs ldr r0, [sp, #80]
-// after the lsr; zero held in r2 vs r5; str r3, [sp, #8] at +0xc0 vs str r2, [sp, #8]; str r1, [sp, #28] at +0xc4 vs at
-// +0xb8; 64 words differ (first +0x60)
 void func_02068b94(Unk02066ea4 *a) {
     Unk02068b94B *q;
     u32 s0;
@@ -148,10 +144,12 @@ void func_02068b94(Unk02066ea4 *a) {
     reg_G3_TEXPLTT_BASE = s1 >> 4;
     reg_G3_POLYGON_ATTR = 0x141e00d0;
     q = OFFSET_PTR(Unk02068b94B, a, 0x3c);
-    d0 = q->mUnk_30 - q->mUnk_18;
+    d0 = q->mUnk_30;
     d1 = q->mUnk_34 - q->mUnk_1c;
+    d0 -= q->mUnk_18;
+    d0 = -d0;
     d2 = q->mUnk_2c - q->mUnk_14;
-    v.y = -d0;
+    v.y = d0;
     v.x = d2;
     v.z = d1;
     m[6] = d2;
@@ -166,9 +164,10 @@ void func_02068b94(Unk02066ea4 *a) {
     m[2] = z;
     m[1] = z;
     reg_G3_MTX_PUSH = z;
+    d1 = q->mUnk_1c - q->mUnk_18;
     reg_G3_MTX_TRANS = q->mUnk_14;
     reg_G3_MTX_TRANS = z;
-    reg_G3_MTX_TRANS = q->mUnk_1c - q->mUnk_18;
+    reg_G3_MTX_TRANS = d1;
     reg_G3_MTX_SCALE = 0x4000;
     reg_G3_MTX_SCALE = 0x4000;
     reg_G3_MTX_SCALE = 0x4000;
@@ -176,7 +175,7 @@ void func_02068b94(Unk02066ea4 *a) {
     MTX_MultVec33(&w0, (const MtxFx33 *) m, &w0);
     reg_G3_BEGIN_VTXS = 3;
     for (j = 1; j <= 16; j++) {
-        func_020695b0(_u32_div_f(q->mUnk_00 << 12, 69), (j << 12) >> 4, &w1);
+        func_020695b0(_u32_div_f(q->mUnk_00 << 12, 69), j << 12 >> 4, &w1);
         MTX_MultVec33(&w1, (const MtxFx33 *) m, &w1);
         u.x = w0.z - w1.z;
         u.z = w1.x - w0.x;
@@ -185,19 +184,20 @@ void func_02068b94(Unk02066ea4 *a) {
         u.x >>= 2;
         u.z >>= 2;
         reg_G3_TEXCOORD = z;
-        t1 = (u16) ((w0.z - u.z) << 14 >> 16);
-        t0 = (u16) ((w0.x - u.x) << 14 >> 16);
+        t1 = w0.z - u.z << 14 >> 16;
+        t0 = (u16) (w0.x - u.x << 14 >> 16);
         reg_G3_VTX_16 = t0;
-        reg_G3_VTX_16 = t1;
+        reg_G3_VTX_16 = (u16) t1;
         reg_G3_TEXCOORD = 0x00800100;
-        t1 = (u16) ((w0.z + u.z) << 14 >> 16);
-        t0 = (u16) ((w0.x + u.x) << 14 >> 16);
-        reg_G3_VTX_16 = t0;
-        reg_G3_VTX_16 = t1;
-        w0.y = w1.y;
+        t1 = w0.z + u.z << 14 >> 16;
+        t0 = w0.x + u.x << 14 >> 16;
+        reg_G3_VTX_16 = (u16) t0;
+        reg_G3_VTX_16 = (u16) t1;
         w0.x = w1.x;
+        w0.y = w1.y;
         w0.z = w1.z;
     }
+
     reg_G3_END_VTXS = z;
     reg_G3_MTX_POP = 1;
 }

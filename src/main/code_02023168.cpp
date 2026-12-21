@@ -116,11 +116,11 @@ void func_02023168(Unk02022808 *a) {
             a->mUnk_55c0.y = (y - 96) << 5;
             a->mUnk_55cc.mUnk_84 &= ~1;
             func_0200702c(&a->mUnk_55cc, &a->mUnk_55c0);
-            func_020070c8(&a->mUnk_55cc, a->mUnk_5884);
+            func_020070c8(&a->mUnk_55cc, a->mUnk_55cc.mUnk_2b8);
             a->mUnk_55cc.mUnk_80 = -0x8000;
             a->mUnk_5888.mUnk_84 &= ~1;
             func_0200702c(&a->mUnk_5888, &a->mUnk_55c0);
-            func_020070c8(&a->mUnk_5888, a->mUnk_5b40);
+            func_020070c8(&a->mUnk_5888, a->mUnk_5888.mUnk_2b8);
             a->mUnk_5888.mUnk_80 = -0x8000;
         }
         Vec3 w;

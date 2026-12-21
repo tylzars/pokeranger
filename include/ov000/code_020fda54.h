@@ -31,8 +31,8 @@ public:
     static void *operator new(unsigned long a) {
         return func_020b20e8(a);
     }
-    void func_ov000_020fde14(s32 a, s32 b, s32 c, s16 d, s32 e, u8 f);
-    void func_ov000_020fdf3c(s32 a, s32 b, s32 c, s32 d);
+    void func_ov000_020fde14(s16 a, s16 b, s32 c, s16 d, s32 e, u8 f);
+    void func_ov000_020fdf3c(s16 a, s16 b, s32 c, s32 d);
     void func_ov000_020ff448(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
     void func_ov000_020ff5d8(s32 a, s32 b, s32 c, s32 d);
     s32 func_ov000_020fc9e4(s32 a, s32 b);

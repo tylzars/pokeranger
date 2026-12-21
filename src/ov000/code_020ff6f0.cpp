@@ -53,7 +53,7 @@ void func_ov000_02100a5c(Unk02101820B *a, s32 b, s32 c, s32 d, s16 e, s32 f, s32
     reg_G3_VTX_XY = (u16) (s16) (f - k) | (u16) (s16) (g - l) << 16;
 }
 
-void func_ov000_02100910(Unk02101820B *a, s32 b, s32 c, s32 d, s16 e, s32 f, s32 g, s32 h, s32 i) {
+void func_ov000_02100910(Unk02101820B *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32 g, s32 h, s32 i) {
     f = (f - 0x80000) / 0x80;
     g = -(g - 0x60000) / 0x60;
     s32 m = Abs((s32) ((func_020d8bb4(((d - b) << 12) / 0x100, i) + 0x800) >> 12));
@@ -246,7 +246,7 @@ void func_ov000_020fff9c(UnkStruct_021017fc *a, u32 b) {
         s32 x = func_020b2bd4(&c, 3);
         s32 y = func_020b2bd4(&c, 0x6000);
         s32 z = func_020b2bd4(&c, 0x8000);
-        func_ov000_020ffcfc(a, x, (s16) (y - 0x3000), (s16) ((s + z) & 0xfff));
+        func_ov000_020ffcfc(a, x, y - 0x3000, (s + z) & 0xfff);
     }
     d = b * 48;
     e = (b >> 3) & 3;
@@ -267,7 +267,7 @@ void func_ov000_020ffee4(void *a, Unk02101820B *b, s32 c, s32 d, s16 e) {
     reg_G3_END_VTXS = 0;
 }
 
-void func_ov000_020ffcfc(UnkStruct_021017fc *a, s32 b, s32 c, s32 d) {
+void func_ov000_020ffcfc(UnkStruct_021017fc *a, s32 b, s16 c, s16 d) {
     s32 e;
     switch (b) {
         case 0: {
@@ -301,11 +301,11 @@ void func_ov000_020ffbf4(UnkStruct_021017fc *a, s32 b, s32 c, s32 d, s32 e, s32 
     reg_G3_MTX_TRANS = d;
     reg_G3_MTX_TRANS = 0;
     G3_RotZ(func_ov000_02100f84(g), func_ov000_02100f6c(g));
-    func_ov000_02100910(&a->mUnk_f4, 0, (s16) (b * 36), 36, (s16) ((b + 1) * 36), 0x80000, 0x60000, e, f);
+    func_ov000_02100910(&a->mUnk_f4, 0, b * 36, 36, (b + 1) * 36, 0x80000, 0x60000, e, f);
     G3X_InitMtxStack();
 }
 
-void func_ov000_020ffb78(s32 a, s32 b, s32 c) {
+void func_ov000_020ffb78(s32 a, s16 b, s16 c) {
     s32 d = a * 200 + (b + c) * 0x960;
     s32 e = c + 5;
     s32 f = (c << 16) + _s32_div_f((e * func_ov000_02100f6c(d)) << 12, 0x2800);
@@ -314,21 +314,22 @@ void func_ov000_020ffb78(s32 a, s32 b, s32 c) {
     reg_G3_TEXCOORD = (u16) (h << 8 >> 16) | (u16) (g << 8 >> 16) << 16;
 }
 
-static inline s32 func_ov000_020ff6f0_inline(Unk020b2bfc *r, u32 n) {
+static inline u64 func_ov000_020ff6f0_inline2(Unk020b2bfc *r) {
     u32 a;
     r->mUnk_04 *= 0x5d588b65;
     a = r->mUnk_04;
     r->mUnk_04 *= 0x5d588b65;
-    return ((u64) ((a & 0xffff0000) | (r->mUnk_04 >> 16)) * n) >> 32;
+    return (a & 0xffff0000) | (r->mUnk_04 >> 16);
 }
 
-// non-matching: size, frame: sub sp #196 vs #172; 0x1a bytes larger; the stores of 13 at +0x8 to sp+184 and sp+188 vs
-// after the first loop to sp+164 and sp+168; the first loop locals at sp+36, 40, 44, 68, 72, 76, 80, 84, 88 and 96 vs
-// sp+44, 48, 52, 68 and 76; the repeated multiplications read and write sp+188 vs sp+168, the second loop locals at
-// sp+100, 104, 108, 112, 116, 176 and 180 vs sp+80, 84, 88, 92, 96, 156 and 160; the or chain after the shifts writes
-// r0/r0/r1/r2/r2 vs r1/r1/r2/r3/r3
+static inline s32 func_ov000_020ff6f0_inline(Unk020b2bfc *r, u32 n) {
+    return (func_ov000_020ff6f0_inline2(r) * n) >> 32;
+}
+
+// non-matching: size, frame: 2 bytes larger; sub sp #164 vs #172; the stores of 13 at +0x1be to sp+156 and sp+160 vs
+// sp+164 and sp+168; the store of ~r4 at +0x1fc to sp+152 vs sp+160; the first loop locals at sp+36, 40 and 44 vs
+// sp+44, 48 and 52; the constant 0x5d588b65 held in r7 vs r4 in the second and third loops
 void func_ov000_020ff6f0(UnkStruct_021017fc *a, s32 b) {
-    Unk020b2bfc c(13);
     Vec3 d;
     u64 e;
     u64 f;
@@ -336,6 +337,7 @@ void func_ov000_020ff6f0(UnkStruct_021017fc *a, s32 b) {
     s32 h;
     s32 i;
     s32 j;
+    s32 m;
     u32 k;
     u32 l;
     func_ov000_020ffee4_inline(&a->mUnk_7c, 0x000f0000);
@@ -345,14 +347,15 @@ void func_ov000_020ff6f0(UnkStruct_021017fc *a, s32 b) {
     d.z = 0;
     for (i = 0; i < 12; i++) {
         reg_G3_BEGIN_VTXS = 3;
-        for (j = d.x; j < 17; j++) {
-            u32 p = (u16) (s16) _s32_div_f((0x60 - i * 16) << 12, 0x60) << 16;
-            u32 q = (u16) (s16) _s32_div_f((0x60 - (i + 1) * 16) << 12, 0x60) << 16;
-            func_ov000_020ffb78(b, (s16) j, (s16) i);
+        j = d.x;
+        u32 p = (u16) (s16) _s32_div_f((0x60 - i * 16) << 12, 0x60) << 16;
+        u32 q = (u16) (s16) _s32_div_f((0x60 - (i + 1) * 16) << 12, 0x60) << 16;
+        for (; j < 17; j++) {
+            func_ov000_020ffb78(b, j, i);
             u32 r = (u16) (s16) _s32_div_f((j * 16 - 128) << 12, 128);
             reg_G3_VTX_16 = r | p;
             reg_G3_VTX_16 = d.y;
-            func_ov000_020ffb78(b, (s16) j, (s16) (i + 1));
+            func_ov000_020ffb78(b, j, i + 1);
             r |= q;
             reg_G3_VTX_16 = r;
             reg_G3_VTX_16 = d.z;
@@ -365,8 +368,10 @@ void func_ov000_020ff6f0(UnkStruct_021017fc *a, s32 b) {
     reg_G3_BEGIN_VTXS = 1;
     func_ov000_02100c84(&a->mUnk_90, 0x5e000, 0x55000, -1);
     reg_G3_END_VTXS = 0;
+    Unk020b2bfc c(13);
     g = b * 16;
     a->func_ov000_020ff448(0, func_ov000_02100f84(g) * 2, _s32_div_f(-func_ov000_02100f6c(g), 2), -2, 0x1000, 0x4000);
+    m = -1;
     e = 0;
     f = 0;
     for (k = 0; k < 8; k++) {
@@ -374,7 +379,7 @@ void func_ov000_020ff6f0(UnkStruct_021017fc *a, s32 b) {
         s32 q = func_ov000_020ff6f0_inline(&c, 0x9c4);
         s32 r = func_ov000_02100f6c(g);
         s32 s = _s32_div_f(-func_ov000_02100f84(g), 2);
-        a->func_ov000_020ff448(1, q + r * 2, s + p, -1, 0x1000, 0xc000);
+        a->func_ov000_020ff448(1, q + r * 2, s + p, m, 0x1000, 0xc000);
     }
     h = b * 8;
     reg_G3_POLYGON_ATTR = 0x021f00c0;
@@ -389,9 +394,9 @@ void func_ov000_020ff6f0(UnkStruct_021017fc *a, s32 b) {
         s32 v = p * 800;
         u32 w;
         for (w = 0; w < func_020b2bd4(&c, 4); w++) {
-            s32 x = func_ov000_020ff6f0_inline(&c, 0x4000000) >> 26;
-            s32 y = func_ov000_020ff6f0_inline(&c, 0x4000000) >> 14;
-            s32 z = func_ov000_020ff6f0_inline(&c, 0x4000000) >> 14;
+            s32 x = func_ov000_020ff6f0_inline2(&c) >> 26;
+            s32 y = func_ov000_020ff6f0_inline2(&c) >> 14;
+            s32 z = func_ov000_020ff6f0_inline2(&c) >> 14;
             s32 v1 = func_ov000_02100f84(v);
             s32 v2 = func_ov000_02100f6c(v);
             a->func_ov000_020ff5d8(s + z - 0x20000 + v1 * 5, u + y + 0x20000 - v2 * 5, p + x - 32,

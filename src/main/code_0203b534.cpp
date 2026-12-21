@@ -68,7 +68,7 @@ int func_0203b534(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-int func_0203b658(UnkStruct_020346f0 *a) {
+int func_0203b658(UnkStruct_020346f0 *a, int b) {
     Vec3 v;
     s32 c;
     s32 d;
@@ -111,7 +111,7 @@ int func_0203b658(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-int func_0203b740(UnkStruct_020346f0 *a) {
+int func_0203b740(UnkStruct_020346f0 *a, int e) {
     s32 b;
     s32 c;
     Vec3 *p;
@@ -154,8 +154,6 @@ int func_0203b740(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-// non-matching: regs: the result in r2 and the masked words in r4/r3/r1 vs the result in r3 and the words in r2/r4 with
-// the mask 3 in r5; 24 words differ
 int func_0203b884(UnkStruct_020346f0 *a, int b) {
     int r = 0;
     switch (a->mUnk_4a0) {
@@ -163,13 +161,13 @@ int func_0203b884(UnkStruct_020346f0 *a, int b) {
             if ((a->mUnk_4b4 & 3) != (a->mUnk_620 & 3)) {
                 return r;
             }
-            r = func_0203b740(a);
+            r = func_0203b740(a, b);
             break;
         case 2:
             if ((a->mUnk_4b4 & 3) != (a->mUnk_620 & 3)) {
                 return r;
             }
-            r = func_0203b658(a);
+            r = func_0203b658(a, b);
             break;
         case 0:
             if ((a->mUnk_4b4 & 3) != (a->mUnk_620 & 3)) {

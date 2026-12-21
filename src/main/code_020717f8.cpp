@@ -18,9 +18,10 @@
 
 #pragma thumb on
 
-// non-matching: frame, pool, regs, order: in each loop the load of data_020f18ac comes first and the last call's first
-// argument is loaded from r6 with an offset register vs the add of #0x7588 to r6 after the call to func_0208e140 and
-// that argument loaded through r7; the literal pool words are 4 bytes lower vs higher; 266 words differ (first +0x8)
+static inline s32 func_020717f8_inline(void *a) {
+    return func_02029ef4(a);
+}
+
 s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
     s32 i;
     s32 k;
@@ -39,9 +40,7 @@ s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
                 func_0208e020(mUnk_7570[m], 0);
                 func_0208e140(mUnk_7570[m], func_02029ef4(mUnk_7570[0]), i * 30 + 49);
                 func_02029f5c(mUnk_7588[m], func_02019100(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0],
-                                                          mUnk_75f0[mUnk_764d + i]) == 0
-                                                ? 1
-                                                : 0);
+                                                          mUnk_75f0[mUnk_764d + i]) == 0);
                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
             }
             if (mUnk_7640 > 5) {
@@ -97,9 +96,7 @@ s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
                                 func_0208e468(mUnk_7570[m], func_02029ef4(mUnk_7570[i]), (i - 1) * 30 + 49, 0, 10);
                                 func_02029f5c(mUnk_7588[m],
                                               func_02019100(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0],
-                                                            mUnk_75f0[mUnk_764d + i]) == 0
-                                                  ? 1
-                                                  : 0);
+                                                            mUnk_75f0[mUnk_764d + i]) == 0);
                                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                             }
                         } else {
@@ -107,20 +104,17 @@ s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
                                           func_02097f74(data_020f474c, 18, mUnk_75ec[mUnk_75f0[v6 + 5]].mUnk_02));
                             func_02029f5c(mUnk_7588[n],
                                           func_02019100(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0],
-                                                        mUnk_75f0[mUnk_764d + 5]) == 0
-                                              ? 1
-                                              : 0);
+                                                        mUnk_75f0[mUnk_764d + 5]) == 0);
                             func_0208e140(mUnk_7570[n], (s16) func_02029ef4(mUnk_7570[0]), 199);
                             for (i = 0; i < 6; i++) {
                                 m = (mUnk_764d + i) % 6;
-                                func_0208e468(mUnk_7570[m], func_02029ef4(mUnk_7570[i]), (i - 1) * 30 + 49, 0, 10);
+                                func_0208e468(mUnk_7570[m], func_020717f8_inline(mUnk_7570[i]), (i - 1) * 30 + 49, 0,
+                                              10);
                                 func_0208e020(mUnk_7570[m], 0);
                                 if (n != m) {
                                     func_02029f5c(mUnk_7588[m],
                                                   func_02019100(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0],
-                                                                mUnk_75f0[mUnk_764d + i]) == 0
-                                                      ? 1
-                                                      : 0);
+                                                                mUnk_75f0[mUnk_764d + i]) == 0);
                                     func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                                 }
                             }
@@ -139,15 +133,13 @@ s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
                                 func_0208e468(mUnk_7570[m], func_02029ef4(mUnk_7570[i]), i * 30 + 49, 0, 10);
                                 func_02029f5c(mUnk_7588[m],
                                               func_02019100(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0],
-                                                            mUnk_75f0[mUnk_764d + i]) == 0
-                                                  ? 1
-                                                  : 0);
+                                                            mUnk_75f0[mUnk_764d + i]) == 0);
                                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                             }
                         } else {
                             func_020721ec(this, n,
                                           func_02097f74(data_020f474c, 18, mUnk_75ec[mUnk_75f0[v6 - 1]].mUnk_02));
-                            func_0208e140(mUnk_7570[n], (s16) func_02029ef4(mUnk_7570[0]), 19);
+                            func_0208e140(mUnk_7570[n], (s16) func_020717f8_inline(mUnk_7570[0]), 19);
                             func_02029f5c(mUnk_7588[n],
                                           func_02019100(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0],
                                                         mUnk_75f0[mUnk_764d - 1]) == 0
@@ -155,15 +147,13 @@ s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
                                               : 0);
                             for (i = 0; i < 6; i++) {
                                 m = (mUnk_764d + i) % 6;
-                                func_0208e468(mUnk_7570[m], func_02029ef4(mUnk_7570[i]), ((i + 1) % 6) * 30 + 49, 0,
-                                              10);
+                                func_0208e468(mUnk_7570[m], func_020717f8_inline(mUnk_7570[i]), ((i + 1) % 6) * 30 + 49,
+                                              0, 10);
                                 func_0208e020(mUnk_7570[m], 0);
                                 if (n != m) {
                                     func_02029f5c(mUnk_7588[m],
                                                   func_02019100(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0],
-                                                                mUnk_75f0[mUnk_764d + i]) == 0
-                                                      ? 1
-                                                      : 0);
+                                                                mUnk_75f0[mUnk_764d + i]) == 0);
                                     func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                                 }
                             }

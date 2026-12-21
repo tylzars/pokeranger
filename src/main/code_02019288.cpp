@@ -36,16 +36,18 @@ int func_020193c8(Unk020194b0 *a, s32 b) {
     return 0;
 }
 
-// non-matching: size, frame: no zero stores at sp+0 and sp+4, frame 4 bytes vs two zero stores and a 12 byte frame;
-// size 0x54 vs 0x5c, 19 words differ vs 0 (first +0x0)
+enum Unk0201936cA { Unk0201936cA_0 };
+
+// non-matching: frame: the zero stores at +0xc and +0xe: str [sp, #0] then str [sp, #4] vs str [sp, #4] then str [sp,
+// #0]
 s32 func_0201936c(Unk020194b0 *a, s32 b) {
     s32 n = 0;
     s32 i = 0;
     Unk020f4fc8B *z = 0;
-    s32 f = 0;
+    Unk0201936cA f = Unk0201936cA_0;
     for (; i < 0x7e; i++) {
         Unk020f4fc8 *d = data_020f4fc8;
-        s32 g = f;
+        s32 g = (s32) f;
         Unk020f4fc8B *e;
         if (i > 0 && i < d->mUnk_00) {
             g = 1;

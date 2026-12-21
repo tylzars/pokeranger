@@ -40,9 +40,7 @@ s32 func_0201b174(Unk0201b174 *a) {
     s32 j1;
     s32 k1;
     s32 m2;
-    s32 j2;
     s32 m3;
-    s32 j3;
     s32 c;
     s32 k2;
     s32 k3;
@@ -234,6 +232,7 @@ s32 func_0201b174(Unk0201b174 *a) {
                     Unk0201b174B *w = a->mUnk_13c;
                     Unk0201b174D *x = (Unk0201b174D *) s;
                     s32 i;
+                    s32 j2;
                     for (i = 0; i < m2;
                          i++, w = (Unk0201b174B *) ((u8 *) w + 0x5c), x = (Unk0201b174D *) ((u8 *) x + 0x50)) {
                         w->mUnk_00 = x->mUnk_00;
@@ -269,6 +268,7 @@ s32 func_0201b174(Unk0201b174 *a) {
                     s32 i;
                     for (i = 0; i < m3;
                          i++, w = (Unk0201b174B *) ((u8 *) w + 0x5c), x = (Unk0201b174E *) ((u8 *) x + 0x54)) {
+                        s32 j3;
                         w->mUnk_00 = x->mUnk_00;
                         w->mUnk_02 = x->mUnk_02;
                         w->mUnk_04 = x->mUnk_04;

@@ -16,9 +16,11 @@
 #include "main/code_0204efa8.h"
 #include "main/code_02002398.h"
 
-// non-matching: regs, order: the loads at +0xfc and +0x13c: ldr r0, str r0, ldr r0, ldr r0 (the member pairs at +0x308
-// and +0x338 one at a time through r0) vs ldr r1, ldr r0, str r1, str r0 (both loaded first, the base of the stack
-// struct in r2 vs r0); 5 words differ
+enum Unk020fdcb4A { Unk020fdcb4A_0 };
+enum Unk020fdcb4B { Unk020fdcb4B_0 };
+enum Unk020fdcb4C { Unk020fdcb4C_0 };
+enum Unk020fdcb4D { Unk020fdcb4D_0 };
+
 void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c) {
     Vec3 o;
     Vec3 w;
@@ -50,15 +52,19 @@ void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c) {
         s.mUnk_00 = b->mUnk_2fc;
         s.mUnk_04 = b->mUnk_300;
         s.mUnk_08 = b->mUnk_304;
-        s.mUnk_0c = b->mUnk_308;
-        s.mUnk_10 = b->mUnk_30c;
+        Unk020fdcb4A g = (Unk020fdcb4A) b->mUnk_308;
+        Unk020fdcb4B h = (Unk020fdcb4B) b->mUnk_30c;
+        s.mUnk_0c = (s32) g;
+        s.mUnk_10 = (s32) h;
         s.mUnk_14 = b->mUnk_310;
         s.mUnk_15 = b->mUnk_311;
         *(Unk020fd920C *) &s.mUnk_18 = *(Unk020fd920C *) &b->mUnk_314;
         *(Unk020fd920C *) &s.mUnk_24 = *(Unk020fd920C *) b->mUnk_320;
         *(Unk020fd920C *) &s.mUnk_30 = *(Unk020fd920C *) &b->mUnk_32c;
-        s.mUnk_3c = b->mUnk_338;
-        s.mUnk_40 = b->mUnk_33c;
+        Unk020fdcb4C k = (Unk020fdcb4C) b->mUnk_338;
+        Unk020fdcb4D l = (Unk020fdcb4D) b->mUnk_33c;
+        s.mUnk_3c = (s32) k;
+        s.mUnk_40 = (s32) l;
         s.mUnk_44 = b->mUnk_340;
         if (func_0205880c((Unk02058450E *) &s, (Unk02003260C *) b->mUnk_2f8) != 0) {
             for (i = 0; i < n; i++) {

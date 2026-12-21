@@ -42,7 +42,7 @@ void func_0202a938(Unk020295fc *a) {
     }
 }
 
-Unk020295fc::Unk020295fc(u16 a) {
+Unk020295fc::Unk020295fc(u32 a) {
     Unk020295fc **p;
     Unk020295fc **q;
 

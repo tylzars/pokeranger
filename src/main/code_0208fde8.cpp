@@ -5,8 +5,6 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: the load of the stack word into r1 is followed by lsls r1, r1, #16 and lsrs r1, r1, #16
-// before the base constructor call; 4 bytes larger
 Unk0208fc40::Unk0208fc40(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g) : Unk020295fc(g) {
     mUnk_5c = 0;
     mUnk_5e = 0;

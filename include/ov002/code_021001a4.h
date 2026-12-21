@@ -13,13 +13,6 @@ class UnkStruct_0210b9d8;
 
 s32 func_ov002_021001a4(Unk020fb90c *a);
 void func_ov002_020fc814(Unk020fb90c *a);
-s32 func_ov002_020fdeb4(Unk020fb90c *a);
-s32 func_ov002_020fe284(Unk020fb90c *a, s32 b, Unk02040018E *c);
-void func_ov002_020fe8b8(Unk020fb90c *a, s32 b, UnkStruct_02007bc4 *c, s32 d, s32 e);
-s32 func_ov002_020ff694(Unk020fb90c *a);
-void func_ov002_020ff7ec(Unk020fb90c *a);
-void func_ov002_020ff938(Unk020fb90c *a);
-s32 func_ov002_020ff9ac(Unk020fb90c *a);
 void func_ov002_02106eb0(UnkStruct_0210b9d8 *a);
 s32 func_ov002_02108898(s32 a);
 void func_ov002_021088dc(s32 a);

@@ -97,10 +97,10 @@ void func_020401cc(UnkStruct_020346f0 *a) {
     ((Unk02040018C *) a)->mUnk_66f = 1;
 }
 
-// non-matching: order: branch sense: beq at +0x6 and the 1 path first; the bne at +0x6 has the 0 path first
 int func_020401d8(UnkStruct_020346f0 *a) {
-    if (((Unk02040018C *) a)->mUnk_618 == 21) {
-        return 0;
+    switch (((Unk02040018C *) a)->mUnk_618) {
+        case 21:
+            return 0;
     }
     return 1;
 }

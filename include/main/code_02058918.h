@@ -60,6 +60,13 @@ public:
     virtual s32 func_020022cc();
     virtual s32 func_020022e4();
     virtual s32 func_020022f0();
+    virtual s32 func_02003e88(s32 a);
+    virtual void func_020023b8();
+    virtual Unk02005450B **func_020023fc();
+    virtual void func_02002430();
+    virtual void func_020045d4();
+    virtual void func_0200455c();
+    virtual void vfunc_14();
     virtual s32 func_v70(s32 a, s32 b);
     virtual void func_v2(UnkStruct_02064f60 *b);
 

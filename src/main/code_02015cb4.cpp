@@ -234,14 +234,25 @@ static inline Unk02017a30C *func_02015d6c_inline(Unk02017a30 *a, s32 i) {
     return &a->mUnk_a00[x];
 }
 
-// non-matching: size, frame: 8 bytes smaller; sub sp is #156, not #164; the value stored at [sp,#76] is kept in a
-// register
+static inline Vec3 *func_0201676c_inline(Unk02017a30C *n1) {
+    return (Vec3 *) (&n1->mUnk_0c);
+}
+
 void func_0201676c(Unk02017a30 *a, Vec3 *b, s32 c, s32 d, u8 e) {
-    Vec3 v1, v3, v5, v2, v4, v6;
+    Vec3 v1;
+    Vec3 v3;
+    Vec3 v5;
+    Vec3 v2;
+    Vec3 v4;
+    Vec3 v6;
     Vec3 *v7;
     s32 r6 = 0;
     s32 n = func_02016740(a);
     s32 v8;
+    s32 f;
+    s32 h;
+    Unk02017a30C *i;
+    s32 j;
     if (n == 0) {
         v8 = r6;
         a->mUnk_9fa = v8;
@@ -256,7 +267,7 @@ void func_0201676c(Unk02017a30 *a, Vec3 *b, s32 c, s32 d, u8 e) {
         if (v8 < 0x200) {
             return;
         }
-        if ((n7->mUnk_20 & 2) && c) {
+        if (n7->mUnk_20 & 2 && c) {
             return;
         }
         if (n == 1) {
@@ -265,11 +276,11 @@ void func_0201676c(Unk02017a30 *a, Vec3 *b, s32 c, s32 d, u8 e) {
             Unk02017a30C *n1 = func_02015d6c_inline(a, 1);
             u8 f1 = n1->mUnk_20;
             u8 f7 = n7->mUnk_20;
-            if (((f7 & 2) != 0) != ((f1 & 2) != 0) || ((f7 & 4) != 0) != ((f1 & 4) != 0) ||
-                ((f7 & 8) != 0) != ((f1 & 8) != 0) || n7->mUnk_18 >= 0x20) {
+            if ((f7 & 2) != 0 != ((f1 & 2) != 0) || (f7 & 4) != 0 != ((f1 & 4) != 0) ||
+                (f7 & 8) != 0 != ((f1 & 8) != 0) || n7->mUnk_18 >= 0x2000) {
                 r6 = 1;
             } else {
-                v3 = n1->mUnk_0c;
+                v3 = *func_0201676c_inline(n1);
                 v4 = *b;
                 func_020b141c(&v3, &v4);
                 v8 = VEC_Mag(&v3);
@@ -311,7 +322,7 @@ void func_0201676c(Unk02017a30 *a, Vec3 *b, s32 c, s32 d, u8 e) {
     func_02016b30(a);
     s32 v9 = 0;
     s32 v10 = -1;
-    s32 v11 = 0x20;
+    s32 v11 = 0x2000;
     s32 v12 = func_02016740(a);
     s32 z = 0;
     for (s32 k = 0; k < v12; k++) {
@@ -323,12 +334,16 @@ void func_0201676c(Unk02017a30 *a, Vec3 *b, s32 c, s32 d, u8 e) {
         v9 += a->mUnk_a00[r7].mUnk_18;
         if (k > 3) {
             if (a->mUnk_1300[r7] == ~z) {
-                u8 v13 = a->mUnk_a00[r7].mUnk_20;
                 u8 v14 = g->mUnk_20;
-                if (((v14 & 2) ? 1 : z) == ((v13 & 2) ? 1 : z)) {
-                    if (((v14 & 4) ? 1 : z) == ((v13 & 4) ? 1 : z)) {
-                        if (((v14 & 8) ? 1 : z) == ((v13 & 8) ? 1 : z)) {
-                            v7 = &a->mUnk_a00[r7].mUnk_0c;
+                u8 v13 = a->mUnk_a00[r7].mUnk_20;
+                j = (v14 & 2) ? (1) : (z);
+                if (((v13 & 2) ? (1) : (z)) == j) {
+                    h = (v14 & 4) ? (1) : (z);
+                    if (((v13 & 4) ? (1) : (z)) == h) {
+                        f = (v14 & 8) ? (1) : (z);
+                        if (((v13 & 8) ? (1) : (z)) == f) {
+                            i = (Unk02017a30C *) (&a->mUnk_a00[r7]);
+                            v7 = &i->mUnk_0c;
                             v5 = *v7;
                             v6 = *b;
                             func_020b141c(&v5, &v6);
@@ -343,6 +358,7 @@ void func_0201676c(Unk02017a30 *a, Vec3 *b, s32 c, s32 d, u8 e) {
             }
         }
     }
+
     a->mUnk_1300[v10] = a->mUnk_9f8;
 }
 

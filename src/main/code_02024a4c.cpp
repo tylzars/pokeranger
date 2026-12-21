@@ -31,7 +31,11 @@
 
 static inline void func_020253a4_inline(Unk020655e0C *e, Unk020655e0B *p) {
     e->mUnk_00 = p;
-    e->mUnk_04 = p ? p->mUnk_4c : 0;
+    if (p != 0) {
+        e->mUnk_04 = p->mUnk_4c;
+    } else {
+        e->mUnk_04 = 0;
+    }
 }
 
 void func_02025a54(Unk02022808 *a) {
@@ -63,55 +67,40 @@ void func_02025a54(Unk02022808 *a) {
     a->mUnk_e2bc = 0;
 }
 
-// non-matching: size: 0x1e4 vs 0x1fc; the offset constant 0x4c1c is kept in fp and added to the element base per use vs
-// the base added once outside the loop; the 24-byte element copy is separate ldr/str pairs vs strh/strh, a four-word
-// ldm/stm and ldr/str; a is held in r9 vs r5; 102 words differ (first +0x8)
+// non-matching: regs, order: the ldrh at +0xd4 into r0 vs r2; the add of i*3072 at +0xd8 into r1 vs r3; the ldrh at
+// +0xec from [r9, #22] vs [r8, #2]; 22 words differ
 void func_02025858(Unk02022808 *a) {
     s32 i;
-    Unk02022808B *r;
-    Unk02022808B *q;
-    Unk02022808C *e;
     for (i = 0; i < 5; i++) {
-        e = &a->mUnk_4c14[i];
-        if (e->mUnk_00 > 0) {
-            switch (e->mUnk_04) {
+        if (a->mUnk_4c14[i].mUnk_00 > 0) {
+            switch (a->mUnk_4c14[i].mUnk_04) {
                 case 0:
-                    e->mUnk_04 = e->mUnk_04 + 1;
+                    a->mUnk_4c14[i].mUnk_04 = a->mUnk_4c14[i].mUnk_04 + 1;
                     break;
                 case 1:
-                    e->mUnk_08 += 0x2000;
-                    if (e->mUnk_08 >= 0xc000) {
-                        e->mUnk_04++;
+                    a->mUnk_4c14[i].mUnk_08 += 0x2000;
+                    if (a->mUnk_4c14[i].mUnk_08 >= 0xc000) {
+                        a->mUnk_4c14[i].mUnk_04++;
                     }
-                    func_020265c8(a, a->mUnk_1014[i], a->mUnk_4c14[i].mUnk_00, e->mUnk_08);
-                    r = a->mUnk_1014[i];
-                    q = &r[a->mUnk_4c14[i].mUnk_00];
-                    q->mUnk_00 = r->mUnk_00;
-                    q->mUnk_02 = r->mUnk_02;
-                    q->mUnk_04 = r->mUnk_04;
-                    q->mUnk_14 = r->mUnk_14;
+                    func_020265c8(a, a->mUnk_1014[i], a->mUnk_4c14[i].mUnk_00, a->mUnk_4c14[i].mUnk_08);
+                    a->mUnk_1014[i][a->mUnk_4c14[i].mUnk_00] = a->mUnk_1014[i][0];
                     break;
                 case 2:
-                    e->mUnk_08 -= 0x2000;
-                    if (e->mUnk_08 <= 0x4000) {
-                        e->mUnk_04++;
+                    a->mUnk_4c14[i].mUnk_08 -= 0x2000;
+                    if (a->mUnk_4c14[i].mUnk_08 <= 0x4000) {
+                        a->mUnk_4c14[i].mUnk_04++;
                     }
-                    func_020265c8(a, a->mUnk_1014[i], a->mUnk_4c14[i].mUnk_00, e->mUnk_08);
-                    r = a->mUnk_1014[i];
-                    q = &r[a->mUnk_4c14[i].mUnk_00];
-                    q->mUnk_00 = r->mUnk_00;
-                    q->mUnk_02 = r->mUnk_02;
-                    q->mUnk_04 = r->mUnk_04;
-                    q->mUnk_14 = r->mUnk_14;
+                    func_020265c8(a, a->mUnk_1014[i], a->mUnk_4c14[i].mUnk_00, a->mUnk_4c14[i].mUnk_08);
+                    a->mUnk_1014[i][a->mUnk_4c14[i].mUnk_00] = a->mUnk_1014[i][0];
                     break;
                 case 3:
-                    e->mUnk_0c -= 0x30000;
-                    if (e->mUnk_0c <= 0x100000) {
-                        e->mUnk_04++;
+                    a->mUnk_4c14[i].mUnk_0c -= 0x30000;
+                    if (a->mUnk_4c14[i].mUnk_0c <= 0x100000) {
+                        a->mUnk_4c14[i].mUnk_04++;
                     }
                     break;
                 default:
-                    e->mUnk_00 = -1;
+                    a->mUnk_4c14[i].mUnk_00 = -1;
                     break;
             }
         }
@@ -132,8 +121,6 @@ void func_020257e8(Unk02024a4c *a, Unk020655e0 *b) {
     }
 }
 
-// non-matching: size: 28 bytes smaller; the two stores of 0 to mUnk_ddd0 are plain str/str, not movs r1, #0 / str /
-// movne r1, #76 / ldrne r1, [r1] / strne / streq
 void func_020254e8(Unk02022808 *a) {
     s32 x = a->mUnk_4c84;
     s32 y = a->mUnk_4c86;
@@ -196,8 +183,6 @@ void func_020254e8(Unk02022808 *a) {
     func_020248b8(a, a->mUnk_e0f0, 6);
 }
 
-// non-matching: size, frame: 28 bytes smaller; the two stores of 0 to mUnk_ddd0 are plain str/str, not movs r1, #0 /
-// str / movne r1, #76 / ldrne r1, [r1] / strne / streq
 void func_020253a4(Unk02022808 *a, Vec3 *b, Vec3 *c) {
     s32 r;
     Unk020655e0C t;

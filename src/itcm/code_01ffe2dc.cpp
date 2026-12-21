@@ -9,10 +9,24 @@ static inline s32 func_01ffe2dc_inline(s32 a, s32 b, s32 c, s32 d) {
     return (s32) (((s64) e * e + 0x800) >> 12) + (s32) (((s64) f * f + 0x800) >> 12);
 }
 
-// non-matching: size, frame: sub sp #68 vs #108; the loop registers r6, r7 vs r9, r8; the two subtractions before the
-// inner loop vs none; 68 bytes smaller
+// non-matching: size, frame: the loop registers r5, r6 vs r8, r9; the pair s, t in one stack slot vs two; 0x650 vs
+// 0x654 bytes
 extern "C" s32 func_01ffe2dc(Unk02058450E *a, s32 *b, s32 *c, s32 *d, s32 e) {
-    s32 f, g, h, i, j, k, l, m, n, o, p, q, r, s, t;
+    s32 g;
+    s32 h;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 l;
+    s32 m;
+    s32 n;
+    s32 o;
+    s32 p;
+    s32 q;
+    s32 r;
+    s32 f;
+    s32 s;
+    s32 t;
     Unk02058450D u;
 
     f = b[0] << 6;
@@ -24,9 +38,9 @@ extern "C" s32 func_01ffe2dc(Unk02058450E *a, s32 *b, s32 *c, s32 *d, s32 e) {
     r = (s32) (((s64) (e << 6) * (e << 6) + 0x800) >> 12);
     k = 0;
     for (n = c[1]; n <= c[3]; n++) {
-        o = (n + 1) << 18;
-        p = n << 18;
         for (m = c[0]; m <= c[2]; m++) {
+            o = (n + 1) << 18;
+            p = n << 18;
             u = func_020586a8(a, m, n);
             s = u.mUnk_00;
             t = u.mUnk_04;

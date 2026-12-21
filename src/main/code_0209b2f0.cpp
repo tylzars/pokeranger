@@ -139,13 +139,13 @@ Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
             r4 = (const u8 *) data_020f18b4->mUnk_14c;
             r6 = (const u8 *) data_020f18b4->mUnk_158;
             func_020b5124(&k);
-            func_020b5148(&k, r4, r6);
+            func_020b5148(&k, r4, (u32) r6);
             a->mUnk_1c = (Unk0209b1a4B **) func_020b4fb0(&k, data_020ef08c);
             a->mUnk_28 = *(s32 *) a->mUnk_1c;
             r4 = (const u8 *) data_020f18b4->mUnk_150;
             r6 = (const u8 *) data_020f18b4->mUnk_15c;
             func_020b5124(&l);
-            func_020b5148(&l, r4, r6);
+            func_020b5148(&l, r4, (u32) r6);
             a->mUnk_24 = (s32 *) func_020b4fb0(&l, data_020ef094);
         }
     }

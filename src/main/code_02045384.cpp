@@ -12,14 +12,11 @@
 
 #pragma thumb on
 
-static inline s32 func_02045384_inline(Vec3 *p, Vec3 *q) {
-    return p->x == q->x && p->y == q->y && p->z == q->z;
-}
-
-// non-matching: size, frame: 4 bytes larger, frame 0x34 not 0x3c; the four zero words are stored at other stack offsets
-// and in another order; the byte load at +0x412 comes after the halfword load at +0x410, not before
+// non-matching: frame, regs, order: the counter in r6 and the element pointer in r4 vs r4 and r6; the zero stores at
+// sp+20 then sp+16 vs sp+16 then sp+20; the ldr at +0xce loads [r5, #4] vs [r6, r7]; the ldrb at +0xee uses r0 vs r3;
+// 28 words differ (first +0x4c)
 void func_02045384(Unk02044bd4 *a) {
-    s32 t;
+    u16 t;
     s32 e;
     s32 f;
     s32 g;
@@ -35,7 +32,6 @@ void func_02045384(Unk02044bd4 *a) {
         g = h = f = e = i = 0;
         for (; i < a->mUnk_00->mUnk_00; i++) {
             Unk02044bd4 *r6;
-            Vec3 c;
             if (a->mUnk_00 != 0 && i <= a->mUnk_00->mUnk_00) {
                 if ((((Unk02044bd4 *) ((u8 *) a + i * 40))->mUnk_214[0].mUnk_00->mUnk_84 & 1) == 0) {
                     j = e;
@@ -49,13 +45,11 @@ void func_02045384(Unk02044bd4 *a) {
                 continue;
             }
             r6 = (Unk02044bd4 *) ((u8 *) a + i * 40);
-            c = *r6->mUnk_214[0].mUnk_00->vfunc_08();
-            if (func_02045384_inline(&v, &c)) {
+            Vec3 c = *r6->mUnk_214[0].mUnk_00->vfunc_08();
+            if (v.x == c.x && v.y == c.y && v.z == c.z) {
                 continue;
             }
-            v.x = c.x;
-            v.y = c.y;
-            v.z = c.z;
+            v = c;
             func_02006fc8((Unk02006fc8 *) r6->mUnk_214[0].mUnk_00, t);
             r6->mUnk_214[0].mUnk_00->mUnk_8c.mUnk_0e = a->mUnk_04->mUnk_40c;
             r6->mUnk_214[0].mUnk_00->mUnk_84 |= 0x100;

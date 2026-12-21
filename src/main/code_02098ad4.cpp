@@ -324,14 +324,11 @@ void func_02098d1c(Unk020f4754 *a, s32 b, u32 c) {
     }
 }
 
-// non-matching: size, frame: sub sp #12 vs #20; lsls #11 and lsrs #16 at +0x6a vs lsrs #5, strh and ldrh at [sp, #12];
-// the four mUnk_54, mUnk_58, mUnk_5c, mUnk_60 blocks: ldr r4 then ldr r0, cmp r4 vs ldr r0, cmp r0, ldr r4; 8 bytes
-// smaller
 void func_02098b48(Unk020f4754 *a) {
     s32 b;
     s32 c;
     u32 k;
-    u16 i;
+    u16 r[2];
     s32 d = -1;
     s32 e;
     s32 f;
@@ -350,8 +347,8 @@ void func_02098b48(Unk020f4754 *a) {
     }
     if (d != -1) {
         UnkStruct_0209a610 **h = &a->mUnk_34[c];
-        i = func_0201cf50((Unk0201cf50 *) (*h)->mUnk_68) >> 5;
-        MIi_CpuClear16(i, a->mUnk_2c, 0x800);
+        *(u16 *) r = func_0201cf50((Unk0201cf50 *) (*h)->mUnk_68) >> 5;
+        MIi_CpuClear16(r[0], a->mUnk_2c, 0x800);
         for (f = 0; f < 8; f++) {
             UnkStruct_0209a610 *g = a->mUnk_34[f];
             if (g != 0 && g->mUnk_64 != 0 && d == g->mUnk_4e) {
@@ -369,28 +366,22 @@ void func_02098b48(Unk020f4754 *a) {
             func_02098d1c(a, d, k);
         }
         if (a->mUnk_54 != 0) {
-            d = (*a->mUnk_54)->mUnk_00;
-            func_020b6674(data_020f5008, 54, (s32) func_02098da8(a, 1), d, 32);
+            func_020b6674(data_020f5008, 54, (s32) func_02098da8(a, 1), d = (*a->mUnk_54)->mUnk_00, 32);
         }
         if (a->mUnk_58 != 0) {
-            d = (*a->mUnk_58)->mUnk_00;
-            func_020b6674(data_020f5008, 54, (s32) func_02098da8(a, 0), d, 32);
+            func_020b6674(data_020f5008, 54, (s32) func_02098da8(a, 0), d = (*a->mUnk_58)->mUnk_00, 32);
         }
         if (a->mUnk_5c != 0) {
-            d = (*a->mUnk_5c)->mUnk_00;
-            func_020b6674(data_020f5008, 103, (s32) func_02098da8(a, 1), d, 32);
+            func_020b6674(data_020f5008, 103, (s32) func_02098da8(a, 1), d = (*a->mUnk_5c)->mUnk_00, 32);
         }
         if (a->mUnk_60 != 0) {
-            d = (*a->mUnk_60)->mUnk_00;
-            func_020b6674(data_020f5008, 103, (s32) func_02098da8(a, 0), d, 32);
+            func_020b6674(data_020f5008, 103, (s32) func_02098da8(a, 0), d = (*a->mUnk_60)->mUnk_00, 32);
         }
     }
     for (f = 0; f < 8; f++) {
         UnkStruct_0209a610 *g = a->mUnk_34[f];
         if (g != 0 && (g->mUnk_4d & 4) > 0) {
-            if (g != 0) {
-                delete g;
-            }
+            delete g;
             a->mUnk_34[f] = 0;
         }
     }

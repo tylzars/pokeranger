@@ -7,7 +7,6 @@ struct Unk02022808;
 struct Unk02027124C;
 
 extern u8 data_020e6338[];
-extern u8 data_020e62d4[];
 
 struct Unk02027124B {
     /* 0x00 */ u8 pad_00[0x52];

@@ -22,7 +22,7 @@ inline Unk020fb6ccB::~Unk020fb6ccB() {
     data_ov001_020ff620 = 0;
 }
 
-void func_ov001_020fba8c(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s32 e) {
+void func_ov001_020fba8c(UnkStruct_020fb6ccC *a, s16 b, s16 c, s32 d, s32 e) {
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_TRANS = 0xd0000;
     reg_G3_MTX_TRANS = 0xb0000;
@@ -43,7 +43,7 @@ void func_ov001_020fba8c(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s32 e) {
     G3X_InitMtxStack();
 }
 
-void func_ov001_020fb964(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s16 e, s32 f, u8 g) {
+void func_ov001_020fb964(UnkStruct_020fb6ccC *a, s16 b, s16 c, s32 d, s16 e, s32 f, u8 g) {
     f = (s16) (6 - f % 7);
     reg_G3_TEXIMAGE_PARAM =
         func_ov001_020fd744_inline2((Unk020fd744) a->mUnk_194.mUnk_00, func_ov001_020feaf0(a->mUnk_194.mUnk_04 - 1) - 2,

@@ -20,14 +20,12 @@ extern u8 OSi_Initialized[];
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
 
-// non-matching: size: 12 bytes smaller; push {lr} vs push {r4, r5, lr}; the base pointer and the zero of the
-// clear loop in caller-saved registers vs r4 and r5
+// non-matching: pool, regs, order: 12 bytes smaller; push {lr} vs push {r4, r5, lr}; the base pointer and the zero of
+// the clear loop in caller-saved registers vs r4 and r5
 void func_020c65fc(void) {
-    Unk020f699c *p = &data_020f699c;
-    OSThread *t;
     s32 i;
     u8 *a;
-    s32 c = (s32) SDK_SYS_STACKSIZE;
+    s32 c;
     u8 *b;
 
     if (data_020f6990 != 0) {
@@ -35,34 +33,34 @@ void func_020c65fc(void) {
     }
     data_020f6990 = 1;
     for (i = 0; i < 16; i++) {
-        p->mUnk_14[i] = 0;
+        data_020f699c.mUnk_14[i] = 0;
     }
-    t = &data_020f6a84;
-    t->mPriority = 16;
-    t->mId = 0;
-    t->mState = 1;
-    t->mNext = 0;
-    t->mProfiler = 0;
-    p->mUnk_14[0] = t;
-    p->mUnk_0c = t;
-    p->mUnk_08 = t;
-    data_020f6994 = (Unk020f6994 *) &p->mUnk_08;
+    data_020f6a84.mPriority = 16;
+    data_020f6a84.mId = 0;
+    data_020f6a84.mState = 1;
+    data_020f6a84.mNext = 0;
+    data_020f6a84.mProfiler = 0;
+    data_020f699c.mUnk_14[0] = &data_020f6a84;
+    data_020f699c.mUnk_0c = &data_020f6a84;
+    data_020f699c.mUnk_08 = &data_020f6a84;
+    data_020f6994 = (Unk020f6994 *) &data_020f699c.mUnk_08;
+    c = (s32) SDK_SYS_STACKSIZE;
     if (c <= 0) {
         a = (u8 *) (0x027c0060 - c);
     } else {
         a = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE - c);
     }
     b = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
-    t->mStackTop = b;
-    t->mStackBottom = a;
-    t->mStackWarningOffset = 0;
+    data_020f6a84.mStackTop = b;
+    data_020f6a84.mStackBottom = a;
+    data_020f6a84.mStackWarningOffset = 0;
     *(u32 *) (b - 4) = 0xfddb597d;
-    *(u32 *) t->mStackBottom = 0x7bf9dd5b;
-    t->mUnk_90 = 0;
-    p->mUnk_02 = 16;
-    p->mUnk_00 = 0;
-    p->mUnk_04 = 0;
-    *(u32 *) 0x027fffa0 = (u32) p;
+    *(u32 *) data_020f6a84.mStackBottom = 0x7bf9dd5b;
+    data_020f6a84.mUnk_90 = 0;
+    data_020f699c.mUnk_02 = 16;
+    data_020f699c.mUnk_00 = 0;
+    data_020f699c.mUnk_04 = 0;
+    *(u32 *) 0x027fffa0 = (u32) &data_020f699c;
     func_020c6170(0);
     func_020c64f4(&data_020f69f0, (void (*)(void *)) func_020c615c, 0, OSi_Initialized, 200, 31);
     data_020f69f0.mPriority = 32;

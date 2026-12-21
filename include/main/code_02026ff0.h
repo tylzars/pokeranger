@@ -4,6 +4,9 @@
 #include "main/code_02003260.h"
 
 struct Unk02026ff0B {
+    Unk02026ff0B() {
+        mUnk_00.mUnk_00 = 0;
+    }
     /* 0x00 */ Unk02003260G mUnk_00;
     /* 0x08 */ u8 mUnk_08;
     /* 0x09 */ u8 mUnk_09;

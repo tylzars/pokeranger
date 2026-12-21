@@ -11,19 +11,19 @@
 
 #pragma thumb off
 
-// non-matching: regs, sched: the mov of 0x800 at +0x20: ip vs r7; the add at +0x58: r7 vs r6; the lsl at +0x88: r6 vs
-// r7
+enum Unk01ffe930A { Unk01ffe930A_0 };
+
 extern "C" s32 func_01ffe930(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 *h) {
     s32 p = f - d;
     s32 r = a - d;
     s32 t = b - e;
     s32 q = g - e;
-    s32 u = MUL_FIXED12_ROUNDED(p, p) + MUL_FIXED12_ROUNDED(q, q);
+    Unk01ffe930A u = (Unk01ffe930A) (MUL_FIXED12_ROUNDED(p, p) + MUL_FIXED12_ROUNDED(q, q));
     s32 n = MUL_FIXED12_ROUNDED(r, p) + MUL_FIXED12_ROUNDED(t, q);
     s32 v = func_020c1734(n, u) << 6;
     s32 w = r - (MUL_FIXED12_ROUNDED(p, v) >> 6);
     s32 x = t - (MUL_FIXED12_ROUNDED(q, v) >> 6);
-    s32 z = MUL_FIXED12_ROUNDED(w, w) + MUL_FIXED12_ROUNDED(x, x);
+    Unk01ffe930A z = (Unk01ffe930A) (MUL_FIXED12_ROUNDED(w, w) + MUL_FIXED12_ROUNDED(x, x));
     s32 y = MUL_FIXED12_ROUNDED(c, c) - z;
     if (y < 0) {
         return 0;

@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-// non-matching: regs: ldr ip, [r0, #8] and ldr r3, [r0, #12] at +0xac and +0xb4 vs ldr r3 and ldr ip; orr with ip lsl
+// non-matching: sched: ldr ip, [r0, #8] and ldr r3, [r0, #12] at +0xac and +0xb4 vs ldr r3 and ldr ip; orr with ip lsl
 // #4 and r3 lsl #6 at +0xb8 and +0xbc vs r3 lsl #4 and ip lsl #6; 4 words differ (first +0xac)
 void func_02007230(Unk02007230 *a, Unk02007230 *b, u32 c) {
     if (b->mUnk_00 != 0) {
@@ -24,7 +24,7 @@ void func_02007230(Unk02007230 *a, Unk02007230 *b, u32 c) {
         u32 i = a->mUnk_04;
         g = a->mUnk_0c;
         u32 f = a->mUnk_10;
-        *(vu32 *) 0x040004a4 = d | (i | (h << 4) | (g << 6)) | (f << 24) | (e << 16);
+        *(vu32 *) 0x040004a4 = d | (i | (h << 4)) | (g << 6) | (f << 24) | (e << 16);
     } else {
         a->mUnk_10 = c;
         *(vu32 *) 0x040004a4 = 0x1e00c0 | (a->mUnk_10 << 24);

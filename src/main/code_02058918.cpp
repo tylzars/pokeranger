@@ -165,20 +165,19 @@ s32 func_02058af4(Unk02059db8E *a, s32 b) {
     return r;
 }
 
-// non-matching: size: the first parameter is in r3 where it is in r4 and the address of the member at +0x250 is in r4
-// where it is in r5; the second loop holds its base in a register, where the other reloads it each pass; 4 bytes larger
 s32 func_02058b8c(Unk02059db8E *a, u32 b) {
     u32 i;
     s32 j;
-    s32 n;
+    Unk02059db8B *d;
     for (i = 0; i < a->mUnk_258; i++) {
-        if (b == a->mUnk_250[i].mUnk_04) {
+        if (b == *(const u16 *) &a->mUnk_250[i].mUnk_04) {
             return a->mUnk_250[i].mUnk_0c;
         }
     }
-    n = a->mUnk_278;
-    for (j = 0; j < n; j++) {
-        if (b == a->mUnk_274[j].mUnk_08) {
+
+    for (j = 0; j < a->mUnk_278; j++) {
+        d = (Unk02059db8B *) &a->mUnk_274[(u32) j];
+        if (b == d->mUnk_08) {
             if (a->mUnk_274[j].mUnk_00 != 0) {
                 return a->mUnk_274[j].mUnk_00;
             }
@@ -189,11 +188,12 @@ s32 func_02058b8c(Unk02059db8E *a, u32 b) {
                 return a->mUnk_274[j].mUnk_04;
             }
             if (a->mUnk_274[j].mUnk_06 != 0) {
-                return a->mUnk_274[j].mUnk_06;
+                return a->mUnk_274[(u32) j].mUnk_06;
             }
             return 0;
         }
     }
+
     return 0;
 }
 
@@ -213,8 +213,6 @@ void func_02058c0c(Unk02059db8E *a, Unk02003260A *b, s32 c) {
     }
 }
 
-// non-matching: size: the first parameter is copied to r5 where it stays in r0, and the result is in r2 where it is in
-// r5; 4 bytes larger
 Unk02003260A *func_02058c70(Unk02059db8E *a, s32 b) {
     Unk02003260A *r;
     s32 i;
@@ -234,13 +232,10 @@ Unk02003260A *func_02058c70(Unk02059db8E *a, s32 b) {
         n = a->mUnk_268;
         for (; i < n; i++) {
             Unk02059db8 *q = &a->mUnk_264[i];
-            if (b == q->mUnk_10) {
-                if (func_02007818(&q->mUnk_1c) != 0) {
-                    r = q->mUnk_1c.mUnk_00;
-                } else {
-                    r = 0;
-                }
-                return r;
+            Unk02059db8 *c = a->mUnk_264;
+            if (b == *(const s16 *) &q->mUnk_10) {
+                r = func_02007818(&c[i].mUnk_1c) != 0 ? q->mUnk_1c.mUnk_00 : 0;
+                break;
             }
         }
     }
@@ -699,8 +694,6 @@ Unk02059db8E *func_020599e4(Unk02059db8E *a) {
     return a;
 }
 
-// non-matching: size, frame: sub sp is #36 against #28; the value held in r5 across the counting loops is in a stack
-// slot and the pointers at +0x26c and +0x274 are loaded into r5 before those loops; 12 bytes larger
 Unk02059db8E *func_02059a24(Unk02059db8E *a, UnkStruct_020519cc *b, Unk02059db8J *c, Unk020519ccB *d) {
     u32 i;
     u32 n;
@@ -789,12 +782,14 @@ Unk02059db8E *func_02059a24(Unk02059db8E *a, UnkStruct_020519cc *b, Unk02059db8J
     }
     a->mUnk_268 = 0;
     for (j = 0; j < a->mUnk_270; j++) {
-        if (a->mUnk_26c[j].mUnk_04 == b->mUnk_04) {
+        s32 t = a->mUnk_26c[j].mUnk_04;
+        if (t == b->mUnk_04) {
             a->mUnk_268++;
         }
     }
     for (j = 0; j < a->mUnk_278; j++) {
-        if (a->mUnk_274[j].mUnk_0a == b->mUnk_04) {
+        s32 t = a->mUnk_274[j].mUnk_0a;
+        if (t == b->mUnk_04) {
             a->mUnk_268++;
         }
     }
@@ -804,7 +799,8 @@ Unk02059db8E *func_02059a24(Unk02059db8E *a, UnkStruct_020519cc *b, Unk02059db8J
         if (f != 0) {
             m = 0;
             for (j = 0; j < a->mUnk_270; j++) {
-                if (a->mUnk_26c[j].mUnk_04 == b->mUnk_04) {
+                s32 t = a->mUnk_26c[j].mUnk_04;
+                if (t == b->mUnk_04) {
                     if (&a->mUnk_264[m] != 0) {
                         func_0205b38c(&a->mUnk_264[m], a, &a->mUnk_26c[j], b, j + 0x1000);
                     }
@@ -814,7 +810,8 @@ Unk02059db8E *func_02059a24(Unk02059db8E *a, UnkStruct_020519cc *b, Unk02059db8J
         } else {
             m = 0;
             for (j = 0; j < a->mUnk_278; j++) {
-                if (a->mUnk_274[j].mUnk_0a == b->mUnk_04) {
+                s32 t = a->mUnk_274[j].mUnk_0a;
+                if (t == b->mUnk_04) {
                     if (&a->mUnk_264[m] != 0) {
                         func_0205b184(&a->mUnk_264[m], a, &a->mUnk_274[j], b, j + 0x1000);
                     }

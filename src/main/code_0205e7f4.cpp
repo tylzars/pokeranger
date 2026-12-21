@@ -18,13 +18,9 @@
 
 #pragma thumb on
 
-enum Unk0205e7f4X { Unk0205e7f4X_0 };
-
-// non-matching: frame, pool, regs, order: movs r1, r0 at +0x56 and the stores at +0x58..+0x5e from r1 vs stores from r0
-// and movs r3, r0 at +0x5e; the loop body temporaries in r1, r2, r3 vs r0, r1, r2; the stores of the zero in r1 vs r3;
-// 85 words differ (first +0xc)
 void func_0205e7f4(Unk0205e7f4 *a) {
     s32 i = 0;
+    s32 k = 0;
     s32 v5 = 0;
     s32 v6 = 0;
     s32 v7 = 0;
@@ -37,12 +33,11 @@ void func_0205e7f4(Unk0205e7f4 *a) {
     s32 p4;
     s32 q;
     s32 r;
-    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 n;
-
+    s32 b;
     if (func_0205e7ec(a) != 0) {
         return;
     }
@@ -59,7 +54,6 @@ void func_0205e7f4(Unk0205e7f4 *a) {
     reg_G3_SPE_EMI = 0x7fff7fff;
     reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x69200000;
     reg_G3_TEXPLTT_BASE = t2 >> 3;
-    Unk0205e7f4X k = (Unk0205e7f4X) 0;
     for (i = 0; i < a->mUnk_18; i++) {
         Unk0205e7f4B *p = &a->mUnk_1c[i];
         if (p->mUnk_18 == 0) {
@@ -68,7 +62,7 @@ void func_0205e7f4(Unk0205e7f4 *a) {
         if (p->mUnk_19 == 0 && p->mUnk_1b == 0) {
             continue;
         }
-        n = (p->mUnk_1b * 0x3000) >> 12;
+        n = p->mUnk_1b * 0x3000 >> 12;
         if (n <= 0) {
             continue;
         }
@@ -102,26 +96,26 @@ void func_0205e7f4(Unk0205e7f4 *a) {
             q = a->mUnk_08;
             r = v5;
         }
-        reg_G3_MTX_PUSH = (s32) k;
+        reg_G3_MTX_PUSH = k;
         reg_G3_MTX_MODE = 2;
+        b = p->mUnk_14 + r;
         reg_G3_MTX_TRANS = p->mUnk_10 + q;
-        reg_G3_MTX_TRANS = (s32) k;
-        reg_G3_MTX_TRANS = p->mUnk_14 + r;
+        reg_G3_MTX_TRANS = k;
+        reg_G3_MTX_TRANS = b;
         reg_G3_BEGIN_VTXS = 1;
-        v1 = (u16) (p2 << 8 >> 16);
-        v2 = (u16) (p1 << 8 >> 16) << 16;
-        reg_G3_TEXCOORD = v1 | v2;
+        v2 = (u16) (p2 << 8 >> 16) << 16;
+        reg_G3_TEXCOORD = (u16) (p1 << 8 >> 16) | v2;
         reg_G3_VTX_16 = 0x2000e000;
-        reg_G3_VTX_16 = (s32) k;
+        reg_G3_VTX_16 = k;
         v3 = (u16) (p4 << 8 >> 16) << 16;
-        reg_G3_TEXCOORD = v1 | v3;
+        reg_G3_TEXCOORD = (u16) (p1 << 8 >> 16) | v3;
         reg_G3_VTX_XY = 0xe000e000;
         v4 = (u16) (p3 << 8 >> 16);
         reg_G3_TEXCOORD = v4 | v3;
         reg_G3_VTX_XY = 0xe0002000;
         reg_G3_TEXCOORD = v4 | v2;
         reg_G3_VTX_XY = 0x20002000;
-        reg_G3_END_VTXS = (s32) k;
+        reg_G3_END_VTXS = k;
         reg_G3_MTX_POP = 1;
     }
 }

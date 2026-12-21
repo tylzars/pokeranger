@@ -50,8 +50,10 @@ int func_0203ce74(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-// non-matching: size, frame: sub sp, #28 vs sub sp, #36; the loop-invariant offsets and the negated f held in registers
-// vs held in stack slots at [sp, #0], [sp, #28] and [sp, #32]; 4 bytes smaller; 113 words differ (first +0x2)
+// non-matching: frame, regs, order: sub sp at +0x2 and +0x272: #28 vs #36; the lsls at +0x17a and +0x194: r1 then ldr
+// r0, [pc] vs lsls r0, str to [sp, #28] and [sp, #32]; the loads at +0x21a and +0x222: movs r1, #0 and ldr r0, [sp,
+// #16] and [sp, #20] vs ldr r1, [pc] and ldr r0, [sp, #28] and [sp, #32]; the lsls and lsrs at +0x24e vs lsls #1; adds
+// r1, r0, #1 at +0x268 vs adds r0, r0, #1 and an extra ldr r1, [sp, #12]
 void func_0203cf30(UnkStruct_020346f0 *a) {
     s32 b = a->vfunc_13();
     s32 c = a->vfunc_99();
@@ -59,8 +61,9 @@ void func_0203cf30(UnkStruct_020346f0 *a) {
     s32 e = func_020448bc(b);
     s32 f;
     s32 g;
+    s32 i;
     if (e < 3 || func_02044920() < 45 ||
-        (a->mUnk_2f8->mUnk_1a68 != 0 ? (a->mUnk_2f8->mUnk_1a68->mUnk_15 != 0 ? 1 : 0) : 0) != 0) {
+        ((a->mUnk_2f8->mUnk_1a68 != 0) ? ((a->mUnk_2f8->mUnk_1a68->mUnk_15 != 0) ? (1) : (0)) : (0)) != 0) {
         a->mUnk_662 = 1;
         a->mUnk_663 = 0;
         a->mUnk_664 = 0;
@@ -84,10 +87,12 @@ void func_0203cf30(UnkStruct_020346f0 *a) {
             case 1:
                 f = 0x1922;
                 break;
+
             case 2:
                 f = 0x4b66;
                 break;
         }
+
     } else {
         f = func_0204487c(0x6488 / (e - 1) * (c - 1));
     }
@@ -97,31 +102,31 @@ void func_0203cf30(UnkStruct_020346f0 *a) {
         g = -data_020df688[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
     d->x += g * 0x1400 >> 12;
-    d->z += data_020df688[((((f < 0 ? -f : f) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1400 >> 12;
+    d->z += data_020df688[(((((f < 0) ? (-f) : (f)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1400 >> 12;
     s32 h = 0;
-    s32 m = -f;
-    s32 o1 = (((f << 16) / 0x6488 & 0xffff) >> 4) * 2;
-    s16 *p = &data_020df688[o1];
-    s32 o2 = (((m << 16) / 0x6488 & 0xffff) >> 4) * 2;
-    s16 *q = &data_020df688[o2];
-    for (; h < e; h++) {
-        g = f >= 0 ? *p : -*q;
-        d->x += g * 0xa00 >> 12;
-        d->z += data_020df688[((((f < 0 ? m : f) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
-        if (func_02040e78(a, d) != 0) {
-            if (h <= 2) {
-                a->mUnk_662 = 1;
-                func_0204462c(a, b, c, d);
+    s16 *p = &data_020df688[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    s16 *q = &data_020df688[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    if (h < e) {
+        do {
+            g = (f >= 0) ? (*p) : (-(*q));
+            d->x += g * 0xa00 >> 12;
+            d->z += data_020df688[(((((f < 0) ? (-f) : (f)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
+            if (func_02040e78(a, d) != 0) {
+                if (h <= 2) {
+                    a->mUnk_662 = 1;
+                    func_0204462c(a, b, c, d);
+                    return;
+                }
+                i = ((f << 16) / 0x6488 & 0xffff) >> 4;
+                g = (f >= 0) ? (data_020df688[i * 2]) : (-(*q));
+                d->x -= g * 0xa00 >> 12;
+                d->z -=
+                    data_020df688[(u16) (((((f < 0) ? (-f) : (f)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >>
+                    12;
                 return;
             }
-            g = f >= 0 ? data_020df688[o1] : -data_020df688[o2];
-            d->x -= g * 0xa00 >> 12;
-            if (f >= 0) {
-                m = f;
-            }
-            d->z -= data_020df688[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
-            return;
-        }
+            h++;
+        } while (h < e);
     }
 }
 

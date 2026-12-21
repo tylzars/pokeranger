@@ -50,36 +50,36 @@ void func_020c1204(s32 a, NNSSndHeap *b) {
     func_020c0830(&data_020f5e60, a);
 }
 
-// non-matching: regs: r7 and r8 swapped: the base pointer local is in r8 and the shifted local in r7
 BOOL func_020c1128(NNSSndHeap *a) {
     s32 i;
-    NNSSndStrmPlayer *p = data_020f6318;
-    s32 n;
+    u32 n;
     s32 j;
     u8 *r;
     void *m;
-
-    for (i = 0; i < 4; i++, p++) {
+    NNSSndStrmPlayer *d = data_020f6318;
+    for (i = 0; i < 4; i++, d++) {
         r = func_020bdec4(i);
         if (r == 0) {
             continue;
         }
-        p->mUnk_120 = r[0];
+        d->mUnk_120 = r[0];
         for (j = 0; j < r[0]; j++) {
-            p->mUnk_122[j] = (r + j)[1];
+            d->mUnk_122[j] = (r + j)[1];
         }
+
         if (a == 0) {
             continue;
         }
-        n = p->mUnk_120 << 11;
-        m = NNS_SndHeapAlloc(a, n, (NNSSndHeapDisposeCallback) func_020c0638, p, 0);
+        n = d->mUnk_120 << 11;
+        m = NNS_SndHeapAlloc(a, n, (NNSSndHeapDisposeCallback) func_020c0638, d, 0);
         if (m == 0) {
             return 0;
         }
-        func_020c09a4(p);
-        p->mUnk_128 = m;
-        p->mUnk_12c = n;
+        func_020c09a4(d);
+        d->mUnk_128 = m;
+        d->mUnk_12c = n;
     }
+
     return 1;
 }
 

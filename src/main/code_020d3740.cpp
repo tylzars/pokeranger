@@ -8,7 +8,7 @@
 
 #pragma thumb off
 
-// non-matching: size: 0x744 vs 0x880; 318 words differ (first +0x14)
+// non-matching: size: 0x7b4 vs 0x880; 306 words differ (first +0x14)
 s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
     Unk020d4de0 e;
     u8 f[513];
@@ -63,7 +63,7 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                         m = *(u32 *) (d - 4);
                     } else if (e.mUnk_04 == 6) {
                         d += 4;
-                        m = *(u32 *) (d - 4);
+                        m = *(s32 *) (d - 4);
                     } else {
                         d += 4;
                         m = *(u32 *) (d - 4);
@@ -104,7 +104,7 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                         m = *(u32 *) (d - 4);
                     } else if (e.mUnk_04 == 6) {
                         d += 4;
-                        m = *(u32 *) (d - 4);
+                        m = *(s32 *) (d - 4);
                     } else {
                         d += 4;
                         m = *(u32 *) (d - 4);
@@ -139,7 +139,7 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                         t = *(double *) (d - 8);
                     } else {
                         d += 8;
-                        t = *(double *) (d - 8);
+                        t = *(long double *) (d - 8);
                     }
                     p = func_020d3fc0(t, f + 512, e);
                     if (p == 0) {
@@ -154,7 +154,7 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                         t = *(double *) (d - 8);
                     } else {
                         d += 8;
-                        t = *(double *) (d - 8);
+                        t = *(long double *) (d - 8);
                     }
                     p = func_020d4738(t, f + 512, e);
                     if (p == 0) {

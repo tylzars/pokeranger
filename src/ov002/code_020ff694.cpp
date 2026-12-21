@@ -108,7 +108,7 @@ void Unk020fb90c::func_ov002_020ff938() {
     }
 }
 
-void Unk020fb90c::func_ov002_020ff9ac() {
+BOOL Unk020fb90c::func_ov002_020ff9ac() {
     mUnk_1e8->func_ov002_020faa4c();
-    mUnk_1e8->func_ov002_020fad88();
+    return mUnk_1e8->func_ov002_020fad88();
 }

@@ -14,6 +14,7 @@ struct Unk020f18b4E;
 
 struct Unk02012ef4C {
     Unk02012ef4C();
+    ~Unk02012ef4C();
     /* 0x00 */ u32 mUnk_00;
     /* 0x04 */ u8 mUnk_04;
     /* 0x05 */ u8 pad_05[0x3];

@@ -2,7 +2,7 @@
 #include "code_020badb8.h"
 #include "cpu_copy_fill_2.h"
 
-// non-matching: size, frame: 0x800 vs 0x804; 119 words differ
+// non-matching: size, frame: 0x800 vs 0x804; 99 words differ
 s32 func_020b85d4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d, Unk020ba6f4B *e, Unk020b9328 *f) {
     s32 v1 = 0;
     s32 v2;
@@ -26,9 +26,9 @@ s32 func_020b85d4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     Unk020ba6f4 *p3;
     u32 *v6;
     u32 *u2;
+    u32 r7;
     u32 *u3;
     u32 *r5;
-    u32 r7;
     s32 t;
 
     if (!(d->mUnk_00[0] & 1)) {

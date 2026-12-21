@@ -2,7 +2,7 @@
 #include "code_020badb8.h"
 #include "code_020b916c.h"
 
-// non-matching: size, frame: 0x598 vs 0x5a0; 191 words differ
+// non-matching: size, frame: 0x59c vs 0x5a0; 186 words differ
 s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d, Unk020ba6f4B *e) {
     s32 v1;
     s32 j;
@@ -80,7 +80,7 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     }
     r7 = p1->mUnk_00 + (v8 - 1);
     if (!(m + 1 <= a->mUnk_08 ? a : func_020bbdc8(a, m + 1))) {
-        return 0;
+        goto fail;
     }
     a->mUnk_0c = c->mUnk_0c ^ d->mUnk_0c;
     a->mUnk_04 = m;
@@ -185,4 +185,6 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
         b->mUnk_0c = v18;
     }
     return 1;
+fail:
+    return 0;
 }

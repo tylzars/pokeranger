@@ -242,14 +242,14 @@ public:
     s32 func_ov002_02107118(s32 a, u32 b);
     s32 func_ov002_02106f78(s32 a);
     s32 func_ov002_02106f38(s32 a);
-    s32 func_ov002_02106eec();
+    s32 func_ov002_02106eec(s32 a, s32 b);
     void func_ov002_02106edc(s32 a, s32 b);
     s32 func_ov002_02106ebc();
     void func_ov002_02106e80(u8 a);
     void func_ov002_02106e60(u8 a);
     virtual s32 func_v0(s32 a, s32 b);
     virtual s32 func_v1(s32 a, s32 b);
-    virtual s32 func_v2(s32 a, s32 b);
+    virtual void func_v2(s32 a, s32 b);
     virtual void func_v3();
     virtual void func_v4(s32 a, s32 b);
     virtual void func_v5(s32 a, s32 b);

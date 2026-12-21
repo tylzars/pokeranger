@@ -41,18 +41,18 @@ Unk020c7530N *func_020c7a14(Unk020c7530N *a, Unk020c7530N *b) {
     return b;
 }
 
-// non-matching: regs: the interrupt state: r6 vs r4; the first parameter and the list entry: r4 vs r6; 11 words
-// differ (first +0x8)
+static inline u32 func_020c78e8_inline(void) {
+    return OS_DisableInterrupts();
+}
+
 void *func_020c78e8(s32 a, s32 b, s32 c) {
-    u32 s = OS_DisableInterrupts();
+    u32 s = func_020c78e8_inline();
     Unk020c7530 *h = data_020f6be8[a];
+    Unk020c7530E *e;
     Unk020c7530N *p;
     Unk020c7530N *q;
-    Unk020c7530E *e;
     Unk020c7530N *r;
     u32 d;
-    u32 t;
-
     if (h == 0) {
         OS_RestoreInterrupts(s);
         return 0;
@@ -62,13 +62,14 @@ void *func_020c78e8(s32 a, s32 b, s32 c) {
     }
     e = &h->mUnk_10[b];
     p = e->mUnk_04;
-    t = c + 32;
-    c = (t + 31) & ~31;
+    c = c + 32;
+    c = (c + 31U) & ~31;
     for (q = p; q != 0; q = q->next) {
         if (c <= q->size) {
             break;
         }
     }
+
     if (q == 0) {
         OS_RestoreInterrupts(s);
         return 0;
@@ -149,32 +150,35 @@ void *func_020c777c(s32 a, void *b, void *c, s32 d) {
     return h->mUnk_08;
 }
 
-// non-matching: regs, sched: the first parameter and the counter share r4, the second parameter is in r6 and the third
-// in r5; here the first parameter is in r6, the second in r5, the third in r4 and the counter in r6; same instructions
 s32 func_020c76dc(s32 a, void *b, u8 *c) {
     u32 s = OS_DisableInterrupts();
     Unk020c7530 *h = data_020f6be8[a];
     Unk020c7530E *e;
     Unk020c7530N *x;
-    s32 n;
     s32 i;
+    s32 n;
 
     b = (void *) (((u32) b + 31) & ~31);
     c = (u8 *) ((u32) c & ~31);
     x = b;
     n = h->mUnk_04;
     i = 0;
-    for (e = h->mUnk_10; i < n; i++, e++) {
-        if (e->mUnk_00 < 0) {
-            e->mUnk_00 = (u32) c - (u32) b;
-            x->prev = 0;
-            x->next = 0;
-            x->size = e->mUnk_00;
-            e->mUnk_04 = x;
-            e->mUnk_08 = 0;
-            OS_RestoreInterrupts(s);
-            return i;
-        }
+    if (i < n) {
+        e = h->mUnk_10;
+        do {
+            if (e->mUnk_00 < 0) {
+                e->mUnk_00 = (u32) c - (u32) b;
+                x->prev = 0;
+                x->next = 0;
+                x->size = e->mUnk_00;
+                e->mUnk_04 = x;
+                e->mUnk_08 = 0;
+                OS_RestoreInterrupts(s);
+                return i;
+            }
+            i++;
+            e++;
+        } while (i < n);
     }
     OS_RestoreInterrupts(s);
     return -1;

@@ -498,63 +498,66 @@ void func_0208b800(UnkStruct_0208bf1c *a) {
     }
 }
 
-// non-matching: size, frame: the argument kept in r7 (adds r7, r0, #0) vs stored at sp+0 (str r0, [sp, #0]) and
-// reloaded before each use; the index of the loop over the 8-byte entries at sp+0x24 vs r6; the member slot address in
-// r6 vs r7; 4 bytes larger
+struct Unk0208b920A {
+    s32 mUnk_00;
+    s16 mUnk_04;
+    s16 mUnk_06;
+};
+
+// non-matching: size: the loop counter in r7 vs r6; the pointer to the member slot at [sp, #4] vs r7;
+// the case values in r6 vs str to [sp, #4]; the slot at sp+8 vs sp+28; 12 bytes smaller; 93 words differ (first
+// +0x2e)
 void func_0208b920(UnkStruct_0208bf1c *a) {
-    struct {
-        s32 mUnk_00;
-        s16 mUnk_04;
-        s16 mUnk_06;
-    } t[74];
+    Unk0208b920A t[74];
     Vec3 u;
     Vec3 *v1;
     Unk02040018E *o;
+    s32 d;
+    Unk020295fc **w;
+    s32 e;
     UnkStruct_020346f0 *l;
-    UnkStruct_02007bc4 *c;
     s32 v2;
     s32 v3;
     s32 n;
     s32 i;
     s32 k;
-    s32 r;
-    s32 e;
     s32 m;
-    s32 d;
     s32 x;
     s32 y;
     s32 x0;
     s32 x1;
     s32 y0;
     s32 y1;
-
     Vec3 v = *func_02017b34(data_020f18ac->mUnk_60dc)->vfunc_130();
-    v2 = ((u32) v.x << 7) >> 16;
-    v3 = ((u32) v.z << 7) >> 16;
-    func_020b66c8(data_020f5008, 129, (u16) ((v2 >> 2) & 255), (u16) ((v3 >> 2) & 255));
+    Vec3 b;
+    v2 = (u32) v.x << 7 >> 16;
+    v3 = (u32) v.z << 7 >> 16;
+    func_020b66c8(data_020f5008, 129, (u16) (v2 >> 2 & 255), (u16) (v3 >> 2 & 255));
     if (a->mUnk_585c != 0) {
         func_0202a148(a->mUnk_58b4[0],
                       ((0x388c - func_02017b34(data_020f18ac->mUnk_60dc)->vfunc_138()) / 0xc91 & 7) + 5);
         func_02029f5c(a->mUnk_58b4[0], func_02003e48((Unk02003260A *) func_02017b34(data_020f18ac->mUnk_60dc)) == 0);
         n = 0;
-        o = *(Unk02040018E **) ((u8 *) func_02017b34(data_020f18ac->mUnk_60dc) + 0x2f8);
-        m = *OFFSET_PTR(s32, o, 0x364);
+        o = *((Unk02040018E **) ((u8 *) func_02017b34(data_020f18ac->mUnk_60dc) + 0x2f8));
+        m = *((s32 *) ((u8 *) o + 0x364));
         for (i = 1; i < m; i++) {
             if (func_020502bc(o, i) != 0) {
-                u = func_0205032c(o, i);
+                b = func_0205032c(o, i);
+                u = b;
                 t[n].mUnk_00 = 3;
                 t[n].mUnk_04 = u.x >> 9;
                 t[n].mUnk_06 = u.z >> 9;
                 n++;
             }
         }
+
         for (l = o->vfunc_10()->mUnk_00; l != 0; l = l->mUnk_490) {
-            r = l->vfunc_54();
-            if (r == 3) {
+            e = l->vfunc_54();
+            if (e == 3) {
                 t[n].mUnk_00 = 2;
-            } else if (r == 5) {
+            } else if (e == 5) {
                 t[n].mUnk_00 = 4;
-            } else if (r == 6) {
+            } else if (e == 6) {
                 t[n].mUnk_00 = 6;
             } else {
                 continue;
@@ -564,13 +567,14 @@ void func_0208b920(UnkStruct_0208bf1c *a) {
             t[n].mUnk_06 = v1->z >> 9;
             n++;
         }
+
         for (l = o->mUnk_19a0; l != 0; l = l->mUnk_488) {
-            r = l->vfunc_54();
-            if (r == 3) {
+            e = l->vfunc_54();
+            if (e == 3) {
                 t[n].mUnk_00 = 2;
-            } else if (r == 5) {
+            } else if (e == 5) {
                 t[n].mUnk_00 = 4;
-            } else if (r == 6) {
+            } else if (e == 6) {
                 t[n].mUnk_00 = 6;
             } else {
                 continue;
@@ -580,6 +584,7 @@ void func_0208b920(UnkStruct_0208bf1c *a) {
             t[n].mUnk_06 = v1->z >> 9;
             n++;
         }
+
         k = 1;
         x0 = v2 - 256;
         x1 = v2 + 256;
@@ -589,7 +594,10 @@ void func_0208b920(UnkStruct_0208bf1c *a) {
             y = t[i].mUnk_06;
             x = t[i].mUnk_04;
             if (x > x0 && x < x1 && y > y0 && y < y1) {
-                func_02029f10(a->mUnk_58b4[k], (s16) (((x - v2) >> 2) + 62), (s16) (((y - v3) >> 2) + 88));
+                v2 = (u32) v.x << 7 >> 16;
+                v3 = (u32) v.z << 7 >> 16;
+                w = &a->mUnk_58b4[k];
+                func_02029f10(*w, (s16) ((x - v2 >> 2) + 62), (s16) ((y - v3 >> 2) + 88));
                 d = 0;
                 switch (t[i].mUnk_00) {
                     case 1:
@@ -608,15 +616,17 @@ void func_0208b920(UnkStruct_0208bf1c *a) {
                         d = 1;
                         break;
                 }
-                if (d != func_0202a140(a->mUnk_58b4[k])) {
-                    func_02029e84(a->mUnk_58b4[k]);
-                    func_0202a148(a->mUnk_58b4[k], d);
+
+                if (d != func_0202a140(*w)) {
+                    func_02029e84(*w);
+                    func_0202a148(*w, d);
                 }
                 k++;
             }
         }
+
         for (; k < 30; k++) {
-            func_02029f10(a->mUnk_58b4[k], -32, -32);
+            func_02029f10(*w, -32, -32);
         }
     }
 }

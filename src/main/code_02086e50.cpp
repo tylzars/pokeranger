@@ -29,8 +29,6 @@ static inline s32 func_02086e50_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: regs: the subtraction result in the third index expression in r2 vs r3; the loaded word at +0x60 in
-// r3 vs r2; 8 words differ (first +0x124)
 void UnkStruct_020873ec::func_v29() {
     u16 *a;
     u16 *f;
@@ -49,6 +47,7 @@ void UnkStruct_020873ec::func_v29() {
     Unk02096248B *r;
     FSFile s;
     u32 n;
+    s32 l;
     if (mUnk_54d0 == 0x1000) {
         return;
     }
@@ -79,7 +78,8 @@ void UnkStruct_020873ec::func_v29() {
         func_020872ec(c, func_02097f74(data_020f474c, 5, *OFFSET_PTR(u32, OFFSET_PTR(u8, w->mUnk_144, k * 100), 0x58)));
         w = data_020f18b4;
         i = mUnk_54d0;
-        k = i - 0x1000;
+        l = i - 0x1000;
+        k = l;
         m = k;
         if (k < 0) {
             m = 0;

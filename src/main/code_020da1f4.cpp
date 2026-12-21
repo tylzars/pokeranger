@@ -11,14 +11,15 @@ static inline u8 func_020da1f4_inline(u8 *p) {
     return *p & 0x1f;
 }
 
-// non-matching: size: the first byte load and the ands at +0x1c use r1 and r0, not r0 and r1; the loop at the end keeps
-// the pointer in r2 and uses it for the add and ldrb, with no reload into r0; 4 bytes smaller
+// non-matching: regs: ldrb r1 at +0x1c, ands r0, r1 at +0x20 and the and of r1 at +0x68 vs ldrb r0, ands r1, r0 and the
+// and of r0; 3 words differ (first +0x1c)
 u8 func_020da1f4(Unk020da588E *a) {
     Unk020da588D *d;
     u8 r;
     u8 *q;
     u8 c;
     Unk020da1f4B w;
+    Unk020da588B *b;
 
     d = &a->mUnk_18;
     for (;;) {
@@ -131,9 +132,10 @@ u8 func_020da1f4(Unk020da588E *a) {
         }
         break;
     }
-    while ((r = func_020da1f4_inline(a->mUnk_00.mUnk_08)) == 1) {
-        func_020d931c(a->mUnk_00.mUnk_08 + 1, &w.mUnk_9c);
-        a->mUnk_00.mUnk_08 += w.mUnk_9c;
+    b = &a->mUnk_00;
+    while ((r = func_020da1f4_inline(b->mUnk_08)) == 1) {
+        func_020d931c(b->mUnk_08 + 1, &w.mUnk_9c);
+        b->mUnk_08 += w.mUnk_9c;
     }
     return r;
 }

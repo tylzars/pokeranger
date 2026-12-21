@@ -18,7 +18,7 @@ class Unk020f4724B;
 struct Unk020fdb7cB;
 class UnkStruct_021017fc;
 
-void func_ov000_020fcb50(s32 a, s32 b);
+void func_ov000_020fcb50(s32 a, s16 b);
 void func_ov000_020fc9cc();
 
 class UnkStruct_020fc7f8 : public UnkStruct_0201f360 {

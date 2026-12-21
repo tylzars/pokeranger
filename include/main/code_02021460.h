@@ -14,5 +14,4 @@ void func_02021b40(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e);
 void func_02021b64(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e);
 void func_02021b80(Unk02022808 *a);
 void func_02021c6c();
-void func_02021c70(Unk02022808 *a);
 void func_02021cac();

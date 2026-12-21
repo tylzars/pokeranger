@@ -122,7 +122,7 @@ public:
     UnkStruct_020e5454();
     virtual s32 func_v0(s32 a, s32 b);
     virtual s32 func_v1(s32 a, s32 b);
-    virtual s32 func_v2(s32 a, s32 b);
+    virtual void func_v2(s32 a, s32 b);
     virtual void func_v3();
     virtual void func_v4(s32 a, s32 b);
     virtual void func_v5(s32 a, s32 b);
@@ -251,7 +251,7 @@ class UnkStruct_0201ea2c : public UnkStruct_020e5454, public UnkStruct_0201f628 
 public:
     UnkStruct_0201ea2c();
     virtual s32 func_v0(s32 a, s32 b);
-    virtual s32 func_v2(s32 a, s32 b);
+    virtual void func_v2(s32 a, s32 b);
     virtual void func_v3();
     virtual void func_v4(s32 a, s32 b);
     virtual void func_v5(s32 a, s32 b);

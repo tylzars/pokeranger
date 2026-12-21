@@ -31,6 +31,8 @@
 
 #pragma thumb on
 
+enum Unk0205dbd4F { Unk0205dbd4F_0 };
+
 // non-matching: size, call: 0x20 bytes vs 0x38; the base constructor inline in a thumb copy vs a blx at +8 in an arm
 // function
 inline UnkStruct_02002970::UnkStruct_02002970() {
@@ -329,7 +331,7 @@ void UnkStruct_0205dbd4::func_0205d9e0() {
             mUnk_08->vfunc_82();
         }
         if (mUnk_18[0].mUnk_00 != 0) {
-            UnkStruct_02002970 *o = (UnkStruct_02002970 *) mUnk_18[0].mUnk_04;
+            UnkStruct_02002970 *o = &mUnk_18[0].mUnk_04;
             if (o->func_v6() == 0) {
                 o->func_v2(mUnk_18[0].mUnk_00);
             }
@@ -344,11 +346,11 @@ void UnkStruct_0205dbd4::func_0205da40(s32 a, s32 b) {
     if (a != 0) {
         if (a == mUnk_18[0].mUnk_00) {
             mUnk_18[0].mUnk_00 = 0;
-            ((UnkStruct_02002970 *) mUnk_18[0].mUnk_04)->func_v4(b);
+            (&mUnk_18[0].mUnk_04)->func_v4(b);
         }
     } else if (mUnk_18[0].mUnk_00 != 0) {
         mUnk_18[0].mUnk_00 = 0;
-        ((UnkStruct_02002970 *) mUnk_18[0].mUnk_04)->func_v4(b);
+        (&mUnk_18[0].mUnk_04)->func_v4(b);
     }
 }
 
@@ -410,11 +412,9 @@ void UnkStruct_0205dbd4::func_v2(Unk0205dbd4A *a) {
     a->mUnk_04 = mUnk_18[0].mUnk_00;
 }
 
-// non-matching: pool, regs, order: the loads of data_020f44bc and its member at +0x6f38 come at +0x8 and the multiply
-// by 0x5c is muls r1, r0 vs the word at +8 of the pointer at +8 loaded first and muls r0, r1; 5 words differ (first
-// +0x8)
 void UnkStruct_0205dbd4::func_v18(s32 a) {
-    Unk02003260P *p = &data_020f44bc->mUnk_6f38[mUnk_08->mUnk_08];
+    Unk0205dbd4F k = (Unk0205dbd4F) mUnk_08->mUnk_08;
+    Unk02003260P *p = &data_020f44bc->mUnk_6f38[(s32) k];
     if (p != 0) {
         func_v17(a, (p->mUnk_3c[a].mUnk_00 << 9) / 60);
     }
@@ -431,29 +431,20 @@ UnkStruct_0205dbd4::~UnkStruct_0205dbd4() {
     if (mUnk_14 != 0) {
         delete mUnk_14;
     }
-    func_020daa10((u8 *) mUnk_18, 1, 0x24, (void (*)(void *)) func_0205dc08);
 }
 
-Unk0205dbd4E *func_0205dc08(Unk0205dbd4E *a) {
-    ((UnkStruct_02002970 *) a->mUnk_04)->UnkStruct_02002970::~UnkStruct_02002970();
-    return a;
-}
+Unk0205dbd4E::~Unk0205dbd4E() {}
 
-// non-matching: size: 4 bytes larger; the word at +8 of the pointer at +8 is loaded after the loads of data_020f44bc
-// and its member at +0x6f38, with the multiply writing r1; the three-way stores at +0x54 hold their value in r2 and
-// compute the element address after it, where r1 would be computed first
-UnkStruct_0205dbd4::UnkStruct_0205dbd4(Unk02040018E *a) {
+// non-matching: size: 4 bytes larger; the three stores at +0x110: movs r2 and str r2, [r0, #84] vs movs r0 and
+// str r0, [r1, #84]; the address at +0xfe: shared with the later loads vs recomputed after the stores; 64 words differ
+// (first +0x8)
+UnkStruct_0205dbd4::UnkStruct_0205dbd4(Unk02040018E *a)
+    : mUnk_04(0), mUnk_05(0), mUnk_06(0), mUnk_08(a), mUnk_0c(7), mUnk_10(7), mUnk_14(0) {
     s32 i;
     Unk02003260P *p;
-    mUnk_04 = 0;
-    mUnk_05 = 0;
-    mUnk_06 = 0;
-    mUnk_08 = a;
-    mUnk_0c = 7;
-    mUnk_10 = 7;
-    mUnk_14 = 0;
-    func_020dab14((u8 *) mUnk_18, 1, 0x24, (void (*)(void *)) func_0205ded4, (void (*)(void *)) func_0205dc08);
-    p = &data_020f44bc->mUnk_6f38[mUnk_08->mUnk_08];
+    Unk0205dbd4F k;
+    k = (Unk0205dbd4F) mUnk_08->mUnk_08;
+    p = &data_020f44bc->mUnk_6f38[(s32) k];
     mUnk_3c = mUnk_40 = mUnk_44 = 0;
     mUnk_48 = 0;
     mUnk_4c = 2;
@@ -526,17 +517,8 @@ UnkStruct_0205dbd4::UnkStruct_0205dbd4(Unk02040018E *a) {
     mUnk_18[0].mUnk_00 = 0;
 }
 
-// non-matching: size: 4 bytes larger; a compare of r4 with zero and a branch over the call at +0xc is emitted before
-// the call
-Unk0205dbd4E *func_0205ded4(Unk0205dbd4E *a, s32 b) {
-    new (&a->mUnk_04) UnkStruct_02002970();
-    return a;
-}
+Unk0205dbd4E::Unk0205dbd4E() {}
 
-// non-matching: size: 0x18 bytes smaller; this is in r4 and the loop counter in r6 where r5 and r4 are used; the
-// distance is in r0 for the first two branches where r2 is used; the pointer at +0xc is reloaded and added to the
-// offset for each compare, where the distance stays in r2 and the element address is recomputed with a multiply by 0x30
-// before the last call
 void UnkStruct_0205e2d0::func_0205e140() {
     s32 i;
     s32 f = func_0201c21c(data_020f18b8, 0x100078) > 0 ? 1 : 0;
@@ -552,7 +534,6 @@ void UnkStruct_0205e2d0::func_0205e140() {
     for (i = 0; i < mUnk_10; i++) {
         s32 v;
         s32 d;
-        Unk0205e2d0A *e;
         if (f != 0) {
             mUnk_08[i].func_v4(t);
             continue;
@@ -566,33 +547,31 @@ void UnkStruct_0205e2d0::func_0205e140() {
         if (mUnk_08[i].func_v6() == 0) {
             mUnk_08[i].func_v2(mUnk_0c[i].mUnk_14);
         }
-        e = &mUnk_0c[i];
-        if (e->mUnk_00 == 0 && e->mUnk_04 == 0) {
-            v = e->mUnk_10;
+        if (mUnk_0c[i].mUnk_00 == 0 && mUnk_0c[i].mUnk_04 == 0) {
+            v = mUnk_0c[i].mUnk_10;
         } else {
-            if (e->mUnk_04 == 0) {
-                d = e->mUnk_00 - v1;
+            if (mUnk_0c[i].mUnk_04 == 0) {
+                d = mUnk_0c[i].mUnk_00 - v1;
                 if (d < 0) {
                     d = -d;
                 }
-            } else if (e->mUnk_00 == 0) {
-                d = e->mUnk_04 - v2;
+            } else if (mUnk_0c[i].mUnk_00 == 0) {
+                d = mUnk_0c[i].mUnk_04 - v2;
                 if (d < 0) {
                     d = -d;
                 }
             } else {
-                w.x = e->mUnk_00 - v1;
+                w.x = mUnk_0c[i].mUnk_00 - v1;
                 w.z = mUnk_0c[i].mUnk_04 - v2;
                 d = func_020b126c(&w);
             }
-            e = &mUnk_0c[i];
-            if (d <= e->mUnk_08) {
-                v = e->mUnk_10;
-            } else if (d >= e->mUnk_0c) {
-                v = e->mUnk_11;
+            if (d <= mUnk_0c[i].mUnk_08) {
+                v = mUnk_0c[i].mUnk_10;
+            } else if (d >= mUnk_0c[i].mUnk_0c) {
+                v = mUnk_0c[i].mUnk_11;
             } else {
-                s32 q = func_020c1734(d - e->mUnk_08, e->mUnk_0c - e->mUnk_08);
-                v = ((e->mUnk_10 << 12) + q * (e->mUnk_11 - e->mUnk_10)) >> 12;
+                s32 q = func_020c1734(d - mUnk_0c[i].mUnk_08, mUnk_0c[i].mUnk_0c - mUnk_0c[i].mUnk_08);
+                v = ((mUnk_0c[i].mUnk_10 << 12) + q * (mUnk_0c[i].mUnk_11 - mUnk_0c[i].mUnk_10)) >> 12;
             }
         }
         if (mUnk_12 != 127) {

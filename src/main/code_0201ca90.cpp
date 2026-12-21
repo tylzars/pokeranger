@@ -7,9 +7,8 @@ void func_0201ce14(Unk0201c9c4 *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32
     func_0201ca90(a, b, c, d, e, f, g, h, i, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// non-matching: size, frame: sub sp, #284 vs #276; ldr r3, [sp, #308] at +0x12 vs ldr r3, [sp, #300]; str r6, [sp,
-// #144] at +0x28 vs str r6, [sp, #132]; the stack words of the arrays and zero locals at 12 or 8 bytes higher offsets
-// vs lower; 22 bytes larger (0x398 vs 0x382); 218 words differ (first +0x2)
+// non-matching: frame, regs, order: x in r5, inner counter in r6 vs x in r3, inner counter in r2 in the first loop;
+// stack words ldr r0 [pc] at +0xa0 vs movs r5 #32; 126 words differ (first +0x60)
 void func_0201ca90(Unk0201c9c4 *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 l, u32 m,
                    u32 n, u32 o, u32 p, u32 q) {
     u32 v1[8];
@@ -17,16 +16,17 @@ void func_0201ca90(Unk0201c9c4 *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32
     u32 v3[8];
     u32 v4[8];
     u8 v5[8];
-    s32 r;
+    s32 s;
+    u32 r;
     s32 x;
     s32 y;
     s32 z;
-    s32 s;
-    s32 t;
-    s32 u;
     s32 v;
     s32 w;
-
+    s32 k0 = 0;
+    s32 t;
+    s32 y2;
+    u32 u;
     a->mUnk_000[0] = b;
     a->mUnk_000[1] = d;
     a->mUnk_000[2] = f;
@@ -51,131 +51,145 @@ void func_0201ca90(Unk0201c9c4 *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32
     v2[6] = o;
     v1[7] = p;
     v2[7] = q;
-    s32 k0 = 0;
     s32 k1 = 0;
     s32 k2 = 0;
     s32 k3 = ~k2;
     s32 k4 = 0;
+    s32 k8 = 0;
     s32 k5 = 0;
     r = 0;
     for (x = 0; x < 8; x++) {
-        a->mUnk_020[x] = k3;
+        a->mUnk_020[(s64) x] = k3;
         if (v1[x] != v2[x]) {
-            for (y = k0; y < x; y++) {
-                if (a->mUnk_020[y] == ~k4) {
+            for (s = k0; s < x; s++) {
+                if (a->mUnk_020[s] == ~k4) {
                     continue;
                 }
-                if ((x < 4 ? 1 : k1) != (y < 4 ? 1 : k2)) {
+                if (((s < 4) ? (1) : (k2)) != ((x < 4) ? (1) : (k1))) {
                     continue;
                 }
-                if ((v1[x] <= v1[y] && v1[y] < v2[x]) || (v1[y] <= v1[x] && v1[x] < v2[y])) {
-                    a->mUnk_020[x] = a->mUnk_020[y];
+                if (v1[x] <= v1[s] && v1[s] < v2[x] || v1[s] <= v1[x] && v1[x] < v2[s]) {
+                    a->mUnk_020[x] = a->mUnk_020[s];
                     if (v3[a->mUnk_020[x]] > v1[x]) {
                         v3[a->mUnk_020[x]] = v1[x];
                     }
-                    if (v4[a->mUnk_020[x]] < v2[x]) {
+                    u = v4[(u32) a->mUnk_020[x]];
+                    if (u < v2[x]) {
                         v4[a->mUnk_020[x]] = v2[x];
                     }
                     break;
                 }
             }
+
             if (a->mUnk_020[x] == ~k5) {
                 a->mUnk_020[x] = r;
-                v3[a->mUnk_020[x]] = v1[x];
                 v4[a->mUnk_020[x]] = v2[x];
+                v3[a->mUnk_020[x]] = v1[x];
                 v5[a->mUnk_020[x]] = 1;
                 r++;
             }
         }
     }
+
     s32 k6 = 0;
     s32 k7 = 0;
-    s32 k8 = 0;
     s32 k9 = 0;
     for (x = 0; x < r - 1; x++) {
         if (v5[x] == 0) {
             continue;
         }
-        for (y = x + 1; y < r; y++) {
-            if (v5[y] == 0) {
+        for (s = x + 1u; s < r; s++) {
+            if (v5[s] == 0) {
                 continue;
             }
-            if ((x < 4 ? 1 : k6) != (y < 4 ? 1 : k7)) {
+            if (((s < 4) ? (1) : (k7)) != ((x < 4) ? (1) : (k6))) {
                 continue;
             }
-            if ((v3[x] <= v3[y] && v3[y] < v4[x]) || (v3[y] <= v3[x] && v3[x] < v4[y])) {
-                v3[x] = v3[x] < v3[y] ? v3[x] : v3[y];
-                v4[x] = v4[x] <= v4[y] ? v4[y] : v4[x];
-                for (s = k8; s < 8; s++) {
-                    if (y == a->mUnk_020[s]) {
-                        a->mUnk_020[s] = x;
+            if (v3[x] <= v3[s] && v3[s] < v4[x] || v3[s] <= v3[x] && v3[x] < v4[s]) {
+                if (v3[x] < v3[s]) {
+                    v3[x] = v3[x];
+                } else {
+                    v3[x] = v3[s];
+                }
+                if (v4[x] <= v4[s]) {
+                    v4[x] = v4[s];
+                } else {
+                    v4[x] = v4[x];
+                }
+                for (y = k8; y < 8; y++) {
+                    if (s == a->mUnk_020[y]) {
+                        a->mUnk_020[y] = x;
                     }
                 }
-                v5[y] = k9;
+
+                v5[s] = k9;
             }
         }
     }
+
     s32 j0 = 0;
-    s32 j1 = 0;
     s32 j2 = 0;
+    s32 j1 = 0;
     s32 j3 = 0;
     s32 j4 = 0;
     s32 j5 = 0;
     s32 j6 = 0;
     s32 j7 = 0;
     s32 j8 = 0;
-    for (x = j0; x < r; x++) {
-        if (v5[x] == 0) {
+    for (t = j0; t < r; t++) {
+        if (v5[t] == 0) {
             continue;
         }
-        t = 0;
-        u = 0;
+        z = 0;
+        w = 0;
         v = 0;
         for (y = 0; y < 8; y++) {
-            if (x == a->mUnk_020[y]) {
-                s32 g1 = v1[y] == v3[x] ? 1 : j1;
-                s32 g2 = v2[y] == v4[x] ? 1 : j2;
+            if (t == a->mUnk_020[y]) {
+                s32 g1 = (v1[y] == v3[t]) ? (1) : (j1);
+                s32 g2 = (v2[y] == v4[t]) ? (1) : (j2);
                 if (g1 != 0 && g2 != 0) {
                     v++;
                 } else if (g1 != 0) {
                     a->mUnk_028[y] = 1;
-                    t++;
+                    z++;
                 } else if (g2 != 0) {
                     a->mUnk_028[y] = j3;
-                    u++;
+                    w++;
                 }
             }
         }
+
         if (v > 0) {
-            for (y = j8; y < 8; y++) {
-                if (x == a->mUnk_020[y]) {
-                    s32 g1 = v1[y] == v3[x] ? 1 : j4;
-                    s32 g2 = v2[y] == v4[x] ? 1 : j5;
-                    if (y >= 4) {
-                        if (y == 4) {
-                            a->mUnk_028[y] = j6;
-                            u++;
+            for (y2 = j8; y2 < 8; y2++) {
+                if (t == a->mUnk_020[y2]) {
+                    s32 g1 = (v1[y2] == v3[t]) ? (1) : (j4);
+                    s32 g2 = (v2[y2] == v4[t]) ? (1) : (j5);
+                    if (y2 >= 4) {
+                        if (y2 == 4) {
+                            a->mUnk_028[y2] = j6;
+                            w++;
                         } else {
-                            a->mUnk_028[y] = 1;
-                            t++;
+                            a->mUnk_028[y2] = 1;
+                            z++;
                         }
                     } else if (g1 != 0 && g2 != 0) {
-                        if (u > 0 || (t == 0 && u == 0)) {
-                            a->mUnk_028[y] = 1;
-                            t++;
+                        if (w > 0 || z == 0 && w == 0) {
+                            a->mUnk_028[y2] = 1;
+                            z++;
                         } else {
-                            a->mUnk_028[y] = j7;
-                            u++;
+                            a->mUnk_028[y2] = j7;
+                            w++;
                         }
                     }
                 }
             }
         }
     }
+
     for (x = 0; x < r; x++) {
         if (v5[x] != 0) {
             if (a->mUnk_030[x].mUnk_08 != 0) {
-                func_020b51f8((Unk020b51f8 *) &a->mUnk_030[x]);
+                func_020b51f8((Unk020b51f8 *) (&a->mUnk_030[x]));
             }
             a->mUnk_030[x].mUnk_00 = v3[x];
             a->mUnk_030[x].mUnk_04 = v4[x];

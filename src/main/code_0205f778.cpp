@@ -219,13 +219,12 @@ void func_0205fbfc(Unk0205f778D *a) {
     a->mUnk_10 = 1;
 }
 
-// non-matching: size, frame: sub sp, #92 vs #116; add r0, sp, #64 at +0x36 vs add r0, sp, #88 and an ldmia and stmia
-// copy to sp+64; the same for the member at sp+76 vs sp+100; no stores of the or of two halves to sp+0x24 to sp+0x34
-// vs the stores and their reloads; 36 bytes smaller (0x26c vs 0x290); 120 words differ (first +0x2)
+// non-matching: size, frame: the two struct copies at +0x36 and +0x4a use sp+92 / sp+68 and sp+104 / sp+80 vs sp+88 /
+// sp+64 and sp+100 / sp+76; the word at +0xec held in r0 and stored to sp+60 vs held in r4 and stored to sp+56; the
+// shifted sum at +0xdc in r4 vs r7; the or results stored after +0xf2 reach sp+64 vs sp+60; 4 bytes smaller (0x28c vs
+// 0x290); 96 words differ (first +0xc)
 void func_0205fc04(Unk0205f778D *a) {
     u8 *g;
-    Vec3 v;
-    Vec3 w;
     u32 t1;
     u32 t2;
     s32 k;
@@ -251,8 +250,8 @@ void func_0205fc04(Unk0205f778D *a) {
     if (g == 0) {
         return;
     }
-    v = func_02053e88(g);
-    w = func_02053dd0(g, (Unk02003260C *) a->mUnk_00);
+    Vec3 v = func_02053e88(g);
+    Vec3 w = func_02053dd0(g, (Unk02003260C *) a->mUnk_00);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = 0;
     reg_G3_MTX_MODE = 0;

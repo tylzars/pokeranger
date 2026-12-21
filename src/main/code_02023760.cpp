@@ -63,14 +63,14 @@ void func_020247a8(Unk02022808 *a) {
         if (a->mUnk_4c80 != 0 && a->mUnk_1004 != a->mUnk_1000) {
             s16 x = a->mUnk_4c84;
             s16 y = a->mUnk_4c86;
-            s32 v1 = a->mUnk_dd54 - y;
-            s32 v2 = a->mUnk_dd50 - x;
+            s32 v1 = a->mUnk_dd50.y - y;
+            s32 v2 = a->mUnk_dd50.x - x;
             if (FX_Sqrt((v2 * v2 + v1 * v1) << 12) >= 0x10000) {
                 Vec3 w;
                 Vec3 v;
                 Unk0206a318C u;
-                a->mUnk_dd50 = x;
-                a->mUnk_dd54 = y;
+                a->mUnk_dd50.x = x;
+                a->mUnk_dd50.y = y;
                 v = func_02027570(a);
                 w = v;
                 func_020248fc(&u, a, 0x8c, &w, a->mUnk_df40, 8, 0, 4);
@@ -87,14 +87,14 @@ void func_02024698(Unk02022808 *a) {
         if (a->mUnk_4c80 != 0 && a->mUnk_1004 != a->mUnk_1000) {
             s16 x = a->mUnk_4c84;
             s16 y = a->mUnk_4c86;
-            s32 v1 = a->mUnk_dd54 - y;
-            s32 v2 = a->mUnk_dd50 - x;
+            s32 v1 = a->mUnk_dd50.y - y;
+            s32 v2 = a->mUnk_dd50.x - x;
             if (FX_Sqrt((v2 * v2 + v1 * v1) << 12) >= 0x10000) {
                 Vec3 w;
                 Vec3 v;
                 Unk0206a318C u;
-                a->mUnk_dd50 = x;
-                a->mUnk_dd54 = y;
+                a->mUnk_dd50.x = x;
+                a->mUnk_dd50.y = y;
                 v = func_02027570(a);
                 w = v;
                 func_020248fc(&u, a, 0x83, &w, a->mUnk_dfa0, 10, 0, 4);
@@ -111,14 +111,14 @@ void func_02024550(Unk02022808 *a) {
         if (a->mUnk_4c80 != 0 && a->mUnk_1004 != a->mUnk_1000) {
             s16 x = a->mUnk_4c84;
             s16 y = a->mUnk_4c86;
-            s32 v1 = a->mUnk_dd54 - y;
-            s32 v2 = a->mUnk_dd50 - x;
+            s32 v1 = a->mUnk_dd50.y - y;
+            s32 v2 = a->mUnk_dd50.x - x;
             if (FX_Sqrt((v2 * v2 + v1 * v1) << 12) >= 0x10000) {
                 Vec3 w;
                 Vec3 v;
                 Unk0206a318C u;
-                a->mUnk_dd50 = x;
-                a->mUnk_dd54 = y;
+                a->mUnk_dd50.x = x;
+                a->mUnk_dd50.y = y;
                 v = func_02027570(a);
                 w = v;
                 w.y += func_0206b98c(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x151);
@@ -150,8 +150,8 @@ void func_020242a0(Unk02022808 *a) {
                 if (m > 0) {
                     Unk020655e0B *p;
                     s32 i;
-                    a->mUnk_dd50 = x;
-                    a->mUnk_dd54 = y;
+                    a->mUnk_dd50.x = x;
+                    a->mUnk_dd50.y = y;
                     if (m > 0x1000) {
                         m = 0x1000;
                     }
@@ -216,8 +216,8 @@ void func_0202421c(Unk02022808 *a) {
 void func_02024114(Unk02022808 *a) {
     if (a->mUnk_e1f8 == 9) {
         if (a->mUnk_4c80 != 0 && a->mUnk_1004 != a->mUnk_1000) {
-            s32 v2 = a->mUnk_dd50 - a->mUnk_4c84;
-            s32 v1 = a->mUnk_dd54 - a->mUnk_4c86;
+            s32 v2 = a->mUnk_dd50.x - a->mUnk_4c84;
+            s32 v1 = a->mUnk_dd50.y - a->mUnk_4c86;
             if (FX_Sqrt((v2 * v2 + v1 * v1) << 12) >= 0x18000) {
                 Vec3 w;
                 Vec3 v;
@@ -240,11 +240,11 @@ void func_02023fc8(Unk02022808 *a) {
         s32 f = 0;
         if (a->mUnk_4c80 != 0) {
             if (a->mUnk_1004 != a->mUnk_1000) {
-                s32 v1 = a->mUnk_dd50 - x;
-                s32 v2 = a->mUnk_dd54 - y;
+                s32 v1 = a->mUnk_dd50.x - x;
+                s32 v2 = a->mUnk_dd50.y - y;
                 if (FX_Sqrt((v1 * v1 + v2 * v2) << 12) >= 0x10000) {
-                    a->mUnk_dd50 = x;
-                    a->mUnk_dd54 = y;
+                    a->mUnk_dd50.x = x;
+                    a->mUnk_dd50.y = y;
                     f = 1;
                 }
             }
@@ -316,15 +316,15 @@ void func_02023d78(Unk02022808 *a) {
     }
 }
 
-// non-matching: size: the locals d, n, i in r7, r6, r5 vs r9, r7, r6, the first store of the element goes through its
-// own base register vs base plus 0xde00 for the rest; the loads of x and y at member +0x14 of the element vs +0x0
-// (reads at 0x1028 vs 0x1014); size 0x128 vs 0x11c; 59 words differ (first +0x8)
+// non-matching: frame, regs, order: a in r9 vs sl; d, n, i in r7, r5, r6 vs r9, r7, r6; c in fp and b in r8 vs b in fp
+// and c at [sp, #0]; the slots at sp+0, sp+4, sp+8 vs sp+4, sp+8, sp+12; the table address formed in r4 early vs r5
+// after the loop setup: 54 words differ (first +0x8)
 void func_02023c5c(Unk02022808 *a, s32 b, s32 c) {
     s32 t = a->mUnk_4c78;
     s32 d = a->mUnk_4c14[t].mUnk_00;
-    s32 n = d >> 6;
     s32 h = d >> 1;
     s32 i;
+    s32 n = d >> 6;
     s32 z = 0;
     s32 m;
     if (n == 0) {
@@ -336,15 +336,13 @@ void func_02023c5c(Unk02022808 *a, s32 b, s32 c) {
         s32 k;
         s16 x;
         s16 y;
-        if (n > 1) {
-            v = FX_DivS32(d * i, m);
-        } else if (i == 0) {
-            v = z;
+        if (n <= 1) {
+            v = (i == 0) ? z : h;
         } else {
-            v = h;
+            v = FX_DivS32(d * i, m);
         }
-        x = *(s16 *) &a->mUnk_1014[t][v].mUnk_14;
-        y = *((s16 *) &a->mUnk_1014[t][v].mUnk_14 + 1);
+        x = a->mUnk_1014[t][v].mUnk_00_s;
+        y = a->mUnk_1014[t][v].mUnk_02_s;
         for (k = 0; k < 10; k++) {
             if (a->mUnk_de78[k].mUnk_00 == 0) {
                 a->mUnk_de78[k].mUnk_00 = 1;

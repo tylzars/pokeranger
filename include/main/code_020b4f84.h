@@ -14,8 +14,7 @@ struct Unk020b4f84C {
     /* 0x0c */ u32 mUnk_0c;
     /* 0x10 */ u32 mUnk_10;
     /* 0x14 */ u8 mUnk_14[4];
-    /* 0x18 */ u32 mUnk_18;
-    /* 0x1c */ u32 mUnk_1c;
+    /* 0x18 */ u32 mUnk_18[2];
 };
 
 struct Unk020b4f84 {
@@ -25,8 +24,7 @@ struct Unk020b4f84 {
     /* 0x0c */ u32 mUnk_0c;
     /* 0x10 */ u32 mUnk_10;
     /* 0x14 */ u8 mUnk_14[4];
-    /* 0x18 */ u32 mUnk_18;
-    /* 0x1c */ u32 mUnk_1c;
+    /* 0x18 */ u32 mUnk_18[2];
     /* 0x20 */ Unk020b4f84C *mUnk_20;
     /* 0x24 */ u8 *mUnk_24;
     /* 0x28 */ u8 *mUnk_28;

@@ -205,38 +205,39 @@ s32 func_0209f4f0(UnkStruct_020a2fb4 *a) {
     return 3;
 }
 
-// non-matching: size: 4 bytes smaller; the address of the word at +0x28 is formed with adds r0, #40 instead of adds r1,
-// r4, #0; adds r1, #40, and the following instructions use r1 where r0 is used
 s32 func_0209f5d4(UnkStruct_020a2fb4 *a) {
     s32 t = a->mUnk_34[a->mUnk_28--];
-    s32 *v1 = &a->mUnk_28;
     switch (t) {
         case 0: {
-            s32 x = a->mUnk_34[(*v1)--];
-            s32 y = a->mUnk_34[(*v1)--];
-            s32 v = x != 0 ? 1 : 0;
-            data_020f18c8->vfunc_70(a->mUnk_160, a->mUnk_34[(*v1)--], y, v);
+            s32 x = a->mUnk_34[a->mUnk_28--];
+            s32 y = a->mUnk_34[a->mUnk_28--];
+            s32 v = x != 0;
+            data_020f18c8->vfunc_70(a->mUnk_160, a->mUnk_34[a->mUnk_28--], y, v);
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         }
+
         case 1: {
             s32 v = data_020f18c8->vfunc_71(a->mUnk_160) != 0 ? 1 : 0;
             a->mUnk_34[++a->mUnk_28] = v;
             break;
         }
+
         case 2: {
-            s32 x = a->mUnk_34[(*v1)--];
-            s32 y = a->mUnk_34[(*v1)--];
-            data_020f18c8->vfunc_72(a->mUnk_160, a->mUnk_34[(*v1)--], x);
+            s32 x = a->mUnk_34[a->mUnk_28--];
+            s32 y = a->mUnk_34[a->mUnk_28--];
+            data_020f18c8->vfunc_72(a->mUnk_160, y, x);
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         }
+
         case 3: {
             s32 v = data_020f18c8->vfunc_73(a->mUnk_160) != 0 ? 1 : 0;
             a->mUnk_34[++a->mUnk_28] = v;
             break;
         }
     }
+
     return 3;
 }
 

@@ -3,10 +3,10 @@
 #include "types.h"
 #include "main/code_020519cc.h"
 #include "main/code_0201c184.h"
+#include "main/code_02002970.h"
 
 class Unk02040018E;
 struct Unk0205d34cA;
-class UnkStruct_02002970;
 class UnkStruct_0205e2d0;
 
 struct Unk0205e2d0A {
@@ -23,12 +23,11 @@ struct Unk0205e2d0A {
 };
 
 struct Unk0205dbd4E {
+    Unk0205dbd4E();
+    ~Unk0205dbd4E();
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[0x20];
+    /* 04 */ UnkStruct_02002970 mUnk_04;
 };
-
-Unk0205dbd4E *func_0205ded4(Unk0205dbd4E *a, s32 b);
-Unk0205dbd4E *func_0205dc08(Unk0205dbd4E *a);
 
 class UnkStruct_0205dbd4 {
 public:

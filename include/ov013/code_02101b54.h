@@ -19,7 +19,6 @@ static inline u32 func_ov013_02101c6c_inline(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-void func_ov013_0210214c(UnkStruct_021033d4 *a);
 void func_ov013_02101b54(UnkStruct_021033d4 *a);
 void func_ov013_02101b94(UnkStruct_021033d4 *a);
 void func_ov013_02101bc8(UnkStruct_021033d4 *a);

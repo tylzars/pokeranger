@@ -47,7 +47,7 @@
 #include "main/code_0201ce4c.h"
 #include "ov000/code_020ff6f0.h"
 
-void func_ov000_020fcb50(s32 a, s32 b) {
+void func_ov000_020fcb50(s32 a, s16 b) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
     s32 c = (s32) (((s64) b * 31 + 0x800) >> 12);

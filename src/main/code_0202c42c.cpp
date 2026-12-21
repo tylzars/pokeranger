@@ -108,13 +108,13 @@ Unk020f398c *func_0202c47c(Unk020f398c *a) {
     FSFile f;
     Unk020b4f84 u;
     u32 s;
-    u32 t;
+    void *t;
     data_020f398c = a;
     func_020b46d8(&f, data_020e651c);
     a->mUnk_04 = func_020b20e8(func_0202c47c_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_04, 0);
     s = func_020b4554(&f);
-    t = (u32) a->mUnk_04;
+    t = a->mUnk_04;
     func_020b5124(&u);
     func_020b5148(&u, t, s);
     a->mUnk_00 = (Unk020f398cB *) func_020b4fb0(&u, data_020e6530);

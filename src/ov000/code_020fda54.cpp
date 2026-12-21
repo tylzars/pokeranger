@@ -16,7 +16,7 @@
 #include "main/code_020b0be8.h"
 #include "ov000/code_020ff6f0.h"
 
-void UnkStruct_021017fc::func_ov000_020fdf3c(s32 a, s32 b, s32 c, s32 d) {
+void UnkStruct_021017fc::func_ov000_020fdf3c(s16 a, s16 b, s32 c, s32 d) {
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_TRANS = 0xd0000;
     reg_G3_MTX_TRANS = 0xb0000;
@@ -40,7 +40,7 @@ void UnkStruct_021017fc::func_ov000_020fdf3c(s32 a, s32 b, s32 c, s32 d) {
     G3X_InitMtxStack();
 }
 
-void UnkStruct_021017fc::func_ov000_020fde14(s32 a, s32 b, s32 c, s16 d, s32 e, u8 f) {
+void UnkStruct_021017fc::func_ov000_020fde14(s16 a, s16 b, s32 c, s16 d, s32 e, u8 f) {
     e = (s16) (6 - e % 7);
     func_ov000_020fdf3c_inline((Unk020ffee4) mUnk_194.mUnk_00, func_ov000_02100fa0(mUnk_194.mUnk_04 - 1) - 2,
                                func_ov000_02100fa0(mUnk_194.mUnk_08 - 1) - 2, mUnk_194.mUnk_0c, 0xf);

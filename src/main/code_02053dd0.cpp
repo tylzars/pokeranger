@@ -4,21 +4,19 @@
 
 #pragma thumb on
 
-// non-matching: frame: call temporary at sp+60 and the copies at sp+36 and sp+48 vs call temporary at sp+36 and the
-// copies at sp+48 and sp+60; the ldr at +0x2c: [sp, #36] vs [sp, #48]; the ldr at +0x46: [sp, #48] vs [sp, #60]
+static inline void func_02053dd0_inline(Vec3 *d, Vec3 p) {
+    d->x = p.x;
+    d->y = p.y;
+    d->z = p.z;
+}
+
 Vec3 func_02053dd0(u8 *a, Unk02003260C *b) {
     Vec3 v = func_02053e88(a);
     Vec3 q;
     Vec3 t;
     if (b) {
-        Vec3 p = b->mUnk_19ec;
-        q.x = p.x;
-        q.y = p.y;
-        q.z = p.z;
-        Vec3 s = b->mUnk_19f8;
-        t.x = s.x;
-        t.y = s.y;
-        t.z = s.z;
+        func_02053dd0_inline(&q, b->mUnk_19ec);
+        func_02053dd0_inline(&t, b->mUnk_19f8);
         func_020b1434(&t, &q);
         q.x += 0x10000;
         q.z += 0xc000;

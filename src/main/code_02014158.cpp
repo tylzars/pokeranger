@@ -30,18 +30,19 @@ s32 UnkStruct_020138ec::func_v5() {
 // word at sp+4 vs r4, r6, r5 and r7; the shifted fourth argument is stored to sp+4 vs kept in r7; the call result
 // through offset 0x18c is held at sp+4 vs elsewhere; 89 words differ (first +0x0)
 void func_0201417c(Unk0200cd7cA *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
-    Vec3 w;
-    Vec3 x;
     s32 e;
     s32 f;
     s32 g;
     s32 h;
+    s32 l;
     s32 i;
     h = d << 13;
     if (h < 0) {
         h = 0;
     }
     Vec3 v = *b->vfunc_130();
+    Vec3 w;
+    Vec3 x;
     f = b->vfunc_18c();
     if (func_020161f4(&data_020f18ac->mUnk_60dc[c], f) == 0) {
         e = 1;
@@ -73,26 +74,26 @@ void func_0201417c(Unk0200cd7cA *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
         a->mUnk_2b = 1;
     }
     i = func_020c1b28(-w.x, -w.z);
-    c = i - b->vfunc_138();
-    if (c > 0x3244) {
-        c = c - 0x6488;
-    } else if (c < -0x3244) {
-        c = c + 0x6488;
+    l = i - b->vfunc_138();
+    if (l > 0x3244) {
+        l = l - 0x6488;
+    } else if (l < -0x3244) {
+        l = l + 0x6488;
     }
     if (a->mUnk_29 == 0) {
         a->mUnk_08 = 0;
         a->mUnk_0c = 0;
     } else {
-        if (c < 0) {
-            c = -c;
+        if (l < 0) {
+            l = -l;
         }
-        if (c > 0x1922) {
+        if (l > 0x1922) {
             func_020b12fc(&w, 0x2aa);
             a->mUnk_08 = w.x;
             a->mUnk_0c = -w.z;
         } else {
             if (a->mUnk_2d == 0) {
-                g = (a->mUnk_3c + g) - h;
+                g = a->mUnk_3c + g - h;
             }
             if (g > 0x6000) {
                 func_020b12fc(&w, 0x1400);

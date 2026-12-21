@@ -39,8 +39,8 @@ extern u8 data_ov001_020ff5d8[];
 extern u8 data_ov001_020ff5ec[];
 extern u8 data_ov001_020ff604[];
 
-void func_ov001_020fba8c(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s32 e);
-void func_ov001_020fb964(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s16 e, s32 f, u8 g);
+void func_ov001_020fba8c(UnkStruct_020fb6ccC *a, s16 b, s16 c, s32 d, s32 e);
+void func_ov001_020fb964(UnkStruct_020fb6ccC *a, s16 b, s16 c, s32 d, s16 e, s32 f, u8 g);
 
 class UnkStruct_020fb59c {
 public:

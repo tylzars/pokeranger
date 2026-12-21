@@ -196,11 +196,7 @@ s32 func_ov009_020facec() {
     return 0;
 }
 
-// non-matching: size, frame: push {r4, r5, r6, r7, lr} vs push {r4, r5, r6, lr}; sub sp #12 vs #24; the adds at
-// +0x32: r7 vs no adds; no stores to sp+16 and sp+12 vs the stores to sp+16 and sp+12; 4 bytes smaller
-UnkStruct_020fb628::UnkStruct_020fb628(s32 a) : mUnk_04(0), mUnk_08(a) {
-    func_0208ee58(&mUnk_0c.mUnk_04, 15, 128, 96, 30, 0);
-}
+UnkStruct_020fb628::UnkStruct_020fb628(s32 a) : mUnk_04(0), mUnk_08(a) {}
 
 s32 UnkStruct_020fb920::func_v2() {
     return 1;

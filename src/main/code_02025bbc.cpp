@@ -68,15 +68,15 @@ void func_020261d0(Unk02022808 *a) {
 
 // non-matching: frame, pool, regs, order: sub sp, #20 vs sub sp, #28; r8 holds the constant 20 and r5 the first stored
 // value vs r4 holds 20 and r8 the first value; no word at [sp+0xc] stored after the first call vs the address
-// data_020f44bc+4 formed again and stored to [sp+0xc]; the parameter and the pointer in r7 and sl vs sl and r9; 77
+// data_020f44bc+4 formed again and stored to [sp+0xc]; the parameter and the pointer in r7 and sl vs sl and r9: 74
 // words differ (first +0x4)
 void func_0202601c(Unk02022808 *a) {
     s32 q = 20;
     s32 m;
     s32 i;
-    s16 x;
     s32 j;
     s16 y;
+    s16 x;
     s32 k;
     s32 l;
     s32 n;

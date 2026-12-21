@@ -12,8 +12,8 @@
 #pragma thumb off
 
 // non-matching: size, frame: sub sp #52 vs #60; the add at +0x54 from r2 vs ldr of data_020f18ac and data_020f1878
-// before it; 2 pool loads at +0x78 and +0x7c vs 2 at +0x80 and +0x84 repeated before each of 3 calls; mul at +0x104 and
-// add at +0x10c vs mla at +0x104 and ldr at +0x108; 16 bytes smaller
+// before it; 2 pool loads at +0x78 and +0x7c vs 2 at +0x80 and +0x84 repeated before each of 3 calls; mul at +0x104
+// and add at +0x10c vs mla at +0x104 and ldr at +0x108; 16 bytes smaller
 void UnkStruct_02045bc0::func_02045bc0(s32 a) {
     u32 r8;
     u32 r7;

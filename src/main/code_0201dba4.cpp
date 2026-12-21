@@ -178,16 +178,14 @@ UnkStruct_0201ea2c::~UnkStruct_0201ea2c() {
     func_0201d4e4((Unk0201d38c *) ((u8 *) this + 0x70));
 }
 
-// non-matching: size, frame: the six calls on this + 0x1360 and this + 0x6dd8 reuse the sums held in r4 and r6 (push
-// {r4, r5, r6, lr}, sub sp, #48) where each call reloads its offset and adds it to r5 (push {r4, r5, lr}, sub sp, #44);
-// 4 bytes smaller
 void UnkStruct_0201ea2c::func_0201e8d0() {
     UnkStruct_0201e8d0B *r = mUnk_0006c;
+    u8 *a;
     if (r != NULL) {
         mUnk_0006c = NULL;
         if (mUnk_00064 != NULL) {
             Unk0201e8d0C t;
-            Unk0201e8d0C *q = (Unk0201e8d0C *) &mUnk_00064->mUnk_08;
+            Unk0201e8d0C *q = (Unk0201e8d0C *) &mUnk_00064->mUnk_00;
             t.mUnk_00 = q->mUnk_00;
             t.mUnk_04 = q->mUnk_04;
             t.mUnk_08 = q->mUnk_08;
@@ -233,10 +231,11 @@ void UnkStruct_0201ea2c::func_0201e8d0() {
             mUnk_14608 = 0;
         }
     }
-    func_02029354((Unk020f1984 *) ((u8 *) this + 0x1360));
-    func_02029354((Unk020f1984 *) ((u8 *) this + 0x6dd8));
-    func_02029328((Unk020f1984 *) ((u8 *) this + 0x1360));
-    func_02029328((Unk020f1984 *) ((u8 *) this + 0x6dd8));
+    a = (u8 *) this;
+    func_02029354((Unk020f1984 *) (a + 0x1360));
+    func_02029354((Unk020f1984 *) (a + 0x6dd8));
+    func_02029328((Unk020f1984 *) ((u8 *) this + (u32) 0x1360));
+    func_02029328((Unk020f1984 *) ((u8 *) this + (u32) 0x6dd8));
     func_020292a0((Unk020f1984 *) ((u8 *) this + 0x1360));
     func_020292a0((Unk020f1984 *) ((u8 *) this + 0x6dd8));
     func_0201ffac(this);
@@ -485,9 +484,7 @@ void UnkStruct_020e5454::func_v85(s32 a) {
     func_0201e4c4(&data_020f18c8->mUnk_08, a);
 }
 
-// non-matching: order: the loop body without the ldr r1, [r7, #0] before the 0x60dc offset load vs the ldr r1, [r7, #0]
-// in the body; 31 words differ (first +0x48)
-s32 UnkStruct_020e5454::func_v2(s32 a, s32 b) {
+void UnkStruct_020e5454::func_v2(s32 a, s32 b) {
     volatile Unk0201e330 t;
     Unk020f18ac *q;
     Unk020194b0 *p;
@@ -500,7 +497,7 @@ s32 UnkStruct_020e5454::func_v2(s32 a, s32 b) {
         func_0201950c(p);
     }
     for (i = 0; i < data_020f18ac->mUnk_56e2; i++) {
-        func_020186dc(data_020f18ac->mUnk_60dc + i, 1);
+        func_020186dc((*(Unk020f18ac **) &data_020f18ac)->mUnk_60dc + i, 1);
     }
     func_02018864(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0], a);
     if (a >= 0x1039 && a <= 0x103f) {

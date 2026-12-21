@@ -42,9 +42,9 @@ static inline s32 func_0201c21c_inline(u32 a) {
     return 0;
 }
 
-// non-matching: size, frame: the 2048-iteration loop counter in r2 vs r1 and its pointer in r1 vs r2; the counts in the
-// two element-copy sections in r6/fp/sl/r9 vs fp/r6/sl/r4; the first section's count in a register vs sp+4; 4 bytes
-// larger
+// non-matching: size, frame: the length f in sl and the later loop counter in r5 vs r5 and sl (+0x8d4); the counts in
+// the two element-copy sections in r6/fp/sl/r9 vs fp/r6/sl/r4 (+0xc30); the first section's count in a register vs
+// sp+4; size 0xfe4 vs 0xfe0; 247 words differ (first +0x8d4)
 UnkStruct_020519cc::UnkStruct_020519cc(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     : Unk020519ccP(a->mUnk_00), mUnk_036c(0, 127), mUnk_0374(this), mUnk_1920(0), mUnk_1924(0), mUnk_1928(0),
       mUnk_192c(0), mUnk_1930(0), mUnk_1934(0), mUnk_1938(0), mUnk_193c(0), mUnk_1940(0), mUnk_1944(0),
@@ -55,6 +55,7 @@ UnkStruct_020519cc::UnkStruct_020519cc(Unk0204efa8A *a, Unk020519ccB *b, s32 c, 
     s32 f;
     s32 g;
     s32 j;
+    Unk020519ccI *p;
     s32 k;
     Unk02096248C s;
     func_020075f0(&mUnk_1a7c[0], 0x7fff, 31);
@@ -105,7 +106,6 @@ UnkStruct_020519cc::UnkStruct_020519cc(Unk0204efa8A *a, Unk020519ccB *b, s32 c, 
     }
     if (mUnk_0350 != 0) {
         mUnk_1ae8 = (Unk020519ccI *) func_020b20e8(0xa000);
-        Unk020519ccI *p;
         p = mUnk_1ae8;
         for (k = 0; k < 0x800; k++) {
             p->mUnk_00 = p - 1;

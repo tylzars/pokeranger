@@ -43,8 +43,12 @@ s32 func_020b8470(u8 *a, s32 b, u8 *c, s32 d, u8 *e, s32 f, u32 g) {
     return m;
 }
 
-// non-matching: size, frame: push {r4, r5, r6, r7, lr} and sub sp, #4 vs push {r4, r5, r6, lr}; the value in r7 vs lr;
-// 28 bytes larger
+static inline u32 func_020b839c_inline(u32 i) {
+    return i - 1;
+}
+
+// non-matching: regs, order: the pointer after the first byte is lr and the length is r5 vs r5 and lr; 17 words differ
+// (first +0x10)
 s32 func_020b839c(u8 **a, u32 *b, s32 c, u32 *d) {
     u8 *e = *a;
     u32 f = 0;
@@ -53,15 +57,15 @@ s32 func_020b839c(u8 **a, u32 *b, s32 c, u32 *d) {
     u32 i;
     u8 j;
     e++;
+    i = *b;
     if (h != c) {
         return f;
     }
-    i = *b;
     if (i < 1) {
         return f;
     }
     j = *e;
-    i = i - 1;
+    i = func_020b839c_inline(i);
     if ((j & 0x80) != 0) {
         j = j & 0x7f;
         if (i < j + 1) {

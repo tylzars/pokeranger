@@ -8,24 +8,29 @@
 
 #pragma thumb off
 
-// non-matching: frame, regs, order: the 16-byte vectors and 8-byte local are kept in other stack slots and most
-// registers differ; 204 words differ from +0xc
+static inline u16 func_0202bdc4_inline2(u16 a, u32 b, u32 c) {
+    return a + (b << 12) + c;
+}
+
+static inline u32 func_0202bdc4_inline(u32 a, u32 b) {
+    return a + b;
+}
+
 void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
-    Unk020f3988B *t = &data_020f3988->mUnk_08[b];
-    u16 w = t->mUnk_00;
-    u16 h = t->mUnk_02;
-    s32 m = t->mUnk_04;
+    u16 w = data_020f3988->mUnk_08[b].mUnk_00;
+    u16 h = data_020f3988->mUnk_08[b].mUnk_02;
+    s32 m = data_020f3988->mUnk_08[b].mUnk_04;
     u32 v1[4];
     u32 v2[4];
     s32 k;
     u32 n;
     u32 i;
+    u32 s;
     u32 j;
     s32 x;
     u32 y;
     u8 z[8];
     u16 *r;
-    u32 s;
     if (c > w) {
         return;
     }
@@ -50,7 +55,8 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
             v2[2] = f - (v2[0] + 32);
         }
     } else if (c <= 32) {
-        x = c + f;
+        x = c;
+        x += f;
         if ((u32) x <= 32) {
             v2[1] = f;
         } else {
@@ -63,7 +69,8 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
             }
         }
     } else {
-        x = c + f;
+        x = c;
+        x += f;
         if ((u32) x <= 64) {
             v2[2] = f;
         } else {
@@ -80,7 +87,8 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
             v1[2] = g - (v1[0] + 32);
         }
     } else if (d <= 32) {
-        x = d + g;
+        x = d;
+        x += g;
         if ((u32) x <= 32) {
             v1[1] = g;
         } else {
@@ -93,7 +101,8 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
             }
         }
     } else {
-        x = d + g;
+        x = d;
+        x += g;
         if ((u32) x <= 64) {
             v1[2] = g;
         } else {
@@ -115,7 +124,8 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
         }
         for (j = 0; j < f; j++) {
             y = (*a->mUnk_0c)->mUnk_00;
-            r[j] = e[k++] + ((y >> 5) << 12) + (func_0201cf50(a->mUnk_08) >> 5);
+            r[j] = func_0202bdc4_inline2(e[k], y >> 5, func_0201cf50(a->mUnk_08) >> 5);
+            k++;
         }
         if (i >= v1[0]) {
             func_020d93b4(z, 8);
@@ -125,7 +135,8 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
                 if (w == 64) {
                     if (v2[2] != 0) {
                         *(s32 *) (z + 4) = v2[2] * 2;
-                        func_0202bc5c(a, b, r + v2[0] + v2[1], func_0202c174((u32) a, b, c + v2[0] + v2[1], d + i) + m,
+                        func_0202bc5c(a, b, r + (v2[0] + v2[1]),
+                                      func_0202bdc4_inline(func_0202c174((u32) a, b, c + v2[0] + v2[1], d + i), m),
                                       *(s32 *) (z + 4));
                     }
                 }

@@ -17,13 +17,19 @@ s32 func_02045564(s32 a, s32 b) {
     return (c << 3) / 0x6488;
 }
 
-// non-matching: size: at +0x8 the movs #1 comes before the ldrb and the and uses r2; the loads at +0x46 are swapped and
-// the subtraction result is in r2, not r1; the loads of mUnk_2ac and mUnk_2aa use a base with #8 added; 4 bytes smaller
+struct Unk02045590A {
+    u8 pad_00[0x2a2];
+    s16 mUnk_2a2;
+    s16 mUnk_2a4;
+};
+
 void func_02045590(Unk02044b58 *a, s32 b) {
     u8 f = a->mUnk_065;
-    s32 g = 1;
+    s32 g;
     if ((f & 1) == 0) {
         g = 0;
+    } else {
+        g = 1;
     }
     if (g != 0) {
         s32 h;
@@ -34,26 +40,25 @@ void func_02045590(Unk02044b58 *a, s32 b) {
         }
         if (h != 0) {
             Vec3 v = *a->mUnk_004->vfunc_76();
-            s32 d = a->mUnk_05c - v.z;
             s32 e;
             s32 i;
             s32 j;
-            s32 k;
+            u32 k;
             s32 l;
+            s32 d = a->mUnk_054.z - v.z;
             if (d < 0) {
                 d = -d;
             }
-            e = a->mUnk_054 - v.x;
+            e = a->mUnk_054.x - v.x;
             if (e < 0) {
                 e = -e;
             }
             a->mUnk_050 = a->mUnk_050 + (e + d);
-            a->mUnk_054 = v.x;
-            a->mUnk_058 = v.y;
-            a->mUnk_05c = v.z;
+            a->mUnk_054 = v;
             if (a->mUnk_004->vfunc_2() != 5 && a->mUnk_004->vfunc_7() == 0x52) {
                 a->mUnk_052 = a->mUnk_052 + *(signed char *) &a->mUnk_004->mUnk_2b6;
-                if (a->mUnk_004->mUnk_2ac == 0 && a->mUnk_004->mUnk_2aa == 10) {
+                Unk02045590A *w = (Unk02045590A *) ((u8 *) a->mUnk_004 + 8);
+                if (w->mUnk_2a4 == 0 && w->mUnk_2a2 == 10) {
                     a->mUnk_052 = 0;
                 }
             }

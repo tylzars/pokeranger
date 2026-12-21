@@ -22,7 +22,6 @@
 #include "ov013/code_02104df8.h"
 #include "ov013/code_02104588.h"
 #include "ov013/code_02106be8.h"
-#include "ov013/code_020faf54.h"
 #include "ov013/code_020ffa38.h"
 #include "ov013/code_02100b00.h"
 #include "main/code_0209a708.h"

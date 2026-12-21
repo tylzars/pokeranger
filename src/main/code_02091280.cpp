@@ -442,8 +442,6 @@ s32 func_0209149c(Unk02092d04 *a) {
     return 0;
 }
 
-// non-matching: regs: the object pointer is in r5 where r7, the first local in r4 where r6, the pointer loaded from
-// data_020f44bc in r7 where r4, the loop counter in r6 where r5, the four div results in r9/r8/r7/r6 where r5/r4/r9/r8
 s32 func_02091280(Unk02092d04 *a) {
     Unk02003260C *r6;
     if ((a->mUnk_418 & 4) != 0) {
@@ -471,7 +469,6 @@ s32 func_02091280(Unk02092d04 *a) {
     found:
         if (a->mUnk_644 == 0) {
             Vec3 w = *a->vfunc_76();
-            Unk02092d04I *p;
             Unk0204fc00B *n;
             s32 x0;
             s32 x1;
@@ -481,11 +478,10 @@ s32 func_02091280(Unk02092d04 *a) {
             s32 k;
             a->mUnk_648.mUnk_00 = a->mUnk_494->mUnk_24;
             a->mUnk_648.mUnk_04 = a->mUnk_494->mUnk_28;
-            p = a->mUnk_494;
-            x0 = (w.x + (p->mUnk_2e << 9)) / 0x1000;
-            x1 = (w.x + (p->mUnk_30 << 9)) / 0x1000;
-            z0 = (w.z - (p->mUnk_32 << 9)) / 0x1000;
-            z1 = (w.z - (p->mUnk_34 << 9)) / 0x1000;
+            x0 = (w.x + (a->mUnk_494->mUnk_2e << 9)) / 0x1000;
+            x1 = (w.x + (a->mUnk_494->mUnk_30 << 9)) / 0x1000;
+            z0 = (w.z - (a->mUnk_494->mUnk_32 << 9)) / 0x1000;
+            z1 = (w.z - (a->mUnk_494->mUnk_34 << 9)) / 0x1000;
             a->mUnk_644 = func_0204fc00(a->mUnk_2f8, (z1 - z0 + 1) * (x1 - x0 + 1));
             n = a->mUnk_644;
             for (j = z0; j <= z1; j++) {

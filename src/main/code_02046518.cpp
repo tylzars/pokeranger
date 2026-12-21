@@ -55,8 +55,6 @@ UnkStruct_02045bc0::~UnkStruct_02045bc0() {
 
 UnkStruct_02046c30::~UnkStruct_02046c30() {}
 
-// non-matching: regs: the second compare of the priority test is cmp fp, r2 vs cmp r2, fp; 1 words differ (first
-// +0x1ec)
 Unk02003260A *func_020468f0(UnkStruct_02045bc0 *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f) {
     UnkStruct_02046e18 *v1[16];
     UnkStruct_02046e18 *q;
@@ -67,6 +65,7 @@ Unk02003260A *func_020468f0(UnkStruct_02045bc0 *a, Unk020346f0D *b, s32 c, s32 d
     s32 j;
     s32 v2;
     s32 k;
+    s32 t;
     for (i = 0; i < data_020f18ac->mUnk_56e2; i++) {
         if (d == (data_020f18ac->mUnk_56e6 + 1)[i]) {
             goto found;
@@ -129,8 +128,8 @@ found:
             for (j = 0; j < n; j++) {
                 q = v1[j];
                 if (q != 0) {
-                    if (v2 == -1 || v1[v2]->mUnk_14 > (k = q->mUnk_14) ||
-                        (v1[v2]->mUnk_14 == k && v1[v2]->mUnk_20 < q->mUnk_20)) {
+                    if (v2 == -1 || (t = v1[v2]->mUnk_14) > (k = q->mUnk_14) ||
+                        (t == k && v1[v2]->mUnk_20 < q->mUnk_20)) {
                         v2 = j;
                     }
                 }

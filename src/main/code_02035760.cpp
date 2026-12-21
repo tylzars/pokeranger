@@ -22,14 +22,22 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: 0x7d4 vs 0x7dc; frame sub sp #100 vs #108; the Vec3 locals k, k2, k3 at +68, +80, +92 vs
-// +12, +24, +36; 257 words differ (first +0x1da)
+struct Unk02035760A {
+    Vec3 m;
+};
+
+// non-matching: size, frame: case 1 loop and stack slots, d kept in r6 vs d in [sp,#0] with y, z of k in r6, r7; loop
+// at +0x60a i in r1 with 40 loaded inside vs i in r3 with 40 hoisted; size 0x7d8 vs 0x7dc; 236 words differ (first
+// +0x1da)
 void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
-    Vec3 h;
-    Vec3 g;
+    Unk02035760A k;
+    Unk02035760A k2;
+    Unk02035760A k3;
+    Unk02035760A k4;
+    Unk02035760A l;
     Vec3 f;
-    Vec3 l;
-    Vec3 k4;
+    Vec3 g;
+    Vec3 h;
     int c;
     int d;
     int e;
@@ -101,10 +109,10 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
                 d = (data_020f18ac->mUnk_7478 * 500) >> 12;
                 q = &f;
                 func_02040d7c(q, a);
-                Vec3 k = *q;
-                g = k;
+                k = *(Unk02035760A *) q;
+                g = k.m;
                 c = func_020414c8(a, &g);
-                h = k;
+                h = k.m;
                 if (func_0204119c(a, &h) > 0x2000) {
                     func_0203a91c(a, b, 1000, c);
                 }
@@ -158,13 +166,13 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
             }
             break;
         case 20: {
-            Vec3 k2 = *a->vfunc_76();
+            k2 = *(Unk02035760A *) a->vfunc_76();
             if (a->mUnk_61c == 0) {
                 a->mUnk_6c8 = a->mUnk_6c8 - 0x199;
             }
-            k2.y = k2.y + a->mUnk_6c8;
-            if (k2.y <= 0) {
-                k2.y = 0;
+            k2.m.y = k2.m.y + a->mUnk_6c8;
+            if (k2.m.y <= 0) {
+                k2.m.y = 0;
                 a->mUnk_6c8 = 0x1000;
                 ((Unk0202d20cE *) &a->mUnk_4fc)->mUnk_00[0].func_v2(60);
                 a->mUnk_65d = 0;
@@ -188,22 +196,22 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
                     }
                 }
             }
-            a->vfunc_74(&k2);
+            a->vfunc_74(&k2.m);
             break;
         }
         case 30: {
-            Vec3 k3 = *a->vfunc_76();
+            k3 = *(Unk02035760A *) a->vfunc_76();
             a->mUnk_6c8 = a->mUnk_6c8 - 0x199;
-            k3.y = k3.y + a->mUnk_6c8;
-            if (k3.y <= 0) {
-                k3.y = 0;
+            k3.m.y = k3.m.y + a->mUnk_6c8;
+            if (k3.m.y <= 0) {
+                k3.m.y = 0;
                 a->mUnk_61a = 35;
                 if (func_0203fdf4(a) != 0 && func_02044044(a) >= 100) {
                     func_02041724(a, 1);
                     a->mUnk_61a = 31;
                 }
             }
-            a->vfunc_74(&k3);
+            a->vfunc_74(&k3.m);
             break;
         }
         case 31:
@@ -282,9 +290,9 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
                 a->mUnk_61a = 60;
             } else {
                 q = a->vfunc_76();
-                k4 = *q;
-                k4.y = k4.y + a->mUnk_6c8;
-                a->vfunc_74(&k4);
+                k4 = *(Unk02035760A *) q;
+                k4.m.y = k4.m.y + a->mUnk_6c8;
+                a->vfunc_74(&k4.m);
                 if (a->vfunc_7() != 82) {
                     a->mUnk_65d = func_020043d8(a) == 0 ? 1 : 0;
                 }
@@ -296,20 +304,22 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
                 break;
             }
             q = a->vfunc_76();
-            l = *q;
-            l.z = l.z - a->mUnk_6c8;
+            l = *(Unk02035760A *) q;
+            l.m.z = l.m.z - a->mUnk_6c8;
             b->z = b->z - a->mUnk_6c8;
             func_0203db0c(a, b, a->mUnk_620 & 1);
             b->z = b->z + a->mUnk_6c8;
-            a->vfunc_74(&l);
+            a->vfunc_74(&l.m);
             break;
         case 60:
             func_02041724(a, 0);
             d = a->vfunc_4();
-            if (d == 8) {
+            if (d != 8) {
+                if (d == 207) {
+                    func_0202cd68(a, 206);
+                }
+            } else {
                 func_0202cd68(a, 6);
-            } else if (d == 207) {
-                func_0202cd68(a, 206);
             }
             a->mUnk_65d = 1;
             a->mUnk_8c |= 1;

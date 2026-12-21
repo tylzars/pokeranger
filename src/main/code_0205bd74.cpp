@@ -137,8 +137,6 @@ s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d) {
     return r;
 }
 
-// non-matching: regs: the fill loop index in r0 and the z word of the 3-word value in r1 vs the index in r1 and the z
-// word in r0; 7 words differ (first +0x74)
 UnkStruct_0205ceb0::UnkStruct_0205ceb0(Unk02040018E *a) : UnkStruct_0205dbd4(a) {
     Unk0205ceb0A *t = 0;
     s32 k = mUnk_08->mUnk_08;
@@ -164,12 +162,12 @@ UnkStruct_0205ceb0::UnkStruct_0205ceb0(Unk02040018E *a) : UnkStruct_0205dbd4(a) 
     }
     Vec3 v = mUnk_08->mUnk_19ec;
     mUnk_80 = (Unk0205d0d4A *) func_020b20e8(mUnk_84 * 20);
-    for (i = 0; i < mUnk_84; i++) {
-        mUnk_80[i].mUnk_08 = v.x + (t[i].mUnk_00 << 9);
-        mUnk_80[i].mUnk_0c = 0;
-        mUnk_80[i].mUnk_10 = v.z + (t[i].mUnk_02 << 9);
-        mUnk_80[i].mUnk_00 = 0x18000;
-        mUnk_80[i].mUnk_04 = 0x5000;
+    for (h = 0; h < mUnk_84; h++) {
+        mUnk_80[h].mUnk_08 = v.x + (t[h].mUnk_00 << 9);
+        mUnk_80[h].mUnk_0c = 0;
+        mUnk_80[h].mUnk_10 = v.z + (t[h].mUnk_02 << 9);
+        mUnk_80[h].mUnk_00 = 0x18000;
+        mUnk_80[h].mUnk_04 = 0x5000;
     }
     for (l = 0; l < mUnk_84 - 1; l++) {
         for (j = l + 1; j < mUnk_84; j++) {
@@ -509,9 +507,6 @@ struct Unk0205b6a0Z {
     Unk0205dbd4B mUnk_88;
 };
 
-// non-matching: size, frame: 0x29c vs 0x294; the zero of the false arms of the first overlap test is two loads of sp+0,
-// each with a b.n vs one shared load of sp+28; ldr r7 of sp+0 after the store at +0x154 vs before the load of sp+48; 47
-// words differ (first +0x154)
 void UnkStruct_0205b6a0::func_v4() {
     s32 f0;
     s32 f1;
@@ -564,9 +559,9 @@ void UnkStruct_0205b6a0::func_v4() {
             f1 = 0;
             Vec3 v = data_020f18ac->mUnk_60dc[data_020f18ac->mUnk_56e4].mUnk_04;
             UnkStruct_020346f0 **lp = &mUnk_08->mUnk_19a0;
+            s32 j = f0;
             s32 c = v.z;
-            s32 j;
-            for (j = f0; j < 4; j++) {
+            for (; j < 4; j++) {
                 Unk0205b6a0Z *q = (Unk0205b6a0Z *) ((u8 *) this + j * 8);
                 if (q->mUnk_88.mUnk_00 == 2) {
                     id = data_020ddb5c[j].mUnk_00;
@@ -580,13 +575,10 @@ void UnkStruct_0205b6a0::func_v4() {
                             if (dx < 0) {
                                 dx = -dx;
                             }
-                            if (dx < 0x2000) {
-                                if (d < 0) {
-                                    d = -d;
-                                }
-                                ok = d < 0x2000 ? 1 : f0;
+                            if (dx < 0x2000 && (d < 0 ? -d : d) < 0x2000) {
+                                ok = 1;
                             } else {
-                                ok = f0;
+                                ok = z;
                             }
                             if (ok != 0) {
                                 f0 = 1;
@@ -606,11 +598,8 @@ void UnkStruct_0205b6a0::func_v4() {
                             if (dx < 0) {
                                 dx = -dx;
                             }
-                            if (dx < 0x2000) {
-                                if (d < 0) {
-                                    d = -d;
-                                }
-                                ok = d < 0x2000 ? 1 : 0;
+                            if (dx < 0x2000 && (d < 0 ? -d : d) < 0x2000) {
+                                ok = 1;
                             } else {
                                 ok = 0;
                             }
@@ -620,9 +609,9 @@ void UnkStruct_0205b6a0::func_v4() {
                         }
                         r5 = r5->mUnk_488;
                     }
-                    if (f0 != 0) {
-                        break;
-                    }
+                }
+                if (f0 != 0) {
+                    break;
                 }
             }
             if (f0 != 0 && f1 == 0) {
@@ -660,15 +649,13 @@ Vec3 UnkStruct_0205c1fc::func_v22(Vec3 *a) {
     return r;
 }
 
-// non-matching: size, frame: both loops over data_020ddb4c (bound 1, unsigned) are not kept as loops; the byte read
-// from data_020f18b8 stays in r4 where it is spilled to sp+20; sub sp is #12 against #52; 0x4c bytes smaller
 UnkStruct_0205c1fc::UnkStruct_0205c1fc(Unk02040018E *a) {
     s32 f = data_020f18b8->mUnk_0c[0];
     s32 n = 0;
-    u32 i;
-    u32 j;
+    enum Unk0205c24cA { Unk0205c24cA_0 } i;
+    enum Unk0205c24cA j;
     s32 k;
-    for (i = 0; i < 1; i++) {
+    for (i = Unk0205c24cA_0; (u32) i < 1; i = (Unk0205c24cA) (i + 1)) {
         Unk0205c1fcB *e = &data_020ddb4c[i];
         if (e->mUnk_0c == 0 || f == 0) {
             if (e->mUnk_00 != 0 || e->mUnk_02 != 0) {
@@ -680,15 +667,14 @@ UnkStruct_0205c1fc::UnkStruct_0205c1fc(Unk02040018E *a) {
     if (mUnk_84 > 0) {
         mUnk_80 = (Unk0205c1fcA *) func_020b20e8(mUnk_84 * 12);
         k = 0;
-        for (j = 0; j < 1; j++) {
+        for (j = Unk0205c24cA_0; (u32) j < 1; j = (Unk0205c24cA) (j + 1)) {
             Unk0205c1fcB *e = &data_020ddb4c[j];
             if (e->mUnk_0c == 0 || f == 0) {
                 s32 x = e->mUnk_00;
                 if (x != 0 || e->mUnk_02 != 0) {
                     Vec3 v = a->mUnk_19ec;
-                    Vec3 w;
                     mUnk_80[k].mUnk_00 = (x << 9) + v.x;
-                    w = a->mUnk_19ec;
+                    Vec3 w = a->mUnk_19ec;
                     mUnk_80[k].mUnk_04 = (e->mUnk_02 << 9) + w.z;
                     mUnk_80[k].mUnk_08 = j;
                     k++;
@@ -712,20 +698,18 @@ UnkStruct_0205c1fc::~UnkStruct_0205c1fc() {
     }
 }
 
-// non-matching: size: movs r4, #0 comes before the two loads from data_020f18ac where it follows them; the add of #4
-// for the argument at +0x34 is folded into the base add; movs r0, #104 and its store come before the load at +8 of
-// mUnk_08; 4 bytes smaller
 void UnkStruct_0205c1fc::func_v4() {
     s32 i;
-    u16 n;
     UnkStruct_0205dbd4::func_v4();
     if (mUnk_05 == 0 && mUnk_04 == 0) {
-        n = data_020f18ac->mUnk_56e2;
-        for (i = 0; i < n; i++) {
-            s32 k = func_0205c3f4(&(data_020f18ac->mUnk_60dc + i)->mUnk_04);
+        s32 n = data_020f18ac->mUnk_56e2;
+        i = 0;
+        for (; i < n; i++) {
+            s32 k = func_0205c3f4((Vec3 *) ((u8 *) (data_020f18ac->mUnk_60dc + i) + 4));
             if (k != -1) {
-                s32 t = mUnk_08->mUnk_08;
-                data_020f18c8->vfunc_14(i, t, data_020ddb54[mUnk_80[k].mUnk_08].mUnk_00, 0x68);
+                enum Unk0205c1fcA { Unk0205c1fcA_0 };
+                Unk0205c1fcA t = (Unk0205c1fcA) mUnk_08->mUnk_08;
+                data_020f18c8->vfunc_14(i, (s32) t, data_020ddb54[mUnk_80[k].mUnk_08].mUnk_00, 0x68);
                 break;
             }
         }

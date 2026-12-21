@@ -184,7 +184,7 @@ struct Unk020fb90c {
     s32 func_ov002_020ff694();
     void func_ov002_020ff7ec();
     void func_ov002_020ff938();
-    void func_ov002_020ff9ac();
+    BOOL func_ov002_020ff9ac();
 
     /* 000 */ UnkStruct_0210b9d8 *mUnk_00;
     /* 004 */ s32 mUnk_04;

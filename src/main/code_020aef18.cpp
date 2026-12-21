@@ -164,10 +164,10 @@ u32 func_020af418(Unk020a9b4cA *a, u32 b) {
     return 0x3fffffff;
 }
 
-// non-matching: size: the vector zero stores go to sp+20..28 where they go to sp+12..20; the store of the address of
-// the word at +8 and the store of zero at sp+24 and sp+28 are not made; 4 bytes smaller
+// non-matching: frame, regs, order: sub sp #28 vs #36; the vector zero stores at sp+16, sp+20, sp+24 vs sp+12,
+// sp+16, sp+20; no store of the address of the word at +8 and no store of zero at sp+24 and sp+28 vs str at sp+24
+// and sp+28; 44 words differ (first +0x0)
 void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c) {
-    Unk020a9b4cB **d;
     Unk020a9b4cA e;
     u32 *f;
     u32 g;
@@ -176,7 +176,8 @@ void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c) {
     u32 j;
     Unk020a9b4cB **k;
     Unk020a9b4cB **l;
-    u8 m[8];
+    Unk020a9b4cB **d;
+    u8 m[4];
     Unk020a9b4cG t;
     e.mUnk_00 = 0;
     e.mUnk_04 = 0;
@@ -203,9 +204,10 @@ void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c) {
     func_020d93b4(&m[3], 1);
     a->mUnk_04 = 0;
     {
+        u32 *q = &e.mUnk_08;
         u32 n = a->mUnk_08;
-        a->mUnk_08 = e.mUnk_08;
-        e.mUnk_08 = n;
+        a->mUnk_08 = *q;
+        *q = n;
     }
     {
         Unk020a9b4cB **n = a->mUnk_00;

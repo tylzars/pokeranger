@@ -314,15 +314,15 @@ void func_020198a0(Unk020194b0 *a, s32 b) {
     a->mUnk_9dd = b;
 }
 
-// non-matching: size: the element address is kept in r2 for both loads; the other loads the pool address again and
-// indexes by r2; 4 bytes smaller
+static inline s32 func_0201984c_inline2(Unk020194b0 *a, s32 i, Unk020dd284 *const p) {
+    return (p[i].mUnk_04 > 0x1000) ? (a->mUnk_7cc[p[i].mUnk_04 - 0x1000].mUnk_01 != 0) : 0;
+}
+
 u32 func_0201984c(Unk020194b0 *a) {
     u32 r = 0;
     s32 i;
     for (i = 0; i < 13; i++) {
-        s32 x = data_020dd284[i].mUnk_04;
-        s32 f = x > 0x1000 ? (a->mUnk_7cc[x - 0x1000].mUnk_00 != 0 ? 1 : 0) : 0;
-        if (f != 0) {
+        if (func_0201984c_inline2(a, i, data_020dd284) != 0) {
             r = data_020dd284[i].mUnk_00;
             break;
         }

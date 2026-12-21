@@ -1,7 +1,5 @@
 #include "ov013/code_020feab8.h"
 #include "ov013/code_020fa000.h"
-#include "ov013/code_020ff000.h"
-#include "ov013/code_02100000.h"
 #include "ov013/code_02101000.h"
 #include "ov013/code_02102000.h"
 #include "ov013/unk_02107000.h"
@@ -52,8 +50,8 @@ UnkStruct_0201e8d0B *func_ov013_020feab8(UnkStruct_021033d4 *a, s32 b, s32 c) {
                 func_02029f5c(&a->mUnk_b5b0->mUnk_0e00, 0);
                 func_0208e6e0(a->mUnk_b5b0, 22, 21);
             }
-            func_ov013_02102c84(a, 1);
-            func_ov013_02100398(a, func_02097f74(data_020f474c, 17, 0x00d50005));
+            a->func_ov013_02102c84(1);
+            a->func_ov013_02100398(func_02097f74(data_020f474c, 17, 0x00d50005));
             if (a->mUnk_bd30 == 0) {
                 a->mUnk_bd30 = (u16 **) func_020b20e8(0x1c);
             }
@@ -97,7 +95,7 @@ UnkStruct_0201e8d0B *func_ov013_020feab8(UnkStruct_021033d4 *a, s32 b, s32 c) {
         case 3: {
             UnkStruct_0208e818 *p;
             if (func_0208e8e8(OFFSET_PTR(UnkStruct_0208eebc, a, 0xb540)) == 0) {
-                func_ov013_020faeac(a);
+                a->func_ov013_020faeac();
                 a->mUnk_bd6e = 4;
                 a->mUnk_bd60 = 0;
                 a->mUnk_b5b0->mUnk_0e4c = 4;
@@ -128,11 +126,11 @@ UnkStruct_0201e8d0B *func_ov013_020feab8(UnkStruct_021033d4 *a, s32 b, s32 c) {
                     a->mUnk_bd69 = 2;
                     a->mUnk_bd6e = 8;
                 } else if (a->mUnk_bd60 == 0) {
-                    func_ov013_02100398(a, func_02097f74(data_020f474c, 17, 0x00d50048));
+                    a->func_ov013_02100398(func_02097f74(data_020f474c, 17, 0x00d50048));
                     OFFSET_PTR(UnkStruct_ov013_020fcb10B, a, 0x8c)->func_v2(0x20);
                     a->mUnk_bd60 = 90;
                 }
-            } else if (func_ov013_020ff9e4(a, b, c)) {
+            } else if (a->func_ov013_020ff9e4(b, c)) {
                 func_0208df44(a->mUnk_b600, 0, 2, 1, 0, 0);
                 a->mUnk_bd6e = 10;
                 OFFSET_PTR(UnkStruct_ov013_020fcb10B, a, 0x8c)->func_v2(0x20);
@@ -141,15 +139,15 @@ UnkStruct_0201e8d0B *func_ov013_020feab8(UnkStruct_021033d4 *a, s32 b, s32 c) {
         case 8: {
             s32 r = (a->mUnk_bd7c + a->mUnk_bd5c) % 5;
             if (a->mUnk_b5e4[r]->mUnk_64 == 0) {
-                func_ov013_02102ee8(a, data_ov013_021072a8, 0, 7);
-                func_ov013_021009ac(a, func_02097f74(data_020f474c, 17, 0x00d5000c));
-                func_ov013_020fade4(a, 1, 24, 49, 232, 134);
+                a->func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
+                a->func_ov013_021009ac(func_02097f74(data_020f474c, 17, 0x00d5000c));
+                a->func_ov013_020fade4(1, 24, 49, 232, 134);
                 a->mUnk_bd6e = 9;
             }
             break;
         }
         case 9:
-            if (func_ov013_020fac8c(a)) {
+            if (a->func_ov013_020fac8c()) {
                 if (a->mUnk_bd80 == 0) {
                     func_02020214(a, 60);
                     func_020201f0(a, 60);

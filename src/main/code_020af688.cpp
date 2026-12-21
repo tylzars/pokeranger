@@ -228,7 +228,7 @@ s32 func_020b024c(UnkStruct_020b0264 *a) {
     return 0;
 }
 
-void func_020b003c(UnkStruct_020b0264 *a) {
+void UnkStruct_020b0264::func_020023b8() {
     Vec3 v;
     Vec3 u;
     Vec3 w;
@@ -238,73 +238,73 @@ void func_020b003c(UnkStruct_020b0264 *a) {
     Vec3 *p;
     s32 e;
     s32 t;
-    if (a->mUnk_4a3 == 0 && a->UnkStruct_020e421c::mUnk_00 != 0) {
-        if (a->UnkStruct_020e421c::mUnk_00->mUnk_1a2d != 0) {
-            a->mUnk_07 &= ~1;
+    if (mUnk_4a3 == 0 && UnkStruct_020e421c::mUnk_00 != 0) {
+        if (UnkStruct_020e421c::mUnk_00->mUnk_1a2d != 0) {
+            mUnk_07 &= ~1;
         } else {
-            t = func_020b024c(a) > 0 ? 1 : 0;
+            t = func_020b024c(this) > 0 ? 1 : 0;
             if (t != 0) {
-                a->mUnk_07 |= 1;
+                mUnk_07 |= 1;
             } else {
-                a->mUnk_07 &= ~1;
+                mUnk_07 &= ~1;
             }
         }
     }
-    func_02004a24((UnkStruct_02007bc4 *) a);
-    func_02004768((UnkStruct_02007bc4 *) a);
-    switch (a->mUnk_490) {
+    func_02004a24((UnkStruct_02007bc4 *) this);
+    func_02004768((UnkStruct_02007bc4 *) this);
+    switch (mUnk_490) {
         case 1: {
-            if (a->mUnk_4a0 < 60 && func_02007818(&a->mUnk_4a4) != 0) {
-                a->mUnk_4b0 += a->mUnk_4ac;
-                a->mUnk_4ac -= 17;
-                p = func_020077c8(&a->mUnk_4a4);
+            if (mUnk_4a0 < 60 && func_02007818(&mUnk_4a4) != 0) {
+                mUnk_4b0 += mUnk_4ac;
+                mUnk_4ac -= 17;
+                p = func_020077c8(&mUnk_4a4);
                 v.x = p->x;
                 v.y = p->y;
                 v.z = p->z;
                 v.y += 0x4000;
-                p = a->vfunc_08();
+                p = vfunc_08();
                 w.x = p->x;
                 w.y = p->y;
                 w.z = p->z;
                 func_020b141c(&v, &w);
                 func_020b1344(&v, 0x2000);
-                p = a->vfunc_08();
+                p = vfunc_08();
                 x.x = p->x;
                 x.y = p->y;
                 x.z = p->z;
                 func_020b1434(&v, &x);
-                a->func_02002474(&v);
+                func_02002474(&v);
             } else {
-                a->mUnk_418 |= 4;
-                a->mUnk_490 = 3;
+                mUnk_418 |= 4;
+                mUnk_490 = 3;
             }
-            a->mUnk_4a0++;
+            mUnk_4a0++;
             break;
         }
         case 2: {
-            if (a->mUnk_4a0 < 60 && func_02007818(&a->mUnk_4a4) != 0) {
-                e = (60 - a->mUnk_4a0) << 12;
-                p = func_020077c8(&a->mUnk_4a4);
+            if (mUnk_4a0 < 60 && func_02007818(&mUnk_4a4) != 0) {
+                e = (60 - mUnk_4a0) << 12;
+                p = func_020077c8(&mUnk_4a4);
                 u.x = p->x;
                 u.y = p->y;
                 u.z = p->z;
                 u.y += 0x5000;
-                p = a->vfunc_08();
+                p = vfunc_08();
                 y.x = p->x;
                 y.y = p->y;
                 y.z = p->z;
                 func_020b141c(&u, &y);
                 func_020b1344(&u, e);
-                p = a->vfunc_08();
+                p = vfunc_08();
                 z.x = p->x;
                 z.y = p->y;
                 z.z = p->z;
                 func_020b1434(&u, &z);
-                a->func_02002474(&u);
+                func_02002474(&u);
             } else {
-                a->mUnk_490 = 4;
+                mUnk_490 = 4;
             }
-            a->mUnk_4a0++;
+            mUnk_4a0++;
             break;
         }
         case 0:
@@ -314,15 +314,15 @@ void func_020b003c(UnkStruct_020b0264 *a) {
     }
 }
 
-void func_020b0018(UnkStruct_020b0264 *a) {
-    if (a->mUnk_4b4[a->mUnk_3f8] != 0) {
-        a->UnkStruct_0200568c::func_020045d4();
+void UnkStruct_020b0264::func_020045d4() {
+    if (mUnk_4b4[mUnk_3f8] != 0) {
+        UnkStruct_0200568c::func_020045d4();
     }
 }
 
 // non-matching: size: the halfword at +0x410 is in r4 and the byte at +0x412 in r6, not r6 and r4; the masked halves of
 // the halfword at +4 of the +0x480 member stay in registers, with no stores to sp+16, sp+20 and sp+28; 8 bytes smaller
-void func_020afdf0(UnkStruct_020b0264 *a) {
+void UnkStruct_020b0264::func_0200455c() {
     Vec3 v;
     Vec3 *p;
     u32 f;
@@ -341,25 +341,24 @@ void func_020afdf0(UnkStruct_020b0264 *a) {
     s32 v7;
     u16 k;
     Unk020519ccG *q;
-    f = a->mUnk_418;
+    f = mUnk_418;
     if ((f & 3) == 0) {
         return;
     }
     if ((f & 0xe000) != 0) {
         return;
     }
-    if (a->mUnk_498 == 0) {
+    if (mUnk_498 == 0) {
         return;
     }
-    a->mUnk_8c.mUnk_0e = a->mUnk_40c;
-    a->mUnk_84 |= 0x100;
-    func_02006fc8(((u8 *) a + 8), a->mUnk_40e);
-    if (a->mUnk_494 != 0 && a->mUnk_494->mUnk_12 == 1) {
-        c = a->mUnk_410;
-        n = a->mUnk_412;
-        if (a->mUnk_4a2 != 0 &&
-            (a->UnkStruct_020e421c::mUnk_00 != 0 ? a->UnkStruct_020e421c::mUnk_00->mUnk_1a2d : 0) == 0) {
-            q = a->mUnk_480;
+    mUnk_8c.mUnk_0e = mUnk_40c;
+    mUnk_84 |= 0x100;
+    func_02006fc8(((u8 *) this + 8), mUnk_40e);
+    if (mUnk_494 != 0 && mUnk_494->mUnk_12 == 1) {
+        c = mUnk_410;
+        n = mUnk_412;
+        if (mUnk_4a2 != 0 && (UnkStruct_020e421c::mUnk_00 != 0 ? UnkStruct_020e421c::mUnk_00->mUnk_1a2d : 0) == 0) {
+            q = mUnk_480;
             t = q->mUnk_0006;
             d = (t << 14) / (t + n);
             v1 = c & 0x1f;
@@ -397,21 +396,21 @@ void func_020afdf0(UnkStruct_020b0264 *a) {
                 n = (u8) t;
             }
         }
-        a->mUnk_8c.mUnk_10 = c;
-        a->mUnk_8c.mUnk_0c = n;
-        a->mUnk_84 |= 0x100;
+        mUnk_8c.mUnk_10 = c;
+        mUnk_8c.mUnk_0c = n;
+        mUnk_84 |= 0x100;
     }
-    p = a->vfunc_08();
+    p = vfunc_08();
     v = *p;
-    v.y += a->mUnk_4b0;
-    func_0200702c(((u8 *) a + 8), &v);
-    func_020071f8(((u8 *) a + 8), 0, 0, 3, 1, a->mUnk_41f, 0);
-    if (a->mUnk_490 != 0) {
-        func_02007484(((u8 *) a + 8), v.z, 3);
-    } else if (a->mUnk_498->mUnk_10 == 1) {
-        func_02007484(((u8 *) a + 8), v.z, 3);
-    } else if (a->mUnk_498->mUnk_10 == 0) {
-        func_02007484(((u8 *) a + 8), v.z - 0x1f4000, 3);
+    v.y += mUnk_4b0;
+    func_0200702c(((u8 *) this + 8), &v);
+    func_020071f8(((u8 *) this + 8), 0, 0, 3, 1, mUnk_41f, 0);
+    if (mUnk_490 != 0) {
+        func_02007484(((u8 *) this + 8), v.z, 3);
+    } else if (mUnk_498->mUnk_10 == 1) {
+        func_02007484(((u8 *) this + 8), v.z, 3);
+    } else if (mUnk_498->mUnk_10 == 0) {
+        func_02007484(((u8 *) this + 8), v.z - 0x1f4000, 3);
     }
 }
 
@@ -421,28 +420,28 @@ void UnkStruct_020b0264::func_v2(UnkStruct_02064f60 *b) {
     }
 }
 
-s32 func_020afdcc(UnkStruct_020b0264 *a, s32 b, s32 c) {
-    ((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_v70(b, c);
+s32 UnkStruct_020b0264::func_v70(s32 a, s32 b) {
+    UnkStruct_0200568c::func_v70(a, b);
     return 1;
 }
 
-s32 func_020afd70(UnkStruct_020b0264 *a, s32 b) {
-    if (a->UnkStruct_0200568c::func_02003e88(b) != 0) {
+s32 UnkStruct_020b0264::func_02003e88(s32 a) {
+    if (UnkStruct_0200568c::func_02003e88(a) != 0) {
         return 1;
     }
-    if (a->mUnk_494->mUnk_18 != 0 && func_0200405c(a) != 0 && data_020f18b8 != 0) {
-        data_020f18c8->vfunc_30(b, a->mUnk_494->mUnk_18, a);
+    if (mUnk_494->mUnk_18 != 0 && func_0200405c(this) != 0 && data_020f18b8 != 0) {
+        data_020f18c8->vfunc_30(a, mUnk_494->mUnk_18, this);
         return 1;
     }
     return 0;
 }
 
-void func_020afd14(UnkStruct_020b0264 *a) {
-    if (a->UnkStruct_020e421c::mUnk_00 != 0) {
-        Unk02040018F t = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
-        a->UnkStruct_02046e18::mUnk_18 = t.mUnk_00;
-        a->UnkStruct_02046e18::mUnk_1c = t.mUnk_04;
-        a->UnkStruct_02046e18::mUnk_20 = a->vfunc_08()->z;
+void UnkStruct_020b0264::vfunc_14() {
+    if (UnkStruct_020e421c::mUnk_00 != 0) {
+        Unk02040018F t = func_020567c4(&this->UnkStruct_020e421c::mUnk_00, vfunc_08());
+        UnkStruct_02046e18::mUnk_18 = t.mUnk_00;
+        UnkStruct_02046e18::mUnk_1c = t.mUnk_04;
+        UnkStruct_02046e18::mUnk_20 = vfunc_08()->z;
     }
 }
 
@@ -548,22 +547,22 @@ void func_020afa7c(Unk020519ccG *a) {
     a->mUnk_0008 = 2;
 }
 
-Unk02005450B **func_020afa70(UnkStruct_020b0264 *a) {
-    return a->mUnk_4b4;
+Unk02005450B **UnkStruct_020b0264::func_020023fc() {
+    return mUnk_4b4;
 }
 
-void func_020afa6c(UnkStruct_020b0264 *a) {}
+void UnkStruct_020b0264::func_02002430() {}
 
-s32 func_020afa60(UnkStruct_020b0264 *a) {
-    return a->mUnk_494->mUnk_08;
+s32 UnkStruct_020b0264::func_020022f0() {
+    return mUnk_494->mUnk_08;
 }
 
-s32 func_020afa54(UnkStruct_020b0264 *a) {
-    return a->mUnk_48c;
+s32 UnkStruct_020b0264::func_020022cc() {
+    return mUnk_48c;
 }
 
-s32 func_020afa48(UnkStruct_020b0264 *a) {
-    return a->mUnk_48c;
+s32 UnkStruct_020b0264::func_020022a4() {
+    return mUnk_48c;
 }
 
 Unk020af558A::Unk020af558A() {
@@ -575,9 +574,9 @@ Unk020af558A::~Unk020af558A() {
     func_020af558(this);
 }
 
-// non-matching: size, frame: ldrsh r0, [r1, r0] of the word at +0x80 vs adds r0, #128 and ldrh r0, [r0, #0]; the two
-// words at sp+32 and sp+36 vs sp+36 and sp+32; the product words loaded from sp+40 and sp+44 before the index shift vs
-// after it; adds r0, r1, r0 vs adds r0, r0, r1 at +0x23e; size 0x37c vs 0x378, 174 words apart
+// non-matching: size, frame: the two words at sp+32 and sp+36 vs sp+36 and sp+32; the product words loaded from sp+40
+// and sp+44 before the index shift vs after it; adds r0, r1, r0 vs adds r0, r0, r1 at +0x23e; lsrs and lsls at +0x13e
+// vs none; size 0x37c vs 0x378
 void func_020af688(Unk020af558A *a) {
     s32 c = a->mUnk_b8;
     s32 d;
@@ -676,16 +675,4 @@ void func_020af688(Unk020af558A *a) {
         c -= 10;
     }
     a->mUnk_b8 = a->mUnk_b8 + 1;
-}
-
-// non-matching: size: the sub and the bx at +0x0: 4 words vs 7 words; the receiver offset in the pool: 0x10 bytes vs
-// 0x1c bytes
-s32 func_020b07b0(void *a, s32 b, s32 c) {
-    return func_020afdcc((UnkStruct_020b0264 *) ((u8 *) a - 0x344), b, c);
-}
-
-// non-matching: size: the sub and the bx at +0x0: 4 words vs 7 words; the receiver offset in the pool: 0x10 bytes vs
-// 0x1c bytes
-void func_020b07cc(void *a) {
-    func_020afd14((UnkStruct_020b0264 *) ((u8 *) a - 0x344));
 }

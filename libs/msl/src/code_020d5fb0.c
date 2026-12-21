@@ -46,22 +46,19 @@ u32 func_020d69b8(u32 x, ...) {
     return 32;
 }
 
-// non-matching: regs: the loop pointer is r3 and the end pointer ip, swapped, from +0x0 on
 s32 func_020d6948(Unk020d5ef4 *out, s32 n) {
-    u8 *d;
     u8 *p;
-
-    d = out->mUnk_05;
-    if (d[n] > 5) {
+    u8 *q;
+    p = out->mUnk_05 + n;
+    if (*p > 5) {
         return 1;
     }
-    p = d + n;
-    if (d[n] < 5) {
+    if (*p < 5) {
         return -1;
     }
+    q = out->mUnk_05 + out->mUnk_04;
     p++;
-    d += out->mUnk_04;
-    while (p < d) {
+    while (p < q) {
         if (*p != 0) {
             return 1;
         }
@@ -138,51 +135,51 @@ void func_020d67d8(Unk020d5ef4 *out, u64 v) {
     out->mUnk_02 = out->mUnk_04 - 1;
 }
 
-// non-matching: regs, sched: the copy of the end pointer at +0x24 is r8 then r7 vs r7 then r8; the two byte loads at
-// +0x40, +0x44 are r4, r3 vs r3, r4; the add, sub and mla at +0x5c..+0x64 are placed one slot earlier vs later
+// non-matching: sched: movmi r3, lr at +0x5c after the add and sub vs before them; 2 words differ (first +0x58)
 void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
     u8 buf[0x44];
     u32 acc;
     s32 n;
     u8 *q;
     u8 *end;
-    s32 i;
-    s32 k;
     s32 lo;
-    s32 hi;
     u8 *pa;
     u8 *pb;
-
+    s32 i;
+    s32 k;
     acc = 0;
     n = a->mUnk_04 + b->mUnk_04 - 1;
-    end = buf + n + 1;
-    q = end;
+    q = buf + n + 1;
+    end = q;
     out->mUnk_00[0] = 0;
-    while (n > 0) {
-        lo = b->mUnk_04 - 1;
-        hi = a->mUnk_04;
-        pa = a->mUnk_05;
-        k = n - lo - 1;
-        if (k < 0) {
-            k = 0;
-            lo = n - 1;
-        }
-        pa += k;
-        hi -= k;
-        pb = b->mUnk_05 + lo;
-        lo++;
-        if (lo > hi) {
-            lo = hi;
-        }
-        while (lo > 0) {
-            acc += *pa * *pb;
-            lo--;
-            pa++;
-            pb--;
-        }
-        *--q = acc % 10;
-        acc /= 10;
-        n--;
+    if (n > 0) {
+        do {
+            lo = b->mUnk_04 - 1;
+            i = a->mUnk_04;
+            pa = a->mUnk_05;
+            k = n - lo - 1;
+            pa += k;
+            if (k < 0) {
+                k = 0;
+                lo = n - 1;
+            }
+            i -= k;
+            pb = b->mUnk_05 + lo;
+            lo++;
+            if (lo > i) {
+                lo = i;
+            }
+            while (lo > 0) {
+                acc += *pa * *pb;
+                lo--;
+                pa++;
+                pb--;
+            }
+
+            *--q = acc % 10;
+            acc /= 10;
+            n--;
+        } while (n > 0);
     }
     out->mUnk_02 = a->mUnk_02 + b->mUnk_02;
     if (acc != 0) {
@@ -195,6 +192,7 @@ void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
         i++;
         q++;
     }
+
     out->mUnk_04 = i;
     if (q >= end) {
         return;
@@ -210,6 +208,7 @@ void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
             }
             r++;
         }
+
         if ((q[-1] & 1) == 0) {
             return;
         }

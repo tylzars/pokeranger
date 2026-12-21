@@ -112,8 +112,7 @@ void func_0202b380(u32 a, Unk020f3988B *b) {
     }
 }
 
-// non-matching: regs: in the second read the ldrh in r2, the ldrsh in r0 and the strh storing r2 vs the ldrh in r0, the
-// ldrsh in r2 and the strh storing r0; 3 words differ (first +0x48)
+// non-matching: sched: ldrsh r0 then ldrh r0 in the second read vs ldrh r0 then ldrsh r2; 2 words differ (first +0x48)
 void UnkStruct_0202b57c::func_0202b30c() {
     Unk0202ad04B b1;
     volatile Unk0202ad04B a1;
@@ -124,8 +123,7 @@ void UnkStruct_0202b57c::func_0202b30c() {
     b1.mUnk_00 = a1.mUnk_00;
     func_0202b4f8(b1.mUnk_00C.mUnk_00_14, &mUnk_08[0]);
     a2.mUnk_00 = reg_G2_BG1CNT;
-    b2.mUnk_00 = a2.mUnk_00;
-    s32 t = a2.mUnk_00S;
+    b2.mUnk_00 = (a2.mUnk_00S, a2.mUnk_00);
     func_0202b4f8(b2.mUnk_00C.mUnk_00_14, &mUnk_08[1]);
 }
 
@@ -197,8 +195,7 @@ void UnkStruct_0202b57c::func_0202b12c() {
     }
 }
 
-// non-matching: regs: in the second read the ldrh in r2, the ldrsh in r0 and the strh storing r2 vs the ldrh in r0, the
-// ldrsh in r2 and the strh storing r0; 3 words differ (first +0x44)
+// non-matching: sched: ldrsh r0 then ldrh r0 in the second read vs ldrh r0 then ldrsh r2; 2 words differ (first +0x44)
 void UnkStruct_0202b57c::func_0202b0bc() {
     Unk0202ad04B b1;
     volatile Unk0202ad04B a1;
@@ -208,8 +205,7 @@ void UnkStruct_0202b57c::func_0202b0bc() {
     b1.mUnk_00 = a1.mUnk_00;
     func_0202b4f8(b1.mUnk_00C.mUnk_00_14, &mUnk_08[4]);
     a2.mUnk_00 = reg_G2S_DB_BG1CNT;
-    b2.mUnk_00 = a2.mUnk_00;
-    s32 t = a2.mUnk_00S;
+    b2.mUnk_00 = (a2.mUnk_00S, a2.mUnk_00);
     func_0202b4f8(b2.mUnk_00C.mUnk_00_14, &mUnk_08[5]);
 }
 

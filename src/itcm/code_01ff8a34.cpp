@@ -466,8 +466,14 @@ Vec3 func_01ff91f0(Unk02003260A *b) {
     return v;
 }
 
-// non-matching: size, frame: sub sp #48 vs #96; the add at +0x40: sp+24 vs sp+12; the str at +0xdc: sp+40 vs sp+52; the
-// ldm at +0x150 vs no ldm; 20 bytes smaller
+static inline Vec3 func_01ff9620_inline(Vec3 *p) {
+    Vec3 x;
+    x.x = p->x & -0x200;
+    x.y = p->y & -0x200;
+    x.z = p->z & -0x200;
+    return x;
+}
+
 void func_01ff9620(Unk02003260A *a) {
     Vec3 v;
     Vec3 t;
@@ -475,7 +481,6 @@ void func_01ff9620(Unk02003260A *a) {
     Vec3 u2;
     Vec3 u3;
     Vec3 w;
-    Vec3 x;
 
     if (func_02012ac0((UnkStruct_02007bc4 *) a) != 0) {
         return;
@@ -504,10 +509,6 @@ void func_01ff9620(Unk02003260A *a) {
         func_020b1434(&v, &w);
         v.y = 0;
     }
-    x.x = v.x & -0x200;
-    x.y = v.y & -0x200;
-    x.z = v.z & -0x200;
-    w = x;
-    a->mUnk_4d8 = w;
+    a->mUnk_4d8 = func_01ff9620_inline(&v);
     func_01ffef2c((Unk02090a0c *) &a->mUnk_4d4);
 }

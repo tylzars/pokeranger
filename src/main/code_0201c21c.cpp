@@ -5,8 +5,8 @@
 #include "main/code_02001afc.h"
 #include "main/code_02003e88.h"
 
-// non-matching: order: in the branch before the data_020f18ac one, the and and lsls come before the load of
-// data_020f18b4; 2 words
+enum Unk0201c324A { Unk0201c324A_0 };
+
 void func_0201c324(void *a, u32 b, u32 c) {
     u32 v1 = b & 0xffff0000;
     u32 v2 = b & 0xffff;
@@ -23,7 +23,8 @@ void func_0201c324(void *a, u32 b, u32 c) {
     } else if (v1 == 0x00040000) {
         data_020f18b4->mUnk_084[0][v2 & 0xffff] = c;
     } else if (v1 == 0x00080000) {
-        data_020f18b4->mUnk_084[0][v2 & 0xffff] = c;
+        Unk0201c324A k = (Unk0201c324A) ((v2 & 0xffff) * 4);
+        *(u32 *) ((s32) k + (u32) data_020f18b4 + 0x84) = c;
     } else if (v1 == 0x00100000) {
         u8 *q = (u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4] * 0x9f0;
         q += (v2 & 0xffff) * 4;

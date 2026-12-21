@@ -15,7 +15,6 @@
 #include "ov013/code_020fa598.h"
 #include "ov013/code_02103cf8.h"
 #include "ov013/code_020faeec.h"
-#include "ov013/code_020faf54.h"
 #include "ov013/code_020ffa38.h"
 #include "ov013/code_021004f0.h"
 #include "ov013/code_021019e4.h"
@@ -115,7 +114,7 @@ UnkStruct_0201e8d0B *func_ov013_020fb840(UnkStruct_021033d4 *a, s32 b, s32 c) {
                     if (a->mUnk_bc64 != 0) {
                         func_ov015_02108c9c();
                     }
-                    func_ov013_020faf54(a);
+                    a->func_ov013_020faf54();
                     break;
                 default:
                     a->mUnk_bd6e = 14;
@@ -135,7 +134,7 @@ UnkStruct_0201e8d0B *func_ov013_020fb840(UnkStruct_021033d4 *a, s32 b, s32 c) {
                     if (a->mUnk_bc64 != 0) {
                         func_ov015_02108c9c();
                     }
-                    func_ov013_020faf54(a);
+                    a->func_ov013_020faf54();
                     break;
             }
             break;
@@ -150,7 +149,7 @@ UnkStruct_0201e8d0B *func_ov013_020fb840(UnkStruct_021033d4 *a, s32 b, s32 c) {
                     case 4:
                     case 5:
                         OFFSET_PTR(Unk021033d4B, a, 0x9c)->func_v4(0);
-                        func_ov013_020faf54(a);
+                        a->func_ov013_020faf54();
                         break;
                     default:
                         if (a->mUnk_bd98 != 0) {

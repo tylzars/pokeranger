@@ -25,18 +25,23 @@
 #include "registers.h"
 #include "main/code_020a2fb4.h"
 
+struct Unk020fa54cA {
+    const char *m[3];
+};
+
+static inline const char *func_020fa54c_inline(Unk020fa54cA g, s32 j) {
+    return g.m[j];
+}
+
 static inline s32 func_ov010_020fa54c_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 #pragma thumb on
 
-// non-matching: size, frame: the frame is 300 bytes where it is 308; the three-pointer array is built once at +0xd8 and
-// read through a pointer held at +0x30, where it is loaded from +0xe0 to +0xd4 at the top of each outer iteration; 8
-// bytes smaller
 UnkStruct_020fa4ac::UnkStruct_020fa4ac() {
-    s32 i;
-    s32 j;
+    u32 i;
+    u32 j;
     s32 z1 = 0;
     s32 z2 = 0;
     s32 z3 = 0;
@@ -64,6 +69,7 @@ UnkStruct_020fa4ac::UnkStruct_020fa4ac() {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x194;
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     VBlankIntrWait();
+    i = 0;
     const char *a[4] = {"pokemonco", "nintendo", "creatures", "hallab"};
     void (*b[4])(const void *, u32, u32) = {func_020c4bc4, func_020c4c2c, func_020c4af4, func_020c4b5c};
     void (*c[4])(const void *, u32, u32) = {GXS_LoadBGExtPltt, GX_LoadBGExtPltt, GXS_LoadBGExtPltt, GX_LoadBGExtPltt};
@@ -71,10 +77,10 @@ UnkStruct_020fa4ac::UnkStruct_020fa4ac() {
     void (*e[2][2])(void) = {{func_020c460c, func_020c454c}, {GX_BeginLoadBGExtPltt, GX_EndLoadBGExtPltt}};
     char buf[0x40];
     FSFile f;
-    for (i = 0; i < 4; i++) {
-        const char *g[3] = {"c", "p", "s"};
+    for (; i < 4; i++) {
         for (j = z5; j < 3; j++) {
-            sprintf(buf, "/title/%s_%s.dat", a[i], g[j]);
+            Unk020fa54cA g = {{"c", "p", "s"}};
+            sprintf(buf, "/title/%s_%s.dat", a[i], func_020fa54c_inline(g, j));
             func_020b46d8(&f, (const u8 *) buf);
             n = ((func_020b4554(&f) >> 2) + 1) << 2;
             p = func_020b20e8(n);

@@ -158,8 +158,7 @@ s32 func_02017450(Unk02017a30 *a, Unk02017450A *b, u16 c, s32 d) {
     return d;
 }
 
-// non-matching: frame, regs, sched: the first two arguments are held in r5 and r4, not r4 and r7; the loads at +40 and
-// +44 are not both made before their stores (r1 then r0, not r3 then r1)
+// non-matching: sched: ldr r3 at +0x112 vs ldr r0 at +0x112; ldr r0 at +0x114 vs str r0 at +0x114
 s32 func_020175a8(Unk02017a30 *a, Unk020175a8A *b, u16 c, s32 d) {
     s32 i;
     if (d == -1) {
@@ -178,8 +177,14 @@ s32 func_020175a8(Unk02017a30 *a, Unk020175a8A *b, u16 c, s32 d) {
     a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = b->mUnk_08;
     a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c = b->mUnk_0c;
     a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_18 = b->mUnk_18;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = b->mUnk_24;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_28 = b->mUnk_28;
+    {
+        s32 x = b->mUnk_28.mUnk_00;
+        s32 y;
+        a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = b->mUnk_24;
+        y = b->mUnk_28.mUnk_04;
+        a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00 = x;
+        a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 = y;
+    }
     a->mUnk_24[d].mUnk_0e = c;
     a->mUnk_20++;
     func_02017a88(a);

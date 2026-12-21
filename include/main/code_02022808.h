@@ -11,6 +11,7 @@
 #include "main/code_0206facc.h"
 #include "main/code_02027860.h"
 #include "main/code_020b20e8.h"
+#include "main/code_020b132c.h"
 
 struct Unk02024a4c;
 
@@ -54,7 +55,19 @@ struct Unk02022808G {
     virtual void vfunc_08(s32 a);
 };
 
+struct Unk02022808P : Unk020655e0C {
+    Unk02022808P() {
+        mUnk_00 = 0;
+        mUnk_04 = 0;
+    }
+};
+
 struct Unk02022808H {
+    Unk02022808H() {
+        mUnk_18.mUnk_00 = 0;
+        mUnk_20.mUnk_00 = 0;
+        mUnk_20.mUnk_04 = 0;
+    }
     /* 0x00 */ s32 mUnk_00;
     /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ s32 mUnk_08;
@@ -90,11 +103,20 @@ struct Unk02022808K {
 };
 
 struct Unk02022808J {
+    Unk02022808J() {
+        mUnk_04.mUnk_00 = 0;
+        mUnk_04.mUnk_04 = 0;
+    }
     /* 0x00 */ s32 mUnk_00;
     /* 0x04 */ Unk020655e0C mUnk_04;
 };
 
 struct Unk02022808L {
+    Unk02022808L() {
+        mUnk_08.x = mUnk_08.y = mUnk_08.z = 0;
+        mUnk_14.mUnk_00 = 0;
+        mUnk_14.mUnk_04 = 0;
+    }
     /* 0x00 */ s32 mUnk_00;
     /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ Vec3 mUnk_08;
@@ -104,15 +126,26 @@ struct Unk02022808L {
 // the member at 0x55cc (vtable data_020e639c)
 class Unk02022808M : public UnkStruct_02066b4c {
 public:
-    Unk02022808M() : UnkStruct_02066b4c((const void *) 0x898, 0) {}
+    Unk02022808M();
     virtual ~Unk02022808M() {}
+
+    /* 0x2b8 */ Unk02007048B *mUnk_2b8;
 };
 
 // the member at 0x5888 (vtable data_020e636c)
 class Unk02022808N : public UnkStruct_02066b4c {
 public:
-    Unk02022808N() : UnkStruct_02066b4c(data_020e63f8) {}
+    Unk02022808N();
     virtual ~Unk02022808N() {}
+
+    /* 0x2b8 */ Unk02007048B *mUnk_2b8;
+    /* 0x2bc */ Unk02007048B *mUnk_2bc;
+};
+
+struct Unk02022808O : Vec3 {
+    Unk02022808O(s32 a, s32 b, s32 c) {
+        func_020b1468(this, a, b, c);
+    }
 };
 
 struct Unk02022808 {
@@ -121,8 +154,9 @@ struct Unk02022808 {
     }
     Unk02022808();
     ~Unk02022808();
+    virtual void func_02021cc0();
+    virtual void func_02021c70();
 
-    /* 0x0000 */ void *mUnk_0000;
     /* 0x0004 */ UnkStruct_020b4d5c mUnk_0004;
     /* 0x0048 */ void *mUnk_48;
     /* 0x004c */ u32 mUnk_004c[18];
@@ -151,8 +185,8 @@ struct Unk02022808 {
     /* 0x4c94 */ s32 mUnk_4c94;
     /* 0x4c98 */ s32 mUnk_4c98;
     /* 0x4c9c */ s32 mUnk_4c9c;
-    /* 0x4ca0 */ Vec3 mUnk_4ca0;
-    /* 0x4cac */ Vec3 mUnk_4cac;
+    /* 0x4ca0 */ Unk02022808O mUnk_4ca0;
+    /* 0x4cac */ Unk02022808O mUnk_4cac;
     /* 0x4cb8 */ Unk02026ff0B mUnk_4cb8[10];
     /* 0x4d30 */ Unk02026ff0B mUnk_4d30[10];
     /* 0x4da8 */ u8 mUnk_4da8;
@@ -162,21 +196,16 @@ struct Unk02022808 {
     /* 0x4db4 */ s64 mUnk_4db4;
     /* 0x4dbc */ s32 mUnk_4dbc;
     /* 0x4dc0 */ Unk02022808K mUnk_4dc0[128];
-    /* 0x55c0 */ Vec3 mUnk_55c0;
+    /* 0x55c0 */ Unk02022808O mUnk_55c0;
     /* 0x55cc */ Unk02022808M mUnk_55cc;
-    /* 0x5884 */ Unk02007048B *mUnk_5884;
     /* 0x5888 */ Unk02022808N mUnk_5888;
-    /* 0x5b40 */ Unk02007048B *mUnk_5b40;
-    /* 0x5b44 */ Unk02007048B *mUnk_5b44;
     /* 0x5b48 */ Unk02028004 mUnk_5b48;
     /* 0xdd48 */ s32 mUnk_dd48;
     /* 0xdd4c */ s32 mUnk_dd4c;
-    /* 0xdd50 */ s32 mUnk_dd50;
-    /* 0xdd54 */ s32 mUnk_dd54;
-    /* 0xdd58 */ u8 pad_dd58[0x4];
+    /* 0xdd50 */ Unk02022808O mUnk_dd50;
     /* 0xdd5c */ s32 mUnk_dd5c;
     /* 0xdd60 */ Unk02022808L mUnk_dd60[4];
-    /* 0xddd0 */ Unk020655e0C mUnk_ddd0;
+    /* 0xddd0 */ Unk02022808P mUnk_ddd0;
     /* 0xddd8 */ Unk02022808H mUnk_ddd8[4];
     /* 0xde78 */ Unk02022808I mUnk_de78[10];
     /* 0xdf40 */ Unk02022808J mUnk_df40[8];
@@ -184,9 +213,9 @@ struct Unk02022808 {
     /* 0xe018 */ Unk02022808J mUnk_e018[8];
     /* 0xe078 */ Unk02022808J mUnk_e078[10];
     /* 0xe0f0 */ Unk02022808J mUnk_e0f0[6];
-    /* 0xe138 */ Unk020655e0C mUnk_e138[6];
-    /* 0xe168 */ Unk020655e0C mUnk_e168[6];
-    /* 0xe198 */ Unk020655e0C mUnk_e198[6];
+    /* 0xe138 */ Unk02022808P mUnk_e138[6];
+    /* 0xe168 */ Unk02022808P mUnk_e168[6];
+    /* 0xe198 */ Unk02022808P mUnk_e198[6];
     /* 0xe1c8 */ s32 mUnk_e1c8;
     /* 0xe1cc */ s32 mUnk_e1cc;
     /* 0xe1d0 */ s32 mUnk_e1d0;

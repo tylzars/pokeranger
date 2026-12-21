@@ -16,8 +16,6 @@ s32 func_020b92ac(Unk020ba6f4 *a, Unk020b9328B *b, s32 c, Unk020ba6f4B *d) {
     return f;
 }
 
-// non-matching: regs, sched: the mul at +0xd8: r3 vs r2; the mul at +0xdc: r1 vs r3; the sub at +0x100: r3 vs r9; 16
-// words differ
 u32 func_020b916c(u32 a, u32 b, u32 c) {
     u32 g;
     u32 h;
@@ -28,9 +26,9 @@ u32 func_020b916c(u32 a, u32 b, u32 c) {
     u32 w;
     u32 q;
     u32 t;
-    u32 u;
-    u32 v;
+    s32 v;
     u32 x;
+    u32 j;
     if (c == 0) {
         return -1;
     }
@@ -58,38 +56,39 @@ u32 func_020b916c(u32 a, u32 b, u32 c) {
             q = a / g;
         }
         t = q * g;
-        u = q * h;
+        j = q * h;
         v = (b >> 16) & 0xffff;
         while (1) {
             x = a - t;
             if ((x & 0xffff0000) != 0) {
                 break;
             }
-            if (u <= v + (x << 16)) {
+            if (j <= v + (x << 16)) {
                 break;
             }
             t -= g;
-            u -= h;
+            j -= h;
             q--;
         }
-        t = q * h;
-        u = (t & 0xffff) << 16;
         w = q * g;
-        t = w + (t >> 16);
-        if (b < u) {
+        t = q * h;
+        j = (t & 0xffff) << 16;
+        w += t >> 16;
+        t = w;
+        if (b < j) {
             t++;
         }
+        b -= j;
         if (a < t) {
             a += c;
             q--;
         }
-        b -= u;
         x = a - t;
         if (--i == 0) {
             break;
         }
-        a = (x << 16) | (b >> 16);
         e = (q & 0xffff) << 16;
+        a = (x << 16) | (b >> 16);
         b = (b & 0xffff) << 16;
     }
     return e | q;

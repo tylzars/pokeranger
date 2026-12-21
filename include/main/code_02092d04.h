@@ -431,4 +431,4 @@ struct Unk02092d04 {
     /* 6a0 */ Unk02007048B *mUnk_6a0[19];
 };
 
-void func_020452a0();
+void func_020452a0(Unk02044bd4 *a);

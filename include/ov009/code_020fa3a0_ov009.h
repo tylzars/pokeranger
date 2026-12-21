@@ -4,6 +4,7 @@
 #include "registers.h"
 #include "main/code_02098a8c.h"
 #include "main/code_0208eebc.h"
+#include "main/code_0208eb20.h"
 #include "main/code_02099b40.h"
 #include "main/code_0209abc0.h"
 #include "main/code_02006e80.h"
@@ -12,6 +13,10 @@
 #include "main/code_02003260.h"
 
 void func_ov009_020fa4fc();
+
+struct Unk020fa3a0E {
+    UnkStruct_0209a610 *mUnk_00;
+};
 
 struct Unk020fa3a0 {
     static void *operator new(unsigned long a) {
@@ -22,10 +27,10 @@ struct Unk020fa3a0 {
     }
     Unk020fa3a0() {}
     Unk020fa3a0(s32 a);
-    void func_reset(UnkStruct_0209a610 *a) {
-        UnkStruct_0209a610 *b = a;
+    void func_reset(Unk020fa3a0E a) {
+        UnkStruct_0209a610 *b = a.mUnk_00;
         UnkStruct_0209a610 *o = mUnk_00;
-        if (o != a) {
+        if (o != a.mUnk_00) {
             if (o != 0) {
                 o->~UnkStruct_0209a610();
                 func_020b20cc(o);
@@ -54,9 +59,11 @@ struct Unk020fa3a0D {
             func_020b20cc(p);
         }
     }
-    UnkStruct_0209a610 *func_release() {
-        UnkStruct_0209a610 *r = mUnk_00;
+    Unk020fa3a0E func_release() {
+        UnkStruct_0209a610 *p = mUnk_00;
         mUnk_00 = 0;
+        Unk020fa3a0E r;
+        r.mUnk_00 = p;
         return r;
     }
 
@@ -65,8 +72,10 @@ struct Unk020fa3a0D {
 
 inline Unk020fa3a0::Unk020fa3a0(s32 a) {
     mUnk_00 = 0;
-    Unk020fa3a0D t(func_0209ac38(1, a, 0, 0, 0, 0));
-    func_reset(t.func_release());
+    {
+        Unk020fa3a0D t(func_0209ac38(1, a, 0, 0, 0, 0));
+        func_reset(t.func_release());
+    }
     func_02099b40(mUnk_00, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1300;
     mUnk_00->mUnk_4d = mUnk_00->mUnk_4d & ~8;
@@ -98,7 +107,9 @@ public:
 
 class UnkStruct_020fae84 {
 public:
-    UnkStruct_020fae84() : mUnk_00(0), mUnk_04(0, 9) {}
+    UnkStruct_020fae84() : mUnk_00(0), mUnk_04(0, 9) {
+        func_0208ee58(&mUnk_04, 15, 128, 96, 30, 0);
+    }
     ~UnkStruct_020fae84() {}
     s32 func_ov009_020fae84();
 

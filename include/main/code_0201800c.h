@@ -72,9 +72,13 @@ struct Unk0201800cE {
 };
 
 struct Unk0201800cD {
+    Unk0201800cD() {}
+    ~Unk0201800cD() {}
     /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u8 mUnk_04;
-    /* 0x05 */ u8 mUnk_05;
+    /* 0x04 */ s32 mUnk_04;
+    /* 0x08 */ s32 mUnk_08;
+    /* 0x0c */ u8 mUnk_0c;
+    /* 0x0d */ u8 mUnk_0d;
 };
 
 void func_0201800c(Unk020f18ac *a);

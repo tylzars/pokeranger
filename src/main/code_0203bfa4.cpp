@@ -451,8 +451,6 @@ void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
     a->mUnk_6bc = func_02044844(func_020415d8(a));
 }
 
-// non-matching: size: each subs r1, r1, #1 after the two ble branches near +0x60 is preceded by a second ldrh r1, [r0,
-// #0] that is missing here; 4 bytes smaller
 void func_0203ca1c(UnkStruct_020346f0 *a) {
     a->mUnk_656 = 0;
     a->mUnk_657 = 0;
@@ -471,10 +469,10 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
             }
             break;
         default:
-            if ((s32) a->mUnk_682 > 0) {
+            if ((s32) ((const UnkStruct_020346f0 *) a)->mUnk_682 > 0) {
                 a->mUnk_682--;
             }
-            if ((s32) a->mUnk_684 > 0) {
+            if ((s32) ((const UnkStruct_020346f0 *) a)->mUnk_684 > 0) {
                 a->mUnk_684--;
             }
             break;

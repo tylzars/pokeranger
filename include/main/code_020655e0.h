@@ -66,7 +66,7 @@ typedef struct Unk020655e0B {
     /* 074 */ s32 mUnk_74;
     /* 078 */ s32 mUnk_78;
     /* 07c */ u8 pad_07c[0x4];
-    /* 080 */ s16 mUnk_80;
+    /* 080 */ u16 mUnk_80;
     /* 082 */ u8 pad_082[0x2];
     /* 084 */ u16 mUnk_84;
     /* 086 */ u8 pad_086[0x2a0 - 0x86];

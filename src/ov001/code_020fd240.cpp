@@ -100,9 +100,6 @@ static inline s32 func_ov001_020fe120_inline(Unk020b2bfc *r, u32 n) {
     return ((u64) ((a & 0xffff0000) | (r->mUnk_04 >> 16)) * n) >> 32;
 }
 
-// non-matching: regs, order: the first ldr of the +0 member and the shifts follow the note on func_ov001_020fd744; the
-// loop counter is in r4 where r6 and the word shifted by 8 is in r6 where r4; the asrs 31 of that word is stored to a
-// slot before the multiply by 5 instead of after it; 66 words differ
 void func_ov001_020fe120(Unk020fb6ccB *a, s32 b) {
     Unk020b2bfc r;
     s32 q;
@@ -112,7 +109,8 @@ void func_ov001_020fe120(Unk020fb6ccB *a, s32 b) {
     s32 x;
     s32 w;
     s32 y;
-    u32 z;
+    s32 z;
+    s32 c;
     Vec3 u;
     Vec3 v;
     Vec3 p;
@@ -138,11 +136,10 @@ void func_ov001_020fe120(Unk020fb6ccB *a, s32 b) {
         v.z = 0x1000;
         VEC_CrossProduct(&u, &v, &v);
         VEC_Normalize(&v, &v);
-        q = (u32) ((x - i * 50) << 12) / 300;
-        n = (0x1000 - q) << 8;
-        q = q * 5;
-        VEC_MultAdd((func_020d8bb4(func_ov001_020fead4(q), n) + 0x800) >> 12, &u, &p, &p);
-        VEC_MultAdd((func_020d8bb4(func_ov001_020feabc(q), n) + 0x800) >> 12, &v, &p, &p);
+        q = (u32) (x - i * 50 << 12) / 300;
+        n = 0x1000 - q << 8;
+        VEC_MultAdd(func_020d8bb4(func_ov001_020fead4(q = q * 5), n) + 0x800 >> 12, &u, &p, &p);
+        VEC_MultAdd(func_020d8bb4(func_ov001_020feabc(q), n) + 0x800 >> 12, &v, &p, &p);
         if (n < 100000) {
             n = func_ov001_020feabc((n << 14) / 100000);
         } else {
@@ -153,16 +150,18 @@ void func_ov001_020fe120(Unk020fb6ccB *a, s32 b) {
     }
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = 0x031f00c0;
-    w = 0x1000 - (u32) (b << 12) / 300;
+    w = (u32) (b << 12) / 300;
+    w = 0x1000 - w;
     z = FX_Sqrt(FX_Sqrt(FX_Sqrt(FX_Sqrt(w))));
-    w = (func_020d8bb4(FX_Sqrt(FX_Sqrt(w)), z) + 0x800) >> 12;
+    w = func_020d8bb4(FX_Sqrt(FX_Sqrt(w)), z) + 0x800 >> 12;
     if (w > 0) {
         w = func_020c1718(w);
     }
     func_ov001_020fd744_inline(&a->mUnk_08, 0x200f0000);
     w = func_ov001_020fd6c8_inline(data_ov001_020fef0c, w);
-    reg_G3_MTX_SCALE = (w - 0x1000) / 4;
-    reg_G3_MTX_SCALE = (w - 0x1000) / 8;
+    c = w - 0x1000;
+    reg_G3_MTX_SCALE = c / 4;
+    reg_G3_MTX_SCALE = c / 8;
     reg_G3_MTX_SCALE = 0x1000;
     reg_G3_COLOR = 0x7fff;
     reg_G3_BEGIN_VTXS = 1;
@@ -333,10 +332,10 @@ void func_ov001_020fd6c8(s32 a, s16 b, s16 c) {
     reg_G3_TEXCOORD = v1 | v2;
 }
 
-// non-matching: frame, regs, order: two copies of the following: the ldr of the +0 member comes after the shifts of the
-// call results instead of before them; the slot of the word stored from b*8 is sp+64 where sp+28 and the slots of the
-// other local words are 4 bytes lower; 47 words differ
+// non-matching: frame: the slot of the word stored from b*8 is sp+64 vs sp+28, the slot of the loop counter sp+28 vs
+// sp+64; 5 words differ (first +0x288)
 void func_ov001_020fd240(UnkStruct_020fb6ccC *a, s32 b) {
+    u32 k;
     s32 t5;
     s32 t6;
     s32 s40;
@@ -345,7 +344,6 @@ void func_ov001_020fd240(UnkStruct_020fb6ccC *a, s32 b) {
     u32 v3;
     s32 s56;
     s32 s60;
-    u32 k;
     s32 z0;
     s32 z1;
     s32 z2;
@@ -404,7 +402,8 @@ void func_ov001_020fd240(UnkStruct_020fb6ccC *a, s32 b) {
     }
     s28 = b * 8;
     reg_G3_POLYGON_ATTR = 0x021f00c0;
-    for (k = 0; k < 32; k++) {
+    k = 0;
+    while (k < 32) {
         b6 = (s28 + func_020b2bd4(&r, 0x8000)) & 0xfff;
         t1 = func_ov001_020fe120_inline(&r, 0x1f4000);
         s60 = b6 * 500;
@@ -412,8 +411,9 @@ void func_ov001_020fd240(UnkStruct_020fb6ccC *a, s32 b) {
         t2 = func_ov001_020fe120_inline(&r, 0x1f4000);
         t6 = t2 + func_ov001_020feabc(s60) * 2;
         func_ov001_020fd128(a, t5, t6, b6, 0x1000 - func_020b2bd4(&r, 0x800));
+        n = 0;
         s40 = b6 * 800;
-        for (n = 0; n < func_020b2bd4(&r, 4); n++) {
+        for (; n < func_020b2bd4(&r, 4); n++) {
             t1 = func_ov001_020fe120_inline(&r, 0x40);
             t2 = func_ov001_020fe120_inline(&r, 0x40000);
             t3 = func_ov001_020fe120_inline(&r, 0x40000);
@@ -422,5 +422,6 @@ void func_ov001_020fd240(UnkStruct_020fb6ccC *a, s32 b) {
             func_ov001_020fd128(a, t5 + t3 - 0x20000 + c1 * 5, t6 + t2 - 0x20000 + c2 * 5, b6 + t1 - 32,
                                 (0x1000 - func_020b2bd4(&r, 0x800)) >> 2);
         }
+        k++;
     }
 }

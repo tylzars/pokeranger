@@ -32,7 +32,6 @@ static inline Vec3 func_02027124_inline(UnkStruct_020f44bc_2 *p) {
 }
 
 Unk02022808::~Unk02022808() {
-    mUnk_0000 = data_020e62d4;
     if (mUnk_48) {
         func_020b20cc(mUnk_48);
     }
@@ -183,8 +182,8 @@ void func_020273bc(Unk02022808 *a, s32 b, s32 c, s32 d) {
     if (p) {
         p->mUnk_52 &= ~1;
     }
-    a->mUnk_5884 = func_02066a98(&a->mUnk_55cc, data_020e6404);
-    func_020070c8(&a->mUnk_55cc, a->mUnk_5884);
+    a->mUnk_55cc.mUnk_2b8 = func_02066a98(&a->mUnk_55cc, data_020e6404);
+    func_020070c8(&a->mUnk_55cc, a->mUnk_55cc.mUnk_2b8);
     a->mUnk_5888.mUnk_87 = data_020dc684[func_02026558(a)];
     s32 e = a->mUnk_e200;
     Unk020f4724B *q = data_020f4724->mUnk_09c;
@@ -232,8 +231,12 @@ void func_02027274(Unk02022808 *a, Vec3 *b) {
     }
 }
 
-// non-matching: size, frame: the loop counter and the temporaries sit in other registers (r5, r4, r7, r6 against r4,
-// r5, r6, r7); 4 bytes larger
+static inline s32 func_02027124_inline2(s32 g) {
+    return g + 20;
+}
+
+// non-matching: regs, order: argument f converted by lsls/asrs into r0 and stored, g negated into r1 vs f stored from
+// r6 and g converted into r1 after the negate: 4 words differ (first +0xf8)
 void func_02027124(Unk02022808 *a, Vec3 *b) {
     Vec3 v;
     s16 c;
@@ -241,8 +244,8 @@ void func_02027124(Unk02022808 *a, Vec3 *b) {
     s32 j = 0;
     s32 i;
     v = func_02027124_inline(data_020f44bc->mUnk_6f2c);
-    c = (s16) ((((b->x - v.x - 0x100000) >> 9) - 128) << 5);
-    d = (s16) ((((b->z - b->y - v.z - 0x60000) >> 9) - 96) << 5);
+    c = (s16) ((b->x - v.x - 0x100000 >> 9) - 128 << 5);
+    d = (s16) ((b->z - b->y - v.z - 0x60000 >> 9) - 96 << 5);
     for (i = 0; i < 24; i++) {
         s32 e;
         s32 f;
@@ -257,15 +260,13 @@ void func_02027124(Unk02022808 *a, Vec3 *b) {
             e = -data_020df688[(((-k << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
         e *= func_020b2bd4(p, 20) + 20;
-        f = (e << 4) >> 16;
+        f = e << 4 >> 16;
         q = &data_020f44bc->mUnk_04;
         h = func_020b2bb8(q, 0x1922);
-        if (h < 0) {
-            h = -h;
-        }
+        h = (h < 0) ? (-h) : (h);
         g = func_020b2bd4(q, 20);
-        g = (u32) (data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * (g + 20)) >> 12;
-        g = (s16) -g;
+        g = (u32) (data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * func_02027124_inline2(g)) >> 12;
+        g = (u32) (-g);
         if (func_02026608(a, 11, c, d, (s16) f, (s16) (g * 3), 60) == ~j) {
             break;
         }

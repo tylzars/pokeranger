@@ -509,8 +509,6 @@ void func_02033ae8(UnkStruct_020346f0 *a, Vec3 *b) {
     }
 }
 
-// non-matching: order: +0x12a has adds r3, r2, #0; ands r3, r0; cmp r3, #0; the other has ands r2, r0; cmp r2, #0 and a
-// second ldr r2, [r1, #0] (4 words) second ldr r2, [r1, #0]
 void func_02033938(UnkStruct_020346f0 *a, Vec3 *b) {
     s32 c = func_020413cc(a, 0x100);
     switch (a->mUnk_61a) {
@@ -548,7 +546,7 @@ void func_02033938(UnkStruct_020346f0 *a, Vec3 *b) {
             }
             break;
         case 100:
-            if (a->mUnk_4a8 & 0x800) {
+            if (*(const u32 *) &a->mUnk_4a8 & 0x800) {
                 a->mUnk_4a8 &= ~0x800;
                 a->mUnk_67e = 0;
             }
@@ -719,7 +717,6 @@ void func_020334f8(UnkStruct_020346f0 *a, Vec3 *b) {
     }
 }
 
-// non-matching: size: pool constant: the multiplies by 0x30 and 0x18 use mov immediates, not pool words
 void func_0203336c(UnkStruct_020346f0 *a, Vec3 *b) {
     Vec3 v;
     Vec3 *w = a->vfunc_80();
@@ -754,9 +751,9 @@ void func_0203336c(UnkStruct_020346f0 *a, Vec3 *b) {
                 } else {
                     p = -data_020df688[(((-o << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 }
-                v.x += -(p * 0x30) >> 12;
+                v.x += -(p * 0x3000) >> 12;
                 s32 q = o < 0 ? -o : o;
-                v.z += -(data_020df688[(((q << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x18) >> 12;
+                v.z += -(data_020df688[(((q << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
                 func_0206ec18(&a->mUnk_56c, &v);
                 a->mUnk_714 = func_0204487c(o + 0x359);
                 a->mUnk_6bc = a->mUnk_714;

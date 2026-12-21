@@ -183,13 +183,17 @@ void func_02028924(Unk02028004 *a, Unk02027124C *b, UnkStruct_020346f0 *c, s32 d
     func_020280dc(a, b);
 }
 
-// non-matching: regs, sched: the loop counter and the element temporaries use other registers (r5, r4, r1 against r0,
-// r4, r6)
+enum Unk020288b0A { Unk020288b0A_0 };
+
 void func_020288b0(Unk02028004 *a, UnkStruct_020346f0 *b) {
     u32 i;
     u32 j;
     for (i = 0; i < 8; i++) {
-        if (a->mUnk_20[i].mUnk_004 != 0 && *(s32 *) b->mUnk_04 == a->mUnk_20[i].mUnk_000) {
+        if (a->mUnk_20[i].mUnk_004 == 0) {
+            continue;
+        }
+        Unk020288b0A k = (Unk020288b0A) a->mUnk_20[i].mUnk_000;
+        if ((s32) k == *(s32 *) b->mUnk_04) {
             func_02028924(a, &a->mUnk_20[i], b, 0x3c);
             return;
         }
@@ -205,13 +209,17 @@ void func_020288b0(Unk02028004 *a, UnkStruct_020346f0 *b) {
     }
 }
 
-// non-matching: regs, sched: the loop counter and the element temporaries use other registers (r2, r3, r1 against r0,
-// r2, r3)
+enum Unk02028814A { Unk02028814A_0 };
+
 void func_02028814(Unk02028004 *a, UnkStruct_020346f0 *b) {
     u32 i;
     Vec3 v;
     for (i = 0; i < 8; i++) {
-        if (a->mUnk_20[i].mUnk_004 != 0 && *(s32 *) b->mUnk_04 == a->mUnk_20[i].mUnk_000) {
+        if (a->mUnk_20[i].mUnk_004 == 0) {
+            continue;
+        }
+        Unk02028814A k = (Unk02028814A) a->mUnk_20[i].mUnk_000;
+        if ((s32) k == *(s32 *) b->mUnk_04) {
             a->mUnk_20[i].mUnk_008a = 4;
             func_02028924(a, &a->mUnk_20[i], b, 0xf0);
             a->mUnk_20[i].mUnk_008c = 0x34;

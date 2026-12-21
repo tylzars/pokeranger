@@ -6,11 +6,8 @@
 
 #pragma thumb on
 
-// non-matching: frame, regs, order: the three loads from [sp, #48], [sp, #52], [sp, #56] sit in r3, r2, r1 ahead of the
-// stores at +0xc0..+0xd0; each load is followed by its own store
 u16 func_0203f704(UnkStruct_020346f0 *a) {
     UnkStruct_020346f0 *v1[10];
-    Vec3 v;
     s32 n;
     s32 v2;
     s32 d;
@@ -49,10 +46,10 @@ u16 func_0203f704(UnkStruct_020346f0 *a) {
         if (n > 0) {
             p = v1[func_02044ab4(n)];
             if (p->vfunc_41()) {
-                v = p->vfunc_42();
-                a->mUnk_688 = v.x;
-                a->mUnk_68c = v.y;
-                a->mUnk_690 = v.z;
+                const Vec3 &w = p->vfunc_42();
+                a->mUnk_688 = w.x;
+                a->mUnk_68c = w.y;
+                a->mUnk_690 = w.z;
             } else {
                 r = p->vfunc_76();
                 a->mUnk_688 = r->x;

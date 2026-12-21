@@ -148,7 +148,7 @@ void func_020759fc(UnkStruct_02074ad4 *a) {
         a->mUnk_143c = (u32) func_020b20e8(func_020756c4_inline2(&f, 1));
         func_020b44a0(&f, (void *) a->mUnk_143c, 0);
         DC_FlushRange((void *) a->mUnk_143c, func_020b4554(&f));
-        func_020b5148(&u, a->mUnk_143c, func_020b4554(&f));
+        func_020b5148(&u, (void *) a->mUnk_143c, func_020b4554(&f));
         a->mUnk_1438 = (u32) func_020b4fb0(&u, data_020ead1c);
         if (func_020756c4_inline(&f) != 0) {
             FS_CloseFile(&f);

@@ -15,9 +15,8 @@ static inline s32 func_020dae88_inline(Unk020dadacB *p, Unk020dadacB *q) {
     return 0;
 }
 
-// non-matching: size: 0x304 vs 0x2f0 bytes, 52 words from +0x14; the second argument is held in r5 vs r4; the pointer
-// to data_020f1608 loads after the null test vs before it; the call argument built with a branch vs addne/addeq; 20
-// bytes larger
+// non-matching: regs, order: the second argument held in r5 vs r4; the ldr of data_020f1608 after the ldr of the first
+// operand and ldr [r0, #4] before the null test vs ldr [r1, #4] after it; 39 words differ (first +0x14)
 void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
     Unk020dadacB *p;
     s32 n;
@@ -71,11 +70,8 @@ void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
                 c->mUnk_20 = 0;
                 c->mUnk_21 = 0;
             }
-            if ((d->mUnk_04 & 1) != 0) {
-                func_020dae88(a + *(s32 *) (*(u8 **) a + (d->mUnk_04 >> 8)), d->mUnk_00, c);
-            } else {
-                func_020dae88(a + (d->mUnk_04 >> 8), d->mUnk_00, c);
-            }
+            func_020dae88((d->mUnk_04 & 1) != 0 ? a + *(s32 *) (*(u8 **) a + (d->mUnk_04 >> 8)) : a + (d->mUnk_04 >> 8),
+                          d->mUnk_00, c);
             c->mUnk_20 = e;
             c->mUnk_21 = f;
         }

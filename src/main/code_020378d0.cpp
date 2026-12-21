@@ -20,8 +20,8 @@
 
 #pragma thumb on
 
-// non-matching: frame: the Vec3 temps holding call results are at sp+88 and sp+100, not sp+40 and sp+64; the Vec3
-// locals between them are 12 bytes lower; same size
+// non-matching: frame: the call-result Vec3 temps at sp+88 and sp+100 vs sp+40 and sp+64; the Vec3 copies at sp+40,
+// sp+76, sp+64, sp+52 vs sp+52, sp+100, sp+88, sp+76; 21 words differ (first +0x248)
 void func_020378d0(UnkStruct_020346f0 *a, Vec3 *b) {
     Vec3 k0;
     Vec3 k1;

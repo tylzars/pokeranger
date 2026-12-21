@@ -54,7 +54,7 @@ void func_ov013_020ff89c(UnkStruct_021033d4 *a) {
             }
             break;
     }
-    func_ov013_020fa758(a);
+    a->func_ov013_020fa758();
 }
 
 void func_ov013_020ff848(UnkStruct_021033d4 *a) {

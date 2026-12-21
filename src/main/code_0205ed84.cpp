@@ -13,42 +13,40 @@ void func_0205ed84(Unk0205ed84 *a, s32 b) {
     a->mUnk_1c = a->mUnk_1c + b - a->mUnk_20;
 }
 
-// non-matching: size: 0x84 vs 0x80 bytes, 23 words from +0x8; the node pointer in lr vs r4; the running minimum in r4
-// vs lr; popeq at +0x14 vs no pop there
 Unk0205ed84C *func_0205eda8(Unk0205ed84 *a) {
+    s32 g;
     Unk0205ed84C *n = a->mUnk_04->mUnk_08;
-    s32 d;
     s32 e;
     s32 f;
-    s32 g;
-
-    if (n == 0) {
-        return n;
-    }
-    e = n->mUnk_00[4].mUnk_08 - a->mUnk_34;
-    if (e < 0) {
-        e = -e;
-    }
-    f = n->mUnk_00[4].mUnk_04 - a->mUnk_30;
-    if (f < 0) {
-        f = -f;
-    }
-    d = f + e;
-    while (n->mUnk_04 != 0) {
-        Unk0205ed84C *m = n->mUnk_04;
-        g = m->mUnk_00[4].mUnk_08 - a->mUnk_34;
-        if (g < 0) {
-            g = -g;
-        }
-        e = m->mUnk_00[4].mUnk_04 - a->mUnk_30;
+    s32 d;
+    s32 b;
+    if (n != 0) {
+        b = a->mUnk_34;
+        e = n->mUnk_00[4].mUnk_08 - b;
         if (e < 0) {
             e = -e;
         }
-        e = e + g;
-        if (e < d) {
-            d = e;
+        f = n->mUnk_00[4].mUnk_04 - a->mUnk_30;
+        if (f < 0) {
+            f = -(n->mUnk_00[4].mUnk_04 - a->mUnk_30);
         }
-        n = m;
+        d = f + e;
+        while (n->mUnk_04 != 0) {
+            Unk0205ed84C *m = n->mUnk_04;
+            g = m->mUnk_00[4].mUnk_08 - b;
+            if (g < 0) {
+                g = -g;
+            }
+            e = m->mUnk_00[4].mUnk_04 - a->mUnk_30;
+            if (e < 0) {
+                e = -e;
+            }
+            e = e + g;
+            if (e < d) {
+                d = e;
+            }
+            n = m;
+        }
     }
     return n;
 }

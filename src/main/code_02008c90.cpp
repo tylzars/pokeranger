@@ -484,9 +484,8 @@ s32 func_02009ad8(Unk02003260A *a) {
     return b;
 }
 
-// non-matching: size, frame: 0x18 bytes smaller; the frame is 0x18 smaller; the result buffers of the two calls taking
-// &a->mUnk_2f8 sit at sp+0x60 and sp+0x6c, not sp+0x30 and sp+0x3c; the later stack copies of Vec3 values shift by up
-// to 0x18 bytes, so most sp-relative offsets and the add r, sp, #N operands differ
+// non-matching: size, frame: 0x4d0 vs 0x4d4; the Vec3 temporaries at sp+36..sp+108 vs sp+48..sp+120; the second
+// vfunc_130 call before the f address vs after it; the extra register for g: r5, r6 vs r4, r5; 118 words differ
 void func_02009b68(Unk02003260A *a) {
     Vec3 v;
     UnkStruct_02007bc4 *b;
@@ -496,6 +495,7 @@ void func_02009b68(Unk02003260A *a) {
     s32 j;
     u8 k;
     Unk02017a30 *e;
+    s32 n;
     b = (UnkStruct_02007bc4 *) a;
     if (func_02012ac0(b) != 0) {
         return;
@@ -555,8 +555,9 @@ void func_02009b68(Unk02003260A *a) {
         if (a->mUnk_464 != 0) {
             return;
         }
+        Vec3 *q = (Vec3 *) &a->mUnk_390;
         Vec3 p8;
-        p8 = *(Vec3 *) &a->mUnk_390;
+        p8 = *q;
         Vec3 p9;
         p9 = *a->vfunc_130();
         func_020b141c(&p8, &p9);
@@ -592,12 +593,15 @@ void func_02009b68(Unk02003260A *a) {
         if (g == 0) {
             return;
         }
-        if (func_02013f80() == 0) {
+        if (func_02013f80(g) == 0) {
             return;
         }
-        func_02017ce8(&data_020f18ac->mUnk_60dc[a->mUnk_558].mUnk_24[b->vfunc_18c()]);
-        Unk02017a30B *f = &data_020f18ac->mUnk_60dc[a->mUnk_558].mUnk_24[b->vfunc_18c()];
-        func_02017c34(f, g->vfunc_130());
+        n = b->vfunc_18c();
+        e = &data_020f18ac->mUnk_60dc[a->mUnk_558];
+        func_02017ce8(&e->mUnk_24[n]);
+        n = b->vfunc_18c();
+        e = &data_020f18ac->mUnk_60dc[a->mUnk_558];
+        func_02017c34(&e->mUnk_24[n], g->vfunc_130());
         a->mUnk_55e = 120;
     }
 }

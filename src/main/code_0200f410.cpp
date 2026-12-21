@@ -326,9 +326,12 @@ void func_0200fda4(UnkStruct_02007bc4 *a) {
     func_020b141c((Vec3 *) &a->mUnk_744, (Vec3 *) &a->mUnk_738);
 }
 
-// non-matching: frame, order: the three Vec3 locals at [sp, #12], [sp, #24] and [sp, #0] are at [sp, #0], [sp, #12]
-// and [sp, #24]
+struct Unk0200fe80A {
+    Vec3 m;
+};
+
 void func_0200fe80(UnkStruct_02007bc4 *a) {
+    Unk0200fe80A v;
     Vec3 w;
     Vec3 x;
     a->mUnk_5f0 = 34;
@@ -343,11 +346,11 @@ void func_0200fe80(UnkStruct_02007bc4 *a) {
     x = *a->vfunc_130();
     func_020b144c((Vec3 *) &a->mUnk_744, &x);
     func_020b141c((Vec3 *) &a->mUnk_744, (Vec3 *) &a->mUnk_738);
-    Vec3 v = *a->vfunc_130();
-    v.z = v.z - 0x3000;
-    a->mUnk_384 = v.x;
-    a->mUnk_388 = v.y;
-    a->mUnk_38c = v.z;
+    v = *(Unk0200fe80A *) a->vfunc_130();
+    v.m.z = v.m.z - 0x3000;
+    a->mUnk_384 = v.m.x;
+    a->mUnk_388 = v.m.y;
+    a->mUnk_38c = v.m.z;
 }
 
 void func_0200ff9c(UnkStruct_02007bc4 *a) {

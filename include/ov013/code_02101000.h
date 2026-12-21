@@ -8,7 +8,6 @@ class UnkStruct_021033d4;
 void func_ov013_02101c04(UnkStruct_021033d4 *a);
 
 void func_ov013_02101b54(UnkStruct_021033d4 *a);
-void func_ov013_02101878(UnkStruct_021033d4 *a, s32 b);
 void func_ov013_02101e78(UnkStruct_021033d4 *a);
 void func_ov013_02101a54(UnkStruct_021033d4 *a);
 void func_ov013_02101adc(UnkStruct_021033d4 *a);

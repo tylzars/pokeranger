@@ -22,72 +22,80 @@ static inline Unk0208eb20B *func_0208eb20_inline(s32 i) {
     return (Unk0208eb20B *) &data_020ea804[i];
 }
 
-// non-matching: size, frame: the address of the element of data_020ea804 is a constant, so the multiply by 12 is
-// missing and a local sits in a register, not in the stack; frame 20 bytes, not 28; 4 bytes smaller
+// non-matching: frame, regs, order: the element address of data_020ea804 loaded from the pool vs formed with movs #12,
+// movs #32, muls and adds and kept in r6; the lsls and asrs by 24 of the first loop counter vs none; 18 words differ
+// (first +0x4)
 void func_0208eb20(UnkStruct_0208eebc *a, s32 b) {
     u8 c[3];
     u8 d = 0;
-    s32 i;
-    s32 e;
+    s8 i;
     s32 f;
     s32 g;
     s32 h;
-    s32 j;
+    u8 j;
     Unk0208eb20B *k;
+    s32 l;
+    u8 m;
     func_020d93b4(c, 3);
     for (i = 0; i < 4; i++) {
         if (b != data_020e85c0[i * 2]) {
-            c[d++] = data_020e85c0[i * 2 + 1];
+            c[d++] = *(data_020e85c0 + i * 2 + 1);
         }
     }
+
     k = func_0208eb20_inline(32);
     if (k != 0) {
         f = 0;
         g = 0;
         h = 0;
-        for (i = 0; i < k->mUnk_08; i++) {
-            e = func_0208eaf4(a);
-            if (e != ~h) {
-                if (k->mUnk_04[i] == 32) {
-                    j = 32;
-                } else {
-                    j = c[i];
+        l = 0;
+        if (l < k->mUnk_08) {
+            do {
+                b = func_0208eaf4(a);
+                if (b != ~h) {
+                    if (k->mUnk_04[l] == 32) {
+                        j = 32;
+                    } else {
+                        j = c[l];
+                    }
+                    func_0208edf8(a, b, j, 1, k->mUnk_09);
+                    if (a->mUnk_48[b] != 0) {
+                        func_0208f5ec(a->mUnk_48[b], 128, 96);
+                    }
+                    if (a->mUnk_48[b] != 0) {
+                        func_0208f878((Unk0208f878 *) a->mUnk_48[b], f);
+                    }
+                    if (a->mUnk_48[b] != 0) {
+                        a->mUnk_48[b]->mUnk_c98 = 32;
+                    }
+                    if (a->mUnk_48[b] != 0) {
+                        func_0208f7e8((Unk0208f7e8 *) a->mUnk_48[b], j);
+                    }
+                    if (a->mUnk_48[b] != 0) {
+                        func_0208fbcc(a->mUnk_48[b], 128, 96);
+                    }
+                    m = k->mUnk_00[l * 2];
+                    if (a->mUnk_48[b] != 0) {
+                        func_0208f600(a->mUnk_48[b], m, *(k->mUnk_00 + l * 2 + 1));
+                    }
+                    if (a->mUnk_48[b] != 0) {
+                        func_0208f848((Unk0208f830 *) a->mUnk_48[b], 1);
+                    }
+                    if (a->mUnk_48[b] != 0 && a->mUnk_48[b]->mUnk_cc1 == 1) {
+                        a->mUnk_48[b]->mUnk_ca0 = 1;
+                    }
+                    if (a->mUnk_48[b] != 0) {
+                        func_0208f7d4(a->mUnk_48[b], 8, g);
+                    }
+                    if (a->mUnk_48[b] != 0) {
+                        func_0208f724(a->mUnk_48[b], 0x100);
+                    }
+                    if (a->mUnk_48[b] != 0) {
+                        func_0208f75c((Unk0208f75c *) a->mUnk_48[b], 0x5000, 0x1000, -0x800);
+                    }
                 }
-                func_0208edf8(a, e, j, 1, k->mUnk_09);
-                if (a->mUnk_48[e] != 0) {
-                    func_0208f5ec(a->mUnk_48[e], 128, 96);
-                }
-                if (a->mUnk_48[e] != 0) {
-                    func_0208f878((Unk0208f878 *) a->mUnk_48[e], f);
-                }
-                if (a->mUnk_48[e] != 0) {
-                    a->mUnk_48[e]->mUnk_c98 = 32;
-                }
-                if (a->mUnk_48[e] != 0) {
-                    func_0208f7e8((Unk0208f7e8 *) a->mUnk_48[e], j);
-                }
-                if (a->mUnk_48[e] != 0) {
-                    func_0208fbcc(a->mUnk_48[e], 128, 96);
-                }
-                if (a->mUnk_48[e] != 0) {
-                    func_0208f600(a->mUnk_48[e], k->mUnk_00[i * 2], *(k->mUnk_00 + i * 2 + 1));
-                }
-                if (a->mUnk_48[e] != 0) {
-                    func_0208f848((Unk0208f830 *) a->mUnk_48[e], 1);
-                }
-                if (a->mUnk_48[e] != 0 && a->mUnk_48[e]->mUnk_cc1 == 1) {
-                    a->mUnk_48[e]->mUnk_ca0 = 1;
-                }
-                if (a->mUnk_48[e] != 0) {
-                    func_0208f7d4(a->mUnk_48[e], 8, g);
-                }
-                if (a->mUnk_48[e] != 0) {
-                    func_0208f724(a->mUnk_48[e], 0x100);
-                }
-                if (a->mUnk_48[e] != 0) {
-                    func_0208f75c((Unk0208f75c *) a->mUnk_48[e], 0x5000, 0x1000, -0x800);
-                }
-            }
+                l++;
+            } while (l < k->mUnk_08);
         }
     }
 }

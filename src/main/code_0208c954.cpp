@@ -48,58 +48,72 @@ UnkStruct_0208c8b4::UnkStruct_0208c8b4(s32 *a)
     : UnkStruct_02071058(*(Unk020737c8D *) a), mUnk_0844(0), mUnk_0848(0), mUnk_0870(0, 2), mUnk_08e0(-1),
       mUnk_08e4(0) {}
 
-// non-matching: size: the address of data_020f18ac is kept in r3 for the whole function (ldr r3, [pc] / ldr r4,
-// [r3, #0]), here each use loads it again (ldr r5, [pc] / ldr r7, [r5, #0]); the loop counter is r5 where r4 is used
-// here; 20 bytes smaller
+// non-matching: regs, order: the adds, adds, strh at +0x1e: r4 vs r1; lsls and lsrs at +0x24 vs adds r1, r5, #0; movs
+// at +0x86: r1 vs r5; adds r3, r1, #0 at +0x88 vs ldr r1, [pc] before adds r3, r5, #0; ldr r4, [r5, #0] at +0x8c vs ldr
+// r4, [r1, #0]; adds and cmp at +0xc0: r1 vs r5
 void func_0208c9d4(UnkStruct_02071058 *a, s32 b) {
-    Unk020f18ac **g = &data_020f18ac;
-    s32 n = (*g)->mUnk_60dc[0].mUnk_20;
+    s32 n = data_020f18ac->mUnk_60dc[0].mUnk_20;
     s32 i;
+    u16 c;
+    Unk02017a30 *d;
     switch (b) {
+        Unk020f18ac **g = &data_020f18ac;
         case 0:
             a->mUnk_0040 = 0;
             for (i = 0; i < n; i++) {
-                if ((*g)->mUnk_60dc[0].mUnk_24[a->mUnk_0040].mUnk_00 == 1) {
+                if (data_020f18ac->mUnk_60dc[0].mUnk_24[a->mUnk_0040].mUnk_00 == 1) {
                     return;
                 }
-                a->mUnk_0040 = a->mUnk_0040 + 1;
+                c = *(const u16 *) &a->mUnk_0040;
+                a->mUnk_0040 = c + 1;
                 if (a->mUnk_0040 > n) {
                     a->mUnk_0040 = b;
                 }
             }
+
             break;
+
         case 1:
             a->mUnk_0040 = a->mUnk_0040 + 1;
             if (a->mUnk_0040 >= n) {
                 a->mUnk_0040 = 0;
             }
-            for (i = 0; i < n; i++) {
-                if ((*g)->mUnk_60dc[0].mUnk_24[a->mUnk_0040].mUnk_00 == 1) {
+            for (b = 0; b < n; b++) {
+                d = (Unk02017a30 *) (&(*g)->mUnk_60dc[0]);
+                if (d->mUnk_24[a->mUnk_0040].mUnk_00 == 1) {
                     return;
                 }
-                a->mUnk_0040 = a->mUnk_0040 + 1;
+                ++a->mUnk_0040;
                 if (a->mUnk_0040 >= n) {
                     a->mUnk_0040 = 0;
                 }
             }
+
             break;
+
         case 2:
-            if (a->mUnk_0040 != 0) {
-                a->mUnk_0040 = a->mUnk_0040 - 1;
-            } else {
-                a->mUnk_0040 = (u8) (n - 1);
+            switch (*(const u16 *) &a->mUnk_0040) {
+                default:
+                    a->mUnk_0040 = a->mUnk_0040 - 1;
+                    break;
+
+                case 0:
+                    a->mUnk_0040 = (u8) (n - 1);
+                    break;
             }
+
             for (i = 0; i < n; i++) {
                 u16 t = a->mUnk_0040;
-                if ((*g)->mUnk_60dc[0].mUnk_24[t].mUnk_00 == 1) {
+                if (data_020f18ac->mUnk_60dc[0].mUnk_24[t].mUnk_00 == 1) {
                     return;
                 }
                 if (t != 0) {
-                    a->mUnk_0040 = a->mUnk_0040 - 1;
+                    a->mUnk_0040 -= 1;
                 } else {
                     a->mUnk_0040 = (u8) (n - 1);
                 }
             }
+
             break;
     }
 }

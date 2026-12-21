@@ -45,44 +45,38 @@ void func_0201802c(u8 *a) {
     p->mUnk_28 = 4096;
 }
 
-// non-matching: size: 16 bytes smaller; no 16 byte stack frame, the stores of 0 to [sp+8], [sp+13] and [sp+12] and
-// their reloads are folded into constants
 void func_02018058(Unk020f18ac *a) {
     Unk0201800cD v;
     func_0201947c(a->mUnk_56ec + a->mUnk_56e4, 12);
     func_02018830(&a->mUnk_60dc[0], 0);
     func_020186dc(&a->mUnk_60dc[a->mUnk_56e4], 1);
     data_020f18b4->mUnk_002 = 0x1012;
-    v.mUnk_00 = 0;
-    v.mUnk_05 = 0;
-    v.mUnk_04 = 0;
+    v.mUnk_08 = 0;
+    v.mUnk_0d = 0;
+    v.mUnk_0c = 0;
     a->mUnk_741c = 0x1012;
     a->mUnk_7420 = 0;
-    a->mUnk_7424 = v.mUnk_00;
-    a->mUnk_7428 = v.mUnk_04;
-    a->mUnk_7429 = v.mUnk_05;
+    a->mUnk_7424 = v.mUnk_08;
+    a->mUnk_7428 = v.mUnk_0c;
+    a->mUnk_7429 = v.mUnk_0d;
 }
 
-// non-matching: size: 16 bytes smaller; no 16 byte stack frame, the stores of 0 to [sp+8], [sp+13] and [sp+12] and
-// their reloads are folded into constants
 void func_020180f0(Unk020f18ac *a) {
     Unk0201800cD v;
     func_0201947c(a->mUnk_56ec + a->mUnk_56e4, 12);
     func_02018830(&a->mUnk_60dc[0], 0);
     func_020186dc(&a->mUnk_60dc[a->mUnk_56e4], 1);
     data_020f18b4->mUnk_002 = 0x1011;
-    v.mUnk_00 = 0;
-    v.mUnk_05 = 0;
-    v.mUnk_04 = 0;
+    v.mUnk_08 = 0;
+    v.mUnk_0d = 0;
+    v.mUnk_0c = 0;
     a->mUnk_741c = 0x1011;
     a->mUnk_7420 = 0;
-    a->mUnk_7424 = v.mUnk_00;
-    a->mUnk_7428 = v.mUnk_04;
-    a->mUnk_7429 = v.mUnk_05;
+    a->mUnk_7424 = v.mUnk_08;
+    a->mUnk_7428 = v.mUnk_0c;
+    a->mUnk_7429 = v.mUnk_0d;
 }
 
-// non-matching: size: 16 bytes smaller; no 16 byte stack frame, the stores of 0 to [sp+8], [sp+13] and [sp+12] and
-// their reloads are folded into constants
 void func_02018188(Unk020f18ac *a) {
     Unk0201800cD v;
     func_0201947c(a->mUnk_56ec + a->mUnk_56e4, 12);
@@ -94,14 +88,14 @@ void func_02018188(Unk020f18ac *a) {
     func_0201e590(&data_020f18c8->mUnk_08, 2);
     func_0201e584(&data_020f18c8->mUnk_08, 6);
     func_0201e578(&data_020f18c8->mUnk_08, 32);
-    v.mUnk_00 = 0;
-    v.mUnk_05 = 0;
-    v.mUnk_04 = 0;
+    v.mUnk_08 = 0;
+    v.mUnk_0d = 0;
+    v.mUnk_0c = 0;
     a->mUnk_741c = 0x1010;
     a->mUnk_7420 = 0;
-    a->mUnk_7424 = v.mUnk_00;
-    a->mUnk_7428 = v.mUnk_04;
-    a->mUnk_7429 = v.mUnk_05;
+    a->mUnk_7424 = v.mUnk_08;
+    a->mUnk_7428 = v.mUnk_0c;
+    a->mUnk_7429 = v.mUnk_0d;
 }
 
 void func_02018260(Unk02017a30 *a) {

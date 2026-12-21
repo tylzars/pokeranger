@@ -33,10 +33,10 @@ s32 func_020da798(const u8 *a, const u8 *b, u32 *c) {
         p = b;
     }
     if (*a == '!' || *a == '*') {
-        e = *a;
-        d = *p++;
-        a++;
-        if (e != d) {
+        d = p[0];
+        e = *(a++);
+        p += 1;
+        if (d != e) {
             return 0;
         }
     L840:
@@ -50,8 +50,7 @@ s32 func_020da798(const u8 *a, const u8 *b, u32 *c) {
         } while (e != '!');
         n = 0;
         while (*a != '!') {
-            n = n * 10 + *a - 48;
-            a++;
+            n = n * 10 + *a++ - 48;
         }
         *c = n;
         return 1;
@@ -66,10 +65,7 @@ s32 func_020da798(const u8 *a, const u8 *b, u32 *c) {
         p = b + 1;
         goto L840;
     }
-    while ((d = *a) == 'P' || d == 'R') {
-        if (d != *p) {
-            break;
-        }
+    while (((d = *a) == 'P' || d == 'R') && d == *p) {
         p++;
         a++;
         if (*p == 'K') {
@@ -88,7 +84,7 @@ s32 func_020da798(const u8 *a, const u8 *b, u32 *c) {
             }
             p++;
         }
-        if (*a == 'V') {
+        if (d == 'V') {
             return 0;
         }
     }

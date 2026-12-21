@@ -89,7 +89,7 @@ struct Unk020295fcH {
 };
 
 struct Unk020295fc {
-    Unk020295fc(u16 a);
+    Unk020295fc(u32 a);
     Unk020295fc(Unk020295fc &a);
     ~Unk020295fc();
     virtual void vfunc_00();

@@ -98,9 +98,10 @@ static inline u32 func_02073eb8_inline3(u32 x) {
     return x;
 }
 
-// non-matching: frame, regs: the second compare constant after the switch on the masked value in r1 vs r3; the
-// stack slots of the two inlined locals, the two products and the saved pointer: sp+28 vs sp+20 at +0x122; 15 words
-// differ (first +0x4c)
+static inline u32 func_02073eb8_inline4(u32 n) {
+    return (u32) n;
+}
+
 void func_02073eb8(UnkStruct_02074ad4 *a, int b, signed char c) {
     u32 v;
     u32 t;
@@ -122,19 +123,23 @@ void func_02073eb8(UnkStruct_02074ad4 *a, int b, signed char c) {
             case 0x01000000:
                 v = func_0201a62c(data_020f18b0, t);
                 break;
+
             case 0x02000000:
-                v = func_0201a2ec(data_020f18b0);
+                v = func_0201a2ec(data_020f18b0, t);
                 break;
         }
+
     } else {
         switch (c) {
             case 0:
                 v = func_0201a7b0(func_0201a180(data_020f18b0, 0x14000000)) +
                     func_0201a788(func_0201a180(data_020f18b0, 0x14000002));
                 break;
+
             case 6:
                 v = func_0201a764(func_0201a180(data_020f18b0, 0x14000003)) * 33 / 10 / 100;
                 break;
+
             case 9:
                 if (data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000 == 0) {
                     v = func_0201a5c8(data_020f18b0, 0x21000000, 18);
@@ -142,6 +147,7 @@ void func_02073eb8(UnkStruct_02074ad4 *a, int b, signed char c) {
                     v = func_0201a5c8(data_020f18b0, 0x21000000, 17);
                 }
                 break;
+
             case 12:
                 v = data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_9d4;
                 break;
@@ -153,7 +159,8 @@ void func_02073eb8(UnkStruct_02074ad4 *a, int b, signed char c) {
     }
     data_020f474c->mUnk_18 = v;
     n = func_02073eb8_inline3(b);
-    func_02096610(&a->mUnk_6f24, 24, 2, (u32 *) ((u8 *) &a->mUnk_4924 + (n & ~3)));
+    n = func_02073eb8_inline4(n);
+    func_02096610(&a->mUnk_6f24, 24, 2, (u32 *) ((u8 *) (&a->mUnk_4924) + (n & ~3)));
     func_02096468(&a->mUnk_6f24, func_02073eb8_inline2()->mUnk_00);
     func_02096608(&a->mUnk_6f24, 1, 2, 0);
     a->mUnk_6f24.mUnk_00 &= ~2;
@@ -164,8 +171,9 @@ void func_02073eb8(UnkStruct_02074ad4 *a, int b, signed char c) {
     func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mUnk_04,
                   n + a->mUnk_a2cc[0]->mUnk_20->mUnk_00->mUnk_00, a->mUnk_6f24.mUnk_08);
     b = b * 0x4c + 0x30;
-    n2 = b << 5;
-    func_02096610(&a->mUnk_6f24, 14, 2, (u32 *) ((u8 *) &a->mUnk_4924 + (n2 & ~3)));
+    n2 = b;
+    n2 <<= 5;
+    func_02096610(&a->mUnk_6f24, 14, 2, (u32 *) ((u8 *) (&a->mUnk_4924) + (n2 & ~3)));
     func_02096468(&a->mUnk_6f24, func_02073eb8_inline2()->mUnk_00);
     func_02096608(&a->mUnk_6f24, 1, 2, 0);
     a->mUnk_6f24.mUnk_00 &= ~2;

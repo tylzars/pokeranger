@@ -26,33 +26,34 @@ static inline s32 func_ov008_020fbf0c_inline(FSFile *f) {
 
 #pragma thumb off
 
-// non-matching: size, frame: the push list lacks r9 and there is no sub sp, #4; the word at sp+44 is loaded into r4
-// right after the byte at sp+32 is tested and kept there, here it is loaded from the stack at its use and stored back
-// to sp+36; 4 bytes smaller
 void func_ov008_020fc1e4(Unk020fa8b0B *a, s32 b, s32 c, u32 d, bool e, s32 f, s32 g, s32 h) {
     s32 r7;
     s32 r8;
-    s32 r9;
     s32 r1;
     s32 r2;
     s32 r5;
+    s32 i;
+    s32 j;
     if (e != 0) {
-        r7 = a->mUnk_00 + 5;
-        r9 = (a->mUnk_08 + (r7 << 12)) - (b << 12);
-        r8 = (a->mUnk_0c + ((a->mUnk_04 + 5) << 12)) - (c << 12);
-        if (func_ov008_020fc4f4(r9) < 0x40000 && func_ov008_020fc4f4(r8) < 0x40000) {
-            r7 = FX_Sqrt(MUL_FIXED12_ROUNDED(r9, r9) + MUL_FIXED12_ROUNDED(r8, r8));
+        r7 = 5;
+        r7 += a->mUnk_00;
+        r5 = a->mUnk_08 + (r7 << 12) - (b << 12);
+        i = (a->mUnk_04 + 5 << 12) + a->mUnk_0c - (c << 12);
+        if (func_ov008_020fc4f4(r5) < 0x40000 && func_ov008_020fc4f4(i) < 0x40000) {
+            r7 = FX_Sqrt(MUL_FIXED12_ROUNDED(r5, r5) + MUL_FIXED12_ROUNDED(i, i));
             if (r7 > 0) {
-                r8 = (FX_Atan2Idx(r8, r9) >> 4) << 1;
-                r1 = r7 >> (d + 5);
-                r7 = data_020df688[r8];
-                r8 = data_020df688[r8 + 1];
+                i = FX_Atan2Idx(i, r5) >> 4 << 1;
+                r1 = r7;
+                j = data_020df688[i + 1];
+                r7 = data_020df688[i];
+                i = j;
+                r1 >>= d + 5;
                 if (r1 < 0x1000) {
                     r2 = func_020c1734(0x1000 - r1, 0x1000 + r1) >> 2;
                     if (d != 0) {
                         r2 <<= 1;
                     }
-                    a->mUnk_10 += MUL_FIXED12_ROUNDED(r8, r2) << 8;
+                    a->mUnk_10 += MUL_FIXED12_ROUNDED(i, r2) << 8;
                     a->mUnk_14 += MUL_FIXED12_ROUNDED(r7, r2) << 8;
                 }
             }
@@ -65,19 +66,20 @@ void func_ov008_020fc1e4(Unk020fa8b0B *a, s32 b, s32 c, u32 d, bool e, s32 f, s3
     a->mUnk_08 = a->mUnk_08 + a->mUnk_10;
     a->mUnk_0c = a->mUnk_0c + a->mUnk_14;
     r5 = 0x1000;
-    r8 = (a->mUnk_08 + ((a->mUnk_00 + 5) << 12)) - (f << 12);
-    r7 = (a->mUnk_0c + ((a->mUnk_04 + 5) << 12)) - (g << 12);
+    r8 = (a->mUnk_00 + 5 << 12) + a->mUnk_08 - (f << 12);
+    r7 = (a->mUnk_04 + 5 << 12) + a->mUnk_0c - (g << 12);
     if (func_ov008_020fc4f4(r8) < 0x1000 && func_ov008_020fc4f4(r7) < 0x1000) {
         r5 = FX_Sqrt(MUL_FIXED12_ROUNDED(r8, r8) + MUL_FIXED12_ROUNDED(r7, r7));
     }
-    r1 = r5 >> 7;
+    r1 = r5;
+    r1 >>= 7;
     if (r1 >= 0x1000) {
         h = 0;
     } else {
         h = MUL_FIXED12_ROUNDED(h, func_020c1734(0x1000 - r1, 0x1000 + r1));
     }
     a->mUnk_1c = a->mUnk_1c + (h >> 2);
-    a->mUnk_1c = a->mUnk_1c - (data_020df688[(((a->mUnk_18 << 4) & 0xffff) >> 4) * 2] >> 4);
+    a->mUnk_1c = a->mUnk_1c - (data_020df688[((a->mUnk_18 << 4 & 0xffff) >> 4) * 2] >> 4);
     a->mUnk_1c = a->mUnk_1c >> 2;
     if (a->mUnk_1c > 512) {
         a->mUnk_1c = 512;
@@ -86,7 +88,7 @@ void func_ov008_020fc1e4(Unk020fa8b0B *a, s32 b, s32 c, u32 d, bool e, s32 f, s3
         a->mUnk_1c = -512;
     }
     a->mUnk_18 = a->mUnk_18 + a->mUnk_1c;
-    if (func_ov008_020fc4f4((a->mUnk_18 << 20) >> 20) < 128 && func_ov008_020fc4f4(a->mUnk_1c) < 128) {
+    if (func_ov008_020fc4f4(a->mUnk_18 << 20 >> 20) < 128 && func_ov008_020fc4f4(a->mUnk_1c) < 128) {
         a->mUnk_1c = 0;
         a->mUnk_18 = a->mUnk_1c;
     }

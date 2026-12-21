@@ -435,8 +435,9 @@ UnkStruct_020346f0 *func_0202d120(UnkStruct_020346f0 *a) {
     return a;
 }
 
-// non-matching: size: the zero stores at mUnk_354, mUnk_626, mUnk_65d use one shared r5 vs r2/r3; the func_02045998
-// loop reads a->mUnk_498 through a register (r5) vs reloading; 4 bytes smaller
+// non-matching: size: the zero stores at +0xc2 to +0xf6 use r2 and r3 vs r5; the loop counter in r3, the pool word in
+// r7 and the constant 1 in r6 vs the counter in r0, the constant 40 in r7, the pool word in r1, the constant 1 in r2
+// and a pointer in r3; the loop body reloads the mUnk_498 member vs r5; 8 bytes smaller; 84 words differ (first +0x6)
 void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     s32 i;
     Unk02045748 *q;
@@ -532,10 +533,9 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     func_020415bc(a);
 }
 
-// non-matching: size: a is kept in r5 and the first func_020b11c4 result in r4, not r4 and r7; the loads of mUnk_412
-// and mUnk_410 come in a different order; 4 bytes smaller
 void func_0202cbec(UnkStruct_020346f0 *a) {
-    s32 k;
+    enum Unk0202cbecA { Unk0202cbecA_0 };
+    Unk0202cbecA k;
     u16 c;
     s32 m;
     s32 n;
@@ -547,7 +547,7 @@ void func_0202cbec(UnkStruct_020346f0 *a) {
         func_0202cb30(a, a->mUnk_62c * 3, 4);
         func_0202cb30(a, a->mUnk_62c << 2, 2);
     }
-    k = 31;
+    k = (Unk0202cbecA) 31;
     c = a->mUnk_40e;
     func_020b11e8(k * (c & k), k);
     m = 31;
@@ -557,11 +557,13 @@ void func_0202cbec(UnkStruct_020346f0 *a) {
     n = 31;
     n *= (c & 0x7c00) >> 10;
     d = func_020b11c4();
-    func_02006fc8((Unk02006fc8 *) ((u8 *) a + 8), (u16) ((FX_DivS32(n, 31) << 10) | (r | (d << 5))));
+    s32 q = FX_DivS32(n, 31);
+    func_02006fc8((Unk02006fc8 *) ((u8 *) a + 8), (u16) ((q << 10) | (r | (d << 5))));
     a->mUnk_a2 = a->mUnk_40c;
     a->mUnk_8c |= 0x100;
-    a->mUnk_a0 = a->mUnk_412;
+    u8 t = a->mUnk_412;
     a->mUnk_a4 = a->mUnk_410;
+    a->mUnk_a0 = t;
     a->mUnk_8c |= 0x100;
     if (a->mUnk_62b != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;

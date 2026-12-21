@@ -180,23 +180,18 @@ void func_0201c64c(Unk02004000 *a, s32 b, s32 c, s32 d) {
     }
 }
 
-// non-matching: size, frame: ldr r4 at +0x4 vs ldr r1; no movs r4, #0 and no cmp r4, #0 vs movs r4, #0 at +0xa and cmp
-// r4, #0 at +0x1c; str to sp+12 at +0x26 vs sp+16; str of the zeros to sp+0, sp+4, sp+8 vs sp+4, sp+8, sp+12; size
-// 0x1c4 vs 0x1e0; 98 words differ (first +0x4)
 Unk02040018E *func_0201c46c(Unk0201c46c *a) {
+    Unk02017a30 *g;
+    Vec3 z;
     Unk0201c46cA l;
     Unk02040018E *r;
     Unk020f18b4E *e;
     s32 i;
-    Vec3 z;
-    Vec3 u;
-    Vec3 w;
-    Vec3 x;
     s32 k = a->mUnk_04;
     Unk020f18b4 *d = data_020f18b4;
     s32 f = 0;
-    if (d->mUnk_134 != 0 && d->mUnk_134->mUnk_00 != 0) {
-        f = 1;
+    if (d->mUnk_134 != 0) {
+        f = d->mUnk_134->mUnk_00 != 0;
     }
     if (f != 0) {
         e = &d->mUnk_134->mUnk_00[k];
@@ -219,10 +214,11 @@ Unk02040018E *func_0201c46c(Unk0201c46c *a) {
         l.mUnk_04 = a->mUnk_00;
         l.mUnk_10 = a->mUnk_00 == 0;
     } else {
-        s32 y = d->mUnk_000;
+        s32 y;
         l.mUnk_0e = 0;
+        y = d->mUnk_000;
         if (y >= 0x1000) {
-            y -= 0x1000;
+            y = (s32) (y - 0x1000);
             if (y < 0) {
                 y = 0;
             }
@@ -246,10 +242,11 @@ Unk02040018E *func_0201c46c(Unk0201c46c *a) {
                 q = func_0205687c((u8 *) r + 4, v);
             }
             if (q != 0) {
-                u = func_02050244(r, q);
-                func_02017bdc(&data_020f18ac->mUnk_60dc[i], &u, func_0201c66c(*(u8 *) (q + 10)));
+                Vec3 u = func_02050244(r, q);
+                g = &data_020f18ac->mUnk_60dc[i];
+                func_02017bdc(g, &u, func_0201c66c(*(u8 *) (q + 10)));
             } else {
-                w = func_0201bac8(r);
+                Vec3 w = func_0201bac8(r);
                 func_02017bdc(&data_020f18ac->mUnk_60dc[i], &w, z.y);
             }
         }
@@ -257,9 +254,9 @@ Unk02040018E *func_0201c46c(Unk0201c46c *a) {
             data_020f18c8->vfunc_111(data_020f18ac->mUnk_56e4, e->mUnk_08, 0);
         }
     } else {
-        x = func_0201bac8(r);
+        Vec3 x = func_0201bac8(r);
         for (i = 0; i < data_020f18ac->mUnk_56e2; i++) {
-            func_02017bdc(&data_020f18ac->mUnk_60dc[i], &x, 0);
+            func_02017bdc(&(*(Unk020f18ac **) &data_020f18ac)->mUnk_60dc[i], &x, 0);
         }
     }
     return r;

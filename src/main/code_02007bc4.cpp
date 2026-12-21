@@ -101,8 +101,6 @@ s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
     return 1;
 }
 
-// non-matching: size, frame: 8 bytes smaller, the entry address folds the 0x24 offset into the add with 0x60dc, not
-// kept as the load and store offset
 Unk02003260A *UnkStruct_02007bc4::func_02008488() {
     Unk02003260A *a;
     if (func_02007818(&mUnk_754) != 0) {
@@ -112,17 +110,21 @@ Unk02003260A *UnkStruct_02007bc4::func_02008488() {
     }
     if (a) {
         s32 i = func_02017af0(&data_020f18ac->mUnk_60dc[mUnk_558], a);
-        if (data_020f18ac->mUnk_60dc[mUnk_558].mUnk_24[i].mUnk_00 == 1) {
-            data_020f18ac->mUnk_60dc[mUnk_558].mUnk_24[i].mUnk_34.mUnk_30 = 0;
+        Unk02017a30 *p = &data_020f18ac->mUnk_60dc[mUnk_558];
+        if (p->mUnk_24[i].mUnk_00 == 1) {
+            p->mUnk_24[i].mUnk_34.mUnk_30 = 0;
         }
         a->vfunc_d0();
         a->vfunc_128(vfunc_130());
     } else {
         Unk02040018S q;
-        if (mUnk_750 == 1) {
-            q.mUnk_00 = 56;
-        } else if (mUnk_750 == 2) {
-            q.mUnk_00 = 57;
+        switch (mUnk_750) {
+            case 1:
+                q.mUnk_00 = 56;
+                break;
+            case 2:
+                q.mUnk_00 = 57;
+                break;
         }
         q.mUnk_04 = 0;
         q.mUnk_08 = 0;
@@ -142,7 +144,8 @@ Unk02003260A *UnkStruct_02007bc4::func_02008488() {
     return a;
 }
 
-static inline s32 func_02008364_inline(Unk02017a30B *e) {
+static inline s32 func_02008364_inline(Unk02017a30 *p, s32 i) {
+    Unk02017a30B *e = &p->mUnk_24[i];
     if (e->mUnk_00 == 1) {
         if (e->mUnk_34.mUnk_30 != 0) {
             return 1;
@@ -151,17 +154,18 @@ static inline s32 func_02008364_inline(Unk02017a30B *e) {
     return 0;
 }
 
-// non-matching: size, frame: 8 bytes smaller, pushes r4-r8 not r4-fp, the entry address folds the 0x24 offset into the
-// pool add, not kept as the load offset
+// non-matching: frame, regs, order: push {r4-r9, lr} vs push {r4-fp, lr}; loop address add r9, r0, #36 hoisted, mul and
+// ldr r7, [r9, r8] vs add data and pool word, mla lr and ldr ip, [lr, #36]; 42 words differ (first +0x0)
 s32 UnkStruct_02007bc4::func_02008364(Vec3 *param_1, s32 param_2, s32 param_3) {
     mUnk_75c = param_3;
     func_02007830(&mUnk_754, 0);
     if (mUnk_48c == 1) {
-        s32 v1 = data_020f18ac->mUnk_60dc[mUnk_558].mUnk_20;
+        Unk02017a30 *p = &data_020f18ac->mUnk_60dc[mUnk_558];
+        s32 v1 = p->mUnk_20;
         s32 i;
         for (i = 0; i < v1; i++) {
-            if (func_02008364_inline(&data_020f18ac->mUnk_60dc[mUnk_558].mUnk_24[i])) {
-                func_02007830(&mUnk_754, func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_558], i));
+            if (func_02008364_inline(&data_020f18ac->mUnk_60dc[mUnk_558], i)) {
+                func_02007830(&mUnk_754, func_02017b74(p, i));
                 break;
             }
         }
