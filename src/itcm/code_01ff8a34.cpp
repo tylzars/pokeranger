@@ -272,29 +272,27 @@ s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b) {
     return 1;
 }
 
-// non-matching: size: the ldr at +0xc: r9 vs r0; the str at +0x1c: str vs ldr; 4 bytes smaller
+// non-matching: size, frame: sub r0, r0, r6 and str r0, [sp, #8] at +0x44 vs sub fp, r0, r6; the halfword of mUnk_04
+// kept in r9 vs stored to [sp, #8] and loaded twice; 4 bytes smaller
 s32 func_01ff90a0(Unk020075cc *a) {
-    s32 n;
-    s32 t;
     s32 q;
     s32 r;
     s32 g;
     s32 l;
     s32 k;
-    s32 u;
     s32 w;
     s32 c;
     s32 e;
     s32 f;
     s32 h;
 
-    n = a->mUnk_0c;
+    s32 n = a->mUnk_0c;
     if (n > 0) {
-        t = a->mUnk_10;
+        s32 t = a->mUnk_10;
         func_020b11e8(0x4000, t);
         c = a->mUnk_02;
-        u = a->mUnk_07;
-        k = a->mUnk_08 - u;
+        s32 u = a->mUnk_07;
+        s32 d = a->mUnk_08 - u;
         e = c & 0x1f;
         f = (c & 0x3e0) >> 5;
         h = (c & 0x7c00) >> 10;
@@ -303,7 +301,7 @@ s32 func_01ff90a0(Unk020075cc *a) {
         r = e + ((((w & 0x1f) - e) * q) >> 14);
         g = f + (((((w & 0x3e0) >> 5) - f) * q) >> 14);
         l = h + (((((w & 0x7c00) >> 10) - h) * q) >> 14);
-        k = u + ((k * q) >> 14);
+        k = u + ((d * q) >> 14);
         if (r > 31) {
             r = 31;
         } else if (r < 0) {
@@ -338,6 +336,8 @@ s32 func_01ff90a0(Unk020075cc *a) {
 
 enum Unk01ff91f0B { Unk01ff91f0B_0, Unk01ff91f0B_1 };
 
+enum Unk01ff91f0C { Unk01ff91f0C_0 };
+
 static inline s32 func_01ff91f0_inline(Unk02058450E *a, Vec3 *b) {
     s32 r = func_02058540(a, b, 0x80000033);
     if ((r & 0x80000000) == 0) {
@@ -346,9 +346,6 @@ static inline s32 func_01ff91f0_inline(Unk02058450E *a, Vec3 *b) {
     return r;
 }
 
-// non-matching: frame, regs, order: ldr r8, [sp, #204] and ldr r7, [sp, #208] at +0x39c vs ldr r8, [sp, #172] before
-// them and ldr r7, [sp, #204]; the stores at +0x3b4 to +0x3c4 use r8, r7, r3, r2 vs r7, r3, r2, r8; 9 words differ
-// (first +0x39c)
 Vec3 func_01ff91f0(Unk02003260A *b) {
     Vec3 v;
     Vec3 w;
@@ -456,13 +453,13 @@ Vec3 func_01ff91f0(Unk02003260A *b) {
     if (b->mUnk_2f8 != 0) {
         const Vec3 &t = func_0205683c(&b->mUnk_2f8);
         v1 = t.x;
-        v2 = t.y;
+        Unk01ff91f0C n = (Unk01ff91f0C) t.y;
         v3 = t.z;
         Vec3 a1;
         Vec3 u;
         u = func_02056824(&b->mUnk_2f8);
         a1.x = v1;
-        a1.y = v2;
+        a1.y = n;
         a1.z = v3;
         Vec3 *q = func_020b1434(&a1, &u);
         s32 g = q->x;

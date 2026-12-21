@@ -453,37 +453,35 @@ void MapMgr::func_02047e84(u8 *a) {
     }
 }
 
-// non-matching: size, frame: the loop starts stored at [sp, #8] and [sp, #12] vs [sp, #12] and [sp, #16]; the sum of y
-// and the halved z in a register (add fp, r9, r5 at +0x40) vs add r0, r5, r6 and str r0, [sp, #8] at +0x34; r5 and r4
-// vs r7 and r6 for the halved values; 4 bytes smaller; 49 words differ (first +0x8)
 Vec3 MapMgr::func_02047d24(Vec3 *a) {
-    s32 x;
-    s32 y;
-    s32 i;
     s32 b = 0;
     s32 c = 0;
     Vec3 r;
-    s32 w = a->x;
-    s32 v1 = w >> 1;
+    s32 v1 = a->x >> 1;
     s32 v2 = a->z >> 1;
-    for (y = 0; y < 0x200000; y += 0x20000) {
-        s32 t = y + v2;
+    for (s32 y = 0; y < 0x200000; y += 0x20000) {
+        s32 x;
         for (x = b; x < 0x200000; x += 0x20000) {
             s32 u = x + v1;
+            s32 i;
             for (i = c; i < 4; i++) {
                 if (mUnk_6f1c[i] != 0) {
                     Vec3 p = mUnk_6f1c[i]->mUnk_19ec;
                     Vec3 q = mUnk_6f1c[i]->mUnk_19f8;
-                    s32 v3 = u - (p.x + (q.x >> 1));
-                    s32 v4 = t - (p.z + (q.z >> 1));
+                    s32 v4;
+                    s32 v3;
+                    s32 v5 = (a->x + q.x) >> 1;
+                    v3 = u - (p.x + (q.x >> 1));
+                    v4 = y + v2 - (p.z + (q.z >> 1));
+                    s32 v6 = (*(const s32 *) &a->z + q.z) >> 1;
                     if (v3 < 0) {
                         v3 = -v3;
                     }
-                    if (v3 < (w + q.x) >> 1) {
+                    if (v3 < v5) {
                         if (v4 < 0) {
                             v4 = -v4;
                         }
-                        if (v4 < (*(const s32 *) &a->z + q.z) >> 1) {
+                        if (v4 < v6) {
                             break;
                         }
                     }
@@ -497,9 +495,9 @@ Vec3 MapMgr::func_02047d24(Vec3 *a) {
             }
         }
     }
-    r.x = 0;
-    r.y = 0;
     r.z = 0;
+    r.y = 0;
+    r.x = 0;
     return r;
 }
 

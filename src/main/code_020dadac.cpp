@@ -15,15 +15,12 @@ static inline s32 func_020dae88_inline(Unk020dadacB *p, Unk020dadacB *q) {
     return 0;
 }
 
-// non-matching: regs, order: the second argument held in r5 vs r4; the ldr of data_020f1608 after the ldr of the first
-// operand and ldr [r0, #4] before the null test vs ldr [r1, #4] after it; 39 words differ (first +0x14)
+// non-matching: regs, order: the second argument held in r5 vs r4; ldr r1, [r5] and the pool ldr at +0xe8 vs ldr r0,
+// [r4] and the pool ldr into r1; ldr r1, [r0, #4] before the null test at +0xf4 vs ldr r1, [r1, #4] after it; add r4,
+// r5, #16 before the loop test at +0x134 vs add r4, r4, #16 after it; 35 words differ (first +0x14)
 void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
     Unk020dadacB *p;
-    s32 n;
     s32 i;
-    u8 e;
-    u8 f;
-    Unk020dadacD *d;
     Unk020dadacF g;
 
     if (c->mUnk_00 == a && func_020db270(c->mUnk_04, (UnkStruct_020db2ac *) b) != 0) {
@@ -61,10 +58,10 @@ void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
     p = (Unk020dadacB *) (b->mUnk_00 - 8);
     if (func_020dae88_inline(p, &data_020f1608) != 0) {
     L1:
-        n = b->mUnk_0c;
-        e = c->mUnk_20;
-        f = c->mUnk_21;
-        d = b->mUnk_10;
+        s32 n = b->mUnk_0c;
+        u8 e = c->mUnk_20;
+        u8 f = c->mUnk_21;
+        Unk020dadacD *d = b->mUnk_10;
         for (i = 0; i < n; i++, d++) {
             if ((d->mUnk_04 & 2) == 0) {
                 c->mUnk_20 = 0;

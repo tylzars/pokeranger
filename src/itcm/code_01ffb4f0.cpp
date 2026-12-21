@@ -26,8 +26,10 @@ static inline s32 func_01ffb4f0_inline(s32 x) {
     return x < 0 ? -x : x;
 }
 
-// non-matching: size: the ldrsh at +0x170: r2 vs r0; no second ldrsh of the +0x38 member vs ldrsh r2 at +0x1f0; 8 bytes
-// smaller
+static inline s32 func_01ffb4f0_inline2(const Unk02096248C *p) {
+    return p->mUnk_28;
+}
+
 extern "C" void func_01ffb4f0(MapBg *a) {
     s32 e;
     s32 f;
@@ -75,12 +77,12 @@ extern "C" void func_01ffb4f0(MapBg *a) {
         }
         a->mUnk_54 = e - a->mUnk_58;
         a->mUnk_56 = f - a->mUnk_5a;
-        if (a->mUnk_10.mUnk_01 != 0 || a->mUnk_10.mUnk_28 == 0) {
+        if (a->mUnk_10.mUnk_01 != 0 || func_01ffb4f0_inline2(&a->mUnk_10) == 0) {
             if (a->mUnk_43 != 0 || func_01ffb4f0_inline(a->mUnk_54) > (a->mUnk_48 << 2) - 128 ||
                 func_01ffb4f0_inline(a->mUnk_56) > (a->mUnk_4a << 2) - 96) {
                 func_0205459c(a, e, f);
             }
-        } else if (a->mUnk_10.mUnk_28 > 0) {
+        } else if (func_01ffb4f0_inline2(&a->mUnk_10) > 0) {
             if (a->mUnk_43 != 0 || func_01ffb4f0_inline(a->mUnk_54) > ((a->mUnk_84 * a->mUnk_10.mUnk_28) << 2) - 128 ||
                 func_01ffb4f0_inline(a->mUnk_56) > ((a->mUnk_86 * a->mUnk_10.mUnk_28) << 2) - 96) {
                 func_0205459c(a, e, f);
@@ -95,7 +97,7 @@ extern "C" void func_01ffb4f0(MapBg *a) {
         e = a->mUnk_54 + (a->mUnk_48 << 2);
         f = a->mUnk_56 + (a->mUnk_4a << 2);
     } else {
-        s32 j = a->mUnk_10.mUnk_28;
+        s32 j = func_01ffb4f0_inline2(&a->mUnk_10);
         e = a->mUnk_54 + ((a->mUnk_84 * j) << 2);
         f = a->mUnk_56 + ((a->mUnk_86 * j) << 2);
     }

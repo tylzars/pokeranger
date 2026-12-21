@@ -4,8 +4,8 @@
 
 #pragma thumb off
 
-// non-matching: regs: the mov at +0x1c: fp vs r7; the ldrsh at +0x68: fp vs r7; the mov at +0xa0: r7 vs r6; the
-// mul at +0xb0: r7 vs r6; the ldrsh at +0xc8: r5 vs r3
+// non-matching: regs: ldrsh r0 and ldrsh r5 at +0xc8 and +0xcc vs ldrsh r3 and ldrsh r0; the subs and muls from +0xd8
+// to +0x118 use r3, r5, fp and r0 vs r4, r0, r5 and fp; 14 words differ (first +0xc8)
 s32 func_01ff9ddc(s32 a, s32 b, s32 c, Unk02022808B *d, s32 e) {
     s32 i;
     s32 m;
@@ -44,8 +44,8 @@ s32 func_01ff9ddc(s32 a, s32 b, s32 c, Unk02022808B *d, s32 e) {
         while (i <= e - 1) {
             f = &d[i];
             g = &d[i + 1];
-            y = d[i].mUnk_00_s - g->mUnk_00_s;
             x = a - g->mUnk_00_s;
+            y = d[i].mUnk_00_s - g->mUnk_00_s;
             z = b - d[i + 1].mUnk_02_s;
             h = d[i].mUnk_02_s - g->mUnk_02_s;
             if (y * x + h * z < 0) {

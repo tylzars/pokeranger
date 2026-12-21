@@ -480,8 +480,6 @@ void func_02036f7c(UnkStruct_020346f0 *a, Vec3 *b) {
 
 enum Unk02036684A { Unk02036684A_0, Unk02036684A_1 };
 
-// non-matching: frame, order: the stack slots at +32 and +36 vs +48 and +52, the four slots
-// +40..+52 vs +32..+44; 15 words differ (first +0x284)
 int func_02036684(UnkStruct_020346f0 *a, Vec3 *b, s32 c) {
     Vec3 v1[4];
     v1[0].z = 0;
@@ -599,18 +597,16 @@ int func_02036684(UnkStruct_020346f0 *a, Vec3 *b, s32 c) {
         v5[i] = func_020446f0(func_02044934()->x - v1[i].x, func_02044934()->z - v1[i].z);
         v6[i] = z1;
         if (c == 0) {
-            s32 v7;
-            s32 v8;
             d1 = v1[i].x - a->vfunc_76()->x;
             d2 = v1[i].z - a->vfunc_76()->z;
             e = func_0204487c(func_020c1b28(d1, d2));
-            v7 = (-(e >= 0 ? data_020df688[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2]
+            d1 = (-(e >= 0 ? data_020df688[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2]
                            : -data_020df688[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2])) /
                  2;
             if (e < 0) {
                 e = -e;
             }
-            v8 = (-data_020df688[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) / 2;
+            d2 = (-data_020df688[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) / 2;
             s.x = v1[i].x;
             s.y = v1[i].y;
             s.z = v1[i].z;
@@ -619,8 +615,8 @@ int func_02036684(UnkStruct_020346f0 *a, Vec3 *b, s32 c) {
                     v6[i] = z2;
                     break;
                 }
-                s.x = s.x + v7;
-                s.z = s.z + v8;
+                s.x = s.x + d1;
+                s.z = s.z + d2;
             }
         }
         if (v6[i] == 0) {

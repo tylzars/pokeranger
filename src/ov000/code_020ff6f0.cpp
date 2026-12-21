@@ -317,10 +317,8 @@ void func_ov000_020ffb78(s32 a, s16 b, s16 c) {
     reg_G3_TEXCOORD = (u16) (h << 8 >> 16) | (u16) (g << 8 >> 16) << 16;
 }
 
-// non-matching: frame: the slot of the word stored from b*8 is sp+64 vs sp+28, the slot of the loop counter sp+28 vs
-// sp+64; 5 words differ (first +0x288)
 void func_ov000_020ff6f0(UnkStruct_021017fc *a, s32 b) {
-    u32 k;
+    u32 s28;
     s32 t5;
     s32 t6;
     s32 s40;
@@ -329,6 +327,7 @@ void func_ov000_020ff6f0(UnkStruct_021017fc *a, s32 b) {
     u32 v3;
     s32 s56;
     s32 s60;
+    u32 k;
     s32 z0;
     s32 z1;
     s32 z2;
@@ -339,7 +338,6 @@ void func_ov000_020ff6f0(UnkStruct_021017fc *a, s32 b) {
     s32 c2;
     u32 n;
     s32 t4;
-    s32 s28;
     s32 i;
     s32 j;
     u32 m;
