@@ -4,7 +4,8 @@
 Function matching masks relocated words, so a function can "match" while calling the wrong function (e.g. `_fdiv`
 where the original calls `_fmul`; both are a plain `bl`). For every compiled function whose address is known from
 symbols.txt, this decodes each branch the original makes at the same offset and compares it with the address of
-the symbol the object calls (when that symbol's address is known). Pointer words in the function's literal pool
+the symbol the object calls (when that symbol's address is known; an ARM branch to a linker's ARM-to-Thumb stub counts as one
+to the function behind the stub, through_stub). Pointer words in the function's literal pool
 (a tail call through a register, a function pointer, a global's address) are checked the same way: the original's
 word at that offset must be the referenced symbol's address (plus the addend). String literals and other file-local
 data have no address before linking; check_strings.py and data_ranges.py cover them. Run after `ninja` and
@@ -102,6 +103,20 @@ def matched_functions() -> set[str]:
     return names
 
 
+ARM_TO_THUMB = bytes.fromhex("00c09fe51cff2fe1")   # ldr ip, [pc]; bx ip
+
+
+def through_stub(blob: bytes, base: int, target: int) -> int:
+    """Where an ARM branch to target ends up: an ARM b or bl cannot reach a Thumb function, so the linker sends it to a
+    12-byte stub (`ldr ip, [pc]; bx ip; .word f + 1`). Returns f for such a stub, else target. The word must carry the Thumb
+    bit: with an even one it is a tail call written in C, a function of its own."""
+    i = target - base
+    if target & 3 or not 0 <= i <= len(blob) - 12 or blob[i:i + 8] != ARM_TO_THUMB:
+        return target
+    word = struct.unpack_from("<I", blob, i + 8)[0]
+    return word & ~1 if word & 1 else target
+
+
 def check_pointer(obj, r, funcs, syms, code, local, tables, base, blob) -> int:
     """1 if the original's pool word at this relocation isn't the address of the symbol the object points to."""
     fn = next((s for s in funcs if s["st_value"] <= r["r_offset"] < s["st_value"] + s["st_size"]), None)
@@ -194,6 +209,7 @@ def main():
                     site = local[fn.name] + r["r_offset"] - fn["st_value"]
                     if not base <= site < base + len(blob):
                         continue
+                    stub = None
                     if r["r_info_type"] == 10:
                         hi, lo = struct.unpack_from("<HH", blob, site - base)
                         if hi & 0xF800 != 0xF000 or lo & 0xE800 != 0xE800:  # not a bl/blx pair in the original
@@ -209,10 +225,14 @@ def main():
                         actual = site + 8 + disp * 4
                         if word >> 28 == 0xF:  # BLX: bit 24 adds a halfword
                             actual += (word >> 24 & 1) * 2
+                        elif (actual | 1) != (want | 1):
+                            to = through_stub(blob, base, actual)
+                            stub, actual = (actual, to) if to != actual else (None, actual)
                     if (actual | 1) != (want | 1):  # ignore the Thumb bit
                         names = [n for t in tables.values() for n, a in t.items() if a == actual]
                         print(f"{obj.relative_to(OBJROOT if not obj.is_relative_to(ROOT) else ROOT)}: {fn.name}+{r['r_offset'] - fn['st_value']:#x} calls {target} "
-                              f"({want:#010x}); the original calls {actual:#010x} {names[:1]}")
+                              f"({want:#010x}); the original calls {actual:#010x} {names[:1]}"
+                              + (f" through the linker's stub at {stub:#010x}" if stub else ""))
                         problems += 1
     print(f"{problems} call(s) or pointer(s) differ")
     sys.exit(1 if problems else 0)

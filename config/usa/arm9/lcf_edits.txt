@@ -6288,9 +6288,9 @@ alias func_0201f518 _ZN10ObjMgrBaseD1Ev 0
 alias func_0201f524 _ZN10ObjMgrBaseD0Ev 0
 alias func_0201f628 _ZN13ModeSoundLoadD1Ev 0
 alias func_0201f634 _ZN13ModeSoundLoadD0Ev 0
-alias func_0201f89c _Z13func_0201f89cPv 0
+alias func_0201f89c _ZThn8_N7ModeMgrD0Ev 0
 alias func_0201f8ac _Z13func_0201f8acP7ModeMgr 0
-alias func_0201f8b8 _Z13func_0201f8b8Pv 0
+alias func_0201f8b8 _ZThn8_N7ModeMgrD1Ev 0
 alias func_0201f8c8 _Z13func_0201f8c8P7ModeMgr 0
 alias func_0202de04 _Z13func_0202de04P18UnkStruct_020346f0 0
 alias func_0202de20 _Z13func_0202de20P18UnkStruct_020346f0 0

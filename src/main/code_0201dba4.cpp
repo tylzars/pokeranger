@@ -1,8 +1,25 @@
 #include "main/code_0201dba4.h"
+#include "main/code_0201f89c.h"
+#include "main/code_0201f6b0.h"
+#include "ov006/code_020fa3a0_ov006.h"
+#include "ov009/code_020fabfc.h"
+#include "ov010/code_020fa3a0_ov010.h"
+#include "ov013/code_02103cf8.h"
+#include "ov013/code_020fa3a0_ov013.h"
+#include "main/code_0201f150.h"
+#include "main/code_020b6714.h"
+#include "main/code_02062280.h"
+#include "main/code_0201f568.h"
+#include "registers.h"
+#include "main/code_02096248.h"
+#include "main/code_02020470.h"
+#include "code_020c22f0.h"
+#include "main/code_0201f034.h"
+#include "main/code_0201efe8.h"
+#include "cpu_copy_fill.h"
 #include "main/code_020af688.h"
 #include "main/code_020a8bb4.h"
 #include "main/code_0202aab8.h"
-#include "main/code_0201efe8.h"
 #include "code_020cc1b8.h"
 #include "code_020c1f28.h"
 #include "code_020bc990.h"
@@ -14,7 +31,6 @@
 #include "main/code_0201c9c4.h"
 #include "main/code_0201cf54.h"
 #include "main/code_0201d38c.h"
-#include "main/code_0201f034.h"
 #include "main/code_0204efa8.h"
 #include "main/code_020519cc.h"
 #include "main/code_02092d04.h"
@@ -31,7 +47,6 @@
 #include "main/code_020b0820.h"
 #include "main/code_02001184.h"
 #include "main/code_02007bc4.h"
-#include "main/code_0201f150.h"
 #include "main/code_020a2fb4.h"
 #include "main/code_02001afc.h"
 #include "main/code_02019218.h"
@@ -45,18 +60,434 @@
 #include "main/code_0201f8d4.h"
 #include "main/code_020201a8.h"
 #include "main/code_020201cc.h"
-#include "main/code_02020470.h"
 #include "main/code_02065d68.h"
 #include "main/code_020a56a0.h"
 #include "main/code_020a5df4.h"
 #include "main/code_020b7ce0.h"
 
+#pragma thumb off
+
+extern "C" void _ZN7ModeMgrD0Ev(ModeMgr *a);
+
+void func_0201f8c8(ModeMgr *a) {
+    a->ModeMgr::~ModeMgr();
+}
+
+void func_0201f8ac(ModeMgr *a) {
+    _ZN7ModeMgrD0Ev(a);
+}
+
+Mode *func_0201f878() {
+    Mode *p = (Mode *) func_020b2118(0x1a0);
+    if (p != NULL) {
+        p = func_ov000_020fc6bc(p);
+    }
+    return p;
+}
+
+Mode *func_0201f850() {
+    Mode *p = (Mode *) func_020b2118(0xbfd4);
+    if (p != NULL) {
+        p = func_ov002_0210bc28(p);
+    }
+    return p;
+}
+
+Mode *func_0201f828() {
+    Mode *p = (Mode *) func_020b2118(0x11fc);
+    if (p != NULL) {
+        p = func_ov005_020fc250(p);
+    }
+    return p;
+}
+
+Mode *func_0201f800() {
+    Mode *p = (Mode *) func_020b2118(0x972c);
+    if (p != NULL) {
+        p = func_ov007_020fab94(p);
+    }
+    return p;
+}
+
+Mode *func_0201f7dc() {
+    return new ModeLetter();
+}
+
+Mode *func_0201f7b8() {
+    Mode *p = (Mode *) func_020b2118(0x3c);
+    if (p != NULL) {
+        p = func_ov001_020fa684(p);
+    }
+    return p;
+}
+
+Mode *func_0201f794() {
+    return new ModeCopyright();
+}
+
+Mode *func_0201f770() {
+    Mode *p = (Mode *) func_020b2118(0x174);
+    if (p != NULL) {
+        p = func_ov011_020fa9b0(p);
+    }
+    return p;
+}
+
+Mode *func_0201f74c() {
+    Mode *p = (Mode *) func_020b2118(0x5c);
+    if (p != NULL) {
+        p = func_ov008_020fb0c0(p);
+    }
+    return p;
+}
+
+Mode *func_0201f728() {
+    return new ModeSaveComplete();
+}
+
+Mode *func_0201f700() {
+    Mode *p = (Mode *) func_020b2118(0x6048);
+    if (p != NULL) {
+        p = func_ov012_020faca4(p);
+    }
+    return p;
+}
+
+Mode *func_0201f6d8() {
+    return new ModeCommu();
+}
+
+Mode *func_0201f6b0() {
+    Mode *p = (Mode *) func_020b2118(0x9c94);
+    if (p != NULL) {
+        p = func_ov014_020fc8e0(p);
+    }
+    return p;
+}
+
+#pragma thumb on
+
+s32 func_0201f6a8() {
+    return (s32) SDK_OVERLAY_OV014_ID;
+}
+
+s32 func_0201f6a0() {
+    return (s32) SDK_OVERLAY_OV013_ID;
+}
+
+s32 func_0201f698() {
+    return (s32) SDK_OVERLAY_OV012_ID;
+}
+
+s32 func_0201f690() {
+    return (s32) SDK_OVERLAY_OV009_ID;
+}
+
+s32 func_0201f688() {
+    return (s32) SDK_OVERLAY_OV008_ID;
+}
+
+s32 func_0201f680() {
+    return (s32) SDK_OVERLAY_OV011_ID;
+}
+
+s32 func_0201f678() {
+    return (s32) SDK_OVERLAY_OV010_ID;
+}
+
+s32 func_0201f670() {
+    return (s32) SDK_OVERLAY_OV001_ID;
+}
+
+s32 func_0201f668() {
+    return (s32) SDK_OVERLAY_OV006_ID;
+}
+
+s32 func_0201f660() {
+    return (s32) SDK_OVERLAY_OV007_ID;
+}
+
+s32 func_0201f658() {
+    return (s32) SDK_OVERLAY_OV005_ID;
+}
+
+s32 func_0201f650() {
+    return (s32) SDK_OVERLAY_OV002_ID;
+}
+
+s32 func_0201f648() {
+    return (s32) SDK_OVERLAY_OV000_ID;
+}
+
+void ObjSubMgr::func_v3(s32 a, s32 b) {
+    func_020b6674(data_020f5008, 102, a, 0, b);
+}
+
+void ObjSubMgr::func_v2(s32 a, s32 b) {
+    ((u8 *) &reg_G2S_DB_MOSAIC)[1] = a | (b << 4);
+}
+
+inline ObjMgrBase::~ObjMgrBase() {}
+
+ObjMainMgr::~ObjMainMgr() {
+    data_020f197c = NULL;
+    mUnk_3c3c = (s32) data_020e6164;
+    data_020f473c = 0;
+    mUnk_3c3c = (s32) data_020e6194;
+}
+
+void ObjMainMgr::func_v3(s32 a, s32 b) {
+    func_020b6674(data_020f5008, 53, a, 0, b);
+}
+
+void ObjMainMgr::func_v2(s32 a, s32 b) {
+    ((u8 *) &reg_G2_MOSAIC)[1] = a | (b << 4);
+}
+
+s32 func_0201f500() {
+    return func_020c22f0() != 0;
+}
+
+s32 func_0201f4e8() {
+    return func_020c2300() != 0;
+}
+
+UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a) {
+    Unk0201f3d0B *p = a->mUnk_30;
+    Unk0201f3d0B *q = &a->mUnk_30[8];
+    do {
+        p->mUnk_0c = 0;
+        p++;
+    } while (p != &a->mUnk_30[8]);
+    return a;
+}
+
+enum Unk0201f3d0C { Unk0201f3d0C_0 };
+enum Unk0201f3d0D { Unk0201f3d0D_0 };
+
+UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
+    s32 i;
+    Unk0201f3d0B *p = mUnk_30;
+    do {
+        p->mUnk_0c = 0;
+        p++;
+    } while (p != &mUnk_30[8]);
+    mUnk_00 = a.mUnk_00;
+    mUnk_02 = a.mUnk_02;
+    mUnk_04 = a.mUnk_04;
+    mUnk_06 = a.mUnk_06;
+    mUnk_08 = a.mUnk_08;
+    mUnk_0c = a.mUnk_0c;
+    mUnk_10 = a.mUnk_10;
+    mUnk_14 = a.mUnk_14;
+    mUnk_18 = a.mUnk_18;
+    mUnk_1c = a.mUnk_1c;
+    mUnk_20 = a.mUnk_20;
+    mUnk_24 = a.mUnk_24;
+    mUnk_26 = a.mUnk_26;
+    mUnk_27 = a.mUnk_27;
+    mUnk_28 = a.mUnk_28;
+    mUnk_29 = a.mUnk_29;
+    mUnk_2a = a.mUnk_2a;
+    mUnk_2b = a.mUnk_2b;
+    mUnk_2c = a.mUnk_2c;
+    mUnk_2d = a.mUnk_2d;
+    mUnk_2e = a.mUnk_2e;
+    mUnk_2f = a.mUnk_2f;
+    for (i = 0; i < 8; i++) {
+        mUnk_30[i].mUnk_00 = a.mUnk_30[i].mUnk_00;
+        mUnk_30[i].mUnk_04 = a.mUnk_30[i].mUnk_04;
+        mUnk_30[i].mUnk_08 = a.mUnk_30[i].mUnk_08;
+        mUnk_30[i].mUnk_09 = a.mUnk_30[i].mUnk_09;
+        Unk0201f3d0C t = (Unk0201f3d0C) a.mUnk_30[i].mUnk_0c;
+        Unk0201f3d0D u = (Unk0201f3d0D) a.mUnk_30[i].mUnk_10;
+        mUnk_30[i].mUnk_0c = (s32) t;
+        mUnk_30[i].mUnk_10 = (s32) u;
+    }
+}
+
+inline ModeBase::ModeBase() {
+    mUnk_04 = -0x10000;
+    func_02020474(this);
+}
+
+Mode::Mode() {}
+
+Mode::~Mode() {}
+
+void func_0201f15c(Unk0201f158 *a) {
+    void **p;
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e6028;
+        data_020f18fc = (UnkStruct_0201e8d0B *) p;
+        *p = data_020e5ff8;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5fb4;
+        data_020f18f8 = (Unk020f18f8 *) p;
+        *p = data_020e5f84;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5f34;
+        data_020f18f4 = (Unk020f18f4 *) p;
+        *p = data_020e5f00;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5eb0;
+        data_020f18f0 = (s32) p;
+        *p = data_020e5e7c;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5e34;
+        data_020f18ec = (Unk020f18ec *) p;
+        *p = data_020e5e04;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5dbc;
+        data_020f18e8 = (Unk020f18e8 *) p;
+        *p = data_020e5d88;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5d3c;
+        data_020f18e4 = (UnkStruct_0201e8d0B *) p;
+        *p = data_020e5d08;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5cc0;
+        data_020f18e0 = (Unk020f18e0 *) p;
+        *p = data_020e5c90;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5c44;
+        data_020f18dc = (Unk020f18dc *) p;
+        *p = data_020e5c10;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5bbc;
+        data_020f18d8 = (Unk020f18d8 *) p;
+        *p = data_020e5b84;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5b34;
+        data_020f18d4 = (Unk020f18d4 *) p;
+        *p = data_020e5afc;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5ab8;
+        data_020f18d0 = (s32) p;
+        *p = data_020e5a88;
+    }
+    p = (void **) func_020b2118(4);
+    if (p != NULL) {
+        *p = data_020e606c;
+        *p = data_020e5a38;
+        data_020f18cc = (Unk020f18cc *) p;
+        *p = data_020e5a04;
+    }
+    func_0201f150(a, data_020f18d4);
+}
+
+void func_0201f158(Unk0201f158 *a, void *b) {
+    a->mUnk_6c = b;
+}
+
+void func_0201f150(Unk0201f158 *a, void *b) {
+    func_0201f158(a, b);
+}
+
+Unk0201f034::Unk0201f034() {
+    mUnk_00 = 0;
+    mUnk_04 = 0;
+    mUnk_08 = 0;
+    mUnk_0c = 0;
+    mUnk_10 = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 0;
+    mUnk_20 = 0;
+    mUnk_24 = 0;
+    mUnk_28 = 0;
+}
+
+void func_0201f114(Unk0201f034 *a, s32 b) {
+    func_020b6714(data_020f5008, 1, b);
+    a->mUnk_00 = b;
+}
+
+void func_0201f0f4(Unk0201f034 *a, s32 b) {
+    func_020b6714(data_020f5008, 2, b);
+    a->mUnk_04 = b;
+}
+
+void func_0201f0d4(Unk0201f034 *a, s32 b) {
+    func_020b6714(data_020f5008, 3, b);
+    a->mUnk_08 = b;
+}
+
+void func_0201f0b4(Unk0201f034 *a, s32 b) {
+    func_020b6714(data_020f5008, 5, b);
+    a->mUnk_10 = b;
+}
+
+void func_0201f094(Unk0201f034 *a, s32 b) {
+    func_020b6714(data_020f5008, 6, b);
+    a->mUnk_14 = b;
+}
+
+void func_0201f074(Unk0201f034 *a, s32 b) {
+    func_020b6714(data_020f5008, 8, b);
+    a->mUnk_1c = b;
+}
+
+void func_0201f054(Unk0201f034 *a, s32 b) {
+    func_020b6714(data_020f5008, 9, b);
+    a->mUnk_20 = b;
+}
+
+void func_0201f034(Unk0201f034 *a, s32 b) {
+    func_020b6714(data_020f5008, 10, b);
+    a->mUnk_24 = b;
+}
+#pragma thumb off
+
+void func_0201f008(void *a, u32 b) {
+    vu32 m = 0;
+    MIi_CpuClearFast(m, a, b);
+}
+
+void func_0201efe8(void *a, u32 b, u32 c) {
+    vu32 m = b;
+    MIi_CpuClearFast(m, a, c);
+}
+
 extern "C" void DC_FlushAll(void);
 extern "C" void IC_InvalidateAll(void);
 
 #pragma thumb on
-
-inline ObjMgrBase::~ObjMgrBase() {}
 
 enum Unk0201ef40A { Unk0201ef40A_0 };
 enum Unk0201ef40B { Unk0201ef40B_0 };
@@ -90,23 +521,11 @@ void func_0201eec4(Unk0201e8d0C *a) {
     func_020b6750(data_020f5008, 36);
 }
 
-ObjMainMgr::~ObjMainMgr() {
-    data_020f197c = NULL;
-    mUnk_3c3c = (s32) data_020e6164;
-    data_020f473c = 0;
-    mUnk_3c3c = (s32) data_020e6194;
-}
-
 ObjSubMgr::~ObjSubMgr() {
     data_020f1984 = NULL;
     mUnk_3c3c = (s32) data_020e6138;
     data_020f4740 = 0;
     mUnk_3c3c = (s32) data_020e6194;
-}
-
-inline ModeBase::ModeBase() {
-    mUnk_04 = -0x10000;
-    func_02020474(this);
 }
 
 inline ModeSoundLoad::~ModeSoundLoad() {}

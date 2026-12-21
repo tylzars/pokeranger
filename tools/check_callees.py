@@ -18,7 +18,7 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 sys.path.insert(0, str(Path(__file__).parent))
-from check_calls import ROOT, load_symbols, module_bytes, module_of  # noqa: E402
+from check_calls import ROOT, load_symbols, module_bytes, module_of, through_stub  # noqa: E402
 from probe_compilers import thumb_branch_target  # noqa: E402
 from project import VERSION  # noqa: E402  (tools/project.py)
 
@@ -130,8 +130,10 @@ def main():
                 size, thumb = sizes.get(f.name, (f["st_size"], False))
                 theirs = original_callees(blob, base, local[f.name], size, thumb)
                 # literal-pool words can decode as branches: keep only targets that are known function starts
-                theirs = [a for a in theirs if a in names_at]
                 mine = [a for _, a in sorted(ours[f.name], key=lambda x: x[0])]
+                if not thumb:   # a linker's ARM-to-Thumb stub is the function behind it, unless ours calls the stub by name
+                    theirs = [a if a in mine else through_stub(blob, base, a & ~1) | 1 for a in theirs]
+                theirs = [a for a in theirs if a in names_at]
                 if mine != theirs:
                     name = lambda a: a + "(unknown)" if isinstance(a, str) else names_at.get(a, hex(a))
                     if Counter(mine) != Counter(theirs):

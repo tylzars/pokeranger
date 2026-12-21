@@ -246,6 +246,10 @@ def compare_calls(entries: list[tuple[int, str]], module: str, orig: bytes, addr
             o = w & 0xFFFFFF
             o -= (1 << 24) if o & 0x800000 else 0
             got = ((addr + off) & ~3) + 8 + o * 4 + ((((w >> 24) & 1) * 2) if (w >> 28) == 0xF else 0)
+            if (w >> 28) != 0xF and (got & ~1) != (want & ~1):
+                from check_calls import through_stub
+                base, blob = module_bytes(module)
+                got = through_stub(blob, base, got)
         if (got & ~1) != (want & ~1):
             names = [n for t in _TABLES.values() for n, a_ in t.items() if a_ & ~1 == got & ~1]
             bad.append(f"call +{off:#x}: {name} ({want:#010x}) | original {got:#010x} {names[:1]}")
