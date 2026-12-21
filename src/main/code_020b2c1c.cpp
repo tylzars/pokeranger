@@ -32,8 +32,11 @@ s32 func_020b3afc(Unk020b4178 *a) {
     return 5;
 }
 
-// non-matching: size: the copy of the local to the pointer (c, the u16 members) is a member-by-member sequence of
-// ldr/str, ldrh/strh at +0x60 to +0x8e; the other side has ldmia/stmia of two pairs and two ldr/str; 20 bytes larger
+struct Unk020b3a50A {
+    s32 mUnk_00[4];
+    s32 mUnk_10[2];
+};
+
 s32 func_020b3a50(Unk020b4178 *a, u32 b, u32 c, u32 d, u32 e, u32 *f, u16 g, Unk020b4058 *h, ...) {
     u8 k;
     Unk020b4058 l;
@@ -53,7 +56,8 @@ s32 func_020b3a50(Unk020b4178 *a, u32 b, u32 c, u32 d, u32 e, u32 *f, u16 g, Unk
     l.mUnk_0e = d;
     l.mUnk_14 = g;
     if (h != 0) {
-        *h = l;
+        *(Unk020b3a50A *) h = *(Unk020b3a50A *) &l;
+        *(Unk020b3a50A *) h;
     }
     *f = func_020b3560(a, &l);
     if (func_020b2cc4(data_020f4fd8, b, &l, 24) == 0) {
@@ -261,23 +265,36 @@ s32 func_020b3648(Unk020b4178 *a, Unk020b3d7c *b, void *c, ...) {
     return r;
 }
 
-static inline u32 func_020b3504_inline(u32 *s) {
-    *s = *s * 0x5d588b65;
-    return *s;
+struct Unk020b3504A {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+};
+
+static inline void func_020b3504_inline(Unk020b3504A *s) {
+    s->mUnk_04 = s->mUnk_04 * 0x5d588b65;
 }
 
-// non-matching: regs, order: from +0x1c: first reload at sp+4 shifted by lsrs r3 and the second masked by ands r2, ldr
-// [r4] before the ands vs first reload masked by ands r0, the second reload at sp+4 shifted by lsrs r1, ldr [r4] after
-// the orrs; 6 words differ
+static inline u32 func_020b3504_inline2(Unk020b3504A *s) {
+    func_020b3504_inline(s);
+    u32 a = s->mUnk_04;
+    func_020b3504_inline(s);
+    return (a & 0xffff0000) | (s->mUnk_04 >> 16);
+}
+
+static inline void func_020b3504_inline3(Unk020b3504A *s, u32 v) {
+    s->mUnk_00 = v;
+    s->mUnk_04 = v;
+}
+
 void func_020b35f0(void *a, u32 b, u32 c, u32 *d, ...) {
-    u32 s[2];
+    Unk020b3504A s;
     u32 *p;
     u32 i;
-    s[0] = b;
-    s[1] = b;
+    s.mUnk_00 = b;
+    s.mUnk_04 = b;
     p = d;
     for (i = 0; i < c / 4; i++) {
-        *p ^= (func_020b3504_inline(&s[1]) >> 16) | (func_020b3504_inline(&s[1]) & 0xffff0000);
+        *p ^= func_020b3504_inline2(&s);
         p++;
     }
 }
@@ -291,38 +308,33 @@ void func_020b35b8(Unk020b4178 *a, Unk020b3b5c *b) {
     a->mUnk_3c = a->mUnk_3c == 0;
 }
 
-// non-matching: size: the str at +0xe stores the value reloaded from sp+0 vs the register reused; the lsrs at +0x2a vs
-// the ands at +0x2c; 4 bytes larger; 0x5c vs 0x58 bytes
 u32 func_020b3560(void *a, Unk020b4058 *b, ...) {
-    u32 s[2];
+    Unk020b3504A s;
     u32 n;
     u32 *p;
     u32 i;
-    s[1] = s[0] = b->mUnk_00;
+    func_020b3504_inline3(&s, b->mUnk_00);
     p = &b->mUnk_04;
     n = 5;
     for (i = 0; i < n; i++) {
-        *p ^= (func_020b3504_inline(&s[1]) >> 16) | (func_020b3504_inline(&s[1]) & 0xffff0000);
+        *p ^= func_020b3504_inline2(&s);
         p++;
     }
-    return s[1];
+    return s.mUnk_04;
 }
 
-// non-matching: regs, order: from +0x1c: first reload at sp+4 shifted by lsrs r3 and the second masked by ands r2, ldr
-// [r4] before the ands vs first reload masked by ands r0, the second reload at sp+4 shifted by lsrs r1, ldr [r4] after
-// the orrs; 6 words differ
 u32 func_020b3504(void *a, u32 b, u32 c, void *d, ...) {
-    u32 s[2];
+    Unk020b3504A s;
     u32 *p;
     u32 i;
-    s[0] = b;
-    s[1] = b;
+    s.mUnk_00 = b;
+    s.mUnk_04 = b;
     p = (u32 *) d;
     for (i = 0; i < c / 4; i++) {
-        *p ^= (func_020b3504_inline(&s[1]) >> 16) | (func_020b3504_inline(&s[1]) & 0xffff0000);
+        *p ^= func_020b3504_inline2(&s);
         p++;
     }
-    return s[1];
+    return s.mUnk_04;
 }
 
 Unk020b4178 *func_020b34c8(Unk020b4178 *a) {
@@ -567,7 +579,6 @@ u32 func_020b2fbc(Unk020b4178 *a, u32 b, ...) {
     return m;
 }
 
-// non-matching: size: the b.n to the next instruction after the last case body (at +0x1a) is missing; 2 bytes smaller
 s32 func_020b2f98(Unk020b4178 *a, s32 b, ...) {
     u32 r = 0;
     switch (b) {
@@ -576,6 +587,9 @@ s32 func_020b2f98(Unk020b4178 *a, s32 b, ...) {
             break;
         case 1:
             r = a->mUnk_08;
+            break;
+        default:
+            0;
             break;
     }
     return r;
@@ -737,8 +751,6 @@ s32 func_020b2cc4(Unk020f4fd8 *a, s32 b, void *c, s32 d, ...) {
     return 0;
 }
 
-// non-matching: frame, order: the b.n to the next instruction after the last case body (at +0x84) is missing; 2 bytes
-// smaller
 void func_020b2c1c(Unk020f4fd8 *a, s32 b, void *c, s32 d, void (*e)(void *, ...), void *f, ...) {
     if ((a->mUnk_06 & 1) != 0) {
         func_020cfaf4();
@@ -752,6 +764,9 @@ void func_020b2c1c(Unk020f4fd8 *a, s32 b, void *c, s32 d, void (*e)(void *, ...)
             break;
         case 0x1202:
             func_020cfc70((u32) c, b, d, func_020b2e54, 0, 1, 7, 10, 2);
+            break;
+        default:
+            0;
             break;
     }
     a->mUnk_08 = e;

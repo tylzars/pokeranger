@@ -4,8 +4,8 @@
 
 #pragma thumb on
 
-// non-matching: frame: the stack offsets of the two Vec3 copies and the call temporary differ; offsets of the three
-// members loaded from b differ
+// non-matching: frame: call temporary at sp+60 and the copies at sp+36 and sp+48 vs call temporary at sp+36 and the
+// copies at sp+48 and sp+60; the ldr at +0x2c: [sp, #36] vs [sp, #48]; the ldr at +0x46: [sp, #48] vs [sp, #60]
 Vec3 func_02053dd0(u8 *a, Unk02003260C *b) {
     Vec3 v = func_02053e88(a);
     Vec3 q;

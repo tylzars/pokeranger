@@ -83,9 +83,9 @@ void func_020225a0(Unk02022808 *a) {
     }
 }
 
-// non-matching: regs, order: from +0x18c the second loop keeps its count in r9, the flag set at +0x194 in fp, the loop
-// index in r6 and the array element in r5; there the count is in r6, the flag in r9, the loop index in r5 and the array
-// element in r4; the mov r0, #255 and the moveq/movne pair at +0x18c..+0x198 are in the other order; 29 words
+// non-matching: regs, order: from +0x18c the second loop keeps its count in r9 vs r6, the flag set at +0x194 in fp vs
+// r9, the loop index in r6 vs r5 and the array element in r5 vs r4; the mov r0, #255 at +0x18c vs +0x190 and the
+// moveq/movne pair at +0x194..+0x198 vs +0x18c..+0x194; 29 words differ (first +0x18c)
 void func_020222a8(Unk02022808 *a) {
     UnkStruct_020346f0 *v1[10];
     s32 w;

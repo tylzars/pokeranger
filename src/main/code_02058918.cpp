@@ -342,8 +342,6 @@ void func_02058f48(Unk02059db8E *a, UnkStruct_020519cc *b) {
     func_020561ec(&a->mUnk_08, b);
 }
 
-// non-matching: frame: the spilled offset and pointer slots of the second inner loop are sp+0x14 and sp+0x10 where they
-// are sp+0x18 and sp+0x14; 7 words differ
 void func_02058f54(Unk02059db8E *a, Unk020519ccB *b, UnkStruct_020519cc *c) {
     u32 i;
     s32 j;
@@ -371,8 +369,8 @@ void func_02058f54(Unk02059db8E *a, Unk020519ccB *b, UnkStruct_020519cc *c) {
             }
         } else {
             for (j = 0; j < a->mUnk_268; j++) {
-                p = &a->mUnk_264[j];
-                if (k == p->mUnk_10) {
+                if (k == a->mUnk_264[j].mUnk_10) {
+                    p = &a->mUnk_264[j];
                     o = func_02007818(&p->mUnk_1c) != 0 ? p->mUnk_1c.mUnk_00 : z;
                     if (o != 0) {
                         if (o != 0) {

@@ -233,7 +233,7 @@ UnkStruct_02074ad4::~UnkStruct_02074ad4() {
     func_020b6714(data_020f5008, 0x56, 1);
 }
 
-UnkStruct_02074ad4::UnkStruct_02074ad4()
+UnkStruct_02074ad4::UnkStruct_02074ad4(s32 *a)
     : mUnk_8748(0), mUnk_874c(0), mUnk_8750(0), mUnk_8778(0), mUnk_a2c0(0), mUnk_a2c4(0), mUnk_a2c8(0), mUnk_a2dc(3) {
     mUnk_a310 = 0;
     mUnk_a312 = 0;

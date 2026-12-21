@@ -567,17 +567,13 @@ s32 func_ov002_020fbc38(Unk020fb90c *a) {
     return 0;
 }
 
-// non-matching: size: three ldr/str pairs at +0x24 vs a two-iteration ldmia/stmia loop plus one ldr/str; no push {r4,
-// r5, lr} and no sub sp vs push {r4, r5, lr}, sub sp, #4; 8 bytes smaller
 void func_ov002_020fbbd4(Unk020fb90c *a, Unk020fb90cC *b) {
     a->mUnk_3f4.mUnk_00 = b->mUnk_00;
     a->mUnk_3f4.mUnk_04 = b->mUnk_04;
     a->mUnk_3f4.mUnk_08 = b->mUnk_08;
     a->mUnk_3f4.mUnk_09 = b->mUnk_09;
     a->mUnk_3f4.mUnk_0a = b->mUnk_0a;
-    a->mUnk_3f4.mUnk_0c = b->mUnk_0c.mUnk_00[0];
-    a->mUnk_3f4.mUnk_10 = b->mUnk_0c.mUnk_00[1];
-    a->mUnk_3f4.mUnk_14 = b->mUnk_0c.mUnk_00[2];
+    *(Unk020fb90cD *) &a->mUnk_3f4.mUnk_0c = b->mUnk_0c;
     a->mUnk_3f0 = 1;
 }
 

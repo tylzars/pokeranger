@@ -234,7 +234,8 @@ s32 func_020287fc(u32 a, s32 b) {
     return d << 8;
 }
 
-// non-matching: sched: the ldr of the constant before muls and the adds r1, r7, #0 are swapped at +0x58
+// non-matching: sched: adds r1, r7, #0 before the ldr of the constant at +0x58 vs the ldr before the adds; 1 words
+// differ (first +0x58)
 void func_02028780(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e) {
     Vec3 v = *c;
     s32 f = d;

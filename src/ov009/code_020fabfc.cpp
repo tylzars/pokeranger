@@ -62,7 +62,6 @@ UnkStruct_020fb8c4::~UnkStruct_020fb8c4() {}
 
 UnkStruct_020fb8f4::~UnkStruct_020fb8f4() {}
 
-// non-matching: order: the call at +0x8 reaches the base destructor of UnkStruct_0201f360 vs a call to func_020b20cc
 inline UnkStruct_020fb130::~UnkStruct_020fb130() {}
 
 UnkStruct_020fb130::UnkStruct_020fb130() {
@@ -197,8 +196,8 @@ s32 func_ov009_020facec() {
     return 0;
 }
 
-// non-matching: frame, regs, order: push {r4, r5, r6, r7, lr} vs push {r4, r5, r6, lr}; sub sp #12 vs #24; the adds at
-// +0x34: r7 vs no adds; the str at +0x36: r7 vs r1; 34 words differ (first +0x0)
+// non-matching: size, frame: push {r4, r5, r6, r7, lr} vs push {r4, r5, r6, lr}; sub sp #12 vs #24; the adds at
+// +0x32: r7 vs no adds; no stores to sp+16 and sp+12 vs the stores to sp+16 and sp+12; 4 bytes smaller
 UnkStruct_020fb628::UnkStruct_020fb628(s32 a) : mUnk_04(0), mUnk_08(a) {
     func_0208ee58(&mUnk_0c.mUnk_04, 15, 128, 96, 30, 0);
 }

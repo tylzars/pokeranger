@@ -66,23 +66,24 @@ static inline s32 func_020147d4_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: size, frame: the loop body reloads the first Vec3 word and r7 holds the second; the third is spilled at
-// sp+0 (the first and second are spilled at sp+0 and sp+4 and the first is held in r7); 4 bytes smaller, frame 8 bytes
-// smaller
 s32 func_02015c08(Unk02017a30 *a) {
+    enum Unk02015c08A { Unk02015c08A_0 };
     Vec3 v = a->mUnk_04;
     s32 n = a->mUnk_20;
-    s32 i;
-    for (i = 1; i < n; i++) {
+    s32 i = 1;
+    Unk02015c08A v1 = (Unk02015c08A) v.x;
+    Unk02015c08A v2 = (Unk02015c08A) v.y;
+    Unk02015c08A v3 = (Unk02015c08A) v.z;
+    for (; i < n; i++) {
         if (a->mUnk_24[i].mUnk_31 == 0) {
             UnkStruct_02007bc4 *o = func_02017b74(a, i);
             if (o != 0) {
                 Vec3 w;
                 Vec3 q;
                 Vec3 *p;
-                w.x = v.x;
-                w.y = v.y;
-                w.z = v.z;
+                w.x = (s32) v1;
+                w.y = (s32) v2;
+                w.z = (s32) v3;
                 p = o->vfunc_130();
                 q.x = p->x;
                 q.y = p->y;

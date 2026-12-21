@@ -34,8 +34,10 @@ void func_0206e1d4(Unk020655e0B *a, Vec3 *b, s32 c) {
     a->mUnk_324 = MUL_FIXED12_ROUNDED(c, 0x6488);
 }
 
-// non-matching: regs: the add at +0xf4, the smull at +0xf8 and the adds at +0xfc use r3, r3/r1 and r1 where r1, r3/r3
-// and r3 are used (r1 and r3 swapped for these three)
+static inline s32 func_0206df10_inline(s32 t, s32 r) {
+    return MUL_FIXED12_ROUNDED(t, r);
+}
+
 void func_0206df10(Unk020655e0B *a) {
     s32 r;
     s32 d;
@@ -55,7 +57,7 @@ void func_0206df10(Unk020655e0B *a) {
                                    MUL_FIXED12_ROUNDED(a->mUnk_2c8, a->mUnk_2c8));
             d = MUL_FIXED12_ROUNDED(a->mUnk_318.x, a->mUnk_2c8) - MUL_FIXED12_ROUNDED(a->mUnk_318.z, a->mUnk_2c0);
             t = MUL_FIXED12_ROUNDED(a->mUnk_318.x, a->mUnk_2c0) + MUL_FIXED12_ROUNDED(a->mUnk_318.z, a->mUnk_2c8);
-            t = MUL_FIXED12_ROUNDED(t, r);
+            t = func_0206df10_inline(t, r);
             k = 0;
             if (t >= 0) {
                 if (t < 0x1000) {

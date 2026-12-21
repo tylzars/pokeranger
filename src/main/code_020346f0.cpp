@@ -62,7 +62,6 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
     }
 }
 
-// non-matching: regs: the address of the byte and the byte value use swapped registers (r1/r2) at +0x10..+0x20
 void UnkStruct_020346f0::func_02035230(Vec3 *p) {
     if ((mUnk_620 & 3) == 0) {
         u8 c = mUnk_41f;

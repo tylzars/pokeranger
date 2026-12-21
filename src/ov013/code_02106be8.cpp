@@ -73,7 +73,7 @@ UnkStruct_02106cf0::~UnkStruct_02106cf0() {
 
 void UnkStruct_02106cf0::func_ov013_02106c2c() {
     if (mUnk_2e9 != 0) {
-        Vec3 v = *(Vec3 *) vfunc_08();
+        Vec3 v = *vfunc_08();
         if (v.x > mUnk_2d8) {
             v.x -= mUnk_2e0;
             if (v.x <= mUnk_2d8) {
@@ -108,5 +108,5 @@ void UnkStruct_02106cf0::func_ov013_02106be8() {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
-    func_02007484(this, -vfunc_08()[1], 3);
+    func_02007484(this, -vfunc_08()->y, 3);
 }

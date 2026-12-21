@@ -172,8 +172,6 @@ s32 func_020090d0() {
     return 0;
 }
 
-// non-matching: regs: the ldr of mUnk_5f0 at +0x3a4 writes r1, not r2; the mul at +0x3ac writes r2, not r1; the ldrb at
-// +0x3b4 indexes with r2, not r1
 void UnkStruct_02007bc4::func_020090d8() {
     s32 h;
     s32 i;
@@ -278,7 +276,9 @@ void UnkStruct_02007bc4::func_020090d8() {
     } else if (h == 0) {
         func_02009568(this, &e);
     }
-    if (data_020dcd5a[mUnk_5f0].mUnk_00 != 0) {
+    enum Unk020090d8A { Unk020090d8A_0 };
+    Unk020090d8A q = (Unk020090d8A) mUnk_5f0;
+    if (data_020dcd5a[q].mUnk_00 != 0) {
         if (func_02008c90(this, &b, &e) == 0) {
             e.x = b.x;
             e.y = d.y;

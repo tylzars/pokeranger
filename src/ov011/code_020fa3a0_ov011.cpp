@@ -119,15 +119,19 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
     }
 }
 
-// non-matching: regs, sched: the load of mUnk_0c at +0xc uses r4 vs r6; the result of the first call uses r6 vs r4 and
-// the second r2 vs r1; the load of mUnk_00 is at +0x32 vs +0x22; the last five orrs write r6/r3/r7/r0/r1 vs
-// r1/r4/r7/r2/r3; same size
-void UnkStruct_020fada8::func_ov011_020fada8(u32 a, u32 b, u32 c) {
-    u32 w = mUnk_0c;
-    u32 h = func_ov011_020fb024(mUnk_08 - 1) - 2;
-    u32 q = func_ov011_020fb024(mUnk_04 - 1) - 2;
+enum Unk020fada8A {};
+
+static inline void func_ov011_020fada8_inline(Unk020fada8A f, u32 w, u32 q, u32 h, u32 a, u32 b, u32 c) {
     reg_G3_TEXIMAGE_PARAM =
-        (w >> 3) | (mUnk_00 << 26) | 0x40000000 | (q << 20) | (h << 23) | (b << 16) | (c << 18) | (a << 29);
+        (w >> 3) | (f << 26) | 0x40000000 | (q << 20) | (h << 23) | (b << 16) | (c << 18) | (a << 29);
+}
+
+void UnkStruct_020fada8::func_ov011_020fada8(u32 a, u32 b, u32 c) {
+    u32 h, q;
+    u32 w = mUnk_0c;
+    h = func_ov011_020fb024(mUnk_08 - 1) - 2;
+    q = func_ov011_020fb024(mUnk_04 - 1) - 2;
+    func_ov011_020fada8_inline((Unk020fada8A) mUnk_00, w, q, h, a, b, c);
     if (mUnk_10 != -1) {
         u32 s = 0;
         if (mUnk_00 == 2) {
@@ -137,23 +141,20 @@ void UnkStruct_020fada8::func_ov011_020fada8(u32 a, u32 b, u32 c) {
     }
 }
 
-// non-matching: size: 16 bytes larger; the load and shifts of mUnk_04 and mUnk_08 and the division by 192 come before
-// the divisions by 128 and 96 vs after them, and the quotient of the division by 128 is spilled to sp+8 vs sp+4; the
-// packed values use r0/r1/r3 vs r1/r3/r6
 void UnkStruct_020fada8::func_ov011_020facc4(s32 a, s32 b, s32 c) {
-    s32 x = (a - 0x80000) / 128;
-    s32 y = -(b - 0x60000) / 96;
-    u32 u = (u32) (mUnk_04 << 12) >> 8;
-    u32 v = (u32) (mUnk_08 << 12) / 192;
+    s32 t1 = (a - 0x80000) / 128;
+    s32 t2 = -(b - 0x60000) / 96;
+    s32 r4 = (u32) (mUnk_04 << 12) >> 8;
+    s32 r2 = (u32) (mUnk_08 << 12) / 192;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = ((u16) (s16) (y + v) << 16) | (u16) (s16) (x - u);
+    reg_G3_VTX_16 = (u16) (s16) (t1 - r4) | ((u16) (s16) (t2 + r2) << 16);
     reg_G3_VTX_16 = (u16) (s16) c;
-    reg_G3_TEXCOORD = (u16) (s16) (((s32) (mUnk_04 << 20)) >> 16);
-    reg_G3_VTX_XY = (u16) (s16) (x + u) | ((u16) (s16) (y + v) << 16);
-    reg_G3_TEXCOORD = (u16) (s16) (((s32) (mUnk_04 << 20)) >> 16) | ((u16) (s16) (((s32) (mUnk_08 << 20)) >> 16) << 16);
-    reg_G3_VTX_XY = (u16) (s16) (x + u) | ((u16) (s16) (y - v) << 16);
-    reg_G3_TEXCOORD = (u16) (s16) (((s32) (mUnk_08 << 20)) >> 16) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (x - u) | ((u16) (s16) (y - v) << 16);
+    reg_G3_TEXCOORD = (u16) (s16) (mUnk_04 << 4);
+    reg_G3_VTX_XY = (u16) (s16) (t1 + r4) | ((u16) (s16) (t2 + r2) << 16);
+    reg_G3_TEXCOORD = (u16) (s16) (mUnk_04 << 4) | ((u16) (s16) (mUnk_08 << 4) << 16);
+    reg_G3_VTX_XY = (u16) (s16) (t1 + r4) | ((u16) (s16) (t2 - r2) << 16);
+    reg_G3_TEXCOORD = (u16) (s16) (mUnk_08 << 4) << 16;
+    reg_G3_VTX_XY = (u16) (s16) (t1 - r4) | ((u16) (s16) (t2 - r2) << 16);
 }
 
 UnkStruct_020fabdc::UnkStruct_020fabdc() {
@@ -179,8 +180,6 @@ void func_ov011_020fabc4() {
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
-// non-matching: size: 4 bytes larger; the pool holds two words for data_ov011_020fb4c4 with the second use loading the
-// second word vs one word loaded by both uses
 UnkStruct_020fa8b4::UnkStruct_020fa8b4()
     : mUnk_03c(1, "/title/ranger_logo_final_t.dat", 196, 0x66, "/title/ranger_logo_final_p.dat", 0x200),
       mUnk_050(1, "/title/ranger_logo_final_back_t.dat", 181, 0x73, "/title/ranger_logo_final_back_p.dat", 0x200),
@@ -195,10 +194,10 @@ UnkStruct_020fa8b4::UnkStruct_020fa8b4()
     } else {
         mUnk_0bc.func_02029390("/travel/heroine.dat");
     }
-    func_0202a088(&mUnk_0bc, (s32) mUnk_0bc.func_02029380((u8 *) "standObjDesc"), 8, 1);
+    func_0202a088(&mUnk_0bc, (s32) mUnk_0bc.func_02029380(data_ov011_020fb4c4), 8, 1);
     func_02029f5c(&mUnk_0bc, 1);
     mUnk_10c.func_02029390("/travel/spark.dat");
-    func_0202a088(&mUnk_10c, (s32) mUnk_10c.func_02029380((u8 *) "standObjDesc"), 2, 1);
+    func_0202a088(&mUnk_10c, (s32) mUnk_10c.func_02029380(data_ov011_020fb4c4), 2, 1);
     func_02029f5c(&mUnk_10c, 1);
     reg_G3_SWAP_BUFFERS = 2;
     G3X_SetClearColor(0, 31, 0x7fff, 63, 0);

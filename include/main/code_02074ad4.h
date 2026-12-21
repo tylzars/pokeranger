@@ -32,6 +32,9 @@ struct UnkStruct_02074ad4E {
 };
 
 struct Unk02001af4 {
+    Unk02001af4();
+    ~Unk02001af4();
+
     /* 0x0 */ u8 mUnk_00;
     /* 0x1 */ u8 mUnk_01;
     /* 0x2 */ u16 mUnk_02;
@@ -48,12 +51,15 @@ struct Unk02001af4 {
 struct Unk020aef18C;
 
 struct UnkStruct_020f1878 {
+    UnkStruct_020f1878();
+    ~UnkStruct_020f1878();
+
     /* 00 */ Unk02001af4 mUnk_00;
     /* 1c */ Unk02001af4 mUnk_1c;
     /* 38 */ Unk02001af4 mUnk_38;
     /* 54 */ Unk02001af4 mUnk_54;
     /* 70 */ Unk02001af4 mUnk_70[1];
-    /* 8c */ Unk02001af4 mUnk_8c;
+    /* 8c */ Unk02001af4 mUnk_8c[1];
     /* a8 */ s32 mUnk_a8;
     /* ac */ s32 mUnk_ac;
     /* b0 */ u8 mUnk_b0;
@@ -137,8 +143,10 @@ public:
 
 class UnkStruct_02074ad4 : public UnkStruct_0208a3b0, public UnkStruct_0201d69c {
 public:
-    UnkStruct_02074ad4();
+    UnkStruct_02074ad4(s32 *a);
     virtual ~UnkStruct_02074ad4();
+    virtual void vfunc_2();
+    virtual void vfunc_3();
 
     int func_02074ad4(int a, int b);
     int func_02074b44();

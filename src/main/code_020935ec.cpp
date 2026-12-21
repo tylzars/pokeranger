@@ -108,9 +108,20 @@ void func_02094104(Unk02092d04 *a) {
     }
 }
 
-// non-matching: size: the outer counter is in r6 where r8, the element pointer in r7 where r6, the row pointer
-// in r8 where r7; the first search loop keeps its index in r7 where r5, the vector pointer in r4 where r6 and the
-// table pointer in r5 where r4; 4 bytes larger
+static inline void *func_02093ec8_inline(Unk02092d04 *a) {
+    Unk02003260F *d = data_020f44bc;
+    Vec3 *v = a->vfunc_76();
+    s32 i;
+    for (i = 0; i < 4; i++) {
+        if (d->mUnk_6f1c[i] != 0) {
+            if (d->mUnk_6f1c[i]->vfunc_34(v) != 0) {
+                return d->mUnk_6f1c[i];
+            }
+        }
+    }
+    return 0;
+}
+
 void func_02093ec8(Unk02092d04 *a) {
     Unk020935ecB *r9;
     s32 i;
@@ -119,19 +130,7 @@ void func_02093ec8(Unk02092d04 *a) {
     if (a->mUnk_516 != -1) {
         void *s = a->mUnk_2f8;
         if (s == 0) {
-            Unk02003260F *d = data_020f44bc;
-            Vec3 *v = a->vfunc_76();
-            for (i = 0; i < 4; i++) {
-                if (d->mUnk_6f1c[i] != 0) {
-                    if (d->mUnk_6f1c[i]->vfunc_34(v) != 0) {
-                        s = d->mUnk_6f1c[i];
-                        break;
-                    }
-                }
-            }
-            if (i == 4) {
-                s = 0;
-            }
+            s = func_02093ec8_inline(a);
         }
         r9 = func_02095104(s, a->mUnk_516);
     }
@@ -150,10 +149,9 @@ void func_02093ec8(Unk02092d04 *a) {
                     if (c->mUnk_04 != 0 && (u32) c->mUnk_00 > 0x2000000) {
                         s32 n = func_020b2bd4(&data_020f44bc->mUnk_04, c->mUnk_06);
                         Unk020935ecD *e = c->mUnk_00;
-                        for (k = 0; k < c->mUnk_04; k++) {
+                        for (k = 0; k < c->mUnk_04; e++, k++) {
                             if (n > e->mUnk_04) {
                                 n -= e->mUnk_04;
-                                e++;
                             } else {
                                 a->mUnk_5e4[i].mUnk_00 = e->mUnk_00;
                                 a->mUnk_5e4[i].mUnk_02 = e->mUnk_02;
@@ -174,9 +172,10 @@ void func_02093ec8(Unk02092d04 *a) {
                 if (a->mUnk_5e4[i].mUnk_00 != 0) {
                     Unk020f398cC *f = data_020f398c->mUnk_00[a->mUnk_5e4[i].mUnk_00].mUnk_00;
                     if (a->mUnk_2f8 != 0) {
+                        u16 x = f->mUnk_22;
                         u8 *g = a->mUnk_2f8->mUnk_1a38;
                         if (g != 0) {
-                            g[f->mUnk_22] &= 1;
+                            g[x] &= 1;
                         }
                     }
                 }

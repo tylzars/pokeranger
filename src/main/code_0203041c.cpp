@@ -346,8 +346,6 @@ void UnkStruct_020346f0::func_0203097c(Vec3 *p) {
     }
 }
 
-// non-matching: frame, regs, order: the two loads from the 8-byte result at sp+0x14 and sp+0x18 come before the first
-// store to mUnk_610.mUnk_00 instead of one load, one store, one load, one store
 void UnkStruct_020346f0::func_020307ac(Vec3 *p) {
     switch (mUnk_61a) {
         case 0:

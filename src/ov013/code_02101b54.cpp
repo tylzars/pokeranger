@@ -129,8 +129,7 @@ void UnkStruct_021033d4::func_ov013_0210214c() {
     }
 }
 
-// non-matching: regs, order: ldrb from sp #168 through add r1, sp, #152 at +0xfc vs ldr r1, [sp, #168]; 2 bytes larger
-void func_ov013_02101ff8(UnkStruct_021033d4 *a, u32 b, s32 c, s32 d, u8 e) {
+void func_ov013_02101ff8(UnkStruct_021033d4 *a, u32 b, s32 c, s32 d, u32 e) {
     Unk020b4f84 u;
     FSFile f;
     Unk0208fc40 *p;

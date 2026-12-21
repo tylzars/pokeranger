@@ -143,10 +143,10 @@ void UnkStruct_0207e554::vfunc_2() {
     DC_FlushRange(mUnk_6fb8, func_020b4554(&f));
     func_020b5148(&u, mUnk_6fb8, func_020b4554(&f));
     q = func_020b4fb0(&u, data_020eb290);
-    func_0202b6f4(&mUnk_6fec, 0x800);
-    func_0202b688(&mUnk_6fec, OFFSET_PTR(void, this, 0x47b4));
-    func_0202b5c8(&mUnk_6fec, 2, 0x2c00, 32, 0x800);
-    func_0202b708(&mUnk_6fec, (Unk0202ba08B *) q, 2, 0, 0);
+    func_0202b6f4((Unk0202ba08 *) &mUnk_6fec, 0x800);
+    func_0202b688((Unk0202ba08 *) &mUnk_6fec, OFFSET_PTR(void, this, 0x47b4));
+    func_0202b5c8((Unk0202ba08 *) &mUnk_6fec, 2, 0x2c00, 32, 0x800);
+    func_0202b708((Unk0202ba08 *) &mUnk_6fec, (Unk0202ba08B *) q, 2, 0, 0);
     func_020b6714(data_020f5008, 87, 3);
     if (func_0207e270_inline2(&f) != 0) {
         FS_CloseFile(&f);
@@ -188,7 +188,7 @@ void UnkStruct_0207e554::func_v4() {
 }
 
 s32 UnkStruct_0207e554::func_v2() {
-    func_0208e6f4(OFFSET_PTR(UnkStruct_0208e818, this, 0x7168));
+    func_0208e6f4(&mUnk_7168);
     func_0207e20c();
     switch (mUnk_81a9) {
         case 0:
@@ -217,8 +217,6 @@ s32 UnkStruct_0207e554::func_v2() {
     return 10;
 }
 
-// non-matching: regs, sched: call to _ZN11Unk0202c330D1Ev at +0x218 vs call to _ZN11Unk02083c0cD1Ev at +0x238; 5 words
-// differ
 UnkStruct_0207e554::~UnkStruct_0207e554() {
     s32 i;
     func_0207018c(data_020f4724, 1);
@@ -320,30 +318,16 @@ UnkStruct_0207e554::~UnkStruct_0207e554() {
     ((UnkStruct_0201ea2c *) data_020f18c8)->func_0201e7f8(0, 1);
     func_02065b6c((s32) data_020f458c, 16, 2);
     func_02065d68(data_020f458c, 16, 8, 7, 127);
-    OFFSET_PTR(Unk020295fc, this, 0x7f68)->~Unk020295fc();
-    OFFSET_PTR(Unk0202c330, this, 0x703c)->~Unk0202c330();
-    OFFSET_PTR(Unk0202c330, this, 0x7014)->~Unk0202c330();
-    OFFSET_PTR(Unk0202c330, this, 0x6fec)->~Unk0202c330();
-    OFFSET_PTR(Unk0202c330, this, 0x6fc4)->~Unk0202c330();
 }
 
-// non-matching: size: 0x4b4 vs 0x4a0 bytes, 135 words from +0xc; 4 calls to _ZN11Unk0202c330C1Et each behind a cmp/beq
-// and after the stores at +0x6fb4..+0x6fc0 vs 4 plain calls before those stores; 20 bytes larger
-UnkStruct_0207e554::UnkStruct_0207e554(const Unk020737c8D &a) : UnkStruct_02071058(a) {
+UnkStruct_0207e554::UnkStruct_0207e554(const Unk020737c8D &a)
+    : UnkStruct_02071058(a), mUnk_6fb4(0), mUnk_6fb8(0), mUnk_6fbc(0), mUnk_6fc0(0), mUnk_6fc4(0), mUnk_6fec(0),
+      mUnk_7014(0), mUnk_703c(0) {
     Unk020b4f84 u;
     FSFile f;
     u8 *q;
     s32 m = 1;
     s32 i;
-    mUnk_6fb4 = 0;
-    mUnk_6fb8 = 0;
-    mUnk_6fbc = 0;
-    mUnk_6fc0 = 0;
-    ::new (&mUnk_6fc4) Unk0202c330(0);
-    ::new (&mUnk_6fec) Unk0202c330(0);
-    ::new (&mUnk_7014) Unk0202c330(0);
-    ::new (OFFSET_PTR(Unk0202c330, this, 0x703c)) Unk0202c330(0);
-    ::new (OFFSET_PTR(UnkStruct_0208e818, this, 0x7168)) UnkStruct_0208e818();
     mUnk_7fc0 = 0;
     mUnk_7fc4 = 0;
     mUnk_7fc6 = 0;
@@ -409,12 +393,12 @@ UnkStruct_0207e554::UnkStruct_0207e554(const Unk020737c8D &a) : UnkStruct_020710
     func_020789b4();
     func_02078b74();
     func_0201d5e0(*this, 2);
-    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x7168), data_020eaa10[28]);
-    func_02029f10(OFFSET_PTR(Unk020295fc, this, 0x7f68), 24, -31);
-    mUnk_7fb8 = 4;
-    mUnk_7fba = 0;
+    func_0208e818(&mUnk_7168, data_020eaa10[28]);
+    func_02029f10(OFFSET_PTR(Unk020295fc, this, 0x7f68), 24, -32);
+    mUnk_7168.mUnk_0e50 = 4;
+    mUnk_7168.mUnk_0e52 = 0;
     func_02029f5c(OFFSET_PTR(Unk020295fc, this, 0x7f68), 0);
-    mUnk_7fb4 = 3;
+    mUnk_7168.mUnk_0e4c = 3;
     func_0207dae0();
     ((UnkStruct_0201ea2c *) data_020f18c8)->func_0201e7f8(0, 0);
     func_0201a3d8(data_020f18b0, 0x1100000f, 1);

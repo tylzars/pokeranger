@@ -263,8 +263,6 @@ void func_02070c74(Unk020f4724 *a, s32 b) {
     func_0207107c(a, 2);
 }
 
-// non-matching: size: the call that constructs a class object in place (case 27) sets no r1 before the bl (no
-// `adds r1, r5, #0`); 4 bytes smaller
 void func_02070c90(Unk020f4724 *a, s32 b, s32 *c) {
     Unk020f4724B *d;
     switch (b) {
@@ -343,6 +341,12 @@ void func_02070c90(Unk020f4724 *a, s32 b, s32 *c) {
         case 21:
             a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x7d38)) UnkStruct_02084328(c);
             break;
+        case 27:
+            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0xa318)) UnkStruct_02074ad4(c);
+            break;
+        case 28:
+            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x14a4)) UnkStruct_02076100(c);
+            break;
         case 22:
             a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x54f8)) UnkStruct_0206fefc(c);
             break;
@@ -354,12 +358,6 @@ void func_02070c90(Unk020f4724 *a, s32 b, s32 *c) {
             break;
         case 25:
             a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x4814)) UnkStruct_0206ffa8(c);
-            break;
-        case 27:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0xa318)) UnkStruct_02074ad4();
-            break;
-        case 28:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x14a4)) UnkStruct_02076100(c);
             break;
         case 29:
             a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x7650)) UnkStruct_020737c8(*(Unk020737c8D *) c);

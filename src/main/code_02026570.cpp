@@ -7,8 +7,9 @@
 
 #pragma thumb off
 
-// non-matching: size: 16 bytes smaller; the type byte is loaded into r7 and r4 holds the index shifted by 4 with the
-// pointer r0+r4 computed in each case, six zero registers (r3, ip, lr, r6, r8, r9) and r2 = 9 are set before the loop
+// non-matching: size: mov r8, #0 at +0x4 vs mov r5, #0; ldrb r9, [r0, r8, lsl #4] at +0x28 vs ldrb r7, [r0, r5, lsl
+// #4]; add r7, r0, r8, lsl #4 at +0x2c vs lsl r4, r5, #4 and add r7, r0, r4 in each case; strb r6, [r7] vs strb lr,
+// [r0, r4]; 16 bytes smaller (0x2a0 vs 0x2b0); 126 words differ (first +0x4)
 void func_02026ca8(Unk02022808K *a, s32 b) {
     s32 i;
     for (i = 0; i < b; i++) {

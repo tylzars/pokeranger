@@ -15,11 +15,10 @@
 #include "main/code_02097ef0.h"
 #include "main/code_0209a708.h"
 #include "main/code_02085d20.h"
+#include "main/code_02006e80.h"
 
 #pragma thumb on
 
-// non-matching: size: the second argument of the call before the return is built as adds r1, r4, #0, cmp r4, #0, beq,
-// adds r1, #28 (r4 plus 0x1c, skipped when r4 is 0); here it is one add of 0x1c; 4 bytes smaller
 UnkStruct_0209a610 *func_0209accc(u8 a) {
     UnkStruct_020ad118 g;
     UnkStruct_0209a610 *e;
@@ -30,8 +29,8 @@ UnkStruct_0209a610 *func_0209accc(u8 a) {
     data_020f4758 = &data_020df1d8[a];
     e = (UnkStruct_0209a610 *) func_02098a8c((Unk02098a8c *) data_020f4754, a);
     if (e == 0) {
-        e = new UnkStruct_0209a610(1, data_020f4758->mUnk_00, data_020f4758->mUnk_01, data_020f4758->mUnk_02,
-                                   data_020f4758->mUnk_03);
+        e = ::new ((void *) func_020b2118(0x10c)) UnkStruct_0209a610(1, data_020f4758->mUnk_00, data_020f4758->mUnk_01,
+                                                                     data_020f4758->mUnk_02, data_020f4758->mUnk_03);
         func_02099c90(e, data_020f4758->mUnk_04, data_020f4758->mUnk_05);
         p = data_020f4758;
         h = p->mUnk_06;
@@ -52,7 +51,11 @@ UnkStruct_0209a610 *func_0209accc(u8 a) {
         func_0209a350((Unk0209a350 *) e);
         e->func_v0();
     }
-    func_02097f4c((Unk02097f4c *) data_020f474c, &e->mUnk_1c);
+    Unk02097f4c *k = (Unk02097f4c *) e;
+    if (e != 0) {
+        k = &e->mUnk_1c;
+    }
+    func_02097f4c((Unk02097f4c *) data_020f474c, k);
     return e;
 }
 

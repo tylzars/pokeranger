@@ -6,22 +6,25 @@
 #include "main/code_02001184.h"
 
 #pragma thumb off
+#pragma optimize_for_size off
 
-// non-matching: size: the pool word for data_020f5004 is loaded a second time before the call at +0x4c, which here
-// reuses r0; the compare at +0x30 loads into r0, not r1; the early return is a conditional epilogue (addeq / moveq /
-// popeq), not a branch; 12 bytes smaller
-u32 func_020b5d48(Unk020b60f8 *a, s32 b, s32 c, u32 d, Unk020b60f8B *e, s32 f) {
-    Unk020b5d48B *n;
-    func_020b641c((Unk020b63d0 *) a);
-    n = (Unk020b5d48B *) data_020f5004->mUnk_00;
+static inline Unk020b5d48B *func_020b5d48_inline(Unk020b567c *const *l, s32 b) {
+    Unk020b5d48B *n = (Unk020b5d48B *) (*l)->mUnk_00;
     if (n != 0) {
         do {
-            if (n->mUnk_10 == c) {
+            if (n->mUnk_10 == b) {
                 break;
             }
             n = n->mUnk_08;
         } while (n != 0);
     }
+    return n;
+}
+
+u32 func_020b5d48(Unk020b60f8 *a, s32 b, s32 c, u32 d, Unk020b60f8B *e, s32 f) {
+    Unk020b5d48B *n;
+    func_020b641c((Unk020b63d0 *) a);
+    n = func_020b5d48_inline(&data_020f5004, c);
     if (n == 0) {
         n = (Unk020b5d48B *) func_020b589c((Unk020b56d0 *) data_020f5004, d);
         if (n == 0) {

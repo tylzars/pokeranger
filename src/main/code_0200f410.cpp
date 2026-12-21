@@ -5,6 +5,7 @@
 #include "main/code_02059db8.h"
 #include "main/code_02096248.h"
 #include "main/code_0200a0d8.h"
+#include "main/code_02004768.h"
 
 #pragma thumb off
 
@@ -538,8 +539,6 @@ s32 func_02010558(UnkStruct_02007bc4 *a) {
     return a->mUnk_558;
 }
 
-// non-matching: size: the else branch's store to [r4, #860] is after the ldrsb, the first branch's load of [sp, #4] is
-// r1; 4 bytes smaller
 void func_02010564(UnkStruct_02007bc4 *a) {
     if (a->mUnk_2f8 != 0) {
         Unk02040018F q = func_020567c4(&a->mUnk_2f8, a->vfunc_130());
@@ -547,10 +546,11 @@ void func_02010564(UnkStruct_02007bc4 *a) {
         s32 y = q.mUnk_04;
         if (a->mUnk_48c == 1) {
             a->mUnk_35c = x;
-            a->mUnk_360 = y - 20;
+            a->mUnk_360 = *(s32 *) &q.mUnk_04 - 20;
         } else {
+            s32 t = a->mUnk_550->mUnk_09;
             a->mUnk_35c = x;
-            a->mUnk_360 = q.mUnk_04 - a->mUnk_550->mUnk_09;
+            a->mUnk_360 = y - t;
         }
         a->mUnk_364 = a->vfunc_130()->z;
     }
@@ -589,7 +589,7 @@ s32 func_020105f4(UnkStruct_02007bc4 *a, s32 b) {
 }
 
 s32 func_02010700(UnkStruct_02007bc4 *a, s32 b, s32 c) {
-    func_02004058();
+    ((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_v70(b, c);
     return 1;
 }
 

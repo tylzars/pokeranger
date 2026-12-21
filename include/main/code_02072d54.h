@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "main/code_0202ba08.h"
+#include "main/code_0202c330.h"
+#include "main/code_0208cca4.h"
 #include "main/code_02070808.h"
 #include "main/code_02096248.h"
 #include "main/code_020b7ac8.h"
@@ -88,8 +90,8 @@ public:
     virtual void func_v23();
     virtual void func_v24();
     virtual void func_v25();
-    virtual void func_v26();
-    virtual void func_v27();
+    virtual void vfunc_2();
+    virtual void vfunc_3();
 
     /* 0050 */ UnkStruct_020b7ac8 mUnk_0050;
     /* 0060 */ u8 pad_0060[0x4400];
@@ -103,10 +105,10 @@ public:
     /* 748c */ void *mUnk_748c;
     /* 7490 */ void *mUnk_7490;
     /* 7494 */ void *mUnk_7494;
-    /* 7498 */ Unk0202ba08 mUnk_7498;
-    /* 74c0 */ Unk0202ba08 mUnk_74c0;
-    /* 74e8 */ Unk0202ba08 mUnk_74e8;
-    /* 7510 */ Unk0202ba08 mUnk_7510;
+    /* 7498 */ Unk0202c330 mUnk_7498;
+    /* 74c0 */ Unk0202c330 mUnk_74c0;
+    /* 74e8 */ Unk0202c330 mUnk_74e8;
+    /* 7510 */ Unk0202c330 mUnk_7510;
     /* 7538 */ void *mUnk_7538;
     /* 753c */ void *mUnk_753c;
     /* 7540 */ void *mUnk_7540;
@@ -127,12 +129,7 @@ public:
     /* 75a4 */ Unk0208fc40 *mUnk_75a4[2];
     /* 75ac */ Unk020295fc *mUnk_75ac;
     /* 75b0 */ Unk020295fc *mUnk_75b0;
-    /* 75b4 */ void *mUnk_75b4;
-    /* 75b8 */ u8 pad_75b8[0x11];
-    /* 75c9 */ u8 mUnk_75c9;
-    /* 75ca */ u8 pad_75ca[0x2];
-    /* 75cc */ u8 mUnk_75cc;
-    /* 75cd */ u8 pad_75cd[0x1b];
+    /* 75b4 */ UnkStruct_0208d59c mUnk_75b4;
     /* 75e8 */ void *mUnk_75e8;
     /* 75ec */ Unk020737c8B *mUnk_75ec;
     /* 75f0 */ u8 mUnk_75f0[0x50];

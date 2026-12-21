@@ -11,7 +11,18 @@ typedef struct Unk020b6714B {
     /* 14 */ s32 mUnk_14;
 } Unk020b6714B;
 
+struct Unk020b6714;
+extern Unk020b6714 *data_020f5008;
+
 typedef struct Unk020b6714 {
+    Unk020b6714() {
+        mUnk_00 = 0;
+        mUnk_01 = 0;
+        mUnk_04 = 0;
+        mUnk_08 = 0;
+        data_020f5008 = this;
+    }
+
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 pad_02[0x2];

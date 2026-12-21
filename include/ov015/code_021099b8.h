@@ -50,7 +50,7 @@ struct Unk0210a19c {
 };
 
 struct Unk0210a188 {
-    s16 mUnk_00;
+    u16 mUnk_00;
 };
 
 struct Unk0210a188B {

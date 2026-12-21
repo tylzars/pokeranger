@@ -23,5 +23,3 @@ void func_02074308(UnkStruct_02074ad4 *a);
 void func_02074480(UnkStruct_02074ad4 *a);
 void func_020745ec(UnkStruct_02074ad4 *a);
 void func_020746f8(UnkStruct_02074ad4 *a);
-void func_02074948();
-void func_020749a4(UnkStruct_02074ad4 *a);

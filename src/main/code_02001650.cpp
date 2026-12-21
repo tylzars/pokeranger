@@ -23,19 +23,19 @@ u16 func_02001aec(Unk02001af4 *a) {
     return a->mUnk_0c;
 }
 
-void func_02001ad4(Unk02001af4 *a) {
-    a->mUnk_00 = 0;
-    a->mUnk_01 = 0;
-    a->mUnk_02 = 0;
-    a->mUnk_04 = 0;
-    a->mUnk_06 = 0;
-    a->mUnk_08 = 0;
-    a->mUnk_0a = 0;
-    a->mUnk_0c = 0;
-    a->mUnk_10 = 0;
-}
+Unk02001af4::~Unk02001af4() {}
 
-void func_02001ad0(void *a) {}
+Unk02001af4::Unk02001af4() {
+    mUnk_00 = 0;
+    mUnk_01 = 0;
+    mUnk_02 = 0;
+    mUnk_04 = 0;
+    mUnk_06 = 0;
+    mUnk_08 = 0;
+    mUnk_0a = 0;
+    mUnk_0c = 0;
+    mUnk_10 = 0;
+}
 
 void func_02001ab8(Unk02001af4 *a) {
     u16 b[3];
@@ -88,42 +88,28 @@ int func_02001a04(Unk02001af4 *a) {
     return 0;
 }
 
-UnkStruct_020f1878 *func_02001960(UnkStruct_020f1878 *a) {
-    func_02001ad4(&a->mUnk_00);
-    func_02001ad4(&a->mUnk_1c);
-    func_02001ad4(&a->mUnk_38);
-    func_02001ad4(&a->mUnk_54);
-    func_020dab14((u8 *) &a->mUnk_70, 1, 28, (void (*)(void *)) func_02001ad4, func_02001ad0);
-    func_020dab14((u8 *) &a->mUnk_8c, 1, 28, (void (*)(void *)) func_02001ad4, func_02001ad0);
-    a->mUnk_a8 = 60;
-    a->mUnk_ac = 6;
-    a->mUnk_b0 = 0;
-    a->mUnk_b1 = 0;
-    a->mUnk_b8 = 0;
-    a->mUnk_bc = 0;
-    data_020f1878 = a;
-    a->mUnk_b2[0] = 0;
-    a->mUnk_b2[1] = 0;
-    a->mUnk_b2[2] = 0;
-    a->mUnk_bc = (Unk020aef18C *) func_020b20e8(4);
-    return a;
+UnkStruct_020f1878::UnkStruct_020f1878() {
+    mUnk_a8 = 60;
+    mUnk_ac = 6;
+    mUnk_b0 = 0;
+    mUnk_b1 = 0;
+    mUnk_b8 = 0;
+    mUnk_bc = 0;
+    data_020f1878 = this;
+    mUnk_b2[0] = 0;
+    mUnk_b2[1] = 0;
+    mUnk_b2[2] = 0;
+    mUnk_bc = (Unk020aef18C *) func_020b20e8(4);
 }
 
-UnkStruct_020f1878 *func_020018f4(UnkStruct_020f1878 *a) {
+UnkStruct_020f1878::~UnkStruct_020f1878() {
     data_020f1878 = 0;
-    if (a->mUnk_b0 != 0) {
-        func_0200188c(a, 0);
+    if (mUnk_b0 != 0) {
+        func_0200188c(this, 0);
     }
-    if (a->mUnk_bc != 0) {
-        func_020b20b0(a->mUnk_bc);
+    if (mUnk_bc != 0) {
+        func_020b20b0(mUnk_bc);
     }
-    func_020daa10((u8 *) &a->mUnk_8c, 1, 28, func_02001ad0);
-    func_020daa10((u8 *) &a->mUnk_70, 1, 28, func_02001ad0);
-    func_02001ad0(&a->mUnk_54);
-    func_02001ad0(&a->mUnk_38);
-    func_02001ad0(&a->mUnk_1c);
-    func_02001ad0(a);
-    return a;
 }
 
 void func_0200188c(UnkStruct_020f1878 *a, s32 b) {
@@ -188,7 +174,7 @@ void func_02001724(UnkStruct_020f1878 *a, u32 b, u16 *c, u16 *d) {
     if (a->mUnk_b0 != 0) {
         if (b & 4) {
             func_02001a28(&a->mUnk_70[0], a->mUnk_b2);
-            func_02001a28(&a->mUnk_8c, a->mUnk_b2);
+            func_02001a28(&a->mUnk_8c[0], a->mUnk_b2);
         }
         if (b & 2) {
             func_02001a28(&a->mUnk_1c, a->mUnk_b2);
@@ -199,7 +185,7 @@ void func_02001724(UnkStruct_020f1878 *a, u32 b, u16 *c, u16 *d) {
     } else {
         if (b & 4) {
             func_02001a28(&a->mUnk_70[0], d);
-            func_02001a28(&a->mUnk_8c, d);
+            func_02001a28(&a->mUnk_8c[0], d);
         }
         if (b & 2) {
             func_02001a28(&a->mUnk_1c, c);
@@ -224,25 +210,23 @@ void func_020016e0(u32 a, u32 *b, u32 *c) {
     *c = a / 10000 % 10000;
 }
 
-// non-matching: size, frame: 8 bytes smaller; sp adjustment is 32 instead of 40; the two values stored at [sp,#0] and
-// [sp,#12] stay in r5 here, and the stack array and the pair at [sp,#16] sit at [sp,#0] and [sp,#8]
 u32 func_02001650() {
     u32 b;
     u8 a[6];
     u32 c;
     Unk020b2bfc d;
     u32 e[3];
-    u32 i;
     u32 n;
+    u32 i;
     OS_GetMacAddress(a);
     b = func_02001708(a);
-    c = b;
+    c = *(u32 *) &b;
     if (func_020cf2f4(e) != 0) {
         MI_CpuFill8(e, 0, 12);
     }
     c ^= ((e[2] & 0x3f) << 1) | (((e[0] & 0x1f) << 12) | ((e[1] & 0x3f) << 7));
     n = (OS_GetTickLo() & 0x1f) + 2;
-    d.mUnk_00 = c | 1;
+    d.mUnk_00 = *(u32 *) &c | 1;
     d.mUnk_04 = d.mUnk_00;
     for (i = 0; i < n; i++) {
         func_020b2bfc(&d);

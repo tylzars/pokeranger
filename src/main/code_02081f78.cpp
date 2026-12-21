@@ -241,15 +241,15 @@ void UnkStruct_0208339c::func_v29() {
     func_020b20b0(b);
 }
 
-// non-matching: size, frame: in the two branches that index data_020e94d0 and data_020e9560, the load of the word
-// at +0x60dc comes after the load of data_020f398c and its first member, where it comes before them
+enum Unk0208339cA { Unk0208339cA_0 };
+enum Unk0208339cB { Unk0208339cB_0 };
+
 void UnkStruct_0208339c::func_v28() {
     u16 *b = (u16 *) func_020b20e8(200);
     s32 i = func_02083be0(&mUnk_514c, mUnk_60d8);
     u32 *p;
     u16 *t;
     s32 r;
-    s32 k;
     Unk020f4fd0 *g;
     func_02096610(&mUnk_2804, 16, 2, OFFSET_PTR(u32, this, 0x44));
     g = data_020f4fd0;
@@ -273,8 +273,8 @@ void UnkStruct_0208339c::func_v28() {
     if (func_02019218((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0),
                       mUnk_60d8) == 1 &&
         mUnk_0014.mUnk_20 == 0) {
-        k = mUnk_60dc;
-        t = func_02097f74(data_020f474c, 22, data_020e94d0[data_020f398c->mUnk_00[k].mUnk_00->mUnk_02]);
+        Unk0208339cA k1 = (Unk0208339cA) mUnk_60dc;
+        t = func_02097f74(data_020f474c, 22, data_020e94d0[data_020f398c->mUnk_00[(s32) k1].mUnk_00->mUnk_02]);
         func_020965c8(&mUnk_2804, t);
     } else {
         t = func_02097f74(data_020f474c, 22, 0xd40070);
@@ -309,8 +309,8 @@ void UnkStruct_0208339c::func_v28() {
     if (func_02019218((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0),
                       mUnk_60d8) == 1 &&
         mUnk_0014.mUnk_20 == 0) {
-        k = mUnk_60dc;
-        func_02090248(0, b, data_020e9560[data_020f398c->mUnk_00[k].mUnk_00->mUnk_30->mUnk_0c], 1);
+        Unk0208339cB k2 = (Unk0208339cB) mUnk_60dc;
+        func_02090248(0, b, data_020e9560[data_020f398c->mUnk_00[(s32) k2].mUnk_00->mUnk_30->mUnk_0c], 1);
         func_020965c8(&mUnk_2804, b);
     } else {
         t = func_02097f74(data_020f474c, 22, 0xd40070);
@@ -545,9 +545,6 @@ static inline void func_02083114_inline(UnkStruct_0208eebc *p, s32 i, s32 x) {
     }
 }
 
-// non-matching: size: the tested pointer is loaded into r1 and copied to r0 before each of the five calls, where it is
-// loaded into r0; the array base and index use r2 and r1 where they use r1 and r0; the jump table index is in r1, not
-// r0; 28 bytes larger
 void UnkStruct_0208339c::func_v10(s32 a) {
     s32 i;
     switch (a) {

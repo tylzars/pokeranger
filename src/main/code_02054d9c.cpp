@@ -41,7 +41,7 @@ UnkStruct_020555a8::~UnkStruct_020555a8() {
         func_020b20b0(mUnk_dc);
     }
     if (mUnk_0c != 0) {
-        func_0201c970((Unk0201c9c4 *) data_020f18bc, (Unk020b5214B **) mUnk_0c);
+        func_0201c970(data_020f18bc, (Unk020b5214B **) mUnk_0c);
         mUnk_0c = 0;
     }
     Unk020f458c *d = data_020f458c;
@@ -63,7 +63,7 @@ s32 func_020552dc(UnkStruct_020555a8 *a) {
         c = b;
     }
     if (a->mUnk_0c == 0) {
-        a->mUnk_0c = (s32) func_0201c9b8((Unk0201c9c4 *) data_020f18bc, a->mUnk_46, b, 64);
+        a->mUnk_0c = (s32) func_0201c9b8(data_020f18bc, a->mUnk_46, b, 64);
     }
     if (a->mUnk_0c != 0) {
         if (a->mUnk_46 == 2) {
@@ -76,8 +76,9 @@ s32 func_020552dc(UnkStruct_020555a8 *a) {
     return 0;
 }
 
-// non-matching: regs, order: the two halfword loads feeding smulbb use r2, r1 where r1, r0 are used; the s16 array
-// pointer and the inner index in the second branch are lr and ip where ip and lr are used
+// non-matching: regs: the pointer loaded at +0x14c: lr vs ip; the mov at +0x188: ip vs lr; the add at +0x1ac: ip vs lr;
+// the cmp at +0x1b4: ip vs lr; the lsl and add at +0x1bc and +0x1c0: ip vs lr; the ldrsh at +0x198, +0x1c4 and +0x1cc:
+// [lr] vs [ip]
 s32 func_02055080(UnkStruct_020555a8 *a, s32 b) {
     void (*f)(s32, s32, s32);
     s32 m = a->mUnk_46;
@@ -96,14 +97,14 @@ s32 func_02055080(UnkStruct_020555a8 *a, s32 b) {
         return 0;
     }
     q = a->mUnk_10.mUnk_28;
-    n = a->mUnk_84 * a->mUnk_86;
     o = (q * q) << 6;
+    n = a->mUnk_84 * a->mUnk_86;
     p = a->mUnk_4c;
     if (n * o + 64 > p) {
         n = p / o;
     }
     if (a->mUnk_0c == 0) {
-        a->mUnk_0c = (s32) func_0201c9b8((Unk0201c9c4 *) data_020f18bc, m, p, 64);
+        a->mUnk_0c = (s32) func_0201c9b8(data_020f18bc, m, p, 64);
     }
     if (a->mUnk_0c == 0) {
         return 0;
@@ -141,13 +142,13 @@ s32 func_02055080(UnkStruct_020555a8 *a, s32 b) {
                 f(x, y, z);
             }
         }
-        for (i = 0; i < n; i++) {
-            if (((s16 *) a->mUnk_7c)[i] != -1) {
-                if (((s16 *) a->mUnk_78)[i] != ((s16 *) a->mUnk_7c)[i]) {
-                    a->mUnk_80[((s16 *) a->mUnk_78)[i]] = -1;
-                }
-                ((s16 *) a->mUnk_78)[i] = ((s16 *) a->mUnk_7c)[i];
+    }
+    for (i = 0; i < n; i++) {
+        if (((s16 *) a->mUnk_7c)[i] != -1) {
+            if (((s16 *) a->mUnk_78)[i] != ((s16 *) a->mUnk_7c)[i]) {
+                a->mUnk_80[((s16 *) a->mUnk_78)[i]] = -1;
             }
+            ((s16 *) a->mUnk_78)[i] = ((s16 *) a->mUnk_7c)[i];
         }
     }
     return 1;

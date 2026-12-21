@@ -164,9 +164,8 @@ inline s32 func_ov002_02106068_inline(s32 b) {
     return ((Unk02105fa8D *) data_020f18b4->mUnk_144)[k].mUnk_2a;
 }
 
-// non-matching: regs, order: 23 words differ; ldr r2, [r0] and movs r1 at +0x4c vs ldr r1, [r0] and movs r2; movs r2 #1
-// before ldr r1, [r5, #28] at +0xc8 vs ldr r2 before movs r1 #1; movs r2 #60 before ldr r1, [r5, #28] vs ldr r2 before
-// movs r1 #60
+// non-matching: regs: at +0x4c the data_020f18b4 pointer in r2 and the zero ldrsh offset in r1 vs pointer in r1 and
+// zero in r2 (the k = 0 move and the later table base follow); 4 words differ (first +0x4c)
 void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b) {
     a->func_ov002_020fb854(0);
     func_0201665c(&data_020f18ac->mUnk_60dc[a->mUnk_0c]);
@@ -189,8 +188,9 @@ void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b) {
     if (*(s32 *) a->mUnk_00->mUnk_00d0 != 0x1012) {
         func_0204f5b4(a->mUnk_1cC);
     }
-    a->mUnk_1cC->mUnk_1a1c = 1;
-    a->mUnk_1cC->mUnk_1a20 = 60;
+    UnkStruct_02049e1c *p = a->mUnk_1cC;
+    p->mUnk_1a1c = 1;
+    p->mUnk_1a20 = 60;
     func_ov002_02106d04(a, 0);
     func_02047c6c(data_020f44bc, a->mUnk_0c, (Unk02040018E *) a->mUnk_1cC, 0);
     func_ov002_0210727c(a->mUnk_00, a->mUnk_0c, a->mUnk_1c);

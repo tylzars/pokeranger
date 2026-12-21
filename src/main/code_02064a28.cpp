@@ -155,16 +155,16 @@ void func_02064e58(UnkStruct_02064f60 *a) {
     if ((a->mUnk_07 & 2) != 0) {
         return;
     }
-    v = a->func_v4();
+    v = a->vfunc_4();
     a->mUnk_08.mUnk_00 = v->x;
     a->mUnk_08.mUnk_04 = v->y;
     a->mUnk_08.mUnk_08 = v->z;
-    v = a->func_v5();
+    v = a->vfunc_5();
     a->mUnk_08.mUnk_0c = v->x;
     a->mUnk_08.mUnk_10 = v->y;
     a->mUnk_08.mUnk_14 = v->z;
     f = 0;
-    t = a->func_v6();
+    t = a->vfunc_6();
     if (t != a->mUnk_08.mUnk_18) {
         a->mUnk_08.mUnk_18 = t;
         f = 1;

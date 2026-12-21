@@ -268,8 +268,6 @@ void func_0206c440(Unk020655e0B *a, s32 b) {
     }
 }
 
-// non-matching: size: the inner switch table entries for 0 and 1 branch to the end of the function, not to a separate
-// branch placed before the case 2 body; 4 bytes smaller
 void func_0206c2fc(Unk020655e0B *a, s32 b, s32 c) {
     s32 d = 0;
     if (a->mUnk_33c == 1) {
@@ -300,6 +298,7 @@ void func_0206c2fc(Unk020655e0B *a, s32 b, s32 c) {
                 switch (b) {
                     case 0:
                     case 1:
+                        d = 0;
                         break;
                     case 2:
                     case 3:

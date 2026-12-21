@@ -9,11 +9,15 @@
 
 #pragma thumb on
 
-// non-matching: frame: the first store and the last load of the value returned by the first call use sp+12, not sp+0;
-// the three spilled loop values at +0x76, +0x216, +0x2b8 use sp+0, sp+4, sp+8, not sp+4, sp+8, sp+12; 8 words differ
+struct Unk02062ea0A {
+    u32 v;
+    Unk02062ea0A() {}
+    ~Unk02062ea0A() {}
+};
 void func_02062ea0(Unk02063384 *a) {
+    Unk02062ea0A c;
     u32 b = (u32) a;
-    u32 c = func_0200140c((u32 *) data_020f1864, &b);
+    c.v = func_0200140c((u32 *) data_020f1864, &b);
     u32 d;
     u32 i;
     if (a->mUnk_0b0[0] == 0) {
@@ -91,6 +95,6 @@ void func_02062ea0(Unk02063384 *a) {
         func_0202a148(a->mUnk_070, 5);
         func_02029f5c(a->mUnk_070, 1);
     }
-    d = c;
+    d = c.v;
     func_0200140c((u32 *) data_020f1864, &d);
 }

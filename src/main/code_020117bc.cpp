@@ -150,14 +150,19 @@ s32 func_0201194c(UnkStruct_02007bc4 *a) {
     return 1;
 }
 
-// non-matching: frame: the locals at sp+0x24, sp+0x48 and sp+0x60 sit at sp+0x0c, sp+0x60 and sp+0x48 (the first three
-// 12-byte locals are placed in another order); the rest of the code is the same
 s32 func_02011c64(UnkStruct_02007bc4 *a) {
     if (a->mUnk_60a < (a->mUnk_714 >> 12)) {
         s32 f;
         s32 m;
         Vec3 v0;
+        Vec3 v1;
+        Vec3 v2;
         Vec3 v9;
+        Vec3 v10;
+        Vec3 v11;
+        Vec3 v14;
+        Vec3 v13;
+        Vec3 v12;
         v0.x = a->mUnk_724;
         v0.y = a->mUnk_728;
         v0.z = a->mUnk_72c;
@@ -168,10 +173,7 @@ s32 func_02011c64(UnkStruct_02007bc4 *a) {
         if (func_020b126c(&v0) > 0) {
             func_020140ac(a, func_020c1b28(-v0.x, -v0.z));
         }
-        Vec3 v1 = *a->vfunc_130();
-        Vec3 v2;
-        Vec3 v10;
-        Vec3 v11;
+        *(Unk02040480A *) &v1 = *(Unk02040480A *) a->vfunc_130();
         v1.y = 0;
         v2.x = v2.y = v2.z = 0;
         v10.x = a->mUnk_724;
@@ -188,15 +190,13 @@ s32 func_02011c64(UnkStruct_02007bc4 *a) {
         } else {
             s = -data_020df688[(((-f << 16) / 0x6488) & 0xffff) >> 4 << 1];
         }
-        Vec3 v12;
         v12.x = -s;
         v12.y = 0;
         if (f < 0) {
             f = -f;
         }
         v12.z = -data_020df688[((((f << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
-        Vec3 v13 = v12;
-        Vec3 v14;
+        *(Unk02040480A *) &v13 = *(Unk02040480A *) &v12;
         v14 = v13;
         func_020b144c(&a->mUnk_650, &v14);
         func_020b13b4(&a->mUnk_650, m);

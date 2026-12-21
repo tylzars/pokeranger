@@ -6,9 +6,8 @@
 #include "code_020c54f0.h"
 
 #pragma thumb off
+#pragma optimize_for_size off
 
-// non-matching: size: the first branch ends with its own add sp, sp, #4 / pop at +0x74, here a b.n to the shared
-// epilogue; 4 bytes smaller
 void func_020b603c(Unk020b603c *a, Unk020b60f8C *b, s32 c, u32 d) {
     u32 e;
     if ((a->mUnk_00 & 0x20) == 0) {

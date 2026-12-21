@@ -70,19 +70,21 @@ UnkStruct_0205d34c::~UnkStruct_0205d34c() {
     func_020b20b0(mUnk_88);
 }
 
-// non-matching: regs: the pointer loaded from data_020f18b4 is in r0 with the constant 0x1000 and the difference in r1;
-// r0 and r1 are swapped for these three values; 8 words differ
 UnkStruct_0205d34c::UnkStruct_0205d34c(Unk02040018E *a, Unk0205d34cA *b, s32 c) : UnkStruct_0205dbd4(a) {
+    Unk020f18b4 *q;
     s32 i;
     s32 t;
+    s32 v;
     func_v6(1);
-    s32 v = data_020f18b4->mUnk_000;
+    Unk020f18b4 *const r = data_020f18b4;
+    q = r;
+    v = q->mUnk_000;
     if (v >= 0x1000) {
         t = v - 0x1000;
         if (t < 0) {
             t = 0;
         }
-        v = *(u16 *) (data_020f18b4->mUnk_144 + t * 100 + 0x2a);
+        v = *(u16 *) (q->mUnk_144 + t * 100 + 0x2a);
     }
     if (v < 1) {
         func_v6(0);
@@ -99,12 +101,13 @@ UnkStruct_0205d34c::UnkStruct_0205d34c(Unk02040018E *a, Unk0205d34cA *b, s32 c) 
     }
 }
 
-// non-matching: frame: the three 12-byte locals sit at sp+0x28, sp+0x34, sp+0x40 in the order copy, fall-through value,
-// first call value; the order is sp+0x34, sp+0x40, sp+0x28; 13 words differ
 Vec3 UnkStruct_0205d950::func_v10(Vec3 *a) {
     Vec3 v = mUnk_08->mUnk_19ec;
     Vec3 s;
     Vec3 w;
+    Vec3 r;
+    Vec3 p;
+    Vec3 q;
     s32 lo = v.x + 0x24400;
     s32 hi = v.x + 0x32000;
     s32 z0 = v.z + 0x19000;
@@ -123,12 +126,11 @@ Vec3 UnkStruct_0205d950::func_v10(Vec3 *a) {
             } else if (t > 0x1000) {
                 t = 0x1000;
             }
-            Vec3 q;
             q.x = mUnk_3c;
             q.y = mUnk_40;
             q.z = mUnk_44;
             func_020b13b4(&q, mUnk_48);
-            Vec3 r = q;
+            *(Unk02040480A *) &r = *(Unk02040480A *) &q;
             s.x = r.x;
             s.y = r.y;
             s.z = r.z;
@@ -136,7 +138,6 @@ Vec3 UnkStruct_0205d950::func_v10(Vec3 *a) {
             return s;
         }
     }
-    Vec3 p;
     p.x = mUnk_3c;
     p.y = mUnk_40;
     p.z = mUnk_44;
@@ -144,21 +145,15 @@ Vec3 UnkStruct_0205d950::func_v10(Vec3 *a) {
     return p;
 }
 
-// non-matching: size, frame: 0xc bytes larger, frame 0x34 against 0x24; the result of the call at +0x20 is copied word
-// by word to a second 12-byte local and the result of the virtual call at slot 10 to a third before the call at +0x56;
-// the first two results are passed directly instead
 void UnkStruct_0205d950::func_v5() {
     if (mUnk_05 == 0 && mUnk_04 == 0) {
         u8 *g = data_020f44bc->mUnk_6f18;
         if (g != 0) {
             Vec3 t;
-            Vec3 r;
-            Vec3 b;
             s32 m;
             s32 l;
             s32 k;
-            b = func_02053e88(g);
-            r = func_v10(&b);
+            const Vec3 &r = func_v10((Vec3 *) &(const Vec3 &) func_02053e88(g));
             t.x = r.x;
             t.y = r.y;
             t.z = r.z;
@@ -415,9 +410,9 @@ void UnkStruct_0205dbd4::func_v2(Unk0205dbd4A *a) {
     a->mUnk_04 = mUnk_18[0].mUnk_00;
 }
 
-// non-matching: pool, regs, order: the load of the word at +8 of the pointer at +8 comes after the loads of
-// data_020f44bc and its member at +0x6f38, and the multiply by 0x5c has the loaded word in r1 and the constant in r0;
-// the word is loaded first and r0 is multiplied by r1; 5 words differ
+// non-matching: pool, regs, order: the loads of data_020f44bc and its member at +0x6f38 come at +0x8 and the multiply
+// by 0x5c is muls r1, r0 vs the word at +8 of the pointer at +8 loaded first and muls r0, r1; 5 words differ (first
+// +0x8)
 void UnkStruct_0205dbd4::func_v18(s32 a) {
     Unk02003260P *p = &data_020f44bc->mUnk_6f38[mUnk_08->mUnk_08];
     if (p != 0) {
@@ -627,9 +622,6 @@ UnkStruct_0205e2d0::~UnkStruct_0205e2d0() {
     func_020b20b0(mUnk_0c);
 }
 
-// non-matching: size, frame: 0xc bytes smaller, frame 0x14 against 0x2c; the parameters are not spilled to sp+4 and
-// sp+8 and the word at +0x19ec of the first parameter is not copied through a pointer; the 12-byte stores at +0x18 and
-// +0x24 use r0 = element + 0x18 with offsets +4 and +8 elsewhere
 UnkStruct_0205e2d0::UnkStruct_0205e2d0(Unk02040018E *a, Unk0205e2d0B *b, s32 c) {
     s32 i;
     mUnk_04 = a;
@@ -639,26 +631,20 @@ UnkStruct_0205e2d0::UnkStruct_0205e2d0(Unk02040018E *a, Unk0205e2d0B *b, s32 c) 
     mUnk_0c = (Unk0205e2d0A *) func_020b20e8(mUnk_10 * 0x30);
     for (i = 0; i < mUnk_10; i++) {
         Unk0205e2d0B *p;
-        Vec3 v;
-        Vec3 u;
         mUnk_08[i].func_v8(0);
         p = &b[i];
         mUnk_08[i].func_v2(p->mUnk_04);
-        v = a->mUnk_19ec;
+        Vec3 v = a->mUnk_19ec;
         mUnk_0c[i].mUnk_00 = (p->mUnk_00 << 9) + v.x;
-        u = a->mUnk_19ec;
+        Vec3 u = a->mUnk_19ec;
         mUnk_0c[i].mUnk_04 = (p->mUnk_02 << 9) + u.z;
         mUnk_0c[i].mUnk_08 = p->mUnk_08 << 9;
         mUnk_0c[i].mUnk_0c = p->mUnk_0a << 9;
         mUnk_0c[i].mUnk_10 = p->mUnk_0c;
         mUnk_0c[i].mUnk_11 = p->mUnk_0e;
         mUnk_0c[i].mUnk_14 = p->mUnk_04;
-        mUnk_0c[i].mUnk_18.mUnk_00 = p->mUnk_10.mUnk_00.x;
-        mUnk_0c[i].mUnk_18.mUnk_04 = p->mUnk_10.mUnk_00.y;
-        mUnk_0c[i].mUnk_18.mUnk_08 = p->mUnk_10.mUnk_00.z;
-        mUnk_0c[i].mUnk_24.mUnk_00 = p->mUnk_10.mUnk_0c.x;
-        mUnk_0c[i].mUnk_24.mUnk_04 = p->mUnk_10.mUnk_0c.y;
-        mUnk_0c[i].mUnk_24.mUnk_08 = p->mUnk_10.mUnk_0c.z;
+        mUnk_0c[i].mUnk_18 = *(Unk0201c184 *) &p->mUnk_10.mUnk_00;
+        mUnk_0c[i].mUnk_24 = *(Unk0201c184 *) &p->mUnk_10.mUnk_0c;
     }
 }
 

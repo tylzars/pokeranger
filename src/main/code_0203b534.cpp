@@ -154,17 +154,11 @@ int func_0203b740(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-// non-matching: regs, sched: the mask in the ands pair at +0x1c is r3, not r5 (movs r5, #3), and the first operand is
-// r4, not r2; no push of r5 and no sub sp, #4; 4 bytes smaller
+// non-matching: regs: the result in r2 and the masked words in r4/r3/r1 vs the result in r3 and the words in r2/r4 with
+// the mask 3 in r5; 24 words differ
 int func_0203b884(UnkStruct_020346f0 *a, int b) {
     int r = 0;
     switch (a->mUnk_4a0) {
-        case 0:
-            if ((a->mUnk_4b4 & 3) != (a->mUnk_620 & 3)) {
-                return r;
-            }
-            r = func_0203ad64(a, b);
-            break;
         case 1:
             if ((a->mUnk_4b4 & 3) != (a->mUnk_620 & 3)) {
                 return r;
@@ -176,6 +170,12 @@ int func_0203b884(UnkStruct_020346f0 *a, int b) {
                 return r;
             }
             r = func_0203b658(a);
+            break;
+        case 0:
+            if ((a->mUnk_4b4 & 3) != (a->mUnk_620 & 3)) {
+                return r;
+            }
+            r = func_0203ad64(a, b);
             break;
     }
     return r;

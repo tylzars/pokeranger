@@ -70,13 +70,17 @@ s32 func_020b4384(Unk020b4408 *a, void *e, ...) {
     return 9;
 }
 
-// non-matching: frame, order: the data_020f4fdc load into r0 comes before the stack argument stores, which use r1; here
-// the stores use r0 and come first
+enum Unk020b4334A { Unk020b4334A_0 };
+
+static inline s32 func_020b4334_inline(enum Unk020b4334A p, Unk020b4408 *q, void *d, u8 e, u8 f, Unk020b4058 *c) {
+    return func_020b3674((Unk020b4178 *) p, q->mUnk_00, d, e, f, c);
+}
+
 s32 func_020b4334(Unk020b4408 *a, void *d, u8 e, ...) {
     s32 b;
     Unk020b4058 c;
     if (a->mUnk_00 != 0) {
-        b = func_020b3674(data_020f4fdc, a->mUnk_00, d, e, 0, &c);
+        b = func_020b4334_inline((enum Unk020b4334A) data_020f4fdc, a, d, e, 0, &c);
         if (b == 0) {
             a->mUnk_0a = 1;
             a->mUnk_04 = c.mUnk_08;
@@ -87,13 +91,17 @@ s32 func_020b4334(Unk020b4408 *a, void *d, u8 e, ...) {
     return 0;
 }
 
-// non-matching: frame, order: the data_020f4fdc load into r0 comes before the stack argument stores, which use r1; here
-// the stores use r0 and come first
+enum Unk020b42e8A { Unk020b42e8A_0 };
+
+static inline s32 func_020b42e8_inline(enum Unk020b42e8A p, Unk020b4408 *q, void *d, u8 e, u8 f, Unk020b4058 *c) {
+    return func_020b3674((Unk020b4178 *) p, q->mUnk_00, d, e, f, c);
+}
+
 s32 func_020b42e8(Unk020b4408 *a, void *d, ...) {
     s32 b;
     Unk020b4058 c;
     if (a->mUnk_00 != 0) {
-        b = func_020b3674(data_020f4fdc, a->mUnk_00, d, 1, 1, &c);
+        b = func_020b42e8_inline((enum Unk020b42e8A) data_020f4fdc, a, d, 1, 1, &c);
         if (b == 0) {
             a->mUnk_0a = 1;
             a->mUnk_04 = c.mUnk_08;
@@ -127,12 +135,17 @@ s32 func_020b4284(Unk020b4408 *a) {
     return 0;
 }
 
-// non-matching: frame, order: the data_020f4fdc load into r0 comes before the stack argument stores, which use r1; here
-// the stores use r0 and come first
+enum Unk020b4224A { Unk020b4224A_0 };
+
+static inline s32 func_020b4224_inline(enum Unk020b4224A p, const char *b, u32 d, void *c, s32 e, u16 f, u8 g,
+                                       Unk020b4058 *i) {
+    return func_020b31a8((Unk020b4178 *) p, b, d, c, e, f, g, i);
+}
+
 s32 func_020b4224(Unk020b4408 *a, const char *b, void *c, u32 d, s32 e, u16 f, u8 g, ...) {
     s32 h;
     Unk020b4058 i;
-    h = func_020b31a8(data_020f4fdc, b, d, c, e, f, g, &i);
+    h = func_020b4224_inline((enum Unk020b4224A) data_020f4fdc, b, d, c, e, f, g, &i);
     if (h == 0) {
         a->mUnk_00 = func_020b310c(data_020f4fdc, b);
         a->mUnk_0a = 1;
@@ -268,12 +281,14 @@ void func_020b3f44(Unk020b4178 *a, Unk020b3d7c *b, s32 c, ...) {
     func_020b2cc4(data_020f4fd8, d, e, 24);
 }
 
-// non-matching: size, frame: the first parameter is in r5 and the second in r4 with every other local at [sp, #8] and
-// up (sub sp, #92); here the first parameter is read from [sp, #96], the second is in r5 and the local at [sp, #12] is
-// in r4 (sub sp, #84); 16 bytes larger
+struct Unk020b3d7cA {
+    u32 mUnk_00[4];
+    u32 mUnk_10[2];
+};
+
 s32 func_020b3d7c(Unk020b4178 *a, Unk020b3d7c *b, void *c, Unk020b4058 *d, ...) {
     s32 e;
-    Unk020b4058 *f;
+    u32 f;
     u32 g;
     s32 h;
     u32 i;
@@ -290,13 +305,13 @@ s32 func_020b3d7c(Unk020b4178 *a, Unk020b3d7c *b, void *c, Unk020b4058 *d, ...) 
                 return j;
             }
             e = func_020b3f84(a, b, &n, c, i, 1);
-            f = &n;
+            f = (u32) &n;
             if (e != 0) {
                 func_020b3f44(a, b, 1);
             }
         } else if (j != 0) {
             e = func_020b3f84(a, b, &m, c, g, 0);
-            f = &m;
+            f = (u32) &m;
             if (e != 0) {
                 func_020b3f44(a, b, 0);
             }
@@ -305,24 +320,24 @@ s32 func_020b3d7c(Unk020b4178 *a, Unk020b3d7c *b, void *c, Unk020b4058 *d, ...) 
             if (e != 0) {
                 func_020b3f44(a, b, 0);
                 e = func_020b3f84(a, b, &n, c, i, 1);
-                f = &n;
+                f = (u32) &n;
                 if (e != 0) {
                     func_020b3f44(a, b, 1);
                 }
             } else {
-                f = &m;
+                f = (u32) &m;
             }
         } else {
             e = func_020b3f84(a, b, &n, c, i, 1);
             if (e != 0) {
                 func_020b3f44(a, b, 1);
                 e = func_020b3f84(a, b, &m, c, g, 0);
-                f = &m;
+                f = (u32) &m;
                 if (e != 0) {
                     func_020b3f44(a, b, 0);
                 }
             } else {
-                f = &n;
+                f = (u32) &n;
             }
         }
     } else {
@@ -330,16 +345,16 @@ s32 func_020b3d7c(Unk020b4178 *a, Unk020b3d7c *b, void *c, Unk020b4058 *d, ...) 
         if (l != 0) {
             return l;
         }
-        f = &m;
-        e = func_020b3f84(a, b, f, c, k, 0);
+        f = (u32) &m;
+        e = func_020b3f84(a, b, (Unk020b4058 *) f, c, k, 0);
     }
-    if (e != 0) {
-        return e;
+    if (e == 0) {
+        if (d != 0) {
+            *(Unk020b3d7cA *) d = *(Unk020b3d7cA *) f;
+        }
+        return 0;
     }
-    if (d != 0) {
-        *d = *f;
-    }
-    return 0;
+    return e;
 }
 
 void func_020b3d58(void *a, ...) {
@@ -365,8 +380,12 @@ s32 func_020b3d04(Unk020b4178 *a, Unk020b3d7c *b, u8 *c, s32 d, ...) {
     return 0;
 }
 
-// non-matching: frame, order: the data_020f4fd8 load into r0 comes before the stack argument stores, which use r1; here
-// the stores use r0 and come first
+enum Unk020b3c88A { Unk020b3c88A_0 };
+
+static inline void func_020b3c88_inline(enum Unk020b3c88A p, s32 g, void *c, s32 h, Unk020b4178 *a) {
+    func_020b2c1c((Unk020f4fd8 *) p, g, c, h - 64, func_020b3d58, &a->mUnk_40);
+}
+
 void func_020b3c88(Unk020b4178 *a, Unk020b3d7c *b, void *c, s32 d, s32 e, u8 f, ...) {
     s32 g;
     s32 h;
@@ -380,7 +399,7 @@ void func_020b3c88(Unk020b4178 *a, Unk020b3d7c *b, void *c, s32 d, s32 e, u8 f, 
     }
     func_020b3504(a, e, h, c);
     a->mUnk_40.mUnk_10 = 2;
-    func_020b2c1c(data_020f4fd8, g, c, h - 64, func_020b3d58, &a->mUnk_40);
+    func_020b3c88_inline((enum Unk020b3c88A) data_020f4fd8, g, c, h, a);
 }
 
 u32 func_020b3c74(void *a) {

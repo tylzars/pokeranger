@@ -25,20 +25,12 @@
 #include "main/code_02000b88.h"
 #include "main/code_02006e80.h"
 
-// non-matching: size: 0xb2 vs 0x94; bhi.n range check and a jump table of 78 entries vs cmp chain with jump table of 27
-// entries
 void func_ov002_02100110(Unk020fb90c *a) {
     switch (a->mUnk_04) {
         case 14:
         case 15:
         case 16:
         case 17:
-        case 18:
-        case 19:
-        case 20:
-        case 21:
-        case 22:
-        case 23:
         case 24:
         case 25:
         case 26:
@@ -161,16 +153,13 @@ s32 func_ov002_020fff98(Unk020fb90c *a) {
     return 0;
 }
 
-// non-matching: size, frame: 0x170 vs 0x14c; sub sp #420 vs #212; ldmia/stmia loop of 26 iterations at +0x24 vs no loop
 void func_ov002_020ffe4c(Unk020fb90c *a, Vec3 *b, void *c, u8 d) {
-    Unk02092d04E e = data_020f18c8->vfunc_50(b, c);
+    const Unk02092d04E &e = data_020f18c8->vfunc_50(b, c);
     a->mUnk_1ec.mUnk_00 = e.mUnk_00;
     a->mUnk_1ee = e.mUnk_02;
     a->mUnk_1f0 = e.mUnk_04;
     a->mUnk_1f2 = e.mUnk_06;
-    a->mUnk_1f4.x = e.mUnk_08;
-    a->mUnk_1f4.y = e.mUnk_0c;
-    a->mUnk_1f4.z = e.mUnk_10;
+    *(Unk020ffd24A *) &a->mUnk_1f4 = *(Unk020ffd24A *) &e.mUnk_08;
     a->mUnk_200 = e.mUnk_14;
     a->mUnk_204 = e.mUnk_18;
     a->mUnk_208 = e.mUnk_1c;
@@ -201,16 +190,12 @@ void func_ov002_020ffe4c(Unk020fb90c *a, Vec3 *b, void *c, u8 d) {
     a->mUnk_11 = 0;
 }
 
-// non-matching: size: 0x134 vs 0x128; the first strh base register r3 vs r4; loaded values in r4 vs r1; source
-// pointer in r1 vs r3; adds r0, r1 #38 vs adds r0, r3 #38
 void func_ov002_020ffd24(Unk020fb90c *a, Unk02092d04E *b, u8 c) {
     a->mUnk_1ec.mUnk_00 = b->mUnk_00;
     a->mUnk_1ee = b->mUnk_02;
     a->mUnk_1f0 = b->mUnk_04;
     a->mUnk_1f2 = b->mUnk_06;
-    a->mUnk_1f4.x = b->mUnk_08;
-    a->mUnk_1f4.y = b->mUnk_0c;
-    a->mUnk_1f4.z = b->mUnk_10;
+    *(Unk020ffd24A *) &a->mUnk_1f4 = *(Unk020ffd24A *) &b->mUnk_08;
     a->mUnk_200 = b->mUnk_14;
     a->mUnk_204 = b->mUnk_18;
     a->mUnk_208 = b->mUnk_1c;

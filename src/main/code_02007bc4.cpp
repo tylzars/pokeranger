@@ -13,6 +13,8 @@
 #include "main/code_02017af0.h"
 #include "main/code_02017b34.h"
 #include "main/code_020b1218.h"
+#include "main/code_02004768.h"
+#include "main/code_02013eb4.h"
 
 #pragma thumb off
 
@@ -177,9 +179,9 @@ s32 UnkStruct_02007bc4::func_02008364(Vec3 *param_1, s32 param_2, s32 param_3) {
     return 1;
 }
 
-// non-matching: regs: the load of mUnk_5f0 uses ip and the mul result r3, not r3 and ip
 void UnkStruct_02007bc4::func_02008308(s32 param_1) {
-    s32 v = mUnk_5f0;
+    enum Unk02008308A { Unk02008308A_0 };
+    Unk02008308A v = (Unk02008308A) mUnk_5f0;
     if (data_020dcd63[v].mUnk_00 != 0) {
         if (param_1) {
             vfunc_3c(10);
@@ -235,9 +237,9 @@ s32 UnkStruct_02007bc4::func_0200820c(s32 param_1) {
     return 1;
 }
 
-// non-matching: regs: the load of mUnk_5f0 and its two compares use r1, not r0
 void UnkStruct_02007bc4::func_02008194() {
-    s32 v = mUnk_5f0;
+    enum Unk02008194A { Unk02008194A_0 };
+    Unk02008194A v = (Unk02008194A) mUnk_5f0;
     if (v == 30) {
         func_020117f4(this);
         func_0200ff9c(this);
@@ -270,8 +272,8 @@ s32 UnkStruct_02007bc4::func_0200812c(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-// non-matching: regs, order: the load of mUnk_5f0 before each mul uses r1, not r2; the add of 16 before the first
-// indirect call is 1 instruction earlier
+enum Unk02007bc4A { Unk02007bc4A_0 };
+
 void UnkStruct_02007bc4::func_02007bc4(UnkStruct_B *param_1) {
     u8 t = param_1->mUnk_04;
     s32 a;
@@ -317,7 +319,8 @@ void UnkStruct_02007bc4::func_02007bc4(UnkStruct_B *param_1) {
         u8 v1 = param_1->mUnk_06;
         UnkStruct_02007bc4 *v2 = param_1->mUnk_34;
         if (v1 == 1) {
-            if (data_020dcd5f[mUnk_5f0].mUnk_00 == 0) {
+            Unk02007bc4A i = (Unk02007bc4A) mUnk_5f0;
+            if (data_020dcd5f[i].mUnk_00 == 0) {
                 return;
             }
             if (mUnk_418 & 0x80000) {
@@ -326,13 +329,14 @@ void UnkStruct_02007bc4::func_02007bc4(UnkStruct_B *param_1) {
             if (v2->mUnk_418 & 0x80000) {
                 return;
             }
-            data_020f18c8->vfunc_51(mUnk_558, &data_020f18ac->mUnk_60dc[mUnk_558].mUnk_10, v2);
+            Unk02017a30 *y = &data_020f18ac->mUnk_60dc[mUnk_558];
+            data_020f18c8->vfunc_51(mUnk_558, &y->mUnk_10, v2);
             mUnk_61a = 60;
         } else if (v1 == 2) {
-            if (data_020dcd60[mUnk_5f0].mUnk_00 == 0) {
+            Unk02007bc4A i1 = (Unk02007bc4A) mUnk_5f0;
+            if (data_020dcd60[i1].mUnk_00 == 0) {
                 return;
             }
-            a = 0;
             v.z = 0;
             v.y = 0;
             v.x = 0;
@@ -378,7 +382,8 @@ void UnkStruct_02007bc4::func_02007bc4(UnkStruct_B *param_1) {
                 mUnk_615 = 0;
             }
         } else if (v1 == 3) {
-            if (data_020dcd61[mUnk_5f0].mUnk_00 == 0) {
+            Unk02007bc4A i2 = (Unk02007bc4A) mUnk_5f0;
+            if (data_020dcd61[i2].mUnk_00 == 0) {
                 return;
             }
             if (v2 == 0) {
@@ -397,7 +402,8 @@ void UnkStruct_02007bc4::func_02007bc4(UnkStruct_B *param_1) {
             data_020f18c8->vfunc_52(mUnk_558, &c3, v2);
             mUnk_61a = 3;
         } else if (v1 == 4) {
-            if (data_020dcd62[mUnk_5f0].mUnk_00 == 0) {
+            Unk02007bc4A i3 = (Unk02007bc4A) mUnk_5f0;
+            if (data_020dcd62[i3].mUnk_00 == 0) {
                 return;
             }
             if (v2 == 0) {
@@ -434,7 +440,8 @@ void UnkStruct_02007bc4::func_02007bc4(UnkStruct_B *param_1) {
             }
         }
         {
-            if (data_020dcd5f[mUnk_5f0].mUnk_00 != 0) {
+            Unk02007bc4A i4 = (Unk02007bc4A) mUnk_5f0;
+            if (data_020dcd5f[i4].mUnk_00 != 0) {
                 UnkStruct_020f18c8 *g = data_020f18c8;
                 g->vfunc_51(mUnk_558, vfunc_130(), v2);
             }

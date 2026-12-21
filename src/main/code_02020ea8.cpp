@@ -129,8 +129,6 @@ s32 func_020210c0(Unk02022808 *a, s32 b, s32 c) {
     return 48 + b;
 }
 
-// non-matching: regs: the index*12 value is r4 here, r5 there, and the three pointers derived from it are in r6/r5/r4
-// here, r4/r6/r5 there; 14 words
 void func_02020f68(Unk02022808 *a) {
     s32 f = 0;
     s32 i;
@@ -139,9 +137,9 @@ void func_02020f68(Unk02022808 *a) {
     s32 z = 0;
     s32 o = 1;
     s32 m = -1;
-    Unk02026ff0B *p;
     u8 *r;
     u8 *q;
+    Unk02026ff0B *p;
     for (i = 0; i < 10; i++) {
         s32 k = i * 12;
         p = (Unk02026ff0B *) ((u8 *) a + 0x4d30 + k);
@@ -177,16 +175,15 @@ void func_02020f68(Unk02022808 *a) {
     }
 }
 
-// non-matching: regs: the base pointer at +0x4d30 and the index*12 value swap r5/r6; the add of the u8 pointer and the
-// loaded byte offset has its operands in the other order; 7 words
 void func_02020ea8(Unk02022808 *a, UnkStruct_020346f0 *b, s32 c) {
     s32 i;
-    Unk02026ff0B *p = a->mUnk_4d30;
     for (i = 0; i < 10; i++) {
-        Unk02026ff0B *e = &p[i];
+        Unk02026ff0B *e = &a->mUnk_4d30[i];
         if (func_02007818(e) == 0) {
+            enum Unk02020ea8A { Unk02020ea8A_0 };
+            Unk02020ea8A k = (Unk02020ea8A) b->mUnk_4b8->mUnk_02;
             u8 *q = data_020f398c->mUnk_08;
-            s32 n = (q + b->mUnk_4b8->mUnk_02)[20];
+            s32 n = (q + k)[20];
             s32 r = func_0203f27c(b, 1);
             if (n >= 2 && r >= 100) {
                 func_02007830(&e->mUnk_00, (Unk02003260A *) b);

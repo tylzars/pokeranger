@@ -364,15 +364,15 @@ void UnkStruct_02078384::func_02078150(u32 a) {
     mUnk_34 = a;
 }
 
-// non-matching: size: one adds r4, #125 follows the first call to func_0202a148 and r4 is the second operand of every
-// later call to func_02029f10; here the 5 calls each use adds r2, r4, #0 / adds r2, #125; 8 bytes larger
+enum Unk02078154A { Unk02078154A_0 };
+
 void UnkStruct_02078384::func_02078154() {
-    s32 b;
+    Unk02078154A b;
     s32 a;
     a = mUnk_16;
-    b = mUnk_18;
+    b = (Unk02078154A) mUnk_18;
     func_0202a148(mUnk_20[0], mUnk_34 / 600 % 10);
-    b = b + 125;
+    b = (Unk02078154A) (b + 125);
     func_02029f10(mUnk_20[0], a + 166, b);
     func_0202a148(mUnk_20[1], mUnk_34 / 60 % 10);
     func_02029f10(mUnk_20[1], a + 182, b);

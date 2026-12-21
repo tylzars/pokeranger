@@ -294,7 +294,7 @@ void func_ov005_020fd08c(UnkStruct_020fd230 *a, s32 b) {
         if (a->mUnk_2d0[3] != 0) {
             p = new UnkStruct_020fd1fc(a->mUnk_2d0[3]);
             a->mUnk_2b4 = p;
-            func_0200702c(a->mUnk_2b4, (Vec3 *) a->vfunc_08());
+            func_0200702c(a->mUnk_2b4, a->vfunc_08());
         }
     }
 }

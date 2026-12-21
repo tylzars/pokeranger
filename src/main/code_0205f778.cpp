@@ -219,8 +219,9 @@ void func_0205fbfc(Unk0205f778D *a) {
     a->mUnk_10 = 1;
 }
 
-// non-matching: size, frame: 36 bytes smaller (0x26c vs 0x290); the stores of the or of two packed halves at
-// sp+0x24..0x34 and their reloads are missing; 120 words differ
+// non-matching: size, frame: sub sp, #92 vs #116; add r0, sp, #64 at +0x36 vs add r0, sp, #88 and an ldmia and stmia
+// copy to sp+64; the same for the member at sp+76 vs sp+100; no stores of the or of two halves to sp+0x24 to sp+0x34
+// vs the stores and their reloads; 36 bytes smaller (0x26c vs 0x290); 120 words differ (first +0x2)
 void func_0205fc04(Unk0205f778D *a) {
     u8 *g;
     Vec3 v;

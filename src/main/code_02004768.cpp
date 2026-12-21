@@ -34,9 +34,9 @@ void func_02004ed4(UnkStruct_02007bc4 *a, s32 b) {
     }
 }
 
-// non-matching: frame, pool, regs, order: sub sp, #148 where the other has sub sp, #132; the first parameter is held in
-// r5 where r4 is used and the temporaries of the three blend steps are in r4, r6, r7 where r5, r6, r7 are used; the
-// stack slots at +0x18 and +0x1c are laid out differently
+// non-matching: frame, pool, regs, order: sub sp, #148 vs sub sp, #132; the first parameter is held in r5 vs r4; the
+// temporaries of the three blend steps are in r4, r6, r7 vs r5, r6, r7; the stack slots at +0x18 and +0x1c are laid
+// out differently vs swapped in order; 207 words differ (first +0x0)
 void func_02004a24(UnkStruct_02007bc4 *a) {
     Vec3 c;
     Vec3 d;

@@ -7,8 +7,6 @@
 
 #pragma thumb on
 
-// non-matching: frame, regs, order: the load at +0x2b8 goes to r7 and the shifted value to r6, swapped from r6 / r7;
-// the asrs #12 and the add of the stack word come after the first store and the stack words are read after them
 u16 func_0203bb90(UnkStruct_020346f0 *a) {
     u32 b = func_02042db4(a);
     u32 c = a->mUnk_682;
@@ -164,9 +162,10 @@ u16 func_0203bb90(UnkStruct_020346f0 *a) {
                                 d = -d;
                             }
                             f *= data_020df688[((((d << 16) / 0x6488 & 0xffff) >> 4) << 1) + 1];
+                            j += -f >> 12;
                             a->mUnk_688 = h;
                             a->mUnk_68c = i;
-                            a->mUnk_690 = j + (-f >> 12);
+                            a->mUnk_690 = j;
                             return 14;
                         }
                         break;

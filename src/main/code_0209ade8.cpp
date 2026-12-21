@@ -2,14 +2,13 @@
 
 #pragma thumb off
 
-// non-matching: regs: the final orr at +0x34 writes r2, the loaded word at +0x54 is in r1, and the compares at +0x44
-// and +0x58 use those (r1 and r2 in the other order); same size
 s32 func_0209aecc(void) {
     u32 i;
+    u32 c;
     u32 a = func_020d26e0();
     u32 b = ((a & 0xff) << 24) | (((a >> 8) & 0xff) << 16) | (((a >> 16) & 0xff) << 8) | ((a >> 24) & 0xff);
-    for (i = 0; i < data_020edc08[i]; i++) {
-        if (b == data_020edc08[i]) {
+    for (i = 0; i < (c = data_020edc08[i]); i++) {
+        if (b == c) {
             return 1;
         }
     }

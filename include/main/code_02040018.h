@@ -253,6 +253,10 @@ public:
     virtual int vfunc_65(int a);
 };
 
+struct Unk02040480A {
+    /* 00 */ s32 mUnk_00[3];
+};
+
 struct Unk02040018G {
     /* 00 */ u8 mUnk_00[0x478];
     /* 478 */ u16 mUnk_478;

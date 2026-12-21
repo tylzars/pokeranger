@@ -90,9 +90,9 @@ void func_0201ff08(void *a, s32 b) {
     func_0201ff40(a, b, (*(s32 *) ((u8 *) &data_020f1958 + b * 24) << 4) >> 12);
 }
 
-// non-matching: size, frame: `sub sp, #76` with the load from data_020f1958 at +0x18 stride kept in [sp, #28] and
-// the three struct copies at [sp, #72] to [sp, #100] not stored; `sub sp, #108` with that load kept in r4, the sums and
-// or-ed halves stored at [sp, #28] through [sp, #68] and each struct copy stored; 36 bytes smaller
+// non-matching: size, frame: sub sp, #76 vs #108; the load from data_020f1958 at +0x18 stride kept in [sp, #28] vs r4;
+// the three struct copies at [sp, #72] to [sp, #100] without a store vs a store of each struct copy; the sums and or-ed
+// halves without a store vs stored at [sp, #28] through [sp, #68]; size 0x368 vs 0x38c; 141 words differ (first +0x2)
 void func_0201fb7c(void *a, s32 b) {
     Unk0201fb7c s;
     Unk0201fb7c p;

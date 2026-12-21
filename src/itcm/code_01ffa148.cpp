@@ -82,28 +82,29 @@ extern "C" void func_01ffb280(UnkStruct_020346f0 *a) {
     }
 }
 
-// non-matching: size, frame: no sub sp vs sub sp #16; push {r4, r5, r6, r7, r8, lr} vs push {r4, r5, r6, lr}; no ldm
-// and stm vs ldm and stm at +0x30 and +0x34; 40 bytes smaller
+struct Unk01ffb1d4A {
+    s32 mUnk_00[3];
+};
 extern "C" void func_01ffb1d4(UnkStruct_020346f0 *a) {
     Vec3 v;
     s32 b, c;
 
     if ((a->mUnk_418 & 0x10) != 0 && a->mUnk_632 == 0) {
-        v = *a->vfunc_76();
+        *(Unk01ffb1d4A *) &v = *(Unk01ffb1d4A *) a->vfunc_76();
         b = a->mUnk_4b8->mUnk_24->mUnk_04;
         c = a->mUnk_4b8->mUnk_24->mUnk_05;
         if ((u32) func_020415d8(a) >= 2) {
             b = -b;
         }
-        v.x += (b + (a->mUnk_2b2 >> 8)) << 9;
-        v.z += c << 9;
+        b += a->mUnk_2b2 >> 8;
         v.y = 0;
+        v.x += b << 9;
+        v.z += c << 9;
         a->mUnk_520.mUnk_04 = v;
         func_01ffef2c(&a->mUnk_520);
     }
 }
 
-// non-matching: order: str then ldr at +0xe0, +0xe4 vs ldr then str; add then ldr at +0x1b4, +0x1b8 vs ldr then add
 extern "C" void func_01ffaf24(Unk020295fc *a, s32 b) {
     Unk020295fcI *p;
     Unk020295fcL *q;
@@ -161,8 +162,8 @@ extern "C" void func_01ffaf24(Unk020295fc *a, s32 b) {
                     n = 0;
                     buf = w;
                 }
-                n++;
                 for (m = 0; m < 8; m++) {
+                    n++;
                     w[m] = r[e->mUnk_00].mUnk_00[idx];
                     idx += y;
                 }
@@ -394,21 +395,26 @@ extern "C" void func_01ffa804(Unk020295fc *a) {
     }
 }
 
-// non-matching: regs, order: the subs at +0x30..+0x44 and the muls at +0x48, +0x4c, +0xac, +0xb8: r4, fp vs fp, r4; the
-// temporaries at +0x30, +0x34, +0x3c: r4, fp, r4 vs ip, fp, ip; the cmp at +0xf0 and +0x144: r4, fp vs fp, r4; the ldr
-// at +0xf8: r4 vs r5; movne and moveq at +0xdc, +0xe0 vs beq at +0xdc
 extern "C" s32 func_01ffa668(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h) {
-    s32 i, j, l, k, m, n, o, p, q;
+    s32 i;
+    s32 j;
+    s32 l;
+    s32 k;
+    s32 m;
+    s32 n;
+    s32 o;
+    s32 p;
+    s32 q;
 
     i = c - a;
     j = d - b;
     if (i == 0 && j == 0) {
         return 0;
     }
-    m = g - c;
     k = f - b;
-    n = h - d;
     l = e - a;
+    m = g - c;
+    n = h - d;
     o = i * k - j * l;
     p = i * n - j * m;
     p = p < 0 ? -1 : 1;
@@ -427,12 +433,10 @@ extern "C" s32 func_01ffa668(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s3
         p = u * t - v * r;
         p = p < 0 ? -1 : 1;
         o = o < 0 ? -1 : 1;
-        if (o == p) {
-            return 0;
+        if (o != p) {
+            return 1;
         }
-        return 1;
-    }
-    if (j == 0 && k == 0 && n == 0) {
+    } else if (j == 0 && k == 0 && n == 0) {
         if (a < c) {
             o = a;
             p = c;

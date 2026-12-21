@@ -47,18 +47,16 @@ UnkStruct_020fae88::~UnkStruct_020fae88() {
     }
 }
 
-// non-matching: regs, order: the quotient of the division by 100 is held in fp where sp+16 holds it, and the halfword
-// at +2 of the pointer in r4 is spilled to sp+16 where r6 holds it; the loop count, the byte flags and the shifted
-// values take other registers (r7/r6, r8/r9) and the stack store of zero is a register move; same size
 UnkStruct_0201e8d0B *UnkStruct_020fae88::func_v118() {
     Unk02001af4 *r4;
-    u32 r5;
-    s32 r6;
-    s32 r7;
-    u32 r8;
-    bool r9;
+    s32 q;
+    s32 c;
+    s32 h;
+    u32 i;
     s32 w;
     s32 v;
+    u32 r8;
+    bool r9;
     u32 old = mUnk_40;
     u32 cur;
     mUnk_40 = old + 1;
@@ -68,23 +66,23 @@ UnkStruct_0201e8d0B *UnkStruct_020fae88::func_v118() {
     }
     if (mUnk_40 >= 240 && mUnk_40 < 0x1860) {
         r4 = &data_020f1878->mUnk_1c;
-        r7 = MUL_FIXED12_ROUNDED(mUnk_3c + 0x180, func_020c1734((mUnk_40 - 240) << 12, 0x01770000));
-        for (r6 = 100; r6 > 0; r6--) {
-            if (func_020a5a10(data_020f4fb0, r6) != 0) {
+        q = MUL_FIXED12_ROUNDED(mUnk_3c + 0x180, func_020c1734((mUnk_40 - 240) << 12, 0x01770000));
+        for (c = 100; c > 0; c--) {
+            if (func_020a5a10(data_020f4fb0, c) != 0) {
                 break;
             }
         }
-        v = (r6 << 12) / 100;
+        v = (c << 12) / 100;
         r8 = func_02001af4(r4) != 0;
         r9 = func_02001af8(r4) != 0;
-        w = r4->mUnk_04 + (r7 - 192);
-        r6 = r4->mUnk_02;
         if (mUnk_40 > 0x17e8) {
             r8 = 0;
             v = 0;
         }
-        for (r5 = 0; r5 < mUnk_38; r5++) {
-            func_ov008_020fc1e4(&mUnk_34[r5], r6, w, r8, r9, 128, r7 - 96, v);
+        w = r4->mUnk_04 + (q - 192);
+        h = r4->mUnk_02;
+        for (i = 0; i < mUnk_38; i++) {
+            func_ov008_020fc1e4(&mUnk_34[i], h, w, r8, r9, 128, q - 96, v);
         }
     }
     if (mUnk_40 == 0x1a4e) {

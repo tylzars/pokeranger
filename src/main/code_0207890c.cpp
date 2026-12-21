@@ -65,13 +65,14 @@ void UnkStruct_0207e554::func_020789b4() {
     }
 }
 
-// non-matching: regs, sched: the halfword loads at +0x38 and +0x3a are swapped (the load into r1 comes first, then r6)
+enum Unk02078ac0A { Unk02078ac0A_0 };
+
 void UnkStruct_0207e554::func_02078ac0() {
     u16 a = mUnk_7fca[mUnk_81a0 + mUnk_81a4];
     Unk0207e554C v = mUnk_7150.mUnk_04[a];
-    u16 b = v.mUnk_00;
+    Unk02078ac0A g = (Unk02078ac0A) v.mUnk_00;
     u16 c = v.mUnk_02;
-    if (b != 0 && (func_0207a018(a) != 0 || func_02079fbc(a) != 0)) {
+    if (g != 0 && (func_0207a018(a) != 0 || func_02079fbc(a) != 0)) {
         if (c == 213) {
             func_02070318(data_020f4724, mUnk_81ac);
             mUnk_81ac = mUnk_81ac + 1;
@@ -113,9 +114,9 @@ void UnkStruct_0207e554::func_02078b74() {
 void UnkStruct_0207e554::func_02078c98(u8 a) {
     if (mUnk_81a6 == 0) {
         mUnk_81a6 = a;
-        mUnk_7fb4 = 4;
-        mUnk_7fb8 = 4;
-        mUnk_7fba = 0;
+        mUnk_7168.mUnk_0e4c = 4;
+        mUnk_7168.mUnk_0e50 = 4;
+        mUnk_7168.mUnk_0e52 = 0;
         func_02065ccc(data_020f458c, 16);
     }
 }
@@ -148,9 +149,9 @@ void UnkStruct_0207e554::func_02078cdc() {
             func_020789b4();
             func_02078ac0();
             mUnk_81a6 = 2;
-            mUnk_7fb4 = 3;
-            mUnk_7fb8 = 4;
-            mUnk_7fba = 0;
+            mUnk_7168.mUnk_0e4c = 3;
+            mUnk_7168.mUnk_0e50 = 4;
+            mUnk_7168.mUnk_0e52 = 0;
             func_02065c30(data_020f458c, 16);
             break;
         case 2:

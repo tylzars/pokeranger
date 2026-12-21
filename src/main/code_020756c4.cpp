@@ -94,8 +94,8 @@ static inline Unk020f4fd0 *func_020756c4_inline3() {
     return g;
 }
 
-// non-matching: pool, regs, order: the pool load of GXS_LoadOBJ into r4 comes before the load of the +0x20 member chain
-// instead of after it, at the first call of the five; 10 words differ
+// non-matching: pool, regs, order: the pool load of GXS_LoadOBJ into r4 comes before the load of the +0x20 member
+// chain vs after the chain and the add of 0x1280 at the first call of the five; 10 words differ (first +0x120)
 void func_020756c4(UnkStruct_02074ad4 *a) {
     Unk020f4fd0 *g;
     func_02096610(OFFSET_PTR(Unk02096248, a, 0xb04), 12, 2, OFFSET_PTR(u32, a, 0x44));

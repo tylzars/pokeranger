@@ -348,8 +348,6 @@ Unk0205f2c4G *func_020605b8(Unk0205f2c4G *a, UnkStruct_020519cc *b) {
     return a;
 }
 
-// non-matching: frame, pool, regs, order: the loop body address is built from a+0x2c plus the index times 12 and the
-// stores use [r4,#4]; the shifted halves are held in different registers and the spills to sp differ
 void func_020605fc(Unk0205f2c4F *a) {
     s32 k;
     s32 d;
@@ -369,7 +367,6 @@ void func_020605fc(Unk0205f2c4F *a) {
     u32 v3;
     u32 c;
     u32 e;
-    Unk0205f2c4I *z;
 
     if (a->mUnk_04 == 0) {
         return;
@@ -442,9 +439,9 @@ void func_020605fc(Unk0205f2c4F *a) {
         reg_G3_TEXPLTT_BASE = t2 >> 4;
         reg_G3_BEGIN_VTXS = 1;
         for (i = 0; i < 10; i++) {
-            z = &a->mUnk_2c[i];
-            p = (s16) (z->mUnk_00 - 0x3c00 + ((z->mUnk_04 >> 12) << 8));
-            q = z->mUnk_02;
+            Unk0205f2c4F *y = (Unk0205f2c4F *) ((u8 *) a + i * 12);
+            p = (s16) (y->mUnk_2c[0].mUnk_00 - 0x3c00 + ((y->mUnk_2c[0].mUnk_04 >> 12) << 8));
+            q = y->mUnk_2c[0].mUnk_02;
             reg_G3_TEXCOORD = 0x01000000;
             v2 = (u16) q << 16;
             v1 = (u16) p;
@@ -498,20 +495,16 @@ void func_020605fc(Unk0205f2c4F *a) {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: size: 4 bytes larger; the element address is added to a+0x2c first and the members are at +4, +8 and
-// +0, +2 of it; the element base is a plus the index times 12 with members at +0x30, +0x34, +0x2c, +0x2e
 void func_02060960(Unk0205f2c4F *a) {
     s32 i;
-    Unk0205f2c4I *z;
 
     if (a->mUnk_08 != 0) {
         for (i = 0; i < 10; i++) {
-            z = &a->mUnk_2c[i];
-            z->mUnk_04 = z->mUnk_04 + z->mUnk_08;
-            if (z->mUnk_04 >> 12 > 120) {
-                z->mUnk_00 = -0xe80;
-                z->mUnk_02 = func_020b2bb8((Unk020b2bfc *) &a->mUnk_24, 0xc00);
-                z->mUnk_04 = 0;
+            a->mUnk_2c[i].mUnk_04 = a->mUnk_2c[i].mUnk_04 + a->mUnk_2c[i].mUnk_08;
+            if (a->mUnk_2c[i].mUnk_04 >> 12 > 120) {
+                a->mUnk_2c[i].mUnk_00 = -0xe80;
+                a->mUnk_2c[i].mUnk_02 = func_020b2bb8((Unk020b2bfc *) &a->mUnk_24, 0xc00);
+                a->mUnk_2c[i].mUnk_04 = 0;
             }
         }
         a->mUnk_18 = a->mUnk_18 + 0x3000;
@@ -563,11 +556,11 @@ Unk0205f2c4F *func_02060a7c(Unk0205f2c4F *a) {
     return a;
 }
 
-// non-matching: size: 8 bytes larger; the element address is kept as a+0x2c plus a stored product at sp+0; the loop
-// keeps r7 = 0x1000 and r6 = the index times 12 with members at +0x2c..+0x34 of a
+enum Unk02060a94A { Unk02060a94A_0 };
+
 Unk0205f2c4F *func_02060a94(Unk0205f2c4F *a, UnkStruct_020519cc *b) {
     s32 i;
-    Unk0205f2c4I *z;
+    Unk0205f2c4F *z;
 
     a->mUnk_00 = b;
     a->mUnk_24 = 7;
@@ -584,16 +577,18 @@ Unk0205f2c4F *func_02060a94(Unk0205f2c4F *a, UnkStruct_020519cc *b) {
     a->mUnk_10 = data_020df688[0];
     a->mUnk_14 = data_020df688[1];
     for (i = 0; i < 10; i++) {
-        z = &a->mUnk_2c[i];
-        z->mUnk_00 = func_020b2bb8((Unk020b2bfc *) &a->mUnk_24, 0x1680);
-        z->mUnk_02 = func_020b2bb8((Unk020b2bfc *) &a->mUnk_24, 0xc00);
-        z->mUnk_04 = func_020b2bd4((Unk020b2bfc *) &a->mUnk_24, 0x78) << 12;
+        Unk02060a94A k = (Unk02060a94A) (i * 12);
+        s16 h = func_020b2bb8((Unk020b2bfc *) &a->mUnk_24, 0x1680);
+        z = (Unk0205f2c4F *) ((u8 *) a + (s32) k);
+        z->mUnk_2c[0].mUnk_00 = h;
+        z->mUnk_2c[0].mUnk_02 = func_020b2bb8((Unk020b2bfc *) &a->mUnk_24, 0xc00);
+        z->mUnk_2c[0].mUnk_04 = func_020b2bd4((Unk020b2bfc *) &a->mUnk_24, 0x78) << 12;
         if (i < 3) {
-            z->mUnk_08 = 0x1000;
+            z->mUnk_2c[0].mUnk_08 = 0x1000;
         } else if (i < 6) {
-            z->mUnk_08 = 0xaaa;
+            z->mUnk_2c[0].mUnk_08 = 0xaaa;
         } else {
-            z->mUnk_08 = 0x800;
+            z->mUnk_2c[0].mUnk_08 = 0x800;
         }
     }
     return a;
@@ -742,16 +737,18 @@ void func_02060c74(Unk0205f2c4H *a) {
     }
 }
 
-// non-matching: regs: the two adds of mUnk_12 and data_020e7b80 have the operands in the other order (adds r2, r1, r2)
+enum Unk02060df4A { Unk02060df4A_0 };
+
 void func_02060df4(Unk0205f2c4H *a) {
-    s32 t;
+    Unk02060df4A t;
 
     if (a->mUnk_1c != a->mUnk_24) {
-        t = data_020e7b80 + a->mUnk_12;
-        if (t > 0xffff) {
+        t = (Unk02060df4A) data_020e7b80;
+        t = (Unk02060df4A) (s32) (a->mUnk_12 + (s32) t);
+        if ((s32) t > 0xffff) {
             a->mUnk_12 = 0;
         } else {
-            a->mUnk_12 = t;
+            a->mUnk_12 = (s32) t;
         }
         a->mUnk_14 = 0;
     }
@@ -760,12 +757,13 @@ void func_02060df4(Unk0205f2c4H *a) {
             a->mUnk_14--;
         }
     } else {
-        t = data_020e7b80 + a->mUnk_12;
-        if (t > 0xffff) {
+        t = (Unk02060df4A) data_020e7b80;
+        t = (Unk02060df4A) (s32) (a->mUnk_12 + (s32) t);
+        if ((s32) t > 0xffff) {
             a->mUnk_12 = 0;
             a->mUnk_14 = data_020e7b70;
         } else {
-            a->mUnk_12 = t;
+            a->mUnk_12 = (s32) t;
         }
     }
     if (a->mUnk_1c > 0) {
@@ -920,19 +918,21 @@ void func_02061058(Unk02061324B *a) {
     }
 }
 
-// non-matching: regs: the two adds of mUnk_18 and data_020e7b80 have the operands in the other order (adds r2, r1, r2)
+enum Unk0206118cA { Unk0206118cA_0 };
+
 void func_0206118c(Unk02061324B *a) {
-    s32 t;
+    Unk0206118cA t;
     s32 c;
     s32 e;
     s32 f;
 
     if (a->mUnk_14 != a->mUnk_24) {
-        t = data_020e7b80 + a->mUnk_18;
-        if (t > 0xffff) {
+        t = (Unk0206118cA) data_020e7b80;
+        t = (Unk0206118cA) (s32) (a->mUnk_18 + (s32) t);
+        if ((s32) t > 0xffff) {
             a->mUnk_18 = 0;
         } else {
-            a->mUnk_18 = t;
+            a->mUnk_18 = (s32) t;
         }
         a->mUnk_1a = 0;
     }
@@ -941,12 +941,13 @@ void func_0206118c(Unk02061324B *a) {
             a->mUnk_1a--;
         }
     } else {
-        t = data_020e7b80 + a->mUnk_18;
-        if (t > 0xffff) {
+        t = (Unk0206118cA) data_020e7b80;
+        t = (Unk0206118cA) (s32) (a->mUnk_18 + (s32) t);
+        if ((s32) t > 0xffff) {
             a->mUnk_18 = 0;
             a->mUnk_1a = data_020e7b70;
         } else {
-            a->mUnk_18 = t;
+            a->mUnk_18 = (s32) t;
         }
     }
     if (a->mUnk_14 > 0) {

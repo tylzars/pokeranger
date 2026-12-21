@@ -187,16 +187,10 @@ int func_0204399c(UnkStruct_020346f0 *a, Unk02003260A *b) {
     return 1;
 }
 
-// non-matching: frame, regs, order: the loads from the stack at +0x32..+0x36 are batched before the stores at
-// +0x3a..+0x42; sequential load/store pairs are needed
 int func_020438f4(UnkStruct_020346f0 *a, Unk02003260A *b) {
-    Vec3 c;
     if (a->mUnk_618 == 0x4c && a->mUnk_61a == 1) {
         func_02007830((Unk02003260G *) &a->mUnk_608, b);
-        c = func_0205675c(&a->mUnk_2f8, a->vfunc_10());
-        a->mUnk_688 = c.x;
-        a->mUnk_68c = c.y;
-        a->mUnk_690 = c.z;
+        *(Vec3 *) &a->mUnk_688 = func_0205675c(&a->mUnk_2f8, a->vfunc_10());
         a->mUnk_2be = 0;
         if (a->mUnk_4e4 != 0) {
             func_02041724(a, 10);

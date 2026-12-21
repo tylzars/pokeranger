@@ -14,4 +14,3 @@ extern "C" {
 
 Unk020b5504B *func_020b5ba8(Unk020b5504B *a);
 void func_020b5bdc(Unk020b5504B *a);
-Unk020b5504 *func_020b5a58(Unk020b5504 *a);

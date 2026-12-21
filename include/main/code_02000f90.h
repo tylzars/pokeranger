@@ -12,7 +12,17 @@ struct Unk020b0e6cB {
     /* 08 */ s32 mUnk_08;
 };
 
-class UnkStruct_02000f90 {
+class UnkStruct_02000f90;
+extern UnkStruct_02000f90 *data_020f1868;
+
+class Unk02000f90A {
+public:
+    Unk02000f90A() {
+        data_020f1868 = (UnkStruct_02000f90 *) this;
+    }
+};
+
+class UnkStruct_02000f90 : public Unk02000f90A {
 public:
     UnkStruct_02000f90();
     UnkStruct_02000f90(Unk02000b88B *a);

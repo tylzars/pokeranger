@@ -4,7 +4,6 @@
 
 #pragma thumb off
 
-// non-matching: size: the load of mUnk_e200 before the decrement is reused; 4 bytes smaller, one ldr fewer
 void func_02026444(Unk02022808 *a) {
     s32 i;
     if (a->mUnk_e1f8 == 0) {
@@ -12,7 +11,7 @@ void func_02026444(Unk02022808 *a) {
     }
     if (a->mUnk_e200 != 0) {
         if (a->mUnk_e2ac != 0) {
-            a->mUnk_e200--;
+            (*(s32 *) &a->mUnk_e200)--;
         }
     }
     if (a->mUnk_e200 != 0) {

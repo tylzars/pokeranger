@@ -120,8 +120,14 @@ UnkStruct_0201e8d0B *func_ov013_020faff0(UnkStruct_021033d4 *a, s32 b, s32 c) {
     return 0;
 }
 
-// non-matching: size, frame: push {r4, lr} vs push {r4, r5, lr}; sub sp #8 vs #4; the movs #32 at +0x6c: r1 vs r5; the
-// or at +0x7a: r2 vs r3 with a movs r1, #31 before it; 4 bytes smaller
+static inline void func_ov013_020fb2ac_inline(s32 a, BOOL b) {
+    u32 t = (reg_G2_WININ & ~0x3f) | a;
+    if (b) {
+        t |= 0x20;
+    }
+    reg_G2_WININ = t;
+}
+
 UnkStruct_0201e8d0B *func_ov013_020fb2ac(UnkStruct_021033d4 *a, s32 b, s32 c) {
     if (a->mUnk_bc34 != 0) {
         func_ov013_02104b70(a->mUnk_bc34, a->mUnk_bc38, a->mUnk_bd64, a->mUnk_bd66);
@@ -132,7 +138,7 @@ UnkStruct_0201e8d0B *func_ov013_020fb2ac(UnkStruct_021033d4 *a, s32 b, s32 c) {
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 16, 16);
             reg_G2_WIN0H = 0xff;
             reg_G2_WIN0V = 0x20;
-            reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x1f | 0x20;
+            func_ov013_020fb2ac_inline(0x1f, TRUE);
             reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, -8);

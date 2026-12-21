@@ -136,15 +136,13 @@ static inline Vec3 func_0200ded8_inline(s32 c) {
     return e;
 }
 
-// non-matching: size, frame: 8 bytes smaller; the Vec3 returned by the inline math is copied by ldm/stm to +72 and then
-// by three ldr/str to +60; only one ldm/stm copy exists
 void func_0200ded8(Unk02040018E *a, Vec3 *b, s32 c) {
-    Unk0200db4cA t = func_0204fcc8(a, func_02057c68(b));
-    Unk0200db4cA u = t;
+    Unk0200db4cA u = func_0204fcc8(a, func_02057c68(b));
     if (u.mUnk_00 != 0 || u.mUnk_02 != 0) {
         Vec3 p = *b;
+        Vec3 q;
         Vec3 v = func_0200ded8_inline(c);
-        Vec3 q = v;
+        q = v;
         Unk0206a318C r;
         Unk0206a318C s;
         func_020b13b4(&q, -256);

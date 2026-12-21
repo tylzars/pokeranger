@@ -26,8 +26,22 @@
 #include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-// non-matching: size: 24 bytes smaller; one orrs at +0xce vs two orrs; store of the 5th call argument at +0xe2 vs
-// before the argument loads
+static inline void func_ov013_020fbebc_inline(s32 a, BOOL b) {
+    u32 t = (reg_G2_WININ & 0xffffc0ff) | (a << 8);
+    if (b) {
+        t |= 0x2000;
+    }
+    reg_G2_WININ = t;
+}
+
+static inline void func_ov013_020fbebc_inline2(s32 a, BOOL b) {
+    u32 t = (reg_G2_WINOUT & ~0x3f) | a;
+    if (b) {
+        t |= 0x20;
+    }
+    reg_G2_WINOUT = t;
+}
+
 UnkStruct_0201e8d0B *func_ov013_020fbebc(UnkStruct_021033d4 *a, s32 b, s32 c) {
     s32 r;
     func_ov013_02101c38(a, 0x80, 0x6e);
@@ -44,8 +58,8 @@ UnkStruct_0201e8d0B *func_ov013_020fbebc(UnkStruct_021033d4 *a, s32 b, s32 c) {
                     a->mUnk_bd69 = 2;
                     reg_G2_WIN1H = 0x10f0;
                     reg_G2_WIN1V = 0x50c0;
-                    reg_G2_WININ = (reg_G2_WININ & 0xffffc0ff) | 0x1d00 | 0x2000;
-                    reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f | 0x20;
+                    func_ov013_020fbebc_inline(0x1d, TRUE);
+                    func_ov013_020fbebc_inline2(0x1f, TRUE);
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x4000;
                     func_ov013_02101ff8(a, 0xd5003b, 0x80, 0x6e - a->mUnk_bd64, 3);
                     a->mUnk_bd60 = 30;
@@ -92,7 +106,7 @@ UnkStruct_0201e8d0B *func_ov013_020fbebc(UnkStruct_021033d4 *a, s32 b, s32 c) {
                 reg_G2_WIN0H = 0x18e8;
                 reg_G2_WIN0V = 0x548f;
                 reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
-                reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f | 0x20;
+                func_ov013_020fbebc_inline2(0x1f, TRUE);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, -8);
                 func_0208ee58(&a->mUnk_b540, 0x1b, 0x80, 0x7d, 30, 0);

@@ -55,12 +55,11 @@ void func_ov002_020ff76c(s32 a) {
     }
 }
 
-// non-matching: regs, order: first loop multiply by 20 after the loads of data_020f398c and its first member vs before;
-// 6 words differ (first +0xc)
 void Unk020fb90c::func_ov002_020ff7ec() {
     s32 i;
     for (i = 0; i < mUnk_1f2; i++) {
-        s32 v = mUnk_21c[i].mUnk_00;
+        enum Unk020ff7ecB { Unk020ff7ecB_0 };
+        Unk020ff7ecB v = (Unk020ff7ecB) mUnk_21c[i].mUnk_00;
         Unk020f398cC *c = data_020f398c->mUnk_00[v].mUnk_00;
         if (c != 0) {
             Unk020f18ac *d = data_020f18ac;
@@ -87,16 +86,13 @@ void Unk020fb90c::func_ov002_020ff7ec() {
     }
 }
 
-// non-matching: size: 0x78 vs 0x74; zero stored to member 0x1e8 in r1 vs r0; movs r4, #0 after the branch vs
-// reused r4 for the loop start; 23 words differ
 void Unk020fb90c::func_ov002_020ff938() {
     UnkStruct_020fae10 *r4 = mUnk_1e8;
     if (r4 != 0) {
         r4->func_ov002_020fad98();
         func_020b20cc(r4);
-        r4 = 0;
-        mUnk_1e8 = r4;
     }
+    mUnk_1e8 = 0;
     s32 i = 0;
     Unk02003260A *z = 0;
     for (; i < mUnk_1f2; i++) {

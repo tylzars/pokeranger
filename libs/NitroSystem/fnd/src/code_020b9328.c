@@ -233,16 +233,14 @@ s32 func_020b9b34(Unk020ba6f4 *a, u8 **b, s32 c, Unk020ba6f4B *d) {
     return j + 2;
 }
 
-// non-matching: regs, order: the mov at +0x8: r5 vs r4; the strb at +0x64: r6 vs r5; the ldr at +0x84: r7 vs r8; the
-// and at +0xa8: lr vs r3; 83 words differ
 s32 func_020b995c(u8 *a, Unk020ba6f4 *b, s32 c) {
     u8 *n;
+    u32 f;
     u32 g;
+    u32 e;
     u32 *j;
     u32 d;
     u32 h;
-    u32 f;
-    u32 e;
     u32 i;
     s32 k;
     s32 l;
@@ -263,9 +261,11 @@ s32 func_020b995c(u8 *a, Unk020ba6f4 *b, s32 c) {
     n = m - 2;
     j = b->mUnk_00;
     l = b->mUnk_04;
-    e = *j++;
+    e = *j;
+    j = j + 1;
     if (l > 1) {
-        f = *j++;
+        f = *j;
+        j = j + 1;
     } else {
         f = 0;
     }
@@ -304,11 +304,12 @@ s32 func_020b995c(u8 *a, Unk020ba6f4 *b, s32 c) {
         n[0] = d;
         n[-1] = i;
         n -= 2;
-        while (d >= 256) {
-            n[0] = 255;
-            d -= 256;
-            n[-1] = 0;
-            n -= 2;
+        if (d >= 256) {
+            while (d >= 256) {
+                *n-- = 255;
+                *n-- = 0;
+                d -= 256;
+            }
         }
         d = c;
         h += c;
@@ -335,9 +336,9 @@ s32 func_020b995c(u8 *a, Unk020ba6f4 *b, s32 c) {
     k = 2;
     while (n[0] != 0 || n[1] != 0) {
         a[0] = n[0];
+        a[1] = n[1];
         n += 2;
         k += 2;
-        a[1] = n[-1];
         a += 2;
     }
     a[0] = 0;

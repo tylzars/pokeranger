@@ -13,9 +13,10 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: 24 bytes smaller; the constant 0x798 and the data_020df688 address are held in registers
-// across the loop (r8, fp), r4 and r6 swapped; the two-way branch on the low nibble of the byte at +0xc is predicated,
-// not branched; the two smull results are computed back to back
+// non-matching: size: lsleq, strbeq, ldrshne, mulne, asrne and strhne at +0xe8 vs bne, lsl, strb, b, ldrsh,
+// mul, asr and strh at +0xe8; ldr r8, [pc] at +0x114 vs ldr fp, [pc] at +0x114; ldr fp, [pc] at +0x140 holding 0x798
+// vs ldr r0, [pc] at +0x158 inside the loop; r4 and r6 vs r6 and r5 as the loop value and counter; 8 bytes smaller
+// (0x228 vs 0x230); 52 words differ (first +0xcc)
 void func_02068fa4(Unk02068fa4 *p) {
     Unk02068fa4_B *q = &p->mUnk_3c;
     Unk020b2bfc *r = &data_020f44bc->mUnk_04;
@@ -120,9 +121,10 @@ void func_02069260(Unk02068fa4_F *p) {
     }
 }
 
-// non-matching: size, frame: 8 bytes smaller; the counter word at +0x3c is read and written through r9, not sl;
-// the vector subtractions use different registers (r4/r5/r6 swapped) and an extra copy r8 of the pointer at +0x3c is
-// missing; the stores to the stack words at +0x18, +0x20, +0x28 come in another order
+// non-matching: frame, regs, order: ldr r0, [r9] and str r0, [r9] at +0x18 and +0x20 vs add r0, r0, #1 and str r0,
+// [sl, #60]; the six ldr and sub at +0x24 to +0x50 in another order and registers (r1, r2, r4, r5 vs r3, r4, r2, r6);
+// no mov r8, r9 at +0xec vs mov r8, r9; ldr r4, [pc] at +0xf8 vs ldr fp, [pc]; ldr fp, [pc] at +0x110 holding 0x798
+// vs ldr r0, [pc] at +0x12c inside the loop; 70 words differ (first +0x18)
 void func_020693b8(Unk02068fa4_H *p) {
     Unk02068fa4_G *q = (Unk02068fa4_G *) &p->mUnk_3c;
     Unk02068fa4_G *q2;

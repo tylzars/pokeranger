@@ -29,25 +29,24 @@ void func_020b48f4(s32 a, s8 *b, ...) {
     }
 }
 
-Unk020b4780 *func_020b4878(Unk020b4780 *a) {
+Unk020b4780::Unk020b4780() {
     u32 b;
-    a->mUnk_1c = 0;
-    a->mUnk_20 = 0;
-    a->mUnk_24 = 0;
-    data_020f4ff0 = a;
-    a->mUnk_28 = (u32) func_020b0e98(data_020f1870, 0, 0x102);
-    b = 0x40 - (a->mUnk_28 & 0x3f);
-    a->mUnk_2c = a->mUnk_28 + b;
-    a->mUnk_00 = 2;
-    a->mUnk_04 = a->mUnk_2c;
-    a->mUnk_08 = 0x100;
-    a->mUnk_0c = 0x105d;
-    a->mUnk_10 = 1;
-    a->mUnk_14 = func_020b48f4;
-    a->mUnk_18 = a->mUnk_2c;
+    mUnk_1c = 0;
+    mUnk_20 = 0;
+    mUnk_24 = 0;
+    data_020f4ff0 = this;
+    mUnk_28 = (u32) func_020b0e98(data_020f1870, 0, 0x102);
+    b = 0x40 - (mUnk_28 & 0x3f);
+    mUnk_2c = mUnk_28 + b;
+    mUnk_00 = 2;
+    mUnk_04 = mUnk_2c;
+    mUnk_08 = 0x100;
+    mUnk_0c = 0x105d;
+    mUnk_10 = 1;
+    mUnk_14 = func_020b48f4;
+    mUnk_18 = mUnk_2c;
     MIC_Init();
-    func_020b4828(a, 0);
-    return a;
+    func_020b4828(this, 0);
 }
 
 void func_020b4828(Unk020b4780 *a, u8 b, ...) {
@@ -111,13 +110,12 @@ u32 func_020b4760(u32 a, u32 b) {
     return (u32) func_020b0e98(data_020f1870, b, a);
 }
 
-Unk020b4734 *func_020b4734(Unk020b4734 *a, u32 b, ...) {
-    a->mUnk_00 = 0;
-    data_020f4fe8 = a;
+Unk020b4734::Unk020b4734(u32 b, ...) {
+    mUnk_00 = 0;
+    data_020f4fe8 = this;
     if (func_020cbe54() == 0) {
         FS_Init(b);
     }
-    return a;
 }
 
 u32 func_020b46fc(Unk020b46fc *a) {

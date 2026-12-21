@@ -1,4 +1,5 @@
 #include "main/code_02040b80.h"
+#include "main/code_02040018.h"
 #include "main/code_0203f27c.h"
 #include "main/code_020043d8.h"
 #include "main/code_02040d7c.h"
@@ -6,12 +7,11 @@
 
 #pragma thumb on
 
-// non-matching: frame, order: stack: the Vec3 at sp+0 and the Vec3 at sp+12 swap places; the doubling of the byte at +8
-// is lsls r5, r1, #1, not adds r5, r1, r1
 void func_02040b80(Vec3 *o, UnkStruct_020346f0 *a) {
+    Vec3 v;
     Vec3 t;
     func_02040d7c(&t, a);
-    Vec3 v = t;
+    *(Unk02040480A *) &v = *(Unk02040480A *) &t;
     v.z -= a->vfunc_76()->y;
     s32 r;
     if (func_020043d8(a) != 0) {
@@ -19,7 +19,8 @@ void func_02040b80(Vec3 *o, UnkStruct_020346f0 *a) {
     } else {
         r = (func_02040d28(a, &v) + 2) & 3;
     }
-    s32 m = a->mUnk_4b8->mUnk_08 + a->mUnk_4b8->mUnk_08;
+    s32 m = a->mUnk_4b8->mUnk_08;
+    m = m + m;
     switch (r) {
         case 0:
             if ((func_02044ab4(2) & 1) != 0) {
@@ -58,7 +59,7 @@ void func_02040b80(Vec3 *o, UnkStruct_020346f0 *a) {
             }
             break;
     }
-    *o = v;
+    *(Unk02040480A *) o = *(Unk02040480A *) &v;
 }
 
 int func_02040d28(UnkStruct_020346f0 *a, Vec3 *b) {

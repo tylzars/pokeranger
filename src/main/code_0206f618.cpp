@@ -1,5 +1,6 @@
 #include "main/code_0206f618.h"
 #include "main/code_020346f0.h"
+#include "main/code_02040018.h"
 #include "main/code_0206e29c.h"
 #include "main/code_0206e838.h"
 #include "main/code_0206f614.h"
@@ -34,8 +35,6 @@ void func_0206f930(Unk0206f9a0 *a, u8 *b) {
     a->mUnk_28 = (s8) b[1] + ((s8) b[2] << 7);
 }
 
-// non-matching: size, frame: the 12-byte copy of the returned Vec3 is three ldr/str pairs; r7 is not saved; 4 bytes
-// smaller
 void func_0206f840(Unk0206f9a0 *a, Unk020519ccH *b) {
     Unk02003260A *o;
     Unk0206a318B *r;
@@ -47,7 +46,7 @@ void func_0206f840(Unk0206f9a0 *a, Unk020519ccH *b) {
         o = 0;
     }
     if ((a->mUnk_0c & 0x40) != 0 && o != 0) {
-        v = *o->vfunc_130();
+        *(Unk02040480A *) &v = *(Unk02040480A *) o->vfunc_130();
         v1 = &v;
     } else {
         v1 = &a->mUnk_10;
@@ -60,7 +59,7 @@ void func_0206f840(Unk0206f9a0 *a, Unk020519ccH *b) {
     }
     if (r != 0) {
         r->mUnk_3e_7 = 1;
-        if (a->mUnk_2c != 0 && func_0206e848(a->mUnk_28) != 0) {
+        if (a->mUnk_2c != 0 && func_0206e848((u32) (u16) a->mUnk_28) != 0) {
             Unk02066ea4 *t = func_02066ea4(data_020f46b0->mUnk_0000, r->mUnk_10.x);
             s16 s = a->mUnk_2c;
             if (t->mUnk_35 == 5) {

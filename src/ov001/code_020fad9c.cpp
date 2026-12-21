@@ -11,9 +11,6 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: the first modulo of the loaded word at +8 is repeated in the body (an adds r0, r5; ldr r1;
-// blx before each of the two additions of 0x12c, with r5 loaded once before the first compare); here the first
-// remainder in r1 is reused, so the body has one division fewer; 12 bytes smaller
 void func_ov001_020fad9c(Unk020fad9c *a) {
     u32 r6;
     u32 r5;
@@ -35,7 +32,7 @@ void func_ov001_020fad9c(Unk020fad9c *a) {
     if (a->mUnk_0e != 0) {
         r5 = a->mUnk_08;
         if (r5 % 0xc6c > 0x84 && r5 % 0xc6c < 0x12c) {
-            x = r5 % 0xc6c + 0x12c;
+            x = (u32) a->mUnk_08 % 0xc6c + 0x12c;
             y = r6 % 0xc6c + 0x12c;
             x = x * x * x / 0x493e0 / 50;
             y = y * y * y / 0x493e0 / 50;

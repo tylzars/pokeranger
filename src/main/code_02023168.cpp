@@ -59,8 +59,6 @@ void func_02023590(Unk02022808 *a) {
     }
 }
 
-// non-matching: size, frame: the 12-byte member at offset 0x19ec is loaded by field (ldr at +0x34, +0x3c, +0x44) vs
-// ldm/stm into a stack slot; 4 bytes larger
 void func_020232e0(Unk02022808 *a, s32 b, s32 c, s32 d) {
     Vec3 v1;
     Vec3 v;
@@ -71,19 +69,16 @@ void func_020232e0(Unk02022808 *a, s32 b, s32 c, s32 d) {
     s32 i;
     UnkStruct_020f44bc_2 *p = data_020f44bc->mUnk_6f2c;
     if (p != 0) {
-        v = p->mUnk_19ec;
+        *(Unk02040480A *) &v = *(Unk02040480A *) &p->mUnk_19ec;
     } else {
         Vec3 z;
         z.z = 0;
         z.y = 0;
         z.x = 0;
-        __memcpy(&v, &z, 12);
+        *(Unk02040480A *) &v = *(Unk02040480A *) &z;
     }
     func_020b1468(&v1, v.x + ((b + 8) << 9), 0, v.z + ((c + 3) << 9));
     switch (a->mUnk_e1f8) {
-        case 7:
-            func_02024d84(a, &v1);
-            break;
         case 9:
             if (d > 0x100000) {
                 func_0206f048(
@@ -105,6 +100,9 @@ void func_020232e0(Unk02022808 *a, s32 b, s32 c, s32 d) {
             func_0206f048(&t4,
                           func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x8d, 0, &v1, 0, 0, 0xffff, 4, 0, 6));
             func_02023c5c(a, b, c);
+            break;
+        case 7:
+            func_02024d84(a, &v1);
             break;
     }
 }

@@ -130,17 +130,17 @@ void UnkStruct_020fb318::func_v6() {
     s8 b = func_020669c4(this);
     if (a != 0) {
         func_020071f8(this, 0, 0, 3, b, a, 0);
-        func_02007484(this, vfunc_08()[2], 3);
+        func_02007484(this, vfunc_08()->z, 3);
     }
 }
 
 void UnkStruct_020fb318::func_020fb1e4() {
     Vec3 v;
     if (mUnk_2e0 != 0) {
-        s32 *p = vfunc_08();
-        v.x = p[0];
-        v.y = p[1];
-        v.z = p[2];
+        Vec3 *p = vfunc_08();
+        v.x = p->x;
+        v.y = p->y;
+        v.z = p->z;
         if (mUnk_2d4.x > v.x) {
             v.x += (mUnk_2d4.x - v.x) / mUnk_2e0;
         } else if (mUnk_2d4.x < v.x) {
@@ -161,7 +161,7 @@ void UnkStruct_020fb318::func_020fb0c0(s32 b) {
     u16 c;
     mUnk_2e0 = 30;
     t = data_ov007_020fb500[mUnk_2e4];
-    Vec3 v = *(Vec3 *) vfunc_08();
+    Vec3 v = *vfunc_08();
     Vec3 w;
     Vec3 x;
     Vec3 y;

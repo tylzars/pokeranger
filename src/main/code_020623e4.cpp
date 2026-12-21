@@ -60,9 +60,6 @@ void func_020625b0(Unk02062244 *a, u32 b, u32 c, s32 d) {
     func_0202a148(a->mUnk_64, (s32) c % 10 + 1);
 }
 
-// non-matching: regs, sched: from +0x114 the shift lsls r0, r6, #2 comes after the ldrb of the counter byte and the
-// byte is in r1; the shifted index is in r0; the compares and the ldrsb at +0x11e, +0x136, +0x14e and +0x166 use r0 and
-// r1 swapped
 void func_020623e4(Unk02062244 *a, s32 b, s32 c) {
     s32 d;
     s32 e;
@@ -114,10 +111,10 @@ void func_020623e4(Unk02062244 *a, s32 b, s32 c) {
         a->mUnk_14b = 0;
     }
     j = g * 4;
-    h = a->mUnk_14b;
-    if (h >= (data_020e7da8 + 3)[j]) {
+    if (a->mUnk_14b >= (data_020e7da8 + 3)[j]) {
         a->mUnk_14b = 0;
     } else {
+        h = a->mUnk_14b;
         if (h == 0) {
             c = 1;
         } else if (a->mUnk_14b == data_020e7da8[j]) {

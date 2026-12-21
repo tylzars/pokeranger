@@ -194,8 +194,6 @@ UnkStruct_020fc400::UnkStruct_020fc400() : mUnk_15c(0x20000), mUnk_194(0), mUnk_
     data_ov000_02101ec0 = this;
 }
 
-// non-matching: size: the delete of mUnk_194 at +0x56 loads the vtable slot at +4 and calls it (ldr, ldr, blx); here it
-// is one direct call; 4 bytes smaller
 UnkStruct_020fc400::~UnkStruct_020fc400() {
     func_020b1074(1, 0);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
@@ -205,7 +203,9 @@ UnkStruct_020fc400::~UnkStruct_020fc400() {
     func_0201e590(&data_020f18c8->mUnk_08, 2);
     func_0201e584(&data_020f18c8->mUnk_08, 6);
     if (mUnk_194 != 0) {
-        delete mUnk_194;
+        if (mUnk_194 != 0) {
+            mUnk_194->vfunc_1();
+        }
         mUnk_194 = 0;
     }
     func_020644b8(func_02064494());

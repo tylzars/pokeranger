@@ -4,17 +4,15 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-// non-matching: size: the loops hold the head and the walk pointer in r2, r3, ip, lr with r4 saved, where this
-// uses ip, lr, r2, r3 and no r4; 8 bytes larger
 u32 func_020b2380(Unk020b2624 *a) {
-    u32 *t = a->mUnk_00;
     u32 *p = 0;
     u32 *l;
     u32 *q;
+    u32 *t = a->mUnk_00;
     u32 x;
     if (t != 0) {
         do {
-            l = p;
+            l = 0;
             q = t;
             if (t != p) {
                 do {
@@ -97,8 +95,6 @@ u32 *func_020b21f8(Unk020b2624 *a, u32 b, s32 c, u32 d, u8 e, u8 f) {
     return o;
 }
 
-// non-matching: size: the first loop re-reads the word at m inside its body (one extra ldr, 4 bytes); the pointer in
-// the other branch of the first test is held in ip not r3
 void func_020b2148(Unk020b2624 *a, u32 *b) {
     u32 *n = b - 1;
     u32 *m;
@@ -107,7 +103,7 @@ void func_020b2148(Unk020b2624 *a, u32 *b) {
         m = (u32 *) (*n & ~3);
         while ((*m & 1) != 0) {
             n = m;
-            m = (u32 *) (*n & ~3);
+            m = (u32 *) (*(u32 *) n & ~3);
         }
         a->mUnk_00 = n;
         *a->mUnk_00 &= ~3;

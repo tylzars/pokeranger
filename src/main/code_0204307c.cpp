@@ -291,14 +291,15 @@ s32 func_020432e0(UnkStruct_020346f0 *a) {
     return c;
 }
 
-// non-matching: regs, order: the +2 byte load is at +0x20, not +0x1a before the constant 20; the constant 20 is in r0,
-// not r1; the sum before the +0x28 byte load is r0+r5, not r1+r0
+enum Unk02043270A { Unk02043270A_0 };
+
 s32 func_02043270(UnkStruct_020346f0 *a, s32 b) {
     s32 c = 0;
     s32 d = 100;
     s32 e = func_02043364(b);
-    u8 f = a->mUnk_4b8->mUnk_02;
-    b *= 20;
+    Unk02043270A f = (Unk02043270A) a->mUnk_4b8->mUnk_02;
+    Unk02043270A k = (Unk02043270A) (b * 20);
+    b = k;
     u8 *g = data_020f398c->mUnk_08;
     u8 h = (g + f)[b];
     if (h == 0) {

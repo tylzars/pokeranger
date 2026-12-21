@@ -22,9 +22,8 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: sub sp #100 vs #108; the Vec3 locals k, k2, k3 at +80 and up vs +12, +24, +36; the
-// two compares of the byte at +0x2da and +0x5d4: subs r0 #28 with cmp r0 #1 and bhi vs cmp #28 beq cmp #29 bne; 16
-// bytes smaller
+// non-matching: size, frame: 0x7d4 vs 0x7dc; frame sub sp #100 vs #108; the Vec3 locals k, k2, k3 at +68, +80, +92 vs
+// +12, +24, +36; 257 words differ (first +0x1da)
 void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
     Vec3 h;
     Vec3 g;
@@ -142,16 +141,20 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
                 a->mUnk_61c = 30;
             }
             d = a->vfunc_7();
-            if (d == 28 || d == 29) {
-                a->mUnk_61c = 0;
-                a->mUnk_61a = 35;
-                break;
-            }
-            if (a->mUnk_61c != 0) {
-                func_0203fe28(a);
-                a->mUnk_61a = 20;
-            } else {
-                a->mUnk_61a = 30;
+            switch (d) {
+                case 28:
+                case 29:
+                    a->mUnk_61c = 0;
+                    a->mUnk_61a = 35;
+                    break;
+                default:
+                    if (a->mUnk_61c != 0) {
+                        func_0203fe28(a);
+                        a->mUnk_61a = 20;
+                    } else {
+                        a->mUnk_61a = 30;
+                    }
+                    break;
             }
             break;
         case 20: {
@@ -255,10 +258,14 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
                 func_0203fe28(a);
                 a->mUnk_660 = 1;
                 d = a->vfunc_7();
-                if (d == 28 || d == 29) {
-                    a->mUnk_61a = 53;
-                } else {
-                    a->mUnk_61a = 52;
+                switch (d) {
+                    case 28:
+                    case 29:
+                        a->mUnk_61a = 53;
+                        break;
+                    default:
+                        a->mUnk_61a = 52;
+                        break;
                 }
             }
             break;

@@ -14,7 +14,7 @@ s32 func_02001434(Unk020011fc *a);
 s32 func_02001464(Unk020011fc *a);
 void func_02001494(Unk020011fc *a);
 void func_020014bc();
-s32 func_020014c0();
+s32 func_020014c0(Unk020011fc *a);
 Unk020011fc *func_02001568(Unk020011fc *a);
 
 extern UnkStruct_020b28d8 *data_020f1874;

@@ -3,11 +3,11 @@
 #pragma thumb on
 
 #pragma optimization_level 0
+
 static inline s32 func_020b187c_inline(s32 a, s32 b) {
     return MUL_FIXED12_ROUNDED(a, b);
 }
 
-#pragma optimization_level 0
 void func_020b1dd8(Vec3 *a, Unk0205ed84B *b, s32 c) {
     s32 t3;
     s32 u;
@@ -44,7 +44,6 @@ void func_020b1dd8(Vec3 *a, Unk0205ed84B *b, s32 c) {
             (func_020b187c_inline(b[0].mUnk_08, k0) + func_020b187c_inline(b[1].mUnk_08, k1)));
 }
 
-#pragma optimization_level 0
 void func_020b1b08(Vec3 *a, Unk0205ed84B *b, s32 c) {
     s32 k0;
     s32 k1;

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "touch_panel_sampling.h"
+#include "main/code_02001418.h"
 
 struct Unk020b27dc {
     /* 00 */ u8 pad_00[4];
@@ -28,7 +29,14 @@ s32 func_020b2950(Unk020f1874B *a);
 void func_020b2964(Unk020f1874B *a);
 Unk020f1874B *func_020b2aec(Unk020f1874B *a, u32 b, ...);
 
-class UnkStruct_020b28d8 {
+class Unk020b28d8A {
+public:
+    Unk020b28d8A() {
+        data_020f1874 = (UnkStruct_020b28d8 *) this;
+    }
+};
+
+class UnkStruct_020b28d8 : public Unk020b28d8A {
 public:
     UnkStruct_020b28d8();
     virtual void func_v0();

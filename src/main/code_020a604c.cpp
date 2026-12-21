@@ -178,8 +178,8 @@ void func_020a6364(UnkStruct_020a7828 *a) {
         UnkStruct_02053f40 *p = (UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18;
         if (p != 0) {
             if (p->func_02053b5c((UnkStruct_020519cc *) a->mUnk_318) != 0) {
-                s32 *t = a->mUnk_01c.vfunc_08();
-                func_02007484(&a->mUnk_01c, t[2], 3);
+                Vec3 *t = a->mUnk_01c.vfunc_08();
+                func_02007484(&a->mUnk_01c, t->z, 3);
                 p->func_02053b44();
             }
         }
@@ -265,8 +265,6 @@ s32 func_020a63b8(UnkStruct_020a7828 *a) {
     return 1;
 }
 
-// non-matching: regs: at each of the four stores to +0x54 and +0x55 of the data_020f1878 object, the loaded pointer
-// is in r2 and the pointer plus 0x54 in r1 where r1 and r2 (the store at +1 goes through r1, the load through r2)
 u8 func_020a6594(UnkStruct_020a7828 *a) {
     u8 r = 0;
     switch (a->mUnk_333) {
@@ -289,8 +287,8 @@ u8 func_020a6594(UnkStruct_020a7828 *a) {
                 UnkStruct_020f1878 *s = data_020f1878;
                 Unk02001af4 *q = &s->mUnk_54;
                 r = 0;
-                s->mUnk_54.mUnk_00 = r;
-                q->mUnk_01 = s->mUnk_54.mUnk_00;
+                q->mUnk_00 = r;
+                q->mUnk_01 = q->mUnk_00;
                 a->mUnk_333 = r;
                 break;
             }
@@ -318,8 +316,8 @@ u8 func_020a6594(UnkStruct_020a7828 *a) {
                 s = data_020f1878;
                 q = &s->mUnk_54;
                 r = 0;
-                s->mUnk_54.mUnk_00 = r;
-                q->mUnk_01 = s->mUnk_54.mUnk_00;
+                q->mUnk_00 = r;
+                q->mUnk_01 = q->mUnk_00;
                 a->mUnk_333 = r;
                 break;
             } else {
@@ -350,8 +348,8 @@ u8 func_020a6594(UnkStruct_020a7828 *a) {
         case 11: {
             UnkStruct_020f1878 *s = data_020f1878;
             Unk02001af4 *q = &s->mUnk_54;
-            s->mUnk_54.mUnk_00 = r;
-            q->mUnk_01 = s->mUnk_54.mUnk_00;
+            q->mUnk_00 = r;
+            q->mUnk_01 = q->mUnk_00;
             a->mUnk_2f1 = 1;
             r = 2;
             break;
@@ -363,8 +361,8 @@ u8 func_020a6594(UnkStruct_020a7828 *a) {
                 func_0201ff94(data_020f18c8, 127);
                 s = data_020f1878;
                 q = &s->mUnk_54;
-                s->mUnk_54.mUnk_00 = 0;
-                q->mUnk_01 = s->mUnk_54.mUnk_00;
+                q->mUnk_00 = 0;
+                q->mUnk_01 = q->mUnk_00;
                 a->mUnk_333 = 0;
             }
             r = 2;

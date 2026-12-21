@@ -92,8 +92,6 @@ void func_0208eb20(UnkStruct_0208eebc *a, s32 b) {
     }
 }
 
-// non-matching: sched: before the calls at +0x8c, +0xb0, +0x112 and +0x124 the byte loads of the arguments come after
-// the cmp r0, #0 / beq.n, not before; 15 words differ
 void func_0208ec74(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, s32 f) {
     s32 g;
     s32 h;
@@ -130,15 +128,18 @@ void func_0208ec74(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, s32 f) {
                 if (a->mUnk_48[m] != 0) {
                     a->mUnk_48[m]->mUnk_c98 = b;
                 }
+                u8 p = o->mUnk_04[g];
                 if (a->mUnk_48[m] != 0) {
-                    func_0208f7e8((Unk0208f7e8 *) a->mUnk_48[m], o->mUnk_04[g]);
+                    func_0208f7e8((Unk0208f7e8 *) a->mUnk_48[m], p);
                 }
                 if (e != 0) {
                     if (a->mUnk_48[m] != 0) {
                         func_0208fbcc(a->mUnk_48[m], c, d);
                     }
+                    u8 r = *(o->mUnk_00 + g * 2 + 1);
+                    u8 q = o->mUnk_00[g * 2];
                     if (a->mUnk_48[m] != 0) {
-                        func_0208f600(a->mUnk_48[m], o->mUnk_00[g * 2], *(o->mUnk_00 + g * 2 + 1));
+                        func_0208f600(a->mUnk_48[m], q, r);
                     }
                     if (a->mUnk_48[m] != 0) {
                         func_0208f848((Unk0208f830 *) a->mUnk_48[m], 1);
@@ -157,11 +158,15 @@ void func_0208ec74(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, s32 f) {
                     }
                 } else {
                     t = g * 2;
+                    u8 r2 = *(o->mUnk_00 + t + 1);
+                    u8 q2 = o->mUnk_00[t];
                     if (a->mUnk_48[m] != 0) {
-                        func_0208fbcc(a->mUnk_48[m], o->mUnk_00[t], *(o->mUnk_00 + t + 1));
+                        func_0208fbcc(a->mUnk_48[m], q2, r2);
                     }
+                    u8 r3 = *(o->mUnk_00 + t + 1);
+                    u8 q3 = o->mUnk_00[t];
                     if (a->mUnk_48[m] != 0) {
-                        func_0208f600(a->mUnk_48[m], o->mUnk_00[t], *(o->mUnk_00 + t + 1));
+                        func_0208f600(a->mUnk_48[m], q3, r3);
                     }
                     if (a->mUnk_48[m] != 0) {
                         func_0208f848((Unk0208f830 *) a->mUnk_48[m], k);

@@ -251,28 +251,27 @@ void func_02097598(UnkStruct_020979b0 *a) {
     }
 }
 
-// non-matching: regs, sched: from +0x48 the u16 sum is in r4 and the loop counter in r5, not r5 and r4; the counter of
-// the second loop is set after the two sums at +3 and +5, not before; 14 words differ
 void UnkStruct_020979b0::func_v2() {
     if (mUnk_020 != 0) {
         u16 e = mUnk_a5c + (mUnk_a5a << 12);
         s32 w = mUnk_013 - 1;
         s32 h = (mUnk_014 - 1) * mUnk_013;
-        s32 i;
         mUnk_024[0] = e;
         mUnk_024[w] = e + 2;
         mUnk_024[h] = e + 6;
         mUnk_024[h + w] = e + 8;
         u16 f = e + 7;
+        s32 i;
         for (i = 1; i < w; i++) {
             mUnk_024[i] = e + 1;
             mUnk_024[h + i] = f;
         }
-        u16 g = e + 3;
-        u16 k = e + 5;
-        for (i = 1; i < mUnk_014 - 1; i++) {
-            mUnk_024[i * mUnk_013] = g;
-            mUnk_024[w + i * mUnk_013] = k;
+        s32 j = 1;
+        s32 g = e + 3;
+        s32 k = e + 5;
+        for (; j < mUnk_014 - 1; j++) {
+            mUnk_024[j * mUnk_013] = (u16) g;
+            mUnk_024[w + j * mUnk_013] = (u16) k;
         }
     }
 }

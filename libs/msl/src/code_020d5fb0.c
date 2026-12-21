@@ -95,7 +95,6 @@ void func_020d68f8(Unk020d5ef4 *out, s32 n) {
     }
 }
 
-// non-matching: size: each return ends pop {lr}; bx lr, not pop {pc}; 0x10 bytes larger, other instructions identical
 void func_020d68a4(Unk020d5ef4 *out, s32 n) {
     s32 r;
 
@@ -113,8 +112,6 @@ void func_020d68a4(Unk020d5ef4 *out, s32 n) {
     func_020d68f8(out, n);
 }
 
-// non-matching: size, frame: the return ends pop {lr}; bx lr, not pop {pc}; 4 bytes larger, other instructions
-// identical
 void func_020d67d8(Unk020d5ef4 *out, u64 v) {
     u8 *p;
     u8 *q;
@@ -141,15 +138,15 @@ void func_020d67d8(Unk020d5ef4 *out, u64 v) {
     out->mUnk_02 = out->mUnk_04 - 1;
 }
 
-// non-matching: size: the mla destination is r7, not sl, and the two pointers are r9 and sl, not r8 and r7; each return
-// ends pop {lr}; bx lr, not pop {pc}
+// non-matching: regs, sched: the copy of the end pointer at +0x24 is r8 then r7 vs r7 then r8; the two byte loads at
+// +0x40, +0x44 are r4, r3 vs r3, r4; the add, sub and mla at +0x5c..+0x64 are placed one slot earlier vs later
 void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
     u8 buf[0x44];
-    u8 *end;
-    u8 *q;
-    s32 n;
-    s32 i;
     u32 acc;
+    s32 n;
+    u8 *q;
+    u8 *end;
+    s32 i;
     s32 k;
     s32 lo;
     s32 hi;
@@ -194,7 +191,9 @@ void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
     }
     i = 0;
     while (i < 32 && q < end) {
-        out->mUnk_05[i++] = *q++;
+        out->mUnk_05[i] = *q;
+        i++;
+        q++;
     }
     out->mUnk_04 = i;
     if (q >= end) {
@@ -260,8 +259,6 @@ up:
     func_020d68f8(out, out->mUnk_04);
 }
 
-// non-matching: size, frame: each return ends pop {lr}; bx lr, not pop {pc}; 0x58 bytes larger, other instructions in
-// the same order
 void func_020d6208(Unk020d5ef4 *out, s32 e) {
     Unk020d5ef4 a;
     Unk020d5ef4 b;
@@ -331,7 +328,7 @@ void func_020d6208(Unk020d5ef4 *out, s32 e) {
             func_020d658c(out, data_020f15b4, 2);
             return;
     }
-    func_020d6208(&a, e / 2);
+    func_020d6208(&a, (e + (s32) ((u32) (e & 0x80000000) >> 31)) >> 1);
     func_020d6640(out, &a, &a);
     if (e & 1) {
         b = *out;

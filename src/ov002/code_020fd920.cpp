@@ -16,8 +16,9 @@
 #include "main/code_0204efa8.h"
 #include "main/code_02002398.h"
 
-// non-matching: size, frame: the three 12-byte member copies at +0x114..+0x13c load and store each word through r1; the
-// other form is ldmia/stmia of two words plus one ldr/str through r3 and r4; 36 bytes larger
+// non-matching: regs, order: the loads at +0xfc and +0x13c: ldr r0, str r0, ldr r0, ldr r0 (the member pairs at +0x308
+// and +0x338 one at a time through r0) vs ldr r1, ldr r0, str r1, str r0 (both loaded first, the base of the stack
+// struct in r2 vs r0); 5 words differ
 void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c) {
     Vec3 o;
     Vec3 w;
@@ -53,9 +54,9 @@ void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c) {
         s.mUnk_10 = b->mUnk_30c;
         s.mUnk_14 = b->mUnk_310;
         s.mUnk_15 = b->mUnk_311;
-        s.mUnk_18 = b->mUnk_314;
-        s.mUnk_24 = *(Vec3 *) b->mUnk_320;
-        s.mUnk_30 = b->mUnk_32c;
+        *(Unk020fd920C *) &s.mUnk_18 = *(Unk020fd920C *) &b->mUnk_314;
+        *(Unk020fd920C *) &s.mUnk_24 = *(Unk020fd920C *) b->mUnk_320;
+        *(Unk020fd920C *) &s.mUnk_30 = *(Unk020fd920C *) &b->mUnk_32c;
         s.mUnk_3c = b->mUnk_338;
         s.mUnk_40 = b->mUnk_33c;
         s.mUnk_44 = b->mUnk_340;
@@ -83,9 +84,6 @@ void func_ov002_020fdc80(void *a, Unk02003260A *b, Unk02003260A *c) {
     func_02002af4(d, b, c->vfunc_130());
 }
 
-// non-matching: size, frame: 0xac bytes vs 0xb0; at +0x6c the sub order of ldr r0 [r0, #8] then ldr r1 [sp, #28] then
-// subs r0, r0, r1 vs ldr r1 [r0, #8] then ldr r0 [sp, #28] then subs r0, r1, r0; the load of [sp, #4] at +0x76 into r2
-// vs r1; 24 words differ
 Vec3 func_ov002_020fdbd0(Unk02040018E *a, Vec3 *b) {
     Vec3 v1 = *b;
     s32 v2;
@@ -112,9 +110,7 @@ Vec3 func_ov002_020fdbd0(Unk02040018E *a, Vec3 *b) {
                 e = b->z;
                 e -= p.z;
                 if (e > 0 && v2 > e) {
-                    v1.x = p.x;
-                    v1.y = p.y;
-                    v1.z = p.z;
+                    v1 = p;
                     v2 = e;
                 }
             }

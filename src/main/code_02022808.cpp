@@ -11,8 +11,9 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: is 8 bytes smaller (sub sp, #92 vs #100); the 16-byte member copy in the j loop is four
-// ldr/str pairs, not ldm/stm; 0x40 bytes larger; spill slots and registers differ in the loops
+// non-matching: size, frame: sub sp, #92 vs #100; the 16-byte member copy in the j loop is four ldr/str pairs vs
+// ldm/stm; no store of the loaded halfword to [sp, #88] at +0x40 vs one; size 0x7d0 vs 0x790; 251 words differ (first
+// +0x4)
 void func_02022808(Unk02022808 *a) {
     s32 n = a->mUnk_1000;
     if (n >= 2) {

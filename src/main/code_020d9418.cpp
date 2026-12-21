@@ -82,8 +82,8 @@ void func_020d973c(Unk020da588D *a, Unk020da588B *b, Unk020d9560 *c, u8 *d) {
     RestoreSavedRegistersAndJump(a, b, b->mUnk_00 + c->mUnk_04);
 }
 
-// non-matching: size, frame: the adds forming local addresses before the loop come in the order sp+12, 16, 20, 4, 8,
-// not sp+4, 8, 12, 16, 20; the case bodies end in a different branch layout; 12 bytes larger
+// non-matching: frame, order: the adds forming local addresses before the switch at sp+12, 16, 20, 4, 8 vs sp+4, 8,
+// 12, 16, 20 (r7, sl, fp, r9, r8 vs r9, r8, r7, sl, fp)
 u8 *func_020d9560(Unk020da588D *a, Unk020da588B *b, u32 *c) {
     u8 *k;
     Unk020da588 e;
@@ -101,7 +101,7 @@ u8 *func_020d9560(Unk020da588D *a, Unk020da588B *b, u32 *c) {
                 e.mUnk_00 = k[1] | k[2] << 8 | k[3] << 16 | k[4] << 24;
                 func_020d931c(func_020d9284(k + 5, &e.mUnk_04), (s32 *) &e.mUnk_08);
                 if (func_020da798((const u8 *) a->mUnk_00, (const u8 *) e.mUnk_00, c) != 0) {
-                    return d.mUnk_00.mUnk_08;
+                    goto done;
                 }
                 break;
             case 15:
@@ -111,8 +111,7 @@ u8 *func_020d9560(Unk020da588D *a, Unk020da588B *b, u32 *c) {
                     func_020d973c(a, b, &h, d.mUnk_00.mUnk_08);
                 }
                 break;
-            case 0:
-            case 2:
+            case 1:
             case 3:
             case 4:
             case 5:
@@ -128,14 +127,17 @@ u8 *func_020d9560(Unk020da588D *a, Unk020da588B *b, u32 *c) {
             case 18:
             case 19:
                 break;
-            case 1:
+            case 0:
+            case 2:
             case 14:
             default:
                 func_020da9a4();
-                return d.mUnk_00.mUnk_08;
+                goto done;
         }
         g = func_020da1f4(&d);
     }
+done:
+    return d.mUnk_00.mUnk_08;
 }
 
 void func_020d94f8(Unk020da588D *a, s32 b, u32 c) {

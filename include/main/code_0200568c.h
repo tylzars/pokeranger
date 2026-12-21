@@ -22,9 +22,9 @@ public:
     virtual ~UnkStruct_02064f60();
     virtual void func_v2(UnkStruct_02064f60 *a);
     virtual s32 func_v3();
-    virtual Vec3 *func_v4();
-    virtual Vec3 *func_v5();
-    virtual s32 func_v6();
+    virtual Vec3 *vfunc_4();
+    virtual Vec3 *vfunc_5();
+    virtual s32 vfunc_6();
     virtual s32 func_v7();
 
     /* 04 */ u8 mUnk_04;

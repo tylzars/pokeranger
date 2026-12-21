@@ -21,10 +21,8 @@
 #include "main/code_02003e88.h"
 #include "main/code_0201950c.h"
 
-// non-matching: pool, regs, order: the first load of the 16-bit member at offset 0 uses r3 as the zero index and r0 as
-// the value (r0 zero index, r1 value); the compares and the second path have r0, r1, r2 where r1, r2, r3 stand; 18
-// words differ, same size
 s32 func_0201b088(Unk0201b174 *a) {
+    Unk020f18b4 *g;
     s32 c;
     u8 *p;
 
@@ -33,11 +31,12 @@ s32 func_0201b088(Unk0201b174 *a) {
     if (a->mUnk_000 != -1) {
         if (a->mUnk_000 >= 0x1000) {
             if (a->mUnk_000 < 0x1039 || a->mUnk_000 > 0x103f) {
+                g = data_020f18b4;
                 c = a->mUnk_000 - 0x1000;
                 if (c < 0) {
                     c = 0;
                 }
-                p = data_020f18b4->mUnk_144 + c * 100;
+                p = g->mUnk_144 + c * 100;
                 func_020d59ac(a->mUnk_164, data_020e5224);
                 func_020d5918(a->mUnk_164, p + 0x2c);
                 func_020d59ac(a->mUnk_1a4, data_020e5230);
@@ -45,11 +44,12 @@ s32 func_0201b088(Unk0201b174 *a) {
                 func_020d59ac(a->mUnk_1e4, data_020e5240);
                 func_020d5918(a->mUnk_1e4, p + 0x2c);
             } else {
+                g = data_020f18b4;
                 c = a->mUnk_000 - 0x1000;
                 if (c < 0) {
                     c = 0;
                 }
-                p = data_020f18b4->mUnk_144 + c * 100;
+                p = g->mUnk_144 + c * 100;
                 func_020d59ac(a->mUnk_164, data_020e5224);
                 func_020d5918(a->mUnk_164, p + 0x2c);
             }

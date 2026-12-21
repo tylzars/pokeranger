@@ -1,4 +1,5 @@
 #include "main/code_02044264.h"
+#include "main/code_02040018.h"
 #include "main/code_02003260.h"
 #include "main/code_0202cb30.h"
 #include "main/code_02015cb4.h"
@@ -194,18 +195,16 @@ void func_0204462c(UnkStruct_020346f0 *a, s32 b, s32 c, Vec3 *d) {
 
 static inline void func_02044678_inline(Vec3 *o) {
     if (data_020f44bc->mUnk_6f2c != 0) {
-        *o = *(Vec3 *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19ec);
+        *(Unk02040480A *) o = *(Unk02040480A *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19ec);
     } else {
         Vec3 u;
         u.z = 0;
         u.y = 0;
         u.x = 0;
-        *o = u;
+        *(Unk02040480A *) o = *(Unk02040480A *) &u;
     }
 }
 
-// non-matching: size, frame: 0x5c bytes, not 0x78; the frame is 4 bytes, not 28; the 12-byte ldmia/stmia copies through
-// the zero-filled local (word stores at +12..+20) are missing
 s32 func_02044678(Vec3 *a, s32 b) {
     Vec3 v;
     func_02044678_inline(&v);

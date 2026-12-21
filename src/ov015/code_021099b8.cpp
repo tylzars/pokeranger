@@ -51,8 +51,6 @@ void func_ov015_02109eb0(WirelessMessage *param_1) {
     }
 }
 
-// non-matching: size, frame: ldr r3, [sp, #8] before the loop vs ldrh r1, [r1, #2] in the loop; r6/r7 vs r1/r2 for loop
-// counter and constant; 2 bytes smaller
 void func_ov015_02109d98(WirelessMessage *param_1) {
     func_ov015_0210a660(param_1->mReplyState);
     if (param_1->mResultCode == 0) {
@@ -113,26 +111,22 @@ void func_ov015_02109d98(WirelessMessage *param_1) {
     }
 }
 
-// non-matching: size, frame: sub sp #28 vs #20; str at +0xc, +0x10, +0x14 vs +0x8, +0xc; ldrsh vs ldrh; r4/r5/r7 vs
-// r5/r4/r7; 2 bytes larger
 BOOL func_ov015_02109cf4(WirelessMessage *param_1, Unk0210a574 *param_2) {
     Unk0210a51c *a = func_ov015_0210a51c();
-    Unk0210a19c b = func_ov015_0210a19c(&param_2->mUnk_04);
-    Unk0210a19c c = b;
-    Unk0210a188 d = func_ov015_0210a188(&param_2->mUnk_04);
-    Unk0210a188 e = d;
+    Unk0210a19c c = func_ov015_0210a19c(&param_2->mUnk_04);
+    Unk0210a188 e = func_ov015_0210a188(&param_2->mUnk_04);
     for (s32 i = 0; i < 8; i++) {
         Unk0210a51cB *f = &a->mUnk_00[i];
         Unk0210a51cD *g = &f->mUnk_34;
         if (f->mUnk_00 == c.mUnk_00 && g->mUnk_00 == e.mUnk_00) {
             return TRUE;
         }
-        if (f->mUnk_00 == 0) {
-            f->mUnk_00 = c.mUnk_00;
-            f->mUnk_04 = param_2->mUnk_58;
-            f->mUnk_1c = param_2->mUnk_70;
-            f->mUnk_34.mUnk_00 = e.mUnk_00;
-            f->mUnk_34.mUnk_02 = param_1->mAid;
+        if (a->mUnk_00[i].mUnk_00 == 0) {
+            a->mUnk_00[i].mUnk_00 = c.mUnk_00;
+            a->mUnk_00[i].mUnk_04 = param_2->mUnk_58;
+            a->mUnk_00[i].mUnk_1c = param_2->mUnk_70;
+            a->mUnk_00[i].mUnk_34.mUnk_00 = e.mUnk_00;
+            a->mUnk_00[i].mUnk_34.mUnk_02 = param_1->mAid;
             return TRUE;
         }
     }

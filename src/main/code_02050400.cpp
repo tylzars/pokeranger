@@ -316,8 +316,9 @@ void UnkStruct_020519cc::func_02050a8c() {
     }
 }
 
-// non-matching: pool, order: the pool loads and the orr with lsl #16 sit at other offsets between +0x4c and +0xb8; same
-// size
+// non-matching: pool, order: the pool loads and the orr with lsl #16 sit at +0x4c to +0xb8 after the stores to the
+// matrix registers vs the orr right after the fourth store with the pool loads between the stores; 21 words differ
+// (first +0x4c)
 s32 UnkStruct_020519cc::func_02050970() {
     s32 b = mUnk_1a7c[4].mUnk_06;
     if (b <= 0) {

@@ -4,22 +4,28 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: sub sp, #28 instead of sub sp, #36; the quotient plus 1 is kept in r0 and the chain from
-// the +0x44 member loads into r1, with the values at [sp, #8] and [sp, #12] stored in the other order; 4 bytes smaller
+enum Unk02062280A { Unk02062280A_0 };
+
 void func_02062280(Unk02062244 *a, s32 b) {
+    Unk02062280A g;
+    Unk02062280A e;
+    Unk02062280A h;
+    Unk02062280A k;
+    Unk02062280A m;
+    Unk02062280A n;
     s32 c = a->mUnk_110 / 10 + 1;
     s32 d = a->mUnk_44->mUnk_0c->mUnk_00;
-    s32 e = *(s32 *) a->mUnk_ec[0]->mUnk_24->mUnk_04->mUnk_00;
+    e = (Unk02062280A) * (s32 *) a->mUnk_ec[0]->mUnk_24->mUnk_04->mUnk_00;
     s32 i = a->mUnk_10c - 1;
-    s32 g = c * 2;
-    s32 h = d;
-    s32 k = (16 - c) * 2;
-    s32 m = e + g;
-    s32 n = d + 0x40 + g;
+    g = (Unk02062280A) (c * 2);
+    h = (Unk02062280A) d;
+    h = (Unk02062280A) (h + 0x20);
+    k = (Unk02062280A) ((16 - c) * 2);
+    m = (Unk02062280A) (e + g);
+    n = (Unk02062280A) (d + 0x40 + g);
     s32 j;
     Unk02062244 *p;
 
-    h += 0x20;
     for (; i >= 0; i--) {
         j = i * 4;
         p = (Unk02062244 *) ((u8 *) a + j);

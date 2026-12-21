@@ -8,8 +8,8 @@ class UnkStruct_021033d4;
 
 extern u8 data_ov013_02107f94[];
 
-void func_ov013_02101ff8(UnkStruct_021033d4 *a, u32 b, s32 c, s32 d, u8 e);
-void func_ov013_02101ff8(UnkStruct_021033d4 *a, u32 b, s32 c, s32 d, u8 e);
+void func_ov013_02101ff8(UnkStruct_021033d4 *a, u32 b, s32 c, s32 d, u32 e);
+void func_ov013_02101ff8(UnkStruct_021033d4 *a, u32 b, s32 c, s32 d, u32 e);
 
 extern u8 data_ov013_02107f48[];
 extern u8 data_ov013_02107f64[];

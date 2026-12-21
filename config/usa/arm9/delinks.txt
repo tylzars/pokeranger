@@ -5279,7 +5279,7 @@ libs/msl/src/microphone_sampling_2.c:
     .text       start:0x020cdc38 end:0x020cdc48
 
 // provisional: file name and boundaries
-libs/msl/src/code_020cdc48.c:
+libs/NitroSDK/mic/src/code_020cdc48.c:
     .text       start:0x020cdc48 end:0x020cdc80
 
 // provisional: file name and boundaries

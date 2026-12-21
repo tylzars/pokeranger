@@ -5,9 +5,8 @@
 #include "code_020c833c.h"
 
 #pragma thumb off
+#pragma optimize_for_size off
 
-// non-matching: size: b to the shared epilogue at +0x104 vs add sp, sp, #4 and pop {r4, r5, r6, r7, r8, r9, pc} at
-// +0x104; 4 bytes smaller
 void func_020b60f8(Unk020b60f8 *a, Unk020b60f8C *b, s32 c, s32 d, u32 e, Unk020b60f8B *f, s32 g) {
     u32 h = b->mUnk_04->mUnk_00;
     if (!(a->mUnk_00 & 0x10)) {

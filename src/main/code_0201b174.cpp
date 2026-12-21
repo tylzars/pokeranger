@@ -23,9 +23,8 @@ static inline u32 func_0201b174_inline2(FSFile *f, s32 n) {
     return func_020b4554(f) * n;
 }
 
-// non-matching: regs: in the first loop the pointer stepped by 0x5c is in r2 and the counter in r3 (r3 and r2 in the
-// other order); in the second and third loops that pointer is in r2, the outer counter in r1 and the inner counter in
-// r3 (r3, r2 and r1 in the other order); 50 words differ, same size
+// non-matching: regs: the pointer stepped by 0x5c in r2 vs r3 in the second and third loops; the outer counter in r1 vs
+// r2; the inner counter in r3 vs r1; 46 words differ (first +0x4a0)
 s32 func_0201b174(Unk0201b174 *a) {
     FSFile f;
     FSFile h;
@@ -52,6 +51,7 @@ s32 func_0201b174(Unk0201b174 *a) {
     u8 *s;
     u32 *p;
     s32 r6;
+    s32 m;
     s32 i;
 
     if (a->mUnk_000 < 0x1039 || a->mUnk_000 > 0x103f) {
@@ -165,7 +165,7 @@ s32 func_0201b174(Unk0201b174 *a) {
                     v = 3;
                 } else if (f0 && f1) {
                     v = 2;
-                    s32 m = (u32) n16 / 0x50;
+                    m = (u32) n16 / 0x50;
                     for (i = 0; i < m; i++) {
                         if (((Unk0201b174D *) (s + i * 0x50))->mUnk_0c == 0 ||
                             ((Unk0201b174D *) (s + i * 0x50))->mUnk_0e == 0) {

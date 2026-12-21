@@ -10,8 +10,8 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: 8 bytes smaller; the byte stores between +0x4c and +0x78 sit in another order and the test
-// of the byte at +0xa2b of the second argument is later
+// non-matching: size, frame: 0x118 vs 0x120; the ldrb at +0x54 into r2 vs into ip; the strb at +0x64 vs +0x5c;
+// no b and mov pair after the ldrb at +0xa8 vs a b and a mov
 Unk0204efa8A func_020479ac(s16 a, UnkStruct_020519cc *b, Vec3 *c) {
     Unk0204efa8A r;
     r.mUnk_00 = 2;
@@ -82,15 +82,18 @@ void func_02047900(Unk02003260F *a, u8 *b) {
     *(u32 *) (b + 0xcb8) = a->mUnk_04.mUnk_04;
 }
 
-// non-matching: regs: the compare after the two loads at +0x3c has its operands in the other order
 Unk02003260C *func_02047814(Unk02003260F *a, Unk0204efa8A *b, Unk020519ccB *c) {
     s32 i;
     if (b->mUnk_0c != 0) {
         for (i = 0; i < 4; i++) {
             Unk02003260C *p = a->mUnk_6f1c[i];
-            if (p != 0 && p->mUnk_08 == b->mUnk_00) {
-                p->mUnk_1a32++;
-                return a->mUnk_6f1c[i];
+            if (p != 0) {
+                enum Unk02047814A { Unk02047814A_0 };
+                Unk02047814A g = (Unk02047814A) p->mUnk_08;
+                if (b->mUnk_00 == g) {
+                    p->mUnk_1a32++;
+                    return a->mUnk_6f1c[i];
+                }
             }
         }
     }
@@ -103,15 +106,18 @@ Unk02003260C *func_02047814(Unk02003260F *a, Unk0204efa8A *b, Unk020519ccB *c) {
     return 0;
 }
 
-// non-matching: regs, order: the compare after the two loads at +0x34 has its operands in the other order
 Unk02003260C *func_0204774c(Unk02003260F *a, Unk0204efa8A *b) {
     s32 i;
     if (b->mUnk_0c != 0) {
         for (i = 0; i < 4; i++) {
             Unk02003260C *p = a->mUnk_6f1c[i];
-            if (p != 0 && p->mUnk_08 == b->mUnk_00) {
-                p->mUnk_1a32++;
-                return a->mUnk_6f1c[i];
+            if (p != 0) {
+                enum Unk0204774cA { Unk0204774cA_0 };
+                Unk0204774cA g = (Unk0204774cA) p->mUnk_08;
+                if (b->mUnk_00 == g) {
+                    p->mUnk_1a32++;
+                    return a->mUnk_6f1c[i];
+                }
             }
         }
     }

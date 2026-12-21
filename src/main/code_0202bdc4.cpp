@@ -15,12 +15,12 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
     u16 w = t->mUnk_00;
     u16 h = t->mUnk_02;
     s32 m = t->mUnk_04;
-    s32 v1[4];
-    s32 v2[4];
+    u32 v1[4];
+    u32 v2[4];
     s32 k;
-    s32 n;
-    s32 i;
-    s32 j;
+    u32 n;
+    u32 i;
+    u32 j;
     s32 x;
     u32 y;
     u8 z[8];

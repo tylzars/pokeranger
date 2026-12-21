@@ -43,8 +43,6 @@
 
 #pragma thumb on
 
-// non-matching: size: 8 bytes smaller: the popped word read (lsls, adds, ldr) before the flag test in the last-but-one
-// case is not emitted; the rest differs only in branch offsets
 s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b) {
     switch (a->mUnk_34[a->mUnk_28--]) {
         case 0: {

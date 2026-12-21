@@ -87,13 +87,16 @@ void func_020669d8(UnkStruct_02066b4c *a, s32 b) {
     a->mUnk_2b4 = b;
 }
 
-// non-matching: regs: the loads at +0x30 and +0x34 use r2 and r3 swapped; the shift, orr and orr at +0x3c to +0x44 use
-// r3, r3, r3 with r2 shifted at +0x44, where r2, r2 and r3 are used
+enum Unk020669e0A {};
+static inline void func_020669e0_inline(Unk020669e0A x, Unk020669e0A y) {
+    reg_G3_POLYGON_ATTR = (x << 24) | 0xc0 | (y << 16);
+}
+
 void func_020669e0(UnkStruct_02066b4c *a) {
     if (a->mUnk_2b5 != 0) {
         reg_G3_DIF_AMB = 0x7fffffff;
         reg_G3_SPE_EMI = 0x7fff;
-        reg_G3_POLYGON_ATTR = (a->mUnk_2b4 << 24) | 0xc0 | (a->mUnk_2b5 << 16);
+        func_020669e0_inline((Unk020669e0A) a->mUnk_2b4, (Unk020669e0A) a->mUnk_2b5);
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
         a->vfunc_0c();
     }

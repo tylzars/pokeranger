@@ -63,9 +63,9 @@ void func_02025a54(Unk02022808 *a) {
     a->mUnk_e2bc = 0;
 }
 
-// non-matching: size: 24 bytes smaller; the offset constant 0x4c1c is kept in fp and added to the element base per use,
-// here the base is added once outside the loop; the 24-byte element copy is a strh/strh, four-word ldm/stm and ldr/str
-// here it is separate ldr/str pairs; a is held in r9 instead of r5
+// non-matching: size: 0x1e4 vs 0x1fc; the offset constant 0x4c1c is kept in fp and added to the element base per use vs
+// the base added once outside the loop; the 24-byte element copy is separate ldr/str pairs vs strh/strh, a four-word
+// ldm/stm and ldr/str; a is held in r9 vs r5; 102 words differ (first +0x8)
 void func_02025858(Unk02022808 *a) {
     s32 i;
     Unk02022808B *r;
@@ -363,9 +363,9 @@ void func_02024d84(Unk02022808 *a, Vec3 *b) {
     }
 }
 
-// non-matching: size, frame: 104 bytes smaller; frame 52 bytes, not 84; the values stored to sp+4, sp+12 and sp+28 and
-// loaded back are kept in registers; the Vec3 copies are single loads and stores, not ldm/stm; the element address
-// comes from mla, not mul and add
+// non-matching: size, frame: sub sp, #52 vs #84; the values stored to sp+4, sp+12 and sp+28 and loaded back are kept in
+// registers vs loaded from the stack; the Vec3 copies are single loads and stores vs ldm/stm; the element address comes
+// from mla vs mul and add; size 0x2d0 vs 0x338; 137 words differ (first +0x4)
 void func_02024a4c(Unk02022808 *a) {
     s32 i;
     s32 k[8];

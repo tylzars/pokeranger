@@ -35,6 +35,7 @@
 #include "main/code_0201ce4c.h"
 #include "main/code_02085d20.h"
 #include "ov015/code_02108400.h"
+#include "main/code_02097e70.h"
 
 extern "C" char SDK_OVERLAY_OV015_ID[];
 
@@ -79,19 +80,14 @@ UnkStruct_020fad90::UnkStruct_020fad90() {
     reg_OS_IME = 1;
 }
 
-// non-matching: size: the stores to mUnk_5808 and mUnk_600c and the mUnk_6010 constructor with a fresh movs r1, #0 come
-// before the call to func_02098fac, and the func_ov015_02108424 call is passed straight to func_020b20e8 vs the call to
-// func_02098fac before those stores, the mUnk_6010 constructor taking r1 left at 0 by them, and movs r1, #1 and muls
-// after the func_ov015_02108424 call; 4 bytes smaller
 UnkStruct_020faa78::UnkStruct_020faa78() : mUnk_5808(0), mUnk_600c(0), mUnk_6010(0) {
-    func_02098fac(&mUnk_579c);
     mUnk_6038 = 0;
     mUnk_603c = 0;
     mUnk_6040 = 0;
     mUnk_6044 = 1;
     mUnk_6046 = 0;
     func_ov012_020fa3a4();
-    mUnk_603c = func_020b20e8(func_ov015_02108424());
+    mUnk_603c = (void *) new Unk02097e70[func_ov015_02108424()];
     mUnk_6040 = func_020b20e8(0xf000);
     func_0201e754(&data_020f18c8->mUnk_08);
     func_0201e584(&data_020f18c8->mUnk_08, 3);
@@ -99,9 +95,6 @@ UnkStruct_020faa78::UnkStruct_020faa78() : mUnk_5808(0), mUnk_600c(0), mUnk_6010
     data_ov012_020fb380 = this;
 }
 
-// non-matching: sched: the call to func_02098f18 comes before the mUnk_6010 destructor call, and the pool words for the
-// offsets 0x579c and 0x6010 are in the order 0x579c, 0x6010 vs the call to func_02098f18 after the mUnk_6010
-// destructor call, and the pool words in the order 0x6010, 0x579c
 UnkStruct_020faa78::~UnkStruct_020faa78() {
     if (func_02098a3c(data_020f4754, mUnk_5808) != 0) {
         UnkStruct_0209a610 *p = mUnk_5808;
@@ -123,5 +116,4 @@ UnkStruct_020faa78::~UnkStruct_020faa78() {
     DC_FlushAll();
     IC_InvalidateAll();
     FS_UnloadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
-    func_02098f18(&mUnk_579c);
 }

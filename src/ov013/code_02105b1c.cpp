@@ -43,7 +43,7 @@ void UnkStruct_0210570c::func_ov013_02105b1c() {
     func_ov013_02105858();
     func_01ff8b04(this);
     if (mUnk_305 != 0) {
-        Vec3 v = *(Vec3 *) vfunc_08();
+        Vec3 v = *vfunc_08();
         if (v.y != mUnk_2cc) {
             if (v.y > mUnk_2cc) {
                 v.y -= mUnk_2d0;

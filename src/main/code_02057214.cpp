@@ -372,27 +372,25 @@ static inline s32 func_02057b8c_inline2(Unk02003260C *p, Unk02058450D *b) {
     return 0;
 }
 
-// non-matching: size, frame: sub sp, sp, #8 in place of #16; the two word stores of the 8-byte local at sp+0 are
-// missing; 8 bytes smaller
+static inline Unk02058450D func_02057b8c_inline3(Unk02003260C *p, Vec3 *a) {
+    Unk02058450D v;
+    func_02057ffc(&v, p, a);
+    return v;
+}
+
 s32 func_02057b8c(Vec3 *a) {
     Unk02003260C *p = func_02057b8c_inline(a);
     if (p != 0) {
-        Unk02058450D d;
-        Unk02058450D v;
-        func_02057ffc(&v, p, a);
-        d = v;
+        Unk02058450D d = func_02057b8c_inline3(p, a);
         return func_02057b8c_inline2(p, &d);
     }
     return 0;
 }
 
 static inline Unk02058450D *func_02057c68_inline(Unk02003260C *p, Vec3 *a) {
-    Unk02058450D b;
-    Unk02058450D v;
+    Unk02058450D b = func_02057b8c_inline3(p, a);
     Unk02058450M *m;
     Unk02058450D *d;
-    func_02057ffc(&v, p, a);
-    b = v;
     m = p->mUnk_354;
     if (m != 0 && b.mUnk_00 >= 0 && (u32) b.mUnk_00 < m->mUnk_04 && b.mUnk_04 >= 0 && (u32) b.mUnk_04 < m->mUnk_08) {
         u16 *w = m->mUnk_00 + m->mUnk_04 * b.mUnk_04;
@@ -408,8 +406,6 @@ static inline Unk02058450D *func_02057c68_inline(Unk02003260C *p, Vec3 *a) {
     return d;
 }
 
-// non-matching: size, frame: sub sp, sp, #8 in place of #16; the two word stores of the 8-byte local at sp+0 are
-// missing; 8 bytes smaller
 s32 func_02057c68(Vec3 *a) {
     Unk02003260C *p = func_02057b8c_inline(a);
     Unk02058450D *d;
@@ -436,8 +432,6 @@ s32 func_02057db0(Vec3 *a) {
     return r;
 }
 
-// non-matching: size, frame: sub sp, sp, #8 in place of #16; the two word stores of the 8-byte local at sp+0 are
-// missing; 8 bytes smaller
 s32 func_02057dcc(Vec3 *a) {
     Unk02003260C *p = func_02057b8c_inline(a);
     Unk02058450D *d;
@@ -452,16 +446,11 @@ s32 func_02057dcc(Vec3 *a) {
     return 0;
 }
 
-// non-matching: size, frame: sub sp, sp, #8 in place of #16; the two word stores of the 8-byte local at sp+0 are
-// missing; 8 bytes smaller
 u16 *func_02057f00(Vec3 *a) {
     Unk02003260C *p = func_02057b8c_inline(a);
     if (p != 0) {
-        Unk02058450D d;
-        Unk02058450D v;
+        Unk02058450D d = func_02057b8c_inline3(p, a);
         Unk02058450M *m;
-        func_02057ffc(&v, p, a);
-        d = v;
         m = p->mUnk_354;
         if (m != 0) {
             u16 *r = m->mUnk_00 + m->mUnk_04 * d.mUnk_04;

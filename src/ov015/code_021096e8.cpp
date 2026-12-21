@@ -62,15 +62,13 @@ void func_ov015_021098c4(WirelessMessage *param_1) {
     }
 }
 
-// non-matching: size: ldrb [r5, #25] once before cmp #1 and cmp #3 vs a second ldrb [r5, #25] before cmp #3; 2 bytes
-// smaller
 void func_ov015_0210981c(WirelessMessage *param_1) {
     Unk0210a4ec *a = func_ov015_0210a4ec();
     if (a->mUnk_1c == 0xfd) {
         func_ov015_021098c4(param_1);
         return;
     }
-    if (a->mUnk_19 == 1 || a->mUnk_19 == 3) {
+    if (a->mUnk_19 == 1 || *(const u8 *) &a->mUnk_19 == 3) {
         if (a->mUnk_1b == 0) {
             Unk0210a210 *b = a->mUnk_0c;
             DC_FlushRange(param_1->mData, param_1->mLength);

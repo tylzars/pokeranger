@@ -14,6 +14,10 @@ struct Unk020ff9c8K {
     /* 09 */ u8 mUnk_09;
 };
 
+struct Unk020ffd24A {
+    /* 00 */ s32 mUnk_00[3];
+};
+
 void func_ov002_020ff9c8(Unk020fb90c *a);
 void func_ov002_020ffb50(Unk020fb90c *a, s32 b);
 s32 func_ov002_020ffbe8(Unk020fb90c *a);

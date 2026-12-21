@@ -6,6 +6,10 @@
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
 
+struct Unk020fd920C {
+    /* 00 */ s32 mUnk_00[3];
+};
+
 struct Unk020fd920B {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 pad_01[0x3];

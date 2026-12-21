@@ -245,8 +245,6 @@ s32 func_020392cc(UnkStruct_020346f0 *a, Vec3 *b, int c) {
     return r;
 }
 
-// non-matching: size: the switch on mUnk_4a4 is a 9-entry table tested with subs/cmp #8/bhi; 8 bytes smaller than the
-// cmp #23/bgt, signed low-bound test and cmp #37 after the table
 s32 func_02038fcc(UnkStruct_020346f0 *a, Vec3 *b, int c) {
     s32 r = 0;
     s32 d = func_020411d0(a);
@@ -313,7 +311,7 @@ s32 func_02038fcc(UnkStruct_020346f0 *a, Vec3 *b, int c) {
         case 19:
         case 20:
         case 21:
-        case 22:
+        case 37:
         default:
             b->y = a->mUnk_6c8 + e;
             func_0203a91c(a, b, c, a->mUnk_6bc);

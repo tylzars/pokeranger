@@ -257,7 +257,8 @@ void UnkStruct_0207e554::func_0207932c(s32 a) {
     func_020965c8(&mUnk_3f90, r);
     DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
     w = mUnk_3f90.mUnk_04;
-    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) func_0202b680(&mUnk_703c)) + 0x20, mUnk_3f90.mUnk_08);
+    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_703c)) + 0x20,
+                  mUnk_3f90.mUnk_08);
     func_02096610(&mUnk_3f90, 28, 5, &mUnk_0050);
     if (func_02079fbc(a) == 0) {
         p = func_02097f74(data_020f474c, 22, 0xd40070);
@@ -272,7 +273,8 @@ void UnkStruct_0207e554::func_0207932c(s32 a) {
     func_020965c8(&mUnk_3f90, p);
     DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
     w = mUnk_3f90.mUnk_04;
-    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) func_0202b680(&mUnk_703c)) + 0x3e0, mUnk_3f90.mUnk_08);
+    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_703c)) + 0x3e0,
+                  mUnk_3f90.mUnk_08);
     func_020b20b0(r);
 }
 

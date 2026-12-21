@@ -4,9 +4,8 @@
 #include "main/code_020b5c8c.h"
 
 #pragma thumb off
+#pragma optimize_for_size off
 
-// non-matching: size: the three calls share one epilogue, where each call is followed by its own add sp, sp, #4 and
-// ldmfd sp!, {pc}; 8 bytes smaller
 u32 func_020b5f7c(Unk020b60f8 *a, s32 b, u32 c) {
     u32 d = a->mUnk_00;
 

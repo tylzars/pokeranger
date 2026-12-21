@@ -4,6 +4,7 @@
 #include "main/code_02000b88.h"
 
 #pragma thumb off
+#pragma optimize_for_size off
 
 void func_020b65b4(Unk020b6714 *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     Unk020b6714B *p = &a->mUnk_0c[a->mUnk_04];
@@ -29,7 +30,6 @@ void func_020b6550(Unk020b6714 *a) {
     }
 }
 
-// non-matching: size: the conditional return after the strb is one bne to the shared add sp and ldmfd; 4 bytes smaller
 void func_020b6524(Unk020b6714 *a) {
     if (a->mUnk_00 != 0) {
         a->mUnk_01 = 1;

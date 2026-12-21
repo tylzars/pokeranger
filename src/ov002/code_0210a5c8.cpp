@@ -32,18 +32,20 @@ s32 func_ov002_0210a5d8(UnkStruct_0210b9d8 *a, s32 b, u8 c) {
     return 1;
 }
 
-// non-matching: size, frame: sub sp #140 vs #156; ldmia/stmia pair at +0x22 vs none; ldmia/stmia pair at +0xb2 through
-// r3 and r2 from sp+40 to sp+112 vs from sp+144 to sp+84; 12 bytes larger
+// non-matching: size, frame: sub sp #148 vs #156; the stack struct t at sp+144 vs sp+108 and the call result w at sp+72
+// vs sp+120; ldmia/stmia pair at +0xd6 (q = the vfunc_130 result) vs three ldr/str pairs; 4 bytes smaller
 s32 func_ov002_0210a5e8(s32 a, Unk02108820C *b, Unk02003260A *c) {
     Unk02003260F *d = data_020f44bc;
     Unk02003260C *o;
     Vec3 v;
-    Vec3 t;
     Vec3 q;
     Vec3 e;
-    Vec3 u;
     Vec3 s;
+    Vec3 u;
     Vec3 g;
+    Vec3 g1;
+    Vec3 g2;
+    Vec3 t;
     s32 i;
     s32 n;
     s32 f;
@@ -52,9 +54,9 @@ s32 func_ov002_0210a5e8(s32 a, Unk02108820C *b, Unk02003260A *c) {
     if (d->mUnk_6f18 == 0) {
         return 0;
     }
-    Vec3 w = func_02053e88(d->mUnk_6f18);
+    const Vec3 &w = func_02053e88(d->mUnk_6f18);
     for (i = 0; i < 4; i++) {
-        if (d->mUnk_6f1c[i] != 0 && d->mUnk_6f1c[i]->vfunc_34(&w) != 0) {
+        if (d->mUnk_6f1c[i] != 0 && d->mUnk_6f1c[i]->vfunc_34((Vec3 *) &w) != 0) {
             o = d->mUnk_6f1c[i];
             goto found;
         }
@@ -91,12 +93,12 @@ found:
     for (;;) {
         s = q;
         if (k < n) {
-            g = e;
-            g = *func_020b13b4(&g, k);
+            g1 = e;
+            g = *func_020b13b4(&g1, k);
             func_020b1434(&s, &g);
         } else {
-            g = v;
-            func_020b144c(&s, &g);
+            g2 = v;
+            func_020b144c(&s, &g2);
         }
         if (func_02057d9c(&s, 2) != 0) {
             if (f == 0) {

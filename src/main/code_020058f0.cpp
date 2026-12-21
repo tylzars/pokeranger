@@ -88,9 +88,9 @@ UnkStruct_0200568c::UnkStruct_0200568c(Unk02040018E *b) : UnkStruct_02064f60(0, 
     func_02003a4c(data_020f1884, (Unk02003260A *) this);
     mUnk_384.x = mUnk_384.y = mUnk_384.z = 0;
     mUnk_390 = mUnk_394 = mUnk_398 = 0;
-    mUnk_39c = mUnk_3a0 = mUnk_3a4 = 0;
+    mUnk_39c.x = mUnk_39c.y = mUnk_39c.z = 0;
     mUnk_3a8 = mUnk_3ac = mUnk_3b0 = 0;
-    mUnk_3b4 = mUnk_3b8 = mUnk_3bc = 0;
+    mUnk_3b4.x = mUnk_3b4.y = mUnk_3b4.z = 0;
     mUnk_3c0 = mUnk_3c4 = mUnk_3c8 = 0;
     mUnk_70 = 0x1000;
     mUnk_74 = 0x1000;

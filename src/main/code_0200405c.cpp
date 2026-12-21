@@ -68,7 +68,7 @@ s32 func_0200405c(UnkStruct_0200568c *a) {
         q.mUnk_04 = a->UnkStruct_02046e18::mUnk_1c;
         p = q;
     } else {
-        p = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->func_02002544());
+        p = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
     }
     if (a->UnkStruct_02046e18::mUnk_10 == 0) {
         b = *(s32 *) &a->UnkStruct_02046e18::mUnk_24;

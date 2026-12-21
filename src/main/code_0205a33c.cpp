@@ -7,9 +7,8 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: sub sp is #276 against #252; the halfword at +0 of the third parameter stays in r3 across
-// the Vec3 copy where it is spilled to a stack slot here; the stack slots of the range-test copies differ; 24 bytes
-// larger
+// non-matching: size, frame: sub sp #276 vs #252; ldrh at +0x72: spilled to a stack slot vs kept in r3; the str at
+// +0x70: sp+24 vs sp+68; the str at +0xce: sp+72 vs sp+96; 24 bytes larger
 void func_0205a33c(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Unk02040018E *d, s32 e) {
     Unk02003260A *o;
     Unk02003260A *r;

@@ -138,7 +138,7 @@ void UnkStruct_020fca30::func_ov005_020fc9a4() {
 void UnkStruct_020fca30::func_ov005_020fc968() {
     if (mUnk_2b2 != 0) {
         func_020071f8(this, 0, 0, 3, 21, mUnk_2b2, 0);
-        func_02007484(this, vfunc_08()[2], 3);
+        func_02007484(this, vfunc_08()->z, 3);
     }
 }
 

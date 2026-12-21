@@ -12,7 +12,6 @@
 #include "callees_020ca000.h"
 #include "cpu_copy_fill_2.h"
 
-
 extern FSArchive *arc_list;
 
 u32 func_020cb248(FSArchive *a, const u8 *b, s32 c) {
@@ -70,32 +69,30 @@ u32 func_020cb1d0(FSArchive *a, u8 *b, u32 c, u32 d, u32 e, u32 g, FS_ARCHIVE_RE
     return 1;
 }
 
-// non-matching: size: add #32 and add #31 are one add #63 (4 bytes smaller); the rounded sum is in r4 and the rounded
-// pointer in r5, swapped
+// non-matching: regs, order: the rounded sum: r4 vs r5; the rounded pointer: r5 vs r4; 14 words differ (first +0x24)
 u32 func_020cb0a4(FSArchive *a, u32 b, u32 c) {
-    FSFile f;
+    u32 f[17];
     u8 *e;
     u32 d;
 
-    d = a->mFatSize + a->mFntSize;
-    d += 0x20;
+    d = a->mFatSize + a->mFntSize + 0x20;
     d = (d + 0x1f) & ~0x1f;
     if (d <= c) {
         e = (u8 *) ((b + 0x1f) & ~0x1f);
-        func_020cbe2c(&f);
-        if (func_020cbba8(&f, a, a->mFat, a->mFat + a->mFatSize, -1) != 0) {
-            if (func_020cb968(&f, e, a->mFatSize) < 0) {
+        func_020cbe2c((FSFile *) f);
+        if (func_020cbba8((FSFile *) f, a, a->mFat, a->mFat + a->mFatSize, -1) != 0) {
+            if (func_020cb968((FSFile *) f, e, a->mFatSize) < 0) {
                 MI_CpuFill8(e, 0, a->mFatSize);
             }
-            FS_CloseFile(&f);
+            FS_CloseFile((FSFile *) f);
         }
         a->mFat = (u32) e;
         e += a->mFatSize;
-        if (func_020cbba8(&f, a, a->mFnt, a->mFnt + a->mFntSize, -1) != 0) {
-            if (func_020cb968(&f, e, a->mFntSize) < 0) {
+        if (func_020cbba8((FSFile *) f, a, a->mFnt, a->mFnt + a->mFntSize, -1) != 0) {
+            if (func_020cb968((FSFile *) f, e, a->mFntSize) < 0) {
                 MI_CpuFill8(e, 0, a->mFntSize);
             }
-            FS_CloseFile(&f);
+            FS_CloseFile((FSFile *) f);
         }
         a->mFnt = (u32) e;
         a->mTable = func_020cb820;

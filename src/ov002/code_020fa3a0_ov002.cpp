@@ -260,8 +260,6 @@ void UnkStruct_020fb560::func_ov002_020fb560() {
     }
 }
 
-// non-matching: order: no ldr r0, [r5, #0] before the call to func_02020450 vs ldr r0, [r5, #0]; 10 words differ from
-// +0x17c
 void Unk020fb90c::func_ov002_020fb350() {
     Unk0210b9d8D s;
     Unk020fae10B a;
@@ -343,8 +341,6 @@ void Unk020fb90c::func_ov002_020fb350() {
     }
 }
 
-// non-matching: size, frame: 4 bytes larger; str of a zero word at +12 vs no str at +12; ldr r1,[sp,#8] before the
-// virtual call at +0xf0 vs no load of r1; locals above at 4 bytes higher offsets vs lower
 void Unk020fb90c::func_ov002_020fb14c() {
     s32 i;
     Unk02017a30 *p;
@@ -370,7 +366,7 @@ void Unk020fb90c::func_ov002_020fb14c() {
             if (q->vfunc_08() == 4) {
                 if (func_02017a5c(&data_020f18ac->mUnk_60dc[mUnk_0c], i) == 0) {
                     if (func_02017a30(&data_020f18ac->mUnk_60dc[mUnk_0c], i) == 0) {
-                        b.mUnk_134[b.mUnk_30].mUnk_00 = q->vfunc_14(0);
+                        b.mUnk_134[b.mUnk_30].mUnk_00 = ((Unk02012ef4B *) q)->vfunc_14();
                         b.mUnk_134[b.mUnk_30].mUnk_04 = 0;
                         b.mUnk_134[b.mUnk_30].mUnk_06 = i;
                         b.mUnk_30++;
@@ -380,18 +376,17 @@ void Unk020fb90c::func_ov002_020fb14c() {
         }
     }
     mUnk_5dc = func_0204774c(data_020f44bc, &b);
-    Vec3 t = mUnk_5dc->mUnk_19ec;
+    UnkStruct_02053f40 *o = (UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18;
     Vec3 u;
+    Vec3 t = mUnk_5dc->mUnk_19ec;
     u.x = t.x;
     u.y = t.y;
     u.z = t.z;
     u.x = u.x + 0x11000;
     u.z = u.z + 0xc800;
-    ((UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18)->func_02053adc(&u, 0);
-    mUnk_5e0 = data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mUnk_0c]].mUnk_9ee <
-                       func_020178c4(&data_020f18ac->mUnk_60dc[mUnk_0c])
-                   ? 1
-                   : 0;
+    o->func_02053adc(&u, 0);
+    s32 l = data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mUnk_0c]].mUnk_9ee;
+    mUnk_5e0 = l < func_020178c4(&data_020f18ac->mUnk_60dc[mUnk_0c]) ? 1 : 0;
 }
 
 s32 Unk020fb90c::func_ov002_020fb128() {

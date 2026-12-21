@@ -66,8 +66,10 @@ void func_020261d0(Unk02022808 *a) {
     a->mUnk_1000 = -1;
 }
 
-// non-matching: frame, pool, regs, order: same size; the stack frame is 8 bytes smaller; r4 holds the constant 20 and
-// r8 the first stored value, a word at [sp+0xc] is stored after the first call, sl/r7/r9 are assigned differently
+// non-matching: frame, pool, regs, order: sub sp, #20 vs sub sp, #28; r8 holds the constant 20 and r5 the first stored
+// value vs r4 holds 20 and r8 the first value; no word at [sp+0xc] stored after the first call vs the address
+// data_020f44bc+4 formed again and stored to [sp+0xc]; the parameter and the pointer in r7 and sl vs sl and r9; 77
+// words differ (first +0x4)
 void func_0202601c(Unk02022808 *a) {
     s32 q = 20;
     s32 m;
@@ -110,9 +112,9 @@ void func_0202601c(Unk02022808 *a) {
     }
 }
 
-// non-matching: frame, regs, order: add r0, sl, r0 and str r0, [sp, #44] at +0x4c vs add fp, sl, r0; ldr fp, [sp,
-// #52] at +0x98 vs no ldr fp; ldrsh r3, ldrsh r2 at +0x68 vs ldrsh r5, ldrsh r3; the i element loads at +0x90 vs
-// +0x80; str sl, [sp, #16] at +0x70 vs +0x5c; 108 words differ (first +0x4c)
+// non-matching: frame, regs, order: add r0, sl, r0 and str r0, [sp, #44] at +0x4c vs add fp, sl, r0; ldr fp, [sp, #52]
+// at +0x98 vs no ldr fp; ldrsh r3, ldrsh r2 at +0x68 vs ldrsh r5, ldrsh r3; the i element loads at +0x90 vs +0x80; str
+// sl, [sp, #16] at +0x70 vs +0x5c; 108 words differ (first +0x4c)
 void func_02025bbc(Unk02022808 *a) {
     s32 z;
     s32 u;

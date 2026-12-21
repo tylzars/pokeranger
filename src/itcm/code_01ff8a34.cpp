@@ -107,7 +107,7 @@ void func_01ff8bbc(Unk01ff8bbc *a) {
     while (p != 0) {
         c = p->mUnk_2c;
         if (c == -1) {
-            v = *p->vfunc_08();
+            v = p->vfunc_08()->x;
             if (v > w2) {
                 c = x;
                 x++;

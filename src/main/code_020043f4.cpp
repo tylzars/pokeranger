@@ -1,4 +1,5 @@
 #include "main/code_020043f4.h"
+#include "main/code_02040018.h"
 #include "main/code_01ff8000.h"
 #include "main/code_02003260.h"
 #include "main/code_02005214.h"
@@ -15,24 +16,24 @@
 #pragma thumb on
 
 void UnkStruct_0200568c::func_02004718() {
-    mUnk_39c = mUnk_384.x + mUnk_3a8;
-    mUnk_3a0 = mUnk_384.y + mUnk_3ac;
-    mUnk_3a4 = mUnk_384.z + mUnk_3b0;
+    mUnk_39c.x = mUnk_384.x + mUnk_3a8;
+    mUnk_39c.y = mUnk_384.y + mUnk_3ac;
+    mUnk_39c.z = mUnk_384.z + mUnk_3b0;
 }
 
 void UnkStruct_0200568c::func_0200465c() {
     mUnk_390 = mUnk_384.x;
     mUnk_394 = mUnk_384.y;
     mUnk_398 = mUnk_384.z;
-    mUnk_3b4 += mUnk_3c0;
-    mUnk_3b8 += mUnk_3c4;
-    mUnk_3bc += mUnk_3c8;
+    mUnk_3b4.x += mUnk_3c0;
+    mUnk_3b4.y += mUnk_3c4;
+    mUnk_3b4.z += mUnk_3c8;
     mUnk_3c8 = 0;
     mUnk_3c4 = mUnk_3c8;
     mUnk_3c0 = mUnk_3c4;
-    mUnk_384.x += mUnk_3b4;
-    mUnk_384.y += mUnk_3b8;
-    mUnk_384.z += mUnk_3bc;
+    mUnk_384.x += mUnk_3b4.x;
+    mUnk_384.y += mUnk_3b4.y;
+    mUnk_384.z += mUnk_3b4.z;
 }
 
 void UnkStruct_0200568c::func_020045d4() {
@@ -61,7 +62,7 @@ void UnkStruct_0200568c::func_0200455c() {
     if ((mUnk_418 & 0xe000) == 0) {
         func_020071f8((Unk020071f8 *) ((u8 *) this + 8), 0, 0, 3, 0, mUnk_41f, 0);
         func_02006fc8((Unk02006fc8 *) ((u8 *) this + 8), 0x7fff);
-        func_02007484((Unk02007354 *) ((u8 *) this + 8), func_02002544()->z, 3);
+        func_02007484((Unk02007354 *) ((u8 *) this + 8), vfunc_08()->z, 3);
     }
 }
 
@@ -102,14 +103,12 @@ s32 func_0200446c(UnkStruct_0200568c *a) {
     return 0;
 }
 
-// non-matching: size, frame: the 12-byte copy of the parameter is stored at [sp, #0] and its three words are reloaded
-// from the stack, where this one keeps them in r4, r3, r1; frame is 8 bytes smaller; 20 bytes smaller
 s32 UnkStruct_0200568c::func_020043f4(Vec3 *a, s32 b) {
     Vec3 v;
     Vec3 p;
     Vec3 q;
     if (UnkStruct_020e421c::mUnk_00 != 0) {
-        v = *a;
+        *(Unk02040480A *) &v = *(Unk02040480A *) a;
         if (b > 0) {
             p.x = v.x + b;
             p.y = v.y;

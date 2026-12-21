@@ -181,8 +181,8 @@ void func_0201c64c(Unk02004000 *a, s32 b, s32 c, s32 d) {
 }
 
 // non-matching: size, frame: ldr r4 at +0x4 vs ldr r1; no movs r4, #0 and no cmp r4, #0 vs movs r4, #0 at +0xa and cmp
-// r4, #0 at +0x1c; str to sp+12 at +0x26 vs sp+16; str of the zeros to sp+0, sp+4, sp+8 vs sp+4, sp+8, sp+12; 28 bytes
-// smaller
+// r4, #0 at +0x1c; str to sp+12 at +0x26 vs sp+16; str of the zeros to sp+0, sp+4, sp+8 vs sp+4, sp+8, sp+12; size
+// 0x1c4 vs 0x1e0; 98 words differ (first +0x4)
 Unk02040018E *func_0201c46c(Unk0201c46c *a) {
     Unk0201c46cA l;
     Unk02040018E *r;

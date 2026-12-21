@@ -67,9 +67,9 @@ void UnkStruct_0207e554::func_02079dd8() {
             n = func_020b4554(&f);
         }
         mUnk_6fbc = func_020b20e8(((n >> 2) + 1) << 2);
-        func_0202b6f4(&mUnk_7014, 0x800);
-        func_0202b688(&mUnk_7014, mUnk_5fb4);
-        func_0202b5c8(&mUnk_7014, 5, 0x2800, 0x60, 0x800);
+        func_0202b6f4((Unk0202ba08 *) &mUnk_7014, 0x800);
+        func_0202b688((Unk0202ba08 *) &mUnk_7014, mUnk_5fb4);
+        func_0202b5c8((Unk0202ba08 *) &mUnk_7014, 5, 0x2800, 0x60, 0x800);
     }
     if (mUnk_7150.mUnk_14 != 0) {
         func_020b45b8(&f, data_020eb158);
@@ -84,7 +84,7 @@ void UnkStruct_0207e554::func_02079dd8() {
     if (mUnk_7150.mUnk_14 == 0) {
         c->mUnk_04 = 0x1060;
     }
-    func_0202b708(&mUnk_7014, (Unk0202ba08B *) p, 5, 0, 0);
+    func_0202b708((Unk0202ba08 *) &mUnk_7014, (Unk0202ba08B *) p, 5, 0, 0);
     if (func_02079dd8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -191,7 +191,6 @@ void UnkStruct_0207e554::func_0207a148(Unk0207e554F *a) {
     }
 }
 
-// non-matching: regs: the add at +0xb4 is `adds r0, r7, r0`, not `adds r0, r0, r7` (operands swapped)
 void UnkStruct_0207e554::func_0207a1a8() {
     s32 t;
     u16 k;
@@ -239,7 +238,10 @@ void UnkStruct_0207e554::func_0207a1a8() {
             Unk0207e554B v = mUnk_7150.mUnk_08[k];
             for (x = 0; x < 4; x++) {
                 for (y = 0; y < 4; y++) {
-                    if (t == data_020f4734->mUnk_04[v.mUnk_00].mUnk_20[x].mUnk_04[y].mUnk_00) {
+                    if (t == ((Unk020f4734B *) ((u8 *) data_020f4734->mUnk_04 + v.mUnk_00 * 80))
+                                 ->mUnk_20[x]
+                                 .mUnk_04[y]
+                                 .mUnk_00) {
                         if (func_02079f60(k) != 0 || func_02079f04(k) != 0) {
                             mUnk_7fca[j] = k;
                             mUnk_81a2 = mUnk_81a2 + 1;

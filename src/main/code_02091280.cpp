@@ -195,7 +195,7 @@ Vec3 Unk02092d04::vfunc_42() {
 }
 
 s32 Unk02092d04::vfunc_72(s32 a, s32 b) {
-    func_02004058();
+    ((UnkStruct_0200568c *) this)->UnkStruct_0200568c::func_v70(a, b);
     return 1;
 }
 

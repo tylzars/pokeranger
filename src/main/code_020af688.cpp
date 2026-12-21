@@ -256,13 +256,13 @@ void func_020b003c(UnkStruct_020b0264 *a) {
                 v.y = p->y;
                 v.z = p->z;
                 v.y += 0x4000;
-                p = a->func_02002544();
+                p = a->vfunc_08();
                 w.x = p->x;
                 w.y = p->y;
                 w.z = p->z;
                 func_020b141c(&v, &w);
                 func_020b1344(&v, 0x2000);
-                p = a->func_02002544();
+                p = a->vfunc_08();
                 x.x = p->x;
                 x.y = p->y;
                 x.z = p->z;
@@ -283,13 +283,13 @@ void func_020b003c(UnkStruct_020b0264 *a) {
                 u.y = p->y;
                 u.z = p->z;
                 u.y += 0x5000;
-                p = a->func_02002544();
+                p = a->vfunc_08();
                 y.x = p->x;
                 y.y = p->y;
                 y.z = p->z;
                 func_020b141c(&u, &y);
                 func_020b1344(&u, e);
-                p = a->func_02002544();
+                p = a->vfunc_08();
                 z.x = p->x;
                 z.y = p->y;
                 z.z = p->z;
@@ -395,7 +395,7 @@ void func_020afdf0(UnkStruct_020b0264 *a) {
         a->mUnk_8c.mUnk_0c = n;
         a->mUnk_84 |= 0x100;
     }
-    p = a->func_02002544();
+    p = a->vfunc_08();
     v = *p;
     v.y += a->mUnk_4b0;
     func_0200702c(((u8 *) a + 8), &v);
@@ -416,7 +416,7 @@ void UnkStruct_020b0264::func_v2(UnkStruct_02064f60 *b) {
 }
 
 s32 func_020afdcc(UnkStruct_020b0264 *a, s32 b, s32 c) {
-    func_02004058();
+    ((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_v70(b, c);
     return 1;
 }
 
@@ -433,10 +433,10 @@ s32 func_020afd70(UnkStruct_020b0264 *a, s32 b) {
 
 void func_020afd14(UnkStruct_020b0264 *a) {
     if (a->UnkStruct_020e421c::mUnk_00 != 0) {
-        Unk02040018F t = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->func_02002544());
+        Unk02040018F t = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
         a->UnkStruct_02046e18::mUnk_18 = t.mUnk_00;
         a->UnkStruct_02046e18::mUnk_1c = t.mUnk_04;
-        a->UnkStruct_02046e18::mUnk_20 = a->func_02002544()->z;
+        a->UnkStruct_02046e18::mUnk_20 = a->vfunc_08()->z;
     }
 }
 

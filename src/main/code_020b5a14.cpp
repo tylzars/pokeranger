@@ -4,10 +4,9 @@
 
 #pragma thumb off
 
-Unk020b5504 *func_020b5a14(Unk020b5504 *a) {
-    while (a->mUnk_000c != 0 || a->mUnk_0010 != 0) {
-        func_020b5530(a);
+Unk020b5504::~Unk020b5504() {
+    while (mUnk_000c != 0 || mUnk_0010 != 0) {
+        func_020b5530(this);
     }
     data_020f5004 = 0;
-    return a;
 }

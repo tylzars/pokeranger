@@ -3,8 +3,8 @@
 
 #pragma thumb off
 
-// non-matching: regs: in the middle branch the words at +8 and +0xc are loaded into ip and r3 where r3 and ip are used
-// the other way round (the loads at +0xac, +0xb4 and the two orrs at +0xb8, +0xbc)
+// non-matching: regs: ldr ip, [r0, #8] and ldr r3, [r0, #12] at +0xac and +0xb4 vs ldr r3 and ldr ip; orr with ip lsl
+// #4 and r3 lsl #6 at +0xb8 and +0xbc vs r3 lsl #4 and ip lsl #6; 4 words differ (first +0xac)
 void func_02007230(Unk02007230 *a, Unk02007230 *b, u32 c) {
     if (b->mUnk_00 != 0) {
         u32 d = a->mUnk_18 = b->mUnk_18;

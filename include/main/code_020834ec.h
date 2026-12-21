@@ -102,8 +102,8 @@ public:
     virtual ~UnkStruct_02084328();
     void func_0208405c();
     virtual s32 func_v26();
-    virtual void func_v27();
-    virtual void func_v28();
+    virtual void vfunc_2();
+    virtual void vfunc_3();
 
     /* 7070 */ UnkStruct_0208fbf8 mUnk_7070;
 };

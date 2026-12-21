@@ -12,5 +12,4 @@ public:
     /* 04 */ UnkStruct_02000d88 mUnk_04;
 };
 
-extern UnkStruct_02000f90 *data_020f1868;
 extern s32 *data_020f186c;

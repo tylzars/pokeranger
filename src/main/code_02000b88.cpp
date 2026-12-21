@@ -40,17 +40,16 @@ inline UnkStruct_02000e10B::UnkStruct_02000e10B() {
 
 inline UnkStruct_02000e10::UnkStruct_02000e10() {}
 
-inline UnkStruct_02001184::UnkStruct_02001184() {
+inline Unk02000b88C::Unk02000b88C() {
     data_020f1860 = (s32) this;
 }
+
+inline UnkStruct_02001184::UnkStruct_02001184() {}
 
 inline UnkStruct_020011a4::UnkStruct_020011a4() {
     VBlankIntrWait();
 }
 
-// non-matching: frame, regs, order: sp adjustment is 24 instead of 32; the locals at [sp,#0] to [sp,#8] and the 16-byte
-// struct at [sp,#12] are laid out 8 bytes lower; the mask at +0x3e uses r2 and r1 instead of r1 and r2; the vtable
-// stores at +0xb8 use r1 and r0 instead of r0 and r1
 void main() {
     u32 c;
     u32 b;
@@ -61,7 +60,7 @@ void main() {
     a.mUnk_08 = -1;
     a.mUnk_0c = 1;
     static UnkStruct_02000e64 d(&a);
-    reg_GX_POWCNT &= 0x7fff;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     u32 *e = func_020b0ef0(data_020f1870, 0);
     static UnkStruct_02000e10 f;
     static UnkStruct_02000dd8 g(e, func_020c7510(0, e));
@@ -70,7 +69,7 @@ void main() {
     static Unk020f187c h;
     static UnkStruct_020011a4 *i = new UnkStruct_020011a4;
     i->func_v2();
-    d2 = c;
+    d2 = *(u32 *) &c;
     func_0200140c((u32 *) data_020f1864, &d2);
 }
 

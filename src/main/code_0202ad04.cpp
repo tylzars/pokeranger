@@ -112,8 +112,8 @@ void func_0202b380(u32 a, Unk020f3988B *b) {
     }
 }
 
-// non-matching: regs: in the second read the ldrh uses r2, the ldrsh r0 and the strh after them stores r2; the ldrh
-// uses r0, the ldrsh r2 and the strh stores r0
+// non-matching: regs: in the second read the ldrh in r2, the ldrsh in r0 and the strh storing r2 vs the ldrh in r0, the
+// ldrsh in r2 and the strh storing r0; 3 words differ (first +0x48)
 void UnkStruct_0202b57c::func_0202b30c() {
     Unk0202ad04B b1;
     volatile Unk0202ad04B a1;
@@ -197,8 +197,8 @@ void UnkStruct_0202b57c::func_0202b12c() {
     }
 }
 
-// non-matching: regs: in the second read the ldrh uses r2, the ldrsh r0 and the strh after them stores r2; the ldrh
-// uses r0, the ldrsh r2 and the strh stores r0
+// non-matching: regs: in the second read the ldrh in r2, the ldrsh in r0 and the strh storing r2 vs the ldrh in r0, the
+// ldrsh in r2 and the strh storing r0; 3 words differ (first +0x44)
 void UnkStruct_0202b57c::func_0202b0bc() {
     Unk0202ad04B b1;
     volatile Unk0202ad04B a1;

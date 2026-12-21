@@ -38,7 +38,7 @@ struct Unk02007048 : public Unk02007354 {
     Unk02007048();
     Unk02007048(Unk02007048B *b);
     virtual ~Unk02007048();
-    virtual s32 *vfunc_08();
+    virtual Vec3 *vfunc_08();
 
     /* 0x030 */ Unk02007048B *mUnk_30;
     /* 0x034 */ Unk020b60f8B *mUnk_34;

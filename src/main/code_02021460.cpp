@@ -52,9 +52,10 @@ void func_02021b40(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
     }
 }
 
-// non-matching: frame, regs, order: the loads from +4..+0x10 of the first element and the shifts before the loop are
-// ordered differently, and in the loop the mla of the element address comes before the store to reg_G3_POLYGON_ATTR
-// here and after it there; 53 words, same size
+// non-matching: frame, regs, order: sub r7, r7, #524288 at +0x60 vs sub r9, r7, #524288 at +0x58; lsl r3, r3, #16 at
+// +0x78 vs the same before the ldr r4, [r1, #16]; str sl, [sp, #24] at +0xb0 vs str r9, [sp, #24] at +0x8c; ldr r4,
+// [pc] at +0xd0 vs ldr r3, [pc]; mla of the element address before the store to reg_G3_POLYGON_ATTR vs after it; 53
+// words differ (first +0x58)
 void func_020218ac(Unk02022808 *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
     s32 f = 0xf800;
     s32 g;

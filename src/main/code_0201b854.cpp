@@ -37,8 +37,6 @@ BOOL func_0201bf2c(void *a, Unk0201b854D *b) {
     return 0;
 }
 
-// non-matching: size, frame: the 12-byte copy from the member at +0x19ec is three ldr/str pairs, where the disassembly
-// has ldmia/stmia through r3 and r2; the locals at sp+20..sp+44 sit at other offsets; 12 bytes larger
 s32 func_0201bd74(Unk02003260A *a, s32 b, Unk02040018E *c, Vec3 *d, Vec3 *e, s32 f) {
     s32 n;
     s32 i;
@@ -68,7 +66,7 @@ s32 func_0201bd74(Unk02003260A *a, s32 b, Unk02040018E *c, Vec3 *d, Vec3 *e, s32
     }
     if (a->mUnk_10 != 0 && a->mUnk_10->mUnk_28 != 0) {
         n = c->mUnk_08;
-        j = c->mUnk_19ec;
+        *(Unk02040480A *) &j = *(Unk02040480A *) &c->mUnk_19ec;
         k = &j;
         p = a->mUnk_10->mUnk_18;
         for (i = 0; i < a->mUnk_10->mUnk_28; i++, p++) {
@@ -102,9 +100,6 @@ s32 func_0201bd74(Unk02003260A *a, s32 b, Unk02040018E *c, Vec3 *d, Vec3 *e, s32
     return 0;
 }
 
-// non-matching: size, frame: the 12-byte copy from the member at +0x19ec is three ldr/str pairs, where the disassembly
-// has ldmia/stmia through r3 and r2 and a pointer spilled to [sp, #16]; sub sp is #28 (#36 in the disassembly); 8 bytes
-// larger
 s32 func_0201bc7c(Unk02003260A *a, s32 b, Unk02040018E *c, Vec3 *d) {
     s32 n;
     s32 i;
@@ -114,7 +109,7 @@ s32 func_0201bc7c(Unk02003260A *a, s32 b, Unk02040018E *c, Vec3 *d) {
     Unk0201b854D *p;
 
     n = c->mUnk_08;
-    g = c->mUnk_19ec;
+    *(Unk02040480A *) &g = *(Unk02040480A *) &c->mUnk_19ec;
     k = &g;
     if (a->mUnk_10 != 0 && a->mUnk_10->mUnk_28 != 0) {
         p = a->mUnk_10->mUnk_18;

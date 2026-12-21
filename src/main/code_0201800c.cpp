@@ -125,8 +125,9 @@ void func_02018280(Unk02017a30 *a) {
     }
 }
 
-// non-matching: regs, order: the pair of word loads at the end of the first branch is made in a different order (str of
-// the first before the second load)
+enum Unk020182c8A { Unk020182c8A_0 };
+enum Unk020182c8B { Unk020182c8B_0 };
+
 void func_020182c8(Unk02017a30 *a, Unk02014c24 *c) {
     u32 i;
     Unk0201800cE *b = (Unk0201800cE *) c;
@@ -149,7 +150,10 @@ void func_020182c8(Unk02017a30 *a, Unk02014c24 *c) {
             a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c = b->mUnk_ee0B[i].mUnk_10;
             a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18 = b->mUnk_ee0B[i].mUnk_1c;
             a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = b->mUnk_ee0B[i].mUnk_28;
-            a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28 = b->mUnk_ee0B[i].mUnk_2c;
+            Unk020182c8A x = (Unk020182c8A) b->mUnk_ee0B[i].mUnk_2c.mUnk_00;
+            Unk020182c8B y = (Unk020182c8B) b->mUnk_ee0B[i].mUnk_2c.mUnk_04;
+            a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00 = (s32) x;
+            a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 = (s32) y;
         } else {
             a->mUnk_24[i].mUnk_00 = 1;
             a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_00 = b->mUnk_ee0[i].mUnk_04;

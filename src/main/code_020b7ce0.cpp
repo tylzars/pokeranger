@@ -46,22 +46,22 @@ void func_020b7e74(Unk020f500c *a) {
     func_020be1a8((Unk020f5a6c *) a, a->mUnk_8c, 0);
 }
 
-// non-matching: size, frame: the branch pair after the compare of the result (beq to the next instruction, then b to
-// the same) is missing; 6 bytes smaller
 s32 func_020b7e40(Unk020f500c *a, s32 b, ...) {
     s32 r;
     func_020b7b88((s32) a);
     r = NNS_SndArcLoadGroup(b, a->mUnk_8c);
-    if (r == 0) {
+    if (r != 0) {
+        0;
+    } else {
+        0;
     }
     return r != 0;
 }
 
-// non-matching: size: the compare of the result with -1 and its bne to the next instruction are missing; 8 bytes
-// smaller
 s32 func_020b7e20(Unk020f500c *a) {
     s32 r = NNS_SndHeapSaveState(a->mUnk_8c);
     if (r == -1) {
+        0;
     }
     return r;
 }
@@ -78,14 +78,15 @@ void func_020b7df0() {
     NNS_SndMain();
 }
 
-// non-matching: size, frame: the branch pair after the first compare of the stored result (beq to the next instruction,
-// then b to the same) is missing, and the compare loads the stored result twice; 6 bytes smaller
 s32 func_020b7d44(Unk020f500c *a, s32 b, s32 c, ...) {
-    volatile s32 e;
+    s32 e;
     s32 r;
     func_020b7b88((s32) a);
     e = func_020bf43c(b, a->mUnk_8c);
-    if (e == 0) {
+    if (e != 0) {
+        0;
+    } else {
+        0;
     }
     if (e == 0) {
         return 0;
@@ -114,5 +115,3 @@ void func_020b7ce0(Unk020f500c *a, ...) {
     func_020b7b88(*(s32 *) &a);
     NNS_SndPlayerStopSeqAll(*(u32 *) (&a + 1));
 }
-
-#pragma optimization_level reset

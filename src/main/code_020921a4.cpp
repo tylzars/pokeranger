@@ -110,14 +110,13 @@ void func_020922dc(Unk02092d04 *a) {
     }
 }
 
-// non-matching: size: the pointer member is loaded again in each outer iteration, then add #32 and mla, where
-// mine hoists the add into ip before the loops; 4 bytes smaller
 Unk02092d04L *func_02092260(Unk02092d04 *a, s32 b) {
     s32 i;
+    Unk020f4734C *v1;
     s32 j;
     if (a->mUnk_490 != 0 && a->mUnk_494 != 0) {
         for (i = 0; i < 4; i++) {
-            Unk020f4734C *v1 = &a->mUnk_490->mUnk_20[i];
+            v1 = &(*(Unk020f4734B **) &a->mUnk_490)->mUnk_20[i];
             for (j = 0; j < 4; j++) {
                 if (b == v1->mUnk_04[j].mUnk_00) {
                     return &a->mUnk_494->mUnk_38[i];

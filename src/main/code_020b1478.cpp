@@ -3,10 +3,9 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-// non-matching: regs: the loads at +0x4 and +0x8 are swapped (r0 pointer first into r3, r1 pointer second into r4)
 void func_020b176c(s32 *a, s32 *b) {
-    s64 s = (s64) *b * *b;
-    s += (s64) *a * *a;
+    s64 s = (s64) *a * *a;
+    s = (s64) *b * *b + s;
     s64 t;
     s32 r;
     reg_CP_DIVCNT = 2;

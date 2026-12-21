@@ -8,11 +8,11 @@
 #include "ov013/code_02106b24.h"
 #include "ov013/code_020fa3a0_ov013.h"
 
-static inline void func_ov013_02106340_inline(Vec3 *a, s32 *b) {
+static inline void func_ov013_02106340_inline(Vec3 *a, Vec3 *b) {
     Vec3 c;
-    c.x = b[0];
-    c.y = b[1];
-    c.z = b[2];
+    c.x = b->x;
+    c.y = b->y;
+    c.z = b->z;
     func_020b144c(a, &c);
 }
 

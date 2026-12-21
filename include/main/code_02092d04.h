@@ -195,7 +195,7 @@ struct Unk02092d04E {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ s16 mUnk_24;
+    /* 24 */ u16 mUnk_24;
     /* 26 */ u8 mUnk_26;
     /* 27 */ u8 mUnk_27;
     /* 28 */ u8 mUnk_28;
@@ -206,7 +206,7 @@ struct Unk02092d04E {
     /* 2d */ u8 mUnk_2d;
     /* 2e */ u8 mUnk_2e;
     /* 2f */ u8 mUnk_2f;
-    /* 30 */ Unk02092d04F mUnk_30[7];
+    /* 30 */ Unk02092d04F mUnk_30[8];
 };
 
 struct Unk02092d04 {

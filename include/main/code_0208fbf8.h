@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020295fc.h"
+#include "main/code_020b20e8.h"
 
 class UnkStruct_0208fffc : public Unk020295fc {
 public:
@@ -33,6 +34,9 @@ struct Unk0208fbf8B {
 
 class UnkStruct_0208fbf8 {
 public:
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
     UnkStruct_0208fbf8() : mUnk_0c24(0) {
         mUnk_0c90 = 0;
         mUnk_0c94 = 0;

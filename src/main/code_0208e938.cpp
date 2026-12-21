@@ -5,8 +5,6 @@
 
 #pragma thumb on
 
-// non-matching: frame, regs, order: locals sit in other stack slots and registers (stores at +0x4 through +0x18
-// differ); 45 words differ from +0x4
 void func_0208e938(UnkStruct_0208eebc *a, s32 b, s32 c, s32 d, signed char e, signed char f, signed char g) {
     s32 h;
     s32 i;
@@ -30,22 +28,23 @@ void func_0208e938(UnkStruct_0208eebc *a, s32 b, s32 c, s32 d, signed char e, si
                 } else {
                     l = j;
                 }
-                func_0208f6ec((Unk0208f6ec *) p, e, (signed char) l, f, g);
-                if (p->mUnk_cc1 == 1) {
-                    p->mUnk_ca0 = c;
+                func_0208f6ec((Unk0208f6ec *) p, *OFFSET_PTR(s8, &e, 0), (signed char) l, *OFFSET_PTR(s8, &f, 0),
+                              *OFFSET_PTR(s8, &g, 0));
+                if (a->mUnk_48[i]->mUnk_cc1 == 1) {
+                    a->mUnk_48[i]->mUnk_ca0 = c;
                 }
                 if (c == 3) {
-                    func_0208f7d4(p, 30, 8);
+                    func_0208f7d4(a->mUnk_48[i], 30, 8);
                 } else if (c == 7) {
-                    func_0208f7d4(p, 9, k);
+                    func_0208f7d4(a->mUnk_48[i], 9, k);
                 } else {
-                    func_0208f7d4(p, 8, 8);
+                    func_0208f7d4(a->mUnk_48[i], 8, 8);
                 }
             } else {
                 if (p->mUnk_cc1 == 1) {
                     p->mUnk_ca0 = d;
                 }
-                func_0208f7d4(p, 8, 1);
+                func_0208f7d4(a->mUnk_48[i], 8, 1);
             }
         }
     }

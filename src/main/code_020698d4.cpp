@@ -36,14 +36,12 @@ void func_02069928(Unk020698d4 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     }
 }
 
-// non-matching: size, frame: 12 bytes larger; the incoming r0, r2 and r3 are kept in fp, r8, r7; the 12-byte copy to
-// the stack at +0x2c is three ldr/str pairs placed before the call setup, not an ldm/stm after the last call; the pool
-// address loads come in another order
 BOOL func_020699d0(s32 a, s32 b, Unk02003260A *c, Vec3 *d, Vec3 *e, s32 f, u16 g, Unk020698d4_Q *h, Unk020698d4_P *i) {
     Unk020f46b4B *t = func_020697ec(data_020f46b4, b);
     s32 m;
-    s32 k;
-    Unk020698d4_R r;
+    s16 k;
+    Unk02067cf4 r;
+    s32 n;
 
     func_020b11e8(t->mUnk_c_11 << 12, 100);
     switch (b) {
@@ -92,13 +90,15 @@ BOOL func_020699d0(s32 a, s32 b, Unk02003260A *c, Vec3 *d, Vec3 *e, s32 f, u16 g
             m = 4;
             break;
     }
-    r.mUnk_08 = *d;
-    func_02067214(&r, data_020f46b0, &r.mUnk_08, e, m, k, c, i->mUnk_04, g, t->mUnk_8_0, func_020b11c4(), f, h->mUnk_3a);
-    if (r.mUnk_04 != 0) {
-        h->mUnk_04 = r.mUnk_08.x;
-        h->mUnk_08 = r.mUnk_08.y;
-        h->mUnk_0c = r.mUnk_08.z;
-        h->mUnk_10 = r.mUnk_04;
+    n = func_020b11c4();
+    Vec3 v = *d;
+    func_02067214(&r, data_020f46b0, &v, e, m, k, c, i->mUnk_04, g, t->mUnk_8_0, n, f, h->mUnk_3a);
+    s32 o = r.mUnk_04;
+    if (o != 0) {
+        h->mUnk_04 = v.x;
+        h->mUnk_08 = v.y;
+        h->mUnk_0c = v.z;
+        h->mUnk_10 = o;
         h->mUnk_58 = a;
         func_02007830(&h->mUnk_50, c);
         h->mUnk_3a = i->mUnk_2c;
@@ -112,7 +112,7 @@ BOOL func_020699d0(s32 a, s32 b, Unk02003260A *c, Vec3 *d, Vec3 *e, s32 f, u16 g
     return 0;
 }
 
-s32 func_02069bec(s32 a) {
+s16 func_02069bec(s32 a) {
     switch (a) {
         case 4:
             return 0x800;

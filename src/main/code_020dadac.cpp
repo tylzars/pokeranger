@@ -15,8 +15,9 @@ static inline s32 func_020dae88_inline(Unk020dadacB *p, Unk020dadacB *q) {
     return 0;
 }
 
-// non-matching: size: 0x314 vs 0x2f0 bytes, 57 words from +0x14; the second argument is held in r5 vs r4; the pointer
-// to data_020f1608 loads after the null test vs before it; 36 bytes larger
+// non-matching: size: 0x304 vs 0x2f0 bytes, 52 words from +0x14; the second argument is held in r5 vs r4; the pointer
+// to data_020f1608 loads after the null test vs before it; the call argument built with a branch vs addne/addeq; 20
+// bytes larger
 void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
     Unk020dadacB *p;
     s32 n;
@@ -60,6 +61,7 @@ void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
     }
     p = (Unk020dadacB *) (b->mUnk_00 - 8);
     if (func_020dae88_inline(p, &data_020f1608) != 0) {
+    L1:
         n = b->mUnk_0c;
         e = c->mUnk_20;
         f = c->mUnk_21;
@@ -78,11 +80,13 @@ void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
             c->mUnk_21 = f;
         }
     } else if (func_020dae88_inline(p, &data_020f1618) != 0) {
+    L2:
         func_020dae88(a, b->mUnk_08, c);
     } else if (func_020dae88_inline(p, &data_020f1628) == 0) {
         if (func_020dae88_inline(p, &data_020f1608) != 0) {
+            goto L1;
         } else if (func_020dae88_inline(p, &data_020f1618) != 0) {
-            func_020dae88(a, b->mUnk_08, c);
+            goto L2;
         }
     }
     c->mUnk_1c = g.mUnk_00;

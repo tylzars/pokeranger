@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_020295fc.h"
 #include "main/code_02097f4c.h"
+#include "main/code_02098950.h"
 #include "main/code_02099bd8.h"
 #include "main/code_02097ef0.h"
 #include "main/code_020b7ac8.h"
@@ -39,7 +40,14 @@ UnkStruct_0209a850 *func_0209a818(UnkStruct_0209a850 *a, s32 b);
 void func_0209a830(Unk020295fc *a, s32 b, s32 c);
 void func_0209aaa0(s32 a, void *b, u32 c, s32 d);
 
-class UnkStruct_0209a610 : public UnkStruct_02097ef0 {
+class Unk0209a708A {
+public:
+    Unk0209a708A() {
+        func_02098950((Unk02097f4c *) ((u8 *) this + 0x1c));
+    }
+};
+
+class UnkStruct_0209a610 : public Unk0209a708A, public UnkStruct_02097ef0 {
 public:
     UnkStruct_0209a610(s32 b, s32 c, s32 d, s32 e, s32 f);
     UnkStruct_0209a610(Unk0209a3a8 *b);

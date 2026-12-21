@@ -18,9 +18,9 @@
 
 #pragma thumb on
 
-// non-matching: frame, pool, regs, order: in each loop the add of #0x7588 to r6 follows the call to func_0208e140 and
-// the first argument of the last call is loaded through r7; here the load of data_020f18ac comes first and that
-// argument is loaded again from r6 with an offset register; the literal pool words are 4 bytes lower; same size
+// non-matching: frame, pool, regs, order: in each loop the load of data_020f18ac comes first and the last call's first
+// argument is loaded from r6 with an offset register vs the add of #0x7588 to r6 after the call to func_0208e140 and
+// that argument loaded through r7; the literal pool words are 4 bytes lower vs higher; 266 words differ (first +0x8)
 s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
     s32 i;
     s32 k;
@@ -80,7 +80,7 @@ s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
                 }
             }
             if (mUnk_764e == 0) {
-                v5 = mUnk_75c9;
+                v5 = mUnk_75b4.mUnk_15;
                 v6 = mUnk_764d;
                 if (v5 != v6) {
                     n = (v6 + 5) % 6;
@@ -171,7 +171,7 @@ s32 UnkStruct_020737c8::func_020717f8(u16 a, u16 b) {
                         }
                     }
                     mUnk_764e = 1;
-                    if (mUnk_75cc != 0) {
+                    if (mUnk_75b4.mUnk_18 != 0) {
                         ((Unk020737c8C *) &mUnk_0050)->vfunc_2(37);
                     }
                 } else {

@@ -25,17 +25,21 @@
 #include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-// non-matching: size: 12 bytes smaller; one orrs at +0xc2 vs two orrs (constants in r1 and r5); first copy loop
-// pointer r5, index r3 vs pointer r3 with a separate adds #2, index r5
+static inline void func_ov013_020fb840_inline(s32 a, BOOL b) {
+    u32 t = (reg_G2_WININ & ~0x3f) | a;
+    if (b) {
+        t |= 0x20;
+    }
+    reg_G2_WININ = t;
+}
+
 UnkStruct_0201e8d0B *func_ov013_020fb840(UnkStruct_021033d4 *a, s32 b, s32 c) {
     vu16 z;
+    s32 i;
     u16 *p;
     Unk020194b0 *g;
     Unk020f18ac *q;
     u32 n;
-    s32 i;
-    u32 t;
-    u32 e;
     func_ov013_02101bc8(a);
     func_ov013_02101b94(a);
     func_ov013_02101b54(a);
@@ -51,15 +55,9 @@ UnkStruct_0201e8d0B *func_ov013_020fb840(UnkStruct_021033d4 *a, s32 b, s32 c) {
             func_ov013_02101c6c(a);
             func_ov013_02101d70(a);
             reg_G2_WIN0H = 0xff;
-            e = 0x20;
-            reg_G2_WIN0V = e;
-            t = reg_G2_WININ & ~0x3f;
-            t |= 0x1f;
-            t |= e;
-            reg_G2_WININ = t;
-            t = reg_G2_WINOUT & ~0x3f;
-            t |= 0x1f;
-            reg_G2_WINOUT = t;
+            reg_G2_WIN0V = 0x20;
+            func_ov013_020fb840_inline(0x1f, TRUE);
+            reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, -8);
             a->mUnk_bd60 = 30;
@@ -110,13 +108,18 @@ UnkStruct_0201e8d0B *func_ov013_020fb840(UnkStruct_021033d4 *a, s32 b, s32 c) {
             a->mUnk_bd98 = (Unk020f18ac *) func_020b2118(0x260c);
             func_0201579c(data_020f18ac, a->mUnk_bd98);
             i = func_02001dd8(data_020f187c, a->mUnk_bd98, 0x260c, 0, 1);
-            if (i == 3 || i == 4 || i == 5) {
-                if (a->mUnk_bc64 != 0) {
-                    func_ov015_02108c9c();
-                }
-                func_ov013_020faf54(a);
-            } else {
-                a->mUnk_bd6e = 14;
+            switch (i) {
+                case 3:
+                case 4:
+                case 5:
+                    if (a->mUnk_bc64 != 0) {
+                        func_ov015_02108c9c();
+                    }
+                    func_ov013_020faf54(a);
+                    break;
+                default:
+                    a->mUnk_bd6e = 14;
+                    break;
             }
             break;
         case 14:
@@ -142,16 +145,21 @@ UnkStruct_0201e8d0B *func_ov013_020fb840(UnkStruct_021033d4 *a, s32 b, s32 c) {
                     func_ov015_02108c9c();
                 }
                 i = func_02001f54(data_020f187c, a->mUnk_bd98, 0);
-                if (i == 3 || i == 4 || i == 5) {
-                    OFFSET_PTR(Unk021033d4B, a, 0x9c)->func_v4(0);
-                    func_ov013_020faf54(a);
-                } else {
-                    if (a->mUnk_bd98 != 0) {
-                        func_020b20cc(a->mUnk_bd98);
-                        a->mUnk_bd98 = 0;
-                    }
-                    a->mUnk_bd60 = 30;
-                    a->mUnk_bd6e = 10;
+                switch (i) {
+                    case 3:
+                    case 4:
+                    case 5:
+                        OFFSET_PTR(Unk021033d4B, a, 0x9c)->func_v4(0);
+                        func_ov013_020faf54(a);
+                        break;
+                    default:
+                        if (a->mUnk_bd98 != 0) {
+                            func_020b20cc(a->mUnk_bd98);
+                            a->mUnk_bd98 = 0;
+                        }
+                        a->mUnk_bd60 = 30;
+                        a->mUnk_bd6e = 10;
+                        break;
                 }
             } else {
                 if (--a->mUnk_bd60 == 0) {

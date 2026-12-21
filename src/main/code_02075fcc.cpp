@@ -489,12 +489,11 @@ void UnkStruct_02077694::func_v22() {
     }
 }
 
-// non-matching: pool, regs, order: the ldrh of the +0x3cce member comes before the load of data_020f398c, here after
-// it; 4 words differ
+enum Unk02076dd0A { Unk02076dd0A_0 };
+
 void func_02076dd0(void *a, u16 b, u16 c, u8 d) {
     Unk02077694C *t = (Unk02077694C *) a;
     u8 e;
-    u16 f;
     if (t->mUnk_3cce == 0) {
         t->mUnk_3cca = c;
         t->mUnk_3cce = b;
@@ -517,7 +516,7 @@ void func_02076dd0(void *a, u16 b, u16 c, u8 d) {
                 t->mUnk_3cc8 = 1;
             }
         }
-        f = t->mUnk_3cce;
+        Unk02076dd0A f = (Unk02076dd0A) t->mUnk_3cce;
         e = data_020f398c->mUnk_00[f].mUnk_00->mUnk_30->mUnk_0c;
         t->mUnk_3c34.func_020786ec(80, 20, 32, d);
         t->mUnk_3c5c.func_02078238(200, 127, 16, e, d);

@@ -390,8 +390,8 @@ void func_0201665c(Unk02017a30 *a) {
     }
 }
 
-// non-matching: size, frame: 8 bytes larger; param b is copied to r7 instead of being stored at [sp,#0]; r6 and r7 swap
-// roles in the loops
+// non-matching: size, frame: param b copied to r7 and the product b * t in r3 vs param b stored at [sp,#0] and the
+// product in r7; 0x3b8 bytes vs 0x3b0 bytes, 221 words differ (first +0x4)
 s32 func_020162ac(Unk02017a30 *a, s32 b, Vec3 *c, u8 d, u8 e, u8 f) {
     Vec3 *v1;
     s32 t = a->mUnk_1c;
@@ -571,8 +571,8 @@ s32 func_020161f4(Unk02017a30 *a, s32 b) {
     return 1;
 }
 
-// non-matching: size: 8 bytes larger; the multiply of b by 0x68 is done again after the loop instead of kept in r6; r0
-// and r1 are moved to r2 and r0
+// non-matching: size: the multiply of b by 0x68 is done again after the loop and r0, r1 are moved to r2, r0 vs the
+// multiply kept in r6 and a, b left in r0, r1; 0xb8 bytes vs 0xb0 bytes, 36 words differ (first +0x4)
 s32 func_02016144(Unk02017a30 *a, s32 b) {
     if (b == 255) {
         return 0;
@@ -664,20 +664,20 @@ void func_02016048(Unk02017a30 *a, s32 b) {
     }
 }
 
-// non-matching: frame: the stack slots at sp+16 and sp+20 are swapped
 void func_02015d6c(Unk02017a30 *a) {
     Vec3 v1, v2, v3, v4;
     s32 n = func_02016740(a);
     u32 i;
     s32 k;
     s32 d1;
-    Unk02017a30C *v5;
     u8 *v6;
     if (n < 2) {
         return;
     }
-    v5 = func_02015d6c_inline(a, n - 1);
     s32 v7 = 1;
+    enum Unk02015d6cA { Unk02015d6cA_0 };
+    Unk02015d6cA t5 = (Unk02015d6cA) func_02015d6c_inline(a, n - 1);
+    Unk02017a30C *v5 = (Unk02017a30C *) t5;
     for (i = 1; i < a->mUnk_20; i++) {
         Unk02017a30B *e = &a->mUnk_24[i];
         if (func_02007818(&e->mUnk_04)) {

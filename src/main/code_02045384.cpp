@@ -49,7 +49,7 @@ void func_02045384(Unk02044bd4 *a) {
                 continue;
             }
             r6 = (Unk02044bd4 *) ((u8 *) a + i * 40);
-            c = *(Vec3 *) r6->mUnk_214[0].mUnk_00->vfunc_08();
+            c = *r6->mUnk_214[0].mUnk_00->vfunc_08();
             if (func_02045384_inline(&v, &c)) {
                 continue;
             }

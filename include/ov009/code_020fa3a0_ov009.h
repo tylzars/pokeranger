@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "registers.h"
 #include "main/code_02098a8c.h"
 #include "main/code_0208eebc.h"
 #include "main/code_02099b40.h"
@@ -62,17 +63,18 @@ struct Unk020fa3a0D {
     /* 00 */ UnkStruct_0209a610 *mUnk_00;
 };
 
+inline Unk020fa3a0::Unk020fa3a0(s32 a) {
+    mUnk_00 = 0;
+    Unk020fa3a0D t(func_0209ac38(1, a, 0, 0, 0, 0));
+    func_reset(t.func_release());
+    func_02099b40(mUnk_00, 1);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1300;
+    mUnk_00->mUnk_4d = mUnk_00->mUnk_4d & ~8;
+}
+
 struct Unk020fa3a0B {
     Unk020fa3a0B(s32 a) {
-        Unk020fa3a0 *h = new Unk020fa3a0;
-        if (h != 0) {
-            h->mUnk_00 = 0;
-            Unk020fa3a0D t(func_0209ac38(1, a, 0, 0, 0, 0));
-            h->func_reset(t.func_release());
-            func_02099b40(h->mUnk_00, 1);
-            *(vu32 *) 0x04000000 = (*(vu32 *) 0x04000000 & 0xffffe0ff) | 0x1300;
-            h->mUnk_00->mUnk_4d &= ~8;
-        }
+        Unk020fa3a0 *h = new Unk020fa3a0(a);
         mUnk_00 = h;
     }
     ~Unk020fa3a0B() {

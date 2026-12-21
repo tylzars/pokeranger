@@ -74,8 +74,6 @@ void func_02019fcc(Unk020f18ac *a) {
     a->mUnk_0010 = func_02001650();
 }
 
-// non-matching: regs, order: in the loops over 0x25 and 0xd6 bytes the zero value is in r0 and the counter in r0/r1 (r1
-// and r0 in the other order); same size
 void func_02019e10(Unk02014c24 *a) {
     s32 i;
     s32 j;
@@ -88,14 +86,14 @@ void func_02019e10(Unk02014c24 *a) {
     for (i = 0; i < 0x100; i++) {
         a->mUnk_0030.mUnk_00[i] = 0;
     }
-    for (j = 0; j < 0x7b; j++) {
+    for (i = 0; i < 0x7b; i++) {
         Unk020f4fc8 *d = data_020f4fc8;
-        a->mUnk_0430.mUnk_00[j] = j != 0 ? d->mUnk_0c[j & 0xffff].mUnk_04 : 0;
+        a->mUnk_0430.mUnk_00[i] = i != 0 ? d->mUnk_0c[i & 0xffff].mUnk_04 : 0;
     }
-    for (k = 0; k < 0x25; k++) {
-        a->mUnk_061c.mUnk_00[k] = 0;
+    for (i = 0; i < 0x25; i++) {
+        a->mUnk_061c.mUnk_00[i] = 0;
     }
-    a->mUnk_0030.mUnk_00[0x65] = 1;
+    a->mUnk_0030.mUnk_00[0x69] = 1;
     a->mUnk_0030.mUnk_00[0xcd] = 0xdac;
     a->mUnk_0030.mUnk_00[0xcf] = 0x1388;
     a->mUnk_0030.mUnk_00[0x7e] = 0xc350;
@@ -119,11 +117,12 @@ void func_02019e10(Unk02014c24 *a) {
     a->mUnk_064a = 0;
     a->mUnk_064b = 0;
     a->mUnk_064c = 0;
-    a->mUnk_0cb8 = OS_GetTick() | 1;
-    for (j = 0; j < 0x41; j++) {
-        a->mUnk_0cbc.mUnk_000[j].mUnk_00 = 0;
-        a->mUnk_0cbc.mUnk_000[j].mUnk_01 = 0;
-        a->mUnk_0cbc.mUnk_000[j].mUnk_04 = 0x14996ff;
+    s32 t = OS_GetTick();
+    a->mUnk_0cb8 = t | 1;
+    for (i = 0; i < 0x41; i++) {
+        a->mUnk_0cbc.mUnk_000[i].mUnk_00 = 0;
+        a->mUnk_0cbc.mUnk_000[i].mUnk_01 = 0;
+        a->mUnk_0cbc.mUnk_000[i].mUnk_04 = 0x14996ff;
     }
     a->mUnk_0ec4.mUnk_000 = 0;
     a->mUnk_14e0.mUnk_00 = 0;
@@ -350,21 +349,20 @@ u8 func_020197e8(Unk020194b0 *a) {
     return (d->mUnk_7430 + e * 12 - 12)[5];
 }
 
-// non-matching: regs: the pointer loaded from the data symbol is in r2 and the clamped value in r3 (r3 and r2 in the
-// other order); same size
 u32 func_0201979c(Unk020194b0 *a) {
     s32 e = a->mUnk_9da;
     if (e <= 0) {
         return 0;
     }
-    if (e < data_020f18ac->mUnk_743c) {
+    Unk020f18ac *const d = data_020f18ac;
+    if (e < d->mUnk_743c) {
         s32 g = e + 1;
         if (g < 1) {
             g = 1;
-        } else if (g > data_020f18ac->mUnk_743c) {
-            g = data_020f18ac->mUnk_743c;
+        } else if (g > d->mUnk_743c) {
+            g = d->mUnk_743c;
         }
-        return (data_020f18ac->mUnk_7438 + g)[-1].mUnk_0c;
+        return (d->mUnk_7438 + g)[-1].mUnk_0c;
     }
     return 0;
 }

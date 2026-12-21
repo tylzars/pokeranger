@@ -37,9 +37,8 @@ void func_0206634c(s32 a, s32 b) {
     }
 }
 
-// non-matching: regs, order: the table entry for case 3 jumps to the branch at +0x48, not +0x5c; the negate at +0x84
-// writes r2 and the mla at +0x8c uses r2, where r0 is used; the add of the +0x40 member address at +0x88 comes after
-// the negate, not after the mla
+// non-matching: regs, order: table entry for case 3 at +0x2c: b 0x5c vs b 0x48; rsb at +0x84: r2 vs r0; add at +0x88 vs
+// mla at +0x88; 6 words differ (first +0x2c)
 void func_02066480(s32 a, s32 b) {
     vu32 *r = (vu32 *) 0x04000038;
     Unk020c1404 v;

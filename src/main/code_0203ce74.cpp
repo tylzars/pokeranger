@@ -119,8 +119,9 @@ void func_0203cf30(UnkStruct_020346f0 *a) {
     }
 }
 
-// non-matching: size: the second load of mUnk_4a8 after each bit test is reused, not reloaded (the and and the clear
-// share one register); the second load and compare of mUnk_682 is dropped; 4 bytes smaller
+// non-matching: size: adds r3, r2, #0 before each and of mUnk_4a8 and no ldr after the beq vs the and in r2 and an ldr
+// of mUnk_4a8 after the beq; no second ldrh of mUnk_682 before the second cmp #10 vs an ldrh before it; size 0x304 vs
+// 0x308
 int func_0203d1ec(UnkStruct_020346f0 *a) {
     a->mUnk_620++;
     if (a->mUnk_61c != 0) {

@@ -44,55 +44,49 @@ static inline void func_ov001_020fd744_inline(Unk020fb59cC *s, u32 k) {
     }
 }
 
-// non-matching: frame, regs, order: the frame is 20 bytes where 12 are used; the 16-bit stack argument is stored to a
-// slot where it is reloaded from the argument slot at each use; the stack arguments are loaded after the first call
-// where they are loaded before it; 56 words differ
 void func_ov001_020fe5ac(Unk020fb59cC *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32 g, s32 h) {
-    s32 t1 = (f - 0x80000) / 128;
-    s32 t2 = -(g - 0x60000) / 96;
+    f = (f - 0x80000) / 128;
+    g = -(g - 0x60000) / 96;
     s32 q = Abs((d - b << 12) / 256);
-    s32 r0 = Abs(((e - c) << 12) / 192);
+    s32 r0 = Abs((((s32) e - c) << 12) / 192);
     u32 v1 = (u16) (s16) (c << 4) << 16;
     u32 v2 = (u16) (s16) (b << 4);
     reg_G3_TEXCOORD = v2 | v1;
-    u32 y1 = (u16) (s16) (t2 + r0) << 16;
-    u32 x1 = (u16) (s16) (t1 - q);
+    u32 y1 = (u16) (s16) (g + r0) << 16;
+    u32 x1 = (u16) (s16) (f - q);
     reg_G3_VTX_16 = x1 | y1;
     reg_G3_VTX_16 = (u16) (s16) h;
     u32 v3 = (u16) (s16) (d << 4);
     reg_G3_TEXCOORD = v3 | v1;
-    u32 x2 = (u16) (s16) (t1 + q);
+    u32 x2 = (u16) (s16) (f + q);
     reg_G3_VTX_XY = x2 | y1;
     u32 v4 = (u16) (s16) (e << 4) << 16;
     reg_G3_TEXCOORD = v3 | v4;
-    u32 y2 = (u16) (s16) (t2 - r0) << 16;
+    u32 y2 = (u16) (s16) (g - r0) << 16;
     reg_G3_VTX_XY = x2 | y2;
     reg_G3_TEXCOORD = v2 | v4;
     reg_G3_VTX_XY = x1 | y2;
 }
 
-// non-matching: size, frame: the frame is 28 bytes where 20 are used; the stack arguments are loaded after the first
-// call where they are loaded before it, and the r3 argument is kept in r7 where it is stored to a slot; the 16-bit
-// stack argument is kept in a slot where it is reloaded; 4 bytes smaller
 void func_ov001_020fe460(Unk020fb59cC *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32 g, s32 h, s32 i) {
-    s32 t1 = (f - 0x80000) / 128;
-    s32 t2 = -(g - 0x60000) / 96;
+    f = (f - 0x80000) / 128;
+    g = -(g - 0x60000) / 96;
     s32 q = Abs((s32) ((func_020d8bb4((d - b << 12) / 256, i) + 0x800) >> 12));
-    s32 r1 = Abs((s32) ((func_020d8bb4(((e - c) << 12) / 192, i) + 0x800) >> 12));
+    s32 r1 = Abs((s32) ((func_020d8bb4((((s32) e - c) << 12) / 192, i) + 0x800) >> 12));
     u32 v1 = (u16) (s16) (c << 4) << 16;
     u32 v2 = (u16) (s16) (b << 4);
     reg_G3_TEXCOORD = v2 | v1;
-    u32 y1 = (u16) (s16) (t2 + r1) << 16;
-    u32 x1 = (u16) (s16) (t1 - q);
+    u32 y1 = (u16) (s16) (g + r1) << 16;
+    u32 x1 = (u16) (s16) (f - q);
     reg_G3_VTX_16 = x1 | y1;
     reg_G3_VTX_16 = (u16) (s16) h;
     u32 v3 = (u16) (s16) (d << 4);
     reg_G3_TEXCOORD = v3 | v1;
-    u32 x2 = (u16) (s16) (t1 + q);
+    u32 x2 = (u16) (s16) (f + q);
     reg_G3_VTX_XY = x2 | y1;
     u32 v4 = (u16) (s16) (e << 4) << 16;
     reg_G3_TEXCOORD = v3 | v4;
-    u32 y2 = (u16) (s16) (t2 - r1) << 16;
+    u32 y2 = (u16) (s16) (g - r1) << 16;
     reg_G3_VTX_XY = x2 | y2;
     reg_G3_TEXCOORD = v2 | v4;
     reg_G3_VTX_XY = x1 | y2;

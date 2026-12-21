@@ -45,8 +45,17 @@
 #include "main/code_02003e88.h"
 #include "main/code_02002708.h"
 
-// non-matching: frame, order: at +0xf8 the stores to sp+32 and sp+36 follow the stores to sp+24 and sp+28 vs the
-// stores to sp+40 and sp+44 precede them; add r0,sp,#40 at +0x206 vs add r0,sp,#32; 9 words differ
+enum Unk020fdeb4A { Unk020fdeb4A_0 };
+
+static inline Unk0205f2c4J func_ov002_020fdeb4_inline(Vec3 *q, UnkStruct_02049e1c *o) {
+    Unk0205f2c4J w;
+    Unk020fdeb4A y = (Unk020fdeb4A) (((q->z - o->mUnk_1a10.z - o->mUnk_19ec.z) >> 9) -
+                                     ((q->y - o->mUnk_1a10.y - o->mUnk_19ec.y) >> 9));
+    w.mUnk_00 = ((q->x - o->mUnk_1a10.x - o->mUnk_19ec.x) >> 9) + 128;
+    w.mUnk_04 = (s32) y + 96;
+    return w;
+}
+
 s32 Unk020fb90c::func_ov002_020fdeb4() {
     s32 r4 = func_020077b8(&mUnk_5f8B);
     func_02007794(&mUnk_5f8B);
@@ -81,11 +90,7 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
         if (mUnk_08 == 0) {
             Vec3 *q = func_020077c8(&mUnk_5f8B);
             UnkStruct_02049e1c *o = mUnk_1cC;
-            Unk0205f2c4J w;
-            w.mUnk_04 =
-                ((q->z - o->mUnk_1a10.z - o->mUnk_19ec.z) >> 9) - ((q->y - o->mUnk_1a10.y - o->mUnk_19ec.y) >> 9) + 96;
-            w.mUnk_00 = ((q->x - o->mUnk_1a10.x - o->mUnk_19ec.x) >> 9) + 128;
-            Unk0205f2c4J v = w;
+            Unk0205f2c4J v = func_ov002_020fdeb4_inline(q, o);
             func_0205f4e0(p, &v);
             mUnk_08++;
         } else if (mUnk_08 == 1 && func_0205ff18(&p->mUnk_03c4)) {
@@ -470,7 +475,6 @@ s32 Unk020fb90c::func_ov002_020fe880(s32 a, u8 b, u8 c) {
     return 0;
 }
 
-// non-matching: order: load of [r4+28] and its +8 member after the add of sp+24 vs before; 3 words differ (first +0x44)
 s32 Unk020fb90c::func_ov002_020fe8b8(s32 a, UnkStruct_020346f0 *b, u8 c, u8 d) {
     if (mUnk_68 == 0) {
         if (a == 0) {
@@ -484,7 +488,8 @@ s32 Unk020fb90c::func_ov002_020fe8b8(s32 a, UnkStruct_020346f0 *b, u8 c, u8 d) {
         }
         u8 e;
         u32 f;
-        s32 g = mUnk_1cC->mUnk_04;
+        enum Unk020fe8b8D { Unk020fe8b8D_0 };
+        Unk020fe8b8D g = (Unk020fe8b8D) mUnk_1cC->mUnk_04;
         if (func_0201ae9c(data_020f18b4, g, 0, &f, &e)) {
             if (f != 0) {
                 if (e != 0) {
@@ -516,12 +521,12 @@ s32 Unk020fb90c::func_ov002_020fe8b8(s32 a, UnkStruct_020346f0 *b, u8 c, u8 d) {
     return 1;
 }
 
-// non-matching: order: load of [r4+28] and its +8 member after the add of sp+12 vs before; 4 words differ (first +0x10)
 s32 Unk020fb90c::func_ov002_020fe9e4(s32 a, const u8 *b, s32 c) {
     if (mUnk_68 == 0) {
         u8 e;
         u32 f;
-        s32 g = mUnk_1cC->mUnk_04;
+        enum Unk020fe9e4B { Unk020fe9e4B_0 };
+        Unk020fe9e4B g = (Unk020fe9e4B) mUnk_1cC->mUnk_04;
         if (func_0201ae9c(data_020f18b4, g, 0, &f, &e)) {
             if (f != 0) {
                 if (e != 0) {

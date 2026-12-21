@@ -4,8 +4,8 @@
 
 #pragma thumb on
 
-s32 *Unk02007048::vfunc_08() {
-    return &mUnk_4c;
+Vec3 *Unk02007048::vfunc_08() {
+    return (Vec3 *) &mUnk_4c;
 }
 
 // non-matching: size: the delete-call destructor copy emitted by this definition is Thumb and 0x2c bytes where the ARM

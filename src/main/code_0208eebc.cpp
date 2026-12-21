@@ -10,7 +10,6 @@
 
 #pragma thumb on
 
-// non-matching: size: cmp r4, #0 at +0x2e and beq.n at +0x30 precede the constructor call; 4 bytes larger
 UnkStruct_0208eebc::UnkStruct_0208eebc(u16 a, s32 b) {
     s32 i;
     s32 j;
@@ -21,10 +20,7 @@ UnkStruct_0208eebc::UnkStruct_0208eebc(u16 a, s32 b) {
         mUnk_48[i] = 0;
     }
     for (j = 0; j < b; j++) {
-        UnkStruct_0208fbf8 *p = (UnkStruct_0208fbf8 *) func_020b2118(0xcc8);
-        if (p != 0) {
-            new (p) UnkStruct_0208fbf8(a);
-        }
+        UnkStruct_0208fbf8 *p = new UnkStruct_0208fbf8(a);
         mUnk_48[j] = (UnkStruct_0208802cD *) p;
     }
     if (mUnk_40 == 0) {

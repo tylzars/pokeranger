@@ -20,7 +20,7 @@ void func_020073a0(Unk02007354 *a) {
         p = q;
         q = q->mUnk_04;
     }
-    v = *a->vfunc_08();
+    v = a->vfunc_08()->x;
     h = data_020f1894;
     if (h == 0) {
         data_020f188c = v;

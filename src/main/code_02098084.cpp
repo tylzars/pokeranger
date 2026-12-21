@@ -4,22 +4,23 @@
 
 #pragma thumb on
 
-// non-matching: order: the block with movs r4, #1 for the zero and 0xff20 cases comes after the add #8 block and before
-// the add #4 block; the branches at +0x28, +0x2e and +0x34 go to other offsets
 void func_02098084(void *a, u16 **b) {
     s32 d = 0;
     s32 z = d;
     while (d == 0) {
         if (func_0209814c(a, **b, z, z, z)) {
             u16 v = **b;
-            if (v != 0 && v != 0xff20) {
-                if (v == 0xff27) {
+            switch (v) {
+                case 0xff27:
                     *b += 4;
-                } else {
+                    break;
+                case 0:
+                case 0xff20:
+                    d = 1;
+                    break;
+                default:
                     *b += 2;
-                }
-            } else {
-                d = 1;
+                    break;
             }
         } else {
             d = 1;

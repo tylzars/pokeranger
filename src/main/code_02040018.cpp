@@ -158,8 +158,18 @@ int func_02040288(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-// non-matching: frame: stack: the Vec3 at sp+24 and the Vec3 at sp+48 swap places (the second call writes sp+24, the
-// first sp+48); two of the three Vec3 loads and stores differ in offset
+static inline s32 func_02040310_inline(UnkStruct_020346f0 *a) {
+    Vec3 w;
+    {
+        Vec3 v;
+        func_02040d7c(&v, a);
+        w.x = v.x;
+        w.y = v.y;
+        w.z = v.z;
+    }
+    return func_020414c8(a, &w);
+}
+
 int func_02040310(UnkStruct_020346f0 *a) {
     Unk02040018C *x = (Unk02040018C *) a;
     Vec3 p = func_0205683c(&x->mUnk_2f8);
@@ -167,13 +177,7 @@ int func_02040310(UnkStruct_020346f0 *a) {
     if (q.x > p.x + 0x5000 && q.x < p.x + 0x1b000 && q.z > p.z + 0x5000 && q.z < p.z + 0x13000) {
         return 0;
     }
-    Vec3 v;
-    Vec3 w;
-    func_02040d7c(&v, a);
-    w.x = v.x;
-    w.y = v.y;
-    w.z = v.z;
-    s32 r = func_02044728(x->mUnk_6bc, func_0204487c(func_020414c8(a, &w)), 0x3243);
+    s32 r = func_02044728(x->mUnk_6bc, func_0204487c(func_02040310_inline(a)), 0x3243);
     if (r < 0) {
         r = -r;
     }
@@ -209,8 +213,6 @@ int func_02040444(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-// non-matching: order: the final 12-byte copy is three ldr/str pairs, not ldmia/stmia with the pointer advancing; 4
-// words differ
 void func_02040480(Vec3 *o, UnkStruct_020346f0 *a, int b) {
     Unk02040018C *x = (Unk02040018C *) a;
     Vec3 p = *x->vfunc_76();
@@ -235,17 +237,17 @@ void func_02040480(Vec3 *o, UnkStruct_020346f0 *a, int b) {
     } else if (t.mUnk_04 > 0xa0) {
         p.z = p.z + ((0xa0 - t.mUnk_04) << 9);
     }
-    *o = p;
+    *(Unk02040480A *) o = *(Unk02040480A *) &p;
 }
 
-// non-matching: size, frame: the Vec3 at sp+0 vs the Vec3 at sp+12 swap places; lsls r6, r0, #1 vs adds r6, r0, r0;
-// three ldr/str pairs vs ldmia r2!, stmia r5! in the final copy; 4 bytes larger
 void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a) {
     Unk02040018C *x = (Unk02040018C *) a;
-    s32 d = x->mUnk_4b8->mUnk_08 * 2;
+    s32 d = x->mUnk_4b8->mUnk_08;
+    d = d + d;
+    Vec3 p;
     Vec3 t;
     func_02040d7c(&t, a);
-    Vec3 p = t;
+    *(Unk02040480A *) &p = *(Unk02040480A *) &t;
     Vec3 w;
     w.x = p.x;
     w.y = p.y;
@@ -264,11 +266,9 @@ void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a) {
     }
     s32 k = data_020df688[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     p.z = p.z + d * -(k >> 3);
-    *o = p;
+    *(Unk02040480A *) o = *(Unk02040480A *) &p;
 }
 
-// non-matching: order: final 12-byte copy at +0x118: three ldr/str pairs vs add r3 sp, ldmia r3!, ldr r2, stmia r2!,
-// ldr, str pair; 5 words differ
 void func_02040720(Vec3 *o, UnkStruct_020346f0 *a) {
     Unk02040018C *x = (Unk02040018C *) a;
     Vec3 r;
@@ -332,7 +332,7 @@ void func_02040720(Vec3 *o, UnkStruct_020346f0 *a) {
         r.y = g->y;
         r.z = g->z;
     }
-    *o = r;
+    *(Unk02040480A *) o = *(Unk02040480A *) &r;
 }
 
 int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {

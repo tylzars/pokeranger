@@ -10,7 +10,7 @@
 #pragma thumb on
 
 void func_02004388(UnkStruct_0200568c *a) {
-    if (a->func_020043f4(a->func_02002544(), a->mUnk_3ec) != 0) {
+    if (a->func_020043f4(a->vfunc_08(), a->mUnk_3ec) != 0) {
         a->mUnk_418 &= 0xfdffffff;
     } else {
         a->mUnk_418 |= 0x2000000;

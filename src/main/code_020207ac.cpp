@@ -24,7 +24,7 @@ static inline Vec3 func_020209b0_inline() {
 
 // non-matching: frame, regs, order: the Vec3 holding the inline call result at sp+136 vs sp+112, the zero Vec3 in the
 // second block at sp+112 vs sp+136; the locals read from it in r7/r6/r5 vs r6/r5/r7; mov r9 after the first compare vs
-// before
+// before; 38 words differ (first +0x14)
 s32 func_020209b0(Unk02022808 *a) {
     s32 f = 0;
     s32 g = 0;

@@ -17,15 +17,17 @@ extern u32 data_020f6990;
 extern OSThread data_020f6a84;
 extern OSThread data_020f69f0;
 extern u8 OSi_Initialized[];
+extern char SDK_SYS_STACKSIZE[];
+extern char SDK_IRQ_STACKSIZE[];
 
-// non-matching: size, frame: the compared constant is a pool word of 0 with no relocation, a number here (the branch
-// folds); 0x44 bytes smaller; push is {lr}, not {r4, r5, lr}; the pool words for the base address and 0x400 are shared
+// non-matching: size: 12 bytes smaller; push {lr} vs push {r4, r5, lr}; the base pointer and the zero of the
+// clear loop in caller-saved registers vs r4 and r5
 void func_020c65fc(void) {
     Unk020f699c *p = &data_020f699c;
     OSThread *t;
     s32 i;
     u8 *a;
-    s32 c = 0;
+    s32 c = (s32) SDK_SYS_STACKSIZE;
     u8 *b;
 
     if (data_020f6990 != 0) {
@@ -48,9 +50,9 @@ void func_020c65fc(void) {
     if (c <= 0) {
         a = (u8 *) (0x027c0060 - c);
     } else {
-        a = (u8 *) ((u32) data_027c0000 + 0x3f80 - 0x400 - c);
+        a = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE - c);
     }
-    b = (u8 *) ((u32) data_027c0000 + 0x3f80 - 0x400);
+    b = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
     t->mStackTop = b;
     t->mStackBottom = a;
     t->mStackWarningOffset = 0;

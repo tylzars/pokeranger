@@ -897,8 +897,8 @@ s32 UnkStruct_0210b9d8::func_ov002_02106f38(s32 a) {
     return 0;
 }
 
-// non-matching: size, frame: push {lr}, sub sp, #4 vs push {r4, lr}; the pointer loads at +0x4, +0x8 and +0x14:
-// r1 and r2 vs r3 and r4; movs r1 and adds r2 before the bl vs no movs; 0x54 vs 0x4c
+// non-matching: size, frame: push {lr}, sub sp, #4 vs push {r4, lr}; the loads at +0x4, +0x8 and +0x14: r1 and r2
+// vs r3 and r4; movs r1 and adds r2 before the bl vs no movs; 0x54 vs 0x4c
 s32 UnkStruct_0210b9d8::func_ov002_02106eec() {
     Unk020fb90c *p = mUnk_bfa4[data_020f18ac->mUnk_56e4];
     if (p != 0 && (p->mUnk_1d8 != 0 || p->mUnk_428 != 0)) {

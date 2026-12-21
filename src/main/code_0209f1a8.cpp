@@ -76,43 +76,40 @@ s32 func_0209f2ac(UnkStruct_020a2fb4 *a) {
     return 3;
 }
 
-// non-matching: size: 0x18 bytes smaller; the address of the word at +0x28 is formed after its first load, and every
-// later pop reads that word directly at +0x28 while the decrement goes through the address register
 s32 func_0209f2c4(UnkStruct_020a2fb4 *a) {
     s32 t = a->mUnk_34[a->mUnk_28--];
-    s32 *v1 = &a->mUnk_28;
     switch (t) {
         case 0: {
-            s32 v = func_0209ba74((UnkStruct_020a2fb4 *) data_020f475c, a->mUnk_34[(*v1)--]);
+            s32 v = func_0209ba74((UnkStruct_020a2fb4 *) data_020f475c, a->mUnk_34[a->mUnk_28--]);
             a->mUnk_34[++a->mUnk_28] = v;
             break;
         }
         case 1: {
-            s32 x = a->mUnk_34[(*v1)--];
-            s32 y = a->mUnk_34[(*v1)--];
+            s32 x = a->mUnk_34[a->mUnk_28--];
+            s32 y = a->mUnk_34[a->mUnk_28--];
             func_0209b7a8((UnkStruct_020a2fb4 *) data_020f475c, a->mUnk_160, y, x);
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         }
         case 2:
-            data_020f475c->mUnk_454 |= a->mUnk_34[(*v1)--];
-            ++*v1;
+            data_020f475c->mUnk_454 |= a->mUnk_34[a->mUnk_28--];
+            ++a->mUnk_28;
             a->mUnk_34[a->mUnk_28] = 0;
             break;
         case 3: {
-            s32 v = func_0209ba30((UnkStruct_020a2fb4 *) data_020f475c, a->mUnk_34[(*v1)--]);
+            s32 v = func_0209ba30((UnkStruct_020a2fb4 *) data_020f475c, a->mUnk_34[a->mUnk_28--]);
             a->mUnk_34[++a->mUnk_28] = v;
             break;
         }
         case 4: {
-            s32 x = a->mUnk_34[(*v1)--];
+            s32 x = a->mUnk_34[a->mUnk_28--];
             data_020f475c->mUnk_458 = x;
-            ++*v1;
+            ++a->mUnk_28;
             a->mUnk_34[a->mUnk_28] = 0;
             break;
         }
         case 5: {
-            Unk02003260A *p = func_02003758(data_020f1884, a->mUnk_34[(*v1)--]);
+            Unk02003260A *p = func_02003758(data_020f1884, a->mUnk_34[a->mUnk_28--]);
             if (p != 0) {
                 data_020f475c->mUnk_460 = p->vfunc_30();
             }
@@ -120,29 +117,29 @@ s32 func_0209f2c4(UnkStruct_020a2fb4 *a) {
             break;
         }
         case 6: {
-            s32 x = a->mUnk_34[(*v1)--];
+            s32 x = a->mUnk_34[a->mUnk_28--];
             data_020f475c->mUnk_464 = x;
-            ++*v1;
+            ++a->mUnk_28;
             a->mUnk_34[a->mUnk_28] = 0;
             break;
         }
         case 7: {
-            s32 x = a->mUnk_34[(*v1)--];
+            s32 x = a->mUnk_34[a->mUnk_28--];
             data_020f475c->mUnk_468 = x;
-            ++*v1;
+            ++a->mUnk_28;
             a->mUnk_34[a->mUnk_28] = 0;
             break;
         }
         case 8: {
-            s32 x = a->mUnk_34[(*v1)--];
+            s32 x = a->mUnk_34[a->mUnk_28--];
             data_020f18c8->vfunc_75(a->mUnk_160, x);
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         }
         case 9: {
-            s32 x = a->mUnk_34[(*v1)--];
+            s32 x = a->mUnk_34[a->mUnk_28--];
             data_020f475c->mUnk_45c = x;
-            ++*v1;
+            ++a->mUnk_28;
             a->mUnk_34[a->mUnk_28] = 0;
             break;
         }
@@ -150,8 +147,6 @@ s32 func_0209f2c4(UnkStruct_020a2fb4 *a) {
     return 3;
 }
 
-// non-matching: regs, sched: in the two counting loops the counter is r3 and the bound r5, here r2 and r5 (and the
-// counter init follows the bound load in one); 7 words differ
 s32 func_0209f4f0(UnkStruct_020a2fb4 *a) {
     s32 r5 = a->mUnk_34[a->mUnk_28--];
     Unk020346f0H *p = data_020f18c8->vfunc_54(0);
@@ -178,8 +173,9 @@ s32 func_0209f4f0(UnkStruct_020a2fb4 *a) {
             break;
         }
         case 4: {
-            s32 n = p->mUnk_06;
+            s32 n;
             s32 i = 0;
+            n = p->mUnk_06;
             for (; i < n; i++) {
                 if (p->mUnk_10[i].mUnk_04 != 0) {
                     r0++;
@@ -188,9 +184,10 @@ s32 func_0209f4f0(UnkStruct_020a2fb4 *a) {
             break;
         }
         case 5: {
+            s32 n;
             s32 x = a->mUnk_34[a->mUnk_28--];
-            s32 n = p->mUnk_06;
             s32 i = 0;
+            n = p->mUnk_06;
             for (; i < n; i++) {
                 if (p->mUnk_10[i].mUnk_04 != 0) {
                     if (x == p->mUnk_10[i].mUnk_00) {

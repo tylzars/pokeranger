@@ -127,12 +127,10 @@ Unk020f4fbc *func_020a92b4(Unk020f4fbc *a) {
 
 inline UnkStruct_020a90fc::~UnkStruct_020a90fc() {}
 
-// non-matching: regs, sched: movs r2, #0 comes before movs r1, #1 and the zero stores use r2 for the value and r0 for
-// the offset; movs r1, #1 should come first, movs r0, #0 after the store at +0x4, r0 value and r2 offset
 void func_020a9110(UnkStruct_020a7828 *a) {
     Vec3 v;
     s32 i;
-    a->mUnk_004.mUnk_04 = OS_GetTick() | 1;
+    a->mUnk_004.mUnk_04 = (s32) OS_GetTick() | 1;
     a->mUnk_004.mUnk_00 = a->mUnk_004.mUnk_04;
     a->mUnk_000 = 0;
     a->mUnk_00c = 0;
@@ -180,8 +178,11 @@ void func_020a9110(UnkStruct_020a7828 *a) {
     a->mUnk_010 = 0;
 }
 
-// non-matching: regs, order: the four table lookups at +0xa8, +0xba, +0xd4, +0xfc: ldr of the table pointer first then
-// ldr r2, [r4, #4] vs ldr r3, [r4, #4] first then the table pointer; 18 words differ
+enum Unk020a8f84A { Unk020a8f84A_0 };
+enum Unk020a8f84C { Unk020a8f84C_0 };
+enum Unk020a8f84D { Unk020a8f84D_0 };
+enum Unk020a8f84E { Unk020a8f84E_0 };
+
 UnkStruct_020a7828::UnkStruct_020a7828(Unk020a8f84B *b) : mUnk_004(7), mUnk_01c(data_020ef204), mUnk_350() {
     Unk020a7828G *p = mUnk_378;
     do {
@@ -200,15 +201,19 @@ UnkStruct_020a7828::UnkStruct_020a7828(Unk020a8f84B *b) : mUnk_004(7), mUnk_01c(
         mUnk_304 = b->mUnk_10;
         mUnk_308 = b->mUnk_1c;
     }
-    mUnk_014 = data_020f4fbc->mUnk_0c[b->mUnk_04].mUnk_04;
-    mUnk_2e5 = data_020f4fbc->mUnk_0c[b->mUnk_04].mUnk_15 != 0 ? 1 : 0;
-    mUnk_2e4 = data_020f4fbc->mUnk_0c[b->mUnk_04].mUnk_12 != 0 ? 1 : 0;
+    Unk020a8f84A i0 = (Unk020a8f84A) b->mUnk_04;
+    mUnk_014 = data_020f4fbc->mUnk_0c[(s32) i0].mUnk_04;
+    Unk020a8f84C i1 = (Unk020a8f84C) b->mUnk_04;
+    mUnk_2e5 = data_020f4fbc->mUnk_0c[(s32) i1].mUnk_15 != 0 ? 1 : 0;
+    Unk020a8f84D i2 = (Unk020a8f84D) b->mUnk_04;
+    mUnk_2e4 = data_020f4fbc->mUnk_0c[(s32) i2].mUnk_12 != 0 ? 1 : 0;
     mUnk_2dc = data_020f44bc->mUnk_04.mUnk_04;
-    if (data_020f4fbc->mUnk_0c[b->mUnk_04].mUnk_11 != 0) {
+    Unk020a8f84E i3 = (Unk020a8f84E) b->mUnk_04;
+    if (data_020f4fbc->mUnk_0c[(s32) i3].mUnk_11 != 0) {
         Unk02003260F *g = data_020f44bc;
         Unk020b2bfc *t = &g->mUnk_04;
         t->mUnk_04 = 15;
-        g->mUnk_04.mUnk_00 = t->mUnk_04;
+        t->mUnk_00 = t->mUnk_04;
     }
     func_020a7714(this);
 }

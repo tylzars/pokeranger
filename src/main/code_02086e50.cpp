@@ -29,8 +29,8 @@ static inline s32 func_02086e50_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: regs: in the third index expression (the word at +0x60) the subtraction result is in r2 and the loaded
-// word in r3 (r3 and r2 swapped, first at +0x124); 8 words differ
+// non-matching: regs: the subtraction result in the third index expression in r2 vs r3; the loaded word at +0x60 in
+// r3 vs r2; 8 words differ (first +0x124)
 void UnkStruct_020873ec::func_v29() {
     u16 *a;
     u16 *f;

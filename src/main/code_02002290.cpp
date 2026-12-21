@@ -8,11 +8,11 @@ s32 UnkStruct_0200568c::func_02002394() {
 }
 
 Vec3 UnkStruct_0200568c::func_02002374(s32 a) {
-    return *func_02002544();
+    return *vfunc_08();
 }
 
 Vec3 UnkStruct_0200568c::func_02002354(s32 a) {
-    return *func_02002544();
+    return *vfunc_08();
 }
 
 void UnkStruct_0200568c::func_02002350() {}

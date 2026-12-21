@@ -15,4 +15,4 @@ void func_0208df64(Unk0208fc40 *a, s32 b, s32 c, s32 d);
 void func_0208e020(Unk0208fc40 *a, s32 b);
 void func_0208e040(Unk0208fc40 *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g);
 void func_0208e074(Unk0208fc40 *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g);
-void func_0208e114(Unk0208fc40 *a, u8 b, s32 c);
+void func_0208e114(Unk0208fc40 *a, u32 b, s32 c);

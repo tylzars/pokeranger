@@ -10,22 +10,21 @@
 
 #pragma thumb on
 
-// non-matching: regs: b is in r4 instead of r7; the first loop pointer is in r6 instead of r4 and its counter in r7
-// instead of r6; the second loop index is in r6 instead of r4 and its pointer in r7 instead of r6
 s32 func_02003128(UnkStruct_02003b30 *a, u32 b) {
     Unk02003260G *p;
     u32 i;
     Unk02003260A *q;
     u32 j;
+    u32 c;
     Unk02003260A *r;
 
     if (b >= 0x4000) {
-        b = (u16) b;
+        c = (u16) b;
         p = a->mUnk_10;
         for (i = 0; i < a->mUnk_04; i++, p++) {
             if (func_02007818(p) != 0) {
                 if (func_020077fc(p) == 3 || func_020077fc(p) == 4) {
-                    if (b == func_020077e0(p)) {
+                    if (c == func_020077e0(p)) {
                         return i;
                     }
                 }
@@ -36,7 +35,7 @@ s32 func_02003128(UnkStruct_02003b30 *a, u32 b) {
             r = &q[j];
             if (r->mUnk_04 != 0) {
                 if (r->vfunc_08() == 3 || r->vfunc_08() == 4) {
-                    if (b == r->mUnk_478) {
+                    if (c == r->mUnk_478) {
                         return func_02003810(a, (s32) r);
                     }
                 }

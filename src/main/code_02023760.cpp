@@ -1,4 +1,5 @@
 #include "main/code_02023760.h"
+#include "main/code_02040018.h"
 #include "main/code_02023168.h"
 #include "main/code_0206efd8.h"
 #include "main/code_0206b4ac.h"
@@ -212,14 +213,12 @@ void func_0202421c(Unk02022808 *a) {
     }
 }
 
-// non-matching: sched: the ldrsh at +0x48 uses r3, the load at +0x4c uses ip and the ldrsh at +0x50 uses r2, where they
-// use r2, r3 and ip
 void func_02024114(Unk02022808 *a) {
     if (a->mUnk_e1f8 == 9) {
         if (a->mUnk_4c80 != 0 && a->mUnk_1004 != a->mUnk_1000) {
-            s32 v1 = a->mUnk_dd54 - a->mUnk_4c86;
             s32 v2 = a->mUnk_dd50 - a->mUnk_4c84;
-            if (FX_Sqrt((v1 * v1 + v2 * v2) << 12) >= 0x18000) {
+            s32 v1 = a->mUnk_dd54 - a->mUnk_4c86;
+            if (FX_Sqrt((v2 * v2 + v1 * v1) << 12) >= 0x18000) {
                 Vec3 w;
                 Vec3 v;
                 Unk0206a318C u;
@@ -268,23 +267,23 @@ void func_02023fc8(Unk02022808 *a) {
     func_02023d78(a);
 }
 
-// non-matching: size, frame: the three-word copy through ldm/stm into the stack is absent, the loads of its first and
-// third words are from registers; the +0xde78 array elements are addressed from the element pointer, not from a base
-// plus 0xde00 offset; 0x3c bytes smaller
+// non-matching: regs, sched: the element base +0xde00 and the s16 table base sit in r3 and r2 vs r1 and r3, and the two
+// table loads are placed after the first store vs before it; 19 words differ
 void func_02023d78(Unk02022808 *a) {
     s32 i;
     for (i = 0; i < 10; i++) {
+        Vec3 w;
         Vec3 v;
         s32 x;
         s32 z;
         if (data_020f44bc->mUnk_6f2c) {
-            v = *(Vec3 *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19ec);
+            *(Unk02040480A *) &v = *(Unk02040480A *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19ec);
         } else {
             Vec3 t;
-            t.x = 0;
-            t.y = 0;
             t.z = 0;
-            v = t;
+            t.y = 0;
+            t.x = 0;
+            *(Unk02040480A *) &v = *(Unk02040480A *) &t;
         }
         x = v.x;
         z = v.z;
@@ -297,10 +296,9 @@ void func_02023d78(Unk02022808 *a) {
                 v1 = a->mUnk_de78[i].mUnk_0e - a->mUnk_de78[i].mUnk_06;
                 v2 = a->mUnk_de78[i].mUnk_10 - a->mUnk_de78[i].mUnk_08;
                 if (v1 * v1 + v2 * v2 >= 0x900) {
-                    Vec3 w;
                     Unk0206a318C u;
                     s32 v3 = FX_Atan2Idx(v1 << 12, v2 << 12);
-                    s32 v4 = ((v3 + func_020b2bb8(&data_020f44bc->mUnk_04, 0x4000)) & 0xffff) >> 4;
+                    s32 v4 = (u16) (v3 + func_020b2bb8(&data_020f44bc->mUnk_04, 0x4000)) >> 4;
                     a->mUnk_de78[i].mUnk_06 += (data_020df688[v4 * 2] << 8) >> 16;
                     a->mUnk_de78[i].mUnk_08 += (data_020df688[v4 * 2 + 1] << 8) >> 16;
                     func_020b1468(&w, x + ((a->mUnk_de78[i].mUnk_06 + 8) << 9), 0,
@@ -318,8 +316,9 @@ void func_02023d78(Unk02022808 *a) {
     }
 }
 
-// non-matching: size: the locals sit in different registers, the first store of the element goes through its own
-// base register where the others use base plus 0xde00; 4 bytes smaller
+// non-matching: size: the locals d, n, i in r7, r6, r5 vs r9, r7, r6, the first store of the element goes through its
+// own base register vs base plus 0xde00 for the rest; the loads of x and y at member +0x14 of the element vs +0x0
+// (reads at 0x1028 vs 0x1014); size 0x128 vs 0x11c; 59 words differ (first +0x8)
 void func_02023c5c(Unk02022808 *a, s32 b, s32 c) {
     s32 t = a->mUnk_4c78;
     s32 d = a->mUnk_4c14[t].mUnk_00;

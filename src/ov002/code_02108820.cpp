@@ -340,7 +340,7 @@ found:
             r = func_ov002_02109314(a, i, c);
         }
         if (func_02007818(&o->mUnk_43c) != 0) {
-            func_02001ab8(&(&data_020f1878->mUnk_8c)[(data_020f18ac->mUnk_56e6 + 1)[i]]);
+            func_02001ab8(&data_020f1878->mUnk_8c[(data_020f18ac->mUnk_56e6 + 1)[i]]);
         }
     }
     return r;
@@ -386,7 +386,7 @@ found:
         }
     }
     if (r & 1) {
-        func_02001ab8(&(&data_020f1878->mUnk_8c)[(data_020f18ac->mUnk_56e6 + 1)[i]]);
+        func_02001ab8(&data_020f1878->mUnk_8c[(data_020f18ac->mUnk_56e6 + 1)[i]]);
     }
     return r;
 }

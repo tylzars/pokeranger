@@ -35,11 +35,10 @@ void UnkStruct_021033d4::func_ov013_020fade4(s32 a, s32 b, s32 c, s32 d, s32 e) 
     }
 }
 
-// non-matching: regs, order: the load of mUnk_bd80 follows the movs/mvns pair for -1 and goes to r0; it comes first and
-// goes to r1
 s32 UnkStruct_021033d4::func_ov013_020fac8c() {
     s32 r;
-    if (func_0208e8bc(&mUnk_b540) && mUnk_bd80 == (r = -1)) {
+    if (func_0208e8bc(&mUnk_b540) && (mUnk_bd80 == -1)) {
+        r = -1;
         if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
             r = func_0208ea70(&mUnk_b540, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
         } else if (data_020e50e0 == 1 && mUnk_b540.mUnk_6c == 0) {

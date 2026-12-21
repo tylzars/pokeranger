@@ -90,12 +90,11 @@ void func_0202e1d0(UnkStruct_020346f0 *a) {
     a->mUnk_364 = v.z;
 }
 
-// non-matching: regs: the load of the member at +0x4a0 and the compare with 2: r3 vs r0; 2 words differ (first +0x4)
 int func_0202e2e4(UnkStruct_020346f0 *a, s32 b, s32 c) {
     if (a->mUnk_4a0 == 2) {
         return 0;
     }
-    if (func_02004058() != 0) {
+    if (((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_v70(b, c) != 0) {
         return 1;
     }
     switch (a->mUnk_618) {
@@ -164,8 +163,6 @@ void func_0202e338(UnkStruct_020346f0 *a, Vec3 *b) {
     }
 }
 
-// non-matching: regs: the locals set from the Vec3 at +0x18 (sp) and the byte at +8 swap r4 and r6 (the first in r6,
-// the byte-derived one in r4)
 void func_0202e480(UnkStruct_020346f0 *a, Vec3 *b) {
     Vec3 v;
     Vec3 w;
@@ -173,6 +170,7 @@ void func_0202e480(UnkStruct_020346f0 *a, Vec3 *b) {
     UnkStruct_020346f0 *p;
     func_02040d7c(&u, a);
     s32 x = u.x;
+    x = (s64) x;
     s32 z = u.z;
     s32 c = a->mUnk_4b8->mUnk_08;
     c = (c + c / 2 + 128) << 9;
@@ -865,12 +863,11 @@ void func_0202f314(UnkStruct_020346f0 *a, Vec3 *b) {
     }
 }
 
-// non-matching: frame: the three Vec3 locals sit at sp+0x0, +0xc, +0x18 where the order is +0x18, +0xc, +0x0 (3 add
-// instructions differ)
 void func_0202f58c(UnkStruct_020346f0 *a, Vec3 *b) {
     s32 k;
-    Vec3 u;
+    Vec3 w;
     Vec3 v;
+    Vec3 u;
     UnkStruct_020346f0 *p;
     s32 i;
     s32 t;
@@ -899,7 +896,7 @@ void func_0202f58c(UnkStruct_020346f0 *a, Vec3 *b) {
                         t = 143;
                     }
                     func_02040720(&u, a);
-                    Vec3 w = u;
+                    *(Unk02040480A *) &w = *(Unk02040480A *) &u;
                     p = func_02040140(a, t, &w, a->mUnk_6bc);
                     func_0203f858(p, a);
                 }

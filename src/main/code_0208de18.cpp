@@ -132,7 +132,7 @@ void func_0208e074(Unk0208fc40 *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
     }
 }
 
-void func_0208e114(Unk0208fc40 *a, u8 b, s32 c) {
+void func_0208e114(Unk0208fc40 *a, u32 b, s32 c) {
     func_02029ee4(a, b);
     if (a->mUnk_80 != 0) {
         if (c == 0 || b == 3) {

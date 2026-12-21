@@ -117,10 +117,8 @@ UnkStruct_0206ff30::UnkStruct_0206ff30(s32 *param_1) : UnkStruct_020873ec(*(Unk0
     }
 }
 
-// non-matching: pool, regs, order: in the four index expressions the data_020f4fbc pointer chain before ldrb r1, [r0,
-// #0] of the byte at +0x30 vs ldrb r2 before it; muls r1, r0 / adds r0, r2, r1 vs muls r2, r0 / adds r0, r1, r2; before
-// the first two func_020c4af4 calls the word at +0x20c8 before the halfword at +0x20cc vs after it; the pool words
-// at +0x294 and +0x2a0 vs the reverse order
+enum Unk02085f24A { Unk02085f24A_0 };
+
 void UnkStruct_0206fefc::func_v29() {
     Unk02085324C *t = (Unk02085324C *) this;
     Unk020f4fd0 *g;
@@ -168,27 +166,33 @@ void UnkStruct_0206fefc::func_v29() {
     func_02096468(&t->mUnk_20c4, g->mUnk_00);
     func_02096608(&t->mUnk_20c4, 1, 3, 2);
     t->mUnk_20c4.mUnk_00 &= ~2;
-    p = func_02097f74(data_020f474c, 12, data_020f4fbc->mUnk_0c[*OFFSET_PTR(u8, this, 0x30)].mUnk_18 != 0);
+    Unk02085f24A i12 = (Unk02085f24A) *OFFSET_PTR(u8, this, 0x30);
+    p = func_02097f74(data_020f474c, 12, data_020f4fbc->mUnk_0c[i12].mUnk_18 != 0);
     func_020965f8(&t->mUnk_20c4, 0, 0);
     func_020965e8(&t->mUnk_20c4, 0, 3);
     func_02096524(&t->mUnk_20c4);
     func_020965c8(&t->mUnk_20c4, p);
     DC_FlushRange(t->mUnk_20c4.mUnk_04, t->mUnk_20c4.mUnk_08);
-    func_020c4af4(t->mUnk_20c4.mUnk_04, 0x20, t->mUnk_20c4.mUnk_08);
+    Unk02085f24A l1 = (Unk02085f24A) t->mUnk_20c4.mUnk_08;
+    func_020c4af4(t->mUnk_20c4.mUnk_04, 0x20, l1);
     func_02096610(&t->mUnk_20c4, 15, 2, OFFSET_PTR(u32, this, 0x44));
-    p = func_02097f74(data_020f474c, 13, data_020f4fbc->mUnk_0c[*OFFSET_PTR(u8, this, 0x30)].mUnk_1c != 0);
+    Unk02085f24A i13 = (Unk02085f24A) *OFFSET_PTR(u8, this, 0x30);
+    p = func_02097f74(data_020f474c, 13, data_020f4fbc->mUnk_0c[i13].mUnk_1c != 0);
     func_02096524(&t->mUnk_20c4);
     func_020965c8(&t->mUnk_20c4, p);
     DC_FlushRange(t->mUnk_20c4.mUnk_04, t->mUnk_20c4.mUnk_08);
-    func_020c4af4(t->mUnk_20c4.mUnk_04, 0x5e0, t->mUnk_20c4.mUnk_08);
+    Unk02085f24A l2 = (Unk02085f24A) t->mUnk_20c4.mUnk_08;
+    func_020c4af4(t->mUnk_20c4.mUnk_04, 0x5e0, l2);
     func_02096610(&t->mUnk_20c4, 15, 2, OFFSET_PTR(u32, this, 0x44));
-    p = func_02097f74(data_020f474c, 14, data_020f4fbc->mUnk_0c[*OFFSET_PTR(u8, this, 0x30)].mUnk_20 != 0);
+    Unk02085f24A i14 = (Unk02085f24A) *OFFSET_PTR(u8, this, 0x30);
+    p = func_02097f74(data_020f474c, 14, data_020f4fbc->mUnk_0c[i14].mUnk_20 != 0);
     func_02096524(&t->mUnk_20c4);
     func_020965c8(&t->mUnk_20c4, p);
     DC_FlushRange(t->mUnk_20c4.mUnk_04, t->mUnk_20c4.mUnk_08);
     func_020c4af4(t->mUnk_20c4.mUnk_04, 0x9a0, t->mUnk_20c4.mUnk_08);
     func_02096610(&t->mUnk_20c4, 26, 10, OFFSET_PTR(u32, this, 0x44));
-    p = func_02097f74(data_020f474c, 15, data_020f4fbc->mUnk_0c[*OFFSET_PTR(u8, this, 0x30)].mUnk_24 != 0);
+    Unk02085f24A i15 = (Unk02085f24A) *OFFSET_PTR(u8, this, 0x30);
+    p = func_02097f74(data_020f474c, 15, data_020f4fbc->mUnk_0c[i15].mUnk_24 != 0);
     func_02096524(&t->mUnk_20c4);
     func_020965c8(&t->mUnk_20c4, p);
     DC_FlushRange(t->mUnk_20c4.mUnk_04, t->mUnk_20c4.mUnk_08);

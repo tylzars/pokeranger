@@ -36,6 +36,8 @@
 
 #pragma thumb on
 
+enum Unk02089abcA { Unk02089abcA_0 };
+
 static inline s32 func_02089abc_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
@@ -58,8 +60,6 @@ void func_02089a2c(UnkStruct_0208a0b4 *a, s32 b, s32 c, u16 d) {
     a->mUnk_36bc.mUnk_0e52 = 0;
 }
 
-// non-matching: order: the movs r4, #0 sits at +0x10e, before the pool loads and the ldrh at +0x120; the other order
-// has it after that ldrh
 void func_02089abc(UnkStruct_0208a0b4 *a) {
     Unk020b4f84 g;
     FSFile f;
@@ -90,7 +90,8 @@ void func_02089abc(UnkStruct_0208a0b4 *a) {
             func_02029f10(a->mUnk_368c[i], i * 25 + 15, 180);
         }
     }
-    n = *(u16 *) (((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0) + 0x60c4);
+    Unk02089abcA g2 = (Unk02089abcA) * (u16 *) (((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0) + 0x60c4);
+    n = (u16) g2;
     for (i = 0; i < n; i++) {
         func_02029f5c(a->mUnk_368c[i], 0);
     }

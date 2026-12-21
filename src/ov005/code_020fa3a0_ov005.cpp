@@ -186,9 +186,6 @@ UnkStruct_020fb264::~UnkStruct_020fb264() {
     func_020b6714(data_020f5008, 87, 2);
 }
 
-// non-matching: regs, order: the loop that stores 16 halfwords: the base is r3 and the pointer to the +0x112e member is
-// r0, with the store as strh [r1, #2]; here the base is r0 and that pointer r1, with an adds #2 before strh [r0, r2];
-// the last strh uses r1 and [r0, #32] where it uses r0 and [r3, #32]; 10 words differ
 s32 UnkStruct_020fb264::func_v2() {
     if (mUnk_114f != 0) {
         if (func_v5() != 0) {
@@ -236,11 +233,11 @@ s32 UnkStruct_020fb264::func_v2() {
                     }
                     mUnk_10a0.mUnk_21 = 6;
                 }
+                s32 j;
                 u16 *q = mUnk_112e;
                 Unk020194b0 *e = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]];
-                s32 j;
                 for (j = 0; j < 16; j++) {
-                    *OFFSET_PTR(u16, e, j * 2 + 2) = *q++;
+                    (&e->mUnk_002)[j] = *q++;
                 }
                 *OFFSET_PTR(u16, e, 32) = 0;
                 func_ov005_020fd08c(mUnk_1128, 2);
@@ -291,8 +288,6 @@ void UnkStruct_020fb264::func_v4() {
     mUnk_114f = 1;
 }
 
-// non-matching: order: the branch after the second call to func_020b4554 is bls.n at +0xcc where it is beq.n; 1 word
-// differs
 void UnkStruct_020fb264::func_ov005_020fadd4(s32 a) {
     Unk020b4f84 u;
     FSFile f;
@@ -315,7 +310,8 @@ void UnkStruct_020fb264::func_ov005_020fadd4(s32 a) {
     if (mUnk_1048 == 0) {
         n = 0;
         if (func_020b45b8(&f, data_ov005_020fd6c4[0].mUnk_00) != 0) {
-            if (func_020b4554(&f) > 0) {
+            u32 z = 0;
+            if (func_020b4554(&f) > z) {
                 n = func_020b4554(&f);
             }
         }

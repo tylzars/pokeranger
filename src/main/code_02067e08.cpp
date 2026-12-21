@@ -20,7 +20,7 @@ void func_02067e28(Unk02066ea4 *a) {
         if (a->mUnk_36 != 1) {
             b = func_0206ca98(a->mUnk_36);
         } else {
-            b = a->vfunc_08()[2];
+            b = a->vfunc_08()->z;
         }
     } else {
         b = 0;

@@ -77,7 +77,7 @@ UnkStruct_0210600c::~UnkStruct_0210600c() {
 
 void UnkStruct_0210600c::func_ov013_02105f6c() {
     if (mUnk_2c5 != 0) {
-        Vec3 v = *(Vec3 *) vfunc_08();
+        Vec3 v = *vfunc_08();
         if (v.y != mUnk_2bc) {
             if (mUnk_2c0 != 0xc0) {
                 mUnk_2c0 += 16;

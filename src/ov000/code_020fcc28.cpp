@@ -57,8 +57,6 @@ extern u8 data_ov000_02101bdc[];
 
 #pragma thumb on
 
-// non-matching: size, frame: 12 bytes smaller; the u32 remainder by 3180 computed once at the branch start vs again in
-// the body; mUnk_08 loaded into r0 vs r5 at the branch start
 void func_ov000_020fcc28(Unk020fcc28 *a) {
     Unk020fdb7cB *q;
     Unk020fcc28C *p;
@@ -163,7 +161,7 @@ void func_ov000_020fcc28(Unk020fcc28 *a) {
     if (a->mUnk_0e != 0) {
         c = a->mUnk_08;
         if (c % 3180 > 132 && c % 3180 < 300) {
-            d = c % 3180 + 300;
+            d = (u32) a->mUnk_08 % 3180 + 300;
             e = b % 3180 + 300;
             if (d * d * d / 300000 / 50 != e * e * e / 300000 / 50) {
                 a->mUnk_20.func_v2(80);

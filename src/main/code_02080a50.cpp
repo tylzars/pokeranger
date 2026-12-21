@@ -145,8 +145,9 @@ static inline void func_02080a50_inline3(Unk020f4fd0 *g) {
     }
 }
 
-// non-matching: pool, regs, order: the load of the word at +0x5fe0 (ldr r3, [r5, r0]) comes before the adds r0, r5, #0
-// that sets up the first call argument, and before the pool load of data_020f398c; here both come first (7 words)
+// non-matching: pool, regs, order: the pool load of data_020f398c comes first and adds r0, r5, #0 sets up the first
+// call argument before the load of the word at +0x5fe0 vs ldr r3, [r5, r0] at +0xb8 before the adds and before that
+// pool load; 7 words differ (first +0xb8)
 void UnkStruct_02081964::func_v31() {
     Unk020b4f84 u;
     FSFile f;
@@ -454,8 +455,6 @@ s32 UnkStruct_02081964::func_v11(s32 a, s32 b, s32 c) {
     mUnk_5fe4 = 0;
 }
 
-// non-matching: regs: the three parameters are not used; the constants stored at +0x2c to +0x3c sit in r1/r2 where
-// r0/r1 are used (5 words)
 void UnkStruct_02081964::func_v10(s32 a) {
     if (func_0208e8e8(&mUnk_50d8)) {
         func_0208e938(&mUnk_50d8, 0, 6, 6, 2, 10, 5);

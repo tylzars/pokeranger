@@ -41,9 +41,8 @@
 #include "code_020d1da8.h"
 #include "ov013/code_020fa440.h"
 
-// non-matching: sched: str r4, [sp, #0] at +0xe vs str r4, [sp, #0] at +0x12; lsls/lsrs at +0x10 vs +0xe
 BOOL func_ov015_0210967c(void *param_1, u32 param_2, u16 param_3) {
-    u32 b = func_ov015_0210a5d4();
+    u16 b = func_ov015_0210a5d4();
     s32 a = func_020d1da8(func_ov015_02109fcc, 0, param_1, param_2, param_3, b, 2);
     if (a != 2) {
         func_ov015_0210a664(a);
@@ -240,8 +239,8 @@ u32 func_ov015_02109360() {
     return a + 0x100;
 }
 
-// non-matching: regs, sched: ldr r1 [r4, #68] then ldr r0 [r4, #64] vs ldr r1 [r4, #64] then ldr r0 [r4, #68]; stores
-// at +0xfa: r0 then r1 vs r1 then r0; 3 words differ
+enum Unk0210922cA {};
+
 u16 func_ov015_0210922c(Unk0210922c *param_1, u32 param_2) {
     u8 b[8];
     func_ov015_0210a640();
@@ -288,7 +287,7 @@ u16 func_ov015_0210922c(Unk0210922c *param_1, u32 param_2) {
         a->mUnk_48[i] = *d;
         a->mUnk_60[i] = *e;
     }
-    u32 f = a->mUnk_40w[0];
+    Unk0210922cA f = (Unk0210922cA) a->mUnk_40w[0];
     u32 g = a->mUnk_40w[1];
     a->mUnk_78[0] = f;
     a->mUnk_78[1] = g;

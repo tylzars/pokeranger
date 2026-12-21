@@ -300,9 +300,6 @@ void UnkStruct_02085060::func_v4() {
     }
 }
 
-// non-matching: frame, regs, order: the two byte loads from the data_020f18ac pointer (+0 and +2) into r6 and r7 vs r7
-// and r6; lsrs r1, r0, #24 / cmp r1, #11 / movs r1, #1 and no adds r1, r6, #0 before the call vs lsrs r6, r0, #24 /
-// cmp r6, #11 / movs r6, #1 and adds r1, r6, #0 before it
 s32 UnkStruct_02085060::func_02084ec4() {
     u8 b;
     u8 a;
@@ -334,7 +331,7 @@ s32 UnkStruct_02085060::func_02084ec4() {
                         break;
                     case 3:
                         mUnk_04.func_v2(33);
-                        b = b + 1;
+                        b++;
                         if (b == 11) {
                             b = 1;
                         }

@@ -49,12 +49,11 @@ s32 func_020b2530(Unk020b2624 *a) {
     return 0;
 }
 
-// non-matching: regs: the bic at +0x10 and the sub at +0x18 use r3 where lr is used; the mov at +0x2c uses ip, r3 where
-// ip, lr is used; the second loop holds its pointers in ip, r3, r2 where r3, r2, ip is used
 s32 func_020b249c(Unk020b2624 *a, u32 b) {
-    u32 x;
+    u32 *q;
     u32 *p = a->mUnk_00;
-    u32 *q = (u32 *) (*p & ~3);
+    u32 x;
+    q = (u32 *) (*p & ~3);
     while (q != 0 && (x = *q) != 0) {
         if (b == (u32) p - (u32) q) {
             return 1;
@@ -62,14 +61,16 @@ s32 func_020b249c(Unk020b2624 *a, u32 b) {
         p = q;
         q = (u32 *) (x & ~3);
     }
-    p = a->mUnk_04;
-    q = (u32 *) (*p & ~3);
-    while (q != 0 && (x = *q) != 0) {
-        if (b == (u32) q - (u32) p) {
+    u32 x2;
+    u32 *p2 = a->mUnk_04;
+    u32 *q2;
+    q2 = (u32 *) (*p2 & ~3);
+    while (q2 != 0 && (x2 = *q2) != 0) {
+        if (b == (u32) q2 - (u32) p2) {
             return 1;
         }
-        p = q;
-        q = (u32 *) (x & ~3);
+        p2 = q2;
+        q2 = (u32 *) (x2 & ~3);
     }
     return 0;
 }

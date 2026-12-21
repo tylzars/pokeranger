@@ -26,9 +26,9 @@ s32 UnkStruct_020138ec::func_v5() {
     return 0;
 }
 
-// non-matching: frame, pool, regs, order: the stack adjustment is 44 bytes where it is 52; the first four values live
-// in r5, r7, r4 and the word at sp+4 where they live in r4, r6, r5 and r7, with the word at sp+4 holding the result of
-// the call through offset 0x18c; the shifted fourth argument is stored to sp+4
+// non-matching: frame, pool, regs, order: sub sp, #44 vs sub sp, #52; the first four values live in r5, r7, r4 and the
+// word at sp+4 vs r4, r6, r5 and r7; the shifted fourth argument is stored to sp+4 vs kept in r7; the call result
+// through offset 0x18c is held at sp+4 vs elsewhere; 89 words differ (first +0x0)
 void func_0201417c(Unk0200cd7cA *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
     Vec3 w;
     Vec3 x;
@@ -108,7 +108,7 @@ void func_0201417c(Unk0200cd7cA *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
 }
 
 static inline Unk02001af4 *func_02014378_inline(UnkStruct_020138ec *a) {
-    return &data_020f1878->mUnk_8c + *(u16 *) ((u8 *) data_020f18ac + a->mUnk_10 * 2 + 0x56e8);
+    return &data_020f1878->mUnk_8c[0] + *(u16 *) ((u8 *) data_020f18ac + a->mUnk_10 * 2 + 0x56e8);
 }
 
 void UnkStruct_020138ec::func_v2(s32 a) {

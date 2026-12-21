@@ -444,8 +444,8 @@ void UnkStruct_0207e554::func_0207c088() {
 }
 
 // non-matching: frame, pool, regs, order: sub sp, #52 vs sub sp, #68; the pointer to data_020ea5c4 plus the scaled
-// index in r7 vs at [sp, #8]; the loop counter at [sp, #8] vs [sp, #12]; the object pointer in r5 vs r6; 16 bytes
-// smaller
+// index in r7 vs at [sp, #8]; the loop counter at [sp, #8] vs [sp, #12]; the object pointer in r5 vs r6; the nine
+// stores of zero to sp slots at +0x1e to +0x2c vs +0x18 to +0x3c; 119 words differ (first +0x0)
 void UnkStruct_0207e554::func_0207c108() {
     Unk020ea5c4 *e;
     s32 i;

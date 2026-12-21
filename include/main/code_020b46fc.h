@@ -6,11 +6,17 @@ struct Unk020b46fc {
     /* 00 */ u32 mUnk_00;
 };
 
-struct Unk020b4734 {
+class Unk020b4734 {
+public:
+    Unk020b4734(u32 b, ...);
+
     /* 00 */ u32 mUnk_00;
 };
 
-struct Unk020b4780 {
+class Unk020b4780 {
+public:
+    Unk020b4780();
+
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
@@ -38,10 +44,8 @@ u64 func_020d8bb4(u64 a, u64 b);
 }
 
 u32 func_020b46fc(Unk020b46fc *a);
-Unk020b4734 *func_020b4734(Unk020b4734 *a, u32 b, ...);
 u32 func_020b4760(u32 a, u32 b);
 s32 func_020b4780(Unk020b4780 *a);
 u32 func_020b47e0(Unk020b4780 *a);
 void func_020b4828(Unk020b4780 *a, u8 b, ...);
-Unk020b4780 *func_020b4878(Unk020b4780 *a);
 void func_020b48f4(s32 a, s8 *b, ...);

@@ -234,8 +234,6 @@ void func_0206dd2c(Unk020655e0B *a) {
     }
 }
 
-// non-matching: size: 4 bytes larger; the loads at +0x2c4 and +0x2c8 of the argument go through r4 (ldr #708, #712),
-// the other has them through r2 set by add r2, r4, #704 before the last smull
 void func_0206dd74(Unk020655e0B *a) {
     Unk0206e45c *p;
     s32 f;
@@ -271,9 +269,10 @@ void func_0206dd74(Unk020655e0B *a) {
             p->mUnk_1c = e;
             p->mUnk_24 = MUL_FIXED12_ROUNDED(p->mUnk_20, p->mUnk_18);
             p->mUnk_28 = MUL_FIXED12_ROUNDED(p->mUnk_20, p->mUnk_1c);
-            p->mUnk_0c.x = a->mUnk_2c0;
-            p->mUnk_0c.y = a->mUnk_2c4;
-            p->mUnk_0c.z = a->mUnk_2c8;
+            s32 *s = &a->mUnk_2c0;
+            p->mUnk_0c.x = s[0];
+            p->mUnk_0c.y = s[1];
+            p->mUnk_0c.z = s[2];
             p->mUnk_34 = a;
         }
     }

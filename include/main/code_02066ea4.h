@@ -8,7 +8,7 @@
 struct Unk02066ea4 : public Unk02007354 {
     Unk02066ea4();
     virtual ~Unk02066ea4();
-    virtual s32 *vfunc_08();
+    virtual Vec3 *vfunc_08();
 
     /* 030 */ s32 mUnk_30;
     /* 034 */ u8 mUnk_34;

@@ -29,7 +29,7 @@ struct Unk020fb90cB {
 };
 
 struct Unk020fb90cD {
-    /* 00 */ s32 mUnk_00[3];
+    /* 00 */ s32 mUnk_00[5];
 };
 
 struct Unk020fb90cC {

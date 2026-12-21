@@ -45,7 +45,6 @@ void func_02054d74(UnkStruct_020555a8 *a) {
     a->mUnk_42 = 0;
 }
 
-// non-matching: order: the first conditional subtraction is rsblt fp, r0, #0 against sublt fp, r7, r0
 void func_02054be0(UnkStruct_020555a8 *a, s32 b, s32 c) {
     s16 *n;
     s32 d;
@@ -71,7 +70,7 @@ void func_02054be0(UnkStruct_020555a8 *a, s32 b, s32 c) {
     j = f + g;
     k = h + a->mUnk_4a;
     if (f < 0) {
-        d = e - f;
+        d -= f;
         f = 0;
     }
     n = (s16 *) a->mUnk_70;
@@ -100,8 +99,9 @@ void func_02054be0(UnkStruct_020555a8 *a, s32 b, s32 c) {
     }
 }
 
-// non-matching: size, frame: the values loaded from +0x84 and +0x86 are in r7 and r8 against r8 and r7; the spill slots
-// at +4 and +8 are +12 and +16; the last loops differ; 28 bytes larger
+// non-matching: size, frame: 0x4e8 vs 0x4cc; the ldrsh at +0xb8 before the bl at +0xc4 vs after it; the str at +0xe8
+// and +0xf8: [sp, #4] and [sp, #8] vs [sp, #12] and [sp, #16]; the mov r0, #0 at +0x300 vs a strh and an ldrh of sp+36
+// at +0x2e8 and +0x2f4; the str at +0x31c: [sp, #20] vs [sp, #4]
 void func_02054714(UnkStruct_020555a8 *a, s32 b, s32 c) {
     s32 d;
     s32 e;
@@ -338,8 +338,6 @@ void func_020542f8(UnkStruct_020555a8 *a, s32 b, s32 c) {
     func_01ffb4f0(a);
 }
 
-// non-matching: size, frame: the bl to func_020b11c4 follows the bl to func_020b11e8 directly and the mul rows come
-// after it; sp frame is #4 against #12; 12 bytes smaller
 void func_020541e0(UnkStruct_020555a8 *a) {
     s32 n = (u32) a->mUnk_10.mUnk_18 >> 1;
     u16 *s = (u16 *) a->mUnk_88;
@@ -350,17 +348,19 @@ void func_020541e0(UnkStruct_020555a8 *a) {
     u32 l;
     s32 p;
     s32 q;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < n; i++, s++, d++) {
         u16 c = a->mUnk_d8;
         u16 e = *s;
         if (c != 0x7fff) {
             func_020b11e8((e & 31) * (c & 31), 31);
-            q = ((e & 0x3e0) >> 5) * ((c & 0x3e0) >> 5);
+            enum Unk020541e0A { Unk020541e0A_0 };
+            Unk020541e0A g = (Unk020541e0A) (((e & 0x3e0) >> 5) * ((c & 0x3e0) >> 5));
             j = func_020b11c4();
-            func_020b11e8(q, 31);
-            p = ((e & 0x7c00) >> 10) * ((c & 0x7c00) >> 10);
+            func_020b11e8(g, 31);
+            enum Unk020541e0B { Unk020541e0B_0 };
+            Unk020541e0B h = (Unk020541e0B) (((e & 0x7c00) >> 10) * ((c & 0x7c00) >> 10));
             l = func_020b11c4();
-            k = FX_DivS32(p, 31);
+            k = FX_DivS32(h, 31);
             j |= l << 5;
             e = (k << 10) | j;
         }
@@ -368,8 +368,6 @@ void func_020541e0(UnkStruct_020555a8 *a) {
             e = (31 - (e & 31)) | ((31 - ((e & 0x3e0) >> 5)) << 5) | ((31 - ((e & 0x7c00) >> 10)) << 10);
         }
         *d = e;
-        s++;
-        d++;
     }
 }
 

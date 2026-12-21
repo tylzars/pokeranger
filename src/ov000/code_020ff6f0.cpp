@@ -1,4 +1,5 @@
 #include "ov000/code_020ff6f0.h"
+#include "main/code_020b46fc.h"
 #include "main/code_020b2bd4.h"
 #include "main/code_020d93b4.h"
 #include "main/code_02068fa4.h"
@@ -36,49 +37,44 @@ static inline const s32 &func_ov000_02100500_inline(const s32 &a, const s32 &b) 
     return a < b ? b : a;
 }
 
-// non-matching: frame, regs, order: sub sp #20 vs #12; stack arguments loaded after the first division call vs into r1
-// and r7 before it; first division result stored at sp+12 vs sp+0
 void func_ov000_02100a5c(Unk02101820B *a, s32 b, s32 c, s32 d, s16 e, s32 f, s32 g, s32 h) {
-    s32 i = (f - 0x80000) / 0x80;
-    s32 j = -(g - 0x60000) / 0x60;
+    f = (f - 0x80000) / 0x80;
+    g = -(g - 0x60000) / 0x60;
     s32 k = Abs(((d - b) << 12) / 0x100);
-    s32 l = Abs(((e - c) << 12) / 0xc0);
+    s32 l = Abs((((s32) e - c) << 12) / 0xc0);
     reg_G3_TEXCOORD = (u16) (b << 20 >> 16) | (u16) (c << 20 >> 16) << 16;
-    reg_G3_VTX_16 = (u16) (s16) (i - k) | (u16) (s16) (j + l) << 16;
+    reg_G3_VTX_16 = (u16) (s16) (f - k) | (u16) (s16) (g + l) << 16;
     reg_G3_VTX_16 = (u16) (s16) h;
     reg_G3_TEXCOORD = (u16) (d << 20 >> 16) | (u16) (c << 20 >> 16) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (i + k) | (u16) (s16) (j + l) << 16;
+    reg_G3_VTX_XY = (u16) (s16) (f + k) | (u16) (s16) (g + l) << 16;
     reg_G3_TEXCOORD = (u16) (d << 20 >> 16) | (u16) (e << 20 >> 16) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (i + k) | (u16) (s16) (j - l) << 16;
+    reg_G3_VTX_XY = (u16) (s16) (f + k) | (u16) (s16) (g - l) << 16;
     reg_G3_TEXCOORD = (u16) (b << 20 >> 16) | (u16) (e << 20 >> 16) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (i - k) | (u16) (s16) (j - l) << 16;
+    reg_G3_VTX_XY = (u16) (s16) (f - k) | (u16) (s16) (g - l) << 16;
 }
 
-// non-matching: frame, regs, order: sub sp #28 vs #20; first division results stored at sp+4 and sp+8 vs sp+0 and sp+4;
-// the stack arguments: sp+52 into r1 before the first division call and sp+56 into r1 after it vs sp+44 into r1 and
-// sp+48 into r6 both before it; the argument in r3 kept in r7 vs stored to sp+16
 void func_ov000_02100910(Unk02101820B *a, s32 b, s32 c, s32 d, s16 e, s32 f, s32 g, s32 h, s32 i) {
-    s32 j = (f - 0x80000) / 0x80;
-    s32 k = -(g - 0x60000) / 0x60;
-    s64 l = i;
-    s32 m = Abs((s32) (((s64) _s32_div_f((d - b) << 12, 0x100) * l + 0x800) >> 12));
-    s32 n = Abs((s32) (((s64) _s32_div_f((e - c) << 12, 0xc0) * l + 0x800) >> 12));
-    u32 o = (u16) (c << 20 >> 16) << 16;
-    u32 p = (u16) (b << 20 >> 16);
+    f = (f - 0x80000) / 0x80;
+    g = -(g - 0x60000) / 0x60;
+    s32 m = Abs((s32) ((func_020d8bb4(((d - b) << 12) / 0x100, i) + 0x800) >> 12));
+    s32 n = Abs((s32) ((func_020d8bb4((((s32) e - c) << 12) / 0xc0, i) + 0x800) >> 12));
+    u32 o = (u16) (s16) (c << 4) << 16;
+    u32 p = (u16) (s16) (b << 4);
     reg_G3_TEXCOORD = p | o;
-    u32 q = (u16) (s16) (k + n) << 16;
-    reg_G3_VTX_16 = (u16) (s16) (j - m) | q;
+    u32 q = (u16) (s16) (g + n) << 16;
+    u32 w = (u16) (s16) (f - m);
+    reg_G3_VTX_16 = w | q;
     reg_G3_VTX_16 = (u16) (s16) h;
-    u32 r = (u16) (d << 20 >> 16);
+    u32 r = (u16) (s16) (d << 4);
     reg_G3_TEXCOORD = r | o;
-    u32 t = (u16) (s16) (j + m);
+    u32 t = (u16) (s16) (f + m);
     reg_G3_VTX_XY = t | q;
-    u32 u = (u16) (e << 20 >> 16) << 16;
+    u32 u = (u16) (s16) (e << 4) << 16;
     reg_G3_TEXCOORD = r | u;
-    u32 v = (u16) (s16) (k - n) << 16;
+    u32 v = (u16) (s16) (g - n) << 16;
     reg_G3_VTX_XY = t | v;
     reg_G3_TEXCOORD = p | u;
-    reg_G3_VTX_XY = (u16) (s16) (j - m) | v;
+    reg_G3_VTX_XY = w | v;
 }
 
 // non-matching: frame, pool, regs, order: the locals stored at +0x88, +0xac, +0xae and +0x21e: sp+28, sp+32, sp+36 and
@@ -221,11 +217,18 @@ void func_ov000_0210021c(UnkStruct_021017fc *a, s32 b) {
     }
 }
 
-// non-matching: size, frame: 4 bytes smaller; in each of the five blocks the or chain after the shifts ends in r0 vs
-// r3; the calls after the block: adds r6,r4,#0 and muls r6,r0 at +0x1b0 vs adds r7 and muls r7; asrs r7,r4,#3 at +0x1b4
-// vs lsrs r6; movs r7,#4 vs movs r6,#4; the 64-bit multiply at +0x1ea follows the second division call vs precedes it;
-// the stack spills at sp+20 and sp+24 vs registers r4 and r7
-void func_ov000_020fff9c(UnkStruct_021017fc *a, s32 b) {
+void func_ov000_020fff9c(UnkStruct_021017fc *a, u32 b) {
+    Unk020b2bfc c;
+    s32 q;
+    s32 n;
+    s32 k;
+    u32 i;
+    s32 s;
+    s32 e;
+    s32 d;
+    s32 g;
+    s32 h;
+    s32 j;
     func_ov000_020ffee4_inline(&a->mUnk_7c, 0x000f0000);
     reg_G3_POLYGON_ATTR = 0x001f00d0;
     reg_G3_BEGIN_VTXS = 1;
@@ -236,31 +239,24 @@ void func_ov000_020fff9c(UnkStruct_021017fc *a, s32 b) {
     func_ov000_020ffee4(a, &a->mUnk_e0, 40, 20, (s16) (0x1000 - (func_ov000_02100f84(b * 6000) + 0x1000) / 4));
     func_ov000_020ffee4(a, &a->mUnk_e0, 15, 10, (s16) (0x1000 - (func_ov000_02100f84(b * 5000) + 0x1000) / 4));
     func_ov000_020ffee4(a, &a->mUnk_e0, 240, 15, (s16) (0x1000 - (func_ov000_02100f84(b * 4000) + 0x1000) / 4));
-    Unk020b2bfc c;
-    s32 d;
-    s32 e;
-    s32 f;
-    u32 g;
-    u32 h;
-    d = b * 4;
+    s = b * 4;
     c.mUnk_00 = 1;
     c.mUnk_04 = 1;
-    for (g = 0; g < 12; g++) {
-        s32 i = func_020b2bd4(&c, 3);
-        s32 j = func_020b2bd4(&c, 0x6000);
-        s32 k = func_020b2bd4(&c, 0x8000);
-        func_ov000_020ffcfc(a, i, (s16) (j - 0x3000), (s16) ((d + k) & 0xfff));
+    for (i = 0; i < 12; i++) {
+        s32 x = func_020b2bd4(&c, 3);
+        s32 y = func_020b2bd4(&c, 0x6000);
+        s32 z = func_020b2bd4(&c, 0x8000);
+        func_ov000_020ffcfc(a, x, (s16) (y - 0x3000), (s16) ((s + z) & 0xfff));
     }
-    e = b * 48;
-    h = ((u32) b >> 3) & 3;
-    if ((((u32) b >> 7) & 1) == 0) {
-        h = 4;
+    d = b * 48;
+    e = (b >> 3) & 3;
+    if (((b >> 7) & 1) == 0) {
+        e = 4;
     }
-    s32 l = func_ov000_02100f84(e);
-    s32 m = func_ov000_02100f6c(e);
-    s32 n = func_ov000_02100f84(e);
-    s32 p = (s32) (((s64) l * 0x1770 + 0x800) >> 12);
-    func_ov000_020ffbf4(a, h, p, m - 0xfa0, -2, _s32_div_f(0x1000 - n, 2), 0x4000);
+    g = func_ov000_02100f84(d);
+    h = func_ov000_02100f6c(d);
+    j = func_ov000_02100f84(d);
+    func_ov000_020ffbf4(a, e, (func_020d8bb4(g, 0x1770) + 0x800) >> 12, h - 0xfa0, -2, (0x1000 - j) / 2, 0x4000);
 }
 
 void func_ov000_020ffee4(void *a, Unk02101820B *b, s32 c, s32 d, s16 e) {

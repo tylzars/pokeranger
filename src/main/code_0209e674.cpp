@@ -42,9 +42,6 @@
 
 #pragma thumb on
 
-// non-matching: size, call: 4 bytes smaller; the address of mUnk_28 is formed by one add into r0, not a copy
-// into r2 then an add, so later registers differ; in the case calling func_020628b8 the data_020f4724 load is
-// before the ldrb, not after it; 2 call words differ
 s32 func_0209e674(UnkStruct_020a2fb4 *a, s32 b) {
     switch (a->mUnk_34[a->mUnk_28--]) {
         case 0: {
@@ -54,6 +51,7 @@ s32 func_0209e674(UnkStruct_020a2fb4 *a, s32 b) {
         }
         case 30: {
             u32 x = a->mUnk_34[a->mUnk_28--];
+            a->mUnk_28--;
             Unk02017a30 *p = &data_020f18ac->mUnk_60dc[a->mUnk_160];
             if (x > p->mUnk_20) {
                 a->mUnk_34[++a->mUnk_28] = -1;
@@ -146,7 +144,7 @@ s32 func_0209e674(UnkStruct_020a2fb4 *a, s32 b) {
             break;
         case 12:
             if (data_020f475c->mUnk_02c == 0) {
-                data_020f475c->mUnk_02c = func_020b2bd4(&data_020f44bc->mUnk_04, 0x01000000);
+                data_020f475c->mUnk_02c = func_020b2bd4(&data_020f44bc->mUnk_04, 0x00010000);
             }
             {
                 s32 v = data_020f475c->mUnk_02c;

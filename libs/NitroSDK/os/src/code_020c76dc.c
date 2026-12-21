@@ -41,16 +41,17 @@ Unk020c7530N *func_020c7a14(Unk020c7530N *a, Unk020c7530N *b) {
     return b;
 }
 
-// non-matching: size: the size round-up is two adds (#32, #31) and a bic, here one add of #63 and a bic; the compare
-// loop uses r5 and r7; 4 bytes smaller
+// non-matching: regs: the interrupt state: r6 vs r4; the first parameter and the list entry: r4 vs r6; 11 words
+// differ (first +0x8)
 void *func_020c78e8(s32 a, s32 b, s32 c) {
     u32 s = OS_DisableInterrupts();
     Unk020c7530 *h = data_020f6be8[a];
-    Unk020c7530E *e;
     Unk020c7530N *p;
     Unk020c7530N *q;
+    Unk020c7530E *e;
     Unk020c7530N *r;
     u32 d;
+    u32 t;
 
     if (h == 0) {
         OS_RestoreInterrupts(s);
@@ -61,8 +62,8 @@ void *func_020c78e8(s32 a, s32 b, s32 c) {
     }
     e = &h->mUnk_10[b];
     p = e->mUnk_04;
-    c = c + 32;
-    c = (c + 31) & ~31;
+    t = c + 32;
+    c = (t + 31) & ~31;
     for (q = p; q != 0; q = q->next) {
         if (c <= q->size) {
             break;

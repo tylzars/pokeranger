@@ -6,18 +6,14 @@
 #include "code_020c7ce8.h"
 
 #pragma thumb off
+#pragma optimize_for_size off
 
 void UnkStruct_020b4e9c::func_v1() {
     reg_G3_MTX_POP = 1;
 }
 
-// non-matching: size, frame: the three zero stores to the Vec3 at sp+16 go through r1 = sp+16 with lr loaded first;
-// here they use [sp, #16], [sp, #20], [sp, #24] after the ldm copies; 4 bytes smaller
 s32 UnkStruct_020b4e9c::func_v0() {
-    Vec3 a;
-    a.x = 0;
-    a.y = 0;
-    a.z = 0;
+    Vec3 a = {0, 0, 0};
     Vec3 b = data_020df538;
     Vec3 c = data_020df544;
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -58,9 +54,8 @@ s32 UnkStruct_020b4d5c::func_v0() {
     return 1;
 }
 
-// non-matching: size: the second parameter is in r9, the third in r8, the pointer in r7 and the fourth is stored to
-// [sp, #0]; here fp, sl, r9 and r7 hold them; the values for 0x04000290 and 0x04000298 are stored through different
-// registers and the constant 0 comes from r3, not r1/lr; 4 bytes smaller
+// non-matching: size: the second to fourth parameters in sl, r9, r8 vs r9, r8 and a stack slot at [sp, #0]; the stores
+// to 0x04000290 and 0x04000298 go through other registers and the constant 0 comes from r3 vs r1 / lr; 4 bytes smaller
 void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, Unk020b4a14 *h) {
     s64 i;
     s32 j;
@@ -135,8 +130,6 @@ void func_020b49e0(UnkStruct_020b4d5c *a, Vec3 *b) {
     func_020b144c(&a->mUnk_04, &c);
 }
 
-// non-matching: size: the data_020f4ff8 test returns with addeq sp, sp, #4 and ldmfdeq sp!, {pc} before the blx r1, and
-// a second add sp and ldmfd follow it; here one add sp and ldmfd after beq over the blx; 4 bytes smaller
 void func_020b4998(Unk020b4998 *a) {
     if (data_020f4ffc != 0) {
         a->mUnk_80 = data_020f4ffc;

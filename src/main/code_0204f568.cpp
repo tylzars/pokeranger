@@ -97,8 +97,6 @@ s32 func_0204f810(Unk02040018E *a, s32 b) {
     return 0;
 }
 
-// non-matching: size: the pointer loaded at +0x78 stays in r2 and the strb uses it, with no second add and ldr of it; 8
-// bytes smaller
 void func_0204f818(UnkStruct_020519cc *a, Unk02003260A *b) {
     if (a->mUnk_1a38 != 0) {
         if (b->vfunc_08() == 3) {
@@ -111,7 +109,7 @@ void func_0204f818(UnkStruct_020519cc *a, Unk02003260A *b) {
             if (e > 100) {
                 e = 100;
             }
-            a->mUnk_1a38[c] = e * 2 + 1;
+            ((Unk02040018E *) a)->mUnk_1a38[c] = e * 2 + 1;
         }
     }
 }

@@ -364,12 +364,12 @@ s32 UnkStruct_02084328::func_v26() {
     return 21;
 }
 
-void UnkStruct_02084328::func_v28() {
+void UnkStruct_02084328::vfunc_3() {
     func_020b6674(data_020f5008, 39, 1, 5, 1);
     func_020b6618(data_020f5008, 76, 2, 0, 1, 4);
 }
 
-void UnkStruct_02084328::func_v27() {
+void UnkStruct_02084328::vfunc_2() {
     Unk020b4f84 c;
     FSFile d;
     func_020b5124(&c);

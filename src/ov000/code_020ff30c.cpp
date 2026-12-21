@@ -70,25 +70,24 @@ void UnkStruct_021017fc::func_ov000_020ff448(s32 a, s32 b, s32 c, s32 d, s32 e, 
     G3X_InitMtxStack();
 }
 
-// non-matching: frame, regs, order: the first parameter is held in r6, not r7, and the second in r7, not [sp,#0]; the
-// copy of the stack parameter at [sp,#40] is stored at [sp,#8], not held in r6; the third and fourth parameters are
-// stored at [sp,#0] and [sp,#4], not [sp,#4] and [sp,#8]; 43 words differ from +0x4
-void func_ov000_020ff30c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 *f, s32 *g, s32 *h) {
-    s32 i = e;
-    s32 j = func_020c1734((e & 0xfff) - 0x200, 0xc00);
-    s32 *k = &data_ov000_021017a4;
-    if (*k >= j) {
-        k = &j;
-    }
-    s32 *l = &data_ov000_02101788;
-    if (*k >= *l) {
-        l = k;
-    }
-    e = (e & 0xfffff000) | *l;
-    *f = a + (s32) (((s64) (c - a) * i + 0x800) >> 12);
-    s32 m = i & 0xfff;
-    *g = b +
-         (((s32) (((s64) (m * 4) * (m - 0x1000) + 0x800) >> 12)) / 0x100 + (s32) (((s64) (d - b) * i + 0x800) >> 12));
+static inline const s32 &func_ov000_020ff30c_inline(const s32 &a, const s32 &b) {
+    return a < b ? a : b;
+}
+
+static inline const s32 &func_ov000_020ff30c_inline2(const s32 &a, const s32 &b) {
+    return a < b ? b : a;
+}
+
+void func_ov000_020ff30c(s32 a, s32 b, s32 c, s32 d, u32 e, s32 *f, s32 *g, s32 *h) {
+    s32 s = e;
+    s32 t;
+    s32 r;
+    t = func_020c1734((e & 0xfff) - 0x200, 0xc00);
+    e = (e & 0xfffff000) |
+        func_ov000_020ff30c_inline2(func_ov000_020ff30c_inline(data_ov000_021017a4, t), data_ov000_02101788);
+    *f = a + (s32) ((func_020d8bb4(c - a, s) + 0x800) >> 12);
+    r = (s32) ((func_020d8bb4((s & 0xfff) << 2, (s & 0xfff) - 0x1000) + 0x800) >> 12) / 0x100;
+    *g = b + (r + (s32) ((func_020d8bb4(d - b, s) + 0x800) >> 12));
     e &= 0xfff;
     if (e < 0x55) {
         *h = 0;

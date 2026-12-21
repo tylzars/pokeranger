@@ -1,3 +1,4 @@
+#include "main/code_02006e80.h"
 #include "main/code_02001184.h"
 #include "main/code_02000f90.h"
 #include "main/code_020b20b0.h"
@@ -92,47 +93,40 @@ UnkStruct_0200103c::~UnkStruct_0200103c() {
     func_v8();
 }
 
-// non-matching: size, frame: the zero stores to the stack locals at [sp,#12], [sp,#8], [sp,#4], [sp,#24], [sp,#20],
-// [sp,#16] vs [sp,#8], [sp,#4], [sp,#20], [sp,#16], [sp,#12]; the first flag lives in r5 and the second in [sp,#0] vs
-// the reverse (cmp r5, #0 vs ldr r0, [sp,#0] / cmp r0, #0); 4 bytes larger
 void func_020011fc() {
+    u32 v0 = 0;
     u32 r5 = 0;
-    u32 v0 = r5;
-    u32 v8 = r5;
-    u32 v4 = r5;
-    u32 v20 = r5;
-    u32 v16 = r5;
-    u32 v12 = r5;
+    u32 v8 = 0;
+    u32 v4 = 0;
+    u32 v20 = 0;
+    u32 v16 = 0;
+    u32 v12 = 0;
     Unk020011fc *p;
     while (1) {
-        p = (Unk020011fc *) func_020b2118(0x146ec);
-        if (p != 0) {
-            p = func_020015a4(p);
-        }
+        p = ::new ((void *) func_020b2118(0x146ec)) Unk020011fc();
         while (1) {
             G3X_Reset();
             if (data_020f5004 != 0) {
                 func_020b5530();
             }
-            if (func_020014c0() != 0) {
+            if (func_020014c0(p) != 0) {
                 break;
             }
             func_02001494(p);
-            reg_G3_SWAP_BUFFERS = p->mUnk_146e4 | (p->mUnk_146e8 << 1);
+            enum Unk020011fcA { Unk020011fcA_0 };
+            Unk020011fcA g = (Unk020011fcA) p->mUnk_146e8;
+            reg_G3_SWAP_BUFFERS = p->mUnk_146e4 | ((u32) g << 1);
             if (data_020f500c != 0) {
                 func_020b7df0();
             }
             if (v0 != 0) {
                 if (((u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff) &
-                     0x30c) == 0x30c) {
-                    if (func_02001464(p) != 0) {
-                        if (p->mUnk_146dc != 0) {
-                            p->mUnk_146dc();
-                        }
-                        StopDmaSendPxiThenWaitForReset(v4);
-                    } else {
-                        v0 = v8;
+                     0x30c) == 0x30c &&
+                    func_02001464(p) != 0) {
+                    if (p->mUnk_146dc != 0) {
+                        p->mUnk_146dc();
                     }
+                    StopDmaSendPxiThenWaitForReset(v4);
                 } else {
                     v0 = v8;
                 }

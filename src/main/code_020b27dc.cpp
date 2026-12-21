@@ -11,8 +11,6 @@
 #pragma thumb on
 
 #pragma optimization_level 0
-// non-matching: size: the cmp r0, #0 and beq.n to the next instruction after each TP_CheckError call (at +0x8a and
-// +0xb0) are missing; 8 bytes smaller, pool words move by 8
 Unk020f1874B *func_020b2aec(Unk020f1874B *a, u32 b, ...) {
     TPCalibrateParam c;
     s32 i;
@@ -35,16 +33,16 @@ Unk020f1874B *func_020b2aec(Unk020f1874B *a, u32 b, ...) {
     func_020cd50c(6, 0x14);
     TP_WaitBusy(8);
     if (TP_CheckError(8) != 0) {
+        0;
     }
     TP_RequestAutoSamplingStartAsync(0, (u16) b, a->mUnk_08, 5);
     TP_WaitBusy(2);
     if (TP_CheckError(2) != 0) {
+        0;
     }
     return a;
 }
 
-// non-matching: size: the last case of each switch lacks the b.n to the next instruction (at +0xea and +0x15a); 4 bytes
-// smaller, later offsets move by 2 and 4
 void func_020b2964(Unk020f1874B *a) {
     s32 c1 = 0;
     s32 c2 = 0;
@@ -92,6 +90,9 @@ void func_020b2964(Unk020f1874B *a) {
         case 4:
             a->mUnk_00 = s1 >> 2;
             break;
+        default:
+            0;
+            break;
     }
     switch (c2) {
         case 0:
@@ -112,6 +113,9 @@ void func_020b2964(Unk020f1874B *a) {
             break;
         case 4:
             a->mUnk_02 = s2 >> 2;
+            break;
+        default:
+            0;
             break;
     }
     if ((a->mUnk_05 & 3) != 0) {
@@ -143,10 +147,7 @@ void func_020b2914(Unk020b27dc *a) {
     a->mUnk_04 = ((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff;
 }
 
-// non-matching: regs: the two stores at +0x6 and +0xa are swapped (the vtable word to [r4] comes first, then r4 to
-// [r0])
 UnkStruct_020b28d8::UnkStruct_020b28d8() {
-    data_020f1874 = this;
     mUnk_04 = 6;
     mUnk_08 = 0x3c;
     mUnk_0c = 0;
@@ -156,15 +157,16 @@ UnkStruct_020b28d8::UnkStruct_020b28d8() {
     func_020b2aec(&mUnk_18, 4);
 }
 
-// non-matching: order: the adds r0, r4, #0 at +0x18 and +0x3e comes after the ldrh/orrs/eors/ands sequence that
-// builds r1 or r2; here it comes first and that sequence follows it
+static inline u16 func_020b28d8_inline(void) {
+    return ((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff;
+}
+
 void UnkStruct_020b28d8::func_v0() {
     func_020b2964(&mUnk_18);
     if (func_020b2950(&mUnk_18) != 0) {
-        func_020b2800((u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff) |
-                      0x4000);
+        func_020b2800(func_020b28d8_inline() | 0x4000);
     } else {
-        func_020b2800(((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff);
+        func_020b2800(func_020b28d8_inline());
     }
     func_020b2964(&mUnk_18);
 }

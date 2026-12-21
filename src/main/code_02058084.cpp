@@ -43,8 +43,8 @@ s32 func_02058108(Unk02058450E *a, Vec3 *b) {
     return func_02058108_inline(a, r);
 }
 
-// non-matching: regs, order: the three values live across the calls sit in r8, r7 and r4 where r7, r6 and r8 do; same
-// instruction count
+// non-matching: regs, order: the mov at +0x10: r8 vs r7; the mov at +0x18: r7 vs r6; the mov at +0x30: r4 vs r8; the
+// add at +0x78: r6 vs r4; the mov #0 at +0x7c: r5 after the add vs at +0x74 before the bl
 s32 func_02058154(void *p, Vec3 *b) {
     Unk02058450E *a = (Unk02058450E *) p;
     s32 c = 0;
@@ -69,8 +69,8 @@ s32 func_02058154(void *p, Vec3 *b) {
     return c;
 }
 
-// non-matching: regs, order: the pointer at +0x354 is in lr, not r4; the halfword at +0x10 is loaded once into ip, not
-// twice; stmfd {lr} and sub sp, sp, #4 in place of push {r4, lr}; 4 bytes larger
+// non-matching: regs, order: stmfd sp!, {lr} and sub sp, sp, #4 at +0x0 vs push {r4, lr}; ldr at +0x8: lr vs r4; one
+// ldrh at +0x14 vs ldrh at +0x10 and +0x38; 21 words differ (first +0x0)
 s32 func_02058244(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
     Unk02058450M *m = b->mUnk_354;
     s32 r = 0;
@@ -84,8 +84,8 @@ s32 func_02058244(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
     return r;
 }
 
-// non-matching: size, frame: push {r4, r5, lr} and sub sp, sp, #4 in place of push {r4, lr}; the pointer at +0x354 is
-// in r5, not lr; 8 bytes larger
+// non-matching: size, frame: push {r4, r5, lr} and sub sp, sp, #4 at +0x0 vs push {r4, lr}; ldr at +0x8: r5 vs lr; 8
+// bytes larger
 void func_02058298(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
     Unk02058450M *m = b->mUnk_354;
     u16 *p;
@@ -115,16 +115,17 @@ s32 func_02058338(Vec3 *a) {
     return 0;
 }
 
-// non-matching: size, frame: sub sp, sp, #8 in place of #16; the two word stores of the 8-byte local at sp+0 are
-// missing; 8 bytes smaller
+static inline Unk02058450D func_02058360_inline(Unk02003260C *p, Vec3 *b) {
+    Unk02058450D v;
+    func_02057ffc(&v, p, b);
+    return v;
+}
+
 s32 func_02058360(void *p, Vec3 *b) {
     Unk02058450E *a = (Unk02058450E *) p;
     if (a->mUnk_44 != 0) {
-        Unk02058450D d;
-        Unk02058450D v;
+        Unk02058450D d = func_02058360_inline(a->mUnk_44, b);
         Unk02058450M *m;
-        func_02057ffc(&v, a->mUnk_44, b);
-        d = v;
         m = a->mUnk_44->mUnk_354;
         if (m != 0) {
             u16 *w = m->mUnk_00 + m->mUnk_04 * d.mUnk_04;

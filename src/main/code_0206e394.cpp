@@ -45,8 +45,6 @@ void func_0206e5b0(Vec3 *a, s32 b) {
     }
 }
 
-// non-matching: size, frame: the mov, strh, ldrb, bic and strb at +0x64..+0x74 are unconditional after a bne, with a b
-// to the end after them, not conditional on eq followed by beq; 4 bytes larger
 void func_0206e48c(Unk020655e0B *a, Vec3 *b) {
     Vec3 v;
     s32 m;
@@ -57,10 +55,7 @@ void func_0206e48c(Unk020655e0B *a, Vec3 *b) {
         if (v.x != 0 || v.z != 0) {
             v.y = b->y - a->mUnk_08;
             m = VEC_Mag(&a->mUnk_1c);
-            if (m == 0) {
-                a->mUnk_2a = 0;
-                a->mUnk_3d_7 = 0;
-            } else {
+            if (m != 0) {
                 a->mUnk_2a = FX_DivS32(VEC_Mag(&v), m);
                 VEC_Normalize(&v, &v);
                 v.x = MUL_FIXED12_ROUNDED(v.x, m);
@@ -71,6 +66,9 @@ void func_0206e48c(Unk020655e0B *a, Vec3 *b) {
                 a->mUnk_1c.z = v.z;
                 a->mUnk_30 = func_0206e66c(&v);
                 a->mUnk_3d_7 = 1;
+            } else {
+                a->mUnk_2a = 0;
+                a->mUnk_3d_7 = 0;
             }
         }
     }

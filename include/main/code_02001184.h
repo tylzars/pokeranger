@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02074ad4.h"
+#include "main/code_0201dba4.h"
 
 struct Unk020b567c;
 class UnkStruct_0200103c;
@@ -141,18 +142,14 @@ typedef struct Unk020f500c {
 } Unk020f500c;
 
 struct Unk020011fc {
+    Unk020011fc();
+
     /* 00000 */ Unk020f500c *mUnk_00;
     /* 00004 */ void *mUnk_04;
     /* 00008 */ u16 mUnk_08;
     /* 0000a */ u8 pad_0000a[0x2];
     /* 0000c */ UnkStruct_020f1878 mUnk_0c;
-    /* 000cc */ u8 mUnk_cc[1];
-    /* 000cd */ u8 pad_000cd[0x63];
-    /* 00130 */ UnkStruct_020011fcB *mUnk_130;
-    /* 00134 */ u8 pad_00134[0x1459c];
-    /* 146d0 */ u8 mUnk_146d0;
-    /* 146d1 */ u8 mUnk_146d1;
-    /* 146d2 */ u8 pad_146d2[0x6];
+    /* 000cc */ UnkStruct_0201ea2c mUnk_cc;
     /* 146d8 */ void *mUnk_146d8;
     /* 146dc */ void (*mUnk_146dc)();
     /* 146e0 */ void *mUnk_146e0;
@@ -161,7 +158,6 @@ struct Unk020011fc {
 };
 
 // Declared here until the code that defines them is added.
-Unk020011fc *func_020015a4(Unk020011fc *a);
 
 void func_0201eb84(void *a);
 void func_020b5530();
@@ -173,7 +169,12 @@ void func_020011fc();
 extern Unk020b567c *data_020f5004;
 extern Unk020f500c *data_020f500c;
 
-class UnkStruct_02001184 {
+class Unk02000b88C {
+public:
+    Unk02000b88C();
+};
+
+class UnkStruct_02001184 : public Unk02000b88C {
 public:
     UnkStruct_02001184();
     virtual ~UnkStruct_02001184();

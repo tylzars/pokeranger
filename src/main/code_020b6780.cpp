@@ -27,9 +27,8 @@
 #pragma optimize_for_size off
 #pragma thumb off
 
-// non-matching: regs: the GX_SetGraphicsMode call adds lsl/lsr #16 on its first argument (8 bytes larger, declared
-// u16); the orr after the and with 0xffcfffef and with 0xffbfff9f has its operands swapped (2 places); in 6 cases the
-// loads from +0xc, +0x10, +0x8 use r3, lr, ip where the other has lr, r3, r3
+enum Unk020b6780A { Unk020b6780A_0 };
+
 void func_020b6780(void *a, Unk020b6780 *b) {
     switch (b->mUnk_00) {
         case 1:
@@ -179,11 +178,15 @@ void func_020b6780(void *a, Unk020b6780 *b) {
         case 49:
             reg_GX_DISPCNT = (b->mUnk_04 << 24) | (reg_GX_DISPCNT & ~0x7000000);
             return;
-        case 50:
-            reg_GX_DISPCNT = b->mUnk_04 | (reg_GX_DISPCNT & 0xffcfffef);
+        case 50: {
+            Unk020b6780A v = (Unk020b6780A) b->mUnk_04;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | v;
+        }
             return;
-        case 51:
-            reg_GX_DISPCNT = b->mUnk_04 | (reg_GX_DISPCNT & 0xffbfff9f);
+        case 51: {
+            Unk020b6780A v = (Unk020b6780A) b->mUnk_04;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffbfff9f) | v;
+        }
             return;
         case 54:
             GX_LoadBGPltt((const void *) b->mUnk_04, b->mUnk_08, b->mUnk_0c);
@@ -261,15 +264,21 @@ void func_020b6780(void *a, Unk020b6780 *b) {
             reg_G2_BG2CNT = (b->mUnk_04 << 14) | (reg_G2_BG2CNT & 0x43) | (b->mUnk_0c << 8) | (b->mUnk_10 << 2) |
                             (b->mUnk_08 << 13);
             return;
-        case 76:
-            reg_G2_BG2CNT = (b->mUnk_04 << 14) | (reg_G2_BG2CNT & 0x43) | (b->mUnk_10 << 2) | (b->mUnk_0c << 8) |
-                            (b->mUnk_08 << 13);
+        case 76: {
+            Unk020b6780A q = (Unk020b6780A) b->mUnk_10;
+            reg_G2_BG2CNT =
+                (b->mUnk_04 << 14) | (reg_G2_BG2CNT & 0x43) | (q << 2) | (b->mUnk_0c << 8) | (b->mUnk_08 << 13);
+        }
             return;
-        case 77:
-            reg_G2_BG2CNT = (b->mUnk_04 << 14) | (reg_G2_BG2CNT & 0x43) | 128 | (b->mUnk_0c << 8) | (b->mUnk_08 << 13);
+        case 77: {
+            Unk020b6780A p = (Unk020b6780A) b->mUnk_0c;
+            reg_G2_BG2CNT = (b->mUnk_04 << 14) | (reg_G2_BG2CNT & 0x43) | 128 | (p << 8) | (b->mUnk_08 << 13);
+        }
             return;
-        case 78:
-            reg_G2_BG2CNT = (b->mUnk_04 << 14) | (reg_G2_BG2CNT & 0x43) | 132 | (b->mUnk_0c << 8) | (b->mUnk_08 << 13);
+        case 78: {
+            Unk020b6780A p = (Unk020b6780A) b->mUnk_0c;
+            reg_G2_BG2CNT = (b->mUnk_04 << 14) | (reg_G2_BG2CNT & 0x43) | 132 | (p << 8) | (b->mUnk_08 << 13);
+        }
             return;
         case 79:
             reg_G2_BG2CNT = (b->mUnk_04 << 14) | (reg_G2_BG2CNT & 0x43) | (b->mUnk_08 << 13);
@@ -282,15 +291,21 @@ void func_020b6780(void *a, Unk020b6780 *b) {
             reg_G2_BG3CNT = (b->mUnk_04 << 14) | (reg_G2_BG3CNT & 0x43) | (b->mUnk_0c << 8) | (b->mUnk_10 << 2) |
                             (b->mUnk_08 << 13);
             return;
-        case 82:
-            reg_G2_BG3CNT = (b->mUnk_04 << 14) | (reg_G2_BG3CNT & 0x43) | (b->mUnk_10 << 2) | (b->mUnk_0c << 8) |
-                            (b->mUnk_08 << 13);
+        case 82: {
+            Unk020b6780A q = (Unk020b6780A) b->mUnk_10;
+            reg_G2_BG3CNT =
+                (b->mUnk_04 << 14) | (reg_G2_BG3CNT & 0x43) | (q << 2) | (b->mUnk_0c << 8) | (b->mUnk_08 << 13);
+        }
             return;
-        case 83:
-            reg_G2_BG3CNT = (b->mUnk_04 << 14) | (reg_G2_BG3CNT & 0x43) | 128 | (b->mUnk_0c << 8) | (b->mUnk_08 << 13);
+        case 83: {
+            Unk020b6780A p = (Unk020b6780A) b->mUnk_0c;
+            reg_G2_BG3CNT = (b->mUnk_04 << 14) | (reg_G2_BG3CNT & 0x43) | 128 | (p << 8) | (b->mUnk_08 << 13);
+        }
             return;
-        case 84:
-            reg_G2_BG3CNT = (b->mUnk_04 << 14) | (reg_G2_BG3CNT & 0x43) | 132 | (b->mUnk_0c << 8) | (b->mUnk_08 << 13);
+        case 84: {
+            Unk020b6780A p = (Unk020b6780A) b->mUnk_0c;
+            reg_G2_BG3CNT = (b->mUnk_04 << 14) | (reg_G2_BG3CNT & 0x43) | 132 | (p << 8) | (b->mUnk_08 << 13);
+        }
             return;
         case 85:
             reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | b->mUnk_04;

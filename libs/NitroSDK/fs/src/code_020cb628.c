@@ -4,12 +4,10 @@
 #include "file_archive_access_3.h"
 #include "callees_020ca000.h"
 
-// non-matching: frame: the stack frame is 4 bytes larger (add sp, sp, #4 more) because the local file object is 4 bytes
-// larger
 FSFile *func_020cb628(FSArchive *a) {
     FSFile *f;
     FSFile *n;
-    FSFile g;
+    u32 g[17];
     u32 e;
     u32 r;
 
@@ -58,9 +56,9 @@ FSFile *func_020cb628(FSArchive *a) {
     if (a->mFlag & 0x10) {
         a->mFlag &= ~0x10;
         if (a->mProcFlag & 0x400) {
-            func_020cbe2c(&g);
-            g.mArc = a;
-            a->mProc(&g, 10);
+            func_020cbe2c((FSFile *) g);
+            ((FSFile *) g)->mArc = a;
+            a->mProc((FSFile *) g, 10);
         }
     }
     if (a->mFlag & 0x40) {

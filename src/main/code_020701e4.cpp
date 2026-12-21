@@ -42,8 +42,8 @@ void func_020701e4(Unk020f4724 *a) {
     }
 }
 
-// non-matching: regs, sched: at +0x80 the word at +4 of data_020f4734 is loaded with `ldr r2, [r0, #4]` before the
-// multiply by 0x50, not `ldr r0, [r2, #4]` after it; the add at +0x8a uses r2, r1 not r0, r1 (3 words)
+// non-matching: regs, sched: ldr r0, [r0] at +0x80 vs ldr r2, [r0]; ldr r2, [r0, #4] at +0x82 vs ldr r0, [r2, #4] at
+// +0x88; adds r1, r2, r1 at +0x8a vs adds r1, r0, r1; 3 words differ (first +0x80)
 void func_02070208(Unk020f4724 *a, s32 b, s32 c) {
     if (b == 0) {
         if (a->mUnk_0a8->mUnk_54 != 0) {

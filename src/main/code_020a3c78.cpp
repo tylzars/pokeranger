@@ -25,8 +25,27 @@
 
 #pragma thumb on
 
-// non-matching: size: 12 bytes smaller; the stores of the two computed values to the frame at +0, +4, +8 and +12 are
-// absent
+enum Unk020a3c78B { Unk020a3c78B_0 };
+
+struct Unk020a3c78A {
+    s32 x;
+    s32 y;
+};
+
+static inline s32 func_020a3c78_inline2(Unk020a3c78A a, s32 &f) {
+    if (a.x >= 0 && a.x < 0x100 && a.y >= 0 && a.y < 192) {
+        f = 1;
+    }
+    return f;
+}
+
+static inline Unk020a3c78A func_020a3c78_inline(Unk020a3c78B y, s32 x) {
+    Unk020a3c78A t;
+    t.x = x + 128;
+    t.y = (s32) y + 96;
+    return t;
+}
+
 s32 func_020a3c78(UnkStruct_020a2fb4 *p) {
     s32 x = p->mUnk_34[p->mUnk_28--];
     s32 f = 0;
@@ -34,11 +53,10 @@ s32 func_020a3c78(UnkStruct_020a2fb4 *p) {
     if (q != 0 && (q->mUnk_418 & 0xe000) == 0) {
         Unk02040018E *r = q->mUnk_2f8;
         Vec3 *v = q->vfunc_130();
-        s32 y = ((v->z - r->mUnk_1a10.z - r->mUnk_19ec.z) >> 9) - ((v->y - r->mUnk_1a10.y - r->mUnk_19ec.y) >> 9) + 96;
-        s32 d = ((v->x - r->mUnk_1a10.x - r->mUnk_19ec.x) >> 9) + 128;
-        if (d >= 0 && d < 0x100 && y >= 0 && y < 192) {
-            f = 1;
-        }
+        func_020a3c78_inline2(func_020a3c78_inline((Unk020a3c78B) (((v->z - r->mUnk_1a10.z - r->mUnk_19ec.z) >> 9) -
+                                                                   ((v->y - r->mUnk_1a10.y - r->mUnk_19ec.y) >> 9)),
+                                                   ((v->x - r->mUnk_1a10.x - r->mUnk_19ec.x) >> 9)),
+                              f);
     }
     p->mUnk_34[++p->mUnk_28] = f;
     return 3;

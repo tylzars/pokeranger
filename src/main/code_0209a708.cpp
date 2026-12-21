@@ -137,21 +137,13 @@ UnkStruct_0209a850 *func_0209a818(UnkStruct_0209a850 *a, s32 b) {
     return 0;
 }
 
-// non-matching: order: the call on this plus 0x1c comes first (adds r0, #28; bl), before the call on this, the vtable
-// store and the call on this plus 0xf8; here it comes after the call on this, the vtable store and the call on this
-// plus 0xf8; same size
 UnkStruct_0209a610::UnkStruct_0209a610(Unk0209a3a8 *b) {
-    func_02098950(&mUnk_1c);
     data_020f4750 = (s32) this;
     func_0209a3a8(this, b);
 }
 
-// non-matching: order: the call on this plus 0x1c comes first (adds r0, #28; bl), before the call on this, the vtable
-// store and the call on this plus 0xf8; here it comes after the call on this, the vtable store and the call on this
-// plus 0xf8; same size
 UnkStruct_0209a610::UnkStruct_0209a610(s32 b, s32 c, s32 d, s32 e, s32 f) {
     Unk0209a3a8 s;
-    func_02098950(&mUnk_1c);
     data_020f4750 = (s32) this;
     s.mUnk_00 = b;
     s.mUnk_04 = c;

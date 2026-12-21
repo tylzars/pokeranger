@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_0202b680.h"
 #include "main/code_0202ba08.h"
+#include "main/code_0202c330.h"
+#include "main/code_0208e818.h"
 #include "main/code_020834ec.h"
 #include "main/code_0201d69c.h"
 
@@ -160,11 +162,10 @@ public:
     /* 6fb8 */ void *mUnk_6fb8;
     /* 6fbc */ void *mUnk_6fbc;
     /* 6fc0 */ void *mUnk_6fc0;
-    /* 6fc4 */ Unk0202ba08 mUnk_6fc4;
-    /* 6fec */ Unk0202ba08 mUnk_6fec;
-    /* 7014 */ Unk0202ba08 mUnk_7014;
-    /* 703c */ Unk0202b680 mUnk_703c;
-    /* 7048 */ u8 pad_7048[0x1c];
+    /* 6fc4 */ Unk0202c330 mUnk_6fc4;
+    /* 6fec */ Unk0202c330 mUnk_6fec;
+    /* 7014 */ Unk0202c330 mUnk_7014;
+    /* 703c */ Unk0202c330 mUnk_703c;
     /* 7064 */ void *mUnk_7064;
     /* 7068 */ void *mUnk_7068;
     /* 706c */ void *mUnk_706c;
@@ -178,12 +179,7 @@ public:
     /* 7128 */ Unk020295fc *mUnk_7128[7];
     /* 7144 */ Unk020295fc *mUnk_7144[3];
     /* 7150 */ Unk02083c0c mUnk_7150;
-    /* 7168 */ u8 pad_7168[0xe4c];
-    /* 7fb4 */ s32 mUnk_7fb4;
-    /* 7fb8 */ u16 mUnk_7fb8;
-    /* 7fba */ u16 mUnk_7fba;
-    /* 7fbc */ u16 mUnk_7fbc;
-    /* 7fbe */ u16 mUnk_7fbe;
+    /* 7168 */ UnkStruct_0208e818 mUnk_7168;
     /* 7fc0 */ UnkStruct_0208fbf8 *mUnk_7fc0;
     /* 7fc4 */ u16 mUnk_7fc4;
     /* 7fc6 */ u16 mUnk_7fc6;

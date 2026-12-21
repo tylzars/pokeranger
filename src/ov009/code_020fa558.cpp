@@ -18,17 +18,6 @@
 
 #pragma thumb on
 
-inline Unk020fa3a0::Unk020fa3a0(s32 a) {
-    mUnk_00 = 0;
-    {
-        Unk020fa3a0D t(func_0209ac38(1, a, 0, 0, 0, 0));
-        func_reset(t.func_release());
-    }
-    func_02099b40(mUnk_00, 1);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1300;
-    mUnk_00->mUnk_4d = mUnk_00->mUnk_4d & ~8;
-}
-
 inline UnkStruct_020fb614::UnkStruct_020fb614(void *a) : mUnk_04(0), mUnk_05(0), mUnk_08(0), mUnk_0c(0x012e0003) {
     mUnk_10 = a;
     data_020f18c8->vfunc_84(0x0031104f, 0);

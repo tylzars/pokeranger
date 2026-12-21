@@ -58,16 +58,22 @@ extern "C" void IC_InvalidateAll(void);
 
 inline UnkStruct_0201f518::~UnkStruct_0201f518() {}
 
-// non-matching: size, frame: 0x400, 0xc0 and the pointers to func_0201f008 and func_0201efe8 are loaded again at each
-// call instead of held in r5, r4, r6, r7; push {r4, r5, lr} where the push is {r4, r5, r6, r7, lr}; 8 bytes larger
+enum Unk0201ef40A { Unk0201ef40A_0 };
+enum Unk0201ef40B { Unk0201ef40B_0 };
+enum Unk0201ef40C { Unk0201ef40C_0 };
+enum Unk0201ef40D { Unk0201ef40D_0 };
 void func_0201ef40(Unk0201f034 *a) {
     func_020b6714(data_020f5008, 13, 0x1ff);
-    func_020b6674(data_020f5008, 149, (s32) func_0201f008, 0x6800000, 0xa4000);
+    Unk0201ef40A f = (Unk0201ef40A) (s32) func_0201f008;
+    func_020b6674(data_020f5008, 149, (s32) f, 0x6800000, 0xa4000);
     func_020b6750(data_020f5008, 38);
-    func_020b6618(data_020f5008, 150, (s32) func_0201efe8, 0x7000000, 0xc0, 0x400);
-    func_020b6674(data_020f5008, 149, (s32) func_0201f008, 0x5000000, 0x400);
-    func_020b6618(data_020f5008, 150, (s32) func_0201efe8, 0x7000400, 0xc0, 0x400);
-    func_020b6674(data_020f5008, 149, (s32) func_0201f008, 0x5000400, 0x400);
+    Unk0201ef40D k = (Unk0201ef40D) 0x400;
+    Unk0201ef40C c = (Unk0201ef40C) 0xc0;
+    Unk0201ef40B g = (Unk0201ef40B) (s32) func_0201efe8;
+    func_020b6618(data_020f5008, 150, (s32) g, 0x7000000, (s32) c, (s32) k);
+    func_020b6674(data_020f5008, 149, (s32) f, 0x5000000, (s32) k);
+    func_020b6618(data_020f5008, 150, (s32) g, 0x7000400, (s32) c, (s32) k);
+    func_020b6674(data_020f5008, 149, (s32) f, 0x5000400, (s32) k);
 }
 
 void func_0201eec4(Unk0201e8d0C *a) {
@@ -325,8 +331,8 @@ void func_0201e754(Unk0201e754 *a) {
     }
 }
 
-// non-matching: order: the -1 store value is loaded inside the second loop (movs r0, #0; mvns r1, r0 after the entry
-// branch at +0x3e) and the exit of the first loop branches to the loop test; same size
+enum Unk0201e6fcA { Unk0201e6fcA_0 };
+
 void func_0201e6fc(Unk0201e754 *a, s32 b) {
     s32 v = a->mUnk_0c[b];
     if (v != -1) {
@@ -340,8 +346,9 @@ void func_0201e6fc(Unk0201e754 *a, s32 b) {
                 break;
             }
         }
+        Unk0201e6fcA m = (Unk0201e6fcA) -1;
         for (; b < 4; b++) {
-            a->mUnk_0c[b] = -1;
+            a->mUnk_0c[b] = m;
         }
     }
 }
@@ -478,9 +485,8 @@ void UnkStruct_020e5454::func_v85(s32 a) {
     func_0201e4c4(&data_020f18c8->mUnk_08, a);
 }
 
-// non-matching: order: in the loop the body reloads the data_020f18ac pointer (ldr r1, [r7, #0]) before the 0x60dc
-// offset load and the loop test loads it again; here the body keeps the pointer loaded for the test (2 bytes smaller,
-// the later words shift)
+// non-matching: order: the loop body without the ldr r1, [r7, #0] before the 0x60dc offset load vs the ldr r1, [r7, #0]
+// in the body; 31 words differ (first +0x48)
 s32 UnkStruct_020e5454::func_v2(s32 a, s32 b) {
     volatile Unk0201e330 t;
     Unk020f18ac *q;

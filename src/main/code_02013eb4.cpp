@@ -42,8 +42,6 @@ s32 func_02013f6c(UnkStruct_02007bc4 *a) {
     return (a->mUnk_604 & 0x80) != 0;
 }
 
-// non-matching: regs: the load of the word at +0x5f0, the multiply by 20 and the ldrb use r1, r2, r2; they use r2, r1,
-// r1
 s32 func_02013f80(UnkStruct_02007bc4 *a) {
     Unk0205f51cC *p;
     if (a->mUnk_2f8 != 0) {
@@ -52,11 +50,11 @@ s32 func_02013f80(UnkStruct_02007bc4 *a) {
             return 0;
         }
     }
-    return data_020dcd67[a->mUnk_5f0].mUnk_00;
+    enum Unk02013f80A { Unk02013f80A_0 };
+    Unk02013f80A g = (Unk02013f80A) a->mUnk_5f0;
+    return data_020dcd67[g].mUnk_00;
 }
 
-// non-matching: regs: the load of the word at +0x5f0, the multiply by 20 and the ldrb use r1, r2, r2; they use r2, r1,
-// r1
 s32 func_02013fdc(UnkStruct_02007bc4 *a) {
     Unk0205f51cC *p;
     s32 b;
@@ -71,11 +69,11 @@ s32 func_02013fdc(UnkStruct_02007bc4 *a) {
             return 0;
         }
     }
-    return data_020dcd59[a->mUnk_5f0].mUnk_00;
+    enum Unk02013fdcA { Unk02013fdcA_0 };
+    Unk02013fdcA g = (Unk02013fdcA) a->mUnk_5f0;
+    return data_020dcd59[g].mUnk_00;
 }
 
-// non-matching: regs: the load of the word at +0x5f0, the multiply by 20 and the ldrb use r1, r2, r2; they use r2, r1,
-// r1
 s32 func_02014038(UnkStruct_02007bc4 *a) {
     Unk0205f51cC *p;
     s32 b;
@@ -90,7 +88,9 @@ s32 func_02014038(UnkStruct_02007bc4 *a) {
             return 0;
         }
     }
-    return data_020dcd58[a->mUnk_5f0].mUnk_00;
+    enum Unk02014038A { Unk02014038A_0 };
+    Unk02014038A g = (Unk02014038A) a->mUnk_5f0;
+    return data_020dcd58[g].mUnk_00;
 }
 
 void func_02014094(UnkStruct_02007bc4 *a, s32 b) {

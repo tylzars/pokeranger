@@ -8,8 +8,9 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: 4 bytes smaller; 8 bytes less stack (60, not 68); the s16 table values and the packed
-// halfword pairs are held in different registers and narrowed in a different order
+// non-matching: size, frame: sub sp, sp, #60 vs #68; mov r8, r0 at +0x10 vs mov sl, r0; ldrh r0, r2, r1 at +0x30 to
+// +0x38 vs ldrh r1, r0, r2; ldr r4, [pc] at +0x58 vs ldr r6, [pc] at +0x44; 4 bytes smaller (0x3c0 vs 0x3c4); 139
+// words differ (first +0x4)
 void func_020687d0(Unk02066ea4 *a) {
     Unk020687d0B *q = OFFSET_PTR(Unk020687d0B, a, 0x3c);
     s32 i = 0;
@@ -121,9 +122,10 @@ void func_020687d0(Unk02066ea4 *a) {
     } while (i < 16);
 }
 
-// non-matching: frame, regs, order: same size; the differences of the six members at +0x14..+0x34 are loaded in a
-// different order into different registers (r7, r6, r5, r3); the zero is held in r2, not r5, across the matrix stores;
-// the stores of the nine matrix words are in a different order
+// non-matching: frame, regs, order: ldr r7, [sl, #52] at +0x60 vs ldr r6, [sl, #52]; ldr r6, [sl, #28] at +0x64 vs
+// ldr r5, [sl, #28] after a sub; mov r2, #0 at +0xac vs mov r5, #0; ldr r1, [sp, #80] at +0x1f4 vs ldr r0, [sp, #80]
+// after the lsr; zero held in r2 vs r5; str r3, [sp, #8] at +0xc0 vs str r2, [sp, #8]; str r1, [sp, #28] at +0xc4 vs at
+// +0xb8; 64 words differ (first +0x60)
 void func_02068b94(Unk02066ea4 *a) {
     Unk02068b94B *q;
     u32 s0;

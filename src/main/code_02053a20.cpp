@@ -36,8 +36,8 @@ void UnkStruct_02053f40::func_02053d2c(UnkStruct_020519cc *a) {
     func_02053d2c_inline(&mUnk_10, &w);
 }
 
-// non-matching: regs: in the first case the pointer to +0x10 is r3 and the element pointer stays r0; here the element
-// pointer is r1 and the +0x10 pointer r0
+// non-matching: regs: the adds at +0x44: r1 vs r0; the adds at +0x46: r0 vs r3; the adds at +0x48: r0 vs r3; ldr at
+// +0x4a: [r1] vs [r0]; ldr at +0x4c and +0x4e: [r0] vs [r3]
 void UnkStruct_02053f40::func_02053c00() {
     if (mUnk_60 == 0) {
         return;
@@ -109,8 +109,8 @@ void UnkStruct_02053f40::func_02053c00() {
     mUnk_6c = z;
 }
 
-// non-matching: size: the movs r3, #0 for the store at +0x38 comes before the ldr of 0x20000 and r3 is kept until that
-// store; here the zero is loaded into r0 just before the store; 4 bytes larger
+// non-matching: size: no movs r3 #0 before the ldr of 0x20000 and a movs r0 #0 before the store at +0x38 vs a movs r3
+// #0 at +0x18 kept in r3 to the store; 4 bytes larger
 s32 UnkStruct_02053f40::func_02053b5c(UnkStruct_020519cc *a) {
     if (mUnk_60 == 0) {
         return 0;

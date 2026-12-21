@@ -232,8 +232,6 @@ Unk020a9b4cA *func_020af304(Unk020a9b4cA *a) {
     return a;
 }
 
-// non-matching: size: the swap of the word at +8 uses [r7, #12] directly (ldr r0, [r7, #12]; str r1, [r7, #12]) where
-// an address register is built (adds r2, r7, #0; adds r2, #12; ldr r0, [r2, #0]; str r1, [r2, #0]); 4 bytes smaller
 void func_020af26c(Unk020a9b4cA *a, u32 b) {
     Unk020a9b4cA c;
     Unk020a9b4cB **d;
@@ -253,9 +251,10 @@ void func_020af26c(Unk020a9b4cA *a, u32 b) {
     func_020d93b4(&g[2], 1);
     a->mUnk_04 = 0;
     {
+        u32 *q = &c.mUnk_08;
         u32 h = a->mUnk_08;
-        a->mUnk_08 = c.mUnk_08;
-        c.mUnk_08 = h;
+        a->mUnk_08 = *q;
+        *q = h;
     }
     {
         Unk020a9b4cB **h = a->mUnk_00;

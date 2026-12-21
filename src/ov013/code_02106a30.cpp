@@ -21,7 +21,7 @@ UnkStruct_02106a30::UnkStruct_02106a30() {
 s32 UnkStruct_02106cf0::func_ov013_02106a84(s32 a, s32 b) {
     if (mUnk_2ea == 1) {
         if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-            Vec3 v = *(Vec3 *) vfunc_08();
+            Vec3 v = *vfunc_08();
             v.x = (v.x >> 5) + 128;
             v.y = 96 - (v.y >> 5);
             if (a >= v.x - 16 && a <= v.x + 16 && b >= v.y - 48 && b <= v.y) {

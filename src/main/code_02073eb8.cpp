@@ -98,8 +98,9 @@ static inline u32 func_02073eb8_inline3(u32 x) {
     return x;
 }
 
-// non-matching: frame, regs: the second compare constant after the switch on the masked value is loaded into r1, not
-// r3; the stack slots of the two inlined locals, the two products and the saved pointer are permuted; 15 words differ
+// non-matching: frame, regs: the second compare constant after the switch on the masked value in r1 vs r3; the
+// stack slots of the two inlined locals, the two products and the saved pointer: sp+28 vs sp+20 at +0x122; 15 words
+// differ (first +0x4c)
 void func_02073eb8(UnkStruct_02074ad4 *a, int b, signed char c) {
     u32 v;
     u32 t;
@@ -307,14 +308,14 @@ void func_020746f8(UnkStruct_02074ad4 *a) {
     }
 }
 
-void func_02074948() {
+void UnkStruct_02074ad4::vfunc_3() {
     func_020b66c8(data_020f5008, 97, 0, 0);
     func_020b6674(data_020f5008, 39, 1, 5, 1);
     func_020b6618(data_020f5008, 76, 2, 0, 1, 4);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
 }
 
-void func_020749a4(UnkStruct_02074ad4 *a) {
+void UnkStruct_02074ad4::vfunc_2() {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *b;
@@ -324,17 +325,17 @@ void func_020749a4(UnkStruct_02074ad4 *a) {
     func_020b6674(data_020f5008, 39, 1, 3, 1);
     func_020b6618(data_020f5008, 74, 1, 0, 1, 4);
     func_020b45b8(&f, data_020eaf7c);
-    if (a->mUnk_874c == 0) {
-        a->mUnk_874c = func_020b20e8(func_020745ec_inline(&f, 1));
+    if (mUnk_874c == 0) {
+        mUnk_874c = func_020b20e8(func_020745ec_inline(&f, 1));
     }
-    func_020b44a0(&f, a->mUnk_874c, 0);
-    DC_FlushRange(a->mUnk_874c, func_020b4554(&f));
-    func_020b5148(&u, a->mUnk_874c, func_020b4554(&f));
+    func_020b44a0(&f, mUnk_874c, 0);
+    DC_FlushRange(mUnk_874c, func_020b4554(&f));
+    func_020b5148(&u, mUnk_874c, func_020b4554(&f));
     b = (Unk0202ba08B *) func_020b4f84(&u, 0);
-    func_0202b6f4((Unk0202ba08 *) &a->mUnk_8778, 0x800);
-    func_0202b688((Unk0202ba08 *) &a->mUnk_8778, &a->mUnk_6f48[0x800]);
-    func_0202b5c8((Unk0202ba08 *) &a->mUnk_8778, 2, 0x2c00, 0x20, 0x800);
-    func_0202b708((Unk0202ba08 *) &a->mUnk_8778, b, 2, 0, 0);
+    func_0202b6f4((Unk0202ba08 *) &mUnk_8778, 0x800);
+    func_0202b688((Unk0202ba08 *) &mUnk_8778, &mUnk_6f48[0x800]);
+    func_0202b5c8((Unk0202ba08 *) &mUnk_8778, 2, 0x2c00, 0x20, 0x800);
+    func_0202b708((Unk0202ba08 *) &mUnk_8778, b, 2, 0, 0);
     func_020b66c8(data_020f5008, 97, 0, 0);
     if (func_02073eb8_inline(&f) != 0) {
         FS_CloseFile(&f);

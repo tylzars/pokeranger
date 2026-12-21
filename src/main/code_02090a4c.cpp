@@ -5,9 +5,8 @@
 
 #pragma thumb off
 
-// non-matching: regs: the byte at +0x32 is loaded into r1 and the table pointer into r2 before each mla (r2 and r1 in
-// the other order); the loads at +0xa4 and +0xa8 use r3 and r5 where r5 and r3 sit; r5/ip/lr and ip/lr are swapped
-// after +0xcc
+enum Unk02090a4cA { Unk02090a4cA_0 };
+
 void func_02090a4c(Unk02090a0c *a, s32 b) {
     u32 c;
     b = b << 1;
@@ -22,12 +21,20 @@ void func_02090a4c(Unk02090a0c *a, s32 b) {
         a->mUnk_32 = 3;
     }
     func_02090a0c(a, b);
-    a->mUnk_20 = func_020b63b8(&data_020f4730->mUnk_04[a->mUnk_32]);
-    a->mUnk_22 = func_020b63a0(&data_020f4730->mUnk_04[a->mUnk_32]);
-    a->mUnk_24 = ((s64) a->mUnk_10 * (data_020f4730->mUnk_34[a->mUnk_32].mUnk_00 << 5) + 0x800) >> 12;
-    a->mUnk_28 = ((s64) a->mUnk_14 * (data_020f4730->mUnk_34[a->mUnk_32].mUnk_01 << 5) + 0x800) >> 12;
-    a->mUnk_30_0 = data_020f4730->mUnk_34[a->mUnk_32].mUnk_02;
-    a->mUnk_30_4 = data_020f4730->mUnk_34[a->mUnk_32].mUnk_03;
+    Unk02090a4cA g = (Unk02090a4cA) a->mUnk_32;
+    a->mUnk_20 = func_020b63b8(&data_020f4730->mUnk_04[g]);
+    g = (Unk02090a4cA) a->mUnk_32;
+    a->mUnk_22 = func_020b63a0(&data_020f4730->mUnk_04[g]);
+    g = (Unk02090a4cA) a->mUnk_32;
+    s32 x = data_020f4730->mUnk_34[g].mUnk_00 << 5;
+    a->mUnk_24 = ((s64) x * a->mUnk_10 + 0x800) >> 12;
+    g = (Unk02090a4cA) a->mUnk_32;
+    s32 y = data_020f4730->mUnk_34[g].mUnk_01 << 5;
+    a->mUnk_28 = ((s64) y * a->mUnk_14 + 0x800) >> 12;
+    g = (Unk02090a4cA) a->mUnk_32;
+    a->mUnk_30_0 = data_020f4730->mUnk_34[g].mUnk_02;
+    g = (Unk02090a4cA) a->mUnk_32;
+    a->mUnk_30_4 = data_020f4730->mUnk_34[g].mUnk_03;
     a->mUnk_2c = (0x1000 << a->mUnk_30_0) >> 4;
     a->mUnk_2e = -(0x1000 << a->mUnk_30_4) >> 4;
 }

@@ -56,8 +56,8 @@ u32 func_020cbccc(FSFile *a, const u8 *b, void *c, void *d) {
     return func_020cb380(a, 4);
 }
 
-// non-matching: regs, sched: the length copy is in r5 and the last argument copy in r6, swapped; the mov r6, r3 is at
-// +0x1c, not at +0x34
+// non-matching: sched: str of r2 to [r7, #48] and mov r5, r3 at +0x18 and +0x20, before the cmp vs at +0x30 and +0x34,
+// after the movlt; 10 words differ (first +0x10)
 s32 func_020cbc44(FSFile *a, void *b, s32 c, u32 d) {
     s32 g;
     u32 h;
@@ -66,13 +66,13 @@ s32 func_020cbc44(FSFile *a, void *b, s32 c, u32 d) {
     e = a->mPosition;
     g = c;
     a->mArg.w.mUnk_00 = (u32) b;
+    a->mArg.w.mUnk_04 = c;
     if (g > (s32) (a->mProp.p.mUnk_08 - e)) {
         g = a->mProp.p.mUnk_08 - e;
     }
     if (g < 0) {
         g = 0;
     }
-    a->mArg.w.mUnk_04 = c;
     h = d;
     a->mArg.w.mUnk_08 = g;
     if (h == 0) {
@@ -89,13 +89,11 @@ s32 func_020cbc44(FSFile *a, void *b, s32 c, u32 d) {
     return g;
 }
 
-// non-matching: frame: the stack frame is 4 bytes larger (add sp, sp, #4 more) because the local file object is 4 bytes
-// larger
 u32 func_020cbc00(FSFileID *a, const u8 *b) {
-    FSFile f;
+    u32 f[17];
 
-    func_020cbe2c(&f);
-    return func_020cbccc(&f, b, a, 0) != 0;
+    func_020cbe2c((FSFile *) f);
+    return func_020cbccc((FSFile *) f, b, a, 0) != 0;
 }
 
 u32 func_020cbba8(FSFile *a, FSArchive *b, u32 c, u32 d, u32 e) {

@@ -24,8 +24,9 @@ UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a) {
     return a;
 }
 
-// non-matching: sched: the last copy stores +0x40 then +0x3c after loading both (ldr +0x3c, ldr +0x40, str +0x40, str
-// +0x3c) vs ldr +0x3c, ldr +0x40, str +0x3c, str +0x40; 1 words differ (first +0xf4)
+enum Unk0201f3d0C { Unk0201f3d0C_0 };
+enum Unk0201f3d0D { Unk0201f3d0D_0 };
+
 UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
     s32 i;
     Unk0201f3d0B *p = mUnk_30;
@@ -60,9 +61,10 @@ UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
         mUnk_30[i].mUnk_04 = a.mUnk_30[i].mUnk_04;
         mUnk_30[i].mUnk_08 = a.mUnk_30[i].mUnk_08;
         mUnk_30[i].mUnk_09 = a.mUnk_30[i].mUnk_09;
-        s32 t = a.mUnk_30[i].mUnk_0c;
-        mUnk_30[i].mUnk_10 = a.mUnk_30[i].mUnk_10;
-        mUnk_30[i].mUnk_0c = t;
+        Unk0201f3d0C t = (Unk0201f3d0C) a.mUnk_30[i].mUnk_0c;
+        Unk0201f3d0D u = (Unk0201f3d0D) a.mUnk_30[i].mUnk_10;
+        mUnk_30[i].mUnk_0c = (s32) t;
+        mUnk_30[i].mUnk_10 = (s32) u;
     }
 }
 

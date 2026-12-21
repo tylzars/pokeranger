@@ -10,8 +10,8 @@
 
 #pragma thumb off
 
-// non-matching: frame, regs, order: the argument at sp+0x28 is loaded into r5 at entry, not reloaded before each use;
-// the call result is stored to the stack, not kept in r11; sub sp #12, not #4
+// non-matching: frame, regs, order: ldr r5, [sp, #48] at +0x8 vs ldr r2, [sp, #40] at +0x30 and ldr r1, [sp, #40] at
+// +0x58; str r0, [sp] at +0x60 vs mov fp, r0; sub sp #12 vs #4; 28 words differ (first +0x4)
 void func_02065d68(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e) {
     u32 i = 0;
     for (; i < 8; i++, b >>= 1) {

@@ -349,8 +349,6 @@ s32 func_020a15bc(UnkStruct_020a2fb4 *p) {
     return 3;
 }
 
-// non-matching: order: at +0x4c the result of func_02017b74 is compared in r0 where r1 (adds r1, r0, #0 before the
-// cmp); the base address words after it use r1/r2 where r2/r3; 7 words differ
 s32 func_020a1650(UnkStruct_020a2fb4 *p) {
     s32 n;
     s32 i;
@@ -358,8 +356,9 @@ s32 func_020a1650(UnkStruct_020a2fb4 *p) {
     if (o != 0) {
         n = data_020f18ac->mUnk_60dc[p->mUnk_160].mUnk_20;
         for (i = 0; i < n; i++) {
-            if (o == (UnkStruct_020a2fb4B *) func_02017b74(&data_020f18ac->mUnk_60dc[p->mUnk_160], i)) {
-                func_02017244(&data_020f18ac->mUnk_60dc[p->mUnk_160], (Unk02003260A *) o);
+            UnkStruct_020a2fb4B *r = (UnkStruct_020a2fb4B *) func_02017b74(&data_020f18ac->mUnk_60dc[p->mUnk_160], i);
+            if (r == o) {
+                func_02017244(&data_020f18ac->mUnk_60dc[p->mUnk_160], (Unk02003260A *) r);
                 break;
             }
         }
@@ -370,8 +369,6 @@ s32 func_020a1650(UnkStruct_020a2fb4 *p) {
     return 3;
 }
 
-// non-matching: order: at +0x50 the compare is ldr r1, [sp, #0] / cmp r1, r0 where adds r1, r0, #0 / ldr r0, [sp, #0] /
-// cmp r1, r0; the base address words after it use r1/r2 where r2/r3; 7 words differ
 s32 func_020a16ec(UnkStruct_020a2fb4 *p) {
     s32 n;
     s32 i;
@@ -380,8 +377,9 @@ s32 func_020a16ec(UnkStruct_020a2fb4 *p) {
     if (o != 0) {
         n = data_020f18ac->mUnk_60dc[p->mUnk_160].mUnk_20;
         for (i = 0; i < n; i++) {
-            if (o == (UnkStruct_020a2fb4B *) func_02017b74(&data_020f18ac->mUnk_60dc[p->mUnk_160], i)) {
-                func_02017244(&data_020f18ac->mUnk_60dc[p->mUnk_160], (Unk02003260A *) o);
+            UnkStruct_020a2fb4B *r = (UnkStruct_020a2fb4B *) func_02017b74(&data_020f18ac->mUnk_60dc[p->mUnk_160], i);
+            if (r == o) {
+                func_02017244(&data_020f18ac->mUnk_60dc[p->mUnk_160], (Unk02003260A *) r);
                 break;
             }
         }

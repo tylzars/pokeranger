@@ -49,8 +49,6 @@ void func_0200cd7c(UnkStruct_02007bc4 *a) {
     }
 }
 
-// non-matching: regs, order: the result of the vfunc_18c call is copied to r3 (movs r3, r0) and compared with r3
-// against an mvn r0 constant, at both call sites; the compare is r0 against an mvn r1 constant
 void func_0200cedc(UnkStruct_02007bc4 *a) {
     s32 x;
     s32 y;

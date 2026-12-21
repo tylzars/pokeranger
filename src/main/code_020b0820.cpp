@@ -70,8 +70,6 @@ UnkStruct_020b0a74::~UnkStruct_020b0a74() {
     func_020b20b0(mUnk_040);
 }
 
-// non-matching: regs, order: from +0x1c the data_020f18b4 pointer in r0 and the value minus 0x1000 in r1 vs r1 and r0;
-// the multiply by 100 at +0x32: r0 and r1 vs r1 and r0; 7 words differ
 u8 *func_020b090c(UnkStruct_020b0a74 *a, s32 b, s32 c) {
     Unk020f18b4 *q;
     u8 d[64];
@@ -84,7 +82,8 @@ u8 *func_020b090c(UnkStruct_020b0a74 *a, s32 b, s32 c) {
     if (c == -1) {
         c = b >> 16;
         if (c == 0) {
-            q = data_020f18b4;
+            Unk020f18b4 *const r = data_020f18b4;
+            q = r;
             c = q->mUnk_000;
             if (c >= 0x1000) {
                 g = c - 0x1000;

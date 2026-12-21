@@ -2,8 +2,8 @@
 #include "main/code_01ff8000.h"
 #include "main/code_020346f0.h"
 
-// non-matching: order: the third loop (+0xd0) reloads the +0x2a0 pool word each pass vs ldr r7 once in a preheader
-// before it
+enum Unk0200783cA { Unk0200783cA_0 };
+
 void func_0200783c(Unk0200783c *a) {
     s32 b;
     s32 c;
@@ -56,7 +56,8 @@ void func_0200783c(Unk0200783c *a) {
                     func_01ff8b04(a->mUnk_00);
                 }
             } else {
-                for (; func_020020d4(&a->mUnk_00->mUnk_2a0, a->mUnk_00->mUnk_30) == 0; c++) {
+                Unk0200783cA m = (Unk0200783cA) 0x2a0;
+                for (; func_020020d4((u8 *) a->mUnk_00 + m, a->mUnk_00->mUnk_30) == 0; c++) {
                     func_01ff8b04(a->mUnk_00);
                 }
                 a->mUnk_0e = a->mUnk_0e + b;

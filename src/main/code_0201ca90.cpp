@@ -7,8 +7,9 @@ void func_0201ce14(Unk0201c9c4 *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32
     func_0201ca90(a, b, c, d, e, f, g, h, i, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// non-matching: size, frame: the frame is 8 bytes larger and the arrays and zero-initialised locals sit at shifted
-// stack offsets; 22 bytes larger
+// non-matching: size, frame: sub sp, #284 vs #276; ldr r3, [sp, #308] at +0x12 vs ldr r3, [sp, #300]; str r6, [sp,
+// #144] at +0x28 vs str r6, [sp, #132]; the stack words of the arrays and zero locals at 12 or 8 bytes higher offsets
+// vs lower; 22 bytes larger (0x398 vs 0x382); 218 words differ (first +0x2)
 void func_0201ca90(Unk0201c9c4 *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 l, u32 m,
                    u32 n, u32 o, u32 p, u32 q) {
     u32 v1[8];
