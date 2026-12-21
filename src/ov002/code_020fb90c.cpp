@@ -249,8 +249,9 @@ s32 func_ov002_020fc3a8(Unk020fb90c *a) {
     return r;
 }
 
-// non-matching: size, frame: 8 bytes larger; sub sp #132 vs #124; the two stores at +0x2a: [sp, #28] and [sp, #32] vs
-// [sp, #20] and [sp, #24]; ldr r2, [pc, #260] at +0x30 vs adds r1, r4, #0; 62 words differ
+// non-matching: pool, regs, order: adds r2, r1, r0 at +0x4a vs adds r3, r1, r0; adds r3, r2, r1 at +0x52 vs adds r3,
+// r3, r1 after ldr r2, [sp, #20]; at +0x9e the pool load of the base before the ldrb of the field and the muls vs ldrb
+// and muls first; 9 words differ (first +0x48)
 s32 func_ov002_020fc264(Unk020fb90c *a, s32 *b, s32 c) {
     s32 n = 0;
     s32 i;
@@ -258,44 +259,46 @@ s32 func_ov002_020fc264(Unk020fb90c *a, s32 *b, s32 c) {
     s32 z1;
     s32 v1[24];
     UnkStruct_02007bc4 *o;
-    if (func_020176e4(&data_020f18ac->mUnk_60dc[a->mUnk_0c]) == 0) {
-        return 0;
-    }
-    i = 0;
-    z0 = 0;
-    z1 = 0;
-    for (i = 0; (u32) i < data_020f18ac->mUnk_60dc[a->mUnk_0c].mUnk_20; i++) {
-        o = func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_0c], i);
-        if (o != 0) {
-            if (o->vfunc_08() == 4) {
-                s32 f = z0;
-                Unk02017a30 *g = &data_020f18ac->mUnk_60dc[a->mUnk_0c];
-                if (g->mUnk_24[i].mUnk_00 == 1) {
-                    if (g->mUnk_24[i].mUnk_34.mUnk_30 != 0) {
-                        f = 1;
-                    }
-                }
-                if (f != 0) {
-                    func_ov002_02108994(a->mUnk_0c, *func_02017b34(g)->vfunc_130(), 1, z1);
-                } else if (func_ov002_0210a7d4(o) != 0) {
-                    if (g->mUnk_24[i].mUnk_31 != 0) {
-                        func_02017c34(&g->mUnk_24[i], &g->mUnk_04);
-                    } else {
-                        if (o->vfunc_d4() != 0) {
-                            o->vfunc_d0();
+    Unk02017a30 *m;
+    Unk02017a30 *g;
+    Unk02017a30 *h;
+    if (func_020176e4(&data_020f18ac->mUnk_60dc[a->mUnk_0c]) != 0) {
+        z0 = 0;
+        z1 = 0;
+        for (i = 0; h = &data_020f18ac->mUnk_60dc[a->mUnk_0c], (u32) i < h->mUnk_20; i++) {
+            o = func_02017b74(h, i);
+            if (o != 0) {
+                if (o->vfunc_08() == 4) {
+                    g = &data_020f18ac->mUnk_60dc[a->mUnk_0c];
+                    s32 f = z0;
+                    if (g->mUnk_24[i].mUnk_00 == 1) {
+                        if (g->mUnk_24[i].mUnk_34.mUnk_30 != 0) {
+                            f = 1;
                         }
                     }
-                    v1[n++] = i;
+                    if (f != 0) {
+                        func_ov002_02108994(a->mUnk_0c, *func_02017b34(g)->vfunc_130(), 1, z1);
+                    } else if (func_ov002_0210a7d4(o) != 0) {
+                        m = &data_020f18ac->mUnk_60dc[a->mUnk_0c];
+                        if (m->mUnk_24[i].mUnk_31 != 0) {
+                            func_02017c34(&m->mUnk_24[i], &m->mUnk_04);
+                        } else {
+                            if (o->vfunc_d4() != 0) {
+                                o->vfunc_d0();
+                            }
+                        }
+                        v1[n++] = i;
+                    }
                 }
             }
         }
-    }
-    if (n > 0) {
-        s32 k = func_020b2bd4(&data_020f44bc->mUnk_04, n);
-        s32 v2 = v1[k];
-        if (func_ov002_020fc544(a, v2, c) != 0) {
-            *b = v2;
-            return 1;
+        if (n > 0) {
+            s32 k = func_020b2bd4(&data_020f44bc->mUnk_04, n);
+            s32 v2 = v1[k];
+            if (func_ov002_020fc544(a, v2, c) != 0) {
+                *b = v2;
+                return 1;
+            }
         }
     }
     return 0;
@@ -389,9 +392,14 @@ void func_ov002_020fc014(Unk020fb90c *a, s32 b, Unk02003260A *c, Unk02003260A *d
     }
 }
 
-// non-matching: frame, regs: add r0 and add r3 at +0x24 and +0x2a: sp, #60 vs sp, #48; the three stores at
-// +0x6e..+0x76: [sp, #48..#56] vs [sp, #60..#68]; add r1 at +0x7a: sp, #48 vs sp, #60; adds r0, r4, r4 at +0xdc vs
-// adds r0, r4, r6; 7 words differ (first +0x24)
+struct Unk020fbf24A : Vec3 {
+    Unk020fbf24A(s32 a, s32 b, s32 c) {
+        x = a;
+        y = b;
+        z = c;
+    }
+};
+
 Unk02003260A *func_ov002_020fbf24(Unk020fb90c *a, s32 b, s32 c) {
     s32 v1;
     Unk02003260A *v2;
@@ -408,21 +416,17 @@ Unk02003260A *func_ov002_020fbf24(Unk020fb90c *a, s32 b, s32 c) {
     Vec3 w = func_02053e88(data_020f44bc->mUnk_6f18);
     v1 = 0x7fffffff;
     v2 = 0;
-    p = a->mUnk_1c->mUnk_1920.mUnk_00;
+    p = a->mUnk_1c->mUnk_19a0;
     v3 = w.x;
     v4 = w.y;
     v5 = w.z;
     for (; p != 0; p = p->mUnk_488) {
         if (func_020043d8((UnkStruct_020346f0 *) p) != 0) {
             Vec3 d1;
-            Vec3 d2;
             s32 x;
             s32 z;
             d1 = *p->vfunc_130();
-            d2.x = v3;
-            d2.y = v4;
-            d2.z = v5;
-            func_020b141c(&d1, &d2);
+            func_020b141c(&d1, (Vec3 *) &(const Unk020fbf24A &) Unk020fbf24A(v3, v4, v5));
             x = d1.x;
             if (x < 0) {
                 x = -x;

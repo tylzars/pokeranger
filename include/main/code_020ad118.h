@@ -28,6 +28,13 @@ public:
     /* 05 */ u8 mUnk_05;
 };
 
+struct Unk020a9b4cB;
+
+class Unk020ad118A : public UnkStruct_020ad118 {
+public:
+    /* 08 */ Unk020a9b4cB *mUnk_08[54];
+};
+
 extern u32 data_020ef404[];
 extern u32 data_020ef410[];
 extern u32 data_020ef41c[];

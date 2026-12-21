@@ -12,16 +12,9 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: the frame is 16 bytes smaller; 10 constant 1 words are stored to stack slots before the
-// loop where 19 are, and the four add r1, sp, #N addresses of the Vec3 locals are loaded from stack slots at +28..+40;
-// r1/r2 swapped at the virtual calls
 Unk020a7828C *func_020a7f7c(UnkStruct_020a7828 *a, Unk020a7828C *c) {
     Unk020a7828B s;
     Unk020a7828D b[32];
-    Vec3 v0;
-    Vec3 v1;
-    Vec3 v2;
-    Vec3 v3;
     s32 v;
     s32 n;
     s32 j;
@@ -101,7 +94,7 @@ Unk020a7828C *func_020a7f7c(UnkStruct_020a7828 *a, Unk020a7828C *c) {
                     if (c->mUnk_04 == 0) {
                         a->mUnk_318->func_v20();
                     } else {
-                        a->mUnk_318->func_v19();
+                        a->mUnk_318->func_v19(c->mUnk_04);
                     }
                 } else if (c->mUnk_02 == 38) {
                     a->mUnk_338 = c->mUnk_04;
@@ -110,7 +103,7 @@ Unk020a7828C *func_020a7f7c(UnkStruct_020a7828 *a, Unk020a7828C *c) {
                 break;
             case 22:
                 if (c->mUnk_02 == 62) {
-                    v0 = a->mUnk_318->mUnk_19ec;
+                    Vec3 v0 = a->mUnk_318->mUnk_19ec;
                     v0.x += (c->mUnk_04 + 128) << 9;
                     v0.z += (96 - c->mUnk_08) << 9;
                     func_0200702c(&a->mUnk_01c, &v0);
@@ -121,7 +114,7 @@ Unk020a7828C *func_020a7f7c(UnkStruct_020a7828 *a, Unk020a7828C *c) {
                     a->mUnk_01c.mUnk_2a0.mUnk_0f &= ~1;
                     a->mUnk_2d8 = 60;
                 } else if (c->mUnk_02 == 63) {
-                    v1 = a->mUnk_318->mUnk_19ec;
+                    Vec3 v1 = a->mUnk_318->mUnk_19ec;
                     v1.x += (c->mUnk_04 + 128) << 9;
                     v1.z += (96 - c->mUnk_08) << 9;
                     func_0200702c(&a->mUnk_01c, &v1);
@@ -132,7 +125,7 @@ Unk020a7828C *func_020a7f7c(UnkStruct_020a7828 *a, Unk020a7828C *c) {
                     a->mUnk_01c.mUnk_2a0.mUnk_0f &= ~1;
                     a->mUnk_2d8 = 60;
                 } else if (c->mUnk_02 == 64) {
-                    v2 = a->mUnk_318->mUnk_19ec;
+                    Vec3 v2 = a->mUnk_318->mUnk_19ec;
                     v2.x += (c->mUnk_04 + 128) << 9;
                     v2.z += (96 - c->mUnk_08) << 9;
                     func_0200702c(&a->mUnk_01c, &v2);
@@ -143,7 +136,7 @@ Unk020a7828C *func_020a7f7c(UnkStruct_020a7828 *a, Unk020a7828C *c) {
                     a->mUnk_01c.mUnk_2a0.mUnk_0f &= ~1;
                     a->mUnk_2d8 = 60;
                 } else if (c->mUnk_02 == 65) {
-                    v3 = a->mUnk_318->mUnk_19ec;
+                    Vec3 v3 = a->mUnk_318->mUnk_19ec;
                     v3.x += (c->mUnk_04 + 128) << 9;
                     v3.z += (96 - c->mUnk_08) << 9;
                     func_0200702c(&a->mUnk_01c, &v3);

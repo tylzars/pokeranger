@@ -170,8 +170,15 @@ void func_ov002_020fe244(MapSnatch *a) {
     }
 }
 
+static inline void func_ov002_020fe284_inline(Vec3 *d, Vec3 s) {
+    d->x = s.x;
+    d->y = s.y;
+    d->z = s.z;
+}
+
 // non-matching: frame, pool, regs, order: the parameter copy at +0x6 in r6 vs r7; the first call result at +0x2c in r7
-// vs r6; the locals at sp+120, 132, 24, 36 and 48 vs sp+96, 108, 120, 132 and 24; 43 words differ
+// vs r6; ldr r6 and ldr r3 at +0x64 and +0x66 before the stores vs ldr r0 before each store at +0x7c and +0x7e; 15
+// words differ (first +0x4)
 s32 Unk020fb90c::func_ov002_020fe284(s32 a, MapSnatch *b) {
     if (mUnk_a4B != 0) {
         UnkStruct_02007bc4 *r6 = func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_0c], 0);
@@ -193,16 +200,10 @@ s32 Unk020fb90c::func_ov002_020fe284(s32 a, MapSnatch *b) {
         Vec3 s12 = s0;
         s12.x -= 0x14000;
         s12.y += 0x10000;
-        Vec3 s120 = b->mUnk_19ec;
         Vec3 s24;
-        s24.x = s120.x;
-        s24.y = s120.y;
-        s24.z = s120.z;
-        Vec3 s132 = b->mUnk_19f8;
+        func_ov002_020fe284_inline(&s24, b->mUnk_19ec);
         Vec3 s36;
-        s36.x = s132.x;
-        s36.y = s132.y;
-        s36.z = s132.z;
+        func_ov002_020fe284_inline(&s36, b->mUnk_19f8);
         func_020b1434(&s36, &s24);
         if (s12.x <= s24.x) {
             s12.x = s24.x + 0x200;
@@ -556,8 +557,20 @@ s32 Unk020fb90c::func_ov002_020fe9e4(s32 a, const u8 *b, s32 c) {
     return 1;
 }
 
-// non-matching: size, frame: 0x13c vs 0x130; sub sp #52 vs #44; loop element and index in r6 and r3 vs r4 and r0;
-// three call-result values stored to sp+12, sp+16, sp+20 vs used after the later call; 61 words differ
+static inline Map *func_ov002_020feac0_inline(s32 a) {
+    s32 i;
+    for (i = 0; i < 4; i++) {
+        Map *t = (Map *) data_020f44bc->mUnk_6f1c[i];
+        if (t != 0 && a == t->mUnk_04) {
+            return t;
+        }
+    }
+    return 0;
+}
+
+// non-matching: size, frame: 0x12c vs 0x130; the call result at +0x96 in r6 vs str r0, [sp, #16]; the
+// fields at +0x98 to +0xa6: r7 and stores to [sp, #8], [sp, #12], [sp, #16] vs stores to [sp, #12] and [sp, #8] with r7
+// and r6; 48 words differ (first +0x8c)
 s32 Unk020fb90c::func_ov002_020feac0(s32 a, s32 b) {
     if (mUnk_68 == 0) {
         u8 e;
@@ -575,23 +588,14 @@ s32 Unk020fb90c::func_ov002_020feac0(s32 a, s32 b) {
                 return 0;
             }
         }
-        Map *r4 = 0;
-        s32 i;
-        for (i = 0; i < 4; i++) {
-            Map *t = (Map *) data_020f44bc->mUnk_6f1c[i];
-            if (t != 0 && a == t->mUnk_04) {
-                r4 = t;
-                break;
-            }
-        }
+        Map *r4 = func_ov002_020feac0_inline(a);
         if (r4 != 0) {
             Unk020519ccM *m = r4->func_020568dc(b);
             s32 r12 = m->mUnk_0d;
             s32 r8 = m->mUnk_10;
             u8 r7 = m->mUnk_0b;
             u8 r6 = m->mUnk_08;
-            Vec3 v;
-            v = func_0205032c((Unk02040018E *) r4, b);
+            const Vec3 &v = func_0205032c((Unk02040018E *) r4, b);
             mUnk_68 = m->mUnk_00;
             func_020d59ac(mUnk_6c, (const u8 *) m->mUnk_04);
             mUnk_7d = r6;
@@ -657,12 +661,13 @@ s32 Unk020fb90c::func_ov002_020feca0(u32 a, s32 b) {
     return 0;
 }
 
-// non-matching: size, frame: 0x334 vs 0x35c; sub sp #212 vs #196; address of member 0x1f4 at sp+0 vs r7; loop
-// start zero in r4 vs r6; 174 words differ
+// non-matching: size, frame: 0x338 vs 0x35c; sub sp #212 vs #196; the member address at +0x1f4 loaded at each use vs
+// held in r7 from the start; the loop start zero in r4 vs r6; the loop pointer in r7 vs stored to sp+20; 172 words
+// differ
 Unk02003260C *Unk020fb90c::func_ov002_020fed34() {
-    Vec3 *r7 = &mUnk_1f4;
+
     func_02015834(&data_020f18ac->mUnk_60dc[mUnk_0c]);
-    Unk0204efa8A s = func_020479ac(mUnk_0c, mUnk_1cC, r7);
+    Unk0204efa8A s = func_020479ac(mUnk_0c, mUnk_1cC, &mUnk_1f4);
     s.mUnk_20 = func_ov002_020fe738();
     s.mUnk_1c = mUnk_1f0;
     s.mUnk_18 = mUnk_208;
@@ -743,9 +748,9 @@ Unk02003260C *Unk020fb90c::func_ov002_020fed34() {
                 u.z = t.z;
                 func_020b144c(&w, &u);
                 Vec3 v;
-                v.x = r7->x;
-                v.y = r7->y;
-                v.z = r7->z;
+                v.x = mUnk_1f4.x;
+                v.y = mUnk_1f4.y;
+                v.z = mUnk_1f4.z;
                 func_020b141c(&w, &v);
             } else {
                 s.mUnk_34[i].mUnk_00 = e->mUnk_00;

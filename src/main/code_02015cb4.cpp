@@ -44,7 +44,9 @@ void func_02016ea4(Unk02017a30 *a) {
     }
 }
 
-// non-matching: size, frame: 0x28 bytes smaller; sub sp is #228, not #244; locals at other stack offsets
+// non-matching: frame, regs, sched: the spill words at +4 .. +0x14 hold the loop values in the order +0xc, +0x10, +4,
+// +0x14, +8 vs +4, +8, +0xc, +0x10, +0x14; the loaded flag and the second loop's counters are in r1 / r2 / r4 vs r0 /
+// r1 / r3; 66 words differ (first +0x4c)
 void func_02016b30(Unk02017a30 *a) {
     Vec3 *v1;
     s32 n = func_02016740(a);
@@ -60,7 +62,6 @@ void func_02016b30(Unk02017a30 *a) {
         if (r7 < 0) {
             r7 += 64;
         }
-        s8 *v2 = &a->mUnk_1300[r7];
         s32 v = a->mUnk_1300[r7];
         if (v == ~p2) {
             continue;
@@ -100,15 +101,19 @@ void func_02016b30(Unk02017a30 *a) {
             r4 += 64;
         }
         Vec3 v8;
+        u8 v10[24];
+        Vec3 t1;
+        Vec3 t2;
+        u32 v11[24];
         v8.z = 0;
         v8.y = 0;
         v8.x = 0;
-        Vec3 t1;
-        v1 = &a->mUnk_a00[r7].mUnk_0c;
+        Unk02017a30C *g1 = &a->mUnk_a00[r7];
+        v1 = &g1->mUnk_0c;
         t1 = *v1;
         func_020b1434(&v8, &t1);
-        Vec3 t2;
-        v1 = &a->mUnk_a00[v].mUnk_0c;
+        Unk02017a30C *g2 = &a->mUnk_a00[v];
+        v1 = &g2->mUnk_0c;
         t2 = *v1;
         func_020b1434(&v8, &t2);
         v8.x >>= 1;
@@ -120,22 +125,21 @@ void func_02016b30(Unk02017a30 *a) {
         a->mUnk_a00[r4].mUnk_20 = 0;
         a->mUnk_a00[r4].mUnk_20 |= 0x10;
         s32 m1 = ~0;
-        *v2 = m1;
+        a->mUnk_1300[r7] = m1;
         a->mUnk_1300[r4] = m1;
         for (; i < n; i++) {
             s32 x = a->mUnk_9f8 - i;
             if (x < 0) {
                 x += 64;
             }
-            s8 *q = &a->mUnk_1300[x];
-            s32 w = *q;
+            s32 w = a->mUnk_1300[x];
             if (w == ~0) {
                 continue;
             }
             u32 v9 = a->mUnk_a00[w].mUnk_08;
             if (v3 > v9) {
                 if (v9 > v4) {
-                    *q = m1;
+                    a->mUnk_1300[x] = m1;
                     continue;
                 }
             }
@@ -146,11 +150,9 @@ void func_02016b30(Unk02017a30 *a) {
                 } else if (w >= 64) {
                     w -= 64;
                 }
-                *q = w;
+                a->mUnk_1300[x] = w;
             }
         }
-        u8 v10[24];
-        u32 v11[24];
         for (s32 k = 0; k < v5; k++) {
             s32 t = 0;
             Unk02017a30C *v7 = a->mUnk_24[k].mUnk_14.mUnk_00;
@@ -173,10 +175,10 @@ void func_02016b30(Unk02017a30 *a) {
         }
         while (r7 != h) {
             a->mUnk_a00[r4].mUnk_08 = a->mUnk_a00[r7].mUnk_08;
-            v1 = &a->mUnk_a00[r7].mUnk_0c;
-            a->mUnk_a00[r4].mUnk_0c = *v1;
+            a->mUnk_a00[r4].mUnk_0c = a->mUnk_a00[r7].mUnk_0c;
             a->mUnk_a00[r4].mUnk_18 = a->mUnk_a00[r7].mUnk_18;
             a->mUnk_a00[r4].mUnk_1c = a->mUnk_a00[r7].mUnk_1c;
+            a->mUnk_a00[r4].mUnk_0c = a->mUnk_a00[r7].mUnk_0c;
             a->mUnk_a00[r4].mUnk_20 = a->mUnk_a00[r7].mUnk_20;
             a->mUnk_1300[r4] = a->mUnk_1300[r7];
             r4--;
@@ -407,7 +409,8 @@ void func_0201665c(Unk02017a30 *a) {
 }
 
 // non-matching: size, frame: param b copied to r7 and the product b * t in r3 vs param b stored at [sp,#0] and the
-// product in r7; 0x3b8 bytes vs 0x3b0 bytes, 221 words differ (first +0x4)
+// product in r7; the call result kept in a stack word vs in r7; 0x3bc bytes vs 0x3b0 bytes, 202 words differ (first
+// +0x4)
 s32 func_020162ac(Unk02017a30 *a, s32 b, Vec3 *c, u8 d, u8 e, u8 f) {
     Vec3 *v1;
     s32 t = a->mUnk_1c;
@@ -453,12 +456,11 @@ s32 func_020162ac(Unk02017a30 *a, s32 b, Vec3 *c, u8 d, u8 e, u8 f) {
         }
         return 1;
     }
-    Unk02017a30B *g = &a->mUnk_24[b];
-    g->mUnk_30 = e;
+    a->mUnk_24[b].mUnk_30 = e;
     s32 v2 = 0;
-    Unk02017a30C *n = g->mUnk_14.mUnk_00;
+    Unk02017a30C *n = a->mUnk_24[b].mUnk_14.mUnk_00;
     if (n != 0) {
-        if (g->mUnk_14.mUnk_04 == n->mUnk_08) {
+        if (a->mUnk_24[b].mUnk_14.mUnk_04 == n->mUnk_08) {
             v2 = 1;
         }
     }
@@ -526,8 +528,8 @@ s32 func_020162ac(Unk02017a30 *a, s32 b, Vec3 *c, u8 d, u8 e, u8 f) {
         *c = *v1;
         return 1;
     }
-    if (g->mUnk_14.mUnk_08 != 0) {
-        v1 = &g->mUnk_14.mUnk_10;
+    if (a->mUnk_24[b].mUnk_14.mUnk_08 != 0) {
+        v1 = &a->mUnk_24[b].mUnk_14.mUnk_10;
         *c = *v1;
     } else {
         void *h = (u8 *) a + 0x28 + b * 0x68;
@@ -587,13 +589,12 @@ s32 func_020161f4(Unk02017a30 *a, s32 b) {
     return 1;
 }
 
-// non-matching: size: the multiply of b by 0x68 is done again after the loop and r0, r1 are moved to r2, r0 vs the
-// multiply kept in r6 and a, b left in r0, r1; 0xb8 bytes vs 0xb0 bytes, 36 words differ (first +0x4)
 s32 func_02016144(Unk02017a30 *a, s32 b) {
     if (b == 255) {
         return 0;
     }
     s32 t = 0;
+    s32 q = b * 0x68;
     Unk02017a30C *n = a->mUnk_24[b].mUnk_14.mUnk_00;
     if (n != 0) {
         u32 v1 = a->mUnk_24[b].mUnk_14.mUnk_04;
@@ -601,32 +602,29 @@ s32 func_02016144(Unk02017a30 *a, s32 b) {
             t = 1;
         }
     }
-    if (t == 0) {
-        return 0;
-    }
-    if ((n->mUnk_20 & 2) == 0 && (n->mUnk_04->mUnk_20 & 4) == 0) {
-        return 0;
-    }
-    s32 r = 0;
-    for (; n->mUnk_1c > 0;) {
-        n = n->mUnk_04;
-        u8 f = n->mUnk_20;
-        if ((f & 2) == 0 && (f & 4) == 0) {
-            r = 1;
-            Unk02003260A *o = 0;
-            Unk02003260A **h = (Unk02003260A **) ((u8 *) a + 0x28 + b * 0x68);
-            if (func_02007818(h)) {
-                o = *h;
-            }
-            if (o != 0) {
-                if (o->vfunc_94(&n->mUnk_0c, o->mUnk_3ec)) {
-                    r = 0;
+    if (t != 0) {
+        if ((n->mUnk_20 & 2) != 0 || (n->mUnk_04->mUnk_20 & 4) != 0) {
+            s32 r = 0;
+            for (; n->mUnk_1c > 0;) {
+                n = n->mUnk_04;
+                u8 f = n->mUnk_20;
+                if ((f & 2) == 0 && (f & 4) == 0) {
+                    r = 1;
+                    Unk02003260A **h = (Unk02003260A **) ((u8 *) a + 0x28 + q);
+                    Unk02003260A *o = func_02007818(h) ? *h : 0;
+                    if (o != 0) {
+                        if (o->vfunc_94(&n->mUnk_0c, o->mUnk_3ec)) {
+                            r = 0;
+                        }
+                    }
+                    break;
                 }
             }
-            break;
+            return r;
         }
+        return 0;
     }
-    return r;
+    return 0;
 }
 
 Vec3 func_020160c0(Unk02017a30 *a, s32 b) {

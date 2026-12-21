@@ -23,19 +23,22 @@
 #pragma thumb off
 
 static inline void func_0200a0d8_inline(UnkStruct_02007bc4 *a, Vec3 *b, s32 c, s32 d, s32 e, s32 f) {
-    Vec3 g;
+    Vec3 o;
     Vec3 h;
+    Vec3 g;
     Vec3 i;
-    Vec3 j;
     Vec3 k;
+    Vec3 j;
     Vec3 l;
     Vec3 m;
-    Vec3 n;
-    Vec3 o;
     s32 p = (s32) (((s64) c * e + 0x800) >> 12);
     s32 q = (d * f) >> 12;
     if (q <= 0) {
-        q = (d > 0 && f > 0) ? 1 : 0;
+        if (d <= 0 || f <= 0) {
+            q = 0;
+        } else {
+            q = 1;
+        }
     }
     func_0200cd34(&g, &a->mUnk_650);
     s32 r = func_0200cd28(&g, b);
@@ -73,15 +76,16 @@ static inline void func_0200a0d8_inline(UnkStruct_02007bc4 *a, Vec3 *b, s32 c, s
     } else {
         func_020b144c(&g, func_020b12fc(&i, t));
     }
-    n = g;
+    Vec3 n = g;
     o.x = n.x;
     o.y = n.y;
     o.z = n.z;
     func_020b144c(&a->mUnk_650, &o);
 }
 
-// non-matching: size, frame: 124 bytes smaller; sub sp is #604, not #628; the 0/1 select after the mul/asr compare uses
-// movgt then mov where the other has a branch pair; local offsets past +112 differ
+// non-matching: size, frame: sub sp #604 vs #628; 0x3c bytes smaller; the Vec3 locals of the three inline expansions at
+// sp+280 .. sp+376 vs sp+364 .. sp+436 with the copy and the result Vec3 at sp+136 / sp+124; mov r1 vs mov r0 at +0x5f8
+// and the registers of the mul/smull operands at +0x608 to +0x630; 698 words differ (first +0x4)
 void UnkStruct_02007bc4::func_0200a0d8() {
     s32 c;
     s32 d;
@@ -189,7 +193,11 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             if (z > 0) {
                 s32 n = (mUnk_63c * g) >> 12;
                 if (n <= 0) {
-                    n = (mUnk_63c > 0 && g > 0) ? 1 : 0;
+                    if (mUnk_63c <= 0 || g <= 0) {
+                        n = 0;
+                    } else {
+                        n = 1;
+                    }
                 }
                 z = z - n;
                 if (z < 0) {
@@ -212,7 +220,11 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             if (z > 0) {
                 s32 n = (mUnk_63c * g) >> 12;
                 if (n <= 0) {
-                    n = (mUnk_63c > 0 && g > 0) ? 1 : 0;
+                    if (mUnk_63c <= 0 || g <= 0) {
+                        n = 0;
+                    } else {
+                        n = 1;
+                    }
                 }
                 z = z - n;
                 if (z < 0) {
@@ -285,7 +297,11 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (z > 0) {
                     s32 n = (mUnk_648 * g) >> 12;
                     if (n <= 0) {
-                        n = (mUnk_648 > 0 && g > 0) ? 1 : 0;
+                        if (mUnk_648 <= 0 || g <= 0) {
+                            n = 0;
+                        } else {
+                            n = 1;
+                        }
                     }
                     z = z - n;
                     if (z < 0) {
@@ -578,7 +594,11 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             if (z > 0) {
                 s32 n = (mUnk_63c * g) >> 12;
                 if (n <= 0) {
-                    n = (mUnk_63c > 0 && g > 0) ? 1 : 0;
+                    if (mUnk_63c <= 0 || g <= 0) {
+                        n = 0;
+                    } else {
+                        n = 1;
+                    }
                 }
                 z = z - n;
                 if (z < 0) {

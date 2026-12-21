@@ -43,8 +43,8 @@ s32 func_02058108(Unk02058450E *a, Vec3 *b) {
     return func_02058108_inline(a, r);
 }
 
-// non-matching: regs: the movs at +0x30, +0x4c, +0x5c, +0x6c: r4 vs r8; the add at +0x7c: r8 vs r4; the cmp at +0xb0:
-// r5, r8 vs r5, r4; the cmp and movgt at +0xcc, +0xd0: r4 vs r8
+// non-matching: regs: e in r4 and d in r8 (movs at +0x30, +0x4c, +0x5c, +0x6c, add at +0x7c, cmp at +0xb0, +0xcc) vs e
+// in r8 and d in r4; 8 words differ (first +0x30)
 s32 func_02058154(void *p, Vec3 *b) {
     Unk02058450E *a = (Unk02058450E *) p;
     s32 d;

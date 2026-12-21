@@ -421,9 +421,8 @@ void UnkStruct_020346f0::func_020307ac(Vec3 *p) {
     }
 }
 
-// non-matching: size, frame: 0x48 bytes smaller; the block under if (0) is missing: movs r0, #0; cmp r0, #0; beq,
-// then ldrb/subs/strb, an ldmia/stmia copy to sp+0 and two calls, plus push {r4, r5, lr} and sub sp, #12 in the
-// prologue
+enum Unk0203071cA { Unk0203071cA_0, Unk0203071cA_1 };
+
 void UnkStruct_020346f0::func_0203071c(Vec3 *p) {
     switch (mUnk_61a) {
         case 0:
@@ -433,13 +432,14 @@ void UnkStruct_020346f0::func_0203071c(Vec3 *p) {
             break;
         case 1:
             if (func_020020d4(mUnk_2a8, mUnk_38)) {
-                if (0) {
+                Unk0203071cA z = Unk0203071cA_0;
+                if (z) {
                     if (mUnk_672 != 0) {
                         mUnk_672 = mUnk_672 - 1;
                     }
                     Vec3 v = mUnk_5f8;
-                    func_02040140(this, 0, &v, mUnk_5f4);
-                    func_0204371c(0, mUnk_5f4);
+                    UnkStruct_020346f0 *r = func_02040140(this, 0, &v, mUnk_5f4);
+                    func_0204371c(r, mUnk_5f4);
                 }
                 func_0203fd6c(this, 6);
             }

@@ -18,12 +18,28 @@
 
 #pragma thumb on
 
-inline Saving::Saving(void *a) : mUnk_04(0), mUnk_05(0), mUnk_08(0), mUnk_0c(0x012e0003) {
+static inline void func_ov009_020fa558_inline(Unk020fa3a0 *t, s32 a) {
+    t->mUnk_00 = 0;
+    {
+        Unk020fa3a0D h(func_0209ac38(1, a, 0, 0, 0, 0));
+        t->func_reset(h.func_release());
+    }
+    func_02099b40(t->mUnk_00, 1);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1300;
+    t->mUnk_00->mUnk_4d = t->mUnk_00->mUnk_4d & ~8;
+}
+
+inline Saving::Saving(void *a) : mUnk_04(0), mUnk_05(0), mUnk_08(0) {
+    Unk020fa3a0 *t = &mUnk_0c;
+    func_ov009_020fa558_inline(t, 0x012e0003);
     mUnk_10 = a;
     data_020f18c8->vfunc_84(0x0031104f, 0);
 }
 
-inline Error::Error(s32 a) : mUnk_04(0), mUnk_08(a) {}
+inline Error::Error(s32 a) : mUnk_04(0) {
+    Unk020fa3a0 *t = &mUnk_08;
+    func_ov009_020fa558_inline(t, a);
+}
 
 inline RengerNet::RengerNet() : mUnk_04(0), mUnk_08(0x012e008c) {}
 
@@ -33,8 +49,6 @@ inline SaveDialog2::SaveDialog2(s32 a) : SaveDialog(a) {}
 
 inline UnkStruct_020fb8c4::UnkStruct_020fb8c4(s32 a) : SaveDialog(a) {}
 
-// non-matching: size, frame: sub sp #44 vs #84; the str at +0x5e: sp+20 vs sp+36; the str at +0x64: sp+24 vs sp+56; the
-// str at +0x160: sp+28 vs sp+20; 0x684 vs 0x6a4; 276 words differ (first +0x2)
 UnkStruct_0201e8d0B *ModeSaveComplete::func_v118() {
     func_02098b48(data_020f4754);
     if (mUnk_e4B == 0) {

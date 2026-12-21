@@ -83,12 +83,8 @@ void func_020225a0(CaptureLine *a) {
     }
 }
 
-// non-matching: regs, order: from +0x18c the second loop keeps its count in r9 vs r6, the flag set at +0x194 in fp vs
-// r9, the loop index in r6 vs r5 and the array element in r5 vs r4; the mov r0, #255 at +0x18c vs +0x190 and the
-// moveq/movne pair at +0x194..+0x198 vs +0x18c..+0x194; 29 words differ (first +0x18c)
 void func_020222a8(CaptureLine *a) {
     UnkStruct_020346f0 *v1[10];
-    s32 w;
     s32 n = 0;
     s32 f = 0;
     s32 i = 0;
@@ -99,6 +95,7 @@ void func_020222a8(CaptureLine *a) {
     s32 c;
     s32 g;
     s32 g2;
+    s32 w;
     s32 v2;
     s32 z1 = 0;
     s32 z2 = 0;
@@ -106,6 +103,7 @@ void func_020222a8(CaptureLine *a) {
     s32 m = 255;
     UnkStruct_020346f0 *q;
     UnkStruct_020346f0 *e;
+    s32 b;
     for (i = 0; i < 10; i++) {
         Unk02026ff0B *p = &a->mUnk_4cb8[i];
         if (func_02007818(p) != 0) {
@@ -143,8 +141,8 @@ void func_020222a8(CaptureLine *a) {
             f = 1;
         }
     }
-    w = 0;
     g2 = a->mUnk_e1f8 == 14;
+    w = 0;
     for (v2 = 0; v2 < n; v2++) {
         g = z1;
         e = v1[v2];
@@ -169,8 +167,8 @@ void func_020222a8(CaptureLine *a) {
         }
     }
     if (f == 0) {
-        for (v2 = 0; v2 < n; v2++) {
-            e = v1[v2];
+        for (b = 0; b < n; b++) {
+            e = v1[b];
             if (func_02043f8c(e) != 0) {
                 e->mUnk_72c = w;
                 data_020f44bc->mUnk_6f2c->vfunc_50(e, w);

@@ -79,15 +79,15 @@ static inline Unk020f4fd0 *func_0207acdc_inline2() {
     return g;
 }
 
-// non-matching: size, frame: 16 bytes smaller; the 14-byte struct copy is a single halfword load at +2; the first
-// branch's field read comes from sp+0x70+10, not the copy slot
+// non-matching: size, frame: ldrh from sp+124 plus str to [sp, #32] at +0x18c vs ldrh [r0, #10] at the use; the zero
+// stores at +0x18: [sp, #80] vs [sp, #72]; copy destination add r2, sp, #124 vs #120; 4 bytes smaller
 void MenuFile::func_0207acdc() {
     Unk020f4fd0 *g;
-    s32 i;
     u16 *p;
     u16 *o;
     s32 a;
     s32 b;
+    s32 i;
     s32 t;
     u16 v1;
     u16 v;
@@ -111,11 +111,10 @@ void MenuFile::func_0207acdc() {
         v1 = mUnk_7fca[mUnk_81a0 + i];
         if (v1 != 0) {
             if (mUnk_8178 < 11) {
-                c = mUnk_7150.mUnk_04[v1];
+                Unk0207e554C c2 = mUnk_7150.mUnk_04[v1];
+                c = c2;
                 if (v1 != 0) {
-                    func_02090248(0, w, 0xd4007e, 0);
-                    func_020901d4(0, w, v1, 3, 0, 1);
-                    t = func_02090248(0, w, 0xd40071, 0);
+                    t = func_02090248(func_020901d4(func_02090248(0, w, 0xd4007e, 0), w, v1, 3, 1, 0), w, 0xd40071, 0);
                     if (func_0207a018(v1) != 0 || func_02079fbc(v1) != 0) {
                         if (c.mUnk_02 == 213) {
                             p = func_02098000(data_020f474c, c.mUnk_02, mUnk_81ac);
@@ -132,8 +131,7 @@ void MenuFile::func_0207acdc() {
             } else {
                 d = mUnk_7150.mUnk_08[v1];
                 if (v1 != 0) {
-                    func_020901d4(0, w, v1, 2, 0, 1);
-                    t = func_02090248(0, w, 0xd40071, 0);
+                    t = func_02090248(func_020901d4(0, w, v1, 2, 1, 0), w, 0xd40071, 0);
                     p = func_02097f74(data_020f474c, 1, data_020f4734->mUnk_04[d.mUnk_00].mUnk_04);
                     func_0209026c(t, w, p, 1);
                 } else {

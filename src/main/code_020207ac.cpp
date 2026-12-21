@@ -22,9 +22,8 @@ static inline Vec3 func_020209b0_inline() {
     return u;
 }
 
-// non-matching: frame, regs, order: the Vec3 holding the inline call result at sp+136 vs sp+112, the zero Vec3 in the
-// second block at sp+112 vs sp+136; the division result h in r5 vs r7 and the locals read from the Vec3 in r6/r7 vs
-// r6/r5; a bne to 0x4b4 vs 0x4b0; 29 words differ (first +0x44)
+// non-matching: frame, order: the Vec3 holding the inline call result at sp+136 vs sp+112, the zero Vec3 in the
+// inline at sp+112 vs sp+136; 9 words differ (first +0x44)
 s32 func_020209b0(CaptureLine *a) {
     s32 f;
     s32 g;
@@ -39,16 +38,12 @@ s32 func_020209b0(CaptureLine *a) {
     Unk0206a318C m;
     UnkStruct_020346f0 *c;
     s32 h;
-    s32 z;
-    s32 x;
     if (n < 0) {
         return 0;
     }
     f = 0;
     g = 0;
     v = func_020209b0_inline();
-    x = v.x;
-    z = v.z;
     func_020b1468(&p, (s16) a->mUnk_0400[n].mUnk_00, 0, (s16) a->mUnk_0400[n].mUnk_02);
     func_020b1468(&q, (s16) a->mUnk_0400[0].mUnk_00, 0, (s16) a->mUnk_0400[0].mUnk_02);
     for (c = data_020f44bc->mUnk_6f2c->vfunc_10()->mUnk_00; c != 0; c = c->mUnk_490) {
@@ -60,14 +55,14 @@ s32 func_020209b0(CaptureLine *a) {
         s32 l;
         if ((c->mUnk_418 & 16) != 0 && (c->mUnk_2bf & 1) != 0 && c->mUnk_636 == 0 && func_020444cc(c) != 0) {
             s = c->vfunc_80();
-            func_020b1468(&r, (s->x - x - 0x1000) >> 9, 0, (s->z - s->y - z - 0x600) >> 9);
+            func_020b1468(&r, (s->x - v.x - 0x1000) >> 9, 0, (s->z - s->y - v.z - 0x600) >> 9);
             e = c->vfunc_79() >> 9;
             if (a->mUnk_4c9c == 0 && g == 0 && c->mUnk_65e != 0) {
                 h = c->mUnk_6a0 / 10;
                 if (a->mUnk_4c94 < h) {
                     func_020b144c(&a->mUnk_4ca0, &p);
-                    a->mUnk_4cac.x = x + (p.x << 9);
-                    a->mUnk_4cac.z = z + (p.z << 9);
+                    a->mUnk_4cac.x = v.x + (p.x << 9);
+                    a->mUnk_4cac.z = v.z + (p.z << 9);
                     a->mUnk_4cac.y = 0;
                     a->mUnk_4c94 = h;
                 }

@@ -99,9 +99,9 @@ void func_02054be0(MapBg *a, s32 b, s32 c) {
     }
 }
 
-// non-matching: size, frame: 0x4e8 vs 0x4cc; the ldrsh at +0xb8 before the bl at +0xc4 vs after it; the str at +0xe8
+// non-matching: size, frame: 0x4dc vs 0x4cc; the ldrsh at +0xb8 before the bl at +0xc4 vs after it; the str at +0xe8
 // and +0xf8: [sp, #4] and [sp, #8] vs [sp, #12] and [sp, #16]; the mov r0, #0 at +0x300 vs a strh and an ldrh of sp+36
-// at +0x2e8 and +0x2f4; the str at +0x31c: [sp, #20] vs [sp, #4]
+// at +0x2e8 and +0x2f4; the str at +0x304: [sp, #12] vs [sp, #20]
 void func_02054714(MapBg *a, s32 b, s32 c) {
     s32 d;
     s32 e;
@@ -194,8 +194,8 @@ void func_02054714(MapBg *a, s32 b, s32 c) {
         func_020b20b0(t);
     }
     e = a->mUnk_10.mUnk_28;
-    MIi_CpuClear16(u, a->mUnk_74, e * (e * (a->mUnk_84 * a->mUnk_86)) * 2);
     v = e * (e * (a->mUnk_84 * a->mUnk_86)) * 2;
+    MIi_CpuClear16(u, a->mUnk_74, v);
     j = a->mUnk_84 * a->mUnk_86;
     r = (s16 *) a->mUnk_74;
     for (k = 0; k < j; k++) {

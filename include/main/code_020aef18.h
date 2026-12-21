@@ -51,13 +51,14 @@ public:
     /* 50 */ void *mUnk_50;
 };
 
-class Unk020aef18B : public DemoPen {
+class Unk020aef18B {
 public:
     inline Unk020aef18B();
     static void *operator new(unsigned long a) {
         return func_020b2118(a);
     }
 
+    /* 00 */ DemoPen mUnk_00;
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mUnk_58;
     /* 5c */ Vec3 mUnk_5c;

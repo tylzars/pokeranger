@@ -335,19 +335,19 @@ void func_02009568(UnkStruct_02007bc4 *a, Vec3 *b) {
     ((Unk02009520 *) ((u8 *) a + 0x55c))[2].mUnk_04 = b->z;
 }
 
-// non-matching: frame, regs: the loads at +0xc and +0x10 write r6 and r4, not r4 and r8; the str at +0x34 stores r6,
-// not r8; the loop counter is in r8, not r6, at +0x58, +0x64, +0x70 and +0x42c; the str at +0x454 stores r6, not r8
 s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
     Vec3 e = b;
     Vec3 f;
     Vec3 l;
     Vec3 m;
     Vec3 o;
-    s32 h;
+    s32 r;
     s32 g;
+    s32 h;
     s32 i;
     s32 j;
     f = c;
+    r = f.y;
     g = 0;
     if (func_020587ec(&a->mUnk_2fc) != 0) {
         h = g;
@@ -361,8 +361,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
             }
             Vec3 p2 = *(Vec3 *) &a->mUnk_314;
             e = p2;
-            Vec3 p3;
-            p3 = func_01ffc46c(&a->mUnk_2fc);
+            Unk01ffc46cA p3 = func_01ffc46c(&a->mUnk_2fc);
             l = p3;
             Vec3 p4 = *(Vec3 *) &a->mUnk_32c;
             m = p4;
@@ -439,7 +438,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
         }
         func_020587e8(&a->mUnk_2fc);
     }
-    f.y = c.y;
+    f.y = r;
     *d = f;
     return g;
 }
@@ -484,8 +483,8 @@ s32 func_02009ad8(Unk02003260A *a) {
     return b;
 }
 
-// non-matching: size, frame: 0x4d0 vs 0x4d4; the Vec3 temporaries at sp+36..sp+108 vs sp+48..sp+120; the second
-// vfunc_130 call before the f address vs after it; the extra register for g: r5, r6 vs r4, r5; 118 words differ
+// non-matching: frame, regs, order: the Vec3 temporaries at sp+72, sp+84 vs sp+36, sp+96; the argument held in r6 vs
+// r5; the s32 after the second vfunc_130 call in r5 vs r4; 89 words differ (first +0x8)
 void func_02009b68(Unk02003260A *a) {
     Vec3 v;
     UnkStruct_02007bc4 *b;
@@ -566,14 +565,18 @@ void func_02009b68(Unk02003260A *a) {
             return;
         }
         j = a->mUnk_750;
-        if (j == 0) {
-            k = a->mUnk_4a8;
-            func_0201a104(data_020f18b0, 0x14000000, (s64) i);
-            if (k != 0) {
-                func_0201a104(data_020f18b0, 0x14000001, (s64) i);
-            }
-        } else if (j == 1 || j == 2) {
-            func_0201a104(data_020f18b0, 0x14000002, (s64) i);
+        switch (j) {
+            case 1:
+            case 2:
+                func_0201a104(data_020f18b0, 0x14000002, (s64) i);
+                break;
+            case 0:
+                k = a->mUnk_4a8;
+                func_0201a104(data_020f18b0, 0x14000000, (s64) i);
+                if (k != 0) {
+                    func_0201a104(data_020f18b0, 0x14000001, (s64) i);
+                }
+                break;
         }
     } else if (a->mUnk_48c == 2) {
         if (b->vfunc_18c() == 255 || a->mUnk_464 != 0 || func_020043d8((UnkStruct_020346f0 *) a) != 0) {

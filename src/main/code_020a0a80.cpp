@@ -228,18 +228,17 @@ s32 func_020a11d0(UnkStruct_020a2fb4 *p) {
     return 3;
 }
 
-// non-matching: size, frame: 0x14 bytes larger, frame 0x19c where 0xf4; the Vec3 and the Unk02092d04E results are
-// loaded from a temporary into e and v
 s32 func_020a123c(UnkStruct_020a2fb4 *p) {
     s32 a = p->mUnk_34[p->mUnk_28--];
     s32 b = p->mUnk_34[p->mUnk_28--];
     s32 c = p->mUnk_34[p->mUnk_28--];
     s32 d = p->mUnk_34[p->mUnk_28--];
     UnkStruct_020a2fb4B *x = 0;
-    UnkStruct_020a2fb4B *y = 0;
+    UnkStruct_020a2fb4B *y;
     if (d != -1) {
         x = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, d);
     }
+    y = 0;
     if (c != -1) {
         y = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, c);
     }
@@ -251,9 +250,10 @@ s32 func_020a123c(UnkStruct_020a2fb4 *p) {
         y = 0;
     }
     Unk02040018E *k = ((UnkStruct_020a2fb4B *) func_02017b74(&data_020f18ac->mUnk_60dc[p->mUnk_160], 0))->mUnk_2f8;
+    u8 *m = (u8 *) data_020f18c8->vfunc_94(p->mUnk_160);
     UnkStruct_020f18c8 *g = data_020f18c8;
-    Vec3 v = func_02053dd0((u8 *) g->vfunc_94(p->mUnk_160), (Unk02003260C *) k);
-    Unk02092d04E e = g->vfunc_50(&v, 0);
+    const Vec3 &v = func_02053dd0(m, (Unk02003260C *) k);
+    Unk02092d04E e = g->vfunc_50((Vec3 *) &v, 0);
     e.mUnk_00 = p->mUnk_160;
     e.mUnk_06 = 1;
     e.mUnk_30[0].mUnk_00 = x->vfunc_10();
@@ -280,8 +280,6 @@ s32 func_020a123c(UnkStruct_020a2fb4 *p) {
     return 3;
 }
 
-// non-matching: size, frame: 0x14 bytes larger, frame 0x19c where 0xec; the Vec3 and the Unk02092d04E results are
-// loaded from a temporary into v and e
 s32 func_020a13f0(UnkStruct_020a2fb4 *p) {
     s32 a = p->mUnk_34[p->mUnk_28--];
     s32 b = p->mUnk_34[p->mUnk_28--];
@@ -292,9 +290,10 @@ s32 func_020a13f0(UnkStruct_020a2fb4 *p) {
     }
     if (x != 0) {
         Unk02040018E *k = ((UnkStruct_020a2fb4B *) func_02017b74(&data_020f18ac->mUnk_60dc[p->mUnk_160], 0))->mUnk_2f8;
+        u8 *m = (u8 *) data_020f18c8->vfunc_94(p->mUnk_160);
         UnkStruct_020f18c8 *g = data_020f18c8;
-        Vec3 v = func_02053dd0((u8 *) g->vfunc_94(p->mUnk_160), (Unk02003260C *) k);
-        Unk02092d04E e = g->vfunc_50(&v, 0);
+        const Vec3 &v = func_02053dd0(m, (Unk02003260C *) k);
+        Unk02092d04E e = g->vfunc_50((Vec3 *) &v, 0);
         e.mUnk_00 = p->mUnk_160;
         e.mUnk_06 = 1;
         e.mUnk_30[0].mUnk_00 = x->vfunc_10();

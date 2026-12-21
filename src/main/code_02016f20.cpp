@@ -158,7 +158,8 @@ s32 func_02017450(Unk02017a30 *a, Unk02017450A *b, u16 c, s32 d) {
     return d;
 }
 
-// non-matching: sched: ldr r3 at +0x112 vs ldr r0 at +0x112; ldr r0 at +0x114 vs str r0 at +0x114
+enum Unk020175a8E { Unk020175a8E_0 };
+
 s32 func_020175a8(Unk02017a30 *a, Unk020175a8A *b, u16 c, s32 d) {
     s32 i;
     if (d == -1) {
@@ -178,11 +179,12 @@ s32 func_020175a8(Unk02017a30 *a, Unk020175a8A *b, u16 c, s32 d) {
     a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c = b->mUnk_0c;
     a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_18 = b->mUnk_18;
     {
-        s32 x = b->mUnk_28.mUnk_00;
+        Unk020175a8E e;
         s32 y;
         a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = b->mUnk_24;
+        e = (Unk020175a8E) b->mUnk_28.mUnk_00;
         y = b->mUnk_28.mUnk_04;
-        a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00 = x;
+        a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00 = e;
         a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 = y;
     }
     a->mUnk_24[d].mUnk_0e = c;

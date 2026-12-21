@@ -64,11 +64,8 @@ void func_020421ec(UnkStruct_020346f0 *a) {
     func_0203ff9c(&o, a, 0x9b, &v, 0, 0, 0xffff);
 }
 
-// non-matching: size, frame: sub sp #120 vs #112; the two zero stores go to sp+12 and sp+16 vs [r5, #0] and [r5, #4];
-// each branch ends with an ldr/str pair through sp+12 and sp+16 vs through [r5]; 8 bytes larger; 93 words differ
-// (first +0x2)
-Unk020655e0C func_02042244(UnkStruct_020346f0 *a, int b) {
-    Unk020655e0C r;
+Unk0204204cA func_02042244(UnkStruct_020346f0 *a, int b) {
+    Unk0204204cA r;
     Vec3 e;
     Vec3 p;
     Vec3 *t;

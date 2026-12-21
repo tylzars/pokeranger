@@ -5,6 +5,10 @@
 struct Unk020b5214;
 
 struct Unk020b5214B {
+    Unk020b5214B() {}
+    static void *operator new(unsigned long a, void *b) {
+        return b;
+    }
     /* 0x00 */ u32 mUnk_00;
     /* 0x04 */ u32 mUnk_04;
     /* 0x08 */ Unk020b5214B *mUnk_08;

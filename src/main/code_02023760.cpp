@@ -316,24 +316,22 @@ void func_02023d78(CaptureLine *a) {
     }
 }
 
-// non-matching: frame, regs, order: a in r9 vs sl; d, n, i in r7, r5, r6 vs r9, r7, r6; c in fp and b in r8 vs b in fp
-// and c at [sp, #0]; the slots at sp+0, sp+4, sp+8 vs sp+4, sp+8, sp+12; the table address formed in r4 early vs r5
-// after the loop setup: 54 words differ (first +0x8)
 void func_02023c5c(CaptureLine *a, s32 b, s32 c) {
     s32 t = a->mUnk_4c78;
     s32 d = a->mUnk_4c14[t].mUnk_00;
-    s32 h = d >> 1;
-    s32 i;
+    s32 h;
+    s32 k = 0;
     s32 n = d >> 6;
+    s32 i;
     s32 z = 0;
     s32 m;
     if (n == 0) {
         n = 1;
     }
+    h = d >> 1;
     m = n + 2;
     for (i = 0; i <= n; i++) {
         s32 v;
-        s32 k;
         s16 x;
         s16 y;
         if (n <= 1) {
@@ -343,7 +341,7 @@ void func_02023c5c(CaptureLine *a, s32 b, s32 c) {
         }
         x = a->mUnk_1014[t][v].mUnk_00_s;
         y = a->mUnk_1014[t][v].mUnk_02_s;
-        for (k = 0; k < 10; k++) {
+        for (; k < 10; k++) {
             if (a->mUnk_de78[k].mUnk_00 == 0) {
                 a->mUnk_de78[k].mUnk_00 = 1;
                 a->mUnk_de78[k].mUnk_04 = 1;

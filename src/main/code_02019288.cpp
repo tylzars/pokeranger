@@ -36,30 +36,31 @@ int func_020193c8(Unk020194b0 *a, s32 b) {
     return 0;
 }
 
-enum Unk0201936cA { Unk0201936cA_0 };
+enum Unk0201936cA { Unk0201936cA_0, Unk0201936cA_1 };
 
-// non-matching: frame: the zero stores at +0xc and +0xe: str [sp, #0] then str [sp, #4] vs str [sp, #4] then str [sp,
-// #0]
+static inline Unk0201936cA func_0201936c_inline(Unk020f4fc8 *a, s32 b) {
+    Unk0201936cA c = Unk0201936cA_0;
+    if (b > 0 && b < a->mUnk_00) {
+        c = Unk0201936cA_1;
+    }
+    return c;
+}
+
+static inline Unk020f4fc8B *func_0201936c_inline2(Unk020f4fc8 *a, s32 b) {
+    return func_0201936c_inline(a, b) ? &a->mUnk_10[b - 1] : 0;
+}
+
 s32 func_0201936c(Unk020194b0 *a, s32 b) {
-    s32 n = 0;
-    s32 i = 0;
-    Unk020f4fc8B *z = 0;
-    Unk0201936cA f = Unk0201936cA_0;
-    for (; i < 0x7e; i++) {
-        Unk020f4fc8 *d = data_020f4fc8;
-        s32 g = (s32) f;
-        Unk020f4fc8B *e;
-        if (i > 0 && i < d->mUnk_00) {
-            g = 1;
-        }
-        e = g != 0 ? &d->mUnk_10[i - 1] : z;
-        if (e != 0 && e->mUnk_04 == b) {
+    s32 c = 0;
+    for (s32 i = 0; i < 0x7e; i++) {
+        Unk020f4fc8B *d = func_0201936c_inline2(data_020f4fc8, i);
+        if (d != 0 && d->mUnk_04 == b) {
             if (func_020193c8(a, i) != 0) {
-                n++;
+                c++;
             }
         }
     }
-    return n;
+    return c;
 }
 
 void func_0201931c(Unk020194b0 *a) {

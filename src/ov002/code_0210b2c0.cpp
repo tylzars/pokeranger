@@ -294,20 +294,19 @@ void func_ov002_0210b8cc(ModeField *a, Unk02014c24 *b) {
     func_02047900(&a->mUnk_0910, (u8 *) b);
 }
 
-// non-matching: size, frame: sub sp #4 vs #20; no store of the three fields to the stack at sp+8, sp+12, sp+13 vs three
-// stores and three reloads; 4 bytes smaller
+// non-matching: size: no store of the three fields to the stack at sp+8, sp+12, sp+13 vs three stores and three
+// reloads; 4 bytes smaller
 void func_ov002_0210b870(ModeField *a, s32 b, s32 c) {
     Unk0210b870B s;
-    Unk0210b870B *t = &s;
     data_020f18b4->mUnk_002 = b;
-    t->mUnk_08 = 0;
-    t->mUnk_0d = 0;
-    t->mUnk_0c = 0;
+    s.mUnk_08 = 0;
+    s.mUnk_0d = 0;
+    s.mUnk_0c = 0;
     data_020f18ac->mUnk_741c = b;
     data_020f18ac->mUnk_7420 = c;
-    data_020f18ac->mUnk_7424 = t->mUnk_08;
-    data_020f18ac->mUnk_7428 = t->mUnk_0c;
-    data_020f18ac->mUnk_7429 = t->mUnk_0d;
+    data_020f18ac->mUnk_7424 = s.mUnk_08;
+    data_020f18ac->mUnk_7428 = s.mUnk_0c;
+    data_020f18ac->mUnk_7429 = s.mUnk_0d;
     a->mUnk_bf90 = 1;
 }
 

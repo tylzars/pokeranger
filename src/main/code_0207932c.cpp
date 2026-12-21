@@ -38,11 +38,11 @@ static inline s32 func_0207932c_inline(FSFile *f) {
 static inline Unk020f4fd0 *func_0207932c_inline2() {
     FSFile f;
     u32 n;
-    s32 s;
     const u8 *u;
-    Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
+    s32 s;
     UnkStruct_020e89dc *h;
+    Unk020f4fd0 *g;
     s32 i;
     Unk02096248B *r;
     g = data_020f4fd0;
@@ -81,9 +81,8 @@ static inline Unk020f4fd0 *func_0207932c_inline2() {
     return g;
 }
 
-// non-matching: frame: the halfword fields at +4 and +6 of the copy are spilled to +0x10 and +0x14 instead of +0x20 and
-// +0x24; the slots of the two inlined loads are at +0x18 to +0x24 instead of +0x10 to +0x1c; 22 words differ, no
-// instruction differs
+// non-matching: frame: the slot of the first inlined load at sp+20 vs sp+24 and of the second at sp+24 vs sp+20; 10
+// words differ (first +0x90)
 void MenuFile::func_0207932c(s32 a) {
     u16 *r = (u16 *) func_020b20e8(200);
     u16 t = 125;
@@ -121,7 +120,7 @@ void MenuFile::func_0207932c(s32 a) {
         if (func_02079fbc(a) == 0) {
             func_02090248(0, r, 0xd40070, 1);
         } else {
-            s32 c = v.mUnk_04;
+            u16 c = v.mUnk_04;
             y = func_02090248(func_020900d4(0, r, c / 100, 0), r, 0xd40089, 0);
             func_02090248(func_020901d4(y, r, c % 100, 2, 1, 0), r, 0xd4008a, 1);
         }
@@ -137,7 +136,7 @@ void MenuFile::func_0207932c(s32 a) {
         if (func_02079fbc(a) == 0) {
             x = func_02090248(0, r, 0xd40070, 0);
         } else {
-            s32 d = v.mUnk_06;
+            u16 d = v.mUnk_06;
             y = func_02090248(func_020900d4(0, r, d / 10, 0), r, 0xd4006d, 0);
             x = func_020901d4(y, r, d % 10, 1, 1, 0);
         }

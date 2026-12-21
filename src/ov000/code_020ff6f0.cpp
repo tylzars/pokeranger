@@ -77,13 +77,16 @@ void func_ov000_02100910(Unk02101820B *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32
     reg_G3_VTX_XY = w | v;
 }
 
-// non-matching: frame, pool, regs, order: the locals stored at +0x88, +0xac, +0xae and +0x21e: sp+28, sp+32, sp+36 and
-// sp+40 vs sp+40, sp+28, sp+32 and sp+36; the or chain after the shifts at +0x2e to +0x4a and again at +0x23e ends in
-// r2 and stores r2 vs ends in r3 and stores r3; at +0xce lsrs r4,r0,#16 then adds r0,r4,#0 vs lsrs r1,r0,#16, movs
-// r0,#0, lsls r4,r0,#16 and orrs r4,r1; the stores to sp+56, sp+60 and sp+64 in that order vs sp+60, sp+56 and sp+64;
-// the multiply by 5 at +0x12c: ldr r1,[sp,#16] / movs r0,#5 / muls r1,r0 vs ldr r0,[sp,#16] / movs r1,#5 / muls r0,r1;
-// the pool words at +0x300 and +0x320: 0 vs data_ov000_0210179c and data_ov000_021017a0
+// non-matching: frame, pool, regs, order: the or chain after the shifts at +0x2e to +0x4a and again at +0x23e ends in
+// r2 and stores r2 vs ends in r3 and stores r3; at +0xce movs r1, #0 and lsls r1, r1, #16 before lsrs r4, r0, #16 vs
+// lsrs r1, r0, #16 first, then movs r0, #0 and lsls r4, r0, #16; the stores to sp+56, sp+60 and sp+64 in that order vs
+// sp+60, sp+56 and sp+64; the multiply by 5 at +0x12c: ldr r1,[sp,#16] / movs r0,#5 / muls r1,r0 vs ldr r0,[sp,#16] /
+// movs r1,#5 / muls r0,r1; the 64-bit product operands at +0x134 and +0x168: result in r2 and r4 in r0 vs result in r0
+// and r4 in r2; the stores at +0x1e4 to +0x1f8 hold the second product in r4 and r0 vs r0 and r4; ldr r1, [pc, #556] at
+// +0xe2 vs ldr r1, [pc, #548]
 void func_ov000_021005d0(Unk020fdb7cB *a, s32 b) {
+    Unk020b2bfc m;
+    s32 v;
     Vec3 c;
     Vec3 d;
     Vec3 e;
@@ -100,7 +103,6 @@ void func_ov000_021005d0(Unk020fdb7cB *a, s32 b) {
     i = func_ov000_02100500_inline(g, data_ov000_0210179c);
     h = _s32_div_f(f, 50);
     for (; i <= h; i++) {
-        Unk020b2bfc m;
         s32 n = i * 130 + 0x10e1;
         m.mUnk_00 = n;
         m.mUnk_04 = n;
@@ -135,7 +137,7 @@ void func_ov000_021005d0(Unk020fdb7cB *a, s32 b) {
     reg_G3_POLYGON_ATTR = 0x031f00c0;
     s32 t = 0x1000 - _u32_div_f(b << 12, 0x12c);
     s32 u = FX_Sqrt(FX_Sqrt(FX_Sqrt(FX_Sqrt(t))));
-    s32 v = (s32) (((s64) FX_Sqrt(FX_Sqrt(t)) * u + 0x800) >> 12);
+    v = (s32) (((s64) FX_Sqrt(FX_Sqrt(t)) * u + 0x800) >> 12);
     if (v > 0) {
         v = func_020c1718(v);
     }

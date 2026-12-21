@@ -89,8 +89,10 @@ static inline s32 func_ov002_02109f14_inlineD(s32 k) {
     return 0;
 }
 
-// non-matching: size, frame: sub sp #92 vs #124; the args at +0x6 and +0xa: r6 and r7 vs r7 and the stack; 48 bytes
-// smaller
+// non-matching: size, frame: sub sp #116 vs #124; the loop counter at [sp, #44] vs [sp, #48]; the Vec3 locals at sp+80
+// and sp+104 vs sp+112 and sp+88; the loop over mUnk_6f1c leaves through its test vs a jump straight to the load of the
+// element; the data_020f18c8 pointer and the first result of the two virtual calls kept in registers vs stored at
+// [sp, #52] to [sp, #80]; 4 bytes smaller
 s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
     Unk020fb90c *p;
     s32 r;
@@ -110,9 +112,7 @@ s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
     Unk02003260C *f;
     Unk02003260C **v1;
     UnkStruct_020f18c8 *o;
-    Vec3 v2;
     Vec3 v3;
-    Vec3 v4;
     r = 0;
     q = 0;
     t = 0;
@@ -151,7 +151,47 @@ s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
                 x = 0;
             }
         }
-        if (x != 0) {
+        if (x == 0) {
+            if (d == 0 && u == 0) {
+                if (func_02045a9c(OFFSET_PTR(UnkStruct_02045bc0, a, 0x34), *(&data_020f18ac->mUnk_56e8 + p->mUnk_0c),
+                                  5) != 0 &&
+                    s == 0) {
+                    w = data_020f44bc;
+                    if (w->mUnk_6f18 != 0) {
+                        const Vec3 &v2 = func_02053e88(w->mUnk_6f18);
+                        for (i = 0; i < 4; i++) {
+                            v1 = &w->mUnk_6f1c[i];
+                            if (*v1 != 0 && (*v1)->vfunc_34((Vec3 *) &v2) != 0) {
+                                break;
+                            }
+                        }
+                        if (i < 4) {
+                            f = *v1;
+                        } else {
+                            f = 0;
+                        }
+                        if (f != 0) {
+                            v3.x = f->mUnk_19ec.x + (f->mUnk_1a10 + ((c->mUnk_00 - 128) << 9));
+                            v3.y = 0;
+                            v3.z = f->mUnk_19ec.y + (f->mUnk_1a18 + ((c->mUnk_04 - 96) << 9));
+                            Vec3 v4 = v3;
+                            if (func_0201bc7c(data_020f18b8, b, (Unk02040018E *) f, &v4) != 0) {
+                                func_02001ab8(&data_020f1878->mUnk_8c[*(&data_020f18ac->mUnk_56e8 + b)]);
+                                t = 1;
+                            }
+                        }
+                    }
+                }
+            }
+            if (func_02045a9c(OFFSET_PTR(UnkStruct_02045bc0, a, 0x34), *(&data_020f18ac->mUnk_56e8 + p->mUnk_0c), 5) !=
+                0) {
+                func_ov002_02108e14(p, 0);
+            }
+            g3 = 0;
+            g2 = 0;
+            g1 = 0;
+
+        } else {
             if (u == 0 && x->vfunc_40(b) != 0) {
                 e = 1;
             } else {
@@ -232,45 +272,6 @@ s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
                 t = 1;
             }
             func_02001ab8(&data_020f1878->mUnk_8c[*(&data_020f18ac->mUnk_56e8 + b)]);
-        } else {
-            if (d == 0 && u == 0) {
-                if (func_02045a9c(OFFSET_PTR(UnkStruct_02045bc0, a, 0x34), *(&data_020f18ac->mUnk_56e8 + p->mUnk_0c),
-                                  5) != 0 &&
-                    s == 0) {
-                    w = data_020f44bc;
-                    if (w->mUnk_6f18 != 0) {
-                        v2 = func_02053e88(w->mUnk_6f18);
-                        for (i = 0; i < 4; i++) {
-                            v1 = &w->mUnk_6f1c[i];
-                            if (*v1 != 0 && (*v1)->vfunc_34(&v2) != 0) {
-                                break;
-                            }
-                        }
-                        if (i < 4) {
-                            f = *v1;
-                        } else {
-                            f = 0;
-                        }
-                        if (f != 0) {
-                            v3.x = f->mUnk_19ec.x + (f->mUnk_1a10 + ((c->mUnk_00 - 128) << 9));
-                            v3.y = 0;
-                            v3.z = f->mUnk_19ec.y + (f->mUnk_1a18 + ((c->mUnk_04 - 96) << 9));
-                            v4 = v3;
-                            if (func_0201bc7c(data_020f18b8, b, (Unk02040018E *) f, &v4) != 0) {
-                                func_02001ab8(&data_020f1878->mUnk_8c[*(&data_020f18ac->mUnk_56e8 + b)]);
-                                t = 1;
-                            }
-                        }
-                    }
-                }
-            }
-            if (func_02045a9c(OFFSET_PTR(UnkStruct_02045bc0, a, 0x34), *(&data_020f18ac->mUnk_56e8 + p->mUnk_0c), 5) !=
-                0) {
-                func_ov002_02108e14(p, 0);
-            }
-            g3 = 0;
-            g2 = 0;
-            g1 = 0;
         }
         if (func_02007818(&p->mUnk_43c) != 0) {
             y = p->mUnk_43c.mUnk_00;

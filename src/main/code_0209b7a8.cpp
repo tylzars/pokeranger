@@ -617,22 +617,20 @@ s32 func_0209ba30(UnkStruct_020a2fb4 *a, s32 b) {
     return 0;
 }
 
-// non-matching: size, frame: 0x308 vs 0x288; sub sp #436 vs #260; str r0, [sp, #8] at +0x4c vs str r0, [sp, #36];
-// seven ldr/str pairs from [sp, #252..#276] to [sp, #64..#88] at +0xa4 vs none; 91 words differ (first +0x4c)
 void func_0209b7a8(UnkStruct_020a2fb4 *a, s32 b, s32 c, s32 d) {
     s32 n = 0;
     s32 i;
     for (i = 0; i < 8; i++) {
-        n += a->mUnk_434[i] == -1 ? 0 : 1;
+        n += a->mUnk_434[i] != -1 ? 1 : 0;
     }
     if (n == 0) {
         return;
     }
     UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[b], 0);
-    Vec3 v = func_02053dd0((u8 *) data_020f18c8->vfunc_94(b), (Unk02003260C *) p->mUnk_2f8);
+    u8 *t = (u8 *) data_020f18c8->vfunc_94(b);
     UnkStruct_020f18c8 *g = data_020f18c8;
-    Unk02092d04E e;
-    e = g->vfunc_50(&v, 0);
+    const Vec3 &v = func_02053dd0(t, (Unk02003260C *) p->mUnk_2f8);
+    Unk02092d04E e = g->vfunc_50((Vec3 *) &v, 0);
     e.mUnk_00 = b;
     e.mUnk_06 = n;
     e.mUnk_14 = a->mUnk_458;

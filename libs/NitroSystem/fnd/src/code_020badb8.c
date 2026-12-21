@@ -310,7 +310,7 @@ s32 func_020bb998(Unk020ba6f4 *a, s32 b) {
     return 0;
 }
 
-// non-matching: size: 0x1d8 vs 0x1e0 bytes; 100 words differ
+// non-matching: size, frame: 0x1dc vs 0x1e0 bytes; push of sl vs no sl; no sub sp vs sub sp #4; 86 words differ
 u32 func_020bb7b8(u32 *a, u32 *b, s32 c, u32 d) {
     u32 f;
     u32 g;
@@ -331,13 +331,13 @@ u32 func_020bb7b8(u32 *a, u32 *b, s32 c, u32 d) {
         y = (b[0] >> 16) & 0xffff;
         m = f * y;
         n = g * x + m;
-        l = x * f;
         h = y * g;
+        l = x * f;
         if (n < m) {
             h += 0x10000;
         }
         l += (n & 0xffff) << 16;
-        h += n >> 16;
+        h += (n >> 16) & 0xffff;
         if (l < ((n & 0xffff) << 16)) {
             h++;
         }
@@ -358,13 +358,13 @@ u32 func_020bb7b8(u32 *a, u32 *b, s32 c, u32 d) {
         y = (b[1] >> 16) & 0xffff;
         m = f * y;
         n = g * x + m;
-        l = x * f;
         h = y * g;
+        l = x * f;
         if (n < m) {
             h += 0x10000;
         }
         l += (n & 0xffff) << 16;
-        h += n >> 16;
+        h += (n >> 16) & 0xffff;
         if (l < ((n & 0xffff) << 16)) {
             h++;
         }
@@ -385,13 +385,13 @@ u32 func_020bb7b8(u32 *a, u32 *b, s32 c, u32 d) {
         y = (b[2] >> 16) & 0xffff;
         m = f * y;
         n = g * x + m;
-        l = x * f;
         h = y * g;
+        l = x * f;
         if (n < m) {
             h += 0x10000;
         }
         l += (n & 0xffff) << 16;
-        h += n >> 16;
+        h += (n >> 16) & 0xffff;
         if (l < ((n & 0xffff) << 16)) {
             h++;
         }
@@ -412,13 +412,13 @@ u32 func_020bb7b8(u32 *a, u32 *b, s32 c, u32 d) {
         y = (b[3] >> 16) & 0xffff;
         m = f * y;
         n = g * x + m;
-        l = x * f;
         h = y * g;
+        l = x * f;
         if (n < m) {
             h += 0x10000;
         }
         l += (n & 0xffff) << 16;
-        h += n >> 16;
+        h += (n >> 16) & 0xffff;
         if (l < ((n & 0xffff) << 16)) {
             h++;
         }
@@ -442,7 +442,7 @@ u32 func_020bb7b8(u32 *a, u32 *b, s32 c, u32 d) {
     return e;
 }
 
-// non-matching: size, frame: 0x18c vs 0x1a0 bytes; push of sl vs no sl; no sub sp vs sub sp #4; 89 words differ
+// non-matching: size, frame: 0x19c vs 0x1a0 bytes; push of sl vs no sl; no sub sp vs sub sp #4; 89 words differ
 u32 func_020bb618(u32 *a, u32 *b, s32 c, u32 d) {
     u32 f;
     u32 g;
@@ -469,7 +469,7 @@ u32 func_020bb618(u32 *a, u32 *b, s32 c, u32 d) {
             h += 0x10000;
         }
         l += (n & 0xffff) << 16;
-        h += n >> 16;
+        h += (n >> 16) & 0xffff;
         if (l < ((n & 0xffff) << 16)) {
             h++;
         }
@@ -492,7 +492,7 @@ u32 func_020bb618(u32 *a, u32 *b, s32 c, u32 d) {
             h += 0x10000;
         }
         l += (n & 0xffff) << 16;
-        h += n >> 16;
+        h += (n >> 16) & 0xffff;
         if (l < ((n & 0xffff) << 16)) {
             h++;
         }
@@ -515,7 +515,7 @@ u32 func_020bb618(u32 *a, u32 *b, s32 c, u32 d) {
             h += 0x10000;
         }
         l += (n & 0xffff) << 16;
-        h += n >> 16;
+        h += (n >> 16) & 0xffff;
         if (l < ((n & 0xffff) << 16)) {
             h++;
         }
@@ -538,7 +538,7 @@ u32 func_020bb618(u32 *a, u32 *b, s32 c, u32 d) {
             h += 0x10000;
         }
         l += (n & 0xffff) << 16;
-        h += n >> 16;
+        h += (n >> 16) & 0xffff;
         if (l < ((n & 0xffff) << 16)) {
             h++;
         }

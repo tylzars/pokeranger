@@ -504,9 +504,6 @@ struct Unk0208b920A {
     s16 mUnk_06;
 };
 
-// non-matching: size: the loop counter in r7 vs r6; the pointer to the member slot at [sp, #4] vs r7;
-// the case values in r6 vs str to [sp, #4]; the slot at sp+8 vs sp+28; 12 bytes smaller; 93 words differ (first
-// +0x2e)
 void func_0208b920(MenuMiniMapBase *a) {
     Unk0208b920A t[74];
     Vec3 u;
@@ -519,6 +516,7 @@ void func_0208b920(MenuMiniMapBase *a) {
     s32 v2;
     s32 v3;
     s32 n;
+    s32 j;
     s32 i;
     s32 k;
     s32 m;
@@ -563,8 +561,9 @@ void func_0208b920(MenuMiniMapBase *a) {
                 continue;
             }
             v1 = l->vfunc_76();
+            j = v1->z;
             t[n].mUnk_04 = v1->x >> 9;
-            t[n].mUnk_06 = v1->z >> 9;
+            t[n].mUnk_06 = j >> 9;
             n++;
         }
 
@@ -580,26 +579,31 @@ void func_0208b920(MenuMiniMapBase *a) {
                 continue;
             }
             v1 = l->vfunc_76();
+            j = v1->z;
             t[n].mUnk_04 = v1->x >> 9;
-            t[n].mUnk_06 = v1->z >> 9;
+            t[n].mUnk_06 = j >> 9;
             n++;
         }
 
         k = 1;
+        i = 0;
         x0 = v2 - 256;
         x1 = v2 + 256;
         y0 = v3 - 256;
         y1 = v3 + 256;
-        for (i = 0; i < n; i++) {
+        for (; i < n; i++) {
             y = t[i].mUnk_06;
             x = t[i].mUnk_04;
             if (x > x0 && x < x1 && y > y0 && y < y1) {
                 v2 = (u32) v.x << 7 >> 16;
                 v3 = (u32) v.z << 7 >> 16;
-                w = &a->mUnk_58b4[k];
+                w = (Obj **) ((u8 *) a + k * 4 + 0x58b4);
                 func_02029f10(*w, (s16) ((x - v2 >> 2) + 62), (s16) ((y - v3 >> 2) + 88));
                 d = 0;
                 switch (t[i].mUnk_00) {
+                    case 2:
+                        d = 0;
+                        break;
                     case 1:
                         d = 1;
                         break;
@@ -626,7 +630,7 @@ void func_0208b920(MenuMiniMapBase *a) {
         }
 
         for (; k < 30; k++) {
-            func_02029f10(*w, -32, -32);
+            func_02029f10(a->mUnk_58b4[k], -32, -32);
         }
     }
 }

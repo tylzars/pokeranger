@@ -34,10 +34,12 @@ void func_02004ed4(UnkStruct_02007bc4 *a, s32 b) {
     }
 }
 
-// non-matching: frame, pool, regs, order: sub sp, #148 vs sub sp, #132; the first parameter is held in r5 vs r4; the
-// temporaries of the three blend steps are in r4, r6, r7 vs r5, r6, r7; the stack slots at +0x18 and +0x1c are laid
-// out differently vs swapped in order; 207 words differ (first +0x0)
+// non-matching: regs, order: the first parameter is held in r5 vs r4; the two blend steps keep the loaded word in a
+// stack word at +0x18 / +0x1c and the result in r7 vs the loaded word in r7 and the first result at +0x18 / +0x1c, the
+// masked halves in r4 vs r5; 101 words differ (first +0x4)
 void func_02004a24(UnkStruct_02007bc4 *a) {
+    u16 t;
+    u16 w;
     Vec3 c;
     Vec3 d;
     Vec3 e;
@@ -49,8 +51,8 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
     s32 m;
     u32 i;
     u32 j;
-    u32 k;
-    u32 l;
+    u16 k;
+    u16 l;
     u8 o;
     u8 q;
     func_02004388((Character *) a);
@@ -89,19 +91,19 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
     if ((m & 8) != 0) {
         a->mUnk_448++;
         a->mUnk_410 = 0x5014;
-        n = data_020f1880;
-        if (n > 30) {
-            m = n - 30;
-            if (m <= 60) {
-                o = (m * 30) / 60;
+        t = data_020f1880;
+        if (t > 30) {
+            w = t - 30;
+            if (w <= 60) {
+                o = (w * 30) / 60;
             } else {
-                m = n - 90;
-                if (m <= 5) {
+                w = t - 90;
+                if (w <= 5) {
                     o = 30;
                 } else {
-                    m = n - 95;
-                    if (m <= 60) {
-                        o = 30 - (m * 30) / 60;
+                    w = t - 95;
+                    if (w <= 60) {
+                        o = 30 - (w * 30) / 60;
                     }
                 }
             }
@@ -152,8 +154,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
                 a->mUnk_458 = h.mUnk_04;
             }
         } else {
-            Vec3 b = a->vfunc_124();
-            func_0206eb40(&a->mUnk_454, &b);
+            func_0206eb40(&a->mUnk_454, (Vec3 *) &(const Vec3 &) a->vfunc_124());
         }
     }
     if ((a->mUnk_41c & 0x1000) != 0) {

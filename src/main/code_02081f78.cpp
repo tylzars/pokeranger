@@ -187,8 +187,6 @@ void MenuPokemon::func_v30() {
     }
 }
 
-// non-matching: size, frame: the second call to func_02096610 loads the sum 0x12c0 and adds #4 to the offset 0xf0*4
-// where the first loads 0x12c4 and adds 0xf0*4; one extra pool word, 4 bytes larger
 void MenuPokemon::func_v29() {
     u16 *b = (u16 *) func_020b20e8(200);
     u32 *p;
@@ -216,7 +214,7 @@ void MenuPokemon::func_v29() {
     r = mUnk_2804.mUnk_08;
     q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 32;
     func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mUnk_04, q, r);
-    p = OFFSET_PTR(u32, this, 0x12c0) + 1;
+    p = (u32 *) ((u32) this + 0x12c4);
     func_02096610(&mUnk_2804, 28, 5, p + 0xf0);
     g = data_020f4fd0;
     func_02082234_inline(g);
@@ -507,7 +505,7 @@ s32 MenuPokemon::func_v9(s32 a, s32 b) {
     return -1;
 }
 
-s32 MenuPokemon::func_v11(s32 a, s32 b, s32 c) {
+void MenuPokemon::func_v11(s32 a, s32 b, s32 c) {
     switch (a) {
         case 12:
             func_0208e938(&mUnk_50d8, 0, 6, 6, 2, 10, 5);

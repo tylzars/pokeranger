@@ -25,8 +25,10 @@ static inline s32 func_02099404_inline(UnkStruct_020f1878 *p) {
     return func_02001af4(q) & func_02001b84(q);
 }
 
-// non-matching: size, frame: sub sp is 8 bytes smaller (no stack slots for the inline pointer), the pointer in a is in
-// r6 and the local at +4 uses r4, no hoisted 0 in r7; the pool word 0x100000 loaded where mov would do
+// non-matching: frame, pool, regs, order: sub sp #52 vs #68; the parameter in r6 vs r4; the first zero in r4 vs r6; no
+// movs r7, #0 before the loop vs movs r7, #0; the inline pointer in r7 vs stored to sp+8 and sp+12; the stack copies of
+// the two locals at sp+8 to sp+20 vs sp+16 to sp+39; one ldrb of the byte at +0x5a vs two; ldr r1, [pc, #820] at +0xe
+// vs ldr r1, [pc, #808]; ldr r0, [pc, #804] at +0x20 vs ldr r0, [pc, #792]
 void func_02099404(MessageWindow *a) {
     s32 d = 0;
     s32 e = 0;
@@ -34,8 +36,9 @@ void func_02099404(MessageWindow *a) {
     s32 c;
     Unk0209a610B h1;
     Unk0209a610B h2;
-    Unk02001af4 *p = &data_020f1878->mUnk_38;
-    if (a->mUnk_8e == (u16) (3 - data_020f18ac->mUnk_0000) && (func_02001af8(p) & func_02001b84(p)) != 0) {
+    Unk02001af4 *p;
+    if (a->mUnk_8e == (u16) (3 - data_020f18ac->mUnk_0000) &&
+        (p = &data_020f1878->mUnk_38, (func_02001af8(p) & func_02001b84(p)) != 0)) {
         if (a->mUnk_5b != 0 && a->mUnk_5a < 250) {
             a->mUnk_5a = a->mUnk_5a + 1;
             if (a->mUnk_5a == 1) {

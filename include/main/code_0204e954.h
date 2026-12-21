@@ -7,7 +7,7 @@
 struct CaptureLine;
 
 Unk02003260A *func_0204e954(MapSnatch *a, s32 b, Vec3 *c, Unk02003260A *d);
-CaptureLine *func_0204ea54();
+CaptureLine *func_0204ea54(MapSnatch *a);
 void func_0204ea7c(MapSnatch *a);
 void func_0204ea98(MapSnatch *a, s32 b, s32 c);
 void func_0204eac0(MapSnatch *a, s32 b, s32 c);

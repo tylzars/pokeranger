@@ -100,7 +100,7 @@ MenuPokemon::MenuPokemon(const Unk020737c8D &a, s32 b, s32 c)
     mUnk_5fbc = 0;
 }
 
-s32 MenuPokemonBase::func_v11(s32 a, s32 b, s32 c) {
+void MenuPokemonBase::func_v11(s32 a, s32 b, s32 c) {
     func_0208e938(&mUnk_50d8, 0, 6, 6, 2, 10, 5);
 }
 

@@ -34,14 +34,15 @@ static inline s32 func_ov002_02108254_inlineB(Unk0205f51cC *p) {
     return 0;
 }
 
-// non-matching: size, frame: sub sp #108 vs #92; the call result of func_02050244 copied to v with three ldr/str vs
-// ldmia/stmia from sp+80 to sp+68; the loop from 1: no ble guard vs cmp r5 #1 ble; 28 bytes smaller
+// non-matching: size, frame: no store of the element address to [sp, #24] vs str r0, [sp, #24] and ldr r0, [sp, #24];
+// b * 104 kept in r4 for the first call vs a second multiply into r6 from [sp, #8]; the loop from 1 reaches the
+// element through r4 and r6 vs movs r6, #104 and adds r3, #85 in the loop; the slot at +0x30: [sp, #64] vs [sp, #68]; 8
+// bytes smaller
 s32 func_ov002_02108254(ModeField *a, s32 b, s32 c, Unk02040018E *d, s32 e, s32 f) {
     s32 i;
     s32 n;
     s32 r;
     s32 k;
-    Vec3 t;
     UnkStruct_02007bc4 *o;
     Unk02017a30 *g;
     r = 0;
@@ -50,8 +51,7 @@ s32 func_ov002_02108254(ModeField *a, s32 b, s32 c, Unk02040018E *d, s32 e, s32 
     if (d->mUnk_1a2b != 0) {
         k = 1;
     }
-    t = func_02050244(d, c);
-    Vec3 v = t;
+    Vec3 v = func_02050244(d, c);
     g = &data_020f18ac->mUnk_60dc[b];
     func_02017bdc(g, &v, func_020501e4(d, c));
     func_0201665c(&data_020f18ac->mUnk_60dc[b]);
@@ -66,10 +66,14 @@ s32 func_ov002_02108254(ModeField *a, s32 b, s32 c, Unk02040018E *d, s32 e, s32 
             }
         }
     }
-    for (i = 1; i < n; i++) {
-        if (data_020f18ac->mUnk_60dc[b].mUnk_24[i].mUnk_31 != 0) {
-            r = 1;
-        }
+    i = 1;
+    if (i < n) {
+        do {
+            if (data_020f18ac->mUnk_60dc[b].mUnk_24[i].mUnk_31 != 0) {
+                r = 1;
+            }
+            i++;
+        } while (i < n);
     }
     if (f != 0) {
         if (((Unk02108254A *) c)->mUnk_0e == 1) {

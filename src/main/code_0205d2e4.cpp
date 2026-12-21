@@ -435,9 +435,8 @@ MapSpecial::~MapSpecial() {
 
 Unk0205dbd4E::~Unk0205dbd4E() {}
 
-// non-matching: size: 4 bytes larger; the three stores at +0x110: movs r2 and str r2, [r0, #84] vs movs r0 and
-// str r0, [r1, #84]; the address at +0xfe: shared with the later loads vs recomputed after the stores; 64 words differ
-// (first +0x8)
+// non-matching: regs, order: the ldrb at +0x136 before the muls and adds at +0x142 to +0x146 vs after them; 6 words
+// differ (first +0x130)
 MapSpecial::MapSpecial(Unk02040018E *a)
     : mUnk_04(0), mUnk_05(0), mUnk_06(0), mUnk_08(a), mUnk_0c(7), mUnk_10(7), mUnk_14(0) {
     s32 i;
@@ -479,8 +478,9 @@ MapSpecial::MapSpecial(Unk02040018E *a)
             } else {
                 mUnk_50[i].mUnk_04 = 1;
             }
-            mUnk_50[i].mUnk_08 = p->mUnk_3c[i].mUnk_05 != 0 ? 1 : d0;
-            mUnk_50[i].mUnk_09 = p->mUnk_3c[i].mUnk_06 != 0 ? 1 : d1;
+            u32 j = i;
+            mUnk_50[j].mUnk_08 = p->mUnk_3c[j].mUnk_05 != 0 ? 1 : d0;
+            mUnk_50[j].mUnk_09 = p->mUnk_3c[j].mUnk_06 != 0 ? 1 : d1;
             func_v18(i);
         }
     } else {
@@ -622,8 +622,8 @@ MapSpecialFgmPoint::MapSpecialFgmPoint(Unk02040018E *a, Unk0205e2d0B *b, s32 c) 
         mUnk_0c[i].mUnk_10 = p->mUnk_0c;
         mUnk_0c[i].mUnk_11 = p->mUnk_0e;
         mUnk_0c[i].mUnk_14 = p->mUnk_04;
-        mUnk_0c[i].mUnk_18 = *(Unk0201c184 *) &p->mUnk_10.mUnk_00;
-        mUnk_0c[i].mUnk_24 = *(Unk0201c184 *) &p->mUnk_10.mUnk_0c;
+        mUnk_0c[i].mUnk_18 = *(Unk0201c184 *) &p->mUnk_10.mUnk_00[0];
+        mUnk_0c[i].mUnk_24 = *(Unk0201c184 *) &p->mUnk_10.mUnk_00[3];
     }
 }
 

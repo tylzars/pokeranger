@@ -61,7 +61,7 @@ Unk020346f0C *MapSnatch::vfunc_10() {
     return (Unk020346f0C *) &mUnk_1924;
 }
 
-CaptureLine *func_0204ea54() {
+CaptureLine *func_0204ea54(MapSnatch *a) {
     return new CaptureLine;
 }
 
@@ -178,5 +178,4 @@ MapSnatch::~MapSnatch() {
         }
     }
     ((Unk020519ccK *) &mUnk_1b4c)->~Unk020519ccK();
-    ((UnkStruct_020b7ac8 *) mUnk_1b38)->UnkStruct_020b7ac8::~UnkStruct_020b7ac8();
 }

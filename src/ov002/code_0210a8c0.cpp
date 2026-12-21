@@ -44,6 +44,8 @@
 #include "main/code_0201cff4.h"
 #include "main/code_02001184.h"
 
+enum Unk0210a8c0C { Unk0210a8c0C_0 };
+
 static inline s32 func_ov002_0210a8c0_inline(Unk020f18b4 *h) {
     s32 r = 0;
     s32 v = h->mUnk_000;
@@ -76,9 +78,17 @@ static inline s32 func_ov002_0210a8c0_inlineB(Unk020f18b4 *h) {
     return r;
 }
 
+static inline s32 func_ov002_0210a8c0_inlineC(Unk020f18b4 *h) {
+    s32 r = func_ov002_0210a8c0_inline(h);
+    if (!r) {
+        r = func_ov002_0210a8c0_inlineB(h);
+    }
+    return r;
+}
+
 #pragma thumb on
-// non-matching: regs, order: the compares and loads at +0x314 to +0x400: r0 vs r1 for the pointer, r1 vs r0 for the
-// index; 22 words differ
+// non-matching: regs: the data_020f18b4 pointer in r0 and the index in r1 vs the pointer in r1 and the index in r0 from
+// +0x314 to +0x400; 18 words differ (first +0x314)
 UnkStruct_0201e8d0B *ModeField::func_v118() {
     s32 e = 0;
     s32 f = 0;
@@ -126,7 +136,7 @@ UnkStruct_0201e8d0B *ModeField::func_v118() {
             l = *OFFSET_PTR(Unk0210a8c0B, data_020f18ac, 0x741c);
             {
                 Unk020f18b4 *h = data_020f18b4;
-                if (!(func_ov002_0210a8c0_inline(h) || func_ov002_0210a8c0_inlineB(h))) {
+                if (!func_ov002_0210a8c0_inlineC(h)) {
                     *OFFSET_PTR(u8, &l, 12) = 1;
                 }
             }
@@ -149,8 +159,8 @@ UnkStruct_0201e8d0B *ModeField::func_v118() {
                 func_v84(mUnk_b980, 0);
             } else {
                 Map *c = mUnk_bfa4[data_020f18ac->mUnk_56e4]->mUnk_1cB;
-                s32 m = *OFFSET_PTR(s32, c, 8);
-                s32 t = func_0204769c(data_020f44bc, m, c);
+                Unk0210a8c0C m = *OFFSET_PTR(Unk0210a8c0C, c, 8);
+                s32 t = func_0204769c(data_020f44bc, (s32) m, c);
                 if (mUnk_00d0 != 0) {
                     s32 u = func_0201c43c((Unk0201c46c *) mUnk_00d0);
                     if (u == 0x270f) {
@@ -201,7 +211,7 @@ UnkStruct_0201e8d0B *ModeField::func_v118() {
         {
             s32 z;
             Unk020f18b4 *h = data_020f18b4;
-            if (!(func_ov002_0210a8c0_inline(h) || func_ov002_0210a8c0_inlineB(h))) {
+            if (!func_ov002_0210a8c0_inlineC(h)) {
                 z = 1;
             } else {
                 z = 0;

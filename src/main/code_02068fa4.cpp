@@ -13,16 +13,15 @@
 
 #pragma thumb off
 
-// non-matching: size: lsleq, strbeq, ldrshne, mulne, asrne and strhne at +0xe8 vs bne, lsl, strb, b, ldrsh,
-// mul, asr and strh at +0xe8; ldr r8, [pc] at +0x114 vs ldr fp, [pc] at +0x114; ldr fp, [pc] at +0x140 holding 0x798
-// vs ldr r0, [pc] at +0x158 inside the loop; r4 and r6 vs r6 and r5 as the loop value and counter; 8 bytes smaller
-// (0x228 vs 0x230); 52 words differ (first +0xcc)
+// non-matching: regs, order: ldr r8, [pc] at +0x11c vs ldr fp, [pc]; ldr fp, [pc] at +0x148 holding 0x798 vs ldr r0,
+// [pc] at +0x158 inside the loop; r6 and r5 vs r5 and r6 as the loop counter and the running value; ldr r9, [r7] and
+// ldr sl, [r7, #4] at +0x19c vs ldr sl, [r7] and ldr r9, [r7, #4]; 32 words differ (first +0x11c)
 void func_02068fa4(Unk02068fa4 *p) {
     Unk02068fa4_B *q = &p->mUnk_3c;
     Unk020b2bfc *r = &data_020f44bc->mUnk_04;
-    s32 i;
     u16 n;
     s32 t;
+    s32 i;
 
     q->mUnk_10 = func_020b2bfc(r) | 1;
     q->mUnk_16 = 0x1000;
@@ -40,10 +39,13 @@ void func_02068fa4(Unk02068fa4 *p) {
     q->mUnk_1a = 30;
     n = p->mUnk_38;
     if (n != 0 && n < 16) {
-        if (q->mUnk_c_0 == 1) {
-            q->mUnk_1a = n * 2;
-        } else {
-            q->mUnk_16 = (q->mUnk_16 * n) >> 4;
+        switch (q->mUnk_c_0) {
+            case 1:
+                q->mUnk_1a = n * 2;
+                break;
+            default:
+                q->mUnk_16 = (q->mUnk_16 * n) >> 4;
+                break;
         }
     }
     func_020691d4(p);
@@ -55,12 +57,12 @@ void func_02068fa4(Unk02068fa4 *p) {
                 if (t >= q->mUnk_1c) {
                     e->mUnk_44 &= ~1;
                 } else {
+                    e->mUnk_44 |= 1;
                     s32 a = q->mUnk_00;
                     s32 b = q->mUnk_04;
                     s32 k = (q->mUnk_12 >> 4) * 2;
                     s32 c = data_020df688[k + 1];
                     s32 d = data_020df688[k];
-                    e->mUnk_44 |= 1;
                     e->mUnk_00 = a + ((((s64) c * t) + 0x800) >> 12);
                     e->mUnk_04 = b;
                     e->mUnk_08 = q->mUnk_08 + ((((s64) d * t) + 0x800) >> 12);
@@ -121,12 +123,8 @@ void func_02069260(Unk02068fa4_F *p) {
     }
 }
 
-// non-matching: frame, regs, order: ldr r0, [r9] and str r0, [r9] at +0x18 and +0x20 vs add r0, r0, #1 and str r0,
-// [sl, #60]; the six ldr and sub at +0x24 to +0x50 in another order and registers (r1, r2, r4, r5 vs r3, r4, r2, r6);
-// no mov r8, r9 at +0xec vs mov r8, r9; ldr r4, [pc] at +0xf8 vs ldr fp, [pc]; ldr fp, [pc] at +0x110 holding 0x798
-// vs ldr r0, [pc] at +0x12c inside the loop; 70 words differ (first +0x18)
 void func_020693b8(Unk02068fa4_H *p) {
-    Unk02068fa4_G *q = (Unk02068fa4_G *) &p->mUnk_3c;
+    Unk02068fa4_G *q;
     Unk02068fa4_G *q2;
     MtxFx33 m;
     Vec3 v24;
@@ -138,13 +136,15 @@ void func_020693b8(Unk02068fa4_H *p) {
     s32 w;
     s32 i;
 
-    if (p->mUnk_3c < 70) {
-        p->mUnk_3c++;
+    u32 c = p->mUnk_3c;
+    if (c < 70) {
+        p->mUnk_3c = c + 1;
     }
+    q = (Unk02068fa4_G *) &p->mUnk_3c;
     y = q->mUnk_2c.y - q->mUnk_14.y;
     z = q->mUnk_2c.z - q->mUnk_14.z;
-    x = q->mUnk_2c.x - q->mUnk_14.x;
     w = -y;
+    x = q->mUnk_2c.x - q->mUnk_14.x;
     v24.y = w;
     v24.z = z;
     v24.x = x;
@@ -163,7 +163,7 @@ void func_020693b8(Unk02068fa4_H *p) {
     MTX_MultVec33(&v30, &m, &v30);
     VEC_Add(&v30, &q->mUnk_14, &v30);
     func_0206ec18(&p->mUnk_130, &v30);
-    q2 = q;
+    q2 = (Unk02068fa4_G *) &p->mUnk_3c;
     if (q2->mUnk_74 != 0 && data_020f44bc->mUnk_6f2c != 0) {
         for (i = 0; i < 4; i++) {
             Unk0206549c *e = func_0206549c(&data_020f44bc->mUnk_6f2c->mUnk_798, q2->mUnk_78[i]);

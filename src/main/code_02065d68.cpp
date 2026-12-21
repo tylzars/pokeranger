@@ -10,8 +10,6 @@
 
 #pragma thumb off
 
-// non-matching: frame, regs, order: ldr r5, [sp, #48] at +0x8 vs ldr r2, [sp, #40] at +0x30 and ldr r1, [sp, #40] at
-// +0x58; str r0, [sp] at +0x60 vs mov fp, r0; sub sp #12 vs #4; 28 words differ (first +0x4)
 void func_02065d68(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e) {
     u32 i = 0;
     for (; i < 8; i++, b >>= 1) {
@@ -20,7 +18,7 @@ void func_02065d68(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e) {
                 s32 t;
                 func_02066540(i);
                 t = func_02065ef8(a, i);
-                a->mUnk_00[i] = e;
+                a->mUnk_00[i] = *(s32 *) &e;
                 func_02066744(i, 0);
                 func_02066714(i, 2);
                 func_020666e4(i, t);
@@ -34,15 +32,16 @@ void func_02065d68(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e) {
     }
 }
 
-// non-matching: frame, regs, order: the argument at sp+0x30 is loaded into r5 at entry, where the argument at sp+0x28
-// is in r5; the argument at sp+0x30 is reloaded before each use
+// non-matching: regs, sched: ldr r1, [sp, #40] at +0x88 vs ldr r5, [sp, #40] at +0x8; mov r5, #1 and mov r4, #36 at
+// +0x20 vs mov r4, #1 and mov r1, #36 at +0x88; mov r1, r5 vs mov r1, r4 at +0x64 and +0x70; 18 words differ (first
+// +0x8)
 void func_02065e30(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     u32 i = 0;
     for (; i < 8; i++, b >>= 1) {
         if ((b & 1) != 0) {
-            if (func_02065b34(a, i, g) != 0) {
+            if (func_02065b34(a, i, *(s32 *) &g) != 0) {
                 s32 t = func_02065ef8(a, i);
-                a->mUnk_00[i] = g;
+                a->mUnk_00[i] = *(s32 *) &g;
                 func_02066744(i, 1);
                 func_02066714(i, 1);
                 func_020666e4(i, t);

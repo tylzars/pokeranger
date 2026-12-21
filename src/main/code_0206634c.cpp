@@ -37,10 +37,8 @@ void func_0206634c(s32 a, s32 b) {
     }
 }
 
-// non-matching: regs, order: table entry for case 3 at +0x2c: b 0x5c vs b 0x48; rsb at +0x84: r2 vs r0; add at +0x88 vs
-// mla at +0x88; 6 words differ (first +0x2c)
 void func_02066480(s32 a, s32 b) {
-    vu32 *r = (vu32 *) 0x04000038;
+    vu32 *r = &reg_G2_BG3X;
     Unk020c1404 v;
     s32 x;
     switch (a) {
@@ -48,24 +46,23 @@ void func_02066480(s32 a, s32 b) {
         case 1:
             return;
         case 2:
-            r = (vu32 *) 0x04000028;
+            r = &reg_G2_BG2X;
             break;
         case 3:
+            r = &reg_G2_BG3X;
             break;
         case 4:
         case 5:
             return;
         case 6:
-            r = (vu32 *) 0x04001028;
+            r = &reg_G2S_DB_BG2X;
             break;
         case 7:
-            r = (vu32 *) 0x04001038;
+            r = &reg_G2S_DB_BG3X;
             break;
     }
     v = ((Unk020c1404 *) data_020f44cc)[a];
-    x = -(v.mUnk_00[0] << 7);
-    x = x + v.mUnk_00[1] * -96;
-    x = x + (((s32 *) data_020f44cc->mUnk_40.mUnk_00)[a] << 12);
+    x = v.mUnk_00[0] * -128 + v.mUnk_00[1] * -96 + (((s32 *) data_020f44cc->mUnk_40.mUnk_00)[a] << 12);
     *r = (x >> 4) + (b << 7);
 }
 

@@ -43,9 +43,9 @@ static inline s32 func_0201c21c_inline(u32 a) {
     return 0;
 }
 
-// non-matching: size, regs: the length f in sl and the later loop counter in r5 vs r5 and sl (+0x8d4); the counts in
+// non-matching: size, frame: the length n in sl and the later loop counter in r5 vs r5 and sl (+0x8d4); the counts in
 // the two element-copy sections in r6/fp/sl/r9 vs fp/r6/sl/r4 (+0xc30); the first section's count in a register vs
-// sp+4; size 0xfe4 vs 0xfe0; 247 words differ (first +0x8d4)
+// sp+4; size 0xfe4 vs 0xfe0; 233 words differ (first +0x8d4)
 Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     : MapData(a->mUnk_00), mUnk_036c(0, 127), mUnk_0374(this), mUnk_1920(0), mUnk_1924(0), mUnk_1928(0), mUnk_192c(0),
       mUnk_1930(0), mUnk_1934(0), mUnk_1938(0), mUnk_193c(0), mUnk_1940(0), mUnk_1944(0),
@@ -54,6 +54,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
       mUnk_1a2d(0), mUnk_1a2e(0), mUnk_1a2f(0), mUnk_1a30(0), mUnk_1a31(0), mUnk_1a32(1), mUnk_1a33(0), mUnk_1a3c(0),
       mUnk_1a64(a->mUnk_08), mUnk_1a6c(0), mUnk_1a70(0), mUnk_1a74(0), mUnk_1a78(0) {
     s32 f;
+    s32 n;
     s32 g;
     s32 j;
     Unk020519ccI *p;
@@ -260,10 +261,10 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     } else {
         mUnk_0364 = 0;
     }
-    f = mUnk_0360;
-    if (f > 0) {
-        mUnk_1a34 = (u8 *) func_020b20e8(f);
-        for (j = 0; j < f; j++) {
+    n = mUnk_0360;
+    if (n > 0) {
+        mUnk_1a34 = (u8 *) func_020b20e8(n);
+        for (j = 0; j < n; j++) {
             mUnk_1a34[j] = 1;
         }
     } else {
@@ -273,7 +274,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         if (mUnk_04 == 45) {
             mUnk_1a34[1] = 0;
         }
-        for (j = 0; j < f; j++) {
+        for (j = 0; j < n; j++) {
             Unk020519ccM *m = func_020568dc(j);
             if (m != 0) {
                 if (m->mUnk_08 == 100) {

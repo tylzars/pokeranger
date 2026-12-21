@@ -757,13 +757,15 @@ void func_0203306c(UnkStruct_020346f0 *a, Vec3 *b) {
             func_02041724(a, 0);
             a->mUnk_61c = 20;
             a->mUnk_718 = 0;
-            a->mUnk_56c = func_02042244(a, 0);
+            Unk0204204cA t = func_02042244(a, 0);
+            a->mUnk_56c = t;
             func_0206eb08(&a->mUnk_56c, a->mUnk_714);
             a->mUnk_61a = 1;
             break;
         case 1:
             if (a->mUnk_61c == 0) {
-                a->mUnk_56c = func_02042244(a, 1);
+                Unk0204204cA t = func_02042244(a, 1);
+                a->mUnk_56c = t;
                 func_0206eb08(&a->mUnk_56c, a->mUnk_714);
                 a->mUnk_61c = a->mUnk_710;
                 a->mUnk_61a = 2;
@@ -791,7 +793,8 @@ void func_0203306c(UnkStruct_020346f0 *a, Vec3 *b) {
                 }
             } else {
                 func_0203e94c(a);
-                a->mUnk_56c = func_02042244(a, 2);
+                Unk0204204cA t = func_02042244(a, 2);
+                a->mUnk_56c = t;
                 func_0206eb08(&a->mUnk_56c, a->mUnk_714);
                 a->mUnk_61c = 20;
                 a->mUnk_61a = 3;

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020519cc.h"
+#include "main/code_020b7ac8.h"
 
 struct Unk020346f0C;
 class UnkStruct_02028da8;
@@ -194,7 +195,7 @@ public:
     /* 1b32 */ u16 mUnk_1b32;
     /* 1b34 */ u16 mUnk_1b34;
     /* 1b36 */ u8 pad_1b36[0x2];
-    /* 1b38 */ u8 mUnk_1b38[0x10];
+    /* 1b38 */ UnkStruct_020b7ac8 mUnk_1b38;
     /* 1b48 */ UnkStruct_02028da8 *mUnk_1b48;
     /* 1b4c */ s32 mUnk_1b4c;
     /* 1b50 */ s32 mUnk_1b50;

@@ -45,7 +45,7 @@ static inline s16 func_020bfaf0_inline(Unk020c07bcB *p, u32 n) {
     return d;
 }
 
-// non-matching: size, frame: sub sp #108 vs #124; 0x10 bytes smaller; 271 words differ (first +0x20)
+// non-matching: size, frame: sub sp #108 vs #124; 0x8 bytes smaller; 271 words differ (first +0x20)
 void func_020bfaf0(LoadCommand *a) {
     NNSSndStrmPlayer *b;
     u32 n;
@@ -69,7 +69,7 @@ void func_020bfaf0(LoadCommand *a) {
 
     b = a->mPlayer;
     if (b->mUnk_10c_5) {
-        if (b->mFinishCounter > 0) {
+        if (b->mFinishCounter != 0 && b->mFinishCounter > 0) {
             b->mFinishCounter--;
         }
     }

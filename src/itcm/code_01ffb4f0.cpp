@@ -180,8 +180,6 @@ extern "C" void func_01ffb8b4(MapBg *a) {
     }
 }
 
-// non-matching: size, frame: mov at +0xc: r7 vs r5; mov at +0x30: r6 vs r7; ldr at +0x2c: r7 vs r5; the add at +0xa8:
-// sp+88 vs sp+100; the add at +0x100: sp+280 vs sp+124; 4 bytes larger
 extern "C" s32 func_01ffbab0(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
     Unk02058450E *a = (Unk02058450E *) p;
     Vec3 e = *b;
@@ -190,16 +188,18 @@ extern "C" s32 func_01ffbab0(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
     Vec3 m;
     Vec3 o;
     Vec3 q;
+    s32 r;
     s32 h;
     s32 g;
     s32 i;
     s32 j;
     s32 k;
     f = *c;
+    r = f.y;
     g = 0;
     if (func_020587ec(a) != 0) {
-        h = 0;
         k = 0;
+        h = 0;
         while (func_01ffc51c(a, &e, &f) != 0) {
             g = 1;
             if (h > 20) {
@@ -217,8 +217,7 @@ extern "C" s32 func_01ffbab0(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
             }
             Vec3 p4 = a->mUnk_18;
             e = p4;
-            Vec3 p5;
-            p5 = func_01ffc46c(a);
+            Unk01ffc46cA p5 = func_01ffc46c(a);
             l = p5;
             Vec3 p6 = a->mUnk_30;
             m = p6;
@@ -246,14 +245,14 @@ extern "C" s32 func_01ffbab0(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
             }
             Vec3 p11;
             Vec3 p12;
-            Vec3 p13;
             Vec3 p14;
-            Vec3 p15;
-            Vec3 p16;
-            Vec3 p17;
+            Vec3 p13;
             Vec3 p18;
-            p11 = f;
+            Vec3 p17;
+            Vec3 p16;
+            Vec3 p15;
             p12 = e;
+            p11 = f;
             q = *func_020b141c(&p11, &p12);
             func_020b132c(&o);
             p13 = o;
@@ -272,7 +271,7 @@ extern "C" s32 func_01ffbab0(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
         }
         func_020587e8(a);
     }
-    f.y = c->y;
+    f.y = r;
     *d = f;
     return g;
 }
@@ -316,7 +315,7 @@ extern "C" s32 func_01ffbe68(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
             }
             Vec3 p4 = a->mUnk_18;
             e = p4;
-            Vec3 p5;
+            Unk01ffc46cA p5;
             p5 = func_01ffc46c(a);
             l = p5;
             Vec3 p6 = a->mUnk_30;
@@ -384,36 +383,35 @@ extern "C" s32 func_01ffbe68(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
     return g;
 }
 
+static inline Unk02003260C *func_01ffc280_inline2(MapMgr *q, Vec3 *b) {
+    for (s32 i = 0; i < 4; i++) {
+        if (q->mUnk_6f1c[i] != 0 && q->mUnk_6f1c[i]->vfunc_34(b) != 0) {
+            return q->mUnk_6f1c[i];
+        }
+    }
+    return 0;
+}
+
 static inline Vec3 func_01ffc280_inline(Unk02003260C *a) {
     return a->mUnk_19ec;
 }
 
-// non-matching: size, frame: sub sp #56 vs #64; the Vec3 copy at +0x98: sp+44 vs sp+36; the array stores at +0xf0:
-// sp+28 vs sp+48
+// non-matching: frame, regs, order: mov r5, r0 at +0x8 vs mov r4, r0; the Vec3 copy at +0x90: sp+52 vs sp+36; the array
+// stores at +0xf0: sp+36 vs sp+48; loop counter r6 vs r5; 53 words differ (first +0x8)
 extern "C" s32 func_01ffc280(Unk02058450E *a, Vec3 *b, s32 c) {
-    s32 i;
     s32 j[2];
     s32 k[2];
-    Unk02058450D l;
     s32 n[4];
     Vec3 m;
     s32 o;
     if (a->mUnk_44 == 0) {
-        MapMgr *q = data_020f44bc;
-        for (i = 0; i < 4; i++) {
-            if (q->mUnk_6f1c[i] != 0 && q->mUnk_6f1c[i]->vfunc_34(b) != 0) {
-                a->mUnk_44 = q->mUnk_6f1c[i];
-                break;
-            }
-        }
-        if (i == 4) {
-            a->mUnk_44 = 0;
-        }
+        a->mUnk_44 = func_01ffc280_inline2(data_020f44bc, b);
     }
     if (a->mUnk_44 == 0) {
         return 0;
     }
-    m = func_01ffc280_inline(a->mUnk_44);
+    Unk02003260C *s = a->mUnk_44;
+    m = func_01ffc280_inline(s);
     j[0] = b->x - m.x;
     j[1] = b->z - m.z;
     o = c + 0x800;
@@ -423,7 +421,7 @@ extern "C" s32 func_01ffc280(Unk02058450E *a, Vec3 *b, s32 c) {
     n[3] = (j[1] + o) >> 12;
     k[0] = j[0] >> 12;
     k[1] = j[1] >> 12;
-    Unk02058450M *r = a->mUnk_44->mUnk_354;
+    Unk02058450M *r = s->mUnk_354;
     s32 t = 0;
     if (r != 0) {
         if (k[0] < 0) {
@@ -444,7 +442,7 @@ extern "C" s32 func_01ffc280(Unk02058450E *a, Vec3 *b, s32 c) {
     if (t != 0) {
         return 0;
     }
-    l = func_020586a8(a, k[0], k[1]);
+    Unk02058450D l = func_020586a8(a, k[0], k[1]);
     if (l.mUnk_00 != 0 || l.mUnk_04 != 0) {
         return 0;
     }
@@ -456,7 +454,7 @@ extern "C" s32 func_01ffc280(Unk02058450E *a, Vec3 *b, s32 c) {
     return 1;
 }
 
-extern "C" Vec3 func_01ffc46c(void *p) {
+extern "C" Unk01ffc46cA func_01ffc46c(void *p) {
     Unk02058450E *b = (Unk02058450E *) p;
     Vec3 v;
     s32 m;
@@ -471,5 +469,5 @@ extern "C" Vec3 func_01ffc46c(void *p) {
         v.y = MUL_FIXED12_ROUNDED(v.y, k);
         v.z = MUL_FIXED12_ROUNDED(v.z, k);
     }
-    return v;
+    return (Unk01ffc46cA &) v;
 }

@@ -29,8 +29,8 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: 12 bytes smaller, the address of mUnk_28 is held in r0 not r2 and the add of 40 comes
-// before the subtract of 1; later registers differ
+// non-matching: frame, order: the add of the source base at +0x58c: sp #12 and offsets #52 to #58 vs sp #60 and offsets
+// #4 to #10; the base of the four halfword loads of the copy of d.mUnk_30 vs the address of d.mUnk_30
 s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
     Vec3 v;
     Unk02003260D d;
@@ -68,14 +68,16 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
             a->mUnk_34[++a->mUnk_28] = func_02003810(data_020f1884, (s32) o);
             break;
         }
-        case 3:
-            a->mUnk_34[++a->mUnk_28] =
-                *(u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60c4);
+        case 3: {
+            s32 t = *(u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60c4);
+            a->mUnk_34[++a->mUnk_28] = t;
             break;
+        }
         case 4: {
             s32 v = *(u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60c4);
+            s32 x = a->mUnk_34[a->mUnk_28--];
             Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mUnk_160];
-            r->mUnk_9d8 = a->mUnk_34[a->mUnk_28--];
+            r->mUnk_9d8 = x;
             func_02019550(r);
             func_02019520(r);
             func_02070878(data_020f4724,
@@ -126,8 +128,8 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
         case 11: {
             s32 x = a->mUnk_34[a->mUnk_28--];
             v = *func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0)->vfunc_130();
-            Unk0209cfd4B *s = (Unk0209cfd4B *) data_020f18b8;
             s32 y = a->mUnk_34[a->mUnk_28--];
+            Unk0209cfd4B *s = (Unk0209cfd4B *) data_020f18b8;
             s->mUnk_2c = x;
             s->mUnk_34.x = v.x;
             s->mUnk_34.y = v.y;
@@ -187,10 +189,11 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         }
-        case 18:
-            a->mUnk_34[++a->mUnk_28] =
-                *(u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60c6);
+        case 18: {
+            s32 t = *(u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60c6);
+            a->mUnk_34[++a->mUnk_28] = t;
             break;
+        }
         case 19: {
             s32 x = a->mUnk_28--;
             Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mUnk_160];
@@ -200,10 +203,11 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         }
-        case 20:
-            a->mUnk_34[++a->mUnk_28] =
-                *(s32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60c0);
+        case 20: {
+            s32 t = *(s32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + 0x60c0);
+            a->mUnk_34[++a->mUnk_28] = t;
             break;
+        }
         case 21:
             a->mUnk_34[++a->mUnk_28] = func_0201979c(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mUnk_160]);
             break;

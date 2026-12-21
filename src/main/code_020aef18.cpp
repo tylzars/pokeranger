@@ -164,62 +164,67 @@ u32 func_020af418(Unk020a9b4cA *a, u32 b) {
     return 0x3fffffff;
 }
 
-// non-matching: frame, regs, order: sub sp #28 vs #36; the vector zero stores at sp+16, sp+20, sp+24 vs sp+12,
-// sp+16, sp+20; no store of the address of the word at +8 and no store of zero at sp+24 and sp+28 vs str at sp+24
-// and sp+28; 44 words differ (first +0x0)
-void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c) {
+struct Unk020aef18F {
     Unk020a9b4cA e;
     u32 *f;
     u32 g;
+};
+
+void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c) {
+    Unk020aef18F z;
     u32 h;
-    u32 i;
     u32 j;
     Unk020a9b4cB **k;
     Unk020a9b4cB **l;
     Unk020a9b4cB **d;
-    u8 m[4];
+    u32 i;
+    u8 m0;
+    u8 m1;
+    u8 m2;
+    u8 m3;
     Unk020a9b4cG t;
-    e.mUnk_00 = 0;
-    e.mUnk_04 = 0;
-    e.mUnk_08 = 0;
-    f = &a->mUnk_08;
-    g = 0;
+    z.e.mUnk_00 = 0;
+    z.e.mUnk_04 = 0;
+    z.e.mUnk_08 = 0;
+    z.f = &a->mUnk_08;
+    z.g = 0;
     h = func_020af418(a, a->mUnk_04 + b - a->mUnk_08);
-    t = *(Unk020a9b4cG *) func_020d93b4(&m[0], 1);
-    func_020af51c(&e, h, t);
-    g = a->mUnk_04;
-    func_020d93b4(&m[1], 1);
-    d = e.mUnk_00 + g + e.mUnk_04;
-    for (i = b; i != 0; i--) {
+    t = *(Unk020a9b4cG *) func_020d93b4(&m0, 1);
+    func_020af51c(&z.e, h, t);
+    z.g = a->mUnk_04;
+    func_020d93b4(&m1, 1);
+    i = b;
+    d = z.e.mUnk_00 + z.g + z.e.mUnk_04;
+    for (; i != 0; i--) {
         *d++ = *c;
     }
-    e.mUnk_04 += b;
+    z.e.mUnk_04 += b;
     k = a->mUnk_00;
     l = k + a->mUnk_04;
-    func_020d93b4(&m[2], 1);
+    func_020d93b4(&m2, 1);
     j = l - k;
-    g -= j;
-    func_020d3440(e.mUnk_00 + g, k, j * 4);
-    e.mUnk_04 += j;
-    func_020d93b4(&m[3], 1);
+    z.g -= j;
+    func_020d3440(z.e.mUnk_00 + z.g, k, j * 4);
+    z.e.mUnk_04 += j;
+    func_020d93b4(&m3, 1);
     a->mUnk_04 = 0;
     {
-        u32 *q = &e.mUnk_08;
+        u32 *q = &z.e.mUnk_08;
         u32 n = a->mUnk_08;
         a->mUnk_08 = *q;
         *q = n;
     }
     {
         Unk020a9b4cB **n = a->mUnk_00;
-        a->mUnk_00 = e.mUnk_00;
-        e.mUnk_00 = n;
+        a->mUnk_00 = z.e.mUnk_00;
+        z.e.mUnk_00 = n;
     }
     {
         u32 n = a->mUnk_04;
-        a->mUnk_04 = e.mUnk_04;
-        e.mUnk_04 = n;
+        a->mUnk_04 = z.e.mUnk_04;
+        z.e.mUnk_04 = n;
     }
-    func_020af4e4(&e);
+    func_020af4e4(&z.e);
 }
 
 Unk020a9b4cA *func_020af304(Unk020a9b4cA *a) {
@@ -342,10 +347,10 @@ void func_020af0d0(Unk020aef18B *a) {
     q->mUnk_b2[0] = a->mUnk_5c.x;
     q->mUnk_b2[1] = f;
     q->mUnk_b2[2] = c;
-    func_02029f10(a, data_020f1878->mUnk_54.mUnk_02, data_020f1878->mUnk_54.mUnk_04);
+    func_02029f10(&a->mUnk_00, data_020f1878->mUnk_54.mUnk_02, data_020f1878->mUnk_54.mUnk_04);
     d = (func_02001af8(&data_020f1878->mUnk_54) & 0x4000) != 0 ? 1 : 0;
-    func_0202a148(a, d);
-    func_02029f5c(a, a->mUnk_5c.z == 2 ? 1 : 0);
+    func_0202a148(&a->mUnk_00, d);
+    func_02029f5c(&a->mUnk_00, a->mUnk_5c.z == 2 ? 1 : 0);
 }
 
 static inline Unk020aef18D func_020aed20_inline(Unk020a9b4cA *a) {
@@ -380,31 +385,31 @@ void func_020aef80(Unk020aef18B *a, s32 b) {
     a->mUnk_ac.mUnk_00 = a->mUnk_a0.mUnk_00;
     switch (b) {
         case 0:
-            func_020ad118(a, &a->mUnk_a0);
+            func_020ad118(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 1:
-            func_020ac3ac(a, &a->mUnk_a0);
+            func_020ac3ac(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 10:
-            func_020ab8ac(a, &a->mUnk_a0);
+            func_020ab8ac(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 11:
-            func_020a9b4c(a, &a->mUnk_a0);
+            func_020a9b4c(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 21:
-            func_020a9a04(a, &a->mUnk_a0);
+            func_020a9a04(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 22:
-            func_020a98b0(a, &a->mUnk_a0);
+            func_020a98b0(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 23:
-            func_020a97cc(a, &a->mUnk_a0);
+            func_020a97cc(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 24:
-            func_020a9620(a, &a->mUnk_a0);
+            func_020a9620(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 25:
-            func_020a9470(a, &a->mUnk_a0);
+            func_020a9470(&a->mUnk_00, &a->mUnk_a0);
             break;
     }
 }

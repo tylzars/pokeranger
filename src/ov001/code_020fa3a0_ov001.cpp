@@ -211,6 +211,35 @@ inline State1::~State1() {}
 
 inline State0::~State0() {}
 
+struct Unk020fa684B {
+    UnkStruct_020fb6cc *mUnk_00;
+};
+
+struct Unk020fa684A {
+    Unk020fa684A(UnkStruct_020fb6cc *a) : mUnk_00(a) {}
+    ~Unk020fa684A() {
+        delete mUnk_00;
+    }
+    Unk020fa684B func_ov001_020fa684_inline3() {
+        UnkStruct_020fb6cc *p = mUnk_00;
+        mUnk_00 = 0;
+        Unk020fa684B r;
+        r.mUnk_00 = p;
+        return r;
+    }
+
+    UnkStruct_020fb6cc *mUnk_00;
+};
+
+static inline void func_ov001_020fa684_inline2(ModeWarning *t, Unk020fa684B a) {
+    UnkStruct_020fb6cc *b = a.mUnk_00;
+    UnkStruct_020fb6cc *o = t->mUnk_34;
+    if (o != a.mUnk_00) {
+        delete o;
+        t->mUnk_34 = b;
+    }
+}
+
 static inline void func_ov001_020fa684_inline(Unk020fab80 *a, s32 n) {
     a->mUnk_00 = 0;
     a->mUnk_04 = 0;
@@ -218,12 +247,10 @@ static inline void func_ov001_020fa684_inline(Unk020fab80 *a, s32 n) {
     func_ov001_020fab80(a, n);
 }
 
-// non-matching: size, frame: 0x2d4 bytes vs 0x2f0; sub sp #256 vs #268; zero stores to the three-word locals before
-// vs after the add forming their address (+0xd2 on); no pointer words vs three at sp+0; first call to func_0201ef40
-// without vs with r0 setup (adds r0, r5, #0; adds r0, #8); halfword or at +0x6c in r1/r2 vs r2/r1
+// non-matching: frame, order: movs r0, #0 and three str r0 before the add forming the address vs add r0 first and three
+// str r2 after movs r2, #0 at +0xec, +0x14c and +0x1ac; 9 words differ (first +0xec)
 ModeWarning::ModeWarning() {
     State0 *p;
-    UnkStruct_020fb6cc *q;
     Unk020fab80 g1;
     Unk020fab80 g2;
     Unk020fab80 g3;
@@ -233,7 +260,7 @@ ModeWarning::ModeWarning() {
     mUnk_34 = 0;
     p = new State0;
     mUnk_38 = p;
-    reg_GX_POWCNT |= 0x8000;
+    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     func_0201ef40(OFFSET_PTR(Unk0201f034, this, 8));
     func_0201f074((Unk0201f034 *) &mUnk_00, 4);
     func_0201f0b4((Unk0201f034 *) &mUnk_00, 3);
@@ -276,10 +303,9 @@ ModeWarning::ModeWarning() {
     func_0201e590(&data_020f18c8->mUnk_08, 2);
     func_0201e584(&data_020f18c8->mUnk_08, 6);
     func_0201e54c(&data_020f18c8->mUnk_08, 4);
-    q = new UnkStruct_020fb6cc;
-    if (mUnk_34 != q) {
-        delete mUnk_34;
-        mUnk_34 = q;
+    {
+        Unk020fa684A m(new UnkStruct_020fb6cc);
+        func_ov001_020fa684_inline2(this, m.func_ov001_020fa684_inline3());
     }
     func_020202dc(data_020f18c8, 30);
     func_02020294(data_020f18c8, 30);

@@ -124,8 +124,6 @@ s32 MenuFileSelect::func_v9(s32 a, s32 b) {
     return -1;
 }
 
-// non-matching: regs, order: lsls by 24 and asrs by 22 at +0x5c vs lsls by 2; the reload of the pointer and the adds
-// #28 before the strb at +0x8a vs after; 19 words differ (first +0x5c)
 void MenuFileSelect::func_ov000_020fac28(s32 a, s32 b) {
     Unk020fa3a0B *p = data_ov000_02101104[mUnk_700a];
     u16 c;
@@ -145,7 +143,7 @@ void MenuFileSelect::func_ov000_020fac28(s32 a, s32 b) {
         d = c / 60;
         e = c % 60;
     }
-    q = &mUnk_184c[(s8) a];
+    q = (ModeTitleMsgWindow **) ((u8 *) mUnk_184c + a * 4);
     r = *q;
     if (r != 0) {
         n = a * 12;
@@ -158,8 +156,9 @@ void MenuFileSelect::func_ov000_020fac28(s32 a, s32 b) {
             f = &(*q)->mUnk_1c;
             f->mUnk_00 = 0;
             f->mUnk_04 = 2;
-            r->mUnk_57 = 1;
-            r->mUnk_58 = 1;
+            ModeTitleMsgWindow *m = *q;
+            m->mUnk_57 = 1;
+            m->mUnk_58 = 1;
         } else {
             r->mUnk_57 = 1;
             r->mUnk_58 = 0;

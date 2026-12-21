@@ -3,8 +3,8 @@
 
 #pragma thumb off
 
-// non-matching: sched: ldr ip, [r0, #8] and ldr r3, [r0, #12] at +0xac and +0xb4 vs ldr r3 and ldr ip; orr with ip lsl
-// #4 and r3 lsl #6 at +0xb8 and +0xbc vs r3 lsl #4 and ip lsl #6; 4 words differ (first +0xac)
+// non-matching: sched: orr r2, r4, r2 at +0xbc and orr r0, r2, ip, lsl #6 at +0xc4 vs orr r2, r2, ip, lsl #6 and
+// orr r0, r4, r2; 2 words differ (first +0xbc)
 void func_02007230(Unk02007230 *a, Unk02007230 *b, u32 c) {
     if (b->mUnk_00 != 0) {
         u32 d = a->mUnk_18 = b->mUnk_18;

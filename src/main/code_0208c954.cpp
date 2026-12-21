@@ -47,16 +47,12 @@
 MenuMiniMapFirst::MenuMiniMapFirst(s32 *a)
     : MenuBase(*(Unk020737c8D *) a), mUnk_0844(0), mUnk_0848(0), mUnk_0870(0, 2), mUnk_08e0(-1), mUnk_08e4(0) {}
 
-// non-matching: regs, order: the adds, adds, strh at +0x1e: r4 vs r1; lsls and lsrs at +0x24 vs adds r1, r5, #0; movs
-// at +0x86: r1 vs r5; adds r3, r1, #0 at +0x88 vs ldr r1, [pc] before adds r3, r5, #0; ldr r4, [r5, #0] at +0x8c vs ldr
-// r4, [r1, #0]; adds and cmp at +0xc0: r1 vs r5
 void func_0208c9d4(MenuBase *a, s32 b) {
     s32 n = data_020f18ac->mUnk_60dc[0].mUnk_20;
     s32 i;
     u16 c;
     Unk02017a30 *d;
     switch (b) {
-        Unk020f18ac **g = &data_020f18ac;
         case 0:
             a->mUnk_0040 = 0;
             for (i = 0; i < n; i++) {
@@ -66,7 +62,7 @@ void func_0208c9d4(MenuBase *a, s32 b) {
                 c = *(const u16 *) &a->mUnk_0040;
                 a->mUnk_0040 = c + 1;
                 if (a->mUnk_0040 > n) {
-                    a->mUnk_0040 = b;
+                    a->mUnk_0040 = 0;
                 }
             }
 
@@ -77,8 +73,8 @@ void func_0208c9d4(MenuBase *a, s32 b) {
             if (a->mUnk_0040 >= n) {
                 a->mUnk_0040 = 0;
             }
-            for (b = 0; b < n; b++) {
-                d = (Unk02017a30 *) (&(*g)->mUnk_60dc[0]);
+            for (i = 0; i < n; i++) {
+                d = (Unk02017a30 *) (&data_020f18ac->mUnk_60dc[0]);
                 if (d->mUnk_24[a->mUnk_0040].mUnk_00 == 1) {
                     return;
                 }

@@ -5,8 +5,12 @@ u32 OS_RestoreInterrupts(u32 state);
 
 extern Unk020c7530 *data_020f6be8[];
 
-// non-matching: regs: the pointers loaded at +0xe8 and +0x128 are in r1 and ip, not r2 and r1; 22 words from +0xe8 to
-// +0x184 use other registers
+static inline Unk020c7530N *func_020c7530_inline(Unk020c7530E *e) {
+    return e->mUnk_04;
+}
+
+// non-matching: regs: the ldr and cmp at +0x108 and +0x10c: r1 vs ip; at +0x114, +0x118 and +0x120: r7 vs r1; at
+// +0x128, +0x12c, +0x134, +0x154, +0x160, +0x184 and +0x188: ip vs r1
 s32 func_020c7530(s32 a, s32 b) {
     s32 total = 0;
     s32 x = 0;
@@ -68,7 +72,7 @@ s32 func_020c7530(s32 a, s32 b) {
         }
         n = m;
     }
-    n = e->mUnk_04;
+    n = func_020c7530_inline(e);
     if (n != 0 && n->prev != 0) {
         goto done;
     }

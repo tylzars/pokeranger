@@ -449,9 +449,7 @@ s32 MenuPokemonTap::func_v26() {
     return mUnk_5fd8;
 }
 
-// non-matching: regs: the three parameters are not used; the stores at +0x20 and +0x24 use r2 and r1 where r1 and r0
-// are used (2 words)
-s32 MenuPokemonTap::func_v11(s32 a, s32 b, s32 c) {
+void MenuPokemonTap::func_v11(s32 a, s32 b, s32 c) {
     func_0208e938(&mUnk_50d8, 0, 6, 6, 2, 10, 5);
     mUnk_5fe4 = 0;
 }

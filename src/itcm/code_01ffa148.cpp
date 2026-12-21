@@ -33,13 +33,11 @@
 
 #pragma thumb off
 
-// non-matching: regs: the three loads at +0x50, +0x58, +0x5c: r5, r4, r3 vs r4, r3, r2; the load at +0x60: r2 vs r0;
-// the add and stores at +0x68..+0x74 in r0, r2 vs r2, r0 order; the loop registers: r7, r8 vs r8, r7 for the counter
-// and the negated value
 extern "C" void func_01ffb280(UnkStruct_020346f0 *a) {
     Vec3 *p;
     s32 x, z, h;
     s32 c, d, e, f, b, g;
+    s32 i;
 
     if (a->mUnk_637 != 0 || a->mUnk_634 != 0) {
         reg_G3_MTX_PUSH = 0;
@@ -48,8 +46,9 @@ extern "C" void func_01ffb280(UnkStruct_020346f0 *a) {
         x = p->z;
         h = p->y;
         z = a->mUnk_4b8->mUnk_24->mUnk_07;
+        i = h + (z << 9);
         reg_G3_MTX_TRANS = p->x;
-        reg_G3_MTX_TRANS = h + (z << 9);
+        reg_G3_MTX_TRANS = i;
         reg_G3_MTX_TRANS = x;
         reg_G3_TEXIMAGE_PARAM = 0x20000000;
         reg_G3_POLYGON_ATTR = 0x120000c0 | ((data_020dd7cc[a->mUnk_620 & 15] * 2 + 4) << 16);
@@ -179,8 +178,21 @@ extern "C" void func_01ffaf24(Obj *a, s32 b) {
     }
 }
 
-// non-matching: size: one add of the base with the index vs two adds; the select at +0x140..+0x160 predicated vs a beq
-// at +0x14c; the counters r4, r2, r5 vs r4, r0, r6; the register holding the +0x30 value r6 vs r5; 16 bytes smaller
+static inline s32 func_01ffabfc_inline(u32 v) {
+    s32 r;
+    if (v == 3) {
+        r = 8;
+    } else if (v != 0) {
+        r = v << 1;
+    } else {
+        r = 1;
+    }
+    return r;
+}
+
+// non-matching: size, frame: one add r8, r5, r3, lsl #3 at +0x34 shared with the count load vs two adds at +0x24 and
+// +0x34; ldreq, subne and mlane predicated at +0x140..+0x15c vs a beq at +0x14c with sub, ldr, mov, mla behind it; k in
+// r5 and the counter in r1 vs r6 and r0 at +0xa8; ldrsb r0, [sl, #43] at +0x2c vs +0x30; 16 bytes smaller
 extern "C" void func_01ffabfc(Obj *a) {
     Unk020295fcL *q, *base;
     u32 q1;
@@ -204,20 +216,8 @@ extern "C" void func_01ffabfc(Obj *a) {
     if ((q1 & 0x400) != 0) {
         for (i = 0; i < cnt; i++) {
             e = &q->mUnk_00[i];
-            if (e->mUnk_03 == 3) {
-                x = 8;
-            } else if (e->mUnk_03 != 0) {
-                x = e->mUnk_03 << 1;
-            } else {
-                x = 1;
-            }
-            if (e->mUnk_02 == 3) {
-                y = 8;
-            } else if (e->mUnk_02 != 0) {
-                y = e->mUnk_02 << 1;
-            } else {
-                y = 1;
-            }
+            x = func_01ffabfc_inline(e->mUnk_03);
+            y = func_01ffabfc_inline(e->mUnk_02);
             k += x * y;
         }
     }
@@ -233,20 +233,8 @@ extern "C" void func_01ffabfc(Obj *a) {
         } else {
             e = &q->mUnk_00[cnt - 1 - i];
         }
-        if (e->mUnk_03 == 3) {
-            x = 8;
-        } else if (e->mUnk_03 != 0) {
-            x = e->mUnk_03 << 1;
-        } else {
-            x = 1;
-        }
-        if (e->mUnk_02 == 3) {
-            y = 8;
-        } else if (e->mUnk_02 != 0) {
-            y = e->mUnk_02 << 1;
-        } else {
-            y = 1;
-        }
+        x = func_01ffabfc_inline(e->mUnk_03);
+        y = func_01ffabfc_inline(e->mUnk_02);
         s = a->mUnk_30;
         if (s == 0x100 || s == 0x300) {
             s = a->mUnk_30;
@@ -283,15 +271,16 @@ extern "C" void func_01ffabfc(Obj *a) {
     }
 }
 
-// non-matching: size, frame: the index kept in a register vs held at sp+8; the flag at +0x24 kept in r9 vs stored at
-// sp+0; the multiply by 6 as movne r0 #6 and mlane vs movne r0 #3, mulne and add lsl #1; 4 bytes smaller
+// non-matching: frame, regs, order: the flag at +0x24 held in r9 vs str r0, [sp] after movne and moveq at +0x28; ldr
+// r8, [r1] of the entry pointer at +0x64 vs ldr r9, [r1, r2, lsl #3] at +0x2c; the width in r7 vs r6 at +0xb4; 214
+// words differ (first +0x18)
 extern "C" void func_01ffa804(Obj *a) {
     Unk020295fcO *q;
     Unk020295fcP *e;
     Unk020f1984B *o;
     Unk020f1984C *c;
-    s32 cnt, i, f1, f2, w, v, xc, yc, g, s, r;
-    u32 q1;
+    s32 cnt, i, f1, f2, v, xc, yc, g, s, r;
+    u32 q1, w;
     s16 x, y;
     float f3, fy, z1, z2;
     u8 ba, b2, bc;
@@ -317,7 +306,7 @@ extern "C" void func_01ffa804(Obj *a) {
         g = (u32) a->mUnk_24->mUnk_04->mUnk_00->mUnk_00 / (a->mUnk_24->mUnk_04->mUnk_05 << 1);
     }
     if ((q1 & 0x400) != 0) {
-        e += cnt - 1;
+        e = (Unk020295fcP *) ((u16 *) e + (cnt - 1) * 3);
     }
     i = 0;
     z1 = 0;
@@ -490,8 +479,9 @@ extern "C" s32 func_01ffa4f4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s3
     return 1;
 }
 
-// non-matching: size, frame: sub sp #108 vs #132; the str at +0x28 and +0x30 predicated vs one str after and #255; zero
-// stores via r0 at +0x4c vs str r1 at +0x64..; no ldm and stm vs two ldm and stm pairs; 20 bytes larger
+// non-matching: size, frame: sub sp #108 vs #132; the Vec3 at +0x4c holds two words in sp+60 and sp+64 vs a whole copy
+// by ldm and stm into sp+108 with the zero Vec3 at sp+120; str r0, [sp, #56] at +0x34 vs and #255 then str r0, [sp,
+// #16]; 20 bytes larger
 extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
     Vec3 v, w, z, q;
     Vec3 *p;
@@ -502,11 +492,7 @@ extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
     u8 ty;
 
     c = a->mUnk_4c78;
-    if (func_02044070(b) == 1) {
-        ty = 8;
-    } else {
-        ty = 7;
-    }
+    ty = func_02044070(b) == 1 ? 8 : 7;
     if (data_020f44bc->mUnk_6f2c != 0) {
         v = data_020f44bc->mUnk_6f2c->mUnk_19ec;
     } else {

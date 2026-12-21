@@ -49,9 +49,6 @@ UnkStruct_02047104::UnkStruct_02047104() {
     mUnk_44 = w.wComponent;
 }
 
-// non-matching: size, frame: add r2, sp, #68 and #80 at +0x46 and +0x54 vs sp, #40 and #52; adds r7, r0, #0 at +0x86 vs
-// str r0, [sp, #28]; str r0 at [sp, #44], [sp, #48] and [sp, #52] vs [sp, #64], [sp, #68] and [sp, #72]; 8 bytes
-// larger; 84 words differ (first +0x28)
 void UnkStruct_02047104::func_02046ed8() {
     s32 j;
     s32 k;
@@ -66,8 +63,7 @@ void UnkStruct_02047104::func_02046ed8() {
     s32 m;
     s32 o;
     s32 p;
-    Vec3 c;
-    Vec3 d;
+    s32 t;
     if (mUnk_01 == 0) {
         if (mUnk_02 != 0) {
             if (mUnk_04 != 0) {
@@ -92,8 +88,9 @@ void UnkStruct_02047104::func_02046ed8() {
     a.y >>= 7;
     b.x >>= 7;
     b.y >>= 7;
-    p = a.x - 0x1000;
+    p = a.x - 0x1000u;
     l = ((a.y - 0xc00) << 8) / 0x100;
+    Vec3 c;
     c.x = b.x - 0x1000;
     c.y = ((b.y - 0xc00) << 8) / 0x100;
     c.z = 0;
@@ -107,6 +104,7 @@ void UnkStruct_02047104::func_02046ed8() {
         func_0200702c((Billboard *) mUnk_320, &c);
         func_01ff838c((Billboard *) mUnk_320);
     }
+    Vec3 d;
     if (o > 140) {
         q = FX_Sqrt(o);
         s32 r;
@@ -127,16 +125,16 @@ void UnkStruct_02047104::func_02046ed8() {
         f = func_020c1734(o, 0x8000);
         g = func_020c1734(e, 0x8000);
         p -= f;
-        o = l - g;
+        t = l - g;
         n = mUnk_64;
         h = f / 32 * n;
         i = g / 32 * n;
         for (; r <= q; r += 0x200) {
             d.x = p - h;
-            d.y = o - i;
+            d.y = t - i;
             d.z = 0;
             p -= f;
-            o -= g;
+            t -= g;
             func_0200702c((Billboard *) mUnk_68, &d);
             func_01ff838c((Billboard *) mUnk_68);
         }

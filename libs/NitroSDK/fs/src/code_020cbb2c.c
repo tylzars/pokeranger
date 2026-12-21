@@ -56,39 +56,31 @@ u32 func_020cbccc(FSFile *a, const u8 *b, void *c, void *d) {
     return func_020cb380(a, 4);
 }
 
-// non-matching: regs: cmp r6, r0 at +0x20 vs cmp r2, r0; 1 word differs
 s32 func_020cbc44(FSFile *a, void *b, s32 c, u32 d) {
-    s32 g;
-    u32 h;
-    u32 e;
-    s32 f;
-    s32 i;
-    e = a->mPosition;
-    g = c;
-    f = a->mProp.p.mUnk_08;
+    s32 g = c;
+    u32 e = a->mPosition;
+    u32 f = a->mProp.p.mUnk_08;
     a->mArg.w.mUnk_00 = (u32) b;
-    i = (u32) g;
-    if (i > (s32) (f - e)) {
-        g = f - e;
+    if (c > (s32) (f - e)) {
+        c = f - e;
     }
-    if (g < 0) {
-        g = 0;
+    if (c < 0) {
+        c = 0;
     }
-    a->mArg.w.mUnk_04 = c;
-    h = d;
-    a->mArg.w.mUnk_08 = g;
-    if (h == 0) {
+    a->mArg.w.mUnk_04 = g;
+    a->mArg.w.mUnk_08 = c;
+    if (d == 0) {
         a->mStat |= 4;
     }
     func_020cb380(a, 0);
-    if (h == 0) {
+    if (d == 0) {
         if (FS_WaitAsync(a) != 0) {
-            g = a->mPosition - e;
+            c = a->mPosition - e;
         } else {
-            g = -1;
+            c = -1;
         }
     }
-    return g;
+    return c;
 }
 
 u32 func_020cbc00(FSFileID *a, const u8 *b) {

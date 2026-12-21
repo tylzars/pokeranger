@@ -90,17 +90,15 @@ s32 func_020babc0(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c) {
     return 1;
 }
 
-// non-matching: size: the first loop counter at +0x50: r3 vs r0; the const 0 at +0x4c: ip vs r3; the loads at +0x5c: r1
-// vs r9; +0x134 branch vs ldrlt; 4 bytes larger
 s32 func_020baa5c(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c) {
     s32 e;
+    u32 l;
     s32 d;
-    s32 f;
     u32 *g;
     u32 *h;
     u32 *k;
-    u32 l;
     u32 m;
+    s32 f;
     s32 n;
     d = c->mUnk_04;
     e = b->mUnk_04;
@@ -142,7 +140,10 @@ s32 func_020baa5c(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c) {
         }
     }
     if (k != g) {
-        while (f < e) {
+        for (;;) {
+            if (f >= e) {
+                break;
+            }
             k[0] = g[0];
             if (f + 1 >= e) {
                 break;
@@ -152,12 +153,13 @@ s32 func_020baa5c(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c) {
                 break;
             }
             k[2] = g[2];
-            if (f + 3 < e) {
-                k[3] = g[3];
-                g += 4;
-                k += 4;
+            f += 3;
+            if (f++ >= e) {
+                break;
             }
-            f += 4;
+            k[3] = g[3];
+            g += 4;
+            k += 4;
         }
     }
     a->mUnk_04 = e;

@@ -303,18 +303,23 @@ void func_020a71a4(UnkStruct_020a7828 *a, u16 b, u16 c, s32 d, s32 e, s32 f) {
     }
 }
 
-// non-matching: frame, regs, sched: in the cases that start a 32-entry loop (+0x90, +0x1b2) the index is loaded into r1
-// before the table lookups and the lookup result lands in r0; the index should be r0 and the result r1; spill slots
-// sp+12, sp+16, sp+20 hold other values; 4 bytes larger
+enum Unk020a6d18E { Unk020a6d18E_0, Unk020a6d18E_1, Unk020a6d18E_2 };
+
+static inline Unk020f398cB *func_020a6d18_inline(Unk020a6d18E i) {
+    return &data_020f398c->mUnk_00[i];
+}
+
+// non-matching: frame: spill slots at sp+20 and sp+8 vs sp+8 and sp+20 (+0xe6, +0x106, +0x304, +0x328, +0x32c, +0x36c);
+// 6 words differ (first +0xe4)
 s32 func_020a6d18(UnkStruct_020a7828 *a) {
     s32 r = 0;
     Unk020a7828H *p = a->mUnk_42c;
     s32 i;
     for (i = 0; i < 16; p++, i++) {
         s32 e;
-        u16 v;
+        s32 v;
         s32 j;
-        s32 k;
+        s32 k = 0;
         s32 x;
         UnkStruct_020346f0 *q;
         if (p->mUnk_00 == 0 || p->mUnk_01 != 0) {
@@ -323,7 +328,8 @@ s32 func_020a6d18(UnkStruct_020a7828 *a) {
         e = p->mUnk_08.mUnk_00 == 8 ? 1 : 0;
         switch (p->mUnk_08.mUnk_02 - 39) {
             case 0:
-                for (v = data_020f398c->mUnk_00[p->mUnk_08.mUnk_04].mUnk_00->mUnk_22, j = 0; j < 32; j++) {
+                for (v = func_020a6d18_inline((Unk020a6d18E) p->mUnk_08.mUnk_04)->mUnk_00->mUnk_22, j = 0; j < 32;
+                     j++) {
                     if (v == a->mUnk_5b0[j].mUnk_04 && (e ^ a->mUnk_5b0[j].mUnk_08) != 0) {
                         r = 1;
                         p->mUnk_01 = 1;
@@ -372,7 +378,7 @@ s32 func_020a6d18(UnkStruct_020a7828 *a) {
                 break;
             case 4:
                 k = 0;
-                v = data_020f398c->mUnk_00[p->mUnk_08.mUnk_04].mUnk_00->mUnk_22;
+                v = func_020a6d18_inline((Unk020a6d18E) p->mUnk_08.mUnk_04)->mUnk_00->mUnk_22;
                 for (j = 0; j < 32; j++) {
                     if (v == a->mUnk_5b0[j].mUnk_04 && a->mUnk_5b0[j].mUnk_08 != 0) {
                         k++;

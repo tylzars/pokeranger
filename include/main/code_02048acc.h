@@ -100,8 +100,7 @@ struct Unk02048accF : public Unk0206f4cc {
 };
 
 struct Unk02048accO {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ Vec3 mUnk_0c;
+    /* 00 */ s32 mUnk_00[6];
 };
 
 struct Unk02048accN {

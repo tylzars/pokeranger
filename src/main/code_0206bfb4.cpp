@@ -42,12 +42,11 @@ s32 func_0206ca98(s32 a) {
     return 0;
 }
 
-// non-matching: size, frame: push {r4-r9, lr} vs push {r4-r9, sl, lr}; sub sp #20 vs #24; the value of the
-// func_020669bc call in r8 vs r9; the value of the vfunc_08 / func_0206ca98 result in r9 vs sl; the product feeding the
-// second func_020b11e8 call after the first func_020b11c4 call vs before it; 4 bytes smaller
+enum Unk0206c838A { Unk0206c838A_0 };
+
 void func_0206c838(Unk020655e0B *a, s32 b) {
     Unk02003260G g;
-    Unk02003260G *p = &g;
+    Unk02003260G *p;
     Unk02003260A *x;
     s32 h;
     s32 s;
@@ -56,7 +55,7 @@ void func_0206c838(Unk020655e0B *a, s32 b) {
     s32 m;
     s32 d;
     s32 e;
-    s32 f;
+    Unk0206c838A f;
     if (a->mUnk_339_0 == 0) {
         return;
     }
@@ -67,6 +66,7 @@ void func_0206c838(Unk020655e0B *a, s32 b) {
     if (h == 0) {
         return;
     }
+    p = &g;
     g.mUnk_00 = (Unk02003260A *) a->mUnk_34c;
     g.mUnk_04 = a->mUnk_350;
     x = func_02007818(p) != 0 ? p->mUnk_00 : 0;
@@ -103,13 +103,13 @@ void func_0206c838(Unk020655e0B *a, s32 b) {
     if (a->mUnk_336 != 1) {
         s = func_0206ca98(a->mUnk_336);
     } else {
-        s = a->mUnk_00_v->mUnk_08(a)->z;
+        s = ((EffectBase *) a)->vfunc_08()->z;
     }
     c = a->mUnk_332;
     func_020b11e8((b & 31) * (c & 31), 31);
-    f = ((b & 0x3e0) >> 5) * ((c & 0x3e0) >> 5);
+    f = (Unk0206c838A) (((b & 0x3e0) >> 5) * ((c & 0x3e0) >> 5));
     d = func_020b11c4();
-    func_020b11e8(f, 31);
+    func_020b11e8((s32) f, 31);
     e = ((b & 0x7c00) >> 10) * ((c & 0x7c00) >> 10);
     m = func_020b11c4();
     e = FX_DivS32(e, 31);

@@ -166,7 +166,7 @@ int MapSnatch::func_0204ac68() {
                 func_0204cff8(this);
                 mUnk_1a1c = 2;
                 mUnk_1a20 = 10;
-                ((Unk02049e1cE *) mUnk_1b38)->vfunc_2(29);
+                ((Unk02049e1cE *) &mUnk_1b38)->vfunc_2(29);
                 func_0204d8e0(this);
                 mUnk_1aec = 3;
             } else if (func_020490f4(this) != 0) {
@@ -213,7 +213,7 @@ int MapSnatch::func_0204ac68() {
                 func_0204cff8(this);
                 mUnk_1a1c = 1;
                 mUnk_1a20 = 10;
-                ((Unk02049e1cE *) mUnk_1b38)->vfunc_2(31);
+                ((Unk02049e1cE *) &mUnk_1b38)->vfunc_2(31);
                 if (mUnk_1cb0 != -1) {
                     if (mUnk_1cbc[mUnk_1cb0].mUnk_00 != 0) {
                         mUnk_1cbc[mUnk_1cb0].mUnk_00->mUnk_418 &= ~0x200;

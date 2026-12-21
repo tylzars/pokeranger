@@ -8,22 +8,22 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: 0x92c vs 0x8cc bytes, 467 words from +0x10; the pointer loaded from data_020f46b0 in r9
-// vs r6; the locals held in r7, r8 and r6 vs r9, r8 and r7; the saved values of the two smull results and the narrowing
-// shifts are spilled to other stack slots vs the slots they use; 96 bytes larger
+// non-matching: size, frame: 0x92c vs 0x8cc bytes, 446 words from +0x18; the zero at +0x1a0: str to [sp, #4] vs mov r8,
+// #0; the byte at +0x0d loaded at +0x1e4 vs +0x1a4; the saved values of the two smull results and the narrowing shifts
+// are spilled to other stack slots vs the slots they use; 96 bytes larger
 void func_02067f04(Unk02068fa4 *a) {
     Unk02068fa4_B *p = &a->mUnk_3c;
     Unk020b2bfc v;
     u32 v1;
     u32 s50;
     s32 m;
-    Unk020f46b0 *g;
     s32 k;
     s32 b;
     s32 c;
     s32 d;
     s32 i;
     s32 e;
+    Unk020f46b0 *g;
     s32 n;
     s32 v2;
     s32 v3;

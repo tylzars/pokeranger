@@ -181,6 +181,7 @@ struct Unk02092d04F {
 };
 
 struct Unk02092d04E {
+    Unk02092d04E() {}
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
     union {

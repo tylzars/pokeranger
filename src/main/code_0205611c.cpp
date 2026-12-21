@@ -166,9 +166,8 @@ s32 func_0205657c() {
     return 0;
 }
 
-// non-matching: regs: the register of the table element pointer in the four inner loops (+0x1e0, +0x1e2, +0x228,
-// +0x2b2) is r1 vs r0 and the counter r0 vs r1 (r3/r2 in the last two loops): 41 words differ (first +0x1e0)
 void func_020561ec(Unk02059db8I *a, Map *b) {
+    Unk02048accK *r;
     s32 f0 = 0;
     s32 f1 = 0;
     s32 i;
@@ -179,7 +178,7 @@ void func_020561ec(Unk02059db8I *a, Map *b) {
         Unk02059db8K *e = &a->mUnk_08[i];
         if (e->mUnk_04 != 0 && e->mUnk_00 == 0 && e->mUnk_03 == 0) {
             s32 k = 1;
-            Unk02048accK *r = &((Unk02048accK *) data_020f44d0->mUnk_0c)[i];
+            r = &((Unk02048accK *) data_020f44d0->mUnk_0c)[i];
             if (r->mUnk_0a != 0 && e->mUnk_05 == 0) {
                 k = 0;
             }
@@ -248,7 +247,7 @@ void func_020561ec(Unk02059db8I *a, Map *b) {
         for (h = 0; h < 36; h++) {
             Unk02059db8K *e = &a->mUnk_08[h];
             if (e->mUnk_01 != 0) {
-                Unk02048accK *r = &((Unk02048accK *) data_020f44d0->mUnk_0c)[h];
+                r = &((Unk02048accK *) data_020f44d0->mUnk_0c)[h];
                 if (r->mUnk_22 != 0) {
                     for (s32 m = 0; m < 36; m++) {
                         s32 t = ((Unk02048accK *) data_020f44d0->mUnk_0c)[m].mUnk_00;
@@ -287,7 +286,7 @@ void func_020561ec(Unk02059db8I *a, Map *b) {
             Unk02059db8K *e = &a->mUnk_08[j];
             if (e->mUnk_00 != 0) {
                 if (e->mUnk_02 != 0 || e->mUnk_03 != 0) {
-                    Unk02048accK *r = &((Unk02048accK *) data_020f44d0->mUnk_0c)[j];
+                    r = &((Unk02048accK *) data_020f44d0->mUnk_0c)[j];
                     if (r->mUnk_2a != 0) {
                         if (r->mUnk_22 != 0) {
                             for (s32 m = 0; m < 36; m++) {

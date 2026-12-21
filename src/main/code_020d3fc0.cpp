@@ -6,7 +6,7 @@
 #pragma optimize_for_size off
 
 // non-matching: frame, regs, order: push {r4-r9, sl, fp, lr} vs push {r4-r9, sl, lr}; sub sp, sp, #52 vs sub sp, sp,
-// #48; 208 words differ (first +0x4)
+// #48; 178 words differ (first +0x4)
 u8 *func_020d3fc0(double a, u8 *b, Unk020d4de0 c) {
     Unk020d4738 d;
     Unk020d4618 e;
@@ -24,6 +24,8 @@ u8 *func_020d3fc0(double a, u8 *b, Unk020d4de0 c) {
     s32 n;
     s32 o;
     s32 r;
+    s32 l;
+    s32 s;
 
     f = c.mUnk_05;
     g = c.mUnk_12;
@@ -111,36 +113,36 @@ u8 *func_020d3fc0(double a, u8 *b, Unk020d4de0 c) {
                 func_020d4618(&e, g + 1);
             }
             i = e.mUnk_02;
-            k = '+';
+            l = '+';
             j = 0;
             if (i < 0) {
                 i = -i;
-                k = '-';
+                l = '-';
             }
             while (i != 0 || j < 2) {
                 *--p = i % 10 + '0';
                 i = i / 10;
                 j++;
             }
-            *--p = k;
+            *--p = l;
             *--p = f;
             if (g + (b - p) > 509) {
                 return 0;
             }
             if (e.mUnk_04 < g + 1) {
-                m = g + 1 - e.mUnk_04;
-                if (m != 0) {
+                s = g + 1 - e.mUnk_04;
+                if (s != 0) {
                     do {
                         *--p = '0';
-                    } while (--m != 0);
+                    } while (--s != 0);
                 }
             }
             q = e.mUnk_05 + e.mUnk_04;
-            m = e.mUnk_04 - 1;
-            if (m != 0) {
+            s = e.mUnk_04 - 1;
+            if (s != 0) {
                 do {
                     *--p = *--q;
-                } while (--m != 0);
+                } while (--s != 0);
             }
             if (g != 0 || h != 0) {
                 *--p = '.';

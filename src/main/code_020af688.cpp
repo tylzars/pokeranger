@@ -320,10 +320,10 @@ void UnkStruct_020b0264::func_020045d4() {
     }
 }
 
-// non-matching: size: the halfword at +0x410 is in r4 and the byte at +0x412 in r6, not r6 and r4; the masked halves of
-// the halfword at +4 of the +0x480 member stay in registers, with no stores to sp+16, sp+20 and sp+28; 8 bytes smaller
+// non-matching: size, frame: the halfword at +0x410 in r4 and the byte at +0x412 in r6 vs r6 and r4; the
+// halfword at +4 of the +0x480 member stored to sp+28 vs sp+16; the stores to sp+16 and sp+20 hold a copy of the
+// multiplier vs the masked halves; the shifted third component in a register vs stored to sp+28; 4 bytes smaller
 void UnkStruct_020b0264::func_0200455c() {
-    Vec3 v;
     Vec3 *p;
     u32 f;
     u8 n;
@@ -401,7 +401,7 @@ void UnkStruct_020b0264::func_0200455c() {
         mUnk_84 |= 0x100;
     }
     p = vfunc_08();
-    v = *p;
+    Vec3 v = *p;
     v.y += mUnk_4b0;
     func_0200702c(((u8 *) this + 8), &v);
     func_020071f8(((u8 *) this + 8), 0, 0, 3, 1, mUnk_41f, 0);
@@ -574,9 +574,6 @@ Unk020af558A::~Unk020af558A() {
     func_020af558(this);
 }
 
-// non-matching: size, frame: the two words at sp+32 and sp+36 vs sp+36 and sp+32; the product words loaded from sp+40
-// and sp+44 before the index shift vs after it; adds r0, r1, r0 vs adds r0, r0, r1 at +0x23e; lsrs and lsls at +0x13e
-// vs none; size 0x37c vs 0x378
 void func_020af688(Unk020af558A *a) {
     s32 c = a->mUnk_b8;
     s32 d;
@@ -589,7 +586,6 @@ void func_020af688(Unk020af558A *a) {
     s32 v2;
     s32 n;
     Unk020655e0C *e;
-    s64 m;
     u32 h;
     s32 x;
     s32 g;
@@ -597,6 +593,7 @@ void func_020af688(Unk020af558A *a) {
     Vec3 v;
     Vec3 *p;
     u32 k;
+    s32 b;
     for (i = 0; i < a->mUnk_bc; i++) {
         e = &a->mUnk_00[i].mUnk_00_b;
         if (func_0206efd8(e) != 0 && c >= 0) {
@@ -623,11 +620,10 @@ void func_020af688(Unk020af558A *a) {
                 d = 30 - c;
                 s += ((u32) (d * d) << 20) >> 16;
                 x = (s >> 4) << 1;
-                m = d * d * 0x40 + 0x8000;
-                v.x += MUL_FIXED12_ROUNDED_S64(data_020df688[x], m);
-                v.z -= MUL_FIXED12_ROUNDED_S64(data_020df688[x + 1], m);
+                v.x += MUL_FIXED12_ROUNDED_S64(data_020df688[x], ((s64) (d * d * 0x40 + 0x8000)));
+                v.z -= MUL_FIXED12_ROUNDED_S64(data_020df688[x + 1], ((s64) (d * d * 0x40 + 0x8000)));
                 p2 = (u16) ((c * 30) / 30);
-                p3 = (u16) (((u32) d << 27) >> 16);
+                p3 = ((u32) d << 27) >> 16;
                 a->mUnk_c0 = a->mUnk_b8 + 1;
                 if (c == 29) {
                     a->mUnk_a8.func_v2(0x12);
@@ -648,16 +644,17 @@ void func_020af688(Unk020af558A *a) {
                         v.z -= (s32) ((((s64) data_020df688[x + 1] << 15) + 0x800) >> 12);
                         g = (u16) ((((s32) h - c) << 15) / 10);
                         g = g >> 4;
-                        p1 = 0x1000 + data_020df688[g * 2];
+                        p1 = 0x1000;
+                        p1 += data_020df688[g * 2];
                         p3 = (u16) (p3 - 0x800);
                     } else if ((u32) c < k + 100) {
                         n = (k + 100) - c;
                         x = (s >> 4) << 1;
                         v.x += (s32) ((((s64) data_020df688[x] << 15) + 0x800) >> 12);
                         v.z -= (s32) ((((s64) data_020df688[x + 1] << 15) + 0x800) >> 12);
-                        d = 40 - n;
-                        v.x = (v.x * n + v1 * d) / 40;
-                        v.z = (v.z * n + (v2 - 0x1000) * d) / 40;
+                        b = 40 - n;
+                        v.x = (v.x * n + v1 * b) / 40;
+                        v.z = (v.z * n + (v2 - 0x1000) * b) / 40;
                         p1 = (n << 12) / 40;
                         p3 = (u16) (p3 - 0x800);
                     }
@@ -665,7 +662,7 @@ void func_020af688(Unk020af558A *a) {
             }
             func_0206ec18(e, &v);
             func_0206eb08(e, p1);
-            func_0206e928(e, p2);
+            func_0206e928(&a->mUnk_00[i].mUnk_00_b, p2);
             f->mUnk_80 = p3;
             if (c == a->mUnk_c0 + 100) {
                 func_0206e858((Unk0206b4acB *) e);

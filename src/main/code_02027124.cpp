@@ -192,8 +192,10 @@ void func_020273bc(CaptureLine *a, s32 b, s32 c, s32 d) {
     }
 }
 
-// non-matching: regs, order: the loop counter is r4 and the products land in r0 (muls r0, r7) vs counter r5 and muls
-// r4, r0; the later temporaries r7, r5, r6 vs r4, r6, r7
+static inline s32 func_02027124_inline2(s32 g) {
+    return g + 20;
+}
+
 void func_02027274(CaptureLine *a, Vec3 *b) {
     Vec3 v;
     s16 c;
@@ -201,8 +203,8 @@ void func_02027274(CaptureLine *a, Vec3 *b) {
     s32 j = 0;
     s32 i;
     v = func_02027124_inline(data_020f44bc->mUnk_6f2c);
-    c = (s16) ((((b->x - v.x - 0x100000) >> 9) - 128) << 5);
-    d = (s16) ((((b->z - b->y - v.z - 0x60000) >> 9) - 96) << 5);
+    c = (s16) ((((b->x - v.x - 0x1000) >> 9) - 128) << 5);
+    d = (s16) ((((b->z - b->y - v.z - 0x600) >> 9) - 96) << 5);
     for (i = 0; i < 24; i++) {
         s32 e;
         s32 f;
@@ -220,23 +222,17 @@ void func_02027274(CaptureLine *a, Vec3 *b) {
         f = (e << 4) >> 16;
         q = &data_020f44bc->mUnk_04;
         h = func_020b2bd4(q, 0x6488);
-        if (h < 0) {
-            h = -h;
-        }
+        h = (h < 0) ? -h : h;
         g = func_020b2bd4(q, 20);
-        g = (data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * (g + 20) << 4) >> 16;
+        g = (data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * func_02027124_inline2(g) << 4) >> 16;
         if (func_02026608(a, 10, c, d, (s16) (f * 2), (s16) (g * 2), 60) == ~j) {
             break;
         }
     }
 }
 
-static inline s32 func_02027124_inline2(s32 g) {
-    return g + 20;
-}
-
 // non-matching: regs, order: argument f converted by lsls/asrs into r0 and stored, g negated into r1 vs f stored from
-// r6 and g converted into r1 after the negate: 4 words differ (first +0xf8)
+// r6 and g converted into r1 after the negate: 2 words differ (first +0xf8)
 void func_02027124(CaptureLine *a, Vec3 *b) {
     Vec3 v;
     s16 c;
@@ -244,8 +240,8 @@ void func_02027124(CaptureLine *a, Vec3 *b) {
     s32 j = 0;
     s32 i;
     v = func_02027124_inline(data_020f44bc->mUnk_6f2c);
-    c = (s16) ((b->x - v.x - 0x100000 >> 9) - 128 << 5);
-    d = (s16) ((b->z - b->y - v.z - 0x60000 >> 9) - 96 << 5);
+    c = (s16) ((b->x - v.x - 0x1000 >> 9) - 128 << 5);
+    d = (s16) ((b->z - b->y - v.z - 0x600 >> 9) - 96 << 5);
     for (i = 0; i < 24; i++) {
         s32 e;
         s32 f;

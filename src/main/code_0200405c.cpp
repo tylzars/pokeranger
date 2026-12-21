@@ -50,12 +50,15 @@ void func_0200411c(Character *a, s32 b) {
     func_02004238(a);
 }
 
-// non-matching: frame, order: the first branch stores q at [sp, #0] and [sp, #4] vs [sp, #16], [sp, #20], [sp, #0] and
-// [sp, #4]; the second branch stores the call result at [sp, #16] and copies to [sp, #8] vs the call result at [sp, #8]
-// with no copy; 9 words differ (first +0x20)
+static inline Unk02040018F func_0200405c_inline(Character *a) {
+    Unk02040018F b;
+    b.mUnk_00 = a->UnkStruct_02046e18::mUnk_18;
+    b.mUnk_04 = a->UnkStruct_02046e18::mUnk_1c;
+    return b;
+}
+
 s32 func_0200405c(Character *a) {
     Unk02040018F p;
-    Unk02040018F q;
     s32 b;
     s32 c;
     s32 d;
@@ -65,12 +68,9 @@ s32 func_0200405c(Character *a) {
         return 1;
     }
     if ((a->UnkStruct_02046e18::mUnk_0c & 1) > 0) {
-        q.mUnk_00 = a->UnkStruct_02046e18::mUnk_18;
-        q.mUnk_04 = a->UnkStruct_02046e18::mUnk_1c;
-        p = *(Unk02040018F *) &q;
+        p = func_0200405c_inline(a);
     } else {
-        Unk02040018F t = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
-        p = *(Unk02040018F *) &t;
+        p = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
     }
     if (a->UnkStruct_02046e18::mUnk_10 == 0) {
         b = *(s32 *) &a->UnkStruct_02046e18::mUnk_24;

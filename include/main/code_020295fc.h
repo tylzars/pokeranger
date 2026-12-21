@@ -110,7 +110,7 @@ struct Obj {
     /* 0x2a */ signed char mUnk_2a;
     /* 0x2b */ signed char mUnk_2b;
     /* 0x2c */ signed char mUnk_2c;
-    /* 0x2d */ u8 mUnk_2d;
+    /* 0x2d */ signed char mUnk_2d;
     /* 0x2e */ u8 mUnk_2e;
     /* 0x2f */ u8 pad_2f;
     /* 0x30 */ s32 mUnk_30;

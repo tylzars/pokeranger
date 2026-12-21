@@ -8,9 +8,8 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: sub sp, sp, #60 vs #68; mov r8, r0 at +0x10 vs mov sl, r0; ldrh r0, r2, r1 at +0x30 to
-// +0x38 vs ldrh r1, r0, r2; ldr r4, [pc] at +0x58 vs ldr r6, [pc] at +0x44; 4 bytes smaller (0x3c0 vs 0x3c4); 139
-// words differ (first +0x4)
+// non-matching: size, frame: ldrh r0, r2, r1 at +0x30 to +0x38 vs ldrh r1, r0, r2; ldr r4, [pc] at +0x58 vs ldr r6,
+// [pc] at +0x44; 4 bytes larger (0x3c8 vs 0x3c4); 99 words differ (first +0x14)
 void func_020687d0(Unk02066ea4 *a) {
     Unk020687d0B *q = OFFSET_PTR(Unk020687d0B, a, 0x3c);
     s32 i = 0;
@@ -44,8 +43,7 @@ void func_020687d0(Unk02066ea4 *a) {
     u32 w6;
     u32 w7;
     Unk02003260A *o;
-    Vec3 v;
-    Unk020687d0C *c;
+    Unk020687d0D *c;
     s32 h;
     u32 x;
     u32 r;
@@ -76,31 +74,31 @@ void func_020687d0(Unk02066ea4 *a) {
     do {
         reg_G3_MTX_PUSH = z0;
         o = func_02007818(&a->mUnk_138) ? a->mUnk_138.mUnk_00 : (Unk02003260A *) z1;
-        v = *o->vfunc_130();
-        c = &q->mUnk_14[i];
-        reg_G3_MTX_TRANS = v.x + (c->mUnk_00 << 4);
-        reg_G3_MTX_TRANS = v.y + (c->mUnk_02 << 4);
+        Vec3 v = *o->vfunc_130();
+        c = (Unk020687d0D *) ((u8 *) q + i * 14);
+        reg_G3_MTX_TRANS = v.x + (c->mUnk_14.mUnk_00 << 4);
+        reg_G3_MTX_TRANS = v.y + (c->mUnk_14.mUnk_02 << 4);
         reg_G3_MTX_TRANS = v.z + 1;
-        reg_G3_MTX_SCALE = c->mUnk_0a;
-        reg_G3_MTX_SCALE = c->mUnk_0a;
-        reg_G3_MTX_SCALE = c->mUnk_0a;
+        reg_G3_MTX_SCALE = c->mUnk_14.mUnk_0a;
+        reg_G3_MTX_SCALE = c->mUnk_14.mUnk_0a;
+        reg_G3_MTX_SCALE = c->mUnk_14.mUnk_0a;
         h = (s16) (data_020df688[(q->mUnk_0c >> 4) * 2 + 1] << 7 >> 16);
         if (h > 0) {
-            g2 = (c->mUnk_08 & 0x3e0) ? n : h;
-            r = (c->mUnk_08 & 0x1f) ? n : h;
-            b = (c->mUnk_08 & 0x7c00) ? n : h;
+            g2 = (c->mUnk_14.mUnk_08 & 0x3e0) ? n : h;
+            r = (c->mUnk_14.mUnk_08 & 0x1f) ? n : h;
+            b = (c->mUnk_14.mUnk_08 & 0x7c00) ? n : h;
             x = (u16) (r | (g2 << 5) | (b << 10));
         } else {
-            g2 = (c->mUnk_08 & 0x3e0) ? h + 31 : z2;
-            r = (c->mUnk_08 & 0x1f) ? h + 31 : z3;
-            b = (c->mUnk_08 & 0x7c00) ? h + 31 : z4;
+            g2 = (c->mUnk_14.mUnk_08 & 0x3e0) ? h + 31 : z2;
+            r = (c->mUnk_14.mUnk_08 & 0x1f) ? h + 31 : z3;
+            b = (c->mUnk_14.mUnk_08 & 0x7c00) ? h + 31 : z4;
             x = (u16) (r | (g2 << 5) | (b << 10));
         }
         x = x | (x << 16);
         reg_G3_DIF_AMB = x | 0x8000;
         reg_G3_SPE_EMI = x;
         reg_G3_BEGIN_VTXS = k;
-        switch (c->mUnk_0c) {
+        switch (c->mUnk_14.mUnk_0c) {
             case 0:
                 reg_G3_VTX_16 = w5;
                 reg_G3_VTX_16 = z5;

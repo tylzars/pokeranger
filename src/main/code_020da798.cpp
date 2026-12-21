@@ -3,9 +3,6 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-// non-matching: size: 0x1e0 vs 0x1ec bytes, 24 words from +0x78; the first compares of the byte at the first pointer
-// use lr vs ip; no ldrb of that byte at +0x8c vs ldrb lr, [r0]; the loop that accumulates digits loads the next byte
-// into ip vs r3 and mla writes r3 vs ip; 12 bytes smaller
 s32 func_020da798(const u8 *a, const u8 *b, u32 *c) {
     const u8 *p;
     u8 d;
@@ -32,11 +29,12 @@ s32 func_020da798(const u8 *a, const u8 *b, u32 *c) {
         }
         p = b;
     }
-    if (*a == '!' || *a == '*') {
-        d = p[0];
-        e = *(a++);
-        p += 1;
-        if (d != e) {
+    if (*(u8 *) a == '!' || *(u8 *) a == '*') {
+        e = *a;
+        d = *p;
+        p++;
+        a++;
+        if (e != d) {
             return 0;
         }
     L840:
@@ -84,7 +82,7 @@ s32 func_020da798(const u8 *a, const u8 *b, u32 *c) {
             }
             p++;
         }
-        if (d == 'V') {
+        if (*a == 'V') {
             return 0;
         }
     }

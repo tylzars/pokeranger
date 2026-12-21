@@ -12,6 +12,11 @@ struct Unk020687d0C {
     /* 0c */ s16 mUnk_0c;
 };
 
+struct Unk020687d0D {
+    /* 00 */ u8 pad_00[0x14];
+    /* 14 */ Unk020687d0C mUnk_14;
+};
+
 struct Unk020687d0B {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ u16 mUnk_0c;

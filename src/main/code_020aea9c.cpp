@@ -31,36 +31,27 @@ void func_020aee68(Unk020a9b4cA *a, u32 b) {
     }
 }
 
-Unk020aef18D func_020aee60(Unk020aef18D *a, s32 b) {
-    return *a;
+Unk020aef18D func_020aee60(const Unk020aef18D &a, s32 b) {
+    return a;
 }
 
-Unk020aef18D func_020aee58(Unk020aef18D *a) {
-    return *a;
+void func_020aee58(Unk020aef18D *a, const Unk020aef18D &b) {
+    a->mUnk_00 = b.mUnk_00;
 }
 
-// non-matching: size, frame: a second compare of the allocation result against zero follows the first (cmp r4, #0;
-// beq.n) before the call to func_020aef24; the frame is 8 bytes larger; the allocation result is in r4 and the
-// parameter in r5, where the parameter is in r4 and the allocation result in r5; 8 bytes larger
+inline Unk020aef18B::Unk020aef18B() : mUnk_54(0), mUnk_58(0) {
+    func_020aef18(&mUnk_5c);
+    func_020aee8c(OFFSET_PTR(UnkStruct_020636ac, this, 0x68), 0x800);
+    func_020aee80(&mUnk_a0);
+    func_020aee7c(&mUnk_ac);
+    func_020aee68(&mUnk_a0, 0x80);
+    func_020aee58(&mUnk_ac, func_020aee60(func_020aed14(&mUnk_a0), 0));
+    func_02029f5c(&mUnk_00, 1);
+}
+
 Unk020aef18C *func_020aed98(Unk020aef18C *a) {
     UnkStruct_020ad118 s;
-    Unk020aef18B *b;
-    b = (Unk020aef18B *) func_020b2118(0xb0);
-    if (b != 0) {
-        new (OFFSET_PTR(DemoPen, b, 0)) DemoPen;
-        b->mUnk_54 = 0;
-        b->mUnk_58 = 0;
-        func_020aef18(&b->mUnk_5c);
-        func_020aee8c(OFFSET_PTR(UnkStruct_020636ac, b, 0x68), 0x800);
-        func_020aee80(&b->mUnk_a0);
-        func_020aee7c(&b->mUnk_ac);
-        func_020aee68(&b->mUnk_a0, 0x80);
-        Unk020aef18D c(func_020aed14(&b->mUnk_a0));
-        Unk020aef18D d(func_020aee60(&c, 0));
-        b->mUnk_ac = func_020aee58(&d);
-        func_02029f5c(b, 1);
-    }
-    a->mUnk_00 = b;
+    a->mUnk_00 = new Unk020aef18B;
     return a;
 }
 
@@ -72,7 +63,7 @@ Unk020aef18C *func_020aed28(Unk020aef18C *a) {
         func_020aecec(func_020aed20(&b->mUnk_a0), func_020aed14(&b->mUnk_a0), *(Unk020aef18G *) func_020d93b4(&e, 1));
         func_020aece0(&b->mUnk_a0);
         OFFSET_PTR(UnkStruct_020636ac, b, 0x68)->UnkStruct_020636ac::~UnkStruct_020636ac();
-        b->DemoPen::~DemoPen();
+        b->mUnk_00.DemoPen::~DemoPen();
         func_020b20cc(b);
     }
     return a;

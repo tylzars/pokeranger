@@ -20,8 +20,8 @@ extern u8 OSi_Initialized[];
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
 
-// non-matching: pool, regs, order: 12 bytes smaller; push {lr} vs push {r4, r5, lr}; the base pointer and the zero of
-// the clear loop in caller-saved registers vs r4 and r5
+// non-matching: pool, regs, order: the stack-size pool word before the data_020f6a84 pool word vs after it; the state
+// store before the priority store vs after it; 18 words differ (first +0x48)
 void func_020c65fc(void) {
     s32 i;
     u8 *a;

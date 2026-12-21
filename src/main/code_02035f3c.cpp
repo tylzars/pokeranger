@@ -478,8 +478,10 @@ void func_02036f7c(UnkStruct_020346f0 *a, Vec3 *b) {
     }
 }
 
-// non-matching: frame, order: same size and instructions; the stack slots at +28 and +32 are +48 and +52, the slot at
-// +36 is +28, the four slots +40..+52 are +32..+44
+enum Unk02036684A { Unk02036684A_0, Unk02036684A_1 };
+
+// non-matching: frame, order: the stack slots at +32 and +36 vs +48 and +52, the four slots
+// +40..+52 vs +32..+44; 15 words differ (first +0x284)
 int func_02036684(UnkStruct_020346f0 *a, Vec3 *b, s32 c) {
     Vec3 v1[4];
     v1[0].z = 0;
@@ -500,7 +502,7 @@ int func_02036684(UnkStruct_020346f0 *a, Vec3 *b, s32 c) {
     s32 d1;
     s32 d2;
     s32 f = c & 1;
-    s32 k;
+    Unk02036684A k;
     s32 v4;
     Unk02003260H *n1 = 0;
     s32 m;
@@ -528,7 +530,7 @@ int func_02036684(UnkStruct_020346f0 *a, Vec3 *b, s32 c) {
     for (i = 0; i < 4; i++) {
         if (f == 0) {
             t = (func_02007818(&a->mUnk_648) != 0 ? (Unk02003260H *) a->mUnk_648.mUnk_00 : n1)->vfunc_101(i & 3);
-            k = i & 3;
+            k = (Unk02036684A) (i & 3);
             u = t;
             m = i * 12;
             func_020b144c(&v1[i], &u);

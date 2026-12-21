@@ -49,7 +49,7 @@ public:
     virtual s32 func_v8(s32 a);
     virtual s32 func_v9(s32 a, s32 b);
     virtual void func_v10(s32 a);
-    virtual s32 func_v11(s32 a, s32 b, s32 c);
+    virtual void func_v11(s32 a, s32 b, s32 c);
     virtual void func_v12();
     virtual void func_v13();
     virtual void func_v14();

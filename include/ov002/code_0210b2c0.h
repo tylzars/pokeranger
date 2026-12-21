@@ -42,7 +42,10 @@ public:
 };
 
 struct Unk0210b870B {
-    /* 00 */ u8 pad_00[0x8];
+    Unk0210b870B() {}
+    ~Unk0210b870B() {}
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;

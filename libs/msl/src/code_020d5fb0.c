@@ -135,7 +135,8 @@ void func_020d67d8(Unk020d5ef4 *out, u64 v) {
     out->mUnk_02 = out->mUnk_04 - 1;
 }
 
-// non-matching: sched: movmi r3, lr at +0x5c after the add and sub vs before them; 2 words differ (first +0x58)
+// non-matching: regs, sched: the length in r3 and the skip count in r4 from +0x40 to +0x60 vs r4 and r3; 9 words differ
+// (first +0x40)
 void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
     u8 buf[0x44];
     u32 acc;
@@ -158,11 +159,11 @@ void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
             i = a->mUnk_04;
             pa = a->mUnk_05;
             k = n - lo - 1;
-            pa += k;
             if (k < 0) {
                 k = 0;
                 lo = n - 1;
             }
+            pa += k;
             i -= k;
             pb = b->mUnk_05 + lo;
             lo++;
