@@ -327,8 +327,8 @@ UnkStruct_0207e554::~UnkStruct_0207e554() {
     OFFSET_PTR(Unk0202c330, this, 0x6fc4)->~Unk0202c330();
 }
 
-// non-matching: size: 4 calls to _ZN11Unk0202c330C1Et after the stores at +0x6fb4..+0x6fc0 vs stores at
-// +0x7150..+0x7164 before them; 20 bytes larger
+// non-matching: size: 0x4b4 vs 0x4a0 bytes, 135 words from +0xc; 4 calls to _ZN11Unk0202c330C1Et each behind a cmp/beq
+// and after the stores at +0x6fb4..+0x6fc0 vs 4 plain calls before those stores; 20 bytes larger
 UnkStruct_0207e554::UnkStruct_0207e554(const Unk020737c8D &a) : UnkStruct_02071058(a) {
     Unk020b4f84 u;
     FSFile f;

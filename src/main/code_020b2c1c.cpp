@@ -715,8 +715,6 @@ u8 func_020b2d58(Unk020f4fd8 *a, s32 b, void *c, s32 d, ...) {
     return 0;
 }
 
-// non-matching: size, frame: the b.n to the next instruction after the last case body (at +0x6a) is missing; 2 bytes
-// smaller, pool words move by 4
 s32 func_020b2cc4(Unk020f4fd8 *a, s32 b, void *c, s32 d, ...) {
     s32 e;
     func_020cf57c(a->mUnk_04);
@@ -727,6 +725,9 @@ s32 func_020b2cc4(Unk020f4fd8 *a, s32 b, void *c, s32 d, ...) {
             break;
         case 0x1202:
             e = func_020cfc70((u32) c, b, d, 0, 0, 0, 7, 10, 2);
+            break;
+        default:
+            e = e;
             break;
     }
     func_020cf56c(a->mUnk_04);

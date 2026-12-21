@@ -2,8 +2,8 @@
 
 #pragma thumb off
 
-// non-matching: frame, regs, sched: push list has r6 and sub sp is #16, not #12; loads of the three members of b and c
-// come in another order
+// non-matching: frame, regs, sched: push {r4, r5, r6, lr} vs push {r4, r5, lr} at +0x0 and sub sp #16 vs #12, 26 words
+// differ; the loads of the three members of b come before those of c vs after them
 int func_0204fe18(Unk0204fe90 *a, Vec3 *b, Vec3 *c) {
     Vec3 v;
     s32 h = b->x;

@@ -43,7 +43,7 @@ void UnkStruct_021017fc::func_ov000_020fe058(s32 a) {
     reg_G3_MTX_TRANS = (0x1000);
     G3_RotZ(func_ov000_02100f6c(d), func_ov000_02100f84(d));
 
-    func_ov000_020fdf3c_inline(mUnk_180.mUnk_00, func_ov000_02100fa0(mUnk_180.mUnk_04 - 1) - 2,
+    func_ov000_020fdf3c_inline((Unk020ffee4) mUnk_180.mUnk_00, func_ov000_02100fa0(mUnk_180.mUnk_04 - 1) - 2,
                                func_ov000_02100fa0(mUnk_180.mUnk_08 - 1) - 2, mUnk_180.mUnk_0c, 0xf);
     if (mUnk_180.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = mUnk_180.mUnk_10 >> (4 - (mUnk_180.mUnk_00 == 2));

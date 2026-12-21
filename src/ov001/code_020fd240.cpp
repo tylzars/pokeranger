@@ -31,13 +31,10 @@ static inline const s32 &func_ov001_020fe050_inline(const s32 &x, const s32 &y) 
     return x < y ? y : x;
 }
 
-static inline u32 func_ov001_020fd744_inline2(s32 f, s32 y, s32 x, u32 p, u32 k) {
-    return ((x << 23) | ((y << 20) | ((p >> 3) | (f << 26) | 0x40000000))) | k;
-}
-
 static inline void func_ov001_020fd744_inline(Unk020fb59cC *s, u32 k) {
-    reg_G3_TEXIMAGE_PARAM = func_ov001_020fd744_inline2(s->mUnk_00, func_ov001_020feaf0(s->mUnk_04 - 1) - 2,
-                                                        func_ov001_020feaf0(s->mUnk_08 - 1) - 2, s->mUnk_0c, k);
+    reg_G3_TEXIMAGE_PARAM =
+        func_ov001_020fd744_inline2((Unk020fd744) s->mUnk_00, func_ov001_020feaf0(s->mUnk_04 - 1) - 2,
+                                    func_ov001_020feaf0(s->mUnk_08 - 1) - 2, s->mUnk_0c, k);
     if (s->mUnk_10 != -1) {
         s32 t = 0;
         if (s->mUnk_00 == 2) {
@@ -205,8 +202,6 @@ void func_ov001_020fe050(Unk020fb6ccB *a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: regs, sched: four copies of the following: the ldr of the +0 member comes after the shifts of the call
-// results instead of before them; 32 words differ
 void func_ov001_020fdd6c(UnkStruct_020fb59c *a, s32 b) {
     u32 r;
     u32 s;
@@ -249,8 +244,6 @@ void func_ov001_020fdd6c(UnkStruct_020fb59c *a, s32 b) {
     }
 }
 
-// non-matching: regs, sched: the ldr of the +0 member comes after the shifts of the call results instead of before
-// them; 8 words differ
 void func_ov001_020fdaec(UnkStruct_020fb6ccC *a, u32 b) {
     Unk020b2bfc r;
     s32 q;
@@ -293,8 +286,6 @@ void func_ov001_020fdaec(UnkStruct_020fb6ccC *a, u32 b) {
     func_ov001_020fd744(a, e, (func_020d8bb4(g, 0x1770) + 0x800) >> 12, h - 0xfa0, -2, (0x1000 - j) / 2, 0x4000);
 }
 
-// non-matching: regs, sched: the ldr of the +0 member comes after the shifts of the call results instead of before
-// them; 8 words differ
 void func_ov001_020fda34(UnkStruct_020fb6ccC *a, Unk020fb59cC *b, s32 c, s32 d, s16 e) {
     func_ov001_020fd744_inline(b, 0xf0000);
     reg_G3_POLYGON_ATTR = (e * 31 / 0x1000 << 16) | 0x010000c0;
@@ -303,8 +294,6 @@ void func_ov001_020fda34(UnkStruct_020fb6ccC *a, Unk020fb59cC *b, s32 c, s32 d, 
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: regs, sched: three copies of the following: the ldr of the +0 member comes after the shifts of the call
-// results instead of before them; 27 words differ
 void func_ov001_020fd84c(UnkStruct_020fb6ccC *a, s32 b, s16 c, s16 d) {
     Unk020fb59cC *s;
     s32 r;
@@ -327,8 +316,6 @@ void func_ov001_020fd84c(UnkStruct_020fb6ccC *a, s32 b, s16 c, s16 d) {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: regs, sched: the ldr of the +0 member comes after the shifts of the call results instead of before
-// them; 9 words differ
 void func_ov001_020fd744(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = 0x011e00d0;

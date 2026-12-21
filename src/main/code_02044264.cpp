@@ -23,8 +23,6 @@
 
 #pragma thumb on
 
-// non-matching: regs, sched: 5 words differ from +0xf4: the data_020f398c pointer is loaded into r2 and the clamped
-// index is kept in r1, not the pointer in r1 and the index in r0; the stack value shifted left by 5 goes to r3, not r1
 void func_02044264(UnkStruct_020346f0 *a, s32 b, s32 c) {
     u8 r7;
     if (a->mUnk_639 != 0) {
@@ -81,7 +79,11 @@ void func_02044264(UnkStruct_020346f0 *a, s32 b, s32 c) {
                 if (d > 0) {
                     s32 g;
                     Unk020f398c *h = data_020f398c;
-                    g = *(u8 *) (u * 32 + ((s32) h->mUnk_0c + ((u32) (d - 1) > 31 ? 31 : d - 1)));
+                    d--;
+                    if ((u32) d > 31) {
+                        d = 31;
+                    }
+                    g = *(u8 *) (u * 32 + ((u8 *) h->mUnk_0c + d));
                     if (g > 0) {
                         t = t * g;
                         a->mUnk_70c += t / 100;

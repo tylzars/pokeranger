@@ -110,8 +110,9 @@ void func_0202601c(Unk02022808 *a) {
     }
 }
 
-// non-matching: frame, regs, order: k lives in fp and sl=j vs k spilled at [sp,#44]; the i-1 and i elements loaded
-// together vs loaded in separate steps; l and m in r7, r6 vs r6, r5
+// non-matching: frame, regs, order: add r0, sl, r0 and str r0, [sp, #44] at +0x4c vs add fp, sl, r0; ldr fp, [sp,
+// #52] at +0x98 vs no ldr fp; ldrsh r3, ldrsh r2 at +0x68 vs ldrsh r5, ldrsh r3; the i element loads at +0x90 vs
+// +0x80; str sl, [sp, #16] at +0x70 vs +0x5c; 108 words differ (first +0x4c)
 void func_02025bbc(Unk02022808 *a) {
     s32 z;
     s32 u;

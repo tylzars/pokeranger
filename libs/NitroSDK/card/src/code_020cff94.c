@@ -24,10 +24,8 @@ void DC_WaitWriteBufferEmpty(void);
 void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 
-// non-matching: size: 4 bytes larger; the load at +0xe0 in the first loop: ldr r0, [r1, #0xe0] after mov r1, r6 vs ldr
-// r0, [r6, #0xe0]
 void func_020cff94(u32 a, u32 b, u8 *c, u32 d, void (*e)(void *a), void *f, s32 g) {
-    CARDiCommon *r = &gAccessState;
+    CARDiCommon *const r = &gAccessState;
     Unk020f90a0 *k = &data_020f90a0;
     u32 h;
 
@@ -61,8 +59,6 @@ void func_020cff94(u32 a, u32 b, u8 *c, u32 d, void (*e)(void *a), void *f, s32 
     func_020d00bc(r);
 }
 
-// non-matching: size: 12 bytes larger; the address of the member at +0xdc: pool word vs add r0, r7, #0xdc; the update
-// of +0xe0: load into r2 through a copy of r7 vs r7 used directly
 void func_020d00bc(void *a) {
     Unk020f90a0 *k = &data_020f90a0;
     CARDiCommon *r;
@@ -73,24 +69,26 @@ void func_020d00bc(void *a) {
     if (func_020d058c(k) != 0) {
         ((void (*)(Unk020f90a0 *)) k->mUnk_00)(k);
     }
-    r = &gAccessState;
-    r->mCmd->mUnk_00 = 0;
-    b = r->mCallback;
-    c = r->mCallbackArg;
-    d = OS_DisableInterrupts();
-    r->mFlag = r->mFlag & ~0xc;
-    func_020c63a4(&r->mBusyQ);
-    if (r->mFlag & 0x10) {
-        OS_WakeupThreadDirect(&r->mThread);
-    }
-    OS_RestoreInterrupts(d);
-    if (b != 0) {
-        b(c);
+    {
+        CARDiCommon *const e = &gAccessState;
+
+        r = e;
+        r->mCmd->mUnk_00 = 0;
+        b = r->mCallback;
+        c = r->mCallbackArg;
+        d = OS_DisableInterrupts();
+        r->mFlag = r->mFlag & ~0xc;
+        func_020c63a4(&r->mBusyQ);
+        if (r->mFlag & 0x10) {
+            OS_WakeupThreadDirect(&r->mThread);
+        }
+        OS_RestoreInterrupts(d);
+        if (b != 0) {
+            b(c);
+        }
     }
 }
 
-// non-matching: size: 4 bytes smaller; the word at +0x1c: one load reused after the compare vs three loads at +0x18,
-// +0x1c, +0x20 after the compare
 void func_020d0160(Unk020f90a0 *a) {
     CARDiCommon *r = &gAccessState;
     u32 *d;
@@ -124,13 +122,14 @@ void func_020d0160(Unk020f90a0 *a) {
                 }
             }
         } while (e & 0x80000000);
-        if (d == (u32 *) r->mDst) {
+        if (d == (u32 *) gAccessState.mDst) {
             h = (u32) r->mSrc + 0x200;
+            h = (u32) h;
             i = (u32) r->mDst + 0x200;
             j = r->mLen - 0x200;
-            r->mSrc = (u8 *) h;
-            r->mDst = (u8 *) i;
-            r->mLen = j;
+            gAccessState.mSrc = (u8 *) h;
+            gAccessState.mDst = (u8 *) i;
+            gAccessState.mLen = j;
             if (j == 0) {
                 return;
             }
@@ -140,7 +139,6 @@ void func_020d0160(Unk020f90a0 *a) {
     }
 }
 
-// non-matching: size: 4 bytes larger; the two flag values in the range test: r1 and r3 vs r3 and r1
 u32 func_020d0260(Unk020f90a0 *a) {
     CARDiCommon *r = &gAccessState;
     u32 e = (u32) r->mDst;
@@ -149,22 +147,20 @@ u32 func_020d0260(Unk020f90a0 *a) {
     u32 c = 0;
     u32 d = 0;
     u32 g;
-    u32 h;
     u32 i;
     u32 j;
 
     if ((e & 3) == 0 && r->mDma <= 3) {
         g = (u32) OS_GetDTCMAddress();
-        h = e + f;
         i = 1;
         j = b;
-        if (h > 0x01ff8000) {
+        if (e + f > 0x01ff8000) {
             if (e < 0x2000000) {
                 j = 1;
             }
         }
         if (j == 0) {
-            if (g >= h || g + 0x4000 <= e) {
+            if (g >= e + f || g + 0x4000 <= e) {
                 i = 0;
             }
         }
@@ -201,8 +197,6 @@ u32 func_020d0260(Unk020f90a0 *a) {
     return b;
 }
 
-// non-matching: size: 12 bytes larger; the address of the member at +0xdc: pool word vs add r0, r7, #0xdc; the update
-// of +0xe0: load into r2 through a copy of r7 vs r7 used directly
 void func_020d03bc(void) {
     CARDiCommon *r;
     void (*a)(void *a);
@@ -214,9 +208,11 @@ void func_020d03bc(void) {
     gAccessState.mDst += 0x200;
     gAccessState.mLen -= 0x200;
     if (gAccessState.mLen == 0) {
+        CARDiCommon *const e = &gAccessState;
+
         OS_DisableIrqMask(0x80000);
         OS_ResetRequestIrqMask(0x80000);
-        r = &gAccessState;
+        r = e;
         r->mCmd->mUnk_00 = 0;
         a = r->mCallback;
         b = r->mCallbackArg;
@@ -235,10 +231,8 @@ void func_020d03bc(void) {
     }
 }
 
-// non-matching: size: 12 bytes larger; the base address: pool word at each use vs kept in r4; the frame: stmfd {lr}
-// plus sub sp, #4 vs push {r4, lr}
 void func_020d0494(void) {
-    CARDiCommon *r = &gAccessState;
+    CARDiCommon *const r = &gAccessState;
     u32 a;
 
     MIi_CardDmaCopy32(r->mDma, (void *) 0x04100010, r->mDst, 0x200);

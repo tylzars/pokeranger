@@ -15,8 +15,9 @@ static inline s32 func_020569d0_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: size, frame: sub sp is #140 against #132; the six zero stores use six pool offsets where a loop of two
-// iterations steps by 24; the 32-iteration copy loops use other registers and spill slots; 32 bytes larger
+// non-matching: size, frame: sub sp #140 vs #132; six zero stores at six pool offsets vs a loop of two iterations
+// with stride 24 and three stores; the allocation result in r5 vs r6; the pool-offset load at +0xb8 in r6 vs r7; spill
+// slot sp+44 vs sp+36; the shift mask in r5 vs r3 at +0xd8; 32 bytes larger
 Unk020519ccP::Unk020519ccP(s32 a) {
     FSFile f;
     Unk020b4f84 *t;

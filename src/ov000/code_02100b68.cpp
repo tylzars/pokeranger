@@ -96,34 +96,26 @@ Unk02101820B *func_ov000_02100d68(Unk02101820B *g, s32 a, const u8 *b, s32 c, s3
     return g;
 }
 
-// non-matching: size, frame: first division result stored at sp+8 vs sp+4; the first packed word built with lsrs
-// r1,r0,#16 and lsls r0,r1,#16 vs lsrs r0,r0,#16 and lsls r1,r0,#16; the second packed word with adds r3,r0,#0 at +0x54
-// and orrs r3,r6 at +0x58 vs adds r6,r0,#0 at +0x54 and orrs r6,r1 at +0x56; one packed word spilled to sp+4 vs kept in
-// a register; 8 bytes larger
 void func_ov000_02100c84(Unk02101820B *a, s32 b, s32 c, s32 d) {
     s32 e = _s32_div_f(b - 0x80000, 0x80);
     s32 f = _s32_div_f(-(c - 0x60000), 0x60);
     u32 g = (u32) (a->mUnk_04 << 12) >> 8;
     s32 h = _u32_div_f(a->mUnk_08 << 12, 0xc0);
     reg_G3_TEXCOORD = 0;
-    u32 n = (u16) (s16) (f + h);
-    u32 i = n << 16;
-    reg_G3_VTX_16 = (u16) (s16) (e - g) | i;
+    u32 i = (u16) (s16) (f + h) << 16;
+    u32 n = (u16) (s16) (e - g);
+    reg_G3_VTX_16 = n | i;
     reg_G3_VTX_16 = (u16) (s16) d;
-    reg_G3_TEXCOORD = (u16) (a->mUnk_04 << 20 >> 16);
+    reg_G3_TEXCOORD = (u16) (s16) (a->mUnk_04 << 4);
     u32 o = (u16) (s16) (e + g);
     reg_G3_VTX_XY = o | i;
-    reg_G3_TEXCOORD = (u16) (a->mUnk_04 << 20 >> 16) | (u16) (a->mUnk_08 << 20 >> 16) << 16;
+    reg_G3_TEXCOORD = (u16) (s16) (a->mUnk_04 << 4) | (u16) (s16) (a->mUnk_08 << 4) << 16;
     u32 j = (u16) (s16) (f - h) << 16;
     reg_G3_VTX_XY = o | j;
-    reg_G3_TEXCOORD = (u16) (a->mUnk_08 << 20 >> 16) << 16;
+    reg_G3_TEXCOORD = (u16) (s16) (a->mUnk_08 << 4) << 16;
     reg_G3_VTX_XY = n | j;
 }
 
-// non-matching: size, frame: first division result stored at sp+16 vs sp+12; the first packed word built with lsrs
-// r1,r0,#16 and lsls r0,r1,#16 vs lsrs r0,r0,#16 and lsls r1,r0,#16; the second packed word with adds r3,r0,#0 at +0x88
-// and orrs r3,r6 at +0x8c vs adds r6,r0,#0 at +0x88 and orrs r6,r1 at +0x8a; one subtract result spilled to sp+12 vs
-// kept in a register; 8 bytes larger
 void func_ov000_02100b68(Unk02101820B *a, s32 b, s32 c, s32 d, s32 e) {
     s32 f = _s32_div_f(b - 0x80000, 0x80);
     s32 g = _s32_div_f(-(c - 0x60000), 0x60);
@@ -132,16 +124,16 @@ void func_ov000_02100b68(Unk02101820B *a, s32 b, s32 c, s32 d, s32 e) {
     s64 m = _u32_div_f(a->mUnk_08 << 12, 0xc0);
     s32 j = (s32) ((m * h + 0x800) >> 12);
     reg_G3_TEXCOORD = 0;
-    u32 n = (u16) (s16) (g + j);
-    u32 k = n << 16;
-    reg_G3_VTX_16 = (u16) (s16) (f - i) | k;
+    u32 k = (u16) (s16) (g + j) << 16;
+    u32 n = (u16) (s16) (f - i);
+    reg_G3_VTX_16 = n | k;
     reg_G3_VTX_16 = (u16) (s16) d;
-    reg_G3_TEXCOORD = (u16) (a->mUnk_04 << 20 >> 16);
+    reg_G3_TEXCOORD = (u16) (s16) (a->mUnk_04 << 4);
     u32 o = (u16) (s16) (f + i);
     reg_G3_VTX_XY = o | k;
-    reg_G3_TEXCOORD = (u16) (a->mUnk_04 << 20 >> 16) | (u16) (a->mUnk_08 << 20 >> 16) << 16;
+    reg_G3_TEXCOORD = (u16) (s16) (a->mUnk_04 << 4) | (u16) (s16) (a->mUnk_08 << 4) << 16;
     u32 l = (u16) (s16) (g - j) << 16;
     reg_G3_VTX_XY = o | l;
-    reg_G3_TEXCOORD = (u16) (a->mUnk_08 << 20 >> 16) << 16;
+    reg_G3_TEXCOORD = (u16) (s16) (a->mUnk_08 << 4) << 16;
     reg_G3_VTX_XY = n | l;
 }

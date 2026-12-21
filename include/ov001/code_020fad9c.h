@@ -23,6 +23,12 @@ struct Unk020fb59cC {
     /* 10 */ s32 mUnk_10;
 };
 
+enum Unk020fd744 { Unk020fd744_0, Unk020fd744_1, Unk020fd744_2 };
+
+static inline u32 func_ov001_020fd744_inline2(Unk020fd744 f, s32 y, s32 x, u32 p, u32 k) {
+    return ((x << 23) | ((y << 20) | ((p >> 3) | (f << 26) | 0x40000000))) | k;
+}
+
 struct Unk020fad9cE {
     /* 00 */ void *mUnk_00;
     /* 04 */ Unk020fb59cC mUnk_04[21];

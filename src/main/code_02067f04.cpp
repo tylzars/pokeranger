@@ -8,9 +8,9 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: 96 bytes larger; the locals held in r5..r9 are assigned to different registers (the
-// pointer loaded from data_020f46b0 in r9, not r6); the saved values of the two smull results and the narrowing shifts
-// are spilled to different stack slots
+// non-matching: size, frame: 0x92c vs 0x8cc bytes, 467 words from +0x10; the pointer loaded from data_020f46b0 in r9
+// vs r6; the locals held in r7, r8 and r6 vs r9, r8 and r7; the saved values of the two smull results and the narrowing
+// shifts are spilled to other stack slots vs the slots they use; 96 bytes larger
 void func_02067f04(Unk02068fa4 *a) {
     Unk02068fa4_B *p = &a->mUnk_3c;
     Unk020b2bfc v;

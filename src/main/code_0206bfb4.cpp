@@ -42,10 +42,9 @@ s32 func_0206ca98(s32 a) {
     return 0;
 }
 
-// non-matching: size, frame: the pushed registers lack sl, so the locals sit in different registers (the value of the
-// call to func_020669bc in r8, not r9; the value of the vfunc_08 / func_0206ca98 result in r9, not sl); the sp
-// adjustment is 20, not 24; the two products are formed after the first func_020b11c4 call, not before it; 4 bytes
-// smaller
+// non-matching: size, frame: push {r4-r9, lr} vs push {r4-r9, sl, lr}; sub sp #20 vs #24; the value of the
+// func_020669bc call in r8 vs r9; the value of the vfunc_08 / func_0206ca98 result in r9 vs sl; the product feeding the
+// second func_020b11e8 call after the first func_020b11c4 call vs before it; 4 bytes smaller
 void func_0206c838(Unk020655e0B *a, s32 b) {
     Unk02003260G g;
     Unk02003260G *p = &g;

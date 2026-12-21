@@ -20,9 +20,8 @@
 
 #pragma thumb on
 
-// non-matching: frame, regs, order: loop counter is r6 and the func_0204487c result r4 vs counter r4 and result r6,
-// spill slots sp+4/sp+8 swapped; the mUnk_694 stores load x, y, z one by one vs y and z loaded first
 void func_020384c8(UnkStruct_020346f0 *a, Vec3 *b) {
+    int l;
     int c;
     int d;
     s32 e;
@@ -129,7 +128,7 @@ void func_020384c8(UnkStruct_020346f0 *a, Vec3 *b) {
             break;
         case 10:
             if (a->mUnk_4a0 == 0 && a->mUnk_623 == 0) {
-                int l;
+
                 int m;
                 int h;
                 int k;
@@ -137,8 +136,8 @@ void func_020384c8(UnkStruct_020346f0 *a, Vec3 *b) {
                 m = a->mUnk_6bc;
                 q = *a->vfunc_76();
                 j = -6434;
-                k = 0;
                 l = 0;
+                k = 0;
                 for (; k < 5; k++) {
                     h = func_0204487c(m + j);
                     j += 0xc91;
@@ -173,9 +172,12 @@ void func_020384c8(UnkStruct_020346f0 *a, Vec3 *b) {
             a->mUnk_61a = 11;
         case 11:
             if (a->mUnk_4a0 == 1) {
-                a->mUnk_688 = a->mUnk_694.x;
-                a->mUnk_68c = a->mUnk_694.y;
-                a->mUnk_690 = a->mUnk_694.z;
+                s32 x = a->mUnk_694.x;
+                s32 y = a->mUnk_694.y;
+                s32 z = a->mUnk_694.z;
+                a->mUnk_688 = x;
+                a->mUnk_68c = y;
+                a->mUnk_690 = z;
             }
             if (a->mUnk_618 == 101) {
                 i = a->mUnk_6f8;

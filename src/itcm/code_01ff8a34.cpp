@@ -36,29 +36,27 @@
 
 #pragma thumb off
 
-// non-matching: regs, order: the mov at +0x10: r4 vs r5; the ldr at +0x18: r9 vs r8; the mov at +0x1c: r7 vs r9; the
-// ldr at +0x2c: r6 vs r4; the ldrh at +0x3c: r5 vs r7; the mov at +0x58: r8 vs r6
 void func_01ff8a34(Unk02007048 *a, u32 b) {
-    Unk01ff8a34B *p;
-    u32 i;
     s32 s;
-    s32 d;
-    u32 m;
+    Unk01ff8a34B *p;
     u32 n;
+    s32 d;
+    u32 i;
     u32 v;
+    u32 m;
     Unk020b60f8B *e;
 
     p = (Unk01ff8a34B *) a->mUnk_38[b].mUnk_00;
     s = 0;
     d = func_020b63b8((Unk020b63a0 *) &a->mUnk_3c);
-    m = reg_OS_IE;
     n = a->mUnk_38[b].mUnk_04;
+    m = reg_OS_IE;
     OS_SetIrqMask(m & ~1);
     func_020b6750(data_020f5008, 0x84);
     for (i = 0; i < n; i++) {
         e = &a->mUnk_34[p[i].mUnk_00];
         v = e->mUnk_04;
-        func_020b6674(data_020f5008, 0x85, e->mUnk_00, d + s, v);
+        func_020b6674(data_020f5008, 0x85, a->mUnk_34[p[i].mUnk_00].mUnk_00, d + s, v);
         s += v;
     }
     func_020b6750(data_020f5008, 0x86);
@@ -86,22 +84,22 @@ void func_01ff8b04(Unk02007048 *a) {
     a->mUnk_84 = a->mUnk_84 | 0x80;
 }
 
-// non-matching: regs: the mov at +0x40: r8 vs r9; the ldr at +0x58: r9 vs r4; the cmp at +0x88: r4 vs r8; the cmp at
-// +0xa8: r8 vs r9
 void func_01ff8bbc(Unk01ff8bbc *a) {
-    Unk02007354 *p;
     Unk02007354 *n;
     s32 v;
     s32 w;
+    s32 w2;
     s32 c;
     s32 x;
     s32 y;
     s32 z;
+    Unk02007354 *p;
     s32 k;
 
     func_020b11e8(data_020f1890 + data_020f188c, 3);
     func_02007330(&a->mUnk_44);
     w = func_020b11c4();
+    w2 = w * 2;
     x = 23;
     y = 23;
     z = 63;
@@ -110,7 +108,7 @@ void func_01ff8bbc(Unk01ff8bbc *a) {
         c = p->mUnk_2c;
         if (c == -1) {
             v = *p->vfunc_08();
-            if (v > w * 2) {
+            if (v > w2) {
                 c = x;
                 x++;
                 if (x == 64) {

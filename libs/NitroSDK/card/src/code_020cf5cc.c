@@ -10,13 +10,10 @@ void func_020cf658(u32 a) {
     data_020f8a24 = a;
 }
 
-// non-matching: size: 4 bytes larger; mov r1, r4 before the first flag load vs no mov; the gAccessState address and the
-// +0xdc address: r4 and r6 vs r6 and r4
 u32 func_020cf5fc(void) {
+    CARDiCommon *const b = &gAccessState;
     u32 a;
-    CARDiCommon *b;
 
-    b = &gAccessState;
     a = OS_DisableInterrupts();
     while ((b->mFlag & 4) != 0) {
         func_020c6418(&b->mBusyQ);

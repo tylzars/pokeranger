@@ -16,16 +16,13 @@
 
 #pragma thumb on
 
+static inline void func_ov000_020ffee4_inline2(Unk020ffee4 a, s32 b, s32 c, u32 d, u32 e) {
+    reg_G3_TEXIMAGE_PARAM = ((c << 23) | ((b << 20) | ((d >> 3) | (a << 26) | 0x40000000))) | e;
+}
+
 static inline void func_ov000_020ffee4_inline(Unk02101820B *a, u32 b) {
-    s32 c;
-    s32 d;
-    u32 e;
-    s32 f;
-    e = a->mUnk_0c;
-    c = func_ov000_02100fa0(a->mUnk_08 - 1) - 2;
-    d = func_ov000_02100fa0(a->mUnk_04 - 1) - 2;
-    f = a->mUnk_00;
-    reg_G3_TEXIMAGE_PARAM = (f << 26) | (c << 23) | ((d << 20) | ((e >> 3) | 0x40000000)) | b;
+    func_ov000_020ffee4_inline2((Unk020ffee4) a->mUnk_00, func_ov000_02100fa0(a->mUnk_04 - 1) - 2,
+                                func_ov000_02100fa0(a->mUnk_08 - 1) - 2, a->mUnk_0c, b);
     if (a->mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) a->mUnk_10 >> (4 - (a->mUnk_00 == 2));
     }
@@ -42,10 +39,10 @@ static inline const s32 &func_ov000_02100500_inline(const s32 &a, const s32 &b) 
 // non-matching: frame, regs, order: sub sp #20 vs #12; stack arguments loaded after the first division call vs into r1
 // and r7 before it; first division result stored at sp+12 vs sp+0
 void func_ov000_02100a5c(Unk02101820B *a, s32 b, s32 c, s32 d, s16 e, s32 f, s32 g, s32 h) {
-    s32 i = _s32_div_f(f - 0x80000, 0x80);
-    s32 j = _s32_div_f(-(g - 0x60000), 0x60);
-    s32 k = Abs(_s32_div_f((d - b) << 12, 0x100));
-    s32 l = Abs(_s32_div_f((e - c) << 12, 0xc0));
+    s32 i = (f - 0x80000) / 0x80;
+    s32 j = -(g - 0x60000) / 0x60;
+    s32 k = Abs(((d - b) << 12) / 0x100);
+    s32 l = Abs(((e - c) << 12) / 0xc0);
     reg_G3_TEXCOORD = (u16) (b << 20 >> 16) | (u16) (c << 20 >> 16) << 16;
     reg_G3_VTX_16 = (u16) (s16) (i - k) | (u16) (s16) (j + l) << 16;
     reg_G3_VTX_16 = (u16) (s16) h;
@@ -61,8 +58,8 @@ void func_ov000_02100a5c(Unk02101820B *a, s32 b, s32 c, s32 d, s16 e, s32 f, s32
 // the stack arguments: sp+52 into r1 before the first division call and sp+56 into r1 after it vs sp+44 into r1 and
 // sp+48 into r6 both before it; the argument in r3 kept in r7 vs stored to sp+16
 void func_ov000_02100910(Unk02101820B *a, s32 b, s32 c, s32 d, s16 e, s32 f, s32 g, s32 h, s32 i) {
-    s32 j = _s32_div_f(f - 0x80000, 0x80);
-    s32 k = _s32_div_f(-(g - 0x60000), 0x60);
+    s32 j = (f - 0x80000) / 0x80;
+    s32 k = -(g - 0x60000) / 0x60;
     s64 l = i;
     s32 m = Abs((s32) (((s64) _s32_div_f((d - b) << 12, 0x100) * l + 0x800) >> 12));
     s32 n = Abs((s32) (((s64) _s32_div_f((e - c) << 12, 0xc0) * l + 0x800) >> 12));
@@ -184,9 +181,6 @@ void func_ov000_02100500(Unk020fdb7cB *a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: regs, sched: in each of the five blocks the shifts come after the load of the word at offset 0 and the
-// or chain starts with lsls r0,#26 and ends in r0 vs the shifts come before lsls r0,#26 and the chain ends in r3; 28
-// words differ
 void func_ov000_0210021c(UnkStruct_021017fc *a, s32 b) {
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
@@ -269,8 +263,6 @@ void func_ov000_020fff9c(UnkStruct_021017fc *a, s32 b) {
     func_ov000_020ffbf4(a, h, p, m - 0xfa0, -2, _s32_div_f(0x1000 - n, 2), 0x4000);
 }
 
-// non-matching: regs, sched: the or chain after the shifts at +0x20 starts with lsls r0,#26 and ends in r0 vs lsls
-// r0,#26 after the shifts and ends in r3
 void func_ov000_020ffee4(void *a, Unk02101820B *b, s32 c, s32 d, s16 e) {
     func_ov000_020ffee4_inline(b, 0x000f0000);
     reg_G3_POLYGON_ATTR = (_s32_div_f(e * 31, 0x1000) << 16) | 0x010000c0;
@@ -279,12 +271,8 @@ void func_ov000_020ffee4(void *a, Unk02101820B *b, s32 c, s32 d, s16 e) {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: size: 4 bytes larger; in each case the or chain after the shifts ends in r0 vs r3; str r0,[sp,#8]
-// and ldr r0,[sp,#8] vs no spill to sp+8; the 64-bit multiply at +0x172 follows negs r0,r4 and the division call vs
-// precedes them; asrs r6,r0,#31 vs asrs r1,r0,#31 then adds r6,r1,#0
 void func_ov000_020ffcfc(UnkStruct_021017fc *a, s32 b, s32 c, s32 d) {
     s32 e;
-    s64 f;
     switch (b) {
         case 0: {
             func_ov000_020ffee4_inline(&a->mUnk_90, 0x200f0000);
@@ -302,16 +290,12 @@ void func_ov000_020ffcfc(UnkStruct_021017fc *a, s32 b, s32 c, s32 d) {
     e = func_020c1718(d * 8 + 0x1000);
     reg_G3_POLYGON_ATTR = 0x011f00c0;
     reg_G3_BEGIN_VTXS = 1;
-    s64 g = _s32_div_f(c << 8, 2);
-    f = g * e;
-    s32 p = (s32) ((f + 0x800) >> 12) + 0x80000;
-    s32 q = _s32_div_f(-e, 1000) - 1;
-    func_ov000_02100b68(&a->mUnk_90, p, e * 150 + 0x32000, q, e * 2);
+    s32 g = (c << 8) / 2;
+    s64 f = (s64) g * e;
+    func_ov000_02100b68(&a->mUnk_90, (s32) ((f + 0x800) >> 12) + 0x80000, e * 150 + 0x32000, -e / 1000 - 1, e * 2);
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: regs, sched: the or chain after the shifts at +0x3c starts with lsls r0,#26 and ends in r0 vs lsls
-// r0,#26 after the shifts and ends in r3
 void func_ov000_020ffbf4(UnkStruct_021017fc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = 0x011e00d0;

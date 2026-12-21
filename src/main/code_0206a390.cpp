@@ -10,8 +10,6 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: the call at +0xe4..+0xfc has lsl r1, r9, #16 and lsr r1, r1, #16 before the bl and ldrh r0
-// in place of ldrh r1 at +0xe0; 4 bytes larger
 Unk0206a318B *func_0206a390(void *a, u32 b, UnkStruct_020346f0 *c, Vec3 *d, Vec3 *e, Vec3 *f, u16 g, u16 h, u16 i,
                             int j) {
     Unk0206a390 *k = (Unk0206a390 *) a;
@@ -96,7 +94,7 @@ Unk0206a318B *func_0206a390(void *a, u32 b, UnkStruct_020346f0 *c, Vec3 *d, Vec3
             p.z = (s32) (((s64) e->z * l->mUnk_30 + 0x800) >> 12);
             e = &p;
         }
-        if (func_0206e848((u32) (b << 16) >> 16) != 0) {
+        if (func_0206e848((u32) (u16) b) != 0) {
             if (func_020699d0((s32) a, b, (Unk02003260A *) c, d, e, s, h, (Unk020698d4_Q *) m, (Unk020698d4_P *) l) !=
                 0) {
                 if (l->mUnk_38_11 != 0) {

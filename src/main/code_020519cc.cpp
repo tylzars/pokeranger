@@ -42,9 +42,9 @@ static inline s32 func_0201c21c_inline(u32 a) {
     return 0;
 }
 
-// non-matching: size, frame: the counter and pointer of the 2048-iteration loop swap r1 and r2; the counts in the two
-// element-copy sections use different registers (r6/fp/sl/r9 against fp/r6/sl/r4), the first one keeps its allocation
-// in sp+4 where this version keeps it in a register; 4 bytes larger
+// non-matching: size, frame: the 2048-iteration loop counter in r2 vs r1 and its pointer in r1 vs r2; the counts in the
+// two element-copy sections in r6/fp/sl/r9 vs fp/r6/sl/r4; the first section's count in a register vs sp+4; 4 bytes
+// larger
 UnkStruct_020519cc::UnkStruct_020519cc(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     : Unk020519ccP(a->mUnk_00), mUnk_036c(0, 127), mUnk_0374(this), mUnk_1920(0), mUnk_1924(0), mUnk_1928(0),
       mUnk_192c(0), mUnk_1930(0), mUnk_1934(0), mUnk_1938(0), mUnk_193c(0), mUnk_1940(0), mUnk_1944(0),

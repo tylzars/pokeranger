@@ -238,8 +238,8 @@ void func_02040480(Vec3 *o, UnkStruct_020346f0 *a, int b) {
     *o = p;
 }
 
-// non-matching: size, frame: stack: the Vec3 at sp+0 and the Vec3 at sp+12 swap places; the byte doubling is lsls r6,
-// r0, #1, not adds r6, r0, r0; 4 bytes larger
+// non-matching: size, frame: the Vec3 at sp+0 vs the Vec3 at sp+12 swap places; lsls r6, r0, #1 vs adds r6, r0, r0;
+// three ldr/str pairs vs ldmia r2!, stmia r5! in the final copy; 4 bytes larger
 void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a) {
     Unk02040018C *x = (Unk02040018C *) a;
     s32 d = x->mUnk_4b8->mUnk_08 * 2;

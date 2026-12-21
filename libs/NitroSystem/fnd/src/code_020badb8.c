@@ -201,8 +201,6 @@ s32 func_020bbc88(Unk020ba6f4 *a, u32 b) {
     return 1;
 }
 
-// non-matching: regs: the sub at +0xa4: r1 vs r0; the lsr at +0xa8: r0 vs r1; the add at +0xac: r0 vs r1; the and at
-// +0xb8: r1 vs r0
 Unk020ba6f4 *func_020bbb74(u8 *a, s32 b, Unk020ba6f4 *c) {
     u32 d;
     s32 e;
@@ -223,10 +221,11 @@ Unk020ba6f4 *func_020bbb74(u8 *a, s32 b, Unk020ba6f4 *c) {
     if ((((e + 31) / 32) <= c->mUnk_08 ? c : func_020bbdc8(c, e / 32 + 1)) == 0) {
         return 0;
     }
-    g = b - 1;
+    g = b;
+    g -= 1;
     f = (g >> 2) + 1;
     c->mUnk_04 = f;
-    g = g & 3;
+    g = (u32) g & 3;
     while (b-- != 0) {
         d = *a++ | (d << 8);
         if (g-- == 0) {
@@ -628,8 +627,6 @@ void func_020bb4c4(u32 *a, u32 *b, s32 c) {
     }
 }
 
-// non-matching: regs, sched: ldr of c[0] at +0x48 before the add vs after the add; the str at +0x6c vs +0x74 after the
-// movcs; 9 words differ
 u32 func_020bb374(u32 *a, u32 *b, u32 *c, s32 d) {
     u32 e;
     u32 x;
@@ -643,8 +640,8 @@ u32 func_020bb374(u32 *a, u32 *b, u32 *c, s32 d) {
         x = b[0] + e;
         e = x < e ? 1 : 0;
         y = x + c[0];
-        a[0] = y;
         e += y < x ? 1 : 0;
+        a[0] = y;
         if (d - 1 <= 0) {
             break;
         }

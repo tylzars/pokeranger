@@ -64,8 +64,6 @@ static inline s32 func_020566ac_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: size: the allocation size is not multiplied by a register holding 1 (movs r1, #1 / muls); 4 bytes
-// smaller
 Unk02048accD::Unk02048accD() {
     FSFile f;
     Unk020b4f84 g;
@@ -76,7 +74,7 @@ Unk02048accD::Unk02048accD() {
     mUnk_08 = 0;
     data_020f44d0 = (Unk020f44d0 *) this;
     func_020b46d8(&f, data_020e6ff4);
-    mUnk_08 = (u8 *) func_020b20e8(func_020b4554(&f));
+    mUnk_08 = (u8 *) func_020b20e8(func_020b4554(&f) * (this != 0 ? 1 : 1));
     func_020b44a0(&f, mUnk_08, 0);
     DC_FlushRange(mUnk_08, func_020b4554(&f));
     n = func_020b4554(&f);
@@ -168,9 +166,9 @@ s32 func_0205657c() {
     return 0;
 }
 
-// non-matching: size, frame: sub sp is #172 against #148; the halfword at +0x22 and the one at +0x26 are loaded once
-// before each inner loop where it is reloaded in the loop; the three zero stack slots are at +0x58, +0x60, +0x68
-// where they are at +0x58, +0x5c, +0x60; 26 bytes larger
+// non-matching: size, frame: 0x3aa vs 0x390 bytes, 115 words from +0x2; sub sp is #172 vs #148; the halfword at +0x22
+// and the one at +0x26 are loaded once before each inner loop vs reloaded in the loop; the three zero stack slots are
+// at +0x58, +0x60, +0x68 vs +0x58, +0x5c, +0x60; 26 bytes larger
 void func_020561ec(Unk02059db8I *a, UnkStruct_020519cc *b) {
     s32 f0 = 0;
     s32 f1 = 0;

@@ -43,8 +43,6 @@ void *func_020cfef8(void) {
     return (void *) func_020d0160;
 }
 
-// non-matching: regs, order: the two calls taking the +0x100 address: mov r0, r5 vs mov r1, r6 then add r0, sl, #256;
-// 4 words differ
 void func_020cfd64(void *v) {
     CARDiCommon *a = v;
     u32 b;
@@ -78,7 +76,7 @@ void func_020cfd64(void *v) {
             a->mCmd->mUnk_0c = (u8 *) a->mSrc;
             a->mCmd->mUnk_10 = f;
         } else {
-            MI_CpuCopy8((void *) a->mSrc, f, i);
+            MI_CpuCopy8((void *) a->mSrc, (u8 *) a + 0x100, i);
             DC_FlushRange(a->mBackupCachePageBuf, i);
             DC_WaitWriteBufferEmpty();
             a->mCmd->mUnk_0c = f;
@@ -94,7 +92,7 @@ void func_020cfd64(void *v) {
         } else if (c == 0) {
             MI_CpuCopy8(a->mBackupCachePageBuf, (void *) a->mDst, i);
         }
-        a->mSrc += i;
+        a->mSrc += (s32) i;
         a->mDst += i;
         a->mLen -= i;
     } while (a->mLen != 0);
@@ -112,10 +110,8 @@ void func_020cfd64(void *v) {
     }
 }
 
-// non-matching: size, frame: 4 bytes larger; mov r1, r6 before the first +0xe0 load into r0 vs ldr into r1 with no mov;
-// the pool loads of gAccessState and BuildInfo+0x24: gAccessState first vs BuildInfo+0x24 first
 u32 func_020cfc70(u32 a, u32 b, u32 c, void (*d)(void *), void *e, u32 f, u32 g, u32 h, u32 i) {
-    CARDiCommon *p = &gAccessState;
+    CARDiCommon *const p = &gAccessState;
     u32 j;
 
     func_02000b44(BuildInfo + 0x24);

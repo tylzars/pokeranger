@@ -10,13 +10,10 @@
 #include "code_020c1734.h"
 #include "code_020c39b8.h"
 
-// non-matching: regs, order: the word at +0xa4 is loaded through r3 after the lsrs #3 and the two shifts, not through
-// r0 before them, and is loaded a second time before the compare of the word at +0xb4, not inside the branch; 10 words
-// differ
 void UnkStruct_021017fc::func_ov000_020ff5d8(s32 a, s32 b, s32 c, s32 d) {
     s32 f = func_020c1718(c * 8 + 0x1000);
     s32 e = (s32) (((s64) f * d + 0x800) >> 12);
-    func_ov000_020fdf3c_inline(mUnk_a4.mUnk_00, func_ov000_02100fa0(mUnk_a4.mUnk_04 - 1) - 2,
+    func_ov000_020fdf3c_inline((Unk020ffee4) mUnk_a4.mUnk_00, func_ov000_02100fa0(mUnk_a4.mUnk_04 - 1) - 2,
                                func_ov000_02100fa0(mUnk_a4.mUnk_08 - 1) - 2, mUnk_a4.mUnk_0c, 0xf);
     if (mUnk_a4.mUnk_10 != -1) {
         s32 z = 0;
@@ -27,12 +24,10 @@ void UnkStruct_021017fc::func_ov000_020ff5d8(s32 a, s32 b, s32 c, s32 d) {
     }
     reg_G3_BEGIN_VTXS = 1;
     func_ov000_02100b68(&mUnk_a4, (s32) (((s64) a * e + 0x800) >> 12) + 0x28000,
-                        (s32) (((s64) b * e + 0x800) >> 12) + 0x28000, -2, e);
+                        (s32) (((s64) b * e + 0x800) >> 12) + 0x28000, -3, e);
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: regs, sched: the word at +0xe0 (and the one at +0xcc) is loaded through r3 after the lsrs #3 and the
-// two shifts, not through r0 before them; the orrs use other registers; 18 words differ
 void UnkStruct_021017fc::func_ov000_020ff448(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     if (c > 0x400) {
         return;
@@ -40,7 +35,7 @@ void UnkStruct_021017fc::func_ov000_020ff448(s32 a, s32 b, s32 c, s32 d, s32 e, 
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = 0x021f00c0;
     if (a == 0) {
-        func_ov000_020fdf3c_inline(mUnk_e0.mUnk_00, func_ov000_02100fa0(mUnk_e0.mUnk_04 - 1) - 2,
+        func_ov000_020fdf3c_inline((Unk020ffee4) mUnk_e0.mUnk_00, func_ov000_02100fa0(mUnk_e0.mUnk_04 - 1) - 2,
                                    func_ov000_02100fa0(mUnk_e0.mUnk_08 - 1) - 2, mUnk_e0.mUnk_0c, 0xc);
         if (mUnk_e0.mUnk_10 != -1) {
             s32 z = 0;
@@ -50,7 +45,7 @@ void UnkStruct_021017fc::func_ov000_020ff448(s32 a, s32 b, s32 c, s32 d, s32 e, 
             reg_G3_TEXPLTT_BASE = mUnk_e0.mUnk_10 >> (4 - z);
         }
     } else {
-        func_ov000_020fdf3c_inline(mUnk_cc.mUnk_00, func_ov000_02100fa0(mUnk_cc.mUnk_04 - 1) - 2,
+        func_ov000_020fdf3c_inline((Unk020ffee4) mUnk_cc.mUnk_00, func_ov000_02100fa0(mUnk_cc.mUnk_04 - 1) - 2,
                                    func_ov000_02100fa0(mUnk_cc.mUnk_08 - 1) - 2, mUnk_cc.mUnk_0c, 0xc);
         if (mUnk_cc.mUnk_10 != -1) {
             s32 z = 0;

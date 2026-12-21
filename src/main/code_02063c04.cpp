@@ -71,14 +71,11 @@ void UnkStruct_02063c04::func_02063c64(s32 a) {
     func_02063c70(a, 0);
 }
 
-// non-matching: size, frame: the second parameter is held in r7 (adds r7, r2, #0 at +0x8) where it is stored to sp+0,
-// and the allocation call result is stored to sp+0 where it is held in r7; the 60-byte local sits at sp+76, not sp+72;
-// 4 bytes larger
 void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
     FSFile f;
     Unk02007048B *v;
-    Vec3 t;
     u8 s[0x20];
+    Vec3 t;
     if (a == 0) {
         mUnk_5b4 = 0;
         mUnk_5d4 = a;
@@ -91,9 +88,7 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
         mUnk_5d1 = 0;
         func_020641a4();
         func_02064184();
-    } else if (a >= 39) {
-        func_02063c64(0);
-    } else {
+    } else if (a < 39) {
         if (mUnk_5d4 == 0 || func_020d580c(data_020dde0c[mUnk_5d4].mUnk_00, data_020dde0c[a].mUnk_00) != 0) {
             func_020641a4();
             func_020b46d8(&f, data_020dde0c[a].mUnk_00);
@@ -105,8 +100,10 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
                 DC_FlushRange(mUnk_004, mUnk_008);
                 Unk020b4f84 *p = (Unk020b4f84 *) func_020b2118(0x3c);
                 if (p != 0) {
-                    u32 n = mUnk_008;
-                    void *q = mUnk_004;
+                    void *q;
+                    u32 n;
+                    n = mUnk_008;
+                    q = mUnk_004;
                     func_020b5124(p);
                     func_020b5148(p, q, n);
                 }
@@ -155,6 +152,8 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
         if (data_020dde0c[a].mUnk_08 != 0) {
             mUnk_5d8.func_v2(data_020dde0c[a].mUnk_08);
         }
+    } else {
+        func_02063c64(0);
     }
 }
 

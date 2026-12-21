@@ -15,8 +15,8 @@ static inline s32 func_020dae88_inline(Unk020dadacB *p, Unk020dadacB *q) {
     return 0;
 }
 
-// non-matching: size: the second argument is held in r5, not r4; the pointer to data_020f1608 loads after the null
-// test, not before; 36 bytes larger
+// non-matching: size: 0x314 vs 0x2f0 bytes, 57 words from +0x14; the second argument is held in r5 vs r4; the pointer
+// to data_020f1608 loads after the null test vs before it; 36 bytes larger
 void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
     Unk020dadacB *p;
     s32 n;

@@ -109,8 +109,6 @@ void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
     }
 }
 
-// non-matching: size: pool constant: the sub of 0x20 loads 0x20 from a pool word; an immediate is used instead, 8 bytes
-// smaller
 void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
     Vec3 v;
     switch (mUnk_61a) {
@@ -160,7 +158,7 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
                 func_0203fd6c(this, 115);
             } else {
                 v.x = vfunc_76()->x;
-                v.y = vfunc_76()->y - 0x20;
+                v.y = vfunc_76()->y - 0x2000;
                 v.z = vfunc_76()->z + 1;
                 (func_02007818(&mUnk_608) ? mUnk_608 : (UnkStruct_020346f0 *) 0)->vfunc_74(&v);
             }
@@ -168,8 +166,6 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
     }
 }
 
-// non-matching: size: pool constant: the sub of 0x20 loads 0x20 from a pool word; an immediate is used instead, 8 bytes
-// smaller
 void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
     Vec3 v;
     switch (mUnk_61a) {
@@ -197,7 +193,7 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
                 mUnk_61a = 2;
             } else {
                 v.x = vfunc_76()->x;
-                v.y = vfunc_76()->y - 0x20;
+                v.y = vfunc_76()->y - 0x2000;
                 v.z = vfunc_76()->z + 1;
                 (func_02007818(&mUnk_608) ? mUnk_608 : (UnkStruct_020346f0 *) 0)->vfunc_74(&v);
             }

@@ -99,17 +99,11 @@ Unk020fb59cC *func_ov001_020fea0c(Unk020fb59cC *a, s32 b, const void *c, s32 d, 
     return a;
 }
 
-// non-matching: pool, regs, order: the divide by 192 and the shift of the +4 member come before the divides by 128 and
-// 96 instead of after them; 49 words differ
 void func_ov001_020fe7d4(Unk020fb59cC *a, s32 b, s32 c, s32 d) {
-    s32 t1;
-    s32 t2;
-    u32 r4;
-    u32 r2;
-    t1 = (b - 0x80000) / 128;
-    t2 = -(c - 0x60000) / 96;
-    r2 = (u32) (a->mUnk_08 << 12) / 192;
-    r4 = (u32) (a->mUnk_04 << 12) >> 8;
+    s32 t1 = (b - 0x80000) / 128;
+    s32 t2 = -(c - 0x60000) / 96;
+    s32 r4 = (u32) (a->mUnk_04 << 12) >> 8;
+    s32 r2 = (u32) (a->mUnk_08 << 12) / 192;
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = (u16) (s16) (t1 - r4) | ((u16) (s16) (t2 + r2) << 16);
     reg_G3_VTX_16 = (u16) (s16) d;

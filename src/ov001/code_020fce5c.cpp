@@ -6,19 +6,12 @@
 
 #pragma thumb on
 
-// non-matching: regs, sched: the word at +0xa4 (address add at +0x54) loaded after vs before the shifts left by 23 and
-// 20 and the shift right by 3; the or chain after the shifts writes r0/r0/r1/r2/r2 vs r1/r1/r2/r3/r3
 void func_ov001_020fd128(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s32 e) {
     s32 f;
-    s32 v;
-    s32 u;
-    u32 t;
     f = (s32) ((func_020d8bb4(func_020c1718(d * 8 + 0x1000), e) + 0x800) >> 12);
-    t = a->mUnk_a4.mUnk_0c;
-    u = func_ov001_020feaf0(a->mUnk_a4.mUnk_08 - 1) - 2;
-    v = func_ov001_020feaf0(a->mUnk_a4.mUnk_04 - 1) - 2;
     reg_G3_TEXIMAGE_PARAM =
-        (u << 23) | ((v << 20) | (((t >> 3) | (a->mUnk_a4.mUnk_00 << 26)) | 0x40000000)) | 0x200f0000;
+        func_ov001_020fd744_inline2((Unk020fd744) a->mUnk_a4.mUnk_00, func_ov001_020feaf0(a->mUnk_a4.mUnk_04 - 1) - 2,
+                                    func_ov001_020feaf0(a->mUnk_a4.mUnk_08 - 1) - 2, a->mUnk_a4.mUnk_0c, 0x200f0000);
     if (a->mUnk_a4.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) a->mUnk_a4.mUnk_10 >> (4 - (a->mUnk_a4.mUnk_00 == 2 ? 1 : 0));
     }
@@ -28,33 +21,23 @@ void func_ov001_020fd128(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s32 e) {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: regs, sched: in both branches the word at +0xe0 (and +0xcc) loaded after vs before the shifts left by
-// 23 and 20 and the shift right by 3; the or chain after the shifts writes r0/r0/r1/r2/r2 vs r1/r1/r2/r3/r3; in the
-// second branch the word at +0xd8 and the first call result in r6 and r7 vs r7 and r6
 void func_ov001_020fcf98(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
-    s32 v;
-    s32 u;
-    u32 t;
     if (d > 0x400) {
         return;
     }
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = 0x021f00c0;
     if (b == 0) {
-        t = a->mUnk_e0.mUnk_0c;
-        u = func_ov001_020feaf0(a->mUnk_e0.mUnk_08 - 1) - 2;
-        v = func_ov001_020feaf0(a->mUnk_e0.mUnk_04 - 1) - 2;
-        reg_G3_TEXIMAGE_PARAM =
-            (u << 23) | ((v << 20) | (((t >> 3) | (a->mUnk_e0.mUnk_00 << 26)) | 0x40000000)) | 0x200c0000;
+        reg_G3_TEXIMAGE_PARAM = func_ov001_020fd744_inline2(
+            (Unk020fd744) a->mUnk_e0.mUnk_00, func_ov001_020feaf0(a->mUnk_e0.mUnk_04 - 1) - 2,
+            func_ov001_020feaf0(a->mUnk_e0.mUnk_08 - 1) - 2, a->mUnk_e0.mUnk_0c, 0x200c0000);
         if (a->mUnk_e0.mUnk_10 != -1) {
             reg_G3_TEXPLTT_BASE = (u32) a->mUnk_e0.mUnk_10 >> (4 - (a->mUnk_e0.mUnk_00 == 2 ? 1 : 0));
         }
     } else {
-        t = a->mUnk_cc.mUnk_0c;
-        u = func_ov001_020feaf0(a->mUnk_cc.mUnk_08 - 1) - 2;
-        v = func_ov001_020feaf0(a->mUnk_cc.mUnk_04 - 1) - 2;
-        reg_G3_TEXIMAGE_PARAM =
-            (u << 23) | ((v << 20) | (((t >> 3) | (a->mUnk_cc.mUnk_00 << 26)) | 0x40000000)) | 0x200c0000;
+        reg_G3_TEXIMAGE_PARAM = func_ov001_020fd744_inline2(
+            (Unk020fd744) a->mUnk_cc.mUnk_00, func_ov001_020feaf0(a->mUnk_cc.mUnk_04 - 1) - 2,
+            func_ov001_020feaf0(a->mUnk_cc.mUnk_08 - 1) - 2, a->mUnk_cc.mUnk_0c, 0x200c0000);
         if (a->mUnk_cc.mUnk_10 != -1) {
             reg_G3_TEXPLTT_BASE = (u32) a->mUnk_cc.mUnk_10 >> (4 - (a->mUnk_cc.mUnk_00 == 2 ? 1 : 0));
         }

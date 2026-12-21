@@ -73,8 +73,6 @@ void func_020cfaf4(void) {
     func_020cf5fc();
 }
 
-// non-matching: order: tail of the failure path: ldr r0 (pool) after str r1, [r4, #24] vs ldr r0 (pool) before it; 4
-// words differ
 void func_020cf924(s32 a) {
     Unk020cfc5c *b;
     u32 c;
@@ -82,72 +80,71 @@ void func_020cf924(s32 a) {
     b = gAccessState.mCmd;
     MI_CpuFill8(&b->mUnk_18, 0, 0x28);
     b->mUnk_04 = a;
-    if (a == 0) {
-        return;
-    }
-    c = 1 << ((a >> 8) & 0xff);
-    b->mUnk_18 = c;
-    if ((a & 0xff) == 1) {
-        switch (c) {
-            case 0x200:
-                b->mUnk_20 = 0x10;
-                b->mUnk_24 = 1;
-                b->mUnk_28 = 5;
-                return;
-            case 0x2000:
-                b->mUnk_20 = 0x20;
-                b->mUnk_24 = 2;
-                b->mUnk_28 = 5;
-                return;
-            case 0x10000:
-                b->mUnk_20 = 0x80;
-                b->mUnk_24 = 2;
-                b->mUnk_28 = 10;
-                return;
-            default:
-                goto fail;
-        }
-    } else if ((a & 0xff) == 2) {
-        switch (c) {
-            case 0x40000:
-                b->mUnk_2c = 25;
-                b->mUnk_30 = 300;
-                b->mUnk_3c = 300;
-                b->mUnk_38 = 5000;
-                b->mUnk_34 = 5000;
-                break;
-            case 0x80000:
-            case 0x100000:
-                b->mUnk_2c = 25;
-                b->mUnk_30 = 0;
-                b->mUnk_3c = 300;
-                b->mUnk_38 = 5000;
-                break;
-            default:
-                goto fail;
-        }
-        b->mUnk_1c = 0x10000;
-        b->mUnk_20 = 0x100;
-        b->mUnk_24 = 3;
-        b->mUnk_28 = 5;
-        return;
-    } else if ((a & 0xff) == 3) {
-        if (c == 0x2000 || c == 0x8000) {
-            b->mUnk_20 = c;
-            b->mUnk_24 = 2;
+    if (a != 0) {
+        c = 1 << ((a >> 8) & 0xff);
+        b->mUnk_18 = c;
+        if ((a & 0xff) == 1) {
+            switch (c) {
+                case 0x200:
+                    b->mUnk_20 = 0x10;
+                    b->mUnk_24 = 1;
+                    b->mUnk_28 = 5;
+                    return;
+                case 0x2000:
+                    b->mUnk_20 = 0x20;
+                    b->mUnk_24 = 2;
+                    b->mUnk_28 = 5;
+                    return;
+                case 0x10000:
+                    b->mUnk_20 = 0x80;
+                    b->mUnk_24 = 2;
+                    b->mUnk_28 = 10;
+                    return;
+                default:
+                    goto fail;
+            }
+        } else if ((a & 0xff) == 2) {
+            switch (c) {
+                case 0x40000:
+                    b->mUnk_2c = 25;
+                    b->mUnk_30 = 300;
+                    b->mUnk_3c = 300;
+                    b->mUnk_38 = 5000;
+                    b->mUnk_34 = 5000;
+                    break;
+                case 0x80000:
+                case 0x100000:
+                    b->mUnk_2c = 25;
+                    b->mUnk_30 = 0;
+                    b->mUnk_3c = 300;
+                    b->mUnk_38 = 5000;
+                    break;
+                default:
+                    goto fail;
+            }
+            b->mUnk_1c = 0x10000;
+            b->mUnk_20 = 0x100;
+            b->mUnk_24 = 3;
+            b->mUnk_28 = 5;
             return;
+        } else if ((a & 0xff) == 3) {
+            if (c == 0x2000 || c == 0x8000) {
+                b->mUnk_20 = c;
+                b->mUnk_24 = 2;
+                return;
+            }
         }
+    fail:
+        b->mUnk_04 = 0;
+
+        b->mUnk_18 = 0;
+        gAccessState.mCmd->mUnk_00 = 3;
+        return;
     }
-fail:
-    b->mUnk_04 = 0;
-    b->mUnk_18 = 0;
-    gAccessState.mCmd->mUnk_00 = 3;
 }
 
-// non-matching: frame, regs, order: no r5 push and no sub sp, #4 vs r5 push and sub sp, #4; the +0x40 address: its own
-// pool word vs add r0, r4, #64 off one base register; 14 words differ
 void func_020cf8dc(void (*a)(void *)) {
-    CARDiCommon *p = &gAccessState;
+    CARDiCommon *const p = &gAccessState;
     func_020c61a4(&p->mThread, p->mPriority);
     p->mCurTh = &p->mThread;
     p->mTaskFunc = a;
@@ -155,10 +152,8 @@ void func_020cf8dc(void (*a)(void *)) {
     OS_WakeupThreadDirect(&p->mThread);
 }
 
-// non-matching: size: 4 bytes larger; mov r1, r5 before the first load of the +8 member (ldr r0, [r1, #8]) vs no mov
-// (ldr r1, [r5, #8])
 void func_020cf840(u32 a, u32 b) {
-    CARDiCommon *p = &gAccessState;
+    CARDiCommon *const p = &gAccessState;
     u32 c;
 
     c = OS_DisableInterrupts();

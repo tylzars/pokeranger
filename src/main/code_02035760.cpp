@@ -22,7 +22,8 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: sub sp #100 vs #108; the Vec3 locals k, k2, k3 sit at +80 and up vs +12, +24, +36; 16
+// non-matching: size, frame: sub sp #100 vs #108; the Vec3 locals k, k2, k3 at +80 and up vs +12, +24, +36; the
+// two compares of the byte at +0x2da and +0x5d4: subs r0 #28 with cmp r0 #1 and bhi vs cmp #28 beq cmp #29 bne; 16
 // bytes smaller
 void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
     Vec3 h;

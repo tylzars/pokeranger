@@ -5,8 +5,10 @@
 #include "ov000/code_020fcc28.h"
 #include "main/code_02003260.h"
 
-static inline void func_ov000_020fdf3c_inline(u32 d, s32 c, s32 b, u32 a, u32 e) {
-    reg_G3_TEXIMAGE_PARAM = (a >> 3) | (d << 26) | 0x40000000 | (c << 20) | (b << 23) | (e << 16) | 0x20000000;
+enum Unk020ffee4 { Unk020ffee4_0, Unk020ffee4_1, Unk020ffee4_2 };
+
+static inline void func_ov000_020fdf3c_inline(Unk020ffee4 d, s32 c, s32 b, u32 a, u32 e) {
+    reg_G3_TEXIMAGE_PARAM = ((b << 23) | ((c << 20) | ((a >> 3) | (d << 26) | 0x40000000))) | (e << 16) | 0x20000000;
 }
 
 class UnkStruct_02101820 {

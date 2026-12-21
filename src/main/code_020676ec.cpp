@@ -12,9 +12,10 @@
 
 #pragma thumb off
 
-// non-matching: frame, regs, order: same size; the object pointer is in r9, not r8; 8 bytes less stack (44, not 52);
-// the stack argument at +0x58 is read from the stack instead of being loaded into r9 at the start; the base of the loop
-// over the four words at +0xb4 is the object plus 0x3c with index 0x78, not the object with index 0xb4
+// non-matching: frame, regs, order: sub sp, sp, #44 vs sub sp, sp, #52; movs r9, r0 vs movs r8, r0 at +0x1c; no ldr
+// r9, [sp, #96] vs ldr r9, [sp, #96] at +0x18; ldrh r0, [sp, #92] vs ldr r0, [sp, #100] at +0x60; str r0, [r9, #308]
+// vs strne and streq at +0x78; add r1, r9, r7, lsl #2 with offset 180 vs add r1, r7, r6, lsl #2 with offset 120 at
+// +0x228; ldr r1, [sp, #88] at +0x1ac vs register r9 at +0x1bc; 153 words differ (first +0x4)
 void func_020676ec(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStruct_020346f0 *e, s32 f, s32 g, u16 h,
                    s32 i) {
     Unk02066ea4 *p;

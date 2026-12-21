@@ -356,13 +356,10 @@ void UnkStruct_0210b9d8::func_ov002_02107bb0(s32 a) {
     mUnk_b980 = 0xffff0000;
 }
 
-// non-matching: size, frame: the loop at +0x14: ldr, adds, lsls, adds, str, ldr, cmp vs lsls, adds, ldr, adds, str,
-// ldr, ldr; one ldr of the offset word vs two; 0x298 vs 0x29c
 UnkStruct_0201f3d0 UnkStruct_0210b9d8::func_ov002_02107914(Vec3 *a, UnkStruct_020346f0 *b) {
     UnkStruct_0201f3d0 r;
     Unk02003260C *c;
     Unk02003260F *q;
-    Unk02003260C **p1;
     UnkStruct_020346f0 *l;
     Vec3 d;
     Vec3 e;
@@ -376,9 +373,8 @@ UnkStruct_0201f3d0 UnkStruct_0210b9d8::func_ov002_02107914(Vec3 *a, UnkStruct_02
     s32 z;
     q = data_020f44bc;
     for (i = 0; i < 4; i++) {
-        p1 = &q->mUnk_6f1c[i];
         if (q->mUnk_6f1c[i] != 0 && q->mUnk_6f1c[i]->vfunc_34(a) != 0) {
-            c = *p1;
+            c = *(&q->mUnk_6f1c[i]);
             goto found;
         }
     }

@@ -13,8 +13,8 @@ void func_0205ed84(Unk0205ed84 *a, s32 b) {
     a->mUnk_1c = a->mUnk_1c + b - a->mUnk_20;
 }
 
-// non-matching: size: 4 bytes larger (0x84 vs 0x80); the node pointer is in lr and the running minimum in r4, the other
-// way round in r4 and lr; 23 words differ
+// non-matching: size: 0x84 vs 0x80 bytes, 23 words from +0x8; the node pointer in lr vs r4; the running minimum in r4
+// vs lr; popeq at +0x14 vs no pop there
 Unk0205ed84C *func_0205eda8(Unk0205ed84 *a) {
     Unk0205ed84C *n = a->mUnk_04->mUnk_08;
     s32 d;

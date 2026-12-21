@@ -27,8 +27,6 @@ static inline s32 func_ov013_02105784_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: regs, order: the muls at +0x34: r0 vs r1; the adds at +0x38: r1, r0 vs r0, r1; the ldrh at +0x3a: r1 vs
-// r0; the loads at +0x5e and +0x64: r1 vs r0
 void UnkStruct_0210570c::func_ov013_02105858() {
     Unk0206a318C t;
     if (mUnk_2b0 == 0) {
@@ -44,7 +42,7 @@ void UnkStruct_0210570c::func_ov013_02105858() {
             switch (mUnk_2b0[i].mUnk_00) {
                 case 0:
                     mUnk_300++;
-                    mUnk_302 = mUnk_2b0[i].mUnk_02;
+                    mUnk_302 = mUnk_2b0[(u32) i].mUnk_02;
                     break;
                 case 1:
                     func_ov013_02105a24(r->mUnk_04, r->mUnk_08, r->mUnk_02);

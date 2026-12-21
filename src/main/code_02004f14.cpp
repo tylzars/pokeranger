@@ -3,8 +3,9 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: no sub sp, #4 and push {r4, lr} instead of push {lr}; the mask result is built with adds
-// r3, r2, #0 and ands; the ldrh at +0x16 is not repeated; 4 bytes smaller
+// non-matching: size, frame: push {r4, lr} vs push {lr} and sub sp, #4; adds r4, r3, #0 and ands r4, r1 at +0xe vs
+// ands r3, r1; no ldrh r3, [r2, #0] vs ldrh r3, [r2, #0] at +0x16; pop {r4, pc} at +0x22 vs b.n at +0x2a to the
+// shared add sp, #4 and pop {pc}; 4 bytes smaller
 void func_02004f14(Unk02003260A *a, int b) {
     if (b) {
         if ((a->mUnk_41c & 0x300) <= 0) {

@@ -3,8 +3,9 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-// non-matching: size: the first compares of the byte at the first pointer use lr, not ip; the loop that accumulates
-// digits loads the next byte into ip, not r3, and mla writes r3, not ip; 12 bytes smaller
+// non-matching: size: 0x1e0 vs 0x1ec bytes, 24 words from +0x78; the first compares of the byte at the first pointer
+// use lr vs ip; no ldrb of that byte at +0x8c vs ldrb lr, [r0]; the loop that accumulates digits loads the next byte
+// into ip vs r3 and mla writes r3 vs ip; 12 bytes smaller
 s32 func_020da798(const u8 *a, const u8 *b, u32 *c) {
     const u8 *p;
     u8 d;

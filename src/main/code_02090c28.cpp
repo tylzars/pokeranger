@@ -16,7 +16,6 @@ static inline s32 func_02090c44_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: size: the allocation size is not multiplied by a register holding 1 (movs r1, #1 / muls); 4 bytes
 Unk020f4734 *func_02090c44(Unk020f4734 *a) {
     FSFile f;
     Unk020b4f84 g;
@@ -26,7 +25,7 @@ Unk020f4734 *func_02090c44(Unk020f4734 *a) {
     a->mUnk_00 = 0xa1;
     data_020f4734 = a;
     func_020b46d8(&f, data_020eb8bc);
-    a->mUnk_10 = func_020b20e8(func_020b4554(&f) * 1);
+    a->mUnk_10 = func_020b20e8(func_020b4554(&f) * (a != 0 ? 1 : 1));
     func_020b44a0(&f, a->mUnk_10, 0);
     DC_FlushRange(a->mUnk_10, func_020b4554(&f));
     n = func_020b4554(&f);

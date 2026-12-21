@@ -90,9 +90,9 @@ void func_020d0778(void) {
     }
 }
 
-// non-matching: regs, sched: the load at +0xe0: r2 vs r0; the load at +0xd4: before the store to +0xe0 vs after it
 void func_020d07d4(u32 a, u32 b, u32 c) {
     CARDiCommon *d;
+    CARDiCommon *e;
 
     if (a != 11) {
         return;
@@ -101,6 +101,7 @@ void func_020d07d4(u32 a, u32 b, u32 c) {
         return;
     }
     d = &gAccessState;
-    d->mFlag = d->mFlag & ~0x20;
+    e = (CARDiCommon *) &gAccessState;
+    e->mFlag &= ~0x20;
     OS_WakeupThreadDirect(d->mCurTh);
 }

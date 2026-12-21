@@ -26431,7 +26431,6 @@ from:0x020d038c kind:arm_call to:0x020c5bc8 module:main
 from:0x020d0394 kind:arm_call to:0x020c8084 module:main
 from:0x020d0398 kind:arm_call to:0x020d0494 module:main
 from:0x020d03a8 kind:load to:0x020f8a80 module:main
-from:0x020d03ac kind:load to:0x01ff8000 module:itcm
 from:0x020d03b8 kind:load to:0x020d03bc module:main
 from:0x020d03cc kind:arm_call to:0x020c8470 module:main
 from:0x020d0400 kind:arm_call to:0x020c5b80 module:main

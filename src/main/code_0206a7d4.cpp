@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void func_0206a7d4(s32 a, u16 b, Unk02003260A *c, u16 d, u16 e, Unk0206a7d4 *f, Unk0206a7d4B *g) {
+void func_0206a7d4(s32 a, u32 b, Unk02003260A *c, u16 d, u16 e, Unk0206a7d4 *f, Unk0206a7d4B *g) {
     f->mUnk_00 = b;
     func_02007830(&f->mUnk_50, c);
     f->mUnk_2e = d;
