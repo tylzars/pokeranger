@@ -389,7 +389,7 @@ public:
     virtual void vfunc_10(s32 a);
     virtual void vfunc_11(s32 a, s32 b);
     virtual s32 vfunc_12(s32 a, Unk020346f0D *b, Unk02003260A *c);
-    virtual s32 vfunc_13(s32 a);
+    virtual s32 vfunc_13(s32 a, Unk02003260A *b);
     virtual s32 vfunc_14(s32 a, Unk02003260A *b);
 
     /* 00c8 */ UnkStruct_02064648 mUnk_00c8;

@@ -62,9 +62,9 @@ static inline s32 func_0209b45c_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: regs, order: in the 0x1a0-byte object the zero store at +0x154 (zero copied by movs r1, r0 at +0x1d0)
-// comes before the store at +0x15c; here the zero is reloaded from the stack by ldr r1, [sp, #8] and its store comes
-// after the stores up to +0x16c and the constructor call at +0x170 (18 words differ, same size)
+// non-matching: regs, order: in the constructor loop from +0x1d0 the store of the value at +0x15c (ldr r0, [pc] then
+// str r7) comes first and the zero at +0x154 is reloaded by ldr r1, [sp, #8] vs the zero copied by movs r1, r0 and
+// stored at +0x154 before the store at +0x15c; 18 words differ
 Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
     FSFile f;
     Unk020b4f84 g;

@@ -180,8 +180,9 @@ void func_0201c64c(Unk02004000 *a, s32 b, s32 c, s32 d) {
     }
 }
 
-// non-matching: size, frame: the test of mUnk_134 and its mUnk_00 member is folded into one branch with no flag
-// register (r4); the frame is 16 bytes smaller; 28 bytes smaller
+// non-matching: size, frame: ldr r4 at +0x4 vs ldr r1; no movs r4, #0 and no cmp r4, #0 vs movs r4, #0 at +0xa and cmp
+// r4, #0 at +0x1c; str to sp+12 at +0x26 vs sp+16; str of the zeros to sp+0, sp+4, sp+8 vs sp+4, sp+8, sp+12; 28 bytes
+// smaller
 Unk02040018E *func_0201c46c(Unk0201c46c *a) {
     Unk0201c46cA l;
     Unk02040018E *r;

@@ -22,9 +22,6 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: 20 bytes smaller; the four ands of mUnk_418 with 0xfffffff7, 0xffffffdf, 0xffffffbf and
-// 0xfffffffe are movs and bics here, ldr from a pool word and ands in the other; the jumps at +0x42 and +0x48 are b.n
-// here, bl in the other
 s32 func_0209f880(UnkStruct_020a2fb4 *a) {
     s32 y;
     Unk02017450A s;
@@ -43,14 +40,14 @@ s32 func_0209f880(UnkStruct_020a2fb4 *a) {
     switch (x) {
         case 1:
             if (a->mUnk_34[a->mUnk_28--] != 0) {
-                o->mUnk_418 |= 0x08000000;
+                o->mUnk_418 |= 0x00080000;
             } else {
-                o->mUnk_418 &= 0xfffffff7;
+                o->mUnk_418 &= 0xfff7ffff;
             }
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         case 2:
-            a->mUnk_34[++a->mUnk_28] = (o->mUnk_418 & 0x08000000) == 0 ? 1 : 0;
+            a->mUnk_34[++a->mUnk_28] = (o->mUnk_418 & 0x00080000) == 0 ? 1 : 0;
             break;
         case 3:
             if (o != 0) {
@@ -84,7 +81,7 @@ s32 func_0209f880(UnkStruct_020a2fb4 *a) {
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         case 10:
-            o->mUnk_418 |= 0x80000000;
+            o->mUnk_418 |= 0x00800000;
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         case 11:
@@ -99,7 +96,7 @@ s32 func_0209f880(UnkStruct_020a2fb4 *a) {
                 s.mUnk_04 = 1;
                 s.mUnk_28 = a->mUnk_160;
                 s.mUnk_2a = 0;
-                u16 w = o->mUnk_478;
+                s32 w = o->mUnk_478;
                 if (o != 0) {
                     o->vfunc_04();
                 }
@@ -116,11 +113,11 @@ s32 func_0209f880(UnkStruct_020a2fb4 *a) {
             a->mUnk_34[++a->mUnk_28] = o->vfunc_24();
             break;
         case 13:
-            o->mUnk_418 |= 0x01000000;
+            o->mUnk_418 |= 0x00010000;
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         case 14:
-            o->mUnk_418 &= 0xfffffffe;
+            o->mUnk_418 &= 0xfffeffff;
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         case 15:
@@ -145,9 +142,9 @@ s32 func_0209f880(UnkStruct_020a2fb4 *a) {
         }
         case 18:
             if (a->mUnk_34[a->mUnk_28--] != 0) {
-                o->mUnk_418 &= 0xffffffdf;
+                o->mUnk_418 &= 0xffdfffff;
             } else {
-                o->mUnk_418 |= 0x20000000;
+                o->mUnk_418 |= 0x00200000;
             }
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
@@ -156,14 +153,14 @@ s32 func_0209f880(UnkStruct_020a2fb4 *a) {
             break;
         case 20:
             if (a->mUnk_34[a->mUnk_28--] != 0) {
-                o->mUnk_418 |= 0x40000000;
+                o->mUnk_418 |= 0x00400000;
             } else {
-                o->mUnk_418 &= 0xffffffbf;
+                o->mUnk_418 &= 0xffbfffff;
             }
             a->mUnk_34[++a->mUnk_28] = 0;
             break;
         case 21:
-            a->mUnk_34[++a->mUnk_28] = (o->mUnk_418 & 0x40000000) != 0 ? 1 : 0;
+            a->mUnk_34[++a->mUnk_28] = (o->mUnk_418 & 0x00400000) != 0 ? 1 : 0;
             break;
         case 22:
             func_02091a84((Unk02092d04 *) o, 0, -1);

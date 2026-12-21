@@ -15,7 +15,16 @@ class Unk02022808N;
 #include "main/code_020438f4.h"
 #include "main/code_020b1064.h"
 
+class UnkStruct_02028c3c : public Unk02007048 {
+public:
+    UnkStruct_02028c3c();
+    virtual ~UnkStruct_02028c3c();
+};
+
 struct Unk02027124C {
+    Unk02027124C();
+    ~Unk02027124C();
+
     /* 0x000 */ s32 mUnk_000;
     /* 0x004 */ UnkStruct_020346f0 *mUnk_004;
     /* 0x008 */ u32 mUnk_008a : 3;
@@ -29,12 +38,15 @@ struct Unk02027124C {
     u32 mUnk_010b : 22;
     /* 0x014 */ s32 mUnk_014;
     /* 0x018 */ s32 mUnk_018;
-    /* 0x01c */ Unk02007048 mUnk_01c[4];
-    /* 0xadc */ Unk02007048 mUnk_adc;
-    /* 0xd8c */ Unk02007048 mUnk_d8c;
+    /* 0x01c */ UnkStruct_02028c3c mUnk_01c[4];
+    /* 0xadc */ UnkStruct_02028c3c mUnk_adc;
+    /* 0xd8c */ UnkStruct_02028c3c mUnk_d8c;
 };
 
 struct Unk02028004 {
+    Unk02028004();
+    ~Unk02028004();
+
     /* 0x00 */ Unk02007048B *mUnk_00;
     /* 0x04 */ Unk02007048B *mUnk_04;
     /* 0x08 */ Unk02007048B *mUnk_08;
@@ -71,6 +83,7 @@ struct Unk02028d70 {
 };
 
 // Declared here until the code that defines them is added.
+Unk02028004 *func_02028b1c(Unk02028004 *a);
 void func_0206fb14(Unk0206fa94 *a);
 void func_02002970(void *a);
 void func_0202904c(Unk02028d70 *a);
@@ -102,8 +115,6 @@ void func_02028924(Unk02028004 *a, Unk02027124C *b, UnkStruct_020346f0 *c, s32 d
 void func_02028a14(Vec3 *a, u32 b, s32 c);
 void func_02028a74(Unk02028004 *a, Vec3 *b, UnkStruct_020346f0 *c);
 s32 func_02028b14(Unk02028004 *a);
-Unk02028004 *func_02028b1c(Unk02028004 *a);
-Unk02027124C *func_02028b94(Unk02027124C *a);
 Unk02007048 *func_02028c3c(Unk02007048 *a);
 s32 func_02028c7c(u32 a);
 void func_02028cd4(const u8 *a, void **b, Unk02007048B **c);

@@ -51,10 +51,10 @@ void func_02023590(Unk02022808 *a) {
         case 60:
         case 120:
         case 180:
-            a->mUnk_0198.vfunc_08(22);
+            a->mUnk_0178[1].func_v2(22);
             break;
         case 0:
-            a->mUnk_0198.vfunc_08(13);
+            a->mUnk_0178[1].func_v2(13);
             break;
     }
 }

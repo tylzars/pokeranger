@@ -39,7 +39,7 @@ typedef struct Unk020f4fbcB {
     /* 12 */ u8 mUnk_12;
     /* 13 */ u8 pad_13[0x2];
     /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 pad_16;
+    /* 16 */ u8 mUnk_16;
     /* 17 */ u8 mUnk_17;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;

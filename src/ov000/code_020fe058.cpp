@@ -12,15 +12,16 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: 2 bytes larger; the word at +0x88 is loaded into r0 after both calls vs into r7 before
-// them; the spill slot [sp,#20] vs [sp,#32]
+static inline void func_ov000_020fe058_inline(Unk02101820B *d, s32 c, s32 b, u32 a, u32 e) {
+    u32 f = d->mUnk_00;
+    reg_G3_TEXIMAGE_PARAM = (b << 23) | ((c << 20) | ((a >> 3) | (f << 26) | 0x40000000)) | e;
+}
+
+// non-matching: size, frame: 2 bytes larger; the word at +0x7c loaded after the shifts at +0x28 vs before them; the or
+// chain after the shifts ends in r2 vs r3; the spill slot [sp,#20] vs [sp,#32]
 void UnkStruct_021017fc::func_ov000_020fe058(s32 a) {
-    {
-        s32 t = func_ov000_02100fa0(mUnk_7c.mUnk_08 - 1) - 2;
-        s32 s = func_ov000_02100fa0(mUnk_7c.mUnk_04 - 1) - 2;
-        reg_G3_TEXIMAGE_PARAM =
-            ((mUnk_7c.mUnk_0c >> 3) | (mUnk_7c.mUnk_00 << 26) | 0x40000000 | (s << 20) | (t << 23) | (0x000f0000));
-    }
+    func_ov000_020fe058_inline(&mUnk_7c, func_ov000_02100fa0(mUnk_7c.mUnk_04 - 1) - 2,
+                               func_ov000_02100fa0(mUnk_7c.mUnk_08 - 1) - 2, mUnk_7c.mUnk_0c, 0x000f0000);
     if (mUnk_7c.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = mUnk_7c.mUnk_10 >> (4 - (mUnk_7c.mUnk_00 == 2));
     }
@@ -42,12 +43,8 @@ void UnkStruct_021017fc::func_ov000_020fe058(s32 a) {
     reg_G3_MTX_TRANS = (0x1000);
     G3_RotZ(func_ov000_02100f6c(d), func_ov000_02100f84(d));
 
-    {
-        s32 t = func_ov000_02100fa0(mUnk_180.mUnk_08 - 1) - 2;
-        s32 s = func_ov000_02100fa0(mUnk_180.mUnk_04 - 1) - 2;
-        reg_G3_TEXIMAGE_PARAM =
-            ((mUnk_180.mUnk_0c >> 3) | (mUnk_180.mUnk_00 << 26) | 0x40000000 | (s << 20) | (t << 23) | (0x200f0000));
-    }
+    func_ov000_020fdf3c_inline(mUnk_180.mUnk_00, func_ov000_02100fa0(mUnk_180.mUnk_04 - 1) - 2,
+                               func_ov000_02100fa0(mUnk_180.mUnk_08 - 1) - 2, mUnk_180.mUnk_0c, 0xf);
     if (mUnk_180.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = mUnk_180.mUnk_10 >> (4 - (mUnk_180.mUnk_00 == 2));
     }

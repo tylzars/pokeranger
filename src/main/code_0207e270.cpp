@@ -448,8 +448,8 @@ s32 func_0207efd0(UnkStruct_020837b4 *a, u16 b, u16 c) {
     return -1;
 }
 
-// non-matching: regs, order: the load of the word at +0x20 before the load of the word at +4 vs after it; the loaded
-// bytes in r2 and r1 vs r1 and r0
+// non-matching: regs, order: the load of the word at +4 before the load of the word at +0x20 vs after it; the loaded
+// bytes in r1 and r0 vs r2 and r1
 void UnkStruct_0207fbd0::func_v31() {
     Unk020b4f84 u;
     FSFile f;
@@ -543,8 +543,9 @@ void UnkStruct_0207fbd0::func_v30() {
     }
 }
 
-// non-matching: frame, pool, regs, order: the ldr/ldrh at +0x2808 and +0x280c into r6 and r4 before the call to
-// func_0202b680 vs after it; the object pointer at [sp, #4] vs [sp, #12]; the constants at [sp, #8] vs [sp, #4]
+// non-matching: frame, pool, regs, order: the ldr/ldrh at +0x2808 and +0x280c into r4 and r0 after the call to
+// func_0202b680 vs into r6 and r4 before it; the object pointer at [sp, #4] vs [sp, #12]; the constants at [sp, #8] vs
+// [sp, #4]
 void UnkStruct_0207fbd0::func_v29() {
     Unk020f4fd0 *g;
     u32 *w;

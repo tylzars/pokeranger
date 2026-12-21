@@ -63,7 +63,6 @@ void func_0208e2a8(Unk0207e554D *a, s32 b, s32 c) {
     func_0208e2c4(a, 1);
 }
 
-// non-matching: size: the add of 1 before the last call is followed by lsls #24 / lsrs #24; 4 bytes larger
 void func_0208e2c4(Unk0207e554D *a, u8 b) {
     func_02029ee4(OFFSET_PTR(Unk020295fc, a, 4), b);
     if (a->mUnk_70 != 0) {

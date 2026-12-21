@@ -5,8 +5,6 @@
 
 #pragma thumb on
 
-// non-matching: regs, order: at +0x34 subs r0, r7, r0 where negs r0, r0 then adds r0, r7, r0 sit; 2 bytes smaller from
-// there on
 void func_02040efc(UnkStruct_020346f0 *a, s32 b) {
     Vec3 v;
     Vec3 w;
@@ -24,7 +22,8 @@ void func_02040efc(UnkStruct_020346f0 *a, s32 b) {
             x = -x;
         }
         x = (x + (a->mUnk_2b2 >> 8)) << 9;
-        t = -(a->mUnk_2b4 >> 8);
+        t = a->mUnk_2b4 >> 8;
+        t = -t;
         y = (y + t) << 9;
         z = z << 9;
         if (a->mUnk_62a != 0) {

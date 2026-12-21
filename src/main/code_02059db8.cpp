@@ -8,9 +8,8 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: sub sp is #196 against #188; the halfword at +0xe of the pointer at +4 is loaded into r6
-// and the one at +0xc into a stack slot before the check of c, where the loads here go to two stack slots; the range
-// test result is built through r3 where r1 is used; 4 bytes larger
+// non-matching: size, frame: sub sp #196 vs #188; ldrh r0 at +0xea vs ldrh r6; str to sp+48 at +0xec vs str to sp+52 at
+// +0xf0; movs r3, #0 at +0xf2 vs no movs; the result of the range test in r3 at +0x16c vs r1; 4 bytes larger
 void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e) {
     Unk02059db8B *p;
     Unk02003260A *r;

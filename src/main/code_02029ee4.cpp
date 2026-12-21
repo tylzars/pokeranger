@@ -37,6 +37,6 @@ s32 func_02029eec(Unk020295fc *a) {
     return a->mUnk_08;
 }
 
-void func_02029ee4(Unk020295fc *a, u8 b) {
+void func_02029ee4(Unk020295fc *a, s32 b) {
     a->mUnk_2c = b;
 }

@@ -117,10 +117,10 @@ UnkStruct_0206ff30::UnkStruct_0206ff30(s32 *param_1) : UnkStruct_020873ec(*(Unk0
     }
 }
 
-// non-matching: pool, regs, order: in the four index expressions the byte at +0x30 is loaded into r2 before the
-// data_020f4fbc pointer chain and multiplied in r2 (r1 and r2 swapped, add operands swapped); before the first two
-// func_020c4af4 calls the halfword at +0x20cc is loaded into r2 before the word at +0x20c8; pool entries sit in a
-// different order
+// non-matching: pool, regs, order: in the four index expressions the data_020f4fbc pointer chain before ldrb r1, [r0,
+// #0] of the byte at +0x30 vs ldrb r2 before it; muls r1, r0 / adds r0, r2, r1 vs muls r2, r0 / adds r0, r1, r2; before
+// the first two func_020c4af4 calls the word at +0x20c8 before the halfword at +0x20cc vs after it; the pool words
+// at +0x294 and +0x2a0 vs the reverse order
 void UnkStruct_0206fefc::func_v29() {
     Unk02085324C *t = (Unk02085324C *) this;
     Unk020f4fd0 *g;

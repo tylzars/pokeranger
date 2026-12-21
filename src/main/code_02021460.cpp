@@ -12,11 +12,11 @@ void func_02021cac() {
 }
 
 void func_02021c70(Unk02022808 *a) {
-    if (a->mUnk_0004.vfunc_00() == 0) {
+    if (a->mUnk_0004.func_v0() == 0) {
         return;
     }
     func_0202173c(a);
-    a->mUnk_0004.vfunc_04();
+    a->mUnk_0004.func_v1();
 }
 
 void func_02021c6c() {}
@@ -136,7 +136,7 @@ void func_0202173c(Unk02022808 *a) {
     s32 z = 0;
     s32 y = 0;
     func_02021b80(a);
-    reg_G3_TEXPLTT_BASE = func_020b63a0(&a->mUnk_016c) >> 4;
+    reg_G3_TEXPLTT_BASE = func_020b63a0(&a->mUnk_0094[18]) >> 4;
     for (i = 0; i < a->mUnk_4c7c; i++) {
         u8 *r = (u8 *) a + i * 20;
         n = *(s32 *) (r + 0x4c14);
@@ -228,6 +228,6 @@ s32 func_02021460(Unk02022808 *a, Unk02022808B *b, s32 c) {
     if (n <= 0) {
         return 0;
     }
-    a->mUnk_0198.vfunc_08(m);
+    a->mUnk_0178[1].func_v2(m);
     return 1;
 }

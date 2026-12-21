@@ -354,8 +354,6 @@ s32 func_02003810(UnkStruct_02003b30 *a, s32 b) {
     return -1;
 }
 
-// non-matching: size: the first argument copy uses r4 and the loop pointer r5, with r4 and r5 exchanged in the other
-// code; 4 bytes larger
 Unk02003260A *func_02003758(UnkStruct_02003b30 *a, s32 b) {
     Unk02003260G *p;
     s32 i;
@@ -367,7 +365,7 @@ Unk02003260A *func_02003758(UnkStruct_02003b30 *a, s32 b) {
     }
     if ((u32) b >= 0x4000) {
         p = a->mUnk_14;
-        for (i = 0; i < 8; i++, p++) {
+        for (i = 0; i < 8; i++) {
             if (func_02007818(p) != 0 && (u32) b == func_020077e0(p)) {
                 if (func_02007818(p) != 0) {
                     return p->mUnk_00;
@@ -375,9 +373,10 @@ Unk02003260A *func_02003758(UnkStruct_02003b30 *a, s32 b) {
                 return 0;
             }
         }
-        q = a->mUnk_1c;
-        while (q != 0 && (u32) b != q->mUnk_478) {
-            q = q->mUnk_37c;
+        for (q = a->mUnk_1c; q != 0; q = q->mUnk_37c) {
+            if ((u32) b == q->mUnk_478) {
+                break;
+            }
         }
         if (q != 0) {
             func_02007830(a->mUnk_14 + a->mUnk_18, q);

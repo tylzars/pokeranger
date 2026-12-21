@@ -96,9 +96,9 @@ static inline void func_020fb494_inline(UnkStruct_020fc498 *p, u16 *a, s32 b) {
     u32 *q;
     FSFile f;
     u32 n;
+    Unk020fce18 *e;
     s32 s;
     const u8 *u;
-    Unk020fce18 *e;
     Unk020fce18 *h;
     s32 i;
     Unk02096248B *r;
@@ -238,8 +238,8 @@ void UnkStruct_020fc498::func_ov014_020fb344(u16 *a) {
                   mUnk_449c.mUnk_08);
 }
 
-// non-matching: frame, regs, sched: this in r5 and the local set to 0 at +0x10 in r4 vs r4 and r6; locals at sp+12 and
-// sp+8 vs sp+8 and sp+16; the result of the call at +0x94 in r6 vs r5; 78 words differ (first +0x4)
+// non-matching: frame, sched: the value at +0xa8 at sp #12 vs #16 (also +0xde); the pointer at +0x206 at sp #16 vs #12
+// (also +0x21a to +0x23e); the add at +0x1bc: before the ldr vs after it; 9 words differ (first +0xa8)
 void UnkStruct_020fc498::func_ov014_020fb494(u16 *a) {
     u16 *v1;
     s32 v2;
@@ -247,8 +247,8 @@ void UnkStruct_020fc498::func_ov014_020fb494(u16 *a) {
     s32 n;
     v1 = (u16 *) func_020b20e8(40);
     v3 = 0;
-    v2 = 0;
     n = 0;
+    v2 = 0;
     while (a[v3] != 0 && v2 < 9) {
         v1[n++] = a[v3++];
         if (n == 19 || a[v3] == 10 || a[v3] == 0) {

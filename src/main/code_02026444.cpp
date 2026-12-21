@@ -18,7 +18,7 @@ void func_02026444(Unk02022808 *a) {
     if (a->mUnk_e200 != 0) {
         return;
     }
-    a->mUnk_0198.vfunc_08(13);
+    a->mUnk_0178[1].func_v2(13);
     if (a->mUnk_e2a8 > 0) {
         func_020273bc(a, a->mUnk_e208[0].mUnk_00, a->mUnk_e208[0].mUnk_04, 0);
         a->mUnk_e2a8--;

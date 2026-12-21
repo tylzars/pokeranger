@@ -80,17 +80,8 @@ UnkStruct_02101820::UnkStruct_02101820() {
                         0x20);
 }
 
-// non-matching: size, frame: the constructor of the member at +0x20 follows cmp r0, #0 / beq.n, which is absent; 4
-// bytes larger
-UnkStruct_020fdb7c *UnkStruct_020fdb7c::func_ov000_020fdb7c() {
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_0e = 1;
-    mUnk_0f = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
-    new (&mUnk_20) UnkStruct_020b7ac8();
+UnkStruct_020fdb7c::UnkStruct_020fdb7c()
+    : mUnk_08(0), mUnk_0c(0), mUnk_0e(1), mUnk_0f(0), mUnk_14(0), mUnk_18(0), mUnk_1c(0) {
     G3X_InitMtxStack();
     reg_G2_BLDCNT = 0;
     reg_G3_SWAP_BUFFERS = 2;
@@ -136,10 +127,9 @@ UnkStruct_020fdb7c *UnkStruct_020fdb7c::func_ov000_020fdb7c() {
         func_ov000_02100d68(OFFSET_PTR(Unk02101820B, b, 0xf4), 1, data_ov000_02101c0c, 0x24, 0xb4, data_ov000_02101bf4,
                             0x40);
     }
-    return this;
 }
 
-UnkStruct_020fdb7c *UnkStruct_020fdb7c::func_ov000_020fdb38() {
+UnkStruct_020fdb7c::~UnkStruct_020fdb7c() {
     func_020b20b0(mUnk_04);
     Unk020fdb7cB *a = mUnk_00;
     if (a != 0) {
@@ -148,6 +138,4 @@ UnkStruct_020fdb7c *UnkStruct_020fdb7c::func_ov000_020fdb38() {
     }
     func_020b6750(data_020f5008, 30);
     func_020b6750(data_020f5008, 31);
-    mUnk_20.UnkStruct_020b7ac8::~UnkStruct_020b7ac8();
-    return this;
 }

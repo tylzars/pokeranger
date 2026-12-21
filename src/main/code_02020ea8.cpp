@@ -173,7 +173,7 @@ void func_02020f68(Unk02022808 *a) {
         }
     }
     if (f != 0) {
-        a->mUnk_0198.vfunc_08(m);
+        a->mUnk_0178[1].func_v2(m);
     }
 }
 

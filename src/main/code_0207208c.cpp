@@ -82,9 +82,6 @@ static inline s32 func_020721ec_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: regs, sched: the shift left by 5 of the multiplied value (lsls r1, r6, #5) comes before the load of the
-// pointer word from the pool and the three dependent loads; here those loads come first and the shift after them (3
-// words)
 void func_020721ec(UnkStruct_020737c8 *a, s32 b, u16 *c) {
     FSFile f;
     u32 n;
@@ -143,7 +140,8 @@ void func_020721ec(UnkStruct_020737c8 *a, s32 b, u16 *c) {
     DC_FlushRange((&a->mUnk_4460)->mUnk_04, (&a->mUnk_4460)->mUnk_08);
     if (b != 0) {
         b = b * 46 + 88;
-        e2 = b * 32 + **(u32 **) a->mUnk_7570[0]->mUnk_20;
+        s32 t = b * 32;
+        e2 = t + **(u32 **) a->mUnk_7570[0]->mUnk_20;
     } else {
         e2 = **(u32 **) a->mUnk_7570[0]->mUnk_20 + 0x580;
     }

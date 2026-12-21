@@ -115,9 +115,8 @@ static inline Unk020f4fd0 *func_0207f60c_inline2() {
     return g;
 }
 
-// non-matching: size, frame: the ldrh of the halfword at +0x280c into r4 comes before the call to func_0202b680 in both
-// blocks; here it is loaded into r0 after that call and stored to [sp]; the constant added to the result of
-// func_0201cf50 is in r4 (adds r3, r3, r4), not r1; 4 bytes larger
+// non-matching: size: ldrh of the halfword at +0x280c into r0 after the call to func_0202b680, stored to [sp] vs
+// ldrh into r4 before that call, in both blocks; adds r3, r3, r4 vs adds r3, r0, r1; 4 bytes larger
 void UnkStruct_0207fbd0::func_v28() {
     Unk020f4fd0 *g;
     u32 t;
@@ -249,9 +248,8 @@ UnkStruct_0207fbd0::UnkStruct_0207fbd0(const Unk020737c8D &a) : UnkStruct_020837
     mUnk_5164.mUnk_0e52 = 0;
 }
 
-// non-matching: regs, sched: the load of the word at +0x24 (ldr r3, [r5, #36]) comes before the adds r0, r5, #0 that
-// sets up the first call argument; here the adds comes first; the stores of the two stack words at +0x0 and +0x4 are
-// swapped (4 words)
+// non-matching: regs, sched: adds r0, r5, #0 at +0xba vs ldr r3, [r5, #36]; ldr r1, [r5, #36] at +0xc2 vs adds r0, r5,
+// #0; lsls r1, r1, #3 vs lsls r1, r3, #3; 4 words differ
 void UnkStruct_020806b0::func_v31() {
     Unk020b4f84 u;
     FSFile f;
@@ -324,12 +322,12 @@ void UnkStruct_020806b0::func_v30() {
     }
 }
 
-// non-matching: size: r4 holds the object pointer and r6 a copy of it, r5 and r7 hold the two loaded values;
-// here r5 holds the object pointer and r4 the buffer, so the register numbers differ throughout; 4 bytes smaller
 void UnkStruct_020806b0::func_v29() {
     u16 *r = (u16 *) func_020b20e8(200);
     u32 *w;
     u16 v;
+    s32 q;
+    u32 *p;
     func_02096610(&mUnk_2804, 15, 2, &mUnk_11d0 + 0x3d);
     func_02096608(&mUnk_2804, 2, 4, 1);
     mUnk_2804.mUnk_00 &= ~2;
@@ -341,9 +339,10 @@ void UnkStruct_020806b0::func_v29() {
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     w = mUnk_2804.mUnk_04;
     v = mUnk_2804.mUnk_08;
-    func_020b6674(data_020f5008, 111, (s32) w,
-                  func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 0x20, v);
-    func_02096610(&mUnk_2804, 28, 5, &mUnk_11d0 + 0x3d + 0xf0);
+    q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 0x20;
+    func_020b6674(data_020f5008, 111, (s32) w, q, v);
+    p = &mUnk_11d0 + 0x3d;
+    func_02096610(&mUnk_2804, 28, 5, p + 0xf0);
     u16 *t = func_02097f74(data_020f474c, 20, *OFFSET_PTR(s32, this, 0x20));
     func_020965f8(&mUnk_2804, 2, 3);
     func_020965e8(&mUnk_2804, 0, 5);
@@ -354,13 +353,13 @@ void UnkStruct_020806b0::func_v29() {
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     w = mUnk_2804.mUnk_04;
     v = mUnk_2804.mUnk_08;
-    func_020b6674(data_020f5008, 111, (s32) w,
-                  func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 0x3e0, v);
+    q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 0x3e0;
+    func_020b6674(data_020f5008, 111, (s32) w, q, v);
     func_020b20b0(r);
 }
 
-// non-matching: size, frame: at two places the load of the word at +0x24 (ldr r2, [r5, #36]) comes first, before the
-// pool load of data_020f398c; here it is loaded into r0 after the pool load (6 words)
+// non-matching: regs, sched: ldr r0, [r5, #36] at +0x236 and +0x2be after the pool load of data_020f398c vs ldr r2,
+// [r5, #36] at +0x230 and +0x2b4 before it; 6 words differ
 void UnkStruct_020806b0::func_v28() {
     u16 *r = (u16 *) func_020b20e8(200);
     s32 e = func_02083be0(&mUnk_514c, *OFFSET_PTR(s32, this, 0x20));

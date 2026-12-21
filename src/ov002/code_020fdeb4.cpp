@@ -45,7 +45,8 @@
 #include "main/code_02003e88.h"
 #include "main/code_02002708.h"
 
-// non-matching: size, frame: 0x34c vs 0x350; sub sp #56 vs #64; 60 words differ
+// non-matching: frame, order: at +0xf8 the stores to sp+32 and sp+36 follow the stores to sp+24 and sp+28 vs the
+// stores to sp+40 and sp+44 precede them; add r0,sp,#40 at +0x206 vs add r0,sp,#32; 9 words differ
 s32 Unk020fb90c::func_ov002_020fdeb4() {
     s32 r4 = func_020077b8(&mUnk_5f8B);
     func_02007794(&mUnk_5f8B);
@@ -80,13 +81,11 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
         if (mUnk_08 == 0) {
             Vec3 *q = func_020077c8(&mUnk_5f8B);
             UnkStruct_02049e1c *o = mUnk_1cC;
-            Unk020fb90cL w;
-            w.mUnk_00 = ((q->x - o->mUnk_1a10.x - o->mUnk_19ec.x) >> 9) + 128;
+            Unk0205f2c4J w;
             w.mUnk_04 =
                 ((q->z - o->mUnk_1a10.z - o->mUnk_19ec.z) >> 9) - ((q->y - o->mUnk_1a10.y - o->mUnk_19ec.y) >> 9) + 96;
-            Unk0205f2c4J v;
-            v.mUnk_00 = w.mUnk_00;
-            v.mUnk_04 = w.mUnk_04;
+            w.mUnk_00 = ((q->x - o->mUnk_1a10.x - o->mUnk_19ec.x) >> 9) + 128;
+            Unk0205f2c4J v = w;
             func_0205f4e0(p, &v);
             mUnk_08++;
         } else if (mUnk_08 == 1 && func_0205ff18(&p->mUnk_03c4)) {
@@ -166,80 +165,80 @@ void func_ov002_020fe244(UnkStruct_02049e1c *a) {
     }
 }
 
-// non-matching: size, frame: 0x1f0 vs 0x1f4; the parameter copy at +0x6 in r6 vs r7; the first call result at +0x2c in
-// r7 vs r6; 99 words differ
+// non-matching: frame, pool, regs, order: the parameter copy at +0x6 in r6 vs r7; the first call result at +0x2c in r7
+// vs r6; the locals at sp+120, 132, 24, 36 and 48 vs sp+96, 108, 120, 132 and 24; 43 words differ
 s32 Unk020fb90c::func_ov002_020fe284(s32 a, UnkStruct_02049e1c *b) {
-    if (mUnk_a4B == 0) {
-        return 0;
+    if (mUnk_a4B != 0) {
+        UnkStruct_02007bc4 *r6 = func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_0c], 0);
+        if (r6 == 0) {
+            r6 = func_02017b34(&data_020f18ac->mUnk_60dc[mUnk_0c]);
+        }
+        Vec3 s96;
+        s96 = func_02050244(b, a);
+        Vec3 s0;
+        s0.x = s96.x;
+        s0.y = s96.y;
+        s0.z = s96.z;
+        Vec3 s108;
+        s108 = func_ov002_020fe478(&s0);
+        Unk02017a30 *p = &data_020f18ac->mUnk_60dc[mUnk_0c];
+        p->mUnk_10.x = s108.x;
+        p->mUnk_10.y = s108.y;
+        p->mUnk_10.z = s108.z;
+        Vec3 s12 = s0;
+        s12.x -= 0x14000;
+        s12.y += 0x10000;
+        Vec3 s120 = b->mUnk_19ec;
+        Vec3 s24;
+        s24.x = s120.x;
+        s24.y = s120.y;
+        s24.z = s120.z;
+        Vec3 s132 = b->mUnk_19f8;
+        Vec3 s36;
+        s36.x = s132.x;
+        s36.y = s132.y;
+        s36.z = s132.z;
+        func_020b1434(&s36, &s24);
+        if (s12.x <= s24.x) {
+            s12.x = s24.x + 0x200;
+        }
+        if (s12.z <= s24.z) {
+            s12.z = s24.z + 0x200;
+        }
+        if (s12.x >= s36.x) {
+            s12.x = s36.x - 0x200;
+        }
+        if (s12.z >= s36.z) {
+            s12.z = s36.z - 0x200;
+        }
+        Unk02040018S s48;
+        s48.mUnk_00 = (s32) mUnk_a4B;
+        s48.mUnk_04 = 0;
+        s48.mUnk_08 = 0;
+        s48.mUnk_0c.x = s12.x;
+        s48.mUnk_0c.y = s12.y;
+        s48.mUnk_0c.z = s12.z;
+        s48.mUnk_18 = 0x3244;
+        s48.mUnk_24 = 0;
+        s48.mUnk_26 = ~0;
+        s48.mUnk_28 = 1;
+        s48.mUnk_2c = 0;
+        s48.mUnk_2a = 0;
+        Unk02003260A *o = func_020038b0(data_020f1884);
+        if (o != 0) {
+            o = func_0202d20c(o, &s48, (Unk02040018E *) mUnk_1cC);
+        }
+        o->mUnk_418 |= 0x80000;
+        o->mUnk_418 |= 0x200000;
+        o->mUnk_418 |= 2;
+        o->vfunc_fc(r6, &s0);
+        r6->vfunc_160();
+        r6->vfunc_128(&s12);
+        func_02015b70(&data_020f18ac->mUnk_60dc[mUnk_0c], 0);
+        mUnk_ab = 1;
+        return 1;
     }
-    UnkStruct_02007bc4 *r6 = func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_0c], 0);
-    if (r6 == 0) {
-        r6 = func_02017b34(&data_020f18ac->mUnk_60dc[mUnk_0c]);
-    }
-    Vec3 s96;
-    s96 = func_02050244(b, a);
-    Vec3 s0;
-    s0.x = s96.x;
-    s0.y = s96.y;
-    s0.z = s96.z;
-    Vec3 s108;
-    s108 = func_ov002_020fe478(&s0);
-    Unk02017a30 *p = &data_020f18ac->mUnk_60dc[mUnk_0c];
-    p->mUnk_10.x = s108.x;
-    p->mUnk_10.y = s108.y;
-    p->mUnk_10.z = s108.z;
-    Vec3 s12 = s0;
-    s12.x -= 0x14000;
-    s12.y += 0x10000;
-    Vec3 s120 = b->mUnk_19ec;
-    Vec3 s24;
-    s24.x = s120.x;
-    s24.y = s120.y;
-    s24.z = s120.z;
-    Vec3 s132 = b->mUnk_19f8;
-    Vec3 s36;
-    s36.x = s132.x;
-    s36.y = s132.y;
-    s36.z = s132.z;
-    func_020b1434(&s36, &s24);
-    if (s12.x <= s24.x) {
-        s12.x = s24.x + 0x200;
-    }
-    if (s12.z <= s24.z) {
-        s12.z = s24.z + 0x200;
-    }
-    if (s12.x >= s36.x) {
-        s12.x = s36.x - 0x200;
-    }
-    if (s12.z >= s36.z) {
-        s12.z = s36.z - 0x200;
-    }
-    Unk02040018S s48;
-    s48.mUnk_00 = (s32) mUnk_a4B;
-    s48.mUnk_04 = 0;
-    s48.mUnk_08 = 0;
-    s48.mUnk_0c.x = s12.x;
-    s48.mUnk_0c.y = s12.y;
-    s48.mUnk_0c.z = s12.z;
-    s48.mUnk_18 = 0x3244;
-    s48.mUnk_24 = 0;
-    s48.mUnk_26 = ~0;
-    s48.mUnk_28 = 1;
-    s48.mUnk_2c = 0;
-    s48.mUnk_2a = 0;
-    Unk02003260A *o = func_020038b0(data_020f1884);
-    if (o != 0) {
-        o = func_0202d20c(o, &s48, (Unk02040018E *) mUnk_1cC);
-    }
-    o->mUnk_418 |= 0x80000;
-    o->mUnk_418 |= 0x200000;
-    o->mUnk_418 |= 2;
-    o->vfunc_fc(r6, &s0);
-    r6->vfunc_160();
-    r6->vfunc_128(&s12);
-    func_02015b70(&data_020f18ac->mUnk_60dc[mUnk_0c], 0);
-    mUnk_ab = 1;
-    return 1;
+    return 0;
 }
 
 Vec3 func_ov002_020fe478(Vec3 *a) {

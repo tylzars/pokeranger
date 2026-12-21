@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-void func_0206fa4c(Unk0206fa4c *p, u16 q) {
+void func_0206fa4c(Unk0206fa4c *p, s32 q) {
     s32 i;
     for (i = 0; i < 3; i++) {
         if (q == p[i].mUnk_00) {

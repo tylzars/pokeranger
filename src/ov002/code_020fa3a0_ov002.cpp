@@ -343,8 +343,8 @@ void Unk020fb90c::func_ov002_020fb350() {
     }
 }
 
-// non-matching: size, frame: 4 bytes larger; str of a zero word at +12 vs no str at +12; locals above at 4 bytes higher
-// offsets vs lower
+// non-matching: size, frame: 4 bytes larger; str of a zero word at +12 vs no str at +12; ldr r1,[sp,#8] before the
+// virtual call at +0xf0 vs no load of r1; locals above at 4 bytes higher offsets vs lower
 void Unk020fb90c::func_ov002_020fb14c() {
     s32 i;
     Unk02017a30 *p;
@@ -661,10 +661,7 @@ void UnkStruct_020fae10::func_ov002_020fa95c() {
     mUnk_3c.func_v1();
 }
 
-// non-matching: order: the store of data_ov002_0210c5f4 into the first word before the call to func_02046e8c vs after
-// it
-UnkStruct_020fa928::UnkStruct_020fa928() {
-    func_02046e8c((Unk02046e8c *) this);
+UnkStruct_020fa8f8::UnkStruct_020fa8f8() {
     func_02046d9c((Unk02045a44B *) this, 1);
     mUnk_0c |= 2;
     mUnk_14 = 1;

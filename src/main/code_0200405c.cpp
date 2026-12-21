@@ -50,8 +50,8 @@ void func_0200411c(UnkStruct_0200568c *a, s32 b) {
     func_02004238(a);
 }
 
-// non-matching: size, frame: sub sp, #8 with the first branch writing only p vs sub sp, #24 with the first branch
-// storing q at [sp, #16] and p at [sp, #0] and the second branch reading its call result from [sp, #8]
+// non-matching: size, frame: sub sp, #8 vs sub sp, #24; the first branch stores: p only vs q at [sp, #16] and p at [sp,
+// #0]; the second branch loads its call result from: p vs [sp, #8]; 8 bytes smaller
 s32 func_0200405c(UnkStruct_0200568c *a) {
     Unk02040018F p;
     Unk02040018F q;

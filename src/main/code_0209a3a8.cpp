@@ -30,8 +30,6 @@ static inline s32 func_0209a3a8_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: size, frame: before the call to func_02097ea4 the second and third arguments each get lsls r, #24; lsrs
-// r, #24 (their ldr words are passed as they are); 8 bytes larger
 void func_0209a3a8(UnkStruct_0209a610 *a, Unk0209a3a8 *b) {
     FSFile f;
     Unk02003260A *c;

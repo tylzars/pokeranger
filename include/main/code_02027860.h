@@ -14,4 +14,3 @@ extern char data_020e63e8[];
 extern char data_020e63dc[];
 
 void func_02013910(UnkStruct_02002970 *a);
-Unk02022808 *func_02027860(Unk02022808 *a);

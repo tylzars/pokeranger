@@ -221,8 +221,6 @@ void UnkStruct_02081964::func_v32() {
     }
 }
 
-// non-matching: size, frame: the sum of the object pointer and 0x2804 is formed again at each call (ldr r0, pool;
-// adds r0, r5, r0); here it is kept in r4 and r6 and one stack slot; 36 bytes smaller
 void UnkStruct_02081964::func_v29() {
     u16 *b = (u16 *) func_020b20e8(200);
     u32 *p;
@@ -230,7 +228,7 @@ void UnkStruct_02081964::func_v29() {
     s32 r;
     s32 q;
     Unk020f4fd0 *g;
-    func_02096610(&mUnk_2804, 15, 2, OFFSET_PTR(u32, this, 0x12c4));
+    func_02096610(&mUnk_2804, 15, 2, &mUnk_11d0 + 0x3d);
     func_02096524(&mUnk_2804);
     t = func_02097f74(data_020f474c, 22, 0xd40014);
     func_020965c8(&mUnk_2804, t);
@@ -243,7 +241,7 @@ void UnkStruct_02081964::func_v29() {
     r = mUnk_2804.mUnk_08;
     q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 32;
     func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mUnk_04, q, r);
-    p = OFFSET_PTR(u32, this, 0x12c4);
+    p = &mUnk_11d0 + 0x3d;
     func_02096610(&mUnk_2804, 28, 5, p + 0xf0);
     g = data_020f4fd0;
     func_02080a50_inline3(g);
@@ -268,8 +266,9 @@ void UnkStruct_02081964::func_v29() {
     func_020b20b0(b);
 }
 
-// non-matching: size: the sum of the object pointer and 0x2804 is formed again at each call (ldr r0, pool;
-// adds r0, r5, r0); here it is kept in registers and stack slots; 88 bytes smaller
+// non-matching: size: the call to func_02090248 with 0xd40073 inside each branch of the test of the byte at
+// +0x34 vs once before the test; the load of the word at +0x5fe0 after the pool load of data_020f474c vs before it
+// (three places); 12 bytes larger
 void UnkStruct_02081964::func_v28() {
     u16 *r = (u16 *) func_020b20e8(200);
     s32 e = func_02083be0(&mUnk_514c, mUnk_5fdc);

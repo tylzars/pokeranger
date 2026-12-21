@@ -122,7 +122,6 @@ void func_0206f754(Unk0206f9a0 *a, u8 *b) {
     }
 }
 
-// non-matching: size: lsls r1, r1, #16 and lsrs r1, r1, #16 before the final bx r3; 4 bytes larger
 void func_0206f738(Unk0206f9a0 *a, u8 *b) {
     func_0206fa4c(data_020f4720, (s8) b[1] + ((s8) b[2] << 7));
 }

@@ -135,7 +135,7 @@ int func_02070968(Unk020f4724 *a) {
     return 0;
 }
 
-void func_020709c4(Unk020f4724 *a, u8 b) {
+void func_020709c4(Unk020f4724 *a, s32 b) {
     a->mUnk_2c8 = b;
     func_02070aac(a, 11, 128, 96, 0);
 }

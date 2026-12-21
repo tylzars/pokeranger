@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_0202b6f4(Unk0202b6cc *a, u16 b) {
+void func_0202b6f4(Unk0202b6cc *a, u32 b) {
     a->mUnk_14 |= 0x20;
     a->mUnk_18 = b;
 }

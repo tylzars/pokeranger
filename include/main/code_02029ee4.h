@@ -9,7 +9,7 @@ struct Unk02029efc {
     /* 0x4 */ s32 mUnk_04;
 };
 
-void func_02029ee4(Unk020295fc *a, u8 b);
+void func_02029ee4(Unk020295fc *a, s32 b);
 s32 func_02029eec(Unk020295fc *a);
 void func_02029efc(Unk020295fc *a, Vec3 *b);
 void func_02029f1c(Unk020295fc *a, s32 b);

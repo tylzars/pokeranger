@@ -128,9 +128,9 @@ static inline void func_02067214_inline(Unk0206a318C *e, Unk0206a318B *x) {
     }
 }
 
-// non-matching: regs, order: the load at +0x12c is ldr, not ldrsh; in the loop setup at +0x168 to +0x170 the byte mask
-// is in r6, the zero in r4 and 0x1000 in r5, where they are in r4, r5 and r6 (zero in r5, mask in r4, 0x1000 in r6);
-// the same registers differ at +0x198, +0x1a8, +0x1ac and +0x1d8
+// non-matching: regs, order: the load at +0x12c is ldr vs ldrsh; from +0x168 the byte mask in r6, the zero in r4 and
+// 0x1000 in r5 vs r4, r5 and r6 (zero in r5, mask in r4, 0x1000 in r6), the same at +0x198, +0x1a8, +0x1ac and +0x1d8;
+// 8 words differ
 void func_02067214(Unk020698d4_R *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s32 f, Unk02003260A *g, s32 h, u16 i,
                    s32 j, s32 k, s32 l, s32 m) {
     Unk02066ea4 *p;

@@ -1,8 +1,8 @@
 #include "main/code_02063384.h"
 #include "main/code_02029ee4.h"
 
-// non-matching: size, frame: frame is 12 bytes, not 36; the sums y + 17, y + 31, y + 10, y + 28 and x + 20 are not
-// stored in stack slots; 40 bytes smaller
+// non-matching: size, frame: sub sp #12 vs #36; the sums y + 17, y + 31, y + 10, y + 28 and x + 20 in registers vs str
+// to sp+24, sp+20, sp+16, sp+12, sp+8, sp+4, sp+0 at +0x32; 40 bytes smaller
 void func_02063384(Unk02063384 *a) {
     s32 x = a->mUnk_11c + a->mUnk_120;
     s32 y = a->mUnk_11e + a->mUnk_124;

@@ -3,9 +3,9 @@
 
 #pragma thumb on
 
-// non-matching: regs, order: the pointer argument is loaded from the stack into r5 instead of staying in r4 from adds
-// r4, r0; the local counter is r4 not r5; the push list lacks r6 and the byte copy loop counts in r6 with a cmp, bgt,
-// while the loop counter would be r3 with bne; 4 bytes smaller
+// non-matching: regs, order: ldr r5, [sp, #16] at +0x4 vs adds r4, r0, #0; the counter r4 vs r5; the push list
+// without r6 vs with r6; the byte copy loop counts in r6 with cmp, bgt vs r3 with cmp, bne; 4 bytes smaller; 34 words
+// differ
 void func_020b5148(Unk020b4f84 *a, ...) {
     Unk020b4f84 *f = a;
     u32 d = 0;

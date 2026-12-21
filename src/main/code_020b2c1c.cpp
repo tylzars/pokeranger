@@ -266,8 +266,9 @@ static inline u32 func_020b3504_inline(u32 *s) {
     return *s;
 }
 
-// non-matching: regs, order: the ands with the mask comes before the second reload of the word at sp+4 and the lsrs;
-// the ldr of the word at [r4] follows them; here the ldr of [r4], the lsrs and the ands come in another order
+// non-matching: regs, order: from +0x1c: first reload at sp+4 shifted by lsrs r3 and the second masked by ands r2, ldr
+// [r4] before the ands vs first reload masked by ands r0, the second reload at sp+4 shifted by lsrs r1, ldr [r4] after
+// the orrs; 6 words differ
 void func_020b35f0(void *a, u32 b, u32 c, u32 *d, ...) {
     u32 s[2];
     u32 *p;
@@ -290,9 +291,8 @@ void func_020b35b8(Unk020b4178 *a, Unk020b3b5c *b) {
     a->mUnk_3c = a->mUnk_3c == 0;
 }
 
-// non-matching: size: the ands with the mask comes before the second reload of the word at sp+4 and the lsrs; the ldr
-// of the word at [r4] follows them; here the ldr of [r4], the lsrs and the ands come in another order; the str at +0xe
-// stores the value reloaded from sp+0 where the other side reuses the register; 4 bytes larger
+// non-matching: size: the str at +0xe stores the value reloaded from sp+0 vs the register reused; the lsrs at +0x2a vs
+// the ands at +0x2c; 4 bytes larger; 0x5c vs 0x58 bytes
 u32 func_020b3560(void *a, Unk020b4058 *b, ...) {
     u32 s[2];
     u32 n;
@@ -308,8 +308,9 @@ u32 func_020b3560(void *a, Unk020b4058 *b, ...) {
     return s[1];
 }
 
-// non-matching: regs, order: the ands with the mask comes before the second reload of the word at sp+4 and the lsrs;
-// the ldr of the word at [r4] follows them; here the ldr of [r4], the lsrs and the ands come in another order
+// non-matching: regs, order: from +0x1c: first reload at sp+4 shifted by lsrs r3 and the second masked by ands r2, ldr
+// [r4] before the ands vs first reload masked by ands r0, the second reload at sp+4 shifted by lsrs r1, ldr [r4] after
+// the orrs; 6 words differ
 u32 func_020b3504(void *a, u32 b, u32 c, void *d, ...) {
     u32 s[2];
     u32 *p;

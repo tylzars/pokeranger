@@ -498,9 +498,9 @@ void func_0208b800(UnkStruct_0208bf1c *a) {
     }
 }
 
-// non-matching: size, frame: the argument is kept in r7 where it is stored at sp+0 and reloaded before each use; the
-// index of the loop over the 8-byte entries is at sp+0x24 where it is in r6, and r6 holds the member slot address
-// where r7 does; 4 bytes larger
+// non-matching: size, frame: the argument kept in r7 (adds r7, r0, #0) vs stored at sp+0 (str r0, [sp, #0]) and
+// reloaded before each use; the index of the loop over the 8-byte entries at sp+0x24 vs r6; the member slot address in
+// r6 vs r7; 4 bytes larger
 void func_0208b920(UnkStruct_0208bf1c *a) {
     struct {
         s32 mUnk_00;

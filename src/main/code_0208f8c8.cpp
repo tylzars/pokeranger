@@ -20,9 +20,6 @@ static inline s32 func_0208f8c8_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: frame, pool, regs, order: the stack byte argument is read from its slot at each of three uses, with no
-// ldrb / str r0, [sp, #8] / ldr r1, [sp, #8] pair; the frame is 8 bytes smaller and the locals at sp+20 and sp+80 are
-// at sp+16 and sp+76 (85 words differ)
 void UnkStruct_0208fbf8::func_0208f8c8(s32 a, s32 b, s32 c, u8 d, u8 e) {
     u8 k;
     Unk020b4f84 g;

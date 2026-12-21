@@ -36,8 +36,8 @@ int func_020193c8(Unk020194b0 *a, s32 b) {
     return 0;
 }
 
-// non-matching: size, frame: 8 bytes smaller; the two zero words at sp+0 and sp+4 are not stored or reloaded, the frame
-// is 4 bytes instead of 12
+// non-matching: size, frame: no zero stores at sp+0 and sp+4, frame 4 bytes vs two zero stores and a 12 byte frame;
+// size 0x54 vs 0x5c, 19 words differ vs 0 (first +0x0)
 s32 func_0201936c(Unk020194b0 *a, s32 b) {
     s32 n = 0;
     s32 i = 0;

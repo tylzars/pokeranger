@@ -96,18 +96,18 @@ s32 func_02002538() {
     return 1;
 }
 
-void func_02002534() {}
+void UnkStruct_02046e18::func_v5() {}
 
-s32 func_02002530() {
+s32 UnkStruct_02046e18::func_v4(s32 a, s32 b) {
     return 0;
 }
 
-s32 func_0200252c(Unk02002528 *a) {
-    return a->mUnk_28;
+s32 UnkStruct_02005c68::func_v3() {
+    return mUnk_28;
 }
 
-void func_02002528(Unk02002528 *a, s32 b) {
-    a->mUnk_28 = b;
+void UnkStruct_02005c68::func_v2(s32 a) {
+    mUnk_28 = a;
 }
 
 s32 UnkStruct_0200568c::func_02002524() {

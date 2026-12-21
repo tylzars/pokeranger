@@ -92,35 +92,16 @@ s32 func_02028c7c(u32 a) {
     }
 }
 
-class UnkStruct_02028c3c : public Unk02007048 {
-public:
-    UnkStruct_02028c3c();
-    virtual ~UnkStruct_02028c3c();
-};
+inline UnkStruct_02028c3c::UnkStruct_02028c3c() {}
 
-UnkStruct_02028c3c::UnkStruct_02028c3c() {}
+Unk02027124C::Unk02027124C() {}
 
-// non-matching: size: each of the two member sequences starts with cmp r5, #0 / beq and stores the vtable pointer with
-// str r0, [r5, #0] against str r1, [r4, r0] with the offset in a register
-Unk02027124C *func_02028b94(Unk02027124C *a) {
-    func_020dab14((u8 *) a->mUnk_01c, 4, 0x2b0, (void (*)(void *)) func_02028c3c, (void (*)(void *)) func_02027774);
-    new (&a->mUnk_adc) Unk02007048;
-    *(void **) &a->mUnk_adc = data_020e6338;
-    new (&a->mUnk_d8c) Unk02007048;
-    *(void **) &a->mUnk_d8c = data_020e6338;
-    return a;
-}
-
-Unk02028004 *func_02028b1c(Unk02028004 *a) {
-    a->mUnk_1c = 0x7dc0;
-    a->mUnk_1e = 0x25f;
-    func_020dab14((u8 *) a->mUnk_20, 8, 0x103c, (void (*)(void *)) func_02028b94, (void (*)(void *)) func_020276ec);
-    func_0202803c(a);
-    func_02028cd4(data_020e642c, &a->mUnk_10, &a->mUnk_00);
-    func_02028cd4(data_020e6434, &a->mUnk_14, &a->mUnk_08);
-    func_02028cd4(data_020e6440, &a->mUnk_18, &a->mUnk_0c);
-    a->mUnk_04 = a->mUnk_00;
-    return a;
+Unk02028004::Unk02028004() : mUnk_1c(0x7dc0), mUnk_1e(0x25f) {
+    func_0202803c(this);
+    func_02028cd4(data_020e642c, &mUnk_10, &mUnk_00);
+    func_02028cd4(data_020e6434, &mUnk_14, &mUnk_08);
+    func_02028cd4(data_020e6440, &mUnk_18, &mUnk_0c);
+    mUnk_04 = mUnk_00;
 }
 
 s32 func_02028b14(Unk02028004 *a) {

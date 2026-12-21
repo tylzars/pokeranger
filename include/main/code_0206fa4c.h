@@ -7,4 +7,4 @@ typedef struct Unk0206fa4c {
     /* 02 */ u16 mUnk_02;
 } Unk0206fa4c;
 
-void func_0206fa4c(Unk0206fa4c *p, u16 q);
+void func_0206fa4c(Unk0206fa4c *p, s32 q);

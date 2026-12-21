@@ -324,9 +324,9 @@ void func_02098d1c(Unk020f4754 *a, s32 b, u32 c) {
     }
 }
 
-// non-matching: size, frame: sub sp is #12, not #20; the u16 local is truncated with lsls #11 and lsrs #16, not stored
-// with strh and loaded with ldrh at [sp, #12]; the four mUnk_54, mUnk_58, mUnk_5c, mUnk_60 blocks load the pointer into
-// r4 and chain the loads at the call, not ldr r0, cmp r0 and ldr r4 before it; 8 bytes smaller
+// non-matching: size, frame: sub sp #12 vs #20; lsls #11 and lsrs #16 at +0x6a vs lsrs #5, strh and ldrh at [sp, #12];
+// the four mUnk_54, mUnk_58, mUnk_5c, mUnk_60 blocks: ldr r4 then ldr r0, cmp r4 vs ldr r0, cmp r0, ldr r4; 8 bytes
+// smaller
 void func_02098b48(Unk020f4754 *a) {
     s32 b;
     s32 c;

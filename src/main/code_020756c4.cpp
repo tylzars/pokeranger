@@ -223,13 +223,11 @@ void UnkStruct_02076100::func_v14() {
     func_v13(18);
 }
 
-// non-matching: size, frame: the sum of this and the +0x1354 offset is held in r6 across both calls (push {r4, r5, r6,
-// lr}, 4 bytes smaller) instead of being reloaded from the pool before each call
 void UnkStruct_02076100::func_v13(s32 a) {
-    s32 i = func_0208eac8(OFFSET_PTR(UnkStruct_0208eebc, this, 0x1354), (signed char) a);
+    s32 i = func_0208eac8(&mUnk_1354, (signed char) a);
     UnkStruct_0208802cD **t;
     if (i == -1 && a == 18) {
-        i = func_0208eac8(OFFSET_PTR(UnkStruct_0208eebc, this, 0x1354), 22);
+        i = func_0208eac8(&mUnk_1354, 22);
     }
     if (i != -1) {
         UnkStruct_0208802cD *q;
@@ -244,13 +242,11 @@ void UnkStruct_02076100::func_v13(s32 a) {
     }
 }
 
-// non-matching: size, frame: the sum of this and the +0x1354 offset is held in r6 across the calls (push {r4, r5, r6,
-// lr}, 4 bytes smaller) instead of being reloaded from the pool before each call
 void UnkStruct_02076100::func_v12(s32 a) {
-    s32 i = func_0208eac8(OFFSET_PTR(UnkStruct_0208eebc, this, 0x1354), (signed char) a);
+    s32 i = func_0208eac8(&mUnk_1354, (signed char) a);
     UnkStruct_0208802cD **t;
     if (i == -1 && a == 18) {
-        i = func_0208eac8(OFFSET_PTR(UnkStruct_0208eebc, this, 0x1354), 22);
+        i = func_0208eac8(&mUnk_1354, 22);
     }
     if (i != -1) {
         UnkStruct_0208802cD *q;
@@ -271,23 +267,21 @@ void UnkStruct_02076100::func_v12(s32 a) {
 void UnkStruct_02076100::func_v11(s32 a) {
     switch (a) {
         case 19:
-            func_0208e938(OFFSET_PTR(UnkStruct_0208eebc, this, 0x1354), 0, 6, 6, 2, 10, 5);
+            func_0208e938(&mUnk_1354, 0, 6, 6, 2, 10, 5);
             break;
         case 15:
-            func_0208e938(OFFSET_PTR(UnkStruct_0208eebc, this, 0x13c4), 0, 6, 6, 2, 10, 5);
+            func_0208e938(&mUnk_13c4, 0, 6, 6, 2, 10, 5);
             break;
     }
 }
 
-// non-matching: size, frame: the sum of this and the +0x1354 offset is held in r5 across the calls (push {r4, r5, lr},
-// 4 bytes larger) instead of being reloaded from the pool before each call
 void UnkStruct_02076100::func_v10(s32 a) {
     UnkStruct_0208802cD **t;
     s32 i;
     switch (a) {
         case 19:
-            func_0208ee40(OFFSET_PTR(UnkStruct_0208eebc, this, 0x1354), 20, 0);
-            i = func_0208eac8(OFFSET_PTR(UnkStruct_0208eebc, this, 0x1354), 22);
+            func_0208ee40(&mUnk_1354, 20, 0);
+            i = func_0208eac8(&mUnk_1354, 22);
             t = &OFFSET_PTR(UnkStruct_0208802cD *, this, 0x139c)[i];
             if (OFFSET_PTR(UnkStruct_0208802cD *, this, 0x139c)[i] != 0) {
                 func_0208fbcc(OFFSET_PTR(UnkStruct_0208802cD *, this, 0x139c)[i], -24, 214);
@@ -297,18 +291,16 @@ void UnkStruct_02076100::func_v10(s32 a) {
             }
             break;
         case 15:
-            func_0208ee58(OFFSET_PTR(UnkStruct_0208eebc, this, 0x13c4), 15, 128, 96, 30, 0);
+            func_0208ee58(&mUnk_13c4, 15, 128, 96, 30, 0);
             *OFFSET_PTR(s32, this, 0x1434) = -1;
             break;
     }
 }
 
-// non-matching: size, frame: the sum of the first parameter and the +0x13c4 offset is held in r7 across the calls (4
-// bytes larger) instead of being reloaded from the pool before each call
 s32 func_02075eac(UnkStruct_02076100 *a, s32 b, s32 c) {
-    if (func_0208e8bc(OFFSET_PTR(UnkStruct_0208eebc, a, 0x13c4))) {
+    if (func_0208e8bc(&a->mUnk_13c4)) {
         if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
-            u8 r = func_0208ea70(OFFSET_PTR(UnkStruct_0208eebc, a, 0x13c4), b, c);
+            u8 r = func_0208ea70(&a->mUnk_13c4, b, c);
             if (r != 0) {
                 return r;
             }

@@ -151,8 +151,6 @@ s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b) {
     return 3;
 }
 
-// non-matching: size: 4 bytes larger: lsls #24 and lsrs #24 before the call to func_020709c4 in the case that passes
-// the popped word; later offsets shift
 s32 func_0209c508(UnkStruct_020a2fb4 *a) {
     switch (a->mUnk_34[a->mUnk_28--]) {
         case 0:
@@ -161,10 +159,8 @@ s32 func_0209c508(UnkStruct_020a2fb4 *a) {
         case 1: {
             s32 k = a->mUnk_28;
             a->mUnk_28--;
-            a->mUnk_34[++a->mUnk_28] =
-                *((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0 + a->mUnk_34[k] + 0x5cfc) != 0
-                    ? 1
-                    : 0;
+            u8 *p = (u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0;
+            a->mUnk_34[++a->mUnk_28] = *(p + a->mUnk_34[k] + 0x5cfc) != 0 ? 1 : 0;
             break;
         }
         case 2:
@@ -178,7 +174,7 @@ s32 func_0209c508(UnkStruct_020a2fb4 *a) {
             v1.mUnk_00 = a->mUnk_160;
             v1.mUnk_08 = a->mUnk_34[a->mUnk_28--] != 0 ? 1 : 0;
             v1.mUnk_04 = a->mUnk_34[a->mUnk_28--];
-            v1.mUnk_09 = *(u8 *) (data_020f4fbc->mUnk_0c + v1.mUnk_04 * 40 + 22) != 0 ? 1 : 0;
+            v1.mUnk_09 = OFFSET_PTR(Unk020f4fbcB, data_020f4fbc->mUnk_0c, v1.mUnk_04 * 40)->mUnk_16 != 0 ? 1 : 0;
             v1.mUnk_0a = 0;
             a->mUnk_34[++a->mUnk_28] = data_020f18c8->vfunc_55(&v1);
             break;
@@ -222,15 +218,21 @@ s32 func_0209c508(UnkStruct_020a2fb4 *a) {
                         a->mUnk_34[++a->mUnk_28] = 3;
                     }
                     break;
-                case 1:
-                    a->mUnk_34[++a->mUnk_28] = q->mUnk_04;
+                case 1: {
+                    s32 t = q->mUnk_04;
+                    a->mUnk_34[++a->mUnk_28] = t;
                     break;
-                case 2:
-                    a->mUnk_34[++a->mUnk_28] = q->mUnk_08;
+                }
+                case 2: {
+                    s32 t = q->mUnk_08;
+                    a->mUnk_34[++a->mUnk_28] = t;
                     break;
-                case 3:
-                    a->mUnk_34[++a->mUnk_28] = q->mUnk_0c;
+                }
+                case 3: {
+                    s32 t = q->mUnk_0c;
+                    a->mUnk_34[++a->mUnk_28] = t;
                     break;
+                }
             }
             break;
         }

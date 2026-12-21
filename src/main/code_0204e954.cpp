@@ -62,11 +62,7 @@ Unk020346f0C *UnkStruct_02049e1c::vfunc_10() {
 }
 
 Unk02022808 *func_0204ea54() {
-    Unk02022808 *p = (Unk02022808 *) func_020b2118(0xe3d0);
-    if (p != 0) {
-        p = func_02027860(p);
-    }
-    return p;
+    return new Unk02022808;
 }
 
 void func_0204ea7c(UnkStruct_02049e1c *a) {
@@ -163,7 +159,7 @@ UnkStruct_02049e1c::~UnkStruct_02049e1c() {
     Unk02022808 *p = mUnk_19e8;
     if (p != 0) {
         if (p != 0) {
-            func_020277a4(p);
+            p->~Unk02022808();
             func_020b20cc(p);
         }
     }

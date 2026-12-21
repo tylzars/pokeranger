@@ -17,7 +17,7 @@ void func_02097ed8(UnkStruct_02097ef0 *a, s32 b) {
     }
 }
 
-void func_02097ea4(UnkStruct_02097ef0 *a, u8 b, u8 c, u8 *d) {
+void func_02097ea4(UnkStruct_02097ef0 *a, s32 b, s32 c, u8 *d) {
     a->mUnk_04 = 2;
     a->mUnk_08 = b;
     a->mUnk_09 = c;

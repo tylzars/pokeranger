@@ -180,8 +180,8 @@ void func_020a9110(UnkStruct_020a7828 *a) {
     a->mUnk_010 = 0;
 }
 
-// non-matching: regs, order: each of the four table lookups at +0xa8, +0xba, +0xd4, +0xfc loads the table pointer first
-// and the index from +0x4 second; the index load (ldr r3, [r4, #4]) should be first; 18 words differ
+// non-matching: regs, order: the four table lookups at +0xa8, +0xba, +0xd4, +0xfc: ldr of the table pointer first then
+// ldr r2, [r4, #4] vs ldr r3, [r4, #4] first then the table pointer; 18 words differ
 UnkStruct_020a7828::UnkStruct_020a7828(Unk020a8f84B *b) : mUnk_004(7), mUnk_01c(data_020ef204), mUnk_350() {
     Unk020a7828G *p = mUnk_378;
     do {

@@ -14,7 +14,6 @@ extern u8 data_020e47a8[];
 
 u8 *func_02005c60();
 Unk02003260A *func_02005d08(Unk02003260A *a);
-s32 func_02005d58();
 void func_02005d9c();
 s32 func_02005da0();
 s32 func_02005da4();

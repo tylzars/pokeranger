@@ -6,6 +6,11 @@
 #include "main/code_02026ff0.h"
 #include "main/code_02028004.h"
 #include "main/code_02066774.h"
+#include "main/code_02053f40.h"
+#include "main/code_02002970.h"
+#include "main/code_0206facc.h"
+#include "main/code_02027860.h"
+#include "main/code_020b20e8.h"
 
 struct Unk02024a4c;
 
@@ -99,32 +104,31 @@ struct Unk02022808L {
 // the member at 0x55cc (vtable data_020e639c)
 class Unk02022808M : public UnkStruct_02066b4c {
 public:
+    Unk02022808M() : UnkStruct_02066b4c((const void *) 0x898, 0) {}
     virtual ~Unk02022808M() {}
 };
 
 // the member at 0x5888 (vtable data_020e636c)
 class Unk02022808N : public UnkStruct_02066b4c {
 public:
+    Unk02022808N() : UnkStruct_02066b4c(data_020e63f8) {}
     virtual ~Unk02022808N() {}
 };
 
 struct Unk02022808 {
-    /* 0x0000 */ u8 pad_0000[0x4];
-    /* 0x0004 */ Unk02022808F mUnk_0004;
-    /* 0x0008 */ u8 pad_0008[0x2c];
-    /* 0x0034 */ s32 mUnk_34;
-    /* 0x0038 */ s32 mUnk_38;
-    /* 0x003c */ s32 mUnk_3c;
-    /* 0x0040 */ s32 mUnk_40;
-    /* 0x0044 */ s32 mUnk_44;
+    static void *operator new(unsigned long a) {
+        return func_020b2118(a);
+    }
+    Unk02022808();
+    ~Unk02022808();
+
+    /* 0x0000 */ void *mUnk_0000;
+    /* 0x0004 */ UnkStruct_020b4d5c mUnk_0004;
     /* 0x0048 */ void *mUnk_48;
     /* 0x004c */ u32 mUnk_004c[18];
-    /* 0x0094 */ Unk020b63a0 mUnk_0094[18];
-    /* 0x016c */ Unk020b63a0 mUnk_016c;
-    /* 0x0178 */ u8 mUnk_0178[0x20];
-    /* 0x0198 */ Unk02022808G mUnk_0198;
-    /* 0x019c */ u8 pad_019c[0x5c];
-    /* 0x01f8 */ Unk0206fa94 mUnk_01f8;
+    /* 0x0094 */ Unk020b63a0C mUnk_0094[19];
+    /* 0x0178 */ UnkStruct_02002970 mUnk_0178[4];
+    /* 0x01f8 */ UnkStruct_0206facc mUnk_01f8;
     /* 0x0400 */ Unk02022808B mUnk_0400[128];
     /* 0x1000 */ s32 mUnk_1000;
     /* 0x1004 */ s32 mUnk_1004;

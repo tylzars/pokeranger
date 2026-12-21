@@ -112,15 +112,3 @@ public:
     /* 9c */ s32 mUnk_9c;
     /* a0 */ u8 mUnk_a0;
 };
-
-class UnkStruct_020fa928 {
-public:
-    UnkStruct_020fa928();
-    virtual ~UnkStruct_020fa928();
-
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x3];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};

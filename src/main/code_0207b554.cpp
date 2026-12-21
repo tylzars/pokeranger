@@ -443,8 +443,9 @@ void UnkStruct_0207e554::func_0207c088() {
     }
 }
 
-// non-matching: frame, pool, regs, order: 16 bytes smaller; the loop bound and the loop counter are kept in registers
-// (r7, r5), not on the stack
+// non-matching: frame, pool, regs, order: sub sp, #52 vs sub sp, #68; the pointer to data_020ea5c4 plus the scaled
+// index in r7 vs at [sp, #8]; the loop counter at [sp, #8] vs [sp, #12]; the object pointer in r5 vs r6; 16 bytes
+// smaller
 void UnkStruct_0207e554::func_0207c108() {
     Unk020ea5c4 *e;
     s32 i;

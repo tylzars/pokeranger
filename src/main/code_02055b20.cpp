@@ -7,8 +7,8 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: sub sp is #76 against #68; the loop counter is in fp where it is in a stack slot; the
-// switch value and the pointer loaded from +0x34 are in r7 and r1 where r1 and r2 are used; 12 bytes smaller
+// non-matching: size, frame: sub sp #76 vs #68; mov fp, r0 at +0x6c vs str r0 to sp+8; add fp at +0x3e4 vs ldr, add,
+// str on sp+8; the and at +0x1b8 vs asr at +0x1b8; 12 bytes smaller
 s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
     s32 r = 0;
     s32 i;

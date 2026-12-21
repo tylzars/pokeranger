@@ -291,7 +291,6 @@ void func_ov015_02109a40() {
     }
 }
 
-// non-matching: size: cmp r0, #0 missing after the last bl vs present; 2 bytes smaller
 void func_ov015_02109a04(WirelessMessage *param_1) {
     if (param_1->mResultCode == 0) {
         u16 a = param_1->mUnk_0a;
@@ -300,7 +299,9 @@ void func_ov015_02109a04(WirelessMessage *param_1) {
                 func_ov015_0210a134(i);
             }
         }
-        func_ov015_0210a160();
+        if (func_ov015_0210a160() == 0) {
+            return;
+        }
     } else {
         func_ov015_0210a664(param_1->mResultCode);
         func_ov015_0210a1ac();

@@ -267,16 +267,16 @@ void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a) {
     *o = p;
 }
 
-// non-matching: regs, order: r5 and r6 hold the shifted value and the z word the other way round; the final 12-byte
-// copy is three ldr/str pairs, not ldmia/stmia
+// non-matching: order: final 12-byte copy at +0x118: three ldr/str pairs vs add r3 sp, ldmia r3!, ldr r2, stmia r2!,
+// ldr, str pair; 5 words differ
 void func_02040720(Vec3 *o, UnkStruct_020346f0 *a) {
     Unk02040018C *x = (Unk02040018C *) a;
     Vec3 r;
     if (x->mUnk_4a0 == 0) {
         Vec3 t = x->mUnk_5f8;
-        s32 h = func_0204124c(a);
+        s32 g = func_0204124c(a);
         r.y = t.y;
-        h = h >> 3;
+        s32 h = g >> 3;
         s32 z = t.z;
         do {
             r.x = t.x + (func_02044aa0(h) << 3);

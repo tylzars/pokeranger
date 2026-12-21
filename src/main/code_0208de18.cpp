@@ -132,7 +132,6 @@ void func_0208e074(Unk0208fc40 *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
     }
 }
 
-// non-matching: size: the add of 1 before the last call is followed by lsls #24 / lsrs #24; 4 bytes larger
 void func_0208e114(Unk0208fc40 *a, u8 b, s32 c) {
     func_02029ee4(a, b);
     if (a->mUnk_80 != 0) {
