@@ -25,10 +25,15 @@ public:
     /* 1c */ s32 mUnk_1c;
 };
 
+struct Unk0209b244C : public Unk02003260G {
+    Unk0209b244C() {
+        mUnk_00 = 0;
+    }
+};
+
 struct Unk0209b244B {
     Unk0209b244B(Unk0209b1a4 *a, s32 b)
         : mUnk_00(0), mUnk_04(0), mUnk_08(a), mUnk_15c(b), mUnk_160(0), mUnk_164(0), mUnk_168(0), mUnk_16c(0) {
-        mUnk_154.mUnk_00 = 0;
         mUnk_198 = 0;
         mUnk_19c = 0;
         mUnk_190 = 0;
@@ -56,7 +61,7 @@ struct Unk0209b244B {
     /* 13c */ s32 mUnk_13c;
     /* 140 */ u8 pad_140[0x10];
     /* 150 */ s32 mUnk_150;
-    /* 154 */ Unk02003260G mUnk_154;
+    /* 154 */ Unk0209b244C mUnk_154;
     /* 15c */ s32 mUnk_15c;
     /* 160 */ s32 mUnk_160;
     /* 164 */ s32 mUnk_164;

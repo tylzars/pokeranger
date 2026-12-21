@@ -75,10 +75,10 @@ Unk020519ccC::~Unk020519ccC() {
     func_0205fee8(&mUnk_0408);
     func_0205fbb4(&mUnk_03e4);
     func_02060290(&mUnk_03c4);
-    func_02060c34(&mUnk_0364);
-    func_02060c34(&mUnk_0304);
-    func_02060c34(&mUnk_02a4);
-    func_02060c34(&mUnk_0244);
+    ((UnkStruct_02060c48 *) &mUnk_0364)->UnkStruct_02060c48::~UnkStruct_02060c48();
+    ((UnkStruct_02060c48 *) &mUnk_0304)->UnkStruct_02060c48::~UnkStruct_02060c48();
+    ((UnkStruct_02060c48 *) &mUnk_02a4)->UnkStruct_02060c48::~UnkStruct_02060c48();
+    ((UnkStruct_02060c48 *) &mUnk_0244)->UnkStruct_02060c48::~UnkStruct_02060c48();
     func_020605a8(&mUnk_0208);
     func_02060a7c(&mUnk_014c);
     func_0206136c(&mUnk_0118);

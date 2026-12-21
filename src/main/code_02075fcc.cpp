@@ -391,13 +391,10 @@ void func_02076984(void *a) {
     func_020c4bc4(e, func_0201cf50() + 0x200, t->mUnk_1344.mUnk_08);
 }
 
-// non-matching: size: the second argument of each func_020701d0 call in cases 1 and 5 is computed after the first
-// argument instead of before it; 4 bytes larger
 void func_02076adc(void *a) {
     Unk02077694C *t = (Unk02077694C *) a;
     s32 b;
     s32 c;
-    s16 d;
     switch (t->mUnk_3cc8) {
         case 0:
             if (t->mUnk_3cd0 != 0) {
@@ -411,8 +408,8 @@ void func_02076adc(void *a) {
             t->mUnk_3cc9 += 1;
             b = (s16) func_020701b8((Unk0207018c *) data_020f4724);
             c = (s16) func_020701a0((Unk0207018c *) data_020f4724);
-            d = c + t->mUnk_3cc9 / 3 * 2;
-            func_020701d0(data_020f4724, (s16) (b - 4), d);
+            c = (s16) (c + t->mUnk_3cc9 / 3 * 2);
+            func_020701d0(data_020f4724, (s16) (b - 4), c);
             if ((s16) (b - 4) <= 78) {
                 t->mUnk_3cc9 = 0;
                 t->mUnk_3cc8 = 2;
@@ -427,9 +424,9 @@ void func_02076adc(void *a) {
             func_020701d0(data_020f4724, 78, 130 - t->mUnk_3cd2);
             break;
         case 2: {
-            s32 f[5] = {0, 3, 5, 4, 2};
             t->mUnk_3cc9 += 1;
             if (t->mUnk_3cc9 < 5) {
+                s32 f[5] = {0, 3, 5, 4, 2};
                 func_020701d0(data_020f4724, 78, 130 - f[t->mUnk_3cc9]);
             } else {
                 func_020701d0(data_020f4724, 78, 130);
@@ -447,8 +444,8 @@ void func_02076adc(void *a) {
             t->mUnk_3cc9 += 1;
             b = (s16) func_020701b8((Unk0207018c *) data_020f4724);
             c = (s16) func_020701a0((Unk0207018c *) data_020f4724);
-            d = c - (4 - t->mUnk_3cc9 / 3);
-            func_020701d0(data_020f4724, (s16) (b - 2), d);
+            c = (s16) (c - (4 - t->mUnk_3cc9 / 3));
+            func_020701d0(data_020f4724, (s16) (b - 2), c);
             if ((s16) (b - 2) <= -8) {
                 t->mUnk_3cc8 = 0;
                 t->mUnk_3cca = 0;

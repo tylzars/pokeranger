@@ -9,7 +9,7 @@ public:
     virtual void func_v2(s32 a);
     virtual s32 func_v3();
     virtual s32 func_v4(s32 a, s32 b);
-    virtual void func_v5();
+    virtual void vfunc_14();
     virtual s32 func_v70(s32 a, s32 b);
 
     /* 04 */ UnkStruct_02046e18 *mUnk_04;

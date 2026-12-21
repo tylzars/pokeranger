@@ -61,8 +61,7 @@ static inline s32 func_020b0838_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: size: the data_020f4fc8 load precedes the load at +0x48c vs follows it; ldr of the +0x48c pool word at
-// +0xc0 vs none; 4 bytes larger
+enum Unk020b0364A { Unk020b0364A_0 };
 UnkStruct_020b0264::UnkStruct_020b0264(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d)
     : UnkStruct_0200568c((Unk02040018E *) c) {
     Unk020519ccG *g;
@@ -107,8 +106,8 @@ UnkStruct_020b0264::UnkStruct_020b0264(Unk02040018R *b, Unk02003260C *c, Unk0200
     }
     mUnk_494 = e;
     mUnk_498 = mUnk_494->mUnk_0c;
-    i = mUnk_48c;
-    h = data_020f4fc8->mUnk_10[i - 1].mUnk_0c;
+    Unk020b0364A g2 = (Unk020b0364A) mUnk_48c;
+    h = data_020f4fc8->mUnk_10[(s32) g2 - 1].mUnk_0c;
     if (h != 0) {
         s = h->mUnk_00;
     } else {
@@ -170,15 +169,22 @@ UnkStruct_020b0264::UnkStruct_020b0264(Unk02040018R *b, Unk02003260C *c, Unk0200
             case 1:
                 func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 1);
                 UnkStruct_02046e18::mUnk_0c |= 2;
-                UnkStruct_02046e18::mUnk_10 = 0;
-                *(s32 *) &this->UnkStruct_02046e18::mUnk_24 = mUnk_498->mUnk_12 >> 1;
+                {
+                    s32 x = (u32) mUnk_498->mUnk_12 >> 1;
+                    UnkStruct_02046e18::mUnk_10 = 0;
+                    *(s32 *) &this->UnkStruct_02046e18::mUnk_24 = x;
+                }
                 break;
             case 2:
                 func_02046d9c((Unk02045a44B *) ((u8 *) this + 0x344), 1);
                 UnkStruct_02046e18::mUnk_0c |= 2;
-                UnkStruct_02046e18::mUnk_10 = 1;
-                UnkStruct_02046e18::mUnk_24 = mUnk_498->mUnk_12 >> 1;
-                UnkStruct_02046e18::mUnk_26 = mUnk_498->mUnk_13 >> 1;
+                {
+                    s32 y = (u32) mUnk_498->mUnk_13 >> 1;
+                    s32 x = (u32) mUnk_498->mUnk_12 >> 1;
+                    UnkStruct_02046e18::mUnk_10 = 1;
+                    UnkStruct_02046e18::mUnk_24 = x;
+                    UnkStruct_02046e18::mUnk_26 = y;
+                }
                 break;
         }
     } else {
@@ -569,9 +575,9 @@ Unk020af558A::~Unk020af558A() {
     func_020af558(this);
 }
 
-// non-matching: size, frame: the loop counter is at sp+0, not sp+20; the pointer from func_0206b314 is at sp+8, not
-// sp+16; the 0x800 additions take a register or an immediate, not a zero word loaded from sp+64 to sp+92; 12 bytes
-// larger
+// non-matching: size, frame: ldrsh r0, [r1, r0] of the word at +0x80 vs adds r0, #128 and ldrh r0, [r0, #0]; the two
+// words at sp+32 and sp+36 vs sp+36 and sp+32; the product words loaded from sp+40 and sp+44 before the index shift vs
+// after it; adds r0, r1, r0 vs adds r0, r0, r1 at +0x23e; size 0x37c vs 0x378, 174 words apart
 void func_020af688(Unk020af558A *a) {
     s32 c = a->mUnk_b8;
     s32 d;
@@ -616,7 +622,7 @@ void func_020af688(Unk020af558A *a) {
             p3 = f->mUnk_80;
             if (c < 30) {
                 d = 30 - c;
-                s += ((d * d) & 0xfff) << 4;
+                s += ((u32) (d * d) << 20) >> 16;
                 x = (s >> 4) << 1;
                 m = d * d * 0x40 + 0x8000;
                 v.x += MUL_FIXED12_ROUNDED_S64(data_020df688[x], m);

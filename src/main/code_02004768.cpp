@@ -180,19 +180,16 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
     }
 }
 
-// non-matching: size: the first test at +0x1c forms this + 0x464 in r1 (adds r1, r4, r1 / ldr r2, [r1]) and the
-// first call loads through it, where the loads are direct from r4 here; the tests of the words at +0x474 and +0x468 are
-// reloaded after the join where r0 is reused here; 8 bytes smaller
 void func_02004768(UnkStruct_02007bc4 *a) {
     s32 b;
     s32 c;
     s32 d;
     a->mUnk_3b4 = a->mUnk_3b8 = a->mUnk_3bc = 0;
-    if (a->mUnk_464 != 0) {
+    if (*(s32 *) &a->mUnk_464 != 0) {
         ((Unk02012ef4B *) a->mUnk_464)->vfunc_08(a);
         a->mUnk_3fc = ((Unk02012ef4B *) a->mUnk_464)->vfunc_0c();
         a->mUnk_400 = ((Unk02012ef4B *) a->mUnk_464)->vfunc_10();
-    } else if (a->vfunc_18c() == 0xff && (a->mUnk_474 != 0 || a->mUnk_468 != 0)) {
+    } else if (a->vfunc_18c() == 0xff && (*(s32 *) &a->mUnk_474 != 0 || a->mUnk_468 != 0)) {
         if (a->mUnk_474 != 0) {
             func_0209b788(a->mUnk_474, a);
             a->mUnk_3fc = a->mUnk_474->mUnk_168;

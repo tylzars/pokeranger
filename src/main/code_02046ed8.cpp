@@ -49,23 +49,25 @@ UnkStruct_02047104::UnkStruct_02047104() {
     mUnk_44 = w.wComponent;
 }
 
-// non-matching: size, frame: add r2, sp #68 and #80 at +0x46 and +0x54 vs sp #40 and #52; adds r7, r0 at +0x86 vs str
-// r0 to sp+28; str to sp+20 and sp+24 at +0xba and +0xc0 vs sp+0 and sp+4 at +0xb4 and +0xba; 8 bytes larger
+// non-matching: size, frame: add r2, sp, #68 and #80 at +0x46 and +0x54 vs sp, #40 and #52; adds r7, r0, #0 at +0x86 vs
+// str r0, [sp, #28]; str r0 at [sp, #44], [sp, #48] and [sp, #52] vs [sp, #64], [sp, #68] and [sp, #72]; 8 bytes
+// larger; 84 words differ (first +0x28)
 void UnkStruct_02047104::func_02046ed8() {
-    Vec3 c;
-    Vec3 d;
+    s32 j;
+    s32 k;
     s32 e;
     s32 f;
     s32 g;
     s32 h;
     s32 i;
-    s32 j;
-    s32 k;
     s32 l;
-    s32 m;
     s32 n;
+    s32 q;
+    s32 m;
     s32 o;
     s32 p;
+    Vec3 c;
+    Vec3 d;
     if (mUnk_01 == 0) {
         if (mUnk_02 != 0) {
             if (mUnk_04 != 0) {
@@ -106,7 +108,7 @@ void UnkStruct_02047104::func_02046ed8() {
         func_01ff838c((Unk02007048 *) mUnk_320);
     }
     if (o > 140) {
-        s32 q = FX_Sqrt(o);
+        q = FX_Sqrt(o);
         s32 r;
         s32 s;
         o = func_020c1734(j, q);

@@ -1,4 +1,5 @@
 #include "main/code_02012ef4.h"
+#include "main/code_020140c8.h"
 #include "main/code_02059db8.h"
 #include "main/code_0200f410.h"
 #include "main/code_02007bc4.h"
@@ -48,10 +49,6 @@ extern u8 data_020dc784[];
 extern s32 data_020dc730[];
 extern s32 data_020dc734[];
 
-struct Unk02012ef4D {
-    UnkStruct_02002970 mUnk_00[2];
-};
-
 #pragma thumb on
 
 static inline Unk02007048 *func_02012ef4_inline(Unk02003260A *p) {
@@ -62,25 +59,8 @@ static inline Unk02007048 *func_02012ef4_inline(Unk02003260A *p) {
     return q;
 }
 
-// non-matching: size, frame: cmp r0, #0 and beq.n before the movs r1, #2 and movs r2, #32 vs no cmp or beq.n; 4 bytes
-// larger
-Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c) {
-    Vec3 v;
-    s32 e;
-    s32 f;
-    s32 i;
-    s32 h;
-    u32 d;
-    u32 k;
-    func_020058f0(a, (s32) c);
-    *(const void **) a = data_020e4e20;
-    a->mUnk_08 = (u32) data_020e4fc4;
-    a->mUnk_2b8 = (u32) data_020e4fdc;
-    a->mUnk_344 = (u32) data_020e5004;
-    a->mUnk_480 = 0;
-    a->mUnk_484 = 0;
-    a->mUnk_488 = 0;
-    Unk02012ef4C *p = (Unk02012ef4C *) &a->mUnk_490;
+inline Unk02012ef4C::Unk02012ef4C() {
+    Unk02012ef4C *p = this;
     p->mUnk_00 = (u32) data_020e48a8;
     p->mUnk_04 = 1;
     p->mUnk_00 = (u32) data_020e5070;
@@ -100,8 +80,23 @@ Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c) {
     p->mUnk_2a = 0;
     p->mUnk_2b = 0;
     p->mUnk_40 = 0;
-    func_02090c04((Unk02090a0c *) &a->mUnk_4d4, 0);
-    new (&a->mUnk_508) Unk02012ef4D;
+}
+
+inline Unk02012ef4E::Unk02012ef4E() {
+    func_02090c04((Unk02090a0c *) this, 0);
+}
+
+// non-matching: order: the beq.n at +0x218 to +0x22c vs to +0x25e; 1 word differs (first +0x218)
+UnkStruct_02012c6c::UnkStruct_02012c6c(Unk02003260D *b, Unk02003260C *c)
+    : UnkStruct_0200568c((Unk02040018E *) c), mUnk_480(0), mUnk_484(0), mUnk_488(0) {
+    Unk02003260A *a = (Unk02003260A *) this;
+    Vec3 v;
+    s32 e;
+    s32 f;
+    s32 i;
+    s32 h;
+    u32 d;
+    u32 k;
     a->mUnk_54c = 0;
     a->mUnk_600 = 1;
     a->mUnk_601 = 0;
@@ -178,11 +173,9 @@ Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c) {
             h = 0;
             a->mUnk_558 = (signed char) b->mUnk_00;
             *(u8 *) &a->mUnk_55a = 0;
-            if (c != 0) {
-                Unk02003260N *n = c->mUnk_1a68;
-                if (n != 0 && n->mUnk_16 != 0) {
-                    h = 1;
-                }
+            Unk02003260N *n;
+            if (c != 0 && (n = c->mUnk_1a68) != 0 && n->mUnk_16 != 0) {
+                h = 1;
             }
             if (h != 0) {
                 func_020102f4((UnkStruct_02007bc4 *) a, 4, 0);
@@ -380,5 +373,4 @@ Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c) {
         a->mUnk_60d = (func_02058524(&a->mUnk_2fc, a->vfunc_130()) & 0x90) ? 1 : 0;
         a->vfunc_114();
     }
-    return a;
 }

@@ -13,6 +13,7 @@ struct Unk020f18b4C;
 struct Unk020f18b4E;
 
 struct Unk02012ef4C {
+    Unk02012ef4C();
     /* 0x00 */ u32 mUnk_00;
     /* 0x04 */ u8 mUnk_04;
     /* 0x05 */ u8 pad_05[0x3];
@@ -37,7 +38,10 @@ struct Unk02012ef4C {
     /* 0x40 */ s32 mUnk_40;
 };
 
-Unk02003260A *func_02012ef4(Unk02003260A *a, Unk02003260D *b, Unk02003260C *c);
+struct Unk02012ef4E {
+    Unk02012ef4E();
+    /* 0x00 */ u8 mUnk_00[0x34];
+};
 
 extern Unk020f1898 *data_020f1898;
 

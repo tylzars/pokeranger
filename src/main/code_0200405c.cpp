@@ -50,8 +50,9 @@ void func_0200411c(UnkStruct_0200568c *a, s32 b) {
     func_02004238(a);
 }
 
-// non-matching: size, frame: sub sp, #8 vs sub sp, #24; the first branch stores: p only vs q at [sp, #16] and p at [sp,
-// #0]; the second branch loads its call result from: p vs [sp, #8]; 8 bytes smaller
+// non-matching: frame, order: the first branch stores q at [sp, #0] and [sp, #4] vs [sp, #16], [sp, #20], [sp, #0] and
+// [sp, #4]; the second branch stores the call result at [sp, #16] and copies to [sp, #8] vs the call result at [sp, #8]
+// with no copy; 9 words differ (first +0x20)
 s32 func_0200405c(UnkStruct_0200568c *a) {
     Unk02040018F p;
     Unk02040018F q;
@@ -66,9 +67,10 @@ s32 func_0200405c(UnkStruct_0200568c *a) {
     if ((a->UnkStruct_02046e18::mUnk_0c & 1) > 0) {
         q.mUnk_00 = a->UnkStruct_02046e18::mUnk_18;
         q.mUnk_04 = a->UnkStruct_02046e18::mUnk_1c;
-        p = q;
+        p = *(Unk02040018F *) &q;
     } else {
-        p = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
+        Unk02040018F t = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
+        p = *(Unk02040018F *) &t;
     }
     if (a->UnkStruct_02046e18::mUnk_10 == 0) {
         b = *(s32 *) &a->UnkStruct_02046e18::mUnk_24;

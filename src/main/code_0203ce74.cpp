@@ -50,8 +50,8 @@ int func_0203ce74(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-// non-matching: size, frame: 28-byte frame, not 36; the pointer to mUnk_694 is in r4 and the local f in r5 (swapped);
-// the shifted offsets and the negated f are not kept in stack slots across the loop; 8 bytes smaller
+// non-matching: size, frame: sub sp, #28 vs sub sp, #36; the loop-invariant offsets and the negated f held in registers
+// vs held in stack slots at [sp, #0], [sp, #28] and [sp, #32]; 4 bytes smaller; 113 words differ (first +0x2)
 void func_0203cf30(UnkStruct_020346f0 *a) {
     s32 b = a->vfunc_13();
     s32 c = a->vfunc_99();
@@ -97,31 +97,34 @@ void func_0203cf30(UnkStruct_020346f0 *a) {
         g = -data_020df688[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
     d->x += g * 0x1400 >> 12;
-    d->z += data_020df688[((((f >= 0 ? f : -f) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1400 >> 12;
+    d->z += data_020df688[((((f < 0 ? -f : f) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1400 >> 12;
     s32 h = 0;
-    s16 *p = &data_020df688[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    s16 *q = &data_020df688[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    s32 m = -f;
+    s32 o1 = (((f << 16) / 0x6488 & 0xffff) >> 4) * 2;
+    s16 *p = &data_020df688[o1];
+    s32 o2 = (((m << 16) / 0x6488 & 0xffff) >> 4) * 2;
+    s16 *q = &data_020df688[o2];
     for (; h < e; h++) {
         g = f >= 0 ? *p : -*q;
         d->x += g * 0xa00 >> 12;
-        d->z += data_020df688[((((f >= 0 ? f : -f) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
+        d->z += data_020df688[((((f < 0 ? m : f) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
         if (func_02040e78(a, d) != 0) {
             if (h <= 2) {
                 a->mUnk_662 = 1;
                 func_0204462c(a, b, c, d);
                 return;
             }
-            g = f >= 0 ? *p : -*q;
+            g = f >= 0 ? data_020df688[o1] : -data_020df688[o2];
             d->x -= g * 0xa00 >> 12;
-            d->z -= data_020df688[((((f >= 0 ? f : -f) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
+            if (f >= 0) {
+                m = f;
+            }
+            d->z -= data_020df688[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
             return;
         }
     }
 }
 
-// non-matching: size: adds r3, r2, #0 before each and of mUnk_4a8 and no ldr after the beq vs the and in r2 and an ldr
-// of mUnk_4a8 after the beq; no second ldrh of mUnk_682 before the second cmp #10 vs an ldrh before it; size 0x304 vs
-// 0x308
 int func_0203d1ec(UnkStruct_020346f0 *a) {
     a->mUnk_620++;
     if (a->mUnk_61c != 0) {
@@ -131,27 +134,27 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
         a->mUnk_67e--;
         u32 b = a->mUnk_67e;
         if (b == 0) {
-            if (a->mUnk_4a8 & 8) {
+            if (*(s32 *) &a->mUnk_4a8 & 8) {
                 a->mUnk_4a8 &= ~8;
                 func_02005008((Unk02003260A *) a, 0);
             }
-            if (a->mUnk_4a8 & 2) {
+            if (*(s32 *) &a->mUnk_4a8 & 2) {
                 a->mUnk_4a8 &= ~2;
             }
-            if (a->mUnk_4a8 & 4) {
+            if (*(s32 *) &a->mUnk_4a8 & 4) {
                 a->mUnk_4a8 &= ~4;
                 func_02004f14((Unk02003260A *) a, 0);
             }
-            if (a->mUnk_4a8 & 0x800) {
+            if (*(s32 *) &a->mUnk_4a8 & 0x800) {
                 a->mUnk_4a8 &= 0xfffff7ff;
             }
         } else {
             if ((a->mUnk_4a8 & 2) && (b & 31) == 0) {
                 func_02041ce8(a);
             }
-            if (a->mUnk_4a8 & 4) {
+            if (*(s32 *) &a->mUnk_4a8 & 4) {
                 if ((s32) a->mUnk_682 < 10) {
-                    if ((s32) a->mUnk_682 < 10) {
+                    if ((s32) * (const u16 *) &a->mUnk_682 < 10) {
                         a->mUnk_682 = 10;
                     }
                 }

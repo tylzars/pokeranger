@@ -23,11 +23,11 @@ static inline Vec3 func_020209b0_inline() {
 }
 
 // non-matching: frame, regs, order: the Vec3 holding the inline call result at sp+136 vs sp+112, the zero Vec3 in the
-// second block at sp+112 vs sp+136; the locals read from it in r7/r6/r5 vs r6/r5/r7; mov r9 after the first compare vs
-// before; 38 words differ (first +0x14)
+// second block at sp+112 vs sp+136; the division result h in r5 vs r7 and the locals read from the Vec3 in r6/r7 vs
+// r6/r5; a bne to 0x4b4 vs 0x4b0; 29 words differ (first +0x44)
 s32 func_020209b0(Unk02022808 *a) {
-    s32 f = 0;
-    s32 g = 0;
+    s32 f;
+    s32 g;
     s32 n = a->mUnk_1000;
     Vec3 p;
     Vec3 q;
@@ -39,11 +39,13 @@ s32 func_020209b0(Unk02022808 *a) {
     Unk0206a318C m;
     UnkStruct_020346f0 *c;
     s32 h;
-    s32 x;
     s32 z;
+    s32 x;
     if (n < 0) {
         return 0;
     }
+    f = 0;
+    g = 0;
     v = func_020209b0_inline();
     x = v.x;
     z = v.z;
@@ -140,8 +142,6 @@ static inline Vec3 func_020207ac_inline(Unk02003260F *d) {
     return u;
 }
 
-// non-matching: frame, regs, order: the loads at +0, +4, +8 of r9 are shared with the stores at sp+0xc/+0x10/+0x14 and
-// the subtractions, and the ldr/str/sub order differs; 13 words
 s32 func_020207ac(Unk02022808 *a) {
     s32 f;
     Unk02003260F *d;
@@ -164,13 +164,10 @@ s32 func_020207ac(Unk02022808 *a) {
     for (e = l->mUnk_00; e != 0; e = func_020655d8(e)) {
         if ((e->mUnk_44 & 1) != 0 && (e->mUnk_45 & 1) != 0) {
             s32 k;
-            s32 m = e->mUnk_00;
-            s32 n = e->mUnk_04;
-            s32 o = e->mUnk_08;
-            t.x = m;
-            t.y = n;
-            t.z = o;
-            func_020b1468(&u, (m - x - 0x1000) >> 9, 0, (o - n - z - 0x600) >> 9);
+            t.x = e->mUnk_00;
+            t.y = e->mUnk_04;
+            t.z = e->mUnk_08;
+            func_020b1468(&u, (t.x - x - 0x1000) >> 9, 0, (t.z - t.y - z - 0x600) >> 9);
             if (func_01ff9ddc(u.x, u.z, e->mUnk_24 >> 9, a->mUnk_0400, a->mUnk_1000) != 0) {
                 if (a->mUnk_4c9c == 0) {
                     if (a->mUnk_4c94 == 0) {

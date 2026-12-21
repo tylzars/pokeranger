@@ -305,8 +305,9 @@ Unk02003260F::~Unk02003260F() {
     data_020f44bc = 0;
 }
 
-// non-matching: size, frame: the three Vec3 results are each loaded from a temporary where the other two are built in
-// place; 32 bytes larger, frame 24 bytes larger
+// non-matching: frame, regs: the call result at [sp, #8] and the copy at [sp, #20] vs the call result at [sp, #20] and
+// the copy at [sp, #8] (+0x78, +0x80, +0x84); r6, r7, r8 vs r8, r6, r7 in the first loop (+0xe0 to +0x1dc); 16 words
+// differ (first +0x78)
 void Unk02003260F::func_020480ec(s32 a) {
     u8 f[4];
     s32 z = 0;
@@ -317,7 +318,8 @@ void Unk02003260F::func_020480ec(s32 a) {
             f[i] = z;
             for (j = 0; j < 5; j++) {
                 if (mUnk_6b6c[j].mUnk_60 != 0) {
-                    Vec3 v = func_02053e88((u8 *) &mUnk_6b6c[j]);
+                    const Vec3 &t = func_02053e88((u8 *) &mUnk_6b6c[j]);
+                    Vec3 v = *(Vec3 *) &t;
                     if (mUnk_6f1c[i]->vfunc_34(&v) != 0) {
                         f[i] = 1;
                         break;
@@ -331,11 +333,11 @@ void Unk02003260F::func_020480ec(s32 a) {
             for (i = 0; i < 4; i++) {
                 if (mUnk_6f1c[i] != 0) {
                     if (f[i] != 0) {
-                        Vec3 w = func_02053dd0(mUnk_6f18, mUnk_6f1c[i]);
-                        mUnk_6f1c[i]->vfunc_38(&w);
+                        const Vec3 &w = func_02053dd0(mUnk_6f18, mUnk_6f1c[i]);
+                        mUnk_6f1c[i]->vfunc_38((Vec3 *) &w);
                     } else {
-                        Vec3 w = func_02053e88(mUnk_6f18);
-                        mUnk_6f1c[i]->vfunc_38(&w);
+                        const Vec3 &w = func_02053e88(mUnk_6f18);
+                        mUnk_6f1c[i]->vfunc_38((Vec3 *) &w);
                     }
                     if (f[i] != 0 || mUnk_6f1c[i]->mUnk_1a64 != 2) {
                         mUnk_6f2c = (UnkStruct_020f44bc_2 *) mUnk_6f1c[i];
@@ -456,8 +458,9 @@ void Unk02003260F::func_02047e84(u8 *a) {
     }
 }
 
-// non-matching: size, frame: the loop starts (0) are not held in stack slots at sp+12 and sp+16, the two Vec3 copies
-// and the sums use other registers; 8 bytes smaller
+// non-matching: size, frame: the loop starts stored at [sp, #8] and [sp, #12] vs [sp, #12] and [sp, #16]; the sum of y
+// and the halved z in a register (add fp, r9, r5 at +0x40) vs add r0, r5, r6 and str r0, [sp, #8] at +0x34; r5 and r4
+// vs r7 and r6 for the halved values; 4 bytes smaller; 49 words differ (first +0x8)
 Vec3 Unk02003260F::func_02047d24(Vec3 *a) {
     s32 x;
     s32 y;
@@ -485,7 +488,7 @@ Vec3 Unk02003260F::func_02047d24(Vec3 *a) {
                         if (v4 < 0) {
                             v4 = -v4;
                         }
-                        if (v4 < (a->z + q.z) >> 1) {
+                        if (v4 < (*(const s32 *) &a->z + q.z) >> 1) {
                             break;
                         }
                     }

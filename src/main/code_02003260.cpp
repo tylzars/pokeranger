@@ -1,4 +1,6 @@
 #include "main/code_02003260.h"
+#include "main/code_020140c8.h"
+#include "main/code_02006e80.h"
 #include "main/code_02002398.h"
 #include "main/code_020058f0.h"
 #include "main/code_02012ef4.h"
@@ -440,10 +442,7 @@ s32 func_02003674(UnkStruct_02003b30 *a, u32 b, Vec3 *c) {
             s.mUnk_2c = -1;
             s.mUnk_18 = *c;
             s.mUnk_24 = 0;
-            r = func_020038b0(data_020f1884);
-            if (r != 0) {
-                r = func_02012ef4(r, &s, o);
-            }
+            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) UnkStruct_02012c6c((Unk02003260D *) &s, o);
             if (h != 0) {
                 r->mUnk_478 = h;
             }

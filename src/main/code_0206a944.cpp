@@ -24,16 +24,12 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: 20 bytes smaller; 4 bytes of stack instead of 12 (the 8-byte local loaded from +0x50 is
-// not kept); the byte stored to the 3-bit field at +0x33a lacks the and #255 before the and #7; the pool words are
-// ordered differently
 Unk020655e0B *func_0206a944(Unk0206a944 *a, Unk0206a318B *b) {
     Unk0206a944B *p;
     Unk02007048B *h;
     Unk0206a944C *q;
     Unk020655e0B *o;
-    Unk02003260G g;
-    u8 t;
+    u32 t;
     u32 u;
 
     o = a->mUnk_08;
@@ -128,10 +124,10 @@ Unk020655e0B *func_0206a944(Unk0206a944 *a, Unk0206a318B *b) {
             o->mUnk_2e4 = func_020b11c4();
             t = b->mUnk_3d_4;
             if (t != 6) {
-                o->mUnk_33a_3 = t;
+                o->mUnk_33a_3 = (u8) t;
             } else {
                 t = q->mUnk_12_4;
-                o->mUnk_33a_3 = t;
+                o->mUnk_33a_3 = (u8) t;
             }
             o->mUnk_33b_0 = q->mUnk_13_0;
             o->mUnk_33c = q->mUnk_13_4;
@@ -169,7 +165,7 @@ Unk020655e0B *func_0206a944(Unk0206a944 *a, Unk0206a318B *b) {
             func_0206e430(o, &a->mUnk_0c);
             a->mUnk_1e--;
             o->mUnk_364 = (Unk020655e0D *) a;
-            g = b->mUnk_50;
+            Unk02003260G g = b->mUnk_50;
             o->mUnk_34c = (s32) g.mUnk_00;
             o->mUnk_350 = g.mUnk_04;
             if (b != 0) {

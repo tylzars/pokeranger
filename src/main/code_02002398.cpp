@@ -96,7 +96,7 @@ s32 func_02002538() {
     return 1;
 }
 
-void UnkStruct_02046e18::func_v5() {}
+void UnkStruct_02046e18::vfunc_14() {}
 
 s32 UnkStruct_02046e18::func_v4(s32 a, s32 b) {
     return 0;

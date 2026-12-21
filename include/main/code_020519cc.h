@@ -9,6 +9,7 @@
 #include "main/code_020075cc.h"
 #include "main/code_0206f078.h"
 #include "main/code_0205f2c4.h"
+#include "main/code_0205ff3c.h"
 #include "main/code_0205f778.h"
 #include "main/code_020b7ac8.h"
 
@@ -244,6 +245,10 @@ struct Unk020519ccO {
     /* 08 */ s32 mUnk_08;
 };
 
+struct Unk020519ccW {
+    /* 00 */ u8 pad_00[0x60];
+};
+
 class Unk020519ccC {
 public:
     Unk020519ccC(UnkStruct_020519cc *a);
@@ -268,10 +273,10 @@ public:
     /* 0118 */ Unk02061324B mUnk_0118;
     /* 014c */ Unk0205f2c4F mUnk_014c;
     /* 0208 */ Unk0205f2c4G mUnk_0208;
-    /* 0244 */ Unk0205f2c4H mUnk_0244;
-    /* 02a4 */ Unk0205f2c4H mUnk_02a4;
-    /* 0304 */ Unk0205f2c4H mUnk_0304;
-    /* 0364 */ Unk0205f2c4H mUnk_0364;
+    /* 0244 */ Unk020519ccW mUnk_0244;
+    /* 02a4 */ Unk020519ccW mUnk_02a4;
+    /* 0304 */ Unk020519ccW mUnk_0304;
+    /* 0364 */ Unk020519ccW mUnk_0364;
     /* 03c4 */ Unk0205f778B mUnk_03c4;
     /* 03e4 */ Unk0205f778C mUnk_03e4;
     /* 0408 */ Unk0205f778D mUnk_0408;

@@ -10,8 +10,6 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: 0x118 vs 0x120; the ldrb at +0x54 into r2 vs into ip; the strb at +0x64 vs +0x5c;
-// no b and mov pair after the ldrb at +0xa8 vs a b and a mov
 Unk0204efa8A func_020479ac(s16 a, UnkStruct_020519cc *b, Vec3 *c) {
     Unk0204efa8A r;
     r.mUnk_00 = 2;
@@ -27,15 +25,15 @@ Unk0204efa8A func_020479ac(s16 a, UnkStruct_020519cc *b, Vec3 *c) {
     r.mUnk_0f = g;
     r.mUnk_20 = 1;
     r.mUnk_1c = 0;
-    if (g != 0) {
-        t = 0;
-    }
     r.mUnk_21 = 0;
     r.mUnk_22 = 0;
     r.mUnk_23 = 0;
     r.mUnk_24 = 0;
     r.mUnk_28 = b->mUnk_1a2d;
     r.mUnk_27 = b->mUnk_1a2e;
+    if (g != 0) {
+        t = 0;
+    }
     if (t != 0) {
         s32 v;
         if (b->mUnk_1a68 != 0) {

@@ -125,14 +125,11 @@ Unk020f4724::~Unk020f4724() {
 }
 
 inline UnkStruct_0208ddd4::UnkStruct_0208ddd4() : Unk020295fc(0x60) {
-    *(void **) this = data_020e9024;
     mUnk_54 = 0;
     mUnk_58 = 0x6400;
     mUnk_4c = func_020b20e8(0x6400);
 }
 
-// non-matching: size: the inline constructor of UnkStruct_0208ddd4 stores its vtable once more before the member stores
-// vs one store; 8 bytes larger
 Unk020f4724::Unk020f4724()
     : mUnk_004(0x22500), mUnk_09c(0), mUnk_0a0(0), mUnk_0a4(0), mUnk_0a8(0), mUnk_0ac(0), mUnk_0b0(0), mUnk_204(0) {
     volatile u32 f;

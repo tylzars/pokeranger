@@ -52,7 +52,6 @@ public:
     virtual void vfunc_194();
     virtual s32 vfunc_198();
 
-    void func_02007bc4(UnkStruct_B *param_1);
     s32 func_0200812c(s32 a, s32 b, s32 c);
     s32 func_02008158();
     s32 func_02008160(s32 a, s32 b, s32 c);

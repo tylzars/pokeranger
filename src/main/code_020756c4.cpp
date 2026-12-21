@@ -317,20 +317,16 @@ s32 func_02075eac(UnkStruct_02076100 *a, s32 b, s32 c) {
     return -1;
 }
 
-// non-matching: frame, regs, order: the sums of this with the +0x1354 and +0x13c4 offsets are held in r5 and r4 (push
-// {r4, r5, r6, r7, lr}, 4 bytes larger) instead of being reloaded from the pool before each call
 s32 UnkStruct_02076100::func_v9(s32 a, s32 b) {
-    UnkStruct_0208eebc *p = OFFSET_PTR(UnkStruct_0208eebc, this, 0x1354);
-    UnkStruct_0208eebc *q = OFFSET_PTR(UnkStruct_0208eebc, this, 0x13c4);
     u8 r;
-    if (func_0208e8e8(p)) {
-        r = func_0208ea70(p, a, b);
+    if (func_0208e8e8(OFFSET_PTR(UnkStruct_0208eebc, this, 0x1354))) {
+        r = func_0208ea70((UnkStruct_0208eebc *) ((u32) this + 0x1354), a, b);
         if (r != 0) {
             return r;
         }
     }
-    if (func_0208e8e8(q)) {
-        r = func_0208ea70(q, a, b);
+    if (func_0208e8e8(OFFSET_PTR(UnkStruct_0208eebc, this, 0x13c4))) {
+        r = func_0208ea70((UnkStruct_0208eebc *) ((u32) this + 0x13c4), a, b);
         if (r != 0) {
             return r;
         }

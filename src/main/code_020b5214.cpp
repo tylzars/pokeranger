@@ -5,8 +5,18 @@
 #pragma optimize_for_size off
 #pragma thumb off
 
-// non-matching: size: the call arm falls into the stores vs a b over a cmp r8, #0 that the bne arm runs without a
-// branch after it; 8 bytes smaller
+static inline void func_020b5214_inline(Unk020b5214B *b, u32 e, u32 c, Unk020b5214B *r, Unk020b5214 *a) {
+    if (b != 0) {
+        b->mUnk_00 = e;
+        b->mUnk_04 = c;
+        b->mUnk_08 = r;
+        b->mUnk_0c = r != 0 ? r->mUnk_0c : a->mUnk_08;
+        b->mUnk_10 = a;
+    }
+}
+
+// non-matching: order: a cmp r8, #0 and beq over the stores vs a b over a bare cmp r8, #0 on the bne arm; 3 words
+// differ (first +0x104)
 Unk020b5214B *func_020b5354(Unk020b5214 *a, Unk020b5214B *b, u32 c, u32 d) {
     Unk020b5214B *p;
     Unk020b5214B *q;
@@ -59,11 +69,7 @@ Unk020b5214B *func_020b5354(Unk020b5214 *a, Unk020b5214B *b, u32 c, u32 d) {
     if (b == 0) {
         b = (Unk020b5214B *) func_020b2118(20);
     }
-    b->mUnk_00 = e;
-    b->mUnk_04 = c;
-    b->mUnk_08 = p;
-    b->mUnk_0c = p != 0 ? p->mUnk_0c : a->mUnk_08;
-    b->mUnk_10 = a;
+    func_020b5214_inline(b, e, c, p, a);
     if (b->mUnk_08 != 0) {
         b->mUnk_08->mUnk_0c = b;
     } else {
@@ -77,8 +83,8 @@ Unk020b5214B *func_020b5354(Unk020b5214 *a, Unk020b5214B *b, u32 c, u32 d) {
     return b;
 }
 
-// non-matching: size: the call arm falls into the stores vs a b over a cmp r9, #0 that the bne arm runs without a
-// branch after it; 8 bytes smaller
+// non-matching: order: a cmp r9, #0 and beq over the stores vs a b over a bare cmp r9, #0 on the bne arm; 3 words
+// differ (first +0xe0)
 Unk020b5214B *func_020b5214(Unk020b5214 *a, Unk020b5214B *b, u32 c, u32 d) {
     Unk020b5214B *r;
     Unk020b5214B *p;
@@ -127,11 +133,7 @@ Unk020b5214B *func_020b5214(Unk020b5214 *a, Unk020b5214B *b, u32 c, u32 d) {
     if (b == 0) {
         b = (Unk020b5214B *) func_020b2118(20);
     }
-    b->mUnk_00 = e;
-    b->mUnk_04 = c;
-    b->mUnk_08 = r;
-    b->mUnk_0c = r != 0 ? r->mUnk_0c : a->mUnk_08;
-    b->mUnk_10 = a;
+    func_020b5214_inline(b, e, c, r, a);
     if (b->mUnk_08 != 0) {
         b->mUnk_08->mUnk_0c = b;
     } else {

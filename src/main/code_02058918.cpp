@@ -1,4 +1,5 @@
 #include "main/code_02058918.h"
+#include "main/code_020140c8.h"
 #include "main/code_020d93b4.h"
 #include "main/code_020dac8c.h"
 #include "main/code_02002770.h"
@@ -402,10 +403,8 @@ Unk02003260A *func_020590e0(Unk02059db8E *a, Unk020519ccB *b, u32 c, UnkStruct_0
         s.mUnk_2a = -1;
         s.mUnk_2c = -1;
         s.mUnk_28 = b->mUnk_1e60[c].mUnk_04;
-        r = func_020038b0(data_020f1884);
-        if (r != 0) {
-            r = func_02012ef4(r, &s, (Unk02003260C *) d);
-        }
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884))
+            UnkStruct_02012c6c((Unk02003260D *) &s, (Unk02003260C *) d);
     } else if (b->mUnk_1e60[c].mUnk_18 == 3) {
         Unk02040018S s;
         s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;

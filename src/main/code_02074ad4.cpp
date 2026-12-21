@@ -43,8 +43,6 @@ void UnkStruct_02074ad4::func_02074b64() {
     mUnk_a312 = 4;
 }
 
-// non-matching: order: the two vtable calls on the object at +4 load the vtable word with ldr r2, [r4, #4] instead of
-// ldr r2, [r0, #0] (4 words)
 int UnkStruct_02074ad4::func_02074b84() {
     s32 a;
     s32 b;
@@ -69,7 +67,6 @@ int UnkStruct_02074ad4::func_02074b84() {
     s32 t4;
     u8 c;
     u8 d;
-    UnkStruct_02074ad4B *p;
 
     func_0208e6f4(&mUnk_87a0);
     func_0208a04c((UnkStruct_0208a0b4 *) this);
@@ -165,14 +162,12 @@ int UnkStruct_02074ad4::func_02074b84() {
                     }
                     mUnk_a315 = 1;
                     if (mUnk_a2dc.mUnk_18 != 0) {
-                        p = &this->UnkStruct_0208a3b0::mUnk_04;
-                        ((void (*)(UnkStruct_02074ad4B *, int)) p->mUnk_00[2])(p, 0x25);
+                        this->UnkStruct_0208a3b0::mUnk_04.vfunc_2(0x25);
                     }
                 }
             }
             if (func_02074ad4(a, b)) {
-                p = &this->UnkStruct_0208a3b0::mUnk_04;
-                ((void (*)(UnkStruct_02074ad4B *, int)) p->mUnk_00[2])(p, 0x20);
+                this->UnkStruct_0208a3b0::mUnk_04.vfunc_2(0x20);
                 func_0208df44(mUnk_a2c8, 0, 1, 1, 0, 0);
                 mUnk_87a0.mUnk_0e4c = 4;
                 mUnk_87a0.mUnk_0e50 = 8;
@@ -182,11 +177,11 @@ int UnkStruct_02074ad4::func_02074b84() {
             break;
         case 3:
             if (mUnk_a2c8->mUnk_64 == 0) {
-                vfunc_4();
+                vfunc_3();
             }
             break;
         case 4:
-            if (vfunc_5()) {
+            if (vfunc_4()) {
                 mUnk_1c = 24;
                 mUnk_1e = -32;
                 return 3;

@@ -55,14 +55,14 @@ UnkStruct_02045bc0::~UnkStruct_02045bc0() {
 
 UnkStruct_02046c30::~UnkStruct_02046c30() {}
 
-// non-matching: size: the counter of the first loop is r6, the pointer in the second loop r4 and its count r5 (r5, r6,
-// r4 here); the three length tests branch into the shared store from the test, not through a jump after it
+// non-matching: regs: the second compare of the priority test is cmp fp, r2 vs cmp r2, fp; 1 words differ (first
+// +0x1ec)
 Unk02003260A *func_020468f0(UnkStruct_02045bc0 *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f) {
     UnkStruct_02046e18 *v1[16];
-    UnkStruct_02046e18 *p;
     UnkStruct_02046e18 *q;
     s32 i;
     s32 n;
+    UnkStruct_02046e18 *p;
     s32 m;
     s32 j;
     s32 v2;
@@ -78,20 +78,21 @@ found:
         if ((p->mUnk_0c & 2) > 0) {
             if (func_02045a9c(a, d, p->mUnk_14)) {
                 if (e != 0) {
-                    if ((p->mUnk_0c & 4) > 0) {
-                        goto add;
+                    if ((p->mUnk_0c & 4) <= 0) {
+                        continue;
                     }
-                    continue;
+                    goto add;
                 }
                 if (f != 0 && (p->mUnk_0c & 8) <= 0) {
                     continue;
                 }
                 if (p->mUnk_10 == 0) {
-                    if ((p->mUnk_1c - b->mUnk_04) * (p->mUnk_1c - b->mUnk_04) +
-                            (p->mUnk_18 - b->mUnk_00) * (p->mUnk_18 - b->mUnk_00) <=
+                    if ((p->mUnk_18 - b->mUnk_00) * (p->mUnk_18 - b->mUnk_00) +
+                            (p->mUnk_1c - b->mUnk_04) * (p->mUnk_1c - b->mUnk_04) >
                         *(s32 *) &p->mUnk_24 * *(s32 *) &p->mUnk_24) {
-                        goto add;
+                        continue;
                     }
+                    goto add;
                 } else if (p->mUnk_10 == 1) {
                     s32 v3 = p->mUnk_18 - b->mUnk_00;
                     s32 v4 = p->mUnk_1c - b->mUnk_04;
@@ -104,9 +105,10 @@ found:
                     if (v4 < 0) {
                         v4 = -v4;
                     }
-                    if (v4 <= p->mUnk_26) {
-                        goto add;
+                    if (v4 > p->mUnk_26) {
+                        continue;
                     }
+                    goto add;
                 } else if (p->mUnk_10 == 2) {
                     if (p->func_v4(b->mUnk_00, b->mUnk_04)) {
                         goto add;
@@ -114,43 +116,49 @@ found:
                 }
                 continue;
             add:
-                v1[n] = p;
-                n++;
+                v1[n++] = p;
                 if (n == 16) {
                     break;
                 }
             }
         }
     }
-    if (n <= 0) {
-        return 0;
-    }
-    for (m = n; m > 0;) {
-        v2 = -1;
-        for (j = 0; j < n; j++) {
-            q = v1[j];
-            if (q != 0) {
-                if (v2 == -1 || v1[v2]->mUnk_14 > q->mUnk_14 ||
-                    (v1[v2]->mUnk_14 == q->mUnk_14 && v1[v2]->mUnk_20 < q->mUnk_20)) {
-                    v2 = j;
+    if (n > 0) {
+        for (m = n; m > 0;) {
+            v2 = -1;
+            for (j = 0; j < n; j++) {
+                q = v1[j];
+                if (q != 0) {
+                    if (v2 == -1 || v1[v2]->mUnk_14 > (k = q->mUnk_14) ||
+                        (v1[v2]->mUnk_14 == k && v1[v2]->mUnk_20 < q->mUnk_20)) {
+                        v2 = j;
+                    }
                 }
             }
+            if (v2 == -1) {
+                break;
+            }
+            q = v1[v2];
+            if (q->func_v70(i, c)) {
+                return (Unk02003260A *) q;
+            }
+            v1[v2] = 0;
+            m--;
         }
-        if (v2 == -1) {
-            return 0;
-        }
-        q = v1[v2];
-        if (q->func_v70(i, c)) {
-            return (Unk02003260A *) q;
-        }
-        v1[v2] = 0;
-        m--;
     }
     return 0;
 }
 
-// non-matching: size, frame: 8 bytes of two-word locals at sp+0 and sp+8 and the three-word local at sp+16 stay in
-// memory, with their stores before the stores through the second argument; frame 32, not 16; 24 bytes smaller
+static inline s32 func_02046638_inline(s32 r) {
+    if (r >= 0) {
+        return data_020df688[((((r << 16) / 0x6488) & 0xffff) >> 4) << 1];
+    }
+    return -data_020df688[((((-r << 16) / 0x6488) & 0xffff) >> 4) << 1];
+}
+
+// non-matching: size, frame: the two-word locals t and u kept in registers, frame 16 vs 32 with stores to sp+0, +4, +8
+// and +12 and a reload of the word at sp+4 for the store through the second argument; size 0x2a4 vs 0x2b8, 77 words
+// apart
 int func_02046638(s32 a, Unk020346f0D *b, s32 c) {
     UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[a], 0);
     Unk02040018E *q;
@@ -194,11 +202,7 @@ int func_02046638(s32 a, Unk020346f0D *b, s32 c) {
         r = 0;
     }
     Vec3 w = *p->vfunc_130();
-    if (r >= 0) {
-        s = -data_020df688[((((r << 16) / 0x6488) & 0xffff) >> 4) << 1];
-    } else {
-        s = data_020df688[((((-r << 16) / 0x6488) & 0xffff) >> 4) << 1];
-    }
+    s = -func_02046638_inline(r);
     w.x += (c * s) >> 12;
     if (r < 0) {
         r = -r;

@@ -1,4 +1,6 @@
 #include "main/code_02017b9c.h"
+#include "main/code_020140c8.h"
+#include "main/code_02006e80.h"
 #include "main/code_02002e6c.h"
 #include "main/code_0200405c.h"
 #include "main/code_02007818.h"
@@ -172,10 +174,8 @@ UnkStruct_02007bc4 *func_02017ea0(Unk02017a30B *a, Unk02040018E *b) {
     UnkStruct_02007bc4 *o = 0;
     if (a->mUnk_00 == 2) {
         Unk02059db8E *p;
-        o = (UnkStruct_02007bc4 *) func_020038b0(data_020f1884);
-        if (o != 0) {
-            o = (UnkStruct_02007bc4 *) func_02012ef4(o, (Unk02003260D *) &a->mUnk_34.mUnk_00, (Unk02003260C *) b);
-        }
+        o = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884))
+            UnkStruct_02012c6c((Unk02003260D *) &a->mUnk_34.mUnk_00, (Unk02003260C *) b);
         if (a->mUnk_34.mUnk_00.mUnk_00B.mUnk_04 == 2 && a->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 != -1) {
             p = b->mUnk_19e4;
             if (p != 0) {

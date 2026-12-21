@@ -1,4 +1,5 @@
 #include "main/code_0200f410.h"
+#include "main/code_020140c8.h"
 #include "main/code_0201233c.h"
 #include "main/code_02058918.h"
 #include "main/code_0204efa8.h"
@@ -539,7 +540,8 @@ s32 func_02010558(UnkStruct_02007bc4 *a) {
     return a->mUnk_558;
 }
 
-void func_02010564(UnkStruct_02007bc4 *a) {
+void UnkStruct_02012c6c::vfunc_14() {
+    UnkStruct_02007bc4 *a = (UnkStruct_02007bc4 *) this;
     if (a->mUnk_2f8 != 0) {
         Unk02040018F q = func_020567c4(&a->mUnk_2f8, a->vfunc_130());
         s32 x = q.mUnk_00;
@@ -588,8 +590,8 @@ s32 func_020105f4(UnkStruct_02007bc4 *a, s32 b) {
     return 0;
 }
 
-s32 func_02010700(UnkStruct_02007bc4 *a, s32 b, s32 c) {
-    ((UnkStruct_0200568c *) a)->UnkStruct_0200568c::func_v70(b, c);
+s32 UnkStruct_02012c6c::func_v70(s32 b, s32 c) {
+    UnkStruct_0200568c::func_v70(b, c);
     return 1;
 }
 

@@ -43,17 +43,19 @@ s32 func_02058108(Unk02058450E *a, Vec3 *b) {
     return func_02058108_inline(a, r);
 }
 
-// non-matching: regs, order: the mov at +0x10: r8 vs r7; the mov at +0x18: r7 vs r6; the mov at +0x30: r4 vs r8; the
-// add at +0x78: r6 vs r4; the mov #0 at +0x7c: r5 after the add vs at +0x74 before the bl
+enum Unk02058154A { Unk02058154A_0 };
+
+// non-matching: regs, order: the mov at +0x14: r8 vs bl; the mov #0 at +0x1c: r7 after the bl vs at +0x10 before it;
+// the mov at +0x30: r6 vs r8; the ands at +0x94: r8 vs r6; the cmp at +0xcc: r6 vs r8; 12 words differ (first +0x14)
 s32 func_02058154(void *p, Vec3 *b) {
     Unk02058450E *a = (Unk02058450E *) p;
-    s32 c = 0;
     u32 r = func_020583fc(a, b);
-    s32 e = func_02058108_inline(a, r);
+    s32 c = 0;
+    Unk02058154A e = (Unk02058154A) func_02058108_inline(a, r);
     Vec3 v = *b;
-    s32 n = e / 8 + 1;
-    s32 i;
-    for (i = 0; i < n; i++) {
+    s32 i = 0;
+    s32 n = (s32) e / 8 + 1;
+    for (; i < n; i++) {
         if ((r & func_020583fc(a, &v)) == 0) {
             break;
         }
@@ -61,8 +63,8 @@ s32 func_02058154(void *p, Vec3 *b) {
         v.z -= 0x1000;
     }
     c -= 7 - ((b->z >> 9) & 7);
-    if (c > e) {
-        c = e;
+    if (c > (s32) e) {
+        c = (s32) e;
     } else if (c < 0) {
         c = 0;
     }
@@ -84,16 +86,21 @@ s32 func_02058244(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
     return r;
 }
 
-// non-matching: size, frame: push {r4, r5, lr} and sub sp, sp, #4 at +0x0 vs push {r4, lr}; ldr at +0x8: r5 vs lr; 8
-// bytes larger
+enum Unk02058298A { Unk02058298A_0 };
+
 void func_02058298(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
     Unk02058450M *m = b->mUnk_354;
     u16 *p;
     u16 *q;
+    Unk02058298A k;
     if (m == 0) {
         return;
     }
-    p = m->mUnk_00 + m->mUnk_04 * c->mUnk_04 + c->mUnk_00;
+    k = (Unk02058298A) c->mUnk_04;
+    {
+        Unk02058298A z = (Unk02058298A) c->mUnk_00;
+        p = m->mUnk_00 + m->mUnk_04 * (s32) k + (s32) z;
+    }
     if (m != 0) {
         u16 e = *p;
         q = p;

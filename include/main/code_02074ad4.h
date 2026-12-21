@@ -21,8 +21,11 @@
 
 class UnkStruct_02074ad4;
 
-struct UnkStruct_02074ad4B {
-    /* 00 */ void **mUnk_00;
+class UnkStruct_02074ad4B {
+public:
+    virtual void vfunc_0();
+    virtual void vfunc_1();
+    virtual void vfunc_2(int a);
     /* 04 */ u8 mUnk_04[0x14];
 };
 
@@ -110,8 +113,7 @@ public:
     virtual void vfunc_1();
     virtual void vfunc_2();
     virtual void vfunc_3();
-    virtual void vfunc_4();
-    virtual int vfunc_5();
+    virtual int vfunc_4();
 
     /* 0004 */ UnkStruct_02074ad4B mUnk_04;
     /* 001c */ u16 mUnk_1c;

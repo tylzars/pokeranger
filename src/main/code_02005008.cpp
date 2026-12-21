@@ -5,11 +5,9 @@
 
 #pragma thumb on
 
-// non-matching: order: adds r3, r2, #0 then ands r3, r0 at +0x12 vs ands r2, r0 on the loaded register; 3 words
-// differ (first +0x10)
 void func_02005008(Unk02003260A *a, int b) {
     if (b) {
-        if ((a->mUnk_41c & 0xc) <= 0) {
+        if ((*(const u16 *) &a->mUnk_41c & 0xc) <= 0) {
             Vec3 c;
             Vec3 d;
             Vec3 *p;

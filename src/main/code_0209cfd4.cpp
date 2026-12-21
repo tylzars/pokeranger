@@ -1,4 +1,6 @@
 #include "main/code_0209cfd4.h"
+#include "main/code_020140c8.h"
+#include "main/code_02006e80.h"
 #include "main/code_0201950c.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02003260.h"
@@ -164,11 +166,8 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
             d.mUnk_2c = -1;
             d.mUnk_18 = v;
             d.mUnk_24 = 0;
-            Unk02003260A *o = func_020038b0(data_020f1884);
-            if (o != 0) {
-                UnkStruct_02007bc4 *q = func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0);
-                o = func_02012ef4(o, &d, (Unk02003260C *) q->mUnk_2f8);
-            }
+            Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884)) UnkStruct_02012c6c(
+                &d, (Unk02003260C *) func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0)->mUnk_2f8);
             a->mUnk_34[++a->mUnk_28] = func_02003810(data_020f1884, (s32) o);
             break;
         }

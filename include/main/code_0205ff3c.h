@@ -1,14 +1,66 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020b63a0.h"
 
 struct Unk0205f2c4F;
 struct Unk0205f2c4G;
-struct Unk0205f2c4H;
 struct Unk0205f778B;
 struct Unk02061324B;
 class UnkStruct_020519cc;
 
+class UnkStruct_02060fd4 {
+public:
+    UnkStruct_02060fd4(UnkStruct_020519cc *a);
+    virtual ~UnkStruct_02060fd4();
+    virtual void vfunc_2();
+    virtual void vfunc_3();
+    virtual void vfunc_4();
+    virtual void vfunc_5(s32 a);
+    virtual void vfunc_6(s32 a);
+
+    /* 04 */ Unk020b63a0 mUnk_04;
+    /* 10 */ u8 mUnk_10;
+    /* 11 */ u8 pad_11;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u16 mUnk_14;
+    /* 16 */ u16 mUnk_16;
+    /* 18 */ u16 mUnk_18;
+    /* 1a */ u8 pad_1a[0x2];
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ UnkStruct_020519cc *mUnk_34;
+    /* 38 */ u8 mUnk_38;
+    /* 39 */ u8 mUnk_39;
+    /* 3a */ u16 mUnk_3a;
+    /* 3c */ s32 mUnk_3c;
+    /* 40 */ s32 mUnk_40;
+    /* 44 */ u8 mUnk_44;
+    /* 45 */ u8 mUnk_45;
+    /* 46 */ u8 mUnk_46;
+    /* 47 */ u8 mUnk_47;
+    /* 48 */ u8 mUnk_48;
+    /* 49 */ u8 mUnk_49;
+    /* 4a */ u8 mUnk_4a;
+    /* 4b */ u8 mUnk_4b;
+};
+
+class UnkStruct_02060c48 : public UnkStruct_02060fd4 {
+public:
+    UnkStruct_02060c48(UnkStruct_020519cc *a, s32 b);
+    virtual ~UnkStruct_02060c48();
+    virtual void vfunc_2();
+
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ Vec3 mUnk_50;
+    /* 5c */ u8 pad_5c[0x4];
+};
+
+void *func_02060c48(void *a, UnkStruct_020519cc *b, s32 c);
 void func_0205ff3c(Unk0205f778B *a);
 void func_020601ec(Unk0205f778B *a, s32 b);
 void func_0206025c(Unk0205f778B *a);
@@ -27,19 +79,6 @@ void func_02060a44(Unk0205f2c4F *a, s32 b);
 void func_02060a60(Unk0205f2c4F *a, s32 b);
 Unk0205f2c4F *func_02060a7c(Unk0205f2c4F *a);
 Unk0205f2c4F *func_02060a94(Unk0205f2c4F *a, UnkStruct_020519cc *b);
-void func_02060b3c(Unk0205f2c4H *a);
-Unk0205f2c4H *func_02060c18(Unk0205f2c4H *a);
-Unk0205f2c4H *func_02060c34(Unk0205f2c4H *a);
-Unk0205f2c4H *func_02060c48(Unk0205f2c4H *a, UnkStruct_020519cc *b, s32 c);
-void func_02060c74(Unk0205f2c4H *a);
-void func_02060df4(Unk0205f2c4H *a);
-void func_02060eb8(Unk0205f2c4H *a);
-void func_02060f48(Unk0205f2c4H *a, s32 b);
-void func_02060f64(Unk0205f2c4H *a, s32 b);
-Unk0205f2c4H *func_02060f88(Unk0205f2c4H *a);
-Unk0205f2c4H *func_02060fa0(Unk0205f2c4H *a);
-Unk0205f2c4H *func_02060fbc(Unk0205f2c4H *a);
-Unk0205f2c4H *func_02060fd4(Unk0205f2c4H *a, UnkStruct_020519cc *b);
 void func_02061058(Unk02061324B *a);
 void func_0206118c(Unk02061324B *a);
 void func_02061278(Unk02061324B *a);
