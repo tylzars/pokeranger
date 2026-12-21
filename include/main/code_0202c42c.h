@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02002398.h"
 #include "main/code_0202dbec.h"
+#include "main/code_02002970.h"
 
 struct Unk0203f27cB;
 struct Unk020f398c;
@@ -14,8 +15,6 @@ extern u8 data_020e6530[];
 extern u8 data_020e6538[];
 extern u8 data_020e6554[];
 
-s32 func_0202c630();
-s32 func_0202c628();
 u8 *func_0202c5ac(UnkStruct_020346f0 *a);
 Unk020f398c *func_0202c47c(Unk020f398c *a);
 Unk020f398c *func_0202c454(Unk020f398c *a);
@@ -29,7 +28,9 @@ typedef struct Unk020f398cB {
 
 class Pokemon : public Character, public UnkStruct_0202dbec {
 public:
+    static void operator delete(void *a) {}
     Pokemon();
+    virtual void func_v2(CollCommon *a);
     virtual ~Pokemon();
     virtual s32 func_02002290();
     virtual s32 func_020022a4(s32 a, s32 b, s32 c);
@@ -72,11 +73,14 @@ public:
     virtual void func_02002494(s32 a);
     virtual s32 func_020024a0();
     virtual void func_0200465c();
+    virtual s32 vfunc_3();
+    virtual s32 vfunc_7();
+    virtual void vfunc_14();
 
-    /* 48c */ void *mUnk_48c;
-    /* 490 */ void *mUnk_490;
-    /* 494 */ void *mUnk_494;
-    /* 498 */ void *mUnk_498;
+    /* 48c */ struct Unk020346f0C *mUnk_48c;
+    /* 490 */ Pokemon *mUnk_490;
+    /* 494 */ Pokemon *mUnk_494;
+    /* 498 */ struct Unk02044bd4 *mUnk_498;
     /* 49c */ s32 mUnk_49c;
     /* 4a0 */ s32 mUnk_4a0;
     /* 4a4 */ u8 pad_4a4[0x4];
@@ -90,8 +94,8 @@ public:
     /* 4bc */ u8 mUnk_4bc[0x28];
     /* 4e4 */ s32 mUnk_4e4;
     /* 4e8 */ u8 pad_4e8[0x14];
-    /* 4fc */ void *mUnk_4fc;
-    /* 500 */ u8 pad_500[0x53];
+    /* 4fc */ MapFgmHandle mUnk_4fc[1];
+    /* 51c */ u8 pad_51c[0x37];
     /* 553 */ u8 mUnk_553;
     /* 554 */ s32 mUnk_554;
     /* 558 */ s32 mUnk_558;

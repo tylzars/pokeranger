@@ -1,4 +1,5 @@
 #include "main/code_0202e1d0.h"
+#include "main/code_0202c42c.h"
 #include "main/code_0202d20c.h"
 #include "main/code_02040018.h"
 #include "main/code_02040d7c.h"
@@ -43,61 +44,61 @@
 
 #pragma thumb on
 
-void func_0202e1d0(UnkStruct_020346f0 *a) {
+void Pokemon::vfunc_14() {
     s32 x;
     Vec3 v;
     Vec3 w;
     s32 y;
     s32 z;
     s32 t;
-    if (a->mUnk_2f8 == 0) {
+    if (UnkStruct_020e421c::mUnk_00 == 0) {
         return;
     }
-    if (a->mUnk_626 != 0 && a->mUnk_65d != 0) {
+    if (mUnk_626 != 0 && mUnk_65d != 0) {
         x = 0;
         y = 0;
         z = 0;
-        if (func_02042e0c(a) != 0) {
+        if (func_02042e0c((UnkStruct_020346f0 *) this) != 0) {
             t = 24;
-        } else if (func_02042e24(a) != 0) {
+        } else if (func_02042e24((UnkStruct_020346f0 *) this) != 0) {
             t = 10;
         } else {
             t = 16;
         }
-        a->mUnk_354 = 0;
-        a->mUnk_368 = t;
+        UnkStruct_02046e18::mUnk_10 = 0;
+        *(s32 *) &this->UnkStruct_02046e18::mUnk_24 = t;
     } else {
-        s32 p = a->mUnk_4b8->mUnk_09;
-        s32 q = a->mUnk_4b8->mUnk_0a;
-        s32 k = a->mUnk_4b8->mUnk_0b;
+        s32 p = mUnk_4b8->mUnk_09;
+        s32 q = mUnk_4b8->mUnk_0a;
+        s32 k = mUnk_4b8->mUnk_0b;
         z = k;
-        if ((u32) func_020415d8(a) >= 2) {
+        if ((u32) func_020415d8((UnkStruct_020346f0 *) this) >= 2) {
             p = -p;
         }
-        x = p + (a->mUnk_2b2 >> 8) << 9;
-        y = q - (a->mUnk_2b4 >> 8) << 9;
+        x = p + (Billboard::mUnk_2a0.mUnk_0a >> 8) << 9;
+        y = q - (Billboard::mUnk_2a0.mUnk_0c >> 8) << 9;
         z <<= 9;
-        t = a->mUnk_4b8->mUnk_08;
-        a->mUnk_354 = 0;
-        a->mUnk_368 = t;
+        t = mUnk_4b8->mUnk_08;
+        UnkStruct_02046e18::mUnk_10 = 0;
+        *(s32 *) &this->UnkStruct_02046e18::mUnk_24 = t;
     }
     func_020b1468(&v, x, y, z);
-    w = *a->vfunc_76();
+    w = *vfunc_08();
     func_020b1434(&v, &w);
-    Unk02040018F r = func_020567c4(&a->mUnk_2f8, &v);
-    a->mUnk_35c = r.mUnk_00;
-    a->mUnk_360 = r.mUnk_04;
-    a->mUnk_364 = v.z;
+    Unk02040018F r = func_020567c4(&this->UnkStruct_020e421c::mUnk_00, &v);
+    UnkStruct_02046e18::mUnk_18 = r.mUnk_00;
+    UnkStruct_02046e18::mUnk_1c = r.mUnk_04;
+    UnkStruct_02046e18::mUnk_20 = v.z;
 }
 
-int func_0202e2e4(UnkStruct_020346f0 *a, s32 b, s32 c) {
-    if (a->mUnk_4a0 == 2) {
+s32 Pokemon::func_v70(s32 a, s32 b) {
+    if (mUnk_4a0 == 2) {
         return 0;
     }
-    if (((Character *) a)->Character::func_v70(b, c) != 0) {
+    if (Character::func_v70(a, b) != 0) {
         return 1;
     }
-    switch (a->mUnk_618) {
+    switch (mUnk_618) {
         case 21:
         case 79:
         case 80:

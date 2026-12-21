@@ -103,7 +103,6 @@ s32 UnkStruct_0202dbec::func_0202dc30() {
     return 0;
 }
 
-// non-matching: size: D0 copy 0x30 bytes vs 0x1c
 UnkStruct_0202dbec::~UnkStruct_0202dbec() {
     func_0202dd28();
 }

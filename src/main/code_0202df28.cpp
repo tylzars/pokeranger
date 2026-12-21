@@ -70,25 +70,25 @@ s32 Pokemon::func_02003e88(s32 a) {
     return 0;
 }
 
-void func_0202e094(UnkStruct_020346f0 *a, Unk0202e094B *b) {
+void Pokemon::func_v2(CollCommon *a) {
     Vec3 v;
     Vec3 u;
     Vec3 w;
-    switch (b->mUnk_04) {
+    switch (a->mUnk_04) {
         case 1:
         case 16:
         case 32:
         case 64:
-            v = *b->vfunc_4();
-            w = *a->vfunc_80();
+            v = *a->vfunc_4();
+            w = *vfunc_4();
             u = *func_020b141c(&w, &v);
             func_020b144c(&v, &u);
             if (func_020b1228(&v) == 0) {
                 func_020b132c(&v);
                 func_020b13b4(&v, 0x800);
-                a->mUnk_370.x = v.x;
-                a->mUnk_370.y = v.y;
-                a->mUnk_370.z = v.z;
+                mUnk_370 = v.x;
+                mUnk_374 = v.y;
+                mUnk_378 = v.z;
             }
             break;
     }
@@ -155,136 +155,44 @@ void func_0202df28(UnkStruct_020346f0 *a, Unk020655e0 *b, UnkStruct_020346f0 *c)
 
 #pragma thumb off
 
-// non-matching: order: the sub at +0x4: sub r0, r0, #1152 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x480
-void func_0202df18(UnkStruct_020346f0 *a) {
-    func_0202de14((UnkStruct_020346f0 *) ((u8 *) a - 0x480));
-}
-
-// non-matching: order: the sub at +0x4: sub r0, r0, #1152 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x480
-void func_0202df08(UnkStruct_020346f0 *a) {
-    func_0202de30((UnkStruct_020346f0 *) ((u8 *) a - 0x480));
-}
-
-// non-matching: order: the sub at +0x4: sub r0, r0, #836 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x344
-void func_0202def8(UnkStruct_020346f0 *a) {
-    func_0202de30((UnkStruct_020346f0 *) ((u8 *) a - 0x344));
-}
-
-// non-matching: order: the sub at +0x4: sub r0, r0, #836 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x344
-void func_0202dee8(UnkStruct_020346f0 *a) {
-    func_0202de14((UnkStruct_020346f0 *) ((u8 *) a - 0x344));
-}
-
-#pragma thumb off
-
 void func_0202dedc(UnkStruct_020346f0 *a) {
-    func_0202e1d0(a);
-}
-
-#pragma thumb off
-
-// non-matching: order: the sub at +0x4: sub r0, r0, #836 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x344
-void func_0202decc(UnkStruct_020346f0 *a) {
-    func_0202dedc((UnkStruct_020346f0 *) ((u8 *) a - 0x344));
+    ((Pokemon *) a)->Pokemon::vfunc_14();
 }
 
 #pragma thumb off
 
 int func_0202dec0(UnkStruct_020346f0 *a, s32 b, s32 c) {
-    return func_0202e2e4(a, b, c);
-}
-
-#pragma thumb off
-
-// non-matching: order: the sub at +0x4: sub r0, r0, #836 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x344
-int func_0202deb0(UnkStruct_020346f0 *a, s32 b, s32 c) {
-    return func_0202dec0((UnkStruct_020346f0 *) ((u8 *) a - 0x344), b, c);
-}
-
-// non-matching: order: the sub at +0x4: sub r0, r0, #696 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x2b8
-void func_0202dea0(UnkStruct_020346f0 *a) {
-    func_0202de30((UnkStruct_020346f0 *) ((u8 *) a - 0x2b8));
+    return ((Pokemon *) a)->Pokemon::func_v70(b, c);
 }
 
 #pragma thumb off
 
 void func_0202de94(UnkStruct_020346f0 *a, Unk0202e094B *b) {
-    func_0202e094(a, b);
-}
-
-#pragma thumb off
-
-// non-matching: order: the sub at +0x4: sub r0, r0, #696 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x2b8
-void func_0202de84(UnkStruct_020346f0 *a, Unk0202e094B *b) {
-    func_0202de94((UnkStruct_020346f0 *) ((u8 *) a - 0x2b8), b);
+    ((Pokemon *) a)->Pokemon::func_v2((CollCommon *) b);
 }
 
 #pragma thumb off
 
 void func_0202de78(UnkStruct_020346f0 *a) {
-    func_0202c630();
-}
-
-#pragma thumb off
-
-// non-matching: order: the sub at +0x4: sub r0, r0, #696 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x2b8
-void func_0202de68(UnkStruct_020346f0 *a) {
-    func_0202de78((UnkStruct_020346f0 *) ((u8 *) a - 0x2b8));
+    ((Pokemon *) a)->Pokemon::vfunc_3();
 }
 
 #pragma thumb off
 
 void func_0202de5c(UnkStruct_020346f0 *a) {
-    func_0202c628();
-}
-
-#pragma thumb off
-
-// non-matching: order: the sub at +0x4: sub r0, r0, #696 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x2b8
-void func_0202de4c(UnkStruct_020346f0 *a) {
-    func_0202de5c((UnkStruct_020346f0 *) ((u8 *) a - 0x2b8));
-}
-
-// non-matching: order: the sub at +0x4: sub r0, r0, #696 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x2b8
-void func_0202de3c(UnkStruct_020346f0 *a) {
-    func_0202de14((UnkStruct_020346f0 *) ((u8 *) a - 0x2b8));
+    ((Pokemon *) a)->Pokemon::vfunc_7();
 }
 
 #pragma thumb off
 
 void func_0202de30(UnkStruct_020346f0 *a) {
-    func_0202d120(a);
+    ((Pokemon *) a)->Pokemon::~Pokemon();
 }
 
 #pragma thumb off
 
-// non-matching: order: the sub at +0x4: sub r0, r0, #8 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x8
-void func_0202de20(UnkStruct_020346f0 *a) {
-    func_0202de30((UnkStruct_020346f0 *) ((u8 *) a - 0x8));
-}
-
-#pragma thumb off
+extern "C" void _ZN7PokemonD0Ev(Pokemon *a);
 
 void func_0202de14(UnkStruct_020346f0 *a) {
-    func_0202d034(a);
-}
-
-#pragma thumb off
-
-// non-matching: order: the sub at +0x4: sub r0, r0, #8 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
-// +0xc: the callee address vs -0x8
-void func_0202de04(UnkStruct_020346f0 *a) {
-    func_0202de14((UnkStruct_020346f0 *) ((u8 *) a - 0x8));
+    _ZN7PokemonD0Ev((Pokemon *) a);
 }

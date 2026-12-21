@@ -169,7 +169,7 @@ void func_02064e58(CollCommon *a) {
         a->mUnk_08.mUnk_18 = t;
         f = 1;
     }
-    t = a->func_v7();
+    t = a->vfunc_7();
     if (t != a->mUnk_08.mUnk_20) {
         f = 1;
         a->mUnk_08.mUnk_20 = t;

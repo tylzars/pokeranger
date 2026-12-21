@@ -21,11 +21,11 @@ public:
     CollCommon(u8 b, s32 c);
     virtual ~CollCommon();
     virtual void func_v2(CollCommon *a);
-    virtual s32 func_v3();
+    virtual s32 vfunc_3();
     virtual Vec3 *vfunc_4();
     virtual Vec3 *vfunc_5();
     virtual s32 vfunc_6();
-    virtual s32 func_v7();
+    virtual s32 vfunc_7();
 
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 mUnk_05;

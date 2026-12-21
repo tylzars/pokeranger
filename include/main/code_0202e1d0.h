@@ -5,8 +5,6 @@
 #include "main/code_0203f838.h"
 #include "main/code_02041d88.h"
 
-void func_0202e1d0(UnkStruct_020346f0 *a);
-int func_0202e2e4(UnkStruct_020346f0 *a, s32 b, s32 c);
 void func_0202e338(UnkStruct_020346f0 *a, Vec3 *b);
 void func_0202e480(UnkStruct_020346f0 *a, Vec3 *b);
 void func_0202e5cc(UnkStruct_020346f0 *a, Vec3 *b);

@@ -47,14 +47,6 @@
 #include "main/code_02044ac8.h"
 #include "main/code_020456cc.h"
 
-#pragma thumb on
-
-// non-matching: size: D1 copy 0x18 bytes vs 0x28
-UnkStruct_0202dbec::~UnkStruct_0202dbec() {
-    func_0202dd28();
-}
-#pragma thumb off
-
 extern u8 data_020e66ec[];
 extern u8 data_020e6890[];
 extern u8 data_020e68a8[];
@@ -63,6 +55,14 @@ extern u8 data_020e6900[];
 extern u8 data_020e6930[];
 
 #pragma thumb on
+
+inline UnkStruct_0202dbec::~UnkStruct_0202dbec() {
+    func_0202dd28();
+}
+
+static void func_0202dbec_inline(UnkStruct_0202dbec *a) {
+    delete a;
+}
 
 // non-matching: size, frame: the 15-pair loop steps a pointer by 8 and ends on bne vs a bcc compare; the placement-
 // new array construction has cmp r0, #0 / beq.n vs none; 8 bytes larger
@@ -397,42 +397,30 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
 
 #pragma thumb on
 
-// non-matching: size: r3 is set with movs r3, #0 before the call to func_020daa10, not loaded from a pool word with ldr
-// r3; 4 bytes smaller
-UnkStruct_020346f0 *func_0202d120(UnkStruct_020346f0 *a) {
+Pokemon::~Pokemon() {
     Unk02044bd4 *p;
-    *(const void **) a = data_020e66ec;
-    a->mUnk_08 = (s32) data_020e6890;
-    a->mUnk_2b8 = (s32) data_020e68a8;
-    a->mUnk_344 = (s32) data_020e68d0;
-    *(const void **) &a->mUnk_480 = data_020e6900;
-    if (a->mUnk_48c != 0) {
-        func_0202c634(a->mUnk_48c, a->mUnk_4b4);
-        if (a->mUnk_48c != 0) {
-            if (a->mUnk_494 != 0) {
-                a->mUnk_494->mUnk_490 = a->mUnk_490;
+    if (mUnk_48c != 0) {
+        func_0202c634(mUnk_48c, (u32) mUnk_4b4);
+        if (mUnk_48c != 0) {
+            if (mUnk_494 != 0) {
+                mUnk_494->mUnk_490 = mUnk_490;
             }
-            if (a->mUnk_490 != 0) {
-                a->mUnk_490->mUnk_494 = a->mUnk_494;
+            if (mUnk_490 != 0) {
+                mUnk_490->mUnk_494 = mUnk_494;
             }
-            if (a->mUnk_48c->mUnk_00 == a) {
-                a->mUnk_48c->mUnk_00 = a->mUnk_490;
+            if ((void *) mUnk_48c->mUnk_00 == (void *) this) {
+                mUnk_48c->mUnk_00 = (UnkStruct_020346f0 *) mUnk_490;
             }
-            a->mUnk_48c = 0;
+            mUnk_48c = 0;
         }
     }
-    p = a->mUnk_498;
+    p = mUnk_498;
     if (p != 0) {
         if (p != 0) {
             func_020456cc(p);
             func_02044ac8(p);
         }
     }
-    func_020daa10(&a->mUnk_4fc, 1, 32, 0);
-    *(const void **) &a->mUnk_480 = data_020e6930;
-    ((UnkStruct_0202dbec *) &a->mUnk_480)->func_0202dd28();
-    func_0200568c((Unk02003260A *) a);
-    return a;
 }
 
 // non-matching: frame, pool, regs, order: the vfunc_50 call at +0x22 before the table pool word load vs after
@@ -589,43 +577,5 @@ void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {
     func_0200702c((Unk02007010 *) ((u8 *) a + 8), &v);
     func_01ff838c((Billboard *) ((u8 *) a + 8));
     func_0200702c((Unk02007010 *) ((u8 *) a + 8), &w);
-}
-
-// non-matching: size: r3 is set with movs r3, #0 before the call to func_020daa10, not loaded from a pool word with ldr
-// r3; 4 bytes smaller
-UnkStruct_020346f0 *func_0202d034(UnkStruct_020346f0 *a) {
-    Unk02044bd4 *p;
-    *(const void **) a = data_020e66ec;
-    a->mUnk_08 = (s32) data_020e6890;
-    a->mUnk_2b8 = (s32) data_020e68a8;
-    a->mUnk_344 = (s32) data_020e68d0;
-    *(const void **) &a->mUnk_480 = data_020e6900;
-    if (a->mUnk_48c != 0) {
-        func_0202c634(a->mUnk_48c, a->mUnk_4b4);
-        if (a->mUnk_48c != 0) {
-            if (a->mUnk_494 != 0) {
-                a->mUnk_494->mUnk_490 = a->mUnk_490;
-            }
-            if (a->mUnk_490 != 0) {
-                a->mUnk_490->mUnk_494 = a->mUnk_494;
-            }
-            if (a->mUnk_48c->mUnk_00 == a) {
-                a->mUnk_48c->mUnk_00 = a->mUnk_490;
-            }
-            a->mUnk_48c = 0;
-        }
-    }
-    p = a->mUnk_498;
-    if (p != 0) {
-        if (p != 0) {
-            func_020456cc(p);
-            func_02044ac8(p);
-        }
-    }
-    func_020daa10(&a->mUnk_4fc, 1, 32, 0);
-    *(const void **) &a->mUnk_480 = data_020e6930;
-    ((UnkStruct_0202dbec *) &a->mUnk_480)->func_0202dd28();
-    func_0200568c((Unk02003260A *) a);
-    return a;
 }
 #pragma thumb off

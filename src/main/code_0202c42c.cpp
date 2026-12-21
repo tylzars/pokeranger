@@ -27,11 +27,11 @@ static inline u32 func_0202c47c_inline2(FSFile *f, s32 n) {
     return func_020b4554(f) * n;
 }
 
-s32 func_0202c630() {
+s32 Pokemon::vfunc_3() {
     return 1;
 }
 
-s32 func_0202c628() {
+s32 Pokemon::vfunc_7() {
     return 0x1000;
 }
 
