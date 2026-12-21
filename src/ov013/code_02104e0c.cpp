@@ -35,7 +35,7 @@ static inline s32 func_ov013_02104e70_inline2(FSFile *f) {
 void UnkStruct_02105420::func_v2(s32 a, s32 b) {
     switch (a) {
         case 0:
-            mUnk_15 = func_0208db44((UnkStruct_0208d59c *) this, b, 42, 115);
+            mUnk_15 = func_0208db44(this, b, 42, 115);
             if (mUnk_14 != 0) {
                 if ((u32) b < 50) {
                     func_02029f10(mUnk_20[0], 240, 50);
@@ -189,12 +189,12 @@ s32 UnkStruct_02105420::func_v4(s32 a, s32 b) {
     return -1;
 }
 
-s32 UnkStruct_02105420::func_v5(s32 a, s32 b) {
+s32 UnkStruct_02105420::func_v5(u32 a, u32 b) {
     if ((mUnk_1b == 0 && (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) ||
         (mUnk_1b != 0 && (func_02001aec(&data_020f1878->mUnk_1c) & 0x4000) != 0)) {
         if (func_0208fd3c(mUnk_20[3], a, b) != 0) {
             mUnk_1b = 1;
-            return func_0208db44((UnkStruct_0208d59c *) this, b, 42, 115);
+            return func_0208db44(this, b, 42, 115);
         }
         mUnk_1b = 0;
     }

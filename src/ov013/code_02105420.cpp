@@ -17,5 +17,4 @@ UnkStruct_02105420::~UnkStruct_02105420() {
     if (mUnk_1c != 0) {
         func_020b20b0(mUnk_1c);
     }
-    *(void **) this = data_020eb828;
 }

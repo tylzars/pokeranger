@@ -84,17 +84,8 @@ void UnkStruct_021073c4::func_ov013_021054b0() {
     func_0208fdcc((Unk0208fc40 *) this, 0);
 }
 
-UnkStruct_02105420::UnkStruct_02105420(s32 a) {
+UnkStruct_02105420::UnkStruct_02105420(s32 a) : UnkStruct_020eb828(a) {
     s32 i;
-    mUnk_14 = 0;
-    mUnk_15 = 0;
-    mUnk_16 = a;
-    mUnk_17 = 0;
-    mUnk_18 = 0;
-    mUnk_19 = 0;
-    mUnk_1a = 0;
-    mUnk_1b = 0;
-    *(void **) this = data_ov013_02107400;
     mUnk_1c = 0;
     for (i = 0; i < 4; i++) {
         mUnk_20[i] = 0;
