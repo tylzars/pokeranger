@@ -263,9 +263,11 @@ inline Control::~Control() {
     mUnk_04 = 0;
 }
 
-// non-matching: size: the D0 copy this definition emits is 0x34 bytes (ARM) where the function at its address is 0x20
-// bytes (Thumb); the D1 copy matches
-PlayerPad::~PlayerPad() {}
+inline PlayerPad::~PlayerPad() {}
+
+static void func_020138ec_inline(PlayerPad *a) {
+    a->~PlayerPad();
+}
 
 #pragma thumb off
 

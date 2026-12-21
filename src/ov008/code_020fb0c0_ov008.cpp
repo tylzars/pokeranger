@@ -99,16 +99,43 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
     return g;
 }
 
-// non-matching: size: the local at fp+108 vs fp+96; the local at fp+104 vs fp+92; 16 stores to fp+16..fp+96 vs 14
-// stores to fp+16..fp+88; 0xdf0 bytes vs 0xda4; 331 words differ (first +0x150)
+static inline u32 func_ov008_020fb0c0_inline3(FSFile *f, s32 n) {
+    return func_020b4554(f) * n;
+}
+
+static inline u32 func_ov008_020fb0c0_inline4(FSFile *f, s32 n) {
+    return func_ov008_020fc4fc(func_020b4554(f)) * n;
+}
+
+static inline void func_ov008_020fb0c0_inline5(void **a, Unk020fb0c0A b) {
+    void *p = b.mUnk_00;
+    void *o = *a;
+    if (o != b.mUnk_00) {
+        if (o != 0) {
+            func_020b20cc(o);
+        }
+        *a = p;
+    }
+}
+
+static inline void func_ov008_020fb0c0_inline6(Unk02001af4 *a) {
+    a->mUnk_00 = 0;
+    a->mUnk_01 = a->mUnk_00;
+}
+
+static inline void func_ov008_020fb0c0_inline7(Unk02096248 *a, u32 b) {
+    if (b == 94) {
+        b = 0x1a9;
+    }
+    func_0209654c(a, (u16) b);
+}
+
 ModeStaffroll::ModeStaffroll() {
     Unk020fc4f4G m[3];
-    u32 *r7;
-    u32 *r3;
+    u8 *r7;
+    void *b3;
     u16 **t1;
     u16 **t2;
-    void *b3;
-    u8 *s;
     u32 n;
     u32 i;
     u32 j;
@@ -124,7 +151,6 @@ ModeStaffroll::ModeStaffroll() {
     s16 y;
     s16 z;
     u16 c;
-    u16 *p;
     mUnk_40 = 0;
     mUnk_44 = 0;
     mUnk_48.mUnk_00 = 0;
@@ -149,7 +175,7 @@ ModeStaffroll::ModeStaffroll() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
-    r7 = (u32 *) func_020b20e8(0x9880);
+    r7 = (u8 *) func_020b20e8(0x9880);
     Unk020f4fd0 g;
     Unk02096248 font;
     Unk020b4f84 u;
@@ -160,18 +186,14 @@ ModeStaffroll::ModeStaffroll() {
     Unk020f4fd0 *gp = func_ov008_020fb0c0_inline2();
     func_02096468(&font, gp->mUnk_00);
     for (i = 0; i < 0x131; i++) {
-        func_02096610(&font, 1, 2, (u32 *) ((u8 *) r7 + i * 128));
+        func_02096610(&font, 1, 2, (u32 *) r7 + i * 32);
         func_02096524(&font);
         func_020965f0(&font, 1, 1);
-        c = i + 32;
-        if (c == 94) {
-            c = 0x1a9;
-        }
-        func_0209654c(&font, c);
+        func_ov008_020fb0c0_inline7(&font, i + 32);
         func_02096610(&font, 1, 2, buf);
         func_02096524(&font);
         for (j = 0; j < 32; j++) {
-            s32 t = ((j << 12) & 0xffff) >> 4;
+            s32 t = (s32) ((j << 12) & 0xffff) >> 4;
             a0 = data_020df688[t * 2 + 1];
             b0 = data_020df688[t * 2];
             if (a0 > 0x800) {
@@ -189,13 +211,9 @@ ModeStaffroll::ModeStaffroll() {
                 b0 = 0;
             }
             func_020965f0(&font, a0 + 1, b0 + 1);
-            c = i + 32;
-            if (c == 94) {
-                c = 0x1a9;
-            }
-            func_0209654c(&font, c);
+            func_ov008_020fb0c0_inline7(&font, i + 32);
             for (k = 0; k < 128; k++) {
-                ((u8 *) r7)[i * 128 + k] |= (((u8 *) buf)[k] << 1) & 0xff;
+                ((u8(*)[128]) r7)[i][k] |= (((u8 *) buf)[k] << 1) & 0xff;
             }
         }
     }
@@ -207,21 +225,26 @@ ModeStaffroll::ModeStaffroll() {
     func_020b6674(data_020f5008, 55, (s32) pal, 0, 8);
     func_020b6674(data_020f5008, 104, (s32) pal, 0, 8);
     for (i = 0; i < 128; i += 4) {
-        v1 = data_020df688[((i << 9) >> 4) * 2];
-        v2 = data_020df688[((i << 9) >> 4) * 2 + 1];
-        ((s16 *) (mUnk_54 + i))[3] = (v2 << 12) >> 16;
-        ((s16 *) (mUnk_54 + i))[7] = (-v1 << 12) >> 16;
-        ((s16 *) (mUnk_54 + i))[11] = (v1 << 12) >> 16;
-        ((s16 *) (mUnk_54 + i))[15] = (v2 << 12) >> 16;
-        ((s16 *) (mUnk_58 + i))[3] = (v2 << 12) >> 16;
-        ((s16 *) (mUnk_58 + i))[7] = (-v1 << 12) >> 16;
-        ((s16 *) (mUnk_58 + i))[11] = (v1 << 12) >> 16;
-        ((s16 *) (mUnk_58 + i))[15] = (v2 << 12) >> 16;
+        s32 t = (s32) (i << 9) >> 4;
+        v1 = data_020df688[t * 2];
+        v2 = data_020df688[t * 2 + 1];
+        s32 a1 = v2 >> 4;
+        s32 a2 = -v1 >> 4;
+        s32 a3 = v1 >> 4;
+        s16 *o = (s16 *) (mUnk_54 + i);
+        o[3] = a1;
+        o[7] = a2;
+        o[11] = a3;
+        o[15] = a1;
+        o = (s16 *) (mUnk_58 + i);
+        o[3] = a1;
+        o[7] = a2;
+        o[11] = a3;
+        o[15] = a1;
     }
     VBlankIntrWait();
     func_020b46d8(&f1, data_ov008_020fd1b4);
-    n = func_020b4554(&f1);
-    r7 = (u32 *) func_020b20e8(n * 1);
+    r7 = (u8 *) func_020b20e8(func_ov008_020fb0c0_inline3(&f1, 1));
     func_020b44a0(&f1, r7, 0);
     DC_FlushRange(r7, func_020b4554(&f1));
     GX_BeginLoadTex();
@@ -229,8 +252,7 @@ ModeStaffroll::ModeStaffroll() {
     GX_EndLoadTex();
     func_020b20b0(r7);
     func_020b46d8(&f2, data_ov008_020fd1d4);
-    n = func_ov008_020fc4fc(func_020b4554(&f2));
-    r7 = (u32 *) func_020b20e8(n * 1);
+    r7 = (u8 *) func_020b20e8(func_ov008_020fb0c0_inline4(&f2, 1));
     func_020b44a0(&f2, r7, 0);
     DC_FlushRange(r7, func_020b4554(&f2));
     GX_BeginLoadTexPltt();
@@ -244,7 +266,7 @@ ModeStaffroll::ModeStaffroll() {
         FS_CloseFile(&f1);
     }
     func_020b46d8(&f3, data_ov008_020fd1f4);
-    b3 = func_020b20e8(func_020b4554(&f3) * 1);
+    b3 = func_020b20e8(func_ov008_020fb0c0_inline3(&f3, 1));
     func_020b44a0(&f3, b3, 0);
     n = func_020b4554(&f3);
     func_020b5124(&u);
@@ -254,20 +276,22 @@ ModeStaffroll::ModeStaffroll() {
     cnt = 0;
     i = 0;
     while (t1[i] != 0 && *t1[i] != 0) {
-        for (j = 0; t1[i][j] != 0; j++) {
-            if (t1[i][j] != 32) {
+        u16 *p = t1[i];
+        for (j = 0; p[j] != 0; j++) {
+            if (p[j] != 32) {
                 cnt++;
             }
         }
-        for (j = 0; t2[i][j] != 0; j++) {
-            if (t2[i][j] != 32 && t2[i][j] != 10) {
+        p = t2[i];
+        for (j = 0; p[j] != 0; j++) {
+            if (p[j] != 32 && p[j] != 10) {
                 cnt++;
             }
         }
         i++;
     }
     mUnk_38 = cnt;
-    mUnk_34 = (Unk020fa8b0B *) __cxa_vec_new(mUnk_38, 0x24, 0, (void (*)(void *)) func_ov008_020fbe64, 0);
+    mUnk_34 = (Unk020fa8b0B *) __cxa_vec_new(cnt, 0x24, 0, (void (*)(void *)) func_ov008_020fbe64, 0);
     k = 0;
     y = 0;
     i = 0;
@@ -279,18 +303,22 @@ ModeStaffroll::ModeStaffroll() {
         x = (256 - w) / 2;
         for (j = 0; t1[i][j] != 0; j++) {
             c = t1[i][j];
-            if (c == 32 || c == 95) {
-                x += 10;
-            } else {
+            if (c != 32 && c != 95) {
                 u8 e = 1;
-                if (t1[i + 1] != 0 && *t1[i + 1] != 0) {
+                if ((t1 + i)[1] != 0 && *(t1 + i)[1] != 0) {
                     e = 0;
                 }
-                new (&mUnk_34[k++]) Unk020fa8b0B(x, y, c == 95 ? 32 : c, e);
-                x = x + func_02096248(&font, c) + 1;
+                Unk020fa8b0B *o = &mUnk_34[k++];
+                if (c == 95) {
+                    c = 32;
+                }
+                new (o) Unk020fa8b0B(x, y, c, e);
+                x += func_02096248(&font, c) + 1;
+            } else {
+                x += 10;
             }
         }
-        p = t2[i];
+        u16 *p = t2[i];
         y += 30;
         while (*p != 0) {
             d = 0;
@@ -301,8 +329,12 @@ ModeStaffroll::ModeStaffroll() {
                 z = 123 - d;
                 for (j = 0; p[j] != 32; j++) {
                     c = p[j];
-                    new (&mUnk_34[k++]) Unk020fa8b0B(z, y, c == 95 ? 32 : c, 0);
-                    z = z + func_02096248(&font, c) + 1;
+                    Unk020fa8b0B *o = &mUnk_34[k++];
+                    if (c == 95) {
+                        c = 32;
+                    }
+                    new (o) Unk020fa8b0B(z, y, c, 0);
+                    z += func_02096248(&font, c) + 1;
                 }
                 p = p + (j + 1);
                 x = 133;
@@ -311,8 +343,12 @@ ModeStaffroll::ModeStaffroll() {
             }
             for (j = 0; p[j] != 10 && p[j] != 0; j++) {
                 c = p[j];
-                new (&mUnk_34[k++]) Unk020fa8b0B(x, y, c == 95 ? 32 : c, 0);
-                x = x + func_02096248(&font, c) + 1;
+                Unk020fa8b0B *o = &mUnk_34[k++];
+                if (c == 95) {
+                    c = 32;
+                }
+                new (o) Unk020fa8b0B(x, y, c, 0);
+                x += func_02096248(&font, c) + 1;
             }
             while (*p != 10 && *p != 0) {
                 p++;
@@ -354,29 +390,16 @@ ModeStaffroll::ModeStaffroll() {
     G3X_SetClearColor(0, 0, 0x7fff, 0, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     {
-        Unk020fb0c0A h;
         void *q = func_020b2118(1);
         if (q != 0) {
             q = func_ov008_020fcb78(q);
         }
-        h.mUnk_00 = q;
-        h.mUnk_00 = 0;
-        h.mUnk_08 = q;
-        h.mUnk_04 = q;
-        if (mUnk_44 != q) {
-            if (mUnk_44 != 0) {
-                func_020b20cc(mUnk_44);
-            }
-            mUnk_44 = h.mUnk_04;
-        }
-        if (h.mUnk_00 != 0) {
-            func_020b20cc(h.mUnk_00);
-        }
+        Unk020fb0c0B h(q);
+        func_ov008_020fb0c0_inline5(&mUnk_44, h.func_release());
     }
     func_020202dc(this, 60);
     func_02020294(this, 60);
     func_020b1074(1, func_ov008_020fa3a0);
     func_02001ab8(&data_020f1878->mUnk_1c);
-    data_020f1878->mUnk_1c.mUnk_00 = 0;
-    data_020f1878->mUnk_1c.mUnk_01 = data_020f1878->mUnk_1c.mUnk_00;
+    func_ov008_020fb0c0_inline6(&data_020f1878->mUnk_1c);
 }

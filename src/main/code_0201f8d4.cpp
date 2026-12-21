@@ -90,8 +90,6 @@ void func_0201ff08(void *a, s32 b) {
     func_0201ff40(a, b, (*(s32 *) ((u8 *) &data_020f1958 + b * 24) << 4) >> 12);
 }
 
-// non-matching: sched: ldr r0, str r0, ldr r1, str r1 for the copy s = p at +0x130 vs ldr r0, ldr r1, str r0, str r1; 2
-// words differ (first +0x130)
 void func_0201fb7c(void *a, s32 b) {
     Unk0201fb7c s;
     Unk0201fb7c p;
@@ -138,8 +136,8 @@ void func_0201fb7c(void *a, s32 b) {
             reg_G3_POLYGON_ATTR = 0x161f0080;
             reg_G3_TEXIMAGE_PARAM = (q >> 3) | 0x59200000;
             reg_G3_TEXPLTT_BASE = r >> 4;
-            p.mUnk_00 = 0x80;
-            p.mUnk_04 = 0x60;
+            p.mUnk_00[0] = 0x80;
+            p.mUnk_00[1] = 0x60;
             n = func_02017b34(&data_020f18ac->mUnk_60dc[data_020f1900]);
             if (n != NULL) {
                 o = (u8 *) n->mUnk_2f8;
@@ -149,16 +147,16 @@ void func_0201fb7c(void *a, s32 b) {
                         ((v->y - *(s32 *) (o + 0x1a14) - *(s32 *) (o + 0x19f0)) >> 9);
                     y = ((v->x - *(s32 *) (o + 0x1a10) - *(s32 *) (o + 0x19ec)) >> 9) + 0x80;
                     x += 0x60;
-                    u.mUnk_00 = y;
-                    u.mUnk_04 = x;
+                    u.mUnk_00[0] = y;
+                    u.mUnk_00[1] = x;
                     w = u;
                     p = w;
-                    p.mUnk_04 -= 10;
+                    p.mUnk_00[1] -= 10;
                 }
             }
             s = p;
-            x = ((s.mUnk_00 - 0x80) << 21) >> 16;
-            y = ((-(s.mUnk_04 - 0x60)) << 21) >> 16;
+            x = ((s.mUnk_00[0] - 0x80) << 21) >> 16;
+            y = ((-(s.mUnk_00[1] - 0x60)) << 21) >> 16;
             reg_G3_BEGIN_VTXS = 1;
             m = (u16) ((t * 0x300) << 8 >> 16);
             c = m | (m << 16);

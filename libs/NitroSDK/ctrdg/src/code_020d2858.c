@@ -34,14 +34,12 @@ void func_020d2a24(void) {
     data_020f9d6c = 0;
 }
 
-// non-matching: pool, regs, order: the add of 0x80 to the data_020f9d80 address is a pool word here; the loop copying
-// three bytes reloads the base; ime and x use r5 and r4 swapped; 4 bytes smaller
 void func_020d2858(void) {
     CTRDGLockByProc a;
     CTRDGLockByProc b;
     u32 irq;
-    u16 ime;
     s32 x;
+    u16 ime;
     s32 i;
     CTRDGModuleInfo *m;
     Unk020f9d80 *d;
@@ -60,12 +58,12 @@ void func_020d2858(void) {
     x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle(&b);
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~0x8000;
-    d = &data_020f9d80;
-    DC_InvalidateRange(d->mUnk_80, 0x40);
-    MI_DmaCopy16(1, (void *) 0x08000080, d->mUnk_80, 0x40);
+    DC_InvalidateRange((u8 *) &data_020f9d80 + 0x80, 0x40);
+    MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) &data_020f9d80 + 0x80, 0x40);
     reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~0x8000) | (x << 15);
     CTRDGi_RestoreAccessCycle(&b);
     CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &a);
+    d = &data_020f9d80;
     m = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
     m->mIdHalfword = d->mUnk_be;
     for (i = 0; i < 3; i++) {

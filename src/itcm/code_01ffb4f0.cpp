@@ -130,16 +130,29 @@ static inline s32 func_01ffb8b4_inline(Unk02096248F *a) {
     return r;
 }
 
-// non-matching: size, frame: sub sp #28 vs #52; push of r4-fp vs r4-r9; ldrsh at +0x30 vs ldrh; ldr into sl, r9, r8 at
-// +0x38 vs ldr into r2, r1, r0 and str to sp+32; str r4, [sp, #4] at +0x1c vs mov r7, r4 and mov r8, #1; 32 bytes
-// smaller
+struct Unk01ffb8b4A {
+    u16 mUnk_00;
+    u16 mUnk_02;
+    s16 mUnk_04[4];
+    s16 mUnk_0c[4];
+};
+struct Unk01ffb8b4B {
+    s16 mUnk_00[10];
+};
+struct Unk01ffb8b4C {
+    void *mUnk_00[3];
+    u16 mUnk_0c;
+    u16 mUnk_0e;
+};
+// non-matching: frame, order: sub sp #36 vs #52: the two stack structs at sp+0 and sp+20 vs sp+12 and sp+32; 26 words
+// differ (first +0x4)
 extern "C" void func_01ffb8b4(MapBg *a) {
     s32 i;
     u32 h;
     if (a->mUnk_0c != 0) {
         for (i = 0; i < 16; i++) {
             Unk02096248D v;
-            Unk02096248H w;
+            Unk01ffb8b4C w;
             u32 p;
             u32 q;
             u32 r;
@@ -147,28 +160,30 @@ extern "C" void func_01ffb8b4(MapBg *a) {
                 p = a->mUnk_10.mUnk_14;
                 q = a->mUnk_10.mUnk_1c;
                 r = a->mUnk_10.mUnk_08;
-                v = a->mUnk_e4;
-                w.mUnk_00 = a->mUnk_64;
-                w.mUnk_04 = a->mUnk_68;
-                w.mUnk_08 = a->mUnk_60;
+                *(Unk01ffb8b4A *) &v = *(Unk01ffb8b4A *) &a->mUnk_e4;
+                w.mUnk_00[0] = a->mUnk_64;
+                w.mUnk_00[1] = a->mUnk_68;
+                w.mUnk_00[2] = a->mUnk_60;
+                w.mUnk_0c = a->mUnk_10.mUnk_20;
+                w.mUnk_0e = a->mUnk_10.mUnk_10;
             } else {
                 p = (u32) a->mUnk_64;
                 q = (u32) a->mUnk_68;
                 r = (u32) a->mUnk_60;
-                v = a->mUnk_e4;
-                w.mUnk_00 = (void *) a->mUnk_10.mUnk_14;
-                w.mUnk_04 = (void *) a->mUnk_10.mUnk_1c;
-                w.mUnk_08 = (void *) a->mUnk_10.mUnk_08;
+                *(Unk01ffb8b4A *) &v = *(Unk01ffb8b4A *) &a->mUnk_e4;
+                w.mUnk_00[0] = (void *) a->mUnk_10.mUnk_14;
+                w.mUnk_00[1] = (void *) a->mUnk_10.mUnk_1c;
+                w.mUnk_00[2] = (void *) a->mUnk_10.mUnk_08;
+                w.mUnk_0c = a->mUnk_10.mUnk_20;
+                w.mUnk_0e = a->mUnk_10.mUnk_10;
             }
-            w.mUnk_0c = a->mUnk_10.mUnk_20;
-            w.mUnk_0e = a->mUnk_10.mUnk_10;
             a->mUnk_f8[i].mUnk_00 = p;
             a->mUnk_f8[i].mUnk_04 = q;
             a->mUnk_f8[i].mUnk_08 = r;
-            a->mUnk_f8[i].mUnk_0c = v;
-            a->mUnk_f8[i].mUnk_20 = w;
+            *(Unk01ffb8b4B *) &a->mUnk_f8[i].mUnk_0c = *(Unk01ffb8b4B *) &v;
+            a->mUnk_f8[i].mUnk_20 = *(Unk02096248H *) &w;
             if (!func_01ffb8b4_inline(a->mUnk_f8[i].mUnk_34)) {
-                h = func_02055d08((Unk02055b20B *) &a->mUnk_f8[i], a->mUnk_46,
+                h = func_02055d08((Unk02055b20B *) &a->mUnk_f8[(u32) i], a->mUnk_46,
                                   func_0201cf50((Unk0201cf50 *) a->mUnk_0c));
                 if (h & 1) {
                     func_020541e0(a);

@@ -12,7 +12,7 @@ extern u8 data_020e4a70[];
 
 class ControlTurn : public Control {
 public:
-    virtual ~ControlTurn();
+    virtual ~ControlTurn() {}
     virtual void func_v2(s32 a);
     virtual s32 func_v3();
     virtual s32 func_v4();
@@ -33,27 +33,27 @@ public:
     /* 1e */ s16 mUnk_1e;
 };
 
-class ControlWalk : public ControlMove {
-public:
-    ControlWalk();
-    virtual ~ControlWalk();
-    virtual void func_v2(s32 a);
-    ControlWalk(Unk020067acB *a, s32 b);
-};
-
 class ControlTurnChar : public ControlTurn {
 public:
-    virtual ~ControlTurnChar();
+    virtual ~ControlTurnChar() {}
     virtual void func_v2(s32 a);
 
     /* 20 */ Unk02003260G mUnk_20;
     /* 28 */ u8 mUnk_28;
 };
 
+class ControlWalk : public ControlMove {
+public:
+    ControlWalk();
+    virtual ~ControlWalk() {}
+    virtual void func_v2(s32 a);
+    ControlWalk(Unk020067acB *a, s32 b);
+};
+
 class ControlWalkPoints : public ControlMove {
 public:
     ControlWalkPoints(s32 a, s32 b, s32 c);
-    virtual ~ControlWalkPoints();
+    virtual ~ControlWalkPoints() {}
     virtual void func_v2(s32 a);
 
     /* 5c */ s32 mUnk_5c;
@@ -63,7 +63,7 @@ public:
 class ControlRun : public ControlMove {
 public:
     ControlRun(Unk020067acB *a, s32 b, s32 c) : ControlMove(a, b), mUnk_5c(c) {}
-    virtual ~ControlRun();
+    virtual ~ControlRun() {}
     virtual void func_v2(s32 a);
 
     /* 5c */ s32 mUnk_5c;
@@ -72,7 +72,7 @@ public:
 class ControlRunPoints : public ControlMove {
 public:
     ControlRunPoints(s32 a, s32 b, s32 c, s32 d);
-    virtual ~ControlRunPoints();
+    virtual ~ControlRunPoints() {}
     virtual void func_v2(s32 a);
 
     /* 5c */ s32 mUnk_5c;
@@ -82,7 +82,7 @@ public:
 
 class ControlRunCurve : public ControlTurn {
 public:
-    virtual ~ControlRunCurve();
+    virtual ~ControlRunCurve() {}
     virtual void func_v2(s32 a);
 
     /* 20 */ s32 mUnk_20;

@@ -17,6 +17,7 @@
 #include "main/code_02058510.h"
 #include "main/code_020586a8.h"
 #include "main/code_0200cd7c.h"
+#include "main/code_0201233c.h"
 
 struct Unk02009520 {
     /* 0x00 */ s32 mUnk_00;
@@ -29,7 +30,6 @@ extern UnkStruct_T data_020dcd5b[];
 extern UnkStruct_T data_020dcd5c[];
 extern UnkStruct_T data_020dcd5d[];
 extern UnkStruct_T data_020dcd66[];
-s32 func_02013f80(UnkStruct_02007bc4 *a);
 
 s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
 s32 func_020090a4(Unk02004000 *a, s32 b, s32 c, s32 d);

@@ -888,12 +888,6 @@ inline Control::~Control() {
     mUnk_04 = 0;
 }
 
-inline ControlTurn::~ControlTurn() {}
-
-inline ControlTurnChar::~ControlTurnChar() {}
-
-inline ControlWalk::~ControlWalk() {}
-
 ScriptControlRandomDir::~ScriptControlRandomDir() {}
 
 ScriptControlLookPlayer::~ScriptControlLookPlayer() {}

@@ -9,6 +9,12 @@
 
 #pragma thumb off
 
+inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+    func_v8();
+}
+
+inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+
 void UnkStruct_02000dd8::func_v15() {
     func_020b2380(&mUnk_24);
 }
@@ -77,13 +83,13 @@ s32 UnkStruct_02000d88::func_v9() {
     return 0;
 }
 
-// non-matching: size: the D1 copy this definition emits is 0x28 bytes (ARM) where the function at its address is 0x18
-// bytes (Thumb)
-UnkStruct_0200103c::~UnkStruct_0200103c() {
-    func_v8();
+static void func_0200106c_inline(UnkStruct_02000dc8 *a) {
+    delete a;
 }
 
-UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+static void func_0200103c_inline(UnkStruct_0200103c *a) {
+    delete a;
+}
 
 UnkStruct_02000f90::~UnkStruct_02000f90() {
     data_020f186c = 0;

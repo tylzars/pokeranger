@@ -34,9 +34,19 @@ void func_02004ed4(UnkStruct_02007bc4 *a, s32 b) {
     }
 }
 
-// non-matching: regs, order: the first parameter is held in r5 vs r4; the two blend steps keep the loaded word in a
-// stack word at +0x18 / +0x1c and the result in r7 vs the loaded word in r7 and the first result at +0x18 / +0x1c, the
-// masked halves in r4 vs r5; 101 words differ (first +0x4)
+enum Unk02004a24A { Unk02004a24A_0 };
+
+static inline u16 func_02004a24_inline(s32 a, s32 b) {
+    func_020b11e8((a & 31) * (b & 31), 31);
+    Unk02004a24A g = (Unk02004a24A) (((a & 0x3e0) >> 5) * ((b & 0x3e0) >> 5));
+    s32 j = func_020b11c4();
+    func_020b11e8(g, 31);
+    Unk02004a24A h = (Unk02004a24A) (((a & 0x7c00) >> 10) * ((b & 0x7c00) >> 10));
+    s32 l = func_020b11c4();
+    s32 k = FX_DivS32(h, 31);
+    return (k << 10) | (j | l << 5);
+}
+
 void func_02004a24(UnkStruct_02007bc4 *a) {
     u16 t;
     u16 w;
@@ -49,40 +59,18 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
     s32 p;
     s32 n;
     s32 m;
-    u32 i;
-    u32 j;
-    u16 k;
-    u16 l;
     u8 o;
     u8 q;
     func_02004388((Character *) a);
     a->mUnk_40c = 0;
     a->mUnk_40e = 0x7fff;
-    if ((a->mUnk_418 & 0x1000000) == 0) {
+    if ((a->mUnk_418 & 0x10000) == 0) {
         n = func_02056784(&a->mUnk_2f8);
-        m = a->mUnk_40e;
-        func_020b11e8((m & 31) * (n & 31), 31);
-        p = ((m & 0x3e0) >> 5) * ((n & 0x3e0) >> 5);
-        i = func_020b11c4();
-        func_020b11e8(p, 31);
-        p = ((m & 0x7c00) >> 10) * ((n & 0x7c00) >> 10);
-        l = func_020b11c4();
-        k = FX_DivS32(p, 31);
-        i |= l << 5;
-        a->mUnk_40e = (k << 10) | i;
+        a->mUnk_40e = func_02004a24_inline(a->mUnk_40e, n);
     }
-    if ((a->mUnk_418 & 0x2000000) == 0) {
+    if ((a->mUnk_418 & 0x20000) == 0) {
         n = func_02056768(&a->mUnk_2f8);
-        m = a->mUnk_40e;
-        func_020b11e8((m & 31) * (n & 31), 31);
-        p = ((m & 0x3e0) >> 5) * ((n & 0x3e0) >> 5);
-        j = func_020b11c4();
-        func_020b11e8(p, 31);
-        p = ((m & 0x7c00) >> 10) * ((n & 0x7c00) >> 10);
-        l = func_020b11c4();
-        k = FX_DivS32(p, 31);
-        j |= l << 5;
-        a->mUnk_40e = (k << 10) | j;
+        a->mUnk_40e = func_02004a24_inline(a->mUnk_40e, n);
     }
     a->mUnk_410 = 0;
     a->mUnk_412 = 0;

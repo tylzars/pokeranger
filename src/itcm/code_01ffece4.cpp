@@ -44,14 +44,35 @@ extern "C" void func_01ffece4(s32 a, s32 b, s32 c) {
     }
 }
 
-// non-matching: size, frame: push of r4-r9 vs r4-sl; sub sp #4 vs no sub sp; the ldrh at +0x68: r6 vs r3; the ldr at
-// +0xd4: r5 vs ip; the halfword values at +0x134: shifted at the use vs lsl and asr at +0x104; 4 bytes larger
+static inline void func_01ffef2c_inline(s32 v1, s32 v2, s32 v3, s32 v4, s32 v5, s32 v6, s32 v7, u32 v8) {
+    reg_G3_TEXIMAGE_PARAM =
+        (v8 >> 3) | (v1 << 26) | (v2 << 30) | (v3 << 20) | (v4 << 23) | (v5 << 16) | (v6 << 18) | (v7 << 29);
+}
+static inline void func_01ffef2c_inline2(u32 addr) {
+    reg_G3_TEXPLTT_BASE = addr >> 4;
+}
+static inline void func_01ffef2c_inline3(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
+    reg_G3_MTX_TRANS = z;
+}
+static inline void func_01ffef2c_inline4(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_SCALE = x;
+    reg_G3_MTX_SCALE = y;
+    reg_G3_MTX_SCALE = z;
+}
+static inline void func_01ffef2c_inline5(s16 s, s16 t) {
+    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
+}
+static inline void func_01ffef2c_inline6(s16 x, s16 y) {
+    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+}
 extern "C" void func_01ffef2c(void *p) {
     Unk02090a0c *a = (Unk02090a0c *) p;
-    s16 b;
-    s16 c;
-    s16 d;
-    s16 e;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 e;
     u32 f;
     if (a->mUnk_33 != 0) {
         return;
@@ -68,9 +89,8 @@ extern "C" void func_01ffef2c(void *p) {
         data_020f472c = a->mUnk_31;
     }
     if (data_020f4728 != a->mUnk_20) {
-        reg_G3_TEXIMAGE_PARAM =
-            0x200f0000 | (a->mUnk_30_4 << 23) | (a->mUnk_30_0 << 20) | 0x4c000000 | (a->mUnk_20 >> 3);
-        reg_G3_TEXPLTT_BASE = a->mUnk_22 >> 4;
+        func_01ffef2c_inline(3, 1, a->mUnk_30_0, a->mUnk_30_4, 3, 3, 1, a->mUnk_20);
+        func_01ffef2c_inline2(a->mUnk_22);
         data_020f4728 = a->mUnk_20;
     }
     b = data_020f4730->mUnk_34[a->mUnk_32].mUnk_04 >> 8;
@@ -79,22 +99,18 @@ extern "C" void func_01ffef2c(void *p) {
     e = data_020f4730->mUnk_34[a->mUnk_32].mUnk_10 >> 8;
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
-    reg_G3_MTX_TRANS = a->mUnk_04.x + a->mUnk_24;
-    reg_G3_MTX_TRANS = a->mUnk_04.y - a->mUnk_28;
-    reg_G3_MTX_TRANS = a->mUnk_04.z;
+    func_01ffef2c_inline3(a->mUnk_04.x + a->mUnk_24, a->mUnk_04.y - a->mUnk_28, a->mUnk_04.z);
     reg_G3_MTX_MODE = 1;
-    reg_G3_MTX_SCALE = a->mUnk_10;
-    reg_G3_MTX_SCALE = a->mUnk_14;
-    reg_G3_MTX_SCALE = a->mUnk_18;
+    func_01ffef2c_inline4(a->mUnk_10, a->mUnk_14, a->mUnk_18);
     reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = (u16) d | ((u16) e << 16);
+    func_01ffef2c_inline5(d, e);
     reg_G3_VTX_10 = 0;
-    reg_G3_TEXCOORD = (u16) d | ((u16) c << 16);
-    reg_G3_VTX_XY = a->mUnk_2e << 16;
-    reg_G3_TEXCOORD = (u16) b | ((u16) c << 16);
-    reg_G3_VTX_XY = a->mUnk_2c | (a->mUnk_2e << 16);
-    reg_G3_TEXCOORD = (u16) b | ((u16) e << 16);
-    reg_G3_VTX_XY = a->mUnk_2c;
+    func_01ffef2c_inline5(d, c);
+    func_01ffef2c_inline6(0, a->mUnk_2e);
+    func_01ffef2c_inline5(b, c);
+    func_01ffef2c_inline6(a->mUnk_2c, a->mUnk_2e);
+    func_01ffef2c_inline5(b, e);
+    func_01ffef2c_inline6(a->mUnk_2c, 0);
     reg_G3_END_VTXS = 0;
     reg_G3_MTX_POP = 1;
 }

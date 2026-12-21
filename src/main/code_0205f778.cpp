@@ -219,10 +219,20 @@ void func_0205fbfc(Unk0205f778D *a) {
     a->mUnk_10 = 1;
 }
 
-// non-matching: size, frame: the two struct copies at +0x36 and +0x4a use sp+92 / sp+68 and sp+104 / sp+80 vs sp+88 /
-// sp+64 and sp+100 / sp+76; the word at +0xec held in r0 and stored to sp+60 vs held in r4 and stored to sp+56; the
-// shifted sum at +0xdc in r4 vs r7; the or results stored after +0xf2 reach sp+64 vs sp+60; 4 bytes smaller (0x28c vs
-// 0x290); 96 words differ (first +0xc)
+static inline void func_0205fc04_inline(s16 s, s16 t) {
+    reg_G3_TEXCOORD = (u16) s | (u16) t << 16;
+}
+static inline void func_0205fc04_inline2(s16 x, s16 y) {
+    reg_G3_VTX_XY = (u16) x | (u16) y << 16;
+}
+static inline void func_0205fc04_inline3(s16 x, s16 y, s16 z) {
+    u32 p = (u16) y << 16;
+    p |= (u16) x;
+    reg_G3_VTX_16 = p;
+    reg_G3_VTX_16 = z;
+}
+// non-matching: frame, pool, regs, order: x in r4 vs stored to sp+20 at +0xd0; the value stored at +0x12a copied to
+// r1 and or-ed there vs or-ed in r3; 65 words differ (first +0xd0)
 void func_0205fc04(Unk0205f778D *a) {
     u8 *g;
     u32 t1;
@@ -230,14 +240,7 @@ void func_0205fc04(Unk0205f778D *a) {
     s32 k;
     s32 x;
     s32 z;
-    u32 c;
-    u32 c16;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
+    u16 c;
 
     if (a->mUnk_10 == 0) {
         return;
@@ -269,48 +272,37 @@ void func_0205fc04(Unk0205f778D *a) {
     x = -((w.x - v.x) >> 9) << 5;
     z = ((w.z - v.z) >> 9) << 5;
     reg_G3_BEGIN_VTXS = 1;
-    c = (u16) (-k << 8 >> 16);
-    c16 = c << 16;
-    reg_G3_TEXCOORD = c | c16;
-    v1 = (u16) (s16) (z + 0x2000) << 16;
-    v2 = (u16) (s16) (x - 0x2000);
-    reg_G3_VTX_16 = v2 | v1;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = c16 | 0x800;
-    v3 = (u16) (s16) x;
-    reg_G3_VTX_XY = v3 | v1;
-    reg_G3_TEXCOORD = 0x08000800;
-    v4 = (u16) (s16) z << 16;
-    reg_G3_VTX_XY = v3 | v4;
-    reg_G3_TEXCOORD = c | 0x08000000;
-    reg_G3_VTX_XY = v2 | v4;
-    reg_G3_TEXCOORD = c16;
-    reg_G3_VTX_16 = v3 | v1;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = c | c16;
-    v5 = (u16) (s16) (x + 0x2000);
-    reg_G3_VTX_XY = v5 | v1;
-    reg_G3_TEXCOORD = c;
-    reg_G3_VTX_XY = v5 | v4;
-    reg_G3_TEXCOORD = 0x08000800;
-    reg_G3_VTX_XY = v3 | v4;
-    reg_G3_TEXCOORD = c;
-    reg_G3_VTX_16 = v2 | v4;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = 0x08000800;
-    reg_G3_VTX_XY = v3 | v4;
-    reg_G3_TEXCOORD = c16;
-    v6 = (u16) (s16) (z - 0x2000) << 16;
-    reg_G3_VTX_XY = v3 | v6;
-    reg_G3_TEXCOORD = c | c16;
-    reg_G3_VTX_XY = v2 | v6;
-    reg_G3_TEXCOORD = 0x08000800;
-    reg_G3_VTX_16 = v3 | v4;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = c;
-    reg_G3_VTX_XY = v5 | v4;
-    reg_G3_TEXCOORD = c16;
-    reg_G3_VTX_XY = v5 | v6;
+    c = -k >> 8;
+    func_0205fc04_inline(c, c);
+    func_0205fc04_inline3(x - 0x2000, z + 0x2000, 0);
+    func_0205fc04_inline(0x800, c);
+    func_0205fc04_inline2(x, z + 0x2000);
+    func_0205fc04_inline(0x800, 0x800);
+    func_0205fc04_inline2(x, z);
+    func_0205fc04_inline(c, 0x800);
+    func_0205fc04_inline2(x - 0x2000, z);
+    func_0205fc04_inline(0, c);
+    func_0205fc04_inline3(x, z + 0x2000, 0);
+    func_0205fc04_inline(c, c);
+    func_0205fc04_inline2(x + 0x2000, z + 0x2000);
+    func_0205fc04_inline(c, 0);
+    func_0205fc04_inline2(x + 0x2000, z);
+    func_0205fc04_inline(0x800, 0x800);
+    func_0205fc04_inline2(x, z);
+    func_0205fc04_inline(c, 0);
+    func_0205fc04_inline3(x - 0x2000, z, 0);
+    func_0205fc04_inline(0x800, 0x800);
+    func_0205fc04_inline2(x, z);
+    func_0205fc04_inline(0, c);
+    func_0205fc04_inline2(x, z - 0x2000);
+    func_0205fc04_inline(c, c);
+    func_0205fc04_inline2(x - 0x2000, z - 0x2000);
+    func_0205fc04_inline(0x800, 0x800);
+    func_0205fc04_inline3(x, z, 0);
+    func_0205fc04_inline(c, 0);
+    func_0205fc04_inline2(x + 0x2000, z);
+    func_0205fc04_inline(0, c);
+    func_0205fc04_inline2(x + 0x2000, z - 0x2000);
     reg_G3_END_VTXS = 0;
 }
 

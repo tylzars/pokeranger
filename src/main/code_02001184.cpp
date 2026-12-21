@@ -19,79 +19,11 @@
 
 #pragma thumb on
 
-void UnkStruct_0200103c::func_v8() {
-    UnkStruct_0200103c *b = mUnk_08;
-    if (b == 0) {
-        mUnk_04->mUnk_08 = mUnk_0c;
-        Unk02001378B *c = mUnk_04;
-        UnkStruct_0200103c *d = c->mUnk_08;
-        if (d != 0) {
-            d->mUnk_08 = 0;
-        }
-    } else {
-        b->mUnk_0c = mUnk_0c;
-    }
-    UnkStruct_0200103c *e = mUnk_0c;
-    if (e == 0) {
-        mUnk_04->mUnk_0c = mUnk_08;
-        Unk02001378B *f = mUnk_04;
-        UnkStruct_0200103c *g = f->mUnk_0c;
-        if (g != 0) {
-            g->mUnk_0c = 0;
-        }
-    } else {
-        e->mUnk_08 = mUnk_08;
-    }
-    mUnk_0c = 0;
-    mUnk_08 = mUnk_0c;
-    mUnk_04->mUnk_04--;
-    mUnk_04 = 0;
+inline UnkStruct_02001184::~UnkStruct_02001184() {
+    data_020f1860 = 0;
 }
 
-void UnkStruct_0200103c::func_v7(Unk02001378B *b) {
-    mUnk_04 = b;
-    if (b->mUnk_08 != 0) {
-        mUnk_08 = b->mUnk_0c;
-        b->mUnk_0c->mUnk_0c = this;
-        b->mUnk_0c = this;
-    } else {
-        b->mUnk_0c = this;
-        b->mUnk_08 = b->mUnk_0c;
-    }
-    b->mUnk_04++;
-}
-
-void UnkStruct_0200103c::func_v6(Unk02001378B *b) {
-    mUnk_04 = b;
-    UnkStruct_0200103c *c = b->mUnk_08;
-    if (c != 0) {
-        mUnk_0c = c;
-        b->mUnk_08->mUnk_08 = this;
-        b->mUnk_08 = this;
-    } else {
-        b->mUnk_0c = this;
-        b->mUnk_08 = b->mUnk_0c;
-    }
-    b->mUnk_04++;
-}
-
-void UnkStruct_0200103c::func_v5(Unk02001378B *b) {
-    func_v7(b);
-}
-
-UnkStruct_0200103c *UnkStruct_0200103c::func_v4() {
-    return mUnk_0c;
-}
-
-UnkStruct_0200103c *UnkStruct_0200103c::func_v3() {
-    return mUnk_08;
-}
-
-// non-matching: size: the D0 copy this definition emits is 0x1c bytes (Thumb) where the function at its address is 0x30
-// bytes (ARM)
-UnkStruct_0200103c::~UnkStruct_0200103c() {
-    func_v8();
-}
+inline GameMainLoop::~GameMainLoop() {}
 
 void func_020011fc() {
     u32 v0 = 0;
@@ -158,12 +90,20 @@ void func_020011fc() {
     }
 }
 
-// non-matching: size: the D1 copy is 8 bytes smaller (0x14 vs 0x1c) and the D0 copy 12 bytes smaller (0x1c vs
-// 0x28); both call UnkStruct_02001184 D2 with bl instead of storing the vtable and data_020f1860 inline
-GameMainLoop::~GameMainLoop() {}
+static void func_020011e8_inline(UnkStruct_02001184 *a) {
+    a->~UnkStruct_02001184();
+}
 
-UnkStruct_02001184::~UnkStruct_02001184() {
-    data_020f1860 = 0;
+static void func_020011c0_inline(GameMainLoop *a) {
+    delete a;
+}
+
+static void func_020011a4_inline(GameMainLoop *a) {
+    a->~GameMainLoop();
+}
+
+static void func_02001184_inline(UnkStruct_02001184 *a) {
+    delete a;
 }
 
 #pragma thumb off

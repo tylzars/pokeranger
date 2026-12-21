@@ -2,8 +2,8 @@
 #include "code_020b9328.h"
 #include "code_020badb8.h"
 
-// non-matching: size: the mov at +0x14: r6 vs r5; the ldr at +0x11c: r7 vs r2; the mov at +0x1f8: r6 vs r5; the ldr at
-// +0x27c: r7 vs r6; 8 bytes larger
+// non-matching: regs, sched: b, d and h in r6, r5 and r5 vs r5, r4 and r6; the store of e->mUnk_00 at +0x128 before the
+// mla vs after it; the call arguments after the bit count in r4 and r5 vs r5 and r4; 32 words differ (first +0x14)
 s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d, Unk020ba6f4B *e) {
     Unk020b9328B f;
     Unk020ba6f4 g[16];
@@ -18,6 +18,7 @@ s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     s32 p;
     s32 q;
     s32 r;
+    s32 w;
     Unk020ba6f4 *t;
     k = func_020bc094(c);
     if (b->mUnk_04 == 0 || (b->mUnk_04 == 1 && *b->mUnk_00 == 0)) {
@@ -48,8 +49,8 @@ s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
             } else {
                 m = 3;
             }
-            n = 1 << (m - 1);
-            if (n > 1) {
+            w = 1 << (m - 1);
+            if (w > 1) {
                 b = &g[1];
                 do {
                     func_020bbf38(b);
@@ -58,7 +59,7 @@ s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
                     }
                     l++;
                     b++;
-                } while (l < n);
+                } while (l < w);
             }
             o = 1;
             j = l;
@@ -74,8 +75,7 @@ s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
                             }
                         }
                         if (k == 0) {
-                            i = 1;
-                            goto end;
+                            break;
                         }
                         k--;
                         continue;
@@ -96,14 +96,13 @@ s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
                         } while (l < m);
                     }
                     l = n + 1;
-                    if (o == 0 && l > 0) {
-                        s32 u = q;
-                        do {
+                    if (o == 0) {
+                        s32 u;
+                        for (u = q; u < l; u++) {
                             if (func_020b95a4(a, a, a, &f, e) == 0) {
                                 goto end;
                             }
-                            u++;
-                        } while (u < l);
+                        }
                     }
                     if (func_020b95a4(a, a, &g[r >> 1], &f, e) == 0) {
                         goto end;
@@ -111,10 +110,10 @@ s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
                     o = q;
                     k -= n + 1;
                     if (k < 0) {
-                        i = 1;
-                        goto end;
+                        break;
                     }
                 }
+                i = 1;
             }
         }
     }

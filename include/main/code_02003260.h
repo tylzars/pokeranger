@@ -37,7 +37,7 @@ public:
     virtual void vfunc_2(s32 a);
     virtual void vfunc_3();
     virtual void vfunc_4(s32 a);
-    virtual s32 vfunc_5();
+    virtual s32 vfunc_5(s32 a);
     virtual s32 vfunc_6();
     virtual s32 vfunc_7(s32 a);
     virtual void vfunc_8(s32 a);

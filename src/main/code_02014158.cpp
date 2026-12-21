@@ -18,91 +18,15 @@ inline Control::~Control() {
     mUnk_04 = 0;
 }
 
-// non-matching: size: the D1 copy this definition emits is 0x18 bytes (Thumb) where the function at its address is 0x24
-// bytes (ARM); the D0 copy matches
-PlayerPad::~PlayerPad() {}
-
-s32 PlayerPad::func_v5() {
-    return 0;
+Unk020147b4A *func_020147b4(Unk020147b4A *a) {
+    func_020b20b0(a->mUnk_00);
+    func_020b20b0(a->mUnk_04);
+    data_020f1898 = 0;
+    return a;
 }
 
-void func_0201417c(Unk0200cd7cA *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
-    s32 e;
-    s32 f;
-    s32 g;
-    s32 h;
-    s32 l;
-    s32 i;
-    h = d << 13;
-    if (h < 0) {
-        h = 0;
-    }
-    Vec3 v = *b->vfunc_130();
-    Vec3 w;
-    Vec3 x;
-    f = b->vfunc_18c();
-    if (func_020161f4(&data_020f18ac->mUnk_60dc[c], f) == 0) {
-        e = 1;
-    } else {
-        e = 0;
-    }
-    func_0201625c(&data_020f18ac->mUnk_60dc[c], f, &a->mUnk_30);
-    if (e != 0 || func_020587d8((u8 *) b + 0x2fc, &a->mUnk_30) == 0) {
-        func_0201625c(&data_020f18ac->mUnk_60dc[b->vfunc_34()], f, &a->mUnk_30);
-    }
-    a->mUnk_3c = h;
-    a->mUnk_2c = 0;
-    a->mUnk_2d = 0;
-    a->mUnk_30.y = 0;
-    w.x = a->mUnk_30.x;
-    w.y = a->mUnk_30.y;
-    w.z = a->mUnk_30.z;
-    x.x = v.x;
-    x.y = v.y;
-    x.z = v.z;
-    func_020b141c(&w, &x);
-    g = VEC_Mag(&w);
-    if (a->mUnk_29 != 0) {
-        if (g < 0x800) {
-            a->mUnk_29 = 0;
-        }
-    } else if (g > 0xc00) {
-        a->mUnk_29 = 1;
-        a->mUnk_2b = 1;
-    }
-    i = func_020c1b28(-w.x, -w.z);
-    l = i - b->vfunc_138();
-    if (l > 0x3244) {
-        l = l - 0x6488;
-    } else if (l < -0x3244) {
-        l = l + 0x6488;
-    }
-    if (a->mUnk_29 == 0) {
-        a->mUnk_08 = 0;
-        a->mUnk_0c = 0;
-    } else {
-        if (l < 0) {
-            l = -l;
-        }
-        if (l > 0x1922) {
-            func_020b12fc(&w, 0x2aa);
-            a->mUnk_08 = w.x;
-            a->mUnk_0c = -w.z;
-        } else {
-            if (a->mUnk_2d == 0) {
-                g = a->mUnk_3c + g - h;
-            }
-            if (g > 0x6000) {
-                func_020b12fc(&w, 0x1400);
-            } else if (g > 0xc00) {
-                func_020b12fc(&w, 0x1020);
-            } else {
-                func_020b12fc(&w, 0x955);
-            }
-            a->mUnk_08 = w.x;
-            a->mUnk_0c = -w.z;
-        }
-    }
+s32 func_020147b0() {
+    return 0;
 }
 
 static inline Unk02001af4 *func_02014378_inline(PlayerPad *a) {
@@ -236,13 +160,91 @@ void PlayerPad::func_v2(s32 a) {
     mUnk_14 = c;
 }
 
-s32 func_020147b0() {
+void func_0201417c(Unk0200cd7cA *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
+    s32 e;
+    s32 f;
+    s32 g;
+    s32 h;
+    s32 l;
+    s32 i;
+    h = d << 13;
+    if (h < 0) {
+        h = 0;
+    }
+    Vec3 v = *b->vfunc_130();
+    Vec3 w;
+    Vec3 x;
+    f = b->vfunc_18c();
+    if (func_020161f4(&data_020f18ac->mUnk_60dc[c], f) == 0) {
+        e = 1;
+    } else {
+        e = 0;
+    }
+    func_0201625c(&data_020f18ac->mUnk_60dc[c], f, &a->mUnk_30);
+    if (e != 0 || func_020587d8((u8 *) b + 0x2fc, &a->mUnk_30) == 0) {
+        func_0201625c(&data_020f18ac->mUnk_60dc[b->vfunc_34()], f, &a->mUnk_30);
+    }
+    a->mUnk_3c = h;
+    a->mUnk_2c = 0;
+    a->mUnk_2d = 0;
+    a->mUnk_30.y = 0;
+    w.x = a->mUnk_30.x;
+    w.y = a->mUnk_30.y;
+    w.z = a->mUnk_30.z;
+    x.x = v.x;
+    x.y = v.y;
+    x.z = v.z;
+    func_020b141c(&w, &x);
+    g = VEC_Mag(&w);
+    if (a->mUnk_29 != 0) {
+        if (g < 0x800) {
+            a->mUnk_29 = 0;
+        }
+    } else if (g > 0xc00) {
+        a->mUnk_29 = 1;
+        a->mUnk_2b = 1;
+    }
+    i = func_020c1b28(-w.x, -w.z);
+    l = i - b->vfunc_138();
+    if (l > 0x3244) {
+        l = l - 0x6488;
+    } else if (l < -0x3244) {
+        l = l + 0x6488;
+    }
+    if (a->mUnk_29 == 0) {
+        a->mUnk_08 = 0;
+        a->mUnk_0c = 0;
+    } else {
+        if (l < 0) {
+            l = -l;
+        }
+        if (l > 0x1922) {
+            func_020b12fc(&w, 0x2aa);
+            a->mUnk_08 = w.x;
+            a->mUnk_0c = -w.z;
+        } else {
+            if (a->mUnk_2d == 0) {
+                g = a->mUnk_3c + g - h;
+            }
+            if (g > 0x6000) {
+                func_020b12fc(&w, 0x1400);
+            } else if (g > 0xc00) {
+                func_020b12fc(&w, 0x1020);
+            } else {
+                func_020b12fc(&w, 0x955);
+            }
+            a->mUnk_08 = w.x;
+            a->mUnk_0c = -w.z;
+        }
+    }
+}
+
+s32 PlayerPad::func_v5() {
     return 0;
 }
 
-Unk020147b4A *func_020147b4(Unk020147b4A *a) {
-    func_020b20b0(a->mUnk_00);
-    func_020b20b0(a->mUnk_04);
-    data_020f1898 = 0;
-    return a;
+inline PlayerPad::~PlayerPad() {}
+
+static void func_02014158_inline(PlayerPad *a) {
+    delete a;
 }

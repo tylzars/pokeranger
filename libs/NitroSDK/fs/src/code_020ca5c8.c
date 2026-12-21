@@ -126,8 +126,6 @@ s32 func_020caba4(FSFile *a) {
     return 0;
 }
 
-// non-matching: size, frame: 8 bytes larger; fp holds sp+8 vs sp+28 (sp+8 formed by add at each use); the separator
-// tests at +0x54 set r1 by movne vs a branch; the m copy in r2 vs r1
 s32 func_020ca988(FSFile *a) {
     struct FSDirEntry b;
     u32 c;
@@ -136,7 +134,6 @@ s32 func_020ca988(FSFile *a) {
     u32 g;
     s32 h;
     u8 m;
-    u32 n;
 
     c = a->mFindDirectory;
     d = a->mPath;
@@ -145,7 +142,7 @@ s32 func_020ca988(FSFile *a) {
     if (m != 0) {
         k = 2;
         do {
-            for (h = 0; (n = (g = d[h]) != 0 && g != 0x2f && g != 0x5c) != 0; h++) {
+            for (h = 0; g = d[h], g != 0 && (g != 0x2f && g != 0x5c); h++) {
             }
             if (g != 0 || c != 0) {
                 g = 1;
@@ -169,9 +166,9 @@ s32 func_020ca988(FSFile *a) {
             if (h > 0x7f) {
                 return 1;
             }
+            a->mArg.e.mEntry = &b;
+            a->mArg.e.mSkipString = 0;
             do {
-                a->mArg.e.mSkipString = 0;
-                a->mArg.e.mEntry = &b;
                 if (func_020ca33c(a, 3) != 0) {
                     return 1;
                 }
@@ -184,8 +181,7 @@ s32 func_020ca988(FSFile *a) {
                 if (c != 0) {
                     return 1;
                 }
-                a->mResult->w.mUnk_00 = b.mUnk_00.w.mUnk_00;
-                a->mResult->w.mUnk_04 = b.mUnk_00.w.mUnk_04;
+                a->mResult->d.mId = b.mUnk_00.d.mId;
                 return 0;
             }
         next:

@@ -33,9 +33,12 @@ s32 func_ov002_0210a5d8(ModeField *a, s32 b, u8 c) {
     return 1;
 }
 
-// non-matching: size, frame: the q words spilled to sp+4 and sp+8 at +0xf0 and +0xf6 vs sp+4, sp+8 and sp+12 at
-// +0xec, +0x130 and +0x134; the first frame slot of the stack struct at sp+20 vs sp+24; the first q word read at +0x132
-// from the frame vs from sp+4; 4 bytes smaller (0x1e8 vs 0x1ec); 81 words differ
+static inline void func_ov002_0210a5e8_inline(Vec3 *r, const Unk020ffd24A &q) {
+    r->x = q.mUnk_00[0];
+    r->y = q.mUnk_00[1];
+    r->z = q.mUnk_00[2];
+}
+
 s32 func_ov002_0210a5e8(s32 a, Unk02108820C *b, Unk02003260A *c) {
     MapMgr *d = data_020f44bc;
     Unk02003260C *o;
@@ -78,43 +81,38 @@ s32 func_ov002_0210a5e8(s32 a, Unk02108820C *b, Unk02003260A *c) {
             }
             q = *(Unk020ffd24A *) func_02017b34(&data_020f18ac->mUnk_60dc[a])->vfunc_130();
             e = v;
-            u.x = q.mUnk_00[0];
-            u.y = q.mUnk_00[1];
-            u.z = q.mUnk_00[2];
+            func_ov002_0210a5e8_inline(&u, q);
             func_020b141c(&e, &u);
             e.y = 0;
             n = func_020b126c(&e);
-            if (n <= 0x800) {
-                return 0;
-            }
-            f = func_02057d9c(&v, 2) != 0 ? 1 : 0;
-            h = 0;
-            func_020b132c(&e);
-            k = 0x800;
-            for (;;) {
-                s.x = q.mUnk_00[0];
-                s.y = q.mUnk_00[1];
-                s.z = q.mUnk_00[2];
-                if (k < n) {
-                    g1 = e;
-                    g = *func_020b13b4(&g1, k);
-                    func_020b1434(&s, &g);
-                } else {
-                    g2 = v;
-                    func_020b144c(&s, &g2);
-                }
-                if (func_02057d9c(&s, 2) != 0) {
-                    if (f == 0) {
+            if (n > 0x800) {
+                f = func_02057d9c(&v, 2) != 0 ? 1 : 0;
+                h = 0;
+                func_020b132c(&e);
+                k = 0x800;
+                for (;;) {
+                    func_ov002_0210a5e8_inline(&s, q);
+                    if (k < n) {
+                        g1 = e;
+                        g = *func_020b13b4(&g1, k);
+                        func_020b1434(&s, &g);
+                    } else {
+                        g2 = v;
+                        func_020b144c(&s, &g2);
+                    }
+                    if (func_02057d9c(&s, 2) != 0) {
+                        if (f == 0) {
+                            return 1;
+                        }
+                        h = 1;
+                    } else if (h != 0 && f != 0) {
                         return 1;
                     }
-                    h = 1;
-                } else if (h != 0 && f != 0) {
-                    return 1;
+                    if (k > n) {
+                        break;
+                    }
+                    k += 0x800;
                 }
-                if (k > n) {
-                    break;
-                }
-                k += 0x800;
             }
         }
     }

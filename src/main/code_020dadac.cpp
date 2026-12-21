@@ -6,18 +6,18 @@
 #pragma optimize_for_size off
 
 static inline s32 func_020dae88_inline(Unk020dadacB *p, Unk020dadacB *q) {
-    UnkStruct_020db2ac *t;
+    Unk020dadacB *u = q;
 
-    t = q->mUnk_04;
-    if (p != 0 && p->mUnk_04 != 0) {
-        return func_020d580c(p->mUnk_04->mUnk_04, t->mUnk_04) == 0;
+    if (p != 0) {
+        UnkStruct_020db2ac *x = p->mUnk_04;
+        s32 t = (s32) u->mUnk_04;
+        if (x != 0) {
+            return func_020d580c(x->mUnk_04, ((UnkStruct_020db2ac *) t)->mUnk_04) == 0;
+        }
     }
     return 0;
 }
 
-// non-matching: regs, order: the second argument held in r5 vs r4; ldr r1, [r5] and the pool ldr at +0xe8 vs ldr r0,
-// [r4] and the pool ldr into r1; ldr r1, [r0, #4] before the null test at +0xf4 vs ldr r1, [r1, #4] after it; add r4,
-// r5, #16 before the loop test at +0x134 vs add r4, r4, #16 after it; 35 words differ (first +0x14)
 void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
     Unk020dadacB *p;
     s32 i;
@@ -61,8 +61,8 @@ void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
         s32 n = b->mUnk_0c;
         u8 e = c->mUnk_20;
         u8 f = c->mUnk_21;
-        Unk020dadacD *d = b->mUnk_10;
-        for (i = 0; i < n; i++, d++) {
+        for (i = 0; i < n; i++) {
+            Unk020dadacD *d = &b->mUnk_10[i];
             if ((d->mUnk_04 & 2) == 0) {
                 c->mUnk_20 = 0;
                 c->mUnk_21 = 0;

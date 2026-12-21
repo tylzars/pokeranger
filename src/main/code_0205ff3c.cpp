@@ -24,8 +24,18 @@ struct Unk0205ff3cA {
     s32 y;
 };
 
-// non-matching: frame, pool, regs, order: the asrs at +0x84: r5 vs r0; the negs at +0x88: r0 vs r1; the stores at +0xc8
-// and +0xd0 to sp+0 and sp+4 vs the store at +0xa8 to sp+0; 112 words differ (first +0x10)
+static inline void func_0205ff3c_inline(s16 s, s16 t) {
+    reg_G3_TEXCOORD = (u16) s | (u16) t << 16;
+}
+static inline void func_0205ff3c_inline2(s16 x, s16 y) {
+    reg_G3_VTX_XY = (u16) y << 16 | (u16) x;
+}
+static inline void func_0205ff3c_inline3(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) y << 16 | (u16) x;
+    reg_G3_VTX_16 = z;
+}
+// non-matching: frame, regs, order: sub sp #44 vs #52; y in r7 vs stored to sp+0 at +0x8c; the copy of a->mUnk_14
+// at sp+36 and sp+40 vs sp+44 and sp+48; 71 words differ (first +0x0)
 void func_0205ff3c(Unk0205f778B *a) {
     s32 k;
     s32 f;
@@ -33,26 +43,7 @@ void func_0205ff3c(Unk0205f778B *a) {
     u32 t2;
     s32 x;
     s32 y;
-    u32 c;
-    u32 c16;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
-    u32 v8;
-    u32 v9;
-    u32 v10;
-    u32 v11;
-    u32 v12;
-    u32 v13;
-    u32 v14;
-    u32 v15;
-    u32 v16;
-    u32 v17;
-    u32 v18;
+    s16 c;
     u32 n;
 
     if (a->mUnk_1c == 0) {
@@ -81,51 +72,39 @@ void func_0205ff3c(Unk0205f778B *a) {
         f = (x - 0x80) << 21 >> 16;
         y = -(y - 0x60) << 21 >> 16;
         reg_G3_BEGIN_VTXS = 1;
-        c = (u16) (k * 0x300 << 8 >> 16);
-        c16 = c << 16;
-        v1 = c | c16;
-        reg_G3_TEXCOORD = v1;
-        v2 = (u16) (s16) (f + 0x2d00);
-        v3 = (u16) (s16) (f - 0x2d00);
-        reg_G3_VTX_16 = v3 | (v2 << 16);
-        reg_G3_VTX_16 = 0;
-        reg_G3_TEXCOORD = c;
-        v4 = (u16) y << 16;
-        reg_G3_VTX_XY = v3 | v4;
-        reg_G3_TEXCOORD = 0;
-        v5 = (u16) f;
-        reg_G3_VTX_XY = v5 | v4;
-        reg_G3_TEXCOORD = c16;
-        v6 = (u16) (s16) (y + 0x2d00) << 16;
-        reg_G3_VTX_XY = v5 | v6;
-        reg_G3_TEXCOORD = c;
-        reg_G3_VTX_16 = v3 | v4;
-        reg_G3_VTX_16 = 0;
-        reg_G3_TEXCOORD = v1;
-        v7 = (u16) (s16) (y - 0x2d00) << 16;
-        reg_G3_VTX_XY = v3 | v7;
-        reg_G3_TEXCOORD = c16;
-        reg_G3_VTX_XY = v5 | v7;
-        reg_G3_TEXCOORD = 0;
-        reg_G3_VTX_XY = v5;
-        reg_G3_TEXCOORD = c16;
-        reg_G3_VTX_16 = v5 | v6;
-        reg_G3_VTX_16 = 0;
-        reg_G3_TEXCOORD = 0;
-        reg_G3_VTX_XY = v5;
-        reg_G3_TEXCOORD = c;
-        reg_G3_VTX_XY = v2 | v4;
-        reg_G3_TEXCOORD = v1;
-        reg_G3_VTX_XY = v2 | v6;
-        reg_G3_TEXCOORD = 0;
-        reg_G3_VTX_16 = v5;
-        reg_G3_VTX_16 = 0;
-        reg_G3_TEXCOORD = c16;
-        reg_G3_VTX_XY = v5 | v6;
-        reg_G3_TEXCOORD = v1;
-        reg_G3_VTX_XY = v2 | v7;
-        reg_G3_TEXCOORD = c;
-        reg_G3_VTX_XY = v2 | v4;
+        c = k * 0x300 >> 8;
+        func_0205ff3c_inline(c, c);
+        func_0205ff3c_inline3(f - 0x2d00, f + 0x2d00, 0);
+        func_0205ff3c_inline(c, 0);
+        func_0205ff3c_inline2(f - 0x2d00, y);
+        func_0205ff3c_inline(0, 0);
+        func_0205ff3c_inline2(f, y);
+        func_0205ff3c_inline(0, c);
+        func_0205ff3c_inline2(f, y + 0x2d00);
+        func_0205ff3c_inline(c, 0);
+        func_0205ff3c_inline3(f - 0x2d00, y, 0);
+        func_0205ff3c_inline(c, c);
+        func_0205ff3c_inline2(f - 0x2d00, y - 0x2d00);
+        func_0205ff3c_inline(0, c);
+        func_0205ff3c_inline2(f, y - 0x2d00);
+        func_0205ff3c_inline(0, 0);
+        func_0205ff3c_inline2(f, 0);
+        func_0205ff3c_inline(0, c);
+        func_0205ff3c_inline3(f, y + 0x2d00, 0);
+        func_0205ff3c_inline(0, 0);
+        func_0205ff3c_inline2(f, 0);
+        func_0205ff3c_inline(c, 0);
+        func_0205ff3c_inline2(f + 0x2d00, y);
+        func_0205ff3c_inline(c, c);
+        func_0205ff3c_inline2(f + 0x2d00, y + 0x2d00);
+        func_0205ff3c_inline(0, 0);
+        func_0205ff3c_inline3(f, 0, 0);
+        func_0205ff3c_inline(0, c);
+        func_0205ff3c_inline2(f, y + 0x2d00);
+        func_0205ff3c_inline(c, c);
+        func_0205ff3c_inline2(f + 0x2d00, y - 0x2d00);
+        func_0205ff3c_inline(c, 0);
+        func_0205ff3c_inline2(f + 0x2d00, y);
         reg_G3_END_VTXS = 0;
         return;
     }

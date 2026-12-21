@@ -5,23 +5,21 @@
 
 #pragma thumb off
 
+enum Unk0200d250A { Unk0200d250A_0 = 10000 };
+
 static inline s32 func_0200d250_inline(s32 a, s32 b, s32 c, s32 d) {
     s32 r;
     if (c == 0) {
         r = 0;
     } else if (c > 0) {
-        if (a > b) {
-            r = 0;
-        } else if (a < d && b + c > d) {
-            r = 1;
+        if (a <= b) {
+            r = a < d && b + c > d;
         } else {
             r = 0;
         }
     } else {
-        if (a < b) {
-            r = 0;
-        } else if (a > d && b + c < d) {
-            r = 1;
+        if (a >= b) {
+            r = a > d && b + c < d;
         } else {
             r = 0;
         }
@@ -29,9 +27,23 @@ static inline s32 func_0200d250_inline(s32 a, s32 b, s32 c, s32 d) {
     return r;
 }
 
-// non-matching: size, frame: each 0/1 result after a compare pair is movgt/movlt with a branch, a in r5 and the zero in
-// r7 vs a separate mov block per result, a in r4 and the zero in r5; product in r2 and the pool word in r0 vs r0 and
-// r2; 0x8ac bytes vs 0x8fc bytes, 242 words differ (first +0xc)
+static inline Vec3 func_0200d250_inline2(s32 o) {
+    s32 p;
+    if (o >= 0) {
+        p = data_020df688[(((o << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    } else {
+        p = -data_020df688[(((-o << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    }
+    Vec3 q;
+    q.x = -p;
+    q.y = 0;
+    if (o < 0) {
+        o = -o;
+    }
+    q.z = -data_020df688[(((o << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    return q;
+}
+
 void func_0200d250(UnkStruct_02007bc4 *a) {
     Unk02040018F u = func_020567c4(&a->mUnk_2f8, a->vfunc_130());
     s32 b = u.mUnk_00 - 128;
@@ -51,9 +63,10 @@ void func_0200d250(UnkStruct_02007bc4 *a) {
     } else if (b > 200) {
         d = 0;
     } else {
-        b = (b - 200) * 127;
-        d = b * 10000 / -1200000;
+        Unk0200d250A t = Unk0200d250A_0;
+        d = (b - 200) * 127 * t / -1200000;
     }
+    s32 o;
     s32 i;
     for (i = 0; i < 2; i++) {
         (&a->mUnk_508)[i].vfunc_8(d);
@@ -94,12 +107,13 @@ void func_0200d250(UnkStruct_02007bc4 *a) {
                     g = 1;
                 }
             } else if (k == 15) {
-                s32 m = a->mUnk_750;
-                if (m == 1 || m == 2) {
-                    if (func_0200d250_inline(h, j, l, 0xa000) != 0 || func_0200d250_inline(h, j, l, 0x18000) != 0) {
-                        g = 1;
-                        f = func_0200dc54(a, e);
-                    }
+                switch (*(s32 *) &a->mUnk_750) {
+                    case 1:
+                    case 2:
+                        if (func_0200d250_inline(h, j, l, 0xa000) != 0 || func_0200d250_inline(h, j, l, 0x18000) != 0) {
+                            g = 1;
+                            f = func_0200dc54(a, e);
+                        }
                 }
             } else if (k == 8) {
                 if (func_0200d250_inline(h, j, l, 0x8000) != 0 || func_0200d250_inline(h, j, l, 0x19000) != 0) {
@@ -128,29 +142,11 @@ void func_0200d250(UnkStruct_02007bc4 *a) {
         }
     } else if ((u32) (a->mUnk_5f0 - 3) <= 3) {
         if ((e & 0x3800) != 0) {
-            s32 o = a->vfunc_138();
-            s32 p;
-            if (o >= 0) {
-                p = data_020df688[(((o << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            } else {
-                p = -data_020df688[(((-o << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            }
-            Vec3 q;
-            q.x = -p;
-            q.y = 0;
-            if (o < 0) {
-                o = -o;
-            }
-            q.z = -data_020df688[(((o << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-            Vec3 r = q;
             Vec3 s;
-            s.x = r.x;
-            s.y = r.y;
-            s.z = r.z;
             Vec3 w;
-            w.x = a->mUnk_650.x;
-            w.y = a->mUnk_650.y;
-            w.z = a->mUnk_650.z;
+            o = a->vfunc_138();
+            s = func_0200d250_inline2(o);
+            w = a->mUnk_650;
             if (func_020b126c(&w) > 0) {
                 w.y = 0;
                 func_020b132c(&w);
@@ -171,11 +167,12 @@ void func_0200d250(UnkStruct_02007bc4 *a) {
         a->mUnk_54c = 0;
     }
     if (a->mUnk_750 == 4) {
+        Unk02003260I *n = &a->mUnk_528;
         if (a->mUnk_54c == 0) {
             a->mUnk_54c = 71;
             n->vfunc_2(a->mUnk_54c);
             a->mUnk_548 = 0;
-        } else if (n->vfunc_5() == 0) {
+        } else if (n->vfunc_5(a->mUnk_54c) == 0) {
             n->vfunc_2(a->mUnk_54c);
             a->mUnk_548 = 0;
         }

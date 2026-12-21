@@ -8,6 +8,8 @@ inline UnkStruct_0200103c::~UnkStruct_0200103c() {
     func_v8();
 }
 
-// non-matching: size: the D0 copy this definition emits is 0x48 bytes (ARM) where the function at its address is 0x2c
-// bytes (Thumb)
-UnkStruct_02000d88::~UnkStruct_02000d88() {}
+inline UnkStruct_02000d88::~UnkStruct_02000d88() {}
+
+static void func_02000d88_inline(UnkStruct_02000d88 *a) {
+    a->~UnkStruct_02000d88();
+}

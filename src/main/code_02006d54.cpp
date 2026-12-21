@@ -4,7 +4,11 @@
 
 #pragma thumb off
 
-Billboard::~Billboard() {
+inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
     func_020b6480((Unk02007558 *) &mUnk_3c);
+}
+
+static void func_02006d54_inline(Billboard *a) {
+    delete a;
 }

@@ -54,8 +54,6 @@ s32 UnkStruct_020b4d5c::func_v0() {
     return 1;
 }
 
-// non-matching: size: the second to fourth parameters in sl, r9, r8 vs r9, r8 and a stack slot at [sp, #0]; the stores
-// to 0x04000290 and 0x04000298 go through other registers and the constant 0 comes from r3 vs r1 / lr; 4 bytes smaller
 void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, Unk020b4a14 *h) {
     s64 i;
     s32 j;
@@ -78,9 +76,9 @@ void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32
         h->mUnk_00[15] = 0x1000;
     }
     i = FX_GetDivResult();
-    j = (s32) ((i * 0x2000 + 0x800) >> 12);
     reg_CP_DIV_NUMER = (u64) 0x1000 << 32;
     reg_CP_DIV_DENOM = (u32) (b - c);
+    j = (s32) ((i * 0x2000 + 0x800) >> 12);
     reg_G3_MTX_LOAD_4x4 = j;
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
@@ -90,9 +88,9 @@ void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32
     }
     reg_G3_MTX_LOAD_4x4 = 0;
     k = FX_GetDivResult();
-    l = (s32) ((k * 0x2000 + 0x800) >> 12);
     reg_CP_DIV_NUMER = (u64) 0x1000 << 32;
     reg_CP_DIV_DENOM = (u32) (f - g);
+    l = (s32) ((k * 0x2000 + 0x800) >> 12);
     reg_G3_MTX_LOAD_4x4 = l;
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
@@ -109,9 +107,12 @@ void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32
         h->mUnk_00[10] = n;
     }
     {
-        s32 o = (s32) (((s64) - (e + d) * i + 0x800) >> 12);
-        s32 p = (s32) (((s64) - (b + c) * k + 0x800) >> 12);
-        s32 q = (s32) (((s64) (g + f) * m + 0x800) >> 12);
+        s32 v1 = -(e + d);
+        s32 v2 = -(b + c);
+        s32 v3 = g + f;
+        s32 o = (s32) (((s64) v1 * i + 0x800) >> 12);
+        s32 p = (s32) (((s64) v2 * k + 0x800) >> 12);
+        s32 q = (s32) (((s64) v3 * m + 0x800) >> 12);
         if (h != 0) {
             h->mUnk_00[12] = o;
             h->mUnk_00[13] = p;

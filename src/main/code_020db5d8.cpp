@@ -1,7 +1,5 @@
 #include "main/code_020db5d8.h"
 
-#pragma optimize_for_size off
-
 static inline Unk020f44d8 __sinit_020db5d8_inline(u32 a, u32 b) {
     Unk020f44d8 r;
 
@@ -11,8 +9,6 @@ static inline Unk020f44d8 __sinit_020db5d8_inline(u32 a, u32 b) {
     return r;
 }
 
-// non-matching: frame, order: the push list lacks lr and ends with pop {r4, r5} and bx lr, not pop {r4, r5, pc}; the
-// frame is 160 bytes, not 156
 Unk020f44d8 data_020f44d8 = __sinit_020db5d8_inline(0x40000, 0xb5400);
 Unk020f44d8 data_020f44e4 = __sinit_020db5d8_inline(0x40000, 0xaf000);
 Unk020f44d8 data_020f44f0 = __sinit_020db5d8_inline(0x3c800, 0x7aa00);

@@ -201,13 +201,9 @@ u8 *func_020d4af8(s64 a, u8 *b, Unk020d4de0 c) {
     return p;
 }
 
-// non-matching: regs, order: r5, r6, r7, r8, r9 and sl hold different locals (the byte at +0x79 in r6 not r5, b in r8
-// not r7, constants 32 and 0 in r7 and sl not r8 and r9); the byte-swap loop and the stores after it use other
-// registers; same size
 u8 *func_020d4738(double a, u8 *b, Unk020d4de0 c) {
     s32 m;
     u8 i;
-    u8 j;
     u8 k;
     Unk020d4738 d;
     Unk020d4de0 e;
@@ -219,13 +215,12 @@ u8 *func_020d4738(double a, u8 *b, Unk020d4de0 c) {
     s32 n;
     s32 o;
     s32 r;
-    u8 v;
     u32 w;
 
     m = c.mUnk_12;
     i = c.mUnk_05;
     k = c.mUnk_03;
-    j = c.mUnk_01;
+    const u8 j = c.mUnk_01;
     if (m > 0x1fd) {
         return 0;
     }
@@ -281,14 +276,15 @@ u8 *func_020d4738(double a, u8 *b, Unk020d4de0 c) {
     e.mUnk_08 = 0;
     e.mUnk_12 = 1;
     e.mUnk_05 = 'd';
-    q = (u8 *) &a;
+    u8 *x = (u8 *) &a;
     for (n = 0; n < 4; n++) {
-        l = q[n];
-        q[n] = q[7 - n];
-        q[7 - n] = l;
+        l = x[n];
+        x[n] = x[7 - n];
+        x[7 - n] = l;
     }
-    w = (q[0] << 25) | (q[1] << 17);
-    p = func_020d4de0(((w >> 21) & 0x7ff) - 0x3ff, b, e);
+    w = (((u8 *) &a)[0] << 25) | (((u8 *) &a)[1] << 17);
+    w = (w >> 21) & 0x7ff;
+    p = func_020d4de0(w - 0x3ff, b, e);
     if (i == 'a') {
         *--p = 'p';
     } else {
@@ -296,23 +292,24 @@ u8 *func_020d4738(double a, u8 *b, Unk020d4de0 c) {
     }
     o = m;
     r = m * 4 + 11;
+    q = (u8 *) &a;
     if (m >= 1) {
         do {
-            if (r >= 64) {
-                t = '0';
-            } else {
+            if (r < 64) {
                 t = q[r >> 3] >> (7 - (r & 7));
                 if ((r & ~7) != ((r - 4) & ~7)) {
                     t = t | (q[(r >> 3) - 1] << 8) >> (7 - (r & 7));
                 }
-                v = t & 15;
-                if (v < 10) {
-                    t = v + '0';
+                t &= 15;
+                if (t < 10) {
+                    t += '0';
                 } else if (i == 'a') {
-                    t = v + 87;
+                    t += 'a' - 10;
                 } else {
-                    t = v + 55;
+                    t += 'A' - 10;
                 }
+            } else {
+                t = '0';
             }
             o--;
             *--p = t;
@@ -331,13 +328,9 @@ u8 *func_020d4738(double a, u8 *b, Unk020d4de0 c) {
     *--p = '0';
     if (f.mUnk_00 != 0) {
         *--p = '-';
-        return p;
-    }
-    if (j == 1) {
+    } else if (j == 1) {
         *--p = '+';
-        return p;
-    }
-    if (j == 2) {
+    } else if (j == 2) {
         *--p = ' ';
     }
     return p;

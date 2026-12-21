@@ -69,7 +69,8 @@ s32 func_020d6948(Unk020d5ef4 *out, s32 n) {
 
 void func_020d6944(void) {}
 
-// non-matching: size: 4 bytes larger, an extra bx lr after the final b; registers and order identical
+// non-matching: size: the final bx lr is part of this function vs the separate symbol func_020d6944 (no caller);
+// 4 bytes larger
 void func_020d68f8(Unk020d5ef4 *out, s32 n) {
     u8 *q;
     u8 *p;

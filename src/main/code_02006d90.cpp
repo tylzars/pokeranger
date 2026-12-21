@@ -8,9 +8,4 @@ Vec3 *Billboard::vfunc_08() {
     return (Vec3 *) &mUnk_4c;
 }
 
-// non-matching: size: the delete-call destructor copy emitted by this definition is Thumb and 0x2c bytes where the ARM
-// copy at its address is 0x3c bytes; the Thumb copy without the call matches
-Billboard::~Billboard() {
-    func_020b6480(&mUnk_8c);
-    func_020b6480((Unk02007558 *) &mUnk_3c);
-}
+#pragma thumb off
