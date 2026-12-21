@@ -409,9 +409,9 @@ void func_020afdf0(UnkStruct_020b0264 *a) {
     }
 }
 
-void func_020afddc(UnkStruct_020b0264 *a, UnkStruct_B *b) {
+void UnkStruct_020b0264::func_v2(UnkStruct_02064f60 *b) {
     if (b->mUnk_04 == 1) {
-        func_020afb60(a, b->mUnk_34);
+        func_020afb60(this, (UnkStruct_02007bc4 *) b->mUnk_34);
     }
 }
 
@@ -670,4 +670,16 @@ void func_020af688(Unk020af558A *a) {
         c -= 10;
     }
     a->mUnk_b8 = a->mUnk_b8 + 1;
+}
+
+// non-matching: size: the sub and the bx at +0x0: 4 words vs 7 words; the receiver offset in the pool: 0x10 bytes vs
+// 0x1c bytes
+s32 func_020b07b0(void *a) {
+    return func_020afdcc((UnkStruct_020b0264 *) ((u8 *) a - 0x344));
+}
+
+// non-matching: size: the sub and the bx at +0x0: 4 words vs 7 words; the receiver offset in the pool: 0x10 bytes vs
+// 0x1c bytes
+void func_020b07cc(void *a) {
+    func_020afd14((UnkStruct_020b0264 *) ((u8 *) a - 0x344));
 }

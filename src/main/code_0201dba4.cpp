@@ -101,12 +101,12 @@ UnkStruct_0201ee4c::~UnkStruct_0201ee4c() {
 inline UnkStruct_020e5454::UnkStruct_020e5454() {
     mUnk_04 = -0x10000;
     func_02020474(this);
-    *(void **) ((u8 *) this + 8) = data_020e6094;
 }
+
+inline UnkStruct_0201f628::~UnkStruct_0201f628() {}
 
 UnkStruct_0201ea2c::UnkStruct_0201ea2c() {
     u8 *q;
-    *(void **) ((u8 *) this + 8) = data_020e59f4;
     mUnk_00064 = NULL;
     mUnk_00068 = 0;
     mUnk_0006c = 0;
@@ -141,7 +141,6 @@ UnkStruct_0201ea2c::UnkStruct_0201ea2c() {
 }
 
 UnkStruct_0201ea2c::~UnkStruct_0201ea2c() {
-    *(void **) ((u8 *) this + 8) = data_020e59f4;
     if (mUnk_00064 != NULL) {
         delete mUnk_00064;
     }
@@ -171,7 +170,6 @@ UnkStruct_0201ea2c::~UnkStruct_0201ea2c() {
     func_0201d02c((Unk0201cf54 *) ((u8 *) this + 0x1030));
     func_0201ce50((Unk0201c9c4 *) ((u8 *) this + 0x170));
     func_0201d4e4((Unk0201d38c *) ((u8 *) this + 0x70));
-    *(void **) ((u8 *) this + 8) = data_020e6094;
 }
 
 // non-matching: size, frame: the six calls on this + 0x1360 and this + 0x6dd8 reuse the sums held in r4 and r6 (push
@@ -953,3 +951,5 @@ s32 UnkStruct_0201ea2c::func_v41(s32 a) {
     }
     return 0;
 }
+
+#pragma thumb off

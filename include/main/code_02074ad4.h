@@ -17,6 +17,7 @@
 #include "main/code_0208e160.h"
 #include "main/code_0208e818.h"
 #include "main/code_0202ba08.h"
+#include "main/code_0208cca4.h"
 
 class UnkStruct_02074ad4;
 
@@ -180,7 +181,6 @@ extern s32 data_020eaa10[];
 
 int func_02020278(void *a);
 int func_0202025c(void *a);
-void func_0208cca4(void *a, int b, int c, int d, int e);
 void func_0208cc78(UnkStruct_02074ad4 *a, int b);
 void func_020b20cc(void *a);
 void func_020b20b0(void *a);

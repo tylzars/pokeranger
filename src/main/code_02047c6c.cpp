@@ -41,6 +41,8 @@
 
 #pragma thumb off
 
+inline UnkStruct_0205399c::~UnkStruct_0205399c() {}
+
 static inline u32 func_020486f4_inline(FSFile *f, s32 n) {
     return func_020b4554(f) * n;
 }

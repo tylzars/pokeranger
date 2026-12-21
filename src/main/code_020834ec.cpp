@@ -522,3 +522,5 @@ void UnkStruct_02085060::func_020845f4() {
 }
 
 #pragma thumb off
+
+#pragma thumb on

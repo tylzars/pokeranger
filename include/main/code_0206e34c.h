@@ -4,6 +4,7 @@
 #include "main/code_020655e0.h"
 #include "main/code_0206549c.h"
 #include "main/code_020b20b0.h"
+#include "main/code_02066774.h"
 
 extern u8 data_020e8494[];
 
@@ -25,7 +26,11 @@ struct Unk0206e45c {
     /* 48 */ s32 mUnk_48;
 };
 
-Unk020655e0B *func_0206e34c(Unk020655e0B *a);
+class UnkStruct_0206e34c : public UnkStruct_02066b4c {
+public:
+    virtual ~UnkStruct_0206e34c();
+};
+
 void func_0206e3f8(Unk020655e0B *a, Unk020655e0B **b);
 void func_0206e430(Unk020655e0B *a, Unk020655e0B **b);
 Unk0206e45c *func_0206e45c(Unk020655e0B *a);

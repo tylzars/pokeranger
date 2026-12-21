@@ -1,0 +1,34 @@
+#include "main/code_0208e3bc.h"
+#include "main/code_0208e160.h"
+#include "main/code_0207dae0.h"
+#include "main/code_0208f8c8.h"
+#include "main/code_02003260.h"
+
+#pragma thumb on
+
+Unk0207e554D *func_0208e404(Unk0207e554D *a) {
+    a->mUnk_00 = data_020e88e4;
+    Unk0208f8c8A *p = a->mUnk_84;
+    if (p != 0) {
+        if (p != 0) {
+            p->vfunc_04();
+        }
+        a->mUnk_84 = 0;
+    }
+    ((Unk0208e19cA *) ((u8 *) a + 4))->Unk0208e19cA::~Unk0208e19cA();
+    return a;
+}
+
+Unk0207e554D *func_0208e3bc(Unk0207e554D *a) {
+    a->mUnk_00 = data_020e88e4;
+    Unk0208f8c8A *p = a->mUnk_84;
+    if (p != 0) {
+        if (p != 0) {
+            p->vfunc_04();
+        }
+        a->mUnk_84 = 0;
+    }
+    ((Unk0208e19cA *) ((u8 *) a + 4))->Unk0208e19cA::~Unk0208e19cA();
+    func_020b20cc(a);
+    return a;
+}

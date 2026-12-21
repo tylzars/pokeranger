@@ -26,6 +26,8 @@
 
 #pragma thumb off
 
+inline UnkStruct_0205399c::~UnkStruct_0205399c() {}
+
 UnkStruct_020519cc::~UnkStruct_020519cc() {
     if (mUnk_1a38 != 0) {
         func_020b20b0(mUnk_1a38);

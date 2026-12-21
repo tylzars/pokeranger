@@ -41,6 +41,17 @@ void func_0208fec8(Unk0208fc40 *a, Unk0208fc40 *b);
 void func_0208ff78(Unk0208fc40 *a, u8 b, s32 c, s32 d, s32 e, s32 f, u32 g);
 void func_0208ccec(Unk0208ccecB *a);
 
+struct Unk0208cca4A {
+    /* 00 */ u8 pad_00[0x32];
+    /* 32 */ u8 mUnk_32;
+    /* 33 */ u8 mUnk_33;
+    /* 34 */ u8 pad_34[0x4];
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ s32 mUnk_3c;
+};
+
+void func_0208cca4(void *a, int b, int c, int d, int e);
+
 class UnkStruct_0208d038 {
 public:
     UnkStruct_0208d038();

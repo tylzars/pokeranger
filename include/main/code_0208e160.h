@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020295fc.h"
 
-struct Unk020295fc;
 struct Unk0207e554D;
 class Unk0208fc40;
 class UnkStruct_0208e818;
@@ -10,6 +10,21 @@ class UnkStruct_0208e818;
 extern void *data_020eb848[];
 extern void *data_020e8fec[];
 extern void *data_020e9040[];
+
+class Unk0208e19cB : public Unk020295fc {
+public:
+    ~Unk0208e19cB();
+    virtual void vfunc_00();
+};
+
+class Unk0208e19cA : public Unk0208e19cB {
+public:
+    ~Unk0208e19cA();
+    virtual void vfunc_00();
+};
+
+inline Unk0208e19cB::~Unk0208e19cB() {}
+inline Unk0208e19cA::~Unk0208e19cA() {}
 
 void func_0208e160(Unk0208fc40 *a, s32 b);
 Unk0208fc40 *func_0208e19c(Unk0208fc40 *a);

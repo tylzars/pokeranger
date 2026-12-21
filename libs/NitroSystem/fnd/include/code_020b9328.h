@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "code_020ba6f4.h"
+#include "code_020b7f44.h"
+#include "code_020b8dd8.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -33,7 +35,7 @@ extern u8 *data_020f11a0[];
 
 s32 func_020b9328(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020b9328B *d, Unk020ba6f4B *e);
 s32 func_020b95a4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020b9328B *d, Unk020ba6f4B *e);
-s32 func_020b9650(Unk020b9328B *a, Unk020ba6f4 *b);
+s32 func_020b9650(Unk020b9328B *a, Unk020ba6f4 *b, Unk020ba6f4B *c);
 void func_020b9694(Unk020b9328B *a);
 void func_020b96c8(Unk020b9328B *a);
 void func_020b96f0(Unk020b9328 *a);
@@ -48,12 +50,6 @@ void func_020b9e7c(u32 *a, u32 *b, s32 c, u32 *d);
 s32 func_020b9f68(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4B *c);
 void func_020ba0c4(void *a, void *b, void *c, Unk020ba6f4 *d, void *e);
 s32 func_020ba120(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4B *d);
-
-void func_020b7f60(void *a);
-void *func_020b7fa8(s32 a);
-void func_020b8dd8(void *a, void *b, void *c, Unk020ba6f4 *d, void *e);
-u32 func_020b916c(u32 a, u32 b, u32 c);
-s32 func_020b92ac(Unk020ba6f4 *a, Unk020b9328B *b, s32 c, Unk020ba6f4B *d);
 
 #ifdef __cplusplus
 }

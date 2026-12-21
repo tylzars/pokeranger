@@ -240,9 +240,7 @@ Unk020ba6f4 *func_020bbb74(u8 *a, s32 b, Unk020ba6f4 *c) {
     return c;
 }
 
-// non-matching: regs: the sub at +0x2c: r3 vs ip; the lsr at +0x38: r2 vs r3; the rsb at +0x40: r1 vs r2; the ldr at
-// +0x4c: r2 vs r3
-void func_020bbaf8(Unk020ba6f4 *a, u8 *b) {
+s32 func_020bbaf8(Unk020ba6f4 *a, u8 *b) {
     s32 c;
     s32 d;
     c = (func_020bc094(a) + 7) / 8;
@@ -253,6 +251,7 @@ void func_020bbaf8(Unk020ba6f4 *a, u8 *b) {
             b++;
         } while (d-- > 0);
     }
+    return c;
 }
 
 s32 func_020bbaa4(Unk020ba6f4 *a, Unk020ba6f4 *b) {

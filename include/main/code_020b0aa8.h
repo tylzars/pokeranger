@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020b7f44.h"
 
 struct Unk020b0aa8A {
     /* 00 */ u8 *mUnk_00;
@@ -16,9 +17,6 @@ struct Unk020b0aa8B {
 };
 
 extern u8 data_020df4b8[];
-
-void func_020b7f44(void *(*a)(u32), void (*b)(void *));
-s32 func_020b7ff0(u8 *a, s32 b, u8 *c, u8 *d);
 
 s32 func_020b0aa8(u8 *a, s32 b, u8 *c);
 void func_020b0af4(void *a);

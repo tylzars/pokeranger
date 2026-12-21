@@ -7,7 +7,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-// non-matching: size, frame: sub sp, sp, #164 vs sub sp, sp, #172; 0x894 vs 0x874; 293 words differ (first +0x94)
+// non-matching: size, frame: sub sp, sp, #164 vs sub sp, sp, #172; 0x894 vs 0x87c; 292 words differ (first +0x94)
 void func_020d9978(Unk020da588D *a, Unk020da588B *b, u8 *c) {
     u8 h;
     u8 *p;

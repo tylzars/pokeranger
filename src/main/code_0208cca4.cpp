@@ -1,4 +1,5 @@
 #include "main/code_0208cca4.h"
+#include "main/code_020201f0.h"
 #include "main/code_0208d6bc.h"
 #include "main/code_02074ad4.h"
 #include "main/code_0200140c.h"
@@ -397,4 +398,20 @@ s32 UnkStruct_0208da60::func_v5(u32 b, u32 c) {
         mUnk_1b = 0;
     }
     return -1;
+}
+
+void func_0208cca4(void *a, int b, int c, int d, int e) {
+    Unk0208cca4A *p = (Unk0208cca4A *) a;
+    p->mUnk_32 = b;
+    p->mUnk_33 = c;
+    p->mUnk_38 = e;
+    p->mUnk_3c = d;
+    if (p->mUnk_38 == 0) {
+        if (p->mUnk_32 != 0) {
+            func_02020214(a, d);
+        }
+        if (p->mUnk_33 != 0) {
+            func_020201f0(a, d);
+        }
+    }
 }

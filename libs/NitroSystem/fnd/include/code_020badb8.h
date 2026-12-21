@@ -27,7 +27,7 @@ u32 func_020bb7b8(u32 *a, u32 *b, s32 c, u32 d);
 s32 func_020bb998(Unk020ba6f4 *a, s32 b);
 s32 func_020bba08(Unk020ba6f4 *a, s32 b);
 s32 func_020bbaa4(Unk020ba6f4 *a, Unk020ba6f4 *b);
-void func_020bbaf8(Unk020ba6f4 *a, u8 *b);
+s32 func_020bbaf8(Unk020ba6f4 *a, u8 *b);
 Unk020ba6f4 *func_020bbb74(u8 *a, s32 b, Unk020ba6f4 *c);
 s32 func_020bbc88(Unk020ba6f4 *a, u32 b);
 void func_020bbcf8(Unk020ba6f4 *a);

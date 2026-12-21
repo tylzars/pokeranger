@@ -2,6 +2,7 @@
 #include "main/code_020b85d4.h"
 #include "main/code_020ba154.h"
 #include "code_020badb8.h"
+#include "code_020b916c.h"
 
 s32 func_020ba120(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4B *d) {
     return func_020ba154(0, a, b, c, d);
@@ -433,7 +434,7 @@ void func_020b9694(Unk020b9328B *a) {
     }
 }
 
-s32 func_020b9650(Unk020b9328B *a, Unk020ba6f4 *b) {
+s32 func_020b9650(Unk020b9328B *a, Unk020ba6f4 *b, Unk020ba6f4B *c) {
     func_020bbd30(&a->mUnk_00, b);
     func_020bbc88(&a->mUnk_14, 0);
     a->mUnk_28 = func_020bc094(b);

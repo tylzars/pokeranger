@@ -5,6 +5,7 @@
 #include "main/code_02029640.h"
 #include "main/code_02095c48.h"
 #include "main/code_0202ac88.h"
+#include "main/code_0201f5e0.h"
 
 struct Unk0201e754;
 struct Unk02003260A;
@@ -246,7 +247,7 @@ public:
     virtual s32 func_v1();
 };
 
-class UnkStruct_0201ea2c : public UnkStruct_020e5454 {
+class UnkStruct_0201ea2c : public UnkStruct_020e5454, public UnkStruct_0201f628 {
 public:
     UnkStruct_0201ea2c();
     virtual s32 func_v0(s32 a, s32 b);
@@ -370,7 +371,7 @@ public:
     s32 func_0201e834(s32 a);
     s32 func_0201e868(s32 a, s32 b);
 
-    /* 00008 */ u8 pad_00008[0x5c];
+    /* 0000c */ u8 pad_0000c[0x58];
     /* 00064 */ UnkStruct_0201f360 *mUnk_00064;
     /* 00068 */ UnkStruct_0201e8d0B *mUnk_00068;
     /* 0006c */ UnkStruct_0201e8d0B *mUnk_0006c;
