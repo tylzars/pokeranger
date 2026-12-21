@@ -15,6 +15,21 @@
 #include "main/code_020654c4.h"
 #include "main/code_02065610.h"
 #include "main/code_020b1218.h"
+#include "main/code_0202dc08.h"
+#include "main/code_0202dee8.h"
+#include "main/code_020346f0.h"
+#include "main/code_0206549c.h"
+#include "main/code_0202e1d0.h"
+#include "main/code_0202decc.h"
+#include "main/code_0202dea0.h"
+#include "main/code_0202de84.h"
+#include "main/code_0202de68.h"
+#include "main/code_0202de3c.h"
+#include "main/code_0202cb30.h"
+#include "main/code_0202de20.h"
+#include "main/code_0202de04.h"
+#include "main/code_0202dbec.h"
+#include "main/code_0202d20c.h"
 
 #pragma thumb on
 
@@ -136,4 +151,140 @@ void func_0202df28(UnkStruct_020346f0 *a, Unk020655e0 *b, UnkStruct_020346f0 *c)
             func_0203fd6c(a, 3);
         }
     }
+}
+
+#pragma thumb off
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #1152 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x480
+void func_0202df18(UnkStruct_020346f0 *a) {
+    func_0202de14((UnkStruct_020346f0 *) ((u8 *) a - 0x480));
+}
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #1152 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x480
+void func_0202df08(UnkStruct_020346f0 *a) {
+    func_0202de30((UnkStruct_020346f0 *) ((u8 *) a - 0x480));
+}
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #836 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x344
+void func_0202def8(UnkStruct_020346f0 *a) {
+    func_0202de30((UnkStruct_020346f0 *) ((u8 *) a - 0x344));
+}
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #836 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x344
+void func_0202dee8(UnkStruct_020346f0 *a) {
+    func_0202de14((UnkStruct_020346f0 *) ((u8 *) a - 0x344));
+}
+
+#pragma thumb off
+
+void func_0202dedc(UnkStruct_020346f0 *a) {
+    func_0202e1d0(a);
+}
+
+#pragma thumb off
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #836 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x344
+void func_0202decc(UnkStruct_020346f0 *a) {
+    func_0202dedc((UnkStruct_020346f0 *) ((u8 *) a - 0x344));
+}
+
+#pragma thumb off
+
+int func_0202dec0(UnkStruct_020346f0 *a, s32 b, s32 c) {
+    return func_0202e2e4(a, b, c);
+}
+
+#pragma thumb off
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #836 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x344
+int func_0202deb0(UnkStruct_020346f0 *a, s32 b, s32 c) {
+    return func_0202dec0((UnkStruct_020346f0 *) ((u8 *) a - 0x344), b, c);
+}
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #696 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x2b8
+void func_0202dea0(UnkStruct_020346f0 *a) {
+    func_0202de30((UnkStruct_020346f0 *) ((u8 *) a - 0x2b8));
+}
+
+#pragma thumb off
+
+void func_0202de94(UnkStruct_020346f0 *a, Unk0202e094B *b) {
+    func_0202e094(a, b);
+}
+
+#pragma thumb off
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #696 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x2b8
+void func_0202de84(UnkStruct_020346f0 *a, Unk0202e094B *b) {
+    func_0202de94((UnkStruct_020346f0 *) ((u8 *) a - 0x2b8), b);
+}
+
+#pragma thumb off
+
+void func_0202de78(UnkStruct_020346f0 *a) {
+    func_0202c630();
+}
+
+#pragma thumb off
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #696 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x2b8
+void func_0202de68(UnkStruct_020346f0 *a) {
+    func_0202de78((UnkStruct_020346f0 *) ((u8 *) a - 0x2b8));
+}
+
+#pragma thumb off
+
+void func_0202de5c(UnkStruct_020346f0 *a) {
+    func_0202c628();
+}
+
+#pragma thumb off
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #696 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x2b8
+void func_0202de4c(UnkStruct_020346f0 *a) {
+    func_0202de5c((UnkStruct_020346f0 *) ((u8 *) a - 0x2b8));
+}
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #696 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x2b8
+void func_0202de3c(UnkStruct_020346f0 *a) {
+    func_0202de14((UnkStruct_020346f0 *) ((u8 *) a - 0x2b8));
+}
+
+#pragma thumb off
+
+void func_0202de30(UnkStruct_020346f0 *a) {
+    func_0202d120(a);
+}
+
+#pragma thumb off
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #8 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x8
+void func_0202de20(UnkStruct_020346f0 *a) {
+    func_0202de30((UnkStruct_020346f0 *) ((u8 *) a - 0x8));
+}
+
+#pragma thumb off
+
+void func_0202de14(UnkStruct_020346f0 *a) {
+    func_0202d034(a);
+}
+
+#pragma thumb off
+
+// non-matching: order: the sub at +0x4: sub r0, r0, #8 vs add r0, r0, ip; the bx at +0x8: bx ip vs b; the literal at
+// +0xc: the callee address vs -0x8
+void func_0202de04(UnkStruct_020346f0 *a) {
+    func_0202de14((UnkStruct_020346f0 *) ((u8 *) a - 0x8));
 }

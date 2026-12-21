@@ -26,6 +26,7 @@
 #include "main/code_020346f0.h"
 #include "fixed_vector_math_4.h"
 #include "code_020c1b28.h"
+#include "main/code_0201233c.h"
 
 struct Unk0200f410 {
     /* 0x00 */ u8 pad_00[0x4];
@@ -37,7 +38,6 @@ extern Unk0200f410 data_020dc748[];
 extern u8 data_020dc784[];
 
 // Declared here until the code that defines them is added.
-void func_02012c44(UnkStruct_02007bc4 *a);
 
 void func_0200f410(UnkStruct_02007bc4 *a);
 void func_0200f4cc(UnkStruct_02007bc4 *a);

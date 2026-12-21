@@ -50,3 +50,4 @@ void func_02012c44(UnkStruct_02007bc4 *a);
 Unk02003260A *func_02012c6c(Unk02003260A *a);
 Unk02003260A *func_02012db0(Unk02003260A *a);
 void func_02012c50(UnkStruct_02007bc4 *a);
+s32 func_02013f80(UnkStruct_02007bc4 *a);

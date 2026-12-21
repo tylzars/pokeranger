@@ -29,7 +29,6 @@ void func_02013edc(UnkStruct_02007bc4 *a);
 s32 func_02013ef0(UnkStruct_02007bc4 *a);
 s32 func_02013f54(UnkStruct_02007bc4 *a, s32 b);
 s32 func_02013f6c(UnkStruct_02007bc4 *a);
-s32 func_02013f80(UnkStruct_02007bc4 *a);
 s32 func_02013fdc(UnkStruct_02007bc4 *a);
 s32 func_02014038(UnkStruct_02007bc4 *a);
 void func_02014094(UnkStruct_02007bc4 *a, s32 b);
