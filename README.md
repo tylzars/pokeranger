@@ -20,10 +20,10 @@ The section below is recorded from a build (`python3 tools/configure.py`):
 
 | Measure | Progress |
 |---|---|
-| Matched code | 61.35% (715,830 / 1,166,864 bytes) |
+| Matched code | 65.76% (767,272 / 1,166,864 bytes) |
 | Linked code (complete units) | 4.50% (52,508 bytes) |
-| Overall accuracy (fuzzy) | 86.98% |
-| Matched functions | 6,288 / 7,297 |
+| Overall accuracy (fuzzy) | 95.61% |
+| Matched functions | 6,537 / 7,297 |
 | Matched data | 0.00% (0 / 150,376 bytes) |
 | Linked data (complete units) | 0.00% (0 bytes) |
 
