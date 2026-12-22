@@ -15,16 +15,16 @@
 struct Unk020aef18D {
     Unk020aef18D() {}
 
-    /* 00 */ Unk020a9b4cB **mUnk_00;
+    /* 00 */ Com **mUnk_00;
 };
 
 struct Unk020aef18G {
     /* 00 */ s8 mUnk_00;
 };
 
-class ComWait : public Unk020a9b4cB {
+class ComWait : public Com {
 public:
-    ComWait(s32 a, s32 b) : Unk020a9b4cB(a), mUnk_08(b) {}
+    ComWait(s32 a, s32 b) : Com(a), mUnk_08(b) {}
     virtual s32 func_v0(u32 a, Vec3 *b);
     static void *operator new(unsigned long a) {
         return ::operator new(a);
@@ -33,9 +33,9 @@ public:
     /* 08 */ s32 mUnk_08;
 };
 
-class ComDebug : public Unk020a9b4cB {
+class ComDebug : public Com {
 public:
-    ComDebug(s32 a, u32 *b) : Unk020a9b4cB(a), mUnk_08(b) {}
+    ComDebug(s32 a, u32 *b) : Com(a), mUnk_08(b) {}
     virtual s32 func_v0(u32 a, Vec3 *b);
     static void *operator new(unsigned long a) {
         return ::operator new(a);
@@ -137,10 +137,10 @@ void func_020aef80(Unk020aef18B *a, s32 b);
 void func_020af0d0(Unk020aef18B *a);
 s32 func_020af1f8(s32 a, s32 b, s32 c);
 Unk020a9b4cA *func_020af21c(Unk020a9b4cA *a);
-void func_020af244(Unk020a9b4cA *a, Unk020a9b4cB **b, Unk020a9b4cG c);
+void func_020af244(Unk020a9b4cA *a, Com **b, Unk020a9b4cG c);
 void func_020af26c(Unk020a9b4cA *a, u32 b);
 Unk020a9b4cA *func_020af304(Unk020a9b4cA *a);
-void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c);
+void func_020af32c(Unk020a9b4cA *a, u32 b, Com **c);
 u32 func_020af418(Unk020a9b4cA *a, u32 b);
 void func_020af48c(Unk020a9b4cA *a, u32 b, Unk020a9b4cG c);
 void func_020af4c8();

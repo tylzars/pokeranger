@@ -6,7 +6,7 @@
 #pragma thumb on
 
 void func_020ab8ac(void *param_1, Unk020a9b4cA *b) {
-    Unk020a9b4cB *a[68];
+    Com *a[68];
     a[0] = new ComWait(60, 2);
     func_020ac358(b, &a[0]);
     a[1] = new ComDebug(0, data_020ef350);

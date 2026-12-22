@@ -93,11 +93,11 @@ void func_020af558(Unk020af558A *a) {
 }
 
 void func_020af51c(Unk020a9b4cA *a, u32 b, Unk020a9b4cG c) {
-    Unk020a9b4cB **d;
+    Com **d;
     if (b > 0x3fffffff) {
         func_020af4c8();
     }
-    d = (Unk020a9b4cB **) ::operator new(b * 4);
+    d = (Com **) ::operator new(b * 4);
     if (d == 0) {
         func_020d35ac(data_020ef56c, data_020ef530);
         func_020d2c84();
@@ -130,11 +130,11 @@ void func_020af4c8() {
 }
 
 void func_020af48c(Unk020a9b4cA *a, u32 b, Unk020a9b4cG c) {
-    Unk020a9b4cB **d;
+    Com **d;
     if (b > 0x3fffffff) {
         func_020af4c8();
     }
-    d = (Unk020a9b4cB **) ::operator new(b * 4);
+    d = (Com **) ::operator new(b * 4);
     if (d == 0) {
         func_020d35ac(data_020ef56c, data_020ef530);
         func_020d2c84();
@@ -170,13 +170,13 @@ struct Unk020aef18F {
     u32 g;
 };
 
-void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c) {
+void func_020af32c(Unk020a9b4cA *a, u32 b, Com **c) {
     Unk020aef18F z;
     u32 h;
     u32 j;
-    Unk020a9b4cB **k;
-    Unk020a9b4cB **l;
-    Unk020a9b4cB **d;
+    Com **k;
+    Com **l;
+    Com **d;
     u32 i;
     z.e.mUnk_00 = 0;
     z.e.mUnk_04 = 0;
@@ -209,7 +209,7 @@ void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c) {
         *q = n;
     }
     {
-        Unk020a9b4cB **n = a->mUnk_00;
+        Com **n = a->mUnk_00;
         a->mUnk_00 = z.e.mUnk_00;
         z.e.mUnk_00 = n;
     }
@@ -235,8 +235,8 @@ Unk020a9b4cA *func_020af304(Unk020a9b4cA *a) {
 
 void func_020af26c(Unk020a9b4cA *a, u32 b) {
     Unk020a9b4cA c;
-    Unk020a9b4cB **d;
-    Unk020a9b4cB **e;
+    Com **d;
+    Com **e;
     u32 f;
     c.mUnk_00 = 0;
     c.mUnk_04 = 0;
@@ -257,7 +257,7 @@ void func_020af26c(Unk020a9b4cA *a, u32 b) {
         *q = h;
     }
     {
-        Unk020a9b4cB **h = a->mUnk_00;
+        Com **h = a->mUnk_00;
         a->mUnk_00 = c.mUnk_00;
         c.mUnk_00 = h;
     }
@@ -269,7 +269,7 @@ void func_020af26c(Unk020a9b4cA *a, u32 b) {
     func_020af304(&c);
 }
 
-void func_020af244(Unk020a9b4cA *a, Unk020a9b4cB **b, Unk020a9b4cG c) {
+void func_020af244(Unk020a9b4cA *a, Com **b, Unk020a9b4cG c) {
     u8 e;
     __clear(&e, 1);
     func_020af418(a, 1);
@@ -310,8 +310,8 @@ DemoPen::~DemoPen() {}
 
 void func_020af0d0(Unk020aef18B *a) {
     Unk020aef18D *p;
-    Unk020a9b4cB **v1;
-    Unk020a9b4cB **e;
+    Com **v1;
+    Com **e;
     UnkStruct_020f1878 *q;
     s32 c;
     s32 d;

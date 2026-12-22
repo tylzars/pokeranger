@@ -303,8 +303,8 @@ void func_ov008_020fc5d8(Unk020a9b4cA *a, u32 b) {
     Unk020fc4f4F e;
     u32 h;
     u32 j;
-    Unk020a9b4cB **k;
-    Unk020a9b4cB **l;
+    Com **k;
+    Com **l;
     e.mUnk_00 = 0;
     e.mUnk_04 = 0;
     e.mUnk_08 = 0;
@@ -332,7 +332,7 @@ void func_ov008_020fc5d8(Unk020a9b4cA *a, u32 b) {
         *p = n;
     }
     {
-        Unk020a9b4cB **n = a->mUnk_00;
+        Com **n = a->mUnk_00;
         a->mUnk_00 = e.mUnk_00;
         e.mUnk_00 = n;
     }

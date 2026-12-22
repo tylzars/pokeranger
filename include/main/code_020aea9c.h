@@ -3,9 +3,9 @@
 #include "types.h"
 #include "main/code_020aef18.h"
 
-class ComLinear : public Unk020a9b4cB {
+class ComLinear : public Com {
 public:
-    ComLinear(s32 a, s32 b, s32 c, s32 d) : Unk020a9b4cB(a), mUnk_08(b), mUnk_14(c), mUnk_18(d) {}
+    ComLinear(s32 a, s32 b, s32 c, s32 d) : Com(a), mUnk_08(b), mUnk_14(c), mUnk_18(d) {}
     virtual s32 func_v0(u32 a, Vec3 *b);
     static void *operator new(unsigned long a) {
         return ::operator new(a);

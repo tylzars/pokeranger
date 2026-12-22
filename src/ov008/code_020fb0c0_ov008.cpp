@@ -371,7 +371,7 @@ ModeStaffroll::ModeStaffroll() {
         if (q != 0) {
             q = func_ov008_020fbf0c(q, i);
         }
-        mUnk_48.mUnk_00[i] = (Unk020a9b4cB *) q;
+        mUnk_48.mUnk_00[i] = (Com *) q;
     }
     VBlankIntrWait();
     GX_DispOn();

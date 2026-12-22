@@ -4,7 +4,7 @@
 #include "main/code_020a9b4c.h"
 #include "main/code_020aef18.h"
 
-class ComArc : public Unk020a9b4cB {
+class ComArc : public Com {
 public:
     ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
     virtual s32 func_v0(u32 a, Vec3 *b);
@@ -22,9 +22,9 @@ public:
     /* 24 */ s32 mUnk_24;
 };
 
-void func_020ac358(Unk020a9b4cA *a, Unk020a9b4cB **b);
+void func_020ac358(Unk020a9b4cA *a, Com **b);
 
-inline void func_020ac358_inline2(Unk020a9b4cA *a, Unk020a9b4cB **b, Unk020a9b4cG c) {
+inline void func_020ac358_inline2(Unk020a9b4cA *a, Com **b, Unk020a9b4cG c) {
     if (a->mUnk_04 < a->mUnk_08) {
         a->mUnk_04++;
         a->mUnk_00[a->mUnk_04 - 1] = *b;
@@ -33,6 +33,6 @@ inline void func_020ac358_inline2(Unk020a9b4cA *a, Unk020a9b4cB **b, Unk020a9b4c
     }
 }
 
-inline void func_020ac358_inline(Unk020a9b4cA *a, Unk020a9b4cB **b) {
+inline void func_020ac358_inline(Unk020a9b4cA *a, Com **b) {
     func_020ac358_inline2(a, b, Unk020a9b4cG());
 }

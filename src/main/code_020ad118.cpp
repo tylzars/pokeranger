@@ -9,7 +9,7 @@
 #pragma thumb on
 
 inline ComArc::ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
-    : Unk020a9b4cB(a), mUnk_08(b), mUnk_0c(c), mUnk_10(d), mUnk_14(e), mUnk_20(f), mUnk_24(g) {}
+    : Com(a), mUnk_08(b), mUnk_0c(c), mUnk_10(d), mUnk_14(e), mUnk_20(f), mUnk_24(g) {}
 
 void func_020ad118(void *param_1, Unk020a9b4cA *b) {
     Unk020ad118A s;

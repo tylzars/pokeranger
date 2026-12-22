@@ -8,10 +8,10 @@
 #pragma thumb on
 
 inline ComArc::ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
-    : Unk020a9b4cB(a), mUnk_08(b), mUnk_0c(c), mUnk_10(d), mUnk_14(e), mUnk_20(f), mUnk_24(g) {}
+    : Com(a), mUnk_08(b), mUnk_0c(c), mUnk_10(d), mUnk_14(e), mUnk_20(f), mUnk_24(g) {}
 
 void func_020ac3ac(void *param_1, Unk020a9b4cA *b) {
-    Unk020a9b4cB *a[31];
+    Com *a[31];
     a[0] = new ComWait(60, 2);
     func_020ac358_inline(b, &a[0]);
     a[1] = new ComDebug(0, data_020ef3a4);

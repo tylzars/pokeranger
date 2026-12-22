@@ -78,8 +78,8 @@ Unk020aef18D func_020aed14(Unk020a9b4cA *a) {
 }
 
 Unk020aef18G func_020aecec(Unk020aef18D a, Unk020aef18D b, Unk020aef18G c) {
-    Unk020a9b4cB **d;
-    Unk020a9b4cB **e;
+    Com **d;
+    Com **e;
     e = b.mUnk_00;
     d = a.mUnk_00;
     for (; d != e; d++) {
