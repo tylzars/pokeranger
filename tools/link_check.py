@@ -10,7 +10,10 @@ For each unit it compares the compiled object with the original layout:
 
   link_check.py [--all] [unit-substring ...]
 
-Prints one line per unit: READY, ORDER (with the out-of-order functions) or DATA (sections without a range).
+  - calls through an lcf alias (`alias NAME BASE 0`) to code of the other mode: the alias is a bare address in the
+    linker command file, so the link writes BL where the ROM has BLX: MODE, with each `alias -> base`.
+
+Prints one line per unit: READY, ORDER (with the out-of-order functions), DATA (sections without a range) or MODE.
 Run `ninja report` first so the objects exist.
 """
 import argparse
@@ -61,6 +64,63 @@ def load_symbols(module: str) -> dict[str, int]:
     return out
 
 
+_MODES: dict = {}
+_ALIASES: dict = {}
+
+
+def modes() -> dict[str, str]:
+    """{name: 'arm' or 'thumb'} of every function and label row, every module."""
+    if not _MODES:
+        for p in [CFG / "symbols.txt"] + sorted(CFG.glob("*/symbols.txt")) + sorted(CFG.glob("overlays/*/symbols.txt")):
+            if not p.exists():
+                continue
+            for m in re.finditer(r"^(\S+) kind:(?:function|label)\((arm|thumb)", p.read_text(), re.M):
+                _MODES.setdefault(m.group(1), m.group(2))
+    return _MODES
+
+
+def aliases() -> dict[str, str]:
+    """{name: base} of the `alias NAME BASE 0` lines of lcf_edits.txt: names the linker command file defines."""
+    if not _ALIASES:
+        p = CFG / "lcf_edits.txt"
+        for line in p.read_text().splitlines() if p.exists() else ():
+            w = line.split()
+            if len(w) == 4 and w[0] == "alias" and int(w[3], 0) == 0:
+                _ALIASES[w[1]] = w[2]
+    return _ALIASES
+
+
+# call relocations and the mode of the code they sit in
+CALLER_MODE = {10: "thumb", 1: "arm", 28: "arm", 29: "arm"}   # R_ARM_THM_CALL; R_ARM_PC24, R_ARM_CALL, R_ARM_JUMP24
+
+
+def mode_calls(elf) -> list[str]:
+    """Calls of the object through an lcf alias whose target is in the other mode. The alias is a bare address in the
+    linker command file: the linker cannot tell the target's mode and writes BL where the ROM has BLX (or the other
+    way round). Each one costs a ROM build to find; the unit links once the caller names the target itself or the
+    target's object defines the name."""
+    from elftools.elf.relocation import RelocationSection
+    al, out = aliases(), []
+    if not al:
+        return out
+    md = modes()
+    symtab = elf.get_section_by_name(".symtab")
+    for sec in elf.iter_sections():
+        if not isinstance(sec, RelocationSection) or not elf.get_section(sec["sh_info"]).name.startswith(".text"):
+            continue
+        for r in sec.iter_relocations():
+            caller = CALLER_MODE.get(r["r_info_type"])
+            name = symtab.get_symbol(r["r_info_sym"]).name
+            if caller is None or name not in al:
+                continue
+            base, seen = al[name], {name}
+            while base in al and base not in seen:   # an alias of an alias
+                seen.add(base); base = al[base]
+            if md.get(base) and md[base] != caller and f"{name} -> {base}" not in out:
+                out.append(f"{name} -> {base}")
+    return out
+
+
 def check(module: str, unit: dict, syms: dict[str, int]):
     obj = BUILD / Path(unit["file"]).with_suffix(".o")
     if not obj.exists():
@@ -92,8 +152,17 @@ def check(module: str, unit: dict, syms: dict[str, int]):
                 continue  # demoted inline statics (singletons, guards): main's original copy wins
             else:
                 extra[sec.name] = extra.get(sec.name, 0) + sec["sh_size"]
+        crossed = mode_calls(elf)
     addrs = [(syms.get(n), n) for n in order]
     unknown = [n for a, n in addrs if a is None]
+    # a base-object copy (C2, D2) whose complete-object twin (C1, D1) symbols.txt has: the linker drops it when nothing
+    # calls it, and keeps it (the module grows) when a derived class does; the ROM compare of the link decides
+    twins = [n for n in unknown if re.search(r"[CD]2(?=E)", n)
+             and re.sub(r"([CD])2(?=E)", lambda m: m.group(1) + "1", n, count=1) in syms]
+    if twins:
+        problems.append("base copies symbols.txt does not name, left to the link (dropped when unused): " + ", ".join(twins[:5]))
+        unknown = [n for n in unknown if n not in twins]
+        addrs = [(a, n) for a, n in addrs if n not in twins]
     if unknown:
         problems.append("unknown symbols: " + ", ".join(unknown[:5]))
     lo, hi = unit["ranges"].get(".text", (0, 0))
@@ -110,6 +179,10 @@ def check(module: str, unit: dict, syms: dict[str, int]):
     if missing:
         kind = kind or "DATA"
         problems.append("no range for " + ", ".join(f"{k} ({v:#x} bytes)" for k, v in sorted(missing.items())))
+    if crossed:
+        kind = kind or "MODE"
+        problems.append("calls through an lcf alias to code of the other mode (the link writes BL for BLX): "
+                        + ", ".join(crossed[:6]) + (f" (+{len(crossed) - 6})" if len(crossed) > 6 else ""))
     if (unknown or foreign) and kind is None:
         kind = "UNKNOWN" if unknown else "FOREIGN"
     return kind or "READY", problems
