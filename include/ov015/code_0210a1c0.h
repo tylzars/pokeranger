@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-s32 func_ov015_0210a1c0(u8 *p);
+s32 IsPacketCrcOk(u8 *packet);
 
-struct Unk0210a1e0;
-void func_ov015_0210a1e0(Unk0210a1e0 *param_1);
+struct WirelessPacketView;
+void UnscrambleWirelessPacket(WirelessPacketView *packet);
 
-struct Unk0210a210;
+struct WirelessPacket;
 
-u32 func_ov015_0210a2f0(u32 a, u32 b, u32 *c);
+u32 XorWithRandom(u32 seed, u32 size, u32 *data);

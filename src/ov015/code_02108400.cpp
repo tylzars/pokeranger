@@ -18,246 +18,246 @@
 #include "code_020d1da8.h"
 #include "ov013/code_020fa3a0_ov013.h"
 
-static void (*data_ov015_0210a824)(const char *, ...);
-static Unk0210a820 *data_ov015_0210a820;
+static void (*gBeaconDebugPrint)(const char *, ...);
+static BeaconDownload *gBeaconDownload;
 
-static const char *data_ov015_0210a774[10] = {"mywh_SYSSTATE_STOP",         "mywh_SYSSTATE_IDLE",
-                                              "mywh_SYSSTATE_SCANNING",     "mywh_SYSSTATE_BUSY",
-                                              "mywh_SYSSTATE_CONNECTED",    "mywh_SYSSTATE_DATASHARING",
-                                              "mywh_SYSSTATE_KEYSHARING",   "mywh_SYSSTATE_MEASURECHANNEL",
-                                              "mywh_SYSSTATE_CONNECT_FAIL", "mywh_SYSSTATE_ERROR"};
+static const char *gBeaconStateNames[10] = {"mywh_SYSSTATE_STOP",         "mywh_SYSSTATE_IDLE",
+                                            "mywh_SYSSTATE_SCANNING",     "mywh_SYSSTATE_BUSY",
+                                            "mywh_SYSSTATE_CONNECTED",    "mywh_SYSSTATE_DATASHARING",
+                                            "mywh_SYSSTATE_KEYSHARING",   "mywh_SYSSTATE_MEASURECHANNEL",
+                                            "mywh_SYSSTATE_CONNECT_FAIL", "mywh_SYSSTATE_ERROR"};
 
-void func_ov015_0210a1ac() {
-    func_ov015_0210a61c(4);
-    func_ov015_02109420();
+void AbortWireless() {
+    SetWirelessState(WIRELESS_STATE_ERROR);
+    ResetWireless();
 }
 
-Unk0210a19c func_ov015_0210a19c(void *param_1) {
-    Unk0210a19c a;
-    a.mUnk_00 = func_ov015_0210a458(param_1);
-    return a;
+MacTail GetMacTail(void *address) {
+    MacTail tail;
+    tail.mBytes = ReadMacTail(address);
+    return tail;
 }
 
-Unk0210a188 func_ov015_0210a188(void *param_1) {
-    Unk0210a188 a;
-    a.mUnk_00 = func_ov015_0210a438(param_1);
-    return a;
+MacHead GetMacHead(void *address) {
+    MacHead head;
+    head.mBytes = ReadMacHead(address);
+    return head;
 }
 
-BOOL func_ov015_0210a160() {
-    if (func_ov015_0210a60c() == 12) {
-        u8 *a = func_ov015_0210a638();
-        if (*(u32 *) (a + 0x1c) == 0) {
-            func_ov015_02109420();
-            *(u32 *) (a + 0x1c) = 1;
+BOOL ResetIfEndRequested() {
+    if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
+        u8 *control = GetWirelessControl();
+        if (*(u32 *) (control + 0x1c) == 0) {
+            ResetWireless();
+            *(u32 *) (control + 0x1c) = 1;
         }
         return TRUE;
     }
     return FALSE;
 }
 
-void func_ov015_0210a134(s32 param_1) {
-    Unk0210a514 *a = func_ov015_0210a514();
+void ClearChildConnection(s32 aid) {
+    ChildTable *table = GetChildTable();
     for (s32 i = 0; i < 8; i++) {
-        if (a->mUnk_00[i].mUnk_00 != 0 && param_1 == a->mUnk_00[i].mUnk_06) {
-            a->mUnk_00[i].mUnk_08 = 0;
-            a->mUnk_00[i].mUnk_0a = 0;
+        if (table->mChildren[i].mMacTail != 0 && aid == table->mChildren[i].mAid) {
+            table->mChildren[i].mIsReady = 0;
+            table->mChildren[i].mIsConnected = 0;
         }
     }
 }
 
-u32 func_ov015_0210a0c8() {
-    Unk0210a514 *a = func_ov015_0210a514();
-    u16 b = a->mUnk_62;
-    if (b & 1) {
-        a->mUnk_62 &= ~1;
+u32 TakeMeasureChannel() {
+    ChildTable *table = GetChildTable();
+    u16 channels = table->mChannelsToMeasure;
+    if (channels & 1) {
+        table->mChannelsToMeasure &= ~1;
         return 1;
     }
-    if (b & 0x40) {
-        a->mUnk_62 &= ~0x40;
+    if (channels & 0x40) {
+        table->mChannelsToMeasure &= ~0x40;
         return 7;
     }
-    if (b & 0x1000) {
-        a->mUnk_62 &= ~0x1000;
+    if (channels & 0x1000) {
+        table->mChannelsToMeasure &= ~0x1000;
         return 13;
     }
     return 0;
 }
 
-BOOL func_ov015_0210a084() {
-    Unk0210a514 *a = func_ov015_0210a514();
-    a->mUnk_60 = 1;
-    a->mUnk_62 = WM_GetAllowedChannel();
-    if (a->mUnk_62 == 0 || a->mUnk_62 == 0x8000) {
+BOOL InitChannelMeasure() {
+    ChildTable *table = GetChildTable();
+    table->mParentState = 1;
+    table->mChannelsToMeasure = WM_GetAllowedChannel();
+    if (table->mChannelsToMeasure == 0 || table->mChannelsToMeasure == 0x8000) {
         return FALSE;
     }
-    a->mUnk_61 = 102;
-    a->mUnk_64 = 0;
+    table->mBestBusyRatio = 102;
+    table->mBestChannel = 0;
     return TRUE;
 }
 
-void func_ov015_0210a06c() {
-    ParentParameter *a = func_ov015_0210a640();
-    a->mBeaconPeriod = WM_GetDispersionBeaconPeriod();
-    a->mTgid = WM_GetNextTgid();
+void SetBeaconPeriodAndTgid() {
+    ParentParameter *parameter = GetParentParameter();
+    parameter->mBeaconPeriod = WM_GetDispersionBeaconPeriod();
+    parameter->mTgid = WM_GetNextTgid();
 }
 
-void func_ov015_0210a040() {
-    Unk0210a5c4 *a = func_ov015_0210a5c4();
-    a->mUnk_00 = func_ov015_0210a574();
-    a->mUnk_04 = func_ov015_0210a640()->mChannel;
-    a->mUnk_06 = WM_GetDispersionScanPeriod();
-    a->mUnk_08 = 0xff;
-    a->mUnk_09 = 0xff;
-    a->mUnk_0a = 0xff;
-    a->mUnk_0b = 0xff;
-    a->mUnk_0c = 0xff;
-    a->mUnk_0d = 0xff;
+void InitScanParameter() {
+    WirelessScanParameter *scan = GetScanParameter();
+    scan->mScanBuffer = GetBeaconBuffer();
+    scan->mChannel = GetParentParameter()->mChannel;
+    scan->mScanPeriod = WM_GetDispersionScanPeriod();
+    scan->mBssid0 = 0xff;
+    scan->mBssid1 = 0xff;
+    scan->mBssid2 = 0xff;
+    scan->mBssid3 = 0xff;
+    scan->mBssid4 = 0xff;
+    scan->mBssid5 = 0xff;
 }
 
-void func_ov015_0210a000() {
-    Unk0210a5c4 *a = func_ov015_0210a5c4();
-    u16 b = WM_GetAllowedChannel();
-    if (b != 0) {
+void SetNextScanChannel() {
+    WirelessScanParameter *scan = GetScanParameter();
+    u16 allowed = WM_GetAllowedChannel();
+    if (allowed != 0) {
         for (s32 i = 0; i < 16; i++) {
-            s32 c = (a->mUnk_04 + i) % 16;
-            if (b & (1 << c)) {
-                a->mUnk_04 = c + 1;
+            s32 channel = (scan->mChannel + i) % 16;
+            if (allowed & (1 << channel)) {
+                scan->mChannel = channel + 1;
                 break;
             }
         }
     }
 }
 
-void func_ov015_02109fe4(WirelessMessage *param_1) {
-    func_ov015_0210a660(param_1->mState);
-    if (param_1->mResultCode == 8) {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a1ac();
+void ReceiveWirelessIndication(WirelessMessage *message) {
+    NopWirelessState(message->mState);
+    if (message->mResultCode == 8) {
+        NopWirelessError(message->mResultCode);
+        AbortWireless();
     }
 }
 
-void func_ov015_02109fcc(WirelessMessage *param_1) {
-    func_ov015_0210a660(param_1->mReplyState);
-    if (param_1->mResultCode != 0) {
-        func_ov015_0210a664(param_1->mResultCode);
+void ReceiveSendDataReply(WirelessMessage *message) {
+    NopWirelessState(message->mReplyState);
+    if (message->mResultCode != 0) {
+        NopWirelessError(message->mResultCode);
     }
 }
 
-void func_ov015_02109f88(WirelessMessage *param_1) {
-    if (param_1->mResultCode == 0) {
-        func_ov015_0210a61c(2);
-        if (func_ov015_0210a60c() == 12) {
-            func_ov015_02109638();
-            func_ov015_0210a61c(2);
-        } else if (!func_ov015_02109468()) {
-            func_ov015_02109638();
-            func_ov015_0210a61c(2);
+void ReceiveEnableReply(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        SetWirelessState(WIRELESS_STATE_ENABLED);
+        if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
+            DisableWireless();
+            SetWirelessState(WIRELESS_STATE_ENABLED);
+        } else if (!PowerOnWireless()) {
+            DisableWireless();
+            SetWirelessState(WIRELESS_STATE_ENABLED);
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_02109638();
+        NopWirelessError(message->mResultCode);
+        DisableWireless();
     }
 }
 
-void func_ov015_02109f48(WirelessMessage *param_1) {
-    if (param_1->mResultCode == 0) {
-        if (func_ov015_0210a60c() == 12) {
+void ReceiveDisableReply(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
             WM_Finish();
-            func_ov015_0210a61c(12);
-            func_ov015_0210a534(1);
+            SetWirelessState(WIRELESS_STATE_FINISHED);
+            SetWirelessFinished(1);
         } else {
-            func_ov015_0210a61c(1);
+            SetWirelessState(WIRELESS_STATE_DISABLED);
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a61c(4);
+        NopWirelessError(message->mResultCode);
+        SetWirelessState(WIRELESS_STATE_ERROR);
         func_020c80ec();
     }
 }
 
-void func_ov015_02109edc(WirelessMessage *param_1) {
-    if (param_1->mResultCode == 0) {
-        Unk0210a514 *a = func_ov015_0210a514();
-        u16 b = param_1->mUnk_0a;
-        if (a->mUnk_61 > b) {
-            a->mUnk_61 = b;
-            a->mUnk_64 = param_1->mReplyState;
+void ReceiveMeasureReply(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        ChildTable *table = GetChildTable();
+        u16 busyRatio = message->mUnk_0a;
+        if (table->mBestBusyRatio > busyRatio) {
+            table->mBestBusyRatio = busyRatio;
+            table->mBestChannel = message->mReplyState;
         }
-        u32 c = func_ov015_0210a0c8();
-        if (c) {
-            if (!func_ov015_02109608(c)) {
-                func_ov015_0210a1ac();
+        u32 channel = TakeMeasureChannel();
+        if (channel) {
+            if (!MeasureWirelessChannel(channel)) {
+                AbortWireless();
             }
-        } else if (a->mUnk_61 < 0x66) {
-            func_ov015_0210a06c();
-            if (!func_ov015_021095c8()) {
-                func_ov015_0210a1ac();
+        } else if (table->mBestBusyRatio < 0x66) {
+            SetBeaconPeriodAndTgid();
+            if (!SetWirelessParentParameter()) {
+                AbortWireless();
             }
         } else {
-            func_ov015_0210a1ac();
+            AbortWireless();
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a1ac();
+        NopWirelessError(message->mResultCode);
+        AbortWireless();
     }
 }
 
-void func_ov015_02109eb0(WirelessMessage *param_1) {
-    if (param_1->mResultCode == 0) {
-        if (!func_ov015_0210a160() && !func_ov015_021095a8()) {
-            func_ov015_0210a1ac();
+void ReceiveSetParentReply(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        if (!ResetIfEndRequested() && !StartWirelessParentMode()) {
+            AbortWireless();
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a1ac();
+        NopWirelessError(message->mResultCode);
+        AbortWireless();
     }
 }
 
-void func_ov015_02109d98(WirelessMessage *param_1) {
-    func_ov015_0210a660(param_1->mReplyState);
-    if (param_1->mResultCode == 0) {
-        Unk0210a514 *a = func_ov015_0210a514();
-        func_ov015_0210a61c(8);
-        if (func_ov015_0210a160()) {
+void ReceiveParentModeReply(WirelessMessage *message) {
+    NopWirelessState(message->mReplyState);
+    if (message->mResultCode == 0) {
+        ChildTable *table = GetChildTable();
+        SetWirelessState(WIRELESS_STATE_PARENT_OPEN);
+        if (ResetIfEndRequested()) {
             return;
         }
-        if (a->mUnk_60 == 1) {
-            a->mUnk_60 = 2;
+        if (table->mParentState == 1) {
+            table->mParentState = 2;
         }
-        switch (param_1->mReplyState) {
+        switch (message->mReplyState) {
             case 0:
-                if (!func_ov015_02109488()) {
-                    func_ov015_0210a1ac();
+                if (!StartWirelessMp()) {
+                    AbortWireless();
                 } else {
-                    func_ov015_0210a568(0);
+                    SetOwnAid(0);
                 }
                 break;
             case 2:
                 break;
             case 7:
-                func_ov015_0210a64c(func_ov015_0210a514());
-                if (a->mUnk_60 == 2) {
-                    Unk0210a210B *b = (Unk0210a210B *) param_1->mPeerBytes;
-                    if (b[0].mUnk_00_0 == func_ov015_0210a4bc() && b[0].mUnk_00_8 <= func_ov015_0210a4a8() &&
-                        b[1].mUnk_00_16 == func_ov015_0210a498()) {
-                        Unk0210a514 *c = func_ov015_0210a514();
-                        Unk0210a19c d = func_ov015_0210a19c(&param_1->mUnk_0a);
-                        Unk0210a188B e;
-                        e.mUnk_00 = func_ov015_0210a188(&param_1->mUnk_0a).mUnk_00;
-                        e.mUnk_02 = e.mUnk_00;
+                NopChildTable(GetChildTable());
+                if (table->mParentState == 2) {
+                    Unk0210a210B *tags = (Unk0210a210B *) message->mPeerBytes;
+                    if (tags[0].mProtocolId == GetLinkTagProtocolId() && tags[0].mVersion <= GetLinkTagVersion() &&
+                        tags[1].mSeedOrMatchId == GetGameTagMatchId()) {
+                        ChildTable *children = GetChildTable();
+                        MacTail tail = GetMacTail(&message->mUnk_0a);
+                        MacHeadPair heads;
+                        heads.mHead = GetMacHead(&message->mUnk_0a).mBytes;
+                        heads.mHeadCopy = heads.mHead;
                         for (s32 i = 0; i < 8; i++) {
-                            Unk0210a514B *g = &c->mUnk_00[i];
-                            if (g->mUnk_00 == d.mUnk_00) {
-                                g->mUnk_06 = param_1->mLength;
-                                g->mUnk_0a = 1;
+                            WirelessChild *child = &children->mChildren[i];
+                            if (child->mMacTail == tail.mBytes) {
+                                child->mAid = message->mLength;
+                                child->mIsConnected = 1;
                                 break;
                             }
-                            if (g->mUnk_00 == 0) {
-                                g->mUnk_00 = d.mUnk_00;
-                                g->mUnk_04 = e.mUnk_02;
-                                g->mUnk_06 = param_1->mLength;
-                                g->mUnk_0a = 1;
+                            if (child->mMacTail == 0) {
+                                child->mMacTail = tail.mBytes;
+                                child->mMacHead = heads.mHeadCopy;
+                                child->mAid = message->mLength;
+                                child->mIsConnected = 1;
                                 break;
                             }
                         }
@@ -265,79 +265,79 @@ void func_ov015_02109d98(WirelessMessage *param_1) {
                 }
                 break;
             case 9:
-                func_ov015_0210a134(param_1->mLength);
+                ClearChildConnection(message->mLength);
                 break;
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a1ac();
+        NopWirelessError(message->mResultCode);
+        AbortWireless();
     }
 }
 
-BOOL func_ov015_02109cf4(WirelessMessage *param_1, Unk0210a574 *param_2) {
-    Unk0210a51c *a = func_ov015_0210a51c();
-    Unk0210a19c c = func_ov015_0210a19c(&param_2->mUnk_04);
-    Unk0210a188 e = func_ov015_0210a188(&param_2->mUnk_04);
+BOOL AddFoundParent(WirelessMessage *message, ScannedBeacon *beacon) {
+    ParentTable *table = GetParentTable();
+    MacTail tail = GetMacTail(&beacon->mBssid);
+    MacHead head = GetMacHead(&beacon->mBssid);
     for (s32 i = 0; i < 8; i++) {
-        Unk0210a51cB *f = &a->mUnk_00[i];
-        Unk0210a51cD *g = &f->mUnk_34;
-        if (f->mUnk_00 == c.mUnk_00 && g->mUnk_00 == e.mUnk_00) {
+        FoundParent *parent = &table->mParents[i];
+        FoundParentExtra *extra = &parent->mExtra;
+        if (parent->mMacTail == tail.mBytes && extra->mMacHead == head.mBytes) {
             return TRUE;
         }
-        if (a->mUnk_00[i].mUnk_00 == 0) {
-            a->mUnk_00[i].mUnk_00 = c.mUnk_00;
-            a->mUnk_00[i].mUnk_04 = param_2->mUnk_58;
-            a->mUnk_00[i].mUnk_1c = param_2->mUnk_70;
-            a->mUnk_00[i].mUnk_34.mUnk_00 = e.mUnk_00;
-            a->mUnk_00[i].mUnk_34.mUnk_02 = param_1->mAid;
+        if (table->mParents[i].mMacTail == 0) {
+            table->mParents[i].mMacTail = tail.mBytes;
+            table->mParents[i].mFirstWords = beacon->mFirstWords;
+            table->mParents[i].mSecondWords = beacon->mSecondWords;
+            table->mParents[i].mExtra.mMacHead = head.mBytes;
+            table->mParents[i].mExtra.mLinkLevel = message->mAid;
             return TRUE;
         }
     }
     return FALSE;
 }
 
-void func_ov015_02109cdc() {
-    func_ov015_0210a000();
-    if (!func_ov015_02109580()) {
-        func_ov015_0210a1ac();
+void ContinueParentScan() {
+    SetNextScanChannel();
+    if (!StartParentScan()) {
+        AbortWireless();
     }
 }
 
-BOOL func_ov015_02109bf0(WirelessMessage *param_1) {
-    Unk0210a574 *a = func_ov015_0210a574();
-    Unk0210a51c *b = func_ov015_0210a51c();
-    if (func_ov015_0210a160()) {
+BOOL CheckFoundBeacon(WirelessMessage *message) {
+    ScannedBeacon *beacon = GetBeaconBuffer();
+    ParentTable *table = GetParentTable();
+    if (ResetIfEndRequested()) {
         return TRUE;
     }
-    BOOL c = FALSE;
+    BOOL hasParent = FALSE;
     for (s32 i = 0; i < 8; i++) {
-        if (b->mUnk_00[i].mUnk_00 != 0) {
-            c = TRUE;
+        if (table->mParents[i].mMacTail != 0) {
+            hasParent = TRUE;
             break;
         }
     }
-    if (c && b->mUnk_1c0 == 0) {
-        if (!func_ov015_02109560()) {
-            func_ov015_0210a1ac();
+    if (hasParent && table->mScanTimer == 0) {
+        if (!StopParentScan()) {
+            AbortWireless();
         }
         return TRUE;
     }
-    DC_InvalidateRange(a, 0xc0);
-    func_ov015_0210a650(func_ov015_0210a51c());
-    if (param_1->mGameInfoLength >= 8 && a->mUnk_44 == func_ov015_0210a4cc()) {
-        Unk0210a210B *d = a->mUnk_50;
-        if (d[0].mUnk_00_0 == func_ov015_0210a4bc() && d[0].mUnk_00_8 <= func_ov015_0210a4a8() &&
-            d[1].mUnk_00_16 == func_ov015_0210a498()) {
-            if (func_ov015_02109cf4(param_1, a)) {
-                u8 *e = &func_ov015_0210a51c()->mUnk_1c2;
-                *e = *e + 1;
-                if (*e > 28 && !func_ov015_02109560()) {
-                    func_ov015_0210a1ac();
+    DC_InvalidateRange(beacon, 0xc0);
+    NopParentTable(GetParentTable());
+    if (message->mGameInfoLength >= 8 && beacon->mGgid == GetWirelessGgid()) {
+        Unk0210a210B *tags = beacon->mBeaconTags;
+        if (tags[0].mProtocolId == GetLinkTagProtocolId() && tags[0].mVersion <= GetLinkTagVersion() &&
+            tags[1].mSeedOrMatchId == GetGameTagMatchId()) {
+            if (AddFoundParent(message, beacon)) {
+                u8 *count = &GetParentTable()->mFoundBeaconCount;
+                *count = *count + 1;
+                if (*count > 28 && !StopParentScan()) {
+                    AbortWireless();
                     return TRUE;
                 }
             } else {
-                if (!func_ov015_02109560()) {
-                    func_ov015_0210a1ac();
+                if (!StopParentScan()) {
+                    AbortWireless();
                 }
                 return TRUE;
             }
@@ -346,181 +346,184 @@ BOOL func_ov015_02109bf0(WirelessMessage *param_1) {
     return FALSE;
 }
 
-void func_ov015_02109b78(WirelessMessage *param_1) {
-    func_ov015_0210a660(param_1->mReplyState);
-    if (param_1->mResultCode == 0) {
-        func_ov015_0210a654(func_ov015_0210a574());
-        func_ov015_0210a61c(6);
-        if (func_ov015_0210a160()) {
+void ReceiveScanReply(WirelessMessage *message) {
+    NopWirelessState(message->mReplyState);
+    if (message->mResultCode == 0) {
+        InvalidateBeaconBuffer(GetBeaconBuffer());
+        SetWirelessState(WIRELESS_STATE_SCANNING);
+        if (ResetIfEndRequested()) {
             return;
         }
-        if (func_ov015_0210a5f0() == 1) {
-            func_ov015_0210a51c()->mUnk_1c3_4 = 1;
+        if (GetWirelessRole() == WIRELESS_ROLE_CHILD) {
+            GetParentTable()->mSearchState = PARENT_SEARCH_SCANNING;
         }
-        switch (param_1->mReplyState) {
+        switch (message->mReplyState) {
             case 5:
-                if (func_ov015_02109bf0(param_1)) {
+                if (CheckFoundBeacon(message)) {
                     return;
                 }
             case 4:
-                func_ov015_02109cdc();
+                ContinueParentScan();
                 break;
             default:
-                func_ov015_0210a664(param_1->mResultCode);
-                func_ov015_0210a1ac();
+                NopWirelessError(message->mResultCode);
+                AbortWireless();
                 break;
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a1ac();
+        NopWirelessError(message->mResultCode);
+        AbortWireless();
     }
 }
 
-void func_ov015_02109b20(WirelessMessage *param_1) {
-    if (param_1->mResultCode == 0) {
-        func_ov015_0210a61c(7);
-        if (!func_ov015_0210a160() && func_ov015_0210a5f0() == 1 && func_ov015_0210a51c()->mUnk_1c3_4 == 2) {
-            if (!func_ov015_0210952c()) {
-                func_ov015_0210a1ac();
+void ReceiveScanEndReply(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        SetWirelessState(WIRELESS_STATE_SCAN_ENDED);
+        if (!ResetIfEndRequested() && GetWirelessRole() == WIRELESS_ROLE_CHILD &&
+            GetParentTable()->mSearchState == PARENT_SEARCH_CONNECT) {
+            if (!ConnectToParent()) {
+                AbortWireless();
             } else {
-                func_ov015_0210a61c(3);
+                SetWirelessState(WIRELESS_STATE_BUSY);
             }
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a1ac();
+        NopWirelessError(message->mResultCode);
+        AbortWireless();
     }
 }
 
-void func_ov015_02109a98(WirelessMessage *param_1) {
-    func_ov015_0210a660(param_1->mReplyState);
-    if (param_1->mResultCode == 0) {
-        func_ov015_0210a61c(9);
-        if (!func_ov015_0210a160()) {
-            switch (param_1->mReplyState) {
+void ReceiveConnectReply(WirelessMessage *message) {
+    NopWirelessState(message->mReplyState);
+    if (message->mResultCode == 0) {
+        SetWirelessState(WIRELESS_STATE_CHILD_JOINED);
+        if (!ResetIfEndRequested()) {
+            switch (message->mReplyState) {
                 case 6:
                 case 8:
                     break;
                 case 7:
-                    func_ov015_0210a568(param_1->mUnk_0a);
-                    func_ov015_0210a54c(1);
-                    func_ov015_0210a540(0);
-                    if (!func_ov015_02109488()) {
-                        func_ov015_0210a1ac();
+                    SetOwnAid(message->mUnk_0a);
+                    SetConnectedFlag(1);
+                    SetDisconnectedFlag(0);
+                    if (!StartWirelessMp()) {
+                        AbortWireless();
                     }
                     break;
                 case 9:
-                    if (func_ov015_0210a558()) {
-                        func_ov015_0210a540(1);
+                    if (GetConnectedFlag()) {
+                        SetDisconnectedFlag(1);
                     }
-                    func_ov015_0210a54c(0);
+                    SetConnectedFlag(0);
                     break;
                 default:
-                    func_ov015_0210a664(param_1->mResultCode);
-                    func_ov015_0210a1ac();
+                    NopWirelessError(message->mResultCode);
+                    AbortWireless();
                     break;
             }
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a1ac();
+        NopWirelessError(message->mResultCode);
+        AbortWireless();
     }
 }
 
-void func_ov015_02109a40() {
-    u8 a = func_ov015_0210a5f0();
-    if (a != 1) {
-        if (a == 2) {
-            if (func_ov015_0210a084() && func_ov015_02109608(func_ov015_0210a0c8())) {
-                func_ov015_0210a514()->mUnk_60 = 1;
-                func_ov015_0210a61c(3);
+void StartWirelessRole() {
+    u8 role = GetWirelessRole();
+    if (role != WIRELESS_ROLE_CHILD) {
+        if (role == WIRELESS_ROLE_PARENT) {
+            if (InitChannelMeasure() && MeasureWirelessChannel(TakeMeasureChannel())) {
+                GetChildTable()->mParentState = 1;
+                SetWirelessState(WIRELESS_STATE_BUSY);
             } else {
-                func_ov015_0210a1ac();
+                AbortWireless();
             }
         }
     } else {
-        func_ov015_0210a040();
-        if (!func_ov015_02109580()) {
-            func_ov015_0210a1ac();
+        InitScanParameter();
+        if (!StartParentScan()) {
+            AbortWireless();
         } else {
-            func_ov015_0210a61c(3);
+            SetWirelessState(WIRELESS_STATE_BUSY);
         }
     }
 }
 
-void func_ov015_02109a04(WirelessMessage *param_1) {
-    if (param_1->mResultCode == 0) {
-        u16 a = param_1->mUnk_0a;
+void ReceiveDisconnectReply(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        u16 aidBits = message->mUnk_0a;
         for (s32 i = 1; i < 16; i++) {
-            if (a & (1 << i)) {
-                func_ov015_0210a134(i);
+            if (aidBits & (1 << i)) {
+                ClearChildConnection(i);
             }
         }
-        if (func_ov015_0210a160() == 0) {
+        if (ResetIfEndRequested() == 0) {
             return;
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a1ac();
+        NopWirelessError(message->mResultCode);
+        AbortWireless();
     }
 }
 
-void func_ov015_021099b8(WirelessMessage *param_1) {
-    func_ov015_0210a660(param_1->mState);
-    if (param_1->mResultCode == 0) {
-        if (param_1->mCommand == 14 && func_ov015_0210a160()) {
+void ReceiveMpReply(WirelessMessage *message) {
+    NopWirelessState(message->mState);
+    if (message->mResultCode == 0) {
+        if (message->mCommand == 14 && ResetIfEndRequested()) {
             return;
         }
-        u8 a = func_ov015_0210a5f0();
-        if (a != 1) {
-            if (a == 2) {
-                func_ov015_0210a61c(10);
+        u8 role = GetWirelessRole();
+        if (role != WIRELESS_ROLE_CHILD) {
+            if (role == WIRELESS_ROLE_PARENT) {
+                SetWirelessState(WIRELESS_STATE_PARENT_LINKED);
             }
         } else {
-            func_ov015_0210a61c(11);
+            SetWirelessState(WIRELESS_STATE_CHILD_LINKED);
         }
-    } else if (param_1->mResultCode != 9 && param_1->mResultCode != 13 && param_1->mResultCode != 15) {
-        func_ov015_0210a1ac();
+    } else if (message->mResultCode != 9 && message->mResultCode != 13 && message->mResultCode != 15) {
+        AbortWireless();
     }
 }
 
-void func_ov015_0210994c(WirelessMessage *param_1) {
-    Unk0210a4ec *a = func_ov015_0210a4ec();
-    if (a->mUnk_19 == 1) {
-        Unk0210a210 *b = a->mUnk_0c;
-        DC_FlushRange(param_1->mData, param_1->mLength);
-        MI_CpuCopy8(param_1->mData, a->mUnk_0c, param_1->mLength);
-        if (b->mUnk_00.mUnk_00_0 == func_ov015_0210a4bc() && b->mUnk_00.mUnk_00_8 <= func_ov015_0210a4a8()) {
-            func_ov015_0210a1e0(a->mUnk_0c_b);
-            if (b->mUnk_08 == a->mUnk_1c) {
-                func_ov015_0210a648(a->mUnk_0c);
-                if (func_ov015_0210a1c0(a->mUnk_0c_c) && b->mUnk_09 != 1) {
-                    a->mUnk_19 = 2;
+void ReceiveTransferReply(WirelessMessage *message) {
+    WirelessTransfer *transfer = GetTransfer();
+    if (transfer->mState == TRANSFER_STATE_WAITING_REPLY) {
+        WirelessPacket *packet = transfer->mRecvPacket;
+        DC_FlushRange(message->mData, message->mLength);
+        MI_CpuCopy8(message->mData, transfer->mRecvPacket, message->mLength);
+        if (packet->mLinkTag.mProtocolId == GetLinkTagProtocolId() &&
+            packet->mLinkTag.mVersion <= GetLinkTagVersion()) {
+            UnscrambleWirelessPacket(transfer->mRecvPacketView);
+            if (packet->mTransferId == transfer->mTransferId) {
+                NopWirelessPacket(transfer->mRecvPacket);
+                if (IsPacketCrcOk(transfer->mRecvBytes) && packet->mResend != 1) {
+                    transfer->mState = TRANSFER_STATE_DONE;
                 } else {
-                    a->mUnk_19 = 0;
+                    transfer->mState = TRANSFER_STATE_READY;
                 }
             }
         }
     }
 }
 
-void func_ov015_021098c4(WirelessMessage *param_1) {
-    Unk0210a4ec *a = func_ov015_0210a4ec();
-    if (func_ov015_0210a5f0() == 2 && a->mUnk_19 != 2) {
-        Unk0210a210 *b = a->mUnk_0c;
-        DC_FlushRange(param_1->mData, param_1->mLength);
-        MI_CpuCopy8(param_1->mData, a->mUnk_0c, param_1->mLength);
-        if (b->mUnk_00.mUnk_00_0 == func_ov015_0210a4bc() && b->mUnk_00.mUnk_00_8 <= func_ov015_0210a4a8()) {
-            func_ov015_0210a1e0(a->mUnk_0c_b);
-            if (b->mUnk_08 == 0xfd) {
-                Unk0210a514 *c = func_ov015_0210a514();
+void ReceiveReadyPacket(WirelessMessage *message) {
+    WirelessTransfer *transfer = GetTransfer();
+    if (GetWirelessRole() == WIRELESS_ROLE_PARENT && transfer->mState != TRANSFER_STATE_DONE) {
+        WirelessPacket *packet = transfer->mRecvPacket;
+        DC_FlushRange(message->mData, message->mLength);
+        MI_CpuCopy8(message->mData, transfer->mRecvPacket, message->mLength);
+        if (packet->mLinkTag.mProtocolId == GetLinkTagProtocolId() &&
+            packet->mLinkTag.mVersion <= GetLinkTagVersion()) {
+            UnscrambleWirelessPacket(transfer->mRecvPacketView);
+            if (packet->mTransferId == TRANSFER_ID_READY) {
+                ChildTable *table = GetChildTable();
                 s32 i;
                 for (i = 0; i < 8; i++) {
-                    if (param_1->mAid == c->mUnk_00[i].mUnk_06) {
-                        c->mUnk_00[i].mUnk_08 = 1;
-                        c->mUnk_00[i].mUnk_09 = 3;
-                        a->mUnk_1a = 180;
-                        a->mUnk_19 = 0;
+                    if (message->mAid == table->mChildren[i].mAid) {
+                        table->mChildren[i].mIsReady = 1;
+                        table->mChildren[i].mAckRemaining = 3;
+                        transfer->mTimer = 180;
+                        transfer->mState = TRANSFER_STATE_READY;
                         break;
                     }
                 }
@@ -529,32 +532,34 @@ void func_ov015_021098c4(WirelessMessage *param_1) {
     }
 }
 
-void func_ov015_0210981c(WirelessMessage *param_1) {
-    Unk0210a4ec *a = func_ov015_0210a4ec();
-    if (a->mUnk_1c == 0xfd) {
-        func_ov015_021098c4(param_1);
+void ReceiveTransferData(WirelessMessage *message) {
+    WirelessTransfer *transfer = GetTransfer();
+    if (transfer->mTransferId == TRANSFER_ID_READY) {
+        ReceiveReadyPacket(message);
         return;
     }
-    if (a->mUnk_19 == 1 || *(const u8 *) &a->mUnk_19 == 3) {
-        if (a->mUnk_1b == 0) {
-            Unk0210a210 *b = a->mUnk_0c;
-            DC_FlushRange(param_1->mData, param_1->mLength);
-            MI_CpuCopy8(param_1->mData, a->mUnk_0c, param_1->mLength);
-            if (b->mUnk_00.mUnk_00_0 == func_ov015_0210a4bc() && b->mUnk_00.mUnk_00_8 <= func_ov015_0210a4a8()) {
-                func_ov015_0210a1e0(a->mUnk_0c_b);
-                if (b->mUnk_08 == a->mUnk_1c) {
-                    func_ov015_0210a648(a->mUnk_0c);
-                    a->mUnk_19 = 0;
-                    if (func_ov015_0210a1c0(a->mUnk_0c_c)) {
-                        if (b->mUnk_08 == 0xfd) {
-                            func_ov015_021098c4(param_1);
+    if (transfer->mState == TRANSFER_STATE_WAITING_REPLY ||
+        *(const u8 *) &transfer->mState == TRANSFER_STATE_WAITING_FIRST) {
+        if (transfer->mRepliesRemaining == 0) {
+            WirelessPacket *packet = transfer->mRecvPacket;
+            DC_FlushRange(message->mData, message->mLength);
+            MI_CpuCopy8(message->mData, transfer->mRecvPacket, message->mLength);
+            if (packet->mLinkTag.mProtocolId == GetLinkTagProtocolId() &&
+                packet->mLinkTag.mVersion <= GetLinkTagVersion()) {
+                UnscrambleWirelessPacket(transfer->mRecvPacketView);
+                if (packet->mTransferId == transfer->mTransferId) {
+                    NopWirelessPacket(transfer->mRecvPacket);
+                    transfer->mState = TRANSFER_STATE_READY;
+                    if (IsPacketCrcOk(transfer->mRecvBytes)) {
+                        if (packet->mTransferId == TRANSFER_ID_READY) {
+                            ReceiveReadyPacket(message);
                         } else {
-                            MI_CpuCopy8(a->mUnk_0c_c + b->mUnk_0c_0, a->mUnk_04, b->mUnk_0c_8);
+                            MI_CpuCopy8(transfer->mRecvBytes + packet->mHeaderSize, transfer->mData, packet->mDataSize);
                         }
-                        b->mUnk_09 = 0;
-                        a->mUnk_1b = 4;
+                        packet->mResend = 0;
+                        transfer->mRepliesRemaining = 4;
                     } else {
-                        b->mUnk_09 = 1;
+                        packet->mResend = 1;
                     }
                 }
             }
@@ -562,39 +567,39 @@ void func_ov015_0210981c(WirelessMessage *param_1) {
     }
 }
 
-void func_ov015_02109798(WirelessMessage *param_1) {
-    func_ov015_0210a660(param_1->mState);
-    if (param_1->mResultCode == 0) {
-        switch (param_1->mState) {
+void ReceivePortMessage(WirelessMessage *message) {
+    NopWirelessState(message->mState);
+    if (message->mResultCode == 0) {
+        switch (message->mState) {
             case 21:
-                switch (func_ov015_0210a628()) {
-                    case 10:
-                    case 11:
-                        switch (func_ov015_0210a4ec()->mUnk_18) {
-                            case 1:
-                                func_ov015_0210994c(param_1);
+                switch (GetWirelessState()) {
+                    case WIRELESS_STATE_PARENT_LINKED:
+                    case WIRELESS_STATE_CHILD_LINKED:
+                        switch (GetTransfer()->mMode) {
+                            case TRANSFER_MODE_SEND:
+                                ReceiveTransferReply(message);
                                 break;
-                            case 2:
-                                func_ov015_0210981c(param_1);
+                            case TRANSFER_MODE_RECEIVE:
+                                ReceiveTransferData(message);
                                 break;
                         }
                         break;
                 }
                 break;
             case 7:
-                func_ov015_0210a54c(1);
-                func_ov015_0210a540(0);
+                SetConnectedFlag(1);
+                SetDisconnectedFlag(0);
                 break;
             case 9:
-                if (func_ov015_0210a558()) {
-                    func_ov015_0210a540(1);
+                if (GetConnectedFlag()) {
+                    SetDisconnectedFlag(1);
                 }
-                switch (func_ov015_0210a628()) {
-                    case 10:
-                        func_ov015_0210a134(param_1->mAid);
+                switch (GetWirelessState()) {
+                    case WIRELESS_STATE_PARENT_LINKED:
+                        ClearChildConnection(message->mAid);
                         break;
-                    case 11:
-                        func_ov015_0210a54c(0);
+                    case WIRELESS_STATE_CHILD_LINKED:
+                        SetConnectedFlag(0);
                         break;
                 }
                 break;
@@ -602,424 +607,424 @@ void func_ov015_02109798(WirelessMessage *param_1) {
     }
 }
 
-void func_ov015_0210976c(WirelessMessage *param_1) {
-    if (param_1->mResultCode == 0) {
-        if (!func_ov015_0210a160()) {
-            func_ov015_02109a40();
+void ReceivePowerOnReply(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        if (!ResetIfEndRequested()) {
+            StartWirelessRole();
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a61c(4);
+        NopWirelessError(message->mResultCode);
+        SetWirelessState(WIRELESS_STATE_ERROR);
         func_020c80ec();
     }
 }
 
-void func_ov015_02109740(WirelessMessage *param_1) {
-    if (param_1->mResultCode == 0) {
-        if (!func_ov015_02109638()) {
+void ReceivePowerOffReply(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        if (!DisableWireless()) {
             func_020c80ec();
         } else {
-            func_ov015_0210a61c(2);
+            SetWirelessState(WIRELESS_STATE_ENABLED);
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a1ac();
+        NopWirelessError(message->mResultCode);
+        AbortWireless();
     }
 }
 
-void func_ov015_021096e8(WirelessMessage *param_1) {
-    if (param_1->mResultCode == 0) {
-        func_ov015_0210a568(0);
-        if (func_ov015_0210a60c() == 12) {
-            if (!func_ov015_021093fc()) {
+void ReceiveResetReply(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        SetOwnAid(0);
+        if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
+            if (!EndWireless()) {
                 func_020c80ec();
             } else {
-                func_ov015_0210a61c(3);
+                SetWirelessState(WIRELESS_STATE_BUSY);
             }
         } else {
-            if (!func_ov015_02109444()) {
+            if (!PowerOffWireless()) {
                 func_020c80ec();
             } else {
-                func_ov015_0210a61c(3);
+                SetWirelessState(WIRELESS_STATE_BUSY);
             }
         }
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a61c(4);
+        NopWirelessError(message->mResultCode);
+        SetWirelessState(WIRELESS_STATE_ERROR);
         func_020c80ec();
     }
 }
 
-void func_ov015_021096bc(WirelessMessage *param_1) {
-    if (param_1->mResultCode == 0) {
-        func_ov015_0210a61c(12);
-        func_ov015_0210a534(1);
+void ReceiveEndReply(WirelessMessage *message) {
+    if (message->mResultCode == 0) {
+        SetWirelessState(WIRELESS_STATE_FINISHED);
+        SetWirelessFinished(1);
     } else {
-        func_ov015_0210a664(param_1->mResultCode);
-        func_ov015_0210a61c(4);
+        NopWirelessError(message->mResultCode);
+        SetWirelessState(WIRELESS_STATE_ERROR);
         func_020c80ec();
     }
 }
 
-BOOL func_ov015_0210967c(void *param_1, u32 param_2, u16 param_3) {
-    u16 b = func_ov015_0210a5d4();
-    s32 a = func_020d1da8(func_ov015_02109fcc, 0, param_1, param_2, param_3, b, 2);
-    if (a != 2) {
-        func_ov015_0210a664(a);
+BOOL SendWirelessData(void *data, u32 size, u16 aidBits) {
+    u16 port = GetDataPort();
+    s32 result = func_020d1da8(ReceiveSendDataReply, 0, data, size, aidBits, port, 2);
+    if (result != 2) {
+        NopWirelessError(result);
         return FALSE;
     }
     return TRUE;
 }
 
-BOOL func_ov015_0210965c() {
-    s32 a = WM_Enable(func_ov015_02109f88);
-    if (a != 2) {
-        func_ov015_0210a664(a);
+BOOL EnableWireless() {
+    s32 result = WM_Enable(ReceiveEnableReply);
+    if (result != 2) {
+        NopWirelessError(result);
         return FALSE;
     }
     return TRUE;
 }
 
-BOOL func_ov015_02109638() {
-    s32 a = WM_Disable(func_ov015_02109f48);
-    if (a != 2) {
-        func_ov015_0210a664(a);
-        func_020c80ec();
-        return FALSE;
-    }
-    return TRUE;
-}
-
-BOOL func_ov015_02109608(u32 param_1) {
-    s32 a = func_020d20b0(func_ov015_02109edc, 3, 17, param_1, 30);
-    if (a != 2) {
-        func_ov015_0210a664(a);
-        return FALSE;
-    }
-    return TRUE;
-}
-
-BOOL func_ov015_021095c8() {
-    ParentParameter *a = func_ov015_0210a640();
-    Unk0210a210B *b = func_ov015_0210a484();
-    a->mChannel = func_ov015_0210a514()->mUnk_64;
-    a->mUserGameInfo = (UserGameInfo *) b;
-    a->mUserGameInfoLength = func_ov015_0210a494();
-    s32 c = WM_SetParentParameter(func_ov015_02109eb0, a);
-    if (c != 2) {
-        func_ov015_0210a664(c);
-        return FALSE;
-    }
-    return TRUE;
-}
-
-BOOL func_ov015_021095a8() {
-    s32 a = func_020d19b0(func_ov015_02109d98);
-    if (a != 2) {
-        func_ov015_0210a664(a);
-        return FALSE;
-    }
-    return TRUE;
-}
-
-BOOL func_ov015_02109580() {
-    s32 a = func_020d18ac(func_ov015_02109b78, func_ov015_0210a5c4());
-    if (a != 2) {
-        func_ov015_0210a664(a);
-        return FALSE;
-    }
-    return TRUE;
-}
-
-BOOL func_ov015_02109560() {
-    s32 a = WM_EndScan(func_ov015_02109b20);
-    if (a != 2) {
-        func_ov015_0210a664(a);
-        return FALSE;
-    }
-    return TRUE;
-}
-
-BOOL func_ov015_0210952c() {
-    u8 *a = func_ov015_0210a474();
-    Unk0210a574 *b = func_ov015_0210a574();
-    s32 c = func_020d1794(func_ov015_02109a98, b, a, 1, 0);
-    if (c != 2) {
-        func_ov015_0210a664(c);
-        return FALSE;
-    }
-    return TRUE;
-}
-
-BOOL func_ov015_02109508(u16 param_1) {
-    s32 a = func_020d16f8(func_ov015_02109a04, param_1);
-    if (a != 2) {
-        func_ov015_0210a664(a);
-        return FALSE;
-    }
-    return TRUE;
-}
-
-BOOL func_ov015_02109488() {
-    s32 a = func_020d1650(4, func_ov015_02109798, 0);
-    if (a != 0) {
-        func_ov015_0210a664(a);
-        return FALSE;
-    }
-    BOOL b = func_ov015_0210a640()->mCsFlag == 0;
-    u16 c = func_ov015_0210a5b4();
-    void *d = func_ov015_0210a594();
-    u16 e = func_ov015_0210a5a4();
-    void *f = func_ov015_0210a584();
-    s32 g = func_020d1f30(func_ov015_021099b8, f, e, d, c, b, 0, 0, 0, 0, 0);
-    if (g != 2) {
-        func_ov015_0210a664(g);
-        return FALSE;
-    }
-    return TRUE;
-}
-
-BOOL func_ov015_02109468() {
-    s32 a = func_020d1cac(func_ov015_0210976c);
-    if (a != 2) {
-        func_ov015_0210a664(a);
-        return FALSE;
-    }
-    return TRUE;
-}
-
-BOOL func_ov015_02109444() {
-    s32 a = func_020d1c64(func_ov015_02109740);
-    if (a != 2) {
-        func_ov015_0210a664(a);
+BOOL DisableWireless() {
+    s32 result = WM_Disable(ReceiveDisableReply);
+    if (result != 2) {
+        NopWirelessError(result);
         func_020c80ec();
         return FALSE;
     }
     return TRUE;
 }
 
-BOOL func_ov015_02109420() {
-    s32 a = WM_Reset(func_ov015_021096e8);
-    if (a != 2) {
-        func_ov015_0210a664(a);
+BOOL MeasureWirelessChannel(u32 channel) {
+    s32 result = func_020d20b0(ReceiveMeasureReply, 3, 17, channel, 30);
+    if (result != 2) {
+        NopWirelessError(result);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+BOOL SetWirelessParentParameter() {
+    ParentParameter *parameter = GetParentParameter();
+    Unk0210a210B *tags = GetBeaconTags();
+    parameter->mChannel = GetChildTable()->mBestChannel;
+    parameter->mUserGameInfo = (UserGameInfo *) tags;
+    parameter->mUserGameInfoLength = GetBeaconGameInfoSize();
+    s32 result = WM_SetParentParameter(ReceiveSetParentReply, parameter);
+    if (result != 2) {
+        NopWirelessError(result);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+BOOL StartWirelessParentMode() {
+    s32 result = func_020d19b0(ReceiveParentModeReply);
+    if (result != 2) {
+        NopWirelessError(result);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+BOOL StartParentScan() {
+    s32 result = func_020d18ac(ReceiveScanReply, GetScanParameter());
+    if (result != 2) {
+        NopWirelessError(result);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+BOOL StopParentScan() {
+    s32 result = WM_EndScan(ReceiveScanEndReply);
+    if (result != 2) {
+        NopWirelessError(result);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+BOOL ConnectToParent() {
+    u8 *ssid = GetConnectSsid();
+    ScannedBeacon *beacon = GetBeaconBuffer();
+    s32 result = func_020d1794(ReceiveConnectReply, beacon, ssid, 1, 0);
+    if (result != 2) {
+        NopWirelessError(result);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+BOOL DisconnectChildren(u16 aidBits) {
+    s32 result = func_020d16f8(ReceiveDisconnectReply, aidBits);
+    if (result != 2) {
+        NopWirelessError(result);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+BOOL StartWirelessMp() {
+    s32 portResult = func_020d1650(4, ReceivePortMessage, 0);
+    if (portResult != 0) {
+        NopWirelessError(portResult);
+        return FALSE;
+    }
+    BOOL csOff = GetParentParameter()->mCsFlag == 0;
+    u16 sendSize = GetSendBufferSize();
+    void *sendBuffer = GetSendBuffer();
+    u16 recvSize = GetRecvBufferSize();
+    void *recvBuffer = GetRecvBuffer();
+    s32 result = func_020d1f30(ReceiveMpReply, recvBuffer, recvSize, sendBuffer, sendSize, csOff, 0, 0, 0, 0, 0);
+    if (result != 2) {
+        NopWirelessError(result);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+BOOL PowerOnWireless() {
+    s32 result = func_020d1cac(ReceivePowerOnReply);
+    if (result != 2) {
+        NopWirelessError(result);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+BOOL PowerOffWireless() {
+    s32 result = func_020d1c64(ReceivePowerOffReply);
+    if (result != 2) {
+        NopWirelessError(result);
         func_020c80ec();
         return FALSE;
     }
     return TRUE;
 }
 
-BOOL func_ov015_021093fc() {
-    s32 a = WM_End(func_ov015_021096bc);
-    if (a != 2) {
-        func_ov015_0210a664(a);
+BOOL ResetWireless() {
+    s32 result = WM_Reset(ReceiveResetReply);
+    if (result != 2) {
+        NopWirelessError(result);
         func_020c80ec();
         return FALSE;
     }
     return TRUE;
 }
 
-BOOL func_ov015_021093d8() {
-    s32 a = func_020d16ac(func_ov015_02109fe4);
-    if (a != 0) {
-        func_ov015_0210a61c(4);
+BOOL EndWireless() {
+    s32 result = WM_End(ReceiveEndReply);
+    if (result != 2) {
+        NopWirelessError(result);
+        func_020c80ec();
         return FALSE;
     }
     return TRUE;
 }
 
-void func_ov015_021093bc() {
-    switch (func_ov015_0210a628()) {
-        case 0:
-        case 1:
-        case 2:
-            func_ov015_0210965c();
+BOOL SetWirelessIndicationCallback() {
+    s32 result = func_020d16ac(ReceiveWirelessIndication);
+    if (result != 0) {
+        SetWirelessState(WIRELESS_STATE_ERROR);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+void EnableWirelessIfStopped() {
+    switch (GetWirelessState()) {
+        case WIRELESS_STATE_INIT:
+        case WIRELESS_STATE_DISABLED:
+        case WIRELESS_STATE_ENABLED:
+            EnableWireless();
             break;
     }
 }
 
-void func_ov015_02109394(Unk0210a210 *param_1, u32 param_2, u16 param_3) {
-    if (param_2 <= func_ov015_0210a640()->mParentMaxSize) {
-        DC_FlushRange(param_1, param_2);
-        func_ov015_0210967c(param_1, param_2, param_3);
+void SendWirelessPacket(WirelessPacket *packet, u32 size, u16 aidBits) {
+    if (size <= GetParentParameter()->mParentMaxSize) {
+        DC_FlushRange(packet, size);
+        SendWirelessData(packet, size, aidBits);
     }
 }
 
-u32 func_ov015_0210938c() {
+u32 GetFixedSendBufferSize() {
     return 0x5c0;
 }
 
-u32 func_ov015_02109384() {
+u32 GetFixedRecvBufferSize() {
     return 0x5c0;
 }
 
 u32 func_ov015_02109360() {
-    u32 a = 0xf00;
-    a += func_ov015_0210938c() * 2;
-    a += func_ov015_02109384() * 2;
-    return a + 0x100;
+    u32 size = 0xf00;
+    size += GetFixedSendBufferSize() * 2;
+    size += GetFixedRecvBufferSize() * 2;
+    return size + 0x100;
 }
 
-enum Unk0210922cA {};
+enum BeaconTagWord {};
 
-u16 func_ov015_0210922c(Unk0210922c *param_1, u32 param_2) {
-    u8 b[8];
-    func_ov015_0210a640();
-    Unk0210a83c *a = (Unk0210a83c *) func_ov015_0210a638();
-    u32 c = param_2 & 31;
-    if (c != 0) {
-        param_2 += 32 - c;
+u16 func_ov015_0210922c(Unk0210922c *gameParameter, u32 workMemory) {
+    u8 ownMac[8];
+    GetParentParameter();
+    WirelessControl *control = (WirelessControl *) GetWirelessControl();
+    u32 remainder = workMemory & 31;
+    if (remainder != 0) {
+        workMemory += 32 - remainder;
     }
-    OS_GetMacAddress(b);
-    a->mUnk_00 = 0;
-    a->mUnk_01 = 0;
-    a->mUnk_02 = 0;
-    a->mUnk_03 = 4;
-    a->mUnk_04 = 0x400131;
-    a->mUnk_0c = 0;
-    a->mUnk_34 = param_2;
-    param_2 += 0xf00;
-    a->mUnk_38 = param_2;
-    a->mUnk_2c = func_ov015_0210938c();
-    param_2 += a->mUnk_2c;
-    a->mUnk_3c = param_2;
-    a->mUnk_30 = func_ov015_02109384();
-    param_2 += a->mUnk_30;
-    a->mUnk_28 = param_2;
-    a->mUnk_24 = param_2 + 0xc0;
-    param_2 += 0xe0;
-    WM_Init((void *) a->mUnk_34, 2);
-    a->mUnk_10 = func_ov015_021093d8();
-    a->mUnk_14 = 0;
-    a->mUnk_18 = 0;
-    a->mUnk_1c = 0;
-    a->mUnk_20 = 0;
-    a->mUnk_40[0].mUnk_00_0 = 15;
-    a->mUnk_40[0].mUnk_00_8 = 1;
-    a->mUnk_40[0].mUnk_00_12 = 1;
-    a->mUnk_40[1].mUnk_00_0 = param_1->mUnk_00.mUnk_00_0;
-    a->mUnk_40[1].mUnk_00_8 = param_1->mUnk_00.mUnk_00_8;
-    a->mUnk_40[1].mUnk_00_12 = param_1->mUnk_00.mUnk_00_12;
-    a->mUnk_40[1].mUnk_00_16 = param_1->mUnk_00.mUnk_00_16;
-    u16 *d = param_1->mUnk_08;
-    u16 *e = param_1->mUnk_04;
+    OS_GetMacAddress(ownMac);
+    control->mState = WIRELESS_STATE_INIT;
+    control->mRequestedState = 0;
+    control->mRole = 0;
+    control->mDataPort = 4;
+    control->mGgid = WIRELESS_GGID;
+    control->mOwnAid = 0;
+    control->mWmBuffer = workMemory;
+    workMemory += 0xf00;
+    control->mSendBuffer = workMemory;
+    control->mSendBufferSize = GetFixedSendBufferSize();
+    workMemory += control->mSendBufferSize;
+    control->mRecvBuffer = workMemory;
+    control->mRecvBufferSize = GetFixedRecvBufferSize();
+    workMemory += control->mRecvBufferSize;
+    control->mBeaconBuffer = workMemory;
+    control->mScanParameter = workMemory + 0xc0;
+    workMemory += 0xe0;
+    WM_Init((void *) control->mWmBuffer, 2);
+    control->mIsCallbackSet = SetWirelessIndicationCallback();
+    control->mIsConnected = 0;
+    control->mWasDisconnected = 0;
+    control->mIsEndResetSent = 0;
+    control->mIsFinished = 0;
+    control->mBeaconTags[0].mProtocolId = 15;
+    control->mBeaconTags[0].mVersion = 1;
+    control->mBeaconTags[0].mEncryption = 1;
+    control->mBeaconTags[1].mProtocolId = gameParameter->mUnk_00.mProtocolId;
+    control->mBeaconTags[1].mVersion = gameParameter->mUnk_00.mVersion;
+    control->mBeaconTags[1].mEncryption = gameParameter->mUnk_00.mEncryption;
+    control->mBeaconTags[1].mSeedOrMatchId = gameParameter->mUnk_00.mSeedOrMatchId;
+    u16 *firstWords = gameParameter->mUnk_08;
+    u16 *secondWords = gameParameter->mUnk_04;
     u32 i = 0;
-    for (; d != 0 && i < 12; i++, d++, e++) {
-        a->mUnk_48[i] = *d;
-        a->mUnk_60[i] = *e;
+    for (; firstWords != NULL && i < 12; i++, firstWords++, secondWords++) {
+        control->mFirstWords[i] = *firstWords;
+        control->mSecondWords[i] = *secondWords;
     }
-    Unk0210922cA f = (Unk0210922cA) a->mUnk_40w[0];
-    u32 g = a->mUnk_40w[1];
-    a->mUnk_78[0] = f;
-    a->mUnk_78[1] = g;
-    func_ov015_0210a4dc();
-    func_ov015_0210a4ec()->mUnk_08 = (Unk0210a210 *) param_2;
-    param_2 += a->mUnk_2c;
-    func_ov015_0210a4ec()->mUnk_0c = (Unk0210a210 *) param_2;
+    BeaconTagWord linkTagWord = (BeaconTagWord) control->mBeaconTagWords[0];
+    u32 gameTagWord = control->mBeaconTagWords[1];
+    control->mSsid[0] = linkTagWord;
+    control->mSsid[1] = gameTagWord;
+    ClearTransferMode();
+    GetTransfer()->mSendPacket = (WirelessPacket *) workMemory;
+    workMemory += control->mSendBufferSize;
+    GetTransfer()->mRecvPacket = (WirelessPacket *) workMemory;
     return WM_GetNextTgid();
 }
 
-void func_ov015_021091cc() {
-    Unk0210a4ec *a = func_ov015_0210a4ec();
-    if (a->mUnk_19 == 1) {
-        a->mUnk_1a--;
-        if (a->mUnk_1a != 0) {
+void UpdateTransferSend() {
+    WirelessTransfer *transfer = GetTransfer();
+    if (transfer->mState == TRANSFER_STATE_WAITING_REPLY) {
+        transfer->mTimer--;
+        if (transfer->mTimer != 0) {
             return;
         }
-        a->mUnk_19 = 0;
+        transfer->mState = TRANSFER_STATE_READY;
     }
-    if (a->mUnk_19 == 0) {
-        u32 b = 64 - func_ov015_0210a350();
-        a->mUnk_08->func_ov015_0210a210(a->mUnk_04, b, 3, a->mUnk_1c);
-        func_ov015_02109394(a->mUnk_08, b + func_ov015_0210a350(), 0xffff);
-        a->mUnk_19 = 1;
-        a->mUnk_1a = 60;
+    if (transfer->mState == TRANSFER_STATE_READY) {
+        u32 size = 64 - GetPacketHeaderSize();
+        transfer->mSendPacket->BuildPacket(transfer->mData, size, 3, transfer->mTransferId);
+        SendWirelessPacket(transfer->mSendPacket, size + GetPacketHeaderSize(), 0xffff);
+        transfer->mState = TRANSFER_STATE_WAITING_REPLY;
+        transfer->mTimer = 60;
     }
 }
 
-void func_ov015_02109110() {
-    Unk0210a4ec *a = func_ov015_0210a4ec();
-    if (a->mUnk_19 == 0) {
-        if (a->mUnk_1c == 0xfd) {
-            Unk0210a514 *b = func_ov015_0210a514();
+void UpdateTransferReceive() {
+    WirelessTransfer *transfer = GetTransfer();
+    if (transfer->mState == TRANSFER_STATE_READY) {
+        if (transfer->mTransferId == TRANSFER_ID_READY) {
+            ChildTable *table = GetChildTable();
             s32 i;
             for (i = 0; i < 8; i++) {
-                if (b->mUnk_00[i].mUnk_09 != 0) {
-                    u16 c = 1 << b->mUnk_00[i].mUnk_06;
-                    a->mUnk_08->func_ov015_0210a210(a->mUnk_04, 0, 0, 0xfd);
-                    func_ov015_02109394(a->mUnk_08, func_ov015_0210a350(), c);
-                    b->mUnk_00[i].mUnk_09--;
+                if (table->mChildren[i].mAckRemaining != 0) {
+                    u16 aidBit = 1 << table->mChildren[i].mAid;
+                    transfer->mSendPacket->BuildPacket(transfer->mData, 0, 0, TRANSFER_ID_READY);
+                    SendWirelessPacket(transfer->mSendPacket, GetPacketHeaderSize(), aidBit);
+                    table->mChildren[i].mAckRemaining--;
                     return;
                 }
             }
-            a->mUnk_1a--;
-            if (a->mUnk_1a == 0) {
-                a->mUnk_19 = 2;
+            transfer->mTimer--;
+            if (transfer->mTimer == 0) {
+                transfer->mState = TRANSFER_STATE_DONE;
             }
         } else {
-            func_ov015_0210a350();
-            func_ov015_0210938c();
-            u8 d = a->mUnk_0c->mUnk_09;
-            if (d == 0) {
-                if (a->mUnk_1b == 0) {
-                    a->mUnk_19 = 2;
+            GetPacketHeaderSize();
+            GetFixedSendBufferSize();
+            u8 resend = transfer->mRecvPacket->mResend;
+            if (resend == 0) {
+                if (transfer->mRepliesRemaining == 0) {
+                    transfer->mState = TRANSFER_STATE_DONE;
                     return;
                 }
-                a->mUnk_1b--;
+                transfer->mRepliesRemaining--;
             }
-            a->mUnk_08->func_ov015_0210a210(a->mUnk_04, 0, d, a->mUnk_1c);
-            func_ov015_02109394(a->mUnk_08, func_ov015_0210a350(), 0xffff);
+            transfer->mSendPacket->BuildPacket(transfer->mData, 0, resend, transfer->mTransferId);
+            SendWirelessPacket(transfer->mSendPacket, GetPacketHeaderSize(), 0xffff);
         }
     }
 }
 
-void func_ov015_021090ec() {
-    switch (func_ov015_0210a4ec()->mUnk_18) {
-        case 1:
-            func_ov015_021091cc();
+void UpdateTransfer() {
+    switch (GetTransfer()->mMode) {
+        case TRANSFER_MODE_SEND:
+            UpdateTransferSend();
             break;
-        case 2:
-            func_ov015_02109110();
+        case TRANSFER_MODE_RECEIVE:
+            UpdateTransferReceive();
             break;
     }
 }
 
-void func_ov015_021090bc() {
-    Unk0210a51c *a = func_ov015_0210a51c();
-    switch (func_ov015_0210a628()) {
-        case 6:
-            if (a->mUnk_1c0 != 0) {
-                a->mUnk_1c0--;
+void UpdateWirelessChild() {
+    ParentTable *table = GetParentTable();
+    switch (GetWirelessState()) {
+        case WIRELESS_STATE_SCANNING:
+            if (table->mScanTimer != 0) {
+                table->mScanTimer--;
             }
             break;
-        case 11:
-            func_ov015_021090ec();
+        case WIRELESS_STATE_CHILD_LINKED:
+            UpdateTransfer();
             break;
     }
 }
 
-void func_ov015_021090a8() {
-    if (func_ov015_0210a628() == 10) {
-        func_ov015_021090ec();
+void UpdateWirelessParent() {
+    if (GetWirelessState() == WIRELESS_STATE_PARENT_LINKED) {
+        UpdateTransfer();
     }
 }
 
 void func_ov015_02109060() {
-    if (func_ov015_0210a628() != 12) {
-        if (func_ov015_0210a60c() == 12) {
-            if (func_ov015_0210a628() == 7) {
-                func_ov015_02109420();
+    if (GetWirelessState() != WIRELESS_STATE_FINISHED) {
+        if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
+            if (GetWirelessState() == WIRELESS_STATE_SCAN_ENDED) {
+                ResetWireless();
             }
         } else {
-            switch (func_ov015_0210a5f0()) {
-                case 1:
-                    func_ov015_021090bc();
+            switch (GetWirelessRole()) {
+                case WIRELESS_ROLE_CHILD:
+                    UpdateWirelessChild();
                     break;
-                case 2:
-                    func_ov015_021090a8();
+                case WIRELESS_ROLE_PARENT:
+                    UpdateWirelessParent();
                     break;
                 default:
-                    func_ov015_0210a638();
-                    func_ov015_0210a628();
+                    GetWirelessControl();
+                    GetWirelessState();
                     break;
             }
         }
@@ -1027,203 +1032,206 @@ void func_ov015_02109060() {
 }
 
 void func_ov015_02109048() {
-    func_ov015_0210a500();
-    func_ov015_0210a5e4(2);
-    func_ov015_021093bc();
+    ClearChildTable();
+    SetWirelessRole(WIRELESS_ROLE_PARENT);
+    EnableWirelessIfStopped();
 }
 
-u32 func_ov015_02109000() {
-    u8 a = func_ov015_0210a5f0();
-    u32 b = 0;
-    if (a != 1) {
+u32 CountFoundParents() {
+    u8 role = GetWirelessRole();
+    u32 count = 0;
+    if (role != WIRELESS_ROLE_CHILD) {
         func_020c80ec();
     }
-    if (a == 1) {
-        Unk0210a51c *c = func_ov015_0210a51c();
-        if (c->mUnk_1c3_4 == 1) {
+    if (role == WIRELESS_ROLE_CHILD) {
+        ParentTable *table = GetParentTable();
+        if (table->mSearchState == PARENT_SEARCH_SCANNING) {
             u32 i;
             for (i = 0; i < 8; i++) {
-                if (c->mUnk_00[i].mUnk_00 != 0) {
-                    b++;
+                if (table->mParents[i].mMacTail != 0) {
+                    count++;
                 }
             }
         }
     }
-    return b;
+    return count;
 }
 
-u32 func_ov015_02108ff0(u32 param_1) {
-    return func_ov015_0210a51c()->mUnk_00[param_1].mUnk_00;
+u32 GetParentPeerId(u32 index) {
+    return GetParentTable()->mParents[index].mMacTail;
 }
 
-u32 func_ov015_02108fa4() {
-    u8 a = func_ov015_0210a5f0();
-    u32 b = 0;
-    if (a != 2) {
+u32 CountConnectedChildren() {
+    u8 role = GetWirelessRole();
+    u32 count = 0;
+    if (role != WIRELESS_ROLE_PARENT) {
         func_020c80ec();
     }
-    if (a == 2) {
-        Unk0210a514 *c = func_ov015_0210a514();
-        if (c->mUnk_60 == 2) {
+    if (role == WIRELESS_ROLE_PARENT) {
+        ChildTable *table = GetChildTable();
+        if (table->mParentState == 2) {
             u32 i;
             for (i = 0; i < 8; i++) {
-                if (c->mUnk_00[i].mUnk_00 != 0 && c->mUnk_00[i].mUnk_0a != 0) {
-                    b++;
+                if (table->mChildren[i].mMacTail != 0 && table->mChildren[i].mIsConnected != 0) {
+                    count++;
                 }
             }
         }
     }
-    return b;
+    return count;
 }
 
-u32 func_ov015_02108f54() {
-    u8 a = func_ov015_0210a5f0();
-    u32 b = 0;
-    if (a != 2) {
+u32 CountReadyChildren() {
+    u8 role = GetWirelessRole();
+    u32 count = 0;
+    if (role != WIRELESS_ROLE_PARENT) {
         func_020c80ec();
     }
-    if (a == 2) {
-        Unk0210a514 *c = func_ov015_0210a514();
-        if (c->mUnk_60 == 2) {
+    if (role == WIRELESS_ROLE_PARENT) {
+        ChildTable *table = GetChildTable();
+        if (table->mParentState == 2) {
             u32 i;
             for (i = 0; i < 8; i++) {
-                if (c->mUnk_00[i].mUnk_00 != 0 && c->mUnk_00[i].mUnk_08 != 0 && c->mUnk_00[i].mUnk_0a != 0) {
-                    b++;
+                if (table->mChildren[i].mMacTail != 0 && table->mChildren[i].mIsReady != 0 &&
+                    table->mChildren[i].mIsConnected != 0) {
+                    count++;
                 }
             }
         }
     }
-    return b;
+    return count;
 }
 
-u32 func_ov015_02108f18(u32 param_1) {
-    Unk0210a514 *a = func_ov015_0210a514();
-    u32 b = 0;
+u32 GetReadyChildIndex(u32 rank) {
+    ChildTable *table = GetChildTable();
+    u32 count = 0;
     u32 i;
     for (i = 0; i < 8; i++) {
-        if (a->mUnk_00[i].mUnk_00 != 0 && a->mUnk_00[i].mUnk_08 != 0 && a->mUnk_00[i].mUnk_0a != 0) {
-            if (b == param_1) {
+        if (table->mChildren[i].mMacTail != 0 && table->mChildren[i].mIsReady != 0 &&
+            table->mChildren[i].mIsConnected != 0) {
+            if (count == rank) {
                 return i;
             }
-            b++;
+            count++;
         }
     }
     return 0;
 }
 
-u32 func_ov015_02108f08(u32 param_1) {
-    return func_ov015_0210a514()->mUnk_00[param_1].mUnk_00;
+u32 GetChildPeerId(u32 index) {
+    return GetChildTable()->mChildren[index].mMacTail;
 }
 
-void func_ov015_02108ec0(u32 param_1) {
-    Unk0210a514 *a = func_ov015_0210a514();
+void func_ov015_02108ec0(u32 peerId) {
+    ChildTable *table = GetChildTable();
     u32 i;
-    u32 b = 0;
+    u32 aidBits = 0;
     for (i = 0; i < 8; i++) {
-        if (a->mUnk_00[i].mUnk_00 != 0 && param_1 != a->mUnk_00[i].mUnk_00 && a->mUnk_00[i].mUnk_0a != 0) {
-            b |= 1 << a->mUnk_00[i].mUnk_06;
+        if (table->mChildren[i].mMacTail != 0 && peerId != table->mChildren[i].mMacTail &&
+            table->mChildren[i].mIsConnected != 0) {
+            aidBits |= 1 << table->mChildren[i].mAid;
         }
     }
-    if (b != 0) {
-        func_ov015_02109508(b);
+    if (aidBits != 0) {
+        DisconnectChildren(aidBits);
     }
 }
 
 s32 func_ov015_02108ea4() {
-    if (*(u32 *) (func_ov015_0210a638() + 32) != 0) {
+    if (*(u32 *) (GetWirelessControl() + 32) != 0) {
         return 0;
     }
     return func_020d140c();
 }
 
 BOOL func_ov015_02108e80() {
-    switch (func_ov015_0210a5f0()) {
-        case 1:
-            return func_ov015_02109000();
-        case 2:
-            return func_ov015_02108fa4();
+    switch (GetWirelessRole()) {
+        case WIRELESS_ROLE_CHILD:
+            return CountFoundParents();
+        case WIRELESS_ROLE_PARENT:
+            return CountConnectedChildren();
         default:
             return 0;
     }
 }
 
 BOOL func_ov015_02108e5c() {
-    switch (func_ov015_0210a5f0()) {
-        case 1:
+    switch (GetWirelessRole()) {
+        case WIRELESS_ROLE_CHILD:
             return 0;
-        case 2:
-            return func_ov015_02108f54();
+        case WIRELESS_ROLE_PARENT:
+            return CountReadyChildren();
         default:
             return 0;
     }
 }
 
-u32 func_ov015_02108e34(u32 param_1) {
-    switch (func_ov015_0210a5f0()) {
-        case 1:
-            return func_ov015_02108ff0(param_1);
-        case 2:
-            return func_ov015_02108f08(param_1);
+u32 GetPeerId(u32 index) {
+    switch (GetWirelessRole()) {
+        case WIRELESS_ROLE_CHILD:
+            return GetParentPeerId(index);
+        case WIRELESS_ROLE_PARENT:
+            return GetChildPeerId(index);
         default:
             return 0;
     }
 }
 
-u32 func_ov015_02108e24(s32 param_1) {
-    return func_ov015_02108e34(func_ov015_02108f18(param_1));
+u32 func_ov015_02108e24(s32 rank) {
+    return GetPeerId(GetReadyChildIndex(rank));
 }
 
-void func_ov015_02108df8(void *param_1, s32 param_2, s32 param_3) {
-    Unk0210a4ec *a = func_ov015_0210a4ec();
-    if (param_3 <= 240) {
-        a->mUnk_18 = 1;
-        a->mUnk_19 = 0;
-        a->mUnk_00 = param_1;
-        a->mUnk_04 = param_1;
-        a->mUnk_10 = param_2;
-        a->mUnk_14 = param_2;
-        a->mUnk_1a = 120;
-        a->mUnk_1b = 0;
-        a->mUnk_1c = param_3;
+void func_ov015_02108df8(void *data, s32 size, s32 transferId) {
+    WirelessTransfer *transfer = GetTransfer();
+    if (transferId <= 240) {
+        transfer->mMode = TRANSFER_MODE_SEND;
+        transfer->mState = TRANSFER_STATE_READY;
+        transfer->mBuffer = data;
+        transfer->mData = data;
+        transfer->mBufferSize = size;
+        transfer->mDataSize = size;
+        transfer->mTimer = 120;
+        transfer->mRepliesRemaining = 0;
+        transfer->mTransferId = transferId;
     }
 }
 
 void func_ov015_02108dc8() {
-    Unk0210a4ec *a = func_ov015_0210a4ec();
-    if (func_ov015_0210a5f0() == 2) {
-        a->mUnk_18 = 2;
-        a->mUnk_19 = 3;
-        a->mUnk_00 = 0;
-        a->mUnk_04 = 0;
-        a->mUnk_10 = 0;
-        a->mUnk_14 = 0;
-        a->mUnk_1a = 120;
-        a->mUnk_1b = 0;
-        a->mUnk_1c = 253;
+    WirelessTransfer *transfer = GetTransfer();
+    if (GetWirelessRole() == WIRELESS_ROLE_PARENT) {
+        transfer->mMode = TRANSFER_MODE_RECEIVE;
+        transfer->mState = TRANSFER_STATE_WAITING_FIRST;
+        transfer->mBuffer = NULL;
+        transfer->mData = NULL;
+        transfer->mBufferSize = 0;
+        transfer->mDataSize = 0;
+        transfer->mTimer = 120;
+        transfer->mRepliesRemaining = 0;
+        transfer->mTransferId = TRANSFER_ID_READY;
     }
 }
 
-void func_ov015_02108da0(void *param_1) {
-    Unk0210a4ec *a = func_ov015_0210a4ec();
-    a->mUnk_18 = 2;
-    a->mUnk_19 = 3;
-    a->mUnk_00 = param_1;
-    a->mUnk_04 = param_1;
-    a->mUnk_10 = 48;
-    a->mUnk_14 = 0;
-    a->mUnk_1a = 120;
-    a->mUnk_1b = 0;
-    a->mUnk_1c = 254;
+void func_ov015_02108da0(void *buffer) {
+    WirelessTransfer *transfer = GetTransfer();
+    transfer->mMode = TRANSFER_MODE_RECEIVE;
+    transfer->mState = TRANSFER_STATE_WAITING_FIRST;
+    transfer->mBuffer = buffer;
+    transfer->mData = buffer;
+    transfer->mBufferSize = 48;
+    transfer->mDataSize = 0;
+    transfer->mTimer = 120;
+    transfer->mRepliesRemaining = 0;
+    transfer->mTransferId = 254;
 }
 
 BOOL func_ov015_02108d70() {
-    switch (func_ov015_0210a5f0()) {
-        case 1:
-        case 2:
-            switch (func_ov015_0210a628()) {
-                case 10:
-                case 11:
-                    if (func_ov015_0210a4ec()->mUnk_19 == 2) {
+    switch (GetWirelessRole()) {
+        case WIRELESS_ROLE_CHILD:
+        case WIRELESS_ROLE_PARENT:
+            switch (GetWirelessState()) {
+                case WIRELESS_STATE_PARENT_LINKED:
+                case WIRELESS_STATE_CHILD_LINKED:
+                    if (GetTransfer()->mState == TRANSFER_STATE_DONE) {
                         return TRUE;
                     }
                     break;
@@ -1234,13 +1242,13 @@ BOOL func_ov015_02108d70() {
 }
 
 BOOL func_ov015_02108d40() {
-    switch (func_ov015_0210a5f0()) {
-        case 1:
-        case 2:
-            switch (func_ov015_0210a628()) {
-                case 10:
-                case 11:
-                    if (func_ov015_0210a4ec()->mUnk_19 == 2) {
+    switch (GetWirelessRole()) {
+        case WIRELESS_ROLE_CHILD:
+        case WIRELESS_ROLE_PARENT:
+            switch (GetWirelessState()) {
+                case WIRELESS_STATE_PARENT_LINKED:
+                case WIRELESS_STATE_CHILD_LINKED:
+                    if (GetTransfer()->mState == TRANSFER_STATE_DONE) {
                         return TRUE;
                     }
                     break;
@@ -1251,17 +1259,17 @@ BOOL func_ov015_02108d40() {
 }
 
 BOOL func_ov015_02108d04() {
-    if (func_ov015_0210a5f0() == 2) {
-        Unk0210a514 *a = func_ov015_0210a514();
+    if (GetWirelessRole() == WIRELESS_ROLE_PARENT) {
+        ChildTable *table = GetChildTable();
         s32 i;
         for (i = 0; i < 8; i++) {
-            if (a->mUnk_00[i].mUnk_00 != 0 && a->mUnk_00[i].mUnk_0a != 0) {
+            if (table->mChildren[i].mMacTail != 0 && table->mChildren[i].mIsConnected != 0) {
                 return TRUE;
             }
         }
         return FALSE;
     }
-    return func_ov015_0210a558();
+    return GetConnectedFlag();
 }
 
 BOOL func_ov015_02108cec() {
@@ -1272,252 +1280,252 @@ BOOL func_ov015_02108cec() {
 }
 
 void func_ov015_02108c9c() {
-    func_ov015_0210a600(12);
-    switch (func_ov015_0210a628()) {
-        case 0:
-        case 1:
+    SetRequestedState(WIRELESS_STATE_FINISHED);
+    switch (GetWirelessState()) {
+        case WIRELESS_STATE_INIT:
+        case WIRELESS_STATE_DISABLED:
             WM_Finish();
-            func_ov015_0210a534(1);
+            SetWirelessFinished(1);
             break;
-        case 8:
-        case 9:
-            if (func_ov015_0210a558() == 0) {
-                u8 *a = func_ov015_0210a638();
-                func_ov015_02109420();
-                *(u32 *) (a + 28) = 1;
+        case WIRELESS_STATE_PARENT_OPEN:
+        case WIRELESS_STATE_CHILD_JOINED:
+            if (GetConnectedFlag() == 0) {
+                u8 *control = GetWirelessControl();
+                ResetWireless();
+                *(u32 *) (control + 28) = 1;
             }
             break;
     }
 }
 
 u32 func_ov015_02108c8c() {
-    return *(u32 *) (func_ov015_0210a638() + 32);
+    return *(u32 *) (GetWirelessControl() + 32);
 }
 
-void func_ov015_02108c34(u32 param_1) {
-    if (data_ov015_0210a824 != 0) {
-        data_ov015_0210a824("%s -> ", data_ov015_0210a774[data_ov015_0210a820->mUnk_104c]);
+void SetBeaconState(u32 state) {
+    if (gBeaconDebugPrint != NULL) {
+        gBeaconDebugPrint("%s -> ", gBeaconStateNames[gBeaconDownload->mState]);
     }
-    data_ov015_0210a820->mUnk_104c = param_1;
-    if (data_ov015_0210a824 != 0) {
-        data_ov015_0210a824("%s\n", data_ov015_0210a774[data_ov015_0210a820->mUnk_104c]);
-    }
-}
-
-void func_ov015_02108c14(s32 param_1) {
-    if (data_ov015_0210a820->mUnk_104c - 9 > 1) {
-        data_ov015_0210a820->mUnk_1050 = param_1;
+    gBeaconDownload->mState = state;
+    if (gBeaconDebugPrint != NULL) {
+        gBeaconDebugPrint("%s\n", gBeaconStateNames[gBeaconDownload->mState]);
     }
 }
 
-BOOL func_ov015_02108b84() {
-    if (data_ov015_0210a820->mUnk_104c == 4) {
+void SetBeaconError(s32 errorCode) {
+    if (gBeaconDownload->mState - BEACON_STATE_ERROR > 1) {
+        gBeaconDownload->mErrorCode = errorCode;
+    }
+}
+
+BOOL StartBeaconSearch() {
+    if (gBeaconDownload->mState == BEACON_STATE_CONNECTED) {
         func_020c80ec();
     }
-    func_ov015_02108c34(2);
-    data_ov015_0210a820->mUnk_0fc8_h[2] = 0xffff;
-    data_ov015_0210a820->mUnk_0fc8_h[1] = 0xffff;
-    data_ov015_0210a820->mUnk_0fc8_h[0] = 0xffff;
-    if (!func_ov015_02108a84()) {
-        func_ov015_02108c34(9);
-        if (data_ov015_0210a820->mUnk_1078 != 0) {
-            data_ov015_0210a820->mUnk_1078(4);
+    SetBeaconState(BEACON_STATE_SCANNING);
+    gBeaconDownload->mScanBssidHalves[2] = 0xffff;
+    gBeaconDownload->mScanBssidHalves[1] = 0xffff;
+    gBeaconDownload->mScanBssidHalves[0] = 0xffff;
+    if (!StartBeaconScan()) {
+        SetBeaconState(BEACON_STATE_ERROR);
+        if (gBeaconDownload->mEventCallback != NULL) {
+            gBeaconDownload->mEventCallback(BEACON_EVENT_ERROR);
         }
         return FALSE;
     }
-    data_ov015_0210a820->mUnk_1054 = 2;
-    if (data_ov015_0210a820->mUnk_1078 != 0) {
-        data_ov015_0210a820->mUnk_1078(0);
+    gBeaconDownload->mReceiveState = BEACON_RECEIVE_SEARCHING;
+    if (gBeaconDownload->mEventCallback != NULL) {
+        gBeaconDownload->mEventCallback(BEACON_EVENT_SEARCHING);
     }
     return TRUE;
 }
 
-BOOL func_ov015_02108a84() {
-    if (data_ov015_0210a820->mUnk_104c != 2) {
+BOOL StartBeaconScan() {
+    if (gBeaconDownload->mState != BEACON_STATE_SCANNING) {
         func_020c80ec();
     }
-    u16 a = WM_GetAllowedChannel();
+    u16 allowed = WM_GetAllowedChannel();
     s32 i;
-    if (a == 0x8000) {
-        func_ov015_02108c14(3);
-        return 0;
+    if (allowed == 0x8000) {
+        SetBeaconError(3);
+        return FALSE;
     }
-    if (a == 0) {
-        func_ov015_02108c14(22);
-        return 0;
+    if (allowed == 0) {
+        SetBeaconError(22);
+        return FALSE;
     }
-    u16 *b = &data_ov015_0210a820->mUnk_1072;
-    s32 c = *b;
-    if ((u32) c >= 16) {
-        c -= 16;
+    u16 *cursor = &gBeaconDownload->mChannelCursor;
+    s32 channel = *cursor;
+    if ((u32) channel >= 16) {
+        channel -= 16;
         for (i = 0; i < 13; i++) {
-            c = (c + 1) % 13;
-            if (a & 1 << c) {
+            channel = (channel + 1) % 13;
+            if (allowed & 1 << channel) {
                 break;
             }
         }
 
-        data_ov015_0210a820->mUnk_1072 = c + 16;
-        data_ov015_0210a820->mUnk_0fc4 = c + 1;
+        gBeaconDownload->mChannelCursor = channel + 16;
+        gBeaconDownload->mScanChannel = channel + 1;
     } else {
-        data_ov015_0210a820->mUnk_0fc4 = c;
+        gBeaconDownload->mScanChannel = channel;
     }
-    data_ov015_0210a820->mUnk_0fc6 = 220;
-    data_ov015_0210a820->mUnk_0fc0 = data_ov015_0210a820->mUnk_0f00;
-    if (data_ov015_0210a820->mUnk_1054 == 3) {
+    gBeaconDownload->mScanPeriod = 220;
+    gBeaconDownload->mScanBuffer = gBeaconDownload->mBeaconBuffer;
+    if (gBeaconDownload->mReceiveState == BEACON_RECEIVE_PARENT_CHOSEN) {
         s32 j;
         for (j = 0; j < 6; j++) {
-            data_ov015_0210a820->mUnk_0fc8[j] = data_ov015_0210a820->mUnk_106c[j];
+            gBeaconDownload->mScanBssid[j] = gBeaconDownload->mParentMacAddress[j];
         }
     }
-    s32 d = func_020d18ac(func_ov015_02108940, &data_ov015_0210a820->mUnk_0fc0);
-    if (d != 2) {
-        func_ov015_02108c14(d);
-        return 0;
+    s32 result = func_020d18ac(ReceiveBeaconScanReply, &gBeaconDownload->mScanBuffer);
+    if (result != 2) {
+        SetBeaconError(result);
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_ov015_02108940(WirelessMessage *param_1) {
-    if (param_1->mResultCode != 0) {
-        func_ov015_02108c14(param_1->mResultCode);
-        func_ov015_02108c34(9);
-        if (data_ov015_0210a820->mUnk_1078 != 0) {
-            data_ov015_0210a820->mUnk_1078(4);
+void ReceiveBeaconScanReply(WirelessMessage *message) {
+    if (message->mResultCode != 0) {
+        SetBeaconError(message->mResultCode);
+        SetBeaconState(BEACON_STATE_ERROR);
+        if (gBeaconDownload->mEventCallback != NULL) {
+            gBeaconDownload->mEventCallback(BEACON_EVENT_ERROR);
         }
         return;
     }
-    if (data_ov015_0210a820->mUnk_104c != 2) {
-        if (!func_ov015_02108920()) {
-            func_ov015_02108c34(9);
-            if (data_ov015_0210a820->mUnk_1078 != 0) {
-                data_ov015_0210a820->mUnk_1078(4);
+    if (gBeaconDownload->mState != BEACON_STATE_SCANNING) {
+        if (!StopBeaconScan()) {
+            SetBeaconState(BEACON_STATE_ERROR);
+            if (gBeaconDownload->mEventCallback != NULL) {
+                gBeaconDownload->mEventCallback(BEACON_EVENT_ERROR);
             }
         }
         return;
     }
-    switch (param_1->mReplyState) {
+    switch (message->mReplyState) {
         case 3:
             return;
         case 4:
             break;
         case 5:
-            DC_InvalidateRange(data_ov015_0210a820->mUnk_0f00, 0xc0);
-            if (param_1->mGameInfoLength < 8 || param_1->mGameInfo.mGgid != 0x179) {
-                if (data_ov015_0210a824 != 0) {
-                    data_ov015_0210a824("not my parent ggid (%d != %d)\n", param_1->mGameInfo.mGgid, 0x179);
+            DC_InvalidateRange(gBeaconDownload->mBeaconBuffer, 0xc0);
+            if (message->mGameInfoLength < 8 || message->mGameInfo.mGgid != BEACON_GGID) {
+                if (gBeaconDebugPrint != NULL) {
+                    gBeaconDebugPrint("not my parent ggid (%d != %d)\n", message->mGameInfo.mGgid, BEACON_GGID);
                 }
             } else {
-                data_ov015_0210a820->mUnk_1068 = param_1->mAid;
-                if (data_ov015_0210a820->mUnk_1054 == 2) {
+                gBeaconDownload->mLinkLevel = message->mAid;
+                if (gBeaconDownload->mReceiveState == BEACON_RECEIVE_SEARCHING) {
                     s32 i;
-                    func_ov015_02108628(&param_1->mGameInfo.mUserGameInfo);
+                    ResetBeaconDownload(&message->mGameInfo.mUserGameInfo);
                     for (i = 0; i < 6; i++) {
-                        data_ov015_0210a820->mUnk_106c[i] = param_1->mMacAddress[i];
+                        gBeaconDownload->mParentMacAddress[i] = message->mMacAddress[i];
                     }
-                    data_ov015_0210a820->mUnk_1072 -= 15;
-                    if (data_ov015_0210a820->mUnk_1078 != 0) {
-                        data_ov015_0210a820->mUnk_1078(1);
+                    gBeaconDownload->mChannelCursor -= 15;
+                    if (gBeaconDownload->mEventCallback != NULL) {
+                        gBeaconDownload->mEventCallback(BEACON_EVENT_PARENT_FOUND);
                     }
                 }
-                if (func_ov015_021084e4(&param_1->mGameInfo.mUserGameInfo)) {
-                    data_ov015_0210a820->mUnk_1054 = 4;
+                if (StoreBeaconChunk(&message->mGameInfo.mUserGameInfo)) {
+                    gBeaconDownload->mReceiveState = BEACON_RECEIVE_COMPLETE;
                     func_ov015_02108784();
                     return;
                 }
             }
             break;
     }
-    if (!func_ov015_02108a84()) {
-        func_ov015_02108c34(9);
-        if (data_ov015_0210a820->mUnk_1078 != 0) {
-            data_ov015_0210a820->mUnk_1078(4);
+    if (!StartBeaconScan()) {
+        SetBeaconState(BEACON_STATE_ERROR);
+        if (gBeaconDownload->mEventCallback != NULL) {
+            gBeaconDownload->mEventCallback(BEACON_EVENT_ERROR);
         }
     }
 }
 
-BOOL func_ov015_02108920() {
-    s32 a = WM_EndScan(func_ov015_02108904);
-    if (a != 2) {
-        func_ov015_02108c14(a);
+BOOL StopBeaconScan() {
+    s32 result = WM_EndScan(ReceiveBeaconScanEndReply);
+    if (result != 2) {
+        SetBeaconError(result);
         return FALSE;
     }
     return TRUE;
 }
 
-void func_ov015_02108904(WirelessMessage *param_1) {
-    if (param_1->mResultCode != 0) {
-        func_ov015_02108c14(param_1->mResultCode);
+void ReceiveBeaconScanEndReply(WirelessMessage *message) {
+    if (message->mResultCode != 0) {
+        SetBeaconError(message->mResultCode);
     } else {
-        func_ov015_02108c34(1);
+        SetBeaconState(BEACON_STATE_IDLE);
     }
 }
 
-void func_ov015_021088d0(WirelessMessage *param_1) {
-    if (param_1->mResultCode != 0) {
-        func_ov015_02108c34(10);
+void ReceiveBeaconEndReply(WirelessMessage *message) {
+    if (message->mResultCode != 0) {
+        SetBeaconState(10);
     } else {
-        func_ov015_02108c34(0);
-        if (data_ov015_0210a820->mUnk_1078 != 0) {
-            data_ov015_0210a820->mUnk_1078(3);
+        SetBeaconState(BEACON_STATE_STOP);
+        if (gBeaconDownload->mEventCallback != NULL) {
+            gBeaconDownload->mEventCallback(BEACON_EVENT_STOPPED);
         }
     }
 }
 
-BOOL func_ov015_021088a8() {
-    data_ov015_0210a820->mUnk_1050 = 0;
-    if (func_ov015_02108840()) {
+BOOL StartBeaconRadio() {
+    gBeaconDownload->mErrorCode = 0;
+    if (InitBeaconRadio()) {
         return TRUE;
     }
     return FALSE;
 }
 
-void func_ov015_02108878(WirelessMessage *param_1) {
-    if (param_1->mResultCode == 8) {
-        func_ov015_02108c34(9);
-        if (data_ov015_0210a820->mUnk_1078 != 0) {
-            data_ov015_0210a820->mUnk_1078(4);
+void ReceiveBeaconIndication(WirelessMessage *message) {
+    if (message->mResultCode == 8) {
+        SetBeaconState(BEACON_STATE_ERROR);
+        if (gBeaconDownload->mEventCallback != NULL) {
+            gBeaconDownload->mEventCallback(BEACON_EVENT_ERROR);
         }
         func_020c80ec();
     }
 }
 
-BOOL func_ov015_02108840() {
-    func_ov015_02108c34(3);
-    s32 a = WM_Initialize(data_ov015_0210a820, func_ov015_02108800, 2);
-    if (a != 2) {
-        func_ov015_02108c14(a);
-        func_ov015_02108c34(10);
+BOOL InitBeaconRadio() {
+    SetBeaconState(BEACON_STATE_BUSY);
+    s32 result = WM_Initialize(gBeaconDownload, ReceiveBeaconInitReply, 2);
+    if (result != 2) {
+        SetBeaconError(result);
+        SetBeaconState(10);
         return FALSE;
     }
     return TRUE;
 }
 
-void func_ov015_02108800(WirelessMessage *param_1) {
-    if (param_1->mResultCode != 0) {
-        func_ov015_02108c14(param_1->mResultCode);
-        func_ov015_02108c34(10);
+void ReceiveBeaconInitReply(WirelessMessage *message) {
+    if (message->mResultCode != 0) {
+        SetBeaconError(message->mResultCode);
+        SetBeaconState(10);
     } else {
-        s32 a = func_020d16ac(func_ov015_02108878);
-        if (a != 0) {
-            func_ov015_02108c14(a);
-            func_ov015_02108c34(10);
+        s32 result = func_020d16ac(ReceiveBeaconIndication);
+        if (result != 0) {
+            SetBeaconError(result);
+            SetBeaconState(10);
         } else {
-            func_ov015_02108c34(1);
-            func_ov015_02108b84();
+            SetBeaconState(BEACON_STATE_IDLE);
+            StartBeaconSearch();
         }
     }
 }
 
-BOOL func_ov015_021087ac() {
-    if (data_ov015_0210a820->mUnk_104c != 1) {
+BOOL EndBeaconRadio() {
+    if (gBeaconDownload->mState != BEACON_STATE_IDLE) {
         func_020c80ec();
     }
-    func_ov015_02108c34(3);
-    if (WM_End(func_ov015_021088d0) != 2) {
-        func_ov015_02108c34(9);
-        if (data_ov015_0210a820->mUnk_1078 != 0) {
-            data_ov015_0210a820->mUnk_1078(4);
+    SetBeaconState(BEACON_STATE_BUSY);
+    if (WM_End(ReceiveBeaconEndReply) != 2) {
+        SetBeaconState(BEACON_STATE_ERROR);
+        if (gBeaconDownload->mEventCallback != NULL) {
+            gBeaconDownload->mEventCallback(BEACON_EVENT_ERROR);
         }
         return FALSE;
     }
@@ -1525,109 +1533,109 @@ BOOL func_ov015_021087ac() {
 }
 
 void func_ov015_02108784() {
-    if (data_ov015_0210a820->mUnk_104c == 1) {
-        func_ov015_021087ac();
+    if (gBeaconDownload->mState == BEACON_STATE_IDLE) {
+        EndBeaconRadio();
     } else {
-        func_ov015_0210875c();
+        ResetBeaconRadio();
     }
 }
 
-BOOL func_ov015_0210875c() {
-    func_ov015_02108c34(3);
-    s32 a = WM_Reset(func_ov015_02108720);
-    if (a != 2) {
-        func_ov015_02108c14(a);
+BOOL ResetBeaconRadio() {
+    SetBeaconState(BEACON_STATE_BUSY);
+    s32 result = WM_Reset(ReceiveBeaconResetReply);
+    if (result != 2) {
+        SetBeaconError(result);
         return FALSE;
     }
     return TRUE;
 }
 
-void func_ov015_02108720(WirelessMessage *param_1) {
-    if (param_1->mResultCode != 0) {
-        func_ov015_02108c34(9);
-        func_ov015_02108c14(param_1->mResultCode);
-        if (data_ov015_0210a820->mUnk_1078 != 0) {
-            data_ov015_0210a820->mUnk_1078(4);
+void ReceiveBeaconResetReply(WirelessMessage *message) {
+    if (message->mResultCode != 0) {
+        SetBeaconState(BEACON_STATE_ERROR);
+        SetBeaconError(message->mResultCode);
+        if (gBeaconDownload->mEventCallback != NULL) {
+            gBeaconDownload->mEventCallback(BEACON_EVENT_ERROR);
         }
     } else {
-        func_ov015_02108c34(1);
-        func_ov015_021087ac();
+        SetBeaconState(BEACON_STATE_IDLE);
+        EndBeaconRadio();
     }
 }
 
-BOOL func_ov015_021086a8(u8 *param_1, void (*param_2)(u32), u32 param_3) {
-    Unk0210a820 *a = (Unk0210a820 *) ((param_3 + 31) & ~31);
-    data_ov015_0210a820 = a;
-    a->mUnk_104c = 0;
-    data_ov015_0210a820->mUnk_1054 = 1;
-    data_ov015_0210a820->mUnk_1074 = param_1;
-    data_ov015_0210a820->mUnk_1058 = 0;
-    data_ov015_0210a820->mUnk_105a = 0;
-    data_ov015_0210a820->mUnk_1078 = param_2;
-    data_ov015_0210a820->mUnk_1072 = 16;
-    data_ov015_0210a820->mUnk_1048 = 0;
-    data_ov015_0210a820->mUnk_1068 = -1;
-    return func_ov015_021088a8();
+BOOL func_ov015_021086a8(u8 *dataBuffer, void (*eventCallback)(u32), u32 workMemory) {
+    BeaconDownload *work = (BeaconDownload *) ((workMemory + 31) & ~31);
+    gBeaconDownload = work;
+    work->mState = BEACON_STATE_STOP;
+    gBeaconDownload->mReceiveState = BEACON_RECEIVE_INIT;
+    gBeaconDownload->mDataBuffer = dataBuffer;
+    gBeaconDownload->mChunkCount = 0;
+    gBeaconDownload->mReceivedChunkCount = 0;
+    gBeaconDownload->mEventCallback = eventCallback;
+    gBeaconDownload->mChannelCursor = 16;
+    gBeaconDownload->mHasInfoChunk = 0;
+    gBeaconDownload->mLinkLevel = -1;
+    return StartBeaconRadio();
 }
 
-void func_ov015_02108628(UserGameInfo *param_1) {
-    data_ov015_0210a820->mUnk_1048 = 0;
-    data_ov015_0210a820->mUnk_1054 = 3;
-    data_ov015_0210a820->mUnk_1056 = param_1->mUnk_00_h;
-    data_ov015_0210a820->mUnk_105c = param_1->mUnk_04_w;
-    Unk0210a820 *a = data_ov015_0210a820;
-    a->mUnk_1058 = (a->mUnk_105c - 1) / 104 + 1;
-    data_ov015_0210a820->mUnk_105a = 0;
-    data_ov015_0210a820->mUnk_1060 = 0;
+void ResetBeaconDownload(UserGameInfo *info) {
+    gBeaconDownload->mHasInfoChunk = 0;
+    gBeaconDownload->mReceiveState = BEACON_RECEIVE_PARENT_CHOSEN;
+    gBeaconDownload->mChecksum = info->mUnk_00_h;
+    gBeaconDownload->mDataSize = info->mUnk_04_w;
+    BeaconDownload *work = gBeaconDownload;
+    work->mChunkCount = (work->mDataSize - 1) / BEACON_CHUNK_SIZE + 1;
+    gBeaconDownload->mReceivedChunkCount = 0;
+    gBeaconDownload->mMismatchCount = 0;
     s32 i;
-    for (i = 0; i < data_ov015_0210a820->mUnk_1058; i++) {
-        data_ov015_0210a820->mUnk_107c[i] = 0;
+    for (i = 0; i < gBeaconDownload->mChunkCount; i++) {
+        gBeaconDownload->mChunkReceived[i] = 0;
     }
 }
 
-BOOL func_ov015_021084e4(UserGameInfo *param_1) {
-    Unk0210a820 *a = data_ov015_0210a820;
-    if (a->mUnk_1056 != param_1->mUnk_00_h || a->mUnk_105c != param_1->mUnk_04_w) {
-        u32 b = a->mUnk_1060++;
-        if (b >= 16) {
-            func_ov015_02108628(param_1);
-            if (data_ov015_0210a820->mUnk_1078 != 0) {
-                data_ov015_0210a820->mUnk_1078(5);
+BOOL StoreBeaconChunk(UserGameInfo *info) {
+    BeaconDownload *work = gBeaconDownload;
+    if (work->mChecksum != info->mUnk_00_h || work->mDataSize != info->mUnk_04_w) {
+        u32 mismatches = work->mMismatchCount++;
+        if (mismatches >= 16) {
+            ResetBeaconDownload(info);
+            if (gBeaconDownload->mEventCallback != NULL) {
+                gBeaconDownload->mEventCallback(BEACON_EVENT_DATA_CHANGED);
             }
         } else {
             return FALSE;
         }
     }
-    u32 c = param_1->mUnk_02_h;
-    if (c == 0xffff) {
-        MIi_CpuCopy32(param_1->mUnk_08_b, data_ov015_0210a820->mUnk_0fe0, 104);
-        data_ov015_0210a820->mUnk_1048 = 1;
+    u32 chunk = info->mUnk_02_h;
+    if (chunk == BEACON_INFO_CHUNK) {
+        MIi_CpuCopy32(info->mUnk_08_b, gBeaconDownload->mInfoChunk, BEACON_CHUNK_SIZE);
+        gBeaconDownload->mHasInfoChunk = 1;
     } else {
-        data_ov015_0210a820->mUnk_1064 = c;
-        a = data_ov015_0210a820;
-        if (param_1->mUnk_02_h >= a->mUnk_1058) {
-            if (a->mUnk_1078 != 0) {
-                a->mUnk_1078(4);
+        gBeaconDownload->mChunkIndex = chunk;
+        work = gBeaconDownload;
+        if (info->mUnk_02_h >= work->mChunkCount) {
+            if (work->mEventCallback != NULL) {
+                work->mEventCallback(BEACON_EVENT_ERROR);
             }
-            func_ov015_02108c34(9);
+            SetBeaconState(BEACON_STATE_ERROR);
         }
-        a = data_ov015_0210a820;
-        u8 *q = a->mUnk_107c;
-        if (q[param_1->mUnk_02_h] == 0) {
-            q[param_1->mUnk_02_h] = 1;
-            a = data_ov015_0210a820;
-            c = param_1->mUnk_02_h;
-            if (c == a->mUnk_1058 - 1) {
-                c *= 104;
-                MIi_CpuCopy32(param_1->mUnk_08_b, a->mUnk_1074 + c, a->mUnk_105c - c);
+        work = gBeaconDownload;
+        u8 *flags = work->mChunkReceived;
+        if (flags[info->mUnk_02_h] == 0) {
+            flags[info->mUnk_02_h] = 1;
+            work = gBeaconDownload;
+            chunk = info->mUnk_02_h;
+            if (chunk == work->mChunkCount - 1) {
+                chunk *= BEACON_CHUNK_SIZE;
+                MIi_CpuCopy32(info->mUnk_08_b, work->mDataBuffer + chunk, work->mDataSize - chunk);
             } else {
-                MIi_CpuCopy32(param_1->mUnk_08_b, a->mUnk_1074 + c * 104, 104);
+                MIi_CpuCopy32(info->mUnk_08_b, work->mDataBuffer + chunk * BEACON_CHUNK_SIZE, 104);
             }
-            data_ov015_0210a820->mUnk_105a++;
-            a = data_ov015_0210a820;
-            if (a->mUnk_105a == a->mUnk_1058) {
-                if (a->mUnk_1078 != 0) {
-                    a->mUnk_1078(2);
+            gBeaconDownload->mReceivedChunkCount++;
+            work = gBeaconDownload;
+            if (work->mReceivedChunkCount == work->mChunkCount) {
+                if (work->mEventCallback != NULL) {
+                    work->mEventCallback(BEACON_EVENT_COMPLETE);
                 }
                 return TRUE;
             }
@@ -1636,36 +1644,36 @@ BOOL func_ov015_021084e4(UserGameInfo *param_1) {
     return FALSE;
 }
 
-u16 func_ov015_021084b8(u16 *param_1, u32 param_2) {
-    u16 a = 0;
+u16 ComputeRotatingChecksum(u16 *data, u32 size) {
+    u16 sum = 0;
     u16 i = 0;
-    u32 n = param_2 >> 1;
-    for (; i < n; i++) {
-        a += param_1[i];
-        a = (a << 1) | (a >> 15);
+    u32 halfCount = size >> 1;
+    for (; i < halfCount; i++) {
+        sum += data[i];
+        sum = (sum << 1) | (sum >> 15);
     }
-    return a;
+    return sum;
 }
 
 u16 func_ov015_021084a4() {
-    return data_ov015_0210a820->mUnk_105a;
+    return gBeaconDownload->mReceivedChunkCount;
 }
 
 u16 func_ov015_02108490() {
-    return data_ov015_0210a820->mUnk_1058;
+    return gBeaconDownload->mChunkCount;
 }
 
 u32 func_ov015_0210847c() {
-    return data_ov015_0210a820->mUnk_105c;
+    return gBeaconDownload->mDataSize;
 }
 
 BOOL func_ov015_02108440() {
-    u16 a = func_ov015_021084b8((u16 *) data_ov015_0210a820->mUnk_1074, data_ov015_0210a820->mUnk_105c);
-    return data_ov015_0210a820->mUnk_1056 == a;
+    u16 sum = ComputeRotatingChecksum((u16 *) gBeaconDownload->mDataBuffer, gBeaconDownload->mDataSize);
+    return gBeaconDownload->mChecksum == sum;
 }
 
 s32 func_ov015_0210842c() {
-    return data_ov015_0210a820->mUnk_1068;
+    return gBeaconDownload->mLinkLevel;
 }
 
 u32 func_ov015_02108424() {
@@ -1673,8 +1681,8 @@ u32 func_ov015_02108424() {
 }
 
 u8 *func_ov015_02108400() {
-    if (data_ov015_0210a820->mUnk_1048 != 0) {
-        return data_ov015_0210a820->mUnk_0fe0;
+    if (gBeaconDownload->mHasInfoChunk != 0) {
+        return gBeaconDownload->mInfoChunk;
     }
-    return 0;
+    return NULL;
 }

@@ -6,68 +6,69 @@
 #include "callees_020ca000.h"
 #include "ov015/code_02108400.h"
 
-u32 func_ov015_0210a2f0(u32 a, u32 b, u32 *c) {
+// XORs the words with a linear congruential stream; the same call scrambles and unscrambles.
+u32 XorWithRandom(u32 seed, u32 size, u32 *data) {
     u32 i = 0;
-    u32 n = b >> 2;
-    u32 *p = c;
-    for (; i < n; i++) {
-        u16 x;
-        u16 y;
-        a = a * 0x5d588b65 + 0x269ec3;
-        x = a >> 16;
-        a = a * 0x5d588b65 + 0x269ec3;
-        y = a >> 16;
-        *p ^= (x << 16) | y;
-        p++;
+    u32 wordCount = size >> 2;
+    u32 *word = data;
+    for (; i < wordCount; i++) {
+        u16 high;
+        u16 low;
+        seed = seed * 0x5d588b65 + 0x269ec3;
+        high = seed >> 16;
+        seed = seed * 0x5d588b65 + 0x269ec3;
+        low = seed >> 16;
+        *word ^= (high << 16) | low;
+        word++;
     }
-    return a;
+    return seed;
 }
 
-void Unk0210a210::func_ov015_0210a210(void *param_2, u32 param_3, u32 param_4, u32 param_5) {
-    Unk0210a210B *a = func_ov015_0210a484();
-    mUnk_00.mUnk_00_0 = a[0].mUnk_00_0;
-    mUnk_00.mUnk_00_8 = a[0].mUnk_00_8;
-    mUnk_00.mUnk_00_12 = a[0].mUnk_00_12;
-    mUnk_00.mUnk_00_16 = func_ov015_0210a338();
-    mUnk_04.mUnk_00_0 = a[1].mUnk_00_0;
-    mUnk_04.mUnk_00_8 = a[1].mUnk_00_8;
-    mUnk_04.mUnk_00_12 = a[1].mUnk_00_12;
-    mUnk_04.mUnk_00_16 = 0;
-    mUnk_08 = param_5;
-    mUnk_09 = param_4;
-    mUnk_0a = GetCRC16(0, param_2, param_3);
-    mUnk_0c_0 = func_ov015_0210a350();
-    mUnk_0c_8 = param_3;
-    if (param_3 != 0) {
-        MI_CpuCopy8(param_2, (u8 *) this + mUnk_0c_0, param_3);
+void WirelessPacket::BuildPacket(void *data, u32 size, u32 resend, u32 transferId) {
+    Unk0210a210B *tags = GetBeaconTags();
+    mLinkTag.mProtocolId = tags[0].mProtocolId;
+    mLinkTag.mVersion = tags[0].mVersion;
+    mLinkTag.mEncryption = tags[0].mEncryption;
+    mLinkTag.mSeedOrMatchId = MakeScrambleSeed();
+    mGameTag.mProtocolId = tags[1].mProtocolId;
+    mGameTag.mVersion = tags[1].mVersion;
+    mGameTag.mEncryption = tags[1].mEncryption;
+    mGameTag.mSeedOrMatchId = 0;
+    mTransferId = transferId;
+    mResend = resend;
+    mCrc = GetCRC16(0, data, size);
+    mHeaderSize = GetPacketHeaderSize();
+    mDataSize = size;
+    if (size != 0) {
+        MI_CpuCopy8(data, (u8 *) this + mHeaderSize, size);
     }
-    func_ov015_0210a648(this);
-    if (a[0].mUnk_00_12 == 1) {
-        func_ov015_0210a2f0(mUnk_00.mUnk_00_16, param_3 + mUnk_0c_0 - 4, (u32 *) &mUnk_04);
+    NopWirelessPacket(this);
+    if (tags[0].mEncryption == 1) {
+        XorWithRandom(mLinkTag.mSeedOrMatchId, size + mHeaderSize - 4, (u32 *) &mGameTag);
     }
 }
 
-struct Unk0210a1e0 {
-    u32 mUnk_00_0 : 12;
-    u32 mUnk_00_12 : 4;
-    u32 mUnk_00_16 : 16;
-    u32 mUnk_04[2];
-    u32 mUnk_0c_0 : 8;
-    u32 mUnk_0c_8 : 24;
-    u32 mUnk_10[1];
+struct WirelessPacketView {
+    u32 mIdAndVersion : 12;
+    u32 mEncryption : 4;
+    u32 mSeed : 16;
+    u32 mScrambledHeader[2];
+    u32 mHeaderSize : 8;
+    u32 mDataSize : 24;
+    u32 mData[1];
 };
 
-void func_ov015_0210a1e0(Unk0210a1e0 *param_1) {
-    func_ov015_0210a484();
-    if (param_1->mUnk_00_12 == 1) {
-        u32 a = func_ov015_0210a2f0(param_1->mUnk_00_16, 12, param_1->mUnk_04);
-        func_ov015_0210a2f0(a, param_1->mUnk_0c_0 + param_1->mUnk_0c_8 - 16, param_1->mUnk_10);
+void UnscrambleWirelessPacket(WirelessPacketView *packet) {
+    GetBeaconTags();
+    if (packet->mEncryption == 1) {
+        u32 seed = XorWithRandom(packet->mSeed, 12, packet->mScrambledHeader);
+        XorWithRandom(seed, packet->mHeaderSize + packet->mDataSize - 16, packet->mData);
     }
 }
 
-s32 func_ov015_0210a1c0(u8 *p) {
-    if (*(u16 *) (p + 10) == GetCRC16(0, p + p[12], *(u32 *) (p + 12) >> 8)) {
-        return 1;
+s32 IsPacketCrcOk(u8 *packet) {
+    if (*(u16 *) (packet + 10) == GetCRC16(0, packet + packet[12], *(u32 *) (packet + 12) >> 8)) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
