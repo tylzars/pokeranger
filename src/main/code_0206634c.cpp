@@ -9,32 +9,54 @@
 
 #pragma thumb off
 
-void func_0206634c(s32 a, s32 b) {
-    s32 *p = &data_020f4590[b].mUnk_0c;
-    if (p[1] <= 0) {
-        return;
-    }
-    if (a == 0) {
-        p[0] = p[0] + p[2];
-    }
-    s32 t = (a + p[0]) << p[3];
-    while (t > 192) {
-        t -= 192;
-    }
-    s32 r = (t * 0x3244) / 192;
-    s32 v = p[1] << 12;
-    s32 s;
-    if (r >= 0) {
-        s = data_020df688[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    } else {
-        s = -data_020df688[(((-r << 16) / 0x6488 & 0xffff) >> 4) * 2];
-    }
-    s32 m = MUL_FIXED12_ROUNDED(v, s);
-    if (func_020666fc(b) == 0) {
-        func_01ffece4(b, m >> 12, 0);
-    } else {
-        func_02066480(b, m >> 12);
-    }
+void func_02066714(s32 a, s32 b) {
+    data_020f4590[a].mUnk_00 = b;
+}
+
+s32 func_020666fc(s32 a) {
+    return data_020f4590[a].mUnk_08;
+}
+
+void func_020666e4(s32 a, s32 b) {
+    data_020f4590[a].mUnk_08 = b;
+}
+
+void func_020666b8(s32 a, s32 b) {
+    reg_G2S_DB_BG3OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+}
+
+void func_0206668c(s32 a, s32 b) {
+    reg_G2S_DB_BG2OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+}
+
+void func_02066660(s32 a, s32 b) {
+    reg_G2S_DB_BG1OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+}
+
+void func_02066634(s32 a, s32 b) {
+    reg_G2S_DB_BG0OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+}
+
+void func_02066608(s32 a, s32 b) {
+    reg_G2_BG3OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+}
+
+void func_020665dc(s32 a, s32 b) {
+    reg_G2_BG2OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+}
+
+void func_020665b0(s32 a, s32 b) {
+    reg_G2_BG1OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+}
+
+void func_02066584(s32 a, s32 b) {
+    reg_G2_BG0OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
+}
+
+void func_02066540(s32 a) {
+    void (*t[8])(s32, s32) = {func_02066584, func_020665b0, func_020665dc, func_02066608,
+                              func_02066634, func_02066660, func_0206668c, func_020666b8};
+    t[a](0, 4);
 }
 
 void func_02066480(s32 a, s32 b) {
@@ -66,52 +88,30 @@ void func_02066480(s32 a, s32 b) {
     *r = (x >> 4) + (b << 7);
 }
 
-void func_02066540(s32 a) {
-    void (*t[8])(s32, s32) = {func_02066584, func_020665b0, func_020665dc, func_02066608,
-                              func_02066634, func_02066660, func_0206668c, func_020666b8};
-    t[a](0, 4);
-}
-
-void func_02066584(s32 a, s32 b) {
-    reg_G2_BG0OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
-}
-
-void func_020665b0(s32 a, s32 b) {
-    reg_G2_BG1OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
-}
-
-void func_020665dc(s32 a, s32 b) {
-    reg_G2_BG2OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
-}
-
-void func_02066608(s32 a, s32 b) {
-    reg_G2_BG3OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
-}
-
-void func_02066634(s32 a, s32 b) {
-    reg_G2S_DB_BG0OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
-}
-
-void func_02066660(s32 a, s32 b) {
-    reg_G2S_DB_BG1OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
-}
-
-void func_0206668c(s32 a, s32 b) {
-    reg_G2S_DB_BG2OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
-}
-
-void func_020666b8(s32 a, s32 b) {
-    reg_G2S_DB_BG3OFS = (a & 0x1ff) | ((b << 16) & 0x1ff0000);
-}
-
-void func_020666e4(s32 a, s32 b) {
-    data_020f4590[a].mUnk_08 = b;
-}
-
-s32 func_020666fc(s32 a) {
-    return data_020f4590[a].mUnk_08;
-}
-
-void func_02066714(s32 a, s32 b) {
-    data_020f4590[a].mUnk_00 = b;
+void func_0206634c(s32 a, s32 b) {
+    s32 *p = &data_020f4590[b].mUnk_0c;
+    if (p[1] <= 0) {
+        return;
+    }
+    if (a == 0) {
+        p[0] = p[0] + p[2];
+    }
+    s32 t = (a + p[0]) << p[3];
+    while (t > 192) {
+        t -= 192;
+    }
+    s32 r = (t * 0x3244) / 192;
+    s32 v = p[1] << 12;
+    s32 s;
+    if (r >= 0) {
+        s = data_020df688[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    } else {
+        s = -data_020df688[(((-r << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    }
+    s32 m = MUL_FIXED12_ROUNDED(v, s);
+    if (func_020666fc(b) == 0) {
+        func_01ffece4(b, m >> 12, 0);
+    } else {
+        func_02066480(b, m >> 12);
+    }
 }

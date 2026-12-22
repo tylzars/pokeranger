@@ -1,4 +1,9 @@
 # Data symbols the original link kept although nothing references them.
+_ZN18UnkStruct_0206fb6c13func_0206fc5cEv
+_ZTV13EffectControl
+_Z13func_02045960P11Unk020079b0
+_Z13func_020649b8v
+_Z13func_020649bcv
 NopAlwaysBitThirtyUncalled
 _Z13func_020d5614i
 _Z13func_02000b44v

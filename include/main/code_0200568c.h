@@ -22,8 +22,8 @@ public:
     virtual ~CollCommon();
     virtual void func_v2(CollCommon *a);
     virtual s32 vfunc_3();
-    virtual Vec3 *vfunc_4();
-    virtual Vec3 *vfunc_5();
+    virtual Vec3 *vfunc_4() = 0;
+    virtual Vec3 *vfunc_5() = 0;
     virtual s32 vfunc_6();
     virtual s32 vfunc_7();
 
