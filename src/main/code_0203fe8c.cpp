@@ -1,10 +1,11 @@
 #include "main/code_0203fe8c.h"
 #include "main/code_02040fe0.h"
 
+// Resets the per-action flags and values to their starting values.
 void UnkStruct_020346f0::func_0203fe8c() {
     mUnk_2b6 = 1;
     func_02040fe0(1);
-    mRunning = 0;
+    mRunning = FALSE;
     mFootstepsEnabled = 0;
     mVelocityY = 0;
     mFallAccel = mUnk_604;
@@ -14,7 +15,7 @@ void UnkStruct_020346f0::func_0203fe8c() {
     mUnk_675 = 0;
     mUnk_66f = 0;
     mRepeatsEffect = 0;
-    mUnk_671 = 0;
+    mUnk_671 = FALSE;
     mRepeatRemaining = mUnk_4b8->mUnk_28->mRepeatCount;
     if (mKind == 0) {
         mUnk_2be = 1;

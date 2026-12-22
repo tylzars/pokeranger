@@ -13,6 +13,7 @@
 #include "main/code_02041954.h"
 #include "main/code_0204186c.h"
 
+// Applies the flags of an object that hit this one and enters the matching state.
 void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
     u8 f = mUnk_66a;
     s32 v = 0;

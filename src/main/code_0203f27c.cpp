@@ -1,5 +1,6 @@
 #include "main/code_0203f27c.h"
 
+// Percent rate for a hit type, 0 for none.
 u32 UnkStruct_020346f0::func_0203f27c(u32 b) {
     u32 r = 0;
     switch (b) {

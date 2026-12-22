@@ -5,6 +5,7 @@
 #include "main/code_0206efd8.h"
 #include "main/code_0206eca8.h"
 
+// In state 11 with animation 3, starts the move effect at the set call count.
 void UnkStruct_020346f0::func_0203a4dc() {
     if (mState == 11) {
         if (GetAnimation() == 3 && mUnk_6da == mUnk_4b8->mUnk_28->mUnk_02) {

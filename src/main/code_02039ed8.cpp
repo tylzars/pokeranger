@@ -4,6 +4,7 @@
 #include "main/code_020411d0.h"
 #include "main/code_0203fcf4.h"
 
+// Only faces the target; state 43 until near.
 u16 UnkStruct_020346f0::func_02039ed8(Vec3 *move, int speed) {
     mHeading = GetTargetHeading();
     FaceHeading();

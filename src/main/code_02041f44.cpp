@@ -7,6 +7,7 @@
 
 #pragma thumb on
 
+// Turns the effect on the ground under the object on or off.
 void UnkStruct_020346f0::func_02041f44(int b) {
     if (b) {
         Vec3 c;

@@ -38,17 +38,17 @@ data_ov008_020fcfac kind:data(any) addr:0x020fcfac local
 _ZTS13ModeStaffroll kind:data(any) addr:0x020fcfbc weak
 _ZTV13ModeStaffroll kind:data(any) addr:0x020fcfcc
 data_ov008_020fcfd4 kind:data(any) addr:0x020fcfd4
-@5643 kind:data(any) addr:0x020fd1b4 local
-@5644 kind:data(any) addr:0x020fd1d4 local
-@5645 kind:data(any) addr:0x020fd1f4 local
-@5646 kind:data(any) addr:0x020fd210 local
-@5647 kind:data(any) addr:0x020fd21c local
-@4548 kind:data(any) addr:0x020fd228 local
-@4550 kind:data(any) addr:0x020fd248 local
-@4552 kind:data(any) addr:0x020fd268 local
-@4701 kind:data(any) addr:0x020fd288 local
-@4824 kind:data(any) addr:0x020fd2a4 local
-@4825 kind:data(any) addr:0x020fd2c0 local
-@4826 kind:data(any) addr:0x020fd2dc local
-@4827 kind:data(any) addr:0x020fd2f8 local
+@5665 kind:data(any) addr:0x020fd1b4 local
+@5666 kind:data(any) addr:0x020fd1d4 local
+@5667 kind:data(any) addr:0x020fd1f4 local
+@5668 kind:data(any) addr:0x020fd210 local
+@5669 kind:data(any) addr:0x020fd21c local
+@4570 kind:data(any) addr:0x020fd228 local
+@4572 kind:data(any) addr:0x020fd248 local
+@4574 kind:data(any) addr:0x020fd268 local
+@4723 kind:data(any) addr:0x020fd288 local
+@4846 kind:data(any) addr:0x020fd2a4 local
+@4847 kind:data(any) addr:0x020fd2c0 local
+@4848 kind:data(any) addr:0x020fd2dc local
+@4849 kind:data(any) addr:0x020fd2f8 local
 data_ov008_020fd320 kind:bss addr:0x020fd320 local

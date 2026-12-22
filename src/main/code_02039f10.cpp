@@ -105,6 +105,7 @@ u16 UnkStruct_020346f0::AdvanceSlowingMove(Vec3 *move, int speed) {
     return nextState;
 }
 
+// Throws the heading off to a random side at each retarget.
 u16 UnkStruct_020346f0::func_02039f10(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();

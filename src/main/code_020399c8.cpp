@@ -15,6 +15,7 @@
 
 #pragma thumb on
 
+// Height and ground distance run out together.
 u16 UnkStruct_020346f0::func_020399c8(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();

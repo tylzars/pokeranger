@@ -5,20 +5,20 @@
 
 u32 UnkStruct_020346f0::func_02042d58() {
     if (mKind == 0) {
-        return mUnk_4b8->mUnk_2c->mUnk_00;
+        return mUnk_4b8->mUnk_2c->mSightAction;
     }
     if (mKind == 2) {
-        return mUnk_4b8->mUnk_30->mUnk_00;
+        return mUnk_4b8->mUnk_30->mSightAction;
     }
     return 0;
 }
 
 int UnkStruct_020346f0::func_02042d28() {
     if (mKind == 0) {
-        return mUnk_4b8->mUnk_2c->mUnk_02;
+        return mUnk_4b8->mUnk_2c->mSightActionTime;
     }
     if (mKind == 2) {
-        return mUnk_4b8->mUnk_30->mUnk_02;
+        return mUnk_4b8->mUnk_30->mSightActionTime;
     }
     return 0;
 }

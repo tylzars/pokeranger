@@ -11,19 +11,20 @@
 #pragma thumb on
 
 int UnkStruct_020346f0::TryPickRandomTarget() {
-    Vec3 v;
+    Vec3 targetPos;
     if (mState != 0x32) {
-        PickOffViewPoint(&v, this);
-        mTargetX = v.x;
-        mTargetY = v.y;
-        mTargetZ = v.z;
-        mUnk_653 = 1;
-        mRunning = 1;
+        PickOffViewPoint(&targetPos, this);
+        mTargetX = targetPos.x;
+        mTargetY = targetPos.y;
+        mTargetZ = targetPos.z;
+        mUnk_653 = TRUE;
+        mRunning = TRUE;
         return 0x32;
     }
     return 0;
 }
 
+// Enters a state picked by group number and record action; TRUE when handled.
 int UnkStruct_020346f0::func_0203f354() {
     s32 r5 = 0;
     u32 r6 = func_02042d08();
@@ -157,7 +158,7 @@ int UnkStruct_020346f0::func_0203f354() {
         func_0203e94c();
         mUnk_2b6 = 1;
         if (r5 != 0x32) {
-            mUnk_653 = 0;
+            mUnk_653 = FALSE;
         }
         SetState(r5);
         return 1;

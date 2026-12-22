@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-s32 func_020413cc(void *a, s32 b);
+s32 func_020413cc(void *object, s32 speed);
 s32 ComputeFallAccel(void *a, s32 value);

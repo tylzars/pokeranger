@@ -6,6 +6,7 @@ s32 ComputeFallAccel(void *a, s32 value) {
     return (value * -409) >> 12;
 }
 
-s32 func_020413cc(void *a, s32 b) {
-    return (b * data_020f18ac->mUnk_7478) >> 12;
+// Scales a step length by the global speed rate.
+s32 func_020413cc(void *object, s32 speed) {
+    return (speed * data_020f18ac->mUnk_7478) >> 12;
 }

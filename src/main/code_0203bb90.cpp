@@ -32,7 +32,7 @@ u16 UnkStruct_020346f0::func_0203bb90() {
         case 27:
             if (func_02040288(this) != 0) {
                 if (func_02044ab4(100) < b) {
-                    mRunning = 1;
+                    mRunning = TRUE;
                 }
             }
             break;

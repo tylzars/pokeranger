@@ -19,6 +19,7 @@
 
 #pragma thumb on
 
+// State handler for moving: turns to the target, moves, then picks the next state.
 void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
     int l;
     int c;
@@ -33,7 +34,7 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
     switch (mStep) {
         case 0:
             mHeading = func_02044844(GetFacing());
-            mUnk_654 = 0;
+            mUnk_654 = FALSE;
             if (mState != 101) {
                 if (mKind == 1) {
                     if (data_020f18c8->vfunc_66()) {
@@ -53,7 +54,7 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                 func_02042e7c();
                 func_02042acc();
             }
-            mUnk_653 = 0;
+            mUnk_653 = FALSE;
             mStep = func_02042b5c() ? 2 : 10;
             if (mUnk_654 != 0) {
                 mStep = 20;

@@ -4,5 +4,5 @@
 #pragma thumb on
 
 u8 UnkStruct_020346f0::func_02042b5c() {
-    return mUnk_4b8->mUnk_12;
+    return mUnk_4b8->mTurnsFirst;
 }

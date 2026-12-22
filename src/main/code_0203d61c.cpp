@@ -2,6 +2,7 @@
 
 #pragma thumb on
 
+// One fade step per call, out or in by the direction set.
 void UnkStruct_020346f0::func_0203d61c() {
     u32 b = mUnk_41f;
     switch (mUnk_680) {

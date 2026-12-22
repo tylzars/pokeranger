@@ -4,5 +4,5 @@
 #pragma thumb on
 
 u16 UnkStruct_020346f0::func_02042b8c() {
-    return mUnk_4b8->mUnk_18;
+    return mUnk_4b8->mNoActionTime;
 }

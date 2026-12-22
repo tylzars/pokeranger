@@ -5,6 +5,7 @@
 
 #pragma thumb on
 
+// Sets the body offset and radius for the facing and scale, or a zero offset when off.
 void UnkStruct_020346f0::func_02040efc(s32 b) {
     Vec3 v;
     Vec3 w;

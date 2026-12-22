@@ -3,6 +3,7 @@
 #include "main/code_0203f27c.h"
 #include "main/code_02016f20.h"
 
+// State time for one hit type, scaled by this object's rate for it; 0 for no effect.
 s32 UnkStruct_020346f0::func_0203f224(u32 b) {
     s32 r = func_0203f27c(b);
     u32 v;

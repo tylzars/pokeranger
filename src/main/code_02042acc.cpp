@@ -14,9 +14,9 @@ void UnkStruct_020346f0::func_02042acc() {
             RemoveEffectEmittersByIdOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), 0x18f, (s32) this);
         }
     }
-    Unk0206a318B *p = 0;
+    Unk0206a318B *p = NULL;
     mUnk_564.mUnk_00 = p;
-    if (p != 0) {
+    if (p != NULL) {
         mUnk_564.mUnk_04 = p->mUnk_4c;
     } else {
         mUnk_564.mUnk_04 = 0;

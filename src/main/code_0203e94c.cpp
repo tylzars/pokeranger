@@ -18,14 +18,14 @@ void UnkStruct_020346f0::func_0203e94c() {
     Unk0206a318B *r;
     func_02042acc();
     p = mUnk_610.mUnk_00;
-    if (!(p != 0 && mUnk_610.mUnk_04 == p->mUnk_30 && p->mUnk_34 != 0)) {
-        p = 0;
+    if (!(p != NULL && mUnk_610.mUnk_04 == p->mUnk_30 && p->mUnk_34 != 0)) {
+        p = NULL;
     }
-    if (p != 0) {
+    if (p != NULL) {
         func_02067cc0(&mUnk_610);
-        q = 0;
+        q = NULL;
         mUnk_610.mUnk_00 = q;
-        if (q != 0) {
+        if (q != NULL) {
             mUnk_610.mUnk_04 = q->mUnk_30;
         } else {
             mUnk_610.mUnk_04 = 0;
@@ -33,9 +33,9 @@ void UnkStruct_020346f0::func_0203e94c() {
     }
     if (func_0206efd8(&mUnk_56c) != 0) {
         func_0206e858((Unk0206b4acB *) &mUnk_56c);
-        r = 0;
+        r = NULL;
         mUnk_56c.mUnk_00 = r;
-        if (r != 0) {
+        if (r != NULL) {
             mUnk_56c.mUnk_04 = r->mUnk_4c;
         } else {
             mUnk_56c.mUnk_04 = 0;

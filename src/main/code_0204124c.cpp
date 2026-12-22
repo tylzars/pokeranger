@@ -4,13 +4,13 @@ s32 UnkStruct_020346f0::func_0204127c() {
     s32 s = mKind;
     if (s == 0) {
         Unk02042c50A *p = mUnk_4b8->mUnk_2c;
-        return p->mUnk_0e + p->mUnk_10;
+        return p->mRestTimeBase + p->mRestTimeRange;
     } else if (s == 1) {
         Unk02042c50C *p = mUnk_4b8->mUnk_34;
-        return p->mUnk_04 + p->mUnk_06;
+        return p->mRestTimeBase + p->mRestTimeRange;
     } else if (s == 2) {
         Unk02042c50B *p = mUnk_4b8->mUnk_30;
-        return p->mUnk_16 + p->mUnk_18;
+        return p->mRestTimeBase + p->mRestTimeRange;
     }
 }
 

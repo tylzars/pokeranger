@@ -8,6 +8,7 @@
 
 #pragma thumb on
 
+// Shows one of two effects for a rate above or below 100 percent.
 void UnkStruct_020346f0::func_020429b8(s32 b) {
     Unk0206a318C c;
     Unk0206a318C d;
