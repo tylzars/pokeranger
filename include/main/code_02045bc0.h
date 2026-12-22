@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02045a44.h"
+#include "main/code_02003260G.h"
 
 void func_02046d9c(Unk02045a44B *a, int b);
 
@@ -34,12 +35,6 @@ struct Unk020346f0D;
 struct Unk02003260A;
 struct Unk02045a44A;
 
-struct Unk02045bc0B {
-    /* 00 */ u8 pad_00[0x88];
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-};
-
 class UnkStruct_02046c30 {
 public:
     UnkStruct_02046c30();
@@ -61,9 +56,11 @@ public:
     /* 18 */ HSN::CameraStd mUnk_18;
     /* 5c */ Vec3 mUnk_5c;
     /* 68 */ Vec3 mUnk_68;
-    /* 74 */ u8 pad_74[4];
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ u8 pad_7c[0x10];
+    /* 74 */ TPTarget *mUnk_74;
+    /* 78 */ Unk02003260G mUnk_78;
+    /* 80 */ s32 mUnk_80;
+    /* 84 */ s32 mUnk_84;
+    /* 88 */ u32 mUnk_88;
 };
 
 class TPTargetMgr {
@@ -80,9 +77,9 @@ public:
     virtual void vfunc_9(s32 a);
     virtual void vfunc_10(s32 a);
     virtual void vfunc_11(s32 a, u8 b);
-    virtual s32 vfunc_12(s32 a, Unk020346f0D *b, Unk02003260A *c);
-    virtual s32 vfunc_13(s32 a, Unk02003260A *b);
-    virtual s32 vfunc_14(s32 a, Unk02003260A *b);
+    virtual s32 vfunc_12(s32 a, Unk020346f0D *b, TPTarget *c);
+    virtual s32 vfunc_13(s32 a, TPTarget *b);
+    virtual s32 vfunc_14(s32 a, TPTarget *b);
 
     void func_02045bc0(s32 a);
 
@@ -94,4 +91,4 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
 int func_02046518(TPTargetMgr *a, s32 b);
 int func_020465b4(TPTargetMgr *a, s32 b);
 int func_02046638(s32 a, Unk020346f0D *b, s32 c);
-Unk02003260A *func_020468f0(TPTargetMgr *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f);
+TPTarget *func_020468f0(TPTargetMgr *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f);

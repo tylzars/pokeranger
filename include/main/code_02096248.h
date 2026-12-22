@@ -119,12 +119,12 @@ public:
     /* 05e */ s16 mUnk_5e;
     /* 060 */ void *mUnk_60;
     /* 064 */ void *mUnk_64;
-    /* 068 */ void *mUnk_68;
+    /* 068 */ s16 *mUnk_68;
     /* 06c */ void *mUnk_6c;
-    /* 070 */ void *mUnk_70;
+    /* 070 */ s16 *mUnk_70;
     /* 074 */ void *mUnk_74;
-    /* 078 */ void *mUnk_78;
-    /* 07c */ void *mUnk_7c;
+    /* 078 */ s16 *mUnk_78;
+    /* 07c */ s16 *mUnk_7c;
     /* 080 */ s16 *mUnk_80;
     /* 084 */ s16 mUnk_84;
     /* 086 */ s16 mUnk_86;

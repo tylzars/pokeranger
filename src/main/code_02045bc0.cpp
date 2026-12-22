@@ -74,14 +74,14 @@ UnkStruct_02046c30::UnkStruct_02046c30() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
     mUnk_18.mUnk_34 = w.y;
     mUnk_18.mUnk_38 = w.z;
     mUnk_18.mUnk_3c = w.wComponent;
-    mUnk_78 = 0;
+    mUnk_78.mUnk_00 = 0;
 }
 
 TPTargetMgr::~TPTargetMgr() {
     data_020f44b4 = 0;
 }
 
-Unk02003260A *func_020468f0(TPTargetMgr *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f) {
+TPTarget *func_020468f0(TPTargetMgr *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f) {
     TPTarget *v1[16];
     TPTarget *q;
     s32 i;
@@ -165,7 +165,7 @@ found:
             }
             q = v1[v2];
             if (q->func_v70(i, c)) {
-                return (Unk02003260A *) q;
+                return q;
             }
             v1[v2] = 0;
             m--;
@@ -310,16 +310,16 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
         }
     }
     if (d != 0) {
-        Unk02003260A *x = func_020468f0(a, c, 0, b, g, h);
+        TPTarget *x = func_020468f0(a, c, 0, b, g, h);
         s32 t = a->vfunc_12(b, c, x);
         r4 = (t & 2) != 0;
         if ((t & 1) != 0 && func_02045b08(a, b) != 0) {
             Vec3 v;
-            *(Unk02003260A **) ((u8 *) a + 0x7c + b * 0x8c) = x;
+            a->mUnk_08[b].mUnk_74 = x;
             if (x != 0) {
-                func_02007830((Unk02003260G *) ((u8 *) a + 0x80 + b * 0x8c), (Unk02003260A *) x->vfunc_0c());
-                t1.mUnk_00 = *(s32 *) ((u8 *) x + 0x18);
-                t1.mUnk_04 = *(s32 *) ((u8 *) x + 0x1c);
+                func_02007830(&a->mUnk_08[b].mUnk_78, (Unk02003260A *) x->func_v3());
+                t1.mUnk_00 = x->mUnk_18;
+                t1.mUnk_04 = x->mUnk_1c;
                 t2 = t1;
                 c->mUnk_00 = t2.mUnk_00;
                 c->mUnk_04 = t2.mUnk_04;
@@ -328,10 +328,10 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
             a->vfunc_6(b, 0);
             a->vfunc_7(b, &v);
             a->vfunc_8(b, &v);
-            *((u8 *) a + 9 + b * 0x8c) = 0;
+            a->mUnk_08[b].mUnk_01 = 0;
         }
     } else if (e != 0) {
-        Unk02003260A *x = func_020468f0(a, c, 2, b, g, h);
+        TPTarget *x = func_020468f0(a, c, 2, b, g, h);
         s32 t;
         Vec3 w;
         r4 = x != 0;
@@ -339,14 +339,14 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
         a->vfunc_8(b, &w);
         t = a->vfunc_14(b, x);
         if (func_02045b08(a, b) != 0) {
-            if (t != 0 && x != *(Unk02003260A **) ((u8 *) a + b * 0x8c + 0x7c)) {
-                u8 *q = (u8 *) a + 9 + b * 0x8c;
+            if (t != 0 && x != a->mUnk_08[b].mUnk_74) {
+                u8 *q = &a->mUnk_08[b].mUnk_01;
                 if (*q == 0) {
                     a->vfunc_2(b);
                     *q = 1;
                 }
             }
-            Unk02003260G *v1 = (Unk02003260G *) ((u8 *) a + 0x80 + b * 0x8c);
+            Unk02003260G *v1 = &a->mUnk_08[b].mUnk_78;
             if (func_02007818(v1) != 0) {
                 Unk02003260A *y = func_02007818(v1) != 0 ? v1->mUnk_00 : 0;
                 Vec3 v;
@@ -358,25 +358,25 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
             }
         }
         if (t == 0) {
-            u8 *q = (u8 *) a + 9 + b * 0x8c;
+            u8 *q = &a->mUnk_08[b].mUnk_01;
             if (*q != 0) {
                 *q = 0;
                 a->vfunc_4(b);
             }
         }
     } else if (f != 0) {
-        Unk02003260A *x = func_020468f0(a, c, 1, b, g, h);
+        TPTarget *x = func_020468f0(a, c, 1, b, g, h);
         r4 = x != 0;
         if (a->vfunc_13(b, x) != 0) {
-            if (func_02045b08(a, b) != 0 && *((u8 *) a + b * 0x8c + 9) != 0) {
+            if (func_02045b08(a, b) != 0 && a->mUnk_08[b].mUnk_01 != 0) {
                 a->vfunc_5(b);
             }
         } else {
-            if (func_02045b08(a, b) != 0 && *((u8 *) a + b * 0x8c + 9) != 0) {
+            if (func_02045b08(a, b) != 0 && a->mUnk_08[b].mUnk_01 != 0) {
                 a->vfunc_4(b);
             }
         }
-        func_02007830((Unk02003260G *) ((u8 *) a + 0x80 + b * 0x8c), 0);
+        func_02007830(&a->mUnk_08[b].mUnk_78, 0);
     }
     return r4;
 }
@@ -403,17 +403,17 @@ found:
         if (mUnk_08[a].mUnk_02 == 0) {
             if (f) {
                 mUnk_08[a].mUnk_02 = 1;
-                *(u32 *) ((u8 *) this + 0x90 + v1) = r6;
+                mUnk_08[a].mUnk_88 = r6;
             }
-        } else if (*(u32 *) ((u8 *) this + 0x90 + v1) != 0) {
-            *(u32 *) ((u8 *) this + 0x90 + v1) = 0;
+        } else if (mUnk_08[a].mUnk_88 != 0) {
+            mUnk_08[a].mUnk_88 = 0;
         } else if (r8 == 0 && r6 == 0 && r7 == 0) {
             mUnk_08[a].mUnk_02 = 0;
         }
         if (mUnk_08[a].mUnk_02 != 0) {
             r8 = 0;
             r6 = r8;
-            r7 = *(u32 *) ((u8 *) this + 0x90 + v1);
+            r7 = mUnk_08[a].mUnk_88;
         } else if (f) {
             r8 = 0;
             r7 = r8;
@@ -431,8 +431,8 @@ found:
                     r7 |= 0x4000;
                 }
             }
-            v.mUnk_00 = ((Unk02045bc0B *) ((u8 *) this + v1))->mUnk_88;
-            v.mUnk_04 = ((Unk02045bc0B *) ((u8 *) this + v1))->mUnk_8c;
+            v.mUnk_00 = mUnk_08[a].mUnk_80;
+            v.mUnk_04 = mUnk_08[a].mUnk_84;
             func_020460e4(this, a, &v, r8, r6, r7, 0, 0);
         } else if (func_02045a9c(this, a, 4)) {
             if ((r8 | r7 | r6) & 0x4000) {
@@ -453,8 +453,8 @@ found:
                             r8 |= 0x4000;
                             if (func_020460e4(this, a, &w, r8, r6, r7, 0, 1)) {
                                 mUnk_08[a].mUnk_00 = 1;
-                                ((Unk02045bc0B *) ((u8 *) this + v1))->mUnk_88 = w.mUnk_00;
-                                ((Unk02045bc0B *) ((u8 *) this + v1))->mUnk_8c = w.mUnk_04;
+                                mUnk_08[a].mUnk_80 = w.mUnk_00;
+                                mUnk_08[a].mUnk_84 = w.mUnk_04;
                                 break;
                             }
                         }

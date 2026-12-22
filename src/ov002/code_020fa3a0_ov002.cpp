@@ -1968,7 +1968,7 @@ s32 ModeField::func_ov002_021092a0(s32 b, Unk02108820B *c) {
     return r != 0 ? 2 : 0;
 }
 
-s32 ModeField::vfunc_12(s32 b, Unk020346f0D *c0, Unk02003260A *d0) {
+s32 ModeField::vfunc_12(s32 b, Unk020346f0D *c0, TPTarget *d0) {
     Unk02108820C *c = (Unk02108820C *) c0;
     Unk02108820B *d = (Unk02108820B *) d0;
     s32 r;
@@ -2015,7 +2015,7 @@ found:
     return r;
 }
 
-s32 ModeField::vfunc_14(s32 b, Unk02003260A *c0) {
+s32 ModeField::vfunc_14(s32 b, TPTarget *c0) {
     Unk02108820B *c = (Unk02108820B *) c0;
     s32 r = 0;
     s32 i;
@@ -2052,7 +2052,7 @@ found:
     return r;
 }
 
-s32 ModeField::vfunc_13(s32 b, Unk02003260A *c0) {
+s32 ModeField::vfunc_13(s32 b, TPTarget *c0) {
     Unk02108820B *c = (Unk02108820B *) c0;
     s32 r = 0;
     Unk020f18ac *d;

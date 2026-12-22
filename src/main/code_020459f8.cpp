@@ -2,15 +2,15 @@
 
 #pragma thumb off
 
-s32 TPTargetMgr::vfunc_14(s32 a, Unk02003260A *b) {
+s32 TPTargetMgr::vfunc_14(s32 a, TPTarget *b) {
     return 1;
 }
 
-s32 TPTargetMgr::vfunc_13(s32 a, Unk02003260A *b) {
+s32 TPTargetMgr::vfunc_13(s32 a, TPTarget *b) {
     return 1;
 }
 
-s32 TPTargetMgr::vfunc_12(s32 a, Unk020346f0D *b, Unk02003260A *c) {
+s32 TPTargetMgr::vfunc_12(s32 a, Unk020346f0D *b, TPTarget *c) {
     return 1;
 }
 

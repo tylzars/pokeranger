@@ -1100,9 +1100,9 @@ public:
     virtual void vfunc_9(s32 a);
     virtual void vfunc_10(s32 a);
     virtual void vfunc_11(s32 a, u8 b);
-    virtual s32 vfunc_12(s32 b, Unk020346f0D *c0, Unk02003260A *d0);
-    virtual s32 vfunc_13(s32 b, Unk02003260A *c0);
-    virtual s32 vfunc_14(s32 b, Unk02003260A *c0);
+    virtual s32 vfunc_12(s32 b, Unk020346f0D *c0, TPTarget *d0);
+    virtual s32 vfunc_13(s32 b, TPTarget *c0);
+    virtual s32 vfunc_14(s32 b, TPTarget *c0);
     void func_ov002_02106d2c();
     void func_ov002_02106e8c(u8 b);
     void func_ov002_02106e98(u8 b);
