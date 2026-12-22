@@ -26,33 +26,6 @@ struct Unk0201f158 {
     /* 6c */ void *mUnk_6c;
 };
 
-extern u8 data_020e606c[];
-extern u8 data_020e6028[];
-extern u8 data_020e5ff8[];
-extern u8 data_020e5fb4[];
-extern u8 data_020e5f84[];
-extern u8 data_020e5f34[];
-extern u8 data_020e5f00[];
-extern u8 data_020e5eb0[];
-extern u8 data_020e5e7c[];
-extern u8 data_020e5e34[];
-extern u8 data_020e5e04[];
-extern u8 data_020e5dbc[];
-extern u8 data_020e5d88[];
-extern u8 data_020e5d3c[];
-extern u8 data_020e5d08[];
-extern u8 data_020e5cc0[];
-extern u8 data_020e5c90[];
-extern u8 data_020e5c44[];
-extern u8 data_020e5c10[];
-extern u8 data_020e5bbc[];
-extern u8 data_020e5b84[];
-extern u8 data_020e5b34[];
-extern u8 data_020e5afc[];
-extern u8 data_020e5ab8[];
-extern u8 data_020e5a88[];
-extern u8 data_020e5a38[];
-extern u8 data_020e5a04[];
 extern u8 data_020e562c[];
 extern u8 data_020e5454[];
 
@@ -107,19 +80,6 @@ inline UnkStruct_0201f3d0::UnkStruct_0201f3d0() {
 
 s32 func_0201f4e8();
 s32 func_0201f500();
-s32 func_0201f648();
-s32 func_0201f650();
-s32 func_0201f658();
-s32 func_0201f660();
-s32 func_0201f668();
-s32 func_0201f670();
-s32 func_0201f678();
-s32 func_0201f680();
-s32 func_0201f688();
-s32 func_0201f690();
-s32 func_0201f698();
-s32 func_0201f6a0();
-s32 func_0201f6a8();
 
 class Mode : public Unk0201f034, public ModeBase {
 public:

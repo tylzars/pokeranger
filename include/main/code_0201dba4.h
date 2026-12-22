@@ -248,6 +248,112 @@ public:
     /* 04 */ s32 mUnk_04;
 };
 
+class ModeTitle;
+class ModeField;
+class ModeNameselect;
+class ModeDistselect;
+class ModeLetter;
+class ModeWarning;
+class ModeCopyright;
+class ModeTravel;
+class ModeStaffroll;
+class ModeSaveComplete;
+class ModeCheckSystem;
+class ModeCommu;
+class ModeDictionary;
+
+class FactoryBase {
+public:
+    virtual Mode *func_v0() = 0;
+    virtual s32 func_v1() = 0;
+};
+
+template <class F, class M> class Factory : public FactoryBase {
+public:
+    Factory(F **p) {
+        *p = (F *) this;
+    }
+    virtual Mode *func_v0();
+};
+
+class FactoryModeTitle : public Factory<FactoryModeTitle, ModeTitle> {
+public:
+    inline FactoryModeTitle();
+    virtual s32 func_v1();
+};
+
+class FactoryModeField : public Factory<FactoryModeField, ModeField> {
+public:
+    inline FactoryModeField();
+    virtual s32 func_v1();
+};
+
+class FactoryModeNameselect : public Factory<FactoryModeNameselect, ModeNameselect> {
+public:
+    inline FactoryModeNameselect();
+    virtual s32 func_v1();
+};
+
+class FactoryModeDistselect : public Factory<FactoryModeDistselect, ModeDistselect> {
+public:
+    inline FactoryModeDistselect();
+    virtual s32 func_v1();
+};
+
+class FactoryModeLetter : public Factory<FactoryModeLetter, ModeLetter> {
+public:
+    inline FactoryModeLetter();
+    virtual s32 func_v1();
+};
+
+class FactoryModeWarning : public Factory<FactoryModeWarning, ModeWarning> {
+public:
+    inline FactoryModeWarning();
+    virtual s32 func_v1();
+};
+
+class FactoryModeCopyright : public Factory<FactoryModeCopyright, ModeCopyright> {
+public:
+    inline FactoryModeCopyright();
+    virtual s32 func_v1();
+};
+
+class FactoryModeTravel : public Factory<FactoryModeTravel, ModeTravel> {
+public:
+    inline FactoryModeTravel();
+    virtual s32 func_v1();
+};
+
+class FactoryModeStaffroll : public Factory<FactoryModeStaffroll, ModeStaffroll> {
+public:
+    inline FactoryModeStaffroll();
+    virtual s32 func_v1();
+};
+
+class FactoryModeSaveComplete : public Factory<FactoryModeSaveComplete, ModeSaveComplete> {
+public:
+    inline FactoryModeSaveComplete();
+    virtual s32 func_v1();
+};
+
+class FactoryModeCheckSystem : public Factory<FactoryModeCheckSystem, ModeCheckSystem> {
+public:
+    inline FactoryModeCheckSystem();
+    virtual s32 func_v1();
+};
+
+class FactoryModeCommu : public Factory<FactoryModeCommu, ModeCommu> {
+public:
+    inline FactoryModeCommu();
+    virtual s32 func_v1();
+};
+
+class FactoryModeDictionary : public Factory<FactoryModeDictionary, ModeDictionary> {
+public:
+    inline FactoryModeDictionary();
+    virtual s32 func_v1();
+};
+
 class UnkStruct_0201e8d0B {
 public:
     virtual Mode *func_v0();
@@ -580,23 +686,7 @@ void func_0201efe8(void *a, u32 b, u32 c);
 
 Mode *func_ov014_020fc8e0(Mode *a);
 Mode *func_ov012_020faca4(Mode *a);
-Mode *func_ov008_020fb0c0(Mode *a);
-Mode *func_ov011_020fa9b0(Mode *a);
-Mode *func_ov001_020fa684(Mode *a);
 Mode *func_ov007_020fab94(Mode *a);
 Mode *func_ov005_020fc250(Mode *a);
 Mode *func_ov002_0210bc28(Mode *a);
 Mode *func_ov000_020fc6bc(Mode *a);
-Mode *func_0201f878();
-Mode *func_0201f850();
-Mode *func_0201f828();
-Mode *func_0201f800();
-Mode *func_0201f7dc();
-Mode *func_0201f7b8();
-Mode *func_0201f794();
-Mode *func_0201f770();
-Mode *func_0201f74c();
-Mode *func_0201f728();
-Mode *func_0201f700();
-Mode *func_0201f6d8();
-Mode *func_0201f6b0();

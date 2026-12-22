@@ -1,4 +1,7 @@
 #include "main/code_0201dba4.h"
+#include "ov001/code_020fa3a0_ov001.h"
+#include "ov008/code_020fa3a0_ov008.h"
+#include "ov011/code_020fa3a0_ov011.h"
 #include "ov006/code_020fa3a0_ov006.h"
 #include "ov009/code_020fa558.h"
 #include "ov010/code_020fa3a0_ov010.h"
@@ -72,7 +75,11 @@ void func_0201f8ac(ModeMgr *a) {
     _ZN7ModeMgrD0Ev(a);
 }
 
-Mode *func_0201f878() {
+template <class F, class M> Mode *Factory<F, M>::func_v0() {
+    return new M();
+}
+
+template <> Mode *Factory<FactoryModeTitle, ModeTitle>::func_v0() {
     Mode *p = (Mode *) ::operator new(0x1a0);
     if (p != NULL) {
         p = func_ov000_020fc6bc(p);
@@ -80,7 +87,7 @@ Mode *func_0201f878() {
     return p;
 }
 
-Mode *func_0201f850() {
+template <> Mode *Factory<FactoryModeField, ModeField>::func_v0() {
     Mode *p = (Mode *) ::operator new(0xbfd4);
     if (p != NULL) {
         p = func_ov002_0210bc28(p);
@@ -88,7 +95,7 @@ Mode *func_0201f850() {
     return p;
 }
 
-Mode *func_0201f828() {
+template <> Mode *Factory<FactoryModeNameselect, ModeNameselect>::func_v0() {
     Mode *p = (Mode *) ::operator new(0x11fc);
     if (p != NULL) {
         p = func_ov005_020fc250(p);
@@ -96,7 +103,7 @@ Mode *func_0201f828() {
     return p;
 }
 
-Mode *func_0201f800() {
+template <> Mode *Factory<FactoryModeDistselect, ModeDistselect>::func_v0() {
     Mode *p = (Mode *) ::operator new(0x972c);
     if (p != NULL) {
         p = func_ov007_020fab94(p);
@@ -104,43 +111,7 @@ Mode *func_0201f800() {
     return p;
 }
 
-Mode *func_0201f7dc() {
-    return new ModeLetter();
-}
-
-Mode *func_0201f7b8() {
-    Mode *p = (Mode *) ::operator new(0x3c);
-    if (p != NULL) {
-        p = func_ov001_020fa684(p);
-    }
-    return p;
-}
-
-Mode *func_0201f794() {
-    return new ModeCopyright();
-}
-
-Mode *func_0201f770() {
-    Mode *p = (Mode *) ::operator new(0x174);
-    if (p != NULL) {
-        p = func_ov011_020fa9b0(p);
-    }
-    return p;
-}
-
-Mode *func_0201f74c() {
-    Mode *p = (Mode *) ::operator new(0x5c);
-    if (p != NULL) {
-        p = func_ov008_020fb0c0(p);
-    }
-    return p;
-}
-
-Mode *func_0201f728() {
-    return new ModeSaveComplete();
-}
-
-Mode *func_0201f700() {
+template <> Mode *Factory<FactoryModeCheckSystem, ModeCheckSystem>::func_v0() {
     Mode *p = (Mode *) ::operator new(0x6048);
     if (p != NULL) {
         p = func_ov012_020faca4(p);
@@ -148,11 +119,7 @@ Mode *func_0201f700() {
     return p;
 }
 
-Mode *func_0201f6d8() {
-    return new ModeCommu();
-}
-
-Mode *func_0201f6b0() {
+template <> Mode *Factory<FactoryModeDictionary, ModeDictionary>::func_v0() {
     Mode *p = (Mode *) ::operator new(0x9c94);
     if (p != NULL) {
         p = func_ov014_020fc8e0(p);
@@ -176,55 +143,55 @@ Unk020f18f4 *data_020f18f4;
 static Unk020f18e8 *data_020f18e8;
 Unk020f18cc *data_020f18cc;
 
-s32 func_0201f6a8() {
+s32 FactoryModeDictionary::func_v1() {
     return (s32) SDK_OVERLAY_OV014_ID;
 }
 
-s32 func_0201f6a0() {
+s32 FactoryModeCommu::func_v1() {
     return (s32) SDK_OVERLAY_OV013_ID;
 }
 
-s32 func_0201f698() {
+s32 FactoryModeCheckSystem::func_v1() {
     return (s32) SDK_OVERLAY_OV012_ID;
 }
 
-s32 func_0201f690() {
+s32 FactoryModeSaveComplete::func_v1() {
     return (s32) SDK_OVERLAY_OV009_ID;
 }
 
-s32 func_0201f688() {
+s32 FactoryModeStaffroll::func_v1() {
     return (s32) SDK_OVERLAY_OV008_ID;
 }
 
-s32 func_0201f680() {
+s32 FactoryModeTravel::func_v1() {
     return (s32) SDK_OVERLAY_OV011_ID;
 }
 
-s32 func_0201f678() {
+s32 FactoryModeCopyright::func_v1() {
     return (s32) SDK_OVERLAY_OV010_ID;
 }
 
-s32 func_0201f670() {
+s32 FactoryModeWarning::func_v1() {
     return (s32) SDK_OVERLAY_OV001_ID;
 }
 
-s32 func_0201f668() {
+s32 FactoryModeLetter::func_v1() {
     return (s32) SDK_OVERLAY_OV006_ID;
 }
 
-s32 func_0201f660() {
+s32 FactoryModeDistselect::func_v1() {
     return (s32) SDK_OVERLAY_OV007_ID;
 }
 
-s32 func_0201f658() {
+s32 FactoryModeNameselect::func_v1() {
     return (s32) SDK_OVERLAY_OV005_ID;
 }
 
-s32 func_0201f650() {
+s32 FactoryModeField::func_v1() {
     return (s32) SDK_OVERLAY_OV002_ID;
 }
 
-s32 func_0201f648() {
+s32 FactoryModeTitle::func_v1() {
     return (s32) SDK_OVERLAY_OV000_ID;
 }
 
@@ -324,99 +291,59 @@ Mode::Mode() {}
 
 Mode::~Mode() {}
 
+inline FactoryModeTitle::FactoryModeTitle()
+    : Factory<FactoryModeTitle, ModeTitle>((FactoryModeTitle **) &data_020f18fc) {}
+
+inline FactoryModeField::FactoryModeField()
+    : Factory<FactoryModeField, ModeField>((FactoryModeField **) &data_020f18f8) {}
+
+inline FactoryModeNameselect::FactoryModeNameselect()
+    : Factory<FactoryModeNameselect, ModeNameselect>((FactoryModeNameselect **) &data_020f18f4) {}
+
+inline FactoryModeDistselect::FactoryModeDistselect()
+    : Factory<FactoryModeDistselect, ModeDistselect>((FactoryModeDistselect **) &data_020f18f0) {}
+
+inline FactoryModeLetter::FactoryModeLetter()
+    : Factory<FactoryModeLetter, ModeLetter>((FactoryModeLetter **) &data_020f18ec) {}
+
+inline FactoryModeWarning::FactoryModeWarning()
+    : Factory<FactoryModeWarning, ModeWarning>((FactoryModeWarning **) &data_020f18e8) {}
+
+inline FactoryModeCopyright::FactoryModeCopyright()
+    : Factory<FactoryModeCopyright, ModeCopyright>((FactoryModeCopyright **) &data_020f18e4) {}
+
+inline FactoryModeTravel::FactoryModeTravel()
+    : Factory<FactoryModeTravel, ModeTravel>((FactoryModeTravel **) &data_020f18e0) {}
+
+inline FactoryModeStaffroll::FactoryModeStaffroll()
+    : Factory<FactoryModeStaffroll, ModeStaffroll>((FactoryModeStaffroll **) &data_020f18dc) {}
+
+inline FactoryModeSaveComplete::FactoryModeSaveComplete()
+    : Factory<FactoryModeSaveComplete, ModeSaveComplete>((FactoryModeSaveComplete **) &data_020f18d8) {}
+
+inline FactoryModeCheckSystem::FactoryModeCheckSystem()
+    : Factory<FactoryModeCheckSystem, ModeCheckSystem>((FactoryModeCheckSystem **) &data_020f18d4) {}
+
+inline FactoryModeCommu::FactoryModeCommu()
+    : Factory<FactoryModeCommu, ModeCommu>((FactoryModeCommu **) &data_020f18d0) {}
+
+inline FactoryModeDictionary::FactoryModeDictionary()
+    : Factory<FactoryModeDictionary, ModeDictionary>((FactoryModeDictionary **) &data_020f18cc) {}
+
 void func_0201f15c(Unk0201f158 *a) {
-    void **p;
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e6028;
-        data_020f18fc = (UnkStruct_0201e8d0B *) p;
-        *p = data_020e5ff8;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5fb4;
-        data_020f18f8 = (Unk020f18f8 *) p;
-        *p = data_020e5f84;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5f34;
-        data_020f18f4 = (Unk020f18f4 *) p;
-        *p = data_020e5f00;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5eb0;
-        data_020f18f0 = (s32) p;
-        *p = data_020e5e7c;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5e34;
-        data_020f18ec = (Unk020f18ec *) p;
-        *p = data_020e5e04;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5dbc;
-        data_020f18e8 = (Unk020f18e8 *) p;
-        *p = data_020e5d88;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5d3c;
-        data_020f18e4 = (UnkStruct_0201e8d0B *) p;
-        *p = data_020e5d08;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5cc0;
-        data_020f18e0 = (Unk020f18e0 *) p;
-        *p = data_020e5c90;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5c44;
-        data_020f18dc = (Unk020f18dc *) p;
-        *p = data_020e5c10;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5bbc;
-        data_020f18d8 = (Unk020f18d8 *) p;
-        *p = data_020e5b84;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5b34;
-        data_020f18d4 = (Unk020f18d4 *) p;
-        *p = data_020e5afc;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5ab8;
-        data_020f18d0 = (s32) p;
-        *p = data_020e5a88;
-    }
-    p = (void **) ::operator new(4);
-    if (p != NULL) {
-        *p = data_020e606c;
-        *p = data_020e5a38;
-        data_020f18cc = (Unk020f18cc *) p;
-        *p = data_020e5a04;
-    }
+    new FactoryModeTitle;
+    new FactoryModeField;
+    new FactoryModeNameselect;
+    new FactoryModeDistselect;
+    new FactoryModeLetter;
+    new FactoryModeWarning;
+    new FactoryModeCopyright;
+    new FactoryModeTravel;
+    new FactoryModeStaffroll;
+    new FactoryModeSaveComplete;
+    new FactoryModeCheckSystem;
+    new FactoryModeCommu;
+    new FactoryModeDictionary;
     func_0201f150(a, data_020f18d4);
 }
 
