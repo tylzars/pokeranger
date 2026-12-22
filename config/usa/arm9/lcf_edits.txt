@@ -2175,18 +2175,18 @@ alias func_0201ecd4 _ZN7ModeMgrC1Ev 0
 alias func_0201ee4c _ZN9ObjSubMgrD1Ev 0
 alias func_0201ee88 _ZN10ObjMainMgrD1Ev 0
 alias func_0201eec4 _Z13func_0201eec4P12Unk0201e8d0C 0
-alias func_0201ef40 _Z13func_0201ef40P11Unk0201f034 0
+alias func_0201ef40 _Z13func_0201ef40P8ModeBank 0
 alias func_0201efe8 _Z13func_0201efe8Pvjj 0
 alias func_0201f008 _Z13func_0201f008Pvj 0
-alias func_0201f034 _Z13func_0201f034P11Unk0201f034i 0
-alias func_0201f054 _Z13func_0201f054P11Unk0201f034i 0
-alias func_0201f074 _Z13func_0201f074P11Unk0201f034i 0
-alias func_0201f094 _Z13func_0201f094P11Unk0201f034i 0
-alias func_0201f0b4 _Z13func_0201f0b4P11Unk0201f034i 0
-alias func_0201f0d4 _Z13func_0201f0d4P11Unk0201f034i 0
-alias func_0201f0f4 _Z13func_0201f0f4P11Unk0201f034i 0
-alias func_0201f114 _Z13func_0201f114P11Unk0201f034i 0
-alias func_0201f134 _ZN11Unk0201f034C1Ev 0
+alias func_0201f034 _Z13func_0201f034P8ModeBanki 0
+alias func_0201f054 _Z13func_0201f054P8ModeBanki 0
+alias func_0201f074 _Z13func_0201f074P8ModeBanki 0
+alias func_0201f094 _Z13func_0201f094P8ModeBanki 0
+alias func_0201f0b4 _Z13func_0201f0b4P8ModeBanki 0
+alias func_0201f0d4 _Z13func_0201f0d4P8ModeBanki 0
+alias func_0201f0f4 _Z13func_0201f0f4P8ModeBanki 0
+alias func_0201f114 _Z13func_0201f114P8ModeBanki 0
+alias func_0201f134 _ZN8ModeBankC1Ev 0
 alias func_0201f568 _ZN10ObjMainMgrD0Ev 0
 alias func_0201f5e0 _ZN9ObjSubMgrD0Ev 0
 
@@ -5575,7 +5575,7 @@ alias func_020db2ac _ZNSt9type_infoD2Ev 0
 alias func_020db2bc _ZNSt9type_infoD0Ev 0
 alias func_020db2dc _ZNSt9type_infoD1Ev 0
 
-alias _ZN11Unk0201f034C2Ev _ZN11Unk0201f034C1Ev 0
+alias _ZN8ModeBankC2Ev _ZN8ModeBankC1Ev 0
 
 alias _Z19func_ov001_020feaf0j func_ov001_020feaf0 0
 
@@ -6091,10 +6091,10 @@ alias func_ov009_020fac14 _ZN10SaveDialogC2Ei 0
 alias func_ov009_020fb130 _ZN20ModeSaveCompleteInitC2Ev 0
 alias func_ov009_020fb2a0 _ZN11SaveDialog0D1Ev 0
 alias func_ov009_020fb2fc _ZN11SaveDialog0D0Ev 0
-alias func_ov009_020fb360 _ZN11SaveDialog0D2Ev 0
-alias func_ov009_020fb3bc _ZN11SaveDialog2D0Ev 0
+alias func_ov009_020fb360 _ZN11SaveDialog1D1Ev 0
+alias func_ov009_020fb3bc _ZN11SaveDialog1D0Ev 0
 alias func_ov009_020fb420 _ZN11SaveDialog2D1Ev 0
-alias func_ov009_020fb47c _ZN18UnkStruct_020fb8c4D0Ev 0
+alias func_ov009_020fb47c _ZN11SaveDialog2D0Ev 0
 
 alias _ZN18UnkStruct_020b0a74D1Ev _ZN18UnkStruct_020b0a74D2Ev 0
 alias func_ov006_020fa52c _ZN10ModeLetter9func_v118Ev 0

@@ -355,7 +355,7 @@ void func_0201f150(Unk0201f158 *a, void *b) {
     func_0201f158(a, b);
 }
 
-Unk0201f034::Unk0201f034() {
+ModeBank::ModeBank() {
     mUnk_00 = 0;
     mUnk_04 = 0;
     mUnk_08 = 0;
@@ -369,42 +369,42 @@ Unk0201f034::Unk0201f034() {
     mUnk_28 = 0;
 }
 
-void func_0201f114(Unk0201f034 *a, s32 b) {
+void func_0201f114(ModeBank *a, s32 b) {
     func_020b6714(data_020f5008, 1, b);
     a->mUnk_00 = b;
 }
 
-void func_0201f0f4(Unk0201f034 *a, s32 b) {
+void func_0201f0f4(ModeBank *a, s32 b) {
     func_020b6714(data_020f5008, 2, b);
     a->mUnk_04 = b;
 }
 
-void func_0201f0d4(Unk0201f034 *a, s32 b) {
+void func_0201f0d4(ModeBank *a, s32 b) {
     func_020b6714(data_020f5008, 3, b);
     a->mUnk_08 = b;
 }
 
-void func_0201f0b4(Unk0201f034 *a, s32 b) {
+void func_0201f0b4(ModeBank *a, s32 b) {
     func_020b6714(data_020f5008, 5, b);
     a->mUnk_10 = b;
 }
 
-void func_0201f094(Unk0201f034 *a, s32 b) {
+void func_0201f094(ModeBank *a, s32 b) {
     func_020b6714(data_020f5008, 6, b);
     a->mUnk_14 = b;
 }
 
-void func_0201f074(Unk0201f034 *a, s32 b) {
+void func_0201f074(ModeBank *a, s32 b) {
     func_020b6714(data_020f5008, 8, b);
     a->mUnk_1c = b;
 }
 
-void func_0201f054(Unk0201f034 *a, s32 b) {
+void func_0201f054(ModeBank *a, s32 b) {
     func_020b6714(data_020f5008, 9, b);
     a->mUnk_20 = b;
 }
 
-void func_0201f034(Unk0201f034 *a, s32 b) {
+void func_0201f034(ModeBank *a, s32 b) {
     func_020b6714(data_020f5008, 10, b);
     a->mUnk_24 = b;
 }
@@ -429,7 +429,7 @@ enum Unk0201ef40A { Unk0201ef40A_0 };
 enum Unk0201ef40B { Unk0201ef40B_0 };
 enum Unk0201ef40C { Unk0201ef40C_0 };
 enum Unk0201ef40D { Unk0201ef40D_0 };
-void func_0201ef40(Unk0201f034 *a) {
+void func_0201ef40(ModeBank *a) {
     func_020b6714(data_020f5008, 13, 0x1ff);
     Unk0201ef40A f = (Unk0201ef40A) (s32) func_0201f008;
     func_020b6674(data_020f5008, 149, (s32) f, 0x6800000, 0xa4000);

@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk0201f034 {
-    Unk0201f034();
+struct ModeBank {
+    ModeBank();
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -17,11 +17,11 @@ struct Unk0201f034 {
     /* 28 */ s32 mUnk_28;
 };
 
-void func_0201f114(Unk0201f034 *a, s32 b);
-void func_0201f0f4(Unk0201f034 *a, s32 b);
-void func_0201f0d4(Unk0201f034 *a, s32 b);
-void func_0201f0b4(Unk0201f034 *a, s32 b);
-void func_0201f094(Unk0201f034 *a, s32 b);
-void func_0201f074(Unk0201f034 *a, s32 b);
-void func_0201f054(Unk0201f034 *a, s32 b);
-void func_0201f034(Unk0201f034 *a, s32 b);
+void func_0201f114(ModeBank *a, s32 b);
+void func_0201f0f4(ModeBank *a, s32 b);
+void func_0201f0d4(ModeBank *a, s32 b);
+void func_0201f0b4(ModeBank *a, s32 b);
+void func_0201f094(ModeBank *a, s32 b);
+void func_0201f074(ModeBank *a, s32 b);
+void func_0201f054(ModeBank *a, s32 b);
+void func_0201f034(ModeBank *a, s32 b);

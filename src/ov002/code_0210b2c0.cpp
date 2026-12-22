@@ -168,12 +168,12 @@ void func_ov002_0210c0a4() {
 }
 
 ModeFieldInit::ModeFieldInit() {
-    func_0201ef40(&(Unk0201f034 &) *this);
-    func_0201f0b4(&(Unk0201f034 &) *this, 3);
-    func_0201f114(&(Unk0201f034 &) *this, 12);
-    func_0201f094(&(Unk0201f034 &) *this, 32);
-    func_0201f0f4(&(Unk0201f034 &) *this, 16);
-    func_0201f0d4(&(Unk0201f034 &) *this, 64);
+    func_0201ef40(&(ModeBank &) *this);
+    func_0201f0b4(&(ModeBank &) *this, 3);
+    func_0201f114(&(ModeBank &) *this, 12);
+    func_0201f094(&(ModeBank &) *this, 32);
+    func_0201f0f4(&(ModeBank &) *this, 16);
+    func_0201f0d4(&(ModeBank &) *this, 64);
     func_020b6674(data_020f5008, 0x27, 1, 5, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     func_02020114(this, 31);
@@ -195,8 +195,8 @@ ModeFieldInit::ModeFieldInit() {
                   0x8000, 0, 0x8000);
     func_0201cff4(data_020f18c0);
     func_020b1074(1, func_ov002_0210c0a4);
-    func_0201f074(&(Unk0201f034 &) *this, 128);
-    func_0201f054(&(Unk0201f034 &) *this, 256);
+    func_0201f074(&(ModeBank &) *this, 128);
+    func_0201f054(&(ModeBank &) *this, 256);
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1700;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffff1fff;

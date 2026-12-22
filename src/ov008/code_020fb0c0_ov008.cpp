@@ -151,12 +151,12 @@ ModeStaffroll::ModeStaffroll() {
     mUnk_58 = (Unk020fa8b0A *) func_020b20e8(0x400);
     data_ov008_020fd320 = this;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    func_0201ef40(&(Unk0201f034 &) *this);
-    func_0201f114(&(Unk0201f034 &) *this, 4);
-    func_0201f0f4(&(Unk0201f034 &) *this, 2);
-    func_0201f054(&(Unk0201f034 &) *this, 8);
-    func_0201f0b4(&(Unk0201f034 &) *this, 1);
-    func_0201f094(&(Unk0201f034 &) *this, 16);
+    func_0201ef40(&(ModeBank &) *this);
+    func_0201f114(&(ModeBank &) *this, 4);
+    func_0201f0f4(&(ModeBank &) *this, 2);
+    func_0201f054(&(ModeBank &) *this, 8);
+    func_0201f0b4(&(ModeBank &) *this, 1);
+    func_0201f094(&(ModeBank &) *this, 16);
     GX_SetGraphicsMode(1, 0, 1);
     func_020b6714(data_020f5008, 50, 0x00200010);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x00200010;

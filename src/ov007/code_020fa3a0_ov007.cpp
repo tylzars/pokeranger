@@ -244,11 +244,11 @@ void func_ov007_020fafb4() {
 }
 
 ModeDistselectInit::ModeDistselectInit() {
-    func_0201ef40(&(Unk0201f034 &) *this);
-    func_0201f0b4(&(Unk0201f034 &) *this, 1);
-    func_0201f114(&(Unk0201f034 &) *this, 2);
-    func_0201f094(&(Unk0201f034 &) *this, 0x10);
-    func_0201f0f4(&(Unk0201f034 &) *this, 0x60);
+    func_0201ef40(&(ModeBank &) *this);
+    func_0201f0b4(&(ModeBank &) *this, 1);
+    func_0201f114(&(ModeBank &) *this, 2);
+    func_0201f094(&(ModeBank &) *this, 0x10);
+    func_0201f0f4(&(ModeBank &) *this, 0x60);
     func_020b6674(data_020f5008, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;

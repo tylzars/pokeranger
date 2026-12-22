@@ -56,20 +56,20 @@ s32 RengerNet::func_v2() {
 
 Error::~Error() {}
 
-SaveDialog0::~SaveDialog0() {}
-
 SaveDialog2::~SaveDialog2() {}
 
-UnkStruct_020fb8c4::~UnkStruct_020fb8c4() {}
+SaveDialog1::~SaveDialog1() {}
+
+SaveDialog0::~SaveDialog0() {}
 
 RengerNet::~RengerNet() {}
 
 inline ModeSaveCompleteInit::~ModeSaveCompleteInit() {}
 
 ModeSaveCompleteInit::ModeSaveCompleteInit() {
-    func_0201ef40(&(Unk0201f034 &) *this);
-    func_0201f114(OFFSET_PTR(Unk0201f034, this, 8), 1);
-    func_0201f0f4(OFFSET_PTR(Unk0201f034, this, 8), 2);
+    func_0201ef40(&(ModeBank &) *this);
+    func_0201f114(OFFSET_PTR(ModeBank, this, 8), 1);
+    func_0201f0f4(OFFSET_PTR(ModeBank, this, 8), 2);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     func_020b6674(data_020f5008, 39, 1, 0, 1);
@@ -231,11 +231,11 @@ inline Error::Error(s32 a) : mUnk_04(0) {
 
 inline RengerNet::RengerNet() : mUnk_04(0), mUnk_08(0x012e008c) {}
 
-inline SaveDialog0::SaveDialog0(s32 a) : SaveDialog(a) {}
-
 inline SaveDialog2::SaveDialog2(s32 a) : SaveDialog(a) {}
 
-inline UnkStruct_020fb8c4::UnkStruct_020fb8c4(s32 a) : SaveDialog(a) {}
+inline SaveDialog1::SaveDialog1(s32 a) : SaveDialog(a) {}
+
+inline SaveDialog0::SaveDialog0(s32 a) : SaveDialog(a) {}
 
 UnkStruct_0201e8d0B *ModeSaveComplete::func_v118() {
     func_02098b48(data_020f4754);
@@ -249,7 +249,7 @@ UnkStruct_0201e8d0B *ModeSaveComplete::func_v118() {
             *(Unk020fb044B *) d = *(Unk020fb044B *) s;
             *(Unk020fb044C *) (d + 0x260c) = *(Unk020fb044C *) s->pad_260c;
         } else if (func_ov009_020facec() != 0) {
-            mUnk_e4B = new UnkStruct_020fb8c4(0x012e001d);
+            mUnk_e4B = new SaveDialog0(0x012e001d);
         } else {
             mUnk_e4B = new Saving(mUnk_3c);
         }
@@ -258,33 +258,33 @@ UnkStruct_0201e8d0B *ModeSaveComplete::func_v118() {
         if (dynamic_cast<RengerNet *>(mUnk_e4B) != 0) {
             delete mUnk_e4B;
             if (func_ov009_020facec() != 0) {
-                mUnk_e4B = new UnkStruct_020fb8c4(0x012e001d);
+                mUnk_e4B = new SaveDialog0(0x012e001d);
             } else {
                 mUnk_e4B = new Saving(mUnk_3c);
-            }
-        } else if (dynamic_cast<UnkStruct_020fb8c4 *>(mUnk_e4B) != 0) {
-            u8 b = dynamic_cast<UnkStruct_020fb8c4 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
-            delete mUnk_e4B;
-            if (b != 0) {
-                mUnk_e4B = new SaveDialog2(0x012e008e);
-            } else {
-                mUnk_e4B = new SaveDialog0(0x012e008f);
-            }
-        } else if (dynamic_cast<SaveDialog2 *>(mUnk_e4B) != 0) {
-            u8 b = dynamic_cast<SaveDialog2 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
-            delete mUnk_e4B;
-            if (b != 0) {
-                mUnk_e4B = new Saving(mUnk_3c);
-            } else {
-                mUnk_e4B = new SaveDialog0(0x012e008f);
             }
         } else if (dynamic_cast<SaveDialog0 *>(mUnk_e4B) != 0) {
             u8 b = dynamic_cast<SaveDialog0 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
             delete mUnk_e4B;
             if (b != 0) {
+                mUnk_e4B = new SaveDialog1(0x012e008e);
+            } else {
+                mUnk_e4B = new SaveDialog2(0x012e008f);
+            }
+        } else if (dynamic_cast<SaveDialog1 *>(mUnk_e4B) != 0) {
+            u8 b = dynamic_cast<SaveDialog1 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
+            delete mUnk_e4B;
+            if (b != 0) {
+                mUnk_e4B = new Saving(mUnk_3c);
+            } else {
+                mUnk_e4B = new SaveDialog2(0x012e008f);
+            }
+        } else if (dynamic_cast<SaveDialog2 *>(mUnk_e4B) != 0) {
+            u8 b = dynamic_cast<SaveDialog2 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
+            delete mUnk_e4B;
+            if (b != 0) {
                 return data_020f18fc;
             }
-            mUnk_e4B = new UnkStruct_020fb8c4(0x012e001d);
+            mUnk_e4B = new SaveDialog0(0x012e001d);
         } else if (dynamic_cast<Saving *>(mUnk_e4B) != 0) {
             u8 b = dynamic_cast<Saving *>(mUnk_e4B)->mUnk_04;
             delete mUnk_e4B;

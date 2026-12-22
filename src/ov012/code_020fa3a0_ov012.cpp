@@ -72,10 +72,10 @@ ModeCheckSystemInit::ModeCheckSystemInit() {
     FS_LoadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
     DC_FlushAll();
     IC_InvalidateAll();
-    func_0201ef40(OFFSET_PTR(Unk0201f034, this, 8));
-    func_0201f074(OFFSET_PTR(Unk0201f034, this, 8), 4);
-    func_0201f114(OFFSET_PTR(Unk0201f034, this, 8), 8);
-    func_0201f0f4(OFFSET_PTR(Unk0201f034, this, 8), 0x60);
+    func_0201ef40(OFFSET_PTR(ModeBank, this, 8));
+    func_0201f074(OFFSET_PTR(ModeBank, this, 8), 4);
+    func_0201f114(OFFSET_PTR(ModeBank, this, 8), 8);
+    func_0201f0f4(OFFSET_PTR(ModeBank, this, 8), 0x60);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0xa00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffffe0ff;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x8008;

@@ -24,16 +24,16 @@ public:
     virtual ~SaveDialog0();
 };
 
+class SaveDialog1 : public SaveDialog {
+public:
+    SaveDialog1(s32 a);
+    virtual ~SaveDialog1();
+};
+
 class SaveDialog2 : public SaveDialog {
 public:
     SaveDialog2(s32 a);
     virtual ~SaveDialog2();
-};
-
-class UnkStruct_020fb8c4 : public SaveDialog {
-public:
-    UnkStruct_020fb8c4(s32 a);
-    virtual ~UnkStruct_020fb8c4();
 };
 
 class Error : public State {

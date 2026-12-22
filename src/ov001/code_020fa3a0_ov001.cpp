@@ -404,10 +404,10 @@ ModeWarning::ModeWarning() {
     p = new State0;
     mUnk_38 = p;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    func_0201ef40(OFFSET_PTR(Unk0201f034, this, 8));
-    func_0201f074((Unk0201f034 *) &mUnk_00, 4);
-    func_0201f0b4((Unk0201f034 *) &mUnk_00, 3);
-    func_0201f094((Unk0201f034 *) &mUnk_00, 0x70);
+    func_0201ef40(OFFSET_PTR(ModeBank, this, 8));
+    func_0201f074((ModeBank *) &mUnk_00, 4);
+    func_0201f0b4((ModeBank *) &mUnk_00, 3);
+    func_0201f094((ModeBank *) &mUnk_00, 0x70);
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x8084;

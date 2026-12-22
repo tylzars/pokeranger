@@ -16,7 +16,7 @@ public:
 
 struct Unk0201e754;
 struct Unk02003260A;
-struct Unk0201f034;
+struct ModeBank;
 struct Unk020f1984;
 struct Unk020f4fbcB;
 struct Unk020f4fbcC;
@@ -24,7 +24,7 @@ struct Unk020f4fbcE;
 class Mode;
 class UnkStruct_0201f3d0;
 
-void func_0201ef40(Unk0201f034 *a);
+void func_0201ef40(ModeBank *a);
 
 struct Unk0201e8d0C {
     /* 00 */ s32 mUnk_00;

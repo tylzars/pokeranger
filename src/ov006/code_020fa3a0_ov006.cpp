@@ -75,11 +75,11 @@ ModeLetter::ModeLetter() {
     data_ov006_020faee0 = this;
     data_ov006_020faee4 = 0;
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
-    func_0201ef40(&(Unk0201f034 &) *this);
-    func_0201f114(&(Unk0201f034 &) *this, 2);
-    func_0201f074(&(Unk0201f034 &) *this, 4);
-    func_0201f0b4(&(Unk0201f034 &) *this, 1);
-    func_0201f094(&(Unk0201f034 &) *this, 0x40);
+    func_0201ef40(&(ModeBank &) *this);
+    func_0201f114(&(ModeBank &) *this, 2);
+    func_0201f074(&(ModeBank &) *this, 4);
+    func_0201f0b4(&(ModeBank &) *this, 1);
+    func_0201f094(&(ModeBank &) *this, 0x40);
     VBlankIntrWait();
     GX_SetGraphicsMode(1, 0, 1);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
