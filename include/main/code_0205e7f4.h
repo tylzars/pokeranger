@@ -2,41 +2,46 @@
 
 #include "types.h"
 #include "main/code_020b62ac.h"
+// Way a map arrow points and moves.
+#define MAP_ARROW_NEG_Z 1
+#define MAP_ARROW_POS_Z 2
+#define MAP_ARROW_NEG_X 3
+#define MAP_ARROW_POS_X 4
 
 class Map;
 
-struct Unk0205e7f4C {
-    /* 00 */ u16 mUnk_00;
+struct MapArrowSource {
+    /* 00 */ u16 mMapCollEntryIndex;
     /* 02 */ u16 mUnk_02;
 };
 
-struct Unk0205e7f4B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
+struct MapArrow {
+    /* 00 */ s32 mMinX;
+    /* 04 */ s32 mMinZ;
+    /* 08 */ s32 mMaxX;
+    /* 0c */ s32 mMaxZ;
+    /* 10 */ s32 mX;
+    /* 14 */ s32 mZ;
+    /* 18 */ u8 mEnabled;
+    /* 19 */ u8 mFacing;
+    /* 1a */ u8 mDirection;
+    /* 1b */ u8 mFadeLevel;
 };
 
 struct Unk0205e7f4 {
-    /* 00 */ Map *mUnk_00;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ Unk020b63a0 mUnk_0c;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ Unk0205e7f4B *mUnk_1c;
+    /* 00 */ Map *mMap;
+    /* 04 */ u8 mHidden;
+    /* 05 */ u8 mAnyShown;
+    /* 06 */ u16 mScrollFrames;
+    /* 08 */ s32 mScrollOffset;
+    /* 0c */ Unk020b63a0 mTexture;
+    /* 18 */ s32 mArrowCount;
+    /* 1c */ MapArrow *mArrows;
 };
 
-void func_0205e7f4(Unk0205e7f4 *a);
-void func_0205e9fc(Unk0205e7f4 *a);
-void func_0205eab0(Unk0205e7f4 *a);
-void func_0205ebf0(Unk0205e7f4 *a);
-Unk0205e7f4 *func_0205ed34(Unk0205e7f4 *a);
-Unk0205e7f4 *func_0205ed54(Unk0205e7f4 *a, Map *b);
+void func_0205e7f4(Unk0205e7f4 *arrows);
+void func_0205e9fc(Unk0205e7f4 *arrows);
+void func_0205eab0(Unk0205e7f4 *arrows);
+void BuildMapArrows(Unk0205e7f4 *arrows);
+Unk0205e7f4 *func_0205ed34(Unk0205e7f4 *arrows);
+Unk0205e7f4 *func_0205ed54(Unk0205e7f4 *arrows, Map *map);

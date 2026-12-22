@@ -5,15 +5,15 @@
 
 #pragma thumb on
 
-void func_0205f6f8(Unk020519ccC *a, s32 b, s32 c) {
-    if (c == -1) {
-        c = 0x78;
+void func_0205f6f8(Unk020519ccC *set, s32 shown, s32 frames) {
+    if (frames == -1) {
+        frames = MAP_WEATHER_DEFAULT_FADE_FRAMES;
     }
-    if (b != 0) {
-        a->mUnk_0046 = 1;
-        func_02060a60(&a->mUnk_014c, c);
+    if (shown != 0) {
+        set->mUnk_0046 = 1;
+        StartMapWeatherKaze(&set->mUnk_014c, frames);
     } else {
-        a->mUnk_0046 = 0;
-        func_02060a44(&a->mUnk_014c, c);
+        set->mUnk_0046 = 0;
+        StopMapWeatherKaze(&set->mUnk_014c, frames);
     }
 }

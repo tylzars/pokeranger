@@ -2815,21 +2815,21 @@ _Z13func_0205e7f0P11Unk0205e7f4h kind:function(thumb,size=0x4) addr:0x0205e7f0
 _Z13func_0205e7f4P11Unk0205e7f4 kind:function(thumb,size=0x208) addr:0x0205e7f4
 _Z13func_0205e9fcP11Unk0205e7f4 kind:function(thumb,size=0xb4) addr:0x0205e9fc
 _Z13func_0205eab0P11Unk0205e7f4 kind:function(thumb,size=0x140) addr:0x0205eab0
-_Z13func_0205ebf0P11Unk0205e7f4 kind:function(thumb,size=0x144) addr:0x0205ebf0
+_Z14BuildMapArrowsP11Unk0205e7f4 kind:function(thumb,size=0x144) addr:0x0205ebf0
 _Z13func_0205ed34P11Unk0205e7f4 kind:function(thumb,size=0x20) addr:0x0205ed34
 _Z13func_0205ed54P11Unk0205e7f4P3Map kind:function(thumb,size=0x30) addr:0x0205ed54
-_Z13func_0205ed84P11Unk0205ed84i kind:function(arm,size=0x24) addr:0x0205ed84
-_Z13func_0205eda8P11Unk0205ed84 kind:function(arm,size=0x80) addr:0x0205eda8
+_Z22AdvanceScrollPathPointP11Unk0205ed84i kind:function(arm,size=0x24) addr:0x0205ed84
+_Z22FindNextScrollPathNodeP11Unk0205ed84 kind:function(arm,size=0x80) addr:0x0205eda8
 _Z13func_0205ee28P11Unk0205ed84 kind:function(arm,size=0x5c) addr:0x0205ee28
 _Z13func_0205ee84P11Unk0205ed84i kind:function(arm,size=0x118) addr:0x0205ee84
 _Z13func_0205ef9cP11Unk0205ed84P4Vec3 kind:function(arm,size=0x14) addr:0x0205ef9c
 _Z13func_0205efb0P11Unk0205ed84P3Map kind:function(arm,size=0xa8) addr:0x0205efb0
-_Z13func_0205f058P12Unk0205ed84GiiP4Vec3 kind:function(arm,size=0xc0) addr:0x0205f058
-_Z13func_0205f118P12Unk0205ed84GiP12Unk0205ed84B kind:function(arm,size=0x58) addr:0x0205f118
-_Z13func_0205f170P12Unk0205ed84HP3Map kind:function(arm,size=0x80) addr:0x0205f170
-_Z13func_0205f1f0P12Unk0205ed84Ciiii kind:function(arm,size=0x7c) addr:0x0205f1f0
-_Z13func_0205f26cP12Unk0205ed84Biiii kind:function(arm,size=0x58) addr:0x0205f26c
-_Z13func_0205f2c4v kind:function(thumb,size=0x8) addr:0x0205f2c4
+_Z23EvaluateScrollPathCurveP22ScrollPathPointsHolderiiP4Vec3 kind:function(arm,size=0xc0) addr:0x0205f058
+_Z20CopyScrollPathPointsP22ScrollPathPointsHolderiP15ScrollPathPoint kind:function(arm,size=0x58) addr:0x0205f118
+_Z17RebaseScrollPathsP13ScrollPathSetP3Map kind:function(arm,size=0x80) addr:0x0205f170
+_Z20RebaseScrollPathNodeP14ScrollPathNodeiiii kind:function(arm,size=0x7c) addr:0x0205f1f0
+_Z22RebaseScrollPathPointsP15ScrollPathPointiiii kind:function(arm,size=0x58) addr:0x0205f26c
+_Z16GetScrollPathSetv kind:function(thumb,size=0x8) addr:0x0205f2c4
 _Z13func_0205f2ccP12Unk020519ccC kind:function(thumb,size=0xb0) addr:0x0205f2cc
 _Z13func_0205f37cP12Unk020519ccC kind:function(thumb,size=0xb0) addr:0x0205f37c
 _Z13func_0205f42cP12Unk020519ccC kind:function(thumb,size=0xb4) addr:0x0205f42c
@@ -2840,7 +2840,7 @@ _Z13func_0205f5f4P11Unk0205f51cP4Vec3 kind:function(thumb,size=0x98) addr:0x0205
 _Z13func_0205f68cP11Unk0205f51cP4Vec3 kind:function(thumb,size=0x6c) addr:0x0205f68c
 _Z13func_0205f6f8P12Unk020519ccCii kind:function(thumb,size=0x40) addr:0x0205f6f8
 _Z13func_0205f738P11Unk0205f738ii kind:function(thumb,size=0x40) addr:0x0205f738
-_Z13func_0205f778P11Unk0205f738ii kind:function(thumb,size=0x38) addr:0x0205f778
+_Z18SetMapWeatherKiri3P11Unk0205f738ii kind:function(thumb,size=0x38) addr:0x0205f778
 _Z13func_0205f7b0P11Unk0205f738i kind:function(thumb,size=0xc) addr:0x0205f7b0
 _Z13func_0205f7bcP11Unk0205f738i kind:function(thumb,size=0x1a) addr:0x0205f7bc
 _Z13func_0205f7d8P11Unk0205f738i kind:function(thumb,size=0x6) addr:0x0205f7d8
@@ -2849,84 +2849,84 @@ _Z13func_0205f7fcP11Unk0205f738ii kind:function(thumb,size=0x6) addr:0x0205f7fc
 _Z13func_0205f804P11Unk0205f738i kind:function(thumb,size=0x4) addr:0x0205f804
 _ZN12Unk020519ccCD1Ev kind:function(thumb,size=0xc0) addr:0x0205f808
 _ZN12Unk020519ccCC1EP3Map kind:function(thumb,size=0x118) addr:0x0205f8c8
-_Z13func_0205f9e0P12Unk0205f778C kind:function(thumb,size=0x6) addr:0x0205f9e0
-_Z13func_0205f9e8P12Unk0205f778C kind:function(thumb,size=0x16c) addr:0x0205f9e8
-_Z13func_0205fb54P12Unk0205f778C kind:function(thumb,size=0x3e) addr:0x0205fb54
-_Z13func_0205fb94P12Unk0205f778C kind:function(thumb,size=0x1e) addr:0x0205fb94
-_Z13func_0205fbb4P12Unk0205f778C kind:function(thumb,size=0xe) addr:0x0205fbb4
-_Z13func_0205fbc4P12Unk0205f778CP3Map kind:function(thumb,size=0x22) addr:0x0205fbc4
+_Z19StopMapWeatherNoiseP12Unk0205f778C kind:function(thumb,size=0x6) addr:0x0205f9e0
+_Z19DrawMapWeatherNoiseP12Unk0205f778C kind:function(thumb,size=0x16c) addr:0x0205f9e8
+_Z22AnimateMapWeatherNoiseP12Unk0205f778C kind:function(thumb,size=0x3e) addr:0x0205fb54
+_Z21UpdateMapWeatherNoiseP12Unk0205f778C kind:function(thumb,size=0x1e) addr:0x0205fb94
+_Z22ReleaseMapWeatherNoiseP12Unk0205f778C kind:function(thumb,size=0xe) addr:0x0205fbb4
+_Z19InitMapWeatherNoiseP12Unk0205f778CP3Map kind:function(thumb,size=0x22) addr:0x0205fbc4
 _Z13func_0205fbe8P12Unk0205f778D kind:function(thumb,size=0xc) addr:0x0205fbe8
 _Z13func_0205fbf4P12Unk0205f778D kind:function(thumb,size=0x6) addr:0x0205fbf4
 _Z13func_0205fbfcP12Unk0205f778D kind:function(thumb,size=0x6) addr:0x0205fbfc
-_Z13func_0205fc04P12Unk0205f778D kind:function(thumb,size=0x290) addr:0x0205fc04
-_Z13func_0205fe94P12Unk0205f778D kind:function(thumb,size=0x40) addr:0x0205fe94
-_Z13func_0205fed4P12Unk0205f778D kind:function(thumb,size=0x12) addr:0x0205fed4
-_Z13func_0205fee8P12Unk0205f778D kind:function(thumb,size=0xe) addr:0x0205fee8
-_Z13func_0205fef8P12Unk0205f778DP3Map kind:function(thumb,size=0x20) addr:0x0205fef8
+_Z24DrawMapWeatherKiriZentaiP12Unk0205f778D kind:function(thumb,size=0x290) addr:0x0205fc04
+_Z27AnimateMapWeatherKiriZentaiP12Unk0205f778D kind:function(thumb,size=0x40) addr:0x0205fe94
+_Z26UpdateMapWeatherKiriZentaiP12Unk0205f778D kind:function(thumb,size=0x12) addr:0x0205fed4
+_Z27ReleaseMapWeatherKiriZentaiP12Unk0205f778D kind:function(thumb,size=0xe) addr:0x0205fee8
+_Z24InitMapWeatherKiriZentaiP12Unk0205f778DP3Map kind:function(thumb,size=0x20) addr:0x0205fef8
 _Z13func_0205ff18P12Unk0205f778B kind:function(thumb,size=0x18) addr:0x0205ff18
-_Z13func_0205ff30P12Unk0205f778B kind:function(thumb,size=0xa) addr:0x0205ff30
-_Z13func_0205ff3cP12Unk0205f778B kind:function(thumb,size=0x2b0) addr:0x0205ff3c
-_Z13func_020601ecP12Unk0205f778Bi kind:function(thumb,size=0x70) addr:0x020601ec
-_Z13func_0206025cP12Unk0205f778B kind:function(thumb,size=0x2) addr:0x0206025c
-_Z13func_02060260P12Unk0205f778B kind:function(thumb,size=0x30) addr:0x02060260
-_Z13func_02060290P12Unk0205f778B kind:function(thumb,size=0xe) addr:0x02060290
-_Z13func_020602a0P12Unk0205f778BP3Map kind:function(thumb,size=0x20) addr:0x020602a0
-_Z13func_020602c0P12Unk0205f2c4G kind:function(thumb,size=0x240) addr:0x020602c0
-_Z13func_02060500P12Unk0205f2c4G kind:function(thumb,size=0x48) addr:0x02060500
-_Z13func_02060548P12Unk0205f2c4G kind:function(thumb,size=0x60) addr:0x02060548
-_Z13func_020605a8P12Unk0205f2c4G kind:function(thumb,size=0xe) addr:0x020605a8
-_Z13func_020605b8P12Unk0205f2c4GP3Map kind:function(thumb,size=0x44) addr:0x020605b8
-_Z13func_020605fcP12Unk0205f2c4F kind:function(thumb,size=0x364) addr:0x020605fc
-_Z13func_02060960P12Unk0205f2c4F kind:function(thumb,size=0x70) addr:0x02060960
-_Z13func_020609d0P12Unk0205f2c4F kind:function(thumb,size=0x74) addr:0x020609d0
-_Z13func_02060a44P12Unk0205f2c4Fi kind:function(thumb,size=0x1a) addr:0x02060a44
-_Z13func_02060a60P12Unk0205f2c4Fi kind:function(thumb,size=0x1a) addr:0x02060a60
-_Z13func_02060a7cP12Unk0205f2c4F kind:function(thumb,size=0x16) addr:0x02060a7c
-_Z13func_02060a94P12Unk0205f2c4FP3Map kind:function(thumb,size=0xa8) addr:0x02060a94
-_ZN20MapWeatherSmokeWhite7vfunc_2Ev kind:function(thumb,size=0xdc) addr:0x02060b3c
+_Z22StartMapWeatherWCircleP12Unk0205f778B kind:function(thumb,size=0xa) addr:0x0205ff30
+_Z21DrawMapWeatherWCircleP12Unk0205f778B kind:function(thumb,size=0x2b0) addr:0x0205ff3c
+_Z16SetupWCircleDrawP12Unk0205f778Bi kind:function(thumb,size=0x70) addr:0x020601ec
+_Z20NopMapWeatherWCircleP12Unk0205f778B kind:function(thumb,size=0x2) addr:0x0206025c
+_Z23UpdateMapWeatherWCircleP12Unk0205f778B kind:function(thumb,size=0x30) addr:0x02060260
+_Z24ReleaseMapWeatherWCircleP12Unk0205f778B kind:function(thumb,size=0xe) addr:0x02060290
+_Z21InitMapWeatherWCircleP12Unk0205f778BP3Map kind:function(thumb,size=0x20) addr:0x020602a0
+_Z23DrawMapWeatherSandstormP12Unk0205f2c4G kind:function(thumb,size=0x240) addr:0x020602c0
+_Z26AnimateMapWeatherSandstormP12Unk0205f2c4G kind:function(thumb,size=0x48) addr:0x02060500
+_Z25UpdateMapWeatherSandstormP12Unk0205f2c4G kind:function(thumb,size=0x60) addr:0x02060548
+_Z26ReleaseMapWeatherSandstormP12Unk0205f2c4G kind:function(thumb,size=0xe) addr:0x020605a8
+_Z23InitMapWeatherSandstormP12Unk0205f2c4GP3Map kind:function(thumb,size=0x44) addr:0x020605b8
+_Z18DrawMapWeatherKazeP12Unk0205f2c4F kind:function(thumb,size=0x364) addr:0x020605fc
+_Z21AnimateMapWeatherKazeP12Unk0205f2c4F kind:function(thumb,size=0x70) addr:0x02060960
+_Z20UpdateMapWeatherKazeP12Unk0205f2c4F kind:function(thumb,size=0x74) addr:0x020609d0
+_Z18StopMapWeatherKazeP12Unk0205f2c4Fi kind:function(thumb,size=0x1a) addr:0x02060a44
+_Z19StartMapWeatherKazeP12Unk0205f2c4Fi kind:function(thumb,size=0x1a) addr:0x02060a60
+_Z21ReleaseMapWeatherKazeP12Unk0205f2c4F kind:function(thumb,size=0x16) addr:0x02060a7c
+_Z18InitMapWeatherKazeP12Unk0205f2c4FP3Map kind:function(thumb,size=0xa8) addr:0x02060a94
+_ZN20MapWeatherSmokeWhite6UpdateEv kind:function(thumb,size=0xdc) addr:0x02060b3c
 _ZN20MapWeatherSmokeWhiteD0Ev kind:function(thumb,size=0x1c) addr:0x02060c18
 _ZN20MapWeatherSmokeWhiteD1Ev kind:function(thumb,size=0x14) addr:0x02060c34
 _ZN20MapWeatherSmokeWhiteC1EP3Mapi kind:function(thumb,size=0x2c) addr:0x02060c48
-_ZN15MapWeatherSmoke7vfunc_4Ev kind:function(thumb,size=0x180) addr:0x02060c74
-_ZN15MapWeatherSmoke7vfunc_3Ev kind:function(thumb,size=0xc4) addr:0x02060df4
-_ZN15MapWeatherSmoke7vfunc_2Ev kind:function(thumb,size=0x90) addr:0x02060eb8
-_ZN15MapWeatherSmoke7vfunc_6Ei kind:function(thumb,size=0x1c) addr:0x02060f48
-_ZN15MapWeatherSmoke7vfunc_5Ei kind:function(thumb,size=0x24) addr:0x02060f64
+_ZN15MapWeatherSmoke4DrawEv kind:function(thumb,size=0x180) addr:0x02060c74
+_ZN15MapWeatherSmoke7AnimateEv kind:function(thumb,size=0xc4) addr:0x02060df4
+_ZN15MapWeatherSmoke6UpdateEv kind:function(thumb,size=0x90) addr:0x02060eb8
+_ZN15MapWeatherSmoke12StartFadeOutEi kind:function(thumb,size=0x1c) addr:0x02060f48
+_ZN15MapWeatherSmoke11StartFadeInEi kind:function(thumb,size=0x24) addr:0x02060f64
 _ZN15MapWeatherSmokeD2Ev kind:function(thumb,size=0x18) addr:0x02060f88
 _ZN15MapWeatherSmokeD0Ev kind:function(thumb,size=0x1c) addr:0x02060fa0
 _ZN15MapWeatherSmokeD1Ev kind:function(thumb,size=0x18) addr:0x02060fbc
 _ZN15MapWeatherSmokeC2EP3Map kind:function(thumb,size=0x84) addr:0x02060fd4
-_Z13func_02061058P12Unk02061324B kind:function(thumb,size=0x134) addr:0x02061058
-_Z13func_0206118cP12Unk02061324B kind:function(thumb,size=0xec) addr:0x0206118c
-_Z13func_02061278P12Unk02061324B kind:function(thumb,size=0xac) addr:0x02061278
-_Z13func_02061324P11Unk02061324i kind:function(thumb,size=0x20) addr:0x02061324
-_Z13func_02061344P11Unk02061324i kind:function(thumb,size=0x28) addr:0x02061344
-_Z13func_0206136cP12Unk02061324B kind:function(thumb,size=0xe) addr:0x0206136c
-_Z13func_0206137cP12Unk02061324BP3Map kind:function(thumb,size=0x22) addr:0x0206137c
-_Z13func_020613a0P12Unk0205f2c4C kind:function(thumb,size=0x2c) addr:0x020613a0
-_Z13func_020613ccP3MapP11Unk020b63a0jiiii kind:function(thumb,size=0x1d0) addr:0x020613cc
-_Z13func_0206159cP12Unk0205f2c4C kind:function(thumb,size=0x68) addr:0x0206159c
-_Z13func_02061604P12Unk0205f2c4C kind:function(thumb,size=0x90) addr:0x02061604
-_Z13func_02061694P12Unk0205f2c4Ci kind:function(thumb,size=0x1c) addr:0x02061694
-_Z13func_020616b0P12Unk0205f2c4Ci kind:function(thumb,size=0x24) addr:0x020616b0
-_Z13func_020616d4P12Unk0205f2c4C kind:function(thumb,size=0xe) addr:0x020616d4
-_Z13func_020616e4P12Unk0205f2c4CP3Map kind:function(thumb,size=0x1c) addr:0x020616e4
-_Z13func_02061700P12Unk0205f2c4DP3Map kind:function(thumb,size=0x16) addr:0x02061700
-_Z13func_02061718P12Unk0205f2c4D kind:function(thumb,size=0x3f0) addr:0x02061718
-_Z13func_02061b08P12Unk0205f2c4D kind:function(thumb,size=0x2) addr:0x02061b08
-_Z13func_02061b0cP12Unk0205f2c4D kind:function(thumb,size=0x68) addr:0x02061b0c
-_Z13func_02061b74P12Unk0205f2c4D kind:function(thumb,size=0x14) addr:0x02061b74
-_Z13func_02061b88P12Unk0205f2c4E kind:function(thumb,size=0x14) addr:0x02061b88
-_Z13func_02061b9cP12Unk0205f2c4EP3Mapiii kind:function(thumb,size=0x4a) addr:0x02061b9c
-_Z13func_02061be8P12Unk0205f2c4DP3Mapiii kind:function(thumb,size=0x4a) addr:0x02061be8
-_Z13func_02061c34P12Unk0205f2c4B kind:function(thumb,size=0x268) addr:0x02061c34
-_Z13func_02061e9cP12Unk0205f2c4B kind:function(thumb,size=0x50) addr:0x02061e9c
-_Z13func_02061eecP12Unk0205f2c4B kind:function(thumb,size=0x2) addr:0x02061eec
-_Z13func_02061ef0P12Unk0205f2c4B kind:function(thumb,size=0x18) addr:0x02061ef0
-_Z13func_02061f08P12Unk0205f2c4BP3Map kind:function(thumb,size=0x66) addr:0x02061f08
-_Z13func_02061f70P12Unk020519ccCP11Unk020b63a0PKci kind:function(thumb,size=0xf4) addr:0x02061f70
-_Z13func_02062064P12Unk020519ccC kind:function(thumb,size=0x6c) addr:0x02062064
-_Z13func_020620d0P12Unk020519ccCPhj kind:function(thumb,size=0xf0) addr:0x020620d0
+_Z23DrawMapWeatherPulseKiriP12Unk02061324B kind:function(thumb,size=0x134) addr:0x02061058
+_Z26AnimateMapWeatherPulseKiriP12Unk02061324B kind:function(thumb,size=0xec) addr:0x0206118c
+_Z25UpdateMapWeatherPulseKiriP12Unk02061324B kind:function(thumb,size=0xac) addr:0x02061278
+_Z26FadeOutMapWeatherPulseKiriP13PulseKiriViewi kind:function(thumb,size=0x20) addr:0x02061324
+_Z25FadeInMapWeatherPulseKiriP13PulseKiriViewi kind:function(thumb,size=0x28) addr:0x02061344
+_Z26ReleaseMapWeatherPulseKiriP12Unk02061324B kind:function(thumb,size=0xe) addr:0x0206136c
+_Z23InitMapWeatherPulseKiriP12Unk02061324BP3Map kind:function(thumb,size=0x22) addr:0x0206137c
+_Z19DrawMapWeatherKiri3P12Unk0205f2c4C kind:function(thumb,size=0x2c) addr:0x020613a0
+_Z12DrawKiriQuadP3MapP11Unk020b63a0jiiii kind:function(thumb,size=0x1d0) addr:0x020613cc
+_Z22AnimateMapWeatherKiri3P12Unk0205f2c4C kind:function(thumb,size=0x68) addr:0x0206159c
+_Z21UpdateMapWeatherKiri3P12Unk0205f2c4C kind:function(thumb,size=0x90) addr:0x02061604
+_Z22FadeOutMapWeatherKiri3P12Unk0205f2c4Ci kind:function(thumb,size=0x1c) addr:0x02061694
+_Z21FadeInMapWeatherKiri3P12Unk0205f2c4Ci kind:function(thumb,size=0x24) addr:0x020616b0
+_Z22ReleaseMapWeatherKiri3P12Unk0205f2c4C kind:function(thumb,size=0xe) addr:0x020616d4
+_Z19InitMapWeatherKiri3P12Unk0205f2c4CP3Map kind:function(thumb,size=0x1c) addr:0x020616e4
+_Z23InitMapWeatherKiriBlackP12Unk0205f2c4DP3Map kind:function(thumb,size=0x16) addr:0x02061700
+_Z18DrawMapWeatherKiriP12Unk0205f2c4D kind:function(thumb,size=0x3f0) addr:0x02061718
+_Z17NopMapWeatherKiriP12Unk0205f2c4D kind:function(thumb,size=0x2) addr:0x02061b08
+_Z20ScrollMapWeatherKiriP12Unk0205f2c4D kind:function(thumb,size=0x68) addr:0x02061b0c
+_Z21ReleaseMapWeatherKiriP12Unk0205f2c4D kind:function(thumb,size=0x14) addr:0x02061b74
+_Z26ReleaseMapWeatherKiriWhiteP12Unk0205f2c4E kind:function(thumb,size=0x14) addr:0x02061b88
+_Z23InitMapWeatherKiriWhiteP12Unk0205f2c4EP3Mapiii kind:function(thumb,size=0x4a) addr:0x02061b9c
+_Z18InitMapWeatherKiriP12Unk0205f2c4DP3Mapiii kind:function(thumb,size=0x4a) addr:0x02061be8
+_Z22DrawMapWeatherKomorebiP12Unk0205f2c4B kind:function(thumb,size=0x268) addr:0x02061c34
+_Z25AnimateMapWeatherKomorebiP12Unk0205f2c4B kind:function(thumb,size=0x50) addr:0x02061e9c
+_Z21NopMapWeatherKomorebiP12Unk0205f2c4B kind:function(thumb,size=0x2) addr:0x02061eec
+_Z25ReleaseMapWeatherKomorebiP12Unk0205f2c4B kind:function(thumb,size=0x18) addr:0x02061ef0
+_Z22InitMapWeatherKomorebiP12Unk0205f2c4BP3Map kind:function(thumb,size=0x66) addr:0x02061f08
+_Z15LoadWipeTextureP12Unk020519ccCP11Unk020b63a0PKci kind:function(thumb,size=0xf4) addr:0x02061f70
+_Z21UpdateWipeFileBuffersP12Unk020519ccC kind:function(thumb,size=0x6c) addr:0x02062064
+_Z23FindOrAddWipeFileBufferP12Unk020519ccCPhj kind:function(thumb,size=0xf0) addr:0x020620d0
 _Z13func_020621c0PhS_ kind:function(thumb,size=0xa) addr:0x020621c0
 _Z13func_020621ccPhS_ kind:function(thumb,size=0xa) addr:0x020621cc
 _ZN19InfoHpGaugePointObjD1Ev kind:function(thumb,size=0x1c) addr:0x020621d8
@@ -4936,9 +4936,9 @@ _Z10RotateVecZP4Vec3i kind:function(arm,size=0x148) addr:0x020b1478
 _Z10RotateVecYP4Vec3i kind:function(arm,size=0x148) addr:0x020b15c0
 _Z19GetVecLengthSquaredP4Vec3 kind:function(arm,size=0x64) addr:0x020b1708
 _Z13NormalizePairPiS_ kind:function(arm,size=0x110) addr:0x020b176c
-_Z25EvaluateBSplineBeforeLastP4Vec3P12Unk0205ed84Bi kind:function(thumb,size=0x28c) addr:0x020b187c
-_Z19EvaluateBSplineLastP4Vec3P12Unk0205ed84Bi kind:function(thumb,size=0x2d0) addr:0x020b1b08
-_Z15EvaluateBSplineP4Vec3P12Unk0205ed84Bi kind:function(thumb,size=0x2d8) addr:0x020b1dd8
+_Z25EvaluateBSplineBeforeLastP4Vec3P15ScrollPathPointi kind:function(thumb,size=0x28c) addr:0x020b187c
+_Z19EvaluateBSplineLastP4Vec3P15ScrollPathPointi kind:function(thumb,size=0x2d0) addr:0x020b1b08
+_Z15EvaluateBSplineP4Vec3P15ScrollPathPointi kind:function(thumb,size=0x2d8) addr:0x020b1dd8
 _Z13func_020b20b0Pv kind:function(arm,size=0x1c) addr:0x020b20b0
 _ZdlPv kind:function(arm,size=0x1c) addr:0x020b20cc
 _Z13func_020b20e8j kind:function(arm,size=0x30) addr:0x020b20e8
@@ -6315,8 +6315,8 @@ data_020ddb5c kind:data(any) addr:0x020ddb5c
 data_020ddb98 kind:data(any) addr:0x020ddb98
 data_020ddbf4 kind:data(any) addr:0x020ddbf4
 data_020ddca8 kind:data(any) addr:0x020ddca8
-data_020ddcf4 kind:data(any) addr:0x020ddcf4 local
-data_020ddcfc kind:data(any) addr:0x020ddcfc local
+gMapArrowPalette kind:data(any) addr:0x020ddcf4 local
+gMapArrowTexels kind:data(any) addr:0x020ddcfc local
 @2826 kind:data(any) addr:0x020dddfc local
 data_020dde0c kind:data(any) addr:0x020dde0c local
 data_020de250 kind:data(any) addr:0x020de250 local
@@ -7049,15 +7049,15 @@ data_020e7b00 kind:data(any) addr:0x020e7b00
 data_020e7b14 kind:data(any) addr:0x020e7b14
 _ZTV17MapSpecialLaplace kind:data(any) addr:0x020e7b34
 data_020e7b3c kind:data(any) addr:0x020e7b3c
-data_020e7b44 kind:data(any) addr:0x020e7b44 local
-data_020e7b4c kind:data(any) addr:0x020e7b4c local
-data_020e7b5c kind:data(any) addr:0x020e7b5c local
-data_020e7b6c kind:data(any) addr:0x020e7b6c local
-data_020e7b70 kind:data(any) addr:0x020e7b70 local
-data_020e7b74 kind:data(any) addr:0x020e7b74 local
-data_020e7b78 kind:data(any) addr:0x020e7b78 local
-data_020e7b7c kind:data(any) addr:0x020e7b7c local
-data_020e7b80 kind:data(any) addr:0x020e7b80 local
+gScrollPathRoots kind:data(any) addr:0x020e7b44 local
+gScrollPathNode kind:data(any) addr:0x020e7b4c local
+gScrollPathSet kind:data(any) addr:0x020e7b5c local
+gPulseKiriAlphaMin kind:data(any) addr:0x020e7b6c local
+gPulsePauseFrameCount kind:data(any) addr:0x020e7b70 local
+gPulseKiriAlphaMax kind:data(any) addr:0x020e7b74 local
+gPulseKiriTintAlphaMax kind:data(any) addr:0x020e7b78 local
+gPulseKiriTintAlphaMin kind:data(any) addr:0x020e7b7c local
+gPulseAnglePerFrame kind:data(any) addr:0x020e7b80 local
 _ZTI15MapWeatherSmoke kind:data(any) addr:0x020e7b84 weak
 _ZTI20MapWeatherSmokeWhite kind:data(any) addr:0x020e7b8c weak
 _ZTS15MapWeatherSmoke kind:data(any) addr:0x020e7b98 weak
@@ -7066,7 +7066,7 @@ _ZTV20MapWeatherSmokeWhite kind:data(any) addr:0x020e7bc4
 data_020e7bcc kind:data(any) addr:0x020e7bcc
 _ZTV15MapWeatherSmoke kind:data(any) addr:0x020e7be8
 data_020e7bf0 kind:data(any) addr:0x020e7bf0
-data_020e7c0c kind:data(any) addr:0x020e7c0c local
+gKomorebiBeams kind:data(any) addr:0x020e7c0c local
 @3438 kind:data(any) addr:0x020e7c6c local
 @3553 kind:data(any) addr:0x020e7c7c local
 @3715 kind:data(any) addr:0x020e7c94 local

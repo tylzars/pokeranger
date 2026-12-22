@@ -2,15 +2,15 @@
 
 #pragma thumb on
 
-void func_0205f738(Unk0205f738 *a, int b, int c) {
-    if (c == -1) {
-        c = 0x78;
+void func_0205f738(Unk0205f738 *view, int shown, int frames) {
+    if (frames == -1) {
+        frames = MAP_WEATHER_DEFAULT_FADE_FRAMES;
     }
-    if (b) {
-        a->mUnk_45 = 1;
-        func_02061344(&a->mUnk_118, c);
+    if (shown) {
+        view->mUnk_45 = 1;
+        FadeInMapWeatherPulseKiri(&view->mPulseKiri, frames);
     } else {
-        a->mUnk_45 = 0;
-        func_02061324(&a->mUnk_118, c);
+        view->mUnk_45 = 0;
+        FadeOutMapWeatherPulseKiri(&view->mPulseKiri, frames);
     }
 }

@@ -1,23 +1,23 @@
 #include "main/code_0205f51c.h"
 
-void func_0205f68c(Unk0205f51c *a, Vec3 *b) {
-    if (b != 0) {
-        a->mUnk_28e = 1;
-        a->mUnk_294 = b->x;
-        a->mUnk_298 = b->y;
-        a->mUnk_29c = b->z;
+void func_0205f68c(Unk0205f51c *view, Vec3 *position) {
+    if (position != 0) {
+        view->mWhiteSmokeHasPosition = 1;
+        view->mWhiteSmokeX = position->x;
+        view->mWhiteSmokeY = position->y;
+        view->mWhiteSmokeZ = position->z;
     } else {
-        a->mUnk_28e = 0;
+        view->mWhiteSmokeHasPosition = 0;
     }
-    a->mUnk_27c = 0;
-    a->mUnk_28f = 1;
-    a->mUnk_290 = 20;
-    a->mUnk_244.vfunc_5(120);
+    view->mWhiteSmokePulses = 0;
+    view->mWhiteSmokeAutoFadeOut = 1;
+    view->mWhiteSmokeHoldTimer = 20;
+    view->mWhiteSmoke.StartFadeIn(120);
 }
 
-static inline int func_0205f5f4_inline(Unk0205f51cC *p) {
-    if (p != 0) {
-        if (p->mUnk_0d != 0) {
+static inline BOOL func_0205f5f4_inline(Unk0205f51cC *record) {
+    if (record != 0) {
+        if (record->mUnk_0d != 0) {
             return 1;
         }
         return 0;
@@ -25,51 +25,51 @@ static inline int func_0205f5f4_inline(Unk0205f51cC *p) {
     return 0;
 }
 
-void func_0205f5f4(Unk0205f51c *a, Vec3 *b) {
-    if (b != 0) {
-        a->mUnk_2ee = 1;
-        a->mUnk_2f4 = b->x;
-        a->mUnk_2f8 = b->y;
-        a->mUnk_2fc = b->z;
+void func_0205f5f4(Unk0205f51c *view, Vec3 *position) {
+    if (position != 0) {
+        view->mDarkGraySmokeHasPosition = 1;
+        view->mDarkGraySmokeX = position->x;
+        view->mDarkGraySmokeY = position->y;
+        view->mDarkGraySmokeZ = position->z;
     } else {
-        a->mUnk_2ee = 0;
+        view->mDarkGraySmokeHasPosition = 0;
     }
-    Unk0205f51cC *p = a->mUnk_04c->mUnk_1a68;
-    if (func_0205f5f4_inline(p)) {
-        a->mUnk_2dd = 0;
+    Unk0205f51cC *record = view->mMap->mRecord;
+    if (func_0205f5f4_inline(record)) {
+        view->mDarkGraySmokeDrawsTint = 0;
     }
-    a->mUnk_2dc = 0;
-    a->mUnk_2ef = 1;
-    a->mUnk_2f0 = 20;
-    a->mUnk_2a4.vfunc_5(120);
+    view->mDarkGraySmokePulses = 0;
+    view->mDarkGraySmokeAutoFadeOut = 1;
+    view->mDarkGraySmokeHoldTimer = 20;
+    view->mDarkGraySmoke.StartFadeIn(120);
 }
 
-void func_0205f588(Unk0205f51c *a, Vec3 *b) {
-    if (b != 0) {
-        a->mUnk_34e = 1;
-        a->mUnk_354 = b->x;
-        a->mUnk_358 = b->y;
-        a->mUnk_35c = b->z;
+void func_0205f588(Unk0205f51c *view, Vec3 *position) {
+    if (position != 0) {
+        view->mMagentaSmokeHasPosition = 1;
+        view->mMagentaSmokeX = position->x;
+        view->mMagentaSmokeY = position->y;
+        view->mMagentaSmokeZ = position->z;
     } else {
-        a->mUnk_34e = 0;
+        view->mMagentaSmokeHasPosition = 0;
     }
-    a->mUnk_33c = 0;
-    a->mUnk_34f = 1;
-    a->mUnk_350 = 20;
-    a->mUnk_304.vfunc_5(120);
+    view->mMagentaSmokePulses = 0;
+    view->mMagentaSmokeAutoFadeOut = 1;
+    view->mMagentaSmokeHoldTimer = 20;
+    view->mMagentaSmoke.StartFadeIn(120);
 }
 
-void func_0205f51c(Unk0205f51c *a, Vec3 *b) {
-    if (b != 0) {
-        a->mUnk_3ae = 1;
-        a->mUnk_3b4 = b->x;
-        a->mUnk_3b8 = b->y;
-        a->mUnk_3bc = b->z;
+void func_0205f51c(Unk0205f51c *view, Vec3 *position) {
+    if (position != 0) {
+        view->mGraySmokeHasPosition = 1;
+        view->mGraySmokeX = position->x;
+        view->mGraySmokeY = position->y;
+        view->mGraySmokeZ = position->z;
     } else {
-        a->mUnk_3ae = 0;
+        view->mGraySmokeHasPosition = 0;
     }
-    a->mUnk_39c = 0;
-    a->mUnk_3af = 1;
-    a->mUnk_3b0 = 20;
-    a->mUnk_364.vfunc_5(120);
+    view->mGraySmokePulses = 0;
+    view->mGraySmokeAutoFadeOut = 1;
+    view->mGraySmokeHoldTimer = 20;
+    view->mGraySmoke.StartFadeIn(120);
 }

@@ -30,616 +30,619 @@
 #include "main/code_02048acc.h"
 #include "main/code_0205f738.h"
 
-static Unk020e7c0c data_020e7c0c[6] = {
+static KomorebiBeam gKomorebiBeams[6] = {
     {-112, 8, 10, 8, 3276, 4096}, {-96, -20, 12, 6, 1638, 4096}, {-48, -2, 16, 10, 2457, 4096},
     {16, 2, 10, 8, 3276, 4096},   {8, -64, 28, 10, 0, 4096},     {56, -48, 24, 8, 819, 4096},
 };
-static s32 data_020e7b7c = 15;
-static s32 data_020e7b78 = 25;
-static s32 data_020e7b74 = 30;
-static s32 data_020e7b6c = 30;
-static s32 data_020e7b70 = 180;
-static s32 data_020e7b80 = 364;
+static s32 gPulseKiriTintAlphaMin = 15;
+static s32 gPulseKiriTintAlphaMax = 25;
+static s32 gPulseKiriAlphaMax = 30;
+static s32 gPulseKiriAlphaMin = 30;
+static s32 gPulsePauseFrameCount = 180;
+static s32 gPulseAnglePerFrame = 364;
 
 enum Unk0206118cA { Unk0206118cA_0 };
 
 enum Unk02060df4A { Unk02060df4A_0 };
 
-static inline void func_02060b3c_inline(MapWeatherSmokeWhite *a, Vec3 *w);
+static inline void SubtractSmokePosition(MapWeatherSmokeWhite *smoke, Vec3 *vector);
 
 enum Unk02060a94A { Unk02060a94A_0 };
 
-static inline void func_0205fc04_inline(s16 s, s16 t);
+static inline void WriteZentaiTexCoord(s16 coordS, s16 coordT);
 
-static inline void func_0205fc04_inline3(s16 x, s16 y, s16 z);
+static inline void WriteZentaiVtx(s16 x, s16 y, s16 z);
 
-static inline void func_0205fc04_inline2(s16 x, s16 y);
+static inline void WriteZentaiVtxXY(s16 x, s16 y);
 
-static inline s32 func_02061f70_inline(FSFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsWipeFileOpen(FSFile *file) {
+    return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-u8 *func_020620d0(Unk020519ccC *a, u8 *b, u32 c) {
+// Returns the buffer for a wipe file name, evicting the least recently used of five when full.
+u8 *FindOrAddWipeFileBuffer(Unk020519ccC *set, u8 *name, u32 size) {
     s32 i;
-    s32 k;
-    s32 m;
-    s32 n;
+    s32 slot;
+    s32 oldestTimer;
+    s32 count;
     s32 j;
-    Unk020613ccB t;
-    u8 *g;
+    HeapByteSwap swap;
+    u8 *heap;
 
-    if ((c & 3) != 0) {
-        c += 4 - (c & 3);
+    if ((size & 3) != 0) {
+        size += 4 - (size & 3);
     }
     i = 0;
-    n = a->mUnk_0000;
-    for (; i < n; i++) {
-        if (func_020d580c((const char *) a->mUnk_0004[i].mUnk_00, (const char *) b) == 0) {
-            a->mUnk_0004[i].mUnk_08 = 20;
-            return (u8 *) a->mUnk_0004[i].mUnk_04;
+    count = set->mUnk_0000;
+    for (; i < count; i++) {
+        if (func_020d580c((const char *) set->mUnk_0004[i].mUnk_00, (const char *) name) == 0) {
+            set->mUnk_0004[i].mUnk_08 = 20;
+            return (u8 *) set->mUnk_0004[i].mUnk_04;
         }
     }
-    k = -1;
-    if (n == 5) {
-        m = 21;
-        for (j = 0; j < n; j++) {
-            if (m > a->mUnk_0004[j].mUnk_08) {
-                m = a->mUnk_0004[j].mUnk_08;
-                k = j;
+    slot = -1;
+    if (count == 5) {
+        oldestTimer = 21;
+        for (j = 0; j < count; j++) {
+            if (oldestTimer > set->mUnk_0004[j].mUnk_08) {
+                oldestTimer = set->mUnk_0004[j].mUnk_08;
+                slot = j;
             }
         }
-        if (k == -1) {
+        if (slot == -1) {
             return 0;
         }
-        func_020b20b0(a->mUnk_0004[k].mUnk_04);
+        func_020b20b0(set->mUnk_0004[slot].mUnk_04);
     } else {
-        k = n;
-        a->mUnk_0000++;
+        slot = count;
+        set->mUnk_0000++;
     }
-    t.mUnk_00 = 0;
-    g = (u8 *) data_020f1864->mUnk_00;
-    t.mUnk_04 = g;
-    t.mUnk_01 = 4;
-    t.mUnk_08 = func_020621c0(g + 32, &t.mUnk_01);
-    t.mUnk_09 = func_020621cc(g + 34, &t.mUnk_00);
-    a->mUnk_0004[k].mUnk_00 = b;
-    a->mUnk_0004[k].mUnk_08 = 20;
-    a->mUnk_0004[k].mUnk_04 = func_020b20e8(c);
-    t.mUnk_04[34] = t.mUnk_09;
-    t.mUnk_04[32] = t.mUnk_08;
-    return (u8 *) a->mUnk_0004[k].mUnk_04;
+    swap.mSecondByte = 0;
+    heap = (u8 *) data_020f1864->mUnk_00;
+    swap.mHeap = heap;
+    swap.mFirstByte = 4;
+    swap.mOldFirstByte = func_020621c0(heap + 32, &swap.mFirstByte);
+    swap.mOldSecondByte = func_020621cc(heap + 34, &swap.mSecondByte);
+    set->mUnk_0004[slot].mUnk_00 = name;
+    set->mUnk_0004[slot].mUnk_08 = 20;
+    set->mUnk_0004[slot].mUnk_04 = func_020b20e8(size);
+    swap.mHeap[34] = swap.mOldSecondByte;
+    swap.mHeap[32] = swap.mOldFirstByte;
+    return (u8 *) set->mUnk_0004[slot].mUnk_04;
 }
 
-void func_02062064(Unk020519ccC *a) {
+void UpdateWipeFileBuffers(Unk020519ccC *set) {
     s32 i;
     s32 j;
 
-    for (i = 0; i < a->mUnk_0000; i++) {
-        if (a->mUnk_0004[i].mUnk_08 > 0) {
-            a->mUnk_0004[i].mUnk_08--;
+    for (i = 0; i < set->mUnk_0000; i++) {
+        if (set->mUnk_0004[i].mUnk_08 > 0) {
+            set->mUnk_0004[i].mUnk_08--;
         }
     }
-    for (j = 0; j < a->mUnk_0000; j++) {
-        if (a->mUnk_0004[j].mUnk_08 == 0) {
-            func_020b20b0(a->mUnk_0004[j].mUnk_04);
-            while (j < a->mUnk_0000 - 1) {
-                a->mUnk_0004[j].mUnk_00 = a->mUnk_0004[j + 1].mUnk_00;
-                a->mUnk_0004[j].mUnk_04 = a->mUnk_0004[j + 1].mUnk_04;
-                a->mUnk_0004[j].mUnk_08 = a->mUnk_0004[j + 1].mUnk_08;
+    for (j = 0; j < set->mUnk_0000; j++) {
+        if (set->mUnk_0004[j].mUnk_08 == 0) {
+            func_020b20b0(set->mUnk_0004[j].mUnk_04);
+            while (j < set->mUnk_0000 - 1) {
+                set->mUnk_0004[j].mUnk_00 = set->mUnk_0004[j + 1].mUnk_00;
+                set->mUnk_0004[j].mUnk_04 = set->mUnk_0004[j + 1].mUnk_04;
+                set->mUnk_0004[j].mUnk_08 = set->mUnk_0004[j + 1].mUnk_08;
                 j++;
             }
-            a->mUnk_0000--;
+            set->mUnk_0000--;
             return;
         }
     }
 }
 
-void func_02061f70(Unk020519ccC *a, Unk020b63a0 *b, const char *c, s32 d) {
-    FSFile f;
-    Unk020b4f84 u;
-    u8 *p;
-    u8 *q;
-    u32 r;
-    u32 s;
-    u32 n;
-    u8 *t;
+void LoadWipeTexture(Unk020519ccC *set, Unk020b63a0 *texture, const char *path, s32 format) {
+    FSFile file;
+    Unk020b4f84 archive;
+    u8 *data;
+    u8 *texels;
+    u32 texelSize;
+    u32 paletteSize;
+    u32 fileSize;
+    u8 *paletteData;
     u8 *w;
 
-    func_020cbe2c(&f);
-    func_020b45b8(&f, c);
-    n = func_020b4554(&f);
-    p = func_020620d0(a, (u8 *) c, n);
-    func_020b44a0(&f, p, 0);
-    DC_FlushRange(p, n);
-    n = func_020b4554(&f);
-    func_020b5124(&u);
-    func_020b5148(&u, p, n);
-    q = func_020b4fb0(&u, "texel");
-    t = func_020b4fb0(&u, "palette");
-    r = *(u32 *) func_020b4fb0(&u, "texsize");
-    s = *(u32 *) func_020b4fb0(&u, "pltsize");
-    if ((r & 3) != 0) {
-        r += 4 - (r & 3);
+    func_020cbe2c(&file);
+    func_020b45b8(&file, path);
+    fileSize = func_020b4554(&file);
+    data = FindOrAddWipeFileBuffer(set, (u8 *) path, fileSize);
+    func_020b44a0(&file, data, 0);
+    DC_FlushRange(data, fileSize);
+    fileSize = func_020b4554(&file);
+    func_020b5124(&archive);
+    func_020b5148(&archive, data, fileSize);
+    texels = func_020b4fb0(&archive, "texel");
+    paletteData = func_020b4fb0(&archive, "palette");
+    texelSize = *(u32 *) func_020b4fb0(&archive, "texsize");
+    paletteSize = *(u32 *) func_020b4fb0(&archive, "pltsize");
+    if ((texelSize & 3) != 0) {
+        texelSize += 4 - (texelSize & 3);
     }
-    if ((s & 3) != 0) {
-        s += 4 - (s & 3);
+    if ((paletteSize & 3) != 0) {
+        paletteSize += 4 - (paletteSize & 3);
     }
-    func_020b62ac((Unk020b62ac *) b, r, s);
-    func_020b5fcc((Unk020b60f8 *) b, d, (s32) q, r, 0, 0);
-    func_020b5f7c((Unk020b60f8 *) b, (s32) t, s);
-    if (func_02061f70_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    func_020b62ac((Unk020b62ac *) texture, texelSize, paletteSize);
+    func_020b5fcc((Unk020b60f8 *) texture, format, (s32) texels, texelSize, 0, 0);
+    func_020b5f7c((Unk020b60f8 *) texture, (s32) paletteData, paletteSize);
+    if (IsWipeFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
-Unk0205f2c4B *func_02061f08(Unk0205f2c4B *a, Map *b) {
+Unk0205f2c4B *InitMapWeatherKomorebi(Unk0205f2c4B *komorebi, Map *map) {
     s32 i;
 
-    a->mUnk_00 = b;
-    func_020b6494((Unk020b6494 *) &a->mUnk_04);
-    a->mUnk_24 = 7;
-    a->mUnk_28 = 7;
-    a->mUnk_10 = 0;
-    a->mUnk_14 = 0;
-    a->mUnk_18 = 0;
-    a->mUnk_1c = 0;
-    a->mUnk_20 = (Unk0200298c *) func_020b20e8(0x48);
+    komorebi->mMap = map;
+    func_020b6494((Unk020b6494 *) &komorebi->mKomorebiDat);
+    komorebi->mRandomSeed = 7;
+    komorebi->mRandomState = 7;
+    komorebi->mLoaded = 0;
+    komorebi->mLevel = 0;
+    komorebi->mOffsetX = 0;
+    komorebi->mOffsetY = 0;
+    komorebi->mBeamStates = (Unk0200298c *) func_020b20e8(0x48);
     for (i = 0; (u32) i < 6; i++) {
-        a->mUnk_20[i].mUnk_00 = func_020b2bd4((Unk020b2bfc *) &a->mUnk_24, 100);
-        a->mUnk_20[i].mUnk_04 = func_020b2bd4((Unk020b2bfc *) &a->mUnk_24, 8);
-        a->mUnk_20[i].mUnk_08 = 0;
+        komorebi->mBeamStates[i].mUnk_00 = func_020b2bd4((Unk020b2bfc *) &komorebi->mRandomSeed, 100);
+        komorebi->mBeamStates[i].mUnk_04 = func_020b2bd4((Unk020b2bfc *) &komorebi->mRandomSeed, 8);
+        komorebi->mBeamStates[i].mUnk_08 = 0;
     }
-    return a;
+    return komorebi;
 }
 
-Unk0205f2c4B *func_02061ef0(Unk0205f2c4B *a) {
-    if (a->mUnk_20 != 0) {
-        func_020b20b0(a->mUnk_20);
+Unk0205f2c4B *ReleaseMapWeatherKomorebi(Unk0205f2c4B *komorebi) {
+    if (komorebi->mBeamStates != 0) {
+        func_020b20b0(komorebi->mBeamStates);
     }
-    func_020b6480((Unk02007558 *) &a->mUnk_04);
-    return a;
+    func_020b6480((Unk02007558 *) &komorebi->mKomorebiDat);
+    return komorebi;
 }
 
-void func_02061eec(Unk0205f2c4B *a) {}
+void NopMapWeatherKomorebi(Unk0205f2c4B *komorebi) {}
 
-void func_02061e9c(Unk0205f2c4B *a) {
+void AnimateMapWeatherKomorebi(Unk0205f2c4B *komorebi) {
     s32 i;
 
-    if (a->mUnk_14 != 0 && a->mUnk_10 != 0 && a->mUnk_20 != 0) {
+    if (komorebi->mLevel != 0 && komorebi->mLoaded != 0 && komorebi->mBeamStates != 0) {
         for (i = 0; (u32) i < 6; i++) {
-            a->mUnk_20[i].mUnk_00++;
-            if ((a->mUnk_20[i].mUnk_00 & 15) == 0) {
-                a->mUnk_20[i].mUnk_04 = func_020b2bd4((Unk020b2bfc *) &a->mUnk_24, 8);
+            komorebi->mBeamStates[i].mUnk_00++;
+            if ((komorebi->mBeamStates[i].mUnk_00 & 15) == 0) {
+                komorebi->mBeamStates[i].mUnk_04 = func_020b2bd4((Unk020b2bfc *) &komorebi->mRandomSeed, 8);
             }
         }
     }
 }
 
-void func_02061c34(Unk0205f2c4B *a) {
+// Komorebi (sunlight through leaves): six slanted beams, each fading in over its own range of the level.
+void DrawMapWeatherKomorebi(Unk0205f2c4B *layer) {
     s32 i;
     s32 k;
-    s32 v1;
-    s32 v2;
+    s32 offsetX;
+    s32 offsetY;
     s32 x;
     s32 y;
     s32 z;
-    s32 w;
-    s32 e;
-    s32 m;
-    u32 t1;
-    u32 t2;
-    u32 c;
-    u32 d;
-    u32 h;
-    u32 l;
-    Unk020e7c0c *r;
+    s32 width;
+    s32 jitter;
+    s32 alpha;
+    u32 texels;
+    u32 palette;
+    u32 texLeft;
+    u32 bottomBits;
+    u32 topBits;
+    u32 texRight;
+    KomorebiBeam *beam;
 
-    if (a->mUnk_14 == 0) {
+    if (layer->mLevel == 0) {
         return;
     }
-    if (a->mUnk_10 == 0) {
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/komorebi.dat", 1);
-        a->mUnk_10 = 1;
+    if (layer->mLoaded == 0) {
+        LoadWipeTexture(&layer->mMap->mUnk_0374, &layer->mKomorebiDat, "wipe/komorebi.dat", 1);
+        layer->mLoaded = 1;
     }
-    k = a->mUnk_14;
+    k = layer->mLevel;
     for (i = 0; (u32) i < 6; i++) {
-        r = &data_020e7c0c[i];
-        if (k > r->mUnk_0c) {
-            a->mUnk_20[i].mUnk_08 = r->mUnk_06 << 12;
-        } else if (k < r->mUnk_08) {
-            a->mUnk_20[i].mUnk_08 = 0;
+        beam = &gKomorebiBeams[i];
+        if (k > beam->mFullLevel) {
+            layer->mBeamStates[i].mUnk_08 = beam->mAlpha << 12;
+        } else if (k < beam->mStartLevel) {
+            layer->mBeamStates[i].mUnk_08 = 0;
         } else {
-            m = func_020c1734(k - r->mUnk_08, r->mUnk_0c - r->mUnk_08);
-            a->mUnk_20[i].mUnk_08 = m * r->mUnk_06;
+            alpha = func_020c1734(k - beam->mStartLevel, beam->mFullLevel - beam->mStartLevel);
+            layer->mBeamStates[i].mUnk_08 = alpha * beam->mAlpha;
         }
     }
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_MTX_MODE = 0;
     G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0x1000, -0x1000, 0x1000, 1, 0);
     reg_G3_MTX_STORE = 0;
-    t1 = func_020b63b8(&a->mUnk_04);
-    t2 = func_020b63a0(&a->mUnk_04);
-    reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x45210000;
-    reg_G3_TEXPLTT_BASE = t2 >> 4;
+    texels = func_020b63b8(&layer->mKomorebiDat);
+    palette = func_020b63a0(&layer->mKomorebiDat);
+    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x45210000;
+    reg_G3_TEXPLTT_BASE = palette >> 4;
     reg_G3_COLOR = 0x7fff;
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_IDENTITY = 0;
-    v1 = a->mUnk_18;
-    v2 = a->mUnk_1c;
+    offsetX = layer->mOffsetX;
+    offsetY = layer->mOffsetY;
     for (i = 0; (u32) i < 6; i++) {
-        m = a->mUnk_20[i].mUnk_08 >> 12;
-        if (m > 0) {
-            reg_G3_POLYGON_ATTR = (m << 16) | 0x010000c0;
+        alpha = layer->mBeamStates[i].mUnk_08 >> 12;
+        if (alpha > 0) {
+            reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
             reg_G3_BEGIN_VTXS = 1;
-            r = &data_020e7c0c[i];
-            x = (v1 + r->mUnk_00) << 21 >> 16;
-            y = (v2 + r->mUnk_02) << 21 >> 16;
-            w = r->mUnk_04;
-            z = (s16) (x + (w << 5));
-            e = a->mUnk_20[i].mUnk_04 << 12;
-            c = (u16) (e << 8 >> 16);
-            reg_G3_TEXCOORD = c | 0x02000000;
-            h = (u16) y << 16;
-            reg_G3_VTX_16 = (u16) x | h;
+            beam = &gKomorebiBeams[i];
+            x = (offsetX + beam->mX) << 21 >> 16;
+            y = (offsetY + beam->mY) << 21 >> 16;
+            width = beam->mWidth;
+            z = (s16) (x + (width << 5));
+            jitter = layer->mBeamStates[i].mUnk_04 << 12;
+            texLeft = (u16) (jitter << 8 >> 16);
+            reg_G3_TEXCOORD = texLeft | 0x02000000;
+            topBits = (u16) y << 16;
+            reg_G3_VTX_16 = (u16) x | topBits;
             reg_G3_VTX_16 = 0;
-            c |= 0xfe000000;
-            reg_G3_TEXCOORD = c;
-            d = (u16) (s16) (y + 0x2000) << 16;
-            reg_G3_VTX_XY = (u16) (s16) (x + 0x1ac0) | d;
-            l = (u16) (e + (w << 13) << 8 >> 16);
-            reg_G3_TEXCOORD = l | 0xfe000000;
-            reg_G3_VTX_XY = (u16) (s16) (z + 0x1ac0) | d;
-            reg_G3_TEXCOORD = l | 0x02000000;
-            reg_G3_VTX_XY = (u16) z | h;
+            texLeft |= 0xfe000000;
+            reg_G3_TEXCOORD = texLeft;
+            bottomBits = (u16) (s16) (y + 0x2000) << 16;
+            reg_G3_VTX_XY = (u16) (s16) (x + 0x1ac0) | bottomBits;
+            texRight = (u16) (jitter + (width << 13) << 8 >> 16);
+            reg_G3_TEXCOORD = texRight | 0xfe000000;
+            reg_G3_VTX_XY = (u16) (s16) (z + 0x1ac0) | bottomBits;
+            reg_G3_TEXCOORD = texRight | 0x02000000;
+            reg_G3_VTX_XY = (u16) z | topBits;
             reg_G3_END_VTXS = 0;
         }
     }
     reg_G3_MTX_POP = 1;
 }
 
-Unk0205f2c4D *func_02061be8(Unk0205f2c4D *a, Map *b, s32 c, s32 d, s32 e) {
-    a->mUnk_00 = b;
-    func_020b6494((Unk020b6494 *) &a->mUnk_04);
-    func_020b6494((Unk020b6494 *) &a->mUnk_10);
-    a->mUnk_1d = 0;
-    a->mUnk_28 = 0;
-    a->mUnk_2c = 0;
-    a->mUnk_30 = 0;
-    a->mUnk_1c = 0;
-    a->mUnk_34 = c;
-    if (d == -1) {
-        a->mUnk_20 = 25;
+Unk0205f2c4D *InitMapWeatherKiri(Unk0205f2c4D *kiri, Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha) {
+    kiri->mMap = map;
+    func_020b6494((Unk020b6494 *) &kiri->mKiri3Dat);
+    func_020b6494((Unk020b6494 *) &kiri->mKiriZentaiDat);
+    kiri->mVisible = 0;
+    kiri->mLevel = 0;
+    kiri->mTexOffsetX = 0;
+    kiri->mTexOffsetY = 0;
+    kiri->mLoaded = 0;
+    kiri->mColor = color;
+    if (kiriAlpha == -1) {
+        kiri->mKiri3Alpha = 25;
     } else {
-        a->mUnk_20 = d;
+        kiri->mKiri3Alpha = kiriAlpha;
     }
-    if (e == -1) {
-        a->mUnk_24 = 30;
+    if (zentaiAlpha == -1) {
+        kiri->mKiriZentaiAlpha = 30;
     } else {
-        a->mUnk_24 = e;
+        kiri->mKiriZentaiAlpha = zentaiAlpha;
     }
-    return a;
+    return kiri;
 }
 
-Unk0205f2c4E *func_02061b9c(Unk0205f2c4E *a, Map *b, s32 c, s32 d, s32 e) {
-    a->mUnk_00 = b;
-    func_020b6494((Unk020b6494 *) &a->mUnk_04);
-    func_020b6494((Unk020b6494 *) &a->mUnk_10);
-    a->mUnk_1d = 0;
-    a->mUnk_28 = 0;
-    a->mUnk_2c = 0;
-    a->mUnk_30 = 0;
-    a->mUnk_1c = 0;
-    a->mUnk_34 = c;
-    if (d == -1) {
-        a->mUnk_20 = 25;
+Unk0205f2c4E *InitMapWeatherKiriWhite(Unk0205f2c4E *kiri, Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha) {
+    kiri->mMap = map;
+    func_020b6494((Unk020b6494 *) &kiri->mKiri3Dat);
+    func_020b6494((Unk020b6494 *) &kiri->mKiriZentaiDat);
+    kiri->mVisible = 0;
+    kiri->mLevel = 0;
+    kiri->mTexOffsetX = 0;
+    kiri->mTexOffsetY = 0;
+    kiri->mLoaded = 0;
+    kiri->mColor = color;
+    if (kiriAlpha == -1) {
+        kiri->mKiri3Alpha = 25;
     } else {
-        a->mUnk_20 = d;
+        kiri->mKiri3Alpha = kiriAlpha;
     }
-    if (e == -1) {
-        a->mUnk_24 = 30;
+    if (zentaiAlpha == -1) {
+        kiri->mKiriZentaiAlpha = 30;
     } else {
-        a->mUnk_24 = e;
+        kiri->mKiriZentaiAlpha = zentaiAlpha;
     }
-    return a;
+    return kiri;
 }
 
-Unk0205f2c4E *func_02061b88(Unk0205f2c4E *a) {
-    func_020b6480((Unk02007558 *) &a->mUnk_10);
-    func_020b6480((Unk02007558 *) &a->mUnk_04);
-    return a;
+Unk0205f2c4E *ReleaseMapWeatherKiriWhite(Unk0205f2c4E *kiri) {
+    func_020b6480((Unk02007558 *) &kiri->mKiriZentaiDat);
+    func_020b6480((Unk02007558 *) &kiri->mKiri3Dat);
+    return kiri;
 }
 
-Unk0205f2c4D *func_02061b74(Unk0205f2c4D *a) {
-    func_020b6480((Unk02007558 *) &a->mUnk_10);
-    func_020b6480((Unk02007558 *) &a->mUnk_04);
-    return a;
+Unk0205f2c4D *ReleaseMapWeatherKiri(Unk0205f2c4D *kiri) {
+    func_020b6480((Unk02007558 *) &kiri->mKiriZentaiDat);
+    func_020b6480((Unk02007558 *) &kiri->mKiri3Dat);
+    return kiri;
 }
 
-void func_02061b0c(Unk0205f2c4D *a) {
-    if (a->mUnk_1d != 0) {
-        a->mUnk_2c += 0x13b;
-        if (a->mUnk_2c > 0x80000) {
-            a->mUnk_2c -= 0x80000;
-        } else if (a->mUnk_2c < -0x80000) {
-            a->mUnk_2c += 0x80000;
+void ScrollMapWeatherKiri(Unk0205f2c4D *kiri) {
+    if (kiri->mVisible != 0) {
+        kiri->mTexOffsetX += 0x13b;
+        if (kiri->mTexOffsetX > 0x80000) {
+            kiri->mTexOffsetX -= 0x80000;
+        } else if (kiri->mTexOffsetX < -0x80000) {
+            kiri->mTexOffsetX += 0x80000;
         }
-        a->mUnk_30 += 0x13b;
-        if (a->mUnk_30 > 0x80000) {
-            a->mUnk_30 -= 0x80000;
-        } else if (a->mUnk_30 < -0x80000) {
-            a->mUnk_30 += 0x80000;
+        kiri->mTexOffsetY += 0x13b;
+        if (kiri->mTexOffsetY > 0x80000) {
+            kiri->mTexOffsetY -= 0x80000;
+        } else if (kiri->mTexOffsetY < -0x80000) {
+            kiri->mTexOffsetY += 0x80000;
         }
     }
 }
 
-void func_02061b08(Unk0205f2c4D *a) {}
+void NopMapWeatherKiri(Unk0205f2c4D *kiri) {}
 
-void func_02061718(Unk0205f2c4D *a) {
-    u8 *h;
-    s32 k;
-    s32 m;
-    s32 d;
-    s32 c1;
+// Kiri (mist) layer: a scrolling kiri3 quad and a kiri_zentai (whole-screen mist) pattern around the focus point.
+void DrawMapWeatherKiri(Unk0205f2c4D *kiri) {
+    u8 *camera;
+    s32 alpha;
+    s32 level;
+    s32 fullAlpha;
+    s32 ratio;
     s32 x;
     s32 y;
-    s32 v1;
-    s32 v2;
-    u32 t1;
-    u32 t2;
-    u32 t3;
-    u32 p;
-    u32 q;
-    u32 r;
-    u32 u;
-    u32 s;
-    u32 e;
-    u32 f;
-    u32 g;
-    u32 n;
-    u32 b;
+    s32 quadX;
+    s32 quadZ;
+    u32 texels;
+    u32 palette;
+    u32 farRow;
+    u32 texLeft;
+    u32 rowBits;
+    u32 texRight;
+    u32 bits;
+    u32 leftX;
+    u32 midCorner;
+    u32 midRow;
+    u32 leftCorner;
+    u32 rightX;
+    u32 rightCorner;
 
-    if (a->mUnk_1d == 0 || a->mUnk_28 <= 0) {
+    if (kiri->mVisible == 0 || kiri->mLevel <= 0) {
         return;
     }
-    if (a->mUnk_1c == 0) {
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_10, "wipe/kiri_zentai.dat", 6);
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/kiri3.dat", 6);
-        a->mUnk_1c = 1;
+    if (kiri->mLoaded == 0) {
+        LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiriZentaiDat, "wipe/kiri_zentai.dat", 6);
+        LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
+        kiri->mLoaded = 1;
     }
-    h = data_020f44bc->mUnk_6f18;
-    if (h == 0) {
+    camera = data_020f44bc->mUnk_6f18;
+    if (camera == 0) {
         return;
     }
-    Vec3 v = func_02053e88(h);
-    Vec3 w = func_02053dd0(h, (Unk02003260C *) a->mUnk_00);
-    m = a->mUnk_28;
+    Vec3 focus = func_02053e88(camera);
+    Vec3 view = func_02053dd0(camera, (Unk02003260C *) kiri->mMap);
+    level = kiri->mLevel;
     reg_G3_VIEWPORT = 0xbfff0000;
-    reg_G3_COLOR = a->mUnk_34;
+    reg_G3_COLOR = kiri->mColor;
     reg_G3_MTX_MODE = 0;
     G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0x1000, -0x1000, 0x1000, 1, 0);
     reg_G3_MTX_STORE = 0;
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_IDENTITY = 0;
-    k = 0;
-    if (m > 0x800) {
-        k = a->mUnk_20;
-    } else if (m >= 0) {
-        c1 = func_020c1734(m, 0x800);
-        d = a->mUnk_20;
-        k = (s32) (((s64) d * c1 + 0x800) >> 12);
-        if (k > d) {
-            k = d;
-        } else if (k < 0) {
-            k = 0;
+    alpha = 0;
+    if (level > 0x800) {
+        alpha = kiri->mKiri3Alpha;
+    } else if (level >= 0) {
+        ratio = func_020c1734(level, 0x800);
+        fullAlpha = kiri->mKiri3Alpha;
+        alpha = (s32) (((s64) fullAlpha * ratio + 0x800) >> 12);
+        if (alpha > fullAlpha) {
+            alpha = fullAlpha;
+        } else if (alpha < 0) {
+            alpha = 0;
         }
     }
-    if (k > 0) {
-        t1 = func_020b63b8(&a->mUnk_04);
-        t2 = func_020b63a0(&a->mUnk_04);
-        reg_G3_POLYGON_ATTR = (k << 16) | 0x020000c0;
-        reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x5a430000;
-        reg_G3_TEXPLTT_BASE = t2 >> 4;
-        x = ((w.x >> 9) % 128 << 12) + a->mUnk_2c;
-        y = ((w.z >> 9) % 128 << 12) + a->mUnk_30;
+    if (alpha > 0) {
+        texels = func_020b63b8(&kiri->mKiri3Dat);
+        palette = func_020b63a0(&kiri->mKiri3Dat);
+        reg_G3_POLYGON_ATTR = (alpha << 16) | 0x020000c0;
+        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
+        reg_G3_TEXPLTT_BASE = palette >> 4;
+        x = ((view.x >> 9) % 128 << 12) + kiri->mTexOffsetX;
+        y = ((view.z >> 9) % 128 << 12) + kiri->mTexOffsetY;
         reg_G3_BEGIN_VTXS = 1;
-        q = (u16) (y << 8 >> 16) << 16;
-        p = (u16) (x << 8 >> 16);
-        reg_G3_TEXCOORD = p | q;
+        rowBits = (u16) (y << 8 >> 16) << 16;
+        texLeft = (u16) (x << 8 >> 16);
+        reg_G3_TEXCOORD = texLeft | rowBits;
         reg_G3_VTX_16 = 0x1000f000;
         reg_G3_VTX_16 = 0;
-        r = (u16) ((x + 0x100000) << 8 >> 16);
-        reg_G3_TEXCOORD = r | q;
+        texRight = (u16) ((x + 0x100000) << 8 >> 16);
+        reg_G3_TEXCOORD = texRight | rowBits;
         reg_G3_VTX_XY = 0x10001000;
-        u = (u16) ((y + 0x100000) << 8 >> 16) << 16;
-        reg_G3_TEXCOORD = r | u;
+        bits = (u16) ((y + 0x100000) << 8 >> 16) << 16;
+        reg_G3_TEXCOORD = texRight | bits;
         reg_G3_VTX_XY = 0xf0001000;
-        reg_G3_TEXCOORD = p | u;
+        reg_G3_TEXCOORD = texLeft | bits;
         reg_G3_VTX_XY = 0xf000f000;
         reg_G3_END_VTXS = 0;
     }
-    k = a->mUnk_24;
-    if (k > 0) {
-        if (m > 0x1000) {
-        } else if (m < 0) {
-            k = 0;
+    alpha = kiri->mKiriZentaiAlpha;
+    if (alpha > 0) {
+        if (level > 0x1000) {
+        } else if (level < 0) {
+            alpha = 0;
         } else {
-            c1 = func_020c1734(m, 0x1000);
-            d = a->mUnk_24;
-            k = (s32) (((s64) d * c1 + 0x800) >> 12);
-            if (k > d) {
-                k = d;
-            } else if (k < 0) {
-                k = 0;
+            ratio = func_020c1734(level, 0x1000);
+            fullAlpha = kiri->mKiriZentaiAlpha;
+            alpha = (s32) (((s64) fullAlpha * ratio + 0x800) >> 12);
+            if (alpha > fullAlpha) {
+                alpha = fullAlpha;
+            } else if (alpha < 0) {
+                alpha = 0;
             }
         }
-        if (k > 0) {
-            t1 = func_020b63b8(&a->mUnk_10);
-            t2 = func_020b63a0(&a->mUnk_10);
-            reg_G3_POLYGON_ATTR = (k << 16) | 0x010000c0;
-            reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x5a400000;
-            reg_G3_TEXPLTT_BASE = t2 >> 4;
-            v1 = -((w.x - v.x) >> 9) << 5;
-            v2 = ((w.z - v.z) >> 9) << 5;
+        if (alpha > 0) {
+            texels = func_020b63b8(&kiri->mKiriZentaiDat);
+            palette = func_020b63a0(&kiri->mKiriZentaiDat);
+            reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
+            reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a400000;
+            reg_G3_TEXPLTT_BASE = palette >> 4;
+            quadX = -((view.x - focus.x) >> 9) << 5;
+            quadZ = ((view.z - focus.z) >> 9) << 5;
             reg_G3_BEGIN_VTXS = 1;
             reg_G3_TEXCOORD = 0xf800f800;
-            q = (u16) (s16) (v2 + 0x2000) << 16;
-            s = (u16) (s16) (v1 - 0x2000);
-            reg_G3_VTX_16 = s | q;
+            rowBits = (u16) (s16) (quadZ + 0x2000) << 16;
+            leftX = (u16) (s16) (quadX - 0x2000);
+            reg_G3_VTX_16 = leftX | rowBits;
             reg_G3_VTX_16 = 0;
             reg_G3_TEXCOORD = 0xf8000800;
-            u = (u16) (s16) v1;
-            e = u | q;
-            reg_G3_VTX_XY = e;
+            bits = (u16) (s16) quadX;
+            midCorner = bits | rowBits;
+            reg_G3_VTX_XY = midCorner;
             reg_G3_TEXCOORD = 0x08000800;
-            f = (u16) (s16) v2 << 16;
-            reg_G3_VTX_XY = u | f;
+            midRow = (u16) (s16) quadZ << 16;
+            reg_G3_VTX_XY = bits | midRow;
             reg_G3_TEXCOORD = 0x0800f800;
-            g = s | f;
-            reg_G3_VTX_XY = g;
+            leftCorner = leftX | midRow;
+            reg_G3_VTX_XY = leftCorner;
             reg_G3_TEXCOORD = 0xf8000800;
-            reg_G3_VTX_16 = e;
+            reg_G3_VTX_16 = midCorner;
             reg_G3_VTX_16 = 0;
             reg_G3_TEXCOORD = 0xf800f800;
-            n = (u16) (s16) (v1 + 0x2000);
-            reg_G3_VTX_XY = n | q;
+            rightX = (u16) (s16) (quadX + 0x2000);
+            reg_G3_VTX_XY = rightX | rowBits;
             reg_G3_TEXCOORD = 0x0800f800;
-            b = n | f;
-            reg_G3_VTX_XY = b;
+            rightCorner = rightX | midRow;
+            reg_G3_VTX_XY = rightCorner;
             reg_G3_TEXCOORD = 0x08000800;
-            reg_G3_VTX_XY = u | f;
+            reg_G3_VTX_XY = bits | midRow;
             reg_G3_TEXCOORD = 0x0800f800;
-            reg_G3_VTX_16 = g;
+            reg_G3_VTX_16 = leftCorner;
             reg_G3_VTX_16 = 0;
             reg_G3_TEXCOORD = 0x08000800;
-            reg_G3_VTX_XY = u | f;
+            reg_G3_VTX_XY = bits | midRow;
             reg_G3_TEXCOORD = 0xf8000800;
-            t3 = (u16) (s16) (v2 - 0x2000) << 16;
-            reg_G3_VTX_XY = u | t3;
+            farRow = (u16) (s16) (quadZ - 0x2000) << 16;
+            reg_G3_VTX_XY = bits | farRow;
             reg_G3_TEXCOORD = 0xf800f800;
-            reg_G3_VTX_XY = s | t3;
+            reg_G3_VTX_XY = leftX | farRow;
             reg_G3_TEXCOORD = 0x08000800;
-            reg_G3_VTX_16 = u | f;
+            reg_G3_VTX_16 = bits | midRow;
             reg_G3_VTX_16 = 0;
             reg_G3_TEXCOORD = 0x0800f800;
-            reg_G3_VTX_XY = b;
+            reg_G3_VTX_XY = rightCorner;
             reg_G3_TEXCOORD = 0xf800f800;
-            reg_G3_VTX_XY = n | t3;
+            reg_G3_VTX_XY = rightX | farRow;
             reg_G3_TEXCOORD = 0xf8000800;
-            reg_G3_VTX_XY = u | t3;
+            reg_G3_VTX_XY = bits | farRow;
             reg_G3_END_VTXS = 0;
         }
     }
 }
 
-Unk0205f2c4D *func_02061700(Unk0205f2c4D *a, Map *b) {
-    func_02061be8(a, b, 0, 12, 0);
-    return a;
+Unk0205f2c4D *InitMapWeatherKiriBlack(Unk0205f2c4D *kiri, Map *map) {
+    InitMapWeatherKiri(kiri, map, 0, 12, 0);
+    return kiri;
 }
 
-Unk0205f2c4C *func_020616e4(Unk0205f2c4C *a, Map *b) {
-    a->mUnk_00 = b;
-    func_020b6494((Unk020b6494 *) &a->mUnk_04);
-    a->mUnk_14 = 0;
-    a->mUnk_20 = 0;
-    a->mUnk_24 = 0;
-    a->mUnk_28 = 0;
-    a->mUnk_10 = 0;
-    return a;
+Unk0205f2c4C *InitMapWeatherKiri3(Unk0205f2c4C *kiri, Map *map) {
+    kiri->mMap = map;
+    func_020b6494((Unk020b6494 *) &kiri->mKiri3Dat);
+    kiri->mFadeLevel = 0;
+    kiri->mFadeTargetLevel = 0;
+    kiri->mTexOffsetX = 0;
+    kiri->mTexOffsetY = 0;
+    kiri->mLoaded = 0;
+    return kiri;
 }
 
-Unk0205f2c4C *func_020616d4(Unk0205f2c4C *a) {
-    func_020b6480((Unk02007558 *) &a->mUnk_04);
-    return a;
+Unk0205f2c4C *ReleaseMapWeatherKiri3(Unk0205f2c4C *kiri) {
+    func_020b6480((Unk02007558 *) &kiri->mKiri3Dat);
+    return kiri;
 }
 
-void func_020616b0(Unk0205f2c4C *a, s32 b) {
-    if (b == 0) {
-        a->mUnk_20 = 0x1000;
-        a->mUnk_14 = a->mUnk_20;
+void FadeInMapWeatherKiri3(Unk0205f2c4C *kiri, s32 frames) {
+    if (frames == 0) {
+        kiri->mFadeTargetLevel = 0x1000;
+        kiri->mFadeLevel = kiri->mFadeTargetLevel;
         return;
     }
-    a->mUnk_1c = a->mUnk_14;
-    a->mUnk_20 = 0x1000;
-    a->mUnk_18 = 0;
-    a->mUnk_1a = b;
+    kiri->mFadeStartLevel = kiri->mFadeLevel;
+    kiri->mFadeTargetLevel = 0x1000;
+    kiri->mFadeFrames = 0;
+    kiri->mFadeFrameCount = frames;
 }
 
-void func_02061694(Unk0205f2c4C *a, s32 b) {
-    if (b == 0) {
-        a->mUnk_20 = 0;
-        a->mUnk_14 = a->mUnk_20;
+void FadeOutMapWeatherKiri3(Unk0205f2c4C *kiri, s32 frames) {
+    if (frames == 0) {
+        kiri->mFadeTargetLevel = 0;
+        kiri->mFadeLevel = kiri->mFadeTargetLevel;
         return;
     }
-    a->mUnk_1c = a->mUnk_14;
-    a->mUnk_20 = 0;
-    a->mUnk_18 = 0;
-    a->mUnk_1a = b;
+    kiri->mFadeStartLevel = kiri->mFadeLevel;
+    kiri->mFadeTargetLevel = 0;
+    kiri->mFadeFrames = 0;
+    kiri->mFadeFrameCount = frames;
 }
 
-void func_02061604(Unk0205f2c4C *a) {
-    s32 s;
-    s32 q;
-    s64 m;
+void UpdateMapWeatherKiri3(Unk0205f2c4C *kiri) {
+    s32 start;
+    s32 ratio;
+    s64 delta;
 
-    if (a->mUnk_14 != a->mUnk_20) {
-        a->mUnk_18++;
-        if (a->mUnk_18 >= a->mUnk_1a) {
-            a->mUnk_14 = a->mUnk_20;
+    if (kiri->mFadeLevel != kiri->mFadeTargetLevel) {
+        kiri->mFadeFrames++;
+        if (kiri->mFadeFrames >= kiri->mFadeFrameCount) {
+            kiri->mFadeLevel = kiri->mFadeTargetLevel;
         } else {
-            s = a->mUnk_1c;
-            q = (a->mUnk_18 << 12) / a->mUnk_1a;
-            m = a->mUnk_20 - s;
-            a->mUnk_14 = s + (s32) ((m * q + 0x800) >> 12);
-            if (a->mUnk_14 > 0x1000) {
-                a->mUnk_14 = 0x1000;
-            } else if (a->mUnk_14 < 0) {
-                a->mUnk_14 = 0;
+            start = kiri->mFadeStartLevel;
+            ratio = (kiri->mFadeFrames << 12) / kiri->mFadeFrameCount;
+            delta = kiri->mFadeTargetLevel - start;
+            kiri->mFadeLevel = start + (s32) ((delta * ratio + 0x800) >> 12);
+            if (kiri->mFadeLevel > 0x1000) {
+                kiri->mFadeLevel = 0x1000;
+            } else if (kiri->mFadeLevel < 0) {
+                kiri->mFadeLevel = 0;
             }
         }
     }
-    if (a->mUnk_14 > 0 && a->mUnk_10 == 0) {
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/kiri3.dat", 6);
-        a->mUnk_10 = 1;
+    if (kiri->mFadeLevel > 0 && kiri->mLoaded == 0) {
+        LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
+        kiri->mLoaded = 1;
     }
 }
 
-void func_0206159c(Unk0205f2c4C *a) {
-    if (a->mUnk_14 > 0) {
-        a->mUnk_24 += 0x13b;
-        if (a->mUnk_24 > 0x80000) {
-            a->mUnk_24 -= 0x80000;
-        } else if (a->mUnk_24 < -0x80000) {
-            a->mUnk_24 += 0x80000;
+void AnimateMapWeatherKiri3(Unk0205f2c4C *kiri) {
+    if (kiri->mFadeLevel > 0) {
+        kiri->mTexOffsetX += 0x13b;
+        if (kiri->mTexOffsetX > 0x80000) {
+            kiri->mTexOffsetX -= 0x80000;
+        } else if (kiri->mTexOffsetX < -0x80000) {
+            kiri->mTexOffsetX += 0x80000;
         }
-        a->mUnk_28 += 0x13b;
-        if (a->mUnk_28 > 0x80000) {
-            a->mUnk_28 -= 0x80000;
-        } else if (a->mUnk_28 < -0x80000) {
-            a->mUnk_28 += 0x80000;
+        kiri->mTexOffsetY += 0x13b;
+        if (kiri->mTexOffsetY > 0x80000) {
+            kiri->mTexOffsetY -= 0x80000;
+        } else if (kiri->mTexOffsetY < -0x80000) {
+            kiri->mTexOffsetY += 0x80000;
         }
     }
 }
 
-void func_020613cc(Map *a, Unk020b63a0 *b, u32 c, s32 d, s32 e, s32 f, s32 g) {
-    u32 t1;
-    u32 t2;
+void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxAlpha, s32 offsetX, s32 offsetY) {
+    u32 texels;
+    u32 palette;
     s32 k;
     s32 x;
     s32 y;
-    u32 p;
-    u32 q;
-    u32 r;
-    u32 u;
-    u8 *h;
+    u32 texLeft;
+    u32 topBits;
+    u32 texRight;
+    u32 bottomBits;
+    u8 *camera;
 
-    if (d > 0) {
-        h = data_020f44bc->mUnk_6f18;
-        if (h != 0) {
-            Vec3 v = func_02053dd0(h, (Unk02003260C *) a);
+    if (level > 0) {
+        camera = data_020f44bc->mUnk_6f18;
+        if (camera != 0) {
+            Vec3 view = func_02053dd0(camera, (Unk02003260C *) map);
             reg_G3_VIEWPORT = 0xbfff0000;
-            reg_G3_COLOR = c;
+            reg_G3_COLOR = color;
             reg_G3_MTX_MODE = 0;
             G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0, -0x1000, 0x1000, 1, 0);
             reg_G3_MTX_STORE = 0;
@@ -647,37 +650,37 @@ void func_020613cc(Map *a, Unk020b63a0 *b, u32 c, s32 d, s32 e, s32 f, s32 g) {
             reg_G3_MTX_MODE = 2;
             reg_G3_MTX_IDENTITY = 0;
             k = 0;
-            if (d > 0x1000) {
-                k = e;
-            } else if (d >= 0) {
-                k = (s32) (((s64) e * d + 0x800) >> 12);
-                if (k > e) {
-                    k = e;
+            if (level > 0x1000) {
+                k = maxAlpha;
+            } else if (level >= 0) {
+                k = (s32) (((s64) maxAlpha * level + 0x800) >> 12);
+                if (k > maxAlpha) {
+                    k = maxAlpha;
                 } else if (k < 0) {
                     k = 0;
                 }
             }
             if (k > 0) {
-                t1 = func_020b63b8(b);
-                t2 = func_020b63a0(b);
+                texels = func_020b63b8(texture);
+                palette = func_020b63a0(texture);
                 reg_G3_POLYGON_ATTR = (k << 16) | 0x010000c0;
-                reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x5a430000;
-                reg_G3_TEXPLTT_BASE = t2 >> 4;
-                x = ((v.x >> 9) % 128 << 12) + f;
-                y = ((v.z >> 9) % 128 << 12) + g;
+                reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
+                reg_G3_TEXPLTT_BASE = palette >> 4;
+                x = ((view.x >> 9) % 128 << 12) + offsetX;
+                y = ((view.z >> 9) % 128 << 12) + offsetY;
                 reg_G3_BEGIN_VTXS = 1;
-                q = (u16) (y << 8 >> 16) << 16;
-                p = (u16) (x << 8 >> 16);
-                reg_G3_TEXCOORD = p | q;
+                topBits = (u16) (y << 8 >> 16) << 16;
+                texLeft = (u16) (x << 8 >> 16);
+                reg_G3_TEXCOORD = texLeft | topBits;
                 reg_G3_VTX_16 = 0x1000f000;
                 reg_G3_VTX_16 = 0;
-                r = (u16) ((x + 0x100000) << 8 >> 16);
-                reg_G3_TEXCOORD = r | q;
+                texRight = (u16) ((x + 0x100000) << 8 >> 16);
+                reg_G3_TEXCOORD = texRight | topBits;
                 reg_G3_VTX_XY = 0x10001000;
-                u = (u16) ((y + 0x100000) << 8 >> 16) << 16;
-                reg_G3_TEXCOORD = r | u;
+                bottomBits = (u16) ((y + 0x100000) << 8 >> 16) << 16;
+                reg_G3_TEXCOORD = texRight | bottomBits;
                 reg_G3_VTX_XY = 0xf0001000;
-                reg_G3_TEXCOORD = p | u;
+                reg_G3_TEXCOORD = texLeft | bottomBits;
                 reg_G3_VTX_XY = 0xf000f000;
                 reg_G3_END_VTXS = 0;
             }
@@ -685,194 +688,199 @@ void func_020613cc(Map *a, Unk020b63a0 *b, u32 c, s32 d, s32 e, s32 f, s32 g) {
     }
 }
 
-void func_020613a0(Unk0205f2c4C *a) {
-    if (a->mUnk_14 > 0) {
-        func_020613cc(a->mUnk_00, &a->mUnk_04, 0x7fff, a->mUnk_14, 25, a->mUnk_24, a->mUnk_28);
+void DrawMapWeatherKiri3(Unk0205f2c4C *kiri) {
+    if (kiri->mFadeLevel > 0) {
+        DrawKiriQuad(kiri->mMap, &kiri->mKiri3Dat, 0x7fff, kiri->mFadeLevel, 25, kiri->mTexOffsetX, kiri->mTexOffsetY);
     }
 }
 
-Unk02061324B *func_0206137c(Unk02061324B *a, Map *b) {
-    a->mUnk_00 = b;
-    func_020b6494(&a->mUnk_04);
-    a->mUnk_14 = 0;
-    a->mUnk_24 = 0;
-    a->mUnk_28 = 0;
-    a->mUnk_2c = 0;
-    a->mUnk_18 = 0;
-    a->mUnk_1a = 0;
-    a->mUnk_10 = 0;
-    a->mUnk_11 = 0;
-    return a;
+Unk02061324B *InitMapWeatherPulseKiri(Unk02061324B *kiri, Map *map) {
+    kiri->mMap = map;
+    func_020b6494(&kiri->mKiri3Dat);
+    kiri->mFadeLevel = 0;
+    kiri->mFadeTargetLevel = 0;
+    kiri->mTexOffsetX = 0;
+    kiri->mTexOffsetY = 0;
+    kiri->mPulseAngle = 0;
+    kiri->mPulsePauseTimer = 0;
+    kiri->mLoaded = 0;
+    kiri->mFastScroll = 0;
+    return kiri;
 }
 
-Unk02061324B *func_0206136c(Unk02061324B *a) {
-    func_020b6480((Unk02007558 *) &a->mUnk_04);
-    return a;
+Unk02061324B *ReleaseMapWeatherPulseKiri(Unk02061324B *kiri) {
+    func_020b6480((Unk02007558 *) &kiri->mKiri3Dat);
+    return kiri;
 }
 
-void func_02061344(Unk02061324 *a, s32 b) {
-    if (b == 0) {
-        a->mUnk_24 = 0x1000;
-        a->mUnk_14 = a->mUnk_24;
+void FadeInMapWeatherPulseKiri(PulseKiriView *view, s32 frames) {
+    if (frames == 0) {
+        view->mFadeTargetLevel = 0x1000;
+        view->mFadeLevel = view->mFadeTargetLevel;
     } else {
-        a->mUnk_20 = a->mUnk_14;
-        a->mUnk_24 = 0x1000;
-        a->mUnk_1c = 0;
-        a->mUnk_1e = b;
+        view->mFadeStartLevel = view->mFadeLevel;
+        view->mFadeTargetLevel = 0x1000;
+        view->mFadeFrames = 0;
+        view->mFadeFrameCount = frames;
     }
-    a->mUnk_11 = 0;
+    view->mFastScroll = 0;
 }
 
-void func_02061324(Unk02061324 *a, s32 b) {
-    if (b == 0) {
-        a->mUnk_24 = 0;
-        a->mUnk_14 = a->mUnk_24;
+void FadeOutMapWeatherPulseKiri(PulseKiriView *view, s32 frames) {
+    if (frames == 0) {
+        view->mFadeTargetLevel = 0;
+        view->mFadeLevel = view->mFadeTargetLevel;
     } else {
-        a->mUnk_20 = a->mUnk_14;
-        a->mUnk_24 = 0;
-        a->mUnk_1c = 0;
-        a->mUnk_1e = b;
+        view->mFadeStartLevel = view->mFadeLevel;
+        view->mFadeTargetLevel = 0;
+        view->mFadeFrames = 0;
+        view->mFadeFrameCount = frames;
     }
-    a->mUnk_11 = 0;
+    view->mFastScroll = 0;
 }
 
-struct Unk0205ff3cA {
+struct CircleCenter {
     s32 x;
     s32 y;
 };
 
-static inline void func_0205ff3c_inline(s16 s, s16 t) {
-    reg_G3_TEXCOORD = (u16) s | (u16) t << 16;
+static inline void WriteCircleTexCoord(s16 texS, s16 texT) {
+    reg_G3_TEXCOORD = (u16) texS | (u16) texT << 16;
 }
-static inline void func_0205ff3c_inline2(s16 x, s16 y) {
+static inline void WriteCircleVtxXY(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | (u16) y << 16;
 }
-static inline void func_0205ff3c_inline3(s16 x, s16 y, s16 z) {
+static inline void WriteCircleVtx(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | (u16) y << 16;
     reg_G3_VTX_16 = z;
 }
-void func_02061278(Unk02061324B *a) {
-    s32 s;
+void UpdateMapWeatherPulseKiri(Unk02061324B *kiri) {
+    s32 start;
 
-    if (a->mUnk_14 != a->mUnk_24) {
-        a->mUnk_1c++;
-        if (a->mUnk_1c >= a->mUnk_1e) {
-            a->mUnk_14 = a->mUnk_24;
+    if (kiri->mFadeLevel != kiri->mFadeTargetLevel) {
+        kiri->mFadeFrames++;
+        if (kiri->mFadeFrames >= kiri->mFadeFrameCount) {
+            kiri->mFadeLevel = kiri->mFadeTargetLevel;
         } else {
-            s = a->mUnk_20;
-            a->mUnk_14 = s + (s32) (((s64) (a->mUnk_24 - s) * ((a->mUnk_1c << 12) / a->mUnk_1e) + 0x800) >> 12);
-            if (a->mUnk_14 > 0x1000) {
-                a->mUnk_14 = 0x1000;
-            } else if (a->mUnk_14 < 0) {
-                a->mUnk_14 = 0;
+            start = kiri->mFadeStartLevel;
+            kiri->mFadeLevel =
+                start +
+                (s32) (((s64) (kiri->mFadeTargetLevel - start) * ((kiri->mFadeFrames << 12) / kiri->mFadeFrameCount) +
+                        0x800) >>
+                       12);
+            if (kiri->mFadeLevel > 0x1000) {
+                kiri->mFadeLevel = 0x1000;
+            } else if (kiri->mFadeLevel < 0) {
+                kiri->mFadeLevel = 0;
             }
         }
     }
-    if (a->mUnk_14 > 0) {
-        if (a->mUnk_10 == 0) {
-            func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/kiri3.dat", 6);
-            a->mUnk_10 = 1;
+    if (kiri->mFadeLevel > 0) {
+        if (kiri->mLoaded == 0) {
+            LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
+            kiri->mLoaded = 1;
         }
-        if (a->mUnk_11 != 0) {
-            a->mUnk_30 = a->mUnk_30 + 150;
-            if (a->mUnk_30 > 0x4000) {
-                a->mUnk_30 = 0x4000;
+        if (kiri->mFastScroll != 0) {
+            kiri->mExtraScrollPerFrame = kiri->mExtraScrollPerFrame + 150;
+            if (kiri->mExtraScrollPerFrame > 0x4000) {
+                kiri->mExtraScrollPerFrame = 0x4000;
             }
         }
     }
 }
 
-void func_0206118c(Unk02061324B *a) {
-    Unk0206118cA t;
-    s32 c;
-    s32 e;
-    s32 f;
+void AnimateMapWeatherPulseKiri(Unk02061324B *kiri) {
+    Unk0206118cA angle;
+    s32 speedX;
+    s32 speedY;
+    s32 extra;
 
-    if (a->mUnk_14 != a->mUnk_24) {
-        t = (Unk0206118cA) data_020e7b80;
-        t = (Unk0206118cA) (s32) (a->mUnk_18 + (s32) t);
-        if ((s32) t > 0xffff) {
-            a->mUnk_18 = 0;
+    if (kiri->mFadeLevel != kiri->mFadeTargetLevel) {
+        angle = (Unk0206118cA) gPulseAnglePerFrame;
+        angle = (Unk0206118cA) (s32) (kiri->mPulseAngle + (s32) angle);
+        if ((s32) angle > 0xffff) {
+            kiri->mPulseAngle = 0;
         } else {
-            a->mUnk_18 = (s32) t;
+            kiri->mPulseAngle = (s32) angle;
         }
-        a->mUnk_1a = 0;
+        kiri->mPulsePauseTimer = 0;
     }
-    if (a->mUnk_1a != 0) {
-        if (a->mUnk_14 == 0x1000) {
-            a->mUnk_1a--;
+    if (kiri->mPulsePauseTimer != 0) {
+        if (kiri->mFadeLevel == 0x1000) {
+            kiri->mPulsePauseTimer--;
         }
     } else {
-        t = (Unk0206118cA) data_020e7b80;
-        t = (Unk0206118cA) (s32) (a->mUnk_18 + (s32) t);
-        if ((s32) t > 0xffff) {
-            a->mUnk_18 = 0;
-            a->mUnk_1a = data_020e7b70;
+        angle = (Unk0206118cA) gPulseAnglePerFrame;
+        angle = (Unk0206118cA) (s32) (kiri->mPulseAngle + (s32) angle);
+        if ((s32) angle > 0xffff) {
+            kiri->mPulseAngle = 0;
+            kiri->mPulsePauseTimer = gPulsePauseFrameCount;
         } else {
-            a->mUnk_18 = (s32) t;
+            kiri->mPulseAngle = (s32) angle;
         }
     }
-    if (a->mUnk_14 > 0) {
-        c = 0x13b;
-        e = c;
-        if (a->mUnk_11 != 0) {
-            f = a->mUnk_30;
-            c = c + f;
-            if (c > 0x4000) {
-                c = 0x4000;
+    if (kiri->mFadeLevel > 0) {
+        speedX = 0x13b;
+        speedY = speedX;
+        if (kiri->mFastScroll != 0) {
+            extra = kiri->mExtraScrollPerFrame;
+            speedX = speedX + extra;
+            if (speedX > 0x4000) {
+                speedX = 0x4000;
             }
-            e = e + f;
-            if (e > 0x4000) {
-                e = 0x4000;
+            speedY = speedY + extra;
+            if (speedY > 0x4000) {
+                speedY = 0x4000;
             }
         }
-        a->mUnk_28 = a->mUnk_28 + c;
-        if (a->mUnk_28 > 0x80000) {
-            a->mUnk_28 = a->mUnk_28 - 0x80000;
-        } else if (a->mUnk_28 < -0x80000) {
-            a->mUnk_28 = a->mUnk_28 + 0x80000;
+        kiri->mTexOffsetX = kiri->mTexOffsetX + speedX;
+        if (kiri->mTexOffsetX > 0x80000) {
+            kiri->mTexOffsetX = kiri->mTexOffsetX - 0x80000;
+        } else if (kiri->mTexOffsetX < -0x80000) {
+            kiri->mTexOffsetX = kiri->mTexOffsetX + 0x80000;
         }
-        a->mUnk_2c = a->mUnk_2c + e;
-        if (a->mUnk_2c > 0x80000) {
-            a->mUnk_2c = a->mUnk_2c - 0x80000;
-        } else if (a->mUnk_2c < -0x80000) {
-            a->mUnk_2c = a->mUnk_2c + 0x80000;
+        kiri->mTexOffsetY = kiri->mTexOffsetY + speedY;
+        if (kiri->mTexOffsetY > 0x80000) {
+            kiri->mTexOffsetY = kiri->mTexOffsetY - 0x80000;
+        } else if (kiri->mTexOffsetY < -0x80000) {
+            kiri->mTexOffsetY = kiri->mTexOffsetY + 0x80000;
         }
     }
 }
 
-void func_02061058(Unk02061324B *a) {
-    s32 p;
-    s32 c;
-    s32 e;
-    s32 r;
+void DrawMapWeatherPulseKiri(Unk02061324B *kiri) {
+    s32 swing;
+    s32 alpha;
+    s32 tintMax;
+    s32 tintAlpha;
 
-    if (a->mUnk_10 != 0 && a->mUnk_14 > 0) {
-        p = (0x1000 - data_020df688[((a->mUnk_18 >> 4) << 1) + 1]) >> 1;
-        c = data_020e7b74;
-        if (p > 0) {
-            c = c - ((p * (c - data_020e7b6c)) >> 12);
+    if (kiri->mLoaded != 0 && kiri->mFadeLevel > 0) {
+        swing = (0x1000 - data_020df688[((kiri->mPulseAngle >> 4) << 1) + 1]) >> 1;
+        alpha = gPulseKiriAlphaMax;
+        if (swing > 0) {
+            alpha = alpha - ((swing * (alpha - gPulseKiriAlphaMin)) >> 12);
         }
-        func_020613cc(a->mUnk_00, &a->mUnk_04, 0x7fff, a->mUnk_14, c, a->mUnk_28, a->mUnk_2c);
-        e = data_020e7b78;
-        if (p > 0) {
-            e = e - ((p * (e - data_020e7b7c)) >> 12);
+        DrawKiriQuad(kiri->mMap, &kiri->mKiri3Dat, 0x7fff, kiri->mFadeLevel, alpha, kiri->mTexOffsetX,
+                     kiri->mTexOffsetY);
+        tintMax = gPulseKiriTintAlphaMax;
+        if (swing > 0) {
+            tintMax = tintMax - ((swing * (tintMax - gPulseKiriTintAlphaMin)) >> 12);
         }
-        if (a->mUnk_14 > 0x1000) {
-            r = e;
-        } else if (a->mUnk_14 < 0) {
-            r = 0;
+        if (kiri->mFadeLevel > 0x1000) {
+            tintAlpha = tintMax;
+        } else if (kiri->mFadeLevel < 0) {
+            tintAlpha = 0;
         } else {
-            r = (s32) (((s64) e * a->mUnk_14 + 0x800) >> 12);
-            if (r > e) {
-                r = e;
-            } else if (r < 0) {
-                r = 0;
+            tintAlpha = (s32) (((s64) tintMax * kiri->mFadeLevel + 0x800) >> 12);
+            if (tintAlpha > tintMax) {
+                tintAlpha = tintMax;
+            } else if (tintAlpha < 0) {
+                tintAlpha = 0;
             }
         }
-        if (r > 0) {
+        if (tintAlpha > 0) {
             reg_G3_COLOR = 0x7fff;
-            reg_G3_POLYGON_ATTR = (r << 16) | 0x020000c0;
+            reg_G3_POLYGON_ATTR = (tintAlpha << 16) | 0x020000c0;
             reg_G3_TEXIMAGE_PARAM = 0x20000000;
             reg_G3_BEGIN_VTXS = 1;
             reg_G3_VTX_16 = 0x1000f000;
@@ -886,179 +894,181 @@ void func_02061058(Unk02061324B *a) {
 }
 
 MapWeatherSmoke::MapWeatherSmoke(Map *a) {
-    func_020b6494((Unk020b6494 *) &mUnk_04);
-    mUnk_34 = a;
-    mUnk_1c = 0;
-    mUnk_24 = 0;
-    mUnk_28 = 0x1000;
-    mUnk_2c = 0;
-    mUnk_30 = 0;
-    mUnk_12 = 0;
-    mUnk_14 = 0;
-    mUnk_10 = 0;
-    mUnk_3a = 0x7fff;
-    mUnk_3c = 0x13b;
-    mUnk_40 = 0x13b;
-    mUnk_44 = 30;
-    mUnk_45 = 30;
-    mUnk_46 = 30;
-    mUnk_47 = 15;
-    mUnk_48 = 25;
-    mUnk_49 = 20;
-    mUnk_38 = 0;
-    mUnk_39 = 1;
+    func_020b6494((Unk020b6494 *) &mKiri3Dat);
+    mMap = a;
+    mFadeLevel = 0;
+    mFadeTargetLevel = 0;
+    mProximityLevel = 0x1000;
+    mTexOffsetX = 0;
+    mTexOffsetY = 0;
+    mPulseAngle = 0;
+    mPulsePauseTimer = 0;
+    mLoaded = 0;
+    mColor = 0x7fff;
+    mScrollXPerFrame = 0x13b;
+    mScrollYPerFrame = 0x13b;
+    mPulseKiriAlphaMin = 30;
+    mPulseKiriAlphaMax = 30;
+    mKiriAlpha = 30;
+    mPulseTintAlphaMin = 15;
+    mPulseTintAlphaMax = 25;
+    mTintAlpha = 20;
+    mPulses = 0;
+    mDrawsTint = 1;
 }
 
 MapWeatherSmoke::~MapWeatherSmoke() {
-    func_020b6480((Unk02007558 *) &mUnk_04);
+    func_020b6480((Unk02007558 *) &mKiri3Dat);
 }
 
-void MapWeatherSmoke::vfunc_5(s32 b) {
-    if (b == 0) {
-        mUnk_24 = 0x1000;
-        mUnk_1c = mUnk_24;
+void MapWeatherSmoke::StartFadeIn(s32 frames) {
+    if (frames == 0) {
+        mFadeTargetLevel = 0x1000;
+        mFadeLevel = mFadeTargetLevel;
     } else {
-        mUnk_20 = mUnk_1c;
-        mUnk_24 = 0x1000;
-        mUnk_16 = 0;
-        mUnk_18 = b;
+        mFadeStartLevel = mFadeLevel;
+        mFadeTargetLevel = 0x1000;
+        mFadeFrames = 0;
+        mFadeFrameCount = frames;
     }
 }
 
-void MapWeatherSmoke::vfunc_6(s32 b) {
-    if (b == 0) {
-        mUnk_24 = 0;
-        mUnk_1c = mUnk_24;
+void MapWeatherSmoke::StartFadeOut(s32 frames) {
+    if (frames == 0) {
+        mFadeTargetLevel = 0;
+        mFadeLevel = mFadeTargetLevel;
     } else {
-        mUnk_20 = mUnk_1c;
-        mUnk_24 = 0;
-        mUnk_16 = 0;
-        mUnk_18 = b;
+        mFadeStartLevel = mFadeLevel;
+        mFadeTargetLevel = 0;
+        mFadeFrames = 0;
+        mFadeFrameCount = frames;
     }
 }
 
-void MapWeatherSmoke::vfunc_2() {
-    s32 s;
+void MapWeatherSmoke::Update() {
+    s32 start;
 
-    if (mUnk_1c != mUnk_24) {
-        mUnk_16++;
-        if (mUnk_16 >= mUnk_18) {
-            mUnk_1c = mUnk_24;
+    if (mFadeLevel != mFadeTargetLevel) {
+        mFadeFrames++;
+        if (mFadeFrames >= mFadeFrameCount) {
+            mFadeLevel = mFadeTargetLevel;
         } else {
-            s = mUnk_20;
-            mUnk_1c = s + (s32) (((s64) (mUnk_24 - s) * ((mUnk_16 << 12) / mUnk_18) + 0x800) >> 12);
-            if (mUnk_1c > 0x1000) {
-                mUnk_1c = 0x1000;
-            } else if (mUnk_1c < 0) {
-                mUnk_1c = 0;
+            start = mFadeStartLevel;
+            mFadeLevel =
+                start +
+                (s32) (((s64) (mFadeTargetLevel - start) * ((mFadeFrames << 12) / mFadeFrameCount) + 0x800) >> 12);
+            if (mFadeLevel > 0x1000) {
+                mFadeLevel = 0x1000;
+            } else if (mFadeLevel < 0) {
+                mFadeLevel = 0;
             }
         }
     }
-    if (mUnk_1c > 0 && mUnk_10 == 0) {
-        func_02061f70(&mUnk_34->mUnk_0374, &mUnk_04, "wipe/kiri3.dat", 6);
-        mUnk_10 = 1;
+    if (mFadeLevel > 0 && mLoaded == 0) {
+        LoadWipeTexture(&mMap->mUnk_0374, &mKiri3Dat, "wipe/kiri3.dat", 6);
+        mLoaded = 1;
     }
 }
 
-void MapWeatherSmoke::vfunc_3() {
-    Unk02060df4A t;
+void MapWeatherSmoke::Animate() {
+    Unk02060df4A angle;
 
-    if (mUnk_1c != mUnk_24) {
-        t = (Unk02060df4A) data_020e7b80;
-        t = (Unk02060df4A) (s32) (mUnk_12 + (s32) t);
-        if ((s32) t > 0xffff) {
-            mUnk_12 = 0;
+    if (mFadeLevel != mFadeTargetLevel) {
+        angle = (Unk02060df4A) gPulseAnglePerFrame;
+        angle = (Unk02060df4A) (s32) (mPulseAngle + (s32) angle);
+        if ((s32) angle > 0xffff) {
+            mPulseAngle = 0;
         } else {
-            mUnk_12 = (s32) t;
+            mPulseAngle = (s32) angle;
         }
-        mUnk_14 = 0;
+        mPulsePauseTimer = 0;
     }
-    if (mUnk_14 != 0) {
-        if (mUnk_1c == 0x1000) {
-            mUnk_14--;
+    if (mPulsePauseTimer != 0) {
+        if (mFadeLevel == 0x1000) {
+            mPulsePauseTimer--;
         }
     } else {
-        t = (Unk02060df4A) data_020e7b80;
-        t = (Unk02060df4A) (s32) (mUnk_12 + (s32) t);
-        if ((s32) t > 0xffff) {
-            mUnk_12 = 0;
-            mUnk_14 = data_020e7b70;
+        angle = (Unk02060df4A) gPulseAnglePerFrame;
+        angle = (Unk02060df4A) (s32) (mPulseAngle + (s32) angle);
+        if ((s32) angle > 0xffff) {
+            mPulseAngle = 0;
+            mPulsePauseTimer = gPulsePauseFrameCount;
         } else {
-            mUnk_12 = (s32) t;
+            mPulseAngle = (s32) angle;
         }
     }
-    if (mUnk_1c > 0) {
-        mUnk_2c = mUnk_2c + mUnk_3c;
-        if (mUnk_2c > 0x80000) {
-            mUnk_2c = mUnk_2c - 0x80000;
-        } else if (mUnk_2c < -0x80000) {
-            mUnk_2c = mUnk_2c + 0x80000;
+    if (mFadeLevel > 0) {
+        mTexOffsetX = mTexOffsetX + mScrollXPerFrame;
+        if (mTexOffsetX > 0x80000) {
+            mTexOffsetX = mTexOffsetX - 0x80000;
+        } else if (mTexOffsetX < -0x80000) {
+            mTexOffsetX = mTexOffsetX + 0x80000;
         }
-        mUnk_30 = mUnk_30 + mUnk_40;
-        if (mUnk_30 > 0x80000) {
-            mUnk_30 = mUnk_30 - 0x80000;
-        } else if (mUnk_30 < -0x80000) {
-            mUnk_30 = mUnk_30 + 0x80000;
+        mTexOffsetY = mTexOffsetY + mScrollYPerFrame;
+        if (mTexOffsetY > 0x80000) {
+            mTexOffsetY = mTexOffsetY - 0x80000;
+        } else if (mTexOffsetY < -0x80000) {
+            mTexOffsetY = mTexOffsetY + 0x80000;
         }
     }
 }
 
-void MapWeatherSmoke::vfunc_4() {
-    s32 p;
-    s32 c;
-    s32 e;
-    s32 m;
-    s32 h;
+void MapWeatherSmoke::Draw() {
+    s32 blend;
+    s32 alpha;
+    s32 fullTintAlpha;
+    s32 tintAlpha;
+    s32 cosine;
 
-    if (mUnk_10 == 0) {
+    if (mLoaded == 0) {
         return;
     }
-    if (mUnk_1c <= 0) {
+    if (mFadeLevel <= 0) {
         return;
     }
-    h = data_020df688[((mUnk_12 >> 4) << 1) + 1];
-    p = (0x1000 - h) >> 1;
-    if (mUnk_38 != 0) {
-        if (p > 0) {
-            c = mUnk_45 - ((p * (mUnk_45 - mUnk_44)) >> 12);
+    cosine = data_020df688[((mPulseAngle >> 4) << 1) + 1];
+    blend = (0x1000 - cosine) >> 1;
+    if (mPulses != 0) {
+        if (blend > 0) {
+            alpha = mPulseKiriAlphaMax - ((blend * (mPulseKiriAlphaMax - mPulseKiriAlphaMin)) >> 12);
         } else {
-            c = mUnk_45;
+            alpha = mPulseKiriAlphaMax;
         }
     } else {
-        c = mUnk_46;
+        alpha = mKiriAlpha;
     }
-    if (mUnk_28 < 0x1000) {
-        c = (c * mUnk_28) >> 12;
+    if (mProximityLevel < 0x1000) {
+        alpha = (alpha * mProximityLevel) >> 12;
     }
-    func_020613cc(mUnk_34, &mUnk_04, mUnk_3a, mUnk_1c, c, mUnk_2c, mUnk_30);
-    if (mUnk_39 != 0) {
-        if (mUnk_38 != 0) {
-            if (p > 0) {
-                e = mUnk_48 - ((p * (mUnk_48 - mUnk_47)) >> 12);
+    DrawKiriQuad(mMap, &mKiri3Dat, mColor, mFadeLevel, alpha, mTexOffsetX, mTexOffsetY);
+    if (mDrawsTint != 0) {
+        if (mPulses != 0) {
+            if (blend > 0) {
+                fullTintAlpha = mPulseTintAlphaMax - ((blend * (mPulseTintAlphaMax - mPulseTintAlphaMin)) >> 12);
             } else {
-                e = mUnk_48;
+                fullTintAlpha = mPulseTintAlphaMax;
             }
         } else {
-            e = mUnk_49;
+            fullTintAlpha = mTintAlpha;
         }
-        if (mUnk_1c > 0x1000) {
-            m = e;
-        } else if (mUnk_1c < 0) {
-            m = 0;
+        if (mFadeLevel > 0x1000) {
+            tintAlpha = fullTintAlpha;
+        } else if (mFadeLevel < 0) {
+            tintAlpha = 0;
         } else {
-            m = (s32) (((s64) e * mUnk_1c + 0x800) >> 12);
-            if (m > e) {
-                m = e;
-            } else if (m < 0) {
-                m = 0;
+            tintAlpha = (s32) (((s64) fullTintAlpha * mFadeLevel + 0x800) >> 12);
+            if (tintAlpha > fullTintAlpha) {
+                tintAlpha = fullTintAlpha;
+            } else if (tintAlpha < 0) {
+                tintAlpha = 0;
             }
         }
-        if (mUnk_28 < 0x1000) {
-            m = (m * mUnk_28) >> 12;
+        if (mProximityLevel < 0x1000) {
+            tintAlpha = (tintAlpha * mProximityLevel) >> 12;
         }
-        if (m > 0) {
-            reg_G3_COLOR = mUnk_3a;
-            reg_G3_POLYGON_ATTR = (m << 16) | 0x020000c0;
+        if (tintAlpha > 0) {
+            reg_G3_COLOR = mColor;
+            reg_G3_POLYGON_ATTR = (tintAlpha << 16) | 0x020000c0;
             reg_G3_TEXIMAGE_PARAM = 0x20000000;
             reg_G3_BEGIN_VTXS = 1;
             reg_G3_VTX_16 = 0x1000f000;
@@ -1072,226 +1082,227 @@ void MapWeatherSmoke::vfunc_4() {
 }
 
 MapWeatherSmokeWhite::MapWeatherSmokeWhite(Map *a, s32 b) : MapWeatherSmoke(a) {
-    mUnk_3a = b;
-    mUnk_4b = 0;
-    mUnk_4a = 0;
-    mUnk_4c = 0;
+    mColor = b;
+    mAutoFadeOut = 0;
+    mHasPosition = 0;
+    mHoldTimer = 0;
 }
 
 MapWeatherSmokeWhite::~MapWeatherSmokeWhite() {}
 
-void MapWeatherSmokeWhite::vfunc_2() {
-    Vec3 w;
-    u8 *g;
-    s32 t;
-    s32 m;
-    s32 d;
+void MapWeatherSmokeWhite::Update() {
+    Vec3 fromSmoke;
+    u8 *camera;
+    s32 level;
+    s32 distance;
+    s32 delta;
 
-    if (mUnk_4a != 0) {
-        g = data_020f44bc->mUnk_6f18;
-        if (g != 0) {
-            const Vec3 &r = func_02053dd0(g, (Unk02003260C *) mUnk_34);
-            w = r;
-            func_02060b3c_inline(this, &w);
-            m = VEC_Mag(&w);
-            if (m < 0x10000) {
-                t = 0x1000;
-            } else if (m > 0x20000) {
-                t = 0;
+    if (mHasPosition != 0) {
+        camera = data_020f44bc->mUnk_6f18;
+        if (camera != 0) {
+            const Vec3 &view = func_02053dd0(camera, (Unk02003260C *) mMap);
+            fromSmoke = view;
+            SubtractSmokePosition(this, &fromSmoke);
+            distance = VEC_Mag(&fromSmoke);
+            if (distance < 0x10000) {
+                level = 0x1000;
+            } else if (distance > 0x20000) {
+                level = 0;
             } else {
-                t = 0x1000 - func_020c1734(m - 0x10000, 0x10000);
+                level = 0x1000 - func_020c1734(distance - 0x10000, 0x10000);
             }
         } else {
-            t = 0x1000;
+            level = 0x1000;
         }
-        d = t - mUnk_28;
-        if (d > 68) {
-            t = mUnk_28 + 68;
-        } else if (d < -68) {
-            t = mUnk_28 - 68;
+        delta = level - mProximityLevel;
+        if (delta > 68) {
+            level = mProximityLevel + 68;
+        } else if (delta < -68) {
+            level = mProximityLevel - 68;
         }
-        mUnk_28 = t;
+        mProximityLevel = level;
     } else {
-        mUnk_28 = 0x1000;
+        mProximityLevel = 0x1000;
     }
-    if (mUnk_4b != 0) {
-        if (mUnk_1c == 0x1000) {
-            if (mUnk_4c > 0) {
-                mUnk_4c--;
-                if (mUnk_4c == 0) {
-                    vfunc_6(0x2d0);
+    if (mAutoFadeOut != 0) {
+        if (mFadeLevel == 0x1000) {
+            if (mHoldTimer > 0) {
+                mHoldTimer--;
+                if (mHoldTimer == 0) {
+                    StartFadeOut(0x2d0);
                 }
             }
         }
     }
-    MapWeatherSmoke::vfunc_2();
+    MapWeatherSmoke::Update();
 }
 
-Unk0205f2c4F *func_02060a94(Unk0205f2c4F *a, Map *b) {
+Unk0205f2c4F *InitMapWeatherKaze(Unk0205f2c4F *kaze, Map *map) {
     s32 i;
-    Unk0205f2c4F *z;
+    Unk0205f2c4F *slot;
 
-    a->mUnk_00 = b;
-    a->mUnk_24 = 7;
-    a->mUnk_28 = 7;
-    func_020b6494((Unk020b6494 *) &a->mUnk_a4);
-    func_020b6494((Unk020b6494 *) &a->mUnk_b0);
-    a->mUnk_08 = 0;
-    a->mUnk_18 = 0;
-    a->mUnk_1c = 0;
-    a->mUnk_1e = 0;
-    a->mUnk_20 = 30;
-    a->mUnk_04 = 0;
-    a->mUnk_0c = 0;
-    a->mUnk_10 = data_020df688[0];
-    a->mUnk_14 = data_020df688[1];
+    kaze->mMap = map;
+    kaze->mRandomSeed = 7;
+    kaze->mRandomState = 7;
+    func_020b6494((Unk020b6494 *) &kaze->mKaze4Dat);
+    func_020b6494((Unk020b6494 *) &kaze->mKazeBgDat);
+    kaze->mState = MAP_WEATHER_FADE_OFF;
+    kaze->mBackScroll = 0;
+    kaze->mFadeFrames = 0;
+    kaze->mFadeFrameCount = 0;
+    kaze->mStrength = 30;
+    kaze->mLoaded = 0;
+    kaze->mUnk_0c = 0;
+    kaze->mUnk_10 = data_020df688[0];
+    kaze->mUnk_14 = data_020df688[1];
     for (i = 0; i < 10; i++) {
-        Unk02060a94A k = (Unk02060a94A) (i * 12);
-        s16 h = func_020b2bb8((Unk020b2bfc *) &a->mUnk_24, 0x1680);
-        z = (Unk0205f2c4F *) ((u8 *) a + (s32) k);
-        z->mUnk_2c[0].mUnk_00 = h;
-        z->mUnk_2c[0].mUnk_02 = func_020b2bb8((Unk020b2bfc *) &a->mUnk_24, 0xc00);
-        z->mUnk_2c[0].mUnk_04 = func_020b2bd4((Unk020b2bfc *) &a->mUnk_24, 0x78) << 12;
+        Unk02060a94A offset = (Unk02060a94A) (i * 12);
+        s16 startX = func_020b2bb8((Unk020b2bfc *) &kaze->mRandomSeed, 0x1680);
+        slot = (Unk0205f2c4F *) ((u8 *) kaze + (s32) offset);
+        slot->mStreaks[0].mX = startX;
+        slot->mStreaks[0].mY = func_020b2bb8((Unk020b2bfc *) &kaze->mRandomSeed, 0xc00);
+        slot->mStreaks[0].mTravel = func_020b2bd4((Unk020b2bfc *) &kaze->mRandomSeed, 0x78) << 12;
         if (i < 3) {
-            z->mUnk_2c[0].mUnk_08 = 0x1000;
+            slot->mStreaks[0].mTravelPerFrame = 0x1000;
         } else if (i < 6) {
-            z->mUnk_2c[0].mUnk_08 = 0xaaa;
+            slot->mStreaks[0].mTravelPerFrame = 0xaaa;
         } else {
-            z->mUnk_2c[0].mUnk_08 = 0x800;
+            slot->mStreaks[0].mTravelPerFrame = 0x800;
         }
     }
-    return a;
+    return kaze;
 }
 
-Unk0205f2c4F *func_02060a7c(Unk0205f2c4F *a) {
-    func_020b6480((Unk02007558 *) &a->mUnk_b0);
-    func_020b6480((Unk02007558 *) &a->mUnk_a4);
-    return a;
+Unk0205f2c4F *ReleaseMapWeatherKaze(Unk0205f2c4F *kaze) {
+    func_020b6480((Unk02007558 *) &kaze->mKazeBgDat);
+    func_020b6480((Unk02007558 *) &kaze->mKaze4Dat);
+    return kaze;
 }
 
-void func_02060a60(Unk0205f2c4F *a, s32 b) {
-    if (a->mUnk_08 != 2) {
-        a->mUnk_08 = (b > 0) ? 1 : 2;
-        a->mUnk_1c = 0;
-        a->mUnk_1e = b;
+void StartMapWeatherKaze(Unk0205f2c4F *kaze, s32 frames) {
+    if (kaze->mState != MAP_WEATHER_FADE_ON) {
+        kaze->mState = (frames > 0) ? MAP_WEATHER_FADE_IN : MAP_WEATHER_FADE_ON;
+        kaze->mFadeFrames = 0;
+        kaze->mFadeFrameCount = frames;
     }
 }
 
-void func_02060a44(Unk0205f2c4F *a, s32 b) {
-    if (a->mUnk_08 != 0) {
-        a->mUnk_08 = (b > 0) ? 3 : 0;
-        a->mUnk_1c = 0;
-        a->mUnk_1e = b;
+void StopMapWeatherKaze(Unk0205f2c4F *kaze, s32 frames) {
+    if (kaze->mState != MAP_WEATHER_FADE_OFF) {
+        kaze->mState = (frames > MAP_WEATHER_FADE_OFF) ? MAP_WEATHER_FADE_OUT : 0;
+        kaze->mFadeFrames = 0;
+        kaze->mFadeFrameCount = frames;
     }
 }
 
-void func_020609d0(Unk0205f2c4F *a) {
-    if (a->mUnk_1c < a->mUnk_1e) {
-        a->mUnk_1c++;
-        if (a->mUnk_1c == a->mUnk_1e) {
-            if (a->mUnk_08 == 1) {
-                a->mUnk_08 = 2;
+void UpdateMapWeatherKaze(Unk0205f2c4F *kaze) {
+    if (kaze->mFadeFrames < kaze->mFadeFrameCount) {
+        kaze->mFadeFrames++;
+        if (kaze->mFadeFrames == kaze->mFadeFrameCount) {
+            if (kaze->mState == MAP_WEATHER_FADE_IN) {
+                kaze->mState = MAP_WEATHER_FADE_ON;
             } else {
-                a->mUnk_08 = 0;
+                kaze->mState = MAP_WEATHER_FADE_OFF;
             }
-            a->mUnk_1e = 0;
-            a->mUnk_1c = a->mUnk_1e;
+            kaze->mFadeFrameCount = 0;
+            kaze->mFadeFrames = kaze->mFadeFrameCount;
         }
     }
-    if (a->mUnk_08 != 0 && a->mUnk_04 == 0) {
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_a4, "wipe/kaze4.dat", 6);
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_b0, "wipe/kaze_bg.dat", 6);
-        a->mUnk_04 = 1;
+    if (kaze->mState != MAP_WEATHER_FADE_OFF && kaze->mLoaded == 0) {
+        LoadWipeTexture(&kaze->mMap->mUnk_0374, &kaze->mKaze4Dat, "wipe/kaze4.dat", 6);
+        LoadWipeTexture(&kaze->mMap->mUnk_0374, &kaze->mKazeBgDat, "wipe/kaze_bg.dat", 6);
+        kaze->mLoaded = 1;
     }
 }
 
-static inline void func_02060b3c_inline(MapWeatherSmokeWhite *a, Vec3 *w) {
-    Vec3 u;
-    u = a->mUnk_50;
-    func_020b141c(w, &u);
+static inline void SubtractSmokePosition(MapWeatherSmokeWhite *smoke, Vec3 *vector) {
+    Vec3 position;
+    position = smoke->mPosition;
+    func_020b141c(vector, &position);
 }
 
-void func_02060960(Unk0205f2c4F *a) {
+void AnimateMapWeatherKaze(Unk0205f2c4F *kaze) {
     s32 i;
 
-    if (a->mUnk_08 != 0) {
+    if (kaze->mState != MAP_WEATHER_FADE_OFF) {
         for (i = 0; i < 10; i++) {
-            a->mUnk_2c[i].mUnk_04 = a->mUnk_2c[i].mUnk_04 + a->mUnk_2c[i].mUnk_08;
-            if (a->mUnk_2c[i].mUnk_04 >> 12 > 120) {
-                a->mUnk_2c[i].mUnk_00 = -0xe80;
-                a->mUnk_2c[i].mUnk_02 = func_020b2bb8((Unk020b2bfc *) &a->mUnk_24, 0xc00);
-                a->mUnk_2c[i].mUnk_04 = 0;
+            kaze->mStreaks[i].mTravel = kaze->mStreaks[i].mTravel + kaze->mStreaks[i].mTravelPerFrame;
+            if (kaze->mStreaks[i].mTravel >> 12 > 120) {
+                kaze->mStreaks[i].mX = -0xe80;
+                kaze->mStreaks[i].mY = func_020b2bb8((Unk020b2bfc *) &kaze->mRandomSeed, 0xc00);
+                kaze->mStreaks[i].mTravel = 0;
             }
         }
-        a->mUnk_18 = a->mUnk_18 + 0x3000;
-        if (a->mUnk_18 > 0x80000) {
-            a->mUnk_18 = a->mUnk_18 - 0x80000;
+        kaze->mBackScroll = kaze->mBackScroll + 0x3000;
+        if (kaze->mBackScroll > 0x80000) {
+            kaze->mBackScroll = kaze->mBackScroll - 0x80000;
         }
     }
 }
 
-void func_020605fc(Unk0205f2c4F *a) {
-    s32 k;
-    s32 d;
-    s32 m;
+// Kaze (wind): ten rotated streaks over a scrolling background.
+void DrawMapWeatherKaze(Unk0205f2c4F *kaze) {
+    s32 alpha;
+    s32 ratio;
+    s32 streakAlpha;
     s32 i;
-    s32 t;
-    u8 *g;
-    Vec3 v;
-    Vec3 w;
-    u32 t1;
-    u32 t2;
-    s32 p;
-    s32 q;
-    u32 v1;
-    u32 v2;
-    u32 p2;
-    u32 v3;
-    u32 c;
-    u32 e;
+    s32 scroll;
+    u8 *camera;
+    Vec3 view;
+    Vec3 view2;
+    u32 texels;
+    u32 palette;
+    s32 left;
+    s32 top;
+    u32 leftBits;
+    u32 topBits;
+    u32 rightBits;
+    u32 bottomBits;
+    u32 texLeft;
+    u32 texRight;
 
-    if (a->mUnk_04 == 0) {
+    if (kaze->mLoaded == 0) {
         return;
     }
-    if (a->mUnk_08 == 0) {
+    if (kaze->mState == MAP_WEATHER_FADE_OFF) {
         return;
     }
-    if (a->mUnk_08 == 2) {
-        k = 0x1000;
-    } else if (a->mUnk_08 == 1) {
-        if (a->mUnk_1c == a->mUnk_1e) {
-            k = 0x1000;
+    if (kaze->mState == MAP_WEATHER_FADE_ON) {
+        alpha = 0x1000;
+    } else if (kaze->mState == MAP_WEATHER_FADE_IN) {
+        if (kaze->mFadeFrames == kaze->mFadeFrameCount) {
+            alpha = 0x1000;
         } else {
-            k = (a->mUnk_1c << 12) / a->mUnk_1e;
+            alpha = (kaze->mFadeFrames << 12) / kaze->mFadeFrameCount;
         }
-    } else if (a->mUnk_08 == 3) {
-        if (a->mUnk_1c == a->mUnk_1e) {
-            k = 0;
+    } else if (kaze->mState == MAP_WEATHER_FADE_OUT) {
+        if (kaze->mFadeFrames == kaze->mFadeFrameCount) {
+            alpha = 0;
         } else {
-            k = 0x1000 - (a->mUnk_1c << 12) / a->mUnk_1e;
+            alpha = 0x1000 - (kaze->mFadeFrames << 12) / kaze->mFadeFrameCount;
         }
     } else {
-        k = 0;
+        alpha = 0;
     }
-    if (a->mUnk_20 < 1) {
-        k = 0;
-    } else if (a->mUnk_20 < 31) {
-        d = (a->mUnk_20 << 12) / 30;
-        k = (s32) (((s64) k * d + 0x800) >> 12);
-        if (k > 0x1000) {
-            k = 0x1000;
-        } else if (k < 0) {
-            k = 0;
+    if (kaze->mStrength < 1) {
+        alpha = 0;
+    } else if (kaze->mStrength < 31) {
+        ratio = (kaze->mStrength << 12) / 30;
+        alpha = (s32) (((s64) alpha * ratio + 0x800) >> 12);
+        if (alpha > 0x1000) {
+            alpha = 0x1000;
+        } else if (alpha < 0) {
+            alpha = 0;
         }
     }
-    if (k <= 0) {
+    if (alpha <= 0) {
         return;
     }
-    g = data_020f44bc->mUnk_6f18;
-    if (g == 0) {
+    camera = data_020f44bc->mUnk_6f18;
+    if (camera == 0) {
         return;
     }
-    v = func_02053dd0(g, (Unk02003260C *) a->mUnk_00);
+    view = func_02053dd0(camera, (Unk02003260C *) kaze->mMap);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = 0x7fff;
     reg_G3_MTX_MODE = 0;
@@ -1300,188 +1311,188 @@ void func_020605fc(Unk0205f2c4F *a) {
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_IDENTITY = 0;
-    G3_RotZ(-a->mUnk_10, a->mUnk_14);
-    if (k == 0) {
-        m = 0;
-    } else if (k == 0x1000) {
-        m = 30;
+    G3_RotZ(-kaze->mUnk_10, kaze->mUnk_14);
+    if (alpha == 0) {
+        streakAlpha = 0;
+    } else if (alpha == 0x1000) {
+        streakAlpha = 30;
     } else {
-        m = (s32) (((s64) k * 30 + 0x800) >> 12);
-        if (m > 30) {
-            m = 30;
-        } else if (m < 0) {
-            m = 0;
+        streakAlpha = (s32) (((s64) alpha * 30 + 0x800) >> 12);
+        if (streakAlpha > 30) {
+            streakAlpha = 30;
+        } else if (streakAlpha < 0) {
+            streakAlpha = 0;
         }
     }
-    if (m > 0) {
-        reg_G3_POLYGON_ATTR = (m << 16) | 0x01000080;
-        t1 = func_020b63b8(&a->mUnk_a4);
-        reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x59330000;
-        t2 = func_020b63a0(&a->mUnk_a4);
-        reg_G3_TEXPLTT_BASE = t2 >> 4;
+    if (streakAlpha > 0) {
+        reg_G3_POLYGON_ATTR = (streakAlpha << 16) | 0x01000080;
+        texels = func_020b63b8(&kaze->mKaze4Dat);
+        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x59330000;
+        palette = func_020b63a0(&kaze->mKaze4Dat);
+        reg_G3_TEXPLTT_BASE = palette >> 4;
         reg_G3_BEGIN_VTXS = 1;
         for (i = 0; i < 10; i++) {
-            Unk0205f2c4F *y = (Unk0205f2c4F *) ((u8 *) a + i * 12);
-            p = (s16) (y->mUnk_2c[0].mUnk_00 - 0x3c00 + ((y->mUnk_2c[0].mUnk_04 >> 12) << 8));
-            q = y->mUnk_2c[0].mUnk_02;
+            Unk0205f2c4F *streak = (Unk0205f2c4F *) ((u8 *) kaze + i * 12);
+            left = (s16) (streak->mStreaks[0].mX - 0x3c00 + ((streak->mStreaks[0].mTravel >> 12) << 8));
+            top = streak->mStreaks[0].mY;
             reg_G3_TEXCOORD = 0x01000000;
-            v2 = (u16) q << 16;
-            v1 = (u16) p;
-            reg_G3_VTX_16 = v1 | v2;
+            topBits = (u16) top << 16;
+            leftBits = (u16) left;
+            reg_G3_VTX_16 = leftBits | topBits;
             reg_G3_VTX_16 = 0;
             reg_G3_TEXCOORD = 0x01000400;
-            p2 = (u16) (s16) (p + 0x800);
-            reg_G3_VTX_XY = p2 | v2;
+            rightBits = (u16) (s16) (left + 0x800);
+            reg_G3_VTX_XY = rightBits | topBits;
             reg_G3_TEXCOORD = 0x400;
-            v3 = (u16) (s16) (q + 0x200) << 16;
-            reg_G3_VTX_XY = p2 | v3;
+            bottomBits = (u16) (s16) (top + 0x200) << 16;
+            reg_G3_VTX_XY = rightBits | bottomBits;
             reg_G3_TEXCOORD = 0;
-            reg_G3_VTX_XY = v1 | v3;
+            reg_G3_VTX_XY = leftBits | bottomBits;
         }
         reg_G3_END_VTXS = 0;
     }
-    if (k == 0) {
-        k = 0;
-    } else if (k == 0x1000) {
-        k = 16;
+    if (alpha == 0) {
+        alpha = 0;
+    } else if (alpha == 0x1000) {
+        alpha = 16;
     } else {
-        k = (s32) (((s64) k * 16 + 0x800) >> 12);
-        if (k > 16) {
-            k = 16;
-        } else if (k < 0) {
-            k = 0;
+        alpha = (s32) (((s64) alpha * 16 + 0x800) >> 12);
+        if (alpha > 16) {
+            alpha = 16;
+        } else if (alpha < 0) {
+            alpha = 0;
         }
     }
-    if (k <= 0) {
+    if (alpha <= 0) {
         return;
     }
-    w = func_02053dd0(g, (Unk02003260C *) a->mUnk_00);
-    reg_G3_POLYGON_ATTR = (k << 16) | 0x02000080;
-    t1 = func_020b63b8(&a->mUnk_b0);
-    reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x5a430000;
-    t2 = func_020b63a0(&a->mUnk_b0);
-    reg_G3_TEXPLTT_BASE = t2 >> 4;
-    t = 0x80000 - a->mUnk_18;
+    view2 = func_02053dd0(camera, (Unk02003260C *) kaze->mMap);
+    reg_G3_POLYGON_ATTR = (alpha << 16) | 0x02000080;
+    texels = func_020b63b8(&kaze->mKazeBgDat);
+    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
+    palette = func_020b63a0(&kaze->mKazeBgDat);
+    reg_G3_TEXPLTT_BASE = palette >> 4;
+    scroll = 0x80000 - kaze->mBackScroll;
     reg_G3_BEGIN_VTXS = 1;
-    c = (u16) (t << 8 >> 16);
-    reg_G3_TEXCOORD = c;
+    texLeft = (u16) (scroll << 8 >> 16);
+    reg_G3_TEXCOORD = texLeft;
     reg_G3_VTX_16 = 0x1800e000;
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = c | 0x18000000;
+    reg_G3_TEXCOORD = texLeft | 0x18000000;
     reg_G3_VTX_XY = 0xe800e000;
-    e = (u16) ((t + 0x200000) << 8 >> 16);
-    reg_G3_TEXCOORD = e | 0x18000000;
+    texRight = (u16) ((scroll + 0x200000) << 8 >> 16);
+    reg_G3_TEXCOORD = texRight | 0x18000000;
     reg_G3_VTX_XY = 0xe8002000;
-    reg_G3_TEXCOORD = e;
+    reg_G3_TEXCOORD = texRight;
     reg_G3_VTX_XY = 0x18002000;
     reg_G3_END_VTXS = 0;
 }
 
-Unk0205f2c4G *func_020605b8(Unk0205f2c4G *a, Map *b) {
-    a->mUnk_00 = b;
-    a->mUnk_28 = 7;
-    a->mUnk_2c = 7;
-    func_020b6494((Unk020b6494 *) &a->mUnk_30);
-    a->mUnk_08 = 0;
-    a->mUnk_1c = 0;
-    a->mUnk_20 = 0;
-    a->mUnk_22 = 0;
-    a->mUnk_24 = 30;
-    a->mUnk_04 = 0;
-    a->mUnk_10 = 0;
-    a->mUnk_14 = data_020df688[0];
-    a->mUnk_18 = data_020df688[1];
-    a->mUnk_0c = 0x1000;
-    return a;
+Unk0205f2c4G *InitMapWeatherSandstorm(Unk0205f2c4G *sandstorm, Map *map) {
+    sandstorm->mMap = map;
+    sandstorm->mRandomSeed = 7;
+    sandstorm->mRandomState = 7;
+    func_020b6494((Unk020b6494 *) &sandstorm->mSandstormDat);
+    sandstorm->mState = MAP_WEATHER_FADE_OFF;
+    sandstorm->mScroll = 0;
+    sandstorm->mFadeFrames = 0;
+    sandstorm->mFadeFrameCount = 0;
+    sandstorm->mStrength = 30;
+    sandstorm->mLoaded = 0;
+    sandstorm->mAngle = 0;
+    sandstorm->mSin = data_020df688[0];
+    sandstorm->mCos = data_020df688[1];
+    sandstorm->mScrollScale = 0x1000;
+    return sandstorm;
 }
 
-Unk0205f2c4G *func_020605a8(Unk0205f2c4G *a) {
-    func_020b6480((Unk02007558 *) &a->mUnk_30);
-    return a;
+Unk0205f2c4G *ReleaseMapWeatherSandstorm(Unk0205f2c4G *sandstorm) {
+    func_020b6480((Unk02007558 *) &sandstorm->mSandstormDat);
+    return sandstorm;
 }
 
-void func_02060548(Unk0205f2c4G *a) {
-    if (a->mUnk_20 < a->mUnk_22) {
-        a->mUnk_20++;
-        if (a->mUnk_20 == a->mUnk_22) {
-            if (a->mUnk_08 == 1) {
-                a->mUnk_08 = 2;
+void UpdateMapWeatherSandstorm(Unk0205f2c4G *layer) {
+    if (layer->mFadeFrames < layer->mFadeFrameCount) {
+        layer->mFadeFrames++;
+        if (layer->mFadeFrames == layer->mFadeFrameCount) {
+            if (layer->mState == MAP_WEATHER_FADE_IN) {
+                layer->mState = MAP_WEATHER_FADE_ON;
             } else {
-                a->mUnk_08 = 0;
+                layer->mState = MAP_WEATHER_FADE_OFF;
             }
-            a->mUnk_22 = 0;
-            a->mUnk_20 = a->mUnk_22;
+            layer->mFadeFrameCount = 0;
+            layer->mFadeFrames = layer->mFadeFrameCount;
         }
     }
-    if (a->mUnk_08 != 0 && a->mUnk_04 == 0) {
-        a->mUnk_04 = 1;
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_30, "wipe/sandstorm.dat", 6);
+    if (layer->mState != MAP_WEATHER_FADE_OFF && layer->mLoaded == 0) {
+        layer->mLoaded = 1;
+        LoadWipeTexture(&layer->mMap->mUnk_0374, &layer->mSandstormDat, "wipe/sandstorm.dat", 6);
     }
 }
 
-void func_02060500(Unk0205f2c4G *a) {
-    if (a->mUnk_08 != 0) {
-        a->mUnk_1c = a->mUnk_1c + (s32) (((s64) a->mUnk_0c * 0x3000 + 0x800) >> 12);
-        if (a->mUnk_1c > 0x80000) {
-            a->mUnk_1c = a->mUnk_1c - 0x80000;
+void AnimateMapWeatherSandstorm(Unk0205f2c4G *sandstorm) {
+    if (sandstorm->mState != MAP_WEATHER_FADE_OFF) {
+        sandstorm->mScroll = sandstorm->mScroll + (s32) (((s64) sandstorm->mScrollScale * 0x3000 + 0x800) >> 12);
+        if (sandstorm->mScroll > 0x80000) {
+            sandstorm->mScroll = sandstorm->mScroll - 0x80000;
         }
     }
 }
 
-void func_020602c0(Unk0205f2c4G *a) {
-    s32 k;
-    s32 d;
-    u8 *g;
-    Vec3 v;
-    Vec3 w;
-    u32 t1;
-    u32 t2;
-    s32 t;
-    u32 c;
-    u32 e;
+void DrawMapWeatherSandstorm(Unk0205f2c4G *sandstorm) {
+    s32 alpha;
+    s32 ratio;
+    u8 *camera;
+    Vec3 view;
+    Vec3 view2;
+    u32 texels;
+    u32 palette;
+    s32 scroll;
+    u32 texLeft;
+    u32 texRight;
 
-    if (a->mUnk_04 == 0) {
+    if (sandstorm->mLoaded == 0) {
         return;
     }
-    if (a->mUnk_08 == 0) {
+    if (sandstorm->mState == MAP_WEATHER_FADE_OFF) {
         return;
     }
-    if (a->mUnk_08 == 2) {
-        k = 0x1000;
-    } else if (a->mUnk_08 == 1) {
-        if (a->mUnk_20 == a->mUnk_22) {
-            k = 0x1000;
+    if (sandstorm->mState == MAP_WEATHER_FADE_ON) {
+        alpha = 0x1000;
+    } else if (sandstorm->mState == MAP_WEATHER_FADE_IN) {
+        if (sandstorm->mFadeFrames == sandstorm->mFadeFrameCount) {
+            alpha = 0x1000;
         } else {
-            k = (a->mUnk_20 << 12) / a->mUnk_22;
+            alpha = (sandstorm->mFadeFrames << 12) / sandstorm->mFadeFrameCount;
         }
-    } else if (a->mUnk_08 == 3) {
-        if (a->mUnk_20 == a->mUnk_22) {
-            k = 0;
+    } else if (sandstorm->mState == MAP_WEATHER_FADE_OUT) {
+        if (sandstorm->mFadeFrames == sandstorm->mFadeFrameCount) {
+            alpha = 0;
         } else {
-            k = 0x1000 - (a->mUnk_20 << 12) / a->mUnk_22;
+            alpha = 0x1000 - (sandstorm->mFadeFrames << 12) / sandstorm->mFadeFrameCount;
         }
     } else {
-        k = 0;
+        alpha = 0;
     }
-    if (a->mUnk_24 < 1) {
-        k = 0;
-    } else if (a->mUnk_24 < 31) {
-        d = (a->mUnk_24 << 12) / 30;
-        k = (s32) (((s64) k * d + 0x800) >> 12);
-        if (k > 0x1000) {
-            k = 0x1000;
-        } else if (k < 0) {
-            k = 0;
+    if (sandstorm->mStrength < 1) {
+        alpha = 0;
+    } else if (sandstorm->mStrength < 31) {
+        ratio = (sandstorm->mStrength << 12) / 30;
+        alpha = (s32) (((s64) alpha * ratio + 0x800) >> 12);
+        if (alpha > 0x1000) {
+            alpha = 0x1000;
+        } else if (alpha < 0) {
+            alpha = 0;
         }
     }
-    if (k <= 0) {
+    if (alpha <= 0) {
         return;
     }
-    g = data_020f44bc->mUnk_6f18;
-    if (g == 0) {
+    camera = data_020f44bc->mUnk_6f18;
+    if (camera == 0) {
         return;
     }
-    v = func_02053dd0(g, (Unk02003260C *) a->mUnk_00);
+    view = func_02053dd0(camera, (Unk02003260C *) sandstorm->mMap);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = 0x7fff;
     reg_G3_MTX_MODE = 0;
@@ -1490,78 +1501,78 @@ void func_020602c0(Unk0205f2c4G *a) {
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_IDENTITY = 0;
-    G3_RotZ(-a->mUnk_14, a->mUnk_18);
-    if (k == 0) {
-        k = 0;
-    } else if (k == 0x1000) {
-        k = 16;
+    G3_RotZ(-sandstorm->mSin, sandstorm->mCos);
+    if (alpha == 0) {
+        alpha = 0;
+    } else if (alpha == 0x1000) {
+        alpha = 16;
     } else {
-        k = (s32) (((s64) k * 16 + 0x800) >> 12);
-        if (k > 16) {
-            k = 16;
-        } else if (k < 0) {
-            k = 0;
+        alpha = (s32) (((s64) alpha * 16 + 0x800) >> 12);
+        if (alpha > 16) {
+            alpha = 16;
+        } else if (alpha < 0) {
+            alpha = 0;
         }
     }
-    if (k <= 0) {
+    if (alpha <= 0) {
         return;
     }
-    w = func_02053dd0(g, (Unk02003260C *) a->mUnk_00);
-    reg_G3_POLYGON_ATTR = (k << 16) | 0x02000080;
-    t1 = func_020b63b8(&a->mUnk_30);
-    reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x5a430000;
-    t2 = func_020b63a0(&a->mUnk_30);
-    reg_G3_TEXPLTT_BASE = t2 >> 4;
-    t = 0x80000 - a->mUnk_1c;
+    view2 = func_02053dd0(camera, (Unk02003260C *) sandstorm->mMap);
+    reg_G3_POLYGON_ATTR = (alpha << 16) | 0x02000080;
+    texels = func_020b63b8(&sandstorm->mSandstormDat);
+    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
+    palette = func_020b63a0(&sandstorm->mSandstormDat);
+    reg_G3_TEXPLTT_BASE = palette >> 4;
+    scroll = 0x80000 - sandstorm->mScroll;
     reg_G3_BEGIN_VTXS = 1;
-    c = (u16) (t << 8 >> 16);
-    reg_G3_TEXCOORD = c;
+    texLeft = (u16) (scroll << 8 >> 16);
+    reg_G3_TEXCOORD = texLeft;
     reg_G3_VTX_16 = 0x1800e000;
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = c | 0x18000000;
+    reg_G3_TEXCOORD = texLeft | 0x18000000;
     reg_G3_VTX_XY = 0xe800e000;
-    e = (u16) ((t + 0x200000) << 8 >> 16);
-    reg_G3_TEXCOORD = e | 0x18000000;
+    texRight = (u16) ((scroll + 0x200000) << 8 >> 16);
+    reg_G3_TEXCOORD = texRight | 0x18000000;
     reg_G3_VTX_XY = 0xe8002000;
-    reg_G3_TEXCOORD = e;
+    reg_G3_TEXCOORD = texRight;
     reg_G3_VTX_XY = 0x18002000;
     reg_G3_END_VTXS = 0;
 }
 
-Unk0205f778B *func_020602a0(Unk0205f778B *a, Map *b) {
-    a->mUnk_00 = b;
-    func_020b6494((Unk020b6494 *) &a->mUnk_04);
-    a->mUnk_1c = 0;
-    a->mUnk_11 = 0;
-    a->mUnk_10 = 0;
-    a->mUnk_14 = 0x80;
-    a->mUnk_18 = 0x60;
-    return a;
+Unk0205f778B *InitMapWeatherWCircle(Unk0205f778B *circle, Map *map) {
+    circle->mMap = map;
+    func_020b6494((Unk020b6494 *) &circle->mWCircleDat);
+    circle->mUnk_1c = 0;
+    circle->mFadeToBlack = 0;
+    circle->mLoaded = 0;
+    circle->mCenterX = 0x80;
+    circle->mCenterY = 0x60;
+    return circle;
 }
 
-Unk0205f778B *func_02060290(Unk0205f778B *a) {
-    func_020b6480((Unk02007558 *) &a->mUnk_04);
-    return a;
+Unk0205f778B *ReleaseMapWeatherWCircle(Unk0205f778B *circle) {
+    func_020b6480((Unk02007558 *) &circle->mWCircleDat);
+    return circle;
 }
 
-void func_02060260(Unk0205f778B *a) {
-    if (a->mUnk_1c != 0) {
-        a->mUnk_12++;
-        if (a->mUnk_11 == 0) {
-            if (a->mUnk_12 == 80) {
-                a->mUnk_1c = 0;
+void UpdateMapWeatherWCircle(Unk0205f778B *circle) {
+    if (circle->mUnk_1c != 0) {
+        circle->mFrames++;
+        if (circle->mFadeToBlack == 0) {
+            if (circle->mFrames == 80) {
+                circle->mUnk_1c = 0;
             }
-        } else if (a->mUnk_12 == 700) {
-            a->mUnk_1c = 0;
+        } else if (circle->mFrames == 700) {
+            circle->mUnk_1c = 0;
         }
     }
 }
 
-void func_0206025c(Unk0205f778B *a) {}
+void NopMapWeatherWCircle(Unk0205f778B *circle) {}
 
-void func_020601ec(Unk0205f778B *a, s32 b) {
+void SetupWCircleDraw(Unk0205f778B *circle, s32 color) {
     reg_G3_VIEWPORT = 0xbfff0000;
-    reg_G3_COLOR = b;
+    reg_G3_COLOR = color;
     reg_G3_MTX_MODE = 0;
     G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0, -0x1000, 0x1000, 1, 0);
     reg_G3_MTX_STORE = 0;
@@ -1570,96 +1581,96 @@ void func_020601ec(Unk0205f778B *a, s32 b) {
     reg_G3_MTX_IDENTITY = 0;
 }
 
-void func_0205ff3c(Unk0205f778B *a) {
-    s32 k;
-    s32 f;
-    u32 t1;
-    u32 t2;
+void DrawMapWeatherWCircle(Unk0205f778B *circle) {
+    s32 level;
+    s32 color;
+    u32 texels;
+    u32 palette;
     s16 x;
     s16 y;
-    s16 c;
-    u32 n;
+    s16 texEdge;
+    u32 frame;
 
-    if (a->mUnk_1c == 0) {
-        if (a->mUnk_10 != 0) {
-            a->mUnk_10 = 0;
-            func_020b6468((Unk02007558 *) &a->mUnk_04);
+    if (circle->mUnk_1c == 0) {
+        if (circle->mLoaded != 0) {
+            circle->mLoaded = 0;
+            func_020b6468((Unk02007558 *) &circle->mWCircleDat);
         }
         return;
     }
-    n = a->mUnk_12;
-    if (n < 30) {
-        if (a->mUnk_10 == 0) {
-            a->mUnk_10 = 1;
-            func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/w_circle.dat", 6);
+    frame = circle->mFrames;
+    if (frame < 30) {
+        if (circle->mLoaded == 0) {
+            circle->mLoaded = 1;
+            LoadWipeTexture(&circle->mMap->mUnk_0374, &circle->mWCircleDat, "wipe/w_circle.dat", 6);
         }
-        k = 0x1000 - a->mUnk_12 * 0x88;
-        func_020601ec(a, 0x7fff);
-        t1 = func_020b63b8(&a->mUnk_04);
-        t2 = func_020b63a0(&a->mUnk_04);
+        level = 0x1000 - circle->mFrames * 0x88;
+        SetupWCircleDraw(circle, 0x7fff);
+        texels = func_020b63b8(&circle->mWCircleDat);
+        palette = func_020b63a0(&circle->mWCircleDat);
         reg_G3_POLYGON_ATTR = 0x021f0080;
-        reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x59200000;
-        reg_G3_TEXPLTT_BASE = t2 >> 4;
-        Unk0205ff3cA s = *(Unk0205ff3cA *) &a->mUnk_14;
-        x = (s.x - 0x80) << 13 >> 8;
-        y = -(s.y - 0x60) << 13 >> 8;
+        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x59200000;
+        reg_G3_TEXPLTT_BASE = palette >> 4;
+        CircleCenter center = *(CircleCenter *) &circle->mCenterX;
+        x = (center.x - 0x80) << 13 >> 8;
+        y = -(center.y - 0x60) << 13 >> 8;
         reg_G3_BEGIN_VTXS = 1;
-        c = k * 0x300 >> 8;
-        func_0205ff3c_inline(c, c);
-        func_0205ff3c_inline3(x - 0x2d00, x + 0x2d00, 0);
-        func_0205ff3c_inline(c, 0);
-        func_0205ff3c_inline2(x - 0x2d00, y);
-        func_0205ff3c_inline(0, 0);
-        func_0205ff3c_inline2(x, y);
-        func_0205ff3c_inline(0, c);
-        func_0205ff3c_inline2(x, y + 0x2d00);
-        func_0205ff3c_inline(c, 0);
-        func_0205ff3c_inline3(x - 0x2d00, y, 0);
-        func_0205ff3c_inline(c, c);
-        func_0205ff3c_inline2(x - 0x2d00, y - 0x2d00);
-        func_0205ff3c_inline(0, c);
-        func_0205ff3c_inline2(x, y - 0x2d00);
-        func_0205ff3c_inline(0, 0);
-        func_0205ff3c_inline2(x, y);
-        func_0205ff3c_inline(0, c);
-        func_0205ff3c_inline3(x, y + 0x2d00, 0);
-        func_0205ff3c_inline(0, 0);
-        func_0205ff3c_inline2(x, y);
-        func_0205ff3c_inline(c, 0);
-        func_0205ff3c_inline2(x + 0x2d00, y);
-        func_0205ff3c_inline(c, c);
-        func_0205ff3c_inline2(x + 0x2d00, y + 0x2d00);
-        func_0205ff3c_inline(0, 0);
-        func_0205ff3c_inline3(x, y, 0);
-        func_0205ff3c_inline(0, c);
-        func_0205ff3c_inline2(x, y - 0x2d00);
-        func_0205ff3c_inline(c, c);
-        func_0205ff3c_inline2(x + 0x2d00, y - 0x2d00);
-        func_0205ff3c_inline(c, 0);
-        func_0205ff3c_inline2(x + 0x2d00, y);
+        texEdge = level * 0x300 >> 8;
+        WriteCircleTexCoord(texEdge, texEdge);
+        WriteCircleVtx(x - 0x2d00, x + 0x2d00, 0);
+        WriteCircleTexCoord(texEdge, 0);
+        WriteCircleVtxXY(x - 0x2d00, y);
+        WriteCircleTexCoord(0, 0);
+        WriteCircleVtxXY(x, y);
+        WriteCircleTexCoord(0, texEdge);
+        WriteCircleVtxXY(x, y + 0x2d00);
+        WriteCircleTexCoord(texEdge, 0);
+        WriteCircleVtx(x - 0x2d00, y, 0);
+        WriteCircleTexCoord(texEdge, texEdge);
+        WriteCircleVtxXY(x - 0x2d00, y - 0x2d00);
+        WriteCircleTexCoord(0, texEdge);
+        WriteCircleVtxXY(x, y - 0x2d00);
+        WriteCircleTexCoord(0, 0);
+        WriteCircleVtxXY(x, y);
+        WriteCircleTexCoord(0, texEdge);
+        WriteCircleVtx(x, y + 0x2d00, 0);
+        WriteCircleTexCoord(0, 0);
+        WriteCircleVtxXY(x, y);
+        WriteCircleTexCoord(texEdge, 0);
+        WriteCircleVtxXY(x + 0x2d00, y);
+        WriteCircleTexCoord(texEdge, texEdge);
+        WriteCircleVtxXY(x + 0x2d00, y + 0x2d00);
+        WriteCircleTexCoord(0, 0);
+        WriteCircleVtx(x, y, 0);
+        WriteCircleTexCoord(0, texEdge);
+        WriteCircleVtxXY(x, y - 0x2d00);
+        WriteCircleTexCoord(texEdge, texEdge);
+        WriteCircleVtxXY(x + 0x2d00, y - 0x2d00);
+        WriteCircleTexCoord(texEdge, 0);
+        WriteCircleVtxXY(x + 0x2d00, y);
         reg_G3_END_VTXS = 0;
         return;
     }
-    if (n < 50) {
-        k = 31;
-        f = 0x7fff;
-    } else if (n < 80) {
-        k = (0x1000 - ((s32) ((n - 50) << 12) / 30)) * 31 >> 12;
-        f = 0x7fff;
-    } else if (n < 90) {
-        k = (s32) ((n - 80) << 12) / 10 * 8 >> 12;
-        f = 0;
-    } else if (n < 700) {
-        k = -(((s32) ((n - 90) << 12) / 0x262) * 8) >> 12;
-        k += 8;
-        f = 0;
+    if (frame < 50) {
+        level = 31;
+        color = 0x7fff;
+    } else if (frame < 80) {
+        level = (0x1000 - ((s32) ((frame - 50) << 12) / 30)) * 31 >> 12;
+        color = 0x7fff;
+    } else if (frame < 90) {
+        level = (s32) ((frame - 80) << 12) / 10 * 8 >> 12;
+        color = 0;
+    } else if (frame < 700) {
+        level = -(((s32) ((frame - 90) << 12) / 0x262) * 8) >> 12;
+        level += 8;
+        color = 0;
     }
-    if (k > 31) {
-        k = 31;
+    if (level > 31) {
+        level = 31;
     }
-    if (k > 0) {
-        func_020601ec(a, f);
-        reg_G3_POLYGON_ATTR = (k << 16) | 0x020000c0;
+    if (level > 0) {
+        SetupWCircleDraw(circle, color);
+        reg_G3_POLYGON_ATTR = (level << 16) | 0x020000c0;
         reg_G3_TEXIMAGE_PARAM = 0x20000000;
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_VTX_16 = 0x1000f000;
@@ -1671,88 +1682,88 @@ void func_0205ff3c(Unk0205f778B *a) {
     }
 }
 
-void func_0205ff30(Unk0205f778B *a) {
-    a->mUnk_1c = 1;
-    a->mUnk_12 = 0;
+void StartMapWeatherWCircle(Unk0205f778B *circle) {
+    circle->mUnk_1c = 1;
+    circle->mFrames = 0;
 }
 
-s32 func_0205ff18(Unk0205f778B *a) {
-    if (a->mUnk_1c != 0) {
-        if (a->mUnk_12 >= 30 && a->mUnk_12 <= 50) {
+s32 func_0205ff18(Unk0205f778B *circle) {
+    if (circle->mUnk_1c != 0) {
+        if (circle->mFrames >= 30 && circle->mFrames <= 50) {
             return 1;
         }
     }
     return 0;
 }
 
-Unk0205f778D *func_0205fef8(Unk0205f778D *a, Map *b) {
-    a->mUnk_00 = b;
-    func_020b6494(&a->mUnk_04);
-    a->mUnk_10 = 0;
-    a->mUnk_11 = 0;
-    a->mUnk_14 = 0x40000;
-    a->mUnk_18 = 0;
-    return a;
+Unk0205f778D *InitMapWeatherKiriZentai(Unk0205f778D *kiri, Map *map) {
+    kiri->mMap = map;
+    func_020b6494(&kiri->mKiriZentaiDat);
+    kiri->mVisible = 0;
+    kiri->mLoaded = 0;
+    kiri->mCornerTexOffset = 0x40000;
+    kiri->mZoomTimer = 0;
+    return kiri;
 }
 
-Unk0205f778D *func_0205fee8(Unk0205f778D *a) {
-    func_020b6480((Unk02007558 *) &a->mUnk_04);
-    return a;
+Unk0205f778D *ReleaseMapWeatherKiriZentai(Unk0205f778D *kiri) {
+    func_020b6480((Unk02007558 *) &kiri->mKiriZentaiDat);
+    return kiri;
 }
 
-void func_0205fed4(Unk0205f778D *a) {
-    if (a->mUnk_10 != 0) {
-        if (a->mUnk_18 > 0) {
-            a->mUnk_18 = a->mUnk_18 - 1;
+void UpdateMapWeatherKiriZentai(Unk0205f778D *kiri) {
+    if (kiri->mVisible != 0) {
+        if (kiri->mZoomTimer > 0) {
+            kiri->mZoomTimer = kiri->mZoomTimer - 1;
         }
     }
 }
 
-void func_0205fe94(Unk0205f778D *a) {
-    s32 t;
-    s32 d;
+void AnimateMapWeatherKiriZentai(Unk0205f778D *kiri) {
+    s32 goal;
+    s32 delta;
 
-    if (a->mUnk_10 != 0) {
-        if (a->mUnk_18 > 0) {
-            t = -0x100000;
+    if (kiri->mVisible != 0) {
+        if (kiri->mZoomTimer > 0) {
+            goal = -0x100000;
         } else {
-            t = 0x40000;
+            goal = 0x40000;
         }
-        d = t - a->mUnk_14;
-        if (d > 0x4000) {
-            a->mUnk_14 = a->mUnk_14 + 0x4000;
+        delta = goal - kiri->mCornerTexOffset;
+        if (delta > 0x4000) {
+            kiri->mCornerTexOffset = kiri->mCornerTexOffset + 0x4000;
             return;
         }
-        if (d < 0x4000) {
-            a->mUnk_14 = a->mUnk_14 - 0x4000;
+        if (delta < 0x4000) {
+            kiri->mCornerTexOffset = kiri->mCornerTexOffset - 0x4000;
             return;
         }
-        a->mUnk_14 = t;
+        kiri->mCornerTexOffset = goal;
     }
 }
 
-void func_0205fc04(Unk0205f778D *a) {
-    u8 *g;
-    u32 t1;
-    u32 t2;
-    s32 k;
+void DrawMapWeatherKiriZentai(Unk0205f778D *kiri) {
+    u8 *camera;
+    u32 texels;
+    u32 palette;
+    s32 cornerTex;
     s32 x;
     s32 z;
-    s16 c;
+    s16 texEdge;
 
-    if (a->mUnk_10 == 0) {
+    if (kiri->mVisible == 0) {
         return;
     }
-    if (a->mUnk_11 == 0) {
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/kiri_zentai.dat", 6);
-        a->mUnk_11 = 1;
+    if (kiri->mLoaded == 0) {
+        LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiriZentaiDat, "wipe/kiri_zentai.dat", 6);
+        kiri->mLoaded = 1;
     }
-    g = data_020f44bc->mUnk_6f18;
-    if (g == 0) {
+    camera = data_020f44bc->mUnk_6f18;
+    if (camera == 0) {
         return;
     }
-    Vec3 v = func_02053e88(g);
-    Vec3 w = func_02053dd0(g, (Unk02003260C *) a->mUnk_00);
+    Vec3 focus = func_02053e88(camera);
+    Vec3 view = func_02053dd0(camera, (Unk02003260C *) kiri->mMap);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = 0;
     reg_G3_MTX_MODE = 0;
@@ -1761,139 +1772,139 @@ void func_0205fc04(Unk0205f778D *a) {
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_IDENTITY = 0;
-    t1 = func_020b63b8(&a->mUnk_04);
-    t2 = func_020b63a0(&a->mUnk_04);
+    texels = func_020b63b8(&kiri->mKiriZentaiDat);
+    palette = func_020b63a0(&kiri->mKiriZentaiDat);
     reg_G3_POLYGON_ATTR = 0x011e00c0;
-    reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x5a400000;
-    reg_G3_TEXPLTT_BASE = t2 >> 4;
-    k = a->mUnk_14 + 0x80000;
-    x = -((w.x - v.x) >> 9) << 5;
-    z = ((w.z - v.z) >> 9) << 5;
+    reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a400000;
+    reg_G3_TEXPLTT_BASE = palette >> 4;
+    cornerTex = kiri->mCornerTexOffset + 0x80000;
+    x = -((view.x - focus.x) >> 9) << 5;
+    z = ((view.z - focus.z) >> 9) << 5;
     reg_G3_BEGIN_VTXS = 1;
-    c = -k >> 8;
-    func_0205fc04_inline(c, c);
-    func_0205fc04_inline3(x - 0x2000, z + 0x2000, 0);
-    func_0205fc04_inline(0x800, c);
-    func_0205fc04_inline2(x, z + 0x2000);
-    func_0205fc04_inline(0x800, 0x800);
-    func_0205fc04_inline2(x, z);
-    func_0205fc04_inline(c, 0x800);
-    func_0205fc04_inline2(x - 0x2000, z);
-    func_0205fc04_inline(0x800, c);
-    func_0205fc04_inline3(x, z + 0x2000, 0);
-    func_0205fc04_inline(c, c);
-    func_0205fc04_inline2(x + 0x2000, z + 0x2000);
-    func_0205fc04_inline(c, 0x800);
-    func_0205fc04_inline2(x + 0x2000, z);
-    func_0205fc04_inline(0x800, 0x800);
-    func_0205fc04_inline2(x, z);
-    func_0205fc04_inline(c, 0x800);
-    func_0205fc04_inline3(x - 0x2000, z, 0);
-    func_0205fc04_inline(0x800, 0x800);
-    func_0205fc04_inline2(x, z);
-    func_0205fc04_inline(0x800, c);
-    func_0205fc04_inline2(x, z - 0x2000);
-    func_0205fc04_inline(c, c);
-    func_0205fc04_inline2(x - 0x2000, z - 0x2000);
-    func_0205fc04_inline(0x800, 0x800);
-    func_0205fc04_inline3(x, z, 0);
-    func_0205fc04_inline(c, 0x800);
-    func_0205fc04_inline2(x + 0x2000, z);
-    func_0205fc04_inline(c, c);
-    func_0205fc04_inline2(x + 0x2000, z - 0x2000);
-    func_0205fc04_inline(0x800, c);
-    func_0205fc04_inline2(x, z - 0x2000);
+    texEdge = -cornerTex >> 8;
+    WriteZentaiTexCoord(texEdge, texEdge);
+    WriteZentaiVtx(x - 0x2000, z + 0x2000, 0);
+    WriteZentaiTexCoord(0x800, texEdge);
+    WriteZentaiVtxXY(x, z + 0x2000);
+    WriteZentaiTexCoord(0x800, 0x800);
+    WriteZentaiVtxXY(x, z);
+    WriteZentaiTexCoord(texEdge, 0x800);
+    WriteZentaiVtxXY(x - 0x2000, z);
+    WriteZentaiTexCoord(0x800, texEdge);
+    WriteZentaiVtx(x, z + 0x2000, 0);
+    WriteZentaiTexCoord(texEdge, texEdge);
+    WriteZentaiVtxXY(x + 0x2000, z + 0x2000);
+    WriteZentaiTexCoord(texEdge, 0x800);
+    WriteZentaiVtxXY(x + 0x2000, z);
+    WriteZentaiTexCoord(0x800, 0x800);
+    WriteZentaiVtxXY(x, z);
+    WriteZentaiTexCoord(texEdge, 0x800);
+    WriteZentaiVtx(x - 0x2000, z, 0);
+    WriteZentaiTexCoord(0x800, 0x800);
+    WriteZentaiVtxXY(x, z);
+    WriteZentaiTexCoord(0x800, texEdge);
+    WriteZentaiVtxXY(x, z - 0x2000);
+    WriteZentaiTexCoord(texEdge, texEdge);
+    WriteZentaiVtxXY(x - 0x2000, z - 0x2000);
+    WriteZentaiTexCoord(0x800, 0x800);
+    WriteZentaiVtx(x, z, 0);
+    WriteZentaiTexCoord(texEdge, 0x800);
+    WriteZentaiVtxXY(x + 0x2000, z);
+    WriteZentaiTexCoord(texEdge, texEdge);
+    WriteZentaiVtxXY(x + 0x2000, z - 0x2000);
+    WriteZentaiTexCoord(0x800, texEdge);
+    WriteZentaiVtxXY(x, z - 0x2000);
     reg_G3_END_VTXS = 0;
 }
 
-inline Unk0205f808A::Unk0205f808A(Map *a)
+inline Unk0205f808A::Unk0205f808A(Map *map)
     : mUnk_0040(0), mUnk_0041(0), mUnk_0042(0), mUnk_0043(0), mUnk_0044(0), mUnk_0045(0), mUnk_0046(0), mUnk_0047(0),
-      mUnk_004c(a) {
-    func_02061f08(&mUnk_0050, a);
-    func_020616e4(&mUnk_007c, a);
-    func_02061b9c(&mUnk_00a8, a, 0x7fff, -1, -1);
-    func_02061700(&mUnk_00e0, a);
-    func_0206137c(&mUnk_0118, a);
-    func_02060a94(&mUnk_014c, a);
-    func_020605b8(&mUnk_0208, a);
+      mUnk_004c(map) {
+    InitMapWeatherKomorebi(&mUnk_0050, map);
+    InitMapWeatherKiri3(&mUnk_007c, map);
+    InitMapWeatherKiriWhite(&mUnk_00a8, map, 0x7fff, -1, -1);
+    InitMapWeatherKiriBlack(&mUnk_00e0, map);
+    InitMapWeatherPulseKiri(&mUnk_0118, map);
+    InitMapWeatherKaze(&mUnk_014c, map);
+    InitMapWeatherSandstorm(&mUnk_0208, map);
 }
 
 inline Unk0205f808A::~Unk0205f808A() {
-    func_020605a8(&mUnk_0208);
-    func_02060a7c(&mUnk_014c);
-    func_0206136c(&mUnk_0118);
-    func_02061b74(&mUnk_00e0);
-    func_02061b88(&mUnk_00a8);
-    func_020616d4(&mUnk_007c);
-    func_02061ef0(&mUnk_0050);
+    ReleaseMapWeatherSandstorm(&mUnk_0208);
+    ReleaseMapWeatherKaze(&mUnk_014c);
+    ReleaseMapWeatherPulseKiri(&mUnk_0118);
+    ReleaseMapWeatherKiri(&mUnk_00e0);
+    ReleaseMapWeatherKiriWhite(&mUnk_00a8);
+    ReleaseMapWeatherKiri3(&mUnk_007c);
+    ReleaseMapWeatherKomorebi(&mUnk_0050);
 }
 
-void func_0205fbfc(Unk0205f778D *a) {
-    a->mUnk_10 = 1;
+void func_0205fbfc(Unk0205f778D *kiri) {
+    kiri->mVisible = 1;
 }
 
-void func_0205fbf4(Unk0205f778D *a) {
-    a->mUnk_10 = 0;
+void func_0205fbf4(Unk0205f778D *kiri) {
+    kiri->mVisible = 0;
 }
 
-void func_0205fbe8(Unk0205f778D *a) {
-    a->mUnk_18 = 0x708;
+void func_0205fbe8(Unk0205f778D *kiri) {
+    kiri->mZoomTimer = 0x708;
 }
 
-Unk0205f778C *func_0205fbc4(Unk0205f778C *a, Map *b) {
-    a->mUnk_00 = b;
-    func_020b6494(&a->mUnk_04);
-    a->mUnk_10 = 7;
-    a->mUnk_14 = 7;
-    a->mUnk_19 = 0;
-    a->mUnk_18 = 0;
-    a->mUnk_1a = 0;
-    a->mUnk_1c = 0;
-    a->mUnk_1e = 0;
-    return a;
+Unk0205f778C *InitMapWeatherNoise(Unk0205f778C *noise, Map *map) {
+    noise->mMap = map;
+    func_020b6494(&noise->mNoiseDat);
+    noise->mRandomSeed = 7;
+    noise->mRandomState = 7;
+    noise->mVisible = 0;
+    noise->mLoaded = 0;
+    noise->mTexOffsetX = 0;
+    noise->mTexOffsetY = 0;
+    noise->mJitterTimer = 0;
+    return noise;
 }
 
-Unk0205f778C *func_0205fbb4(Unk0205f778C *a) {
-    func_020b6480((Unk02007558 *) &a->mUnk_04);
-    return a;
+Unk0205f778C *ReleaseMapWeatherNoise(Unk0205f778C *noise) {
+    func_020b6480((Unk02007558 *) &noise->mNoiseDat);
+    return noise;
 }
 
-void func_0205fb94(Unk0205f778C *a) {
-    if (a->mUnk_19 != 0) {
-        if (a->mUnk_20 != 0) {
-            a->mUnk_20--;
+void UpdateMapWeatherNoise(Unk0205f778C *noise) {
+    if (noise->mVisible != 0) {
+        if (noise->mStopTimer != 0) {
+            noise->mStopTimer--;
         } else {
-            func_0205f9e0(a);
+            StopMapWeatherNoise(noise);
         }
     }
 }
 
-void func_0205fb54(Unk0205f778C *a) {
-    if (a->mUnk_19 != 0) {
-        if (a->mUnk_1e != 0) {
-            a->mUnk_1e--;
+void AnimateMapWeatherNoise(Unk0205f778C *noise) {
+    if (noise->mVisible != 0) {
+        if (noise->mJitterTimer != 0) {
+            noise->mJitterTimer--;
             return;
         }
-        a->mUnk_1e = func_020b2bd4((Unk020b2bfc *) &a->mUnk_10, 4) + 1;
-        a->mUnk_1a = func_020b2bd4((Unk020b2bfc *) &a->mUnk_10, 16);
-        a->mUnk_1c = func_020b2bd4((Unk020b2bfc *) &a->mUnk_10, 16);
+        noise->mJitterTimer = func_020b2bd4((Unk020b2bfc *) &noise->mRandomSeed, 4) + 1;
+        noise->mTexOffsetX = func_020b2bd4((Unk020b2bfc *) &noise->mRandomSeed, 16);
+        noise->mTexOffsetY = func_020b2bd4((Unk020b2bfc *) &noise->mRandomSeed, 16);
     }
 }
 
-void func_0205f9e8(Unk0205f778C *a) {
-    u32 t1;
-    u32 t2;
+void DrawMapWeatherNoise(Unk0205f778C *layer) {
+    u32 texels;
+    u32 palette;
     s32 x;
     s32 y;
-    u32 p;
-    u32 q;
-    u32 r;
-    u32 u;
+    u32 texLeft;
+    u32 topBits;
+    u32 texRight;
+    u32 bottomBits;
 
-    if (a->mUnk_19 != 0) {
-        if (a->mUnk_18 == 0) {
-            func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/noise.dat", 6);
-            a->mUnk_18 = 1;
+    if (layer->mVisible != 0) {
+        if (layer->mLoaded == 0) {
+            LoadWipeTexture(&layer->mMap->mUnk_0374, &layer->mNoiseDat, "wipe/noise.dat", 6);
+            layer->mLoaded = 1;
         }
         reg_G3_VIEWPORT = 0xbfff0000;
         reg_G3_COLOR = 0x7fff;
@@ -1903,40 +1914,40 @@ void func_0205f9e8(Unk0205f778C *a) {
         reg_G3_MTX_PUSH = 0;
         reg_G3_MTX_MODE = 2;
         reg_G3_MTX_IDENTITY = 0;
-        t1 = func_020b63b8(&a->mUnk_04);
-        t2 = func_020b63a0(&a->mUnk_04);
+        texels = func_020b63b8(&layer->mNoiseDat);
+        palette = func_020b63a0(&layer->mNoiseDat);
         reg_G3_POLYGON_ATTR = 0x011e00c0;
-        reg_G3_TEXIMAGE_PARAM = (t1 >> 3) | 0x59230000;
-        reg_G3_TEXPLTT_BASE = t2 >> 4;
+        reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x59230000;
+        reg_G3_TEXPLTT_BASE = palette >> 4;
         reg_G3_BEGIN_VTXS = 1;
-        x = a->mUnk_1a;
-        y = a->mUnk_1c;
-        q = (u16) (y << 20 >> 16) << 16;
-        p = (u16) (x << 20 >> 16);
-        reg_G3_TEXCOORD = p | q;
+        x = layer->mTexOffsetX;
+        y = layer->mTexOffsetY;
+        topBits = (u16) (y << 20 >> 16) << 16;
+        texLeft = (u16) (x << 20 >> 16);
+        reg_G3_TEXCOORD = texLeft | topBits;
         reg_G3_VTX_16 = 0x1000f000;
         reg_G3_VTX_16 = 0;
-        r = (u16) ((x + 0x100) << 20 >> 16);
-        reg_G3_TEXCOORD = r | q;
+        texRight = (u16) ((x + 0x100) << 20 >> 16);
+        reg_G3_TEXCOORD = texRight | topBits;
         reg_G3_VTX_XY = 0x10001000;
-        u = (u16) ((y + 0x100) << 20 >> 16) << 16;
-        reg_G3_TEXCOORD = r | u;
+        bottomBits = (u16) ((y + 0x100) << 20 >> 16) << 16;
+        reg_G3_TEXCOORD = texRight | bottomBits;
         reg_G3_VTX_XY = 0xf0001000;
-        reg_G3_TEXCOORD = p | u;
+        reg_G3_TEXCOORD = texLeft | bottomBits;
         reg_G3_VTX_XY = 0xf000f000;
         reg_G3_END_VTXS = 0;
     }
 }
 
-void func_0205f9e0(Unk0205f778C *a) {
-    a->mUnk_19 = 0;
+void StopMapWeatherNoise(Unk0205f778C *noise) {
+    noise->mVisible = 0;
 }
 
 Unk020519ccC::Unk020519ccC(Map *a)
     : Unk0205f808A(a), mUnk_0244(a, 0x7fff), mUnk_02a4(a, 0x14a5), mUnk_0304(a, 0x7c1f), mUnk_0364(a, 0x5294) {
-    func_020602a0(&mUnk_03c4, a);
-    func_0205fbc4(&mUnk_03e4, a);
-    func_0205fef8(&mUnk_0408, a);
+    InitMapWeatherWCircle(&mUnk_03c4, a);
+    InitMapWeatherNoise(&mUnk_03e4, a);
+    InitMapWeatherKiriZentai(&mUnk_0408, a);
     mUnk_0000 = 0;
 }
 
@@ -1947,65 +1958,65 @@ Unk020519ccC::~Unk020519ccC() {
         func_020b20b0(mUnk_0004[i].mUnk_04);
     }
     mUnk_0000 = 0;
-    func_0205fee8(&mUnk_0408);
-    func_0205fbb4(&mUnk_03e4);
-    func_02060290(&mUnk_03c4);
+    ReleaseMapWeatherKiriZentai(&mUnk_0408);
+    ReleaseMapWeatherNoise(&mUnk_03e4);
+    ReleaseMapWeatherWCircle(&mUnk_03c4);
 }
 
-static inline void func_0205fc04_inline(s16 s, s16 t) {
-    reg_G3_TEXCOORD = (u16) s | (u16) t << 16;
+static inline void WriteZentaiTexCoord(s16 coordS, s16 coordT) {
+    reg_G3_TEXCOORD = (u16) coordS | (u16) coordT << 16;
 }
-static inline void func_0205fc04_inline2(s16 x, s16 y) {
+static inline void WriteZentaiVtxXY(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | (u16) y << 16;
 }
-static inline void func_0205fc04_inline3(s16 x, s16 y, s16 z) {
+static inline void WriteZentaiVtx(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | (u16) y << 16;
     reg_G3_VTX_16 = z;
 }
-void func_0205f804(Unk0205f738 *a, s32 b) {
-    a->mUnk_50.mUnk_14 = b;
+void func_0205f804(Unk0205f738 *view, s32 level) {
+    view->mKomorebi.mLevel = level;
 }
 
-void func_0205f7fc(Unk0205f738 *a, s32 b, s32 c) {
-    a->mUnk_50.mUnk_18 = b;
-    a->mUnk_50.mUnk_1c = c;
+void func_0205f7fc(Unk0205f738 *view, s32 offsetX, s32 offsetY) {
+    view->mKomorebi.mOffsetX = offsetX;
+    view->mKomorebi.mOffsetY = offsetY;
 }
 
-void func_0205f7e0(Unk0205f738 *a, s32 b) {
-    a->mUnk_43 = b;
-    if (b != 0) {
-        a->mUnk_a8.mUnk_1d = 1;
+void func_0205f7e0(Unk0205f738 *view, s32 shown) {
+    view->mKiriWhiteOn = shown;
+    if (shown != 0) {
+        view->mKiriWhite.mVisible = 1;
     } else {
-        a->mUnk_a8.mUnk_1d = 0;
+        view->mKiriWhite.mVisible = 0;
     }
 }
 
-void func_0205f7d8(Unk0205f738 *a, s32 b) {
-    a->mUnk_a8.mUnk_28 = b;
+void func_0205f7d8(Unk0205f738 *view, s32 level) {
+    view->mKiriWhite.mLevel = level;
 }
 
-void func_0205f7bc(Unk0205f738 *a, s32 b) {
-    a->mUnk_44 = b;
-    if (b != 0) {
-        a->mUnk_e0.mUnk_1d = 1;
+void func_0205f7bc(Unk0205f738 *view, s32 shown) {
+    view->mKiriBlackOn = shown;
+    if (shown != 0) {
+        view->mKiriBlack.mVisible = 1;
     } else {
-        a->mUnk_e0.mUnk_1d = 0;
+        view->mKiriBlack.mVisible = 0;
     }
 }
 
-void func_0205f7b0(Unk0205f738 *a, s32 b) {
-    a->mUnk_e0.mUnk_28 = b;
+void func_0205f7b0(Unk0205f738 *view, s32 level) {
+    view->mKiriBlack.mLevel = level;
 }
 
-void func_0205f778(Unk0205f738 *a, s32 b, s32 c) {
-    if (c == -1) {
-        c = 0x78;
+void SetMapWeatherKiri3(Unk0205f738 *view, s32 shown, s32 frames) {
+    if (frames == -1) {
+        frames = MAP_WEATHER_DEFAULT_FADE_FRAMES;
     }
-    if (b != 0) {
-        a->mUnk_42 = 1;
-        func_020616b0(&a->mUnk_7c, c);
+    if (shown != 0) {
+        view->mKiri3On = 1;
+        FadeInMapWeatherKiri3(&view->mKiri3, frames);
     } else {
-        a->mUnk_42 = 0;
-        func_02061694(&a->mUnk_7c, c);
+        view->mKiri3On = 0;
+        FadeOutMapWeatherKiri3(&view->mKiri3, frames);
     }
 }

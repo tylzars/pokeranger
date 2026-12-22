@@ -416,14 +416,14 @@ s32 func_020a1188(UnkStruct_020a2fb4 *p) {
 s32 func_020a1134(UnkStruct_020a2fb4 *p) {
     s32 a = p->mUnk_34[p->mUnk_28--];
     UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02017b74(&data_020f18ac->mUnk_60dc[p->mUnk_160], 0);
-    func_0205f778(&o->mUnk_2f8->mUnk_374, 1, a);
+    SetMapWeatherKiri3(&o->mUnk_2f8->mUnk_374, 1, a);
     return 3;
 }
 
 s32 func_020a10e0(UnkStruct_020a2fb4 *p) {
     s32 a = p->mUnk_34[p->mUnk_28--];
     UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02017b74(&data_020f18ac->mUnk_60dc[p->mUnk_160], 0);
-    func_0205f778(&o->mUnk_2f8->mUnk_374, 0, a);
+    SetMapWeatherKiri3(&o->mUnk_2f8->mUnk_374, 0, a);
     return 3;
 }
 

@@ -2,9 +2,14 @@
 
 #include "types.h"
 #include "main/code_020b62ac.h"
+// Fade state of the kaze and sandstorm layers.
+#define MAP_WEATHER_FADE_OFF 0
+#define MAP_WEATHER_FADE_IN 1
+#define MAP_WEATHER_FADE_ON 2
+#define MAP_WEATHER_FADE_OUT 3
 #include "main/code_0200298c.h"
 
-struct Unk0205ed84H;
+struct ScrollPathSet;
 class Unk020519ccC;
 class Map;
 
@@ -14,103 +19,103 @@ struct Unk0205f2c4J {
 };
 
 struct Unk0205f2c4B {
-    /* 00 */ Map *mUnk_00;
-    /* 04 */ Unk020b63a0 mUnk_04;
-    /* 10 */ u8 mUnk_10;
+    /* 00 */ Map *mMap;
+    /* 04 */ Unk020b63a0 mKomorebiDat;
+    /* 10 */ u8 mLoaded;
     /* 11 */ u8 pad_11[0x3];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ Unk0200298c *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 14 */ s32 mLevel;
+    /* 18 */ s32 mOffsetX;
+    /* 1c */ s32 mOffsetY;
+    /* 20 */ Unk0200298c *mBeamStates;
+    /* 24 */ s32 mRandomSeed;
+    /* 28 */ s32 mRandomState;
 };
 
 struct Unk0205f2c4C {
-    /* 00 */ Map *mUnk_00;
-    /* 04 */ Unk020b63a0 mUnk_04;
-    /* 10 */ u8 mUnk_10;
+    /* 00 */ Map *mMap;
+    /* 04 */ Unk020b63a0 mKiri3Dat;
+    /* 10 */ u8 mLoaded;
     /* 11 */ u8 mUnk_11;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 14 */ s32 mFadeLevel;
+    /* 18 */ u16 mFadeFrames;
+    /* 1a */ u16 mFadeFrameCount;
+    /* 1c */ s32 mFadeStartLevel;
+    /* 20 */ s32 mFadeTargetLevel;
+    /* 24 */ s32 mTexOffsetX;
+    /* 28 */ s32 mTexOffsetY;
 };
 
 struct Unk0205f2c4D {
-    /* 00 */ Map *mUnk_00;
-    /* 04 */ Unk020b63a0 mUnk_04;
-    /* 10 */ Unk020b63a0 mUnk_10;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
+    /* 00 */ Map *mMap;
+    /* 04 */ Unk020b63a0 mKiri3Dat;
+    /* 10 */ Unk020b63a0 mKiriZentaiDat;
+    /* 1c */ u8 mLoaded;
+    /* 1d */ u8 mVisible;
     /* 1e */ u8 pad_1e[0x2];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u16 mUnk_34;
+    /* 20 */ s32 mKiri3Alpha;
+    /* 24 */ s32 mKiriZentaiAlpha;
+    /* 28 */ s32 mLevel;
+    /* 2c */ s32 mTexOffsetX;
+    /* 30 */ s32 mTexOffsetY;
+    /* 34 */ u16 mColor;
     /* 36 */ u8 pad_36[0x2];
 };
 
 struct Unk0205f2c4E : public Unk0205f2c4D {};
 
-struct Unk0205f2c4I {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct WindStreak {
+    /* 00 */ s16 mX;
+    /* 02 */ s16 mY;
+    /* 04 */ s32 mTravel;
+    /* 08 */ s32 mTravelPerFrame;
 };
 
 struct Unk0205f2c4F {
-    /* 00 */ Map *mUnk_00;
-    /* 04 */ u8 mUnk_04;
+    /* 00 */ Map *mMap;
+    /* 04 */ u8 mLoaded;
     /* 05 */ u8 pad_05[0x3];
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mState;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20;
+    /* 18 */ s32 mBackScroll;
+    /* 1c */ u16 mFadeFrames;
+    /* 1e */ u16 mFadeFrameCount;
+    /* 20 */ u16 mStrength;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ Unk0205f2c4I mUnk_2c[10];
-    /* a4 */ Unk020b63a0 mUnk_a4;
-    /* b0 */ Unk020b63a0 mUnk_b0;
+    /* 24 */ s32 mRandomSeed;
+    /* 28 */ s32 mRandomState;
+    /* 2c */ WindStreak mStreaks[10];
+    /* a4 */ Unk020b63a0 mKaze4Dat;
+    /* b0 */ Unk020b63a0 mKazeBgDat;
 };
 
 struct Unk0205f2c4G {
-    /* 00 */ Map *mUnk_00;
-    /* 04 */ u8 mUnk_04;
+    /* 00 */ Map *mMap;
+    /* 04 */ u8 mLoaded;
     /* 05 */ u8 pad_05[0x3];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u16 mUnk_24;
+    /* 08 */ s32 mState;
+    /* 0c */ s32 mScrollScale;
+    /* 10 */ s32 mAngle;
+    /* 14 */ s32 mSin;
+    /* 18 */ s32 mCos;
+    /* 1c */ s32 mScroll;
+    /* 20 */ u16 mFadeFrames;
+    /* 22 */ u16 mFadeFrameCount;
+    /* 24 */ u16 mStrength;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ Unk020b63a0 mUnk_30;
+    /* 28 */ s32 mRandomSeed;
+    /* 2c */ s32 mRandomState;
+    /* 30 */ Unk020b63a0 mSandstormDat;
 };
 
 struct Unk0205f778B;
 struct Unk0205f778C;
 struct Unk0205f778D;
 
-Unk0205ed84H *func_0205f2c4();
-void func_0205f2cc(Unk020519ccC *a);
-void func_0205f37c(Unk020519ccC *a);
-void func_0205f42c(Unk020519ccC *a);
-void func_0205f4e0(Unk020519ccC *a, Unk0205f2c4J *b);
+ScrollPathSet *GetScrollPathSet();
+void func_0205f2cc(Unk020519ccC *set);
+void func_0205f37c(Unk020519ccC *set);
+void func_0205f42c(Unk020519ccC *set);
+void func_0205f4e0(Unk020519ccC *set, Unk0205f2c4J *point);

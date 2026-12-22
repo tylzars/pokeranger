@@ -8,196 +8,197 @@
 
 #pragma thumb off
 
-void func_0205f26c(Unk0205ed84B *a, s32 b, s32 c, s32 d, s32 e) {
+// Scrolling along spline paths: each node is a point list, and a point's speed sets how fast its piece is crossed.
+void RebaseScrollPathPoints(ScrollPathPoint *points, s32 oldX, s32 oldY, s32 newX, s32 newY) {
     s32 i;
 
-    if (a == 0) {
+    if (points == 0) {
         return;
     }
-    for (i = 0; a[i].mUnk_00 != 0; i++) {
-        a[i].mUnk_04 = d + a[i].mUnk_04 - b;
-        a[i].mUnk_08 = e + a[i].mUnk_08 - c;
+    for (i = 0; points[i].mUnk_00 != 0; i++) {
+        points[i].mUnk_04 = newX + points[i].mUnk_04 - oldX;
+        points[i].mUnk_08 = newY + points[i].mUnk_08 - oldY;
     }
 }
 
-void func_0205f1f0(Unk0205ed84C *a, s32 b, s32 c, s32 d, s32 e) {
-    if (a == 0) {
+void RebaseScrollPathNode(ScrollPathNode *node, s32 oldX, s32 oldY, s32 newX, s32 newY) {
+    if (node == 0) {
         return;
     }
-    func_0205f26c(a->mUnk_00, b, c, d, e);
-    if (a->mUnk_04 != 0) {
-        func_0205f1f0(a->mUnk_04, b, c, d, e);
+    RebaseScrollPathPoints(node->mUnk_00, oldX, oldY, newX, newY);
+    if (node->mSibling != 0) {
+        RebaseScrollPathNode(node->mSibling, oldX, oldY, newX, newY);
     }
-    if (a->mUnk_08 != 0) {
-        func_0205f1f0(a->mUnk_08, b, c, d, e);
+    if (node->mNext != 0) {
+        RebaseScrollPathNode(node->mNext, oldX, oldY, newX, newY);
     }
 }
 
-void func_0205f170(Unk0205ed84H *a, Map *b) {
+void RebaseScrollPaths(ScrollPathSet *paths, Map *map) {
     s32 i;
-    Unk0205ed84C **l;
-    s32 z;
+    ScrollPathNode **roots;
+    s32 originY;
 
-    if (a->mUnk_04 == b) {
+    if (paths->mMap == map) {
         return;
     }
-    l = a->mUnk_00;
-    Vec3 v = b->mUnk_19ec;
-    z = v.y;
-    for (i = 0; l[i] != 0; i++) {
-        func_0205f1f0(l[i], a->mUnk_08, a->mUnk_0c, v.x, z);
+    roots = paths->mUnk_00;
+    Vec3 origin = map->mUnk_19ec;
+    originY = origin.y;
+    for (i = 0; roots[i] != 0; i++) {
+        RebaseScrollPathNode(roots[i], paths->mOriginX, paths->mOriginY, origin.x, originY);
     }
-    a->mUnk_04 = b;
-    a->mUnk_08 = v.x;
-    a->mUnk_0c = z;
+    paths->mMap = map;
+    paths->mOriginX = origin.x;
+    paths->mOriginY = originY;
 }
 
-void func_0205f118(Unk0205ed84G *a, s32 b, Unk0205ed84B *c) {
+void CopyScrollPathPoints(ScrollPathPointsHolder *points, s32 first, ScrollPathPoint *control) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        c[i].mUnk_00 = (a->mUnk_00 + b)[i].mUnk_04;
-        c[i].mUnk_04 = (a->mUnk_00 + b)[i].mUnk_08;
-        c[i].mUnk_08 = 0;
+        control[i].mUnk_00 = (points->mUnk_00 + first)[i].mUnk_04;
+        control[i].mUnk_04 = (points->mUnk_00 + first)[i].mUnk_08;
+        control[i].mUnk_08 = 0;
     }
 }
 
-void func_0205f058(Unk0205ed84G *a, s32 b, s32 c, Vec3 *d) {
-    Unk0205ed84B v1[4];
-    Unk0205ed84B *r = a->mUnk_00 + b;
+void EvaluateScrollPathCurve(ScrollPathPointsHolder *points, s32 index, s32 fraction, Vec3 *position) {
+    ScrollPathPoint control[4];
+    ScrollPathPoint *current = points->mUnk_00 + index;
 
-    if (r[1].mUnk_00 == 0) {
-        func_0205f118(a, b - 3, v1);
-        EvaluateBSplineBeforeLast(d, v1, c);
-    } else if (r[2].mUnk_00 == 0) {
-        func_0205f118(a, b - 2, v1);
-        EvaluateBSplineLast(d, v1, c);
-    } else if (r[3].mUnk_00 == 0) {
-        func_0205f118(a, b - 1, v1);
-        EvaluateBSpline(d, v1, c);
+    if (current[1].mUnk_00 == 0) {
+        CopyScrollPathPoints(points, index - 3, control);
+        EvaluateBSplineBeforeLast(position, control, fraction);
+    } else if (current[2].mUnk_00 == 0) {
+        CopyScrollPathPoints(points, index - 2, control);
+        EvaluateBSplineLast(position, control, fraction);
+    } else if (current[3].mUnk_00 == 0) {
+        CopyScrollPathPoints(points, index - 1, control);
+        EvaluateBSpline(position, control, fraction);
     } else {
-        func_0205f118(a, b, v1);
-        EvaluateBSpline(d, v1, c);
+        CopyScrollPathPoints(points, index, control);
+        EvaluateBSpline(position, control, fraction);
     }
 }
 
-Unk0205ed84 *func_0205efb0(Unk0205ed84 *a, Map *b) {
-    a->mUnk_08 = 0;
-    a->mUnk_0c = b;
-    a->mUnk_10 = 0;
-    a->mUnk_14 = 0;
-    a->mUnk_18 = 0;
-    a->mUnk_1c = 0;
-    a->mUnk_20 = 0;
-    a->mUnk_24 = 0;
-    a->mUnk_28 = 0;
-    a->mUnk_2c = 0;
-    a->mUnk_30 = 0;
-    a->mUnk_34 = 0;
-    a->mUnk_00 = func_0205f2c4();
-    if (a->mUnk_00 != 0) {
-        func_0205f170(a->mUnk_00, a->mUnk_0c);
-        a->mUnk_10 = 0;
-        a->mUnk_04 = a->mUnk_00->mUnk_00[a->mUnk_10];
-        a->mUnk_08 = a->mUnk_04->mUnk_00;
-        a->mUnk_2c = 0;
-        a->mUnk_38.x = a->mUnk_08->mUnk_04;
-        a->mUnk_38.y = a->mUnk_08->mUnk_08;
-        a->mUnk_38.z = 0;
+Unk0205ed84 *func_0205efb0(Unk0205ed84 *path, Map *map) {
+    path->mUnk_08 = 0;
+    path->mMap = map;
+    path->mUnk_10 = 0;
+    path->mUnk_14 = 0;
+    path->mDistance = 0;
+    path->mSegmentDistance = 0;
+    path->mSegmentLength = 0;
+    path->mUnk_24 = 0;
+    path->mPointIndex = 0;
+    path->mUnk_2c = 0;
+    path->mFocusX = 0;
+    path->mFocusZ = 0;
+    path->mUnk_00 = GetScrollPathSet();
+    if (path->mUnk_00 != 0) {
+        RebaseScrollPaths(path->mUnk_00, path->mMap);
+        path->mUnk_10 = 0;
+        path->mUnk_04 = path->mUnk_00->mUnk_00[path->mUnk_10];
+        path->mUnk_08 = path->mUnk_04->mUnk_00;
+        path->mUnk_2c = 0;
+        path->mUnk_38.x = path->mUnk_08->mUnk_04;
+        path->mUnk_38.y = path->mUnk_08->mUnk_08;
+        path->mUnk_38.z = 0;
     }
-    return a;
+    return path;
 }
 
-void func_0205ef9c(Unk0205ed84 *a, Vec3 *b) {
-    a->mUnk_30 = b->x;
-    a->mUnk_34 = b->z;
+void func_0205ef9c(Unk0205ed84 *path, Vec3 *focus) {
+    path->mFocusX = focus->x;
+    path->mFocusZ = focus->z;
 }
 
-void func_0205ee84(Unk0205ed84 *a, s32 b) {
-    Unk0205ed84C *n;
-    s32 d = b - a->mUnk_18;
-    s32 t;
+void func_0205ee84(Unk0205ed84 *path, s32 distance) {
+    ScrollPathNode *next;
+    s32 growth = distance - path->mDistance;
+    s32 position;
 
-    a->mUnk_20 = func_020c1734(0x40000, a->mUnk_08->mUnk_00);
-    t = a->mUnk_1c + d;
-    if (t > a->mUnk_20) {
-        if ((a->mUnk_2c & 2) != 0) {
-            if ((a->mUnk_08 + a->mUnk_28)[1].mUnk_00 == 0) {
-                a->mUnk_1c = a->mUnk_20;
-                a->mUnk_2c |= 1;
+    path->mSegmentLength = func_020c1734(0x40000, path->mUnk_08->mUnk_00);
+    position = path->mSegmentDistance + growth;
+    if (position > path->mSegmentLength) {
+        if ((path->mUnk_2c & 2) != 0) {
+            if ((path->mUnk_08 + path->mPointIndex)[1].mUnk_00 == 0) {
+                path->mSegmentDistance = path->mSegmentLength;
+                path->mUnk_2c |= 1;
             } else {
-                func_0205ed84(a, d);
+                AdvanceScrollPathPoint(path, growth);
             }
-        } else if ((a->mUnk_08 + a->mUnk_28)[4].mUnk_00 != 0) {
-            func_0205ed84(a, d);
+        } else if ((path->mUnk_08 + path->mPointIndex)[4].mUnk_00 != 0) {
+            AdvanceScrollPathPoint(path, growth);
         } else {
-            n = func_0205eda8(a);
-            if (n != 0) {
-                a->mUnk_04 = n;
-                a->mUnk_28 = 0;
-                a->mUnk_1c = a->mUnk_1c + d - a->mUnk_20;
-                a->mUnk_08 = a->mUnk_04->mUnk_00;
+            next = FindNextScrollPathNode(path);
+            if (next != 0) {
+                path->mUnk_04 = next;
+                path->mPointIndex = 0;
+                path->mSegmentDistance = path->mSegmentDistance + growth - path->mSegmentLength;
+                path->mUnk_08 = path->mUnk_04->mUnk_00;
             } else {
-                func_0205ed84(a, d);
-                a->mUnk_2c |= 2;
+                AdvanceScrollPathPoint(path, growth);
+                path->mUnk_2c |= 2;
             }
         }
     } else {
-        a->mUnk_1c = t;
+        path->mSegmentDistance = position;
     }
-    a->mUnk_18 = b;
+    path->mDistance = distance;
 }
 
-Vec3 *func_0205ee28(Unk0205ed84 *a) {
-    Unk0205ed84G g;
-    s32 t = func_020c1734(a->mUnk_1c, a->mUnk_20);
-    Vec3 v = a->mUnk_38;
+Vec3 *func_0205ee28(Unk0205ed84 *path) {
+    ScrollPathPointsHolder points;
+    s32 fraction = func_020c1734(path->mSegmentDistance, path->mSegmentLength);
+    Vec3 previous = path->mUnk_38;
 
-    g.mUnk_00 = a->mUnk_08;
-    func_0205f058(&g, a->mUnk_28, t, &a->mUnk_38);
-    VEC_Distance(&v, &a->mUnk_38);
-    return &a->mUnk_38;
+    points.mUnk_00 = path->mUnk_08;
+    EvaluateScrollPathCurve(&points, path->mPointIndex, fraction, &path->mUnk_38);
+    VEC_Distance(&previous, &path->mUnk_38);
+    return &path->mUnk_38;
 }
 
-Unk0205ed84C *func_0205eda8(Unk0205ed84 *a) {
-    s32 g;
-    Unk0205ed84C *n = a->mUnk_04->mUnk_08;
-    s32 e;
-    s32 f;
-    s32 d;
-    s32 b;
-    if (n != 0) {
-        b = a->mUnk_34;
-        e = n->mUnk_00[4].mUnk_08 - b;
-        if (e < 0) {
-            e = -e;
+ScrollPathNode *FindNextScrollPathNode(Unk0205ed84 *path) {
+    s32 distZ;
+    ScrollPathNode *node = path->mUnk_04->mNext;
+    s32 distance;
+    s32 distX;
+    s32 best;
+    s32 focusZ;
+    if (node != 0) {
+        focusZ = path->mFocusZ;
+        distance = node->mUnk_00[4].mUnk_08 - focusZ;
+        if (distance < 0) {
+            distance = -distance;
         }
-        f = n->mUnk_00[4].mUnk_04 - a->mUnk_30;
-        if (f < 0) {
-            f = -(n->mUnk_00[4].mUnk_04 - a->mUnk_30);
+        distX = node->mUnk_00[4].mUnk_04 - path->mFocusX;
+        if (distX < 0) {
+            distX = -(node->mUnk_00[4].mUnk_04 - path->mFocusX);
         }
-        d = f + e;
-        while (n->mUnk_04 != 0) {
-            Unk0205ed84C *m = n->mUnk_04;
-            g = m->mUnk_00[4].mUnk_08 - b;
-            if (g < 0) {
-                g = -g;
+        best = distX + distance;
+        while (node->mSibling != 0) {
+            ScrollPathNode *sibling = node->mSibling;
+            distZ = sibling->mUnk_00[4].mUnk_08 - focusZ;
+            if (distZ < 0) {
+                distZ = -distZ;
             }
-            e = m->mUnk_00[4].mUnk_04 - a->mUnk_30;
-            if (e < 0) {
-                e = -e;
+            distance = sibling->mUnk_00[4].mUnk_04 - path->mFocusX;
+            if (distance < 0) {
+                distance = -distance;
             }
-            e = e + g;
-            if (e < d) {
-                d = e;
+            distance = distance + distZ;
+            if (distance < best) {
+                best = distance;
             }
-            n = m;
+            node = sibling;
         }
     }
-    return n;
+    return node;
 }
 
-void func_0205ed84(Unk0205ed84 *a, s32 b) {
-    a->mUnk_28++;
-    a->mUnk_1c = a->mUnk_1c + b - a->mUnk_20;
+void AdvanceScrollPathPoint(Unk0205ed84 *path, s32 growth) {
+    path->mPointIndex++;
+    path->mSegmentDistance = path->mSegmentDistance + growth - path->mSegmentLength;
 }

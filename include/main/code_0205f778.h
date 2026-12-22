@@ -5,6 +5,8 @@
 #include "main/code_020b62ac.h"
 
 struct Unk0205f738;
+// Fade length used when a caller passes -1.
+#define MAP_WEATHER_DEFAULT_FADE_FRAMES 0x78
 struct Unk0205f2c4F;
 struct Unk0205f2c4G;
 struct Unk0205f778B;
@@ -15,211 +17,211 @@ class MapWeatherSmoke {
 public:
     MapWeatherSmoke(Map *a);
     virtual ~MapWeatherSmoke();
-    virtual void vfunc_2();
-    virtual void vfunc_3();
-    virtual void vfunc_4();
-    virtual void vfunc_5(s32 a);
-    virtual void vfunc_6(s32 a);
+    virtual void Update();
+    virtual void Animate();
+    virtual void Draw();
+    virtual void StartFadeIn(s32 a);
+    virtual void StartFadeOut(s32 a);
 
-    /* 04 */ Unk020b63a0 mUnk_04;
-    /* 10 */ u8 mUnk_10;
+    /* 04 */ Unk020b63a0 mKiri3Dat;
+    /* 10 */ u8 mLoaded;
     /* 11 */ u8 pad_11;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
+    /* 12 */ u16 mPulseAngle;
+    /* 14 */ u16 mPulsePauseTimer;
+    /* 16 */ u16 mFadeFrames;
+    /* 18 */ u16 mFadeFrameCount;
     /* 1a */ u8 pad_1a[0x2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ Map *mUnk_34;
-    /* 38 */ u8 mUnk_38;
-    /* 39 */ u8 mUnk_39;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ u8 mUnk_44;
-    /* 45 */ u8 mUnk_45;
-    /* 46 */ u8 mUnk_46;
-    /* 47 */ u8 mUnk_47;
-    /* 48 */ u8 mUnk_48;
-    /* 49 */ u8 mUnk_49;
-    /* 4a */ u8 mUnk_4a;
-    /* 4b */ u8 mUnk_4b;
+    /* 1c */ s32 mFadeLevel;
+    /* 20 */ s32 mFadeStartLevel;
+    /* 24 */ s32 mFadeTargetLevel;
+    /* 28 */ s32 mProximityLevel;
+    /* 2c */ s32 mTexOffsetX;
+    /* 30 */ s32 mTexOffsetY;
+    /* 34 */ Map *mMap;
+    /* 38 */ u8 mPulses;
+    /* 39 */ u8 mDrawsTint;
+    /* 3a */ u16 mColor;
+    /* 3c */ s32 mScrollXPerFrame;
+    /* 40 */ s32 mScrollYPerFrame;
+    /* 44 */ u8 mPulseKiriAlphaMin;
+    /* 45 */ u8 mPulseKiriAlphaMax;
+    /* 46 */ u8 mKiriAlpha;
+    /* 47 */ u8 mPulseTintAlphaMin;
+    /* 48 */ u8 mPulseTintAlphaMax;
+    /* 49 */ u8 mTintAlpha;
+    /* 4a */ u8 mHasPosition;
+    /* 4b */ u8 mAutoFadeOut;
 };
 
 class MapWeatherSmokeWhite : public MapWeatherSmoke {
 public:
     MapWeatherSmokeWhite(Map *a, s32 b);
     virtual ~MapWeatherSmokeWhite();
-    virtual void vfunc_2();
+    virtual void Update();
 
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ Vec3 mUnk_50;
+    /* 4c */ s32 mHoldTimer;
+    /* 50 */ Vec3 mPosition;
     /* 5c */ u8 pad_5c[0x4];
 };
 
 void *func_02060c48(void *a, Map *b, s32 c);
-void func_0205ff3c(Unk0205f778B *a);
-void func_020601ec(Unk0205f778B *a, s32 b);
-void func_0206025c(Unk0205f778B *a);
-void func_02060260(Unk0205f778B *a);
-Unk0205f778B *func_02060290(Unk0205f778B *a);
-Unk0205f778B *func_020602a0(Unk0205f778B *a, Map *b);
-void func_020602c0(Unk0205f2c4G *a);
-void func_02060500(Unk0205f2c4G *a);
-void func_02060548(Unk0205f2c4G *a);
-Unk0205f2c4G *func_020605a8(Unk0205f2c4G *a);
-Unk0205f2c4G *func_020605b8(Unk0205f2c4G *a, Map *b);
-void func_020605fc(Unk0205f2c4F *a);
-void func_02060960(Unk0205f2c4F *a);
-void func_020609d0(Unk0205f2c4F *a);
-void func_02060a44(Unk0205f2c4F *a, s32 b);
-void func_02060a60(Unk0205f2c4F *a, s32 b);
-Unk0205f2c4F *func_02060a7c(Unk0205f2c4F *a);
-Unk0205f2c4F *func_02060a94(Unk0205f2c4F *a, Map *b);
-void func_02061058(Unk02061324B *a);
-void func_0206118c(Unk02061324B *a);
-void func_02061278(Unk02061324B *a);
+void DrawMapWeatherWCircle(Unk0205f778B *circle);
+void SetupWCircleDraw(Unk0205f778B *circle, s32 color);
+void NopMapWeatherWCircle(Unk0205f778B *circle);
+void UpdateMapWeatherWCircle(Unk0205f778B *circle);
+Unk0205f778B *ReleaseMapWeatherWCircle(Unk0205f778B *circle);
+Unk0205f778B *InitMapWeatherWCircle(Unk0205f778B *circle, Map *map);
+void DrawMapWeatherSandstorm(Unk0205f2c4G *sandstorm);
+void AnimateMapWeatherSandstorm(Unk0205f2c4G *sandstorm);
+void UpdateMapWeatherSandstorm(Unk0205f2c4G *layer);
+Unk0205f2c4G *ReleaseMapWeatherSandstorm(Unk0205f2c4G *sandstorm);
+Unk0205f2c4G *InitMapWeatherSandstorm(Unk0205f2c4G *sandstorm, Map *map);
+void DrawMapWeatherKaze(Unk0205f2c4F *kaze);
+void AnimateMapWeatherKaze(Unk0205f2c4F *kaze);
+void UpdateMapWeatherKaze(Unk0205f2c4F *kaze);
+void StopMapWeatherKaze(Unk0205f2c4F *kaze, s32 frames);
+void StartMapWeatherKaze(Unk0205f2c4F *kaze, s32 frames);
+Unk0205f2c4F *ReleaseMapWeatherKaze(Unk0205f2c4F *kaze);
+Unk0205f2c4F *InitMapWeatherKaze(Unk0205f2c4F *kaze, Map *map);
+void DrawMapWeatherPulseKiri(Unk02061324B *kiri);
+void AnimateMapWeatherPulseKiri(Unk02061324B *kiri);
+void UpdateMapWeatherPulseKiri(Unk02061324B *kiri);
 
-struct Unk02061324 {
+struct PulseKiriView {
     /* 00 */ u8 pad_00[0x11];
-    /* 11 */ u8 mUnk_11;
+    /* 11 */ u8 mFastScroll;
     /* 12 */ u8 pad_12[2];
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mFadeLevel;
     /* 18 */ u8 pad_18[4];
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 1c */ u16 mFadeFrames;
+    /* 1e */ u16 mFadeFrameCount;
+    /* 20 */ s32 mFadeStartLevel;
+    /* 24 */ s32 mFadeTargetLevel;
 };
 
 class Map;
 
 struct Unk02061324B {
-    /* 00 */ Map *mUnk_00;
-    /* 04 */ Unk020b63a0 mUnk_04;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
+    /* 00 */ Map *mMap;
+    /* 04 */ Unk020b63a0 mKiri3Dat;
+    /* 10 */ u8 mLoaded;
+    /* 11 */ u8 mFastScroll;
     /* 12 */ u8 pad_12[2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 14 */ s32 mFadeLevel;
+    /* 18 */ u16 mPulseAngle;
+    /* 1a */ u16 mPulsePauseTimer;
+    /* 1c */ u16 mFadeFrames;
+    /* 1e */ u16 mFadeFrameCount;
+    /* 20 */ s32 mFadeStartLevel;
+    /* 24 */ s32 mFadeTargetLevel;
+    /* 28 */ s32 mTexOffsetX;
+    /* 2c */ s32 mTexOffsetY;
+    /* 30 */ s32 mExtraScrollPerFrame;
 };
 
-void func_02061324(Unk02061324 *a, s32 b);
-void func_02061344(Unk02061324 *a, s32 b);
+void FadeOutMapWeatherPulseKiri(PulseKiriView *view, s32 frames);
+void FadeInMapWeatherPulseKiri(PulseKiriView *view, s32 frames);
 
-Unk02061324B *func_0206136c(Unk02061324B *a);
-Unk02061324B *func_0206137c(Unk02061324B *a, Map *b);
-void func_020613a0(Unk0205f2c4C *a);
+Unk02061324B *ReleaseMapWeatherPulseKiri(Unk02061324B *kiri);
+Unk02061324B *InitMapWeatherPulseKiri(Unk02061324B *kiri, Map *map);
+void DrawMapWeatherKiri3(Unk0205f2c4C *kiri);
 
 class Unk020519ccC;
 
-struct Unk020613ccB {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+struct HeapByteSwap {
+    /* 00 */ u8 mSecondByte;
+    /* 01 */ u8 mFirstByte;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u8 *mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+    /* 04 */ u8 *mHeap;
+    /* 08 */ u8 mOldFirstByte;
+    /* 09 */ u8 mOldSecondByte;
 };
 
-struct Unk020e7c0c {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct KomorebiBeam {
+    /* 00 */ s16 mX;
+    /* 02 */ s16 mY;
+    /* 04 */ s16 mWidth;
+    /* 06 */ s16 mAlpha;
+    /* 08 */ s32 mStartLevel;
+    /* 0c */ s32 mFullLevel;
 };
 
-void func_020613cc(Map *a, Unk020b63a0 *b, u32 c, s32 d, s32 e, s32 f, s32 g);
-void func_0206159c(Unk0205f2c4C *a);
-void func_02061604(Unk0205f2c4C *a);
-void func_02061694(Unk0205f2c4C *a, s32 b);
-void func_020616b0(Unk0205f2c4C *a, s32 b);
-Unk0205f2c4C *func_020616d4(Unk0205f2c4C *a);
-Unk0205f2c4C *func_020616e4(Unk0205f2c4C *a, Map *b);
-Unk0205f2c4D *func_02061700(Unk0205f2c4D *a, Map *b);
-void func_02061718(Unk0205f2c4D *a);
-void func_02061b08(Unk0205f2c4D *a);
-void func_02061b0c(Unk0205f2c4D *a);
-Unk0205f2c4D *func_02061b74(Unk0205f2c4D *a);
-Unk0205f2c4E *func_02061b88(Unk0205f2c4E *a);
-Unk0205f2c4E *func_02061b9c(Unk0205f2c4E *a, Map *b, s32 c, s32 d, s32 e);
-Unk0205f2c4D *func_02061be8(Unk0205f2c4D *a, Map *b, s32 c, s32 d, s32 e);
-void func_02061c34(Unk0205f2c4B *a);
-void func_02061e9c(Unk0205f2c4B *a);
-void func_02061eec(Unk0205f2c4B *a);
-Unk0205f2c4B *func_02061ef0(Unk0205f2c4B *a);
-Unk0205f2c4B *func_02061f08(Unk0205f2c4B *a, Map *b);
-void func_02061f70(Unk020519ccC *a, Unk020b63a0 *b, const char *c, s32 d);
-void func_02062064(Unk020519ccC *a);
-u8 *func_020620d0(Unk020519ccC *a, u8 *b, u32 c);
+void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxAlpha, s32 offsetX, s32 offsetY);
+void AnimateMapWeatherKiri3(Unk0205f2c4C *kiri);
+void UpdateMapWeatherKiri3(Unk0205f2c4C *kiri);
+void FadeOutMapWeatherKiri3(Unk0205f2c4C *kiri, s32 frames);
+void FadeInMapWeatherKiri3(Unk0205f2c4C *kiri, s32 frames);
+Unk0205f2c4C *ReleaseMapWeatherKiri3(Unk0205f2c4C *kiri);
+Unk0205f2c4C *InitMapWeatherKiri3(Unk0205f2c4C *kiri, Map *map);
+Unk0205f2c4D *InitMapWeatherKiriBlack(Unk0205f2c4D *kiri, Map *map);
+void DrawMapWeatherKiri(Unk0205f2c4D *kiri);
+void NopMapWeatherKiri(Unk0205f2c4D *kiri);
+void ScrollMapWeatherKiri(Unk0205f2c4D *kiri);
+Unk0205f2c4D *ReleaseMapWeatherKiri(Unk0205f2c4D *kiri);
+Unk0205f2c4E *ReleaseMapWeatherKiriWhite(Unk0205f2c4E *kiri);
+Unk0205f2c4E *InitMapWeatherKiriWhite(Unk0205f2c4E *kiri, Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha);
+Unk0205f2c4D *InitMapWeatherKiri(Unk0205f2c4D *kiri, Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha);
+void DrawMapWeatherKomorebi(Unk0205f2c4B *layer);
+void AnimateMapWeatherKomorebi(Unk0205f2c4B *komorebi);
+void NopMapWeatherKomorebi(Unk0205f2c4B *komorebi);
+Unk0205f2c4B *ReleaseMapWeatherKomorebi(Unk0205f2c4B *komorebi);
+Unk0205f2c4B *InitMapWeatherKomorebi(Unk0205f2c4B *komorebi, Map *map);
+void LoadWipeTexture(Unk020519ccC *set, Unk020b63a0 *texture, const char *path, s32 format);
+void UpdateWipeFileBuffers(Unk020519ccC *set);
+u8 *FindOrAddWipeFileBuffer(Unk020519ccC *set, u8 *name, u32 size);
 
 class Unk020519ccC;
 class Map;
 
 struct Unk0205f778B {
-    /* 00 */ Map *mUnk_00;
-    /* 04 */ Unk020b63a0 mUnk_04;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 00 */ Map *mMap;
+    /* 04 */ Unk020b63a0 mWCircleDat;
+    /* 10 */ u8 mLoaded;
+    /* 11 */ u8 mFadeToBlack;
+    /* 12 */ u16 mFrames;
+    /* 14 */ s32 mCenterX;
+    /* 18 */ s32 mCenterY;
     /* 1c */ s32 mUnk_1c;
 };
 
 struct Unk0205f778C {
-    /* 00 */ Map *mUnk_00;
-    /* 04 */ Unk020b63a0 mUnk_04;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ s16 mUnk_1a;
-    /* 1c */ s16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20;
+    /* 00 */ Map *mMap;
+    /* 04 */ Unk020b63a0 mNoiseDat;
+    /* 10 */ s32 mRandomSeed;
+    /* 14 */ s32 mRandomState;
+    /* 18 */ u8 mLoaded;
+    /* 19 */ u8 mVisible;
+    /* 1a */ s16 mTexOffsetX;
+    /* 1c */ s16 mTexOffsetY;
+    /* 1e */ u16 mJitterTimer;
+    /* 20 */ u16 mStopTimer;
     /* 22 */ u8 pad_22[0x2];
 };
 
 struct Unk0205f778D {
-    /* 00 */ Map *mUnk_00;
-    /* 04 */ Unk020b63a0 mUnk_04;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
+    /* 00 */ Map *mMap;
+    /* 04 */ Unk020b63a0 mKiriZentaiDat;
+    /* 10 */ u8 mVisible;
+    /* 11 */ u8 mLoaded;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 14 */ s32 mCornerTexOffset;
+    /* 18 */ s32 mZoomTimer;
 };
 
-void func_0205f778(Unk0205f738 *a, s32 b, s32 c);
-void func_0205f9e0(Unk0205f778C *a);
-void func_0205f9e8(Unk0205f778C *a);
-void func_0205fb54(Unk0205f778C *a);
-void func_0205fb94(Unk0205f778C *a);
-Unk0205f778C *func_0205fbb4(Unk0205f778C *a);
-Unk0205f778C *func_0205fbc4(Unk0205f778C *a, Map *b);
-void func_0205fbe8(Unk0205f778D *a);
-void func_0205fbf4(Unk0205f778D *a);
-void func_0205fbfc(Unk0205f778D *a);
-void func_0205fc04(Unk0205f778D *a);
-void func_0205fe94(Unk0205f778D *a);
-void func_0205fed4(Unk0205f778D *a);
-Unk0205f778D *func_0205fee8(Unk0205f778D *a);
-Unk0205f778D *func_0205fef8(Unk0205f778D *a, Map *b);
-s32 func_0205ff18(Unk0205f778B *a);
-void func_0205ff30(Unk0205f778B *a);
+void SetMapWeatherKiri3(Unk0205f738 *view, s32 shown, s32 frames);
+void StopMapWeatherNoise(Unk0205f778C *noise);
+void DrawMapWeatherNoise(Unk0205f778C *layer);
+void AnimateMapWeatherNoise(Unk0205f778C *noise);
+void UpdateMapWeatherNoise(Unk0205f778C *noise);
+Unk0205f778C *ReleaseMapWeatherNoise(Unk0205f778C *noise);
+Unk0205f778C *InitMapWeatherNoise(Unk0205f778C *noise, Map *map);
+void func_0205fbe8(Unk0205f778D *kiri);
+void func_0205fbf4(Unk0205f778D *kiri);
+void func_0205fbfc(Unk0205f778D *kiri);
+void DrawMapWeatherKiriZentai(Unk0205f778D *kiri);
+void AnimateMapWeatherKiriZentai(Unk0205f778D *kiri);
+void UpdateMapWeatherKiriZentai(Unk0205f778D *kiri);
+Unk0205f778D *ReleaseMapWeatherKiriZentai(Unk0205f778D *kiri);
+Unk0205f778D *InitMapWeatherKiriZentai(Unk0205f778D *kiri, Map *map);
+s32 func_0205ff18(Unk0205f778B *circle);
+void StartMapWeatherWCircle(Unk0205f778B *circle);

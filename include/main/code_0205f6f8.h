@@ -5,4 +5,4 @@
 
 class Unk020519ccC;
 
-void func_0205f6f8(Unk020519ccC *a, s32 b, s32 c);
+void func_0205f6f8(Unk020519ccC *set, s32 shown, s32 frames);

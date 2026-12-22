@@ -9,7 +9,7 @@ static inline s32 MulSpline(s32 a, s32 b) {
 }
 
 // Point at the given time on the cubic B-spline of four points
-void EvaluateBSpline(Vec3 *out, Unk0205ed84B *points, s32 time) {
+void EvaluateBSpline(Vec3 *out, ScrollPathPoint *points, s32 time) {
     s32 t3;
     s32 u;
     s32 k0;
@@ -43,7 +43,7 @@ void EvaluateBSpline(Vec3 *out, Unk0205ed84B *points, s32 time) {
 }
 
 // The same for the last segment, which ends on the last point
-void EvaluateBSplineLast(Vec3 *out, Unk0205ed84B *points, s32 time) {
+void EvaluateBSplineLast(Vec3 *out, ScrollPathPoint *points, s32 time) {
     s32 k0;
     s32 k1;
     s32 k2;
@@ -71,7 +71,7 @@ void EvaluateBSplineLast(Vec3 *out, Unk0205ed84B *points, s32 time) {
 }
 
 // The same for the segment before the last
-void EvaluateBSplineBeforeLast(Vec3 *out, Unk0205ed84B *points, s32 time) {
+void EvaluateBSplineBeforeLast(Vec3 *out, ScrollPathPoint *points, s32 time) {
     s32 k0;
     s32 k1;
     s32 k2;
