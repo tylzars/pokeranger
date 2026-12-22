@@ -217,7 +217,7 @@ s32 UnkStruct_020346f0::func_020342c8() {
     return n;
 }
 
-void func_020342c4() {}
+void Map::vfunc_62(UnkStruct_020346f0 *a) {}
 
 void UnkStruct_020346f0::func_02033ff8(Vec3 *b) {
     s32 c = func_02041324() * 2;
@@ -323,9 +323,9 @@ void UnkStruct_020346f0::func_02033ff8(Vec3 *b) {
     }
 }
 
-void func_02033ff4() {}
+void Map::vfunc_64() {}
 
-void func_02033ff0() {}
+void Map::vfunc_63() {}
 
 void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
     s32 c = func_02041324() * 2;

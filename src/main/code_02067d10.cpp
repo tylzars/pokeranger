@@ -3,6 +3,7 @@
 #include "main/code_02065300.h"
 #include "main/code_0206e858.h"
 #include "main/code_020346f0.h"
+#include "main/code_02047210.h"
 
 #pragma thumb off
 

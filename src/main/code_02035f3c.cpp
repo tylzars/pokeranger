@@ -25,6 +25,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_02001afc.h"
 #include "main/code_02042d84.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 
@@ -743,6 +744,6 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
     }
 }
 
-int func_02035f3c() {
+s32 Map::vfunc_42() {
     return 0;
 }

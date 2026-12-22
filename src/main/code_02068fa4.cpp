@@ -10,6 +10,7 @@
 #include "code_020c1750.h"
 #include "main/code_0206ec18.h"
 #include "main/code_020b2bb8.h"
+#include "main/code_02047210.h"
 
 #pragma thumb off
 

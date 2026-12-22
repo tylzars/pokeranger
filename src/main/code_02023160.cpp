@@ -1,9 +1,9 @@
-#include "main/code_02023160.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 
-void func_02023164() {}
+void Map::vfunc_37() {}
 
-void func_02023160() {}
+void Map::vfunc_38() {}
 
 #pragma thumb off

@@ -1,7 +1,7 @@
-#include "main/code_0202145c.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 
-void func_0202145c() {}
+void Map::vfunc_50(Unk02003260A *a) {}
 
 #pragma thumb off

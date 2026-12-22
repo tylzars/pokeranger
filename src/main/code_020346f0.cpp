@@ -10,6 +10,7 @@
 #include "main/code_02042e7c.h"
 #include "main/code_02022808.h"
 #include "main/code_02042d84.h"
+#include "main/code_02047210.h"
 
 void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
     switch (mUnk_61a) {

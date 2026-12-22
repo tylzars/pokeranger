@@ -1,5 +1,6 @@
 #include "main/code_020441fc.h"
 #include "main/code_02026ff0.h"
+#include "main/code_02047210.h"
 
 void UnkStruct_020346f0::func_020441fc() {
     UnkStruct_020f44bc_2 *p;

@@ -1,7 +1,7 @@
-#include "main/code_02026438.h"
+#include "main/code_02047210.h"
 
-void func_02026440() {}
+void Map::vfunc_61() {}
 
-void func_0202643c() {}
+void Map::vfunc_70(s32 a) {}
 
-void func_02026438() {}
+void Map::vfunc_60() {}

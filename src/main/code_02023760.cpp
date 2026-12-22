@@ -15,6 +15,7 @@
 #include "code_020c1504.h"
 #include "main/code_02026444.h"
 #include "main/code_02027124.h"
+#include "main/code_02047210.h"
 
 #pragma thumb off
 

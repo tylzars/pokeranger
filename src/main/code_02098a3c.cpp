@@ -43,6 +43,7 @@
 #include "main/code_020a604c.h"
 #include "main/code_020194b0.h"
 #include "main/code_02097f4c.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 

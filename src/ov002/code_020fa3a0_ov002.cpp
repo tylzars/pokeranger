@@ -3510,7 +3510,7 @@ inline MapFgmHandle::~MapFgmHandle() {
 
 s32 Unk020fb90c::func_ov002_02106d04(s32 b) {
     if (mUnk_1cC != 0) {
-        s32 r = mUnk_1cC->vfunc_12((void *) mUnk_20, b);
+        s32 r = mUnk_1cC->vfunc_12((UnkStruct_02053f40 *) mUnk_20, b);
         if (r != 0) {
             return r;
         }

@@ -172,11 +172,11 @@ s32 func_02002fa4(CharacterMgr *a, u32 b, Vec3 *c) {
     return -1;
 }
 
-s32 func_02002f4c(Unk02003260C *a, Vec3 *b) {
-    Vec3 v = *b;
-    v.x -= a->mUnk_19ec.x;
-    v.z -= a->mUnk_19ec.z;
-    if (v.x >= 0 && v.x <= a->mUnk_19f8.x && v.z >= 0 && v.z <= a->mUnk_19f8.z) {
+s32 Map::vfunc_13(Vec3 *a) {
+    Vec3 v = *a;
+    v.x -= mUnk_19ec.x;
+    v.z -= mUnk_19ec.z;
+    if (v.x >= 0 && v.x <= mUnk_19f8.x && v.z >= 0 && v.z <= mUnk_19f8.z) {
         return 1;
     }
     return 0;

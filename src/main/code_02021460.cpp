@@ -5,6 +5,7 @@
 #include "main/code_02040018.h"
 #include "registers.h"
 #include "main/code_0206fd84.h"
+#include "main/code_02047210.h"
 
 #pragma thumb off
 

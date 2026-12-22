@@ -1,9 +1,9 @@
-#include "main/code_02020e9c.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 
-u8 *func_02020e9c(u8 *a) {
-    return a + 0x1924;
+Unk020346f0C *Map::vfunc_10() {
+    return (Unk020346f0C *) &mUnk_1924;
 }
 
 #pragma thumb off

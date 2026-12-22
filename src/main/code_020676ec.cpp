@@ -9,6 +9,7 @@
 #include "main/code_02003260.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_02066e28.h"
+#include "main/code_02047210.h"
 
 #pragma thumb off
 

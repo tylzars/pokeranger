@@ -32,6 +32,7 @@
 #include "main/code_0200a0d8.h"
 #include "main/code_02001afc.h"
 #include "main/code_020a604c.h"
+#include "main/code_02047210.h"
 
 #pragma thumb off
 

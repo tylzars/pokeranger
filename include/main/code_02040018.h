@@ -20,6 +20,7 @@
 #include "main/code_020075cc.h"
 #include "main/code_0206e888.h"
 #include "main/code_02043d44.h"
+#include "main/code_02044aa0.h"
 
 class MapSpecial;
 
@@ -438,7 +439,6 @@ int func_02040198(UnkStruct_020346f0 *a);
 void func_020401cc(UnkStruct_020346f0 *a);
 int func_020401d8(UnkStruct_020346f0 *a);
 int func_020401ec(UnkStruct_020346f0 *a);
-int func_02040254(UnkStruct_020346f0 *a);
 int func_02040258(UnkStruct_020346f0 *a);
 int func_02040288(UnkStruct_020346f0 *a);
 int func_02040310(UnkStruct_020346f0 *a);
@@ -446,6 +446,5 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d);
 void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a);
 
 int func_02044728(int a, int b, int c);
-int func_02044aa0(int a);
 Vec3 func_0205683c(Unk02040018E **a);
 Unk02040018F func_020567c4(Unk02040018E **a, Vec3 *b);

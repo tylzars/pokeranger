@@ -22,6 +22,7 @@
 #include "registers.h"
 #include "main/code_0200a0d8.h"
 #include "main/code_020b44a0.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 

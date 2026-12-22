@@ -27,6 +27,7 @@
 #include "main/code_020346f0.h"
 #include "main/code_020b44a0.h"
 #include "main/code_02067d10.h"
+#include "main/code_02047210.h"
 
 static char data_020e8288[] = "anivy_p.dat";
 static char data_020e82c4[] = "ls_water_t.dat";

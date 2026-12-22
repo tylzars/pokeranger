@@ -8,10 +8,11 @@
 #include "main/code_0203fd6c.h"
 #include "main/code_02035760.h"
 #include "main/code_02042d84.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 
-void func_0203575c() {}
+void Map::vfunc_51() {}
 
 void UnkStruct_020346f0::func_02035678() {
     int b = func_02044044();

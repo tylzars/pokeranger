@@ -2203,8 +2203,13 @@ src/main/code_02046ed8.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02047210.cpp:
+    complete
     .text       start:0x02047210 end:0x02053a20
     .init       start:0x020db598 end:0x020db5d8
+    .ctor       start:0x020e3e44 end:0x020e3e48
+    .rodata     start:0x020dd990 end:0x020ddaf4
+    .data       start:0x020e6b1c end:0x020e6fc8
+    .bss        start:0x020f44b8 end:0x020f44cc
 
 // provisional: file name and boundaries
 src/main/code_02053a20.cpp:
