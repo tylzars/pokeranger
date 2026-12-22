@@ -5,7 +5,7 @@
 
 void func_02020388(s32 a, s32 b, s32 c, s32 d, s32 e) {
     if (d == -1) {
-        d = data_020dd300[*(s32 *) ((u8 *) &data_020f194c + b * 24)];
+        d = data_020dd300[data_020f194c[b].mUnk_00];
     }
     b = b * 24;
     *(s32 *) ((u8 *) &data_020f1950 + b) = c;

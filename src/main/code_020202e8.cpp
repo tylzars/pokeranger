@@ -9,15 +9,15 @@
 #pragma thumb on
 
 void func_0202036c(void *a, s16 b) {
-    ((Unk0202004c *) &data_020f194c)[0].mUnk_14 = b;
+    data_020f194c[0].mUnk_14 = b;
 }
 
 void func_02020360(void *a, s16 b) {
-    ((Unk0202004c *) &data_020f194c)[1].mUnk_14 = b;
+    data_020f194c[1].mUnk_14 = b;
 }
 
 void func_020202e8(void *a, s32 b, s32 c) {
-    switch (data_020f194c.mUnk_00) {
+    switch (data_020f194c[0].mUnk_00) {
         case 0:
         case 1:
         case 2:

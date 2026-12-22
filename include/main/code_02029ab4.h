@@ -1,24 +1,12 @@
 #pragma once
 
 #include "types.h"
-
-struct Unk02029ab4D {
-    /* 0x00 */ s32 mUnk_00;
-};
-
-struct Unk02029ab4C {
-    /* 0x00 */ Unk02029ab4D *mUnk_00;
-};
-
-struct Unk02029ab4B {
-    /* 0x00 */ u8 pad_00[4];
-    /* 0x04 */ Unk02029ab4C *mUnk_04;
-};
+#include "main/code_020295fc.h"
 
 struct Unk02029ab4 {
     /* 0x00 */ u8 pad_00[0x20];
-    /* 0x20 */ Unk02029ab4C *mUnk_20;
-    /* 0x24 */ Unk02029ab4B *mUnk_24;
+    /* 0x20 */ Unk020295fcH *mUnk_20;
+    /* 0x24 */ Unk020295fcB *mUnk_24;
     /* 0x28 */ u16 mUnk_28;
 };
 

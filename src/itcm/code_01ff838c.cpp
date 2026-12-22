@@ -6,6 +6,7 @@
 #include "code_020c39b8.h"
 #include "main/code_02007048.h"
 #include "main/code_020a2fb4.h"
+#include "main/code_020295fc.h"
 
 #pragma thumb off
 
@@ -33,7 +34,7 @@ static inline s32 func_01ff838c_inline3(const Billboard *a) {
 extern "C" void func_01ff838c(Billboard *a) {
     Unk01ff838cA d;
     s32 b, c;
-    Unk02007048E *q;
+    Unk020295fcJ *q;
     s32 e, f, h, i, k, s, l, t, u, w;
 
     if (a->mUnk_30 == 0) {
@@ -60,7 +61,7 @@ extern "C" void func_01ff838c(Billboard *a) {
     Vec3 v = *(Vec3 *) &a->mUnk_4c;
     d = (a->mUnk_84 & 0x20) ? Unk01ff838cA_0 : Unk01ff838cA_1;
     reg_G3_COLOR = a->mUnk_88;
-    q = (Unk02007048E *) a->mUnk_38[a->mUnk_2a0.mUnk_00].mUnk_00;
+    q = (Unk020295fcJ *) a->mUnk_38[a->mUnk_2a0.mUnk_00].mUnk_00;
     e = a->mUnk_38[a->mUnk_2a0.mUnk_00].mUnk_04;
     if ((a->mUnk_84 & 4) != 0) {
         f = 0;
@@ -73,7 +74,7 @@ extern "C" void func_01ff838c(Billboard *a) {
     h = 0;
     for (i = 0; i < e; i++) {
         s32 j = (a->mUnk_84 & 4) != 0 ? e - i - 1 : i;
-        Unk02007048E *p;
+        Unk020295fcJ *p;
         if ((a->mUnk_84 & 0x10) != 0) {
             if ((a->mUnk_84 & 4) != 0) {
                 h = f;

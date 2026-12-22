@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_0201d248(Unk020f18c4 *a, BgHandle *b) {
+void func_0201d248(Unk0201d38c *a, BgHandle *b) {
     s32 c;
     s32 i;
     s32 j;
@@ -43,7 +43,7 @@ void func_0201d248(Unk020f18c4 *a, BgHandle *b) {
     }
 }
 
-void func_0201d0e4(Unk020f18c4 *a, BgHandle *b) {
+void func_0201d0e4(Unk0201d38c *a, BgHandle *b) {
     s32 c;
     s32 i;
     s32 j;

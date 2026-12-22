@@ -3,6 +3,4 @@
 #include "types.h"
 #include "main/code_0202ba08.h"
 
-typedef Unk0202ba08 Unk0202b7d4;
-
-void func_0202b7d4(Unk0202b7d4 *a);
+void func_0202b7d4(Unk0202ba08 *a);

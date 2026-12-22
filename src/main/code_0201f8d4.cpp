@@ -23,7 +23,7 @@
 
 void func_0201ffbc(void *a) {
     s32 r;
-    r = ((0x1000 - ((Unk0202004c *) &data_020f194c)->mUnk_0c) * 0x7f) >> 12;
+    r = ((0x1000 - data_020f194c[0].mUnk_0c) * 0x7f) >> 12;
     if (r > data_020e61b8) {
         r = data_020e61b8;
     }
@@ -317,7 +317,7 @@ void func_0201f934(void *a, s32 b) {
 void func_0201f8d4(void *a) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        switch (((Unk0202004c *) &data_020f194c)[i].mUnk_00) {
+        switch (data_020f194c[i].mUnk_00) {
             case 1:
                 func_0201ff24(a, i);
                 break;

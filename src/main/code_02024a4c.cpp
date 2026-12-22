@@ -26,6 +26,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_02065670.h"
 #include "main/code_0206efac.h"
+#include "main/code_02040018.h"
 
 #pragma thumb off
 
@@ -347,9 +348,6 @@ void func_02024d84(CaptureLine *a, Vec3 *b) {
     }
 }
 
-struct Unk02024a4cA {
-    s32 mUnk_00[3];
-};
 static inline s32 func_02024a4c_inline2(const Vec3 *w, const Vec3 *t) {
     s32 x = w->x - t->x;
     s32 z = w->z - t->z;
@@ -357,13 +355,13 @@ static inline s32 func_02024a4c_inline2(const Vec3 *w, const Vec3 *t) {
 }
 static inline void func_02024a4c_inline(Vec3 *g) {
     if (data_020f44bc->mUnk_6f2c) {
-        *(Unk02024a4cA *) g = *(Unk02024a4cA *) &data_020f44bc->mUnk_6f2c->mUnk_19ec;
+        *(Unk02040480A *) g = *(Unk02040480A *) &data_020f44bc->mUnk_6f2c->mUnk_19ec;
     } else {
         Vec3 z;
         z.z = 0;
         z.y = 0;
         z.x = 0;
-        *(Unk02024a4cA *) g = *(Unk02024a4cA *) &z;
+        *(Unk02040480A *) g = *(Unk02040480A *) &z;
     }
 }
 void func_02024a4c(CaptureLine *a) {

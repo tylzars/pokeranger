@@ -13,7 +13,7 @@ void func_0202004c() {
     a = 0;
     b = 0;
     for (i = 0; i < 2; i++) {
-        p = &((Unk0202004c *) &data_020f194c)[i];
+        p = &data_020f194c[i];
         if (p->mUnk_04 == 1) {
             c = a;
         } else if (p->mUnk_04 == 2) {
