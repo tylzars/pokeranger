@@ -82,7 +82,7 @@ Entry_flush_line:
     add r1, r1, #32
     cmp r1, r2
     blt Entry_flush_line
-    // clear the word at 0x027fff9c
+    // clear one word near the end of main memory
     ldr r1, Entry_cleared_word
     str r0, [r1]
     // data TCM base + 0x3ffc = address of the interrupt handler

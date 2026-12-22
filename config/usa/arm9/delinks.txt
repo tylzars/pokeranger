@@ -5244,6 +5244,10 @@ libs/msl/src/code_020d5fb0.c:
     .text       start:0x020d5fb0 end:0x020d6a34
 
 // provisional: file name and boundaries
+libs/msl/src/asm_020d6a34.s:
+    .text       start:0x020d6a34 end:0x020d7724
+
+// provisional: file name and boundaries
 libs/msl/src/rt_float_nan.c:
     complete
     .text       start:0x020d7724 end:0x020d772c
@@ -5288,9 +5292,17 @@ libs/msl/src/double_compare_unordered.s:
     .text       start:0x020d8020 end:0x020d80c0
 
 // provisional: file name and boundaries
+libs/msl/src/asm_020d80c0.s:
+    .text       start:0x020d80c0 end:0x020d84b8
+
+// provisional: file name and boundaries
 libs/msl/src/float_int_convert_multiply.s:
     complete
     .text       start:0x020d84b8 end:0x020d8548
+
+// provisional: file name and boundaries
+libs/msl/src/asm_020d8548.s:
+    .text       start:0x020d8548 end:0x020d89ac
 
 // provisional: file name and boundaries
 libs/msl/src/float_subtract_int64_muldiv.s:
