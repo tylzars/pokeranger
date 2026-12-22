@@ -189,7 +189,7 @@ ModeLetter::ModeLetter() {
         t++;
         i++;
     }
-    func_020b46d8(&f1, data_ov006_020fae9c);
+    func_020b46d8(&f1, "/letter/letter_t.dat");
     u8 *buf = (u8 *) func_020b20e8(((func_020b4554(&f1) >> 2) + 1) << 2);
     func_020b44a0(&f1, buf, 0);
     DC_FlushRange(buf, func_020b4554(&f1));

@@ -243,7 +243,7 @@ ModeStaffroll::ModeStaffroll() {
         o[15] = a1;
     }
     VBlankIntrWait();
-    func_020b46d8(&f1, data_ov008_020fd1b4);
+    func_020b46d8(&f1, "/staffroll/staffroll_frame_t");
     r7 = (u8 *) func_020b20e8(func_ov008_020fb0c0_inline3(&f1, 1));
     func_020b44a0(&f1, r7, 0);
     DC_FlushRange(r7, func_020b4554(&f1));
@@ -251,7 +251,7 @@ ModeStaffroll::ModeStaffroll() {
     GX_LoadTex(r7, 0, func_020b4554(&f1));
     GX_EndLoadTex();
     func_020b20b0(r7);
-    func_020b46d8(&f2, data_ov008_020fd1d4);
+    func_020b46d8(&f2, "/staffroll/staffroll_frame_p");
     r7 = (u8 *) func_020b20e8(func_ov008_020fb0c0_inline4(&f2, 1));
     func_020b44a0(&f2, r7, 0);
     DC_FlushRange(r7, func_020b4554(&f2));
@@ -265,14 +265,14 @@ ModeStaffroll::ModeStaffroll() {
     if (func_ov008_020fb0c0_inline(&f1) != 0) {
         FS_CloseFile(&f1);
     }
-    func_020b46d8(&f3, data_ov008_020fd1f4);
+    func_020b46d8(&f3, "/staffroll/staffroll_name");
     b3 = func_020b20e8(func_ov008_020fb0c0_inline3(&f3, 1));
     func_020b44a0(&f3, b3, 0);
     n = func_020b4554(&f3);
     func_020b5124(&u);
     func_020b5148(&u, b3, n);
-    t1 = (u16 **) func_020b4fb0(&u, data_ov008_020fd210);
-    t2 = (u16 **) func_020b4fb0(&u, data_ov008_020fd21c);
+    t1 = (u16 **) func_020b4fb0(&u, "table_post");
+    t2 = (u16 **) func_020b4fb0(&u, "table_name");
     cnt = 0;
     i = 0;
     while (t1[i] != 0 && *t1[i] != 0) {

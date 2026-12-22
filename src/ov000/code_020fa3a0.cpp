@@ -179,7 +179,7 @@ void MenuFileSelect::func_ov000_020fab38(s32 a) {
         mUnk_17e8 = func_020b20e8(0x1400);
     }
     if (a == 0) {
-        func_020b45b8(&f, data_ov000_02101530);
+        func_020b45b8(&f, "mainmenu/menu_saveblack.dat");
     } else {
         func_020b45b8(&f, data_ov000_0210154c);
     }
@@ -203,14 +203,14 @@ void MenuFileSelect::func_ov000_020faa54() {
     Unk0202ba08B *p;
     func_020b5124(&u);
     func_020cbe2c(&f);
-    func_020b45b8(&f, data_ov000_02101508);
+    func_020b45b8(&f, "mainmenu/menu_save.dat");
     if (mUnk_17ec == 0) {
         mUnk_17ec = func_020b20e8(func_020fa5ac_inline2(&f, 1));
     }
     func_020b44a0(&f, mUnk_17ec, 0);
     DC_FlushRange(mUnk_17ec, func_020b4554(&f));
     func_020b5148(&u, mUnk_17ec, func_020b4554(&f));
-    p = (Unk0202ba08B *) func_020b4fb0(&u, data_ov000_02101520);
+    p = (Unk0202ba08B *) func_020b4fb0(&u, "menu_saveDesc");
     func_0202b6f4((Unk0202ba08 *) &mUnk_1818, 0x400);
     func_0202b688((Unk0202ba08 *) &mUnk_1818, mUnk_0fe8);
     func_0202b5c8((Unk0202ba08 *) &mUnk_1818, 7, 0x1000, 0x20, 0x400);
@@ -231,7 +231,7 @@ void MenuFileSelect::func_ov000_020fa5ac() {
     if (mUnk_700a == 3 || mUnk_700a == 1) {
         if (mUnk_700d != 0) {
             if (mUnk_6fb8 == 0) {
-                func_020b45b8(&f, data_ov000_0210146c);
+                func_020b45b8(&f, "menu/icon_rangerrank.dat");
                 mUnk_6fb8 = func_020b20e8(func_020fa5ac_inline2(&f, 1));
                 func_020b44a0(&f, mUnk_6fb8, 0);
                 DC_FlushRange(mUnk_6fb8, func_020b4554(&f));
@@ -253,7 +253,7 @@ void MenuFileSelect::func_ov000_020fa5ac() {
     }
     if (mUnk_700a <= 1) {
         if (mUnk_6fc4 == 0) {
-            func_020b45b8(&f, data_ov000_02101498);
+            func_020b45b8(&f, "mainmenu/wireless_on.dat");
             mUnk_6fc4 = func_020b20e8(func_020fa5ac_inline2(&f, 1));
             func_020b44a0(&f, mUnk_6fc4, 0);
             DC_FlushRange(mUnk_6fc4, func_020b4554(&f));
@@ -274,7 +274,7 @@ void MenuFileSelect::func_ov000_020fa5ac() {
             k = i + 0x1039;
             if (func_02015550(data_020f18ac, k) != 0 && func_02015500(data_020f18ac, k) != 0) {
                 if (mUnk_6fc8 == 0) {
-                    func_020b45b8(&f, data_ov000_021014b4);
+                    func_020b45b8(&f, "mainmenu/icon_rnet_obj.dat");
                     mUnk_6fc8 = func_020b20e8(func_020fa5ac_inline2(&f, 1));
                     func_020b44a0(&f, mUnk_6fc8, 0);
                     DC_FlushRange(mUnk_6fc8, func_020b4554(&f));
@@ -296,7 +296,7 @@ void MenuFileSelect::func_ov000_020fa5ac() {
         }
     }
     if (mUnk_6fbc == 0) {
-        func_020b45b8(&f, data_ov000_021014d0);
+        func_020b45b8(&f, "mainmenu/icon_save.dat");
         mUnk_6fbc = func_020b20e8(func_020fa5ac_inline2(&f, 1));
         func_020b44a0(&f, mUnk_6fbc, 0);
         DC_FlushRange(mUnk_6fbc, func_020b4554(&f));
@@ -310,7 +310,7 @@ void MenuFileSelect::func_ov000_020fa5ac() {
         func_02029f10(mUnk_6ff4, 0x80, 0x57);
     }
     if (mUnk_6fc0 == 0) {
-        func_020b45b8(&f, data_ov000_021014e8);
+        func_020b45b8(&f, "mainmenu/icon_save_select.dat");
         mUnk_6fc0 = func_020b20e8(func_020fa5ac_inline2(&f, 1));
         func_020b44a0(&f, mUnk_6fc0, 0);
         DC_FlushRange(mUnk_6fc0, func_020b4554(&f));
