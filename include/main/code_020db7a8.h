@@ -4,12 +4,7 @@
 #include "main/code_020a410c.h"
 #include "main/code_020a5584.h"
 
-struct UnkStruct_T;
-
 // Objects whose layout isn't known yet.
-extern UnkStruct_T data_020dcd64[];
-extern UnkStruct_T data_020dcd65[];
-
 extern Unk020a410cC data_020f4760[16];
 extern Unk020a410cC data_020f47e0[16];
 extern Unk020a410cB data_020f4860[16];

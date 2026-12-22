@@ -23,12 +23,6 @@ struct Unk02009520 {
     /* 0x04 */ s32 mUnk_04;
 };
 
-extern UnkStruct_T data_020dcd5a[];
-extern UnkStruct_T data_020dcd5b[];
-extern UnkStruct_T data_020dcd5c[];
-extern UnkStruct_T data_020dcd5d[];
-extern UnkStruct_T data_020dcd66[];
-
 s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
 s32 func_020090d0();
 s32 func_020094ec(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);

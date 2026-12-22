@@ -89,7 +89,7 @@ template <class F, class M> Mode *Factory<F, M>::func_v0() {
 
 FactoryModeTitle *data_020f18fc;
 FactoryModeNameselect *data_020f18f4;
-static FactoryModeWarning *data_020f18e8;
+FactoryModeWarning *data_020f18e8;
 FactoryModeField *data_020f18f8;
 FactoryModeCopyright *data_020f18e4;
 FactoryModeLetter *data_020f18ec;
@@ -100,6 +100,7 @@ FactoryModeDistselect *data_020f18f0;
 FactoryModeSaveComplete *data_020f18d8;
 FactoryModeTravel *data_020f18e0;
 FactoryModeCommu *data_020f18d0;
+UnkStruct_020f18c8 *data_020f18c8;
 
 UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a) {
     Unk0201f3d0B *p = a->mUnk_30;

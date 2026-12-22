@@ -485,6 +485,7 @@ extern FactoryModeSaveComplete *data_020f18d8;
 extern FactoryModeStaffroll *data_020f18dc;
 extern FactoryModeTravel *data_020f18e0;
 extern FactoryModeCopyright *data_020f18e4;
+extern FactoryModeWarning *data_020f18e8;
 extern FactoryModeLetter *data_020f18ec;
 extern FactoryModeDistselect *data_020f18f0;
 extern FactoryModeNameselect *data_020f18f4;

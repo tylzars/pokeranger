@@ -1143,11 +1143,11 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         return;
     }
     s32 n = 1;
-    if (data_020dcd64[mUnk_5f0].mUnk_00 == 0 && data_020dcd64[m].mUnk_00 == 0) {
+    if (data_020dcd54[mUnk_5f0].mUnk_04[12] == 0 && data_020dcd54[m].mUnk_04[12] == 0) {
         n = 0;
     }
     s32 o = 1;
-    if (data_020dcd65[(u32) mUnk_5f0].mUnk_00 == 0 && data_020dcd65[m].mUnk_00 == 0) {
+    if (data_020dcd54[(u32) mUnk_5f0].mUnk_04[13] == 0 && data_020dcd54[m].mUnk_04[13] == 0) {
         o = 0;
     }
     Vec3 p = *vfunc_130();

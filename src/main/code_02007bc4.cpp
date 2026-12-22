@@ -180,7 +180,7 @@ s32 UnkStruct_02007bc4::func_02008364(Vec3 *param_1, s32 param_2, s32 param_3) {
 void UnkStruct_02007bc4::func_02008308(s32 param_1) {
     enum Unk02008308A { Unk02008308A_0 };
     Unk02008308A v = (Unk02008308A) mUnk_5f0;
-    if (data_020dcd63[v].mUnk_00 != 0) {
+    if (data_020dcd54[v].mUnk_04[11] != 0) {
         if (param_1) {
             vfunc_3c(10);
         } else {
@@ -320,7 +320,7 @@ void Player::func_v2(CollCommon *b) {
         UnkStruct_02007bc4 *v2 = param_1->mUnk_34;
         if (v1 == 1) {
             Unk02007bc4A i = (Unk02007bc4A) self->mUnk_5f0;
-            if (data_020dcd5f[i].mUnk_00 == 0) {
+            if (data_020dcd54[i].mUnk_04[7] == 0) {
                 return;
             }
             if (self->mUnk_418 & 0x80000) {
@@ -334,7 +334,7 @@ void Player::func_v2(CollCommon *b) {
             self->mUnk_61a = 60;
         } else if (v1 == 2) {
             Unk02007bc4A i1 = (Unk02007bc4A) self->mUnk_5f0;
-            if (data_020dcd60[i1].mUnk_00 == 0) {
+            if (data_020dcd54[i1].mUnk_04[8] == 0) {
                 return;
             }
             v.z = 0;
@@ -383,7 +383,7 @@ void Player::func_v2(CollCommon *b) {
             }
         } else if (v1 == 3) {
             Unk02007bc4A i2 = (Unk02007bc4A) self->mUnk_5f0;
-            if (data_020dcd61[i2].mUnk_00 == 0) {
+            if (data_020dcd54[i2].mUnk_04[9] == 0) {
                 return;
             }
             if (v2 == 0) {
@@ -403,7 +403,7 @@ void Player::func_v2(CollCommon *b) {
             self->mUnk_61a = 3;
         } else if (v1 == 4) {
             Unk02007bc4A i3 = (Unk02007bc4A) self->mUnk_5f0;
-            if (data_020dcd62[i3].mUnk_00 == 0) {
+            if (data_020dcd54[i3].mUnk_04[10] == 0) {
                 return;
             }
             if (v2 == 0) {
@@ -441,7 +441,7 @@ void Player::func_v2(CollCommon *b) {
         }
         {
             Unk02007bc4A i4 = (Unk02007bc4A) self->mUnk_5f0;
-            if (data_020dcd5f[i4].mUnk_00 != 0) {
+            if (data_020dcd54[i4].mUnk_04[7] != 0) {
                 UnkStruct_020f18c8 *g = data_020f18c8;
                 g->vfunc_51(self->mUnk_558, self->vfunc_130(), v2);
             }

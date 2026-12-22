@@ -225,14 +225,3 @@ public:
     s32 func_02013f54(s32 b);
     void func_02014094(s32 b);
 };
-
-struct UnkStruct_T {
-    u8 mUnk_00;
-    u8 mUnk_01[19];
-};
-
-extern UnkStruct_T data_020dcd5f[];
-extern UnkStruct_T data_020dcd60[];
-extern UnkStruct_T data_020dcd61[];
-extern UnkStruct_T data_020dcd62[];
-extern UnkStruct_T data_020dcd63[];

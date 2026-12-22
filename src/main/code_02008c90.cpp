@@ -244,7 +244,7 @@ void func_02009b68(Unk02003260A *a) {
             return;
         }
         Unk02009b68E n = (Unk02009b68E) a->mUnk_5f0;
-        if (data_020dcd66[n].mUnk_00 == 0) {
+        if (data_020dcd54[n].mUnk_04[14] == 0) {
             return;
         }
         UnkStruct_02007bc4 *g = func_02017b34(&data_020f18ac->mUnk_60dc[a->mUnk_558]);
@@ -561,7 +561,7 @@ void UnkStruct_02007bc4::func_020090d8() {
     }
     enum Unk020090d8A { Unk020090d8A_0 };
     Unk020090d8A q = (Unk020090d8A) mUnk_5f0;
-    if (data_020dcd5a[q].mUnk_00 != 0) {
+    if (data_020dcd54[q].mUnk_04[2] != 0) {
         if (func_02008c90(this, &b, &e) == 0) {
             e.x = b.x;
             e.y = d.y;
@@ -602,9 +602,9 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
     if (a->mUnk_464 != 0) {
         return 1;
     }
-    e = data_020dcd5c[a->mUnk_5f0].mUnk_00;
-    f = data_020dcd5d[a->mUnk_5f0].mUnk_00;
-    g = data_020dcd5b[a->mUnk_5f0].mUnk_00;
+    e = data_020dcd54[a->mUnk_5f0].mUnk_04[4];
+    f = data_020dcd54[a->mUnk_5f0].mUnk_04[5];
+    g = data_020dcd54[a->mUnk_5f0].mUnk_04[3];
     if (func_0201bd74(data_020f18b8, a->mUnk_558, d, b, c, g) != 0) {
         return 0;
     }
