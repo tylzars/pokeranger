@@ -59,7 +59,6 @@ public:
     s32 func_0200818c();
     void func_02008194();
     s32 func_0200820c(s32 param_1);
-    s32 func_02008238();
     void func_0200827c();
     s32 func_0200828c();
     void func_02008298(s32 param_1);
@@ -73,17 +72,7 @@ public:
     s32 func_02008618(Unk02003260A *param_1);
     s32 func_02008744(Vec3 *param_1);
     s32 func_02008878();
-    s32 func_020079d4();
-    s32 func_020079e8();
-    s32 func_02007a00();
-    s32 func_02007a08();
-    s32 func_02007a1c();
-    s32 func_02007a24();
-    void func_02007a30(s32 a);
-    s32 func_02007a44(s32 a, s32 b, s32 c);
-    Unk02007048B **func_02007a70();
     s32 func_0200889c();
-    s32 func_020088b0();
     s32 func_020088c0(Unk02003260A *a);
     s32 func_020088f4();
     s32 func_02008918();
@@ -108,7 +97,6 @@ public:
     void func_0200dc0c();
     s32 func_0200dc54(s32 b);
     void func_0200dc84();
-    s32 func_0200dca0();
     s32 func_0200dd00();
     void func_0200dd6c();
     s32 func_0200dd70(s32 *b);
@@ -186,8 +174,6 @@ public:
     s32 func_02010558();
     s32 func_020105f4(s32 b);
     void func_02010718(s32 b);
-    void func_020107b0();
-    Vec3 func_020107c0();
     void func_02010b18();
     void func_02010b58();
     void func_02010ba4();
@@ -216,8 +202,6 @@ public:
     void func_020127d0(s32 b);
     s32 func_02012810(s32 b);
     void func_02012a88(Vec3 *b);
-    void func_02012b58(s32 b);
-    s32 func_02012b9c();
     void func_02013948();
     void func_02013eb4();
     void func_02013edc();

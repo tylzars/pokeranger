@@ -23,7 +23,6 @@ struct Unk0200db4cA {
 };
 
 s32 func_0200db4c(Unk02003260A *a, s32 b);
-s32 func_0200dc24(Unk02003260A *a);
 void func_0200de44(Unk0206a318C *a, UnkStruct_02007bc4 *b, s32 c, s32 d);
 void func_0200ded4(Unk02040018E *a, Vec3 *b);
 void func_0200ded8(Unk02040018E *a, Vec3 *b, s32 c);

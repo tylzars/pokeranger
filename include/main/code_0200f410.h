@@ -101,6 +101,24 @@ void func_020140ac(Unk02003260A *a, s32 b);
 class Player : public Character {
 public:
     virtual ~Player();
+    virtual s32 func_02002290();
+    virtual s32 func_020022a4();
+    virtual s32 func_020022cc();
+    virtual s32 func_020022e0();
+    virtual s32 func_020022e4();
+    virtual s32 func_020022f0();
+    virtual s32 func_020022f4();
+    virtual void func_020022f8(s32 a);
+    virtual s32 func_02005668();
+    virtual Unk02007048B **func_020023fc();
+    virtual s32 func_0200240c();
+    virtual Vec3 func_02002434();
+    virtual void func_02002458(s32 a, s32 b, s32 c);
+    virtual void func_020024b0();
+    virtual s32 func_020024cc();
+    virtual void func_020024e4();
+    virtual void func_020024f8(s32 a);
+    virtual s32 func_02002524();
     virtual void func_v2(CollCommon *a);
     virtual void vfunc_14();
     virtual s32 func_v70(s32 a, s32 b);
@@ -114,6 +132,24 @@ public:
     /* 490 */ PlayerPad mUnk_490;
     /* 4d4 */ Unk02012ef4E mUnk_4d4;
     /* 508 */ MapFgmHandle mUnk_508[2];
+    /* 548 */ u8 pad_548[0x8];
+    /* 550 */ Unk02003260O *mUnk_550;
+    /* 554 */ Unk02003260M *mUnk_554;
+    /* 558 */ s16 mUnk_558;
+    /* 55a */ s16 mUnk_55a;
+    /* 55c */ u8 pad_55c[0x4];
+    /* 560 */ s32 mUnk_560;
+    /* 564 */ u8 pad_564[0x10];
+    /* 574 */ Unk02007048B *mUnk_574[31];
+    /* 5f0 */ s32 mUnk_5f0;
+    /* 5f4 */ u8 pad_5f4[0x26];
+    /* 61a */ u16 mUnk_61a;
+    /* 61c */ u8 pad_61c[0x54];
+    /* 670 */ s32 mUnk_670;
+    /* 674 */ s32 mUnk_674;
+    /* 678 */ s32 mUnk_678;
+    /* 67c */ u8 pad_67c[0x87];
+    /* 703 */ u8 mUnk_703;
 };
 
 #include "main/code_02003e88.h"
@@ -145,7 +181,6 @@ struct Unk0200f410 {
 void func_020104e4(Unk02003260I *a);
 void func_02010514(Unk02003260I *a);
 void func_02010534(Unk02003260I *a);
-void func_02010828();
 
 #include "main/code_02004f14.h"
 #include "main/code_02005008.h"

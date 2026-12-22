@@ -214,12 +214,12 @@ void UnkStruct_02007bc4::func_0200827c() {
     func_0200fb18(10);
 }
 
-s32 UnkStruct_02007bc4::func_02008238() {
+s32 Player::func_0200240c() {
     if (mUnk_48c == 1) {
         return 1;
     }
     if (mUnk_48c == 2) {
-        if (vfunc_18c() == 0xff) {
+        if (func_020024ec() == 0xff) {
             return 1;
         }
     }

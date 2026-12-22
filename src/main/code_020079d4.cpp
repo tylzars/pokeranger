@@ -1,4 +1,5 @@
 #include "main/code_020079d4.h"
+#include "main/code_0200f410.h"
 
 #pragma thumb off
 
@@ -50,44 +51,44 @@ void func_02007a80(Unk02003260G *a) {
     }
 }
 
-Unk02007048B **UnkStruct_02007bc4::func_02007a70() {
+Unk02007048B **Player::func_020023fc() {
     return (Unk02007048B **) &mUnk_574;
 }
 
-s32 UnkStruct_02007bc4::func_02007a44(s32 a, s32 b, s32 c) {
+void Player::func_02002458(s32 a, s32 b, s32 c) {
     Vec3 v;
     v.x = a;
     v.y = b;
     v.z = c;
-    vfunc_128(&v);
+    func_02002474(&v);
 }
 
-void UnkStruct_02007bc4::func_02007a30(s32 a) {
+void Player::func_020022f8(s32 a) {
     if (mUnk_48c != 1) {
         mUnk_558 = a;
     }
 }
 
-s32 UnkStruct_02007bc4::func_02007a24() {
+s32 Player::func_020022f4() {
     return mUnk_558;
 }
 
-s32 UnkStruct_02007bc4::func_02007a1c() {
+s32 Player::func_020022f0() {
     return 0;
 }
 
-s32 UnkStruct_02007bc4::func_02007a08() {
+s32 Player::func_020022e4() {
     return mUnk_48c == 2 ? mUnk_560 : -1;
 }
 
-s32 UnkStruct_02007bc4::func_02007a00() {
+s32 Player::func_020022cc() {
     return 0;
 }
 
-s32 UnkStruct_02007bc4::func_020079e8() {
+s32 Player::func_020022a4() {
     return mUnk_48c == 1 ? (s32) mUnk_554 : mUnk_55a;
 }
 
-s32 UnkStruct_02007bc4::func_020079d4() {
+s32 Player::func_02002290() {
     return mUnk_48c == 1 ? 1 : 2;
 }

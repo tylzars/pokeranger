@@ -1,4 +1,5 @@
 #include "main/code_0200db4c.h"
+#include "main/code_0200f410.h"
 #include "main/code_02002398.h"
 #include "main/code_0205611c.h"
 #include "main/code_02047210.h"
@@ -113,7 +114,7 @@ s32 UnkStruct_02007bc4::func_0200dd00() {
     return mUnk_612;
 }
 
-s32 UnkStruct_02007bc4::func_0200dca0() {
+s32 Player::func_02002524() {
     s32 r = mUnk_5f0;
     if (r == 0x34 || r == 0x35 || r == 0x2c || r == 0x2a || r == 0x37 || r == 0x39 || r == 0x3b || r == 0x3d ||
         (u32) (r - 13) <= 3) {
@@ -140,14 +141,14 @@ s32 UnkStruct_02007bc4::func_0200dc54(s32 b) {
     return r;
 }
 
-s32 func_0200dc24(Unk02003260A *a) {
-    if (a->mUnk_5f0 == 9) {
+s32 Player::func_02005668() {
+    if (mUnk_5f0 == 9) {
         return 0;
     }
-    if (a->mUnk_5f0 == 10) {
+    if (mUnk_5f0 == 10) {
         return 0;
     }
-    return ((Character *) a)->Character::func_02005668();
+    return Character::func_02005668();
 }
 
 void UnkStruct_02007bc4::func_0200dc0c() {

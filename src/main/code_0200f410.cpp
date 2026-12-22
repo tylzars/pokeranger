@@ -686,13 +686,13 @@ void func_02012c44(UnkStruct_02007bc4 *a) {
     a->mUnk_4ab = 1;
 }
 
-s32 UnkStruct_02007bc4::func_02012b9c() {
+s32 Player::func_020022e0() {
     s32 b;
     Unk02003260M *c;
     if (mUnk_48c == 1) {
         return data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mUnk_558]].mUnk_000;
     } else if (mUnk_48c == 2) {
-        b = vfunc_10();
+        b = func_020022a4();
         if (b < 0) {
             return 2;
         }
@@ -709,7 +709,7 @@ s32 UnkStruct_02007bc4::func_02012b9c() {
     return 2;
 }
 
-void UnkStruct_02007bc4::func_02012b58(s32 b) {
+void Player::func_020024f8(s32 b) {
     mUnk_41e = b;
     if (b == 255) {
         mUnk_418 = mUnk_418 & ~0x10000;
@@ -1678,9 +1678,9 @@ void UnkStruct_02007bc4::vfunc_14c(Unk0206549c *b) {
     }
 }
 
-void func_02010828() {}
+void Player::func_020024b0() {}
 
-Vec3 UnkStruct_02007bc4::func_020107c0() {
+Vec3 Player::func_02002434() {
     Vec3 v;
     Vec3 w;
     func_020b1468(&v, mUnk_550->mUnk_0c << 9, mUnk_550->mUnk_0d << 9, 0);
@@ -1691,7 +1691,7 @@ Vec3 UnkStruct_02007bc4::func_020107c0() {
     return v;
 }
 
-void UnkStruct_02007bc4::func_020107b0() {
+void Player::func_020024e4() {
     mUnk_61a = 60;
 }
 

@@ -143,7 +143,7 @@ s32 UnkStruct_02007bc4::func_020088c0(Unk02003260A *a) {
     return 1;
 }
 
-s32 UnkStruct_02007bc4::func_020088b0() {
+s32 Player::func_020024cc() {
     mUnk_703 = 0;
     return 1;
 }
