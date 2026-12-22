@@ -7,14 +7,6 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-void func_020da9a4(void) {
-    data_020f15b8();
-}
-
-void func_020da9c4(void) {
-    func_020d2c84();
-}
-
 extern "C" void __cxa_vec_delete(void *a, u32 b, u32 c, void (*d)(void *)) {
     if (a == 0) {
         return;
@@ -24,3 +16,13 @@ extern "C" void __cxa_vec_delete(void *a, u32 b, u32 c, void (*d)(void *)) {
     }
     func_020b20b0((u8 *) a - c);
 }
+
+void func_020da9c4(void) {
+    func_020d2c84();
+}
+
+void func_020da9a4(void) {
+    data_020f15b8();
+}
+
+void (*data_020f15b8)(void) = func_020da9c4;

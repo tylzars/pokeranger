@@ -5,6 +5,8 @@
 
 #pragma thumb on
 
+MessageBitmap *data_020f4748;
+
 MessageBitmap::MessageBitmap() {
     data_020f4748 = this;
     mUnk_04 = 2;

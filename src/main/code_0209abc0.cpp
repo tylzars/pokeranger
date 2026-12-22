@@ -12,10 +12,18 @@
 
 #pragma thumb on
 
+const Unk0209accc data_020df1d8[8] = {
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},   {2, 17, 28, 6, 5, 1, 0, 1, 2, 1}, {2, 17, 28, 6, 5, 1, 0, 1, 2, 1},
+    {2, 17, 28, 6, 5, 1, 0, 1, 0, 1}, {2, 21, 28, 2, 5, 1, 0, 1, 2, 1}, {2, 17, 28, 6, 5, 1, 0, 1, 2, 1},
+    {2, 17, 28, 6, 5, 1, 0, 1, 2, 1}, {2, 19, 28, 4, 5, 1, 0, 1, 2, 0},
+};
+
+const Unk0209accc *data_020f4758;
+
 MessageWindow *func_0209accc(u8 a) {
     UnkStruct_020ad118 g;
     MessageWindow *e;
-    Unk0209accc *p;
+    const Unk0209accc *p;
     u8 h;
     u8 i;
     u8 j;

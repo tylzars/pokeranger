@@ -7,8 +7,6 @@ struct Unk020b6714;
 
 extern Unk020b6714 *data_020f5008;
 
-void func_020b6524();
-
 extern void (*data_027c0000[22])(void);
 
 OSIrqMask func_020b1064(OSIrqMask a);

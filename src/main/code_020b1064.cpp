@@ -7,6 +7,8 @@
 
 #pragma thumb off
 
+void (*data_020f4fd4)();
+
 void func_020b117c(u32 *a, u32 *b) {
     while ((reg_CP_DIVCNT & 0x8000) != 0) {
     }
@@ -22,7 +24,7 @@ void func_020b1174() {}
 
 void func_020b1118() {
     if (data_020f5008 != 0) {
-        func_020b6524();
+        func_020b6524(data_020f5008);
     }
     if (data_020f4fd4 != 0) {
         data_020f4fd4();

@@ -17,8 +17,8 @@ struct Unk0209accc {
     /* 0x09 */ u8 mUnk_09;
 };
 
-extern Unk0209accc data_020df1d8[];
-extern Unk0209accc *data_020f4758;
+extern const Unk0209accc data_020df1d8[8];
+extern const Unk0209accc *data_020f4758;
 
 MessageWindow *func_0209accc(u8 a);
 MessageWindow *func_0209ac60(u8 a, s32 b, s32 c);

@@ -25,6 +25,7 @@
 #include "main/code_02003260.h"
 #include "main/code_02017a30.h"
 #include "main/code_0201a2bc.h"
+#include "main/code_0201f8d4.h"
 #include "main/code_0201a5c8.h"
 #include "main/code_0201e754.h"
 #include "main/code_0201f150.h"
@@ -55,6 +56,7 @@
 #pragma thumb on
 
 Unk020f4fb0 *data_020f4fb0;
+Unk020f4fb4 *data_020f4fb4;
 
 static inline s32 func_020a56b8_inline(Unk020b2bfc *r, u32 n) {
     u32 a;

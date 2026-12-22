@@ -4294,7 +4294,7 @@ _ZN13MessageBitmap7func_v1Ev kind:function(thumb,size=0xa) addr:0x02097e70
 _ZN13MessageBitmap7func_v0Ev kind:function(thumb,size=0x28) addr:0x02097e7c
 _Z13func_02097ea4P13MessageBitmapiiPh kind:function(thumb,size=0x32) addr:0x02097ea4
 _Z13func_02097ed8P13MessageBitmapi kind:function(thumb,size=0x18) addr:0x02097ed8
-_ZN13MessageBitmapD1Ev kind:function(thumb,size=0x20) addr:0x02097ef0
+_ZN13MessageBitmapD2Ev kind:function(thumb,size=0x20) addr:0x02097ef0
 _ZN13MessageBitmapC2Ev kind:function(thumb,size=0x18) addr:0x02097f10
 _Z13func_02097f28i kind:function(thumb,size=0x24) addr:0x02097f28
 _Z13func_02097f4cP11Unk02097f4cS0_ kind:function(thumb,size=0x26) addr:0x02097f4c
@@ -6501,25 +6501,25 @@ data_020e4884 kind:data(any) addr:0x020e4884
 data_020e4894 kind:data(any) addr:0x020e4894
 _ZTV7Control kind:data(any) addr:0x020e48a0
 data_020e48a8 kind:data(any) addr:0x020e48a8
-data_020e48d0 kind:data(any) addr:0x020e48d0
-data_020e48dc kind:data(any) addr:0x020e48dc
+_ZTS7Control kind:data(any) addr:0x020e48d0
+_ZTI7Control kind:data(any) addr:0x020e48dc
 _ZTV18CharacterHandleKey kind:data(any) addr:0x020e48e4
 data_020e48ec kind:data(any) addr:0x020e48ec
 _ZTV17TPTargetCharacter kind:data(any) addr:0x020e48f4
 data_020e48fc kind:data(any) addr:0x020e48fc
 data_020e4918 kind:data(any) addr:0x020e4918
-data_020e4924 kind:data(any) addr:0x020e4924
-data_020e4930 kind:data(any) addr:0x020e4930
-data_020e493c kind:data(any) addr:0x020e493c
+_ZTI11ControlTurn kind:data(any) addr:0x020e4924
+_ZTI15ControlTurnChar kind:data(any) addr:0x020e4930
+_ZTI11ControlWalk kind:data(any) addr:0x020e493c
 data_020e4948 kind:data(any) addr:0x020e4948
-data_020e4954 kind:data(any) addr:0x020e4954
+_ZTI11ControlMove kind:data(any) addr:0x020e4954
 data_020e4960 kind:data(any) addr:0x020e4960
 data_020e496c kind:data(any) addr:0x020e496c
 data_020e4978 kind:data(any) addr:0x020e4978
-data_020e4988 kind:data(any) addr:0x020e4988
-data_020e4998 kind:data(any) addr:0x020e4998
-data_020e49a8 kind:data(any) addr:0x020e49a8
-data_020e49b8 kind:data(any) addr:0x020e49b8
+_ZTS11ControlWalk kind:data(any) addr:0x020e4988
+_ZTS11ControlMove kind:data(any) addr:0x020e4998
+_ZTS11ControlTurn kind:data(any) addr:0x020e49a8
+_ZTS15ControlTurnChar kind:data(any) addr:0x020e49b8
 data_020e49cc kind:data(any) addr:0x020e49cc
 data_020e49e0 kind:data(any) addr:0x020e49e0
 data_020e49f4 kind:data(any) addr:0x020e49f4
@@ -6992,10 +6992,10 @@ data_020e7140 kind:data(any) addr:0x020e7140
 data_020e7148 kind:data(any) addr:0x020e7148
 data_020e7150 kind:data(any) addr:0x020e7150
 data_020e7158 kind:data(any) addr:0x020e7158
-data_020e7160 kind:data(any) addr:0x020e7160
+_ZTI18UnkStruct_020b7ac8 kind:data(any) addr:0x020e7160
 data_020e7168 kind:data(any) addr:0x020e7168
 data_020e7174 kind:data(any) addr:0x020e7174
-data_020e7184 kind:data(any) addr:0x020e7184
+_ZTS18UnkStruct_020b7ac8 kind:data(any) addr:0x020e7184
 _ZTV12MapFgmHandle kind:data(any) addr:0x020e7198
 data_020e71a0 kind:data(any) addr:0x020e71a0
 data_020e71cc kind:data(any) addr:0x020e71cc
@@ -7393,7 +7393,7 @@ data_020e8fec kind:data(any) addr:0x020e8fec
 _ZTVN13ScrollBarBase8ArrowObjE kind:data(any) addr:0x020e9000
 data_020e9008 kind:data(any) addr:0x020e9008
 data_020e9024 kind:data(any) addr:0x020e9024
-_ZTV12Unk0208e19cB kind:data(any) addr:0x020e9038
+_ZTV8TouchObj kind:data(any) addr:0x020e9038
 data_020e9040 kind:data(any) addr:0x020e9040
 data_020e9054 kind:data(any) addr:0x020e9054
 data_020e9074 kind:data(any) addr:0x020e9074
@@ -8298,15 +8298,17 @@ data_020eef24 kind:data(any) addr:0x020eef24 local
 .L_020ef022 kind:label(arm) addr:0x020ef022
 @6139 kind:data(any) addr:0x020ef08c local
 @6140 kind:data(any) addr:0x020ef094 local
-data_020ef0a0 kind:data(any) addr:0x020ef0a0
-data_020ef0ac kind:data(any) addr:0x020ef0ac
-data_020ef0b8 kind:data(any) addr:0x020ef0b8
-data_020ef0c4 kind:data(any) addr:0x020ef0c4
-data_020ef0e0 kind:data(any) addr:0x020ef0e0
-data_020ef0fc kind:data(any) addr:0x020ef0fc
+_ZTI23ScriptControlLookPlayer kind:data(any) addr:0x020ef0a0
+_ZTI22ScriptControlRandomDir kind:data(any) addr:0x020ef0ac
+_ZTI23ScriptControlRandomWalk kind:data(any) addr:0x020ef0b8
+_ZTS22ScriptControlRandomDir kind:data(any) addr:0x020ef0c4
+_ZTS23ScriptControlLookPlayer kind:data(any) addr:0x020ef0e0
+_ZTS23ScriptControlRandomWalk kind:data(any) addr:0x020ef0fc
+_ZTV22ScriptControlRandomDir kind:data(any) addr:0x020ef118
 data_020ef120 kind:data(any) addr:0x020ef120
 _ZTV23ScriptControlRandomWalk kind:data(any) addr:0x020ef148
 data_020ef150 kind:data(any) addr:0x020ef150
+_ZTV23ScriptControlLookPlayer kind:data(any) addr:0x020ef178
 data_020ef180 kind:data(any) addr:0x020ef180
 @4034 kind:data(any) addr:0x020ef1a8 local
 @4066 kind:data(any) addr:0x020ef1b4 local
@@ -8496,6 +8498,7 @@ data_020f1134 kind:data(any) addr:0x020f1134 local
 data_020f114c kind:data(any) addr:0x020f114c
 data_020f1154 kind:data(any) addr:0x020f1154
 data_020f1164 kind:data(any) addr:0x020f1164
+_ZTV18UnkStruct_020b7ac8 kind:data(any) addr:0x020f116c
 data_020f1174 kind:data(any) addr:0x020f1174
 data_020f11a0 kind:data(any) addr:0x020f11a0 local
 gDispOn kind:data(any) addr:0x020f11bc
@@ -8666,18 +8669,6 @@ data_020f44cc kind:bss addr:0x020f44cc
 data_020f44d0 kind:bss addr:0x020f44d0
 data_020f44d4 kind:bss addr:0x020f44d4
 data_020f44d8 kind:bss addr:0x020f44d8
-data_020f44e4 kind:bss addr:0x020f44e4
-data_020f44f0 kind:bss addr:0x020f44f0
-data_020f44fc kind:bss addr:0x020f44fc
-data_020f4508 kind:bss addr:0x020f4508
-data_020f4514 kind:bss addr:0x020f4514
-data_020f4520 kind:bss addr:0x020f4520
-data_020f452c kind:bss addr:0x020f452c
-data_020f4538 kind:bss addr:0x020f4538
-data_020f4544 kind:bss addr:0x020f4544
-data_020f4550 kind:bss addr:0x020f4550
-data_020f455c kind:bss addr:0x020f455c
-data_020f4568 kind:bss addr:0x020f4568
 data_020f4580 kind:bss addr:0x020f4580
 data_020f4584 kind:bss addr:0x020f4584
 data_020f4588 kind:bss addr:0x020f4588
