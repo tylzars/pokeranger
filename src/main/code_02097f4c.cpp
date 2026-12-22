@@ -527,7 +527,7 @@ u32 func_0209836c(Unk02097f4c *a, u32 b, u16 *c) {
     s32 h;
     Unk020982c0B *p;
     if ((b >> 16) != 1000) {
-        func_020cbe2c(&f);
+        InitFile(&f);
         const char *q = func_0209898c(b);
         d.mUnk_00 = 0;
         if (func_020b45b8(&f, q) != 0) {

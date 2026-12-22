@@ -122,7 +122,7 @@ NameselectPlayer::NameselectPlayer(u8 a) : mUnk_2b0(0) {
     Unk020b4f84 u;
     FSFile f;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (a == 0) {
         func_020b45b8(&f, "mainmenu/icon_hero.dat");
     } else {
@@ -159,7 +159,7 @@ NameselectPlayerS::NameselectPlayerS(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2c8(
     Unk020b4f84 u;
     FSFile f;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (mUnk_2c8 == 0) {
         func_020b45b8(&f, "player/hero");
     } else {
@@ -251,7 +251,7 @@ NameselectSetString::NameselectSetString(s32 a) {
     mUnk_18 = 0;
     mUnk_1c = 0;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     func_020b45b8(&f, "mainmenu/charmake_cursor.dat");
     mUnk_1c = func_020b20e8(func_020fcac8_inline2(&f, 1));
     func_020b44a0(&f, mUnk_1c, 0);
@@ -559,7 +559,7 @@ ModeNameselect::ModeNameselect()
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1a00;
     Unk020aef18E l(&mUnk_158);
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     func_020b45b8(&f, "mainmenu/menu_syoumei2.dat");
     mUnk_1194 = (u8 *) func_020b20e8(func_020fcac8_inline2(&f, 1));
     func_020b44a0(&f, mUnk_1194, 0);
@@ -699,7 +699,7 @@ MenuNameselectBase::MenuNameselectBase(const Unk020737c8D &a)
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1a00;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     func_020b45b8(&f, "mainmenu/menu_syoumei4.dat");
     mUnk_15e8 = func_020b20e8(func_020fcac8_inline2(&f, 1));
     func_020b44a0(&f, mUnk_15e8, 0);
@@ -816,8 +816,8 @@ void MenuNameselectBase::func_ov005_020fb75c() {
         func_020965c8(&mUnk_05c4, x);
         DC_FlushRange(mUnk_05c4.mUnk_04, mUnk_05c4.mUnk_08);
         u32 *w = mUnk_05c4.mUnk_04;
-        func_020c4a8c(w, m * 32 + func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_15f0)),
-                      mUnk_05c4.mUnk_08);
+        LoadBG2Char(w, m * 32 + func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_15f0)),
+                    mUnk_05c4.mUnk_08);
         m += 44;
     }
     func_02096610(&mUnk_05c4, 9, 2, mUnk_0044);
@@ -862,8 +862,8 @@ void MenuNameselectBase::func_ov005_020fb75c() {
     DC_FlushRange(mUnk_05c4.mUnk_04, mUnk_05c4.mUnk_08);
     {
         u32 *w = mUnk_05c4.mUnk_04;
-        func_020c4a8c(w, m * 32 + func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_15f0)),
-                      mUnk_05c4.mUnk_08);
+        LoadBG2Char(w, m * 32 + func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_15f0)),
+                    mUnk_05c4.mUnk_08);
     }
 }
 
@@ -1078,7 +1078,7 @@ void MenuNameselectInput::func_ov005_020fadd4(s32 a) {
     BgDesc *p;
     u32 n;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (mUnk_1044 == 0) {
         func_020b45b8(&f, "menubg/menu_toumei.dat");
         mUnk_1044 = func_020b20e8(func_020fcac8_inline2(&f, 1));
@@ -1251,7 +1251,7 @@ void MenuNameselectConfirm::func_ov005_020fa6fc() {
     FSFile f;
     BgDesc *p;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (mUnk_1044 == 0) {
         func_020b45b8(&f, "menubg/menu_toumei.dat");
         mUnk_1044 = func_020b20e8(func_020fcac8_inline2(&f, 1));
@@ -1309,7 +1309,7 @@ MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &a) : MenuNamesele
     mUnk_165c = 0;
     mUnk_1660 = 0;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     func_020b45b8(&f, "mainmenu/icon_syoumei.dat");
     mUnk_1640 = func_020b20e8(func_020fcac8_inline2(&f, 1));
     func_020b44a0(&f, mUnk_1640, 0);

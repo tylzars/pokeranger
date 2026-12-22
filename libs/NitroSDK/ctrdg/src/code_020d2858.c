@@ -11,30 +11,30 @@
 void DC_InvalidateRange(void *a, u32 b);
 void DC_FlushAll(void);
 void WaitByLoop(s32 a);
-void func_020c9fb8(void);
+void InitFifoLink(void);
 
-static s32 data_020f9d64;
-s32 (*data_020f9d6c)(void);
-static s32 data_020f9d68;
-static Unk020f9d80 data_020f9d80 __attribute__((aligned(32)));
+static s32 gCartridgeInfoLoaded;
+s32 (*gCartridgePulledOutCallback)(void);
+static s32 gCartridgeInitialized;
+static CartridgeHeaderBuffer gCartridgeHeaderBuffer __attribute__((aligned(32)));
 
-void func_020d2a24(void) {
-    if (data_020f9d68 != 0) {
+void InitCartridge(void) {
+    if (gCartridgeInitialized != 0) {
         return;
     }
-    data_020f9d68 = 1;
+    gCartridgeInitialized = 1;
     CTRDGi_InitCommon();
-    func_020c9fb8();
+    InitFifoLink();
     while (PXI_IsCallbackReady(13, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(13, CTRDGi_CallbackForInitModuleInfo);
-    func_020d2858();
+    InitModuleInfo();
     PXI_SetFifoRecvCallback(13, 0);
-    PXI_SetFifoRecvCallback(13, func_020d27bc);
-    data_020f9d6c = 0;
+    PXI_SetFifoRecvCallback(13, PulledOutCallback);
+    gCartridgePulledOutCallback = 0;
 }
 
-void func_020d2858(void) {
+void InitModuleInfo(void) {
     CTRDGLockByProc a;
     CTRDGLockByProc b;
     u32 irq;
@@ -42,12 +42,12 @@ void func_020d2858(void) {
     u16 ime;
     s32 i;
     CTRDGModuleInfo *m;
-    Unk020f9d80 *d;
+    CartridgeHeaderBuffer *d;
 
-    if (data_020f9d64 != 0) {
+    if (gCartridgeInfoLoaded != 0) {
         return;
     }
-    data_020f9d64 = 1;
+    gCartridgeInfoLoaded = 1;
     if ((*(vu16 *) 0x04000300 & 1) == 0) {
         return;
     }
@@ -58,22 +58,22 @@ void func_020d2858(void) {
     x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle(&b);
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~0x8000;
-    DC_InvalidateRange((u8 *) &data_020f9d80 + 0x80, 0x40);
-    MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) &data_020f9d80 + 0x80, 0x40);
+    DC_InvalidateRange((u8 *) &gCartridgeHeaderBuffer + 0x80, 0x40);
+    MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) &gCartridgeHeaderBuffer + 0x80, 0x40);
     reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~0x8000) | (x << 15);
     CTRDGi_RestoreAccessCycle(&b);
     CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &a);
-    d = &data_020f9d80;
+    d = &gCartridgeHeaderBuffer;
     m = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
-    m->mIdHalfword = d->mUnk_be;
+    m->mIdHalfword = d->mIdHalfword;
     for (i = 0; i < 3; i++) {
-        m->mExLsiId[i] = d->mUnk_b5[i];
+        m->mExLsiId[i] = d->mExLsiId[i];
     }
-    m->mMakerCode = d->mUnk_b0;
-    m->mIdWord = d->mUnk_ac;
-    MIi_CpuCopy32((void *) 0xffff0020, data_020f9d80.mUnk_04, 0x9c);
+    m->mMakerCode = d->mMakerCode;
+    m->mIdWord = d->mIdWord;
+    MIi_CpuCopy32((void *) 0xffff0020, gCartridgeHeaderBuffer.mUnk_04, 0x9c);
     DC_FlushAll();
-    CTRDGi_SendtoPxi((((u32) &data_020f9d80 - 0x02000000) >> 5 << 6) | 1);
+    CTRDGi_SendtoPxi((((u32) &gCartridgeHeaderBuffer - 0x02000000) >> 5 << 6) | 1);
     while (CTRDGi_Work[0] != 1) {
         WaitByLoop(1);
     }

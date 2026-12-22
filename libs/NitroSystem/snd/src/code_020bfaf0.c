@@ -42,12 +42,12 @@ void func_020c1204(s32 a, NNSSndHeap *b) {
     for (i = 0; i < 8; i++) {
         NNS_FndAppendListObject(&sFreeCommandList, &data_020f5ad8[i]);
     }
-    func_020c6f30(&data_020f5ac4);
+    InitMutex(&data_020f5ac4);
     data_020f5ab4 = data_020f5c60;
     p = data_020f6318;
     for (i = 0; i < 4; i++, p++) {
         p->mActiveFlag = 0;
-        func_020cbe2c(&p->mFile);
+        InitFile(&p->mFile);
         func_020bd9b4(&p->mStream);
         p->mUnk_144 = i;
         p->mUnk_120 = 0;
@@ -328,9 +328,9 @@ void func_020c0a48(NNSSndStrmPlayer *a, s32 b) {
 }
 
 void func_020c09a4(NNSSndStrmPlayer *a) {
-    func_020c6ea4(&data_020f5e60.mUnk_498);
+    LockMutex(&data_020f5e60.mUnk_498);
     if (data_020f5ab0 != 0) {
-        func_020c6ea4(&data_020f5ab0->mUnk_498);
+        LockMutex(&data_020f5ab0->mUnk_498);
     }
     if (a->mPlayFlag) {
         NNS_SndStrmStop(&a->mStream);
@@ -339,9 +339,9 @@ void func_020c09a4(NNSSndStrmPlayer *a) {
         a->mUnk_168(a);
     }
     func_020c0930(a);
-    func_020c6e34(&data_020f5e60.mUnk_498);
+    UnlockMutex(&data_020f5e60.mUnk_498);
     if (data_020f5ab0 != 0) {
-        func_020c6e34(&data_020f5ab0->mUnk_498);
+        UnlockMutex(&data_020f5ab0->mUnk_498);
     }
 }
 
@@ -380,9 +380,9 @@ void func_020c08a8(NNSSndStrmPlayer *a) {
 }
 
 void func_020c0830(Unk020f5ab0 *a, u32 b) {
-    func_020c64f4(&a->mUnk_00, func_020bf8c4, a, &a->mUnk_494, 0x400, b);
+    CreateThread(&a->mUnk_00, func_020bf8c4, a, &a->mUnk_494, 0x400, b);
     NNS_FndInitList(&a->mUnk_4ac, 0);
-    func_020c6f30(&a->mUnk_498);
+    InitMutex(&a->mUnk_498);
     a->mUnk_494 = 0;
     OS_WakeupThreadDirect(&a->mUnk_00);
 }
@@ -456,9 +456,9 @@ void func_020c0638(s32 a, s32 b, NNSSndStrmPlayer *c) {
     if (a != (s32) c->mUnk_128) {
         return;
     }
-    func_020c6ea4(&data_020f5e60.mUnk_498);
+    LockMutex(&data_020f5e60.mUnk_498);
     if (data_020f5ab0 != 0) {
-        func_020c6ea4(&data_020f5ab0->mUnk_498);
+        LockMutex(&data_020f5ab0->mUnk_498);
     }
     func_020c09a4(c);
     c->mUnk_128 = 0;
@@ -468,9 +468,9 @@ void func_020c0638(s32 a, s32 b, NNSSndStrmPlayer *c) {
         NNS_SndStrmFreeChannel(&c->mStream);
         c->mAllocChannelCount = 0;
     }
-    func_020c6e34(&data_020f5e60.mUnk_498);
+    UnlockMutex(&data_020f5e60.mUnk_498);
     if (data_020f5ab0 != 0) {
-        func_020c6e34(&data_020f5ab0->mUnk_498);
+        UnlockMutex(&data_020f5ab0->mUnk_498);
     }
 }
 
@@ -510,7 +510,7 @@ void func_020c04e4(s32 a, s32 b, void **c, s32 d, s32 g1, NNSSndStrmPlayer *e) {
     }
     e->mCommandCount++;
     NNS_FndAppendListObject(&h->mUnk_4ac, g);
-    func_020c63a4(&h->mUnk_494);
+    WakeupThread(&h->mUnk_494);
 }
 
 void func_020c0380(NNSSndStrmPlayer *a) {
@@ -707,7 +707,7 @@ void func_020bfaf0(LoadCommand *a) {
             if (i < b->mUnk_be) {
                 u32 y;
                 if (b->mUnk_bc == 2) {
-                    func_020c6ea4(&data_020f5ac4);
+                    LockMutex(&data_020f5ac4);
                     h = data_020f5ab4;
                 }
                 y = b->mUnk_164(b, h, x, s + i * k);
@@ -717,7 +717,7 @@ void func_020bfaf0(LoadCommand *a) {
                     z = 0;
                     b->mUnk_10c_5 = 1;
                     if (b->mUnk_bc == 2) {
-                        func_020c6e34(&data_020f5ac4);
+                        UnlockMutex(&data_020f5ac4);
                     }
                     break;
                 }
@@ -748,7 +748,7 @@ void func_020bfaf0(LoadCommand *a) {
                     if (j < r + m) {
                         *p = func_020bfaf0_inline(u, *c & 15);
                     }
-                    func_020c6e34(&data_020f5ac4);
+                    UnlockMutex(&data_020f5ac4);
                 }
             } else if (b->mUnk_10c_6) {
                 MI_CpuFill8(h, 0, t);

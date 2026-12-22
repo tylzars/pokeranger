@@ -1,5 +1,5 @@
     .text
-    .extern data_020f6c14
+    .extern gDebugExceptionVector
     .extern OSi_GetAndDisplayContext
     .arm
 
@@ -59,14 +59,14 @@ OS_SetProtectionRegion2:
     bx lr
     .size OS_SetProtectionRegion2, . - OS_SetProtectionRegion2
 
-// Exception handler (func_020c7d04 stores its address in a word of main RAM): calls the handler in
-// data_020f6c14 first when one is set, saves r0-r3, sp and lr just below the start of main RAM and runs on that
+// Exception handler (InitException stores its address in a word of main RAM): calls the handler in
+// gDebugExceptionVector first when one is set, saves r0-r3, sp and lr just below the start of main RAM and runs on that
 // stack, calls OSi_GetAndDisplayContext (save the context, call the user callback) when in func_020d2c84 or undefined mode,
 // then stops in an endless loop.
     .global OSi_ExceptionHandler
     .type OSi_ExceptionHandler, @function
 OSi_ExceptionHandler:
-    // a handler in data_020f6c14: call it first (lr = the next instruction)
+    // a handler in gDebugExceptionVector: call it first (lr = the next instruction)
     ldr ip, OSi_ExceptionHandler_first_handler
     ldr ip, [ip]
     cmp ip, #0
@@ -93,7 +93,7 @@ OSi_ExceptionHandler_check_undefined:
     bne OSi_ExceptionHandler_stop
     bl OSi_GetAndDisplayContext
 OSi_ExceptionHandler_stop:
-    // no handler in data_020f6c14: loop here forever
+    // no handler in gDebugExceptionVector: loop here forever
     ldr ip, OSi_ExceptionHandler_first_handler
     ldr ip, [ip]
     cmp ip, #0
@@ -109,7 +109,7 @@ OSi_ExceptionHandler_hang_with_handler:
     bx lr
 OSi_ExceptionHandler_first_handler:
     // the handler called before anything else (0: none)
-    .word data_020f6c14
+    .word gDebugExceptionVector
 OSi_ExceptionHandler_save_area_top:
     // the saved registers go just below this address
     .word 0x02000000

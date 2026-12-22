@@ -7,7 +7,7 @@ u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void func_020cebe4(void);
 
-s32 func_020cf2f4(void *a) {
+s32 GetTime(void *a) {
     rtcWork.mCommonResult = RTC_GetTimeAsync(a, RtcGetResultCallback, 0);
     if (rtcWork.mCommonResult == 0) {
         func_020cebe4();
@@ -15,7 +15,7 @@ s32 func_020cf2f4(void *a) {
     return rtcWork.mCommonResult;
 }
 
-s32 func_020cf264(void *a, void *b, void (*c)(s32), s32 d) {
+s32 GetDateAndTimeAsync(void *a, void *b, void (*c)(s32), s32 d) {
     u32 e;
 
     e = OS_DisableInterrupts();
@@ -31,14 +31,14 @@ s32 func_020cf264(void *a, void *b, void (*c)(s32), s32 d) {
     rtcWork.mBuffer[1] = b;
     rtcWork.mCallback = (RTCCallback) c;
     rtcWork.mCallbackArg = (void *) d;
-    if (func_020cf55c() != 0) {
+    if (SendReadDateTimeCommand() != 0) {
         return RTC_RESULT_SUCCESS;
     }
     return RTC_RESULT_SEND_ERROR;
 }
 
-s32 func_020cf220(void *a, void *b) {
-    rtcWork.mCommonResult = func_020cf264(a, b, RtcGetResultCallback, 0);
+s32 GetDateAndTime(void *a, void *b) {
+    rtcWork.mCommonResult = GetDateAndTimeAsync(a, b, RtcGetResultCallback, 0);
     if (rtcWork.mCommonResult == 0) {
         func_020cebe4();
     }

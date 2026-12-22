@@ -3,7 +3,7 @@
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
-void func_020cb978(FSFile *file) {
+void CancelFile(FSFile *file) {
     u32 a;
     u32 b;
 

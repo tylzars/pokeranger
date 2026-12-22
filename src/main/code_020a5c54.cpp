@@ -103,7 +103,7 @@ static inline u32 func_020a5ec8_inline2(FSFile *f, s32 n) {
 
 Unk020a5c54 *func_020a5ec8(Unk020a5c54 *waza) {
     FSFile file;
-    func_020cbe2c(&file);
+    InitFile(&file);
     func_020b45b8(&file, "snd_waza.sad");
     waza->mUnk_08 = (u8 *) func_020b20e8(func_020a5ec8_inline2(&file, 1));
     func_020b44a0(&file, waza->mUnk_08, 0);

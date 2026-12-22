@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 func_020ce6d4(u16 a, u16 b);
+u32 WriteRegister(u16 a, u16 b);
 
 #ifdef __cplusplus
 }

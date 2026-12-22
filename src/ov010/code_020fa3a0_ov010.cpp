@@ -51,12 +51,12 @@ struct TitleBankFuncs {
 };
 
 static const TitleSuffixes gTitleSuffixes = {{"c", "p", "s"}};
-static const TitleLoaders gTitleCharsLoaders = {{func_020c4bc4, func_020c4c2c, func_020c4af4, func_020c4b5c}};
+static const TitleLoaders gTitleCharsLoaders = {{LoadBG0CharSub, LoadBG0Char, LoadBG1CharSub, LoadBG1Char}};
 static const TitleLoaders gTitlePaletteLoaders = {
     {GXS_LoadBGExtPltt, GX_LoadBGExtPltt, GXS_LoadBGExtPltt, GX_LoadBGExtPltt}};
-static const TitleLoaders gTitleScreenLoaders = {{func_020c4f04, func_020c4f6c, func_020c4e34, func_020c4e9c}};
+static const TitleLoaders gTitleScreenLoaders = {{LoadBG0ScrSub, LoadBG0Scr, LoadBG1ScrSub, LoadBG1Scr}};
 static const TitleBankFuncs gTitlePlttBankFuncs = {
-    {{func_020c460c, func_020c454c}, {GX_BeginLoadBGExtPltt, GX_EndLoadBGExtPltt}}};
+    {{BeginLoadBGExtPltt, EndLoadBGExtPltt}, {GX_BeginLoadBGExtPltt, GX_EndLoadBGExtPltt}}};
 static const TitleStems gTitleStems = {{"pokemonco", "nintendo", "creatures", "hallab"}};
 
 #pragma thumb on

@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-u32 func_020cf5cc(void);
-u32 func_020cf5e0(void);
-u32 func_020cf5fc(void);
-void func_020cf658(u32 a);
+u32 CARD_GetResultCode(void);
+u32 IsCardInitialized(void);
+u32 WaitCardAsync(void);
+void EnableCard(u32 a);
 
 #ifdef __cplusplus
 }

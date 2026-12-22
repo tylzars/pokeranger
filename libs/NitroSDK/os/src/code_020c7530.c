@@ -3,49 +3,49 @@
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 state);
 
-Unk020c7530 *data_020f6be8[9];
+OSHeapInfo *gHeapInfos[9];
 
-static inline Unk020c7530N *func_020c7530_inline(Unk020c7530E *e) {
-    return e->mUnk_04;
+static inline Unk020c7530N *func_020c7530_inline(HeapDesc *e) {
+    return e->mFree;
 }
 
-s32 func_020c7530(s32 a, s32 b) {
+s32 CheckHeap(s32 a, s32 b) {
     s32 total = 0;
     s32 x = 0;
     s32 result = -1;
     u32 s;
-    Unk020c7530 *h;
+    OSHeapInfo *h;
     Unk020c7530N *k;
-    Unk020c7530E *e;
+    HeapDesc *e;
     Unk020c7530N *n;
     Unk020c7530N *m;
     s32 size;
 
     s = OS_DisableInterrupts();
-    h = data_020f6be8[a];
-    if (h->mUnk_10 == 0) {
+    h = gHeapInfos[a];
+    if (h->mHeapArray == 0) {
         goto done;
     }
     if (b < 0) {
         goto done;
     }
-    if (b >= h->mUnk_04) {
+    if (b >= h->mNumHeaps) {
         goto done;
     }
-    e = &h->mUnk_10[b];
-    size = e->mUnk_00;
+    e = &h->mHeapArray[b];
+    size = e->mSize;
     if (size < 0) {
         goto done;
     }
-    n = e->mUnk_08;
+    n = e->mAllocated;
     if (n != 0 && n->prev != 0) {
         goto done;
     }
     while (n != 0) {
-        if (h->mUnk_08 > n) {
+        if (h->mArenaStart > n) {
             goto done;
         }
-        if (n >= h->mUnk_0c) {
+        if (n >= h->mArenaEnd) {
             goto done;
         }
         if ((u32) n & 31) {
@@ -75,12 +75,12 @@ s32 func_020c7530(s32 a, s32 b) {
         goto done;
     }
     if (n != 0) {
-        k = h->mUnk_08;
+        k = h->mArenaStart;
         do {
             if (k > n) {
                 goto done;
             }
-            if (n >= h->mUnk_0c) {
+            if (n >= h->mArenaEnd) {
                 goto done;
             }
             if ((u32) n & 31) {

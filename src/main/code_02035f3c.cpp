@@ -413,7 +413,7 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
         if (c == 0) {
             d1 = v1[i].x - vfunc_76()->x;
             d2 = v1[i].z - vfunc_76()->z;
-            e = func_0204487c(func_020c1b28(d1, d2));
+            e = func_0204487c(FX_Atan2(d1, d2));
             d1 = (-(e >= 0 ? data_020df688[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2]
                            : -data_020df688[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2])) /
                  2;

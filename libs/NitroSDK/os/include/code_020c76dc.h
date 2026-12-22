@@ -7,12 +7,12 @@
 extern "C" {
 #endif
 
-Unk020c7530N *func_020c7a14(Unk020c7530N *a, Unk020c7530N *b);
-void *func_020c78e8(s32 a, s32 b, s32 c);
-void func_020c7874(s32 a, s32 b, void *c);
-s32 func_020c7838(s32 a, s32 b);
-void *func_020c777c(s32 a, void *b, void *c, s32 d);
-s32 func_020c76dc(s32 a, void *b, u8 *c);
+Unk020c7530N *DLInsert(Unk020c7530N *a, Unk020c7530N *b);
+void *OS_AllocFromHeap(s32 id, s32 heap, s32 size);
+void OS_FreeToHeap(s32 id, s32 heap, void *ptr);
+s32 OS_SetCurrentHeap(s32 id, s32 heap);
+void *OS_InitAlloc(s32 id, void *arenaStart, void *arenaEnd, s32 maxHeaps);
+s32 OS_CreateHeap(s32 id, void *start, u8 *end);
 
 #ifdef __cplusplus
 }

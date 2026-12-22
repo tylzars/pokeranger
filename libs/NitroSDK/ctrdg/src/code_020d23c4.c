@@ -5,7 +5,7 @@ u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void WaitByLoop(s32 a);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-s32 func_020c5e84(u16 lockID);
+s32 TryLockCartridge(u16 lockID);
 s32 OS_UnLockCartridge(u16 a);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 
@@ -63,7 +63,7 @@ void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info) {
         if (info->mUnk_00 != 0) {
             return;
         }
-        if (func_020c5e84(lockID) == 0) {
+        if (TryLockCartridge(lockID) == 0) {
             return;
         }
         OS_RestoreInterrupts(info->mUnk_04);

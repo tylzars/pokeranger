@@ -317,7 +317,7 @@ void ModeDictionary::func_ov014_020fc398() {
     FSFile f;
     if (mUnk_9c2c == 0) {
         func_020b5124(&u);
-        func_020cbe2c(&f);
+        InitFile(&f);
         func_020b45b8(&f, "mainmenu/dictionary_csv.dat");
         if (mUnk_9c28 == 0) {
             mUnk_9c28 = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
@@ -337,7 +337,7 @@ void ModeDictionary::func_ov014_020fc294() {
     FSFile f;
     BgDesc *p;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     func_020b45b8(&f, "mainmenu/ziten_TX.dat");
     mUnk_9ae0 = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
     func_020b44a0(&f, mUnk_9ae0, 0);
@@ -361,7 +361,7 @@ void ModeDictionary::func_ov014_020fc080() {
     FSFile f;
     BgDesc *p;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (mUnk_9ad4 == 0) {
         func_020b45b8(&f, "mainmenu/menu_rangerdict1.dat");
         mUnk_9ad4 = func_020b20e8(func_ov014_020fc080_inline2(&f, 1));
@@ -421,7 +421,7 @@ void ModeDictionary::func_ov014_020fbf08(u32 a) {
     FSFile f;
     BgDesc *p;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (mUnk_9ae4 == 0) {
         mUnk_9ae4 = func_020b20e8(0x4000);
     }
@@ -449,7 +449,7 @@ void ModeDictionary::func_ov014_020fbb28() {
     CursorObjBase *p;
     Obj *q;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (data_020f18ac->mUnk_0001 == 0) {
         a = 142;
         b = 22;
@@ -537,7 +537,7 @@ void ModeDictionary::func_ov014_020fb964() {
     Unk020b4f84 u;
     FSFile f;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (mUnk_9b9c == 0) {
         func_020b45b8(&f, "mainmenu/ziten_ICN_frame.dat");
         mUnk_9b9c = func_020b20e8(func_ov014_020fb964_inline(&f, 1));
@@ -589,8 +589,8 @@ void ModeDictionary::func_ov014_020fb7fc() {
     func_02096594(&mUnk_449c, func_02097f74(data_020f474c, 18, 0xd80001));
     DC_FlushRange(mUnk_449c.mUnk_04, mUnk_449c.mUnk_08);
     q = mUnk_449c.mUnk_04;
-    func_020c4b5c(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_9ae8)) + 0x4c0,
-                  mUnk_449c.mUnk_08);
+    LoadBG1Char(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_9ae8)) + 0x4c0,
+                mUnk_449c.mUnk_08);
 }
 
 void ModeDictionary::func_ov014_020fb494(u16 *a) {
@@ -673,8 +673,8 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
             func_020965c8(&mUnk_449c, v1);
             DC_FlushRange(mUnk_449c.mUnk_04, mUnk_449c.mUnk_08);
             q = mUnk_449c.mUnk_04;
-            func_020c4a8c(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_9b10)) + v2 * 0x640,
-                          mUnk_449c.mUnk_08);
+            LoadBG2Char(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_9b10)) + v2 * 0x640,
+                        mUnk_449c.mUnk_08);
             n = 0;
             v2++;
             if (a[v3] == 10) {
@@ -731,8 +731,8 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
         func_020965c8(&mUnk_449c, v1);
         DC_FlushRange(mUnk_449c.mUnk_04, mUnk_449c.mUnk_08);
         q2 = mUnk_449c.mUnk_04;
-        func_020c4a8c(q2, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_9b10)) + v2 * 0x640,
-                      mUnk_449c.mUnk_08);
+        LoadBG2Char(q2, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_9b10)) + v2 * 0x640,
+                    mUnk_449c.mUnk_08);
     }
     func_020b20b0(v1);
 }
@@ -751,8 +751,8 @@ void ModeDictionary::func_ov014_020fb344(u16 *a) {
     func_020965c8(&mUnk_449c, a);
     DC_FlushRange(mUnk_449c.mUnk_04, mUnk_449c.mUnk_08);
     q = mUnk_449c.mUnk_04;
-    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_9b38)) + 0x40,
-                  mUnk_449c.mUnk_08);
+    LoadBG1CharSub(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_9b38)) + 0x40,
+                   mUnk_449c.mUnk_08);
 }
 
 void ModeDictionary::func_ov014_020fb1d8() {

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 func_020cb8fc(FSFile *file, s32 offset, s32 mode);
+u32 SeekFile(FSFile *file, s32 offset, s32 mode);
 
 #ifdef __cplusplus
 }

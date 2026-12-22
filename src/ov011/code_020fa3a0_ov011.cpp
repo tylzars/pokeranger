@@ -77,8 +77,8 @@ UnkStruct_020faf74::UnkStruct_020faf74(s32 a, const u8 *b, s32 c, s32 d, const u
     GX_EndLoadTex();
     if (e != 0) {
         GX_BeginLoadTexPltt();
-        func_020c5548(e, data_ov011_020fb6e0->mUnk_04, f);
-        func_020c54f0();
+        LoadTexPltt(e, data_ov011_020fb6e0->mUnk_04, f);
+        EndLoadTexPltt();
         data_ov011_020fb6e0->mUnk_04 += f;
     }
     data_ov011_020fb6e0->mUnk_00 += n;
@@ -111,8 +111,8 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
         func_020b44a0(&h, p, 0);
         DC_FlushRange(p, func_020b4554(&h));
         GX_BeginLoadTexPltt();
-        func_020c5548(p, data_ov011_020fb6e0->mUnk_04, f);
-        func_020c54f0();
+        LoadTexPltt(p, data_ov011_020fb6e0->mUnk_04, f);
+        EndLoadTexPltt();
         data_ov011_020fb6e0->mUnk_04 += f;
         ::operator delete(p);
         if (func_ov011_020fae20_inline(&h) != 0) {
@@ -211,9 +211,9 @@ ModeTravel::ModeTravel()
 }
 
 ModeTravel::~ModeTravel() {
-    func_020c23d8();
-    func_020c23c4();
-    func_020c2434();
+    DisableBankForTex();
+    DisableBankForTexPltt();
+    DisableBankForOBJ();
     func_020b1074(1, 0);
     func_020b7d1c(data_020f500c, 0x50);
     func_020b1074(1, 0);

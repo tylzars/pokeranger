@@ -4,10 +4,10 @@
 static u32 OSi_ConsoleTypeCache = -1;
 s32 OS_GetLockID(void);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-s32 func_020c5ea4(u16 lockID);
+s32 UnlockCartridge(u16 lockID);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
-s32 func_020c5e84(u16 lockID);
+s32 TryLockCartridge(u16 lockID);
 
 u32 OS_GetConsoleType(void) {
     u32 a;
@@ -15,7 +15,7 @@ u32 OS_GetConsoleType(void) {
 
     if (OSi_ConsoleTypeCache == -1) {
         a = OSi_GetDeviceType();
-        if (func_020c6ad0() != 0) {
+        if (IsRunOnEmulator() != 0) {
             b = a | 0x10000000;
         } else if (OSi_IsRunOnDebugger() != 0) {
             b = a | 0x40000000;
@@ -29,8 +29,8 @@ u32 OS_GetConsoleType(void) {
     return OSi_ConsoleTypeCache;
 }
 
-// Repeats, each pass between OS_DisableInterrupts and OS_RestoreInterrupts, until func_020c5ea4 has been called
-// (it is when func_020c5e84 returns 0). The result has bit 24 set when two words at fixed addresses are
+// Repeats, each pass between OS_DisableInterrupts and OS_RestoreInterrupts, until UnlockCartridge has been called
+// (it is when TryLockCartridge returns 0). The result has bit 24 set when two words at fixed addresses are
 // 0x544e494e and 0x4f444e45, else bit 25.
 u32 OSi_GetDeviceType(void) {
     u32 deviceType;
@@ -46,14 +46,14 @@ u32 OSi_GetDeviceType(void) {
         lockResult = -1;
         savedInterrupts = OS_DisableInterrupts();
         if ((OS_ReadOwnerOfLockWord(&SYSTEM_WORK_PTR->mLockCartridge) & 0x40) != 0 ||
-            (lockResult = func_020c5e84(cartLockId)) == 0) {
+            (lockResult = TryLockCartridge(cartLockId)) == 0) {
             if (*(u32 *) 0x8000000 == 0x544e494e && *(u32 *) 0x8000004 == 0x4f444e45) {
                 deviceType = 0x1000000;
             } else {
                 deviceType = 0x2000000;
             }
             if (lockResult == 0) {
-                func_020c5ea4(cartLockId);
+                UnlockCartridge(cartLockId);
                 isDone = 1;
             }
         }

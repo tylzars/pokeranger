@@ -8,8 +8,8 @@
 #include "code_020c6258.h"
 #include "card_backup_identify_and_requests.h"
 
-void func_020c63a4(u16 *queue);
-void func_020c6418(u16 *queue);
+void WakeupThread(u16 *queue);
+void SleepThread(u16 *queue);
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
@@ -48,12 +48,12 @@ void func_020d03bc(void) {
         OS_DisableIrqMask(0x80000);
         OS_ResetRequestIrqMask(0x80000);
         r = e;
-        r->mCmd->mUnk_00 = 0;
+        r->mCmd->mResult = 0;
         a = r->mCallback;
         b = r->mCallbackArg;
         c = OS_DisableInterrupts();
         r->mFlag = r->mFlag & ~0xc;
-        func_020c63a4(&r->mBusyQ);
+        WakeupThread(&r->mBusyQ);
         if (r->mFlag & 0x10) {
             OS_WakeupThreadDirect(&r->mThread);
         }
@@ -188,12 +188,12 @@ void func_020d00bc(void *a) {
         CARDiCommon *const e = &gAccessState;
 
         r = e;
-        r->mCmd->mUnk_00 = 0;
+        r->mCmd->mResult = 0;
         b = r->mCallback;
         c = r->mCallbackArg;
         d = OS_DisableInterrupts();
         r->mFlag = r->mFlag & ~0xc;
-        func_020c63a4(&r->mBusyQ);
+        WakeupThread(&r->mBusyQ);
         if (r->mFlag & 0x10) {
             OS_WakeupThreadDirect(&r->mThread);
         }
@@ -212,14 +212,14 @@ void func_020cff94(u32 a, u32 b, u8 *c, u32 d, void (*e)(void *a), void *f, s32 
     CARD_CheckEnabled();
     h = OS_DisableInterrupts();
     while (r->mFlag & 4) {
-        func_020c6418(&r->mBusyQ);
+        SleepThread(&r->mBusyQ);
     }
     r->mFlag |= 4;
     r->mCallback = e;
     r->mCallbackArg = f;
     OS_RestoreInterrupts(h);
     r->mDma = a;
-    r->mSrc = (u8 *) (b + data_020f9080);
+    r->mSrc = (u8 *) (b + gCardThreadStack);
     r->mDst = c;
     r->mLen = d;
     if (a <= 3) {
@@ -232,9 +232,9 @@ void func_020cff94(u32 a, u32 b, u8 *c, u32 d, void (*e)(void *a), void *f, s32 
         return;
     }
     if (g != 0) {
-        func_020cf8dc(func_020d00bc);
+        StartCardTask(func_020d00bc);
         return;
     }
-    r->mCurTh = data_020f699c.mUnk_08;
+    r->mCurTh = gThreadSystem.mCurrent;
     func_020d00bc(r);
 }

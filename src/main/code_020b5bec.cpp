@@ -26,8 +26,8 @@ void func_020b603c(Unk020b6494 *a, Unk020b5504B *b, s32 c, u32 d) {
     } else {
         MI_WaitDma(GXi_DmaId);
         GX_BeginLoadTexPltt();
-        func_020c5548((const void *) c, e, d);
-        func_020c54f0();
+        LoadTexPltt((const void *) c, e, d);
+        EndLoadTexPltt();
         a->mUnk_00 |= 8;
     }
 }

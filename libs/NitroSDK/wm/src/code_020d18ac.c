@@ -11,7 +11,7 @@ s32 func_020d19c0(WirelessMessageCallback a, s32 c) {
         return d;
     }
     WMi_SetCallbackTable(8, (void (*)(void *)) a);
-    d = func_020d0e58(8, 1, c);
+    d = SendWirelessCommand(8, 1, c);
     if (d == 0) {
         return 2;
     }
@@ -40,7 +40,7 @@ s32 func_020d18ac(WirelessMessageCallback a, void *b) {
         return 6;
     }
     WMi_SetCallbackTable(10, (void (*)(void *)) a);
-    d = func_020d0e48()->mRequestArea;
+    d = GetSystemWork()->mRequestArea;
     d->mUnk_00 = 10;
     d->mUnk_02 = c->mUnk_04;
     d->mUnk_04 = c->mUnk_00;
@@ -51,7 +51,7 @@ s32 func_020d18ac(WirelessMessageCallback a, void *b) {
     d->mUnk_0a[3] = c->mUnk_08[3];
     d->mUnk_0a[4] = c->mUnk_08[4];
     d->mUnk_0a[5] = c->mUnk_08[5];
-    e = func_020d0e58(10, 0);
+    e = SendWirelessCommand(10, 0);
     if (e == 0) {
         return 2;
     }

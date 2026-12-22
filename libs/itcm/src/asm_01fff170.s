@@ -1,7 +1,7 @@
     .text
     .extern CP_SaveContext
     .extern CPi_RestoreContext
-    .extern data_020f699c
+    .extern gThreadSystem
     .extern data_027c0000
     .extern data_027c0004
     .arm
@@ -55,7 +55,7 @@ func_01fff1c8:
     mov r0, #0
     cmp r3, #0
     beq func_01fff1c8_reschedule
-    // clear the flags, set the reschedule halfword at data_020f699c, ip = list head (+0xc)
+    // clear the flags, set the reschedule halfword at gThreadSystem, ip = list head (+0xc)
     strh r0, [ip]
     ldr ip, func_01fff1c8_list
     mov r1, #1
@@ -161,7 +161,7 @@ func_01fff1c8_save_context:
 func_01fff1c8_flags:
     .word data_027c0000
 func_01fff1c8_list:
-    .word data_020f699c
+    .word gThreadSystem
 func_01fff1c8_save_coprocessor:
     .word CP_SaveContext
 func_01fff1c8_restore_coprocessor:

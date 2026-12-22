@@ -3,7 +3,7 @@
 #include "microphone_sampling_2.h"
 
 void MicCommonCallback(u32 tag, u32 data, u32 err);
-void func_020c9fb8(void);
+void InitFifoLink(void);
 static u16 micInitialized;
 
 MICWork micWork;
@@ -15,7 +15,7 @@ void MIC_Init(void) {
     micInitialized = 1;
     micWork.mLock = 0;
     micWork.mCallback = 0;
-    func_020c9fb8();
+    InitFifoLink();
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
     ((OSSystemWork *) 0x027ffc00)->mMicLastAddress = 0;

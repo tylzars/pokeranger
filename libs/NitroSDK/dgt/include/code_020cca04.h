@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_020cca04(DGTHash2Context *ctx, u8 *digest, ...);
+void Hash2GetDigest(DGTHash2Context *ctx, u8 *digest, ...);
 void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length);
 
 #ifdef __cplusplus

@@ -1,8 +1,8 @@
 #include "code_020d1a1c.h"
 
-s32 func_020d0e58(u32 id, u16 paramNum, ...);
+s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
 void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
-WMArm9Buf *func_020d0e48(void);
+WMArm9Buf *GetSystemWork(void);
 s32 WM_Init(void *wmSysBuf, u16 dmaNo);
 s32 WMi_CheckIdle(void);
 s32 WMi_CheckStateEx(s32 paramNum, ...);
@@ -18,8 +18,9 @@ s32 WM_Initialize(void *wmSysBuf, WirelessMessageCallback callback, u16 dmaNo) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_ID_POWER_UP_STACK, (void (*)(void *))callback);
-    work = func_020d0e48();
-    result = func_020d0e58(WIRELESS_REQUEST_ID_POWER_UP_STACK, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
+    work = GetSystemWork();
+    result =
+        SendWirelessCommand(WIRELESS_REQUEST_ID_POWER_UP_STACK, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
     if (result == 0) {
         return 2;
     }
@@ -35,7 +36,7 @@ s32 WM_Reset(WirelessMessageCallback callback) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_ID_RESTART, (void (*)(void *))callback);
-    result = func_020d0e58(WIRELESS_REQUEST_ID_RESTART, 0);
+    result = SendWirelessCommand(WIRELESS_REQUEST_ID_RESTART, 0);
     if (result == 0) {
         return 2;
     }
@@ -51,7 +52,7 @@ s32 WM_End(WirelessMessageCallback callback) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_ID_CLOSE_STACK, (void (*)(void *))callback);
-    result = func_020d0e58(WIRELESS_REQUEST_ID_CLOSE_STACK, 0);
+    result = SendWirelessCommand(WIRELESS_REQUEST_ID_CLOSE_STACK, 0);
     if (result == 0) {
         return 2;
     }
@@ -84,7 +85,7 @@ s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *ppa
     if (pparaBuf->mUserGameInfoLength != 0) {
         DC_StoreRange(pparaBuf->mUserGameInfo, pparaBuf->mUserGameInfoLength);
     }
-    result = func_020d0e58(WIRELESS_REQUEST_ID_CONFIGURE_HOST, 1, pparaBuf);
+    result = SendWirelessCommand(WIRELESS_REQUEST_ID_CONFIGURE_HOST, 1, pparaBuf);
     if (result == 0) {
         return 2;
     }

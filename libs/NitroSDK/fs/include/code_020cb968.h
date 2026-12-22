@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_020cb968(FSFile *file, void *buffer, s32 length);
+s32 ReadFile(FSFile *file, void *buffer, s32 length);
 
 #ifdef __cplusplus
 }

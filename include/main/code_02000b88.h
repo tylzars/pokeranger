@@ -13,7 +13,7 @@ struct Unk02000b88B {
 };
 
 // Declared here until the code that defines them is added.
-extern "C" s32 func_020c7510(s32 a, u32 *b);
+extern "C" s32 GetAllocSize(s32 a, u32 *b);
 
 void main();
 

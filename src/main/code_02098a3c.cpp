@@ -149,7 +149,7 @@ static inline u32 func_0209a910_inline2(FSFile *f, s32 n) {
 MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
     Unk020b4f84 g;
     FSFile f;
-    func_020cbe2c(&f);
+    InitFile(&f);
     func_020b5124(&g);
     mUnk_54 = 0;
     mUnk_59 = 1;
@@ -421,7 +421,7 @@ void MessageWindow::func_0209a0ac() {
     s32 c;
     u32 r;
 
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (mUnk_70 == 0) {
         if (func_0209a910_inline(&f) != 0) {
             FS_CloseFile(&f);
@@ -486,7 +486,7 @@ void func_0209a054(MessageWindow *a, s32 b) {
 void MessageWindow::func_02099f88(s32 b) {
     Unk020b4f84 c;
     FSFile f;
-    func_020cbe2c(&f);
+    InitFile(&f);
     func_020b5124(&c);
     switch (b) {
         case 1:
@@ -1225,7 +1225,7 @@ static inline s32 func_02098da8_inline(FSFile *f) {
 void *func_02098da8(Unk020f4754 *a, s32 b) {
     FSFile f;
     void *c;
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (b != 0) {
         if (a->mUnk_64 == 0) {
             func_020b45b8(&f, "window/msgwin_font_n.dat");

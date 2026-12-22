@@ -723,7 +723,7 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
             if (mKind == 0) {
                 j = vfunc_76()->x - func_02044934()->x;
                 k = vfunc_76()->z - func_02044934()->z;
-                c = func_0204487c(func_020c1b28(j, k));
+                c = func_0204487c(FX_Atan2(j, k));
                 h = *func_02044934();
                 func_020b144c(&f, &h);
                 if (c >= 0) {
@@ -805,7 +805,7 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
                     func_020b144c(&e, &i);
                     j = vfunc_76()->x - e.x;
                     k = vfunc_76()->z - e.z;
-                    c = func_0204487c(func_020c1b28(j, k));
+                    c = func_0204487c(FX_Atan2(j, k));
                 }
                 func_020b144c(&f, &e);
                 if (c >= 0) {

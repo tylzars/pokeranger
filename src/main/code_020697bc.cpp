@@ -26,8 +26,8 @@ Unk020f46b4 *func_02069824(Unk020f46b4 *tables) {
     FSFile reqFile;
 
     gEffectCsvTables = tables;
-    func_020cbe2c(&csvFile);
-    func_020cbe2c(&reqFile);
+    InitFile(&csvFile);
+    InitFile(&reqFile);
     func_020b45b8(&csvFile, "ef/effect_csv.dat");
     func_020b45b8(&reqFile, "ef/effect_req_csv.dat");
     tables->mEffectReqCsv = (EffectReqCsvRow *) func_02069824_inline(&reqFile, 1);

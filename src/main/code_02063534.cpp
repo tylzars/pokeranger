@@ -194,7 +194,7 @@ Unk02063384::~Unk02063384() {
 void func_02063534(Unk02063384 *a) {
     FSFile f;
     Unk020b4f84 g;
-    func_020cbe2c(&f);
+    InitFile(&f);
     func_020b5124(&g);
     func_020b45b8(&f, "menu/base.dat");
     a->mUnk_048 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);

@@ -19,7 +19,7 @@ u32 func_020b4554(FSFile *file) {
             size = file->mProp.w.mUnk_08 - file->mProp.w.mUnk_04;
         } else {
             FsFileCopy copy = *(FsFileCopy *) file;
-            func_020cb968((FSFile *) &copy, &gCompressionHeader, 4);
+            ReadFile((FSFile *) &copy, &gCompressionHeader, 4);
             DC_FlushRange(&gCompressionHeader, 4);
             size = (u32) gCompressionHeader >> 8;
         }
@@ -39,17 +39,17 @@ BOOL func_020b44a0(FSFile *file, void *buffer, s32 maxSize, ...) {
         if (maxSize == 0) {
             maxSize = 0x7fffffff;
         }
-        size = func_020cb968(file, buffer, maxSize);
+        size = ReadFile(file, buffer, maxSize);
     } else {
         chunk = (u8 *) func_020b20e8(FILE_READ_CHUNK_SIZE);
-        func_020cb968(file, &gCompressionHeader, 4);
+        ReadFile(file, &gCompressionHeader, 4);
         DC_FlushRange(&gCompressionHeader, 4);
         size = (u32) gCompressionHeader >> 8;
         type = gCompressionHeader & 0xf0;
         if (type == 0x10) {
             MI_InitUncompContextLZ(&context, (u8 *) buffer, (const MICompressionHeader *) &gCompressionHeader);
             for (;;) {
-                readSize = func_020cb968(file, chunk, FILE_READ_CHUNK_SIZE);
+                readSize = ReadFile(file, chunk, FILE_READ_CHUNK_SIZE);
                 if (MI_ReadUncompLZ8(&context, chunk, readSize) == 0) {
                     break;
                 }

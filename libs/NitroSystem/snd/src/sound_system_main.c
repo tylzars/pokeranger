@@ -13,8 +13,8 @@ static PMSleepCallbackInfo sPreSleepCallback;
 
 void BeginSleep(void *arg);
 void NNSi_SndPlayerInit(void);
-void func_020cdfb4(PMSleepCallbackInfo *info);
-void func_020cdf9c(PMSleepCallbackInfo *info);
+void PrependPreSleepCallback(PMSleepCallbackInfo *info);
+void AppendPostSleepCallback(PMSleepCallbackInfo *info);
 void NNSi_SndPlayerMain(void);
 void func_020c0e30(void);
 
@@ -29,8 +29,8 @@ void NNS_SndInit(void) {
     sPreSleepCallback.mArg = 0;
     sPostSleepCallback.mCallback = (PMSleepCallback) func_020bc7c0;
     sPostSleepCallback.mArg = 0;
-    func_020cdfb4(&sPreSleepCallback);
-    func_020cdf9c(&sPostSleepCallback);
+    PrependPreSleepCallback(&sPreSleepCallback);
+    AppendPostSleepCallback(&sPostSleepCallback);
     NNSi_SndInitResourceMgr();
     func_020bdce4();
     NNSi_SndPlayerInit();

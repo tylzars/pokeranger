@@ -1,6 +1,6 @@
 #include "code_020c6d00.h"
 
-void func_020c6d4c(Unk020c6d00 *a, Unk020c6d00B *b) {
+void EnqueueTail(Unk020c6d00 *a, Unk020c6d00B *b) {
     Unk020c6d00B *t = a->mMutexQueue.mTail;
 
     if (t == 0) {
@@ -13,7 +13,7 @@ void func_020c6d4c(Unk020c6d00 *a, Unk020c6d00B *b) {
     a->mMutexQueue.mTail = b;
 }
 
-void func_020c6d28(Unk020c6d00 *a, Unk020c6d00B *b) {
+void DequeueItem(Unk020c6d00 *a, Unk020c6d00B *b) {
     Unk020c6d00B *n = b->mPrev;
     Unk020c6d00B *p = b->mNext;
 
@@ -29,7 +29,7 @@ void func_020c6d28(Unk020c6d00 *a, Unk020c6d00B *b) {
     }
 }
 
-Unk020c6d00B *func_020c6d00(Unk020c6d00 *a) {
+Unk020c6d00B *PopThreadMutex(Unk020c6d00 *a) {
     Unk020c6d00B *h = a->mMutexQueue.mHead;
     Unk020c6d00B *n = h->mPrev;
 

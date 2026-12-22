@@ -111,8 +111,8 @@ void *func_ov008_020fcb78(void *a) {
     func_020b44a0(&f4, q, 0);
     DC_FlushRange(q, func_020b4554(&f4));
     GX_BeginLoadTexPltt();
-    func_020c5548(q, 0x1200, ((func_020b4554(&f4) >> 1) + 1) << 1);
-    func_020c54f0();
+    LoadTexPltt(q, 0x1200, ((func_020b4554(&f4) >> 1) + 1) << 1);
+    EndLoadTexPltt();
     func_020b20b0(q);
     if (func_ov008_020fcb78_inline(&f4) != 0) {
         FS_CloseFile(&f4);
@@ -222,8 +222,8 @@ void func_ov008_020fc868(void *a, s32 b) {
     }
     DC_FlushRange(p, 0x200);
     GX_BeginLoadTexPltt();
-    func_020c5548(p, 0x1000, 0x200);
-    func_020c54f0();
+    LoadTexPltt(p, 0x1000, 0x200);
+    EndLoadTexPltt();
     func_020b20b0(p);
 }
 
@@ -449,7 +449,7 @@ void func_ov008_020fc1e4(Unk020fa8b0B *a, s32 b, s32 c, u32 d, bool e, s32 f, s3
                 i = j;
                 r1 >>= d + 5;
                 if (r1 < 0x1000) {
-                    r2 = func_020c1734(0x1000 - r1, 0x1000 + r1) >> 2;
+                    r2 = DivideFixed(0x1000 - r1, 0x1000 + r1) >> 2;
                     if (d != 0) {
                         r2 <<= 1;
                     }
@@ -476,7 +476,7 @@ void func_ov008_020fc1e4(Unk020fa8b0B *a, s32 b, s32 c, u32 d, bool e, s32 f, s3
     if (r1 >= 0x1000) {
         h = 0;
     } else {
-        h = MUL_FIXED12_ROUNDED(h, func_020c1734(0x1000 - r1, 0x1000 + r1));
+        h = MUL_FIXED12_ROUNDED(h, DivideFixed(0x1000 - r1, 0x1000 + r1));
     }
     a->mUnk_1c = a->mUnk_1c + (h >> 2);
     a->mUnk_1c = a->mUnk_1c - (data_020df688[((a->mUnk_18 << 4 & 0xffff) >> 4) * 2] >> 4);

@@ -2,8 +2,8 @@
 #include "code_020ca19c.h"
 #include "touch_panel_sampling.h"
 
-void func_020c80ec(void);
-void func_020c9fb8(void);
+void OS_Terminate(void);
+void InitFifoLink(void);
 static u16 gTouchPanelInitialized;
 
 TouchPanelSamplingState gTouchPanelState;
@@ -19,26 +19,26 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
     h = data;
     f = (u32) ((h & 0x7f00) << 8) >> 16;
     if (err != 0) {
-        gTouchPanelState.mUnk_34 |= 1 << f;
-        if (gTouchPanelState.mUnk_00 != 0) {
-            gTouchPanelState.mUnk_00(f, 4, 0);
+        gTouchPanelState.mErrorFlags |= 1 << f;
+        if (gTouchPanelState.mCallback != 0) {
+            gTouchPanelState.mCallback(f, 4, 0);
         }
         return;
     }
     if (f == 0x10) {
-        gTouchPanelState.mUnk_0c++;
-        if (gTouchPanelState.mUnk_0c >= gTouchPanelState.mUnk_14) {
-            gTouchPanelState.mUnk_0c = 0;
+        gTouchPanelState.mSampleIndex++;
+        if (gTouchPanelState.mSampleIndex >= gTouchPanelState.mBufferSize) {
+            gTouchPanelState.mSampleIndex = 0;
         }
         d.mUnk_00 = *(u16 *) 0x027fffaa;
-        i = &gTouchPanelState.mUnk_10[gTouchPanelState.mUnk_0c];
+        i = &gTouchPanelState.mSamplingBuffer[gTouchPanelState.mSampleIndex];
         d.mUnk_02 = *(u16 *) 0x027fffac;
         i->mX = d.mUnk_00_0;
         i->mY = d.mUnk_00_12;
         i->mTouch = (u8) d.mUnk_00_24;
         i->mValidity = (u8) d.mUnk_00_25;
-        if (gTouchPanelState.mUnk_00 != 0) {
-            gTouchPanelState.mUnk_00(f, 0, (u8) gTouchPanelState.mUnk_0c);
+        if (gTouchPanelState.mCallback != 0) {
+            gTouchPanelState.mCallback(f, 0, (u8) gTouchPanelState.mSampleIndex);
         }
         return;
     }
@@ -52,10 +52,10 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
                 e.mUnk_00 = *(u16 *) 0x027fffaa;
                 e.mUnk_02 = *(u16 *) 0x027fffac;
                 gTouchPanelState.mUnk_32 = 0;
-                gTouchPanelState.mUnk_04 = e.mUnk_00_0;
-                gTouchPanelState.mUnk_06 = e.mUnk_00_12;
-                gTouchPanelState.mUnk_08 = (u8) e.mUnk_00_24;
-                gTouchPanelState.mUnk_0a = (u8) e.mUnk_00_25;
+                gTouchPanelState.mX = e.mUnk_00_0;
+                gTouchPanelState.mY = e.mUnk_00_12;
+                gTouchPanelState.mTouch = (u8) e.mUnk_00_24;
+                gTouchPanelState.mValidity = (u8) e.mUnk_00_25;
                 break;
             case 1:
                 gTouchPanelState.mUnk_32 = 2;
@@ -64,9 +64,9 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
                 gTouchPanelState.mUnk_32 = 0;
                 break;
             }
-            gTouchPanelState.mUnk_36 &= ~(1 << f);
-            if (gTouchPanelState.mUnk_00 != 0) {
-                gTouchPanelState.mUnk_00(f, 0, 0);
+            gTouchPanelState.mBusyFlags &= ~(1 << f);
+            if (gTouchPanelState.mCallback != 0) {
+                gTouchPanelState.mCallback(f, 0, 0);
             }
             break;
         case 4:
@@ -78,14 +78,14 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
         case 3:
             g = 2;
         L1:
-            gTouchPanelState.mUnk_34 |= 1 << f;
-            gTouchPanelState.mUnk_36 &= ~(1 << f);
-            if (gTouchPanelState.mUnk_00 != 0) {
-                gTouchPanelState.mUnk_00(f, (u8) g, 0);
+            gTouchPanelState.mErrorFlags |= 1 << f;
+            gTouchPanelState.mBusyFlags &= ~(1 << f);
+            if (gTouchPanelState.mCallback != 0) {
+                gTouchPanelState.mCallback(f, (u8) g, 0);
             }
             break;
         default:
-            func_020c80ec();
+            OS_Terminate();
             break;
     }
 }
@@ -95,14 +95,14 @@ void TP_Init(void) {
         return;
     }
     gTouchPanelInitialized = 1;
-    func_020c9fb8();
+    InitFifoLink();
     gTouchPanelState.mUnk_32 = 0;
-    gTouchPanelState.mUnk_36 = 0;
-    gTouchPanelState.mUnk_0c = 0;
-    gTouchPanelState.mUnk_00 = 0;
-    gTouchPanelState.mUnk_10 = 0;
-    gTouchPanelState.mUnk_30 = 0;
-    gTouchPanelState.mUnk_34 = 0;
+    gTouchPanelState.mBusyFlags = 0;
+    gTouchPanelState.mSampleIndex = 0;
+    gTouchPanelState.mCallback = 0;
+    gTouchPanelState.mSamplingBuffer = 0;
+    gTouchPanelState.mCalibrationSet = 0;
+    gTouchPanelState.mErrorFlags = 0;
     while (PXI_IsCallbackReady(6, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(6, (void (*)(u32 a, u32 b))TPi_TpCallback);

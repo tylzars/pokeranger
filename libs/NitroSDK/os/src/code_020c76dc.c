@@ -3,7 +3,7 @@
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
-Unk020c7530N *func_020c7a14(Unk020c7530N *a, Unk020c7530N *b) {
+Unk020c7530N *DLInsert(Unk020c7530N *a, Unk020c7530N *b) {
     Unk020c7530N *q = 0;
     Unk020c7530N *p = a;
 
@@ -45,141 +45,141 @@ static inline u32 func_020c78e8_inline(void) {
     return OS_DisableInterrupts();
 }
 
-void *func_020c78e8(s32 a, s32 b, s32 c) {
-    u32 s = func_020c78e8_inline();
-    Unk020c7530 *h = data_020f6be8[a];
-    Unk020c7530E *e;
-    Unk020c7530N *p;
-    Unk020c7530N *q;
-    Unk020c7530N *r;
-    u32 d;
-    if (h == 0) {
-        OS_RestoreInterrupts(s);
+void *OS_AllocFromHeap(s32 id, s32 heap, s32 size) {
+    u32 enabled = func_020c78e8_inline();
+    OSHeapInfo *heapInfo = gHeapInfos[id];
+    HeapDesc *hd;
+    Unk020c7530N *freeList;
+    Unk020c7530N *cell;
+    Unk020c7530N *newCell;
+    u32 leftoverSize;
+    if (heapInfo == 0) {
+        OS_RestoreInterrupts(enabled);
         return 0;
     }
-    if (b < 0) {
-        b = h->mUnk_00;
+    if (heap < 0) {
+        heap = heapInfo->mCurrentHeap;
     }
-    e = &h->mUnk_10[b];
-    p = e->mUnk_04;
-    c = c + 32;
-    c = (c + 31U) & ~31;
-    for (q = p; q != 0; q = q->next) {
-        if (c <= q->size) {
+    hd = &heapInfo->mHeapArray[heap];
+    freeList = hd->mFree;
+    size = size + 32;
+    size = (size + 31U) & ~31;
+    for (cell = freeList; cell != 0; cell = cell->next) {
+        if (size <= cell->size) {
             break;
         }
     }
 
-    if (q == 0) {
-        OS_RestoreInterrupts(s);
+    if (cell == 0) {
+        OS_RestoreInterrupts(enabled);
         return 0;
     }
-    d = q->size - c;
-    if (d < 0x40) {
-        e->mUnk_04 = DLExtract(p, q);
+    leftoverSize = cell->size - size;
+    if (leftoverSize < 0x40) {
+        hd->mFree = DLExtract(freeList, cell);
     } else {
-        q->size = c;
-        r = (Unk020c7530N *) ((u8 *) q + c);
-        r->size = d;
-        r->prev = q->prev;
-        r->next = q->next;
-        if (r->next != 0) {
-            r->next->prev = r;
+        cell->size = size;
+        newCell = (Unk020c7530N *) ((u8 *) cell + size);
+        newCell->size = leftoverSize;
+        newCell->prev = cell->prev;
+        newCell->next = cell->next;
+        if (newCell->next != 0) {
+            newCell->next->prev = newCell;
         }
-        if (r->prev != 0) {
-            r->prev->next = r;
+        if (newCell->prev != 0) {
+            newCell->prev->next = newCell;
         } else {
-            e->mUnk_04 = r;
+            hd->mFree = newCell;
         }
     }
-    e->mUnk_08 = DLAddFront(e->mUnk_08, q);
-    OS_RestoreInterrupts(s);
-    return (u8 *) q + 32;
+    hd->mAllocated = DLAddFront(hd->mAllocated, cell);
+    OS_RestoreInterrupts(enabled);
+    return (u8 *) cell + 32;
 }
 
-void func_020c7874(s32 a, s32 b, void *c) {
-    Unk020c7530E *e;
-    u32 s = OS_DisableInterrupts();
-    Unk020c7530 *h = data_020f6be8[a];
-    if (b < 0) {
-        b = h->mUnk_00;
+void OS_FreeToHeap(s32 id, s32 heap, void *ptr) {
+    HeapDesc *hd;
+    u32 enabled = OS_DisableInterrupts();
+    OSHeapInfo *heapInfo = gHeapInfos[id];
+    if (heap < 0) {
+        heap = heapInfo->mCurrentHeap;
     }
-    e = &h->mUnk_10[b];
-    c = (u8 *) c - 32;
-    e->mUnk_08 = DLExtract(e->mUnk_08, c);
-    e->mUnk_04 = func_020c7a14(e->mUnk_04, c);
-    OS_RestoreInterrupts(s);
+    hd = &heapInfo->mHeapArray[heap];
+    ptr = (u8 *) ptr - 32;
+    hd->mAllocated = DLExtract(hd->mAllocated, ptr);
+    hd->mFree = DLInsert(hd->mFree, ptr);
+    OS_RestoreInterrupts(enabled);
 }
 
-s32 func_020c7838(s32 a, s32 b) {
-    u32 s = OS_DisableInterrupts();
-    Unk020c7530 *h = data_020f6be8[a];
-    s32 r = h->mUnk_00;
+s32 OS_SetCurrentHeap(s32 id, s32 heap) {
+    u32 enabled = OS_DisableInterrupts();
+    OSHeapInfo *heapInfo = gHeapInfos[id];
+    s32 previousHeap = heapInfo->mCurrentHeap;
 
-    h->mUnk_00 = b;
-    OS_RestoreInterrupts(s);
-    return r;
+    heapInfo->mCurrentHeap = heap;
+    OS_RestoreInterrupts(enabled);
+    return previousHeap;
 }
 
-void *func_020c777c(s32 a, void *b, void *c, s32 d) {
-    Unk020c7530 *h = b;
+void *OS_InitAlloc(s32 id, void *arenaStart, void *arenaEnd, s32 maxHeaps) {
+    OSHeapInfo *heapInfo = arenaStart;
     s32 i;
-    s32 t;
-    Unk020c7530E *e;
-    u32 s = OS_DisableInterrupts();
-    Unk020c7530E *f;
-    Unk020c7530E *g;
-    data_020f6be8[a] = h;
-    f = (Unk020c7530E *) (h + 1);
-    h->mUnk_10 = f;
-    h->mUnk_04 = d;
-    t = d * 12;
-    for (i = 0; i < h->mUnk_04; i++) {
-        e = h->mUnk_10;
-        g = &e[i];
-        g->mUnk_00 = -1;
-        e = g;
-        e->mUnk_08 = 0;
-        e->mUnk_04 = e->mUnk_08;
+    s32 arraySize;
+    HeapDesc *hd;
+    u32 enabled = OS_DisableInterrupts();
+    HeapDesc *heapArray;
+    HeapDesc *slot;
+    gHeapInfos[id] = heapInfo;
+    heapArray = (HeapDesc *) (heapInfo + 1);
+    heapInfo->mHeapArray = heapArray;
+    heapInfo->mNumHeaps = maxHeaps;
+    arraySize = maxHeaps * 12;
+    for (i = 0; i < heapInfo->mNumHeaps; i++) {
+        hd = heapInfo->mHeapArray;
+        slot = &hd[i];
+        slot->mSize = -1;
+        hd = slot;
+        hd->mAllocated = 0;
+        hd->mFree = hd->mAllocated;
     }
 
-    h->mUnk_00 = -1;
-    h->mUnk_08 = (Unk020c7530N *) ((u32) h->mUnk_10 + t + 31 & ~31);
-    h->mUnk_0c = (Unk020c7530N *) ((u32) c & ~31);
-    OS_RestoreInterrupts(s);
-    return h->mUnk_08;
+    heapInfo->mCurrentHeap = -1;
+    heapInfo->mArenaStart = (Unk020c7530N *) ((u32) heapInfo->mHeapArray + arraySize + 31 & ~31);
+    heapInfo->mArenaEnd = (Unk020c7530N *) ((u32) arenaEnd & ~31);
+    OS_RestoreInterrupts(enabled);
+    return heapInfo->mArenaStart;
 }
 
-s32 func_020c76dc(s32 a, void *b, u8 *c) {
-    u32 s = OS_DisableInterrupts();
-    Unk020c7530 *h = data_020f6be8[a];
-    Unk020c7530E *e;
-    Unk020c7530N *x;
+s32 OS_CreateHeap(s32 id, void *start, u8 *end) {
+    u32 enabled = OS_DisableInterrupts();
+    OSHeapInfo *heapInfo = gHeapInfos[id];
+    HeapDesc *hd;
+    Unk020c7530N *cell;
     s32 i;
-    s32 n;
+    s32 numHeaps;
 
-    b = (void *) (((u32) b + 31) & ~31);
-    c = (u8 *) ((u32) c & ~31);
-    x = b;
-    n = h->mUnk_04;
+    start = (void *) (((u32) start + 31) & ~31);
+    end = (u8 *) ((u32) end & ~31);
+    cell = start;
+    numHeaps = heapInfo->mNumHeaps;
     i = 0;
-    if (i < n) {
-        e = h->mUnk_10;
+    if (i < numHeaps) {
+        hd = heapInfo->mHeapArray;
         do {
-            if (e->mUnk_00 < 0) {
-                e->mUnk_00 = (u32) c - (u32) b;
-                x->prev = 0;
-                x->next = 0;
-                x->size = e->mUnk_00;
-                e->mUnk_04 = x;
-                e->mUnk_08 = 0;
-                OS_RestoreInterrupts(s);
+            if (hd->mSize < 0) {
+                hd->mSize = (u32) end - (u32) start;
+                cell->prev = 0;
+                cell->next = 0;
+                cell->size = hd->mSize;
+                hd->mFree = cell;
+                hd->mAllocated = 0;
+                OS_RestoreInterrupts(enabled);
                 return i;
             }
             i++;
-            e++;
-        } while (i < n);
+            hd++;
+        } while (i < numHeaps);
     }
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
     return -1;
 }

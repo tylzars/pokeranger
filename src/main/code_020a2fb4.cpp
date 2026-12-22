@@ -30,7 +30,7 @@ s32 UnkStruct_020a2fb4::func_020a3b44(s32) {
     u32 c = mUnk_34[mUnk_28--];
     s32 d = mUnk_34[mUnk_28--];
     if (c >= 10) {
-        func_020c80ec();
+        OS_Terminate();
         c = 1;
     }
     s32 e = data_020df228[c];
@@ -337,7 +337,7 @@ s32 UnkStruct_020a2fb4::func_020a3224(s32) {
         b.z = q->z;
         func_020b141c(&b, &a);
         func_020b132c(&b);
-        o->vfunc_134(func_020c1b28(-b.x, -b.z));
+        o->vfunc_134(FX_Atan2(-b.x, -b.z));
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;

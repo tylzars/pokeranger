@@ -4,15 +4,15 @@
 #include "cartridge_slot_access.h"
 
 s32 OS_UnLockCartridge(u16 a);
-s32 func_020c5ec4(u16 a);
+s32 LockCartridge(u16 a);
 void MI_StopDma(u32 a);
 void DC_FlushRange(const void *a, u32 b);
 
-s32 func_020d2390(u32 a, u32 b, u32 c) {
-    return func_020d223c(0, (void *) a, (void *) b, c, 0x11);
+s32 CopyCartridge16(u32 a, u32 b, u32 c) {
+    return CopyCartridge(0, (void *) a, (void *) b, c, 0x11);
 }
 
-s32 func_020d223c(u32 a, void *b, void *c, u32 d, u32 e) {
+s32 CopyCartridge(u32 a, void *b, void *c, u32 d, u32 e) {
     u8 *s;
     u8 *t;
     u32 i;
@@ -20,7 +20,7 @@ s32 func_020d223c(u32 a, void *b, void *c, u32 d, u32 e) {
     if (CTRDG_IsExisting() == 0) {
         return 0;
     }
-    func_020c5ec4(CTRDGi_Work[1]);
+    LockCartridge(CTRDGi_Work[1]);
     if ((e & 1) == 0) {
         MI_StopDma(a);
         DC_FlushRange(c, d);
@@ -50,15 +50,15 @@ s32 func_020d223c(u32 a, void *b, void *c, u32 d, u32 e) {
     return CTRDG_IsExisting() != 0;
 }
 
-s32 func_020d2224(u32 a, void *b) {
-    return func_020d2128(a, 0, b, 0x41);
+s32 ReadCartridge32(u32 a, void *b) {
+    return AccessCartridge(a, 0, b, 0x41);
 }
 
-s32 func_020d2128(u32 a, u32 b, void *c, u32 d) {
+s32 AccessCartridge(u32 a, u32 b, void *c, u32 d) {
     if (CTRDG_IsExisting() == 0) {
         return 0;
     }
-    func_020c5ec4(CTRDGi_Work[1]);
+    LockCartridge(CTRDGi_Work[1]);
     switch (d) {
         case 0x11:
             if (c != 0) {

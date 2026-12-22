@@ -15,14 +15,14 @@ s32 func_020d5614(s32 signalNo) {
     if (signalNo < 1 || signalNo > SIGNAL_MAX) {
         return -1;
     }
-    if (func_020c6d70(data_020fa040) == 0) {
-        data_020f9f50.mUnk_1c = data_020f699c.mUnk_04B->mId;
+    if (TryLockMutex(data_020fa040) == 0) {
+        data_020f9f50.mUnk_1c = gThreadSystem.mUnk_04B->mId;
         data_020f9f74.mUnk_1c = 1;
-    } else if (data_020f9f50.mUnk_1c == data_020f699c.mUnk_04B->mId) {
+    } else if (data_020f9f50.mUnk_1c == gThreadSystem.mUnk_04B->mId) {
         data_020f9f74.mUnk_1c++;
     } else {
-        func_020c6ea4(data_020fa040);
-        data_020f9f50.mUnk_1c = data_020f699c.mUnk_04B->mId;
+        LockMutex(data_020fa040);
+        data_020f9f50.mUnk_1c = gThreadSystem.mUnk_04B->mId;
         data_020f9f74.mUnk_1c = 1;
     }
     handler = gSignalHandlers[signalNo - 1];
@@ -30,7 +30,7 @@ s32 func_020d5614(s32 signalNo) {
         gSignalHandlers[signalNo - 1] = NULL;
     }
     if (--data_020f9f74.mUnk_1c == 0) {
-        func_020c6e34(data_020fa040);
+        UnlockMutex(data_020fa040);
     }
     if (handler == SIGNAL_HANDLER_IGNORE || (handler == NULL && signalNo == SIGNAL_ABORT)) {
         return 0;

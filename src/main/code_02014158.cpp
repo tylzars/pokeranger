@@ -200,7 +200,7 @@ void func_0201417c(PlayerPad *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
         a->mUnk_29 = 1;
         a->mUnk_2b = 1;
     }
-    i = func_020c1b28(-w.x, -w.z);
+    i = FX_Atan2(-w.x, -w.z);
     l = i - b->vfunc_138();
     if (l > 0x3244) {
         l = l - 0x6488;

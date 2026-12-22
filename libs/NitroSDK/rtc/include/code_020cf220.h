@@ -9,9 +9,9 @@
 extern "C" {
 #endif
 
-s32 func_020cf220(void *a, void *b);
-s32 func_020cf264(void *a, void *b, void (*c)(s32), s32 d);
-s32 func_020cf2f4(void *a);
+s32 GetDateAndTime(void *a, void *b);
+s32 GetDateAndTimeAsync(void *a, void *b, void (*c)(s32), s32 d);
+s32 GetTime(void *a);
 
 #ifdef __cplusplus
 }

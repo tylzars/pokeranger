@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-s32 func_020c92dc(void);
-s32 func_020c929c(void);
+s32 CountFreeCommand(void);
+s32 CountReservedCommand(void);
 
 #ifdef __cplusplus
 }

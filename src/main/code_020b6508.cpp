@@ -105,43 +105,43 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
             func_020c25b8();
             return;
         case 26:
-            func_020c2448();
+            DisableBankForBG();
             return;
         case 27:
-            func_020c2434();
+            DisableBankForOBJ();
             return;
         case 28:
-            func_020c2410();
+            DisableBankForBGExtPltt();
             return;
         case 29:
-            func_020c23ec();
+            DisableBankForOBJExtPltt();
             return;
         case 30:
-            func_020c23d8();
+            DisableBankForTex();
             return;
         case 31:
-            func_020c23c4();
+            DisableBankForTexPltt();
             return;
         case 32:
-            func_020c23b0();
+            DisableBankForClearImage();
             return;
         case 33:
-            func_020c2374();
+            DisableBankForSubBG();
             return;
         case 34:
-            func_020c2360();
+            DisableBankForSubOBJ();
             return;
         case 35:
-            func_020c2338();
+            DisableBankForSubBGExtPltt();
             return;
         case 36:
-            func_020c2310();
+            DisableBankForSubOBJExtPltt();
             return;
         case 37:
             func_020c239c();
             return;
         case 38:
-            func_020c2388();
+            DisableBankForLCDC();
             return;
         case 39:
             GX_SetGraphicsMode(call->mArg, call->mArgTwo, call->mArgThree);
@@ -199,34 +199,34 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
             GX_LoadOBJ((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 56:
-            func_020c4f6c((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG0Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 57:
-            func_020c4e9c((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG1Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 58:
-            func_020c4dcc((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 59:
-            func_020c4cfc((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 60:
-            func_020c4dcc((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 61:
-            func_020c4cfc((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 62:
-            func_020c4c2c((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG0Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 63:
-            func_020c4b5c((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG1Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 64:
-            func_020c4a8c((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 65:
-            func_020c49bc((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 66:
             GX_BeginLoadBGExtPltt();
@@ -241,10 +241,10 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
             GX_BeginLoadOBJExtPltt();
             return;
         case 70:
-            func_020c4688((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadOBJExtPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 71:
-            func_020c4630();
+            EndLoadOBJExtPltt();
             return;
         case 72:
             reg_G2_BG0CNT = (call->mArg << 14) | (reg_G2_BG0CNT & 0x43) | (call->mArgTwo << 7) |
@@ -388,52 +388,52 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
             GXS_LoadOBJ((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 105:
-            func_020c4f04((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG0ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 106:
-            func_020c4e34((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG1ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 107:
-            func_020c4d64((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 108:
-            func_020c4c94((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 109:
-            func_020c4d64((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 110:
-            func_020c4c94((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 111:
-            func_020c4bc4((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG0CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 112:
-            func_020c4af4((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG1CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 113:
-            func_020c4a24((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG2CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 114:
-            func_020c4954((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadBG3CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 115:
-            func_020c460c();
+            BeginLoadBGExtPltt();
             return;
         case 116:
             GXS_LoadBGExtPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 117:
-            func_020c454c();
+            EndLoadBGExtPltt();
             return;
         case 118:
-            func_020c4528();
+            BeginLoadOBJExtPltt();
             return;
         case 119:
             GXS_LoadOBJExtPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 120:
-            func_020c4468();
+            EndLoadOBJExtPlttSub();
             return;
         case 121:
             if (call->mArg) {
@@ -491,19 +491,19 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
             GX_EndLoadTex();
             return;
         case 135:
-            func_020c58cc(call->mArg, (const void *) call->mArgTwo, call->mArgThree, call->mArgFour);
+            LoadTexToBank(call->mArg, (const void *) call->mArgTwo, call->mArgThree, call->mArgFour);
             return;
         case 136:
             GX_BeginLoadTexPltt();
             return;
         case 137:
-            func_020c5548((const void *) call->mArg, call->mArgTwo, call->mArgThree);
+            LoadTexPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 138:
-            func_020c54f0();
+            EndLoadTexPltt();
             return;
         case 139:
-            func_020c5604(call->mArg, (const void *) call->mArgTwo, call->mArgThree, call->mArgFour);
+            LoadTexPlttToBank(call->mArg, (const void *) call->mArgTwo, call->mArgThree, call->mArgFour);
             return;
         case 140:
             GX_BeginLoadClearImage();
@@ -515,7 +515,7 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
             GX_LoadClearImageDepth((const void *) call->mArg, call->mArgTwo);
             return;
         case 143:
-            func_020c52ec();
+            EndLoadClearImage();
             return;
         case 145:
             GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, call->mArg);

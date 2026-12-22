@@ -8,7 +8,7 @@ static const s16 FX_AtanIdxTable_[130] = {
     5589, 5649, 5708, 5768, 5826, 5885, 5943, 6000, 6058, 6114, 6171, 6227, 6282, 6337, 6392, 6446, 6500, 6554, 6607,
     6660, 6712, 6764, 6815, 6867, 6917, 6968, 7018, 7068, 7117, 7166, 7214, 7262, 7310, 7358, 7405, 7451, 7498, 7544,
     7589, 7635, 7679, 7724, 7768, 7812, 7856, 7899, 7942, 7984, 8026, 8068, 8110, 8151, 8192, 0};
-s32 func_020c1734(s32 numer, s32 denom);
+s32 DivideFixed(s32 numer, s32 denom);
 
 u16 FX_Atan2Idx(s32 y, s32 x) {
     s32 c;
@@ -89,7 +89,7 @@ u16 FX_Atan2Idx(s32 y, s32 x) {
         return 0;
     }
     if (e != 0) {
-        return d + FX_AtanIdxTable_[func_020c1734(c, x) >> 5];
+        return d + FX_AtanIdxTable_[DivideFixed(c, x) >> 5];
     }
-    return d - FX_AtanIdxTable_[func_020c1734(c, x) >> 5];
+    return d - FX_AtanIdxTable_[DivideFixed(c, x) >> 5];
 }

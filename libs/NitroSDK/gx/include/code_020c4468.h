@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_020c4468(void);
+void EndLoadOBJExtPlttSub(void);
 
 #ifdef __cplusplus
 }
@@ -28,8 +28,8 @@ void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size);
 extern "C" {
 #endif
 
-void func_020c4528(void);
-void func_020c454c(void);
+void BeginLoadOBJExtPltt(void);
+void EndLoadBGExtPltt(void);
 
 #ifdef __cplusplus
 }
@@ -49,9 +49,9 @@ void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size);
 extern "C" {
 #endif
 
-void func_020c460c(void);
-void func_020c4630(void);
-void func_020c4688(const void *a, u32 b, u32 c);
+void BeginLoadBGExtPltt(void);
+void EndLoadOBJExtPltt(void);
+void LoadOBJExtPltt(const void *a, u32 b, u32 c);
 
 #ifdef __cplusplus
 }

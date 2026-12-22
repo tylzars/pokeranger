@@ -113,8 +113,8 @@ void NNS_SndStrmStart(NNSSndStrm *stream) {
     if (stream->mStartFlag) {
         return;
     }
-    func_020cdfb4(&stream->mPreSleepInfo);
-    func_020cdf9c(&stream->mPostSleepInfo);
+    PrependPreSleepCallback(&stream->mPreSleepInfo);
+    AppendPostSleepCallback(&stream->mPostSleepInfo);
     stream->mStartFlag = 1;
 }
 
@@ -152,8 +152,8 @@ void ForceStopStrm(NNSSndStrm *stream) {
 
     if (stream->mStartFlag) {
         SND_StopTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
-        func_020cdf84(&stream->mPreSleepInfo);
-        func_020cdf6c(&stream->mPostSleepInfo);
+        DeletePreSleepCallback(&stream->mPreSleepInfo);
+        DeletePostSleepCallback(&stream->mPostSleepInfo);
         stream->mStartFlag = 0;
         tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);

@@ -60,7 +60,7 @@ FSFile *func_020cb628(FSArchive *a) {
             e = OS_DisableInterrupts();
             f->mStat |= 0x40;
             if ((f->mStat & 4) ? 1 : 0) {
-                func_020c63a4((u16 *) &f->mQueue);
+                WakeupThread((u16 *) &f->mQueue);
                 OS_RestoreInterrupts(e);
                 return 0;
             }
@@ -71,7 +71,7 @@ FSFile *func_020cb628(FSArchive *a) {
     if (a->mFlag & 0x10) {
         a->mFlag &= ~0x10;
         if (a->mProcFlag & 0x400) {
-            func_020cbe2c((FSFile *) g);
+            InitFile((FSFile *) g);
             ((FSFile *) g)->mArc = a;
             a->mProc((FSFile *) g, 10);
         }
@@ -79,7 +79,7 @@ FSFile *func_020cb628(FSArchive *a) {
     if (a->mFlag & 0x40) {
         a->mFlag &= ~0x40;
         a->mFlag |= 8;
-        func_020c63a4(&a->mStatQ);
+        WakeupThread(&a->mStatQ);
     }
     OS_RestoreInterrupts(e);
     return 0;

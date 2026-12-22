@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void func_020c1ed8(void);
-u32 func_020c1edc(u32 a);
+void NopFixedPoint(void);
+u32 SetGxDmaChannel(u32 a);
 
 #ifdef __cplusplus
 }

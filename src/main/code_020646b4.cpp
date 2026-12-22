@@ -23,7 +23,7 @@ Unk0206450c *InitLoadedDataFile(Unk0206450c *node, const char *path) {
     node->mUnk_4c = 0;
     node->mUnk_50 = 1;
     node->mUnk_52 = 0;
-    func_020cbe2c(&file);
+    InitFile(&file);
     if (func_020b45b8(&file, path) != 0) {
         node->mUnk_44 = func_020b20e8(((func_020b4554(&file) >> 2) + 1) << 2);
         node->mUnk_4c = ((func_020b4554(&file) >> 2) + 1) << 2;
@@ -56,7 +56,7 @@ Unk0206450c *InitEmptyDataFile(Unk0206450c *node, u32 size, s32 flags) {
 void func_020646b4(Unk0206450c *node, const void *path) {
     FSFile file;
     if (node->mUnk_44 != NULL) {
-        func_020cbe2c(&file);
+        InitFile(&file);
         if (func_020b45b8(&file, (const char *) path) != 0) {
             func_020b44a0(&file, node->mUnk_44, 0);
             DC_FlushRange(node->mUnk_44, func_020b4554(&file));

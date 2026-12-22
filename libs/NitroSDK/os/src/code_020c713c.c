@@ -6,7 +6,7 @@ extern char data_027c0000[];
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
 
-void *func_020c7224(s32 a) {
+void *GetInitArenaHi(s32 a) {
     switch (a) {
         case 0:
             return (void *) 0x023e0000;
@@ -42,7 +42,7 @@ void *func_020c7224(s32 a) {
     return 0;
 }
 
-void *func_020c713c(u32 a) {
+void *GetInitArenaLo(u32 a) {
     switch (a) {
         case 0:
             return (void *) 0x0210cac0;

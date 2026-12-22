@@ -5,19 +5,19 @@
 #include "file_archive_access_7.h"
 #include "code_020caef8.h"
 
-u32 func_020cbccc(FSFile *a, const u8 *b, void *c, void *d) {
+u32 FindPath(FSFile *a, const u8 *b, void *c, void *d) {
     FileCommandData e;
     FSArchive *g;
     s32 h;
 
     if (b[0] == '/' || b[0] == '\\') {
-        e.h.mArc = data_020f88cc.h.mArc;
+        e.h.mArc = gCurrentDirectory.h.mArc;
         e.h.mOwnId = 0;
         e.h.mPos = 0;
         e.h.mIndex = 0;
         b++;
     } else {
-        e = data_020f88cc;
+        e = gCurrentDirectory;
         for (h = 0; h <= 3; h++) {
             if (b[h] == 0 || b[h] == '/' || b[h] == '\\') {
                 break;
@@ -52,10 +52,10 @@ u32 func_020cbccc(FSFile *a, const u8 *b, void *c, void *d) {
         a->mFindDirectory = 0;
         a->mResult = c;
     }
-    return func_020cb380(a, 4);
+    return SendArchiveCommand(a, 4);
 }
 
-s32 func_020cbc44(FSFile *a, void *b, s32 c, u32 d) {
+s32 ReadFileCore(FSFile *a, void *b, s32 c, u32 d) {
     s32 g = c;
     u32 e = a->mPosition;
     u32 f = a->mProp.p.mUnk_08;
@@ -71,7 +71,7 @@ s32 func_020cbc44(FSFile *a, void *b, s32 c, u32 d) {
     if (d == 0) {
         a->mStat |= 4;
     }
-    func_020cb380(a, 0);
+    SendArchiveCommand(a, 0);
     if (d == 0) {
         if (FS_WaitAsync(a) != 0) {
             c = a->mPosition - e;
@@ -82,19 +82,19 @@ s32 func_020cbc44(FSFile *a, void *b, s32 c, u32 d) {
     return c;
 }
 
-u32 func_020cbc00(FSFileID *a, const u8 *b) {
+u32 ConvertPathToFileID(FSFileID *a, const u8 *b) {
     u32 f[17];
 
-    func_020cbe2c((FSFile *) f);
-    return func_020cbccc((FSFile *) f, b, a, 0) != 0;
+    InitFile((FSFile *) f);
+    return FindPath((FSFile *) f, b, a, 0) != 0;
 }
 
-u32 func_020cbba8(FSFile *a, FSArchive *b, u32 c, u32 d, u32 e) {
+u32 OpenFileDirect(FSFile *a, FSArchive *b, u32 c, u32 d, u32 e) {
     a->mArc = b;
     a->mArg.w.mUnk_08 = e;
     a->mArg.w.mUnk_00 = c;
     a->mArg.w.mUnk_04 = d;
-    if (func_020cb380(a, 7) == 0) {
+    if (SendArchiveCommand(a, 7) == 0) {
         return 0;
     }
     a->mStat |= 0x10;
@@ -102,13 +102,13 @@ u32 func_020cbba8(FSFile *a, FSArchive *b, u32 c, u32 d, u32 e) {
     return 1;
 }
 
-u32 func_020cbb2c(FSFile *a, FSFileID b) {
+u32 OpenFileFast(FSFile *a, FSFileID b) {
     if (b.mArc == 0) {
         return 0;
     }
     a->mArc = b.mArc;
     a->mArg.d.mId = b;
-    if (func_020cb380(a, 6) == 0) {
+    if (SendArchiveCommand(a, 6) == 0) {
         return 0;
     }
     a->mStat |= 0x10;

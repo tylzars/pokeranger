@@ -5,7 +5,7 @@ u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 
 u32 TP_GetLatestIndexInAuto(void) {
-    return gTouchPanelState.mUnk_0c;
+    return gTouchPanelState.mSampleIndex;
 }
 
 u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
@@ -66,13 +66,13 @@ u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
 }
 
 void TP_GetCalibratedPoint(TPData *disp, TPData *raw) {
-    Unk02096178Calib *c;
+    TouchCalibration *c;
 
-    if (gTouchPanelState.mUnk_30 == 0) {
+    if (gTouchPanelState.mCalibrationSet == 0) {
         *disp = *raw;
         return;
     }
-    c = &gTouchPanelState.mUnk_18;
+    c = &gTouchPanelState.mCalibration;
     disp->mTouch = raw->mTouch;
     disp->mValidity = raw->mValidity;
     if (raw->mTouch == 0) {
@@ -80,13 +80,13 @@ void TP_GetCalibratedPoint(TPData *disp, TPData *raw) {
         disp->mY = 0;
         return;
     }
-    disp->mX = ((s64) ((u16) raw->mX << 2) - c->mUnk_00) * c->mUnk_08 >> 22;
+    disp->mX = ((s64) ((u16) raw->mX << 2) - c->mX0) * c->mXDotSizeInverse >> 22;
     if (disp->mX < 0) {
         disp->mX = 0;
     } else if (disp->mX > 255) {
         disp->mX = 255;
     }
-    disp->mY = ((s64) ((u16) raw->mY << 2) - c->mUnk_0c) * c->mUnk_14 >> 22;
+    disp->mY = ((s64) ((u16) raw->mY << 2) - c->mY0) * c->mYDotSizeInverse >> 22;
     if (disp->mY < 0) {
         disp->mY = 0;
     } else if (disp->mY > 191) {
@@ -96,9 +96,9 @@ void TP_GetCalibratedPoint(TPData *disp, TPData *raw) {
 
 void TP_WaitBusy(u32 commandFlgs) {
     do {
-    } while (gTouchPanelState.mUnk_36 & commandFlgs);
+    } while (gTouchPanelState.mBusyFlags & commandFlgs);
 }
 
 u32 TP_CheckError(u32 commandFlgs) {
-    return gTouchPanelState.mUnk_34 & commandFlgs;
+    return gTouchPanelState.mErrorFlags & commandFlgs;
 }

@@ -3,9 +3,9 @@
 #include "data_020f87e0.h"
 #include "data_020f8840.h"
 
-void func_020c9098(void);
+void UnlockSoundMutex(void);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-void func_020c90ac(void);
+void LockSoundMutex(void);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_FlushRange(const void *startAddr, u32 nBytes);
 void OS_SpinWait(u32 a);
@@ -89,11 +89,11 @@ void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
     SNDWaveArcLink *top;
     SNDWaveArcLink *next;
 
-    func_020c90ac();
+    LockSoundMutex();
     oldArc = bank->mWaveArcLink[index].mWaveArc;
     if (oldArc != 0) {
         if (waveArc == oldArc) {
-            func_020c9098();
+            UnlockSoundMutex();
             return;
         }
         cur = oldArc->mTopLink;
@@ -117,7 +117,7 @@ void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
     waveArc->mTopLink = &bank->mWaveArcLink[index];
     bank->mWaveArcLink[index].mNext = top;
     bank->mWaveArcLink[index].mWaveArc = waveArc;
-    func_020c9098();
+    UnlockSoundMutex();
     DC_StoreRange(bank, 0x3c);
     DC_StoreRange(waveArc, 0x3c);
 }
@@ -130,7 +130,7 @@ void SND_DestroyBank(SNDBankData *bank) {
     SNDWaveArcLink *link;
     SNDWaveArcLink *next;
 
-    func_020c90ac();
+    LockSoundMutex();
     link = &bank->mWaveArcLink[0];
     for (linkIndex = 0; linkIndex < 4; linkIndex++) {
         waveArchive = bank->mWaveArcLink[linkIndex].mWaveArc;
@@ -153,7 +153,7 @@ void SND_DestroyBank(SNDBankData *bank) {
         }
         link++;
     }
-    func_020c9098();
+    UnlockSoundMutex();
 }
 
 // Clears every entry in the list of waveArc.
@@ -161,7 +161,7 @@ void SND_DestroyWaveArc(SNDWaveArc *waveArc) {
     SNDWaveArcLink *cur;
     SNDWaveArcLink *next;
 
-    func_020c90ac();
+    LockSoundMutex();
     cur = waveArc->mTopLink;
     if (cur != 0) {
         do {
@@ -172,7 +172,7 @@ void SND_DestroyWaveArc(SNDWaveArc *waveArc) {
             cur = next;
         } while (next != 0);
     }
-    func_020c9098();
+    UnlockSoundMutex();
 }
 
 // Sets pos to the start of the instrument entries.
@@ -238,17 +238,17 @@ u32 SND_GetWaveDataCount(SNDWaveArc *waveArc) {
 }
 
 void SND_SetWaveDataAddress(SNDWaveArc *waveArc, u32 index, void *address) {
-    func_020c90ac();
+    LockSoundMutex();
     waveArc->mWaveOffset[index] = (u32) address;
     DC_StoreRange(&waveArc->mWaveOffset[index], 4);
-    func_020c9098();
+    UnlockSoundMutex();
 }
 
 void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index) {
     u32 entry;
     u8 *address;
 
-    func_020c90ac();
+    LockSoundMutex();
     entry = waveArc->mWaveOffset[index];
     if (entry != 0) {
         address = (u8 *) entry;
@@ -258,7 +258,7 @@ void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index) {
     } else {
         address = 0;
     }
-    func_020c9098();
+    UnlockSoundMutex();
     return address;
 }
 

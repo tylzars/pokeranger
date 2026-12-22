@@ -4,27 +4,27 @@
 #include "sound_archive_load.h"
 #include "code_020cf55c.h"
 
-typedef struct Unk020cfc5c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+typedef struct CardCommandArg {
+    /* 00 */ s32 mResult;
+    /* 04 */ s32 mType;
     /* 08 */ u8 mUnk_08[4];
     /* 0c */ u8 *mUnk_0c;
     /* 10 */ u8 *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ u32 mUnk_20;
-    /* 24 */ u32 mUnk_24;
+    /* 14 */ s32 mLength;
+    /* 18 */ u32 mTotalSize;
+    /* 1c */ u32 mSectSize;
+    /* 20 */ u32 mPageSize;
+    /* 24 */ u32 mAddrWidth;
     /* 28 */ u32 mUnk_28;
     /* 2c */ u32 mUnk_2c;
     /* 30 */ u32 mUnk_30;
     /* 34 */ u32 mUnk_34;
     /* 38 */ u32 mUnk_38;
     /* 3c */ u32 mUnk_3c;
-} Unk020cfc5c;
+} CardCommandArg;
 
 typedef struct CARDiCommon {
-    /* 000 */ Unk020cfc5c *mCmd;
+    /* 000 */ CardCommandArg *mCmd;
     /* 004 */ s32 mCommand;
     /* 008 */ volatile s32 mLockOwner;
     /* 00c */ volatile s32 mLockRef;

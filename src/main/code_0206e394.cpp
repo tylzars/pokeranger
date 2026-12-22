@@ -8,7 +8,7 @@
 
 // Heading of the horizontal part of a vector.
 s16 GetVectorHeading(Vec3 *vector) {
-    return func_020c1b28(-vector->x, -vector->z);
+    return FX_Atan2(-vector->x, -vector->z);
 }
 
 u8 GetHeadingQuadrant(s32 heading) {

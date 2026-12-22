@@ -585,7 +585,7 @@ void func_020152d4(Unk020f18ac *a) {
 void func_0201529c(Unk020f18ac *a) {
     s32 v[4];
     a->mUnk_0008 = 1;
-    if (func_020cf3b4(v) == 0) {
+    if (GetDate(v) == 0) {
         a->mUnk_000c = v[0];
         a->mUnk_000d = v[1];
         a->mUnk_000e = v[2];

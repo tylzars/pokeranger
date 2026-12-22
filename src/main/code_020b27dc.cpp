@@ -30,7 +30,7 @@ Unk020f1874B *func_020b2aec(Unk020f1874B *a, u32 b, ...) {
     } else {
         TP_SetCalibrateParam(&c);
     }
-    func_020cd50c(6, 0x14);
+    SendTouchCommand3(6, 0x14);
     TP_WaitBusy(8);
     if (TP_CheckError(8) != 0) {
         0;

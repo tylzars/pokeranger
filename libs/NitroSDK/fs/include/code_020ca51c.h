@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-s32 func_020ca54c(FSFile *a);
-s32 func_020ca524(FSFile *a);
-s32 func_020ca51c(FSFile *a);
+s32 OpenFileFastCommand(FSFile *a);
+s32 OpenFileDirectCommand(FSFile *a);
+s32 CloseFileCommand(FSFile *a);
 
 #ifdef __cplusplus
 }

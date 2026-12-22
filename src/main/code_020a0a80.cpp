@@ -290,7 +290,7 @@ s32 UnkStruct_020a2fb4::func_020a15bc(s32) {
         b = func_0209b054(data_020f475c, x);
         func_020b141c(&b, &a);
         func_020b132c(&b);
-        o->vfunc_134(func_020c1b28(-b.x, -b.z));
+        o->vfunc_134(FX_Atan2(-b.x, -b.z));
     }
     return 3;
 }

@@ -50,7 +50,7 @@ s32 func_0201b174(Unk0201b174 *missionData) {
     s32 i;
 
     if (missionData->mUnk_000 < 0x1039 || missionData->mUnk_000 > 0x103f) {
-        func_020cbe2c(&file);
+        InitFile(&file);
         if (func_020b45b8(&file, missionData->mUnk_164)) {
             loaded = 1;
             size = func_020b4554(&file);
@@ -71,7 +71,7 @@ s32 func_0201b174(Unk0201b174 *missionData) {
             FS_CloseFile(&file);
         }
     } else {
-        func_020cbe2c(&deliveryFile);
+        InitFile(&deliveryFile);
         if (func_020b45b8(&deliveryFile, missionData->mUnk_164)) {
             missionData->mMissionFile = (u32 *) func_020b20e8(func_0201b174_inline2(&deliveryFile, 1));
             if (func_020b44a0(&deliveryFile, missionData->mMissionFile, 0)) {

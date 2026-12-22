@@ -61,7 +61,7 @@ void main() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     u32 *e = func_020b0ef0(data_020f1870, 0);
     static UnkStruct_02000e10 f;
-    static HSN::HeapExp g(e, func_020c7510(0, e));
+    static HSN::HeapExp g(e, GetAllocSize(0, e));
     b = (u32) &g;
     c = func_0200140c((u32 *) data_020f1864, &b);
     static Unk020f187c h;

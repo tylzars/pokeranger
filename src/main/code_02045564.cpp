@@ -67,7 +67,7 @@ void AnimateSegmentChain(SegmentChainView *chain, s32 animKind) {
 
 // Which eighth of a full turn the (x, -z) direction falls in.
 s32 ComputeOctant(s32 vecX, s32 vecZ) {
-    s32 angle = func_020c1b28(vecX, -vecZ);
+    s32 angle = FX_Atan2(vecX, -vecZ);
     if (angle > 0x6488) {
         angle -= 0x6488;
     }

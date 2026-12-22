@@ -5,10 +5,10 @@
 
 extern OSMutex sSndMutex;
 
-void func_020c90ac(void) {
-    func_020c6ea4(&sSndMutex);
+void LockSoundMutex(void) {
+    LockMutex(&sSndMutex);
 }
 
-void func_020c9098(void) {
-    func_020c6e34(&sSndMutex);
+void UnlockSoundMutex(void) {
+    UnlockMutex(&sSndMutex);
 }

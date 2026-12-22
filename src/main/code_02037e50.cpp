@@ -54,7 +54,7 @@ void UnkStruct_020346f0::UpdateOvershootTargetAndClearCount() {
         if (func_02040868(this, &targetPos, &heading, &distance)) {
             angle = vfunc_76()->x - targetPos.x;
             deltaZ = vfunc_76()->z - targetPos.z;
-            angle = func_0204487c(func_020c1b28(angle, deltaZ));
+            angle = func_0204487c(FX_Atan2(angle, deltaZ));
             Vec3 position = targetPos;
             func_0203a91c_inline(&position, 0xa000, angle);
             mTargetX = position.x;

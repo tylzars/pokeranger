@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_020cc1a8(void *a);
+void OnRomReadDone(void *a);
 
 #ifdef __cplusplus
 }

@@ -5,7 +5,7 @@
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
 void func_020bf98c(NNSSndStrmPlayer *player) {
-    func_020cb978(&player->mFile);
+    CancelFile(&player->mFile);
 }
 
 BOOL func_020bf95c(NNSSndStrmPlayer *player, u32 a) {

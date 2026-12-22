@@ -216,7 +216,7 @@ struct OSThread {
     /* 84 */ u8 *mStackBottom;
     /* 88 */ u8 *mStackTop;
     /* 8c */ u32 mStackWarningOffset;
-    /* 90 */ u16 mUnk_90;
+    /* 90 */ u16 mExitQueue;
     /* 92 */ u8 pad_92[2];
 };
 

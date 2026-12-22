@@ -95,7 +95,7 @@ s32 WriteSaveDirectoryIfAsked(SaveWriteJob *jobArg, ...) {
     if (job->mWriteDirectory == 0) {
         return TRUE;
     }
-    if (func_020cf5cc() == 0) {
+    if (CARD_GetResultCode() == 0) {
         result = WriteSaveDirectory(gSaveStore);
         if (result == 0) {
             return TRUE;
@@ -534,7 +534,7 @@ s32 IsWrongSaveMagic(SaveStore *store, SaveDirectory *directory, ...) {
 u32 RoundUpToSector(void *store, u32 size, ...) {
     u32 sector;
     u32 count;
-    sector = func_020cfc48(gCardBackup);
+    sector = GetBackupPageSize(gCardBackup);
     count = size / sector;
     if (size % sector != 0) {
         count++;
@@ -639,7 +639,7 @@ s32 GetSaveStoreStatus(SaveStore *store) {
     s32 cardResult;
     switch (store->mWriteJob.mState) {
         case SAVE_JOB_IDLE:
-            cardResult = func_020cf5cc();
+            cardResult = CARD_GetResultCode();
             if (cardResult == 0) {
                 return 0;
             }
@@ -690,7 +690,7 @@ static inline void CallBackupCallback(CardBackup *backup) {
 }
 
 void FinishCardBackupWrite(void *arg) {
-    func_020cf56c(gCardBackup->mLockId);
+    UnlockBackup(gCardBackup->mLockId);
     gCardBackup->mFlags &= ~1;
     CallBackupCallback(gCardBackup);
 }
@@ -706,7 +706,7 @@ CardBackup *func_020b2e34(CardBackup *backup) {
 
 void func_020b2e10(CardBackup *backup) {
     u32 lockId;
-    if (func_020cf5e0() == 0) {
+    if (IsCardInitialized() == 0) {
         func_020cff10();
     }
     lockId = OS_GetLockID();
@@ -716,14 +716,14 @@ void func_020b2e10(CardBackup *backup) {
 void IdentifyCardBackup(CardBackup *backup, u32 type) {
     u32 result;
     backup->mType = type;
-    func_020cf57c(backup->mLockId);
-    result = func_020cfb00(type);
-    func_020cf56c(backup->mLockId);
+    CARD_LockBackup(backup->mLockId);
+    result = IdentifyBackup(type);
+    UnlockBackup(backup->mLockId);
 }
 
 u8 ReadCardBackup(CardBackup *backup, s32 offset, void *dest, s32 size, ...) {
     s32 done;
-    func_020cf57c(backup->mLockId);
+    CARD_LockBackup(backup->mLockId);
     switch (backup->mType) {
         case 0x901:
         case 0xd01:
@@ -736,7 +736,7 @@ u8 ReadCardBackup(CardBackup *backup, s32 offset, void *dest, s32 size, ...) {
             done = 0;
             break;
     }
-    func_020cf56c(backup->mLockId);
+    UnlockBackup(backup->mLockId);
     if (done != 0) {
         return TRUE;
     }
@@ -745,7 +745,7 @@ u8 ReadCardBackup(CardBackup *backup, s32 offset, void *dest, s32 size, ...) {
 
 s32 WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...) {
     s32 done;
-    func_020cf57c(backup->mLockId);
+    CARD_LockBackup(backup->mLockId);
     switch (backup->mType) {
         case 0x901:
         case 0xd01:
@@ -758,7 +758,7 @@ s32 WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...)
             done = done;
             break;
     }
-    func_020cf56c(backup->mLockId);
+    UnlockBackup(backup->mLockId);
     if (done != 0) {
         return TRUE;
     }
@@ -768,9 +768,9 @@ s32 WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...)
 void WriteCardBackupAsync(CardBackup *backup, s32 offset, void *source, s32 size, void (*callback)(void *, ...),
                           void *callbackArg, ...) {
     if ((backup->mFlags & 1) != 0) {
-        func_020cfaf4();
+        WaitBackupAsync();
     }
-    func_020cf57c(backup->mLockId);
+    CARD_LockBackup(backup->mLockId);
     backup->mFlags |= 1;
     switch (backup->mType) {
         case 0x901:

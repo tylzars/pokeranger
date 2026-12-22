@@ -6,18 +6,18 @@ void OS_Halt(void);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
-Unk020f699cB func_020c6170(Unk020f699cB a) {
+SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback a) {
     u32 e;
-    Unk020f699cB b;
+    SwitchThreadCallback b;
 
     e = OS_DisableInterrupts();
-    b = data_020f699c.mUnk_10;
-    data_020f699c.mUnk_10 = a;
+    b = gThreadSystem.mSwitchCallback;
+    gThreadSystem.mSwitchCallback = a;
     OS_RestoreInterrupts(e);
     return b;
 }
 
-void func_020c615c(void) {
+void OSi_IdleThreadProc(void) {
     OS_EnableInterrupts();
     for (;;) {
         OS_Halt();

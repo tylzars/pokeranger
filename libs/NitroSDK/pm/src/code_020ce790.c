@@ -2,7 +2,7 @@
 #include "code_020ce7cc.h"
 #include "code_020ceb20.h"
 
-u32 func_020ce790(u16 a, u16 *b) {
+u32 ReadRegister(u16 a, u16 *b) {
     u32 c;
     u32 d;
 

@@ -387,7 +387,7 @@ void func_02024a4c(CaptureLine *a) {
                         func_020b1468(&o, g.x + ((x + 8) << 9), 0, g.z + ((m + 3) << 9));
                         func_020b144c(&a->mUnk_dd60[i].mUnk_08, &o);
                     }
-                    v1 = func_020c1b28(t.x - a->mUnk_dd60[i].mUnk_08.x, t.z - a->mUnk_dd60[i].mUnk_08.z);
+                    v1 = FX_Atan2(t.x - a->mUnk_dd60[i].mUnk_08.x, t.z - a->mUnk_dd60[i].mUnk_08.z);
                     if (v1 >= 0) {
                         m = data_020df688[(((v1 << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {

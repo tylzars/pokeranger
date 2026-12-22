@@ -10,7 +10,7 @@ u32 OS_RestoreInterrupts(u32 a);
 static u16 OSi_TimerReserved;
 static u16 OSi_UseTick;
 static u32 OSi_NeedResetTimer;
-static volatile u64 data_020f6ca4;
+static volatile u64 gTickCount;
 
 void OS_InitVAlarm(void) {
     if (OSi_UseVAlarm != 0) {
@@ -41,7 +41,7 @@ void OS_InitTick(void) {
     }
     OSi_UseTick = 1;
     OSi_SetTimerReserved(0);
-    data_020f6ca4 = 0;
+    gTickCount = 0;
     reg_OS_TM0CNT_H = 0;
     reg_OS_TM0CNT_L = 0;
     reg_OS_TM0CNT_H = 0xc1;
@@ -51,7 +51,7 @@ void OS_InitTick(void) {
 }
 
 void OSi_CountUpTick(void) {
-    data_020f6ca4 += 1;
+    gTickCount += 1;
     if (OSi_NeedResetTimer != 0) {
         reg_OS_TM0CNT_H = 0;
         reg_OS_TM0CNT_L = 0;
@@ -62,17 +62,17 @@ void OSi_CountUpTick(void) {
 }
 
 u64 OS_GetTick(void) {
-    volatile Unk020c7d94 a;
+    volatile TickReading a;
     u32 c;
 
     c = OS_DisableInterrupts();
-    a.mUnk_00 = reg_OS_TM0CNT_L;
-    a.mUnk_04 = data_020f6ca4 & 0xffffffffffffULL;
-    if ((reg_OS_IF & 8) != 0 && (a.mUnk_00 & 0x8000) == 0) {
-        a.mUnk_04 += 1;
+    a.mCounter = reg_OS_TM0CNT_L;
+    a.mOverflowCount = gTickCount & 0xffffffffffffULL;
+    if ((reg_OS_IF & 8) != 0 && (a.mCounter & 0x8000) == 0) {
+        a.mOverflowCount += 1;
     }
     OS_RestoreInterrupts(c);
-    return (a.mUnk_04 << 16) | a.mUnk_00;
+    return (a.mOverflowCount << 16) | a.mCounter;
 }
 
 u32 OS_GetTickLo(void) {

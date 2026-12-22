@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void *func_020c7224(s32 a);
-void *func_020c713c(u32 a);
+void *GetInitArenaHi(s32 a);
+void *GetInitArenaLo(u32 a);
 
 #ifdef __cplusplus
 }

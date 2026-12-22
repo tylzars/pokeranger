@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_020cd50c(u32 a, u32 b);
+void SendTouchCommand3(u32 a, u32 b);
 
 #ifdef __cplusplus
 }

@@ -28,7 +28,7 @@ int UnkStruct_020346f0::func_0203e81c() {
                 s32 h = e->z - f->z;
                 s32 i = func_020446f0(g, h);
                 if (i < func_02043d44() && i < c) {
-                    if (IsHeadingInView(func_0204487c(func_020c1b28(g, h))) != 0) {
+                    if (IsHeadingInView(func_0204487c(FX_Atan2(g, h))) != 0) {
                         b = d;
                         c = i;
                     }

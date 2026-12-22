@@ -1,7 +1,7 @@
 #include "code_020c3de4.h"
 
 s64 FX_GetDivResultFx64c(void);
-s32 func_020c1734(s32 numer, s32 denom);
+s32 DivideFixed(s32 numer, s32 denom);
 s32 FX_GetDivResult(void);
 void FX_InvAsync(s32 denom);
 void VEC_CrossProduct(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *result);
@@ -16,7 +16,7 @@ void LoadOrWriteMatrix44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx4
     s32 k;
     s32 j;
     s32 i;
-    i = func_020c1734(b, a);
+    i = DivideFixed(b, a);
     if (f != 0x1000) {
         i = i * f / 0x1000;
     }

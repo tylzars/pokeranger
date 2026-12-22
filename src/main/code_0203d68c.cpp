@@ -184,7 +184,7 @@ void UnkStruct_020346f0::func_0203dc48(Vec3 *b) {
         if ((mUnk_620 & 31) == 0) {
             if (b->x != 0 || b->z != 0) {
                 if (vfunc_76()->y == 0) {
-                    s32 d = func_020c1b28(b->x, b->z);
+                    s32 d = FX_Atan2(b->x, b->z);
                     d = func_0204487c(d + (func_02044ab4(2) != 0 ? 0x1922 : -0x1922));
                     s32 e = func_02044ab4(0x400);
                     Vec3 *f = vfunc_76();
@@ -241,7 +241,7 @@ void UnkStruct_020346f0::func_0203db0c(Vec3 *b, int c) {
     }
     if (d != 0 && (c & 7) == 0) {
         if (b->x != 0 || b->z != 0) {
-            s32 f = func_020c1b28(b->x, b->z);
+            s32 f = FX_Atan2(b->x, b->z);
             f = func_0204487c(f + (func_02044ab4(2) != 0 ? 0x1922 : -0x1922));
             s32 g = func_02044ab4(0x800);
             Vec3 *h = vfunc_76();

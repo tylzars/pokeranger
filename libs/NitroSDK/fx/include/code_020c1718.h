@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_020c1718(s32 a);
+s32 InvertFixed(s32 a);
 
 #ifdef __cplusplus
 }

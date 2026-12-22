@@ -121,7 +121,7 @@ void func_02025bbc(CaptureLine *a) {
             s32 m = (s16) ((a->mUnk_0400[i - 1].mUnk_02_s - 96) << 5);
             s32 m1 = (s16) ((a->mUnk_0400[i].mUnk_00_s - 128) << 5);
             s32 m2 = (s16) ((a->mUnk_0400[i].mUnk_02_s - 96) << 5);
-            s32 n = func_020c1b28(l - m1, m - m2);
+            s32 n = FX_Atan2(l - m1, m - m2);
             s32 o;
             if (n >= 0) {
                 o = data_020df688[(((n << 16) / 0x6488 & 0xffff) >> 4) * 2];

@@ -8,16 +8,16 @@
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
-void func_020c6ea4(OSMutex *a) {
+void LockMutex(OSMutex *a) {
     u32 s = OS_DisableInterrupts();
-    OSThread *c = data_020f699c.mUnk_08;
+    OSThread *c = gThreadSystem.mCurrent;
     OSMutex *z = 0;
 
     while (1) {
         if (a->mHolder == 0) {
             a->mHolder = c;
             a->mLockCount = a->mLockCount + 1;
-            func_020c6d4c(c, a);
+            EnqueueTail(c, a);
             break;
         }
         if (a->mHolder == c) {
@@ -25,50 +25,50 @@ void func_020c6ea4(OSMutex *a) {
             break;
         }
         c->mQueue = &a->mQueue;
-        func_020c6418(&a->mQueue);
+        SleepThread(&a->mQueue);
         c->mQueue = 0;
     }
     OS_RestoreInterrupts(s);
 }
 
-void func_020c6e34(OSMutex *a) {
+void UnlockMutex(OSMutex *a) {
     u32 s = OS_DisableInterrupts();
-    OSThread *c = data_020f699c.mUnk_08;
+    OSThread *c = gThreadSystem.mCurrent;
 
     if (a->mHolder == c) {
         a->mLockCount = a->mLockCount - 1;
         if (a->mLockCount == 0) {
-            func_020c6d28(c, a);
+            DequeueItem(c, a);
             a->mHolder = 0;
-            func_020c63a4(&a->mQueue);
+            WakeupThread(&a->mQueue);
         }
     }
     OS_RestoreInterrupts(s);
 }
 
-void func_020c6de4(OSThread *a) {
+void UnlockAllMutex(OSThread *a) {
     OSMutex *m;
 
     if (a->mMutexQueue.mHead == 0) {
         return;
     }
     do {
-        m = func_020c6d00(a);
+        m = PopThreadMutex(a);
         m->mLockCount = 0;
         m->mHolder = 0;
-        func_020c63a4(&m->mQueue);
+        WakeupThread(&m->mQueue);
     } while (a->mMutexQueue.mHead != 0);
 }
 
-s32 func_020c6d70(OSMutex *a) {
+s32 TryLockMutex(OSMutex *a) {
     u32 s = OS_DisableInterrupts();
-    OSThread *c = data_020f699c.mUnk_08;
+    OSThread *c = gThreadSystem.mCurrent;
     s32 r;
 
     if (a->mHolder == 0) {
         a->mHolder = c;
         a->mLockCount = a->mLockCount + 1;
-        func_020c6d4c(c, a);
+        EnqueueTail(c, a);
         r = 1;
     } else if (a->mHolder == c) {
         a->mLockCount = a->mLockCount + 1;

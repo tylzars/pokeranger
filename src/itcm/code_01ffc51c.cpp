@@ -282,12 +282,12 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
         if (move.mZ == 0) {
             xPerZ = 0;
         } else {
-            xPerZ = func_020c1734(moveX, moveZ);
+            xPerZ = DivideFixed(moveX, moveZ);
         }
         if (move.mX == 0) {
             zPerX = 0;
         } else {
-            zPerX = func_020c1734(moveZ, move.mX);
+            zPerX = DivideFixed(moveZ, move.mX);
         }
         for (j = bounds[1]; j <= bounds[3]; j++) {
             i = bounds[0];
@@ -341,7 +341,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                         } else {
                             edgePos = cellMaxZ;
                         }
-                        time = func_020c1734((cellMaxZ + chordOffset - startLocal.mZ) << 6, moveZ);
+                        time = DivideFixed((cellMaxZ + chordOffset - startLocal.mZ) << 6, moveZ);
                     } else if (moveOctant == MOVE_DIR_POS_Z) {
                         if (startLocal.mZ > cellMinZ) {
                             continue;
@@ -377,7 +377,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                         } else {
                             edgePos = cellMinZ;
                         }
-                        time = func_020c1734((cellMinZ - chordOffset - startLocal.mZ) << 6, moveZ);
+                        time = DivideFixed((cellMinZ - chordOffset - startLocal.mZ) << 6, moveZ);
                     } else if (moveOctant == MOVE_DIR_NEG_X) {
                         if (startLocal.mX < cellMaxX) {
                             continue;
@@ -413,7 +413,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                         } else {
                             edgePos = cellMaxX;
                         }
-                        time = func_020c1734((cellMaxX + chordOffset - startLocal.mX) << 6, move.mX);
+                        time = DivideFixed((cellMaxX + chordOffset - startLocal.mX) << 6, move.mX);
                     } else if (moveOctant == MOVE_DIR_POS_X) {
                         if (startLocal.mX > cellMinX) {
                             continue;
@@ -449,7 +449,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                         } else {
                             edgePos = cellMinX;
                         }
-                        time = func_020c1734((cellMinX - chordOffset - startLocal.mX) << 6, move.mX);
+                        time = DivideFixed((cellMinX - chordOffset - startLocal.mX) << 6, move.mX);
                     } else if (moveOctant == MOVE_DIR_NEG_X_NEG_Z) {
                         s32 edgeZ = cellMaxZ + ToSweepUnits(radius);
                         crossX = startLocal.mX + (s32) (((s64) xPerZ * (edgeZ - startLocal.mZ) + 0x800) >> 12);
@@ -464,7 +464,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                                     cellMaxX = maxEdgeX - 63;
                                 }
                                 edgePos = cellMaxX;
-                                time = func_020c1734((maxEdgeX - startLocal.mX) << 6, move.mX);
+                                time = DivideFixed((maxEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
                                 if (ComputeCornerHitTime(cellMaxX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
                                                          endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
@@ -476,7 +476,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                             if (crossX > cellMinX) {
                                 edgePos = edgeZ;
                                 hitKind = WALL_HIT_EDGE_MAX_Z;
-                                time = func_020c1734((edgeZ - startLocal.mZ) << 6, moveZ);
+                                time = DivideFixed((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
                                 if (ComputeCornerHitTime(cellMinX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
                                                          endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
@@ -500,7 +500,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                             if (crossZ > cellMinZ) {
                                 hitKind = WALL_HIT_EDGE_MIN_X;
                                 edgePos = minEdgeX;
-                                time = func_020c1734((minEdgeX - startLocal.mX) << 6, move.mX);
+                                time = DivideFixed((minEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
                                 if (ComputeCornerHitTime(cellMinX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
                                                          endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
@@ -518,7 +518,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                                 } else {
                                     edgePos = cellMaxZ;
                                 }
-                                time = func_020c1734((edgeZ - startLocal.mZ) << 6, moveZ);
+                                time = DivideFixed((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
                                 if (ComputeCornerHitTime(cellMaxX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
                                                          endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
@@ -547,7 +547,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                                     cellMaxX = maxEdgeX - 63;
                                 }
                                 edgePos = cellMaxX;
-                                time = func_020c1734((maxEdgeX - startLocal.mX) << 6, move.mX);
+                                time = DivideFixed((maxEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
                                 if (ComputeCornerHitTime(cellMaxX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
                                                          endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
@@ -565,7 +565,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                                 } else {
                                     edgePos = cellMinZ;
                                 }
-                                time = func_020c1734((edgeZ - startLocal.mZ) << 6, moveZ);
+                                time = DivideFixed((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
                                 if (ComputeCornerHitTime(cellMinX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
                                                          endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
@@ -594,7 +594,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                                     cellMinX = minEdgeX - 63;
                                 }
                                 edgePos = cellMinX;
-                                time = func_020c1734((minEdgeX - startLocal.mX) << 6, move.mX);
+                                time = DivideFixed((minEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
                                 if (ComputeCornerHitTime(cellMinX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
                                                          endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
@@ -612,7 +612,7 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                                 } else {
                                     edgePos = cellMinZ;
                                 }
-                                time = func_020c1734((edgeZ - startLocal.mZ) << 6, moveZ);
+                                time = DivideFixed((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
                                 if (ComputeCornerHitTime(cellMaxX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
                                                          endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
@@ -747,8 +747,8 @@ extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
                 hitX = startLocal.mX + (((s32) ((moveX * bestTime + 0x800) >> 12) >> 6) & ~63);
                 hitZ = startLocal.mZ + (((s32) ((moveZ * bestTime + 0x800) >> 12) >> 6) & ~63);
             }
-            normalX = func_020c1734(gapX << 6, gapLength);
-            normalZ = func_020c1734(gapZ << 6, gapLength);
+            normalX = DivideFixed(gapX << 6, gapLength);
+            normalZ = DivideFixed(gapZ << 6, gapLength);
             alongX = (s32) (((s64) restX * normalX + 0x800) >> 12) >> 6;
             alongZ = (s32) (((s64) restZ * normalZ + 0x800) >> 12) >> 6;
             alongLength =

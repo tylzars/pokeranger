@@ -4,13 +4,13 @@
 void GX_VRAMCNT_SetLCDC_(u32 lcdc);
 
 void GX_SetBankForLCDC(u32 lcdc) {
-    gVramBankMasks.mUnk_00 |= lcdc;
+    gVramBankMasks.mLcdc |= lcdc;
     GX_VRAMCNT_SetLCDC_(lcdc);
 }
 
 void GX_SetBankForSubBG(s32 subBg) {
-    gVramBankMasks.mUnk_00 = ~subBg & (gVramBankMasks.mUnk_00 | gVramBankMasks.mUnk_12);
-    gVramBankMasks.mUnk_12 = subBg;
+    gVramBankMasks.mLcdc = ~subBg & (gVramBankMasks.mLcdc | gVramBankMasks.mSubBg);
+    gVramBankMasks.mSubBg = subBg;
     switch (subBg) {
         case 0:
             break;
@@ -23,12 +23,12 @@ void GX_SetBankForSubBG(s32 subBg) {
             reg_GX_VRAMCNT_H = 0x81;
             break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mUnk_00);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }
 
 void GX_SetBankForSubOBJ(s32 subObj) {
-    gVramBankMasks.mUnk_00 = ~subObj & (gVramBankMasks.mUnk_00 | gVramBankMasks.mUnk_14);
-    gVramBankMasks.mUnk_14 = subObj;
+    gVramBankMasks.mLcdc = ~subObj & (gVramBankMasks.mLcdc | gVramBankMasks.mSubObj);
+    gVramBankMasks.mSubObj = subObj;
     switch (subObj) {
         case 0:
             break;
@@ -39,12 +39,12 @@ void GX_SetBankForSubOBJ(s32 subObj) {
             reg_GX_VRAMCNT_D = 0x84;
             break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mUnk_00);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }
 
 void GX_SetBankForSubBGExtPltt(s32 subBgExtPltt) {
-    gVramBankMasks.mUnk_00 = ~subBgExtPltt & (gVramBankMasks.mUnk_00 | gVramBankMasks.mUnk_16);
-    gVramBankMasks.mUnk_16 = subBgExtPltt;
+    gVramBankMasks.mLcdc = ~subBgExtPltt & (gVramBankMasks.mLcdc | gVramBankMasks.mSubBgExtPltt);
+    gVramBankMasks.mSubBgExtPltt = subBgExtPltt;
     switch (subBgExtPltt) {
         case 0x80:
             reg_GXS_DB_DISPCNT |= 0x40000000;
@@ -54,5 +54,5 @@ void GX_SetBankForSubBGExtPltt(s32 subBgExtPltt) {
             reg_GXS_DB_DISPCNT &= ~0x40000000;
             break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mUnk_00);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }

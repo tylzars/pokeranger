@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_020cbe54(void);
+s32 IsAvailable(void);
 
 #ifdef __cplusplus
 }

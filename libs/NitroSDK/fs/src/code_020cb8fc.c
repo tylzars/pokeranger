@@ -1,6 +1,6 @@
 #include "code_020cb8fc.h"
 
-u32 func_020cb8fc(FSFile *file, s32 offset, s32 mode) {
+u32 SeekFile(FSFile *file, s32 offset, s32 mode) {
     switch (mode) {
         case 0:
             offset += (s32) file->mProp.p.mUnk_04;

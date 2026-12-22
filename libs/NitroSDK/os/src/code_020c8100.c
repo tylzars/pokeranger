@@ -4,11 +4,11 @@
 #include "code_020c5b4c.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-void func_020c9fb8(void);
+void InitFifoLink(void);
 s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
 vu16 OSi_IsResetOccurred;
 static u16 OSi_IsInitReset;
-void func_020c80ec(void);
+void OS_Terminate(void);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 void CARD_LockRom(u16 lockId);
 void MI_StopDma(u32 dmaNo);
@@ -25,7 +25,7 @@ void OS_InitReset(void) {
         return;
     }
     OSi_IsInitReset = 1;
-    func_020c9fb8();
+    InitFifoLink();
     while (PXI_IsCallbackReady(12, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(12, OSi_CommonCallback);
@@ -36,7 +36,7 @@ void OSi_CommonCallback(u32 tag, u32 data) {
         OSi_IsResetOccurred = 1;
         return;
     }
-    func_020c80ec();
+    OS_Terminate();
 }
 
 void SendPxiWordUntilResultZero(u32 a) {
@@ -46,7 +46,7 @@ void SendPxiWordUntilResultZero(u32 a) {
 
 void StopDmaSendPxiThenWaitForReset(u32 a) {
     if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
-        func_020c80ec();
+        OS_Terminate();
     }
     CARD_LockRom(OS_GetLockID());
     MI_StopDma(0);

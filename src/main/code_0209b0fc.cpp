@@ -15,7 +15,7 @@ Unk0209b244B *func_0209b2a4(Unk0209b1a4 *mgr, s32 scriptId, Unk02003260A *owner,
         func_0209b244(mgr, thread, scriptId);
         func_0209b108(mgr, mgr, (Unk0209b118 *) thread);
     } else {
-        func_020c80ec();
+        OS_Terminate();
     }
     return thread;
 }

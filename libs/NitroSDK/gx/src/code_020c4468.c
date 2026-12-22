@@ -7,8 +7,8 @@
 #include "code_020c26b0.h"
 #include "code_020c1f28.h"
 
-static u32 data_020f6904;
-static u32 data_020f68ec;
+static u32 gSubObjExtPlttBank;
+static u32 gSubBgExtPlttBank;
 static u32 gObjExtPaletteLoadBase;
 static u32 sOBJExtPltt;
 static u32 gBgExtPaletteLoadBaseOffset;
@@ -77,7 +77,7 @@ void GX_BeginLoadOBJExtPltt(void) {
     }
 }
 
-void func_020c4688(const void *a, u32 b, u32 c) {
+void LoadOBJExtPltt(const void *a, u32 b, u32 c) {
     u32 d = gObjExtPaletteLoadBase + b;
 
     if (GXi_DmaId != -1) {
@@ -87,7 +87,7 @@ void func_020c4688(const void *a, u32 b, u32 c) {
     }
 }
 
-void func_020c4630(void) {
+void EndLoadOBJExtPltt(void) {
     if (GXi_DmaId != -1) {
         MI_WaitDma(GXi_DmaId);
     }
@@ -96,8 +96,8 @@ void func_020c4630(void) {
     gObjExtPaletteLoadBase = 0;
 }
 
-void func_020c460c(void) {
-    data_020f68ec = GX_ResetBankForSubBGExtPltt();
+void BeginLoadBGExtPltt(void) {
+    gSubBgExtPlttBank = GX_ResetBankForSubBGExtPltt();
 }
 
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
@@ -110,16 +110,16 @@ void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
     }
 }
 
-void func_020c454c(void) {
+void EndLoadBGExtPltt(void) {
     if (GXi_DmaId != -1) {
         MI_WaitDma(GXi_DmaId);
     }
-    GX_SetBankForSubBGExtPltt(data_020f68ec);
-    data_020f68ec = 0;
+    GX_SetBankForSubBGExtPltt(gSubBgExtPlttBank);
+    gSubBgExtPlttBank = 0;
 }
 
-void func_020c4528(void) {
-    data_020f6904 = GX_ResetBankForSubOBJExtPltt();
+void BeginLoadOBJExtPltt(void) {
+    gSubObjExtPlttBank = GX_ResetBankForSubOBJExtPltt();
 }
 
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
@@ -132,10 +132,10 @@ void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
     }
 }
 
-void func_020c4468(void) {
+void EndLoadOBJExtPlttSub(void) {
     if (GXi_DmaId != -1) {
         MI_WaitDma(GXi_DmaId);
     }
-    GX_SetBankForSubOBJExtPltt(data_020f6904);
-    data_020f6904 = 0;
+    GX_SetBankForSubOBJExtPltt(gSubObjExtPlttBank);
+    gSubObjExtPlttBank = 0;
 }

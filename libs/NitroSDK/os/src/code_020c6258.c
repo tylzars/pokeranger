@@ -7,14 +7,14 @@
 #include "code_020c80ec.h"
 #include "interrupt_control_4.h"
 
-static u32 data_020f6998;
-static Unk020f6994 *data_020f6994;
-static Unk020f699cB data_020f698c;
-static u32 data_020f6990;
-Unk020f699c data_020f699c;
-static OSThread data_020f6a84;
-OSThread data_020f69f0;
-static u32 data_020f6b18[50];
+static u32 gRescheduleDisabled;
+static CurrentThreadRef *gCurrentThreadRef;
+static SwitchThreadCallback gThreadSwitchCallback;
+static u32 gThreadSystemInitialized;
+Unk020f699c gThreadSystem;
+static OSThread gMainThread;
+OSThread gIdleThread;
+static u32 gIdleThreadStack[50];
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
@@ -23,28 +23,28 @@ void func_020c87c4(u32 data, void *destp, u32 size);
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
 
-void func_020c65fc(void) {
+void InitThread(void) {
     s32 i;
     u8 *a;
     s32 c;
     u8 *b;
 
-    if (data_020f6990 != 0) {
+    if (gThreadSystemInitialized != 0) {
         return;
     }
-    data_020f6990 = 1;
+    gThreadSystemInitialized = 1;
     for (i = 0; i < 16; i++) {
-        data_020f699c.mUnk_14[i] = 0;
+        gThreadSystem.mThreadTable[i] = 0;
     }
-    data_020f6994 = (Unk020f6994 *) &data_020f699c.mUnk_08;
-    data_020f6a84.mPriority = 16;
-    data_020f6a84.mId = 0;
-    data_020f6a84.mState = 1;
-    data_020f6a84.mNext = 0;
-    data_020f6a84.mProfiler = 0;
-    data_020f699c.mUnk_14[0] = &data_020f6a84;
-    data_020f699c.mUnk_0c = &data_020f6a84;
-    data_020f699c.mUnk_08 = &data_020f6a84;
+    gCurrentThreadRef = (CurrentThreadRef *) &gThreadSystem.mCurrent;
+    gMainThread.mPriority = 16;
+    gMainThread.mId = 0;
+    gMainThread.mState = 1;
+    gMainThread.mNext = 0;
+    gMainThread.mProfiler = 0;
+    gThreadSystem.mThreadTable[0] = &gMainThread;
+    gThreadSystem.mList = &gMainThread;
+    gThreadSystem.mCurrent = &gMainThread;
     c = (s32) SDK_SYS_STACKSIZE;
     if (c <= 0) {
         a = (u8 *) (0x027c0060 - c);
@@ -52,25 +52,25 @@ void func_020c65fc(void) {
         a = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE - c);
     }
     b = (u8 *) ((u32) data_027c0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
-    data_020f6a84.mStackTop = b;
-    data_020f6a84.mStackBottom = a;
-    data_020f6a84.mStackWarningOffset = 0;
+    gMainThread.mStackTop = b;
+    gMainThread.mStackBottom = a;
+    gMainThread.mStackWarningOffset = 0;
     *(u32 *) (b - 4) = 0xfddb597d;
-    *(u32 *) data_020f6a84.mStackBottom = 0x7bf9dd5b;
-    data_020f6a84.mUnk_90 = 0;
-    data_020f699c.mUnk_02 = 16;
-    data_020f699c.mUnk_00 = 0;
-    data_020f699c.mUnk_04 = 0;
-    *(u32 *) 0x027fffa0 = (u32) &data_020f699c;
-    func_020c6170(0);
-    func_020c64f4(&data_020f69f0, (void (*)(void *)) func_020c615c, 0, data_020f6b18 + 50, 200, 31);
-    data_020f69f0.mPriority = 32;
-    data_020f69f0.mState = 1;
+    *(u32 *) gMainThread.mStackBottom = 0x7bf9dd5b;
+    gMainThread.mExitQueue = 0;
+    gThreadSystem.mUnk_02 = 16;
+    gThreadSystem.mIsNeedRescheduling = 0;
+    gThreadSystem.mUnk_04 = 0;
+    *(u32 *) 0x027fffa0 = (u32) &gThreadSystem;
+    SetSwitchThreadCallback(0);
+    CreateThread(&gIdleThread, (void (*)(void *)) OSi_IdleThreadProc, 0, gIdleThreadStack + 50, 200, 31);
+    gIdleThread.mPriority = 32;
+    gIdleThread.mState = 1;
 }
 
-void func_020c64f4(OSThread *a, void (*b)(void *), void *c, void *dv, u32 e, u32 f) {
+void CreateThread(OSThread *a, void (*b)(void *), void *c, void *dv, u32 e, u32 f) {
     u32 s = OS_DisableInterrupts();
-    s32 i = func_020c682c();
+    s32 i = FindFreeThreadId();
     u8 *d = (u8 *) dv;
     u8 *p;
     volatile u32 z;
@@ -83,18 +83,18 @@ void func_020c64f4(OSThread *a, void (*b)(void *), void *c, void *dv, u32 e, u32
     a->mId = i;
     a->mState = 0;
     a->mProfiler = 0;
-    data_020f699c.mUnk_14[i] = a;
-    func_020c67c4(a);
+    gThreadSystem.mThreadTable[i] = a;
+    InsertThreadToList(a);
     a->mStackTop = d;
     p = d - e;
     a->mStackBottom = p;
     a->mStackWarningOffset = 0;
     *(u32 *) (a->mStackTop - 4) = 0xfddb597d;
     *(u32 *) a->mStackBottom = 0x7bf9dd5b;
-    a->mUnk_90 = 0;
+    a->mExitQueue = 0;
     ThreadInitContext(a, b, d - 4);
     a->mR0 = (u32) c;
-    a->mLr = func_020c64d8;
+    a->mLr = ExitThread;
     z = 0;
     func_020c87c4(z, p + 4, e - 8);
     a->mQueue = 0;
@@ -103,41 +103,41 @@ void func_020c64f4(OSThread *a, void (*b)(void *), void *c, void *dv, u32 e, u32
     OS_RestoreInterrupts(s);
 }
 
-void func_020c64d8(void) {
+void ExitThread(void) {
     OS_DisableInterrupts();
-    func_020c6480();
+    ExitCurrentThread();
 }
 
-void func_020c6480(void) {
-    OSThread *t = data_020f6994->mUnk_00;
+void ExitCurrentThread(void) {
+    OSThread *t = gCurrentThreadRef->mThread;
 
-    func_020c6de4(t);
-    func_020c677c(t);
-    data_020f699c.mUnk_14[t->mId] = 0;
+    UnlockAllMutex(t);
+    RemoveThreadFromList(t);
+    gThreadSystem.mThreadTable[t->mId] = 0;
     t->mState = 2;
-    func_020c63a4(&t->mUnk_90);
-    func_020c6258();
-    func_020c80ec();
+    WakeupThread(&t->mExitQueue);
+    RescheduleThread();
+    OS_Terminate();
 }
 
-void func_020c6418(u16 *a) {
+void SleepThread(u16 *a) {
     u32 s = OS_DisableInterrupts();
-    OSThread *t = data_020f6994->mUnk_00;
+    OSThread *t = gCurrentThreadRef->mThread;
 
     if (a != 0) {
         *a |= (u16) (1 << t->mId);
     }
     t->mState = 0;
-    func_020c6258();
+    RescheduleThread();
     OS_RestoreInterrupts(s);
 }
 
-void func_020c63a4(u16 *a) {
+void WakeupThread(u16 *a) {
     u32 s = OS_DisableInterrupts();
     u32 m = *a;
 
     if (m != 0) {
-        OSThread *p = data_020f699c.mUnk_0c;
+        OSThread *p = gThreadSystem.mList;
 
         while (p != 0) {
             if (m & (1 << p->mId)) {
@@ -146,7 +146,7 @@ void func_020c63a4(u16 *a) {
             p = p->mNext;
         }
         *a = 0;
-        func_020c6258();
+        RescheduleThread();
     }
     OS_RestoreInterrupts(s);
 }
@@ -158,14 +158,14 @@ void OS_WakeupThreadDirect(OSThread *thread) {
     u32 b = OS_DisableInterrupts();
 
     thread->mState = 1;
-    func_020c6258();
+    RescheduleThread();
     OS_RestoreInterrupts(b);
 }
 
-OSThread *func_020c6344(void) {
+OSThread *SelectThread(void) {
     OSThread *t;
 
-    for (t = data_020f699c.mUnk_0c; t != 0 && t->mState != 1; t = t->mNext) {
+    for (t = gThreadSystem.mList; t != 0 && t->mState != 1; t = t->mNext) {
     }
     return t;
 }
@@ -174,20 +174,20 @@ u32 OS_GetProcMode(void);
 u32 OS_SaveContext(OSThread *thread);
 void OS_LoadContext(OSThread *thread);
 
-void func_020c6258(void) {
+void RescheduleThread(void) {
     OSThread *a;
     OSThread *b;
-    Unk020f699c *p = &data_020f699c;
+    Unk020f699c *p = &gThreadSystem;
 
-    if (data_020f6998 != 0) {
+    if (gRescheduleDisabled != 0) {
         return;
     }
     if (p->mUnk_04 != 0 || OS_GetProcMode() == 0x12) {
-        p->mUnk_00 = 1;
+        p->mIsNeedRescheduling = 1;
         return;
     }
-    a = data_020f6994->mUnk_00;
-    b = func_020c6344();
+    a = gCurrentThreadRef->mThread;
+    b = SelectThread();
     if (a == b) {
         return;
     }
@@ -199,12 +199,12 @@ void func_020c6258(void) {
             return;
         }
     }
-    if (data_020f698c != 0) {
-        data_020f698c(a, b);
+    if (gThreadSwitchCallback != 0) {
+        gThreadSwitchCallback(a, b);
     }
-    if (p->mUnk_10 != 0) {
-        p->mUnk_10(a, b);
+    if (p->mSwitchCallback != 0) {
+        p->mSwitchCallback(a, b);
     }
-    data_020f699c.mUnk_08 = b;
+    gThreadSystem.mCurrent = b;
     OS_LoadContext(b);
 }

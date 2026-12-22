@@ -104,10 +104,10 @@ void AdvanceEffectSteering(Unk020655e0B *effect) {
                     effect->mUnk_2c0 = effect->mUnk_2c8;
                     effect->mUnk_324 = 0;
                 } else {
-                    turnOrRatio = func_020c1734(pos.x, crossOrDist);
+                    turnOrRatio = DivideFixed(pos.x, crossOrDist);
                     effect->mUnk_2c0 = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
                     invLenOrRate = effect->mUnk_324;
-                    turnOrRatio = func_020c1734(pos.z, crossOrDist);
+                    turnOrRatio = DivideFixed(pos.z, crossOrDist);
                     effect->mUnk_2c8 = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
                 }
             }

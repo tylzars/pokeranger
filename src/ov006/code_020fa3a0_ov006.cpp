@@ -209,8 +209,8 @@ ModeLetter::ModeLetter() {
     func_020b44a0(&paletteFile, data, 0);
     DC_FlushRange(data, func_020b4554(&paletteFile));
     GX_BeginLoadTexPltt();
-    func_020c5548(data, 0, func_020b4554(&paletteFile));
-    func_020c54f0();
+    LoadTexPltt(data, 0, func_020b4554(&paletteFile));
+    EndLoadTexPltt();
     ::operator delete(data);
     if (IsLetterFileOpen(&paletteFile) != 0) {
         FS_CloseFile(&paletteFile);
@@ -276,14 +276,14 @@ FactoryBase *ModeLetter::func_v118() {
             if (scroll < textHeight) {
                 s32 x = (((s32) scroll / 8) << 11) / 2;
                 s32 y = ((((s32) scroll + 0xc0) / 8) << 11) / 2;
-                func_020c4b5c(mTextPixels + x, y & 0x7fff, 0x400);
+                LoadBG1Char(mTextPixels + x, y & 0x7fff, 0x400);
             } else {
                 u8 *blank = (u8 *) func_020b20e8(0x400);
                 for (u32 i = 0; i < 0x400; i++) {
                     blank[i] = 0;
                 }
                 DC_FlushRange(blank, 0x400);
-                func_020c4b5c(blank, ((((gLetterScrollY + 0xc0) / 8) << 11) / 2) & 0x7fff, 0x400);
+                LoadBG1Char(blank, ((((gLetterScrollY + 0xc0) / 8) << 11) / 2) & 0x7fff, 0x400);
                 func_020b20b0(blank);
             }
         }
@@ -291,7 +291,7 @@ FactoryBase *ModeLetter::func_v118() {
         if (scrollY >= 0xc0) {
             s32 x = (((scrollY - 0xc0) / 8 << 11)) / 2;
             s32 y = ((scrollY / 8) << 11) / 2;
-            func_020c4bc4(mTextPixels + x, y & 0x7fff, 0x400);
+            LoadBG0CharSub(mTextPixels + x, y & 0x7fff, 0x400);
         }
     }
     return NULL;

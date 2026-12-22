@@ -4,5 +4,5 @@
 
 // Copies the ROM archive tables into the given memory.
 u32 FS_TryLoadTable(u32 mem, u32 size) {
-    return func_020cb0a4(&fsi_arc_rom, mem, size);
+    return LoadArchiveTables(&fsi_arc_rom, mem, size);
 }

@@ -74,7 +74,7 @@ void UnkStruct_020346f0::func_0203163c(Vec3 *b) {
             r = GetPlayerHeading();
             e = vfunc_76()->z - mHomePosition.z;
             f = vfunc_76()->x - mHomePosition.x;
-            r = func_02044728(r, func_0204487c(func_020c1b28(f, e)), 0x3243);
+            r = func_02044728(r, func_0204487c(FX_Atan2(f, e)), 0x3243);
             if (r < 0) {
                 r = -r;
             }

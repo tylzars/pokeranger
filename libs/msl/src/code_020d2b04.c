@@ -146,21 +146,21 @@ void func_020d2c34(s32 a) {
 }
 
 void func_020d2b04(s32 a) {
-    if (func_020c6d70(&data_020f9f98[0].mUnk_00) == 0) {
-        data_020f9f50.mUnk_00 = data_020f699c.mUnk_04B->mId;
+    if (TryLockMutex(&data_020f9f98[0].mUnk_00) == 0) {
+        data_020f9f50.mUnk_00 = gThreadSystem.mUnk_04B->mId;
         data_020f9f74.mUnk_00 = 1;
-    } else if (data_020f9f50.mUnk_00 == data_020f699c.mUnk_04B->mId) {
+    } else if (data_020f9f50.mUnk_00 == gThreadSystem.mUnk_04B->mId) {
         data_020f9f74.mUnk_00++;
     } else {
-        func_020c6ea4(&data_020f9f98[0].mUnk_00);
-        data_020f9f50.mUnk_00 = data_020f699c.mUnk_04B->mId;
+        LockMutex(&data_020f9f98[0].mUnk_00);
+        data_020f9f50.mUnk_00 = gThreadSystem.mUnk_04B->mId;
         data_020f9f74.mUnk_00 = 1;
     }
     while (data_020f9e48 > 0) {
         data_020f9e50[--data_020f9e48]();
     }
     if (--data_020f9f74.mUnk_00 == 0) {
-        func_020c6e34(&data_020f9f98[0].mUnk_00);
+        UnlockMutex(&data_020f9f98[0].mUnk_00);
     }
     if (data_020f9e40 != 0) {
         data_020f9e40();

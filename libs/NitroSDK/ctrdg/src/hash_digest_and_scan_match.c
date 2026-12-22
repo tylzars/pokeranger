@@ -8,5 +8,5 @@ void ComputeHashDigest(void *digest, const void *source, u32 size) {
 
     DGT_Hash2Reset(&context);
     DGT_Hash2SetSource(&context, source, size);
-    func_020cca04(&context, digest);
+    Hash2GetDigest(&context, digest);
 }

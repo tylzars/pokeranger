@@ -98,8 +98,8 @@ void UnkStruct_02047104::func_02046ed8() {
         q = FX_Sqrt(o);
         s32 r;
         s32 s;
-        o = func_020c1734(j, q);
-        e = func_020c1734(k, q);
+        o = DivideFixed(j, q);
+        e = DivideFixed(k, q);
         if (mUnk_02 != 0) {
             if (mUnk_01 != 0) {
                 mUnk_68.mUnk_87 = 0;
@@ -111,8 +111,8 @@ void UnkStruct_02047104::func_02046ed8() {
         }
         func_02066a68(&mUnk_68);
         r = 0x400;
-        f = func_020c1734(o, 0x8000);
-        g = func_020c1734(e, 0x8000);
+        f = DivideFixed(o, 0x8000);
+        g = DivideFixed(e, 0x8000);
         p -= f;
         t = l - g;
         n = mUnk_64;

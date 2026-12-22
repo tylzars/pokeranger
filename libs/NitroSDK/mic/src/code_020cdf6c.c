@@ -3,18 +3,18 @@
 extern PMSleepCallbackInfo *PMi_PreSleepCallbackList;
 extern PMSleepCallbackInfo *PMi_PostSleepCallbackList;
 
-void func_020cdfb4(PMSleepCallbackInfo *a) {
+void PrependPreSleepCallback(PMSleepCallbackInfo *a) {
     PMi_PrependList(&PMi_PreSleepCallbackList, a);
 }
 
-void func_020cdf9c(PMSleepCallbackInfo *a) {
+void AppendPostSleepCallback(PMSleepCallbackInfo *a) {
     PMi_AppendList(&PMi_PostSleepCallbackList, a);
 }
 
-void func_020cdf84(PMSleepCallbackInfo *a) {
+void DeletePreSleepCallback(PMSleepCallbackInfo *a) {
     PMi_DeleteList(&PMi_PreSleepCallbackList, a);
 }
 
-void func_020cdf6c(PMSleepCallbackInfo *a) {
+void DeletePostSleepCallback(PMSleepCallbackInfo *a) {
     PMi_DeleteList(&PMi_PostSleepCallbackList, a);
 }

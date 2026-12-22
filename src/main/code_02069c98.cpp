@@ -120,7 +120,7 @@ void EmitEffectRing(Unk0206a944 *manager, Unk0206a318B *emitter) {
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
             if (velocity.x != 0 || velocity.z != 0) {
-                func_0206c440(effect, func_020c1b28(-velocity.x, -velocity.z));
+                func_0206c440(effect, FX_Atan2(-velocity.x, -velocity.z));
             }
             effect->mUnk_2c0 = velocity.x;
             effect->mUnk_2c4 = velocity.y;

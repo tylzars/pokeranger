@@ -57,7 +57,7 @@ Unk020b4780::Unk020b4780() {
 void func_020b4828(Unk020b4780 *mic, u8 enable, ...) {
     u32 status;
     u32 result;
-    result = func_020ce440(&status);
+    result = GetAmplifier(&status);
     if (enable != 0) {
         if (status == 0) {
             result = PM_SetAmp(1);
@@ -77,7 +77,7 @@ u32 func_020b47e0(Unk020b4780 *mic) {
         return 0;
     }
     if (mic->mUnk_1c == 0) {
-        result = func_020cddc0(mic->mUnk_00, &sample);
+        result = ReadMicSample(mic->mUnk_00, &sample);
         if (mic->mUnk_24 != 0) {
             mic->mUnk_24 -= 1;
             return 0;
@@ -118,7 +118,7 @@ u32 FileSystemAllocFromIndexedHeap(u32 size, u32 heapIndex) {
 Unk020b4734::Unk020b4734(u32 b, ...) {
     mUnk_00 = 0;
     gFileSystem = this;
-    if (func_020cbe54() == 0) {
+    if (IsAvailable() == 0) {
         FS_Init(b);
     }
 }

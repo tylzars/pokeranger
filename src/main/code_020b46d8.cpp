@@ -5,7 +5,7 @@
 #pragma optimization_level 0
 
 FSFile *func_020b46d8(FSFile *file, const char *path, ...) {
-    func_020cbe2c(file);
+    InitFile(file);
     if (func_020b45b8(file, path) == 0) {
         file;
     }

@@ -31,7 +31,7 @@ BOOL func_020bf9e8(NNSSndStrmPlayer *a, u32 b) {
         return 0;
     }
     func_020bdd6c(&c);
-    if (func_020cbb2c(&a->mFile, c) == 0) {
+    if (OpenFileFast(&a->mFile, c) == 0) {
         return 0;
     }
     a->mFile.mUnk_44 = (FileCommandData *) func_020bde38(b);

@@ -146,7 +146,7 @@ void LoadWipeTexture(Unk020519ccC *set, Unk020b63a0 *texture, const char *path, 
     u8 *paletteData;
     u8 *w;
 
-    func_020cbe2c(&file);
+    InitFile(&file);
     func_020b45b8(&file, path);
     fileSize = func_020b4554(&file);
     data = FindOrAddWipeFileBuffer(set, (u8 *) path, fileSize);
@@ -251,7 +251,7 @@ void DrawMapWeatherKomorebi(Unk0205f2c4B *layer) {
         } else if (k < beam->mStartLevel) {
             layer->mBeamStates[i].mUnk_08 = 0;
         } else {
-            alpha = func_020c1734(k - beam->mStartLevel, beam->mFullLevel - beam->mStartLevel);
+            alpha = DivideFixed(k - beam->mStartLevel, beam->mFullLevel - beam->mStartLevel);
             layer->mBeamStates[i].mUnk_08 = alpha * beam->mAlpha;
         }
     }
@@ -429,7 +429,7 @@ void DrawMapWeatherKiri(Unk0205f2c4D *kiri) {
     if (level > 0x800) {
         alpha = kiri->mKiri3Alpha;
     } else if (level >= 0) {
-        ratio = func_020c1734(level, 0x800);
+        ratio = DivideFixed(level, 0x800);
         fullAlpha = kiri->mKiri3Alpha;
         alpha = (s32) (((s64) fullAlpha * ratio + 0x800) >> 12);
         if (alpha > fullAlpha) {
@@ -468,7 +468,7 @@ void DrawMapWeatherKiri(Unk0205f2c4D *kiri) {
         } else if (level < 0) {
             alpha = 0;
         } else {
-            ratio = func_020c1734(level, 0x1000);
+            ratio = DivideFixed(level, 0x1000);
             fullAlpha = kiri->mKiriZentaiAlpha;
             alpha = (s32) (((s64) fullAlpha * ratio + 0x800) >> 12);
             if (alpha > fullAlpha) {
@@ -1109,7 +1109,7 @@ void MapWeatherSmokeWhite::Update() {
             } else if (distance > 0x20000) {
                 level = 0;
             } else {
-                level = 0x1000 - func_020c1734(distance - 0x10000, 0x10000);
+                level = 0x1000 - DivideFixed(distance - 0x10000, 0x10000);
             }
         } else {
             level = 0x1000;

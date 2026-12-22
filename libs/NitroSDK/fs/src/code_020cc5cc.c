@@ -5,11 +5,11 @@
 #include "code_020cbf14.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-u32 func_020cbb2c(FSFile *file, FSFileID fileID);
-u32 func_020cbba8(FSFile *file, FSArchive *archive, u32 start, u32 end, u32 d);
-s32 func_020cb968(FSFile *file, void *dst, s32 len);
+u32 OpenFileFast(FSFile *file, FSFileID fileID);
+u32 OpenFileDirect(FSFile *file, FSArchive *archive, u32 start, u32 end, u32 d);
+s32 ReadFile(FSFile *file, void *dst, s32 len);
 
-u32 func_020cc6e0(FSOverlayInfo *a, u32 b, u32 c, FSArchive *d, u32 e, u32 f, u32 g, u32 h) {
+u32 LoadOverlayInfoCore(FSOverlayInfo *a, u32 b, u32 c, FSArchive *d, u32 e, u32 f, u32 g, u32 h) {
     u32 file[17];
     FSFileID id;
     u32 off;
@@ -27,18 +27,18 @@ u32 func_020cc6e0(FSOverlayInfo *a, u32 b, u32 c, FSArchive *d, u32 e, u32 f, u3
     if (off >= v1) {
         return 0;
     }
-    func_020cbe2c((FSFile *) file);
-    if (func_020cbba8((FSFile *) file, d, v0 + off, v0 + v1, -1) == 0) {
+    InitFile((FSFile *) file);
+    if (OpenFileDirect((FSFile *) file, d, v0 + off, v0 + v1, -1) == 0) {
         return 0;
     }
-    if (func_020cb968((FSFile *) file, a, 0x20) != 0x20) {
+    if (ReadFile((FSFile *) file, a, 0x20) != 0x20) {
         FS_CloseFile((FSFile *) file);
         return 0;
     }
     FS_CloseFile((FSFile *) file);
     a->mTarget = b;
     FS_GetOverlayFileID(&id, a);
-    if (func_020cbb2c((FSFile *) file, id) == 0) {
+    if (OpenFileFast((FSFile *) file, id) == 0) {
         return 0;
     }
     a->mFileOffset = ((FSFile *) file)->mProp.w.mUnk_04;
@@ -47,10 +47,10 @@ u32 func_020cc6e0(FSOverlayInfo *a, u32 b, u32 c, FSArchive *d, u32 e, u32 f, u3
     return 1;
 }
 
-u32 func_020cc5cc(FSOverlayInfo *a, u32 b, u32 c) {
+u32 LoadOverlayInfo(FSOverlayInfo *a, u32 b, u32 c) {
     u32 file[17];
     FSFileID id;
-    Unk020cbf14 *t;
+    OverlayTableImage *t;
     const CARDRomRegion *p = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable0;
     const CARDRomRegion *q = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable1;
 
@@ -59,15 +59,15 @@ u32 func_020cc5cc(FSOverlayInfo *a, u32 b, u32 c) {
     } else {
         t = &fsi_ovt7;
     }
-    if (t->mUnk_00 != 0) {
-        if ((c << 5) >= t->mUnk_04) {
+    if (t->mData != 0) {
+        if ((c << 5) >= t->mSize) {
             return 0;
         }
-        MI_CpuCopy8((u8 *) t->mUnk_00 + (c << 5), a, 0x20);
+        MI_CpuCopy8((u8 *) t->mData + (c << 5), a, 0x20);
         a->mTarget = b;
-        func_020cbe2c((FSFile *) file);
+        InitFile((FSFile *) file);
         FS_GetOverlayFileID(&id, a);
-        if (func_020cbb2c((FSFile *) file, id) == 0) {
+        if (OpenFileFast((FSFile *) file, id) == 0) {
             return 0;
         }
         a->mFileOffset = ((FSFile *) file)->mProp.w.mUnk_04;
@@ -75,6 +75,6 @@ u32 func_020cc5cc(FSOverlayInfo *a, u32 b, u32 c) {
         FS_CloseFile((FSFile *) file);
         return 1;
     } else {
-        return func_020cc6e0(a, b, c, &fsi_arc_rom, (u32) p->mOffset, p->mLength, (u32) q->mOffset, q->mLength);
+        return LoadOverlayInfoCore(a, b, c, &fsi_arc_rom, (u32) p->mOffset, p->mLength, (u32) q->mOffset, q->mLength);
     }
 }

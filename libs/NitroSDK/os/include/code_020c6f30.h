@@ -10,7 +10,7 @@ typedef struct OSMutex Unk020c6f30;
 extern "C" {
 #endif
 
-void func_020c6f30(Unk020c6f30 *a);
+void InitMutex(Unk020c6f30 *a);
 
 #ifdef __cplusplus
 }

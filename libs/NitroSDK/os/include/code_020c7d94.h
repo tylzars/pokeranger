@@ -4,10 +4,10 @@
 #include "types.h"
 #include "interrupt_control_4.h"
 
-typedef struct Unk020c7d94 {
-    /* 00 */ u16 mUnk_00;
-    /* 04 */ u64 mUnk_04;
-} Unk020c7d94;
+typedef struct TickReading {
+    /* 00 */ u16 mCounter;
+    /* 04 */ u64 mOverflowCount;
+} TickReading;
 
 #define reg_OS_TM1CNT_L (*(vu16 *) 0x04000104)
 #define reg_OS_TM1CNT_H (*(vu16 *) 0x04000106)

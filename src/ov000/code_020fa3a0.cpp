@@ -1048,7 +1048,7 @@ void MenuFileSelect::func_ov000_020fab38(s32 a) {
     FSFile f;
     BgDesc *p;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (mUnk_17e8 == 0) {
         mUnk_17e8 = func_020b20e8(0x1400);
     }
@@ -1076,7 +1076,7 @@ void MenuFileSelect::func_ov000_020faa54() {
     FSFile f;
     BgDesc *p;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     func_020b45b8(&f, "mainmenu/menu_save.dat");
     if (mUnk_17ec == 0) {
         mUnk_17ec = func_020b20e8(func_020fa5ac_inline2(&f, 1));
@@ -1102,7 +1102,7 @@ void MenuFileSelect::func_ov000_020fa5ac() {
     u8 *p;
     const char *v1;
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (mUnk_700a == 3 || mUnk_700a == 1) {
         if (mUnk_700d != 0) {
             if (mUnk_6fb8 == 0) {
@@ -1218,8 +1218,8 @@ void MenuFileSelect::func_ov000_020fa448() {
     func_02096594(&mUnk_07c4, func_02097f74(data_020f474c, 22, 0xd40084));
     DC_FlushRange(mUnk_07c4.mUnk_04, mUnk_07c4.mUnk_08);
     q = mUnk_07c4.mUnk_04;
-    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_17f0)) + 0x60,
-                  mUnk_07c4.mUnk_08);
+    LoadBG1CharSub(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_17f0)) + 0x60,
+                   mUnk_07c4.mUnk_08);
 }
 
 void MenuFileSelect::func_ov000_020fa414(s32 b) {

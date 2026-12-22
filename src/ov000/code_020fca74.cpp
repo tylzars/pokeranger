@@ -134,8 +134,8 @@ Unk02101820B *Unk02101820B::func_ov000_02100ebc(s32 format, void *texels, s32 wi
     GX_EndLoadTex();
     if (palette != NULL) {
         GX_BeginLoadTexPltt();
-        func_020c5548(palette, gTitleIntro->mUnk_04, paletteSize);
-        func_020c54f0();
+        LoadTexPltt(palette, gTitleIntro->mUnk_04, paletteSize);
+        EndLoadTexPltt();
         gTitleIntro->mUnk_04 += paletteSize;
     }
     gTitleIntro->mUnk_00 += texSize;
@@ -175,8 +175,8 @@ Unk02101820B *Unk02101820B::func_ov000_02100d68(s32 format, const char *texPath,
         func_020b44a0(&plttFile, palette, 0);
         DC_FlushRange(palette, func_020b4554(&plttFile));
         GX_BeginLoadTexPltt();
-        func_020c5548(palette, gTitleIntro->mUnk_04, plttSize);
-        func_020c54f0();
+        LoadTexPltt(palette, gTitleIntro->mUnk_04, plttSize);
+        EndLoadTexPltt();
         gTitleIntro->mUnk_04 += plttSize;
         func_020b20b0(palette);
         if (IsSpriteFileOpen(&plttFile) != 0) {
@@ -376,7 +376,7 @@ void Unk020fdb7cB::func_ov000_021005d0(s32 frame) {
     work = FX_Sqrt(FX_Sqrt(FX_Sqrt(FX_Sqrt(scale))));
     scale = _ll_mul(FX_Sqrt(FX_Sqrt(scale)), work) + 0x800 >> 12;
     if (scale > 0) {
-        scale = func_020c1718(scale);
+        scale = InvertFixed(scale);
     }
     SetTitleSpriteTexture(&mUnk_08, 0x200f0000);
     scale = TitleMin(gIntroScaleMax, scale);
@@ -410,7 +410,7 @@ void Unk020fdb7cB::func_ov000_02100500(s32 kind, s32 x, s32 y, s32 depth, s32 sc
             color = 0x7def;
             break;
     }
-    s32 perspective = func_020c1718(depth * 4 + FIXED12_UNIT);
+    s32 perspective = InvertFixed(depth * 4 + FIXED12_UNIT);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_COLOR = color;
     mUnk_1c.func_ov000_02100b68(x + 0x80000, y + 0x60000, -1, MUL_FIXED12_ROUNDED(perspective, scale));
@@ -529,7 +529,7 @@ void Land::func_ov000_020ffcfc(s32 kind, s16 offsetX, s16 phase) {
             break;
         }
     }
-    perspective = func_020c1718(phase * 8 + FIXED12_UNIT);
+    perspective = InvertFixed(phase * 8 + FIXED12_UNIT);
     reg_G3_POLYGON_ATTR = 0x011f00c0;
     reg_G3_BEGIN_VTXS = 1;
     s32 baseX = (offsetX << 8) / 2;
@@ -654,7 +654,7 @@ void Sea::func_v0(u32 frame) {
 
 // One bubble; phase sets its depth.
 void Sea::func_ov000_020ff5d8(s32 x, s32 y, s32 phase, s32 size) {
-    s32 perspective = func_020c1718(phase * 8 + FIXED12_UNIT);
+    s32 perspective = InvertFixed(phase * 8 + FIXED12_UNIT);
     s32 scale = MUL_FIXED12_ROUNDED(perspective, size);
     func_ov000_020fdf3c_inline((Unk020ffee4) mUnk_a4.mUnk_00, GetHighestBit(mUnk_a4.mUnk_04 - 1) - 2,
                                GetHighestBit(mUnk_a4.mUnk_08 - 1) - 2, mUnk_a4.mUnk_0c, 0xf);
@@ -726,7 +726,7 @@ void func_ov000_020ff30c(s32 a, s32 b, s32 c, s32 d, u32 e, s32 *f, s32 *g, s32 
     s32 s = e;
     s32 t;
     s32 r;
-    t = func_020c1734((e & 0xfff) - 0x200, 0xc00);
+    t = DivideFixed((e & 0xfff) - 0x200, 0xc00);
     e = (e & 0xfffff000) | HopMax(HopMin(gHopPhaseMax, t), gHopPhaseMin);
     *f = a + (s32) ((_ll_mul(c - a, s) + 0x800) >> 12);
     r = (s32) ((_ll_mul((s & 0xfff) << 2, (s & 0xfff) - 0x1000) + 0x800) >> 12) / 0x100;

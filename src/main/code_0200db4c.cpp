@@ -95,7 +95,7 @@ s32 UnkStruct_02007bc4::func_0200dd70(s32 *b) {
         if (func_020b126c(&q) > 0) {
             q.y = 0;
             func_020b132c(&q);
-            *b = func_020c1b28(-q.x, -q.z);
+            *b = FX_Atan2(-q.x, -q.z);
             return 1;
         }
     }

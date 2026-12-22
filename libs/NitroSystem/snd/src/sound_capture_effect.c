@@ -63,7 +63,7 @@ void NNSi_SndCaptureStop(void) {
         tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(tag);
-        while (func_020c6b8c(&sMesgQ, 0, 0) != 0) {
+        while (ReceiveMessage(&sMesgQ, 0, 0) != 0) {
         }
     }
     if (capture->mCapBitMask != 0) {

@@ -9,7 +9,7 @@ void func_020b5148(Unk020b4f84 *dataFile, const void *data, u32 size) {
     dataFile->mUnk_20 = (DataFileHeader *) data;
     *(DataFileHeader *) dataFile = *dataFile->mUnk_20;
     if (dataFile->mUnk_00 != size) {
-        func_020c80ec();
+        OS_Terminate();
     }
     offset += sizeof(DataFileHeader);
     if (dataFile->mUnk_04 != 0) {

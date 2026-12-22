@@ -67,7 +67,7 @@ void func_02019ff8() {
     s32 i;
     for (i = 0; i < 8; i++) {
         FSFile f;
-        func_020cbe2c(&f);
+        InitFile(&f);
         if (func_020b45b8(&f, paths.mUnk_00[i])) {
             u8 *data = (u8 *) func_020b20e8(func_02019ff8_inline2(&f, 1));
             func_020b44a0(&f, data, 0);

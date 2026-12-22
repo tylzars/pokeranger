@@ -78,7 +78,7 @@ void func_02090a4c(Unk02090a0c *shadow, s32 size) {
 
 void SetShadowScale(Unk02090a0c *shadow, s32 size) {
     shadow->mSize = size;
-    shadow->mScaleZ = func_020c1734(shadow->mSize, gShadowSizeDivisors[shadow->mSizeClass]) << 4;
+    shadow->mScaleZ = DivideFixed(shadow->mSize, gShadowSizeDivisors[shadow->mSizeClass]) << 4;
     shadow->mScaleY = shadow->mScaleZ;
     shadow->mScaleX = shadow->mScaleY;
 }

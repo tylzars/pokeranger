@@ -5,7 +5,7 @@
 struct Unk02001af4;
 struct UnkStruct_020f1878;
 
-extern "C" s32 func_020cf2f4(void *a);
+extern "C" s32 GetTime(void *a);
 u32 ComputeRandomFromMacAndTime();
 void func_020016e0(u32 value, u32 *low, u32 *high);
 u32 GetLastFourMacBytes(u8 *mac);

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_020c6004(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
+s32 LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
 
 #ifdef __cplusplus
 }

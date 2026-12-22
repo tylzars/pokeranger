@@ -212,7 +212,7 @@ UnkStruct_02028da8::UnkStruct_02028da8() {
     Unk020b4f84 u;
     FSFile f;
     mUnk_c8 = 0;
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (func_020b45b8(&f, "timebonus.dat")) {
         mUnk_c0 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
         func_020b44a0(&f, mUnk_c0, 0);

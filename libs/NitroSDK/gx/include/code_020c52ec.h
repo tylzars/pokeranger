@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_020c52ec(void);
+void EndLoadClearImage(void);
 
 #ifdef __cplusplus
 }
@@ -31,8 +31,8 @@ void GX_BeginLoadClearImage(void);
 extern "C" {
 #endif
 
-void func_020c54f0(void);
-void func_020c5548(const void *src, u32 offset, u32 size);
+void EndLoadTexPltt(void);
+void LoadTexPltt(const void *src, u32 offset, u32 size);
 
 #ifdef __cplusplus
 }
@@ -52,19 +52,19 @@ void GX_BeginLoadTexPltt(void);
 extern "C" {
 #endif
 
-void func_020c5604(s32 a, const void *b, u32 c, u32 d);
+void LoadTexPlttToBank(s32 a, const void *b, u32 c, u32 d);
 
 #ifdef __cplusplus
 }
 #endif
 
-typedef struct Unk020c5678 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-} Unk020c5678;
+typedef struct TextureBlockLayout {
+    /* 00 */ u16 mFirstBlock;
+    /* 02 */ u16 mSecondBlock;
+    /* 04 */ u16 mFirstSize;
+} TextureBlockLayout;
 
-extern const Unk020c5678 gTextureBlockTable[16];
+extern const TextureBlockLayout gTextureBlockTable[16];
 
 #ifdef __cplusplus
 extern "C" {

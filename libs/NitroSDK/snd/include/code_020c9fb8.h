@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_020c9fb8(void);
+void InitFifoLink(void);
 
 #ifdef __cplusplus
 }

@@ -71,7 +71,7 @@ typedef struct WMArm9Buf {
     /* 144 */ u16 mUnk_144;
 } WMArm9Buf;
 
-typedef struct Unk020f930c {
+typedef struct PortRecvCallback {
     /* 00 */ u16 mCommand;
     /* 02 */ u16 mResultCode;
     /* 04 */ u16 mState;
@@ -86,7 +86,7 @@ typedef struct Unk020f930c {
     /* 20 */ u16 mOwnIndex;
     /* 22 */ u8 mUnk_22[2];
     /* 24 */ u8 mSsid[0x18];
-} Unk020f930c;
+} PortRecvCallback;
 
 // The name part of UserGameDetails: mName.
 typedef struct UserGameNameBlock {
@@ -218,7 +218,7 @@ s32 WMi_CheckInitialized(void);
 extern "C" {
 #endif
 
-void func_020d0988(u32 a, WirelessMessage *b, s32 c);
+void ReceiveWirelessFifo(u32 a, WirelessMessage *b, s32 c);
 
 #ifdef __cplusplus
 }
@@ -226,17 +226,17 @@ void func_020d0988(u32 a, WirelessMessage *b, s32 c);
 
 #include "code_020c6ad0.h"
 
-typedef struct Unk020d0e58 {
-    /* 00 */ u16 mUnk_00;
+typedef struct WirelessRequestBlock {
+    /* 00 */ u16 mId;
     /* 02 */ u8 mUnk_02[2];
-    /* 04 */ u32 mUnk_04[0x3f];
-} Unk020d0e58;
+    /* 04 */ u32 mParams[0x3f];
+} WirelessRequestBlock;
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-WMArm9Buf *func_020d0e48(void);
-s32 func_020d0e58(u32 id, u16 paramNum, ...);
+WMArm9Buf *GetSystemWork(void);
+s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
 
 #ifdef __cplusplus
 }
@@ -257,7 +257,7 @@ s32 WM_Finish(void);
 extern "C" {
 #endif
 
-s32 func_020d1038(WMArm9Buf *a, u16 b, u32 c);
+s32 InitWirelessCore(WMArm9Buf *a, u16 b, u32 c);
 
 #ifdef __cplusplus
 }

@@ -9,17 +9,17 @@ void func_020bf8c4(void *a) {
     LoadCommand *c;
 
     for (;;) {
-        func_020c6418(&p->mUnk_494);
+        SleepThread(&p->mUnk_494);
         for (;;) {
-            func_020c6ea4(&p->mUnk_498);
+            LockMutex(&p->mUnk_498);
             c = func_020c0768(&p->mUnk_4ac);
             if (c == 0) {
-                func_020c6e34(&p->mUnk_498);
+                UnlockMutex(&p->mUnk_498);
                 break;
             }
             func_020bfaf0(c);
             FreeCommandBuffer(c);
-            func_020c6e34(&p->mUnk_498);
+            UnlockMutex(&p->mUnk_498);
         }
     }
 }

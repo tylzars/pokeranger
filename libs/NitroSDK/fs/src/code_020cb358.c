@@ -4,7 +4,7 @@
 #include "callees_020ca000.h"
 #include "cpu_copy_fill_2.h"
 
-u32 func_020cb380(FSFile *f, u32 b) {
+u32 SendArchiveCommand(FSFile *f, u32 b) {
     FSArchive *a;
     u32 c;
     u32 e;
@@ -66,14 +66,14 @@ u32 func_020cb380(FSFile *f, u32 b) {
             return 1;
         }
         do {
-            func_020c6418((u16 *) &f->mQueue);
+            SleepThread((u16 *) &f->mQueue);
         } while ((f->mStat & 0x40) == 0);
         OS_RestoreInterrupts(e);
     }
     return FSi_ExecuteSyncCommand(f);
 }
 
-void func_020cb358(FSArchive *a) {
+void InitArchive(FSArchive *a) {
     MI_CpuFill8(a, 0, 0x50);
     a->mSyncQ = 0;
     a->mStatQ = 0;

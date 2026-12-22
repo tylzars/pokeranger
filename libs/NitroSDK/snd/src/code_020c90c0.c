@@ -1,8 +1,8 @@
 #include "code_020c90c0.h"
 #include "code_020c931c.h"
 
-s32 func_020c92dc(void);
-s32 func_020c929c(void);
+s32 CountFreeCommand(void);
+s32 CountReservedCommand(void);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void OS_SpinWait(u32 a);
@@ -19,8 +19,8 @@ Unk020c6f30 sSndMutex;
 s32 SND_CountWaitingCommand(void) {
     s32 free;
 
-    free = func_020c92dc();
-    return 0x100 - free - func_020c929c();
+    free = CountFreeCommand();
+    return 0x100 - free - CountReservedCommand();
 }
 
 // Runs the alarm handler for data with interrupts off.
@@ -75,7 +75,7 @@ u32 IsCommandAvailable(void) {
     u32 enabled;
     u32 value;
 
-    if (func_020c6ad0() == 0) {
+    if (IsRunOnEmulator() == 0) {
         return 1;
     }
     enabled = OS_DisableInterrupts();
@@ -90,7 +90,7 @@ void SND_Init(void) {
         return;
     }
     sSndInitialized = 1;
-    func_020c6f30(&sSndMutex);
+    InitMutex(&sSndMutex);
     SND_CommandInit();
     SND_AlarmInit();
 }

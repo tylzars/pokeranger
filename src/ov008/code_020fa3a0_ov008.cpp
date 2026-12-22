@@ -257,8 +257,8 @@ ModeStaffroll::ModeStaffroll() {
     func_020b44a0(&f2, r7, 0);
     DC_FlushRange(r7, func_020b4554(&f2));
     GX_BeginLoadTexPltt();
-    func_020c5548(r7, 0, func_ov008_020fc4fc(func_020b4554(&f2)));
-    func_020c54f0();
+    LoadTexPltt(r7, 0, func_ov008_020fc4fc(func_020b4554(&f2)));
+    EndLoadTexPltt();
     func_020b20b0(r7);
     if (func_ov008_020fb0c0_inline(&f2) != 0) {
         FS_CloseFile(&f2);
@@ -453,7 +453,7 @@ FactoryBase *ModeStaffroll::func_v118() {
     }
     if (mUnk_40 >= 240 && mUnk_40 < 0x1860) {
         r4 = &data_020f1878->mUnk_1c;
-        q = MUL_FIXED12_ROUNDED(mUnk_3c + 0x180, func_020c1734((mUnk_40 - 240) << 12, 0x01770000));
+        q = MUL_FIXED12_ROUNDED(mUnk_3c + 0x180, DivideFixed((mUnk_40 - 240) << 12, 0x01770000));
         for (c = 100; c > 0; c--) {
             if (func_020a5a10(data_020f4fb0, c) != 0) {
                 break;
@@ -569,7 +569,7 @@ void func_ov008_020fa3a0() {
     r7 = 0;
     v1 = data_ov008_020fd320->mUnk_40;
     r6 = 0;
-    x = MUL_FIXED12_ROUNDED(data_ov008_020fd320->mUnk_3c + 0x180, func_020c1734((v1 - 240) << 12, 0x01770000));
+    x = MUL_FIXED12_ROUNDED(data_ov008_020fd320->mUnk_3c + 0x180, DivideFixed((v1 - 240) << 12, 0x01770000));
     for (i = 0; i < data_ov008_020fd320->mUnk_38; i++) {
         p = &data_ov008_020fd320->mUnk_34[i];
         if (p->mUnk_22 == 0) {

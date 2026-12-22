@@ -419,7 +419,7 @@ u8 GetPackedDateTime(void *store, PackedDate *date, PackedTime *time) {
     s32 result;
     s32 dateWords[4];
     s32 timeWords[4];
-    result = func_020cf220(dateWords, timeWords);
+    result = GetDateAndTime(dateWords, timeWords);
     if (result == 0) {
         date->mYear = dateWords[0];
         date->mMonth = dateWords[1];

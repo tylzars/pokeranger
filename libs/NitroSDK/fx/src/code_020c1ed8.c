@@ -5,7 +5,7 @@
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
-u32 func_020c1edc(u32 a) {
+u32 SetGxDmaChannel(u32 a) {
     u32 b = GXi_DmaId;
     u32 e;
 
@@ -18,4 +18,4 @@ u32 func_020c1edc(u32 a) {
     return b;
 }
 
-void func_020c1ed8(void) {}
+void NopFixedPoint(void) {}

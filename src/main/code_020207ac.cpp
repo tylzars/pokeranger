@@ -79,7 +79,7 @@ s32 func_020209b0(CaptureLine *a) {
                 j = q.z - r.z;
                 if (DoesCircleTouchLine(r.x, r.z, e, a->mUnk_0400, a->mUnk_1000) != 0) {
                     if (a->mUnk_e1f8 == 15) {
-                        k = func_020c1b28(i << 12, j << 12);
+                        k = FX_Atan2(i << 12, j << 12);
                         if (k >= 0) {
                             l = data_020df688[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2];
                         } else {

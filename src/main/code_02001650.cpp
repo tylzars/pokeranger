@@ -224,7 +224,7 @@ u32 ComputeRandomFromMacAndTime() {
     OS_GetMacAddress(macAddress);
     macTail = GetLastFourMacBytes(macAddress);
     seed = *(u32 *) &macTail;
-    if (func_020cf2f4(time) != 0) {
+    if (GetTime(time) != 0) {
         MI_CpuFill8(time, 0, 12);
     }
     seed ^= ((time[2] & 0x3f) << 1) | (((time[0] & 0x1f) << 12) | ((time[1] & 0x3f) << 7));

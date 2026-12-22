@@ -10,7 +10,7 @@
 
 int UnkStruct_020346f0::GetPointHeading(Vec3 *point) {
     s32 deltaZ = vfunc_76()->z - point->z;
-    return func_0204487c(func_020c1b28(vfunc_76()->x - point->x, deltaZ));
+    return func_0204487c(FX_Atan2(vfunc_76()->x - point->x, deltaZ));
 }
 
 void UnkStruct_020346f0::TurnTowardPlayer() {

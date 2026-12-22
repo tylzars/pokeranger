@@ -66,7 +66,7 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
         d1 = func_020446f0(o1->x - v1.x, x->vfunc_76()->z - v1.z);
         if (m != 0 || d1 < v3) {
             e1 = x->vfunc_76()->z - v1.z;
-            g1 = func_0204487c(func_020c1b28(x->vfunc_76()->x - v1.x, e1));
+            g1 = func_0204487c(FX_Atan2(x->vfunc_76()->x - v1.x, e1));
             if (m != 0 || a->IsHeadingInView(g1) != 0) {
                 f1 = 1;
             }
@@ -78,7 +78,7 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
         d2 = func_020446f0(o2->x - v2.x, x->vfunc_76()->z - v2.z);
         if (m != 0 || d2 < v3) {
             e2 = x->vfunc_76()->z - v2.z;
-            g2 = func_0204487c(func_020c1b28(x->vfunc_76()->x - v2.x, e2));
+            g2 = func_0204487c(FX_Atan2(x->vfunc_76()->x - v2.x, e2));
             if (m != 0 || a->IsHeadingInView(g2) != 0) {
                 f2 = 1;
             }

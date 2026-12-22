@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_020d27bc(u32 a, u32 b);
+void PulledOutCallback(u32 a, u32 b);
 
 #ifdef __cplusplus
 }

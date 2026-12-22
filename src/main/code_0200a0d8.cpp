@@ -364,7 +364,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             }
             z = (mUnk_62c->mUnk_84 << 9) / 60;
             func_0200a0d8_inline2(&mUnk_650, *func_0200a0d8_inline4(a, z));
-            func_020140ac(this, func_020c1b28(-a.x, -a.z));
+            func_020140ac(this, FX_Atan2(-a.x, -a.z));
             if (a.z > 0) {
                 j = -((mUnk_62c->mUnk_86 << 12) / 100);
             } else {
@@ -830,7 +830,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_65c = 0;
             func_0200dc84();
             if (mUnk_60a < 120) {
-                z = (s32) (((s64) func_020c1734(mUnk_60a, 120) * -1287 + 0x800) >> 12) + 0x6b3;
+                z = (s32) (((s64) DivideFixed(mUnk_60a, 120) * -1287 + 0x800) >> 12) + 0x6b3;
             } else {
                 z = 428;
             }
@@ -858,7 +858,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_65c = 0;
             func_0200dc84();
             if (mUnk_60a < 60) {
-                z = (s32) (((s64) func_020c1734(mUnk_60a, 60) * 0x507 + 0x800) >> 12) + 428;
+                z = (s32) (((s64) DivideFixed(mUnk_60a, 60) * 0x507 + 0x800) >> 12) + 428;
             } else {
                 z = 0x6b3;
             }
@@ -983,8 +983,8 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 mUnk_650.y = 0;
                 func_020b12fc(&mUnk_650, mUnk_664);
                 if (mUnk_708 > 0) {
-                    s32 p = func_020c1734(mUnk_664, (mUnk_62c->mUnk_be << 9) / 3600);
-                    s32 q = func_020c1734(mUnk_708, mUnk_70c);
+                    s32 p = DivideFixed(mUnk_664, (mUnk_62c->mUnk_be << 9) / 3600);
+                    s32 q = DivideFixed(mUnk_708, mUnk_70c);
                     s32 r = p - q;
                     if (r < 0) {
                         mUnk_708 = mUnk_708 - mUnk_70c;
@@ -1021,9 +1021,9 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (VEC_Mag(&y) > 0) {
                     func_020b132c(&y);
                     if (mUnk_67c == 5) {
-                        vfunc_134(func_020c1b28(y.x, y.z));
+                        vfunc_134(FX_Atan2(y.x, y.z));
                     } else {
-                        vfunc_134(func_020c1b28(-y.x, -y.z));
+                        vfunc_134(FX_Atan2(-y.x, -y.z));
                     }
                 }
             } else {

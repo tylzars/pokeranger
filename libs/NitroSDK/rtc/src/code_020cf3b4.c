@@ -3,7 +3,7 @@
 
 void func_020cebe4(void);
 
-s32 func_020cf3b4(void *a) {
+s32 GetDate(void *a) {
     rtcWork.mCommonResult = RTC_GetDateAsync(a, (RTCCallback) RtcGetResultCallback, 0);
     if (rtcWork.mCommonResult == 0) {
         func_020cebe4();

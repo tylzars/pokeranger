@@ -119,7 +119,7 @@ void func_0205ee84(Unk0205ed84 *path, s32 distance) {
     s32 growth = distance - path->mDistance;
     s32 position;
 
-    path->mSegmentLength = func_020c1734(0x40000, path->mUnk_08->mUnk_00);
+    path->mSegmentLength = DivideFixed(0x40000, path->mUnk_08->mUnk_00);
     position = path->mSegmentDistance + growth;
     if (position > path->mSegmentLength) {
         if ((path->mUnk_2c & 2) != 0) {
@@ -151,7 +151,7 @@ void func_0205ee84(Unk0205ed84 *path, s32 distance) {
 
 Vec3 *func_0205ee28(Unk0205ed84 *path) {
     ScrollPathPointsHolder points;
-    s32 fraction = func_020c1734(path->mSegmentDistance, path->mSegmentLength);
+    s32 fraction = DivideFixed(path->mSegmentDistance, path->mSegmentLength);
     Vec3 previous = path->mUnk_38;
 
     points.mUnk_00 = path->mUnk_08;

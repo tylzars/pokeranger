@@ -4,23 +4,23 @@
 #include "code_020c22f0.h"
 
 s32 OS_GetLockID(void);
-void func_020c80ec(void);
+void OS_Terminate(void);
 void func_020c87c4(u32 data, void *destp, u32 size);
 
 void GX_InitGXState(void) {
-    gVramBankMasks.mUnk_00 = 0;
-    gVramBankMasks.mUnk_02 = 0;
-    gVramBankMasks.mUnk_04 = 0;
+    gVramBankMasks.mLcdc = 0;
+    gVramBankMasks.mBg = 0;
+    gVramBankMasks.mObj = 0;
     gVramBankMasks.mUnk_06 = 0;
-    gVramBankMasks.mUnk_08 = 0;
-    gVramBankMasks.mUnk_0a = 0;
-    gVramBankMasks.mUnk_0c = 0;
-    gVramBankMasks.mUnk_0e = 0;
-    gVramBankMasks.mUnk_10 = 0;
-    gVramBankMasks.mUnk_12 = 0;
-    gVramBankMasks.mUnk_14 = 0;
-    gVramBankMasks.mUnk_16 = 0;
-    gVramBankMasks.mUnk_18 = 0;
+    gVramBankMasks.mTex = 0;
+    gVramBankMasks.mTexPltt = 0;
+    gVramBankMasks.mClearImage = 0;
+    gVramBankMasks.mBgExtPltt = 0;
+    gVramBankMasks.mObjExtPltt = 0;
+    gVramBankMasks.mSubBg = 0;
+    gVramBankMasks.mSubObj = 0;
+    gVramBankMasks.mSubBgExtPltt = 0;
+    gVramBankMasks.mSubObjExtPltt = 0;
     *(vu32 *) 0x4000240 = 0;
     reg_GX_VRAMCNT_E = 0;
     reg_GX_VRAMCNT_F = 0;
@@ -38,7 +38,7 @@ void GX_Init(void) {
     while (gVramLockId == 0) {
         newLockId = OS_GetLockID();
         if (newLockId == -3) {
-            func_020c80ec();
+            OS_Terminate();
         }
         gVramLockId = newLockId;
     }

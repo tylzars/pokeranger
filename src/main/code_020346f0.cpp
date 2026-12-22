@@ -231,7 +231,7 @@ void UnkStruct_020346f0::func_02034ca0(Vec3 *p) {
                     t = func_02034ac8();
                 } else {
                     int a = vfunc_76()->z - v.z;
-                    t = func_0204487c(func_020c1b28(vfunc_76()->x - v.x, a));
+                    t = func_0204487c(FX_Atan2(vfunc_76()->x - v.x, a));
                 }
                 mHeading = t;
                 mTargetHeading = mHeading;

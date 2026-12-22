@@ -906,7 +906,7 @@ Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
                 r4 = OFFSET_PTR(const char, data_020f18b4, 0x1a4);
                 r6 = OFFSET_PTR(const char, data_020f18b4, 0x1e4);
             }
-            func_020cbe2c(&f);
+            InitFile(&f);
             if (func_020b45b8(&f, r4)) {
                 a->mUnk_18 = func_020b20e8((func_020b4554(&f) + 4) >> 2 << 2);
                 func_020b44a0(&f, a->mUnk_18, 0);
@@ -1039,7 +1039,7 @@ s32 func_0209b2f0(Unk0209b1a4 *a, s32 b, s32 c, Unk02003260A *d) {
         func_0209b244(a, e, b);
         func_0209b108(a, a, (Unk0209b118 *) e);
     } else {
-        func_020c80ec();
+        OS_Terminate();
     }
     return e->mUnk_15c;
 }

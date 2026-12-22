@@ -4,7 +4,7 @@
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
-void func_020c6ce0(OSMessageQueue *a, OSMessage *b, s32 c) {
+void InitMessageQueue(OSMessageQueue *a, OSMessage *b, s32 c) {
     a->mFullWaiters = 0;
     a->mEmptyWaiters = 0;
     a->mBuffer = b;
@@ -13,7 +13,7 @@ void func_020c6ce0(OSMessageQueue *a, OSMessage *b, s32 c) {
     a->mCount = 0;
 }
 
-s32 func_020c6c38(OSMessageQueue *a, OSMessage b, s32 c) {
+s32 SendMessage(OSMessageQueue *a, OSMessage b, s32 c) {
     u32 s = OS_DisableInterrupts();
 
     while (a->mCapacity <= a->mCount) {
@@ -21,16 +21,16 @@ s32 func_020c6c38(OSMessageQueue *a, OSMessage b, s32 c) {
             OS_RestoreInterrupts(s);
             return 0;
         }
-        func_020c6418(&a->mFullWaiters);
+        SleepThread(&a->mFullWaiters);
     }
     a->mBuffer[(a->mHeadIndex + a->mCount) % a->mCapacity] = b;
     a->mCount = a->mCount + 1;
-    func_020c63a4(&a->mEmptyWaiters);
+    WakeupThread(&a->mEmptyWaiters);
     OS_RestoreInterrupts(s);
     return 1;
 }
 
-s32 func_020c6b8c(OSMessageQueue *a, OSMessage *b, s32 c) {
+s32 ReceiveMessage(OSMessageQueue *a, OSMessage *b, s32 c) {
     u32 s = OS_DisableInterrupts();
 
     while (a->mCount == 0) {
@@ -38,19 +38,19 @@ s32 func_020c6b8c(OSMessageQueue *a, OSMessage *b, s32 c) {
             OS_RestoreInterrupts(s);
             return 0;
         }
-        func_020c6418(&a->mEmptyWaiters);
+        SleepThread(&a->mEmptyWaiters);
     }
     if (b != 0) {
         *b = a->mBuffer[a->mHeadIndex];
     }
     a->mHeadIndex = (a->mHeadIndex + 1) % a->mCapacity;
     a->mCount = a->mCount - 1;
-    func_020c63a4(&a->mFullWaiters);
+    WakeupThread(&a->mFullWaiters);
     OS_RestoreInterrupts(s);
     return 1;
 }
 
-s32 func_020c6ad8(OSMessageQueue *a, OSMessage b, s32 c) {
+s32 JamMessage(OSMessageQueue *a, OSMessage b, s32 c) {
     u32 s = OS_DisableInterrupts();
 
     while (a->mCapacity <= a->mCount) {
@@ -58,16 +58,16 @@ s32 func_020c6ad8(OSMessageQueue *a, OSMessage b, s32 c) {
             OS_RestoreInterrupts(s);
             return 0;
         }
-        func_020c6418(&a->mFullWaiters);
+        SleepThread(&a->mFullWaiters);
     }
     a->mHeadIndex = (a->mHeadIndex + a->mCapacity - 1) % a->mCapacity;
     a->mBuffer[a->mHeadIndex] = b;
     a->mCount = a->mCount + 1;
-    func_020c63a4(&a->mEmptyWaiters);
+    WakeupThread(&a->mEmptyWaiters);
     OS_RestoreInterrupts(s);
     return 1;
 }
 
-u32 func_020c6ad0(void) {
+u32 IsRunOnEmulator(void) {
     return 0;
 }

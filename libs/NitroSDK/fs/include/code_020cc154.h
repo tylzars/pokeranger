@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_020cc154(FSArchive *arc, const void *src, u32 dst, u32 len);
+s32 WriteDummyCallback(FSArchive *arc, const void *src, u32 dst, u32 len);
 
 #ifdef __cplusplus
 }

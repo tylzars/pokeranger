@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_020c80ec(void);
+void OS_Terminate(void);
 
 #ifdef __cplusplus
 }

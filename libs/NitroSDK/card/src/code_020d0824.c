@@ -1,6 +1,6 @@
 #include "code_020d0824.h"
 
-void func_020c80ec(void);
+void OS_Terminate(void);
 u32 PM_ForceToPowerOff(void);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 void WaitByLoop(s32 a);
@@ -10,7 +10,7 @@ void CARD_TerminateForPulledOut(void) {
         PM_ForceToPowerOff();
     }
     CARDi_SendtoPxi(1, 1);
-    func_020c80ec();
+    OS_Terminate();
 }
 
 void CARDi_SendtoPxi(u32 data, u32 wait) {

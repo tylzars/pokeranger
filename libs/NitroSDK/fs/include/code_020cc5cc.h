@@ -10,8 +10,8 @@
 extern "C" {
 #endif
 
-u32 func_020cc5cc(FSOverlayInfo *a, u32 b, u32 c);
-u32 func_020cc6e0(FSOverlayInfo *a, u32 b, u32 c, FSArchive *d, u32 e, u32 f, u32 g, u32 h);
+u32 LoadOverlayInfo(FSOverlayInfo *a, u32 b, u32 c);
+u32 LoadOverlayInfoCore(FSOverlayInfo *a, u32 b, u32 c, FSArchive *d, u32 e, u32 f, u32 g, u32 h);
 
 #ifdef __cplusplus
 }

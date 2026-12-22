@@ -282,11 +282,11 @@ void GX_VRAMCNT_SetLCDC_(u32 lcdc) {
 }
 
 void GX_SetBankForBG(s32 bg) {
-    u16 b = gVramBankMasks.mUnk_02;
-    u16 c = gVramBankMasks.mUnk_00;
+    u16 b = gVramBankMasks.mBg;
+    u16 c = gVramBankMasks.mLcdc;
 
-    gVramBankMasks.mUnk_00 = ~bg & (c | b);
-    gVramBankMasks.mUnk_02 = bg;
+    gVramBankMasks.mLcdc = ~bg & (c | b);
+    gVramBankMasks.mBg = bg;
     switch (bg) {
     case 8:
         reg_GX_VRAMCNT_D = 0x81;
@@ -351,12 +351,12 @@ void GX_SetBankForBG(s32 bg) {
         reg_GX_VRAMCNT_G = 0x81;
         break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mUnk_00);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }
 
 void GX_SetBankForOBJ(s32 obj) {
-    gVramBankMasks.mUnk_00 = ~obj & (gVramBankMasks.mUnk_00 | gVramBankMasks.mUnk_04);
-    gVramBankMasks.mUnk_04 = obj;
+    gVramBankMasks.mLcdc = ~obj & (gVramBankMasks.mLcdc | gVramBankMasks.mObj);
+    gVramBankMasks.mObj = obj;
     switch (obj) {
         case 0:
             break;
@@ -388,12 +388,12 @@ void GX_SetBankForOBJ(s32 obj) {
             reg_GX_VRAMCNT_F = 0x82;
             break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mUnk_00);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }
 
 void GX_SetBankForBGExtPltt(s32 bgExtPltt) {
-    gVramBankMasks.mUnk_00 = ~bgExtPltt & (gVramBankMasks.mUnk_00 | gVramBankMasks.mUnk_0e);
-    gVramBankMasks.mUnk_0e = bgExtPltt;
+    gVramBankMasks.mLcdc = ~bgExtPltt & (gVramBankMasks.mLcdc | gVramBankMasks.mBgExtPltt);
+    gVramBankMasks.mBgExtPltt = bgExtPltt;
     switch (bgExtPltt) {
         case 0:
             reg_GX_DISPCNT &= ~0x40000000;
@@ -413,12 +413,12 @@ void GX_SetBankForBGExtPltt(s32 bgExtPltt) {
             reg_GX_DISPCNT |= 0x40000000;
             break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mUnk_00);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }
 
 void GX_SetBankForOBJExtPltt(s32 objExtPltt) {
-    gVramBankMasks.mUnk_00 = ~objExtPltt & (gVramBankMasks.mUnk_00 | gVramBankMasks.mUnk_10);
-    gVramBankMasks.mUnk_10 = objExtPltt;
+    gVramBankMasks.mLcdc = ~objExtPltt & (gVramBankMasks.mLcdc | gVramBankMasks.mObjExtPltt);
+    gVramBankMasks.mObjExtPltt = objExtPltt;
     switch (objExtPltt) {
         case 0x20:
             reg_GX_DISPCNT |= 0x80000000;
@@ -432,12 +432,12 @@ void GX_SetBankForOBJExtPltt(s32 objExtPltt) {
             reg_GX_DISPCNT &= ~0x80000000;
             break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mUnk_00);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }
 
 void GX_SetBankForTex(s32 tex) {
-    gVramBankMasks.mUnk_00 = ~tex & (gVramBankMasks.mUnk_00 | gVramBankMasks.mUnk_08);
-    gVramBankMasks.mUnk_08 = tex;
+    gVramBankMasks.mLcdc = ~tex & (gVramBankMasks.mLcdc | gVramBankMasks.mTex);
+    gVramBankMasks.mTex = tex;
     if (tex == 0) {
         reg_G3X_DISP3DCNT &= 0xcffe;
     } else {
@@ -491,12 +491,12 @@ void GX_SetBankForTex(s32 tex) {
                 break;
         }
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mUnk_00);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }
 
 void GX_SetBankForTexPltt(s32 texPltt) {
-    gVramBankMasks.mUnk_00 = ~texPltt & (gVramBankMasks.mUnk_00 | gVramBankMasks.mUnk_0a);
-    gVramBankMasks.mUnk_0a = texPltt;
+    gVramBankMasks.mLcdc = ~texPltt & (gVramBankMasks.mLcdc | gVramBankMasks.mTexPltt);
+    gVramBankMasks.mTexPltt = texPltt;
     switch (texPltt) {
         case 0x40:
             reg_GX_VRAMCNT_G = 0x83;
@@ -516,5 +516,5 @@ void GX_SetBankForTexPltt(s32 texPltt) {
         case 0:
             break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mUnk_00);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }

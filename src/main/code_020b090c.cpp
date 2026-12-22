@@ -194,7 +194,7 @@ u8 *func_020b090c(UnkStruct_020b0a74 *a, s32 b, s32 c) {
     }
     a->mUnk_040[1] = 0;
     a->mUnk_040[0] = a->mUnk_040[1];
-    func_020cbe2c(&f);
+    InitFile(&f);
     h.mUnk_000 = 0;
     if (func_020b45b8(&f, d) != 0) {
         func_020b44a0(&f, &h.mUnk_000, 4);

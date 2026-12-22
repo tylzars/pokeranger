@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_020cbe2c(FSFile *file);
+void InitFile(FSFile *file);
 
 #ifdef __cplusplus
 }

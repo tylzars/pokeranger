@@ -108,7 +108,7 @@ extern "C" s32 ComputeCornerHitTime(s32 pointX, s32 pointZ, s32 radius, s32 star
     SweepLengthSquared lengthSquared =
         (SweepLengthSquared) (MUL_FIXED12_ROUNDED(moveX, moveX) + MUL_FIXED12_ROUNDED(moveZ, moveZ));
     s32 dot = MUL_FIXED12_ROUNDED(relX, moveX) + MUL_FIXED12_ROUNDED(relZ, moveZ);
-    s32 along = func_020c1734(dot, lengthSquared) << 6;
+    s32 along = DivideFixed(dot, lengthSquared) << 6;
     s32 offX = relX - (MUL_FIXED12_ROUNDED(moveX, along) >> 6);
     s32 offZ = relZ - (MUL_FIXED12_ROUNDED(moveZ, along) >> 6);
     SweepLengthSquared offSquared =
@@ -117,6 +117,6 @@ extern "C" s32 ComputeCornerHitTime(s32 pointX, s32 pointZ, s32 radius, s32 star
     if (slack < 0) {
         return FALSE;
     }
-    *time = along - (FX_Sqrt(func_020c1734(slack, lengthSquared)) << 6);
+    *time = along - (FX_Sqrt(DivideFixed(slack, lengthSquared)) << 6);
     return TRUE;
 }

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_020cdc48(u32 a);
+s32 SendMicCommand(u32 a);
 
 #ifdef __cplusplus
 }

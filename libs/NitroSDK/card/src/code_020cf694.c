@@ -13,25 +13,25 @@
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-void func_020c80ec(void);
-void func_020c6418(u16 *queue);
-void func_020c63a4(u16 *queue);
+void OS_Terminate(void);
+void SleepThread(u16 *queue);
+void WakeupThread(u16 *queue);
 void MIi_CpuClearFast(u32 data, void *dstp, u32 size);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void MI_CpuFill8(void *dstp, u32 b, u32 c);
 void DC_FlushRange(const void *startAddr, u32 nBytes);
-static Unk020cfc5c data_020f8a40 __attribute__((aligned(32)));
+static CardCommandArg gCardCommandBlock __attribute__((aligned(32)));
 extern u8 BuildInfo[];
 
-s32 data_020f8a24;
+s32 gCardEnabled;
 CARDiCommon gAccessState;
 u64 data_020f8c80[0x80];
 
-u32 func_020cfc48(void *a) {
-    return gAccessState.mCmd->mUnk_20;
+u32 GetBackupPageSize(void *a) {
+    return gAccessState.mCmd->mPageSize;
 }
 
-u32 func_020cfb00(u32 a) {
+u32 IdentifyBackup(u32 a) {
     CARDiCommon *p = &gAccessState;
     u32 b;
     u32 c;
@@ -40,29 +40,29 @@ u32 func_020cfb00(u32 a) {
 
     func_02000b44(BuildInfo + 0x24);
     if (a == 0) {
-        func_020c80ec();
+        OS_Terminate();
     }
     CARD_CheckEnabled();
     b = OS_DisableInterrupts();
     while ((p->mFlag & 4) != 0) {
-        func_020c6418(&p->mBusyQ);
+        SleepThread(&p->mBusyQ);
     }
     p->mFlag |= 4;
     p->mCallback = 0;
     p->mCallbackArg = 0;
     OS_RestoreInterrupts(b);
-    func_020cf924(a);
-    gAccessState.mCurTh = data_020f699c.mUnk_08;
+    IdentifyBackupCore(a);
+    gAccessState.mCurTh = gThreadSystem.mCurrent;
     func_020d0624(p, 2, 1);
     p->mCmd->mUnk_0c = 0;
     p->mCmd->mUnk_10 = p->mBackupCachePageBuf;
-    p->mCmd->mUnk_14 = 1;
+    p->mCmd->mLength = 1;
     func_020d0624(p, 6, 1);
     d = p->mCallback;
     e = p->mCallbackArg;
     b = OS_DisableInterrupts();
     p->mFlag &= ~0xc;
-    func_020c63a4(&p->mBusyQ);
+    WakeupThread(&p->mBusyQ);
     if ((p->mFlag & 0x10) != 0) {
         OS_WakeupThreadDirect(&p->mThread);
     }
@@ -70,38 +70,38 @@ u32 func_020cfb00(u32 a) {
     if (d != 0) {
         d(e);
     }
-    return p->mCmd->mUnk_00 == 0 ? 1 : 0;
+    return p->mCmd->mResult == 0 ? 1 : 0;
 }
 
-void func_020cfaf4(void) {
-    func_020cf5fc();
+void WaitBackupAsync(void) {
+    WaitCardAsync();
 }
 
-void func_020cf924(s32 a) {
-    Unk020cfc5c *b;
+void IdentifyBackupCore(s32 a) {
+    CardCommandArg *b;
     u32 c;
 
     b = gAccessState.mCmd;
-    MI_CpuFill8(&b->mUnk_18, 0, 0x28);
-    b->mUnk_04 = a;
+    MI_CpuFill8(&b->mTotalSize, 0, 0x28);
+    b->mType = a;
     if (a != 0) {
         c = 1 << ((a >> 8) & 0xff);
-        b->mUnk_18 = c;
+        b->mTotalSize = c;
         if ((a & 0xff) == 1) {
             switch (c) {
                 case 0x200:
-                    b->mUnk_20 = 0x10;
-                    b->mUnk_24 = 1;
+                    b->mPageSize = 0x10;
+                    b->mAddrWidth = 1;
                     b->mUnk_28 = 5;
                     return;
                 case 0x2000:
-                    b->mUnk_20 = 0x20;
-                    b->mUnk_24 = 2;
+                    b->mPageSize = 0x20;
+                    b->mAddrWidth = 2;
                     b->mUnk_28 = 5;
                     return;
                 case 0x10000:
-                    b->mUnk_20 = 0x80;
-                    b->mUnk_24 = 2;
+                    b->mPageSize = 0x80;
+                    b->mAddrWidth = 2;
                     b->mUnk_28 = 10;
                     return;
                 default:
@@ -126,82 +126,82 @@ void func_020cf924(s32 a) {
                 default:
                     goto fail;
             }
-            b->mUnk_1c = 0x10000;
-            b->mUnk_20 = 0x100;
-            b->mUnk_24 = 3;
+            b->mSectSize = 0x10000;
+            b->mPageSize = 0x100;
+            b->mAddrWidth = 3;
             b->mUnk_28 = 5;
             return;
         } else if ((a & 0xff) == 3) {
             if (c == 0x2000 || c == 0x8000) {
-                b->mUnk_20 = c;
-                b->mUnk_24 = 2;
+                b->mPageSize = c;
+                b->mAddrWidth = 2;
                 return;
             }
         }
     fail:
-        b->mUnk_04 = 0;
+        b->mType = 0;
 
-        b->mUnk_18 = 0;
-        gAccessState.mCmd->mUnk_00 = 3;
+        b->mTotalSize = 0;
+        gAccessState.mCmd->mResult = 3;
         return;
     }
 }
 
-void func_020cf8dc(void (*a)(void *)) {
+void StartCardTask(void (*a)(void *)) {
     CARDiCommon *const p = &gAccessState;
-    func_020c61a4(&p->mThread, p->mPriority);
+    SetThreadPriority(&p->mThread, p->mPriority);
     p->mCurTh = &p->mThread;
     p->mTaskFunc = a;
     p->mFlag |= 8;
     OS_WakeupThreadDirect(&p->mThread);
 }
 
-void func_020cf840(u32 a, u32 b) {
+void LockResource(u32 a, u32 b) {
     CARDiCommon *const p = &gAccessState;
     u32 c;
 
     c = OS_DisableInterrupts();
     if (p->mLockOwner == a) {
         if (p->mLockTarget != b) {
-            func_020c80ec();
+            OS_Terminate();
         }
     } else {
         if (p->mLockOwner != -3) {
             do {
-                func_020c6418(&p->mLockQueue);
+                SleepThread(&p->mLockQueue);
             } while (p->mLockOwner != -3);
         }
         p->mLockOwner = a;
         p->mLockTarget = b;
     }
     p->mLockRef++;
-    p->mCmd->mUnk_00 = 0;
+    p->mCmd->mResult = 0;
     OS_RestoreInterrupts(c);
 }
 
-void func_020cf79c(u32 a, u32 b) {
+void UnlockResource(u32 a, u32 b) {
     CARDiCommon *p = &gAccessState;
     u32 c;
 
     c = OS_DisableInterrupts();
     if (p->mLockOwner != a || p->mLockRef == 0) {
-        func_020c80ec();
+        OS_Terminate();
     } else {
         if (p->mLockTarget != b) {
-            func_020c80ec();
+            OS_Terminate();
         }
         p->mLockRef--;
         if (p->mLockRef == 0) {
             p->mLockOwner = -3;
             p->mLockTarget = 0;
-            func_020c63a4(&p->mLockQueue);
+            WakeupThread(&p->mLockQueue);
         }
     }
-    p->mCmd->mUnk_00 = 0;
+    p->mCmd->mResult = 0;
     OS_RestoreInterrupts(c);
 }
 
-void func_020cf6a4(void) {
+void InitCommon(void) {
     CARDiCommon *p = &gAccessState;
     volatile u32 a;
 
@@ -209,23 +209,23 @@ void func_020cf6a4(void) {
     p->mLockRef = 0;
     a = 0;
     p->mLockTarget = 0;
-    p->mCmd = &data_020f8a40;
-    MIi_CpuClearFast(a, &data_020f8a40, 0x40);
-    DC_FlushRange(&data_020f8a40, 0x40);
+    p->mCmd = &gCardCommandBlock;
+    MIi_CpuClearFast(a, &gCardCommandBlock, 0x40);
+    DC_FlushRange(&gCardCommandBlock, 0x40);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
         MI_CpuCopy8((void *) 0x027ffe00, (void *) 0x027ffa80, 0x160);
     }
     p->mLockQueue = 0;
     p->mBusyQ = 0;
     p->mPriority = 4;
-    func_020c64f4(&p->mThread, (void (*)(void *)) func_020d0778, 0, &data_020f9080, 0x400, p->mPriority);
+    CreateThread(&p->mThread, (void (*)(void *)) func_020d0778, 0, &gCardThreadStack, 0x400, p->mPriority);
     OS_WakeupThreadDirect(&p->mThread);
     PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b)) func_020d07d4);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
-        func_020cf658(1);
+        EnableCard(1);
     }
 }
 
-u32 func_020cf694(void) {
-    return data_020f8a24;
+u32 IsEnabled(void) {
+    return gCardEnabled;
 }

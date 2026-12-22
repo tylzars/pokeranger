@@ -2,5 +2,5 @@
 #include "code_020cf694.h"
 
 u32 CARD_GetBackupTotalSize(void) {
-    return gAccessState.mCmd->mUnk_18;
+    return gAccessState.mCmd->mTotalSize;
 }

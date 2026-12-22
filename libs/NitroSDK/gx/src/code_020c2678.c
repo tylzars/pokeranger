@@ -8,7 +8,7 @@ u32 resetBankForX_(u16 *group) {
 
     r = *group;
     *group = 0;
-    gVramBankMasks.mUnk_00 |= r;
+    gVramBankMasks.mLcdc |= r;
     GX_VRAMCNT_SetLCDC_(r);
     return r;
 }

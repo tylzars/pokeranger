@@ -179,8 +179,8 @@ void func_02026864(Unk02022808K *a, s32 b, s32 c) {
                 reg_G3_MTX_TRANS = -1024;
                 s32 x = data_020df688[m + 1];
                 s32 y = data_020df688[m];
-                func_020c3da8(y, x);
-                func_020c3d6c(y, x);
+                MultRotationX(y, x);
+                MultRotationY(y, x);
                 reg_G3_BEGIN_VTXS = 0;
                 reg_G3_VTX_16 = (u16) (s16) -u << 16;
                 reg_G3_VTX_16 = 0;

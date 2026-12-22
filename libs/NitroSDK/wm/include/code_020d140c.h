@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u16 func_020d140c(void);
+u16 GetLinkLevel(void);
 
 #ifdef __cplusplus
 }

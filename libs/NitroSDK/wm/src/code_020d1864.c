@@ -1,6 +1,6 @@
 #include "code_020d1864.h"
 
-s32 func_020d0e58(u32 id, u16 paramNum, ...);
+s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
 void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 
@@ -12,7 +12,7 @@ s32 WM_EndScan(WirelessMessageCallback callback) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_ID_STOP_SEARCH, (void (*)(void *))callback);
-    result = func_020d0e58(WIRELESS_REQUEST_ID_STOP_SEARCH, 0);
+    result = SendWirelessCommand(WIRELESS_REQUEST_ID_STOP_SEARCH, 0);
     if (result == 0) {
         return 2;
     }

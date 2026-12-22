@@ -14,9 +14,9 @@
 #include "sound_archive_load.h"
 
 FSArchive *arc_list;
-Unk020f88cc data_020f88cc;
+Unk020f88cc gCurrentDirectory;
 
-u32 func_020cb248(FSArchive *a, const u8 *b, s32 c) {
+u32 RegisterArchiveName(FSArchive *a, const u8 *b, s32 c) {
     u32 d;
     u32 e;
     FSArchive *t;
@@ -29,7 +29,7 @@ u32 func_020cb248(FSArchive *a, const u8 *b, s32 c) {
         t = arc_list;
         if (t == 0) {
             arc_list = a;
-            g = &data_020f88cc;
+            g = &gCurrentDirectory;
             g->h.mArc = a;
             g->h.mPos = d;
             g->h.mIndex = d;
@@ -53,7 +53,7 @@ u32 func_020cb248(FSArchive *a, const u8 *b, s32 c) {
     return d;
 }
 
-u32 func_020cb1d0(FSArchive *a, u8 *b, u32 c, u32 d, u32 e, u32 g, FS_ARCHIVE_READ_FUNC h, FS_ARCHIVE_WRITE_FUNC i) {
+u32 LoadArchive(FSArchive *a, u8 *b, u32 c, u32 d, u32 e, u32 g, FS_ARCHIVE_READ_FUNC h, FS_ARCHIVE_WRITE_FUNC i) {
     a->mBase = b;
     a->mFatSize = d;
     a->mFatBak = c;
@@ -71,7 +71,7 @@ u32 func_020cb1d0(FSArchive *a, u8 *b, u32 c, u32 d, u32 e, u32 g, FS_ARCHIVE_RE
     return 1;
 }
 
-u32 func_020cb0a4(FSArchive *a, u32 b, u32 c) {
+u32 LoadArchiveTables(FSArchive *a, u32 b, u32 c) {
     FSFile f;
     u32 d;
     u32 g;
@@ -80,17 +80,17 @@ u32 func_020cb0a4(FSArchive *a, u32 b, u32 c) {
     d = g;
     if (d <= c) {
         u8 *e = (u8 *) ((b + 0x1f) & ~0x1f);
-        func_020cbe2c(&f);
-        if (func_020cbba8(&f, a, a->mFat, a->mFat + a->mFatSize, -1) != 0) {
-            if (func_020cb968(&f, e, a->mFatSize) < 0) {
+        InitFile(&f);
+        if (OpenFileDirect(&f, a, a->mFat, a->mFat + a->mFatSize, -1) != 0) {
+            if (ReadFile(&f, e, a->mFatSize) < 0) {
                 MI_CpuFill8(e, 0, a->mFatSize);
             }
             FS_CloseFile(&f);
         }
         a->mFat = (u32) e;
         e += a->mFatSize;
-        if (func_020cbba8(&f, a, a->mFnt, a->mFnt + a->mFntSize, -1) != 0) {
-            if (func_020cb968(&f, e, a->mFntSize) < 0) {
+        if (OpenFileDirect(&f, a, a->mFnt, a->mFnt + a->mFntSize, -1) != 0) {
+            if (ReadFile(&f, e, a->mFntSize) < 0) {
                 MI_CpuFill8(e, 0, a->mFntSize);
             }
             FS_CloseFile(&f);
@@ -103,7 +103,7 @@ u32 func_020cb0a4(FSArchive *a, u32 b, u32 c) {
     return d;
 }
 
-u32 func_020cb014(FSArchive *a) {
+u32 SuspendArchive(FSArchive *a) {
     u32 e;
     u32 r;
 
@@ -113,7 +113,7 @@ u32 func_020cb014(FSArchive *a) {
         if (a->mFlag & 0x10) {
             a->mFlag |= 0x40;
             do {
-                func_020c6418(&a->mStatQ);
+                SleepThread(&a->mStatQ);
             } while (a->mFlag & 0x40);
         } else {
             a->mFlag |= 8;
@@ -123,7 +123,7 @@ u32 func_020cb014(FSArchive *a) {
     return r;
 }
 
-u32 func_020caf98(FSArchive *a) {
+u32 ResumeArchive(FSArchive *a) {
     FSFile *f;
     u32 e;
     u32 r;
@@ -142,7 +142,7 @@ u32 func_020caf98(FSArchive *a) {
     return r;
 }
 
-void func_020caf78(FSArchive *a, FS_ARCHIVE_PROC_FUNC b, u32 c) {
+void SetArchiveProc(FSArchive *a, FS_ARCHIVE_PROC_FUNC b, u32 c) {
     if (c == 0) {
         b = 0;
     } else if (b == 0) {
@@ -152,7 +152,7 @@ void func_020caf78(FSArchive *a, FS_ARCHIVE_PROC_FUNC b, u32 c) {
     a->mProcFlag = c;
 }
 
-void func_020caef8(FSArchive *a, s32 b) {
+void NotifyArchiveAsyncEnd(FSArchive *a, s32 b) {
     FSFile *f;
     u32 e;
 
@@ -171,6 +171,6 @@ void func_020caef8(FSArchive *a, s32 b) {
     e = OS_DisableInterrupts();
     f->mError = b;
     a->mFlag &= ~0x200;
-    func_020c63a4(&a->mSyncQ);
+    WakeupThread(&a->mSyncQ);
     OS_RestoreInterrupts(e);
 }

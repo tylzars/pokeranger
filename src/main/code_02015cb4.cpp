@@ -452,7 +452,7 @@ s32 GetFollowPosition(Unk02017a30 *party, s32 member, Vec3 *output, u8 d, u8 e, 
                 Unk02017a30C *p = func_02015d6c_inline(party, i - 1);
                 Unk02017a30C *q = func_02015d6c_inline(party, i);
                 if (q->mUnk_1c > r7) {
-                    s32 r = func_020c1734(r7 - p->mUnk_1c, q->mUnk_1c - p->mUnk_1c);
+                    s32 r = DivideFixed(r7 - p->mUnk_1c, q->mUnk_1c - p->mUnk_1c);
                     if (r <= 0) {
                         *output = *func_0201676c_inline(p);
                     } else if (r >= 0x1000) {
@@ -487,7 +487,7 @@ s32 GetFollowPosition(Unk02017a30 *party, s32 member, Vec3 *output, u8 d, u8 e, 
         Unk02017a30C *m = n->mNewer;
         s32 l = n->mUnk_1c;
         if (l > 0 && (e == 0 || (!(n->mFlags & 2) && !(m->mFlags & 4))) && m->mUnk_1c < r7 && r7 <= l) {
-            r7 = func_020c1734(r7 - m->mUnk_1c, l - m->mUnk_1c);
+            r7 = DivideFixed(r7 - m->mUnk_1c, l - m->mUnk_1c);
             if (r7 <= 0) {
                 *output = *func_0201676c_inline(m);
             } else if (r7 >= 0x1000) {

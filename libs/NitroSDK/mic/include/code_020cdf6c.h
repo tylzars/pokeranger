@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-void func_020cdf6c(PMSleepCallbackInfo *a);
-void func_020cdf84(PMSleepCallbackInfo *a);
-void func_020cdf9c(PMSleepCallbackInfo *a);
-void func_020cdfb4(PMSleepCallbackInfo *a);
+void DeletePostSleepCallback(PMSleepCallbackInfo *a);
+void DeletePreSleepCallback(PMSleepCallbackInfo *a);
+void AppendPostSleepCallback(PMSleepCallbackInfo *a);
+void PrependPreSleepCallback(PMSleepCallbackInfo *a);
 
 #ifdef __cplusplus
 }

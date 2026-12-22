@@ -126,7 +126,7 @@ ModeWarning::ModeWarning() {
         Unk020af304<u8> g1((func_020b4554(&f1) + 15) & ~15);
         func_020b44a0(&f1, g1.mUnk_00, 0);
         DC_FlushRange(g1.mUnk_00, g1.mUnk_04);
-        func_020c4bc4(g1.mUnk_00, 0, g1.mUnk_04);
+        LoadBG0CharSub(g1.mUnk_00, 0, g1.mUnk_04);
     }
     if ((f1.mStat & 0x10) != 0 ? 1 : 0) {
         FS_CloseFile(&f1);
@@ -146,7 +146,7 @@ ModeWarning::ModeWarning() {
         Unk020af304<u8> g3((func_020b4554(&f3) + 15) & ~15);
         func_020b44a0(&f3, g3.mUnk_00, 0);
         DC_FlushRange(g3.mUnk_00, g3.mUnk_04);
-        func_020c4f04(g3.mUnk_00, 0, g3.mUnk_04);
+        LoadBG0ScrSub(g3.mUnk_00, 0, g3.mUnk_04);
     }
     if ((f3.mStat & 0x10) != 0 ? 1 : 0) {
         FS_CloseFile(&f3);

@@ -412,7 +412,7 @@ void ModeCheckSystem::LoadSaveBlackBg() {
     Unk020b4f84 pack;
     FSFile file;
     func_020b5124(&pack);
-    func_020cbe2c(&file);
+    InitFile(&file);
     func_020b45b8(&file, "mainmenu/menu_saveblack.dat");
     if (mSaveBlackFile == NULL) {
         mSaveBlackFile = func_020b20e8(GetSaveBlackBufferSize(&file, 1));

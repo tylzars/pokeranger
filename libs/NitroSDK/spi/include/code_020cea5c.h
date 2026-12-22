@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 
-void func_020cea5c(void);
+void InitPower(void);
 
 #ifdef __cplusplus
 }

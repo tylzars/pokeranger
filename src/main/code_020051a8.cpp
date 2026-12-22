@@ -22,5 +22,5 @@ s32 UnkStruct_02007bc4::func_020051a8() {
             c <<= 1;
         }
     }
-    return func_020c1b28(-b, c);
+    return FX_Atan2(-b, c);
 }

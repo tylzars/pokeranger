@@ -3,10 +3,10 @@
 #include "types.h"
 #include "sound_archive_load.h"
 
-typedef struct Unk020ca5c8 {
-    /* 00 */ FSArchive *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-} Unk020ca5c8;
+typedef struct SyncReadParam {
+    /* 00 */ FSArchive *mArc;
+    /* 04 */ u32 mPos;
+} SyncReadParam;
 
 struct FSDirEntry {
     /* 00 */ FileCommandData mUnk_00;
@@ -42,7 +42,7 @@ s32 func_020cacb4(FSFile *file);
 s32 func_020cad4c(FSFile *file);
 s32 func_020cad84(FSFile *file);
 s32 func_020cadbc(FSFile *file, u32 index);
-void func_020cadf0(Unk020ca5c8 *ctx, void *dst, u32 len);
+void func_020cadf0(SyncReadParam *ctx, void *dst, u32 len);
 
 #ifdef __cplusplus
 }

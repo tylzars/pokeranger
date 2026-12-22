@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_020c61a4(OSThread *a, u32 b);
+s32 SetThreadPriority(OSThread *a, u32 b);
 
 #ifdef __cplusplus
 }

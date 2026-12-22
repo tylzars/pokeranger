@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-s32 func_020c5e1c(u16 a);
-s32 func_020c5e38(u16 a);
+s32 UnlockCard(u16 a);
+s32 LockCard(u16 a);
 
 #ifdef __cplusplus
 }

@@ -5,10 +5,10 @@
 
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
-void func_020c58cc(s32 a, const void *b, u32 c, u32 d) {
-    u32 e = gTextureBlockTable[a].mUnk_00 << 12;
-    u32 f = gTextureBlockTable[a].mUnk_02 << 12;
-    u32 g = gTextureBlockTable[a].mUnk_04 << 12;
+void LoadTexToBank(s32 a, const void *b, u32 c, u32 d) {
+    u32 e = gTextureBlockTable[a].mFirstBlock << 12;
+    u32 f = gTextureBlockTable[a].mSecondBlock << 12;
+    u32 g = gTextureBlockTable[a].mFirstSize << 12;
     u32 h;
     u32 n;
 

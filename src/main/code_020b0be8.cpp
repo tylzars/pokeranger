@@ -38,7 +38,7 @@ void func_020b104c(void *a) {
 void func_020b1018(void *a, Unk020b0e6cB *b, OSArenaId c, u32 d, ...) {
     b->mUnk_08 = c;
     b->mUnk_00 = OS_AllocFromArenaLo(c, d, 32);
-    b->mUnk_04 = func_020c76dc(c, b->mUnk_00, (u8 *) b->mUnk_00 + d);
+    b->mUnk_04 = OS_CreateHeap(c, b->mUnk_00, (u8 *) b->mUnk_00 + d);
 }
 
 static inline Unk020b0e6cB *func_020b0fa4_inline(void) {
@@ -48,17 +48,17 @@ static inline Unk020b0e6cB *func_020b0fa4_inline(void) {
 void func_020b0fa4(Unk020b0e6cB *a, u32 b, ...) {
     void *r;
     func_020b104c(a);
-    OS_SetArenaLo(ARENA_SLOT_MAIN_RAM, r = func_020c777c(ARENA_SLOT_MAIN_RAM, OS_GetArenaLo(ARENA_SLOT_MAIN_RAM),
-                                                         OS_GetArenaHi(ARENA_SLOT_MAIN_RAM), b + 2));
+    OS_SetArenaLo(ARENA_SLOT_MAIN_RAM, r = OS_InitAlloc(ARENA_SLOT_MAIN_RAM, OS_GetArenaLo(ARENA_SLOT_MAIN_RAM),
+                                                        OS_GetArenaHi(ARENA_SLOT_MAIN_RAM), b + 2));
     func_020b1018(a, a, ARENA_SLOT_MAIN_RAM, 0x13000);
     func_020b1018(a, a + 1, ARENA_SLOT_MAIN_RAM, 0x28c0);
-    func_020c7838(ARENA_SLOT_MAIN_RAM, func_020b0fa4_inline()[1].mUnk_04);
+    OS_SetCurrentHeap(ARENA_SLOT_MAIN_RAM, func_020b0fa4_inline()[1].mUnk_04);
     func_020b104c(a);
 }
 
 s32 func_020b0f78(void *a, OSArenaId b, u32 c, ...) {
     void *p = OS_AllocFromArenaLo(b, c, 32);
-    s32 r = func_020c76dc(b, p, (u8 *) p + c);
+    s32 r = OS_CreateHeap(b, p, (u8 *) p + c);
     return r;
 }
 
@@ -75,7 +75,7 @@ u32 *func_020b0f08(Unk020b0e6cB *a, u32 b, OSArenaId c, ...) {
         t = b + 0x4c;
     }
     h = func_020b0f78(a, c, t);
-    p = func_020c78e8(c, h, b);
+    p = OS_AllocFromHeap(c, h, b);
     q = (u32 *) p;
     for (i = 0; i < b / 4; i++) {
         q[i] = 0xffff0000;
@@ -88,11 +88,11 @@ u32 *func_020b0ef0(Unk020b0e6cB *a, u32 b, ...) {
 }
 
 void *func_020b0e98(Unk020b0e6cB *a, s32 b, s32 c, ...) {
-    void *h = func_020c78e8(a[b].mUnk_08, a[b].mUnk_04, c);
+    void *h = OS_AllocFromHeap(a[b].mUnk_08, a[b].mUnk_04, c);
     if (h == 0) {
         0;
     }
-    s32 x = func_020c7530(a[b].mUnk_08, a[b].mUnk_04);
+    s32 x = CheckHeap(a[b].mUnk_08, a[b].mUnk_04);
     if (x >= 0) {
         0;
     } else {
@@ -102,7 +102,7 @@ void *func_020b0e98(Unk020b0e6cB *a, s32 b, s32 c, ...) {
 }
 
 void func_020b0e6c(Unk020b0e6cB *a, s32 b, void *c, ...) {
-    func_020c7874(a[b].mUnk_08, a[b].mUnk_04, c);
+    OS_FreeToHeap(a[b].mUnk_08, a[b].mUnk_04, c);
 }
 
 void *func_020b0e4c(s32 a, s32 b, ...) {
@@ -110,12 +110,12 @@ void *func_020b0e4c(s32 a, s32 b, ...) {
 }
 
 void func_020b0e14() {
-    func_020c7040();
+    InitOs();
     OS_InitTick();
     OS_InitAlarm();
     RTC_Init();
     GX_Init();
-    func_020c1ed8();
+    NopFixedPoint();
     GX_DispOff();
     reg_GXS_DB_DISPCNT &= 0xfffeffff;
 }
@@ -127,7 +127,7 @@ void func_020b0dc0() {
     GX_SetBankForLCDC(0x1ff);
     a = 0;
     MIi_CpuClearFast(a, (void *) HW_LCDC_VRAM_A, 0xa4000);
-    func_020c2388();
+    DisableBankForLCDC();
     c = 0xc0;
     MIi_CpuClearFast(c, (void *) HW_OAM, 0x400);
     b = 0;
@@ -141,9 +141,9 @@ HSN::Initialize::Initialize(Unk02000b88B *a) {
     func_020b2e34(&mUnk_24);
     func_020b0d20();
     if (a->mUnk_04 != -1) {
-        func_020c1edc(a->mUnk_04);
+        SetGxDmaChannel(a->mUnk_04);
     } else {
-        func_020c1edc(-1);
+        SetGxDmaChannel(-1);
     }
     func_020b0fa4(mUnk_04, a->mUnk_00);
 }
@@ -168,7 +168,7 @@ HSN::InitializeStd::InitializeStd(Unk02000b88B *a) : Initialize(a) {
         func_020b46fc((Unk020b46fc *) mUnk_40);
     }
     if (a->mUnk_08 != -1) {
-        func_020cbec0(func_020b0ce0_inline(a));
+        SetDefaultFsDma(func_020b0ce0_inline(a));
     }
 }
 

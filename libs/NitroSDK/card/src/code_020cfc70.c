@@ -10,15 +10,15 @@
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-void func_020c6418(u16 *queue);
-void func_020c63a4(u16 *queue);
+void SleepThread(u16 *queue);
+void WakeupThread(u16 *queue);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void DC_FlushRange(const void *startAddr, u32 nBytes);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_WaitWriteBufferEmpty(void);
 extern u8 BuildInfo[];
 
-s32 data_020f9080 __attribute__((aligned(32)));
+s32 gCardThreadStack __attribute__((aligned(32)));
 Unk020f90a0 data_020f90a0 __attribute__((aligned(32)));
 
 void func_020cff10(void) {
@@ -31,14 +31,14 @@ void func_020cff10(void) {
     p->mDma = -1;
     p->mCallback = 0;
     p->mCallbackArg = 0;
-    data_020f9080 = 0;
-    func_020cf6a4();
+    gCardThreadStack = 0;
+    InitCommon();
     data_020f90a0.mUnk_00 = (s32) func_020cfef8();
     CARD_InitPulledOutCallback();
 }
 
 u32 func_020cff04(void) {
-    return func_020cf5fc();
+    return WaitCardAsync();
 }
 
 void *func_020cfef8(void) {
@@ -72,7 +72,7 @@ void func_020cfd64(void *v) {
         if (i > 0x100) {
             i = e;
         }
-        a->mCmd->mUnk_14 = i;
+        a->mCmd->mLength = i;
         if (c == 0) {
             DC_InvalidateRange(a->mBackupCachePageBuf, i);
             a->mCmd->mUnk_0c = (u8 *) a->mSrc;
@@ -102,7 +102,7 @@ void func_020cfd64(void *v) {
     k = a->mCallbackArg;
     l = OS_DisableInterrupts();
     a->mFlag &= ~0xc;
-    func_020c63a4(&a->mBusyQ);
+    WakeupThread(&a->mBusyQ);
     if ((a->mFlag & 0x10) != 0) {
         OS_WakeupThreadDirect(&a->mThread);
     }
@@ -119,7 +119,7 @@ u32 func_020cfc70(u32 a, u32 b, u32 c, void (*d)(void *), void *e, u32 f, u32 g,
     func_02000b44(BuildInfo + 0x24);
     j = OS_DisableInterrupts();
     while ((p->mFlag & 4) != 0) {
-        func_020c6418(&p->mBusyQ);
+        SleepThread(&p->mBusyQ);
     }
     p->mFlag |= 4;
     p->mCallback = d;
@@ -132,10 +132,10 @@ u32 func_020cfc70(u32 a, u32 b, u32 c, void (*d)(void *), void *e, u32 f, u32 g,
     p->mReqRetry = h;
     p->mReqMode = i;
     if (f != 0) {
-        func_020cf8dc(func_020cfd64);
+        StartCardTask(func_020cfd64);
         return 1;
     }
-    gAccessState.mCurTh = data_020f699c.mUnk_08;
+    gAccessState.mCurTh = gThreadSystem.mCurrent;
     func_020cfd64(p);
-    return p->mCmd->mUnk_00 == 0 ? 1 : 0;
+    return p->mCmd->mResult == 0 ? 1 : 0;
 }

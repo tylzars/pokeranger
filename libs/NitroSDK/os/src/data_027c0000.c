@@ -10,8 +10,7 @@
 
 u32 data_027c0000 = 0;
 void (*data_027c0004[22])(void) = {
-    func_020c5b48, func_020c5b48, func_020c5b48, OSi_IrqTimer0, OSi_IrqTimer1, OSi_IrqTimer2,
-    OSi_IrqTimer3, func_020c5b48, func_020c5a9c, OSi_IrqDma1,   OSi_IrqDma2,   OSi_IrqDma3,
-    func_020c5b48, func_020c5b48, func_020c5b48, func_020c5b48, func_020c5b48, func_020c5b48,
-    func_020c5b48, func_020c5b48, func_020c5b48, func_020c5b48,
+    NopOsIrq, NopOsIrq,    NopOsIrq,    OSi_IrqTimer0, OSi_IrqTimer1, OSi_IrqTimer2, OSi_IrqTimer3, NopOsIrq,
+    IrqDma0,  OSi_IrqDma1, OSi_IrqDma2, OSi_IrqDma3,   NopOsIrq,      NopOsIrq,      NopOsIrq,      NopOsIrq,
+    NopOsIrq, NopOsIrq,    NopOsIrq,    NopOsIrq,      NopOsIrq,      NopOsIrq,
 };

@@ -7,7 +7,7 @@ void OS_SpinWait(u32 a);
 s32 CTRDG_IsExisting(void);
 u32 OS_RestoreInterrupts(u32 a);
 u32 PM_ForceToPowerOff(void);
-u32 func_020ce564(u32 target, u32 sw);
+u32 SetBackLight(u32 target, u32 sw);
 void OS_Halt(void);
 u32 OS_DisableInterrupts(void);
 s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData);
@@ -60,7 +60,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     e = reg_GXS_DB_DISPCNT;
     lcd = PM_GetLCDPower();
     PM_GetBackLight(&top, &bottom);
-    func_020ce564(2, 0);
+    SetBackLight(2, 0);
     f = SYSTEM_WORK_PTR->mVblankCount;
     while (f == func_0206ccf0_inline()) {
     }

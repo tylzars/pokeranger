@@ -345,7 +345,7 @@ void func_0201fb7c(void *a, s32 b) {
         if (t < 0xe00) {
             func_0201ff40(a, b, 0);
         } else if (t < 0xf00) {
-            func_0201ff40(a, b, -(func_020c1734(t - 0xe00, 0x100) << 4) >> 12);
+            func_0201ff40(a, b, -(DivideFixed(t - 0xe00, 0x100) << 4) >> 12);
         } else {
             func_0201ff40(a, b, -16);
         }

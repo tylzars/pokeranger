@@ -172,7 +172,7 @@ void ReceiveDisableReply(WirelessMessage *message) {
     } else {
         NopWirelessError(message->mResultCode);
         SetWirelessState(WIRELESS_STATE_ERROR);
-        func_020c80ec();
+        OS_Terminate();
     }
 }
 
@@ -615,14 +615,14 @@ void ReceivePowerOnReply(WirelessMessage *message) {
     } else {
         NopWirelessError(message->mResultCode);
         SetWirelessState(WIRELESS_STATE_ERROR);
-        func_020c80ec();
+        OS_Terminate();
     }
 }
 
 void ReceivePowerOffReply(WirelessMessage *message) {
     if (message->mResultCode == 0) {
         if (!DisableWireless()) {
-            func_020c80ec();
+            OS_Terminate();
         } else {
             SetWirelessState(WIRELESS_STATE_ENABLED);
         }
@@ -637,13 +637,13 @@ void ReceiveResetReply(WirelessMessage *message) {
         SetOwnAid(0);
         if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
             if (!EndWireless()) {
-                func_020c80ec();
+                OS_Terminate();
             } else {
                 SetWirelessState(WIRELESS_STATE_BUSY);
             }
         } else {
             if (!PowerOffWireless()) {
-                func_020c80ec();
+                OS_Terminate();
             } else {
                 SetWirelessState(WIRELESS_STATE_BUSY);
             }
@@ -651,7 +651,7 @@ void ReceiveResetReply(WirelessMessage *message) {
     } else {
         NopWirelessError(message->mResultCode);
         SetWirelessState(WIRELESS_STATE_ERROR);
-        func_020c80ec();
+        OS_Terminate();
     }
 }
 
@@ -662,13 +662,13 @@ void ReceiveEndReply(WirelessMessage *message) {
     } else {
         NopWirelessError(message->mResultCode);
         SetWirelessState(WIRELESS_STATE_ERROR);
-        func_020c80ec();
+        OS_Terminate();
     }
 }
 
 BOOL SendWirelessData(void *data, u32 size, u16 aidBits) {
     u16 port = GetDataPort();
-    s32 result = func_020d1da8(ReceiveSendDataReply, 0, data, size, aidBits, port, 2);
+    s32 result = SetMPDataToPortEx(ReceiveSendDataReply, 0, data, size, aidBits, port, 2);
     if (result != 2) {
         NopWirelessError(result);
         return FALSE;
@@ -689,14 +689,14 @@ BOOL DisableWireless() {
     s32 result = WM_Disable(ReceiveDisableReply);
     if (result != 2) {
         NopWirelessError(result);
-        func_020c80ec();
+        OS_Terminate();
         return FALSE;
     }
     return TRUE;
 }
 
 BOOL MeasureWirelessChannel(u32 channel) {
-    s32 result = func_020d20b0(ReceiveMeasureReply, 3, 17, channel, 30);
+    s32 result = MeasureChannel(ReceiveMeasureReply, 3, 17, channel, 30);
     if (result != 2) {
         NopWirelessError(result);
         return FALSE;
@@ -776,7 +776,7 @@ BOOL StartWirelessMp() {
     void *sendBuffer = GetSendBuffer();
     u16 recvSize = GetRecvBufferSize();
     void *recvBuffer = GetRecvBuffer();
-    s32 result = func_020d1f30(ReceiveMpReply, recvBuffer, recvSize, sendBuffer, sendSize, csOff, 0, 0, 0, 0, 0);
+    s32 result = StartMPEx(ReceiveMpReply, recvBuffer, recvSize, sendBuffer, sendSize, csOff, 0, 0, 0, 0, 0);
     if (result != 2) {
         NopWirelessError(result);
         return FALSE;
@@ -797,7 +797,7 @@ BOOL PowerOffWireless() {
     s32 result = func_020d1c64(ReceivePowerOffReply);
     if (result != 2) {
         NopWirelessError(result);
-        func_020c80ec();
+        OS_Terminate();
         return FALSE;
     }
     return TRUE;
@@ -807,7 +807,7 @@ BOOL ResetWireless() {
     s32 result = WM_Reset(ReceiveResetReply);
     if (result != 2) {
         NopWirelessError(result);
-        func_020c80ec();
+        OS_Terminate();
         return FALSE;
     }
     return TRUE;
@@ -817,7 +817,7 @@ BOOL EndWireless() {
     s32 result = WM_End(ReceiveEndReply);
     if (result != 2) {
         NopWirelessError(result);
-        func_020c80ec();
+        OS_Terminate();
         return FALSE;
     }
     return TRUE;
@@ -1041,7 +1041,7 @@ u32 CountFoundParents() {
     u8 role = GetWirelessRole();
     u32 count = 0;
     if (role != WIRELESS_ROLE_CHILD) {
-        func_020c80ec();
+        OS_Terminate();
     }
     if (role == WIRELESS_ROLE_CHILD) {
         ParentTable *table = GetParentTable();
@@ -1065,7 +1065,7 @@ u32 CountConnectedChildren() {
     u8 role = GetWirelessRole();
     u32 count = 0;
     if (role != WIRELESS_ROLE_PARENT) {
-        func_020c80ec();
+        OS_Terminate();
     }
     if (role == WIRELESS_ROLE_PARENT) {
         ChildTable *table = GetChildTable();
@@ -1085,7 +1085,7 @@ u32 CountReadyChildren() {
     u8 role = GetWirelessRole();
     u32 count = 0;
     if (role != WIRELESS_ROLE_PARENT) {
-        func_020c80ec();
+        OS_Terminate();
     }
     if (role == WIRELESS_ROLE_PARENT) {
         ChildTable *table = GetChildTable();
@@ -1141,7 +1141,7 @@ s32 func_ov015_02108ea4() {
     if (*(u32 *) (GetWirelessControl() + 32) != 0) {
         return 0;
     }
-    return func_020d140c();
+    return GetLinkLevel();
 }
 
 BOOL func_ov015_02108e80() {
@@ -1320,7 +1320,7 @@ void SetBeaconError(s32 errorCode) {
 
 BOOL StartBeaconSearch() {
     if (gBeaconDownload->mState == BEACON_STATE_CONNECTED) {
-        func_020c80ec();
+        OS_Terminate();
     }
     SetBeaconState(BEACON_STATE_SCANNING);
     gBeaconDownload->mScanBssidHalves[2] = 0xffff;
@@ -1342,7 +1342,7 @@ BOOL StartBeaconSearch() {
 
 BOOL StartBeaconScan() {
     if (gBeaconDownload->mState != BEACON_STATE_SCANNING) {
-        func_020c80ec();
+        OS_Terminate();
     }
     u16 allowed = WM_GetAllowedChannel();
     s32 i;
@@ -1486,7 +1486,7 @@ void ReceiveBeaconIndication(WirelessMessage *message) {
         if (gBeaconDownload->mEventCallback != NULL) {
             gBeaconDownload->mEventCallback(BEACON_EVENT_ERROR);
         }
-        func_020c80ec();
+        OS_Terminate();
     }
 }
 
@@ -1519,7 +1519,7 @@ void ReceiveBeaconInitReply(WirelessMessage *message) {
 
 BOOL EndBeaconRadio() {
     if (gBeaconDownload->mState != BEACON_STATE_IDLE) {
-        func_020c80ec();
+        OS_Terminate();
     }
     SetBeaconState(BEACON_STATE_BUSY);
     if (WM_End(ReceiveBeaconEndReply) != 2) {

@@ -13,11 +13,11 @@ void func_020be3c4(Unk020f5a6c *a, const u8 *b, NNSSndHeap *c, BOOL d) {
     a->mUnk_88 = 0;
     a->mUnk_80 = 0;
     a->mUnk_84 = 0;
-    if (func_020cbc00(&a->mUnk_78, b) == 0) {
+    if (ConvertPathToFileID(&a->mUnk_78, b) == 0) {
         return;
     }
-    func_020cbe2c((FSFile *) a->mUnk_34);
-    if (func_020cbb2c((FSFile *) a->mUnk_34, a->mUnk_78) == 0) {
+    InitFile((FSFile *) a->mUnk_34);
+    if (OpenFileFast((FSFile *) a->mUnk_34, a->mUnk_78) == 0) {
         return;
     }
     a->mUnk_30 = 1;
@@ -29,10 +29,10 @@ void func_020be3c4(Unk020f5a6c *a, const u8 *b, NNSSndHeap *c, BOOL d) {
 BOOL func_020be1a8(Unk020f5a6c *a, NNSSndHeap *b, BOOL c) {
     s32 n;
 
-    if (func_020cb8fc((FSFile *) a->mUnk_34, 0, 0) == 0) {
+    if (SeekFile((FSFile *) a->mUnk_34, 0, 0) == 0) {
         return 0;
     }
-    if (func_020cb968((FSFile *) a->mUnk_34, a, 0x30) != 0x30) {
+    if (ReadFile((FSFile *) a->mUnk_34, a, 0x30) != 0x30) {
         return 0;
     }
     if (b != 0) {
@@ -40,10 +40,10 @@ BOOL func_020be1a8(Unk020f5a6c *a, NNSSndHeap *b, BOOL c) {
         if (a->mUnk_88 == 0) {
             return 0;
         }
-        if (func_020cb8fc((FSFile *) a->mUnk_34, a->mUnk_00.mInfoOffset, 0) == 0) {
+        if (SeekFile((FSFile *) a->mUnk_34, a->mUnk_00.mInfoOffset, 0) == 0) {
             return 0;
         }
-        n = func_020cb968((FSFile *) a->mUnk_34, a->mUnk_88, a->mUnk_00.mInfoSize);
+        n = ReadFile((FSFile *) a->mUnk_34, a->mUnk_88, a->mUnk_00.mInfoSize);
         if (n != a->mUnk_00.mInfoSize) {
             return 0;
         }
@@ -51,10 +51,10 @@ BOOL func_020be1a8(Unk020f5a6c *a, NNSSndHeap *b, BOOL c) {
         if (a->mUnk_80 == 0) {
             return 0;
         }
-        if (func_020cb8fc((FSFile *) a->mUnk_34, a->mUnk_00.mFatOffset, 0) == 0) {
+        if (SeekFile((FSFile *) a->mUnk_34, a->mUnk_00.mFatOffset, 0) == 0) {
             return 0;
         }
-        n = func_020cb968((FSFile *) a->mUnk_34, a->mUnk_80, a->mUnk_00.mFatSize);
+        n = ReadFile((FSFile *) a->mUnk_34, a->mUnk_80, a->mUnk_00.mFatSize);
         if (n != a->mUnk_00.mFatSize) {
             return 0;
         }
@@ -63,10 +63,10 @@ BOOL func_020be1a8(Unk020f5a6c *a, NNSSndHeap *b, BOOL c) {
             if (a->mUnk_84 == 0) {
                 return 0;
             }
-            if (func_020cb8fc((FSFile *) a->mUnk_34, a->mUnk_00.mSymbolDataOffset, 0) == 0) {
+            if (SeekFile((FSFile *) a->mUnk_34, a->mUnk_00.mSymbolDataOffset, 0) == 0) {
                 return 0;
             }
-            n = func_020cb968((FSFile *) a->mUnk_34, a->mUnk_84, a->mUnk_00.mSymbolDataSize);
+            n = ReadFile((FSFile *) a->mUnk_34, a->mUnk_84, a->mUnk_00.mSymbolDataSize);
             if (n != a->mUnk_00.mSymbolDataSize) {
                 return 0;
             }

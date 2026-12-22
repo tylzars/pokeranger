@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s16 func_020c1b28(s32 a, s32 b);
+s16 FX_Atan2(s32 y, s32 x);
 
 #ifdef __cplusplus
 }

@@ -15,19 +15,19 @@
 
 void func_020c5d5c(void);
 
-void func_020c7040(void) {
+void InitOs(void) {
     OS_InitArena();
-    func_020c9fb8();
+    InitFifoLink();
     OS_InitLock();
     OS_InitArenaEx();
     func_020c5d5c();
-    func_020c7d04();
+    InitException();
     MI_Init();
     OS_InitVAlarm();
     OSi_InitVramExclusive();
-    func_020c65fc();
+    InitThread();
     OS_InitReset();
-    func_020d2a24();
+    InitCartridge();
     func_020cff10();
-    func_020cea5c();
+    InitPower();
 }

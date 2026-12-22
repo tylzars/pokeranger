@@ -258,7 +258,7 @@ void MapSpecialFgmPoint::func_0205e140() {
             } else if (d >= mUnk_0c[i].mUnk_0c) {
                 v = mUnk_0c[i].mUnk_11;
             } else {
-                s32 q = func_020c1734(d - mUnk_0c[i].mUnk_08, mUnk_0c[i].mUnk_0c - mUnk_0c[i].mUnk_08);
+                s32 q = DivideFixed(d - mUnk_0c[i].mUnk_08, mUnk_0c[i].mUnk_0c - mUnk_0c[i].mUnk_08);
                 v = ((mUnk_0c[i].mUnk_10 << 12) + q * (mUnk_0c[i].mUnk_11 - mUnk_0c[i].mUnk_10)) >> 12;
             }
         }
@@ -592,7 +592,7 @@ void MapSpecialDragonWind::func_v4() {
                 func_0205f6f8(p, 1, 0);
             }
             x = func_v13()->x;
-            t = func_020c1b28(func_v13()->z, x);
+            t = FX_Atan2(func_v13()->z, x);
             p->mUnk_014c.mUnk_0c = t;
             p->mUnk_014c.mUnk_10 = t >= 0 ? data_020df688[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2]
                                           : -data_020df688[(((-t << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -627,7 +627,7 @@ void MapSpecialDragonWind::func_v5() {
             } else if (m >= l) {
                 k = 30;
             } else {
-                k = func_020c1734(m * 30, l) >> 12;
+                k = DivideFixed(m * 30, l) >> 12;
             }
             mUnk_08->mUnk_4e0 = (k * mUnk_88) >> 12;
         }
@@ -653,7 +653,7 @@ Vec3 MapSpecialDragonWind::func_v10(Vec3 *a) {
             return w;
         }
         if (a->z < z1) {
-            s32 t = func_020c1734(a->z - z0, z1 - z0);
+            s32 t = DivideFixed(a->z - z0, z1 - z0);
             if (t < 0) {
                 t = 0;
             } else if (t > 0x1000) {
@@ -822,7 +822,7 @@ s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d) {
             if (m < x4) {
                 r = 0x1000;
             } else {
-                r = 0x1000 - func_020c1734(m - x4, x0 - x4);
+                r = 0x1000 - DivideFixed(m - x4, x0 - x4);
                 if (r > 0x1000) {
                     r = 0x1000;
                 } else if (r < 0) {
@@ -830,7 +830,7 @@ s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d) {
                 }
             }
             if (m > 0) {
-                s32 q = func_020c1734(m, x0);
+                s32 q = DivideFixed(m, x0);
                 if (q > 0x1000) {
                     q = 0x1000;
                 }
@@ -1443,7 +1443,7 @@ void MapSpecialSeaTide::func_v5() {
         } else if (m > 0x40000) {
             r = 0;
         } else {
-            r = 0x1000 - func_020c1734(m - 0x8000, 0x38000);
+            r = 0x1000 - DivideFixed(m - 0x8000, 0x38000);
             r = (s32) (((s64) r * 0x1000 + 0x800) >> 12);
             if (r > 0x1000) {
                 r = 0x1000;

@@ -3,7 +3,7 @@
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void func_020c87c4(u32 data, void *destp, u32 size);
-static void (*data_020f11e8)(DGTHash2Context *ctx, const void *block, u32 size) = DGTi_hash2_arm4_small;
+static void (*gHash2BlockFunc)(DGTHash2Context *ctx, const void *block, u32 size) = DGTi_hash2_arm4_small;
 
 void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     u8 *buf;
@@ -28,7 +28,7 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
             MI_CpuCopy8(input, buf + ctx->mBufferLen, n);
             length -= n;
             input += n;
-            data_020f11e8(ctx, buf, 0x40);
+            gHash2BlockFunc(ctx, buf, 0x40);
             ctx->mBufferLen = 0;
         } else {
             MI_CpuCopy8(input, buf + ctx->mBufferLen, length);
@@ -40,13 +40,13 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
         n = length & ~0x3f;
         length -= n;
         if (((u32) input & 3) == 0) {
-            data_020f11e8(ctx, input, n);
+            gHash2BlockFunc(ctx, input, n);
             input += n;
         } else {
             do {
                 MI_CpuCopy8(input, buf, 0x40);
                 input += 0x40;
-                data_020f11e8(ctx, buf, 0x40);
+                gHash2BlockFunc(ctx, buf, 0x40);
                 n -= 0x40;
             } while ((s32) n > 0);
         }
@@ -57,7 +57,7 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     }
 }
 
-void func_020cca04(DGTHash2Context *ctx, u8 *digest, ...) {
+void Hash2GetDigest(DGTHash2Context *ctx, u8 *digest, ...) {
     u32 *w;
     u8 *buf;
     u32 len;
@@ -83,7 +83,7 @@ void func_020cca04(DGTHash2Context *ctx, u8 *digest, ...) {
         for (; i < 16; i++) {
             w[i] = 0;
         }
-        data_020f11e8(ctx, w, 0x40);
+        gHash2BlockFunc(ctx, w, 0x40);
         i = 0;
     }
     for (; i < 14; i++) {
@@ -99,7 +99,7 @@ void func_020cca04(DGTHash2Context *ctx, u8 *digest, ...) {
     buf[0x3a] = v >> 8;
     buf[0x39] = v >> 16;
     buf[0x38] = v >> 24;
-    data_020f11e8(ctx, w, 0x40);
+    gHash2BlockFunc(ctx, w, 0x40);
     v = ctx->mWords[0];
     digest[0] = v >> 24;
     digest[1] = v >> 16;

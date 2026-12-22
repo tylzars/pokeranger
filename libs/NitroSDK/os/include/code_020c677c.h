@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-void func_020c677c(OSThread *a);
-void func_020c67c4(OSThread *a);
-s32 func_020c682c(void);
+void RemoveThreadFromList(OSThread *a);
+void InsertThreadToList(OSThread *a);
+s32 FindFreeThreadId(void);
 
 #ifdef __cplusplus
 }

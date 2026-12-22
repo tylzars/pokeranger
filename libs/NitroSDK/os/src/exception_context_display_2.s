@@ -1,5 +1,5 @@
     .text
-    .extern data_020f6c0c
+    .extern gUserExceptionHandler
     .extern OSi_UserExceptionHandlerArg
     .extern OS_EnableProtectionUnit
     .extern OS_DisableProtectionUnit
@@ -61,7 +61,7 @@ OSi_SetExContext_context:
     .word OSi_ExContext
     .size OSi_SetExContext, . - OSi_SetExContext
 
-// Calls the user exception callback (data_020f6c0c) with the context OSi_ExContext and the argument
+// Calls the user exception callback (gUserExceptionHandler) with the context OSi_ExContext and the argument
 //   OSi_UserExceptionHandlerArg, in system mode with IRQ off on the current stack, with the protection unit turned on around the
 //   call; returns at once when no callback is set.
     .global OSi_DisplayExContext
@@ -97,7 +97,7 @@ OSi_DisplayExContext:
     bx lr
 OSi_DisplayExContext_callback:
     // the user exception callback (0: none)
-    .word data_020f6c0c
+    .word gUserExceptionHandler
 OSi_DisplayExContext_system_mode_irq_off:
     // cpsr: system mode (0x1f), IRQ disabled (0x80)
     .word 0x0000009f

@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void func_020cb358(FSArchive *arc);
-u32 func_020cb380(FSFile *file, u32 command);
+void InitArchive(FSArchive *arc);
+u32 SendArchiveCommand(FSFile *file, u32 command);
 
 #ifdef __cplusplus
 }

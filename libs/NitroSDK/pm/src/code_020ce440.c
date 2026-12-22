@@ -1,11 +1,11 @@
 #include "code_020ce440.h"
 #include "code_020ce790.h"
 
-u32 func_020ce440(u32 *a) {
+u32 GetAmplifier(u32 *a) {
     u16 b;
     u32 c;
 
-    c = func_020ce790(2, &b);
+    c = ReadRegister(2, &b);
     if (c != 0) {
         return c;
     }

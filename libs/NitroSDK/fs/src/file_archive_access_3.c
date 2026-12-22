@@ -21,13 +21,13 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
         savedInterrupts = OS_DisableInterrupts();
         file->mStat |= FILE_STATUS_BIT_STARTED;
         if (((file->mStat & FILE_STATUS_BIT_SYNC) ? 1 : 0) != 0) {
-            func_020c63a4((u16 *) &file->mQueue);
+            WakeupThread((u16 *) &file->mQueue);
             OS_RestoreInterrupts(savedInterrupts);
             return;
         }
         file->mStat |= FILE_STATUS_BIT_ASYNC;
         OS_RestoreInterrupts(savedInterrupts);
-        if (func_020ca33c(file, file->mCommand) == ARCHIVE_COMMAND_RESULT_RUNNING_IN_BACKGROUND) {
+        if (TranslateCommand(file, file->mCommand) == ARCHIVE_COMMAND_RESULT_RUNNING_IN_BACKGROUND) {
             return;
         }
         file = func_020cb628(archive);
@@ -39,7 +39,7 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
 u32 FSi_ExecuteSyncCommand(FSFile *file) {
     FSFile *next;
 
-    FSi_ReleaseCommand(file, func_020ca33c(file, file->mCommand));
+    FSi_ReleaseCommand(file, TranslateCommand(file, file->mCommand));
     next = func_020cb628(file->mArc);
     if (next != 0) {
         FSi_ExecuteAsyncCommand(next);

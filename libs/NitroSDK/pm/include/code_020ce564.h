@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 func_020ce564(u32 a, u32 b);
+u32 SetBackLight(u32 a, u32 b);
 
 #ifdef __cplusplus
 }

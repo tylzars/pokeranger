@@ -2,22 +2,22 @@
 #include "clock_chip_access.h"
 #include "code_020ca19c.h"
 
-void func_020c9fb8(void);
-static u16 data_020f89fc;
+void InitFifoLink(void);
+static u16 gRtcInitialized;
 
 RTCWork rtcWork;
 
 void RTC_Init(void) {
-    if (data_020f89fc != 0) {
+    if (gRtcInitialized != 0) {
         return;
     }
-    data_020f89fc = 1;
+    gRtcInitialized = 1;
     rtcWork.mLock = 0;
     rtcWork.mCallback = 0;
     rtcWork.mInterrupt = 0;
     rtcWork.mBuffer[0] = 0;
     rtcWork.mBuffer[1] = 0;
-    func_020c9fb8();
+    InitFifoLink();
     while (PXI_IsCallbackReady(5, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(5, (void (*)(u32 a, u32 b)) RtcCommonCallback);

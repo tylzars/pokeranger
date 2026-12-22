@@ -262,7 +262,7 @@ Unk0201b174 *func_0201b944(Unk0201b174 *missionData) {
     missionData->mUnk_15c = 0;
     missionData->mUnk_160 = 0;
     data_020f18b4 = (Unk020f18b4 *) missionData;
-    func_020cbe2c(&f);
+    InitFile(&f);
     if (func_020b45b8(&f, "scenario/scenario_csv.dat") != 0) {
         missionData->mScenarioFile = (u8 *) func_020b20e8(func_0201b944_inline2(&f, 1));
         func_020b44a0(&f, missionData->mScenarioFile, 0);

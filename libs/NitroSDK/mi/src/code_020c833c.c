@@ -6,7 +6,7 @@ void StartDmaTransferAndChannel0DummyWithoutIrqDisable(u32 channelIndex, u32 sou
 void StartDmaTransferAndChannel0Dummy(u32 channelIndex, u32 source, u32 destination, u32 control);
 void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg);
 void StartDmaTransfer(u32 channelIndex, u8 *source, u32 destination, u32 control);
-void func_020c80ec(void);
+void OS_Terminate(void);
 
 // Copies size bytes from srcp to destp, a halfword at a time.
 void MIi_CpuCopy16(const void *srcp, void *destp, s32 size) {
@@ -163,7 +163,7 @@ void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType) {
         }
         if (timing == 0x18000000 || timing == 0x20000000 || timing == 0x28000000 || timing == 0x30000000 ||
             timing == 0x38000000 || timing == 0x8000000 || timing == 0x10000000) {
-            func_020c80ec();
+            OS_Terminate();
         }
     }
 }
@@ -186,7 +186,7 @@ void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir) {
     }
     if (srcTop == 0x4000000 || srcTop >= 0x8000000 || (end & 0xff000000) == 0x4000000 ||
         (end & 0xff000000) >= 0x8000000) {
-        func_020c80ec();
+        OS_Terminate();
     }
 }
 

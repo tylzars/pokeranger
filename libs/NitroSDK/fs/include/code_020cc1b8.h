@@ -4,15 +4,15 @@
 #include "file_archive_access_2.h"
 #include "code_020c6950.h"
 
-typedef struct Unk020cc1b8 {
-    /* 00 */ struct Unk020cc1b8 *mUnk_00;
-    /* 04 */ void (*mUnk_04)(u32);
-    /* 08 */ u32 mUnk_08;
-} Unk020cc1b8;
+typedef struct DestructorEntry {
+    /* 00 */ struct DestructorEntry *mNext;
+    /* 04 */ void (*mDestructor)(u32);
+    /* 08 */ u32 mObject;
+} DestructorEntry;
 
-typedef struct Unk020cc1b8B {
-    /* 00 */ u8 mUnk_00[0x14];
-} Unk020cc1b8B;
+typedef struct OverlayDigest {
+    /* 00 */ u8 mHash[0x14];
+} OverlayDigest;
 
 // The info of one overlay: its id, RAM address and sizes, static initializers, file id, compressed size with its flags,
 // the table selector and the file offset and length.
@@ -50,7 +50,7 @@ u32 FS_LoadOverlay(u32 selector, u32 index);
 u32 FS_UnloadOverlayImage(FSOverlayInfo *info);
 void FS_EndOverlay(FSOverlayInfo *info);
 void FS_StartOverlay(FSOverlayInfo *info);
-u32 FSi_CompareDigest(const Unk020cc1b8B *expected, const u8 *data, u32 size);
+u32 FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size);
 
 #ifdef __cplusplus
 }

@@ -7,24 +7,24 @@
 extern "C" {
 #endif
 
-u16 func_020c22f0(void);
-u16 func_020c2300(void);
-u32 func_020c2310(void);
-u32 func_020c2338(void);
-u32 func_020c2360(void);
-u32 func_020c2374(void);
-u32 func_020c2388(void);
+u16 GetSubObjExtPlttBank(void);
+u16 GetObjExtPlttBank(void);
+u32 DisableBankForSubOBJExtPltt(void);
+u32 DisableBankForSubBGExtPltt(void);
+u32 DisableBankForSubOBJ(void);
+u32 DisableBankForSubBG(void);
+u32 DisableBankForLCDC(void);
 u32 func_020c239c(void);
-u32 func_020c23b0(void);
-u32 func_020c23c4(void);
-u32 func_020c23d8(void);
-u32 func_020c23ec(void);
-u32 func_020c2410(void);
-u32 func_020c2434(void);
-u32 func_020c2448(void);
+u32 DisableBankForClearImage(void);
+u32 DisableBankForTexPltt(void);
+u32 DisableBankForTex(void);
+u32 DisableBankForOBJExtPltt(void);
+u32 DisableBankForBGExtPltt(void);
+u32 DisableBankForOBJ(void);
+u32 DisableBankForBG(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-extern Unk020c2678 gVramBankMasks;
+extern VramBankMasks gVramBankMasks;

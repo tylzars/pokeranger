@@ -1,18 +1,18 @@
 #include "code_020d1da8.h"
 #include "code_020d14e0.h"
 
-s32 func_020d0e58(u32 id, u16 paramNum, ...);
-WMArm9Buf *func_020d0e48(void);
+s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
+WMArm9Buf *GetSystemWork(void);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 
-s32 func_020d20b0(WirelessMessageCallback a, u16 b, u16 c, u16 d, u16 e) {
+s32 MeasureChannel(WirelessMessageCallback a, u16 b, u16 c, u16 d, u16 e) {
     WMArm9Buf *work;
     u16 *p;
     s32 r;
 
-    work = func_020d0e48();
+    work = GetSystemWork();
     r = WMi_CheckStateEx(1, 2);
     if (r != 0) {
         return r;
@@ -24,18 +24,18 @@ s32 func_020d20b0(WirelessMessageCallback a, u16 b, u16 c, u16 d, u16 e) {
     p[2] = c;
     p[3] = d;
     p[4] = e;
-    r = func_020d0e58(30, 0);
+    r = SendWirelessCommand(30, 0);
     if (r == 0) {
         return 2;
     }
     return r;
 }
 
-s32 func_020d1f30(WirelessMessageCallback a, void *b, s32 c, void *d, u16 e, u16 f, u16 g, u32 h, u32 i, u32 j, u32 k) {
+s32 StartMPEx(WirelessMessageCallback a, void *b, s32 c, void *d, u16 e, u16 f, u16 g, u32 h, u32 i, u32 j, u32 k) {
     WMArm9Buf *work;
     s32 r;
 
-    work = func_020d0e48();
+    work = GetSystemWork();
     r = WMi_CheckStateEx(2, 7, 8);
     if (r != 0) {
         return r;
@@ -64,14 +64,14 @@ s32 func_020d1f30(WirelessMessageCallback a, void *b, s32 c, void *d, u16 e, u16
         return 6;
     }
     WMi_SetCallbackTable(14, (void (*)(void *)) a);
-    r = func_020d0e58(14, 10, b, (u32) c >> 1, d, (u16) e, f, g, h, i, j, k);
+    r = SendWirelessCommand(14, 10, b, (u32) c >> 1, d, (u16) e, f, g, h, i, j, k);
     if (r == 0) {
         return 2;
     }
     return r;
 }
 
-s32 func_020d1da8(WirelessMessageCallback a, void *b, void *c, u16 d, u16 e, u16 f, u16 g) {
+s32 SetMPDataToPortEx(WirelessMessageCallback a, void *b, void *c, u16 d, u16 e, u16 f, u16 g) {
     WMArm9Buf *work;
     s32 r;
     s32 v7;
@@ -80,7 +80,7 @@ s32 func_020d1da8(WirelessMessageCallback a, void *b, void *c, u16 d, u16 e, u16
     WMStatus *s;
 
     v5 = 1;
-    work = func_020d0e48();
+    work = GetSystemWork();
     s = work->mStatusArea;
     r = WMi_CheckStateEx(2, 9, 10);
     if (r != 0) {
@@ -112,7 +112,7 @@ s32 func_020d1da8(WirelessMessageCallback a, void *b, void *c, u16 d, u16 e, u16
         return 6;
     }
     DC_StoreRange(c, d);
-    r = func_020d0e58(15, 7, c, d, e, f, g, a, b);
+    r = SendWirelessCommand(15, 7, c, d, e, f, g, a, b);
     if (r == 0) {
         return 2;
     }

@@ -3,28 +3,28 @@
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-void func_020c6418(u16 *queue);
+void SleepThread(u16 *queue);
 
-void func_020cf658(u32 a) {
-    data_020f8a24 = a;
+void EnableCard(u32 a) {
+    gCardEnabled = a;
 }
 
-u32 func_020cf5fc(void) {
+u32 WaitCardAsync(void) {
     CARDiCommon *const b = &gAccessState;
     u32 a;
 
     a = OS_DisableInterrupts();
     while ((b->mFlag & 4) != 0) {
-        func_020c6418(&b->mBusyQ);
+        SleepThread(&b->mBusyQ);
     }
     OS_RestoreInterrupts(a);
-    return b->mCmd->mUnk_00 == 0 ? 1 : 0;
+    return b->mCmd->mResult == 0 ? 1 : 0;
 }
 
-u32 func_020cf5e0(void) {
+u32 IsCardInitialized(void) {
     return gAccessState.mFlag != 0 ? 1 : 0;
 }
 
-u32 func_020cf5cc(void) {
-    return gAccessState.mCmd->mUnk_00;
+u32 CARD_GetResultCode(void) {
+    return gAccessState.mCmd->mResult;
 }

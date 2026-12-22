@@ -22,6 +22,6 @@ void FSi_ReleaseCommand(FSFile *file, s32 result) {
     file->mLink.mNext = file->mLink.mPrev;
     file->mStat &= ~FILE_STATUS_BIT_COMMAND_MASK;
     file->mError = result;
-    func_020c63a4((u16 *) &file->mQueue);
+    WakeupThread((u16 *) &file->mQueue);
     OS_RestoreInterrupts(enabled);
 }

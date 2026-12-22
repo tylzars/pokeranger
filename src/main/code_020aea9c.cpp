@@ -117,7 +117,7 @@ s32 ComLinear::func_v0(u32 b, Vec3 *c) {
         mUnk_0c = c->x;
         mUnk_10 = c->y;
     } else {
-        d = func_020c1734(b << 12, mUnk_04 << 12);
+        d = DivideFixed(b << 12, mUnk_04 << 12);
         c->x = func_020af1f8(mUnk_0c, mUnk_14, d);
         c->y = func_020af1f8(mUnk_10, mUnk_18, d);
     }
@@ -142,7 +142,7 @@ s32 ComArc::func_v0(u32 b, Vec3 *c) {
         mUnk_18 = FROM_FIXED12(FX_Sqrt(MUL_FIXED12_ROUNDED(d, d) + MUL_FIXED12_ROUNDED(e, e)));
         mUnk_1c = FX_Atan2Idx(e, d) >> 4;
     } else {
-        f = func_020c1734(b << 12, mUnk_04 << 12);
+        f = DivideFixed(b << 12, mUnk_04 << 12);
         g = mUnk_1c + MUL_FIXED12_ROUNDED(mUnk_20, f);
         h = ((g << 4) & 0xffff) >> 4;
         i = data_020df688[h * 2 + 1];

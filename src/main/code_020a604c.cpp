@@ -604,7 +604,7 @@ void func_020a60cc(void *owner, s32 fadeFrames) {
 
 Unk020f4fb4 *func_020a6084(Unk020f4fb4 *stream) {
     FSFile file;
-    func_020cbe2c(&file);
+    InitFile(&file);
     data_020f4fb4 = stream;
     stream->mUnk_0c = -1;
     stream->mUnk_10 = 0;

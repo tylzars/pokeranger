@@ -99,8 +99,8 @@ Unk020fb59cC *Unk020fb59cC::func_ov001_020fea0c(s32 b, const void *c, s32 d, s32
     GX_EndLoadTex();
     if (f != 0) {
         GX_BeginLoadTexPltt();
-        func_020c5548(f, data_ov001_020ff620->mUnk_04, g);
-        func_020c54f0();
+        LoadTexPltt(f, data_ov001_020ff620->mUnk_04, g);
+        EndLoadTexPltt();
         data_ov001_020ff620->mUnk_04 += g;
     }
     data_ov001_020ff620->mUnk_00 += n;
@@ -135,8 +135,8 @@ Unk020fb59cC *Unk020fb59cC::func_ov001_020fe8b8(s32 b, const char *c, s32 d, s32
         func_020b44a0(&f2, q, 0);
         DC_FlushRange(q, func_020b4554(&f2));
         GX_BeginLoadTexPltt();
-        func_020c5548(q, data_ov001_020ff620->mUnk_04, g);
-        func_020c54f0();
+        LoadTexPltt(q, data_ov001_020ff620->mUnk_04, g);
+        EndLoadTexPltt();
         data_ov001_020ff620->mUnk_04 += g;
         func_020b20b0(q);
         if (func_ov001_020fe8b8_inline(&f2) != 0) {
@@ -328,7 +328,7 @@ void Unk020fb6ccB::func_ov001_020fe120(s32 b) {
     z = FX_Sqrt(FX_Sqrt(FX_Sqrt(FX_Sqrt(w))));
     w = _ll_mul(FX_Sqrt(FX_Sqrt(w)), z) + 0x800 >> 12;
     if (w > 0) {
-        w = func_020c1718(w);
+        w = InvertFixed(w);
     }
     func_ov001_020fd744_inline(&mUnk_08, 0x200f0000);
     w = func_ov001_020fd6c8_inline(data_ov001_020fef0c, w);
@@ -361,7 +361,7 @@ void Unk020fb6ccB::func_ov001_020fe050(s32 b, s32 c, s32 d, s32 e, s32 f) {
             v1 = 0x7def;
             break;
     }
-    s32 r = func_020c1718(e * 4 + 0x1000);
+    s32 r = InvertFixed(e * 4 + 0x1000);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_COLOR = v1;
     mUnk_1c.func_ov001_020fe6b8(c + 0x80000, d + 0x60000, -1, (_ll_mul(r, f) + 0x800) >> 12);
@@ -474,7 +474,7 @@ void Land2::func_ov001_020fd84c(s32 b, s16 c, s16 d) {
             func_ov001_020fd744_inline(&mUnk_b8, 0x200f0000);
             break;
     }
-    r = func_020c1718(d * 8 + 0x1000);
+    r = InvertFixed(d * 8 + 0x1000);
     reg_G3_POLYGON_ATTR = 0x011f00c0;
     reg_G3_BEGIN_VTXS = 1;
     mUnk_90.func_ov001_020fe6b8(((_ll_mul((c << 8) / 2, r) + 0x800) >> 12) + 0x80000, r * 150 + 0x32000, -r / 1000 - 1,
@@ -599,7 +599,7 @@ void Sea2::func_v0(u32 b) {
 
 void Sea2::func_ov001_020fd128(s32 b, s32 c, s32 d, s32 e) {
     s32 f;
-    f = (s32) ((_ll_mul(func_020c1718(d * 8 + 0x1000), e) + 0x800) >> 12);
+    f = (s32) ((_ll_mul(InvertFixed(d * 8 + 0x1000), e) + 0x800) >> 12);
     reg_G3_TEXIMAGE_PARAM =
         func_ov001_020fd744_inline2((Unk020fd744) mUnk_a4.mUnk_00, GetHighestBit(mUnk_a4.mUnk_04 - 1) - 2,
                                     GetHighestBit(mUnk_a4.mUnk_08 - 1) - 2, mUnk_a4.mUnk_0c, 0x200f0000);
@@ -660,7 +660,7 @@ void func_ov001_020fce5c(s32 a, s32 b, s32 c, s32 d, u32 e, s32 *f, s32 *g, s32 
     s32 s = e;
     s32 t;
     s32 r;
-    t = func_020c1734((e & 0xfff) - 0x200, 0xc00);
+    t = DivideFixed((e & 0xfff) - 0x200, 0xc00);
     e = (e & 0xfffff000) |
         func_ov001_020fce5c_inline2(func_ov001_020fce5c_inline(data_ov001_020fef10, t), data_ov001_020fef08);
     *f = a + (s32) ((_ll_mul(c - a, s) + 0x800) >> 12);

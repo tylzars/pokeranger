@@ -309,7 +309,7 @@ ModeDistselect::ModeDistselect()
     x.z = w.z;
     func_020b144c(&mUnk_003c.mUnk_10, &x);
     func_020b5124(&u);
-    func_020cbe2c(&f);
+    InitFile(&f);
     func_020b45b8(&f, "mainmenu/charmake_back.dat");
     mUnk_3aa0 = func_020b20e8(func_ov007_020fab94_inline2(&f, 1));
     func_020b44a0(&f, mUnk_3aa0, 0);

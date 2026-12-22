@@ -275,7 +275,7 @@ public:
         data_020f473c = NULL;
     }
     virtual s32 func_v0() {
-        return func_020c2300() != 0;
+        return GetObjExtPlttBank() != 0;
     }
 };
 
@@ -288,7 +288,7 @@ public:
         data_020f4740 = NULL;
     }
     virtual s32 func_v0() {
-        return func_020c22f0() != 0;
+        return GetSubObjExtPlttBank() != 0;
     }
 };
 

@@ -1,9 +1,9 @@
 #include "file_archive_access_7.h"
 #include "code_020c6418.h"
 
-u32 func_020cbb2c(FSFile *file, FSFileID fileID);
-u32 func_020cbc00(FSFileID *fileID, const u8 *path);
-u32 func_020cb380(FSFile *file, u32 command);
+u32 OpenFileFast(FSFile *file, FSFileID fileID);
+u32 ConvertPathToFileID(FSFileID *fileID, const u8 *path);
+u32 SendArchiveCommand(FSFile *file, u32 command);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 u32 FSi_ExecuteSyncCommand(FSFile *file);
@@ -11,8 +11,8 @@ u32 FSi_ExecuteSyncCommand(FSFile *file);
 u32 FS_OpenFile(FSFile *file, const u8 *path) {
     FSFileID fileID;
 
-    if (func_020cbc00(&fileID, path) != 0) {
-        if (func_020cbb2c(file, fileID) != 0) {
+    if (ConvertPathToFileID(&fileID, path) != 0) {
+        if (OpenFileFast(file, fileID) != 0) {
             return 1;
         }
     }
@@ -20,7 +20,7 @@ u32 FS_OpenFile(FSFile *file, const u8 *path) {
 }
 
 u32 FS_CloseFile(FSFile *file) {
-    if (func_020cb380(file, 8) == 0) {
+    if (SendArchiveCommand(file, 8) == 0) {
         return 0;
     }
     file->mArc = 0;
@@ -42,11 +42,11 @@ u32 FS_WaitAsync(FSFile *file) {
         if (needsRun) {
             file->mStat |= FILE_STATUS_BIT_SYNC;
             do {
-                func_020c6418((u16 *) &file->mQueue);
+                SleepThread((u16 *) &file->mQueue);
             } while ((file->mStat & FILE_STATUS_BIT_STARTED) == 0);
         } else {
             do {
-                func_020c6418((u16 *) &file->mQueue);
+                SleepThread((u16 *) &file->mQueue);
             } while (((file->mStat & FILE_STATUS_BIT_BUSY) ? 1 : 0) != 0);
         }
     }

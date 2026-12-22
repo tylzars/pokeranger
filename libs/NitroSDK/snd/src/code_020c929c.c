@@ -5,7 +5,7 @@
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
-s32 func_020c92dc(void) {
+s32 CountFreeCommand(void) {
     u32 s = OS_DisableInterrupts();
     s32 n = 0;
     SNDCommand *p;
@@ -17,7 +17,7 @@ s32 func_020c92dc(void) {
     return n;
 }
 
-s32 func_020c929c(void) {
+s32 CountReservedCommand(void) {
     u32 s = OS_DisableInterrupts();
     s32 n = 0;
     SNDCommand *p;

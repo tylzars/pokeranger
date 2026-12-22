@@ -219,7 +219,7 @@ void ControlTurnChar::func_v2(Unk02003260A *a) {
         func_020b141c(&w, &v);
         if (func_020b1228(&w) == 0) {
             func_020b132c(&w);
-            mUnk_10 = func_020c1b28(-w.x, -w.z);
+            mUnk_10 = FX_Atan2(-w.x, -w.z);
             ControlTurn::func_v2(a);
             if (mUnk_28 != 0 && mUnk_1d != 0) {
                 func_02007830(&mUnk_20, 0);
@@ -337,7 +337,7 @@ void ControlRun::func_v2(Unk02003260A *a) {
     mUnk_08 = (s32) ((((s64) mUnk_08 << 12) + 0x800) >> 12);
     mUnk_0c = (s32) ((((s64) mUnk_0c << 12) + 0x800) >> 12);
     if (mUnk_5c != 0 && a->mUnk_3d0 != 0) {
-        s32 t = (s32) (((s64) func_020c1734(mUnk_5c, a->mUnk_3d0) * 0xd56 + 0x800) >> 12) + 0x2aa;
+        s32 t = (s32) (((s64) DivideFixed(mUnk_5c, a->mUnk_3d0) * 0xd56 + 0x800) >> 12) + 0x2aa;
         s32 q = (t << 12) / 0x1000;
         mUnk_08 = (s32) (((s64) mUnk_08 * q + 0x800) >> 12);
         mUnk_0c = (s32) (((s64) mUnk_0c * q + 0x800) >> 12);
@@ -394,7 +394,7 @@ void ControlRunPoints::func_v2(Unk02003260A *a) {
     mUnk_08 = (s32) (((s64) mUnk_08 * 0x955 + 0x800) >> 12);
     mUnk_0c = (s32) (((s64) mUnk_0c * 0x955 + 0x800) >> 12);
     if (mUnk_5c != 0 && a->mUnk_3d0 != 0) {
-        t = func_020c1734(mUnk_5c, a->mUnk_3d0);
+        t = DivideFixed(mUnk_5c, a->mUnk_3d0);
         mUnk_08 = (s32) (((s64) mUnk_08 * t + 0x800) >> 12);
         mUnk_0c = (s32) (((s64) mUnk_0c * t + 0x800) >> 12);
     }

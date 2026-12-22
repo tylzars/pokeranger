@@ -19,7 +19,7 @@ static u32 sTex;
 
 static const u16 gTexturePaletteBaseTable[8] = {0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880};
 
-const Unk020c5678 gTextureBlockTable[16] = {
+const TextureBlockLayout gTextureBlockTable[16] = {
     {0, 0, 0},      {0x6800, 0, 0},         {0x6820, 0, 0},         {0x6800, 0, 0},
     {0x6840, 0, 0}, {0x6800, 0x6840, 0x20}, {0x6820, 0, 0},         {0x6800, 0, 0},
     {0x6860, 0, 0}, {0x6800, 0x6860, 0x20}, {0x6820, 0x6860, 0x20}, {0x6800, 0x6860, 0x40},
@@ -32,9 +32,9 @@ void GX_BeginLoadTex(void) {
     s32 r = GX_ResetBankForTex();
 
     gTextureLoadBankMask = r;
-    sTexLCDCBlk1 = gTextureBlockTable[r].mUnk_00 << 12;
-    sTex = gTextureBlockTable[r].mUnk_02 << 12;
-    sTexLCDCBlk2 = gTextureBlockTable[r].mUnk_04 << 12;
+    sTexLCDCBlk1 = gTextureBlockTable[r].mFirstBlock << 12;
+    sTex = gTextureBlockTable[r].mSecondBlock << 12;
+    sTexLCDCBlk2 = gTextureBlockTable[r].mFirstSize << 12;
 }
 
 void GX_LoadTex(const void *src, u32 offset, u32 size) {
@@ -87,7 +87,7 @@ void GX_EndLoadTex(void) {
 
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
-void func_020c5604(s32 a, const void *b, u32 c, u32 d) {
+void LoadTexPlttToBank(s32 a, const void *b, u32 c, u32 d) {
     u32 e = gTexturePaletteBaseTable[a >> 4] << 12;
 
     if (GXi_DmaId != -1) {
@@ -106,7 +106,7 @@ void GX_BeginLoadTexPltt(void) {
 
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
-void func_020c5548(const void *src, u32 offset, u32 size) {
+void LoadTexPltt(const void *src, u32 offset, u32 size) {
     u32 d = sTexPltt + offset;
 
     if (GXi_DmaId != -1) {
@@ -116,7 +116,7 @@ void func_020c5548(const void *src, u32 offset, u32 size) {
     MIi_CpuCopy32(src, (void *) d, size);
 }
 
-void func_020c54f0(void) {
+void EndLoadTexPltt(void) {
     if (GXi_DmaId != -1) {
         MI_WaitDma(GXi_DmaId);
     }
@@ -166,7 +166,7 @@ void GX_LoadClearImageDepth(const void *src, u32 size) {
     }
 }
 
-void func_020c52ec(void) {
+void EndLoadClearImage(void) {
     if (GXi_DmaId != -1) {
         MI_WaitDma(GXi_DmaId);
     }

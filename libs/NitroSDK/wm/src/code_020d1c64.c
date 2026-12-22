@@ -11,7 +11,7 @@ s32 func_020d1cac(WirelessMessageCallback a) {
         return b;
     }
     WMi_SetCallbackTable(5, (void (*)(void *)) a);
-    b = func_020d0e58(5, 0);
+    b = SendWirelessCommand(5, 0);
     if (b == 0) {
         return 2;
     }
@@ -25,7 +25,7 @@ s32 func_020d1c64(WirelessMessageCallback a) {
         return b;
     }
     WMi_SetCallbackTable(6, (void (*)(void *)) a);
-    b = func_020d0e58(6, 0);
+    b = SendWirelessCommand(6, 0);
     if (b == 0) {
         return 2;
     }

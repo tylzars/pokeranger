@@ -151,7 +151,7 @@ MapData::MapData(s32 mapId) {
         *(s32 *) ((u8 *) this + i * 24 + 0x31c) = 0;
         *(s32 *) ((u8 *) this + i * 24 + 0x320) = 0;
     }
-    func_020cbe2c(&mapFile);
+    InitFile(&mapFile);
     func_020b45b8(&mapFile, mapRecord->mUnk_00);
     mUnk_0310 = func_020b20e8((func_020b4554(&mapFile) + 4) >> 2 << 2);
     func_020b44a0(&mapFile, mUnk_0310, 0);

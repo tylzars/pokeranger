@@ -3,7 +3,7 @@
 #include "code_020ca19c.h"
 #include "code_020cf694.h"
 
-void func_020c6418(u16 *queue);
+void SleepThread(u16 *queue);
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void OS_SpinWait(u32 a);
@@ -38,7 +38,7 @@ void func_020d0778(void) {
         c = OS_DisableInterrupts();
         while ((a->mFlag & 8) == 0) {
             a->mCurTh = &a->mThread;
-            func_020c6418(0);
+            SleepThread(0);
         }
         OS_RestoreInterrupts(c);
         a->mTaskFunc(a);
@@ -73,11 +73,11 @@ u32 func_020d0624(CARDiCommon *a, u32 b, s32 c) {
         }
         d = OS_DisableInterrupts();
         while (a->mFlag & 0x20) {
-            func_020c6418(0);
+            SleepThread(0);
         }
         OS_RestoreInterrupts(d);
         DC_InvalidateRange(a->mCmd, 0x40);
-        e = a->mCmd->mUnk_00;
+        e = a->mCmd->mResult;
         if (e != 4) {
             break;
         }

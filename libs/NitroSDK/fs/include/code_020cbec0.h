@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 func_020cbec0(u32 a);
+u32 SetDefaultFsDma(u32 a);
 
 #ifdef __cplusplus
 }

@@ -2,21 +2,21 @@
 
 #include "types.h"
 
-typedef struct Unk020c2678 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+typedef struct VramBankMasks {
+    /* 00 */ u16 mLcdc;
+    /* 02 */ u16 mBg;
+    /* 04 */ u16 mObj;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-} Unk020c2678;
+    /* 08 */ u16 mTex;
+    /* 0a */ u16 mTexPltt;
+    /* 0c */ u16 mClearImage;
+    /* 0e */ u16 mBgExtPltt;
+    /* 10 */ u16 mObjExtPltt;
+    /* 12 */ u16 mSubBg;
+    /* 14 */ u16 mSubObj;
+    /* 16 */ u16 mSubBgExtPltt;
+    /* 18 */ u16 mSubObjExtPltt;
+} VramBankMasks;
 
 #ifdef __cplusplus
 extern "C" {

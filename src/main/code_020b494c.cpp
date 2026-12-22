@@ -160,7 +160,7 @@ void *func_020b4974(void *handler) {
 }
 
 void func_020b494c(void *handler) {
-    func_020c7ce8(OnUserException, 0);
+    SetUserExceptionHandler(OnUserException, 0);
     DC_FlushAll();
     DC_WaitWriteBufferEmpty();
 }

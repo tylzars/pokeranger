@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 func_020ce440(u32 *a);
+u32 GetAmplifier(u32 *a);
 
 #ifdef __cplusplus
 }

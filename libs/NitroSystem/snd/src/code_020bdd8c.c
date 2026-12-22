@@ -27,8 +27,8 @@ s32 func_020bdd8c(u32 a, void *b, u32 c, u32 d) {
     if (c > n) {
         c = n;
     }
-    if (func_020cb8fc((FSFile *) p->mUnk_34, e->mUnk_00 + d, 0) == 0) {
+    if (SeekFile((FSFile *) p->mUnk_34, e->mUnk_00 + d, 0) == 0) {
         return -1;
     }
-    return func_020cb968((FSFile *) p->mUnk_34, b, c);
+    return ReadFile((FSFile *) p->mUnk_34, b, c);
 }

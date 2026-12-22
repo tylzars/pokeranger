@@ -4,8 +4,8 @@
 s32 WMi_CheckInitialized(void);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 
-u16 func_020d140c(void) {
-    WMArm9Buf *a = func_020d0e48();
+u16 GetLinkLevel(void) {
+    WMArm9Buf *a = GetSystemWork();
     u16 b;
 
     if (WMi_CheckInitialized() != 0) {

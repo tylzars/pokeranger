@@ -281,7 +281,7 @@ void UnkStruct_02007bc4::func_0200eb30(Vec3 *goal) {
     position = *vfunc_130();
     func_020b141c(&offset, &position);
     if (VEC_Mag(&offset) > 0) {
-        func_020140ac(this, func_020c1b28(offset.x, offset.z));
+        func_020140ac(this, FX_Atan2(offset.x, offset.z));
     }
 }
 
