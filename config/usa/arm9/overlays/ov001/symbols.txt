@@ -46,7 +46,7 @@ _ZN12Unk020fb59cC19func_ov001_020fe8b8EiPKciiS1_i kind:function(thumb,size=0x154
 _ZN12Unk020fb59cC19func_ov001_020fea0cEiPKviiS1_i kind:function(thumb,size=0xb0) addr:0x020fea0c
 _Z19func_ov001_020feabci kind:function(thumb,size=0x18) addr:0x020feabc
 _Z19func_ov001_020fead4i kind:function(thumb,size=0x1c) addr:0x020fead4
-_Z19func_ov001_020feaf0j kind:function(arm,size=0xc) addr:0x020feaf0
+_Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x020feaf0 local
 data_ov001_020feafc kind:data(any) addr:0x020feafc local
 @5220 kind:data(any) addr:0x020feb00 local
 @5240 kind:data(any) addr:0x020feb20 local

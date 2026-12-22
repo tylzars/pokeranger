@@ -1,5 +1,4 @@
 #include "ov001/code_020fac00_ov001.h"
-#include "ov001/code_020feaf0.h"
 #include "main/code_020b46d8.h"
 #include "main/code_020b44a0.h"
 #include "main/code_020b20e8.h"
@@ -50,6 +49,7 @@
 #include "code_020d339c.h"
 #include "code_020d3544.h"
 #include "main/code_020a5584.h"
+#include "highest_bit.h"
 
 #pragma thumb on
 
@@ -93,7 +93,7 @@ Unk020fb59cC *Unk020fb59cC::func_ov001_020fea0c(s32 b, const void *c, s32 d, s32
     mUnk_10 = f != 0 ? data_ov001_020ff620->mUnk_04 : -1;
     VBlankIntrWait();
     s32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
-    n = (u32) (t[b] * (e * (2 << func_ov001_020feaf0(d - 1)))) >> 2;
+    n = (u32) (t[b] * (e * (2 << GetHighestBit(d - 1)))) >> 2;
     GX_BeginLoadTex();
     GX_LoadTex(c, data_ov001_020ff620->mUnk_00, n);
     GX_EndLoadTex();
@@ -121,7 +121,7 @@ Unk020fb59cC *Unk020fb59cC::func_ov001_020fe8b8(s32 b, const char *c, s32 d, s32
     mUnk_10 = f != 0 ? data_ov001_020ff620->mUnk_04 : -1;
     VBlankIntrWait();
     s32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
-    n = (u32) (t[b] * (e * (2 << func_ov001_020feaf0(d - 1)))) >> 2;
+    n = (u32) (t[b] * (e * (2 << GetHighestBit(d - 1)))) >> 2;
     func_020b46d8(&f1, c);
     p = func_020b20e8(((func_020b4554(&f1) >> 2) + 1) << 2);
     func_020b44a0(&f1, p, 0);
@@ -206,9 +206,8 @@ static inline const s32 &func_ov001_020fe050_inline(const s32 &x, const s32 &y) 
 }
 
 static inline void func_ov001_020fd744_inline(Unk020fb59cC *s, u32 k) {
-    reg_G3_TEXIMAGE_PARAM =
-        func_ov001_020fd744_inline2((Unk020fd744) s->mUnk_00, func_ov001_020feaf0(s->mUnk_04 - 1) - 2,
-                                    func_ov001_020feaf0(s->mUnk_08 - 1) - 2, s->mUnk_0c, k);
+    reg_G3_TEXIMAGE_PARAM = func_ov001_020fd744_inline2((Unk020fd744) s->mUnk_00, GetHighestBit(s->mUnk_04 - 1) - 2,
+                                                        GetHighestBit(s->mUnk_08 - 1) - 2, s->mUnk_0c, k);
     if (s->mUnk_10 != -1) {
         s32 t = 0;
         if (s->mUnk_00 == 2) {
@@ -602,8 +601,8 @@ void Sea2::func_ov001_020fd128(s32 b, s32 c, s32 d, s32 e) {
     s32 f;
     f = (s32) ((_ll_mul(func_020c1718(d * 8 + 0x1000), e) + 0x800) >> 12);
     reg_G3_TEXIMAGE_PARAM =
-        func_ov001_020fd744_inline2((Unk020fd744) mUnk_a4.mUnk_00, func_ov001_020feaf0(mUnk_a4.mUnk_04 - 1) - 2,
-                                    func_ov001_020feaf0(mUnk_a4.mUnk_08 - 1) - 2, mUnk_a4.mUnk_0c, 0x200f0000);
+        func_ov001_020fd744_inline2((Unk020fd744) mUnk_a4.mUnk_00, GetHighestBit(mUnk_a4.mUnk_04 - 1) - 2,
+                                    GetHighestBit(mUnk_a4.mUnk_08 - 1) - 2, mUnk_a4.mUnk_0c, 0x200f0000);
     if (mUnk_a4.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_a4.mUnk_10 >> (4 - (mUnk_a4.mUnk_00 == 2 ? 1 : 0));
     }
@@ -621,15 +620,15 @@ void Sea2::func_ov001_020fcf98(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     reg_G3_POLYGON_ATTR = 0x021f00c0;
     if (b == 0) {
         reg_G3_TEXIMAGE_PARAM =
-            func_ov001_020fd744_inline2((Unk020fd744) mUnk_e0.mUnk_00, func_ov001_020feaf0(mUnk_e0.mUnk_04 - 1) - 2,
-                                        func_ov001_020feaf0(mUnk_e0.mUnk_08 - 1) - 2, mUnk_e0.mUnk_0c, 0x200c0000);
+            func_ov001_020fd744_inline2((Unk020fd744) mUnk_e0.mUnk_00, GetHighestBit(mUnk_e0.mUnk_04 - 1) - 2,
+                                        GetHighestBit(mUnk_e0.mUnk_08 - 1) - 2, mUnk_e0.mUnk_0c, 0x200c0000);
         if (mUnk_e0.mUnk_10 != -1) {
             reg_G3_TEXPLTT_BASE = (u32) mUnk_e0.mUnk_10 >> (4 - (mUnk_e0.mUnk_00 == 2 ? 1 : 0));
         }
     } else {
         reg_G3_TEXIMAGE_PARAM =
-            func_ov001_020fd744_inline2((Unk020fd744) mUnk_cc.mUnk_00, func_ov001_020feaf0(mUnk_cc.mUnk_04 - 1) - 2,
-                                        func_ov001_020feaf0(mUnk_cc.mUnk_08 - 1) - 2, mUnk_cc.mUnk_0c, 0x200c0000);
+            func_ov001_020fd744_inline2((Unk020fd744) mUnk_cc.mUnk_00, GetHighestBit(mUnk_cc.mUnk_04 - 1) - 2,
+                                        GetHighestBit(mUnk_cc.mUnk_08 - 1) - 2, mUnk_cc.mUnk_0c, 0x200c0000);
         if (mUnk_cc.mUnk_10 != -1) {
             reg_G3_TEXPLTT_BASE = (u32) mUnk_cc.mUnk_10 >> (4 - (mUnk_cc.mUnk_00 == 2 ? 1 : 0));
         }
@@ -704,8 +703,8 @@ static inline s32 func_ov001_020fbba8_inline3(s32 a, s32 b, s32 c) {
 }
 
 void Forest2::func_v0(u32 b) {
-    func_ov001_020fbba8_inline2((Unk020fd744) mUnk_7c.mUnk_00, func_ov001_020feaf0(mUnk_7c.mUnk_04 - 1) - 2,
-                                func_ov001_020feaf0(mUnk_7c.mUnk_08 - 1) - 2, mUnk_7c.mUnk_0c, 0x000f0000);
+    func_ov001_020fbba8_inline2((Unk020fd744) mUnk_7c.mUnk_00, GetHighestBit(mUnk_7c.mUnk_04 - 1) - 2,
+                                GetHighestBit(mUnk_7c.mUnk_08 - 1) - 2, mUnk_7c.mUnk_0c, 0x000f0000);
     if (mUnk_7c.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_7c.mUnk_10 >> (4 - (mUnk_7c.mUnk_00 == 2));
     }
@@ -727,8 +726,8 @@ void Forest2::func_v0(u32 b) {
     reg_G3_MTX_SCALE = 0x1000;
     G3_RotZ(func_ov001_020feabc(d), func_ov001_020fead4(d));
 
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_180.mUnk_00, func_ov001_020feaf0(mUnk_180.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_180.mUnk_08 - 1) - 2, mUnk_180.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_180.mUnk_00, GetHighestBit(mUnk_180.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_180.mUnk_08 - 1) - 2, mUnk_180.mUnk_0c, 0xf);
     if (mUnk_180.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_180.mUnk_10 >> (4 - (mUnk_180.mUnk_00 == 2));
     }
@@ -737,8 +736,8 @@ void Forest2::func_v0(u32 b) {
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
     r = func_ov001_020fbba8_inline3(b * 0x190, b * 0x7d0, 0x3c);
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_a4.mUnk_00, func_ov001_020feaf0(mUnk_a4.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_a4.mUnk_08 - 1) - 2, mUnk_a4.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_a4.mUnk_00, GetHighestBit(mUnk_a4.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_a4.mUnk_08 - 1) - 2, mUnk_a4.mUnk_0c, 0xf);
     if (mUnk_a4.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_a4.mUnk_10 >> (4 - (mUnk_a4.mUnk_00 == 2));
     }
@@ -747,8 +746,8 @@ void Forest2::func_v0(u32 b) {
     reg_G3_END_VTXS = 0;
 
     r = func_ov001_020fbba8_inline3(b * 0x190 + 100, b * 0x9c4, 0x3c) / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_b8.mUnk_00, func_ov001_020feaf0(mUnk_b8.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_b8.mUnk_08 - 1) - 2, mUnk_b8.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_b8.mUnk_00, GetHighestBit(mUnk_b8.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_b8.mUnk_08 - 1) - 2, mUnk_b8.mUnk_0c, 0xf);
     if (mUnk_b8.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_b8.mUnk_10 >> (4 - (mUnk_b8.mUnk_00 == 2));
     }
@@ -757,8 +756,8 @@ void Forest2::func_v0(u32 b) {
     mUnk_b8.func_ov001_020fe7d4(0xca000, r + 0x50000, -1);
     reg_G3_END_VTXS = 0;
 
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_cc.mUnk_00, func_ov001_020feaf0(mUnk_cc.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_cc.mUnk_08 - 1) - 2, mUnk_cc.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_cc.mUnk_00, GetHighestBit(mUnk_cc.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_cc.mUnk_08 - 1) - 2, mUnk_cc.mUnk_0c, 0xf);
     if (mUnk_cc.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_cc.mUnk_10 >> (4 - (mUnk_cc.mUnk_00 == 2));
     }
@@ -767,8 +766,8 @@ void Forest2::func_v0(u32 b) {
     reg_G3_END_VTXS = 0;
 
     r = func_ov001_020fbba8_inline3(b * 100, b * 0xfa0, 30) / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_e0.mUnk_00, func_ov001_020feaf0(mUnk_e0.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_e0.mUnk_08 - 1) - 2, mUnk_e0.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_e0.mUnk_00, GetHighestBit(mUnk_e0.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_e0.mUnk_08 - 1) - 2, mUnk_e0.mUnk_0c, 0xf);
     if (mUnk_e0.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_e0.mUnk_10 >> (4 - (mUnk_e0.mUnk_00 == 2));
     }
@@ -778,8 +777,8 @@ void Forest2::func_v0(u32 b) {
     reg_G3_END_VTXS = 0;
 
     r = func_ov001_020fbba8_inline3(b * 100 + 25, b * 0x1194, 30) / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_f4.mUnk_00, func_ov001_020feaf0(mUnk_f4.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_f4.mUnk_08 - 1) - 2, mUnk_f4.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_f4.mUnk_00, GetHighestBit(mUnk_f4.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_f4.mUnk_08 - 1) - 2, mUnk_f4.mUnk_0c, 0xf);
     if (mUnk_f4.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_f4.mUnk_10 >> (4 - (mUnk_f4.mUnk_00 == 2));
     }
@@ -788,8 +787,8 @@ void Forest2::func_v0(u32 b) {
     mUnk_f4.func_ov001_020fe7d4(0x24000, r + 0x3c000, -3);
     reg_G3_END_VTXS = 0;
 
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_108.mUnk_00, func_ov001_020feaf0(mUnk_108.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_108.mUnk_08 - 1) - 2, mUnk_108.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_108.mUnk_00, GetHighestBit(mUnk_108.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_108.mUnk_08 - 1) - 2, mUnk_108.mUnk_0c, 0xf);
     if (mUnk_108.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_108.mUnk_10 >> (4 - (mUnk_108.mUnk_00 == 2));
     }
@@ -868,8 +867,8 @@ void Forest2::func_v0(u32 b) {
     reg_G3_END_VTXS = 0;
 
     r = func_ov001_020fbba8_inline3(b * 100 + 5, b * 0xbb8, 80) * 30 / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_11c.mUnk_00, func_ov001_020feaf0(mUnk_11c.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_11c.mUnk_08 - 1) - 2, mUnk_11c.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_11c.mUnk_00, GetHighestBit(mUnk_11c.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_11c.mUnk_08 - 1) - 2, mUnk_11c.mUnk_0c, 0xf);
     if (mUnk_11c.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_11c.mUnk_10 >> (4 - (mUnk_11c.mUnk_00 == 2));
     }
@@ -887,8 +886,8 @@ void Forest2::func_v0(u32 b) {
     G3X_InitMtxStack();
 
     r = func_ov001_020fbba8_inline3(b * 100 + 15, b * 0xbb8, 70) * 30 / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_130.mUnk_00, func_ov001_020feaf0(mUnk_130.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_130.mUnk_08 - 1) - 2, mUnk_130.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_130.mUnk_00, GetHighestBit(mUnk_130.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_130.mUnk_08 - 1) - 2, mUnk_130.mUnk_0c, 0xf);
     if (mUnk_130.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_130.mUnk_10 >> (4 - (mUnk_130.mUnk_00 == 2));
     }
@@ -906,8 +905,8 @@ void Forest2::func_v0(u32 b) {
     G3X_InitMtxStack();
 
     r = func_ov001_020fbba8_inline3(b * 100, b * 0xdac, 80) * 30 / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_144.mUnk_00, func_ov001_020feaf0(mUnk_144.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_144.mUnk_08 - 1) - 2, mUnk_144.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_144.mUnk_00, GetHighestBit(mUnk_144.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_144.mUnk_08 - 1) - 2, mUnk_144.mUnk_0c, 0xf);
     if (mUnk_144.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_144.mUnk_10 >> (4 - (mUnk_144.mUnk_00 == 2));
     }
@@ -925,8 +924,8 @@ void Forest2::func_v0(u32 b) {
     G3X_InitMtxStack();
 
     r = func_ov001_020fbba8_inline3(b * 100 + 25, b * 0xaf0, 50) * 30 / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_158.mUnk_00, func_ov001_020feaf0(mUnk_158.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_158.mUnk_08 - 1) - 2, mUnk_158.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_158.mUnk_00, GetHighestBit(mUnk_158.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_158.mUnk_08 - 1) - 2, mUnk_158.mUnk_0c, 0xf);
     if (mUnk_158.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_158.mUnk_10 >> (4 - (mUnk_158.mUnk_00 == 2));
     }
@@ -955,8 +954,8 @@ void Forest2::func_v0(u32 b) {
     c = c * 10 / 10 % 0xc0;
     func_ov001_020fba8c(z & 0xff, c, 0x1000, (s16) (n * 1000 + func_ov001_020feabc(n * 1000)));
 
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_90.mUnk_00, func_ov001_020feaf0(mUnk_90.mUnk_04 - 1) - 2,
-                               func_ov001_020feaf0(mUnk_90.mUnk_08 - 1) - 2, mUnk_90.mUnk_0c, 0xf);
+    func_ov001_020fbba8_inline((Unk020fd744) mUnk_90.mUnk_00, GetHighestBit(mUnk_90.mUnk_04 - 1) - 2,
+                               GetHighestBit(mUnk_90.mUnk_08 - 1) - 2, mUnk_90.mUnk_0c, 0xf);
     if (mUnk_90.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_90.mUnk_10 >> (4 - (mUnk_90.mUnk_00 == 2));
     }
@@ -1000,8 +999,8 @@ void Forest2::func_ov001_020fba8c(s16 b, s16 c, s32 d, s32 e) {
     reg_G3_MTX_TRANS = 0xfff50000;
     reg_G3_MTX_TRANS = 0;
     reg_G3_TEXIMAGE_PARAM =
-        func_ov001_020fd744_inline2((Unk020fd744) mUnk_16c.mUnk_00, func_ov001_020feaf0(mUnk_16c.mUnk_04 - 1) - 2,
-                                    func_ov001_020feaf0(mUnk_16c.mUnk_08 - 1) - 2, mUnk_16c.mUnk_0c, 0x200f0000);
+        func_ov001_020fd744_inline2((Unk020fd744) mUnk_16c.mUnk_00, GetHighestBit(mUnk_16c.mUnk_04 - 1) - 2,
+                                    GetHighestBit(mUnk_16c.mUnk_08 - 1) - 2, mUnk_16c.mUnk_0c, 0x200f0000);
     if (mUnk_16c.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_16c.mUnk_10 >> (4 - (mUnk_16c.mUnk_00 == 2 ? 1 : 0));
     }
@@ -1014,8 +1013,8 @@ void Forest2::func_ov001_020fba8c(s16 b, s16 c, s32 d, s32 e) {
 void Forest2::func_ov001_020fb964(s16 b, s16 c, s32 d, s16 e, s32 f, u8 g) {
     f = (s16) (6 - f % 7);
     reg_G3_TEXIMAGE_PARAM =
-        func_ov001_020fd744_inline2((Unk020fd744) mUnk_194.mUnk_00, func_ov001_020feaf0(mUnk_194.mUnk_04 - 1) - 2,
-                                    func_ov001_020feaf0(mUnk_194.mUnk_08 - 1) - 2, mUnk_194.mUnk_0c, 0x200f0000);
+        func_ov001_020fd744_inline2((Unk020fd744) mUnk_194.mUnk_00, GetHighestBit(mUnk_194.mUnk_04 - 1) - 2,
+                                    GetHighestBit(mUnk_194.mUnk_08 - 1) - 2, mUnk_194.mUnk_0c, 0x200f0000);
     if (mUnk_194.mUnk_10 != -1) {
         reg_G3_TEXPLTT_BASE = (u32) mUnk_194.mUnk_10 >> (4 - (mUnk_194.mUnk_00 == 2 ? 1 : 0));
     }

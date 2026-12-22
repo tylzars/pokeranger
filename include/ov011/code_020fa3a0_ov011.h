@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_02064648.h"
-#include "ov011/code_020fb030.h"
+#include "main/code_0201f150.h"
 #include "main/code_020b7ac8.h"
 
 void func_ov011_020fabc4();
@@ -35,6 +35,11 @@ public:
 class UnkStruct_020faf74 : public UnkStruct_020fada8 {
 public:
     UnkStruct_020faf74(s32 a, const u8 *b, s32 c, s32 d, const u16 *e, s32 f);
+};
+
+class ModeTravelInit : public Mode {
+public:
+    ModeTravelInit();
 };
 
 class ModeTravel : public ModeTravelInit {

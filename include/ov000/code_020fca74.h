@@ -116,7 +116,6 @@ void func_ov000_020ffb78(s32 a, s16 b, s16 c);
 extern "C" s32 _s32_div_f(s32 a, s32 b);
 s16 func_ov000_02100f84(s32 a);
 s16 func_ov000_02100f6c(s32 a);
-extern "C" s32 func_ov000_02100fa0(s32 a);
 
 class UnkStruct_020fdb7c {
 public:

@@ -1,5 +1,4 @@
 #include "ov011/code_020fa3a0_ov011.h"
-#include "ov011/code_020fb024.h"
 #include "main/code_02001184.h"
 #include "main/code_0201dba4.h"
 #include "main/code_0201f034.h"
@@ -35,6 +34,7 @@
 #include "main/code_020a2fb4.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02001afc.h"
+#include "highest_bit.h"
 
 static const u16 data_ov011_020fb060[2] = {0x7fff, 0x7fff};
 static const u8 data_ov011_020fb0a4[128] = {
@@ -58,8 +58,6 @@ inline UnkStruct_020fb6e0::~UnkStruct_020fb6e0() {
     data_ov011_020fb6e0 = 0;
 }
 
-inline ModeTravelInit::~ModeTravelInit() {}
-
 static inline s32 func_ov011_020fae20_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
@@ -73,7 +71,7 @@ UnkStruct_020faf74::UnkStruct_020faf74(s32 a, const u8 *b, s32 c, s32 d, const u
     mUnk_10 = e != 0 ? data_ov011_020fb6e0->mUnk_04 : -1;
     VBlankIntrWait();
     u32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
-    n = (t[a] * (d * (2 << func_ov011_020fb024(c - 1)))) >> 2;
+    n = (t[a] * (d * (2 << GetHighestBit(c - 1)))) >> 2;
     GX_BeginLoadTex();
     GX_LoadTex(b, data_ov011_020fb6e0->mUnk_00, n);
     GX_EndLoadTex();
@@ -97,7 +95,7 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
     mUnk_10 = e != 0 ? data_ov011_020fb6e0->mUnk_04 : -1;
     VBlankIntrWait();
     u32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
-    n = (t[a] * (d * (2 << func_ov011_020fb024(c - 1)))) >> 2;
+    n = (t[a] * (d * (2 << GetHighestBit(c - 1)))) >> 2;
     func_020b46d8(&g, (const char *) b);
     p = func_020b20e8(((func_020b4554(&g) >> 2) + 1) << 2);
     func_020b44a0(&g, p, 0);
@@ -137,8 +135,8 @@ static inline void func_ov011_020fada8_inline(Unk020fada8A f, u32 w, u32 q, u32 
 void UnkStruct_020fada8::func_ov011_020fada8(u32 a, u32 b, u32 c) {
     u32 h, q;
     u32 w = mUnk_0c;
-    h = func_ov011_020fb024(mUnk_08 - 1) - 2;
-    q = func_ov011_020fb024(mUnk_04 - 1) - 2;
+    h = GetHighestBit(mUnk_08 - 1) - 2;
+    q = GetHighestBit(mUnk_04 - 1) - 2;
     func_ov011_020fada8_inline((Unk020fada8A) mUnk_00, w, q, h, a, b, c);
     if (mUnk_10 != -1) {
         u32 s = 0;

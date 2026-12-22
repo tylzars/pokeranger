@@ -66,7 +66,7 @@ _ZN12Unk02101820B19func_ov000_02100d68EiPKciiS1_i kind:function(thumb,size=0x154
 _ZN12Unk02101820B19func_ov000_02100ebcEiPviiS0_i kind:function(thumb,size=0xb0) addr:0x02100ebc
 _Z19func_ov000_02100f6ci kind:function(thumb,size=0x18) addr:0x02100f6c
 _Z19func_ov000_02100f84i kind:function(thumb,size=0x1c) addr:0x02100f84
-func_ov000_02100fa0 kind:function(arm,size=0xc) addr:0x02100fa0
+_Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x02100fa0 local
 data_ov000_02100fac kind:data(any) addr:0x02100fac local
 data_ov000_02100fb8 kind:data(any) addr:0x02100fb8 local
 data_ov000_02100fc4 kind:data(any) addr:0x02100fc4 local

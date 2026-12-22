@@ -18,12 +18,7 @@ src/ov001/code_020fa974_ov001.cpp:
 // provisional: file name and boundaries
 src/ov001/code_020fac00_ov001.cpp:
     complete
-    .text       start:0x020fac00 end:0x020feaf0
+    .text       start:0x020fac00 end:0x020feafc
     .rodata     start:0x020feafc end:0x020febc0
     .data       start:0x020feef4 end:0x020ff620
     .bss        start:0x020ff620 end:0x020ff640
-
-// provisional: file name and boundaries
-src/ov001/asm_020feaf0.s:
-    complete
-    .text       start:0x020feaf0 end:0x020feafc
