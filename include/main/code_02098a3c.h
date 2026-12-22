@@ -7,6 +7,8 @@
 #include "main/code_020b7ac8.h"
 #include "main/code_02096248.h"
 
+struct Unk0201c9c4B;
+
 struct Unk020f4754;
 class MessageWindow;
 
@@ -183,14 +185,14 @@ public:
     /* 5b */ u8 mUnk_5b;
     /* 5c */ void *mUnk_5c;
     /* 60 */ u8 *mUnk_60;
-    /* 64 */ Unk020b5214B **mUnk_64;
-    /* 68 */ Unk020b5214B **mUnk_68;
+    /* 64 */ Unk0201c9c4B *mUnk_64;
+    /* 68 */ Unk0201c9c4B *mUnk_68;
     /* 6c */ void *mUnk_6c;
     /* 70 */ u32 mUnk_70;
     /* 74 */ void *mUnk_74;
     /* 78 */ void *mUnk_78;
     /* 7c */ void *mUnk_7c;
-    /* 80 */ Unk020b5214B **mUnk_80;
+    /* 80 */ Unk0201c9c4B *mUnk_80;
     /* 84 */ Unk020b5214B **mUnk_84;
     /* 88 */ u16 *mUnk_88;
     /* 8c */ u16 mUnk_8c;

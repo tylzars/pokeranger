@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void TP_RequestAutoSamplingStartAsync(u32 vcount, u32 frequence, TPData *samplingBufs, u32 bufSize);
+void TP_RequestAutoSamplingStartAsync(u32 vcount, u16 frequence, TPData *samplingBufs, u32 bufSize);
 void TP_SetCalibrateParam(TPCalibrateParam *param);
 
 #ifdef __cplusplus

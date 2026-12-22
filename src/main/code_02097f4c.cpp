@@ -583,7 +583,7 @@ u16 *ExpandMessageTags(Unk02097f4c *args, u16 *source, u16 *dest) {
                     if (args->mUnk_00 == 1) {
                         sprintf(numberText, "%d", args->mUnk_18);
                     } else {
-                        func_020d59ac((char *) format, "%01d");
+                        func_020d59ac(format, "%01d");
                         format[2] = args->mUnk_04 + 48;
                         sprintf(numberText, format, args->mUnk_18);
                     }
@@ -594,7 +594,7 @@ u16 *ExpandMessageTags(Unk02097f4c *args, u16 *source, u16 *dest) {
                     if (args->mUnk_00 == 1) {
                         sprintf(numberText, "%d", args->mUnk_1c);
                     } else {
-                        func_020d59ac((char *) format, "%01d");
+                        func_020d59ac(format, "%01d");
                         format[2] = args->mUnk_04 + 48;
                         sprintf(numberText, format, args->mUnk_1c);
                     }

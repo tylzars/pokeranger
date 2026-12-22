@@ -116,7 +116,7 @@ void func_020629d0(Unk02063384 *a) {
     d = 0;
     if (a->mUnk_104 != a->mUnk_106 && e == 0) {
         func_02062244((Unk02062244 *) a);
-        a->mUnk_149 = func_0206239c((Unk02062244 *) a, (u16) (a->mUnk_102 - 1));
+        a->mUnk_149 = func_0206239c((Unk02062244 *) a, a->mUnk_102 - 1);
         d = 1;
     }
     if (a->mUnk_14a != 0) {
@@ -136,7 +136,7 @@ void func_020629d0(Unk02063384 *a) {
         if (a->mUnk_100 != a->mUnk_102) {
             if (a->mUnk_102 == -1) {
                 a->mUnk_102 = a->mUnk_100;
-                a->mUnk_149 = func_0206239c((Unk02062244 *) a, (u16) (a->mUnk_102 - 1));
+                a->mUnk_149 = func_0206239c((Unk02062244 *) a, a->mUnk_102 - 1);
                 if (e == 0) {
                     func_020625b0((Unk02062244 *) a, (u16) a->mUnk_102, (u16) a->mUnk_102, 1);
                 }
@@ -159,7 +159,7 @@ void func_020629d0(Unk02063384 *a) {
                 d = 1;
                 if (a->mUnk_102 > 1) {
                     m = a->mUnk_149;
-                    a->mUnk_149 = func_0206239c((Unk02062244 *) a, (u16) (a->mUnk_102 - 1));
+                    a->mUnk_149 = func_0206239c((Unk02062244 *) a, a->mUnk_102 - 1);
                     if (a->mUnk_149 < m) {
                         if (a->mUnk_149 == 1) {
                             a->mUnk_148 = 45;
@@ -185,7 +185,7 @@ void func_020629d0(Unk02063384 *a) {
         a->mUnk_10b = a->mUnk_10a;
         a->mUnk_10e = a->mUnk_110;
         if (e == 0) {
-            func_02062280((Unk02062244 *) a, (u16) a->mUnk_10a);
+            func_02062280((Unk02062244 *) a, a->mUnk_10a);
         }
     }
     switch (a->mUnk_130) {

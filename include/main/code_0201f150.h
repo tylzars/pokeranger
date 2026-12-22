@@ -4,6 +4,7 @@
 #include "main/code_0201f034.h"
 #include "main/code_0201dba4.h"
 
+class UnkStruct_020f18c8;
 class UnkStruct_0201f3d0;
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
@@ -21,14 +22,9 @@ extern "C" char SDK_OVERLAY_OV013_ID[];
 extern "C" char SDK_OVERLAY_OV014_ID[];
 extern "C" char SDK_OVERLAY_OV015_ID[];
 
-struct Unk0201f158 {
-    /* 00 */ u8 pad_00[0x6c];
-    /* 6c */ void *mUnk_6c;
-};
-
-void func_0201f150(Unk0201f158 *a, void *b);
-void func_0201f158(Unk0201f158 *a, void *b);
-void func_0201f15c(Unk0201f158 *a);
+void func_0201f150(UnkStruct_020f18c8 *a, FactoryBase *b);
+void func_0201f158(UnkStruct_020f18c8 *a, FactoryBase *b);
+void func_0201f15c(UnkStruct_020f18c8 *a);
 UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a);
 
 struct Unk0201f3d0B {

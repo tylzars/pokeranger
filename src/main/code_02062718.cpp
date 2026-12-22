@@ -28,7 +28,7 @@ void func_02062718(Unk02062244 *a, s32 b) {
         } else {
             func_020625b0(a, a->mUnk_100, a->mUnk_100, 0);
             func_020623e4(a, a->mUnk_100, 1);
-            func_02062280(a, (u16) a->mUnk_10a);
+            func_02062280(a, a->mUnk_10a);
             func_02062244(a);
         }
     }

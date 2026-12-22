@@ -9,7 +9,7 @@ static signed char data_020e7d60[20] = {0, 4, 8, 12, 0, 4, 8, 12, 1, 5, 9, 13, 2
 
 enum Unk02062280A { Unk02062280A_0 };
 
-void func_02062280(Unk02062244 *a, s32 b) {
+void func_02062280(Unk02062244 *a, u16 b) {
     Unk02062280A g;
     Unk02062280A e;
     Unk02062280A h;

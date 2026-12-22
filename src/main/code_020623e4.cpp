@@ -76,7 +76,7 @@ void func_020623e4(Unk02062244 *a, s32 b, s32 c) {
         return;
     }
     if (b != 0) {
-        g = func_0206239c(a, (u16) (b - 1));
+        g = func_0206239c(a, b - 1);
     } else {
         g = func_0206239c(a, 0);
     }

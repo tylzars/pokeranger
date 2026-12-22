@@ -474,7 +474,7 @@ s32 UnkStruct_020a2fb4::func_020a2084(s32) {
 }
 
 s32 UnkStruct_020a2fb4::func_020a2064(s32) {
-    func_0201f158((Unk0201f158 *) data_020f18c8, data_020f18d4);
+    func_0201f158(data_020f18c8, data_020f18d4);
     return 3;
 }
 

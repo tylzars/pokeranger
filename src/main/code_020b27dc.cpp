@@ -35,7 +35,7 @@ Unk020f1874B *func_020b2aec(Unk020f1874B *a, u32 b, ...) {
     if (TP_CheckError(8) != 0) {
         0;
     }
-    TP_RequestAutoSamplingStartAsync(0, (u16) b, a->mUnk_08, 5);
+    TP_RequestAutoSamplingStartAsync(0, b, a->mUnk_08, 5);
     TP_WaitBusy(2);
     if (TP_CheckError(2) != 0) {
         0;

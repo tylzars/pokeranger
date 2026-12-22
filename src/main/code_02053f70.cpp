@@ -1,4 +1,5 @@
 #include "main/code_02053f70.h"
+#include "main/code_0201c9c4.h"
 #include "main/code_020b20e8.h"
 #include "main/code_02006e80.h"
 #include "main/code_0201d69c.h"
@@ -256,7 +257,7 @@ MapBg::~MapBg() {
         func_020b20b0(mUnk_dc);
     }
     if (mUnk_0c != 0) {
-        func_0201c970(data_020f18bc, (Unk020b5214B **) mUnk_0c);
+        func_0201c970(data_020f18bc, &mUnk_0c->mUnk_00);
         mUnk_0c = 0;
     }
     Unk020f458c *d = data_020f458c;
@@ -278,13 +279,13 @@ s32 func_020552dc(MapBg *a) {
         c = b;
     }
     if (a->mUnk_0c == 0) {
-        a->mUnk_0c = (s32) func_0201c9b8(data_020f18bc, a->mUnk_46, b, 64);
+        a->mUnk_0c = func_0201c9b8(data_020f18bc, a->mUnk_46, b, 64);
     }
     if (a->mUnk_0c != 0) {
         if (a->mUnk_46 == 2) {
-            func_020b6674(data_020f5008, 64, (s32) a->mUnk_6c, func_0201cf50((Unk0201cf50 *) a->mUnk_0c), c);
+            func_020b6674(data_020f5008, 64, (s32) a->mUnk_6c, func_0201cf50(a->mUnk_0c), c);
         } else if (a->mUnk_46 == 3) {
-            func_020b6674(data_020f5008, 65, (s32) a->mUnk_6c, func_0201cf50((Unk0201cf50 *) a->mUnk_0c), c);
+            func_020b6674(data_020f5008, 65, (s32) a->mUnk_6c, func_0201cf50(a->mUnk_0c), c);
         }
         return 1;
     }
@@ -318,12 +319,12 @@ s32 func_02055080(MapBg *a, s32 b) {
         n = p / o;
     }
     if (a->mUnk_0c == 0) {
-        a->mUnk_0c = (s32) func_0201c9b8(data_020f18bc, m, p, 64);
+        a->mUnk_0c = func_0201c9b8(data_020f18bc, m, p, 64);
     }
     if (a->mUnk_0c == 0) {
         return 0;
     }
-    r = func_0201cf50((Unk0201cf50 *) a->mUnk_0c);
+    r = func_0201cf50(a->mUnk_0c);
     f((s32) a->mUnk_98, 0, 64);
     if (b != 0) {
         for (i = 0; i < n; i++) {
@@ -755,7 +756,7 @@ void MapBg::vfunc_2() {
 
 void MapBg::vfunc_3() {
     mUnk_41 = 1;
-    func_0201c970(data_020f18bc, (Unk020b5214B **) mUnk_0c);
+    func_0201c970(data_020f18bc, &mUnk_0c->mUnk_00);
     mUnk_0c = 0;
     Unk020f458c *p = data_020f458c;
     func_02065bc8(p, GetBgBit(mUnk_46));

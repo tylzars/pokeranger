@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-u8 func_0206239c(Unk02062244 *a, s32 b) {
+u8 func_0206239c(Unk02062244 *a, u16 b) {
     s32 c;
     if ((u32) b >= 15) {
         return b / 15 + 2;

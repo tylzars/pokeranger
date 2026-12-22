@@ -665,7 +665,7 @@ public:
     /* 1c */ void *mUnk_1c;
     /* 20 */ Obj *mUnk_20;
     /* 24 */ void *mUnk_24;
-    /* 28 */ void **mUnk_28;
+    /* 28 */ u8 **mUnk_28;
     /* 2c */ s16 mUnk_2c;
 };
 
@@ -700,7 +700,7 @@ public:
 
     /* 1b */ u8 pad_1b[0x1];
     /* 1c */ void *mUnk_1c;
-    /* 20 */ void **mUnk_20;
+    /* 20 */ u8 **mUnk_20;
     /* 24 */ s16 mUnk_24;
 };
 
@@ -948,8 +948,8 @@ struct Unk0208f674 {
     /* 0x000 */ Unk0208f674B *mUnk_00;
     /* 0x004 */ u8 pad_004[0xc00];
     /* 0xc04 */ u8 mUnk_0c04[0x20];
-    /* 0xc24 */ Unk02029ab4 mUnk_0c24;
-    /* 0xc50 */ u8 pad_0c50[0x3d];
+    /* 0xc24 */ Obj mUnk_0c24;
+    /* 0xc70 */ u8 pad_0c70[0x1d];
     /* 0xc8d */ u8 mUnk_0c8d;
     /* 0xc8e */ u8 pad_0c8e[0x33];
     /* 0xcc1 */ u8 mUnk_0cc1;
@@ -979,7 +979,7 @@ struct Unk0208f6ec {
     /* c24 */ Unk0208f6ecB mUnk_0c24;
 };
 
-void func_0208f6ec(Unk0208f6ec *a, s32 b, s32 c, s32 d, signed char e);
+void func_0208f6ec(Unk0208f6ec *a, s32 b, signed char c, s32 d, signed char e);
 
 void func_0208f724(UnkStruct_0208fbf8 *p, s32 q);
 
@@ -1088,7 +1088,7 @@ public:
     }
     ~UnkStruct_0208fbf8();
     void func_0208fb60();
-    void func_0208f8c8(s32 a, s32 b, s32 c, u8 d, u8 e);
+    void func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e);
 
     /* 000 */ Unk0208fbf8B *mUnk_0000;
     /* 004 */ u8 mUnk_0004[0xc00];
@@ -1279,7 +1279,6 @@ public:
 // callees without a header yet
 void *operator new(unsigned long a);
 
-u32 func_0201cf50();
 extern "C" void DC_FlushRange(const void *a, u32 b);
 
 #include "main/code_020b6508.h"
@@ -2298,7 +2297,7 @@ s32 func_020701b8(Unk0207018c *a);
 
 void func_020707e8(MenuMgr *a);
 
-void func_0208e938(UnkStruct_0208eebc *a, s32 b, s32 c, s32 d, signed char e, signed char f, signed char g);
+void func_0208e938(UnkStruct_0208eebc *a, signed char b, s32 c, s32 d, signed char e, signed char f, signed char g);
 
 s32 func_0208ea0c(UnkStruct_0208eebc *a);
 

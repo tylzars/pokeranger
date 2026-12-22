@@ -194,7 +194,7 @@ inline FactoryModeCommu::FactoryModeCommu() : Factory<FactoryModeCommu, ModeComm
 inline FactoryModeDictionary::FactoryModeDictionary()
     : Factory<FactoryModeDictionary, ModeDictionary>(&data_020f18cc) {}
 
-void func_0201f15c(Unk0201f158 *a) {
+void func_0201f15c(UnkStruct_020f18c8 *a) {
     new FactoryModeTitle;
     new FactoryModeField;
     new FactoryModeNameselect;
@@ -211,11 +211,11 @@ void func_0201f15c(Unk0201f158 *a) {
     func_0201f150(a, data_020f18d4);
 }
 
-void func_0201f158(Unk0201f158 *a, void *b) {
+void func_0201f158(UnkStruct_020f18c8 *a, FactoryBase *b) {
     a->mUnk_6c = b;
 }
 
-void func_0201f150(Unk0201f158 *a, void *b) {
+void func_0201f150(UnkStruct_020f18c8 *a, FactoryBase *b) {
     func_0201f158(a, b);
 }
 

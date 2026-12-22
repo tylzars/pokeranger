@@ -1,4 +1,5 @@
 #include "main/code_02098a3c.h"
+#include "main/code_0201c9c4.h"
 #include "main/code_0209aaf8.h"
 #include "main/code_02029ee4.h"
 #include "main/code_02029f5c.h"
@@ -398,13 +399,13 @@ void MessageWindow::func_0209a314(s32 b, s32 c) {
 void MessageWindow::func_0209a2b0(s32 b) {
     if (b != 0) {
         if (mUnk_68 != 0) {
-            func_0209aaf8(mUnk_4e, mUnk_68);
+            func_0209aaf8(mUnk_4e, &mUnk_68->mUnk_00);
         }
         if (mUnk_64 != 0) {
-            func_0209aaf8(mUnk_4e, mUnk_64);
+            func_0209aaf8(mUnk_4e, &mUnk_64->mUnk_00);
         }
         if (mUnk_80 != 0) {
-            func_0209aaf8(mUnk_4e, mUnk_80);
+            func_0209aaf8(mUnk_4e, &mUnk_80->mUnk_00);
         }
         if (mUnk_84 != 0) {
             func_0201cf54(data_020f18c0, mUnk_84);
@@ -440,7 +441,7 @@ void MessageWindow::func_0209a0ac() {
             mUnk_80 = func_0209ab3c(mUnk_4e, r);
         }
         c = mUnk_4e;
-        data_020eda40[c][1]((s32) mUnk_74, func_0201cf50((Unk0201cf50 *) mUnk_80), r);
+        data_020eda40[c][1]((s32) mUnk_74, func_0201cf50(mUnk_80), r);
     }
     if (func_020b45b8(&f, data_020eda80[mUnk_70].mUnk_04)) {
         if (mUnk_78 != 0) {
@@ -1081,10 +1082,10 @@ void func_020991c4(MessageWindow *a) {
     u8 d;
     DC_FlushRange(a->mUnk_6c, 32);
     d = a->mUnk_4e;
-    data_020eda40[d][1]((s32) a->mUnk_6c, func_0201cf50((Unk0201cf50 *) a->mUnk_68), 32);
+    data_020eda40[d][1]((s32) a->mUnk_6c, func_0201cf50(a->mUnk_68), 32);
     DC_FlushRange(b, c);
     d = a->mUnk_4e;
-    data_020eda40[d][1]((s32) b, func_0201cf50((Unk0201cf50 *) a->mUnk_64), c);
+    data_020eda40[d][1]((s32) b, func_0201cf50(a->mUnk_64), c);
 }
 
 void func_02099128(MessageWindow *a, u16 *b) {
@@ -1093,7 +1094,7 @@ void func_02099128(MessageWindow *a, u16 *b) {
         s32 g;
         s32 f;
         Unk020f4754 *d = data_020f4754;
-        u32 h = (func_0201cf50((Unk0201cf50 *) a->mUnk_64) << 11) >> 16;
+        u32 h = (func_0201cf50(a->mUnk_64) << 11) >> 16;
         u16 e = h + (func_02098ad4(d, c, a->mUnk_59) << 12);
         for (f = a->mUnk_52; f < a->mUnk_52 + a->mUnk_54; f++) {
             for (g = a->mUnk_51; g < a->mUnk_51 + a->mUnk_53; g++) {
@@ -1124,7 +1125,7 @@ void func_02098ffc(MessageWindow *a, u16 *b) {
     s32 m;
     if (a->mUnk_70 != 0 && ((a->mUnk_4d & 2) <= 0 || (a->mUnk_4d & 0x40) > 0)) {
         c = (*a->mUnk_84)->mUnk_00 >> 5;
-        l = (func_0201cf50((Unk0201cf50 *) a->mUnk_80) << 11) >> 16;
+        l = (func_0201cf50(a->mUnk_80) << 11) >> 16;
         d = l + (c << 12);
         e = a->mUnk_51 - 1;
         f = a->mUnk_52 - 1;
@@ -1309,7 +1310,7 @@ void func_02098b48(Unk020f4754 *a) {
     }
     if (d != -1) {
         MessageWindow **h = &a->mUnk_34[c];
-        *(u16 *) r = func_0201cf50((Unk0201cf50 *) (*h)->mUnk_68) >> 5;
+        *(u16 *) r = func_0201cf50((*h)->mUnk_68) >> 5;
         MIi_CpuClear16(r[0], a->mUnk_2c, 0x800);
         for (f = 0; f < 8; f++) {
             MessageWindow *g = a->mUnk_34[f];
@@ -1324,7 +1325,7 @@ void func_02098b48(Unk020f4754 *a) {
         if (a->mUnk_30 == 0) {
             data_020eda40[d][0]((s32) a->mUnk_2c, 0, 0x800);
         } else {
-            k = (func_0201cf50((Unk0201cf50 *) (*h)->mUnk_68) << 11) >> 16;
+            k = (func_0201cf50((*h)->mUnk_68) << 11) >> 16;
             func_02098d1c(a, d, k);
         }
         if (a->mUnk_54 != 0) {

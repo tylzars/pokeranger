@@ -47,7 +47,7 @@ void TP_SetCalibrateParam(TPCalibrateParam *param) {
     gTouchPanelState.mCalibrationSet = 1;
 }
 
-void TP_RequestAutoSamplingStartAsync(u32 vcount, u32 frequence, TPData *samplingBufs, u32 bufSize) {
+void TP_RequestAutoSamplingStartAsync(u32 vcount, u16 frequence, TPData *samplingBufs, u32 bufSize) {
     OSIntrMode e;
     u32 f;
     u32 g;

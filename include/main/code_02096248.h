@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_0201d69c.h"
 
+struct Unk0201c9c4B;
+
 struct Unk02096248F {
     /* 00 */ u16 mUnk_00;
 };
@@ -95,7 +97,7 @@ public:
     virtual ~MapBg();
     virtual void vfunc_2();
     virtual void vfunc_3();
-    /* 00c */ s32 mUnk_0c;
+    /* 00c */ Unk0201c9c4B *mUnk_0c;
     /* 010 */ Unk02096248C mUnk_10;
     /* 040 */ u8 mUnk_40;
     /* 041 */ u8 mUnk_41;

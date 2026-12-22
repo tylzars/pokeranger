@@ -21,7 +21,7 @@ static inline void *AllocPathBuffer(u32 count, u32 unit) {
 
 u32 func_020b45b8(FSFile *file, const char *path, ...) {
     u8 *fullPath;
-    s8 *extension;
+    char *extension;
     u32 isOpened;
 
     if (IsCompressibleFileOpen(file) != 0) {
@@ -29,22 +29,22 @@ u32 func_020b45b8(FSFile *file, const char *path, ...) {
     }
     fullPath = (u8 *) AllocPathBuffer(strlen(*(const u8 **) (&file + 1)) + 5, 1);
     func_020d59ac((char *) fullPath, *(const char **) (&file + 1));
-    extension = (s8 *) func_020d5758((char *) fullPath, 46);
+    extension = func_020d5758((char *) fullPath, 46);
     if (extension == NULL) {
-        extension = (s8 *) (fullPath + strlen(fullPath));
+        extension = (char *) (fullPath + strlen(fullPath));
     }
     if (extension[0] == 0) {
-        func_020d59ac((char *) extension, gCatExtension);
+        func_020d59ac(extension, gCatExtension);
         if (*&(isOpened = FS_OpenFile(file, fullPath)) != 0) {
             ((CompressibleFile *) file)->mIsCompressed = 1;
         } else {
-            func_020d59ac((char *) extension, ".dat");
+            func_020d59ac(extension, ".dat");
             if (*&(isOpened = FS_OpenFile(file, fullPath)) != 0) {
                 ((CompressibleFile *) file)->mIsCompressed = 0;
             }
         }
     } else {
-        if (func_020d580c((char *) extension, gCatExtension) == 0 || func_020d580c((char *) extension, ".usc") == 0) {
+        if (func_020d580c(extension, gCatExtension) == 0 || func_020d580c(extension, ".usc") == 0) {
             ((CompressibleFile *) file)->mIsCompressed = 1;
         } else {
             ((CompressibleFile *) file)->mIsCompressed = 0;

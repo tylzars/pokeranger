@@ -81,16 +81,16 @@ void func_020a54ec(s32 a, s32 b, s32 c) {
 void func_020a546c(s32 a, s32 b) {
     switch (a) {
         case 0:
-            func_0201f158((Unk0201f158 *) data_020f18c8, data_020f18d4);
+            func_0201f158(data_020f18c8, data_020f18d4);
             break;
         case 1:
-            func_0201f158((Unk0201f158 *) data_020f18c8, data_020f18f4);
+            func_0201f158(data_020f18c8, data_020f18f4);
             break;
         case 2:
-            func_0201f158((Unk0201f158 *) data_020f18c8, data_020f18ec);
+            func_0201f158(data_020f18c8, data_020f18ec);
             break;
         case 3:
-            func_0201f158((Unk0201f158 *) data_020f18c8, data_020f18e0);
+            func_0201f158(data_020f18c8, data_020f18e0);
             break;
         case 4:
             data_020f18c8->vfunc_99(b);
