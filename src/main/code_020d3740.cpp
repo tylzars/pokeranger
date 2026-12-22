@@ -7,22 +7,23 @@
 #include "flush_memcmp_raise_and_string_copy.h"
 
 #pragma thumb off
+#pragma optimize_for_size off
 
-// non-matching: size: 0x7b4 vs 0x880; 306 words differ (first +0x14)
 s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
     Unk020d4de0 e;
     u8 f[513];
     u8 g[2];
-    u8 *h;
-    u8 *p;
     u8 *q;
     u16 *r;
     s32 i;
+    s32 l;
     s32 j;
     s32 k;
     s64 o;
+    u8 *h;
     u32 m;
     double t;
+    u8 *p;
 
     g[0] = 32;
     k = 0;
@@ -134,12 +135,12 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                 case 'e':
                 case 'f':
                 case 'g':
-                    if (e.mUnk_04 != 8) {
-                        d += 8;
-                        t = *(double *) (d - 8);
-                    } else {
+                    if (e.mUnk_04 == 8) {
                         d += 8;
                         t = *(long double *) (d - 8);
+                    } else {
+                        d += 8;
+                        t = *(double *) (d - 8);
                     }
                     p = func_020d3fc0(t, f + 512, e);
                     if (p == 0) {
@@ -149,12 +150,12 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                     break;
                 case 'A':
                 case 'a':
-                    if (e.mUnk_04 != 8) {
-                        d += 8;
-                        t = *(double *) (d - 8);
-                    } else {
+                    if (e.mUnk_04 == 8) {
                         d += 8;
                         t = *(long double *) (d - 8);
+                    } else {
+                        d += 8;
+                        t = *(double *) (d - 8);
                     }
                     p = func_020d4738(t, f + 512, e);
                     if (p == 0) {
@@ -169,7 +170,7 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                         if (r == 0) {
                             r = data_020f14a4;
                         }
-                        if (func_020d32d8(f, r, 512) < 0) {
+                        if ((s32) func_020d32d8(f, r, 512) < 0) {
                             goto L_default;
                         }
                         p = f;
@@ -227,6 +228,7 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                     f[0] = 37;
                     j = 1;
                     break;
+                case 255:
                 default:
                 L_default:
                     i = strlen(h);
@@ -238,13 +240,9 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                     }
                     return k;
             }
-            i = j;
+            l = j;
             if (e.mUnk_00 != 0) {
-                if (e.mUnk_00 == 2) {
-                    g[0] = 48;
-                } else {
-                    g[0] = 32;
-                }
+                g[0] = e.mUnk_00 == 2 ? 48 : 32;
                 if (*p == 43 || *p == 45 || *p == 32) {
                     if (g[0] == 48) {
                         if (a(b, p, 1) == 0) {
@@ -254,11 +252,11 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                         j--;
                     }
                 }
-                while (i < e.mUnk_08) {
+                while (l < e.mUnk_08) {
                     if (a(b, g, 1) == 0) {
                         return -1;
                     }
-                    i++;
+                    l++;
                 }
             }
             if (j != 0) {
@@ -267,15 +265,15 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                 }
             }
             if (e.mUnk_00 == 0) {
-                while (i < e.mUnk_08) {
+                while (l < e.mUnk_08) {
                     g[1] = 32;
                     if (a(b, g + 1, 1) == 0) {
                         return -1;
                     }
-                    i++;
+                    l++;
                 }
             }
-            k += i;
+            k += l;
         } while (*c != 0);
     }
     return k;

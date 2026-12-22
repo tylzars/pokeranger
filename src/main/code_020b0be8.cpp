@@ -157,14 +157,17 @@ void UnkStruct_02000f90::func_020b0d20() {
     func_020b2e10(&mUnk_24);
 }
 
-// non-matching: regs: this in r5 vs r4; the parameter in r4 vs r5
+static inline s32 func_020b0ce0_inline(const Unk02000b88B *a) {
+    return a->mUnk_08;
+}
+
 UnkStruct_02000e64::UnkStruct_02000e64(Unk02000b88B *a) : UnkStruct_02000f90(a) {
     func_020b0c68();
     if (a->mUnk_0c != 0) {
         func_020b46fc((Unk020b46fc *) mUnk_40);
     }
     if (a->mUnk_08 != -1) {
-        func_020cbec0(a->mUnk_08);
+        func_020cbec0(func_020b0ce0_inline(a));
     }
 }
 

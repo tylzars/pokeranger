@@ -2,12 +2,11 @@
 #include "code_020b9328.h"
 #include "code_020badb8.h"
 
-// non-matching: regs, sched: b, d and h in r6, r5 and r5 vs r5, r4 and r6; the store of e->mUnk_00 at +0x128 before the
-// mla vs after it; the call arguments after the bit count in r4 and r5 vs r5 and r4; 32 words differ (first +0x14)
 s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d, Unk020ba6f4B *e) {
     Unk020b9328B f;
     Unk020ba6f4 g[16];
     Unk020ba6f4 *h;
+    Unk020ba6f4 *y;
     s32 i = 0;
     s32 j = i;
     s32 k;
@@ -19,7 +18,6 @@ s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     s32 q;
     s32 r;
     s32 w;
-    Unk020ba6f4 *t;
     k = func_020bc094(c);
     if (b->mUnk_04 == 0 || (b->mUnk_04 == 1 && *b->mUnk_00 == 0)) {
         func_020bbc88(a, 0);
@@ -49,16 +47,17 @@ s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
             } else {
                 m = 3;
             }
-            w = 1 << (m - 1);
+            l = 1;
+            w = l << (m - 1);
             if (w > 1) {
-                b = &g[1];
+                y = &g[1];
                 do {
-                    func_020bbf38(b);
-                    if (func_020b95a4(b, &g[l - 1], h, &f, e) == 0) {
+                    func_020bbf38(y);
+                    if (func_020b95a4(y, &g[l - 1], h, &f, e) == 0) {
                         goto end;
                     }
                     l++;
-                    b++;
+                    y++;
                 } while (l < w);
             }
             o = 1;
@@ -97,8 +96,7 @@ s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
                     }
                     l = n + 1;
                     if (o == 0) {
-                        s32 u;
-                        for (u = q; u < l; u++) {
+                        for (w = q; w < l; w++) {
                             if (func_020b95a4(a, a, a, &f, e) == 0) {
                                 goto end;
                             }
@@ -119,13 +117,8 @@ s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     }
 end:
     e->mUnk_00--;
-    {
-        s32 v;
-        t = g;
-        for (v = 0; v < j; v++) {
-            func_020bc070(t);
-            t++;
-        }
+    for (l = 0; l < j; l++) {
+        func_020bc070(&g[l]);
     }
     func_020b9694(&f);
     return i;

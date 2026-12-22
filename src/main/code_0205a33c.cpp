@@ -8,14 +8,14 @@
 #pragma thumb on
 
 static inline s32 func_0205a33c_inline(Unk02040018E *d, s32 n, s32 m) {
-    if (d == 0) {
-        return 0;
+    if (d != 0) {
+        Vec3 v = d->mUnk_19ec;
+        v.x += n << 9;
+        v.y = 0;
+        v.z += m << 9;
+        return func_02059db8_inline_b(d, v.x, v.y, v.z);
     }
-    Vec3 v = d->mUnk_19ec;
-    v.x += n << 9;
-    v.y = 0;
-    v.z += m << 9;
-    return func_02059db8_inline_b(d, v.x, v.y, v.z);
+    return 0;
 }
 static inline s32 func_0205a33c_inline2(Unk02040018E *d, Unk02059db8D *c) {
     if (d != 0) {
@@ -27,8 +27,8 @@ static inline s32 func_0205a33c_inline2(Unk02040018E *d, Unk02059db8D *c) {
     }
     return 0;
 }
-// non-matching: size, frame: the ldrh at +0x72: r7 vs r3; the Vec3 copy at +0x7e: pointer in r3 vs r7; the bne at +0x76
-// vs beq; size 0x560 vs 0x55c, 194 words apart
+// non-matching: size, frame: sub sp #244 vs #252; the str at +0x70: sp+60 vs sp+68; the Vec3 copy at +0x7c: sp+96 vs
+// sp+104; the x sum at +0x148: stored to v only vs stored to sp+56 and v; size 0x558 vs 0x55c, 190 words apart
 void func_0205a33c(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Unk02040018E *d, s32 e) {
     Unk02003260A *o;
     Unk02003260A *r;

@@ -6077,8 +6077,8 @@ func_020d658c kind:function(arm,size=0xb4) addr:0x020d658c
 func_020d6640 kind:function(arm,size=0x198) addr:0x020d6640
 func_020d67d8 kind:function(arm,size=0xcc) addr:0x020d67d8
 func_020d68a4 kind:function(arm,size=0x54) addr:0x020d68a4
-func_020d68f8 kind:function(arm,size=0x4c) addr:0x020d68f8
-func_020d6944 kind:function(arm,size=0x4) addr:0x020d6944
+func_020d68f8 kind:function(arm,size=0x50) addr:0x020d68f8
+.L_020d6944 kind:label(arm) addr:0x020d6944
 func_020d6948 kind:function(arm,size=0x70) addr:0x020d6948
 func_020d69b8 kind:function(arm,size=0x7c) addr:0x020d69b8
 _dadd kind:function(arm,size=0x318) addr:0x020d6a34

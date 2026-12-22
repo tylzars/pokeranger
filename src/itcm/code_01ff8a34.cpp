@@ -272,27 +272,32 @@ s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b) {
     return 1;
 }
 
-// non-matching: size, frame: sub r0, r0, r6 and str r0, [sp, #8] at +0x44 vs sub fp, r0, r6; the halfword of mUnk_04
-// kept in r9 vs stored to [sp, #8] and loaded twice; 4 bytes smaller
+// non-matching: frame, regs, order: the two ldr of t and n at +0x60 vs the ldr of w first; the and and sub of the three
+// parts of w at +0x78 into r0, r3, r2 vs r1, r0, r3; the last two add at +0xb4 into r1, r2 vs r2, r1; 20 words
+// differ (first +0x60)
 s32 func_01ff90a0(Unk020075cc *a) {
-    s32 q;
-    s32 r;
-    s32 g;
-    s32 l;
-    s32 k;
-    s32 w;
-    s32 c;
     s32 e;
+    s32 r;
     s32 f;
     s32 h;
+    s32 q;
+    s32 d;
+    s32 c;
+    s32 l;
+    s32 k;
+    s32 n;
+    s32 u;
+    s32 t;
+    s32 w;
+    s32 g;
 
-    s32 n = a->mUnk_0c;
+    n = a->mUnk_0c;
     if (n > 0) {
-        s32 t = a->mUnk_10;
+        t = a->mUnk_10;
         func_020b11e8(0x4000, t);
         c = a->mUnk_02;
-        s32 u = a->mUnk_07;
-        s32 d = a->mUnk_08 - u;
+        u = a->mUnk_07;
+        d = a->mUnk_08 - u;
         e = c & 0x1f;
         f = (c & 0x3e0) >> 5;
         h = (c & 0x7c00) >> 10;
@@ -300,8 +305,8 @@ s32 func_01ff90a0(Unk020075cc *a) {
         q = (t - n) * func_020b11c4();
         r = e + ((((w & 0x1f) - e) * q) >> 14);
         g = f + (((((w & 0x3e0) >> 5) - f) * q) >> 14);
-        l = h + (((((w & 0x7c00) >> 10) - h) * q) >> 14);
         k = u + ((d * q) >> 14);
+        l = h + (((((w & 0x7c00) >> 10) - h) * q) >> 14);
         if (r > 31) {
             r = 31;
         } else if (r < 0) {

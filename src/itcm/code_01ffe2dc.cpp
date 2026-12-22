@@ -9,39 +9,30 @@ static inline s32 func_01ffe2dc_inline(s32 a, s32 b, s32 c, s32 d) {
     return (s32) (((s64) e * e + 0x800) >> 12) + (s32) (((s64) f * f + 0x800) >> 12);
 }
 
-// non-matching: regs, sched: the locals g, m and the hoisted (n + 1) << 18 in r8, fp, r5 vs r5, r8, fp; the adds and
-// adc of the 64-bit product at +0x38 and +0x54 vs +0x44; 46 words differ (first +0xc)
 extern "C" s32 func_01ffe2dc(Unk02058450E *a, s32 *b, s32 *c, s32 *d, s32 e) {
-    s32 h;
-    s32 i;
-    s32 j;
-    s32 k;
-    s32 l;
-    s32 m;
-    s32 n;
-    s32 g;
-    s32 r;
-    s32 f;
+    s32 h, i, j, l;
+    s32 k, n, m, r, f, g;
 
+    s32 x = e << 6;
     f = b[0] << 6;
     g = b[1] << 6;
-    h = g + (e << 6);
-    i = g - (e << 6);
-    j = f + (e << 6);
-    l = f - (e << 6);
-    r = (s32) (((s64) (e << 6) * (e << 6) + 0x800) >> 12);
+    h = g + x;
+    i = g - x;
+    j = f + x;
+    l = f - x;
+    r = MUL_FIXED12_ROUNDED(x, x);
     k = 0;
     for (n = c[1]; n <= c[3]; n++) {
         for (m = c[0]; m <= c[2]; m++) {
-            s32 o = (n + 1) << 18;
             s32 p = n << 18;
+            s32 o = (n + 1) << 18;
             Unk02058450D u = func_020586a8(a, m, n);
             s32 s = u.mUnk_00;
             s32 t = u.mUnk_04;
             if (s == 0 && t == 0) {
                 continue;
             }
-            s32 q = m << 18;
+            s32 q = (m * 64) << 12;
             {
                 s32 w = (m + 1) << 18;
                 if ((s & ~0xf00000) != 0) {

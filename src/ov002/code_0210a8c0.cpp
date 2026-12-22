@@ -87,8 +87,6 @@ static inline s32 func_ov002_0210a8c0_inlineC(Unk020f18b4 *h) {
 }
 
 #pragma thumb on
-// non-matching: regs: the data_020f18b4 pointer in r0 and the index in r1 vs the pointer in r1 and the index in r0 from
-// +0x314 to +0x400; 18 words differ (first +0x314)
 UnkStruct_0201e8d0B *ModeField::func_v118() {
     s32 e = 0;
     s32 f = 0;
@@ -209,14 +207,12 @@ UnkStruct_0201e8d0B *ModeField::func_v118() {
         func_0201afe4((Unk0201b174 *) data_020f18b4, mUnk_b978, mUnk_b97c);
         l = *OFFSET_PTR(Unk0210a8c0B, data_020f18ac, 0x741c);
         {
-            s32 z;
-            Unk020f18b4 *h = data_020f18b4;
-            if (!func_ov002_0210a8c0_inlineC(h)) {
-                z = 1;
-            } else {
-                z = 0;
+            const Unk020f18b4 *h = data_020f18b4;
+            s32 z = func_ov002_0210a8c0_inline(data_020f18b4);
+            if (!z) {
+                z = func_ov002_0210a8c0_inlineB((Unk020f18b4 *) h);
             }
-            *OFFSET_PTR(u8, &l, 12) = z;
+            *OFFSET_PTR(u8, &l, 12) = !z;
         }
         p = (Unk0201c78c *) func_020b2118(0x40);
         if (p != 0) {

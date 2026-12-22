@@ -417,8 +417,8 @@ void func_0201665c(Unk02017a30 *a) {
     }
 }
 
-// non-matching: size, frame: param b copied to r7 and the product b * t in r3 vs param b stored at [sp,#0] and the
-// product in r7; the call result kept in a stack word vs in r7; 0x3bc bytes vs 0x3b0 bytes, 202 words differ (first
+// non-matching: size, frame: param b kept in r7 and the product b * t in r1 vs param b stored at [sp,#0] and the
+// product in r7; the call result kept in a stack word vs in r7; 0x3b8 bytes vs 0x3b0 bytes, 174 words differ (first
 // +0x4)
 s32 func_020162ac(Unk02017a30 *a, s32 b, Vec3 *c, u8 d, u8 e, u8 f) {
     Vec3 *v1;
@@ -541,7 +541,7 @@ s32 func_020162ac(Unk02017a30 *a, s32 b, Vec3 *c, u8 d, u8 e, u8 f) {
         v1 = &a->mUnk_24[b].mUnk_14.mUnk_10;
         *c = *v1;
     } else {
-        void *h = (u8 *) a + 0x28 + b * 0x68;
+        void *h = &a->mUnk_24[b].mUnk_04;
         if (func_02007818(h)) {
             *c = *func_020077c8((Unk02003260G *) h);
         } else {

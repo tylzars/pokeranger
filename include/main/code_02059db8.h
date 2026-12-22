@@ -169,16 +169,18 @@ static inline s32 func_02059db8_inline(Vec3 *u) {
 
 static inline Unk02059db8G func_02059db8_inline_c(Unk02040018E *c, s32 x, s32 y, s32 z) {
     Unk02059db8G t;
+    s32 b = (z - c->mUnk_1a10.z - c->mUnk_19ec.z) >> 9;
+    b -= (y - c->mUnk_1a10.y - c->mUnk_19ec.y) >> 9;
     t.mUnk_00 = ((x - c->mUnk_1a10.x - c->mUnk_19ec.x) >> 9) + 128;
-    t.mUnk_04 = (((z - c->mUnk_1a10.z - c->mUnk_19ec.z) >> 9) - ((y - c->mUnk_1a10.y - c->mUnk_19ec.y) >> 9)) + 96;
+    t.mUnk_04 = b + 96;
     return t;
 }
 
-static inline s32 func_02059db8_inline_d(Unk02059db8G u) {
-    if (u.mUnk_00 >= -64 && u.mUnk_00 <= 320 && u.mUnk_04 >= -64 && u.mUnk_04 <= 256) {
-        return 1;
+static inline s32 func_02059db8_inline_d(const Unk02059db8G &u) {
+    if (u.mUnk_00 < -64 || u.mUnk_00 > 320 || u.mUnk_04 < -64 || u.mUnk_04 > 256) {
+        return 0;
     }
-    return 0;
+    return 1;
 }
 
 static inline s32 func_02059db8_inline_b(Unk02040018E *c, s32 x, s32 y, s32 z) {

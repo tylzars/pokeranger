@@ -34,17 +34,20 @@ static inline s32 func_ov002_02108254_inlineB(Unk0205f51cC *p) {
     return 0;
 }
 
-// non-matching: size, frame: no store of the element address to [sp, #24] vs str r0, [sp, #24] and ldr r0, [sp, #24];
-// b * 104 kept in r4 for the first call vs a second multiply into r6 from [sp, #8]; the loop from 1 reaches the
-// element through r4 and r6 vs movs r6, #104 and adds r3, #85 in the loop; the slot at +0x30: [sp, #64] vs [sp, #68]; 8
-// bytes smaller
+static inline Unk02017a30B *func_ov002_02108254_inline2(Unk02017a30 *g, s32 i) {
+    return &g->mUnk_24[i];
+}
+
+static inline Unk02017a30 *func_ov002_02108254_inline3(u32 b) {
+    return &data_020f18ac->mUnk_60dc[b];
+}
+
 s32 func_ov002_02108254(ModeField *a, s32 b, s32 c, Unk02040018E *d, s32 e, s32 f) {
     s32 i;
     s32 n;
     s32 r;
     s32 k;
     UnkStruct_02007bc4 *o;
-    Unk02017a30 *g;
     r = 0;
     k = 0;
     n = data_020f18ac->mUnk_60dc[b].mUnk_20;
@@ -52,9 +55,8 @@ s32 func_ov002_02108254(ModeField *a, s32 b, s32 c, Unk02040018E *d, s32 e, s32 
         k = 1;
     }
     Vec3 v = func_02050244(d, c);
-    g = &data_020f18ac->mUnk_60dc[b];
-    func_02017bdc(g, &v, func_020501e4(d, c));
-    func_0201665c(&data_020f18ac->mUnk_60dc[b]);
+    func_02017bdc(func_ov002_02108254_inline3(b), &v, func_020501e4(d, c));
+    func_0201665c(func_ov002_02108254_inline3(b));
     func_02047c6c(data_020f44bc, b, d, k);
     if (func_ov002_02108254_inline(d->mUnk_1a68) != 0 || func_ov002_02108254_inlineB(d->mUnk_1a68) != 0) {
         for (i = 0; i < n; i++) {
@@ -66,14 +68,13 @@ s32 func_ov002_02108254(ModeField *a, s32 b, s32 c, Unk02040018E *d, s32 e, s32 
             }
         }
     }
-    i = 1;
-    if (i < n) {
-        do {
-            if (data_020f18ac->mUnk_60dc[b].mUnk_24[i].mUnk_31 != 0) {
+    s32 m = 1;
+    if (m < n) {
+        for (; m < n; m++) {
+            if (func_ov002_02108254_inline2(&data_020f18ac->mUnk_60dc[b], m)->mUnk_31 != 0) {
                 r = 1;
             }
-            i++;
-        } while (i < n);
+        }
     }
     if (f != 0) {
         if (((Unk02108254A *) c)->mUnk_0e == 1) {
@@ -111,7 +112,7 @@ s32 func_ov002_02108254(ModeField *a, s32 b, s32 c, Unk02040018E *d, s32 e, s32 
                     v = *o->vfunc_130();
                     if (o->vfunc_08() == 1 || o->vfunc_08() == 2) {
                         v.y += (i * 40 + 92) << 9;
-                        func_02017c34(&data_020f18ac->mUnk_60dc[b].mUnk_24[i], &v);
+                        func_02017c34(func_ov002_02108254_inline2(&data_020f18ac->mUnk_60dc[b], i), &v);
                         o->vfunc_128(&v);
                         o->vfunc_3c(44);
                     } else {

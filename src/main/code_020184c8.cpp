@@ -71,8 +71,8 @@ void func_020186dc(Unk02017a30 *a, s32 b) {
     }
 }
 
-// non-matching: frame, regs, order: the ==2 and ==1 bodies use a->mUnk_24[i] at r2 (muls r1 into r2) and one row base
-// r3 vs the product spilled to [sp,#0] and reloaded; copy-loop counter spilled at [sp,#16] vs kept in r2; sp #36 vs #28
+enum Unk020184c8A { Unk020184c8A_0 };
+
 void func_020184c8(Unk02017a30 *a, Unk02014c24 *b) {
     u32 i;
     b->mUnk_0ec4.mUnk_000 = 1;
@@ -86,23 +86,17 @@ void func_020184c8(Unk02017a30 *a, Unk02014c24 *b) {
     for (i = 0; i < a->mUnk_20; i++) {
         func_02017d88(&a->mUnk_24[i]);
         if (a->mUnk_24[i].mUnk_00 == 2) {
-            Unk02017a30B *s = &a->mUnk_24[i];
-            u16 *p;
-            u16 *q;
-            s32 j;
             b->mUnk_0ec4.mUnk_rows[i].mUnk_00 = 1;
-            b->mUnk_0ec4.mUnk_rows[i].mUnk_04 = s->mUnk_34.mUnk_00.mUnk_00B.mUnk_00;
-            b->mUnk_0ec4.mUnk_rows[i].mUnk_08 = s->mUnk_34.mUnk_00.mUnk_00B.mUnk_04;
-            b->mUnk_0ec4.mUnk_rows[i].mUnk_0c = s->mUnk_34.mUnk_00.mUnk_00B.mUnk_08;
-            p = s->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00;
-            q = b->mUnk_0ec4.mUnk_rows[i].mUnk_10;
-            for (j = 6; j != 0; j--) {
-                *q++ = *p++;
-            }
-            b->mUnk_0ec4.mUnk_rows[i].mUnk_1c = s->mUnk_34.mUnk_00.mUnk_00B.mUnk_18;
-            b->mUnk_0ec4.mUnk_rows[i].mUnk_28 = s->mUnk_34.mUnk_00.mUnk_00B.mUnk_24;
-            b->mUnk_0ec4.mUnk_rows[i].mUnk_2c = s->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00;
-            b->mUnk_0ec4.mUnk_rows[i].mUnk_30 = s->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04;
+            b->mUnk_0ec4.mUnk_rows[i].mUnk_04 = a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_00;
+            b->mUnk_0ec4.mUnk_rows[i].mUnk_08 = a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_04;
+            b->mUnk_0ec4.mUnk_rows[i].mUnk_0c = a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_08;
+            *(Unk020175a8B *) b->mUnk_0ec4.mUnk_rows[i].mUnk_10 = a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c;
+            b->mUnk_0ec4.mUnk_rows[i].mUnk_1c = a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18;
+            b->mUnk_0ec4.mUnk_rows[i].mUnk_28 = a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_24;
+            Unk020184c8A x = (Unk020184c8A) a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00;
+            u32 y = a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04;
+            b->mUnk_0ec4.mUnk_rows[i].mUnk_2c = x;
+            b->mUnk_0ec4.mUnk_rows[i].mUnk_30 = y;
         } else if (a->mUnk_24[i].mUnk_00 == 1) {
             b->mUnk_0ec4.mUnk_rows[i].mUnk_00 = 0;
             b->mUnk_0ec4.mUnk_rows[i].mUnk_04w = a->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_00;

@@ -20,27 +20,29 @@
 
 #pragma thumb on
 
+struct Unk02099404A {
+    /* 00 */ u32 mUnk_00[3];
+};
+
 static inline s32 func_02099404_inline(UnkStruct_020f1878 *p) {
     Unk02001af4 *q = &p->mUnk_38;
     return func_02001af4(q) & func_02001b84(q);
 }
 
-// non-matching: frame, pool, regs, order: sub sp #52 vs #68; the parameter in r6 vs r4; the first zero in r4 vs r6; no
-// movs r7, #0 before the loop vs movs r7, #0; the inline pointer in r7 vs stored to sp+8 and sp+12; the stack copies of
-// the two locals at sp+8 to sp+20 vs sp+16 to sp+39; one ldrb of the byte at +0x5a vs two; ldr r1, [pc, #820] at +0xe
-// vs ldr r1, [pc, #808]; ldr r0, [pc, #804] at +0x20 vs ldr r0, [pc, #792]
 void func_02099404(MessageWindow *a) {
-    s32 d = 0;
+    Unk02099404A h1;
+    Unk02099404A h2;
     s32 e = 0;
+    s32 d = 0;
     s32 t;
     s32 c;
-    Unk0209a610B h1;
-    Unk0209a610B h2;
+    s32 b;
+    s32 h;
     Unk02001af4 *p;
     if (a->mUnk_8e == (u16) (3 - data_020f18ac->mUnk_0000) &&
         (p = &data_020f1878->mUnk_38, (func_02001af8(p) & func_02001b84(p)) != 0)) {
         if (a->mUnk_5b != 0 && a->mUnk_5a < 250) {
-            a->mUnk_5a = a->mUnk_5a + 1;
+            a->mUnk_5a++;
             if (a->mUnk_5a == 1) {
                 func_0201a3d8(data_020f18b0, 0x11000010, 1);
             }
@@ -65,7 +67,8 @@ void func_02099404(MessageWindow *a) {
                         UnkStruct_020b7ac8 *h = &a->mUnk_f8;
                         h->func_v2(a->mUnk_f6);
                     }
-                    if (a->mUnk_4c == 3 || a->mUnk_4c == 5 || a->mUnk_4c == 6) {
+                    c = a->mUnk_4c;
+                    if (c == 3 || c == 5 || c == 6) {
                         a->mUnk_4d = a->mUnk_4d | 8;
                     } else {
                         a->mUnk_4d = a->mUnk_4d | 2;
@@ -77,7 +80,7 @@ void func_02099404(MessageWindow *a) {
                 break;
             case 10:
                 func_02099cc0(a);
-                if (a->mUnk_5a == 0 && a->mUnk_8e != 0) {
+                if (a->mUnk_5a < 1 && a->mUnk_8e != 0) {
                     a->mUnk_8c = a->mUnk_90;
                 }
                 break;
@@ -85,7 +88,11 @@ void func_02099404(MessageWindow *a) {
                 a->func_v0();
                 break;
             case 13:
-                func_02099ea4(a, 1, a->mUnk_13 + (a->mUnk_51 * 8 + 8), a->mUnk_14 + (a->mUnk_52 * 8 + 9), 1);
+                b = a->mUnk_13;
+                h = a->mUnk_14;
+                b += a->mUnk_51 * 8 + 8;
+                h += a->mUnk_52 * 8 + 9;
+                func_02099ea4(a, 1, b, h, 1);
                 t = func_02099404_inline(data_020f1878) ? 1 : 0;
                 if (t != 0) {
                     func_02099e88(a, (UnkStruct_02099e88 *) a->mUnk_e8);
@@ -132,9 +139,13 @@ void func_02099404(MessageWindow *a) {
                 break;
             case 0xff0c:
                 a->mUnk_88 = a->mUnk_88 + 1;
-                func_02099ea4(a, *a->mUnk_88, a->mUnk_13 + (a->mUnk_51 * 8 + 8), a->mUnk_14 + (a->mUnk_52 * 8 + 9), 0);
+                b = a->mUnk_13;
+                h = a->mUnk_14;
+                b += a->mUnk_51 * 8 + 8;
+                h += a->mUnk_52 * 8 + 9;
+                func_02099ea4(a, *a->mUnk_88, b, h, 0);
                 a->mUnk_13 = a->mUnk_13 + 16;
-                if (a->mUnk_5a == 0) {
+                if (a->mUnk_5a < 1) {
                     a->mUnk_8c = a->mUnk_8e;
                 }
                 break;
@@ -171,12 +182,12 @@ void func_02099404(MessageWindow *a) {
                 func_02097e5c(a, a->mUnk_94);
                 break;
             case 0xff06:
-                h1 = f;
-                a->mUnk_a0 = h1;
+                h1 = *(Unk02099404A *) &f;
+                a->mUnk_a0 = *(Unk0209a610B *) &h1;
                 break;
             case 0xff07:
-                h2 = g;
-                a->mUnk_a0 = h2;
+                h2 = *(Unk02099404A *) &g;
+                a->mUnk_a0 = *(Unk0209a610B *) &h2;
                 break;
             case 0xff10:
                 a->mUnk_88 = a->mUnk_88 + 1;
@@ -190,16 +201,24 @@ void func_02099404(MessageWindow *a) {
                 break;
             }
             case 0xfff1: {
-                u32 h = a->mUnk_14;
+                u8 *q;
                 a->mUnk_88 = a->mUnk_88 + 1;
-                a->mUnk_f0[*a->mUnk_88 * 2] = a->mUnk_13;
-                a->mUnk_f0[*a->mUnk_88 * 2 + 1] = h;
+                h = a->mUnk_14;
+                b = a->mUnk_13;
+                a->mUnk_f0[*a->mUnk_88 * 2] = b;
+                q = &a->mUnk_f0[*a->mUnk_88 * 2];
+                q[1] = h;
                 break;
             }
             case 0xfff2:
                 a->mUnk_88 = a->mUnk_88 + 1;
-                a->mUnk_13 = a->mUnk_f0[*a->mUnk_88 * 2];
-                a->mUnk_14 = a->mUnk_f0[*a->mUnk_88 * 2 + 1];
+                {
+                    u8 *q = (u8 *) a + *a->mUnk_88 * 2;
+                    h = q[0xf1];
+                    b = q[0xf0];
+                    a->mUnk_13 = b;
+                    a->mUnk_14 = h;
+                }
                 break;
             case 0xfff4:
                 a->mUnk_88 = a->mUnk_88 + 1;
@@ -219,7 +238,7 @@ void func_02099404(MessageWindow *a) {
             default:
                 func_02099d5c(a, c, 0);
                 e = e + 1;
-                if (a->mUnk_5a == 0) {
+                if (a->mUnk_5a < 1) {
                     a->mUnk_8c = a->mUnk_8e;
                 } else if (a->mUnk_8e != 0) {
                     a->mUnk_8c = 1;
@@ -230,7 +249,7 @@ void func_02099404(MessageWindow *a) {
             a->mUnk_88 = a->mUnk_88 + 1;
         }
     }
-    a->mUnk_8c = a->mUnk_8c - 1;
+    a->mUnk_8c--;
     if (e != 0) {
         func_020991c4(a);
         a->mUnk_4d = a->mUnk_4d | 1;

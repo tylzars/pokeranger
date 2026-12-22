@@ -8,8 +8,8 @@
 
 #pragma thumb on
 
-// non-matching: size, frame: sub sp is #100 against #92 (8 more bytes of locals); the code from the base constructor
-// call to the copy of *b is the same; 20 bytes smaller
+enum Unk020555a8A { Unk020555a8A_0 };
+
 MapBg::MapBg(Unk02096248C *b) {
     s32 c;
     s32 d;
@@ -62,7 +62,7 @@ MapBg::MapBg(Unk02096248C *b) {
         DC_FlushRange(mUnk_68, 32);
         mUnk_88 = mUnk_64;
         mUnk_70 = mUnk_68;
-    } else if (mUnk_10.mUnk_28 == 0) {
+    } else if (((const Unk02096248C *) &mUnk_10)->mUnk_28 == 0) {
         mUnk_e4.mUnk_00 = 0;
         mUnk_e4.mUnk_02 = 0xff;
         mUnk_e4.mUnk_0c[1] = 0;
@@ -78,7 +78,7 @@ MapBg::MapBg(Unk02096248C *b) {
         } else {
             t = func_02055b20(mUnk_10.mUnk_2c, mUnk_10.mUnk_20, mUnk_10.mUnk_10);
         }
-        if (t.mUnk_0c[0] != -1) {
+        if (((const Unk02096248D *) &t)->mUnk_0c[0] != -1) {
             mUnk_e4.mUnk_0c[0] = t.mUnk_0c[0];
             mUnk_e4.mUnk_0c[1] = t.mUnk_0c[1];
             mUnk_e4.mUnk_0c[2] = t.mUnk_0c[2];
@@ -102,7 +102,7 @@ MapBg::MapBg(Unk02096248C *b) {
         } else {
             mUnk_60 = 0;
         }
-        if (t.mUnk_00 != -1) {
+        if (((const Unk02096248D *) &t)->mUnk_00 != -1) {
             mUnk_e4.mUnk_00 = t.mUnk_00;
             mUnk_e4.mUnk_02 = t.mUnk_02;
             g = (mUnk_e4.mUnk_02 - mUnk_e4.mUnk_00 + 1) * 2;
@@ -112,7 +112,7 @@ MapBg::MapBg(Unk02096248C *b) {
         } else {
             mUnk_64 = 0;
         }
-        if (t.mUnk_04[0] != -1) {
+        if (((const Unk02096248D *) &t)->mUnk_04[0] != -1) {
             mUnk_e4.mUnk_04[0] = t.mUnk_04[0];
             mUnk_e4.mUnk_04[1] = t.mUnk_04[1];
             mUnk_e4.mUnk_04[2] = t.mUnk_04[2];
@@ -149,8 +149,8 @@ MapBg::MapBg(Unk02096248C *b) {
         mUnk_84 = 256 / c;
         mUnk_86 = 192 / c;
         while (mUnk_10.mUnk_28 * (mUnk_10.mUnk_28 * ((mUnk_84 + 1) * (mUnk_86 + 1))) < 0x400) {
-            mUnk_84 = mUnk_84 + 1;
-            mUnk_86 = mUnk_86 + 1;
+            mUnk_84++;
+            mUnk_86++;
         }
         c = (mUnk_84 * mUnk_86) * 2;
         mUnk_78 = func_020b20e8(c);
@@ -167,17 +167,24 @@ MapBg::MapBg(Unk02096248C *b) {
     k = 0;
     if (mUnk_10.mUnk_01 == 0) {
         if (mUnk_10.mUnk_28 == 0 || mUnk_10.mUnk_28 > 0) {
-            s32 m = 31;
-            u16 *q = (u16 *) ((u8 *) mUnk_10.mUnk_14 + 2);
-            s32 n = mUnk_10.mUnk_18 >> 1;
+            s32 m;
+            s32 v;
+            s32 u;
+            s32 r;
+            s32 w;
+            u16 *q;
+            s32 n;
+            m = 31;
+            q = (u16 *) ((u8 *) mUnk_10.mUnk_14 + 2);
+            n = (u32) mUnk_10.mUnk_18 >> 1;
             s32 x = 31;
             s32 y = 31;
             s32 z = 31;
-            for (c = 1; c < n; c++) {
-                s32 u = *q;
-                s32 v = u & x;
-                s32 w = (u >> 5) & y;
-                s32 r = (u >> 10) & z;
+            for (c = 1; c < n; c++, q++) {
+                u = *q;
+                v = u & x;
+                w = (u >> 5) & y;
+                r = (u >> 10) & z;
                 if (v > w) {
                     if (v <= r) {
                         v = r;
@@ -192,12 +199,11 @@ MapBg::MapBg(Unk02096248C *b) {
                     m = v;
                     k = c;
                 }
-                q++;
             }
         }
     }
     u8 *o = mUnk_98;
-    for (u32 l = 0; l < 0x40; l++) {
+    for (Unk020555a8A l = Unk020555a8A_0; (u32) l < 0x40; l = (Unk020555a8A) (l + 1)) {
         *o = k;
         o++;
     }

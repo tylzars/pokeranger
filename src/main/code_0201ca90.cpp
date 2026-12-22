@@ -7,10 +7,11 @@ void func_0201ce14(Unk0201c9c4 *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32
     func_0201ca90(a, b, c, d, e, f, g, h, i, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// non-matching: frame, regs, order: x in r5, inner counter in r6 vs x in r3, inner counter in r2 in the first loop;
-// stack words ldr r0 [pc] at +0xa0 vs movs r5 #32; 126 words differ (first +0x60)
+// non-matching: frame, regs, order: x in r5 and the second counter of the first loop in r6 vs r3 and r2; 32 held in r1
+// at +0x70 vs movs r5, #32 at +0xa0; 114 words differ (first +0x60)
 void func_0201ca90(Unk0201c9c4 *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 l, u32 m,
                    u32 n, u32 o, u32 p, u32 q) {
+    s32 v6;
     u32 v1[8];
     u32 v2[8];
     u32 v3[8];
@@ -116,9 +117,9 @@ void func_0201ca90(Unk0201c9c4 *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32
                 } else {
                     v4[x] = v4[x];
                 }
-                for (y = k8; y < 8; y++) {
-                    if (s == a->mUnk_020[y]) {
-                        a->mUnk_020[y] = x;
+                for (v6 = k8; v6 < 8; v6++) {
+                    if (s == a->mUnk_020[v6]) {
+                        a->mUnk_020[v6] = x;
                     }
                 }
 

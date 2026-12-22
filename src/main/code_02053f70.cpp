@@ -131,14 +131,14 @@ void func_02054714(MapBg *a, s32 b, s32 c) {
     a->mUnk_56 = c - a->mUnk_5a;
     r = (s16 *) a->mUnk_80;
     s = (s16 *) a->mUnk_7c;
-    e = a->mUnk_10.mUnk_28;
     t = (func_02054d94(a) != 0) ? 0 : (s16 *) a->mUnk_78;
+    e = a->mUnk_10.mUnk_28;
     f = a->mUnk_86;
     g = a->mUnk_84;
     h = a->mUnk_5c / e;
     i = a->mUnk_5e / e;
     if (t == 0) {
-        j = a->mUnk_10.mUnk_26 * a->mUnk_10.mUnk_24;
+        j = a->mUnk_10.mUnk_24 * a->mUnk_10.mUnk_26;
         for (k = 0; k < j; k++) {
             r[k] = -1;
         }
@@ -210,7 +210,7 @@ void func_02054714(MapBg *a, s32 b, s32 c) {
                 for (h = 0; h < n; h++) {
                     i = o + h;
                     if (i >= 0 && i < a->mUnk_84 * n && p + g >= 0 && p + g < a->mUnk_86 * n) {
-                        r[n * ((p + g) * a->mUnk_84) + i] = k * n * n + q + 1;
+                        r[(p + g) * (a->mUnk_84 * n) + i] = k * n * n + q + 1;
                     }
                     q++;
                 }
@@ -223,10 +223,12 @@ void func_02054714(MapBg *a, s32 b, s32 c) {
     f = a->mUnk_84 * e;
     g = a->mUnk_86 * e;
     for (k = 0; k < g; k++) {
+        s32 x = (s32) a->mUnk_74 + k * f * 2;
+        s32 y = k * a->mUnk_48 * 2;
         if (a->mUnk_46 == 2) {
-            func_020b6674(data_020f5008, 58, (s32) a->mUnk_74 + k * f * 2, k * a->mUnk_48 * 2, f * 2);
+            func_020b6674(data_020f5008, 58, x, y, f * 2);
         } else if (a->mUnk_46 == 3) {
-            func_020b6674(data_020f5008, 59, (s32) a->mUnk_74 + k * f * 2, k * a->mUnk_48 * 2, f * 2);
+            func_020b6674(data_020f5008, 59, x, y, f * 2);
         }
     }
 }

@@ -7,7 +7,6 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-// non-matching: size, frame: sub sp, sp, #164 vs sub sp, sp, #172; 0x894 vs 0x87c; 292 words differ (first +0x94)
 void func_020d9978(Unk020da588D *a, Unk020da588B *b, u8 *c) {
     u8 h;
     u8 *p;
@@ -22,6 +21,12 @@ void func_020d9978(Unk020da588D *a, Unk020da588B *b, u8 *c) {
     u32 k;
     s32 r;
     s32 s;
+    u32 t;
+    u32 t2;
+    u32 j1;
+    u32 j2;
+    u32 j3;
+    s32 r3;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -52,8 +57,7 @@ void func_020d9978(Unk020da588D *a, Unk020da588B *b, u8 *c) {
     s32 v28;
     s32 v29;
     s32 v30;
-    s32 v31;
-    s32 v32;
+    s32 v31[2];
     s32 v33;
     s32 v34;
     s32 v35;
@@ -91,57 +95,61 @@ void func_020d9978(Unk020da588D *a, Unk020da588B *b, u8 *c) {
                 b->mUnk_08 = q + 4;
                 break;
             case 3:
-                i = h & 64;
+                i = b->mUnk_08[0] & 64;
                 q = func_020d931c(p + 1, &v3);
                 q = func_020d931c(q, &v4);
                 n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                q = q + 4;
+                p = q + 4;
                 if ((i != 0 ? (u8) a->mUnk_1c.mUnk_00[v3] : ((u8 *) a->mUnk_18)[v3]) != 0) {
                     n((s32) a->mUnk_18 + v4, d);
                 }
-                b->mUnk_08 = q;
+                b->mUnk_08 = p;
                 break;
             case 4:
-                i = h & 32;
+                i = b->mUnk_08[0] & 32;
                 q = func_020d931c(p + 1, &v5);
                 n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                q = q + 4;
-                n((i != 0 ? a->mUnk_1c.mUnk_00[v5] : *(s32 *) ((u8 *) a->mUnk_18 + v5)), d);
-                b->mUnk_08 = q;
+                p = q + 4;
+                n(i != 0 ? a->mUnk_1c.mUnk_00[v5] : *(s32 *) ((u8 *) a->mUnk_18 + v5), d);
+                b->mUnk_08 = p;
                 break;
             case 5:
                 q = func_020d931c(p + 1, &v6);
                 q = func_020d9284(q, &v7);
                 q = func_020d9284(q, &v8);
                 n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
+                p = q + 4;
                 r = (s32) a->mUnk_18 + v6;
-                r = v7 * v8 + r;
-                if (v7 != 0) {
+                k = v7;
+                r += k * v8;
+                if (k != 0) {
                     do {
                         r = r - v8;
                         n(r, d);
-                        v7--;
-                    } while (v7 != 0);
+                        k--;
+                    } while (k != 0);
                 }
-                b->mUnk_08 = q + 4;
+                b->mUnk_08 = p;
                 break;
             case 6:
-                i = h & 32;
+                i = b->mUnk_08[0] & 32;
                 q = func_020d931c(p + 1, &v9);
                 q = func_020d931c(q, &v10);
                 n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                q = q + 4;
-                n((i != 0 ? a->mUnk_1c.mUnk_00[v9] : *(s32 *) ((u8 *) a->mUnk_18 + v9)) + v10, e);
-                b->mUnk_08 = q;
+                p = q + 4;
+                r = i != 0 ? a->mUnk_1c.mUnk_00[v9] : *(s32 *) ((u8 *) a->mUnk_18 + v9);
+                n(r + v10, e);
+                b->mUnk_08 = p;
                 break;
             case 7:
-                i = h & 32;
+                i = b->mUnk_08[0] & 32;
                 q = func_020d931c(p + 1, &v11);
                 q = func_020d931c(q, &v12);
                 n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                q = q + 4;
-                n((i != 0 ? a->mUnk_1c.mUnk_00[v11] : *(s32 *) ((u8 *) a->mUnk_18 + v11)) + v12, d);
-                b->mUnk_08 = q;
+                p = q + 4;
+                r = i != 0 ? a->mUnk_1c.mUnk_00[v11] : *(s32 *) ((u8 *) a->mUnk_18 + v11);
+                n(r + v12, d);
+                b->mUnk_08 = p;
                 break;
             case 8:
                 j = h & 32;
@@ -149,52 +157,57 @@ void func_020d9978(Unk020da588D *a, Unk020da588B *b, u8 *c) {
                 q = func_020d931c(q, &v14);
                 q = func_020d931c(q, &v15);
                 n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                q = q + 4;
+                p = q + 4;
                 if (((h & 64) != 0 ? (s16) a->mUnk_1c.mUnk_00[v13] : *(s16 *) ((u8 *) a->mUnk_18 + v13)) != 0) {
-                    n((j != 0 ? a->mUnk_1c.mUnk_00[v14] : *(s32 *) ((u8 *) a->mUnk_18 + v14)) + v15, d);
+                    r = j != 0 ? a->mUnk_1c.mUnk_00[v14] : *(s32 *) ((u8 *) a->mUnk_18 + v14);
+                    n(r + v15, d);
                 }
-                b->mUnk_08 = q;
+                b->mUnk_08 = p;
                 break;
             case 9:
-                i = h & 32;
+                i = b->mUnk_08[0] & 32;
                 q = func_020d931c(p + 1, &v16);
                 q = func_020d931c(q, &v17);
                 q = func_020d9284(q, &v18);
                 q = func_020d9284(q, &v19);
                 n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                if (i == 0) {
-                    r = *(s32 *) ((u8 *) a->mUnk_18 + v16) + v17;
+                p = q + 4;
+                if (i != 0) {
+                    r = a->mUnk_1c.mUnk_00[v16];
+                    r += v17;
                 } else {
-                    r = a->mUnk_1c.mUnk_00[v16] + v17;
+                    r = *(s32 *) ((u8 *) a->mUnk_18 + v16);
+                    r += v17;
                 }
-                r = v18 * v19 + r;
-                if (v18 != 0) {
+                t2 = v18;
+                r += t2 * v19;
+                if (t2 != 0) {
                     do {
                         r = r - v19;
                         n(r, d);
-                        v18--;
-                    } while (v18 != 0);
+                        t2--;
+                    } while (t2 != 0);
                 }
-                b->mUnk_08 = q + 4;
+                b->mUnk_08 = p;
                 break;
             case 10:
-                i = h & 32;
+                i = b->mUnk_08[0] & 32;
                 q = func_020d931c(p + 1, &v20);
                 o = (void (*)(s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                q = q + 4;
+                p = q + 4;
                 o((i != 0 ? a->mUnk_1c.mUnk_00[v20] : *(s32 *) ((u8 *) a->mUnk_18 + v20)));
-                b->mUnk_08 = q;
+                b->mUnk_08 = p;
                 break;
             case 11:
-                j = h & 32;
+                j1 = h & 32;
                 q = func_020d931c(p + 1, &v21);
                 q = func_020d931c(q, &v22);
                 o = (void (*)(s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                q = q + 4;
+                p = q + 4;
                 if (((h & 64) != 0 ? (u8) a->mUnk_1c.mUnk_00[v21] : ((u8 *) a->mUnk_18)[v21]) != 0) {
-                    o((j != 0 ? a->mUnk_1c.mUnk_00[v22] : *(s32 *) ((u8 *) a->mUnk_18 + v22)));
+                    o((j1 != 0 ? a->mUnk_1c.mUnk_00[v22] : *(s32 *) ((u8 *) a->mUnk_18 + v22)));
                 }
-                b->mUnk_08 = q;
+                b->mUnk_08 = p;
                 break;
             case 12:
                 if (c == p) {
@@ -206,10 +219,11 @@ void func_020d9978(Unk020da588D *a, Unk020da588B *b, u8 *c) {
                 q = func_020d931c(p + 1, &v25);
                 g = (Unk020d9978C *) ((u8 *) a->mUnk_18 + v25);
                 if (g->mUnk_08 != 0) {
-                    if (a->mUnk_04 == g->mUnk_00) {
+                    s = g->mUnk_00;
+                    if (a->mUnk_04 == s) {
                         a->mUnk_08 = (u32) g->mUnk_08;
                     } else {
-                        g->mUnk_08(g, d);
+                        g->mUnk_08((void *) s, d);
                     }
                 }
                 b->mUnk_08 = q;
@@ -224,49 +238,55 @@ void func_020d9978(Unk020da588D *a, Unk020da588B *b, u8 *c) {
                 b->mUnk_08 = q + v26 * 4;
                 break;
             case 16:
-                i = h & 32;
+                i = b->mUnk_08[0] & 32;
                 q = func_020d931c(p + 1, &v29);
                 q = func_020d931c(q, &v30);
-                v32 = (u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24;
-                q = func_020d931c(q + 4, &v31);
+                v31[1] = (u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24;
+                q = func_020d931c(q + 4, &v31[0]);
                 n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                q = q + 4;
-                n((i != 0 ? a->mUnk_1c.mUnk_00[v29] : *(s32 *) ((u8 *) a->mUnk_18 + v29)) + v30, v32 + v31);
-                b->mUnk_08 = q;
+                p = q + 4;
+                r = i != 0 ? a->mUnk_1c.mUnk_00[v29] : *(s32 *) ((u8 *) a->mUnk_18 + v29);
+                n(r + v30, v31[1] + v31[0]);
+                b->mUnk_08 = p;
                 break;
             case 17:
-                i = h & 32;
+                i = b->mUnk_08[0] & 32;
                 q = func_020d931c(p + 1, &v33);
                 q = func_020d931c(q, &v35);
-                j = *q++ & 32;
+                j2 = *q++ & 32;
                 q = func_020d931c(q, &v34);
                 q = func_020d931c(q, &v36);
                 n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                q = q + 4;
-                n((i != 0 ? a->mUnk_1c.mUnk_00[v33] : *(s32 *) ((u8 *) a->mUnk_18 + v33)) + v35,
-                  (j != 0 ? a->mUnk_1c.mUnk_00[v34] : *(s32 *) ((u8 *) a->mUnk_18 + v34)) + v36);
-                b->mUnk_08 = q;
+                p = q + 4;
+                r = i != 0 ? a->mUnk_1c.mUnk_00[v33] : *(s32 *) ((u8 *) a->mUnk_18 + v33);
+                s = j2 != 0 ? a->mUnk_1c.mUnk_00[v34] : *(s32 *) ((u8 *) a->mUnk_18 + v34);
+                n(r + v35, s + v36);
+                b->mUnk_08 = p;
                 break;
             case 18:
-                i = h & 32;
+                i = b->mUnk_08[0] & 32;
                 q = func_020d931c(p + 1, &v37);
-                j = *q++ & 32;
+                j3 = *q++ & 32;
                 q = func_020d931c(q, &v38);
                 q = func_020d9284(q, &v39);
                 n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                q = q + 4;
-                r = (i != 0 ? a->mUnk_1c.mUnk_00[v37] : *(s32 *) ((u8 *) a->mUnk_18 + v37));
-                s = (j != 0 ? a->mUnk_1c.mUnk_00[v38] : *(s32 *) ((u8 *) a->mUnk_18 + v38));
-                r = r + s;
-                k = (u32) s / v39;
-                if (k != 0) {
-                    do {
-                        r = r - v39;
-                        n(r, d);
-                        k--;
-                    } while (k != 0);
+                p = q + 4;
+                if (i != 0) {
+                    r3 = a->mUnk_1c.mUnk_00[v37];
+                } else {
+                    r3 = *(s32 *) ((u8 *) a->mUnk_18 + v37);
                 }
-                b->mUnk_08 = q;
+                s = (j3 != 0 ? a->mUnk_1c.mUnk_00[v38] : *(s32 *) ((u8 *) a->mUnk_18 + v38));
+                r3 = r3 + s;
+                t = (u32) s / v39;
+                if (t != 0) {
+                    do {
+                        r3 = r3 - v39;
+                        n(r3, d);
+                        t--;
+                    } while (t != 0);
+                }
+                b->mUnk_08 = p;
                 break;
             case 19:
                 b->mUnk_08 = func_020d931c(p + 1, &v40);

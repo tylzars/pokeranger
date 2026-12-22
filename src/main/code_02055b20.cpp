@@ -7,8 +7,6 @@
 
 #pragma thumb off
 
-// non-matching: frame, regs, order: case 7 e, g, h in r6, r2, r1 vs r4, r3, r2 and n loaded after the f/h swap vs
-// before it; case 8 counter and pointer in r1, r0 vs fp, r1; 36 words differ (first +0x218)
 s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
     s32 r = 0;
     s32 i;
@@ -99,13 +97,13 @@ s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
                         }
                         n = a->mUnk_18;
                         f -= a->mUnk_1a;
-                        h -= a->mUnk_1a;
-                        o = h - f + 1;
                         g -= n;
                         m -= n;
                         x = a->mUnk_2e * (g - m + 1);
+                        h -= a->mUnk_1a;
+                        o = h - f + 1;
                         v = a->mUnk_1c - n + 1;
-                        for (u = 0; u < (u32) o; u++) {
+                        for (u = 0; u < o; u++) {
                             w = a->mUnk_2e * (k + (l + u << 4));
                             y = a->mUnk_28 + w;
                             MI_CpuCopy8(a->mUnk_08 + a->mUnk_2e * (v * (f + u) + m), y, x);
@@ -123,23 +121,33 @@ s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
 
                 case 8:
                     if (b != -1) {
-                        Unk02055b20A *q = a->mUnk_34;
-                        u16 v1 = q->mUnk_02h;
-                        u16 v2 = q->mUnk_04h;
+                        Unk02055b20A *q;
+                        u16 v1;
+                        u16 v2;
+                        u32 k;
                         u32 w;
-                        u16 v3 = q->mUnk_06h;
-                        u16 v4 = q[1].mUnk_00;
-                        s32 e = v1 & 15;
-                        s32 m = e;
-                        s32 f = v1 >> 4;
-                        s32 g = v2 & 15;
-                        s32 h = v2 >> 4;
-                        s32 n = v3 * 2;
+                        u16 v3;
+                        u16 v4;
+                        s32 e;
+                        s32 m;
+                        s32 f;
+                        s32 g;
+                        s32 h;
                         u32 v;
                         u32 u;
                         u32 o;
                         u16 *y;
                         u16 *z;
+                        q = a->mUnk_34;
+                        v3 = q->mUnk_06h;
+                        v1 = q->mUnk_02h;
+                        e = v1 & 15;
+                        m = e;
+                        v2 = q->mUnk_04h;
+                        g = v2 & 15;
+                        f = v1 >> 4;
+                        v4 = q[1].mUnk_00;
+                        h = v2 >> 4;
                         if (e > g) {
                             m = g;
                             g = e;
@@ -152,11 +160,14 @@ s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
                         v = g - m + 1;
                         o = h - f + 1;
                         for (u = 0; u < o; u++) {
+                            k = f + u;
+                            k = m + (k << 4);
                             j = a->mUnk_2c * (v4 + u);
-                            y = (u16 *) ((u8 *) (a->mUnk_24 + j) + n);
+                            y = a->mUnk_24 + j;
+                            y += v3;
                             z = y;
                             for (w = 0; w < v; w++, z++) {
-                                *z = m + (f + u << 4) + w;
+                                *z = k + w;
                             }
 
                             DC_FlushRange(y, v);

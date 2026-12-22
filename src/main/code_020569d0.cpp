@@ -15,26 +15,35 @@ static inline s32 func_020569d0_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-// non-matching: size, frame: sub sp #140 vs #132; six zero stores at six pool offsets vs a loop of two iterations
-// with stride 24 and three stores; the allocation result in r5 vs r6; the pool-offset load at +0xb8 in r6 vs r7; spill
-// slot sp+44 vs sp+36; the shift mask in r5 vs r3 at +0xd8; 32 bytes larger
+static inline Unk02003260X *func_020569d0_inline2(s32 a) {
+    MapMgr *g = data_020f44bc;
+    u32 b = 1 << a;
+    s32 i;
+    if (b != 0) {
+        for (i = 0; i < 32; i++) {
+            if ((b & 1) != 0) {
+                return &g->mUnk_6f3c[i];
+            }
+            b >>= 1;
+        }
+    }
+    return 0;
+}
+
 MapData::MapData(s32 a) {
     FSFile f;
     Unk020b4f84 *t;
     Unk02003260P *p;
-    Unk02003260X *e;
     Unk02003260U *l;
     const u8 *q;
     const u8 *r;
     const u8 *w;
     const u8 *x;
     s32 i;
-    s32 j;
     s32 k;
     s32 n;
     s32 c;
     s32 d;
-    u32 m;
     s32 s8;
     s32 s1;
     s32 s10;
@@ -54,12 +63,11 @@ MapData::MapData(s32 a) {
         mUnk_000c = 1;
     }
     p = &data_020f44bc->mUnk_6f38[mUnk_04];
-    mUnk_0318 = 0;
-    mUnk_031c = 0;
-    mUnk_0320 = 0;
-    mUnk_0330 = 0;
-    mUnk_0334 = 0;
-    mUnk_0338 = 0;
+    for (i = 0; i < 2; i++) {
+        *(s32 *) ((u8 *) this + i * 24 + 0x318) = 0;
+        *(s32 *) ((u8 *) this + i * 24 + 0x31c) = 0;
+        *(s32 *) ((u8 *) this + i * 24 + 0x320) = 0;
+    }
     func_020cbe2c(&f);
     func_020b45b8(&f, p->mUnk_00);
     mUnk_0310 = func_020b20e8((func_020b4554(&f) + 4) >> 2 << 2);
@@ -74,32 +82,21 @@ MapData::MapData(s32 a) {
     }
     mUnk_0314 = t;
     for (i = 0; i < 32; i++) {
-        MapMgr *g = data_020f44bc;
-        e = 0;
-        j = 0;
-        m = 1 << i;
-        if (m != 0) {
-            for (; j < 32; j++) {
-                u32 t = m & 1;
-                if (t != 0) {
-                    e = &g->mUnk_6f3c[j];
-                    break;
-                }
-                m >>= 1;
-            }
-        }
-        mUnk_0010[i].mUnk_00 = e->mUnk_0c.mUnk_00;
-        mUnk_0010[i].mUnk_02 = e->mUnk_0c.mUnk_02;
-        mUnk_0010[i].mUnk_04 = e->mUnk_0c.mUnk_04;
-        mUnk_0010[i].mUnk_06 = e->mUnk_0c.mUnk_06;
-        mUnk_0010[i].mUnk_08 = e->mUnk_0c.mUnk_08;
+        Unk02003260V *v = &func_020569d0_inline2(i)->mUnk_0c;
+        mUnk_0010[i].mUnk_00 = v->mUnk_00;
+        mUnk_0010[i].mUnk_02 = v->mUnk_02;
+        mUnk_0010[i].mUnk_04 = v->mUnk_04;
+        mUnk_0010[i].mUnk_06 = v->mUnk_06;
+        mUnk_0010[i].mUnk_08 = v->mUnk_08;
     }
     l = p->mUnk_20;
     if (l != 0) {
         for (i = 0; l[i].mUnk_00 != 0; i++) {
-            m = l[i].mUnk_00;
+            u32 m = l[i].mUnk_00;
+            s32 j;
             for (j = 0; j < 32; j++) {
-                if ((m & 1) != 0) {
+                u32 t = m & 1;
+                if (t != 0) {
                     mUnk_0010[j].mUnk_00 = l[i].mUnk_04.mUnk_00;
                     mUnk_0010[j].mUnk_02 = l[i].mUnk_04.mUnk_02;
                     mUnk_0010[j].mUnk_04 = l[i].mUnk_04.mUnk_04;
@@ -127,8 +124,8 @@ MapData::MapData(s32 a) {
         c = (b->mUnk_02 + 1) / c;
         mUnk_031c = b->mUnk_08;
         mUnk_0320 = b->mUnk_0c;
-        mUnk_0324 = b->mUnk_00 >> 3;
-        mUnk_0326 = b->mUnk_02 >> 3;
+        mUnk_0324 = (u32) b->mUnk_00 >> 3;
+        mUnk_0326 = (u32) b->mUnk_02 >> 3;
         mUnk_0318 = (s32) func_020b20e8(b->mUnk_06 * (b->mUnk_06 * (k * c)) * 2);
         mUnk_0348 = k;
         mUnk_034a = c;
@@ -168,15 +165,13 @@ MapData::MapData(s32 a) {
             x = q + ((q[13] << 8) + q[12]);
             for (k = 0; k < d; k++) {
                 if (func_020d57d8(x, data_020e7150, 4) == 0) {
+                    u32 b0 = (x[8] + ((x[9] << 8) + ((x[11] << 24) + (x[10] << 16))));
+                    u32 b1 = (x[12] + ((x[13] << 8) + ((x[15] << 24) + (x[14] << 16))));
                     s8 = (s32) (x + 20);
                     if ((x[16] + ((x[17] << 8) + ((x[19] << 24) + (x[18] << 16)))) == 0) {
-                        s1 = ((x[8] + ((x[9] << 8) + ((x[11] << 24) + (x[10] << 16)))) *
-                              (x[12] + ((x[13] << 8) + ((x[15] << 24) + (x[14] << 16)))))
-                             << 5;
+                        s1 = (b0 * b1) << 5;
                     } else {
-                        s1 = ((x[8] + ((x[9] << 8) + ((x[11] << 24) + (x[10] << 16)))) *
-                              (x[12] + ((x[13] << 8) + ((x[15] << 24) + (x[14] << 16)))))
-                             << 6;
+                        s1 = (b0 * b1) << 6;
                     }
                     break;
                 } else if (func_020d57d8(x, data_020e7148, 4) == 0) {
@@ -195,12 +190,12 @@ MapData::MapData(s32 a) {
             x = r + ((r[13] << 8) + r[12]);
             for (k = 0; k < d; k++) {
                 if (func_020d57d8(x, data_020e7120, 4) == 0) {
+                    u32 b1 = (x[12] + ((x[13] << 8) + ((x[15] << 24) + (x[14] << 16))));
                     s10 = (s32) (x + 16);
-                    if ((x[8] + ((x[9] << 8) + ((x[11] << 24) + (x[10] << 16)))) == 1 &&
-                        (x[12] + ((x[13] << 8) + ((x[15] << 24) + (x[14] << 16)))) == 16) {
-                        s14 = 0x20;
+                    if ((x[8] + ((x[9] << 8) + ((x[11] << 24) + (x[10] << 16)))) == 0x100 && b1 == 16) {
+                        s14 = 0x2000;
                     } else {
-                        s14 = 2;
+                        s14 = 0x200;
                     }
                     break;
                 } else if (func_020d57d8(x, data_020e7118, 4) == 0) {
@@ -244,12 +239,12 @@ MapData::MapData(s32 a) {
         mUnk_034c = 0;
         mUnk_0350 = 0;
     }
+    Unk020519ccT *u;
     Unk020519ccS *g = mUnk_0350;
     if (g == 0 || g->mUnk_10 == 0) {
         mUnk_0360 = 0;
     } else {
-        Unk020519ccT *u = g->mUnk_10;
-        for (; u != 0; u++) {
+        for (u = g->mUnk_10; u != 0; u++) {
             if (u >= g->mUnk_00) {
                 mUnk_0360 = u - g->mUnk_10;
                 break;

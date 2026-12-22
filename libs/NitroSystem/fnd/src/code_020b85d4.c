@@ -2,7 +2,6 @@
 #include "code_020badb8.h"
 #include "cpu_copy_fill_2.h"
 
-// non-matching: size, frame: 0x800 vs 0x804; 99 words differ
 s32 func_020b85d4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d, Unk020ba6f4B *e, Unk020b9328 *f) {
     s32 v1 = 0;
     s32 v2;
@@ -82,9 +81,7 @@ s32 func_020b85d4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
         }
         func_020bbf98(h, n);
     }
-    t = c->mUnk_04 * q;
-    t = t * 2 + 7;
-    t = k * n + t / 4;
+    t = k * n + (c->mUnk_04 * q * 2 + 7) / 4;
     p0 = &e->mUnk_04[e->mUnk_00++];
     p1 = &e->mUnk_04[e->mUnk_00++];
     p2 = &e->mUnk_04[e->mUnk_00++];
@@ -107,16 +104,16 @@ s32 func_020b85d4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     v6 = p1->mUnk_00;
     u2 = p2->mUnk_00;
     u3 = p3->mUnk_00;
-    v5[0] = p0->mUnk_00;
     r7 = g->mUnk_48;
     r5 = g->mUnk_20.mUnk_00;
+    v5[0] = p0->mUnk_00;
     func_020ba6f4(u3, h->mUnk_00, n, g->mUnk_0c.mUnk_00, n);
     func_020b9d3c(v5[0], u3, r5, n, r7);
     if (k > 1) {
         func_020b9e7c(u3, v5[0], n, v6);
         func_020b9d3c(v6, u3, r5, n, r7);
         for (i = 1; i < k; i++) {
-            v5[i] = (u32 *) ((u8 *) v5[i - 1] + (n << 2));
+            v5[i] = v5[i - 1] + n;
             func_020ba6f4(u3, v5[i - 1], n, v6, n);
             func_020b9d3c(v5[i], u3, r5, n, r7);
         }
@@ -127,12 +124,12 @@ s32 func_020b85d4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
         x = *s++;
         while (*s == 255 && x == 0) {
             y += 256;
-            s += 2;
-            x = s[-1];
+            s++;
+            x = *s++;
         }
         y += *s++ + 1;
     }
-    MI_CpuCopy8(v5[x >> 1], u2, n * 4);
+    MI_CpuCopy8(v5[x >> 1], u2, n * sizeof(u32));
     if (y != 0) {
         v = 255;
         w = 0;
@@ -155,21 +152,22 @@ s32 func_020b85d4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
                 x = *s++;
                 while (*s == 255 && x == 0) {
                     y += 256;
-                    s += 2;
-                    x = s[-1];
+                    s++;
+                    x = *s++;
                 }
                 y += *s++ + 1;
             }
             if (x == 0 && y == 0) {
                 break;
             }
-            if (y == 0 && x == 1) {
+            if (y != 0 || x != 1) {
+                func_020ba6f4(u3, u2, n, v5[x >> 1], n);
+                func_020b9d3c(u2, u3, r5, n, r7);
+            } else {
                 func_020ba6f4(u3, u2, n, h->mUnk_00, n);
                 func_020b9d3c(a->mUnk_00, u3, r5, n, r7);
                 goto fin;
             }
-            func_020ba6f4(u3, u2, n, v5[x >> 1], n);
-            func_020b9d3c(u2, u3, r5, n, r7);
         } while (y != 0);
     }
     for (i = n; i < n * 2; i++) {

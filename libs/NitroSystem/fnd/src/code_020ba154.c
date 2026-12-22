@@ -2,39 +2,38 @@
 #include "code_020badb8.h"
 #include "code_020b916c.h"
 
-// non-matching: frame, regs, order: the parameter a in r7 vs r8; the two halves of v9 kept in r6 and r7 with v10 at
-// [sp, #44] vs the halves at [sp, #44] and [sp, #48] with v10 in fp; 126 words differ (first +0x10)
 s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d, Unk020ba6f4B *e) {
+    s32 v8;
+    u32 y;
+    u32 ya;
+    u32 *r7;
+    u32 v13;
+    u32 v10;
     s32 v1;
+    u32 q;
     s32 j;
+    Unk020ba6f4 t;
+    u32 v7;
     s32 m;
     Unk020ba6f4 *p0;
+    u32 w;
+    s32 r1;
     Unk020ba6f4 *p1;
     Unk020ba6f4 *p2;
     u32 *v2;
     u32 v3;
-    s32 v4;
-    u32 v7;
-    Unk020ba6f4 t;
-    s32 v8;
-    s32 r1;
-    u32 v9;
-    u32 *r7;
-    u32 v10;
-    u32 w;
-    u32 v13;
-    u32 v14;
-    u32 v15;
-    u32 y;
-    u32 q;
     u32 xa;
-    u32 ya;
-    u32 ma;
+    u32 v9;
+    s32 v4;
     u32 na;
-    u32 xb;
-    u32 yb;
     u32 mb;
+    u32 bl;
+    u32 v14;
+    u32 ma;
     u32 nb;
+    u32 v15;
+    u32 al;
+    u32 ah;
 
     if (d->mUnk_04 == 0 || (d->mUnk_04 == 1 && d->mUnk_00[0] == 0)) {
         return 0;
@@ -87,7 +86,7 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     a->mUnk_04 = m;
     v2 = a->mUnk_00 + (m - 1);
     if (!(v4 + 1 <= p0->mUnk_08 ? p0 : func_020bbdc8(p0, v4 + 1))) {
-        return 0;
+        goto fail;
     }
     if (func_020bbaa4(&t, p2) >= 0) {
         if (!func_020baa5c(&t, &t, p2)) {
@@ -101,6 +100,9 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     v2 = v2 - 1;
     j = 0;
     if (m - 1 > 0) {
+        al = v9 & 0xffff;
+        ah = (v9 >> 16) & 0xffff;
+        bl = v3 & 0xffff;
         for (; j < m - 1; j++) {
             t.mUnk_00 = t.mUnk_00 - 1;
             t.mUnk_04 = t.mUnk_04 + 1;
@@ -114,10 +116,10 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
             for (;;) {
                 xa = v7 & 0xffff;
                 ya = (v7 >> 16) & 0xffff;
-                ma = ((v9 >> 16) & 0xffff) * xa;
-                na = (v9 & 0xffff) * ya + ma;
-                v14 = ((v9 >> 16) & 0xffff) * ya;
-                v13 = (v9 & 0xffff) * xa;
+                v13 = al * xa;
+                ma = xa * ah;
+                v14 = ah * ya;
+                na = ya * al + ma;
                 if (na < ma) {
                     v14 += 0x10000;
                 }
@@ -126,12 +128,10 @@ s32 func_020ba154(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
                 if (v13 < ((na & 0xffff) << 16)) {
                     v14++;
                 }
-                xb = v7 & 0xffff;
-                yb = (v7 >> 16) & 0xffff;
-                mb = ((v3 >> 16) & 0xffff) * xb;
-                nb = (v3 & 0xffff) * yb + mb;
-                y = ((v3 >> 16) & 0xffff) * yb;
-                v15 = (v3 & 0xffff) * xb;
+                v15 = bl * xa;
+                mb = xa * ((v3 >> 16) & 0xffff);
+                y = ((v3 >> 16) & 0xffff) * ya;
+                nb = ya * bl + mb;
                 if (nb < mb) {
                     y += 0x10000;
                 }

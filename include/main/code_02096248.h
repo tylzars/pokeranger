@@ -39,8 +39,13 @@ struct Unk02096248G {
 };
 
 struct Unk02096248D {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
+    union {
+        struct {
+            /* 00 */ s16 mUnk_00;
+            /* 02 */ s16 mUnk_02;
+        };
+        /* 00 */ s16 mUnk_00a[2];
+    };
     union {
         /* 04 */ s16 mUnk_04[4];
         /* 04 */ Unk02096248G mUnk_04G;
@@ -55,7 +60,7 @@ struct Unk02096248H {
     /* 00 */ void *mUnk_00;
     /* 04 */ void *mUnk_04;
     /* 08 */ void *mUnk_08;
-    /* 0c */ s16 mUnk_0c;
+    /* 0c */ u16 mUnk_0c;
     /* 0e */ u16 mUnk_0e;
 };
 

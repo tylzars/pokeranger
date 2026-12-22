@@ -18,8 +18,9 @@ static inline s32 func_02059db8_inline2(Unk02040018E *c, s32 n, s32 m) {
     }
     return 0;
 }
-// non-matching: frame, pool, regs, order: the ldrh at +0xea: r0 vs r6; the str at +0xec: sp+48 vs sp+52; the Vec3 copy
-// at +0xfa: pointer in r6 vs r3; 129 words differ (first +0xec)
+// non-matching: frame, regs, order: the str at +0xee: sp+48 vs sp+52; the Vec3 copy at +0xf8: sp+100 vs sp+88; the ldrh
+// at +0x1aa: r0, stored to sp+52 vs r6; the x sum at +0x1c8: stored to v only vs stored to sp+40 and v; 95 words differ
+// (first +0xec)
 void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e) {
     Unk02059db8B *p;
     Unk02003260A *r;

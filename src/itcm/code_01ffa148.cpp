@@ -271,30 +271,37 @@ extern "C" void func_01ffabfc(Obj *a) {
     }
 }
 
-// non-matching: frame, regs, order: the flag at +0x24 held in r9 vs str r0, [sp] after movne and moveq at +0x28; ldr
-// r8, [r1] of the entry pointer at +0x64 vs ldr r9, [r1, r2, lsl #3] at +0x2c; the width in r7 vs r6 at +0xb4; 214
-// words differ (first +0x18)
 extern "C" void func_01ffa804(Obj *a) {
-    Unk020295fcO *q;
     Unk020295fcP *e;
+    s32 n1;
     Unk020f1984B *o;
-    Unk020f1984C *c;
-    s32 cnt, i, f1, f2, v, xc, yc, g, s, r;
-    u32 q1, w;
     s16 x, y;
-    float f3, fy, z1, z2;
-    u8 ba, b2, bc;
-    s32 x2, y2;
+    s32 f1, g, i, v, r, y2, x2;
+    Unk020f1984C *c;
+    s32 k;
+    s32 f2;
+    u32 q1;
+    s32 s;
+    u32 w;
+    float f3, f4, z1, z2;
+    u8 b1, b2, b3;
 
     q1 = a->mUnk_28;
-    q = *((Unk020295fcN *) a->mUnk_1c)->mUnk_04 + a->mUnk_34.mUnk_00;
-    cnt = q->mUnk_04;
-    f1 = (q1 & 2) != 0;
+    k = a->mUnk_34.mUnk_00;
+    n1 = (*((Unk020295fcN *) a->mUnk_1c)->mUnk_04)[k].mUnk_04;
+    switch (q1 & 2) {
+        default:
+            f1 = 1;
+            break;
+        case 0:
+            f1 = 0;
+            break;
+    }
     f2 = a->mUnk_2b;
     if (f2 == -1) {
         f2 = 0;
     }
-    e = q->mUnk_00;
+    e = (*((Unk020295fcN *) a->mUnk_1c)->mUnk_04)[k].mUnk_00;
     if (a->mUnk_20 != 0) {
         w = a->mUnk_20->mUnk_00->mUnk_00;
     } else {
@@ -306,13 +313,11 @@ extern "C" void func_01ffa804(Obj *a) {
         g = (u32) a->mUnk_24->mUnk_04->mUnk_00->mUnk_00 / (a->mUnk_24->mUnk_04->mUnk_05 << 1);
     }
     if ((q1 & 0x400) != 0) {
-        e = (Unk020295fcP *) ((u16 *) e + (cnt - 1) * 3);
+        e = (Unk020295fcP *) ((u16 *) e + (n1 - 1) * 3);
     }
-    i = 0;
     z1 = 0;
     z2 = 0;
-    x = 0;
-    for (i = 0; i < cnt; i++) {
+    for (i = 0; i < n1; i++) {
         o = func_020295e4(a);
         x = 0;
         y = x;
@@ -325,17 +330,17 @@ extern "C" void func_01ffa804(Obj *a) {
             } else {
                 y2 = e->mUnk_00 & 0xff;
             }
-            ba = (e->mUnk_00 & 0xc000) >> 14;
             if ((e->mUnk_02 & 0x100) != 0) {
                 x2 = (e->mUnk_02 & 0x1ff) - 0x200;
             } else {
                 x2 = e->mUnk_02 & 0x1ff;
             }
+            b1 = (e->mUnk_00 & 0xc000) >> 14;
             b2 = (e->mUnk_02 & 0xc000) >> 14;
-            xc = x2 + (data_020e646c[ba * 4 + b2] >> 1);
-            y2 = y2 + (data_020e6460[ba * 4 + b2] >> 1);
-            if (xc != 0) {
-                f3 = (float) (xc * (v - 0x1000)) / (float) v;
+            x2 = x2 + (data_020e646c[b1][b2] >> 1);
+            y2 = y2 + (data_020e6460[b1][b2] >> 1);
+            if (x2 != 0) {
+                f3 = (float) (x2 * (v - 0x1000)) / (float) v;
                 if (f3 >= z1) {
                     x = (s32) (1.0f + f3);
                 } else {
@@ -343,18 +348,18 @@ extern "C" void func_01ffa804(Obj *a) {
                 }
             }
             if (y2 != 0) {
-                fy = (float) (y2 * (r - 0x1000)) / (float) r;
-                if (fy >= z2) {
-                    y = (s32) (1.0f + fy);
+                f4 = (float) (y2 * (r - 0x1000)) / (float) r;
+                if (f4 >= z2) {
+                    y = (s32) (1.0f + f4);
                 } else {
-                    y = (s32) (fy - 1.0f);
+                    y = (s32) (f4 - 1.0f);
                 }
             }
         }
-        o->mUnk_00_0 =
-            (e->mUnk_00 & 0xff00) | ((a->mUnk_08 + ((e->mUnk_00 & 0xff) - y) + (a->mUnk_34.mUnk_0c >> 8)) & 0xff);
-        o->mUnk_00_2 =
-            (e->mUnk_02 & 0xfe00) | ((a->mUnk_04 + ((e->mUnk_02 & 0x1ff) - x) + (a->mUnk_34.mUnk_0a >> 8)) & 0x1ff);
+        s32 n = a->mUnk_08 + ((e->mUnk_00 & 0xff) - y);
+        o->mUnk_00_0 = (e->mUnk_00 & 0xff00) | ((n + (a->mUnk_34.mUnk_0c >> 8)) & 0xff);
+        s32 p = a->mUnk_04 + ((e->mUnk_02 & 0x1ff) - x);
+        o->mUnk_00_2 = (e->mUnk_02 & 0xfe00) | ((p + (a->mUnk_34.mUnk_0a >> 8)) & 0x1ff);
         o->mUnk_04 = e->mUnk_04 & 0xf3ff;
         o->mUnk_04 += (w >> 5) | ((g + a->mUnk_2d) << 12);
         if ((a->mUnk_28 & 0x400) != 0) {
@@ -368,17 +373,16 @@ extern "C" void func_01ffa804(Obj *a) {
             o->mUnk_00_w &= ~0x1000;
         }
         o->mUnk_04 = (o->mUnk_04 & ~0xc00) | (a->mUnk_2c << 10);
-        bc = a->mUnk_2e;
-        if (bc != 0) {
-            o->mUnk_00_w = (o->mUnk_00_w & ~0xc00) | (bc << 10);
+        b3 = a->mUnk_2e;
+        if (b3 != 0) {
+            o->mUnk_00_w = (o->mUnk_00_w & ~0xc00) | (b3 << 10);
         }
-        s = a->mUnk_30;
-        if (s == 0x100 || s == 0x300) {
+        if (*(u32 *) &a->mUnk_30 == 0x100 || *(u32 *) &a->mUnk_30 == 0x300) {
             s = a->mUnk_30;
-            if (s == 0x100 || s == 0x300) {
-                o->mUnk_00_w = ((o->mUnk_00_w & 0xc1fffcff) | s) | (f2 << 25);
-            } else {
+            if (s != 0x100 && s != 0x300) {
                 o->mUnk_00_w = (o->mUnk_00_w & 0xc1fffcff) | s;
+            } else {
+                o->mUnk_00_w = ((o->mUnk_00_w & 0xc1fffcff) | s) | (f2 << 25);
             }
         }
     }
