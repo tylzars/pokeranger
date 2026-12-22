@@ -4,19 +4,6 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::func_0203fdf4() {
-    switch (vfunc_4()) {
-        case 230:
-        case 231:
-        case 232:
-        case 233:
-        case 234:
-        case 235:
-            return 1;
-    }
-    return 0;
-}
-
 void UnkStruct_020346f0::func_0203fe28() {
     switch (mUnk_4b8->mUnk_30->mUnk_10) {
         case 0:
@@ -29,4 +16,17 @@ void UnkStruct_020346f0::func_0203fe28() {
             ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(21);
             break;
     }
+}
+
+int UnkStruct_020346f0::func_0203fdf4() {
+    switch (vfunc_4()) {
+        case 230:
+        case 231:
+        case 232:
+        case 233:
+        case 234:
+        case 235:
+            return 1;
+    }
+    return 0;
 }

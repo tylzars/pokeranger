@@ -8,6 +8,12 @@
 
 #pragma thumb on
 
+void UnkStruct_020346f0::func_0203e924() {
+    mUnk_418 &= ~0x10;
+    func_0203fd6c(0x73);
+    mUnk_418 |= 4;
+}
+
 int UnkStruct_020346f0::func_0203e81c() {
     UnkStruct_020346f0 *b = 0;
     s32 c = 0x7fffffff;
@@ -35,10 +41,4 @@ int UnkStruct_020346f0::func_0203e81c() {
         return 55;
     }
     return 0;
-}
-
-void UnkStruct_020346f0::func_0203e924() {
-    mUnk_418 &= ~0x10;
-    func_0203fd6c(0x73);
-    mUnk_418 |= 4;
 }

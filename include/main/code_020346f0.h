@@ -1095,7 +1095,6 @@ public:
 
 extern UnkStruct_020f18c8 *data_020f18c8;
 extern s16 data_020df688[];
-extern s32 data_020dd8ac[];
 
 void func_02040480(Vec3 *o, UnkStruct_020346f0 *a, int b);
 void func_02040720(Vec3 *o, UnkStruct_020346f0 *a);

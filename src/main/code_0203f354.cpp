@@ -10,6 +10,20 @@
 
 #pragma thumb on
 
+int UnkStruct_020346f0::func_0203f6b0() {
+    Vec3 v;
+    if (mUnk_618 != 0x32) {
+        func_02040b80(&v, this);
+        mUnk_688 = v.x;
+        mUnk_68c = v.y;
+        mUnk_690 = v.z;
+        mUnk_653 = 1;
+        mUnk_652 = 1;
+        return 0x32;
+    }
+    return 0;
+}
+
 int UnkStruct_020346f0::func_0203f354() {
     s32 r5 = 0;
     u32 r6 = func_02042d08();
@@ -147,20 +161,6 @@ int UnkStruct_020346f0::func_0203f354() {
         }
         func_0203fd6c(r5);
         return 1;
-    }
-    return 0;
-}
-
-int UnkStruct_020346f0::func_0203f6b0() {
-    Vec3 v;
-    if (mUnk_618 != 0x32) {
-        func_02040b80(&v, this);
-        mUnk_688 = v.x;
-        mUnk_68c = v.y;
-        mUnk_690 = v.z;
-        mUnk_653 = 1;
-        mUnk_652 = 1;
-        return 0x32;
     }
     return 0;
 }
