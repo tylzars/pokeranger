@@ -6393,7 +6393,7 @@ alias _ZN11ControlTurn7func_v9Ev _Z13func_02005dd0v 1
 alias _ZN18UnkStruct_020b7ac87func_v7Ei _Z13func_0200db4cP12Unk02003260Ai 0
 alias data_020f1174 _ZTV18UnkStruct_020b7ac8 8
 alias data_020ec110 _ZTV13MessageBitmap 8
-
 alias data_020ef120 _ZTV22ScriptControlRandomDir 8
 alias data_020ef150 _ZTV23ScriptControlRandomWalk 8
 alias data_020ef180 _ZTV23ScriptControlLookPlayer 8
+alias data_ov001_020fec04 _ZTV11ModeWarning 8

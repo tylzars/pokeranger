@@ -1,6 +1,6 @@
 _ZN11ModeWarning9func_v119Ev kind:function(thumb,size=0xc) addr:0x020fa3a0
 _ZN11ModeWarning9func_v118Ev kind:function(thumb,size=0x1bc) addr:0x020fa3ac
-_ZN11ModeWarning5StateD0Ev kind:function(thumb,size=0x14) addr:0x020fa568
+_ZN11ModeWarning5StateD0Ev kind:function(thumb,size=0x14) addr:0x020fa568 weak
 _ZN11ModeWarningD0Ev kind:function(thumb,size=0x88) addr:0x020fa57c
 _ZN11ModeWarningD1Ev kind:function(thumb,size=0x80) addr:0x020fa604
 _ZN11ModeWarningC1Ev kind:function(thumb,size=0x2f0) addr:0x020fa684
@@ -48,27 +48,32 @@ _Z19func_ov001_020feabci kind:function(thumb,size=0x18) addr:0x020feabc
 _Z19func_ov001_020fead4i kind:function(thumb,size=0x1c) addr:0x020fead4
 _Z19func_ov001_020feaf0j kind:function(arm,size=0xc) addr:0x020feaf0
 data_ov001_020feafc kind:data(any) addr:0x020feafc local
-@5154 kind:data(any) addr:0x020feb00 local
-@5174 kind:data(any) addr:0x020feb20 local
+@5168 kind:data(any) addr:0x020feb00 local
+@5188 kind:data(any) addr:0x020feb20 local
 data_ov001_020feb40 kind:data(any) addr:0x020feb40 local
-data_ov001_020febe0 kind:data(any) addr:0x020febe0
-data_ov001_020febec kind:data(any) addr:0x020febec
+_ZTI11ModeWarning kind:data(any) addr:0x020febe0 weak
+_ZTS11ModeWarning kind:data(any) addr:0x020febec weak
+_ZTV11ModeWarning kind:data(any) addr:0x020febfc
 data_ov001_020fec04 kind:data(any) addr:0x020fec04
-data_ov001_020fede4 kind:data(any) addr:0x020fede4
-data_ov001_020fedfc kind:data(any) addr:0x020fedfc
-data_ov001_020fee14 kind:data(any) addr:0x020fee14
+@5516 kind:data(any) addr:0x020fede4 local
+@5517 kind:data(any) addr:0x020fedfc local
+@5518 kind:data(any) addr:0x020fee14 local
+_ZTV6State2 kind:data(any) addr:0x020fee2c
 data_ov001_020fee34 kind:data(any) addr:0x020fee34
-data_ov001_020fee40 kind:data(any) addr:0x020fee40
-data_ov001_020fee48 kind:data(any) addr:0x020fee48
+_ZTS6State2 kind:data(any) addr:0x020fee40
+_ZTI6State2 kind:data(any) addr:0x020fee48
+_ZTV6State1 kind:data(any) addr:0x020fee54
 data_ov001_020fee5c kind:data(any) addr:0x020fee5c
-data_ov001_020fee68 kind:data(any) addr:0x020fee68
-data_ov001_020fee70 kind:data(any) addr:0x020fee70
+_ZTS6State1 kind:data(any) addr:0x020fee68
+_ZTI6State1 kind:data(any) addr:0x020fee70
+_ZTV6State0 kind:data(any) addr:0x020fee7c
 data_ov001_020fee84 kind:data(any) addr:0x020fee84
-data_ov001_020fee90 kind:data(any) addr:0x020fee90
-data_ov001_020fee98 kind:data(any) addr:0x020fee98
+_ZTS6State0 kind:data(any) addr:0x020fee90
+_ZTI6State0 kind:data(any) addr:0x020fee98
+_ZTVN11ModeWarning5StateE kind:data(any) addr:0x020feea4
 data_ov001_020feeac kind:data(any) addr:0x020feeac
-data_ov001_020feeb8 kind:data(any) addr:0x020feeb8
-data_ov001_020feed0 kind:data(any) addr:0x020feed0
+_ZTSN11ModeWarning5StateE kind:data(any) addr:0x020feeb8
+_ZTIN11ModeWarning5StateE kind:data(any) addr:0x020feed0
 data_ov001_020feed8 kind:data(any) addr:0x020feed8
 data_ov001_020feef4 kind:data(any) addr:0x020feef4 local
 data_ov001_020feef8 kind:data(any) addr:0x020feef8 local
