@@ -62,5 +62,5 @@ struct Billboard : public ZSort {
     /* 0x2a0 */ Unk020020d4 mUnk_2a0;
 };
 
-void func_02007048(Billboard *a);
-void func_02007088(Billboard *a);
+void func_02007048(Billboard *billboard);
+void func_02007088(Billboard *billboard);

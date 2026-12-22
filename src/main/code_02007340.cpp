@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-u32 *func_02007340(u32 *a) {
-    func_02007330(a);
-    return a;
+u32 *func_02007340(u32 *attr) {
+    func_02007330(attr);
+    return attr;
 }

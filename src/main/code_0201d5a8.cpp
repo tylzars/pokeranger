@@ -6,5 +6,5 @@
 #pragma thumb off
 
 void func_0201d5a8(BgHandle &a) {
-    func_0201d0e4(data_020f18c4, &a);
+    DeactivateBgHandleInTable(gBgHandleEntries, &a);
 }

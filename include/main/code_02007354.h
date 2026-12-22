@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+// An object kept in a list ordered by depth for drawing translucent polygons.
 struct ZSort {
     ZSort();
     virtual ~ZSort();
@@ -17,4 +18,4 @@ struct ZSort {
     /* 0x2c */ signed char mUnk_2c;
 };
 
-void func_02007354(ZSort *a);
+void RemoveZSort(ZSort *entry);

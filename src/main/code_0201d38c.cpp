@@ -2,52 +2,52 @@
 
 #pragma thumb off
 
-void func_0201d458(Unk0201d38c *a, BgHandle *b) {
-    s32 c;
+void AddBgHandle(BgHandleEntry *table, BgHandle *handle) {
+    s32 maxRank;
     s32 i;
 
-    c = -1;
-    for (i = 0; i < 32; i++) {
-        if (a[i].mUnk_00 != 0 && b->mUnk_06 == a[i].mUnk_00->mUnk_06) {
-            if (a[i].mUnk_04 > c) {
-                c = a[i].mUnk_04;
+    maxRank = -1;
+    for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
+        if (table[i].mHandle != NULL && handle->mUnk_06 == table[i].mHandle->mUnk_06) {
+            if (table[i].mRank > maxRank) {
+                maxRank = table[i].mRank;
             }
         }
     }
-    for (i = 0; i < 32; i++) {
-        if (a[i].mUnk_00 == 0) {
-            a[i].mUnk_00 = b;
-            a[i].mUnk_04 = c + 1;
-            b->mUnk_04 = 1;
+    for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
+        if (table[i].mHandle == NULL) {
+            table[i].mHandle = handle;
+            table[i].mRank = maxRank + 1;
+            handle->mUnk_04 = TRUE;
             return;
         }
     }
 }
 
-void func_0201d38c(Unk0201d38c *a, BgHandle *b) {
-    s32 c;
+void RemoveBgHandle(BgHandleEntry *table, BgHandle *handle) {
+    s32 rank;
     s32 i;
 
-    if ((b->mUnk_04 != 0 ? b->mUnk_05 : 0) != 0) {
-        func_0201d5a8(*b);
+    if ((handle->mUnk_04 != 0 ? handle->mUnk_05 : 0) != 0) {
+        func_0201d5a8(*handle);
     }
-    c = -1;
-    for (i = 0; i < 32; i++) {
-        if (a[i].mUnk_00 == b) {
-            c = a[i].mUnk_04;
-            a[i].mUnk_00 = 0;
-            a[i].mUnk_04 = 0;
-            b->mUnk_04 = 0;
+    rank = -1;
+    for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
+        if (table[i].mHandle == handle) {
+            rank = table[i].mRank;
+            table[i].mHandle = NULL;
+            table[i].mRank = 0;
+            handle->mUnk_04 = FALSE;
             break;
         }
     }
-    if (c == -1) {
+    if (rank == -1) {
         return;
     }
-    for (i = 0; i < 32; i++) {
-        if (a[i].mUnk_00 != 0 && b->mUnk_06 == a[i].mUnk_00->mUnk_06) {
-            if (a[i].mUnk_04 > c) {
-                a[i].mUnk_04--;
+    for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
+        if (table[i].mHandle != NULL && handle->mUnk_06 == table[i].mHandle->mUnk_06) {
+            if (table[i].mRank > rank) {
+                table[i].mRank--;
             }
         }
     }

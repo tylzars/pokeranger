@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_02007330(u32 *a);
+void func_02007330(u32 *flags);

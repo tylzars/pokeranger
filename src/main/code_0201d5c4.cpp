@@ -8,15 +8,15 @@
 #pragma thumb off
 
 BgHandle::~BgHandle() {
-    func_0201d678(this);
+    ResetBgHandle(this);
 }
 
-void func_0201d5e0(BgHandle &a, int b) {
-    func_0201d528(&a, 0);
-    a.mUnk_06 = b;
-    func_0201d528(&a, 1);
+void func_0201d5e0(BgHandle &handle, int bgNumber) {
+    SetBgHandleRegistered(&handle, FALSE);
+    handle.mUnk_06 = bgNumber;
+    SetBgHandleRegistered(&handle, TRUE);
 }
 
-void func_0201d5c4(BgHandle *a) {
-    func_0201d248(data_020f18c4, a);
+void func_0201d5c4(BgHandle *handle) {
+    ActivateBgHandleInTable(gBgHandleEntries, handle);
 }

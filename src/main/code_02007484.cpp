@@ -3,12 +3,12 @@
 
 #pragma thumb off
 
-void func_02007484(void *a, s32 b, s32 c) {
-    ZSort *p = (ZSort *) a;
-    if (p->mUnk_20 == 31 || p->mUnk_20 == 0) {
-        p->vfunc_0c();
+void func_02007484(void *self, s32 sortKey, s32 unused) {
+    ZSort *entry = (ZSort *) self;
+    if (entry->mUnk_20 == 31 || entry->mUnk_20 == 0) {
+        entry->vfunc_0c();
     } else {
-        p->mUnk_28 = b;
-        func_020073a0(p);
+        entry->mUnk_28 = sortKey;
+        AddZSort(entry);
     }
 }

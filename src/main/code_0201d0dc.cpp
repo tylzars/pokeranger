@@ -2,88 +2,89 @@
 
 #pragma thumb off
 
-void func_0201d248(Unk0201d38c *a, BgHandle *b) {
-    s32 c;
+void ActivateBgHandleInTable(BgHandleEntry *table, BgHandle *handle) {
+    s32 rank;
     s32 i;
     s32 j;
     s32 k;
-    s32 l;
+    s32 index;
 
-    if ((b->mUnk_04 != 0 ? b->mUnk_05 : 0) != 0) {
+    if ((handle->mUnk_04 != 0 ? handle->mUnk_05 : 0) != 0) {
         return;
     }
-    c = -1;
-    for (i = 0; i < 32; i++) {
-        if (a[i].mUnk_00 == b) {
-            c = a[i].mUnk_04;
+    rank = -1;
+    for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
+        if (table[i].mHandle == handle) {
+            rank = table[i].mRank;
             break;
         }
     }
-    for (j = 0; j < 32; j++) {
-        if (a[j].mUnk_00 != 0 && b->mUnk_06 == a[j].mUnk_00->mUnk_06 && a[j].mUnk_00->mUnk_05 != 0) {
-            a[j].mUnk_00->vfunc_3();
-            a[j].mUnk_00->mUnk_05 = 0;
+    for (j = 0; j < BG_HANDLE_ENTRY_COUNT; j++) {
+        if (table[j].mHandle != NULL && handle->mUnk_06 == table[j].mHandle->mUnk_06 &&
+            table[j].mHandle->mUnk_05 != 0) {
+            table[j].mHandle->vfunc_3();
+            table[j].mHandle->mUnk_05 = FALSE;
             break;
         }
     }
-    for (k = 0; k < 32; k++) {
-        if (a[k].mUnk_00 != 0 && b->mUnk_06 == a[k].mUnk_00->mUnk_06) {
-            if (a[k].mUnk_04 < c) {
-                a[k].mUnk_04++;
+    for (k = 0; k < BG_HANDLE_ENTRY_COUNT; k++) {
+        if (table[k].mHandle != NULL && handle->mUnk_06 == table[k].mHandle->mUnk_06) {
+            if (table[k].mRank < rank) {
+                table[k].mRank++;
             }
         }
     }
-    for (l = 0; l < 32; l++) {
-        if (a[l].mUnk_00 == b) {
-            a[l].mUnk_00->vfunc_2();
-            a[l].mUnk_00->mUnk_05 = 1;
-            a[l].mUnk_04 = 0;
+    for (index = 0; index < BG_HANDLE_ENTRY_COUNT; index++) {
+        if (table[index].mHandle == handle) {
+            table[index].mHandle->vfunc_2();
+            table[index].mHandle->mUnk_05 = TRUE;
+            table[index].mRank = 0;
             break;
         }
     }
 }
 
-void func_0201d0e4(Unk0201d38c *a, BgHandle *b) {
-    s32 c;
+void DeactivateBgHandleInTable(BgHandleEntry *table, BgHandle *handle) {
+    s32 best;
     s32 i;
     s32 j;
     s32 k;
-    u32 d;
+    u32 rank;
 
-    if (b->mUnk_04 == 0) {
+    if (handle->mUnk_04 == 0) {
         return;
     }
-    if ((b->mUnk_04 != 0 ? b->mUnk_05 : 0) == 0) {
+    if ((handle->mUnk_04 != 0 ? handle->mUnk_05 : 0) == 0) {
         return;
     }
-    for (i = 0; i < 32; i++) {
-        if (a[i].mUnk_00 == b) {
-            a[i].mUnk_00->vfunc_3();
-            a[i].mUnk_00->mUnk_05 = 0;
+    for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
+        if (table[i].mHandle == handle) {
+            table[i].mHandle->vfunc_3();
+            table[i].mHandle->mUnk_05 = FALSE;
             break;
         }
     }
-    c = -1;
-    for (j = 0; j < 32; j++) {
-        BgHandle *p = a[j].mUnk_00;
-        if (p != b && p != 0 && b->mUnk_06 == p->mUnk_06) {
-            if (c == -1 || p->mUnk_08 > a[c].mUnk_00->mUnk_08 ||
-                (p->mUnk_08 == a[c].mUnk_00->mUnk_08 && a[j].mUnk_04 < a[c].mUnk_04)) {
-                c = j;
+    best = -1;
+    for (j = 0; j < BG_HANDLE_ENTRY_COUNT; j++) {
+        BgHandle *other = table[j].mHandle;
+        if (other != handle && other != NULL && handle->mUnk_06 == other->mUnk_06) {
+            if (best == -1 || other->mUnk_08 > table[best].mHandle->mUnk_08 ||
+                (other->mUnk_08 == table[best].mHandle->mUnk_08 && table[j].mRank < table[best].mRank)) {
+                best = j;
             }
         }
     }
-    if (c == -1) {
+    if (best == -1) {
         return;
     }
-    d = a[c].mUnk_04;
-    a[c].mUnk_00->vfunc_2();
-    a[c].mUnk_00->mUnk_05 = 1;
-    a[c].mUnk_04 = 0;
-    for (k = 0; k < 32; k++) {
-        if (k != c && a[k].mUnk_00 != 0) {
-            if (a[k].mUnk_04 < d) {
-                a[k].mUnk_04++;
+    rank = table[best].mRank;
+    table[best].mHandle->vfunc_2();
+    table[best].mHandle->mUnk_05 = TRUE;
+    table[best].mRank = 0;
+    for (k = 0; k < BG_HANDLE_ENTRY_COUNT; k++) {
+        if (k != best && table[k].mHandle != NULL) {
+            if (table[k].mRank < rank) {
+                table[k].mRank++;
             }
         }
     }

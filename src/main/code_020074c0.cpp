@@ -2,9 +2,9 @@
 
 #pragma thumb off
 
-void func_020074c0(ZSort *a) {
-    a->mUnk_2c = -1;
-    func_02007330(&a->mUnk_0c);
-    a->mUnk_08 = 0;
-    a->mUnk_04 = a->mUnk_08;
+void ResetZSort(ZSort *entry) {
+    entry->mUnk_2c = -1;
+    func_02007330(&entry->mUnk_0c);
+    entry->mUnk_08 = NULL;
+    entry->mUnk_04 = entry->mUnk_08;
 }

@@ -2,13 +2,13 @@
 
 #pragma thumb off
 
-void func_020071f8(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
-    Unk020071f8 *p = (Unk020071f8 *) a;
-    p->mUnk_10 = b;
-    p->mUnk_14 = c;
-    p->mUnk_18 = d;
-    p->mUnk_1c = e;
-    p->mUnk_20 = f;
-    p->mUnk_24 = g;
-    p->mUnk_0c = (p->mUnk_0c & ~1) | 1;
+void func_020071f8(void *self, s32 light, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha, s32 miscFlags) {
+    Unk020071f8 *zsort = (Unk020071f8 *) self;
+    zsort->mLight = light;
+    zsort->mPolygonMode = polygonMode;
+    zsort->mCullMode = cullMode;
+    zsort->mPolygonId = polygonId;
+    zsort->mAlpha = alpha;
+    zsort->mMiscFlags = miscFlags;
+    zsort->mAttr = (zsort->mAttr & ~1) | 1;
 }

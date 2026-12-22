@@ -3,24 +3,24 @@
 
 #pragma thumb off
 
-void func_02006f38(Billboard *a) {
-    a->mUnk_87 = 0;
-    a->mUnk_48 = 0;
-    a->mUnk_30 = 0;
-    a->mUnk_34 = 0;
-    a->mUnk_38 = 0;
-    a->mUnk_54 = 0;
-    a->mUnk_50 = a->mUnk_54;
-    a->mUnk_4c = a->mUnk_50;
-    a->mUnk_80 = 0;
-    a->mUnk_7e = 0;
-    a->mUnk_7c = a->mUnk_7e;
-    a->mUnk_84 = 4;
-    a->mUnk_86 = 0xff;
-    a->mUnk_82 = 0;
-    a->mUnk_78 = 0x1000;
-    a->mUnk_74 = a->mUnk_78;
-    a->mUnk_70 = a->mUnk_74;
-    func_02007088(a);
-    func_02007010(a);
+void func_02006f38(Billboard *billboard) {
+    billboard->mUnk_87 = 0;
+    billboard->mUnk_48 = 0;
+    billboard->mUnk_30 = NULL;
+    billboard->mUnk_34 = NULL;
+    billboard->mUnk_38 = NULL;
+    billboard->mUnk_54 = 0;
+    billboard->mUnk_50 = billboard->mUnk_54;
+    billboard->mUnk_4c = billboard->mUnk_50;
+    billboard->mUnk_80 = 0;
+    billboard->mUnk_7e = 0;
+    billboard->mUnk_7c = billboard->mUnk_7e;
+    billboard->mUnk_84 = 4;
+    billboard->mUnk_86 = 0xff;
+    billboard->mUnk_82 = 0;
+    billboard->mUnk_78 = 0x1000;
+    billboard->mUnk_74 = billboard->mUnk_78;
+    billboard->mUnk_70 = billboard->mUnk_74;
+    func_02007088(billboard);
+    ResetBillboardColors(billboard);
 }

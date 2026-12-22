@@ -2,15 +2,15 @@
 
 #pragma thumb off
 
-void func_02006dbc(u32 *a, Unk02006dbc *b) {
-    s32 c;
-    s32 d;
+void func_02006dbc(u32 *usedBits, Unk02006dbc *billboard) {
+    s32 slot;
+    s32 word;
 
-    if (b == 0) {
+    if (billboard == NULL) {
         return;
     }
-    c = ((s32) b - ((s32) a + 8)) / 688;
-    d = c >> 5;
-    a[d] &= ~(1 << (c % 32));
-    b->vfunc_00();
+    slot = ((s32) billboard - ((s32) usedBits + 8)) / 688;
+    word = slot >> 5;
+    usedBits[word] &= ~(1 << (slot % 32));
+    billboard->vfunc_00();
 }

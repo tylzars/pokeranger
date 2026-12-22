@@ -4,4 +4,4 @@
 
 class BgHandle;
 
-void func_0201d528(BgHandle *a, int b);
+void SetBgHandleRegistered(BgHandle *handle, int registered);

@@ -39,7 +39,7 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             if (emitter->mUnk_00 == 0x12a || emitter->mUnk_00 == 300) {
                 *(u32 *) func_02006fb8((Unk02006fb8 *) effect) |= 0x20;
             }
-            func_0200710c((Billboard *) effect, chars);
+            SetBillboardData((Billboard *) effect, chars);
             func_02007048((Billboard *) effect);
             effect->mUnk_84 &= ~1;
             func_0200702c(effect, &emitter->mUnk_04);

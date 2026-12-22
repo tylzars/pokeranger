@@ -2,14 +2,14 @@
 
 #pragma thumb off
 
-void func_0200702c(void *a, Vec3 *b) {
-    Unk02007010 *p = (Unk02007010 *) a;
-    p->mUnk_4c = b->x;
-    p->mUnk_50 = b->y;
-    p->mUnk_54 = b->z;
+void func_0200702c(void *self, Vec3 *position) {
+    Unk02007010 *billboard = (Unk02007010 *) self;
+    billboard->mUnk_4c = position->x;
+    billboard->mUnk_50 = position->y;
+    billboard->mUnk_54 = position->z;
 }
 
-void func_02007010(Unk02007010 *a) {
-    a->mUnk_88 = 0x7fff;
-    func_02007558(&a->mUnk_8c);
+void ResetBillboardColors(Unk02007010 *billboard) {
+    billboard->mUnk_88 = 0x7fff;
+    func_02007558(&billboard->mUnk_8c);
 }

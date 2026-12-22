@@ -2,11 +2,14 @@
 
 #include "types.h"
 #include "main/code_0206fd84.h"
+// Entries of the table of BG handles.
+#define BG_HANDLE_ENTRY_COUNT 32
 
-struct Unk0201d38c {
-    /* 0x00 */ BgHandle *mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
+// One slot of the BG handle table; on one BG the handle set up last has rank 0.
+struct BgHandleEntry {
+    /* 0x00 */ BgHandle *mHandle;
+    /* 0x04 */ s32 mRank;
 };
 
-void func_0201d38c(Unk0201d38c *a, BgHandle *b);
-void func_0201d458(Unk0201d38c *a, BgHandle *b);
+void RemoveBgHandle(BgHandleEntry *table, BgHandle *handle);
+void AddBgHandle(BgHandleEntry *table, BgHandle *handle);

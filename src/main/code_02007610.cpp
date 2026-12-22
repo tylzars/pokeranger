@@ -96,7 +96,7 @@ void func_02007634(Unk02003260G *a, s32 b) {
 
 s32 func_02007610(Unk02003260G *a) {
     if (func_02007818(a) == 0 || a->mUnk_00->vfunc_b0() != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

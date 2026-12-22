@@ -3,13 +3,13 @@
 
 #pragma thumb off
 
-s32 func_02006fd0(Billboard *a) {
-    s32 r;
-    if ((*(const u16 *) &a->mUnk_84 & 0x100) > 0) {
-        a->mUnk_84 &= ~0x100;
-        r = BlendBillboardPalette((PaletteBlendBuffer *) &a->mUnk_8c, a->mUnk_30);
+s32 func_02006fd0(Billboard *billboard) {
+    s32 result;
+    if ((*(const u16 *) &billboard->mUnk_84 & 0x100) > 0) {
+        billboard->mUnk_84 &= ~0x100;
+        result = BlendBillboardPalette((PaletteBlendBuffer *) &billboard->mUnk_8c, billboard->mUnk_30);
     } else {
-        r = 0;
+        result = 0;
     }
-    return r;
+    return result;
 }

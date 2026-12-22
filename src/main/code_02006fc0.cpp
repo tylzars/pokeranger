@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-u16 func_02006fc0(Unk02006fc8 *a) {
-    return a->mUnk_88;
+u16 func_02006fc0(Unk02006fc8 *billboard) {
+    return billboard->mColor;
 }

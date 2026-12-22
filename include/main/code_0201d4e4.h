@@ -8,7 +8,7 @@ struct Unk0201d4f8A {
     Unk0201d4f8A();
     ~Unk0201d4f8A();
 
-    /* 0x00 */ Unk0201d38c mUnk_00[32];
+    /* 0x00 */ BgHandleEntry mEntries[BG_HANDLE_ENTRY_COUNT];
 };
 
-extern Unk0201d38c *data_020f18c4;
+extern BgHandleEntry *gBgHandleEntries;

@@ -9,8 +9,8 @@ inline Billboard::~Billboard() {
     func_020b6480((Unk02007558 *) &mUnk_3c);
 }
 
-static void Unk02006d94A_inline(Billboard *a) {
-    a->~Billboard();
+static void DestructBillboard(Billboard *billboard) {
+    billboard->~Billboard();
 }
 
 #pragma thumb off

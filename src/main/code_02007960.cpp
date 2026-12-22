@@ -4,19 +4,19 @@
 
 #pragma thumb on
 
-void func_02007960(Unk02007960 *a) {
-    u8 b;
-    s32 c;
-    Billboard *p = a->mUnk_00;
-    if (p != 0) {
-        if (a->mUnk_08 != 0 && a->mUnk_0c == a->mUnk_0a) {
+void func_02007960(Unk02007960 *anim) {
+    u8 current;
+    s32 wanted;
+    Billboard *billboard = anim->mBillboard;
+    if (billboard != NULL) {
+        if (anim->mIsDirectionSet != 0 && anim->mPrevAnimId == anim->mAnimId) {
             return;
         }
-        b = p->mUnk_2a0.mUnk_01;
-        c = func_02005214(b, a->mUnk_1c, a->mUnk_20);
-        if (b != c) {
-            func_020021e8(&a->mUnk_00->mUnk_2a0, (u32) a->mUnk_00->mUnk_30, c);
-            a->mUnk_08 = 1;
+        current = billboard->mUnk_2a0.mUnk_01;
+        wanted = func_02005214(current, anim->mAngle, anim->mDirectionMode);
+        if (current != wanted) {
+            func_020021e8(&anim->mBillboard->mUnk_2a0, (u32) anim->mBillboard->mUnk_30, wanted);
+            anim->mIsDirectionSet = TRUE;
         }
     }
 }

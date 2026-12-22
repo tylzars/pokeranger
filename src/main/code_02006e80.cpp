@@ -13,24 +13,24 @@ inline Billboard::Billboard() {
     func_02006f38(this);
 }
 
-Billboard *func_02006e80(Unk02006e80 *a) {
+Billboard *func_02006e80(Unk02006e80 *pool) {
     s32 i = 0;
-    s32 b;
-    u32 w;
-    Billboard *p;
+    s32 slot;
+    u32 bits;
+    Billboard *billboard;
     while (i < 2) {
-        if (a->mUnk_00[i] != -1) {
+        if (pool->mUnk_00[i] != -1) {
             break;
         }
         i++;
     }
-    b = i * 32;
-    w = a->mUnk_00[i];
-    while ((w & 1) != 0) {
-        w >>= 1;
-        b++;
+    slot = i * 32;
+    bits = pool->mUnk_00[i];
+    while ((bits & 1) != 0) {
+        bits >>= 1;
+        slot++;
     }
-    a->mUnk_00[b >> 5] |= 1 << (b % 32);
-    p = new (&a->mUnk_08[b]) Billboard;
-    return p;
+    pool->mUnk_00[slot >> 5] |= 1 << (slot % 32);
+    billboard = new (&pool->mUnk_08[slot]) Billboard;
+    return billboard;
 }

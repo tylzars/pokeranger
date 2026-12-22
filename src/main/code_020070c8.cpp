@@ -3,13 +3,13 @@
 
 #pragma thumb off
 
-void func_020070c8(Billboard *a, Unk02007048B *b) {
-    func_0200710c(a, b);
-    a->mUnk_2a0.func_020021b0();
-    a->mUnk_60 = 0;
-    a->mUnk_5c = a->mUnk_60;
-    a->mUnk_58 = a->mUnk_5c;
-    a->mUnk_6c = 0;
-    a->mUnk_68 = a->mUnk_6c;
-    a->mUnk_64 = a->mUnk_68;
+void func_020070c8(Billboard *billboard, Unk02007048B *data) {
+    SetBillboardData(billboard, data);
+    billboard->mUnk_2a0.func_020021b0();
+    billboard->mUnk_60 = 0;
+    billboard->mUnk_5c = billboard->mUnk_60;
+    billboard->mUnk_58 = billboard->mUnk_5c;
+    billboard->mUnk_6c = 0;
+    billboard->mUnk_68 = billboard->mUnk_6c;
+    billboard->mUnk_64 = billboard->mUnk_68;
 }

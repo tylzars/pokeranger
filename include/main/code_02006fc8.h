@@ -4,7 +4,7 @@
 
 struct Unk02006fc8 {
     /* 0x00 */ u8 pad_00[0x88];
-    /* 0x88 */ u16 mUnk_88;
+    /* 0x88 */ u16 mColor;
 };
 
-void func_02006fc8(void *a, u16 b);
+void func_02006fc8(void *billboard, u16 color);

@@ -110,7 +110,7 @@ alias func_020753f0 _ZN11MenuContest13func_020753f0Ev 0
 alias func_0207548c _ZN11MenuContest13func_0207548cEv 0
 alias func_02075528 _ZN11MenuContest13func_02075528Ev 0
 alias _Z15FreeRegionBlockv _Z15FreeRegionBlockP11Unk0201c9c4PP12Unk020b5214B 0
-alias _Z13func_0201d0e4P11Unk020f18c4P8BgHandle _Z13func_0201d0e4P11Unk0201d38cP8BgHandle 0
+alias _Z25DeactivateBgHandleInTableP11Unk020f18c4P8BgHandle _Z25DeactivateBgHandleInTableP13BgHandleEntryP8BgHandle 0
 alias _Z13func_020202e8PvS_i _Z13func_020202e8Pvii 0
 alias _Z14QueueBgPaletteP11Unk0202bbb0Pvjt _Z14QueueBgPaletteP11Unk0202ba08jPvj 0
 alias func_0200140c _Z13func_0200140cPjS_ 0
@@ -130,11 +130,11 @@ alias func_02005344 _Z13func_02005344ji 0
 alias func_02006d48 _ZN9Character13func_02006d48Ev 0
 alias func_02006fb8 _Z13func_02006fb8P11Unk02006fb8 0
 alias func_02006fc8 _Z13func_02006fc8Pvt 0
-alias func_02007010 _Z13func_02007010P9Billboard 0
+alias ResetBillboardColors _Z20ResetBillboardColorsP9Billboard 0
 alias func_0200702c _Z13func_0200702cPvP4Vec3 0
 alias func_020071f8 _Z13func_020071f8Pviiiiii 0
 alias func_02007330 _Z13func_02007330Pj 0
-alias func_02007354 _Z13func_02007354P5ZSort 0
+alias RemoveZSort _Z11RemoveZSortP5ZSort 0
 alias func_020074ec _ZN5ZSortD2Ev 0
 alias func_02007558 _Z13func_02007558Pv 0
 alias func_02007590 _Z13func_02007590Pvjj 0
@@ -256,8 +256,8 @@ alias func_02005214 _Z13func_02005214jij 0
 alias func_02007048 _Z13func_02007048P9Billboard 0
 alias func_02007088 _Z13func_02007088P9Billboard 0
 alias func_02007340 _Z13func_02007340Pj 0
-alias func_020073a0 _Z13func_020073a0P5ZSort 0
-alias func_020074c0 _Z13func_020074c0P5ZSort 0
+alias AddZSort _Z8AddZSortP5ZSort 0
+alias ResetZSort _Z10ResetZSortP5ZSort 0
 alias func_020075cc _Z13func_020075ccP11Unk020075ccjjj 0
 alias func_020075f0 _Z13func_020075f0P11Unk020075ccjj 0
 alias func_020075fc _Z13func_020075fcP11Unk020075cc 0
@@ -608,8 +608,8 @@ alias func_0200752c _ZN5ZSortC2Ev 0
 alias func_02007574 _Z13func_02007574P11Unk020b6494 0
 alias func_0200783c _Z13func_0200783cP11Unk0200783c 0
 alias func_0201a3d8 _Z13func_0201a3d8P11Unk0201a5c8jj 0
-alias func_0201d38c _Z13func_0201d38cP11Unk0201d38cP8BgHandle 0
-alias func_0201d458 _Z13func_0201d458P11Unk0201d38cP8BgHandle 0
+alias RemoveBgHandle _Z14RemoveBgHandleP13BgHandleEntryP8BgHandle 0
+alias AddBgHandle _Z11AddBgHandleP13BgHandleEntryP8BgHandle 0
 alias func_0202004c _Z13func_0202004cv 0
 alias func_02029ab4 _Z13func_02029ab4P11Unk02029ab4Pvj 0
 alias func_02029b14 _Z13func_02029b14P11Unk02029ab4Pvj 0
@@ -855,7 +855,7 @@ alias func_0200e164 _ZN18UnkStruct_02007bc413func_0200e164Ei 0
 alias func_02004f54 _Z13func_02004f54P12Unk02003260Ai 0
 alias func_020050cc _Z13func_020050ccP12Unk02003260Ai 0
 alias func_0201c184 _Z13func_0201c184PvP11Unk0201c184 0
-alias func_0201d528 _Z13func_0201d528P8BgHandlei 0
+alias SetBgHandleRegistered _Z21SetBgHandleRegisteredP8BgHandlei 0
 alias func_0202a088 _Z13func_0202a088P3Objiji 0
 alias InitBg _Z6InitBgP11Unk0202ba08jttj 0
 alias SetupBg _Z7SetupBgP11Unk0202ba08P6BgDescjii 0
@@ -875,7 +875,7 @@ alias func_02012ef4 _ZN6PlayerC1EP12Unk02003260DP12Unk02003260C 0
 alias func_02013948 _ZN18UnkStruct_02007bc413func_02013948Ev 0
 alias func_02004f14 _Z13func_02004f14P12Unk02003260Ai 0
 alias func_02005008 _Z13func_02005008P12Unk02003260Ai 0
-alias func_0200710c _Z13func_0200710cP9BillboardP12Unk02007048B 0
+alias SetBillboardData _Z16SetBillboardDataP9BillboardP12Unk02007048B 0
 alias func_02041954 _ZN18UnkStruct_020346f013func_02041954EP4Vec3 0
 alias func_02041a04 _ZN18UnkStruct_020346f013func_02041a04EP4Vec3 0
 alias func_02041a8c _ZN18UnkStruct_020346f013func_02041a8cEP4Vec3 0
@@ -940,7 +940,7 @@ alias _Z13func_020448fcv _Z13func_020448fci 0
 alias UpdateRetreatState _ZN18UnkStruct_020346f018UpdateRetreatStateEP4Vec3 0
 alias func_02035760 _ZN18UnkStruct_020346f013func_02035760EP4Vec3 0
 alias UpdateRecordEffectState _ZN18UnkStruct_020346f023UpdateRecordEffectStateEP4Vec3 0
-alias func_0201d678 _Z13func_0201d678P8BgHandle 0
+alias ResetBgHandle _Z13ResetBgHandleP8BgHandle 0
 alias AdvanceZigzagMove _ZN18UnkStruct_020346f017AdvanceZigzagMoveEP4Vec3i 0
 alias func_02039ed8 _ZN18UnkStruct_020346f013func_02039ed8EP4Vec3i 0
 alias func_0203ea1c _ZN18UnkStruct_020346f013func_0203ea1cEjP11Unk020655e0 0
@@ -1433,7 +1433,7 @@ alias func_02006e10 _Z13func_02006e10P11Unk02006e80P12Unk02007048B 0
 alias func_02006fc0 _Z13func_02006fc0P11Unk02006fc8 0
 alias func_02006fd0 _Z13func_02006fd0P9Billboard 0
 alias func_020071b0 _ZN5ZSort8vfunc_0cEv 0
-alias func_020071b4 _Z13func_020071b4i 0
+alias SetupZSortCamera _Z16SetupZSortCamerai 0
 alias func_02007230 _Z13func_02007230P11Unk02007230S0_j 0
 alias func_020074fc _ZN5ZSortD0Ev 0
 alias func_0200751c _ZN5ZSortD1Ev 0
@@ -2106,8 +2106,8 @@ alias NopBlockSlotDestructor _Z22NopBlockSlotDestructorv 0
 alias func_0201d02c _ZN11Unk0201cf54D1Ev 0
 alias func_0201d054 _ZN11Unk0201cf54C1Ev 0
 alias ConstructBlockSlot _Z18ConstructBlockSlotPj 0
-alias func_0201d0e4 _Z13func_0201d0e4P11Unk0201d38cP8BgHandle 0
-alias func_0201d248 _Z13func_0201d248P11Unk0201d38cP8BgHandle 0
+alias DeactivateBgHandleInTable _Z25DeactivateBgHandleInTableP13BgHandleEntryP8BgHandle 0
+alias ActivateBgHandleInTable _Z23ActivateBgHandleInTableP13BgHandleEntryP8BgHandle 0
 alias func_0201d4e4 _ZN12Unk0201d4f8AD1Ev 0
 alias func_0201d4f8 _ZN12Unk0201d4f8AC1Ev 0
 alias func_0201d5c4 _Z13func_0201d5c4P8BgHandle 0

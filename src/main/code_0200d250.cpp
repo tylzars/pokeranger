@@ -5,73 +5,73 @@
 
 #pragma thumb off
 
-enum Unk0200d250A { Unk0200d250A_0 = 10000 };
+enum SoundVolumeScale { SOUND_VOLUME_SCALE = 10000 };
 
-static inline s32 func_0200d250_inline(s32 a, s32 b, s32 c, s32 d) {
-    s32 r;
-    if (c == 0) {
-        r = 0;
-    } else if (c > 0) {
-        if (a <= b) {
-            r = a < d && b + c > d;
+static inline s32 PassesFrame(s32 prevFrame, s32 frame, s32 playRate, s32 mark) {
+    s32 passed;
+    if (playRate == 0) {
+        passed = 0;
+    } else if (playRate > 0) {
+        if (prevFrame <= frame) {
+            passed = prevFrame < mark && frame + playRate > mark;
         } else {
-            r = 0;
+            passed = 0;
         }
     } else {
-        if (a >= b) {
-            r = a > d && b + c < d;
+        if (prevFrame >= frame) {
+            passed = prevFrame > mark && frame + playRate < mark;
         } else {
-            r = 0;
+            passed = 0;
         }
     }
-    return r;
+    return passed;
 }
 
-static inline Vec3 func_0200d250_inline2(s32 o) {
-    s32 p;
-    if (o >= 0) {
-        p = data_020df688[(((o << 16) / 0x6488 & 0xffff) >> 4) * 2];
+static inline Vec3 GetFacingVector(s32 angle) {
+    s32 sine;
+    if (angle >= 0) {
+        sine = data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        p = -data_020df688[(((-o << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = -data_020df688[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
-    Vec3 q;
-    q.x = -p;
-    q.y = 0;
-    if (o < 0) {
-        o = -o;
+    Vec3 direction;
+    direction.x = -sine;
+    direction.y = 0;
+    if (angle < 0) {
+        angle = -angle;
     }
-    q.z = -data_020df688[(((o << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-    return q;
+    direction.z = -data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    return direction;
 }
 
 void UnkStruct_02007bc4::func_0200d250() {
-    Unk02040018F u = func_020567c4(&mUnk_2f8, vfunc_130());
-    s32 b = u.mUnk_00 - 128;
-    if (b < 0) {
-        b = -b;
+    Unk02040018F screenPos = func_020567c4(&mUnk_2f8, vfunc_130());
+    s32 dist = screenPos.mUnk_00 - 128;
+    if (dist < 0) {
+        dist = -dist;
     }
-    s32 c = u.mUnk_04 - 96;
-    if (c < 0) {
-        c = -c;
+    s32 distY = screenPos.mUnk_04 - 96;
+    if (distY < 0) {
+        distY = -distY;
     }
-    if (b <= c) {
-        b = c;
+    if (dist <= distY) {
+        dist = distY;
     }
-    s32 d;
-    if (b < 80) {
-        d = 127;
-    } else if (b > 200) {
-        d = 0;
+    s32 volume;
+    if (dist < 80) {
+        volume = 127;
+    } else if (dist > 200) {
+        volume = 0;
     } else {
-        Unk0200d250A t = Unk0200d250A_0;
-        d = (b - 200) * 127 * t / -1200000;
+        SoundVolumeScale scale = SOUND_VOLUME_SCALE;
+        volume = (dist - 200) * 127 * scale / -1200000;
     }
-    s32 o;
+    s32 angle;
     s32 i;
     for (i = 0; i < 2; i++) {
-        (&mUnk_508)[i].vfunc_8(d);
+        (&mUnk_508)[i].vfunc_8(volume);
     }
-    if (d == 0) {
+    if (volume == 0) {
         return;
     }
     if ((mUnk_418 & 0xe000) != 0) {
@@ -88,48 +88,52 @@ void UnkStruct_02007bc4::func_0200d250() {
     if (mUnk_600 == 0) {
         return;
     }
-    s32 e = func_020583fc(&mUnk_2fc, vfunc_130());
+    s32 ground = func_020583fc(&mUnk_2fc, vfunc_130());
     if (mUnk_750 == 0 || mUnk_6b8.mUnk_00 == 0) {
-        s32 f;
-        s32 g;
-        f = g = 0;
+        s32 soundId;
+        s32 playStep;
+        soundId = playStep = 0;
         if (mUnk_5f0 != 62) {
-            s32 h = mUnk_69c << 12;
-            s32 j = mUnk_69a << 12;
-            s32 k = mUnk_67c;
-            s32 l = mUnk_6a0;
-            if (k == 3) {
-                if (func_0200d250_inline(h, j, l, 0x9000) != 0 || func_0200d250_inline(h, j, l, 0x1d000) != 0) {
-                    g = 1;
+            s32 prevFrame = mUnk_69c << 12;
+            s32 frame = mUnk_69a << 12;
+            s32 motion = mUnk_67c;
+            s32 playRate = mUnk_6a0;
+            if (motion == 3) {
+                if (PassesFrame(prevFrame, frame, playRate, 0x9000) != 0 ||
+                    PassesFrame(prevFrame, frame, playRate, 0x1d000) != 0) {
+                    playStep = 1;
                 }
-            } else if (k == 4) {
-                if (func_0200d250_inline(h, j, l, 0xc000) != 0 || func_0200d250_inline(h, j, l, 0x20000) != 0) {
-                    g = 1;
+            } else if (motion == 4) {
+                if (PassesFrame(prevFrame, frame, playRate, 0xc000) != 0 ||
+                    PassesFrame(prevFrame, frame, playRate, 0x20000) != 0) {
+                    playStep = 1;
                 }
-            } else if (k == 15) {
+            } else if (motion == 15) {
                 switch (*(s32 *) &mUnk_750) {
                     case 1:
                     case 2:
-                        if (func_0200d250_inline(h, j, l, 0xa000) != 0 || func_0200d250_inline(h, j, l, 0x18000) != 0) {
-                            g = 1;
-                            f = func_0200dc54(e);
+                        if (PassesFrame(prevFrame, frame, playRate, 0xa000) != 0 ||
+                            PassesFrame(prevFrame, frame, playRate, 0x18000) != 0) {
+                            playStep = 1;
+                            soundId = func_0200dc54(ground);
                         }
                 }
-            } else if (k == 8) {
-                if (func_0200d250_inline(h, j, l, 0x8000) != 0 || func_0200d250_inline(h, j, l, 0x19000) != 0) {
-                    f = func_02010fdc(e);
-                    if (f != 0) {
-                        g = 1;
+            } else if (motion == 8) {
+                if (PassesFrame(prevFrame, frame, playRate, 0x8000) != 0 ||
+                    PassesFrame(prevFrame, frame, playRate, 0x19000) != 0) {
+                    soundId = func_02010fdc(ground);
+                    if (soundId != 0) {
+                        playStep = 1;
                     }
                 }
             }
         }
-        if (g != 0) {
-            if (f == 0) {
-                f = func_0200dc54(e);
+        if (playStep != 0) {
+            if (soundId == 0) {
+                soundId = func_0200dc54(ground);
             }
-            if (f != 0) {
-                mUnk_508.vfunc_2(f);
+            if (soundId != 0) {
+                mUnk_508.vfunc_2(soundId);
             }
         }
     }
@@ -141,16 +145,16 @@ void UnkStruct_02007bc4::func_0200d250() {
             mUnk_54c = 97;
         }
     } else if ((u32) (mUnk_5f0 - 3) <= 3) {
-        if ((e & 0x3800) != 0) {
-            Vec3 s;
-            Vec3 w;
-            o = vfunc_138();
-            s = func_0200d250_inline2(o);
-            w = mUnk_650;
-            if (func_020b126c(&w) > 0) {
-                w.y = 0;
-                func_020b132c(&w);
-                if (VEC_DotProduct(&s, &w) < 0) {
+        if ((ground & 0x3800) != 0) {
+            Vec3 facing;
+            Vec3 move;
+            angle = vfunc_138();
+            facing = GetFacingVector(angle);
+            move = mUnk_650;
+            if (func_020b126c(&move) > 0) {
+                move.y = 0;
+                func_020b132c(&move);
+                if (VEC_DotProduct(&facing, &move) < 0) {
                     if (n->vfunc_7(99) != 0) {
                         n->vfunc_4(0);
                         n->vfunc_2(99);
@@ -167,13 +171,13 @@ void UnkStruct_02007bc4::func_0200d250() {
         mUnk_54c = 0;
     }
     if (mUnk_750 == 4) {
-        Unk02003260I *n = &mUnk_528;
+        Unk02003260I *loopSound = &mUnk_528;
         if (mUnk_54c == 0) {
             mUnk_54c = 71;
-            n->vfunc_2(mUnk_54c);
+            loopSound->vfunc_2(mUnk_54c);
             mUnk_548 = 0;
-        } else if (n->vfunc_5(mUnk_54c) == 0) {
-            n->vfunc_2(mUnk_54c);
+        } else if (loopSound->vfunc_5(mUnk_54c) == 0) {
+            loopSound->vfunc_2(mUnk_54c);
             mUnk_548 = 0;
         }
         if (mUnk_548++ == 300) {

@@ -14,4 +14,5 @@ struct Unk02006dbc {
     /* 9c */ u16 mUnk_9c;
 };
 
-void func_02006dbc(u32 *a, Unk02006dbc *b);
+// Returns a billboard's slot to the pool and destroys the billboard.
+void func_02006dbc(u32 *usedBits, Unk02006dbc *billboard);

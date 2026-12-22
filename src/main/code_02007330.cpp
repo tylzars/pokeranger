@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-void func_02007330(u32 *a) {
-    *a = *a & ~1;
+void func_02007330(u32 *flags) {
+    *flags = *flags & ~1;
 }

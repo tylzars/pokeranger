@@ -16,4 +16,4 @@ struct Unk02006e80 {
     /* 0x08 */ Billboard mUnk_08[1];
 };
 
-Billboard *func_02006e80(Unk02006e80 *a);
+Billboard *func_02006e80(Unk02006e80 *pool);

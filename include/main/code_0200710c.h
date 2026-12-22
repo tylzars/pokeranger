@@ -3,4 +3,4 @@
 #include "types.h"
 #include "main/code_02007048.h"
 
-void func_0200710c(Billboard *a, Unk02007048B *b);
+void SetBillboardData(Billboard *billboard, Unk02007048B *data);

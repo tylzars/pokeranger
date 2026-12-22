@@ -2,14 +2,16 @@
 
 #include "types.h"
 
+// Values written to the polygon attribute register; the set bit says they hold values.
 struct Unk02007230 {
-    /* 0x00 */ u32 mUnk_00 : 1;
-    /* 0x04 */ u32 mUnk_04;
-    /* 0x08 */ u32 mUnk_08;
-    /* 0x0c */ u32 mUnk_0c;
-    /* 0x10 */ u32 mUnk_10;
-    /* 0x14 */ u32 mUnk_14;
-    /* 0x18 */ u32 mUnk_18;
+    /* 0x00 */ u32 mIsSet : 1;
+    /* 0x04 */ u32 mLight;
+    /* 0x08 */ u32 mPolygonMode;
+    /* 0x0c */ u32 mCullMode;
+    /* 0x10 */ u32 mPolygonId;
+    /* 0x14 */ u32 mAlpha;
+    /* 0x18 */ u32 mMiscFlags;
 };
 
-void func_02007230(Unk02007230 *a, Unk02007230 *b, u32 c);
+// Writes the given attributes, else the kept ones, else defaults.
+void func_02007230(Unk02007230 *current, Unk02007230 *attr, u32 polygonId);

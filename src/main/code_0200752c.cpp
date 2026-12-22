@@ -6,5 +6,5 @@
 
 ZSort::ZSort() {
     func_02007340(&mUnk_0c);
-    func_020074c0(this);
+    ResetZSort(this);
 }

@@ -3,18 +3,18 @@
 
 #pragma thumb off
 
-s32 func_020071b4(s32 a) {
-    if (func_020b4c78(a) != 0) {
+BOOL SetupZSortCamera(s32 camera) {
+    if (func_020b4c78(camera) != 0) {
         while (1) {
-            if (data_020f1894 == 0) {
+            if (data_020f1894 == NULL) {
                 break;
             }
-            func_02007354(data_020f1894);
+            RemoveZSort(data_020f1894);
         }
-        data_020f1894 = 0;
-        return 1;
+        data_020f1894 = NULL;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void ZSort::vfunc_0c() {}

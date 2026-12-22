@@ -3,15 +3,15 @@
 
 #pragma thumb off
 
-void func_02007354(ZSort *a) {
-    if (a->mUnk_04 != 0) {
-        a->mUnk_04->mUnk_08 = a->mUnk_08;
+void RemoveZSort(ZSort *entry) {
+    if (entry->mUnk_04 != NULL) {
+        entry->mUnk_04->mUnk_08 = entry->mUnk_08;
     }
-    if (a->mUnk_08 != 0) {
-        a->mUnk_08->mUnk_04 = a->mUnk_04;
+    if (entry->mUnk_08 != NULL) {
+        entry->mUnk_08->mUnk_04 = entry->mUnk_04;
     }
-    if (data_020f1894 == a) {
-        data_020f1894 = a->mUnk_04;
+    if (data_020f1894 == entry) {
+        data_020f1894 = entry->mUnk_04;
     }
-    a->mUnk_04 = a->mUnk_08 = 0;
+    entry->mUnk_04 = entry->mUnk_08 = NULL;
 }

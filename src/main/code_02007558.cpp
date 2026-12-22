@@ -2,10 +2,10 @@
 
 #pragma thumb off
 
-void func_02007558(void *a) {
-    Unk02007558 *x = (Unk02007558 *) a;
-    x->mUnk_0e = 0;
-    x->mUnk_10 = 0;
-    x->mUnk_0c = 0;
-    func_020b6468(x);
+void func_02007558(void *self) {
+    Unk02007558 *blend = (Unk02007558 *) self;
+    blend->mUnk_0e = 0;
+    blend->mUnk_10 = 0;
+    blend->mUnk_0c = 0;
+    func_020b6468(blend);
 }

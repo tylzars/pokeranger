@@ -2,9 +2,9 @@
 #include "main/code_0201d528.h"
 
 #pragma thumb off
-void func_0201d678(BgHandle *a) {
-    func_0201d528(a, 0);
-    a->mUnk_06 = -1;
-    a->mUnk_08 = 0x1000;
+void ResetBgHandle(BgHandle *handle) {
+    SetBgHandleRegistered(handle, FALSE);
+    handle->mUnk_06 = -1;
+    handle->mUnk_08 = 0x1000;
 }
 #pragma thumb on

@@ -5,5 +5,5 @@
 
 typedef Billboard Unk02007010;
 
-void func_02007010(Unk02007010 *a);
-void func_0200702c(void *a, Vec3 *b);
+void ResetBillboardColors(Unk02007010 *billboard);
+void func_0200702c(void *self, Vec3 *position);

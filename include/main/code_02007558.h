@@ -11,4 +11,4 @@ struct Unk02007558 {
 };
 
 void func_020b6468(Unk02007558 *handle);
-void func_02007558(void *a);
+void func_02007558(void *self);

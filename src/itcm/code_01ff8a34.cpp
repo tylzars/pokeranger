@@ -242,11 +242,11 @@ s32 func_01ff90a0(Unk020075cc *fade) {
 
     remaining = fade->mUnk_0c;
     if (remaining > 0) {
-        total = fade->mUnk_10;
+        total = fade->mFadeFrameCount;
         func_020b11e8(0x4000, total);
-        startColor = fade->mUnk_02;
-        startAlpha = fade->mUnk_07;
-        alphaDelta = fade->mUnk_08 - startAlpha;
+        startColor = fade->mStartColor;
+        startAlpha = fade->mStartAlpha;
+        alphaDelta = fade->mEndAlpha - startAlpha;
         startRed = startColor & 0x1f;
         startGreen = (startColor & 0x3e0) >> 5;
         startBlue = (startColor & 0x7c00) >> 10;
@@ -284,7 +284,7 @@ s32 func_01ff90a0(Unk020075cc *fade) {
         fade->mUnk_0c = fade->mUnk_0c - 1;
         if (fade->mUnk_0c == 0) {
             fade->mUnk_00 = fade->mUnk_04;
-            fade->mUnk_06 = fade->mUnk_08;
+            fade->mUnk_06 = fade->mEndAlpha;
         }
         return TRUE;
     }
