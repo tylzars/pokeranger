@@ -1,7 +1,21 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0202004c.h"
+#include "main/code_020346f0.h"
+#include "main/code_020200e8.h"
+#include "main/code_020203f8.h"
+
+struct Unk0202004c {
+    /* 0x00 */ s32 mUnk_00;
+    /* 0x04 */ s32 mUnk_04;
+    /* 0x08 */ s32 mUnk_08;
+    /* 0x0c */ s32 mUnk_0c;
+    /* 0x10 */ s16 mUnk_10;
+    /* 0x12 */ s16 mUnk_12;
+    /* 0x14 */ s16 mUnk_14;
+};
+
+void func_0202004c();
 
 struct Unk020b63a0C;
 struct Unk020f4fb4;

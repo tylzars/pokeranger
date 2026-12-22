@@ -9,7 +9,7 @@
 #include "main/code_020222a8.h"
 #include "main/code_02022f98.h"
 #include "main/code_02023168.h"
-#include "main/code_02020000.h"
+#include "main/code_0201f8d4.h"
 #include "main/code_0206fd84.h"
 #include "fixed_vector_math.h"
 #include "code_020c1504.h"

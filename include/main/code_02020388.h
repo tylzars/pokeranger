@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0202004c.h"
+#include "main/code_0201f8d4.h"
 
 extern s32 data_020f1950;
 extern s32 data_020f1954;

@@ -4,7 +4,6 @@
 #include "code_020bc990.h"
 #include "main/code_02003260.h"
 #include "main/code_02017a30.h"
-#include "main/code_0202004c.h"
 #include "main/code_02040018.h"
 #include "main/code_020b6508.h"
 #include "main/code_020147d4.h"
@@ -20,7 +19,47 @@
 #include "main/code_020b5bec.h"
 #include "code_020c1734.h"
 
-#pragma thumb on
+void func_0202004c() {
+    s32 i;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 e;
+    Unk0202004c *p;
+
+    a = 0;
+    b = 0;
+    for (i = 0; i < 2; i++) {
+        p = &data_020f194c[i];
+        if (p->mUnk_04 == 1) {
+            c = a;
+        } else if (p->mUnk_04 == 2) {
+            c = 0x1000;
+        } else {
+            continue;
+        }
+        if (p->mUnk_14 > 0) {
+            p->mUnk_14--;
+        } else {
+            p->mUnk_10++;
+        }
+        d = p->mUnk_12;
+        if (p->mUnk_10 < d) {
+            e = p->mUnk_08;
+            d = e + p->mUnk_10 * ((c - e) / d);
+            if (d < 0) {
+                d = b;
+            } else if (d > 0x1000) {
+                d = 0x1000;
+            }
+            p->mUnk_0c = d;
+        } else {
+            p->mUnk_10 = d;
+            p->mUnk_0c = c;
+        }
+    }
+}
 
 inline Unk020b63a0C::Unk020b63a0C() {
     func_020b6494(this);

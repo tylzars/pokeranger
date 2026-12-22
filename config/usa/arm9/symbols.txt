@@ -8637,9 +8637,9 @@ data_020f190c kind:bss addr:0x020f190c
 data_020f1910 kind:bss addr:0x020f1910
 data_020f1914 kind:bss addr:0x020f1914 local
 data_020f191c kind:bss addr:0x020f191c
-@2250 kind:bss addr:0x020f1928 local
+@2301 kind:bss addr:0x020f1928 local
 data_020f1934 kind:bss addr:0x020f1934
-@2249 kind:bss addr:0x020f1940 local
+@2300 kind:bss addr:0x020f1940 local
 data_020f194c kind:bss addr:0x020f194c
 data_020f1950 kind:bss addr:0x020f1950
 data_020f1954 kind:bss addr:0x020f1954
