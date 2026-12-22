@@ -9,7 +9,7 @@
 #include "ov013/code_02103cf8.h"
 #include "ov013/code_02105b1c.h"
 #include "ov013/code_020fa3a0_ov013.h"
-#include "ov013/code_020fb840.h"
+#include "ov013/code_020faff0.h"
 
 void func_ov013_021055fc(UnkStruct_02105784 *a, s32 b) {
     s32 i;

@@ -15,7 +15,6 @@
 #include "ov013/code_02103cf8.h"
 #include "ov013/code_020fa440.h"
 #include "ov013/code_020faff0.h"
-#include "ov013/code_020fb840.h"
 #include "ov013/code_020ffa38.h"
 #include "ov013/code_02101b54.h"
 #include "main/code_02085d20.h"
