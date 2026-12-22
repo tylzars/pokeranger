@@ -1298,7 +1298,7 @@ void UnkStruct_02105784::func_ov013_021054e4(s32 a) {
 }
 
 void CommuScrollBarCtrl::CommuArrowObj::vfunc_08() {
-    UnkStruct_0206fe3c::vfunc_08();
+    ScrollBarBase::ArrowObj::vfunc_08();
     if (mUnk_70 != 0) {
         mUnk_70 -= 1;
         if (mUnk_70 == 0) {

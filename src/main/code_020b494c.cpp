@@ -14,11 +14,11 @@ static void (*data_020f4ff8)(Unk020b4998 *a);
 static s32 data_020f5000;
 static s32 data_020f4ffc;
 
-void UnkStruct_020b4e9c::func_v1() {
+void HSN::Camera::func_v1() {
     reg_G3_MTX_POP = 1;
 }
 
-s32 UnkStruct_020b4e9c::func_v0() {
+s32 HSN::Camera::func_v0() {
     Vec3 a = {0, 0, 0};
     Vec3 b = data_020df538;
     Vec3 c = data_020df544;
@@ -31,7 +31,7 @@ s32 UnkStruct_020b4e9c::func_v0() {
     return 1;
 }
 
-UnkStruct_020b4d5c::UnkStruct_020b4d5c() {
+HSN::CameraStd::CameraStd() {
     func_020b1468(&mUnk_04, 0, 0, 0);
     func_020b1468(&mUnk_10, 0, 0, 0x1000);
     func_020b1468(&mUnk_1c, 0, 0x1000, 0);
@@ -44,7 +44,7 @@ UnkStruct_020b4d5c::UnkStruct_020b4d5c() {
     mUnk_3c = 0xddb;
 }
 
-s32 UnkStruct_020b4d5c::func_v0() {
+s32 HSN::CameraStd::func_v0() {
     reg_G3_VIEWPORT = 0xbfff0000;
     switch (mUnk_40) {
         case 0:
@@ -60,7 +60,7 @@ s32 UnkStruct_020b4d5c::func_v0() {
     return 1;
 }
 
-void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, Unk020b4a14 *h) {
+void func_020b4a14(HSN::CameraStd *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, Unk020b4a14 *h) {
     s64 i;
     s32 j;
     s64 k;
@@ -131,7 +131,7 @@ void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32
     }
 }
 
-void func_020b49e0(UnkStruct_020b4d5c *a, Vec3 *b) {
+void func_020b49e0(HSN::CameraStd *a, Vec3 *b) {
     Vec3 c;
     c = *b;
     func_020b144c(&a->mUnk_04, &c);

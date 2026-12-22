@@ -8,15 +8,17 @@
 struct Unk02003260A;
 class Map;
 
-class UnkStruct_020b4e9c {
+namespace HSN {
+
+class Camera {
 public:
     virtual s32 func_v0();
     virtual void func_v1();
 };
 
-class UnkStruct_020b4d5c : public UnkStruct_020b4e9c {
+class CameraStd : public Camera {
 public:
-    UnkStruct_020b4d5c();
+    CameraStd();
     virtual s32 func_v0();
     virtual void func_v1();
 
@@ -32,7 +34,9 @@ public:
     /* 40 */ s32 mUnk_40;
 };
 
-class ZSortCamera : public UnkStruct_020b4d5c {
+} // namespace HSN
+
+class ZSortCamera : public HSN::CameraStd {
 public:
     ZSortCamera() {
         func_02007340(mUnk_44);

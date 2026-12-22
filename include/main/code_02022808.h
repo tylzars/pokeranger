@@ -160,7 +160,7 @@ struct CaptureLine {
     virtual void func_02021cc0();
     virtual void func_02021c70();
 
-    /* 0x0004 */ UnkStruct_020b4d5c mUnk_0004;
+    /* 0x0004 */ HSN::CameraStd mUnk_0004;
     /* 0x0048 */ void *mUnk_48;
     /* 0x004c */ u32 mUnk_004c[18];
     /* 0x0094 */ Unk020b63a0C mUnk_0094[19];

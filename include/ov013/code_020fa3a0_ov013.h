@@ -169,15 +169,15 @@ public:
 
 class CommuScrollBarCtrl : public ScrollBarBase {
 public:
-    class CommuArrowObj : public UnkStruct_0206fe3c {
+    class CommuArrowObj : public ScrollBarBase::ArrowObj {
     public:
         static void operator delete(void *a) {
             ::operator delete(a);
         }
-        CommuArrowObj(u16 a) : UnkStruct_0206fe3c(a) {
+        CommuArrowObj(u16 a) : ArrowObj(a) {
             mUnk_70 = 0;
         }
-        CommuArrowObj(CommuArrowObj &a) : UnkStruct_0206fe3c(a) {
+        CommuArrowObj(CommuArrowObj &a) : ArrowObj(a) {
             mUnk_70 = a.mUnk_70;
         }
         virtual ~CommuArrowObj() {}

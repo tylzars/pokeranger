@@ -1815,19 +1815,19 @@ u8 func_0208db44(ScrollBarBase *a, u32 b, s32 c, s32 d) {
     return 0;
 }
 
-void UnkStruct_0206fe3c::vfunc_08() {
+void ScrollBarBase::ArrowObj::vfunc_08() {
     TouchObj::vfunc_08();
     if (mUnk_64 == 0) {
         func_0202a148(this, mUnk_6c);
     }
 }
 
-void func_0208db1c(UnkStruct_0206fe3c *a, s32 b) {
+void func_0208db1c(ScrollBarBase::ArrowObj *a, s32 b) {
     a->mUnk_6c = b;
     func_0202a148(a, a->mUnk_6c);
 }
 
-void func_0208daf4(UnkStruct_0206fe3c *a, s32 b, s32 c, s32 d) {
+void func_0208daf4(ScrollBarBase::ArrowObj *a, s32 b, s32 c, s32 d) {
     func_0202a148(a, b);
     func_0208fcd0(a, c, d, 10, 5, 0);
 }
@@ -1887,7 +1887,7 @@ void ScrollBarCtrl::func_v2(s32 a, s32 b) {
 void ScrollBarCtrl::func_v0() {
     Unk020b4f84 c;
     FSFile d;
-    UnkStruct_0206fe3c *p;
+    ScrollBarBase::ArrowObj *p;
     func_020b5124(&c);
     func_020cbe2c(&d);
     if (mUnk_1c == 0) {
@@ -1899,7 +1899,7 @@ void ScrollBarCtrl::func_v0() {
         mUnk_20 = func_020b4fb0(&c, data_020ead1c);
     }
     if (mUnk_24[0] == 0) {
-        p = new UnkStruct_0206fe3c(0);
+        p = new ScrollBarBase::ArrowObj(0);
         mUnk_24[0] = p;
         func_0202a088(mUnk_24[0], (s32) mUnk_20, 3, 1);
         func_0208db1c(mUnk_24[0], 4);
@@ -1910,14 +1910,14 @@ void ScrollBarCtrl::func_v0() {
         func_02029ee4(mUnk_24[0], 0);
     }
     if (mUnk_24[1] == 0) {
-        p = new UnkStruct_0206fe3c(*mUnk_24[0]);
+        p = new ScrollBarBase::ArrowObj(*mUnk_24[0]);
         mUnk_24[1] = p;
         func_0208db1c(mUnk_24[1], 0);
         func_02029f10(mUnk_24[1], mUnk_30, 53);
         func_0208fdb4(mUnk_24[1], 1, -12, -8, 12, 8);
     }
     if (mUnk_24[2] == 0) {
-        p = new UnkStruct_0206fe3c(*mUnk_24[0]);
+        p = new ScrollBarBase::ArrowObj(*mUnk_24[0]);
         mUnk_24[2] = p;
         func_0208db1c(mUnk_24[2], 2);
         func_02029f10(mUnk_24[2], mUnk_30, 171);
@@ -2047,7 +2047,7 @@ void DictionaryScrollBarCtrl::func_v2(s32 a, s32 b) {
 void DictionaryScrollBarCtrl::func_v0() {
     Unk020b4f84 c;
     FSFile d;
-    UnkStruct_0206fe3c *p;
+    ScrollBarBase::ArrowObj *p;
     func_020b5124(&c);
     func_020cbe2c(&d);
     if (mUnk_1c == 0) {
@@ -2059,7 +2059,7 @@ void DictionaryScrollBarCtrl::func_v0() {
         mUnk_20 = func_020b4fb0(&c, data_020ead1c);
     }
     if (mUnk_24[0] == 0) {
-        p = new UnkStruct_0206fe3c(0);
+        p = new ScrollBarBase::ArrowObj(0);
         mUnk_24[0] = p;
         func_0202a088(mUnk_24[0], (s32) mUnk_20, 2, 1);
         func_0208db1c(mUnk_24[0], 0);
@@ -2070,14 +2070,14 @@ void DictionaryScrollBarCtrl::func_v0() {
         func_02029ee4(mUnk_24[0], 0);
     }
     if (mUnk_24[1] == 0) {
-        p = new UnkStruct_0206fe3c(*mUnk_24[0]);
+        p = new ScrollBarBase::ArrowObj(*mUnk_24[0]);
         mUnk_24[1] = p;
         func_0208db1c(mUnk_24[1], 1);
         func_02029f10(mUnk_24[1], mUnk_30, 46);
         func_0208fdb4(mUnk_24[1], 1, -12, -8, 12, 8);
     }
     if (mUnk_24[2] == 0) {
-        p = new UnkStruct_0206fe3c(*mUnk_24[0]);
+        p = new ScrollBarBase::ArrowObj(*mUnk_24[0]);
         mUnk_24[2] = p;
         func_0208db1c(mUnk_24[2], 2);
         func_02029f10(mUnk_24[2], mUnk_30, 171);

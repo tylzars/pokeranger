@@ -206,7 +206,7 @@ struct Unk020fd6e4 {
     /* 04 */ u16 mUnk_04;
 };
 
-class UnkStruct_020faa88B : public UnkStruct_020b4d5c {
+class UnkStruct_020faa88B : public HSN::CameraStd {
 public:
     UnkStruct_020faa88B() {
         func_02007340(&mUnk_44);

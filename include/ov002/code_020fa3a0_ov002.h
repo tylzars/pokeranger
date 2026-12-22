@@ -162,7 +162,7 @@ public:
     /* 30 */ UnkStruct_020b7ac8 mUnk_30;
 };
 
-class Unk020fae10D : public UnkStruct_020b4d5c {
+class Unk020fae10D : public HSN::CameraStd {
 public:
     Unk020fae10D() {}
     virtual s32 func_v0();

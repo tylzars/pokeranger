@@ -285,7 +285,6 @@ s32 func_0208cc4c(void *p, s32 q);
 
 struct Obj;
 class TouchObj;
-class UnkStruct_0206fe3c;
 
 struct Unk0208ccecB {
     /* 00 */ s32 mUnk_00;
@@ -345,6 +344,8 @@ void func_0208cf98(MenuCompeTimer *a, s32 b);
 
 class ScrollBarBase {
 public:
+    class ArrowObj;
+
     ScrollBarBase(s32 a) : mUnk_04() {
         mUnk_14 = 0;
         mUnk_15 = 0;
@@ -387,7 +388,7 @@ public:
 
     /* 1c */ void *mUnk_1c;
     /* 20 */ void *mUnk_20;
-    /* 24 */ UnkStruct_0206fe3c *mUnk_24[3];
+    /* 24 */ ArrowObj *mUnk_24[3];
     /* 30 */ s16 mUnk_30;
 };
 
@@ -523,7 +524,6 @@ struct Unk020737c8B {
     /* 06 */ u16 mUnk_06;
 };
 
-class UnkStruct_0206fe3c;
 class ScrollBarBase;
 
 class ScrollBarCtrl : public ScrollBarBase {
@@ -539,12 +539,12 @@ public:
 
     /* 1c */ void *mUnk_1c;
     /* 20 */ void *mUnk_20;
-    /* 24 */ UnkStruct_0206fe3c *mUnk_24[3];
+    /* 24 */ ArrowObj *mUnk_24[3];
     /* 30 */ s16 mUnk_30;
 };
 
-void func_0208daf4(UnkStruct_0206fe3c *a, s32 b, s32 c, s32 d);
-void func_0208db1c(UnkStruct_0206fe3c *a, s32 b);
+void func_0208daf4(ScrollBarBase::ArrowObj *a, s32 b, s32 c, s32 d);
+void func_0208db1c(ScrollBarBase::ArrowObj *a, s32 b);
 u8 func_0208db44(ScrollBarBase *a, u32 b, s32 c, s32 d);
 s32 func_0208dba8(ScrollBarBase *a, s32 b);
 s32 func_0208dbd4(ScrollBarBase *a, s32 b);
@@ -1630,15 +1630,15 @@ public:
     /* 58 */ s32 mUnk_58;
 };
 
-class UnkStruct_0206fe3c : public TouchObj {
+class ScrollBarBase::ArrowObj : public TouchObj {
 public:
-    UnkStruct_0206fe3c(u16 a) : TouchObj(a) {
+    ArrowObj(u16 a) : TouchObj(a) {
         mUnk_6c = 0;
     }
-    UnkStruct_0206fe3c(UnkStruct_0206fe3c &a) : TouchObj(a) {
+    ArrowObj(ArrowObj &a) : TouchObj(a) {
         mUnk_6c = a.mUnk_6c;
     }
-    virtual ~UnkStruct_0206fe3c() {}
+    virtual ~ArrowObj() {}
     virtual void vfunc_08();
 
     /* 6c */ s32 mUnk_6c;
