@@ -2,8 +2,8 @@
 
 #pragma thumb on
 
-Unk020346f0C *Map::vfunc_10() {
-    return (Unk020346f0C *) &mUnk_1924;
+PokemonList *Map::vfunc_10() {
+    return (PokemonList *) &mUnk_1924;
 }
 
 #pragma thumb off

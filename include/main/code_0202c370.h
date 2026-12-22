@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-extern u8 data_020e64dc[];
-extern u8 data_020e6500[];
+extern u8 gBgMgrVtable[];
+extern u8 gBgMgrBaseVtable[];
 
-void func_0202c370(void *a);
-void *func_0202c380(void *a);
-void func_0202c3a0(void *a);
-void *func_0202c3cc(void *a);
+void DestructBgMgrBase(void *mgr);
+void *DeleteBgMgrBase(void *mgr);
+void DestructBgMgr(void *mgr);
+void *DeleteBgMgr(void *mgr);

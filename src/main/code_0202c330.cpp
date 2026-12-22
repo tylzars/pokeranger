@@ -3,17 +3,17 @@
 
 #pragma thumb off
 
-Bg **func_0202c35c(Bg *a) {
+Bg **GetBgListHead(Bg *background) {
     return (Bg **) ((u8 *) data_020f3988 + 4);
 }
 
-void func_0202c330(Bg *a, Bg **b) {
-    if (*b != 0) {
-        (*b)->mUnk_24 = a;
-        a->mUnk_20 = *b;
+void AddBgToList(Bg *background, Bg **head) {
+    if (*head != NULL) {
+        (*head)->mPrev = background;
+        background->mNext = *head;
     } else {
-        a->mUnk_20 = 0;
+        background->mNext = NULL;
     }
-    a->mUnk_24 = 0;
-    *b = a;
+    background->mPrev = NULL;
+    *head = background;
 }

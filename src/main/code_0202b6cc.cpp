@@ -2,17 +2,17 @@
 
 #pragma thumb off
 
-void func_0202b6f4(Unk0202b6cc *a, u32 b) {
-    a->mUnk_14 |= 0x20;
-    a->mUnk_18 = b;
+void SetBgScreenEntryCount(Unk0202b6cc *background, u32 entryCount) {
+    background->mFlags |= BG_FLAG_ENTRY_COUNT_SET;
+    background->mScreenEntryCount = entryCount;
 }
 
-void func_0202b6e0(Unk0202b6cc *a, u16 b) {
-    a->mUnk_14 |= 0x40;
-    a->mUnk_1a = b;
+void SetBgCharsSize(Unk0202b6cc *background, u16 size) {
+    background->mFlags |= BG_FLAG_CHARS_SIZE_SET;
+    background->mCharsSize = size;
 }
 
-void func_0202b6cc(Unk0202b6cc *a, u16 b) {
-    a->mUnk_14 |= 0x80;
-    a->mUnk_1c = b;
+void SetBgPaletteSize(Unk0202b6cc *background, u16 size) {
+    background->mFlags |= BG_FLAG_PALETTE_SIZE_SET;
+    background->mPaletteSize = size;
 }

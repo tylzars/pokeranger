@@ -128,7 +128,7 @@ void func_020222a8(CaptureLine *a) {
     }
     if (a->mUnk_4da8 != 0) {
         c = 0;
-        q = data_020f44bc->mUnk_6f2c->vfunc_10()->mUnk_00;
+        q = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst;
         while (q != 0) {
             if ((q->mUnk_418 & 0x10) && q->mKind == 2) {
                 c++;

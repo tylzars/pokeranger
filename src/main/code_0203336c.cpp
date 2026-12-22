@@ -384,7 +384,7 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
             break;
         case 20: {
             UnkStruct_020346f0 *p;
-            for (p = mUnk_48c->mUnk_00; p != 0; p = p->mUnk_490) {
+            for (p = mUnk_48c->mFirst; p != 0; p = p->mUnk_490) {
                 if (p != this && (p->mUnk_418 & 0x10) && p->mKind == 2 && (p->mUnk_2bf & 1) && p->mUnk_639 == 0) {
                     p->func_0203ea1c(0x400, 0);
                 }
@@ -428,7 +428,7 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
             break;
         case 30: {
             UnkStruct_020346f0 *p;
-            for (p = mUnk_48c->mUnk_00; p != 0; p = p->mUnk_490) {
+            for (p = mUnk_48c->mFirst; p != 0; p = p->mUnk_490) {
                 if (p != this && (p->mUnk_418 & 0x10) && (p->mUnk_418 & 0x10) && p->mKind == 2) {
                     p->func_02043418();
                 }

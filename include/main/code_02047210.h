@@ -97,7 +97,7 @@ struct Unk02048accH;
 class Map;
 class UnkStruct_020346f0;
 class UnkStruct_02053f40;
-struct Unk020346f0C;
+struct PokemonList;
 struct CaptureLine;
 struct Unk02059db8E;
 struct Unk0205e7f4;
@@ -438,7 +438,7 @@ public:
     virtual void vfunc_7(UnkStruct_02053f40 *a);
     virtual void vfunc_8();
     virtual void vfunc_9();
-    virtual Unk020346f0C *vfunc_10();
+    virtual PokemonList *vfunc_10();
     virtual s32 *vfunc_11();
     virtual s32 vfunc_12(UnkStruct_02053f40 *a, s32 b);
     virtual s32 vfunc_13(Vec3 *a);
@@ -665,7 +665,7 @@ public:
     virtual void vfunc_7(UnkStruct_02053f40 *a);
     virtual void vfunc_8();
     virtual void vfunc_9();
-    virtual Unk020346f0C *vfunc_10();
+    virtual PokemonList *vfunc_10();
     virtual s32 *vfunc_11();
     virtual Vec3 *vfunc_17();
     virtual void vfunc_18(u8 a);

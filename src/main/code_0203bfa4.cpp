@@ -195,7 +195,7 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
         Vec3 v = a->GetFacingPointPosition(a->GetFacing());
         func_02067c20(&a->mUnk_610, &v);
     }
-    a->func_02030d64();
+    a->UpdateShrinkBack();
     u8 *p = &a->mUnk_65f;
     if (*p != 0) {
         u16 f = a->mState;

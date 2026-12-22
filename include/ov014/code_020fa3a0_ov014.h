@@ -19,7 +19,7 @@ struct Unk020fce18 {
 #include "main/code_0201f150.h"
 #include "main/code_0202ad04.h"
 
-struct Unk0202ba08B;
+struct BgDesc;
 class CursorObjBase;
 
 void func_ov014_020fcd8c();
@@ -92,8 +92,8 @@ public:
     /* 9b10 */ Bg mUnk_9b10;
     /* 9b38 */ Bg mUnk_9b38;
     /* 9b60 */ Bg mUnk_9b60;
-    /* 9b88 */ Unk0202ba08B *mUnk_9b88;
-    /* 9b8c */ Unk0202ba08B *mUnk_9b8c;
+    /* 9b88 */ BgDesc *mUnk_9b88;
+    /* 9b8c */ BgDesc *mUnk_9b8c;
     /* 9b90 */ void *mUnk_9b90;
     /* 9b94 */ void *mUnk_9b94;
     /* 9b98 */ void *mUnk_9b98;

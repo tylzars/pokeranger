@@ -73,7 +73,7 @@ public:
     virtual s32 vfunc_7();
     virtual void vfunc_14();
 
-    /* 48c */ struct Unk020346f0C *mUnk_48c;
+    /* 48c */ struct PokemonList *mUnk_48c;
     /* 490 */ Pokemon *mUnk_490;
     /* 494 */ Pokemon *mUnk_494;
     /* 498 */ struct Unk02044bd4 *mUnk_498;

@@ -8,141 +8,146 @@
 
 #pragma thumb off
 
-static inline u16 func_0202bdc4_inline2(u16 a, u32 b, u32 c) {
-    return a + (b << 12) + c;
+static inline u16 MakeScreenEntry(u16 entry, u32 paletteSlot, u32 tileNumber) {
+    return entry + (paletteSlot << 12) + tileNumber;
 }
 
-static inline u32 func_0202bdc4_inline(u32 a, u32 b) {
-    return a + b;
+static inline u32 AddScreenOffset(u32 offset, u32 blockOffset) {
+    return offset + blockOffset;
 }
+// Clips a block of screen entries at tile x, y to the screen and queues its visible rows.
 
-void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
-    u16 w = data_020f3988->mUnk_08[b].mUnk_00;
-    u16 h = data_020f3988->mUnk_08[b].mUnk_02;
-    s32 m = data_020f3988->mUnk_08[b].mUnk_04;
-    u32 v1[4];
-    u32 v2[4];
+void QueueBgScreenRect(Unk0202ba08 *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *entries, s32 width,
+                       s32 height) {
+    u16 bgWidth = data_020f3988->mUnk_08[bgNumber].mUnk_00;
+    u16 bgHeight = data_020f3988->mUnk_08[bgNumber].mUnk_02;
+    s32 blockOffset = data_020f3988->mUnk_08[bgNumber].mUnk_04;
+    u32 rowSpans[4];
+    u32 colSpans[4];
     s32 k;
-    u32 n;
+    u32 rowCount;
     u32 i;
-    u32 s;
+    u32 screenOffset;
     u32 j;
     s32 x;
-    u32 y;
+    u32 paletteOffset;
     s32 z[2];
-    u16 *r;
-    if (c > w) {
+    u16 *rowMap;
+    if (tileX > bgWidth) {
         return;
     }
-    if (c + f < 0) {
+    if (tileX + width < 0) {
         return;
     }
-    if (d > h) {
+    if (tileY > bgHeight) {
         return;
     }
-    if (d + g < 0) {
+    if (tileY + height < 0) {
         return;
     }
     k = 0;
-    __clear(v1, 16);
-    __clear(v2, 16);
-    if (c < 0) {
-        v2[0] = -c;
-        if ((u32) (f - v2[0]) <= 32) {
-            v2[1] = f - v2[0];
+    __clear(rowSpans, 16);
+    __clear(colSpans, 16);
+    if (tileX < 0) {
+        colSpans[0] = -tileX;
+        if ((u32) (width - colSpans[0]) <= 32) {
+            colSpans[1] = width - colSpans[0];
         } else {
-            v2[1] = 32;
-            v2[2] = f - (v2[0] + 32);
+            colSpans[1] = 32;
+            colSpans[2] = width - (colSpans[0] + 32);
         }
-    } else if (c <= 32) {
-        x = c;
-        x += f;
+    } else if (tileX <= 32) {
+        x = tileX;
+        x += width;
         if ((u32) x <= 32) {
-            v2[1] = f;
+            colSpans[1] = width;
         } else {
-            v2[1] = 32 - c;
+            colSpans[1] = 32 - tileX;
             if ((u32) (x - 32) <= 32) {
-                v2[2] = x - 32;
+                colSpans[2] = x - 32;
             } else {
-                v2[2] = 32;
-                v2[3] = x - 64;
+                colSpans[2] = 32;
+                colSpans[3] = x - 64;
             }
         }
     } else {
-        x = c;
-        x += f;
+        x = tileX;
+        x += width;
         if ((u32) x <= 64) {
-            v2[2] = f;
+            colSpans[2] = width;
         } else {
-            v2[2] = 64 - c;
-            v2[3] = x - 64;
+            colSpans[2] = 64 - tileX;
+            colSpans[3] = x - 64;
         }
     }
-    if (d < 0) {
-        v1[0] = -d;
-        if ((u32) (g - v1[0]) <= 32) {
-            v1[1] = g - v1[0];
+    if (tileY < 0) {
+        rowSpans[0] = -tileY;
+        if ((u32) (height - rowSpans[0]) <= 32) {
+            rowSpans[1] = height - rowSpans[0];
         } else {
-            v1[1] = 32;
-            v1[2] = g - (v1[0] + 32);
+            rowSpans[1] = 32;
+            rowSpans[2] = height - (rowSpans[0] + 32);
         }
-    } else if (d <= 32) {
-        x = d;
-        x += g;
+    } else if (tileY <= 32) {
+        x = tileY;
+        x += height;
         if ((u32) x <= 32) {
-            v1[1] = g;
+            rowSpans[1] = height;
         } else {
-            v1[1] = 32 - d;
+            rowSpans[1] = 32 - tileY;
             if ((u32) (x - 32) <= 32) {
-                v1[2] = x - 32;
+                rowSpans[2] = x - 32;
             } else {
-                v1[2] = 32;
-                v1[3] = x - 64;
+                rowSpans[2] = 32;
+                rowSpans[3] = x - 64;
             }
         }
     } else {
-        x = d;
-        x += g;
+        x = tileY;
+        x += height;
         if ((u32) x <= 64) {
-            v1[2] = g;
+            rowSpans[2] = height;
         } else {
-            v1[2] = 64 - d;
-            v1[3] = x - 64;
+            rowSpans[2] = 64 - tileY;
+            rowSpans[3] = x - 64;
         }
     }
-    if (h != 64) {
-        n = v1[0] + v1[1];
+    if (bgHeight != 64) {
+        rowCount = rowSpans[0] + rowSpans[1];
     } else {
-        n = v1[0] + v1[1] + v1[2];
+        rowCount = rowSpans[0] + rowSpans[1] + rowSpans[2];
     }
-    for (i = 0; i < n; i++) {
-        s = func_0202c174((u32) a, b, c + v2[0], d + i);
-        if (w == 64) {
-            r = (u16 *) func_0202b990((Unk0202b990 *) a, i);
+    for (i = 0; i < rowCount; i++) {
+        screenOffset = GetBgScreenOffset((u32) background, bgNumber, tileX + colSpans[0], tileY + i);
+        if (bgWidth == 64) {
+            rowMap = (u16 *) GetBgWideScreenRow((Unk0202b990 *) background, i);
         } else {
-            r = (u16 *) func_0202b99c((Unk0202b990 *) a, i);
+            rowMap = (u16 *) GetBgScreenRow((Unk0202b990 *) background, i);
         }
-        for (j = 0; j < f; j++) {
-            y = (*a->mUnk_0c)->mUnk_00;
-            r[j] = func_0202bdc4_inline2(e[k], y >> 5, func_0201cf50(a->mUnk_08) >> 5);
+        for (j = 0; j < width; j++) {
+            paletteOffset = (*background->mPaletteBlock)->mUnk_00;
+            rowMap[j] = MakeScreenEntry(entries[k], paletteOffset >> 5, func_0201cf50(background->mCharsBlock) >> 5);
             k++;
         }
-        if (i >= v1[0]) {
+        if (i >= rowSpans[0]) {
             __clear(z, 8);
-            if (v2[1] != 0) {
-                z[0] = v2[1] * 2;
-                func_0202bc5c(a, b, r + v2[0], s, z[0]);
-                if (w == 64) {
-                    if (v2[2] != 0) {
-                        z[1] = v2[2] * 2;
-                        func_0202bc5c(a, b, r + (v2[0] + v2[1]),
-                                      func_0202bdc4_inline(func_0202c174((u32) a, b, c + v2[0] + v2[1], d + i), m),
-                                      z[1]);
+            if (colSpans[1] != 0) {
+                z[0] = colSpans[1] * 2;
+                QueueBgScreenMap(background, bgNumber, rowMap + colSpans[0], screenOffset, z[0]);
+                if (bgWidth == 64) {
+                    if (colSpans[2] != 0) {
+                        z[1] = colSpans[2] * 2;
+                        QueueBgScreenMap(
+                            background, bgNumber, rowMap + (colSpans[0] + colSpans[1]),
+                            AddScreenOffset(GetBgScreenOffset((u32) background, bgNumber,
+                                                              tileX + colSpans[0] + colSpans[1], tileY + i),
+                                            blockOffset),
+                            z[1]);
                     }
                 }
-            } else if (v2[2] != 0) {
-                z[0] = v2[2] * 2;
-                func_0202bc5c(a, b, r, s, z[0]);
+            } else if (colSpans[2] != 0) {
+                z[0] = colSpans[2] * 2;
+                QueueBgScreenMap(background, bgNumber, rowMap, screenOffset, z[0]);
             }
         }
     }

@@ -4,35 +4,35 @@
 
 #pragma thumb off
 
-void func_0202bc5c(Unk0202ba08 *a, u32 b, void *c, s32 d, u32 e) {
-    DC_FlushRange(c, e);
-    if (a->mUnk_14 & 2) {
-        b += 4;
+void QueueBgScreenMap(Unk0202ba08 *background, u32 bgNumber, void *src, s32 dest, u32 size) {
+    DC_FlushRange(src, size);
+    if (background->mFlags & BG_FLAG_SUB_SCREEN) {
+        bgNumber += BG_SUB_BASE;
     }
-    switch (b) {
+    switch (bgNumber) {
         case 0:
-            func_020b6674(data_020f5008, 56, (s32) c, d, e);
+            func_020b6674(data_020f5008, 56, (s32) src, dest, size);
             break;
         case 1:
-            func_020b6674(data_020f5008, 57, (s32) c, d, e);
+            func_020b6674(data_020f5008, 57, (s32) src, dest, size);
             break;
         case 2:
-            func_020b6674(data_020f5008, 58, (s32) c, d, e);
+            func_020b6674(data_020f5008, 58, (s32) src, dest, size);
             break;
         case 3:
-            func_020b6674(data_020f5008, 59, (s32) c, d, e);
+            func_020b6674(data_020f5008, 59, (s32) src, dest, size);
             break;
         case 4:
-            func_020b6674(data_020f5008, 105, (s32) c, d, e);
+            func_020b6674(data_020f5008, 105, (s32) src, dest, size);
             break;
         case 5:
-            func_020b6674(data_020f5008, 106, (s32) c, d, e);
+            func_020b6674(data_020f5008, 106, (s32) src, dest, size);
             break;
         case 6:
-            func_020b6674(data_020f5008, 107, (s32) c, d, e);
+            func_020b6674(data_020f5008, 107, (s32) src, dest, size);
             break;
         case 7:
-            func_020b6674(data_020f5008, 108, (s32) c, d, e);
+            func_020b6674(data_020f5008, 108, (s32) src, dest, size);
             break;
     }
 }

@@ -5,24 +5,25 @@
 
 #pragma thumb off
 
-void func_0202b89c(Unk0202b89c *a, u32 b) {
-    u16 c = a->mUnk_14;
-    if ((c & 0x400) == 0) {
-        u16 d = a->mUnk_1a;
-        u16 e = d != 0 ? d : a->mUnk_04->mUnk_04->mUnk_04;
-        if (a->mUnk_04 != 0 && (c & 0x40) == 0 && a->mUnk_08 != 0 && d != e) {
-            func_0201c970(data_020f18bc, (Unk020b5214B **) a->mUnk_08);
-            a->mUnk_08 = 0;
+void SetupBgChars(Unk0202b89c *background, u32 bgNumber) {
+    u16 flags = background->mFlags;
+    if ((flags & BG_FLAG_NO_CHARS_ALLOC) == 0) {
+        u16 setSize = background->mCharsSize;
+        u16 size = setSize != 0 ? setSize : background->mDesc->mChars->mSize;
+        if (background->mDesc != NULL && (flags & BG_FLAG_CHARS_SIZE_SET) == 0 && background->mCharsBlock != NULL &&
+            setSize != size) {
+            func_0201c970(data_020f18bc, (Unk020b5214B **) background->mCharsBlock);
+            background->mCharsBlock = NULL;
         }
-        if (a->mUnk_08 == 0) {
-            if ((a->mUnk_14 & 2) != 0) {
-                a->mUnk_08 = func_0201c9a8(data_020f18bc, b, e, 0x20);
-            } else if (b >= 4) {
-                a->mUnk_08 = func_0201c9a8(data_020f18bc, b - 4, e, 0x20);
+        if (background->mCharsBlock == NULL) {
+            if ((background->mFlags & BG_FLAG_SUB_SCREEN) != 0) {
+                background->mCharsBlock = func_0201c9a8(data_020f18bc, bgNumber, size, 0x20);
+            } else if (bgNumber >= BG_SUB_BASE) {
+                background->mCharsBlock = func_0201c9a8(data_020f18bc, bgNumber - BG_SUB_BASE, size, 0x20);
             } else {
-                a->mUnk_08 = func_0201c9b8(data_020f18bc, b, e, 0x20);
+                background->mCharsBlock = func_0201c9b8(data_020f18bc, bgNumber, size, 0x20);
             }
         }
-        a->mUnk_1a = e;
+        background->mCharsSize = size;
     }
 }

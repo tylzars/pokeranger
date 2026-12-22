@@ -4,4 +4,5 @@
 
 struct Unk0202ba08;
 
-void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g);
+void QueueBgScreenRect(Unk0202ba08 *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *entries, s32 width,
+                       s32 height);

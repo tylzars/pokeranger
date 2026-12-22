@@ -8647,7 +8647,7 @@ s32 Unk020fb90c::func_ov002_020fe284(s32 a, MapSnatch *b) {
 }
 
 void MapSnatch::func_ov002_020fe244() {
-    UnkStruct_020346f0 *p = vfunc_10()->mUnk_00;
+    UnkStruct_020346f0 *p = vfunc_10()->mFirst;
     while (p != 0) {
         if (p->vfunc_99() == 255) {
             p->vfunc_76();
@@ -8657,7 +8657,7 @@ void MapSnatch::func_ov002_020fe244() {
 }
 
 void MapSnatch::func_ov002_020fe204() {
-    UnkStruct_020346f0 *p = vfunc_10()->mUnk_00;
+    UnkStruct_020346f0 *p = vfunc_10()->mFirst;
     while (p != 0) {
         if (p->vfunc_99() == 255) {
             p->vfunc_76();
@@ -10351,7 +10351,7 @@ void Unk020fb90c::func_ov002_020fb778() {
 
 void Unk020fb90c::func_ov002_020fb74c() {
     if (mUnk_1cB != NULL) {
-        UnkStruct_020346f0 *p = mUnk_1cB->vfunc_10()->mUnk_00;
+        UnkStruct_020346f0 *p = mUnk_1cB->vfunc_10()->mFirst;
         while (p != NULL) {
             func_020401cc(p);
             p = p->mUnk_490;

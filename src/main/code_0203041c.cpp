@@ -24,34 +24,34 @@
 #include "main/code_02067cc0.h"
 #include "main/code_020b132c.h"
 
-UnkStruct_020346f0 *UnkStruct_020346f0::func_02031034() {
-    UnkStruct_020346f0 *p;
-    UnkStruct_020346f0 *q = 0;
-    int d = 0x7fffffff;
-    for (p = mUnk_48c->mUnk_00; p != 0; p = p->mUnk_490) {
-        if (p != this && (p->mUnk_418 & 0x10) && p->mKind == 1) {
-            void *g = data_020f398c;
-            if (func_0202c42c(g, p->vfunc_4()) == 0) {
-                Vec3 *a = vfunc_76();
-                Vec3 *b = p->vfunc_76();
-                Vec3 *c = vfunc_76();
-                Vec3 *e = p->vfunc_76();
-                int r = func_020446f0(a->x - b->x, c->z - e->z);
-                if (r < d) {
-                    q = p;
-                    d = r;
+UnkStruct_020346f0 *UnkStruct_020346f0::StateFindNearestFollower() {
+    UnkStruct_020346f0 *object;
+    UnkStruct_020346f0 *nearest = NULL;
+    int nearestDist = 0x7fffffff;
+    for (object = mUnk_48c->mFirst; object != NULL; object = object->mUnk_490) {
+        if (object != this && (object->mUnk_418 & 0x10) && object->mKind == 1) {
+            void *speciesTable = data_020f398c;
+            if (func_0202c42c(speciesTable, object->vfunc_4()) == 0) {
+                Vec3 *pos = vfunc_76();
+                Vec3 *otherPos = object->vfunc_76();
+                Vec3 *pos2 = vfunc_76();
+                Vec3 *otherPos2 = object->vfunc_76();
+                int dist = func_020446f0(pos->x - otherPos->x, pos2->z - otherPos2->z);
+                if (dist < nearestDist) {
+                    nearest = object;
+                    nearestDist = dist;
                 }
             }
         }
     }
-    if (d > func_02043d44()) {
-        q = 0;
+    if (nearestDist > func_02043d44()) {
+        nearest = NULL;
     }
-    return q;
+    return nearest;
 }
 
-void UnkStruct_020346f0::func_02030f0c(Vec3 *p) {
-    ApplyFall(p);
+void UnkStruct_020346f0::UpdateState32(Vec3 *step) {
+    ApplyFall(step);
     switch (mStep) {
         case 0:
             mFallAccel = mUnk_604;
@@ -100,25 +100,25 @@ void UnkStruct_020346f0::func_02030f0c(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_02030e4c(Vec3 *p) {
-    u8 c = mUnk_63d;
-    if (c == 0) {
+void UnkStruct_020346f0::UpdateGrowState(Vec3 *step) {
+    u8 amount = mUnk_63d;
+    if (amount == 0) {
         SetState(2);
         return;
     }
-    Vec3 *q = &mUnk_78;
+    Vec3 *size = &mUnk_78;
     s32 x = mUnk_78.x;
-    s32 y = q->y;
-    s32 z = q->z;
+    s32 y = size->y;
+    s32 z = size->z;
     switch (mStep) {
         case 0:
-            if (c == 0) {
+            if (amount == 0) {
                 SetState(2);
                 return;
             }
             mGrown = 1;
             SetAnimation(3);
-            mUnk_710 = func_02030de8(x);
+            mUnk_710 = GetNextGrowSize(x);
             mStep = 1;
             break;
         case 1:
@@ -144,39 +144,39 @@ void UnkStruct_020346f0::func_02030e4c(Vec3 *p) {
     }
 }
 
-int UnkStruct_020346f0::func_02030e2c(int a) {
+int UnkStruct_020346f0::GetGrowStepSize(int step) {
     if (mUnk_66c) {
         return 0x30000;
     }
-    return (a << 14) + 0x10000;
+    return (step << 14) + 0x10000;
 }
 
-int UnkStruct_020346f0::func_02030de8(int a) {
+int UnkStruct_020346f0::GetNextGrowSize(int size) {
     int i;
-    int r;
+    int stepSize;
     if (mUnk_66c) {
-        return func_02030e2c(0);
+        return GetGrowStepSize(0);
     }
     for (i = 1; i <= 8; i++) {
-        r = func_02030e2c(i);
-        if (r > a) {
+        stepSize = GetGrowStepSize(i);
+        if (stepSize > size) {
             i++;
             if (i > 8) {
                 i = 8;
             }
-            return func_02030e2c(i);
+            return GetGrowStepSize(i);
         }
     }
-    return r;
+    return stepSize;
 }
 
-void UnkStruct_020346f0::func_02030d64() {
+void UnkStruct_020346f0::UpdateShrinkBack() {
     if (mGrown) {
         if (mState != 33) {
-            Vec3 *q = &mUnk_78;
+            Vec3 *size = &mUnk_78;
             s32 x = mUnk_78.x;
-            s32 y = q->y;
-            s32 z = q->z;
+            s32 y = size->y;
+            s32 z = size->z;
             if (x > 0x10000) {
                 if (mUnk_66c) {
                     if (mUnk_620 & 2) {
@@ -202,7 +202,7 @@ void UnkStruct_020346f0::func_02030d64() {
     }
 }
 
-void UnkStruct_020346f0::func_02030be0(Vec3 *p) {
+void UnkStruct_020346f0::UpdateState34(Vec3 *step) {
     switch (mStep) {
         case 0: {
             Unk0206a318C e;
@@ -252,7 +252,7 @@ void UnkStruct_020346f0::func_02030be0(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_02030b74(Vec3 *q) {
+void UnkStruct_020346f0::UpdateActionEffectState(Vec3 *step) {
     Unk0206a318C e;
     Vec3 z;
     Vec3 v;
@@ -268,7 +268,7 @@ void UnkStruct_020346f0::func_02030b74(Vec3 *q) {
     SetState(2);
 }
 
-void UnkStruct_020346f0::func_02030a78(Vec3 *p) {
+void UnkStruct_020346f0::UpdateRunAheadState(Vec3 *step) {
     switch (mStep) {
         case 0:
             SetAnimation(3);
@@ -294,7 +294,7 @@ void UnkStruct_020346f0::func_02030a78(Vec3 *p) {
                 z.mUnk_04 = 0;
                 SpawnRecordEffect(&z, GetFacing(), 0, 0);
             }
-            AdvanceMove(p, GetRunSpeed());
+            AdvanceMove(step, GetRunSpeed());
             if (mUnk_61c == 0) {
                 int r = func_02042b8c();
                 if (mUnk_682 < r) {
@@ -307,7 +307,7 @@ void UnkStruct_020346f0::func_02030a78(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_02030a20(Vec3 *p) {
+void UnkStruct_020346f0::UpdateState37(Vec3 *step) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -325,7 +325,7 @@ void UnkStruct_020346f0::func_02030a20(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_0203097c(Vec3 *p) {
+void UnkStruct_020346f0::UpdateState39(Vec3 *step) {
     switch (mStep) {
         case 0: {
             Vec3 w;
@@ -347,7 +347,7 @@ void UnkStruct_020346f0::func_0203097c(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_020307ac(Vec3 *p) {
+void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *step) {
     switch (mStep) {
         case 0:
             if (mStandAttack1Desc) {
@@ -378,21 +378,21 @@ void UnkStruct_020346f0::func_020307ac(Vec3 *p) {
             break;
         }
         case 3: {
-            PolygonEffect *p = mUnk_610.mUnk_00;
-            if (!(p != 0 && mUnk_610.mUnk_04 == p->mUnk_30 && p->mUnk_34 != 0)) {
-                p = 0;
+            PolygonEffect *step = mUnk_610.mUnk_00;
+            if (!(step != NULL && mUnk_610.mUnk_04 == step->mUnk_30 && step->mUnk_34 != 0)) {
+                step = NULL;
             }
-            if (p != 0) {
+            if (step != NULL) {
                 if (func_02067c70(&mUnk_610) == 0) {
                     break;
                 }
             }
             if (mKind != 1) {
                 PolygonEffect *q = mUnk_610.mUnk_00;
-                if (!(q != 0 && mUnk_610.mUnk_04 == q->mUnk_30 && q->mUnk_34 != 0)) {
-                    q = 0;
+                if (!(q != NULL && mUnk_610.mUnk_04 == q->mUnk_30 && q->mUnk_34 != 0)) {
+                    q = NULL;
                 }
-                if (q != 0) {
+                if (q != NULL) {
                     func_02067cc0(&mUnk_610);
                 }
             }
@@ -424,7 +424,7 @@ void UnkStruct_020346f0::func_020307ac(Vec3 *p) {
 
 enum Unk0203071cA { Unk0203071cA_0, Unk0203071cA_1 };
 
-void UnkStruct_020346f0::func_0203071c(Vec3 *p) {
+void UnkStruct_020346f0::UpdateState40(Vec3 *step) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -448,7 +448,7 @@ void UnkStruct_020346f0::func_0203071c(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_02030684(Vec3 *p) {
+void UnkStruct_020346f0::UpdateState41(Vec3 *step) {
     switch (mStep) {
         case 0:
             if (GetFacing() == 0) {
@@ -474,7 +474,7 @@ void UnkStruct_020346f0::func_02030684(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_02030648(Vec3 *p) {
+void UnkStruct_020346f0::UpdateState42(Vec3 *step) {
     if (func_020020d4(mUnk_2a8, mUnk_38)) {
         if ((s32) mUnk_682 < 240) {
             mUnk_682 = 240;
@@ -484,10 +484,10 @@ void UnkStruct_020346f0::func_02030648(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_0203041c(Vec3 *p) {
+void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
     if (mUnk_66f) {
         if (func_02007818(&mUnk_608)) {
-            (func_02007818(&mUnk_608) ? mUnk_608 : 0)->func_02043ba8();
+            (func_02007818(&mUnk_608) ? mUnk_608 : NULL)->func_02043ba8();
         }
         func_02007830((Unk02003260G *) &mUnk_608, 0);
     }
@@ -506,7 +506,7 @@ void UnkStruct_020346f0::func_0203041c(Vec3 *p) {
             mStep = 1;
             break;
         case 1: {
-            UnkStruct_020346f0 *q = func_02007818(&mUnk_608) ? mUnk_608 : 0;
+            UnkStruct_020346f0 *q = func_02007818(&mUnk_608) ? mUnk_608 : NULL;
             if (q->mUnk_65c) {
                 func_02007830((Unk02003260G *) &mUnk_608, 0);
                 return;
@@ -516,13 +516,13 @@ void UnkStruct_020346f0::func_0203041c(Vec3 *p) {
             mTargetY = v->y;
             mTargetZ = v->z;
             if (GetTargetDistance() < (mUnk_4b8->mBodyRadius << 9) + 0x1000) {
-                (func_02007818(&mUnk_608) ? mUnk_608 : 0)->func_02043c00((Unk02003260A *) this);
+                (func_02007818(&mUnk_608) ? mUnk_608 : NULL)->func_02043c00((Unk02003260A *) this);
                 SetAnimation(3);
                 func_02042e7c();
                 mUnk_61c = 300;
                 mStep = 2;
             } else {
-                AdvanceMove(p, GetRunSpeed());
+                AdvanceMove(step, GetRunSpeed());
             }
             break;
         }
@@ -540,12 +540,12 @@ void UnkStruct_020346f0::func_0203041c(Vec3 *p) {
                 mTargetX = x;
                 mTargetY = y;
                 mTargetZ = z + 0x1000;
-                if (AdvanceMove(p, GetRunSpeed())) {
-                    UnkStruct_020346f0 *q = func_02007818(&mUnk_608) ? mUnk_608 : 0;
+                if (AdvanceMove(step, GetRunSpeed())) {
+                    UnkStruct_020346f0 *q = func_02007818(&mUnk_608) ? mUnk_608 : NULL;
                     UnkStruct_0203041cE *o = (UnkStruct_0203041cE *) data_020f18c8;
                     o->vfunc_31(vfunc_13(), this, q);
                     func_020a5d28(data_020f4fb8, 0x2056);
-                    (func_02007818(&mUnk_608) ? mUnk_608 : 0)->func_02043bcc(0);
+                    (func_02007818(&mUnk_608) ? mUnk_608 : NULL)->func_02043bcc(0);
                     func_02007830((Unk02003260G *) &mUnk_608, 0);
                     func_02043a2c();
                 }

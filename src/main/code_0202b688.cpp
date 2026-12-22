@@ -3,10 +3,10 @@
 
 #pragma thumb off
 
-void func_0202b688(Unk0202ba08 *a, void *b) {
-    if (a->mUnk_10 != 0 && (a->mUnk_14 & 0x200) == 0) {
-        func_020b20b0(a->mUnk_10);
+void SetBgScreenMap(Unk0202ba08 *background, void *screenMap) {
+    if (background->mScreenMap != NULL && (background->mFlags & BG_FLAG_EXTERNAL_SCREEN_MAP) == 0) {
+        func_020b20b0(background->mScreenMap);
     }
-    a->mUnk_14 |= 0x200;
-    a->mUnk_10 = b;
+    background->mFlags |= BG_FLAG_EXTERNAL_SCREEN_MAP;
+    background->mScreenMap = screenMap;
 }

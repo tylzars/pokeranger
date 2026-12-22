@@ -2,13 +2,13 @@
 
 #pragma thumb off
 
-u32 func_0202c174(u32 a, u32 b, u32 c, u32 d) {
-    u32 r = (d << 6) + (c << 1);
-    if (d >= 32) {
-        r += 0x800;
+u32 GetBgScreenOffset(u32 background, u32 bgNumber, u32 tileX, u32 tileY) {
+    u32 offset = (tileY << 6) + (tileX << 1);
+    if (tileY >= 32) {
+        offset += 0x800;
     }
-    if (c >= 32) {
-        r += 0x7c0;
+    if (tileX >= 32) {
+        offset += 0x7c0;
     }
-    return r;
+    return offset;
 }

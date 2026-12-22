@@ -2,20 +2,17 @@
 
 #include "types.h"
 
-struct Unk020346f0C;
+struct PokemonList;
 class UnkStruct_020346f0;
 
-// Declared here until the code that defines them is added.
-extern "C" {}
-
-void func_0202c984(Unk020346f0C *a);
-void func_0202c938(Unk020346f0C *a);
-void func_0202c90c(Unk020346f0C *a);
-void func_0202c8e0(Unk020346f0C *a);
-void func_0202c880(Unk020346f0C *a);
-void func_0202c838(Unk020346f0C *a);
-void func_0202c7f0(Unk020346f0C *a);
-void func_0202c7cc(Unk020346f0C *a);
-BOOL func_0202c794(Unk020346f0C *a);
-void func_0202c724(Unk020346f0C *a);
-void func_0202c6c8(Unk020346f0C *a);
+void UpdatePokemonList(PokemonList *list);
+void AnimatePokemonList(PokemonList *list);
+void UpdatePokemonMovement(PokemonList *list);
+void PlacePokemonSprites(PokemonList *list);
+void DrawPokemonList(PokemonList *list);
+void DrawFlaggedPokemon(PokemonList *list);
+void DrawPokemonDiscs(PokemonList *list);
+void DrawPokemonShadows(PokemonList *list);
+BOOL IsOnlyKind3Active(PokemonList *list);
+void UpdateDiscLatch(PokemonList *list);
+void ResetFollowersOnPartyChange(PokemonList *list);

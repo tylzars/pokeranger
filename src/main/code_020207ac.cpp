@@ -51,7 +51,7 @@ s32 func_020209b0(CaptureLine *a) {
     v = func_020209b0_inline();
     func_020b1468(&p, (s16) a->mUnk_0400[n].mUnk_00, 0, (s16) a->mUnk_0400[n].mUnk_02);
     func_020b1468(&q, (s16) a->mUnk_0400[0].mUnk_00, 0, (s16) a->mUnk_0400[0].mUnk_02);
-    for (c = data_020f44bc->mUnk_6f2c->vfunc_10()->mUnk_00; c != 0; c = c->mUnk_490) {
+    for (c = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst; c != 0; c = c->mUnk_490) {
         Vec3 *s;
         s32 e;
         s32 i;

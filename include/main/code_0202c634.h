@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk020346f0C;
+struct PokemonList;
 
-void func_0202c634(Unk020346f0C *a, u32 b);
+void FreeStaggerNumber(PokemonList *list, u32 number);

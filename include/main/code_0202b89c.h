@@ -5,4 +5,4 @@
 
 typedef Unk0202ba08 Unk0202b89c;
 
-void func_0202b89c(Unk0202b89c *a, u32 b);
+void SetupBgChars(Unk0202b89c *background, u32 bgNumber);

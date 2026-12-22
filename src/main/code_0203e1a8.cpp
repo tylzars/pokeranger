@@ -99,7 +99,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     UpdateRetreatState(&v);
                     break;
                 case 26:
-                    func_020318ec(&v);
+                    UpdateRunHalfwayState(&v);
                     break;
                 case 27:
                     func_0202f814(&v);
@@ -119,42 +119,42 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     func_02035230(&v);
                     break;
                 case 32:
-                    func_02030f0c(&v);
+                    UpdateState32(&v);
                     break;
                 case 33:
-                    func_02030e4c(&v);
+                    UpdateGrowState(&v);
                     break;
                 case 34:
-                    func_02030be0(&v);
+                    UpdateState34(&v);
                     break;
                 case 35:
-                    func_02030b74(&v);
+                    UpdateActionEffectState(&v);
                     break;
                 case 36:
-                    func_02030a78(&v);
+                    UpdateRunAheadState(&v);
                     break;
                 case 37:
-                    func_02030a20(&v);
+                    UpdateState37(&v);
                     break;
                 case 38:
                     if (!func_0203b884(1)) {
-                        func_02030a20(&v);
+                        UpdateState37(&v);
                     }
                     break;
                 case 39:
-                    func_0203097c(&v);
+                    UpdateState39(&v);
                     break;
                 case 14:
-                    func_020307ac(&v);
+                    UpdatePolygonEffectState(&v);
                     break;
                 case 40:
-                    func_0203071c(&v);
+                    UpdateState40(&v);
                     break;
                 case 41:
-                    func_02030684(&v);
+                    UpdateState41(&v);
                     break;
                 case 42:
-                    func_02030648(&v);
+                    UpdateState42(&v);
                     break;
                 case 43:
                     func_0203515c(&v);
@@ -255,7 +255,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     func_02032854(&v);
                     break;
                 case 75:
-                    func_0203041c(&v);
+                    UpdateFollowerTargetState(&v);
                     break;
                 case 76:
                     func_02030120(&v);

@@ -82,7 +82,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     : Character(c), mUnk_48c(0), mUnk_490(0), mUnk_494(0), mUnk_498(0), mUnk_4a8(0), mUnk_4b0(0), mUnk_4b4(0) {
     UnkStruct_020346f0 *a = (UnkStruct_020346f0 *) this;
     s32 i;
-    Unk020346f0C *e;
+    PokemonList *e;
     s32 k;
     func_02090c04((Unk02090a0c *) &a->mUnk_520, 0);
     a->mUnk_554 = 0;
@@ -241,17 +241,17 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
             if (a->mUnk_490 != 0) {
                 a->mUnk_490->mUnk_494 = a->mUnk_494;
             }
-            if (a->mUnk_48c->mUnk_00 == a) {
-                a->mUnk_48c->mUnk_00 = a->mUnk_490;
+            if (a->mUnk_48c->mFirst == a) {
+                a->mUnk_48c->mFirst = a->mUnk_490;
             }
             a->mUnk_48c = 0;
         }
-        a->mUnk_490 = e->mUnk_00;
+        a->mUnk_490 = e->mFirst;
         a->mUnk_494 = 0;
-        if (e->mUnk_00 != 0) {
-            e->mUnk_00->mUnk_494 = a;
+        if (e->mFirst != 0) {
+            e->mFirst->mUnk_494 = a;
         }
-        e->mUnk_00 = a;
+        e->mFirst = a;
         a->mUnk_48c = e;
     }
     a->mKind = b->mUnk_04;
@@ -268,7 +268,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     }
     func_0202cd68(a, k);
     if (a->mUnk_48c != 0) {
-        a->mUnk_4b4 = func_0202c654((Unk0202c654 *) a->mUnk_48c);
+        a->mUnk_4b4 = AllocStaggerNumber((Unk0202c654 *) a->mUnk_48c);
     }
     Vec3 v = b->mUnk_0c;
     if (a->mUnk_623 == 0) {
@@ -395,7 +395,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
 Pokemon::~Pokemon() {
     Unk02044bd4 *p;
     if (mUnk_48c != 0) {
-        func_0202c634(mUnk_48c, (u32) mUnk_4b4);
+        FreeStaggerNumber(mUnk_48c, (u32) mUnk_4b4);
         if (mUnk_48c != 0) {
             if (mUnk_494 != 0) {
                 mUnk_494->mUnk_490 = mUnk_490;
@@ -403,8 +403,8 @@ Pokemon::~Pokemon() {
             if (mUnk_490 != 0) {
                 mUnk_490->mUnk_494 = mUnk_494;
             }
-            if ((void *) mUnk_48c->mUnk_00 == (void *) this) {
-                mUnk_48c->mUnk_00 = (UnkStruct_020346f0 *) mUnk_490;
+            if ((void *) mUnk_48c->mFirst == (void *) this) {
+                mUnk_48c->mFirst = (UnkStruct_020346f0 *) mUnk_490;
             }
             mUnk_48c = 0;
         }

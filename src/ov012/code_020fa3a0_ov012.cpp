@@ -405,11 +405,11 @@ void ModeCheckSystem::func_ov012_020fa3a4() {
     func_020b44a0(&f, mUnk_600c, 0);
     DC_FlushRange(mUnk_600c, func_020b4554(&f));
     func_020b5148(&u, mUnk_600c, func_020b4554(&f));
-    Unk0202ba08B *p = (Unk0202ba08B *) func_020b4f84(&u, 0);
-    func_0202b6f4((Unk0202ba08 *) &mUnk_6010, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_6010, pad_580c);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_6010, 3, 0x4000, 64, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_6010, p, 3, 0, 0);
+    BgDesc *p = (BgDesc *) func_020b4f84(&u, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_6010, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_6010, pad_580c);
+    InitBg((Unk0202ba08 *) &mUnk_6010, 3, 0x4000, 64, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_6010, p, 3, 0, 0);
     if (func_ov012_020fa3a4_inline(&f) != 0) {
         FS_CloseFile(&f);
     }

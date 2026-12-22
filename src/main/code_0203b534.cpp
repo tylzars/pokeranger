@@ -252,7 +252,7 @@ int UnkStruct_020346f0::func_0203b534() {
         c = 0;
         d = 0;
         e = 0;
-        for (p = mUnk_48c->mUnk_00; p != 0; p = p->mUnk_490) {
+        for (p = mUnk_48c->mFirst; p != 0; p = p->mUnk_490) {
             if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mKind == 2 && p->mUnk_632 != 0) {
                 int f = vfunc_7();
                 if (f == p->vfunc_7()) {
@@ -267,7 +267,7 @@ int UnkStruct_020346f0::func_0203b534() {
             }
         }
         if (mUnk_684 == 0 && d >= 1 && c == e) {
-            for (p = mUnk_48c->mUnk_00; p != 0; p = p->mUnk_490) {
+            for (p = mUnk_48c->mFirst; p != 0; p = p->mUnk_490) {
                 if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mKind == 2 && p->mUnk_632 != 0) {
                     int g = vfunc_7();
                     if (g == p->vfunc_7()) {

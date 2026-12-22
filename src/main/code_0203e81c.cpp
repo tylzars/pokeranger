@@ -17,7 +17,7 @@ void UnkStruct_020346f0::func_0203e924() {
 int UnkStruct_020346f0::func_0203e81c() {
     UnkStruct_020346f0 *b = 0;
     s32 c = 0x7fffffff;
-    for (UnkStruct_020346f0 *d = mUnk_48c->mUnk_00; d != 0; d = d->mUnk_490) {
+    for (UnkStruct_020346f0 *d = mUnk_48c->mFirst; d != 0; d = d->mUnk_490) {
         if (d != this && (d->mUnk_418 & 0x10) && d->mKind == 2 && d->mUnk_632 == 0 && d->mUnk_633 == 0) {
             if (vfunc_4() != d->vfunc_4()) {
                 Vec3 *e = vfunc_76();

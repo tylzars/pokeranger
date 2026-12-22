@@ -3,17 +3,18 @@
 #include "main/code_0202c42c.h"
 #include "main/code_020935ec.h"
 
-u32 func_0202c408(Unk020f398c *a, s32 b) {
-    Unk020f398cD *d = a->mUnk_00[b].mUnk_00->mUnk_2c;
-    u32 r = d->mUnk_09;
-    if (d->mUnk_08 == 7) {
-        if (r < 6) {
+// Icons to show for a species waza (the move drawn by icon_zukanwaza): kind 7 gives 1 to 3 by level.
+u32 GetWazaIconCount(Unk020f398c *table, s32 species) {
+    Unk020f398cD *record = table->mUnk_00[species].mUnk_00->mUnk_2c;
+    u32 level = record->mWazaLevel;
+    if (record->mWazaKind == 7) {
+        if (level < 6) {
             return 1;
         }
-        if (r < 16) {
+        if (level < 16) {
             return 2;
         }
         return 3;
     }
-    return r;
+    return level;
 }

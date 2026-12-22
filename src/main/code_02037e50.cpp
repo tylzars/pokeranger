@@ -179,7 +179,7 @@ void UnkStruct_020346f0::UpdateGroundRestState(Vec3 *move) {
 
 int UnkStruct_020346f0::ShouldEndRest() {
     if (mKind == 0) {
-        if (IsNoRestPosition((Vec3 *) vfunc_76())) {
+        if (IsNoRestPosition(vfunc_76())) {
             return TRUE;
         }
     } else if (mKind == 2) {

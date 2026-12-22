@@ -354,7 +354,7 @@ class ModeCommu;
 #include "main/code_02098a3c.h"
 #include "main/code_020697bc.h"
 
-struct Unk0202ba08B;
+struct BgDesc;
 class CursorObjBase;
 class SubTextureObj;
 class UnkStruct_0208e818;
@@ -521,7 +521,7 @@ public:
     /* b4bc */ Bg mUnk_b4bc;
     /* b4e4 */ Bg mUnk_b4e4;
     /* b50c */ Bg mUnk_b50c;
-    /* b534 */ Unk0202ba08B *mUnk_b534;
+    /* b534 */ BgDesc *mUnk_b534;
     /* b538 */ void *mUnk_b538;
     /* b53c */ void *mUnk_b53c;
     /* b540 */ UnkStruct_0208eebc mUnk_b540;

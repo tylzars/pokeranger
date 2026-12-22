@@ -763,7 +763,7 @@ s32 Map::vfunc_3() {
     if (mUnk_19e0 != 0) {
         func_02054598(mUnk_19e0);
     }
-    func_0202c984((Unk020346f0C *) &mUnk_1924);
+    UpdatePokemonList((PokemonList *) &mUnk_1924);
     func_02090df4(&mUnk_19a0);
     func_020afaf4(&mUnk_19a4);
     func_0206c054(&mUnk_19b0);
@@ -771,15 +771,15 @@ s32 Map::vfunc_3() {
     func_020649c4(&data_020f44b8);
     func_020657c4(&mUnk_1948);
     func_02007b20((Unk02003260G *) &mUnk_1920);
-    func_0202c90c((Unk020346f0C *) &mUnk_1924);
+    UpdatePokemonMovement((PokemonList *) &mUnk_1924);
     func_02007afc((Unk02003260G *) &mUnk_1920);
-    func_0202c8e0((Unk020346f0C *) &mUnk_1924);
+    PlacePokemonSprites((PokemonList *) &mUnk_1924);
     return r;
 }
 
 void Map::vfunc_6() {
     func_02007ad0((Unk02003260G *) &mUnk_1920);
-    func_0202c938((Unk020346f0C *) &mUnk_1924);
+    AnimatePokemonList((PokemonList *) &mUnk_1924);
     func_02090dc8(&mUnk_19a0);
     func_020afacc(&mUnk_19a4);
     func_0206c018(&mUnk_19b0);
@@ -890,7 +890,7 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
             if (a->func_02053b5c(this) != 0) {
                 func_020904dc(data_020f4730);
                 func_02007a80((Unk02003260G *) &mUnk_1920);
-                func_0202c7cc((Unk020346f0C *) &mUnk_1924);
+                DrawPokemonShadows((PokemonList *) &mUnk_1924);
                 func_02090d78(&mUnk_19a0);
                 func_020908d0(data_020f4730);
                 a->func_02053b44();
@@ -898,14 +898,14 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
         }
         if (a->func_02053b5c(this) != 0) {
             func_02007aa4((Unk02003260G *) &mUnk_1920);
-            func_0202c880((Unk020346f0C *) &mUnk_1924);
+            DrawPokemonList((PokemonList *) &mUnk_1924);
             func_02090d9c(&mUnk_19a0);
             func_020afaa8(&mUnk_19a4);
             func_0206bfcc(&mUnk_19b0, 0x7fff);
             a->func_02053b44();
         }
         if (a->func_02053b5c(this) != 0) {
-            func_0202c7f0((Unk020346f0C *) &mUnk_1924);
+            DrawPokemonDiscs((PokemonList *) &mUnk_1924);
             func_0206bfb4(&mUnk_19b0, 0x7fff);
             a->func_02053b44();
         }
@@ -926,7 +926,7 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
         }
         if (func_02050970() != 0) {
             if (a->func_02053b5c(this) != 0) {
-                func_0202c838((Unk020346f0C *) &mUnk_1924);
+                DrawFlaggedPokemon((PokemonList *) &mUnk_1924);
                 a->func_02053b44();
             }
         }
@@ -1631,7 +1631,7 @@ MapSnatch::~MapSnatch() {
         }
     }
     if (mUnk_1b0b != 0) {
-        UnkStruct_020346f0 *r = vfunc_10()->mUnk_00;
+        UnkStruct_020346f0 *r = vfunc_10()->mFirst;
         while (r != 0) {
             func_0201a3d8(data_020f18b0, 0x11000006, r->mUnk_71c);
             r = r->mUnk_490;
@@ -1729,11 +1729,11 @@ CaptureLine *func_0204ea54(MapSnatch *a) {
     return new CaptureLine;
 }
 
-Unk020346f0C *MapSnatch::vfunc_10() {
+PokemonList *MapSnatch::vfunc_10() {
     if (mUnk_1b2e != 0) {
-        return (Unk020346f0C *) &mUnk_1b4c;
+        return (PokemonList *) &mUnk_1b4c;
     }
-    return (Unk020346f0C *) &mUnk_1924;
+    return (PokemonList *) &mUnk_1924;
 }
 
 Unk02003260A *func_0204e954(MapSnatch *a, s32 b, Vec3 *c, Unk02003260A *d) {
@@ -1770,11 +1770,11 @@ void MapSnatch::vfunc_9() {
 }
 
 s32 MapSnatch::vfunc_23() {
-    return func_0202c794((Unk020346f0C *) &mUnk_1924);
+    return IsOnlyKind3Active((PokemonList *) &mUnk_1924);
 }
 
 s32 MapSnatch::vfunc_24() {
-    UnkStruct_020346f0 *p = vfunc_10()->mUnk_00;
+    UnkStruct_020346f0 *p = vfunc_10()->mFirst;
     while (p != NULL) {
         if (p->mKind != 3) {
             if (p->vfunc_36() == 0 || (p->mUnk_418 & 0x10) != 0) {
@@ -2582,7 +2582,7 @@ void func_0204cdc8(MapSnatch *a) {
 
 void func_0204cd5c(MapSnatch *a) {
     if (a->mUnk_1cb4 != 0) {
-        UnkStruct_020346f0 *p = a->vfunc_10()->mUnk_00;
+        UnkStruct_020346f0 *p = a->vfunc_10()->mFirst;
         while (p != NULL) {
             if (p->mKind != 3) {
                 if ((p->mUnk_418 & 0x10) != 0) {
@@ -3439,35 +3439,35 @@ s32 MapSnatch::vfunc_3() {
             func_02054598(mUnk_19e0);
         }
         if (mUnk_1b2f != 0) {
-            func_0202c984((Unk020346f0C *) &mUnk_1b4c);
-            func_0202c90c((Unk020346f0C *) &mUnk_1b4c);
-            func_0202c8e0((Unk020346f0C *) &mUnk_1b4c);
+            UpdatePokemonList((PokemonList *) &mUnk_1b4c);
+            UpdatePokemonMovement((PokemonList *) &mUnk_1b4c);
+            PlacePokemonSprites((PokemonList *) &mUnk_1b4c);
         } else {
             b = 1;
             if (mUnk_1aec == 19) {
                 b = 0;
             }
             if (b != 0) {
-                func_0202c984((Unk020346f0C *) &mUnk_1924);
+                UpdatePokemonList((PokemonList *) &mUnk_1924);
             }
             if (b != 0) {
-                func_0202c984((Unk020346f0C *) &mUnk_1b4c);
+                UpdatePokemonList((PokemonList *) &mUnk_1b4c);
             }
             func_0206c054(&mUnk_19b0);
             func_020649c4(&data_020f44b8);
             func_02065244(&mUnk_0798);
             func_020657c4(&mUnk_1948);
             if (b != 0) {
-                func_0202c90c((Unk020346f0C *) &mUnk_1924);
+                UpdatePokemonMovement((PokemonList *) &mUnk_1924);
             }
             if (b != 0) {
-                func_0202c90c((Unk020346f0C *) &mUnk_1b4c);
+                UpdatePokemonMovement((PokemonList *) &mUnk_1b4c);
             }
             if (b != 0) {
-                func_0202c8e0((Unk020346f0C *) &mUnk_1924);
+                PlacePokemonSprites((PokemonList *) &mUnk_1924);
             }
             if (b != 0) {
-                func_0202c8e0((Unk020346f0C *) &mUnk_1b4c);
+                PlacePokemonSprites((PokemonList *) &mUnk_1b4c);
             }
             if (mUnk_1aec == 2 || mUnk_1aec == 8 || mUnk_1aec == 19 || mUnk_1aec == 21 || mUnk_1aec == 22 ||
                 mUnk_1aec == 29) {
@@ -3496,9 +3496,9 @@ void MapSnatch::vfunc_6() {
         return;
     }
     if (mUnk_1b2f != 0) {
-        func_0202c938((Unk020346f0C *) &mUnk_1b4c);
+        AnimatePokemonList((PokemonList *) &mUnk_1b4c);
     } else {
-        func_0202c938((Unk020346f0C *) &mUnk_1924);
+        AnimatePokemonList((PokemonList *) &mUnk_1924);
         func_0206c018(&mUnk_19b0);
     }
     func_0205f37c(&mUnk_0374);
@@ -3558,20 +3558,20 @@ void MapSnatch::vfunc_7(UnkStruct_02053f40 *a) {
     if (mUnk_1a28 == 0) {
         if (a->func_02053b5c(this) != 0) {
             func_020904dc(data_020f4730);
-            func_0202c7cc((Unk020346f0C *) &mUnk_1924);
-            func_0202c7cc((Unk020346f0C *) &mUnk_1b4c);
+            DrawPokemonShadows((PokemonList *) &mUnk_1924);
+            DrawPokemonShadows((PokemonList *) &mUnk_1b4c);
             func_020908d0(data_020f4730);
             a->func_02053b44();
         }
         if (a->func_02053b5c(this) != 0) {
-            func_0202c880((Unk020346f0C *) &mUnk_1924);
-            func_0202c880((Unk020346f0C *) &mUnk_1b4c);
+            DrawPokemonList((PokemonList *) &mUnk_1924);
+            DrawPokemonList((PokemonList *) &mUnk_1b4c);
             func_0206bfcc(&mUnk_19b0, 0x7fff);
             a->func_02053b44();
         }
         if (a->func_02053b5c(this) != 0) {
-            func_0202c7f0((Unk020346f0C *) &mUnk_1924);
-            func_0202c7f0((Unk020346f0C *) &mUnk_1b4c);
+            DrawPokemonDiscs((PokemonList *) &mUnk_1924);
+            DrawPokemonDiscs((PokemonList *) &mUnk_1b4c);
             a->func_02053b44();
         }
         if (mUnk_1aec != 1 && mUnk_1aec != 4 && mUnk_1aec != 5 && mUnk_1aec != 6 && mUnk_1aec != 7 && mUnk_1aec != 23 &&
@@ -4179,7 +4179,7 @@ static inline s32 func_020486f4_inline2(FSFile *f) {
 
 int func_020490f4(MapSnatch *a) {
     s32 r = 0;
-    UnkStruct_020346f0 *p = a->vfunc_10()->mUnk_00;
+    UnkStruct_020346f0 *p = a->vfunc_10()->mFirst;
     while (p != 0) {
         if (p->vfunc_36() != 0) {
             u32 f = p->mUnk_418;

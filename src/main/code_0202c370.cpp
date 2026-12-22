@@ -4,26 +4,26 @@
 
 #pragma thumb off
 
-void *func_0202c3cc(void *a) {
-    *(const void **) a = data_020e64dc;
-    data_020f3988 = 0;
-    *(const void **) a = data_020e6500;
-    ::operator delete(a);
-    return a;
+void *DeleteBgMgr(void *mgr) {
+    *(const void **) mgr = gBgMgrVtable;
+    data_020f3988 = NULL;
+    *(const void **) mgr = gBgMgrBaseVtable;
+    ::operator delete(mgr);
+    return mgr;
 }
 
-void func_0202c3a0(void *a) {
-    *(const void **) a = data_020e64dc;
-    data_020f3988 = 0;
-    *(const void **) a = data_020e6500;
+void DestructBgMgr(void *mgr) {
+    *(const void **) mgr = gBgMgrVtable;
+    data_020f3988 = NULL;
+    *(const void **) mgr = gBgMgrBaseVtable;
 }
 
-void *func_0202c380(void *a) {
-    *(const void **) a = data_020e6500;
-    ::operator delete(a);
-    return a;
+void *DeleteBgMgrBase(void *mgr) {
+    *(const void **) mgr = gBgMgrBaseVtable;
+    ::operator delete(mgr);
+    return mgr;
 }
 
-void func_0202c370(void *a) {
-    *(const void **) a = data_020e6500;
+void DestructBgMgrBase(void *mgr) {
+    *(const void **) mgr = gBgMgrBaseVtable;
 }

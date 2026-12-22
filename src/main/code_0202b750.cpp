@@ -4,26 +4,27 @@
 
 #pragma thumb off
 
-void func_0202b750(Unk0202ba08 *a) {
-    u32 b;
-    u32 c;
-    Unk0202ba08F *p;
+void SetupBgScreenMap(Unk0202ba08 *background) {
+    u32 count;
+    u32 setCount;
+    BgScreenData *screen;
 
-    if ((a->mUnk_14 & 0x200) == 0) {
-        c = a->mUnk_18;
-        if (c != 0) {
-            b = c;
+    if ((background->mFlags & BG_FLAG_EXTERNAL_SCREEN_MAP) == 0) {
+        setCount = background->mScreenEntryCount;
+        if (setCount != 0) {
+            count = setCount;
         } else {
-            p = a->mUnk_04->mUnk_00;
-            b = p->mUnk_06 * p->mUnk_04;
+            screen = background->mDesc->mScreenMap;
+            count = screen->mWidth * screen->mHeight;
         }
-        if ((a->mUnk_14 & 0x20) == 0 && a->mUnk_10 != 0 && c != b) {
-            func_020b20b0(a->mUnk_10);
-            a->mUnk_10 = 0;
+        if ((background->mFlags & BG_FLAG_ENTRY_COUNT_SET) == 0 && background->mScreenMap != NULL &&
+            setCount != count) {
+            func_020b20b0(background->mScreenMap);
+            background->mScreenMap = NULL;
         }
-        if (a->mUnk_10 == 0) {
-            a->mUnk_10 = func_020b20e8(b * 2);
+        if (background->mScreenMap == NULL) {
+            background->mScreenMap = func_020b20e8(count * 2);
         }
-        a->mUnk_18 = b;
+        background->mScreenEntryCount = count;
     }
 }

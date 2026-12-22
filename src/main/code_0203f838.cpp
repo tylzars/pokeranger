@@ -160,7 +160,7 @@ int UnkStruct_020346f0::func_0203f9d0() {
 UnkStruct_020346f0 *UnkStruct_020346f0::func_0203f908() {
     UnkStruct_020346f0 *r7 = 0;
     s32 r6 = 0x7fffffff;
-    UnkStruct_020346f0 *p = mUnk_48c->mUnk_00;
+    UnkStruct_020346f0 *p = mUnk_48c->mFirst;
     while (p != 0) {
         if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mKind == 1) {
             void *d = data_020f398c;

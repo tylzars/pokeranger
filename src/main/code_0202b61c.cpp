@@ -3,10 +3,10 @@
 
 #pragma thumb off
 
-void func_0202b638(Unk0202ba08 *a, u32 b, void *c, u32 d) {
-    func_0202bbcc(a, b, c, d);
+void QueueBgPaletteWrapper(Unk0202ba08 *background, u32 bgNumber, void *src, u32 size) {
+    QueueBgPalette(background, bgNumber, src, size);
 }
 
-void func_0202b61c(Unk0202ba08 *a, u32 b, void *c, u32 d, s32 e) {
-    func_0202ba08(a, b, c, d, e);
+void QueueBgCharsWrapper(Unk0202ba08 *background, u32 bgNumber, void *src, u32 size, s32 offset) {
+    QueueBgChars(background, bgNumber, src, size, offset);
 }

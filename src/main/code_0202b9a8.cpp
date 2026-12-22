@@ -5,8 +5,8 @@
 
 #pragma thumb off
 
-void func_0202b9a8(Unk0202ba08 *a, u32 b, s32 c, s32 d) {
-    func_0202b644(a, b, c, d);
-    func_0202b9dc(a, b);
-    func_0202bbb0(a, b);
+void QueueBgDesc(Unk0202ba08 *background, u32 bgNumber, s32 tileX, s32 tileY) {
+    QueueBgDescScreenMap(background, bgNumber, tileX, tileY);
+    QueueBgDescChars(background, bgNumber);
+    QueueBgDescPalette(background, bgNumber);
 }

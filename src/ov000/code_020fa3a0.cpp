@@ -1046,7 +1046,7 @@ void MenuFileSelect::func_ov000_020fac28(s32 a, s32 b) {
 void MenuFileSelect::func_ov000_020fab38(s32 a) {
     Unk020b4f84 u;
     FSFile f;
-    Unk0202ba08B *p;
+    BgDesc *p;
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (mUnk_17e8 == 0) {
@@ -1060,12 +1060,12 @@ void MenuFileSelect::func_ov000_020fab38(s32 a) {
     func_020b44a0(&f, mUnk_17e8, 0);
     DC_FlushRange(mUnk_17e8, func_020b4554(&f));
     func_020b5148(&u, mUnk_17e8, func_020b4554(&f));
-    p = (Unk0202ba08B *) func_020b4f84(&u, 0);
-    p->mUnk_04->mUnk_04 = 0x60;
-    func_0202b6f4((Unk0202ba08 *) &mUnk_17f0, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_17f0, mUnk_07e8);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_17f0, 5, 0x8000, 0x60, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_17f0, p, 5, 0, 0);
+    p = (BgDesc *) func_020b4f84(&u, 0);
+    p->mChars->mSize = 0x60;
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_17f0, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_17f0, mUnk_07e8);
+    InitBg((Unk0202ba08 *) &mUnk_17f0, 5, 0x8000, 0x60, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_17f0, p, 5, 0, 0);
     if (func_020fa5ac_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -1074,7 +1074,7 @@ void MenuFileSelect::func_ov000_020fab38(s32 a) {
 void MenuFileSelect::func_ov000_020faa54() {
     Unk020b4f84 u;
     FSFile f;
-    Unk0202ba08B *p;
+    BgDesc *p;
     func_020b5124(&u);
     func_020cbe2c(&f);
     func_020b45b8(&f, "mainmenu/menu_save.dat");
@@ -1084,11 +1084,11 @@ void MenuFileSelect::func_ov000_020faa54() {
     func_020b44a0(&f, mUnk_17ec, 0);
     DC_FlushRange(mUnk_17ec, func_020b4554(&f));
     func_020b5148(&u, mUnk_17ec, func_020b4554(&f));
-    p = (Unk0202ba08B *) func_020b4fb0(&u, "menu_saveDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_1818, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_1818, mUnk_0fe8);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_1818, 7, 0x1000, 0x20, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_1818, p, 7, 0, 0);
+    p = (BgDesc *) func_020b4fb0(&u, "menu_saveDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_1818, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_1818, mUnk_0fe8);
+    InitBg((Unk0202ba08 *) &mUnk_1818, 7, 0x1000, 0x20, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_1818, p, 7, 0, 0);
     if (func_020fa5ac_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -1218,7 +1218,7 @@ void MenuFileSelect::func_ov000_020fa448() {
     func_02096594(&mUnk_07c4, func_02097f74(data_020f474c, 22, 0xd40084));
     DC_FlushRange(mUnk_07c4.mUnk_04, mUnk_07c4.mUnk_08);
     q = mUnk_07c4.mUnk_04;
-    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_17f0)) + 0x60,
+    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_17f0)) + 0x60,
                   mUnk_07c4.mUnk_08);
 }
 

@@ -6,12 +6,13 @@
 
 #pragma thumb off
 
-void func_0202b5c8(Unk0202ba08 *a, u32 b, u16 c, u16 d, u32 e) {
-    func_0202b6e0(a, c);
-    func_0202b6cc(a, d);
-    func_0202b6f4(a, e);
-    a->mUnk_16 = b;
-    func_0202b89c(a, b);
-    func_0202b7d4(a);
-    func_0202b750(a);
+// Sets the sizes and BG number, then sets up the chars, palette and screen map blocks.
+void InitBg(Unk0202ba08 *background, u32 bgNumber, u16 charsSize, u16 paletteSize, u32 screenEntries) {
+    SetBgCharsSize(background, charsSize);
+    SetBgPaletteSize(background, paletteSize);
+    SetBgScreenEntryCount(background, screenEntries);
+    background->mBgNumber = bgNumber;
+    SetupBgChars(background, bgNumber);
+    SetupBgPalette(background);
+    SetupBgScreenMap(background);
 }

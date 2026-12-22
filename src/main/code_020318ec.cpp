@@ -10,38 +10,38 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_020318ec(Vec3 *b) {
-    Vec3 c;
-    Vec3 d;
-    s32 e;
-    c.z = 0;
-    c.y = 0;
-    c.x = 0;
+void UnkStruct_020346f0::UpdateRunHalfwayState(Vec3 *step) {
+    Vec3 halfway;
+    Vec3 playerPos;
+    s32 angle;
+    halfway.z = 0;
+    halfway.y = 0;
+    halfway.x = 0;
     switch (mStep) {
         case 0:
-            d = *func_02044934();
-            func_020b144c(&c, &d);
-            c.x = (c.x + vfunc_76()->x) / 2;
-            c.z = (c.z + vfunc_76()->z) / 2;
-            mTargetX = c.x;
-            mTargetY = c.y;
-            mTargetZ = c.z;
+            playerPos = *func_02044934();
+            func_020b144c(&halfway, &playerPos);
+            halfway.x = (halfway.x + vfunc_76()->x) / 2;
+            halfway.z = (halfway.z + vfunc_76()->z) / 2;
+            mTargetX = halfway.x;
+            mTargetY = halfway.y;
+            mTargetZ = halfway.z;
             mStep = 1;
             break;
         case 1:
-            e = GetTargetHeading();
-            TurnTowardHeading(e);
-            e = func_02044728(mHeading, e, 0x3243);
-            if (e < 0) {
-                e = -e;
+            angle = GetTargetHeading();
+            TurnTowardHeading(angle);
+            angle = func_02044728(mHeading, angle, 0x3243);
+            if (angle < 0) {
+                angle = -angle;
             }
-            if (e < 0x47) {
+            if (angle < 0x47) {
                 ResetMoveState();
                 mStep = 2;
             }
             break;
         case 2:
-            if (AdvanceMove(b, GetRunSpeed()) != 0) {
+            if (AdvanceMove(step, GetRunSpeed()) != 0) {
                 SetState(2);
             }
             break;

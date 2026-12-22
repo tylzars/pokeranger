@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_0202b9dc(Unk0202ba08 *a, u32 b) {
-    Unk0202ba08C *c = a->mUnk_04->mUnk_04;
-    func_0202ba08(a, b, c->mUnk_00, c->mUnk_04, 0);
+void QueueBgDescChars(Unk0202ba08 *background, u32 bgNumber) {
+    BgData *chars = background->mDesc->mChars;
+    QueueBgChars(background, bgNumber, chars->mData, chars->mSize, 0);
 }

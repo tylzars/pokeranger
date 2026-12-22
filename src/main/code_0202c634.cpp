@@ -3,10 +3,10 @@
 
 #pragma thumb off
 
-void func_0202c634(Unk020346f0C *a, u32 b) {
-    if (b & 1) {
-        a->mUnk_1c--;
+void FreeStaggerNumber(PokemonList *list, u32 number) {
+    if (number & 1) {
+        list->mOddStaggerCount--;
     } else {
-        a->mUnk_20--;
+        list->mEvenStaggerCount--;
     }
 }

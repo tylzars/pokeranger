@@ -751,7 +751,7 @@ struct Unk02077694C {
     /* 3c18 */ void *mUnk_3c18;
     /* 3c1c */ void *mUnk_3c1c;
     /* 3c20 */ void *mUnk_3c20;
-    /* 3c24 */ Unk0202ba08B *mUnk_3c24;
+    /* 3c24 */ BgDesc *mUnk_3c24;
     /* 3c28 */ void *mUnk_3c28;
     /* 3c2c */ u8 **mUnk_3c2c;
     /* 3c30 */ u8 **mUnk_3c30;
@@ -821,7 +821,7 @@ public:
     /* 3c18 */ void *mUnk_3c18;
     /* 3c1c */ void *mUnk_3c1c;
     /* 3c20 */ void *mUnk_3c20;
-    /* 3c24 */ Unk0202ba08B *mUnk_3c24;
+    /* 3c24 */ BgDesc *mUnk_3c24;
     /* 3c28 */ void *mUnk_3c28;
     /* 3c2c */ u8 **mUnk_3c2c;
     /* 3c30 */ u8 **mUnk_3c30;
@@ -1273,7 +1273,7 @@ public:
     /* 1c2c */ void *mUnk_1c2c;
     /* 1c30 */ Bg mUnk_1c30;
     /* 1c58 */ Bg mUnk_1c58;
-    /* 1c80 */ Unk0202ba08B *mUnk_1c80;
+    /* 1c80 */ BgDesc *mUnk_1c80;
     /* 1c84 */ void *mUnk_1c84;
     /* 1c88 */ UnkStruct_0208802cB *mUnk_1c88[22];
     /* 1ce0 */ u8 mUnk_1ce0[0x804];

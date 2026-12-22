@@ -144,7 +144,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
                 break;
         }
         if (hitFlags != 0) {
-            UnkStruct_020346f0 *other = mUnk_48c->mUnk_00;
+            UnkStruct_020346f0 *other = mUnk_48c->mFirst;
             while (other != NULL) {
                 if (other != this && (other->mUnk_418 & 16) && other->mKind == 0) {
                     if (other->func_020043d8() != 0) {

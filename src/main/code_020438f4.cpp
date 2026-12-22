@@ -169,7 +169,7 @@ void UnkStruct_020346f0::func_02043a2c() {
 
 void UnkStruct_020346f0::func_020439cc() {
     UnkStruct_020346f0 *b;
-    for (b = mUnk_48c->mUnk_00; b != 0; b = b->mUnk_490) {
+    for (b = mUnk_48c->mFirst; b != 0; b = b->mUnk_490) {
         if (b != this && (b->mUnk_418 & 0x10) != 0 && b->mKind == 2) {
             if (vfunc_4() == 0x52) {
                 func_0202cd68(this, 0x51);

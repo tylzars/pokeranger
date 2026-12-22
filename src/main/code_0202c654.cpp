@@ -2,22 +2,23 @@
 
 #pragma thumb off
 
-s32 func_0202c654(Unk0202c654 *a) {
-    s32 *p = &a->mUnk_18;
-    a->mUnk_18++;
-    if (a->mUnk_1c > a->mUnk_20) {
-        if (a->mUnk_18 & 1) {
-            (*p)++;
+// Hands out numbers so that odd and even holders stay balanced.
+s32 AllocStaggerNumber(Unk0202c654 *list) {
+    s32 *numberPtr = &list->mLastStaggerNumber;
+    list->mLastStaggerNumber++;
+    if (list->mOddStaggerCount > list->mEvenStaggerCount) {
+        if (list->mLastStaggerNumber & 1) {
+            (*numberPtr)++;
         }
     } else {
-        if ((a->mUnk_18 & 1) == 0) {
-            (*p)++;
+        if ((list->mLastStaggerNumber & 1) == 0) {
+            (*numberPtr)++;
         }
     }
-    if (a->mUnk_18 & 1) {
-        a->mUnk_1c++;
+    if (list->mLastStaggerNumber & 1) {
+        list->mOddStaggerCount++;
     } else {
-        a->mUnk_20++;
+        list->mEvenStaggerCount++;
     }
-    return a->mUnk_18;
+    return list->mLastStaggerNumber;
 }

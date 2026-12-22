@@ -37,17 +37,17 @@ struct Unk020346f0E {
     /* 0x34 */ u8 mUnk_34;
 };
 
-struct Unk020346f0C {
-    /* 0x00 */ UnkStruct_020346f0 *mUnk_00;
+struct PokemonList {
+    /* 0x00 */ UnkStruct_020346f0 *mFirst;
     /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ u8 mUnk_0c;
+    /* 0x08 */ s32 mUpdateCount;
+    /* 0x0c */ u8 mDiscLatch;
     /* 0x0d */ u8 mUnk_0d[0x3];
-    /* 0x10 */ s32 mUnk_10;
-    /* 0x14 */ u32 mUnk_14;
+    /* 0x10 */ s32 mDiscHoldTimer;
+    /* 0x14 */ u32 mPrevMemberCount;
     /* 0x18 */ u8 mUnk_18[0x4];
-    /* 0x1c */ s32 mUnk_1c;
-    /* 0x20 */ s32 mUnk_20;
+    /* 0x1c */ s32 mOddStaggerCount;
+    /* 0x20 */ s32 mEvenStaggerCount;
 };
 
 struct UnkStruct_020f44bc_2 {
@@ -61,7 +61,7 @@ struct UnkStruct_020f44bc_2 {
     virtual void vfunc_7();
     virtual void vfunc_8();
     virtual void vfunc_9();
-    virtual Unk020346f0C *vfunc_10();
+    virtual PokemonList *vfunc_10();
     virtual void vfunc_11();
     virtual void vfunc_12();
     virtual void vfunc_13();
@@ -529,7 +529,7 @@ public:
     /* 480 */ s32 mUnk_480;
     /* 484 */ s32 mUnk_484;
     /* 488 */ UnkStruct_020346f0 *mUnk_488;
-    /* 48c */ Unk020346f0C *mUnk_48c;
+    /* 48c */ PokemonList *mUnk_48c;
     /* 490 */ UnkStruct_020346f0 *mUnk_490;
     /* 494 */ UnkStruct_020346f0 *mUnk_494;
     /* 498 */ struct Unk02044bd4 *mUnk_498;
@@ -721,22 +721,22 @@ public:
     /* 730 */ u8 mHistoryIndex;
     /* 731 */ u8 mUnk_731[0x3];
     /* 734 */ Vec3 mPositionHistory[41];
-    void func_0203041c(Vec3 *p);
-    void func_02030648(Vec3 *p);
-    void func_02030684(Vec3 *p);
-    void func_0203071c(Vec3 *p);
-    void func_020307ac(Vec3 *p);
-    void func_0203097c(Vec3 *p);
-    void func_02030a20(Vec3 *p);
-    void func_02030a78(Vec3 *p);
-    void func_02030b74(Vec3 *q);
-    void func_02030be0(Vec3 *p);
-    void func_02030d64();
-    int func_02030de8(int a);
-    int func_02030e2c(int a);
-    void func_02030e4c(Vec3 *p);
-    void func_02030f0c(Vec3 *p);
-    UnkStruct_020346f0 *func_02031034();
+    void UpdateFollowerTargetState(Vec3 *p);
+    void UpdateState42(Vec3 *p);
+    void UpdateState41(Vec3 *p);
+    void UpdateState40(Vec3 *p);
+    void UpdatePolygonEffectState(Vec3 *p);
+    void UpdateState39(Vec3 *p);
+    void UpdateState37(Vec3 *p);
+    void UpdateRunAheadState(Vec3 *p);
+    void UpdateActionEffectState(Vec3 *q);
+    void UpdateState34(Vec3 *p);
+    void UpdateShrinkBack();
+    int GetNextGrowSize(int a);
+    int GetGrowStepSize(int a);
+    void UpdateGrowState(Vec3 *p);
+    void UpdateState32(Vec3 *p);
+    UnkStruct_020346f0 *StateFindNearestFollower();
     u8 func_020284c8();
     void func_0202f714(Vec3 *b);
     void func_0202f814(Vec3 *b);
@@ -754,7 +754,7 @@ public:
     void func_020312d8();
     void func_02031444(Vec3 *b);
     void func_0203163c(Vec3 *b);
-    void func_020318ec(Vec3 *b);
+    void UpdateRunHalfwayState(Vec3 *b);
     void UpdateRetreatState(Vec3 *b);
     void func_02031ef0(Vec3 *b);
     void func_02032380(Vec3 *b);

@@ -240,7 +240,7 @@ void UnkStruct_020346f0::func_020312d8() {
         return;
     }
     p = 0;
-    for (q = mUnk_48c->mUnk_00; q != 0; q = q->mUnk_490) {
+    for (q = mUnk_48c->mFirst; q != 0; q = q->mUnk_490) {
         if (q != this && (q->mUnk_418 & 0x10) != 0 && q->mUnk_65b != 0 && vfunc_4() == q->vfunc_4()) {
             t = q->vfunc_76();
             x = t->x;
@@ -256,7 +256,7 @@ void UnkStruct_020346f0::func_020312d8() {
         return;
     }
     mUnk_65b = 1;
-    for (q = mUnk_48c->mUnk_00; q != 0; q = q->mUnk_490) {
+    for (q = mUnk_48c->mFirst; q != 0; q = q->mUnk_490) {
         if (q != this && (q->mUnk_418 & 0x10) != 0 && (q->mKind == 0 || q->mKind == 2) && vfunc_4() == q->vfunc_4()) {
             t = q->vfunc_76();
             x = t->x;
@@ -280,7 +280,7 @@ void UnkStruct_020346f0::func_020310fc(Vec3 *b) {
     if (k >= 10 && mUnk_61e > 0) {
         mUnk_61e = mUnk_61e - 1;
         if (mUnk_61e == 0) {
-            p = func_02031034();
+            p = StateFindNearestFollower();
             if (p != 0) {
                 p->func_02042ef4();
                 func_020448d8(p->vfunc_13(), p);

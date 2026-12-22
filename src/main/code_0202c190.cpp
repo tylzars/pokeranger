@@ -9,34 +9,34 @@
 
 #pragma thumb off
 
-Bg::Bg(u16 b) {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_14 = b;
-    mUnk_18 = 0;
-    mUnk_1a = 0;
-    mUnk_1c = 0;
-    func_0202c330(this, func_0202c35c(this));
+Bg::Bg(u16 flags) {
+    mDesc = 0;
+    mCharsBlock = NULL;
+    mPaletteBlock = NULL;
+    mScreenMap = NULL;
+    mFlags = flags;
+    mScreenEntryCount = 0;
+    mCharsSize = 0;
+    mPaletteSize = 0;
+    AddBgToList(this, GetBgListHead(this));
 }
 
 Bg::~Bg() {
-    if ((mUnk_14 & 0x200) == 0 && mUnk_10 != 0) {
-        func_020b20b0(mUnk_10);
+    if ((mFlags & BG_FLAG_EXTERNAL_SCREEN_MAP) == 0 && mScreenMap != NULL) {
+        func_020b20b0(mScreenMap);
     }
-    if (mUnk_0c != 0) {
-        func_0201cf54(data_020f18c0, mUnk_0c);
+    if (mPaletteBlock != NULL) {
+        func_0201cf54(data_020f18c0, mPaletteBlock);
     }
-    if (mUnk_08 != 0) {
-        func_0201c970(data_020f18bc, mUnk_08);
+    if (mCharsBlock != NULL) {
+        func_0201c970(data_020f18bc, mCharsBlock);
     }
-    if (mUnk_20 != 0) {
-        mUnk_20->mUnk_24 = mUnk_24;
+    if (mNext != NULL) {
+        mNext->mPrev = mPrev;
     }
-    if (mUnk_24 != 0) {
-        mUnk_24->mUnk_20 = mUnk_20;
+    if (mPrev != NULL) {
+        mPrev->mNext = mNext;
     } else {
-        *func_0202c35c(this) = mUnk_20;
+        *GetBgListHead(this) = mNext;
     }
 }

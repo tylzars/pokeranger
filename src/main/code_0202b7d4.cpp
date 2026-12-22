@@ -4,27 +4,27 @@
 
 #pragma thumb off
 
-void func_0202b7d4(Unk0202ba08 *a) {
-    u16 b = a->mUnk_14;
-    if ((b & 0x800) == 0) {
-        u16 c = a->mUnk_1c;
-        u16 d;
-        if (c != 0) {
-            d = c;
+void SetupBgPalette(Unk0202ba08 *background) {
+    u16 flags = background->mFlags;
+    if ((flags & BG_FLAG_NO_PALETTE_ALLOC) == 0) {
+        u16 setSize = background->mPaletteSize;
+        u16 size;
+        if (setSize != 0) {
+            size = setSize;
         } else {
-            d = a->mUnk_04->mUnk_08->mUnk_04;
+            size = background->mDesc->mPalette->mSize;
         }
-        if ((b & 0x80) == 0 && a->mUnk_0c != 0 && c != d) {
-            func_0201cf54(data_020f18c0, a->mUnk_0c);
-            a->mUnk_0c = 0;
+        if ((flags & BG_FLAG_PALETTE_SIZE_SET) == 0 && background->mPaletteBlock != NULL && setSize != size) {
+            func_0201cf54(data_020f18c0, background->mPaletteBlock);
+            background->mPaletteBlock = NULL;
         }
-        if (a->mUnk_0c == 0) {
-            if ((a->mUnk_14 & 2) != 0 || a->mUnk_16 >= 4) {
-                a->mUnk_0c = func_0201cf80(data_020f18c0, d, 0);
+        if (background->mPaletteBlock == NULL) {
+            if ((background->mFlags & BG_FLAG_SUB_SCREEN) != 0 || background->mBgNumber >= BG_SUB_BASE) {
+                background->mPaletteBlock = func_0201cf80(data_020f18c0, size, 0);
             } else {
-                a->mUnk_0c = func_0201cf80(data_020f18c0, d, 1);
+                background->mPaletteBlock = func_0201cf80(data_020f18c0, size, 1);
             }
         }
-        a->mUnk_1c = d;
+        background->mPaletteSize = size;
     }
 }

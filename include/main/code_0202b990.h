@@ -4,8 +4,8 @@
 
 struct Unk0202b990 {
     /* 0x00 */ u8 pad_00[0x10];
-    /* 0x10 */ u8 *mUnk_10;
+    /* 0x10 */ u8 *mScreenMap;
 };
 
-u8 *func_0202b990(Unk0202b990 *a, s32 b);
-u8 *func_0202b99c(Unk0202b990 *a, s32 b);
+u8 *GetBgWideScreenRow(Unk0202b990 *background, s32 row);
+u8 *GetBgScreenRow(Unk0202b990 *background, s32 row);

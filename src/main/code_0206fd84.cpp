@@ -2533,7 +2533,7 @@ MenuMiniMapBase::MenuMiniMapBase(s32 *a)
       mUnk_59b0(0), mUnk_59b1(1) {
     Unk020b4f84 c;
     FSFile d;
-    Unk0202ba08B *e;
+    BgDesc *e;
     func_020b5124(&c);
     func_020cbe2c(&d);
     func_020b45b8(&d, "menubg/menu_radarmes.dat");
@@ -2541,21 +2541,21 @@ MenuMiniMapBase::MenuMiniMapBase(s32 *a)
     func_020b44a0(&d, mUnk_57ac, 0);
     DC_FlushRange(mUnk_57ac, func_020b4554(&d));
     func_020b5148(&c, mUnk_57ac, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_radarmesDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_57e0, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_57e0, OFFSET_PTR(void, this, 0x37a8));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_57e0, 4, 0x4000, 32, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_57e0, e, 4, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_radarmesDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_57e0, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_57e0, OFFSET_PTR(void, this, 0x37a8));
+    InitBg((Unk0202ba08 *) &mUnk_57e0, 4, 0x4000, 32, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_57e0, e, 4, 0, 0);
     func_020b45b8(&d, "menubg/menu_radar.dat");
     mUnk_57b0 = func_020b20e8(func_0208c1e0_inline(&d, 1));
     func_020b44a0(&d, mUnk_57b0, 0);
     DC_FlushRange(mUnk_57b0, func_020b4554(&d));
     func_020b5148(&c, mUnk_57b0, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_radarDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_5808, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_5808, OFFSET_PTR(void, this, 0x3fa8));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_5808, 5, 0x3000, 0x60, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_5808, e, 5, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_radarDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_5808, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_5808, OFFSET_PTR(void, this, 0x3fa8));
+    InitBg((Unk0202ba08 *) &mUnk_5808, 5, 0x3000, 0x60, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_5808, e, 5, 0, 0);
     func_020b45b8(&d, "menubg/menu_radar1x1.dat");
     u32 f = func_020b4554(&d);
     func_020b45b8(&d, "menubg/menu_radar2x2.dat");
@@ -2566,11 +2566,11 @@ MenuMiniMapBase::MenuMiniMapBase(s32 *a)
     func_020b44a0(&d, mUnk_57b4, 0);
     DC_FlushRange(mUnk_57b4, func_020b4554(&d));
     func_020b5148(&c, mUnk_57b4, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_radar2x2Desc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_5830, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_5830, OFFSET_PTR(void, this, 0x4fa8));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_5830, 6, 0x1000, 0x80, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_5830, e, 6, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_radar2x2Desc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_5830, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_5830, OFFSET_PTR(void, this, 0x4fa8));
+    InitBg((Unk0202ba08 *) &mUnk_5830, 6, 0x1000, 0x80, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_5830, e, 6, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     func_020200cc(this, 23);
@@ -2813,7 +2813,7 @@ void func_0208b920(MenuMiniMapBase *a) {
             }
         }
 
-        for (l = o->vfunc_10()->mUnk_00; l != 0; l = l->mUnk_490) {
+        for (l = o->vfunc_10()->mFirst; l != 0; l = l->mUnk_490) {
             e = l->vfunc_54();
             if (e == 3) {
                 t[n].mUnk_00 = 2;
@@ -3110,7 +3110,7 @@ void MenuMiniMapNormal::func_v28() {
     func_02096594((Unk02096248 *) &mUnk_2f84, w);
     DC_FlushRange(((Unk02096248 *) &mUnk_2f84)->mUnk_04, ((Unk02096248 *) &mUnk_2f84)->mUnk_08);
     z = ((Unk02096248 *) &mUnk_2f84)->mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_57e0)) + 0x180;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_57e0)) + 0x180;
     func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) &mUnk_2f84)->mUnk_04, q2, z);
     func_02096610((Unk02096248 *) &mUnk_2f84, 14, 2, (u32 *) ((u8 *) ((u32 *) ((u8 *) this + 0x44)) + 0x380));
     func_020965f8((Unk02096248 *) &mUnk_2f84, 0, 0);
@@ -3125,7 +3125,7 @@ void MenuMiniMapNormal::func_v28() {
     func_020965c8((Unk02096248 *) &mUnk_2f84, buf);
     DC_FlushRange(((Unk02096248 *) &mUnk_2f84)->mUnk_04, ((Unk02096248 *) &mUnk_2f84)->mUnk_08);
     z = ((Unk02096248 *) &mUnk_2f84)->mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_57e0)) + 0x500;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_57e0)) + 0x500;
     func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) &mUnk_2f84)->mUnk_04, q2, z);
     p = (u32 *) ((u8 *) this + 0x44);
     func_02096610((Unk02096248 *) &mUnk_2f84, 28, 4, (u32 *) ((u8 *) p + 0x700));
@@ -3174,7 +3174,7 @@ void MenuMiniMapNormal::func_v28() {
     func_020965c8((Unk02096248 *) &mUnk_2f84, x);
     DC_FlushRange(((Unk02096248 *) &mUnk_2f84)->mUnk_04, ((Unk02096248 *) &mUnk_2f84)->mUnk_08);
     z = ((Unk02096248 *) &mUnk_2f84)->mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_57e0)) + 0x880;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_57e0)) + 0x880;
     func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) &mUnk_2f84)->mUnk_04, q2, z);
     func_020b20b0(buf);
 }
@@ -3276,7 +3276,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
             } else {
                 a1 = 0;
             }
-            p = func_0208cc4c(this, data_020f398c->mUnk_00[a1].mUnk_00->mUnk_2c->mUnk_08);
+            p = func_0208cc4c(this, data_020f398c->mUnk_00[a1].mUnk_00->mUnk_2c->mWazaKind);
             if (p != ~0) {
                 for (j = 0; j < 3; j++) {
                     if (func_0201795c(data_020f18ac->mUnk_60dc) != 0) {
@@ -3284,7 +3284,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
                     } else {
                         a1 = 0;
                     }
-                    if (j < (s32) func_0202c408(data_020f398c, a1)) {
+                    if (j < (s32) GetWazaIconCount(data_020f398c, a1)) {
                         func_0202a148(mUnk_5860[j + i * 3], p);
                         func_02029f5c(mUnk_5860[j + i * 3], 0);
                     } else {
@@ -3318,7 +3318,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
         func_020965c8((Unk02096248 *) &mUnk_2f84, w);
         DC_FlushRange(((Unk02096248 *) &mUnk_2f84)->mUnk_04, ((Unk02096248 *) &mUnk_2f84)->mUnk_08);
         z = ((Unk02096248 *) &mUnk_2f84)->mUnk_08;
-        q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5808)) + (s << 5);
+        q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5808)) + (s << 5);
         func_020b6674(data_020f5008, 112, (s32) ((Unk02096248 *) &mUnk_2f84)->mUnk_04, q2, z);
         s += 30;
         t += 30;
@@ -3462,7 +3462,7 @@ void MenuMiniMapCapture::func_v28() {
     func_02096594((Unk02096248 *) (&mUnk_2f84), w);
     DC_FlushRange(((Unk02096248 *) (&mUnk_2f84))->mUnk_04, ((Unk02096248 *) (&mUnk_2f84))->mUnk_08);
     z = ((Unk02096248 *) (&mUnk_2f84))->mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_57e0)) + 0x180;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_57e0)) + 0x180;
     func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) (&mUnk_2f84))->mUnk_04, q2, z);
     func_02090248(func_020901d4(0, buf, data_020f4724->mUnk_2a8, 3, 0, 0), buf, 0xd40016, 1);
     p = (u32 *) ((u8 *) this + 0x44);
@@ -3476,7 +3476,7 @@ void MenuMiniMapCapture::func_v28() {
     func_020965c8((Unk02096248 *) (&mUnk_2f84), buf);
     DC_FlushRange(((Unk02096248 *) (&mUnk_2f84))->mUnk_04, ((Unk02096248 *) (&mUnk_2f84))->mUnk_08);
     z = ((Unk02096248 *) (&mUnk_2f84))->mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_57e0)) + 0x500;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_57e0)) + 0x500;
     func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) (&mUnk_2f84))->mUnk_04, q2, z);
     x = func_02097f74(data_020f474c, 22, 0xd40017);
     p = (u32 *) ((u8 *) this + 0x44);
@@ -3526,7 +3526,7 @@ void MenuMiniMapCapture::func_v28() {
     func_020965c8((Unk02096248 *) (&mUnk_2f84), buf);
     DC_FlushRange(((Unk02096248 *) (&mUnk_2f84))->mUnk_04, ((Unk02096248 *) (&mUnk_2f84))->mUnk_08);
     z = ((Unk02096248 *) (&mUnk_2f84))->mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_57e0)) + 0x880;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_57e0)) + 0x880;
     func_020b6674(data_020f5008, 111, (s32) ((Unk02096248 *) (&mUnk_2f84))->mUnk_04, q2, z);
     func_020b20b0(buf);
 }
@@ -3620,7 +3620,7 @@ s32 MenuMiniMapCapture::func_v29(s32 b) {
             func_020965c8((Unk02096248 *) &mUnk_2f84, x);
             DC_FlushRange(((Unk02096248 *) &mUnk_2f84)->mUnk_04, ((Unk02096248 *) &mUnk_2f84)->mUnk_08);
             z = ((Unk02096248 *) &mUnk_2f84)->mUnk_08;
-            q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5808)) + (s << 5);
+            q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5808)) + (s << 5);
             func_020b6674(data_020f5008, 112, (s32) ((Unk02096248 *) &mUnk_2f84)->mUnk_04, q2, z);
             s += 30;
             t += 30;
@@ -3701,7 +3701,7 @@ void func_0208a028(MenuPlayerSub *a) {
 void func_02089e3c(MenuPlayerSub *a) {
     Unk020b4f84 g;
     FSFile f;
-    Unk0202ba08B *b;
+    BgDesc *b;
 
     func_020b5124(&g);
     func_020cbe2c(&f);
@@ -3710,25 +3710,25 @@ void func_02089e3c(MenuPlayerSub *a) {
     func_020b44a0(&f, a->mUnk_3628, 0);
     DC_FlushRange(a->mUnk_3628, func_020b4554(&f));
     func_020b5148(&g, a->mUnk_3628, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&g, "player_menuDesc");
-    func_0202b6f4((Unk0202b6cc *) &a->mUnk_3630, 0x800);
-    func_0202b688((Unk0202ba08 *) &a->mUnk_3630, &a->mUnk_1e28[0]);
-    func_0202b5c8((Unk0202ba08 *) &a->mUnk_3630, 5, 0x3800, 0x60, 0x800);
-    b->mUnk_04->mUnk_04 = 0x1600;
-    func_0202b708((Unk0202ba08 *) &a->mUnk_3630, b, 5, 0, 0);
+    b = (BgDesc *) func_020b4fb0(&g, "player_menuDesc");
+    SetBgScreenEntryCount((Unk0202b6cc *) &a->mUnk_3630, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &a->mUnk_3630, &a->mUnk_1e28[0]);
+    InitBg((Unk0202ba08 *) &a->mUnk_3630, 5, 0x3800, 0x60, 0x800);
+    b->mChars->mSize = 0x1600;
+    SetupBg((Unk0202ba08 *) &a->mUnk_3630, b, 5, 0, 0);
     if (*(u8 *) (((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0) + 0x56ec) == 1) {
-        func_0202b638((Unk0202ba08 *) &a->mUnk_3630, 5, (u8 *) b->mUnk_08->mUnk_00 + 32, 32);
+        QueueBgPaletteWrapper((Unk0202ba08 *) &a->mUnk_3630, 5, (u8 *) b->mPalette->mData + 32, 32);
     }
     func_020b45b8(&f, "menubg/menu_back.dat");
     a->mUnk_362c = func_020b20e8(func_02089abc_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_362c, 0);
     DC_FlushRange(a->mUnk_362c, func_020b4554(&f));
     func_020b5148(&g, a->mUnk_362c, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&g, "menu_backDesc");
-    func_0202b6f4((Unk0202b6cc *) &a->mUnk_3658, 0x400);
-    func_0202b688((Unk0202ba08 *) &a->mUnk_3658, &a->mUnk_1e28[0x1000]);
-    func_0202b5c8((Unk0202ba08 *) &a->mUnk_3658, 6, 0x1000, 0x80, 0x400);
-    func_0202b708((Unk0202ba08 *) &a->mUnk_3658, b, 6, 0, 0);
+    b = (BgDesc *) func_020b4fb0(&g, "menu_backDesc");
+    SetBgScreenEntryCount((Unk0202b6cc *) &a->mUnk_3658, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &a->mUnk_3658, &a->mUnk_1e28[0x1000]);
+    InitBg((Unk0202ba08 *) &a->mUnk_3658, 6, 0x1000, 0x80, 0x400);
+    SetupBg((Unk0202ba08 *) &a->mUnk_3658, b, 6, 0, 0);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     if (func_02089abc_inline(&f) != 0) {
@@ -3916,7 +3916,7 @@ void func_020893d8(MenuPlayerSub *a) {
     func_020965c8((Unk02096248 *) &a->mUnk_1e04, r6);
     DC_FlushRange(a->mUnk_1e04.mUnk_04, a->mUnk_1e04.mUnk_08);
     z = a->mUnk_1e04.mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &a->mUnk_3630)) + 0x1600;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &a->mUnk_3630)) + 0x1600;
     func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mUnk_04, q2, z);
     u32 *p1 = a->mUnk_0044;
     func_02096610((Unk02096248 *) &a->mUnk_1e04, 19, 2, p1 + 0x180);
@@ -3930,7 +3930,7 @@ void func_020893d8(MenuPlayerSub *a) {
     func_020965c8((Unk02096248 *) &a->mUnk_1e04, r6);
     DC_FlushRange(a->mUnk_1e04.mUnk_04, a->mUnk_1e04.mUnk_08);
     z = a->mUnk_1e04.mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &a->mUnk_3630)) + 0x1c00;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &a->mUnk_3630)) + 0x1c00;
     func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mUnk_04, q2, z);
     p = a->mUnk_0044;
     func_02096610((Unk02096248 *) &a->mUnk_1e04, 19, 2, p + 0x2b0);
@@ -3949,7 +3949,7 @@ void func_020893d8(MenuPlayerSub *a) {
     }
     DC_FlushRange(a->mUnk_1e04.mUnk_04, a->mUnk_1e04.mUnk_08);
     z = a->mUnk_1e04.mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &a->mUnk_3630)) + 0x20c0;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &a->mUnk_3630)) + 0x20c0;
     func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mUnk_04, q2, z);
     p = a->mUnk_0044;
     func_02096610((Unk02096248 *) &a->mUnk_1e04, 19, 2, p + 0x3e0);
@@ -3961,7 +3961,7 @@ void func_020893d8(MenuPlayerSub *a) {
     func_020965c8((Unk02096248 *) &a->mUnk_1e04, r6);
     DC_FlushRange(a->mUnk_1e04.mUnk_04, a->mUnk_1e04.mUnk_08);
     z = a->mUnk_1e04.mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &a->mUnk_3630)) + 0x2580;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &a->mUnk_3630)) + 0x2580;
     func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mUnk_04, q2, z);
     k = func_02019754((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0));
     r4 = ((Unk020893d8B *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0))->mUnk_9d4;
@@ -3999,7 +3999,7 @@ void func_020893d8(MenuPlayerSub *a) {
     func_020965c8((Unk02096248 *) &a->mUnk_1e04, t);
     DC_FlushRange(a->mUnk_1e04.mUnk_04, a->mUnk_1e04.mUnk_08);
     z = a->mUnk_1e04.mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &a->mUnk_3630)) + 0x2a40;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &a->mUnk_3630)) + 0x2a40;
     func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mUnk_04, q2, z);
     p = a->mUnk_0044;
     func_02096610((Unk02096248 *) &a->mUnk_1e04, 19, 2, p + 0x640);
@@ -4011,7 +4011,7 @@ void func_020893d8(MenuPlayerSub *a) {
     func_020965c8((Unk02096248 *) &a->mUnk_1e04, r6);
     DC_FlushRange(a->mUnk_1e04.mUnk_04, a->mUnk_1e04.mUnk_08);
     z = a->mUnk_1e04.mUnk_08;
-    q2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &a->mUnk_3630)) + 0x2f00;
+    q2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &a->mUnk_3630)) + 0x2f00;
     func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mUnk_04, q2, z);
     func_020b20b0(r6);
 }
@@ -4028,7 +4028,7 @@ MenuPlayer::MenuPlayer(s32 *a)
     : MenuPlayerSub(a), mUnk_4d18(0), mUnk_4d1c(0), mUnk_4d44(0), mUnk_4d48(0), mUnk_4d4c(0, 9) {
     Unk020b4f84 c;
     FSFile d;
-    Unk0202ba08B *e;
+    BgDesc *e;
     mUnk_4dbc = 0;
     mUnk_4dbd = 0;
     func_020b5124(&c);
@@ -4038,11 +4038,11 @@ MenuPlayer::MenuPlayer(s32 *a)
     func_020b44a0(&d, mUnk_4d18, 0);
     DC_FlushRange(mUnk_4d18, func_020b4554(&d));
     func_020b5148(&c, mUnk_4d18, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_toumeiDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_4d1c, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_4d1c, OFFSET_PTR(u8, this, 0x4516));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_4d1c, 1, 0x2c00, 0x20, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_4d1c, e, 1, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_toumeiDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_4d1c, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_4d1c, OFFSET_PTR(u8, this, 0x4516));
+    InitBg((Unk0202ba08 *) &mUnk_4d1c, 1, 0x2c00, 0x20, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_4d1c, e, 1, 0, 0);
     func_0208a028(this);
     func_02089a2c(this, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a, 8);
     func_02088a1c(this);
@@ -4345,7 +4345,7 @@ u8 func_02088990(MenuPlayer *a, s32 b, s32 c) {
 MenuPlayerNoMenu::MenuPlayerNoMenu(s32 *a) : MenuPlayerSub(a), mUnk_4d18(0), mUnk_4d1c(0), mUnk_4d44(0) {
     Unk020b4f84 c;
     FSFile d;
-    Unk0202ba08B *e;
+    BgDesc *e;
     func_020b5124(&c);
     func_020cbe2c(&d);
     func_020b45b8(&d, "menubg/menu_toumei.dat");
@@ -4353,11 +4353,11 @@ MenuPlayerNoMenu::MenuPlayerNoMenu(s32 *a) : MenuPlayerSub(a), mUnk_4d18(0), mUn
     func_020b44a0(&d, mUnk_4d18, 0);
     DC_FlushRange(mUnk_4d18, func_020b4554(&d));
     func_020b5148(&c, mUnk_4d18, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_toumeiDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_4d1c, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_4d1c, OFFSET_PTR(u8, this, 0x4516));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_4d1c, 1, 0x2c00, 0x20, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_4d1c, e, 1, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_toumeiDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_4d1c, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_4d1c, OFFSET_PTR(u8, this, 0x4516));
+    InitBg((Unk0202ba08 *) &mUnk_4d1c, 1, 0x2c00, 0x20, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_4d1c, e, 1, 0, 0);
     func_0208a028(this);
     func_02089a2c(this, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a, 8);
     if (func_020883b0_inline2(&d)) {
@@ -4399,7 +4399,7 @@ s32 MenuPlayerNoMenu::func_v5() {
 MenuNoteBase::MenuNoteBase(s32 *a) : MenuBase(a), mUnk_0404(), mUnk_1c30(0), mUnk_1c58(0) {
     Unk020b4f84 c;
     FSFile d;
-    Unk0202ba08B *e;
+    BgDesc *e;
     u8 *q;
     s32 i;
     mUnk_1ce0[0] = 0;
@@ -4410,22 +4410,22 @@ MenuNoteBase::MenuNoteBase(s32 *a) : MenuBase(a), mUnk_0404(), mUnk_1c30(0), mUn
     func_020b44a0(&d, mUnk_1c2c, 0);
     DC_FlushRange(mUnk_1c2c, func_020b4554(&d));
     func_020b5148(&c, mUnk_1c2c, func_020b4554(&d));
-    mUnk_1c80 = (Unk0202ba08B *) func_020b4fb0(&c, "menu_worldmap2Desc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_1c58, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_1c58, OFFSET_PTR(u8, this, 0x1428));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_1c58, 6, 0x4c00, 0x100, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_1c58, mUnk_1c80, 6, 0, 0);
+    mUnk_1c80 = (BgDesc *) func_020b4fb0(&c, "menu_worldmap2Desc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_1c58, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_1c58, OFFSET_PTR(u8, this, 0x1428));
+    InitBg((Unk0202ba08 *) &mUnk_1c58, 6, 0x4c00, 0x100, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_1c58, mUnk_1c80, 6, 0, 0);
     func_020b45b8(&d, "menubg/menu_worldmap.dat");
     mUnk_1c28 = func_020b20e8(func_020883b0_inline(&d, 1));
     func_020b44a0(&d, mUnk_1c28, 0);
     DC_FlushRange(mUnk_1c28, func_020b4554(&d));
     func_020b5148(&c, mUnk_1c28, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_worldmapDesc");
-    *(u16 *) ((u8 *) e->mUnk_04 + 4) = 0xfa0;
-    func_0202b6f4((Unk0202ba08 *) &mUnk_1c30, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_1c30, OFFSET_PTR(u8, this, 0x428));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_1c30, 5, 0x1400, 0x40, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_1c30, e, 5, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_worldmapDesc");
+    *(u16 *) ((u8 *) e->mChars + 4) = 0xfa0;
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_1c30, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_1c30, OFFSET_PTR(u8, this, 0x428));
+    InitBg((Unk0202ba08 *) &mUnk_1c30, 5, 0x1400, 0x40, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_1c30, e, 5, 0, 0);
     func_0208802c();
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
@@ -4551,7 +4551,7 @@ void MenuNoteBase::func_0208802c() {
     DC_FlushRange(mUnk_0404.mUnk_04, mUnk_0404.mUnk_08);
     void *w = mUnk_0404.mUnk_04;
     u16 z = mUnk_0404.mUnk_08;
-    func_0202b680((Unk0202b680 *) &mUnk_1c30);
+    GetBgCharsBlock((Unk0202b680 *) &mUnk_1c30);
     u32 q = func_0201cf50() + 0xfa0;
     func_020b6674(data_020f5008, 0x70, (s32) w, q, z);
 }
@@ -4563,7 +4563,7 @@ static inline u32 func_02087dbc_inline(FSFile *f, s32 n) {
 MenuNote::MenuNote(s32 *param_1) : MenuNoteBase(param_1), mUnk_24e4(0), mUnk_2510(0, 3) {
     Unk020b4f84 a;
     FSFile f;
-    Unk0202ba08B *b;
+    BgDesc *b;
     mUnk_40a1 = 0;
     mUnk_40a2 = 0;
     func_020b5124(&a);
@@ -4573,11 +4573,11 @@ MenuNote::MenuNote(s32 *param_1) : MenuNoteBase(param_1), mUnk_24e4(0), mUnk_251
     func_020b44a0(&f, mUnk_24e4, 0);
     DC_FlushRange(mUnk_24e4, func_020b4554(&f));
     func_020b5148(&a, mUnk_24e4, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&a, "menu_toumeiDesc");
-    func_0202b6f4(&mUnk_24e8, 0x400);
-    func_0202b688(&mUnk_24e8, &mUnk_1ce0[2]);
-    func_0202b5c8(&mUnk_24e8, 1, 0x2c00, 0x20, 0x400);
-    func_0202b708(&mUnk_24e8, b, 1, 0, 0);
+    b = (BgDesc *) func_020b4fb0(&a, "menu_toumeiDesc");
+    SetBgScreenEntryCount(&mUnk_24e8, 0x400);
+    SetBgScreenMap(&mUnk_24e8, &mUnk_1ce0[2]);
+    InitBg(&mUnk_24e8, 1, 0x2c00, 0x20, 0x400);
+    SetupBg(&mUnk_24e8, b, 1, 0, 0);
     if (func_0208802c_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -4955,7 +4955,7 @@ void MenuMissionQuestBase::func_v29() {
     func_020965c8(&mUnk_20c4, b);
     DC_FlushRange(mUnk_20c4.mUnk_04, mUnk_20c4.mUnk_08);
     q = mUnk_20c4.mUnk_04;
-    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_38f0)) + 0x20,
+    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_38f0)) + 0x20,
                   mUnk_20c4.mUnk_08);
     func_02096610(&mUnk_20c4, 15, 2, OFFSET_PTR(u32, this, 0x44));
     func_02096608(&mUnk_20c4, 2, 4, 0);
@@ -4963,7 +4963,7 @@ void MenuMissionQuestBase::func_v29() {
     func_020965c8(&mUnk_20c4, c);
     DC_FlushRange(mUnk_20c4.mUnk_04, mUnk_20c4.mUnk_08);
     q = mUnk_20c4.mUnk_04;
-    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_38f0)) + 0x5e0,
+    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_38f0)) + 0x5e0,
                   mUnk_20c4.mUnk_08);
     func_02096610(&mUnk_20c4, 15, 2, OFFSET_PTR(u32, this, 0x44));
     func_02096608(&mUnk_20c4, 2, 4, 0);
@@ -4973,7 +4973,7 @@ void MenuMissionQuestBase::func_v29() {
     func_020965c8(&mUnk_20c4, d);
     DC_FlushRange(mUnk_20c4.mUnk_04, mUnk_20c4.mUnk_08);
     q = mUnk_20c4.mUnk_04;
-    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_38f0)) + 0x9a0,
+    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_38f0)) + 0x9a0,
                   mUnk_20c4.mUnk_08);
     func_02096610(&mUnk_20c4, 26, 10, OFFSET_PTR(u32, this, 0x44));
     func_02096608(&mUnk_20c4, 1, 5, 0);
@@ -4982,7 +4982,7 @@ void MenuMissionQuestBase::func_v29() {
     func_020965c8(&mUnk_20c4, e);
     DC_FlushRange(mUnk_20c4.mUnk_04, mUnk_20c4.mUnk_08);
     q = mUnk_20c4.mUnk_04;
-    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_38f0)) + 0xd60,
+    func_020c4af4(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_38f0)) + 0xd60,
                   mUnk_20c4.mUnk_08);
     func_020b20b0(b);
     func_020b20b0(c);
@@ -5127,7 +5127,7 @@ s32 MenuMissionQuestBase::func_02086aec(u16 a, u16 b) {
 MenuMission::MenuMission(s32 *param_1) : MenuMissionQuestBase(*(Unk020737c8D *) param_1) {
     Unk020b4f84 c;
     FSFile d;
-    Unk0202ba08B *e;
+    BgDesc *e;
     Unk02085324C *t = (Unk02085324C *) this;
     s32 z;
     mUnk_54f8 = 0;
@@ -5142,11 +5142,11 @@ MenuMission::MenuMission(s32 *param_1) : MenuMissionQuestBase(*(Unk020737c8D *) 
         func_020b44a0(&d, t->mUnk_38e8, 0);
         DC_FlushRange(t->mUnk_38e8, func_020b4554(&d));
         func_020b5148(&c, t->mUnk_38e8, func_020b4554(&d));
-        e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_missionDesc");
-        func_0202b6f4((Unk0202ba08 *) &t->mUnk_38f0, 0x800);
-        func_0202b688((Unk0202ba08 *) &t->mUnk_38f0, &t->mUnk_20e8);
-        func_0202b5c8((Unk0202ba08 *) &t->mUnk_38f0, 5, 0x4000, 0x60, 0x800);
-        func_0202b708((Unk0202ba08 *) &t->mUnk_38f0, e, 5, 0, 0);
+        e = (BgDesc *) func_020b4fb0(&c, "menu_missionDesc");
+        SetBgScreenEntryCount((Unk0202ba08 *) &t->mUnk_38f0, 0x800);
+        SetBgScreenMap((Unk0202ba08 *) &t->mUnk_38f0, &t->mUnk_20e8);
+        InitBg((Unk0202ba08 *) &t->mUnk_38f0, 5, 0x4000, 0x60, 0x800);
+        SetupBg((Unk0202ba08 *) &t->mUnk_38f0, e, 5, 0, 0);
     }
     if (t->mUnk_38ec == 0) {
         func_020b45b8(&d, "menubg/menu_mission_b.dat");
@@ -5154,11 +5154,11 @@ MenuMission::MenuMission(s32 *param_1) : MenuMissionQuestBase(*(Unk020737c8D *) 
         func_020b44a0(&d, t->mUnk_38ec, 0);
         DC_FlushRange(t->mUnk_38ec, func_020b4554(&d));
         func_020b5148(&c, t->mUnk_38ec, func_020b4554(&d));
-        e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_mission_bDesc");
-        func_0202b6f4((Unk0202ba08 *) &t->mUnk_3918, 0x400);
-        func_0202b688((Unk0202ba08 *) &t->mUnk_3918, &t->mUnk_30e8);
-        func_0202b5c8((Unk0202ba08 *) &t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
-        func_0202b708((Unk0202ba08 *) &t->mUnk_3918, e, 6, 0, 0);
+        e = (BgDesc *) func_020b4fb0(&c, "menu_mission_bDesc");
+        SetBgScreenEntryCount((Unk0202ba08 *) &t->mUnk_3918, 0x400);
+        SetBgScreenMap((Unk0202ba08 *) &t->mUnk_3918, &t->mUnk_30e8);
+        InitBg((Unk0202ba08 *) &t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
+        SetupBg((Unk0202ba08 *) &t->mUnk_3918, e, 6, 0, 0);
     }
     func_020200cc(this, 22);
     func_0208e818(&t->mUnk_3940, (s32) data_020ea990[7].mUnk_00);
@@ -5306,7 +5306,7 @@ s32 MenuMission::func_v28() {
 MenuRangerTest::MenuRangerTest(s32 *param_1) : MenuMissionQuestBase(*(Unk020737c8D *) param_1) {
     Unk020b4f84 c;
     FSFile d;
-    Unk0202ba08B *e;
+    BgDesc *e;
     Unk02085324C *t = (Unk02085324C *) this;
     s32 z;
     func_v27(0);
@@ -5318,21 +5318,21 @@ MenuRangerTest::MenuRangerTest(s32 *param_1) : MenuMissionQuestBase(*(Unk020737c
     func_020b44a0(&d, t->mUnk_38e8, 0);
     DC_FlushRange(t->mUnk_38e8, func_020b4554(&d));
     func_020b5148(&c, t->mUnk_38e8, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_rangertestDesc");
-    func_0202b6f4((Unk0202ba08 *) &t->mUnk_38f0, 0x800);
-    func_0202b688((Unk0202ba08 *) &t->mUnk_38f0, &t->mUnk_20e8);
-    func_0202b5c8((Unk0202ba08 *) &t->mUnk_38f0, 5, 0x4000, 0x60, 0x800);
-    func_0202b708((Unk0202ba08 *) &t->mUnk_38f0, e, 5, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_rangertestDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &t->mUnk_38f0, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &t->mUnk_38f0, &t->mUnk_20e8);
+    InitBg((Unk0202ba08 *) &t->mUnk_38f0, 5, 0x4000, 0x60, 0x800);
+    SetupBg((Unk0202ba08 *) &t->mUnk_38f0, e, 5, 0, 0);
     func_020b45b8(&d, "menubg/menu_rangertest_b.dat");
     t->mUnk_38ec = func_020b20e8(func_02085d20_inline2(&d, 1));
     func_020b44a0(&d, t->mUnk_38ec, 0);
     DC_FlushRange(t->mUnk_38ec, func_020b4554(&d));
     func_020b5148(&c, t->mUnk_38ec, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_rangertest_bDesc");
-    func_0202b6f4((Unk0202ba08 *) &t->mUnk_3918, 0x400);
-    func_0202b688((Unk0202ba08 *) &t->mUnk_3918, &t->mUnk_30e8);
-    func_0202b5c8((Unk0202ba08 *) &t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
-    func_0202b708((Unk0202ba08 *) &t->mUnk_3918, e, 6, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_rangertest_bDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &t->mUnk_3918, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &t->mUnk_3918, &t->mUnk_30e8);
+    InitBg((Unk0202ba08 *) &t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
+    SetupBg((Unk0202ba08 *) &t->mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
     func_0208e818(&t->mUnk_3940, (s32) data_020ea990[26].mUnk_00);
     func_02029f10(&t->mUnk_3940.mUnk_0e00, 24, -32);
@@ -5463,7 +5463,7 @@ void MenuRangerTest::func_v29() {
 MenuCaptureCompe::MenuCaptureCompe(s32 *param_1) : MenuMissionQuestBase(*(Unk020737c8D *) param_1) {
     Unk020b4f84 c;
     FSFile d;
-    Unk0202ba08B *e;
+    BgDesc *e;
     Unk02085324C *t = (Unk02085324C *) this;
     s32 z;
     func_v27(0);
@@ -5475,21 +5475,21 @@ MenuCaptureCompe::MenuCaptureCompe(s32 *param_1) : MenuMissionQuestBase(*(Unk020
     func_020b44a0(&d, t->mUnk_38e8, 0);
     DC_FlushRange(t->mUnk_38e8, func_020b4554(&d));
     func_020b5148(&c, t->mUnk_38e8, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_capturecompeDesc");
-    func_0202b6f4((Unk0202ba08 *) &t->mUnk_38f0, 0x800);
-    func_0202b688((Unk0202ba08 *) &t->mUnk_38f0, &t->mUnk_20e8);
-    func_0202b5c8((Unk0202ba08 *) &t->mUnk_38f0, 5, 0x4000, 0x60, 0x800);
-    func_0202b708((Unk0202ba08 *) &t->mUnk_38f0, e, 5, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_capturecompeDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &t->mUnk_38f0, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &t->mUnk_38f0, &t->mUnk_20e8);
+    InitBg((Unk0202ba08 *) &t->mUnk_38f0, 5, 0x4000, 0x60, 0x800);
+    SetupBg((Unk0202ba08 *) &t->mUnk_38f0, e, 5, 0, 0);
     func_020b45b8(&d, "menubg/menu_capturecompe_b.dat");
     t->mUnk_38ec = func_020b20e8(func_02085d20_inline2(&d, 1));
     func_020b44a0(&d, t->mUnk_38ec, 0);
     DC_FlushRange(t->mUnk_38ec, func_020b4554(&d));
     func_020b5148(&c, t->mUnk_38ec, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_capturecompe_bDesc");
-    func_0202b6f4((Unk0202ba08 *) &t->mUnk_3918, 0x400);
-    func_0202b688((Unk0202ba08 *) &t->mUnk_3918, &t->mUnk_30e8);
-    func_0202b5c8((Unk0202ba08 *) &t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
-    func_0202b708((Unk0202ba08 *) &t->mUnk_3918, e, 6, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_capturecompe_bDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &t->mUnk_3918, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &t->mUnk_3918, &t->mUnk_30e8);
+    InitBg((Unk0202ba08 *) &t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
+    SetupBg((Unk0202ba08 *) &t->mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
     func_0208e818(&t->mUnk_3940, (s32) data_020ea990[27].mUnk_00);
     func_02029f10(&t->mUnk_3940.mUnk_0e00, 24, -32);
@@ -5735,7 +5735,7 @@ s32 MenuRankingBase::func_020858b8(u16 a, u16 b) {
 MenuRangerTestRanking::MenuRangerTestRanking(s32 *a) : MenuRankingBase(a) {
     Unk020b4f84 c;
     FSFile d;
-    Unk0202ba08B *e;
+    BgDesc *e;
     func_020b5124(&c);
     func_020cbe2c(&d);
     func_020b45b8(&d, "menubg/menu_rangertest.dat");
@@ -5743,21 +5743,21 @@ MenuRangerTestRanking::MenuRangerTestRanking(s32 *a) : MenuRankingBase(a) {
     func_020b44a0(&d, mUnk_38e8, 0);
     DC_FlushRange(mUnk_38e8, func_020b4554(&d));
     func_020b5148(&c, mUnk_38e8, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_rangertestDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_38f0, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_38f0, &mUnk_20e8);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_38f0, 5, 0x4000, 0x60, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_38f0, e, 5, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_rangertestDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_38f0, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_38f0, &mUnk_20e8);
+    InitBg((Unk0202ba08 *) &mUnk_38f0, 5, 0x4000, 0x60, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_38f0, e, 5, 0, 0);
     func_020b45b8(&d, "menubg/menu_rangertest_b.dat");
     mUnk_38ec = func_020b20e8(func_02085324_inline(&d, 1));
     func_020b44a0(&d, mUnk_38ec, 0);
     DC_FlushRange(mUnk_38ec, func_020b4554(&d));
     func_020b5148(&c, mUnk_38ec, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_rangertest_bDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_3918, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_3918, &mUnk_30e8);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_3918, 6, 0x1000, 0x80, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_3918, e, 6, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_rangertest_bDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_3918, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_3918, &mUnk_30e8);
+    InitBg((Unk0202ba08 *) &mUnk_3918, 6, 0x1000, 0x80, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
     func_0208e818(&mUnk_3940, (s32) data_020ea990[7].mUnk_00);
     func_02029f10(&mUnk_3940.mUnk_0e00, 24, -32);
@@ -5776,7 +5776,7 @@ void MenuRangerTestRanking::func_v26() {}
 MenuCaptureCompeRanking::MenuCaptureCompeRanking(s32 *a) : MenuRankingBase(a) {
     Unk020b4f84 c;
     FSFile d;
-    Unk0202ba08B *e;
+    BgDesc *e;
     func_020b5124(&c);
     func_020cbe2c(&d);
     func_020b45b8(&d, "menubg/menu_capturecompe.dat");
@@ -5784,21 +5784,21 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(s32 *a) : MenuRankingBase(a) {
     func_020b44a0(&d, mUnk_38e8, 0);
     DC_FlushRange(mUnk_38e8, func_020b4554(&d));
     func_020b5148(&c, mUnk_38e8, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_capturecompeDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_38f0, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_38f0, &mUnk_20e8);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_38f0, 5, 0x4000, 0x60, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_38f0, e, 5, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_capturecompeDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_38f0, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_38f0, &mUnk_20e8);
+    InitBg((Unk0202ba08 *) &mUnk_38f0, 5, 0x4000, 0x60, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_38f0, e, 5, 0, 0);
     func_020b45b8(&d, "menubg/menu_capturecompe_b.dat");
     mUnk_38ec = func_020b20e8(func_02085324_inline(&d, 1));
     func_020b44a0(&d, mUnk_38ec, 0);
     DC_FlushRange(mUnk_38ec, func_020b4554(&d));
     func_020b5148(&c, mUnk_38ec, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_captureCompe_bDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_3918, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_3918, &mUnk_30e8);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_3918, 6, 0x1000, 0x80, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_3918, e, 6, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_captureCompe_bDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_3918, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_3918, &mUnk_30e8);
+    InitBg((Unk0202ba08 *) &mUnk_3918, 6, 0x1000, 0x80, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
     func_0208e818(&mUnk_3940, (s32) data_020ea990[7].mUnk_00);
     func_02029f10(&mUnk_3940.mUnk_0e00, 24, -32);
@@ -5936,10 +5936,10 @@ s32 MenuSetUpBase::func_v5() {
 
 void MenuSetUpBase::func_02084e0c() {
     s32 n = *OFFSET_PTR(u8, data_020f18ac, 2) - 1;
-    func_0202b61c((Unk0202ba08 *) OFFSET_PTR(Bg, this, 0x6fe0), mUnk_7058,
-                  ((Unk02084e0cB *) mUnk_7030)->mUnk_04->mUnk_00 + (n << 8), 0x100, 0);
-    func_0202b638((Unk0202ba08 *) ((u32) this + 0x6fe0), mUnk_7058,
-                  ((Unk02084e0cB *) mUnk_7030)->mUnk_08->mUnk_00 + (n << 5), 0x20);
+    QueueBgCharsWrapper((Unk0202ba08 *) OFFSET_PTR(Bg, this, 0x6fe0), mUnk_7058,
+                        ((Unk02084e0cB *) mUnk_7030)->mUnk_04->mUnk_00 + (n << 8), 0x100, 0);
+    QueueBgPaletteWrapper((Unk0202ba08 *) ((u32) this + 0x6fe0), mUnk_7058,
+                          ((Unk02084e0cB *) mUnk_7030)->mUnk_08->mUnk_00 + (n << 5), 0x20);
 }
 
 void MenuSetUpBase::func_02084df8(u8 a) {
@@ -5965,10 +5965,10 @@ void MenuSetUpBase::func_02084af8() {
     n = mUnk_1e04.mUnk_08;
     if (mUnk_7059 == 2) {
         func_020c4a8c(
-            a, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) OFFSET_PTR(Bg, this, 0x7008))) + 0x7e0, n);
+            a, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) OFFSET_PTR(Bg, this, 0x7008))) + 0x7e0, n);
     } else if (mUnk_7059 == 7) {
         func_020c4954(
-            a, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) OFFSET_PTR(Bg, this, 0x7008))) + 0x7e0, n);
+            a, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) OFFSET_PTR(Bg, this, 0x7008))) + 0x7e0, n);
     }
     func_02096610(&mUnk_1e04, 28, 2, OFFSET_PTR(u32, this, 0x44));
     g = func_02084af8_inline2();
@@ -5984,10 +5984,10 @@ void MenuSetUpBase::func_02084af8() {
     n = mUnk_1e04.mUnk_08;
     if (mUnk_7059 == 2) {
         func_020c4a8c(
-            a, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) OFFSET_PTR(Bg, this, 0x7008))) + 0xb60, n);
+            a, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) OFFSET_PTR(Bg, this, 0x7008))) + 0xb60, n);
     } else if (mUnk_7059 == 7) {
         func_020c4954(
-            a, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) OFFSET_PTR(Bg, this, 0x7008))) + 0xb60, n);
+            a, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) OFFSET_PTR(Bg, this, 0x7008))) + 0xb60, n);
     }
 }
 
@@ -6189,10 +6189,10 @@ void MenuSetUp::vfunc_2() {
     DC_FlushRange(mUnk_6fdc, func_020b4554(&d));
     func_020b5148(&c, mUnk_6fdc, func_020b4554(&d));
     mUnk_7034 = (s32) func_020b4fb0(&c, "menu_createDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_7008, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_7008, OFFSET_PTR(void, this, 0x5fd8));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_7008, mUnk_7059, 0x2200, 64, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_7008, (Unk0202ba08B *) mUnk_7034, mUnk_7059, 0, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_7008, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_7008, OFFSET_PTR(void, this, 0x5fd8));
+    InitBg((Unk0202ba08 *) &mUnk_7008, mUnk_7059, 0x2200, 64, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_7008, (BgDesc *) mUnk_7034, mUnk_7059, 0, 0);
     if (func_020834ec_inline(&d) != 0) {
         FS_CloseFile(&d);
     }
@@ -6234,11 +6234,11 @@ void MenuSetUp::func_0208405c() {
     DC_FlushRange(mUnk_6fd8, func_020b4554(&d));
     func_020b5148(&c, mUnk_6fd8, func_020b4554(&d));
     mUnk_7030 = func_020b4fb0(&c, "menu_create2Desc");
-    ((Unk0202ba08B *) mUnk_7030)->mUnk_08->mUnk_04 = 32;
-    func_0202b6f4((Unk0202ba08 *) &mUnk_6fe0, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_6fe0, OFFSET_PTR(void, this, 0x57d8));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_6fe0, mUnk_7058, 0x1000, 32, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_6fe0, (Unk0202ba08B *) mUnk_7030, mUnk_7058, 0, 0);
+    ((BgDesc *) mUnk_7030)->mPalette->mSize = 32;
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_6fe0, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_6fe0, OFFSET_PTR(void, this, 0x57d8));
+    InitBg((Unk0202ba08 *) &mUnk_6fe0, mUnk_7058, 0x1000, 32, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_6fe0, (BgDesc *) mUnk_7030, mUnk_7058, 0, 0);
     func_0201d5c4(&(BgHandle &) *this);
     func_02084e0c();
     func_020845f4();
@@ -6280,21 +6280,21 @@ void MenuSetUpSub::func_02083e1c() {
     DC_FlushRange(mUnk_6fd8, func_020b4554(&d));
     func_020b5148(&c, mUnk_6fd8, func_020b4554(&d));
     mUnk_7030 = func_020b4fb0(&c, "menu_create2Desc");
-    ((Unk0202ba08B *) mUnk_7030)->mUnk_08->mUnk_04 = 32;
-    func_0202b6f4((Unk0202ba08 *) &mUnk_6fe0, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_6fe0, OFFSET_PTR(void, this, 0x57d8));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_6fe0, mUnk_7058, 0x1000, 32, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_6fe0, (Unk0202ba08B *) mUnk_7030, mUnk_7058, 0, 0);
+    ((BgDesc *) mUnk_7030)->mPalette->mSize = 32;
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_6fe0, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_6fe0, OFFSET_PTR(void, this, 0x57d8));
+    InitBg((Unk0202ba08 *) &mUnk_6fe0, mUnk_7058, 0x1000, 32, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_6fe0, (BgDesc *) mUnk_7030, mUnk_7058, 0, 0);
     func_020b45b8(&d, "menubg/menu_create.dat");
     mUnk_6fdc = func_020b20e8(func_020834ec_inline2(&d, 1));
     func_020b44a0(&d, mUnk_6fdc, 0);
     DC_FlushRange(mUnk_6fdc, func_020b4554(&d));
     func_020b5148(&c, mUnk_6fdc, func_020b4554(&d));
     mUnk_7034 = (s32) func_020b4fb0(&c, "menu_createDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_7008, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_7008, OFFSET_PTR(void, this, 0x5fd8));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_7008, mUnk_7059, 0x2200, 64, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_7008, (Unk0202ba08B *) mUnk_7034, mUnk_7059, 0, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_7008, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_7008, OFFSET_PTR(void, this, 0x5fd8));
+    InitBg((Unk0202ba08 *) &mUnk_7008, mUnk_7059, 0x2200, 64, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_7008, (BgDesc *) mUnk_7034, mUnk_7059, 0, 0);
     func_02084e0c();
     func_020845f4();
     if (func_020834ec_inline(&d) != 0) {
@@ -6774,7 +6774,7 @@ s32 MenuPokemon::func_v26() {
 void MenuPokemon::func_v27() {
     Unk020b4f84 u;
     FSFile f;
-    Unk0202ba08B *b;
+    BgDesc *b;
     func_020b5124(&u);
     func_020cbe2c(&f);
     func_020b45b8(&f, "menubg/menu_mes3x.dat");
@@ -6782,32 +6782,32 @@ void MenuPokemon::func_v27() {
     func_020b44a0(&f, mUnk_502c, 0);
     DC_FlushRange(mUnk_502c, func_020b4554(&f));
     func_020b5148(&u, mUnk_502c, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&u, "menu_mes3xDesc");
-    func_0202b6f4((Unk0202b6cc *) &mUnk_5060, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_5060, OFFSET_PTR(void, this, 0x3028));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_5060, 4, 0x4000, 32, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_5060, b, 4, 0, 0);
+    b = (BgDesc *) func_020b4fb0(&u, "menu_mes3xDesc");
+    SetBgScreenEntryCount((Unk0202b6cc *) &mUnk_5060, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_5060, OFFSET_PTR(void, this, 0x3028));
+    InitBg((Unk0202ba08 *) &mUnk_5060, 4, 0x4000, 32, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_5060, b, 4, 0, 0);
     func_020b45b8(&f, "menubg/poke_menu.dat");
     mUnk_5030 = func_020b20e8(func_02081f78_inline2(&f, 1));
     func_020b44a0(&f, mUnk_5030, 0);
     DC_FlushRange(mUnk_5030, func_020b4554(&f));
     func_020b5148(&u, mUnk_5030, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&u, "poke_menuDesc");
-    b->mUnk_04->mUnk_04 = 0xfa0;
-    func_0202b6f4((Unk0202b6cc *) &mUnk_5088, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_5088, OFFSET_PTR(void, this, 0x3828));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_5088, 5, 0x3c00, 64, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_5088, b, 5, 0, 0);
+    b = (BgDesc *) func_020b4fb0(&u, "poke_menuDesc");
+    b->mChars->mSize = 0xfa0;
+    SetBgScreenEntryCount((Unk0202b6cc *) &mUnk_5088, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_5088, OFFSET_PTR(void, this, 0x3828));
+    InitBg((Unk0202ba08 *) &mUnk_5088, 5, 0x3c00, 64, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_5088, b, 5, 0, 0);
     func_020b45b8(&f, "menubg/menu_back.dat");
     mUnk_5034 = func_020b20e8(func_02081f78_inline2(&f, 1));
     func_020b44a0(&f, mUnk_5034, 0);
     DC_FlushRange(mUnk_5034, func_020b4554(&f));
     func_020b5148(&u, mUnk_5034, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&u, "menu_backDesc");
-    func_0202b6f4((Unk0202b6cc *) &mUnk_50b0, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_50b0, OFFSET_PTR(void, this, 0x4828));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_50b0, 6, 0x400, 128, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_50b0, b, 6, 0, 0);
+    b = (BgDesc *) func_020b4fb0(&u, "menu_backDesc");
+    SetBgScreenEntryCount((Unk0202b6cc *) &mUnk_50b0, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_50b0, OFFSET_PTR(void, this, 0x4828));
+    InitBg((Unk0202ba08 *) &mUnk_50b0, 6, 0x400, 128, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_50b0, b, 6, 0, 0);
     if (func_02081f78_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -6862,7 +6862,7 @@ void MenuPokemon::func_v28() {
         mUnk_2804.mUnk_0b = 75;
         t = func_02097f74(data_020f474c, 22, 0xd40070);
         func_020965c8(&mUnk_2804, t);
-    } else if (mUnk_60dc != 0 && data_020f398c->mUnk_00[mUnk_60dc].mUnk_00->mUnk_2c->mUnk_08 == 0) {
+    } else if (mUnk_60dc != 0 && data_020f398c->mUnk_00[mUnk_60dc].mUnk_00->mUnk_2c->mWazaKind == 0) {
         mUnk_2804.mUnk_0b = 75;
         t = func_02097f74(data_020f474c, 22, 0xd40056);
         func_020965c8(&mUnk_2804, t);
@@ -6949,7 +6949,7 @@ void MenuPokemon::func_v29() {
     func_020965c8(&mUnk_2804, b);
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     r = mUnk_2804.mUnk_08;
-    q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 32;
+    q = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5060)) + 32;
     func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mUnk_04, q, r);
     p = (u32 *) ((u32) this + 0x12c4);
     func_02096610(&mUnk_2804, 28, 5, p + 0xf0);
@@ -6971,7 +6971,7 @@ void MenuPokemon::func_v29() {
     func_020965c8(&mUnk_2804, t);
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     r = mUnk_2804.mUnk_08;
-    q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 0x3e0;
+    q = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5060)) + 0x3e0;
     func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mUnk_04, q, r);
     func_020b20b0(b);
 }
@@ -7028,12 +7028,12 @@ void MenuPokemon::func_v31() {
     }
     r = -1;
     if (mUnk_60dc != 0) {
-        r = func_0208cc4c(this, data_020f398c->mUnk_00[mUnk_60dc].mUnk_00->mUnk_2c->mUnk_08);
+        r = func_0208cc4c(this, data_020f398c->mUnk_00[mUnk_60dc].mUnk_00->mUnk_2c->mWazaKind);
     }
     if (r != -1 && mUnk_0014.mUnk_20 == 0 &&
         func_02019218((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0),
                       mUnk_60d8) == 1) {
-        n = func_0202c408(data_020f398c, mUnk_60dc);
+        n = GetWazaIconCount(data_020f398c, mUnk_60dc);
         k = 0;
         for (j = 0; j < 3; j++) {
             if (j < n) {
@@ -7444,31 +7444,31 @@ void MenuPokemonTap::func_v27() {
     DC_FlushRange(mUnk_502c, func_020b4554(&f));
     func_020b5148(&u, mUnk_502c, func_020b4554(&f));
     q = func_020b4fb0(&u, "menu_mes3xDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_5060, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_5060, OFFSET_PTR(void, this, 0x3028));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_5060, 4, 0x4000, 0x20, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_5060, (Unk0202ba08B *) q, 4, 0, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_5060, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_5060, OFFSET_PTR(void, this, 0x3028));
+    InitBg((Unk0202ba08 *) &mUnk_5060, 4, 0x4000, 0x20, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_5060, (BgDesc *) q, 4, 0, 0);
     func_020b45b8(&f, "menubg/poke_menu.dat");
     mUnk_5030 = func_020b20e8((((func_020b4554(&f) >> 2) + 1) << 2) * m);
     func_020b44a0(&f, mUnk_5030, 0);
     DC_FlushRange(mUnk_5030, func_020b4554(&f));
     func_020b5148(&u, mUnk_5030, func_020b4554(&f));
     q = func_020b4fb0(&u, "poke_menuDesc");
-    ((Unk0202ba08B *) q)->mUnk_04->mUnk_04 = 0xfa0;
-    func_0202b6f4((Unk0202ba08 *) &mUnk_5088, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_5088, OFFSET_PTR(void, this, 0x3828));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_5088, 5, 0x3c00, 0x40, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_5088, (Unk0202ba08B *) q, 5, 0, 0);
+    ((BgDesc *) q)->mChars->mSize = 0xfa0;
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_5088, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_5088, OFFSET_PTR(void, this, 0x3828));
+    InitBg((Unk0202ba08 *) &mUnk_5088, 5, 0x3c00, 0x40, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_5088, (BgDesc *) q, 5, 0, 0);
     func_020b45b8(&f, "menubg/menu_back.dat");
     mUnk_5034 = func_020b20e8((((func_020b4554(&f) >> 2) + 1) << 2) * m);
     func_020b44a0(&f, mUnk_5034, 0);
     DC_FlushRange(mUnk_5034, func_020b4554(&f));
     func_020b5148(&u, mUnk_5034, func_020b4554(&f));
     q = func_020b4fb0(&u, "menu_backDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_50b0, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_50b0, OFFSET_PTR(void, this, 0x4828));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_50b0, 6, 0x400, 0x80, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_50b0, (Unk0202ba08B *) q, 6, 0, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_50b0, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_50b0, OFFSET_PTR(void, this, 0x4828));
+    InitBg((Unk0202ba08 *) &mUnk_50b0, 6, 0x400, 0x80, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_50b0, (BgDesc *) q, 6, 0, 0);
     if (func_02080a50_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -7524,7 +7524,7 @@ void MenuPokemonTap::func_v28() {
         func_020965c8(&mUnk_2804, func_02097f74(data_020f474c, 22, 0xd40070));
     } else {
         k = (Unk02081964B) mUnk_5fe0;
-        if (data_020f398c->mUnk_00[k].mUnk_00->mUnk_2c->mUnk_08 == 0) {
+        if (data_020f398c->mUnk_00[k].mUnk_00->mUnk_2c->mWazaKind == 0) {
             mUnk_2804.mUnk_0b = 75;
             func_020965c8(&mUnk_2804, func_02097f74(data_020f474c, 22, 0xd40056));
         }
@@ -7577,7 +7577,7 @@ void MenuPokemonTap::func_v29() {
     func_020965c8(&mUnk_2804, b);
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     r = mUnk_2804.mUnk_08;
-    q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 32;
+    q = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5060)) + 32;
     func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mUnk_04, q, r);
     p = &mUnk_11d0 + 0x3d;
     func_02096610(&mUnk_2804, 28, 5, p + 0xf0);
@@ -7599,7 +7599,7 @@ void MenuPokemonTap::func_v29() {
     func_020965c8(&mUnk_2804, t);
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     r = mUnk_2804.mUnk_08;
-    q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 0x3e0;
+    q = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5060)) + 0x3e0;
     func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mUnk_04, q, r);
     func_020b20b0(b);
 }
@@ -7640,11 +7640,11 @@ void MenuPokemonTap::func_v31() {
         }
     }
     Unk02081964A h = (Unk02081964A) mUnk_5fe0;
-    e = func_0208cc4c(this, data_020f398c->mUnk_00[h].mUnk_00->mUnk_2c->mUnk_08);
+    e = func_0208cc4c(this, data_020f398c->mUnk_00[h].mUnk_00->mUnk_2c->mWazaKind);
     if (e != -1 && mUnk_0014.mUnk_20 == 0 &&
         func_02019218((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0),
                       mUnk_5fdc) == 1) {
-        n = func_0202c408(data_020f398c, mUnk_5fe0);
+        n = GetWazaIconCount(data_020f398c, mUnk_5fe0);
         for (i = 0; i < 3; i++) {
             if (i < n) {
                 func_02029f10(mUnk_5fcc[i], i * 16 + 194, 88);
@@ -7867,31 +7867,31 @@ void MenuPokemonNewEntry::func_v27() {
     DC_FlushRange(mUnk_502c, func_020b4554(&f));
     func_020b5148(&u, mUnk_502c, func_020b4554(&f));
     q = func_020b4fb0(&u, "menu_mes3xDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_5060, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_5060, OFFSET_PTR(void, this, 0x3028));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_5060, 4, 0x4000, 0x20, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_5060, (Unk0202ba08B *) q, 4, 0, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_5060, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_5060, OFFSET_PTR(void, this, 0x3028));
+    InitBg((Unk0202ba08 *) &mUnk_5060, 4, 0x4000, 0x20, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_5060, (BgDesc *) q, 4, 0, 0);
     func_020b45b8(&f, "menubg/poke_menu.dat");
     mUnk_5030 = func_020b20e8((((func_020b4554(&f) >> 2) + 1) << 2) * m);
     func_020b44a0(&f, mUnk_5030, 0);
     DC_FlushRange(mUnk_5030, func_020b4554(&f));
     func_020b5148(&u, mUnk_5030, func_020b4554(&f));
     q = func_020b4fb0(&u, "poke_menuDesc");
-    ((Unk0202ba08B *) q)->mUnk_04->mUnk_04 = 0xfa0;
-    func_0202b6f4((Unk0202ba08 *) &mUnk_5088, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_5088, OFFSET_PTR(void, this, 0x3828));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_5088, 5, 0x3c00, 0x40, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_5088, (Unk0202ba08B *) q, 5, 0, 0);
+    ((BgDesc *) q)->mChars->mSize = 0xfa0;
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_5088, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_5088, OFFSET_PTR(void, this, 0x3828));
+    InitBg((Unk0202ba08 *) &mUnk_5088, 5, 0x3c00, 0x40, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_5088, (BgDesc *) q, 5, 0, 0);
     func_020b45b8(&f, "menubg/menu_back.dat");
     mUnk_5034 = func_020b20e8((((func_020b4554(&f) >> 2) + 1) << 2) * m);
     func_020b44a0(&f, mUnk_5034, 0);
     DC_FlushRange(mUnk_5034, func_020b4554(&f));
     func_020b5148(&u, mUnk_5034, func_020b4554(&f));
     q = func_020b4fb0(&u, "menu_backDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_50b0, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_50b0, OFFSET_PTR(void, this, 0x4828));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_50b0, 6, 0x400, 0x80, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_50b0, (Unk0202ba08B *) q, 6, 0, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_50b0, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_50b0, OFFSET_PTR(void, this, 0x4828));
+    InitBg((Unk0202ba08 *) &mUnk_50b0, 6, 0x400, 0x80, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_50b0, (BgDesc *) q, 6, 0, 0);
     if (func_0207f60c_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -7928,7 +7928,7 @@ void MenuPokemonNewEntry::func_v28() {
     func_02096524(&mUnk_2804);
     func_020965c8(&mUnk_2804, func_02097f74(data_020f474c, 22, 0xd40075));
     Unk0207f60cA m = (Unk0207f60cA) *OFFSET_PTR(s32, this, 0x24);
-    if (data_020f398c->mUnk_00[m].mUnk_00->mUnk_2c->mUnk_08 == 0) {
+    if (data_020f398c->mUnk_00[m].mUnk_00->mUnk_2c->mWazaKind == 0) {
         mUnk_2804.mUnk_0b = 75;
         func_020965c8(&mUnk_2804, func_02097f74(data_020f474c, 22, 0xd40056));
     }
@@ -7968,7 +7968,7 @@ void MenuPokemonNewEntry::func_v29() {
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     w = mUnk_2804.mUnk_04;
     v = mUnk_2804.mUnk_08;
-    q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 0x20;
+    q = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5060)) + 0x20;
     func_020b6674(data_020f5008, 111, (s32) w, q, v);
     p = &mUnk_11d0 + 0x3d;
     func_02096610(&mUnk_2804, 28, 5, p + 0xf0);
@@ -7982,7 +7982,7 @@ void MenuPokemonNewEntry::func_v29() {
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     w = mUnk_2804.mUnk_04;
     v = mUnk_2804.mUnk_08;
-    q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 0x3e0;
+    q = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5060)) + 0x3e0;
     func_020b6674(data_020f5008, 111, (s32) w, q, v);
     func_020b20b0(r);
 }
@@ -8034,10 +8034,10 @@ void MenuPokemonNewEntry::func_v31() {
         }
     }
     Unk020806b0A k = (Unk020806b0A) *OFFSET_PTR(s32, this, 0x24);
-    e = func_0208cc4c(this, data_020f398c->mUnk_00[(s32) k].mUnk_00->mUnk_2c->mUnk_08);
+    e = func_0208cc4c(this, data_020f398c->mUnk_00[(s32) k].mUnk_00->mUnk_2c->mWazaKind);
     i = 0;
     if (e != -1) {
-        n = func_0202c408(data_020f398c, *OFFSET_PTR(s32, this, 0x24));
+        n = GetWazaIconCount(data_020f398c, *OFFSET_PTR(s32, this, 0x24));
         for (i = 0; i < 3; i++) {
             if (i < n) {
                 func_02029f10(mUnk_5fc4[i], i * 16 + 194, 88);
@@ -8123,30 +8123,30 @@ void MenuYakumono::func_v27() {
     DC_FlushRange(mUnk_502c, func_020b4554(&f));
     func_020b5148(&u, mUnk_502c, func_020b4554(&f));
     q = func_020b4fb0(&u, "menu_mes3xDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_5060, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_5060, OFFSET_PTR(void, this, 0x3028));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_5060, 4, 0x4000, 0x20, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_5060, (Unk0202ba08B *) q, 4, 0, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_5060, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_5060, OFFSET_PTR(void, this, 0x3028));
+    InitBg((Unk0202ba08 *) &mUnk_5060, 4, 0x4000, 0x20, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_5060, (BgDesc *) q, 4, 0, 0);
     func_020b45b8(&f, "menubg/menu_yaku.dat");
     mUnk_5030 = func_020b20e8((((func_020b4554(&f) >> 2) + 1) << 2) * m);
     func_020b44a0(&f, mUnk_5030, 0);
     DC_FlushRange(mUnk_5030, func_020b4554(&f));
     func_020b5148(&u, mUnk_5030, func_020b4554(&f));
     q = func_020b4fb0(&u, "menu_yakuDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_5088, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_5088, OFFSET_PTR(void, this, 0x3828));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_5088, 5, 0x3c00, 0x40, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_5088, (Unk0202ba08B *) q, 5, 0, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_5088, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_5088, OFFSET_PTR(void, this, 0x3828));
+    InitBg((Unk0202ba08 *) &mUnk_5088, 5, 0x3c00, 0x40, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_5088, (BgDesc *) q, 5, 0, 0);
     func_020b45b8(&f, "menubg/menu_back.dat");
     mUnk_5034 = func_020b20e8((((func_020b4554(&f) >> 2) + 1) << 2) * m);
     func_020b44a0(&f, mUnk_5034, 0);
     DC_FlushRange(mUnk_5034, func_020b4554(&f));
     func_020b5148(&u, mUnk_5034, func_020b4554(&f));
     q = func_020b4fb0(&u, "menu_backDesc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_50b0, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_50b0, OFFSET_PTR(void, this, 0x4828));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_50b0, 6, 0x400, 0x80, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_50b0, (Unk0202ba08B *) q, 6, 0, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_50b0, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_50b0, OFFSET_PTR(void, this, 0x4828));
+    InitBg((Unk0202ba08 *) &mUnk_50b0, 6, 0x400, 0x80, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_50b0, (BgDesc *) q, 6, 0, 0);
     if (func_0207f60c_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -8167,7 +8167,7 @@ void MenuYakumono::func_v28() {
     func_02096594(&mUnk_2804, func_02097f74(data_020f474c, 22, 0xd40005));
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     Unk0207fbd0A t = (Unk0207fbd0A) mUnk_2804.mUnk_08;
-    u32 w = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5088)) + 0x1560;
+    u32 w = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5088)) + 0x1560;
     func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mUnk_04, w, (u16) t);
     func_02096610(&mUnk_2804, 13, 2, (u32 *) &mUnk_0044 + 0x1c0);
     g = func_0207f60c_inline2();
@@ -8181,7 +8181,7 @@ void MenuYakumono::func_v28() {
     func_02096594(&mUnk_2804, func_02097f74(data_020f474c, 1, data_020f4734->mUnk_04[(s32) k].mUnk_04));
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     Unk0207fbd0B t2 = (Unk0207fbd0B) mUnk_2804.mUnk_08;
-    u32 w2 = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5088)) + 0x1c60;
+    u32 w2 = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5088)) + 0x1c60;
     func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mUnk_04, w2, (u16) t2);
 }
 
@@ -8259,7 +8259,8 @@ void MenuYakumono::func_v29() {
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     w = mUnk_2804.mUnk_04;
     v = mUnk_2804.mUnk_08;
-    func_0207e270_inline4((s32) w, v, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 0x20);
+    func_0207e270_inline4((s32) w, v,
+                          func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5060)) + 0x20);
     x = (u32 *) ((u32) this + 0x12c4);
     func_02096610(&mUnk_2804, 28, 5, x + 0xf0);
     g = func_0207e270_inline3();
@@ -8275,7 +8276,8 @@ void MenuYakumono::func_v29() {
     DC_FlushRange(mUnk_2804.mUnk_04, mUnk_2804.mUnk_08);
     w = mUnk_2804.mUnk_04;
     v = mUnk_2804.mUnk_08;
-    func_0207e270_inline4((s32) w, v, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_5060)) + 0x3e0);
+    func_0207e270_inline4((s32) w, v,
+                          func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_5060)) + 0x3e0);
 }
 
 void MenuYakumono::func_v30() {
@@ -8441,10 +8443,10 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     DC_FlushRange(mUnk_6fc0, func_020b4554(&f));
     func_020b5148(&u, mUnk_6fc0, func_020b4554(&f));
     q = func_020b4fb0(&u, "menu_mes3xDesc");
-    func_0202b6f4(OFFSET_PTR(Unk0202ba08, this, 0x703c), 0x400);
-    func_0202b688(OFFSET_PTR(Unk0202ba08, this, 0x703c), OFFSET_PTR(void, this, 0x57b4));
-    func_0202b5c8(OFFSET_PTR(Unk0202ba08, this, 0x703c), 4, 0x4000, 32, 0x400);
-    func_0202b708(OFFSET_PTR(Unk0202ba08, this, 0x703c), (Unk0202ba08B *) q, 4, 0, 0);
+    SetBgScreenEntryCount(OFFSET_PTR(Unk0202ba08, this, 0x703c), 0x400);
+    SetBgScreenMap(OFFSET_PTR(Unk0202ba08, this, 0x703c), OFFSET_PTR(void, this, 0x57b4));
+    InitBg(OFFSET_PTR(Unk0202ba08, this, 0x703c), 4, 0x4000, 32, 0x400);
+    SetupBg(OFFSET_PTR(Unk0202ba08, this, 0x703c), (BgDesc *) q, 4, 0, 0);
     mUnk_6fbc = 0;
     func_02079dd8();
     func_020b45b8(&f, "menu/icon_zukanwaza.dat");
@@ -8658,10 +8660,10 @@ void MenuFile::vfunc_2() {
     DC_FlushRange(mUnk_6fb8, func_020b4554(&f));
     func_020b5148(&u, mUnk_6fb8, func_020b4554(&f));
     q = func_020b4fb0(&u, "menu_zukan3Desc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_6fec, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_6fec, OFFSET_PTR(void, this, 0x47b4));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_6fec, 2, 0x2c00, 32, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_6fec, (Unk0202ba08B *) q, 2, 0, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_6fec, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_6fec, OFFSET_PTR(void, this, 0x47b4));
+    InitBg((Unk0202ba08 *) &mUnk_6fec, 2, 0x2c00, 32, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_6fec, (BgDesc *) q, 2, 0, 0);
     func_020b6714(data_020f5008, 87, 3);
     if (func_0207e270_inline2(&f) != 0) {
         FS_CloseFile(&f);
@@ -8758,7 +8760,7 @@ static inline u32 func_0207dae0_inline2(FSFile *f, s32 n) {
 void MenuFile::func_0207dae0() {
     Unk020b4f84 u;
     FSFile f;
-    Unk0202ba08B *b;
+    BgDesc *b;
     s32 t;
     s32 i;
     ZukanIcon *q;
@@ -8772,11 +8774,11 @@ void MenuFile::func_0207dae0() {
     func_020b44a0(&f, mUnk_6fb4, 0);
     DC_FlushRange(mUnk_6fb4, func_020b4554(&f));
     func_020b5148(&u, mUnk_6fb4, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&u, "menu_zukan2Desc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_6fc4, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_6fc4, &mUnk_3fb4);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_6fc4, 1, 0x2c00, 0x20, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_6fc4, b, 1, 0, 0);
+    b = (BgDesc *) func_020b4fb0(&u, "menu_zukan2Desc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_6fc4, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_6fc4, &mUnk_3fb4);
+    InitBg((Unk0202ba08 *) &mUnk_6fc4, 1, 0x2c00, 0x20, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_6fc4, b, 1, 0, 0);
     func_020b6714(data_020f5008, 86, 1);
     func_0201d5c4(&(BgHandle &) *this);
     func_020b45b8(&f, "menu/icon_zukanmoji.dat");
@@ -10343,7 +10345,7 @@ void MenuFile::func_0207b038() {
     func_020965c8(&mUnk_3f90, r);
     DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
     h = mUnk_3f90.mUnk_08;
-    q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_6fc4)) + 0x260;
+    q = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_6fc4)) + 0x260;
     func_020b6674(data_020f5008, 63, (s32) mUnk_3f90.mUnk_04, q, h);
     if ((u32) mUnk_8188 <= 1) {
         p = func_02097f74(data_020f474c, 22, 0xd4007b);
@@ -10363,7 +10365,7 @@ void MenuFile::func_0207b038() {
     func_02096594(&mUnk_3f90, p);
     DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
     h = mUnk_3f90.mUnk_08;
-    q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_6fc4)) + 0x560;
+    q = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_6fc4)) + 0x560;
     func_020b6674(data_020f5008, 63, (s32) mUnk_3f90.mUnk_04, q, h);
 
     func_020b20b0(r);
@@ -10495,7 +10497,7 @@ void MenuFile::func_0207acdc() {
         func_020965c8(&mUnk_3f90, o);
         DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
         v = mUnk_3f90.mUnk_08;
-        q = func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_6fec)) + (a << 5);
+        q = func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_6fec)) + (a << 5);
         func_020b6674(data_020f5008, 64, (s32) mUnk_3f90.mUnk_04, q, v);
         a += 38;
         b += 38;
@@ -10935,7 +10937,7 @@ void MenuFile::func_0207a418() {
         while (k < 213) {
             k = k + 1;
             Unk0207e554C v = mUnk_7150.mUnk_04[k];
-            if (v.mUnk_00 != 0 && t == data_020f398c->mUnk_00[v.mUnk_00].mUnk_00->mUnk_2c->mUnk_08 &&
+            if (v.mUnk_00 != 0 && t == data_020f398c->mUnk_00[v.mUnk_00].mUnk_00->mUnk_2c->mWazaKind &&
                 func_02079fbc(k) != 0) {
                 mUnk_7fca[j] = k;
                 mUnk_81a2 = mUnk_81a2 + 1;
@@ -11192,7 +11194,7 @@ void MenuFile::func_02079dd8() {
     u32 n;
     u32 m;
     u8 *p;
-    Unk0202ba08C *c;
+    BgData *c;
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (mUnk_6fbc == 0) {
@@ -11204,9 +11206,9 @@ void MenuFile::func_02079dd8() {
             n = func_020b4554(&f);
         }
         mUnk_6fbc = func_020b20e8(((n >> 2) + 1) << 2);
-        func_0202b6f4((Unk0202ba08 *) &mUnk_7014, 0x800);
-        func_0202b688((Unk0202ba08 *) &mUnk_7014, mUnk_5fb4);
-        func_0202b5c8((Unk0202ba08 *) &mUnk_7014, 5, 0x2800, 0x60, 0x800);
+        SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_7014, 0x800);
+        SetBgScreenMap((Unk0202ba08 *) &mUnk_7014, mUnk_5fb4);
+        InitBg((Unk0202ba08 *) &mUnk_7014, 5, 0x2800, 0x60, 0x800);
     }
     if (mUnk_7150.mUnk_14 != 0) {
         func_020b45b8(&f, "menubg/poke_menu.dat");
@@ -11217,11 +11219,11 @@ void MenuFile::func_02079dd8() {
     DC_FlushRange(mUnk_6fbc, func_020b4554(&f));
     func_020b5148(&u, mUnk_6fbc, func_020b4554(&f));
     p = func_020b4f84(&u, 0);
-    c = ((Unk0202ba08B *) p)->mUnk_04;
+    c = ((BgDesc *) p)->mChars;
     if (mUnk_7150.mUnk_14 == 0) {
-        c->mUnk_04 = 0x1060;
+        c->mSize = 0x1060;
     }
-    func_0202b708((Unk0202ba08 *) &mUnk_7014, (Unk0202ba08B *) p, 5, 0, 0);
+    SetupBg((Unk0202ba08 *) &mUnk_7014, (BgDesc *) p, 5, 0, 0);
     if (func_02079dd8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -11414,7 +11416,7 @@ void MenuFile::func_0207932c(s32 a) {
             mUnk_3f90.mUnk_0b = 75;
             p = func_02097f74(data_020f474c, 22, 0xd40070);
             func_020965c8(&mUnk_3f90, p);
-        } else if (data_020f398c->mUnk_00[v.mUnk_00].mUnk_00->mUnk_2c->mUnk_08 == 0) {
+        } else if (data_020f398c->mUnk_00[v.mUnk_00].mUnk_00->mUnk_2c->mWazaKind == 0) {
             mUnk_3f90.mUnk_0b = 75;
             p = func_02097f74(data_020f474c, 22, 0xd40056);
             func_020965c8(&mUnk_3f90, p);
@@ -11461,7 +11463,7 @@ void MenuFile::func_0207932c(s32 a) {
     func_020965c8(&mUnk_3f90, r);
     DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
     w = mUnk_3f90.mUnk_04;
-    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_703c)) + 0x20,
+    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_703c)) + 0x20,
                   mUnk_3f90.mUnk_08);
     func_02096610(&mUnk_3f90, 28, 5, &mUnk_0050);
     if (func_02079fbc(a) == 0) {
@@ -11477,7 +11479,7 @@ void MenuFile::func_0207932c(s32 a) {
     func_020965c8(&mUnk_3f90, p);
     DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
     w = mUnk_3f90.mUnk_04;
-    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_703c)) + 0x3e0,
+    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_703c)) + 0x3e0,
                   mUnk_3f90.mUnk_08);
     func_020b20b0(r);
 }
@@ -11582,7 +11584,7 @@ void MenuFile::func_02078df0(u16 a) {
     func_020965c8(&mUnk_3f90, r);
     DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
     w = mUnk_3f90.mUnk_04;
-    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_703c)) + 0x20,
+    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_703c)) + 0x20,
                   mUnk_3f90.mUnk_08);
     func_02096610(&mUnk_3f90, 28, 5, &mUnk_0050);
     func_020965f8(&mUnk_3f90, 2, 3);
@@ -11594,7 +11596,7 @@ void MenuFile::func_02078df0(u16 a) {
     func_020965c8(&mUnk_3f90, t);
     DC_FlushRange(mUnk_3f90.mUnk_04, mUnk_3f90.mUnk_08);
     w = mUnk_3f90.mUnk_04;
-    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &mUnk_703c)) + 0x3e0,
+    func_020c4bc4(w, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_703c)) + 0x3e0,
                   mUnk_3f90.mUnk_08);
     func_020b20b0(r);
 }
@@ -11715,8 +11717,8 @@ void MenuFile::func_020789b4() {
             func_02029f5c(mUnk_7144[i], 1);
         }
         if (mUnk_81a5 == 0 && b != 0) {
-            c = func_0208cc4c(this, data_020f398c->mUnk_00[b].mUnk_00->mUnk_2c->mUnk_08);
-            d = func_0202c408(data_020f398c, b);
+            c = func_0208cc4c(this, data_020f398c->mUnk_00[b].mUnk_00->mUnk_2c->mWazaKind);
+            d = GetWazaIconCount(data_020f398c, b);
             if (c != -1) {
                 if (func_02079fbc(a) == 1) {
                     e = 0;
@@ -12200,7 +12202,7 @@ MenuCapture::MenuCapture(s32 *a)
       mUnk_3dc4(0), mUnk_3dc5(0) {
     Unk020b4f84 c;
     FSFile d;
-    Unk0202ba08B *e;
+    BgDesc *e;
     mUnk_3c34.func_020784ec();
     mUnk_3c5c.func_020782a0();
     mUnk_3c94.func_02077f80();
@@ -12216,31 +12218,31 @@ MenuCapture::MenuCapture(s32 *a)
     func_020b44a0(&d, mUnk_3b6c, 0);
     DC_FlushRange(mUnk_3b6c, func_020b4554(&d));
     func_020b5148(&c, mUnk_3b6c, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_capture1Desc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_3ba0, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_3ba0, &mUnk_1b68);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_3ba0, 4, 0x4000, 32, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_3ba0, e, 4, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_capture1Desc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_3ba0, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_3ba0, &mUnk_1b68);
+    InitBg((Unk0202ba08 *) &mUnk_3ba0, 4, 0x4000, 32, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_3ba0, e, 4, 0, 0);
     func_020b45b8(&d, "menubg/menu_capture3.dat");
     mUnk_3b70 = func_020b20e8(func_02077398_inline(&d, 1));
     func_020b44a0(&d, mUnk_3b70, 0);
     DC_FlushRange(mUnk_3b70, func_020b4554(&d));
     func_020b5148(&c, mUnk_3b70, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_capture3Desc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_3bc8, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_3bc8, &mUnk_2368);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_3bc8, 5, 0x2400, 0x60, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_3bc8, e, 5, 0, 0);
+    e = (BgDesc *) func_020b4fb0(&c, "menu_capture3Desc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_3bc8, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_3bc8, &mUnk_2368);
+    InitBg((Unk0202ba08 *) &mUnk_3bc8, 5, 0x2400, 0x60, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_3bc8, e, 5, 0, 0);
     func_020b45b8(&d, "menubg/menu_capture2.dat");
     mUnk_3b74 = func_020b20e8(func_02077398_inline(&d, 1));
     func_020b44a0(&d, mUnk_3b74, 0);
     DC_FlushRange(mUnk_3b74, func_020b4554(&d));
     func_020b5148(&c, mUnk_3b74, func_020b4554(&d));
-    mUnk_3c24 = (Unk0202ba08B *) func_020b4fb0(&c, "menu_capture2Desc");
-    func_0202b6f4((Unk0202ba08 *) &mUnk_3bf0, 0x400);
-    func_0202b688((Unk0202ba08 *) &mUnk_3bf0, &mUnk_3368);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_3bf0, 6, 0x1c00, 0x40, 0x400);
-    func_0202b708((Unk0202ba08 *) &mUnk_3bf0, mUnk_3c24, 6, 0, 0);
+    mUnk_3c24 = (BgDesc *) func_020b4fb0(&c, "menu_capture2Desc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_3bf0, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_3bf0, &mUnk_3368);
+    InitBg((Unk0202ba08 *) &mUnk_3bf0, 6, 0x1c00, 0x40, 0x400);
+    SetupBg((Unk0202ba08 *) &mUnk_3bf0, mUnk_3c24, 6, 0, 0);
     func_020b45b8(&d, data_020e8580[0]);
     mUnk_3c20 = func_020b20e8(func_02077398_inline(&d, 1));
     if (a[5] != 0) {
@@ -12303,7 +12305,7 @@ s32 MenuCapture::func_v2() {
         if (t->mUnk_3cc7 >= 16) {
             t->mUnk_3cc7 = 0;
         }
-        func_0202b638((Unk0202ba08 *) &t->mUnk_3bc8, 5, *t->mUnk_3c2c + (t->mUnk_3cc7 << 5), 32);
+        QueueBgPaletteWrapper((Unk0202ba08 *) &t->mUnk_3bc8, 5, *t->mUnk_3c2c + (t->mUnk_3cc7 << 5), 32);
     }
     func_02076424(this);
     switch (t->mUnk_3dc4) {
@@ -12781,7 +12783,7 @@ void func_02076984(void *a) {
     func_020965c8(&t->mUnk_1344, data_020e8548);
     DC_FlushRange(t->mUnk_1344.mUnk_04, t->mUnk_1344.mUnk_08);
     e = (u8 *) t->mUnk_1344.mUnk_04;
-    func_0202b680((Unk0202b680 *) &t->mUnk_3ba0);
+    GetBgCharsBlock((Unk0202b680 *) &t->mUnk_3ba0);
     func_020c4bc4(e, func_0201cf50() + 0x200, t->mUnk_1344.mUnk_08);
 }
 
@@ -12884,12 +12886,12 @@ void func_02076508(void *a, s32 b) {
         DC_FlushRange(t->mUnk_3c20, func_020b4554(&d));
         func_020b5148(&c, t->mUnk_3c20, func_020b4554(&d));
         t->mUnk_3c30 = (u8 **) func_020b4f84(&c, 0);
-        func_0202b638((Unk0202ba08 *) &t->mUnk_3bf0, 6, *t->mUnk_3c30 + (data_020e93a4[b].mUnk_01 << 5), 64);
+        QueueBgPaletteWrapper((Unk0202ba08 *) &t->mUnk_3bf0, 6, *t->mUnk_3c30 + (data_020e93a4[b].mUnk_01 << 5), 64);
         if (func_02075fcc_inline(&d)) {
             FS_CloseFile(&d);
         }
     } else {
-        func_0202b638((Unk0202ba08 *) &t->mUnk_3bf0, 6, t->mUnk_3c24->mUnk_08->mUnk_00, 64);
+        QueueBgPaletteWrapper((Unk0202ba08 *) &t->mUnk_3bf0, 6, t->mUnk_3c24->mPalette->mData, 64);
     }
 }
 
@@ -13211,7 +13213,7 @@ void MenuContest::func_v25(s32 a) {
 void func_02075bf4(MenuContest *a) {
     Unk020b4f84 u;
     FSFile f;
-    Unk0202ba08B *b;
+    BgDesc *b;
     func_020b5124(&u);
     func_020cbe2c(&f);
     func_020b45b8(&f, "menubg/capture_taikai_BG.dat");
@@ -13219,11 +13221,11 @@ void func_02075bf4(MenuContest *a) {
     func_020b44a0(&f, a->mUnk_1328, 0);
     DC_FlushRange(a->mUnk_1328, func_020b4554(&f));
     func_020b5148(&u, a->mUnk_1328, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&u, "capture_taikai_BGDesc");
-    func_0202b6f4((Unk0202b6cc *) &a->mUnk_132c, 0x400);
-    func_0202b688((Unk0202ba08 *) &a->mUnk_132c, &a->mUnk_b28);
-    func_0202b5c8((Unk0202ba08 *) &a->mUnk_132c, 6, 0x4000, 0x80, 0x400);
-    func_0202b708((Unk0202ba08 *) &a->mUnk_132c, b, 6, 0, 0);
+    b = (BgDesc *) func_020b4fb0(&u, "capture_taikai_BGDesc");
+    SetBgScreenEntryCount((Unk0202b6cc *) &a->mUnk_132c, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &a->mUnk_132c, &a->mUnk_b28);
+    InitBg((Unk0202ba08 *) &a->mUnk_132c, 6, 0x4000, 0x80, 0x400);
+    SetupBg((Unk0202ba08 *) &a->mUnk_132c, b, 6, 0, 0);
     if (func_020756c4_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -13741,7 +13743,7 @@ static inline u32 func_02073eb8_inline4(u32 n) {
 void MenuClearChecker::vfunc_2() {
     Unk020b4f84 u;
     FSFile f;
-    Unk0202ba08B *b;
+    BgDesc *b;
     func_020b5124(&u);
     func_020cbe2c(&f);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
@@ -13754,11 +13756,11 @@ void MenuClearChecker::vfunc_2() {
     func_020b44a0(&f, mUnk_874c, 0);
     DC_FlushRange(mUnk_874c, func_020b4554(&f));
     func_020b5148(&u, mUnk_874c, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4f84(&u, 0);
-    func_0202b6f4((Unk0202ba08 *) &mUnk_8778, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_8778, &mUnk_6f48[0x800]);
-    func_0202b5c8((Unk0202ba08 *) &mUnk_8778, 2, 0x2c00, 0x20, 0x800);
-    func_0202b708((Unk0202ba08 *) &mUnk_8778, b, 2, 0, 0);
+    b = (BgDesc *) func_020b4f84(&u, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_8778, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_8778, &mUnk_6f48[0x800]);
+    InitBg((Unk0202ba08 *) &mUnk_8778, 2, 0x2c00, 0x20, 0x800);
+    SetupBg((Unk0202ba08 *) &mUnk_8778, b, 2, 0, 0);
     func_020b66c8(data_020f5008, 97, 0, 0);
     if (func_02073eb8_inline(&f) != 0) {
         FS_CloseFile(&f);
@@ -13833,7 +13835,7 @@ static inline u32 func_020745ec_inline(FSFile *f, s32 n) {
 void func_020745ec(MenuClearChecker *a) {
     Unk020b4f84 u;
     FSFile f;
-    Unk0202ba08B *b;
+    BgDesc *b;
     func_020b5124(&u);
     func_020cbe2c(&f);
     func_020b45b8(&f, "menubg/menu_record1_R.dat");
@@ -13843,12 +13845,12 @@ void func_020745ec(MenuClearChecker *a) {
     func_020b44a0(&f, a->mUnk_8748, 0);
     DC_FlushRange(a->mUnk_8748, func_020b4554(&f));
     func_020b5148(&u, a->mUnk_8748, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4f84(&u, 0);
-    b->mUnk_04->mUnk_04 = 0xb20;
-    func_0202b6f4((Unk0202ba08 *) &a->mUnk_8750, 0x400);
-    func_0202b688((Unk0202ba08 *) &a->mUnk_8750, &a->mUnk_6f48);
-    func_0202b5c8((Unk0202ba08 *) &a->mUnk_8750, 1, 0x2c00, 0x20, 0x400);
-    func_0202b708((Unk0202ba08 *) &a->mUnk_8750, b, 1, 0, 0);
+    b = (BgDesc *) func_020b4f84(&u, 0);
+    b->mChars->mSize = 0xb20;
+    SetBgScreenEntryCount((Unk0202ba08 *) &a->mUnk_8750, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &a->mUnk_8750, &a->mUnk_6f48);
+    InitBg((Unk0202ba08 *) &a->mUnk_8750, 1, 0x2c00, 0x20, 0x400);
+    SetupBg((Unk0202ba08 *) &a->mUnk_8750, b, 1, 0, 0);
     func_020b6714(data_020f5008, 86, 0);
     func_02074480(a);
     func_0201d5c4(&(BgHandle &) *a);
@@ -13871,7 +13873,7 @@ void func_02074480(MenuClearChecker *a) {
     func_02096594(&a->mUnk_6f24, func_02097f74(data_020f474c, 22, 0xd40012));
     DC_FlushRange(a->mUnk_6f24.mUnk_04, a->mUnk_6f24.mUnk_08);
     p = a->mUnk_6f24.mUnk_04;
-    func_020c4b5c(p, func_0201cf50((Unk0201cf50 *) func_0202b680((Unk0202b680 *) &a->mUnk_8750)) + 0xb20,
+    func_020c4b5c(p, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &a->mUnk_8750)) + 0xb20,
                   a->mUnk_6f24.mUnk_08);
 }
 
@@ -14125,9 +14127,9 @@ void MenuDictionary::vfunc_2() {
     func_020cbe2c(&f);
     func_020b6674(data_020f5008, 0x27, 1, 3, 1);
     func_020b6618(data_020f5008, 0x4a, 1, 0, 1, 4);
-    func_0202b6f4((Unk0202ba08 *) &mUnk_74c0, 0x800);
-    func_0202b688((Unk0202ba08 *) &mUnk_74c0, OFFSET_PTR(void, this, 0x4c84));
-    func_0202b5c8((Unk0202ba08 *) &mUnk_74c0, 2, 0x4000, 0x20, 0x800);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_74c0, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &mUnk_74c0, OFFSET_PTR(void, this, 0x4c84));
+    InitBg((Unk0202ba08 *) &mUnk_74c0, 2, 0x4000, 0x20, 0x800);
     if (func_02072d54_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -14187,7 +14189,7 @@ void func_020734f4(MenuDictionary *a) {
     vu16 z;
     Unk020b4f84 u;
     FSFile f;
-    Unk0202ba08B *b;
+    BgDesc *b;
     z = 0;
     MIi_CpuClear16(z, a->mUnk_5c84, 0x1000);
     func_020b5124(&u);
@@ -14197,11 +14199,11 @@ void func_020734f4(MenuDictionary *a) {
     func_020b44a0(&f, a->mUnk_7490, 0);
     DC_FlushRange(a->mUnk_7490, func_020b4554(&f));
     func_020b5148(&u, a->mUnk_7490, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&u, "ziten_TXDesc");
-    func_0202b6f4((Unk0202ba08 *) &a->mUnk_74e8, 0x800);
-    func_0202b688((Unk0202ba08 *) &a->mUnk_74e8, a->mUnk_5c84);
-    func_0202b5c8((Unk0202ba08 *) &a->mUnk_74e8, 5, 0xe00, 0x20, 0x800);
-    func_0202b708((Unk0202ba08 *) &a->mUnk_74e8, b, 5, 0, 0);
+    b = (BgDesc *) func_020b4fb0(&u, "ziten_TXDesc");
+    SetBgScreenEntryCount((Unk0202ba08 *) &a->mUnk_74e8, 0x800);
+    SetBgScreenMap((Unk0202ba08 *) &a->mUnk_74e8, a->mUnk_5c84);
+    InitBg((Unk0202ba08 *) &a->mUnk_74e8, 5, 0xe00, 0x20, 0x800);
+    SetupBg((Unk0202ba08 *) &a->mUnk_74e8, b, 5, 0, 0);
     if (func_02072d54_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -14210,7 +14212,7 @@ void func_020734f4(MenuDictionary *a) {
 void func_02073320(MenuDictionary *a) {
     Unk020b4f84 u;
     FSFile f;
-    Unk0202ba08B *b;
+    BgDesc *b;
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (a->mUnk_7484 == 0) {
@@ -14219,12 +14221,12 @@ void func_02073320(MenuDictionary *a) {
         func_020b44a0(&f, a->mUnk_7484, 0);
         DC_FlushRange(a->mUnk_7484, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_7484, func_020b4554(&f));
-        b = (Unk0202ba08B *) func_020b4fb0(&u, "menu_rangerdict1Desc");
-        b->mUnk_04->mUnk_04 = 0x400;
-        func_0202b6f4((Unk0202ba08 *) &a->mUnk_7498, 0x400);
-        func_0202b688((Unk0202ba08 *) &a->mUnk_7498, OFFSET_PTR(void, a, 0x4484));
-        func_0202b5c8((Unk0202ba08 *) &a->mUnk_7498, 1, 0x4000, 0x40, 0x400);
-        func_0202b708((Unk0202ba08 *) &a->mUnk_7498, b, 1, 0, 0);
+        b = (BgDesc *) func_020b4fb0(&u, "menu_rangerdict1Desc");
+        b->mChars->mSize = 0x400;
+        SetBgScreenEntryCount((Unk0202ba08 *) &a->mUnk_7498, 0x400);
+        SetBgScreenMap((Unk0202ba08 *) &a->mUnk_7498, OFFSET_PTR(void, a, 0x4484));
+        InitBg((Unk0202ba08 *) &a->mUnk_7498, 1, 0x4000, 0x40, 0x400);
+        SetupBg((Unk0202ba08 *) &a->mUnk_7498, b, 1, 0, 0);
     }
     if (a->mUnk_7488 == 0) {
         func_020b45b8(&f, "mainmenu/menu_rangerdict2.dat");
@@ -14249,11 +14251,11 @@ void func_02073320(MenuDictionary *a) {
 }
 
 void func_020732fc(MenuDictionary *a) {
-    func_0202b708((Unk0202ba08 *) &a->mUnk_74c0, (Unk0202ba08B *) a->mUnk_7538, 2, 0, 0);
+    SetupBg((Unk0202ba08 *) &a->mUnk_74c0, (BgDesc *) a->mUnk_7538, 2, 0, 0);
 }
 
 void func_020732d8(MenuDictionary *a) {
-    func_0202b708((Unk0202ba08 *) &a->mUnk_74c0, (Unk0202ba08B *) a->mUnk_753c, 2, 0, 0);
+    SetupBg((Unk0202ba08 *) &a->mUnk_74c0, (BgDesc *) a->mUnk_753c, 2, 0, 0);
 }
 
 void func_020731a0(MenuDictionary *a, s32 b) {
@@ -14264,9 +14266,9 @@ void func_020731a0(MenuDictionary *a, s32 b) {
     func_020cbe2c(&f);
     if (a->mUnk_7494 == 0) {
         a->mUnk_7494 = func_020b20e8(0x6400);
-        func_0202b6f4((Unk0202ba08 *) &a->mUnk_7510, 0x400);
-        func_0202b688((Unk0202ba08 *) &a->mUnk_7510, OFFSET_PTR(void, a, 0x6c84));
-        func_0202b5c8((Unk0202ba08 *) &a->mUnk_7510, 6, 0x5000, 0x1e0, 0x400);
+        SetBgScreenEntryCount((Unk0202ba08 *) &a->mUnk_7510, 0x400);
+        SetBgScreenMap((Unk0202ba08 *) &a->mUnk_7510, OFFSET_PTR(void, a, 0x6c84));
+        InitBg((Unk0202ba08 *) &a->mUnk_7510, 6, 0x5000, 0x1e0, 0x400);
     }
     func_020b45b8(&f, "mainmenu/dictionary_filename_csv.dat");
     p = func_020b20e8(func_02072d54_inline2(&f, 1));
@@ -14277,7 +14279,7 @@ void func_020731a0(MenuDictionary *a, s32 b) {
     func_020b44a0(&f, a->mUnk_7494, 0);
     DC_FlushRange(a->mUnk_7494, func_020b4554(&f));
     func_020b5148(&u, a->mUnk_7494, func_020b4554(&f));
-    func_0202b708((Unk0202ba08 *) &a->mUnk_7510, (Unk0202ba08B *) func_020b4f84(&u, 0), 6, 0, 0);
+    SetupBg((Unk0202ba08 *) &a->mUnk_7510, (BgDesc *) func_020b4f84(&u, 0), 6, 0, 0);
     func_020b20b0(p);
     if (func_02072d54_inline(&f) != 0) {
         FS_CloseFile(&f);
@@ -14515,7 +14517,7 @@ void func_020729b8(MenuDictionary *a, u16 *b) {
     func_02096594((&a->mUnk_4460), b);
     DC_FlushRange((&a->mUnk_4460)->mUnk_04, (&a->mUnk_4460)->mUnk_08);
     w = (&a->mUnk_4460)->mUnk_04;
-    func_0202b680(OFFSET_PTR(Unk0202b680, a, 0x7498));
+    GetBgCharsBlock(OFFSET_PTR(Unk0202b680, a, 0x7498));
     func_020c4b5c(w, func_0201cf50() + 0x400, (&a->mUnk_4460)->mUnk_08);
 }
 
@@ -14598,7 +14600,7 @@ void func_02072650(MenuDictionary *a, u16 *b) {
             func_020965c8((&a->mUnk_4460), t);
             DC_FlushRange((&a->mUnk_4460)->mUnk_04, (&a->mUnk_4460)->mUnk_08);
             w = (&a->mUnk_4460)->mUnk_04;
-            func_0202b680(OFFSET_PTR(Unk0202b680, a, 0x74c0));
+            GetBgCharsBlock(OFFSET_PTR(Unk0202b680, a, 0x74c0));
             func_020c4a8c(w, k * 0x780 + func_0201cf50(), (&a->mUnk_4460)->mUnk_08);
             j = 0;
             k++;
@@ -14656,7 +14658,7 @@ void func_02072650(MenuDictionary *a, u16 *b) {
         func_020965c8((&a->mUnk_4460), t);
         DC_FlushRange((&a->mUnk_4460)->mUnk_04, (&a->mUnk_4460)->mUnk_08);
         w = (&a->mUnk_4460)->mUnk_04;
-        func_0202b680(OFFSET_PTR(Unk0202b680, a, 0x74c0));
+        GetBgCharsBlock(OFFSET_PTR(Unk0202b680, a, 0x74c0));
         func_020c4a8c(w, k * 0x780 + func_0201cf50(), (&a->mUnk_4460)->mUnk_08);
     }
     func_020b20b0(t);
@@ -14716,7 +14718,7 @@ void func_02072500(MenuDictionary *a, u16 *b) {
     func_020965c8((&a->mUnk_4460), b);
     DC_FlushRange((&a->mUnk_4460)->mUnk_04, (&a->mUnk_4460)->mUnk_08);
     w = (&a->mUnk_4460)->mUnk_04;
-    func_0202b680(OFFSET_PTR(Unk0202b680, a, 0x74e8));
+    GetBgCharsBlock(OFFSET_PTR(Unk0202b680, a, 0x74e8));
     func_020c4af4(w, func_0201cf50() + 32, (&a->mUnk_4460)->mUnk_08);
 }
 
