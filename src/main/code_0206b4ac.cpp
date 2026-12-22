@@ -3,18 +3,18 @@
 
 #pragma thumb off
 
-void func_0206b4ac(Unk0206b4ac *manager, Unk0206b4acB *handle) {
+void func_0206b4ac(Unk020698d4 *manager, Unk0206a318C *handle) {
     Unk020655e0B *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
-        if (handle->mSerial == effect->mUnk_354) {
+        if (handle->mUnk_04 == effect->mUnk_354) {
             StopActiveEffect(effect);
         }
     }
     for (i = 0; i < manager->mEmitterCount; i++) {
-        Unk0206b4acC *emitter = &manager->mEmitters[i];
+        Unk0206e77c *emitter = &manager->mEmitters[i];
         if (emitter->mEffectId != 0) {
-            if (handle->mSerial == emitter->mSerial) {
+            if (handle->mUnk_04 == emitter->mSerial) {
                 emitter->mEffectId = 0;
             }
         }

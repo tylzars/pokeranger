@@ -1,9 +1,10 @@
+#include "main/code_02040018.h"
 #include "main/code_0203ff9c.h"
 
 #pragma thumb on
 
 void func_0203ff9c(Unk0206a318C *handle, UnkStruct_020346f0 *owner, u32 effectId, Vec3 *position, Vec3 *d, Vec3 *offset,
                    u16 duration) {
-    func_0206f048(handle, func_0206a390((u8 *) owner->mUnk_2f8 + 0x19b0, effectId, owner, position, d, offset, duration,
-                                        0, 0, 1));
+    func_0206f048(handle,
+                  func_0206a390(&owner->mUnk_2f8->mUnk_19b0, effectId, owner, position, d, offset, duration, 0, 0, 1));
 }

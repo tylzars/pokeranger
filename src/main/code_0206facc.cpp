@@ -93,7 +93,7 @@ void UnkStruct_0206fb6c::func_0206fb6c(void *a, Vec3 *b, Vec3 *c) {
 
 void UnkStruct_0206fb6c::func_0206fb58() {
     if (func_0206efd8(&mUnk_00_b)) {
-        func_0206e858(&mUnk_00_c);
+        func_0206e858(&mUnk_00);
     }
 }
 

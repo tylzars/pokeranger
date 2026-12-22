@@ -1,3 +1,4 @@
+#include "main/code_02040018.h"
 #include "main/code_02041f44.h"
 #include "main/code_02042d84.h"
 #include "main/code_0203ff9c.h"
@@ -32,6 +33,6 @@ void UnkStruct_020346f0::func_02041f44(int b) {
             mUnk_55c = f;
         }
     } else if (func_0206efd8(&mUnk_55c) != 0) {
-        func_0206b4ac((Unk0206b4ac *) ((u8 *) mUnk_2f8 + 0x19b0), (Unk0206b4acB *) &mUnk_55c);
+        func_0206b4ac(&mUnk_2f8->mUnk_19b0, &mUnk_55c);
     }
 }

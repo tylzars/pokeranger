@@ -379,7 +379,7 @@ void NopMapWeatherKiri(Unk0205f2c4D *kiri) {}
 
 // Kiri (mist) layer: a scrolling kiri3 quad and a kiri_zentai (whole-screen mist) pattern around the focus point.
 void DrawMapWeatherKiri(Unk0205f2c4D *kiri) {
-    u8 *camera;
+    UnkStruct_02053f40 *camera;
     s32 alpha;
     s32 level;
     s32 fullAlpha;
@@ -635,7 +635,7 @@ void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxA
     u32 topBits;
     u32 texRight;
     u32 bottomBits;
-    u8 *camera;
+    UnkStruct_02053f40 *camera;
 
     if (level > 0) {
         camera = data_020f44bc->mUnk_6f18;
@@ -1092,7 +1092,7 @@ MapWeatherSmokeWhite::~MapWeatherSmokeWhite() {}
 
 void MapWeatherSmokeWhite::Update() {
     Vec3 fromSmoke;
-    u8 *camera;
+    UnkStruct_02053f40 *camera;
     s32 level;
     s32 distance;
     s32 delta;
@@ -1247,7 +1247,7 @@ void DrawMapWeatherKaze(Unk0205f2c4F *kaze) {
     s32 streakAlpha;
     s32 i;
     s32 scroll;
-    u8 *camera;
+    UnkStruct_02053f40 *camera;
     Vec3 view;
     Vec3 view2;
     u32 texels;
@@ -1442,7 +1442,7 @@ void AnimateMapWeatherSandstorm(Unk0205f2c4G *sandstorm) {
 void DrawMapWeatherSandstorm(Unk0205f2c4G *sandstorm) {
     s32 alpha;
     s32 ratio;
-    u8 *camera;
+    UnkStruct_02053f40 *camera;
     Vec3 view;
     Vec3 view2;
     u32 texels;
@@ -1743,7 +1743,7 @@ void AnimateMapWeatherKiriZentai(Unk0205f778D *kiri) {
 }
 
 void DrawMapWeatherKiriZentai(Unk0205f778D *kiri) {
-    u8 *camera;
+    UnkStruct_02053f40 *camera;
     u32 texels;
     u32 palette;
     s32 cornerTex;

@@ -567,12 +567,11 @@ public:
     /* 51c */ u8 mUnk_51c;
     /* 51d */ u8 mUnk_51d[0x3];
     /* 520 */ Unk02090bd4 mUnk_520;
-    /* 554 */ struct Unk0206a318B *mUnk_554;
-    /* 558 */ s32 mUnk_558;
+    /* 554 */ Unk0206a318C mUnk_554;
     /* 55c */ Unk0206a318C mUnk_55c;
     /* 564 */ Unk0206a318C mUnk_564;
     /* 56c */ Unk0206a318C mUnk_56c;
-    /* 574 */ Unk020346f0D mUnk_574[15];
+    /* 574 */ Unk0206a318C mUnk_574[15];
     /* 5ec */ s32 mUnk_5ec;
     /* 5f0 */ u8 mUnk_5f0;
     /* 5f1 */ u8 mUnk_5f1[0x3];

@@ -59,7 +59,7 @@ static inline void func_02053dd0_inline(Vec3 *d, Vec3 p) {
     d->z = p.z;
 }
 
-Unk02053e88A func_02053dd0(u8 *a, Unk02003260C *b) {
+Unk02053e88A func_02053dd0(UnkStruct_02053f40 *a, Unk02003260C *b) {
     Vec3 v = func_02053e88(a);
     Vec3 q;
     Vec3 t;
@@ -96,7 +96,7 @@ static inline void func_02053d2c_inline(Vec3 *a, Vec3 *b) {
 }
 
 void UnkStruct_02053f40::func_02053d2c(Map *a) {
-    Vec3 w = func_02053dd0((u8 *) this, (Unk02003260C *) a);
+    Vec3 w = func_02053dd0(this, (Unk02003260C *) a);
     w.x &= 0xfffffe00;
     w.z &= 0xfffffe00;
     s32 t = mUnk_88;

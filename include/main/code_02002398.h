@@ -7,6 +7,7 @@
 #include "main/code_020075cc.h"
 #include "main/code_0200568c.h"
 #include "main/code_020585a8.h"
+#include "main/code_0206a318.h"
 
 struct Unk020065d0A;
 struct Unk02003260A;
@@ -223,10 +224,8 @@ public:
     /* 449 */ u8 mUnk_449;
     /* 44a */ u8 mUnk_44a;
     /* 44b */ u8 mUnk_44b;
-    /* 44c */ s32 mUnk_44c;
-    /* 450 */ s32 mUnk_450;
-    /* 454 */ s32 mUnk_454;
-    /* 458 */ s32 mUnk_458;
+    /* 44c */ Unk0206a318C mUnk_44c;
+    /* 454 */ Unk0206a318C mUnk_454;
     /* 45c */ s32 mUnk_45c;
     /* 460 */ u8 mUnk_460[0x4];
     /* 464 */ Control *mUnk_464;

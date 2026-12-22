@@ -192,7 +192,7 @@ void func_020253a4(CaptureLine *a, Vec3 *b, Vec3 *c) {
             func_020253a4_inline(&a->mUnk_ddd0, 0);
         } else {
             r = func_0206ea58(&a->mUnk_ddd0);
-            func_0206b4ac((Unk0206b4ac *) &data_020f44bc->mUnk_6f2c->mUnk_19b0, (Unk0206b4acB *) &a->mUnk_ddd0);
+            func_0206b4ac(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &a->mUnk_ddd0);
             func_020253a4_inline(&a->mUnk_ddd0, 0);
             b->y += func_0206b98c(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x157);
             func_020248fc(&t, a, 0x157, b, a->mUnk_e0f0, 6, c, 0x44);
@@ -405,8 +405,7 @@ void func_02024a4c(CaptureLine *a) {
             }
             if (s != 0) {
                 if (func_0206efd8(&a->mUnk_dd60[i].mUnk_14)) {
-                    func_0206b4ac((Unk0206b4ac *) &data_020f44bc->mUnk_6f2c->mUnk_19b0,
-                                  (Unk0206b4acB *) &a->mUnk_dd60[i].mUnk_14);
+                    func_0206b4ac(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &a->mUnk_dd60[i].mUnk_14);
                 }
                 func_020253a4_inline(&a->mUnk_dd60[i].mUnk_14, 0);
             }

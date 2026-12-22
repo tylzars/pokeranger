@@ -93,7 +93,7 @@ void func_020af558(Unk020af558A *a) {
     for (i = 0; i < 20; i++) {
         b = &a->mUnk_00[i];
         if (func_0206efd8(&b->mUnk_00_b)) {
-            func_0206e858(&b->mUnk_00_c);
+            func_0206e858(&b->mUnk_00);
         }
     }
 }

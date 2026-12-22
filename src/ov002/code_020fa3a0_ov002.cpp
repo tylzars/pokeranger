@@ -3430,7 +3430,7 @@ void ModeField::func_v104(u8 a) {
 void ModeField::func_v105(u8 a) {
     mUnk_b9a0 = a;
     if (a != 0) {
-        func_020707e8((Unk020707e8 *) data_020f4724);
+        func_020707e8(data_020f4724);
     }
 }
 
@@ -3485,7 +3485,7 @@ void ModeField::func_ov002_02106d2c() {
                     t = 3;
                     mUnk_bfa8->mUnk_0b4.mUnk_130 = t;
                     mUnk_b99b = 0;
-                    func_020707e8((Unk020707e8 *) mUnk_bfa8);
+                    func_020707e8(mUnk_bfa8);
                 }
             }
         }
@@ -6485,7 +6485,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     }
                     {
                         UnkStruct_0204774c *p = func_020a60fc(a->mUnk_428);
-                        UnkStruct_02053f40 *q = (UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18;
+                        UnkStruct_02053f40 *q = data_020f44bc->mUnk_6f18;
                         Vec3 m;
                         func_020b1468(&m, 0x11000, 0, 0xc800);
                         func_ov002_021001a4_inline19(&m, p->mUnk_19ec);
@@ -7798,7 +7798,7 @@ void Unk020fb90c::func_ov002_020ff7ec() {
     mUnk_34c = 0;
     mUnk_1d4 = 0;
     func_02070798(mUnk_00->mUnk_bfa8, data_020f18ac->mUnk_0001);
-    func_020707e8((Unk020707e8 *) mUnk_00->mUnk_bfa8);
+    func_020707e8(mUnk_00->mUnk_bfa8);
     mUnk_00->mUnk_bfa8->mUnk_0b4.mUnk_130 = 3;
     if (mUnk_00->mUnk_bfa8->mUnk_208.mUnk_60 != -1) {
         mUnk_00->mUnk_bfa8->mUnk_208.mUnk_61 = 1;
@@ -10577,7 +10577,7 @@ void Unk020fb90c::func_ov002_020fb14c() {
         }
     }
     mUnk_5dc = func_0204774c(data_020f44bc, &b);
-    UnkStruct_02053f40 *o = (UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18;
+    UnkStruct_02053f40 *o = data_020f44bc->mUnk_6f18;
     Vec3 u;
     Vec3 t = mUnk_5dc->mUnk_19ec;
     u.x = t.x;
@@ -10716,7 +10716,7 @@ BOOL UnkStruct_020fae10::func_ov002_020fad88() {
 }
 
 void UnkStruct_020fae10::func_ov002_020faa4c() {
-    UnkStruct_02053f40 *r4 = (UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18;
+    UnkStruct_02053f40 *r4 = data_020f44bc->mUnk_6f18;
     if (mUnk_9c == 0) {
         func_020201cc(data_020f18c8, 5);
     } else if (mUnk_9c == 6) {

@@ -120,12 +120,12 @@ Vec3 func_01ff91f0(Unk02003260A *character) {
         if (mapParamFlag != 0) {
             camera = data_020f18c8->vfunc_94(character->mUnk_558);
             if (character->mUnk_7fc == 0) {
-                Unk02053e88A firstViewPos = func_02053dd0((u8 *) camera, (Unk02003260C *) character->mUnk_2f8);
+                Unk02053e88A firstViewPos = func_02053dd0(camera, (Unk02003260C *) character->mUnk_2f8);
                 character->mUnk_7f0 = firstViewPos.x;
                 character->mUnk_7f4 = firstViewPos.y;
                 character->mUnk_7f8 = firstViewPos.z;
             }
-            Unk02053e88A viewPos = func_02053dd0((u8 *) camera, (Unk02003260C *) character->mUnk_2f8);
+            Unk02053e88A viewPos = func_02053dd0(camera, (Unk02003260C *) character->mUnk_2f8);
             velocity.z = 0;
             velocity.y = 0;
             velocity.x = 0;

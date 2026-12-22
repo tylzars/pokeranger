@@ -560,39 +560,13 @@ void func_0208e818(UnkStruct_0208e818 *a, const char *b);
 void func_0208e6f4(UnkStruct_0208e818 *a);
 
 struct UnkStruct_0208eebc;
-
-struct UnkStruct_0208802cD {
-    /* 000 */ u8 pad_000[0x48];
-    /* 048 */ u8 pad_048[0xc24 - 0x48];
-    /* c24 */ Obj mUnk_0c24;
-    /* ??? */ u8 pad_c24b[0xc88 - 0xc24 - sizeof(Obj)];
-    /* c88 */ signed char mUnk_c88;
-    /* c89 */ u8 pad_c89[7];
-    /* c90 */ void *mUnk_c90;
-    /* c94 */ Obj *mUnk_c94;
-    /* c98 */ s32 mUnk_c98;
-    /* c9c */ u8 mUnk_c9c;
-    /* c9d */ u8 pad_c9d[3];
-    /* ca0 */ s32 mUnk_ca0;
-    /* ca4 */ u8 pad_ca4[4];
-    /* ca8 */ u16 mUnk_ca8;
-    /* caa */ u16 mUnk_caa;
-    /* cac */ u8 pad_cac[0xcb8 - 0xcac];
-    /* cb8 */ u16 mUnk_cb8;
-    /* cba */ u16 mUnk_cba;
-    /* cbc */ u16 mUnk_cbc;
-    /* cbe */ u16 mUnk_cbe;
-    /* cc0 */ u8 pad_cc0;
-    /* cc1 */ u8 mUnk_cc1;
-};
+class UnkStruct_0208fbf8;
 
 BOOL func_0208e8bc(UnkStruct_0208eebc *p);
 BOOL func_0208e8e8(UnkStruct_0208eebc *p);
 
 s32 func_0208eac8(UnkStruct_0208eebc *p, s32 q);
 s32 func_0208eaf4(UnkStruct_0208eebc *p);
-
-struct UnkStruct_0208802cD;
 
 struct Unk0208e938C {
     /* 00 */ u32 mUnk_00;
@@ -616,7 +590,7 @@ public:
     /* 20 */ u16 mUnk_20[0x10];
     /* 40 */ Unk0208e938B *mUnk_40;
     /* 44 */ Unk0208e938B *mUnk_44;
-    /* 48 */ UnkStruct_0208802cD *mUnk_48[9];
+    /* 48 */ UnkStruct_0208fbf8 *mUnk_48[9];
     /* 6c */ s32 mUnk_6c;
 };
 
@@ -954,9 +928,9 @@ void func_0208edf8(UnkStruct_0208eebc *a, s32 b, s32 c, u8 d, u8 e);
 void func_0208ee40(UnkStruct_0208eebc *a, s32 b, s32 c);
 void func_0208ee58(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, u8 f);
 
-void func_0208f5ec(UnkStruct_0208802cD *p, s16 q, s16 r);
-void func_0208f600(UnkStruct_0208802cD *p, u16 q, u16 r);
-BOOL func_0208f614(UnkStruct_0208802cD *p);
+void func_0208f5ec(UnkStruct_0208fbf8 *p, s16 q, s16 r);
+void func_0208f600(UnkStruct_0208fbf8 *p, u16 q, u16 r);
+BOOL func_0208f614(UnkStruct_0208fbf8 *p);
 
 #include "main/code_02029ab4.h"
 
@@ -1006,7 +980,7 @@ struct Unk0208f6ec {
 
 void func_0208f6ec(Unk0208f6ec *a, s32 b, s32 c, s32 d, signed char e);
 
-void func_0208f724(UnkStruct_0208802cD *p, s32 q);
+void func_0208f724(UnkStruct_0208fbf8 *p, s32 q);
 
 struct Unk0208f75c {
     /* 000 */ u8 pad_000[0xc24];
@@ -1021,7 +995,7 @@ struct Unk0208f75c {
 
 void func_0208f75c(Unk0208f75c *a, s32 b, s32 c, s32 d);
 
-void func_0208f7d4(UnkStruct_0208802cD *p, u16 q, u16 r);
+void func_0208f7d4(UnkStruct_0208fbf8 *p, u16 q, u16 r);
 
 struct Unk0208f7e8 {
     /* 000 */ u8 pad_000[0xc24];
@@ -1030,16 +1004,8 @@ struct Unk0208f7e8 {
 
 void func_0208f7e8(Unk0208f7e8 *a, u8 b);
 
-struct Unk0208f830 {
-    /* 0x000 */ u8 pad_000[0xc90];
-    /* 0xc90 */ Obj *mUnk_c90;
-    /* 0xc94 */ Obj *mUnk_c94;
-    /* 0xc98 */ u8 pad_c98[0x28];
-    /* 0xcc0 */ u8 mUnk_cc0;
-};
-
-void func_0208f830(Unk0208f830 *a, s32 b);
-void func_0208f848(Unk0208f830 *a, s32 b);
+void func_0208f830(UnkStruct_0208fbf8 *a, s32 b);
+void func_0208f848(UnkStruct_0208fbf8 *a, s32 b);
 
 struct Unk0208f878 {
     /* 0x000 */ u8 pad_000[0xc24];
@@ -1053,7 +1019,7 @@ struct Unk0208f878 {
 
 void func_0208f878(Unk0208f878 *a, s32 b);
 
-void func_0208fbcc(UnkStruct_0208802cD *p, s32 q, s32 r);
+void func_0208fbcc(UnkStruct_0208fbf8 *p, s32 q, s32 r);
 
 #include "main/code_020b20e8.h"
 
@@ -2328,12 +2294,7 @@ void func_0207018c(MenuMgr *a, s32 b);
 s32 func_020701a0(Unk0207018c *a);
 s32 func_020701b8(Unk0207018c *a);
 
-struct Unk020707e8 {
-    /* 0x00 */ u8 pad_00[0xb4];
-    /* 0xb4 */ Unk02063384 mUnk_b4;
-};
-
-void func_020707e8(Unk020707e8 *a);
+void func_020707e8(MenuMgr *a);
 
 void func_0208e938(UnkStruct_0208eebc *a, s32 b, s32 c, s32 d, signed char e, signed char f, signed char g);
 

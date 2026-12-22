@@ -37,7 +37,7 @@ void func_020248fc(Unk0206a318C *a, CaptureLine *b, s32 c, Vec3 *d, Unk02022808J
         }
     }
     if (i >= f && j >= 0) {
-        func_0206b4ac((Unk0206b4ac *) &data_020f44bc->mUnk_6f2c->mUnk_19b0, (Unk0206b4acB *) &e[j].mUnk_04);
+        func_0206b4ac(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &e[j].mUnk_04);
         i = j;
     }
     if (i < f) {
@@ -479,8 +479,7 @@ void func_02023760(CaptureLine *a) {
                         func_020273bc(a, q, a->mUnk_ddd8[i].mUnk_10, 0);
                         func_02007818(&a->mUnk_ddd8[i].mUnk_18);
                     }
-                    func_0206b4ac((Unk0206b4ac *) &data_020f44bc->mUnk_6f2c->mUnk_19b0,
-                                  (Unk0206b4acB *) &a->mUnk_ddd8[i].mUnk_20);
+                    func_0206b4ac(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &a->mUnk_ddd8[i].mUnk_20);
                     func_02023760_inline3(&a->mUnk_ddd8[i].mUnk_20, 0);
                 }
                 break;

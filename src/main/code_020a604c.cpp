@@ -209,7 +209,7 @@ BOOL UpdateTrialStart(UnkStruct_020a7828 *trial) {
         }
         if (trial->mUnk_2f3 == 0) {
             if (trial->mUnk_2ed != 0) {
-                func_020707e8((Unk020707e8 *) data_020f4724);
+                func_020707e8(data_020f4724);
             }
             data_020f18c8->vfunc_42(trial->mUnk_000);
             trial->mUnk_2f3 = TRUE;
@@ -441,7 +441,7 @@ s32 func_020a63b8(UnkStruct_020a7828 *trial) {
     if (trial->mUnk_2ed == 0) {
         func_02070884(data_020f4724, 10);
         func_02070878(data_020f4724, 10);
-        func_020707e8((Unk020707e8 *) data_020f4724);
+        func_020707e8(data_020f4724);
     }
     if (func_0209abc0(6) == 0) {
         busy = TRUE;
@@ -487,7 +487,7 @@ s32 func_020a63b8(UnkStruct_020a7828 *trial) {
 
 void func_020a6364(UnkStruct_020a7828 *trial) {
     if (trial->mUnk_318 != NULL) {
-        UnkStruct_02053f40 *camera = (UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18;
+        UnkStruct_02053f40 *camera = data_020f44bc->mUnk_6f18;
         if (camera != NULL) {
             if (camera->func_02053b5c((Map *) trial->mUnk_318) != 0) {
                 Vec3 *position = trial->mUnk_01c.vfunc_08();

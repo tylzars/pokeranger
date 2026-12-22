@@ -99,7 +99,6 @@ struct Unk020af558B {
     union {
         /* 00 */ Unk0206a318C mUnk_00;
         /* 00 */ Unk020655e0C mUnk_00_b;
-        /* 00 */ Unk0206b4acB mUnk_00_c;
     };
 };
 

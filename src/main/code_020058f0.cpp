@@ -67,10 +67,10 @@ Character::Character(Unk02040018E *b) : CollCommon(0, (s32) this), UnkStruct_020
     func_020075f0((Unk020075cc *) &mUnk_420, 0, 0);
     func_020075f0((Unk020075cc *) &mUnk_434, 0, 0);
     mUnk_44b = 0;
-    mUnk_44c = 0;
-    mUnk_450 = 0;
-    mUnk_454 = 0;
-    mUnk_458 = 0;
+    mUnk_44c.mUnk_00 = 0;
+    mUnk_44c.mUnk_04 = 0;
+    mUnk_454.mUnk_00 = 0;
+    mUnk_454.mUnk_04 = 0;
     mUnk_45c = 0;
     mUnk_464 = 0;
     mUnk_468 = 0;

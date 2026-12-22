@@ -32,7 +32,7 @@ void UnkStruct_020346f0::func_0203e94c() {
         }
     }
     if (func_0206efd8(&mUnk_56c) != 0) {
-        func_0206e858((Unk0206b4acB *) &mUnk_56c);
+        func_0206e858(&mUnk_56c);
         r = NULL;
         mUnk_56c.mUnk_00 = r;
         if (r != NULL) {

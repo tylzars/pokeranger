@@ -449,7 +449,7 @@ struct Unk020fb90c {
     };
     union {
         /* 020 */ s32 mUnk_20;
-        /* 020 */ u8 *mUnk_20B;
+        /* 020 */ UnkStruct_02053f40 *mUnk_20B;
         /* 020 */ UnkStruct_02053f40 *mUnk_20C;
     };
     /* 024 */ UnkStruct_020b7ac8 mUnk_24[4];

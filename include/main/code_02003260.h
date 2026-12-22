@@ -12,6 +12,7 @@
 #include "main/code_02046e8c.h"
 #include "main/code_020079b0.h"
 #include "main/code_02058450.h"
+#include "main/code_0206a318.h"
 
 struct Unk020dc6ac {
     /* 0x00 */ u16 mUnk_00;
@@ -344,7 +345,7 @@ struct Unk02003260C {
     virtual void vfunc_10();
     virtual void vfunc_14();
     virtual void vfunc_18();
-    virtual void vfunc_1c(u8 *a);
+    virtual void vfunc_1c(class UnkStruct_02053f40 *a);
     virtual void vfunc_20();
     virtual void vfunc_24();
     virtual Unk02003260A **vfunc_28();
@@ -658,10 +659,8 @@ struct Unk02003260A {
     /* 0x449 */ u8 mUnk_449;
     /* 0x44a */ u8 mUnk_44a;
     /* 0x44b */ u8 mUnk_44b;
-    /* 0x44c */ s32 mUnk_44c;
-    /* 0x450 */ s32 mUnk_450;
-    /* 0x454 */ s32 mUnk_454;
-    /* 0x458 */ s32 mUnk_458;
+    /* 0x44c */ Unk0206a318C mUnk_44c;
+    /* 0x454 */ Unk0206a318C mUnk_454;
     /* 0x45c */ s32 mUnk_45c;
     /* 0x460 */ u8 mUnk_460[0x4];
     /* 0x464 */ Control *mUnk_464;
@@ -838,8 +837,7 @@ struct Unk02003260A {
     /* 0x75d */ u8 mUnk_75d[0x3];
     /* 0x760 */ Unk0206450cB *mUnk_760;
     /* 0x764 */ u8 mUnk_764[0x84];
-    /* 0x7e8 */ s32 mUnk_7e8;
-    /* 0x7ec */ s32 mUnk_7ec;
+    /* 0x7e8 */ Unk0206a318C mUnk_7e8;
     /* 0x7f0 */ s32 mUnk_7f0;
     /* 0x7f4 */ s32 mUnk_7f4;
     /* 0x7f8 */ s32 mUnk_7f8;

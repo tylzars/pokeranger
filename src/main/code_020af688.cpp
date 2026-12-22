@@ -671,7 +671,7 @@ void func_020af688(Unk020af558A *a) {
             func_0206e928(&a->mUnk_00[i].mUnk_00_b, p2);
             f->mUnk_80 = p3;
             if (c == a->mUnk_c0 + 100) {
-                func_0206e858((Unk0206b4acB *) e);
+                func_0206e858(e);
             }
         }
         s = s + a->mUnk_be;

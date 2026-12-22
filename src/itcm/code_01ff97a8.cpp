@@ -162,14 +162,14 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
         }
     }
     if (f != 0) {
-        if (func_0206efd8((Unk0206a318C *) &a->mUnk_7e8) == 0) {
+        if (func_0206efd8(&a->mUnk_7e8) == 0) {
             func_0200de44(&s, a, i, a->mUnk_750 != 0);
-            a->mUnk_7e8 = (s32) s.mUnk_00;
-            a->mUnk_7ec = s.mUnk_04;
+            a->mUnk_7e8.mUnk_00 = s.mUnk_00;
+            a->mUnk_7e8.mUnk_04 = s.mUnk_04;
         }
     } else {
-        if (func_0206efd8((Unk0206a318C *) &a->mUnk_7e8) != 0) {
-            func_0206e858((Unk0206b4acB *) &a->mUnk_7e8);
+        if (func_0206efd8(&a->mUnk_7e8) != 0) {
+            func_0206e858(&a->mUnk_7e8);
         }
     }
     if (a->mUnk_750 != 0 && a->mUnk_6b8.mUnk_00 != 0) {

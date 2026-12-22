@@ -12,8 +12,8 @@ void func_02004f54(Unk02003260A *a, int b) {
         }
     } else {
         a->mUnk_41c &= ~0x300;
-        if (func_0206efd8((Unk0206a318C *) &a->mUnk_454) != 0) {
-            func_0206e858((Unk0206b4acB *) &a->mUnk_454);
+        if (func_0206efd8(&a->mUnk_454) != 0) {
+            func_0206e858(&a->mUnk_454);
         }
     }
 }

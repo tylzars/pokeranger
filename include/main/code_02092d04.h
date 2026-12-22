@@ -6,6 +6,7 @@
 #include "main/code_020075cc.h"
 #include "main/code_02003260G.h"
 #include "main/code_02058450.h"
+#include "main/code_0206a318.h"
 #include "main/code_02002398.h"
 #include "main/code_0209b0fc.h"
 #include "main/code_020452a0.h"
@@ -129,14 +130,12 @@ struct Unk02092d04Q {
     /* 65 */ u8 mUnk_65;
 };
 
-struct Unk02092d04C {
+struct Unk02092d04C : Unk0206a318C {
     Unk02092d04C() {
         mUnk_00 = 0;
         mUnk_04 = 0;
     }
 
-    /* 00 */ Unk0206a318B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
 
@@ -303,4 +302,3 @@ struct Yakumono : public Character {
     /* 69c */ s32 mUnk_69c;
     /* 6a0 */ Unk02007048B *mUnk_6a0[19];
 };
-

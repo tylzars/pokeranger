@@ -38,7 +38,7 @@ typedef struct Unk02068fa4 {
     /* b1 */ u8 pad_b1[3];
     /* b4 */ s32 mUnk_b4[4];
     /* c4 */ u8 pad_c4[0x6c];
-    /* 130 */ Unk0206b4acB mUnk_130;
+    /* 130 */ Unk0206a318C mUnk_130;
 } Unk02068fa4;
 
 typedef struct Unk02068fa4_E {

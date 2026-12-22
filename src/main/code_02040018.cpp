@@ -533,7 +533,7 @@ void func_02040018(Unk0206a318C *p, UnkStruct_020346f0 *a, u32 b, Vec3 *c, Vec3 
     if (b - 0x19c <= 1) {
         u = 4;
     }
-    Unk0206a318B *r = func_0206a390((u8 *) x->mUnk_2f8 + 0x19b0, b, a, c, d, e, f, u, x->mUnk_673, 1);
+    Unk0206a318B *r = func_0206a390(&x->mUnk_2f8->mUnk_19b0, b, a, c, d, e, f, u, x->mUnk_673, 1);
     func_0206f048(p, r);
     func_0206e8b8(p, 0);
 }

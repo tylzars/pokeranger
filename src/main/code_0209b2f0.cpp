@@ -745,7 +745,7 @@ void func_0209b7a8(UnkStruct_020a2fb4 *a, s32 b, s32 c, s32 d) {
         return;
     }
     UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[b], 0);
-    u8 *t = (u8 *) data_020f18c8->vfunc_94(b);
+    UnkStruct_02053f40 *t = data_020f18c8->vfunc_94(b);
     UnkStruct_020f18c8 *g = data_020f18c8;
     const Vec3 &v = func_02053dd0(t, (Unk02003260C *) p->mUnk_2f8);
     Unk02092d04E e = g->vfunc_50((Vec3 *) &v, 0);

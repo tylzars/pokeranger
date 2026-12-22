@@ -610,7 +610,7 @@ void MapSpecialDragonWind::func_v4() {
 
 void MapSpecialDragonWind::func_v5() {
     if (mUnk_05 == 0 && mUnk_04 == 0) {
-        u8 *g = data_020f44bc->mUnk_6f18;
+        UnkStruct_02053f40 *g = data_020f44bc->mUnk_6f18;
         if (g != 0) {
             Vec3 t;
             s32 m;

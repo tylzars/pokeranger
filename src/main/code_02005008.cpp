@@ -1,3 +1,4 @@
+#include "main/code_02040018.h"
 #include "main/code_02005008.h"
 #include "main/code_020050cc.h"
 #include "main/code_0206a390.h"
@@ -18,10 +19,10 @@ void func_02005008(Unk02003260A *a, int b) {
             p = a->vfunc_130();
             d = *p;
             func_020b1434(&d, &c);
-            func_0206f048(&q, func_0206a390((u8 *) a->mUnk_2f8 + 0x19b0, 0x7d, (UnkStruct_020346f0 *) a, &d, 0, 0,
-                                            0xffff, 0, 0, 6));
-            a->mUnk_44c = (s32) q.mUnk_00;
-            a->mUnk_450 = q.mUnk_04;
+            func_0206f048(
+                &q, func_0206a390(&a->mUnk_2f8->mUnk_19b0, 0x7d, (UnkStruct_020346f0 *) a, &d, 0, 0, 0xffff, 0, 0, 6));
+            a->mUnk_44c.mUnk_00 = q.mUnk_00;
+            a->mUnk_44c.mUnk_04 = q.mUnk_04;
         }
     } else {
         func_020050cc(a, 0);

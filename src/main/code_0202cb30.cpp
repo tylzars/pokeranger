@@ -166,15 +166,15 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     PokemonList *e;
     s32 k;
     func_02090c04((Unk02090a0c *) &a->mUnk_520, 0);
-    a->mUnk_554 = 0;
-    a->mUnk_558 = 0;
+    a->mUnk_554.mUnk_00 = 0;
+    a->mUnk_554.mUnk_04 = 0;
     a->mUnk_55c.mUnk_00 = 0;
     a->mUnk_55c.mUnk_04 = 0;
     a->mUnk_564.mUnk_00 = 0;
     a->mUnk_564.mUnk_04 = 0;
     a->mUnk_56c.mUnk_00 = 0;
     a->mUnk_56c.mUnk_04 = 0;
-    Unk020346f0D *n = a->mUnk_574;
+    Unk0206a318C *n = a->mUnk_574;
     do {
         n->mUnk_00 = 0;
         n->mUnk_04 = 0;

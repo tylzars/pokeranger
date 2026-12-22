@@ -1111,8 +1111,8 @@ public:
     MapMgr();
     virtual ~MapMgr();
     Vec3 func_02047d24(Vec3 *a);
-    void func_02047e84(u8 *a);
-    u8 *func_02047ee4(s32 a);
+    void func_02047e84(UnkStruct_02053f40 *a);
+    UnkStruct_02053f40 *func_02047ee4(s32 a);
     void func_02047f58();
     void func_020480bc();
     void func_020480cc();
@@ -1131,7 +1131,7 @@ public:
     /* 0x5afc */ Unk02048accF mUnk_5afc;
     /* 0x5be4 */ Unk020f46b0 mUnk_5be4;
     /* 0x6b6c */ UnkStruct_02053f40 mUnk_6b6c[5];
-    /* 0x6f18 */ u8 *mUnk_6f18;
+    /* 0x6f18 */ UnkStruct_02053f40 *mUnk_6f18;
     /* 0x6f1c */ Unk02003260C *mUnk_6f1c[4];
     /* 0x6f2c */ UnkStruct_020f44bc_2 *mUnk_6f2c;
     /* 0x6f30 */ Unk02003260C *mUnk_6f30;

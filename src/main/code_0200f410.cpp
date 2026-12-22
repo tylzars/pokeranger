@@ -414,8 +414,8 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
     a->mUnk_750 = 0;
     a->mUnk_754.mUnk_00 = 0;
     a->mUnk_760 = 0;
-    a->mUnk_7e8 = 0;
-    a->mUnk_7ec = 0;
+    a->mUnk_7e8.mUnk_00 = 0;
+    a->mUnk_7e8.mUnk_04 = 0;
     a->mUnk_7fc = 0;
     if (c != 0) {
         Unk02003260G *g = &c->mUnk_1920;
