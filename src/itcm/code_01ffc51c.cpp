@@ -9,746 +9,772 @@
 #include "main/code_020b132c.h"
 #include "code_020c1504.h"
 #include "code_020c1734.h"
+#include "itcm/code_01ffe2dc.h"
+// direction of the sweep
+#define MOVE_DIR_NONE 0
+#define MOVE_DIR_NEG_Z 1
+#define MOVE_DIR_NEG_X_NEG_Z 2
+#define MOVE_DIR_NEG_X 3
+#define MOVE_DIR_NEG_X_POS_Z 4
+#define MOVE_DIR_POS_Z 5
+#define MOVE_DIR_POS_X_POS_Z 6
+#define MOVE_DIR_POS_X 7
+#define MOVE_DIR_POS_X_NEG_Z 8
+// part of a cell the sweep touches first
+#define WALL_HIT_NONE 0
+#define WALL_HIT_CORNER_MIN_X_MIN_Z 1
+#define WALL_HIT_EDGE_MIN_X 2
+#define WALL_HIT_CORNER_MIN_X_MAX_Z 3
+#define WALL_HIT_EDGE_MAX_Z 4
+#define WALL_HIT_CORNER_MAX_X_MAX_Z 5
+#define WALL_HIT_EDGE_MAX_X 6
+#define WALL_HIT_CORNER_MAX_X_MIN_Z 7
+#define WALL_HIT_EDGE_MIN_Z 8
 
 #pragma thumb off
 
-static inline void func_01ffc51c_inline(Unk02058450E *a, s32 *x, s32 *z) {
-    Unk02058450M *m = a->mUnk_44->mUnk_354;
-    if (m != 0) {
+static inline void ClampCellToMap(Unk02058450E *probe, s32 *x, s32 *z) {
+    Unk02058450M *header = probe->mUnk_44->mUnk_354;
+    if (header != NULL) {
         if (*x < 0) {
             *x = 0;
-        } else if (*x > m->mUnk_04 - 1) {
-            *x = m->mUnk_04 - 1;
+        } else if (*x > header->mUnk_04 - 1) {
+            *x = header->mUnk_04 - 1;
         }
         if (*z < 0) {
             *z = 0;
-        } else if (*z > m->mUnk_08 - 1) {
-            *z = m->mUnk_08 - 1;
+        } else if (*z > header->mUnk_08 - 1) {
+            *z = header->mUnk_08 - 1;
         }
     }
 }
 
-static inline Unk02058450D *func_01ffc51c_inline2(Unk02058450E *a, s32 x, s32 z) {
-    Unk02003260C *p = a->mUnk_44;
-    Unk02058450M *m = p->mUnk_354;
-    if (m != 0 && x >= 0 && x < m->mUnk_04 && z >= 0 && z < m->mUnk_08) {
-        u16 *w = m->mUnk_00 + m->mUnk_04 * z;
-        u16 e = w[x];
-        if ((e & 0x8000) > 0) {
-            return p->mUnk_1ae8[e & 0x7fff].mUnk_0c;
+static inline Unk02058450D *GetProbeCellAttr(Unk02058450E *probe, s32 x, s32 z) {
+    Unk02003260C *map = probe->mUnk_44;
+    Unk02058450M *header = map->mUnk_354;
+    if (header != NULL && x >= 0 && x < header->mUnk_04 && z >= 0 && z < header->mUnk_08) {
+        u16 *cells = header->mUnk_00 + header->mUnk_04 * z;
+        u16 cell = cells[x];
+        if ((cell & 0x8000) > 0) {
+            return map->mUnk_1ae8[cell & 0x7fff].mUnk_0c;
         }
-        return &m->mUnk_0c[e & 0xff];
+        return &header->mUnk_0c[cell & 0xff];
     }
-    return &p->mUnk_0c;
+    return &map->mUnk_0c;
 }
 
-static inline Unk01ffc51cA func_01ffc51c_inline3(s32 f) {
-    Unk01ffc51cA q;
-    if (f & 1) {
-        if (f & 4) {
-            q.mUnk_00 = -2896;
-            q.mUnk_04 = -2896;
-        } else if (f & 0x40) {
-            q.mUnk_00 = 2896;
-            q.mUnk_04 = -2896;
+static inline VecXz GetPushDirection(s32 sides) {
+    VecXz direction;
+    if (sides & WALL_SIDE_POS_Z) {
+        if (sides & WALL_SIDE_POS_X) {
+            direction.mX = -2896;
+            direction.mZ = -2896;
+        } else if (sides & WALL_SIDE_NEG_X) {
+            direction.mX = 2896;
+            direction.mZ = -2896;
         } else {
-            q.mUnk_00 = 0;
-            q.mUnk_04 = -4096;
+            direction.mX = 0;
+            direction.mZ = -4096;
         }
-    } else if (f & 0x10) {
-        if (f & 4) {
-            q.mUnk_00 = -2896;
-            q.mUnk_04 = 2896;
-        } else if (f & 0x40) {
-            q.mUnk_00 = 2896;
-            q.mUnk_04 = 2896;
+    } else if (sides & WALL_SIDE_NEG_Z) {
+        if (sides & WALL_SIDE_POS_X) {
+            direction.mX = -2896;
+            direction.mZ = 2896;
+        } else if (sides & WALL_SIDE_NEG_X) {
+            direction.mX = 2896;
+            direction.mZ = 2896;
         } else {
-            q.mUnk_00 = 0;
-            q.mUnk_04 = 4096;
+            direction.mX = 0;
+            direction.mZ = 4096;
         }
-    } else if (f & 4) {
-        q.mUnk_00 = -4096;
-        q.mUnk_04 = 0;
-    } else if (f & 0x40) {
-        q.mUnk_00 = 4096;
-        q.mUnk_04 = 0;
-    } else if (f & 2) {
-        q.mUnk_00 = -2896;
-        q.mUnk_04 = -2896;
-    } else if (f & 0x80) {
-        q.mUnk_00 = 2896;
-        q.mUnk_04 = -2896;
-    } else if (f & 8) {
-        q.mUnk_00 = -2896;
-        q.mUnk_04 = 2896;
-    } else if (f & 0x20) {
-        q.mUnk_00 = 2896;
-        q.mUnk_04 = 2896;
+    } else if (sides & WALL_SIDE_POS_X) {
+        direction.mX = -4096;
+        direction.mZ = 0;
+    } else if (sides & WALL_SIDE_NEG_X) {
+        direction.mX = 4096;
+        direction.mZ = 0;
+    } else if (sides & WALL_SIDE_POS_X_POS_Z) {
+        direction.mX = -2896;
+        direction.mZ = -2896;
+    } else if (sides & WALL_SIDE_NEG_X_POS_Z) {
+        direction.mX = 2896;
+        direction.mZ = -2896;
+    } else if (sides & WALL_SIDE_POS_X_NEG_Z) {
+        direction.mX = -2896;
+        direction.mZ = 2896;
+    } else if (sides & WALL_SIDE_NEG_X_NEG_Z) {
+        direction.mX = 2896;
+        direction.mZ = 2896;
     }
-    return q;
+    return direction;
 }
 
-static inline Unk01ffc51cA func_01ffc51c_inline4(const Unk01ffc51cA &a, const Unk01ffc51cA &b) {
-    Unk01ffc51cA c = a;
-    c.mUnk_00 += b.mUnk_00;
-    c.mUnk_04 += b.mUnk_04;
-    return c;
+static inline VecXz AddVecXz(const VecXz &first, const VecXz &second) {
+    VecXz sum = first;
+    sum.mX += second.mX;
+    sum.mZ += second.mZ;
+    return sum;
 }
 
-static inline Unk01ffc51cA func_01ffc51c_inline5(const Unk01ffc51cA &a, s32 b) {
-    Unk01ffc51cA c = a;
-    c.mUnk_00 = MUL_FIXED12_ROUNDED(c.mUnk_00, b);
-    c.mUnk_04 = MUL_FIXED12_ROUNDED(c.mUnk_04, b);
-    return c;
+static inline VecXz ScaleVecXz(const VecXz &vec, s32 factor) {
+    VecXz scaled = vec;
+    scaled.mX = MUL_FIXED12_ROUNDED(scaled.mX, factor);
+    scaled.mZ = MUL_FIXED12_ROUNDED(scaled.mZ, factor);
+    return scaled;
 }
 
-static inline s32 func_01ffc51c_inline6(const Unk02058450D &a) {
-    return a.mUnk_00;
+static inline s32 GetCollisionBits(const Unk02058450D &attr) {
+    return attr.mUnk_00;
 }
 
-static inline void func_01ffc51c_inline7(s32 *h, s32 x, s32 z, s32 x2, s32 z2) {
-    h[0] = x >> 12;
-    h[1] = z >> 12;
-    h[2] = x2 >> 12;
-    h[3] = z2 >> 12;
+static inline void SetCellBounds(s32 *bounds, s32 minX, s32 minZ, s32 maxX, s32 maxZ) {
+    bounds[0] = minX >> 12;
+    bounds[1] = minZ >> 12;
+    bounds[2] = maxX >> 12;
+    bounds[3] = maxZ >> 12;
 }
 
-static inline void func_01ffc51c_inline8(s32 *g, const Unk01ffc51cA &p) {
-    g[0] = p.mUnk_00 >> 12;
-    g[1] = p.mUnk_04 >> 12;
+static inline void SetCellFromPos(s32 *cell, const VecXz &pos) {
+    cell[0] = pos.mX >> 12;
+    cell[1] = pos.mZ >> 12;
 }
 
-static inline s32 func_01ffc51c_inline9(s32 a) {
-    a <<= 6;
-    return a;
+static inline s32 ToSweepUnits(s32 value) {
+    value <<= 6;
+    return value;
 }
 
-static inline void func_01ffc51c_inline10(Vec3 *a, Vec3 *b) {
-    Vec3 c;
-    c.x = b->x;
-    c.y = b->y;
-    c.z = b->z;
-    func_020b141c(a, &c);
+static inline void SubtractCopyFromVec(Vec3 *target, Vec3 *source) {
+    Vec3 copy;
+    copy.x = source->x;
+    copy.y = source->y;
+    copy.z = source->z;
+    func_020b141c(target, &copy);
 }
 
-extern "C" s32 func_01ffc51c(void *param_0, Vec3 *b, Vec3 *c) {
-    Unk02058450E *a = (Unk02058450E *) param_0;
-    Vec3 u;
-    Unk01ffc51cA d;
-    Unk01ffc51cA w1;
-    s32 g[2];
-    Unk01ffc51cA n0;
-    s32 S0, r, f, l, m, j, i, k, p, m0, m3, x9, l1, r7, i1, j1;
-    s64 A, B;
-    s32 s, x1, x0, z0, z1, r6;
-    s32 x7, z7, x6, z6, n;
-    s32 o, W;
-    s32 x3, z3;
-    s32 x8, z8, z9, u1, v1, t1, t2, l2, w2;
-    Unk02058450D *p2;
+extern "C" s32 func_01ffc51c(void *probeArg, Vec3 *start, Vec3 *target) {
+    Unk02058450E *probe = (Unk02058450E *) probeArg;
+    Vec3 delta;
+    VecXz startLocal;
+    VecXz move;
+    s32 startCell[2];
+    VecXz endLocal;
+    s32 xPerZ, radius, pushSides, bestTime, hitZ, j, i, hitKind, edgePos, cornerCol, cornerRow, gapX, gapLength,
+        radiusSquared, hitCol, hitRow;
+    s64 moveX, moveZ;
+    s32 bestKind, cellMaxX, cellMinX, cellMinZ, cellMaxZ, sweepRadius;
+    s32 contactX, contactZ, restX, restZ, hitX;
+    s32 moveOctant, chordOffset;
+    s32 crossX, crossZ;
+    s32 slideX, slideZ, gapZ, normalX, normalZ, alongX, alongZ, alongLength, pushLength;
+    Unk02058450D *hitAttr;
 
-    u.x = b->x;
-    u.y = b->y;
-    u.z = b->z;
-    func_01ffc51c_inline10(&u, c);
-    func_020b126c(&u);
-    a->mUnk_14 = 0;
-    a->mUnk_15 = 0;
-    a->mUnk_3c = 0;
-    a->mUnk_40 = 0;
-    if (a->mUnk_00 != 0) {
-        return 0;
+    delta.x = start->x;
+    delta.y = start->y;
+    delta.z = start->z;
+    SubtractCopyFromVec(&delta, target);
+    func_020b126c(&delta);
+    probe->mUnk_14 = FALSE;
+    probe->mUnk_15 = FALSE;
+    probe->mUnk_3c = 0;
+    probe->mUnk_40 = 0;
+    if (probe->mUnk_00 != 0) {
+        return FALSE;
     }
-    r = a->mUnk_08;
-    Vec3 w = a->mUnk_44->mUnk_19ec;
-    s32 h[4];
-    d.mUnk_00 = b->x - w.x;
-    d.mUnk_04 = b->z - w.z;
-    n0.mUnk_00 = c->x - w.x;
-    n0.mUnk_04 = c->z - w.z;
-    w1.mUnk_00 = c->x - b->x;
-    w1.mUnk_04 = c->z - b->z;
-    s32 x10 = d.mUnk_00;
-    s32 z10 = d.mUnk_04;
-    s32 x11 = d.mUnk_00;
-    s32 z11 = d.mUnk_04;
-    s32 t10 = a->mUnk_08 + 0x800;
-    func_01ffc51c_inline8(g, d);
-    x10 -= t10;
-    z10 -= t10;
-    x11 += t10;
-    z11 += t10;
-    func_01ffc51c_inline7(h, x10, z10, x11, z11);
-    func_01ffc51c_inline(a, &h[0], &h[1]);
-    func_01ffc51c_inline(a, &h[2], &h[3]);
-    f = func_01ffe218(a, &d.mUnk_00, h, g);
-    if (f == 0x1000) {
-        a->mUnk_24 = a->mUnk_30 = a->mUnk_18 = *b;
-        a->mUnk_14 = 1;
-        a->mUnk_15 = 1;
-        return 1;
+    radius = probe->mUnk_08;
+    Vec3 origin = probe->mUnk_44->mUnk_19ec;
+    s32 bounds[4];
+    startLocal.mX = start->x - origin.x;
+    startLocal.mZ = start->z - origin.z;
+    endLocal.mX = target->x - origin.x;
+    endLocal.mZ = target->z - origin.z;
+    move.mX = target->x - start->x;
+    move.mZ = target->z - start->z;
+    s32 minX = startLocal.mX;
+    s32 minZ = startLocal.mZ;
+    s32 maxX = startLocal.mX;
+    s32 maxZ = startLocal.mZ;
+    s32 margin = probe->mUnk_08 + 0x800;
+    SetCellFromPos(startCell, startLocal);
+    minX -= margin;
+    minZ -= margin;
+    maxX += margin;
+    maxZ += margin;
+    SetCellBounds(bounds, minX, minZ, maxX, maxZ);
+    ClampCellToMap(probe, &bounds[0], &bounds[1]);
+    ClampCellToMap(probe, &bounds[2], &bounds[3]);
+    pushSides = GetProbePushSides(probe, &startLocal.mX, bounds, startCell);
+    if (pushSides == WALL_SIDES_STUCK) {
+        probe->mUnk_24 = probe->mUnk_30 = probe->mUnk_18 = *start;
+        probe->mUnk_14 = TRUE;
+        probe->mUnk_15 = TRUE;
+        return TRUE;
     }
-    if (f != 0) {
-        w1 = func_01ffc51c_inline3(f);
-        n0 = func_01ffc51c_inline4(d, func_01ffc51c_inline5(w1, a->mUnk_08));
+    if (pushSides != 0) {
+        move = GetPushDirection(pushSides);
+        endLocal = AddVecXz(startLocal, ScaleVecXz(move, probe->mUnk_08));
     }
-    if (w1.mUnk_00 == 0) {
-        if (w1.mUnk_04 < 0) {
-            o = 1;
-        } else if (w1.mUnk_04 > 0) {
-            o = 5;
+    if (move.mX == 0) {
+        if (move.mZ < 0) {
+            moveOctant = MOVE_DIR_NEG_Z;
+        } else if (move.mZ > 0) {
+            moveOctant = MOVE_DIR_POS_Z;
         } else {
-            o = 0;
+            moveOctant = MOVE_DIR_NONE;
         }
-    } else if (w1.mUnk_00 < 0) {
-        if (w1.mUnk_04 < 0) {
-            o = 2;
-        } else if (w1.mUnk_04 > 0) {
-            o = 4;
+    } else if (move.mX < 0) {
+        if (move.mZ < 0) {
+            moveOctant = MOVE_DIR_NEG_X_NEG_Z;
+        } else if (move.mZ > 0) {
+            moveOctant = MOVE_DIR_NEG_X_POS_Z;
         } else {
-            o = 3;
+            moveOctant = MOVE_DIR_NEG_X;
         }
-    } else if (w1.mUnk_00 > 0) {
-        if (w1.mUnk_04 < 0) {
-            o = 8;
-        } else if (w1.mUnk_04 > 0) {
-            o = 6;
+    } else if (move.mX > 0) {
+        if (move.mZ < 0) {
+            moveOctant = MOVE_DIR_POS_X_NEG_Z;
+        } else if (move.mZ > 0) {
+            moveOctant = MOVE_DIR_POS_X_POS_Z;
         } else {
-            o = 7;
+            moveOctant = MOVE_DIR_POS_X;
         }
     }
-    if (o == 0) {
-        return 0;
+    if (moveOctant == MOVE_DIR_NONE) {
+        return FALSE;
     }
-    s32 x5, z5, t0, r9, x4, z4;
-    z5 = d.mUnk_04;
-    x5 = d.mUnk_00;
-    r9 = a->mUnk_08;
-    if (x5 < n0.mUnk_00) {
-        x4 = x5;
-        x5 = n0.mUnk_00;
+    s32 highX, highZ, sweepMargin, probeRadius, lowX, lowZ;
+    highZ = startLocal.mZ;
+    highX = startLocal.mX;
+    probeRadius = probe->mUnk_08;
+    if (highX < endLocal.mX) {
+        lowX = highX;
+        highX = endLocal.mX;
     } else {
-        x4 = n0.mUnk_00;
+        lowX = endLocal.mX;
     }
-    if (z5 < n0.mUnk_04) {
-        z4 = z5;
-        z5 = n0.mUnk_04;
+    if (highZ < endLocal.mZ) {
+        lowZ = highZ;
+        highZ = endLocal.mZ;
     } else {
-        z4 = n0.mUnk_04;
+        lowZ = endLocal.mZ;
     }
-    t0 = r9 + 0x800;
-    x4 -= t0;
-    z4 -= t0;
-    x5 += t0;
-    z5 += t0;
-    func_01ffc51c_inline7(h, x4, z4, x5, z5);
-    func_01ffc51c_inline8(g, d);
-    func_01ffc51c_inline(a, &h[0], &h[1]);
-    func_01ffc51c_inline(a, &h[2], &h[3]);
-    w1.mUnk_00 <<= 6;
-    w1.mUnk_04 <<= 6;
-    d.mUnk_00 <<= 6;
-    d.mUnk_04 <<= 6;
-    l = 0x18c0000;
-    r6 = r << 6;
-    r7 = (((s64) r6 * r6 + 0x800) >> 12);
-    s = 0;
-    B = w1.mUnk_04;
-    A = w1.mUnk_00;
+    sweepMargin = probeRadius + 0x800;
+    lowX -= sweepMargin;
+    lowZ -= sweepMargin;
+    highX += sweepMargin;
+    highZ += sweepMargin;
+    SetCellBounds(bounds, lowX, lowZ, highX, highZ);
+    SetCellFromPos(startCell, startLocal);
+    ClampCellToMap(probe, &bounds[0], &bounds[1]);
+    ClampCellToMap(probe, &bounds[2], &bounds[3]);
+    move.mX <<= 6;
+    move.mZ <<= 6;
+    startLocal.mX <<= 6;
+    startLocal.mZ <<= 6;
+    bestTime = 0x18c0000;
+    sweepRadius = radius << 6;
+    radiusSquared = (((s64) sweepRadius * sweepRadius + 0x800) >> 12);
+    bestKind = WALL_HIT_NONE;
+    moveZ = move.mZ;
+    moveX = move.mX;
     {
-        s32 V0;
-        if (w1.mUnk_04 == 0) {
-            S0 = 0;
+        s32 zPerX;
+        if (move.mZ == 0) {
+            xPerZ = 0;
         } else {
-            S0 = func_020c1734(A, B);
+            xPerZ = func_020c1734(moveX, moveZ);
         }
-        if (w1.mUnk_00 == 0) {
-            V0 = 0;
+        if (move.mX == 0) {
+            zPerX = 0;
         } else {
-            V0 = func_020c1734(B, w1.mUnk_00);
+            zPerX = func_020c1734(moveZ, move.mX);
         }
-        for (j = h[1]; j <= h[3]; j++) {
-            i = h[0];
-            z0 = j << 18;
-            z1 = (j + 1) << 18;
-            for (; i <= h[2]; i++) {
-                Unk02058450D e = GetMaskedCellAttr(a, i, j);
-                s32 t;
-                if (e.mUnk_00 == 0 && e.mUnk_04 == 0) {
+        for (j = bounds[1]; j <= bounds[3]; j++) {
+            i = bounds[0];
+            cellMinZ = j << 18;
+            cellMaxZ = (j + 1) << 18;
+            for (; i <= bounds[2]; i++) {
+                Unk02058450D cellAttr = GetMaskedCellAttr(probe, i, j);
+                s32 time;
+                if (cellAttr.mUnk_00 == 0 && cellAttr.mUnk_04 == 0) {
                     continue;
                 }
-                x0 = i << 18;
-                x1 = (i + 1) << 18;
-                p = 0;
-                if ((func_01ffc51c_inline6(e) & ~0xf00000) != 0) {
-                    if (i == g[0] && j == g[1]) {
+                cellMinX = i << 18;
+                cellMaxX = (i + 1) << 18;
+                edgePos = 0;
+                if ((GetCollisionBits(cellAttr) & ~CELL_EDGE_MASK) != 0) {
+                    if (i == startCell[0] && j == startCell[1]) {
                         continue;
                     }
-                    if (o == 1) {
-                        if (d.mUnk_04 < z1) {
+                    if (moveOctant == MOVE_DIR_NEG_Z) {
+                        if (startLocal.mZ < cellMaxZ) {
                             continue;
                         }
-                        if (d.mUnk_00 + r6 < x0) {
+                        if (startLocal.mX + sweepRadius < cellMinX) {
                             continue;
                         }
-                        if (x1 < d.mUnk_00 - r6) {
+                        if (cellMaxX < startLocal.mX - sweepRadius) {
                             continue;
                         }
-                        if (d.mUnk_00 < x0) {
-                            s32 s = x0 - d.mUnk_00;
-                            W = FX_Sqrt(r7 - (s32) (((s64) s * s + 0x800) >> 12));
-                            if (W == 0) {
+                        if (startLocal.mX < cellMinX) {
+                            s32 sideGap = cellMinX - startLocal.mX;
+                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            if (chordOffset == 0) {
                                 continue;
                             }
-                            k = 3;
-                        } else if (x1 < d.mUnk_00) {
-                            s32 s = d.mUnk_00 - x1;
-                            W = FX_Sqrt(r7 - (s32) (((s64) s * s + 0x800) >> 12));
-                            if (W == 0) {
+                            hitKind = WALL_HIT_CORNER_MIN_X_MAX_Z;
+                        } else if (cellMaxX < startLocal.mX) {
+                            s32 sideGap = startLocal.mX - cellMaxX;
+                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            if (chordOffset == 0) {
                                 continue;
                             }
-                            k = 5;
+                            hitKind = WALL_HIT_CORNER_MAX_X_MAX_Z;
                         } else {
-                            W = r6;
-                            k = 4;
+                            chordOffset = sweepRadius;
+                            hitKind = WALL_HIT_EDGE_MAX_Z;
                         }
-                        if (W > 0) {
-                            p = z1 + W + 63;
-                        } else if (W < 0) {
-                            p = z1 + W - 63;
+                        if (chordOffset > 0) {
+                            edgePos = cellMaxZ + chordOffset + 63;
+                        } else if (chordOffset < 0) {
+                            edgePos = cellMaxZ + chordOffset - 63;
                         } else {
-                            p = z1;
+                            edgePos = cellMaxZ;
                         }
-                        t = func_020c1734((z1 + W - d.mUnk_04) << 6, B);
-                    } else if (o == 5) {
-                        if (d.mUnk_04 > z0) {
+                        time = func_020c1734((cellMaxZ + chordOffset - startLocal.mZ) << 6, moveZ);
+                    } else if (moveOctant == MOVE_DIR_POS_Z) {
+                        if (startLocal.mZ > cellMinZ) {
                             continue;
                         }
-                        if (d.mUnk_00 + r6 < x0) {
+                        if (startLocal.mX + sweepRadius < cellMinX) {
                             continue;
                         }
-                        if (x1 < d.mUnk_00 - r6) {
+                        if (cellMaxX < startLocal.mX - sweepRadius) {
                             continue;
                         }
-                        if (d.mUnk_00 < x0) {
-                            s32 s = x0 - d.mUnk_00;
-                            W = FX_Sqrt(r7 - (s32) (((s64) s * s + 0x800) >> 12));
-                            if (W == 0) {
+                        if (startLocal.mX < cellMinX) {
+                            s32 sideGap = cellMinX - startLocal.mX;
+                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            if (chordOffset == 0) {
                                 continue;
                             }
-                            k = 1;
-                        } else if (x1 < d.mUnk_00) {
-                            s32 s = d.mUnk_00 - x1;
-                            W = FX_Sqrt(r7 - (s32) (((s64) s * s + 0x800) >> 12));
-                            if (W == 0) {
+                            hitKind = WALL_HIT_CORNER_MIN_X_MIN_Z;
+                        } else if (cellMaxX < startLocal.mX) {
+                            s32 sideGap = startLocal.mX - cellMaxX;
+                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            if (chordOffset == 0) {
                                 continue;
                             }
-                            k = 7;
+                            hitKind = WALL_HIT_CORNER_MAX_X_MIN_Z;
                         } else {
-                            W = r6;
-                            k = 8;
+                            chordOffset = sweepRadius;
+                            hitKind = WALL_HIT_EDGE_MIN_Z;
                         }
-                        if (-W > 0) {
-                            p = z0 - W + 63;
-                        } else if (-W < 0) {
-                            p = z0 - W - 63;
+                        if (-chordOffset > 0) {
+                            edgePos = cellMinZ - chordOffset + 63;
+                        } else if (-chordOffset < 0) {
+                            edgePos = cellMinZ - chordOffset - 63;
                         } else {
-                            p = z0;
+                            edgePos = cellMinZ;
                         }
-                        t = func_020c1734((z0 - W - d.mUnk_04) << 6, B);
-                    } else if (o == 3) {
-                        if (d.mUnk_00 < x1) {
+                        time = func_020c1734((cellMinZ - chordOffset - startLocal.mZ) << 6, moveZ);
+                    } else if (moveOctant == MOVE_DIR_NEG_X) {
+                        if (startLocal.mX < cellMaxX) {
                             continue;
                         }
-                        if (d.mUnk_04 + r6 < z0) {
+                        if (startLocal.mZ + sweepRadius < cellMinZ) {
                             continue;
                         }
-                        if (z1 < d.mUnk_04 - r6) {
+                        if (cellMaxZ < startLocal.mZ - sweepRadius) {
                             continue;
                         }
-                        if (d.mUnk_04 < z0) {
-                            s32 s = z0 - d.mUnk_04;
-                            W = FX_Sqrt(r7 - (s32) (((s64) s * s + 0x800) >> 12));
-                            if (W == 0) {
+                        if (startLocal.mZ < cellMinZ) {
+                            s32 sideGap = cellMinZ - startLocal.mZ;
+                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            if (chordOffset == 0) {
                                 continue;
                             }
-                            k = 7;
-                        } else if (z1 < d.mUnk_04) {
-                            s32 s = d.mUnk_04 - z1;
-                            W = FX_Sqrt(r7 - (s32) (((s64) s * s + 0x800) >> 12));
-                            if (W == 0) {
+                            hitKind = WALL_HIT_CORNER_MAX_X_MIN_Z;
+                        } else if (cellMaxZ < startLocal.mZ) {
+                            s32 sideGap = startLocal.mZ - cellMaxZ;
+                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            if (chordOffset == 0) {
                                 continue;
                             }
-                            k = 5;
+                            hitKind = WALL_HIT_CORNER_MAX_X_MAX_Z;
                         } else {
-                            W = r6;
-                            k = 6;
+                            chordOffset = sweepRadius;
+                            hitKind = WALL_HIT_EDGE_MAX_X;
                         }
-                        if (W > 0) {
-                            p = x1 + W + 63;
-                        } else if (W < 0) {
-                            p = x1 + W - 63;
+                        if (chordOffset > 0) {
+                            edgePos = cellMaxX + chordOffset + 63;
+                        } else if (chordOffset < 0) {
+                            edgePos = cellMaxX + chordOffset - 63;
                         } else {
-                            p = x1;
+                            edgePos = cellMaxX;
                         }
-                        t = func_020c1734((x1 + W - d.mUnk_00) << 6, w1.mUnk_00);
-                    } else if (o == 7) {
-                        if (d.mUnk_00 > x0) {
+                        time = func_020c1734((cellMaxX + chordOffset - startLocal.mX) << 6, move.mX);
+                    } else if (moveOctant == MOVE_DIR_POS_X) {
+                        if (startLocal.mX > cellMinX) {
                             continue;
                         }
-                        if (d.mUnk_04 + r6 < z0) {
+                        if (startLocal.mZ + sweepRadius < cellMinZ) {
                             continue;
                         }
-                        if (z1 < d.mUnk_04 - r6) {
+                        if (cellMaxZ < startLocal.mZ - sweepRadius) {
                             continue;
                         }
-                        if (d.mUnk_04 < z0) {
-                            s32 s = z0 - d.mUnk_04;
-                            W = FX_Sqrt(r7 - (s32) (((s64) s * s + 0x800) >> 12));
-                            if (W == 0) {
+                        if (startLocal.mZ < cellMinZ) {
+                            s32 sideGap = cellMinZ - startLocal.mZ;
+                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            if (chordOffset == 0) {
                                 continue;
                             }
-                            k = 1;
-                        } else if (z1 < d.mUnk_04) {
-                            s32 s = d.mUnk_04 - z1;
-                            W = FX_Sqrt(r7 - (s32) (((s64) s * s + 0x800) >> 12));
-                            if (W == 0) {
+                            hitKind = WALL_HIT_CORNER_MIN_X_MIN_Z;
+                        } else if (cellMaxZ < startLocal.mZ) {
+                            s32 sideGap = startLocal.mZ - cellMaxZ;
+                            chordOffset = FX_Sqrt(radiusSquared - (s32) (((s64) sideGap * sideGap + 0x800) >> 12));
+                            if (chordOffset == 0) {
                                 continue;
                             }
-                            k = 3;
+                            hitKind = WALL_HIT_CORNER_MIN_X_MAX_Z;
                         } else {
-                            W = r6;
-                            k = 2;
+                            chordOffset = sweepRadius;
+                            hitKind = WALL_HIT_EDGE_MIN_X;
                         }
-                        if (-W > 0) {
-                            p = x0 - W + 63;
-                        } else if (-W < 0) {
-                            p = x0 - W - 63;
+                        if (-chordOffset > 0) {
+                            edgePos = cellMinX - chordOffset + 63;
+                        } else if (-chordOffset < 0) {
+                            edgePos = cellMinX - chordOffset - 63;
                         } else {
-                            p = x0;
+                            edgePos = cellMinX;
                         }
-                        t = func_020c1734((x0 - W - d.mUnk_00) << 6, w1.mUnk_00);
-                    } else if (o == 2) {
-                        s32 a2 = z1 + func_01ffc51c_inline9(r);
-                        x3 = d.mUnk_00 + (s32) (((s64) S0 * (a2 - d.mUnk_04) + 0x800) >> 12);
-                        s32 b2 = x1 + func_01ffc51c_inline9(r);
-                        z3 = d.mUnk_04 + (s32) (((s64) V0 * (b2 - d.mUnk_00) + 0x800) >> 12);
-                        if (z3 < z1) {
-                            if (z3 > z0) {
-                                k = 6;
-                                if (r6 > 0) {
-                                    x1 = b2 + 63;
-                                } else if (r6 < 0) {
-                                    x1 = b2 - 63;
+                        time = func_020c1734((cellMinX - chordOffset - startLocal.mX) << 6, move.mX);
+                    } else if (moveOctant == MOVE_DIR_NEG_X_NEG_Z) {
+                        s32 edgeZ = cellMaxZ + ToSweepUnits(radius);
+                        crossX = startLocal.mX + (s32) (((s64) xPerZ * (edgeZ - startLocal.mZ) + 0x800) >> 12);
+                        s32 maxEdgeX = cellMaxX + ToSweepUnits(radius);
+                        crossZ = startLocal.mZ + (s32) (((s64) zPerX * (maxEdgeX - startLocal.mX) + 0x800) >> 12);
+                        if (crossZ < cellMaxZ) {
+                            if (crossZ > cellMinZ) {
+                                hitKind = WALL_HIT_EDGE_MAX_X;
+                                if (sweepRadius > 0) {
+                                    cellMaxX = maxEdgeX + 63;
+                                } else if (sweepRadius < 0) {
+                                    cellMaxX = maxEdgeX - 63;
                                 }
-                                p = x1;
-                                t = func_020c1734((b2 - d.mUnk_00) << 6, w1.mUnk_00);
+                                edgePos = cellMaxX;
+                                time = func_020c1734((maxEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
-                                if (func_01ffe930(x1, z0, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6,
-                                                  &t) == 0) {
+                                if (ComputeCornerHitTime(cellMaxX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                     continue;
                                 }
-                                k = 7;
+                                hitKind = WALL_HIT_CORNER_MAX_X_MIN_Z;
                             }
-                        } else if (x3 < x1) {
-                            if (x3 > x0) {
-                                p = a2;
-                                k = 4;
-                                t = func_020c1734((a2 - d.mUnk_04) << 6, B);
+                        } else if (crossX < cellMaxX) {
+                            if (crossX > cellMinX) {
+                                edgePos = edgeZ;
+                                hitKind = WALL_HIT_EDGE_MAX_Z;
+                                time = func_020c1734((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
-                                if (func_01ffe930(x0, z1, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6,
-                                                  &t) == 0) {
+                                if (ComputeCornerHitTime(cellMinX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                     continue;
                                 }
-                                k = 3;
+                                hitKind = WALL_HIT_CORNER_MIN_X_MAX_Z;
                             }
                         } else {
-                            if (func_01ffe930(x1, z1, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6, &t) ==
-                                0) {
+                            if (ComputeCornerHitTime(cellMaxX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                 continue;
                             }
-                            k = 5;
+                            hitKind = WALL_HIT_CORNER_MAX_X_MAX_Z;
                         }
-                    } else if (o == 8) {
-                        s32 a2 = z1 + func_01ffc51c_inline9(r);
-                        x3 = d.mUnk_00 + (s32) (((s64) S0 * (a2 - d.mUnk_04) + 0x800) >> 12);
-                        s32 c2 = x0 - func_01ffc51c_inline9(r);
-                        z3 = d.mUnk_04 + (s32) (((s64) V0 * (c2 - d.mUnk_00) + 0x800) >> 12);
-                        if (z3 < z1) {
-                            if (z3 > z0) {
-                                k = 2;
-                                p = c2;
-                                t = func_020c1734((c2 - d.mUnk_00) << 6, w1.mUnk_00);
+                    } else if (moveOctant == MOVE_DIR_POS_X_NEG_Z) {
+                        s32 edgeZ = cellMaxZ + ToSweepUnits(radius);
+                        crossX = startLocal.mX + (s32) (((s64) xPerZ * (edgeZ - startLocal.mZ) + 0x800) >> 12);
+                        s32 minEdgeX = cellMinX - ToSweepUnits(radius);
+                        crossZ = startLocal.mZ + (s32) (((s64) zPerX * (minEdgeX - startLocal.mX) + 0x800) >> 12);
+                        if (crossZ < cellMaxZ) {
+                            if (crossZ > cellMinZ) {
+                                hitKind = WALL_HIT_EDGE_MIN_X;
+                                edgePos = minEdgeX;
+                                time = func_020c1734((minEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
-                                if (func_01ffe930(x0, z0, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6,
-                                                  &t) == 0) {
+                                if (ComputeCornerHitTime(cellMinX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                     continue;
                                 }
-                                k = 1;
+                                hitKind = WALL_HIT_CORNER_MIN_X_MIN_Z;
                             }
-                        } else if (x3 > x0) {
-                            if (x3 < x1) {
-                                k = 4;
-                                if (r6 > 0) {
-                                    p = a2 + 63;
-                                } else if (r6 < 0) {
-                                    p = a2 - 63;
+                        } else if (crossX > cellMinX) {
+                            if (crossX < cellMaxX) {
+                                hitKind = WALL_HIT_EDGE_MAX_Z;
+                                if (sweepRadius > 0) {
+                                    edgePos = edgeZ + 63;
+                                } else if (sweepRadius < 0) {
+                                    edgePos = edgeZ - 63;
                                 } else {
-                                    p = z1;
+                                    edgePos = cellMaxZ;
                                 }
-                                t = func_020c1734((a2 - d.mUnk_04) << 6, B);
+                                time = func_020c1734((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
-                                if (func_01ffe930(x1, z1, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6,
-                                                  &t) == 0) {
+                                if (ComputeCornerHitTime(cellMaxX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                     continue;
                                 }
-                                k = 5;
+                                hitKind = WALL_HIT_CORNER_MAX_X_MAX_Z;
                             }
                         } else {
-                            if (func_01ffe930(x0, z1, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6, &t) ==
-                                0) {
+                            if (ComputeCornerHitTime(cellMinX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                 continue;
                             }
-                            k = 3;
+                            hitKind = WALL_HIT_CORNER_MIN_X_MAX_Z;
                         }
-                    } else if (o == 4) {
-                        s32 a2 = z0 - func_01ffc51c_inline9(r);
-                        x3 = d.mUnk_00 + (s32) (((s64) S0 * (a2 - d.mUnk_04) + 0x800) >> 12);
-                        s32 b2 = x1 + func_01ffc51c_inline9(r);
-                        z3 = d.mUnk_04 + (s32) (((s64) V0 * (b2 - d.mUnk_00) + 0x800) >> 12);
-                        if (z3 > z0) {
-                            if (z3 < z1) {
-                                k = 6;
-                                if (r6 > 0) {
-                                    x1 = b2 + 63;
-                                } else if (r6 < 0) {
-                                    x1 = b2 - 63;
+                    } else if (moveOctant == MOVE_DIR_NEG_X_POS_Z) {
+                        s32 edgeZ = cellMinZ - ToSweepUnits(radius);
+                        crossX = startLocal.mX + (s32) (((s64) xPerZ * (edgeZ - startLocal.mZ) + 0x800) >> 12);
+                        s32 maxEdgeX = cellMaxX + ToSweepUnits(radius);
+                        crossZ = startLocal.mZ + (s32) (((s64) zPerX * (maxEdgeX - startLocal.mX) + 0x800) >> 12);
+                        if (crossZ > cellMinZ) {
+                            if (crossZ < cellMaxZ) {
+                                hitKind = WALL_HIT_EDGE_MAX_X;
+                                if (sweepRadius > 0) {
+                                    cellMaxX = maxEdgeX + 63;
+                                } else if (sweepRadius < 0) {
+                                    cellMaxX = maxEdgeX - 63;
                                 }
-                                p = x1;
-                                t = func_020c1734((b2 - d.mUnk_00) << 6, w1.mUnk_00);
+                                edgePos = cellMaxX;
+                                time = func_020c1734((maxEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
-                                if (func_01ffe930(x1, z1, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6,
-                                                  &t) == 0) {
+                                if (ComputeCornerHitTime(cellMaxX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                     continue;
                                 }
-                                k = 5;
+                                hitKind = WALL_HIT_CORNER_MAX_X_MAX_Z;
                             }
-                        } else if (x3 < x1) {
-                            if (x3 > x0) {
-                                k = 8;
-                                if (-r6 > 0) {
-                                    p = a2 + 63;
-                                } else if (-r6 < 0) {
-                                    p = a2 - 63;
+                        } else if (crossX < cellMaxX) {
+                            if (crossX > cellMinX) {
+                                hitKind = WALL_HIT_EDGE_MIN_Z;
+                                if (-sweepRadius > 0) {
+                                    edgePos = edgeZ + 63;
+                                } else if (-sweepRadius < 0) {
+                                    edgePos = edgeZ - 63;
                                 } else {
-                                    p = z0;
+                                    edgePos = cellMinZ;
                                 }
-                                t = func_020c1734((a2 - d.mUnk_04) << 6, B);
+                                time = func_020c1734((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
-                                if (func_01ffe930(x0, z0, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6,
-                                                  &t) == 0) {
+                                if (ComputeCornerHitTime(cellMinX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                     continue;
                                 }
-                                k = 1;
+                                hitKind = WALL_HIT_CORNER_MIN_X_MIN_Z;
                             }
                         } else {
-                            if (func_01ffe930(x1, z0, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6, &t) ==
-                                0) {
+                            if (ComputeCornerHitTime(cellMaxX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                 continue;
                             }
-                            k = 7;
+                            hitKind = WALL_HIT_CORNER_MAX_X_MIN_Z;
                         }
-                    } else if (o == 6) {
-                        s32 a2 = z0 - func_01ffc51c_inline9(r);
-                        x3 = d.mUnk_00 + (s32) (((s64) S0 * (a2 - d.mUnk_04) + 0x800) >> 12);
-                        s32 c2 = x0 - func_01ffc51c_inline9(r);
-                        z3 = d.mUnk_04 + (s32) (((s64) V0 * (c2 - d.mUnk_00) + 0x800) >> 12);
-                        if (z3 > z0) {
-                            if (z3 < z1) {
-                                k = 2;
-                                if (-r6 > 0) {
-                                    x0 = c2 + 63;
-                                } else if (-r6 < 0) {
-                                    x0 = c2 - 63;
+                    } else if (moveOctant == MOVE_DIR_POS_X_POS_Z) {
+                        s32 edgeZ = cellMinZ - ToSweepUnits(radius);
+                        crossX = startLocal.mX + (s32) (((s64) xPerZ * (edgeZ - startLocal.mZ) + 0x800) >> 12);
+                        s32 minEdgeX = cellMinX - ToSweepUnits(radius);
+                        crossZ = startLocal.mZ + (s32) (((s64) zPerX * (minEdgeX - startLocal.mX) + 0x800) >> 12);
+                        if (crossZ > cellMinZ) {
+                            if (crossZ < cellMaxZ) {
+                                hitKind = WALL_HIT_EDGE_MIN_X;
+                                if (-sweepRadius > 0) {
+                                    cellMinX = minEdgeX + 63;
+                                } else if (-sweepRadius < 0) {
+                                    cellMinX = minEdgeX - 63;
                                 }
-                                p = x0;
-                                t = func_020c1734((c2 - d.mUnk_00) << 6, w1.mUnk_00);
+                                edgePos = cellMinX;
+                                time = func_020c1734((minEdgeX - startLocal.mX) << 6, move.mX);
                             } else {
-                                if (func_01ffe930(x0, z1, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6,
-                                                  &t) == 0) {
+                                if (ComputeCornerHitTime(cellMinX, cellMaxZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                     continue;
                                 }
-                                k = 3;
+                                hitKind = WALL_HIT_CORNER_MIN_X_MAX_Z;
                             }
-                        } else if (x3 > x0) {
-                            if (x3 < x1) {
-                                k = 8;
-                                if (-r6 > 0) {
-                                    p = a2 + 63;
-                                } else if (-r6 < 0) {
-                                    p = a2 - 63;
+                        } else if (crossX > cellMinX) {
+                            if (crossX < cellMaxX) {
+                                hitKind = WALL_HIT_EDGE_MIN_Z;
+                                if (-sweepRadius > 0) {
+                                    edgePos = edgeZ + 63;
+                                } else if (-sweepRadius < 0) {
+                                    edgePos = edgeZ - 63;
                                 } else {
-                                    p = z0;
+                                    edgePos = cellMinZ;
                                 }
-                                t = func_020c1734((a2 - d.mUnk_04) << 6, B);
+                                time = func_020c1734((edgeZ - startLocal.mZ) << 6, moveZ);
                             } else {
-                                if (func_01ffe930(x1, z0, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6,
-                                                  &t) == 0) {
+                                if (ComputeCornerHitTime(cellMaxX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                         endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                     continue;
                                 }
-                                k = 7;
+                                hitKind = WALL_HIT_CORNER_MAX_X_MIN_Z;
                             }
                         } else {
-                            if (func_01ffe930(x0, z0, r6, d.mUnk_00, d.mUnk_04, n0.mUnk_00 << 6, n0.mUnk_04 << 6, &t) ==
-                                0) {
+                            if (ComputeCornerHitTime(cellMinX, cellMinZ, sweepRadius, startLocal.mX, startLocal.mZ,
+                                                     endLocal.mX << 6, endLocal.mZ << 6, &time) == 0) {
                                 continue;
                             }
-                            k = 1;
+                            hitKind = WALL_HIT_CORNER_MIN_X_MIN_Z;
                         }
                     }
                 } else {
-                    if ((func_01ffc51c_inline6(e) & 0x100000) != 0) {
+                    if ((GetCollisionBits(cellAttr) & CELL_EDGE_MIN_Z) != 0) {
                         continue;
                     }
-                    if ((func_01ffc51c_inline6(e) & 0x200000) != 0) {
+                    if ((GetCollisionBits(cellAttr) & CELL_EDGE_MAX_Z) != 0) {
                         continue;
                     }
-                    if ((func_01ffc51c_inline6(e) & 0x400000) != 0) {
+                    if ((GetCollisionBits(cellAttr) & CELL_EDGE_MIN_X) != 0) {
                         continue;
                     }
-                    if ((func_01ffc51c_inline6(e) & 0x800000) != 0) {
+                    if ((GetCollisionBits(cellAttr) & CELL_EDGE_MAX_X) != 0) {
                         continue;
                     }
                 }
-                if (t < 0) {
+                if (time < 0) {
                     continue;
                 }
-                if (t > 0x40000) {
+                if (time > 0x40000) {
                     continue;
                 }
-                if (l <= t) {
+                if (bestTime <= time) {
                     continue;
                 }
-                m = p;
-                s = k;
-                l = t;
-                i1 = i;
-                j1 = j;
+                hitZ = edgePos;
+                bestKind = hitKind;
+                bestTime = time;
+                hitCol = i;
+                hitRow = j;
             }
         }
     }
-    if (s == 0 || l > 0x40000) {
-        if (f == 0) {
-            return 0;
+    if (bestKind == WALL_HIT_NONE || bestTime > 0x40000) {
+        if (pushSides == 0) {
+            return FALSE;
         }
-        Vec3 y1;
-        y1.x = w.x + ((n0.mUnk_00 << 6) >> 6);
-        y1.y = c->y;
-        y1.z = w.z + ((n0.mUnk_04 << 6) >> 6);
-        a->mUnk_24 = a->mUnk_18 = a->mUnk_30 = y1;
-        i1 = y1.x >> 12;
-        j1 = y1.z >> 12;
-        p2 = func_01ffc51c_inline2(a, i1, j1);
-        a->mUnk_3c = p2->mUnk_00;
-        a->mUnk_40 = p2->mUnk_04;
-        a->mUnk_14 = 1;
+        Vec3 stopPos;
+        stopPos.x = origin.x + ((endLocal.mX << 6) >> 6);
+        stopPos.y = target->y;
+        stopPos.z = origin.z + ((endLocal.mZ << 6) >> 6);
+        probe->mUnk_24 = probe->mUnk_18 = probe->mUnk_30 = stopPos;
+        hitCol = stopPos.x >> 12;
+        hitRow = stopPos.z >> 12;
+        hitAttr = GetProbeCellAttr(probe, hitCol, hitRow);
+        probe->mUnk_3c = hitAttr->mUnk_00;
+        probe->mUnk_40 = hitAttr->mUnk_04;
+        probe->mUnk_14 = TRUE;
     } else {
-        if ((o == 3 && s == 6) || (o == 7 && s == 2)) {
-            n = m;
-            m = d.mUnk_04;
-        } else if ((o == 1 && s == 4) || (o == 5 && s == 8)) {
-            n = d.mUnk_00;
-        } else if (s == 2 || s == 6) {
-            n = m;
-            m = d.mUnk_04 + (((s32) ((B * l + 0x800) >> 12) >> 6) & ~63);
-        } else if (s == 4 || s == 8) {
-            n = d.mUnk_00 + (((s32) ((A * l + 0x800) >> 12) >> 6) & ~63);
+        if ((moveOctant == MOVE_DIR_NEG_X && bestKind == WALL_HIT_EDGE_MAX_X) ||
+            (moveOctant == MOVE_DIR_POS_X && bestKind == WALL_HIT_EDGE_MIN_X)) {
+            hitX = hitZ;
+            hitZ = startLocal.mZ;
+        } else if ((moveOctant == MOVE_DIR_NEG_Z && bestKind == WALL_HIT_EDGE_MAX_Z) ||
+                   (moveOctant == MOVE_DIR_POS_Z && bestKind == WALL_HIT_EDGE_MIN_Z)) {
+            hitX = startLocal.mX;
+        } else if (bestKind == WALL_HIT_EDGE_MIN_X || bestKind == WALL_HIT_EDGE_MAX_X) {
+            hitX = hitZ;
+            hitZ = startLocal.mZ + (((s32) ((moveZ * bestTime + 0x800) >> 12) >> 6) & ~63);
+        } else if (bestKind == WALL_HIT_EDGE_MAX_Z || bestKind == WALL_HIT_EDGE_MIN_Z) {
+            hitX = startLocal.mX + (((s32) ((moveX * bestTime + 0x800) >> 12) >> 6) & ~63);
         } else {
-            n = d.mUnk_00 + (((s32) ((A * l + 0x800) >> 12) >> 6) & ~63);
-            m = d.mUnk_04 + (((s32) ((B * l + 0x800) >> 12) >> 6) & ~63);
+            hitX = startLocal.mX + (((s32) ((moveX * bestTime + 0x800) >> 12) >> 6) & ~63);
+            hitZ = startLocal.mZ + (((s32) ((moveZ * bestTime + 0x800) >> 12) >> 6) & ~63);
         }
-        x6 = (n0.mUnk_00 << 6) - n;
-        z6 = (n0.mUnk_04 << 6) - m;
-        if (s == 2) {
-            z7 = m;
-            x8 = n - x6;
-            z8 = z7 + z6;
-            x7 = i1 << 18;
-        } else if (s == 6) {
-            z7 = m;
-            x8 = n - x6;
-            z8 = z7 + z6;
-            x7 = (i1 + 1) << 18;
-        } else if (s == 4) {
-            x7 = n;
-            x8 = n + x6;
-            z8 = m - z6;
-            z7 = (j1 + 1) << 18;
-        } else if (s == 8) {
-            x7 = n;
-            x8 = n + x6;
-            z8 = m - z6;
-            z7 = j1 << 18;
+        restX = (endLocal.mX << 6) - hitX;
+        restZ = (endLocal.mZ << 6) - hitZ;
+        if (bestKind == WALL_HIT_EDGE_MIN_X) {
+            contactZ = hitZ;
+            slideX = hitX - restX;
+            slideZ = contactZ + restZ;
+            contactX = hitCol << 18;
+        } else if (bestKind == WALL_HIT_EDGE_MAX_X) {
+            contactZ = hitZ;
+            slideX = hitX - restX;
+            slideZ = contactZ + restZ;
+            contactX = (hitCol + 1) << 18;
+        } else if (bestKind == WALL_HIT_EDGE_MAX_Z) {
+            contactX = hitX;
+            slideX = hitX + restX;
+            slideZ = hitZ - restZ;
+            contactZ = (hitRow + 1) << 18;
+        } else if (bestKind == WALL_HIT_EDGE_MIN_Z) {
+            contactX = hitX;
+            slideX = hitX + restX;
+            slideZ = hitZ - restZ;
+            contactZ = hitRow << 18;
         } else {
-            if (s == 1) {
-                m0 = i1;
-                m3 = j1;
-            } else if (s == 3) {
-                m0 = i1;
-                m3 = j1 + 1;
-            } else if (s == 5) {
-                m0 = i1 + 1;
-                m3 = j1 + 1;
-            } else if (s == 7) {
-                m0 = i1 + 1;
-                m3 = j1;
+            if (bestKind == WALL_HIT_CORNER_MIN_X_MIN_Z) {
+                cornerCol = hitCol;
+                cornerRow = hitRow;
+            } else if (bestKind == WALL_HIT_CORNER_MIN_X_MAX_Z) {
+                cornerCol = hitCol;
+                cornerRow = hitRow + 1;
+            } else if (bestKind == WALL_HIT_CORNER_MAX_X_MAX_Z) {
+                cornerCol = hitCol + 1;
+                cornerRow = hitRow + 1;
+            } else if (bestKind == WALL_HIT_CORNER_MAX_X_MIN_Z) {
+                cornerCol = hitCol + 1;
+                cornerRow = hitRow;
             }
-            x7 = m0 << 18;
-            z7 = m3 << 18;
+            contactX = cornerCol << 18;
+            contactZ = cornerRow << 18;
             while (1) {
-                x9 = n - x7;
-                z9 = m - z7;
-                l1 = FX_Sqrt((s32) (((s64) x9 * x9 + 0x800) >> 12) + (s32) (((s64) z9 * z9 + 0x800) >> 12));
-                if (l1 > r6) {
+                gapX = hitX - contactX;
+                gapZ = hitZ - contactZ;
+                gapLength =
+                    FX_Sqrt((s32) (((s64) gapX * gapX + 0x800) >> 12) + (s32) (((s64) gapZ * gapZ + 0x800) >> 12));
+                if (gapLength > sweepRadius) {
                     break;
                 }
-                if (l == 0) {
+                if (bestTime == 0) {
                     break;
                 }
-                l -= 256;
-                if (l < 0) {
-                    l = 0;
+                bestTime -= 256;
+                if (bestTime < 0) {
+                    bestTime = 0;
                 }
-                n = d.mUnk_00 + (((s32) ((A * l + 0x800) >> 12) >> 6) & ~63);
-                m = d.mUnk_04 + (((s32) ((B * l + 0x800) >> 12) >> 6) & ~63);
+                hitX = startLocal.mX + (((s32) ((moveX * bestTime + 0x800) >> 12) >> 6) & ~63);
+                hitZ = startLocal.mZ + (((s32) ((moveZ * bestTime + 0x800) >> 12) >> 6) & ~63);
             }
-            u1 = func_020c1734(x9 << 6, l1);
-            v1 = func_020c1734(z9 << 6, l1);
-            t1 = (s32) (((s64) x6 * u1 + 0x800) >> 12) >> 6;
-            t2 = (s32) (((s64) z6 * v1 + 0x800) >> 12) >> 6;
-            l2 = FX_Sqrt((s32) (((s64) t1 * t1 + 0x800) >> 12) + (s32) (((s64) t2 * t2 + 0x800) >> 12));
-            if (l2 < 64) {
-                x8 = n + x6;
-                z8 = m + z6;
+            normalX = func_020c1734(gapX << 6, gapLength);
+            normalZ = func_020c1734(gapZ << 6, gapLength);
+            alongX = (s32) (((s64) restX * normalX + 0x800) >> 12) >> 6;
+            alongZ = (s32) (((s64) restZ * normalZ + 0x800) >> 12) >> 6;
+            alongLength =
+                FX_Sqrt((s32) (((s64) alongX * alongX + 0x800) >> 12) + (s32) (((s64) alongZ * alongZ + 0x800) >> 12));
+            if (alongLength < 64) {
+                slideX = hitX + restX;
+                slideZ = hitZ + restZ;
             } else {
-                w2 = l2 << 1;
-                x8 = n + x6 + ((s32) (((s64) u1 * w2 + 0x800) >> 12) >> 6);
-                z8 = m + z6 + ((s32) (((s64) v1 * w2 + 0x800) >> 12) >> 6);
+                pushLength = alongLength << 1;
+                slideX = hitX + restX + ((s32) (((s64) normalX * pushLength + 0x800) >> 12) >> 6);
+                slideZ = hitZ + restZ + ((s32) (((s64) normalZ * pushLength + 0x800) >> 12) >> 6);
             }
         }
-        a->mUnk_24.x = w.x + (x7 >> 6);
-        a->mUnk_24.y = b->y;
-        a->mUnk_24.z = w.z + (z7 >> 6);
-        a->mUnk_18.x = w.x + (n >> 6);
-        a->mUnk_18.y = b->y;
-        a->mUnk_18.z = w.z + (m >> 6);
-        a->mUnk_30.x = w.x + (x8 >> 6);
-        a->mUnk_30.y = b->y;
-        a->mUnk_30.z = w.z + (z8 >> 6);
-        p2 = func_01ffc51c_inline2(a, i1, j1);
-        a->mUnk_3c = p2->mUnk_00;
-        a->mUnk_40 = p2->mUnk_04;
-        a->mUnk_14 = 1;
+        probe->mUnk_24.x = origin.x + (contactX >> 6);
+        probe->mUnk_24.y = start->y;
+        probe->mUnk_24.z = origin.z + (contactZ >> 6);
+        probe->mUnk_18.x = origin.x + (hitX >> 6);
+        probe->mUnk_18.y = start->y;
+        probe->mUnk_18.z = origin.z + (hitZ >> 6);
+        probe->mUnk_30.x = origin.x + (slideX >> 6);
+        probe->mUnk_30.y = start->y;
+        probe->mUnk_30.z = origin.z + (slideZ >> 6);
+        hitAttr = GetProbeCellAttr(probe, hitCol, hitRow);
+        probe->mUnk_3c = hitAttr->mUnk_00;
+        probe->mUnk_40 = hitAttr->mUnk_04;
+        probe->mUnk_14 = TRUE;
     }
-    return 1;
+    return TRUE;
 }

@@ -1,49 +1,52 @@
 #include "itcm/code_01ffe218.h"
+#include "itcm/code_01ffe2dc.h"
 
 #pragma thumb off
 
-extern "C" s32 func_01ffe218(Unk02058450E *a, s32 *b, s32 *c, s32 *d) {
-    s32 m = func_01ffe2dc(a, b, c, d, a->mUnk_08);
-    if (m != 0) {
-        s32 k = 0;
-        s32 e = a->mUnk_08;
+// Retries with a smaller radius until the overlapped sides leave a way to push out.
+extern "C" s32 GetProbePushSides(Unk02058450E *probe, s32 *pos, s32 *bounds, s32 *cell) {
+    s32 sides = GetWallOverlapSides(probe, pos, bounds, cell, probe->mUnk_08);
+    if (sides != 0) {
+        s32 count = 0;
+        s32 radius = probe->mUnk_08;
         do {
-            if (m & 1) {
-                if (m & 16) {
-                    m &= ~17;
+            if (sides & WALL_SIDE_POS_Z) {
+                if (sides & WALL_SIDE_NEG_Z) {
+                    sides &= ~(WALL_SIDE_POS_Z | WALL_SIDE_NEG_Z);
                 }
             }
-            if (m & 4) {
-                if (m & 64) {
-                    m &= ~68;
+            if (sides & WALL_SIDE_POS_X) {
+                if (sides & WALL_SIDE_NEG_X) {
+                    sides &= ~(WALL_SIDE_POS_X | WALL_SIDE_NEG_X);
                 }
             }
-            k = 0;
-            if (m & 2) {
-                k++;
+            count = 0;
+            if (sides & WALL_SIDE_POS_X_POS_Z) {
+                count++;
             }
-            if (m & 128) {
-                k++;
+            if (sides & WALL_SIDE_NEG_X_POS_Z) {
+                count++;
             }
-            if (m & 8) {
-                k++;
+            if (sides & WALL_SIDE_POS_X_NEG_Z) {
+                count++;
             }
-            if (m & 32) {
-                k++;
+            if (sides & WALL_SIDE_NEG_X_NEG_Z) {
+                count++;
             }
-            if (k > 1) {
-                m &= ~170;
+            if (count > 1) {
+                sides &=
+                    ~(WALL_SIDE_POS_X_POS_Z | WALL_SIDE_POS_X_NEG_Z | WALL_SIDE_NEG_X_NEG_Z | WALL_SIDE_NEG_X_POS_Z);
             }
-            if (m != 0) {
-                return m;
+            if (sides != 0) {
+                return sides;
             }
-            e -= 0x400;
-            if (e <= 0) {
+            radius -= 0x400;
+            if (radius <= 0) {
                 break;
             }
-            m = func_01ffe2dc(a, b, c, d, e);
-        } while (m != 0);
-        return 0x1000;
+            sides = GetWallOverlapSides(probe, pos, bounds, cell, radius);
+        } while (sides != 0);
+        return WALL_SIDES_STUCK;
     }
-    return m;
+    return sides;
 }

@@ -8,7 +8,7 @@
 s32 IsOverlappingFlat(Unk020651f8 *shape, Unk020651f8 *other) {
     Vec3 delta;
     s32 extentSum = shape->mScaledExtent + other->mScaledExtent;
-    if (func_01ffeb44(shape, &delta, other, extentSum) == 0) {
+    if (TryGetShapeOffset(shape, &delta, other, extentSum) == 0) {
         return FALSE;
     }
     delta.y = 0;
@@ -18,7 +18,7 @@ s32 IsOverlappingFlat(Unk020651f8 *shape, Unk020651f8 *other) {
 s32 IsOverlappingWithHeightSlack(Unk020651f8 *shape, Unk020651f8 *other, s32 heightSlack) {
     Vec3 delta;
     s32 extentSum = shape->mScaledExtent + other->mScaledExtent;
-    if (func_01ffeb44(shape, &delta, other, extentSum) == 0) {
+    if (TryGetShapeOffset(shape, &delta, other, extentSum) == 0) {
         return FALSE;
     }
     if (delta.y < 0) {

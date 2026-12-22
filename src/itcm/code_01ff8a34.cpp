@@ -32,496 +32,497 @@
 
 #pragma thumb off
 
-static inline Vec3 func_01ff9620_inline(Vec3 *p) {
-    Vec3 x;
-    x.x = p->x & -0x200;
-    x.y = p->y & -0x200;
-    x.z = p->z & -0x200;
-    return x;
+static inline Vec3 RoundDownPosition(Vec3 *source) {
+    Vec3 rounded;
+    rounded.x = source->x & -0x200;
+    rounded.y = source->y & -0x200;
+    rounded.z = source->z & -0x200;
+    return rounded;
 }
 
-void func_01ff9620(Unk02003260A *a) {
-    Vec3 v;
-    Vec3 t;
-    Vec3 u;
-    Vec3 u2;
-    Vec3 u3;
-    Vec3 w;
+void func_01ff9620(Unk02003260A *character) {
+    Vec3 position;
+    Vec3 freePos;
+    Vec3 freePosCopy;
+    Vec3 basePos;
+    Vec3 ownPos;
+    Vec3 offset;
 
-    if (func_02012ac0((UnkStruct_02007bc4 *) a) != 0) {
+    if (func_02012ac0((UnkStruct_02007bc4 *) character) != 0) {
         return;
     }
-    if ((a->mUnk_418 & 0xe000) != 0) {
+    if ((character->mUnk_418 & 0xe000) != 0) {
         return;
     }
-    v.z = 0;
-    v.y = 0;
-    v.x = 0;
-    if (a->mUnk_5f0 == 7) {
-        if (((UnkStruct_02007bc4 *) a)->func_02011824(&t) != 0) {
-            u = t;
-            func_020b144c(&v, &u);
+    position.z = 0;
+    position.y = 0;
+    position.x = 0;
+    if (character->mUnk_5f0 == 7) {
+        if (((UnkStruct_02007bc4 *) character)->func_02011824(&freePos) != 0) {
+            freePosCopy = freePos;
+            func_020b144c(&position, &freePosCopy);
         } else {
-            u2 = *a->vfunc_130();
-            func_020b144c(&v, &u2);
+            basePos = *character->vfunc_130();
+            func_020b144c(&position, &basePos);
         }
-        v.y = 0;
+        position.y = 0;
     } else {
-        u3 = *a->vfunc_130();
-        func_020b144c(&v, &u3);
-        w.x = a->mUnk_670;
-        w.y = a->mUnk_674;
-        w.z = a->mUnk_678;
-        func_020b1434(&v, &w);
-        v.y = 0;
+        ownPos = *character->vfunc_130();
+        func_020b144c(&position, &ownPos);
+        offset.x = character->mUnk_670;
+        offset.y = character->mUnk_674;
+        offset.z = character->mUnk_678;
+        func_020b1434(&position, &offset);
+        position.y = 0;
     }
-    a->mUnk_4d8 = func_01ff9620_inline(&v);
-    func_01ffef2c((Unk02090a0c *) &a->mUnk_4d4);
+    character->mUnk_4d8 = RoundDownPosition(&position);
+    func_01ffef2c((Unk02090a0c *) &character->mUnk_4d4);
 }
 
-enum Unk01ff91f0B { Unk01ff91f0B_0, Unk01ff91f0B_1 };
+enum ProbeFlag { PROBE_FLAG_OFF, PROBE_FLAG_ON };
 
-static inline s32 func_01ff91f0_inline(Unk02058450E *a, Vec3 *b) {
-    s32 r = func_02058540(a, b, 0x80000033);
-    if ((r & 0x80000000) == 0) {
-        r = 0;
+static inline s32 GetCharacterFlowCollisionBitsAt(Unk02058450E *probe, Vec3 *point) {
+    s32 bits = func_02058540(probe, point, 0x80000033);
+    if ((bits & 0x80000000) == 0) {
+        bits = 0;
     }
-    return r;
+    return bits;
 }
 
-enum Unk01ff91f0C { Unk01ff91f0C_0 };
+enum MapHeightValue { MAP_HEIGHT_ZERO };
 
-Vec3 func_01ff91f0(Unk02003260A *b) {
-    Vec3 v;
-    Vec3 w;
-    Vec3 x;
-    Vec3 y;
-    Vec3 z;
-    s32 r;
-    s32 m;
-    Unk01ff91f0B e;
-    Unk01ff91f0B f;
-    UnkStruct_02053f40 *p;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 k;
-    Unk02003260N *h;
+Vec3 func_01ff91f0(Unk02003260A *character) {
+    Vec3 position;
+    Vec3 velocity;
+    Vec3 push;
+    Vec3 kept;
+    Vec3 pushDir;
+    s32 speed;
+    s32 pushLength;
+    ProbeFlag flowLocked;
+    ProbeFlag onFlow;
+    UnkStruct_02053f40 *camera;
+    s32 pointX;
+    s32 pointY;
+    s32 pointZ;
+    s32 mapParamFlag;
+    Unk02003260N *mapParam;
 
-    v = *b->vfunc_130();
-    r = b->mUnk_66c;
-    w = b->mUnk_650;
-    if (VEC_Mag(&w) > 0) {
-        func_020b12fc(&w, r);
+    position = *character->vfunc_130();
+    speed = character->mUnk_66c;
+    velocity = character->mUnk_650;
+    if (VEC_Mag(&velocity) > 0) {
+        func_020b12fc(&velocity, speed);
     }
-    if (b->mUnk_750 == 4) {
-        h = ((Unk02003260C *) b->mUnk_2f8)->mUnk_1a68;
-        k = h != 0 ? h->mUnk_16 != 0 : 0;
-        if (k != 0) {
-            p = data_020f18c8->vfunc_94(b->mUnk_558);
-            if (b->mUnk_7fc == 0) {
-                Unk02053e88A t = func_02053dd0((u8 *) p, (Unk02003260C *) b->mUnk_2f8);
-                b->mUnk_7f0 = t.x;
-                b->mUnk_7f4 = t.y;
-                b->mUnk_7f8 = t.z;
+    if (character->mUnk_750 == 4) {
+        mapParam = ((Unk02003260C *) character->mUnk_2f8)->mUnk_1a68;
+        mapParamFlag = mapParam != NULL ? mapParam->mUnk_16 != 0 : FALSE;
+        if (mapParamFlag != 0) {
+            camera = data_020f18c8->vfunc_94(character->mUnk_558);
+            if (character->mUnk_7fc == 0) {
+                Unk02053e88A firstViewPos = func_02053dd0((u8 *) camera, (Unk02003260C *) character->mUnk_2f8);
+                character->mUnk_7f0 = firstViewPos.x;
+                character->mUnk_7f4 = firstViewPos.y;
+                character->mUnk_7f8 = firstViewPos.z;
             }
-            Unk02053e88A t = func_02053dd0((u8 *) p, (Unk02003260C *) b->mUnk_2f8);
-            w.z = 0;
-            w.y = 0;
-            w.x = 0;
-            v1 = t.x;
-            v2 = t.y;
-            v3 = t.z;
-            Vec3 u;
-            Unk02053e88A e = func_02053e88(p);
-            u = e;
-            func_020b144c(&v, &u);
-            b->mUnk_7f0 = v1;
-            b->mUnk_7f4 = v2;
-            b->mUnk_7f8 = v3;
-            b->mUnk_7fc = 1;
+            Unk02053e88A viewPos = func_02053dd0((u8 *) camera, (Unk02003260C *) character->mUnk_2f8);
+            velocity.z = 0;
+            velocity.y = 0;
+            velocity.x = 0;
+            pointX = viewPos.x;
+            pointY = viewPos.y;
+            pointZ = viewPos.z;
+            Vec3 cameraTarget;
+            Unk02053e88A cameraTargetResult = func_02053e88(camera);
+            cameraTarget = cameraTargetResult;
+            func_020b144c(&position, &cameraTarget);
+            character->mUnk_7f0 = pointX;
+            character->mUnk_7f4 = pointY;
+            character->mUnk_7f8 = pointZ;
+            character->mUnk_7fc = 1;
         }
     }
-    if ((b->mUnk_464 == 0 || (b->mUnk_418 & 0x40000) != 0) && b->mUnk_48c == 1) {
-        Unk02053e88A t = GetFlowPushAt((Unk02058450E *) &b->mUnk_2fc, b->vfunc_130(), b->mUnk_600);
-        x = t;
-        m = VEC_Mag(&x);
-        e = Unk01ff91f0B_0;
-        f = Unk01ff91f0B_0;
-        if (m > 0) {
-            if (func_01ff91f0_inline((Unk02058450E *) &b->mUnk_2fc, &v) & 0x80000000) {
-                f = Unk01ff91f0B_1;
+    if ((character->mUnk_464 == 0 || (character->mUnk_418 & 0x40000) != 0) && character->mUnk_48c == 1) {
+        Unk02053e88A flowPush =
+            GetFlowPushAt((Unk02058450E *) &character->mUnk_2fc, character->vfunc_130(), character->mUnk_600);
+        push = flowPush;
+        pushLength = VEC_Mag(&push);
+        flowLocked = PROBE_FLAG_OFF;
+        onFlow = PROBE_FLAG_OFF;
+        if (pushLength > 0) {
+            if (GetCharacterFlowCollisionBitsAt((Unk02058450E *) &character->mUnk_2fc, &position) & 0x80000000) {
+                onFlow = PROBE_FLAG_ON;
             }
         }
-        if (f != 0) {
-            if (IsFlowLockedAt((Unk02058450E *) &b->mUnk_2fc, &v) != 0) {
-                e = Unk01ff91f0B_1;
+        if (onFlow != 0) {
+            if (IsFlowLockedAt((Unk02058450E *) &character->mUnk_2fc, &position) != 0) {
+                flowLocked = PROBE_FLAG_ON;
             }
         }
-        if (e != 0) {
-            w.z = 0;
-            w.y = 0;
-            w.x = 0;
+        if (flowLocked != 0) {
+            velocity.z = 0;
+            velocity.y = 0;
+            velocity.x = 0;
         }
-        if (m > 0) {
-            if (r > m) {
-                func_020b1434(&w, &x);
+        if (pushLength > 0) {
+            if (speed > pushLength) {
+                func_020b1434(&velocity, &push);
             } else {
-                y = w;
-                if (VEC_Mag(&y) > 0) {
-                    z = x;
-                    func_020b132c(&z);
-                    r = VEC_DotProduct(&y, &z);
-                    if (r < 0) {
-                        r = -r;
+                kept = velocity;
+                if (VEC_Mag(&kept) > 0) {
+                    pushDir = push;
+                    func_020b132c(&pushDir);
+                    speed = VEC_DotProduct(&kept, &pushDir);
+                    if (speed < 0) {
+                        speed = -speed;
                     }
-                    func_020b12fc(&y, r);
-                    Vec3 u;
-                    Vec3 t;
-                    t = w;
-                    u = *func_020b141c(&t, &y);
-                    func_020b144c(&y, &u);
+                    func_020b12fc(&kept, speed);
+                    Vec3 rest;
+                    Vec3 velocityCopy;
+                    velocityCopy = velocity;
+                    rest = *func_020b141c(&velocityCopy, &kept);
+                    func_020b144c(&kept, &rest);
                 }
-                Vec3 u;
-                Vec3 t;
-                t = y;
-                u = *func_020b1434(&t, &x);
-                func_020b144c(&w, &u);
+                Vec3 total;
+                Vec3 keptCopy;
+                keptCopy = kept;
+                total = *func_020b1434(&keptCopy, &push);
+                func_020b144c(&velocity, &total);
             }
         }
     }
-    func_020b1434(&v, &w);
-    v.y = v.y + b->mUnk_65c;
-    if (v.y < 0) {
-        v.y = 0;
+    func_020b1434(&position, &velocity);
+    position.y = position.y + character->mUnk_65c;
+    if (position.y < 0) {
+        position.y = 0;
     }
-    if (b->mUnk_2f8 != 0) {
-        const Vec3 &t = func_0205683c(&b->mUnk_2f8);
-        v1 = t.x;
-        Unk01ff91f0C n = (Unk01ff91f0C) t.y;
-        v3 = t.z;
-        Vec3 a1;
-        Vec3 u;
-        u = func_02056824(&b->mUnk_2f8);
-        a1.x = v1;
-        a1.y = n;
-        a1.z = v3;
-        Vec3 *q = func_020b1434(&a1, &u);
-        s32 g = q->x;
-        s32 h = q->z;
-        if (v.x < v1) {
-            v.x = v1;
-        } else if (v.x > g - 1) {
-            v.x = g - 1;
+    if (character->mUnk_2f8 != NULL) {
+        const Vec3 &mapOrigin = func_0205683c(&character->mUnk_2f8);
+        pointX = mapOrigin.x;
+        MapHeightValue originY = (MapHeightValue) mapOrigin.y;
+        pointZ = mapOrigin.z;
+        Vec3 corner;
+        Vec3 mapSize;
+        mapSize = func_02056824(&character->mUnk_2f8);
+        corner.x = pointX;
+        corner.y = originY;
+        corner.z = pointZ;
+        Vec3 *farCorner = func_020b1434(&corner, &mapSize);
+        s32 maxX = farCorner->x;
+        s32 maxZ = farCorner->z;
+        if (position.x < pointX) {
+            position.x = pointX;
+        } else if (position.x > maxX - 1) {
+            position.x = maxX - 1;
         }
-        if (v.z < v3) {
-            v.z = v3;
-        } else if (v.z > h - 1) {
-            v.z = h - 1;
+        if (position.z < pointZ) {
+            position.z = pointZ;
+        } else if (position.z > maxZ - 1) {
+            position.z = maxZ - 1;
         }
     }
-    return v;
+    return position;
 }
 
-s32 func_01ff90a0(Unk020075cc *a) {
-    s32 e;
-    s32 r;
-    s32 f;
-    s32 h;
-    s32 q;
-    s32 d;
-    s32 c;
-    s32 l;
-    s32 k;
-    s32 n;
-    s32 u;
-    s32 t;
-    s32 w;
-    s32 g;
+s32 func_01ff90a0(Unk020075cc *fade) {
+    s32 startRed;
+    s32 red;
+    s32 startGreen;
+    s32 startBlue;
+    s32 ratio;
+    s32 alphaDelta;
+    s32 startColor;
+    s32 blue;
+    s32 alpha;
+    s32 remaining;
+    s32 startAlpha;
+    s32 total;
+    s32 endColor;
+    s32 green;
 
-    n = a->mUnk_0c;
-    if (n > 0) {
-        t = a->mUnk_10;
-        func_020b11e8(0x4000, t);
-        c = a->mUnk_02;
-        u = a->mUnk_07;
-        d = a->mUnk_08 - u;
-        e = c & 0x1f;
-        f = (c & 0x3e0) >> 5;
-        h = (c & 0x7c00) >> 10;
-        w = a->mUnk_04;
-        q = (t - n) * func_020b11c4();
-        s32 x = (w & 0x1f) - e;
-        s32 y = ((w & 0x3e0) >> 5) - f;
-        s32 z = ((w & 0x7c00) >> 10) - h;
-        r = e + ((x * q) >> 14);
-        g = f + ((y * q) >> 14);
-        l = h + ((z * q) >> 14);
-        k = u + ((d * q) >> 14);
-        if (r > 31) {
-            r = 31;
-        } else if (r < 0) {
-            r = 0;
+    remaining = fade->mUnk_0c;
+    if (remaining > 0) {
+        total = fade->mUnk_10;
+        func_020b11e8(0x4000, total);
+        startColor = fade->mUnk_02;
+        startAlpha = fade->mUnk_07;
+        alphaDelta = fade->mUnk_08 - startAlpha;
+        startRed = startColor & 0x1f;
+        startGreen = (startColor & 0x3e0) >> 5;
+        startBlue = (startColor & 0x7c00) >> 10;
+        endColor = fade->mUnk_04;
+        ratio = (total - remaining) * func_020b11c4();
+        s32 redDelta = (endColor & 0x1f) - startRed;
+        s32 greenDelta = ((endColor & 0x3e0) >> 5) - startGreen;
+        s32 blueDelta = ((endColor & 0x7c00) >> 10) - startBlue;
+        red = startRed + ((redDelta * ratio) >> 14);
+        green = startGreen + ((greenDelta * ratio) >> 14);
+        blue = startBlue + ((blueDelta * ratio) >> 14);
+        alpha = startAlpha + ((alphaDelta * ratio) >> 14);
+        if (red > 31) {
+            red = 31;
+        } else if (red < 0) {
+            red = 0;
         }
-        if (g > 31) {
-            g = 31;
-        } else if (g < 0) {
-            g = 0;
+        if (green > 31) {
+            green = 31;
+        } else if (green < 0) {
+            green = 0;
         }
-        if (l > 31) {
-            l = 31;
-        } else if (l < 0) {
-            l = 0;
+        if (blue > 31) {
+            blue = 31;
+        } else if (blue < 0) {
+            blue = 0;
         }
-        if (k > 31) {
-            k = 31;
-        } else if (k < 0) {
-            k = 0;
+        if (alpha > 31) {
+            alpha = 31;
+        } else if (alpha < 0) {
+            alpha = 0;
         }
-        a->mUnk_00 = r | (g << 5) | (l << 10);
-        a->mUnk_06 = k;
-        a->mUnk_0c = a->mUnk_0c - 1;
-        if (a->mUnk_0c == 0) {
-            a->mUnk_00 = a->mUnk_04;
-            a->mUnk_06 = a->mUnk_08;
+        fade->mUnk_00 = red | (green << 5) | (blue << 10);
+        fade->mUnk_06 = alpha;
+        fade->mUnk_0c = fade->mUnk_0c - 1;
+        if (fade->mUnk_0c == 0) {
+            fade->mUnk_00 = fade->mUnk_04;
+            fade->mUnk_06 = fade->mUnk_08;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b) {
-    s32 h;
-    s32 j;
-    s32 q;
-    s32 f;
-    s32 q0;
-    s32 q1;
-    s32 q2;
-    s32 q3;
-    s32 q4;
-    u16 *d;
-    s32 n;
+BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data) {
+    s32 hasWhite;
+    s32 hasTint;
+    s32 whiteRed;
+    s32 tintRed;
+    s32 whiteGreen;
+    s32 whiteBlue;
+    s32 tintGreen;
+    s32 tintBlue;
+    s32 tintWeight;
+    u16 *dest;
+    s32 value;
     s32 i;
-    s32 v;
-    s32 r;
-    s32 g;
-    s32 l;
-    u16 *s;
-    u32 c;
-    h = a->mUnk_0e != 0;
-    j = a->mUnk_0c != 0;
-    if (h == 0 && j == 0) {
-        func_020b6468(a);
-        return 0;
+    s32 color;
+    s32 red;
+    s32 green;
+    s32 blue;
+    u16 *source;
+    u32 size;
+    hasWhite = palette->mUnk_0e != 0;
+    hasTint = palette->mUnk_0c != 0;
+    if (hasWhite == 0 && hasTint == 0) {
+        func_020b6468(palette);
+        return FALSE;
     }
-    if (h != 0) {
-        q = FX_DivS32((a->mUnk_0e & 0x1f) << 14, 31);
-        q0 = FX_DivS32((a->mUnk_0e & 0x3e0) >> 5 << 14, 31);
-        q1 = FX_DivS32((a->mUnk_0e & 0x7c00) >> 10 << 14, 31);
+    if (hasWhite != 0) {
+        whiteRed = FX_DivS32((palette->mUnk_0e & 0x1f) << 14, 31);
+        whiteGreen = FX_DivS32((palette->mUnk_0e & 0x3e0) >> 5 << 14, 31);
+        whiteBlue = FX_DivS32((palette->mUnk_0e & 0x7c00) >> 10 << 14, 31);
     }
-    if (j != 0) {
-        n = a->mUnk_10;
-        q2 = (n & 0x3e0) >> 5;
-        f = n & 0x1f;
-        q3 = (n & 0x7c00) >> 10;
-        q4 = FX_DivS32(a->mUnk_0c << 14, 31);
+    if (hasTint != 0) {
+        value = palette->mUnk_10;
+        tintGreen = (value & 0x3e0) >> 5;
+        tintRed = value & 0x1f;
+        tintBlue = (value & 0x7c00) >> 10;
+        tintWeight = FX_DivS32(palette->mUnk_0c << 14, 31);
     }
-    c = b->mUnk_0c->mUnk_04;
-    n = c >> 1;
-    d = a->mUnk_14;
-    s = (u16 *) b->mUnk_0c->mUnk_00;
-    if (j == 0) {
-        for (i = 0; i < n; i++) {
-            v = *(s++);
-            r = v & 0x1f;
-            g = (v & 0x3e0) >> 5;
-            l = (v & 0x7c00) >> 10;
-            r = r + ((31 - r) * q >> 14);
-            g = g + ((31 - g) * q0 >> 14);
-            l = l + ((31 - l) * q1 >> 14);
-            if (r > 31) {
-                r = 31;
-            } else if (r < 0) {
-                r = 0;
+    size = data->mUnk_0c->mUnk_04;
+    value = size >> 1;
+    dest = palette->mColors;
+    source = (u16 *) data->mUnk_0c->mUnk_00;
+    if (hasTint == 0) {
+        for (i = 0; i < value; i++) {
+            color = *(source++);
+            red = color & 0x1f;
+            green = (color & 0x3e0) >> 5;
+            blue = (color & 0x7c00) >> 10;
+            red = red + ((31 - red) * whiteRed >> 14);
+            green = green + ((31 - green) * whiteGreen >> 14);
+            blue = blue + ((31 - blue) * whiteBlue >> 14);
+            if (red > 31) {
+                red = 31;
+            } else if (red < 0) {
+                red = 0;
             }
-            if (g > 31) {
-                g = 31;
-            } else if (g < 0) {
-                g = 0;
+            if (green > 31) {
+                green = 31;
+            } else if (green < 0) {
+                green = 0;
             }
-            if (l > 31) {
-                l = 31;
-            } else if (l < 0) {
-                l = 0;
+            if (blue > 31) {
+                blue = 31;
+            } else if (blue < 0) {
+                blue = 0;
             }
-            *(d++) = r | g << 5 | l << 10;
+            *(dest++) = red | green << 5 | blue << 10;
         }
 
-    } else if (h == 0) {
-        for (i = 0; i < n; i++) {
-            v = *(s++);
-            r = v & 0x1f;
-            g = (v & 0x3e0) >> 5;
-            l = (v & 0x7c00) >> 10;
-            r = r + ((f - r) * q4 >> 14);
-            g = g + ((q2 - g) * q4 >> 14);
-            l = l + ((q3 - l) * q4 >> 14);
-            if (r > 31) {
-                r = 31;
-            } else if (r < 0) {
-                r = 0;
+    } else if (hasWhite == 0) {
+        for (i = 0; i < value; i++) {
+            color = *(source++);
+            red = color & 0x1f;
+            green = (color & 0x3e0) >> 5;
+            blue = (color & 0x7c00) >> 10;
+            red = red + ((tintRed - red) * tintWeight >> 14);
+            green = green + ((tintGreen - green) * tintWeight >> 14);
+            blue = blue + ((tintBlue - blue) * tintWeight >> 14);
+            if (red > 31) {
+                red = 31;
+            } else if (red < 0) {
+                red = 0;
             }
-            if (g > 31) {
-                g = 31;
-            } else if (g < 0) {
-                g = 0;
+            if (green > 31) {
+                green = 31;
+            } else if (green < 0) {
+                green = 0;
             }
-            if (l > 31) {
-                l = 31;
-            } else if (l < 0) {
-                l = 0;
+            if (blue > 31) {
+                blue = 31;
+            } else if (blue < 0) {
+                blue = 0;
             }
-            *(d++) = r | g << 5 | l << 10;
+            *(dest++) = red | green << 5 | blue << 10;
         }
 
     } else {
-        for (i = 0; i < n; i++) {
-            v = *(s++);
-            r = v & 0x1f;
-            g = (v & 0x3e0) >> 5;
-            l = (v & 0x7c00) >> 10;
-            r = r + ((31 - r) * q >> 14);
-            g = g + ((31 - g) * q0 >> 14);
-            l = l + ((31 - l) * q1 >> 14);
-            r = r + ((f - r) * q4 >> 14);
-            g = g + ((q2 - g) * q4 >> 14);
-            l = l + ((q3 - l) * q4 >> 14);
-            if (r > 31) {
-                r = 31;
-            } else if (r < 0) {
-                r = 0;
+        for (i = 0; i < value; i++) {
+            color = *(source++);
+            red = color & 0x1f;
+            green = (color & 0x3e0) >> 5;
+            blue = (color & 0x7c00) >> 10;
+            red = red + ((31 - red) * whiteRed >> 14);
+            green = green + ((31 - green) * whiteGreen >> 14);
+            blue = blue + ((31 - blue) * whiteBlue >> 14);
+            red = red + ((tintRed - red) * tintWeight >> 14);
+            green = green + ((tintGreen - green) * tintWeight >> 14);
+            blue = blue + ((tintBlue - blue) * tintWeight >> 14);
+            if (red > 31) {
+                red = 31;
+            } else if (red < 0) {
+                red = 0;
             }
-            if (g > 31) {
-                g = 31;
-            } else if (g < 0) {
-                g = 0;
+            if (green > 31) {
+                green = 31;
+            } else if (green < 0) {
+                green = 0;
             }
-            if (l > 31) {
-                l = 31;
-            } else if (l < 0) {
-                l = 0;
+            if (blue > 31) {
+                blue = 31;
+            } else if (blue < 0) {
+                blue = 0;
             }
-            *(d++) = r | g << 5 | l << 10;
+            *(dest++) = red | green << 5 | blue << 10;
         }
     }
-    DC_FlushRange(a->mUnk_14, b->mUnk_0c->mUnk_04);
-    if (func_020b63a0((Unk020b63a0 *) a) == 0) {
-        func_020b62ac((Unk020b62ac *) a, 0, b->mUnk_0c->mUnk_04);
+    DC_FlushRange(palette->mColors, data->mUnk_0c->mUnk_04);
+    if (func_020b63a0((Unk020b63a0 *) palette) == 0) {
+        func_020b62ac((Unk020b62ac *) palette, 0, data->mUnk_0c->mUnk_04);
     }
-    func_020b5f7c((Unk020b60f8 *) a, (s32) a->mUnk_14, b->mUnk_0c->mUnk_04);
-    return 1;
+    func_020b5f7c((Unk020b60f8 *) palette, (s32) palette->mColors, data->mUnk_0c->mUnk_04);
+    return TRUE;
 }
 
-void func_01ff8bbc(Unk01ff8bbc *a) {
-    ZSort *n;
-    s32 v;
-    s32 w;
-    s32 w2;
-    s32 c;
-    s32 x;
-    s32 y;
-    s32 z;
-    ZSort *p;
+void DrawZSortList(Unk01ff8bbc *camera) {
+    ZSort *next;
+    s32 posX;
+    s32 leftBound;
+    s32 rightBound;
+    s32 polygonId;
+    s32 rightId;
+    s32 leftId;
+    s32 middleId;
+    ZSort *entry;
     s32 k;
 
     func_020b11e8(data_020f1890 + data_020f188c, 3);
-    func_02007330(&a->mUnk_44);
-    w = func_020b11c4();
-    w2 = w * 2;
-    x = 23;
-    y = 23;
-    z = 63;
-    p = data_020f1894;
-    while (p != 0) {
-        c = p->mUnk_2c;
-        if (c == -1) {
-            v = p->vfunc_08()->x;
-            if (v > w2) {
-                c = x;
-                x++;
-                if (x == 64) {
-                    x = 63;
+    func_02007330(&camera->mUnk_44);
+    leftBound = func_020b11c4();
+    rightBound = leftBound * 2;
+    rightId = 23;
+    leftId = 23;
+    middleId = 63;
+    entry = data_020f1894;
+    while (entry != NULL) {
+        polygonId = entry->mUnk_2c;
+        if (polygonId == -1) {
+            posX = entry->vfunc_08()->x;
+            if (posX > rightBound) {
+                polygonId = rightId;
+                rightId++;
+                if (rightId == 64) {
+                    rightId = 63;
                 }
-            } else if (v < w) {
-                c = y;
-                y++;
-                if (y == 64) {
-                    y = 63;
+            } else if (posX < leftBound) {
+                polygonId = leftId;
+                leftId++;
+                if (leftId == 64) {
+                    leftId = 63;
                 }
             } else {
-                c = z;
-                z--;
-                if (z < 23) {
-                    z = 23;
+                polygonId = middleId;
+                middleId--;
+                if (middleId < 23) {
+                    middleId = 23;
                 }
             }
         }
-        func_02007230((Unk02007230 *) &a->mUnk_44, (Unk02007230 *) &p->mUnk_0c, c);
-        p->vfunc_0c();
-        n = p->mUnk_04;
-        p->mUnk_04 = 0;
-        p->mUnk_08 = 0;
-        p = n;
+        func_02007230((Unk02007230 *) &camera->mUnk_44, (Unk02007230 *) &entry->mUnk_0c, polygonId);
+        entry->vfunc_0c();
+        next = entry->mUnk_04;
+        entry->mUnk_04 = NULL;
+        entry->mUnk_08 = NULL;
+        entry = next;
     }
-    data_020f1894 = 0;
+    data_020f1894 = NULL;
     reg_G3_MTX_POP = 1;
 }
 
-void func_01ff8b04(Billboard *a) {
-    s32 r;
+void func_01ff8b04(Billboard *billboard) {
+    s32 cell;
 
-    if (a->mUnk_30 == 0) {
+    if (billboard->mUnk_30 == NULL) {
         return;
     }
-    a->mUnk_84 = a->mUnk_84 | 0x100;
-    if (a->mUnk_84 & 0x10) {
-        func_01ff8000(&a->mUnk_2a0, a->mUnk_30, &a->mUnk_58, &a->mUnk_64, 0);
-        r = a->mUnk_2a0.mUnk_00;
-        if ((a->mUnk_84 & 0x40) != 0 || a->mUnk_86 != r) {
-            func_01ff8a34(a, r);
-            a->mUnk_86 = r;
+    billboard->mUnk_84 = billboard->mUnk_84 | 0x100;
+    if (billboard->mUnk_84 & 0x10) {
+        AdvanceAnim(&billboard->mUnk_2a0, billboard->mUnk_30, &billboard->mUnk_58, &billboard->mUnk_64, FALSE);
+        cell = billboard->mUnk_2a0.mUnk_00;
+        if ((billboard->mUnk_84 & 0x40) != 0 || billboard->mUnk_86 != cell) {
+            QueueBillboardCellLoad(billboard, cell);
+            billboard->mUnk_86 = cell;
         }
     } else {
-        func_01ff8000(&a->mUnk_2a0, a->mUnk_30, &a->mUnk_58, &a->mUnk_64, 0);
+        AdvanceAnim(&billboard->mUnk_2a0, billboard->mUnk_30, &billboard->mUnk_58, &billboard->mUnk_64, FALSE);
     }
-    a->mUnk_84 = a->mUnk_84 & ~0x40;
-    a->mUnk_84 = a->mUnk_84 | 0x80;
+    billboard->mUnk_84 = billboard->mUnk_84 & ~0x40;
+    billboard->mUnk_84 = billboard->mUnk_84 | 0x80;
 }
 
-void func_01ff8a34(Billboard *a, u32 b) {
-    s32 s;
-    Unk01ff8a34B *p;
-    u32 n;
-    s32 d;
+void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {
+    s32 loadedSize;
+    Unk01ff8a34B *parts;
+    u32 partCount;
+    s32 texAddress;
     u32 i;
-    u32 v;
-    u32 m;
-    Unk020b60f8B *e;
+    u32 size;
+    u32 irqMask;
+    Unk020b60f8B *texture;
 
-    p = (Unk01ff8a34B *) a->mUnk_38[b].mUnk_00;
-    s = 0;
-    d = func_020b63b8((Unk020b63a0 *) &a->mUnk_3c);
-    n = a->mUnk_38[b].mUnk_04;
-    m = reg_OS_IE;
-    OS_SetIrqMask(m & ~1);
+    parts = (Unk01ff8a34B *) billboard->mUnk_38[cell].mUnk_00;
+    loadedSize = 0;
+    texAddress = func_020b63b8((Unk020b63a0 *) &billboard->mUnk_3c);
+    partCount = billboard->mUnk_38[cell].mUnk_04;
+    irqMask = reg_OS_IE;
+    OS_SetIrqMask(irqMask & ~1);
     func_020b6750(data_020f5008, 0x84);
-    for (i = 0; i < n; i++) {
-        e = &a->mUnk_34[p[i].mUnk_00];
-        v = e->mUnk_04;
-        func_020b6674(data_020f5008, 0x85, a->mUnk_34[p[i].mUnk_00].mUnk_00, d + s, v);
-        s += v;
+    for (i = 0; i < partCount; i++) {
+        texture = &billboard->mUnk_34[parts[i].mUnk_00];
+        size = texture->mUnk_04;
+        func_020b6674(data_020f5008, 0x85, billboard->mUnk_34[parts[i].mUnk_00].mUnk_00, texAddress + loadedSize, size);
+        loadedSize += size;
     }
     func_020b6750(data_020f5008, 0x86);
-    OS_SetIrqMask(m);
+    OS_SetIrqMask(irqMask);
 }

@@ -144,7 +144,7 @@ void func_02065f9c(Unk020f458c *mgr) {
 void func_02065f48(Unk020f458c *mgr, s32 enabled) {
     if (enabled != 0) {
         OS_EnableIrqMask(2);
-        OS_SetIrqFunction(2, func_01ffebe0);
+        OS_SetIrqFunction(2, ApplyLineScrollsAtHBlank);
         GX_HBlankIntr(1);
     } else {
         GX_HBlankIntr(0);

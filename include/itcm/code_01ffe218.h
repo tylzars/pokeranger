@@ -4,6 +4,6 @@
 #include "main/code_02058450.h"
 
 extern "C" {
-s32 func_01ffe2dc(Unk02058450E *a, s32 *b, s32 *c, s32 *d, s32 e);
-s32 func_01ffe218(Unk02058450E *a, s32 *b, s32 *c, s32 *d);
+s32 GetWallOverlapSides(Unk02058450E *probe, s32 *pos, s32 *bounds, s32 *cell, s32 radius);
+s32 GetProbePushSides(Unk02058450E *probe, s32 *pos, s32 *bounds, s32 *cell);
 }

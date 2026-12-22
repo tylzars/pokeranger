@@ -16,15 +16,15 @@ struct Unk01ff8bbc {
     /* 0x44 */ u32 mUnk_44;
 };
 
-struct Unk01ff8cf0 : Unk02007558 {
+struct PaletteBlendBuffer : Unk02007558 {
     /* 0x12 */ u8 pad_12[0x2];
-    /* 0x14 */ u16 mUnk_14[1];
+    /* 0x14 */ u16 mColors[1];
 };
 
-void func_01ff8a34(Billboard *a, u32 b);
-void func_01ff8b04(Billboard *a);
-void func_01ff8bbc(Unk01ff8bbc *a);
-s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b);
-s32 func_01ff90a0(Unk020075cc *a);
-Vec3 func_01ff91f0(Unk02003260A *b);
-void func_01ff9620(Unk02003260A *a);
+void QueueBillboardCellLoad(Billboard *billboard, u32 cell);
+void func_01ff8b04(Billboard *billboard);
+void DrawZSortList(Unk01ff8bbc *camera);
+BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data);
+s32 func_01ff90a0(Unk020075cc *fade);
+Vec3 func_01ff91f0(Unk02003260A *character);
+void func_01ff9620(Unk02003260A *character);

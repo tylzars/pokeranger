@@ -762,7 +762,7 @@ void MapBg::vfunc_3() {
 void func_020542f8(MapBg *a, s32 b, s32 c) {
     a->mUnk_50 = b;
     a->mUnk_52 = c;
-    func_01ffb4f0(a);
+    AdvanceMapBgScroll(a);
 }
 
 void func_020541e0(MapBg *a) {

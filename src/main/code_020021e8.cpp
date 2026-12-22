@@ -25,7 +25,7 @@ s32 func_020021e8(void *a, u32 b, s32 c) {
         __clear(d, 8);
         __clear(e, 8);
         g = x->mUnk_02;
-        func_01ff811c(x, y, d, e);
+        ExecAnimCommands(x, y, d, e);
         x->mUnk_02 = g;
         return 1;
     }

@@ -20,468 +20,470 @@
 
 #pragma thumb off
 
-static inline s32 func_01ffb4f0_inline(s32 x) {
+static inline s32 ComputeAbs(s32 x) {
     return x < 0 ? -x : x;
 }
 
-static inline s32 func_01ffb4f0_inline2(const Unk02096248C *p) {
-    return p->mUnk_28;
+static inline s32 GetBgCellTiles(const Unk02096248C *info) {
+    return info->mUnk_28;
 }
 
-extern "C" Unk01ffc46cA func_01ffc46c(void *p) {
-    Unk02058450E *b = (Unk02058450E *) p;
-    Vec3 v;
-    s32 m;
-    s32 k;
-    VEC_Subtract(&b->mUnk_18, &b->mUnk_24, &v);
-    m = VEC_Mag(&v);
-    if (m == 0) {
-        v.x = v.y = v.z = 0;
+extern "C" Unk01ffc46cA func_01ffc46c(void *probeArg) {
+    Unk02058450E *probe = (Unk02058450E *) probeArg;
+    Vec3 normal;
+    s32 length;
+    s32 scale;
+    VEC_Subtract(&probe->mUnk_18, &probe->mUnk_24, &normal);
+    length = VEC_Mag(&normal);
+    if (length == 0) {
+        normal.x = normal.y = normal.z = 0;
     } else {
-        k = FX_DivS32(0x1000000, m);
-        v.x = MUL_FIXED12_ROUNDED(v.x, k);
-        v.y = MUL_FIXED12_ROUNDED(v.y, k);
-        v.z = MUL_FIXED12_ROUNDED(v.z, k);
+        scale = FX_DivS32(0x1000000, length);
+        normal.x = MUL_FIXED12_ROUNDED(normal.x, scale);
+        normal.y = MUL_FIXED12_ROUNDED(normal.y, scale);
+        normal.z = MUL_FIXED12_ROUNDED(normal.z, scale);
     }
-    return (Unk01ffc46cA &) v;
+    return (Unk01ffc46cA &) normal;
 }
 
-static inline s32 func_01ffb8b4_inline(Unk02096248F *a) {
-    s32 r = 1;
-    if (a != 0) {
-        if (a->mUnk_00 != 2) {
-            r = 0;
+static inline BOOL IsBgAnimAbsentOrHeld(Unk02096248F *command) {
+    s32 idle = TRUE;
+    if (command != NULL) {
+        if (command->mUnk_00 != 2) {
+            idle = FALSE;
         }
     }
-    return r;
+    return idle;
 }
 
-struct Unk01ffb8b4A {
-    s16 mUnk_00[10];
+struct BgAnimBoundsData {
+    s16 mValues[10];
 };
 
-struct Unk01ffb8b4B {
+struct BgAnimSlotSetup {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
     union {
         /* 0c */ Unk02096248D mUnk_0c;
-        /* 0c */ Unk01ffb8b4A mUnk_0cA;
+        /* 0c */ BgAnimBoundsData mUnk_0cA;
     };
     /* 20 */ Unk02096248H mUnk_20;
 };
 
-static inline Unk02003260C *func_01ffc280_inline2(MapMgr *q, Vec3 *b) {
+static inline Unk02003260C *FindProbeMapContaining(MapMgr *mapMgr, Vec3 *point) {
     for (s32 i = 0; i < 4; i++) {
-        if (q->mUnk_6f1c[i] != 0 && q->mUnk_6f1c[i]->vfunc_34(b) != 0) {
-            return q->mUnk_6f1c[i];
+        if (mapMgr->mUnk_6f1c[i] != NULL && mapMgr->mUnk_6f1c[i]->vfunc_34(point) != 0) {
+            return mapMgr->mUnk_6f1c[i];
         }
     }
-    return 0;
+    return NULL;
 }
 
-static inline Vec3 func_01ffc280_inline(Unk02003260C *a) {
-    return a->mUnk_19ec;
+static inline Vec3 GetProbeMapOrigin(Unk02003260C *map) {
+    return map->mUnk_19ec;
 }
 
-extern "C" s32 func_01ffc280(Unk02058450E *a, Vec3 *b, s32 c) {
-    s32 j[2];
-    s32 k[2];
-    Unk02003260C *s = a->mUnk_44;
-    if (s == 0) {
-        a->mUnk_44 = func_01ffc280_inline2(data_020f44bc, b);
-        s = a->mUnk_44;
+extern "C" s32 IsProbeFreeAt(Unk02058450E *probe, Vec3 *position, s32 radius) {
+    s32 localPos[2];
+    s32 cell[2];
+    Unk02003260C *map = probe->mUnk_44;
+    if (map == NULL) {
+        probe->mUnk_44 = FindProbeMapContaining(data_020f44bc, position);
+        map = probe->mUnk_44;
     }
-    if (s == 0) {
-        return 0;
+    if (map == NULL) {
+        return FALSE;
     }
-    Vec3 m = func_01ffc280_inline(s);
-    s32 n[4];
-    j[0] = b->x - m.x;
-    j[1] = b->z - m.z;
-    s32 x = j[0];
-    s32 z = j[1];
-    s32 x2 = j[0];
-    s32 z2 = j[1];
-    s32 o = c + 0x800;
-    x -= o;
-    z -= o;
-    x2 += o;
-    z2 += o;
-    n[0] = x >> 12;
-    n[1] = z >> 12;
-    n[2] = x2 >> 12;
-    n[3] = z2 >> 12;
-    k[0] = j[0] >> 12;
-    k[1] = j[1] >> 12;
-    s32 t = 0;
-    Unk02058450M *r = s->mUnk_354;
-    if (r != 0) {
-        if (k[0] < 0) {
-            k[0] = 0;
-            t = 1;
-        } else if (k[0] > r->mUnk_04 - 1) {
-            k[0] = r->mUnk_04 - 1;
-            t = 1;
+    Vec3 origin = GetProbeMapOrigin(map);
+    s32 bounds[4];
+    localPos[0] = position->x - origin.x;
+    localPos[1] = position->z - origin.z;
+    s32 minX = localPos[0];
+    s32 minZ = localPos[1];
+    s32 maxX = localPos[0];
+    s32 maxZ = localPos[1];
+    s32 margin = radius + 0x800;
+    minX -= margin;
+    minZ -= margin;
+    maxX += margin;
+    maxZ += margin;
+    bounds[0] = minX >> 12;
+    bounds[1] = minZ >> 12;
+    bounds[2] = maxX >> 12;
+    bounds[3] = maxZ >> 12;
+    cell[0] = localPos[0] >> 12;
+    cell[1] = localPos[1] >> 12;
+    s32 outside = FALSE;
+    Unk02058450M *header = map->mUnk_354;
+    if (header != NULL) {
+        if (cell[0] < 0) {
+            cell[0] = 0;
+            outside = TRUE;
+        } else if (cell[0] > header->mUnk_04 - 1) {
+            cell[0] = header->mUnk_04 - 1;
+            outside = TRUE;
         }
-        if (k[1] < 0) {
-            k[1] = 0;
-            t = 1;
-        } else if (k[1] > r->mUnk_08 - 1) {
-            k[1] = r->mUnk_08 - 1;
-            t = 1;
-        }
-    }
-    if (t != 0) {
-        return 0;
-    }
-    Unk02058450D l = GetMaskedCellAttr(a, k[0], k[1]);
-    if (l.mUnk_00 != 0 || l.mUnk_04 != 0) {
-        return 0;
-    }
-    if (c > 0) {
-        if (func_01ffe2dc(a, j, n, k, c) != 0) {
-            return 0;
+        if (cell[1] < 0) {
+            cell[1] = 0;
+            outside = TRUE;
+        } else if (cell[1] > header->mUnk_08 - 1) {
+            cell[1] = header->mUnk_08 - 1;
+            outside = TRUE;
         }
     }
-    return 1;
+    if (outside != 0) {
+        return FALSE;
+    }
+    Unk02058450D attr = GetMaskedCellAttr(probe, cell[0], cell[1]);
+    if (attr.mUnk_00 != 0 || attr.mUnk_04 != 0) {
+        return FALSE;
+    }
+    if (radius > 0) {
+        if (GetWallOverlapSides(probe, localPos, bounds, cell, radius) != 0) {
+            return FALSE;
+        }
+    }
+    return TRUE;
 }
 
-extern "C" s32 func_01ffbe68(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
-    Unk02058450E *a = (Unk02058450E *) p;
-    Vec3 e = *b;
-    Vec3 f;
-    Vec3 l;
-    Vec3 m;
-    Vec3 o;
-    Vec3 q;
-    s32 r;
-    s32 h;
-    s32 g;
-    s32 i;
-    s32 j;
-    s32 k;
-    s32 n;
-    f = *c;
-    r = f.y;
-    g = 0;
-    if (func_020587ec(a) != 0) {
-        k = g;
-        n = -0x1000;
-        h = k;
-        while (func_01ffc51c(a, &e, &f) != 0) {
-            g = 1;
-            if (h > 20) {
-                Vec3 p1;
-                p1 = *b;
-                func_020b144c(&f, &p1);
+extern "C" s32 func_01ffbe68(void *probeArg, Vec3 *start, Vec3 *target, Vec3 *result) {
+    Unk02058450E *probe = (Unk02058450E *) probeArg;
+    Vec3 from = *start;
+    Vec3 wanted;
+    Vec3 normal;
+    Vec3 slide;
+    Vec3 cross;
+    Vec3 move;
+    s32 height;
+    s32 tries;
+    s32 hit;
+    s32 length;
+    s32 crossLength;
+    s32 sidestepped;
+    s32 reverse;
+    wanted = *target;
+    height = wanted.y;
+    hit = FALSE;
+    if (func_020587ec(probe) != 0) {
+        sidestepped = hit;
+        reverse = -0x1000;
+        tries = sidestepped;
+        while (func_01ffc51c(probe, &from, &wanted) != 0) {
+            hit = TRUE;
+            if (tries > 20) {
+                Vec3 startCopy;
+                startCopy = *start;
+                func_020b144c(&wanted, &startCopy);
                 break;
             }
-            if (k != 0) {
-                Vec3 p3;
-                Vec3 p2 = a->mUnk_18;
-                p3 = p2;
-                func_020b144c(&f, &p3);
+            if (sidestepped != 0) {
+                Vec3 hitCopy;
+                Vec3 hitPos = probe->mUnk_18;
+                hitCopy = hitPos;
+                func_020b144c(&wanted, &hitCopy);
                 break;
             }
-            Vec3 p4 = a->mUnk_18;
-            e = p4;
-            Unk01ffc46cA p5 = func_01ffc46c(a);
-            l = p5;
-            Vec3 p6 = a->mUnk_30;
-            m = p6;
-            Vec3 p7;
-            p7 = e;
-            func_020b141c(&m, &p7);
-            i = VEC_Mag(&m);
-            if (i == 0) {
-                Vec3 p8;
-                p8 = e;
-                func_020b144c(&f, &p8);
+            Vec3 nextFrom = probe->mUnk_18;
+            from = nextFrom;
+            Unk01ffc46cA hitNormal = func_01ffc46c(probe);
+            normal = hitNormal;
+            Vec3 slidePos = probe->mUnk_30;
+            slide = slidePos;
+            Vec3 fromCopy;
+            fromCopy = from;
+            func_020b141c(&slide, &fromCopy);
+            length = VEC_Mag(&slide);
+            if (length == 0) {
+                Vec3 stopPos;
+                stopPos = from;
+                func_020b144c(&wanted, &stopPos);
                 break;
             }
-            func_020b132c(&m);
-            Vec3 p9;
-            p9 = l;
-            VEC_CrossProduct(&p9, &m, &p9);
-            o = p9;
-            j = VEC_Mag(&o);
-            if (j == 0) {
-                func_020b13b4(&m, n);
-                if (func_0205777c(a, &e, &m, &m) != 0) {
-                    Vec3 p10;
-                    Vec3 p11;
-                    Vec3 p12;
-                    Vec3 p13;
-                    p13 = m;
-                    p12 = *func_020b13b4(&p13, i);
-                    p11 = e;
-                    p10 = *func_020b1434(&p11, &p12);
-                    func_020b144c(&f, &p10);
+            func_020b132c(&slide);
+            Vec3 normalCopy;
+            normalCopy = normal;
+            VEC_CrossProduct(&normalCopy, &slide, &normalCopy);
+            cross = normalCopy;
+            crossLength = VEC_Mag(&cross);
+            if (crossLength == 0) {
+                func_020b13b4(&slide, reverse);
+                if (func_0205777c(probe, &from, &slide, &slide) != 0) {
+                    Vec3 sidePos;
+                    Vec3 sideBase;
+                    Vec3 sideStep;
+                    Vec3 sideDir;
+                    sideDir = slide;
+                    sideStep = *func_020b13b4(&sideDir, length);
+                    sideBase = from;
+                    sidePos = *func_020b1434(&sideBase, &sideStep);
+                    func_020b144c(&wanted, &sidePos);
                 } else {
-                    Vec3 p14;
-                    p14 = e;
-                    func_020b144c(&f, &p14);
+                    Vec3 fromStop;
+                    fromStop = from;
+                    func_020b144c(&wanted, &fromStop);
                     break;
                 }
             } else {
-                Vec3 p15;
-                Vec3 p16;
-                Vec3 p17;
-                Vec3 p18;
-                Vec3 p19;
-                Vec3 p20;
-                func_020b132c(&o);
-                p16 = o;
-                VEC_CrossProduct(&p16, &l, &p16);
-                p15 = p16;
-                func_020b144c(&m, &p15);
-                func_020b132c(&m);
-                p20 = m;
-                p19 = *func_020b13b4(&p20, i);
-                p18 = e;
-                p17 = *func_020b1434(&p18, &p19);
-                func_020b144c(&f, &p17);
-                k = 1;
+                Vec3 slideDir;
+                Vec3 slideCross;
+                Vec3 slideEnd;
+                Vec3 slideBase;
+                Vec3 slideStep;
+                Vec3 slideUnit;
+                func_020b132c(&cross);
+                slideCross = cross;
+                VEC_CrossProduct(&slideCross, &normal, &slideCross);
+                slideDir = slideCross;
+                func_020b144c(&slide, &slideDir);
+                func_020b132c(&slide);
+                slideUnit = slide;
+                slideStep = *func_020b13b4(&slideUnit, length);
+                slideBase = from;
+                slideEnd = *func_020b1434(&slideBase, &slideStep);
+                func_020b144c(&wanted, &slideEnd);
+                sidestepped = TRUE;
             }
-            h++;
+            tries++;
         }
-        func_020587e8(a);
+        func_020587e8(probe);
     }
-    f.y = r;
-    *d = f;
-    return g;
+    wanted.y = height;
+    *result = wanted;
+    return hit;
 }
 
-extern "C" s32 func_01ffbab0(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
-    Unk02058450E *a = (Unk02058450E *) p;
-    Vec3 e = *b;
-    Vec3 f;
-    Vec3 l;
-    Vec3 m;
-    Vec3 o;
-    Vec3 q;
-    s32 r;
-    s32 h;
-    s32 g;
-    s32 i;
-    s32 j;
-    s32 k;
-    f = *c;
-    r = f.y;
-    g = 0;
-    if (func_020587ec(a) != 0) {
-        k = 0;
-        h = 0;
-        while (func_01ffc51c(a, &e, &f) != 0) {
-            g = 1;
-            if (h > 20) {
-                Vec3 p1;
-                p1 = *b;
-                func_020b144c(&f, &p1);
+extern "C" s32 func_01ffbab0(void *probeArg, Vec3 *start, Vec3 *target, Vec3 *result) {
+    Unk02058450E *probe = (Unk02058450E *) probeArg;
+    Vec3 from = *start;
+    Vec3 wanted;
+    Vec3 normal;
+    Vec3 slide;
+    Vec3 cross;
+    Vec3 move;
+    s32 height;
+    s32 tries;
+    s32 hit;
+    s32 length;
+    s32 along;
+    s32 slid;
+    wanted = *target;
+    height = wanted.y;
+    hit = FALSE;
+    if (func_020587ec(probe) != 0) {
+        slid = FALSE;
+        tries = 0;
+        while (func_01ffc51c(probe, &from, &wanted) != 0) {
+            hit = TRUE;
+            if (tries > 20) {
+                Vec3 startCopy;
+                startCopy = *start;
+                func_020b144c(&wanted, &startCopy);
                 break;
             }
-            if (k != 0) {
-                Vec3 p3;
-                Vec3 p2 = a->mUnk_18;
-                p3 = p2;
-                func_020b144c(&f, &p3);
+            if (slid != 0) {
+                Vec3 hitCopy;
+                Vec3 hitPos = probe->mUnk_18;
+                hitCopy = hitPos;
+                func_020b144c(&wanted, &hitCopy);
                 break;
             }
-            Vec3 p4 = a->mUnk_18;
-            e = p4;
-            Unk01ffc46cA p5 = func_01ffc46c(a);
-            l = p5;
-            Vec3 p6 = a->mUnk_30;
-            m = p6;
-            Vec3 p7;
-            p7 = e;
-            func_020b141c(&m, &p7);
-            i = VEC_Mag(&m);
-            if (i == 0) {
-                Vec3 p8;
-                p8 = e;
-                func_020b144c(&f, &p8);
+            Vec3 nextFrom = probe->mUnk_18;
+            from = nextFrom;
+            Unk01ffc46cA hitNormal = func_01ffc46c(probe);
+            normal = hitNormal;
+            Vec3 slidePos = probe->mUnk_30;
+            slide = slidePos;
+            Vec3 fromCopy;
+            fromCopy = from;
+            func_020b141c(&slide, &fromCopy);
+            length = VEC_Mag(&slide);
+            if (length == 0) {
+                Vec3 stopPos;
+                stopPos = from;
+                func_020b144c(&wanted, &stopPos);
                 break;
             }
-            func_020b132c(&m);
-            Vec3 p9;
-            p9 = l;
-            VEC_CrossProduct(&p9, &m, &p9);
-            o = p9;
-            j = VEC_Mag(&o);
-            if (j == 0) {
-                Vec3 p10;
-                p10 = e;
-                func_020b144c(&f, &p10);
+            func_020b132c(&slide);
+            Vec3 normalCopy;
+            normalCopy = normal;
+            VEC_CrossProduct(&normalCopy, &slide, &normalCopy);
+            cross = normalCopy;
+            along = VEC_Mag(&cross);
+            if (along == 0) {
+                Vec3 headOnStop;
+                headOnStop = from;
+                func_020b144c(&wanted, &headOnStop);
                 break;
             }
-            Vec3 p11;
-            Vec3 p12;
-            Vec3 p14;
-            Vec3 p13;
-            Vec3 p18;
-            Vec3 p17;
-            Vec3 p16;
-            Vec3 p15;
-            p12 = e;
-            p11 = f;
-            q = *func_020b141c(&p11, &p12);
-            func_020b132c(&o);
-            p13 = o;
-            VEC_CrossProduct(&p13, &l, &p13);
-            p14 = p13;
-            func_020b144c(&m, &p14);
-            func_020b132c(&m);
-            j = VEC_DotProduct(&q, &m);
-            p15 = m;
-            p16 = *func_020b13b4(&p15, j);
-            p17 = e;
-            p18 = *func_020b1434(&p17, &p16);
-            func_020b144c(&f, &p18);
-            k = 1;
-            h++;
+            Vec3 wantedCopy;
+            Vec3 fromBase;
+            Vec3 alongCross;
+            Vec3 crossCopy;
+            Vec3 slideEnd;
+            Vec3 slideBase;
+            Vec3 slideStep;
+            Vec3 slideUnit;
+            fromBase = from;
+            wantedCopy = wanted;
+            move = *func_020b141c(&wantedCopy, &fromBase);
+            func_020b132c(&cross);
+            crossCopy = cross;
+            VEC_CrossProduct(&crossCopy, &normal, &crossCopy);
+            alongCross = crossCopy;
+            func_020b144c(&slide, &alongCross);
+            func_020b132c(&slide);
+            along = VEC_DotProduct(&move, &slide);
+            slideUnit = slide;
+            slideStep = *func_020b13b4(&slideUnit, along);
+            slideBase = from;
+            slideEnd = *func_020b1434(&slideBase, &slideStep);
+            func_020b144c(&wanted, &slideEnd);
+            slid = TRUE;
+            tries++;
         }
-        func_020587e8(a);
+        func_020587e8(probe);
     }
-    f.y = r;
-    *d = f;
-    return g;
+    wanted.y = height;
+    *result = wanted;
+    return hit;
 }
 
-extern "C" void func_01ffb8b4(MapBg *a) {
+extern "C" void func_01ffb8b4(MapBg *mapBg) {
     s32 i;
-    u32 h;
-    if (a->mUnk_0c != 0) {
+    u32 changed;
+    if (mapBg->mUnk_0c != 0) {
         for (i = 0; i < 16; i++) {
-            Unk01ffb8b4B t;
-            if (a->mUnk_10.mUnk_00 != 0) {
-                t.mUnk_00 = a->mUnk_10.mUnk_14;
-                t.mUnk_04 = a->mUnk_10.mUnk_1c;
-                t.mUnk_08 = a->mUnk_10.mUnk_08;
-                t.mUnk_0c = a->mUnk_e4;
-                t.mUnk_20.mUnk_00 = a->mUnk_64;
-                t.mUnk_20.mUnk_04 = a->mUnk_68;
-                t.mUnk_20.mUnk_08 = a->mUnk_60;
-                t.mUnk_20.mUnk_0c = a->mUnk_10.mUnk_20;
-                t.mUnk_20.mUnk_0e = a->mUnk_10.mUnk_10;
+            BgAnimSlotSetup setup;
+            if (mapBg->mUnk_10.mUnk_00 != 0) {
+                setup.mUnk_00 = mapBg->mUnk_10.mUnk_14;
+                setup.mUnk_04 = mapBg->mUnk_10.mUnk_1c;
+                setup.mUnk_08 = mapBg->mUnk_10.mUnk_08;
+                setup.mUnk_0c = mapBg->mUnk_e4;
+                setup.mUnk_20.mUnk_00 = mapBg->mUnk_64;
+                setup.mUnk_20.mUnk_04 = mapBg->mUnk_68;
+                setup.mUnk_20.mUnk_08 = mapBg->mUnk_60;
+                setup.mUnk_20.mUnk_0c = mapBg->mUnk_10.mUnk_20;
+                setup.mUnk_20.mUnk_0e = mapBg->mUnk_10.mUnk_10;
             } else {
-                t.mUnk_00 = (u32) a->mUnk_64;
-                t.mUnk_04 = (u32) a->mUnk_68;
-                t.mUnk_08 = (u32) a->mUnk_60;
-                t.mUnk_0c = a->mUnk_e4;
-                t.mUnk_20.mUnk_00 = (void *) a->mUnk_10.mUnk_14;
-                t.mUnk_20.mUnk_04 = (void *) a->mUnk_10.mUnk_1c;
-                t.mUnk_20.mUnk_08 = (void *) a->mUnk_10.mUnk_08;
-                t.mUnk_20.mUnk_0c = a->mUnk_10.mUnk_20;
-                t.mUnk_20.mUnk_0e = a->mUnk_10.mUnk_10;
+                setup.mUnk_00 = (u32) mapBg->mUnk_64;
+                setup.mUnk_04 = (u32) mapBg->mUnk_68;
+                setup.mUnk_08 = (u32) mapBg->mUnk_60;
+                setup.mUnk_0c = mapBg->mUnk_e4;
+                setup.mUnk_20.mUnk_00 = (void *) mapBg->mUnk_10.mUnk_14;
+                setup.mUnk_20.mUnk_04 = (void *) mapBg->mUnk_10.mUnk_1c;
+                setup.mUnk_20.mUnk_08 = (void *) mapBg->mUnk_10.mUnk_08;
+                setup.mUnk_20.mUnk_0c = mapBg->mUnk_10.mUnk_20;
+                setup.mUnk_20.mUnk_0e = mapBg->mUnk_10.mUnk_10;
             }
-            a->mUnk_f8[i].mUnk_00 = t.mUnk_00;
-            a->mUnk_f8[i].mUnk_04 = t.mUnk_04;
-            a->mUnk_f8[i].mUnk_08 = t.mUnk_08;
-            *(Unk01ffb8b4A *) &a->mUnk_f8[i].mUnk_0c = t.mUnk_0cA;
-            a->mUnk_f8[i].mUnk_20 = t.mUnk_20;
-            if (!func_01ffb8b4_inline(a->mUnk_f8[i].mUnk_34)) {
-                h = func_02055d08((Unk02055b20B *) &a->mUnk_f8[(u32) i], a->mUnk_46,
-                                  func_0201cf50((Unk0201cf50 *) a->mUnk_0c));
-                if (h & 1) {
-                    func_020541e0(a);
-                    a->mUnk_42 = 1;
+            mapBg->mUnk_f8[i].mUnk_00 = setup.mUnk_00;
+            mapBg->mUnk_f8[i].mUnk_04 = setup.mUnk_04;
+            mapBg->mUnk_f8[i].mUnk_08 = setup.mUnk_08;
+            *(BgAnimBoundsData *) &mapBg->mUnk_f8[i].mUnk_0c = setup.mUnk_0cA;
+            mapBg->mUnk_f8[i].mUnk_20 = setup.mUnk_20;
+            if (!IsBgAnimAbsentOrHeld(mapBg->mUnk_f8[i].mUnk_34)) {
+                changed = func_02055d08((Unk02055b20B *) &mapBg->mUnk_f8[(u32) i], mapBg->mUnk_46,
+                                        func_0201cf50((Unk0201cf50 *) mapBg->mUnk_0c));
+                if (changed & 1) {
+                    func_020541e0(mapBg);
+                    mapBg->mUnk_42 = TRUE;
                 }
-                if (h & 2) {
-                    a->mUnk_43 = 1;
+                if (changed & 2) {
+                    mapBg->mUnk_43 = TRUE;
                 }
             }
         }
     }
 }
 
-extern "C" void func_01ffb4f0(MapBg *a) {
-    s32 e;
-    s32 f;
-    if ((a->mUnk_04 != 0) ? a->mUnk_05 : 0) {
-        Unk02053f70D b;
-        volatile Unk02053f70D c;
-        c.mUnk_00 = reg_GX_DISPCNT;
-        b.mUnk_00 = c.mUnk_00;
-        if (a->mUnk_46 == 2) {
-            u32 g = b.mUnk_00C.mUnk_00_8;
-            if ((g & 4) == 0) {
-                func_020b6714(data_020f5008, 40, g | 4);
+extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
+    s32 scrollX;
+    s32 scrollY;
+    if ((mapBg->mUnk_04 != 0) ? mapBg->mUnk_05 : 0) {
+        Unk02053f70D dispCnt;
+        volatile Unk02053f70D dispCntRead;
+        dispCntRead.mUnk_00 = reg_GX_DISPCNT;
+        dispCnt.mUnk_00 = dispCntRead.mUnk_00;
+        if (mapBg->mUnk_46 == 2) {
+            u32 layers = dispCnt.mUnk_00C.mUnk_00_8;
+            if ((layers & 4) == 0) {
+                func_020b6714(data_020f5008, 40, layers | 4);
             }
         }
     }
-    e = a->mUnk_50;
-    f = a->mUnk_52;
-    if (e < 0 || f < 0 || e >= (a->mUnk_10.mUnk_20 << 3) || f >= (a->mUnk_10.mUnk_22 << 3)) {
+    scrollX = mapBg->mUnk_50;
+    scrollY = mapBg->mUnk_52;
+    if (scrollX < 0 || scrollY < 0 || scrollX >= (mapBg->mUnk_10.mUnk_20 << 3) ||
+        scrollY >= (mapBg->mUnk_10.mUnk_22 << 3)) {
         return;
     }
-    if (func_02054d94(a)) {
-        if (a->mUnk_40 == 0) {
-            func_0201d5c4(a);
-            a->mUnk_40 = 1;
+    if (func_02054d94(mapBg)) {
+        if (mapBg->mUnk_40 == 0) {
+            func_0201d5c4(mapBg);
+            mapBg->mUnk_40 = TRUE;
         }
-        if ((a->mUnk_04 != 0) ? a->mUnk_05 : 0) {
-            s32 g = 1;
-            if (func_0205459c(a, e, f) == 0) {
-                g = 0;
+        if ((mapBg->mUnk_04 != 0) ? mapBg->mUnk_05 : 0) {
+            s32 loaded = TRUE;
+            if (func_0205459c(mapBg, scrollX, scrollY) == 0) {
+                loaded = FALSE;
             }
-            if (func_02054f8c(a) == 0) {
-                g = 0;
+            if (func_02054f8c(mapBg) == 0) {
+                loaded = FALSE;
             }
-            if (func_02054d9c(a) == 0) {
-                g = 0;
+            if (func_02054d9c(mapBg) == 0) {
+                loaded = FALSE;
             }
-            if (g != 0) {
-                func_02054d80(a);
+            if (loaded != 0) {
+                func_02054d80(mapBg);
             }
         }
     } else {
-        if (func_02054d8c(a)) {
-            func_02054d9c(a);
-            func_02054d74(a);
+        if (func_02054d8c(mapBg)) {
+            func_02054d9c(mapBg);
+            func_02054d74(mapBg);
         }
-        a->mUnk_54 = e - a->mUnk_58;
-        a->mUnk_56 = f - a->mUnk_5a;
-        if (a->mUnk_10.mUnk_01 != 0 || func_01ffb4f0_inline2(&a->mUnk_10) == 0) {
-            if (a->mUnk_43 != 0 || func_01ffb4f0_inline(a->mUnk_54) > (a->mUnk_48 << 2) - 128 ||
-                func_01ffb4f0_inline(a->mUnk_56) > (a->mUnk_4a << 2) - 96) {
-                func_0205459c(a, e, f);
+        mapBg->mUnk_54 = scrollX - mapBg->mUnk_58;
+        mapBg->mUnk_56 = scrollY - mapBg->mUnk_5a;
+        if (mapBg->mUnk_10.mUnk_01 != 0 || GetBgCellTiles(&mapBg->mUnk_10) == 0) {
+            if (mapBg->mUnk_43 != 0 || ComputeAbs(mapBg->mUnk_54) > (mapBg->mUnk_48 << 2) - 128 ||
+                ComputeAbs(mapBg->mUnk_56) > (mapBg->mUnk_4a << 2) - 96) {
+                func_0205459c(mapBg, scrollX, scrollY);
             }
-        } else if (func_01ffb4f0_inline2(&a->mUnk_10) > 0) {
-            if (a->mUnk_43 != 0 || func_01ffb4f0_inline(a->mUnk_54) > ((a->mUnk_84 * a->mUnk_10.mUnk_28) << 2) - 128 ||
-                func_01ffb4f0_inline(a->mUnk_56) > ((a->mUnk_86 * a->mUnk_10.mUnk_28) << 2) - 96) {
-                func_0205459c(a, e, f);
-                func_02054f8c(a);
+        } else if (GetBgCellTiles(&mapBg->mUnk_10) > 0) {
+            if (mapBg->mUnk_43 != 0 ||
+                ComputeAbs(mapBg->mUnk_54) > ((mapBg->mUnk_84 * mapBg->mUnk_10.mUnk_28) << 2) - 128 ||
+                ComputeAbs(mapBg->mUnk_56) > ((mapBg->mUnk_86 * mapBg->mUnk_10.mUnk_28) << 2) - 96) {
+                func_0205459c(mapBg, scrollX, scrollY);
+                func_02054f8c(mapBg);
             }
         }
     }
-    if (a->mUnk_10.mUnk_01 != 0) {
-        e = 128;
-        f = 96;
-    } else if (a->mUnk_10.mUnk_28 == 0) {
-        e = a->mUnk_54 + (a->mUnk_48 << 2);
-        f = a->mUnk_56 + (a->mUnk_4a << 2);
+    if (mapBg->mUnk_10.mUnk_01 != 0) {
+        scrollX = 128;
+        scrollY = 96;
+    } else if (mapBg->mUnk_10.mUnk_28 == 0) {
+        scrollX = mapBg->mUnk_54 + (mapBg->mUnk_48 << 2);
+        scrollY = mapBg->mUnk_56 + (mapBg->mUnk_4a << 2);
     } else {
-        s32 j = func_01ffb4f0_inline2(&a->mUnk_10);
-        e = a->mUnk_54 + ((a->mUnk_84 * j) << 2);
-        f = a->mUnk_56 + ((a->mUnk_86 * j) << 2);
+        s32 cellTiles = GetBgCellTiles(&mapBg->mUnk_10);
+        scrollX = mapBg->mUnk_54 + ((mapBg->mUnk_84 * cellTiles) << 2);
+        scrollY = mapBg->mUnk_56 + ((mapBg->mUnk_86 * cellTiles) << 2);
     }
-    if (a->mUnk_46 == 2) {
-        func_020c141c(data_01ffb4d0.mUnk_00, a->mUnk_e0, a->mUnk_e0);
-        func_020b65b4(data_020f5008, 99, (s32) &data_01ffb4d0, e, f, e - 128, f - 96);
-        Unk020f44cc *p = data_020f44cc;
-        p->mUnk_60.mUnk_00[2] = data_01ffb4d0;
-        p->mUnk_a0.mUnk_00[2] = e;
-        p->mUnk_b0.mUnk_00[2] = f;
-        func_020b6714(data_020f5008, 87, a->mUnk_10.mUnk_04);
-    } else if (a->mUnk_46 == 3) {
-        func_020c141c(data_01ffb4e0.mUnk_00, a->mUnk_e0, a->mUnk_e0);
-        func_020b65b4(data_020f5008, 100, (s32) &data_01ffb4e0, e, f, e - 128, f - 96);
-        Unk020f44cc *p = data_020f44cc;
-        p->mUnk_60.mUnk_00[3] = data_01ffb4e0;
-        p->mUnk_a0.mUnk_00[3] = e;
-        p->mUnk_b0.mUnk_00[3] = f;
-        func_020b6714(data_020f5008, 88, a->mUnk_10.mUnk_04);
+    if (mapBg->mUnk_46 == 2) {
+        func_020c141c(gBg2Matrix.mUnk_00, mapBg->mUnk_e0, mapBg->mUnk_e0);
+        func_020b65b4(data_020f5008, 99, (s32) &gBg2Matrix, scrollX, scrollY, scrollX - 128, scrollY - 96);
+        Unk020f44cc *bgStates = data_020f44cc;
+        bgStates->mUnk_60.mUnk_00[2] = gBg2Matrix;
+        bgStates->mUnk_a0.mUnk_00[2] = scrollX;
+        bgStates->mUnk_b0.mUnk_00[2] = scrollY;
+        func_020b6714(data_020f5008, 87, mapBg->mUnk_10.mUnk_04);
+    } else if (mapBg->mUnk_46 == 3) {
+        func_020c141c(gBg3Matrix.mUnk_00, mapBg->mUnk_e0, mapBg->mUnk_e0);
+        func_020b65b4(data_020f5008, 100, (s32) &gBg3Matrix, scrollX, scrollY, scrollX - 128, scrollY - 96);
+        Unk020f44cc *bgStates = data_020f44cc;
+        bgStates->mUnk_60.mUnk_00[3] = gBg3Matrix;
+        bgStates->mUnk_a0.mUnk_00[3] = scrollX;
+        bgStates->mUnk_b0.mUnk_00[3] = scrollY;
+        func_020b6714(data_020f5008, 88, mapBg->mUnk_10.mUnk_04);
     }
 }

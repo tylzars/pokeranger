@@ -11,108 +11,112 @@
 
 #pragma thumb off
 
-enum Unk01ffe930A { Unk01ffe930A_0 };
+enum SweepLengthSquared { SWEEP_LENGTH_ZERO };
 
-extern "C" void func_01ffec6c(s32 a, s32 b) {
-    s32 *p = &data_020f4590[b].mUnk_0c;
-    s32 c;
-    if (p[1] < 0) {
+extern "C" void ApplySplitLineScroll(s32 line, s32 layer) {
+    s32 *offset = &data_020f4590[layer].mUnk_0c;
+    s32 shift;
+    if (offset[1] < 0) {
         return;
     }
-    if (a < 80 || a > 192) {
-        c = p[0] + 4;
+    if (line < 80 || line > 192) {
+        shift = offset[0] + 4;
     } else {
-        c = 4 - p[0];
+        shift = 4 - offset[0];
     }
-    if (data_020f4590[b].mUnk_08 == 0) {
-        func_01ffece4(b, 0, c);
+    if (data_020f4590[layer].mUnk_08 == 0) {
+        func_01ffece4(layer, 0, shift);
     }
 }
 
-extern "C" void func_01ffebe0(u32 a) {
+extern "C" void ApplyLineScrollsAtHBlank(u32 unused) {
     u32 i;
-    s32 v;
+    s32 line;
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 2;
-    v = reg_GX_VCOUNT;
-    if (v < 192) {
+    line = reg_GX_VCOUNT;
+    if (line < 192) {
         for (i = 0; i < 8; i++) {
             switch (func_0206672c(i)) {
                 case 0:
                     break;
                 case 1:
-                    func_0206634c(v, i);
+                    func_0206634c(line, i);
                     break;
                 case 2:
-                    func_01ffec6c(v, i);
+                    ApplySplitLineScroll(line, i);
                     break;
             }
         }
     }
 }
 
-extern "C" s32 func_01ffeb44(Unk020651f8 *a, Vec3 *b, Unk020651f8 *c, s32 d) {
-    b->x = a->mPosX - c->mPosX;
-    if (b->x > 0) {
-        if (b->x > d) {
-            return 0;
+extern "C" s32 TryGetShapeOffset(Unk020651f8 *first, Vec3 *offset, Unk020651f8 *second, s32 range) {
+    offset->x = first->mPosX - second->mPosX;
+    if (offset->x > 0) {
+        if (offset->x > range) {
+            return FALSE;
         }
-    } else if (b->x < -d) {
-        return 0;
+    } else if (offset->x < -range) {
+        return FALSE;
     }
-    b->z = a->mPosZ - c->mPosZ;
-    if (b->z > 0) {
-        if (b->z > d) {
-            return 0;
+    offset->z = first->mPosZ - second->mPosZ;
+    if (offset->z > 0) {
+        if (offset->z > range) {
+            return FALSE;
         }
-    } else if (b->z < -d) {
-        return 0;
+    } else if (offset->z < -range) {
+        return FALSE;
     }
-    b->y = a->mPosY - c->mPosY;
-    return 1;
+    offset->y = first->mPosY - second->mPosY;
+    return TRUE;
 }
 
-extern "C" s32 func_01ffea60(void *p, void *q) {
-    Unk020651f8 *a = (Unk020651f8 *) p;
-    Unk020651f8 *b = (Unk020651f8 *) q;
-    Vec3 v;
-    s32 s = a->mScaledExtent + b->mScaledExtent;
-    if (func_01ffeb44(a, &v, b, s) == 0) {
-        return 0;
+extern "C" s32 func_01ffea60(void *firstArg, void *secondArg) {
+    Unk020651f8 *shape = (Unk020651f8 *) firstArg;
+    Unk020651f8 *other = (Unk020651f8 *) secondArg;
+    Vec3 offset;
+    s32 reach = shape->mScaledExtent + other->mScaledExtent;
+    if (TryGetShapeOffset(shape, &offset, other, reach) == 0) {
+        return FALSE;
     }
-    s32 t = GetVecLengthSquared(&v);
-    if (t < MUL_FIXED12_ROUNDED(s, s)) {
-        if (a->mScaledHoleExtent > b->mScaledExtent) {
-            s32 d = a->mScaledHoleExtent - b->mScaledExtent;
-            if (t < MUL_FIXED12_ROUNDED(d, d)) {
-                return 0;
+    s32 distanceSquared = GetVecLengthSquared(&offset);
+    if (distanceSquared < MUL_FIXED12_ROUNDED(reach, reach)) {
+        if (shape->mScaledHoleExtent > other->mScaledExtent) {
+            s32 inner = shape->mScaledHoleExtent - other->mScaledExtent;
+            if (distanceSquared < MUL_FIXED12_ROUNDED(inner, inner)) {
+                return FALSE;
             }
         }
-        if (b->mScaledHoleExtent > a->mScaledExtent) {
-            s32 d = b->mScaledHoleExtent - a->mScaledExtent;
-            if (t < MUL_FIXED12_ROUNDED(d, d)) {
-                return 0;
+        if (other->mScaledHoleExtent > shape->mScaledExtent) {
+            s32 otherInner = other->mScaledHoleExtent - shape->mScaledExtent;
+            if (distanceSquared < MUL_FIXED12_ROUNDED(otherInner, otherInner)) {
+                return FALSE;
             }
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-extern "C" s32 func_01ffe930(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 *h) {
-    s32 p = f - d;
-    s32 r = a - d;
-    s32 t = b - e;
-    s32 q = g - e;
-    Unk01ffe930A u = (Unk01ffe930A) (MUL_FIXED12_ROUNDED(p, p) + MUL_FIXED12_ROUNDED(q, q));
-    s32 n = MUL_FIXED12_ROUNDED(r, p) + MUL_FIXED12_ROUNDED(t, q);
-    s32 v = func_020c1734(n, u) << 6;
-    s32 w = r - (MUL_FIXED12_ROUNDED(p, v) >> 6);
-    s32 x = t - (MUL_FIXED12_ROUNDED(q, v) >> 6);
-    Unk01ffe930A z = (Unk01ffe930A) (MUL_FIXED12_ROUNDED(w, w) + MUL_FIXED12_ROUNDED(x, x));
-    s32 y = MUL_FIXED12_ROUNDED(c, c) - z;
-    if (y < 0) {
-        return 0;
+// Stores how far along the move from the start point the circle first reaches the point.
+extern "C" s32 ComputeCornerHitTime(s32 pointX, s32 pointZ, s32 radius, s32 startX, s32 startZ, s32 endX, s32 endZ,
+                                    s32 *time) {
+    s32 moveX = endX - startX;
+    s32 relX = pointX - startX;
+    s32 relZ = pointZ - startZ;
+    s32 moveZ = endZ - startZ;
+    SweepLengthSquared lengthSquared =
+        (SweepLengthSquared) (MUL_FIXED12_ROUNDED(moveX, moveX) + MUL_FIXED12_ROUNDED(moveZ, moveZ));
+    s32 dot = MUL_FIXED12_ROUNDED(relX, moveX) + MUL_FIXED12_ROUNDED(relZ, moveZ);
+    s32 along = func_020c1734(dot, lengthSquared) << 6;
+    s32 offX = relX - (MUL_FIXED12_ROUNDED(moveX, along) >> 6);
+    s32 offZ = relZ - (MUL_FIXED12_ROUNDED(moveZ, along) >> 6);
+    SweepLengthSquared offSquared =
+        (SweepLengthSquared) (MUL_FIXED12_ROUNDED(offX, offX) + MUL_FIXED12_ROUNDED(offZ, offZ));
+    s32 slack = MUL_FIXED12_ROUNDED(radius, radius) - offSquared;
+    if (slack < 0) {
+        return FALSE;
     }
-    *h = v - (FX_Sqrt(func_020c1734(y, u)) << 6);
-    return 1;
+    *time = along - (FX_Sqrt(func_020c1734(slack, lengthSquared)) << 6);
+    return TRUE;
 }

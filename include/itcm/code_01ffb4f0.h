@@ -9,14 +9,14 @@ struct Unk01ffc46cA : Vec3 {
     Unk01ffc46cA() {}
 };
 
-extern Unk020c1404 data_01ffb4d0;
-extern Unk020c1404 data_01ffb4e0;
+extern Unk020c1404 gBg2Matrix;
+extern Unk020c1404 gBg3Matrix;
 
 extern "C" {
-void func_01ffb4f0(MapBg *a);
-void func_01ffb8b4(MapBg *a);
-s32 func_01ffc280(Unk02058450E *a, Vec3 *b, s32 c);
+void AdvanceMapBgScroll(MapBg *mapBg);
+void func_01ffb8b4(MapBg *mapBg);
+BOOL IsProbeFreeAt(Unk02058450E *probe, Vec3 *position, s32 radius);
 Unk01ffc46cA func_01ffc46c(void *a);
-s32 func_01ffbab0(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
-s32 func_01ffbe68(void *a, Vec3 *b, Vec3 *c, Vec3 *d);
+s32 func_01ffbab0(void *probe, Vec3 *start, Vec3 *target, Vec3 *result);
+s32 func_01ffbe68(void *probe, Vec3 *start, Vec3 *target, Vec3 *result);
 }

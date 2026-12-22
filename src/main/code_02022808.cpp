@@ -64,7 +64,7 @@ void func_02022808(CaptureLine *a) {
                 a->mUnk_1014[a->mUnk_4c78][k].mUnk_02 = o2;
                 a->mUnk_1014[a->mUnk_4c78][0].mUnk_02_s = a->mUnk_1014[a->mUnk_4c78][k].mUnk_02_s;
                 for (m = 0; m <= k; m++) {
-                    func_01ff9f88(a, a->mUnk_1014[a->mUnk_4c78], m, 0x4000);
+                    SetLineEdgePoints(a, a->mUnk_1014[a->mUnk_4c78], m, 0x4000);
                 }
                 a->mUnk_1014[a->mUnk_4c78][k] = a->mUnk_1014[a->mUnk_4c78][0];
                 s32 t = 0;
@@ -98,20 +98,20 @@ void func_02022808(CaptureLine *a) {
                     if (v11 < 0x4000) {
                         a->mUnk_0400[i].mUnk_00_s = a->mUnk_0400[a->mUnk_1000].mUnk_00_s;
                         a->mUnk_0400[i].mUnk_02_s = a->mUnk_0400[a->mUnk_1000].mUnk_02_s;
-                        func_01ff9f88(a, a->mUnk_0400, i, 0x4000);
+                        SetLineEdgePoints(a, a->mUnk_0400, i, 0x4000);
                         a->mUnk_1000 = i;
                     } else if (v12 < 0x4000 || v13 < 0x4000) {
                         a->mUnk_0400[i + 1].mUnk_00_s = a->mUnk_0400[a->mUnk_1000].mUnk_00_s;
                         a->mUnk_0400[i + 1].mUnk_02_s = a->mUnk_0400[a->mUnk_1000].mUnk_02_s;
-                        func_01ff9f88(a, a->mUnk_0400, i + 1, 0x4000);
+                        SetLineEdgePoints(a, a->mUnk_0400, i + 1, 0x4000);
                         a->mUnk_1000 = i + 1;
                     } else {
                         a->mUnk_0400[i + 2].mUnk_00_s = a->mUnk_0400[a->mUnk_1000].mUnk_00_s;
                         a->mUnk_0400[i + 2].mUnk_02_s = a->mUnk_0400[a->mUnk_1000].mUnk_02_s;
                         a->mUnk_0400[i + 1].mUnk_00 = o1;
                         a->mUnk_0400[i + 1].mUnk_02 = o2;
-                        func_01ff9f88(a, a->mUnk_0400, i + 1, 0x4000);
-                        func_01ff9f88(a, a->mUnk_0400, i + 2, 0x4000);
+                        SetLineEdgePoints(a, a->mUnk_0400, i + 1, 0x4000);
+                        SetLineEdgePoints(a, a->mUnk_0400, i + 2, 0x4000);
                         a->mUnk_1000 = i + 2;
                     }
                 }

@@ -76,7 +76,7 @@ s32 func_020209b0(CaptureLine *a) {
             } else {
                 i = q.x - r.x;
                 j = q.z - r.z;
-                if (func_01ff9ddc(r.x, r.z, e, a->mUnk_0400, a->mUnk_1000) != 0) {
+                if (DoesCircleTouchLine(r.x, r.z, e, a->mUnk_0400, a->mUnk_1000) != 0) {
                     if (a->mUnk_e1f8 == 15) {
                         k = func_020c1b28(i << 12, j << 12);
                         if (k >= 0) {
@@ -159,7 +159,7 @@ s32 func_020207ac(CaptureLine *a) {
             t.y = e->mUnk_04;
             t.z = e->mUnk_08;
             func_020b1468(&u, (t.x - x - 0x1000) >> 9, 0, (t.z - t.y - z - 0x600) >> 9);
-            if (func_01ff9ddc(u.x, u.z, e->mUnk_24 >> 9, a->mUnk_0400, a->mUnk_1000) != 0) {
+            if (DoesCircleTouchLine(u.x, u.z, e->mUnk_24 >> 9, a->mUnk_0400, a->mUnk_1000) != 0) {
                 if (a->mUnk_4c9c == 0) {
                     if (a->mUnk_4c94 == 0) {
                         func_020b144c(&a->mUnk_4ca0, &u);

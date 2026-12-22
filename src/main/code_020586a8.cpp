@@ -20,12 +20,12 @@ void func_020587e8(void *a) {}
 
 s32 func_020587d8(void *probeArg, Vec3 *pos) {
     Unk02058450E *probe = (Unk02058450E *) probeArg;
-    return func_01ffc280(probe, pos, 0);
+    return IsProbeFreeAt(probe, pos, 0);
 }
 
 s32 func_020587c8(void *p, Vec3 *b) {
     Unk02058450E *a = (Unk02058450E *) p;
-    return func_01ffc280(a, b, a->mUnk_08);
+    return IsProbeFreeAt(a, b, a->mUnk_08);
 }
 
 Unk02058450D MaskCellAttr(Unk02058450E *probe, Unk02058450D attr) {

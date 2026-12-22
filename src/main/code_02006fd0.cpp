@@ -7,7 +7,7 @@ s32 func_02006fd0(Billboard *a) {
     s32 r;
     if ((*(const u16 *) &a->mUnk_84 & 0x100) > 0) {
         a->mUnk_84 &= ~0x100;
-        r = func_01ff8cf0((Unk01ff8cf0 *) &a->mUnk_8c, a->mUnk_30);
+        r = BlendBillboardPalette((PaletteBlendBuffer *) &a->mUnk_8c, a->mUnk_30);
     } else {
         r = 0;
     }

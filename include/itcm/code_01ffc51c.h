@@ -4,11 +4,11 @@
 
 struct Unk02058450E;
 
-struct Unk01ffc51cA {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct VecXz {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mZ;
 };
 
 extern "C" {
-s32 func_01ffc51c(void *a, Vec3 *b, Vec3 *c);
+s32 func_01ffc51c(void *probe, Vec3 *start, Vec3 *target);
 }

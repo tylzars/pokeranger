@@ -108,7 +108,7 @@ void func_02021f0c(CaptureLine *a, s32 b, s32 c, s32 d) {
             a->mUnk_0400[a->mUnk_1000].mUnk_14 = r5;
             a->mUnk_1008 += r5;
             a->mUnk_4db4 += r5;
-            func_01ff9f88(a, a->mUnk_0400, a->mUnk_1000, 0x4000);
+            SetLineEdgePoints(a, a->mUnk_0400, a->mUnk_1000, 0x4000);
         }
     }
     if (a->mUnk_4c82 != 0) {

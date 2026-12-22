@@ -7,9 +7,9 @@
 void func_0202971c(Obj *a) {
     if ((a->mUnk_28 & 8) == 0) {
         if ((a->mUnk_28 & 0x1000) != 0) {
-            func_01ff8000(&a->mUnk_34, (Unk02007048B *) a->mUnk_1c, &a->mUnk_0c, &a->mUnk_14, 1);
+            AdvanceAnim(&a->mUnk_34, (Unk02007048B *) a->mUnk_1c, &a->mUnk_0c, &a->mUnk_14, 1);
         } else {
-            func_01ff8000(&a->mUnk_34, (Unk02007048B *) a->mUnk_1c, &a->mUnk_0c, &a->mUnk_14, 0);
+            AdvanceAnim(&a->mUnk_34, (Unk02007048B *) a->mUnk_1c, &a->mUnk_0c, &a->mUnk_14, 0);
         }
         if ((a->mUnk_28 & 0x40) != 0) {
             u8 t = a->mUnk_34.mUnk_00;

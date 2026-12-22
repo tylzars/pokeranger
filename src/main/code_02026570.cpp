@@ -270,7 +270,7 @@ s32 func_02026608(CaptureLine *a, s32 b, s16 c, s16 d, s16 e, s16 f, u8 g) {
 void func_020265c8(CaptureLine *a, Unk02022808B *b, s32 c, s32 d) {
     s32 i;
     for (i = 0; i < c; i++) {
-        func_01ff9f88(a, b, i, d);
+        SetLineEdgePoints(a, b, i, d);
     }
 }
 

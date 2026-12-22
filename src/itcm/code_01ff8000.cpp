@@ -2,120 +2,120 @@
 
 #pragma thumb off
 
-Unk020021e8C *func_01ff8334(Unk020020d4 *a, Unk02007048B *b, Unk020021e8C *c) {
-    s16 *p;
-    p = &a->mUnk_04;
-    a->mUnk_06 = c->mUnk_02;
-    while (c != b->mUnk_00->mUnk_00[a->mUnk_01][a->mUnk_04]) {
-        *p = *p + 1;
+Unk020021e8C *StartAnimLoop(Unk020020d4 *player, Unk02007048B *data, Unk020021e8C *command) {
+    s16 *commandPos;
+    commandPos = &player->mUnk_04;
+    player->mUnk_06 = command->mUnk_02;
+    while (command != data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04]) {
+        *commandPos = *commandPos + 1;
     }
 
-    a->mUnk_04 += 1;
-    a->mUnk_08 = a->mUnk_04;
-    return c + 1;
+    player->mUnk_04 += 1;
+    player->mUnk_08 = player->mUnk_04;
+    return command + 1;
 }
 
-Unk020021e8C *func_01ff8294(Unk020020d4 *a, Unk02007048B *b) {
-    Unk020021e8C *p;
+Unk020021e8C *RepeatAnimLoop(Unk020020d4 *player, Unk02007048B *data) {
+    Unk020021e8C *command;
 
-    a->mUnk_06 = a->mUnk_06 - 1;
-    if (a->mUnk_06 <= 0) {
-        a->mUnk_04 = a->mUnk_04 + 1;
-        p = b->mUnk_00->mUnk_00[a->mUnk_01][a->mUnk_04];
-        if (p == 0) {
-            a->mUnk_0c = 0;
-            a->mUnk_0a = a->mUnk_0c;
-            a->mUnk_04 = a->mUnk_0a;
-            p = b->mUnk_00->mUnk_00[a->mUnk_01][a->mUnk_04];
+    player->mUnk_06 = player->mUnk_06 - 1;
+    if (player->mUnk_06 <= 0) {
+        player->mUnk_04 = player->mUnk_04 + 1;
+        command = data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04];
+        if (command == NULL) {
+            player->mUnk_0c = 0;
+            player->mUnk_0a = player->mUnk_0c;
+            player->mUnk_04 = player->mUnk_0a;
+            command = data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04];
         }
     } else {
-        a->mUnk_04 = a->mUnk_08;
-        p = b->mUnk_00->mUnk_00[a->mUnk_01][a->mUnk_04];
+        player->mUnk_04 = player->mUnk_08;
+        command = data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04];
     }
-    return p;
+    return command;
 }
 
-void func_01ff811c(Unk020020d4 *a, Unk02007048B *b, u32 *c, u32 *d) {
-    Unk020021e8C *p;
-    s32 f;
+void ExecAnimCommands(Unk020020d4 *player, Unk02007048B *data, u32 *velocity, u32 *accel) {
+    Unk020021e8C *command;
+    s32 running;
 
-    p = b->mUnk_00->mUnk_00[a->mUnk_01][a->mUnk_04];
-    if (p == 0) {
-        a->mUnk_0f = a->mUnk_0f | 1;
+    command = data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04];
+    if (command == NULL) {
+        player->mUnk_0f = player->mUnk_0f | 1;
         return;
     }
-    f = 1;
-    while (f != 0) {
-        switch (p->mUnk_00) {
+    running = TRUE;
+    while (running != 0) {
+        switch (command->mUnk_00) {
             case 0x101:
-                a->mUnk_02 = p->mUnk_02;
-                f = 0;
+                player->mUnk_02 = command->mUnk_02;
+                running = FALSE;
                 break;
             case 0x102:
-                a->mUnk_00 = p->mUnk_02;
-                p++;
+                player->mUnk_00 = command->mUnk_02;
+                command++;
                 break;
             case 0x103:
-                c[0] = p->mUnk_02;
-                p++;
+                velocity[0] = command->mUnk_02;
+                command++;
                 break;
             case 0x104:
-                c[1] = p->mUnk_02;
-                p++;
+                velocity[1] = command->mUnk_02;
+                command++;
                 break;
             case 0x105:
-                d[0] = p->mUnk_02;
-                p++;
+                accel[0] = command->mUnk_02;
+                command++;
                 break;
             case 0x106:
-                d[1] = p->mUnk_02;
-                p++;
+                accel[1] = command->mUnk_02;
+                command++;
                 break;
             case 0x110:
-                p = func_01ff8334(a, b, p);
+                command = StartAnimLoop(player, data, command);
                 break;
             case 0x20:
-                p = func_01ff8294(a, b);
+                command = RepeatAnimLoop(player, data);
                 break;
             case 0x50:
-                a->mUnk_0f = a->mUnk_0f | 1;
+                player->mUnk_0f = player->mUnk_0f | 1;
                 return;
             default:
-                a->mUnk_0f = a->mUnk_0f | 1;
+                player->mUnk_0f = player->mUnk_0f | 1;
                 return;
         }
     }
 }
 
-void func_01ff8000(Unk020020d4 *a, Unk02007048B *b, u32 *c, u32 *d, s32 e) {
+void AdvanceAnim(Unk020020d4 *player, Unk02007048B *data, u32 *velocity, u32 *accel, s32 stopAtEnd) {
     s32 i;
-    s16 *p;
+    s16 *commandPos;
 
-    if (a->mUnk_0f & 1) {
+    if (player->mUnk_0f & 1) {
         return;
     }
-    if (b->mUnk_00->mUnk_04 != 0) {
-        if (b->mUnk_00->mUnk_04 < a->mUnk_01) {
-            a->mUnk_01 = 0;
+    if (data->mUnk_00->mUnk_04 != 0) {
+        if (data->mUnk_00->mUnk_04 < player->mUnk_01) {
+            player->mUnk_01 = 0;
         }
     }
-    p = &a->mUnk_04;
-    for (i = 0; i < a->mUnk_0e; i++) {
-        a->mUnk_02 = a->mUnk_02 - 1;
-        if (a->mUnk_02 <= 0) {
-            *p = *p + 1;
-            if (b->mUnk_00->mUnk_00[a->mUnk_01][a->mUnk_04] == 0) {
-                if (e == 0) {
-                    a->mUnk_04 = 0;
-                    a->mUnk_0c = 0;
-                    a->mUnk_0a = a->mUnk_0c;
+    commandPos = &player->mUnk_04;
+    for (i = 0; i < player->mUnk_0e; i++) {
+        player->mUnk_02 = player->mUnk_02 - 1;
+        if (player->mUnk_02 <= 0) {
+            *commandPos = *commandPos + 1;
+            if (data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04] == NULL) {
+                if (stopAtEnd == 0) {
+                    player->mUnk_04 = 0;
+                    player->mUnk_0c = 0;
+                    player->mUnk_0a = player->mUnk_0c;
                 }
             }
-            func_01ff811c(a, b, c, d);
+            ExecAnimCommands(player, data, velocity, accel);
         }
-        c[0] = c[0] + d[0];
-        c[1] = c[1] + d[1];
-        a->mUnk_0a = a->mUnk_0a + c[0];
-        a->mUnk_0c = a->mUnk_0c + c[1];
+        velocity[0] = velocity[0] + accel[0];
+        velocity[1] = velocity[1] + accel[1];
+        player->mUnk_0a = player->mUnk_0a + velocity[0];
+        player->mUnk_0c = player->mUnk_0c + velocity[1];
     }
 }
