@@ -6639,3 +6639,4 @@ alias _Z13func_02096064Pi _ZN18ObjPlttVramMgrBaseC2Ev 0
 
 alias data_020e535c _ZTV8BgHandle 8
 alias data_020e6480 _ZTV7ObjBase 8
+alias _ZN12Unk020b63a0CD1Ev _Z13func_020b6480P11Unk02007558 0
