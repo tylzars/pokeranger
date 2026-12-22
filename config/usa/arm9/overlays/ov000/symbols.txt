@@ -70,14 +70,14 @@ _Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x02100fa0 local
 data_ov000_02100fac kind:data(any) addr:0x02100fac local
 data_ov000_02100fb8 kind:data(any) addr:0x02100fb8 local
 gShinePalette kind:data(any) addr:0x02100fc4 local
-@4247 kind:data(any) addr:0x02100fc8 local
-@4270 kind:data(any) addr:0x02100fe8 local
+@4256 kind:data(any) addr:0x02100fc8 local
+@4279 kind:data(any) addr:0x02100fe8 local
 gShineTexels kind:data(any) addr:0x02101008 local
 _ZTS9ModeTitle kind:data(any) addr:0x021010a0 weak
 _ZTI13ModeTitleInit kind:data(any) addr:0x021010ac weak
 _ZTI9ModeTitle kind:data(any) addr:0x021010b8 weak
-@5133 kind:data(any) addr:0x021010c4 local
-@5134 kind:data(any) addr:0x021010d4 local
+@5142 kind:data(any) addr:0x021010c4 local
+@5143 kind:data(any) addr:0x021010d4 local
 _ZTS13ModeTitleInit kind:data(any) addr:0x021010e4 weak
 data_ov000_021010f4 kind:data(any) addr:0x021010f4 local
 data_ov000_02101104 kind:data(any) addr:0x02101104 local
@@ -92,16 +92,16 @@ _ZTV14MenuFileSelect kind:data(any) addr:0x02101214
 data_ov000_0210121c kind:data(any) addr:0x0210121c
 _ZTV9ModeTitle kind:data(any) addr:0x02101284
 data_ov000_0210128c kind:data(any) addr:0x0210128c
-@6320 kind:data(any) addr:0x0210146c local
-@6321 kind:data(any) addr:0x02101488 local
-@6322 kind:data(any) addr:0x02101498 local
-@6323 kind:data(any) addr:0x021014b4 local
-@6324 kind:data(any) addr:0x021014d0 local
-@6325 kind:data(any) addr:0x021014e8 local
-@6347 kind:data(any) addr:0x02101508 local
-@6348 kind:data(any) addr:0x02101520 local
-@6370 kind:data(any) addr:0x02101530 local
-@6371 kind:data(any) addr:0x0210154c local
+@6329 kind:data(any) addr:0x0210146c local
+@6330 kind:data(any) addr:0x02101488 local
+@6331 kind:data(any) addr:0x02101498 local
+@6332 kind:data(any) addr:0x021014b4 local
+@6333 kind:data(any) addr:0x021014d0 local
+@6334 kind:data(any) addr:0x021014e8 local
+@6356 kind:data(any) addr:0x02101508 local
+@6357 kind:data(any) addr:0x02101520 local
+@6379 kind:data(any) addr:0x02101530 local
+@6380 kind:data(any) addr:0x0210154c local
 _ZTV13ModeTitleInit kind:data(any) addr:0x02101564 weak
 data_ov000_0210156c kind:data(any) addr:0x0210156c
 _ZTV18ModeTitleMsgWindow kind:data(any) addr:0x0210174c weak

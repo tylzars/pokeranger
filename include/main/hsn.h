@@ -53,6 +53,9 @@ public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
+    ObjLink() : mUnk_04(0), mUnk_08(0) {
+        func_v5();
+    }
     virtual ~ObjLink();
     virtual s32 func_v2();
     virtual T *func_v3();

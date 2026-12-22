@@ -4,7 +4,7 @@
 #include "main/code_02003260.h"
 #include "main/code_0206a390.h"
 #include "main/code_02007048.h"
-#include "main/code_020441fc.h"
+#include "main/code_0204307c.h"
 #include "main/code_02020478.h"
 #include "fixed_vector_math.h"
 #include "fixed_arctangent.h"

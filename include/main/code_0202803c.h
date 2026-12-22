@@ -12,7 +12,7 @@ class LineFlash;
 #include "main/code_020020d4.h"
 #include "main/code_020021e8.h"
 #include "main/code_02027124.h"
-#include "main/code_020438f4.h"
+#include "main/code_0204307c.h"
 #include "main/code_020b1064.h"
 
 class CaptureEffect : public Billboard {

@@ -1,6 +1,9 @@
 #include "main/code_0202cb30.h"
-#include "main/code_0202dbec.h"
-#include "main/code_0202d20c.h"
+#include "main/code_0202df28.h"
+#include "main/code_020346f0.h"
+#include "main/code_0206549c.h"
+#include "main/code_0202e1d0.h"
+#include "main/code_0202c42c.h"
 #include "main/code_02041584.h"
 #include "main/code_020058f0.h"
 #include "main/code_020053c8.h"
@@ -15,7 +18,6 @@
 #include "main/code_02042b98.h"
 #include "main/code_02045bc0.h"
 #include "main/code_020b132c.h"
-#include "main/code_020346f0.h"
 #include "main/code_02040018.h"
 #include "main/code_0203bfa4.h"
 #include "main/code_02005c60.h"
@@ -38,30 +40,118 @@
 #include "main/code_02045748.h"
 #include "main/code_02090a0c.h"
 #include "main/code_02016f20.h"
-#include "main/code_0202c42c.h"
 #include "main/code_020935ec.h"
 #include "main/code_0200568c.h"
 #include "main/code_0202c634.h"
 #include "main/code_02044ac8.h"
 #include "main/code_020456cc.h"
 
+#pragma thumb off
+
+template <class T> void HSN::ObjLink<T>::func_v9(ObjLink *b) {
+    if (data_020f3994 == 0) {
+        return;
+    }
+    if (data_020f3994 == this) {
+        data_020f3994 = b;
+    } else {
+        mUnk_04->mUnk_08 = b;
+        b->mUnk_04 = mUnk_04;
+    }
+    b->mUnk_08 = this;
+    mUnk_04 = b;
+    data_020f3990++;
+}
+
+template <class T> void HSN::ObjLink<T>::func_v8() {
+    ObjLink *p;
+    if (mUnk_04 == 0) {
+        p = mUnk_08;
+        data_020f3994 = p;
+        if (p != 0) {
+            p->mUnk_04 = 0;
+        }
+    } else {
+        mUnk_04->mUnk_08 = mUnk_08;
+    }
+    if (mUnk_08 == 0) {
+        p = mUnk_04;
+        data_020f3998 = p;
+        if (p != 0) {
+            p->mUnk_08 = 0;
+        }
+    } else {
+        mUnk_08->mUnk_04 = mUnk_04;
+    }
+    mUnk_04 = mUnk_08 = 0;
+    data_020f3990--;
+}
+
+template <class T> void HSN::ObjLink<T>::func_v7() {
+    if (data_020f3994 == 0) {
+        data_020f3994 = this;
+        data_020f3998 = this;
+    } else {
+        mUnk_04 = data_020f3998;
+        data_020f3998->mUnk_08 = this;
+        data_020f3998 = this;
+    }
+    data_020f3990++;
+}
+
+template <class T> void HSN::ObjLink<T>::func_v6() {
+    if (data_020f3994 != 0) {
+        mUnk_08 = data_020f3994;
+        data_020f3994->mUnk_04 = this;
+        data_020f3994 = this;
+    } else {
+        data_020f3994 = this;
+        data_020f3998 = this;
+    }
+    data_020f3990++;
+}
+
+template <class T> T *HSN::ObjLink<T>::func_v4() {
+    return static_cast<T *>(mUnk_08);
+}
+
+template <class T> T *HSN::ObjLink<T>::func_v3() {
+    return static_cast<T *>(mUnk_04);
+}
+
+template <class T> s32 HSN::ObjLink<T>::func_v2() {
+    if (mUnk_04 != 0 || mUnk_08 != 0 || data_020f3994 == this) {
+        return 1;
+    }
+    return 0;
+}
+
+
+template <class T> inline HSN::ObjLink<T>::~ObjLink() {
+    func_v8();
+}
+
+HSN::ObjLink<Pokemon> *data_020f3998;
+HSN::ObjLink<Pokemon> *data_020f3994;
+s32 data_020f3990;
+
 #pragma thumb on
 
 static char data_020e6584[] = "flyObjDesc";
 static char data_020e6590[] = "runObjDesc";
 static char data_020e659c[] = "walkObjDesc";
-static char data_020e65b8[] = "standObjDesc";
 static char data_020e65a8[] = "hoverObjDesc";
+static char data_020e65b8[] = "standObjDesc";
 static char data_020e65c8[] = "attack1ObjDesc";
-static char data_020e65e8[] = "abilityObjDesc";
 static char data_020e65d8[] = "attack2ObjDesc";
-static char data_020e65f8[] = "fly_standObjDesc";
+static char data_020e65e8[] = "abilityObjDesc";
 static char data_020e660c[] = "stand_flyObjDesc";
+static char data_020e65f8[] = "fly_standObjDesc";
 static char data_020e6620[] = "stand_walkObjDesc";
 static char data_020e6634[] = "walk_standObjDesc";
+static char data_020e6648[] = "stand_abilityObjDesc";
 static char data_020e6660[] = "ability_standObjDesc";
 static char data_020e6678[] = "stand_attack1ObjDesc";
-static char data_020e6648[] = "stand_abilityObjDesc";
 static char data_020e6690[] = "attack1_standObjDesc";
 static const Unk020054e0B data_020dd80c[16] = {
     {0, data_020e65b8},  {1, data_020e659c},  {2, data_020e6590},  {3, data_020e65c8},
@@ -69,14 +159,6 @@ static const Unk020054e0B data_020dd80c[16] = {
     {8, data_020e6678},  {9, data_020e6690},  {10, data_020e6648}, {11, data_020e6660},
     {12, data_020e65a8}, {13, data_020e6584}, {14, data_020e65f8}, {15, data_020e660c},
 };
-
-inline UnkStruct_0202dbec::~UnkStruct_0202dbec() {
-    func_0202dd28();
-}
-
-static void func_0202dbec_inline(UnkStruct_0202dbec *a) {
-    delete a;
-}
 
 Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     : Character(c), mUnk_48c(0), mUnk_490(0), mUnk_494(0), mUnk_498(0), mUnk_4a8(0), mUnk_4b0(0), mUnk_4b4(0) {
@@ -388,9 +470,6 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     }
     func_0203c3c8(a);
 }
-#pragma thumb off
-
-#pragma thumb on
 
 Pokemon::~Pokemon() {
     Unk02044bd4 *p;
@@ -571,4 +650,5 @@ void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {
     func_01ff838c((Billboard *) ((u8 *) a + 8));
     func_0200702c((Unk02007010 *) ((u8 *) a + 8), &w);
 }
+
 #pragma thumb off

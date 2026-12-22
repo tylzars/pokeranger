@@ -4,9 +4,8 @@
 #include "main/code_0203fd6c.h"
 #include "main/code_020414fc.h"
 #include "main/code_02041724.h"
-#include "main/code_02043d44.h"
+#include "main/code_0204307c.h"
 #include "main/code_02044934.h"
-#include "main/code_020446f0.h"
 #include "main/code_02040018.h"
 #include "main/code_0203a618.h"
 

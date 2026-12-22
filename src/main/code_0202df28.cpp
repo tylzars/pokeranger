@@ -14,13 +14,10 @@
 #include "main/code_020654c4.h"
 #include "main/code_02065610.h"
 #include "main/code_020b1218.h"
-#include "main/code_0202dc08.h"
+#include "main/code_0202cb30.h"
 #include "main/code_020346f0.h"
 #include "main/code_0206549c.h"
 #include "main/code_0202e1d0.h"
-#include "main/code_0202cb30.h"
-#include "main/code_0202dbec.h"
-#include "main/code_0202d20c.h"
 
 #pragma thumb on
 
@@ -142,48 +139,4 @@ void func_0202df28(UnkStruct_020346f0 *a, Unk020655e0 *b, UnkStruct_020346f0 *c)
             a->SetState(3);
         }
     }
-}
-
-#pragma thumb off
-
-void func_0202dedc(UnkStruct_020346f0 *a) {
-    ((Pokemon *) a)->Pokemon::vfunc_14();
-}
-
-#pragma thumb off
-
-int func_0202dec0(UnkStruct_020346f0 *a, s32 b, s32 c) {
-    return ((Pokemon *) a)->Pokemon::func_v70(b, c);
-}
-
-#pragma thumb off
-
-void func_0202de94(UnkStruct_020346f0 *a, Unk0202e094B *b) {
-    ((Pokemon *) a)->Pokemon::func_v2((CollCommon *) b);
-}
-
-#pragma thumb off
-
-void func_0202de78(UnkStruct_020346f0 *a) {
-    ((Pokemon *) a)->Pokemon::vfunc_3();
-}
-
-#pragma thumb off
-
-void func_0202de5c(UnkStruct_020346f0 *a) {
-    ((Pokemon *) a)->Pokemon::vfunc_7();
-}
-
-#pragma thumb off
-
-void func_0202de30(UnkStruct_020346f0 *a) {
-    ((Pokemon *) a)->Pokemon::~Pokemon();
-}
-
-#pragma thumb off
-
-extern "C" void _ZN7PokemonD0Ev(Pokemon *a);
-
-void func_0202de14(UnkStruct_020346f0 *a) {
-    _ZN7PokemonD0Ev((Pokemon *) a);
 }

@@ -4852,17 +4852,17 @@ from:0x0202ddfc kind:load to:0x020f3994 module:main
 from:0x0202de00 kind:load to:0x020f3990 module:main
 from:0x0202de1c kind:load to:0x0202d035 module:main
 from:0x0202de38 kind:load to:0x0202d121 module:main
-from:0x0202de44 kind:arm_branch to:0x0202de14 module:main
+from:0x0202de44 kind:arm_branch to:0x0202de04 add:0x10 module:main
 from:0x0202de64 kind:load to:0x0202c629 module:main
 from:0x0202de80 kind:load to:0x0202c631 module:main
 from:0x0202de9c kind:load to:0x0202e095 module:main
-from:0x0202dea8 kind:arm_branch to:0x0202de30 module:main
+from:0x0202dea8 kind:arm_branch to:0x0202de20 add:0x10 module:main
 from:0x0202dec8 kind:load to:0x0202e2e5 module:main
 from:0x0202dee4 kind:load to:0x0202e1d1 module:main
-from:0x0202def0 kind:arm_branch to:0x0202de14 module:main
-from:0x0202df00 kind:arm_branch to:0x0202de30 module:main
-from:0x0202df10 kind:arm_branch to:0x0202de30 module:main
-from:0x0202df20 kind:arm_branch to:0x0202de14 module:main
+from:0x0202def0 kind:arm_branch to:0x0202de04 add:0x10 module:main
+from:0x0202df00 kind:arm_branch to:0x0202de20 add:0x10 module:main
+from:0x0202df10 kind:arm_branch to:0x0202de20 add:0x10 module:main
+from:0x0202df20 kind:arm_branch to:0x0202de04 add:0x10 module:main
 from:0x0202df3e kind:thumb_call_arm to:0x02065658 module:main
 from:0x0202df48 kind:thumb_call to:0x020426a4 module:main
 from:0x0202df76 kind:thumb_call to:0x0203fd6c module:main

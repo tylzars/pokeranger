@@ -34,3 +34,5 @@ Obj::~Obj() {
     }
     func_0202a938(this);
 }
+
+#pragma thumb on

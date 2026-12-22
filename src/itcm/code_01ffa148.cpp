@@ -23,7 +23,7 @@
 #include "main/code_02048acc.h"
 #include "main/code_020b132c.h"
 #include "main/code_0206facc.h"
-#include "main/code_02043e5c.h"
+#include "main/code_0204307c.h"
 #include "main/code_02003260.h"
 #include "fixed_arctangent.h"
 #include "main/code_0201dba4.h"

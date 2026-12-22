@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "main/hsn.h"
 #include "main/code_02002398.h"
-#include "main/code_0202dbec.h"
+#include "main/code_0202cb30.h"
 #include "main/code_02002970.h"
 
 struct Unk0203f27cB;
@@ -22,14 +23,26 @@ typedef struct Unk020f398cB {
     /* 04 */ u32 mUnk_04;
 } Unk020f398cB;
 
-class Pokemon : public Character, public UnkStruct_0202dbec {
+class Pokemon : public Character, public HSN::ObjLink<Pokemon> {
 public:
     static void operator delete(void *a) {}
     Pokemon(Unk02040018S *b, Unk02040018E *c);
-    virtual void func_v2(CollCommon *a);
     virtual ~Pokemon();
+    virtual void func_v2(CollCommon *a);
     virtual s32 func_02002290();
-    virtual s32 func_020022a4(s32 a, s32 b, s32 c);
+    virtual s32 func_020022a4();
+    virtual s32 func_0200231c();
+    virtual s32 func_0200232c(s32 a, s32 b, s32 c);
+    virtual s32 func_02002340(s32 a);
+    virtual void func_020023b8();
+    virtual void func_02002400();
+    virtual s32 func_02002410();
+    virtual void func_0200455c();
+    virtual Vec3 func_02002434();
+    virtual void func_020024ac(Unk0206549c *a);
+    virtual s32 func_020024d0(s32 a);
+    virtual void func_020024e4();
+    virtual void func_020024e8();
     virtual void func_020022ac();
     virtual s32 func_020022cc();
     virtual s32 func_020022e4();
@@ -147,3 +160,5 @@ public:
     /* 6c8 */ u8 pad_6c8[0x30];
     /* 6f8 */ s32 mUnk_6f8;
 };
+
+template <> void HSN::ObjLink<Pokemon>::func_v5();

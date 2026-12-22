@@ -3,7 +3,7 @@
 #include "main/code_0203a5a4.h"
 #include "main/code_0203a91c.h"
 #include "main/code_0203fcf4.h"
-#include "main/code_020446f0.h"
+#include "main/code_0204307c.h"
 
 u16 UnkStruct_020346f0::func_02038a78(Vec3 *move, int speed) {
     u16 nextState = 0;

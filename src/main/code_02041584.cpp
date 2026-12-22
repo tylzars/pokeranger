@@ -1,6 +1,6 @@
 #include "main/code_02041584.h"
 #include "main/code_02041624.h"
-#include "main/code_02044844.h"
+#include "main/code_0204307c.h"
 
 void UnkStruct_020346f0::FaceHeading() {
     SetFacing(func_02044854(mHeading));

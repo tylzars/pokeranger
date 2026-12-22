@@ -6,7 +6,7 @@
 #include "main/code_02004768.h"
 #include "main/code_020346f0.h"
 #include "main/code_0203041c.h"
-#include "main/code_0202d20c.h"
+#include "main/code_0202cb30.h"
 #include "main/code_0202c42c.h"
 #include "main/code_02058918.h"
 #include "main/code_02090d04.h"
@@ -25,7 +25,6 @@
 #include "main/code_0206fd84.h"
 #include "main/code_02003e88.h"
 #include "main/code_0204307c.h"
-#include "main/code_020438f4.h"
 
 #pragma thumb off
 

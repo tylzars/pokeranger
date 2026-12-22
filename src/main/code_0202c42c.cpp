@@ -9,8 +9,7 @@
 #include "main/code_0206fd84.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
-#include "main/code_0202d20c.h"
-#include "main/code_0202dbec.h"
+#include "main/code_0202cb30.h"
 #include "main/code_0203f27c.h"
 #include "main/code_02016f20.h"
 #include "main/code_020935ec.h"
@@ -35,8 +34,8 @@ s32 Pokemon::vfunc_7() {
     return 0x1000;
 }
 
-void UnkStruct_0202dbec::func_0202c618() {
-    func_0202dcd4();
+template <> void HSN::ObjLink<Pokemon>::func_v5() {
+    func_v7();
 }
 
 s32 Pokemon::func_02002348() {

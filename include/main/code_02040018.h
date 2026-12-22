@@ -15,11 +15,10 @@
 #include "main/code_02041110.h"
 #include "main/code_020413f0.h"
 #include "main/code_02042bb8.h"
-#include "main/code_02043e5c.h"
+#include "main/code_0204307c.h"
 #include "main/code_02044948.h"
 #include "main/code_020075cc.h"
 #include "main/code_0206e888.h"
-#include "main/code_02043d44.h"
 #include "main/code_02044aa0.h"
 
 class MapSpecial;

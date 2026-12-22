@@ -1,4 +1,5 @@
 #include "main/code_0202c6c8.h"
+#include "main/code_0202c42c.h"
 #include "main/code_02045564.h"
 #include "main/code_02003260.h"
 #include "main/code_02008c90.h"
@@ -15,29 +16,30 @@
 
 #pragma thumb off
 
-void UnkStruct_020346f0::func_0202ca28() {
+void Pokemon::func_0200465c() {
+    UnkStruct_020346f0 *pokemon = (UnkStruct_020346f0 *) this;
     Vec3 *pos;
-    if ((mUnk_2bf & 1) == 0) {
-        ((Character *) this)->Character::func_0200465c();
-        mUnk_627 = 0;
+    if ((pokemon->mUnk_2bf & 1) == 0) {
+        Character::func_0200465c();
+        pokemon->mUnk_627 = 0;
         return;
     }
-    if (mUnk_623 != 0 || mUnk_624 != 0) {
-        mUnk_308 = 0x20000002;
+    if (pokemon->mUnk_623 != 0 || pokemon->mUnk_624 != 0) {
+        pokemon->mUnk_308 = 0x20000002;
     } else {
-        mUnk_308 = 0x20000096;
+        pokemon->mUnk_308 = 0x20000096;
     }
-    pos = vfunc_76();
-    mUnk_390 = pos->x;
-    mUnk_394 = pos->y;
-    mUnk_398 = pos->z;
-    Vec3 current = *vfunc_76();
+    pos = pokemon->vfunc_76();
+    pokemon->mUnk_390 = pos->x;
+    pokemon->mUnk_394 = pos->y;
+    pokemon->mUnk_398 = pos->z;
+    Vec3 current = *pokemon->vfunc_76();
     Vec3 next;
-    VEC_Add(&current, &mUnk_3b4, &next);
-    VEC_Add(&next, &mUnk_370, &next);
-    mUnk_370.x = mUnk_370.y = mUnk_370.z = 0;
-    mUnk_627 = func_01ffbab0(&mUnk_2fc, &current, &next, &next);
-    vfunc_74(&next);
+    VEC_Add(&current, &pokemon->mUnk_3b4, &next);
+    VEC_Add(&next, &pokemon->mUnk_370, &next);
+    pokemon->mUnk_370.x = pokemon->mUnk_370.y = pokemon->mUnk_370.z = 0;
+    pokemon->mUnk_627 = func_01ffbab0(&pokemon->mUnk_2fc, &current, &next, &next);
+    pokemon->vfunc_74(&next);
 }
 
 void UpdatePokemonList(PokemonList *list) {

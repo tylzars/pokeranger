@@ -15,7 +15,7 @@
 #include "main/code_02044948.h"
 #include "main/code_02065784.h"
 #include "main/code_020020d4.h"
-#include "main/code_02044844.h"
+#include "main/code_0204307c.h"
 
 struct Unk02014c24;
 struct CaptureLine;
@@ -906,7 +906,6 @@ public:
     void func_02043da4(Vec3 *b, s32 *c);
     int func_020043d8();
     u8 *func_02005400(const char *b);
-    void func_0202ca28();
     void func_0202e338(Vec3 *b);
     void func_0202e480(Vec3 *b);
     void func_0202e5cc(Vec3 *b);

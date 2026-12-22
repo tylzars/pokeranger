@@ -1,8 +1,7 @@
 #include "main/code_0203f704.h"
 #include "main/code_02040018.h"
 #include "main/code_0204124c.h"
-#include "main/code_02043d44.h"
-#include "main/code_020446f0.h"
+#include "main/code_0204307c.h"
 
 #pragma thumb on
 
