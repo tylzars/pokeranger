@@ -1,13 +1,11 @@
 #include "code_020c6950.h"
 #include "code_020c6ad0.h"
+#include "lock_word_and_bus_ownership_4.h"
+#include "code_020c5e84.h"
+#include "callees_020ca000.h"
 
 static u32 OSi_ConsoleTypeCache = -1;
 s32 OS_GetLockID(void);
-u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-s32 UnlockCartridge(u16 lockID);
-u32 OS_RestoreInterrupts(u32 a);
-u32 OS_DisableInterrupts(void);
-s32 TryLockCartridge(u16 lockID);
 
 u32 OS_GetConsoleType(void) {
     u32 a;

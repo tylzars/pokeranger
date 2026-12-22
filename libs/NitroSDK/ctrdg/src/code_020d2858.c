@@ -7,11 +7,11 @@
 #include "cpu_copy_fill.h"
 #include "code_020d23c4.h"
 #include "cartridge_slot_access.h"
+#include "code_020c6fb0.h"
+#include "code_020c9fb8.h"
 
-void DC_InvalidateRange(void *a, u32 b);
 void DC_FlushAll(void);
 void WaitByLoop(s32 a);
-void InitFifoLink(void);
 
 static s32 gCartridgeInfoLoaded;
 s32 (*gCartridgePulledOutCallback)(void);

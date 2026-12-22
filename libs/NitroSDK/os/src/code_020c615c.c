@@ -1,10 +1,9 @@
 #include "code_020c615c.h"
 #include "code_020c6258.h"
 #include "interrupt_control_4.h"
+#include "callees_020ca000.h"
 
 void OS_Halt(void);
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 
 SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback a) {
     u32 e;

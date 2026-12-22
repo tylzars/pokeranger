@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_020655e0.h"
 #include "main/code_0206b4ac.h"
+#include "main/code_02007818.h"
 
 typedef struct Unk02068fa4_B {
     /* 00 */ s32 mUnk_00;
@@ -109,7 +110,6 @@ typedef struct Unk020691fc {
 
 extern s16 data_020df688[];
 
-BOOL func_02007818(void *a);
 extern "C" s32 _u32_div_f(s32 a, s32 b);
 void func_020695b0(s32 a, s32 b, Vec3 *c);
 void func_02068fa4(Unk02068fa4 *p);

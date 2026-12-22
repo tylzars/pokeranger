@@ -3,10 +3,9 @@
 #include "code_020c5c00.h"
 #include "data_020f6cac.h"
 #include "data_020f6cb8.h"
+#include "interrupt_control_9.h"
+#include "callees_020ca000.h"
 
-void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 static u16 OSi_TimerReserved;
 static u16 OSi_UseTick;
 static u32 OSi_NeedResetTimer;

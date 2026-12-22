@@ -1,5 +1,6 @@
 #include "main/code_020a00e4.h"
-#include "main/code_0209b000.h"
+#include "types.h"
+#include "main/code_0209b0fc.h"
 #include "main/code_0209cb24.h"
 #include "main/code_0209cfd4.h"
 #include "main/code_02003260.h"

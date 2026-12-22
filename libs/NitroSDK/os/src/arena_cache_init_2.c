@@ -1,7 +1,5 @@
 #include "arena_cache_init_2.h"
-
-void *OS_GetArenaLo(OSArenaId id);
-void *OS_GetArenaHi(OSArenaId id);
+#include "code_020c7350.h"
 
 void OS_SetArenaHi(OSArenaId id, void *newHi) {
     SYSTEM_WORK_PTR->mArenaInfo.hi[id] = newHi;

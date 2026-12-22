@@ -1,7 +1,6 @@
 #include "code_020ceb20.h"
+#include "callees_020ca000.h"
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 extern PMiWork PMi_Work;
 
 s32 PMi_Lock(void) {

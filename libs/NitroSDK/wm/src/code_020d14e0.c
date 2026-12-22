@@ -1,15 +1,11 @@
 #include "code_020d14e0.h"
 #include "code_020d0988.h"
+#include "code_020c6fb0.h"
+#include "callees_020ca000.h"
+#include "cpu_copy_fill_2.h"
 
-s32 WMi_CheckStateEx(s32 paramNum, ...);
-s32 WMi_CheckInitialized(void);
-void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-void MI_CpuFill8(void *dstp, u32 b, u32 c);
 
 s32 StartConnectEx(WirelessMessageCallback callback, void *info, void *ssid, s32 powerSave, u16 authMode) {
     u16 *infoWords = info;

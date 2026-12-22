@@ -22,8 +22,6 @@ struct Unk0200db4cA {
     /* 0x02 */ u16 mUnk_02;
 };
 
-// Declared here until the code that defines them is added.
-
 s32 func_0200db4c(Unk02003260A *a, s32 b);
 s32 func_0200dc24(Unk02003260A *a);
 void func_0200de44(Unk0206a318C *a, UnkStruct_02007bc4 *b, s32 c, s32 d);

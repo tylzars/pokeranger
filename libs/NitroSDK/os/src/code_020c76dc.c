@@ -1,7 +1,5 @@
 #include "code_020c76dc.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "callees_020ca000.h"
 
 Unk020c7530N *DLInsert(Unk020c7530N *a, Unk020c7530N *b) {
     Unk020c7530N *q = 0;

@@ -1,6 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0209af3c.h"
+#include "main/code_020a2fb4.h"
+#include "main/code_02092d04.h"
+#include "main/code_02098a3c.h"
+#include "code_020d339c.h"
 
 struct Unk02003260A;
 struct Unk0209b1a4;
@@ -16,18 +21,6 @@ s32 func_0209b758(Unk0209b244B *a);
 s32 func_0209b770(Unk0209b244B *a);
 void func_0209b788(Unk0209b244B *a, Unk02003260A *b);
 void func_0209b7a0(Unk0209b244B *a);
-
-struct Unk02003260A;
-
-// Declared here until the code that defines it is added.
-
-#include "main/code_0209af3c.h"
-#include "main/code_020a2fb4.h"
-#include "main/code_02092d04.h"
-#include "main/code_02098a3c.h"
-#include "code_020d339c.h"
-
-// Declared here until the code that defines them is added.
 
 s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b);
 s32 func_0209c508(UnkStruct_020a2fb4 *a);

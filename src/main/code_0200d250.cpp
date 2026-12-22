@@ -2,6 +2,7 @@
 #include "main/code_0200f410.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_02002e6c.h"
+#include "main/code_020567c4.h"
 
 #pragma thumb off
 

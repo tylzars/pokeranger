@@ -4,9 +4,7 @@
 #include "code_020c6258.h"
 #include "code_020c6d00.h"
 #include "code_020c615c.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "callees_020ca000.h"
 
 void LockMutex(OSMutex *a) {
     u32 s = OS_DisableInterrupts();

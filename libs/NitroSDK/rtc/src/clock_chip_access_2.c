@@ -1,6 +1,5 @@
 #include "clock_chip_access_2.h"
-
-extern Unk020cebfc rtcWork;
+#include "code_020cf470.h"
 
 u32 RtcBCD2HEX(u32 bcd) {
     u32 hex;
@@ -21,6 +20,6 @@ u32 RtcBCD2HEX(u32 bcd) {
     return hex;
 }
 
-void RtcGetResultCallback(s32 a) {
-    rtcWork.mUnk_20 = a;
+void RtcGetResultCallback(RTCResult result, void *arg) {
+    rtcWork.mCommonResult = result;
 }

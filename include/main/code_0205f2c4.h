@@ -2,12 +2,12 @@
 
 #include "types.h"
 #include "main/code_020b62ac.h"
+#include "main/code_0200298c.h"
 // Fade state of the kaze and sandstorm layers.
 #define MAP_WEATHER_FADE_OFF 0
 #define MAP_WEATHER_FADE_IN 1
 #define MAP_WEATHER_FADE_ON 2
 #define MAP_WEATHER_FADE_OUT 3
-#include "main/code_0200298c.h"
 
 struct ScrollPathSet;
 class Unk020519ccC;

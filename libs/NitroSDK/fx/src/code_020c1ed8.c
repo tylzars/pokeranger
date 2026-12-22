@@ -1,9 +1,7 @@
 #include "code_020c1ed8.h"
 #include "code_020c833c.h"
 #include "code_020c1f28.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "callees_020ca000.h"
 
 u32 SetGxDmaChannel(u32 a) {
     u32 b = GXi_DmaId;

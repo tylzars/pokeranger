@@ -1,8 +1,6 @@
 #include "code_020bc4f4.h"
 #include "code_020bc62c.h"
-
-void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);
-void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);
+#include "code_020bc674.h"
 
 // Allocates size bytes, rounded up to a multiple of 4 and at least 4, from the front of the heap, or from the back when
 // alignment is negative.

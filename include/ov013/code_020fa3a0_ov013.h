@@ -240,8 +240,6 @@ public:
     /* 2c */ s8 mUnk_2c;
 };
 
-struct Unk02007048B;
-
 class UnkStruct_02105784 {
 public:
     UnkStruct_02105784();

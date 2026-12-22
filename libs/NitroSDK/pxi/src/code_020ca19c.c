@@ -1,11 +1,10 @@
 #include "code_020ca19c.h"
 #include "code_020c5b4c.h"
+#include "interrupt_control_9.h"
+#include "callees_020ca000.h"
+#include "code_020c9fc4.h"
 
-void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));
-u32 OS_RestoreInterrupts(u32 a);
 static u16 FifoCtrlInit;
-u32 OS_DisableInterrupts(void);
-void PXIi_HandlerRecvFifoNotEmpty(void);
 
 void (*FifoRecvCallbackTable[32])(u32 a, u32 b, u32 c);
 

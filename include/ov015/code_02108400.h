@@ -323,7 +323,6 @@ void ReceiveDisableReply(WirelessMessage *message);
 
 struct MacHead;
 struct MacTail;
-struct ScannedBeacon;
 
 void ReceiveEnableReply(WirelessMessage *message);
 void ReceiveSendDataReply(WirelessMessage *message);

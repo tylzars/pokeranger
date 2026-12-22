@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02047210.h"
 #include "main/code_0201c184.h"
-#include "main/code_02002970.h"
+#include "main/code_020027b8.h"
 
 class Unk02040018E;
 struct Unk0205d34cA;
@@ -228,15 +228,11 @@ public:
     virtual ~MapSpecialSouth() {}
 };
 
-class Unk02040018E;
 struct Unk0205ed84;
 struct Unk020f4738;
 class UnkStruct_020346f0;
 
 extern Unk020f4738 *data_020f4738;
-
-class Unk02040018E;
-class UnkStruct_020346f0;
 
 struct Unk0205b6a0A {
     /* 00 */ u16 mUnk_00;

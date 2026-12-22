@@ -1,7 +1,5 @@
 #include "decompression_context_and_init.h"
-
-void MI_SetWramBank(u32 bank);
-void MI_StopDma(u32 dmaNo);
+#include "code_020c833c.h"
 
 void MI_Init(void) {
     MI_SetWramBank(3);

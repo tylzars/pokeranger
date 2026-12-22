@@ -1,8 +1,7 @@
 #include "code_020c9fc4.h"
+#include "callees_020ca000.h"
 
-u32 OS_RestoreInterrupts(u32 a);
 extern PXIFifoCallback FifoRecvCallbackTable[32];
-u32 OS_DisableInterrupts(void);
 
 // Receive interrupt handler: reads words from the receive FIFO until it is empty and calls the callback of each
 // word's tag; a word with no callback and err clear is sent back with err set.

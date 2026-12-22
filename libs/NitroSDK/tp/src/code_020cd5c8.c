@@ -1,9 +1,7 @@
 #include "code_020cd5c8.h"
 #include "code_020cd8d0.h"
-
-u32 OS_RestoreInterrupts(u32 a);
-u32 OS_DisableInterrupts(void);
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
+#include "callees_020ca000.h"
+#include "arm_fifo_messaging.h"
 
 void TP_SetCalibrateParam(TPCalibrateParam *param) {
     OSIntrMode b;

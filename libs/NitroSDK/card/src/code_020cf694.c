@@ -10,16 +10,13 @@
 #include "code_020d058c.h"
 #include "code_020ca19c.h"
 #include "card_backup_identify_and_requests.h"
+#include "callees_020ca000.h"
+#include "code_020c80ec.h"
+#include "cpu_copy_fill.h"
+#include "cpu_copy_fill_2.h"
+#include "code_020c6fb0.h"
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
-void OS_Terminate(void);
-void SleepThread(u16 *queue);
-void WakeupThread(u16 *queue);
-void MIi_CpuClearFast(u32 data, void *dstp, u32 size);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-void MI_CpuFill8(void *dstp, u32 b, u32 c);
-void DC_FlushRange(const void *startAddr, u32 nBytes);
 static CardCommandArg gCardCommandBlock __attribute__((aligned(32)));
 extern u8 BuildInfo[];
 

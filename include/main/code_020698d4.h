@@ -43,7 +43,6 @@ typedef struct Unk020698d4_R : public Unk02067cf4 {
     /* 08 */ Vec3 mUnk_08;
 } Unk020698d4_R;
 
-s32 func_020b11c4(void);
 BOOL StopLowPriorityEffect(Unk020698d4 *manager, u32 priority);
 void StopOwnerEffectsByIds(Unk020698d4 *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, s32 owner);
 BOOL CreateJaggedBeamEffect(s32 manager, s32 effectId, Unk02003260A *owner, Vec3 *position, Vec3 *direction,

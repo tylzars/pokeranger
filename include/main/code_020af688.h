@@ -23,7 +23,6 @@ void func_020afaf4(Unk020519ccG *a);
 void func_020afb60(Item *a, UnkStruct_02007bc4 *b);
 void func_020afc34(Item *a, UnkStruct_02007bc4 *b);
 s32 func_020b024c(Item *a);
-Unk02003260A *func_020b0364(Unk02003260A *a, Unk02040018R *b, Unk02003260C *c, Unk02003260A *d);
 
 typedef struct Unk020f4fc8D {
     /* 00 */ const char *mUnk_00;

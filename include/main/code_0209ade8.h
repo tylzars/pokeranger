@@ -6,14 +6,6 @@
 #include "code_020d2668.h"
 #include "code_020d2858.h"
 
-// Declared here until the code that defines them is added.
-#ifdef __cplusplus
-extern "C" {
-#endif
-#ifdef __cplusplus
-}
-#endif
-
 extern u32 gSupportedGameCodes[11];
 
 BOOL IsSupportedGameCode(void);

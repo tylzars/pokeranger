@@ -1,22 +1,14 @@
 #include "code_020beeb4.h"
 #include "code_020c931c.h"
 #include "code_020beaf0.h"
+#include "code_020bde60.h"
+#include "code_020bdff0.h"
+#include "code_020becc4.h"
+#include "code_020bdd44.h"
+#include "code_020be510.h"
+#include "code_020bdd8c.h"
 
-NNSSndArcGroupInfo *ArcGetGroupInfo(s32 groupNo);
-NNSSndArcSeqInfo *ArcGetSeqInfo(s32 seqNo);
-NNSSndSeqData *LoadSeq(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-void *ArcGetFileAddress(u32 fileId);
-NNSSndArcSeqArcInfo *ArcGetSeqArcInfo(s32 seqArcNo);
-NNSSndSeqArc *LoadSeqArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-SNDBankData *LoadBank(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-NNSSndArcBankInfo *ArcGetBankInfo(s32 bankNo);
-NNSSndArcWaveArcInfo *ArcGetWaveArcInfo(s32 waveArcNo);
-BOOL LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, s32 waveArcNo, u32 fileId, NNSSndHeap *heap);
-SNDWaveArc *LoadWaveArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-u32 ArcGetFileSize(u32 fileId);
-void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
 
 NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap) {
     NNSSndArcGroupInfo *info;

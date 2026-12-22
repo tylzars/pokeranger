@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02003260.h"
+#include "main/code_020b132c.h"
 
 struct Unk0206549c;
 struct Unk02005450B;
@@ -236,4 +237,3 @@ extern UnkStruct_T data_020dcd61[];
 extern UnkStruct_T data_020dcd62[];
 extern UnkStruct_T data_020dcd63[];
 
-Vec3 *func_020b13b4(Vec3 *param_1, s32 param_2);

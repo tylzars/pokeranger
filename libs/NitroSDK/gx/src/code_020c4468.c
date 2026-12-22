@@ -15,8 +15,6 @@ static u32 gBgExtPaletteLoadBaseOffset;
 static u32 gBgExtPaletteLoadBase;
 static u32 sBGExtPltt;
 
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
-
 void GX_BeginLoadBGExtPltt(void) {
     s32 r = GX_ResetBankForBGExtPltt();
 
@@ -100,8 +98,6 @@ void BeginLoadBGExtPltt(void) {
     gSubBgExtPlttBank = GX_ResetBankForSubBGExtPltt();
 }
 
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
-
 void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, src, (void *) (offset + 0x6898000), size, 0, 0);
@@ -121,8 +117,6 @@ void EndLoadBGExtPltt(void) {
 void BeginLoadOBJExtPltt(void) {
     gSubObjExtPlttBank = GX_ResetBankForSubOBJExtPltt();
 }
-
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
     if (GXi_DmaId != -1) {

@@ -13,10 +13,10 @@ void func_020da768(void) {
 }
 
 void RunGlobalDestructors(void) {
-    Unk020da984 *entry;
+    DestructorEntry *entry;
 
     while ((entry = gGlobalDestructorChain) != NULL) {
-        gGlobalDestructorChain = entry->mUnk_00;
-        ((void (*)(u32, s32)) entry->mUnk_04)(entry->mUnk_08, -1);
+        gGlobalDestructorChain = entry->mNext;
+        ((void (*)(u32, s32)) entry->mDestructor)(entry->mObject, -1);
     }
 }

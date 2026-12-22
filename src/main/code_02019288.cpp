@@ -1,5 +1,5 @@
 #include "main/code_02019288.h"
-#include "main/code_0201a000.h"
+#include "types.h"
 #include "main/code_02019218.h"
 #include "main/code_0201a444.h"
 

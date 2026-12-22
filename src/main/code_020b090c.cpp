@@ -39,7 +39,6 @@
 #include "file_archive_access_7.h"
 #include "main/code_0201a654.h"
 #include "main/code_020b090c.h"
-#include "main/code_020b0a74.h"
 #include "main/code_02003e88.h"
 
 #pragma thumb on

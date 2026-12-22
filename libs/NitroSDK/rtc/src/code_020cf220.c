@@ -2,9 +2,8 @@
 #include "code_020cf4f8.h"
 #include "code_020cf55c.h"
 #include "code_020cf470.h"
+#include "callees_020ca000.h"
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 void func_020cebe4(void);
 
 s32 GetTime(void *a) {
@@ -15,7 +14,7 @@ s32 GetTime(void *a) {
     return rtcWork.mCommonResult;
 }
 
-s32 GetDateAndTimeAsync(void *a, void *b, void (*c)(s32), s32 d) {
+s32 GetDateAndTimeAsync(void *a, void *b, RTCCallback c, void *d) {
     u32 e;
 
     e = OS_DisableInterrupts();
@@ -29,8 +28,8 @@ s32 GetDateAndTimeAsync(void *a, void *b, void (*c)(s32), s32 d) {
     rtcWork.mIndex = 0;
     rtcWork.mBuffer[0] = a;
     rtcWork.mBuffer[1] = b;
-    rtcWork.mCallback = (RTCCallback) c;
-    rtcWork.mCallbackArg = (void *) d;
+    rtcWork.mCallback = c;
+    rtcWork.mCallbackArg = d;
     if (SendReadDateTimeCommand() != 0) {
         return RTC_RESULT_SUCCESS;
     }

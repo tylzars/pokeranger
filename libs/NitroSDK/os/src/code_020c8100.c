@@ -2,18 +2,17 @@
 #include "code_020c5c00.h"
 #include "code_020ca19c.h"
 #include "code_020c5b4c.h"
+#include "code_020c9fb8.h"
+#include "code_020c80ec.h"
+#include "arm_fifo_messaging.h"
+#include "card_enable_and_lock.h"
+#include "code_020c833c.h"
+#include "code_01fff3e0.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-void InitFifoLink(void);
-s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
 vu16 OSi_IsResetOccurred;
 static u16 OSi_IsInitReset;
-void OS_Terminate(void);
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
-void CARD_LockRom(u16 lockId);
-void MI_StopDma(u32 dmaNo);
 s32 OS_GetLockID(void);
-void WaitForResetThenReadCardAndBoot(void);
 
 // Copies the 6-byte MAC address from the fixed system block into macAddress.
 void OS_GetMacAddress(void *macAddress) {

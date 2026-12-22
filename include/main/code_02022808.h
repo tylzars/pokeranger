@@ -8,7 +8,7 @@
 #include "main/code_02066774.h"
 #include "main/code_02066e28.h"
 #include "main/code_02053f40.h"
-#include "main/code_02002970.h"
+#include "main/code_020027b8.h"
 #include "main/code_0206facc.h"
 #include "main/code_0206fd84.h"
 #include "main/code_02027124.h"
@@ -249,8 +249,5 @@ struct CaptureLine {
     /* 0xe3c8 */ s32 mUnk_e3c8;
     /* 0xe3cc */ s32 mUnk_e3cc;
 };
-
-// Declared here until the code that defines them is added.
-extern "C" {}
 
 void func_02022808(CaptureLine *a);

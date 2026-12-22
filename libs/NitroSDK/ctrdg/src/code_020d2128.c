@@ -2,11 +2,10 @@
 #include "code_020c833c.h"
 #include "cpu_copy_fill.h"
 #include "cartridge_slot_access.h"
+#include "code_020c5e84.h"
+#include "code_020c6fb0.h"
 
 s32 OS_UnLockCartridge(u16 a);
-s32 LockCartridge(u16 a);
-void MI_StopDma(u32 a);
-void DC_FlushRange(const void *a, u32 b);
 
 s32 CopyCartridge16(u32 a, u32 b, u32 c) {
     return CopyCartridge(0, (void *) a, (void *) b, c, 0x11);

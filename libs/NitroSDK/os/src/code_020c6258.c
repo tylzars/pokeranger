@@ -6,6 +6,7 @@
 #include "code_020c6d70.h"
 #include "code_020c80ec.h"
 #include "interrupt_control_4.h"
+#include "callees_020ca000.h"
 
 static u32 gRescheduleDisabled;
 static CurrentThreadRef *gCurrentThreadRef;
@@ -16,8 +17,6 @@ static OSThread gMainThread;
 OSThread gIdleThread;
 static u32 gIdleThreadStack[50];
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 void ThreadInitContext(OSThread *a, void (*b)(void *), u8 *c);
 void func_020c87c4(u32 data, void *destp, u32 size);
 extern char SDK_SYS_STACKSIZE[];
@@ -150,9 +149,6 @@ void WakeupThread(u16 *a) {
     }
     OS_RestoreInterrupts(s);
 }
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 
 void OS_WakeupThreadDirect(OSThread *thread) {
     u32 b = OS_DisableInterrupts();

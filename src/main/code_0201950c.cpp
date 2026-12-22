@@ -2,7 +2,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_0201800c.h"
 #include "main/code_02019218.h"
-#include "main/code_0201a000.h"
+#include "types.h"
 #include "main/code_0201a0ac.h"
 #include "main/code_0201a564.h"
 #include "main/code_0201a5c8.h"

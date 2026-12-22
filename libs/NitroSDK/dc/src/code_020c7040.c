@@ -12,8 +12,7 @@
 #include "decompression_context_and_init.h"
 #include "code_020cea5c.h"
 #include "model_texture_bind_2.h"
-
-void func_020c5d5c(void);
+#include "code_020c5d5c.h"
 
 void InitOs(void) {
     OS_InitArena();

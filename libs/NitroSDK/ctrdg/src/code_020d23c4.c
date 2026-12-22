@@ -1,13 +1,12 @@
 #include "code_020d23c4.h"
 #include "cartridge_slot_access.h"
+#include "callees_020ca000.h"
+#include "lock_word_and_bus_ownership_4.h"
+#include "code_020c5e84.h"
+#include "arm_fifo_messaging.h"
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 void WaitByLoop(s32 a);
-u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-s32 TryLockCartridge(u16 lockID);
 s32 OS_UnLockCartridge(u16 a);
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 
 s32 CTRDG_IsExisting(void) {
     CTRDGLockByProc a;

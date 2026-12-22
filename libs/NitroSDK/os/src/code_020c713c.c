@@ -1,6 +1,6 @@
 #include "code_020c713c.h"
 #include "code_020c6950.h"
-extern void *OSi_MainExArenaEnabled;
+#include "code_020c7350.h"
 
 extern char data_027c0000[];
 extern char SDK_SYS_STACKSIZE[];

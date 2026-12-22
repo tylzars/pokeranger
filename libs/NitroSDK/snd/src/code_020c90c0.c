@@ -1,17 +1,14 @@
 #include "code_020c90c0.h"
 #include "code_020c931c.h"
 
-s32 CountFreeCommand(void);
-s32 CountReservedCommand(void);
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 void OS_SpinWait(u32 a);
-s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 static u32 sSndInitialized;
 #include "code_020c6f30.h"
 #include "code_020c6ad0.h"
 #include "code_020ca19c.h"
+#include "code_020c929c.h"
+#include "callees_020ca000.h"
+#include "arm_fifo_messaging.h"
 
 Unk020c6f30 sSndMutex;
 

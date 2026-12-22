@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020d1a1c.h"
 
 u16 *func_ov015_0210a354(u32 peerId);
 void SplitPeerId(u32 peerId, u32 *lowPart, u32 *highPart);
@@ -63,8 +64,6 @@ u8 GetRequestedState();
 void SetWirelessState(u8 state);
 
 u8 GetWirelessState();
-
-#include "code_020d1a1c.h"
 
 struct WirelessPacket;
 

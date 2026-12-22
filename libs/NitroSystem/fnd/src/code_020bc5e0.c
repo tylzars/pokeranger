@@ -1,6 +1,5 @@
 #include "code_020bc5e0.h"
-
-NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag);
+#include "code_020bc674.h"
 
 // Sets up a frame heap in the memory of size bytes at startAddress, or returns NULL when it is too small.
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag) {

@@ -1,11 +1,6 @@
 #include "code_020d1a1c.h"
+#include "code_020d0988.h"
 
-s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
-void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
-WMArm9Buf *GetSystemWork(void);
-s32 WM_Init(void *wmSysBuf, u16 dmaNo);
-s32 WMi_CheckIdle(void);
-s32 WMi_CheckStateEx(s32 paramNum, ...);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 
 // Sets up the system buffer with WM_Init, then starts the wireless hardware (command 0).

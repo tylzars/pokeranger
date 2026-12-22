@@ -4,19 +4,16 @@
 #include "code_020c931c.h"
 #include "sound_main_init_and_channel_locks.h"
 #include "sound_capture_effect.h"
+#include "sound_sleep.h"
+#include "code_020bce50.h"
+#include "code_020cdf6c.h"
+#include "code_020bfaf0.h"
 
 static s8 sCurDriverInfo;
 static u32 sNnsSndInitialized;
 static u32 sDriverInfoFirstFlag;
 static PMSleepCallbackInfo sPostSleepCallback;
 static PMSleepCallbackInfo sPreSleepCallback;
-
-void BeginSleep(void *arg);
-void NNSi_SndPlayerInit(void);
-void PrependPreSleepCallback(PMSleepCallbackInfo *info);
-void AppendPostSleepCallback(PMSleepCallbackInfo *info);
-void NNSi_SndPlayerMain(void);
-void ArcStrmMain(void);
 
 // Sets up the sound driver, the sleep callbacks and the resource, capture and player state once.
 void NNS_SndInit(void) {

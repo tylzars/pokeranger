@@ -1,9 +1,7 @@
 #include "code_020bd3c4.h"
 #include "code_020bd43c.h"
 #include "code_020c8de4.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "callees_020ca000.h"
 
 // Sleep callback after waking: refills the blocks and restarts the timer.
 void RestartStrmAfterSleep(NNSSndStrm *stream) {

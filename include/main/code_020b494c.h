@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02053f40.h"
 
+
 struct Unk020b4998 {
     /* 00 */ u8 pad_00[0x80];
     /* 80 */ s32 mUnk_80;

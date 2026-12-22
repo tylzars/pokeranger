@@ -1,6 +1,5 @@
 #include "code_020bd20c.h"
-
-void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps);
+#include "code_020c1378.h"
 
 // Detaches handle from its sequence player.
 void NNS_SndHandleReleaseSeq(NNSSndSeqPlayer **handle) {

@@ -12,7 +12,6 @@ struct Unk02000b88B {
     /* 0c */ u8 mUnk_0c;
 };
 
-// Declared here until the code that defines them is added.
 extern "C" s32 GetAllocSize(s32 a, u32 *b);
 
 void main();

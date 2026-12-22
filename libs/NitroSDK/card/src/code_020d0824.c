@@ -1,8 +1,8 @@
 #include "code_020d0824.h"
+#include "code_020c80ec.h"
+#include "code_020ce480.h"
+#include "arm_fifo_messaging.h"
 
-void OS_Terminate(void);
-u32 PM_ForceToPowerOff(void);
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 void WaitByLoop(s32 a);
 
 void CARD_TerminateForPulledOut(void) {

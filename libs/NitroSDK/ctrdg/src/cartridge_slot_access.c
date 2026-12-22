@@ -1,7 +1,7 @@
 #include "cartridge_slot_access.h"
+#include "code_020d23c4.h"
+#include "code_020c80ec.h"
 
-void CTRDGi_SendtoPxi(u32 a);
-void OS_Terminate(void);
 s32 OS_GetLockID(void);
 void CpuSet(void *a, void *b, u32 c);
 

@@ -1,9 +1,7 @@
 #include "code_020cf5cc.h"
 #include "code_020cf694.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
-void SleepThread(u16 *queue);
+#include "callees_020ca000.h"
+#include "code_020c6258.h"
 
 void EnableCard(u32 a) {
     gCardEnabled = a;

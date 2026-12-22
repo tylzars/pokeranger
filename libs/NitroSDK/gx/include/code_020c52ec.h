@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_020c2910.h"
+#include "code_020c4468.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -11,9 +13,6 @@ void EndLoadClearImage(void);
 #ifdef __cplusplus
 }
 #endif
-
-#include "code_020c2910.h"
-#include "code_020c4468.h"
 
 #ifdef __cplusplus
 extern "C" {

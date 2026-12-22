@@ -1,12 +1,11 @@
 #include "code_020ce7cc.h"
+#include "power_management_commands.h"
+#include "code_020ceb20.h"
+#include "code_020cea5c.h"
 
-u32 PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync);
 extern volatile s32 PMi_SleepEndFlag;
 extern volatile s32 PMi_SyncFlag;
-void PMi_SendPxiData(u32 data);
-s32 PMi_Lock(void);
 extern PMiWork PMi_Work;
-extern PMData16 PMi_RegisterBuffer[5];
 
 s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData) {
     if (PMi_Lock() == 0) {

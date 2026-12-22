@@ -4,6 +4,7 @@
 #include "sound_archive_load.h"
 #include "code_020beeb4.h"
 #include "code_020bd20c.h"
+#include "code_020bc990.h"
 
 // plays the sounds of the waza sound archive files on two players in turn
 struct Unk020a5c54 {
@@ -29,8 +30,6 @@ void func_020a5ce0(Unk020a5c54 *waza, s32 serial);
 s32 func_020a5d28(Unk020a5c54 *waza, s32 soundId);
 
 s32 PlayWazaSoundEx(Unk020a5c54 *waza, u32 soundId, s32 volume);
-
-#include "code_020bc990.h"
 
 struct Unk020a5c54;
 

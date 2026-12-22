@@ -6,11 +6,9 @@ struct Unk02003260C;
 class ModeField;
 
 struct Unk02003260A;
-struct Unk02003260C;
 struct Unk020fb90c;
 class UnkStruct_02007bc4;
 class UnkStruct_020346f0;
-class ModeField;
 
 s32 func_ov002_02108820(s32 a);
 s32 func_ov002_02108898(s32 a);
@@ -41,7 +39,6 @@ struct Unk02108820C {
 };
 
 class Unk02108820B;
-class ModeField;
 
 class Unk021098f0A {
 public:
@@ -50,11 +47,7 @@ public:
     virtual void vfunc_08(s32 a);
 };
 
-class Unk02108820B;
 struct Unk02108820C;
-class ModeField;
-
-class ModeField;
 
 struct Unk0210a8c0B {
     /* 00 */ s32 mUnk_00[4];
@@ -113,12 +106,10 @@ struct Unk0210b130A {
 #include "main/code_020b7ac8.h"
 #include "main/code_020d59ac.h"
 
-struct Unk02003260A;
 struct Billboard;
 class Item;
 class UnkStruct_020b2690;
 
-struct Unk020fb90c;
 class UnkStruct_0204774c;
 class Map;
 struct Unk020519ccB;
@@ -209,18 +200,15 @@ public:
 #include "main/code_0201f150.h"
 #include "main/code_02092d04.h"
 
-struct Unk02003260C;
 struct Unk02014c24;
 struct Unk0210b130A;
 class Unk02040018E;
 struct Unk020f18ac;
 class MapSnatch;
-class Map;
 
 struct Unk020af558A;
 class UnkStruct_02053f40;
 class UnkStruct_020fae10;
-class ModeField;
 
 struct Unk020fb90cB {
     Unk020fb90cB() {
@@ -802,9 +790,6 @@ void func_ov002_020ff76c(s32 a);
 #include "main/code_02016f20.h"
 #include "main/code_020b20b0.h"
 
-struct Unk02092d04E;
-struct Unk020fb90c;
-
 struct Unk020ff9c8K {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -818,12 +803,7 @@ struct Unk020ffd24A {
     /* 00 */ s32 mUnk_00[3];
 };
 
-struct Unk02014c24;
-class Unk02040018E;
-struct Unk020fb90c;
 class Unk0210b9d8C;
-class UnkStruct_02007bc4;
-class ModeField;
 
 s32 func_ov002_021001a4(Unk020fb90c *a);
 s32 func_ov002_02108898(s32 a);
@@ -832,29 +812,21 @@ void func_ov002_02108b20(s32 a, Vec3 *b);
 void func_ov002_02108b70(s32 a, Vec3 *b);
 void func_ov002_02108bc0(s32 a);
 
-struct Unk02003260A;
 class MapMgr;
 struct Unk02017a30;
 struct Unk020194b0;
 struct Unk0201a5c8;
-struct Unk020519ccB;
 class Unk020519ccF;
 class Unk020519ccG;
 class Unk020519ccH;
 class Unk020519ccK;
 struct Unk02063384;
-struct Unk020f18ac;
 struct Unk020f18b4;
 struct MenuMgr;
 struct Unk020f4fb4;
 struct Unk020f4fbc;
-struct Unk020fb90c;
-class UnkStruct_020346f0;
-class Map;
 struct UnkStruct_020f1878;
 class UnkStruct_020f18c8;
-
-class ModeField;
 
 struct Unk02105fa8C {
     /* 00 */ s32 mUnk_00;
@@ -904,10 +876,6 @@ struct Unk02108254A {
     /* 0f */ u8 mUnk_0f;
 };
 
-class UnkStruct_02007bc4;
-
-struct Unk02108820C;
-
 s32 func_ov002_0210a5e8(s32 a, Unk02108820C *b, Unk02003260A *c);
 s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a);
 
@@ -924,13 +892,7 @@ s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a);
 #include "main/code_02064648.h"
 
 struct Unk0201c78c;
-struct Unk02092d04E;
-struct Unk020fb90c;
 struct Unk020fb90cC;
-class UnkStruct_020346f0;
-class ModeField;
-class Unk02108820B;
-struct Unk02108820C;
 
 class Unk0210b404B {
 public:

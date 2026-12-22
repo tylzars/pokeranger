@@ -1,12 +1,9 @@
 #include "file_archive_access_7.h"
 #include "code_020c6418.h"
-
-u32 OpenFileFast(FSFile *file, FSFileID fileID);
-u32 ConvertPathToFileID(FSFileID *fileID, const u8 *path);
-u32 SendArchiveCommand(FSFile *file, u32 command);
-u32 OS_RestoreInterrupts(u32 a);
-u32 OS_DisableInterrupts(void);
-u32 FSi_ExecuteSyncCommand(FSFile *file);
+#include "code_020cbb2c.h"
+#include "code_020cb358.h"
+#include "callees_020ca000.h"
+#include "file_archive_access_3.h"
 
 u32 FS_OpenFile(FSFile *file, const u8 *path) {
     FSFileID fileID;

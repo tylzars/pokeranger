@@ -4,13 +4,6 @@
 
 struct Unk020f500c;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-}
-#endif
 void func_020b7ce0(Unk020f500c *sound, ...);
 s32 func_020b7cfc(Unk020f500c *sound);
 u32 func_020b7d1c(Unk020f500c *sound, u32 fadeFrames, ...);

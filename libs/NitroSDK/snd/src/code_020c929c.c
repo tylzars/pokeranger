@@ -1,9 +1,7 @@
 #include "code_020c929c.h"
 #include "sound_command_requests.h"
 #include "code_020c931c.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "callees_020ca000.h"
 
 s32 CountFreeCommand(void) {
     u32 s = OS_DisableInterrupts();

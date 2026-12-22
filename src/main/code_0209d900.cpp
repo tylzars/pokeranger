@@ -6,7 +6,7 @@
 #include "main/code_02017b34.h"
 #include "main/code_0201f8d4.h"
 #include "main/code_02047210.h"
-#include "main/code_020a5000.h"
+#include "types.h"
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
 #include "main/code_02092d04.h"

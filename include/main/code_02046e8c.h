@@ -16,4 +16,3 @@ struct Unk02046e8c {
     /* 24 */ s32 mUnk_24;
 };
 
-void func_02046e8c(Unk02046e8c *a);

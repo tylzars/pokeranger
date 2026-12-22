@@ -1,8 +1,8 @@
 #include "code_020ce710.h"
+#include "power_management_commands.h"
+#include "code_020ceb20.h"
 
 extern PMiWork PMi_Work;
-void PMi_SendPxiData(u32 data);
-s32 PMi_Lock(void);
 
 u32 PMi_WriteRegisterAsync(u32 registerAddr, u32 data, PMCallback callback, void *arg) {
     if (PMi_Lock() == 0) {

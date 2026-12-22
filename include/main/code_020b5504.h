@@ -55,13 +55,10 @@ struct Unk020b567c {
 
 void ReleasePaletteRef(Unk020b567c *manager, Unk020b5504B *ref);
 
-struct Unk020b5504B;
-
 Unk020b5504B *func_020b56d0(Unk020b567c *manager, u32 size);
 Unk020b5504B *func_020b578c(Unk020b567c *manager, u32 size);
 
 struct Unk020b567c;
-struct Unk020b5504B;
 
 void ReleaseTextureRef(Unk020b567c *manager, Unk020b5504B *ref);
 

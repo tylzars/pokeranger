@@ -1,22 +1,19 @@
 #include "power_management_commands.h"
 #include "code_020c5c00.h"
 #include "code_020c5b4c.h"
+#include "arm_fifo_messaging.h"
+#include "code_020d23c4.h"
+#include "callees_020ca000.h"
+#include "code_020ce480.h"
+#include "code_020ce564.h"
+#include "code_020ce7cc.h"
+#include "code_020ce5a0.h"
 
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 void OS_SpinWait(u32 a);
-s32 CTRDG_IsExisting(void);
-u32 OS_RestoreInterrupts(u32 a);
-u32 PM_ForceToPowerOff(void);
-u32 SetBackLight(u32 target, u32 sw);
 void OS_Halt(void);
-u32 OS_DisableInterrupts(void);
-s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData);
 extern PMSleepCallbackInfo *PMi_PreSleepCallbackList;
 extern PMSleepCallbackInfo *PMi_PostSleepCallbackList;
-u32 PMi_SetLED(u32 status);
-u32 PM_GetBackLight(u32 *top, u32 *bottom);
 extern u32 PMi_LCDCount;
-u32 PMi_SetLEDAsync(u32 status, PMCallback callback, void *arg);
 
 // Sends one word on tag 8, retrying until the FIFO accepts it.
 void PMi_SendPxiData(u32 data) {

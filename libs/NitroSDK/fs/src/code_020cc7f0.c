@@ -1,8 +1,8 @@
 #include "code_020cc7f0.h"
 #include "code_020cbf14.h"
+#include "code_020c6fb0.h"
+#include "cpu_copy_fill_2.h"
 
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
-void MI_CpuFill8(void *dstp, u32 b, u32 c);
 void IC_InvalidateRange(void *startAddr, u32 nBytes);
 
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info) {

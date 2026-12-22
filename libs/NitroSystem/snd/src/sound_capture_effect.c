@@ -5,6 +5,9 @@
 #include "sound_fader.h"
 #include "sound_main_init_and_channel_locks.h"
 #include "code_020c6ad0.h"
+#include "code_020c1378.h"
+#include "code_020bc990.h"
+#include "code_020c6fb0.h"
 
 static s32 data_020f5a00;
 static OSMessageQueue sMesgQ;
@@ -15,9 +18,6 @@ void InitCaptureState(void) {
     sCapParam.mActiveFlag = 0;
 }
 
-s32 NNSi_SndFaderGet(NNSSndFader *fade);
-void NNS_SndUnlockChannel(u32 channels);
-void DC_FlushRange(const void *startAddr, u32 nBytes);
 void func_020c87c4(u32 data, void *destp, u32 size);
 
 // For a reverb capture steps the fader, stops the capture when the fade out has finished and otherwise sets the

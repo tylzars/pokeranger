@@ -1,9 +1,8 @@
 #include "code_020cddc0.h"
 #include "code_020cdc48.h"
 #include "code_020cdee0.h"
+#include "callees_020ca000.h"
 
-u32 OS_RestoreInterrupts(u32 a);
-u32 OS_DisableInterrupts(void);
 void func_020cdc20(void);
 
 s32 StartMicSample(s32 a, void *b, void (*c)(u32, u32), u32 d) {

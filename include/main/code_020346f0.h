@@ -16,6 +16,10 @@
 #include "main/code_02065784.h"
 #include "main/code_020020d4.h"
 #include "main/code_0204307c.h"
+#include "main/code_02007818.h"
+#include "main/code_0204487c.h"
+#include "main/code_02044934.h"
+#include "main/code_020b132c.h"
 
 struct Unk02014c24;
 struct CaptureLine;
@@ -1098,14 +1102,6 @@ extern s16 data_020df688[];
 
 void func_02040480(Vec3 *o, UnkStruct_020346f0 *a, int b);
 void func_02040720(Vec3 *o, UnkStruct_020346f0 *a);
-void func_020b1468(Vec3 *a, s32 b, s32 c, s32 d);
-Vec3 *func_020b13b4(Vec3 *a, s32 b);
-Vec3 *func_020b1434(Vec3 *a, Vec3 *b);
-Vec3 *func_020b141c(Vec3 *a, Vec3 *b);
-s32 func_02007818(void *a);
 int func_020403d0(UnkStruct_020346f0 *a);
 int func_02040444(UnkStruct_020346f0 *a);
 void func_02040518(UnkStruct_020346f0 *a);
-Vec3 *func_02044934();
-s32 func_0204487c(s32 a);
-int func_020446f0(int a, int b);

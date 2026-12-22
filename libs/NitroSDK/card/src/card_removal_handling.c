@@ -1,9 +1,9 @@
 #include "card_removal_handling.h"
 #include "code_020ca19c.h"
 #include "code_020d0824.h"
+#include "code_020c9fb8.h"
+#include "code_020c80ec.h"
 
-void InitFifoLink(void);
-void OS_Terminate(void);
 static CARDPulledOutCallback gRemovalCallback;
 static u32 gRemovalSeen;
 

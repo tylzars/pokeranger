@@ -1,9 +1,9 @@
 #include "code_020cd8d0.h"
 #include "code_020ca19c.h"
 #include "touch_panel_sampling.h"
+#include "code_020c80ec.h"
+#include "code_020c9fb8.h"
 
-void OS_Terminate(void);
-void InitFifoLink(void);
 static u16 gTouchPanelInitialized;
 
 TouchPanelSamplingState gTouchPanelState;

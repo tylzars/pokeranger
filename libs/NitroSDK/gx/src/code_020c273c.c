@@ -1,7 +1,6 @@
 #include "code_020c273c.h"
 #include "code_020c22f0.h"
-
-void GX_VRAMCNT_SetLCDC_(u32 lcdc);
+#include "code_020c2b08.h"
 
 void GX_SetBankForLCDC(u32 lcdc) {
     gVramBankMasks.mLcdc |= lcdc;

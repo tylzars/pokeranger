@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02002760.h"
+#include "main/code_02002708.h"
 
 class UnkStruct_02007bc4;
 

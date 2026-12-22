@@ -22,11 +22,9 @@ void func_020273bc(CaptureLine *a, s32 b, s32 c, s32 d);
 Vec3 func_02027570(CaptureLine *b);
 s32 func_020275ec(CaptureLine *a, s32 *b);
 s32 func_02027668(CaptureLine *a, s32 *b);
-Billboard *func_02027774(Billboard *a);
 
 class MapFgmHandle;
 
 extern char data_020e6404[];
 extern char data_020e6414[];
 
-void func_02013910(MapFgmHandle *a);

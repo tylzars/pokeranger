@@ -157,8 +157,6 @@ struct Unk020011fc {
     /* 146e8 */ u32 mUnk_146e8;
 };
 
-// Declared here until the code that defines them is added.
-
 extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
 extern "C" void VBlankIntrWait();
 void func_020011fc();

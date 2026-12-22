@@ -103,8 +103,6 @@ u16 *AppendText(void *args, u16 *dest, u16 *source);
 
 u16 *CopyText(void *args, u16 *dest, u16 *source);
 
-struct Unk02097f4c;
-
 void ResetModeMessageArgs(Unk02097f4c *args);
 
 struct Unk02097f4cB : public Unk02097f4c {

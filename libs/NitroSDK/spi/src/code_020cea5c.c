@@ -1,8 +1,7 @@
 #include "code_020cea5c.h"
 #include "code_020ca19c.h"
 #include "code_020ce7cc.h"
-
-void InitFifoLink(void);
+#include "code_020c9fb8.h"
 
 u16 gPowerInitialized;
 s32 PMi_SleepEndFlag;

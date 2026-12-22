@@ -9,6 +9,8 @@
 #include "code_020cf470.h"
 #include "code_020c9fb8.h"
 #include "arm_fifo_messaging.h"
+#include "code_020c6fb0.h"
+#include "code_020c80ec.h"
 
 static u32 tgid_bak = 0x10000;
 static u16 wmInitialized;
@@ -72,7 +74,6 @@ s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     return result;
 }
 
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 
 s32 InitWirelessCore(WMArm9Buf *a, u16 b, u32 c) {
@@ -149,7 +150,6 @@ void WMi_SetCallbackTable(u32 id, void (*callback)(void *)) {
     wm9buf->mCommandCallbacks[id] = callback;
 }
 
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 
 s32 SendWirelessCommand(u32 id, u16 paramNum, ...) {
@@ -192,8 +192,6 @@ s32 SendWirelessCommand(u32 id, u16 paramNum, ...) {
 WMArm9Buf *GetSystemWork(void) {
     return wm9buf;
 }
-
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
 
 s32 WMi_CheckInitialized(void) {
     if (wmInitialized != 0) {
@@ -243,9 +241,7 @@ done:
     return c;
 }
 
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-void OS_Terminate(void);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
 void ReceiveWirelessFifo(u32 a, WirelessMessage *b, s32 c) {

@@ -1,10 +1,8 @@
 #include "code_020c7350.h"
 #include "code_020c713c.h"
 #include "code_020c6950.h"
+#include "arena_cache_init_2.h"
 
-void OS_SetArenaLo(OSArenaId id, void *newLo);
-void OS_SetArenaHi(OSArenaId id, void *newHi);
-void *GetInitArenaLo(u32 id);
 void OS_SetProtectionRegion1(u32 a);
 void OS_SetProtectionRegion2(u32 a);
 

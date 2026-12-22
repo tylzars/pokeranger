@@ -10,6 +10,7 @@
 #include "code_020c931c.h"
 #include "code_020c8db8.h"
 #include "code_020cdf6c.h"
+#include "callees_020ca000.h"
 
 static s32 sStrmListInitialized;
 static NNSFndList sStrmList;
@@ -57,9 +58,6 @@ void NNS_SndStrmFreeChannel(NNSSndStrm *stream) {
     stream->mChBitMask = 0;
     stream->mNumChannels = 0;
 }
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 
 // Sets up the channels, alarm and buffers of a stream and fills the first blocks.
 BOOL SetupStrm(NNSSndStrm *stream, u32 format, void *buffer, u32 bufferSize, s32 timer, s32 interval,

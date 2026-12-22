@@ -67,6 +67,7 @@
 #include "main/code_020a5584.h"
 #include "main/code_020a5c54.h"
 #include "main/code_020b7ce0.h"
+#include "main/code_020b494c.h"
 
 #pragma thumb off
 
@@ -282,9 +283,6 @@ void func_0201efe8(void *a, u32 b, u32 c) {
     vu32 m = b;
     MIi_CpuClearFast(m, a, c);
 }
-
-extern "C" void DC_FlushAll(void);
-extern "C" void IC_InvalidateAll(void);
 
 #pragma thumb on
 

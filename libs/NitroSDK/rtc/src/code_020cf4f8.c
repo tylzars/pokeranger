@@ -1,6 +1,5 @@
 #include "code_020cf4f8.h"
-
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
+#include "arm_fifo_messaging.h"
 
 BOOL RTCi_ReadRawTimeAsync(void) {
     return RtcSendPxiCommand(0x12);

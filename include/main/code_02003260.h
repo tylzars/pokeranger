@@ -11,7 +11,6 @@
 #include "main/code_02046e8c.h"
 #include "main/code_020079b0.h"
 #include "main/code_02058450.h"
-#include "main/code_02058450.h"
 
 struct Unk020dc6ac {
     /* 0x00 */ u16 mUnk_00;
@@ -458,8 +457,6 @@ struct Unk02003260C {
     /* 0x1ae4 */ u8 mUnk_1ae4[0x4];
     /* 0x1ae8 */ Unk0204fc00B *mUnk_1ae8;
 };
-
-class UnkStruct_02007bc4;
 
 struct Unk02003260A {
     virtual void vfunc_00();

@@ -2,6 +2,7 @@
 
 #include "main/code_020295fc.h"
 #include "main/code_020b20e8.h"
+#include "types.h"
 
 class TouchObj : public Obj {
 public:
@@ -44,7 +45,5 @@ void func_0208fc94(TouchObj *p, s32 q, s32 r, s32 s, signed char t, signed char 
 void func_0208fcd0(TouchObj *p, s32 q, s32 r, s32 s, signed char t, signed char u);
 BOOL func_0208fd3c(TouchObj *p, s32 q, s32 r);
 void func_0208fdb4(TouchObj *p, u8 q, s32 r, s32 s, s32 t, s32 u);
-
-#include "types.h"
 
 void func_0208fdcc(TouchObj *a, s32 b);

@@ -1,9 +1,6 @@
 #include "code_020d1c64.h"
 #include "code_020d0988.h"
 
-s32 WMi_CheckStateEx(s32 paramNum, ...);
-void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
-
 s32 WM_PowerOn(WirelessMessageCallback callback) {
     s32 result = WMi_CheckStateEx(1, WIRELESS_UNIT_PHASE_ENABLED);
 

@@ -1,11 +1,9 @@
 #include "file_archive_access_3.h"
 #include "code_020ca33c.h"
 #include "code_020c6258.h"
-
-u32 OS_RestoreInterrupts(u32 a);
-u32 OS_DisableInterrupts(void);
-FSFile *NextCommand(FSArchive *archive);
-void FSi_ReleaseCommand(FSFile *file, s32 result);
+#include "callees_020ca000.h"
+#include "code_020cb628.h"
+#include "file_command_handlers.h"
 
 // Runs the given command and then the following queued ones, until one continues in the background or one has a thread
 // waiting for it (that thread is woken).

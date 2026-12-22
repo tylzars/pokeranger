@@ -1,14 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02007354.h"
+#include "main/code_02003260G.h"
+#include "main/code_0206a318.h"
 
 struct Unk020f46b0;
 
 void func_02066e70(Unk020f46b0 *a);
-
-#include "main/code_02007354.h"
-#include "main/code_02003260G.h"
-#include "main/code_0206a318.h"
 
 struct PolygonEffect : public ZSort {
     PolygonEffect();
@@ -51,7 +50,6 @@ PolygonEffect *func_02066ea4(PolygonEffect *p, s32 q);
 struct Unk02003260A;
 struct PolygonEffect;
 struct Unk02067cf4;
-struct Unk020f46b0;
 
 struct Unk02066ea4B {
     /* 00 */ s32 mUnk_00;

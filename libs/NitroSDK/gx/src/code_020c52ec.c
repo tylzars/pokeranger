@@ -7,6 +7,7 @@
 #include "code_020c2910.h"
 #include "code_020c2b08.h"
 #include "code_020c1f28.h"
+#include "cpu_copy_fill.h"
 
 static u32 gTexturePaletteLoadBankMask;
 static u32 sTexPltt;
@@ -25,8 +26,6 @@ const TextureBlockLayout gTextureBlockTable[16] = {
     {0x6860, 0, 0}, {0x6800, 0x6860, 0x20}, {0x6820, 0x6860, 0x20}, {0x6800, 0x6860, 0x40},
     {0x6840, 0, 0}, {0x6800, 0x6840, 0x20}, {0x6820, 0, 0},         {0x6800, 0, 0},
 };
-
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GX_BeginLoadTex(void) {
     s32 r = GX_ResetBankForTex();
@@ -85,8 +84,6 @@ void GX_EndLoadTex(void) {
     gTextureLoadBankMask = 0;
 }
 
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
-
 void LoadTexPlttToBank(s32 a, const void *b, u32 c, u32 d) {
     u32 e = gTexturePaletteBaseTable[a >> 4] << 12;
 
@@ -103,8 +100,6 @@ void GX_BeginLoadTexPltt(void) {
     gTexturePaletteLoadBankMask = r;
     sTexPltt = gTexturePaletteBaseTable[r >> 4] << 12;
 }
-
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void LoadTexPltt(const void *src, u32 offset, u32 size) {
     u32 d = sTexPltt + offset;
@@ -124,8 +119,6 @@ void EndLoadTexPltt(void) {
     gTexturePaletteLoadBankMask = 0;
     sTexPltt = 0;
 }
-
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GX_BeginLoadClearImage(void) {
     u32 mask = GX_ResetBankForClearImage();

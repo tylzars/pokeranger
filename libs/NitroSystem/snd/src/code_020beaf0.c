@@ -1,20 +1,18 @@
 #include "code_020beaf0.h"
 #include "code_020be190.h"
 #include "sound_command_requests.h"
+#include "code_020be180.h"
+#include "code_020bdd28.h"
+#include "cpu_copy_fill_2.h"
+#include "code_020be510.h"
+#include "code_020bdd8c.h"
+#include "code_020bdd44.h"
+#include "callees_020ca000.h"
 
 static SNDWaveArc sWaveArcHeader;
 
-NNSSndArc *ArcGetCurrent(void);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-void ArcSetFileAddress(u32 fileId, void *address);
-void MI_CpuFill8(void *dstp, u32 b, u32 c);
-void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
-void *ArcGetFileAddress(u32 fileId);
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 
 // Loads the wave archive header and tables; the waves load one by one.
 SNDWaveArc *LoadWaveArcTable(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {

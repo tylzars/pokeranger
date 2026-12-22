@@ -42,4 +42,3 @@ public:
     virtual void vfunc_31(int a, UnkStruct_020346f0 *b, UnkStruct_020346f0 *c);
 };
 
-Vec3 func_020447c0(s32 a);

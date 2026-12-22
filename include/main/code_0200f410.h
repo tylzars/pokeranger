@@ -65,7 +65,7 @@ s32 func_02013f6c(UnkStruct_02007bc4 *a);
 s32 func_02013fdc(UnkStruct_02007bc4 *a);
 s32 func_02014038(UnkStruct_02007bc4 *a);
 
-#include "main/code_02002970.h"
+#include "main/code_020027b8.h"
 
 struct Unk0201233cE {
     MapFgmHandle mUnk_00[2];
@@ -135,7 +135,7 @@ public:
     /* 508 */ MapFgmHandle mUnk_508[2];
 };
 
-#include "main/code_02004000.h"
+#include "main/code_02003e88.h"
 #include "main/code_020054e0.h"
 #include "main/code_020b132c.h"
 #include "main/code_02006dbc.h"

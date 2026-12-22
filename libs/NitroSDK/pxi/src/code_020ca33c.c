@@ -3,9 +3,7 @@
 #include "file_command_handlers.h"
 #include "code_020ca51c.h"
 #include "code_020ca5c8.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "callees_020ca000.h"
 
 static s32 (*const gFileCommandHandlers[9])(FSFile *) = {func_020cad84,       func_020cad4c,         func_020cacb4,
                                                          func_020caba4,       func_020ca988,         func_020ca5c8,

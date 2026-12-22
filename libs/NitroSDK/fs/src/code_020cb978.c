@@ -1,7 +1,5 @@
 #include "code_020cb978.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "callees_020ca000.h"
 
 void CancelFile(FSFile *file) {
     u32 a;

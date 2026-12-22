@@ -7,11 +7,3 @@
 #include "code_020d14e0.h"
 #include "code_020d18ac.h"
 #include "code_020d1c64.h"
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-}
-#endif

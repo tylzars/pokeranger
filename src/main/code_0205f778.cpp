@@ -1189,7 +1189,7 @@ void StartMapWeatherKaze(Unk0205f2c4F *kaze, s32 frames) {
 
 void StopMapWeatherKaze(Unk0205f2c4F *kaze, s32 frames) {
     if (kaze->mState != MAP_WEATHER_FADE_OFF) {
-        kaze->mState = (frames > MAP_WEATHER_FADE_OFF) ? MAP_WEATHER_FADE_OUT : 0;
+        kaze->mState = (frames > 0) ? MAP_WEATHER_FADE_OUT : MAP_WEATHER_FADE_OFF;
         kaze->mFadeFrames = 0;
         kaze->mFadeFrameCount = frames;
     }

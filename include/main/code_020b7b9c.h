@@ -5,13 +5,6 @@
 
 struct Unk020f500c;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-}
-#endif
 void func_020b7b9c(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pan, ...);
 void func_020b7bcc(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pitch, ...);
 void func_020b7bf0(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 volume, ...);

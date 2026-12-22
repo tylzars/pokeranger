@@ -1,9 +1,9 @@
 #include "itcm/code_01ffece4.h"
 #include "main/code_02066774.h"
 #include "main/code_02066e28.h"
-#include "main/code_020f4730.h"
 #include "registers.h"
 #include "main/code_020904dc.h"
+#include "main/code_020f4730.h"
 
 #pragma thumb off
 

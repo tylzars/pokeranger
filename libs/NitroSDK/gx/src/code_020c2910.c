@@ -1,11 +1,10 @@
 #include "code_020c2910.h"
 #include "code_020c2b08.h"
-
-extern u16 gVramBankMasks[13];
+#include "code_020c22f0.h"
 
 void GX_SetBankForClearImage(u32 clrImg) {
-    gVramBankMasks[0] = (gVramBankMasks[0] | gVramBankMasks[6]) & ~clrImg;
-    gVramBankMasks[6] = clrImg;
+    gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mClearImage) & ~clrImg;
+    gVramBankMasks.mClearImage = clrImg;
     switch (clrImg) {
         case VRAM_BANK_A | VRAM_BANK_B:
             reg_GX_VRAMCNT_A = 0x93;
@@ -31,12 +30,12 @@ void GX_SetBankForClearImage(u32 clrImg) {
             reg_G3X_DISP3DCNT |= REG_G3X_DISP3DCNT_PRI_MASK;
             break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks[0]);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }
 
 void GX_SetBankForARM7(s32 arm7) {
-    gVramBankMasks[0] = (gVramBankMasks[0] | gVramBankMasks[3]) & ~arm7;
-    gVramBankMasks[3] = arm7;
+    gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mUnk_06) & ~arm7;
+    gVramBankMasks.mUnk_06 = arm7;
     switch (arm7) {
         case VRAM_BANK_NONE:
             break;
@@ -51,5 +50,5 @@ void GX_SetBankForARM7(s32 arm7) {
             reg_GX_VRAMCNT_D = 0x82;
             break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks[0]);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }

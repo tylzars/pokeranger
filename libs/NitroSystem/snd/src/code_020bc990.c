@@ -5,13 +5,9 @@
 #include "sound_fader_init.h"
 #include "sound_main_init_and_channel_locks.h"
 #include "sound_player_control.h"
-
-void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps);
-void NNS_FndRemoveListObject(NNSFndList *list, void *object);
-void NNS_SndHeapClear(NNSSndHeap *heap);
-void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object);
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-void NNS_SndHeapDestroy(NNSSndHeap *heap);
+#include "code_020c1378.h"
+#include "code_020bc154.h"
+#include "code_020be510.h"
 
 NNSFndList sFreeSeqPlayerList;
 NNSFndList sPrioList;

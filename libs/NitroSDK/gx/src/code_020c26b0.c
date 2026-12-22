@@ -1,11 +1,10 @@
 #include "code_020c26b0.h"
 #include "code_020c2b08.h"
-
-extern u16 gVramBankMasks[13];
+#include "code_020c22f0.h"
 
 void GX_SetBankForSubOBJExtPltt(u32 subObjExtPltt) {
-    gVramBankMasks[0] = (gVramBankMasks[0] | gVramBankMasks[12]) & ~subObjExtPltt;
-    gVramBankMasks[12] = subObjExtPltt;
+    gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mSubObjExtPltt) & ~subObjExtPltt;
+    gVramBankMasks.mSubObjExtPltt = subObjExtPltt;
     if (subObjExtPltt != 0) {
         if (subObjExtPltt == 0x100) {
             reg_GXS_DB_DISPCNT |= 0x80000000;
@@ -14,5 +13,5 @@ void GX_SetBankForSubOBJExtPltt(u32 subObjExtPltt) {
     } else {
         reg_GXS_DB_DISPCNT &= ~0x80000000;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankMasks[0]);
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }

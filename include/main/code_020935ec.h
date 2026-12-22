@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02092d04.h"
 
 struct Yakumono;
 struct Unk020f398cD;
@@ -55,8 +56,6 @@ typedef struct Unk020f398cC {
     /* 2c */ Unk020f398cD *mUnk_2c;
     /* 30 */ Unk020f398cE *mUnk_30;
 } Unk020f398cC;
-
-#include "main/code_02092d04.h"
 
 typedef struct Unk020942a0 {
     /* 000 */ u8 pad_000[0x4f8];

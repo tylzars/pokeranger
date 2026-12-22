@@ -1,8 +1,5 @@
 #include "code_020d1864.h"
-
-s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
-void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
-s32 WMi_CheckStateEx(s32 paramNum, ...);
+#include "code_020d0988.h"
 
 s32 WM_EndScan(WirelessMessageCallback callback) {
     s32 result;

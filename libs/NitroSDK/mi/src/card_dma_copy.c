@@ -1,8 +1,6 @@
 #include "card_dma_copy.h"
-
-void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType);
-void StartDmaTransfer(u32 channelIndex, u8 *source, u32 destination, u32 control);
-void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir);
+#include "code_020c833c.h"
+#include "code_01fff3e0.h"
 
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     vu32 *channel;

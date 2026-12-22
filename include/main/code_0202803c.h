@@ -78,10 +78,6 @@ struct Unk02028d70 {
     /* 0x00 */ u8 pad_00[0x30];
 };
 
-// Declared here until the code that defines them is added.
-Unk02028004 *func_02028b1c(Unk02028004 *a);
-void func_0206fb14(Unk0206fa94 *a);
-void func_02002970(void *a);
 
 void func_0202803c(Unk02028004 *a);
 void func_02028064(Unk02028004 *a, Unk02027124C *b);
@@ -106,7 +102,6 @@ void func_02028924(Unk02028004 *a, Unk02027124C *b, UnkStruct_020346f0 *c, s32 d
 void func_02028a14(Vec3 *a, u32 b, s32 c);
 void func_02028a74(Unk02028004 *a, Vec3 *b, UnkStruct_020346f0 *c);
 s32 func_02028b14(Unk02028004 *a);
-Billboard *func_02028c3c(Billboard *a);
 s32 func_02028c7c(u32 a);
 void func_02028cd4(const char *a, void **b, Unk02007048B **c);
 void func_02028d54(Billboard *a);

@@ -13,7 +13,6 @@ struct Unk0206fa94 {
     /* 08 */ Unk0206fa94B mEffects[8];
 };
 
-// Declared here until the code that defines it is added.
 s32 func_0206fc5c(Unk0206fa94B *a);
 
 void func_0206fa94(Unk0206fa94 *flyingEffects);

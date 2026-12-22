@@ -8,6 +8,4 @@
 #include "main/code_020586a8.h"
 #include "main/code_02014158.h"
 
-// Declared here until the code that defines them is added.
-
 void func_0200cd7c(UnkStruct_02007bc4 *a);

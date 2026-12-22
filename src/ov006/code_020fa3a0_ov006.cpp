@@ -6,7 +6,7 @@
 #include "main/code_02001184.h"
 #include "main/code_0206fd84.h"
 #include "main/code_020af688.h"
-#include "main/code_020b0a74.h"
+#include "main/code_020b090c.h"
 #include "main/code_020b1064.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"

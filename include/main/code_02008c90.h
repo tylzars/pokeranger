@@ -23,7 +23,6 @@ struct Unk02009520 {
     /* 0x04 */ s32 mUnk_04;
 };
 
-// Declared here until the code that defines them is added.
 extern UnkStruct_T data_020dcd5a[];
 extern UnkStruct_T data_020dcd5b[];
 extern UnkStruct_T data_020dcd5c[];

@@ -5,18 +5,13 @@
 #include "linked_list_ops.h"
 #include "sound_command_requests.h"
 #include "code_020beaf0.h"
+#include "code_020bdd8c.h"
+#include "code_020bc5e0.h"
+#include "code_020be44c.h"
+#include "code_020bc154.h"
+#include "code_020bc4f4.h"
 
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
-NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
-BOOL InitHeap(NNSSndHeap *heap, void *handle);
-void EraseSync(void);
-void NNS_FndRemoveListObject(NNSFndList *list, void *object);
-BOOL NewSection(NNSSndHeap *heap);
-void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, int mode);
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
-BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName);
 
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     DisposeCallback(mem, data1, data2);

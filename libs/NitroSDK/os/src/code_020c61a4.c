@@ -1,9 +1,7 @@
 #include "code_020c61a4.h"
 #include "code_020c6258.h"
 #include "code_020c677c.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "callees_020ca000.h"
 
 s32 SetThreadPriority(OSThread *a, u32 b) {
     OSThread *p = gThreadSystem.mList;

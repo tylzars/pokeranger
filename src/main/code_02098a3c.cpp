@@ -30,7 +30,7 @@
 #include "main/code_020ad118.h"
 #include "main/code_0201cf50.h"
 #include "main/code_020b447c.h"
-#include "main/code_0209a000.h"
+#include "types.h"
 #include "main/code_02096af4.h"
 #include "main/code_02053f70.h"
 #include "main/code_02097c4c.h"

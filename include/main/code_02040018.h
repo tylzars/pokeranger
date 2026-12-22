@@ -444,6 +444,3 @@ int func_02040310(UnkStruct_020346f0 *a);
 int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d);
 void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a);
 
-int func_02044728(int a, int b, int c);
-Vec3 func_0205683c(Unk02040018E **a);
-Unk02040018F func_020567c4(Unk02040018E **a, Vec3 *b);

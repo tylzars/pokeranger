@@ -1,8 +1,6 @@
 #include "file_command_handlers.h"
 #include "code_020c6258.h"
-
-u32 OS_RestoreInterrupts(u32 a);
-u32 OS_DisableInterrupts(void);
+#include "callees_020ca000.h"
 
 void FSi_ReleaseCommand(FSFile *file, s32 result) {
     u32 enabled;

@@ -1,6 +1,7 @@
 #include "main/code_02040d7c.h"
 #include "main/code_02044934.h"
 #include "main/code_02040018.h"
+#include "main/code_0205683c.h"
 
 struct Unk02040d7cA {
     Vec3 mUnk_00;

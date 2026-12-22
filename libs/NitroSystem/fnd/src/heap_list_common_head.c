@@ -1,12 +1,10 @@
 #include "heap_list_common_head.h"
 #include "linked_list_init.h"
 #include "linked_list_ops.h"
+#include "code_020bc154.h"
 
 static u32 gHeapListInitialized;
 static NNSFndList gHeapList;
-
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 
 // Returns the innermost heap in list whose memory contains memBlock, looking into the child lists first.
 NNSiFndHeapHead *FindContainHeap(NNSFndList *list, const void *memBlock) {

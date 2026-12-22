@@ -82,7 +82,7 @@ public:
 #include "main/code_02058848.h"
 #include "main/code_0206549c.h"
 #include "main/code_020075cc.h"
-#include "main/code_0206f078.h"
+#include "main/code_0206f064.h"
 #include "main/code_0205f2c4.h"
 #include "main/code_0205f778.h"
 #include "main/code_020b7ac8.h"
@@ -287,7 +287,6 @@ public:
     /* 0364 */ Unk0205e7f4 *mUnk_0364;
 };
 
-// Declared here until the code that defines them is added.
 class Unk020519ccQ {
 public:
     virtual ~Unk020519ccQ();
@@ -917,8 +916,6 @@ int func_0204eb40(MapSnatch *a);
 void func_0204eb6c(MapSnatch *a);
 void func_0204eb94(MapSnatch *a);
 
-// Declared here until the code that defines them is added.
-
 struct Unk0204efa8D {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -1043,8 +1040,6 @@ void func_02050318(Unk02040018E *a, s32 b, s32 c);
 Vec3 func_0205032c(Unk02040018E *a, s32 b);
 void func_020503b4(Map *a, s32 b);
 
-// Declared here until the code that defines them is added.
-
 #include "main/code_02040018.h"
 
 struct Unk020dd9cc {
@@ -1068,8 +1063,6 @@ void func_0204fa44(Map *a, s32 b, s32 c);
 void func_0204fad4(Map *a, s32 b, s32 c, s32 d);
 void func_0204fb34(Map *a, s32 b, s32 c, s32 d);
 void func_0204fbb4(Map *a, Unk020519ccI *b);
-
-// Declared here until the code that defines them is added.
 
 struct Unk0200db4cA;
 

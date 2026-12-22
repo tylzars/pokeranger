@@ -1,8 +1,6 @@
 #include "code_020c6ad0.h"
 #include "code_020c6258.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "callees_020ca000.h"
 
 void InitMessageQueue(OSMessageQueue *a, OSMessage *b, s32 c) {
     a->mFullWaiters = 0;

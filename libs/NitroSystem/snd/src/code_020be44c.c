@@ -2,9 +2,8 @@
 #include "code_020be500.h"
 #include "code_020c931c.h"
 #include "linked_list_init.h"
-
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
+#include "code_020bc154.h"
+#include "code_020bc4f4.h"
 
 BOOL InitHeap(NNSSndHeap *heap, void *handle) {
     NNS_FndInitList(&heap->mSectionList, 12);

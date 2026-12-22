@@ -1,4 +1,5 @@
 #include "code_020cc1b8.h"
+#include "type_string_match_and_global_object_register.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8 *keyPtr, s32 keyLen);
@@ -10,7 +11,6 @@ extern OverlayDigest gOverlayDigests[];
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
 void MIi_UncompressBackward(u8 *a);
 u32 OS_RestoreInterrupts(u32 a);
-extern DestructorEntry *gGlobalDestructorChain;
 u32 OS_DisableInterrupts(void);
 u32 LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
 u32 LoadOverlayImage(FSOverlayInfo *info);

@@ -18,6 +18,8 @@
 #include "cpu_copy_fill_2.h"
 #include "code_020c6d70.h"
 #include "code_020c6fb0.h"
+#include "code_020c931c.h"
+#include "callees_020ca000.h"
 
 static StrmThread *sPrepareThread;
 static s32 sStrmInitialized;
@@ -156,8 +158,6 @@ void ReleaseStrmHandle(NNSSndStrmPlayer **handle) {
         *handle = 0;
     }
 }
-
-extern const s16 gVolumeDecibelTable[128];
 
 s32 GetStrmPlayPositionMs(NNSSndStrmPlayer **handle) {
     NNSSndStrmPlayer *player = *handle;
@@ -390,8 +390,6 @@ void StartStrmThread(StrmThread *worker, u32 priority) {
     OS_WakeupThreadDirect(&worker->mThread);
 }
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 void FreeCommandBuffer(LoadCommand *command);
 
 void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player) {
@@ -413,9 +411,6 @@ void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player) {
     }
     OS_RestoreInterrupts(enabled);
 }
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
 
 LoadCommand *PopLoadCommand(NNSFndList *list) {
     u32 enabled;
@@ -443,9 +438,6 @@ LoadCommand *AllocLoadCommand(void) {
     OS_RestoreInterrupts(enabled);
     return command;
 }
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
 
 void FreeCommandBuffer(LoadCommand *command) {
     u32 enabled;

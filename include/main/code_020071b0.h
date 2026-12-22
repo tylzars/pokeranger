@@ -4,7 +4,6 @@
 
 struct ZSort;
 
-// Declared here until the code that defines it is added.
 s32 func_020b4c78(s32 a);
 
 // Sets up the camera and, if that succeeds, empties the sorted list.

@@ -40,6 +40,4 @@ public:
     /* 18 */ Unk02096248B *mUnk_18;
 };
 
-class MessageBitmap;
-
 extern MessageBitmap *gMessageBitmap;

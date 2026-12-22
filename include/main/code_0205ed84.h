@@ -45,8 +45,6 @@ struct Unk0205ed84 {
     /* 38 */ Vec3 mUnk_38;
 };
 
-// Declared here until the code that defines them is added.
-
 void AdvanceScrollPathPoint(Unk0205ed84 *path, s32 growth);
 ScrollPathNode *FindNextScrollPathNode(Unk0205ed84 *path);
 Vec3 *func_0205ee28(Unk0205ed84 *path);

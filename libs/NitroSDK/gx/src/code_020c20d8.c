@@ -2,9 +2,9 @@
 #include "code_020c833c.h"
 #include "code_020c1f28.h"
 #include "code_020c22f0.h"
+#include "code_020c80ec.h"
 
 s32 OS_GetLockID(void);
-void OS_Terminate(void);
 void func_020c87c4(u32 data, void *destp, u32 size);
 
 void GX_InitGXState(void) {

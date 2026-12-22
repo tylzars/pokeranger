@@ -1,8 +1,6 @@
 #include "code_020ce5a0.h"
-
-u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg);
-void PMi_WaitBusy(void);
-void PMi_DummyCallback(u32 result, void *arg);
+#include "code_020ce7cc.h"
+#include "code_020ceb20.h"
 
 u32 PMi_SetLEDAsync(u32 status, PMCallback callback, void *arg) {
     u32 utilityCommand;

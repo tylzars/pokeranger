@@ -2,19 +2,19 @@
 
 #include "types.h"
 
-typedef struct Unk020da984 {
-    /* 00 */ struct Unk020da984 *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-} Unk020da984;
+typedef struct DestructorEntry {
+    /* 00 */ struct DestructorEntry *mNext;
+    /* 04 */ void (*mDestructor)(u32);
+    /* 08 */ u32 mObject;
+} DestructorEntry;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern Unk020da984 *gGlobalDestructorChain;
+extern DestructorEntry *gGlobalDestructorChain;
 
-void __register_global_object(u32 a, u32 b, Unk020da984 *c);
+void __register_global_object(u32 object, u32 destructor, DestructorEntry *entry);
 
 #ifdef __cplusplus
 }

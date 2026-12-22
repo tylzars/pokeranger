@@ -7,14 +7,10 @@
 #include "code_020c615c.h"
 #include "code_020cff94.h"
 #include "code_020d058c.h"
+#include "callees_020ca000.h"
+#include "code_020c6fb0.h"
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
-void SleepThread(u16 *queue);
-void WakeupThread(u16 *queue);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-void DC_FlushRange(const void *startAddr, u32 nBytes);
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_WaitWriteBufferEmpty(void);
 extern u8 BuildInfo[];
 

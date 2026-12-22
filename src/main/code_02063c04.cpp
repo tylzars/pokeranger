@@ -20,7 +20,7 @@
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "main/code_020b46d8.h"
-#include "main/code_020b49e0.h"
+#include "types.h"
 #include "main/code_020b4fb0.h"
 #include "main/code_020b5148.h"
 #include "main/code_020b62ac.h"

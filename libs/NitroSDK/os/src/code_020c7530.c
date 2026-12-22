@@ -1,7 +1,5 @@
 #include "code_020c7530.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
+#include "callees_020ca000.h"
 
 OSHeapInfo *gHeapInfos[9];
 

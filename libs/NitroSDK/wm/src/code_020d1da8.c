@@ -1,10 +1,8 @@
 #include "code_020d1da8.h"
 #include "code_020d14e0.h"
+#include "code_020d0988.h"
+#include "code_020c6fb0.h"
 
-s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
-WMArm9Buf *GetSystemWork(void);
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
-void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 
 s32 MeasureChannel(WirelessMessageCallback a, u16 b, u16 c, u16 d, u16 e) {

@@ -10,6 +10,9 @@
 #include "main/code_02047210.h"
 #include "main/code_02059db8.h"
 #include "main/code_02007bc4.h"
+#include "main/code_0204307c.h"
+#include "main/code_020567c4.h"
+#include "main/code_0205683c.h"
 
 #pragma thumb on
 

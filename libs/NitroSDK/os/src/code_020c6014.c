@@ -1,10 +1,10 @@
 #include "code_020c6014.h"
 #include "code_020c5ee4.h"
+#include "code_020c5f64.h"
+#include "code_020c5dd4.h"
+#include "code_020c6004.h"
 
-s32 UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-void OSi_WaitByLoop(void);
 void func_020c87c4(u32 data, void *destp, u32 size);
-s32 LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
 static s32 gLockInitialized;
 
 void OS_InitLock(void) {

@@ -4,7 +4,7 @@
 #include "main/hsn.h"
 #include "main/code_02002398.h"
 #include "main/code_0202cb30.h"
-#include "main/code_02002970.h"
+#include "main/code_020027b8.h"
 
 struct Unk0203f27cB;
 struct Unk02040018S;
@@ -12,7 +12,6 @@ struct Unk020f398c;
 struct Unk020f398cC;
 class UnkStruct_020346f0;
 
-u8 *func_0202c5ac(UnkStruct_020346f0 *a);
 Unk020f398c *func_0202c47c(Unk020f398c *a);
 Unk020f398c *func_0202c454(Unk020f398c *a);
 BOOL func_0202c43c(Unk020f398c *a, s32 b);

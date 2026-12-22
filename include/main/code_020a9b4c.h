@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020b20e8.h"
+#include "main/code_020af21c.h"
 
 class Com {
 public:
@@ -10,8 +11,6 @@ public:
 
     /* 04 */ s32 mUnk_04;
 };
-
-#include "main/code_020af21c.h"
 
 struct Unk020a9b4cA : Unk020af21c<Com *> {};
 

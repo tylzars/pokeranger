@@ -1,9 +1,9 @@
 #include "code_020cdee0.h"
 #include "code_020ca19c.h"
 #include "microphone_sampling_2.h"
+#include "microphone_start_stop_and_sleep_callbacks.h"
+#include "code_020c9fb8.h"
 
-void MicCommonCallback(u32 tag, u32 data, u32 err);
-void InitFifoLink(void);
 static u16 micInitialized;
 
 MICWork micWork;

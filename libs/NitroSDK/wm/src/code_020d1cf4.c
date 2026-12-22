@@ -1,9 +1,5 @@
 #include "code_020d1cf4.h"
-
-s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
-void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
-WMArm9Buf *GetSystemWork(void);
-s32 WMi_CheckStateEx(s32 paramNum, ...);
+#include "code_020d0988.h"
 
 // Enables the wireless hardware (command 3). Needs state 0.
 s32 WM_Enable(WirelessMessageCallback callback) {

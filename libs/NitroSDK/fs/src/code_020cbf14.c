@@ -5,13 +5,11 @@
 #include "code_020cb358.h"
 #include "code_020cfc70.h"
 #include "sound_archive_load.h"
+#include "code_020cc0b4.h"
+#include "code_020cc0c4.h"
+#include "code_020cc15c.h"
 
-s32 FSi_EmptyArchiveProc(FSFile *file, u32 command);
-s32 FSi_RomArchiveProc(FSFile *file, u32 command);
 s32 OS_GetLockID(void);
-void func_020cff10(void);
-s32 FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
-void SetArchiveProc(FSArchive *archive, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
 static u8 gRomArchiveLabel[4] = "rom";
 
 u32 is_init;

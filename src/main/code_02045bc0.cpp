@@ -13,7 +13,9 @@
 #include "main/code_020b132c.h"
 #include "main/code_02007818.h"
 #include "main/code_02019288.h"
-#include "main/code_02001000.h"
+#include "types.h"
+#include "main/code_02001af4.h"
+#include "main/code_02001650.h"
 #include "main/code_020194b0.h"
 
 #pragma thumb off

@@ -1,7 +1,5 @@
 #include "code_020c7510.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "callees_020ca000.h"
 
 s32 GetAllocSize(s32 a, u32 *b) {
     OS_RestoreInterrupts(OS_DisableInterrupts());

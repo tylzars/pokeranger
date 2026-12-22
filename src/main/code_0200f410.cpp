@@ -5,8 +5,8 @@
 #include "main/code_0205f51c.h"
 #include "main/code_02002e6c.h"
 #include "main/code_0206549c.h"
-#include "main/code_02002970.h"
-#include "main/code_02002760.h"
+#include "main/code_020027b8.h"
+#include "main/code_02002708.h"
 #include "main/code_02014158.h"
 #include "main/code_02059db8.h"
 #include "main/code_02007bc4.h"
@@ -21,8 +21,9 @@
 #include "main/code_02090a0c.h"
 #include "main/code_020dab14.h"
 #include "main/code_020b126c.h"
-#include "main/code_02005000.h"
-#include "main/code_0200f000.h"
+#include "types.h"
+#include "main/code_020054e0.h"
+#include "main/code_020051a8.h"
 #include "main/code_02015cb4.h"
 #include "main/code_02005400.h"
 #include "main/code_020050cc.h"
@@ -49,6 +50,7 @@
 #include "main/code_02004768.h"
 #include "main/code_02058918.h"
 #include "main/code_02096248.h"
+#include "main/code_020567c4.h"
 
 static char data_020e4c7c[] = "hoverObjDesc";
 

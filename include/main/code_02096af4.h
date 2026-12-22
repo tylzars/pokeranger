@@ -141,7 +141,7 @@ inline Unk020f4fd0::~Unk020f4fd0() {
     data_020f4fd0 = 0;
 }
 
-#include "main/code_020b0a74.h"
+#include "main/code_020b090c.h"
 #include "main/code_020b7ac8.h"
 
 struct Unk020b5214B;

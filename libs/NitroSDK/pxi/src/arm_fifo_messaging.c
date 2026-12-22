@@ -1,7 +1,5 @@
 #include "arm_fifo_messaging.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+#include "callees_020ca000.h"
 
 // Packs fifotag (5 bits), err (1 bit) and data (26 bits) into one word and writes it to the send FIFO.
 // Returns -1 when the FIFO error flag is set (cleared here), -2 when the send FIFO is full, 0 on success.

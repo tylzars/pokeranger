@@ -64,7 +64,6 @@ public:
     /* 5c */ u8 pad_5c[0x4];
 };
 
-void *func_02060c48(void *a, Map *b, s32 c);
 void DrawMapWeatherWCircle(Unk0205f778B *circle);
 void SetupWCircleDraw(Unk0205f778B *circle, s32 color);
 void NopMapWeatherWCircle(Unk0205f778B *circle);
@@ -98,8 +97,6 @@ struct PulseKiriView {
     /* 20 */ s32 mFadeStartLevel;
     /* 24 */ s32 mFadeTargetLevel;
 };
-
-class Map;
 
 struct Unk02061324B {
     /* 00 */ Map *mMap;
@@ -169,9 +166,6 @@ Unk0205f2c4B *InitMapWeatherKomorebi(Unk0205f2c4B *komorebi, Map *map);
 void LoadWipeTexture(Unk020519ccC *set, Unk020b63a0 *texture, const char *path, s32 format);
 void UpdateWipeFileBuffers(Unk020519ccC *set);
 u8 *FindOrAddWipeFileBuffer(Unk020519ccC *set, u8 *name, u32 size);
-
-class Unk020519ccC;
-class Map;
 
 struct Unk0205f778B {
     /* 00 */ Map *mMap;

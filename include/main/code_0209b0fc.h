@@ -1,6 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020588cc.h"
+#include "main/code_02003260G.h"
+#include "main/code_020b7ac8.h"
+#include "main/code_02096248.h"
+#include "main/code_020027b8.h"
+#include "main/code_02003260.h"
 
 struct Unk0209b118 {
     /* 0x00 */ Unk0209b118 *mUnk_00;
@@ -48,12 +54,6 @@ u32 *GetScriptCode(Unk0209b1a4 *mgr, s32 scriptId);
 Unk0209b118 *InsertListNode(void *mgr, Unk0209b118B *list, Unk0209b118 *leadNode, Unk0209b118 *trailNode);
 
 Unk0209b118 *func_0209b108(void *mgr, Unk0209b118B *list, Unk0209b118 *node);
-
-#include "main/code_020588cc.h"
-#include "main/code_02003260G.h"
-#include "main/code_020b7ac8.h"
-#include "main/code_02096248.h"
-#include "main/code_02002970.h"
 
 struct ThreadOwnerRef : public Unk02003260G {
     ThreadOwnerRef() {
@@ -109,8 +109,6 @@ void func_0209b244(Unk0209b1a4 *mgr, Unk0209b244B *thread, s32 scriptId);
 
 s32 func_0209b1dc(Unk0209b1a4 *mgr, s32 index);
 s32 func_0209b1e4(Unk0209b1a4 *mgr, s32 threadNo);
-
-#include "main/code_02003260.h"
 
 void func_0209b284(Unk0209b1a4 *mgr, Unk0209b118 *thread);
 Unk0209b244B *func_0209b2a4(Unk0209b1a4 *mgr, s32 scriptId, Unk02003260A *owner, u32 runByMgr);

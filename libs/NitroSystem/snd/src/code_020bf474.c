@@ -2,26 +2,22 @@
 #include "sound_fader.h"
 #include "sound_player_control.h"
 #include "code_020bd38c.h"
+#include "code_020be180.h"
+#include "code_020bd298.h"
+#include "code_020bdf28.h"
+#include "code_020bdff0.h"
+#include "code_020bdd44.h"
+#include "code_020bce50.h"
+#include "code_020bc990.h"
+#include "code_020bce44.h"
+#include "code_020bd20c.h"
+#include "code_020bd17c.h"
+#include "code_020beeb4.h"
 
-NNSSndArc *ArcGetCurrent(void);
-BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size);
-NNSSndArcPlayerInfo *ArcGetPlayerInfo(s32 playerNo);
-NNSSndArcSeqInfo *ArcGetSeqInfo(s32 seqNo);
-NNSSndArcSeqArcInfo *ArcGetSeqArcInfo(s32 seqArcNo);
-void *ArcGetFileAddress(u32 fileId);
-void NNS_SndPlayerSetSeqNo(NNSSndSeqPlayer **handle, int number);
-void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, void *data, u32 offset, SNDBankData *bank);
-void PlayerFreeSeqPlayer(NNSSndSeqPlayer *seq);
 NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr,
                                        NNSSndSeqData **pData);
-void NNS_SndPlayerSetInitialVolume(NNSSndSeqPlayer **handle, int volume);
-NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndSeqPlayer **handle, int index, int priority);
-NNSSndHeap *NNSi_SndPlayerAllocHeap(int index, NNSSndSeqPlayer *seq);
-void PlayerSetChannelPriority(NNSSndSeqPlayer **handle, int priority);
 NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr,
                                         SNDBankData **pData);
-void NNS_SndPlayerSetSeqArcNo(NNSSndSeqPlayer **handle, int archive, int index);
-NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap);
 
 // Sets each player's sequence count and channels and creates its heaps.
 BOOL NNS_SndArcPlayerSetup(NNSSndHeap *heap) {

@@ -1,10 +1,9 @@
 #include "model_texture_bind_2.h"
+#include "callees_020ca000.h"
 
 static u32 gVramLockedBanks;
 static u16 OSi_vramLockId[9];
-u32 OS_DisableInterrupts(void);
 s32 OsCountZeroBits(u32 a);
-u32 OS_RestoreInterrupts(u32 a);
 
 void OSi_InitVramExclusive(void) {
     s32 bankIndex;

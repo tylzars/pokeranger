@@ -1,8 +1,6 @@
 #include "code_020d140c.h"
 #include "code_020d0988.h"
-
-s32 WMi_CheckInitialized(void);
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
+#include "code_020c6fb0.h"
 
 u16 GetLinkLevel(void) {
     WMArm9Buf *a = GetSystemWork();

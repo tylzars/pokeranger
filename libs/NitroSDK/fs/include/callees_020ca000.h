@@ -10,7 +10,6 @@
 extern "C" {
 #endif
 
-// Declared here until the code that defines them is added.
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);

@@ -13,8 +13,6 @@ struct Unk02090d04B {
     /* 0x48 */ u32 mUnk_48;
 };
 
-// Declared here until the code that defines it is added.
-
 void func_02090d78(Unk020519ccF *a);
 void func_02090d9c(Unk020519ccF *a);
 void func_02090dc8(Unk020519ccF *a);

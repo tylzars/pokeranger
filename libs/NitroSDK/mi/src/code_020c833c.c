@@ -1,12 +1,8 @@
 #include "code_020c833c.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
-void StartDmaTransferAndChannel0DummyWithoutIrqDisable(u32 channelIndex, u32 source, u32 destination, u32 control);
-void StartDmaTransferAndChannel0Dummy(u32 channelIndex, u32 source, u32 destination, u32 control);
-void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg);
-void StartDmaTransfer(u32 channelIndex, u8 *source, u32 destination, u32 control);
-void OS_Terminate(void);
+#include "callees_020ca000.h"
+#include "code_01fff3e0.h"
+#include "dma_callback_idle_and_fifo_recv.h"
+#include "code_020c80ec.h"
 
 // Copies size bytes from srcp to destp, a halfword at a time.
 void MIi_CpuCopy16(const void *srcp, void *destp, s32 size) {

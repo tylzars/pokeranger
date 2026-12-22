@@ -1,8 +1,6 @@
 #include "touch_panel_sampling.h"
 #include "code_020cd8d0.h"
-
-u32 OS_RestoreInterrupts(u32 a);
-u32 OS_DisableInterrupts(void);
+#include "callees_020ca000.h"
 
 u32 TP_GetLatestIndexInAuto(void) {
     return gTouchPanelState.mSampleIndex;

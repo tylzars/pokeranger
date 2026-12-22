@@ -6,14 +6,9 @@
 #include "sound_fader.h"
 #include "sound_player_control.h"
 #include "code_020bc990.h"
-
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-void ForceStopSeq(NNSSndSeqPlayer *seq);
-void ShutdownPlayer(NNSSndSeqPlayer *seq);
-s32 NNSi_SndFaderGet(NNSSndFader *fade);
-void NNS_SndHandleReleaseSeq(NNSSndSeqPlayer **handle);
-NNSSndSeqPlayer *AllocSeqPlayer(int priority);
-void InsertPlayerList(NNSSndPlayer *player, NNSSndSeqPlayer *seq);
+#include "code_020bc154.h"
+#include "code_020c1378.h"
+#include "code_020bd20c.h"
 
 // Marks the sequence of handle as a plain sequence number: NNSSndSeqPlayer.mSeqType 1 and NNSSndSeqPlayer.mSeqNo.
 void NNS_SndPlayerSetSeqNo(NNSSndSeqPlayer **handle, int number) {

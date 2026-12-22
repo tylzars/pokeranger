@@ -5,7 +5,7 @@
 #include "main/code_0206445c.h"
 #include "main/code_02005214.h"
 #include "fixed_vector_math.h"
-#include "main/code_02002760.h"
+#include "main/code_02002708.h"
 
 #pragma thumb on
 

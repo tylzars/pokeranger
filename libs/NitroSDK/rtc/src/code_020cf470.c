@@ -1,8 +1,8 @@
 #include "code_020cf470.h"
 #include "clock_chip_access.h"
 #include "code_020ca19c.h"
+#include "code_020c9fb8.h"
 
-void InitFifoLink(void);
 static u16 gRtcInitialized;
 
 RTCWork rtcWork;

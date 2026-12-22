@@ -4,9 +4,9 @@
 #include "main/code_020646a0.h"
 #include "main/code_020b4f84.h"
 #include "main/code_020b20b0.h"
+#include "main/code_02064648.h"
 #define DATA_FILE_KEEP_BITS 3
 #define DATA_FILE_DELETE_ON_RELEASE 4
-#include "main/code_02064648.h"
 
 struct Unk0206450c {
     /* 0x00 */ Unk0206450c *mUnk_00;

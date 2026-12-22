@@ -2,8 +2,7 @@
 #include "code_020c52ec.h"
 #include "code_020c833c.h"
 #include "code_020c1f28.h"
-
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
+#include "cpu_copy_fill.h"
 
 void LoadTexToBank(s32 a, const void *b, u32 c, u32 d) {
     u32 e = gTextureBlockTable[a].mFirstBlock << 12;

@@ -4,12 +4,6 @@
 #include "file_archive_access_2.h"
 #include "code_020c6950.h"
 
-typedef struct DestructorEntry {
-    /* 00 */ struct DestructorEntry *mNext;
-    /* 04 */ void (*mDestructor)(u32);
-    /* 08 */ u32 mObject;
-} DestructorEntry;
-
 typedef struct OverlayDigest {
     /* 00 */ u8 mHash[0x14];
 } OverlayDigest;

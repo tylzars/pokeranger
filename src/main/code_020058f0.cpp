@@ -13,13 +13,7 @@
 #include "main/code_02003260.h"
 #include "main/code_020075cc.h"
 
-extern u8 data_020e48ec[];
 static u32 data_020e4210 = 1;
-extern u8 data_020e48fc[];
-extern u8 data_020e434c[];
-extern u8 data_020e44f0[];
-extern u8 data_020e4508[];
-extern u8 data_020e4530[];
 
 #pragma thumb on
 

@@ -46,7 +46,6 @@ extern Unk020f4734 *data_020f4734;
 
 class Unk020f4724B;
 
-// Declared here until the code that defines them is added.
 void func_02070808(MenuMgr *a, s32 b);
 void func_02070814(MenuMgr *a, s32 b);
 void func_02070820(MenuMgr *a, s32 b);
@@ -293,8 +292,6 @@ struct Unk0208ccecB {
     /* 21 */ u8 mUnk_21;
     /* 22 */ u8 mUnk_22;
 };
-
-// Declared here until the code that defines them is added.
 
 void func_0208ccec(Unk0208ccecB *a);
 
@@ -1928,8 +1925,6 @@ struct Unk0207fe9cA {
 };
 
 s32 func_020807f4(MenuPokemonTap *a, s32 b, s32 c);
-
-// Declared here until the code that defines them is added.
 
 // Menu screen for one yakumono: its name, text, picture and the icons of the Pokemon moves it lists.
 class MenuYakumono : public MenuPokemonBase {

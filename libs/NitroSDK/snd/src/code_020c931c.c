@@ -2,16 +2,13 @@
 #include "code_020c90c0.h"
 #include "data_020f87e0.h"
 #include "data_020f8840.h"
+#include "code_020c9098.h"
+#include "code_020c6fb0.h"
+#include "callees_020ca000.h"
+#include "arm_fifo_messaging.h"
 
-void UnlockSoundMutex(void);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-void LockSoundMutex(void);
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
-void DC_FlushRange(const void *startAddr, u32 nBytes);
 void OS_SpinWait(u32 a);
-u32 OS_RestoreInterrupts(u32 a);
-u32 OS_DisableInterrupts(void);
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 
 SNDCommand *sFreeListEnd;
 static u32 sCurrentTag;

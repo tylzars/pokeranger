@@ -1,12 +1,8 @@
 #include "code_020bd298.h"
 #include "sound_player_control.h"
 #include "code_020bc990.h"
-
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size);
-void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
-void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seq, int fadeSteps);
+#include "code_020bc154.h"
+#include "code_020be510.h"
 
 BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size) {
     NNSSndPlayerHeap *block;

@@ -8,6 +8,7 @@
 #include "main/code_02058450.h"
 #include "main/code_02002398.h"
 #include "main/code_0209b0fc.h"
+#include "main/code_020452a0.h"
 
 struct Unk02005450B;
 struct Billboard;
@@ -303,4 +304,3 @@ struct Yakumono : public Character {
     /* 6a0 */ Unk02007048B *mUnk_6a0[19];
 };
 
-void func_020452a0(Unk02044bd4 *chain);

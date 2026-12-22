@@ -1,7 +1,6 @@
 #include "code_020d27bc.h"
 #include "code_020d2858.h"
-
-void OS_Terminate(void);
+#include "code_020c80ec.h"
 
 void PulledOutCallback(u32 a, u32 b) {
     s32 r;

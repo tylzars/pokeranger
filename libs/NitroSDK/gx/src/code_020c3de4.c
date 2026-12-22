@@ -1,12 +1,7 @@
 #include "code_020c3de4.h"
-
-s64 FX_GetDivResultFx64c(void);
-s32 DivideFixed(s32 numer, s32 denom);
-s32 FX_GetDivResult(void);
-void FX_InvAsync(s32 denom);
-void VEC_CrossProduct(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *result);
-void VEC_Normalize(const Vec3 *src, Vec3 *dst);
-s32 VEC_DotProduct(const Vec3 *firstVec, const Vec3 *secondVec);
+#include "code_020c1504.h"
+#include "code_020c1734.h"
+#include "fixed_vector_math_4.h"
 
 void LoadOrWriteMatrix44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx44 *h) {
     vu32 *o;

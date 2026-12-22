@@ -1,9 +1,7 @@
 #include "code_020cf3f8.h"
 #include "code_020cf470.h"
-
-u32 OS_RestoreInterrupts(u32 a);
-u32 OS_DisableInterrupts(void);
-BOOL RTCi_ReadRawDateAsync(void);
+#include "callees_020ca000.h"
+#include "code_020cf54c.h"
 
 // Reads the date into date; callback is called with the result and arg when the reply is in.
 RTCResult RTC_GetDateAsync(RTCDate *date, RTCCallback callback, void *arg) {
