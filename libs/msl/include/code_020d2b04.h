@@ -20,6 +20,7 @@ typedef struct Unk020f9f50 {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0xc];
     /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
 } Unk020f9f50;
 
 extern Unk020f9f50 data_020f9f50;
@@ -30,6 +31,7 @@ typedef struct Unk020f9f74 {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0xc];
     /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
 } Unk020f9f74;
 
 extern Unk020f9f74 data_020f9f74;

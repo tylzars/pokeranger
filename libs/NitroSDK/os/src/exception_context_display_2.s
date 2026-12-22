@@ -1,7 +1,6 @@
     .text
     .extern data_020f6c0c
     .extern OSi_UserExceptionHandlerArg
-    .extern OSi_ExContext
     .extern OS_EnableProtectionUnit
     .extern OS_DisableProtectionUnit
     .arm
@@ -108,3 +107,10 @@ OSi_DisplayExContext_context:
     // the exception context, the callback's first argument
     .word OSi_ExContext
     .size OSi_DisplayExContext, . - OSi_DisplayExContext
+
+    .bss
+    .global OSi_ExContext
+    .type OSi_ExContext, @object
+OSi_ExContext:
+    .space 0x80
+    .size OSi_ExContext, . - OSi_ExContext

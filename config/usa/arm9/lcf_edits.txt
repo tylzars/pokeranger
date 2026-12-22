@@ -6283,3 +6283,5 @@ alias _ZN12Unk02045748BC1Ev _Z13func_02045960P11Unk020079b0 1
 alias _ZN12Unk02045748BD1Ev _Z13func_020138e8v 0
 alias _ZN10CollCommon7func_v2EPS_ _Z13func_020649b8v 0
 alias _ZN10CollCommon7vfunc_6Ev _Z13func_020649bcv 0
+alias data_020f9fe0 data_020f9f98 0x48
+alias data_020fa040 data_020f9f98 0xa8

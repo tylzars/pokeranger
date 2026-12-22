@@ -1,28 +1,6 @@
 #include "code_020d5fb0.h"
 #include "double_digits_math_functions.h"
 
-extern const u8 data_020f14e4[];
-extern const u8 data_020f1514[];
-extern const u8 data_020f153c[];
-extern const u8 data_020f1554[];
-extern const u8 data_020f1564[];
-extern const u8 data_020f156c[];
-extern const u8 data_020f1574[];
-extern const u8 data_020f157c[];
-extern const u8 data_020f1584[];
-extern const u8 data_020f1588[];
-extern const u8 data_020f158c[];
-extern const u8 data_020f1590[];
-extern const u8 data_020f1594[];
-extern const u8 data_020f1598[];
-extern const u8 data_020f159c[];
-extern const u8 data_020f15a0[];
-extern const u8 data_020f15a4[];
-extern const u8 data_020f15a8[];
-extern const u8 data_020f15ac[];
-extern const u8 data_020f15b0[];
-extern const u8 data_020f15b4[];
-
 u32 func_020d69b8(u32 x, ...) {
     u8 *p;
     u32 n;
@@ -206,7 +184,8 @@ up:
     func_020d68f8(out, out->mUnk_04);
 }
 
-void func_020d658c(Unk020d5ef4 *out, const u8 *s, s16 e) {
+void func_020d658c(Unk020d5ef4 *out, const char *str, s16 e) {
+    const u8 *s = (const u8 *) str;
     s32 n;
     const u8 *a;
     u32 b;
@@ -253,67 +232,67 @@ void func_020d6208(Unk020d5ef4 *out, s32 e) {
 
     switch (e) {
         case -64:
-            func_020d658c(out, data_020f14e4, -20);
+            func_020d658c(out, "542101086242752217003726400434970855712890625", -20);
             return;
         case -53:
-            func_020d658c(out, data_020f1514, -16);
+            func_020d658c(out, "11102230246251565404236316680908203125", -16);
             return;
         case -32:
-            func_020d658c(out, data_020f153c, -10);
+            func_020d658c(out, "23283064365386962890625", -10);
             return;
         case -16:
-            func_020d658c(out, data_020f1554, -5);
+            func_020d658c(out, "152587890625", -5);
             return;
         case -8:
-            func_020d658c(out, data_020f1564, -3);
+            func_020d658c(out, "390625", -3);
             return;
         case -7:
-            func_020d658c(out, data_020f156c, -3);
+            func_020d658c(out, "78125", -3);
             return;
         case -6:
-            func_020d658c(out, data_020f1574, -2);
+            func_020d658c(out, "15625", -2);
             return;
         case -5:
-            func_020d658c(out, data_020f157c, -2);
+            func_020d658c(out, "3125", -2);
             return;
         case -4:
-            func_020d658c(out, data_020f1584, -2);
+            func_020d658c(out, "625", -2);
             return;
         case -3:
-            func_020d658c(out, data_020f1588, -1);
+            func_020d658c(out, "125", -1);
             return;
         case -2:
-            func_020d658c(out, data_020f158c, -1);
+            func_020d658c(out, "25", -1);
             return;
         case -1:
-            func_020d658c(out, data_020f1590, -1);
+            func_020d658c(out, "5", -1);
             return;
         case 0:
-            func_020d658c(out, data_020f1594, 0);
+            func_020d658c(out, "1", 0);
             return;
         case 1:
-            func_020d658c(out, data_020f1598, 0);
+            func_020d658c(out, "2", 0);
             return;
         case 2:
-            func_020d658c(out, data_020f159c, 0);
+            func_020d658c(out, "4", 0);
             return;
         case 3:
-            func_020d658c(out, data_020f15a0, 0);
+            func_020d658c(out, "8", 0);
             return;
         case 4:
-            func_020d658c(out, data_020f15a4, 1);
+            func_020d658c(out, "16", 1);
             return;
         case 5:
-            func_020d658c(out, data_020f15a8, 1);
+            func_020d658c(out, "32", 1);
             return;
         case 6:
-            func_020d658c(out, data_020f15ac, 1);
+            func_020d658c(out, "64", 1);
             return;
         case 7:
-            func_020d658c(out, data_020f15b0, 2);
+            func_020d658c(out, "128", 2);
             return;
         case 8:
-            func_020d658c(out, data_020f15b4, 2);
+            func_020d658c(out, "256", 2);
             return;
     }
     func_020d6208(&a, (e + (s32) ((u32) (e & 0x80000000) >> 31)) >> 1);
@@ -321,9 +300,9 @@ void func_020d6208(Unk020d5ef4 *out, s32 e) {
     if (e & 1) {
         b = *out;
         if (e > 0) {
-            func_020d658c(&a, data_020f1598, 0);
+            func_020d658c(&a, "2", 0);
         } else {
-            func_020d658c(&a, data_020f1590, -1);
+            func_020d658c(&a, "5", -1);
         }
         func_020d6640(out, &b, &a);
     }
