@@ -25,6 +25,9 @@
   - `-O4,p`: every 2.0 build 0/6.
 - Library code in `libs/` (219 functions in 18 modules of main and ITCM, from OS, FX, GX, file system, sound,
   wireless and others) builds to its bytes and links with 1.2 base `-O4,p`.
+- Game code, `-str reuse`: 156 strings that one file uses several times are in the ROM once; the 4 that one file has
+  twice (code_02027860, code_020568dc) belong to inline functions, which give the same data with either setting. The
+  library code keeps `-str noreuse`, which is not checked.
 - Game code is C++: Thumb static initializers in main construct global objects and register their destructors.
 
 ## Not Separated

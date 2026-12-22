@@ -250,6 +250,7 @@ public:
 class MapData {
 public:
     MapData(s32 a);
+    inline void func_020569d0_inline3(const u8 *q, const u8 *w, const u8 *r);
     virtual ~MapData();
     Unk020519ccM *func_020568dc(s32 a);
 

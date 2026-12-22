@@ -79,7 +79,7 @@ PATH_COMPILERS = {
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
-    "libs/": ["-O4,s"],
+    "libs/": ["-O4,s", "-str reuse"],
     # "libs/nds/": ["-inline on,noauto"],
 }
 # Flags added for sources under these paths. A game with Thumb code: "src/": ["-thumb"], with an empty list for an
@@ -89,7 +89,7 @@ PATH_DROP_FLAGS = {
 # ("ec++"): its operator new/delete then take no throw() and get no exception-specification frame.
 PATH_CPP_DIALECT = {}
 PATH_ADD_FLAGS = {
-    "libs/": ["-O4,p"],  # 6 probed GX/FX functions match at -O4,p and -O4,s, not at -O2
+    "libs/": ["-O4,p", "-str noreuse"],  # 6 probed GX/FX functions match at -O4,p and -O4,s, not at -O2
     "src/": ["-thumb"],  # game code is mostly Thumb; an ARM file gets an empty list
 }
 
@@ -108,7 +108,7 @@ CC_FLAGS = [
     "-inline on,noauto",  # auto would inline same-unit calls that games usually keep out of line
     "-enum int",
     "-char signed",       # plain-char loads: ldrsb when signed
-    "-str noreuse",       # identical literals in one file stay separate copies; games differ (check: docs/compiler.md)
+    "-str reuse",         # identical literals in one file share one copy (docs/compiler.md)
     "-proc arm946e",
     "-gccext,on",
     "-fp soft",
