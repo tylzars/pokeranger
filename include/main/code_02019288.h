@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020b0820.h"
 
 struct Unk020194b0;
 struct Unk020f4fc8C;
@@ -39,5 +40,3 @@ typedef struct Unk020f4fc8 {
     /* 0c */ Unk020f4fc8C *mUnk_0c;
     /* 10 */ Unk020f4fc8B *mUnk_10;
 } Unk020f4fc8;
-
-extern Unk020f4fc8 *data_020f4fc8;

@@ -8,7 +8,7 @@
 
 #pragma thumb off
 
-void func_02021cac() {
+void HSN::CameraStd::func_v1() {
     reg_G3_MTX_POP = 1;
 }
 

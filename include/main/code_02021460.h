@@ -13,4 +13,3 @@ void func_02021b40(CaptureLine *a, Unk02022808B *b, s32 c, s16 d, u8 e);
 void func_02021b64(CaptureLine *a, Unk02022808B *b, s32 c, s16 d, u8 e);
 void func_02021b80(CaptureLine *a);
 void func_02021c6c();
-void func_02021cac();
