@@ -81,7 +81,7 @@ public:
     /* 090 */ UnkStruct_02097f74 mUnk_90;
     /* 0c0 */ Unk020f4754B mUnk_c0;
     /* 12c */ UnkStruct_020fdb7c mUnk_12c;
-    /* 15c */ UnkStruct_020636ac mUnk_15c;
+    /* 15c */ HSN::HeapExpBuf mUnk_15c;
     /* 194 */ Unk020f4724B *mUnk_194;
     /* 198 */ s32 mUnk_198;
     /* 19c */ s32 mUnk_19c;

@@ -57,7 +57,7 @@ public:
     virtual ~MenuCompeTimer();
     virtual void func_v2();
 
-    /* 04 */ UnkStruct_020636ac mUnk_04;
+    /* 04 */ HSN::HeapExpBuf mUnk_04;
     /* 3c */ void *mUnk_3c;
     /* 40 */ u8 *mUnk_40;
     /* 44 */ Obj *mUnk_44[7];

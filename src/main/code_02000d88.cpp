@@ -2,14 +2,14 @@
 
 #pragma thumb off
 
-inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
-inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
     func_v8();
 }
 
-inline UnkStruct_02000d88::~UnkStruct_02000d88() {}
+inline HSN::HeapBase::~HeapBase() {}
 
-static void func_02000d88_inline(UnkStruct_02000d88 *a) {
-    a->~UnkStruct_02000d88();
+static void func_02000d88_inline(HSN::HeapBase *a) {
+    a->~HeapBase();
 }

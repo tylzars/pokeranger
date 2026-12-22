@@ -12,7 +12,7 @@ struct Unk02063384 {
     Unk02063384();
     ~Unk02063384();
 
-    /* 000 */ UnkStruct_020636ac mUnk_000;
+    /* 000 */ HSN::HeapExpBuf mUnk_000;
 
     /* 038 */ s32 mUnk_038;
     /* 03c */ s32 mUnk_03c;

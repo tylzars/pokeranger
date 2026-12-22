@@ -4,10 +4,12 @@
 #include "main/code_020b2624.h"
 #include "main/code_02000ec0.h"
 
-class UnkStruct_02000dd8 : public UnkStruct_02000ef0 {
+namespace HSN {
+
+class HeapExp : public HeapExpBase {
 public:
-    UnkStruct_02000dd8(u32 *a, s32 b);
-    virtual ~UnkStruct_02000dd8();
+    HeapExp(u32 *a, s32 b);
+    virtual ~HeapExp();
     virtual s32 func_v9();
     virtual s32 func_v10();
     virtual s32 func_v11();
@@ -25,8 +27,10 @@ public:
     /* 30 */ s32 mUnk_30;
 };
 
-inline UnkStruct_02000dd8::UnkStruct_02000dd8(u32 *a, s32 b) : UnkStruct_02000ef0(a, b) {
+inline HeapExp::HeapExp(u32 *a, s32 b) : HeapExpBase(a, b) {
     func_020b2624(&mUnk_24, a, b);
     mUnk_2c = (s32) a;
     mUnk_30 = b;
 }
+
+} // namespace HSN

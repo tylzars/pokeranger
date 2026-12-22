@@ -1,5 +1,6 @@
 #include "main/code_02001418.h"
 #include "main/code_02000f90.h"
+#include "main/hsn.h"
 #include "main/code_02001650.h"
 #include "main/code_02001afc.h"
 #include "main/code_020346f0.h"
@@ -87,7 +88,7 @@ s32 func_02001434(Unk020011fc *a) {
     return 1;
 }
 
-s32 UnkStruct_0200103c::func_v2() {
+s32 HSN::ObjLinkM<HSN::HeapBase>::func_v2() {
     if (mUnk_08 != 0 || mUnk_0c != 0 || mUnk_04->mUnk_08 == this) {
         return 1;
     }

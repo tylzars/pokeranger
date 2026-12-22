@@ -1,28 +1,28 @@
-#include "main/code_02000f90.h"
+#include "main/hsn.h"
 
 #pragma thumb on
 
-inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
     func_v8();
 }
 
-void UnkStruct_0200103c::func_v8() {
-    UnkStruct_0200103c *b = mUnk_08;
+void HSN::ObjLinkM<HSN::HeapBase>::func_v8() {
+    HSN::ObjLinkM<HSN::HeapBase> *b = mUnk_08;
     if (b == 0) {
         mUnk_04->mUnk_08 = mUnk_0c;
-        Unk02001378B *c = mUnk_04;
-        UnkStruct_0200103c *d = c->mUnk_08;
+        Mgr *c = mUnk_04;
+        HSN::ObjLinkM<HSN::HeapBase> *d = c->mUnk_08;
         if (d != 0) {
             d->mUnk_08 = 0;
         }
     } else {
         b->mUnk_0c = mUnk_0c;
     }
-    UnkStruct_0200103c *e = mUnk_0c;
+    HSN::ObjLinkM<HSN::HeapBase> *e = mUnk_0c;
     if (e == 0) {
         mUnk_04->mUnk_0c = mUnk_08;
-        Unk02001378B *f = mUnk_04;
-        UnkStruct_0200103c *g = f->mUnk_0c;
+        Mgr *f = mUnk_04;
+        HSN::ObjLinkM<HSN::HeapBase> *g = f->mUnk_0c;
         if (g != 0) {
             g->mUnk_0c = 0;
         }
@@ -35,7 +35,7 @@ void UnkStruct_0200103c::func_v8() {
     mUnk_04 = 0;
 }
 
-void UnkStruct_0200103c::func_v7(Unk02001378B *b) {
+void HSN::ObjLinkM<HSN::HeapBase>::func_v7(Mgr *b) {
     mUnk_04 = b;
     if (b->mUnk_08 != 0) {
         mUnk_08 = b->mUnk_0c;
@@ -48,9 +48,9 @@ void UnkStruct_0200103c::func_v7(Unk02001378B *b) {
     b->mUnk_04++;
 }
 
-void UnkStruct_0200103c::func_v6(Unk02001378B *b) {
+void HSN::ObjLinkM<HSN::HeapBase>::func_v6(Mgr *b) {
     mUnk_04 = b;
-    UnkStruct_0200103c *c = b->mUnk_08;
+    HSN::ObjLinkM<HSN::HeapBase> *c = b->mUnk_08;
     if (c != 0) {
         mUnk_0c = c;
         b->mUnk_08->mUnk_08 = this;
@@ -62,16 +62,20 @@ void UnkStruct_0200103c::func_v6(Unk02001378B *b) {
     b->mUnk_04++;
 }
 
-void UnkStruct_0200103c::func_v5(Unk02001378B *b) {
+void HSN::ObjLinkM<HSN::HeapBase>::func_v5(Mgr *b) {
     func_v7(b);
 }
 
-UnkStruct_0200103c *UnkStruct_0200103c::func_v4() {
+HSN::ObjLinkM<HSN::HeapBase> *HSN::ObjLinkM<HSN::HeapBase>::func_v4() {
     return mUnk_0c;
 }
 
-UnkStruct_0200103c *UnkStruct_0200103c::func_v3() {
+HSN::ObjLinkM<HSN::HeapBase> *HSN::ObjLinkM<HSN::HeapBase>::func_v3() {
     return mUnk_08;
+}
+
+static void func_02001348_inline(HSN::ObjLinkM<HSN::HeapBase> *a) {
+    a->~ObjLinkM();
 }
 
 #pragma thumb off

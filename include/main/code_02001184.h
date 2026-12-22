@@ -5,7 +5,6 @@
 #include "main/code_0201dba4.h"
 
 struct Unk020b567c;
-class UnkStruct_0200103c;
 
 class UnkStruct_020011fcB {
 public:

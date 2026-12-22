@@ -2,20 +2,20 @@
 
 #pragma thumb on
 
-inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
-inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
     func_v8();
 }
 
-inline UnkStruct_02000d88::~UnkStruct_02000d88() {}
+inline HSN::HeapBase::~HeapBase() {}
 
-inline UnkStruct_02000ef0::~UnkStruct_02000ef0() {}
+inline HSN::HeapExpBase::~HeapExpBase() {}
 
-inline UnkStruct_02000dd8::~UnkStruct_02000dd8() {}
+inline HSN::HeapExp::~HeapExp() {}
 
-static void func_02000dd8_inline(UnkStruct_02000dd8 *a) {
-    a->~UnkStruct_02000dd8();
+static void func_02000dd8_inline(HSN::HeapExp *a) {
+    a->~HeapExp();
 }
 
 #pragma thumb off

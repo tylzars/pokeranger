@@ -9,7 +9,7 @@ public:
     UnkStruct_02000e10();
     ~UnkStruct_02000e10();
 
-    /* 04 */ UnkStruct_02000d88 mUnk_04;
+    /* 04 */ HSN::HeapBase mUnk_04;
 };
 
 extern s32 *data_020f186c;

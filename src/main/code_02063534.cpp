@@ -54,19 +54,20 @@ void func_02063534(Unk02063384 *a) {
     }
 }
 
-inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
-inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
     func_v8();
 }
 
-inline UnkStruct_02000d88::~UnkStruct_02000d88() {}
+inline HSN::HeapBase::~HeapBase() {}
 
-inline UnkStruct_02000ef0::~UnkStruct_02000ef0() {}
+inline HSN::HeapExpBase::~HeapExpBase() {}
 
-inline UnkStruct_02000dd8::~UnkStruct_02000dd8() {}
+inline HSN::HeapExp::~HeapExp() {}
 
-inline UnkStruct_020636ac::UnkStruct_020636ac(u32 a) : UnkStruct_020aee8cB(a), UnkStruct_02000dd8((u32 *) mUnk_00, a) {}
+inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
+    : std::auto_ptr<u8>(static_cast<u8 *>(func_020b20e8(a))), HeapExp((u32 *) get(), a) {}
 
 Unk02063384::~Unk02063384() {
     func_02062d9c(this);
@@ -98,6 +99,6 @@ Unk02063384::Unk02063384()
     }
 }
 
-inline UnkStruct_020636ac::~UnkStruct_020636ac() {}
+inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
 #pragma thumb off

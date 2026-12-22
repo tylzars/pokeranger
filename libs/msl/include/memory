@@ -1,0 +1,19 @@
+#pragma once
+
+namespace std {
+
+template <class T> class auto_ptr {
+public:
+    explicit auto_ptr(T *a) : mUnk_00(a) {}
+    ~auto_ptr() {
+        delete mUnk_00;
+    }
+    T *get() const {
+        return mUnk_00;
+    }
+
+private:
+    /* 00 */ T *mUnk_00;
+};
+
+} // namespace std

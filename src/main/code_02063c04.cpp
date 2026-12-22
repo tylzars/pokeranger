@@ -35,19 +35,19 @@
 
 #pragma thumb on
 
-inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
-inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
     func_v8();
 }
 
-inline UnkStruct_02000d88::~UnkStruct_02000d88() {}
+inline HSN::HeapBase::~HeapBase() {}
 
-inline UnkStruct_02000ef0::~UnkStruct_02000ef0() {}
+inline HSN::HeapExpBase::~HeapExpBase() {}
 
-inline UnkStruct_02000dd8::~UnkStruct_02000dd8() {}
+inline HSN::HeapExp::~HeapExp() {}
 
-UnkStruct_020636ac::~UnkStruct_020636ac() {}
+HSN::HeapExpBuf::~HeapExpBuf() {}
 
 inline Billboard::Billboard() {
     func_020b6494((Unk020b6494 *) &mUnk_3c);

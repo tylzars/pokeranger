@@ -4,15 +4,15 @@
 
 #pragma thumb off
 
-inline UnkStruct_02000dc8::UnkStruct_02000dc8() {}
+inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::Mgr() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
 
-inline UnkStruct_0200103c::UnkStruct_0200103c() {
+inline HSN::ObjLinkM<HSN::HeapBase>::ObjLinkM() {
     mUnk_04 = 0;
     mUnk_08 = 0;
     mUnk_0c = 0;
 }
 
-UnkStruct_02000d88::UnkStruct_02000d88(u32 *a, s32 b) : mUnk_14(0), mUnk_18(0), mUnk_1c(0) {
+HSN::HeapBase::HeapBase(u32 *a, s32 b) {
     UnkStruct_020b2690 *d = func_020b26b0(data_020f1864, (u32) a, b, &data_020f1864->mUnk_04);
-    func_v5((Unk02001378B *) ((u8 *) d + 16));
+    func_v5((Mgr *) ((u8 *) d + 16));
 }

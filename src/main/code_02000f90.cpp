@@ -9,85 +9,85 @@
 
 #pragma thumb off
 
-inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
     func_v8();
 }
 
-inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
-void UnkStruct_02000dd8::func_v15() {
+void HSN::HeapExp::func_v15() {
     func_020b2380(&mUnk_24);
 }
 
-void UnkStruct_02000dd8::func_v14(u32 *a) {
+void HSN::HeapExp::func_v14(u32 *a) {
     func_020b2148(&mUnk_24, a);
 }
 
-u32 *UnkStruct_02000dd8::func_v13(s32 a) {
+u32 *HSN::HeapExp::func_v13(s32 a) {
     return func_020b21f8(&mUnk_24, a, mUnk_22, mUnk_20, mUnk_21, mUnk_23);
 }
 
-s32 UnkStruct_02000dd8::func_v12() {
+s32 HSN::HeapExp::func_v12() {
     return func_020b2598(&mUnk_24, mUnk_20);
 }
 
-s32 UnkStruct_02000dd8::func_v11() {
+s32 HSN::HeapExp::func_v11() {
     return func_020b25c8(&mUnk_24);
 }
 
-s32 UnkStruct_02000dd8::func_v10() {
+s32 HSN::HeapExp::func_v10() {
     return mUnk_30;
 }
 
-s32 UnkStruct_02000dd8::func_v9() {
+s32 HSN::HeapExp::func_v9() {
     return mUnk_2c;
 }
 
-s32 UnkStruct_02000dd8::func_v19(u32 a) {
+s32 HSN::HeapExp::func_v19(u32 a) {
     return func_020b23ec(&mUnk_24, a);
 }
 
-s32 UnkStruct_02000dd8::func_v18(u32 a) {
+s32 HSN::HeapExp::func_v18(u32 a) {
     return func_020b2470(&mUnk_24, a);
 }
 
-s32 UnkStruct_02000dd8::func_v17(u32 a) {
+s32 HSN::HeapExp::func_v17(u32 a) {
     return func_020b249c(&mUnk_24, a);
 }
 
-s32 UnkStruct_02000dd8::func_v16() {
+s32 HSN::HeapExp::func_v16() {
     return func_020b2530(&mUnk_24);
 }
 
-void UnkStruct_02000d88::func_v15() {}
+void HSN::HeapBase::func_v15() {}
 
-void UnkStruct_02000d88::func_v14(u32 *a) {}
+void HSN::HeapBase::func_v14(u32 *a) {}
 
-u32 *UnkStruct_02000d88::func_v13(s32 a) {
+u32 *HSN::HeapBase::func_v13(s32 a) {
     return 0;
 }
 
-s32 UnkStruct_02000d88::func_v12() {
+s32 HSN::HeapBase::func_v12() {
     return 0;
 }
 
-s32 UnkStruct_02000d88::func_v11() {
+s32 HSN::HeapBase::func_v11() {
     return 0;
 }
 
-s32 UnkStruct_02000d88::func_v10() {
+s32 HSN::HeapBase::func_v10() {
     return -16;
 }
 
-s32 UnkStruct_02000d88::func_v9() {
+s32 HSN::HeapBase::func_v9() {
     return 0;
 }
 
-static void func_0200106c_inline(UnkStruct_02000dc8 *a) {
+static void func_0200106c_inline(HSN::ObjLinkM<HSN::HeapBase>::Mgr *a) {
     delete a;
 }
 
-static void func_0200103c_inline(UnkStruct_0200103c *a) {
+static void func_0200103c_inline(HSN::ObjLinkM<HSN::HeapBase> *a) {
     delete a;
 }
 

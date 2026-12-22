@@ -31,7 +31,7 @@ typedef struct MenuMgr : public Unk020f4724E {
     MenuMgr();
     virtual ~MenuMgr();
 
-    /* 004 */ UnkStruct_020636ac mUnk_004;
+    /* 004 */ HSN::HeapExpBuf mUnk_004;
     /* 03c */ BgMgr mUnk_03c;
     /* 08c */ UnkStruct_020b7ac8 mUnk_08c;
     /* 09c */ Unk020f4724B *mUnk_09c;

@@ -2,4 +2,5 @@
 
 #pragma thumb off
 
-UnkStruct_020636ac::UnkStruct_020636ac(u32 a) : UnkStruct_020aee8cB(a), UnkStruct_02000dd8((u32 *) mUnk_00, a) {}
+HSN::HeapExpBuf::HeapExpBuf(u32 a)
+    : std::auto_ptr<u8>(static_cast<u8 *>(func_020b20e8(a))), HeapExp((u32 *) get(), a) {}

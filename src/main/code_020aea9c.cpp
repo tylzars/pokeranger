@@ -58,7 +58,7 @@ Unk020aef18C *func_020aed28(Unk020aef18C *a) {
     if (b != 0) {
         func_020aecec(func_020aed20(&b->mUnk_a0), func_020aed14(&b->mUnk_a0), *(Unk020aef18G *) __clear(&e, 1));
         func_020aece0(&b->mUnk_a0);
-        b->mUnk_68.UnkStruct_020636ac::~UnkStruct_020636ac();
+        b->mUnk_68.HSN::HeapExpBuf::~HeapExpBuf();
         b->mUnk_00.DemoPen::~DemoPen();
         ::operator delete(b);
     }

@@ -19,19 +19,15 @@
 
 #pragma thumb on
 
-inline UnkStruct_02000dc8::UnkStruct_02000dc8() {}
+inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::Mgr() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
 
-inline UnkStruct_0200103c::UnkStruct_0200103c() {
+inline HSN::ObjLinkM<HSN::HeapBase>::ObjLinkM() {
     mUnk_04 = 0;
     mUnk_08 = 0;
     mUnk_0c = 0;
 }
 
-inline UnkStruct_02000d88::UnkStruct_02000d88() {
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
-}
+inline HSN::HeapBase::HeapBase() {}
 
 inline UnkStruct_02000e10B::UnkStruct_02000e10B() {
     data_020f1864 = (Unk020b2690B *) this;
@@ -63,7 +59,7 @@ void main() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     u32 *e = func_020b0ef0(data_020f1870, 0);
     static UnkStruct_02000e10 f;
-    static UnkStruct_02000dd8 g(e, func_020c7510(0, e));
+    static HSN::HeapExp g(e, func_020c7510(0, e));
     b = (u32) &g;
     c = func_0200140c((u32 *) data_020f1864, &b);
     static Unk020f187c h;

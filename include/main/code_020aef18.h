@@ -71,7 +71,7 @@ public:
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mUnk_58;
     /* 5c */ Unk020aed98A mUnk_5c;
-    /* 68 */ UnkStruct_020636ac mUnk_68;
+    /* 68 */ HSN::HeapExpBuf mUnk_68;
     /* a0 */ Unk020a9b4cA mUnk_a0;
     /* ac */ Unk020aef18D mUnk_ac;
 };

@@ -3,31 +3,31 @@
 
 #pragma thumb on
 
-inline UnkStruct_02000dc8::~UnkStruct_02000dc8() {}
+inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
-inline UnkStruct_0200103c::~UnkStruct_0200103c() {
+inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
     func_v8();
 }
 
-inline UnkStruct_02000d88::~UnkStruct_02000d88() {}
+inline HSN::HeapBase::~HeapBase() {}
 
-inline UnkStruct_02000ef0::~UnkStruct_02000ef0() {}
+inline HSN::HeapExpBase::~HeapExpBase() {}
 
-inline UnkStruct_02000dd8::~UnkStruct_02000dd8() {}
+inline HSN::HeapExp::~HeapExp() {}
 
-static void func_02000f54_inline(UnkStruct_02000dd8 *a) {
+static void func_02000f54_inline(HSN::HeapExp *a) {
     delete a;
 }
 
-static void func_02000f20_inline(UnkStruct_02000ef0 *a) {
+static void func_02000f20_inline(HSN::HeapExpBase *a) {
     delete a;
 }
 
-static void func_02000ef0_inline(UnkStruct_02000ef0 *a) {
-    a->~UnkStruct_02000ef0();
+static void func_02000ef0_inline(HSN::HeapExpBase *a) {
+    a->~HeapExpBase();
 }
 
-static void func_02000ec4_inline(UnkStruct_02000d88 *a) {
+static void func_02000ec4_inline(HSN::HeapBase *a) {
     delete a;
 }
 
