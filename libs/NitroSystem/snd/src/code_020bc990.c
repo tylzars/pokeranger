@@ -13,7 +13,7 @@ void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 void NNS_SndHeapDestroy(NNSSndHeap *heap);
 
-NNSFndList data_020f5058;
+NNSFndList sFreeSeqPlayerList;
 NNSFndList sPrioList;
 NNSSndSeqPlayer sSeqPlayer[16];
 NNSSndPlayer sPlayer[32];
@@ -117,7 +117,7 @@ void ForceStopSeq(NNSSndSeqPlayer *seq) {
 // Takes the first free sequence player, or stops the lowest priority busy one when priority is not lower than its
 // priority, and puts it into the busy list with priority priority. Returns 0 when none could be taken.
 NNSSndSeqPlayer *AllocSeqPlayer(int priority) {
-    NNSSndSeqPlayer *seq = NNS_FndGetNextListObject(&data_020f5058, 0);
+    NNSSndSeqPlayer *seq = NNS_FndGetNextListObject(&sFreeSeqPlayerList, 0);
 
     if (seq == 0) {
         seq = NNS_FndGetNextListObject(&sPrioList, 0);
@@ -126,7 +126,7 @@ NNSSndSeqPlayer *AllocSeqPlayer(int priority) {
         }
         ForceStopSeq(seq);
     }
-    NNS_FndRemoveListObject(&data_020f5058, seq);
+    NNS_FndRemoveListObject(&sFreeSeqPlayerList, seq);
     seq->mPrio = priority;
     InsertPrioList(seq);
     return seq;
@@ -149,7 +149,7 @@ void ShutdownPlayer(NNSSndSeqPlayer *seq) {
         seq->mHeap = 0;
     }
     NNS_FndRemoveListObject(&sPrioList, seq);
-    NNS_FndAppendListObject(&data_020f5058, seq);
+    NNS_FndAppendListObject(&sFreeSeqPlayerList, seq);
     seq->mStatus = SEQ_PLAYER_FREE;
 }
 
@@ -187,14 +187,14 @@ void SetPlayerPriority(NNSSndSeqPlayer *seq, int priority) {
 // Locks the channels in channels unless one of them is already locked.
 BOOL NNS_SndLockChannel(u32 channels) {
     if (channels == 0) {
-        return 1;
+        return TRUE;
     }
     if (channels & sChannelLock) {
-        return 0;
+        return FALSE;
     }
     SND_LockChannel(channels, 0);
     sChannelLock |= channels;
-    return 1;
+    return TRUE;
 }
 
 // Unlocks the channels in channels.

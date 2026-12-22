@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-u32 func_020bf9d8(NNSSndStrmPlayer *a);
+u32 CloseFileStrm(NNSSndStrmPlayer *a);
 
 #ifdef __cplusplus
 }

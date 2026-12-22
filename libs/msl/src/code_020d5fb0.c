@@ -24,17 +24,17 @@ u32 func_020d69b8(u32 x, ...) {
     return 32;
 }
 
-s32 func_020d6948(Unk020d5ef4 *out, s32 n) {
+s32 func_020d6948(DecimalDigits *out, s32 n) {
     u8 *p;
     u8 *q;
-    p = out->mUnk_05 + n;
+    p = out->mDigits + n;
     if (*p > 5) {
         return 1;
     }
     if (*p < 5) {
         return -1;
     }
-    q = out->mUnk_05 + out->mUnk_04;
+    q = out->mDigits + out->mDigitCount;
     p++;
     while (p < q) {
         if (*p != 0) {
@@ -42,15 +42,15 @@ s32 func_020d6948(Unk020d5ef4 *out, s32 n) {
         }
         p++;
     }
-    return (out->mUnk_05[n - 1] & 1) ? 1 : -1;
+    return (out->mDigits[n - 1] & 1) ? 1 : -1;
 }
 
-void func_020d68f8(Unk020d5ef4 *out, s32 n) {
+void func_020d68f8(DecimalDigits *out, s32 n) {
     u8 *q;
     u8 *p;
     u8 z;
 
-    q = out->mUnk_05;
+    q = out->mDigits;
     p = q + n - 1;
     z = 0;
     for (;;) {
@@ -60,46 +60,46 @@ void func_020d68f8(Unk020d5ef4 *out, s32 n) {
         }
         if (p == q) {
             *p = 1;
-            out->mUnk_02++;
+            out->mExponent++;
             return;
         }
         *p-- = z;
     }
 }
 
-void func_020d68a4(Unk020d5ef4 *out, s32 n) {
+void func_020d68a4(DecimalDigits *out, s32 n) {
     s32 r;
 
     if (n <= 0) {
         return;
     }
-    if (n >= out->mUnk_04) {
+    if (n >= out->mDigitCount) {
         return;
     }
     r = func_020d6948(out, n);
-    out->mUnk_04 = n;
+    out->mDigitCount = n;
     if (r < 0) {
         return;
     }
     func_020d68f8(out, n);
 }
 
-void func_020d67d8(Unk020d5ef4 *out, u64 v) {
+void func_020d67d8(DecimalDigits *out, u64 v) {
     u8 *p;
     u8 *q;
     u8 t;
     u8 c;
 
-    out->mUnk_00[0] = 0;
-    out->mUnk_04 = 0;
+    out->mSign[0] = 0;
+    out->mDigitCount = 0;
     while (v != 0) {
-        c = out->mUnk_04;
-        out->mUnk_04++;
-        out->mUnk_05[c] = v % 10;
+        c = out->mDigitCount;
+        out->mDigitCount++;
+        out->mDigits[c] = v % 10;
         v /= 10;
     }
-    p = out->mUnk_05;
-    q = p + out->mUnk_04 - 1;
+    p = out->mDigits;
+    q = p + out->mDigitCount - 1;
     while (p < q) {
         t = *p;
         *p = *q;
@@ -107,10 +107,10 @@ void func_020d67d8(Unk020d5ef4 *out, u64 v) {
         p++;
         q--;
     }
-    out->mUnk_02 = out->mUnk_04 - 1;
+    out->mExponent = out->mDigitCount - 1;
 }
 
-void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
+void func_020d6640(DecimalDigits *out, DecimalDigits *a, DecimalDigits *b) {
     u8 buf[0x44];
     u32 acc;
     s32 n;
@@ -123,21 +123,21 @@ void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
     u8 *pa;
     u8 *pb;
     acc = 0;
-    n = a->mUnk_04 + b->mUnk_04 - 1;
+    n = a->mDigitCount + b->mDigitCount - 1;
     q = buf + n + 1;
     end = q;
-    out->mUnk_00[0] = 0;
+    out->mSign[0] = 0;
     for (; n > 0; n--) {
-        lo = b->mUnk_04 - 1;
+        lo = b->mDigitCount - 1;
         k = n - lo - 1;
         if (k < 0) {
             k = 0;
             lo = n - 1;
         }
-        pa = a->mUnk_05 + k;
-        pb = b->mUnk_05 + lo;
+        pa = a->mDigits + k;
+        pb = b->mDigits + lo;
         l = lo + 1;
-        i = a->mUnk_04 - k;
+        i = a->mDigitCount - k;
         if (l > i) {
             l = i;
         }
@@ -148,19 +148,19 @@ void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
         *--q = acc % 10;
         acc /= 10;
     }
-    out->mUnk_02 = a->mUnk_02 + b->mUnk_02;
+    out->mExponent = a->mExponent + b->mExponent;
     if (acc != 0) {
         *--q = acc;
-        out->mUnk_02++;
+        out->mExponent++;
     }
     i = 0;
     while (i < 32 && q < end) {
-        out->mUnk_05[i] = *q;
+        out->mDigits[i] = *q;
         i++;
         q++;
     }
 
-    out->mUnk_04 = i;
+    out->mDigitCount = i;
     if (q >= end) {
         return;
     }
@@ -181,23 +181,23 @@ void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
         }
     }
 up:
-    func_020d68f8(out, out->mUnk_04);
+    func_020d68f8(out, out->mDigitCount);
 }
 
-void func_020d658c(Unk020d5ef4 *out, const char *str, s16 e) {
+void func_020d658c(DecimalDigits *out, const char *str, s16 e) {
     const u8 *s = (const u8 *) str;
     s32 n;
     const u8 *a;
     u32 b;
     u32 d;
-    out->mUnk_02 = e;
-    out->mUnk_00[0] = 0;
+    out->mExponent = e;
+    out->mSign[0] = 0;
     n = 0;
     while (n < 32 && *s != 0) {
-        out->mUnk_05[n++] = *(s++) - '0';
+        out->mDigits[n++] = *(s++) - '0';
     }
 
-    out->mUnk_04 = n;
+    out->mDigitCount = n;
     if (*s == 0) {
         return;
     }
@@ -218,17 +218,17 @@ void func_020d658c(Unk020d5ef4 *out, const char *str, s16 e) {
                 s++;
             } while ((d = *s) != 0);
         }
-        if ((out->mUnk_05[n - 1] & 1) == 0) {
+        if ((out->mDigits[n - 1] & 1) == 0) {
             return;
         }
     }
 up:
-    func_020d68f8(out, out->mUnk_04);
+    func_020d68f8(out, out->mDigitCount);
 }
 
-void func_020d6208(Unk020d5ef4 *out, s32 e) {
-    Unk020d5ef4 a;
-    Unk020d5ef4 b;
+void func_020d6208(DecimalDigits *out, s32 e) {
+    DecimalDigits a;
+    DecimalDigits b;
 
     switch (e) {
         case -64:
@@ -317,9 +317,9 @@ static inline int func_020d5fb0_inline(double v) {
     return func_020d69b8(p[1] | 0x100000) + 32;
 }
 
-void func_020d5fb0(Unk020d5ef4 *out, double x) {
-    Unk020d5ef4 a;
-    Unk020d5ef4 b;
+void func_020d5fb0(DecimalDigits *out, double x) {
+    DecimalDigits a;
+    DecimalDigits b;
     int e;
     double m;
     u8 sign;
@@ -328,17 +328,17 @@ void func_020d5fb0(Unk020d5ef4 *out, double x) {
 
     sign = (*((u32 *) &x + 1) & 0x80000000) != 0;
     if (x == 0.0) {
-        out->mUnk_00[0] = sign;
-        out->mUnk_02 = 0;
-        out->mUnk_04 = 1;
-        out->mUnk_05[0] = 0;
+        out->mSign[0] = sign;
+        out->mExponent = 0;
+        out->mDigitCount = 1;
+        out->mDigits[0] = 0;
         return;
     }
     if (__fpclassifyd(x) <= FP_INFINITE) {
-        out->mUnk_00[0] = sign;
-        out->mUnk_02 = 0;
-        out->mUnk_04 = 1;
-        out->mUnk_05[0] = __fpclassifyd(x) == FP_NAN ? 'N' : 'I';
+        out->mSign[0] = sign;
+        out->mExponent = 0;
+        out->mDigitCount = 1;
+        out->mDigits[0] = __fpclassifyd(x) == FP_NAN ? 'N' : 'I';
         return;
     }
     if (sign) {
@@ -350,5 +350,5 @@ void func_020d5fb0(Unk020d5ef4 *out, double x) {
     func_020d6208(&b, e - shift);
     func_020d67d8(&a, (u64) ldexp(m, shift));
     func_020d6640(out, &a, &b);
-    out->mUnk_00[0] = sign;
+    out->mSign[0] = sign;
 }

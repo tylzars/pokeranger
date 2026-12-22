@@ -1,24 +1,25 @@
 #include "code_020d5ef4.h"
 #include "code_020d5fb0.h"
 
-void func_020d5ef4(Unk020d5ef4B *a, double b, Unk020d5ef4 *d) {
-    s32 n;
+// Turns a double into rounded ASCII digits and a decimal exponent.
+void ComputeDoubleDigits(DigitFormat *format, double value, DecimalDigits *decimal) {
+    s32 digitCount;
     s32 i;
 
-    n = a->mUnk_02;
-    func_020d5fb0(d, b);
-    if (d->mUnk_05[0] > 9) {
+    digitCount = format->mDigitCount;
+    func_020d5fb0(decimal, value);
+    if (decimal->mDigits[0] > 9) {
         return;
     }
-    if (n > 32) {
-        n = 32;
+    if (digitCount > 32) {
+        digitCount = 32;
     }
-    func_020d68a4(d, n);
-    while (d->mUnk_04 < n) {
-        d->mUnk_05[d->mUnk_04++] = 0;
+    func_020d68a4(decimal, digitCount);
+    while (decimal->mDigitCount < digitCount) {
+        decimal->mDigits[decimal->mDigitCount++] = 0;
     }
-    d->mUnk_02 = d->mUnk_02 - (d->mUnk_04 - 1);
-    for (i = 0; i < d->mUnk_04; i++) {
-        d->mUnk_05[i] += 0x30;
+    decimal->mExponent = decimal->mExponent - (decimal->mDigitCount - 1);
+    for (i = 0; i < decimal->mDigitCount; i++) {
+        decimal->mDigits[i] += 0x30;
     }
 }

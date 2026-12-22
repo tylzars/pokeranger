@@ -6,14 +6,14 @@
 extern "C" {
 #endif
 
-void func_020d5fb0(Unk020d5ef4 *out, double x);
-void func_020d6208(Unk020d5ef4 *out, s32 e);
-void func_020d658c(Unk020d5ef4 *out, const char *s, s16 e);
-void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b);
-void func_020d67d8(Unk020d5ef4 *out, u64 v);
-void func_020d68a4(Unk020d5ef4 *out, s32 n);
-void func_020d68f8(Unk020d5ef4 *out, s32 n);
-s32 func_020d6948(Unk020d5ef4 *out, s32 n);
+void func_020d5fb0(DecimalDigits *out, double x);
+void func_020d6208(DecimalDigits *out, s32 e);
+void func_020d658c(DecimalDigits *out, const char *s, s16 e);
+void func_020d6640(DecimalDigits *out, DecimalDigits *a, DecimalDigits *b);
+void func_020d67d8(DecimalDigits *out, u64 v);
+void func_020d68a4(DecimalDigits *out, s32 n);
+void func_020d68f8(DecimalDigits *out, s32 n);
+s32 func_020d6948(DecimalDigits *out, s32 n);
 u32 func_020d69b8(u32 x, ...);
 
 #ifdef __cplusplus

@@ -1,287 +1,290 @@
 #include "code_020ba6f4.h"
 #include "code_020badb8.h"
 
-s32 func_020bacdc(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c) {
-    Unk020ba6f4 *t;
-    if ((b->mUnk_0c ^ c->mUnk_0c) != 0) {
-        if (b->mUnk_0c != 0) {
-            t = b;
-            b = c;
-            c = t;
+// Signed addition.
+s32 BigNumberAdd(BigNumber *result, BigNumber *left, BigNumber *right) {
+    BigNumber *swap;
+    if ((left->mNegative ^ right->mNegative) != 0) {
+        if (left->mNegative != 0) {
+            swap = left;
+            left = right;
+            right = swap;
         }
-        if (func_020bbaa4(b, c) < 0) {
-            if (func_020baa5c(a, c, b) == 0) {
+        if (BigNumberCompareMagnitude(left, right) < 0) {
+            if (BigNumberSubMagnitudes(result, right, left) == 0) {
                 return 0;
             }
-            a->mUnk_0c = 1;
+            result->mNegative = 1;
         } else {
-            if (func_020baa5c(a, b, c) == 0) {
+            if (BigNumberSubMagnitudes(result, left, right) == 0) {
                 return 0;
             }
-            a->mUnk_0c = 0;
+            result->mNegative = 0;
         }
         return 1;
     }
-    if (b->mUnk_0c != 0) {
-        a->mUnk_0c = 1;
+    if (left->mNegative != 0) {
+        result->mNegative = 1;
     } else {
-        a->mUnk_0c = 0;
+        result->mNegative = 0;
     }
-    if (func_020babc0(a, b, c) == 0) {
+    if (BigNumberAddMagnitudes(result, left, right) == 0) {
         return 0;
     }
     return 1;
 }
 
-s32 func_020babc0(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c) {
-    Unk020ba6f4 *t;
-    s32 e;
-    s32 d;
-    s32 f;
-    u32 *g;
-    u32 *h;
-    u32 *k;
-    u32 *o;
-    u32 l;
-    u32 m;
-    s32 n;
-    if (b->mUnk_04 < c->mUnk_04) {
-        t = b;
-        b = c;
-        c = t;
+s32 BigNumberAddMagnitudes(BigNumber *result, BigNumber *left, BigNumber *right) {
+    BigNumber *swap;
+    s32 shortWords;
+    s32 longWords;
+    s32 unused;
+    u32 *longPtr;
+    u32 *outPtr;
+    u32 *shortPtr;
+    u32 *slot;
+    u32 word;
+    u32 stored;
+    s32 carry;
+    if (left->mWordCount < right->mWordCount) {
+        swap = left;
+        left = right;
+        right = swap;
     }
-    d = b->mUnk_04;
-    e = c->mUnk_04;
-    if ((d + 1 <= a->mUnk_08 ? a : func_020bbdc8(a, d + 1)) == 0) {
+    longWords = left->mWordCount;
+    shortWords = right->mWordCount;
+    if ((longWords + 1 <= result->mWordCapacity ? result : BigNumberReserve(result, longWords + 1)) == 0) {
         return 0;
     }
-    a->mUnk_04 = d;
-    g = b->mUnk_00;
-    h = a->mUnk_00;
-    k = c->mUnk_00;
-    n = func_020bb374(h, g, k, e);
-    h += e;
-    g += e;
-    if (n != 0) {
-        while (e < d) {
-            l = *g++;
-            o = h;
-            *h++ = l + 1;
-            m = *o;
-            e++;
-            if (m >= l) {
-                n = 0;
+    result->mWordCount = longWords;
+    longPtr = left->mWords;
+    outPtr = result->mWords;
+    shortPtr = right->mWords;
+    carry = BigNumberAddWords(outPtr, longPtr, shortPtr, shortWords);
+    outPtr += shortWords;
+    longPtr += shortWords;
+    if (carry != 0) {
+        while (shortWords < longWords) {
+            word = *longPtr++;
+            slot = outPtr;
+            *outPtr++ = word + 1;
+            stored = *slot;
+            shortWords++;
+            if (stored >= word) {
+                carry = 0;
                 break;
             }
         }
-        if (e >= d) {
-            if (n != 0) {
-                *h++ = 1;
-                a->mUnk_04++;
+        if (shortWords >= longWords) {
+            if (carry != 0) {
+                *outPtr++ = 1;
+                result->mWordCount++;
             }
         }
     }
-    if (h != g) {
-        while (e < d) {
-            *h++ = *g++;
-            e++;
+    if (outPtr != longPtr) {
+        while (shortWords < longWords) {
+            *outPtr++ = *longPtr++;
+            shortWords++;
         }
     }
     return 1;
 }
 
-s32 func_020baa5c(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c) {
-    s32 e;
-    u32 l;
-    s32 d;
-    u32 *g;
-    u32 *h;
-    u32 *k;
-    u32 m;
-    s32 f;
-    s32 n;
-    d = c->mUnk_04;
-    e = b->mUnk_04;
-    if (e < d) {
+s32 BigNumberSubMagnitudes(BigNumber *result, BigNumber *left, BigNumber *right) {
+    s32 longWords;
+    u32 word;
+    s32 shortWords;
+    u32 *leftPtr;
+    u32 *rightPtr;
+    u32 *outPtr;
+    u32 other;
+    s32 index;
+    s32 borrow;
+    shortWords = right->mWordCount;
+    longWords = left->mWordCount;
+    if (longWords < shortWords) {
         return 0;
     }
-    if ((e <= a->mUnk_08 ? a : func_020bbdc8(a, e)) == 0) {
+    if ((longWords <= result->mWordCapacity ? result : BigNumberReserve(result, longWords)) == 0) {
         return 0;
     }
-    n = 0;
-    f = 0;
-    g = b->mUnk_00;
-    h = c->mUnk_00;
-    k = a->mUnk_00;
-    if (d > 0) {
+    borrow = 0;
+    index = 0;
+    leftPtr = left->mWords;
+    rightPtr = right->mWords;
+    outPtr = result->mWords;
+    if (shortWords > 0) {
         do {
-            l = *g++;
-            m = *h++;
-            if (n != 0) {
-                n = l <= m;
-                l = l - m - 1;
+            word = *leftPtr++;
+            other = *rightPtr++;
+            if (borrow != 0) {
+                borrow = word <= other;
+                word = word - other - 1;
             } else {
-                n = l < m;
-                l = l - m;
+                borrow = word < other;
+                word = word - other;
             }
-            *k++ = l;
-            f++;
-        } while (f < d);
+            *outPtr++ = word;
+            index++;
+        } while (index < shortWords);
     }
-    if (n != 0) {
-        while (f < e) {
-            l = *g++;
-            m = l - 1;
-            f++;
-            *k++ = m;
-            if (l > m) {
+    if (borrow != 0) {
+        while (index < longWords) {
+            word = *leftPtr++;
+            other = word - 1;
+            index++;
+            *outPtr++ = other;
+            if (word > other) {
                 break;
             }
         }
     }
-    if (k != g) {
+    if (outPtr != leftPtr) {
         for (;;) {
-            if (f >= e) {
+            if (index >= longWords) {
                 break;
             }
-            k[0] = g[0];
-            if (f + 1 >= e) {
+            outPtr[0] = leftPtr[0];
+            if (index + 1 >= longWords) {
                 break;
             }
-            k[1] = g[1];
-            if (f + 2 >= e) {
+            outPtr[1] = leftPtr[1];
+            if (index + 2 >= longWords) {
                 break;
             }
-            k[2] = g[2];
-            f += 3;
-            if (f++ >= e) {
+            outPtr[2] = leftPtr[2];
+            index += 3;
+            if (index++ >= longWords) {
                 break;
             }
-            k[3] = g[3];
-            g += 4;
-            k += 4;
+            outPtr[3] = leftPtr[3];
+            leftPtr += 4;
+            outPtr += 4;
         }
     }
-    a->mUnk_04 = e;
-    func_020bbf4c(a);
+    result->mWordCount = longWords;
+    BigNumberTrim(result);
     return 1;
 }
 
-s32 func_020ba918(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c) {
-    Unk020ba6f4 *t;
-    s32 g;
-    s32 f;
-    s32 e;
-    s32 d;
-    d = 0;
-    e = 0;
-    if (b->mUnk_0c != 0) {
-        if (c->mUnk_0c != 0) {
-            t = b;
-            b = c;
-            c = t;
+// Signed subtraction of right from left.
+s32 BigNumberSub(BigNumber *result, BigNumber *left, BigNumber *right) {
+    BigNumber *swap;
+    s32 rightWords;
+    s32 total;
+    s32 sign;
+    s32 addMags;
+    addMags = 0;
+    sign = 0;
+    if (left->mNegative != 0) {
+        if (right->mNegative != 0) {
+            swap = left;
+            left = right;
+            right = swap;
         } else {
-            d = 1;
-            e = d;
+            addMags = 1;
+            sign = addMags;
         }
-    } else if (c->mUnk_0c != 0) {
-        d = 1;
+    } else if (right->mNegative != 0) {
+        addMags = 1;
     }
-    if (d != 0) {
-        if (func_020babc0(a, b, c) == 0) {
+    if (addMags != 0) {
+        if (BigNumberAddMagnitudes(result, left, right) == 0) {
             return 0;
         }
-        a->mUnk_0c = e;
+        result->mNegative = sign;
         return 1;
     }
-    g = c->mUnk_04;
-    f = b->mUnk_04;
-    if (f <= g) {
-        f = g;
+    rightWords = right->mWordCount;
+    total = left->mWordCount;
+    if (total <= rightWords) {
+        total = rightWords;
     }
-    if ((f <= a->mUnk_08 ? a : func_020bbdc8(a, f)) == 0) {
+    if ((total <= result->mWordCapacity ? result : BigNumberReserve(result, total)) == 0) {
         return 0;
     }
-    if (func_020bbaa4(b, c) < 0) {
-        if (func_020baa5c(a, c, b) == 0) {
+    if (BigNumberCompareMagnitude(left, right) < 0) {
+        if (BigNumberSubMagnitudes(result, right, left) == 0) {
             return 0;
         }
-        a->mUnk_0c = 1;
+        result->mNegative = 1;
     } else {
-        if (func_020baa5c(a, b, c) == 0) {
+        if (BigNumberSubMagnitudes(result, left, right) == 0) {
             return 0;
         }
-        a->mUnk_0c = 0;
+        result->mNegative = 0;
     }
     return 1;
 }
 
-s32 func_020ba818(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4B *d) {
-    s32 g;
-    s32 e;
-    s32 f;
-    s32 h;
-    Unk020ba6f4 *t;
-    e = b->mUnk_04;
-    f = c->mUnk_04;
-    if (e == 0 || f == 0) {
-        func_020bbc88(a, 0);
+// Signed multiplication.
+s32 BigNumberMul(BigNumber *result, BigNumber *left, BigNumber *right, BigNumberPool *pool) {
+    s32 total;
+    s32 leftWords;
+    s32 rightWords;
+    s32 sign;
+    BigNumber *product;
+    leftWords = left->mWordCount;
+    rightWords = right->mWordCount;
+    if (leftWords == 0 || rightWords == 0) {
+        BigNumberSetWord(result, 0);
         return 1;
     }
-    g = e + f;
-    h = b->mUnk_0c ^ c->mUnk_0c;
-    if (a == b || a == c) {
-        t = &d->mUnk_04[d->mUnk_00 + 1];
+    total = leftWords + rightWords;
+    sign = left->mNegative ^ right->mNegative;
+    if (result == left || result == right) {
+        product = &pool->mNumbers[pool->mUsedCount + 1];
     } else {
-        t = a;
+        product = result;
     }
-    if ((g <= t->mUnk_08 ? t : func_020bbdc8(t, g)) == 0) {
+    if ((total <= product->mWordCapacity ? product : BigNumberReserve(product, total)) == 0) {
         return 0;
     }
-    t->mUnk_04 = g;
-    func_020ba6f4(t->mUnk_00, b->mUnk_00, e, c->mUnk_00, f);
-    a->mUnk_0c = h;
-    func_020bbf4c(t);
-    if (a != t) {
-        func_020bbd30(a, t);
+    product->mWordCount = total;
+    BigNumberMulWords(product->mWords, left->mWords, leftWords, right->mWords, rightWords);
+    result->mNegative = sign;
+    BigNumberTrim(product);
+    if (result != product) {
+        BigNumberCopy(result, product);
     }
     return 1;
 }
 
-void func_020ba6f4(u32 *a, u32 *b, s32 c, u32 *d, s32 e) {
-    u32 *f;
-    s32 h;
-    u32 *g;
-    if (c < e) {
-        h = c;
-        c = e;
-        e = h;
-        g = b;
-        b = d;
-        d = g;
+void BigNumberMulWords(u32 *dest, u32 *left, s32 leftWords, u32 *right, s32 rightWords) {
+    u32 *upper;
+    s32 temp;
+    u32 *tempWords;
+    if (leftWords < rightWords) {
+        temp = leftWords;
+        leftWords = rightWords;
+        rightWords = temp;
+        tempWords = left;
+        left = right;
+        right = tempWords;
     }
-    f = a + c;
-    a[c] = func_020bb618(a, b, c, d[0]);
+    upper = dest + leftWords;
+    dest[leftWords] = BigNumberSetWordProduct(dest, left, leftWords, right[0]);
     while (1) {
-        if (e - 1 <= 0) {
+        if (rightWords - 1 <= 0) {
             return;
         }
-        f[1] = func_020bb7b8(a + 1, b, c, d[1]);
-        if (e - 2 <= 0) {
+        upper[1] = BigNumberAddWordProduct(dest + 1, left, leftWords, right[1]);
+        if (rightWords - 2 <= 0) {
             return;
         }
-        f[2] = func_020bb7b8(a + 2, b, c, d[2]);
-        if (e - 3 <= 0) {
+        upper[2] = BigNumberAddWordProduct(dest + 2, left, leftWords, right[2]);
+        if (rightWords - 3 <= 0) {
             return;
         }
-        f[3] = func_020bb7b8(a + 3, b, c, d[3]);
-        e -= 4;
-        if (e <= 0) {
+        upper[3] = BigNumberAddWordProduct(dest + 3, left, leftWords, right[3]);
+        rightWords -= 4;
+        if (rightWords <= 0) {
             return;
         }
-        f[4] = func_020bb7b8(a + 4, b, c, d[4]);
-        f += 4;
-        a += 4;
-        d += 4;
+        upper[4] = BigNumberAddWordProduct(dest + 4, left, leftWords, right[4]);
+        upper += 4;
+        dest += 4;
+        right += 4;
     }
 }

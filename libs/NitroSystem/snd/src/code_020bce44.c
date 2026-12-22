@@ -1,5 +1,5 @@
 #include "code_020bce44.h"
 
-void func_020bce44(NNSSndSeqPlayer *seq) {
+void PlayerFreeSeqPlayer(NNSSndSeqPlayer *seq) {
     ShutdownPlayer(seq);
 }

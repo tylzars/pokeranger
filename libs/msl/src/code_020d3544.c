@@ -37,20 +37,20 @@ int func_020d35ac(u8 *a, ...) {
     if (fwide(&data_020f123c, -1) >= 0) {
         return -1;
     }
-    if (TryLockMutex(&data_020f9f98[3].mUnk_00) == 0) {
+    if (TryLockMutex(&data_020f9f98[3].mMutex) == 0) {
         data_020f9f50.mUnk_0c = gThreadSystem.mUnk_04B->mId;
         data_020f9f74.mUnk_0c = 1;
     } else if (data_020f9f50.mUnk_0c == gThreadSystem.mUnk_04B->mId) {
         data_020f9f74.mUnk_0c = data_020f9f74.mUnk_0c + 1;
     } else {
-        LockMutex(&data_020f9f98[3].mUnk_00);
+        LockMutex(&data_020f9f98[3].mMutex);
         data_020f9f50.mUnk_0c = gThreadSystem.mUnk_04B->mId;
         data_020f9f74.mUnk_0c = 1;
     }
     r = func_020d3740(func_020d370c, &data_020f123c, a, (u8 *) (((int) &a & ~3) + 4));
     data_020f9f74.mUnk_0c = data_020f9f74.mUnk_0c - 1;
     if (data_020f9f74.mUnk_0c == 0) {
-        UnlockMutex(&data_020f9f98[3].mUnk_00);
+        UnlockMutex(&data_020f9f98[3].mMutex);
     }
     return r;
 }

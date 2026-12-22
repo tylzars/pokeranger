@@ -4,22 +4,23 @@
 #include "code_020c6e34.h"
 #include "code_020c6ea4.h"
 
-void func_020bf8c4(void *a) {
-    Unk020f5ab0 *p = a;
-    LoadCommand *c;
+// Loader thread: waits to be woken and runs the queued load commands.
+void StrmWorkerLoop(void *arg) {
+    StrmThread *worker = arg;
+    LoadCommand *command;
 
     for (;;) {
-        SleepThread(&p->mUnk_494);
+        SleepThread(&worker->mThreadQueue);
         for (;;) {
-            LockMutex(&p->mUnk_498);
-            c = func_020c0768(&p->mUnk_4ac);
-            if (c == 0) {
-                UnlockMutex(&p->mUnk_498);
+            LockMutex(&worker->mMutex);
+            command = PopLoadCommand(&worker->mCommandList);
+            if (command == 0) {
+                UnlockMutex(&worker->mMutex);
                 break;
             }
-            func_020bfaf0(c);
-            FreeCommandBuffer(c);
-            UnlockMutex(&p->mUnk_498);
+            ExecLoadCommand(command);
+            FreeCommandBuffer(command);
+            UnlockMutex(&worker->mMutex);
         }
     }
 }

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-NNSSndArcPlayerInfo *func_020bdf28(s32 a);
+NNSSndArcPlayerInfo *ArcGetPlayerInfo(s32 playerNo);
 
 #ifdef __cplusplus
 }

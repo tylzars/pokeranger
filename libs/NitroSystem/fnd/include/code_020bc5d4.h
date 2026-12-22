@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_020bc5d4(NNSiFndHeapHead *heap);
+void DestroyFrmHeap(NNSiFndHeapHead *heap);
 
 #ifdef __cplusplus
 }

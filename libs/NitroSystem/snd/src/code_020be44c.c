@@ -17,11 +17,11 @@ BOOL NewSection(NNSSndHeap *heap) {
 
     newSection = NNS_FndAllocFromFrmHeapEx(heap->mHandle, 0x14, 4);
     if (newSection == 0) {
-        return 0;
+        return FALSE;
     }
-    func_020be500(&newSection->mBlockList);
+    InitHeapSection(&newSection->mBlockList);
     NNS_FndAppendListObject(&heap->mSectionList, newSection);
-    return 1;
+    return TRUE;
 }
 
 void EraseSync(void) {

@@ -5,7 +5,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-u8 *FormatInteger(s32 value, u8 *bufferEnd, Unk020d4de0 spec) {
+u8 *FormatInteger(s32 value, u8 *bufferEnd, FmtSpec spec) {
     u8 conversion;
     u32 base;
     u8 *text;
@@ -18,12 +18,12 @@ u8 *FormatInteger(s32 value, u8 *bufferEnd, Unk020d4de0 spec) {
     u8 alternate;
 
     isNegative = 0;
-    alternate = spec.mUnk_03;
-    width = spec.mUnk_08;
-    conversion = spec.mUnk_05;
-    signMode = spec.mUnk_01;
+    alternate = spec.mAlt;
+    width = spec.mWidth;
+    conversion = spec.mConv;
+    signMode = spec.mSign;
     digitCount = isNegative;
-    precision = spec.mUnk_12;
+    precision = spec.mPrec;
     text = bufferEnd;
     *--text = 0;
     if (value == 0) {
@@ -73,7 +73,7 @@ u8 *FormatInteger(s32 value, u8 *bufferEnd, Unk020d4de0 spec) {
         *--text = '0';
         digitCount++;
     }
-    if (spec.mUnk_00 == 2) {
+    if (spec.mJustify == 2) {
         precision = width;
         if (isNegative != 0 || signMode != 0) {
             precision--;
@@ -103,7 +103,7 @@ u8 *FormatInteger(s32 value, u8 *bufferEnd, Unk020d4de0 spec) {
     return text;
 }
 
-u8 *FormatLongLong(s64 value, u8 *bufferEnd, Unk020d4de0 spec) {
+u8 *FormatLongLong(s64 value, u8 *bufferEnd, FmtSpec spec) {
     s32 digit;
     u8 conversion;
     u64 base;
@@ -116,11 +116,11 @@ u8 *FormatLongLong(s64 value, u8 *bufferEnd, Unk020d4de0 spec) {
     s32 width;
 
     isNegative = 0;
-    precision = spec.mUnk_12;
-    signMode = spec.mUnk_01;
-    alternate = spec.mUnk_03;
-    width = spec.mUnk_08;
-    conversion = spec.mUnk_05;
+    precision = spec.mPrec;
+    signMode = spec.mSign;
+    alternate = spec.mAlt;
+    width = spec.mWidth;
+    conversion = spec.mConv;
     digitCount = isNegative;
     text = bufferEnd;
     *--text = 0;
@@ -171,7 +171,7 @@ u8 *FormatLongLong(s64 value, u8 *bufferEnd, Unk020d4de0 spec) {
         *--text = '0';
         digitCount++;
     }
-    if (spec.mUnk_00 == 2) {
+    if (spec.mJustify == 2) {
         precision = width;
         if (isNegative != 0 || signMode != 0) {
             precision--;
@@ -201,12 +201,12 @@ u8 *FormatLongLong(s64 value, u8 *bufferEnd, Unk020d4de0 spec) {
     return text;
 }
 
-u8 *FormatHexDouble(double value, u8 *bufferEnd, Unk020d4de0 spec) {
+u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     s32 precision;
     u8 conversion;
     u8 alternate;
     Unk020d4738 request;
-    Unk020d4de0 expSpec;
+    FmtSpec expSpec;
     Unk020d4618 number;
     u8 *text;
     u8 *bytes;
@@ -217,16 +217,16 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, Unk020d4de0 spec) {
     s32 bit;
     u32 exponent;
 
-    precision = spec.mUnk_12;
-    conversion = spec.mUnk_05;
-    alternate = spec.mUnk_03;
-    const u8 signMode = spec.mUnk_01;
+    precision = spec.mPrec;
+    conversion = spec.mConv;
+    alternate = spec.mAlt;
+    const u8 signMode = spec.mSign;
     if (precision > 0x1fd) {
         return NULL;
     }
     request.mUnk_00 = 0;
     request.mUnk_02 = 32;
-    func_020d5ef4(&request, value, &number);
+    ComputeDoubleDigits(&request, value, &number);
     if (fabs(value) == 0.0) {
         text = bufferEnd - 6;
         func_020d59ac((char *) text, "0x0p0");
@@ -268,14 +268,14 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, Unk020d4de0 spec) {
         }
         return text;
     }
-    expSpec.mUnk_00 = 1;
-    expSpec.mUnk_01 = 1;
-    expSpec.mUnk_02 = 0;
-    expSpec.mUnk_03 = 0;
-    expSpec.mUnk_04 = 0;
-    expSpec.mUnk_08 = 0;
-    expSpec.mUnk_12 = 1;
-    expSpec.mUnk_05 = 'd';
+    expSpec.mJustify = 1;
+    expSpec.mSign = 1;
+    expSpec.mHasPrecision = 0;
+    expSpec.mAlt = 0;
+    expSpec.mLen = 0;
+    expSpec.mWidth = 0;
+    expSpec.mPrec = 1;
+    expSpec.mConv = 'd';
     u8 *swapBytes = (u8 *) &value;
     for (index = 0; index < 4; index++) {
         swapped = swapBytes[index];

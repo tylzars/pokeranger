@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-u32 func_020b916c(u32 a, u32 b, u32 c);
-s32 func_020b92ac(Unk020ba6f4 *a, Unk020b9328B *b, s32 c, Unk020ba6f4B *d);
+u32 BigNumberDivideDoubleWord(u32 high, u32 low, u32 divisor);
+s32 BigNumberComputeReciprocal(BigNumber *result, BigNumberReciprocal *reciprocal, s32 bits, BigNumberPool *pool);
 
 #ifdef __cplusplus
 }

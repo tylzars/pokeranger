@@ -4,23 +4,23 @@
 #include "code_020bdd10.h"
 #include "code_020bdd28.h"
 
-NNSSndArcGroupInfo *func_020bde60(s32 a) {
-    Unk020f5a6c *p = sCurrent;
-    Unk020f5a6cD *d = p->mUnk_88;
-    Unk020f5a6cD *d2;
-    u32 o = d->mUnk_1c;
-    Unk020f5a6cE *t = o == 0 ? 0 : PTR_AT(Unk020f5a6cE, d, o);
+NNSSndArcGroupInfo *ArcGetGroupInfo(s32 groupNo) {
+    Unk020f5a6c *arc = sCurrent;
+    Unk020f5a6cD *info = arc->mUnk_88;
+    Unk020f5a6cD *infoBase;
+    u32 offset = info->mUnk_1c;
+    ArcOffsetTable *table = offset == 0 ? 0 : PTR_AT(ArcOffsetTable, info, offset);
 
-    if (t == 0) {
+    if (table == 0) {
         return 0;
     }
-    if (a < 0) {
+    if (groupNo < 0) {
         return 0;
     }
-    if (a >= t->mUnk_00) {
+    if (groupNo >= table->mCount) {
         return 0;
     }
-    o = t->mUnk_04[a];
-    d2 = p->mUnk_88;
-    return o == 0 ? 0 : PTR_AT(NNSSndArcGroupInfo, d2, o);
+    offset = table->mOffset[groupNo];
+    infoBase = arc->mUnk_88;
+    return offset == 0 ? 0 : PTR_AT(NNSSndArcGroupInfo, infoBase, offset);
 }

@@ -41,12 +41,12 @@ BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
     oldHead = frmHeap->mHeadAllocator;
     state = AllocFromHead_(frmHeap, 0x10, 4);
     if (state == 0) {
-        return 0;
+        return FALSE;
     }
     state->mTagName = tagName;
     state->mHeadAllocator = oldHead;
     state->mTailAllocator = frmHeap->mTailAllocator;
     state->mPrevState = frmHeap->mState;
     frmHeap->mState = state;
-    return 1;
+    return TRUE;
 }

@@ -10,7 +10,7 @@ static s32 data_020f5a00;
 static OSMessageQueue sMesgQ;
 static CaptureParam sCapParam;
 
-void func_020bdce4(void) {
+void InitCaptureState(void) {
     data_020f5a00 = 0;
     sCapParam.mActiveFlag = 0;
 }

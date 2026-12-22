@@ -2,194 +2,196 @@
 #include "code_020badb8.h"
 #include "cpu_copy_fill_2.h"
 
-s32 func_020b85d4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d, Unk020ba6f4B *e, Unk020b9328 *f) {
-    s32 v1 = 0;
-    s32 v2;
-    s32 k;
-    Unk020ba6f4 *h;
-    Unk020b9328 *g;
-    Unk020ba6f4C *v3 = 0;
-    s32 v4 = 0;
-    u32 v;
-    u32 w;
-    u32 *v5[16];
-    const u8 *s = 0;
-    s32 n;
-    s32 q;
-    s32 x;
-    s32 y;
+// Raises base to exponent modulo an odd modulus, in windows of bits, with word-by-word reduction.
+s32 BigNumberModPowOdd(BigNumber *result, BigNumber *base, BigNumber *exponent, BigNumber *modulus, BigNumberPool *pool,
+                       BigNumberReducer *given) {
+    s32 success = 0;
+    s32 mark;
+    s32 tableCount;
+    BigNumber *reduced;
+    BigNumberReducer *reducer;
+    BigNumberAbortCheck *check = 0;
+    s32 step = 0;
+    u32 checkArg;
+    u32 zero;
+    u32 *powers[16];
+    const u8 *code = 0;
+    s32 total;
+    s32 windowsPerPair;
+    s32 digit;
+    s32 squares;
     s32 i;
-    Unk020ba6f4 *p0;
-    Unk020ba6f4 *p1;
-    Unk020ba6f4 *p2;
-    Unk020ba6f4 *p3;
-    u32 *v6;
-    u32 *u2;
-    u32 r7;
-    u32 *u3;
-    u32 *r5;
-    s32 t;
+    BigNumber *tableNumber;
+    BigNumber *scratchNumber;
+    BigNumber *accNumber;
+    BigNumber *productNumber;
+    u32 *wideWords;
+    u32 *acc;
+    u32 inverse;
+    u32 *product;
+    u32 *modWords;
+    s32 needed;
 
-    if (!(d->mUnk_00[0] & 1)) {
+    if (!(modulus->mWords[0] & 1)) {
         return 0;
     }
-    v2 = e->mUnk_00;
-    if (b->mUnk_04 == 0 || (b->mUnk_04 == 1 && b->mUnk_00[0] == 0)) {
-        func_020bbc88(a, 0);
+    mark = pool->mUsedCount;
+    if (base->mWordCount == 0 || (base->mWordCount == 1 && base->mWords[0] == 0)) {
+        BigNumberSetWord(result, 0);
         return 1;
     }
-    if (c->mUnk_04 == 0 || (c->mUnk_04 == 1 && c->mUnk_00[0] == 0)) {
-        func_020bbc88(a, 1);
+    if (exponent->mWordCount == 0 || (exponent->mWordCount == 1 && exponent->mWords[0] == 0)) {
+        BigNumberSetWord(result, 1);
         return 1;
     }
-    if (c->mUnk_04 == 1 && c->mUnk_00[0] == 1) {
-        func_020bbd30(a, b);
+    if (exponent->mWordCount == 1 && exponent->mWords[0] == 1) {
+        BigNumberCopy(result, base);
         return 1;
     }
-    g = f;
-    if (g == 0) {
-        g = func_020b976c();
-        if (!g) {
+    reducer = given;
+    if (reducer == 0) {
+        reducer = BigNumberReducerCreate();
+        if (!reducer) {
             goto end;
         }
-        if (!func_020b97a0(g, d, e)) {
+        if (!BigNumberReducerSet(reducer, modulus, pool)) {
             goto end;
         }
     }
-    v3 = e->mUnk_10c;
-    if (!func_020b9b34(c, &s, 0, e)) {
+    check = pool->mAbortCheck;
+    if (!BigNumberEncodeExponent(exponent, &code, 0, pool)) {
         goto end;
     }
-    e->mUnk_00 = e->mUnk_00 + 1;
-    k = s[3];
-    q = (s[2] + 63) / s[2];
-    s += 4;
-    n = g->mUnk_20.mUnk_04;
-    if (b->mUnk_04 == n && b->mUnk_00[n - 1] < d->mUnk_00[n - 1]) {
-        h = b;
-    } else if (b->mUnk_04 < n) {
-        h = &e->mUnk_04[e->mUnk_00++];
-        h->mUnk_04 = b->mUnk_04;
-        func_020bbf98(h, n);
-        for (i = 0; i < b->mUnk_04; i++) {
-            h->mUnk_00[i] = b->mUnk_00[i];
+    pool->mUsedCount = pool->mUsedCount + 1;
+    tableCount = code[3];
+    windowsPerPair = (code[2] + 63) / code[2];
+    code += 4;
+    total = reducer->mModulus.mWordCount;
+    if (base->mWordCount == total && base->mWords[total - 1] < modulus->mWords[total - 1]) {
+        reduced = base;
+    } else if (base->mWordCount < total) {
+        reduced = &pool->mNumbers[pool->mUsedCount++];
+        reduced->mWordCount = base->mWordCount;
+        BigNumberZeroExtend(reduced, total);
+        for (i = 0; i < base->mWordCount; i++) {
+            reduced->mWords[i] = base->mWords[i];
         }
     } else {
-        h = &e->mUnk_04[e->mUnk_00++];
-        if (!func_020ba120(h, b, d, e)) {
+        reduced = &pool->mNumbers[pool->mUsedCount++];
+        if (!BigNumberMod(reduced, base, modulus, pool)) {
             goto end;
         }
-        func_020bbf98(h, n);
+        BigNumberZeroExtend(reduced, total);
     }
-    t = k * n + (c->mUnk_04 * q * 2 + 7) / 4;
-    p0 = &e->mUnk_04[e->mUnk_00++];
-    p1 = &e->mUnk_04[e->mUnk_00++];
-    p2 = &e->mUnk_04[e->mUnk_00++];
-    p3 = &e->mUnk_04[e->mUnk_00++];
-    if (!(n <= a->mUnk_08 ? a : func_020bbdc8(a, n))) {
+    needed = tableCount * total + (exponent->mWordCount * windowsPerPair * 2 + 7) / 4;
+    tableNumber = &pool->mNumbers[pool->mUsedCount++];
+    scratchNumber = &pool->mNumbers[pool->mUsedCount++];
+    accNumber = &pool->mNumbers[pool->mUsedCount++];
+    productNumber = &pool->mNumbers[pool->mUsedCount++];
+    if (!(total <= result->mWordCapacity ? result : BigNumberReserve(result, total))) {
         goto end;
     }
-    if (!(n * 4 <= p1->mUnk_08 ? p1 : func_020bbdc8(p1, n * 4))) {
+    if (!(total * 4 <= scratchNumber->mWordCapacity ? scratchNumber : BigNumberReserve(scratchNumber, total * 4))) {
         goto end;
     }
-    if (!(n * 2 <= p2->mUnk_08 ? p2 : func_020bbdc8(p2, n * 2))) {
+    if (!(total * 2 <= accNumber->mWordCapacity ? accNumber : BigNumberReserve(accNumber, total * 2))) {
         goto end;
     }
-    if (!(t <= p0->mUnk_08 ? p0 : func_020bbdc8(p0, t))) {
+    if (!(needed <= tableNumber->mWordCapacity ? tableNumber : BigNumberReserve(tableNumber, needed))) {
         goto end;
     }
-    if (!(n * 2 <= p3->mUnk_08 ? p3 : func_020bbdc8(p3, n * 2))) {
+    if (!(total * 2 <= productNumber->mWordCapacity ? productNumber : BigNumberReserve(productNumber, total * 2))) {
         goto end;
     }
-    v6 = p1->mUnk_00;
-    u2 = p2->mUnk_00;
-    u3 = p3->mUnk_00;
-    r7 = g->mUnk_48;
-    r5 = g->mUnk_20.mUnk_00;
-    v5[0] = p0->mUnk_00;
-    func_020ba6f4(u3, h->mUnk_00, n, g->mUnk_0c.mUnk_00, n);
-    func_020b9d3c(v5[0], u3, r5, n, r7);
-    if (k > 1) {
-        func_020b9e7c(u3, v5[0], n, v6);
-        func_020b9d3c(v6, u3, r5, n, r7);
-        for (i = 1; i < k; i++) {
-            v5[i] = v5[i - 1] + n;
-            func_020ba6f4(u3, v5[i - 1], n, v6, n);
-            func_020b9d3c(v5[i], u3, r5, n, r7);
+    wideWords = scratchNumber->mWords;
+    acc = accNumber->mWords;
+    product = productNumber->mWords;
+    inverse = reducer->mNegatedInverse;
+    modWords = reducer->mModulus.mWords;
+    powers[0] = tableNumber->mWords;
+    BigNumberMulWords(product, reduced->mWords, total, reducer->mConversionFactor.mWords, total);
+    BigNumberReduceWords(powers[0], product, modWords, total, inverse);
+    if (tableCount > 1) {
+        BigNumberSquareWords(product, powers[0], total, wideWords);
+        BigNumberReduceWords(wideWords, product, modWords, total, inverse);
+        for (i = 1; i < tableCount; i++) {
+            powers[i] = powers[i - 1] + total;
+            BigNumberMulWords(product, powers[i - 1], total, wideWords, total);
+            BigNumberReduceWords(powers[i], product, modWords, total, inverse);
         }
     }
-    x = *s++;
-    y = *s++;
-    if (y == 255 && x == 0) {
-        x = *s++;
-        while (*s == 255 && x == 0) {
-            y += 256;
-            s++;
-            x = *s++;
+    digit = *code++;
+    squares = *code++;
+    if (squares == 255 && digit == 0) {
+        digit = *code++;
+        while (*code == 255 && digit == 0) {
+            squares += 256;
+            code++;
+            digit = *code++;
         }
-        y += *s++ + 1;
+        squares += *code++ + 1;
     }
-    MI_CpuCopy8(v5[x >> 1], u2, n * sizeof(u32));
-    if (y != 0) {
-        v = 255;
-        w = 0;
+    MI_CpuCopy8(powers[digit >> 1], acc, total * sizeof(u32));
+    if (squares != 0) {
+        checkArg = 255;
+        zero = 0;
         do {
-            if (v3) {
-                if (v3->mUnk_00(v3, v, v4++)) {
+            if (check) {
+                if (check->mCallback(check, checkArg, step++)) {
                     goto end;
                 }
             }
-            if (e->mUnk_108 & 0x4000) {
+            if (pool->mFlags & BIG_NUMBER_POOL_ABORT) {
                 goto end;
             }
-            for (i = w; i < y; i++) {
-                func_020b9e7c(u3, u2, n, v6);
-                func_020b9d3c(u2, u3, r5, n, r7);
+            for (i = zero; i < squares; i++) {
+                BigNumberSquareWords(product, acc, total, wideWords);
+                BigNumberReduceWords(acc, product, modWords, total, inverse);
             }
-            x = *s++;
-            y = *s++;
-            if (y == 255 && x == 0) {
-                x = *s++;
-                while (*s == 255 && x == 0) {
-                    y += 256;
-                    s++;
-                    x = *s++;
+            digit = *code++;
+            squares = *code++;
+            if (squares == 255 && digit == 0) {
+                digit = *code++;
+                while (*code == 255 && digit == 0) {
+                    squares += 256;
+                    code++;
+                    digit = *code++;
                 }
-                y += *s++ + 1;
+                squares += *code++ + 1;
             }
-            if (x == 0 && y == 0) {
+            if (digit == 0 && squares == 0) {
                 break;
             }
-            if (y != 0 || x != 1) {
-                func_020ba6f4(u3, u2, n, v5[x >> 1], n);
-                func_020b9d3c(u2, u3, r5, n, r7);
+            if (squares != 0 || digit != 1) {
+                BigNumberMulWords(product, acc, total, powers[digit >> 1], total);
+                BigNumberReduceWords(acc, product, modWords, total, inverse);
             } else {
-                func_020ba6f4(u3, u2, n, h->mUnk_00, n);
-                func_020b9d3c(a->mUnk_00, u3, r5, n, r7);
+                BigNumberMulWords(product, acc, total, reduced->mWords, total);
+                BigNumberReduceWords(result->mWords, product, modWords, total, inverse);
                 goto fin;
             }
-        } while (y != 0);
+        } while (squares != 0);
     }
-    for (i = n; i < n * 2; i++) {
-        u2[i] = 0;
+    for (i = total; i < total * 2; i++) {
+        acc[i] = 0;
     }
-    func_020b9d3c(a->mUnk_00, u2, r5, n, r7);
+    BigNumberReduceWords(result->mWords, acc, modWords, total, inverse);
 fin:
-    if (e->mUnk_108 & 0x4000) {
+    if (pool->mFlags & BIG_NUMBER_POOL_ABORT) {
         goto end;
     }
-    a->mUnk_04 = n;
-    func_020bbf4c(a);
-    v1 = 1;
+    result->mWordCount = total;
+    BigNumberTrim(result);
+    success = 1;
 end:
-    if (v3) {
-        if (v3->mUnk_00(v3, 255, -1)) {
-            v1 = 0;
+    if (check) {
+        if (check->mCallback(check, 255, -1)) {
+            success = 0;
         }
     }
-    if (f == 0 && g != 0) {
-        func_020b96f0(g);
+    if (given == 0 && reducer != 0) {
+        BigNumberReducerFree(reducer);
     }
-    e->mUnk_00 = v2;
-    return v1;
+    pool->mUsedCount = mark;
+    return success;
 }

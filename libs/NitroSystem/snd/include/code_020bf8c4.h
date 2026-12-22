@@ -8,17 +8,17 @@
 extern "C" {
 #endif
 
-void func_020bf8c4(void *a);
+void StrmWorkerLoop(void *arg);
 
 #ifdef __cplusplus
 }
 #endif
-struct Unk020f5ab0 {
-    /* 000 */ OSThread mUnk_00;
+struct StrmThread {
+    /* 000 */ OSThread mThread;
     /* 094 */ u8 pad_94[0x494 - 0x94];
-    /* 494 */ u16 mUnk_494;
+    /* 494 */ u16 mThreadQueue;
     /* 496 */ u8 pad_496[2];
-    /* 498 */ OSMutex mUnk_498;
-    /* 4ac */ NNSFndList mUnk_4ac;
+    /* 498 */ OSMutex mMutex;
+    /* 4ac */ NNSFndList mCommandList;
 };
-typedef struct Unk020f5ab0 Unk020f5ab0;
+typedef struct StrmThread StrmThread;

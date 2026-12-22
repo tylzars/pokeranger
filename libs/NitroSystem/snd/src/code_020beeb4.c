@@ -2,10 +2,10 @@
 #include "code_020c931c.h"
 #include "code_020beaf0.h"
 
-NNSSndArcGroupInfo *func_020bde60(s32 groupNo);
+NNSSndArcGroupInfo *ArcGetGroupInfo(s32 groupNo);
 NNSSndArcSeqInfo *func_020be11c(s32 seqNo);
 NNSSndSeqData *func_020bee38(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-void *func_020bdd44(u32 fileId);
+void *ArcGetFileAddress(u32 fileId);
 NNSSndArcSeqArcInfo *func_020be0b8(s32 seqArcNo);
 NNSSndSeqArc *func_020bedbc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
 SNDBankData *func_020bed40(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
@@ -24,7 +24,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap) {
     NNSSndArcGroupItem *item;
     NNSSndArcLoadResult result;
 
-    info = func_020bde60(groupNo);
+    info = ArcGetGroupInfo(groupNo);
     if (info == 0) {
         return NNS_SND_ARC_LOAD_ERROR_INVALID_GROUP_NO;
     }
@@ -80,7 +80,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap
             return NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_SEQ;
         }
     } else {
-        loadedSeq = func_020bdd44(seqEntry->mFileId);
+        loadedSeq = ArcGetFileAddress(seqEntry->mFileId);
     }
     if (pData != 0) {
         *pData = loadedSeq;
@@ -103,7 +103,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadSeqArc(s32 seqArcNo, u32 loadFlag, NNSSndHeap
             return NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_SEQARC;
         }
     } else {
-        loadedArc = func_020bdd44(arcEntry->mFileId);
+        loadedArc = ArcGetFileAddress(arcEntry->mFileId);
     }
     if (pData != 0) {
         *pData = loadedArc;
@@ -132,7 +132,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *he
             return NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_BANK;
         }
     } else {
-        bank = func_020bdd44(bankEntry->mFileId);
+        bank = ArcGetFileAddress(bankEntry->mFileId);
     }
     loadWave = loadFlag & 4;
     for (waveArcIndex = 0; waveArcIndex < 4; waveArcIndex++) {
@@ -181,7 +181,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadWaveArc(s32 waveArcNo, u32 loadFlag, NNSSndHe
             return NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_WAVE;
         }
     } else {
-        loadedWaveArc = func_020bdd44(waveEntry->mFileId);
+        loadedWaveArc = ArcGetFileAddress(waveEntry->mFileId);
     }
     if (pData != 0) {
         *pData = loadedWaveArc;

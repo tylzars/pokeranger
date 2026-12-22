@@ -5,7 +5,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-u8 *FormatDouble(double value, u8 *bufferEnd, Unk020d4de0 spec) {
+u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     Unk020d4738 request;
     Unk020d4618 number;
     u8 *text;
@@ -25,13 +25,13 @@ u8 *FormatDouble(double value, u8 *bufferEnd, Unk020d4de0 spec) {
     s32 expSign;
     s32 pad;
 
-    conversion = spec.mUnk_05;
-    precision = (s32) spec.mUnk_12;
-    alternate = spec.mUnk_03;
-    signMode = spec.mUnk_01;
+    conversion = spec.mConv;
+    precision = (s32) spec.mPrec;
+    alternate = spec.mAlt;
+    signMode = spec.mSign;
     request.mUnk_00 = 0;
     request.mUnk_02 = 32;
-    func_020d5ef4(&request, value, &number);
+    ComputeDoubleDigits(&request, value, &number);
     digit = number.mUnk_05 + number.mUnk_04;
     while (number.mUnk_04 > 1 && *--digit == '0') {
         number.mUnk_04--;
@@ -44,14 +44,14 @@ u8 *FormatDouble(double value, u8 *bufferEnd, Unk020d4de0 spec) {
         case 'I':
             if (value < 0.0) {
                 text = bufferEnd - 5;
-                if ((conversion < 0 || conversion >= 128) ? 0 : data_020e3d38[conversion] & 0x200) {
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
                     func_020d59ac((char *) text, gUpperNegInfText);
                 } else {
                     func_020d59ac((char *) text, gLowerNegInfText);
                 }
             } else {
                 text = bufferEnd - 4;
-                if ((conversion < 0 || conversion >= 128) ? 0 : data_020e3d38[conversion] & 0x200) {
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
                     func_020d59ac((char *) text, gUpperInfText);
                 } else {
                     func_020d59ac((char *) text, gLowerInfText);
@@ -61,14 +61,14 @@ u8 *FormatDouble(double value, u8 *bufferEnd, Unk020d4de0 spec) {
         case 'N':
             if (number.mUnk_00 != 0) {
                 text = bufferEnd - 5;
-                if ((conversion < 0 || conversion >= 128) ? 0 : data_020e3d38[conversion] & 0x200) {
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
                     func_020d59ac((char *) text, gUpperNegNanText);
                 } else {
                     func_020d59ac((char *) text, gLowerNegNanText);
                 }
             } else {
                 text = bufferEnd - 4;
-                if ((conversion < 0 || conversion >= 128) ? 0 : data_020e3d38[conversion] & 0x200) {
+                if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
                     func_020d59ac((char *) text, gUpperNanText);
                 } else {
                     func_020d59ac((char *) text, gLowerNanText);

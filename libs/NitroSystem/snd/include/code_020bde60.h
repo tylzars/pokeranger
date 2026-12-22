@@ -7,12 +7,12 @@
 extern "C" {
 #endif
 
-NNSSndArcGroupInfo *func_020bde60(s32 a);
+NNSSndArcGroupInfo *ArcGetGroupInfo(s32 groupNo);
 
 #ifdef __cplusplus
 }
 #endif
-typedef struct Unk020f5a6cE {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04[1];
-} Unk020f5a6cE;
+typedef struct ArcOffsetTable {
+    /* 00 */ u32 mCount;
+    /* 04 */ u32 mOffset[1];
+} ArcOffsetTable;

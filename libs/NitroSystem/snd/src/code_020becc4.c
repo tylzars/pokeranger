@@ -6,48 +6,48 @@
 #include "code_020be180.h"
 
 NNSSndSeqData *func_020bee38(u32 a, NNSSndHeap *b, BOOL c) {
-    NNSSndSeqData *r = func_020bdd44(a);
+    NNSSndSeqData *r = ArcGetFileAddress(a);
 
     if (r == 0) {
-        r = NNSi_SndArcLoadFile(a, SeqDisposeCallback, c ? func_020be180() : 0, a, b);
+        r = NNSi_SndArcLoadFile(a, SeqDisposeCallback, c ? ArcGetCurrent() : 0, a, b);
         if (c != 0 && r != 0) {
-            func_020bdd28(a, r);
+            ArcSetFileAddress(a, r);
         }
     }
     return r;
 }
 
 NNSSndSeqArc *func_020bedbc(u32 a, NNSSndHeap *b, BOOL c) {
-    NNSSndSeqArc *r = func_020bdd44(a);
+    NNSSndSeqArc *r = ArcGetFileAddress(a);
 
     if (r == 0) {
-        r = NNSi_SndArcLoadFile(a, SeqDisposeCallback, c ? func_020be180() : 0, a, b);
+        r = NNSi_SndArcLoadFile(a, SeqDisposeCallback, c ? ArcGetCurrent() : 0, a, b);
         if (c != 0 && r != 0) {
-            func_020bdd28(a, r);
+            ArcSetFileAddress(a, r);
         }
     }
     return r;
 }
 
 SNDBankData *func_020bed40(u32 a, NNSSndHeap *b, BOOL c) {
-    SNDBankData *r = func_020bdd44(a);
+    SNDBankData *r = ArcGetFileAddress(a);
 
     if (r == 0) {
-        r = NNSi_SndArcLoadFile(a, func_020beab4, c ? func_020be180() : 0, a, b);
+        r = NNSi_SndArcLoadFile(a, func_020beab4, c ? ArcGetCurrent() : 0, a, b);
         if (c != 0 && r != 0) {
-            func_020bdd28(a, r);
+            ArcSetFileAddress(a, r);
         }
     }
     return r;
 }
 
 SNDWaveArc *func_020becc4(u32 a, NNSSndHeap *b, BOOL c) {
-    SNDWaveArc *r = func_020bdd44(a);
+    SNDWaveArc *r = ArcGetFileAddress(a);
 
     if (r == 0) {
-        r = NNSi_SndArcLoadFile(a, func_020bea78, c ? func_020be180() : 0, a, b);
+        r = NNSi_SndArcLoadFile(a, func_020bea78, c ? ArcGetCurrent() : 0, a, b);
         if (c != 0 && r != 0) {
-            func_020bdd28(a, r);
+            ArcSetFileAddress(a, r);
         }
     }
     return r;

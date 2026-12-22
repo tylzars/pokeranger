@@ -2,23 +2,23 @@
 
 #include "types.h"
 
-typedef struct Unk020d5ef4 {
-    /* 00 */ u8 mUnk_00[2];
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05[0x20];
-} Unk020d5ef4;
+typedef struct DecimalDigits {
+    /* 00 */ u8 mSign[2];
+    /* 02 */ s16 mExponent;
+    /* 04 */ u8 mDigitCount;
+    /* 05 */ u8 mDigits[0x20];
+} DecimalDigits;
 
-typedef struct Unk020d5ef4B {
+typedef struct DigitFormat {
     /* 00 */ u8 mUnk_00[2];
-    /* 02 */ s16 mUnk_02;
-} Unk020d5ef4B;
+    /* 02 */ s16 mDigitCount;
+} DigitFormat;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void func_020d5ef4(Unk020d5ef4B *a, double b, Unk020d5ef4 *d);
+void ComputeDoubleDigits(DigitFormat *format, double value, DecimalDigits *decimal);
 
 #ifdef __cplusplus
 }

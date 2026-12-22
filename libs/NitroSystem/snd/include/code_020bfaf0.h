@@ -7,10 +7,10 @@
 typedef struct LoadCommand {
     /* 00 */ u8 mLink[8];
     /* 08 */ struct NNSSndStrmPlayer *mPlayer;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14[6];
-    /* 2c */ s32 mUnk_2c;
+    /* 0c */ s32 mStatus;
+    /* 10 */ s32 mChannelCount;
+    /* 14 */ void *mBuffers[6];
+    /* 2c */ s32 mLength;
 } LoadCommand;
 
 #ifdef __cplusplus
@@ -27,66 +27,66 @@ void FreeCommandBuffer(LoadCommand *command);
 #include "sound_fader.h"
 #include "code_020bd43c.h"
 
-typedef struct Unk020c07bcB {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
+typedef struct DecoderState {
+    /* 00 */ s16 mSample;
+    /* 02 */ u8 mStepIndex;
     /* 03 */ u8 mUnk_03;
-} Unk020c07bcB;
+} DecoderState;
 
 // A stream player: its stream, file, fader and the active, play, start and fade out flags.
 typedef struct NNSSndStrmPlayer {
     /* 00 */ NNSSndStrm mStream;
     /* 5c */ FSFile mFile;
-    /* a4 */ u8 mUnk_a4[0x18];
-    /* bc */ u8 mUnk_bc;
-    /* bd */ u8 mUnk_bd;
-    /* be */ u8 mUnk_be;
+    /* a4 */ u8 mHeader[0x18];
+    /* bc */ u8 mSampleFormat;
+    /* bd */ u8 mLoopFlag;
+    /* be */ u8 mChannelCount;
     /* bf */ u8 mUnk_bf;
-    /* c0 */ u16 mUnk_c0;
-    /* c2 */ u16 mUnk_c2;
-    /* c4 */ u32 mUnk_c4;
+    /* c0 */ u16 mSampleRate;
+    /* c2 */ u16 mChannelTimer;
+    /* c4 */ u32 mLoopStart;
     /* c8 */ u8 mUnk_c8[4];
-    /* cc */ u32 mUnk_cc;
-    /* d0 */ u32 mUnk_d0;
-    /* d4 */ u32 mUnk_d4;
-    /* d8 */ u32 mUnk_d8;
-    /* dc */ u32 mUnk_dc;
-    /* e0 */ u32 mUnk_e0;
+    /* cc */ u32 mDataOffset;
+    /* d0 */ u32 mBlockCount;
+    /* d4 */ u32 mBlockSize;
+    /* d8 */ u32 mBlockSamples;
+    /* dc */ u32 mLastBlockSize;
+    /* e0 */ u32 mLastBlockSamples;
     /* e4 */ NNSSndFader mFader;
-    /* f4 */ Unk020c07bcB mUnk_f4[4];
+    /* f4 */ DecoderState mDecoderState[4];
     /* 104 */ u8 mUnk_104[8];
     /* 10c */ s32 mActiveFlag : 1;
     /* 10c */ s32 mPlayFlag : 1;
     /* 10c */ s32 mStartFlag : 1;
     /* 10c */ s32 mFadeOutFlag : 1;
-    /* 10c */ s32 mUnk_10c_4 : 1;
-    /* 10c */ s32 mUnk_10c_5 : 1;
-    /* 10c */ s32 mUnk_10c_6 : 1;
+    /* 10c */ s32 mSkipPending : 1;
+    /* 10c */ s32 mEndFlag : 1;
+    /* 10c */ s32 mMonoFlag : 1;
     /* 10c */ s32 mUnk_10c_7 : 25;
     /* 110 */ s32 mFinishCounter;
     /* 114 */ s32 mPrepareFlag;
     /* 118 */ s32 mCommandCount;
     /* 11c */ s32 mAllocChannelCount;
-    /* 120 */ u8 mUnk_120;
+    /* 120 */ u8 mChannelCapacity;
     /* 121 */ u8 mUnk_121;
-    /* 122 */ u8 mUnk_122[6];
-    /* 128 */ void *mUnk_128;
-    /* 12c */ u32 mUnk_12c;
-    /* 130 */ void (*mUnk_130)(s32 a, s32 b, void *c[], s32 d, s32 e, s32 f);
-    /* 134 */ s32 mUnk_134;
-    /* 138 */ BOOL (*mUnk_138)(s32 a, u32 *b, u32 *c, void *d);
-    /* 13c */ void *mUnk_13c;
-    /* 140 */ s32 mUnk_140;
-    /* 144 */ s32 mUnk_144;
+    /* 122 */ u8 mPlayerChannelNo[6];
+    /* 128 */ void *mBuffer;
+    /* 12c */ u32 mBufferSize;
+    /* 130 */ void (*mDataCallback)(s32 a, s32 b, void *c[], s32 d, s32 e, s32 f);
+    /* 134 */ s32 mDataCallbackArg;
+    /* 138 */ BOOL (*mNextStrmCallback)(s32 a, u32 *b, u32 *c, void *d);
+    /* 13c */ void *mNextStrmArg;
+    /* 140 */ s32 mStrmNo;
+    /* 144 */ s32 mPlayerNo;
     /* 148 */ struct NNSSndStrmPlayer **mHandle;
     /* 14c */ s32 mPrio;
     /* 150 */ s32 mInitVolume;
     /* 154 */ s32 mVolume;
-    /* 158 */ u32 mUnk_158;
-    /* 15c */ BOOL (*mUnk_15c)(struct NNSSndStrmPlayer *a, u32 b);
-    /* 160 */ u32 (*mUnk_160)(struct NNSSndStrmPlayer *a);
-    /* 164 */ u32 (*mUnk_164)(struct NNSSndStrmPlayer *a, void *b, u32 c, u32 d);
-    /* 168 */ void (*mUnk_168)(struct NNSSndStrmPlayer *a);
+    /* 158 */ u32 mPlayPosition;
+    /* 15c */ BOOL (*mOpenFunc)(struct NNSSndStrmPlayer *a, u32 b);
+    /* 160 */ u32 (*mCloseFunc)(struct NNSSndStrmPlayer *a);
+    /* 164 */ u32 (*mReadFunc)(struct NNSSndStrmPlayer *a, void *b, u32 c, u32 d);
+    /* 168 */ void (*mStopFunc)(struct NNSSndStrmPlayer *a);
 } NNSSndStrmPlayer;
 
 #ifdef __cplusplus
@@ -99,16 +99,16 @@ void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player);
 }
 #endif
 
-typedef enum Unk020bfaf0A {
-    Unk020bfaf0A_0,
-    Unk020bfaf0A_1,
-} Unk020bfaf0A;
+typedef enum StrmFormat {
+    STRM_FORMAT_PCM8,
+    STRM_FORMAT_PCM16,
+} StrmFormat;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void func_020bfaf0(LoadCommand *a);
+void ExecLoadCommand(LoadCommand *command);
 
 #ifdef __cplusplus
 }
@@ -120,9 +120,9 @@ void func_020bfaf0(LoadCommand *a);
 extern "C" {
 #endif
 
-void func_020c0380(NNSSndStrmPlayer *a);
-void func_020c04e4(s32 a, s32 b, void **c, s32 d, s32 g1, NNSSndStrmPlayer *e);
-void func_020c0638(s32 a, s32 b, NNSSndStrmPlayer *c);
+void SwitchToNextStrm(NNSSndStrmPlayer *player);
+void QueueLoadCommand(s32 status, s32 channelCount, void **buffers, s32 length, s32 format, NNSSndStrmPlayer *player);
+void StrmBufferDisposeCallback(s32 memory, s32 size, NNSSndStrmPlayer *player);
 
 #ifdef __cplusplus
 }
@@ -132,8 +132,8 @@ void func_020c0638(s32 a, s32 b, NNSSndStrmPlayer *c);
 extern "C" {
 #endif
 
-LoadCommand *func_020c0768(NNSFndList *list);
-LoadCommand *func_020c071c(void);
+LoadCommand *PopLoadCommand(NNSFndList *list);
+LoadCommand *AllocLoadCommand(void);
 
 #ifdef __cplusplus
 }
@@ -143,7 +143,7 @@ LoadCommand *func_020c071c(void);
 extern "C" {
 #endif
 
-void func_020c0830(Unk020f5ab0 *a, u32 b);
+void StartStrmThread(StrmThread *worker, u32 priority);
 
 #ifdef __cplusplus
 }
@@ -153,7 +153,7 @@ void func_020c0830(Unk020f5ab0 *a, u32 b);
 extern "C" {
 #endif
 
-void func_020c08a8(NNSSndStrmPlayer *a);
+void FreeChannel(NNSSndStrmPlayer *player);
 
 #ifdef __cplusplus
 }
@@ -163,7 +163,7 @@ void func_020c08a8(NNSSndStrmPlayer *a);
 extern "C" {
 #endif
 
-BOOL func_020c08f0(NNSSndStrmPlayer *a, s32 b, u8 *c);
+BOOL AllocStrmPlayerChannels(NNSSndStrmPlayer *player, s32 channelCount, u8 *channels);
 
 #ifdef __cplusplus
 }
@@ -183,38 +183,29 @@ void func_020c0930(NNSSndStrmPlayer *player);
 extern "C" {
 #endif
 
-void func_020c09a4(NNSSndStrmPlayer *a);
-void func_020c0a48(NNSSndStrmPlayer *a, s32 b);
+void func_020c09a4(NNSSndStrmPlayer *player);
+void StopStrmPlayer(NNSSndStrmPlayer *player, s32 fadeSteps);
 
 #ifdef __cplusplus
 }
 #endif
 
-typedef struct Unk020c0aac {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 mUnk_05;
-    /* 6 */ u8 mUnk_06;
-    /* 7 */ u8 mUnk_07;
-} Unk020c0aac;
+typedef struct StrmInfo {
+    /* 0 */ u32 mFileId;
+    /* 4 */ u8 mVolume;
+    /* 5 */ u8 mPriority;
+    /* 6 */ u8 mPlayerNo;
+    /* 7 */ u8 mFlags;
+} StrmInfo;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-BOOL func_020c0aac(NNSSndStrmPlayer **a, Unk020c0aac *b, s32 c, s32 d, s32 e, u32 f,
-                   void (*g)(s32 a, s32 b, void *c[], s32 d, s32 e, s32 f), s32 h,
-                   BOOL (*i)(s32 a, u32 *b, u32 *c, void *d), void *j);
-
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void func_020c0d4c(NNSSndStrmPlayer *a);
+BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 priority, s32 strmNo, u32 offsetMs,
+                   void (*callback)(s32 handle, s32 info, void *playerNo[], s32 priority, s32 strmNo, s32 offsetMs),
+                   s32 callbackArg, BOOL (*nextCallback)(s32 handle, u32 *info, u32 *playerNo, void *priority),
+                   void *nextArg);
 
 #ifdef __cplusplus
 }
@@ -224,9 +215,7 @@ void func_020c0d4c(NNSSndStrmPlayer *a);
 extern "C" {
 #endif
 
-NNSSndStrmPlayer *func_020c0d88(NNSSndStrmPlayer **a, s32 b, s32 c);
-void func_020c0e30(void);
-s32 func_020c0f48(NNSSndStrmPlayer **a);
+void FreePlayer(NNSSndStrmPlayer *player);
 
 #ifdef __cplusplus
 }
@@ -236,9 +225,9 @@ s32 func_020c0f48(NNSSndStrmPlayer **a);
 extern "C" {
 #endif
 
-void func_020c0f94(NNSSndStrmPlayer **a);
-void func_020c0fac(NNSSndStrmPlayer **a);
-void func_020c0fb8(NNSSndStrmPlayer **a, s32 b, s32 c);
+NNSSndStrmPlayer *AllocStrmPlayer(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority);
+void ArcStrmMain(void);
+s32 GetStrmPlayPositionMs(NNSSndStrmPlayer **handle);
 
 #ifdef __cplusplus
 }
@@ -248,8 +237,9 @@ void func_020c0fb8(NNSSndStrmPlayer **a, s32 b, s32 c);
 extern "C" {
 #endif
 
-BOOL func_020c104c(NNSSndStrmPlayer **a, s32 b, s32 c, s32 d, s32 e);
-void func_020c1004(s32 a);
+void ReleaseStrmHandle(NNSSndStrmPlayer **handle);
+void InitStrmHandle(NNSSndStrmPlayer **handle);
+void MoveStrmVolume(NNSSndStrmPlayer **handle, s32 volume, s32 steps);
 
 #ifdef __cplusplus
 }
@@ -259,7 +249,18 @@ void func_020c1004(s32 a);
 extern "C" {
 #endif
 
-void func_020c1090(NNSSndStrmPlayer **a);
+BOOL StartStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo, s32 offsetMs);
+void StopAllStrm(s32 fadeSteps);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void StartPreparedStrm(NNSSndStrmPlayer **handle);
 
 #ifdef __cplusplus
 }
@@ -271,9 +272,9 @@ void func_020c1090(NNSSndStrmPlayer **a);
 extern "C" {
 #endif
 
-void func_020c1204(s32 a, NNSSndHeap *b);
-BOOL func_020c1128(NNSSndHeap *a);
-BOOL func_020c10a8(NNSSndStrmPlayer **a, s32 b, s32 c, s32 d, s32 e);
+void InitStrmPlayers(s32 threadPrio, NNSSndHeap *heap);
+BOOL SetupStrmPlayers(NNSSndHeap *heap);
+BOOL PrepareStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo, s32 offsetMs);
 
 #ifdef __cplusplus
 }

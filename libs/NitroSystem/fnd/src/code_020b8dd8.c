@@ -2,124 +2,127 @@
 #include "code_020b9328.h"
 #include "code_020badb8.h"
 
-s32 func_020b8dd8(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d, Unk020ba6f4B *e) {
-    Unk020b9328B f;
-    Unk020ba6f4 g[16];
-    Unk020ba6f4 *h;
-    Unk020ba6f4 *y;
-    s32 i = 0;
-    s32 j = i;
-    s32 k;
-    s32 l;
-    s32 m;
-    s32 n;
-    s32 o;
-    s32 p;
-    s32 q;
-    s32 r;
-    s32 w;
-    k = func_020bc094(c);
-    if (b->mUnk_04 == 0 || (b->mUnk_04 == 1 && *b->mUnk_00 == 0)) {
-        func_020bbc88(a, 0);
+// Raises base to exponent modulo any modulus, in windows of bits, with reduction by a reciprocal.
+s32 BigNumberModPowReciprocal(BigNumber *result, BigNumber *base, BigNumber *exponent, BigNumber *modulus,
+                              BigNumberPool *pool) {
+    BigNumberReciprocal reciprocal;
+    BigNumber powers[16];
+    BigNumber *square;
+    BigNumber *entry;
+    s32 success = 0;
+    s32 filled = success;
+    s32 bit;
+    s32 index;
+    s32 window;
+    s32 lastBit;
+    s32 first;
+    s32 initial;
+    s32 zero;
+    s32 digit;
+    s32 total;
+    bit = BigNumberBitLength(exponent);
+    if (base->mWordCount == 0 || (base->mWordCount == 1 && *base->mWords == 0)) {
+        BigNumberSetWord(result, 0);
         return 1;
     }
-    if (c->mUnk_04 == 0 || (c->mUnk_04 == 1 && *c->mUnk_00 == 0)) {
-        func_020bbc88(a, 1);
+    if (exponent->mWordCount == 0 || (exponent->mWordCount == 1 && *exponent->mWords == 0)) {
+        BigNumberSetWord(result, 1);
         return 1;
     }
-    if (c->mUnk_04 == 1 && *c->mUnk_00 == 1) {
-        func_020bbd30(a, b);
+    if (exponent->mWordCount == 1 && *exponent->mWords == 1) {
+        BigNumberCopy(result, base);
         return 1;
     }
-    func_020b96c8(&f);
-    if (func_020b9650(&f, d, e) > 0) {
-        func_020bbf38(&g[0]);
-        h = &e->mUnk_04[e->mUnk_00++];
-        l = 1;
-        j = l;
-        if (func_020ba120(&g[0], b, d, e) != 0 && func_020b95a4(h, &g[0], &g[0], &f, e) != 0) {
-            if (k <= 17) {
-                m = 1;
-            } else if (k >= 256) {
-                m = 5;
-            } else if (k >= 128) {
-                m = 4;
+    BigNumberReciprocalInit(&reciprocal);
+    if (BigNumberReciprocalSet(&reciprocal, modulus, pool) > 0) {
+        BigNumberInit(&powers[0]);
+        square = &pool->mNumbers[pool->mUsedCount++];
+        index = 1;
+        filled = index;
+        if (BigNumberMod(&powers[0], base, modulus, pool) != 0 &&
+            BigNumberModMulReciprocal(square, &powers[0], &powers[0], &reciprocal, pool) != 0) {
+            if (bit <= 17) {
+                window = 1;
+            } else if (bit >= 256) {
+                window = 5;
+            } else if (bit >= 128) {
+                window = 4;
             } else {
-                m = 3;
+                window = 3;
             }
-            l = 1;
-            w = l << (m - 1);
-            if (w > 1) {
-                y = &g[1];
+            index = 1;
+            total = index << (window - 1);
+            if (total > 1) {
+                entry = &powers[1];
                 do {
-                    func_020bbf38(y);
-                    if (func_020b95a4(y, &g[l - 1], h, &f, e) == 0) {
+                    BigNumberInit(entry);
+                    if (BigNumberModMulReciprocal(entry, &powers[index - 1], square, &reciprocal, pool) == 0) {
                         goto end;
                     }
-                    l++;
-                    y++;
-                } while (l < w);
+                    index++;
+                    entry++;
+                } while (index < total);
             }
-            o = 1;
-            j = l;
-            k--;
-            if (func_020bbc88(a, 1) != 0) {
-                p = 1;
-                q = 0;
+            first = 1;
+            filled = index;
+            bit--;
+            if (BigNumberSetWord(result, 1) != 0) {
+                initial = 1;
+                zero = 0;
                 while (1) {
-                    if (func_020bb998(c, k) == 0) {
-                        if (o == 0) {
-                            if (func_020b95a4(a, a, a, &f, e) == 0) {
+                    if (BigNumberTestBit(exponent, bit) == 0) {
+                        if (first == 0) {
+                            if (BigNumberModMulReciprocal(result, result, result, &reciprocal, pool) == 0) {
                                 goto end;
                             }
                         }
-                        if (k == 0) {
+                        if (bit == 0) {
                             break;
                         }
-                        k--;
+                        bit--;
                         continue;
                     }
-                    r = p;
-                    n = q;
-                    l = r;
-                    if (m > 1) {
+                    digit = initial;
+                    lastBit = zero;
+                    index = digit;
+                    if (window > 1) {
                         do {
-                            if (k - l < 0) {
+                            if (bit - index < 0) {
                                 break;
                             }
-                            if (func_020bb998(c, k - l) != 0) {
-                                r = (r << (l - n)) | 1;
-                                n = l;
+                            if (BigNumberTestBit(exponent, bit - index) != 0) {
+                                digit = (digit << (index - lastBit)) | 1;
+                                lastBit = index;
                             }
-                            l++;
-                        } while (l < m);
+                            index++;
+                        } while (index < window);
                     }
-                    l = n + 1;
-                    if (o == 0) {
-                        for (w = q; w < l; w++) {
-                            if (func_020b95a4(a, a, a, &f, e) == 0) {
+                    index = lastBit + 1;
+                    if (first == 0) {
+                        for (total = zero; total < index; total++) {
+                            if (BigNumberModMulReciprocal(result, result, result, &reciprocal, pool) == 0) {
                                 goto end;
                             }
                         }
                     }
-                    if (func_020b95a4(a, a, &g[r >> 1], &f, e) == 0) {
+                    if (BigNumberModMulReciprocal(result, result, &powers[digit >> 1], &reciprocal, pool) == 0) {
                         goto end;
                     }
-                    o = q;
-                    k -= n + 1;
-                    if (k < 0) {
+                    first = zero;
+                    bit -= lastBit + 1;
+                    if (bit < 0) {
                         break;
                     }
                 }
-                i = 1;
+                success = 1;
             }
         }
     }
 end:
-    e->mUnk_00--;
-    for (l = 0; l < j; l++) {
-        func_020bc070(&g[l]);
+    pool->mUsedCount--;
+    for (index = 0; index < filled; index++) {
+        BigNumberWipeAndFree(&powers[index]);
     }
-    func_020b9694(&f);
-    return i;
+    BigNumberReciprocalFree(&reciprocal);
+    return success;
 }

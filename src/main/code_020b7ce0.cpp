@@ -23,8 +23,8 @@ Unk020f500c *func_020b7ee4(Unk020f500c *sound, void *heapStart, u32 heapSize, ..
     data_020f500c = sound;
     NNS_SndInit();
     sound->mUnk_8c = NNS_SndHeapCreate(heapStart, heapSize);
-    func_020bd28c(&sound->mUnk_94[0]);
-    func_020bd28c(&sound->mUnk_94[1]);
+    HandleInit(&sound->mUnk_94[0]);
+    HandleInit(&sound->mUnk_94[1]);
     return sound;
 }
 
@@ -43,7 +43,7 @@ s32 func_020b7e90(Unk020f500c *sound, s32 path, ...) {
 
 void func_020b7e74(Unk020f500c *sound) {
     NNS_SndHeapClear(sound->mUnk_8c);
-    func_020be1a8((Unk020f5a6c *) sound, sound->mUnk_8c, 0);
+    ArcSetup((Unk020f5a6c *) sound, sound->mUnk_8c, 0);
 }
 
 s32 func_020b7e40(Unk020f500c *sound, s32 groupNo, ...) {

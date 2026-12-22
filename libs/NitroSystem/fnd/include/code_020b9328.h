@@ -9,42 +9,44 @@
 extern "C" {
 #endif
 
-typedef struct Unk020b9328B {
-    /* 0x00 */ Unk020ba6f4 mUnk_00;
-    /* 0x14 */ Unk020ba6f4 mUnk_14;
-    /* 0x28 */ s32 mUnk_28;
-    /* 0x2c */ s32 mUnk_2c;
-    /* 0x30 */ s32 mUnk_30;
-} Unk020b9328B;
+typedef struct BigNumberReciprocal {
+    /* 0x00 */ BigNumber mModulus;
+    /* 0x14 */ BigNumber mReciprocal;
+    /* 0x28 */ s32 mModulusBits;
+    /* 0x2c */ s32 mShift;
+    /* 0x30 */ s32 mFlags;
+} BigNumberReciprocal;
 
-typedef struct Unk020b9328 {
+typedef struct BigNumberReducer {
     /* 0x00 */ s32 mUnk_00;
     /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ Unk020ba6f4 mUnk_0c;
-    /* 0x20 */ Unk020ba6f4 mUnk_20;
-    /* 0x34 */ Unk020ba6f4 mUnk_34;
-    /* 0x48 */ u32 mUnk_48;
-    /* 0x4c */ s32 mUnk_4c;
-} Unk020b9328;
+    /* 0x08 */ s32 mWordCount;
+    /* 0x0c */ BigNumber mConversionFactor;
+    /* 0x20 */ BigNumber mModulus;
+    /* 0x34 */ BigNumber mUnk_34;
+    /* 0x48 */ u32 mNegatedInverse;
+    /* 0x4c */ s32 mFlags;
+} BigNumberReducer;
 
-s32 func_020b9328(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020b9328B *d, Unk020ba6f4B *e);
-s32 func_020b95a4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020b9328B *d, Unk020ba6f4B *e);
-s32 func_020b9650(Unk020b9328B *a, Unk020ba6f4 *b, Unk020ba6f4B *c);
-void func_020b9694(Unk020b9328B *a);
-void func_020b96c8(Unk020b9328B *a);
-void func_020b96f0(Unk020b9328 *a);
-void func_020b9730(Unk020b9328 *a);
-Unk020b9328 *func_020b976c(void);
-s32 func_020b97a0(Unk020b9328 *a, Unk020ba6f4 *b, Unk020ba6f4B *c);
-s32 func_020b995c(u8 *a, Unk020ba6f4 *b, s32 c);
-s32 func_020b9b34(Unk020ba6f4 *a, const u8 **b, s32 c, Unk020ba6f4B *d);
-u32 func_020b9ca8(u32 a);
-void func_020b9d3c(u32 *a, u32 *b, u32 *c, s32 d, u32 e);
-void func_020b9e7c(u32 *a, u32 *b, s32 c, u32 *d);
-s32 func_020b9f68(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4B *c);
-void func_020ba0c4(void *a, void *b, void *c, Unk020ba6f4 *d, void *e);
-s32 func_020ba120(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4B *d);
+s32 BigNumberDivideByReciprocal(BigNumber *quotient, BigNumber *remainder, BigNumber *value,
+                                BigNumberReciprocal *reciprocal, BigNumberPool *pool);
+s32 BigNumberModMulReciprocal(BigNumber *result, BigNumber *left, BigNumber *right, BigNumberReciprocal *reciprocal,
+                              BigNumberPool *pool);
+s32 BigNumberReciprocalSet(BigNumberReciprocal *reciprocal, BigNumber *modulus, BigNumberPool *pool);
+void BigNumberReciprocalFree(BigNumberReciprocal *reciprocal);
+void BigNumberReciprocalInit(BigNumberReciprocal *reciprocal);
+void BigNumberReducerFree(BigNumberReducer *reducer);
+void BigNumberReducerInit(BigNumberReducer *reducer);
+BigNumberReducer *BigNumberReducerCreate(void);
+s32 BigNumberReducerSet(BigNumberReducer *reducer, BigNumber *modulus, BigNumberPool *pool);
+s32 BigNumberEncodeWindows(u8 *output, BigNumber *exponent, s32 window);
+s32 BigNumberEncodeExponent(BigNumber *exponent, const u8 **code, s32 unused, BigNumberPool *pool);
+u32 InvertWordBase(u32 modulus);
+void BigNumberReduceWords(u32 *result, u32 *product, u32 *modulus, s32 total, u32 inverse);
+void BigNumberSquareWords(u32 *result, u32 *value, s32 total, u32 *scratch);
+s32 BigNumberSquare(BigNumber *result, BigNumber *value, BigNumberPool *pool);
+void BigNumberModPow(void *result, void *base, void *exponent, BigNumber *modulus, void *pool);
+s32 BigNumberMod(BigNumber *remainder, BigNumber *dividend, BigNumber *divisor, BigNumberPool *pool);
 
 #ifdef __cplusplus
 }

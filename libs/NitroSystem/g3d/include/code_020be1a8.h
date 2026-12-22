@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-BOOL func_020be1a8(Unk020f5a6c *a, NNSSndHeap *b, BOOL c);
+BOOL ArcSetup(Unk020f5a6c *a, NNSSndHeap *b, BOOL c);
 void func_020be3c4(Unk020f5a6c *a, const u8 *b, NNSSndHeap *c, BOOL d);
 
 #ifdef __cplusplus

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void *func_020bdec4(s32 a);
+void *GetStrmPlayerInfo(s32 playerNo);
 
 #ifdef __cplusplus
 }

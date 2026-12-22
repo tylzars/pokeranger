@@ -48,7 +48,7 @@ void NNSi_SndCaptureMain(void);
 extern "C" {
 #endif
 
-void func_020bdce4(void);
+void InitCaptureState(void);
 
 #ifdef __cplusplus
 }

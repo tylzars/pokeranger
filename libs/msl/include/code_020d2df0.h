@@ -4,41 +4,41 @@
 #include "print_memory_multibyte_write.h"
 #include "sound_archive_load.h"
 
-typedef struct Unk020f9f98 {
-    /* 00 */ OSMutex mUnk_00;
+typedef struct FileLock {
+    /* 00 */ OSMutex mMutex;
     /* 14 */ u8 pad_14[4];
-} Unk020f9f98;
+} FileLock;
 
-typedef struct Unk020f1330 {
-    /* 00 */ char *mUnk_00;
-    /* 04 */ char *mUnk_04;
-    /* 08 */ char *mUnk_08;
-    /* 0c */ char *mUnk_0c;
-    /* 10 */ char *mUnk_10;
-    /* 14 */ char *mUnk_14;
-    /* 18 */ char *mUnk_18;
+typedef struct LocaleTime {
+    /* 00 */ char *mAmPm;
+    /* 04 */ char *mDateTime;
+    /* 08 */ char *mTime12;
+    /* 0c */ char *mDate;
+    /* 10 */ char *mTime;
+    /* 14 */ char *mDayNames;
+    /* 18 */ char *mMonthNames;
     /* 1c */ char *mUnk_1c;
-} Unk020f1330;
+} LocaleTime;
 
-typedef struct Unk020f1320 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+typedef struct LocaleCollate {
+    /* 00 */ s32 mFirst;
+    /* 04 */ s32 mCharCount;
     /* 08 */ void *mUnk_08;
-    /* 0c */ u16 *mUnk_0c;
-} Unk020f1320;
+    /* 0c */ u16 *mOrder;
+} LocaleCollate;
 
-typedef struct Unk020f12e4 {
-    /* 00 */ s32 (*mUnk_00)(u16 *a, const u8 *b, u32 c);
-    /* 04 */ int (*mUnk_04)(char *dst, u16 wc);
-} Unk020f12e4;
+typedef struct EncodingTable {
+    /* 00 */ s32 (*mToWide)(u16 *a, const u8 *b, u32 c);
+    /* 04 */ int (*mFromWide)(char *dst, u16 wc);
+} EncodingTable;
 
-typedef struct Unk020f12f8 {
-    /* 00 */ Unk020f1330 *mUnk_00;
-    /* 04 */ Unk020f1320 *mUnk_04;
-    /* 08 */ Unk020f12e4 *mUnk_08;
-} Unk020f12f8;
+typedef struct LocaleTables {
+    /* 00 */ LocaleTime *mTime;
+    /* 04 */ LocaleCollate *mSort;
+    /* 08 */ EncodingTable *mEncoding;
+} LocaleTables;
 
-extern Unk020f9f98 data_020f9f98[];
+extern FileLock data_020f9f98[];
 extern FILE data_020f11f0[];
 extern FILE data_020f123c;
 extern FILE data_020f1288;
@@ -47,12 +47,12 @@ extern FILE data_020f1288;
 extern "C" {
 #endif
 
-void func_020d2df0(u8 *a, u32 *b);
-u32 func_020d2df4(const u8 *a, u32 b, u32 c, FILE *d);
-u32 func_020d30c0(const u8 *a, u32 b, u32 c, FILE *d);
-s32 func_020d31f0(FILE *a);
-u32 func_020d32d8(u8 *a, const u16 *b, u32 c);
-u32 func_020d3364(u8 *a, u16 b);
+void ConvertNewlinesNop(u8 *a, u32 *b);
+u32 FwriteBody(const u8 *source, u32 size, u32 count, FILE *file);
+u32 func_020d30c0(const u8 *source, u32 size, u32 count, FILE *file);
+s32 func_020d31f0(FILE *file);
+u32 func_020d32d8(u8 *dest, const u16 *source, u32 limit);
+u32 WideCharToBytes(u8 *dest, u16 wide);
 
 #ifdef __cplusplus
 }

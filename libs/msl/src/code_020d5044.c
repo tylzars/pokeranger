@@ -1,6 +1,6 @@
 #include "code_020d5044.h"
 
-const u16 data_020e3d38[128] = {
+const u16 gCharTypeFlags[128] = {
     0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0106, 0x0104, 0x0104, 0x0104,
     0x0104, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004,
     0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0142, 0x00d0, 0x00d0, 0x00d0, 0x00d0, 0x00d0, 0x00d0,
@@ -16,209 +16,210 @@ const u16 data_020e3d38[128] = {
 #pragma thumb off
 #pragma optimize_for_size off
 
-u8 *func_020d5044(u8 *a, u8 **b, Unk020d4de0 *c) {
-    Unk020d4de0 d;
-    u8 *p;
-    s32 e;
-    s32 f;
-    s32 g;
+// Parses one printf conversion specification.
+u8 *ParseFormatSpec(u8 *format, u8 **args, FmtSpec *spec) {
+    FmtSpec parsed;
+    u8 *cursor;
+    s32 letter;
+    s32 matched;
+    s32 argValue;
 
-    d.mUnk_00 = 1;
-    d.mUnk_01 = 0;
-    d.mUnk_02 = 0;
-    d.mUnk_03 = 0;
-    d.mUnk_04 = 0;
-    d.mUnk_08 = 0;
-    d.mUnk_12 = 0;
-    e = a[1];
-    p = a + 1;
-    if (e == '%') {
-        d.mUnk_05 = e;
-        *c = d;
-        return p + 1;
+    parsed.mJustify = 1;
+    parsed.mSign = 0;
+    parsed.mHasPrecision = 0;
+    parsed.mAlt = 0;
+    parsed.mLen = 0;
+    parsed.mWidth = 0;
+    parsed.mPrec = 0;
+    letter = format[1];
+    cursor = format + 1;
+    if (letter == '%') {
+        parsed.mConv = letter;
+        *spec = parsed;
+        return cursor + 1;
     }
     do {
-        f = 1;
-        switch (e) {
+        matched = 1;
+        switch (letter) {
             case '-':
-                d.mUnk_00 = 0;
+                parsed.mJustify = 0;
                 break;
             case '+':
-                d.mUnk_01 = 1;
+                parsed.mSign = 1;
                 break;
             case ' ':
-                if (d.mUnk_01 != 1) {
-                    d.mUnk_01 = 2;
+                if (parsed.mSign != 1) {
+                    parsed.mSign = 2;
                 }
                 break;
             case '#':
-                d.mUnk_03 = 1;
+                parsed.mAlt = 1;
                 break;
             case '0':
-                if (d.mUnk_00 != 0) {
-                    d.mUnk_00 = 2;
+                if (parsed.mJustify != 0) {
+                    parsed.mJustify = 2;
                 }
                 break;
             default:
-                f = 0;
+                matched = 0;
                 break;
         }
-        if (f != 0) {
-            e = *++p;
+        if (matched != 0) {
+            letter = *++cursor;
             continue;
         }
         break;
     } while (1);
-    if (e == '*') {
-        *b += 4;
-        g = *(s32 *) (*b - 4);
-        d.mUnk_08 = g;
-        if (g < 0) {
-            d.mUnk_00 = 0;
-            d.mUnk_08 = -g;
+    if (letter == '*') {
+        *args += 4;
+        argValue = *(s32 *) (*args - 4);
+        parsed.mWidth = argValue;
+        if (argValue < 0) {
+            parsed.mJustify = 0;
+            parsed.mWidth = -argValue;
         }
-        e = *++p;
+        letter = *++cursor;
     } else {
-        while ((e < 0 || e >= 128) ? 0 : data_020e3d38[e] & 8) {
-            d.mUnk_08 = d.mUnk_08 * 10 + (e - '0');
-            e = *++p;
+        while ((letter < 0 || letter >= 128) ? 0 : gCharTypeFlags[letter] & 8) {
+            parsed.mWidth = parsed.mWidth * 10 + (letter - '0');
+            letter = *++cursor;
         }
     }
-    if (d.mUnk_08 > 509) {
-        d.mUnk_05 = 255;
-        *c = d;
-        return p + 1;
+    if (parsed.mWidth > 509) {
+        parsed.mConv = 255;
+        *spec = parsed;
+        return cursor + 1;
     }
-    if (e == '.') {
-        d.mUnk_02 = 1;
-        e = *++p;
-        if (e == '*') {
-            *b += 4;
-            g = *(s32 *) (*b - 4);
-            d.mUnk_12 = g;
-            if (g < 0) {
-                d.mUnk_02 = 0;
+    if (letter == '.') {
+        parsed.mHasPrecision = 1;
+        letter = *++cursor;
+        if (letter == '*') {
+            *args += 4;
+            argValue = *(s32 *) (*args - 4);
+            parsed.mPrec = argValue;
+            if (argValue < 0) {
+                parsed.mHasPrecision = 0;
             }
-            e = *++p;
+            letter = *++cursor;
         } else {
-            while ((e < 0 || e >= 128) ? 0 : data_020e3d38[e] & 8) {
-                d.mUnk_12 = d.mUnk_12 * 10 + (e - '0');
-                e = *++p;
+            while ((letter < 0 || letter >= 128) ? 0 : gCharTypeFlags[letter] & 8) {
+                parsed.mPrec = parsed.mPrec * 10 + (letter - '0');
+                letter = *++cursor;
             }
         }
     }
-    f = 1;
-    switch (e) {
+    matched = 1;
+    switch (letter) {
         case 'h':
-            d.mUnk_04 = 2;
-            if (p[1] == 'h') {
-                d.mUnk_04 = 1;
-                e = *++p;
+            parsed.mLen = 2;
+            if (cursor[1] == 'h') {
+                parsed.mLen = 1;
+                letter = *++cursor;
             }
             break;
         case 'l':
-            d.mUnk_04 = 3;
-            if (p[1] == 'l') {
-                d.mUnk_04 = 7;
-                e = *++p;
+            parsed.mLen = 3;
+            if (cursor[1] == 'l') {
+                parsed.mLen = 7;
+                letter = *++cursor;
             }
             break;
         case 'L':
-            d.mUnk_04 = 8;
+            parsed.mLen = 8;
             break;
         case 'j':
-            d.mUnk_04 = 4;
+            parsed.mLen = 4;
             break;
         case 'z':
-            d.mUnk_04 = 5;
+            parsed.mLen = 5;
             break;
         case 't':
-            d.mUnk_04 = 6;
+            parsed.mLen = 6;
             break;
         default:
-            f = 0;
+            matched = 0;
             break;
     }
-    if (f != 0) {
-        e = *++p;
+    if (matched != 0) {
+        letter = *++cursor;
     }
-    d.mUnk_05 = e;
-    switch (e) {
+    parsed.mConv = letter;
+    switch (letter) {
         case 'd':
         case 'i':
         case 'o':
         case 'u':
         case 'x':
         case 'X':
-            if (d.mUnk_04 == 8) {
-                d.mUnk_05 = 255;
-            } else if (d.mUnk_02 == 0) {
-                d.mUnk_12 = 1;
-            } else if (d.mUnk_00 == 2) {
-                d.mUnk_00 = 1;
+            if (parsed.mLen == 8) {
+                parsed.mConv = 255;
+            } else if (parsed.mHasPrecision == 0) {
+                parsed.mPrec = 1;
+            } else if (parsed.mJustify == 2) {
+                parsed.mJustify = 1;
             }
             break;
         case 'f':
         case 'F':
-            if (d.mUnk_04 == 2 || (u8) (d.mUnk_04 + 252) <= 3) {
-                d.mUnk_05 = 255;
-            } else if (d.mUnk_02 == 0) {
-                d.mUnk_12 = 6;
+            if (parsed.mLen == 2 || (u8) (parsed.mLen + 252) <= 3) {
+                parsed.mConv = 255;
+            } else if (parsed.mHasPrecision == 0) {
+                parsed.mPrec = 6;
             }
             break;
         case 'a':
         case 'A':
-            if (d.mUnk_02 == 0) {
-                d.mUnk_12 = 13;
+            if (parsed.mHasPrecision == 0) {
+                parsed.mPrec = 13;
             }
-            if (d.mUnk_04 == 2 || d.mUnk_04 == 4 || d.mUnk_04 == 5 || d.mUnk_04 == 6 || d.mUnk_04 == 7 ||
-                d.mUnk_04 == 1) {
-                d.mUnk_05 = 255;
+            if (parsed.mLen == 2 || parsed.mLen == 4 || parsed.mLen == 5 || parsed.mLen == 6 || parsed.mLen == 7 ||
+                parsed.mLen == 1) {
+                parsed.mConv = 255;
             }
             break;
         case 'g':
         case 'G':
-            if (d.mUnk_12 == 0) {
-                d.mUnk_12 = 1;
+            if (parsed.mPrec == 0) {
+                parsed.mPrec = 1;
             }
         case 'e':
         case 'E':
-            if (d.mUnk_04 == 2 || d.mUnk_04 == 4 || d.mUnk_04 == 5 || d.mUnk_04 == 6 || d.mUnk_04 == 7 ||
-                d.mUnk_04 == 1) {
-                d.mUnk_05 = 255;
-            } else if (d.mUnk_02 == 0) {
-                d.mUnk_12 = 6;
+            if (parsed.mLen == 2 || parsed.mLen == 4 || parsed.mLen == 5 || parsed.mLen == 6 || parsed.mLen == 7 ||
+                parsed.mLen == 1) {
+                parsed.mConv = 255;
+            } else if (parsed.mHasPrecision == 0) {
+                parsed.mPrec = 6;
             }
             break;
         case 'p':
-            d.mUnk_05 = 'x';
-            d.mUnk_03 = 1;
-            d.mUnk_04 = 3;
-            d.mUnk_12 = 8;
+            parsed.mConv = 'x';
+            parsed.mAlt = 1;
+            parsed.mLen = 3;
+            parsed.mPrec = 8;
             break;
         case 'c':
-            if (d.mUnk_04 == 3) {
-                d.mUnk_04 = 9;
-            } else if (d.mUnk_02 != 0 || d.mUnk_04 != 0) {
-                d.mUnk_05 = 255;
+            if (parsed.mLen == 3) {
+                parsed.mLen = 9;
+            } else if (parsed.mHasPrecision != 0 || parsed.mLen != 0) {
+                parsed.mConv = 255;
             }
             break;
         case 's':
-            if (d.mUnk_04 == 3) {
-                d.mUnk_04 = 9;
-            } else if (d.mUnk_04 != 0) {
-                d.mUnk_05 = 255;
+            if (parsed.mLen == 3) {
+                parsed.mLen = 9;
+            } else if (parsed.mLen != 0) {
+                parsed.mConv = 255;
             }
             break;
         case 'n':
-            if (d.mUnk_04 == 8) {
-                d.mUnk_05 = 255;
+            if (parsed.mLen == 8) {
+                parsed.mConv = 255;
             }
             break;
         default:
-            d.mUnk_05 = 255;
+            parsed.mConv = 255;
             break;
     }
-    *c = d;
-    return p + 1;
+    *spec = parsed;
+    return cursor + 1;
 }

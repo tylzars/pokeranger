@@ -2,94 +2,96 @@
 #include "code_020badb8.h"
 #include "code_020ba154.h"
 
-s32 func_020b92ac(Unk020ba6f4 *a, Unk020b9328B *b, s32 c, Unk020ba6f4B *d) {
-    Unk020ba6f4 e;
-    s32 f = -1;
-    func_020bbf38(&e);
-    func_020bbc88(&e, 0);
-    if (func_020bba08(&e, c) != 0) {
-        if (func_020ba154(a, 0, &e, (Unk020ba6f4 *) b, d) != 0) {
-            f = c;
+// Stores 2 to the bits divided by the modulus and returns bits, or -1.
+s32 BigNumberComputeReciprocal(BigNumber *result, BigNumberReciprocal *reciprocal, s32 bits, BigNumberPool *pool) {
+    BigNumber power;
+    s32 shift = -1;
+    BigNumberInit(&power);
+    BigNumberSetWord(&power, 0);
+    if (BigNumberSetBit(&power, bits) != 0) {
+        if (BigNumberDivide(result, 0, &power, (BigNumber *) reciprocal, pool) != 0) {
+            shift = bits;
         }
     }
-    func_020bc018(&e);
-    return f;
+    BigNumberFree(&power);
+    return shift;
 }
 
-u32 func_020b916c(u32 a, u32 b, u32 c) {
-    u32 g;
-    u32 h;
-    u32 e = 0;
+// Returns the quotient of the two-word number high:low divided by divisor.
+u32 BigNumberDivideDoubleWord(u32 high, u32 low, u32 divisor) {
+    u32 divisorHigh;
+    u32 divisorLow;
+    u32 quotientHigh = 0;
     s32 i = 2;
-    u32 d;
-    u32 f;
-    u32 w;
-    u32 q;
-    u32 t;
-    s32 v;
-    u32 x;
-    u32 j;
-    if (c == 0) {
+    u32 divisorBits;
+    u32 shift;
+    u32 upper;
+    u32 digit;
+    u32 product;
+    s32 nextHalf;
+    u32 rest;
+    u32 lower;
+    if (divisor == 0) {
         return -1;
     }
-    d = func_020bc0c8(c);
-    if (d != 32) {
-        if (a > (1 << d)) {
-            return e;
+    divisorBits = GetWordBitLength(divisor);
+    if (divisorBits != 32) {
+        if (high > (1 << divisorBits)) {
+            return quotientHigh;
         }
     }
-    f = 32 - d;
-    if (a >= c) {
-        a -= c;
+    shift = 32 - divisorBits;
+    if (high >= divisor) {
+        high -= divisor;
     }
-    if (f != 0) {
-        a = (a << f) | (b >> (32 - f));
-        c <<= f;
-        b <<= f;
+    if (shift != 0) {
+        high = (high << shift) | (low >> (32 - shift));
+        divisor <<= shift;
+        low <<= shift;
     }
-    g = (c >> 16) & 0xffff;
-    h = c & 0xffff;
+    divisorHigh = (divisor >> 16) & 0xffff;
+    divisorLow = divisor & 0xffff;
     while (1) {
-        if ((a >> 16) == g) {
-            q = 0xffff;
+        if ((high >> 16) == divisorHigh) {
+            digit = 0xffff;
         } else {
-            q = a / g;
+            digit = high / divisorHigh;
         }
-        t = q * g;
-        j = q * h;
-        v = (b >> 16) & 0xffff;
+        product = digit * divisorHigh;
+        lower = digit * divisorLow;
+        nextHalf = (low >> 16) & 0xffff;
         while (1) {
-            x = a - t;
-            if ((x & 0xffff0000) != 0) {
+            rest = high - product;
+            if ((rest & 0xffff0000) != 0) {
                 break;
             }
-            if (j <= v + (x << 16)) {
+            if (lower <= nextHalf + (rest << 16)) {
                 break;
             }
-            t -= g;
-            j -= h;
-            q--;
+            product -= divisorHigh;
+            lower -= divisorLow;
+            digit--;
         }
-        w = q * g;
-        t = q * h;
-        j = (t & 0xffff) << 16;
-        w += t >> 16;
-        t = w;
-        if (b < j) {
-            t++;
+        upper = digit * divisorHigh;
+        product = digit * divisorLow;
+        lower = (product & 0xffff) << 16;
+        upper += product >> 16;
+        product = upper;
+        if (low < lower) {
+            product++;
         }
-        b -= j;
-        if (a < t) {
-            a += c;
-            q--;
+        low -= lower;
+        if (high < product) {
+            high += divisor;
+            digit--;
         }
-        x = a - t;
+        rest = high - product;
         if (--i == 0) {
             break;
         }
-        e = (q & 0xffff) << 16;
-        a = (x << 16) | (b >> 16);
-        b = (b & 0xffff) << 16;
+        quotientHigh = (digit & 0xffff) << 16;
+        high = (rest << 16) | (low >> 16);
+        low = (low & 0xffff) << 16;
     }
-    return e | q;
+    return quotientHigh | digit;
 }

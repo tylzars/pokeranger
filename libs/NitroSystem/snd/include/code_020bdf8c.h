@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void *func_020bdf8c(s32 a);
+void *GetStrmInfo(s32 strmNo);
 
 #ifdef __cplusplus
 }

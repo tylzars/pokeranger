@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void func_020bdd6c(Unk020f5a6cF *a);
-void *func_020bdd44(u32 a);
+void GetArcFileId(Unk020f5a6cF *fileIdOut);
+void *ArcGetFileAddress(u32 fileId);
 
 #ifdef __cplusplus
 }

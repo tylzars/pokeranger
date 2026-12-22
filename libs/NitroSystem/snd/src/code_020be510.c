@@ -41,7 +41,7 @@ BOOL LoadSingleWave(SNDWaveArc *waveArc, s32 waveNo, u32 fileId, NNSSndHeap *hea
     void *buffer;
 
     if (SND_GetWaveDataAddress(waveArc, waveNo) != 0) {
-        return 1;
+        return TRUE;
     }
     waveTotal = SND_GetWaveDataCount(waveArc);
     entry = (u32 *) waveArc + (waveArc->mWaveCount + waveNo);
@@ -49,18 +49,18 @@ BOOL LoadSingleWave(SNDWaveArc *waveArc, s32 waveNo, u32 fileId, NNSSndHeap *hea
     end = waveNo < waveTotal - 1 ? entry[16] : waveArc->mFileSize;
     len = end - startOffset;
     if (heap == 0) {
-        return 0;
+        return FALSE;
     }
     buffer = NNS_SndHeapAlloc(heap, len + 32, SingleWaveDisposeCallback, waveArc, waveNo);
     if (buffer == 0) {
-        return 0;
+        return FALSE;
     }
     if (func_020bdd8c(fileId, buffer, len, startOffset) != len) {
-        return 0;
+        return FALSE;
     }
     DC_StoreRange(buffer, len);
     SND_SetWaveDataAddress(waveArc, waveNo, buffer);
-    return 1;
+    return TRUE;
 }
 
 BOOL LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, s32 waveArcNo, u32 fileId, NNSSndHeap *heap) {
@@ -71,18 +71,18 @@ BOOL LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, s32 waveArcNo, u32 
     SND_GetFirstInstDataPos(&firstPos);
     pos = firstPos;
     if (bank == 0) {
-        return 0;
+        return FALSE;
     }
     if (SND_GetNextInstData(bank, &inst, &pos) != 0) {
         do {
             if (inst.mType == 1 && waveArcNo == inst.mWave.mSecond) {
                 if (LoadSingleWave(waveArc, inst.mWave.mFirst, fileId, heap) == 0) {
-                    return 0;
+                    return FALSE;
                 }
             }
         } while (SND_GetNextInstData(bank, &inst, &pos) != 0);
     }
-    return 1;
+    return TRUE;
 }
 
 NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size) {
@@ -107,13 +107,13 @@ NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size) {
     if (InitHeap(heap, handle) != 0) {
         return heap;
     }
-    func_020bc5d4(handle);
+    DestroyFrmHeap(handle);
     return 0;
 }
 
 void NNS_SndHeapDestroy(NNSSndHeap *heap) {
     NNS_SndHeapClear(heap);
-    func_020bc5d4(heap->mHandle);
+    DestroyFrmHeap(heap->mHandle);
 }
 
 void NNS_SndHeapClear(NNSSndHeap *heap) {

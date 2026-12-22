@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_020be500(NNSFndList *list);
+void InitHeapSection(NNSFndList *list);
 
 #ifdef __cplusplus
 }

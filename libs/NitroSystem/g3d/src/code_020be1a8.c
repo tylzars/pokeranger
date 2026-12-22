@@ -21,12 +21,12 @@ void func_020be3c4(Unk020f5a6c *a, const u8 *b, NNSSndHeap *c, BOOL d) {
         return;
     }
     a->mUnk_30 = 1;
-    if (func_020be1a8(a, c, d) != 0) {
+    if (ArcSetup(a, c, d) != 0) {
         sCurrent = a;
     }
 }
 
-BOOL func_020be1a8(Unk020f5a6c *a, NNSSndHeap *b, BOOL c) {
+BOOL ArcSetup(Unk020f5a6c *a, NNSSndHeap *b, BOOL c) {
     s32 n;
 
     if (SeekFile((FSFile *) a->mUnk_34, 0, 0) == 0) {

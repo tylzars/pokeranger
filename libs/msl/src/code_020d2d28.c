@@ -1,25 +1,27 @@
 #include "code_020d2d28.h"
 #include "code_020d2df0.h"
 
-s32 func_020d2d28(FILE *a, u32 *b) {
-    s32 r;
-    s32 n;
+// Writes the buffered bytes of a file and resets the buffer.
+s32 FileFlushBuffer(FILE *file, u32 *written) {
+    s32 result;
+    s32 pending;
 
-    n = (s32) a->mBufferNext - (s32) a->mBuffer;
-    if (n != 0) {
-        a->mBufferRemaining = n;
-        if (a->mNoNewlineConversion == 0) {
-            func_020d2df0(a->mBuffer, &a->mBufferRemaining);
+    pending = (s32) file->mBufferNext - (s32) file->mBuffer;
+    if (pending != 0) {
+        file->mBufferRemaining = pending;
+        if (file->mNoNewlineConversion == 0) {
+            ConvertNewlinesNop(file->mBuffer, &file->mBufferRemaining);
         }
-        r = a->mWriteFunc(a->mWriteFuncFirstArg, a->mBuffer, &a->mBufferRemaining, a->mWriteFuncLastArg);
-        if (b != 0) {
-            *b = a->mBufferRemaining;
+        result =
+            file->mWriteFunc(file->mWriteFuncFirstArg, file->mBuffer, &file->mBufferRemaining, file->mWriteFuncLastArg);
+        if (written != 0) {
+            *written = file->mBufferRemaining;
         }
-        if (r != 0) {
-            return r;
+        if (result != 0) {
+            return result;
         }
-        a->mPosition += a->mBufferRemaining;
+        file->mPosition += file->mBufferRemaining;
     }
-    FileResetBuffer(a);
+    FileResetBuffer(file);
     return 0;
 }

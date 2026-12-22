@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 func_020bf99c(NNSSndStrmPlayer *a, void *b, u32 c, u32 d);
+u32 ReadFileStrm(NNSSndStrmPlayer *a, void *b, u32 c, u32 d);
 
 #ifdef __cplusplus
 }

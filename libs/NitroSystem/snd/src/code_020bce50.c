@@ -43,11 +43,11 @@ void NNSi_SndPlayerInit(void) {
     NNSSndPlayer *playerSlot;
 
     NNS_FndInitList(&sPrioList, 0x14);
-    NNS_FndInitList(&data_020f5058, 0x14);
+    NNS_FndInitList(&sFreeSeqPlayerList, 0x14);
     for (index = 0, seq = sSeqPlayer; index < 16; index++, seq++) {
         seq->mStatus = SEQ_PLAYER_FREE;
         seq->mPlayerNo = index;
-        NNS_FndAppendListObject(&data_020f5058, seq);
+        NNS_FndAppendListObject(&sFreeSeqPlayerList, seq);
     }
     for (index = 0, playerSlot = sPlayer; index < 32; index++, playerSlot++) {
         NNS_FndInitList(&playerSlot->mPlayerList, 0xc);

@@ -16,7 +16,7 @@ void NNSi_SndPlayerInit(void);
 void PrependPreSleepCallback(PMSleepCallbackInfo *info);
 void AppendPostSleepCallback(PMSleepCallbackInfo *info);
 void NNSi_SndPlayerMain(void);
-void func_020c0e30(void);
+void ArcStrmMain(void);
 
 // Sets up the sound driver, the sleep callbacks and the resource, capture and player state once.
 void NNS_SndInit(void) {
@@ -27,12 +27,12 @@ void NNS_SndInit(void) {
     SND_Init();
     sPreSleepCallback.mCallback = BeginSleep;
     sPreSleepCallback.mArg = 0;
-    sPostSleepCallback.mCallback = (PMSleepCallback) func_020bc7c0;
+    sPostSleepCallback.mCallback = (PMSleepCallback) EndSleep;
     sPostSleepCallback.mArg = 0;
     PrependPreSleepCallback(&sPreSleepCallback);
     AppendPostSleepCallback(&sPostSleepCallback);
     NNSi_SndInitResourceMgr();
-    func_020bdce4();
+    InitCaptureState();
     NNSi_SndPlayerInit();
     sCurDriverInfo = -1;
     sDriverInfoFirstFlag = 1;
@@ -44,6 +44,6 @@ void NNS_SndMain(void) {
     }
     NNSi_SndPlayerMain();
     NNSi_SndCaptureMain();
-    func_020c0e30();
+    ArcStrmMain();
     SND_FlushCommand(0);
 }

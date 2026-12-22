@@ -2,6 +2,6 @@
 
 extern NNSSndArc *sCurrent;
 
-NNSSndArc *func_020be180(void) {
+NNSSndArc *ArcGetCurrent(void) {
     return sCurrent;
 }

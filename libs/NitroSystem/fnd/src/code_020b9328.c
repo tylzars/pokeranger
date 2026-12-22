@@ -4,561 +4,573 @@
 #include "code_020badb8.h"
 #include "code_020b916c.h"
 
-static const u8 data_020df568[12] = {0, 8, 1, 1, 1, 4, 1, 0};
-static const u8 data_020df55c[12] = {0, 8, 1, 1, 1, 1, 1, 0};
-static const u8 data_020df550[12] = {0, 8, 1, 1, 1, 16, 1, 0};
+static const u8 sExponent17Code[12] = {0, 8, 1, 1, 1, 4, 1, 0};
+static const u8 sExponent3Code[12] = {0, 8, 1, 1, 1, 1, 1, 0};
+static const u8 sExponent65537Code[12] = {0, 8, 1, 1, 1, 16, 1, 0};
 
-static const u8 *data_020f11a0[7] = {
+static const u8 *sTrailingZeroTables[7] = {
     data_020df584 + 63, data_020df584 + 62, data_020df584 + 60, data_020df584 + 56,
     data_020df584 + 48, data_020df584 + 32, data_020df584,
 };
 
-s32 func_020ba120(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4B *d) {
-    return func_020ba154(0, a, b, c, d);
+s32 BigNumberMod(BigNumber *remainder, BigNumber *dividend, BigNumber *divisor, BigNumberPool *pool) {
+    return BigNumberDivide(0, remainder, dividend, divisor, pool);
 }
 
-void func_020ba0c4(void *a, void *b, void *c, Unk020ba6f4 *d, void *e) {
-    if (d->mUnk_04 > 0 && (*d->mUnk_00 & 1) != 0) {
-        func_020b85d4(a, b, c, d, e, 0);
+// Raises base to exponent modulo the modulus, by the method that suits an odd or an even modulus.
+void BigNumberModPow(void *result, void *base, void *exponent, BigNumber *modulus, void *pool) {
+    if (modulus->mWordCount > 0 && (*modulus->mWords & 1) != 0) {
+        BigNumberModPowOdd(result, base, exponent, modulus, pool, 0);
         return;
     }
-    func_020b8dd8(a, b, c, d, e);
+    BigNumberModPowReciprocal(result, base, exponent, modulus, pool);
 }
 
-s32 func_020b9f68(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4B *c) {
-    Unk020ba6f4 *e;
-    s32 g;
-    s32 x;
-    s32 f;
-    Unk020ba6f4 *d;
-    u32 h[24];
-    Unk020ba6f4 *i;
-    x = c->mUnk_00;
-    i = c->mUnk_04;
-    d = &i[x];
-    if (b != a) {
-        e = a;
+// Sets result to value squared.
+s32 BigNumberSquare(BigNumber *result, BigNumber *value, BigNumberPool *pool) {
+    BigNumber *target;
+    s32 outWords;
+    s32 mark;
+    s32 inWords;
+    BigNumber *temp;
+    u32 fixedScratch[24];
+    BigNumber *i;
+    mark = pool->mUsedCount;
+    i = pool->mNumbers;
+    temp = &i[mark];
+    if (value != result) {
+        target = result;
     } else {
-        e = &c->mUnk_04[x + 1];
+        target = &pool->mNumbers[mark + 1];
     }
-    f = b->mUnk_04;
-    if (f <= 0) {
-        a->mUnk_04 = 0;
+    inWords = value->mWordCount;
+    if (inWords <= 0) {
+        result->mWordCount = 0;
         return 1;
     }
-    g = f * 2;
-    if (((g <= e->mUnk_08) ? (e) : (func_020bbdc8(e, g))) == 0) {
+    outWords = inWords * 2;
+    if (((outWords <= target->mWordCapacity) ? (target) : (BigNumberReserve(target, outWords))) == 0) {
         return 0;
     }
-    e->mUnk_04 = g;
-    e->mUnk_0c = 0;
-    if (f == 4) {
-        func_020b9e7c(e->mUnk_00, b->mUnk_00, 4, h);
-    } else if (f == 8) {
-        func_020b9e7c(e->mUnk_00, b->mUnk_00, 8, h + 8);
+    target->mWordCount = outWords;
+    target->mNegative = 0;
+    if (inWords == 4) {
+        BigNumberSquareWords(target->mWords, value->mWords, 4, fixedScratch);
+    } else if (inWords == 8) {
+        BigNumberSquareWords(target->mWords, value->mWords, 8, fixedScratch + 8);
     } else {
-        if (((g <= d->mUnk_08) ? (d) : (func_020bbdc8(d, g))) == 0) {
+        if (((outWords <= temp->mWordCapacity) ? (temp) : (BigNumberReserve(temp, outWords))) == 0) {
             return 0;
         }
-        func_020b9e7c(e->mUnk_00, b->mUnk_00, f, d->mUnk_00);
+        BigNumberSquareWords(target->mWords, value->mWords, inWords, temp->mWords);
     }
-    if (g > 0) {
-        if (e->mUnk_00[g - 1] == 0) {
-            e->mUnk_04--;
+    if (outWords > 0) {
+        if (target->mWords[outWords - 1] == 0) {
+            target->mWordCount--;
         }
     }
-    if (e != a) {
-        func_020bbd30(a, e);
+    if (target != result) {
+        BigNumberCopy(result, target);
     }
     return 1;
 }
 
-void func_020b9e7c(u32 *a, u32 *b, s32 c, u32 *d) {
+void BigNumberSquareWords(u32 *result, u32 *value, s32 total, u32 *scratch) {
     s32 i;
-    s32 g;
-    s32 h;
-    u32 *f;
-    u32 *e;
-    u32 *k;
-    h = c * 2;
-    g = c;
-    g--;
-    a[h - 1] = 0;
-    a[0] = a[h - 1];
-    f = b;
-    e = a + 1;
-    if (g > 0) {
-        f++;
-        e[g] = func_020bb618(e, f, g, b[0]);
-        e += 2;
+    s32 length;
+    s32 doubled;
+    u32 *cursor;
+    u32 *output;
+    u32 *word;
+    doubled = total * 2;
+    length = total;
+    length--;
+    result[doubled - 1] = 0;
+    result[0] = result[doubled - 1];
+    cursor = value;
+    output = result + 1;
+    if (length > 0) {
+        cursor++;
+        output[length] = BigNumberSetWordProduct(output, cursor, length, value[0]);
+        output += 2;
     }
-    i = c - 2;
+    i = total - 2;
     while (i > 0) {
-        k = f;
-        g--;
-        f++;
-        e[g] = func_020bb7b8(e, f, g, *k);
+        word = cursor;
+        length--;
+        cursor++;
+        output[length] = BigNumberAddWordProduct(output, cursor, length, *word);
         i--;
-        e += 2;
+        output += 2;
     }
-    func_020bb374(a, a, a, h);
-    func_020bb4c4(d, b, c);
-    func_020bb374(a, a, d, h);
+    BigNumberAddWords(result, result, result, doubled);
+    BigNumberSquareEachWord(scratch, value, total);
+    BigNumberAddWords(result, result, scratch, doubled);
 }
 
-void func_020b9d3c(u32 *a, u32 *b, u32 *c, s32 d, u32 e) {
-    u32 *f;
-    u32 g;
-    u32 h;
+// Adds multiples of the modulus until the low words are zero and keeps the high words, reduced once.
+void BigNumberReduceWords(u32 *result, u32 *product, u32 *modulus, s32 total, u32 inverse) {
+    u32 *upper;
+    u32 carry;
+    u32 top;
     s32 i;
-    g = 0;
+    carry = 0;
     i = 0;
-    f = b + d;
-    if (d > 0) {
+    upper = product + total;
+    if (total > 0) {
         do {
-            h = func_020bb7b8(b, c, d, b[0] * e);
-            h += g;
-            g = h < g ? 1 : 0;
-            *f += h;
-            if (*f < h) {
-                g++;
+            top = BigNumberAddWordProduct(product, modulus, total, product[0] * inverse);
+            top += carry;
+            carry = top < carry ? 1 : 0;
+            *upper += top;
+            if (*upper < top) {
+                carry++;
             }
             i++;
-            b++;
-            f++;
-        } while (i < d);
+            product++;
+            upper++;
+        } while (i < total);
     }
-    i = d - 1;
-    if (g == 0) {
-        if (b[i] == c[i] && i > 0) {
+    i = total - 1;
+    if (carry == 0) {
+        if (product[i] == modulus[i] && i > 0) {
             do {
-                if (b[i] != c[i]) {
+                if (product[i] != modulus[i]) {
                     break;
                 }
                 i--;
             } while (i > 0);
         }
-        g = b[i] >= c[i];
+        carry = product[i] >= modulus[i];
     }
-    if (g != 0) {
-        func_020bb260(a, b, c, d);
+    if (carry != 0) {
+        BigNumberSubWords(result, product, modulus, total);
         return;
     }
-    for (i = 0; i < d; i++) {
-        a[i] = b[i];
+    for (i = 0; i < total; i++) {
+        result[i] = product[i];
     }
 }
 
-u32 func_020b9ca8(u32 a) {
-    u32 b;
-    u32 c;
-    u32 e;
-    u32 d;
-    u32 f;
-    s32 g;
-    u32 h;
+// Returns the inverse of 2 to the 32 modulo an odd word, or 0.
+u32 InvertWordBase(u32 modulus) {
+    u32 remain;
+    u32 previous;
+    u32 coeff;
+    u32 lastCoeff;
+    u32 nextCoeff;
+    s32 sign;
+    u32 nextRemain;
     u32 k;
-    b = -a % a;
-    c = a;
-    d = 0;
-    e = 1;
-    g = -1;
-    if (b != 0) {
+    remain = -modulus % modulus;
+    previous = modulus;
+    lastCoeff = 0;
+    coeff = 1;
+    sign = -1;
+    if (remain != 0) {
         do {
-            h = c % b;
-            k = c / b;
-            f = k * e + d;
-            d = e;
-            c = b;
-            e = f;
-            b = h;
-            g = -g;
-        } while (h != 0);
+            nextRemain = previous % remain;
+            k = previous / remain;
+            nextCoeff = k * coeff + lastCoeff;
+            lastCoeff = coeff;
+            previous = remain;
+            coeff = nextCoeff;
+            remain = nextRemain;
+            sign = -sign;
+        } while (nextRemain != 0);
     }
-    if (g < 0) {
-        d = a - d;
+    if (sign < 0) {
+        lastCoeff = modulus - lastCoeff;
     }
-    if (c != 1) {
+    if (previous != 1) {
         k = 0;
     } else {
-        k = d % a;
+        k = lastCoeff % modulus;
     }
     return k;
 }
 
-s32 func_020b9b34(Unk020ba6f4 *a, const u8 **b, s32 c, Unk020ba6f4B *d) {
-    s32 h;
-    s32 i;
-    const u8 *f;
-    u8 *w;
-    Unk020ba6f4 *e;
-    s32 g;
-    s32 j;
-    e = &d->mUnk_04[d->mUnk_00];
-    f = 0;
-    g = a->mUnk_04;
-    j = g << 5;
-    if (g == 0) {
+// Builds the window program of an exponent; 3, 17 and 65537 use fixed programs.
+s32 BigNumberEncodeExponent(BigNumber *exponent, const u8 **code, s32 unused, BigNumberPool *pool) {
+    s32 width;
+    s32 tableSize;
+    const u8 *program;
+    u8 *packed;
+    BigNumber *temp;
+    s32 total;
+    s32 size;
+    temp = &pool->mNumbers[pool->mUsedCount];
+    program = 0;
+    total = exponent->mWordCount;
+    size = total << 5;
+    if (total == 0) {
         return 0;
     }
-    if (g == 1) {
-        if (g == 1 && a->mUnk_00[0] == 0x10001) {
-            f = data_020df550;
-        } else if (a->mUnk_00[0] == 17 && g == 1) {
-            f = data_020df568;
-        } else if (a->mUnk_00[0] == 3 && g == 1) {
-            f = data_020df55c;
+    if (total == 1) {
+        if (total == 1 && exponent->mWords[0] == 0x10001) {
+            program = sExponent65537Code;
+        } else if (exponent->mWords[0] == 17 && total == 1) {
+            program = sExponent17Code;
+        } else if (exponent->mWords[0] == 3 && total == 1) {
+            program = sExponent3Code;
         }
-        h = 1;
-        i = 1;
-        j = 32;
-    } else if (j >= 256) {
-        h = 5;
-        i = 16;
-        j = 7;
-    } else if (j >= 128) {
-        i = 8;
-        j = 8;
-        h = 4;
+        width = 1;
+        tableSize = 1;
+        size = 32;
+    } else if (size >= 256) {
+        width = 5;
+        tableSize = 16;
+        size = 7;
+    } else if (size >= 128) {
+        tableSize = 8;
+        size = 8;
+        width = 4;
     } else {
-        h = 3;
-        i = 4;
-        j = 11;
+        width = 3;
+        tableSize = 4;
+        size = 11;
     }
-    j = (g * j * 2 + 7) / 4;
-    if (f == 0) {
-        if ((j <= e->mUnk_08 ? e : func_020bbdc8(e, j)) == 0) {
+    size = (total * size * 2 + 7) / 4;
+    if (program == 0) {
+        if ((size <= temp->mWordCapacity ? temp : BigNumberReserve(temp, size)) == 0) {
             return 0;
         }
-        w = (u8 *) e->mUnk_00;
-        j = func_020b995c(w + 4, a, h) + 2;
-        w[0] = j >> 8;
-        w[1] = j;
-        w[2] = h;
-        w[3] = i;
-        f = w;
+        packed = (u8 *) temp->mWords;
+        size = BigNumberEncodeWindows(packed + 4, exponent, width) + 2;
+        packed[0] = size >> 8;
+        packed[1] = size;
+        packed[2] = width;
+        packed[3] = tableSize;
+        program = packed;
     } else {
-        j = 8;
+        size = 8;
     }
-    *b = f;
-    return j + 2;
+    *code = program;
+    return size + 2;
 }
 
-s32 func_020b995c(u8 *a, Unk020ba6f4 *b, s32 c) {
-    u8 *n;
-    u32 f;
-    u32 g;
-    u32 e;
-    u32 *j;
-    u32 d;
-    u32 h;
-    u32 i;
-    s32 k;
-    s32 l;
-    u8 *m;
-    u32 p;
-    const u8 *q;
-    if (c > 6) {
-        c = 6;
+// Writes the exponent as pairs of an odd digit and the shifts that follow it.
+s32 BigNumberEncodeWindows(u8 *output, BigNumber *exponent, s32 window) {
+    u8 *cursor;
+    u32 highWord;
+    u32 bits;
+    u32 lowWord;
+    u32 *source;
+    u32 shifts;
+    u32 consumed;
+    u32 odd;
+    s32 length;
+    s32 wordsLeft;
+    u8 *outEnd;
+    u32 mask;
+    const u8 *zeros;
+    if (window > 6) {
+        window = 6;
     }
-    p = (1 << c) - 1;
-    q = data_020f11a0[c];
-    h = 0;
-    k = (c + b->mUnk_04 * 32 - 1) / c;
-    k = k * 2 + 2;
-    m = a + k;
-    a[k] = 0;
-    m[-1] = 0;
-    n = m - 2;
-    j = b->mUnk_00;
-    l = b->mUnk_04;
-    e = *j;
-    j = j + 1;
-    if (l > 1) {
-        f = *j;
-        j = j + 1;
+    mask = (1 << window) - 1;
+    zeros = sTrailingZeroTables[window];
+    consumed = 0;
+    length = (window + exponent->mWordCount * 32 - 1) / window;
+    length = length * 2 + 2;
+    outEnd = output + length;
+    output[length] = 0;
+    outEnd[-1] = 0;
+    cursor = outEnd - 2;
+    source = exponent->mWords;
+    wordsLeft = exponent->mWordCount;
+    lowWord = *source;
+    source = source + 1;
+    if (wordsLeft > 1) {
+        highWord = *source;
+        source = source + 1;
     } else {
-        f = 0;
+        highWord = 0;
     }
-    d = 0;
-    g = e;
+    shifts = 0;
+    bits = lowWord;
     for (;;) {
-        i = g & p;
-        k = q[i];
-        if (k != 0) {
-            d += k;
-            h += k;
-            if (h >= 32) {
-                if (l <= 1) {
+        odd = bits & mask;
+        length = zeros[odd];
+        if (length != 0) {
+            shifts += length;
+            consumed += length;
+            if (consumed >= 32) {
+                if (wordsLeft <= 1) {
                     goto L1;
                 }
-                l--;
-                e = f;
-                if (l <= 1) {
-                    f = 0;
+                wordsLeft--;
+                lowWord = highWord;
+                if (wordsLeft <= 1) {
+                    highWord = 0;
                 } else {
-                    f = *j++;
+                    highWord = *source++;
                 }
-                h -= 32;
+                consumed -= 32;
             }
-            if (h == 0) {
-                g = e;
+            if (consumed == 0) {
+                bits = lowWord;
             } else {
-                g = (e >> h) | (f << (32 - h));
+                bits = (lowWord >> consumed) | (highWord << (32 - consumed));
             }
             continue;
         }
     L1:
-        if (i == 0) {
+        if (odd == 0) {
             break;
         }
-        n[0] = d;
-        n[-1] = i;
-        n -= 2;
-        if (d >= 256) {
-            while (d >= 256) {
-                *n-- = 255;
-                *n-- = 0;
-                d -= 256;
+        cursor[0] = shifts;
+        cursor[-1] = odd;
+        cursor -= 2;
+        if (shifts >= 256) {
+            while (shifts >= 256) {
+                *cursor-- = 255;
+                *cursor-- = 0;
+                shifts -= 256;
             }
         }
-        d = c;
-        h += c;
-        if (h >= 32) {
-            if (l <= 1) {
+        shifts = window;
+        consumed += window;
+        if (consumed >= 32) {
+            if (wordsLeft <= 1) {
                 break;
             }
-            l--;
-            e = f;
-            if (l <= 1) {
-                f = 0;
+            wordsLeft--;
+            lowWord = highWord;
+            if (wordsLeft <= 1) {
+                highWord = 0;
             } else {
-                f = *j++;
+                highWord = *source++;
             }
-            h -= 32;
+            consumed -= 32;
         }
-        if (h == 0) {
-            g = e;
+        if (consumed == 0) {
+            bits = lowWord;
         } else {
-            g = (e >> h) | (f << (32 - h));
+            bits = (lowWord >> consumed) | (highWord << (32 - consumed));
         }
     }
-    n++;
-    k = 2;
-    while (n[0] != 0 || n[1] != 0) {
-        a[0] = n[0];
-        a[1] = n[1];
-        n += 2;
-        k += 2;
-        a += 2;
+    cursor++;
+    length = 2;
+    while (cursor[0] != 0 || cursor[1] != 0) {
+        output[0] = cursor[0];
+        output[1] = cursor[1];
+        cursor += 2;
+        length += 2;
+        output += 2;
     }
-    a[0] = 0;
-    a[1] = 0;
-    return k;
+    output[0] = 0;
+    output[1] = 0;
+    return length;
 }
 
-s32 func_020b97a0(Unk020b9328 *a, Unk020ba6f4 *b, Unk020ba6f4B *c) {
-    Unk020ba6f4 x;
-    Unk020ba6f4 *y;
-    u32 d;
-    if (b->mUnk_04 == 0) {
+// Prepares the constants of word-by-word reduction for a modulus.
+s32 BigNumberReducerSet(BigNumberReducer *reducer, BigNumber *modulus, BigNumberPool *pool) {
+    BigNumber inverse;
+    BigNumber *factor;
+    u32 lowWord;
+    if (modulus->mWordCount == 0) {
         return 0;
     }
-    y = &a->mUnk_0c;
-    if (func_020bbd30(&a->mUnk_20, b) == 0) {
+    factor = &reducer->mConversionFactor;
+    if (BigNumberCopy(&reducer->mModulus, modulus) == 0) {
         return 0;
     }
-    func_020bbf38(&x);
-    a->mUnk_00 = 1;
-    a->mUnk_08 = (func_020bc094(b) + 31) / 32;
-    if (func_020bbc88(y, 0) == 0) {
+    BigNumberInit(&inverse);
+    reducer->mUnk_00 = 1;
+    reducer->mWordCount = (BigNumberBitLength(modulus) + 31) / 32;
+    if (BigNumberSetWord(factor, 0) == 0) {
         return 0;
     }
-    if (func_020bba08(y, 32) != 0) {
-        d = b->mUnk_00[0];
-        if (func_020bbc88(&x, func_020b9ca8(d)) == 0) {
+    if (BigNumberSetBit(factor, 32) != 0) {
+        lowWord = modulus->mWords[0];
+        if (BigNumberSetWord(&inverse, InvertWordBase(lowWord)) == 0) {
             goto end;
         }
-        if (func_020bb15c(&x, &x, 32) == 0) {
+        if (BigNumberShiftLeft(&inverse, &inverse, 32) == 0) {
             goto end;
         }
-        if (x.mUnk_04 != 0 && (x.mUnk_04 != 1 || x.mUnk_00[0] != 0)) {
-            func_020badb8(&x, 1);
+        if (inverse.mWordCount != 0 && (inverse.mWordCount != 1 || inverse.mWords[0] != 0)) {
+            BigNumberSubWord(&inverse, 1);
         } else {
-            if (func_020bbc88(&x, -1) == 0) {
+            if (BigNumberSetWord(&inverse, -1) == 0) {
                 goto end;
             }
         }
-        a->mUnk_48 = func_020b916c(x.mUnk_04 >= 2 ? x.mUnk_00[1] : 0, x.mUnk_04 >= 1 ? x.mUnk_00[0] : 0, d);
-        func_020bbc88(&a->mUnk_0c, 0);
-        if (func_020bba08(&a->mUnk_0c, a->mUnk_08 << 6) == 0) {
+        reducer->mNegatedInverse = BigNumberDivideDoubleWord(inverse.mWordCount >= 2 ? inverse.mWords[1] : 0,
+                                                             inverse.mWordCount >= 1 ? inverse.mWords[0] : 0, lowWord);
+        BigNumberSetWord(&reducer->mConversionFactor, 0);
+        if (BigNumberSetBit(&reducer->mConversionFactor, reducer->mWordCount << 6) == 0) {
             goto end;
         }
-        func_020ba120(&a->mUnk_0c, &a->mUnk_0c, &a->mUnk_20, c);
-        func_020bbf98(&a->mUnk_0c, a->mUnk_08);
+        BigNumberMod(&reducer->mConversionFactor, &reducer->mConversionFactor, &reducer->mModulus, pool);
+        BigNumberZeroExtend(&reducer->mConversionFactor, reducer->mWordCount);
     }
 end:
-    func_020bc018(&x);
+    BigNumberFree(&inverse);
     return 1;
 }
 
-Unk020b9328 *func_020b976c(void) {
-    Unk020b9328 *a;
-    a = func_020b7fa8(0x50);
-    if (a == 0) {
+BigNumberReducer *BigNumberReducerCreate(void) {
+    BigNumberReducer *reducer;
+    reducer = func_020b7fa8(0x50);
+    if (reducer == 0) {
         return 0;
     }
-    func_020b9730(a);
-    a->mUnk_4c = 1;
-    return a;
+    BigNumberReducerInit(reducer);
+    reducer->mFlags = 1;
+    return reducer;
 }
 
-void func_020b9730(Unk020b9328 *a) {
-    a->mUnk_00 = 0;
-    a->mUnk_08 = 0;
-    func_020bbf38(&a->mUnk_0c);
-    func_020bbf38(&a->mUnk_20);
-    func_020bbf38(&a->mUnk_34);
-    a->mUnk_4c = 0;
+void BigNumberReducerInit(BigNumberReducer *reducer) {
+    reducer->mUnk_00 = 0;
+    reducer->mWordCount = 0;
+    BigNumberInit(&reducer->mConversionFactor);
+    BigNumberInit(&reducer->mModulus);
+    BigNumberInit(&reducer->mUnk_34);
+    reducer->mFlags = 0;
 }
 
-void func_020b96f0(Unk020b9328 *a) {
-    func_020bc018(&a->mUnk_0c);
-    func_020bc018(&a->mUnk_20);
-    func_020bc018(&a->mUnk_34);
-    if ((a->mUnk_4c & 1) != 0) {
-        func_020b7f60(a);
+void BigNumberReducerFree(BigNumberReducer *reducer) {
+    BigNumberFree(&reducer->mConversionFactor);
+    BigNumberFree(&reducer->mModulus);
+    BigNumberFree(&reducer->mUnk_34);
+    if ((reducer->mFlags & 1) != 0) {
+        func_020b7f60(reducer);
     }
 }
 
-void func_020b96c8(Unk020b9328B *a) {
-    func_020bbf38(&a->mUnk_00);
-    func_020bbf38(&a->mUnk_14);
-    a->mUnk_28 = 0;
-    a->mUnk_30 = 0;
+void BigNumberReciprocalInit(BigNumberReciprocal *reciprocal) {
+    BigNumberInit(&reciprocal->mModulus);
+    BigNumberInit(&reciprocal->mReciprocal);
+    reciprocal->mModulusBits = 0;
+    reciprocal->mFlags = 0;
 }
 
-void func_020b9694(Unk020b9328B *a) {
-    func_020bc018(&a->mUnk_00);
-    func_020bc018(&a->mUnk_14);
-    if ((a->mUnk_30 & 1) != 0) {
-        func_020b7f60(a);
+void BigNumberReciprocalFree(BigNumberReciprocal *reciprocal) {
+    BigNumberFree(&reciprocal->mModulus);
+    BigNumberFree(&reciprocal->mReciprocal);
+    if ((reciprocal->mFlags & 1) != 0) {
+        func_020b7f60(reciprocal);
     }
 }
 
-s32 func_020b9650(Unk020b9328B *a, Unk020ba6f4 *b, Unk020ba6f4B *c) {
-    func_020bbd30(&a->mUnk_00, b);
-    func_020bbc88(&a->mUnk_14, 0);
-    a->mUnk_28 = func_020bc094(b);
-    a->mUnk_2c = 0;
+s32 BigNumberReciprocalSet(BigNumberReciprocal *reciprocal, BigNumber *modulus, BigNumberPool *pool) {
+    BigNumberCopy(&reciprocal->mModulus, modulus);
+    BigNumberSetWord(&reciprocal->mReciprocal, 0);
+    reciprocal->mModulusBits = BigNumberBitLength(modulus);
+    reciprocal->mShift = 0;
     return 1;
 }
 
-s32 func_020b95a4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020b9328B *d, Unk020ba6f4B *e) {
-    Unk020ba6f4 *f;
-    s32 g;
-    f = &e->mUnk_04[e->mUnk_00++];
-    g = 0;
-    if (c != 0) {
-        if (b == c) {
-            if (func_020b9f68(f, b, e) == 0) {
+// Sets result to left times right modulo the reciprocal's modulus.
+s32 BigNumberModMulReciprocal(BigNumber *result, BigNumber *left, BigNumber *right, BigNumberReciprocal *reciprocal,
+                              BigNumberPool *pool) {
+    BigNumber *product;
+    s32 success;
+    product = &pool->mNumbers[pool->mUsedCount++];
+    success = 0;
+    if (right != 0) {
+        if (left == right) {
+            if (BigNumberSquare(product, left, pool) == 0) {
                 goto end;
             }
         } else {
-            if (func_020ba818(f, b, c, e) == 0) {
+            if (BigNumberMul(product, left, right, pool) == 0) {
                 goto end;
             }
         }
     } else {
-        f = b;
+        product = left;
     }
-    func_020b9328(0, a, f, d, e);
-    g = 1;
+    BigNumberDivideByReciprocal(0, result, product, reciprocal, pool);
+    success = 1;
 end:
-    e->mUnk_00--;
-    return g;
+    pool->mUsedCount--;
+    return success;
 }
 
-s32 func_020b9328(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020b9328B *d, Unk020ba6f4B *e) {
-    s32 f;
-    s32 m;
-    Unk020ba6f4 *g;
-    Unk020ba6f4 *h;
-    s32 i;
-    s32 j;
-    s32 k;
-    s32 l;
-    s32 n;
-    s32 o;
-    f = e->mUnk_00;
-    g = &e->mUnk_04[e->mUnk_00++];
-    h = &e->mUnk_04[e->mUnk_00++];
-    m = 0;
-    if (a == 0) {
-        a = &e->mUnk_04[e->mUnk_00++];
+// Divides value by the reciprocal's modulus into quotient and remainder.
+s32 BigNumberDivideByReciprocal(BigNumber *quotient, BigNumber *remainder, BigNumber *value,
+                                BigNumberReciprocal *reciprocal, BigNumberPool *pool) {
+    s32 mark;
+    s32 success;
+    BigNumber *highPart;
+    BigNumber *product;
+    s32 valueBits;
+    s32 shiftBits;
+    s32 extra;
+    s32 halfBits;
+    s32 fixes;
+    s32 isZero;
+    mark = pool->mUsedCount;
+    highPart = &pool->mNumbers[pool->mUsedCount++];
+    product = &pool->mNumbers[pool->mUsedCount++];
+    success = 0;
+    if (quotient == 0) {
+        quotient = &pool->mNumbers[pool->mUsedCount++];
     }
-    if (b == 0) {
-        b = &e->mUnk_04[e->mUnk_00++];
+    if (remainder == 0) {
+        remainder = &pool->mNumbers[pool->mUsedCount++];
     }
-    if (func_020bbaa4(c, &d->mUnk_00) < 0) {
-        func_020bbc88(a, 0);
-        func_020bbd30(b, c);
-        e->mUnk_00 = f;
+    if (BigNumberCompareMagnitude(value, &reciprocal->mModulus) < 0) {
+        BigNumberSetWord(quotient, 0);
+        BigNumberCopy(remainder, value);
+        pool->mUsedCount = mark;
         return 1;
     }
-    i = func_020bc094(c);
-    j = d->mUnk_28 * 2;
-    if (j > i) {
-        i = j;
-        k = 0;
+    valueBits = BigNumberBitLength(value);
+    shiftBits = reciprocal->mModulusBits * 2;
+    if (shiftBits > valueBits) {
+        valueBits = shiftBits;
+        extra = 0;
     } else {
-        k = (i - j) / 2;
+        extra = (valueBits - shiftBits) / 2;
     }
-    l = i / 2;
-    if (i != d->mUnk_2c) {
-        d->mUnk_2c = func_020b92ac(&d->mUnk_14, d, i, e);
+    halfBits = valueBits / 2;
+    if (valueBits != reciprocal->mShift) {
+        reciprocal->mShift = BigNumberComputeReciprocal(&reciprocal->mReciprocal, reciprocal, valueBits, pool);
     }
-    if (func_020bb040(g, c, l - k) == 0) {
+    if (BigNumberShiftRight(highPart, value, halfBits - extra) == 0) {
         goto end;
     }
-    if (func_020ba818(h, g, &d->mUnk_14, e) == 0) {
+    if (BigNumberMul(product, highPart, &reciprocal->mReciprocal, pool) == 0) {
         goto end;
     }
-    if (func_020bb040(a, h, l + k) == 0) {
+    if (BigNumberShiftRight(quotient, product, halfBits + extra) == 0) {
         goto end;
     }
-    k = 0;
-    a->mUnk_0c = k;
-    if (func_020ba818(h, &d->mUnk_00, a, e) == 0) {
+    extra = 0;
+    quotient->mNegative = extra;
+    if (BigNumberMul(product, &reciprocal->mModulus, quotient, pool) == 0) {
         goto end;
     }
-    if (func_020baa5c(b, c, h) == 0) {
+    if (BigNumberSubMagnitudes(remainder, value, product) == 0) {
         goto end;
     }
-    n = k;
-    b->mUnk_0c = n;
-    while (func_020bbaa4(b, &d->mUnk_00) >= 0) {
-        k = 1;
-        if (n++ > 2) {
+    fixes = extra;
+    remainder->mNegative = fixes;
+    while (BigNumberCompareMagnitude(remainder, &reciprocal->mModulus) >= 0) {
+        extra = 1;
+        if (fixes++ > 2) {
             goto end;
         }
-        if (func_020baa5c(b, b, &d->mUnk_00) == 0) {
+        if (BigNumberSubMagnitudes(remainder, remainder, &reciprocal->mModulus) == 0) {
             goto end;
         }
-        if (func_020baf18(a, k) == 0) {
+        if (BigNumberAddWord(quotient, extra) == 0) {
             goto end;
         }
     }
-    o = 1;
-    if (b->mUnk_04 != 0) {
-        if (b->mUnk_04 != 1 || b->mUnk_00[0] != 0) {
-            o = 0;
+    isZero = 1;
+    if (remainder->mWordCount != 0) {
+        if (remainder->mWordCount != 1 || remainder->mWords[0] != 0) {
+            isZero = 0;
         }
     }
-    b->mUnk_0c = o ? 0 : c->mUnk_0c;
-    m = 1;
-    a->mUnk_0c = c->mUnk_0c ^ d->mUnk_00.mUnk_0c;
+    remainder->mNegative = isZero ? 0 : value->mNegative;
+    success = 1;
+    quotient->mNegative = value->mNegative ^ reciprocal->mModulus.mNegative;
 end:
-    e->mUnk_00 = f;
-    return m;
+    pool->mUsedCount = mark;
+    return success;
 }

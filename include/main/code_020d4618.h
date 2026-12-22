@@ -13,8 +13,8 @@ struct Unk020d4618 {
 
 void RoundDecimal(Unk020d4618 *number, s32 keep);
 
-u8 *FormatInteger(s32 value, u8 *bufferEnd, Unk020d4de0 spec);
-u8 *FormatLongLong(s64 value, u8 *bufferEnd, Unk020d4de0 spec);
+u8 *FormatInteger(s32 value, u8 *bufferEnd, FmtSpec spec);
+u8 *FormatLongLong(s64 value, u8 *bufferEnd, FmtSpec spec);
 
 struct Unk020d4738 {
     /* 0x00 */ u8 mUnk_00;
@@ -30,5 +30,5 @@ extern const char gLowerNegNanText[];
 extern const char gUpperNanText[];
 extern const char gLowerNanText[];
 
-extern "C" void func_020d5ef4(Unk020d4738 *a, double b, Unk020d4618 *c);
-u8 *FormatHexDouble(double value, u8 *bufferEnd, Unk020d4de0 spec);
+extern "C" void ComputeDoubleDigits(Unk020d4738 *a, double b, Unk020d4618 *c);
+u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec);

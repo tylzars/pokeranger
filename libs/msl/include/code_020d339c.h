@@ -6,13 +6,13 @@
 extern "C" {
 #endif
 
-s32 func_020d339c(u16 *a, const u8 *b, u32 c);
-u8 *func_020d33d4(const u8 *a, s32 b, u32 c);
-u8 *func_020d3400(const u8 *a, s32 b, u32 c);
-void *func_020d342c(void *a, s32 b, u32 c);
-void *func_020d3440(void *a, const void *b, u32 c);
-void func_020d3460(u8 *a, s32 b, u32 c);
-void func_020d350c(void);
+s32 func_020d339c(u16 *dest, const u8 *source, u32 limit);
+u8 *MemChrBackward(const u8 *source, s32 value, u32 total);
+u8 *func_020d3400(const u8 *source, s32 value, u32 total);
+void *func_020d342c(void *dest, s32 value, u32 total);
+void *func_020d3440(void *dest, const void *source, u32 total);
+void MemsetBody(u8 *dest, s32 value, u32 total);
+void WriteHookNop(void);
 
 #ifdef __cplusplus
 }

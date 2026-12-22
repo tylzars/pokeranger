@@ -5,23 +5,23 @@
 #include "code_020bde60.h"
 #include "code_020bdd28.h"
 
-void *func_020bdec4(s32 a) {
-    Unk020f5a6c *p = sCurrent;
-    Unk020f5a6cD *d = p->mUnk_88;
-    Unk020f5a6cD *d2;
-    u32 o = d->mUnk_20;
-    Unk020f5a6cE *t = o == 0 ? 0 : PTR_AT(Unk020f5a6cE, d, o);
+void *GetStrmPlayerInfo(s32 playerNo) {
+    Unk020f5a6c *arc = sCurrent;
+    Unk020f5a6cD *info = arc->mUnk_88;
+    Unk020f5a6cD *infoBase;
+    u32 offset = info->mUnk_20;
+    ArcOffsetTable *table = offset == 0 ? 0 : PTR_AT(ArcOffsetTable, info, offset);
 
-    if (t == 0) {
+    if (table == 0) {
         return 0;
     }
-    if (a < 0) {
+    if (playerNo < 0) {
         return 0;
     }
-    if (a >= t->mUnk_00) {
+    if (playerNo >= table->mCount) {
         return 0;
     }
-    o = t->mUnk_04[a];
-    d2 = p->mUnk_88;
-    return o == 0 ? 0 : PTR_AT(void, d2, o);
+    offset = table->mOffset[playerNo];
+    infoBase = arc->mUnk_88;
+    return offset == 0 ? 0 : PTR_AT(void, infoBase, offset);
 }

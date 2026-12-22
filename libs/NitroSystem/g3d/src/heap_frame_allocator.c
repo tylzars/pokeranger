@@ -15,10 +15,10 @@ BOOL NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
         } while (state != 0);
     }
     if (state == 0) {
-        return 0;
+        return FALSE;
     }
     frmHeap->mHeadAllocator = state->mHeadAllocator;
     frmHeap->mTailAllocator = state->mTailAllocator;
     frmHeap->mState = state->mPrevState;
-    return 1;
+    return TRUE;
 }

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_020bd3c4(NNSSndStrm *stream);
+void RestartStrmAfterSleep(NNSSndStrm *stream);
 
 #ifdef __cplusplus
 }

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-NNSSndArc *func_020be180(void);
+NNSSndArc *ArcGetCurrent(void);
 
 #ifdef __cplusplus
 }

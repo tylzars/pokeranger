@@ -19,329 +19,332 @@
 #include "code_020c6d70.h"
 #include "code_020c6fb0.h"
 
-static Unk020f5ab0 *data_020f5ab0;
-static s32 data_020f5aac;
-static u8 *data_020f5ab4;
+static StrmThread *sPrepareThread;
+static s32 sStrmInitialized;
+static u8 *sDecodeBuffer;
 static NNSFndList sFreeCommandList;
-static OSMutex data_020f5ac4;
-static LoadCommand data_020f5ad8[8];
-static u8 data_020f5c60[0x200] __attribute__((aligned(32)));
-static Unk020f5ab0 data_020f5e60;
-static NNSSndStrmPlayer data_020f6318[4];
+static OSMutex sDecodeMutex;
+static LoadCommand sCommandPool[8];
+static u8 sDecodeBufferStorage[0x200] __attribute__((aligned(32)));
+static StrmThread sStrmThread;
+static NNSSndStrmPlayer sStrmPlayer[4];
 
-void func_020c1204(s32 a, NNSSndHeap *b) {
-    s32 i;
-    NNSSndStrmPlayer *p;
+void InitStrmPlayers(s32 threadPrio, NNSSndHeap *heap) {
+    s32 index;
+    NNSSndStrmPlayer *player;
 
-    if (data_020f5aac != 0) {
-        func_020c1128(b);
+    if (sStrmInitialized != 0) {
+        SetupStrmPlayers(heap);
         return;
     }
-    data_020f5aac = 1;
+    sStrmInitialized = 1;
     NNS_FndInitList(&sFreeCommandList, 0);
-    for (i = 0; i < 8; i++) {
-        NNS_FndAppendListObject(&sFreeCommandList, &data_020f5ad8[i]);
+    for (index = 0; index < 8; index++) {
+        NNS_FndAppendListObject(&sFreeCommandList, &sCommandPool[index]);
     }
-    InitMutex(&data_020f5ac4);
-    data_020f5ab4 = data_020f5c60;
-    p = data_020f6318;
-    for (i = 0; i < 4; i++, p++) {
-        p->mActiveFlag = 0;
-        InitFile(&p->mFile);
-        func_020bd9b4(&p->mStream);
-        p->mUnk_144 = i;
-        p->mUnk_120 = 0;
-        p->mUnk_128 = 0;
-        p->mUnk_12c = 0;
-        p->mAllocChannelCount = 0;
+    InitMutex(&sDecodeMutex);
+    sDecodeBuffer = sDecodeBufferStorage;
+    player = sStrmPlayer;
+    for (index = 0; index < 4; index++, player++) {
+        player->mActiveFlag = 0;
+        InitFile(&player->mFile);
+        InitStrm(&player->mStream);
+        player->mPlayerNo = index;
+        player->mChannelCapacity = 0;
+        player->mBuffer = 0;
+        player->mBufferSize = 0;
+        player->mAllocChannelCount = 0;
     }
-    func_020c1128(b);
-    func_020c0830(&data_020f5e60, a);
+    SetupStrmPlayers(heap);
+    StartStrmThread(&sStrmThread, threadPrio);
 }
 
-BOOL func_020c1128(NNSSndHeap *a) {
-    s32 i;
-    u32 n;
-    s32 j;
-    u8 *r;
-    void *m;
-    NNSSndStrmPlayer *d = data_020f6318;
-    for (i = 0; i < 4; i++, d++) {
-        r = func_020bdec4(i);
-        if (r == 0) {
+BOOL SetupStrmPlayers(NNSSndHeap *heap) {
+    s32 index;
+    u32 bytes;
+    s32 channel;
+    u8 *info;
+    void *memory;
+    NNSSndStrmPlayer *player = sStrmPlayer;
+    for (index = 0; index < 4; index++, player++) {
+        info = GetStrmPlayerInfo(index);
+        if (info == 0) {
             continue;
         }
-        d->mUnk_120 = r[0];
-        for (j = 0; j < r[0]; j++) {
-            d->mUnk_122[j] = (r + j)[1];
+        player->mChannelCapacity = info[0];
+        for (channel = 0; channel < info[0]; channel++) {
+            player->mPlayerChannelNo[channel] = (info + channel)[1];
         }
 
-        if (a == 0) {
+        if (heap == 0) {
             continue;
         }
-        n = d->mUnk_120 << 11;
-        m = NNS_SndHeapAlloc(a, n, (NNSSndHeapDisposeCallback) func_020c0638, d, 0);
-        if (m == 0) {
-            return 0;
+        bytes = player->mChannelCapacity << 11;
+        memory = NNS_SndHeapAlloc(heap, bytes, (NNSSndHeapDisposeCallback) StrmBufferDisposeCallback, player, 0);
+        if (memory == 0) {
+            return FALSE;
         }
-        func_020c09a4(d);
-        d->mUnk_128 = m;
-        d->mUnk_12c = n;
+        func_020c09a4(player);
+        player->mBuffer = memory;
+        player->mBufferSize = bytes;
     }
 
-    return 1;
+    return TRUE;
 }
 
-BOOL func_020c10a8(NNSSndStrmPlayer **a, s32 b, s32 c, s32 d, s32 e) {
-    Unk020c0aac *r = func_020bdf8c(d);
+BOOL PrepareStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo, s32 offsetMs) {
+    StrmInfo *info = GetStrmInfo(strmNo);
 
-    if (r == 0) {
-        return 0;
+    if (info == 0) {
+        return FALSE;
     }
-    if (c < 0) {
-        c = r->mUnk_05;
+    if (priority < 0) {
+        priority = info->mPriority;
     }
-    if (b < 0) {
-        b = r->mUnk_06;
+    if (playerNo < 0) {
+        playerNo = info->mPlayerNo;
     }
-    return func_020c0aac(a, r, b, c, d, e, 0, 0, 0, 0);
+    return PrepareStrmEx(handle, info, playerNo, priority, strmNo, offsetMs, 0, 0, 0, 0);
 }
 
-void func_020c1090(NNSSndStrmPlayer **a) {
-    NNSSndStrmPlayer *p = *a;
+void StartPreparedStrm(NNSSndStrmPlayer **handle) {
+    NNSSndStrmPlayer *player = *handle;
 
-    if (p != 0) {
-        p->mStartFlag = 1;
+    if (player != 0) {
+        player->mStartFlag = 1;
     }
 }
 
-BOOL func_020c104c(NNSSndStrmPlayer **a, s32 b, s32 c, s32 d, s32 e) {
-    if (!func_020c10a8(a, b, c, d, e)) {
-        return 0;
+BOOL StartStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo, s32 offsetMs) {
+    if (!PrepareStrm(handle, playerNo, priority, strmNo, offsetMs)) {
+        return FALSE;
     }
-    func_020c1090(a);
-    return 1;
+    StartPreparedStrm(handle);
+    return TRUE;
 }
 
-void func_020c1004(s32 a) {
-    s32 i;
-    NNSSndStrmPlayer *p = data_020f6318;
+void StopAllStrm(s32 fadeSteps) {
+    s32 index;
+    NNSSndStrmPlayer *player = sStrmPlayer;
 
-    for (i = 0; i < 4; i++, p++) {
-        if (p->mActiveFlag) {
-            func_020c0a48(p, a);
+    for (index = 0; index < 4; index++, player++) {
+        if (player->mActiveFlag) {
+            StopStrmPlayer(player, fadeSteps);
         }
     }
 }
 
-void func_020c0fb8(NNSSndStrmPlayer **a, s32 b, s32 c) {
-    NNSSndStrmPlayer *p = *a;
+void MoveStrmVolume(NNSSndStrmPlayer **handle, s32 volume, s32 steps) {
+    NNSSndStrmPlayer *player = *handle;
 
-    if (p == 0) {
+    if (player == 0) {
         return;
     }
-    if (p->mFadeOutFlag) {
+    if (player->mFadeOutFlag) {
         return;
     }
-    NNSi_SndFaderSet(&p->mFader, b << 8, c);
+    NNSi_SndFaderSet(&player->mFader, volume << 8, steps);
 }
 
-void func_020c0fac(NNSSndStrmPlayer **a) {
-    *a = 0;
+void InitStrmHandle(NNSSndStrmPlayer **handle) {
+    *handle = 0;
 }
 
-void func_020c0f94(NNSSndStrmPlayer **a) {
-    if (*a != 0) {
-        (*a)->mHandle = 0;
-        *a = 0;
+void ReleaseStrmHandle(NNSSndStrmPlayer **handle) {
+    if (*handle != 0) {
+        (*handle)->mHandle = 0;
+        *handle = 0;
     }
 }
 
 extern const s16 gVolumeDecibelTable[128];
 
-s32 func_020c0f48(NNSSndStrmPlayer **a) {
-    NNSSndStrmPlayer *p = *a;
-    u64 x;
+s32 GetStrmPlayPositionMs(NNSSndStrmPlayer **handle) {
+    NNSSndStrmPlayer *player = *handle;
+    u64 position;
 
-    if (p == 0) {
+    if (player == 0) {
         return 0;
     }
-    x = p->mUnk_158;
-    x *= 1000;
-    return x / (u64) p->mUnk_c0;
+    position = player->mPlayPosition;
+    position *= 1000;
+    return position / (u64) player->mSampleRate;
 }
 
-void func_020c0e30(void) {
-    s32 i;
-    s32 v;
-    u32 w;
-    NNSSndStrmPlayer *p = data_020f6318;
-    for (i = 0; i < 4; i++, p++) {
-        if (!p->mActiveFlag) {
+// Starts prepared streams, applies fades and frees finished players.
+void ArcStrmMain(void) {
+    s32 index;
+    s32 volume;
+    u32 faded;
+    NNSSndStrmPlayer *player = sStrmPlayer;
+    for (index = 0; index < 4; index++, player++) {
+        if (!player->mActiveFlag) {
             continue;
         }
-        if (p->mFinishCounter == 0) {
-            func_020c09a4(p);
+        if (player->mFinishCounter == 0) {
+            func_020c09a4(player);
             continue;
         }
-        if (p->mStartFlag && p->mPrepareFlag != 0) {
-            NNS_SndStrmStart(&p->mStream);
-            p->mPlayFlag = 1;
-            p->mStartFlag = 0;
+        if (player->mStartFlag && player->mPrepareFlag != 0) {
+            NNS_SndStrmStart(&player->mStream);
+            player->mPlayFlag = 1;
+            player->mStartFlag = 0;
         }
-        if (!p->mPlayFlag) {
+        if (!player->mPlayFlag) {
             continue;
         }
-        NNSi_SndFaderUpdate(&p->mFader);
-        v = gVolumeDecibelTable[p->mInitVolume];
-        w = gVolumeDecibelTable[NNSi_SndFaderGet(&p->mFader) >> 8];
-        v = w + v;
-        if (v != p->mVolume) {
-            NNS_SndStrmSetVolume(&p->mStream, v);
-            p->mVolume = v;
+        NNSi_SndFaderUpdate(&player->mFader);
+        volume = gVolumeDecibelTable[player->mInitVolume];
+        faded = gVolumeDecibelTable[NNSi_SndFaderGet(&player->mFader) >> 8];
+        volume = faded + volume;
+        if (volume != player->mVolume) {
+            NNS_SndStrmSetVolume(&player->mStream, volume);
+            player->mVolume = volume;
         }
-        if (p->mFadeOutFlag && NNSi_SndFaderIsFinished(&p->mFader)) {
-            func_020c09a4(p);
+        if (player->mFadeOutFlag && NNSi_SndFaderIsFinished(&player->mFader)) {
+            func_020c09a4(player);
         }
     }
 }
 
-NNSSndStrmPlayer *func_020c0d88(NNSSndStrmPlayer **a, s32 b, s32 c) {
-    NNSSndStrmPlayer *p;
+NNSSndStrmPlayer *AllocStrmPlayer(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority) {
+    NNSSndStrmPlayer *player;
 
-    if (*a != 0) {
-        func_020c0f94(a);
+    if (*handle != 0) {
+        ReleaseStrmHandle(handle);
     }
-    p = &data_020f6318[b];
-    if (p->mUnk_128 == 0) {
+    player = &sStrmPlayer[playerNo];
+    if (player->mBuffer == 0) {
         return 0;
     }
-    if (p->mActiveFlag) {
-        if (c < p->mPrio) {
+    if (player->mActiveFlag) {
+        if (priority < player->mPrio) {
             return 0;
         }
-        func_020c09a4(p);
+        func_020c09a4(player);
     }
-    p->mPrio = c;
-    p->mActiveFlag = 1;
-    p->mHandle = a;
-    *a = p;
-    return p;
+    player->mPrio = priority;
+    player->mActiveFlag = 1;
+    player->mHandle = handle;
+    *handle = player;
+    return player;
 }
 
-void func_020c0d4c(NNSSndStrmPlayer *a) {
-    if (a->mHandle != 0) {
-        *a->mHandle = 0;
-        a->mHandle = 0;
+void FreePlayer(NNSSndStrmPlayer *player) {
+    if (player->mHandle != 0) {
+        *player->mHandle = 0;
+        player->mHandle = 0;
     }
-    a->mActiveFlag = 0;
-    a->mStartFlag = 0;
-    a->mPlayFlag = 0;
+    player->mActiveFlag = 0;
+    player->mStartFlag = 0;
+    player->mPlayFlag = 0;
 }
 
-BOOL func_020c0aac(NNSSndStrmPlayer **a, Unk020c0aac *b, s32 c, s32 d, s32 e, u32 f,
-                   void (*g)(s32 a, s32 b, void *c[], s32 d, s32 e, s32 f), s32 h,
-                   BOOL (*i)(s32 a, u32 *b, u32 *c, void *d), void *j) {
-    NNSSndStrmPlayer *p;
-    s32 k;
-    s32 m;
+// Takes a player, opens the stream and sets it up without starting it.
+BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 priority, s32 strmNo, u32 offsetMs,
+                   void (*callback)(s32 handle, s32 info, void *playerNo[], s32 priority, s32 strmNo, s32 offsetMs),
+                   s32 callbackArg, BOOL (*nextCallback)(s32 handle, u32 *info, u32 *playerNo, void *priority),
+                   void *nextArg) {
+    NNSSndStrmPlayer *player;
+    s32 format;
+    s32 channels;
 
-    p = func_020c0d88(a, c, d);
-    if (p == 0) {
-        return 0;
+    player = AllocStrmPlayer(handle, playerNo, priority);
+    if (player == 0) {
+        return FALSE;
     }
-    func_020bfa68(p, b->mUnk_00);
-    if (!p->mUnk_15c(p, b->mUnk_00)) {
-        func_020c0d4c(p);
-        return 0;
+    func_020bfa68(player, info->mFileId);
+    if (!player->mOpenFunc(player, info->mFileId)) {
+        FreePlayer(player);
+        return FALSE;
     }
-    p->mUnk_158 = p->mUnk_c0 * f / 1000;
-    if (p->mUnk_158 != 0 && p->mUnk_bc == 2) {
-        p->mUnk_10c_4 = 1;
+    player->mPlayPosition = player->mSampleRate * offsetMs / 1000;
+    if (player->mPlayPosition != 0 && player->mSampleFormat == 2) {
+        player->mSkipPending = 1;
     } else {
-        p->mUnk_10c_4 = 0;
+        player->mSkipPending = 0;
     }
-    p->mFinishCounter = 4;
-    p->mUnk_10c_5 = 0;
-    p->mPlayFlag = 0;
-    p->mPrepareFlag = 0;
-    p->mStartFlag = 0;
-    p->mFadeOutFlag = 0;
-    p->mCommandCount = 0;
-    p->mUnk_130 = g;
-    p->mUnk_134 = h;
-    p->mUnk_138 = i;
-    p->mUnk_13c = j;
-    p->mUnk_140 = e;
-    p->mVolume = 0;
-    p->mInitVolume = b->mUnk_04;
-    NNSi_SndFaderInit(&p->mFader);
-    NNSi_SndFaderSet(&p->mFader, 0x7f00, 1);
-    switch (p->mUnk_bc) {
+    player->mFinishCounter = 4;
+    player->mEndFlag = 0;
+    player->mPlayFlag = 0;
+    player->mPrepareFlag = 0;
+    player->mStartFlag = 0;
+    player->mFadeOutFlag = 0;
+    player->mCommandCount = 0;
+    player->mDataCallback = callback;
+    player->mDataCallbackArg = callbackArg;
+    player->mNextStrmCallback = nextCallback;
+    player->mNextStrmArg = nextArg;
+    player->mStrmNo = strmNo;
+    player->mVolume = 0;
+    player->mInitVolume = info->mVolume;
+    NNSi_SndFaderInit(&player->mFader);
+    NNSi_SndFaderSet(&player->mFader, 0x7f00, 1);
+    switch (player->mSampleFormat) {
         case 0:
-            k = 0;
+            format = 0;
             break;
         case 1:
         case 2:
-            k = 1;
+            format = 1;
             break;
     }
-    m = p->mUnk_be;
-    if (b->mUnk_07 & 1) {
-        m = 2;
+    channels = player->mChannelCount;
+    if (info->mFlags & 1) {
+        channels = 2;
     }
-    if (m > p->mUnk_120) {
-        m = p->mUnk_120;
+    if (channels > player->mChannelCapacity) {
+        channels = player->mChannelCapacity;
     }
-    p->mUnk_10c_6 = m == 1;
-    if (!func_020c08f0(p, m, p->mUnk_122)) {
-        p->mUnk_160(p);
-        func_020c0d4c(p);
-        return 0;
+    player->mMonoFlag = channels == 1;
+    if (!AllocStrmPlayerChannels(player, channels, player->mPlayerChannelNo)) {
+        player->mCloseFunc(player);
+        FreePlayer(player);
+        return FALSE;
     }
-    if (!func_020bd750(&p->mStream, k, p->mUnk_128, p->mUnk_12c * m / p->mUnk_120, p->mUnk_c2, 4,
-                       (NNSSndStrmCallback) func_020c04e4, p)) {
-        func_020c08a8(p);
-        p->mUnk_160(p);
-        func_020c0d4c(p);
-        return 0;
+    if (!SetupStrm(&player->mStream, format, player->mBuffer, player->mBufferSize * channels / player->mChannelCapacity,
+                   player->mChannelTimer, 4, (NNSSndStrmCallback) QueueLoadCommand, player)) {
+        FreeChannel(player);
+        player->mCloseFunc(player);
+        FreePlayer(player);
+        return FALSE;
     }
-    if (m == 2) {
-        func_020bd60c(&p->mStream, 0, 0);
-        func_020bd60c(&p->mStream, 1, 0x7f);
+    if (channels == 2) {
+        SetStrmChannelPan(&player->mStream, 0, 0);
+        SetStrmChannelPan(&player->mStream, 1, 0x7f);
     }
-    return 1;
+    return TRUE;
 }
 
-void func_020c0a48(NNSSndStrmPlayer *a, s32 b) {
-    if (!a->mPlayFlag) {
-        func_020c09a4(a);
+void StopStrmPlayer(NNSSndStrmPlayer *player, s32 fadeSteps) {
+    if (!player->mPlayFlag) {
+        func_020c09a4(player);
         return;
     }
-    if (b == 0) {
-        func_020c09a4(a);
+    if (fadeSteps == 0) {
+        func_020c09a4(player);
         return;
     }
-    NNSi_SndFaderSet(&a->mFader, 0, b);
-    a->mFadeOutFlag = 1;
-    a->mPrio = 0;
+    NNSi_SndFaderSet(&player->mFader, 0, fadeSteps);
+    player->mFadeOutFlag = 1;
+    player->mPrio = 0;
 }
 
-void func_020c09a4(NNSSndStrmPlayer *a) {
-    LockMutex(&data_020f5e60.mUnk_498);
-    if (data_020f5ab0 != 0) {
-        LockMutex(&data_020f5ab0->mUnk_498);
+void func_020c09a4(NNSSndStrmPlayer *player) {
+    LockMutex(&sStrmThread.mMutex);
+    if (sPrepareThread != 0) {
+        LockMutex(&sPrepareThread->mMutex);
     }
-    if (a->mPlayFlag) {
-        NNS_SndStrmStop(&a->mStream);
+    if (player->mPlayFlag) {
+        NNS_SndStrmStop(&player->mStream);
     }
-    if (a->mActiveFlag) {
-        a->mUnk_168(a);
+    if (player->mActiveFlag) {
+        player->mStopFunc(player);
     }
-    func_020c0930(a);
-    UnlockMutex(&data_020f5e60.mUnk_498);
-    if (data_020f5ab0 != 0) {
-        UnlockMutex(&data_020f5ab0->mUnk_498);
+    func_020c0930(player);
+    UnlockMutex(&sStrmThread.mMutex);
+    if (sPrepareThread != 0) {
+        UnlockMutex(&sPrepareThread->mMutex);
     }
 }
 
@@ -349,42 +352,42 @@ void func_020c0930(NNSSndStrmPlayer *player) {
     if (!player->mActiveFlag) {
         return;
     }
-    func_020c08a8(player);
-    player->mUnk_160(player);
-    RemoveCommandByPlayer(&data_020f5e60.mUnk_4ac, player);
-    if (data_020f5ab0 != 0) {
-        RemoveCommandByPlayer((NNSFndList *) ((u8 *) data_020f5ab0 + 0x4ac), player);
+    FreeChannel(player);
+    player->mCloseFunc(player);
+    RemoveCommandByPlayer(&sStrmThread.mCommandList, player);
+    if (sPrepareThread != 0) {
+        RemoveCommandByPlayer((NNSFndList *) ((u8 *) sPrepareThread + 0x4ac), player);
     }
-    func_020c0d4c(player);
+    FreePlayer(player);
 }
 
-BOOL func_020c08f0(NNSSndStrmPlayer *a, s32 b, u8 *c) {
-    if (a->mAllocChannelCount == 0) {
-        if (func_020bd950(&a->mStream, b, c) == 0) {
-            return 0;
+BOOL AllocStrmPlayerChannels(NNSSndStrmPlayer *player, s32 channelCount, u8 *channels) {
+    if (player->mAllocChannelCount == 0) {
+        if (AllocStrmChannels(&player->mStream, channelCount, channels) == 0) {
+            return FALSE;
         }
     }
-    a->mAllocChannelCount++;
-    return 1;
+    player->mAllocChannelCount++;
+    return TRUE;
 }
 
-void func_020c08a8(NNSSndStrmPlayer *a) {
-    if (a->mAllocChannelCount == 0) {
+void FreeChannel(NNSSndStrmPlayer *player) {
+    if (player->mAllocChannelCount == 0) {
         return;
     }
-    a->mAllocChannelCount--;
-    if (a->mAllocChannelCount != 0) {
+    player->mAllocChannelCount--;
+    if (player->mAllocChannelCount != 0) {
         return;
     }
-    NNS_SndStrmFreeChannel(&a->mStream);
+    NNS_SndStrmFreeChannel(&player->mStream);
 }
 
-void func_020c0830(Unk020f5ab0 *a, u32 b) {
-    CreateThread(&a->mUnk_00, func_020bf8c4, a, &a->mUnk_494, 0x400, b);
-    NNS_FndInitList(&a->mUnk_4ac, 0);
-    InitMutex(&a->mUnk_498);
-    a->mUnk_494 = 0;
-    OS_WakeupThreadDirect(&a->mUnk_00);
+void StartStrmThread(StrmThread *worker, u32 priority) {
+    CreateThread(&worker->mThread, StrmWorkerLoop, worker, &worker->mThreadQueue, 0x400, priority);
+    NNS_FndInitList(&worker->mCommandList, 0);
+    InitMutex(&worker->mMutex);
+    worker->mThreadQueue = 0;
+    OS_WakeupThreadDirect(&worker->mThread);
 }
 
 u32 OS_DisableInterrupts(void);
@@ -414,31 +417,31 @@ void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player) {
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 state);
 
-LoadCommand *func_020c0768(NNSFndList *list) {
-    u32 s;
-    LoadCommand *c;
+LoadCommand *PopLoadCommand(NNSFndList *list) {
+    u32 enabled;
+    LoadCommand *command;
 
-    s = OS_DisableInterrupts();
-    c = NNS_FndGetNextListObject(list, 0);
-    if (c != 0) {
-        NNS_FndRemoveListObject(list, c);
-        c->mPlayer->mCommandCount--;
+    enabled = OS_DisableInterrupts();
+    command = NNS_FndGetNextListObject(list, 0);
+    if (command != 0) {
+        NNS_FndRemoveListObject(list, command);
+        command->mPlayer->mCommandCount--;
     }
-    OS_RestoreInterrupts(s);
-    return c;
+    OS_RestoreInterrupts(enabled);
+    return command;
 }
 
-LoadCommand *func_020c071c(void) {
-    u32 s;
-    LoadCommand *c;
+LoadCommand *AllocLoadCommand(void) {
+    u32 enabled;
+    LoadCommand *command;
 
-    s = OS_DisableInterrupts();
-    c = NNS_FndGetNextListObject(&sFreeCommandList, 0);
-    if (c != 0) {
-        NNS_FndRemoveListObject(&sFreeCommandList, c);
+    enabled = OS_DisableInterrupts();
+    command = NNS_FndGetNextListObject(&sFreeCommandList, 0);
+    if (command != 0) {
+        NNS_FndRemoveListObject(&sFreeCommandList, command);
     }
-    OS_RestoreInterrupts(s);
-    return c;
+    OS_RestoreInterrupts(enabled);
+    return command;
 }
 
 u32 OS_DisableInterrupts(void);
@@ -452,118 +455,120 @@ void FreeCommandBuffer(LoadCommand *command) {
     OS_RestoreInterrupts(enabled);
 }
 
-void func_020c0638(s32 a, s32 b, NNSSndStrmPlayer *c) {
-    if (a != (s32) c->mUnk_128) {
+void StrmBufferDisposeCallback(s32 memory, s32 size, NNSSndStrmPlayer *player) {
+    if (memory != (s32) player->mBuffer) {
         return;
     }
-    LockMutex(&data_020f5e60.mUnk_498);
-    if (data_020f5ab0 != 0) {
-        LockMutex(&data_020f5ab0->mUnk_498);
+    LockMutex(&sStrmThread.mMutex);
+    if (sPrepareThread != 0) {
+        LockMutex(&sPrepareThread->mMutex);
     }
-    func_020c09a4(c);
-    c->mUnk_128 = 0;
-    c->mUnk_12c = 0;
-    c->mUnk_120 = 0;
-    if (c->mAllocChannelCount > 0) {
-        NNS_SndStrmFreeChannel(&c->mStream);
-        c->mAllocChannelCount = 0;
+    func_020c09a4(player);
+    player->mBuffer = 0;
+    player->mBufferSize = 0;
+    player->mChannelCapacity = 0;
+    if (player->mAllocChannelCount > 0) {
+        NNS_SndStrmFreeChannel(&player->mStream);
+        player->mAllocChannelCount = 0;
     }
-    UnlockMutex(&data_020f5e60.mUnk_498);
-    if (data_020f5ab0 != 0) {
-        UnlockMutex(&data_020f5ab0->mUnk_498);
+    UnlockMutex(&sStrmThread.mMutex);
+    if (sPrepareThread != 0) {
+        UnlockMutex(&sPrepareThread->mMutex);
     }
 }
 
-void func_020c04e4(s32 a, s32 b, void **c, s32 d, s32 g1, NNSSndStrmPlayer *e) {
-    LoadCommand *f;
-    LoadCommand *g;
+// Stream callback: queues a load of the next block, dropping the oldest when two are waiting.
+void QueueLoadCommand(s32 status, s32 channelCount, void **buffers, s32 length, s32 format, NNSSndStrmPlayer *player) {
+    LoadCommand *oldest;
+    LoadCommand *command;
     s32 i;
-    Unk020f5ab0 *h;
+    StrmThread *worker;
 
-    if (e->mCommandCount >= 2) {
-        for (f = NNS_FndGetNextListObject(&data_020f5e60.mUnk_4ac, 0); f != 0;
-             f = NNS_FndGetNextListObject(&data_020f5e60.mUnk_4ac, f)) {
-            if (f->mPlayer == e) {
+    if (player->mCommandCount >= 2) {
+        for (oldest = NNS_FndGetNextListObject(&sStrmThread.mCommandList, 0); oldest != 0;
+             oldest = NNS_FndGetNextListObject(&sStrmThread.mCommandList, oldest)) {
+            if (oldest->mPlayer == player) {
                 break;
             }
         }
-        for (i = 0; i < f->mUnk_10; i++) {
-            MI_CpuFill8(f->mUnk_14[i], 0, f->mUnk_2c);
+        for (i = 0; i < oldest->mChannelCount; i++) {
+            MI_CpuFill8(oldest->mBuffers[i], 0, oldest->mLength);
         }
-        NNS_FndRemoveListObject(&data_020f5e60.mUnk_4ac, f);
-        e->mCommandCount--;
-        FreeCommandBuffer(f);
+        NNS_FndRemoveListObject(&sStrmThread.mCommandList, oldest);
+        player->mCommandCount--;
+        FreeCommandBuffer(oldest);
     }
-    g = func_020c071c();
-    g->mPlayer = e;
-    g->mUnk_0c = a;
-    g->mUnk_10 = b;
-    for (i = 0; i < b; i++) {
-        g->mUnk_14[i] = c[i];
+    command = AllocLoadCommand();
+    command->mPlayer = player;
+    command->mStatus = status;
+    command->mChannelCount = channelCount;
+    for (i = 0; i < channelCount; i++) {
+        command->mBuffers[i] = buffers[i];
     }
-    g->mUnk_2c = d;
-    h = &data_020f5e60;
-    if (a == 0) {
-        if (data_020f5ab0 != 0) {
-            h = data_020f5ab0;
+    command->mLength = length;
+    worker = &sStrmThread;
+    if (status == STRM_STATUS_SETUP) {
+        if (sPrepareThread != 0) {
+            worker = sPrepareThread;
         }
     }
-    e->mCommandCount++;
-    NNS_FndAppendListObject(&h->mUnk_4ac, g);
-    WakeupThread(&h->mUnk_494);
+    player->mCommandCount++;
+    NNS_FndAppendListObject(&worker->mCommandList, command);
+    WakeupThread(&worker->mThreadQueue);
 }
 
-void func_020c0380(NNSSndStrmPlayer *a) {
-    u32 b[2];
-    u32 c[2];
-    s32 *r;
-    u32 d;
-    u32 e;
+// At the end of the data asks the next stream callback for a follow-on stream and switches to it.
+void SwitchToNextStrm(NNSSndStrmPlayer *player) {
+    u32 current[2];
+    u32 next[2];
+    s32 *info;
+    u32 format;
+    u32 sampleRate;
 
-    b[0] = a->mUnk_144;
-    b[1] = a->mUnk_140;
-    c[0] = a->mUnk_140;
-    c[1] = 0;
-    if (a->mUnk_138(0, b, c, a->mUnk_13c) == 0) {
+    current[0] = player->mPlayerNo;
+    current[1] = player->mStrmNo;
+    next[0] = player->mStrmNo;
+    next[1] = 0;
+    if (player->mNextStrmCallback(0, current, next, player->mNextStrmArg) == 0) {
         return;
     }
-    r = func_020bdf8c(c[0]);
-    if (r == 0) {
+    info = GetStrmInfo(next[0]);
+    if (info == 0) {
         return;
     }
-    d = a->mUnk_bc;
-    e = a->mUnk_c0;
-    a->mUnk_160(a);
-    func_020bfa68(a, *r);
-    if (a->mUnk_15c(a, *r) == 0) {
+    format = player->mSampleFormat;
+    sampleRate = player->mSampleRate;
+    player->mCloseFunc(player);
+    func_020bfa68(player, *info);
+    if (player->mOpenFunc(player, *info) == 0) {
         return;
     }
-    if (e != a->mUnk_c0) {
+    if (sampleRate != player->mSampleRate) {
         return;
     }
-    if (d == 0) {
-        if (a->mUnk_bc != 0) {
+    if (format == 0) {
+        if (player->mSampleFormat != 0) {
             return;
         }
     }
-    if (d != 0) {
-        if (a->mUnk_bc == 0) {
+    if (format != 0) {
+        if (player->mSampleFormat == 0) {
             return;
         }
     }
-    a->mUnk_140 = c[0];
-    a->mUnk_158 = a->mUnk_c0 * c[1] / 1000;
-    if (a->mUnk_158 != 0 && a->mUnk_bc == 2) {
-        a->mUnk_10c_4 = 1;
+    player->mStrmNo = next[0];
+    player->mPlayPosition = player->mSampleRate * next[1] / 1000;
+    if (player->mPlayPosition != 0 && player->mSampleFormat == 2) {
+        player->mSkipPending = 1;
     } else {
-        a->mUnk_10c_4 = 0;
+        player->mSkipPending = 0;
     }
-    a->mUnk_10c_5 = 0;
+    player->mEndFlag = 0;
 }
 
-static const s8 data_020df5c4[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
+static const s8 sStepIndexDeltas[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
 
-static const s16 data_020df5d4[89] = {
+static const s16 sStepSizes[89] = {
     7,    8,     9,     10,    11,    12,    13,    14,    16,    17,    19,    21,    23,    25,    28,
     31,   34,    37,    41,    45,    50,    55,    60,    66,    73,    80,    88,    97,    107,   118,
     130,  143,   157,   173,   190,   209,   230,   253,   279,   307,   337,   371,   408,   449,   494,
@@ -572,215 +577,217 @@ static const s16 data_020df5d4[89] = {
     9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767,
 };
 
-static inline s16 func_020bfaf0_inline(Unk020c07bcB *p, u32 n) {
-    s32 f;
-    s32 d;
-    s32 e;
-    s32 g;
+static inline s16 DecodeSample(DecoderState *state, u32 code) {
+    s32 step;
+    s32 sample;
+    s32 index;
+    s32 delta;
 
-    d = p->mUnk_00;
-    e = p->mUnk_02;
-    f = data_020df5d4[e];
-    g = f >> 3;
-    if (n & 4) {
-        g += f;
+    sample = state->mSample;
+    index = state->mStepIndex;
+    step = sStepSizes[index];
+    delta = step >> 3;
+    if (code & 4) {
+        delta += step;
     }
-    if (n & 2) {
-        g += f >> 1;
+    if (code & 2) {
+        delta += step >> 1;
     }
-    if (n & 1) {
-        g += f >> 2;
+    if (code & 1) {
+        delta += step >> 2;
     }
-    if (n & 8) {
-        d -= g;
-        if (d < -0x8000) {
-            d = -0x8000;
+    if (code & 8) {
+        sample -= delta;
+        if (sample < -0x8000) {
+            sample = -0x8000;
         }
     } else {
-        d += g;
-        if (d > 0x7fff) {
-            d = 0x7fff;
+        sample += delta;
+        if (sample > 0x7fff) {
+            sample = 0x7fff;
         }
     }
-    e += data_020df5c4[n];
-    if (e < 0) {
-        e = 0;
-    } else if (e > 88) {
-        e = 88;
+    index += sStepIndexDeltas[code];
+    if (index < 0) {
+        index = 0;
+    } else if (index > 88) {
+        index = 88;
     }
-    p->mUnk_00 = d;
-    p->mUnk_02 = e;
-    return d;
+    state->mSample = sample;
+    state->mStepIndex = index;
+    return sample;
 }
 
-void func_020bfaf0(LoadCommand *a) {
-    NNSSndStrmPlayer *b;
-    u32 z;
-    u32 v;
-    u32 n;
-    u32 k;
-    u32 r;
-    u32 s;
-    u32 m;
-    u32 t;
-    u32 x;
+// Fills the buffers of a load command from the stream, decoding 4-bit data and padding with silence past the end.
+void ExecLoadCommand(LoadCommand *command) {
+    NNSSndStrmPlayer *player;
+    u32 wrapped;
+    u32 done;
+    u32 remaining;
+    u32 blockSize;
+    u32 offset;
+    u32 filePos;
+    u32 samples;
+    u32 bytes;
+    u32 readSize;
     s32 i;
-    u32 q;
-    u32 l;
-    u32 w;
+    u32 block;
+    u32 blockLen;
+    u32 readOffset;
 
-    b = a->mPlayer;
-    if (b->mUnk_10c_5) {
-        if (b->mFinishCounter > 0) {
-            (*(u32 *) &b->mFinishCounter)--;
+    player = command->mPlayer;
+    if (player->mEndFlag) {
+        if (player->mFinishCounter > 0) {
+            (*(u32 *) &player->mFinishCounter)--;
         }
     }
-    n = a->mUnk_2c;
-    v = 0;
-    while (n != 0) {
-        if (b->mUnk_10c_5) {
-            for (i = 0; i < a->mUnk_10; i++) {
-                MI_CpuFill8((u8 *) a->mUnk_14[i] + v, 0, n);
+    remaining = command->mLength;
+    done = 0;
+    while (remaining != 0) {
+        if (player->mEndFlag) {
+            for (i = 0; i < command->mChannelCount; i++) {
+                MI_CpuFill8((u8 *) command->mBuffers[i] + done, 0, remaining);
             }
             break;
         }
-        q = b->mUnk_158 / b->mUnk_d8;
-        if (q < b->mUnk_d0 - 1) {
-            k = b->mUnk_d4;
-            l = b->mUnk_d8;
+        block = player->mPlayPosition / player->mBlockSamples;
+        if (block < player->mBlockCount - 1) {
+            blockSize = player->mBlockSize;
+            blockLen = player->mBlockSamples;
         } else {
-            k = b->mUnk_dc;
-            l = b->mUnk_e0;
+            blockSize = player->mLastBlockSize;
+            blockLen = player->mLastBlockSamples;
         }
-        r = b->mUnk_158 - q * b->mUnk_d8;
-        m = n;
-        if (b->mUnk_bc != 0) {
-            m = n >> 1;
+        offset = player->mPlayPosition - block * player->mBlockSamples;
+        samples = remaining;
+        if (player->mSampleFormat != 0) {
+            samples = remaining >> 1;
         }
-        if (b->mUnk_10c_4) {
-            if (r == 0) {
-                b->mUnk_10c_4 = 0;
+        if (player->mSkipPending) {
+            if (offset == 0) {
+                player->mSkipPending = 0;
             } else {
-                m = r;
-                r = 0;
+                samples = offset;
+                offset = 0;
             }
         }
-        z = 0;
-        if (r + m >= l) {
-            m = l - r;
-            if (q >= b->mUnk_d0 - 1) {
-                if (b->mUnk_bd != 0) {
-                    z = 1;
+        wrapped = 0;
+        if (offset + samples >= blockLen) {
+            samples = blockLen - offset;
+            if (block >= player->mBlockCount - 1) {
+                if (player->mLoopFlag != 0) {
+                    wrapped = 1;
                 } else {
-                    b->mUnk_10c_5 = 1;
+                    player->mEndFlag = 1;
                 }
             }
         }
-        w = r;
-        t = m;
-        switch (b->mUnk_bc) {
+        readOffset = offset;
+        bytes = samples;
+        switch (player->mSampleFormat) {
             case 0:
-                x = m;
+                readSize = samples;
                 break;
             case 1:
-                w = r << 1;
-                t = m << 1;
-                x = t;
+                readOffset = offset << 1;
+                bytes = samples << 1;
+                readSize = bytes;
                 break;
             case 2:
-                x = ((r + m + 1) >> 1) - (r >> 1);
-                w = r >> 1;
-                if (r == 0) {
-                    x += 4;
+                readSize = ((offset + samples + 1) >> 1) - (offset >> 1);
+                readOffset = offset >> 1;
+                if (offset == 0) {
+                    readSize += 4;
                 } else {
-                    w += 4;
+                    readOffset += 4;
                 }
-                t = t << 1;
+                bytes = bytes << 1;
                 break;
         }
-        s = b->mUnk_be * (q * b->mUnk_d4) + w;
-        s += b->mUnk_cc;
-        for (i = 0; i < a->mUnk_10; i++) {
-            u8 *h = (u8 *) a->mUnk_14[i] + v;
-            s16 *p = (s16 *) h;
-            Unk020c07bcB *u = &b->mUnk_f4[i];
-            if (i < b->mUnk_be) {
-                u32 y;
-                if (b->mUnk_bc == 2) {
-                    LockMutex(&data_020f5ac4);
-                    h = data_020f5ab4;
+        filePos = player->mChannelCount * (block * player->mBlockSize) + readOffset;
+        filePos += player->mDataOffset;
+        for (i = 0; i < command->mChannelCount; i++) {
+            u8 *output = (u8 *) command->mBuffers[i] + done;
+            s16 *outSamples = (s16 *) output;
+            DecoderState *state = &player->mDecoderState[i];
+            if (i < player->mChannelCount) {
+                u32 readCount;
+                if (player->mSampleFormat == 2) {
+                    LockMutex(&sDecodeMutex);
+                    output = sDecodeBuffer;
                 }
-                y = b->mUnk_164(b, h, x, s + i * k);
-                if (y != x) {
-                    t = 0;
-                    m = 0;
-                    z = 0;
-                    b->mUnk_10c_5 = 1;
-                    if (b->mUnk_bc == 2) {
-                        UnlockMutex(&data_020f5ac4);
+                readCount = player->mReadFunc(player, output, readSize, filePos + i * blockSize);
+                if (readCount != readSize) {
+                    bytes = 0;
+                    samples = 0;
+                    wrapped = 0;
+                    player->mEndFlag = 1;
+                    if (player->mSampleFormat == 2) {
+                        UnlockMutex(&sDecodeMutex);
                     }
                     break;
                 }
-                if (b->mUnk_bc == 2) {
-                    u32 o = r + m;
-                    u8 *e = data_020f5ab4;
-                    u8 *c = e;
-                    u32 j;
-                    if (r == 0) {
-                        c = e + 4;
-                        *u = *(Unk020c07bcB *) e;
+                if (player->mSampleFormat == 2) {
+                    u32 end = offset + samples;
+                    u8 *buffer = sDecodeBuffer;
+                    u8 *input = buffer;
+                    u32 sample;
+                    if (offset == 0) {
+                        input = buffer + 4;
+                        *state = *(DecoderState *) buffer;
                     }
-                    j = r;
-                    if (r & 1) {
-                        *p = func_020bfaf0_inline(u, (*c >> 4) & 15);
-                        p++;
-                        j++;
-                        c++;
+                    sample = offset;
+                    if (offset & 1) {
+                        *outSamples = DecodeSample(state, (*input >> 4) & 15);
+                        outSamples++;
+                        sample++;
+                        input++;
                     }
-                    o &= ~1;
-                    while (j < o) {
-                        *p++ = func_020bfaf0_inline(u, *c & 15);
-                        j++;
-                        *p++ = func_020bfaf0_inline(u, (*c >> 4) & 15);
-                        j++;
-                        c++;
+                    end &= ~1;
+                    while (sample < end) {
+                        *outSamples++ = DecodeSample(state, *input & 15);
+                        sample++;
+                        *outSamples++ = DecodeSample(state, (*input >> 4) & 15);
+                        sample++;
+                        input++;
                     }
-                    if (j < r + m) {
-                        *p = func_020bfaf0_inline(u, *c & 15);
+                    if (sample < offset + samples) {
+                        *outSamples = DecodeSample(state, *input & 15);
                     }
-                    UnlockMutex(&data_020f5ac4);
+                    UnlockMutex(&sDecodeMutex);
                 }
-            } else if (b->mUnk_10c_6) {
-                MI_CpuFill8(h, 0, t);
+            } else if (player->mMonoFlag) {
+                MI_CpuFill8(output, 0, bytes);
             } else {
-                MI_CpuCopy8((u8 *) a->mUnk_14[0] + v, h, t);
+                MI_CpuCopy8((u8 *) command->mBuffers[0] + done, output, bytes);
             }
         }
-        if (b->mUnk_10c_4) {
-            b->mUnk_10c_4 = 0;
+        if (player->mSkipPending) {
+            player->mSkipPending = 0;
         } else {
-            if (z != 0) {
-                b->mUnk_158 = b->mUnk_c4;
+            if (wrapped != 0) {
+                player->mPlayPosition = player->mLoopStart;
             } else {
-                b->mUnk_158 = b->mUnk_158 + m;
+                player->mPlayPosition = player->mPlayPosition + samples;
             }
-            v = v + t;
-            n = n - t;
-            if (b->mUnk_10c_5) {
-                if (b->mUnk_138 != 0) {
-                    func_020c0380(b);
+            done = done + bytes;
+            remaining = remaining - bytes;
+            if (player->mEndFlag) {
+                if (player->mNextStrmCallback != 0) {
+                    SwitchToNextStrm(player);
                 }
             }
         }
     }
-    if (b->mUnk_130 != 0) {
-        b->mUnk_130(a->mUnk_0c, a->mUnk_10, a->mUnk_14, a->mUnk_2c, b->mUnk_bc == 0 ? Unk020bfaf0A_0 : Unk020bfaf0A_1,
-                    b->mUnk_134);
+    if (player->mDataCallback != 0) {
+        player->mDataCallback(command->mStatus, command->mChannelCount, command->mBuffers, command->mLength,
+                              player->mSampleFormat == 0 ? STRM_FORMAT_PCM8 : STRM_FORMAT_PCM16,
+                              player->mDataCallbackArg);
     }
-    for (i = 0; i < a->mUnk_10; i++) {
-        DC_FlushRange(a->mUnk_14[i], a->mUnk_2c);
+    for (i = 0; i < command->mChannelCount; i++) {
+        DC_FlushRange(command->mBuffers[i], command->mLength);
     }
-    if (a->mUnk_0c == 0) {
-        b->mPrepareFlag = 1;
+    if (command->mStatus == STRM_STATUS_SETUP) {
+        player->mPrepareFlag = 1;
     }
 }

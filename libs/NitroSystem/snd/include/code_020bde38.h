@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-u32 func_020bde38(u32 a);
+u32 GetArcFileOffset(u32 fileId);
 
 #ifdef __cplusplus
 }

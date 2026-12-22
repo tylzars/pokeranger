@@ -8,40 +8,40 @@ void (*data_020f5014)(void *);
 void *(*data_020f5010)(u32);
 
 s32 func_020b8470(u8 *a, s32 b, u8 *c, s32 d, u8 *e, s32 f, u32 g) {
-    Unk020ba6f4 h;
-    Unk020ba6f4 i;
-    Unk020ba6f4 j;
-    Unk020ba6f4 k;
+    BigNumber h;
+    BigNumber i;
+    BigNumber j;
+    BigNumber k;
     Unk020bbe90 *l;
     s32 m;
     if (a == 0 || c == 0 || e == 0) {
         return -3;
     }
-    l = func_020bbeb8();
-    func_020bbf38(&h);
-    func_020bbf38(&i);
-    func_020bbf38(&j);
-    func_020bbf38(&k);
-    if (func_020bbb74(c, d, &h) == 0) {
+    l = BigNumberPoolCreate();
+    BigNumberInit(&h);
+    BigNumberInit(&i);
+    BigNumberInit(&j);
+    BigNumberInit(&k);
+    if (BigNumberFromBytes(c, d, &h) == 0) {
         return -2;
     }
-    if (func_020bbc88(&j, g) == 0) {
+    if (BigNumberSetWord(&j, g) == 0) {
         return -2;
     }
-    if (func_020bbb74(e, f, &k) == 0) {
+    if (BigNumberFromBytes(e, f, &k) == 0) {
         return -2;
     }
-    func_020ba0c4(&i, &h, &j, &k, l);
-    if ((func_020bc094(&i) + 7) / 8 > b) {
+    BigNumberModPow(&i, &h, &j, &k, l);
+    if ((BigNumberBitLength(&i) + 7) / 8 > b) {
         return -1;
     }
-    m = func_020bbaf8(&i, a);
-    func_020bc018(&h);
-    func_020bc018(&i);
-    func_020bc018(&j);
-    func_020bc018(&k);
+    m = BigNumberToBytes(&i, a);
+    BigNumberFree(&h);
+    BigNumberFree(&i);
+    BigNumberFree(&j);
+    BigNumberFree(&k);
     if (l != 0) {
-        func_020bbe48(l);
+        BigNumberPoolFree(l);
     }
     return m;
 }

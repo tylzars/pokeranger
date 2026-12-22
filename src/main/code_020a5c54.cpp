@@ -50,16 +50,16 @@ void func_020a5fa8(Unk020f4fb4 *stream, s32 number, s32 isStreamNo) {
             number = data_020f398c->mUnk_00[number].mUnk_00->mUnk_22 - 1;
         }
         SetCurrentSoundArchiveWrapper((s32) data_020f500c);
-        if (((u8 *) func_020bdf8c(number))[6] == 2) {
-            func_020c104c((NNSSndStrmPlayer **) stream, -1, -1, number, 0);
+        if (((u8 *) GetStrmInfo(number))[6] == 2) {
+            StartStrm((NNSSndStrmPlayer **) stream, -1, -1, number, 0);
         } else {
-            func_020c104c((NNSSndStrmPlayer **) stream, stream->mUnk_10, -1, number, 0);
+            StartStrm((NNSSndStrmPlayer **) stream, stream->mUnk_10, -1, number, 0);
             if (stream->mUnk_10 == 0) {
                 stream->mUnk_10 = 1;
             } else {
                 stream->mUnk_10 = 0;
             }
-            func_020c0fb8((NNSSndStrmPlayer **) stream, stream->mUnk_14, 0);
+            MoveStrmVolume((NNSSndStrmPlayer **) stream, stream->mUnk_14, 0);
         }
     }
 }
@@ -67,7 +67,7 @@ void func_020a5fa8(Unk020f4fb4 *stream, s32 number, s32 isStreamNo) {
 BOOL IsStreamPlaying(Unk020f4fb4 *stream) {
     if (stream->mUnk_0c != -1) {
         SetCurrentSoundArchiveWrapper((s32) data_020f500c);
-        if (func_020c0f48((NNSSndStrmPlayer **) stream) != 0) {
+        if (GetStrmPlayPositionMs((NNSSndStrmPlayer **) stream) != 0) {
             return TRUE;
         }
         return FALSE;
@@ -78,7 +78,7 @@ BOOL IsStreamPlaying(Unk020f4fb4 *stream) {
 void func_020a5f58(Unk020f4fb4 *stream, s32 fadeFrames) {
     if (stream->mUnk_0c != -1) {
         SetCurrentSoundArchiveWrapper((s32) data_020f500c);
-        func_020c1004(fadeFrames);
+        StopAllStrm(fadeFrames);
     }
 }
 
@@ -90,7 +90,7 @@ void func_020a5f3c(Unk020f4fb4 *stream, s32 volume) {
         volume = 127;
     }
     stream->mUnk_14 = volume;
-    func_020c0fb8((NNSSndStrmPlayer **) stream, stream->mUnk_14, 0);
+    MoveStrmVolume((NNSSndStrmPlayer **) stream, stream->mUnk_14, 0);
 }
 
 static inline s32 func_020a5ec8_inline(FSFile *f) {
@@ -141,9 +141,9 @@ void InitWazaSoundPlayers(Unk020a5c54 *sounds) {
         func_020be3c4((Unk020f5a6c *) arc, (const u8 *) "waza.sad", sounds->mUnk_14[i], zeroGroup);
         NNS_SndArcSetCurrent(arc);
         NNS_SndArcPlayerSetup(sounds->mUnk_14[i]);
-        func_020be1a8((Unk020f5a6c *) arc, sounds->mUnk_14[i], zeroFlag);
+        ArcSetup((Unk020f5a6c *) arc, sounds->mUnk_14[i], zeroFlag);
         func_020bf404(zeroPlayer, sounds->mUnk_14[i]);
-        func_020bd28c(&sounds->mUnk_134[i]);
+        HandleInit(&sounds->mUnk_134[i]);
         sounds->mUnk_13c[i] = NNS_SndHeapSaveState(sounds->mUnk_14[i]);
     }
     sounds->mUnk_04 = 0;
@@ -167,7 +167,7 @@ s32 PlayWazaSoundEx(Unk020a5c54 *waza, u32 soundId, s32 volume) {
     NNS_SndPlayerStopSeq(seqPlayer, 0);
     NNS_SndHeapLoadState(waza->mUnk_14[i], waza->mUnk_13c[i]);
     soundId &= 0xff;
-    func_020bf3cc(waza->mUnk_08[soundId], waza->mUnk_14[i]);
+    ArcLoadBank(waza->mUnk_08[soundId], waza->mUnk_14[i]);
     NNS_SndArcPlayerStartSeqArcEx(seqPlayer, i + 10, -1, -1, 0, soundId);
     NNS_SndPlayerSetVolume(seqPlayer, volume);
     waza->mUnk_144[i] = waza->mUnk_00;

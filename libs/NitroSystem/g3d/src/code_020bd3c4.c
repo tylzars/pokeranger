@@ -5,7 +5,8 @@
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
-void func_020bd3c4(NNSSndStrm *stream) {
+// Sleep callback after waking: refills the blocks and restarts the timer.
+void RestartStrmAfterSleep(NNSSndStrm *stream) {
     u32 enabled;
 
     if (!stream->mStartFlag) {
@@ -13,7 +14,7 @@ void func_020bd3c4(NNSSndStrm *stream) {
     }
     while (stream->mCurBuffer != 0) {
         enabled = OS_DisableInterrupts();
-        func_020bd490(stream, 1);
+        FillStrmBuffer(stream, STRM_STATUS_INTERRUPT);
         OS_RestoreInterrupts(enabled);
     }
     SND_StartTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);

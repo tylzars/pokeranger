@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-BOOL func_020bf3cc(s32 a, NNSSndHeap *b);
+BOOL ArcLoadBank(s32 bankNo, NNSSndHeap *heap);
 
 #ifdef __cplusplus
 }

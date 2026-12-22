@@ -4,6 +4,10 @@
 #include "power_management_commands.h"
 #include "linked_list_ops.h"
 
+// Stream callback status: the first fill, before the stream starts.
+#define STRM_STATUS_SETUP 0
+// Stream callback status: a later fill, from the alarm.
+#define STRM_STATUS_INTERRUPT 1
 typedef void (*NNSSndStrmCallback)(s32 status, s32 numChannels, void *buffer[], u32 len, u32 format, void *arg);
 
 typedef struct NNSSndStrm {
@@ -68,8 +72,8 @@ void NNS_SndStrmFreeChannel(NNSSndStrm *stream);
 extern "C" {
 #endif
 
-void func_020bd43c(NNSSndStrm *stream);
-void func_020bd490(NNSSndStrm *stream, s32 status);
+void StopStrmForSleep(NNSSndStrm *stream);
+void FillStrmBuffer(NNSSndStrm *stream, s32 status);
 
 #ifdef __cplusplus
 }
@@ -79,7 +83,7 @@ void func_020bd490(NNSSndStrm *stream, s32 status);
 extern "C" {
 #endif
 
-void func_020bd548(NNSSndStrm *stream);
+void StrmAlarmCallback(NNSSndStrm *stream);
 
 #ifdef __cplusplus
 }
@@ -89,7 +93,7 @@ void func_020bd548(NNSSndStrm *stream);
 extern "C" {
 #endif
 
-void func_020bd60c(NNSSndStrm *stream, s32 index, u32 value);
+void SetStrmChannelPan(NNSSndStrm *stream, s32 index, u32 value);
 
 #ifdef __cplusplus
 }
@@ -99,7 +103,8 @@ void func_020bd60c(NNSSndStrm *stream, s32 index, u32 value);
 extern "C" {
 #endif
 
-BOOL func_020bd750(NNSSndStrm *stream, u32 b, void *c, u32 d, s32 e, s32 f, NNSSndStrmCallback g, void *h);
+BOOL SetupStrm(NNSSndStrm *stream, u32 format, void *buffer, u32 bufferSize, s32 timer, s32 interval,
+               NNSSndStrmCallback callback, void *callbackArg);
 
 #ifdef __cplusplus
 }
@@ -109,7 +114,7 @@ BOOL func_020bd750(NNSSndStrm *stream, u32 b, void *c, u32 d, s32 e, s32 f, NNSS
 extern "C" {
 #endif
 
-BOOL func_020bd950(NNSSndStrm *stream, s32 count, u8 *channels);
+BOOL AllocStrmChannels(NNSSndStrm *stream, s32 count, u8 *channels);
 
 #ifdef __cplusplus
 }
@@ -119,7 +124,7 @@ BOOL func_020bd950(NNSSndStrm *stream, s32 count, u8 *channels);
 extern "C" {
 #endif
 
-void func_020bd9b4(NNSSndStrm *stream);
+void InitStrm(NNSSndStrm *stream);
 
 #ifdef __cplusplus
 }

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_020bdd28(u32 a, void *b);
+void ArcSetFileAddress(u32 fileId, void *address);
 
 #ifdef __cplusplus
 }

@@ -83,6 +83,6 @@ void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, void *data, u32 offset, SNDBan
 }
 #endif
 
-extern NNSFndList data_020f5058;
+extern NNSFndList sFreeSeqPlayerList;
 extern NNSFndList sPrioList;
 extern NNSSndSeqPlayer sSeqPlayer[16];

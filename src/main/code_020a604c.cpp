@@ -620,7 +620,7 @@ Unk020f4fb4 *func_020a6084(Unk020f4fb4 *stream) {
 void InitStreamHeap(Unk020f4fb4 *stream) {
     stream->mUnk_08 = func_020b20e8(0x20e0);
     stream->mUnk_04 = NNS_SndHeapCreate((void *) (((u32) stream->mUnk_08 + 31) & ~31), 0x20c0);
-    func_020c1204(10, stream->mUnk_04);
-    func_020c0fac((NNSSndStrmPlayer **) stream);
+    InitStrmPlayers(10, stream->mUnk_04);
+    InitStrmHandle((NNSSndStrmPlayer **) stream);
     stream->mUnk_0c = 0;
 }

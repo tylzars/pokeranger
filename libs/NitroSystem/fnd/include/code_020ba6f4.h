@@ -6,31 +6,41 @@
 extern "C" {
 #endif
 
-typedef struct Unk020ba6f4 {
-    /* 0x00 */ u32 *mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-    /* 0x10 */ s32 mUnk_10;
-} Unk020ba6f4;
+// BigNumber.mFlags: the struct was allocated.
+#define BIG_NUMBER_STRUCT_ALLOCATED 1
+// BigNumber.mFlags: the words are fixed, neither grown nor freed.
+#define BIG_NUMBER_WORDS_FIXED 2
+// BigNumber.mFlags: set once freed.
+#define BIG_NUMBER_FREED 0x8000
+typedef struct BigNumber {
+    /* 0x00 */ u32 *mWords;
+    /* 0x04 */ s32 mWordCount;
+    /* 0x08 */ s32 mWordCapacity;
+    /* 0x0c */ s32 mNegative;
+    /* 0x10 */ s32 mFlags;
+} BigNumber;
 
-typedef struct Unk020ba6f4C {
-    /* 0x00 */ s32 (*mUnk_00)(struct Unk020ba6f4C *, s32, s32);
-} Unk020ba6f4C;
+typedef struct BigNumberAbortCheck {
+    /* 0x00 */ s32 (*mCallback)(struct BigNumberAbortCheck *, s32, s32);
+} BigNumberAbortCheck;
 
-typedef struct Unk020ba6f4B {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ Unk020ba6f4 mUnk_04[13];
-    /* 0x108 */ u32 mUnk_108;
-    /* 0x10c */ Unk020ba6f4C *mUnk_10c;
-} Unk020ba6f4B;
+// BigNumberPool.mFlags: the pool was allocated.
+#define BIG_NUMBER_POOL_ALLOCATED 1
+// BigNumberPool.mFlags: stop the running exponentiation.
+#define BIG_NUMBER_POOL_ABORT 0x4000
+typedef struct BigNumberPool {
+    /* 0x00 */ s32 mUsedCount;
+    /* 0x04 */ BigNumber mNumbers[13];
+    /* 0x108 */ u32 mFlags;
+    /* 0x10c */ BigNumberAbortCheck *mAbortCheck;
+} BigNumberPool;
 
-void func_020ba6f4(u32 *a, u32 *b, s32 c, u32 *d, s32 e);
-s32 func_020ba818(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4B *d);
-s32 func_020ba918(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c);
-s32 func_020baa5c(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c);
-s32 func_020babc0(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c);
-s32 func_020bacdc(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c);
+void BigNumberMulWords(u32 *dest, u32 *left, s32 leftWords, u32 *right, s32 rightWords);
+s32 BigNumberMul(BigNumber *result, BigNumber *left, BigNumber *right, BigNumberPool *pool);
+s32 BigNumberSub(BigNumber *result, BigNumber *left, BigNumber *right);
+s32 BigNumberSubMagnitudes(BigNumber *result, BigNumber *left, BigNumber *right);
+s32 BigNumberAddMagnitudes(BigNumber *result, BigNumber *left, BigNumber *right);
+s32 BigNumberAdd(BigNumber *result, BigNumber *left, BigNumber *right);
 
 #ifdef __cplusplus
 }

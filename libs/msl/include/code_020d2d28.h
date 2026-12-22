@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_020d2d28(FILE *a, u32 *b);
+s32 FileFlushBuffer(FILE *file, u32 *written);
 
 #ifdef __cplusplus
 }

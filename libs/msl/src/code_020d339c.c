@@ -1,108 +1,109 @@
 #include "code_020d339c.h"
 
-void func_020d350c(void) {}
+void WriteHookNop(void) {}
 
-void func_020d3460(u8 *a, s32 b, u32 c) {
-    u32 v;
+// Fills memory with a byte, whole words at a time when long.
+void MemsetBody(u8 *dest, s32 value, u32 total) {
+    u32 fill;
     u32 j;
     u32 k;
-    u32 *w;
-    v = (u8) b;
-    if (c >= 32) {
-        k = -((s32) a) & 3;
+    u32 *wordOut;
+    fill = (u8) value;
+    if (total >= 32) {
+        k = -((s32) dest) & 3;
         if (k != 0) {
-            c -= k;
+            total -= k;
             do {
-                *(a++) = (u8) v;
+                *(dest++) = (u8) fill;
                 k--;
             } while (k != 0);
         }
-        if (v != 0) {
-            v |= v << 24 | v << 16 | v << 8;
+        if (fill != 0) {
+            fill |= fill << 24 | fill << 16 | fill << 8;
         }
-        w = (u32 *) a;
-        for (k = c >> 5; k != 0; k--) {
-            *(w++) = v;
-            *(w++) = v;
-            *(w++) = v;
-            *(w++) = v;
-            *(w++) = v;
-            *(w++) = v;
-            *(w++) = v;
-            *(w++) = v;
-        }
-
-        for (j = (c & 31) >> 2; j != 0; j--) {
-            *(w++) = v;
+        wordOut = (u32 *) dest;
+        for (k = total >> 5; k != 0; k--) {
+            *(wordOut++) = fill;
+            *(wordOut++) = fill;
+            *(wordOut++) = fill;
+            *(wordOut++) = fill;
+            *(wordOut++) = fill;
+            *(wordOut++) = fill;
+            *(wordOut++) = fill;
+            *(wordOut++) = fill;
         }
 
-        c &= 3;
-        a = (u8 *) w;
+        for (j = (total & 31) >> 2; j != 0; j--) {
+            *(wordOut++) = fill;
+        }
+
+        total &= 3;
+        dest = (u8 *) wordOut;
     }
-    if (c != 0) {
+    if (total != 0) {
         do {
-            *(a++) = (u8) v;
-            c--;
-        } while (c != 0);
+            *(dest++) = (u8) fill;
+            total--;
+        } while (total != 0);
     }
 }
 
-void *func_020d3440(void *a, const void *b, u32 c) {
-    u8 *d;
-    const u8 *s;
+void *func_020d3440(void *dest, const void *source, u32 total) {
+    u8 *out;
+    const u8 *input;
 
-    d = (u8 *) a;
-    s = (const u8 *) b;
-    while (c != 0) {
-        *d++ = *s++;
-        c--;
+    out = (u8 *) dest;
+    input = (const u8 *) source;
+    while (total != 0) {
+        *out++ = *input++;
+        total--;
     }
-    return a;
+    return dest;
 }
 
-void *func_020d342c(void *a, s32 b, u32 c) {
-    func_020d3460((u8 *) a, b, c);
-    return a;
+void *func_020d342c(void *dest, s32 value, u32 total) {
+    MemsetBody((u8 *) dest, value, total);
+    return dest;
 }
 
-u8 *func_020d3400(const u8 *a, s32 b, u32 c) {
-    u8 v;
+u8 *func_020d3400(const u8 *source, s32 value, u32 total) {
+    u8 target;
 
-    v = b;
-    while (c != 0) {
-        if (*a++ == v) {
-            return (u8 *) a - 1;
+    target = value;
+    while (total != 0) {
+        if (*source++ == target) {
+            return (u8 *) source - 1;
         }
-        c--;
+        total--;
     }
     return 0;
 }
 
-u8 *func_020d33d4(const u8 *a, s32 b, u32 c) {
-    u8 v;
+u8 *MemChrBackward(const u8 *source, s32 value, u32 total) {
+    u8 target;
 
-    v = b;
-    a += c;
-    while (c != 0) {
-        if (*--a == v) {
-            return (u8 *) a;
+    target = value;
+    source += total;
+    while (total != 0) {
+        if (*--source == target) {
+            return (u8 *) source;
         }
-        c--;
+        total--;
     }
     return 0;
 }
 
-s32 func_020d339c(u16 *a, const u8 *b, u32 c) {
-    if (b == 0) {
+s32 func_020d339c(u16 *dest, const u8 *source, u32 limit) {
+    if (source == 0) {
         return 0;
     }
-    if (c == 0) {
+    if (limit == 0) {
         return -1;
     }
-    if (a != 0) {
-        *a = *b;
+    if (dest != 0) {
+        *dest = *source;
     }
-    if (*b == 0) {
+    if (*source == 0) {
         return 0;
     }
     return 1;

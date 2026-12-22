@@ -2,6 +2,6 @@
 
 Unk020f5a6c *sCurrent;
 
-void func_020bdd28(u32 a, void *b) {
-    sCurrent->mUnk_80->mUnk_0c[a].mUnk_08 = b;
+void ArcSetFileAddress(u32 fileId, void *address) {
+    sCurrent->mUnk_80->mUnk_0c[fileId].mUnk_08 = address;
 }

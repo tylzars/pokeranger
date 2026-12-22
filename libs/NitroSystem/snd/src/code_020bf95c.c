@@ -9,7 +9,7 @@ void func_020bf98c(NNSSndStrmPlayer *player) {
 }
 
 BOOL func_020bf95c(NNSSndStrmPlayer *player, u32 a) {
-    player->mFile.mUnk_44 = (FileCommandData *) func_020bdd44(a);
-    MI_CpuCopy8(player->mFile.mUnk_44, player->mUnk_a4, 0x40);
+    player->mFile.mUnk_44 = (FileCommandData *) ArcGetFileAddress(a);
+    MI_CpuCopy8(player->mFile.mUnk_44, player->mHeader, 0x40);
     return 1;
 }

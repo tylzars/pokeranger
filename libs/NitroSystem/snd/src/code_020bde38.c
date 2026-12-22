@@ -3,11 +3,11 @@
 #include "code_020bdd10.h"
 #include "code_020bdd28.h"
 
-u32 func_020bde38(u32 a) {
-    Unk020f5a6cB *p = sCurrent->mUnk_80;
+u32 GetArcFileOffset(u32 fileId) {
+    Unk020f5a6cB *fat = sCurrent->mUnk_80;
 
-    if (a >= p->mUnk_08) {
+    if (fileId >= fat->mUnk_08) {
         return 0;
     }
-    return p->mUnk_0c[a].mUnk_00;
+    return fat->mUnk_0c[fileId].mUnk_00;
 }

@@ -9,41 +9,41 @@ extern "C" {
 
 typedef struct Unk020bbe90 {
     s32 mUnk_00;
-    Unk020ba6f4 mUnk_04[12];
+    BigNumber mUnk_04[12];
     u8 mUnk_f4[20];
     s32 mUnk_108;
     s32 mUnk_10c;
 } Unk020bbe90;
 
-s32 func_020badb8(Unk020ba6f4 *a, u32 b);
-s32 func_020baf18(Unk020ba6f4 *a, u32 b);
-s32 func_020bb040(Unk020ba6f4 *a, Unk020ba6f4 *b, s32 c);
-s32 func_020bb15c(Unk020ba6f4 *a, Unk020ba6f4 *b, s32 c);
-u32 func_020bb260(u32 *a, u32 *b, u32 *c, s32 d);
-u32 func_020bb374(u32 *a, u32 *b, u32 *c, s32 d);
-void func_020bb4c4(u32 *a, u32 *b, s32 c);
-u32 func_020bb618(u32 *a, u32 *b, s32 c, u32 d);
-u32 func_020bb7b8(u32 *a, u32 *b, s32 c, u32 d);
-s32 func_020bb998(Unk020ba6f4 *a, s32 b);
-s32 func_020bba08(Unk020ba6f4 *a, s32 b);
-s32 func_020bbaa4(Unk020ba6f4 *a, Unk020ba6f4 *b);
-s32 func_020bbaf8(Unk020ba6f4 *a, u8 *b);
-Unk020ba6f4 *func_020bbb74(u8 *a, s32 b, Unk020ba6f4 *c);
-s32 func_020bbc88(Unk020ba6f4 *a, u32 b);
-void func_020bbcf8(Unk020ba6f4 *a);
-Unk020ba6f4 *func_020bbd30(Unk020ba6f4 *a, Unk020ba6f4 *b);
-Unk020ba6f4 *func_020bbdc8(Unk020ba6f4 *a, s32 b);
-void func_020bbe48(Unk020bbe90 *a);
-void func_020bbe90(Unk020bbe90 *a);
-Unk020bbe90 *func_020bbeb8(void);
-Unk020ba6f4 *func_020bbeec(void);
-void func_020bbf38(Unk020ba6f4 *a);
-void func_020bbf4c(Unk020ba6f4 *a);
-void func_020bbf98(Unk020ba6f4 *a, s32 b);
-void func_020bc018(Unk020ba6f4 *a);
-void func_020bc070(Unk020ba6f4 *a);
-s32 func_020bc094(Unk020ba6f4 *a);
-s32 func_020bc0c8(u32 a);
+s32 BigNumberSubWord(BigNumber *number, u32 value);
+s32 BigNumberAddWord(BigNumber *number, u32 value);
+s32 BigNumberShiftRight(BigNumber *dest, BigNumber *source, s32 shift);
+s32 BigNumberShiftLeft(BigNumber *dest, BigNumber *source, s32 shift);
+u32 BigNumberSubWords(u32 *dest, u32 *left, u32 *right, s32 total);
+u32 BigNumberAddWords(u32 *dest, u32 *left, u32 *right, s32 total);
+void BigNumberSquareEachWord(u32 *dest, u32 *source, s32 total);
+u32 BigNumberSetWordProduct(u32 *dest, u32 *source, s32 total, u32 factor);
+u32 BigNumberAddWordProduct(u32 *accum, u32 *source, s32 total, u32 factor);
+s32 BigNumberTestBit(BigNumber *number, s32 bit);
+s32 BigNumberSetBit(BigNumber *number, s32 bit);
+s32 BigNumberCompareMagnitude(BigNumber *left, BigNumber *right);
+s32 BigNumberToBytes(BigNumber *number, u8 *output);
+BigNumber *BigNumberFromBytes(u8 *bytes, s32 length, BigNumber *number);
+s32 BigNumberSetWord(BigNumber *number, u32 value);
+void BigNumberWipe(BigNumber *number);
+BigNumber *BigNumberCopy(BigNumber *dest, BigNumber *source);
+BigNumber *BigNumberReserve(BigNumber *number, s32 wordTotal);
+void BigNumberPoolFree(Unk020bbe90 *pool);
+void BigNumberPoolInit(Unk020bbe90 *pool);
+Unk020bbe90 *BigNumberPoolCreate(void);
+BigNumber *BigNumberCreate(void);
+void BigNumberInit(BigNumber *number);
+void BigNumberTrim(BigNumber *number);
+void BigNumberZeroExtend(BigNumber *number, s32 wordTotal);
+void BigNumberFree(BigNumber *number);
+void BigNumberWipeAndFree(BigNumber *number);
+s32 BigNumberBitLength(BigNumber *number);
+s32 GetWordBitLength(u32 value);
 
 #ifdef __cplusplus
 }
