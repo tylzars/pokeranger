@@ -449,5 +449,4 @@ typedef struct Unk020f18ac {
     /* 7478 */ s32 mUnk_7478;
 } Unk020f18ac;
 
-extern MenuMgr *data_020f4724;
 extern UnkStruct_02097f74 *data_020f474c;

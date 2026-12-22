@@ -32,6 +32,8 @@
 
 #pragma thumb on
 
+static char data_020ef204[] = "demo/arrow.dat";
+
 static inline u32 func_020a92d8_inline(FSFile *f, s32 n) {
     return func_020b4554(f) * n;
 }
@@ -42,7 +44,7 @@ static inline s32 func_020a92d8_inline2(FSFile *f) {
 
 inline DemoArrow::DemoArrow(char *a) : EffectBase(a) {
     Vec3 v;
-    mUnk_2b8 = func_02066a98(this, data_020ef1f4);
+    mUnk_2b8 = func_02066a98(this, "standObjDesc");
     func_020070c8(this, mUnk_2b8);
     func_020b1468(&v, 0, 0, 0x800);
     func_0200702c(this, &v);
@@ -58,7 +60,7 @@ Unk020f4fbc *func_020a92d8(Unk020f4fbc *a) {
     s32 k;
     u8 *m;
     data_020f4fbc = a;
-    func_020b46d8(&f, data_020ef214);
+    func_020b46d8(&f, "trial/trial_csv.dat");
     a->mUnk_08 = func_020b20e8(func_020a92d8_inline(&f, 1));
     func_020b44a0(&f, a->mUnk_08, 0);
     DC_FlushRange(a->mUnk_08, func_020b4554(&f));
@@ -66,10 +68,10 @@ Unk020f4fbc *func_020a92d8(Unk020f4fbc *a) {
     m = (u8 *) a->mUnk_08;
     func_020b5124(&c);
     func_020b5148(&c, m, k);
-    a->mUnk_0c = (Unk020f4fbcB *) func_020b4fb0(&c, data_020ef234);
-    r = func_020b4fb0(&c, data_020ef23c);
-    a->mUnk_00 = *(s32 *) func_020b4fb0(&c, data_020ef228);
-    a->mUnk_04 = *(s32 *) func_020b4fb0(&c, data_020ef244);
+    a->mUnk_0c = (Unk020f4fbcB *) func_020b4fb0(&c, "table");
+    r = func_020b4fb0(&c, "group");
+    a->mUnk_00 = *(s32 *) func_020b4fb0(&c, "trial_max");
+    a->mUnk_04 = *(s32 *) func_020b4fb0(&c, "trial_group_max");
     a->mUnk_10 = (Unk020f4fbcE *) func_020b20e8(a->mUnk_00 << 3);
     for (i = 0; i < a->mUnk_00; i++) {
         Unk020a7828C *q;

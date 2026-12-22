@@ -85,13 +85,6 @@ void func_02061058(Unk02061324B *a);
 void func_0206118c(Unk02061324B *a);
 void func_02061278(Unk02061324B *a);
 
-extern s32 data_020e7b6c;
-extern s32 data_020e7b70;
-extern s32 data_020e7b74;
-extern s32 data_020e7b78;
-extern s32 data_020e7b7c;
-extern s32 data_020e7b80;
-
 struct Unk02061324 {
     /* 00 */ u8 pad_00[0x11];
     /* 11 */ u8 mUnk_11;
@@ -150,8 +143,6 @@ struct Unk020e7c0c {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
-
-extern Unk020e7c0c data_020e7c0c[];
 
 void func_020613cc(Map *a, Unk020b63a0 *b, u32 c, s32 d, s32 e, s32 f, s32 g);
 void func_0206159c(Unk0205f2c4C *a);
@@ -214,10 +205,6 @@ struct Unk0205f778D {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
 };
-
-extern char data_020e7c6c[];
-extern char data_020e7c7c[];
-extern char data_020e7ce0[];
 
 void func_0205f778(Unk0205f738 *a, s32 b, s32 c);
 void func_0205f9e0(Unk0205f778C *a);

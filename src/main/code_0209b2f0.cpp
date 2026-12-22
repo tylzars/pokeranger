@@ -52,6 +52,126 @@
 #include "main/code_020b44a0.h"
 #include "main/code_020588cc.h"
 
+static char data_020ef08c[] = "table";
+static char data_020ef094[] = "paramlist";
+
+struct Unk020eef24 {
+    /* 00 */ const char *mUnk_00;
+    /* 04 */ const char *mUnk_04;
+};
+
+Unk020f475c *data_020f475c;
+
+static char data_020ee45c[] = "mission/param_arena.dat";
+static char data_020ee474[] = "mission/param_quest.dat";
+static char data_020ee48c[] = "mission/script_arena.dat";
+static char data_020ee4a8[] = "mission/script_quest.dat";
+static char data_020ee5dc[] = "mission/param_m011m012.dat";
+static char data_020ee5a4[] = "mission/param_m008m009.dat";
+static char data_020ee588[] = "mission/param_m007m008.dat";
+static char data_020ee5f8[] = "mission/param_m012m013.dat";
+static char data_020ee534[] = "mission/param_m004m005.dat";
+static char data_020ee668[] = "mission/param_m018m020.dat";
+static char data_020ee56c[] = "mission/param_m006m007.dat";
+static char data_020ee614[] = "mission/param_m013m014.dat";
+static char data_020ee630[] = "mission/param_m014m016.dat";
+static char data_020ee4e0[] = "mission/param_m001m002.dat";
+static char data_020ee4c4[] = "mission/param_m000m001.dat";
+static char data_020ee64c[] = "mission/param_m016m018.dat";
+static char data_020ee5c0[] = "mission/param_m010m011.dat";
+static char data_020ee4fc[] = "mission/param_m002m003.dat";
+static char data_020ee518[] = "mission/param_m003m004.dat";
+static char data_020ee550[] = "mission/param_m005m006.dat";
+static char data_020ee764[] = "mission/script_m008m009.dat";
+static char data_020ee710[] = "mission/script_m005m006.dat";
+static char data_020ee79c[] = "mission/script_m011m012.dat";
+static char data_020ee6a0[] = "mission/script_m001m002.dat";
+static char data_020ee7b8[] = "mission/script_m012m013.dat";
+static char data_020ee6bc[] = "mission/script_m002m003.dat";
+static char data_020ee7d4[] = "mission/script_m013m014.dat";
+static char data_020ee7f0[] = "mission/script_m014m016.dat";
+static char data_020ee80c[] = "mission/script_m016m018.dat";
+static char data_020ee780[] = "mission/script_m010m011.dat";
+static char data_020ee6d8[] = "mission/script_m003m004.dat";
+static char data_020ee748[] = "mission/script_m007m008.dat";
+static char data_020ee684[] = "mission/script_m000m001.dat";
+static char data_020ee828[] = "mission/script_m018m020.dat";
+static char data_020ee72c[] = "mission/script_m006m007.dat";
+static char data_020ee6f4[] = "mission/script_m004m005.dat";
+static char data_020ee884[] = "mission/param_mission002.dat";
+static char data_020eea44[] = "mission/param_mission016.dat";
+static char data_020ee8a4[] = "mission/param_mission003.dat";
+static char data_020ee8c4[] = "mission/param_mission004.dat";
+static char data_020ee8e4[] = "mission/param_mission005.dat";
+static char data_020ee904[] = "mission/param_mission006.dat";
+static char data_020ee924[] = "mission/param_mission007.dat";
+static char data_020ee944[] = "mission/param_mission008.dat";
+static char data_020ee964[] = "mission/param_mission009.dat";
+static char data_020ee984[] = "mission/param_mission010.dat";
+static char data_020ee9a4[] = "mission/param_mission011.dat";
+static char data_020ee9c4[] = "mission/param_mission012.dat";
+static char data_020ee9e4[] = "mission/param_mission013.dat";
+static char data_020eea04[] = "mission/param_mission014.dat";
+static char data_020eea24[] = "mission/param_mission015.dat";
+static char data_020eea64[] = "mission/param_mission017.dat";
+static char data_020eea84[] = "mission/param_mission018.dat";
+static char data_020eeaa4[] = "mission/param_mission019.dat";
+static char data_020eeac4[] = "mission/param_mission020.dat";
+static char data_020eeae4[] = "mission/param_mission021.dat";
+static char data_020eeb04[] = "mission/param_mission022.dat";
+static char data_020eeb24[] = "mission/param_mission023.dat";
+static char data_020eeb44[] = "mission/param_mission024.dat";
+static char data_020eeb64[] = "mission/param_rangertest.dat";
+static char data_020eeb84[] = "mission/param_rangerbase.dat";
+static char data_020ee844[] = "mission/param_mission100.dat";
+static char data_020ee864[] = "mission/param_mission001.dat";
+static char data_020eebc4[] = "mission/script_mission001.dat";
+static char data_020eebe4[] = "mission/script_mission002.dat";
+static char data_020eec44[] = "mission/script_mission005.dat";
+static char data_020eec64[] = "mission/script_mission006.dat";
+static char data_020eeca4[] = "mission/script_mission008.dat";
+static char data_020eecc4[] = "mission/script_mission009.dat";
+static char data_020eed44[] = "mission/script_mission013.dat";
+static char data_020eed64[] = "mission/script_mission014.dat";
+static char data_020eeda4[] = "mission/script_mission016.dat";
+static char data_020eedc4[] = "mission/script_mission017.dat";
+static char data_020eee24[] = "mission/script_mission020.dat";
+static char data_020eee44[] = "mission/script_mission021.dat";
+static char data_020eee84[] = "mission/script_mission023.dat";
+static char data_020eeea4[] = "mission/script_mission024.dat";
+static char data_020eeba4[] = "mission/script_mission100.dat";
+static char data_020eec04[] = "mission/script_mission003.dat";
+static char data_020eec84[] = "mission/script_mission007.dat";
+static char data_020eece4[] = "mission/script_mission010.dat";
+static char data_020eed84[] = "mission/script_mission015.dat";
+static char data_020eede4[] = "mission/script_mission018.dat";
+static char data_020eee64[] = "mission/script_mission022.dat";
+static char data_020eeec4[] = "mission/script_rangertest.dat";
+static char data_020eec24[] = "mission/script_mission004.dat";
+static char data_020eed04[] = "mission/script_mission011.dat";
+static char data_020eee04[] = "mission/script_mission019.dat";
+static char data_020eeee4[] = "mission/script_rangerbase.dat";
+static char data_020eed24[] = "mission/script_mission012.dat";
+static s32 data_020eef04[8] = {0x0, 0xc91, 0x1922, 0x25b3, 0x3244, -0x25b3, -0x1922, -0xc91};
+
+static Unk020eef24 data_020eef24[45] = {
+    {data_020eeba4, data_020ee844}, {data_020eebc4, data_020ee864}, {data_020eebe4, data_020ee884},
+    {data_020eec04, data_020ee8a4}, {data_020eec24, data_020ee8c4}, {data_020eec44, data_020ee8e4},
+    {data_020eec64, data_020ee904}, {data_020eec84, data_020ee924}, {data_020eeca4, data_020ee944},
+    {data_020eecc4, data_020ee964}, {data_020eece4, data_020ee984}, {data_020eed04, data_020ee9a4},
+    {data_020eed24, data_020ee9c4}, {data_020eed44, data_020ee9e4}, {data_020eed64, data_020eea04},
+    {data_020eed84, data_020eea24}, {data_020eeda4, data_020eea44}, {data_020eedc4, data_020eea64},
+    {data_020eede4, data_020eea84}, {data_020eee04, data_020eeaa4}, {data_020eee24, data_020eeac4},
+    {data_020eee44, data_020eeae4}, {data_020eee64, data_020eeb04}, {data_020eee84, data_020eeb24},
+    {data_020eeea4, data_020eeb44}, {data_020eeec4, data_020eeb64}, {data_020ee48c, data_020ee45c},
+    {data_020eeee4, data_020eeb84}, {data_020ee684, data_020ee4c4}, {data_020ee6a0, data_020ee4e0},
+    {data_020ee6bc, data_020ee4fc}, {data_020ee6d8, data_020ee518}, {data_020ee6f4, data_020ee534},
+    {data_020ee710, data_020ee550}, {data_020ee72c, data_020ee56c}, {data_020ee748, data_020ee588},
+    {data_020ee764, data_020ee5a4}, {data_020ee780, data_020ee5c0}, {data_020ee79c, data_020ee5dc},
+    {data_020ee7b8, data_020ee5f8}, {data_020ee7d4, data_020ee614}, {data_020ee7f0, data_020ee630},
+    {data_020ee80c, data_020ee64c}, {data_020ee828, data_020ee668}, {data_020ee4a8, data_020ee474},
+};
+
 s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b) {
     switch (a->mUnk_34[a->mUnk_28--]) {
         case 0: {
@@ -738,11 +858,6 @@ void func_0209b748(Unk0209b244B *a, s32 b) {
     func_0209b244(a->mUnk_08, a, b);
 }
 
-extern const char *data_020eef24[];
-extern const char *data_020eef28[];
-extern char data_020ef08c[];
-extern char data_020ef094[];
-
 static inline s32 func_0209b45c_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
@@ -789,8 +904,8 @@ Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
                 if (c >= 50 && c < 100) {
                     v = c - 22;
                 }
-                r4 = data_020eef24[v * 2];
-                r6 = data_020eef28[v * 2];
+                r4 = data_020eef24[v].mUnk_00;
+                r6 = data_020eef24[v].mUnk_04;
             } else {
                 r4 = OFFSET_PTR(const char, data_020f18b4, 0x1a4);
                 r6 = OFFSET_PTR(const char, data_020f18b4, 0x1e4);

@@ -33,8 +33,6 @@ struct Unk02003260A;
 #include "main/code_02098a3c.h"
 #include "code_020d339c.h"
 
-extern s32 data_020eef04[];
-
 // Declared here until the code that defines them is added.
 
 s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b);

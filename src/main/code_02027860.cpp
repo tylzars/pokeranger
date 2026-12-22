@@ -33,6 +33,17 @@
 
 #pragma thumb on
 
+static const s32 data_020dd754[4] = {-0xc00, 0xc00, -0x1000, 0x1000};
+static const u16 data_020dd764[16] = {0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff,
+                                      0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff};
+static char *data_020e62dc[18] = {
+    "normalObjDesc", "kakutouObjDesc", "dokuObjDesc",   "jimenObjDesc",  "hikouObjDesc", "musiObjDesc",
+    "iwaObjDesc",    "ghostObjDesc",   "haganeObjDesc", "honooObjDesc",  "mizuObjDesc",  "denkiObjDesc",
+    "kusaObjDesc",   "kooriObjDesc",   "espObjDesc",    "dragonObjDesc", "akuObjDesc",   0,
+};
+char data_020e6404[] = "standObjDesc";
+char data_020e6414[] = "anchor/anchor_%s.dat";
+
 static inline void func_02027860_inline(Anchor *m) {
     char s[32];
     Unk02027124B *p;
@@ -69,7 +80,7 @@ inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
     func_0200702c(this, &v0);
 }
 
-inline LineFlash::LineFlash() : EffectBase(data_020e63f8) {
+inline LineFlash::LineFlash() : EffectBase("flash.dat") {
     Vec3 v1;
     func_02006fb8((Unk02006fb8 *) this)->mUnk_00 |= 0x20;
     func_020669d8(this, 0x15);
@@ -121,7 +132,7 @@ CaptureLine::CaptureLine()
     func_020b49e0(&mUnk_0004, &v2);
     func_020b1468(&v3, 0, 0, 0);
     func_02027860_inline2(&mUnk_0004.mUnk_10, &v3);
-    func_020b46d8(&f, data_020e6324);
+    func_020b46d8(&f, "line.dat");
     mUnk_48 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
     func_020b44a0(&f, mUnk_48, 0);
     DC_FlushRange(mUnk_48, func_020b4554(&f));

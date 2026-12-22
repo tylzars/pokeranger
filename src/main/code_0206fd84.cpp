@@ -132,6 +132,264 @@
 #include "main/code_020b2bd4.h"
 #include "fixed_vector_math.h"
 
+static char data_020e9094[] = "menubg/menu_capture3_nPalt.dat";
+static char data_020e8d70[] = "menu/icon_profile.dat";
+static char data_020e8e18[] = "mainmenu/icon_rnet8.dat";
+static char data_020eb218[] = "menu/icon_zukanwaza.dat";
+static char data_020eb2d8[] = "menubg/menu_back.dat";
+static char data_020eb2f0[] = "menu_backDesc";
+static char data_020eb550[] = "menubg/menu_toumei.dat";
+static char data_020eb568[] = "menu_toumeiDesc";
+static char data_020eb474[] = "menubg/menu_rangertest.dat";
+static char data_020eb490[] = "menu_rangertestDesc";
+static char data_020eb4a4[] = "menubg/menu_rangertest_b.dat";
+static char data_020eb4c4[] = "menu_rangertest_bDesc";
+static char data_020eb404[] = "menubg/menu_capturecompe.dat";
+static char data_020eb424[] = "menu_capturecompeDesc";
+static char data_020eb43c[] = "menubg/menu_capturecompe_b.dat";
+static char data_020eb3c4[] = "menubg/menu_create.dat";
+static char data_020eb3dc[] = "menu_createDesc";
+static char data_020eb398[] = "menubg/menu_create2.dat";
+static char data_020eb3b0[] = "menu_create2Desc";
+static char data_020eb2a0[] = "menubg/menu_mes3x.dat";
+static char data_020eb2b8[] = "menu_mes3xDesc";
+static char data_020eb300[] = "poke_menuDesc";
+static char data_020ead2c[] = "menu/pokemon_filename.dat";
+static char data_020ead60[] = "pokemon_filename";
+
+static char data_020ead1c[] = "standObjDesc";
+static char data_020eb158[] = "menubg/poke_menu.dat";
+static char data_020eb170[] = "menubg/menu_yaku.dat";
+
+static const Unk0207e270B data_020de488 = {{0x32, 0x32, 0x32, 0x32}};
+static u8 data_020e84d8[1] = {6};
+static u8 data_020e84dc[1] = {0x22};
+static u8 data_020e84e0[1] = {0x16};
+static u8 data_020e84e4[1] = {0x18};
+static u8 data_020e84e8[1] = {0x12};
+static u8 data_020e84ec[1] = {0x20};
+static u8 data_020e84f0[1] = {0xd};
+static u16 data_020e84f4[1] = {0x10ee};
+static u8 data_020e84f8[2] = {0xd, 6};
+static u8 data_020e84fc[2] = {0x1b, 6};
+static u8 data_020e8500[2] = {0x23, 0x24};
+static u16 data_020e8504[1] = {0x1880};
+static u8 data_020e8508[2] = {0x21, 6};
+static u16 data_020e850c[1] = {0xae10};
+static u8 data_020e8510[2] = {0x1c, 0x20};
+static u16 data_020e8514[1] = {0xaeee};
+static u8 data_020e8518[2] = {0xe, 0xf};
+static u16 data_020e851c[1] = {0x9c80};
+static u8 data_020e8520[2] = {0x1a, 6};
+static u8 data_020e8524[3] = {0x16, 0x13, 0x18};
+static u8 data_020e8528[3] = {0x1c, 0x1d, 0x20};
+static u8 data_020e852c[3] = {0x16, 0x17, 0x18};
+static Unk020ea5ccB data_020e8530[1] = {{0xb0, 0x85}};
+static u16 data_020e8534[2] = {0x5c38, 0x5cc8};
+static u16 data_020e8538[2] = {0x5438, 0x54c8};
+static u32 data_020e853c[1] = {0xd40030};
+static u8 data_020e8540[4] = {0x1c, 0x1d, 0x1e, 0x20};
+static u16 data_020e8544[2] = {0x1c80, 0x9c80};
+static u16 data_020e8548[2] = {0x20, 0};
+static u16 data_020e854c[2] = {0x6e5a, 0x6ea4};
+static u16 data_020e8550[3] = {0x3c38, 0x3cc8, 0x9c80};
+static u16 data_020e8558[3] = {0xae10, 0xaeee, 0x10ee};
+static u8 data_020e8560[6] = {4, 1, 0x14, 8, 2, 6};
+static u8 data_020e8568[7] = {4, 1, 0x14, 8, 2, 5, 6};
+static u8 data_020e8570[7] = {4, 1, 9, 0x14, 8, 2, 6};
+static u8 data_020e8578[7] = {4, 1, 7, 0x14, 8, 2, 6};
+static u8 data_020e8588[8] = {4, 1, 7, 9, 0x14, 8, 2, 6};
+static u8 data_020e85a0[8] = {4, 1, 7, 0x14, 8, 2, 5, 6};
+static u8 data_020e85a8[8] = {4, 1, 9, 0x14, 8, 2, 5, 6};
+static u8 data_020e85c0[8] = {0x1b, 0x1c, 3, 0x1d, 0x16, 0x1e, 0x10, 0x1f};
+static u16 data_020e85c8[4] = {0x1c80, 0x5c38, 0x5cc8, 0x9c80};
+static u8 data_020e85dc[9] = {4, 1, 7, 9, 0x14, 8, 2, 5, 6};
+static u8 data_020e8600[10] = {0, 0, 1, 2, 3, 4, 5, 6, 9, 0x10};
+static u16 data_020e8660[6] = {0x7c42, 0x3c42, 0x1c80, 0x3cbe, 0x7cbe, 0x9c80};
+static Unk020ea5ccB data_020e878c[3] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}};
+static Unk020ea5ccB data_020e87bc[3] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}};
+static u16 data_020e883c[7] = {0x8449, 0x4f3a, 0x235f, 0x23a1, 0x4fc6, 0x84b7, 0x9c80};
+static u16 data_020e88ec[8] = {0x894e, 0x5c38, 0x2f4e, 0x1c80, 0x2fb2, 0x5cc8, 0x89b2, 0x9c80};
+static u32 data_020e895c[4] = {0xd4002f, 0xd40035, 0xd40042, 0xd40043};
+static u32 data_020e896c[4] = {0xd4002f, 0xd40062, 0xd40063, 0xd40064};
+static u32 data_020e897c[4] = {0xd4002f, 0xd40065, 0xd40066, 0xd40067};
+static u32 data_020e898c[4] = {0xd4002f, 0xd40030, 0xd40033, 0xd40038};
+static Unk020ea5ccB data_020e899c[4] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}};
+static u32 data_020e89ac[3] = {0xd4002f, 0xd4005f, 0xd40060};
+static u16 data_020e8a50[9] = {0x8d52, 0x673a, 0x3c42, 0x2067, 0x2099, 0x3cbe, 0x67c6, 0x8dae, 0x9c80};
+static u32 data_020e8bcc[5] = {0xd40068, 0xd40030, 0xd40031, 0xd40036, 0xd40032};
+static u32 data_020e8bf4[5] = {0xd4002f, 0xd40030, 0xd40033, 0xd40035, 0xd40038};
+static Unk020ea5ccB data_020e8c1c[5] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
+static Unk020ea5ccB data_020e8c30[5] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}};
+static u32 data_020e8e30[6] = {0xd4002f, 0xd40031, 0xd4005f, 0xd40037, 0xd40062, 0xd40065};
+static Unk020ea5ccB data_020e8e60[6] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}, {0x60, 0x6a}};
+static u8 data_020e9074[32] = {0,    4,    0xf, 6,    6,   6,    0,   0xd, 0x13, 7,   1, 2, 3, 9, 0xc, 0x12,
+                               0x11, 0x11, 5,   0x10, 0xa, 0x14, 0xb, 0xb, 0xe,  0xd, 8, 0, 0, 0, 0,   0};
+static u32 data_020e9338[9] = {0xd40039, 0xd4003a, 0xd4003b, 0xd4003c, 0xd4003d,
+                               0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
+static u32 data_020e935c[9] = {0xd4002f, 0xd40043, 0xd40049, 0xd40047, 0xd4004a,
+                               0xd40048, 0xd40054, 0xd4004b, 0xd40051};
+static Unk020ea5ccB data_020e9380[9] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f},
+                                        {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}};
+static Unk020e93a4 data_020e93a4[20] = {{0, -1}, {1, 8},  {0, 2}, {1, 4},  {0, 4},  {1, 2},  {1, 6},
+                                        {0, 8},  {0, -1}, {0, 0}, {0, 6},  {1, 10}, {0, 10}, {0, 12},
+                                        {0, 14}, {0, -1}, {1, 0}, {0, -1}, {0, -1}, {0, 0}};
+static u32 data_020e93cc[10] = {0xd4002f, 0xd40042, 0xd4004d, 0xd4004f, 0xd4004e,
+                                0xd40050, 0xd40045, 0xd40046, 0xd40052, 0xd40055};
+static Unk020ea5ccB data_020e93f4[10] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f},
+                                         {0x60, 0x6a}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
+static u32 data_020e941c[11] = {0xd4002f, 0xd40033, 0xd40039, 0xd4003a, 0xd4003b, 0xd4003c,
+                                0xd4003d, 0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
+static u32 data_020e9448[11] = {0xd4002f, 0xd40038, 0xd40001, 0xd40001, 0xd40001, 0xd40001,
+                                0xd40001, 0xd40001, 0xd40001, 0xd40001, 0xd40001};
+static Unk020ea5ccB data_020e9474[11] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
+                                         {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
+                                         {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
+static Unk020ea5ccB data_020e94a0[11] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
+                                         {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
+                                         {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
+static u32 data_020e94d0[17] = {0xd40044, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049,
+                                0xd4004a, 0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f,
+                                0xd40050, 0xd40051, 0xd40052, 0xd40053, 0xd40054};
+static u32 data_020e9560[19] = {0xd40056, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049, 0xd4004a,
+                                0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f, 0xd40050, 0xd40051,
+                                0xd40052, 0xd40053, 0xd40054, 0xd40055, 0xd40055};
+static Unk020e95ac data_020e95ac[21] = {
+    {0x28, 0x7b}, {0x2c, 0x67}, {0x15, 0x5c}, {0x3d, 0x7f}, {0x5e, 0x5c}, {0x8c, 0x5c}, {0xac, 0x64},
+    {0xc5, 0x5c}, {0xc5, 0x6c}, {0xac, 0x7d}, {0xac, 0xb1}, {0x73, 0xa0}, {0x87, 0x9c}, {0x87, 0x90},
+    {0x64, 0x84}, {0x64, 0x6c}, {0x64, 0x4c}, {0x68, 0x3c}, {0x6d, 0x27}, {0x62, 0x17}, {0x78, 0x17},
+};
+static const char *data_020e8580[2] = {"menubg/menu_capcolPalt.dat", "menubg/menu_capcol_bPalt.dat"};
+static UnkStruct_020e89dc data_020e89dc[1] = {{0, "font10x11.dat", (s32) "ptbl10x11.dat", 0xa, 0xe, {0, 0}}};
+static const char *data_020e9514[19] = {
+    data_020e9094,
+    "menubg/menu_capture3_fPalt.dat",
+    "menubg/menu_capture3_pPalt.dat",
+    "menubg/menu_capture3_gPalt.dat",
+    "menubg/menu_capture3_fyPalt.dat",
+    "menubg/menu_capture3_inPalt.dat",
+    "menubg/menu_capture3_rPalt.dat",
+    "menubg/menu_capture3_ghPalt.dat",
+    data_020e9094,
+    "menubg/menu_capture3_frPalt.dat",
+    "menubg/menu_capture3_wPalt.dat",
+    "menubg/menu_capture3_elPalt.dat",
+    "menubg/menu_capture3_grPalt.dat",
+    "menubg/menu_capture3_iPalt.dat",
+    "menubg/menu_capture3_espPalt.dat",
+    data_020e9094,
+    "menubg/menu_capture3_evPalt.dat",
+    data_020e9094,
+    data_020e9094,
+};
+static UnkStruct_020e9c34 data_020e9c34[10] = {
+    {0xd40007, 9, 2, 1, 6, 0}, {0xd4000b, 9, 2, 1, 6, 0}, {0xd4000e, 9, 2, 1, 6, 0}, {0xd40008, 4, 2, 1, 4, 0},
+    {0xd40009, 4, 2, 1, 4, 0}, {0xd4000a, 4, 2, 1, 4, 0}, {0xd4000c, 7, 2, 1, 4, 0}, {0xd4000d, 7, 2, 1, 4, 0},
+    {0xd4000f, 7, 2, 1, 4, 0}, {0xd40010, 7, 2, 1, 4, 0},
+};
+static Unk020ea2ec data_020ea2ec[18] = {
+    {2, 0},  {3, 1},   {4, 2},   {5, 3},   {6, 4},   {7, 5},   {10, 6},  {9, 7},   {13, 8},
+    {14, 9}, {28, 10}, {28, 11}, {17, 12}, {48, 13}, {18, 14}, {24, 15}, {23, 16}, {30, 17},
+};
+static Unk020ea5c4 data_020ea5c4[17] = {
+    {0, 1, {0, 0, 0}, data_020e8530, data_020e853c},   {1, 5, {0, 0, 0}, data_020e8c1c, data_020e8bcc},
+    {2, 5, {0, 0, 0}, data_020e8c30, data_020e8bf4},   {3, 11, {0, 0, 0}, data_020e9474, data_020e941c},
+    {4, 4, {0, 0, 0}, data_020e899c, data_020e895c},   {5, 10, {0, 0, 0}, data_020e93f4, data_020e93cc},
+    {6, 9, {0, 0, 0}, data_020e9380, data_020e935c},   {7, 11, {0, 0, 0}, data_020e9474, data_020e9448},
+    {8, 6, {0, 0, 0}, data_020e8e60, data_020e8e30},   {9, 4, {0, 0, 0}, data_020e899c, data_020e896c},
+    {10, 4, {0, 0, 0}, data_020e899c, data_020e897c},  {11, 3, {0, 0, 0}, data_020e878c, data_020e8bcc},
+    {12, 4, {0, 0, 0}, data_020e8c30, data_020e898c},  {13, 11, {0, 0, 0}, data_020e9474, data_020e941c},
+    {14, 11, {0, 0, 0}, data_020e94a0, data_020e9448}, {15, 3, {0, 0, 0}, data_020e87bc, data_020e8e30},
+    {16, 3, {0, 0, 0}, data_020e87bc, data_020e89ac},
+};
+static Unk020ea6d4 data_020ea6d4[19] = {
+    {0x12f0001, 0x12f0016, 0x3b9ac9ff, 0},       {0x12f0002, 0x12f0017, 0x1869f, 0x1100000b},
+    {0x12f0003, 0x12f0017, 0x1869f, 0x1100000e}, {0x12f0004, 0x12f0017, 0x1869f, 0x11000000},
+    {0x12f0006, 0x12f0018, 0x1869f, 0x11000002}, {0x12f0007, 0x12f0017, 0x1869f, 0x11000004},
+    {0x12f0008, 0x12f0019, 0x98967f, 0},         {0x12f0009, 0x12f0017, 0x3b9ac9ff, 0x11000006},
+    {0x12f000a, 0x12f0017, 0x1869f, 0x1100000a}, {0x12f000b, 0x12f0017, 0x1869f, 0},
+    {0x12f000c, 0x12f0017, 0x1869f, 0x11000007}, {0x12f000d, 0x12f0017, 0x1869f, 0x11000013},
+    {0x12f000f, 0x12f001b, 0x98967f, 0},         {0x12f0010, 0x12f001a, 0x98967f, 0x11200016},
+    {0x12f0011, 0x12f0018, 0x270f, 0x11200017},  {0x12f0012, 0x12f001a, 0x98967f, 0x11200018},
+    {0x12f0013, 0x12f0018, 0x270f, 0x11200019},  {0x12f0014, 0x12f001a, 0x98967f, 0x11200014},
+    {0x12f0015, 0x12f0018, 0x270f, 0x11200015},
+};
+static Unk0208eb20B data_020ea804[33] = {
+    {0, 0, 0, 1},
+    {(u8 *) data_020e8660, data_020e8560, 6, 1},
+    {(u8 *) data_020e883c, data_020e8578, 7, 1},
+    {(u8 *) data_020e883c, data_020e8568, 7, 1},
+    {(u8 *) data_020e88ec, data_020e85a0, 8, 1},
+    {(u8 *) data_020e883c, data_020e8570, 7, 1},
+    {(u8 *) data_020e88ec, data_020e8588, 8, 1},
+    {(u8 *) data_020e88ec, data_020e85a8, 8, 1},
+    {(u8 *) data_020e8a50, data_020e85dc, 9, 1},
+    {(u8 *) data_020e851c, data_020e84d8, 1, 1},
+    {(u8 *) data_020e8544, data_020e8508, 2, 1},
+    {0, 0, 0, 1},
+    {(u8 *) data_020e84f4, data_020e84e4, 1, 1},
+    {(u8 *) data_020e8504, data_020e84f0, 1, 1},
+    {0, 0, 0, 1},
+    {(u8 *) data_020e8534, data_020e8518, 2, 1},
+    {(u8 *) data_020e8558, data_020e8524, 3, 2},
+    {(u8 *) data_020e8558, data_020e852c, 3, 2},
+    {(u8 *) data_020e8504, data_020e84dc, 1, 2},
+    {(u8 *) data_020e8514, data_020e84e8, 1, 2},
+    {(u8 *) data_020e850c, data_020e84e0, 1, 2},
+    {(u8 *) data_020e8544, data_020e84f8, 2, 1},
+    {0, 0, 0, 1},
+    {0, 0, 0, 1},
+    {(u8 *) data_020e8544, data_020e8520, 2, 1},
+    {(u8 *) data_020e8544, data_020e84fc, 2, 1},
+    {(u8 *) data_020e854c, data_020e8518, 2, 0},
+    {(u8 *) data_020e854c, data_020e8500, 2, 0},
+    {(u8 *) data_020e8538, data_020e8518, 2, 0},
+    {(u8 *) data_020e851c, data_020e84ec, 1, 1},
+    {(u8 *) data_020e8544, data_020e8510, 2, 1},
+    {(u8 *) data_020e8550, data_020e8528, 3, 1},
+    {(u8 *) data_020e85c8, data_020e8540, 4, 1},
+};
+static UnkStruct_020ea990 data_020ea990[37] = {
+    {data_020e8d70, 0, 0, 0, 0, 0, 0, 0, 0},
+    {"menu/icon_memo.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {data_020e8d70, -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_poke2.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_config.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_save.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_return.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_mission.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_jiten.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_prize.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {data_020e8d70, -20, -20, 20, 20, 0, 1, 0, 0},
+    {data_020e8d70, -20, -20, 20, 20, 0, 1, 0, 0},
+    {data_020e8d70, -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_bye.dat", -20, -20, 20, 20, 2, 1, 0, 0},
+    {"menu/icon_yes.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_no.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/cursor_bigarrow.dat", -16, -24, 16, 24, 0, 0, 0, 0},
+    {"menu/cursor_bigarrowr.dat", -16, -24, 16, 24, 0, 0, 0, 0},
+    {"menu/icon_escape.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_pen.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_poke.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_modoru.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_escape2.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_pen2.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_modoru2.dat", -16, -16, 16, 16, 1, 0, 0, 0},
+    {"menu/icon_rangermark.dat", -20, -20, 20, 20, 0, 0, 0, 0},
+    {"menu/icon_rangertest.dat", -20, -20, 20, 20, 0, 0, 0, 0},
+    {"menu/icon_capturecompe.dat", -20, -20, 20, 20, 0, 0, 0, 0},
+    {"menu/icon_ringtown.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_folcity.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_samaland.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_wintown.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_yameru.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_retire.dat", -20, -20, 20, 20, 0, 1, 0, 0},
+    {"menu/icon_tukau.dat", -40, -20, 40, 20, 2, 1, 0, 0},
+    {data_020e8e18, -24, -20, 24, 20, 2, 1, 0, 0},
+    {data_020e8e18, -24, -20, 24, 20, 2, 1, 0, 0},
+};
+MenuMgr *data_020f4724;
+
 struct Unk0208b920A {
     s32 mUnk_00;
     s16 mUnk_04;
@@ -199,7 +457,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, s32 b, s32 c, u8 d, u8 e) {
     s32 i;
     func_020b5124(&g);
     func_020cbe2c(&f);
-    func_020b45b8(&f, *OFFSET_PTR(const char *, &data_020ea990, a * 24));
+    func_020b45b8(&f, data_020ea990[a].mUnk_00);
     func_020b44a0(&f, &mUnk_0004, 0);
     DC_FlushRange(&mUnk_0004, func_020b4554(&f));
     func_020b5148(&g, &mUnk_0004, func_020b4554(&f));
@@ -224,7 +482,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, s32 b, s32 c, u8 d, u8 e) {
     }
     {
         Unk0208f8c8E v;
-        mUnk_0cc0 = data_020ea9a5[a * 24];
+        mUnk_0cc0 = data_020ea990[a].mUnk_15;
         if (mUnk_0c90 == 0) {
             mUnk_0c90 = new Obj(mUnk_0c24);
         }
@@ -243,11 +501,11 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, s32 b, s32 c, u8 d, u8 e) {
             if (mUnk_0c94 == 0) {
                 mUnk_0c94 = new TouchShadowObj(mUnk_0c24);
             }
-            func_0202a148(mUnk_0c94, data_020ea9a4[a * 24]);
+            func_0202a148(mUnk_0c94, data_020ea990[a].mUnk_14);
             func_02029640(mUnk_0c94);
             func_02029eb4(mUnk_0c94);
             func_02029ee4(mUnk_0c94, k);
-            if (data_020ea9a4[a * 24] == 0) {
+            if (data_020ea990[a].mUnk_14 == 0) {
                 mUnk_0c94->mUnk_2d = b - mUnk_0c94->mUnk_24->mUnk_04->mUnk_00->mUnk_00_5;
             }
         }
@@ -292,7 +550,8 @@ void func_0208f830(Unk0208f830 *a, s32 b) {
 
 void func_0208f7e8(Unk0208f7e8 *a, u8 b) {
     a->mUnk_0c24.mUnk_78 = b;
-    func_0208fdb4(&a->mUnk_0c24, 1, data_020ea994[b][0], data_020ea998[b][0], data_020ea99c[b][0], data_020ea9a0[b][0]);
+    func_0208fdb4(&a->mUnk_0c24, 1, data_020ea990[b].mUnk_04, data_020ea990[b].mUnk_08, data_020ea990[b].mUnk_0c,
+                  data_020ea990[b].mUnk_10);
 }
 
 void func_0208f7d4(UnkStruct_0208802cD *p, u16 q, u16 r) {
@@ -1658,7 +1917,7 @@ void ScrollBarCtrl::func_v0() {
     func_020b5124(&c);
     func_020cbe2c(&d);
     if (mUnk_1c == 0) {
-        func_020b45b8(&d, data_020eb798);
+        func_020b45b8(&d, "menu/icon_record3.dat");
         mUnk_1c = func_020b20e8(func_0208d814_inline(&d, 1));
         func_020b44a0(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, func_020b4554(&d));
@@ -2102,7 +2361,7 @@ s32 func_0208cc4c(void *p, s32 q) {
     s32 i;
     for (i = 0; i < 18; i++) {
         if (q == data_020ea2ec[i].mUnk_00) {
-            return data_020ea2f0[i].mUnk_00;
+            return data_020ea2ec[i].mUnk_04;
         }
     }
     return -1;
@@ -3611,9 +3870,9 @@ void func_02089abc(MenuPlayerSub *a) {
 
 void func_02089a2c(MenuPlayerSub *a, s32 b, s32 c, u16 d) {
     if (((MenuMiniMapBase *) a)->func_v6() == 3 || ((MenuMiniMapBase *) a)->func_v6() == 4) {
-        func_0208e818(&a->mUnk_36bc, (s32) data_020eab90.mUnk_58);
+        func_0208e818(&a->mUnk_36bc, (s32) data_020ea990[25].mUnk_00);
     } else {
-        func_0208e818(&a->mUnk_36bc, data_020ea990.mUnk_60);
+        func_0208e818(&a->mUnk_36bc, (s32) data_020ea990[4].mUnk_00);
     }
     func_02029f10(&a->mUnk_36bc.mUnk_0e00, b, c);
     func_0208e6e0(&a->mUnk_36bc, 25, 19);
@@ -4372,7 +4631,7 @@ MenuNote::MenuNote(s32 *param_1) : MenuNoteBase(param_1), mUnk_24e4(0), mUnk_251
     if (func_0208802c_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
-    func_0208e818(&mUnk_2580, data_020ea990.mUnk_18);
+    func_0208e818(&mUnk_2580, (s32) data_020ea990[1].mUnk_00);
     func_02029f10(&mUnk_2580.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_2580.mUnk_0e00, 0);
     mUnk_2580.mUnk_0e4c = 3;
@@ -4499,7 +4758,7 @@ s32 MenuNote::func_02087a38() {
 }
 
 MenuNoteTap::MenuNoteTap(s32 *a) : MenuNoteBase(a), mUnk_24e4(0) {
-    func_0208e818(&mUnk_2510, data_020ea990.mUnk_18);
+    func_0208e818(&mUnk_2510, (s32) data_020ea990[1].mUnk_00);
     func_02029f10(&mUnk_2510.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_2510.mUnk_0e00, 0);
     mUnk_2510.mUnk_0e4c = 3;
@@ -4951,7 +5210,7 @@ MenuMission::MenuMission(s32 *param_1) : MenuMissionQuestBase(*(Unk020737c8D *) 
         func_0202b708((Unk0202ba08 *) &t->mUnk_3918, e, 6, 0, 0);
     }
     func_020200cc(this, 22);
-    func_0208e818(&t->mUnk_3940, data_020eaa10[10]);
+    func_0208e818(&t->mUnk_3940, (s32) data_020ea990[7].mUnk_00);
     func_02029f10(&t->mUnk_3940.mUnk_0e00, 24, -32);
     func_02029f5c(&t->mUnk_3940.mUnk_0e00, 0);
     func_0208e6e0(&t->mUnk_3940, 22, 21);
@@ -5124,7 +5383,7 @@ MenuRangerTest::MenuRangerTest(s32 *param_1) : MenuMissionQuestBase(*(Unk020737c
     func_0202b5c8((Unk0202ba08 *) &t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
     func_0202b708((Unk0202ba08 *) &t->mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
-    func_0208e818(&t->mUnk_3940, data_020eab90.mUnk_70);
+    func_0208e818(&t->mUnk_3940, (s32) data_020ea990[26].mUnk_00);
     func_02029f10(&t->mUnk_3940.mUnk_0e00, 24, -32);
     func_02029f5c(&t->mUnk_3940.mUnk_0e00, 0);
     t->mUnk_3940.mUnk_0e4c = 3;
@@ -5281,7 +5540,7 @@ MenuCaptureCompe::MenuCaptureCompe(s32 *param_1) : MenuMissionQuestBase(*(Unk020
     func_0202b5c8((Unk0202ba08 *) &t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
     func_0202b708((Unk0202ba08 *) &t->mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
-    func_0208e818(&t->mUnk_3940, data_020eac10[2]);
+    func_0208e818(&t->mUnk_3940, (s32) data_020ea990[27].mUnk_00);
     func_02029f10(&t->mUnk_3940.mUnk_0e00, 24, -32);
     func_02029f5c(&t->mUnk_3940.mUnk_0e00, 0);
     t->mUnk_3940.mUnk_0e4c = 3;
@@ -5549,7 +5808,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(s32 *a) : MenuRankingBase(a) {
     func_0202b5c8((Unk0202ba08 *) &mUnk_3918, 6, 0x1000, 0x80, 0x400);
     func_0202b708((Unk0202ba08 *) &mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
-    func_0208e818(&mUnk_3940, data_020eaa10[10]);
+    func_0208e818(&mUnk_3940, (s32) data_020ea990[7].mUnk_00);
     func_02029f10(&mUnk_3940.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_3940.mUnk_0e00, 0);
     mUnk_3940.mUnk_0e4c = 3;
@@ -5590,7 +5849,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(s32 *a) : MenuRankingBase(a) {
     func_0202b5c8((Unk0202ba08 *) &mUnk_3918, 6, 0x1000, 0x80, 0x400);
     func_0202b708((Unk0202ba08 *) &mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
-    func_0208e818(&mUnk_3940, data_020eaa10[10]);
+    func_0208e818(&mUnk_3940, (s32) data_020ea990[7].mUnk_00);
     func_02029f10(&mUnk_3940.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_3940.mUnk_0e00, 0);
     mUnk_3940.mUnk_0e4c = 3;
@@ -6283,7 +6542,7 @@ MenuPokemon::MenuPokemon(const Unk020737c8D &a, s32 b, s32 c)
     }
     func_v31();
     func_v32();
-    func_0208e818(&mUnk_5164, data_020ea990.mUnk_48);
+    func_0208e818(&mUnk_5164, (s32) data_020ea990[3].mUnk_00);
     func_02029f10(&mUnk_5164.mUnk_0e00, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a);
     func_02029f5c(&mUnk_5164.mUnk_0e00, 0);
     if (mUnk_5fe8 == 13) {
@@ -7122,7 +7381,7 @@ MenuPokemonTap::MenuPokemonTap(const Unk020737c8D &a, s32 b) : MenuPokemonBase(a
     func_v27();
     func_v31();
     func_v32();
-    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), data_020ea990.mUnk_48);
+    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), (s32) data_020ea990[3].mUnk_00);
     func_02029f10(OFFSET_PTR(void, this, 0x5f64), *OFFSET_PTR(s16, this, 0x1c), *OFFSET_PTR(s16, this, 0x1e));
     func_02029f5c(OFFSET_PTR(Obj, this, 0x5f64), 0);
     mUnk_5164.mUnk_0e4c = 3;
@@ -7630,7 +7889,7 @@ MenuPokemonNewEntry::MenuPokemonNewEntry(const Unk020737c8D &a) : MenuPokemonBas
     func_v27();
     func_v31();
     func_v32();
-    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), data_020ea990.mUnk_48);
+    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), (s32) data_020ea990[3].mUnk_00);
     func_02029f10(OFFSET_PTR(void, this, 0x5f64), *OFFSET_PTR(s16, this, 0x1c), *OFFSET_PTR(s16, this, 0x1e));
     func_02029f5c(OFFSET_PTR(Obj, this, 0x5f64), 0);
     mUnk_5164.mUnk_0e4c = 3;
@@ -7866,7 +8125,7 @@ MenuYakumono::MenuYakumono(const Unk020737c8D &a) : MenuPokemonBase(a) {
     func_v27();
     func_v31();
     func_v32();
-    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), data_020ea990.mUnk_48);
+    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), (s32) data_020ea990[3].mUnk_00);
     func_02029f10(OFFSET_PTR(void, this, 0x5f64), *OFFSET_PTR(s16, this, 0x1c), *OFFSET_PTR(s16, this, 0x1e));
     func_02029f5c(OFFSET_PTR(Obj, this, 0x5f64), 0);
     mUnk_5164.mUnk_0e4c = 3;
@@ -8112,7 +8371,7 @@ void MenuYakumono::func_v31() {
     u8 y;
     func_020b5124(&u);
     func_020cbe2c(&f);
-    v = *(Unk0207e270B *) data_020de488;
+    v = data_020de488;
     __clear(w, 4);
     i = 0;
     for (; i < 4; i++) {
@@ -8262,7 +8521,7 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     func_020789b4();
     func_02078b74();
     func_0201d5e0(*this, 2);
-    func_0208e818(&mUnk_7168, data_020eaa10[28]);
+    func_0208e818(&mUnk_7168, (s32) data_020ea990[10].mUnk_00);
     func_02029f10(OFFSET_PTR(Obj, this, 0x7f68), 24, -32);
     mUnk_7168.mUnk_0e50 = 4;
     mUnk_7168.mUnk_0e52 = 0;
@@ -8565,19 +8824,19 @@ void MenuFile::func_0207dae0() {
     func_020cbe2c(&f);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
     func_020b66c8(data_020f5008, 96, 0, 4);
-    func_020b45b8(&f, data_020eb1d8);
+    func_020b45b8(&f, "menubg/menu_zukan2.dat");
     mUnk_6fb4 = func_020b20e8(func_0207dae0_inline2(&f, 1));
     func_020b44a0(&f, mUnk_6fb4, 0);
     DC_FlushRange(mUnk_6fb4, func_020b4554(&f));
     func_020b5148(&u, mUnk_6fb4, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&u, data_020eb1f0);
+    b = (Unk0202ba08B *) func_020b4fb0(&u, "menu_zukan2Desc");
     func_0202b6f4((Unk0202ba08 *) &mUnk_6fc4, 0x400);
     func_0202b688((Unk0202ba08 *) &mUnk_6fc4, &mUnk_3fb4);
     func_0202b5c8((Unk0202ba08 *) &mUnk_6fc4, 1, 0x2c00, 0x20, 0x400);
     func_0202b708((Unk0202ba08 *) &mUnk_6fc4, b, 1, 0, 0);
     func_020b6714(data_020f5008, 86, 1);
     func_0201d5c4(&(BgHandle &) *this);
-    func_020b45b8(&f, data_020eb200);
+    func_020b45b8(&f, "menu/icon_zukanmoji.dat");
     mUnk_706c = func_020b20e8(func_0207dae0_inline2(&f, 1));
     func_020b44a0(&f, mUnk_706c, 0);
     DC_FlushRange(mUnk_706c, func_020b4554(&f));
@@ -8598,7 +8857,7 @@ void MenuFile::func_0207dae0() {
     func_02029f10(mUnk_7100[0], 0, 200);
     func_02029ee4(mUnk_7100[0], 1);
     func_02029f5c(mUnk_7100[0], 0);
-    func_020b45b8(&f, data_020eb230);
+    func_020b45b8(&f, "menu/icon_zukanbase.dat");
     mUnk_7068 = func_020b20e8(func_0207dae0_inline2(&f, 1));
     func_020b44a0(&f, mUnk_7068, 0);
     DC_FlushRange(mUnk_7068, func_020b4554(&f));
@@ -8637,7 +8896,7 @@ void MenuFile::func_0207dae0() {
         mUnk_7088[i] = q;
         func_0208e2fc(mUnk_7088[i], 0, 200);
     }
-    func_020b45b8(&f, data_020eb248);
+    func_020b45b8(&f, "menu/icon_check.dat");
     mUnk_7074 = func_020b20e8(func_0207dae0_inline2(&f, 1));
     func_020b44a0(&f, mUnk_7074, 0);
     DC_FlushRange(mUnk_7074, func_020b4554(&f));
@@ -8649,7 +8908,7 @@ void MenuFile::func_0207dae0() {
     for (i = 1; i < 7; i++) {
         mUnk_7128[i] = new Obj(*mUnk_7128[0]);
     }
-    func_020b45b8(&f, data_020eb25c);
+    func_020b45b8(&f, "menu/icon_zukanarrow.dat");
     mUnk_7064 = func_020b20e8(func_0207dae0_inline2(&f, 1));
     func_020b44a0(&f, mUnk_7064, 0);
     DC_FlushRange(mUnk_7064, func_020b4554(&f));
@@ -9783,9 +10042,9 @@ void MenuFile::func_0207bc10() {
     s32 t;
     s16 x;
     s16 y;
-    n = data_020ea5c8[mUnk_8188 << 4];
+    n = data_020ea5c4[mUnk_8188].mUnk_04;
     if (mUnk_8188 == 1 || mUnk_8188 == 11) {
-        l = data_020ea5cc[mUnk_818c].mUnk_00[1].mUnk_00;
+        l = data_020ea5c4[mUnk_818c].mUnk_08[1].mUnk_00;
         for (i = 0; i < n; i++) {
             if (mUnk_7088[i]->mUnk_80 == 0 && mUnk_7088[i]->mUnk_7f == 0) {
                 t = func_02029ef4((u8 *) mUnk_7088[i] + 4);
@@ -12065,7 +12324,7 @@ MenuCapture::MenuCapture(s32 *a)
     func_0202b688((Unk0202ba08 *) &mUnk_3bf0, &mUnk_3368);
     func_0202b5c8((Unk0202ba08 *) &mUnk_3bf0, 6, 0x1c00, 0x40, 0x400);
     func_0202b708((Unk0202ba08 *) &mUnk_3bf0, mUnk_3c24, 6, 0, 0);
-    func_020b45b8(&d, data_020e8580);
+    func_020b45b8(&d, data_020e8580[0]);
     mUnk_3c20 = func_020b20e8(func_02077398_inline(&d, 1));
     if (a[5] != 0) {
         func_02076dd0(this, a[6], a[5], 0);
@@ -12700,16 +12959,15 @@ void func_02076508(void *a, s32 b) {
     Unk02077694C *t = (Unk02077694C *) a;
     Unk020b4f84 c;
     FSFile d;
-    s8 *e = (s8 *) &data_020e93a5[b * 2];
-    if (e[0] != -1) {
+    if (data_020e93a4[b].mUnk_01 != -1) {
         func_020b5124(&c);
         func_020cbe2c(&d);
-        func_020b45b8(&d, ((const char **) &data_020e8580)[((s8 *) data_020e93a4)[b * 2]]);
+        func_020b45b8(&d, data_020e8580[data_020e93a4[b].mUnk_00]);
         func_020b44a0(&d, t->mUnk_3c20, 0);
         DC_FlushRange(t->mUnk_3c20, func_020b4554(&d));
         func_020b5148(&c, t->mUnk_3c20, func_020b4554(&d));
         t->mUnk_3c30 = (u8 **) func_020b4f84(&c, 0);
-        func_0202b638((Unk0202ba08 *) &t->mUnk_3bf0, 6, *t->mUnk_3c30 + (e[0] << 5), 64);
+        func_0202b638((Unk0202ba08 *) &t->mUnk_3bf0, 6, *t->mUnk_3c30 + (data_020e93a4[b].mUnk_01 << 5), 64);
         if (func_02075fcc_inline(&d)) {
             FS_CloseFile(&d);
         }
@@ -13281,7 +13539,7 @@ MenuClearChecker::MenuClearChecker(s32 *a)
     func_0201d5e0(*this, 2);
     func_0208a028((MenuPlayerSub *) this);
     func_020899f4((MenuPlayerSub *) this);
-    func_0208e818(&mUnk_87a0, data_020eaa10[22]);
+    func_0208e818(&mUnk_87a0, (s32) data_020ea990[9].mUnk_00);
     func_02029f10(&mUnk_87a0.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_87a0.mUnk_0e00, 0);
     mUnk_87a0.mUnk_0e4c = 3;
@@ -13743,7 +14001,7 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
         }
     }
     v = 0;
-    t = data_020ea6e0[c].mUnk_00;
+    t = data_020ea6d4[c].mUnk_0c;
     if (t != 0) {
         u32 k = t & 0x0f000000;
         switch (k) {
@@ -13780,7 +14038,7 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
                 break;
         }
     }
-    m = data_020ea6dc[c].mUnk_00;
+    m = data_020ea6d4[c].mUnk_08;
     if (v > m) {
         v = m;
     }
@@ -13806,7 +14064,7 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
     a->mUnk_6f24.mUnk_00 &= ~2;
     func_020965f8(&a->mUnk_6f24, 0, 0);
     func_02096524(&a->mUnk_6f24);
-    func_02096568(&a->mUnk_6f24, func_02097f74(data_020f474c, 19, data_020ea6d8[c].mUnk_00));
+    func_02096568(&a->mUnk_6f24, func_02097f74(data_020f474c, 19, data_020ea6d4[c].mUnk_04));
     DC_FlushRange(a->mUnk_6f24.mUnk_04, a->mUnk_6f24.mUnk_08);
     func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mUnk_04,
                   n2 + a->mUnk_a2cc[0]->mUnk_20->mUnk_00->mUnk_00, a->mUnk_6f24.mUnk_08);
@@ -15909,8 +16167,6 @@ s32 MenuSetUpBase::func_v6() {
 
 void MenuSetUpBase::func_v3() {}
 
-MenuSetUpSub::~MenuSetUpSub() {}
-
 s32 MenuRankingBase::func_v19() {
     return *OFFSET_PTR(s32, this, 0x480c);
 }
@@ -16008,8 +16264,6 @@ void TouchObj::vfunc_10() {
         Obj::vfunc_10();
     }
 }
-
-UnkStruct_0206fe3c::~UnkStruct_0206fe3c() {}
 
 void SubTextureObj::vfunc_10() {
     Obj::vfunc_10();

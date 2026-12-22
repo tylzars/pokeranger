@@ -31,6 +31,20 @@
 #include "main/code_02048acc.h"
 #include "main/code_0205f738.h"
 
+static char data_020e7c7c[] = "wipe/kiri_zentai.dat";
+static char data_020e7ce0[] = "wipe/kiri3.dat";
+
+static Unk020e7c0c data_020e7c0c[6] = {
+    {-112, 8, 10, 8, 3276, 4096}, {-96, -20, 12, 6, 1638, 4096}, {-48, -2, 16, 10, 2457, 4096},
+    {16, 2, 10, 8, 3276, 4096},   {8, -64, 28, 10, 0, 4096},     {56, -48, 24, 8, 819, 4096},
+};
+static s32 data_020e7b7c = 15;
+static s32 data_020e7b78 = 25;
+static s32 data_020e7b74 = 30;
+static s32 data_020e7b6c = 30;
+static s32 data_020e7b70 = 180;
+static s32 data_020e7b80 = 364;
+
 enum Unk0206118cA { Unk0206118cA_0 };
 
 enum Unk02060df4A { Unk02060df4A_0 };
@@ -1882,7 +1896,7 @@ void func_0205f9e8(Unk0205f778C *a) {
 
     if (a->mUnk_19 != 0) {
         if (a->mUnk_18 == 0) {
-            func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, data_020e7c6c, 6);
+            func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/noise.dat", 6);
             a->mUnk_18 = 1;
         }
         reg_G3_VIEWPORT = 0xbfff0000;

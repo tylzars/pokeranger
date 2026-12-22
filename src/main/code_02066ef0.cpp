@@ -27,6 +27,34 @@
 
 #pragma thumb off
 
+s32 data_020e826c = 1;
+static char data_020e827c[] = "anivy_t.dat";
+static char data_020e8288[] = "anivy_p.dat";
+static char data_020e82a4[] = "ls_fire_p.dat";
+static char data_020e8294[] = "ls_fire_t.dat";
+static char data_020e82e4[] = "ls_water_p.dat";
+static char data_020e82d4[] = "ls_green_t.dat";
+static char data_020e82b4[] = "ls_green_p.dat";
+static char data_020e82c4[] = "ls_water_t.dat";
+static char data_020e82f4[] = "ls_purple_p.dat";
+static char data_020e8304[] = "ls_purple_t.dat";
+static char data_020e8338[] = "ls_thunder_p.dat";
+static char data_020e834c[] = "ls_rainbow_t.dat";
+static char data_020e8360[] = "ls_thunder_t.dat";
+static char data_020e8324[] = "ls_rainbow_p.dat";
+static char data_020e8374[] = "ls_thunder_pink_p.dat";
+static char data_020e838c[] = "ls_thunder_pink_t.dat";
+static char data_020e83bc[] = "ls_thunder_yellow_t.dat";
+static char data_020e83a4[] = "ls_thunder_yellow_p.dat";
+static const char *data_020e83ec[9] = {
+    data_020e827c, data_020e82c4, data_020e8294, data_020e82d4, data_020e834c,
+    data_020e8360, data_020e838c, data_020e83bc, data_020e8304,
+};
+static const char *data_020e8410[9] = {
+    data_020e8288, data_020e82e4, data_020e82a4, data_020e82b4, data_020e8324,
+    data_020e8338, data_020e8374, data_020e83a4, data_020e82f4,
+};
+
 u32 func_02066ef0(Unk020f46b0 *a, s32 b) {
     return (&a->mUnk_0f68)[b];
 }

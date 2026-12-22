@@ -26,13 +26,28 @@
 #include "main/code_02029e68.h"
 #include "main/code_0201cff4.h"
 
+static char data_020ec074[] = "standObjDesc";
+static char data_020ebd3c[] = "window/msgwin0_cg.dat";
+static char data_020ebe14[] = "window/msgwin0_cl.dat";
+static char data_020ebf34[] = "window/msgwin0_b_cl.dat";
+
+UnkStruct_02096d18 *data_020f4744;
+
+#pragma explicit_zero_data on
+static char data_020ebcac[] = "";
+#pragma explicit_zero_data reset
+
+static Unk020ebd00 data_020ebd00[] = {
+    {0, "font10x11.dat", "ptbl10x11.dat", 10, 14},
+};
+
 static inline s32 func_02097160_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
-    func_02029390(data_020ec0b4);
-    mUnk_50 = (s32) func_02029380(data_020ec074);
+    func_02029390("obj_next_msg.dat");
+    mUnk_50 = (s32) func_02029380((u8 *) data_020ec074);
     func_02097aa8(this, 1);
     Vec3 v;
     func_020b1468(&v, 0x100, 0x100, 0x800);
@@ -329,8 +344,6 @@ UnkStruct_02096d18::~UnkStruct_02096d18() {
     data_020f4744 = 0;
 }
 
-KeyWaitObj::~KeyWaitObj() {}
-
 void func_020972dc(UnkStruct_02096d18 *a) {
     func_02097160(a, 1);
 }
@@ -345,9 +358,10 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
             b = 1;
         }
         const char *p[16] = {
-            data_020ebcac, data_020ebd3c, data_020ebd3c, data_020ebd3c, data_020ebd3c, data_020ebd3c,
-            data_020ebd54, data_020ebd6c, data_020ebd84, data_020ebd9c, data_020ebe44, data_020ebdb4,
-            data_020ebdcc, data_020ebde4, data_020ebdfc, data_020ebf1c,
+            data_020ebcac,           data_020ebd3c,           data_020ebd3c,           data_020ebd3c,
+            data_020ebd3c,           data_020ebd3c,           "window/msgwin1_cg.dat", "window/msgwin2_cg.dat",
+            "window/msgwin3_cg.dat", "window/msgwin4_cg.dat", "window/msgwin5_cg.dat", "window/msgwin6_cg.dat",
+            "window/msgwin7_cg.dat", "window/msgwin8_cg.dat", "window/msgwin9_cg.dat", "window/msgwin10_cg.dat",
         };
         func_020b46d8(&f1, p[b]);
         func_020b44a0(&f1, a->mUnk_f9c, 0x120);
@@ -355,9 +369,10 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
             FS_CloseFile(&f1);
         }
         const char *q[16] = {
-            data_020ebcac, data_020ebe14, data_020ebe14, data_020ebe14, data_020ebe14, data_020ebe14,
-            data_020ebe2c, data_020ebe5c, data_020ebe74, data_020ebe8c, data_020ebea4, data_020ebebc,
-            data_020ebed4, data_020ebeec, data_020ebd24, data_020ebf04,
+            data_020ebcac,           data_020ebe14,           data_020ebe14,           data_020ebe14,
+            data_020ebe14,           data_020ebe14,           "window/msgwin1_cl.dat", "window/msgwin2_cl.dat",
+            "window/msgwin3_cl.dat", "window/msgwin4_cl.dat", "window/msgwin5_cl.dat", "window/msgwin6_cl.dat",
+            "window/msgwin7_cl.dat", "window/msgwin8_cl.dat", "window/msgwin9_cl.dat", "window/msgwin10_cl.dat",
         };
         s32 r[16] = {
             0, 0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -371,9 +386,22 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
             FS_CloseFile(&f2);
         }
         const char *s[16] = {
-            data_020ebcac, data_020ebf34, data_020ebf34, data_020ebf34, data_020ebf34, data_020ebf34,
-            data_020ebf4c, data_020ebf64, data_020ebf7c, data_020ebf94, data_020ebfac, data_020ebfc4,
-            data_020ebfdc, data_020ebff4, data_020ec00c, data_020ec024,
+            data_020ebcac,
+            data_020ebf34,
+            data_020ebf34,
+            data_020ebf34,
+            data_020ebf34,
+            data_020ebf34,
+            "window/msgwin1_b_cl.dat",
+            "window/msgwin2_b_cl.dat",
+            "window/msgwin3_b_cl.dat",
+            "window/msgwin4_b_cl.dat",
+            "window/msgwin5_b_cl.dat",
+            "window/msgwin6_b_cl.dat",
+            "window/msgwin7_b_cl.dat",
+            "window/msgwin8_b_cl.dat",
+            "window/msgwin9_b_cl.dat",
+            "window/msgwin10_b_cl.dat",
         };
         s32 t[16] = {
             0, 0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -551,8 +579,8 @@ ObjOpenWin::ObjOpenWin() : ObjBase(0, 0) {
     mUnk_64.y = mUnk_64.z;
     mUnk_64.x = mUnk_64.y;
     mUnk_84 = 0;
-    func_02029390(data_020ec05c);
-    mUnk_50 = (s32) func_02029380(data_020ec074);
+    func_02029390("window/msg_anime.dat");
+    mUnk_50 = (s32) func_02029380((u8 *) data_020ec074);
 }
 
 ObjOpenWin::~ObjOpenWin() {

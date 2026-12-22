@@ -47,6 +47,29 @@
 
 #pragma thumb on
 
+static char data_020e6584[] = "flyObjDesc";
+static char data_020e6590[] = "runObjDesc";
+static char data_020e659c[] = "walkObjDesc";
+static char data_020e65b8[] = "standObjDesc";
+static char data_020e65a8[] = "hoverObjDesc";
+static char data_020e65c8[] = "attack1ObjDesc";
+static char data_020e65e8[] = "abilityObjDesc";
+static char data_020e65d8[] = "attack2ObjDesc";
+static char data_020e65f8[] = "fly_standObjDesc";
+static char data_020e660c[] = "stand_flyObjDesc";
+static char data_020e6620[] = "stand_walkObjDesc";
+static char data_020e6634[] = "walk_standObjDesc";
+static char data_020e6660[] = "ability_standObjDesc";
+static char data_020e6678[] = "stand_attack1ObjDesc";
+static char data_020e6648[] = "stand_abilityObjDesc";
+static char data_020e6690[] = "attack1_standObjDesc";
+static const Unk020054e0B data_020dd80c[16] = {
+    {0, data_020e65b8},  {1, data_020e659c},  {2, data_020e6590},  {3, data_020e65c8},
+    {4, data_020e65d8},  {5, data_020e65e8},  {6, data_020e6620},  {7, data_020e6634},
+    {8, data_020e6678},  {9, data_020e6690},  {10, data_020e6648}, {11, data_020e6660},
+    {12, data_020e65a8}, {13, data_020e6584}, {14, data_020e65f8}, {15, data_020e660c},
+};
+
 inline UnkStruct_0202dbec::~UnkStruct_0202dbec() {
     func_0202dd28();
 }

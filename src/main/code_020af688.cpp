@@ -56,6 +56,8 @@
 
 #pragma thumb on
 
+static const Unk020054e0B data_020df250[2] = {{0, "standObjDesc"}, {1, "openObjDesc"}};
+
 static inline s32 func_020b0838_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
@@ -114,13 +116,14 @@ UnkStruct_020b0264::UnkStruct_020b0264(Unk02040018R *b, Unk02003260C *c, Unk0200
     }
     func_020cbe2c(&f);
     if (func_020b45b8(&f, s) == 0) {
-        s = data_020ef7b4;
+        s = "item/test.dat";
     }
     if (func_020b0838_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
     if (s != 0) {
-        if (func_020054e0((Unk0206450cB *) &mUnk_45c, s, data_020df250, 2, (Unk02005450B **) func_020023fc()) != 0) {
+        if (func_020054e0((Unk0206450cB *) &mUnk_45c, s, (Unk020054e0B *) data_020df250, 2,
+                          (Unk02005450B **) func_020023fc()) != 0) {
             q = (Unk02005450B **) func_020023fc();
             func_02005450((Unk02005450 *) (Billboard *) this, q, 2, 1);
         } else {

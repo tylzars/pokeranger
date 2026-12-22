@@ -14,8 +14,6 @@ struct Unk02027124B {
 };
 
 extern char *data_020e3ec4[];
-extern char data_020e6414[];
-extern char data_020e6404[];
 extern u8 data_020dc684[];
 
 void func_02027124(CaptureLine *a, Vec3 *b);

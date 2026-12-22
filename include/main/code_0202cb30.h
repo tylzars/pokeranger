@@ -4,14 +4,6 @@
 
 class UnkStruct_020346f0;
 
-extern u8 data_020dd80c[];
-extern u8 data_020e6890[];
-extern u8 data_020e68a8[];
-extern u8 data_020e68d0[];
-extern u8 data_020e6900[];
-extern u8 data_020e6930[];
-extern u8 data_020e66ec[];
-
 void func_0202cd68(UnkStruct_020346f0 *a, s32 b);
 void func_0202cbec(UnkStruct_020346f0 *a);
 void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c);

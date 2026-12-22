@@ -47,9 +47,6 @@ struct Unk02066ea4D {
     /* 50 */ Unk02066ea4E mUnk_50[16];
 };
 
-extern const char *data_020e83ec[];
-extern const char *data_020e8410[];
-
 u32 func_02066ef0(Unk020f46b0 *a, s32 b);
 void func_02066efc(Unk020f46b0 *a);
 void func_02066f78(Unk020f46b0 *a, s32 b, u32 *c, u32 *d);

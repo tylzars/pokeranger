@@ -50,8 +50,28 @@ inline MapFgmHandle::~MapFgmHandle() {
     func_020588cc((Unk02058848B *) this);
 }
 
-extern u8 data_020de4b0[];
-extern u8 data_020ebca0[];
+static char data_020eb950[] = "pukaObjDesc";
+static char data_020eb914[] = "boroObjDesc";
+static char data_020eb92c[] = "cut2ObjDesc";
+static char data_020eb920[] = "cut1ObjDesc";
+static char data_020eb938[] = "pushObjDesc";
+static char data_020eb99c[] = "hoverObjDesc";
+static char data_020eb9ac[] = "sleepObjDesc";
+static char data_020eb98c[] = "breakObjDesc";
+static char data_020eb95c[] = "standObjDesc";
+static char data_020eb96c[] = "shakeObjDesc";
+static char data_020eb97c[] = "aliveObjDesc";
+static char data_020eb9bc[] = "actionObjDesc";
+static char data_020eb9cc[] = "dislikeObjDesc";
+static char data_020eb9dc[] = "action2ObjDesc";
+static char data_020eb9ec[] = "action3ObjDesc";
+static char data_020eba0c[] = "attack1ObjDesc";
+static const Unk020054e0B data_020de4b0[19] = {
+    {0, data_020eb95c},  {1, data_020eb96c},  {2, data_020eb920},  {3, data_020eb92c},  {4, data_020eb97c},
+    {5, data_020eb938},  {6, data_020eb98c},  {7, data_020eb9bc},  {8, data_020eb9bc},  {9, data_020eb99c},
+    {10, data_020eba0c}, {11, data_020eb914}, {12, data_020eb950}, {13, data_020eb9ac}, {14, data_020eb9cc},
+    {15, data_020eb9dc}, {16, data_020eb9dc}, {17, data_020eb9ec}, {18, data_020eb9ec},
+};
 
 void func_0209442c(Yakumono *a, Vec3 *b) {
     if (func_020942a0(a)) {
@@ -219,7 +239,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
     }
     if (d != 0) {
         if (func_020054e0((Unk0206450cB *) &mUnk_45c, d, (Unk020054e0B *) data_020de4b0, 19, func_020023fc()) == 0) {
-            func_020054e0((Unk0206450cB *) &mUnk_45c, data_020ebca0, (Unk020054e0B *) data_020de4b0, 19,
+            func_020054e0((Unk0206450cB *) &mUnk_45c, "kanban.dat", (Unk020054e0B *) data_020de4b0, 19,
                           func_020023fc());
         }
         Unk02005450B **q = func_020023fc();

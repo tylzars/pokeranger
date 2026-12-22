@@ -24,6 +24,8 @@ void func_02097130(s32 a, s32 b, s32 c);
 struct Unk0201c9c4B;
 class UnkStruct_02096d18;
 
+extern UnkStruct_02096d18 *data_020f4744;
+
 struct Unk020ebd00 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ const char *mUnk_04;
@@ -32,43 +34,6 @@ struct Unk020ebd00 {
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 pad_0e[0x2];
 };
-
-extern Unk020ebd00 data_020ebd00[];
-extern char data_020ebcac[];
-extern char data_020ebd24[];
-extern char data_020ebd3c[];
-extern char data_020ebd54[];
-extern char data_020ebd6c[];
-extern char data_020ebd84[];
-extern char data_020ebd9c[];
-extern char data_020ebdb4[];
-extern char data_020ebdcc[];
-extern char data_020ebde4[];
-extern char data_020ebdfc[];
-extern char data_020ebe14[];
-extern char data_020ebe2c[];
-extern char data_020ebe44[];
-extern char data_020ebe5c[];
-extern char data_020ebe74[];
-extern char data_020ebe8c[];
-extern char data_020ebea4[];
-extern char data_020ebebc[];
-extern char data_020ebed4[];
-extern char data_020ebeec[];
-extern char data_020ebf04[];
-extern char data_020ebf1c[];
-extern char data_020ebf34[];
-extern char data_020ebf4c[];
-extern char data_020ebf64[];
-extern char data_020ebf7c[];
-extern char data_020ebf94[];
-extern char data_020ebfac[];
-extern char data_020ebfc4[];
-extern char data_020ebfdc[];
-extern char data_020ebff4[];
-extern char data_020ec00c[];
-extern char data_020ec024[];
-extern u8 data_020ec0b4[];
 
 Unk02096248B *func_02097440(Unk02096248B **a, s32 b);
 void func_02097160(UnkStruct_02096d18 *a, s32 b);
@@ -147,7 +112,7 @@ public:
         return ::operator new(a);
     }
     KeyWaitObj();
-    virtual ~KeyWaitObj();
+    virtual ~KeyWaitObj() {}
 
     /* 50 */ s32 mUnk_50;
 };
@@ -265,6 +230,3 @@ void func_02096df4(UnkStruct_02096d18 *a, MsgWindow *b);
 void func_02096e24(UnkStruct_02096d18 *a);
 void func_02096e40(UnkStruct_02096d18 *a);
 void func_02096ec8(UnkStruct_02096d18 *a);
-
-extern u8 data_020ec05c[];
-extern u8 data_020ec074[];

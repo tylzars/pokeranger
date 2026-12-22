@@ -3,6 +3,7 @@
 #include "types.h"
 
 struct MenuMgr;
+extern MenuMgr *data_020f4724;
 
 typedef struct Unk020701d0 {
     /* 00 */ u8 pad_00[0xa8];
@@ -15,9 +16,6 @@ void func_020701d0(MenuMgr *p, s32 q, s32 r);
 
 struct MenuMgr;
 struct Unk020f4734;
-extern char data_020ead1c[];
-extern char data_020ead2c[];
-extern char data_020ead60[];
 
 void func_020701e4(MenuMgr *a);
 void func_02070208(MenuMgr *a, s32 b, s32 c);
@@ -144,7 +142,6 @@ extern Unk020f4fd0 *data_020f4fd0;
 
 class MenuClearChecker;
 class MenuContest;
-extern char data_020ead1c[];
 
 void func_020756c4(MenuClearChecker *a);
 void func_020759fc(MenuClearChecker *a);
@@ -205,13 +202,6 @@ struct Unk0207e554B {
     /* 06 */ s16 mUnk_06;
 };
 
-extern u16 data_020e8548[];
-
-extern s32 data_020e94d0[];
-extern s32 data_020e9560[];
-
-extern s32 data_020e9338[];
-
 struct Unk020ea5ccB {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
@@ -225,27 +215,9 @@ struct Unk020ea5c4 {
     /* 0c */ u32 *mUnk_0c;
 };
 
-extern u8 data_020e8600[];
-extern Unk020ea5c4 data_020ea5c4[];
-
-struct Unk020ea5cc {
-    /* 00 */ Unk020ea5ccB *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-};
-
-extern u8 data_020ea5c8[];
-extern Unk020ea5cc data_020ea5cc[];
-
 struct Obj;
 class TouchShadowObj;
 
-extern char data_020eb1d8[];
-extern char data_020eb1f0[];
-extern char data_020eb200[];
-extern char data_020eb218[];
-extern char data_020eb230[];
-extern char data_020eb248[];
-extern char data_020eb25c[];
 extern u32 data_020e88e4[];
 
 struct Unk0207e554D {
@@ -310,16 +282,9 @@ s32 func_0208cc18(void *a, s32 b, u16 *c);
 
 typedef struct Unk020ea2ec {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[4];
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ u8 pad_06[2];
 } Unk020ea2ec;
-
-typedef struct Unk020ea2f0 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u8 pad_02[6];
-} Unk020ea2f0;
-
-extern Unk020ea2ec data_020ea2ec[];
-extern Unk020ea2f0 data_020ea2f0[];
 
 s32 func_0208cc4c(void *p, s32 q);
 
@@ -580,7 +545,6 @@ class UnkStruct_0206fe3c;
 class UnkStruct_020eb828;
 
 extern void *data_020e91bc[];
-extern char data_020eb798[];
 
 class ScrollBarCtrl : public UnkStruct_020eb828 {
 public:
@@ -696,9 +660,6 @@ public:
 class Unk020f4724B;
 
 extern void *data_020e9918[];
-extern u8 data_020e93a4[];
-extern u8 data_020e93a5[];
-extern const char *data_020e9514[];
 
 void func_02076424(void *a);
 void func_02076508(void *a, s32 b);
@@ -866,7 +827,6 @@ struct Unk02077694C {
 
 extern void *data_020e9608[];
 extern void *data_020eb7b8[];
-extern char *data_020e8580;
 
 class MenuCapture : public MenuBase {
 public:
@@ -1051,7 +1011,6 @@ public:
 };
 
 struct Obj;
-extern char data_020eb218[];
 
 s32 func_0208b610(MenuMiniMapBase *a, s32 b, s32 c);
 void func_0208b708(MenuMiniMapBase *a);
@@ -1083,8 +1042,6 @@ struct Unk0208eb20B {
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
 };
-
-extern u8 data_020e85c0[];
 
 void func_0208eb20(UnkStruct_0208eebc *a, s32 b);
 void func_0208ec74(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, s32 f);
@@ -1167,11 +1124,6 @@ struct Unk0208f7e8 {
     /* 000 */ u8 pad_000[0xc24];
     /* c24 */ Unk0208f6ecB mUnk_0c24;
 };
-
-extern s32 data_020ea994[][6];
-extern s32 data_020ea998[][6];
-extern s32 data_020ea99c[][6];
-extern s32 data_020ea9a0[][6];
 
 void func_0208f7e8(Unk0208f7e8 *a, u8 b);
 
@@ -1364,16 +1316,7 @@ class MessageWindow;
 extern void *data_020e9e34[];
 extern void *data_020e9eb4[];
 extern void *data_020e9f34[];
-extern s32 data_020eac10[];
 
-typedef struct Unk020eab90 {
-    /* 00 */ u8 pad_00[0x58];
-    /* 58 */ void *mUnk_58;
-    /* 5c */ u8 pad_5c[0x14];
-    /* 70 */ s32 mUnk_70;
-} Unk020eab90;
-
-extern Unk020eab90 data_020eab90;
 extern Unk020f4754 *data_020f4754;
 extern Unk020f4fbc *data_020f4fbc;
 
@@ -1416,12 +1359,15 @@ struct UnkStruct_020e89dc {
 };
 
 struct UnkStruct_020ea990 {
-    /* 00 */ u8 mUnk_00[0x18];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x2c];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ u8 pad_4c[0x14];
-    /* 60 */ s32 mUnk_60;
+    /* 00 */ const char *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 mUnk_14;
+    /* 15 */ u8 mUnk_15;
+    /* 16 */ u8 mUnk_16;
+    /* 17 */ u8 mUnk_17;
 };
 
 class UnkStruct_0202c2e0 : public Unk0202ba08 {
@@ -1490,10 +1436,6 @@ void *operator new(unsigned long a);
 u32 func_0201cf50();
 extern "C" void DC_FlushRange(const void *a, u32 b);
 
-extern UnkStruct_020e89dc data_020e89dc[];
-extern UnkStruct_020ea990 data_020ea990;
-extern char data_020eb550[];
-extern char data_020eb568[];
 extern Unk020b6714 *data_020f5008;
 
 #include "main/code_020b6508.h"
@@ -1531,9 +1473,6 @@ void func_0208a028(MenuPlayerSub *a);
 void func_0208a04c(MenuPlayerSub *a);
 
 // callees without a header yet
-extern char data_020eb2d8[];
-extern char data_020eb2f0[];
-extern u16 data_020e8548[];
 
 class MenuMiniMapCapture : public MenuMiniMapBase {
 public:
@@ -1590,18 +1529,10 @@ struct Unk02085324C {
     /* 4811 */ u8 mUnk_4811;
 };
 
-extern UnkStruct_020e9c34 data_020e9c34[];
 extern void *data_020e9a6c[];
 extern void *data_020e9bc8[];
 extern void *data_020e9ae0[];
 extern void *data_020e9b54[];
-extern char data_020eb404[];
-extern char data_020eb424[];
-extern char data_020eb43c[];
-extern char data_020eb474[];
-extern char data_020eb490[];
-extern char data_020eb4a4[];
-extern char data_020eb4c4[];
 
 class MenuSetUpBase : public MenuPlayerSub {
 public:
@@ -1829,7 +1760,7 @@ public:
     UnkStruct_0206fe3c(UnkStruct_0206fe3c &a) : TouchObj(a) {
         mUnk_6c = a.mUnk_6c;
     }
-    virtual ~UnkStruct_0206fe3c();
+    virtual ~UnkStruct_0206fe3c() {}
     virtual void vfunc_08();
 
     /* 6c */ s32 mUnk_6c;
@@ -1875,7 +1806,7 @@ public:
 class MenuSetUpSub : public MenuSetUpBase {
 public:
     MenuSetUpSub(s32 *a);
-    virtual ~MenuSetUpSub();
+    virtual ~MenuSetUpSub() {}
     void func_02083e1c();
     virtual s32 func_v26();
 };
@@ -1899,10 +1830,6 @@ s32 func_02083bac(Unk02083c0c *a, s32 b);
 s32 func_02083be0(Unk02083c0c *a, s32 b);
 BOOL func_02083c0c(Unk02083c0c *a, s32 b);
 void func_020845ac(MenuSetUpBase *a, s32 b, s32 c);
-extern char data_020eb398[];
-extern char data_020eb3b0[];
-extern char data_020eb3c4[];
-extern char data_020eb3dc[];
 
 class MenuPokemonBase : public MenuBase {
 public:
@@ -1981,9 +1908,6 @@ public:
 struct Unk0207e554D;
 class CursorObjBase;
 class UnkStruct_0208fbf8;
-
-extern char data_020eb158[];
-extern char data_020eb170[];
 
 struct Unk0207e554F {
     /* 00 */ u16 mUnk_00;
@@ -2182,7 +2106,6 @@ public:
 
 s32 func_0207efd0(MenuPokemonBase *a, u16 b, u16 c);
 extern u8 data_020ea2dc[];
-extern u8 data_020de488[];
 
 struct Unk0207e270A {
     /* 00 */ s16 mUnk_00[4];
@@ -2207,14 +2130,6 @@ struct Unk0207fe9cA {
 s32 func_020807f4(MenuPokemonTap *a, s32 b, s32 c);
 
 // Declared here until the code that defines them is added.
-
-extern char data_020eb158[];
-extern char data_020eb170[];
-extern char data_020eb2a0[];
-extern char data_020eb2b8[];
-extern char data_020eb2d8[];
-extern char data_020eb2f0[];
-extern char data_020eb300[];
 
 // Menu screen for one yakumono: its name, text, picture and the icons of the Pokemon moves it lists.
 class MenuYakumono : public MenuPokemonBase {
@@ -2295,13 +2210,6 @@ struct Unk02082178A {
     /* 00 */ s16 mUnk_00[7];
 };
 
-extern char data_020eb2a0[];
-extern char data_020eb2b8[];
-extern char data_020eb158[];
-extern char data_020eb300[];
-extern char data_020eb2d8[];
-extern char data_020eb2f0[];
-
 class MenuPokemon : public MenuPokemonBase {
 public:
     MenuPokemon(const Unk020737c8D &a, s32 b, s32 c);
@@ -2350,9 +2258,6 @@ struct Unk020e95ac {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
 };
-
-extern Unk020e95ac data_020e95ac[];
-extern u8 data_020e9074[];
 
 class MenuPlayerNoMenu : public MenuPlayerSub {
 public:
@@ -2482,15 +2387,17 @@ void func_0208e6e0(UnkStruct_0208e818 *a, s16 b, s16 c);
 
 class MenuClearChecker;
 
-struct Unk020ea6d4 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
+struct Unk020e93a4 {
+    /* 00 */ s8 mUnk_00;
+    /* 01 */ s8 mUnk_01;
 };
 
-extern Unk020ea6d4 data_020ea6d4[];
-extern Unk020ea6d4 data_020ea6d8[];
-extern Unk020ea6d4 data_020ea6dc[];
-extern Unk020ea6d4 data_020ea6e0[];
+struct Unk020ea6d4 {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
+};
 
 void func_02073eb8(MenuClearChecker *a, int b, signed char c);
 void func_02074308(MenuClearChecker *a);
@@ -2666,7 +2573,6 @@ public:
 extern UnkStruct_020f1878 *data_020f1878;
 extern Unk020b6714 *data_020f5008;
 extern u8 data_020ea48c[];
-extern s32 data_020eaa10[];
 
 int func_02020278(void *a);
 int func_0202025c(void *a);
@@ -2762,8 +2668,6 @@ s32 func_0208ea0c(UnkStruct_0208eebc *a);
 
 u8 func_0208ea70(UnkStruct_0208eebc *a, s32 b, s32 c);
 
-extern u8 data_020ea804[][12];
-
 int func_0208f0e8(UnkStruct_0208fbf8 *a);
 
 #include "main/code_020b2690.h"
@@ -2802,7 +2706,3 @@ public:
     /* 0x00 */ UnkStruct_020b2690 *mUnk_00;
     /* 0x04 */ u8 mUnk_04;
 };
-
-extern u8 data_020ea9a4[];
-extern u8 data_020ea9a5[];
-extern char data_020ead1c[];
