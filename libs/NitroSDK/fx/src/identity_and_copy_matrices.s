@@ -15,3 +15,20 @@ MTX_Identity22_:
     stmia r0!, {r1, r2}
     bx lr
     .size MTX_Identity22_, . - MTX_Identity22_
+
+    .thumb
+
+// Writes a 2x2 scale matrix at r0: r1 and r2 on the diagonal, 0 elsewhere.
+    .global func_020c141c
+    .type func_020c141c, @function
+func_020c141c:
+    // first value; r0 moves on to the second
+    stmia r0!, {r1}
+    mov r1, #0
+    // last value
+    str r2, [r0, #8]
+    mov r2, #0
+    // the two zeros between them
+    stmia r0!, {r1, r2}
+    bx lr
+    .size func_020c141c, . - func_020c141c
