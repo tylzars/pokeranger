@@ -15,84 +15,85 @@
 
 #pragma thumb on
 
-u16 UnkStruct_020346f0::func_020399c8(Vec3 *b, s32 c) {
-    u16 r = 0;
-    s32 d = func_020411d0();
+u16 UnkStruct_020346f0::func_020399c8(Vec3 *move, s32 speed) {
+    u16 nextState = 0;
+    s32 distance = GetTargetDistance();
     s32 e;
     s32 f;
-    mUnk_6dc = func_020414fc();
-    if (func_0203a5a4()) {
-        if (mUnk_6d0) {
+    mTargetHeading = func_020414fc();
+    if (DecrementRetargetTimer()) {
+        if (mMoveStarting) {
             mUnk_6da = 0;
-            mUnk_6d0 = 0;
-            if (mUnk_618 == 22) {
-                mUnk_6c4 = 0;
+            mMoveStarting = 0;
+            if (mState == 22) {
+                mTargetHeight = 0;
             } else {
                 u32 g = func_02044ab4(100);
-                if (g < func_02042c50() || mUnk_6c4 == 0) {
-                    if (mUnk_4a4 == 24) {
-                        mUnk_6c4 = func_02042c94();
+                if (g < GetHeightChangeChance() || mTargetHeight == 0) {
+                    if (mMoveKind == 24) {
+                        mTargetHeight = GetRandomHeight();
                     } else {
-                        mUnk_6c4 = mUnk_6c4 > 0 ? 0 : func_02042c94();
+                        mTargetHeight = mTargetHeight > 0 ? 0 : GetRandomHeight();
                     }
                 }
             }
-            if (mUnk_618 == 11) {
+            if (mState == 11) {
                 func_0203a54c();
-            } else if (func_02041714() != 13) {
+            } else if (GetAnimation() != 13) {
                 if (mUnk_4f8) {
-                    func_02041724(15);
+                    SetAnimation(15);
                 } else {
-                    func_02041724(13);
+                    SetAnimation(13);
                 }
             }
         } else if (mUnk_6d1 == 0) {
             mUnk_6d8 = 60;
         }
-        mUnk_6d6 = 60;
+        mRetargetTimer = 60;
     }
     if (func_020020d4(&mUnk_2a8, mUnk_38)) {
-        if (mUnk_618 == 11) {
+        if (mState == 11) {
             func_0203a54c();
             mUnk_6da = 0;
-        } else if (func_02041714() == 15) {
-            func_02041724(13);
+        } else if (GetAnimation() == 15) {
+            SetAnimation(13);
         }
     }
     func_0203a4dc();
-    e = FX_DivS32(d, c);
+    e = FX_DivS32(distance, speed);
     if (e < 1) {
         e = 1;
     }
-    mUnk_6c8 = FX_DivS32(mUnk_6c4 - vfunc_76()->y, e);
-    s32 h = mUnk_6c8;
-    if ((h < 0 ? -h : h) > c) {
-        mUnk_6c8 = h > 0 ? c : -c;
+    mVelocityY = FX_DivS32(mTargetHeight - vfunc_76()->y, e);
+    s32 h = mVelocityY;
+    if ((h < 0 ? -h : h) > speed) {
+        mVelocityY = h > 0 ? speed : -speed;
     }
-    b->y = mUnk_6c8;
-    func_0203a91c(b, c, mUnk_6bc);
-    if (b->y > 0) {
-        if (b->y + vfunc_76()->y > mUnk_6c4) {
-            b->y = 0;
+    move->y = mVelocityY;
+    AddHeadingStep(move, speed, mHeading);
+    if (move->y > 0) {
+        if (move->y + vfunc_76()->y > mTargetHeight) {
+            move->y = 0;
         }
     }
-    if (b->y < 0) {
-        if (b->y + vfunc_76()->y < mUnk_6c4) {
-            b->y = 0;
+    if (move->y < 0) {
+        if (move->y + vfunc_76()->y < mTargetHeight) {
+            move->y = 0;
         }
     }
-    if (d < c * 2) {
-        b->z = 0;
-        b->x = b->z;
-        if (b->y == 0 || (mUnk_6c4 - vfunc_76()->y < 0 ? -(mUnk_6c4 - vfunc_76()->y) : mUnk_6c4 - vfunc_76()->y) <
-                             (b->y < 0 ? -b->y : b->y) * 2) {
-            r = mUnk_6c4 > 0 ? 5 : 4;
+    if (distance < speed * 2) {
+        move->z = 0;
+        move->x = move->z;
+        if (move->y == 0 ||
+            (mTargetHeight - vfunc_76()->y < 0 ? -(mTargetHeight - vfunc_76()->y) : mTargetHeight - vfunc_76()->y) <
+                (move->y < 0 ? -move->y : move->y) * 2) {
+            nextState = mTargetHeight > 0 ? 5 : 4;
         }
     }
-    if (r == 0) {
+    if (nextState == 0) {
         if (vfunc_76()->y <= 0) {
-            b->y++;
+            move->y++;
         }
     }
-    return r;
+    return nextState;
 }

@@ -34,7 +34,7 @@ int UnkStruct_020346f0::func_02040e50(Vec3 *b) {
 }
 
 int UnkStruct_020346f0::func_02040dfc() {
-    switch (mUnk_4a4) {
+    switch (mMoveKind) {
         case 26:
         case 28:
         case 29:

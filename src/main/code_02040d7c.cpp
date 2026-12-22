@@ -6,7 +6,7 @@ struct Unk02040d7cA {
     Vec3 mUnk_00;
 };
 
-void func_02040d7c(Vec3 *o, UnkStruct_020346f0 *a) {
+void GetFocusPosition(Vec3 *o, UnkStruct_020346f0 *a) {
     Vec3 b;
     if (a->mUnk_4a0 == 0) {
         b = *func_02044934();

@@ -24,7 +24,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
         }
         if (func_0203d56c(this) == 0) {
             func_020b1468(&v, 0, 0, 0);
-            switch (mUnk_618) {
+            switch (mState) {
                 case 0:
                     func_0203c3c8(this);
                     break;

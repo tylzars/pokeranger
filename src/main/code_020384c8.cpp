@@ -30,16 +30,16 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
     Vec3 q;
     Vec3 w;
     func_02038394();
-    switch (mUnk_61a) {
+    switch (mStep) {
         case 0:
-            mUnk_6bc = func_02044844(func_020415d8());
+            mHeading = func_02044844(GetFacing());
             mUnk_654 = 0;
-            if (mUnk_618 != 101) {
+            if (mState != 101) {
                 if (mUnk_4a0 == 1) {
                     if (data_020f18c8->vfunc_66()) {
                         Unk0204fe90 *m = (Unk0204fe90 *) mUnk_2f8;
                         if (func_0204fe90(m, vfunc_76(), -32, -32)) {
-                            func_0203fd6c(4);
+                            SetState(4);
                             return;
                         }
                     }
@@ -48,22 +48,22 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                     func_02040518(this);
                 }
             }
-            if (mUnk_618 == 11) {
+            if (mState == 11) {
                 func_020426a4();
                 func_02042e7c();
                 func_02042acc();
             }
             mUnk_653 = 0;
-            mUnk_61a = func_02042b5c() ? 2 : 10;
+            mStep = func_02042b5c() ? 2 : 10;
             if (mUnk_654 != 0) {
-                mUnk_61a = 20;
+                mStep = 20;
             }
-            if (mUnk_4a4 == 9) {
+            if (mMoveKind == 9) {
                 if (mUnk_625 != 0) {
                     if (mUnk_4d4 != 0) {
-                        if (func_02041714() == 0) {
-                            func_02041724(6);
-                            mUnk_61a = 1;
+                        if (GetAnimation() == 0) {
+                            SetAnimation(6);
+                            mStep = 1;
                         }
                     }
                     func_02042e3c(0);
@@ -71,58 +71,58 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                     func_020a5d28(data_020f4fb8, 0x205c);
                 }
             } else if (mUnk_623 != 0) {
-                if (mUnk_4f8 != 0 && func_02041714() != 13) {
-                    func_02041724(15);
-                    mUnk_61a = 1;
+                if (mUnk_4f8 != 0 && GetAnimation() != 13) {
+                    SetAnimation(15);
+                    mStep = 1;
                 } else {
-                    func_02041724(13);
+                    SetAnimation(13);
                 }
             } else {
-                if (mUnk_4d4 != 0 && func_02041714() != 1) {
-                    func_02041724(6);
-                    mUnk_61a = 1;
+                if (mUnk_4d4 != 0 && GetAnimation() != 1) {
+                    SetAnimation(6);
+                    mStep = 1;
                 } else {
-                    func_02041724(1);
+                    SetAnimation(1);
                 }
             }
-            func_0203a5d0();
+            ResetMoveState();
             break;
         case 1:
             if (mUnk_625 == 0) {
                 func_02041458();
             }
             if (func_020020d4(mUnk_2a8, mUnk_38)) {
-                if (func_02041714() == 15) {
-                    func_02041724(13);
-                } else if (func_02041714() == 10) {
-                    func_02041724(5);
-                } else if (func_02041714() != 5) {
-                    func_02041724(1);
+                if (GetAnimation() == 15) {
+                    SetAnimation(13);
+                } else if (GetAnimation() == 10) {
+                    SetAnimation(5);
+                } else if (GetAnimation() != 5) {
+                    SetAnimation(1);
                 }
                 if (mUnk_625 != 0) {
                     mUnk_65d = 1;
                     if (func_02042b5c()) {
-                        mUnk_6bc = func_020414fc();
-                        func_020415bc();
+                        mHeading = func_020414fc();
+                        FaceHeading();
                     }
-                    mUnk_61a = 10;
+                    mStep = 10;
                 } else {
-                    mUnk_61a = func_02042b5c() ? 2 : 10;
+                    mStep = func_02042b5c() ? 2 : 10;
                 }
                 if (mUnk_654 != 0) {
-                    mUnk_61a = 20;
+                    mStep = 20;
                 }
             }
             break;
         case 2:
             mUnk_6c0 = func_020414fc();
             func_02041424(mUnk_6c0);
-            d = func_02044728(mUnk_6bc, mUnk_6c0, 0x3243);
+            d = func_02044728(mHeading, mUnk_6c0, 0x3243);
             if (d < 0) {
                 d = -d;
             }
             if (d < 0x648) {
-                mUnk_61a = 10;
+                mStep = 10;
             }
             break;
         case 10:
@@ -132,7 +132,7 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                 int h;
                 int k;
                 s32 j;
-                m = mUnk_6bc;
+                m = mHeading;
                 q = *vfunc_76();
                 j = -6434;
                 l = 0;
@@ -158,7 +158,7 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                 }
                 if (l != 0) {
                     mUnk_6c0 = func_020414fc();
-                    d = func_02044728(mUnk_6bc, mUnk_6c0, 0x3243);
+                    d = func_02044728(mHeading, mUnk_6c0, 0x3243);
                     if (d < 0) {
                         d = -d;
                     }
@@ -168,32 +168,32 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                     }
                 }
             }
-            mUnk_61a = 11;
+            mStep = 11;
         case 11:
             if (mUnk_4a0 == 1) {
                 s32 x = mUnk_694.x;
                 s32 y = mUnk_694.y;
                 s32 z = mUnk_694.z;
-                mUnk_688 = x;
-                mUnk_68c = y;
-                mUnk_690 = z;
+                mTargetX = x;
+                mTargetY = y;
+                mTargetZ = z;
             }
-            if (mUnk_618 == 101) {
+            if (mState == 101) {
                 i = mUnk_6f8;
-            } else if (mUnk_652 != 0) {
-                i = func_02041324();
+            } else if (mRunning != 0) {
+                i = GetRunSpeed();
             } else {
-                i = func_02041378();
+                i = GetWalkSpeed();
             }
             if (i > 0) {
-                c = func_0203a618(b, i);
+                c = AdvanceMove(b, i);
                 if (c == 0) {
                     break;
                 }
                 if (mUnk_4a0 == 0 || mUnk_4a0 == 2) {
                     func_0203d5c4(this);
                 }
-                switch (mUnk_618) {
+                switch (mState) {
                     case 50:
                         switch (c) {
                             case 4:
@@ -215,23 +215,23 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                 if (mUnk_663 != 0) {
                     mUnk_664 = 1;
                 }
-                func_0203fd6c(c);
+                SetState(c);
             } else {
                 if (mUnk_663 != 0) {
                     mUnk_664 = 1;
                 }
-                func_0203fd6c(2);
+                SetState(2);
             }
             break;
         case 20:
             mUnk_6c0 = func_020414fc();
             func_02041424(mUnk_6c0);
-            d = func_02044728(mUnk_6bc, mUnk_6c0, 0x3243);
+            d = func_02044728(mHeading, mUnk_6c0, 0x3243);
             if (d < 0) {
                 d = -d;
             }
             if (d == 0) {
-                func_0203fd6c((u16) func_0203fcf4());
+                SetState((u16) GetRestState());
             }
             break;
     }
@@ -241,8 +241,8 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
         }
     }
     if (mUnk_623 == 0) {
-        if (mUnk_4a4 != 6 && mUnk_4a4 != 7 && mUnk_4a4 != 8) {
-            func_0203a99c(b);
+        if (mMoveKind != 6 && mMoveKind != 7 && mMoveKind != 8) {
+            ApplyFall(b);
         }
     }
 }

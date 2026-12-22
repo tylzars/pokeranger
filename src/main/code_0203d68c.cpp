@@ -44,7 +44,7 @@ void UnkStruct_020346f0::func_0203e130() {
 void UnkStruct_020346f0::func_0203e0cc(Vec3 *b) {
     if (mUnk_418 & 0x10) {
         func_0203d758();
-        if (mUnk_658 != 0 && (mUnk_620 & 31) == 0) {
+        if (mSlowed != 0 && (mUnk_620 & 31) == 0) {
             func_02042518();
         }
         if (mUnk_626 != 0) {
@@ -73,7 +73,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
         case 8:
         case 16:
             if (vfunc_76()->y == 0) {
-                if (mUnk_4a4 != 26) {
+                if (mMoveKind != 26) {
                     if ((mUnk_620 & 15) == 0) {
                         if (b->x != 0 || b->z != 0) {
                             func_02042818();
@@ -96,7 +96,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
             break;
     }
     if (d == 0) {
-        switch (mUnk_4a4) {
+        switch (mMoveKind) {
             case 11:
                 if (mUnk_4a0 != 1) {
                     func_0203dc48(b);
@@ -107,7 +107,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
                 break;
         }
     }
-    if (mUnk_4a0 == 2 && mUnk_4a4 == 39 && (mUnk_620 & 31) == 0) {
+    if (mUnk_4a0 == 2 && mMoveKind == 39 && (mUnk_620 & 31) == 0) {
         Vec3 f;
         func_020b1468(&f, 0, func_02042ab4(), 4);
         Vec3 *g = vfunc_76();
@@ -141,7 +141,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
     }
     func_0203d8fc(c);
     if (vfunc_7() == 82) {
-        if (mUnk_3f8 == 12) {
+        if (mAnimation == 12) {
             s32 f = -vfunc_76()->y << 7 >> 16;
             mUnk_8a = f;
             mUnk_8c |= 2;
@@ -269,7 +269,7 @@ void UnkStruct_020346f0::func_0203db0c(Vec3 *b, int c) {
 void UnkStruct_020346f0::func_0203daa0() {
     if (mUnk_520.mUnk_33 == 0) {
         s32 b = vfunc_76()->y;
-        if (mUnk_4a4 == 20) {
+        if (mMoveKind == 20) {
             b = 0;
         } else if (mUnk_4a8 & 0x80) {
             b = 0;
@@ -311,7 +311,7 @@ void UnkStruct_020346f0::func_0203d8fc(int b) {
     } else {
         mUnk_8c &= ~2;
         mUnk_8c &= ~1;
-        u32 f = mUnk_618;
+        u32 f = mState;
         if (f == 43 || f == 52 || f == 54) {
             mUnk_520.mUnk_33 = 1;
         } else {
@@ -345,7 +345,7 @@ void UnkStruct_020346f0::func_0203d86c() {
         mUnk_520.mUnk_33 = 1;
     } else {
         mUnk_8c &= ~1;
-        if (mUnk_4a4 != 28) {
+        if (mMoveKind != 28) {
             mUnk_520.mUnk_33 = 0;
         }
     }
@@ -397,7 +397,7 @@ void UnkStruct_020346f0::func_0203d758() {
 
 void UnkStruct_020346f0::func_0203d708(Vec3 *b) {
     if (mUnk_680 != 0) {
-        if (mUnk_4a4 == 18) {
+        if (mMoveKind == 18) {
             func_0203d68c();
             return;
         }

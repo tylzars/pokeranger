@@ -13,12 +13,12 @@
 
 #pragma thumb on
 void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
-    switch (mUnk_61a) {
+    switch (mStep) {
         case 0:
             mUnk_628 = 0;
             mUnk_65d = 0;
             if ((mUnk_4a8 & 0x10) == 0) {
-                func_02041724(0);
+                SetAnimation(0);
             }
             func_0203fe78();
             func_0203e94c();
@@ -31,13 +31,13 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
             mUnk_710 = 2;
             mUnk_714 = 0;
             mUnk_61c = 90;
-            mUnk_61a = 1;
+            mStep = 1;
             break;
         case 1:
             if (mUnk_61c == 0) {
                 mUnk_88 = 0;
                 mUnk_61c = 20;
-                mUnk_61a = 10;
+                mStep = 10;
             } else {
                 func_020355a4();
             }
@@ -56,7 +56,7 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
                 if (data_020f44bc->mUnk_6f2c != 0 && data_020f44bc->mUnk_6f2c->mUnk_19e8 != 0) {
                     func_02027080(data_020f44bc->mUnk_6f2c->mUnk_19e8, (Unk02003260A *) this, &v, f, e);
                 }
-                mUnk_61a = 20;
+                mStep = 20;
             } else {
                 mUnk_62e -= mUnk_62e / 20;
                 if (mUnk_62e < 0) {
@@ -76,9 +76,9 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
                 }
             }
             if (vfunc_33() == 0) {
-                func_0203fd6c(73);
+                SetState(73);
             } else if (func_0203f354() == 0) {
-                func_0203fd6c(2);
+                SetState(2);
             }
             break;
     }

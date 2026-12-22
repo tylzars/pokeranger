@@ -39,10 +39,10 @@ static inline void func_0203a91c_inline(Vec3 *b, int c, int d) {
 int UnkStruct_020346f0::func_0203b500() {
     int b;
 
-    if (func_02042d58() == 62 && mUnk_618 != 55) {
+    if (func_02042d58() == 62 && mState != 55) {
         b = func_0203e81c();
         if (b != 0) {
-            func_0203fd6c(b);
+            SetState(b);
             return 1;
         }
     }
@@ -52,31 +52,31 @@ int UnkStruct_020346f0::func_0203b500() {
 int UnkStruct_020346f0::func_0203b440(Vec3 *b) {
     switch (func_02042d08()) {
         case 51:
-            if (mUnk_618 != 17) {
+            if (mState != 17) {
                 if (mUnk_63a > func_02042ce8()) {
-                    mUnk_688 = b->x;
-                    mUnk_68c = b->y;
-                    mUnk_690 = b->z;
+                    mTargetX = b->x;
+                    mTargetY = b->y;
+                    mTargetZ = b->z;
                     mUnk_63a = 0;
-                    func_0203fd6c(17);
+                    SetState(17);
                     return 1;
                 }
             }
             break;
         case 65:
-            if (mUnk_618 != 56) {
+            if (mState != 56) {
                 if (mUnk_63a > func_02042ce8()) {
                     mUnk_63a = 0;
-                    func_0203fd6c(56);
+                    SetState(56);
                     return 1;
                 }
             }
             break;
         case 66:
-            if (mUnk_618 != 49) {
+            if (mState != 49) {
                 if (mUnk_63a > func_02042ce8()) {
                     mUnk_63a = 0;
-                    func_0203fd6c(49);
+                    SetState(49);
                     return 1;
                 }
             }
@@ -106,7 +106,7 @@ void UnkStruct_020346f0::func_0203b3d4() {
 
 int UnkStruct_020346f0::func_0203b3a0(int b) {
     if (func_02042d58() == 34 && b < (mUnk_4b8->mUnk_04 << 9)) {
-        func_0203fd6c(20);
+        SetState(20);
         return 1;
     }
     return 0;
@@ -117,50 +117,50 @@ int UnkStruct_020346f0::func_0203b294(Vec3 *b) {
 
     switch (func_02042d58()) {
         case 44:
-            if (mUnk_618 != 25) {
+            if (mState != 25) {
                 mUnk_666 = 1;
-                func_0203fd6c(25);
+                SetState(25);
                 return 1;
             }
             break;
         case 45:
-            if (mUnk_618 != 25) {
+            if (mState != 25) {
                 mUnk_666 = 0;
-                func_0203fd6c(25);
+                SetState(25);
                 return 1;
             }
             break;
         case 51:
-            if (mUnk_618 != 17) {
-                mUnk_688 = b->x;
-                mUnk_68c = b->y;
-                mUnk_690 = b->z;
-                func_0203fd6c(17);
+            if (mState != 17) {
+                mTargetX = b->x;
+                mTargetY = b->y;
+                mTargetZ = b->z;
+                SetState(17);
                 return 1;
             }
             break;
         case 40:
-            c = func_0203f6b0();
+            c = TryPickRandomTarget();
             if (c != 0) {
-                func_0203fd6c(c);
+                SetState(c);
                 return 1;
             }
             break;
         case 55:
-            if (mUnk_618 != 27) {
-                func_0203fd6c(27);
+            if (mState != 27) {
+                SetState(27);
                 return 1;
             }
             break;
         case 59:
-            if (mUnk_618 != 54) {
-                func_0203fd6c(54);
+            if (mState != 54) {
+                SetState(54);
                 return 1;
             }
             break;
         case 60:
-            if (mUnk_618 != 43) {
-                func_0203fd6c(43);
+            if (mState != 43) {
+                SetState(43);
                 return 1;
             }
             break;
@@ -180,85 +180,85 @@ int UnkStruct_020346f0::func_0203aec8(int b, Vec3 *c, int d) {
             if (e != 0) {
                 if (func_02040288(this) != 0) {
                     mUnk_670 = 1;
-                    mUnk_6bc = d;
-                    func_02041624(func_02044854(d));
-                    func_0203fd6c(e);
+                    mHeading = d;
+                    SetFacing(func_02044854(d));
+                    SetState(e);
                     return 1;
                 }
             }
             break;
         case 36:
-            if (mUnk_618 != 12) {
+            if (mState != 12) {
                 if (func_02040288(this) != 0) {
-                    func_02041624(func_02044854(d));
-                    func_0203fd6c(12);
+                    SetFacing(func_02044854(d));
+                    SetState(12);
                     return 1;
                 }
             }
             break;
         case 54:
-            if (mUnk_618 != 13) {
+            if (mState != 13) {
                 if (func_02040288(this) != 0) {
-                    func_02041624(func_02044854(d));
-                    func_0203fd6c(13);
+                    SetFacing(func_02044854(d));
+                    SetState(13);
                     return 1;
                 }
             }
             break;
         case 46:
-            if (mUnk_618 != 22) {
-                mUnk_688 = c->x;
-                mUnk_68c = c->y;
-                mUnk_690 = c->z;
+            if (mState != 22) {
+                mTargetX = c->x;
+                mTargetY = c->y;
+                mTargetZ = c->z;
                 mUnk_669 = 0;
                 mUnk_710 = 0;
-                func_0203fd6c(22);
+                SetState(22);
                 return 1;
             }
             break;
         case 47:
-            if (mUnk_618 != 22) {
+            if (mState != 22) {
                 if (mUnk_626 == 0 || mUnk_65d == 0) {
-                    mUnk_688 = c->x;
-                    mUnk_68c = c->y;
-                    mUnk_690 = c->z;
+                    mTargetX = c->x;
+                    mTargetY = c->y;
+                    mTargetZ = c->z;
                     mUnk_669 = 1;
                     mUnk_710 = func_02042d28();
-                    func_0203fd6c(22);
+                    SetState(22);
                     return 1;
                 }
             }
             break;
         case 49:
-            if (mUnk_618 != 24) {
+            if (mState != 24) {
                 if (mUnk_626 == 0 || mUnk_65d == 0) {
                     mUnk_6a0 = mUnk_4b8->mUnk_28->mUnk_07;
-                    mUnk_6bc = d;
-                    func_02041624(func_02044854(d));
+                    mHeading = d;
+                    SetFacing(func_02044854(d));
                     func_020426a4();
-                    mUnk_688 = c->x;
-                    mUnk_68c = c->y;
-                    mUnk_690 = c->z;
-                    func_0203fd6c(24);
+                    mTargetX = c->x;
+                    mTargetY = c->y;
+                    mTargetZ = c->z;
+                    SetState(24);
                     return 1;
                 }
             }
             break;
         case 41:
-            if (mUnk_618 != 23) {
-                mUnk_688 = c->x;
-                mUnk_68c = c->y;
-                mUnk_690 = c->z;
-                func_0203fd6c(23);
+            if (mState != 23) {
+                mTargetX = c->x;
+                mTargetY = c->y;
+                mTargetZ = c->z;
+                SetState(23);
                 return 1;
             }
             break;
         case 35:
-            if (mUnk_618 != 51) {
-                mUnk_688 = c->x;
-                mUnk_68c = c->y;
-                mUnk_690 = c->z;
-                func_0203fd6c(51);
+            if (mState != 51) {
+                mTargetX = c->x;
+                mTargetY = c->y;
+                mTargetZ = c->z;
+                SetState(51);
                 return 1;
             }
             break;
@@ -266,29 +266,29 @@ int UnkStruct_020346f0::func_0203aec8(int b, Vec3 *c, int d) {
             mUnk_666 = 1;
             mUnk_667 = 1;
             mUnk_710 = func_02042d28();
-            func_0203fd6c(84);
+            SetState(84);
             return 1;
         case 43:
             mUnk_666 = 0;
             mUnk_667 = 1;
             mUnk_710 = func_02042d28();
-            func_0203fd6c(84);
+            SetState(84);
             return 1;
         case 56:
             if (mUnk_632 == 0) {
-                if (mUnk_618 != 52) {
+                if (mState != 52) {
                     if (func_02040288(this) != 0) {
-                        func_0203fd6c(52);
+                        SetState(52);
                         return 1;
                     }
                 }
             }
             break;
         case 63:
-            if (mUnk_618 != 14) {
+            if (mState != 14) {
                 if (func_02040288(this) != 0) {
-                    mUnk_6bc = d;
-                    func_02041624(func_02044854(d));
+                    mHeading = d;
+                    SetFacing(func_02044854(d));
                     g = func_02042d84() << 9;
                     if (b > g) {
                         g = b;
@@ -298,18 +298,18 @@ int UnkStruct_020346f0::func_0203aec8(int b, Vec3 *c, int d) {
                     f.y = p->y;
                     f.z = p->z;
                     func_0203a91c_inline(&f, g, d);
-                    mUnk_688 = f.x;
-                    mUnk_68c = f.y;
-                    mUnk_690 = f.z;
-                    func_0203fd6c(14);
+                    mTargetX = f.x;
+                    mTargetY = f.y;
+                    mTargetZ = f.z;
+                    SetState(14);
                     return 1;
                 }
             }
             break;
         case 57:
-            if (mUnk_618 != 32) {
+            if (mState != 32) {
                 if (func_02040288(this) != 0) {
-                    func_0203fd6c(32);
+                    SetState(32);
                     return 1;
                 }
             }
@@ -397,7 +397,7 @@ int UnkStruct_020346f0::func_0203ad30() {
     if (func_02042d58() == 37 && mUnk_682 == 0) {
         b = func_0203f9d0();
         if (b != 0) {
-            func_0203fd6c(b);
+            SetState(b);
             return 1;
         }
     }
@@ -409,56 +409,56 @@ int UnkStruct_020346f0::func_0203abfc() {
 
     switch (func_02042d58()) {
         case 44:
-            if (mUnk_618 != 25) {
+            if (mState != 25) {
                 mUnk_666 = 1;
-                func_0203fd6c(25);
+                SetState(25);
                 return 1;
             }
             break;
         case 45:
-            if (mUnk_618 != 25) {
+            if (mState != 25) {
                 mUnk_666 = 0;
-                func_0203fd6c(25);
+                SetState(25);
                 return 1;
             }
             break;
         case 33:
             if (vfunc_76()->y == 0) {
-                if (mUnk_618 != 25 && mUnk_618 != 29) {
+                if (mState != 25 && mState != 29) {
                     if (mUnk_682 == 0) {
-                        func_0203fd6c(29);
+                        SetState(29);
                     } else {
-                        func_0203fd6c(25);
+                        SetState(25);
                     }
                     return 1;
                 }
             }
             break;
         case 51:
-            if (mUnk_618 != 17) {
+            if (mState != 17) {
                 b = func_02044934();
-                mUnk_688 = b->x;
-                mUnk_68c = b->y;
-                mUnk_690 = b->z;
-                func_0203fd6c(17);
+                mTargetX = b->x;
+                mTargetY = b->y;
+                mTargetZ = b->z;
+                SetState(17);
                 return 1;
             }
             break;
         case 55:
-            if (mUnk_618 != 27) {
-                func_0203fd6c(27);
+            if (mState != 27) {
+                SetState(27);
                 return 1;
             }
             break;
         case 59:
-            if (mUnk_618 != 54) {
-                func_0203fd6c(54);
+            if (mState != 54) {
+                SetState(54);
                 return 1;
             }
             break;
         case 60:
-            if (mUnk_618 != 43) {
-                func_0203fd6c(43);
+            if (mState != 43) {
+                SetState(43);
                 return 1;
             }
             break;
@@ -467,8 +467,8 @@ int UnkStruct_020346f0::func_0203abfc() {
 }
 
 int UnkStruct_020346f0::func_0203abd4() {
-    if (func_02042d58() == 50 && mUnk_618 != 28) {
-        func_0203fd6c(28);
+    if (func_02042d58() == 50 && mState != 28) {
+        SetState(28);
         return 1;
     }
     return 0;
@@ -477,60 +477,60 @@ int UnkStruct_020346f0::func_0203abd4() {
 int UnkStruct_020346f0::func_0203aabc() {
     switch (func_02042d58()) {
         case 46:
-            if (mUnk_618 != 22) {
+            if (mState != 22) {
                 mUnk_669 = 0;
                 mUnk_710 = 0;
-                func_0203fd6c(22);
+                SetState(22);
                 return 1;
             }
             break;
         case 47:
-            if (mUnk_618 != 22) {
+            if (mState != 22) {
                 mUnk_669 = 1;
                 mUnk_710 = 0;
-                func_0203fd6c(22);
+                SetState(22);
                 return 1;
             }
             break;
         case 41:
-            if (mUnk_618 != 23) {
-                func_0203fd6c(23);
+            if (mState != 23) {
+                SetState(23);
                 return 1;
             }
             break;
         case 49:
-            if (mUnk_618 != 24) {
-                func_0203fd6c(24);
+            if (mState != 24) {
+                SetState(24);
                 return 1;
             }
             break;
         case 32:
-            if (mUnk_618 != 8) {
-                func_0203fd6c(8);
+            if (mState != 8) {
+                SetState(8);
                 return 1;
             }
             break;
         case 36:
-            if (mUnk_618 != 12) {
-                func_0203fd6c(12);
+            if (mState != 12) {
+                SetState(12);
                 return 1;
             }
             break;
         case 35:
-            if (mUnk_618 != 51) {
-                func_0203fd6c(51);
+            if (mState != 51) {
+                SetState(51);
                 return 1;
             }
             break;
         case 39:
-            if (mUnk_618 != 76) {
-                func_0203fd6c(76);
+            if (mState != 76) {
+                SetState(76);
                 return 1;
             }
             break;
         case 38:
-            if (mUnk_618 != 77) {
-                func_0203fd6c(77);
+            if (mState != 77) {
+                SetState(77);
                 return 1;
             }
             break;
@@ -555,7 +555,7 @@ int UnkStruct_020346f0::func_0203aa08() {
             if (func_02044920() > 300) {
                 break;
             }
-            if (mUnk_618 == 0) {
+            if (mState == 0) {
                 break;
             }
         case 4:
@@ -563,9 +563,9 @@ int UnkStruct_020346f0::func_0203aa08() {
             mUnk_671 = 1;
             break;
         default:
-            b = func_0203fcf4();
+            b = GetRestState();
             if (b == 5 || vfunc_76()->y == 0) {
-                func_0203fd6c((u16) b);
+                SetState((u16) b);
                 return 1;
             }
             break;

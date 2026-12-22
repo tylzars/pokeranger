@@ -4,32 +4,32 @@
 
 #pragma thumb on
 
-s32 UnkStruct_020346f0::func_02038ecc(s32 b) {
-    s32 c;
-    s32 d;
+s32 UnkStruct_020346f0::NextBobOffset(s32 speed) {
+    s32 offset;
+    s32 quarter;
 
-    switch (mUnk_4a4) {
+    switch (mMoveKind) {
         case 19:
-            c = (b >> 2) * data_020df688[(((mUnk_6fc & 0xffff) >> 4)) << 1] >> 12;
-            mUnk_6fc += 0x200;
-            return c;
+            offset = (speed >> 2) * data_020df688[(((mBobAngle & 0xffff) >> 4)) << 1] >> 12;
+            mBobAngle += 0x200;
+            return offset;
         case 15:
         case 17:
-            c = b * data_020df688[(((mUnk_6fc & 0xffff) >> 4)) << 1] >> 12;
-            mUnk_6fc += 0x800;
-            return c;
+            offset = speed * data_020df688[(((mBobAngle & 0xffff) >> 4)) << 1] >> 12;
+            mBobAngle += 0x800;
+            return offset;
         case 37:
-            if ((mUnk_6fc & 0xffff) == 0) {
-                d = b >> 2;
-                mUnk_700 = d + func_02044ab4(d);
+            if ((mBobAngle & 0xffff) == 0) {
+                quarter = speed >> 2;
+                mBobHeight = quarter + func_02044ab4(quarter);
             }
-            c = mUnk_700 * data_020df688[(((mUnk_6fc & 0xffff) >> 4)) << 1] >> 12;
-            mUnk_6fc += 0x400;
-            return c;
+            offset = mBobHeight * data_020df688[(((mBobAngle & 0xffff) >> 4)) << 1] >> 12;
+            mBobAngle += 0x400;
+            return offset;
         case 23:
             break;
     }
-    c = (b >> 2) * data_020df688[(((mUnk_6fc & 0xffff) >> 4)) << 1] >> 12;
-    mUnk_6fc += 0x200;
-    return c;
+    offset = (speed >> 2) * data_020df688[(((mBobAngle & 0xffff) >> 4)) << 1] >> 12;
+    mBobAngle += 0x200;
+    return offset;
 }

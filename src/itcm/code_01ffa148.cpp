@@ -93,7 +93,7 @@ extern "C" void func_01ffb1d4(UnkStruct_020346f0 *a) {
         *(Unk01ffb1d4A *) &v = *(Unk01ffb1d4A *) a->vfunc_76();
         b = a->mUnk_4b8->mUnk_24->mUnk_04;
         c = a->mUnk_4b8->mUnk_24->mUnk_05;
-        if ((u32) a->func_020415d8() >= 2) {
+        if ((u32) a->GetFacing() >= 2) {
             b = -b;
         }
         b += a->mUnk_2b2 >> 8;

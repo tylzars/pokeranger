@@ -16,8 +16,8 @@ void UnkStruct_020346f0::func_0203bf48() {
     if (b == 0) {
         b = 3;
     }
-    if (mUnk_4a4 == 0x23 && b == 3) {
+    if (mMoveKind == 0x23 && b == 3) {
         b = 4;
     }
-    func_0203fd6c(b);
+    SetState(b);
 }

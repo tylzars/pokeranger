@@ -8,49 +8,49 @@
 #include "main/code_0203a91c.h"
 #include "main/code_0204487c.h"
 
-u16 UnkStruct_020346f0::func_02039c4c(Vec3 *b, int c) {
-    u16 r = 0;
-    int t = func_020411d0();
-    if (func_0203a5a4()) {
-        if (mUnk_6d0) {
-            mUnk_6e4[1] = r;
+u16 UnkStruct_020346f0::AdvanceZigzagMove(Vec3 *move, int speed) {
+    u16 nextState = 0;
+    int distance = GetTargetDistance();
+    if (DecrementRetargetTimer()) {
+        if (mMoveStarting) {
+            mUnk_6e4[1] = nextState;
             mUnk_6e4[0] = 0xc91;
         }
-        mUnk_6d0 = 0;
+        mMoveStarting = 0;
         mUnk_6d3 = 0;
-        func_02041724(1);
-        mUnk_6dc = func_020414fc();
-        mUnk_6d6 = 60;
+        SetAnimation(1);
+        mTargetHeading = func_020414fc();
+        mRetargetTimer = 60;
     }
     if (mUnk_6e4[1] > 0x4000) {
         if (mUnk_6d2) {
-            r = func_0203fcf4();
+            nextState = GetRestState();
         } else {
             mUnk_6e4[0] = -mUnk_6e4[0];
             mUnk_6e4[1] = 0;
         }
     }
-    if (r == 0) {
-        mUnk_6e4[1] += c;
-        if (t < c * 25 && (mUnk_4a0 == 1 || mUnk_618 == 101)) {
-            mUnk_6bc = mUnk_6dc;
-            func_020415bc();
-            func_0203a91c(b, c, mUnk_6bc);
-            if (t < c * 4) {
+    if (nextState == 0) {
+        mUnk_6e4[1] += speed;
+        if (distance < speed * 25 && (mUnk_4a0 == 1 || mState == 101)) {
+            mHeading = mTargetHeading;
+            FaceHeading();
+            AddHeadingStep(move, speed, mHeading);
+            if (distance < speed * 4) {
                 mUnk_6d2 = 1;
-                r = func_0203fcf4();
+                nextState = GetRestState();
             }
         } else {
-            mUnk_6bc = func_0204487c(mUnk_6dc + mUnk_6e4[0]);
-            func_020415bc();
-            func_0203a91c(b, c, mUnk_6bc);
-            if (t < c * 8) {
+            mHeading = func_0204487c(mTargetHeading + mUnk_6e4[0]);
+            FaceHeading();
+            AddHeadingStep(move, speed, mHeading);
+            if (distance < speed * 8) {
                 mUnk_6d2 = 1;
             }
         }
-        if (r == 0 && mUnk_627) {
-            r = func_0203fcf4();
+        if (nextState == 0 && mUnk_627) {
+            nextState = GetRestState();
         }
     }
-    return r;
+    return nextState;
 }

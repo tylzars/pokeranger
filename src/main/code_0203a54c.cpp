@@ -2,20 +2,20 @@
 #include "main/code_02041714.h"
 
 void UnkStruct_020346f0::func_0203a54c() {
-    switch (func_02041714()) {
+    switch (GetAnimation()) {
         case 8:
-            func_02041724(3);
+            SetAnimation(3);
             break;
         case 3:
-            if (mUnk_4a4 == 36 && mUnk_4dc != 0) {
-                func_02041724(8);
+            if (mMoveKind == 36 && mUnk_4dc != 0) {
+                SetAnimation(8);
             }
             break;
         default:
             if (mUnk_4dc != 0) {
-                func_02041724(8);
+                SetAnimation(8);
             } else {
-                func_02041724(3);
+                SetAnimation(3);
             }
             break;
     }

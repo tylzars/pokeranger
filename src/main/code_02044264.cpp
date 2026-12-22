@@ -73,12 +73,12 @@ void UnkStruct_020346f0::func_02044504(u32 b) {
         func_02043124();
     } else if ((b & 0x100) != 0 && mUnk_4a0 == 0) {
         Vec3 *p = func_02044934();
-        mUnk_688 = p->x;
-        mUnk_68c = p->y;
-        mUnk_690 = p->z;
+        mTargetX = p->x;
+        mTargetY = p->y;
+        mTargetZ = p->z;
         mUnk_653 = 1;
-        mUnk_652 = 1;
-        func_0203fd6c(3);
+        mRunning = 1;
+        SetState(3);
     } else if ((b & 0x400) != 0) {
         mUnk_65d = 1;
         mUnk_8c |= 1;
@@ -106,7 +106,7 @@ void UnkStruct_020346f0::func_02044264(s32 b, s32 c) {
     r7 = mUnk_63d;
     if (mUnk_632 != 0) {
         mUnk_630 = 0;
-        func_0203fd6c(2);
+        SetState(2);
     }
     if (b > 255) {
         b = 255;
@@ -115,7 +115,7 @@ void UnkStruct_020346f0::func_02044264(s32 b, s32 c) {
     if (mUnk_63d != 0) {
         mUnk_63c = 1;
     }
-    switch (mUnk_618) {
+    switch (mState) {
         case 0x39:
         case 0x3a:
         case 0x3b:
@@ -135,11 +135,11 @@ void UnkStruct_020346f0::func_02044264(s32 b, s32 c) {
             switch (func_02042d08()) {
                 case 0x34:
                     mUnk_66c = 0;
-                    func_0203fd6c(0x21);
+                    SetState(0x21);
                     break;
                 case 0x35:
                     mUnk_66c = 1;
-                    func_0203fd6c(0x21);
+                    SetState(0x21);
                     break;
             }
     }

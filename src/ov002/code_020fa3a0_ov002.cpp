@@ -2927,7 +2927,7 @@ found:
                         r.mUnk_30[k].mUnk_00 = l->vfunc_5();
                         r.mUnk_30[k].mUnk_09 = 1;
                         func_02007830((Unk02003260G *) &r.mUnk_30[k].mUnk_0c, (Unk02003260A *) l);
-                        r.mUnk_30[k].mUnk_04 = l->mUnk_6bc;
+                        r.mUnk_30[k].mUnk_04 = l->mHeading;
                         r.mUnk_30[k].mUnk_08 = (l->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
                         k++;
                         if (k == 8) {

@@ -21,7 +21,7 @@
 #pragma thumb on
 
 int UnkStruct_020346f0::func_0203fc7c() {
-    switch (mUnk_4a4) {
+    switch (mMoveKind) {
         case 15:
         case 17:
         case 18:
@@ -44,13 +44,13 @@ int UnkStruct_020346f0::func_0203fc7c() {
 }
 
 int UnkStruct_020346f0::func_0203fc18() {
-    if (mUnk_618 == 8) {
+    if (mState == 8) {
         return 0;
     }
-    if (mUnk_618 == 9) {
+    if (mState == 9) {
         return 0;
     }
-    switch (mUnk_4a4) {
+    switch (mMoveKind) {
         case 0x1b:
         case 0x1c:
             if (mUnk_65d != 0) {
@@ -69,7 +69,7 @@ void UnkStruct_020346f0::func_0203fbd8() {
     func_02042acc();
     func_0203e94c();
     func_0206bcc0(&mUnk_2f8->mUnk_19b0, this);
-    func_0203fd6c(0x5c);
+    SetState(0x5c);
 }
 
 void UnkStruct_020346f0::func_0203fb9c() {
@@ -77,11 +77,11 @@ void UnkStruct_020346f0::func_0203fb9c() {
     mUnk_2b6 = 1;
     if (func_0203f354() == 0) {
         func_0203e94c();
-        func_0203fd6c(0x59);
+        SetState(0x59);
     }
 }
 
-int UnkStruct_020346f0::func_0203fa00() {
+int UnkStruct_020346f0::StartRunToViewEdge() {
     Vec3 w;
     s32 i;
     s32 j;
@@ -132,22 +132,22 @@ int UnkStruct_020346f0::func_0203fa00() {
             break;
     }
     if (mUnk_623 != 0) {
-        v.z += func_02042c94();
+        v.z += GetRandomHeight();
     }
-    mUnk_688 = v.x;
-    mUnk_68c = v.y;
-    mUnk_690 = v.z;
+    mTargetX = v.x;
+    mTargetY = v.y;
+    mTargetZ = v.z;
     mUnk_653 = 1;
-    mUnk_652 = 1;
+    mRunning = 1;
     if ((s32) mUnk_682 < 60) {
         mUnk_682 = 60;
     }
-    func_0203fd6c(0x53);
+    SetState(0x53);
     return 1;
 }
 
 int UnkStruct_020346f0::func_0203f9d0() {
-    if (mUnk_618 != 0x4b) {
+    if (mState != 0x4b) {
         UnkStruct_020346f0 *p = func_0203f908();
         if (p != 0) {
             func_02007830((Unk02003260G *) &mUnk_608, (Unk02003260A *) p);
@@ -201,8 +201,8 @@ void UnkStruct_020346f0::func_0203f858(UnkStruct_020346f0 *b) {
     } else {
         mUnk_418 &= 0xfffdffff;
     }
-    func_0203fd6c(0x34);
-    mUnk_61a = 10;
+    SetState(0x34);
+    mStep = 10;
 }
 
 s32 Yakumono::func_02002394() {

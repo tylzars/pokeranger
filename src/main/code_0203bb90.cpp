@@ -10,7 +10,7 @@
 u16 UnkStruct_020346f0::func_0203bb90() {
     u32 b = func_02042db4();
     u32 c = mUnk_682;
-    if (mUnk_618 == 0) {
+    if (mState == 0) {
         b = 100;
         c = 0;
     } else if (mUnk_2f8->vfunc_42() == 0) {
@@ -23,7 +23,7 @@ u16 UnkStruct_020346f0::func_0203bb90() {
                     if (mUnk_678 == 0) {
                         mUnk_678 = 1;
                         mUnk_710 = func_02042d84();
-                        return func_0203fcf4();
+                        return GetRestState();
                     }
                     mUnk_678 = 0;
                 }
@@ -32,7 +32,7 @@ u16 UnkStruct_020346f0::func_0203bb90() {
         case 27:
             if (func_02040288(this) != 0) {
                 if (func_02044ab4(100) < b) {
-                    mUnk_652 = 1;
+                    mRunning = 1;
                 }
             }
             break;
@@ -102,7 +102,7 @@ u16 UnkStruct_020346f0::func_0203bb90() {
                         }
                         break;
                     case 14:
-                        return func_0203f704();
+                        return PickOtherAsTarget();
                     case 18:
                         if (func_02040288(this) != 0) {
                             return 34;
@@ -145,7 +145,7 @@ u16 UnkStruct_020346f0::func_0203bb90() {
                         break;
                     case 25:
                         if (func_02040288(this) != 0) {
-                            s32 d = mUnk_6bc;
+                            s32 d = mHeading;
                             Vec3 *e = vfunc_76();
                             s32 h = e->x;
                             s32 i = e->y;
@@ -163,9 +163,9 @@ u16 UnkStruct_020346f0::func_0203bb90() {
                             }
                             f *= data_020df688[((((d << 16) / 0x6488 & 0xffff) >> 4) << 1) + 1];
                             j += -f >> 12;
-                            mUnk_688 = h;
-                            mUnk_68c = i;
-                            mUnk_690 = j;
+                            mTargetX = h;
+                            mTargetY = i;
+                            mTargetZ = j;
                             return 14;
                         }
                         break;

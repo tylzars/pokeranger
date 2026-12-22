@@ -46,7 +46,7 @@ void UnkStruct_020346f0::func_02041de0() {
     if (func_0203fdf4() == 0) {
         Vec3 v;
         Unk0206a318C o;
-        v = func_02041028(func_020415d8());
+        v = GetFacingPointPosition(GetFacing());
         func_0203ff9c(&o, this, mUnk_4b8->mUnk_28->mUnk_00, &v, 0, 0, 0xffff);
     }
 }

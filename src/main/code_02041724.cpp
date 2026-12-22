@@ -4,27 +4,27 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02041724(int b) {
-    int c = mUnk_3f8;
-    int d;
-    if (b != c) {
+void UnkStruct_020346f0::SetAnimation(int animation) {
+    int oldAnimation = mAnimation;
+    int facing;
+    if (animation != oldAnimation) {
         if (mUnk_4cc != 0) {
-            d = mUnk_3f4;
-            if (c == 3) {
-                if (d == 0) {
-                    d = 0;
+            facing = mFacing;
+            if (oldAnimation == 3) {
+                if (facing == 0) {
+                    facing = 0;
                 } else {
-                    d = 3;
+                    facing = 3;
                 }
-            } else if (c == 4) {
-                if (d == 0) {
-                    d = 1;
+            } else if (oldAnimation == 4) {
+                if (facing == 0) {
+                    facing = 1;
                 } else {
-                    d = 2;
+                    facing = 2;
                 }
             }
-            if (b == 3) {
-                switch (d) {
+            if (animation == 3) {
+                switch (facing) {
                     case 0:
                         func_02003d04((Unk02003260A *) this, 0, 1);
                         func_020053c8((UnkStruct_020053c8 *) this, 3);
@@ -43,11 +43,11 @@ void UnkStruct_020346f0::func_02041724(int b) {
                         break;
                 }
             } else {
-                func_020053c8((UnkStruct_020053c8 *) this, b);
-                func_02003d04((Unk02003260A *) this, d, 1);
+                func_020053c8((UnkStruct_020053c8 *) this, animation);
+                func_02003d04((Unk02003260A *) this, facing, 1);
             }
         } else {
-            func_020053c8((UnkStruct_020053c8 *) this, b);
+            func_020053c8((UnkStruct_020053c8 *) this, animation);
         }
     }
 }

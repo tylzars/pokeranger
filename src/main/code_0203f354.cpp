@@ -10,15 +10,15 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::func_0203f6b0() {
+int UnkStruct_020346f0::TryPickRandomTarget() {
     Vec3 v;
-    if (mUnk_618 != 0x32) {
+    if (mState != 0x32) {
         func_02040b80(&v, this);
-        mUnk_688 = v.x;
-        mUnk_68c = v.y;
-        mUnk_690 = v.z;
+        mTargetX = v.x;
+        mTargetY = v.y;
+        mTargetZ = v.z;
         mUnk_653 = 1;
-        mUnk_652 = 1;
+        mRunning = 1;
         return 0x32;
     }
     return 0;
@@ -29,7 +29,7 @@ int UnkStruct_020346f0::func_0203f354() {
     u32 r6 = func_02042d08();
     switch (vfunc_4()) {
         case 8:
-            if (mUnk_63d != 0 || mUnk_618 == 0x5c) {
+            if (mUnk_63d != 0 || mState == 0x5c) {
                 func_0202cd68(this, 6);
                 r5 = 0x5f;
             }
@@ -48,7 +48,7 @@ int UnkStruct_020346f0::func_0203f354() {
             r5 = 0x60;
             break;
         case 0x89:
-            if (mUnk_63d != 0 || mUnk_618 == 0x5c) {
+            if (mUnk_63d != 0 || mState == 0x5c) {
                 mUnk_6f3 = 0;
                 mUnk_6f0 = func_02044ab4(300) + 0x2d0;
                 mUnk_704 = (mUnk_706 = 0);
@@ -56,7 +56,7 @@ int UnkStruct_020346f0::func_0203f354() {
             }
             break;
         case 0xe4:
-            if (mUnk_618 != 0x5c) {
+            if (mState != 0x5c) {
                 return 1;
             }
             break;
@@ -66,10 +66,10 @@ int UnkStruct_020346f0::func_0203f354() {
             case 0x40:
                 mUnk_678 = 1;
                 mUnk_710 = func_02042ce8();
-                r5 = (u16) func_0203fcf4();
+                r5 = (u16) GetRestState();
                 break;
             case 0x28:
-                r5 = func_0203f6b0();
+                r5 = TryPickRandomTarget();
                 break;
             case 0x20:
                 mUnk_670 = 1;
@@ -82,7 +82,7 @@ int UnkStruct_020346f0::func_0203f354() {
                 }
                 break;
             case 0x38:
-                if (mUnk_632 == 0 && mUnk_618 != 0x34) {
+                if (mUnk_632 == 0 && mState != 0x34) {
                     r5 = 0x34;
                 }
                 break;
@@ -111,13 +111,13 @@ int UnkStruct_020346f0::func_0203f354() {
                 r5 = 0x2b;
                 break;
             case 0x3d:
-                if (mUnk_618 != 0x25) {
+                if (mState != 0x25) {
                     r5 = 0x25;
                 }
                 break;
             case 0x3f:
-                if (mUnk_618 != 0xe) {
-                    r5 = mUnk_6bc;
+                if (mState != 0xe) {
+                    r5 = mHeading;
                     Vec3 *p = vfunc_76();
                     s32 x = p->x;
                     s32 y = p->y;
@@ -139,9 +139,9 @@ int UnkStruct_020346f0::func_0203f354() {
                     t = ((r5 << 16) / 0x6488) & 0xffff;
                     m *= data_020df688[(t >> 4) * 2 + 1];
                     z += -m >> 12;
-                    mUnk_688 = x;
-                    mUnk_68c = y;
-                    mUnk_690 = z;
+                    mTargetX = x;
+                    mTargetY = y;
+                    mTargetZ = z;
                     r5 = 0xe;
                 }
                 break;
@@ -159,7 +159,7 @@ int UnkStruct_020346f0::func_0203f354() {
         if (r5 != 0x32) {
             mUnk_653 = 0;
         }
-        func_0203fd6c(r5);
+        SetState(r5);
         return 1;
     }
     return 0;

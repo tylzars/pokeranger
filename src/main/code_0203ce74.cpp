@@ -58,7 +58,7 @@ int func_0203d56c(UnkStruct_020346f0 *a) {
 }
 
 int func_0203d4f4(UnkStruct_020346f0 *a) {
-    switch (a->mUnk_618) {
+    switch (a->mState) {
         case 15:
         case 16:
         case 17:
@@ -66,15 +66,15 @@ int func_0203d4f4(UnkStruct_020346f0 *a) {
         case 75:
             return 1;
     }
-    if (a->mUnk_4a4 == 26) {
-        a->func_02041724(5);
-        a->func_0203fd6c(2);
+    if (a->mMoveKind == 26) {
+        a->SetAnimation(5);
+        a->SetState(2);
     } else {
         a->func_02041584();
-        a->func_0203fd6c(2);
+        a->SetState(2);
     }
-    a->mUnk_6bc = a->func_02041540();
-    a->func_020415bc();
+    a->mHeading = a->func_02041540();
+    a->FaceHeading();
     return 1;
 }
 
@@ -123,10 +123,10 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
     if (a->mUnk_674 != 0) {
         a->mUnk_674--;
     }
-    a->mUnk_734[a->mUnk_730] = *a->vfunc_76();
-    a->mUnk_730++;
-    if (a->mUnk_730 >= 41) {
-        a->mUnk_730 = 0;
+    a->mPositionHistory[a->mHistoryIndex] = *a->vfunc_76();
+    a->mHistoryIndex++;
+    if (a->mHistoryIndex >= 41) {
+        a->mHistoryIndex = 0;
     }
     if (a->mUnk_6f5 == 0 && func_0203cc28(a) == 0) {
         a->mUnk_6f5 = 1;
@@ -138,7 +138,7 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
             }
         }
         if (a->mUnk_686 < 0x258 && a->func_02042b98() != 0) {
-            switch (a->mUnk_618) {
+            switch (a->mState) {
                 case 44:
                 case 45:
                 case 54:

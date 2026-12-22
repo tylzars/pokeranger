@@ -1,10 +1,10 @@
 #include "main/code_0203fd6c.h"
 
-void UnkStruct_020346f0::func_0203fd6c(s32 b) {
-    mUnk_618 = b;
-    mUnk_61a = 0;
+void UnkStruct_020346f0::SetState(s32 state) {
+    mState = state;
+    mStep = 0;
     if (mUnk_4a0 == 2) {
-        switch (b) {
+        switch (state) {
             case 88:
             case 94:
             case 95:
@@ -17,7 +17,7 @@ void UnkStruct_020346f0::func_0203fd6c(s32 b) {
                 mUnk_66a = 0;
                 break;
         }
-        switch (b) {
+        switch (state) {
             case 57:
             case 58:
             case 59:

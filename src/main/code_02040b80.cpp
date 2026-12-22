@@ -23,7 +23,7 @@ int UnkStruct_020346f0::func_02040d28(Vec3 *b) {
 void func_02040b80(Vec3 *o, UnkStruct_020346f0 *a) {
     Vec3 v;
     Vec3 t;
-    func_02040d7c(&t, a);
+    GetFocusPosition(&t, a);
     *(Unk02040480A *) &v = *(Unk02040480A *) &t;
     v.z -= a->vfunc_76()->y;
     s32 r;

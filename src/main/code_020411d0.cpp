@@ -2,8 +2,8 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::func_020411d0() {
+int UnkStruct_020346f0::GetTargetDistance() {
     Vec3 *p = vfunc_76();
     Vec3 *q = vfunc_76();
-    return func_020446f0(p->x - mUnk_688, q->z - mUnk_690);
+    return func_020446f0(p->x - mTargetX, q->z - mTargetZ);
 }

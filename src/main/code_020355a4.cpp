@@ -16,7 +16,7 @@ void Map::vfunc_51() {}
 
 void UnkStruct_020346f0::func_02035678() {
     int b = func_02044044();
-    func_02041724(0);
+    SetAnimation(0);
     mUnk_636 = 0;
     mUnk_639 = 0;
     func_020441fc();
@@ -37,13 +37,13 @@ void UnkStruct_020346f0::func_02035678() {
         int c = vfunc_4();
         if (c == 231 || c == 233 || c == 235) {
             mUnk_2f8->vfunc_51();
-            func_0203fd6c(115);
+            SetState(115);
         } else {
             mUnk_710 = 1;
-            func_0203fd6c(94);
+            SetState(94);
         }
     } else if (func_0203f354() == 0) {
-        func_0203fd6c(2);
+        SetState(2);
     }
 }
 
@@ -66,7 +66,7 @@ void UnkStruct_020346f0::func_02035630() {
             b = 13;
             break;
     }
-    func_02041724(b);
+    SetAnimation(b);
 }
 
 void UnkStruct_020346f0::func_020355a4() {

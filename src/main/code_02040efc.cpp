@@ -18,7 +18,7 @@ void UnkStruct_020346f0::func_02040efc(s32 b) {
         x = p->mUnk_05;
         y = p->mUnk_06;
         z = p->mUnk_07;
-        if ((u32) func_020415d8() >= 2) {
+        if ((u32) GetFacing() >= 2) {
             x = -x;
         }
         x = (x + (mUnk_2b2 >> 8)) << 9;

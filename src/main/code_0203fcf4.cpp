@@ -1,7 +1,7 @@
 #include "main/code_0203fcf4.h"
 
-s32 UnkStruct_020346f0::func_0203fcf4() {
-    switch (mUnk_4a4) {
+s32 UnkStruct_020346f0::GetRestState() {
+    switch (mMoveKind) {
         case 15:
         case 17:
         case 18:

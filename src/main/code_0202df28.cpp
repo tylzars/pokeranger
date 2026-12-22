@@ -134,12 +134,12 @@ void func_0202df28(UnkStruct_020346f0 *a, Unk020655e0 *b, UnkStruct_020346f0 *c)
         if (func_02065658(b) == 29) {
             a->func_020426a4();
             Vec3 *v = c->vfunc_76();
-            a->mUnk_688 = v->x;
-            a->mUnk_68c = v->y;
-            a->mUnk_690 = v->z;
+            a->mTargetX = v->x;
+            a->mTargetY = v->y;
+            a->mTargetZ = v->z;
             a->mUnk_653 = 1;
-            a->mUnk_652 = 1;
-            a->func_0203fd6c(3);
+            a->mRunning = 1;
+            a->SetState(3);
         }
     }
 }

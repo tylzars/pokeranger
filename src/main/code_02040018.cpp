@@ -21,7 +21,7 @@ void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a) {
     d = d + d;
     Vec3 p;
     Vec3 t;
-    func_02040d7c(&t, a);
+    GetFocusPosition(&t, a);
     *(Unk02040480A *) &p = *(Unk02040480A *) &t;
     Vec3 w;
     w.x = p.x;
@@ -155,7 +155,7 @@ void func_02040720(Vec3 *o, UnkStruct_020346f0 *a) {
     Vec3 r;
     if (x->mUnk_4a0 == 0) {
         Vec3 t = x->mUnk_5f8;
-        s32 g = a->func_0204124c();
+        s32 g = a->GetHomeAreaExtent();
         r.y = t.y;
         s32 h = g >> 3;
         s32 z = t.z;
@@ -421,7 +421,7 @@ static inline s32 func_02040310_inline(UnkStruct_020346f0 *a) {
     Vec3 w;
     {
         Vec3 v;
-        func_02040d7c(&v, a);
+        GetFocusPosition(&v, a);
         w.x = v.x;
         w.y = v.y;
         w.z = v.z;

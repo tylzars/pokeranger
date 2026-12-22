@@ -28,10 +28,10 @@ void UnkStruct_020346f0::func_0203bb00() {
     } else {
         b = 3;
     }
-    if ((mUnk_4a4 == 32 || mUnk_4a4 == 35) && b == 3) {
+    if ((mMoveKind == 32 || mMoveKind == 35) && b == 3) {
         b = 4;
     }
-    func_0203fd6c(b);
+    SetState(b);
 }
 
 int UnkStruct_020346f0::func_0203b908() {
@@ -43,15 +43,15 @@ int UnkStruct_020346f0::func_0203b908() {
                 if (mUnk_678 == 0) {
                     mUnk_678 = 1;
                     mUnk_710 = func_02042d84();
-                    return (u16) func_0203fcf4();
+                    return (u16) GetRestState();
                 }
                 mUnk_678 = 0;
                 break;
             case 27:
-                mUnk_652 = 1;
+                mRunning = 1;
                 break;
             case 14:
-                return func_0203f704();
+                return PickOtherAsTarget();
             case 9:
                 if (mUnk_680 == 0) {
                     return 35;
@@ -81,12 +81,12 @@ int UnkStruct_020346f0::func_0203b908() {
             case 4: {
                 s32 d = func_0204115c();
                 if (d > func_02043d84()) {
-                    Vec3 *e = &mUnk_5f8;
-                    mUnk_688 = e->x;
-                    mUnk_68c = e->y;
-                    mUnk_690 = e->z;
+                    Vec3 *e = &mHomePosition;
+                    mTargetX = e->x;
+                    mTargetY = e->y;
+                    mTargetZ = e->z;
                     mUnk_653 = 1;
-                    mUnk_652 = 1;
+                    mRunning = 1;
                     return 3;
                 }
             } break;
@@ -115,9 +115,9 @@ int UnkStruct_020346f0::func_0203b908() {
     if (c != 0 && func_02044ab4(100) < c) {
         Vec3 *p = func_02044934();
         Vec3 *q = func_02044934();
-        s32 d = func_020446f0(p->x - mUnk_5f8.x, q->z - mUnk_5f8.z);
-        if (d < func_0204124c()) {
-            int r = func_0203f6b0();
+        s32 d = func_020446f0(p->x - mHomePosition.x, q->z - mHomePosition.z);
+        if (d < GetHomeAreaExtent()) {
+            int r = TryPickRandomTarget();
             if (r != 0) {
                 return r;
             }
@@ -164,9 +164,9 @@ int UnkStruct_020346f0::func_0203b740(int e) {
     Vec3 *q;
     if (data_020f18ac->mUnk_7468 != 0 || mUnk_464 != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
         if (mUnk_623 != 0 || vfunc_76()->y <= 0) {
-            if (mUnk_618 != 1) {
+            if (mState != 1) {
                 func_0203fe8c();
-                func_0203fd6c(1);
+                SetState(1);
             }
             return 1;
         }
@@ -184,10 +184,10 @@ int UnkStruct_020346f0::func_0203b740(int e) {
     if (mUnk_661 == 0 && b > 0x1800) {
         if (b > func_02043d44()) {
             mUnk_2b6 = 2;
-            mUnk_652 = 1;
+            mRunning = 1;
         }
-        if (mUnk_618 != 3) {
-            func_0203fd6c(3);
+        if (mState != 3) {
+            SetState(3);
             return 1;
         }
     } else {
@@ -195,7 +195,7 @@ int UnkStruct_020346f0::func_0203b740(int e) {
             mUnk_661 = 1;
         }
         mUnk_2b6 = 1;
-        mUnk_652 = 0;
+        mRunning = 0;
     }
     return 0;
 }
@@ -257,7 +257,7 @@ int UnkStruct_020346f0::func_0203b534() {
                 int f = vfunc_7();
                 if (f == p->vfunc_7()) {
                     c++;
-                    if (p->mUnk_618 != 0x34) {
+                    if (p->mState != 0x34) {
                         d++;
                         if (func_02040288(p) != 0) {
                             e++;
@@ -271,7 +271,7 @@ int UnkStruct_020346f0::func_0203b534() {
                 if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mUnk_4a0 == 2 && p->mUnk_632 != 0) {
                     int g = vfunc_7();
                     if (g == p->vfunc_7()) {
-                        if (p->mUnk_618 != 0x34) {
+                        if (p->mState != 0x34) {
                             p->func_02043af4();
                         }
                     }
@@ -280,8 +280,8 @@ int UnkStruct_020346f0::func_0203b534() {
             func_02043af4();
             return 1;
         }
-        if (c == 0 && mUnk_618 != 0x34) {
-            func_0203fd6c(0x34);
+        if (c == 0 && mState != 0x34) {
+            SetState(0x34);
             return 1;
         }
     }

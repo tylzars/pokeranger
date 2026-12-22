@@ -1,19 +1,19 @@
 #include "main/code_0203a91c.h"
 
-void UnkStruct_020346f0::func_0203a91c(Vec3 *b, int c, int d) {
-    s32 e;
-    s32 f;
+void UnkStruct_020346f0::AddHeadingStep(Vec3 *move, int length, int angle) {
+    s32 trig;
+    s32 index;
 
-    if (d >= 0) {
-        e = data_020df688[((((d << 16) / 0x6488) & 0xffff) >> 4) << 1];
+    if (angle >= 0) {
+        trig = data_020df688[((((angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
     } else {
-        e = -data_020df688[((((-d << 16) / 0x6488) & 0xffff) >> 4) << 1];
+        trig = -data_020df688[((((-angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
     }
-    if (d < 0) {
-        d = -d;
+    if (angle < 0) {
+        angle = -angle;
     }
-    b->x = b->x + (-(e * c) >> 12);
-    f = (((d << 16) / 0x6488) & 0xffff) >> 4;
-    e = data_020df688[(f << 1) + 1];
-    b->z = b->z + (-(e * c) >> 12);
+    move->x = move->x + (-(trig * length) >> 12);
+    index = (((angle << 16) / 0x6488) & 0xffff) >> 4;
+    trig = data_020df688[(index << 1) + 1];
+    move->z = move->z + (-(trig * length) >> 12);
 }

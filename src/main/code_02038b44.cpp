@@ -14,148 +14,148 @@
 
 #pragma thumb on
 
-u16 UnkStruct_020346f0::func_02038b44(Vec3 *b, s32 c) {
-    u16 r = 0;
-    s32 d = func_020411d0();
-    if (func_0203a5a4()) {
-        if (mUnk_6d0) {
+u16 UnkStruct_020346f0::func_02038b44(Vec3 *move, s32 speed) {
+    u16 nextState = 0;
+    s32 distance = GetTargetDistance();
+    if (DecrementRetargetTimer()) {
+        if (mMoveStarting) {
             mUnk_6da = 0;
-            mUnk_6d0 = 0;
+            mMoveStarting = 0;
         }
-        switch (mUnk_618) {
+        switch (mState) {
             case 22:
-                mUnk_6c4 = 0;
+                mTargetHeight = 0;
                 break;
             case 11:
-                mUnk_6c4 = func_02042c94();
+                mTargetHeight = GetRandomHeight();
                 break;
             case 101:
                 break;
             default:
                 switch (vfunc_4()) {
                     case 8:
-                        mUnk_6c4 = func_02042c94();
+                        mTargetHeight = GetRandomHeight();
                         break;
                     case 6:
-                        mUnk_6c4 = 0;
+                        mTargetHeight = 0;
                         break;
                     case 219:
                         if (mUnk_623) {
-                            mUnk_6c4 = func_02042c94();
+                            mTargetHeight = GetRandomHeight();
                         } else {
-                            mUnk_6c4 = 0;
+                            mTargetHeight = 0;
                         }
                         break;
                     default:
-                        if (d >= 0xa000) {
-                            mUnk_6c4 = func_02042c94();
+                        if (distance >= 0xa000) {
+                            mTargetHeight = GetRandomHeight();
                         } else {
-                            mUnk_6c4 = 0;
+                            mTargetHeight = 0;
                         }
                         break;
                 }
                 break;
         }
-        if (mUnk_618 == 11) {
+        if (mState == 11) {
             func_0203a54c();
         } else {
-            if (mUnk_6c4 > 0 || vfunc_76()->y > 0) {
-                if (func_02041714() != 13) {
+            if (mTargetHeight > 0 || vfunc_76()->y > 0) {
+                if (GetAnimation() != 13) {
                     if (mUnk_4f8) {
-                        func_02041724(15);
+                        SetAnimation(15);
                     } else {
-                        func_02041724(13);
+                        SetAnimation(13);
                     }
                 }
             } else {
-                if (func_02041714() == 13) {
+                if (GetAnimation() == 13) {
                     if (mUnk_4f4) {
-                        func_02041724(14);
+                        SetAnimation(14);
                     } else {
-                        func_02041724(1);
+                        SetAnimation(1);
                     }
                 } else {
-                    func_02041724(1);
+                    SetAnimation(1);
                 }
             }
         }
         s32 e;
-        if (mUnk_6c4 - vfunc_76()->y < 0) {
-            e = -(mUnk_6c4 - vfunc_76()->y);
+        if (mTargetHeight - vfunc_76()->y < 0) {
+            e = -(mTargetHeight - vfunc_76()->y);
         } else {
-            e = mUnk_6c4 - vfunc_76()->y;
+            e = mTargetHeight - vfunc_76()->y;
         }
         e = e / 60;
         if (e < 68) {
             e = 68;
         }
         mUnk_6e4[0] = e;
-        mUnk_6dc = func_020414fc();
-        mUnk_6d6 = 300;
+        mTargetHeading = func_020414fc();
+        mRetargetTimer = 300;
     }
     if (func_020020d4(&mUnk_2a8, mUnk_38)) {
         mUnk_6da = 0;
-        if (mUnk_618 == 11) {
+        if (mState == 11) {
             func_0203a54c();
         } else {
-            switch (func_02041714()) {
+            switch (GetAnimation()) {
                 case 15:
-                    func_02041724(13);
+                    SetAnimation(13);
                     break;
                 case 14:
-                    func_02041724(1);
+                    SetAnimation(1);
                     break;
             }
         }
     }
     func_0203a4dc();
-    if (vfunc_76()->y < mUnk_6c4) {
-        b->y = mUnk_6e4[0];
+    if (vfunc_76()->y < mTargetHeight) {
+        move->y = mUnk_6e4[0];
     }
-    if (vfunc_76()->y > mUnk_6c4) {
-        b->y = -mUnk_6e4[0];
+    if (vfunc_76()->y > mTargetHeight) {
+        move->y = -mUnk_6e4[0];
     }
-    if (b->y > 0) {
-        if (b->y + vfunc_76()->y > mUnk_6c4) {
-            b->y = mUnk_6c4 - vfunc_76()->y;
+    if (move->y > 0) {
+        if (move->y + vfunc_76()->y > mTargetHeight) {
+            move->y = mTargetHeight - vfunc_76()->y;
         }
     }
-    if (b->y < 0) {
-        if (b->y + vfunc_76()->y < 0) {
-            b->y = -vfunc_76()->y;
+    if (move->y < 0) {
+        if (move->y + vfunc_76()->y < 0) {
+            move->y = -vfunc_76()->y;
         }
     }
-    if (mUnk_6c4 == 0) {
+    if (mTargetHeight == 0) {
         if (vfunc_76()->y == 0) {
-            func_02041724(1);
+            SetAnimation(1);
         }
     }
-    if (mUnk_618 != 101) {
-        s32 g = func_02041714();
+    if (mState != 101) {
+        s32 g = GetAnimation();
         if (g == 3 || g == 13) {
-            c = func_02041324();
+            speed = GetRunSpeed();
         }
     }
-    func_0203a91c(b, c, mUnk_6bc);
-    if (d < c * 2) {
-        b->x = b->z = 0;
-        if (mUnk_6c4 == vfunc_76()->y) {
-            s32 h = func_02041714();
+    AddHeadingStep(move, speed, mHeading);
+    if (distance < speed * 2) {
+        move->x = move->z = 0;
+        if (mTargetHeight == vfunc_76()->y) {
+            s32 h = GetAnimation();
             if (h != 14 && h != 15) {
-                r = func_0203fcf4();
+                nextState = GetRestState();
             }
         }
-    } else if (d < c * 60) {
-        s32 i = func_02044728(mUnk_6bc, mUnk_6dc, 0x3243);
+    } else if (distance < speed * 60) {
+        s32 i = func_02044728(mHeading, mTargetHeading, 0x3243);
         if (i < 0) {
             i = -i;
         }
         if (i >= 0xc91) {
-            b->x = b->z = 0;
+            move->x = move->z = 0;
         }
     }
-    if (r == 0 && mUnk_627) {
-        r = func_0203fcf4();
+    if (nextState == 0 && mUnk_627) {
+        nextState = GetRestState();
     }
-    return r;
+    return nextState;
 }

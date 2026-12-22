@@ -4,11 +4,11 @@
 #include "main/code_020411d0.h"
 #include "main/code_0203fcf4.h"
 
-u16 UnkStruct_020346f0::func_02039ed8(Vec3 *b, int c) {
-    mUnk_6bc = func_020414fc();
-    func_020415bc();
-    if (func_020411d0() < c * 2) {
-        return func_0203fcf4();
+u16 UnkStruct_020346f0::func_02039ed8(Vec3 *move, int speed) {
+    mHeading = func_020414fc();
+    FaceHeading();
+    if (GetTargetDistance() < speed * 2) {
+        return GetRestState();
     }
     return 43;
 }

@@ -10,7 +10,7 @@
 
 void UnkStruct_020346f0::func_0203e924() {
     mUnk_418 &= ~0x10;
-    func_0203fd6c(0x73);
+    SetState(0x73);
     mUnk_418 |= 4;
 }
 

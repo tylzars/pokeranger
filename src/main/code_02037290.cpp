@@ -27,37 +27,37 @@ void UnkStruct_020346f0::func_0203750c(Vec3 *b) {
     s32 e;
     s32 f;
 
-    switch (mUnk_61a) {
+    switch (mStep) {
         case 0:
-            func_02040d7c(&c, this);
+            GetFocusPosition(&c, this);
             d.x = c.x;
             d.y = c.y;
             d.z = c.z;
             mUnk_6c0 = func_0204487c(func_020414c8(&d));
-            if (func_02041714() == 8) {
-                mUnk_61a = 2;
+            if (GetAnimation() == 8) {
+                mStep = 2;
             } else {
-                mUnk_61a = 1;
+                mStep = 1;
             }
             break;
         case 1:
-            e = func_02044728(mUnk_6bc, mUnk_6c0, 0x3243);
+            e = func_02044728(mHeading, mUnk_6c0, 0x3243);
             if (e < 0) {
                 e = -e;
             }
             if (e < 0x648) {
-                func_0203fd6c(8);
+                SetState(8);
                 break;
             }
-            f = mUnk_6bc;
-            mUnk_6bc = func_0204487c(f + func_02044728(f, mUnk_6c0, func_02042b68()));
-            func_020415bc();
+            f = mHeading;
+            mHeading = func_0204487c(f + func_02044728(f, mUnk_6c0, GetTurnSpeed()));
+            FaceHeading();
             break;
         case 2:
             if (func_020020d4(&mUnk_2a8, mUnk_38)) {
-                mUnk_6bc = mUnk_6c0;
-                func_020415bc();
-                func_0203fd6c(8);
+                mHeading = mUnk_6c0;
+                FaceHeading();
+                SetState(8);
             }
             break;
     }
@@ -66,10 +66,10 @@ void UnkStruct_020346f0::func_0203750c(Vec3 *b) {
 void UnkStruct_020346f0::func_02037400(Vec3 *b) {
     u32 c;
 
-    switch (mUnk_61a) {
+    switch (mStep) {
         case 0:
-            mUnk_6c8 += mUnk_604;
-            b->y = mUnk_6c8;
+            mVelocityY += mUnk_604;
+            b->y = mVelocityY;
             if (b->y + vfunc_76()->y < 0) {
                 b->y = -vfunc_76()->y;
                 func_02042e3c(1);
@@ -81,7 +81,7 @@ void UnkStruct_020346f0::func_02037400(Vec3 *b) {
                     ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(0x40);
                 }
                 mUnk_61c = 10;
-                mUnk_61a = 1;
+                mStep = 1;
             }
             break;
         case 1:
@@ -89,13 +89,13 @@ void UnkStruct_020346f0::func_02037400(Vec3 *b) {
                 if (mUnk_4a0 == 0) {
                     func_0203fe8c();
                     Vec3 *p = func_02044934();
-                    mUnk_688 = p->x;
-                    mUnk_68c = p->y;
-                    mUnk_690 = p->z;
+                    mTargetX = p->x;
+                    mTargetY = p->y;
+                    mTargetZ = p->z;
                     mUnk_653 = 1;
-                    func_0203fd6c(3);
+                    SetState(3);
                 } else {
-                    func_0203fd6c(2);
+                    SetState(2);
                 }
             }
             break;
@@ -105,52 +105,52 @@ void UnkStruct_020346f0::func_02037400(Vec3 *b) {
 void UnkStruct_020346f0::func_02037290(Vec3 *b) {
     s32 c;
 
-    switch (mUnk_61a) {
+    switch (mStep) {
         case 0:
             func_02041584();
             func_02042e7c();
-            mUnk_6bc = func_020414fc();
-            func_020415bc();
-            if (mUnk_618 == 16 || mUnk_618 == 18) {
-                if (mUnk_618 == 16) {
-                    mUnk_6c8 = 0;
+            mHeading = func_020414fc();
+            FaceHeading();
+            if (mState == 16 || mState == 18) {
+                if (mState == 16) {
+                    mVelocityY = 0;
                 } else {
-                    mUnk_6c8 = 0x1000;
+                    mVelocityY = 0x1000;
                 }
-                mUnk_6cc = func_020413e4(this, 0x1000);
+                mFallAccel = ComputeFallAccel(this, 0x1000);
                 mUnk_710 = func_020413cc(this, 0x400);
             } else {
-                mUnk_6c8 = func_02042b4c();
-                mUnk_6cc = mUnk_604;
-                mUnk_710 = func_02041324();
+                mVelocityY = GetJumpVelocity();
+                mFallAccel = mUnk_604;
+                mUnk_710 = GetRunSpeed();
             }
-            mUnk_61a = 1;
+            mStep = 1;
             break;
         case 1:
-            b->y = mUnk_6c8;
-            func_0203a91c(b, mUnk_710, mUnk_6bc);
-            mUnk_6c8 += mUnk_6cc;
+            b->y = mVelocityY;
+            AddHeadingStep(b, mUnk_710, mHeading);
+            mVelocityY += mFallAccel;
             if (b->y + vfunc_76()->y < 0) {
                 b->y = -vfunc_76()->y;
                 func_02042e3c(1);
                 mUnk_624 = 0;
-                if (mUnk_618 == 18) {
+                if (mState == 18) {
                     mUnk_6c0 = func_02041540();
-                    mUnk_61a = 2;
+                    mStep = 2;
                 } else {
-                    func_0203fd6c(2);
+                    SetState(2);
                 }
             }
             break;
         case 2:
-            mUnk_6bc = mUnk_6c0;
-            func_020415bc();
-            c = func_02044728(mUnk_6bc, mUnk_6c0, 0x3243);
+            mHeading = mUnk_6c0;
+            FaceHeading();
+            c = func_02044728(mHeading, mUnk_6c0, 0x3243);
             if (c < 0) {
                 c = -c;
             }
             if (c < 0x648) {
-                func_0203fd6c(2);
+                SetState(2);
             }
             break;
     }

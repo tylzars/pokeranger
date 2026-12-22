@@ -106,8 +106,8 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_608 = 0;
     a->mUnk_610.mUnk_00 = 0;
     a->mUnk_610.mUnk_04 = 0;
-    a->mUnk_618 = 0;
-    a->mUnk_61a = 0;
+    a->mState = 0;
+    a->mStep = 0;
     a->mUnk_61c = 0;
     a->mUnk_61e = 0;
     a->mUnk_620 = 0;
@@ -147,13 +147,13 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_648.mUnk_00 = 0;
     a->mUnk_650 = 0;
     a->mUnk_651 = 0;
-    a->mUnk_652 = 0;
+    a->mRunning = 0;
     a->mUnk_653 = 0;
     a->mUnk_654 = 0;
     a->mUnk_655 = 0;
     a->mUnk_656 = 0;
     a->mUnk_657 = 0;
-    a->mUnk_658 = 0;
+    a->mSlowed = 0;
     a->mUnk_659 = 0;
     a->mUnk_65a = 0;
     a->mUnk_65b = 0;
@@ -196,20 +196,20 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_686 = 0;
     a->mUnk_6a0 = 0;
     a->mUnk_6b0.x = a->mUnk_6b0.y = a->mUnk_6b0.z = 0;
-    a->mUnk_6bc = 0;
+    a->mHeading = 0;
     a->mUnk_6c0 = 0;
-    a->mUnk_6c4 = 0;
-    a->mUnk_6c8 = 0;
-    a->mUnk_6cc = 0;
-    a->mUnk_6d0 = 0;
+    a->mTargetHeight = 0;
+    a->mVelocityY = 0;
+    a->mFallAccel = 0;
+    a->mMoveStarting = 0;
     a->mUnk_6d1 = 0;
     a->mUnk_6d2 = 0;
     a->mUnk_6d3 = 0;
     a->mUnk_6d4 = 0;
-    a->mUnk_6d6 = 0;
+    a->mRetargetTimer = 0;
     a->mUnk_6d8 = 0;
     a->mUnk_6da = 0;
-    a->mUnk_6dc = 0;
+    a->mTargetHeading = 0;
     a->mUnk_6e0 = 0;
     a->mUnk_6ec = 0;
     a->mUnk_6f0 = 0;
@@ -219,8 +219,8 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_6f5 = 0;
     a->mUnk_6f6 = 0;
     a->mUnk_6f8 = 0;
-    a->mUnk_6fc = 0;
-    a->mUnk_700 = 0;
+    a->mBobAngle = 0;
+    a->mBobHeight = 0;
     a->mUnk_704 = 0;
     a->mUnk_706 = 0;
     a->mUnk_708 = 0;
@@ -281,9 +281,9 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->vfunc_74(&v);
     func_0200702c((Unk02007010 *) &a->mUnk_08, &v);
     a->mUnk_5f4 = b->mUnk_18;
-    a->mUnk_5f8.x = v.x;
-    a->mUnk_5f8.y = v.y;
-    a->mUnk_5f8.z = v.z;
+    a->mHomePosition.x = v.x;
+    a->mHomePosition.y = v.y;
+    a->mHomePosition.z = v.z;
     a->mUnk_4ac = b->mUnk_26;
     a->mUnk_4ae = b->mUnk_24;
     Vec3 t;
@@ -293,8 +293,8 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_78.z = t.z;
     a->mUnk_418 |= 0x10;
     a->func_02040efc(1);
-    a->mUnk_6bc = a->mUnk_5f4;
-    a->func_020415bc();
+    a->mHeading = a->mUnk_5f4;
+    a->FaceHeading();
     if (a->mUnk_498 != 0) {
         func_02044efc(a->mUnk_498, &v);
     }
@@ -323,7 +323,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
             break;
     }
     a->mUnk_404 = 4;
-    a->mUnk_3d0 = a->func_02041378();
+    a->mUnk_3d0 = a->GetWalkSpeed();
     a->mUnk_3d4 = 0x7fffffff;
     a->mUnk_3d8 = 204;
     a->mUnk_3dc = 0x860;
@@ -354,15 +354,15 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     for (i = 0; i < 2; i++) {
         (&a->mUnk_710)[i] = 0;
     }
-    a->mUnk_730 = 0;
+    a->mHistoryIndex = 0;
     for (i = 0; i < 41; i++) {
-        a->mUnk_734[i].x = v.x;
-        a->mUnk_734[i].y = v.y;
-        a->mUnk_734[i].z = v.z;
+        a->mPositionHistory[i].x = v.x;
+        a->mPositionHistory[i].y = v.y;
+        a->mPositionHistory[i].z = v.z;
     }
-    a->mUnk_688 = 0;
-    a->mUnk_68c = 0;
-    a->mUnk_690 = 0;
+    a->mTargetX = 0;
+    a->mTargetY = 0;
+    a->mTargetZ = 0;
     Vec3 w;
     func_020b1468(&w, 0, 0, 0);
     {
@@ -435,7 +435,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     a->mUnk_4b8 = (Unk0203f27cB *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_00;
     func_02090a4c((Unk02090a0c *) &a->mUnk_520, (a->mUnk_4b8->mUnk_24->mUnk_02 << 9) / 2);
     a->mUnk_3e8 = a->mUnk_4b8->mUnk_04 << 9;
-    a->mUnk_604 = func_020413e4(a, a->mUnk_4b8->mUnk_0e);
+    a->mUnk_604 = ComputeFallAccel(a, a->mUnk_4b8->mUnk_0e);
     a->mUnk_63e = a->mUnk_4b8->mUnk_1f;
     if (a->mUnk_4a0 == 2) {
         a->mUnk_62c = a->mUnk_4b8->mUnk_24->mUnk_09;
@@ -443,10 +443,10 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     u8 x = a->mUnk_4b8->mUnk_08;
     a->mUnk_354 = 0;
     a->mUnk_368 = x;
-    a->mUnk_4a4 = a->mUnk_4b8->mUnk_01;
+    a->mMoveKind = a->mUnk_4b8->mUnk_01;
     a->mUnk_623 = a->mUnk_625 = a->mUnk_626 = 0;
     a->mUnk_65d = 0;
-    switch (a->mUnk_4a4) {
+    switch (a->mMoveKind) {
         case 2:
         case 14:
         case 15:
@@ -491,7 +491,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
             a->mUnk_498->mUnk_65 &= ~1;
         }
         for (i = 0; i < ((const Unk02044bd4 *) a->mUnk_498)->mUnk_00->mUnk_00; i++) {
-            if (a->mUnk_4a4 == 30) {
+            if (a->mMoveKind == 30) {
                 Unk02044bd4 *m = a->mUnk_498;
                 if (m->mUnk_00 != 0 && i <= m->mUnk_00->mUnk_00) {
                     ((Unk02005450 *) m->mUnk_214[i].mUnk_00)->mUnk_84 |= 1;
@@ -504,10 +504,10 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
             }
         }
     }
-    func_020053c8((UnkStruct_020053c8 *) a, a->mUnk_3f8);
+    func_020053c8((UnkStruct_020053c8 *) a, a->mAnimation);
     func_02007048((Billboard *) ((u8 *) a + 8));
-    a->mUnk_3f4 = 0;
-    a->func_020415bc();
+    a->mFacing = 0;
+    a->FaceHeading();
 }
 
 void func_0202cbec(UnkStruct_020346f0 *a) {
@@ -561,11 +561,11 @@ void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {
     } else {
         reg_G3_POLYGON_ATTR = (c << 16) | 0x100000c0;
     }
-    i = a->mUnk_730 - b;
+    i = a->mHistoryIndex - b;
     while (i < 0) {
         i += 41;
     }
-    Vec3 v = a->mUnk_734[i];
+    Vec3 v = a->mPositionHistory[i];
     Vec3 w = *a->vfunc_76();
     func_0200702c((Unk02007010 *) ((u8 *) a + 8), &v);
     func_01ff838c((Billboard *) ((u8 *) a + 8));

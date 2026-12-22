@@ -4,10 +4,10 @@
 void UnkStruct_020346f0::func_0203fe8c() {
     mUnk_2b6 = 1;
     func_02040fe0(1);
-    mUnk_652 = 0;
+    mRunning = 0;
     mUnk_629 = 0;
-    mUnk_6c8 = 0;
-    mUnk_6cc = mUnk_604;
+    mVelocityY = 0;
+    mFallAccel = mUnk_604;
     mUnk_666 = 0;
     mUnk_668 = 0;
     mUnk_66a = 0;
@@ -21,7 +21,7 @@ void UnkStruct_020346f0::func_0203fe8c() {
         return;
     }
     if (mUnk_4a0 == 2) {
-        if (mUnk_4a4 == 0x22) {
+        if (mMoveKind == 0x22) {
             mUnk_6a0 = mUnk_4b8->mUnk_28->mUnk_07;
             mUnk_2be = 2;
         } else {

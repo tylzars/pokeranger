@@ -35,13 +35,13 @@ void UnkStruct_020346f0::func_020375f0(Unk0206a318C *b, int c, Vec3 *d, Vec3 *e)
                 if (c == 2) {
                     c = 3;
                 }
-                mUnk_6bc = func_02044844(c);
-                func_020415bc();
-                c = func_020415d8();
+                mHeading = func_02044844(c);
+                FaceHeading();
+                c = GetFacing();
                 break;
         }
     }
-    if (mUnk_4a4 == 36) {
+    if (mMoveKind == 36) {
         if (c == 1) {
             c = 0;
         }
@@ -62,7 +62,7 @@ void UnkStruct_020346f0::func_020375f0(Unk0206a318C *b, int c, Vec3 *d, Vec3 *e)
     n = mUnk_4b8->mUnk_28->mUnk_0a;
     f.x = (f.x * n) >> 12;
     f.z = (f.z * n) >> 12;
-    j = func_02041028(c);
+    j = GetFacingPointPosition(c);
     g.x = j.x;
     g.y = j.y;
     g.z = j.z;
@@ -77,7 +77,7 @@ void UnkStruct_020346f0::func_020375f0(Unk0206a318C *b, int c, Vec3 *d, Vec3 *e)
             c = 0x18f;
         }
     }
-    if (mUnk_618 == 13) {
+    if (mState == 13) {
         int p = 0;
         int q = 0;
         int r = func_02044ab4(100);
@@ -107,7 +107,7 @@ void UnkStruct_020346f0::func_020375f0(Unk0206a318C *b, int c, Vec3 *d, Vec3 *e)
         h.y = g.y + 0x8000;
         func_0203fffc(&m, this, 0x164, &h, &f, 0xffff);
     }
-    switch (mUnk_618) {
+    switch (mState) {
         case 12:
         case 13: {
             Unk0205f51c *s = (Unk0205f51c *) &mUnk_2f8->mUnk_374;

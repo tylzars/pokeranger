@@ -1,20 +1,20 @@
 #include "main/code_020415d8.h"
 
-s32 UnkStruct_020346f0::func_020415d8() {
+s32 UnkStruct_020346f0::GetFacing() {
     if (mUnk_4cc != 0) {
-        if (mUnk_3f8 == 3) {
-            if (mUnk_3f4 == 0) {
+        if (mAnimation == 3) {
+            if (mFacing == 0) {
                 return 0;
             }
             return 3;
         }
-        if (mUnk_3f8 == 4) {
-            if (mUnk_3f4 == 0) {
+        if (mAnimation == 4) {
+            if (mFacing == 0) {
                 return 1;
             }
             return 2;
         }
-        return mUnk_3f4;
+        return mFacing;
     }
-    return mUnk_3f4;
+    return mFacing;
 }

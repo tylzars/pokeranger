@@ -14,13 +14,13 @@ s32 UnkStruct_020346f0::func_0204127c() {
     }
 }
 
-s32 UnkStruct_020346f0::func_0204124c() {
+s32 UnkStruct_020346f0::GetHomeAreaExtent() {
     s32 s = mUnk_4a0;
     if (s == 0) {
-        return mUnk_4b8->mUnk_2c->mUnk_16 << 9;
+        return mUnk_4b8->mUnk_2c->mHomeAreaExtent << 9;
     }
     if (s == 1) {
-        return mUnk_4b8->mUnk_34->mUnk_0c << 9;
+        return mUnk_4b8->mUnk_34->mHomeAreaExtent << 9;
     }
     return 0;
 }

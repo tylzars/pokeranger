@@ -22,13 +22,13 @@ void UnkStruct_020346f0::func_02044160() {
     }
     switch (vfunc_4()) {
         case 8:
-            if (mUnk_618 == 0x5f) {
+            if (mState == 0x5f) {
                 return;
             }
             mUnk_640 = 0;
             func_0203e94c();
             func_0202cd68(this, 6);
-            func_0203fd6c(0x5f);
+            SetState(0x5f);
             return;
         case 0xdb:
             if (vfunc_76()->y != 0) {
@@ -65,7 +65,7 @@ void UnkStruct_020346f0::func_020440e4() {
 }
 
 int UnkStruct_020346f0::func_020440b8() {
-    switch (mUnk_618) {
+    switch (mState) {
         case 0xf:
         case 0x10:
         case 0x11:
@@ -76,14 +76,14 @@ int UnkStruct_020346f0::func_020440b8() {
 }
 
 int UnkStruct_020346f0::func_020440a4() {
-    if (mUnk_618 == 0x65) {
+    if (mState == 0x65) {
         return 1;
     }
     return 0;
 }
 
 int UnkStruct_020346f0::func_02044090() {
-    if (mUnk_618 == 1) {
+    if (mState == 1) {
         return 1;
     }
     return 0;
@@ -158,7 +158,7 @@ void UnkStruct_020346f0::func_02043e5c() {
     if (func_0203d5a4(this) != 0) {
         return;
     }
-    switch (mUnk_618) {
+    switch (mState) {
         case 8:
         case 9:
         case 10:
