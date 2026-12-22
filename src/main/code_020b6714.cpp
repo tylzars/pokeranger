@@ -11,7 +11,7 @@ void func_020b6750(Unk020b6714 *a, s32 b) {
 }
 
 void func_020b6714(Unk020b6714 *a, s32 b, s32 c) {
-    Unk020b6714B *e = &a->mUnk_0c[a->mUnk_04];
+    Unk020b6780 *e = &a->mUnk_0c[a->mUnk_04];
 
     e->mUnk_00 = b;
     e->mUnk_04 = c;

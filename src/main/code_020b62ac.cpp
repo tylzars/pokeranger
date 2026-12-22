@@ -7,7 +7,7 @@
 #pragma thumb off
 
 u32 func_020b62ac(Unk020b62ac *a, u32 b, u32 c) {
-    Unk020b56d0B *n;
+    Unk020b5d48B *n;
     if ((a->mUnk_00 & 0x20) == 0) {
         if (c > 0x80) {
             c = 0x80;

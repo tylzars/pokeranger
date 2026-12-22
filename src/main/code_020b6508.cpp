@@ -7,7 +7,7 @@
 #pragma optimize_for_size off
 
 void func_020b65b4(Unk020b6714 *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
-    Unk020b6714B *p = &a->mUnk_0c[a->mUnk_04];
+    Unk020b6780 *p = &a->mUnk_0c[a->mUnk_04];
     p->mUnk_00 = b;
     p->mUnk_04 = c;
     p->mUnk_08 = d;
@@ -22,7 +22,7 @@ void func_020b65b4(Unk020b6714 *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
 
 void func_020b6550(Unk020b6714 *a) {
     while (a->mUnk_08 != a->mUnk_04 && (a->mUnk_08 != 0 || a->mUnk_04 != 512)) {
-        func_020b6780(a, (Unk020b6780 *) &a->mUnk_0c[a->mUnk_08]);
+        func_020b6780(a, &a->mUnk_0c[a->mUnk_08]);
         a->mUnk_08 = a->mUnk_08 + 1;
         if (a->mUnk_08 >= 512) {
             a->mUnk_08 = 0;

@@ -32,7 +32,7 @@ u32 func_020b5c8c(Unk020b60f8 *a, s32 b, u32 c) {
     func_020b63d0((Unk020b63d0 *) a);
     n = func_020b5c8c_inline(&data_020f5004, b);
     if (n == 0) {
-        n = (Unk020b5d48B *) func_020b56d0((Unk020b56d0 *) data_020f5004, c);
+        n = func_020b56d0((Unk020b56d0 *) data_020f5004, c);
         if (n == 0) {
             return 0;
         }

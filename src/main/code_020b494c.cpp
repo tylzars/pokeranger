@@ -78,7 +78,7 @@ void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32
     i = FX_GetDivResult();
     reg_CP_DIV_NUMER = (u64) 0x1000 << 32;
     reg_CP_DIV_DENOM = (u32) (b - c);
-    j = (s32) ((i * 0x2000 + 0x800) >> 12);
+    j = (i * 0x2000 + 0x800) >> 12;
     reg_G3_MTX_LOAD_4x4 = j;
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
@@ -90,7 +90,7 @@ void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32
     k = FX_GetDivResult();
     reg_CP_DIV_NUMER = (u64) 0x1000 << 32;
     reg_CP_DIV_DENOM = (u32) (f - g);
-    l = (s32) ((k * 0x2000 + 0x800) >> 12);
+    l = (k * 0x2000 + 0x800) >> 12;
     reg_G3_MTX_LOAD_4x4 = l;
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
@@ -100,7 +100,7 @@ void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
     m = FX_GetDivResult();
-    n = (s32) ((m * 0x2000 + 0x800) >> 12);
+    n = (m * 0x2000 + 0x800) >> 12;
     reg_G3_MTX_LOAD_4x4 = n;
     reg_G3_MTX_LOAD_4x4 = 0;
     if (h != 0) {
@@ -110,9 +110,9 @@ void func_020b4a14(UnkStruct_020b4d5c *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32
         s32 v1 = -(e + d);
         s32 v2 = -(b + c);
         s32 v3 = g + f;
-        s32 o = (s32) (((s64) v1 * i + 0x800) >> 12);
-        s32 p = (s32) (((s64) v2 * k + 0x800) >> 12);
-        s32 q = (s32) (((s64) v3 * m + 0x800) >> 12);
+        s32 o = ((s64) v1 * i + 0x800) >> 12;
+        s32 p = ((s64) v2 * k + 0x800) >> 12;
+        s32 q = ((s64) v3 * m + 0x800) >> 12;
         if (h != 0) {
             h->mUnk_00[12] = o;
             h->mUnk_00[13] = p;

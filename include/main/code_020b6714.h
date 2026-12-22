@@ -1,15 +1,7 @@
 #pragma once
 
 #include "types.h"
-
-typedef struct Unk020b6714B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-} Unk020b6714B;
+#include "main/code_020b6780.h"
 
 struct Unk020b6714;
 extern Unk020b6714 *data_020f5008;
@@ -28,7 +20,7 @@ typedef struct Unk020b6714 {
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
-    /* 0c */ Unk020b6714B mUnk_0c[0x200];
+    /* 0c */ Unk020b6780 mUnk_0c[0x200];
 } Unk020b6714;
 
 void func_020b6750(Unk020b6714 *a, s32 b);

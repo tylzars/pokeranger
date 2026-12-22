@@ -26,7 +26,7 @@ u32 func_020b5d48(Unk020b60f8 *a, s32 b, s32 c, u32 d, Unk020b60f8B *e, s32 f) {
     func_020b641c((Unk020b63d0 *) a);
     n = func_020b5d48_inline(&data_020f5004, c);
     if (n == 0) {
-        n = (Unk020b5d48B *) func_020b589c((Unk020b56d0 *) data_020f5004, d);
+        n = func_020b589c((Unk020b56d0 *) data_020f5004, d);
         if (n == 0) {
             return 0;
         }

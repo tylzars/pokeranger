@@ -3,7 +3,7 @@
 #pragma thumb off
 
 void func_020b66c8(Unk020b6714 *a, s32 b, s32 c, s32 d) {
-    Unk020b6714B *p = &a->mUnk_0c[a->mUnk_04];
+    Unk020b6780 *p = &a->mUnk_0c[a->mUnk_04];
     p->mUnk_00 = b;
     p->mUnk_04 = c;
     p->mUnk_08 = d;
@@ -14,7 +14,7 @@ void func_020b66c8(Unk020b6714 *a, s32 b, s32 c, s32 d) {
 }
 
 void func_020b6674(Unk020b6714 *a, s32 b, s32 c, s32 d, s32 e) {
-    Unk020b6714B *p = &a->mUnk_0c[a->mUnk_04];
+    Unk020b6780 *p = &a->mUnk_0c[a->mUnk_04];
     p->mUnk_00 = b;
     p->mUnk_04 = c;
     p->mUnk_08 = d;
@@ -26,7 +26,7 @@ void func_020b6674(Unk020b6714 *a, s32 b, s32 c, s32 d, s32 e) {
 }
 
 void func_020b6618(Unk020b6714 *a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    Unk020b6714B *p = &a->mUnk_0c[a->mUnk_04];
+    Unk020b6780 *p = &a->mUnk_0c[a->mUnk_04];
     p->mUnk_00 = b;
     p->mUnk_04 = c;
     p->mUnk_08 = d;

@@ -176,5 +176,5 @@ void func_020d9418(Unk020da588D *a) {
     func_020d931c(func_020d9284(e + 5, &c.mUnk_04), (s32 *) &c.mUnk_08);
     func_020d9978(a, &b, e);
     func_020d94f8(a, c.mUnk_08, d);
-    RestoreSavedRegistersAndJump(a, &b, (u32) b.mUnk_00 + c.mUnk_04);
+    RestoreSavedRegistersAndJump(a, &b, b.mUnk_00 + c.mUnk_04);
 }

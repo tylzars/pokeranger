@@ -4,10 +4,10 @@
 
 #pragma thumb off
 
-Unk020b56d0B *func_020b5958(Unk020b56d0 *a, u32 b) {
+Unk020b5d48B *func_020b5958(Unk020b56d0 *a, u32 b) {
     Unk020b5214B *x = a->mUnk_2814.mUnk_08;
     Unk020b5214B *y;
-    Unk020b56d0B *p;
+    Unk020b5d48B *p;
 
     if (x == 0) {
         return 0;
@@ -33,10 +33,10 @@ Unk020b56d0B *func_020b5958(Unk020b56d0 *a, u32 b) {
     return p;
 }
 
-Unk020b56d0B *func_020b589c(Unk020b56d0 *a, u32 b) {
+Unk020b5d48B *func_020b589c(Unk020b56d0 *a, u32 b) {
     Unk020b5214B *x = a->mUnk_2814.mUnk_08;
     Unk020b5214B *y;
-    Unk020b56d0B *p;
+    Unk020b5d48B *p;
 
     if (x == 0) {
         return 0;
