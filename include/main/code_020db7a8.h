@@ -5,20 +5,5 @@
 #include "main/code_020a5584.h"
 
 // Objects whose layout isn't known yet.
-extern Unk020a410cC data_020f4760[16];
-extern Unk020a410cC data_020f47e0[16];
-extern Unk020a410cB data_020f4860[16];
-extern Unk020a410cB data_020f48e0[16];
-extern Unk020a410cB data_020f4960[16];
-extern Unk020a410cB data_020f49e0[16];
-extern Unk020a410cB data_020f4a60[16];
-extern Unk020a410cB data_020f4ae0[16];
-extern Unk020a410cB data_020f4b60[16];
-extern Unk020a410cB data_020f4be0[16];
-extern Unk020a410cB data_020f4c60[16];
-extern Unk020a410cB data_020f4ce0[16];
-extern Unk020a410cB data_020f4d60[16];
-extern Unk020a410cB data_020f4de0[16];
-extern Unk020a410cB data_020f4e60[16];
-extern Unk020a410cB data_020f4ee0[16];
-extern Unk020a410cB data_020f4f60[10];
+extern Unk020a410cC data_020f4760[32];
+extern Unk020a410cB data_020f4860[234];
