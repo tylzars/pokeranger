@@ -1,11 +1,11 @@
 #include "code_020d058c.h"
 #include "thread_scheduler_2.h"
+#include "code_020ca19c.h"
 
 void func_020c6418(u16 *queue);
 extern CARDiCommon gAccessState;
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
 void OS_SpinWait(u32 a);
 void DC_FlushRange(const void *a, u32 b);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);

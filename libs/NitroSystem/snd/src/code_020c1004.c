@@ -3,8 +3,6 @@
 #include "code_020c10a8.h"
 #include "code_020c09a4.h"
 
-extern NNSSndStrmPlayer data_020f6318[4];
-
 BOOL func_020c104c(NNSSndStrmPlayer **a, s32 b, s32 c, s32 d, s32 e) {
     if (!func_020c10a8(a, b, c, d, e)) {
         return 0;

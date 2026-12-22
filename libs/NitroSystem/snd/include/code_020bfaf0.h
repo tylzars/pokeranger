@@ -7,8 +7,11 @@
 
 extern u8 *data_020f5ab4;
 extern OSMutex data_020f5ac4;
-extern s8 data_020df5c4[];
-extern s16 data_020df5d4[];
+
+typedef enum Unk020bfaf0A {
+    Unk020bfaf0A_0,
+    Unk020bfaf0A_1,
+} Unk020bfaf0A;
 
 #ifdef __cplusplus
 extern "C" {

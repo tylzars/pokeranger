@@ -1,7 +1,6 @@
 #include "hash_digest_and_scan_match.h"
+#include "code_020cca04.h"
 
-void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length);
-void func_020cca04(DGTHash2Context *ctx, u8 *digest, ...);
 void DGT_Hash2Reset(DGTHash2Context *ctx);
 
 void ComputeHashDigest(void *digest, const void *source, u32 size) {

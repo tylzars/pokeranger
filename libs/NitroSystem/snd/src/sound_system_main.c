@@ -3,19 +3,20 @@
 #include "code_020c90c0.h"
 #include "code_020c931c.h"
 #include "sound_main_init_and_channel_locks.h"
+#include "code_020bdce4.h"
+#include "sound_capture_effect.h"
 
-extern PMSleepCallbackInfo sPreSleepCallback;
-extern u32 sDriverInfoFirstFlag;
+static s8 sCurDriverInfo;
+static u32 sNnsSndInitialized;
+static u32 sDriverInfoFirstFlag;
+static PMSleepCallbackInfo sPostSleepCallback;
+static PMSleepCallbackInfo sPreSleepCallback;
+
 void BeginSleep(void *arg);
-extern PMSleepCallbackInfo sPostSleepCallback;
 void NNSi_SndPlayerInit(void);
-void func_020bdce4(void);
 void func_020cdfb4(PMSleepCallbackInfo *info);
 void func_020cdf9c(PMSleepCallbackInfo *info);
-extern s8 sCurDriverInfo;
-extern u32 sNnsSndInitialized;
 void NNSi_SndPlayerMain(void);
-void NNSi_SndCaptureMain(void);
 void func_020c0e30(void);
 
 // Sets up the sound driver, the sleep callbacks and the resource, capture and player state once.

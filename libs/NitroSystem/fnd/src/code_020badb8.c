@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-extern s8 data_020df574[];
+static const s8 data_020df574[16] = {0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4};
 
 s32 func_020bc0c8(u32 a) {
     u32 b;

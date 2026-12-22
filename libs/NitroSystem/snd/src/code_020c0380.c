@@ -11,9 +11,9 @@
 #include "code_020c6ea4.h"
 #include "cpu_copy_fill_2.h"
 #include "code_020c6f30.h"
+#include "code_020c10a8.h"
 
 extern NNSFndList data_020f630c;
-extern Unk020f5ab0 data_020f5e60;
 extern Unk020c6f30 data_020f62f8;
 
 void func_020c0380(NNSSndStrmPlayer *a) {

@@ -1,10 +1,9 @@
 #include "code_020c8de4.h"
+#include "code_020c931c.h"
 
 void PushCommand_impl(u32 id, u32 firstArg, u32 secondArg, u32 thirdArg, u32 fourthArg);
 void SNDi_SetPlayerParam(int playerNo, u32 offset, u32 data, int size);
 void SNDi_SetTrackParam(int playerNo, u32 trackBitMask, u32 offset, u32 data, int size);
-u32 SNDi_IncAlarmId(u32 alarmNo);
-u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg);
 
 // Stops the sequence on the player.
 void SND_StopSeq(int playerNo) {

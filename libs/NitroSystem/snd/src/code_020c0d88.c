@@ -3,8 +3,8 @@
 #include "code_020c09a4.h"
 #include "code_020bd650.h"
 #include "code_020c1378.h"
+#include "code_020c10a8.h"
 
-extern NNSSndStrmPlayer data_020f6318[4];
 extern const s16 gVolumeDecibelTable[128];
 
 s32 func_020c0f48(NNSSndStrmPlayer **a) {

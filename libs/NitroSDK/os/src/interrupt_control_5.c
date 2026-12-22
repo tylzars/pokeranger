@@ -1,6 +1,5 @@
 #include "interrupt_control_5.h"
-
-void OSi_IrqCallback(int index);
+#include "interrupt_control_4.h"
 
 void OSi_IrqDma2(void) {
     OSi_IrqCallback(2);

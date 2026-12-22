@@ -3,9 +3,9 @@
 #include "code_020d0824.h"
 
 void func_020c9fb8(void);
-extern CARDPulledOutCallback gRemovalCallback;
 void func_020c80ec(void);
-extern u32 gRemovalSeen;
+static CARDPulledOutCallback gRemovalCallback;
+static u32 gRemovalSeen;
 
 // Installs CARDi_PulledOutCallback on tag 14 and clears the user callback.
 void CARD_InitPulledOutCallback(void) {

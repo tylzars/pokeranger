@@ -2,7 +2,7 @@
 #include "code_020c5b4c.h"
 
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[];
-extern u16 OSi_IrqCallbackInfoIndex[];
+static u16 OSi_IrqCallbackInfoIndex[8] = {8, 9, 10, 11, 3, 4, 5, 6};
 
 void OSi_IrqCallback(int index) {
     void (*b)(u32);

@@ -3,8 +3,7 @@
 
 void MicCommonCallback(u32 tag, u32 data, u32 err);
 void func_020c9fb8(void);
-s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
-extern u16 micInitialized;
+static u16 micInitialized;
 extern MICWork micWork;
 
 void MIC_Init(void) {

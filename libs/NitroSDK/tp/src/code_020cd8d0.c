@@ -4,8 +4,7 @@
 void func_020c80ec(void);
 extern TouchPanelSamplingState gTouchPanelState;
 void func_020c9fb8(void);
-s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
-extern u16 gTouchPanelInitialized;
+static u16 gTouchPanelInitialized;
 
 void TPi_TpCallback(u32 tag, u32 data, u32 err) {
     u32 f;

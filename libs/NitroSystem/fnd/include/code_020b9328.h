@@ -28,10 +28,7 @@ typedef struct Unk020b9328 {
     /* 0x4c */ s32 mUnk_4c;
 } Unk020b9328;
 
-extern u8 data_020df550[];
-extern u8 data_020df55c[];
-extern u8 data_020df568[];
-extern u8 *data_020f11a0[];
+extern const u8 data_020df584[0x40];
 
 s32 func_020b9328(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020b9328B *d, Unk020ba6f4B *e);
 s32 func_020b95a4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020b9328B *d, Unk020ba6f4B *e);
@@ -43,7 +40,7 @@ void func_020b9730(Unk020b9328 *a);
 Unk020b9328 *func_020b976c(void);
 s32 func_020b97a0(Unk020b9328 *a, Unk020ba6f4 *b, Unk020ba6f4B *c);
 s32 func_020b995c(u8 *a, Unk020ba6f4 *b, s32 c);
-s32 func_020b9b34(Unk020ba6f4 *a, u8 **b, s32 c, Unk020ba6f4B *d);
+s32 func_020b9b34(Unk020ba6f4 *a, const u8 **b, s32 c, Unk020ba6f4B *d);
 u32 func_020b9ca8(u32 a);
 void func_020b9d3c(u32 *a, u32 *b, u32 *c, s32 d, u32 e);
 void func_020b9e7c(u32 *a, u32 *b, s32 c, u32 *d);

@@ -6373,10 +6373,10 @@ data_020df264 kind:data(any) addr:0x020df264
 data_020df4b8 kind:data(any) addr:0x020df4b8
 data_020df538 kind:data(any) addr:0x020df538
 data_020df544 kind:data(any) addr:0x020df544
-data_020df550 kind:data(any) addr:0x020df550
-data_020df55c kind:data(any) addr:0x020df55c
-data_020df568 kind:data(any) addr:0x020df568
-data_020df574 kind:data(any) addr:0x020df574
+data_020df550 kind:data(any) addr:0x020df550 local
+data_020df55c kind:data(any) addr:0x020df55c local
+data_020df568 kind:data(any) addr:0x020df568 local
+data_020df574 kind:data(any) addr:0x020df574 local
 data_020df584 kind:data(any) addr:0x020df584
 data_020df5a4 kind:data(any) addr:0x020df5a4
 data_020df5b4 kind:data(any) addr:0x020df5b4
@@ -6384,20 +6384,20 @@ data_020df5bc kind:data(any) addr:0x020df5bc
 data_020df5c0 kind:data(any) addr:0x020df5c0
 data_020df5c2 kind:data(any) addr:0x020df5c2
 data_020df5c3 kind:data(any) addr:0x020df5c3
-data_020df5c4 kind:data(any) addr:0x020df5c4
-data_020df5d4 kind:data(any) addr:0x020df5d4
+data_020df5c4 kind:data(any) addr:0x020df5c4 local
+data_020df5d4 kind:data(any) addr:0x020df5d4 local
 data_020df688 kind:data(any) addr:0x020df688
 data_020e0fde kind:data(any) addr:0x020e0fde
-data_020e3688 kind:data(any) addr:0x020e3688
-FX_AtanIdxTable_ kind:data(any) addr:0x020e378c
+data_020e3688 kind:data(any) addr:0x020e3688 local
+FX_AtanIdxTable_ kind:data(any) addr:0x020e378c local
 gTexturePaletteBaseTable kind:data(any) addr:0x020e3890
 gTextureBlockTable kind:data(any) addr:0x020e38a0
 data_020e38a2 kind:data(any) addr:0x020e38a2
 data_020e38a4 kind:data(any) addr:0x020e38a4
 gVolumeDecibelTable kind:data(any) addr:0x020e3900
-VolumeTable kind:data(any) addr:0x020e3a00
-data_020e3cd4 kind:data(any) addr:0x020e3cd4
-data_020e3cf8 kind:data(any) addr:0x020e3cf8
+VolumeTable kind:data(any) addr:0x020e3a00 local
+data_020e3cd4 kind:data(any) addr:0x020e3cd4 local
+data_020e3cf8 kind:data(any) addr:0x020e3cf8 local
 data_020e3d38 kind:data(any) addr:0x020e3d38
 data_020e3e38 kind:data(any) addr:0x020e3e38
 .p__sinit_020db55c kind:data(word) addr:0x020e3e40
@@ -8463,33 +8463,33 @@ data_020f1144 kind:data(any) addr:0x020f1144
 data_020f1154 kind:data(any) addr:0x020f1154
 data_020f1164 kind:data(any) addr:0x020f1164
 data_020f1174 kind:data(any) addr:0x020f1174
-data_020f11a0 kind:data(any) addr:0x020f11a0
+data_020f11a0 kind:data(any) addr:0x020f11a0 local
 gDispOn kind:data(any) addr:0x020f11bc
 GXi_DmaId kind:data(any) addr:0x020f11c0
-OSi_IrqCallbackInfoIndex kind:data(any) addr:0x020f11c4
-OSi_ConsoleTypeCache kind:data(any) addr:0x020f11d4
+OSi_IrqCallbackInfoIndex kind:data(any) addr:0x020f11c4 local
+OSi_ConsoleTypeCache kind:data(any) addr:0x020f11d4 local
 data_020f11d8 kind:data(any) addr:0x020f11d8
-gRomArchiveLabel kind:data(any) addr:0x020f11dc
-fsi_digest_key_ptr kind:data(any) addr:0x020f11e0
-fsi_digest_key_len kind:data(any) addr:0x020f11e4
-data_020f11e8 kind:data(any) addr:0x020f11e8
+gRomArchiveLabel kind:data(any) addr:0x020f11dc local
+fsi_digest_key_ptr kind:data(any) addr:0x020f11e0 local
+fsi_digest_key_len kind:data(any) addr:0x020f11e4 local
+data_020f11e8 kind:data(any) addr:0x020f11e8 local
 tgid_bak kind:data(any) addr:0x020f11ec
 data_020f11f0 kind:data(any) addr:0x020f11f0
 data_020f123c kind:data(any) addr:0x020f123c
 data_020f1288 kind:data(any) addr:0x020f1288
-data_020f12d4 kind:data(any) addr:0x020f12d4
-data_020f12d8 kind:data(any) addr:0x020f12d8
-data_020f12dc kind:data(any) addr:0x020f12dc
-data_020f12e4 kind:data(any) addr:0x020f12e4
-data_020f12ec kind:data(any) addr:0x020f12ec
-data_020f12f8 kind:data(any) addr:0x020f12f8
-data_020f1304 kind:data(any) addr:0x020f1304
-data_020f1310 kind:data(any) addr:0x020f1310
-data_020f1320 kind:data(any) addr:0x020f1320
-data_020f1330 kind:data(any) addr:0x020f1330
-data_020f1350 kind:data(any) addr:0x020f1350
-data_020f13a8 kind:data(any) addr:0x020f13a8
-data_020f141c kind:data(any) addr:0x020f141c
+@80 kind:data(any) addr:0x020f12d4 local
+data_020f12d8 kind:data(any) addr:0x020f12d8 local
+data_020f12dc kind:data(any) addr:0x020f12dc local
+data_020f12e4 kind:data(any) addr:0x020f12e4 local
+data_020f12ec kind:data(any) addr:0x020f12ec local
+data_020f12f8 kind:data(any) addr:0x020f12f8 local
+data_020f1304 kind:data(any) addr:0x020f1304 local
+data_020f1310 kind:data(any) addr:0x020f1310 local
+data_020f1320 kind:data(any) addr:0x020f1320 local
+data_020f1330 kind:data(any) addr:0x020f1330 local
+data_020f1350 kind:data(any) addr:0x020f1350 local
+data_020f13a8 kind:data(any) addr:0x020f13a8 local
+data_020f141c kind:data(any) addr:0x020f141c local
 data_020f14a4 kind:data(any) addr:0x020f14a4
 data_020f14a8 kind:data(any) addr:0x020f14a8
 data_020f14ac kind:data(any) addr:0x020f14ac
@@ -8714,15 +8714,15 @@ data_020f5008 kind:bss addr:0x020f5008
 data_020f500c kind:bss addr:0x020f500c
 data_020f5010 kind:bss addr:0x020f5010
 data_020f5014 kind:bss addr:0x020f5014
-gHeapListInitialized kind:bss addr:0x020f5018
-gHeapList kind:bss addr:0x020f501c
-sCurDriverInfo kind:bss addr:0x020f5028
-sDriverInfoFirstFlag kind:bss addr:0x020f502c
-sNnsSndInitialized kind:bss addr:0x020f5030
-sPreSleepCallback kind:bss addr:0x020f5034
-sPostSleepCallback kind:bss addr:0x020f5040
-sCaptureLock kind:bss addr:0x020f504c
-sAlarmLock kind:bss addr:0x020f5050
+gHeapListInitialized kind:bss addr:0x020f5018 local
+gHeapList kind:bss addr:0x020f501c local
+sCurDriverInfo kind:bss addr:0x020f5028 local
+sDriverInfoFirstFlag kind:bss addr:0x020f502c local
+sNnsSndInitialized kind:bss addr:0x020f5030 local
+sPreSleepCallback kind:bss addr:0x020f5034 local
+sPostSleepCallback kind:bss addr:0x020f5040 local
+sCaptureLock kind:bss addr:0x020f504c local
+sAlarmLock kind:bss addr:0x020f5050 local
 sChannelLock kind:bss addr:0x020f5054
 data_020f5058 kind:bss addr:0x020f5058
 sPrioList kind:bss addr:0x020f5064
@@ -8735,17 +8735,17 @@ sStrmList kind:bss addr:0x020f5934
 data_020f5940 kind:bss addr:0x020f5940
 sStrmChannel kind:bss addr:0x020f5980
 data_020f5a00 kind:bss addr:0x020f5a00
-sMesgQ kind:bss addr:0x020f5a04
+sMesgQ kind:bss addr:0x020f5a04 local
 sCapParam kind:bss addr:0x020f5a18
 sCurrent kind:bss addr:0x020f5a6c
-sWaveArcHeader kind:bss addr:0x020f5a70
+sWaveArcHeader kind:bss addr:0x020f5a70 local
 data_020f5aac kind:bss addr:0x020f5aac
 data_020f5ab0 kind:bss addr:0x020f5ab0
 data_020f5ab4 kind:bss addr:0x020f5ab4
 sFreeCommandList kind:bss addr:0x020f5ab8
 data_020f5ac4 kind:bss addr:0x020f5ac4
-data_020f5ad8 kind:bss addr:0x020f5ad8
-data_020f5c60 kind:bss addr:0x020f5c60
+data_020f5ad8 kind:bss addr:0x020f5ad8 local
+data_020f5c60 kind:bss addr:0x020f5c60 local
 data_020f5e60 kind:bss addr:0x020f5e60
 data_020f62f8 kind:bss addr:0x020f62f8
 data_020f630c kind:bss addr:0x020f630c
@@ -8768,9 +8768,9 @@ data_020f68e8 kind:bss addr:0x020f68e8
 data_020f68ec kind:bss addr:0x020f68ec
 gObjExtPaletteLoadBase kind:bss addr:0x020f68f0
 sOBJExtPltt kind:bss addr:0x020f68f4
-gBgExtPaletteLoadBaseOffset kind:bss addr:0x020f68f8
-gBgExtPaletteLoadBase kind:bss addr:0x020f68fc
-sBGExtPltt kind:bss addr:0x020f6900
+gBgExtPaletteLoadBaseOffset kind:bss addr:0x020f68f8 local
+gBgExtPaletteLoadBase kind:bss addr:0x020f68fc local
+sBGExtPltt kind:bss addr:0x020f6900 local
 data_020f6904 kind:bss addr:0x020f6904
 gClearImageLoadBankMask kind:bss addr:0x020f6908
 sTexLCDCBlk1 kind:bss addr:0x020f690c
@@ -8786,7 +8786,7 @@ data_020f6930 kind:bss addr:0x020f6930
 data_020f6958 kind:bss addr:0x020f6958
 data_020f695c kind:bss addr:0x020f695c
 data_020f6960 kind:bss addr:0x020f6960
-gLockInitialized kind:bss addr:0x020f6988
+gLockInitialized kind:bss addr:0x020f6988 local
 data_020f698c kind:bss addr:0x020f698c
 data_020f6990 kind:bss addr:0x020f6990
 data_020f6994 kind:bss addr:0x020f6994
@@ -8803,39 +8803,37 @@ data_020f6c0c kind:bss addr:0x020f6c0c
 OSi_UserExceptionHandlerArg kind:bss addr:0x020f6c10
 data_020f6c14 kind:bss addr:0x020f6c14
 OSi_ExContext kind:bss addr:0x020f6c18
-OSi_TimerReserved kind:bss addr:0x020f6c98
-OSi_UseTick kind:bss addr:0x020f6c9c
-OSi_NeedResetTimer kind:bss addr:0x020f6ca0
-data_020f6ca4 kind:bss addr:0x020f6ca4
+OSi_TimerReserved kind:bss addr:0x020f6c98 local
+OSi_UseTick kind:bss addr:0x020f6c9c local
+OSi_NeedResetTimer kind:bss addr:0x020f6ca0 local
+data_020f6ca4 kind:bss addr:0x020f6ca4 local
 OSi_UseAlarm kind:bss addr:0x020f6cac
 OSi_AlarmQueue kind:bss addr:0x020f6cb0
 OSi_UseVAlarm kind:bss addr:0x020f6cb8
 OSi_PreviousVCount kind:bss addr:0x020f6cbc
 OSi_VFrameCount kind:bss addr:0x020f6cc0
 OSi_VAlarmQueue kind:bss addr:0x020f6cc4
-OSi_IsInitReset kind:bss addr:0x020f6ccc
+OSi_IsInitReset kind:bss addr:0x020f6ccc local
 OSi_IsResetOccurred kind:bss addr:0x020f6cd0
-data_020f6cd4 kind:bss addr:0x020f6cd4
-OSi_vramLockId kind:bss addr:0x020f6cd8
-sSndInitialized kind:bss addr:0x020f6cec
+data_020f6cd4 kind:bss addr:0x020f6cd4 local
+OSi_vramLockId kind:bss addr:0x020f6cd8 local
+sSndInitialized kind:bss addr:0x020f6cec local
 sSndMutex kind:bss addr:0x020f6cf0
 sFreeList kind:bss addr:0x020f6d04
 sFinishedTag kind:bss addr:0x020f6d08
 sReserveList kind:bss addr:0x020f6d0c
 sReserveListEnd kind:bss addr:0x020f6d10
 sFreeListEnd kind:bss addr:0x020f6d14
-sWaitingCommandListQueue kind:bss addr:0x020f6d18
-sWaitingCommandListQueueWrite kind:bss addr:0x020f6d1c
-sWaitingCommandListCount kind:bss addr:0x020f6d20
-sCurrentTag kind:bss addr:0x020f6d24
-sWaitingCommandListQueueRead kind:bss addr:0x020f6d28
-sSharedWork kind:bss addr:0x020f6d60
-sCommandArray kind:bss addr:0x020f6fe0
-data_020f7fe0 kind:bss addr:0x020f7fe0
-data_020f87c8 kind:bss addr:0x020f87c8
+sWaitingCommandListQueue kind:bss addr:0x020f6d18 local
+sWaitingCommandListQueueWrite kind:bss addr:0x020f6d1c local
+sWaitingCommandListCount kind:bss addr:0x020f6d20 local
+sCurrentTag kind:bss addr:0x020f6d24 local
+sWaitingCommandListQueueRead kind:bss addr:0x020f6d28 local
+sSharedWork kind:bss addr:0x020f6d60 local
+sCommandArray kind:bss addr:0x020f6fe0 local
 sCallbackTable kind:bss addr:0x020f87e0
 SNDi_SharedWork kind:bss addr:0x020f8840
-FifoCtrlInit kind:bss addr:0x020f8844
+FifoCtrlInit kind:bss addr:0x020f8844 local
 FifoRecvCallbackTable kind:bss addr:0x020f8848
 arc_list kind:bss addr:0x020f88c8
 data_020f88cc kind:bss addr:0x020f88cc
@@ -8845,10 +8843,10 @@ fsi_default_dma_no kind:bss addr:0x020f88e0
 fsi_ovt9 kind:bss addr:0x020f88e4
 fsi_ovt7 kind:bss addr:0x020f88ec
 fsi_arc_rom kind:bss addr:0x020f88f4
-gTouchPanelInitialized kind:bss addr:0x020f8944
+gTouchPanelInitialized kind:bss addr:0x020f8944 local
 gTouchPanelState kind:bss addr:0x020f8948
 data_020f8960 kind:bss addr:0x020f8960
-micInitialized kind:bss addr:0x020f8980
+micInitialized kind:bss addr:0x020f8980 local
 micWork kind:bss addr:0x020f8984
 data_020f89a0 kind:bss addr:0x020f89a0
 PMi_SyncFlag kind:bss addr:0x020f89a4
@@ -8860,17 +8858,17 @@ PMi_Work kind:bss addr:0x020f89b8
 data_020f89c8 kind:bss addr:0x020f89c8
 PMi_RegisterBuffer kind:bss addr:0x020f89dc
 data_020f89e0 kind:bss addr:0x020f89e0
-data_020f89fc kind:bss addr:0x020f89fc
+data_020f89fc kind:bss addr:0x020f89fc local
 rtcWork kind:bss addr:0x020f8a00
 data_020f8a24 kind:bss addr:0x020f8a24
-data_020f8a40 kind:bss addr:0x020f8a40
+data_020f8a40 kind:bss addr:0x020f8a40 local
 gAccessState kind:bss addr:0x020f8a80
 data_020f8e60 kind:bss addr:0x020f8e60
 data_020f8e78 kind:bss addr:0x020f8e78
 data_020f9080 kind:bss addr:0x020f9080
 data_020f90a0 kind:bss addr:0x020f90a0
-gRemovalSeen kind:bss addr:0x020f92c0
-gRemovalCallback kind:bss addr:0x020f92c4
+gRemovalSeen kind:bss addr:0x020f92c0 local
+gRemovalCallback kind:bss addr:0x020f92c4 local
 wmInitialized kind:bss addr:0x020f92c8
 wm9buf kind:bss addr:0x020f92cc
 data_020f92d0 kind:bss addr:0x020f92d0
@@ -8880,11 +8878,10 @@ data_020f9320 kind:bss addr:0x020f9320
 data_020f9330 kind:bss addr:0x020f9330
 data_020f9360 kind:bss addr:0x020f9360
 CTRDGi_Work kind:bss addr:0x020f9d60
-data_020f9d64 kind:bss addr:0x020f9d64
-data_020f9d68 kind:bss addr:0x020f9d68
+data_020f9d64 kind:bss addr:0x020f9d64 local
+data_020f9d68 kind:bss addr:0x020f9d68 local
 data_020f9d6c kind:bss addr:0x020f9d6c
-data_020f9d80 kind:bss addr:0x020f9d80
-data_020f9d84 kind:bss addr:0x020f9d84
+data_020f9d80 kind:bss(size=0xc0) addr:0x020f9d80 local
 data_020f9e40 kind:bss addr:0x020f9e40
 data_020f9e44 kind:bss addr:0x020f9e44
 data_020f9e48 kind:bss addr:0x020f9e48

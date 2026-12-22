@@ -2,9 +2,10 @@
 #include "code_020be190.h"
 #include "sound_command_requests.h"
 
+static SNDWaveArc sWaveArcHeader;
+
 NNSSndArc *func_020be180(void);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-extern SNDWaveArc sWaveArcHeader;
 void func_020bdd28(u32 fileId, void *address);
 void MI_CpuFill8(void *dstp, u32 b, u32 c);
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2);

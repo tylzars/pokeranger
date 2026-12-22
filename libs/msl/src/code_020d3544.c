@@ -11,9 +11,6 @@
 
 #pragma thumb off
 
-extern FILE data_020f123c;
-extern OSMutex data_020f9fe0;
-
 int func_020d3544(char *a, u32 b, const char *c, u8 *d) {
     Unk020d3544 s;
     int r;
@@ -36,20 +33,20 @@ int func_020d35ac(u8 *a, ...) {
     if (fwide(&data_020f123c, -1) >= 0) {
         return -1;
     }
-    if (func_020c6d70(&data_020f9fe0) == 0) {
+    if (func_020c6d70(&data_020f9f98[3].mUnk_00) == 0) {
         data_020f9f50.mUnk_0c = data_020f699c.mUnk_04B->mId;
         data_020f9f74.mUnk_0c = 1;
     } else if (data_020f9f50.mUnk_0c == data_020f699c.mUnk_04B->mId) {
         data_020f9f74.mUnk_0c = data_020f9f74.mUnk_0c + 1;
     } else {
-        func_020c6ea4(&data_020f9fe0);
+        func_020c6ea4(&data_020f9f98[3].mUnk_00);
         data_020f9f50.mUnk_0c = data_020f699c.mUnk_04B->mId;
         data_020f9f74.mUnk_0c = 1;
     }
     r = func_020d3740(func_020d370c, &data_020f123c, a, (u8 *) (((int) &a & ~3) + 4));
     data_020f9f74.mUnk_0c = data_020f9f74.mUnk_0c - 1;
     if (data_020f9f74.mUnk_0c == 0) {
-        func_020c6e34(&data_020f9fe0);
+        func_020c6e34(&data_020f9f98[3].mUnk_00);
     }
     return r;
 }

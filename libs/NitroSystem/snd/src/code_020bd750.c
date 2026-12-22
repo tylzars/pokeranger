@@ -7,11 +7,10 @@
 #include "sound_command_requests.h"
 #include "sound_main_init_and_channel_locks.h"
 #include "linked_list_ops.h"
+#include "code_020bd9b4.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-extern NNSFndList sStrmList;
-extern NNSSndStrmChannel sStrmChannel[16];
 
 BOOL func_020bd750(NNSSndStrm *stream, u32 b, void *c, u32 d, s32 e, s32 f, NNSSndStrmCallback g, void *h) {
     s32 i;

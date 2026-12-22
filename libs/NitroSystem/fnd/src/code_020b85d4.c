@@ -13,7 +13,7 @@ s32 func_020b85d4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4 *d
     u32 v;
     u32 w;
     u32 *v5[16];
-    u8 *s = 0;
+    const u8 *s = 0;
     s32 n;
     s32 q;
     s32 x;

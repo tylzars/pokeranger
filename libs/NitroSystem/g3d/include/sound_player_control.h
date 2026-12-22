@@ -12,6 +12,8 @@ typedef struct NNSSndPlayer {
     /* 21 */ u8 mUnk_21[3];
 } NNSSndPlayer;
 
+extern NNSSndPlayer sPlayer[32];
+
 #ifdef __cplusplus
 extern "C" {
 #endif

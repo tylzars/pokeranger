@@ -1,9 +1,9 @@
 #include "code_020c46fc.h"
 #include "code_020c2540.h"
 
-extern u32 gBgExtPaletteLoadBaseOffset;
-extern u32 sBGExtPltt;
-extern u32 gBgExtPaletteLoadBase;
+static u32 sBGExtPltt;
+static u32 gBgExtPaletteLoadBaseOffset;
+static u32 gBgExtPaletteLoadBase;
 void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (*callback)(u32), u32 arg);
 extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);

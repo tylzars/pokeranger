@@ -2,8 +2,9 @@
 #include "linked_list_init.h"
 #include "linked_list_ops.h"
 
-extern NNSFndList gHeapList;
-extern u32 gHeapListInitialized;
+static u32 gHeapListInitialized;
+static NNSFndList gHeapList;
+
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 

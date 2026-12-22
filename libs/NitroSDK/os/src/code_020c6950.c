@@ -1,7 +1,7 @@
 #include "code_020c6950.h"
 #include "code_020c6ad0.h"
 
-extern u32 OSi_ConsoleTypeCache;
+static u32 OSi_ConsoleTypeCache = -1;
 s32 OS_GetLockID(void);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 s32 func_020c5ea4(u16 lockID);

@@ -3,7 +3,7 @@
 
 void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));
 u32 OS_RestoreInterrupts(u32 a);
-extern u16 FifoCtrlInit;
+static u16 FifoCtrlInit;
 u32 OS_DisableInterrupts(void);
 void PXIi_HandlerRecvFifoNotEmpty(void);
 

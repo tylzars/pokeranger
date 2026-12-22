@@ -23,7 +23,6 @@ typedef struct Unk020f9f50 {
 } Unk020f9f50;
 
 extern Unk020f9f50 data_020f9f50;
-extern s32 data_020f9e4c;
 
 typedef struct Unk020f9f74 {
     /* 00 */ s32 mUnk_00;

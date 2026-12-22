@@ -1,11 +1,10 @@
 #include "code_020c071c.h"
 #include "linked_list_ops.h"
 #include "code_020bc154.h"
+#include "code_020c10a8.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 state);
-
-extern NNSFndList sFreeCommandList;
 
 LoadCommand *func_020c0768(NNSFndList *list) {
     u32 s;

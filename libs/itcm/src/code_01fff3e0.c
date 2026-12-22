@@ -1,8 +1,8 @@
 #include "code_01fff3e0.h"
+#include "code_020c8100.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-extern vu16 OSi_IsResetOccurred;
 void OSi_DoBoot(void);
 void DC_StoreAll(void);
 void DC_WaitWriteBufferEmpty(void);

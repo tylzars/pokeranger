@@ -14,7 +14,7 @@ void func_020cff10(void);
 extern u32 fsi_card_lock_id;
 s32 FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
 void func_020caf78(FSArchive *archive, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
-extern u8 gRomArchiveLabel[4];
+static u8 gRomArchiveLabel[4] = "rom";
 extern Unk020cbf14 fsi_ovt7;
 extern Unk020cbf14 fsi_ovt9;
 

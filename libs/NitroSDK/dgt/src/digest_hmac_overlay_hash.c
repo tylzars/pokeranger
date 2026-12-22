@@ -1,7 +1,6 @@
 #include "digest_hmac_overlay_hash.h"
+#include "code_020cca04.h"
 
-void func_020cca04(DGTHash2Context *ctx, u8 *digest, ...);
-void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length);
 void DGT_Hash2Reset(DGTHash2Context *ctx);
 
 // HMAC-SHA-1 of bin with key, written to digest; a key longer than 64 bytes is hashed down first. Does nothing if

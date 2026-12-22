@@ -4,6 +4,15 @@
 #include "code_020badb8.h"
 #include "code_020b916c.h"
 
+static const u8 data_020df568[12] = {0, 8, 1, 1, 1, 4, 1, 0};
+static const u8 data_020df55c[12] = {0, 8, 1, 1, 1, 1, 1, 0};
+static const u8 data_020df550[12] = {0, 8, 1, 1, 1, 16, 1, 0};
+
+static const u8 *data_020f11a0[7] = {
+    data_020df584 + 63, data_020df584 + 62, data_020df584 + 60, data_020df584 + 56,
+    data_020df584 + 48, data_020df584 + 32, data_020df584,
+};
+
 s32 func_020ba120(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020ba6f4B *d) {
     return func_020ba154(0, a, b, c, d);
 }
@@ -177,10 +186,11 @@ u32 func_020b9ca8(u32 a) {
     return k;
 }
 
-s32 func_020b9b34(Unk020ba6f4 *a, u8 **b, s32 c, Unk020ba6f4B *d) {
+s32 func_020b9b34(Unk020ba6f4 *a, const u8 **b, s32 c, Unk020ba6f4B *d) {
     s32 h;
     s32 i;
-    u8 *f;
+    const u8 *f;
+    u8 *w;
     Unk020ba6f4 *e;
     s32 g;
     s32 j;
@@ -220,12 +230,13 @@ s32 func_020b9b34(Unk020ba6f4 *a, u8 **b, s32 c, Unk020ba6f4B *d) {
         if ((j <= e->mUnk_08 ? e : func_020bbdc8(e, j)) == 0) {
             return 0;
         }
-        f = (u8 *) e->mUnk_00;
-        j = func_020b995c(f + 4, a, h) + 2;
-        f[0] = j >> 8;
-        f[1] = j;
-        f[2] = h;
-        f[3] = i;
+        w = (u8 *) e->mUnk_00;
+        j = func_020b995c(w + 4, a, h) + 2;
+        w[0] = j >> 8;
+        w[1] = j;
+        w[2] = h;
+        w[3] = i;
+        f = w;
     } else {
         j = 8;
     }
@@ -246,7 +257,7 @@ s32 func_020b995c(u8 *a, Unk020ba6f4 *b, s32 c) {
     s32 l;
     u8 *m;
     u32 p;
-    u8 *q;
+    const u8 *q;
     if (c > 6) {
         c = 6;
     }

@@ -1,7 +1,5 @@
 #include "sound_command_requests.h"
-
-void SND_PushCommand(SNDCommand *command);
-SNDCommand *SND_AllocCommand(u32 flags);
+#include "code_020c931c.h"
 
 // Sets up channel chNo to play PCM wave data; the settings are packed into the last three words.
 void SND_SetupChannelPcm(int chNo, int format, const void *dataaddr, int loop, int loopStart, int loopLen, u32 volume,

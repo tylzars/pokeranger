@@ -1,7 +1,7 @@
 #include "vram_bank_display_setup_4.h"
+#include "model_texture_bind_2.h"
 
 extern u16 gVramLockId;
-void OSi_UnlockVram(u16 bank, u16 lockId);
 
 u32 disableBankForX_(u16 *group) {
     u32 r;

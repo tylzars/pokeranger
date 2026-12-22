@@ -1,22 +1,20 @@
 #include "code_020c90c0.h"
+#include "code_020c931c.h"
 
 s32 func_020c92dc(void);
 s32 func_020c929c(void);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-void SNDi_CallAlarmHandler(int alarmNo);
 void OS_SpinWait(u32 a);
 s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 extern SNDCommand *sFreeListEnd;
 extern SNDCommand *sFreeList;
-extern u32 sSndInitialized;
-void SND_CommandInit(void);
+static u32 sSndInitialized;
 #include "code_020c6f30.h"
 #include "code_020c6ad0.h"
 #include "code_020ca19c.h"
 extern Unk020c6f30 sSndMutex;
-void SND_AlarmInit(void);
 
 // Counts the records that were sent and not yet taken back.
 s32 SND_CountWaitingCommand(void) {

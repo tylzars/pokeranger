@@ -1,7 +1,7 @@
 #include "model_texture_bind_2.h"
 
-extern u32 data_020f6cd4;
-extern u16 OSi_vramLockId[9];
+static u32 data_020f6cd4;
+static u16 OSi_vramLockId[9];
 u32 OS_DisableInterrupts(void);
 s32 OsCountZeroBits(u32 a);
 u32 OS_RestoreInterrupts(u32 a);

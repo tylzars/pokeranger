@@ -1,11 +1,11 @@
 #include "code_020bf474.h"
 #include "sound_fader.h"
 #include "sound_player_control.h"
+#include "code_020bd38c.h"
 
 NNSSndArc *func_020be180(void);
 BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size);
 NNSSndArcPlayerInfo *func_020bdf28(s32 playerNo);
-void func_020bd38c(u32 index, u32 channels);
 NNSSndArcSeqInfo *func_020be11c(s32 seqNo);
 NNSSndArcSeqArcInfo *func_020be0b8(s32 seqArcNo);
 void *func_020bdd44(u32 fileId);

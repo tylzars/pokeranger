@@ -2,10 +2,10 @@
 #include "code_020c8de4.h"
 #include "code_020c931c.h"
 #include "sound_main_init_and_channel_locks.h"
+#include "code_020bd9b4.h"
 
 void func_020cdf84(PMSleepCallbackInfo *info);
 void func_020cdf6c(PMSleepCallbackInfo *info);
-extern NNSFndList sStrmList;
 void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 
 // Stops the timers and the sleep callbacks of a started stream, waits for the sound commands, and shuts it down.

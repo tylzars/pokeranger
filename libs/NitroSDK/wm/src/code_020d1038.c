@@ -2,6 +2,8 @@
 #include "code_020c6ad0.h"
 #include "code_020d14e0.h"
 #include "wireless_system_commands.h"
+#include "code_020ca19c.h"
+#include "code_020d0988.h"
 
 extern WMArm9Buf *wm9buf;
 extern OSMessageQueue data_020f92d0;
@@ -9,12 +11,9 @@ extern OSMessage data_020f92e4[];
 extern u8 data_020f9360[];
 
 void func_020c9fb8(void);
-s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
-void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 callback));
-void func_020d0988(u32 a, WirelessMessage *b, s32 c);
 
 s32 func_020d1038(WMArm9Buf *a, u16 b, u32 c) {
     s32 d;

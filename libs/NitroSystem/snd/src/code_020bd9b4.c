@@ -4,7 +4,6 @@
 #include "linked_list_init.h"
 
 extern s32 data_020f5930;
-extern NNSFndList sStrmList;
 
 void func_020bd9b4(NNSSndStrm *stream) {
     if (data_020f5930 == 0) {

@@ -5,9 +5,9 @@
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void func_020c9fb8(void);
-extern u16 OSi_IsInitReset;
 s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
-extern vu16 OSi_IsResetOccurred;
+vu16 OSi_IsResetOccurred;
+static u16 OSi_IsInitReset;
 void func_020c80ec(void);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 void CARD_LockRom(u16 lockId);

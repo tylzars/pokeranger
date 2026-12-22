@@ -5,7 +5,7 @@ s32 func_020c5f64(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
 void OSi_WaitByLoop(void);
 void func_020c87c4(u32 data, void *destp, u32 size);
 s32 func_020c6004(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-extern s32 gLockInitialized;
+static s32 gLockInitialized;
 
 void OS_InitLock(void) {
     OSLockWord *lockWord;

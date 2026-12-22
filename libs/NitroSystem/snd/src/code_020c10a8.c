@@ -14,11 +14,9 @@
 #include "code_020c0830.h"
 
 extern s32 data_020f5aac;
-extern NNSFndList sFreeCommandList;
-extern u8 data_020f5ad8[8][0x30];
-extern u8 data_020f5c60[];
-extern Unk020f5ab0 data_020f5e60;
-extern NNSSndStrmPlayer data_020f6318[4];
+
+static u8 data_020f5ad8[8][0x30];
+static u8 data_020f5c60[0x200] __attribute__((aligned(32)));
 
 void func_020c1204(s32 a, NNSSndHeap *b) {
     s32 i;

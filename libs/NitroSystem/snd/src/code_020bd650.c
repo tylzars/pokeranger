@@ -1,11 +1,11 @@
 #include "code_020bd650.h"
 #include "code_020c8de4.h"
 #include "code_020c931c.h"
+#include "code_020bd43c.h"
 
 void func_020cdf9c(PMSleepCallbackInfo *info);
 void func_020cdfb4(PMSleepCallbackInfo *info);
 void ForceStopStrm(NNSSndStrm *stream);
-extern NNSSndStrmChannel sStrmChannel[16];
 
 // Starts the timers of the stream and, on the first start, adds its sleep callbacks.
 void NNS_SndStrmStart(NNSSndStrm *stream) {

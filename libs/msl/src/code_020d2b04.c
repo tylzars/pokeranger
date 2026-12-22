@@ -5,12 +5,12 @@
 #include "code_020c6ea4.h"
 #include "code_020c615c.h"
 
-extern Unk020f9f98 data_020f9f98[];
-extern s32 data_020f9e48;
-extern void (*data_020f9e50[])(void);
-extern void (*data_020f9e40)(void);
-extern void (*data_020f9e44)(void);
-extern FILE data_020f11f0[];
+static void (*data_020f9e40)(void);
+static s32 data_020f9e4c;
+static void (*data_020f9e44)(void);
+static s32 data_020f9e48;
+static void (*data_020f9e50[64])(void);
+
 void func_020d8fd8(void);
 void func_020da718(void);
 s32 func_020d5614(s32 a);

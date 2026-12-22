@@ -1,8 +1,9 @@
 #include "code_020cca04.h"
+#include "digest_hash_block.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void func_020c87c4(u32 data, void *destp, u32 size);
-extern void (*data_020f11e8)(DGTHash2Context *ctx, const void *block, u32 size);
+static void (*data_020f11e8)(DGTHash2Context *ctx, const void *block, u32 size) = DGTi_hash2_arm4_small;
 
 void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     u8 *buf;

@@ -1,8 +1,7 @@
 #include "sound_sleep.h"
 #include "code_020c8de4.h"
 #include "code_020c931c.h"
-
-void NNSi_SndCaptureBeginSleep(void);
+#include "sound_capture_effect.h"
 
 // Sleep callback: stops the capture and the sound timers and waits for the sound commands to finish.
 void BeginSleep(void *arg) {

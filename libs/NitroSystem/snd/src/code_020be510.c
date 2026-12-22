@@ -4,8 +4,8 @@
 #include "heap_frame_allocator.h"
 #include "linked_list_ops.h"
 #include "sound_command_requests.h"
+#include "code_020beaf0.h"
 
-void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 s32 func_020bdd8c(u32 fileId, void *buffer, u32 size, u32 offset);
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);

@@ -1,10 +1,9 @@
 #include "code_020cf470.h"
 #include "clock_chip_access.h"
+#include "code_020ca19c.h"
 
 void func_020c9fb8(void);
-void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 callback));
-s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
-extern u16 data_020f89fc;
+static u16 data_020f89fc;
 extern RTCWork rtcWork;
 
 void RTC_Init(void) {

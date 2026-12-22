@@ -2,6 +2,9 @@
 
 #include "types.h"
 #include "code_020bd920.h"
+#include "code_020bd650.h"
+
+extern NNSSndStrmChannel sStrmChannel[16];
 
 #ifdef __cplusplus
 extern "C" {

@@ -8,6 +8,8 @@
 extern "C" {
 #endif
 
+extern vu16 OSi_IsResetOccurred;
+
 void StopDmaSendPxiThenWaitForReset(u32 a);
 void SendPxiWordUntilResultZero(u32 a);
 void OSi_CommonCallback(u32 tag, u32 data);

@@ -15,7 +15,6 @@ extern CARDiCommon gAccessState;
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void MI_StopDma(u32 dmaNo);
-void func_020cf8dc(void (*a)(void *b));
 void *OS_GetDTCMAddress(void);
 void IC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_StoreRange(const void *startAddr, u32 nBytes);

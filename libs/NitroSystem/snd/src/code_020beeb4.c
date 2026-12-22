@@ -1,5 +1,6 @@
 #include "code_020beeb4.h"
 #include "code_020c931c.h"
+#include "code_020beaf0.h"
 
 NNSSndArcGroupInfo *func_020bde60(s32 groupNo);
 NNSSndArcSeqInfo *func_020be11c(s32 seqNo);
@@ -11,7 +12,6 @@ SNDBankData *func_020bed40(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
 NNSSndArcBankInfo *func_020be054(s32 bankNo);
 NNSSndArcWaveArcInfo *func_020bdff0(s32 waveArcNo);
 BOOL LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, s32 waveArcNo, u32 fileId, NNSSndHeap *heap);
-SNDWaveArc *LoadWaveArcTable(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
 SNDWaveArc *func_020becc4(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
 s32 func_020bdd8c(u32 fileId, void *buffer, u32 size, u32 offset);
 void DC_StoreRange(const void *startAddr, u32 nBytes);

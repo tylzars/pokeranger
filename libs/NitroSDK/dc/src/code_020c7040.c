@@ -10,10 +10,10 @@
 #include "card_backup_identify_and_requests.h"
 #include "code_020cfc70.h"
 #include "decompression_context_and_init.h"
+#include "code_020cea5c.h"
 #include "model_texture_bind_2.h"
 
 void func_020c5d5c(void);
-void func_020cea5c(void);
 
 void func_020c7040(void) {
     OS_InitArena();

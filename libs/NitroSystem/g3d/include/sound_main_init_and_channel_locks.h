@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+extern u32 sChannelLock;
+
 #ifdef __cplusplus
 extern "C" {
 #endif

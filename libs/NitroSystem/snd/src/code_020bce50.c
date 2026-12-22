@@ -4,11 +4,11 @@
 #include "linked_list_init.h"
 #include "linked_list_ops.h"
 #include "sound_fader.h"
+#include "sound_player_control.h"
 
 extern NNSFndList data_020f5058;
 extern NNSFndList sPrioList;
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
-extern NNSSndPlayer sPlayer[32];
 extern NNSSndSeqPlayer sSeqPlayer[16];
 void ForceStopSeq(NNSSndSeqPlayer *seq);
 void ShutdownPlayer(NNSSndSeqPlayer *seq);

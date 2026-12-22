@@ -1,6 +1,6 @@
 #include "code_020d27bc.h"
+#include "code_020d2858.h"
 
-extern s32 (*data_020f9d6c)(void);
 void func_020c80ec(void);
 
 void func_020d27bc(u32 a, u32 b) {

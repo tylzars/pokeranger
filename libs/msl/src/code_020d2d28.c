@@ -1,6 +1,5 @@
 #include "code_020d2d28.h"
-
-void func_020d2df0(u8 *a, u32 *b);
+#include "code_020d2df0.h"
 
 s32 func_020d2d28(FILE *a, u32 *b) {
     s32 r;

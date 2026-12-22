@@ -1,6 +1,6 @@
 #include "code_020bc674.h"
+#include "heap_list_common_head.h"
 
-void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
 void func_020c87c4(u32 data, void *destp, u32 size);
 
 // Sets up a frame heap over startAddress to endAddress with nothing allocated.

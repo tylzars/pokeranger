@@ -1,10 +1,15 @@
 #include "code_020ca33c.h"
 #include "code_020c63a4.h"
 #include "file_command_handlers.h"
+#include "code_020ca51c.h"
+#include "code_020ca5c8.h"
 
-extern s32 (*data_020e3cd4[])(FSFile *a);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
+
+static s32 (*const data_020e3cd4[9])(FSFile *) = {func_020cad84, func_020cad4c, func_020cacb4,
+                                                  func_020caba4, func_020ca988, func_020ca5c8,
+                                                  func_020ca54c, func_020ca524, func_020ca51c};
 
 s32 func_020ca33c(FSFile *a, u32 b) {
     s32 r;

@@ -8,15 +8,15 @@
 #include "code_020d23c4.h"
 
 extern u16 CTRDGi_Work[2];
-extern s32 data_020f9d64;
-extern s32 data_020f9d68;
-extern Unk020f9d80 data_020f9d80;
-extern u8 data_020f9d84[];
 void DC_InvalidateRange(void *a, u32 b);
 void DC_FlushAll(void);
 void WaitByLoop(s32 a);
-s32 PXI_IsCallbackReady(s32 a, s32 b);
 void func_020c9fb8(void);
+
+static s32 data_020f9d64;
+s32 (*data_020f9d6c)(void);
+static s32 data_020f9d68;
+static Unk020f9d80 data_020f9d80 __attribute__((aligned(32)));
 
 void func_020d2a24(void) {
     if (data_020f9d68 != 0) {
@@ -71,7 +71,7 @@ void func_020d2858(void) {
     }
     m->mMakerCode = d->mUnk_b0;
     m->mIdWord = d->mUnk_ac;
-    MIi_CpuCopy32((void *) 0xffff0020, data_020f9d84, 0x9c);
+    MIi_CpuCopy32((void *) 0xffff0020, data_020f9d80.mUnk_04, 0x9c);
     DC_FlushAll();
     CTRDGi_SendtoPxi((((u32) &data_020f9d80 - 0x02000000) >> 5 << 6) | 1);
     while (CTRDGi_Work[0] != 1) {

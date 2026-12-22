@@ -7,8 +7,7 @@
 
 s32 _u32_div_f(s32 a, s32 b);
 
-extern void *data_020f5940[16];
-extern NNSSndStrmChannel sStrmChannel[16];
+static void *data_020f5940[16];
 
 void func_020bd43c(NNSSndStrm *stream) {
     u32 tag;
