@@ -3,21 +3,21 @@ _ZN13ModeCopyright9func_v118Ev kind:function(thumb,size=0x98) addr:0x020fa414
 _ZN13ModeCopyrightD0Ev kind:function(thumb,size=0x54) addr:0x020fa4ac
 _ZN13ModeCopyrightD1Ev kind:function(thumb,size=0x4c) addr:0x020fa500
 _ZN13ModeCopyrightC1Ev kind:function(thumb,size=0x25c) addr:0x020fa54c
-data_ov010_020fa7a8 kind:data(any) addr:0x020fa7a8
-data_ov010_020fa7b4 kind:data(any) addr:0x020fa7b4
-data_ov010_020fa7c4 kind:data(any) addr:0x020fa7c4
-data_ov010_020fa7d4 kind:data(any) addr:0x020fa7d4
-data_ov010_020fa7e4 kind:data(any) addr:0x020fa7e4
-data_ov010_020fa7f4 kind:data(any) addr:0x020fa7f4
-data_ov010_020fa820 kind:data(any) addr:0x020fa820
-data_ov010_020fa824 kind:data(any) addr:0x020fa824
-data_ov010_020fa828 kind:data(any) addr:0x020fa828
-data_ov010_020fa82c kind:data(any) addr:0x020fa82c
-data_ov010_020fa834 kind:data(any) addr:0x020fa834
-data_ov010_020fa840 kind:data(any) addr:0x020fa840
-data_ov010_020fa84c kind:data(any) addr:0x020fa84c
-data_ov010_020fa858 kind:data(any) addr:0x020fa858
-data_ov010_020fa864 kind:data(any) addr:0x020fa864
+data_ov010_020fa7a8 kind:data(any) addr:0x020fa7a8 local
+data_ov010_020fa7b4 kind:data(any) addr:0x020fa7b4 local
+data_ov010_020fa7c4 kind:data(any) addr:0x020fa7c4 local
+data_ov010_020fa7d4 kind:data(any) addr:0x020fa7d4 local
+data_ov010_020fa7e4 kind:data(any) addr:0x020fa7e4 local
+data_ov010_020fa7f4 kind:data(any) addr:0x020fa7f4 local
+OV010_DATA_START kind:data(any) addr:0x020fa820
+@3245 kind:data(any) addr:0x020fa824 local
+@3247 kind:data(any) addr:0x020fa828 local
+@3251 kind:data(any) addr:0x020fa82c local
+@3249 kind:data(any) addr:0x020fa834 local
+@3250 kind:data(any) addr:0x020fa840 local
+@3248 kind:data(any) addr:0x020fa84c local
+_ZTI13ModeCopyright kind:data(any) addr:0x020fa858 weak
+_ZTS13ModeCopyright kind:data(any) addr:0x020fa864 weak
 _ZTV13ModeCopyright kind:data(any) addr:0x020fa874
 data_ov010_020fa87c kind:data(any) addr:0x020fa87c
-data_ov010_020faa5c kind:data(any) addr:0x020faa5c
+@3431 kind:data(any) addr:0x020faa5c local

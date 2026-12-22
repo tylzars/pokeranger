@@ -4,15 +4,15 @@ _ZN10ModeLetter9func_v118Ev kind:function(thumb,size=0x208) addr:0x020fa52c
 _ZN10ModeLetterD0Ev kind:function(thumb,size=0x68) addr:0x020fa734
 _ZN10ModeLetterD1Ev kind:function(thumb,size=0x64) addr:0x020fa79c
 _ZN10ModeLetterC1Ev kind:function(thumb,size=0x45c) addr:0x020fa800
-data_ov006_020fac60 kind:data(any) addr:0x020fac60
-data_ov006_020fac68 kind:data(any) addr:0x020fac68
-data_ov006_020fac74 kind:data(any) addr:0x020fac74
-data_ov006_020fac84 kind:data(any) addr:0x020fac84
-data_ov006_020fac94 kind:data(any) addr:0x020fac94
-data_ov006_020faca4 kind:data(any) addr:0x020faca4
+data_ov006_020fac60 kind:data(any) addr:0x020fac60 local
+_ZTI10ModeLetter kind:data(any) addr:0x020fac68 weak
+_ZTS10ModeLetter kind:data(any) addr:0x020fac74 weak
+data_ov006_020fac84 kind:data(any) addr:0x020fac84 local
+data_ov006_020fac94 kind:data(any) addr:0x020fac94 local
+data_ov006_020faca4 kind:data(any) addr:0x020faca4 local
 _ZTV10ModeLetter kind:data(any) addr:0x020facb4
 data_ov006_020facbc kind:data(any) addr:0x020facbc
-data_ov006_020fae9c kind:data(any) addr:0x020fae9c
-data_ov006_020faeb4 kind:data(any) addr:0x020faeb4
-data_ov006_020faee0 kind:bss addr:0x020faee0
-data_ov006_020faee4 kind:bss addr:0x020faee4
+@4166 kind:data(any) addr:0x020fae9c local
+@4167 kind:data(any) addr:0x020faeb4 local
+data_ov006_020faee0 kind:bss addr:0x020faee0 local
+data_ov006_020faee4 kind:bss addr:0x020faee4 local

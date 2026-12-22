@@ -1,12 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "itcm/code_01ffece4.h"
 
 struct Yakumono;
 struct Unk02092d04L;
-
-// Declared here until the code that defines them is added.
-void func_01ffef2c(void *a);
 
 s32 func_02091280(Yakumono *a);
 s32 func_0209149c(Yakumono *a);

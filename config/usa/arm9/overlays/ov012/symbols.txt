@@ -6,12 +6,12 @@ _ZN15ModeCheckSystemD1Ev kind:function(thumb,size=0x114) addr:0x020fab90
 _ZN15ModeCheckSystemC1Ev kind:function(thumb,size=0xec) addr:0x020faca4
 _ZN19ModeCheckSystemInitC2Ev kind:function(thumb,size=0x154) addr:0x020fad90
 _Z19func_ov012_020faee4v kind:function(thumb,size=0x18) addr:0x020faee4
-_ZN19ModeCheckSystemInitD1Ev kind:function(thumb,size=0x14) addr:0x020faefc
-_ZN19ModeCheckSystemInitD0Ev kind:function(thumb,size=0x1c) addr:0x020faf10
-data_ov012_020faf40 kind:data(any) addr:0x020faf40
-data_ov012_020faf4c kind:data(any) addr:0x020faf4c
-data_ov012_020faf58 kind:data(any) addr:0x020faf58
-data_ov012_020faf6c kind:data(any) addr:0x020faf6c
+_ZN19ModeCheckSystemInitD1Ev kind:function(thumb,size=0x14) addr:0x020faefc weak
+_ZN19ModeCheckSystemInitD0Ev kind:function(thumb,size=0x1c) addr:0x020faf10 weak
+OV012_DATA_START kind:data(any) addr:0x020faf40
+_ZTI19ModeCheckSystemInit kind:data(any) addr:0x020faf4c weak
+_ZTS15ModeCheckSystem kind:data(any) addr:0x020faf58 weak
+_ZTS19ModeCheckSystemInit kind:data(any) addr:0x020faf6c weak
 _ZTV15ModeCheckSystem kind:data(any) addr:0x020faf84
 data_ov012_020faf8c kind:data(any) addr:0x020faf8c
 @4602 kind:data(any) addr:0x020fb16c local

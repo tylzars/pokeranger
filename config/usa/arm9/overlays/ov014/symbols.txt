@@ -25,18 +25,18 @@ _ZN14ModeDictionaryD1Ev kind:function(thumb,size=0x220) addr:0x020fc6c0
 _ZN14ModeDictionaryC1Ev kind:function(thumb,size=0x224) addr:0x020fc8e0
 _ZN18ModeDictionaryInitC2Ev kind:function(thumb,size=0x288) addr:0x020fcb04
 _Z19func_ov014_020fcd8cv kind:function(thumb,size=0x18) addr:0x020fcd8c
-_ZN18ModeDictionaryInitD1Ev kind:function(thumb,size=0x14) addr:0x020fcda4
-_ZN18ModeDictionaryInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fcdb8
-data_ov014_020fcde0 kind:data(any) addr:0x020fcde0
-data_ov014_020fcdec kind:data(any) addr:0x020fcdec
-data_ov014_020fcdf8 kind:data(any) addr:0x020fcdf8
-data_ov014_020fce08 kind:data(any) addr:0x020fce08
-data_ov014_020fce18 kind:data(any) addr:0x020fce18
-data_ov014_020fce28 kind:data(any) addr:0x020fce28
-data_ov014_020fce3c kind:data(any) addr:0x020fce3c
-data_ov014_020fce54 kind:data(any) addr:0x020fce54
-data_ov014_020fce6c kind:data(any) addr:0x020fce6c
-data_ov014_020fce8c kind:data(any) addr:0x020fce8c
+_ZN18ModeDictionaryInitD1Ev kind:function(thumb,size=0x14) addr:0x020fcda4 weak
+_ZN18ModeDictionaryInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fcdb8 weak
+OV014_DATA_START kind:data(any) addr:0x020fcde0
+_ZTI18ModeDictionaryInit kind:data(any) addr:0x020fcdec weak
+@4309 kind:data(any) addr:0x020fcdf8 local
+@4310 kind:data(any) addr:0x020fce08 local
+data_ov014_020fce18 kind:data(any) addr:0x020fce18 local
+_ZTS14ModeDictionary kind:data(any) addr:0x020fce28 weak
+_ZTS18ModeDictionaryInit kind:data(any) addr:0x020fce3c weak
+@4312 kind:data(any) addr:0x020fce54 local
+@4311 kind:data(any) addr:0x020fce6c local
+data_ov014_020fce8c kind:data(any) addr:0x020fce8c local
 _ZTV14ModeDictionary kind:data(any) addr:0x020fcf94
 data_ov014_020fcf9c kind:data(any) addr:0x020fcf9c
 @5897 kind:data(any) addr:0x020fd17c local
