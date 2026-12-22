@@ -8,47 +8,47 @@ inline Control::~Control() {
     mUnk_04 = 0;
 }
 
-void func_02005dd0() {}
+void Control::func_v9(Unk020067acC *a) {}
 
-void func_02005dcc() {}
+void Control::func_v8(Unk020067acC *a) {}
 
-s32 func_02005dc8() {
+s32 UnkStruct_02003c88::func_v4() {
     return 0;
 }
 
-s32 func_02005dc4() {
+s32 UnkStruct_02003c88::func_v3() {
     return 0;
 }
 
-void func_02005dc0() {}
+void UnkStruct_02003c88::func_v2(Unk02003260A *a) {}
 
 s32 func_02005dbc() {
     return 0;
 }
 
-s32 func_02005db8() {
+s32 ScriptControlWait::func_v4() {
     return 0;
 }
 
-s32 func_02005db4() {
+s32 ScriptControlWait::func_v3() {
     return 0;
 }
 
-void func_02005db0() {}
+void ScriptControlWait::func_v2(Unk02003260A *a) {}
 
-s32 func_02005da8() {
+s32 ScriptControlWait::func_v7() {
     return 0x8000;
 }
 
-s32 func_02005da4() {
+s32 ControlWait::func_v4() {
     return 0;
 }
 
-s32 func_02005da0() {
+s32 ControlWait::func_v3() {
     return 0;
 }
 
-void func_02005d9c() {}
+void ControlWait::func_v2(Unk02003260A *a) {}
 
 CharacterHandleKey::~CharacterHandleKey() {
     mUnk_04 = 0;

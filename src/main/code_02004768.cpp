@@ -174,18 +174,18 @@ void func_02004768(UnkStruct_02007bc4 *a) {
     s32 d;
     a->mUnk_3b4 = a->mUnk_3b8 = a->mUnk_3bc = 0;
     if (*(s32 *) &a->mUnk_464 != 0) {
-        ((Unk02012ef4B *) a->mUnk_464)->vfunc_08(a);
-        a->mUnk_3fc = ((Unk02012ef4B *) a->mUnk_464)->vfunc_0c();
-        a->mUnk_400 = ((Unk02012ef4B *) a->mUnk_464)->vfunc_10();
+        a->mUnk_464->func_v2(a);
+        a->mUnk_3fc = a->mUnk_464->func_v3();
+        a->mUnk_400 = a->mUnk_464->func_v4();
     } else if (a->vfunc_18c() == 0xff && (*(s32 *) &a->mUnk_474 != 0 || a->mUnk_468 != 0)) {
         if (a->mUnk_474 != 0) {
             func_0209b788(a->mUnk_474, a);
             a->mUnk_3fc = a->mUnk_474->mUnk_168;
             a->mUnk_400 = a->mUnk_474->mUnk_16c;
         } else if (a->mUnk_468 != 0) {
-            ((Unk02012ef4B *) a->mUnk_468)->vfunc_08(a);
-            a->mUnk_3fc = (a->mUnk_468)->vfunc_0c();
-            a->mUnk_400 = (a->mUnk_468)->vfunc_10();
+            ((Control *) a->mUnk_468)->func_v2(a);
+            a->mUnk_3fc = ((Control *) a->mUnk_468)->func_v3();
+            a->mUnk_400 = ((Control *) a->mUnk_468)->func_v4();
         } else {
             a->mUnk_3fc = a->mUnk_400 = 0;
         }

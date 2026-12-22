@@ -14,19 +14,7 @@ extern u8 data_020e47a8[];
 
 u8 *func_02005c60();
 Unk02003260A *func_02005d08(Unk02003260A *a);
-void func_02005d9c();
-s32 func_02005da0();
-s32 func_02005da4();
-s32 func_02005da8();
-void func_02005db0();
-s32 func_02005db4();
-s32 func_02005db8();
 s32 func_02005dbc();
-void func_02005dc0();
-s32 func_02005dc4();
-s32 func_02005dc8();
-void func_02005dcc();
-void func_02005dd0();
 
 class CharacterHandleKey {
 public:
@@ -39,14 +27,9 @@ public:
 class UnkStruct_02003c88 : public Control {
 public:
     virtual ~UnkStruct_02003c88();
-    virtual void func_v2();
+    virtual void func_v2(Unk02003260A *a);
     virtual s32 func_v3();
     virtual s32 func_v4();
-    virtual s32 func_v5();
-    virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
 };
 
 class TPTargetCharacter : public TPTarget {
@@ -62,25 +45,16 @@ public:
 class ControlWait : public Control {
 public:
     virtual ~ControlWait();
-    virtual void func_v2();
+    virtual void func_v2(Unk02003260A *a);
     virtual s32 func_v3();
     virtual s32 func_v4();
-    virtual s32 func_v5();
-    virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
 };
 
 class ScriptControlWait : public Control {
 public:
     virtual ~ScriptControlWait();
-    virtual void func_v2();
+    virtual void func_v2(Unk02003260A *a);
     virtual s32 func_v3();
     virtual s32 func_v4();
-    virtual s32 func_v5();
-    virtual s32 func_v6();
     virtual s32 func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
 };

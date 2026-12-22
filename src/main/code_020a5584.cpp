@@ -240,8 +240,8 @@ s32 func_020a5938(Vec3 *a, s32 b) {
     return r;
 }
 
-void ScriptControlRandomDir::func_v2(s32 a) {
-    Unk02003260A *p = (Unk02003260A *) a;
+void ScriptControlRandomDir::func_v2(Unk02003260A *a) {
+    Unk02003260A *p = a;
     if (mUnk_24 > 0) {
         mUnk_24--;
     } else {
@@ -269,8 +269,8 @@ void ScriptControlRandomDir::func_v2(s32 a) {
     }
 }
 
-void ScriptControlLookPlayer::func_v2(s32 a) {
-    Unk02003260A *p = (Unk02003260A *) a;
+void ScriptControlLookPlayer::func_v2(Unk02003260A *a) {
+    Unk02003260A *p = a;
     mUnk_2a = mUnk_2a + 1;
     if ((mUnk_2a & 1) != 0) {
         mUnk_08 = 0;
@@ -291,8 +291,8 @@ void ScriptControlLookPlayer::func_v2(s32 a) {
     }
 }
 
-void ScriptControlRandomWalk::func_v2(s32 a) {
-    Unk02003260A *p = (Unk02003260A *) a;
+void ScriptControlRandomWalk::func_v2(Unk02003260A *a) {
+    Unk02003260A *p = a;
     if (mUnk_5c != 0) {
         mUnk_5c = 0;
         Vec3 *v = p->vfunc_130();
@@ -335,13 +335,11 @@ void ScriptControlRandomWalk::func_v2(s32 a) {
     ControlWalk::func_v2(a);
 }
 
-s32 ScriptControlRandomWalk::func_v8(Unk020067acC *a) {
+void ScriptControlRandomWalk::func_v8(Unk020067acC *a) {
     a->mUnk_00 = mUnk_5c;
     a->mUnk_04 = mUnk_64;
     a->mUnk_08 = mUnk_68;
-    s32 r = mUnk_6c;
-    a->mUnk_0c = r;
-    return r;
+    a->mUnk_0c = mUnk_6c;
 }
 
 void ScriptControlRandomWalk::func_v9(Unk020067acC *a) {
@@ -354,15 +352,15 @@ void ScriptControlRandomWalk::func_v9(Unk020067acC *a) {
     mUnk_60 = 0;
 }
 
-s32 ScriptControlRandomWalk::func_v7(s32 a, s32 b, s32 c) {
+s32 ScriptControlRandomWalk::func_v7() {
     return 0x8003;
 }
 
-s32 ScriptControlLookPlayer::func_v7(s32 a, s32 b) {
+s32 ScriptControlLookPlayer::func_v7() {
     return 0x8002;
 }
 
-s32 ScriptControlRandomDir::func_v7(s32 a, s32 b) {
+s32 ScriptControlRandomDir::func_v7() {
     return 0x8001;
 }
 

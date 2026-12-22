@@ -29,8 +29,8 @@ static inline Unk02001af4 *func_02014378_inline(PlayerPad *a) {
     return &data_020f1878->mUnk_8c[0] + *(u16 *) ((u8 *) data_020f18ac + a->mUnk_10 * 2 + 0x56e8);
 }
 
-void PlayerPad::func_v2(s32 a) {
-    Unk02003260A *p = (Unk02003260A *) a;
+void PlayerPad::func_v2(Unk02003260A *a) {
+    Unk02003260A *p = a;
     Unk0201233cB w;
     Unk0201233cB u;
     Vec3 v;
@@ -156,7 +156,7 @@ void PlayerPad::func_v2(s32 a) {
     mUnk_14 = c;
 }
 
-void func_0201417c(Unk0200cd7cA *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
+void func_0201417c(PlayerPad *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
     s32 e;
     s32 f;
     s32 g;
@@ -240,7 +240,3 @@ s32 PlayerPad::func_v5() {
 }
 
 inline PlayerPad::~PlayerPad() {}
-
-static void func_02014158_inline(PlayerPad *a) {
-    delete a;
-}

@@ -85,7 +85,7 @@ s32 func_02003d04(Unk02003260A *a, u32 b, s32 c) {
     return 1;
 }
 
-s32 func_02003d00(void) {
+s32 Control::func_v7() {
     return 0;
 }
 
@@ -280,8 +280,8 @@ Unk02003260A *func_020038b0(CharacterMgr *a) {
     return 0;
 }
 
-u8 func_020038ac(Unk02003260B *a) {
-    return a->mUnk_04;
+u8 Control::func_v6() {
+    return mUnk_04;
 }
 
 Unk02003260B *func_02003878(CharacterMgr *a) {

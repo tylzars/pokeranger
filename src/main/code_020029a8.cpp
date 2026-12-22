@@ -43,21 +43,21 @@ void func_02002d98(CharacterMgr *a, u32 b) {
 void func_02002d48(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d) {
     if (b != 0) {
         func_02002e6c(a, b);
-        b->mUnk_464 = (Unk02002e6cA *) new (data_020f1884) ControlTurn(c, d);
+        b->mUnk_464 = new (data_020f1884) ControlTurn(c, d);
     }
 }
 
 void func_02002cd8(CharacterMgr *a, Unk02003260A *b, Unk02003260A *c, s32 d) {
     if (b != 0) {
         func_02002e6c(a, b);
-        b->mUnk_464 = (Unk02002e6cA *) new (data_020f1884) ControlTurnChar(c, d, 0);
+        b->mUnk_464 = new (data_020f1884) ControlTurnChar(c, d, 0);
     }
 }
 
 void func_02002c68(CharacterMgr *a, Unk02003260A *b, Unk02003260A *c, s32 d) {
     if (b != 0) {
         func_02002e6c(a, b);
-        b->mUnk_464 = (Unk02002e6cA *) new (data_020f1884) ControlTurnChar(c, d, 1);
+        b->mUnk_464 = new (data_020f1884) ControlTurnChar(c, d, 1);
     }
 }
 
@@ -68,16 +68,16 @@ void func_02002bcc(CharacterMgr *a, Unk02003260A *b, Vec3 *c) {
     if (b != 0) {
         func_02002e6c(a, b);
         p = new (data_020f1884) ControlWalk(c, 0x100);
-        b->mUnk_464 = (Unk02002e6cA *) p;
+        b->mUnk_464 = p;
     }
 }
 
 void func_02002b94(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d) {
-    void *p;
+    Control *p;
     if (b != 0) {
         func_02002e6c(a, b);
         p = new (data_020f1884) ControlWalkPoints(c, d, 0x100);
-        b->mUnk_464 = (Unk02002e6cA *) p;
+        b->mUnk_464 = p;
     }
 }
 
@@ -86,7 +86,7 @@ void func_02002af4(CharacterMgr *a, Unk02003260A *b, Vec3 *c) {
     if (b != 0) {
         func_02002e6c(a, b);
         p = new (data_020f1884) ControlRun(c, 0x200, 0);
-        b->mUnk_464 = (Unk02002e6cA *) p;
+        b->mUnk_464 = p;
     }
 }
 
@@ -95,22 +95,22 @@ void func_02002a50(CharacterMgr *a, Unk02003260A *b, Vec3 *c, s32 d) {
     if (b != 0) {
         func_02002e6c(a, b);
         p = new (data_020f1884) ControlRun(c, 0x200, d);
-        b->mUnk_464 = (Unk02002e6cA *) p;
+        b->mUnk_464 = p;
     }
 }
 
 void func_02002a0c(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d) {
-    void *p;
+    Control *p;
     if (b != 0) {
         func_02002e6c(a, b);
         p = new (data_020f1884) ControlRunPoints(c, d, 0x1000, 0x200);
-        b->mUnk_464 = (Unk02002e6cA *) p;
+        b->mUnk_464 = p;
     }
 }
 
 void func_020029a8(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d, s32 e) {
     if (b != 0) {
         func_02002e6c(a, b);
-        b->mUnk_464 = (Unk02002e6cA *) new (data_020f1884) ControlRunCurve(c, d, e);
+        b->mUnk_464 = new (data_020f1884) ControlRunCurve(c, d, e);
     }
 }

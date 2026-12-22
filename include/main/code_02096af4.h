@@ -194,11 +194,12 @@ public:
     /* 2440 */ ObjOpenWin mUnk_2440;
 };
 
-class UnkStruct_02096d18 : public UnkStruct_020b0a74 {
+class UnkStruct_02096d18 {
 public:
     UnkStruct_02096d18();
     ~UnkStruct_02096d18();
 
+    /* 000 */ UnkStruct_020b0a74 mUnk_000;
     /* 074 */ u8 pad_074[0x4b0];
     /* 524 */ Unk020f4fd0 mUnk_524;
     /* 528 */ u8 mUnk_528;

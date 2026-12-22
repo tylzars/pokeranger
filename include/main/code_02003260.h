@@ -24,7 +24,7 @@ class UnkStruct_02007bc4;
 struct Unk02059db8E;
 struct Unk02006dbc;
 struct Unk0201b854E;
-struct Unk02002e6cA;
+class Control;
 struct Unk0206450cB;
 struct Unk0209b244B;
 
@@ -666,7 +666,7 @@ struct Unk02003260A {
     /* 0x458 */ s32 mUnk_458;
     /* 0x45c */ s32 mUnk_45c;
     /* 0x460 */ u8 mUnk_460[0x4];
-    /* 0x464 */ Unk02002e6cA *mUnk_464;
+    /* 0x464 */ Control *mUnk_464;
     /* 0x468 */ Unk02003260A *mUnk_468;
     /* 0x46c */ s32 mUnk_46c;
     /* 0x470 */ s32 mUnk_470;
@@ -1019,7 +1019,6 @@ Unk02003260B *func_02003878(CharacterMgr *a);
 inline void *operator new(unsigned long a, CharacterMgr *b) {
     return func_02003878(b);
 }
-u8 func_020038ac(Unk02003260B *a);
 Unk02003260A *func_020038b0(CharacterMgr *a);
 void func_020038c8(CharacterMgr *a, u8 *b, s32 c);
 void func_020039e0(CharacterMgr *a, Unk02003260A *b);
@@ -1030,7 +1029,6 @@ void func_02003c88(Unk02003260B *a);
 void func_02003ca0(u32 *a);
 Unk02003260A *func_02003ca8(Unk02003260A *a);
 s32 func_02003ce0(Unk02003260A *a);
-s32 func_02003d00(void);
 s32 func_02003d04(Unk02003260A *a, u32 b, s32 c);
 void func_02003d4c(Unk02003260A *a, s32 b);
 s32 func_02003e48(Unk02003260A *a);

@@ -42,11 +42,11 @@ void UnkStruct_02007bc4::func_0200d140() {
     }
 }
 
-s32 Unk0200cd7cA::vfunc_3() {
+s32 PlayerPad::func_v3() {
     return mUnk_08;
 }
 
-s32 Unk0200cd7cA::vfunc_4() {
+s32 PlayerPad::func_v4() {
     return mUnk_0c;
 }
 
@@ -63,20 +63,20 @@ void UnkStruct_02007bc4::func_0200cedc() {
                 y = 0;
                 x = 0;
             } else {
-                ((Unk0200cd7cA *) &mUnk_490)->vfunc_2(this);
-                x = ((Unk0200cd7cA *) &mUnk_490)->vfunc_3();
-                y = ((Unk0200cd7cA *) &mUnk_490)->vfunc_4();
+                ((PlayerPad *) &mUnk_490)->func_v2(this);
+                x = ((PlayerPad *) &mUnk_490)->func_v3();
+                y = ((PlayerPad *) &mUnk_490)->func_v4();
             }
             if (mUnk_5fa != 0) {
                 if (mUnk_6e6 == 0) {
-                    x = ((Unk0200cd7cA *) &mUnk_490)->vfunc_4();
-                    y = -((Unk0200cd7cA *) &mUnk_490)->vfunc_3();
+                    x = ((PlayerPad *) &mUnk_490)->func_v4();
+                    y = -((PlayerPad *) &mUnk_490)->func_v3();
                 } else if (mUnk_6e6 == 1) {
-                    x = -((Unk0200cd7cA *) &mUnk_490)->vfunc_3();
-                    y = -((Unk0200cd7cA *) &mUnk_490)->vfunc_4();
+                    x = -((PlayerPad *) &mUnk_490)->func_v3();
+                    y = -((PlayerPad *) &mUnk_490)->func_v4();
                 } else if (mUnk_6e6 == 2) {
-                    x = -((Unk0200cd7cA *) &mUnk_490)->vfunc_4();
-                    y = ((Unk0200cd7cA *) &mUnk_490)->vfunc_3();
+                    x = -((PlayerPad *) &mUnk_490)->func_v4();
+                    y = ((PlayerPad *) &mUnk_490)->func_v3();
                 }
             }
             mUnk_3fc = x;
@@ -85,9 +85,9 @@ void UnkStruct_02007bc4::func_0200cedc() {
             mUnk_3fc = 0;
             mUnk_400 = 0;
         } else {
-            func_0201417c(((Unk0200cd7cA *) &mUnk_490), this, mUnk_558, r);
-            mUnk_3fc = ((Unk0200cd7cA *) &mUnk_490)->vfunc_3();
-            mUnk_400 = ((Unk0200cd7cA *) &mUnk_490)->vfunc_4();
+            func_0201417c(((PlayerPad *) &mUnk_490), this, mUnk_558, r);
+            mUnk_3fc = ((PlayerPad *) &mUnk_490)->func_v3();
+            mUnk_400 = ((PlayerPad *) &mUnk_490)->func_v4();
         }
     } else if (mUnk_48c == 2 && mUnk_558 != -1) {
         s32 r = vfunc_18c();
@@ -98,9 +98,9 @@ void UnkStruct_02007bc4::func_0200cedc() {
             mUnk_3fc = 0;
             mUnk_400 = 0;
         } else {
-            func_0201417c(((Unk0200cd7cA *) &mUnk_490), this, mUnk_558, r);
-            mUnk_3fc = ((Unk0200cd7cA *) &mUnk_490)->vfunc_3();
-            mUnk_400 = ((Unk0200cd7cA *) &mUnk_490)->vfunc_4();
+            func_0201417c(((PlayerPad *) &mUnk_490), this, mUnk_558, r);
+            mUnk_3fc = ((PlayerPad *) &mUnk_490)->func_v3();
+            mUnk_400 = ((PlayerPad *) &mUnk_490)->func_v4();
         }
     } else {
         mUnk_4b8 = 1;

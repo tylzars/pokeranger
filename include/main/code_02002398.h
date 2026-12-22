@@ -10,7 +10,7 @@
 
 struct Unk020065d0A;
 struct Unk02003260A;
-struct Unk02002e6cA;
+class Control;
 struct Unk0209b244B;
 struct Unk02005450B;
 struct Unk0206549c;
@@ -229,7 +229,7 @@ public:
     /* 458 */ s32 mUnk_458;
     /* 45c */ s32 mUnk_45c;
     /* 460 */ u8 mUnk_460[0x4];
-    /* 464 */ Unk02002e6cA *mUnk_464;
+    /* 464 */ Control *mUnk_464;
     /* 468 */ Unk02003260A *mUnk_468;
     /* 46c */ s32 mUnk_46c;
     /* 470 */ s32 mUnk_470;

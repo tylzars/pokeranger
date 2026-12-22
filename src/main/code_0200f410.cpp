@@ -354,10 +354,6 @@ inline Control::~Control() {
 
 inline PlayerPad::~PlayerPad() {}
 
-static void func_020138ec_inline(PlayerPad *a) {
-    a->~PlayerPad();
-}
-
 void func_020138e8(void) {}
 
 #pragma thumb on
@@ -368,35 +364,6 @@ static inline Billboard *func_02012ef4_inline(Unk02003260A *p) {
         q = (Billboard *) ((u8 *) p + 8);
     }
     return q;
-}
-
-inline Unk02012ef4C::Unk02012ef4C() {
-    Unk02012ef4C *p = this;
-    p->mUnk_00 = (u32) data_020e48a8;
-    p->mUnk_04 = 1;
-    p->mUnk_00 = (u32) data_020e5070;
-    p->mUnk_08 = 0;
-    p->mUnk_0c = 0;
-    p->mUnk_10 = 0;
-    p->mUnk_14 = 0;
-    p->mUnk_18 = 0;
-    p->mUnk_19 = 0;
-    p->mUnk_1b = 0;
-    p->mUnk_1c = 0;
-    p->mUnk_20 = 0;
-    p->mUnk_24 = 0;
-    p->mUnk_26 = 0;
-    p->mUnk_28 = 1;
-    p->mUnk_29 = 0;
-    p->mUnk_2a = 0;
-    p->mUnk_2b = 0;
-    p->mUnk_40 = 0;
-}
-
-inline Unk02012ef4C::~Unk02012ef4C() {
-    mUnk_00 = (u32) data_020e5070;
-    mUnk_00 = (u32) data_020e48a8;
-    mUnk_04 = 0;
 }
 
 inline Unk02012ef4E::Unk02012ef4E() {

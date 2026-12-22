@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02007bc4.h"
+#include "main/code_02014158.h"
 
 struct Unk02003260A;
 struct Unk02003260C;
@@ -12,33 +13,6 @@ struct Unk02059db8B;
 struct Unk020f1898;
 struct Unk020f18b4C;
 struct Unk020f18b4E;
-
-struct Unk02012ef4C {
-    Unk02012ef4C();
-    ~Unk02012ef4C();
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ u8 mUnk_04;
-    /* 0x05 */ u8 pad_05[0x3];
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-    /* 0x10 */ s32 mUnk_10;
-    /* 0x14 */ s32 mUnk_14;
-    /* 0x18 */ u8 mUnk_18;
-    /* 0x19 */ u8 mUnk_19;
-    /* 0x1a */ u8 pad_1a[0x1];
-    /* 0x1b */ u8 mUnk_1b;
-    /* 0x1c */ u8 mUnk_1c;
-    /* 0x1d */ u8 pad_1d[0x3];
-    /* 0x20 */ s32 mUnk_20;
-    /* 0x24 */ s16 mUnk_24;
-    /* 0x26 */ s16 mUnk_26;
-    /* 0x28 */ u8 mUnk_28;
-    /* 0x29 */ u8 mUnk_29;
-    /* 0x2a */ u8 mUnk_2a;
-    /* 0x2b */ u8 mUnk_2b;
-    /* 0x2c */ u8 pad_2c[0x14];
-    /* 0x40 */ s32 mUnk_40;
-};
 
 struct Unk02012ef4E {
     Unk02012ef4E();
@@ -101,8 +75,6 @@ extern u8 data_020e4e20[];
 extern u8 data_020e4fc4[];
 extern u8 data_020e4fdc[];
 extern u8 data_020e5004[];
-extern u8 data_020e48a8[];
-extern u8 data_020e5070[];
 
 struct Unk0201233cB {
     /* 0x00 */ s32 mUnk_00;
@@ -158,7 +130,7 @@ public:
     /* 484 */ s32 mUnk_484;
     /* 488 */ s32 mUnk_488;
     /* 48c */ s32 mUnk_48c;
-    /* 490 */ Unk02012ef4C mUnk_490;
+    /* 490 */ PlayerPad mUnk_490;
     /* 4d4 */ Unk02012ef4E mUnk_4d4;
     /* 508 */ MapFgmHandle mUnk_508[2];
 };

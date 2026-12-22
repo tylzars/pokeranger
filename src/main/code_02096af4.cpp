@@ -317,8 +317,8 @@ Unk02096248B *func_02097440(Unk02096248B **a, s32 b) {
 }
 
 UnkStruct_02096d18::UnkStruct_02096d18()
-    : UnkStruct_020b0a74(0x400), mUnk_524(), mUnk_528(0), mUnk_52c(), mUnk_f98(0), mUnk_10bc(0), mUnk_1108(0),
-      mUnk_1110(0), mUnk_1114(0), mUnk_1118(), mUnk_35e0(0) {
+    : mUnk_000(0x400), mUnk_524(), mUnk_528(0), mUnk_52c(), mUnk_f98(0), mUnk_10bc(0), mUnk_1108(0), mUnk_1110(0),
+      mUnk_1114(0), mUnk_1118(), mUnk_35e0(0) {
     data_020f4744 = this;
     mUnk_35e0 = new KeyWaitObj;
     func_02096d18(this);

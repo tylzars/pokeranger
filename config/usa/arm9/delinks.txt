@@ -561,7 +561,9 @@ src/main/code_0200f410.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02014158.cpp:
+    complete
     .text       start:0x02014158 end:0x020147d4
+    .data       start:0x020e5050 end:0x020e5098
 
 // provisional: file name and boundaries
 src/main/code_020147d4.cpp:

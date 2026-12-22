@@ -36,14 +36,10 @@ class ControlMove : public Control {
 public:
     ControlMove();
     virtual ~ControlMove();
-    virtual void func_v2(s32 a);
+    virtual void func_v2(Unk02003260A *a);
     virtual s32 func_v3();
     virtual s32 func_v4();
     virtual s32 func_v5();
-    virtual s32 func_v6();
-    virtual s32 func_v7(s32 a, s32 b, s32 c);
-    virtual s32 func_v8(Unk020067acC *a);
-    virtual void func_v9(Unk020067acC *a);
     void func_0200673c(Unk02003260A *a);
     ControlMove(s32 a, s32 b) : mUnk_08(0), mUnk_0c(0), mUnk_10(b), mUnk_14(0), mUnk_24() {
         mUnk_44 = 0;

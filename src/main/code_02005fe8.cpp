@@ -139,7 +139,7 @@ void func_02006c08(Character *a) {
     }
 }
 
-void ControlTurn::func_v2(s32 a) {
+void ControlTurn::func_v2(Unk02003260A *a) {
     UnkStruct_02007bc4 *p = (UnkStruct_02007bc4 *) a;
     s32 c;
     if (mUnk_1c != 0) {
@@ -209,8 +209,8 @@ void ControlTurn::func_v2(s32 a) {
     mUnk_0c = (s32) (((s64) s * 0x155 + 0x800) >> 12);
 }
 
-void ControlTurnChar::func_v2(s32 a) {
-    Unk02003260A *p = (Unk02003260A *) a;
+void ControlTurnChar::func_v2(Unk02003260A *a) {
+    Unk02003260A *p = a;
     Vec3 v;
     Vec3 w;
     if (func_02007818(&mUnk_20) != 0) {
@@ -254,8 +254,8 @@ void ControlMove::func_0200673c(Unk02003260A *a) {
     }
 }
 
-void ControlMove::func_v2(s32 a) {
-    Unk02003260A *p = (Unk02003260A *) a;
+void ControlMove::func_v2(Unk02003260A *a) {
+    Unk02003260A *p = a;
     Vec3 v;
     s32 l;
     if (p != 0) {
@@ -324,7 +324,7 @@ inline MapFgmHandle::MapFgmHandle() {
     mUnk_1c = 0x7f;
 }
 
-void ControlWalk::func_v2(s32 a) {
+void ControlWalk::func_v2(Unk02003260A *a) {
     ControlMove::func_v2(a);
     s64 t = (s64) mUnk_08 * 0x955 + 0x800;
     mUnk_08 = (s32) (t >> 12);
@@ -332,12 +332,12 @@ void ControlWalk::func_v2(s32 a) {
     mUnk_0c = (s32) (t >> 12);
 }
 
-void ControlRun::func_v2(s32 a) {
+void ControlRun::func_v2(Unk02003260A *a) {
     ControlMove::func_v2(a);
     mUnk_08 = (s32) ((((s64) mUnk_08 << 12) + 0x800) >> 12);
     mUnk_0c = (s32) ((((s64) mUnk_0c << 12) + 0x800) >> 12);
-    if (mUnk_5c != 0 && ((Unk02003260A *) a)->mUnk_3d0 != 0) {
-        s32 t = (s32) (((s64) func_020c1734(mUnk_5c, ((Unk02003260A *) a)->mUnk_3d0) * 0xd56 + 0x800) >> 12) + 0x2aa;
+    if (mUnk_5c != 0 && a->mUnk_3d0 != 0) {
+        s32 t = (s32) (((s64) func_020c1734(mUnk_5c, a->mUnk_3d0) * 0xd56 + 0x800) >> 12) + 0x2aa;
         s32 q = (t << 12) / 0x1000;
         mUnk_08 = (s32) (((s64) mUnk_08 * q + 0x800) >> 12);
         mUnk_0c = (s32) (((s64) mUnk_0c * q + 0x800) >> 12);
@@ -348,7 +348,7 @@ ControlWalkPoints::ControlWalkPoints(s32 a, s32 b, s32 c) : ControlMove(0, c), m
     mUnk_18 = func_02047acc((int) data_020f44bc, mUnk_5c);
 }
 
-void ControlWalkPoints::func_v2(s32 a) {
+void ControlWalkPoints::func_v2(Unk02003260A *a) {
     while (1) {
         ControlMove::func_v2(a);
         if (mUnk_50 == 0) {
@@ -373,7 +373,7 @@ ControlRunPoints::ControlRunPoints(s32 a, s32 b, s32 c, s32 d) : ControlMove(0, 
     mUnk_18 = func_02047acc((int) data_020f44bc, mUnk_60);
 }
 
-void ControlRunPoints::func_v2(s32 a) {
+void ControlRunPoints::func_v2(Unk02003260A *a) {
     s32 t;
     while (1) {
         ControlMove::func_v2(a);
@@ -393,14 +393,14 @@ void ControlRunPoints::func_v2(s32 a) {
     }
     mUnk_08 = (s32) (((s64) mUnk_08 * 0x955 + 0x800) >> 12);
     mUnk_0c = (s32) (((s64) mUnk_0c * 0x955 + 0x800) >> 12);
-    if (mUnk_5c != 0 && ((Unk02003260A *) a)->mUnk_3d0 != 0) {
-        t = func_020c1734(mUnk_5c, ((Unk02003260A *) a)->mUnk_3d0);
+    if (mUnk_5c != 0 && a->mUnk_3d0 != 0) {
+        t = func_020c1734(mUnk_5c, a->mUnk_3d0);
         mUnk_08 = (s32) (((s64) mUnk_08 * t + 0x800) >> 12);
         mUnk_0c = (s32) (((s64) mUnk_0c * t + 0x800) >> 12);
     }
 }
 
-void ControlRunCurve::func_v2(s32 a) {
+void ControlRunCurve::func_v2(Unk02003260A *a) {
     if (mUnk_24 > 0) {
         mUnk_24--;
     } else {

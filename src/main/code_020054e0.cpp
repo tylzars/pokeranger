@@ -5,16 +5,17 @@
 #include "main/code_0206445c.h"
 #include "main/code_02005214.h"
 #include "fixed_vector_math.h"
+#include "main/code_02002760.h"
 
 #pragma thumb on
 
-s32 func_02005688() {
+s32 Control::func_v5() {
     return 1;
 }
 
 s32 Character::func_02005668() {
     if (mUnk_464 != 0) {
-        return ((Unk02012ef4B *) mUnk_464)->vfunc_14();
+        return mUnk_464->func_v5();
     }
     return 1;
 }

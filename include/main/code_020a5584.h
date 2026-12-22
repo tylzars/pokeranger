@@ -19,8 +19,8 @@ public:
         mUnk_24 = 0;
     }
     virtual ~ScriptControlRandomDir() {}
-    virtual void func_v2(s32 a);
-    virtual s32 func_v7(s32 a, s32 b);
+    virtual void func_v2(Unk02003260A *a);
+    virtual s32 func_v7();
 
     /* 20 */ u8 mUnk_20;
     /* 21 */ u8 pad_21[0x3];
@@ -34,8 +34,8 @@ public:
         mUnk_2a = 0;
     }
     virtual ~ScriptControlLookPlayer() {}
-    virtual void func_v2(s32 a);
-    virtual s32 func_v7(s32 a, s32 b);
+    virtual void func_v2(Unk02003260A *a);
+    virtual s32 func_v7();
 
     /* 29 */ u8 mUnk_29;
     /* 2a */ u8 mUnk_2a;
@@ -46,9 +46,9 @@ public:
     static void *operator new(unsigned long a);
     ScriptControlRandomWalk(Unk020067acB *a);
     virtual ~ScriptControlRandomWalk() {}
-    virtual void func_v2(s32 a);
-    virtual s32 func_v7(s32 a, s32 b, s32 c);
-    virtual s32 func_v8(Unk020067acC *a);
+    virtual void func_v2(Unk02003260A *a);
+    virtual s32 func_v7();
+    virtual void func_v8(Unk020067acC *a);
     virtual void func_v9(Unk020067acC *a);
 
     /* 5c */ u8 mUnk_5c;
