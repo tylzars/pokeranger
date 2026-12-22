@@ -5,6 +5,8 @@
 
 #pragma thumb on
 
+inline CursorObjBase::~CursorObjBase() {}
+
 CursorObjBase *func_0208e19c(CursorObjBase *a) {
     TouchShadowObj *p = a->mUnk_80;
     if (p != 0) {
@@ -13,7 +15,7 @@ CursorObjBase *func_0208e19c(CursorObjBase *a) {
         }
         a->mUnk_80 = 0;
     }
-    ((Unk0208e19cA *) a)->Unk0208e19cA::~Unk0208e19cA();
+    a->CursorObjBase::~CursorObjBase();
     return a;
 }
 

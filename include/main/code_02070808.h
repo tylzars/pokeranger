@@ -40,7 +40,7 @@ struct Unk020737c8D {
     /* 0c */ u8 pad_0c[0x13];
     /* 1f */ u8 mUnk_1f;
     /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 pad_21[0x1];
+    /* 21 */ u8 mUnk_21;
     /* 22 */ u8 mUnk_22;
     /* 23 */ u8 pad_23[0x1];
 };

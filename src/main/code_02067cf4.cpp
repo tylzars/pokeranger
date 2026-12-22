@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void func_02067cf4(Unk02067cf4 *p, Unk02066ea4 *q) {
+void func_02067cf4(Unk02067cf4 *p, PolygonEffect *q) {
     p->mUnk_00 = q;
     if (q != 0) {
         p->mUnk_04 = q->mUnk_30;

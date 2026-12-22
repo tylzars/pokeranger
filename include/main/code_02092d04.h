@@ -261,7 +261,7 @@ struct Yakumono : public Character {
     /* 494 */ Unk02092d04I *mUnk_494;
     /* 498 */ Unk02092d04J *mUnk_498;
     /* 49c */ Unk02090a0c mUnk_49c;
-    /* 4d0 */ UnkStruct_020e71a0 mUnk_4d0;
+    /* 4d0 */ MapFgmHandle mUnk_4d0;
     /* 4f0 */ u8 mUnk_4f0;
     /* 4f1 */ u8 mUnk_4f1;
     /* 4f2 */ u8 mUnk_4f2;

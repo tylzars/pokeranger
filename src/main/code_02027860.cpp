@@ -35,7 +35,7 @@
 
 #pragma thumb on
 
-static inline void func_02027860_inline(Unk02022808M *m) {
+static inline void func_02027860_inline(Anchor *m) {
     char s[32];
     Unk02027124B *p;
     sprintf(s, data_020e6414, data_020e3ec4[0]);
@@ -53,7 +53,7 @@ static inline void func_02027860_inline2(Vec3 *a, Vec3 *b) {
     func_020b144c(a, &t);
 }
 
-inline Unk02022808M::Unk02022808M() : EffectBase((const void *) 0x898, 0) {
+inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
     Vec3 v0;
     Unk02027124B *p;
     func_020b62ac((Unk020b62ac *) func_02006fb8((Unk02006fb8 *) this), 0x2800, 0x200);
@@ -71,7 +71,7 @@ inline Unk02022808M::Unk02022808M() : EffectBase((const void *) 0x898, 0) {
     func_0200702c(this, &v0);
 }
 
-inline Unk02022808N::Unk02022808N() : EffectBase(data_020e63f8) {
+inline LineFlash::LineFlash() : EffectBase(data_020e63f8) {
     Vec3 v1;
     func_02006fb8((Unk02006fb8 *) this)->mUnk_00 |= 0x20;
     func_020669d8(this, 0x15);

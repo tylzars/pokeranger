@@ -5,9 +5,9 @@
 #include "main/code_02003260G.h"
 #include "main/code_0206a318.h"
 
-struct Unk02066ea4 : public ZSort {
-    Unk02066ea4();
-    virtual ~Unk02066ea4();
+struct PolygonEffect : public ZSort {
+    PolygonEffect();
+    virtual ~PolygonEffect();
     virtual Vec3 *vfunc_08();
 
     /* 030 */ s32 mUnk_30;
@@ -40,4 +40,4 @@ struct Unk02066ea4 : public ZSort {
     /* 138 */ Unk02003260G mUnk_138;
 };
 
-Unk02066ea4 *func_02066ea4(Unk02066ea4 *p, s32 q);
+PolygonEffect *func_02066ea4(PolygonEffect *p, s32 q);

@@ -377,7 +377,7 @@ void UnkStruct_020346f0::func_020307ac(Vec3 *p) {
             break;
         }
         case 3: {
-            Unk02066ea4 *p = mUnk_610.mUnk_00;
+            PolygonEffect *p = mUnk_610.mUnk_00;
             if (!(p != 0 && mUnk_610.mUnk_04 == p->mUnk_30 && p->mUnk_34 != 0)) {
                 p = 0;
             }
@@ -387,7 +387,7 @@ void UnkStruct_020346f0::func_020307ac(Vec3 *p) {
                 }
             }
             if (mUnk_4a0 != 1) {
-                Unk02066ea4 *q = mUnk_610.mUnk_00;
+                PolygonEffect *q = mUnk_610.mUnk_00;
                 if (!(q != 0 && mUnk_610.mUnk_04 == q->mUnk_30 && q->mUnk_34 != 0)) {
                     q = 0;
                 }

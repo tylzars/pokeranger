@@ -242,8 +242,8 @@ MenuPlayerSub::~MenuPlayerSub() {
 }
 
 MenuPlayerSub::MenuPlayerSub(s32 *a)
-    : UnkStruct_0202025c(a), mUnk_3628(0), mUnk_362c(0), mUnk_3630(0), mUnk_3658(0), mUnk_3680(0), mUnk_3684(0),
-      mUnk_3688(0), mUnk_36b4(0), mUnk_36b8(0) {
+    : MenuBase(a), mUnk_3628(0), mUnk_362c(0), mUnk_3630(0), mUnk_3658(0), mUnk_3680(0), mUnk_3684(0), mUnk_3688(0),
+      mUnk_36b4(0), mUnk_36b8(0) {
     s32 i;
     mUnk_4514 = 0;
     mUnk_4515 = 0;

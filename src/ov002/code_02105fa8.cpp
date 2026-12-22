@@ -42,6 +42,18 @@
 #include "main/code_0201f8d4.h"
 #include "main/code_02085d20.h"
 #include "main/code_02001184.h"
+#include "main/code_020588cc.h"
+
+inline MapFgmHandle::MapFgmHandle() {
+    mUnk_10 = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 127;
+}
+
+inline MapFgmHandle::~MapFgmHandle() {
+    func_020588cc((Unk02058848B *) this);
+}
 
 s32 func_ov002_02106d04(Unk020fb90c *a, s32 b) {
     if (a->mUnk_1cC != 0) {

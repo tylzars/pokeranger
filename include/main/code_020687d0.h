@@ -38,7 +38,7 @@ struct Unk02068b94B {
     /* 34 */ s32 mUnk_34;
 };
 
-void func_020687d0(Unk02066ea4 *a);
-void func_02068b94(Unk02066ea4 *a);
+void func_020687d0(PolygonEffect *a);
+void func_02068b94(PolygonEffect *a);
 void func_02068e78(void);
-void func_02068f28(Unk02066ea4 *a);
+void func_02068f28(PolygonEffect *a);

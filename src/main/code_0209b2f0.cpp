@@ -23,8 +23,20 @@
 #include "main/code_02003e88.h"
 #include "main/code_02002708.h"
 #include "main/code_020b44a0.h"
+#include "main/code_020588cc.h"
 
 #pragma thumb on
+
+inline MapFgmHandle::MapFgmHandle() {
+    mUnk_10 = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 127;
+}
+
+inline MapFgmHandle::~MapFgmHandle() {
+    func_020588cc((Unk02058848B *) this);
+}
 
 void func_0209b7a0(Unk0209b244B *a) {
     func_020a52fc((UnkStruct_020a2fb4 *) a);
@@ -183,14 +195,14 @@ Unk0209b1a4 *func_0209b3c8(Unk0209b1a4 *a) {
     while (a->mUnk_00 != 0) {
         p = (Unk0209b244B *) func_0209b0fc(a, a);
         if (p != 0) {
-            p->mUnk_170.UnkStruct_020e71a0::~UnkStruct_020e71a0();
+            p->mUnk_170.MapFgmHandle::~MapFgmHandle();
             ::operator delete(p);
         }
     }
     while (a->mUnk_0c.mUnk_00 != 0) {
         p = (Unk0209b244B *) func_0209b0fc(a, &a->mUnk_0c);
         if (p != 0) {
-            p->mUnk_170.UnkStruct_020e71a0::~UnkStruct_020e71a0();
+            p->mUnk_170.MapFgmHandle::~MapFgmHandle();
             ::operator delete(p);
         }
     }

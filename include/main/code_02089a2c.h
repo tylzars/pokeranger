@@ -6,20 +6,11 @@
 
 struct Unk020b6714;
 
-class MenuPlayerSub : public UnkStruct_0202025c {
+class MenuPlayerSub : public MenuBase {
 public:
     MenuPlayerSub(s32 *a);
     virtual ~MenuPlayerSub();
 
-    /* 0014 */ u8 pad_0014[0x4];
-    /* 0018 */ s16 mUnk_0018;
-    /* 001a */ s16 mUnk_001a;
-    /* 001c */ s16 mUnk_001c;
-    /* 001e */ s16 mUnk_001e;
-    /* 0020 */ u8 pad_0020[0x15];
-    /* 0035 */ u8 mUnk_0035;
-    /* 0036 */ u8 mUnk_0036;
-    /* 0037 */ u8 pad_0037[0xd];
     /* 0044 */ u32 mUnk_0044[0x680];
     /* 1a44 */ u8 pad_1a44[0x3c0];
     /* 1e04 */ Unk02096248 mUnk_1e04;

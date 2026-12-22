@@ -108,7 +108,7 @@ void func_020671b0(Unk020f46b0 *a) {
     }
 }
 
-void *func_020671e4(Unk02066ea4 *a) {
+void *func_020671e4(PolygonEffect *a) {
     switch (a->mUnk_35) {
         case 2:
             return &a->mUnk_74;
@@ -130,7 +130,7 @@ static inline void func_02067214_inline(Unk0206a318C *e, Unk0206a318B *x) {
 
 void func_02067214(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s16 f, Unk02003260A *g, s32 h, u16 i, s32 j,
                    s32 k, s32 l, s32 m) {
-    Unk02066ea4 *p;
+    PolygonEffect *p;
     Unk02066ea4B *s;
     Vec3 *z = 0;
     s32 n;
@@ -179,7 +179,7 @@ void func_02067214(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s16 f
 }
 
 void func_02067418(Unk02067cf4 *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
-    Unk02066ea4 *p;
+    PolygonEffect *p;
     s32 n;
     Unk02066ea4D *s;
     Unk020b2bfc *r = &data_020f44bc->mUnk_04;
@@ -246,7 +246,7 @@ void func_02067418(Unk02067cf4 *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
 }
 
 void func_0206763c(Unk02067cf4 *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
-    Unk02066ea4 *p;
+    PolygonEffect *p;
 
     p = func_020679ec(b->mUnk_0000);
     if (p != 0) {

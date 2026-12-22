@@ -51,7 +51,7 @@ MenuPlayer::MenuPlayer(s32 *a)
     func_0202b5c8((Unk0202ba08 *) &mUnk_4d1c, 1, 0x2c00, 0x20, 0x400);
     func_0202b708((Unk0202ba08 *) &mUnk_4d1c, e, 1, 0, 0);
     func_0208a028(this);
-    func_02089a2c(this, mUnk_001c, mUnk_001e, 8);
+    func_02089a2c(this, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a, 8);
     func_02088a1c(this);
     if (func_02089290_inline2(&d)) {
         FS_CloseFile(&d);

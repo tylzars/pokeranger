@@ -17,14 +17,7 @@ public:
     virtual void vfunc_00();
 };
 
-class Unk0208e19cA : public Unk0208e19cB {
-public:
-    ~Unk0208e19cA();
-    virtual void vfunc_00();
-};
-
 inline Unk0208e19cB::~Unk0208e19cB() {}
-inline Unk0208e19cA::~Unk0208e19cA() {}
 
 void func_0208e160(CursorObjBase *a, s32 b);
 CursorObjBase *func_0208e19c(CursorObjBase *a);

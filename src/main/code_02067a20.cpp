@@ -45,7 +45,7 @@ Unk02067a20::Unk02067a20() {
     func_020b6494(OFFSET_PTR(Unk020b6494, this, 0x10));
 }
 
-Unk02066ea4::Unk02066ea4() {
+PolygonEffect::PolygonEffect() {
     mUnk_30 = 0;
     mUnk_34 = 0;
     mUnk_35 = 0;
@@ -55,7 +55,7 @@ Unk02066ea4::Unk02066ea4() {
 }
 
 void func_02067c20(Unk02067cf4 *a, Vec3 *b) {
-    Unk02066ea4 *p = func_02066ea4(data_020f46b0->mUnk_0000, a->mUnk_04);
+    PolygonEffect *p = func_02066ea4(data_020f46b0->mUnk_0000, a->mUnk_04);
     if (p == 0) {
         return;
     }
@@ -68,7 +68,7 @@ void func_02067c20(Unk02067cf4 *a, Vec3 *b) {
 }
 
 BOOL func_02067c70(Unk02067cf4 *a) {
-    Unk02066ea4 *p = func_02066ea4(data_020f46b0->mUnk_0000, a->mUnk_04);
+    PolygonEffect *p = func_02066ea4(data_020f46b0->mUnk_0000, a->mUnk_04);
     if (p != 0 && p->mUnk_35 == 2 && p->mUnk_3c >= 70) {
         return TRUE;
     }

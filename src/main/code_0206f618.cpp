@@ -60,7 +60,7 @@ void func_0206f840(Unk0206f9a0 *a, Unk020519ccH *b) {
     if (r != 0) {
         r->mUnk_3e_7 = 1;
         if (a->mUnk_2c != 0 && func_0206e848((u32) (u16) a->mUnk_28) != 0) {
-            Unk02066ea4 *t = func_02066ea4(data_020f46b0->mUnk_0000, r->mUnk_10.x);
+            PolygonEffect *t = func_02066ea4(data_020f46b0->mUnk_0000, r->mUnk_10.x);
             s16 s = a->mUnk_2c;
             if (t->mUnk_35 == 5) {
                 t->mUnk_48_h[1] = s;

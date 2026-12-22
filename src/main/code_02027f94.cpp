@@ -3,12 +3,12 @@
 
 #pragma thumb on
 
-Unk02022808N *func_02027f94(Unk02022808N *a) {
-    a->Unk02022808N::~Unk02022808N();
+LineFlash *func_02027f94(LineFlash *a) {
+    a->LineFlash::~LineFlash();
     return a;
 }
 
-Unk02022808M *func_02027fa8(Unk02022808M *a) {
-    a->Unk02022808M::~Unk02022808M();
+Anchor *func_02027fa8(Anchor *a) {
+    a->Anchor::~Anchor();
     return a;
 }

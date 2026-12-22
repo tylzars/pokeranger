@@ -527,14 +527,14 @@ void func_0202803c(Unk02028004 *a) {
     }
 }
 
-Unk02022808N *func_02028020(Unk02022808N *a) {
-    a->Unk02022808N::~Unk02022808N();
+LineFlash *func_02028020(LineFlash *a) {
+    a->LineFlash::~LineFlash();
     ::operator delete(a);
     return a;
 }
 
-Unk02022808M *func_02028004(Unk02022808M *a) {
-    a->Unk02022808M::~Unk02022808M();
+Anchor *func_02028004(Anchor *a) {
+    a->Anchor::~Anchor();
     ::operator delete(a);
     return a;
 }

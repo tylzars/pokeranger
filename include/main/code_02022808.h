@@ -124,19 +124,19 @@ struct Unk02022808L {
 };
 
 // the member at 0x55cc (vtable data_020e639c)
-class Unk02022808M : public EffectBase {
+class Anchor : public EffectBase {
 public:
-    Unk02022808M();
-    virtual ~Unk02022808M() {}
+    Anchor();
+    virtual ~Anchor() {}
 
     /* 0x2b8 */ Unk02007048B *mUnk_2b8;
 };
 
 // the member at 0x5888 (vtable data_020e636c)
-class Unk02022808N : public EffectBase {
+class LineFlash : public EffectBase {
 public:
-    Unk02022808N();
-    virtual ~Unk02022808N() {}
+    LineFlash();
+    virtual ~LineFlash() {}
 
     /* 0x2b8 */ Unk02007048B *mUnk_2b8;
     /* 0x2bc */ Unk02007048B *mUnk_2bc;
@@ -197,8 +197,8 @@ struct CaptureLine {
     /* 0x4dbc */ s32 mUnk_4dbc;
     /* 0x4dc0 */ Unk02022808K mUnk_4dc0[128];
     /* 0x55c0 */ Unk02022808O mUnk_55c0;
-    /* 0x55cc */ Unk02022808M mUnk_55cc;
-    /* 0x5888 */ Unk02022808N mUnk_5888;
+    /* 0x55cc */ Anchor mUnk_55cc;
+    /* 0x5888 */ LineFlash mUnk_5888;
     /* 0x5b48 */ Unk02028004 mUnk_5b48;
     /* 0xdd48 */ s32 mUnk_dd48;
     /* 0xdd4c */ s32 mUnk_dd4c;

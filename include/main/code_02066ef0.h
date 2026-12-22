@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk02003260A;
-struct Unk02066ea4;
+struct PolygonEffect;
 struct Unk02067cf4;
 struct Unk020698d4_R;
 struct Unk020f46b0;
@@ -56,7 +56,7 @@ void func_02066f78(Unk020f46b0 *a, s32 b, u32 *c, u32 *d);
 void func_02067118(Unk020f46b0 *a);
 void func_02067164(Unk020f46b0 *a);
 void func_020671b0(Unk020f46b0 *a);
-void *func_020671e4(Unk02066ea4 *a);
+void *func_020671e4(PolygonEffect *a);
 
 void func_02067214(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s16 f, Unk02003260A *g, s32 h, u16 i, s32 j,
                    s32 k, s32 l, s32 m);

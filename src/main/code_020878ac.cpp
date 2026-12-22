@@ -49,7 +49,7 @@ static inline s32 func_0208802c_inline(FSFile *f) {
 
 void MenuNoteBase::func_0208802c() {
     s32 s;
-    UnkStruct_0208802cC *p = (UnkStruct_0208802cC *) *(void **) ((u8 *) data_020f44bc + 0x6f38) + mUnk_14;
+    UnkStruct_0208802cC *p = (UnkStruct_0208802cC *) *(void **) ((u8 *) data_020f44bc + 0x6f38) + mUnk_0014.mUnk_00;
     FSFile f;
     u32 n;
     const char *u;
@@ -140,7 +140,7 @@ MenuNote::MenuNote(s32 *param_1) : MenuNoteBase(param_1), mUnk_24e4(0), mUnk_251
     mUnk_2580.mUnk_0e50 = 8;
     mUnk_2580.mUnk_0e52 = 0;
     func_0208e6e0(&mUnk_2580, 22, 21);
-    func_0208ee58(&mUnk_2510, 9, mUnk_18, mUnk_1a, 0, 0);
+    func_0208ee58(&mUnk_2510, 9, mUnk_0014.mUnk_04, mUnk_0014.mUnk_06, 0, 0);
 }
 
 MenuNote::~MenuNote() {
@@ -157,7 +157,7 @@ s32 MenuNote::func_02087a7c() {
     func_0208ea0c(&mUnk_2510);
     switch (mUnk_40a2) {
         case 0:
-            if (func_0202025c() != 0) {
+            if (func_0202025c(this) != 0) {
                 if (func_0208e8bc(&mUnk_2510) != 0) {
                     mUnk_40a2 = 2;
                     mUnk_40a1 = 0;
@@ -168,7 +168,7 @@ s32 MenuNote::func_02087a7c() {
             if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
                 mUnk_40a1 = func_0208ea70(&mUnk_2510, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
             } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
-                mUnk_36 = 1;
+                mUnk_0014.mUnk_22 = 1;
                 mUnk_40a1 = 6;
             } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
                 mUnk_40a1 = 6;
@@ -178,7 +178,7 @@ s32 MenuNote::func_02087a7c() {
                 mUnk_40a2 = 3;
                 switch (mUnk_40a1) {
                     case 8:
-                        mUnk_04.func_v2(31);
+                        mUnk_0004.func_v2(31);
                         func_0208cca4(this, 1, 1, 10, 0);
                         r6 = &mUnk_2510.mUnk_48[r5];
                         if (*r6 != 0) {
@@ -191,14 +191,14 @@ s32 MenuNote::func_02087a7c() {
                         } else {
                             t = 0;
                         }
-                        mUnk_1c = t;
-                        mUnk_1e = r5;
+                        mUnk_0014.mUnk_08 = t;
+                        mUnk_0014.mUnk_0a = r5;
                         func_0208e938(&mUnk_2510, (signed char) mUnk_40a1, 6, 6, 2, 10, 5);
                         break;
                     case 7:
                         func_0208cca4(this, 0, 1, 10, 0);
                     case 9:
-                        mUnk_04.func_v2(31);
+                        mUnk_0004.func_v2(31);
                         r6 = &mUnk_2510.mUnk_48[r5];
                         if (*r6 != 0) {
                             r5 = (s16) func_02029eec((Obj *) &(*r6)->mUnk_0c24);
@@ -210,18 +210,18 @@ s32 MenuNote::func_02087a7c() {
                         } else {
                             t = 0;
                         }
-                        mUnk_1c = t;
-                        mUnk_1e = r5;
+                        mUnk_0014.mUnk_08 = t;
+                        mUnk_0014.mUnk_0a = r5;
                         func_0208e938(&mUnk_2510, (signed char) mUnk_40a1, 7, 6, 2, 10, 5);
                         mUnk_2580.mUnk_0e4c = 4;
                         mUnk_2580.mUnk_0e50 = 8;
                         mUnk_2580.mUnk_0e52 = 0;
                         break;
                     case 6:
-                        mUnk_04.func_v2(30);
+                        mUnk_0004.func_v2(30);
                         func_0208cca4(this, 0, 1, 10, 0);
-                        mUnk_1c = 24;
-                        mUnk_1e = -32;
+                        mUnk_0014.mUnk_08 = 24;
+                        mUnk_0014.mUnk_0a = -32;
                         func_0208e938(&mUnk_2510, (signed char) mUnk_40a1, 6, 6, 2, 10, 5);
                         break;
                 }
@@ -249,8 +249,8 @@ void MenuNote::func_02087a68() {
 }
 
 s32 MenuNote::func_02087a38() {
-    if (func_02020278() != 0) {
-        if (func_0202025c() != 0) {
+    if (func_02020278(this) != 0) {
+        if (func_0202025c(this) != 0) {
             if (func_0208e8e8(&mUnk_2510) == 0) {
                 return 1;
             }
@@ -284,8 +284,8 @@ void MenuNoteTap::func_020878cc() {
 }
 
 s32 MenuNoteTap::func_020878ac() {
-    if (func_02020278() != 0) {
-        if (func_0202025c() != 0) {
+    if (func_02020278(this) != 0) {
+        if (func_0202025c(this) != 0) {
             return 1;
         }
     }

@@ -26,7 +26,7 @@ struct Unk020f46b0 {
     Unk020f46b0();
     ~Unk020f46b0();
 
-    /* 0000 */ Unk02066ea4 mUnk_0000[12];
+    /* 0000 */ PolygonEffect mUnk_0000[12];
     /* 0f00 */ Unk02067a20 mUnk_0f00[3];
     /* 0f60 */ void *mUnk_0f60;
     /* 0f64 */ void *mUnk_0f64;

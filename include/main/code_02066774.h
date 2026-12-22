@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "main/code_02007048.h"
-#include "main/code_020074ec.h"
 
 struct Unk0206450cB;
 struct Unk020f46b0;
@@ -40,20 +39,3 @@ Unk02007048B *func_02066a88(EffectBase *a, s32 b);
 Unk02007048B *func_02066a98(EffectBase *a, char *b);
 void func_02066aa8(EffectBase *a, char *b);
 void func_02066e70(Unk020f46b0 *a);
-
-class PolygonEffect : public UnkStruct_020074ec {
-public:
-    PolygonEffect();
-    virtual ~PolygonEffect();
-    virtual s32 func_v2();
-    virtual s32 func_v3();
-
-    /* 02d */ u8 pad_02d[0x3];
-    /* 030 */ s32 mUnk_030;
-    /* 034 */ u8 mUnk_034;
-    /* 035 */ u8 mUnk_035;
-    /* 036 */ u8 pad_036[0xfa];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ s32 mUnk_134;
-    /* 138 */ s32 mUnk_138;
-};

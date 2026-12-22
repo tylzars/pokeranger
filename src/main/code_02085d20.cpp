@@ -216,13 +216,13 @@ s32 MenuRangerTest::func_v26() {
                 switch (r) {
                     case 14:
                         mUnk_54d8 = 0;
-                        OFFSET_PTR(UnkStruct_020b7b10, this, 4)->func_v2(36);
+                        mUnk_0004.func_v2(36);
                         func_0208e938(OFFSET_PTR(UnkStruct_0208eebc, this, 0x4798), (signed char) (u8) r, 6, 6, 2, 10,
                                       5);
                         break;
                     case 15:
                         mUnk_54d8 = 1;
-                        OFFSET_PTR(UnkStruct_020b7b10, this, 4)->func_v2(37);
+                        mUnk_0004.func_v2(37);
                         func_0208e938(OFFSET_PTR(UnkStruct_0208eebc, this, 0x4798), (signed char) (u8) r, 6, 6, 2, 10,
                                       5);
                         break;
@@ -337,12 +337,12 @@ s32 MenuMission::func_v26() {
                     mUnk_0014.mUnk_08 = 24;
                     mUnk_0014.mUnk_0a = -32;
                     func_0208e938(&t->mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
-                    OFFSET_PTR(UnkStruct_020b7b10, this, 4)->func_v2(32);
+                    mUnk_0004.func_v2(32);
                     break;
                 case 33:
                     mUnk_54fc = 3;
                     func_0208e938(&t->mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
-                    OFFSET_PTR(UnkStruct_020b7b10, this, 4)->func_v2(31);
+                    mUnk_0004.func_v2(31);
                     break;
             }
             break;
@@ -363,14 +363,14 @@ s32 MenuMission::func_v26() {
             switch (r) {
                 case 14:
                     mUnk_54fc = 6;
-                    OFFSET_PTR(UnkStruct_020b7b10, this, 4)->func_v2(36);
+                    mUnk_0004.func_v2(36);
                     func_0208e938(&t->mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                     data_020f18c8->vfunc_110(0);
                     func_0209abe0(6);
                     break;
                 case 15:
                     mUnk_54fc = 0;
-                    OFFSET_PTR(UnkStruct_020b7b10, this, 4)->func_v2(37);
+                    mUnk_0004.func_v2(37);
                     func_0208e938(&t->mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                     func_0209abe0(6);
                     break;

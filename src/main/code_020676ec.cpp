@@ -14,7 +14,7 @@
 
 void func_020676ec(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStruct_020346f0 *e, s32 f, u16 g, s32 h,
                    s32 i) {
-    Unk02066ea4 *p;
+    PolygonEffect *p;
     Unk0206a318B *x;
     Vec3 v;
     Unk0206a318C t;

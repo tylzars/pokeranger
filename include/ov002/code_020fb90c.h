@@ -338,7 +338,7 @@ struct Unk020fb90c {
     /* 44c */ Unk020fb90cF mUnk_44c;
     /* 454 */ Unk020fb90cF mUnk_454;
     /* 45c */ u8 pad_45c[0xc];
-    /* 468 */ UnkStruct_020e71a0 mUnk_468;
+    /* 468 */ MapFgmHandle mUnk_468;
     /* 488 */ u16 mUnk_488;
     /* 48a */ u16 mUnk_48a;
     /* 48c */ Unk020fb90cB mUnk_48c[6];

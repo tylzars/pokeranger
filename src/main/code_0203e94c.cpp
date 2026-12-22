@@ -13,8 +13,8 @@
 #include "main/code_0206b4ac.h"
 
 void func_0203e94c(UnkStruct_020346f0 *a) {
-    Unk02066ea4 *p;
-    Unk02066ea4 *q;
+    PolygonEffect *p;
+    PolygonEffect *q;
     Unk0206a318B *r;
     func_02042acc(a);
     p = a->mUnk_610.mUnk_00;

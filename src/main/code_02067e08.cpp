@@ -8,13 +8,13 @@
 
 #pragma thumb off
 
-void func_02067e08(Unk02066ea4 *a) {
+void func_02067e08(PolygonEffect *a) {
     if (a->mUnk_35 == 3) {
         func_020687d0(a);
     }
 }
 
-void func_02067e28(Unk02066ea4 *a) {
+void func_02067e28(PolygonEffect *a) {
     s32 b;
     if (a->mUnk_35 == 2 || a->mUnk_35 == 5) {
         if (a->mUnk_36 != 1) {
@@ -29,7 +29,7 @@ void func_02067e28(Unk02066ea4 *a) {
     func_02007484(a, b, 3);
 }
 
-void func_02067eb8(Unk02066ea4 *a) {
+void func_02067eb8(PolygonEffect *a) {
     switch (a->mUnk_35) {
         case 0:
             break;

@@ -10,7 +10,7 @@
 
 // non-matching: size, frame: ldrh r0, r2, r1 at +0x30 to +0x38 vs ldrh r1, r0, r2; ldr r4, [pc] at +0x58 vs ldr r6,
 // [pc] at +0x44; 4 bytes larger (0x3c8 vs 0x3c4); 99 words differ (first +0x14)
-void func_020687d0(Unk02066ea4 *a) {
+void func_020687d0(PolygonEffect *a) {
     Unk020687d0B *q = OFFSET_PTR(Unk020687d0B, a, 0x3c);
     s32 i = 0;
     s32 z0 = 0;
@@ -120,7 +120,7 @@ void func_020687d0(Unk02066ea4 *a) {
     } while (i < 16);
 }
 
-void func_02068b94(Unk02066ea4 *a) {
+void func_02068b94(PolygonEffect *a) {
     Unk02068b94B *q;
     u32 s0;
     u32 s1;
@@ -215,7 +215,7 @@ void func_02068e78(void) {
     reg_G3_END_VTXS = 0;
 }
 
-void func_02068f28(Unk02066ea4 *a) {
+void func_02068f28(PolygonEffect *a) {
     if (a->mUnk_34 == 0) {
         return;
     }

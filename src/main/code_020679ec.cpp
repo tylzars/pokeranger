@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-Unk02066ea4 *func_020679ec(Unk02066ea4 *p) {
+PolygonEffect *func_020679ec(PolygonEffect *p) {
     s32 i;
     for (i = 0; i < 12; i++) {
         if (p[i].mUnk_34 == 0) {

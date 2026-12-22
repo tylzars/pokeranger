@@ -277,7 +277,7 @@ void MenuSetUpBase::func_02084e0c() {
 }
 
 s32 MenuSetUpBase::func_v5() {
-    if (func_02020278() != 0 && func_0202025c() != 0) {
+    if (func_02020278(this) != 0 && func_0202025c(this) != 0) {
         return 1;
     }
     return 0;
@@ -298,7 +298,7 @@ s32 MenuSetUpBase::func_02084ec4() {
     s32 c;
     switch (mUnk_705c) {
         case 0:
-            if (func_02020278() != 0 && func_0202025c() != 0) {
+            if (func_02020278(this) != 0 && func_0202025c(this) != 0) {
                 a = data_020f18ac->mUnk_0000;
                 b = *OFFSET_PTR(u8, data_020f18ac, 2);
                 c = 5;
@@ -306,7 +306,7 @@ s32 MenuSetUpBase::func_02084ec4() {
                     c = func_v9(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
                 } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
                     c = 4;
-                    mUnk_0036 = 1;
+                    mUnk_0014.mUnk_22 = 1;
                 } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
                     c = 4;
                 }
@@ -316,13 +316,13 @@ s32 MenuSetUpBase::func_02084ec4() {
                     case 2:
                         if (a != c) {
                             data_020f18ac->mUnk_0000 = c;
-                            mUnk_04.func_v2(33);
+                            mUnk_0004.func_v2(33);
                             func_020845ac(this, a, 0);
                             func_020845ac(this, c, 1);
                         }
                         break;
                     case 3:
-                        mUnk_04.func_v2(33);
+                        mUnk_0004.func_v2(33);
                         b++;
                         if (b == 11) {
                             b = 1;
@@ -332,10 +332,10 @@ s32 MenuSetUpBase::func_02084ec4() {
                         func_0208df44(mUnk_7044[3], 2, 2, 3, 0, 0);
                         break;
                     case 4:
-                        mUnk_04.func_v2(30);
+                        mUnk_0004.func_v2(30);
                         mUnk_705c = 1;
-                        mUnk_001c = 24;
-                        mUnk_001e = -32;
+                        mUnk_0014.mUnk_08 = 24;
+                        mUnk_0014.mUnk_0a = -32;
                         func_0208df44(mUnk_7044[4], 2, 2, 1, 0, 0);
                         break;
                 }
@@ -545,12 +545,12 @@ void MenuRankingBase::func_v2() {
             switch (r) {
                 case 14:
                     t->mUnk_480c = 0;
-                    OFFSET_PTR(UnkStruct_020b7b10, this, 4)->func_v2(36);
+                    mUnk_0004.func_v2(36);
                     func_0208e938(&t->mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                     break;
                 case 15:
                     t->mUnk_480c = 1;
-                    OFFSET_PTR(UnkStruct_020b7b10, this, 4)->func_v2(37);
+                    mUnk_0004.func_v2(37);
                     func_0208e938(&t->mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                     break;
             }
@@ -585,12 +585,12 @@ s32 MenuCaptureCompe::func_v26() {
             switch (r) {
                 case 14:
                     mUnk_54d8 = 0;
-                    OFFSET_PTR(UnkStruct_020b7b10, this, 4)->func_v2(36);
+                    mUnk_0004.func_v2(36);
                     func_0208e938(OFFSET_PTR(UnkStruct_0208eebc, this, 0x4798), (signed char) (u8) r, 6, 6, 2, 10, 5);
                     break;
                 case 15:
                     mUnk_54d8 = 1;
-                    OFFSET_PTR(UnkStruct_020b7b10, this, 4)->func_v2(37);
+                    mUnk_0004.func_v2(37);
                     func_0208e938(OFFSET_PTR(UnkStruct_0208eebc, this, 0x4798), (signed char) (u8) r, 6, 6, 2, 10, 5);
                     break;
             }

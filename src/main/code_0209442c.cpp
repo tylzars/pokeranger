@@ -38,8 +38,20 @@
 #include "main/code_02090c28.h"
 #include "main/code_020701e4.h"
 #include "main/code_02059db8.h"
+#include "main/code_020588cc.h"
 
 #pragma thumb off
+
+inline MapFgmHandle::MapFgmHandle() {
+    mUnk_10 = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 127;
+}
+
+inline MapFgmHandle::~MapFgmHandle() {
+    func_020588cc((Unk02058848B *) this);
+}
 
 extern u8 data_020de4b0[];
 extern u8 data_020ebca0[];

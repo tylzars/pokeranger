@@ -6,24 +6,7 @@
 #include "main/code_02003260G.h"
 #include "main/code_020b7ac8.h"
 #include "main/code_02096248.h"
-
-class UnkStruct_020e71a0 : public UnkStruct_020b7ac8 {
-public:
-    UnkStruct_020e71a0() {
-        mUnk_10 = 0;
-        mUnk_14 = 0;
-        mUnk_18 = 0;
-        mUnk_1c = 127;
-    }
-    virtual ~UnkStruct_020e71a0() {
-        func_020588cc((Unk02058848B *) this);
-    }
-
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
+#include "main/code_02002970.h"
 
 struct Unk0209b244C : public Unk02003260G {
     Unk0209b244C() {
@@ -67,7 +50,7 @@ struct Unk0209b244B {
     /* 164 */ s32 mUnk_164;
     /* 168 */ s32 mUnk_168;
     /* 16c */ s32 mUnk_16c;
-    /* 170 */ UnkStruct_020e71a0 mUnk_170;
+    /* 170 */ MapFgmHandle mUnk_170;
     /* 190 */ s32 mUnk_190;
     /* 194 */ u8 mUnk_194;
     /* 195 */ u8 pad_195[0x3];

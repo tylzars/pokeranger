@@ -29,8 +29,8 @@ s32 MenuPlayer::func_02088c34() {
         func_0208ea0c((UnkStruct_0208eebc *) &mUnk_4d4c);
         switch (mUnk_4dbc) {
             case 3:
-                if (func_02020278() != 0) {
-                    if (func_0202025c() != 0) {
+                if (func_02020278(this) != 0) {
+                    if (func_0202025c(this) != 0) {
                         if (func_0208e8bc((UnkStruct_0208eebc *) &mUnk_4d4c) != 0) {
                             mUnk_4dbc = 4;
                             mUnk_4dbd = 0;
@@ -39,9 +39,9 @@ s32 MenuPlayer::func_02088c34() {
                 }
                 break;
             case 4:
-                if (mUnk_0036 != 0) {
+                if (mUnk_0014.mUnk_22 != 0) {
                     mUnk_4dbd = 6;
-                    mUnk_0036 = 0;
+                    mUnk_0014.mUnk_22 = 0;
                 } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
                     mUnk_4dbd = func_0208ea70((UnkStruct_0208eebc *) &mUnk_4d4c, data_020f1878->mUnk_1c.mUnk_02,
                                               data_020f1878->mUnk_1c.mUnk_04);
@@ -53,7 +53,7 @@ s32 MenuPlayer::func_02088c34() {
                     func_0208eac8((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) mUnk_4dbd);
                     switch (mUnk_4dbd) {
                         case 5:
-                            mUnk_04.func_v2(31);
+                            mUnk_0004.func_v2(31);
                             func_0208e938((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) mUnk_4dbd, 6, 6, 2, 10, 5);
                             mUnk_4dbc = 6;
                             break;
@@ -62,25 +62,25 @@ s32 MenuPlayer::func_02088c34() {
                         case 8:
                         case 9:
                         case 20:
-                            mUnk_04.func_v2(31);
+                            mUnk_0004.func_v2(31);
                             func_02089a0c(this);
-                            mUnk_001c = 24;
-                            mUnk_001e = -32;
+                            mUnk_0014.mUnk_08 = 24;
+                            mUnk_0014.mUnk_0a = -32;
                             func_0208e938((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) mUnk_4dbd, 7, 6, 2, 10, 5);
                             mUnk_4dbc = 5;
                             break;
                         case 1:
                         case 7:
-                            mUnk_04.func_v2(31);
+                            mUnk_0004.func_v2(31);
                             func_02089a0c(this);
-                            mUnk_001c = 24;
-                            mUnk_001e = -32;
+                            mUnk_0014.mUnk_08 = 24;
+                            mUnk_0014.mUnk_0a = -32;
                             func_0208e938((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) mUnk_4dbd, 6, 6, 2, 10, 5);
                             mUnk_4dbc = 5;
                             break;
                         case 6:
                             if ((data_020f18c8)->vfunc_35(0) != 0) {
-                                mUnk_04.func_v2(30);
+                                mUnk_0004.func_v2(30);
                                 func_0208cca4(this, 0, 1, 10, 0);
                                 func_02089a0c(this);
                                 func_0208e938((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) mUnk_4dbd, 6, 6, 2, 10,
@@ -140,7 +140,7 @@ s32 MenuPlayer::func_02088c34() {
             case 7:
                 if (func_0209ac08(6) == 0) {
                     mUnk_4dbc = 8;
-                    func_0208ee58((UnkStruct_0208eebc *) &mUnk_4d4c, 15, mUnk_0018, mUnk_001a, 30, 0);
+                    func_0208ee58((UnkStruct_0208eebc *) &mUnk_4d4c, 15, mUnk_0014.mUnk_04, mUnk_0014.mUnk_06, 30, 0);
                 }
                 break;
             case 8: {
@@ -149,7 +149,7 @@ s32 MenuPlayer::func_02088c34() {
                     if (func_0208e8bc((UnkStruct_0208eebc *) &mUnk_4d4c) != 0) {
                         if (mUnk_4d4c.mUnk_6c == 0) {
                             if ((func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
-                                mUnk_0036 = 1;
+                                mUnk_0014.mUnk_22 = 1;
                                 r5 = 15;
                             }
                         }
@@ -157,13 +157,13 @@ s32 MenuPlayer::func_02088c34() {
                 }
                 switch (r5) {
                     case 14:
-                        mUnk_04.func_v2(36);
+                        mUnk_0004.func_v2(36);
                         func_0208e938((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) (u8) r5, 6, 6, 2, 10, 5);
                         mUnk_4dbc = 9;
                         func_0209abe0(6);
                         break;
                     case 15:
-                        mUnk_04.func_v2(37);
+                        mUnk_0004.func_v2(37);
                         func_0208e938((UnkStruct_0208eebc *) &mUnk_4d4c, (signed char) (u8) r5, 6, 6, 2, 10, 5);
                         mUnk_4dbc = 11;
                         func_0209abe0(6);

@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-class Unk02022808M;
-class Unk02022808N;
+class Anchor;
+class LineFlash;
 #include "main/code_02007048.h"
 #include "main/code_0206fa70.h"
 #include "main/code_020346f0.h"
@@ -85,8 +85,8 @@ void func_02002970(void *a);
 void func_0202904c(Unk02028d70 *a);
 void func_02029078(Unk02028d70 *a);
 
-Unk02022808M *func_02028004(Unk02022808M *a);
-Unk02022808N *func_02028020(Unk02022808N *a);
+Anchor *func_02028004(Anchor *a);
+LineFlash *func_02028020(LineFlash *a);
 void func_0202803c(Unk02028004 *a);
 void func_02028064(Unk02028004 *a, Unk02027124C *b);
 void func_020280a4(Unk02028004 *a, Unk02027124C *b, u16 c);

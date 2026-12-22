@@ -16,7 +16,7 @@ void func_0206e77c(Unk0206e77c *a) {
             a->mUnk_04 = 0;
         }
     } else if (func_0206e848(a->mUnk_00) != 0) {
-        Unk02066ea4 *b = func_02066ea4((Unk02066ea4 *) data_020f46b0, a->mUnk_10);
+        PolygonEffect *b = func_02066ea4((PolygonEffect *) data_020f46b0, a->mUnk_10);
         if (b != 0) {
             func_02067d10((Unk02068fa4 *) b);
             if (a->mUnk_48 != 0) {

@@ -207,7 +207,7 @@ void func_0206a190(void *b) {
     s32 z5 = 0;
     s32 f;
     Unk0206a318B *p;
-    Unk02066ea4 *o;
+    PolygonEffect *o;
 
     for (i = 0; i < a->mUnk_1a; i++) {
         p = &a->mUnk_04[i];

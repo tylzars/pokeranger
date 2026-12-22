@@ -36,6 +36,7 @@ public:
 class MenuBase : public UnkStruct_02020470 {
 public:
     MenuBase(const Unk020737c8D &a) : mUnk_0014(a), mUnk_0038(0), mUnk_003c(0), mUnk_0040(0) {}
+    MenuBase(s32 *a) : mUnk_0014(*(const Unk020737c8D *) a), mUnk_0038(0), mUnk_003c(0), mUnk_0040(0) {}
     virtual ~MenuBase() {}
 
     /* 04 */ UnkStruct_020b7ac8 mUnk_0004;
