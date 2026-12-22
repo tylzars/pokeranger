@@ -5,11 +5,11 @@
 #include "code_020bde60.h"
 #include "code_020bdd28.h"
 
-NNSSndArcWaveArcInfo *func_020bdff0(s32 a) {
+NNSSndArcSeqInfo *func_020be11c(s32 a) {
     Unk020f5a6c *p = sCurrent;
     Unk020f5a6cD *d = p->mUnk_88;
     Unk020f5a6cD *d2;
-    u32 o = d->mUnk_14;
+    u32 o = d->mUnk_08;
     Unk020f5a6cE *t = o == 0 ? 0 : PTR_AT(Unk020f5a6cE, d, o);
 
     if (t == 0) {
@@ -23,28 +23,7 @@ NNSSndArcWaveArcInfo *func_020bdff0(s32 a) {
     }
     o = t->mUnk_04[a];
     d2 = p->mUnk_88;
-    return o == 0 ? 0 : PTR_AT(NNSSndArcWaveArcInfo, d2, o);
-}
-
-NNSSndArcBankInfo *func_020be054(s32 a) {
-    Unk020f5a6c *p = sCurrent;
-    Unk020f5a6cD *d = p->mUnk_88;
-    Unk020f5a6cD *d2;
-    u32 o = d->mUnk_10;
-    Unk020f5a6cE *t = o == 0 ? 0 : PTR_AT(Unk020f5a6cE, d, o);
-
-    if (t == 0) {
-        return 0;
-    }
-    if (a < 0) {
-        return 0;
-    }
-    if (a >= t->mUnk_00) {
-        return 0;
-    }
-    o = t->mUnk_04[a];
-    d2 = p->mUnk_88;
-    return o == 0 ? 0 : PTR_AT(NNSSndArcBankInfo, d2, o);
+    return o == 0 ? 0 : PTR_AT(NNSSndArcSeqInfo, d2, o);
 }
 
 NNSSndArcSeqArcInfo *func_020be0b8(s32 a) {
@@ -68,11 +47,11 @@ NNSSndArcSeqArcInfo *func_020be0b8(s32 a) {
     return o == 0 ? 0 : PTR_AT(NNSSndArcSeqArcInfo, d2, o);
 }
 
-NNSSndArcSeqInfo *func_020be11c(s32 a) {
+NNSSndArcBankInfo *func_020be054(s32 a) {
     Unk020f5a6c *p = sCurrent;
     Unk020f5a6cD *d = p->mUnk_88;
     Unk020f5a6cD *d2;
-    u32 o = d->mUnk_08;
+    u32 o = d->mUnk_10;
     Unk020f5a6cE *t = o == 0 ? 0 : PTR_AT(Unk020f5a6cE, d, o);
 
     if (t == 0) {
@@ -86,5 +65,26 @@ NNSSndArcSeqInfo *func_020be11c(s32 a) {
     }
     o = t->mUnk_04[a];
     d2 = p->mUnk_88;
-    return o == 0 ? 0 : PTR_AT(NNSSndArcSeqInfo, d2, o);
+    return o == 0 ? 0 : PTR_AT(NNSSndArcBankInfo, d2, o);
+}
+
+NNSSndArcWaveArcInfo *func_020bdff0(s32 a) {
+    Unk020f5a6c *p = sCurrent;
+    Unk020f5a6cD *d = p->mUnk_88;
+    Unk020f5a6cD *d2;
+    u32 o = d->mUnk_14;
+    Unk020f5a6cE *t = o == 0 ? 0 : PTR_AT(Unk020f5a6cE, d, o);
+
+    if (t == 0) {
+        return 0;
+    }
+    if (a < 0) {
+        return 0;
+    }
+    if (a >= t->mUnk_00) {
+        return 0;
+    }
+    o = t->mUnk_04[a];
+    d2 = p->mUnk_88;
+    return o == 0 ? 0 : PTR_AT(NNSSndArcWaveArcInfo, d2, o);
 }

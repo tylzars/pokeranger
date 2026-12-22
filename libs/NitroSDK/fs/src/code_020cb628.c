@@ -4,6 +4,21 @@
 #include "file_archive_access_3.h"
 #include "callees_020ca000.h"
 
+s32 func_020cb870(FSArchive *a, void *b, u32 c, u32 d) {
+    MI_CpuCopy8((const void *) (a->mBase + c), b, d);
+    return 0;
+}
+
+s32 func_020cb844(FSArchive *a, const void *b, u32 c, u32 d) {
+    MI_CpuCopy8(b, (void *) (a->mBase + c), d);
+    return 0;
+}
+
+s32 func_020cb820(FSArchive *a, void *b, u32 c, u32 d) {
+    MI_CpuCopy8((const void *) c, b, d);
+    return 0;
+}
+
 FSFile *func_020cb628(FSArchive *a) {
     FSFile *f;
     FSFile *n;
@@ -67,20 +82,5 @@ FSFile *func_020cb628(FSArchive *a) {
         func_020c63a4(&a->mStatQ);
     }
     OS_RestoreInterrupts(e);
-    return 0;
-}
-
-s32 func_020cb870(FSArchive *a, void *b, u32 c, u32 d) {
-    MI_CpuCopy8((const void *) (a->mBase + c), b, d);
-    return 0;
-}
-
-s32 func_020cb844(FSArchive *a, const void *b, u32 c, u32 d) {
-    MI_CpuCopy8(b, (void *) (a->mBase + c), d);
-    return 0;
-}
-
-s32 func_020cb820(FSArchive *a, void *b, u32 c, u32 d) {
-    MI_CpuCopy8((const void *) c, b, d);
     return 0;
 }

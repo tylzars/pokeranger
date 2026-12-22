@@ -6,20 +6,8 @@
 
 #pragma thumb off
 
-Unk020519ccD::Unk020519ccD() {
-    s32 i;
-    Unk0206549c *p;
-    mUnk_0000.mUnk_00 = 0;
-    mUnk_0004.mUnk_00 = 0;
-    p = &mUnk_0008[0];
-    do {
-        func_0206572c(p);
-        p++;
-    } while (p != &mUnk_0008[56]);
-    data_020f4588 = 0;
-    for (i = 0; i < 56; i++) {
-        func_02065700(&mUnk_0008[i], &mUnk_0004);
-    }
+Unk0206549c *func_020655d8(Unk0206549c *a) {
+    return a->mUnk_3c;
 }
 
 void func_02065538(Unk0206549c *a, Unk020519ccD *b) {
@@ -49,6 +37,18 @@ void func_02065538(Unk0206549c *a, Unk020519ccD *b) {
     }
 }
 
-Unk0206549c *func_020655d8(Unk0206549c *a) {
-    return a->mUnk_3c;
+Unk020519ccD::Unk020519ccD() {
+    s32 i;
+    Unk0206549c *p;
+    mUnk_0000.mUnk_00 = 0;
+    mUnk_0004.mUnk_00 = 0;
+    p = &mUnk_0008[0];
+    do {
+        func_0206572c(p);
+        p++;
+    } while (p != &mUnk_0008[56]);
+    data_020f4588 = 0;
+    for (i = 0; i < 56; i++) {
+        func_02065700(&mUnk_0008[i], &mUnk_0004);
+    }
 }

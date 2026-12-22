@@ -226,7 +226,6 @@ alias func_02045998 _Z13func_02045998i 0
 alias func_020459f0 _Z13func_020459f0v 0
 alias func_02045a44 _Z13func_02045a44P12Unk02045a44AP12Unk02045a44B 0
 alias func_02045a78 _Z13func_02045a78P12Unk02045a44AP12Unk02045a44B 0
-alias func_02046e8c _ZN8TPTargetC1Ev 0
 alias func_0204fc00 _Z13func_0204fc00P12Unk02040018Ei 0
 alias func_0204fe90 _Z13func_0204fe90P11Unk0204fe90P4Vec3ii 0
 alias func_02053e88 _Z13func_02053e88Pv 0
@@ -5924,7 +5923,6 @@ alias func_020d3740 _Z13func_020d3740PFiPvPhiES_S0_S0_ 0
 alias func_020d8fd8 _Z13func_020d8fd8v 0
 alias _Z13func_0200568cP12Unk02003260A _ZN9CharacterD2Ev 0
 alias _Z13func_020058f0P12Unk02003260Ai _ZN9CharacterC2EP12Unk02040018E 0
-alias _ZN8TPTargetC2Ev _ZN8TPTargetC1Ev 0
 alias _ZN4Item13func_020022f0Eii _ZN9Character13func_020022f0Ev 0
 alias func_020b0264 _ZN4ItemD0Ev 0
 alias func_020b02e4 _ZN4ItemD1Ev 0
@@ -6400,3 +6398,6 @@ alias func_020671e4 _ZN13PolygonEffect8vfunc_08Ev 0
 alias data_020e7e10 _ZTV14InfoHpGaugeObj 8
 alias data_020e7e2c _ZTVN3HSN10HeapExpBufE 8
 alias data_020e83dc _ZTV13PolygonEffect 8
+alias func_02046e8c _ZN8TPTargetC2Ev 0
+alias _ZN8TPTargetC1Ev _ZN8TPTargetC2Ev 0
+alias data_020e4c0c _ZTV5ZSort 8

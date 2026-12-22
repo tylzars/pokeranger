@@ -10,6 +10,13 @@
 
 #pragma thumb on
 
+s16 func_02090298(s32 p, s32 q, s32 r) {
+    if (r != 0) {
+        p += FX_DivS32(q - p, r);
+    }
+    return p;
+}
+
 s32 func_0209026c(s32 p, u16 *q, u16 *r, s32 s) {
     s32 i;
     for (i = 0; p < 100; p++, i++) {
@@ -24,13 +31,6 @@ s32 func_0209026c(s32 p, u16 *q, u16 *r, s32 s) {
         }
     }
     return 100;
-}
-
-s16 func_02090298(s32 p, s32 q, s32 r) {
-    if (r != 0) {
-        p += FX_DivS32(q - p, r);
-    }
-    return p;
 }
 
 #pragma thumb on

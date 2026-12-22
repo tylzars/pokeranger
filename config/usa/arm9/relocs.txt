@@ -8237,13 +8237,13 @@ from:0x02046dd0 kind:arm_call to:0x02045a44 module:main
 from:0x02046dec kind:arm_call to:0x02045a78 module:main
 from:0x02046e14 kind:load to:0x020f44b4 module:main
 from:0x02046e2c kind:arm_call to:0x02046d9c module:main
-from:0x02046e38 kind:load to:0x020e6a94 module:main
+from:0x02046e38 kind:load to:0x020e6a8c add:0x8 module:main
 from:0x02046e50 kind:arm_call to:0x02046d9c module:main
 from:0x02046e58 kind:arm_call to:0x020b20cc module:main
-from:0x02046e64 kind:load to:0x020e6a94 module:main
+from:0x02046e64 kind:load to:0x020e6a8c add:0x8 module:main
 from:0x02046e7c kind:arm_call to:0x02046d9c module:main
-from:0x02046e88 kind:load to:0x020e6a94 module:main
-from:0x02046ed4 kind:load to:0x020e6a94 module:main
+from:0x02046e88 kind:load to:0x020e6a8c add:0x8 module:main
+from:0x02046ed4 kind:load to:0x020e6a8c add:0x8 module:main
 from:0x02046f5a kind:thumb_call_arm to:0x020d8bd4 module:main
 from:0x02046f72 kind:thumb_call_arm to:0x020d8bd4 module:main
 from:0x02046f9e kind:thumb_call_arm to:0x020d8bb4 module:main

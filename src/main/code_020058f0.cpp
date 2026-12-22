@@ -14,7 +14,7 @@
 #include "main/code_020075cc.h"
 
 extern u8 data_020e48ec[];
-extern u32 data_020e4210;
+static u32 data_020e4210 = 1;
 extern u8 data_020e48fc[];
 extern u8 data_020e434c[];
 extern u8 data_020e44f0[];

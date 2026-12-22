@@ -2190,7 +2190,7 @@ _Z13func_02046d9cP12Unk02045a44Bi kind:function(arm,size=0x7c) addr:0x02046d9c
 _ZN8TPTargetD2Ev kind:function(arm,size=0x24) addr:0x02046e18
 _ZN8TPTargetD0Ev kind:function(arm,size=0x2c) addr:0x02046e3c
 _ZN8TPTargetD1Ev kind:function(arm,size=0x24) addr:0x02046e68
-_ZN8TPTargetC1Ev kind:function(arm,size=0x4c) addr:0x02046e8c
+_ZN8TPTargetC2Ev kind:function(arm,size=0x4c) addr:0x02046e8c
 _ZN18UnkStruct_0204710413func_02046ed8Ev kind:function(thumb,size=0x22c) addr:0x02046ed8
 _ZN18UnkStruct_02047104C1Ev kind:function(thumb,size=0x10c) addr:0x02047104
 _ZN3Map13func_02047210Ev kind:function(arm,size=0x8) addr:0x02047210
@@ -6480,6 +6480,7 @@ data_020e42d0 kind:data(any) addr:0x020e42d0
 data_020e42d8 kind:data(any) addr:0x020e42d8
 data_020e42ec kind:data(any) addr:0x020e42ec
 data_020e4304 kind:data(any) addr:0x020e4304
+_ZTV9Character kind:data(any) addr:0x020e4344
 data_020e434c kind:data(any) addr:0x020e434c
 data_020e44f0 kind:data(any) addr:0x020e44f0
 data_020e4508 kind:data(any) addr:0x020e4508
@@ -6526,6 +6527,7 @@ data_020e49e0 kind:data(any) addr:0x020e49e0
 data_020e49f4 kind:data(any) addr:0x020e49f4
 _ZTV11ControlWalk kind:data(any) addr:0x020e4a08
 data_020e4a10 kind:data(any) addr:0x020e4a10
+_ZTV15ControlRunCurve kind:data(any) addr:0x020e4a38
 data_020e4a40 kind:data(any) addr:0x020e4a40
 data_020e4a70 kind:data(any) addr:0x020e4a70
 _ZTV11ControlMove kind:data(any) addr:0x020e4a98

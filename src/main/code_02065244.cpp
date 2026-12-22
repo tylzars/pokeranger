@@ -4,6 +4,22 @@
 
 #pragma thumb off
 
+void func_020652f4(Unk0206549cB *a, Unk0206549c *b) {
+    b->mUnk_44 = 4;
+}
+
+void func_020652c0(Unk0206549cB *a, s32 b, s32 c) {
+    Unk0206549c *p = func_0206549c(a, b);
+    if (p == 0) {
+        return;
+    }
+    if (c != 0) {
+        p->mUnk_44 |= 1;
+    } else {
+        p->mUnk_44 &= ~1;
+    }
+}
+
 void func_02065244(Unk020519ccD *a) {
     Unk0206549c *p;
     Unk0206549c *n;
@@ -24,20 +40,4 @@ void func_02065244(Unk020519ccD *a) {
         }
         q = n;
     }
-}
-
-void func_020652c0(Unk0206549cB *a, s32 b, s32 c) {
-    Unk0206549c *p = func_0206549c(a, b);
-    if (p == 0) {
-        return;
-    }
-    if (c != 0) {
-        p->mUnk_44 |= 1;
-    } else {
-        p->mUnk_44 &= ~1;
-    }
-}
-
-void func_020652f4(Unk0206549cB *a, Unk0206549c *b) {
-    b->mUnk_44 = 4;
 }

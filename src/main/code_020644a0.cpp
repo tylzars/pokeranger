@@ -4,14 +4,6 @@
 
 #pragma thumb on
 
-void func_020644a0(UnkStruct_02064648 *a, s32 b) {
-    if (b != 0) {
-        a->mUnk_04 |= 4;
-    } else {
-        a->mUnk_04 &= ~4;
-    }
-}
-
 void func_020644b8(UnkStruct_02064648 *a) {
     Unk0206450c *p;
     u32 c = 3;
@@ -30,6 +22,14 @@ void func_020644b8(UnkStruct_02064648 *a) {
                 ::operator delete(p);
             }
         }
+    }
+}
+
+void func_020644a0(UnkStruct_02064648 *a, s32 b) {
+    if (b != 0) {
+        a->mUnk_04 |= 4;
+    } else {
+        a->mUnk_04 &= ~4;
     }
 }
 

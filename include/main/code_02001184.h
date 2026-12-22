@@ -160,7 +160,6 @@ struct Unk020011fc {
 
 // Declared here until the code that defines them is added.
 
-void func_020b5530();
 extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
 extern "C" void VBlankIntrWait();
 void func_020011fc();

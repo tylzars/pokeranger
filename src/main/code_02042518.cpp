@@ -6,19 +6,6 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02042518() {
-    Vec3 e;
-    Vec3 p;
-    Unk0206a318C o;
-    Vec3 *t;
-    func_020b1468(&e, 0, func_02042ab4(), 8);
-    t = vfunc_76();
-    p.x = t->x;
-    p.y = t->y;
-    p.z = t->z;
-    func_0203ff9c(&o, this, 0x7d, &p, 0, &e, 0xffff);
-}
-
 void UnkStruct_020346f0::func_02042568() {
     Vec3 e;
     Vec3 p;
@@ -36,4 +23,17 @@ void UnkStruct_020346f0::func_02042568() {
     p.y = t->y;
     p.z = t->z;
     func_0203ff9c(&o, this, 0x111, &p, 0, &e, 0xffff);
+}
+
+void UnkStruct_020346f0::func_02042518() {
+    Vec3 e;
+    Vec3 p;
+    Unk0206a318C o;
+    Vec3 *t;
+    func_020b1468(&e, 0, func_02042ab4(), 8);
+    t = vfunc_76();
+    p.x = t->x;
+    p.y = t->y;
+    p.z = t->z;
+    func_0203ff9c(&o, this, 0x7d, &p, 0, &e, 0xffff);
 }

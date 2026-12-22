@@ -13,40 +13,6 @@ static inline s32 func_020646b4_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_020646b4(Unk0206450c *a, const void *b) {
-    FSFile f;
-    if (a->mUnk_44 != 0) {
-        func_020cbe2c(&f);
-        if (func_020b45b8(&f, (const char *) b) != 0) {
-            func_020b44a0(&f, a->mUnk_44, 0);
-            DC_FlushRange(a->mUnk_44, func_020b4554(&f));
-            func_020b5148(&a->mUnk_08, a->mUnk_44, func_020b4554(&f));
-            a->mUnk_48 = (const char *) b;
-            if (func_020646b4_inline(&f)) {
-                FS_CloseFile(&f);
-            }
-        } else if (func_020646b4_inline(&f)) {
-            FS_CloseFile(&f);
-        }
-    }
-}
-
-Unk0206450c *func_0206473c(Unk0206450c *a, u32 b, s32 c) {
-    u32 d;
-    a->mUnk_00 = 0;
-    a->mUnk_04 = 0;
-    func_020b5124(&a->mUnk_08);
-    a->mUnk_44 = 0;
-    a->mUnk_48 = 0;
-    a->mUnk_4c = 0;
-    a->mUnk_50 = 1;
-    a->mUnk_52 = c;
-    d = (b >> 2) + 1;
-    a->mUnk_44 = func_020b20e8(d * 4);
-    a->mUnk_4c = d << 2;
-    return a;
-}
-
 Unk0206450c *func_0206477c(Unk0206450c *a, const char *b) {
     FSFile f;
     a->mUnk_00 = 0;
@@ -69,6 +35,40 @@ Unk0206450c *func_0206477c(Unk0206450c *a, const char *b) {
         FS_CloseFile(&f);
     }
     return a;
+}
+
+Unk0206450c *func_0206473c(Unk0206450c *a, u32 b, s32 c) {
+    u32 d;
+    a->mUnk_00 = 0;
+    a->mUnk_04 = 0;
+    func_020b5124(&a->mUnk_08);
+    a->mUnk_44 = 0;
+    a->mUnk_48 = 0;
+    a->mUnk_4c = 0;
+    a->mUnk_50 = 1;
+    a->mUnk_52 = c;
+    d = (b >> 2) + 1;
+    a->mUnk_44 = func_020b20e8(d * 4);
+    a->mUnk_4c = d << 2;
+    return a;
+}
+
+void func_020646b4(Unk0206450c *a, const void *b) {
+    FSFile f;
+    if (a->mUnk_44 != 0) {
+        func_020cbe2c(&f);
+        if (func_020b45b8(&f, (const char *) b) != 0) {
+            func_020b44a0(&f, a->mUnk_44, 0);
+            DC_FlushRange(a->mUnk_44, func_020b4554(&f));
+            func_020b5148(&a->mUnk_08, a->mUnk_44, func_020b4554(&f));
+            a->mUnk_48 = (const char *) b;
+            if (func_020646b4_inline(&f)) {
+                FS_CloseFile(&f);
+            }
+        } else if (func_020646b4_inline(&f)) {
+            FS_CloseFile(&f);
+        }
+    }
 }
 
 #pragma thumb off

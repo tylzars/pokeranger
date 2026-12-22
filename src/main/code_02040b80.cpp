@@ -7,6 +7,19 @@
 
 #pragma thumb on
 
+int UnkStruct_020346f0::func_02040d28(Vec3 *b) {
+    if (vfunc_76()->x < b->x) {
+        if (vfunc_76()->z < b->z) {
+            return 1;
+        }
+        return 0;
+    }
+    if (vfunc_76()->z < b->z) {
+        return 2;
+    }
+    return 3;
+}
+
 void func_02040b80(Vec3 *o, UnkStruct_020346f0 *a) {
     Vec3 v;
     Vec3 t;
@@ -60,17 +73,4 @@ void func_02040b80(Vec3 *o, UnkStruct_020346f0 *a) {
             break;
     }
     *(Unk02040480A *) o = *(Unk02040480A *) &v;
-}
-
-int UnkStruct_020346f0::func_02040d28(Vec3 *b) {
-    if (vfunc_76()->x < b->x) {
-        if (vfunc_76()->z < b->z) {
-            return 1;
-        }
-        return 0;
-    }
-    if (vfunc_76()->z < b->z) {
-        return 2;
-    }
-    return 3;
 }

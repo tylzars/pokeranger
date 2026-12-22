@@ -11,6 +11,85 @@
 
 #pragma thumb off
 
+void func_02064e58(CollCommon *a) {
+    s32 f;
+    s32 t;
+    Vec3 *v;
+    if ((a->mUnk_07 & 2) != 0) {
+        return;
+    }
+    v = a->vfunc_4();
+    a->mUnk_08.mUnk_00 = v->x;
+    a->mUnk_08.mUnk_04 = v->y;
+    a->mUnk_08.mUnk_08 = v->z;
+    v = a->vfunc_5();
+    a->mUnk_08.mUnk_0c = v->x;
+    a->mUnk_08.mUnk_10 = v->y;
+    a->mUnk_08.mUnk_14 = v->z;
+    f = 0;
+    t = a->vfunc_6();
+    if (t != a->mUnk_08.mUnk_18) {
+        a->mUnk_08.mUnk_18 = t;
+        f = 1;
+    }
+    t = a->vfunc_7();
+    if (t != a->mUnk_08.mUnk_20) {
+        f = 1;
+        a->mUnk_08.mUnk_20 = t;
+    }
+    if (f != 0) {
+        a->mUnk_08.mUnk_24 = MUL_FIXED12_ROUNDED(a->mUnk_08.mUnk_20, a->mUnk_08.mUnk_18);
+        a->mUnk_08.mUnk_28 = MUL_FIXED12_ROUNDED(a->mUnk_08.mUnk_20, a->mUnk_08.mUnk_1c);
+    }
+    a->mUnk_07 |= 2;
+}
+
+void func_02064cd0(CollCommon *a) {
+    CollCommon *p;
+    Unk020651f8 *r;
+    if ((a->mUnk_07 & 1) == 0) {
+        return;
+    }
+    r = &a->mUnk_08;
+    for (p = a->mUnk_3c; p != 0; p = p->mUnk_3c) {
+        if ((p->mUnk_07 & 1) == 0) {
+            continue;
+        }
+        s32 k = a->mUnk_04 | p->mUnk_04;
+        if (k == 0x21) {
+            if (func_020650e4(r, &p->mUnk_08, 0x1400) == 0) {
+                continue;
+            }
+            if ((p->mUnk_04 & a->mUnk_05) != 0) {
+                a->func_v2(p);
+            }
+            if ((a->mUnk_04 & p->mUnk_05) != 0) {
+                p->func_v2(a);
+            }
+        } else if (k == 0x24) {
+            if (func_020650e4(r, &p->mUnk_08, 0x1400) == 0) {
+                continue;
+            }
+            if ((p->mUnk_04 & a->mUnk_05) != 0) {
+                a->func_v2(p);
+            }
+            if ((a->mUnk_04 & p->mUnk_05) != 0) {
+                p->func_v2(a);
+            }
+        } else {
+            if (func_01ffea60(r, &p->mUnk_08) == 0) {
+                continue;
+            }
+            if ((p->mUnk_04 & a->mUnk_05) != 0) {
+                a->func_v2(p);
+            }
+            if ((a->mUnk_04 & p->mUnk_05) != 0) {
+                p->func_v2(a);
+            }
+        }
+    }
+}
+
 s32 func_02064a28(CollCommon *a, Vec3 *b, Vec3 *c) {
     s32 x[2];
     s32 z[2];
@@ -100,83 +179,4 @@ s32 func_02064a28(CollCommon *a, Vec3 *b, Vec3 *c) {
         c->z = z[1] + (b->z + z[0]);
     }
     return i > 0;
-}
-
-void func_02064cd0(CollCommon *a) {
-    CollCommon *p;
-    Unk020651f8 *r;
-    if ((a->mUnk_07 & 1) == 0) {
-        return;
-    }
-    r = &a->mUnk_08;
-    for (p = a->mUnk_3c; p != 0; p = p->mUnk_3c) {
-        if ((p->mUnk_07 & 1) == 0) {
-            continue;
-        }
-        s32 k = a->mUnk_04 | p->mUnk_04;
-        if (k == 0x21) {
-            if (func_020650e4(r, &p->mUnk_08, 0x1400) == 0) {
-                continue;
-            }
-            if ((p->mUnk_04 & a->mUnk_05) != 0) {
-                a->func_v2(p);
-            }
-            if ((a->mUnk_04 & p->mUnk_05) != 0) {
-                p->func_v2(a);
-            }
-        } else if (k == 0x24) {
-            if (func_020650e4(r, &p->mUnk_08, 0x1400) == 0) {
-                continue;
-            }
-            if ((p->mUnk_04 & a->mUnk_05) != 0) {
-                a->func_v2(p);
-            }
-            if ((a->mUnk_04 & p->mUnk_05) != 0) {
-                p->func_v2(a);
-            }
-        } else {
-            if (func_01ffea60(r, &p->mUnk_08) == 0) {
-                continue;
-            }
-            if ((p->mUnk_04 & a->mUnk_05) != 0) {
-                a->func_v2(p);
-            }
-            if ((a->mUnk_04 & p->mUnk_05) != 0) {
-                p->func_v2(a);
-            }
-        }
-    }
-}
-
-void func_02064e58(CollCommon *a) {
-    s32 f;
-    s32 t;
-    Vec3 *v;
-    if ((a->mUnk_07 & 2) != 0) {
-        return;
-    }
-    v = a->vfunc_4();
-    a->mUnk_08.mUnk_00 = v->x;
-    a->mUnk_08.mUnk_04 = v->y;
-    a->mUnk_08.mUnk_08 = v->z;
-    v = a->vfunc_5();
-    a->mUnk_08.mUnk_0c = v->x;
-    a->mUnk_08.mUnk_10 = v->y;
-    a->mUnk_08.mUnk_14 = v->z;
-    f = 0;
-    t = a->vfunc_6();
-    if (t != a->mUnk_08.mUnk_18) {
-        a->mUnk_08.mUnk_18 = t;
-        f = 1;
-    }
-    t = a->vfunc_7();
-    if (t != a->mUnk_08.mUnk_20) {
-        f = 1;
-        a->mUnk_08.mUnk_20 = t;
-    }
-    if (f != 0) {
-        a->mUnk_08.mUnk_24 = MUL_FIXED12_ROUNDED(a->mUnk_08.mUnk_20, a->mUnk_08.mUnk_18);
-        a->mUnk_08.mUnk_28 = MUL_FIXED12_ROUNDED(a->mUnk_08.mUnk_20, a->mUnk_08.mUnk_1c);
-    }
-    a->mUnk_07 |= 2;
 }

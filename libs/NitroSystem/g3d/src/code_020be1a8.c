@@ -9,6 +9,23 @@
 #include "code_020cbe2c.h"
 #include "code_020bdd28.h"
 
+void func_020be3c4(Unk020f5a6c *a, const u8 *b, NNSSndHeap *c, BOOL d) {
+    a->mUnk_88 = 0;
+    a->mUnk_80 = 0;
+    a->mUnk_84 = 0;
+    if (func_020cbc00(&a->mUnk_78, b) == 0) {
+        return;
+    }
+    func_020cbe2c((FSFile *) a->mUnk_34);
+    if (func_020cbb2c((FSFile *) a->mUnk_34, a->mUnk_78) == 0) {
+        return;
+    }
+    a->mUnk_30 = 1;
+    if (func_020be1a8(a, c, d) != 0) {
+        sCurrent = a;
+    }
+}
+
 BOOL func_020be1a8(Unk020f5a6c *a, NNSSndHeap *b, BOOL c) {
     s32 n;
 
@@ -56,21 +73,4 @@ BOOL func_020be1a8(Unk020f5a6c *a, NNSSndHeap *b, BOOL c) {
         }
     }
     return 1;
-}
-
-void func_020be3c4(Unk020f5a6c *a, const u8 *b, NNSSndHeap *c, BOOL d) {
-    a->mUnk_88 = 0;
-    a->mUnk_80 = 0;
-    a->mUnk_84 = 0;
-    if (func_020cbc00(&a->mUnk_78, b) == 0) {
-        return;
-    }
-    func_020cbe2c((FSFile *) a->mUnk_34);
-    if (func_020cbb2c((FSFile *) a->mUnk_34, a->mUnk_78) == 0) {
-        return;
-    }
-    a->mUnk_30 = 1;
-    if (func_020be1a8(a, c, d) != 0) {
-        sCurrent = a;
-    }
 }

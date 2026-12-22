@@ -6,35 +6,7 @@
 
 #pragma thumb off
 
-Vec3 func_0200cc8c(void *a, Vec3 *b) {
-    return *b;
-}
-
-void func_0200cc9c() {}
-
-s32 func_0200cca0(Vec3 *a) {
-    return VEC_Mag(a);
-}
-
-void func_0200ccac(Vec3 *a, Vec3 *b, Vec3 *c) {
-    *a = *func_020b141c(b, c);
-}
-
-void func_0200ccdc(Vec3 *a, Vec3 *b, s32 c) {
-    *a = *func_020b13b4(b, c);
-}
-
-void func_0200cd0c(Vec3 *a, Vec3 *b) {
-    *a = *b;
-}
-
-s32 func_0200cd28(Vec3 *a, Vec3 *b) {
-    return VEC_DotProduct(a, b);
-}
-
-void func_0200cd34(Vec3 *a, Vec3 *b) {
-    *a = *b;
-}
+void func_0200cd78() {}
 
 void Unk02004000::func_0200cd50(s32 b) {
     if (mUnk_64 != 0) {
@@ -42,4 +14,32 @@ void Unk02004000::func_0200cd50(s32 b) {
     }
 }
 
-void func_0200cd78() {}
+void func_0200cd34(Vec3 *a, Vec3 *b) {
+    *a = *b;
+}
+
+s32 func_0200cd28(Vec3 *a, Vec3 *b) {
+    return VEC_DotProduct(a, b);
+}
+
+void func_0200cd0c(Vec3 *a, Vec3 *b) {
+    *a = *b;
+}
+
+void func_0200ccdc(Vec3 *a, Vec3 *b, s32 c) {
+    *a = *func_020b13b4(b, c);
+}
+
+void func_0200ccac(Vec3 *a, Vec3 *b, Vec3 *c) {
+    *a = *func_020b141c(b, c);
+}
+
+s32 func_0200cca0(Vec3 *a) {
+    return VEC_Mag(a);
+}
+
+void func_0200cc9c() {}
+
+Vec3 func_0200cc8c(void *a, Vec3 *b) {
+    return *b;
+}

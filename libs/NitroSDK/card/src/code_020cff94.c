@@ -23,118 +23,47 @@ void DC_WaitWriteBufferEmpty(void);
 void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 
-void func_020cff94(u32 a, u32 b, u8 *c, u32 d, void (*e)(void *a), void *f, s32 g) {
+void func_020d0494(void) {
     CARDiCommon *const r = &gAccessState;
-    Unk020f90a0 *k = &data_020f90a0;
-    u32 h;
+    u32 a;
 
-    CARD_CheckEnabled();
-    h = OS_DisableInterrupts();
-    while (r->mFlag & 4) {
-        func_020c6418(&r->mBusyQ);
-    }
-    r->mFlag |= 4;
-    r->mCallback = e;
-    r->mCallbackArg = f;
-    OS_RestoreInterrupts(h);
-    r->mDma = a;
-    r->mSrc = (u8 *) (b + data_020f9080);
-    r->mDst = c;
-    r->mLen = d;
-    if (a <= 3) {
-        MI_StopDma(a);
-    }
-    if (func_020d0260(k) != 0) {
-        if (g == 0) {
-            func_020cff04();
-        }
-        return;
-    }
-    if (g != 0) {
-        func_020cf8dc(func_020d00bc);
-        return;
-    }
-    r->mCurTh = data_020f699c.mUnk_08;
-    func_020d00bc(r);
+    MIi_CardDmaCopy32(r->mDma, (void *) 0x04100010, r->mDst, 0x200);
+    a = (u32) r->mSrc;
+    CARDi_SetRomOp((a >> 8) | 0xb7000000, a << 24);
+    reg_MI_MCCNT1 = data_020f90a0.mUnk_04;
 }
 
-void func_020d00bc(void *a) {
-    Unk020f90a0 *k = &data_020f90a0;
+void func_020d03bc(void) {
     CARDiCommon *r;
-    void (*b)(void *a);
-    void *c;
-    u32 d;
+    void (*a)(void *a);
+    void *b;
+    u32 c;
 
-    if (func_020d058c(k) != 0) {
-        ((void (*)(Unk020f90a0 *)) k->mUnk_00)(k);
-    }
-    {
+    MI_StopDma(gAccessState.mDma);
+    gAccessState.mSrc += 0x200;
+    gAccessState.mDst += 0x200;
+    gAccessState.mLen -= 0x200;
+    if (gAccessState.mLen == 0) {
         CARDiCommon *const e = &gAccessState;
 
+        OS_DisableIrqMask(0x80000);
+        OS_ResetRequestIrqMask(0x80000);
         r = e;
         r->mCmd->mUnk_00 = 0;
-        b = r->mCallback;
-        c = r->mCallbackArg;
-        d = OS_DisableInterrupts();
+        a = r->mCallback;
+        b = r->mCallbackArg;
+        c = OS_DisableInterrupts();
         r->mFlag = r->mFlag & ~0xc;
         func_020c63a4(&r->mBusyQ);
         if (r->mFlag & 0x10) {
             OS_WakeupThreadDirect(&r->mThread);
         }
-        OS_RestoreInterrupts(d);
-        if (b != 0) {
-            b(c);
+        OS_RestoreInterrupts(c);
+        if (a != 0) {
+            a(b);
         }
-    }
-}
-
-void func_020d0160(Unk020f90a0 *a) {
-    CARDiCommon *r = &gAccessState;
-    u32 *d;
-    u32 *b = a->mUnk_20;
-    u32 c;
-    u32 e;
-    u32 f;
-    u32 g;
-    u32 h;
-    u32 i;
-    u32 j;
-
-    c = -512;
-    while (1) {
-        e = (u32) r->mSrc;
-        f = e & c;
-        if (f != e || (((u32) (d = (u32 *) r->mDst)) & 3) != 0 || r->mLen < 0x200) {
-            d = b;
-            a->mUnk_08 = f;
-        }
-        CARDi_SetRomOp((f >> 8) | 0xb7000000, f << 24);
-        reg_MI_MCCNT1 = a->mUnk_04;
-        g = 0;
-        do {
-            e = reg_MI_MCCNT1;
-            if (e & 0x800000) {
-                f = reg_MI_MCD1;
-                if (g < 0x200) {
-                    d[g] = f;
-                    g++;
-                }
-            }
-        } while (e & 0x80000000);
-        if (d == (u32 *) gAccessState.mDst) {
-            h = (u32) r->mSrc + 0x200;
-            h = (u32) h;
-            i = (u32) r->mDst + 0x200;
-            j = r->mLen - 0x200;
-            gAccessState.mSrc = (u8 *) h;
-            gAccessState.mDst = (u8 *) i;
-            gAccessState.mLen = j;
-            if (j == 0) {
-                return;
-            }
-        } else if (func_020d058c(a) == 0) {
-            return;
-        }
+    } else {
+        func_020d0494();
     }
 }
 
@@ -196,46 +125,117 @@ u32 func_020d0260(Unk020f90a0 *a) {
     return b;
 }
 
-void func_020d03bc(void) {
-    CARDiCommon *r;
-    void (*a)(void *a);
-    void *b;
+void func_020d0160(Unk020f90a0 *a) {
+    CARDiCommon *r = &gAccessState;
+    u32 *d;
+    u32 *b = a->mUnk_20;
     u32 c;
+    u32 e;
+    u32 f;
+    u32 g;
+    u32 h;
+    u32 i;
+    u32 j;
 
-    MI_StopDma(gAccessState.mDma);
-    gAccessState.mSrc += 0x200;
-    gAccessState.mDst += 0x200;
-    gAccessState.mLen -= 0x200;
-    if (gAccessState.mLen == 0) {
+    c = -512;
+    while (1) {
+        e = (u32) r->mSrc;
+        f = e & c;
+        if (f != e || (((u32) (d = (u32 *) r->mDst)) & 3) != 0 || r->mLen < 0x200) {
+            d = b;
+            a->mUnk_08 = f;
+        }
+        CARDi_SetRomOp((f >> 8) | 0xb7000000, f << 24);
+        reg_MI_MCCNT1 = a->mUnk_04;
+        g = 0;
+        do {
+            e = reg_MI_MCCNT1;
+            if (e & 0x800000) {
+                f = reg_MI_MCD1;
+                if (g < 0x200) {
+                    d[g] = f;
+                    g++;
+                }
+            }
+        } while (e & 0x80000000);
+        if (d == (u32 *) gAccessState.mDst) {
+            h = (u32) r->mSrc + 0x200;
+            h = (u32) h;
+            i = (u32) r->mDst + 0x200;
+            j = r->mLen - 0x200;
+            gAccessState.mSrc = (u8 *) h;
+            gAccessState.mDst = (u8 *) i;
+            gAccessState.mLen = j;
+            if (j == 0) {
+                return;
+            }
+        } else if (func_020d058c(a) == 0) {
+            return;
+        }
+    }
+}
+
+void func_020d00bc(void *a) {
+    Unk020f90a0 *k = &data_020f90a0;
+    CARDiCommon *r;
+    void (*b)(void *a);
+    void *c;
+    u32 d;
+
+    if (func_020d058c(k) != 0) {
+        ((void (*)(Unk020f90a0 *)) k->mUnk_00)(k);
+    }
+    {
         CARDiCommon *const e = &gAccessState;
 
-        OS_DisableIrqMask(0x80000);
-        OS_ResetRequestIrqMask(0x80000);
         r = e;
         r->mCmd->mUnk_00 = 0;
-        a = r->mCallback;
-        b = r->mCallbackArg;
-        c = OS_DisableInterrupts();
+        b = r->mCallback;
+        c = r->mCallbackArg;
+        d = OS_DisableInterrupts();
         r->mFlag = r->mFlag & ~0xc;
         func_020c63a4(&r->mBusyQ);
         if (r->mFlag & 0x10) {
             OS_WakeupThreadDirect(&r->mThread);
         }
-        OS_RestoreInterrupts(c);
-        if (a != 0) {
-            a(b);
+        OS_RestoreInterrupts(d);
+        if (b != 0) {
+            b(c);
         }
-    } else {
-        func_020d0494();
     }
 }
 
-void func_020d0494(void) {
+void func_020cff94(u32 a, u32 b, u8 *c, u32 d, void (*e)(void *a), void *f, s32 g) {
     CARDiCommon *const r = &gAccessState;
-    u32 a;
+    Unk020f90a0 *k = &data_020f90a0;
+    u32 h;
 
-    MIi_CardDmaCopy32(r->mDma, (void *) 0x04100010, r->mDst, 0x200);
-    a = (u32) r->mSrc;
-    CARDi_SetRomOp((a >> 8) | 0xb7000000, a << 24);
-    reg_MI_MCCNT1 = data_020f90a0.mUnk_04;
+    CARD_CheckEnabled();
+    h = OS_DisableInterrupts();
+    while (r->mFlag & 4) {
+        func_020c6418(&r->mBusyQ);
+    }
+    r->mFlag |= 4;
+    r->mCallback = e;
+    r->mCallbackArg = f;
+    OS_RestoreInterrupts(h);
+    r->mDma = a;
+    r->mSrc = (u8 *) (b + data_020f9080);
+    r->mDst = c;
+    r->mLen = d;
+    if (a <= 3) {
+        MI_StopDma(a);
+    }
+    if (func_020d0260(k) != 0) {
+        if (g == 0) {
+            func_020cff04();
+        }
+        return;
+    }
+    if (g != 0) {
+        func_020cf8dc(func_020d00bc);
+        return;
+    }
+    r->mCurTh = data_020f699c.mUnk_08;
+    func_020d00bc(r);
 }

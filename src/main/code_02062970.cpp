@@ -12,20 +12,74 @@
 
 #pragma thumb on
 
-void func_02062970(Unk02063384 *a, s32 b, s32 c) {
-    s32 d = 1;
+InfoHpGaugeObj::~InfoHpGaugeObj() {}
 
+void func_02062d9c(Unk02063384 *a) {
+    s32 i;
+
+    for (i = 0; i < 15; i++) {
+        if (a->mUnk_074[i] != 0) {
+            delete a->mUnk_074[i];
+            a->mUnk_074[i] = 0;
+        }
+        if (a->mUnk_0b0[i] != 0) {
+            delete a->mUnk_0b0[i];
+            a->mUnk_0b0[i] = 0;
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        if (a->mUnk_0ec[i] != 0) {
+            delete a->mUnk_0ec[i];
+            a->mUnk_0ec[i] = 0;
+        }
+    }
+    if (a->mUnk_070 != 0) {
+        delete a->mUnk_070;
+        a->mUnk_070 = 0;
+    }
     if (a->mUnk_058 != 0) {
-        d = func_02029e68(a->mUnk_058);
+        delete a->mUnk_058;
+        a->mUnk_058 = 0;
     }
-    func_02062958(a, b);
-    func_02062940(a, c);
-    a->mUnk_102 = a->mUnk_100;
-    if (d == 0) {
-        func_02062244((Unk02062244 *) a);
-        func_020625b0((Unk02062244 *) a, (u16) a->mUnk_102, (u16) a->mUnk_102, 1);
+    for (i = 0; i < 2; i++) {
+        if (a->mUnk_060[i] != 0) {
+            delete a->mUnk_060[i];
+            a->mUnk_060[i] = 0;
+        }
     }
-    func_020623e4((Unk02062244 *) a, (u16) a->mUnk_102, 1);
+    for (i = 0; i < 2; i++) {
+        if (a->mUnk_068[i] != 0) {
+            delete a->mUnk_068[i];
+            a->mUnk_068[i] = 0;
+        }
+    }
+    if (a->mUnk_05c != 0) {
+        delete a->mUnk_05c;
+        a->mUnk_05c = 0;
+    }
+}
+
+void func_02062d74(Unk02063384 *a, s32 *b, s32 *c) {
+    if (a->mUnk_05c != 0) {
+        *b = func_02029ef4(a->mUnk_05c);
+        *c = func_02029eec(a->mUnk_05c);
+    } else {
+        *b = 20;
+        *c = 21;
+    }
+}
+
+s32 func_02062d28(Unk02063384 *a, s32 b, s32 c) {
+    s32 x;
+    s32 y;
+
+    if (a->mUnk_14e != 0 && a->mUnk_05c != 0) {
+        func_02062d74(a, &x, &y);
+        if (b >= x - 16 && b <= x + 16 && c >= y - 16 && c <= y + 16) {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 void func_020629d0(Unk02063384 *a) {
@@ -175,72 +229,18 @@ void func_020629d0(Unk02063384 *a) {
     func_02063384(a);
 }
 
-s32 func_02062d28(Unk02063384 *a, s32 b, s32 c) {
-    s32 x;
-    s32 y;
+void func_02062970(Unk02063384 *a, s32 b, s32 c) {
+    s32 d = 1;
 
-    if (a->mUnk_14e != 0 && a->mUnk_05c != 0) {
-        func_02062d74(a, &x, &y);
-        if (b >= x - 16 && b <= x + 16 && c >= y - 16 && c <= y + 16) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-void func_02062d74(Unk02063384 *a, s32 *b, s32 *c) {
-    if (a->mUnk_05c != 0) {
-        *b = func_02029ef4(a->mUnk_05c);
-        *c = func_02029eec(a->mUnk_05c);
-    } else {
-        *b = 20;
-        *c = 21;
-    }
-}
-
-void func_02062d9c(Unk02063384 *a) {
-    s32 i;
-
-    for (i = 0; i < 15; i++) {
-        if (a->mUnk_074[i] != 0) {
-            delete a->mUnk_074[i];
-            a->mUnk_074[i] = 0;
-        }
-        if (a->mUnk_0b0[i] != 0) {
-            delete a->mUnk_0b0[i];
-            a->mUnk_0b0[i] = 0;
-        }
-    }
-    for (i = 0; i < 5; i++) {
-        if (a->mUnk_0ec[i] != 0) {
-            delete a->mUnk_0ec[i];
-            a->mUnk_0ec[i] = 0;
-        }
-    }
-    if (a->mUnk_070 != 0) {
-        delete a->mUnk_070;
-        a->mUnk_070 = 0;
-    }
     if (a->mUnk_058 != 0) {
-        delete a->mUnk_058;
-        a->mUnk_058 = 0;
+        d = func_02029e68(a->mUnk_058);
     }
-    for (i = 0; i < 2; i++) {
-        if (a->mUnk_060[i] != 0) {
-            delete a->mUnk_060[i];
-            a->mUnk_060[i] = 0;
-        }
+    func_02062958(a, b);
+    func_02062940(a, c);
+    a->mUnk_102 = a->mUnk_100;
+    if (d == 0) {
+        func_02062244((Unk02062244 *) a);
+        func_020625b0((Unk02062244 *) a, (u16) a->mUnk_102, (u16) a->mUnk_102, 1);
     }
-    for (i = 0; i < 2; i++) {
-        if (a->mUnk_068[i] != 0) {
-            delete a->mUnk_068[i];
-            a->mUnk_068[i] = 0;
-        }
-    }
-    if (a->mUnk_05c != 0) {
-        delete a->mUnk_05c;
-        a->mUnk_05c = 0;
-    }
+    func_020623e4((Unk02062244 *) a, (u16) a->mUnk_102, 1);
 }
-
-InfoHpGaugeObj::~InfoHpGaugeObj() {}

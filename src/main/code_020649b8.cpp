@@ -4,12 +4,6 @@
 
 #pragma thumb off
 
-void func_020649b8() {}
-
-s32 func_020649bc() {
-    return 0x1000;
-}
-
 void func_020649c4(Unk020649b8 *a) {
     CollCommon *p;
     for (p = a->mUnk_00; p != 0; p = p->mUnk_3c) {
@@ -22,3 +16,9 @@ void func_020649c4(Unk020649b8 *a) {
         p->mUnk_07 &= ~2;
     }
 }
+
+s32 func_020649bc() {
+    return 0x1000;
+}
+
+void func_020649b8() {}

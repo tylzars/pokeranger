@@ -23,8 +23,6 @@ u16 func_02001aec(Unk02001af4 *a) {
     return a->mUnk_0c;
 }
 
-Unk02001af4::~Unk02001af4() {}
-
 Unk02001af4::Unk02001af4() {
     mUnk_00 = 0;
     mUnk_01 = 0;
@@ -36,6 +34,8 @@ Unk02001af4::Unk02001af4() {
     mUnk_0c = 0;
     mUnk_10 = 0;
 }
+
+Unk02001af4::~Unk02001af4() {}
 
 void func_02001ab8(Unk02001af4 *a) {
     u16 b[3];

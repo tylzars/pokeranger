@@ -5,8 +5,6 @@
 
 inline InfoHpGaugeObj::~InfoHpGaugeObj() {}
 
-InfoHpGaugePointObj::~InfoHpGaugePointObj() {}
-
 void func_02062218(Unk02063384 *a, s32 b) {
     a->mUnk_14c = b;
     if (a->mUnk_070 != 0) {
@@ -17,3 +15,5 @@ void func_02062218(Unk02063384 *a, s32 b) {
         }
     }
 }
+
+InfoHpGaugePointObj::~InfoHpGaugePointObj() {}

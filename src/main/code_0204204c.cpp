@@ -7,61 +7,21 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_0204204c() {
+void UnkStruct_020346f0::func_020423e4() {
     Vec3 *p = vfunc_76();
     Vec3 *q = vfunc_76();
     Vec3 v;
     Unk0206a318C o1;
     Unk0206a318C o2;
     Unk0206a318C o3;
-    func_020b1468(&v, p->x, 0, q->z + 0x200);
-    u32 r = func_020583fc(&mUnk_2fc, vfunc_76());
-    switch (r) {
-        case 8:
-        case 0x10:
-            func_0203ff9c(&o1, this, 0x6e, &v, 0, 0, 0xffff);
-            break;
-        case 2:
-        case 0x80:
-        case 0x100:
-        case 0x200000:
-            func_0203ff9c(&o2, this, 0x6b, &v, 0, 0, 0xffff);
-            break;
-        case 0x200:
-        case 0x100000:
-            func_0203ff9c(&o3, this, 0x9c, &v, 0, 0, 0xffff);
-            break;
+    func_020b1468(&v, p->x, 0, q->z + 3);
+    if (func_02042e0c() != 0) {
+        func_0203ff9c(&o1, this, 0x5a, &v, 0, 0, 0xffff);
+    } else if (func_02042e24() != 0) {
+        func_0203ff9c(&o2, this, 0x59, &v, 0, 0, 0xffff);
+    } else {
+        func_0203ff9c(&o3, this, 0x59, &v, 0, 0, 0xffff);
     }
-}
-
-void UnkStruct_020346f0::func_02042134(Vec3 *b) {
-    Vec3 v;
-    Unk0206a318C o1;
-    Unk0206a318C o2;
-    func_020b1468(&v, b->x, b->y, b->z + 0x1000);
-    func_0203ff9c(&o1, this, 0x6f, &v, 0, 0, 0xffff);
-    func_0203ff9c(&o2, this, 0x9a, &v, 0, 0, 0xffff);
-}
-
-void UnkStruct_020346f0::func_02042184() {
-    Vec3 *p = vfunc_76();
-    Vec3 *q = vfunc_76();
-    Vec3 v;
-    Unk0206a318C o1;
-    Unk0206a318C o2;
-    func_020b1468(&v, p->x, 0, q->z + 0x1000);
-    func_0203ff9c(&o1, this, 0x6f, &v, 0, 0, 0xffff);
-    func_0203ff9c(&o2, this, 0x9a, &v, 0, 0, 0xffff);
-}
-
-void UnkStruct_020346f0::func_020421ec() {
-    Vec3 *p = vfunc_76();
-    Vec3 *q = vfunc_76();
-    Vec3 *s = vfunc_76();
-    Vec3 v;
-    Unk0206a318C o;
-    func_020b1468(&v, p->x, q->y, s->z + 2);
-    func_0203ff9c(&o, this, 0x9b, &v, 0, 0, 0xffff);
 }
 
 Unk0204204cA UnkStruct_020346f0::func_02042244(int b) {
@@ -131,19 +91,59 @@ Unk0204204cA UnkStruct_020346f0::func_02042244(int b) {
     return r;
 }
 
-void UnkStruct_020346f0::func_020423e4() {
+void UnkStruct_020346f0::func_020421ec() {
+    Vec3 *p = vfunc_76();
+    Vec3 *q = vfunc_76();
+    Vec3 *s = vfunc_76();
+    Vec3 v;
+    Unk0206a318C o;
+    func_020b1468(&v, p->x, q->y, s->z + 2);
+    func_0203ff9c(&o, this, 0x9b, &v, 0, 0, 0xffff);
+}
+
+void UnkStruct_020346f0::func_02042184() {
+    Vec3 *p = vfunc_76();
+    Vec3 *q = vfunc_76();
+    Vec3 v;
+    Unk0206a318C o1;
+    Unk0206a318C o2;
+    func_020b1468(&v, p->x, 0, q->z + 0x1000);
+    func_0203ff9c(&o1, this, 0x6f, &v, 0, 0, 0xffff);
+    func_0203ff9c(&o2, this, 0x9a, &v, 0, 0, 0xffff);
+}
+
+void UnkStruct_020346f0::func_02042134(Vec3 *b) {
+    Vec3 v;
+    Unk0206a318C o1;
+    Unk0206a318C o2;
+    func_020b1468(&v, b->x, b->y, b->z + 0x1000);
+    func_0203ff9c(&o1, this, 0x6f, &v, 0, 0, 0xffff);
+    func_0203ff9c(&o2, this, 0x9a, &v, 0, 0, 0xffff);
+}
+
+void UnkStruct_020346f0::func_0204204c() {
     Vec3 *p = vfunc_76();
     Vec3 *q = vfunc_76();
     Vec3 v;
     Unk0206a318C o1;
     Unk0206a318C o2;
     Unk0206a318C o3;
-    func_020b1468(&v, p->x, 0, q->z + 3);
-    if (func_02042e0c() != 0) {
-        func_0203ff9c(&o1, this, 0x5a, &v, 0, 0, 0xffff);
-    } else if (func_02042e24() != 0) {
-        func_0203ff9c(&o2, this, 0x59, &v, 0, 0, 0xffff);
-    } else {
-        func_0203ff9c(&o3, this, 0x59, &v, 0, 0, 0xffff);
+    func_020b1468(&v, p->x, 0, q->z + 0x200);
+    u32 r = func_020583fc(&mUnk_2fc, vfunc_76());
+    switch (r) {
+        case 8:
+        case 0x10:
+            func_0203ff9c(&o1, this, 0x6e, &v, 0, 0, 0xffff);
+            break;
+        case 2:
+        case 0x80:
+        case 0x100:
+        case 0x200000:
+            func_0203ff9c(&o2, this, 0x6b, &v, 0, 0, 0xffff);
+            break;
+        case 0x200:
+        case 0x100000:
+            func_0203ff9c(&o3, this, 0x9c, &v, 0, 0, 0xffff);
+            break;
     }
 }

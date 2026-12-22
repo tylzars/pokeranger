@@ -4,6 +4,24 @@
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
 
+s32 func_020d19c0(WirelessMessageCallback a, s32 c) {
+    s32 d = WMi_CheckStateEx(1, 2);
+
+    if (d != 0) {
+        return d;
+    }
+    WMi_SetCallbackTable(8, (void (*)(void *)) a);
+    d = func_020d0e58(8, 1, c);
+    if (d == 0) {
+        return 2;
+    }
+    return d;
+}
+
+s32 func_020d19b0(WirelessMessageCallback a) {
+    return func_020d19c0(a, 1);
+}
+
 s32 func_020d18ac(WirelessMessageCallback a, void *b) {
     Unk020d18ac *c = b;
     Unk020d18acB *d;
@@ -38,22 +56,4 @@ s32 func_020d18ac(WirelessMessageCallback a, void *b) {
         return 2;
     }
     return e;
-}
-
-s32 func_020d19b0(WirelessMessageCallback a) {
-    return func_020d19c0(a, 1);
-}
-
-s32 func_020d19c0(WirelessMessageCallback a, s32 c) {
-    s32 d = WMi_CheckStateEx(1, 2);
-
-    if (d != 0) {
-        return d;
-    }
-    WMi_SetCallbackTable(8, (void (*)(void *)) a);
-    d = func_020d0e58(8, 1, c);
-    if (d == 0) {
-        return 2;
-    }
-    return d;
 }

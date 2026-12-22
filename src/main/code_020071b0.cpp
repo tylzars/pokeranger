@@ -3,8 +3,6 @@
 
 #pragma thumb off
 
-void ZSort::vfunc_0c() {}
-
 s32 func_020071b4(s32 a) {
     if (func_020b4c78(a) != 0) {
         while (1) {
@@ -18,3 +16,5 @@ s32 func_020071b4(s32 a) {
     }
     return 0;
 }
+
+void ZSort::vfunc_0c() {}

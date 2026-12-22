@@ -10,20 +10,6 @@
 #include "code_020bf9d8.h"
 #include "code_020cbb2c.h"
 
-BOOL func_020bf9e8(NNSSndStrmPlayer *a, u32 b) {
-    Unk020f5a6cF c;
-
-    if (func_020bdd8c(b, a->mUnk_a4, 0x40, 0) != 0x40) {
-        return 0;
-    }
-    func_020bdd6c(&c);
-    if (func_020cbb2c(&a->mFile, c) == 0) {
-        return 0;
-    }
-    a->mFile.mUnk_44 = (FileCommandData *) func_020bde38(b);
-    return 1;
-}
-
 void func_020bfa68(NNSSndStrmPlayer *a, u32 b) {
     if (func_020bdd44(b) == 0) {
         a->mUnk_15c = func_020bf9e8;
@@ -36,4 +22,18 @@ void func_020bfa68(NNSSndStrmPlayer *a, u32 b) {
     a->mUnk_160 = func_020bf958;
     a->mUnk_164 = func_020bf938;
     a->mUnk_168 = func_020bf934;
+}
+
+BOOL func_020bf9e8(NNSSndStrmPlayer *a, u32 b) {
+    Unk020f5a6cF c;
+
+    if (func_020bdd8c(b, a->mUnk_a4, 0x40, 0) != 0x40) {
+        return 0;
+    }
+    func_020bdd6c(&c);
+    if (func_020cbb2c(&a->mFile, c) == 0) {
+        return 0;
+    }
+    a->mFile.mUnk_44 = (FileCommandData *) func_020bde38(b);
+    return 1;
 }
