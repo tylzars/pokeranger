@@ -863,9 +863,8 @@ struct Unk02003260B {
 
 struct CharacterMgr {
     CharacterMgr(u32 b);
-    ~CharacterMgr();
+    virtual ~CharacterMgr();
 
-    /* 0x0000 */ const void *mUnk_00;
     /* 0x0004 */ u32 mUnk_04;
     /* 0x0008 */ Unk02003260A *mUnk_08;
     /* 0x000c */ Unk02003260B *mUnk_0c;
@@ -1002,7 +1001,6 @@ extern CharacterMgr *data_020f1884;
 extern u16 data_020f1880;
 extern MapMgr *data_020f44bc;
 extern Unk02003260A *data_020f18b8;
-extern u8 data_020e42d0[];
 extern u8 data_020e4554[];
 extern u8 data_020e45c4[];
 extern u8 data_020e4768[];
@@ -1018,6 +1016,9 @@ s32 func_02003674(CharacterMgr *a, u32 b, Vec3 *c);
 Unk02003260A *func_02003758(CharacterMgr *a, s32 b);
 s32 func_02003810(CharacterMgr *a, s32 b);
 Unk02003260B *func_02003878(CharacterMgr *a);
+inline void *operator new(unsigned long a, CharacterMgr *b) {
+    return func_02003878(b);
+}
 u8 func_020038ac(Unk02003260B *a);
 Unk02003260A *func_020038b0(CharacterMgr *a);
 void func_020038c8(CharacterMgr *a, u8 *b, s32 c);
@@ -1025,7 +1026,6 @@ void func_020039e0(CharacterMgr *a, Unk02003260A *b);
 void func_02003a20(CharacterMgr *a, Unk02003260A *b);
 void func_02003a4c(CharacterMgr *a, Unk02003260A *b);
 void func_02003a78(void *a);
-CharacterMgr *func_02003a7c(CharacterMgr *a);
 void func_02003c88(Unk02003260B *a);
 void func_02003ca0(u32 *a);
 Unk02003260A *func_02003ca8(Unk02003260A *a);

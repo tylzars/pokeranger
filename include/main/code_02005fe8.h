@@ -5,13 +5,17 @@
 #include "main/code_020027b8.h"
 #include "main/code_02002760.h"
 #include "main/code_020065d0.h"
+#include "main/code_02007818.h"
 
 extern u8 data_020e48a8[];
-extern u8 data_020e4b30[];
-extern u8 data_020e4a70[];
-
 class ControlTurn : public Control {
 public:
+    ControlTurn(s32 a, s32 b) : mUnk_08(0), mUnk_0c(0), mUnk_14(0), mUnk_18(b) {
+        mUnk_1c = 1;
+        mUnk_1d = 0;
+        mUnk_1e = 0;
+        mUnk_10 = a;
+    }
     virtual ~ControlTurn() {}
     virtual void func_v2(s32 a);
     virtual s32 func_v3();
@@ -35,6 +39,11 @@ public:
 
 class ControlTurnChar : public ControlTurn {
 public:
+    ControlTurnChar(Unk02003260A *a, s32 b, u8 c) : ControlTurn(0, b) {
+        mUnk_20.mUnk_00 = 0;
+        mUnk_28 = c;
+        func_02007830(&mUnk_20, a);
+    }
     virtual ~ControlTurnChar() {}
     virtual void func_v2(s32 a);
 
@@ -82,6 +91,7 @@ public:
 
 class ControlRunCurve : public ControlTurn {
 public:
+    ControlRunCurve(s32 a, s32 b, s32 c) : ControlTurn(a, 0x3244), mUnk_20(b), mUnk_24(c) {}
     virtual ~ControlRunCurve() {}
     virtual void func_v2(s32 a);
 

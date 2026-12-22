@@ -5,6 +5,13 @@ import struct
 SHN_UNDEF, SHN_ABS, SHN_COMMON = 0, 0xFFF1, 0xFFF2
 
 
+class Symbol:
+    __slots__ = ("index", "name", "value", "size", "info", "shndx")
+
+    def __init__(self, index, name, value, size, info, shndx):
+        self.index, self.name, self.value, self.size, self.info, self.shndx = index, name, value, size, info, shndx
+
+
 class Section:
     __slots__ = ("name", "type", "flags", "offset", "size", "link", "info", "entsize")
 
@@ -36,3 +43,12 @@ class Elf:
         for i in range(symtab.size // symtab.entsize):
             name, value, _, info, _, shndx = struct.unpack_from("<IIIBBH", self.data, symtab.offset + i * symtab.entsize)
             yield i, self.string(strs, name), value, info, shndx
+
+    def symbol_list(self, symtab):
+        """A Symbol, with its size, for each symbol in SYMTAB."""
+        strs = self.sections[symtab.link].offset
+        out = []
+        for i in range(symtab.size // symtab.entsize):
+            name, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", self.data, symtab.offset + i * symtab.entsize)
+            out.append(Symbol(i, self.string(strs, name), value, size, info, shndx))
+        return out

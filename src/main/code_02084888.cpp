@@ -15,7 +15,7 @@
 #include "main/code_0202b5c8.h"
 #include "main/code_0202b708.h"
 #include "main/code_0202b6cc.h"
-#include "main/code_0202c23c.h"
+#include "main/code_0202c330.h"
 #include "main/code_02029f5c.h"
 #include "main/code_0208e8bc.h"
 #include "main/code_0208ea70.h"

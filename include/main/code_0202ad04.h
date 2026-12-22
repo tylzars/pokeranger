@@ -18,9 +18,6 @@ union Unk0202ad04B {
     /* 00 */ s16 mUnk_00S;
 };
 
-void func_0202ad04();
-void func_0202ad08();
-
 typedef struct Unk020f3988B {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

@@ -15,10 +15,6 @@ inline MapFgmHandle::MapFgmHandle() {
     mUnk_1c = 0x7f;
 }
 
-inline void *operator new(unsigned long a, CharacterMgr *b) {
-    return func_02003878(b);
-}
-
 void func_02002d98(CharacterMgr *a, u32 b) {
     Unk02003260A *q = a->mUnk_08;
     u32 i = 0;
@@ -44,76 +40,23 @@ void func_02002d98(CharacterMgr *a, u32 b) {
 }
 
 void func_02002d48(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d) {
-    Unk020027b8 *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = (Unk020027b8 *) func_02003878(data_020f1884);
-        if (p != 0) {
-            p->mUnk_00 = data_020e48a8;
-            p->mUnk_04 = 1;
-            p->mUnk_00 = data_020e4b00;
-            p->mUnk_08 = 0;
-            p->mUnk_0c = 0;
-            p->mUnk_14 = 0;
-            p->mUnk_18 = d;
-            p->mUnk_1c = 1;
-            p->mUnk_1d = 0;
-            p->mUnk_1e = 0;
-            p->mUnk_10 = c;
-        }
-        b->mUnk_464 = (Unk02002e6cA *) p;
+        b->mUnk_464 = (Unk02002e6cA *) new (data_020f1884) ControlTurn(c, d);
     }
 }
 
 void func_02002cd8(CharacterMgr *a, Unk02003260A *b, Unk02003260A *c, s32 d) {
-    Unk020027b8 *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = (Unk020027b8 *) func_02003878(data_020f1884);
-        if (p != 0) {
-            p->mUnk_00 = data_020e48a8;
-            p->mUnk_04 = 1;
-            p->mUnk_00 = data_020e4b00;
-            p->mUnk_08 = 0;
-            p->mUnk_0c = 0;
-            p->mUnk_14 = 0;
-            p->mUnk_18 = d;
-            p->mUnk_1c = 1;
-            p->mUnk_1d = 0;
-            p->mUnk_1e = 0;
-            p->mUnk_10 = 0;
-            p->mUnk_00 = data_020e4b60;
-            *(s32 *) &p->mUnk_20[0] = 0;
-            p->mUnk_28 = 0;
-            func_02007830((Unk02003260G *) p->mUnk_20, c);
-        }
-        b->mUnk_464 = (Unk02002e6cA *) p;
+        b->mUnk_464 = (Unk02002e6cA *) new (data_020f1884) ControlTurnChar(c, d, 0);
     }
 }
 
 void func_02002c68(CharacterMgr *a, Unk02003260A *b, Unk02003260A *c, s32 d) {
-    Unk020027b8 *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = (Unk020027b8 *) func_02003878(data_020f1884);
-        if (p != 0) {
-            p->mUnk_00 = data_020e48a8;
-            p->mUnk_04 = 1;
-            p->mUnk_00 = data_020e4b00;
-            p->mUnk_08 = 0;
-            p->mUnk_0c = 0;
-            p->mUnk_14 = 0;
-            p->mUnk_18 = d;
-            p->mUnk_1c = 1;
-            p->mUnk_1d = 0;
-            p->mUnk_1e = 0;
-            p->mUnk_10 = 0;
-            p->mUnk_00 = data_020e4b60;
-            *(s32 *) &p->mUnk_20[0] = 0;
-            p->mUnk_28 = 1;
-            func_02007830((Unk02003260G *) p->mUnk_20, c);
-        }
-        b->mUnk_464 = (Unk02002e6cA *) p;
+        b->mUnk_464 = (Unk02002e6cA *) new (data_020f1884) ControlTurnChar(c, d, 1);
     }
 }
 
@@ -165,26 +108,8 @@ void func_02002a0c(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d) {
 }
 
 void func_020029a8(CharacterMgr *a, Unk02003260A *b, s32 c, s32 d, s32 e) {
-    Unk020027b8 *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = (Unk020027b8 *) func_02003878(data_020f1884);
-        if (p != 0) {
-            p->mUnk_00 = data_020e48a8;
-            p->mUnk_04 = 1;
-            p->mUnk_00 = data_020e4b00;
-            p->mUnk_08 = 0;
-            p->mUnk_0c = 0;
-            p->mUnk_14 = 0;
-            p->mUnk_18 = 0x3244;
-            p->mUnk_1c = 1;
-            p->mUnk_1d = 0;
-            p->mUnk_1e = 0;
-            p->mUnk_10 = c;
-            p->mUnk_00 = data_020e4a40;
-            *(s32 *) &p->mUnk_20[0] = d;
-            *(s32 *) &p->mUnk_20[4] = e;
-        }
-        b->mUnk_464 = (Unk02002e6cA *) p;
+        b->mUnk_464 = (Unk02002e6cA *) new (data_020f1884) ControlRunCurve(c, d, e);
     }
 }

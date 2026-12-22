@@ -42,7 +42,7 @@ alias func_020039e0 _Z13func_020039e0P12CharacterMgrP12Unk02003260A 0
 alias func_02003a20 _Z13func_02003a20P12CharacterMgrP12Unk02003260A 0
 alias func_02003a4c _Z13func_02003a4cP12CharacterMgrP12Unk02003260A 0
 alias func_02003a78 _Z13func_02003a78Pv 0
-alias func_02003a7c _Z13func_02003a7cP12CharacterMgr 0
+alias func_02003a7c _ZN12CharacterMgrD0Ev 0
 alias func_02003ad8 _ZN12CharacterMgrD1Ev 0
 alias func_02003b30 _ZN12CharacterMgrC1Ej 0
 alias func_02003c88 _Z13func_02003c88P12Unk02003260B 0
@@ -674,7 +674,7 @@ alias func_0204fe18 _Z13func_0204fe18P11Unk0204fe90P4Vec3S2_ 0
 alias func_02053dd0 _Z13func_02053dd0PhP12Unk02003260C 0
 alias func_020588cc _Z13func_020588ccP12Unk02058848B 0
 alias func_0205f738 _Z13func_0205f738P11Unk0205f738ii 0
-alias func_02065064 _Z13func_02065064P10CollCommonhi 0
+alias func_02065064 _ZN10CollCommonC2Ehi 0
 alias func_02065300 _Z13func_02065300P12Unk0206549cBi 0
 alias func_02065c30 _Z13func_02065c30P11Unk020f458cj 0
 alias func_02065ccc _Z13func_02065cccP11Unk020f458cj 0
@@ -2623,8 +2623,8 @@ alias func_0202aab8 _ZN9ObjSubMgrC1Ei 0
 alias func_0202ab60 _ZN10ObjMainMgrC1Ei 0
 alias func_0202ac88 _Z13func_0202ac88Pj 0
 alias func_0202ac94 _Z13func_0202ac94j 0
-alias func_0202ad04 _Z13func_0202ad04v 0
-alias func_0202ad08 _Z13func_0202ad08v 0
+alias func_0202ad04 _ZN2Bg7func_v2Ev 0
+alias func_0202ad08 _ZN2Bg7func_v3Ev 0
 alias func_0202ad0c _ZN5BgMgr13func_0202ad0cEv 0
 alias func_0202aedc _ZN5BgMgr13func_0202aedcEv 0
 alias func_0202af4c _ZN5BgMgr13func_0202af4cEv 0
@@ -2667,7 +2667,7 @@ alias func_0202b61c _Z13func_0202b61cP11Unk0202ba08jPvji 0
 alias func_0202b638 _Z13func_0202b638P11Unk0202ba08jPvj 0
 alias func_0202b678 _Z13func_0202b678P11Unk0202ba08 0
 alias func_0202bbcc _Z13func_0202bbccP11Unk0202ba08jPvj 0
-alias func_0202c190 _Z13func_0202c190P2Bg 0
+alias func_0202c190 _ZN2BgD0Ev 0
 alias func_0202c370 _Z13func_0202c370Pv 0
 alias func_0202c380 _Z13func_0202c380Pv 0
 alias func_0202c3a0 _Z13func_0202c3a0Pv 0
@@ -6187,7 +6187,6 @@ alias func_020d8fd8 _Z13func_020d8fd8v 0
 alias _Z13func_0200568cP12Unk02003260A _ZN9CharacterD2Ev 0
 alias _Z13func_020058f0P12Unk02003260Ai _ZN9CharacterC2EP12Unk02040018E 0
 alias _ZN8TPTargetC2Ev _ZN8TPTargetC1Ev 0
-alias _ZN10CollCommonC2Ehi _Z13func_02065064P10CollCommonhi 0
 alias _ZN18UnkStruct_020b026413func_020022f0Eii _ZN9Character13func_020022f0Ev 0
 alias func_020b0264 _ZN18UnkStruct_020b0264D0Ev 0
 alias func_020b02e4 _ZN18UnkStruct_020b0264D1Ev 0
@@ -6371,3 +6370,4 @@ alias func_ov013_02106ed4 _ZN15CommuAntennaObj8vfunc_08Ev 0
 alias _ZTVN3abi17__class_type_infoE data_020f1628 0
 alias _ZTVN3abi20__si_class_type_infoE data_020f1618 0
 alias _ZTVN3abi21__vmi_class_type_infoE data_020f1608 0
+alias data_020e64c4 _ZTV2Bg 8

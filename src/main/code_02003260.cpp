@@ -1,3 +1,4 @@
+#include "main/code_02005c60.h"
 #include "main/code_02005dd4.h"
 #include "main/code_02006e80.h"
 #include "main/code_02003260.h"
@@ -125,7 +126,6 @@ CharacterMgr::CharacterMgr(u32 b) {
     s32 k;
     Unk02040018E *e;
 
-    mUnk_00 = data_020e42d0;
     mUnk_04 = b;
     mUnk_1c = 0;
     mUnk_20 = 0;
@@ -151,11 +151,7 @@ CharacterMgr::CharacterMgr(u32 b) {
     s = mUnk_0c;
     for (j = 0; j < mUnk_04; j++) {
         r = s + j;
-        if (r != 0) {
-            *(const void **) r = data_020e48a8;
-            r->mUnk_04 = 1;
-            *(const void **) r = data_020e4554;
-        }
+        new (r) UnkStruct_02003c88;
         if (r != 0) {
             r->vfunc_04();
         }
@@ -166,7 +162,6 @@ CharacterMgr::CharacterMgr(u32 b) {
 }
 
 CharacterMgr::~CharacterMgr() {
-    mUnk_00 = data_020e42d0;
     data_020f1884 = 0;
     func_020b20b0(mUnk_08);
     func_020b20b0(mUnk_14);
@@ -174,19 +169,6 @@ CharacterMgr::~CharacterMgr() {
     func_020b20b0(mUnk_0c);
     __cxa_vec_cleanup((u8 *) mUnk_94, 5, 12, (void (*)(void *)) func_020b6480);
     __cxa_vec_cleanup((u8 *) mUnk_30, 5, 20, func_02003a78);
-}
-
-CharacterMgr *func_02003a7c(CharacterMgr *a) {
-    a->mUnk_00 = data_020e42d0;
-    data_020f1884 = 0;
-    func_020b20b0(a->mUnk_08);
-    func_020b20b0(a->mUnk_14);
-    func_020b20b0(a->mUnk_10);
-    func_020b20b0(a->mUnk_0c);
-    __cxa_vec_cleanup((u8 *) a->mUnk_94, 5, 12, (void (*)(void *)) func_020b6480);
-    __cxa_vec_cleanup((u8 *) a->mUnk_30, 5, 20, func_02003a78);
-    ::operator delete(a);
-    return a;
 }
 
 void func_02003a78(void *a) {}

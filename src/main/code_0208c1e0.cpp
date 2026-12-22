@@ -10,7 +10,7 @@
 #include "main/code_0202b688.h"
 #include "main/code_0202b6cc.h"
 #include "main/code_0202b708.h"
-#include "main/code_0202c23c.h"
+#include "main/code_0202c330.h"
 #include "main/code_0207107c.h"
 #include "main/code_0208e8bc.h"
 #include "main/code_020179d8.h"

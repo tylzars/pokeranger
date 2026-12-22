@@ -6,8 +6,10 @@ struct Unk020b5214B;
 
 struct Bg {
     Bg(u16 b);
-    ~Bg();
-    /* 0x00 */ u32 mUnk_00;
+    virtual ~Bg();
+    virtual void func_v2();
+    virtual void func_v3();
+
     /* 0x04 */ u32 mUnk_04;
     /* 0x08 */ Unk020b5214B **mUnk_08;
     /* 0x0c */ Unk020b5214B **mUnk_0c;

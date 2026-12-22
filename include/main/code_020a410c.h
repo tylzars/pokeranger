@@ -120,6 +120,10 @@ struct Unk020067acC {
 
 class ScriptControlRandomDir : public ControlTurn {
 public:
+    ScriptControlRandomDir() : ControlTurn(0x3244, 0x3244) {
+        mUnk_20 = 1;
+        mUnk_24 = 0;
+    }
     virtual ~ScriptControlRandomDir();
     virtual void func_v2(s32 a);
     virtual s32 func_v7(s32 a, s32 b);
@@ -131,6 +135,10 @@ public:
 
 class ScriptControlLookPlayer : public ControlTurnChar {
 public:
+    ScriptControlLookPlayer() : ControlTurnChar(0, 0x3244, 0) {
+        mUnk_29 = 0;
+        mUnk_2a = 0;
+    }
     virtual ~ScriptControlLookPlayer();
     virtual void func_v2(s32 a);
     virtual s32 func_v7(s32 a, s32 b);

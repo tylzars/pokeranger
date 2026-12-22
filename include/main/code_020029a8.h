@@ -6,7 +6,6 @@ struct Unk02003260A;
 struct CharacterMgr;
 
 extern u8 data_020e4a10[];
-extern u8 data_020e4a40[];
 extern u8 data_020e4aa0[];
 extern u8 data_020e4ad0[];
 

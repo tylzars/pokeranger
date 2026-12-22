@@ -1,4 +1,5 @@
 #include "main/code_0202ad04.h"
+#include "main/code_0202c330.h"
 #include "registers.h"
 
 #pragma thumb off
@@ -338,6 +339,6 @@ void BgMgr::func_0202ad0c() {
     }
 }
 
-void func_0202ad08() {}
+void Bg::func_v3() {}
 
-void func_0202ad04() {}
+void Bg::func_v2() {}
