@@ -51,7 +51,7 @@ extern "C" void func_01ffebe0(u32 a) {
 }
 
 extern "C" s32 func_01ffeb44(Unk020651f8 *a, Vec3 *b, Unk020651f8 *c, s32 d) {
-    b->x = a->mUnk_00 - c->mUnk_00;
+    b->x = a->mPosX - c->mPosX;
     if (b->x > 0) {
         if (b->x > d) {
             return 0;
@@ -59,7 +59,7 @@ extern "C" s32 func_01ffeb44(Unk020651f8 *a, Vec3 *b, Unk020651f8 *c, s32 d) {
     } else if (b->x < -d) {
         return 0;
     }
-    b->z = a->mUnk_08 - c->mUnk_08;
+    b->z = a->mPosZ - c->mPosZ;
     if (b->z > 0) {
         if (b->z > d) {
             return 0;
@@ -67,7 +67,7 @@ extern "C" s32 func_01ffeb44(Unk020651f8 *a, Vec3 *b, Unk020651f8 *c, s32 d) {
     } else if (b->z < -d) {
         return 0;
     }
-    b->y = a->mUnk_04 - c->mUnk_04;
+    b->y = a->mPosY - c->mPosY;
     return 1;
 }
 
@@ -75,20 +75,20 @@ extern "C" s32 func_01ffea60(void *p, void *q) {
     Unk020651f8 *a = (Unk020651f8 *) p;
     Unk020651f8 *b = (Unk020651f8 *) q;
     Vec3 v;
-    s32 s = a->mUnk_24 + b->mUnk_24;
+    s32 s = a->mScaledExtent + b->mScaledExtent;
     if (func_01ffeb44(a, &v, b, s) == 0) {
         return 0;
     }
     s32 t = func_020b1708(&v);
     if (t < MUL_FIXED12_ROUNDED(s, s)) {
-        if (a->mUnk_28 > b->mUnk_24) {
-            s32 d = a->mUnk_28 - b->mUnk_24;
+        if (a->mScaledHoleExtent > b->mScaledExtent) {
+            s32 d = a->mScaledHoleExtent - b->mScaledExtent;
             if (t < MUL_FIXED12_ROUNDED(d, d)) {
                 return 0;
             }
         }
-        if (b->mUnk_28 > a->mUnk_24) {
-            s32 d = b->mUnk_28 - a->mUnk_24;
+        if (b->mScaledHoleExtent > a->mScaledExtent) {
+            s32 d = b->mScaledHoleExtent - a->mScaledExtent;
             if (t < MUL_FIXED12_ROUNDED(d, d)) {
                 return 0;
             }

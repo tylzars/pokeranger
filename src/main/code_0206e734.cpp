@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_0206e734(Unk020698d4_Q *a, Unk020698d4_P *b) {
+void func_0206e734(EffectEmitterView *a, EffectReqCsvRowView *b) {
     if (a->mUnk_41_7 == 0) {
         a->mUnk_48 = func_0206f9dc((void *) data_020f4720, b->mUnk_3c);
     } else {

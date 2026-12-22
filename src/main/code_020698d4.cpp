@@ -6,8 +6,8 @@
 
 #pragma thumb off
 
-s16 func_02069bec(s32 a) {
-    switch (a) {
+s16 GetBeamWidthByKind(s32 kind) {
+    switch (kind) {
         case 4:
             return 0x800;
         case 5:
@@ -23,108 +23,110 @@ s16 func_02069bec(s32 a) {
     }
 }
 
-BOOL func_020699d0(s32 a, s32 b, Unk02003260A *c, Vec3 *d, Vec3 *e, s32 f, u16 g, Unk020698d4_Q *h, Unk020698d4_P *i) {
-    Unk020f46b4B *t = func_020697ec(data_020f46b4, b);
-    s32 m;
-    s16 k;
-    Unk02067cf4 r;
-    s32 n;
+BOOL CreateJaggedBeamEffect(s32 manager, s32 effectId, Unk02003260A *owner, Vec3 *position, Vec3 *direction,
+                            s32 lifetime, u16 hitTargets, EffectEmitterView *emitter, EffectReqCsvRowView *request) {
+    EffectCsvRow *row = GetEffectCsvRow(gEffectCsvTables, effectId);
+    s32 textureKind;
+    s16 widthScale;
+    Unk02067cf4 ref;
+    s32 extent;
 
-    func_020b11e8(t->mUnk_c_11 << 12, 100);
-    switch (b) {
+    func_020b11e8(row->mHitExtentPercent << 12, 100);
+    switch (effectId) {
         case 1:
-            k = 0x1000;
-            m = 2;
+            widthScale = 0x1000;
+            textureKind = 2;
             break;
         case 2:
-            k = 0x800;
-            m = 3;
+            widthScale = 0x800;
+            textureKind = 3;
             break;
         case 3:
-            k = 0x1000;
-            m = 3;
+            widthScale = 0x1000;
+            textureKind = 3;
             break;
         case 4:
-            k = 0x1000;
-            m = 0;
+            widthScale = 0x1000;
+            textureKind = 0;
             break;
         case 5:
-            k = 0x2000;
-            m = 2;
+            widthScale = 0x2000;
+            textureKind = 2;
             break;
         case 6:
-            k = 0x1000;
-            m = 4;
+            widthScale = 0x1000;
+            textureKind = 4;
             break;
         case 7:
-            k = 0x1000;
-            m = 1;
+            widthScale = 0x1000;
+            textureKind = 1;
             break;
         case 8:
-            k = 0x2000;
-            m = 1;
+            widthScale = 0x2000;
+            textureKind = 1;
             break;
         case 12:
-            k = 0x1000;
-            m = 5;
+            widthScale = 0x1000;
+            textureKind = 5;
             break;
         case 14:
-            k = 0x1000;
-            m = 7;
+            widthScale = 0x1000;
+            textureKind = 7;
             break;
         default:
-            k = func_02069bec(t->mUnk_13_4);
-            m = 4;
+            widthScale = GetBeamWidthByKind(row->mBeamWidthKind);
+            textureKind = 4;
             break;
     }
-    n = func_020b11c4();
-    Vec3 v = *d;
-    func_02067214(&r, data_020f46b0, &v, e, m, k, c, i->mUnk_04, g, t->mUnk_8_0, n, f, h->mUnk_3a);
-    s32 o = r.mUnk_04;
-    if (o != 0) {
-        h->mUnk_04 = v.x;
-        h->mUnk_08 = v.y;
-        h->mUnk_0c = v.z;
-        h->mUnk_10 = o;
-        h->mUnk_58 = a;
-        func_02007830(&h->mUnk_50, c);
-        h->mUnk_3a = i->mUnk_2c;
-        h->mUnk_44 = i->mUnk_3e;
-        h->mUnk_48 = 0;
-        if (i->mUnk_3c != 0xffff) {
-            func_0206e734(h, i);
+    extent = func_020b11c4();
+    Vec3 v = *position;
+    func_02067214(&ref, data_020f46b0, &v, direction, textureKind, widthScale, owner, request->mHitTypeBits, hitTargets,
+                  row->mDepthLayer, extent, lifetime, emitter->mStrength);
+    s32 refId = ref.mUnk_04;
+    if (refId != 0) {
+        emitter->mPosX = v.x;
+        emitter->mPosY = v.y;
+        emitter->mPosZ = v.z;
+        emitter->mPolygonEffectId = refId;
+        emitter->mManager = manager;
+        func_02007830(&emitter->mOwner, owner);
+        emitter->mStrength = request->mStrength;
+        emitter->mUnk_44 = request->mUnk_3e;
+        emitter->mUnk_48 = 0;
+        if (request->mUnk_3c != 0xffff) {
+            func_0206e734(emitter, request);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02069928(Unk020698d4 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    Unk020698d4_N *n = p->mUnk_0c;
+void StopOwnerEffectsByIds(Unk020698d4 *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, s32 owner) {
+    Unk020698d4_N *node = manager->mUnk_0c;
 
-    while (n != 0) {
-        if (n->mUnk_339_0 == 1) {
-            s32 v = func_02007818(&n->mUnk_34c) ? n->mUnk_34c : 0;
-            if (v == f) {
-                s32 h = n->mUnk_2b6;
-                if (h == a || h == b || h == c || h == d || h == e) {
-                    StopActiveEffect(n);
+    while (node != NULL) {
+        if (node->mUnk_339_0 == 1) {
+            s32 nodeOwner = func_02007818(&node->mUnk_34c) ? node->mUnk_34c : 0;
+            if (nodeOwner == owner) {
+                s32 nodeId = node->mUnk_2b6;
+                if (nodeId == id0 || nodeId == id1 || nodeId == id2 || nodeId == id3 || nodeId == id4) {
+                    StopActiveEffect(node);
                 }
             }
         }
-        n = n->mUnk_360;
+        node = node->mUnk_360;
     }
 }
 
-BOOL func_020698d4(Unk020698d4 *p, u32 q) {
-    Unk020698d4_N *n = p->mUnk_0c;
+BOOL StopLowPriorityEffect(Unk020698d4 *manager, u32 priority) {
+    Unk020698d4_N *node = manager->mUnk_0c;
 
-    while (n != 0) {
-        if (n->mUnk_339_0 == 1 && n->mUnk_33d >= q) {
-            StopActiveEffect(n);
-            return 1;
+    while (node != NULL) {
+        if (node->mUnk_339_0 == 1 && node->mUnk_33d >= priority) {
+            StopActiveEffect(node);
+            return TRUE;
         }
-        n = n->mUnk_360;
+        node = node->mUnk_360;
     }
-    return 0;
+    return FALSE;
 }

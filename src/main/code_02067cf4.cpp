@@ -3,11 +3,11 @@
 
 #pragma thumb off
 
-void func_02067cf4(Unk02067cf4 *p, PolygonEffect *q) {
-    p->mUnk_00 = q;
-    if (q != 0) {
-        p->mUnk_04 = q->mUnk_30;
+void func_02067cf4(Unk02067cf4 *ref, PolygonEffect *effect) {
+    ref->mUnk_00 = effect;
+    if (effect != NULL) {
+        ref->mUnk_04 = effect->mUnk_30;
     } else {
-        p->mUnk_04 = 0;
+        ref->mUnk_04 = 0;
     }
 }

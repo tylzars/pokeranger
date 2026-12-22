@@ -6,11 +6,11 @@
 #pragma thumb on
 
 Unk0206f078::Unk0206f078(s32 a) {
-    Unk02064824 *p;
-    mUnk_00 = (Unk02064824B *) func_020b20e8(a & ~3);
-    p = (Unk02064824 *) ::operator new(12);
+    EffectFileCache *p;
+    mUnk_00 = (EffectFileEntry *) func_020b20e8(a & ~3);
+    p = (EffectFileCache *) ::operator new(12);
     if (p != 0) {
-        p = func_020649a8(p, mUnk_00, a);
+        p = InitEffectFileCache(p, mUnk_00, a);
     }
     mUnk_04 = p;
 }

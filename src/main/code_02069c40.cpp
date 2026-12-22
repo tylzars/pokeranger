@@ -2,12 +2,13 @@
 
 #pragma thumb off
 
-int func_02069c40(void *a, u32 b, Unk02003260A *c, u8 d, Unk02069c40 *e) {
-    Unk0206f9a0 *p = func_0206f4cc(data_020f471c, b - 0x18d, d, e->mUnk_3a, c);
-    if (p != 0) {
-        e->mUnk_3e |= 0x80;
-        e->mUnk_04 = p;
-        return 1;
+int StartEffectSequenceById(void *manager, u32 effectId, Unk02003260A *owner, u8 hitTargets,
+                            SequenceEmitterView *emitter) {
+    Unk0206f9a0 *sequence = func_0206f4cc(data_020f471c, effectId - 0x18d, hitTargets, emitter->mStrength, owner);
+    if (sequence != NULL) {
+        emitter->mUnk_3e |= 0x80;
+        emitter->mSequence = sequence;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

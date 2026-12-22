@@ -173,8 +173,8 @@ s32 func_020207ac(CaptureLine *a) {
                     }
                     f = 1;
                 }
-                if (func_020655e0((Unk020655e0 *) e) == 0) {
-                    func_020652f4(l, e);
+                if (IsHitEffectKept((Unk020655e0 *) e) == 0) {
+                    RequestHitAreaRemoval(l, e);
                 }
             }
         }

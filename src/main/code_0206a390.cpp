@@ -13,7 +13,7 @@
 Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *owner, Vec3 *pos, Vec3 *direction,
                             Vec3 *offset, u16 duration, u16 targetMask, u16 strength, int endKind) {
     Unk0206a390 *manager = (Unk0206a390 *) managerPtr;
-    Unk020f46b4A *request;
+    EffectReqCsvRow *request;
     Unk0206a318B *emitter;
     u8 isSequence;
     Vec3 zeroVec;
@@ -30,17 +30,17 @@ Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *
         request = NULL;
         isSequence = TRUE;
     } else {
-        request = func_020697e4(data_020f46b4, effectId);
+        request = GetEffectReqCsvRow(gEffectCsvTables, effectId);
         manager->mSpawnRequestCount++;
         if (manager->mFreeCount < manager->mSpawnRequestCount + 2) {
             manager->mSpawnRequestCount--;
-            if (request->mUnk_03 != 0) {
+            if (request->mPriority != 0) {
                 return NULL;
             }
         }
         if (manager->mFreeCount < manager->mSpawnRequestCount + 1) {
             manager->mSpawnRequestCount--;
-            if (func_020698d4((Unk020698d4 *) managerPtr, request->mUnk_03) == 0) {
+            if (StopLowPriorityEffect((Unk020698d4 *) managerPtr, request->mPriority) == 0) {
                 return NULL;
             }
         }
@@ -51,7 +51,8 @@ Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *
         InitEffectEmitter((s32) managerPtr, effectId, (Unk02003260A *) owner, targetMask, strength,
                           (EffectEmitter *) emitter, (Unk0206a7d4B *) request);
         if (isSequence != 0) {
-            if (func_02069c40(managerPtr, effectId, (Unk02003260A *) owner, targetMask, (Unk02069c40 *) emitter) != 0) {
+            if (StartEffectSequenceById(managerPtr, effectId, (Unk02003260A *) owner, targetMask,
+                                        (SequenceEmitterView *) emitter) != 0) {
                 return emitter;
             }
             emitter->mUnk_00 = 0;
@@ -80,28 +81,29 @@ Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *
             offset = &zeroVec;
         }
         if (direction == NULL) {
-            u8 pattern = request->mUnk_2f;
+            u8 pattern = request->mEmitPattern;
             if (pattern != EFFECT_EMIT_ALL_AROUND && pattern != EFFECT_EMIT_UPWARD && pattern != EFFECT_EMIT_JITTERED &&
                 pattern != EFFECT_EMIT_FALLING) {
                 direction = &zeroVec;
             } else {
-                scaled.x = MUL_FIXED12_ROUNDED(0x1000, request->mUnk_30);
+                scaled.x = MUL_FIXED12_ROUNDED(0x1000, request->mSpeed);
                 scaled.y = 0;
                 scaled.z = 0;
                 direction = &scaled;
             }
         } else {
-            scaled.x = MUL_FIXED12_ROUNDED(direction->x, request->mUnk_30);
-            scaled.y = MUL_FIXED12_ROUNDED(direction->y, request->mUnk_30);
-            scaled.z = MUL_FIXED12_ROUNDED(direction->z, request->mUnk_30);
+            scaled.x = MUL_FIXED12_ROUNDED(direction->x, request->mSpeed);
+            scaled.y = MUL_FIXED12_ROUNDED(direction->y, request->mSpeed);
+            scaled.z = MUL_FIXED12_ROUNDED(direction->z, request->mSpeed);
             direction = &scaled;
         }
         if (func_0206e848((u32) (u16) effectId) != 0) {
-            if (func_020699d0((s32) managerPtr, effectId, (Unk02003260A *) owner, pos, direction, emitFrames,
-                              targetMask, (Unk020698d4_Q *) emitter, (Unk020698d4_P *) request) != 0) {
-                if (request->mUnk_38_11 != 0) {
-                    func_0206f048(&childHandle, func_0206a390(managerPtr, request->mUnk_38_11, owner, pos, rawDirection,
-                                                              NULL, 0xffff, 0, 0, 6));
+            if (CreateJaggedBeamEffect((s32) managerPtr, effectId, (Unk02003260A *) owner, pos, direction, emitFrames,
+                                       targetMask, (EffectEmitterView *) emitter,
+                                       (EffectReqCsvRowView *) request) != 0) {
+                if (request->mChildEffectId != 0) {
+                    func_0206f048(&childHandle, func_0206a390(managerPtr, request->mChildEffectId, owner, pos,
+                                                              rawDirection, NULL, 0xffff, 0, 0, 6));
                 }
                 return emitter;
             }
@@ -114,17 +116,17 @@ Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *
         emitter->mUnk_2c = request->mUnk_2d;
         emitter->mUnk_3c = request->mUnk_2e;
         emitter->mUnk_3b = 0;
-        if (request->mUnk_38_11 != 0) {
-            func_0206f048(&childHandle2, func_0206a390(managerPtr, request->mUnk_38_11, owner, pos, rawDirection, NULL,
-                                                       0xffff, 0, 0, 6));
+        if (request->mChildEffectId != 0) {
+            func_0206f048(&childHandle2, func_0206a390(managerPtr, request->mChildEffectId, owner, pos, rawDirection,
+                                                       NULL, 0xffff, 0, 0, 6));
         }
         emitter->mUnk_48 = 0;
         if (request->mUnk_3c != 0xffff) {
             if (func_0206e688(pos) != 0) {
-                func_0206e734((Unk020698d4_Q *) emitter, (Unk020698d4_P *) request);
+                func_0206e734((EffectEmitterView *) emitter, (EffectReqCsvRowView *) request);
             }
         }
-        emitter->mUnk_3f = request->mUnk_03;
+        emitter->mUnk_3f = request->mPriority;
         return emitter;
     }
     return NULL;

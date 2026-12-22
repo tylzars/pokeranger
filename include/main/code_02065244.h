@@ -4,6 +4,6 @@
 #include "main/code_02047210.h"
 #include "main/code_0206549c.h"
 
-void func_02065244(Unk020519ccD *a);
-void func_020652c0(Unk0206549cB *a, s32 b, s32 c);
-void func_020652f4(Unk0206549cB *a, Unk0206549c *b);
+void func_02065244(Unk020519ccD *pool);
+void SetHitAreaEnabled(Unk0206549cB *list, s32 areaId, s32 enabled);
+void RequestHitAreaRemoval(Unk0206549cB *list, Unk0206549c *area);

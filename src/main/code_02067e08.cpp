@@ -12,37 +12,37 @@ void PolygonEffect::vfunc_0c() {
         case 0:
             break;
         case 1:
-            func_02068e78();
+            DrawWhiteQuadEffect();
             break;
         case 2:
-            func_02068b94(this);
+            DrawCurveBeamEffect(this);
             break;
         case 3:
         case 4:
             break;
         case 5:
-            func_02067f04((Unk02068fa4 *) this);
+            DrawJaggedBeamEffect((Unk02068fa4 *) this);
             break;
     }
 }
 
-void func_02067e28(PolygonEffect *a) {
-    s32 b;
-    if (a->mUnk_35 == 2 || a->mUnk_35 == 5) {
-        if (a->mUnk_36 != 1) {
-            b = func_0206ca98(a->mUnk_36);
+void func_02067e28(PolygonEffect *effect) {
+    s32 depth;
+    if (effect->mUnk_35 == 2 || effect->mUnk_35 == 5) {
+        if (effect->mUnk_36 != 1) {
+            depth = func_0206ca98(effect->mUnk_36);
         } else {
-            b = a->vfunc_08()->z;
+            depth = effect->vfunc_08()->z;
         }
     } else {
-        b = 0;
+        depth = 0;
     }
-    func_020071f8((Unk020071f8 *) a, 0, 0, 3, 0, 30, 0);
-    func_02007484(a, b, 3);
+    func_020071f8((Unk020071f8 *) effect, 0, 0, 3, 0, 30, 0);
+    func_02007484(effect, depth, 3);
 }
 
-void func_02067e08(PolygonEffect *a) {
-    if (a->mUnk_35 == 3) {
-        func_020687d0(a);
+void func_02067e08(PolygonEffect *effect) {
+    if (effect->mUnk_35 == 3) {
+        DrawParticleEffect(effect);
     }
 }

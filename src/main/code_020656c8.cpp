@@ -2,24 +2,24 @@
 
 #pragma thumb off
 
-void func_02065700(Unk0206549c *p, Unk0206549cB *q) {
-    if (q->mUnk_00 != 0) {
-        q->mUnk_00->mUnk_38 = p;
-        p->mUnk_3c = q->mUnk_00;
+void LinkHitArea(Unk0206549c *area, Unk0206549cB *list) {
+    if (list->mUnk_00 != NULL) {
+        list->mUnk_00->mUnk_38 = area;
+        area->mUnk_3c = list->mUnk_00;
     } else {
-        p->mUnk_3c = 0;
+        area->mUnk_3c = NULL;
     }
-    p->mUnk_38 = 0;
-    q->mUnk_00 = p;
+    area->mUnk_38 = NULL;
+    list->mUnk_00 = area;
 }
 
-void func_020656c8(Unk0206549c *p, Unk0206549cB *q) {
-    if (p->mUnk_3c != 0) {
-        p->mUnk_3c->mUnk_38 = p->mUnk_38;
+void UnlinkHitArea(Unk0206549c *area, Unk0206549cB *list) {
+    if (area->mUnk_3c != NULL) {
+        area->mUnk_3c->mUnk_38 = area->mUnk_38;
     }
-    if (p->mUnk_38 != 0) {
-        p->mUnk_38->mUnk_3c = p->mUnk_3c;
-    } else if (q->mUnk_00 == p) {
-        q->mUnk_00 = p->mUnk_3c;
+    if (area->mUnk_38 != NULL) {
+        area->mUnk_38->mUnk_3c = area->mUnk_3c;
+    } else if (list->mUnk_00 == area) {
+        list->mUnk_00 = area->mUnk_3c;
     }
 }

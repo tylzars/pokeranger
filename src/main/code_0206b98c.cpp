@@ -80,6 +80,6 @@ Unk020655e0B *func_0206b9d8(Unk020698d4 *manager, s32 effectId, s32 owner) {
 }
 
 s32 func_0206b98c(Unk020698d4 *manager, s32 effectId) {
-    Unk020f46b4B *row = func_020697ec(data_020f46b4, effectId);
-    return FX_DivS32((row->mUnk_c_11 * row->mUnk_8_7) << 12, 10000);
+    EffectCsvRow *row = GetEffectCsvRow(gEffectCsvTables, effectId);
+    return FX_DivS32((row->mHitExtentPercent * row->mUnk_8_7) << 12, 10000);
 }

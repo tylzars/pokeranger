@@ -187,7 +187,7 @@ s32 func_020a195c(UnkStruct_020a2fb4 *p) {
 s32 func_020a1910(UnkStruct_020a2fb4 *p) {
     Unk02040018E *k = ((UnkStruct_020a2fb4B *) func_02017b74(&data_020f18ac->mUnk_60dc[p->mUnk_160], 0))->mUnk_2f8;
     if (k != 0) {
-        func_02065778((Unk02065784 *) ((u8 *) k + 0x1948));
+        StartShakePattern2((Unk02065784 *) ((u8 *) k + 0x1948));
     }
     return 3;
 }

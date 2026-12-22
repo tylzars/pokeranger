@@ -2,12 +2,12 @@
 
 #pragma thumb off
 
-PolygonEffect *func_020679ec(PolygonEffect *p) {
+PolygonEffect *func_020679ec(PolygonEffect *effects) {
     s32 i;
     for (i = 0; i < 12; i++) {
-        if (p[i].mUnk_34 == 0) {
-            return &p[i];
+        if (effects[i].mUnk_34 == 0) {
+            return &effects[i];
         }
     }
-    return 0;
+    return NULL;
 }

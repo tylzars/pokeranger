@@ -8,140 +8,141 @@
 #include "main/code_02065b34.h"
 #include "main/code_0206634c.h"
 
+// Per background layer scrolling that changes from line to line in the H-blank interrupt.
 #pragma thumb off
 
-Unk020f458c *func_020662ec(Unk020f458c *a) {
-    u32 i;
-    s32 y;
-    s32 z;
-    s32 w;
-    data_020f458c = a;
-    i = 0;
-    y = i;
-    z = i;
-    w = i;
-    for (; i < 8; i++) {
-        func_02066744(i, y);
-        func_02066714(i, z);
-        a->mUnk_00[i] = w;
+Unk020f458c *func_020662ec(Unk020f458c *mgr) {
+    u32 layer;
+    s32 state;
+    s32 type;
+    s32 priority;
+    data_020f458c = mgr;
+    layer = 0;
+    state = layer;
+    type = layer;
+    priority = layer;
+    for (; layer < 8; layer++) {
+        func_02066744(layer, state);
+        func_02066714(layer, type);
+        mgr->mUnk_00[layer] = priority;
     }
-    func_02065f48(a, 1);
-    return a;
+    func_02065f48(mgr, 1);
+    return mgr;
 }
 
-void func_0206615c(Unk020f458c *a, s32 b) {
-    u32 *c = (u32 *) &data_020f4590[b].mUnk_0c;
-    switch (func_0206675c(b)) {
-        case 1:
-            if (c[4] > 16) {
-                c[1] += (c[4] >> 4) + 1;
+void UpdateLineScrollWave(Unk020f458c *mgr, s32 layer) {
+    u32 *params = (u32 *) &data_020f4590[layer].mUnk_0c;
+    switch (func_0206675c(layer)) {
+        case LINE_SCROLL_STATE_STARTING:
+            if (params[4] > 16) {
+                params[1] += (params[4] >> 4) + 1;
             } else {
-                c[1] = c[1] + 1;
+                params[1] = params[1] + 1;
             }
-            if (c[1] > c[4]) {
-                func_02066744(b, 2);
-                c[1] = c[4];
+            if (params[1] > params[4]) {
+                func_02066744(layer, LINE_SCROLL_STATE_RUNNING);
+                params[1] = params[4];
             }
-            if (c[5] != 0) {
-                u32 t = c[0];
-                c[0] = t + 1;
-                if (t > c[5]) {
-                    func_02066744(b, 3);
-                    c[1] = 0;
+            if (params[5] != 0) {
+                u32 oldOffset = params[0];
+                params[0] = oldOffset + 1;
+                if (oldOffset > params[5]) {
+                    func_02066744(layer, LINE_SCROLL_STATE_DONE);
+                    params[1] = 0;
                 }
             }
             break;
-        case 2:
-            if (c[5] != 0) {
-                if (c[0] > c[5]) {
-                    func_02066744(b, 3);
-                    c[1] = 0;
-                } else if (c[0] > c[5] - 16) {
-                    func_02066744(b, 4);
+        case LINE_SCROLL_STATE_RUNNING:
+            if (params[5] != 0) {
+                if (params[0] > params[5]) {
+                    func_02066744(layer, LINE_SCROLL_STATE_DONE);
+                    params[1] = 0;
+                } else if (params[0] > params[5] - 16) {
+                    func_02066744(layer, LINE_SCROLL_STATE_ENDING);
                 }
-                c[0] = c[0] + 1;
+                params[0] = params[0] + 1;
             }
             break;
-        case 4:
-            if (c[4] > 16) {
-                c[1] -= (c[4] >> 4) + 1;
+        case LINE_SCROLL_STATE_ENDING:
+            if (params[4] > 16) {
+                params[1] -= (params[4] >> 4) + 1;
             } else {
-                c[1] = c[1] - 1;
+                params[1] = params[1] - 1;
             }
-            if ((s32) c[1] <= 0) {
-                func_02066744(b, 3);
-                c[1] = 0;
+            if ((s32) params[1] <= 0) {
+                func_02066744(layer, LINE_SCROLL_STATE_DONE);
+                params[1] = 0;
             }
             break;
-        case 3:
-            func_02066744(b, 0);
+        case LINE_SCROLL_STATE_DONE:
+            func_02066744(layer, LINE_SCROLL_STATE_IDLE);
             break;
     }
 }
 
-void func_02066038(Unk020f458c *a, s32 b) {
-    s32 *c = &data_020f4590[b].mUnk_0c;
-    switch (func_0206675c(b)) {
-        case 1:
-            if (c[3] == 0) {
-                func_02066744(b, 2);
-                c[3] = c[4];
+void UpdateLineScrollSplit(Unk020f458c *mgr, s32 layer) {
+    s32 *params = &data_020f4590[layer].mUnk_0c;
+    switch (func_0206675c(layer)) {
+        case LINE_SCROLL_STATE_STARTING:
+            if (params[3] == 0) {
+                func_02066744(layer, LINE_SCROLL_STATE_RUNNING);
+                params[3] = params[4];
                 return;
             }
-            c[0] = c[0] + c[2];
-            a->mUnk_20 = c[0] + 1;
-            c[3] = c[3] - 1;
-            c[1] = 1;
+            params[0] = params[0] + params[2];
+            mgr->mUnk_20 = params[0] + 1;
+            params[3] = params[3] - 1;
+            params[1] = 1;
             return;
-        case 2:
-            c[1] = 1;
-            a->mUnk_20 = c[0];
+        case LINE_SCROLL_STATE_RUNNING:
+            params[1] = 1;
+            mgr->mUnk_20 = params[0];
             return;
-        case 4:
-            if (c[3] == 0) {
-                func_02066744(b, 3);
-                c[3] = c[4];
+        case LINE_SCROLL_STATE_ENDING:
+            if (params[3] == 0) {
+                func_02066744(layer, LINE_SCROLL_STATE_DONE);
+                params[3] = params[4];
                 return;
             }
-            c[0] = c[0] - c[2];
-            a->mUnk_20 = c[0] - 1;
-            c[3] = c[3] - 1;
-            c[1] = 1;
+            params[0] = params[0] - params[2];
+            mgr->mUnk_20 = params[0] - 1;
+            params[3] = params[3] - 1;
+            params[1] = 1;
             return;
-        case 3:
-            a->mUnk_20 = c[0];
-            func_02066744(b, 0);
+        case LINE_SCROLL_STATE_DONE:
+            mgr->mUnk_20 = params[0];
+            func_02066744(layer, LINE_SCROLL_STATE_IDLE);
             return;
     }
 }
 
-void func_02065f9c(Unk020f458c *a) {
-    s32 r = 0;
-    u32 i = 0;
-    s32 k = 1;
-    for (; i < 8; i++) {
-        switch (func_0206672c(i)) {
+void func_02065f9c(Unk020f458c *mgr) {
+    s32 anyRunning = 0;
+    u32 layer = 0;
+    s32 running = 1;
+    for (; layer < 8; layer++) {
+        switch (func_0206672c(layer)) {
             case 1:
-                func_0206615c(a, i);
-                if (func_0206675c(i) != 0) {
-                    r = k;
+                UpdateLineScrollWave(mgr, layer);
+                if (func_0206675c(layer) != LINE_SCROLL_STATE_IDLE) {
+                    anyRunning = running;
                 }
                 break;
             case 2:
-                func_02066038(a, i);
-                if (func_0206675c(i) != 0) {
-                    r = k;
+                UpdateLineScrollSplit(mgr, layer);
+                if (func_0206675c(layer) != LINE_SCROLL_STATE_IDLE) {
+                    anyRunning = running;
                 }
                 break;
         }
     }
-    if (a->mUnk_24 != r) {
-        func_02065f48(a, r);
+    if (mgr->mUnk_24 != anyRunning) {
+        func_02065f48(mgr, anyRunning);
     }
 }
 
-void func_02065f48(Unk020f458c *a, s32 b) {
-    if (b != 0) {
+void func_02065f48(Unk020f458c *mgr, s32 enabled) {
+    if (enabled != 0) {
         OS_EnableIrqMask(2);
         OS_SetIrqFunction(2, func_01ffebe0);
         GX_HBlankIntr(1);
@@ -149,62 +150,63 @@ void func_02065f48(Unk020f458c *a, s32 b) {
         GX_HBlankIntr(0);
         OS_DisableIrqMask(2);
     }
-    a->mUnk_24 = b;
+    mgr->mUnk_24 = enabled;
 }
 
-s32 func_02065ef8(Unk020f458c *a, s32 b) {
-    if (b == 2) {
-        s32 r = func_02066774();
-        if (r != 0 && r != 1 && r != 3) {
-            return 1;
+s32 IsLineScrollLayerAffine(Unk020f458c *mgr, s32 layer) {
+    if (layer == 2) {
+        s32 bgMode = func_02066774();
+        if (bgMode != 0 && bgMode != 1 && bgMode != 3) {
+            return TRUE;
         }
     }
-    if (b == 3) {
+    if (layer == 3) {
         if (func_02066774() != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02065e30(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
-    u32 i = 0;
-    for (; i < 8; i++, b >>= 1) {
-        if ((b & 1) != 0) {
-            if (func_02065b34(a, i, *(s32 *) &g) != 0) {
-                s32 t = func_02065ef8(a, i);
-                a->mUnk_00[i] = *(s32 *) &g;
-                func_02066744(i, 1);
-                func_02066714(i, 1);
-                func_020666e4(i, t);
-                data_020f4590[i].mUnk_0c = 0;
-                data_020f4590[i].mUnk_10 = 0;
-                data_020f4590[i].mUnk_14 = (s32) e;
-                data_020f4590[i].mUnk_18 = d;
-                data_020f4590[i].mUnk_1c = c;
-                data_020f4590[i].mUnk_20 = f;
+void func_02065e30(Unk020f458c *mgr, u32 layerMask, s32 amplitude, s32 frequencyShift, s32 speed, s32 offsetLimit,
+                   s32 priority) {
+    u32 layer = 0;
+    for (; layer < 8; layer++, layerMask >>= 1) {
+        if ((layerMask & 1) != 0) {
+            if (CanStartLineScroll(mgr, layer, *(s32 *) &priority) != 0) {
+                s32 affine = IsLineScrollLayerAffine(mgr, layer);
+                mgr->mUnk_00[layer] = *(s32 *) &priority;
+                func_02066744(layer, LINE_SCROLL_STATE_STARTING);
+                func_02066714(layer, 1);
+                func_020666e4(layer, affine);
+                data_020f4590[layer].mUnk_0c = 0;
+                data_020f4590[layer].mUnk_10 = 0;
+                data_020f4590[layer].mUnk_14 = (s32) speed;
+                data_020f4590[layer].mUnk_18 = frequencyShift;
+                data_020f4590[layer].mUnk_1c = amplitude;
+                data_020f4590[layer].mUnk_20 = offsetLimit;
             }
         }
     }
 }
 
-void func_02065d68(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e) {
-    u32 i = 0;
-    for (; i < 8; i++, b >>= 1) {
-        if ((b & 1) != 0) {
-            if (func_02065b34(a, i, e) != 0) {
-                s32 t;
-                func_02066540(i);
-                t = func_02065ef8(a, i);
-                a->mUnk_00[i] = *(s32 *) &e;
-                func_02066744(i, 0);
-                func_02066714(i, 2);
-                func_020666e4(i, t);
-                data_020f4590[i].mUnk_0c = 0;
-                data_020f4590[i].mUnk_10 = 0;
-                data_020f4590[i].mUnk_14 = c;
-                data_020f4590[i].mUnk_18 = d;
-                data_020f4590[i].mUnk_1c = d;
+void func_02065d68(Unk020f458c *mgr, u32 layerMask, s32 speed, s32 frameCount, s32 priority) {
+    u32 layer = 0;
+    for (; layer < 8; layer++, layerMask >>= 1) {
+        if ((layerMask & 1) != 0) {
+            if (CanStartLineScroll(mgr, layer, priority) != 0) {
+                s32 affine;
+                func_02066540(layer);
+                affine = IsLineScrollLayerAffine(mgr, layer);
+                mgr->mUnk_00[layer] = *(s32 *) &priority;
+                func_02066744(layer, LINE_SCROLL_STATE_IDLE);
+                func_02066714(layer, 2);
+                func_020666e4(layer, affine);
+                data_020f4590[layer].mUnk_0c = 0;
+                data_020f4590[layer].mUnk_10 = 0;
+                data_020f4590[layer].mUnk_14 = speed;
+                data_020f4590[layer].mUnk_18 = frameCount;
+                data_020f4590[layer].mUnk_1c = frameCount;
             }
         }
     }

@@ -2,8 +2,8 @@
 
 #pragma thumb off
 
-void func_02065688(Unk020655e0 *p) {
-    if (p->mUnk_34 != 0) {
-        p->mUnk_34->mUnk_339_3 = 2;
+void RequestHitEffectFinish(Unk020655e0 *area) {
+    if (area->mUnk_34 != NULL) {
+        area->mUnk_34->mUnk_339_3 = 2;
     }
 }

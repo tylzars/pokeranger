@@ -61,7 +61,7 @@ typedef struct Unk0206a944 {
     /* 1e */ u16 mFreeCount;
     /* 20 */ Unk020b2bfc *mRandom;
     /* 24 */ u8 pad_24[4];
-    /* 28 */ Unk02064824 *mFileCache;
+    /* 28 */ EffectFileCache *mFileCache;
 } Unk0206a944;
 
 Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter);

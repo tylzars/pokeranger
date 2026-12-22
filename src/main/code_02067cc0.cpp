@@ -5,9 +5,9 @@
 
 #pragma thumb off
 
-void func_02067cc0(Unk02067cf4 *a) {
-    PolygonEffect *b = func_02066ea4((PolygonEffect *) data_020f46b0, a->mUnk_04);
-    if (b != 0) {
-        func_02067d10((Unk02068fa4 *) b);
+void func_02067cc0(Unk02067cf4 *ref) {
+    PolygonEffect *effect = func_02066ea4((PolygonEffect *) data_020f46b0, ref->mUnk_04);
+    if (effect != NULL) {
+        func_02067d10((Unk02068fa4 *) effect);
     }
 }

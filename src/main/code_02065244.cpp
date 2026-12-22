@@ -4,40 +4,41 @@
 
 #pragma thumb off
 
-void func_020652f4(Unk0206549cB *a, Unk0206549c *b) {
-    b->mUnk_44 = 4;
+void RequestHitAreaRemoval(Unk0206549cB *list, Unk0206549c *area) {
+    area->mUnk_44 = 4;
 }
 
-void func_020652c0(Unk0206549cB *a, s32 b, s32 c) {
-    Unk0206549c *p = func_0206549c(a, b);
-    if (p == 0) {
+void SetHitAreaEnabled(Unk0206549cB *list, s32 areaId, s32 enabled) {
+    Unk0206549c *area = func_0206549c(list, areaId);
+    if (area == NULL) {
         return;
     }
-    if (c != 0) {
-        p->mUnk_44 |= 1;
+    if (enabled != 0) {
+        area->mUnk_44 |= 1;
     } else {
-        p->mUnk_44 &= ~1;
+        area->mUnk_44 &= ~1;
     }
 }
 
-void func_02065244(Unk020519ccD *a) {
-    Unk0206549c *p;
-    Unk0206549c *n;
-    for (p = (&a->mUnk_0000)->mUnk_00; p != 0; p = p->mUnk_3c) {
-        func_02065538(p, a);
+// Also returns the areas flagged for removal to the free list.
+void func_02065244(Unk020519ccD *pool) {
+    Unk0206549c *area;
+    Unk0206549c *next;
+    for (area = (&pool->mUnk_0000)->mUnk_00; area != NULL; area = area->mUnk_3c) {
+        CollideHitAreaWithLater(area, pool);
     }
 
-    Unk0206549cB *c;
-    c = &a->mUnk_0000;
-    Unk0206549cB *m = &a->mUnk_0004;
-    Unk0206549c *q = c->mUnk_00;
-    while (q != 0) {
-        n = q->mUnk_3c;
-        if ((q->mUnk_44 & 4) != 0) {
-            func_02065688((Unk020655e0 *) q);
-            func_020656c8(q, &a->mUnk_0000);
-            func_02065700(q, &a->mUnk_0004);
+    Unk0206549cB *activeList;
+    activeList = &pool->mUnk_0000;
+    Unk0206549cB *freeList = &pool->mUnk_0004;
+    Unk0206549c *current = activeList->mUnk_00;
+    while (current != NULL) {
+        next = current->mUnk_3c;
+        if ((current->mUnk_44 & 4) != 0) {
+            RequestHitEffectFinish((Unk020655e0 *) current);
+            UnlinkHitArea(current, &pool->mUnk_0000);
+            LinkHitArea(current, &pool->mUnk_0004);
         }
-        q = n;
+        current = next;
     }
 }

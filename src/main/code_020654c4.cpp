@@ -6,33 +6,33 @@
 
 #pragma thumb off
 
-Unk0206549c *func_020655d8(Unk0206549c *a) {
-    return a->mUnk_3c;
+Unk0206549c *func_020655d8(Unk0206549c *area) {
+    return area->mUnk_3c;
 }
 
-void func_02065538(Unk0206549c *a, Unk020519ccD *b) {
-    Unk0206549c *p;
-    if ((a->mUnk_45 & 0x40) == 0) {
+void CollideHitAreaWithLater(Unk0206549c *area, Unk020519ccD *pool) {
+    Unk0206549c *other;
+    if ((area->mUnk_45 & 0x40) == 0) {
         return;
     }
-    if (a->mUnk_40 == 0) {
+    if (area->mUnk_40 == NULL) {
         return;
     }
-    for (p = a->mUnk_3c; p != 0; p = p->mUnk_3c) {
-        if ((p->mUnk_44 & 1) == 0) {
+    for (other = area->mUnk_3c; other != NULL; other = other->mUnk_3c) {
+        if ((other->mUnk_44 & 1) == 0) {
             continue;
         }
-        if ((p->mUnk_45 & 0x40) == 0) {
+        if ((other->mUnk_45 & 0x40) == 0) {
             continue;
         }
-        if (func_01ffea60(p, a) == 0) {
+        if (func_01ffea60(other, area) == 0) {
             continue;
         }
-        if (p->mUnk_40 != 0) {
-            p->mUnk_40(p, a);
+        if (other->mUnk_40 != NULL) {
+            other->mUnk_40(other, area);
         }
-        if ((a->mUnk_44 & 1) != 0) {
-            a->mUnk_40(a, p);
+        if ((area->mUnk_44 & 1) != 0) {
+            area->mUnk_40(area, other);
         }
     }
 }
@@ -40,15 +40,15 @@ void func_02065538(Unk0206549c *a, Unk020519ccD *b) {
 Unk020519ccD::Unk020519ccD() {
     s32 i;
     Unk0206549c *p;
-    mUnk_0000.mUnk_00 = 0;
-    mUnk_0004.mUnk_00 = 0;
+    mUnk_0000.mUnk_00 = NULL;
+    mUnk_0004.mUnk_00 = NULL;
     p = &mUnk_0008[0];
     do {
-        func_0206572c(p);
+        InitHitArea(p);
         p++;
     } while (p != &mUnk_0008[56]);
-    data_020f4588 = 0;
+    gLastHitAreaId = 0;
     for (i = 0; i < 56; i++) {
-        func_02065700(&mUnk_0008[i], &mUnk_0004);
+        LinkHitArea(&mUnk_0008[i], &mUnk_0004);
     }
 }

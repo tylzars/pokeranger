@@ -3,9 +3,9 @@
 
 #pragma thumb off
 
-void func_020656a4(Unk020655e0 *a) {
-    if (a->mUnk_34 != 0) {
-        StopActiveEffect(a->mUnk_34);
-        a->mUnk_34 = 0;
+void StopHitEffect(Unk020655e0 *area) {
+    if (area->mUnk_34 != NULL) {
+        StopActiveEffect(area->mUnk_34);
+        area->mUnk_34 = NULL;
     }
 }

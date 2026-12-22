@@ -29,11 +29,12 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
 
     effect = manager->mFreeList;
     if (effect != NULL) {
-        request = (Unk0206a944B *) func_020697e4(data_020f46b4, emitter->mUnk_00);
-        chars = func_020648bc(manager->mFileCache,
-                              func_020697f8((Unk020697bc_X *) data_020f46b4, (const char *) request)->mUnk_00);
+        request = (Unk0206a944B *) GetEffectReqCsvRow(gEffectCsvTables, emitter->mUnk_00);
+        chars =
+            func_020648bc(manager->mFileCache,
+                          BuildEffectReqFilePath((EffectPathView *) gEffectCsvTables, (const char *) request)->mText);
         if (chars != NULL) {
-            row = (Unk0206a944C *) func_020697ec(data_020f46b4, emitter->mUnk_00);
+            row = (Unk0206a944C *) GetEffectCsvRow(gEffectCsvTables, emitter->mUnk_00);
             func_020b11e8(row->mHitExtentPercent << 12, 100);
             if (emitter->mUnk_00 == 0x12a || emitter->mUnk_00 == 300) {
                 *(u32 *) func_02006fb8((Unk02006fb8 *) effect) |= 0x20;

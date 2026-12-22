@@ -5,34 +5,34 @@
 
 #pragma thumb off
 
-s32 func_0206518c(Unk020651f8 *a, Unk020651f8 *b) {
-    Vec3 v;
-    s32 s = a->mUnk_24 + b->mUnk_24;
-    if (func_01ffeb44(a, &v, b, s) == 0) {
-        return 0;
+s32 IsOverlappingFlat(Unk020651f8 *shape, Unk020651f8 *other) {
+    Vec3 delta;
+    s32 extentSum = shape->mScaledExtent + other->mScaledExtent;
+    if (func_01ffeb44(shape, &delta, other, extentSum) == 0) {
+        return FALSE;
     }
-    v.y = 0;
-    return func_020b1708(&v) < MUL_FIXED12_ROUNDED(s, s);
+    delta.y = 0;
+    return func_020b1708(&delta) < MUL_FIXED12_ROUNDED(extentSum, extentSum);
 }
 
-s32 func_020650e4(Unk020651f8 *a, Unk020651f8 *b, s32 c) {
-    Vec3 v;
-    s32 s = a->mUnk_24 + b->mUnk_24;
-    if (func_01ffeb44(a, &v, b, s) == 0) {
-        return 0;
+s32 IsOverlappingWithHeightSlack(Unk020651f8 *shape, Unk020651f8 *other, s32 heightSlack) {
+    Vec3 delta;
+    s32 extentSum = shape->mScaledExtent + other->mScaledExtent;
+    if (func_01ffeb44(shape, &delta, other, extentSum) == 0) {
+        return FALSE;
     }
-    if (v.y < 0) {
-        if (v.y < -c) {
-            v.y = v.y + c;
+    if (delta.y < 0) {
+        if (delta.y < -heightSlack) {
+            delta.y = delta.y + heightSlack;
         } else {
-            v.y = 0;
+            delta.y = 0;
         }
     } else {
-        if (v.y > c) {
-            v.y = v.y - c;
+        if (delta.y > heightSlack) {
+            delta.y = delta.y - heightSlack;
         } else {
-            v.y = 0;
+            delta.y = 0;
         }
     }
-    return func_020b1708(&v) < MUL_FIXED12_ROUNDED(s, s);
+    return func_020b1708(&delta) < MUL_FIXED12_ROUNDED(extentSum, extentSum);
 }

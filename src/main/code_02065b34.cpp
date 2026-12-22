@@ -4,36 +4,36 @@
 
 #pragma thumb off
 
-void func_02065bc8(Unk020f458c *a, u32 b) {
-    u32 i = 0;
-    s32 z = 0;
-    s32 y = 0;
-    for (; i < 8; i++, b >>= 1) {
-        if ((b & 1) != 0) {
-            if (func_0206672c(i) == 1) {
-                func_02066744(i, z);
-                data_020f4590[i].mUnk_10 = y;
+void func_02065bc8(Unk020f458c *mgr, u32 layerMask) {
+    u32 layer = 0;
+    s32 state = 0;
+    s32 amplitude = 0;
+    for (; layer < 8; layer++, layerMask >>= 1) {
+        if ((layerMask & 1) != 0) {
+            if (func_0206672c(layer) == 1) {
+                func_02066744(layer, state);
+                data_020f4590[layer].mUnk_10 = amplitude;
             }
         }
     }
 }
 
-void func_02065b6c(s32 a, u32 b, s32 c) {
-    u32 i = 0;
-    s32 z = 0;
-    for (; i < 8; i++, b >>= 1) {
-        if ((b & 1) != 0) {
-            if (c == func_0206672c(i)) {
-                func_02066744(i, z);
-                func_02066540(i);
+void func_02065b6c(s32 mgr, u32 layerMask, s32 type) {
+    u32 layer = 0;
+    s32 state = 0;
+    for (; layer < 8; layer++, layerMask >>= 1) {
+        if ((layerMask & 1) != 0) {
+            if (type == func_0206672c(layer)) {
+                func_02066744(layer, state);
+                func_02066540(layer);
             }
         }
     }
 }
 
-s32 func_02065b34(Unk020f458c *a, s32 b, u32 c) {
-    if (func_0206675c(b) == 0) {
-        return 1;
+s32 CanStartLineScroll(Unk020f458c *mgr, s32 layer, u32 priority) {
+    if (func_0206675c(layer) == LINE_SCROLL_STATE_IDLE) {
+        return TRUE;
     }
-    return a->mUnk_00[b] <= c;
+    return mgr->mUnk_00[layer] <= priority;
 }

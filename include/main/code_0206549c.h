@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02003260.h"
 
+// A placed ring-shaped area that characters, the capture line and other areas test against.
 typedef struct Unk0206549c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -32,6 +33,6 @@ typedef struct Unk0206549cB {
     /* 00 */ Unk0206549c *mUnk_00;
 } Unk0206549cB;
 
-Unk0206549c *func_0206549c(Unk0206549cB *p, s32 q);
-void func_020656c8(Unk0206549c *p, Unk0206549cB *q);
-void func_02065700(Unk0206549c *p, Unk0206549cB *q);
+Unk0206549c *func_0206549c(Unk0206549cB *list, s32 areaId);
+void UnlinkHitArea(Unk0206549c *area, Unk0206549cB *list);
+void LinkHitArea(Unk0206549c *area, Unk0206549cB *list);

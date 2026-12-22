@@ -18,4 +18,4 @@ typedef struct Unk02065784 {
     /* 30 */ s16 mUnk_30;
 } Unk02065784;
 
-void func_02065784(Unk02065784 *p, s32 q);
+void func_02065784(Unk02065784 *shake, s32 patternId);

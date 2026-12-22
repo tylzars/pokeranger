@@ -3,17 +3,17 @@
 
 #pragma thumb off
 
-Unk0206549c *func_0206572c(Unk0206549c *a) {
-    func_020651f8((Unk020651f8 *) a);
-    a->mUnk_2c.mUnk_00 = 0;
-    a->mUnk_34 = 0;
-    a->mUnk_38 = 0;
-    a->mUnk_3c = 0;
-    a->mUnk_40 = 0;
-    a->mUnk_44 = 0;
-    a->mUnk_45 = 0;
-    a->mUnk_46 = 0;
-    a->mUnk_48 = 0;
-    a->mUnk_4c = 0;
-    return a;
+Unk0206549c *InitHitArea(Unk0206549c *area) {
+    InitCollisionShape((Unk020651f8 *) area);
+    area->mUnk_2c.mUnk_00 = NULL;
+    area->mUnk_34 = NULL;
+    area->mUnk_38 = NULL;
+    area->mUnk_3c = NULL;
+    area->mUnk_40 = NULL;
+    area->mUnk_44 = 0;
+    area->mUnk_45 = 0;
+    area->mUnk_46 = 0;
+    area->mUnk_48 = 0;
+    area->mUnk_4c = 0;
+    return area;
 }

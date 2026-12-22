@@ -2,10 +2,10 @@
 
 #pragma thumb on
 
-void func_02065778(Unk02065784 *a) {
-    func_02065784(a, 2);
+void StartShakePattern2(Unk02065784 *shake) {
+    func_02065784(shake, 2);
 }
 
-void func_0206576c(Unk020519ccE *a) {
-    func_02065784(a, 3);
+void func_0206576c(Unk020519ccE *shake) {
+    func_02065784(shake, 3);
 }

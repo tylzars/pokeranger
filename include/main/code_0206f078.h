@@ -8,6 +8,6 @@ public:
     Unk0206f078(s32 a);
     ~Unk0206f078();
 
-    /* 00 */ Unk02064824B *mUnk_00;
-    /* 04 */ Unk02064824 *mUnk_04;
+    /* 00 */ EffectFileEntry *mUnk_00;
+    /* 04 */ EffectFileCache *mUnk_04;
 };

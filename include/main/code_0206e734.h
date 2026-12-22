@@ -6,4 +6,4 @@
 #include "main/code_0206f9dc.h"
 #include "main/code_0206fa4c.h"
 
-void func_0206e734(Unk020698d4_Q *a, Unk020698d4_P *b);
+void func_0206e734(EffectEmitterView *a, EffectReqCsvRowView *b);

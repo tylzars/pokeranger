@@ -9,4 +9,4 @@ typedef struct Unk02067cf4 {
     /* 04 */ s32 mUnk_04;
 } Unk02067cf4;
 
-void func_02067cf4(Unk02067cf4 *p, PolygonEffect *q);
+void func_02067cf4(Unk02067cf4 *ref, PolygonEffect *effect);

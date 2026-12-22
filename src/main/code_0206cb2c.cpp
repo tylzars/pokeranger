@@ -124,11 +124,11 @@ void AdvanceEffectAlpha(Unk020655e0B *effect) {
         if (effect->mUnk_302 != 0) {
             if (effect->mUnk_2f0_0 <= 10) {
                 if (effect->mUnk_364->mUnk_00 != NULL) {
-                    func_020652c0(effect->mUnk_364->mUnk_00, effect->mUnk_304, 0);
+                    SetHitAreaEnabled(effect->mUnk_364->mUnk_00, effect->mUnk_304, 0);
                 }
             } else if (effect->mUnk_33b_3 == 0) {
                 if (effect->mUnk_364->mUnk_00 != NULL) {
-                    func_020652c0(effect->mUnk_364->mUnk_00, effect->mUnk_304, 1);
+                    SetHitAreaEnabled(effect->mUnk_364->mUnk_00, effect->mUnk_304, 1);
                 }
             }
         }

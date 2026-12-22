@@ -15,113 +15,113 @@ static inline s32 func_020648bc_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-Unk02064824 *func_020649a8(Unk02064824 *a, Unk02064824B *b, u32 c) {
-    a->mUnk_00 = b;
-    a->mUnk_04 = c;
-    func_02064998(a);
-    return a;
+EffectFileCache *InitEffectFileCache(EffectFileCache *cache, EffectFileEntry *buffer, u32 size) {
+    cache->mBuffer = buffer;
+    cache->mBufferSize = size;
+    ResetEffectFileCache(cache);
+    return cache;
 }
 
-void func_02064998(Unk02064824 *a) {
-    a->mUnk_08 = 0x28;
-    func_020648b0(a, a->mUnk_00);
+void ResetEffectFileCache(EffectFileCache *cache) {
+    cache->mUsedSize = EFFECT_FILE_ENTRY_SIZE;
+    ClearEffectFileEntry(cache, cache->mBuffer);
 }
 
-Unk02007048B *func_020648bc(Unk02064824 *a, const char *b) {
-    FSFile f;
-    Unk020b4f84 g;
-    Unk02064824B *e = func_02064838(a, b);
-    Unk02064824B *l;
-    u32 s;
-    u8 *v1;
-    Unk02007048B *r;
-    if (e != 0) {
-        return e->mUnk_20;
+Unk02007048B *func_020648bc(EffectFileCache *cache, const char *name) {
+    FSFile file;
+    Unk020b4f84 archive;
+    EffectFileEntry *entry = FindEffectFile(cache, name);
+    EffectFileEntry *last;
+    u32 size;
+    u8 *fileData;
+    Unk02007048B *data;
+    if (entry != NULL) {
+        return entry->mData;
     }
-    e = func_0206486c(a);
-    if (e != 0) {
-        func_020648b0(a, e);
-        l = func_02064824(a);
-        if (l != e) {
-            l->mUnk_24 = e;
+    entry = TakeEffectFileEntry(cache);
+    if (entry != NULL) {
+        ClearEffectFileEntry(cache, entry);
+        last = GetLastEffectFile(cache);
+        if (last != entry) {
+            last->mNext = entry;
         }
-        func_020d5948((u8 *) e, (const u8 *) b, 0x20);
-        func_020b46d8(&f, b);
-        s = ((func_020b4554(&f) >> 2) + 1) << 2;
-        v1 = (u8 *) func_02064898(a, s);
-        if (v1 != 0 && func_020b44a0(&f, v1, 0) != 0) {
-            DC_FlushRange(v1, func_020b4554(&f));
-            s = func_020b4554(&f);
-            func_020b5124(&g);
-            func_020b5148(&g, v1, s);
-            e->mUnk_20 = (Unk02007048B *) func_020b4f84(&g, 0);
-            r = e->mUnk_20;
-            if (func_020648bc_inline(&f)) {
-                FS_CloseFile(&f);
+        func_020d5948((u8 *) entry, (const u8 *) name, EFFECT_FILE_NAME_LENGTH);
+        func_020b46d8(&file, name);
+        size = ((func_020b4554(&file) >> 2) + 1) << 2;
+        fileData = (u8 *) TakeEffectFileBytes(cache, size);
+        if (fileData != NULL && func_020b44a0(&file, fileData, 0) != 0) {
+            DC_FlushRange(fileData, func_020b4554(&file));
+            size = func_020b4554(&file);
+            func_020b5124(&archive);
+            func_020b5148(&archive, fileData, size);
+            entry->mData = (Unk02007048B *) func_020b4f84(&archive, 0);
+            data = entry->mData;
+            if (func_020648bc_inline(&file)) {
+                FS_CloseFile(&file);
             }
-            return r;
+            return data;
         }
-        if (func_020648bc_inline(&f)) {
-            FS_CloseFile(&f);
+        if (func_020648bc_inline(&file)) {
+            FS_CloseFile(&file);
         }
     }
-    return 0;
+    return NULL;
 }
 
-void func_020648b0(Unk02064824 *a, Unk02064824B *b) {
-    b->mUnk_00[0] = 0;
-    b->mUnk_20 = 0;
-    b->mUnk_24 = 0;
+void ClearEffectFileEntry(EffectFileCache *cache, EffectFileEntry *entry) {
+    entry->mName[0] = 0;
+    entry->mData = NULL;
+    entry->mNext = NULL;
 }
 
-void *func_02064898(Unk02064824 *a, u32 b) {
-    u32 c = a->mUnk_08;
-    u32 d = c + b;
-    if (d >= a->mUnk_04) {
-        return 0;
+void *TakeEffectFileBytes(EffectFileCache *cache, u32 byteCount) {
+    u32 used = cache->mUsedSize;
+    u32 newUsed = used + byteCount;
+    if (newUsed >= cache->mBufferSize) {
+        return NULL;
     }
-    void *p = (u8 *) a->mUnk_00 + c;
-    a->mUnk_08 = d;
-    return p;
+    void *bytes = (u8 *) cache->mBuffer + used;
+    cache->mUsedSize = newUsed;
+    return bytes;
 }
 
-Unk02064824B *func_0206486c(Unk02064824 *a) {
-    Unk02064824B *p = a->mUnk_00;
-    s32 d = 0;
-    if (p->mUnk_00[d] != 0) {
-        u32 c = a->mUnk_08;
-        if (c + 0x28 >= a->mUnk_04) {
-            return (Unk02064824B *) d;
+EffectFileEntry *TakeEffectFileEntry(EffectFileCache *cache) {
+    EffectFileEntry *entry = cache->mBuffer;
+    s32 first = 0;
+    if (entry->mName[first] != 0) {
+        u32 used = cache->mUsedSize;
+        if (used + EFFECT_FILE_ENTRY_SIZE >= cache->mBufferSize) {
+            return (EffectFileEntry *) first;
         }
-        p = (Unk02064824B *) ((u8 *) p + c);
-        a->mUnk_08 = a->mUnk_08 + 0x28;
+        entry = (EffectFileEntry *) ((u8 *) entry + used);
+        cache->mUsedSize = cache->mUsedSize + EFFECT_FILE_ENTRY_SIZE;
     }
-    return p;
+    return entry;
 }
 
-Unk02064824B *func_02064838(Unk02064824 *a, const char *b) {
-    Unk02064824B *p = a->mUnk_00;
-    u32 c = 0x20;
-    s32 d = 0;
-    while (p != 0) {
-        if (p->mUnk_00[d] != 0 && func_020d57d8((const u8 *) p, b, c) == 0) {
-            return p;
+EffectFileEntry *FindEffectFile(EffectFileCache *cache, const char *name) {
+    EffectFileEntry *entry = cache->mBuffer;
+    u32 length = EFFECT_FILE_NAME_LENGTH;
+    s32 first = 0;
+    while (entry != NULL) {
+        if (entry->mName[first] != 0 && func_020d57d8((const u8 *) entry, name, length) == 0) {
+            return entry;
         }
-        p = p->mUnk_24;
+        entry = entry->mNext;
     }
-    return 0;
+    return NULL;
 }
 
-Unk02064824B *func_02064824(Unk02064824 *a) {
-    Unk02064824B *p = a->mUnk_00;
-    while (p != 0) {
-        Unk02064824B *q = p->mUnk_24;
-        if (q == 0) {
-            return p;
+EffectFileEntry *GetLastEffectFile(EffectFileCache *cache) {
+    EffectFileEntry *entry = cache->mBuffer;
+    while (entry != NULL) {
+        EffectFileEntry *next = entry->mNext;
+        if (next == NULL) {
+            return entry;
         }
-        p = q;
+        entry = next;
     }
-    return 0;
+    return NULL;
 }
 
 #pragma thumb off

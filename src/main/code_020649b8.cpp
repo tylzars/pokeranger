@@ -4,21 +4,21 @@
 
 #pragma thumb off
 
-void func_020649c4(Unk020649b8 *a) {
-    CollCommon *p;
-    for (p = a->mUnk_00; p != 0; p = p->mUnk_3c) {
-        if ((p->mUnk_07 & 1) != 0) {
-            func_02064e58(p);
+void func_020649c4(Unk020649b8 *list) {
+    CollCommon *object;
+    for (object = list->mUnk_00; object != NULL; object = object->mUnk_3c) {
+        if ((object->mUnk_07 & 1) != 0) {
+            func_02064e58(object);
         }
     }
-    for (p = a->mUnk_00; p != 0; p = p->mUnk_3c) {
-        func_02064cd0(p);
-        p->mUnk_07 &= ~2;
+    for (object = list->mUnk_00; object != NULL; object = object->mUnk_3c) {
+        CollideWithFollowing(object);
+        object->mUnk_07 &= ~2;
     }
 }
 
-s32 func_020649bc() {
+s32 GetDefaultCollisionExtent() {
     return 0x1000;
 }
 
-void func_020649b8() {}
+void NopCollCommon() {}

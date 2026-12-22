@@ -2,27 +2,28 @@
 
 #pragma thumb on
 
-void func_02065784(Unk02065784 *p, s32 q) {
-    if (q > 8) {
+// Starts a shake pattern unless a higher one is running; 0 stops, 5 to 8 repeat.
+void func_02065784(Unk02065784 *shake, s32 patternId) {
+    if (patternId > 8) {
         return;
     }
-    if (q == 0) {
-        p->mUnk_28 = 0;
-        p->mUnk_2e = 0;
-        p->mUnk_30 = 0;
-        p->mUnk_2c = 0;
+    if (patternId == 0) {
+        shake->mUnk_28 = 0;
+        shake->mUnk_2e = 0;
+        shake->mUnk_30 = 0;
+        shake->mUnk_2c = 0;
         return;
     }
-    if (p->mUnk_28 != 0 && p->mUnk_28 > q) {
+    if (shake->mUnk_28 != 0 && shake->mUnk_28 > patternId) {
         return;
     }
-    if ((u32) (q - 5) <= 3) {
-        p->mUnk_01 = 1;
+    if ((u32) (patternId - 5) <= 3) {
+        shake->mUnk_01 = 1;
     } else {
-        p->mUnk_01 = 0;
+        shake->mUnk_01 = 0;
     }
-    p->mUnk_28 = q;
-    p->mUnk_2e = 0;
-    p->mUnk_30 = 0;
-    p->mUnk_2c = 0;
+    shake->mUnk_28 = patternId;
+    shake->mUnk_2e = 0;
+    shake->mUnk_30 = 0;
+    shake->mUnk_2c = 0;
 }

@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-Unk020f46b4 *data_020f46b4;
+Unk020f46b4 *gEffectCsvTables;
 
 static inline void *func_02069824_inline(FSFile *f, s32 n) {
     return func_020b20e8(func_020b4554(f) * n);
@@ -21,53 +21,53 @@ static inline BOOL func_02069824_inline2(FSFile *f) {
     return (f->mStat & FILE_STATUS_BIT_IS_FILE) ? 1 : 0;
 }
 
-Unk020f46b4 *func_02069824(Unk020f46b4 *p) {
-    FSFile f0;
-    FSFile f1;
+Unk020f46b4 *func_02069824(Unk020f46b4 *tables) {
+    FSFile csvFile;
+    FSFile reqFile;
 
-    data_020f46b4 = p;
-    func_020cbe2c(&f0);
-    func_020cbe2c(&f1);
-    func_020b45b8(&f0, "ef/effect_csv.dat");
-    func_020b45b8(&f1, "ef/effect_req_csv.dat");
-    p->mUnk_00 = (Unk020f46b4A *) func_02069824_inline(&f1, 1);
-    func_020b44a0(&f1, p->mUnk_00, 0);
-    DC_FlushRange(p->mUnk_00, 4);
-    p->mUnk_04 = (Unk020f46b4B *) func_02069824_inline(&f0, 1);
-    func_020b44a0(&f0, p->mUnk_04, 0);
-    DC_FlushRange(p->mUnk_04, 4);
-    if (func_02069824_inline2(&f1)) {
-        FS_CloseFile(&f1);
+    gEffectCsvTables = tables;
+    func_020cbe2c(&csvFile);
+    func_020cbe2c(&reqFile);
+    func_020b45b8(&csvFile, "ef/effect_csv.dat");
+    func_020b45b8(&reqFile, "ef/effect_req_csv.dat");
+    tables->mEffectReqCsv = (EffectReqCsvRow *) func_02069824_inline(&reqFile, 1);
+    func_020b44a0(&reqFile, tables->mEffectReqCsv, 0);
+    DC_FlushRange(tables->mEffectReqCsv, 4);
+    tables->mEffectCsv = (EffectCsvRow *) func_02069824_inline(&csvFile, 1);
+    func_020b44a0(&csvFile, tables->mEffectCsv, 0);
+    DC_FlushRange(tables->mEffectCsv, 4);
+    if (func_02069824_inline2(&reqFile)) {
+        FS_CloseFile(&reqFile);
     }
-    if (func_02069824_inline2(&f0)) {
-        FS_CloseFile(&f0);
+    if (func_02069824_inline2(&csvFile)) {
+        FS_CloseFile(&csvFile);
     }
-    return p;
+    return tables;
 }
 
-Unk020f46b4 *func_02069804(Unk020f46b4 *p) {
-    func_020b20b0(p->mUnk_04);
-    func_020b20b0(p->mUnk_00);
-    data_020f46b4 = 0;
-    return p;
+Unk020f46b4 *func_02069804(Unk020f46b4 *tables) {
+    func_020b20b0(tables->mEffectCsv);
+    func_020b20b0(tables->mEffectReqCsv);
+    gEffectCsvTables = NULL;
+    return tables;
 }
 
-Unk020697bc_Y *func_020697f8(Unk020697bc_X *p, const char *q) {
-    return func_020697bc(p, q + 12);
+EffectFilePath *BuildEffectReqFilePath(EffectPathView *view, const char *row) {
+    return BuildEffectFilePath(view, row + 12);
 }
 
-Unk020f46b4B *func_020697ec(Unk020f46b4 *p, s32 q) {
-    return p->mUnk_04 + q;
+EffectCsvRow *GetEffectCsvRow(Unk020f46b4 *tables, s32 index) {
+    return tables->mEffectCsv + index;
 }
 
-Unk020f46b4A *func_020697e4(Unk020f46b4 *p, s32 q) {
-    return p->mUnk_00 + q;
+EffectReqCsvRow *GetEffectReqCsvRow(Unk020f46b4 *tables, s32 index) {
+    return tables->mEffectReqCsv + index;
 }
 
-Unk020697bc_Y *func_020697bc(Unk020697bc_X *p, const char *q) {
-    func_020d59ac(p->mUnk_08.mUnk_00, "ef/");
-    func_020d5918(p->mUnk_08.mUnk_00, q);
-    return &p->mUnk_08;
+EffectFilePath *BuildEffectFilePath(EffectPathView *view, const char *fileName) {
+    func_020d59ac(view->mPath.mText, "ef/");
+    func_020d5918(view->mPath.mText, fileName);
+    return &view->mPath;
 }
 
 #pragma thumb off

@@ -3,23 +3,27 @@
 #include "types.h"
 #include "main/code_02007048.h"
 
-struct Unk02064824B {
-    /* 00 */ s8 mUnk_00[0x20];
-    /* 20 */ Unk02007048B *mUnk_20;
-    /* 24 */ Unk02064824B *mUnk_24;
+// bytes of a cached file name
+#define EFFECT_FILE_NAME_LENGTH 0x20
+#define EFFECT_FILE_ENTRY_SIZE 0x28
+struct EffectFileEntry {
+    /* 00 */ s8 mName[EFFECT_FILE_NAME_LENGTH];
+    /* 20 */ Unk02007048B *mData;
+    /* 24 */ EffectFileEntry *mNext;
 };
 
-struct Unk02064824 {
-    /* 00 */ Unk02064824B *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+// Files already read into one buffer, kept in a list and looked up by name.
+struct EffectFileCache {
+    /* 00 */ EffectFileEntry *mBuffer;
+    /* 04 */ u32 mBufferSize;
+    /* 08 */ u32 mUsedSize;
 };
 
-Unk02064824B *func_02064824(Unk02064824 *a);
-Unk02064824B *func_02064838(Unk02064824 *a, const char *b);
-Unk02064824B *func_0206486c(Unk02064824 *a);
-void *func_02064898(Unk02064824 *a, u32 b);
-void func_020648b0(Unk02064824 *a, Unk02064824B *b);
-Unk02007048B *func_020648bc(Unk02064824 *a, const char *b);
-void func_02064998(Unk02064824 *a);
-Unk02064824 *func_020649a8(Unk02064824 *a, Unk02064824B *b, u32 c);
+EffectFileEntry *GetLastEffectFile(EffectFileCache *cache);
+EffectFileEntry *FindEffectFile(EffectFileCache *cache, const char *name);
+EffectFileEntry *TakeEffectFileEntry(EffectFileCache *cache);
+void *TakeEffectFileBytes(EffectFileCache *cache, u32 byteCount);
+void ClearEffectFileEntry(EffectFileCache *cache, EffectFileEntry *entry);
+Unk02007048B *func_020648bc(EffectFileCache *cache, const char *name);
+void ResetEffectFileCache(EffectFileCache *cache);
+EffectFileCache *InitEffectFileCache(EffectFileCache *cache, EffectFileEntry *buffer, u32 size);

@@ -11,172 +11,172 @@
 
 #pragma thumb off
 
-void func_02064e58(CollCommon *a) {
-    s32 f;
-    s32 t;
-    Vec3 *v;
-    if ((a->mUnk_07 & 2) != 0) {
+void func_02064e58(CollCommon *object) {
+    s32 changed;
+    s32 value;
+    Vec3 *vector;
+    if ((object->mUnk_07 & 2) != 0) {
         return;
     }
-    v = a->vfunc_4();
-    a->mUnk_08.mUnk_00 = v->x;
-    a->mUnk_08.mUnk_04 = v->y;
-    a->mUnk_08.mUnk_08 = v->z;
-    v = a->vfunc_5();
-    a->mUnk_08.mUnk_0c = v->x;
-    a->mUnk_08.mUnk_10 = v->y;
-    a->mUnk_08.mUnk_14 = v->z;
-    f = 0;
-    t = a->vfunc_6();
-    if (t != a->mUnk_08.mUnk_18) {
-        a->mUnk_08.mUnk_18 = t;
-        f = 1;
+    vector = object->vfunc_4();
+    object->mUnk_08.mPosX = vector->x;
+    object->mUnk_08.mPosY = vector->y;
+    object->mUnk_08.mPosZ = vector->z;
+    vector = object->vfunc_5();
+    object->mUnk_08.mVelocityX = vector->x;
+    object->mUnk_08.mVelocityY = vector->y;
+    object->mUnk_08.mVelocityZ = vector->z;
+    changed = 0;
+    value = object->vfunc_6();
+    if (value != object->mUnk_08.mExtent) {
+        object->mUnk_08.mExtent = value;
+        changed = 1;
     }
-    t = a->vfunc_7();
-    if (t != a->mUnk_08.mUnk_20) {
-        f = 1;
-        a->mUnk_08.mUnk_20 = t;
+    value = object->vfunc_7();
+    if (value != object->mUnk_08.mScale) {
+        changed = 1;
+        object->mUnk_08.mScale = value;
     }
-    if (f != 0) {
-        a->mUnk_08.mUnk_24 = MUL_FIXED12_ROUNDED(a->mUnk_08.mUnk_20, a->mUnk_08.mUnk_18);
-        a->mUnk_08.mUnk_28 = MUL_FIXED12_ROUNDED(a->mUnk_08.mUnk_20, a->mUnk_08.mUnk_1c);
+    if (changed != 0) {
+        object->mUnk_08.mScaledExtent = MUL_FIXED12_ROUNDED(object->mUnk_08.mScale, object->mUnk_08.mExtent);
+        object->mUnk_08.mScaledHoleExtent = MUL_FIXED12_ROUNDED(object->mUnk_08.mScale, object->mUnk_08.mHoleExtent);
     }
-    a->mUnk_07 |= 2;
+    object->mUnk_07 |= 2;
 }
 
-void func_02064cd0(CollCommon *a) {
-    CollCommon *p;
-    Unk020651f8 *r;
-    if ((a->mUnk_07 & 1) == 0) {
+void CollideWithFollowing(CollCommon *object) {
+    CollCommon *other;
+    Unk020651f8 *shape;
+    if ((object->mUnk_07 & 1) == 0) {
         return;
     }
-    r = &a->mUnk_08;
-    for (p = a->mUnk_3c; p != 0; p = p->mUnk_3c) {
-        if ((p->mUnk_07 & 1) == 0) {
+    shape = &object->mUnk_08;
+    for (other = object->mUnk_3c; other != NULL; other = other->mUnk_3c) {
+        if ((other->mUnk_07 & 1) == 0) {
             continue;
         }
-        s32 k = a->mUnk_04 | p->mUnk_04;
-        if (k == 0x21) {
-            if (func_020650e4(r, &p->mUnk_08, 0x1400) == 0) {
+        s32 typeBits = object->mUnk_04 | other->mUnk_04;
+        if (typeBits == 0x21) {
+            if (IsOverlappingWithHeightSlack(shape, &other->mUnk_08, 0x1400) == 0) {
                 continue;
             }
-            if ((p->mUnk_04 & a->mUnk_05) != 0) {
-                a->func_v2(p);
+            if ((other->mUnk_04 & object->mUnk_05) != 0) {
+                object->func_v2(other);
             }
-            if ((a->mUnk_04 & p->mUnk_05) != 0) {
-                p->func_v2(a);
+            if ((object->mUnk_04 & other->mUnk_05) != 0) {
+                other->func_v2(object);
             }
-        } else if (k == 0x24) {
-            if (func_020650e4(r, &p->mUnk_08, 0x1400) == 0) {
+        } else if (typeBits == 0x24) {
+            if (IsOverlappingWithHeightSlack(shape, &other->mUnk_08, 0x1400) == 0) {
                 continue;
             }
-            if ((p->mUnk_04 & a->mUnk_05) != 0) {
-                a->func_v2(p);
+            if ((other->mUnk_04 & object->mUnk_05) != 0) {
+                object->func_v2(other);
             }
-            if ((a->mUnk_04 & p->mUnk_05) != 0) {
-                p->func_v2(a);
+            if ((object->mUnk_04 & other->mUnk_05) != 0) {
+                other->func_v2(object);
             }
         } else {
-            if (func_01ffea60(r, &p->mUnk_08) == 0) {
+            if (func_01ffea60(shape, &other->mUnk_08) == 0) {
                 continue;
             }
-            if ((p->mUnk_04 & a->mUnk_05) != 0) {
-                a->func_v2(p);
+            if ((other->mUnk_04 & object->mUnk_05) != 0) {
+                object->func_v2(other);
             }
-            if ((a->mUnk_04 & p->mUnk_05) != 0) {
-                p->func_v2(a);
+            if ((object->mUnk_04 & other->mUnk_05) != 0) {
+                other->func_v2(object);
             }
         }
     }
 }
 
-s32 func_02064a28(CollCommon *a, Vec3 *b, Vec3 *c) {
-    s32 x[2];
-    s32 z[2];
+s32 func_02064a28(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosition) {
+    s32 pushX[2];
+    s32 pushZ[2];
     s32 i;
-    CollCommon *p;
-    if ((a->mUnk_07 & 1) == 0) {
+    CollCommon *other;
+    if ((object->mUnk_07 & 1) == 0) {
         return 0;
     }
-    if ((a->mUnk_07 & 0x20) == 0) {
+    if ((object->mUnk_07 & 0x20) == 0) {
         return 0;
     }
-    Vec3 s = *(Vec3 *) &a->mUnk_08;
+    Vec3 savedPosition = *(Vec3 *) &object->mUnk_08;
     i = 0;
-    *(Vec3 *) &a->mUnk_08 = *b;
-    for (p = data_020f4584->mUnk_00; p != 0; p = p->mUnk_3c) {
-        UnkStruct_020346f0 *o;
-        s32 n;
-        if (p == a) {
+    *(Vec3 *) &object->mUnk_08 = *newPosition;
+    for (other = data_020f4584->mUnk_00; other != NULL; other = other->mUnk_3c) {
+        UnkStruct_020346f0 *owner;
+        s32 distance;
+        if (other == object) {
             continue;
         }
-        if ((p->mUnk_07 & 1) == 0) {
+        if ((other->mUnk_07 & 1) == 0) {
             continue;
         }
-        if ((p->mUnk_07 & 0x20) == 0) {
+        if ((other->mUnk_07 & 0x20) == 0) {
             continue;
         }
-        o = (UnkStruct_020346f0 *) p->mUnk_34;
-        if (o == 0) {
+        owner = (UnkStruct_020346f0 *) other->mUnk_34;
+        if (owner == NULL) {
             continue;
         }
-        if ((o->mUnk_418 & 0xe000) != 0) {
+        if ((owner->mUnk_418 & 0xe000) != 0) {
             continue;
         }
-        if (o->vfunc_53() != 0) {
+        if (owner->vfunc_53() != 0) {
             continue;
         }
-        if (p->mUnk_04 != 2) {
-            if (p->mUnk_04 != 0x20) {
+        if (other->mUnk_04 != 2) {
+            if (other->mUnk_04 != 0x20) {
                 continue;
             }
-            if ((o->mUnk_418 & 0x80000) == 0) {
+            if ((owner->mUnk_418 & 0x80000) == 0) {
                 continue;
             }
-            if (o->mUnk_474 == 0 && o->mUnk_468 == 0) {
+            if (owner->mUnk_474 == 0 && owner->mUnk_468 == 0) {
                 continue;
             }
         }
-        Vec3 u = *o->vfunc_76();
-        Vec3 v = *(Vec3 *) &o->mUnk_390;
-        Vec3 d;
-        Vec3 e;
-        if (u.x - v.x != 0) {
+        Vec3 ownerPosition = *owner->vfunc_76();
+        Vec3 ownerPrevPosition = *(Vec3 *) &owner->mUnk_390;
+        Vec3 toNew;
+        Vec3 otherPosition;
+        if (ownerPosition.x - ownerPrevPosition.x != 0) {
             continue;
         }
-        if (u.z - v.z != 0) {
+        if (ownerPosition.z - ownerPrevPosition.z != 0) {
             continue;
         }
-        if (func_0206518c(&a->mUnk_08, &p->mUnk_08) == 0) {
+        if (IsOverlappingFlat(&object->mUnk_08, &other->mUnk_08) == 0) {
             continue;
         }
-        d = *b;
-        Vec3 *q = (Vec3 *) &p->mUnk_08;
-        e = *q;
-        func_020b141c(&d, &e);
-        d.y = 0;
-        n = func_020b126c(&d);
-        if (n <= 0) {
+        toNew = *newPosition;
+        Vec3 *otherShapePosition = (Vec3 *) &other->mUnk_08;
+        otherPosition = *otherShapePosition;
+        func_020b141c(&toNew, &otherPosition);
+        toNew.y = 0;
+        distance = func_020b126c(&toNew);
+        if (distance <= 0) {
             continue;
         }
-        func_020b12cc(&d);
-        n = a->mUnk_08.mUnk_24 + p->mUnk_08.mUnk_24 - n;
-        x[i] = d.x * n >> 12;
-        z[i] = d.z * n >> 12;
+        func_020b12cc(&toNew);
+        distance = object->mUnk_08.mScaledExtent + other->mUnk_08.mScaledExtent - distance;
+        pushX[i] = toNew.x * distance >> 12;
+        pushZ[i] = toNew.z * distance >> 12;
         i++;
         if (i == 2) {
             break;
         }
     }
-    *(Vec3 *) &a->mUnk_08 = s;
+    *(Vec3 *) &object->mUnk_08 = savedPosition;
     if (i == 1) {
-        c->x = b->x + x[0];
-        c->y = b->y;
-        c->z = b->z + z[0];
+        pushedPosition->x = newPosition->x + pushX[0];
+        pushedPosition->y = newPosition->y;
+        pushedPosition->z = newPosition->z + pushZ[0];
     } else if (i == 2) {
-        c->x = x[1] + (b->x + x[0]);
-        c->y = b->y;
-        c->z = z[1] + (b->z + z[0]);
+        pushedPosition->x = pushX[1] + (newPosition->x + pushX[0]);
+        pushedPosition->y = newPosition->y;
+        pushedPosition->z = pushZ[1] + (newPosition->z + pushZ[0]);
     }
     return i > 0;
 }

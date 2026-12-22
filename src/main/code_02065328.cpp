@@ -5,45 +5,46 @@
 
 #pragma thumb off
 
-s32 func_02065328(Unk0206549cB *a, void *b, Vec3 *c, Vec3 *d, s32 e, s32 f, s32 g) {
-    Unk0206549c *n = a[1].mUnk_00;
-    if (n != 0) {
-        func_020656c8(n, &a[1]);
-        func_02065700(n, a);
-        func_02007830(&n->mUnk_2c, (Unk02003260A *) b);
-        n->mUnk_34 = 0;
-        n->mUnk_40 = 0;
-        if (c != 0) {
-            n->mUnk_00 = c->x;
-            n->mUnk_04 = c->y;
-            n->mUnk_08 = c->z;
+s32 func_02065328(Unk0206549cB *list, void *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale,
+                  s32 strength) {
+    Unk0206549c *area = list[1].mUnk_00;
+    if (area != NULL) {
+        UnlinkHitArea(area, &list[1]);
+        LinkHitArea(area, list);
+        func_02007830(&area->mUnk_2c, (Unk02003260A *) owner);
+        area->mUnk_34 = NULL;
+        area->mUnk_40 = NULL;
+        if (position != NULL) {
+            area->mUnk_00 = position->x;
+            area->mUnk_04 = position->y;
+            area->mUnk_08 = position->z;
         } else {
-            Vec3 v;
-            __clear(&v, 12);
-            n->mUnk_00 = v.x;
-            n->mUnk_04 = v.y;
-            n->mUnk_08 = v.z;
+            Vec3 zero;
+            __clear(&zero, 12);
+            area->mUnk_00 = zero.x;
+            area->mUnk_04 = zero.y;
+            area->mUnk_08 = zero.z;
         }
-        if (d != 0) {
-            n->mUnk_0c = d->x;
-            n->mUnk_10 = d->y;
-            n->mUnk_14 = d->z;
+        if (velocity != NULL) {
+            area->mUnk_0c = velocity->x;
+            area->mUnk_10 = velocity->y;
+            area->mUnk_14 = velocity->z;
         } else {
-            Vec3 v;
-            __clear(&v, 12);
-            n->mUnk_0c = v.x;
-            n->mUnk_10 = v.y;
-            n->mUnk_14 = v.z;
+            Vec3 zero;
+            __clear(&zero, 12);
+            area->mUnk_0c = zero.x;
+            area->mUnk_10 = zero.y;
+            area->mUnk_14 = zero.z;
         }
-        n->mUnk_46 = g;
-        n->mUnk_18 = e;
-        n->mUnk_20 = f;
-        n->mUnk_24 = MUL_FIXED12_ROUNDED(n->mUnk_20, n->mUnk_18);
-        n->mUnk_28 = MUL_FIXED12_ROUNDED(n->mUnk_20, n->mUnk_1c);
-        n->mUnk_44 = 0x11;
-        data_020f4588 = data_020f4588 + 1;
-        n->mUnk_4c = data_020f4588;
-        return n->mUnk_4c;
+        area->mUnk_46 = strength;
+        area->mUnk_18 = extent;
+        area->mUnk_20 = scale;
+        area->mUnk_24 = MUL_FIXED12_ROUNDED(area->mUnk_20, area->mUnk_18);
+        area->mUnk_28 = MUL_FIXED12_ROUNDED(area->mUnk_20, area->mUnk_1c);
+        area->mUnk_44 = 0x11;
+        gLastHitAreaId = gLastHitAreaId + 1;
+        area->mUnk_4c = gLastHitAreaId;
+        return area->mUnk_4c;
     }
     return 0;
 }

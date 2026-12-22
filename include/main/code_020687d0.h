@@ -3,42 +3,42 @@
 #include "types.h"
 #include "main/code_02066e28.h"
 
-struct Unk020687d0C {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
+struct EffectParticle {
+    /* 00 */ s16 mOffsetX;
+    /* 02 */ s16 mOffsetY;
     /* 04 */ u8 pad_04[4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
+    /* 08 */ u16 mColor;
+    /* 0a */ s16 mScale;
+    /* 0c */ s16 mShape;
 };
 
-struct Unk020687d0D {
+struct EffectParticleView {
     /* 00 */ u8 pad_00[0x14];
-    /* 14 */ Unk020687d0C mUnk_14;
+    /* 14 */ EffectParticle mParticle;
 };
 
-struct Unk020687d0B {
+struct ParticleEffectParams {
     /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+    /* 0c */ u16 mSpinAngle;
+    /* 0e */ u16 mFirstTiltAngle;
     /* 10 */ u8 pad_10[2];
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ Unk020687d0C mUnk_14[16];
+    /* 12 */ u16 mSecondTiltAngle;
+    /* 14 */ EffectParticle mParticles[16];
 };
 
-struct Unk02068b94B {
-    /* 00 */ s32 mUnk_00;
+struct CurveBeamParams {
+    /* 00 */ s32 mElapsedFrames;
     /* 04 */ u8 pad_04[0x10];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 14 */ s32 mStartX;
+    /* 18 */ s32 mStartY;
+    /* 1c */ s32 mStartZ;
     /* 20 */ u8 pad_20[0xc];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 2c */ s32 mEndX;
+    /* 30 */ s32 mEndY;
+    /* 34 */ s32 mEndZ;
 };
 
-void func_020687d0(PolygonEffect *a);
-void func_02068b94(PolygonEffect *a);
-void func_02068e78(void);
-void func_02068f28(PolygonEffect *a);
+void DrawParticleEffect(PolygonEffect *effect);
+void DrawCurveBeamEffect(PolygonEffect *effect);
+void DrawWhiteQuadEffect(void);
+void func_02068f28(PolygonEffect *effect);

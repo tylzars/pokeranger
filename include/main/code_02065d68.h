@@ -6,11 +6,12 @@
 
 struct Unk020f458c;
 
-void func_02065d68(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e);
-void func_02065e30(Unk020f458c *a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-s32 func_02065ef8(Unk020f458c *a, s32 b);
-void func_02065f48(Unk020f458c *a, s32 b);
-void func_02065f9c(Unk020f458c *a);
-void func_02066038(Unk020f458c *a, s32 b);
-void func_0206615c(Unk020f458c *a, s32 b);
-Unk020f458c *func_020662ec(Unk020f458c *a);
+void func_02065d68(Unk020f458c *mgr, u32 layerMask, s32 speed, s32 frameCount, s32 priority);
+void func_02065e30(Unk020f458c *mgr, u32 layerMask, s32 amplitude, s32 frequencyShift, s32 speed, s32 offsetLimit,
+                   s32 priority);
+s32 IsLineScrollLayerAffine(Unk020f458c *mgr, s32 layer);
+void func_02065f48(Unk020f458c *mgr, s32 enabled);
+void func_02065f9c(Unk020f458c *mgr);
+void UpdateLineScrollSplit(Unk020f458c *mgr, s32 layer);
+void UpdateLineScrollWave(Unk020f458c *mgr, s32 layer);
+Unk020f458c *func_020662ec(Unk020f458c *mgr);

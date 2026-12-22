@@ -141,5 +141,5 @@ typedef struct Unk020655e0 {
 typedef struct Unk020655e0C : Unk0206a318C {
 } Unk020655e0C;
 
-u8 func_020655e0(Unk020655e0 *p);
-u32 func_020655f4(Unk020655e0 *p);
+u8 IsHitEffectKept(Unk020655e0 *area);
+u32 GetHitEffectBonus(Unk020655e0 *area);

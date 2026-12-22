@@ -7,7 +7,7 @@
 
 #pragma thumb off
 
-static const s16 data_020de478[8] = {
+static const s16 gBeamJitterByVariant[8] = {
     0x0400, 0x0800, 0x0000, 0x1000, 0x1400, 0x1400, 0x1400, 0x0000,
 };
 
@@ -58,172 +58,173 @@ static inline void func_02067f04_inline11(s32 a) {
     reg_G3_MTX_POP = a;
 }
 
-void func_02067f04(Unk02068fa4 *a) {
-    Unk02068fa4_B *p = &a->mUnk_3c;
-    Unk020b2bfc v(p->mUnk_10);
-    u32 v1;
-    s32 t;
-    s32 b;
-    u32 s50;
-    s32 x3;
-    s32 m;
-    s32 c;
-    s32 k;
-    s32 i;
-    s32 y;
-    s32 z;
-    s32 d;
-    s32 h;
-    s16 y1;
-    s32 e;
-    Unk020f46b0 *g;
+void DrawJaggedBeamEffect(Unk02068fa4 *effect) {
+    Unk02068fa4_B *params = &effect->mUnk_3c;
+    Unk020b2bfc random(params->mUnk_10);
+    u32 texAddress;
+    s32 stepZ;
+    s32 lowField;
+    u32 plttAddress;
+    s32 posX;
+    s32 textureIndex;
+    s32 one;
+    s32 texHeight;
+    s32 angle;
+    s32 texT;
+    s32 posZ;
+    s32 midField;
+    s32 stepX;
+    s16 sideZ;
+    s32 highField;
+    Unk020f46b0 *effects;
 
-    b = 1;
-    k = 16;
-    d = 0;
-    e = 0;
-    g = data_020f46b0;
-    c = 1;
+    lowField = 1;
+    texHeight = 16;
+    midField = 0;
+    highField = 0;
+    effects = data_020f46b0;
+    one = 1;
 
-    switch (p->mUnk_c_0) {
+    switch (params->mUnk_c_0) {
         case 0:
-            m = c;
+            textureIndex = one;
             break;
         case 2:
-            m = 3;
+            textureIndex = 3;
             break;
         case 1:
-            m = 2;
-            k = 32;
-            b = m;
-            d = m;
-            e = c;
+            textureIndex = 2;
+            texHeight = 32;
+            lowField = textureIndex;
+            midField = textureIndex;
+            highField = one;
             break;
         case 3:
-            m = 4;
-            b = 2;
-            d = c;
+            textureIndex = 4;
+            lowField = 2;
+            midField = one;
             break;
         case 4:
-            m = 5;
-            b = 3;
-            d = 2;
-            k = 32;
-            e = c;
+            textureIndex = 5;
+            lowField = 3;
+            midField = 2;
+            texHeight = 32;
+            highField = one;
             break;
         case 5:
         case 6:
-            m = 6;
-            e = c;
-            b = 3;
-            d = 2;
-            k = 32;
+            textureIndex = 6;
+            highField = one;
+            lowField = 3;
+            midField = 2;
+            texHeight = 32;
             break;
         case 7:
-            m = 8;
+            textureIndex = 8;
             break;
     }
-    func_02066f78(g, m, &v1, &s50);
+    func_02066f78(effects, textureIndex, &texAddress, &plttAddress);
 
-    reg_G3_TEXIMAGE_PARAM = (v1 >> 3) | 0xc000000 | (b << 20) | (d << 23) | 0xb0000 | (e << 29);
-    if (p->mUnk_c_4 == 0) {
-        reg_G3_TEXPLTT_BASE = s50 >> 4;
-    } else if (p->mUnk_c_0 == 1) {
-        reg_G3_TEXPLTT_BASE = func_02066ef0(g, 1) >> 4;
+    reg_G3_TEXIMAGE_PARAM =
+        (texAddress >> 3) | 0xc000000 | (lowField << 20) | (midField << 23) | 0xb0000 | (highField << 29);
+    if (params->mUnk_c_4 == 0) {
+        reg_G3_TEXPLTT_BASE = plttAddress >> 4;
+    } else if (params->mUnk_c_0 == 1) {
+        reg_G3_TEXPLTT_BASE = func_02066ef0(effects, 1) >> 4;
     } else {
-        reg_G3_TEXPLTT_BASE = func_02066ef0(g, 0) >> 4;
+        reg_G3_TEXPLTT_BASE = func_02066ef0(effects, 0) >> 4;
     }
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
-    reg_G3_POLYGON_ATTR = 0x140000c0 | (p->mUnk_1a << 16);
+    reg_G3_POLYGON_ATTR = 0x140000c0 | (params->mUnk_1a << 16);
 
-    s32 w;
-    s16 x;
-    s32 l;
-    s32 y3;
-    s32 x2;
-    s16 x1;
-    s32 q;
-    s32 y2;
-    u32 r;
-    s32 u;
-    s16 y4;
-    s16 x4;
-    x3 = p->mUnk_00;
-    z = p->mUnk_08;
-    x4 = 0;
-    y4 = 0;
-    x = p->mUnk_16;
-    w = ((p->mUnk_0d << 2) & 0x3f) << 12;
-    x1 = ((s64) func_02067f04_inline6(p->mUnk_12) * x + 0x800) >> 12;
-    y1 = func_02067f04_inline5(x, (s16) -func_02067f04_inline7(p->mUnk_12));
-    l = 0x1000;
-    x2 = func_02067f04_inline5(l, func_02067f04_inline7(p->mUnk_12));
-    y2 = func_02067f04_inline5(l, func_02067f04_inline6(p->mUnk_12));
-    y = (k << 12) + 0x800;
+    s32 texS;
+    s16 width;
+    s32 length;
+    s32 segmentZ;
+    s32 dirX;
+    s16 sideX;
+    s32 rest;
+    s32 dirZ;
+    u32 roll;
+    s32 stepLength;
+    s16 jitterZ;
+    s16 jitterX;
+    posX = params->mUnk_00;
+    posZ = params->mUnk_08;
+    jitterX = 0;
+    jitterZ = 0;
+    width = params->mUnk_16;
+    texS = ((params->mUnk_0d << 2) & 0x3f) << 12;
+    sideX = ((s64) func_02067f04_inline6(params->mUnk_12) * width + 0x800) >> 12;
+    sideZ = func_02067f04_inline5(width, (s16) -func_02067f04_inline7(params->mUnk_12));
+    length = 0x1000;
+    dirX = func_02067f04_inline5(length, func_02067f04_inline7(params->mUnk_12));
+    dirZ = func_02067f04_inline5(length, func_02067f04_inline6(params->mUnk_12));
+    texT = (texHeight << 12) + 0x800;
     func_02067f04_inline8();
     func_02067f04_inline9(1);
-    func_02067f04_inline4(x3, p->mUnk_04, z);
-    func_02067f04_inline(w, -0x800);
-    s32 v2 = x1;
-    s32 v3 = y1;
-    func_02067f04_inline2(x2 + v2, 0, y2 + v3);
-    func_02067f04_inline(w, y);
-    y3 = z + y2;
-    x3 += x2;
-    w -= 0x8000;
-    v2 = -v2;
-    v3 = -v3;
-    func_02067f04_inline3(x2 + v2, y2 + v3);
-    func_02067f04_inline(w, y);
+    func_02067f04_inline4(posX, params->mUnk_04, posZ);
+    func_02067f04_inline(texS, -0x800);
+    s32 edgeX = sideX;
+    s32 edgeZ = sideZ;
+    func_02067f04_inline2(dirX + edgeX, 0, dirZ + edgeZ);
+    func_02067f04_inline(texS, texT);
+    segmentZ = posZ + dirZ;
+    posX += dirX;
+    texS -= 0x8000;
+    edgeX = -edgeX;
+    edgeZ = -edgeZ;
+    func_02067f04_inline3(dirX + edgeX, dirZ + edgeZ);
+    func_02067f04_inline(texS, texT);
     func_02067f04_inline3(0, 0);
-    func_02067f04_inline(w, -0x800);
+    func_02067f04_inline(texS, -0x800);
     func_02067f04_inline3(0, 0);
     func_02067f04_inline10();
     func_02067f04_inline11(1);
-    while (l < *(s32 *) &p->mUnk_1c - 0x2000) {
-        r = func_020b2bd4(&v, 16);
-        u = (r << 11 >> 4) + 0x1000;
-        h = func_02067f04_inline5(func_02067f04_inline7(p->mUnk_12), u);
-        t = func_02067f04_inline5(func_02067f04_inline6(p->mUnk_12), u);
+    while (length < *(s32 *) &params->mUnk_1c - 0x2000) {
+        roll = func_020b2bd4(&random, 16);
+        stepLength = (roll << 11 >> 4) + 0x1000;
+        stepX = func_02067f04_inline5(func_02067f04_inline7(params->mUnk_12), stepLength);
+        stepZ = func_02067f04_inline5(func_02067f04_inline6(params->mUnk_12), stepLength);
         func_02067f04_inline8();
         func_02067f04_inline9(1);
-        func_02067f04_inline4(x3, p->mUnk_04, y3);
-        func_02067f04_inline(w, -0x800);
-        func_02067f04_inline2(x1 + x4, 0, y1 + y4);
-        func_02067f04_inline(w, y);
-        func_02067f04_inline3(x4 - x1, y4 - y1);
-        w -= u << 3;
-        s16 f2 = (data_020de478[p->mUnk_c_0] * func_020b2bb8(&v, 16)) >> 4;
-        l += u;
-        x4 = func_02067f04_inline5(f2, func_02067f04_inline6(p->mUnk_12));
-        y4 = func_02067f04_inline5(f2, -func_02067f04_inline7(p->mUnk_12));
-        func_02067f04_inline(w, y);
-        func_02067f04_inline3(h + (x4 - x1), t + (y4 - y1));
-        func_02067f04_inline(w, -0x800);
-        x3 += h;
-        func_02067f04_inline3(h + (x1 + x4), t + (y1 + y4));
-        y3 += t;
+        func_02067f04_inline4(posX, params->mUnk_04, segmentZ);
+        func_02067f04_inline(texS, -0x800);
+        func_02067f04_inline2(sideX + jitterX, 0, sideZ + jitterZ);
+        func_02067f04_inline(texS, texT);
+        func_02067f04_inline3(jitterX - sideX, jitterZ - sideZ);
+        texS -= stepLength << 3;
+        s16 jitter = (gBeamJitterByVariant[params->mUnk_c_0] * func_020b2bb8(&random, 16)) >> 4;
+        length += stepLength;
+        jitterX = func_02067f04_inline5(jitter, func_02067f04_inline6(params->mUnk_12));
+        jitterZ = func_02067f04_inline5(jitter, -func_02067f04_inline7(params->mUnk_12));
+        func_02067f04_inline(texS, texT);
+        func_02067f04_inline3(stepX + (jitterX - sideX), stepZ + (jitterZ - sideZ));
+        func_02067f04_inline(texS, -0x800);
+        posX += stepX;
+        func_02067f04_inline3(stepX + (sideX + jitterX), stepZ + (sideZ + jitterZ));
+        segmentZ += stepZ;
         func_02067f04_inline10();
         func_02067f04_inline11(1);
     }
-    q = p->mUnk_1c - l;
-    if (q > 0) {
-        i = p->mUnk_12;
-        t = func_02067f04_inline5(func_02067f04_inline6(i), q);
+    rest = params->mUnk_1c - length;
+    if (rest > 0) {
+        angle = params->mUnk_12;
+        stepZ = func_02067f04_inline5(func_02067f04_inline6(angle), rest);
         func_02067f04_inline8();
         func_02067f04_inline9(1);
-        func_02067f04_inline4(x3, p->mUnk_04, y3);
-        func_02067f04_inline(w, -0x800);
-        func_02067f04_inline2(x1 + x4, 0, y1 + y4);
-        func_02067f04_inline(w, y);
-        w -= q << 3;
-        func_02067f04_inline3(x4 - x1, y4 - y1);
-        h = func_02067f04_inline5(func_02067f04_inline7(i), q);
-        func_02067f04_inline(w, y);
-        func_02067f04_inline3(h, t);
-        func_02067f04_inline(w, -0x800);
-        func_02067f04_inline3(h, t);
+        func_02067f04_inline4(posX, params->mUnk_04, segmentZ);
+        func_02067f04_inline(texS, -0x800);
+        func_02067f04_inline2(sideX + jitterX, 0, sideZ + jitterZ);
+        func_02067f04_inline(texS, texT);
+        texS -= rest << 3;
+        func_02067f04_inline3(jitterX - sideX, jitterZ - sideZ);
+        stepX = func_02067f04_inline5(func_02067f04_inline7(angle), rest);
+        func_02067f04_inline(texS, texT);
+        func_02067f04_inline3(stepX, stepZ);
+        func_02067f04_inline(texS, -0x800);
+        func_02067f04_inline3(stepX, stepZ);
         func_02067f04_inline10();
         func_02067f04_inline11(1);
     }
