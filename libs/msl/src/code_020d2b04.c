@@ -16,9 +16,9 @@ extern u8 data_020fa070[];
 extern u8 data_020fa170[];
 extern u8 data_020fa270[];
 
-int _Z13func_020d9224iPhPj(s32 fileHandle, u8 *buffer, u32 *countPtr);
-int _Z13func_020d91f0iPhPj(s32 fileHandle, u8 *buffer, u32 *countPtr);
-int _Z13func_020d91e8v(void);
+int _Z11ReadSwiLineiPhPj(s32 fileHandle, u8 *buffer, u32 *countPtr);
+int _Z13WriteSwiBytesiPhPj(s32 fileHandle, u8 *buffer, u32 *countPtr);
+int _Z14CloseSwiStreamv(void);
 
 FILE data_020f1288 = {
     2,
@@ -43,9 +43,9 @@ FILE data_020f1288 = {
     0,
     0,
     0,
-    (FileReadFunc) _Z13func_020d9224iPhPj,
-    (FileWriteFunc) _Z13func_020d91f0iPhPj,
-    (FileCloseFunc) _Z13func_020d91e8v,
+    (FileReadFunc) _Z11ReadSwiLineiPhPj,
+    (FileWriteFunc) _Z13WriteSwiBytesiPhPj,
+    (FileCloseFunc) _Z14CloseSwiStreamv,
     0,
 };
 FILE data_020f123c = {
@@ -71,9 +71,9 @@ FILE data_020f123c = {
     0,
     0,
     0,
-    (FileReadFunc) _Z13func_020d9224iPhPj,
-    (FileWriteFunc) _Z13func_020d91f0iPhPj,
-    (FileCloseFunc) _Z13func_020d91e8v,
+    (FileReadFunc) _Z11ReadSwiLineiPhPj,
+    (FileWriteFunc) _Z13WriteSwiBytesiPhPj,
+    (FileCloseFunc) _Z14CloseSwiStreamv,
     0,
 };
 FILE data_020f11f0[1] = {{
@@ -99,14 +99,14 @@ FILE data_020f11f0[1] = {{
     0,
     0,
     0,
-    (FileReadFunc) _Z13func_020d9224iPhPj,
-    (FileWriteFunc) _Z13func_020d91f0iPhPj,
-    (FileCloseFunc) _Z13func_020d91e8v,
+    (FileReadFunc) _Z11ReadSwiLineiPhPj,
+    (FileWriteFunc) _Z13WriteSwiBytesiPhPj,
+    (FileCloseFunc) _Z14CloseSwiStreamv,
     0,
 }};
 
-void func_020d8fd8(void);
-void func_020da718(void);
+void ExitBySwi(void);
+void RunGlobalDestructors(void);
 s32 func_020d5614(s32 a);
 
 s32 func_020d2cb0(void) {
@@ -136,7 +136,7 @@ void func_020d2c84(void) {
 
 void func_020d2c34(s32 a) {
     if (data_020f9e4c == 0) {
-        func_020da718();
+        RunGlobalDestructors();
         if (data_020f9e44 != 0) {
             data_020f9e44();
             data_020f9e44 = 0;
@@ -167,5 +167,5 @@ void func_020d2b04(s32 a) {
         data_020f9e40 = 0;
     }
     func_020d31f0(0);
-    func_020d8fd8();
+    ExitBySwi();
 }

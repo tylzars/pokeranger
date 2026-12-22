@@ -7,66 +7,66 @@
 extern "C" Unk020da588 __exception_table_start__;
 extern "C" Unk020da588 __exception_table_end__;
 
-u32 func_020d9150(Unk020da588D *a, Unk020da588B *b) {
-    s32 c;
-    u32 *p;
-    s32 i;
-    c = a->mUnk_1c.mUnk_44;
-    i = 15;
-    p = (u32 *) (a->mUnk_18 + c - ((a->mUnk_1c.mUnk_4e != 0) ? (16) : (0)));
+u32 UnwindFrame(Unk020da588D *state, Unk020da588B *info) {
+    s32 frameSize;
+    u32 *stack;
+    s32 reg;
+    frameSize = state->mUnk_1c.mUnk_44;
+    reg = 15;
+    stack = (u32 *) (state->mUnk_18 + frameSize - ((state->mUnk_1c.mUnk_4e != 0) ? (16) : (0)));
     do {
-        if (a->mUnk_1c.mUnk_4c & 1 << i) {
-            a->mUnk_1c.mUnk_00[i] = *(--p);
+        if (state->mUnk_1c.mUnk_4c & 1 << reg) {
+            state->mUnk_1c.mUnk_00[reg] = *(--stack);
         }
-    } while (--i >= 0);
-    a->mUnk_14 = a->mUnk_18 + c;
-    return a->mUnk_1c.mUnk_00[14];
+    } while (--reg >= 0);
+    state->mUnk_14 = state->mUnk_18 + frameSize;
+    return state->mUnk_1c.mUnk_00[14];
 }
 
-void func_020d90b0(Unk020da588D *a, Unk020da588B *b) {
-    u8 *p;
-    u32 c;
-    u32 d;
-    u32 e;
+void ReadFrameHeader(Unk020da588D *state, Unk020da588B *info) {
+    u8 *cursor;
+    u32 flags;
+    u32 hasFramePointer;
+    u32 frameInLowReg;
 
-    p = b->mUnk_04;
-    c = *p;
-    d = c & 0x40;
-    a->mUnk_1c.mUnk_4f = d != 0;
-    a->mUnk_1c.mUnk_4e = (c & 0x20) != 0;
-    e = c & 0x80;
-    a->mUnk_1c.mUnk_50 = e != 0;
-    a->mUnk_1c.mUnk_4c = p[1] << 4;
-    a->mUnk_1c.mUnk_4c |= 0x4000;
-    p = func_020d9284(p + 2, &a->mUnk_1c.mUnk_44);
-    if (d != 0) {
-        func_020d9284(p, &a->mUnk_1c.mUnk_48);
+    cursor = info->mUnk_04;
+    flags = *cursor;
+    hasFramePointer = flags & 0x40;
+    state->mUnk_1c.mUnk_4f = hasFramePointer != 0;
+    state->mUnk_1c.mUnk_4e = (flags & 0x20) != 0;
+    frameInLowReg = flags & 0x80;
+    state->mUnk_1c.mUnk_50 = frameInLowReg != 0;
+    state->mUnk_1c.mUnk_4c = cursor[1] << 4;
+    state->mUnk_1c.mUnk_4c |= 0x4000;
+    cursor = ReadPackedUnsigned(cursor + 2, &state->mUnk_1c.mUnk_44);
+    if (hasFramePointer != 0) {
+        ReadPackedUnsigned(cursor, &state->mUnk_1c.mUnk_48);
     }
-    if (d != 0) {
-        if (e != 0) {
-            a->mUnk_18 = a->mUnk_1c.mUnk_00[7];
+    if (hasFramePointer != 0) {
+        if (frameInLowReg != 0) {
+            state->mUnk_18 = state->mUnk_1c.mUnk_00[7];
         } else {
-            a->mUnk_18 = a->mUnk_1c.mUnk_00[11];
+            state->mUnk_18 = state->mUnk_1c.mUnk_00[11];
         }
     } else {
-        a->mUnk_18 = a->mUnk_14;
+        state->mUnk_18 = state->mUnk_14;
     }
 }
 
-extern "C" s32 __FindExceptionTable(Unk020da588B *a, u32 b) {
-    a->mUnk_0c = &__exception_table_start__;
-    a->mUnk_10 = &__exception_table_end__;
-    return 1;
+extern "C" s32 __FindExceptionTable(Unk020da588B *info, u32 address) {
+    info->mUnk_0c = &__exception_table_start__;
+    info->mUnk_10 = &__exception_table_end__;
+    return TRUE;
 }
 
-u8 *func_020d9060(u8 *a) {
-    u8 c;
-    u32 d;
+u8 *SkipFrameHeader(u8 *data) {
+    u8 flags;
+    u32 value;
 
-    c = *a;
-    a = func_020d9284(a + 2, &d);
-    if (c & 0x40) {
-        a = func_020d9284(a, &d);
+    flags = *data;
+    data = ReadPackedUnsigned(data + 2, &value);
+    if (flags & 0x40) {
+        data = ReadPackedUnsigned(data, &value);
     }
-    return a;
+    return data;
 }

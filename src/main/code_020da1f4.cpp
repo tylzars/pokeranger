@@ -3,136 +3,137 @@
 #include "main/code_020d91e8.h"
 #include "main/code_020da5a4.h"
 #include "main/code_020da9a4.h"
+#include "main/code_020d9978.h"
 
 #pragma thumb off
 #pragma optimize_for_size off
 
-static inline u8 func_020da1f4_inline(u8 *p) {
-    return *p & 0x1f;
+static inline u8 GetActionCode(u8 *cursor) {
+    return *cursor & EXCEPTION_ACTION_CODE_MASK;
 }
 
-u8 func_020da1f4(Unk020da588E *a) {
-    Unk020da588D *d;
-    u8 r;
-    u8 *q;
-    Unk020da1f4B w;
-    Unk020da588B *b;
+u8 AdvanceUnwindAction(Unk020da588E *walk) {
+    Unk020da588D *state;
+    u8 code;
+    u8 *cursor;
+    ActionOperands operands;
+    Unk020da588B *info;
 
-    d = &a->mUnk_18;
+    state = &walk->mUnk_18;
     for (;;) {
-        q = a->mUnk_00.mUnk_08;
-        if (q == 0 || (*q & 0x80) != 0) {
-            func_020da5a4(func_020d9150(d, &a->mUnk_00), &a->mUnk_00);
-            if (a->mUnk_00.mUnk_04 == 0) {
-                func_020da9a4();
+        cursor = walk->mUnk_00.mUnk_08;
+        if (cursor == NULL || (*cursor & EXCEPTION_ACTION_LAST) != 0) {
+            LookupUnwindInfo(UnwindFrame(state, &walk->mUnk_00), &walk->mUnk_00);
+            if (walk->mUnk_00.mUnk_04 == NULL) {
+                CallTerminateHandler();
             }
-            func_020d90b0(d, &a->mUnk_00);
-            if (a->mUnk_00.mUnk_08 == 0) {
+            ReadFrameHeader(state, &walk->mUnk_00);
+            if (walk->mUnk_00.mUnk_08 == NULL) {
                 continue;
             }
             break;
         }
-        switch (((Unk020da1f4C *) q)->mUnk_00 & 0x1f) {
-            case 2:
-                q = func_020d931c(q + 1, &w.mUnk_00);
-                a->mUnk_00.mUnk_08 = q + 4;
+        switch (((ActionByte *) cursor)->mCodeFlags & EXCEPTION_ACTION_CODE_MASK) {
+            case EXCEPTION_ACTION_DESTROY_LOCAL:
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_00);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
-            case 3:
-                q = func_020d931c(q + 1, &w.mUnk_04);
-                q = func_020d931c(q, &w.mUnk_08);
-                a->mUnk_00.mUnk_08 = q + 4;
+            case EXCEPTION_ACTION_DESTROY_LOCAL_IF:
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_04);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_08);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
-            case 4:
-                q = func_020d931c(q + 1, &w.mUnk_0c);
-                a->mUnk_00.mUnk_08 = q + 4;
+            case EXCEPTION_ACTION_DESTROY_POINTEE:
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_0c);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
-            case 5:
-                q = func_020d931c(q + 1, &w.mUnk_10);
-                q = func_020d9284(q, &w.mUnk_14);
-                q = func_020d9284(q, &w.mUnk_18);
-                a->mUnk_00.mUnk_08 = q + 4;
+            case EXCEPTION_ACTION_DESTROY_ARRAY:
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_10);
+                cursor = ReadPackedUnsigned(cursor, &operands.mUnk_14);
+                cursor = ReadPackedUnsigned(cursor, &operands.mUnk_18);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
-            case 6:
-                q = func_020d931c(q + 1, &w.mUnk_1c);
-                q = func_020d931c(q, &w.mUnk_20);
-                a->mUnk_00.mUnk_08 = q + 4;
+            case EXCEPTION_ACTION_DESTROY_FLAG_ZERO:
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_1c);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_20);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
-            case 7:
-                q = func_020d931c(q + 1, &w.mUnk_24);
-                q = func_020d931c(q, &w.mUnk_28);
-                a->mUnk_00.mUnk_08 = q + 4;
+            case EXCEPTION_ACTION_DESTROY_PART:
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_24);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_28);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
-            case 8:
-                q = func_020d931c(q + 1, &w.mUnk_2c);
-                q = func_020d931c(q, &w.mUnk_30);
-                q = func_020d931c(q, &w.mUnk_34);
-                a->mUnk_00.mUnk_08 = q + 4;
+            case EXCEPTION_ACTION_DESTROY_PART_IF:
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_2c);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_30);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_34);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
-            case 9:
-                q = func_020d931c(q + 1, &w.mUnk_38);
-                q = func_020d931c(q, &w.mUnk_3c);
-                q = func_020d9284(q, &w.mUnk_40);
-                q = func_020d9284(q, &w.mUnk_44);
-                a->mUnk_00.mUnk_08 = q + 4;
+            case EXCEPTION_ACTION_DESTROY_PART_ARRAY:
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_38);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_3c);
+                cursor = ReadPackedUnsigned(cursor, &operands.mUnk_40);
+                cursor = ReadPackedUnsigned(cursor, &operands.mUnk_44);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
-            case 10:
-                q = func_020d931c(q + 1, &w.mUnk_48);
-                a->mUnk_00.mUnk_08 = q + 4;
+            case EXCEPTION_ACTION_CALL_ON_POINTER:
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_48);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
-            case 11:
-                q = func_020d931c(q + 1, &w.mUnk_4c);
-                q = func_020d931c(q, &w.mUnk_50);
-                a->mUnk_00.mUnk_08 = q + 4;
+            case EXCEPTION_ACTION_CALL_ON_POINTER_IF:
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_4c);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_50);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
-            case 12:
-                q = func_020d9284(q + 5, &w.mUnk_54);
-                q = func_020d931c(q, &w.mUnk_58);
-                a->mUnk_00.mUnk_08 = q;
+            case EXCEPTION_ACTION_CATCH_BLOCK:
+                cursor = ReadPackedUnsigned(cursor + 5, &operands.mUnk_54);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_58);
+                walk->mUnk_00.mUnk_08 = cursor;
                 break;
-            case 13:
-                q = func_020d931c(q + 1, &w.mUnk_5c);
-                a->mUnk_00.mUnk_08 = q;
+            case EXCEPTION_ACTION_ACTIVE_CATCH:
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_5c);
+                walk->mUnk_00.mUnk_08 = cursor;
                 break;
-            case 15:
-                q = func_020d9284(q + 1, &w.mUnk_60);
-                q = func_020d9284(q, &w.mUnk_64);
-                q = func_020d931c(q, &w.mUnk_68);
-                a->mUnk_00.mUnk_08 = q + w.mUnk_60 * 4;
+            case EXCEPTION_ACTION_SPEC:
+                cursor = ReadPackedUnsigned(cursor + 1, &operands.mTypeCount);
+                cursor = ReadPackedUnsigned(cursor, &operands.mUnk_64);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_68);
+                walk->mUnk_00.mUnk_08 = cursor + operands.mTypeCount * 4;
                 break;
             case 16:
-                q = func_020d931c(q + 1, &w.mUnk_6c);
-                q = func_020d931c(q, &w.mUnk_70);
-                w.mUnk_78 = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
-                q = func_020d931c(q + 4, &w.mUnk_74);
-                a->mUnk_00.mUnk_08 = q + 4;
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_6c);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_70);
+                operands.mUnk_78 = cursor[0] | (cursor[1] << 8) | (cursor[2] << 16) | (cursor[3] << 24);
+                cursor = ReadPackedSigned(cursor + 4, &operands.mUnk_74);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
             case 17:
-                q = func_020d931c(q + 1, &w.mUnk_7c);
-                q = func_020d931c(q, &w.mUnk_84);
-                q = func_020d931c(q + 1, &w.mUnk_80);
-                q = func_020d931c(q, &w.mUnk_88);
-                a->mUnk_00.mUnk_08 = q + 4;
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_7c);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_84);
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_80);
+                cursor = ReadPackedSigned(cursor, &operands.mUnk_88);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
             case 18:
-                q = func_020d931c(q + 1, &w.mUnk_8c);
-                q = func_020d931c(q + 1, &w.mUnk_90);
-                q = func_020d9284(q, &w.mUnk_94);
-                a->mUnk_00.mUnk_08 = q + 4;
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_8c);
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_90);
+                cursor = ReadPackedUnsigned(cursor, &operands.mUnk_94);
+                walk->mUnk_00.mUnk_08 = cursor + 4;
                 break;
             case 19:
-                q = func_020d931c(q + 1, &w.mUnk_98);
-                a->mUnk_00.mUnk_08 = q;
+                cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_98);
+                walk->mUnk_00.mUnk_08 = cursor;
                 break;
             default:
-                func_020da9a4();
+                CallTerminateHandler();
                 break;
         }
         break;
     }
-    b = &a->mUnk_00;
-    while ((r = func_020da1f4_inline(b->mUnk_08)) == 1) {
-        func_020d931c(b->mUnk_08 + 1, &w.mUnk_9c);
-        b->mUnk_08 += w.mUnk_9c;
+    info = &walk->mUnk_00;
+    while ((code = GetActionCode(info->mUnk_08)) == EXCEPTION_ACTION_BRANCH) {
+        ReadPackedSigned(info->mUnk_08 + 1, &operands.mBranchOffset);
+        info->mUnk_08 += operands.mBranchOffset;
     }
-    return r;
+    return code;
 }

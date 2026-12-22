@@ -49,7 +49,7 @@ void func_020011fc() {
             Unk020011fcA g = (Unk020011fcA) system->mUnk_146e8;
             reg_G3_SWAP_BUFFERS = system->mUnk_146e4 | ((u32) g << 1);
             if (data_020f500c != NULL) {
-                func_020b7df0();
+                UpdateSound();
             }
             if (resetArmed != 0) {
                 if (((u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff) &

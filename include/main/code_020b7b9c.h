@@ -12,9 +12,9 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
-void func_020b7b9c(Unk020f500c *a, NNSSndSeqPlayer **b, s32 c, ...);
-void func_020b7bcc(Unk020f500c *a, NNSSndSeqPlayer **b, s32 c, ...);
-void func_020b7bf0(Unk020f500c *a, NNSSndSeqPlayer **b, s32 c, ...);
-s32 func_020b7c0c(Unk020f500c *a, NNSSndSeqPlayer **b);
-void func_020b7c28(Unk020f500c *a, NNSSndSeqPlayer **b, u32 c, ...);
-s32 func_020b7c44(Unk020f500c *a, NNSSndSeqPlayer **b, u32 c, u32 d, ...);
+void func_020b7b9c(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pan, ...);
+void func_020b7bcc(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pitch, ...);
+void func_020b7bf0(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 volume, ...);
+s32 func_020b7c0c(Unk020f500c *sound, NNSSndSeqPlayer **handle);
+void func_020b7c28(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 fadeFrames, ...);
+s32 func_020b7c44(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 seqArcNo, u32 index, ...);

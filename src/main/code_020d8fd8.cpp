@@ -5,6 +5,6 @@
 
 extern "C" void SwiCall24(void);
 
-void func_020d8fd8(void) {
+void ExitBySwi(void) {
     SwiCall24();
 }

@@ -5,220 +5,220 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-u8 *func_020d3fc0(double a, u8 *b, Unk020d4de0 c) {
-    Unk020d4738 d;
-    Unk020d4618 e;
-    u8 *p;
-    s32 f;
-    s32 g;
-    s32 t;
-    s32 h;
-    s32 u;
-    s32 i;
-    s32 j;
-    s32 k;
-    u8 *q;
-    s32 m;
-    s32 n;
-    s32 o;
-    s32 r;
-    s32 l;
-    s32 s;
+u8 *FormatDouble(double value, u8 *bufferEnd, Unk020d4de0 spec) {
+    Unk020d4738 request;
+    Unk020d4618 number;
+    u8 *text;
+    s32 conversion;
+    s32 precision;
+    s32 signMode;
+    s32 alternate;
+    s32 exponent;
+    s32 expValue;
+    s32 expDigits;
+    s32 intDigits;
+    u8 *digit;
+    s32 fracDigits;
+    s32 zeros;
+    s32 written;
+    s32 intWritten;
+    s32 expSign;
+    s32 pad;
 
-    f = c.mUnk_05;
-    g = (s32) c.mUnk_12;
-    h = c.mUnk_03;
-    t = c.mUnk_01;
-    d.mUnk_00 = 0;
-    d.mUnk_02 = 32;
-    func_020d5ef4(&d, a, &e);
-    q = e.mUnk_05 + e.mUnk_04;
-    while (e.mUnk_04 > 1 && *--q == '0') {
-        e.mUnk_04--;
-        e.mUnk_02++;
+    conversion = spec.mUnk_05;
+    precision = (s32) spec.mUnk_12;
+    alternate = spec.mUnk_03;
+    signMode = spec.mUnk_01;
+    request.mUnk_00 = 0;
+    request.mUnk_02 = 32;
+    func_020d5ef4(&request, value, &number);
+    digit = number.mUnk_05 + number.mUnk_04;
+    while (number.mUnk_04 > 1 && *--digit == '0') {
+        number.mUnk_04--;
+        number.mUnk_02++;
     }
-    switch (e.mUnk_05[0]) {
+    switch (number.mUnk_05[0]) {
         case '0':
-            e.mUnk_02 = 0;
+            number.mUnk_02 = 0;
             break;
         case 'I':
-            if (a < 0.0) {
-                p = b - 5;
-                if ((f < 0 || f >= 128) ? 0 : data_020e3d38[f] & 0x200) {
-                    func_020d59ac((char *) p, data_020f14ac);
+            if (value < 0.0) {
+                text = bufferEnd - 5;
+                if ((conversion < 0 || conversion >= 128) ? 0 : data_020e3d38[conversion] & 0x200) {
+                    func_020d59ac((char *) text, gUpperNegInfText);
                 } else {
-                    func_020d59ac((char *) p, data_020f14b4);
+                    func_020d59ac((char *) text, gLowerNegInfText);
                 }
             } else {
-                p = b - 4;
-                if ((f < 0 || f >= 128) ? 0 : data_020e3d38[f] & 0x200) {
-                    func_020d59ac((char *) p, data_020f14bc);
+                text = bufferEnd - 4;
+                if ((conversion < 0 || conversion >= 128) ? 0 : data_020e3d38[conversion] & 0x200) {
+                    func_020d59ac((char *) text, gUpperInfText);
                 } else {
-                    func_020d59ac((char *) p, data_020f14c0);
+                    func_020d59ac((char *) text, gLowerInfText);
                 }
             }
-            return p;
+            return text;
         case 'N':
-            if (e.mUnk_00 != 0) {
-                p = b - 5;
-                if ((f < 0 || f >= 128) ? 0 : data_020e3d38[f] & 0x200) {
-                    func_020d59ac((char *) p, data_020f14c4);
+            if (number.mUnk_00 != 0) {
+                text = bufferEnd - 5;
+                if ((conversion < 0 || conversion >= 128) ? 0 : data_020e3d38[conversion] & 0x200) {
+                    func_020d59ac((char *) text, gUpperNegNanText);
                 } else {
-                    func_020d59ac((char *) p, data_020f14cc);
+                    func_020d59ac((char *) text, gLowerNegNanText);
                 }
             } else {
-                p = b - 4;
-                if ((f < 0 || f >= 128) ? 0 : data_020e3d38[f] & 0x200) {
-                    func_020d59ac((char *) p, data_020f14d4);
+                text = bufferEnd - 4;
+                if ((conversion < 0 || conversion >= 128) ? 0 : data_020e3d38[conversion] & 0x200) {
+                    func_020d59ac((char *) text, gUpperNanText);
                 } else {
-                    func_020d59ac((char *) p, data_020f14d8);
+                    func_020d59ac((char *) text, gLowerNanText);
                 }
             }
-            return p;
+            return text;
         default:
             break;
     }
-    p = b;
-    e.mUnk_02 = e.mUnk_02 + (e.mUnk_04 - 1);
-    *--p = 0;
-    switch (f) {
+    text = bufferEnd;
+    number.mUnk_02 = number.mUnk_02 + (number.mUnk_04 - 1);
+    *--text = 0;
+    switch (conversion) {
         case 'g':
         case 'G':
-            if (e.mUnk_04 > g) {
-                func_020d4618(&e, g);
+            if (number.mUnk_04 > precision) {
+                RoundDecimal(&number, precision);
             }
-            u = e.mUnk_02;
-            if (u < -4 || u >= g) {
-                if (h != 0) {
-                    g = g - 1;
+            exponent = number.mUnk_02;
+            if (exponent < -4 || exponent >= precision) {
+                if (alternate != 0) {
+                    precision = precision - 1;
                 } else {
-                    g = e.mUnk_04 - 1;
+                    precision = number.mUnk_04 - 1;
                 }
-                f = f == 'g' ? 'e' : 'E';
+                conversion = conversion == 'g' ? 'e' : 'E';
             } else {
-                if (h != 0) {
-                    g = g - (u + 1);
+                if (alternate != 0) {
+                    precision = precision - (exponent + 1);
                     goto L_fixed;
                 }
-                g = e.mUnk_04 - (u + 1);
-                if (g < 0) {
-                    g = 0;
+                precision = number.mUnk_04 - (exponent + 1);
+                if (precision < 0) {
+                    precision = 0;
                 }
                 goto L_fixed;
             }
         case 'e':
         case 'E':
-            if (e.mUnk_04 > g + 1) {
-                func_020d4618(&e, g + 1);
+            if (number.mUnk_04 > precision + 1) {
+                RoundDecimal(&number, precision + 1);
             }
-            i = e.mUnk_02;
-            l = '+';
-            if (i < 0) {
-                i = -i;
-                l = '-';
+            expValue = number.mUnk_02;
+            expSign = '+';
+            if (expValue < 0) {
+                expValue = -expValue;
+                expSign = '-';
             }
-            for (j = 0; i != 0 || j < 2; j++) {
-                *--p = i % 10 + '0';
-                i = i / 10;
+            for (expDigits = 0; expValue != 0 || expDigits < 2; expDigits++) {
+                *--text = expValue % 10 + '0';
+                expValue = expValue / 10;
             }
-            *--p = l;
-            *--p = f;
-            if (g + (b - p) > 509) {
-                return 0;
+            *--text = expSign;
+            *--text = conversion;
+            if (precision + (bufferEnd - text) > 509) {
+                return NULL;
             }
-            if (e.mUnk_04 < g + 1) {
-                s = g + 2 - e.mUnk_04;
-                while (--s != 0) {
-                    *--p = '0';
+            if (number.mUnk_04 < precision + 1) {
+                pad = precision + 2 - number.mUnk_04;
+                while (--pad != 0) {
+                    *--text = '0';
                 }
             }
-            q = e.mUnk_05 + e.mUnk_04;
-            s = e.mUnk_04;
-            while (--s != 0) {
-                *--p = *--q;
+            digit = number.mUnk_05 + number.mUnk_04;
+            pad = number.mUnk_04;
+            while (--pad != 0) {
+                *--text = *--digit;
             }
-            if (g != 0 || h != 0) {
-                *--p = '.';
+            if (precision != 0 || alternate != 0) {
+                *--text = '.';
             }
-            *--p = e.mUnk_05[0];
-            if (e.mUnk_00 != 0) {
-                *--p = '-';
-            } else if (t == 1) {
-                *--p = '+';
-            } else if (t == 2) {
-                *--p = ' ';
+            *--text = number.mUnk_05[0];
+            if (number.mUnk_00 != 0) {
+                *--text = '-';
+            } else if (signMode == 1) {
+                *--text = '+';
+            } else if (signMode == 2) {
+                *--text = ' ';
             }
             break;
         case 'f':
         case 'F':
         L_fixed:
-            k = e.mUnk_02;
-            m = e.mUnk_04 - k - 1;
-            if (m < 0) {
-                m = 0;
+            intDigits = number.mUnk_02;
+            fracDigits = number.mUnk_04 - intDigits - 1;
+            if (fracDigits < 0) {
+                fracDigits = 0;
             }
-            if (m > g) {
-                m = m - g;
-                func_020d4618(&e, e.mUnk_04 - m);
-                k = e.mUnk_02;
-                m = e.mUnk_04 - k - 1;
-                if (m < 0) {
-                    m = 0;
+            if (fracDigits > precision) {
+                fracDigits = fracDigits - precision;
+                RoundDecimal(&number, number.mUnk_04 - fracDigits);
+                intDigits = number.mUnk_02;
+                fracDigits = number.mUnk_04 - intDigits - 1;
+                if (fracDigits < 0) {
+                    fracDigits = 0;
                 }
             }
-            k = k + 1;
-            if (k < 0) {
-                k = 0;
+            intDigits = intDigits + 1;
+            if (intDigits < 0) {
+                intDigits = 0;
             }
-            if (k + m > 509) {
-                return 0;
+            if (intDigits + fracDigits > 509) {
+                return NULL;
             }
-            q = e.mUnk_05 + e.mUnk_04;
-            n = g - m;
-            o = 0;
-            if (n > 0) {
+            digit = number.mUnk_05 + number.mUnk_04;
+            zeros = precision - fracDigits;
+            written = 0;
+            if (zeros > 0) {
                 do {
-                    *--p = '0';
-                    o++;
-                } while (o < n);
+                    *--text = '0';
+                    written++;
+                } while (written < zeros);
             }
-            o = 0;
-            while (o < m && o < e.mUnk_04) {
-                *--p = *--q;
-                o++;
+            written = 0;
+            while (written < fracDigits && written < number.mUnk_04) {
+                *--text = *--digit;
+                written++;
             }
-            if (o < m) {
+            if (written < fracDigits) {
                 do {
-                    *--p = '0';
-                    o++;
-                } while (o < m);
+                    *--text = '0';
+                    written++;
+                } while (written < fracDigits);
             }
-            if (g != 0 || h != 0) {
-                *--p = '.';
+            if (precision != 0 || alternate != 0) {
+                *--text = '.';
             }
-            if (k != 0) {
-                r = 0;
-                if (k - e.mUnk_04 > 0) {
+            if (intDigits != 0) {
+                intWritten = 0;
+                if (intDigits - number.mUnk_04 > 0) {
                     do {
-                        *--p = '0';
-                        r++;
-                    } while (r < k - e.mUnk_04);
+                        *--text = '0';
+                        intWritten++;
+                    } while (intWritten < intDigits - number.mUnk_04);
                 }
-                while (r < k) {
-                    *--p = *--q;
-                    r++;
+                while (intWritten < intDigits) {
+                    *--text = *--digit;
+                    intWritten++;
                 }
             } else {
-                *--p = '0';
+                *--text = '0';
             }
-            if (e.mUnk_00 != 0) {
-                *--p = '-';
-            } else if (t == 1) {
-                *--p = '+';
-            } else if (t == 2) {
-                *--p = ' ';
+            if (number.mUnk_00 != 0) {
+                *--text = '-';
+            } else if (signMode == 1) {
+                *--text = '+';
+            } else if (signMode == 2) {
+                *--text = ' ';
             }
             break;
     }
-    return p;
+    return text;
 }

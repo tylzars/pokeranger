@@ -24,7 +24,7 @@ void NopAfterVBlankIntr() {}
 
 void RunVBlankIntr() {
     if (data_020f5008 != NULL) {
-        func_020b6524(data_020f5008);
+        FlushCallQueue(data_020f5008);
     }
     if (gVBlankCallback != NULL) {
         gVBlankCallback();

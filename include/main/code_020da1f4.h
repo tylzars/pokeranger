@@ -3,7 +3,7 @@
 #include "types.h"
 #include "swi_runtime_support_4.h"
 
-struct Unk020da1f4B {
+struct ActionOperands {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -28,7 +28,7 @@ struct Unk020da1f4B {
     /* 54 */ u32 mUnk_54;
     /* 58 */ s32 mUnk_58;
     /* 5c */ s32 mUnk_5c;
-    /* 60 */ u32 mUnk_60;
+    /* 60 */ u32 mTypeCount;
     /* 64 */ u32 mUnk_64;
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
@@ -43,11 +43,11 @@ struct Unk020da1f4B {
     /* 90 */ s32 mUnk_90;
     /* 94 */ u32 mUnk_94;
     /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
+    /* 9c */ s32 mBranchOffset;
 };
 
-struct Unk020da1f4C {
-    /* 00 */ u8 mUnk_00;
+struct ActionByte {
+    /* 00 */ u8 mCodeFlags;
 };
 
-extern "C" u8 func_020da1f4(Unk020da588E *a);
+extern "C" u8 AdvanceUnwindAction(Unk020da588E *a);

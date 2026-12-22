@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-static ScrollPathNode gScrollPathNode = {(ScrollPathPoint *) &data_020f44d8, 0, 0, 0};
+static ScrollPathNode gScrollPathNode = {(ScrollPathPoint *) &gScrollPathPoints, 0, 0, 0};
 static ScrollPathNode *gScrollPathRoots[2] = {&gScrollPathNode, 0};
 static ScrollPathSet gScrollPathSet = {gScrollPathRoots, 0, 0, 0};
 

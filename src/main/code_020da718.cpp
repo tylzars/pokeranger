@@ -5,18 +5,18 @@
 #pragma optimize_for_size off
 
 void func_020da768(void) {
-    void (**p)(void);
+    void (**entry)(void);
 
-    for (p = __sinit__; p != 0 && *p != 0; p++) {
-        (*p)();
+    for (entry = __sinit__; entry != NULL && *entry != NULL; entry++) {
+        (*entry)();
     }
 }
 
-void func_020da718(void) {
-    Unk020da984 *p;
+void RunGlobalDestructors(void) {
+    Unk020da984 *entry;
 
-    while ((p = gGlobalDestructorChain) != 0) {
-        gGlobalDestructorChain = p->mUnk_00;
-        ((void (*)(u32, s32)) p->mUnk_04)(p->mUnk_08, -1);
+    while ((entry = gGlobalDestructorChain) != NULL) {
+        gGlobalDestructorChain = entry->mUnk_00;
+        ((void (*)(u32, s32)) entry->mUnk_04)(entry->mUnk_08, -1);
     }
 }

@@ -2,62 +2,63 @@
 
 #pragma thumb off
 
-char *func_020d59ac(char *h, const char *s) {
-    u8 *a = (u8 *) h;
-    const u8 *b = (const u8 *) s;
-    u8 *d;
-    u32 f;
-    u32 g;
-    u32 w;
-    u32 y;
-    u32 z;
-    u32 t;
+char *func_020d59ac(char *dest, const char *src) {
+    u8 *destBytes = (u8 *) dest;
+    const u8 *srcBytes = (const u8 *) src;
+    u8 *out;
+    u32 srcAlign;
+    u32 destAlign;
+    u32 word;
+    u32 magic;
+    u32 highBits;
+    u32 zeroBits;
 
-    d = a;
-    f = (u32) b & 3;
-    g = (u32) a & 3;
-    if (g != f) {
+    out = destBytes;
+    srcAlign = (u32) srcBytes & 3;
+    destAlign = (u32) destBytes & 3;
+    if (destAlign != srcAlign) {
         goto L_bytes;
     }
-    if (f != 0) {
-        *d = *b;
-        if (*d == 0) {
-            return (char *) a;
+    if (srcAlign != 0) {
+        *out = *srcBytes;
+        if (*out == 0) {
+            return (char *) destBytes;
         }
-        f = 3 - f;
-        if (f != 0) {
+        srcAlign = 3 - srcAlign;
+        if (srcAlign != 0) {
             do {
-                *++d = *++b;
-                if (*d == 0) {
-                    return (char *) a;
+                *++out = *++srcBytes;
+                if (*out == 0) {
+                    return (char *) destBytes;
                 }
-                f--;
-            } while (f != 0);
+                srcAlign--;
+            } while (srcAlign != 0);
         }
-        d++;
-        b++;
+        out++;
+        srcBytes++;
     }
-    w = *(u32 *) b;
-    y = 0xfefefeff;
-    z = 0x80808080;
-    t = (w + y) & z;
-    if (t != 0) {
+    word = *(u32 *) srcBytes;
+// Added to a word and masked, these flag a word that may hold a zero byte
+    magic = 0xfefefeff;
+    highBits = 0x80808080;
+    zeroBits = (word + magic) & highBits;
+    if (zeroBits != 0) {
         goto L_bytes;
     }
-    d -= 4;
+    out -= 4;
     do {
-        *(u32 *) (d += 4) = w;
-        w = *(u32 *) (b += 4);
-        t = (w + y) & z;
-    } while (t == 0);
-    d += 4;
+        *(u32 *) (out += 4) = word;
+        word = *(u32 *) (srcBytes += 4);
+        zeroBits = (word + magic) & highBits;
+    } while (zeroBits == 0);
+    out += 4;
 L_bytes:
-    *d = *b;
-    if (*d == 0) {
-        return (char *) a;
+    *out = *srcBytes;
+    if (*out == 0) {
+        return (char *) destBytes;
     }
     do {
-        *++d = *++b;
-    } while (*d != 0);
-    return (char *) a;
+        *++out = *++srcBytes;
+    } while (*out != 0);
+    return (char *) destBytes;
 }

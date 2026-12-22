@@ -5,26 +5,26 @@
 #pragma optimize_for_size off
 #pragma exceptions on
 
-void func_020daa78(void *a, u32 b, u32 c, void (*d)(void *)) {
-    u8 *p;
+void DestroyArrayElements(void *array, u32 count, u32 size, void (*destructor)(void *)) {
+    u8 *element;
 
-    if (d == 0) {
+    if (destructor == NULL) {
         return;
     }
-    p = (u8 *) a + b * c;
+    element = (u8 *) array + count * size;
     try {
-        for (; b != 0; b--) {
-            p -= c;
-            d(p);
+        for (; count != 0; count--) {
+            element -= size;
+            destructor(element);
         }
     } catch (...) {
         try {
-            for (b--; b != 0; b--) {
-                p -= c;
-                d(p);
+            for (count--; count != 0; count--) {
+                element -= size;
+                destructor(element);
             }
         } catch (...) {
-            func_020da9a4();
+            CallTerminateHandler();
         }
         throw;
     }

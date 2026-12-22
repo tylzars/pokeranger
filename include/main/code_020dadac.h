@@ -5,52 +5,56 @@
 namespace std {
 class type_info;
 }
+// Low bits and shift of a base entry offset word
+#define BASE_VIRTUAL 1
+#define BASE_PUBLIC 2
+#define BASE_OFFSET_SHIFT 8
 
-struct Unk020dadacB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ std::type_info *mUnk_04;
+struct VtablePrefix {
+    /* 00 */ s32 mOffsetToTop;
+    /* 04 */ std::type_info *mTypeInfo;
 };
 
-struct Unk020dadacC;
+struct ClassTypeView;
 
-struct Unk020dadacD {
-    /* 00 */ Unk020dadacC *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct BaseEntry {
+    /* 00 */ ClassTypeView *mType;
+    /* 04 */ s32 mOffsetFlags;
 };
 
-struct Unk020dadacC {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ std::type_info *mUnk_04;
-    /* 08 */ Unk020dadacC *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ Unk020dadacD mUnk_10[1];
+struct ClassTypeView {
+    /* 00 */ u8 *mVtable;
+    /* 04 */ std::type_info *mName;
+    /* 08 */ ClassTypeView *mBaseType;
+    /* 0c */ s32 mBaseCount;
+    /* 10 */ BaseEntry mBases[1];
 };
 
-struct Unk020dadacE {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ std::type_info *mUnk_04;
-    /* 08 */ std::type_info *mUnk_08;
-    /* 0c */ u8 *mUnk_0c;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
-    /* 14 */ u8 *mUnk_14;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1c */ u8 *mUnk_1c;
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
+struct CastSearch {
+    /* 00 */ u8 *mSource;
+    /* 04 */ std::type_info *mSourceType;
+    /* 08 */ std::type_info *mTargetType;
+    /* 0c */ u8 *mTarget;
+    /* 10 */ u8 mTargetPublic;
+    /* 11 */ u8 mTargetAmbiguous;
+    /* 12 */ u8 mSourcePublic;
+    /* 14 */ u8 *mDownTarget;
+    /* 18 */ u8 mDownPublic;
+    /* 19 */ u8 mDownAmbiguous;
+    /* 1c */ u8 *mPathTarget;
+    /* 20 */ u8 mPublicBelowTarget;
+    /* 21 */ u8 mPathPublic;
 };
 
-struct Unk020dadacF {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct CastPathState {
+    /* 00 */ u8 *mPathTarget;
+    /* 04 */ s32 mPublicBelowTarget;
+    /* 08 */ s32 mPathPublic;
 };
 
-extern Unk020dadacB data_020f1608;
-extern Unk020dadacB data_020f1618;
-extern Unk020dadacB data_020f1628;
+extern VtablePrefix gVmiClassVtable;
+extern VtablePrefix gSiClassVtable;
+extern VtablePrefix gClassVtable;
 
 extern "C" u8 *__dynamic_cast(u8 **a, std::type_info *b, std::type_info *c);
-void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c);
+void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search);

@@ -4,5 +4,5 @@
 
 extern void (*__sinit__[])(void);
 
-void func_020da718(void);
+void RunGlobalDestructors(void);
 void func_020da768(void);

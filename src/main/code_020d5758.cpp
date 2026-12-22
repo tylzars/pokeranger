@@ -2,30 +2,30 @@
 
 #pragma thumb off
 
-char *func_020d5758(char *t, s32 b) {
-    u8 *a = (u8 *) t;
-    u8 *p;
-    u32 c;
-    u8 *r;
-    u8 d;
+char *func_020d5758(char *string, s32 letter) {
+    u8 *bytes = (u8 *) string;
+    u8 *next;
+    u32 current;
+    u8 *last;
+    u8 target;
 
-    c = *a;
-    d = b;
-    r = 0;
-    p = a + 1;
-    if (c != 0) {
+    current = *bytes;
+    target = letter;
+    last = NULL;
+    next = bytes + 1;
+    if (current != 0) {
         do {
-            if (c == d) {
-                r = p - 1;
+            if (current == target) {
+                last = next - 1;
             }
-            c = *p++;
-        } while (c != 0);
+            current = *next++;
+        } while (current != 0);
     }
-    if (r != 0) {
-        return (char *) (r);
+    if (last != NULL) {
+        return (char *) (last);
     }
-    if (d != 0) {
-        return 0;
+    if (target != 0) {
+        return NULL;
     }
-    return (char *) (p - 1);
+    return (char *) (next - 1);
 }

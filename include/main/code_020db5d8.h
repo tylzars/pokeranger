@@ -8,4 +8,4 @@ struct Unk020f44d8 {
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk020f44d8 data_020f44d8[14];
+extern Unk020f44d8 gScrollPathPoints[14];

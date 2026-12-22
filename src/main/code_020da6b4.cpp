@@ -3,24 +3,24 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-Unk020da588 *func_020da6b4(Unk020da588 *a, s32 b, u32 c) {
-    s32 d;
-    s32 e;
-    s32 f;
-    Unk020da588 *p;
+Unk020da588 *SearchUnwindTable(Unk020da588 *table, s32 count, u32 address) {
+    s32 low;
+    s32 high;
+    s32 mid;
+    Unk020da588 *entry;
 
-    e = b - 1;
-    d = 0;
-    while (d <= e) {
-        f = (d + e) >> 1;
-        p = &a[f];
-        if (c < p->mUnk_00) {
-            e = f - 1;
-        } else if (c > p->mUnk_00 + (p->mUnk_04 & ~1)) {
-            d = f + 1;
+    high = count - 1;
+    low = 0;
+    while (low <= high) {
+        mid = (low + high) >> 1;
+        entry = &table[mid];
+        if (address < entry->mUnk_00) {
+            high = mid - 1;
+        } else if (address > entry->mUnk_00 + (entry->mUnk_04 & ~1)) {
+            low = mid + 1;
         } else {
-            return p;
+            return entry;
         }
     }
-    return 0;
+    return NULL;
 }

@@ -2,8 +2,8 @@
 
 #pragma thumb on
 
-void func_020b7ca4(s32 a, ...) {
-    NNS_SndHandleReleaseSeq(*(NNSSndSeqPlayer ***) (&a + 1));
+void func_020b7ca4(s32 sound, ...) {
+    NNS_SndHandleReleaseSeq(*(NNSSndSeqPlayer ***) (&sound + 1));
 }
 
 #pragma thumb off

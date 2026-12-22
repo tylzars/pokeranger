@@ -15,103 +15,103 @@
 #pragma thumb on
 #pragma optimization_level 0
 
-Unk020f500c *func_020b7ee4(Unk020f500c *a, void *b, u32 c, ...) {
-    a->mUnk_90 = 0;
-    a->mUnk_9c = b;
-    a->mUnk_a0 = c;
-    a->mUnk_a4 = 127;
-    data_020f500c = a;
+Unk020f500c *func_020b7ee4(Unk020f500c *sound, void *heapStart, u32 heapSize, ...) {
+    sound->mUnk_90 = 0;
+    sound->mUnk_9c = heapStart;
+    sound->mUnk_a0 = heapSize;
+    sound->mUnk_a4 = 127;
+    data_020f500c = sound;
     NNS_SndInit();
-    a->mUnk_8c = NNS_SndHeapCreate(b, c);
-    func_020bd28c(&a->mUnk_94[0]);
-    func_020bd28c(&a->mUnk_94[1]);
-    return a;
+    sound->mUnk_8c = NNS_SndHeapCreate(heapStart, heapSize);
+    func_020bd28c(&sound->mUnk_94[0]);
+    func_020bd28c(&sound->mUnk_94[1]);
+    return sound;
 }
 
-Unk020f500c *func_020b7ec8(Unk020f500c *a) {
-    NNS_SndHeapClear(a->mUnk_8c);
-    data_020f500c = 0;
-    return a;
+Unk020f500c *ReleaseSound(Unk020f500c *sound) {
+    NNS_SndHeapClear(sound->mUnk_8c);
+    data_020f500c = NULL;
+    return sound;
 }
 
-s32 func_020b7e90(Unk020f500c *a, s32 b, ...) {
-    s32 r;
-    func_020be3c4((Unk020f5a6c *) a, (const u8 *) b, a->mUnk_8c, 0);
-    r = NNS_SndArcPlayerSetup(a->mUnk_8c) != 0;
-    return r;
+s32 func_020b7e90(Unk020f500c *sound, s32 path, ...) {
+    s32 isSetUp;
+    func_020be3c4((Unk020f5a6c *) sound, (const u8 *) path, sound->mUnk_8c, 0);
+    isSetUp = NNS_SndArcPlayerSetup(sound->mUnk_8c) != 0;
+    return isSetUp;
 }
 
-void func_020b7e74(Unk020f500c *a) {
-    NNS_SndHeapClear(a->mUnk_8c);
-    func_020be1a8((Unk020f5a6c *) a, a->mUnk_8c, 0);
+void func_020b7e74(Unk020f500c *sound) {
+    NNS_SndHeapClear(sound->mUnk_8c);
+    func_020be1a8((Unk020f5a6c *) sound, sound->mUnk_8c, 0);
 }
 
-s32 func_020b7e40(Unk020f500c *a, s32 b, ...) {
-    s32 r;
-    func_020b7b88((s32) a);
-    r = NNS_SndArcLoadGroup(b, a->mUnk_8c);
-    if (r != 0) {
+s32 func_020b7e40(Unk020f500c *sound, s32 groupNo, ...) {
+    s32 isLoaded;
+    SetCurrentSoundArchive((s32) sound);
+    isLoaded = NNS_SndArcLoadGroup(groupNo, sound->mUnk_8c);
+    if (isLoaded != 0) {
         0;
     } else {
         0;
     }
-    return r != 0;
+    return isLoaded != 0;
 }
 
-s32 func_020b7e20(Unk020f500c *a) {
-    s32 r = NNS_SndHeapSaveState(a->mUnk_8c);
-    if (r == -1) {
+s32 func_020b7e20(Unk020f500c *sound) {
+    s32 level = NNS_SndHeapSaveState(sound->mUnk_8c);
+    if (level == -1) {
         0;
     }
-    return r;
+    return level;
 }
 
-void func_020b7dfc(Unk020f500c *a, s32 b) {
-    if (b > 0) {
-        NNS_SndHeapLoadState(a->mUnk_8c, b);
+void func_020b7dfc(Unk020f500c *sound, s32 level) {
+    if (level > 0) {
+        NNS_SndHeapLoadState(sound->mUnk_8c, level);
     } else {
-        func_020b7e74(a);
+        func_020b7e74(sound);
     }
 }
 
-void func_020b7df0() {
+void UpdateSound() {
     NNS_SndMain();
 }
 
-s32 func_020b7d44(Unk020f500c *a, s32 b, s32 c, ...) {
-    s32 e;
-    s32 r;
-    func_020b7b88((s32) a);
-    e = func_020bf43c(b, a->mUnk_8c);
-    if (e != 0) {
+s32 func_020b7d44(Unk020f500c *sound, s32 seqNo, s32 fadeFrames, ...) {
+    s32 isLoaded;
+    s32 isStarted;
+    SetCurrentSoundArchive((s32) sound);
+    isLoaded = func_020bf43c(seqNo, sound->mUnk_8c);
+    if (isLoaded != 0) {
         0;
     } else {
         0;
     }
-    if (e == 0) {
-        return 0;
+    if (isLoaded == 0) {
+        return FALSE;
     }
-    r = NNS_SndArcPlayerStartSeq(&a->mUnk_94[a->mUnk_90], b) != 0;
-    if (r != 0 && c > 0) {
-        NNS_SndPlayerMoveVolume(&a->mUnk_94[a->mUnk_90], 0, 0);
-        NNS_SndPlayerMoveVolume(&a->mUnk_94[a->mUnk_90], a->mUnk_a4, c);
+    isStarted = NNS_SndArcPlayerStartSeq(&sound->mUnk_94[sound->mUnk_90], seqNo) != 0;
+    if (isStarted != 0 && fadeFrames > 0) {
+        NNS_SndPlayerMoveVolume(&sound->mUnk_94[sound->mUnk_90], 0, 0);
+        NNS_SndPlayerMoveVolume(&sound->mUnk_94[sound->mUnk_90], sound->mUnk_a4, fadeFrames);
     } else {
-        NNS_SndPlayerMoveVolume(&a->mUnk_94[a->mUnk_90], a->mUnk_a4, 0);
+        NNS_SndPlayerMoveVolume(&sound->mUnk_94[sound->mUnk_90], sound->mUnk_a4, 0);
     }
-    return r;
+    return isStarted;
 }
 
-u32 func_020b7d1c(Unk020f500c *a, u32 b, ...) {
-    func_020b7b88((s32) a);
-    return NNS_SndPlayerStopSeq(&a->mUnk_94[a->mUnk_90], b);
+u32 func_020b7d1c(Unk020f500c *sound, u32 fadeFrames, ...) {
+    SetCurrentSoundArchive((s32) sound);
+    return NNS_SndPlayerStopSeq(&sound->mUnk_94[sound->mUnk_90], fadeFrames);
 }
 
-s32 func_020b7cfc(Unk020f500c *a) {
-    func_020b7b88((s32) a);
-    return func_020b7c0c(a, &a->mUnk_94[a->mUnk_90]);
+s32 func_020b7cfc(Unk020f500c *sound) {
+    SetCurrentSoundArchive((s32) sound);
+    return func_020b7c0c(sound, &sound->mUnk_94[sound->mUnk_90]);
 }
 
-void func_020b7ce0(Unk020f500c *a, ...) {
-    func_020b7b88(*(s32 *) &a);
-    NNS_SndPlayerStopSeqAll(*(u32 *) (&a + 1));
+void func_020b7ce0(Unk020f500c *sound, ...) {
+    SetCurrentSoundArchive(*(s32 *) &sound);
+    NNS_SndPlayerStopSeqAll(*(u32 *) (&sound + 1));
 }

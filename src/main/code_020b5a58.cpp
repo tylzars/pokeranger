@@ -56,8 +56,9 @@ Unk020b5504::Unk020b5504() {
         AllocHeapBlockFromStart(&mUnk_2814, p, 1, 1);
         p++;
     }
-    q = (Unk020b5504B *) func_020dabc8((u8 *) func_020b6508(0x2808, 0), TEXTURE_VRAM_REF_COUNT, 0x14, 8,
-                                       (void (*)(void *)) ConstructVramRef, (void (*)(void *)) DestructVramRef);
+    q = (Unk020b5504B *) ConstructArrayInBuffer((u8 *) AllocFromIndexedHeap(0x2808, 0), TEXTURE_VRAM_REF_COUNT, 0x14, 8,
+                                                (void (*)(void *)) ConstructVramRef,
+                                                (void (*)(void *)) DestructVramRef);
     for (i = 0; i < TEXTURE_VRAM_REF_COUNT; i++) {
         q->mUnk_0c = mUnk_0008;
         if (q->mUnk_0c != NULL) {

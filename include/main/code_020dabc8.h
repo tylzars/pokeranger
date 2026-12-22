@@ -2,4 +2,5 @@
 
 #include "types.h"
 
-u8 *func_020dabc8(u8 *a, u32 b, u32 c, u32 d, void (*e)(void *), void (*f)(void *));
+u8 *ConstructArrayInBuffer(u8 *buffer, u32 count, u32 size, u32 header, void (*constructor)(void *),
+                           void (*destructor)(void *));

@@ -5,115 +5,119 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-static inline s32 func_020dae88_inline(Unk020dadacB *p, Unk020dadacB *q) {
-    Unk020dadacB *u = q;
+static inline BOOL HasSameTypeName(VtablePrefix *prefix, VtablePrefix *other) {
+    VtablePrefix *otherPrefix = other;
 
-    if (p != 0) {
-        std::type_info *x = p->mUnk_04;
-        s32 t = (s32) u->mUnk_04;
-        if (x != 0) {
-            return func_020d580c(x->mUnk_04, ((std::type_info *) t)->mUnk_04) == 0;
+    if (prefix != NULL) {
+        std::type_info *typeInfo = prefix->mTypeInfo;
+        s32 otherType = (s32) otherPrefix->mTypeInfo;
+        if (typeInfo != NULL) {
+            return func_020d580c(typeInfo->mUnk_04, ((std::type_info *) otherType)->mUnk_04) == 0;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
-    Unk020dadacB *p;
+// Walks a class and its bases for the two subobjects of a dynamic cast
+void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search) {
+    VtablePrefix *prefix;
     s32 i;
-    Unk020dadacF g;
+    CastPathState saved;
 
-    if (c->mUnk_00 == a && func_020db270(c->mUnk_04, (std::type_info *) b) != 0) {
-        if (c->mUnk_21 != 0) {
-            c->mUnk_12 = 1;
+    if (search->mSource == object && func_020db270(search->mSourceType, (std::type_info *) classType) != 0) {
+        if (search->mPathPublic != 0) {
+            search->mSourcePublic = TRUE;
         }
-        if (c->mUnk_1c == 0) {
+        if (search->mPathTarget == NULL) {
             return;
         }
-        if (c->mUnk_14 == 0) {
-            c->mUnk_14 = c->mUnk_1c;
-        } else if (c->mUnk_14 != c->mUnk_1c) {
-            c->mUnk_19 = 1;
+        if (search->mDownTarget == NULL) {
+            search->mDownTarget = search->mPathTarget;
+        } else if (search->mDownTarget != search->mPathTarget) {
+            search->mDownAmbiguous = TRUE;
         }
-        if (c->mUnk_20 != 0) {
-            c->mUnk_18 = 1;
+        if (search->mPublicBelowTarget != 0) {
+            search->mDownPublic = TRUE;
         }
         return;
     }
-    g.mUnk_00 = c->mUnk_1c;
-    g.mUnk_04 = c->mUnk_20;
-    g.mUnk_08 = c->mUnk_21;
-    if (func_020db270(c->mUnk_08, (std::type_info *) b) != 0) {
-        if (c->mUnk_0c == 0) {
-            c->mUnk_0c = a;
-        } else if (c->mUnk_0c != a) {
-            c->mUnk_11 = 1;
+    saved.mPathTarget = search->mPathTarget;
+    saved.mPublicBelowTarget = search->mPublicBelowTarget;
+    saved.mPathPublic = search->mPathPublic;
+    if (func_020db270(search->mTargetType, (std::type_info *) classType) != 0) {
+        if (search->mTarget == NULL) {
+            search->mTarget = object;
+        } else if (search->mTarget != object) {
+            search->mTargetAmbiguous = TRUE;
         }
-        if (c->mUnk_21 != 0) {
-            c->mUnk_10 = 1;
+        if (search->mPathPublic != 0) {
+            search->mTargetPublic = TRUE;
         }
-        c->mUnk_1c = a;
-        c->mUnk_20 = 1;
+        search->mPathTarget = object;
+        search->mPublicBelowTarget = TRUE;
     }
-    p = (Unk020dadacB *) (b->mUnk_00 - 8);
-    if (func_020dae88_inline(p, &data_020f1608) != 0) {
+    prefix = (VtablePrefix *) (classType->mVtable - 8);
+    if (HasSameTypeName(prefix, &gVmiClassVtable) != 0) {
     L1:
-        s32 n = b->mUnk_0c;
-        u8 e = c->mUnk_20;
-        u8 f = c->mUnk_21;
-        for (i = 0; i < n; i++) {
-            Unk020dadacD *d = &b->mUnk_10[i];
-            if ((d->mUnk_04 & 2) == 0) {
-                c->mUnk_20 = 0;
-                c->mUnk_21 = 0;
+        s32 baseCount = classType->mBaseCount;
+        u8 publicBelow = search->mPublicBelowTarget;
+        u8 pathPublic = search->mPathPublic;
+        for (i = 0; i < baseCount; i++) {
+            BaseEntry *base = &classType->mBases[i];
+            if ((base->mOffsetFlags & BASE_PUBLIC) == 0) {
+                search->mPublicBelowTarget = FALSE;
+                search->mPathPublic = FALSE;
             }
-            func_020dae88((d->mUnk_04 & 1) != 0 ? a + *(s32 *) (*(u8 **) a + (d->mUnk_04 >> 8)) : a + (d->mUnk_04 >> 8),
-                          d->mUnk_00, c);
-            c->mUnk_20 = e;
-            c->mUnk_21 = f;
+            SearchCastBases((base->mOffsetFlags & BASE_VIRTUAL) != 0
+                                ? object + *(s32 *) (*(u8 **) object + (base->mOffsetFlags >> BASE_OFFSET_SHIFT))
+                                : object + (base->mOffsetFlags >> 8),
+                            base->mType, search);
+            search->mPublicBelowTarget = publicBelow;
+            search->mPathPublic = pathPublic;
         }
-    } else if (func_020dae88_inline(p, &data_020f1618) != 0) {
+    } else if (HasSameTypeName(prefix, &gSiClassVtable) != 0) {
     L2:
-        func_020dae88(a, b->mUnk_08, c);
-    } else if (func_020dae88_inline(p, &data_020f1628) == 0) {
-        if (func_020dae88_inline(p, &data_020f1608) != 0) {
+        SearchCastBases(object, classType->mBaseType, search);
+    } else if (HasSameTypeName(prefix, &gClassVtable) == 0) {
+        if (HasSameTypeName(prefix, &gVmiClassVtable) != 0) {
             goto L1;
-        } else if (func_020dae88_inline(p, &data_020f1618) != 0) {
+        } else if (HasSameTypeName(prefix, &gSiClassVtable) != 0) {
             goto L2;
         }
     }
-    c->mUnk_1c = g.mUnk_00;
-    c->mUnk_20 = g.mUnk_04;
-    c->mUnk_21 = g.mUnk_08;
+    search->mPathTarget = saved.mPathTarget;
+    search->mPublicBelowTarget = saved.mPublicBelowTarget;
+    search->mPathPublic = saved.mPathPublic;
 }
 
-extern "C" u8 *__dynamic_cast(u8 **a, std::type_info *b, std::type_info *c) {
-    Unk020dadacB *p;
-    Unk020dadacE s;
+extern "C" u8 *__dynamic_cast(u8 **object, std::type_info *sourceType, std::type_info *targetType) {
+    VtablePrefix *prefix;
+    CastSearch search;
 
-    p = (Unk020dadacB *) (*a - 8);
-    if (p->mUnk_04 == 0) {
-        return 0;
+    prefix = (VtablePrefix *) (*object - 8);
+    if (prefix->mTypeInfo == NULL) {
+        return NULL;
     }
-    s.mUnk_00 = (u8 *) a;
-    s.mUnk_04 = b;
-    s.mUnk_08 = c;
-    s.mUnk_0c = 0;
-    s.mUnk_10 = 0;
-    s.mUnk_11 = 0;
-    s.mUnk_12 = 0;
-    s.mUnk_14 = 0;
-    s.mUnk_18 = 0;
-    s.mUnk_19 = 0;
-    s.mUnk_1c = 0;
-    s.mUnk_20 = 0;
-    s.mUnk_21 = 1;
-    func_020dae88((u8 *) a + p->mUnk_00, (Unk020dadacC *) p->mUnk_04, &s);
-    if (s.mUnk_14 != 0 && s.mUnk_18 != 0 && s.mUnk_19 == 0) {
-        return s.mUnk_14;
+    search.mSource = (u8 *) object;
+    search.mSourceType = sourceType;
+    search.mTargetType = targetType;
+    search.mTarget = NULL;
+    search.mTargetPublic = FALSE;
+    search.mTargetAmbiguous = FALSE;
+    search.mSourcePublic = FALSE;
+    search.mDownTarget = NULL;
+    search.mDownPublic = FALSE;
+    search.mDownAmbiguous = FALSE;
+    search.mPathTarget = NULL;
+    search.mPublicBelowTarget = FALSE;
+    search.mPathPublic = TRUE;
+    SearchCastBases((u8 *) object + prefix->mOffsetToTop, (ClassTypeView *) prefix->mTypeInfo, &search);
+    if (search.mDownTarget != NULL && search.mDownPublic != 0 && search.mDownAmbiguous == 0) {
+        return search.mDownTarget;
     }
-    if (s.mUnk_0c != 0 && s.mUnk_10 != 0 && s.mUnk_12 != 0 && s.mUnk_11 == 0) {
-        return s.mUnk_0c;
+    if (search.mTarget != NULL && search.mTargetPublic != 0 && search.mSourcePublic != 0 &&
+        search.mTargetAmbiguous == 0) {
+        return search.mTarget;
     }
-    return 0;
+    return NULL;
 }

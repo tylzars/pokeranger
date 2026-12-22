@@ -2,113 +2,114 @@
 
 #pragma thumb off
 
-char *func_020d5918(char *t, const char *s) {
-    u8 *a = (u8 *) t;
-    const u8 *b = (const u8 *) s;
-    u8 *p;
-    u8 *q;
-    u32 c;
+char *func_020d5918(char *dest, const char *src) {
+    u8 *out = (u8 *) dest;
+    const u8 *source = (const u8 *) src;
+    u8 *end;
+    u8 *written;
+    u32 letter;
 
-    p = a;
+    end = out;
     do {
-        c = *p++;
-    } while (c != 0);
-    p--;
+        letter = *end++;
+    } while (letter != 0);
+    end--;
     do {
-        c = *b++;
-        q = p;
-        *p++ = c;
-    } while (*q != 0);
-    return (char *) a;
+        letter = *source++;
+        written = end;
+        *end++ = letter;
+    } while (*written != 0);
+    return (char *) out;
 }
 
-s32 func_020d580c(const char *h, const char *i) {
-    const u8 *a = (const u8 *) h;
-    const u8 *b = (const u8 *) i;
-    u32 c;
-    u32 d;
-    s32 e;
-    u32 f;
-    u32 g;
-    u32 w;
-    u32 x;
-    u32 y;
-    u32 z;
+s32 func_020d580c(const char *first, const char *second) {
+    const u8 *left = (const u8 *) first;
+    const u8 *right = (const u8 *) second;
+    u32 byteOne;
+    u32 byteTwo;
+    s32 diff;
+    u32 leftAlign;
+    u32 rightAlign;
+    u32 zeroBits;
+    u32 rightWord;
+    u32 magic;
+    u32 highBits;
 
-    c = *a;
-    d = *b;
-    e = c - d;
-    if (e != 0) {
-        return e;
+    byteOne = *left;
+    byteTwo = *right;
+    diff = byteOne - byteTwo;
+    if (diff != 0) {
+        return diff;
     }
-    f = (u32) a & 3;
-    g = (u32) b & 3;
-    if (g != f) {
+    leftAlign = (u32) left & 3;
+    rightAlign = (u32) right & 3;
+    if (rightAlign != leftAlign) {
         goto L_bytes;
     }
-    if (f != 0) {
-        if (c == 0) {
+    if (leftAlign != 0) {
+        if (byteOne == 0) {
             return 0;
         }
-        f = 3 - f;
-        if (f != 0) {
+        leftAlign = 3 - leftAlign;
+        if (leftAlign != 0) {
             do {
-                d = *++a;
-                c = *++b;
-                e = d - c;
-                if (e != 0) {
-                    return e;
+                byteTwo = *++left;
+                byteOne = *++right;
+                diff = byteTwo - byteOne;
+                if (diff != 0) {
+                    return diff;
                 }
-                if (d == 0) {
+                if (byteTwo == 0) {
                     return 0;
                 }
-                f--;
-            } while (f != 0);
+                leftAlign--;
+            } while (leftAlign != 0);
         }
-        a++;
-        b++;
+        left++;
+        right++;
     }
-    c = *(u32 *) a;
-    y = 0xfefefeff;
-    z = 0x80808080;
-    w = (c + y) & z;
-    x = *(u32 *) b;
-    if (w != 0) {
+    byteOne = *(u32 *) left;
+// Added to a word and masked, these flag a word that may hold a zero byte
+    magic = 0xfefefeff;
+    highBits = 0x80808080;
+    zeroBits = (byteOne + magic) & highBits;
+    rightWord = *(u32 *) right;
+    if (zeroBits != 0) {
         goto L_tail;
     }
-    if (c != x) {
+    if (byteOne != rightWord) {
         goto L_back;
     }
     do {
-        c = *(u32 *) (a += 4);
-        x = *(u32 *) (b += 4);
-        w = (c + y) & z;
-        if (w != 0) {
+        byteOne = *(u32 *) (left += 4);
+        rightWord = *(u32 *) (right += 4);
+        zeroBits = (byteOne + magic) & highBits;
+        if (zeroBits != 0) {
             goto L_tail;
         }
-    } while (c == x);
+    } while (byteOne == rightWord);
 L_back:
-    a--;
-    b--;
+    left--;
+    right--;
     goto L_bytes;
 L_tail:
-    c = *a;
-    d = *b;
-    e = c - d;
-    if (e != 0) {
-        return e;
+    byteOne = *left;
+    byteTwo = *right;
+    diff = byteOne - byteTwo;
+    if (diff != 0) {
+        return diff;
     }
 L_bytes:
-    if (c == 0) {
+    if (byteOne == 0) {
         return 0;
     }
     do {
-        d = *++a;
-        c = *++b;
-        e = d - c;
-        if (e != 0) {
-            return e;
+        byteTwo = *++left;
+        byteOne = *++right;
+        diff = byteTwo - byteOne;
+        if (diff != 0) {
+            return diff;
         }
-    } while (d != 0);
+    } while (byteTwo != 0);
     return 0;
 }

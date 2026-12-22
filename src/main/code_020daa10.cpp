@@ -5,19 +5,19 @@
 #pragma optimize_for_size off
 #pragma exceptions on
 
-extern "C" void __cxa_vec_cleanup(u8 *a, u32 b, u32 c, void (*d)(void *)) {
-    u8 *p;
+extern "C" void __cxa_vec_cleanup(u8 *array, u32 count, u32 size, void (*destructor)(void *)) {
+    u8 *element;
 
-    if (d == 0) {
+    if (destructor == NULL) {
         return;
     }
     try {
-        p = a + b * c;
-        for (; b != 0; b--) {
-            p -= c;
-            d(p);
+        element = array + count * size;
+        for (; count != 0; count--) {
+            element -= size;
+            destructor(element);
         }
     } catch (...) {
-        func_020da9a4();
+        CallTerminateHandler();
     }
 }

@@ -1,5 +1,5 @@
     .text
-    .extern func_020d9418
+    .extern DispatchThrow
     .arm
 
 // Restores r4-r11 and sp from the block at r0, lowers sp by one of its words and continues at r2.
@@ -22,7 +22,7 @@ RestoreSavedRegistersAndJump:
     mov pc, r2
     .size RestoreSavedRegistersAndJump, . - RestoreSavedRegistersAndJump
 
-// Saves r4-r11, sp and the return address in a block on the stack and continues in func_020d9418 with its address.
+// Saves r4-r11, sp and the return address in a block on the stack and continues in DispatchThrow with its address.
     .global __rethrow
     .type __rethrow, @function
 __rethrow:
@@ -49,5 +49,5 @@ __rethrow:
     str ip, [sp, #8]
     // go on with the saved block as the argument; the block stays on the stack
     mov r0, sp
-    b func_020d9418
+    b DispatchThrow
     .size __rethrow, . - __rethrow

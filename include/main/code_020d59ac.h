@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-char *func_020d59ac(char *a, const char *b);
+char *func_020d59ac(char *destBytes, const char *srcBytes);

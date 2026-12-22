@@ -6,48 +6,48 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-void func_020da5a4(u32 a, Unk020da588B *b) {
-    Unk020da588 *p;
-    u32 g;
-    u32 c;
-    u32 d;
-    u32 e;
-    u32 f;
-    u8 *q;
+void LookupUnwindInfo(u32 address, Unk020da588B *info) {
+    Unk020da588 *entry;
+    u32 offset;
+    u32 position;
+    u32 gap;
+    u32 length;
+    u32 actions;
+    u8 *cursor;
 
-    b->mUnk_04 = 0;
-    b->mUnk_08 = 0;
-    if (__FindExceptionTable(b, a) == 0) {
+    info->mUnk_04 = NULL;
+    info->mUnk_08 = NULL;
+    if (__FindExceptionTable(info, address) == 0) {
         return;
     }
-    p = func_020da6b4(b->mUnk_0c, b->mUnk_10 - b->mUnk_0c, a);
-    if (p == 0) {
+    entry = SearchUnwindTable(info->mUnk_0c, info->mUnk_10 - info->mUnk_0c, address);
+    if (entry == NULL) {
         return;
     }
-    if ((p->mUnk_04 & 1) != 0) {
-        b->mUnk_04 = (u8 *) p + 8;
+    if ((entry->mUnk_04 & 1) != 0) {
+        info->mUnk_04 = (u8 *) entry + 8;
     } else {
-        b->mUnk_04 = (u8 *) p->mUnk_08;
+        info->mUnk_04 = (u8 *) entry->mUnk_08;
     }
-    b->mUnk_00 = p->mUnk_00;
-    g = a - p->mUnk_00;
-    q = func_020d9060(b->mUnk_04);
-    c = 0;
+    info->mUnk_00 = entry->mUnk_00;
+    offset = address - entry->mUnk_00;
+    cursor = SkipFrameHeader(info->mUnk_04);
+    position = 0;
     for (;;) {
-        q = func_020d9284(q, &d);
-        if (d == 0) {
+        cursor = ReadPackedUnsigned(cursor, &gap);
+        if (gap == 0) {
             return;
         }
-        q = func_020d9284(q, &e);
-        q = func_020d9284(q, &f);
-        if (g < c + d) {
+        cursor = ReadPackedUnsigned(cursor, &length);
+        cursor = ReadPackedUnsigned(cursor, &actions);
+        if (offset < position + gap) {
             return;
         }
-        c += d;
-        c += e;
-        if (g <= c) {
+        position += gap;
+        position += length;
+        if (offset <= position) {
             break;
         }
     }
-    b->mUnk_08 = b->mUnk_04 + f;
+    info->mUnk_08 = info->mUnk_04 + actions;
 }

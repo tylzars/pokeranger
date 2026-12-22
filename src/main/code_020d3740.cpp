@@ -9,125 +9,126 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
-    Unk020d4de0 e;
-    u8 f[513];
-    u8 g[2];
-    u8 *q;
-    u16 *r;
-    s32 i;
-    s32 l;
-    s32 j;
-    s32 k;
-    s64 o;
-    u8 *h;
-    u32 m;
-    double t;
-    u8 *p;
+// Expands a format string, passing each piece to the writer
+s32 func_020d3740(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format, u8 *args) {
+    Unk020d4de0 spec;
+    u8 buffer[513];
+    u8 pad[2];
+    u8 *pointer;
+    u16 *wide;
+    s32 count;
+    s32 written;
+    s32 length;
+    s32 total;
+    s64 longValue;
+    u8 *percent;
+    u32 value;
+    double real;
+    u8 *text;
 
-    g[0] = 32;
-    k = 0;
-    if (*c != 0) {
+    pad[0] = ' ';
+    total = 0;
+    if (*format != 0) {
         do {
-            h = (u8 *) func_020d579c((char *) c, 37);
-            if (h == 0) {
-                i = strlen(c);
-                k += i;
-                if (i != 0) {
-                    if (a(b, c, i) == 0) {
+            percent = (u8 *) func_020d579c((char *) format, '%');
+            if (percent == NULL) {
+                count = strlen(format);
+                total += count;
+                if (count != 0) {
+                    if (writer(writerArg, format, count) == 0) {
                         return -1;
                     }
                 }
                 break;
             }
-            i = h - c;
-            k += i;
-            if (i != 0) {
-                if (a(b, c, i) == 0) {
+            count = percent - format;
+            total += count;
+            if (count != 0) {
+                if (writer(writerArg, format, count) == 0) {
                     return -1;
                 }
             }
-            c = func_020d5044(h, &d, &e);
-            switch (e.mUnk_05) {
+            format = func_020d5044(percent, &args, &spec);
+            switch (spec.mUnk_05) {
                 case 'd':
                 case 'i':
-                    if (e.mUnk_04 == 3) {
-                        m = *(u32 *) (d += 4, d - 4);
-                    } else if (e.mUnk_04 == 7) {
-                        d += 8;
-                        o = *(s64 *) (d - 8);
-                    } else if (e.mUnk_04 == 4) {
-                        d += 8;
-                        m = *(u32 *) (d - 8);
-                    } else if (e.mUnk_04 == 5) {
-                        d += 4;
-                        m = *(u32 *) (d - 4);
-                    } else if (e.mUnk_04 == 6) {
-                        d += 4;
-                        m = *(s32 *) (d - 4);
+                    if (spec.mUnk_04 == 3) {
+                        value = *(u32 *) (args += 4, args - 4);
+                    } else if (spec.mUnk_04 == 7) {
+                        args += 8;
+                        longValue = *(s64 *) (args - 8);
+                    } else if (spec.mUnk_04 == 4) {
+                        args += 8;
+                        value = *(u32 *) (args - 8);
+                    } else if (spec.mUnk_04 == 5) {
+                        args += 4;
+                        value = *(u32 *) (args - 4);
+                    } else if (spec.mUnk_04 == 6) {
+                        args += 4;
+                        value = *(s32 *) (args - 4);
                     } else {
-                        d += 4;
-                        m = *(u32 *) (d - 4);
+                        args += 4;
+                        value = *(u32 *) (args - 4);
                     }
-                    if (e.mUnk_04 == 2) {
-                        m = (s16) m;
+                    if (spec.mUnk_04 == 2) {
+                        value = (s16) value;
                     }
-                    if (e.mUnk_04 == 1) {
-                        m = (s8) m;
+                    if (spec.mUnk_04 == 1) {
+                        value = (s8) value;
                     }
-                    if (e.mUnk_04 == 7) {
-                        p = func_020d4af8(o, f + 512, e);
-                        if (p == 0) {
+                    if (spec.mUnk_04 == 7) {
+                        text = FormatLongLong(longValue, buffer + 512, spec);
+                        if (text == NULL) {
                             goto L_default;
                         }
                     } else {
-                        p = func_020d4de0(m, f + 512, e);
-                        if (p == 0) {
+                        text = FormatInteger(value, buffer + 512, spec);
+                        if (text == NULL) {
                             goto L_default;
                         }
                     }
-                    j = f + 511 - p;
+                    length = buffer + 511 - text;
                     break;
                 case 'X':
                 case 'o':
                 case 'u':
                 case 'x':
-                    if (e.mUnk_04 == 3) {
-                        m = *(u32 *) (d += 4, d - 4);
-                    } else if (e.mUnk_04 == 7) {
-                        d += 8;
-                        o = *(s64 *) (d - 8);
-                    } else if (e.mUnk_04 == 4) {
-                        d += 8;
-                        m = *(u32 *) (d - 8);
-                    } else if (e.mUnk_04 == 5) {
-                        d += 4;
-                        m = *(u32 *) (d - 4);
-                    } else if (e.mUnk_04 == 6) {
-                        d += 4;
-                        m = *(s32 *) (d - 4);
+                    if (spec.mUnk_04 == 3) {
+                        value = *(u32 *) (args += 4, args - 4);
+                    } else if (spec.mUnk_04 == 7) {
+                        args += 8;
+                        longValue = *(s64 *) (args - 8);
+                    } else if (spec.mUnk_04 == 4) {
+                        args += 8;
+                        value = *(u32 *) (args - 8);
+                    } else if (spec.mUnk_04 == 5) {
+                        args += 4;
+                        value = *(u32 *) (args - 4);
+                    } else if (spec.mUnk_04 == 6) {
+                        args += 4;
+                        value = *(s32 *) (args - 4);
                     } else {
-                        d += 4;
-                        m = *(u32 *) (d - 4);
+                        args += 4;
+                        value = *(u32 *) (args - 4);
                     }
-                    if (e.mUnk_04 == 2) {
-                        m = (u16) m;
+                    if (spec.mUnk_04 == 2) {
+                        value = (u16) value;
                     }
-                    if (e.mUnk_04 == 1) {
-                        m = (u8) m;
+                    if (spec.mUnk_04 == 1) {
+                        value = (u8) value;
                     }
-                    if (e.mUnk_04 == 7) {
-                        p = func_020d4af8(o, f + 512, e);
-                        if (p == 0) {
+                    if (spec.mUnk_04 == 7) {
+                        text = FormatLongLong(longValue, buffer + 512, spec);
+                        if (text == NULL) {
                             goto L_default;
                         }
                     } else {
-                        p = func_020d4de0(m, f + 512, e);
-                        if (p == 0) {
+                        text = FormatInteger(value, buffer + 512, spec);
+                        if (text == NULL) {
                             goto L_default;
                         }
                     }
-                    j = f + 511 - p;
+                    length = buffer + 511 - text;
                     break;
                 case 'E':
                 case 'F':
@@ -135,146 +136,146 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                 case 'e':
                 case 'f':
                 case 'g':
-                    if (e.mUnk_04 == 8) {
-                        d += 8;
-                        t = *(long double *) (d - 8);
+                    if (spec.mUnk_04 == 8) {
+                        args += 8;
+                        real = *(long double *) (args - 8);
                     } else {
-                        d += 8;
-                        t = *(double *) (d - 8);
+                        args += 8;
+                        real = *(double *) (args - 8);
                     }
-                    p = func_020d3fc0(t, f + 512, e);
-                    if (p == 0) {
+                    text = FormatDouble(real, buffer + 512, spec);
+                    if (text == NULL) {
                         goto L_default;
                     }
-                    j = f + 511 - p;
+                    length = buffer + 511 - text;
                     break;
                 case 'A':
                 case 'a':
-                    if (e.mUnk_04 == 8) {
-                        d += 8;
-                        t = *(long double *) (d - 8);
+                    if (spec.mUnk_04 == 8) {
+                        args += 8;
+                        real = *(long double *) (args - 8);
                     } else {
-                        d += 8;
-                        t = *(double *) (d - 8);
+                        args += 8;
+                        real = *(double *) (args - 8);
                     }
-                    p = func_020d4738(t, f + 512, e);
-                    if (p == 0) {
+                    text = FormatHexDouble(real, buffer + 512, spec);
+                    if (text == NULL) {
                         goto L_default;
                     }
-                    j = f + 511 - p;
+                    length = buffer + 511 - text;
                     break;
                 case 's':
-                    if (e.mUnk_04 == 9) {
-                        d += 4;
-                        r = *(u16 **) (d - 4);
-                        if (r == 0) {
-                            r = (u16 *) L"";
+                    if (spec.mUnk_04 == 9) {
+                        args += 4;
+                        wide = *(u16 **) (args - 4);
+                        if (wide == NULL) {
+                            wide = (u16 *) L"";
                         }
-                        if ((s32) func_020d32d8(f, r, 512) < 0) {
+                        if ((s32) func_020d32d8(buffer, wide, 512) < 0) {
                             goto L_default;
                         }
-                        p = f;
+                        text = buffer;
                     } else {
-                        d += 4;
-                        p = *(u8 **) (d - 4);
+                        args += 4;
+                        text = *(u8 **) (args - 4);
                     }
-                    if (p == 0) {
-                        p = (u8 *) "";
+                    if (text == NULL) {
+                        text = (u8 *) "";
                     }
-                    if (e.mUnk_03 != 0) {
-                        j = *p++;
-                        if (e.mUnk_02 != 0) {
-                            if (j > e.mUnk_12) {
-                                j = e.mUnk_12;
+                    if (spec.mUnk_03 != 0) {
+                        length = *text++;
+                        if (spec.mUnk_02 != 0) {
+                            if (length > spec.mUnk_12) {
+                                length = spec.mUnk_12;
                             }
                         }
-                    } else if (e.mUnk_02 != 0) {
-                        j = e.mUnk_12;
-                        q = func_020d3400(p, 0, j);
-                        if (q != 0) {
-                            j = q - p;
+                    } else if (spec.mUnk_02 != 0) {
+                        length = spec.mUnk_12;
+                        pointer = func_020d3400(text, 0, length);
+                        if (pointer != NULL) {
+                            length = pointer - text;
                         }
                     } else {
-                        j = strlen(p);
+                        length = strlen(text);
                     }
                     break;
                 case 'n':
-                    d += 4;
-                    q = *(u8 **) (d - 4);
-                    switch (e.mUnk_04) {
+                    args += 4;
+                    pointer = *(u8 **) (args - 4);
+                    switch (spec.mUnk_04) {
                         case 0:
-                            *(s32 *) q = k;
+                            *(s32 *) pointer = total;
                             break;
                         case 2:
-                            *(s16 *) q = k;
+                            *(s16 *) pointer = total;
                             break;
                         case 3:
-                            *(s32 *) q = k;
+                            *(s32 *) pointer = total;
                             break;
                         case 7:
-                            *(s32 *) q = k;
-                            *(s32 *) (q + 4) = k >> 31;
+                            *(s32 *) pointer = total;
+                            *(s32 *) (pointer + 4) = total >> 31;
                             break;
                     }
                     continue;
                 case 'c':
-                    d += 4;
-                    p = f;
-                    j = 1;
-                    f[0] = *(u32 *) (d - 4);
+                    args += 4;
+                    text = buffer;
+                    length = 1;
+                    buffer[0] = *(u32 *) (args - 4);
                     break;
                 case '%':
-                    p = f;
-                    f[0] = 37;
-                    j = 1;
+                    text = buffer;
+                    buffer[0] = '%';
+                    length = 1;
                     break;
                 case 255:
                 default:
                 L_default:
-                    i = strlen(h);
-                    k += i;
-                    if (i != 0) {
-                        if (a(b, h, i) == 0) {
+                    count = strlen(percent);
+                    total += count;
+                    if (count != 0) {
+                        if (writer(writerArg, percent, count) == 0) {
                             return -1;
                         }
                     }
-                    return k;
+                    return total;
             }
-            l = j;
-            if (e.mUnk_00 != 0) {
-                g[0] = e.mUnk_00 == 2 ? 48 : 32;
-                if (*p == 43 || *p == 45 || *p == 32) {
-                    if (g[0] == 48) {
-                        if (a(b, p, 1) == 0) {
+            written = length;
+            if (spec.mUnk_00 != 0) {
+                pad[0] = spec.mUnk_00 == 2 ? '0' : ' ';
+                if (*text == '+' || *text == '-' || *text == ' ') {
+                    if (pad[0] == '0') {
+                        if (writer(writerArg, text, 1) == 0) {
                             return -1;
                         }
-                        p++;
-                        j--;
+                        text++;
+                        length--;
                     }
                 }
-                while (l < e.mUnk_08) {
-                    if (a(b, g, 1) == 0) {
+                while (written < spec.mUnk_08) {
+                    if (writer(writerArg, pad, 1) == 0) {
                         return -1;
                     }
-                    l++;
+                    written++;
                 }
             }
-            if (j != 0) {
-                if (a(b, p, j) == 0) {
+            if (length != 0) {
+                if (writer(writerArg, text, length) == 0) {
                     return -1;
                 }
             }
-            if (e.mUnk_00 == 0) {
-                while (l < e.mUnk_08) {
-                    g[1] = 32;
-                    if (a(b, g + 1, 1) == 0) {
+            if (spec.mUnk_00 == 0) {
+                while (written < spec.mUnk_08) {
+                    pad[1] = ' ';
+                    if (writer(writerArg, pad + 1, 1) == 0) {
                         return -1;
                     }
-                    l++;
+                    written++;
                 }
             }
-            k += l;
-        } while (*c != 0);
+            total += written;
+        } while (*format != 0);
     }
-    return k;
+    return total;
 }

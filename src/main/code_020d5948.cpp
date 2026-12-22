@@ -3,24 +3,24 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-u8 *func_020d5948(u8 *a, const u8 *b, u32 c) {
-    u8 *d;
-    u8 *e;
+u8 *func_020d5948(u8 *dest, const u8 *src, u32 count) {
+    u8 *out;
+    u8 *written;
 
-    d = a;
-    if (c != 0) {
+    out = dest;
+    if (count != 0) {
         do {
-            e = d;
-            *d++ = *b++;
-            if (*e == 0) {
-                if (--c != 0) {
+            written = out;
+            *out++ = *src++;
+            if (*written == 0) {
+                if (--count != 0) {
                     do {
-                        *d++ = 0;
-                    } while (--c != 0);
+                        *out++ = 0;
+                    } while (--count != 0);
                 }
                 break;
             }
-        } while (--c != 0);
+        } while (--count != 0);
     }
-    return a;
+    return dest;
 }

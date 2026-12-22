@@ -22,7 +22,7 @@
 Unk020011fc::~Unk020011fc() {
     Unk020f500c *b = mUnk_00;
     if (b != 0) {
-        func_020b7ec8(b);
+        ReleaseSound(b);
         ::operator delete(b);
     }
     func_020b20b0(mUnk_146e0);

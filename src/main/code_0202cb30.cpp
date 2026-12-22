@@ -126,7 +126,6 @@ template <class T> s32 HSN::ObjLink<T>::func_v2() {
     return 0;
 }
 
-
 template <class T> inline HSN::ObjLink<T>::~ObjLink() {
     func_v8();
 }

@@ -1,15 +1,15 @@
 #include "main/code_020db5d8.h"
 
-static inline Unk020f44d8 __sinit_020db5d8_inline(u32 a, u32 b) {
-    Unk020f44d8 r;
+static inline Unk020f44d8 __sinit_020db5d8_inline(u32 x, u32 y) {
+    Unk020f44d8 point;
 
-    r.mUnk_04 = a;
-    r.mUnk_08 = b;
-    r.mUnk_00 = 0x800;
-    return r;
+    point.mUnk_04 = x;
+    point.mUnk_08 = y;
+    point.mUnk_00 = 0x800;
+    return point;
 }
 
-Unk020f44d8 data_020f44d8[14] = {
+Unk020f44d8 gScrollPathPoints[14] = {
     __sinit_020db5d8_inline(0x40000, 0xb5400), __sinit_020db5d8_inline(0x40000, 0xaf000),
     __sinit_020db5d8_inline(0x3c800, 0x7aa00), __sinit_020db5d8_inline(0x44a00, 0x72400),
     __sinit_020db5d8_inline(0x45400, 0x65600), __sinit_020db5d8_inline(0x3b000, 0x59e00),

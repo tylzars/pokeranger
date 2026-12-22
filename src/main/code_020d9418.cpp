@@ -4,177 +4,180 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-u8 *func_020d9828(Unk020da588D *a, Unk020da588B *b) {
-    Unk020da588E c;
-    s32 d;
-    u8 *e;
-    u32 *f;
-    u8 g;
+u8 *FindActiveCatch(Unk020da588D *state, Unk020da588B *info) {
+    Unk020da588E walk;
+    s32 offset;
+    u8 *record;
+    u32 *words;
+    u8 code;
 
-    c.mUnk_00 = *b;
-    c.mUnk_18 = *a;
-    g = GetCurrentCode(&c);
+    walk.mUnk_00 = *info;
+    walk.mUnk_18 = *state;
+    code = GetCurrentCode(&walk);
     while (1) {
-        switch (g) {
-            case 13:
+        switch (code) {
+            case EXCEPTION_ACTION_ACTIVE_CATCH:
                 goto done;
             case 0:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 15:
+            case EXCEPTION_ACTION_DESTROY_LOCAL:
+            case EXCEPTION_ACTION_DESTROY_LOCAL_IF:
+            case EXCEPTION_ACTION_DESTROY_POINTEE:
+            case EXCEPTION_ACTION_DESTROY_ARRAY:
+            case EXCEPTION_ACTION_DESTROY_FLAG_ZERO:
+            case EXCEPTION_ACTION_DESTROY_PART:
+            case EXCEPTION_ACTION_DESTROY_PART_IF:
+            case EXCEPTION_ACTION_DESTROY_PART_ARRAY:
+            case EXCEPTION_ACTION_CALL_ON_POINTER:
+            case EXCEPTION_ACTION_CALL_ON_POINTER_IF:
+            case EXCEPTION_ACTION_CATCH_BLOCK:
+            case EXCEPTION_ACTION_SPEC:
             case 16:
             case 17:
             case 18:
                 break;
-            case 1:
+            case EXCEPTION_ACTION_BRANCH:
             case 14:
             default:
-                func_020da9a4();
+                CallTerminateHandler();
                 goto done;
         }
-        g = func_020da1f4(&c);
+        code = AdvanceUnwindAction(&walk);
     }
 done:
-    func_020d931c(c.mUnk_00.mUnk_08 + 1, &d);
-    e = (u8 *) c.mUnk_18.mUnk_18 + d;
-    f = (u32 *) e;
-    a->mUnk_00 = f[1];
-    a->mUnk_04 = f[0];
-    a->mUnk_08 = 0;
-    a->mUnk_0c = (u32) e;
-    return e;
+    ReadPackedSigned(walk.mUnk_00.mUnk_08 + 1, &offset);
+    record = (u8 *) walk.mUnk_18.mUnk_18 + offset;
+    words = (u32 *) record;
+    state->mUnk_00 = words[1];
+    state->mUnk_04 = words[0];
+    state->mUnk_08 = 0;
+    state->mUnk_0c = (u32) record;
+    return record;
 }
 
-s32 func_020d97a4(u32 a, Unk020d9560 *b) {
-    Unk020d97a4 c;
-    u8 *f;
-    u32 d;
+BOOL IsTypeListed(u32 typeName, ExceptionSpec *spec) {
+    ListedType entry;
+    u8 *cursor;
+    u32 i;
 
-    f = b->mUnk_0c;
-    for (d = 0; d < b->mUnk_00; d++) {
-        c.mUnk_00 = f[0] | f[1] << 8 | f[2] << 16 | f[3] << 24;
-        if (func_020da798((const u8 *) a, (const u8 *) c.mUnk_00, &c.mUnk_04) != 0) {
-            return 1;
+    cursor = spec->mTypes;
+    for (i = 0; i < spec->mTypeCount; i++) {
+        entry.mName = cursor[0] | cursor[1] << 8 | cursor[2] << 16 | cursor[3] << 24;
+        if (DoesCatchTypeMatch((const u8 *) typeName, (const u8 *) entry.mName, &entry.mBaseOffset) != 0) {
+            return TRUE;
         }
-        f += 4;
+        cursor += 4;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020d973c(Unk020da588D *a, Unk020da588B *b, Unk020d9560 *c, u8 *d) {
-    u32 *e;
+void EnterUnexpectedBlock(Unk020da588D *state, Unk020da588B *info, ExceptionSpec *spec, u8 *action) {
+    u32 *record;
 
-    func_020d9978(a, b, d);
-    e = (u32 *) ((u8 *) a->mUnk_18 + c->mUnk_08);
-    e[0] = a->mUnk_04;
-    e[1] = a->mUnk_00;
-    e[2] = a->mUnk_08;
-    e[5] = (u32) d;
-    RestoreSavedRegistersAndJump(a, b, b->mUnk_00 + c->mUnk_04);
+    RunUnwindActions(state, info, action);
+    record = (u32 *) ((u8 *) state->mUnk_18 + spec->mRecordOffset);
+    record[0] = state->mUnk_04;
+    record[1] = state->mUnk_00;
+    record[2] = state->mUnk_08;
+    record[5] = (u32) action;
+    RestoreSavedRegistersAndJump(state, info, info->mUnk_00 + spec->mCodeOffset);
 }
 
-u8 *func_020d9560(Unk020da588D *a, Unk020da588B *b, u32 *c) {
-    u8 *k;
-    Unk020da588 e;
-    Unk020d9560 h;
-    Unk020da588E d;
-    u8 g;
+u8 *FindMatchingCatch(Unk020da588D *state, Unk020da588B *info, u32 *baseOffset) {
+    u8 *cursor;
+    Unk020da588 catchBlock;
+    ExceptionSpec spec;
+    Unk020da588E walk;
+    u8 code;
 
-    d.mUnk_00 = *b;
-    d.mUnk_18 = *a;
-    g = GetCurrentCode(&d);
+    walk.mUnk_00 = *info;
+    walk.mUnk_18 = *state;
+    code = GetCurrentCode(&walk);
     while (1) {
-        switch (g) {
-            case 12:
-                k = d.mUnk_00.mUnk_08;
-                e.mUnk_00 = k[1] | k[2] << 8 | k[3] << 16 | k[4] << 24;
-                func_020d931c(func_020d9284(k + 5, &e.mUnk_04), (s32 *) &e.mUnk_08);
-                if (func_020da798((const u8 *) a->mUnk_00, (const u8 *) e.mUnk_00, c) == 0) {
+        switch (code) {
+            case EXCEPTION_ACTION_CATCH_BLOCK:
+                cursor = walk.mUnk_00.mUnk_08;
+                catchBlock.mUnk_00 = cursor[1] | cursor[2] << 8 | cursor[3] << 16 | cursor[4] << 24;
+                ReadPackedSigned(ReadPackedUnsigned(cursor + 5, &catchBlock.mUnk_04), (s32 *) &catchBlock.mUnk_08);
+                if (DoesCatchTypeMatch((const u8 *) state->mUnk_00, (const u8 *) catchBlock.mUnk_00, baseOffset) == 0) {
                     break;
                 }
                 goto done;
-            case 15:
-                h.mUnk_0c = func_020d931c(func_020d9284(func_020d9284(d.mUnk_00.mUnk_08 + 1, &h.mUnk_00), &h.mUnk_04),
-                                          (s32 *) &h.mUnk_08);
-                if (func_020d97a4(a->mUnk_00, &h) == 0) {
-                    func_020d973c(a, b, &h, d.mUnk_00.mUnk_08);
+            case EXCEPTION_ACTION_SPEC:
+                spec.mTypes =
+                    ReadPackedSigned(ReadPackedUnsigned(ReadPackedUnsigned(walk.mUnk_00.mUnk_08 + 1, &spec.mTypeCount),
+                                                        &spec.mCodeOffset),
+                                     (s32 *) &spec.mRecordOffset);
+                if (IsTypeListed(state->mUnk_00, &spec) == 0) {
+                    EnterUnexpectedBlock(state, info, &spec, walk.mUnk_00.mUnk_08);
                 }
                 break;
             case 0:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 13:
+            case EXCEPTION_ACTION_DESTROY_LOCAL:
+            case EXCEPTION_ACTION_DESTROY_LOCAL_IF:
+            case EXCEPTION_ACTION_DESTROY_POINTEE:
+            case EXCEPTION_ACTION_DESTROY_ARRAY:
+            case EXCEPTION_ACTION_DESTROY_FLAG_ZERO:
+            case EXCEPTION_ACTION_DESTROY_PART:
+            case EXCEPTION_ACTION_DESTROY_PART_IF:
+            case EXCEPTION_ACTION_DESTROY_PART_ARRAY:
+            case EXCEPTION_ACTION_CALL_ON_POINTER:
+            case EXCEPTION_ACTION_CALL_ON_POINTER_IF:
+            case EXCEPTION_ACTION_ACTIVE_CATCH:
             case 16:
             case 17:
             case 18:
             case 19:
                 break;
-            case 1:
+            case EXCEPTION_ACTION_BRANCH:
             case 14:
             default:
-                func_020da9a4();
+                CallTerminateHandler();
                 goto done;
         }
-        g = func_020da1f4(&d);
+        code = AdvanceUnwindAction(&walk);
     }
 done:
-    return d.mUnk_00.mUnk_08;
+    return walk.mUnk_00.mUnk_08;
 }
 
-void func_020d94f8(Unk020da588D *a, s32 b, u32 c) {
-    u8 *d;
-    u32 *e;
+void StoreCaughtException(Unk020da588D *state, s32 recordOffset, u32 baseOffset) {
+    u8 *frame;
+    u32 *record;
 
-    d = (u8 *) a->mUnk_18;
-    e = (u32 *) (d + b);
-    *(u32 *) (d + b) = a->mUnk_04;
-    e[1] = a->mUnk_00;
-    e[2] = a->mUnk_08;
-    if (*(u8 *) a->mUnk_00 != '*') {
-        e[3] = a->mUnk_04 + c;
+    frame = (u8 *) state->mUnk_18;
+    record = (u32 *) (frame + recordOffset);
+    *(u32 *) (frame + recordOffset) = state->mUnk_04;
+    record[1] = state->mUnk_00;
+    record[2] = state->mUnk_08;
+    if (*(u8 *) state->mUnk_00 != '*') {
+        record[3] = state->mUnk_04 + baseOffset;
         return;
     }
-    e[3] = (u32) (e + 4);
-    e[4] = *(u32 *) a->mUnk_04 + c;
+    record[3] = (u32) (record + 4);
+    record[4] = *(u32 *) state->mUnk_04 + baseOffset;
 }
 
-void func_020d9418(Unk020da588D *a) {
-    Unk020da588B b;
-    Unk020da588 c;
-    u32 d;
-    u8 *e;
+// Finds the catch for a throw, unwinds to it and jumps to its code
+void DispatchThrow(Unk020da588D *state) {
+    Unk020da588B info;
+    Unk020da588 catchBlock;
+    u32 baseOffset;
+    u8 *action;
 
-    func_020da5a4(a->mUnk_10, &b);
-    if (b.mUnk_04 == 0) {
-        func_020da9a4();
+    LookupUnwindInfo(state->mUnk_10, &info);
+    if (info.mUnk_04 == NULL) {
+        CallTerminateHandler();
     }
-    func_020d90b0(a, &b);
-    if (a->mUnk_00 != 0) {
-        a->mUnk_0c = 0;
+    ReadFrameHeader(state, &info);
+    if (state->mUnk_00 != 0) {
+        state->mUnk_0c = 0;
     } else {
-        a->mUnk_0c = (u32) func_020d9828(a, &b);
+        state->mUnk_0c = (u32) FindActiveCatch(state, &info);
     }
-    e = func_020d9560(a, &b, &d);
-    c.mUnk_00 = e[1] | e[2] << 8 | e[3] << 16 | e[4] << 24;
-    func_020d931c(func_020d9284(e + 5, &c.mUnk_04), (s32 *) &c.mUnk_08);
-    func_020d9978(a, &b, e);
-    func_020d94f8(a, c.mUnk_08, d);
-    RestoreSavedRegistersAndJump(a, &b, b.mUnk_00 + c.mUnk_04);
+    action = FindMatchingCatch(state, &info, &baseOffset);
+    catchBlock.mUnk_00 = action[1] | action[2] << 8 | action[3] << 16 | action[4] << 24;
+    ReadPackedSigned(ReadPackedUnsigned(action + 5, &catchBlock.mUnk_04), (s32 *) &catchBlock.mUnk_08);
+    RunUnwindActions(state, &info, action);
+    StoreCaughtException(state, catchBlock.mUnk_08, baseOffset);
+    RestoreSavedRegistersAndJump(state, &info, info.mUnk_00 + catchBlock.mUnk_04);
 }

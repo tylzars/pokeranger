@@ -10,48 +10,48 @@
 #pragma thumb on
 #pragma optimization_level 0
 
-static inline s32 func_020b7c0c_inline(NNSSndSeqPlayer **b) {
-    if (*b != 0) {
-        return 1;
+static inline BOOL HasSeqPlayer(NNSSndSeqPlayer **handle) {
+    if (*handle != NULL) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b7c44(Unk020f500c *a, NNSSndSeqPlayer **b, u32 c, u32 d, ...) {
-    s32 e;
-    func_020b7b88((s32) a);
-    if (func_020b7c0c_inline(b) != 0) {
-        func_020b7c28(a, b, 0);
+s32 func_020b7c44(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 seqArcNo, u32 index, ...) {
+    s32 isLoaded;
+    SetCurrentSoundArchive((s32) sound);
+    if (HasSeqPlayer(handle) != 0) {
+        func_020b7c28(sound, handle, 0);
     }
-    e = func_020bf404(c, a->mUnk_8c);
-    if (e == 0) {
-        return 0;
+    isLoaded = func_020bf404(seqArcNo, sound->mUnk_8c);
+    if (isLoaded == 0) {
+        return FALSE;
     }
-    return NNS_SndArcPlayerStartSeqArc(b, c, d) != 0;
+    return NNS_SndArcPlayerStartSeqArc(handle, seqArcNo, index) != 0;
 }
 
-void func_020b7c28(Unk020f500c *a, NNSSndSeqPlayer **b, u32 c, ...) {
-    func_020b7b88((s32) a);
-    NNS_SndPlayerStopSeq(b, c);
+void func_020b7c28(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 fadeFrames, ...) {
+    SetCurrentSoundArchive((s32) sound);
+    NNS_SndPlayerStopSeq(handle, fadeFrames);
 }
 
-s32 func_020b7c0c(Unk020f500c *a, NNSSndSeqPlayer **b) {
-    return func_020b7c0c_inline(b) != 0;
+s32 func_020b7c0c(Unk020f500c *sound, NNSSndSeqPlayer **handle) {
+    return HasSeqPlayer(handle) != 0;
 }
 
-void func_020b7bf0(Unk020f500c *a, NNSSndSeqPlayer **b, s32 c, ...) {
-    func_020b7b88((s32) a);
-    NNS_SndPlayerSetVolume(b, c);
+void func_020b7bf0(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 volume, ...) {
+    SetCurrentSoundArchive((s32) sound);
+    NNS_SndPlayerSetVolume(handle, volume);
 }
 
-void func_020b7bcc(Unk020f500c *a, NNSSndSeqPlayer **b, s32 c, ...) {
-    func_020b7b88((s32) a);
-    func_020bd1ac(b, 0xffff, c);
+void func_020b7bcc(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pitch, ...) {
+    SetCurrentSoundArchive((s32) sound);
+    func_020bd1ac(handle, 0xffff, pitch);
 }
 
-void func_020b7b9c(Unk020f500c *a, NNSSndSeqPlayer **b, s32 c, ...) {
-    func_020b7b88((s32) a);
-    if (c >= -128 && c <= 127) {
-        func_020bd17c(b, 0xffff, c);
+void func_020b7b9c(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pan, ...) {
+    SetCurrentSoundArchive((s32) sound);
+    if (pan >= -128 && pan <= 127) {
+        func_020bd17c(handle, 0xffff, pan);
     }
 }

@@ -7,296 +7,324 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-void func_020d9978(Unk020da588D *a, Unk020da588B *b, u8 *c) {
-    u8 h;
-    u8 *p;
-    u8 *q;
-    void (*n)(s32, s32);
-    void (*o)(s32);
-    Unk020d9978C *g;
-    s32 d;
-    s32 e;
-    u32 i;
-    u32 j;
-    u32 k;
-    s32 r;
-    s32 s;
-    u32 t;
-    u32 t2;
-    u32 j1;
-    u32 j2;
-    u32 j3;
-    s32 r3;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    u32 v7;
-    u32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    u32 v18;
-    u32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    u32 v23;
-    s32 v24;
-    s32 v25;
-    u32 v26;
-    u32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    s32 v31[2];
-    s32 v33;
-    s32 v34;
-    s32 v35;
-    s32 v36;
-    s32 v37;
-    s32 v38;
-    u32 v39;
-    s32 v40;
+// Runs the cleanup actions of each frame up to the given action
+void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
+    u8 action;
+    u8 *cursor;
+    u8 *data;
+    void (*destroy)(s32, s32);
+    void (*callee)(s32);
+    CatchRecord *record;
+    s32 dtorArg;
+    s32 zero;
+    u32 inRegister;
+    u32 objectInRegister;
+    u32 count;
+    s32 object;
+    s32 value;
+    u32 left;
+    u32 memberLeft;
+    u32 argInRegister;
+    u32 secondInRegister;
+    u32 lengthInRegister;
+    s32 element;
+    s32 branch;
+    s32 localOffset;
+    s32 condition;
+    s32 condObjectOffset;
+    s32 pointerAt;
+    s32 arrayOffset;
+    u32 arrayCount;
+    u32 arrayStride;
+    s32 flagZeroPointer;
+    s32 flagZeroOffset;
+    s32 partPointer;
+    s32 partOffset;
+    s32 partCondition;
+    s32 partIfPointer;
+    s32 partIfOffset;
+    s32 arrayOwner;
+    s32 arrayMember;
+    u32 memberCount;
+    u32 memberStride;
+    s32 argPointer;
+    s32 callCondition;
+    s32 argIfPointer;
+    u32 catchCodeOffset;
+    s32 catchRecordOffset;
+    s32 recordOffset;
+    u32 typeCount;
+    u32 codeOffset;
+    s32 specRecordOffset;
+    s32 objectPointer;
+    s32 objectOffset;
+    s32 addends[2];
+    s32 firstAt;
+    s32 secondAt;
+    s32 firstOffset;
+    s32 secondOffset;
+    s32 startAt;
+    s32 lengthAt;
+    u32 stride;
+    s32 skipped;
 
-    d = -1;
-    e = 0;
+    dtorArg = -1;
+    zero = 0;
     while (1) {
-        p = b->mUnk_08;
-        if (p == 0) {
-            func_020da5a4(func_020d9150(a, b), b);
-            if (b->mUnk_04 == 0) {
-                func_020da9a4();
+        cursor = info->mUnk_08;
+        if (cursor == NULL) {
+            LookupUnwindInfo(UnwindFrame(state, info), info);
+            if (info->mUnk_04 == NULL) {
+                CallTerminateHandler();
             }
-            func_020d90b0(a, b);
-            p = b->mUnk_08;
-            if (p == 0) {
+            ReadFrameHeader(state, info);
+            cursor = info->mUnk_08;
+            if (cursor == NULL) {
                 continue;
             }
         }
-        h = *p;
-        switch (h & 31) {
-            case 1:
-                func_020d931c(p + 1, &v1);
-                b->mUnk_08 = b->mUnk_08 + v1;
+        action = *cursor;
+        switch (action & EXCEPTION_ACTION_CODE_MASK) {
+            case EXCEPTION_ACTION_BRANCH:
+                ReadPackedSigned(cursor + 1, &branch);
+                info->mUnk_08 = info->mUnk_08 + branch;
                 break;
-            case 2:
-                q = func_020d931c(p + 1, &v2);
-                n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                n((s32) a->mUnk_18 + v2, d);
-                b->mUnk_08 = q + 4;
+            case EXCEPTION_ACTION_DESTROY_LOCAL:
+                data = ReadPackedSigned(cursor + 1, &localOffset);
+                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
+                                               (u32) data[3] << 24);
+                destroy((s32) state->mUnk_18 + localOffset, dtorArg);
+                info->mUnk_08 = data + 4;
                 break;
-            case 3:
-                i = b->mUnk_08[0] & 64;
-                q = func_020d931c(p + 1, &v3);
-                q = func_020d931c(q, &v4);
-                n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                if ((i != 0 ? (u8) a->mUnk_1c.mUnk_00[v3] : ((u8 *) a->mUnk_18)[v3]) != 0) {
-                    n((s32) a->mUnk_18 + v4, d);
+            case EXCEPTION_ACTION_DESTROY_LOCAL_IF:
+                inRegister = info->mUnk_08[0] & EXCEPTION_CONDITION_IN_REGISTER;
+                data = ReadPackedSigned(cursor + 1, &condition);
+                data = ReadPackedSigned(data, &condObjectOffset);
+                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
+                                               (u32) data[3] << 24);
+                cursor = data + 4;
+                if ((inRegister != 0 ? (u8) state->mUnk_1c.mUnk_00[condition] : ((u8 *) state->mUnk_18)[condition]) !=
+                    0) {
+                    destroy((s32) state->mUnk_18 + condObjectOffset, dtorArg);
                 }
-                b->mUnk_08 = p;
+                info->mUnk_08 = cursor;
                 break;
-            case 4:
-                i = b->mUnk_08[0] & 32;
-                q = func_020d931c(p + 1, &v5);
-                n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                n(i != 0 ? a->mUnk_1c.mUnk_00[v5] : *(s32 *) ((u8 *) a->mUnk_18 + v5), d);
-                b->mUnk_08 = p;
+            case EXCEPTION_ACTION_DESTROY_POINTEE:
+                inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(cursor + 1, &pointerAt);
+                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
+                                               (u32) data[3] << 24);
+                cursor = data + 4;
+                destroy(inRegister != 0 ? state->mUnk_1c.mUnk_00[pointerAt]
+                                        : *(s32 *) ((u8 *) state->mUnk_18 + pointerAt),
+                        dtorArg);
+                info->mUnk_08 = cursor;
                 break;
-            case 5:
-                q = func_020d931c(p + 1, &v6);
-                q = func_020d9284(q, &v7);
-                q = func_020d9284(q, &v8);
-                n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                r = (s32) a->mUnk_18 + v6;
-                k = v7;
-                r += k * v8;
-                if (k != 0) {
+            case EXCEPTION_ACTION_DESTROY_ARRAY:
+                data = ReadPackedSigned(cursor + 1, &arrayOffset);
+                data = ReadPackedUnsigned(data, &arrayCount);
+                data = ReadPackedUnsigned(data, &arrayStride);
+                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
+                                               (u32) data[3] << 24);
+                cursor = data + 4;
+                object = (s32) state->mUnk_18 + arrayOffset;
+                count = arrayCount;
+                object += count * arrayStride;
+                if (count != 0) {
                     do {
-                        r = r - v8;
-                        n(r, d);
-                        k--;
-                    } while (k != 0);
+                        object = object - arrayStride;
+                        destroy(object, dtorArg);
+                        count--;
+                    } while (count != 0);
                 }
-                b->mUnk_08 = p;
+                info->mUnk_08 = cursor;
                 break;
-            case 6:
-                i = b->mUnk_08[0] & 32;
-                q = func_020d931c(p + 1, &v9);
-                q = func_020d931c(q, &v10);
-                n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                r = i != 0 ? a->mUnk_1c.mUnk_00[v9] : *(s32 *) ((u8 *) a->mUnk_18 + v9);
-                n(r + v10, e);
-                b->mUnk_08 = p;
+            case EXCEPTION_ACTION_DESTROY_FLAG_ZERO:
+                inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(cursor + 1, &flagZeroPointer);
+                data = ReadPackedSigned(data, &flagZeroOffset);
+                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
+                                               (u32) data[3] << 24);
+                cursor = data + 4;
+                object = inRegister != 0 ? state->mUnk_1c.mUnk_00[flagZeroPointer]
+                                         : *(s32 *) ((u8 *) state->mUnk_18 + flagZeroPointer);
+                destroy(object + flagZeroOffset, zero);
+                info->mUnk_08 = cursor;
                 break;
-            case 7:
-                i = b->mUnk_08[0] & 32;
-                q = func_020d931c(p + 1, &v11);
-                q = func_020d931c(q, &v12);
-                n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                r = i != 0 ? a->mUnk_1c.mUnk_00[v11] : *(s32 *) ((u8 *) a->mUnk_18 + v11);
-                n(r + v12, d);
-                b->mUnk_08 = p;
+            case EXCEPTION_ACTION_DESTROY_PART:
+                inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(cursor + 1, &partPointer);
+                data = ReadPackedSigned(data, &partOffset);
+                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
+                                               (u32) data[3] << 24);
+                cursor = data + 4;
+                object = inRegister != 0 ? state->mUnk_1c.mUnk_00[partPointer]
+                                         : *(s32 *) ((u8 *) state->mUnk_18 + partPointer);
+                destroy(object + partOffset, dtorArg);
+                info->mUnk_08 = cursor;
                 break;
-            case 8:
-                j = h & 32;
-                q = func_020d931c(p + 1, &v13);
-                q = func_020d931c(q, &v14);
-                q = func_020d931c(q, &v15);
-                n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                if (((h & 64) != 0 ? (s16) a->mUnk_1c.mUnk_00[v13] : *(s16 *) ((u8 *) a->mUnk_18 + v13)) != 0) {
-                    r = j != 0 ? a->mUnk_1c.mUnk_00[v14] : *(s32 *) ((u8 *) a->mUnk_18 + v14);
-                    n(r + v15, d);
+            case EXCEPTION_ACTION_DESTROY_PART_IF:
+                objectInRegister = action & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(cursor + 1, &partCondition);
+                data = ReadPackedSigned(data, &partIfPointer);
+                data = ReadPackedSigned(data, &partIfOffset);
+                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
+                                               (u32) data[3] << 24);
+                cursor = data + 4;
+                if (((action & EXCEPTION_CONDITION_IN_REGISTER) != 0
+                         ? (s16) state->mUnk_1c.mUnk_00[partCondition]
+                         : *(s16 *) ((u8 *) state->mUnk_18 + partCondition)) != 0) {
+                    object = objectInRegister != 0 ? state->mUnk_1c.mUnk_00[partIfPointer]
+                                                   : *(s32 *) ((u8 *) state->mUnk_18 + partIfPointer);
+                    destroy(object + partIfOffset, dtorArg);
                 }
-                b->mUnk_08 = p;
+                info->mUnk_08 = cursor;
                 break;
-            case 9:
-                i = b->mUnk_08[0] & 32;
-                q = func_020d931c(p + 1, &v16);
-                q = func_020d931c(q, &v17);
-                q = func_020d9284(q, &v18);
-                q = func_020d9284(q, &v19);
-                n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                if (i != 0) {
-                    r = a->mUnk_1c.mUnk_00[v16];
-                    r += v17;
+            case EXCEPTION_ACTION_DESTROY_PART_ARRAY:
+                inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(cursor + 1, &arrayOwner);
+                data = ReadPackedSigned(data, &arrayMember);
+                data = ReadPackedUnsigned(data, &memberCount);
+                data = ReadPackedUnsigned(data, &memberStride);
+                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
+                                               (u32) data[3] << 24);
+                cursor = data + 4;
+                if (inRegister != 0) {
+                    object = state->mUnk_1c.mUnk_00[arrayOwner];
+                    object += arrayMember;
                 } else {
-                    r = *(s32 *) ((u8 *) a->mUnk_18 + v16);
-                    r += v17;
+                    object = *(s32 *) ((u8 *) state->mUnk_18 + arrayOwner);
+                    object += arrayMember;
                 }
-                t2 = v18;
-                r += t2 * v19;
-                if (t2 != 0) {
+                memberLeft = memberCount;
+                object += memberLeft * memberStride;
+                if (memberLeft != 0) {
                     do {
-                        r = r - v19;
-                        n(r, d);
-                        t2--;
-                    } while (t2 != 0);
+                        object = object - memberStride;
+                        destroy(object, dtorArg);
+                        memberLeft--;
+                    } while (memberLeft != 0);
                 }
-                b->mUnk_08 = p;
+                info->mUnk_08 = cursor;
                 break;
-            case 10:
-                i = b->mUnk_08[0] & 32;
-                q = func_020d931c(p + 1, &v20);
-                o = (void (*)(s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                o((i != 0 ? a->mUnk_1c.mUnk_00[v20] : *(s32 *) ((u8 *) a->mUnk_18 + v20)));
-                b->mUnk_08 = p;
+            case EXCEPTION_ACTION_CALL_ON_POINTER:
+                inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(cursor + 1, &argPointer);
+                callee =
+                    (void (*)(s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 | (u32) data[3] << 24);
+                cursor = data + 4;
+                callee((inRegister != 0 ? state->mUnk_1c.mUnk_00[argPointer]
+                                        : *(s32 *) ((u8 *) state->mUnk_18 + argPointer)));
+                info->mUnk_08 = cursor;
                 break;
-            case 11:
-                j1 = h & 32;
-                q = func_020d931c(p + 1, &v21);
-                q = func_020d931c(q, &v22);
-                o = (void (*)(s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                if (((h & 64) != 0 ? (u8) a->mUnk_1c.mUnk_00[v21] : ((u8 *) a->mUnk_18)[v21]) != 0) {
-                    o((j1 != 0 ? a->mUnk_1c.mUnk_00[v22] : *(s32 *) ((u8 *) a->mUnk_18 + v22)));
+            case EXCEPTION_ACTION_CALL_ON_POINTER_IF:
+                argInRegister = action & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(cursor + 1, &callCondition);
+                data = ReadPackedSigned(data, &argIfPointer);
+                callee =
+                    (void (*)(s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 | (u32) data[3] << 24);
+                cursor = data + 4;
+                if (((action & EXCEPTION_CONDITION_IN_REGISTER) != 0 ? (u8) state->mUnk_1c.mUnk_00[callCondition]
+                                                                     : ((u8 *) state->mUnk_18)[callCondition]) != 0) {
+                    callee((argInRegister != 0 ? state->mUnk_1c.mUnk_00[argIfPointer]
+                                               : *(s32 *) ((u8 *) state->mUnk_18 + argIfPointer)));
                 }
-                b->mUnk_08 = p;
+                info->mUnk_08 = cursor;
                 break;
-            case 12:
-                if (c == p) {
+            case EXCEPTION_ACTION_CATCH_BLOCK:
+                if (target == cursor) {
                     return;
                 }
-                b->mUnk_08 = func_020d931c(func_020d9284(p + 5, &v23), &v24);
+                info->mUnk_08 = ReadPackedSigned(ReadPackedUnsigned(cursor + 5, &catchCodeOffset), &catchRecordOffset);
                 break;
-            case 13:
-                q = func_020d931c(p + 1, &v25);
-                g = (Unk020d9978C *) ((u8 *) a->mUnk_18 + v25);
-                if (g->mUnk_08 != 0) {
-                    s = g->mUnk_00;
-                    if (a->mUnk_04 == s) {
-                        a->mUnk_08 = (u32) g->mUnk_08;
+            case EXCEPTION_ACTION_ACTIVE_CATCH:
+                data = ReadPackedSigned(cursor + 1, &recordOffset);
+                record = (CatchRecord *) ((u8 *) state->mUnk_18 + recordOffset);
+                if (record->mDestructor != NULL) {
+                    value = record->mObject;
+                    if (state->mUnk_04 == value) {
+                        state->mUnk_08 = (u32) record->mDestructor;
                     } else {
-                        g->mUnk_08((void *) s, d);
+                        record->mDestructor((void *) value, dtorArg);
                     }
                 }
-                b->mUnk_08 = q;
+                info->mUnk_08 = data;
                 break;
-            case 15:
-                if (c == p) {
+            case EXCEPTION_ACTION_SPEC:
+                if (target == cursor) {
                     return;
                 }
-                q = func_020d9284(p + 1, &v26);
-                q = func_020d9284(q, &v27);
-                q = func_020d931c(q, &v28);
-                b->mUnk_08 = q + v26 * 4;
+                data = ReadPackedUnsigned(cursor + 1, &typeCount);
+                data = ReadPackedUnsigned(data, &codeOffset);
+                data = ReadPackedSigned(data, &specRecordOffset);
+                info->mUnk_08 = data + typeCount * 4;
                 break;
             case 16:
-                i = b->mUnk_08[0] & 32;
-                q = func_020d931c(p + 1, &v29);
-                q = func_020d931c(q, &v30);
-                v31[1] = (u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24;
-                q = func_020d931c(q + 4, &v31[0]);
-                n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                r = i != 0 ? a->mUnk_1c.mUnk_00[v29] : *(s32 *) ((u8 *) a->mUnk_18 + v29);
-                n(r + v30, v31[1] + v31[0]);
-                b->mUnk_08 = p;
+                inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(cursor + 1, &objectPointer);
+                data = ReadPackedSigned(data, &objectOffset);
+                addends[1] = (u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 | (u32) data[3] << 24;
+                data = ReadPackedSigned(data + 4, &addends[0]);
+                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
+                                               (u32) data[3] << 24);
+                cursor = data + 4;
+                object = inRegister != 0 ? state->mUnk_1c.mUnk_00[objectPointer]
+                                         : *(s32 *) ((u8 *) state->mUnk_18 + objectPointer);
+                destroy(object + objectOffset, addends[1] + addends[0]);
+                info->mUnk_08 = cursor;
                 break;
             case 17:
-                i = b->mUnk_08[0] & 32;
-                q = func_020d931c(p + 1, &v33);
-                q = func_020d931c(q, &v35);
-                j2 = *q++ & 32;
-                q = func_020d931c(q, &v34);
-                q = func_020d931c(q, &v36);
-                n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                r = i != 0 ? a->mUnk_1c.mUnk_00[v33] : *(s32 *) ((u8 *) a->mUnk_18 + v33);
-                s = j2 != 0 ? a->mUnk_1c.mUnk_00[v34] : *(s32 *) ((u8 *) a->mUnk_18 + v34);
-                n(r + v35, s + v36);
-                b->mUnk_08 = p;
+                inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(cursor + 1, &firstAt);
+                data = ReadPackedSigned(data, &firstOffset);
+                secondInRegister = *data++ & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(data, &secondAt);
+                data = ReadPackedSigned(data, &secondOffset);
+                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
+                                               (u32) data[3] << 24);
+                cursor = data + 4;
+                object = inRegister != 0 ? state->mUnk_1c.mUnk_00[firstAt] : *(s32 *) ((u8 *) state->mUnk_18 + firstAt);
+                value = secondInRegister != 0 ? state->mUnk_1c.mUnk_00[secondAt]
+                                              : *(s32 *) ((u8 *) state->mUnk_18 + secondAt);
+                destroy(object + firstOffset, value + secondOffset);
+                info->mUnk_08 = cursor;
                 break;
             case 18:
-                i = b->mUnk_08[0] & 32;
-                q = func_020d931c(p + 1, &v37);
-                j3 = *q++ & 32;
-                q = func_020d931c(q, &v38);
-                q = func_020d9284(q, &v39);
-                n = (void (*)(s32, s32))((u32) q[0] | (u32) q[1] << 8 | (u32) q[2] << 16 | (u32) q[3] << 24);
-                p = q + 4;
-                if (i != 0) {
-                    r3 = a->mUnk_1c.mUnk_00[v37];
+                inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(cursor + 1, &startAt);
+                lengthInRegister = *data++ & EXCEPTION_VALUE_IN_REGISTER;
+                data = ReadPackedSigned(data, &lengthAt);
+                data = ReadPackedUnsigned(data, &stride);
+                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
+                                               (u32) data[3] << 24);
+                cursor = data + 4;
+                if (inRegister != 0) {
+                    element = state->mUnk_1c.mUnk_00[startAt];
                 } else {
-                    r3 = *(s32 *) ((u8 *) a->mUnk_18 + v37);
+                    element = *(s32 *) ((u8 *) state->mUnk_18 + startAt);
                 }
-                s = (j3 != 0 ? a->mUnk_1c.mUnk_00[v38] : *(s32 *) ((u8 *) a->mUnk_18 + v38));
-                r3 = r3 + s;
-                t = (u32) s / v39;
-                if (t != 0) {
+                value = (lengthInRegister != 0 ? state->mUnk_1c.mUnk_00[lengthAt]
+                                               : *(s32 *) ((u8 *) state->mUnk_18 + lengthAt));
+                element = element + value;
+                left = (u32) value / stride;
+                if (left != 0) {
                     do {
-                        r3 = r3 - v39;
-                        n(r3, d);
-                        t--;
-                    } while (t != 0);
+                        element = element - stride;
+                        destroy(element, dtorArg);
+                        left--;
+                    } while (left != 0);
                 }
-                b->mUnk_08 = p;
+                info->mUnk_08 = cursor;
                 break;
             case 19:
-                b->mUnk_08 = func_020d931c(p + 1, &v40);
+                info->mUnk_08 = ReadPackedSigned(cursor + 1, &skipped);
                 break;
             default:
-                func_020da9a4();
+                CallTerminateHandler();
                 break;
         }
-        if ((h & 128) != 0) {
-            b->mUnk_08 = (u8 *) e;
+        if ((action & EXCEPTION_ACTION_LAST) != 0) {
+            info->mUnk_08 = (u8 *) zero;
         }
     }
 }

@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-char *func_020d5758(char *a, s32 b);
+char *func_020d5758(char *bytes, s32 letter);

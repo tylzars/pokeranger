@@ -5,16 +5,16 @@
 #pragma optimize_for_size off
 #pragma exceptions on
 
-void func_020dad4c(u8 *a, u8 *b, u32 c, void (*d)(void *)) {
+void DestroyElementsDownTo(u8 *array, u8 *end, u32 size, void (*destructor)(void *)) {
     try {
-        if (b <= a) {
+        if (end <= array) {
             return;
         }
         do {
-            b -= c;
-            d(b);
-        } while (b > a);
+            end -= size;
+            destructor(end);
+        } while (end > array);
     } catch (...) {
-        func_020da9a4();
+        CallTerminateHandler();
     }
 }

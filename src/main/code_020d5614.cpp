@@ -7,12 +7,12 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-static Unk020fa370 data_020fa370[7];
+static SignalHandler gSignalHandlers[SIGNAL_MAX];
 
-s32 func_020d5614(s32 a) {
-    Unk020fa370 b;
+s32 func_020d5614(s32 signalNo) {
+    SignalHandler handler;
 
-    if (a < 1 || a > 7) {
+    if (signalNo < 1 || signalNo > SIGNAL_MAX) {
         return -1;
     }
     if (func_020c6d70(data_020fa040) == 0) {
@@ -25,19 +25,19 @@ s32 func_020d5614(s32 a) {
         data_020f9f50.mUnk_1c = data_020f699c.mUnk_04B->mId;
         data_020f9f74.mUnk_1c = 1;
     }
-    b = data_020fa370[a - 1];
-    if (b != (Unk020fa370) 1) {
-        data_020fa370[a - 1] = 0;
+    handler = gSignalHandlers[signalNo - 1];
+    if (handler != SIGNAL_HANDLER_IGNORE) {
+        gSignalHandlers[signalNo - 1] = NULL;
     }
     if (--data_020f9f74.mUnk_1c == 0) {
         func_020c6e34(data_020fa040);
     }
-    if (b == (Unk020fa370) 1 || (b == 0 && a == 1)) {
+    if (handler == SIGNAL_HANDLER_IGNORE || (handler == NULL && signalNo == SIGNAL_ABORT)) {
         return 0;
     }
-    if (b == 0) {
+    if (handler == NULL) {
         func_020d2c34(0);
     }
-    b(a);
+    handler(signalNo);
     return 0;
 }

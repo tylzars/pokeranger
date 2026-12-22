@@ -7,22 +7,22 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-extern "C" void __cxa_vec_delete(void *a, u32 b, u32 c, void (*d)(void *)) {
-    if (a == 0) {
+extern "C" void __cxa_vec_delete(void *array, u32 size, u32 header, void (*destructor)(void *)) {
+    if (array == NULL) {
         return;
     }
-    if (d != 0) {
-        func_020daa78(a, ((u32 *) a)[-1], b, d);
+    if (destructor != NULL) {
+        DestroyArrayElements(array, ((u32 *) array)[-1], size, destructor);
     }
-    func_020b20b0((u8 *) a - c);
+    func_020b20b0((u8 *) array - header);
 }
 
-void func_020da9c4(void) {
+void DefaultTerminateHandler(void) {
     func_020d2c84();
 }
 
-void func_020da9a4(void) {
-    data_020f15b8();
+void CallTerminateHandler(void) {
+    gTerminateHandler();
 }
 
-void (*data_020f15b8)(void) = func_020da9c4;
+void (*gTerminateHandler)(void) = DefaultTerminateHandler;

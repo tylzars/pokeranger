@@ -5,35 +5,36 @@
 #pragma optimize_for_size off
 #pragma exceptions on
 
-u8 *func_020dabc8(u8 *a, u32 b, u32 c, u32 d, void (*e)(void *), void (*f)(void *)) {
-    u8 *p;
-    u8 *q;
+u8 *ConstructArrayInBuffer(u8 *buffer, u32 count, u32 size, u32 header, void (*constructor)(void *),
+                           void (*destructor)(void *)) {
+    u8 *element;
+    u8 *first;
 
-    if (d != 0) {
-        *(u32 *) (a + d - 4) = b;
-        if (d >= 8) {
-            *(u32 *) (a + d - 8) = c;
+    if (header != 0) {
+        *(u32 *) (buffer + header - 4) = count;
+        if (header >= 8) {
+            *(u32 *) (buffer + header - 8) = size;
         }
     }
-    if (e != 0) {
-        q = a + d;
-        p = q;
-        if (f != 0) {
+    if (constructor != NULL) {
+        first = buffer + header;
+        element = first;
+        if (destructor != NULL) {
             try {
-                for (; b != 0; b--) {
-                    e(p);
-                    p += c;
+                for (; count != 0; count--) {
+                    constructor(element);
+                    element += size;
                 }
             } catch (...) {
-                func_020dad4c(q, p, c, f);
+                DestroyElementsDownTo(first, element, size, destructor);
                 throw;
             }
         } else {
-            for (; b != 0; b--) {
-                e(p);
-                p += c;
+            for (; count != 0; count--) {
+                constructor(element);
+                element += size;
             }
         }
     }
-    return a + d;
+    return buffer + header;
 }

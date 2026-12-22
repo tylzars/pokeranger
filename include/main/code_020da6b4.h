@@ -3,4 +3,4 @@
 #include "types.h"
 #include "swi_runtime_support_4.h"
 
-Unk020da588 *func_020da6b4(Unk020da588 *a, s32 b, u32 c);
+Unk020da588 *SearchUnwindTable(Unk020da588 *table, s32 count, u32 address);

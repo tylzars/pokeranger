@@ -3,86 +3,86 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-u8 *func_020d931c(u8 *a, s32 *b) {
-    s32 c;
-    u32 e;
-    u32 d;
-    u32 f;
+u8 *ReadPackedSigned(u8 *data, s32 *out) {
+    s32 first;
+    u32 third;
+    u32 second;
+    u32 fourth;
 
-    c = (s8) a[0];
-    if ((c & 1) == 0) {
-        *b = c >> 1;
-        return a + 1;
+    first = (s8) data[0];
+    if ((first & 1) == 0) {
+        *out = first >> 1;
+        return data + 1;
     }
-    d = a[1];
-    if ((c & 2) == 0) {
-        *b = (c >> 2) << 8 | d;
-        return a + 2;
+    second = data[1];
+    if ((first & 2) == 0) {
+        *out = (first >> 2) << 8 | second;
+        return data + 2;
     }
-    e = a[2];
-    if ((c & 4) == 0) {
-        *b = (c >> 3) << 16 | d << 8 | e;
-        return a + 3;
+    third = data[2];
+    if ((first & 4) == 0) {
+        *out = (first >> 3) << 16 | second << 8 | third;
+        return data + 3;
     }
-    f = a[3];
-    *b = (c >> 3) << 24 | d << 16 | e << 8 | f;
-    return a + 4;
+    fourth = data[3];
+    *out = (first >> 3) << 24 | second << 16 | third << 8 | fourth;
+    return data + 4;
 }
 
-u8 *func_020d9284(u8 *a, u32 *b) {
-    u32 c;
-    u32 e;
-    u32 d;
-    u32 f;
+u8 *ReadPackedUnsigned(u8 *data, u32 *out) {
+    u32 first;
+    u32 third;
+    u32 second;
+    u32 fourth;
 
-    c = a[0];
-    if ((c & 1) == 0) {
-        *b = c >> 1;
-        return a + 1;
+    first = data[0];
+    if ((first & 1) == 0) {
+        *out = first >> 1;
+        return data + 1;
     }
-    d = a[1];
-    if ((c & 2) == 0) {
-        *b = (c >> 2) << 8 | d;
-        return a + 2;
+    second = data[1];
+    if ((first & 2) == 0) {
+        *out = (first >> 2) << 8 | second;
+        return data + 2;
     }
-    e = a[2];
-    if ((c & 4) == 0) {
-        *b = (c >> 3) << 16 | d << 8 | e;
-        return a + 3;
+    third = data[2];
+    if ((first & 4) == 0) {
+        *out = (first >> 3) << 16 | second << 8 | third;
+        return data + 3;
     }
-    f = a[3];
-    *b = (c >> 3) << 24 | d << 16 | e << 8 | f;
-    return a + 4;
+    fourth = data[3];
+    *out = (first >> 3) << 24 | second << 16 | third << 8 | fourth;
+    return data + 4;
 }
 
-s32 func_020d9224(s32 a, u8 *b, u32 *c) {
-    u32 e;
-    u32 d;
-    u8 f;
+s32 ReadSwiLine(s32 stream, u8 *buffer, u32 *count) {
+    u32 i;
+    u32 limit;
+    u8 letter;
 
-    d = *c;
-    for (e = 0; e < d; e++) {
-        b[e] = SwiReadByte();
-        f = b[e];
-        if (f == 13 || f == 10) {
-            *c = e + 1;
+    limit = *count;
+    for (i = 0; i < limit; i++) {
+        buffer[i] = SwiReadByte();
+        letter = buffer[i];
+        if (letter == '\r' || letter == '\n') {
+            *count = i + 1;
             break;
         }
     }
     return 0;
 }
 
-s32 func_020d91f0(s32 a, u8 *b, u32 *c) {
-    u32 e;
-    u32 d;
+s32 WriteSwiBytes(s32 stream, u8 *buffer, u32 *count) {
+    u32 i;
+    u32 limit;
 
-    d = *c;
-    for (e = 0; e < d; e++) {
-        SwiWriteByte(b + e);
+    limit = *count;
+    for (i = 0; i < limit; i++) {
+        SwiWriteByte(buffer + i);
     }
     return 0;
 }
 
-s32 func_020d91e8() {
+s32 CloseSwiStream() {
     return 0;
 }

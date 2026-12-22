@@ -49,7 +49,7 @@ void func_020a5fa8(Unk020f4fb4 *stream, s32 number, s32 isStreamNo) {
         if (isStreamNo == 0) {
             number = data_020f398c->mUnk_00[number].mUnk_00->mUnk_22 - 1;
         }
-        func_020b7ccc((s32) data_020f500c);
+        SetCurrentSoundArchiveWrapper((s32) data_020f500c);
         if (((u8 *) func_020bdf8c(number))[6] == 2) {
             func_020c104c((NNSSndStrmPlayer **) stream, -1, -1, number, 0);
         } else {
@@ -66,7 +66,7 @@ void func_020a5fa8(Unk020f4fb4 *stream, s32 number, s32 isStreamNo) {
 
 BOOL IsStreamPlaying(Unk020f4fb4 *stream) {
     if (stream->mUnk_0c != -1) {
-        func_020b7ccc((s32) data_020f500c);
+        SetCurrentSoundArchiveWrapper((s32) data_020f500c);
         if (func_020c0f48((NNSSndStrmPlayer **) stream) != 0) {
             return TRUE;
         }
@@ -77,7 +77,7 @@ BOOL IsStreamPlaying(Unk020f4fb4 *stream) {
 
 void func_020a5f58(Unk020f4fb4 *stream, s32 fadeFrames) {
     if (stream->mUnk_0c != -1) {
-        func_020b7ccc((s32) data_020f500c);
+        SetCurrentSoundArchiveWrapper((s32) data_020f500c);
         func_020c1004(fadeFrames);
     }
 }

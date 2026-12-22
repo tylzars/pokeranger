@@ -7,36 +7,37 @@
 #pragma optimize_for_size off
 #pragma exceptions on
 
-extern "C" void *__cxa_vec_new(u32 a, u32 b, u32 c, void (*d)(void *), void (*e)(void *)) {
-    u8 *p;
-    u8 *q;
-    u8 *r;
+extern "C" void *__cxa_vec_new(u32 count, u32 size, u32 header, void (*constructor)(void *),
+                               void (*destructor)(void *)) {
+    u8 *element;
+    u8 *block;
+    u8 *first;
 
-    q = (u8 *) func_020b20e8(a * b + c);
-    if (q == 0) {
-        return 0;
+    block = (u8 *) func_020b20e8(count * size + header);
+    if (block == NULL) {
+        return NULL;
     }
-    if (c != 0) {
-        *(u32 *) (q + c - 4) = a;
-        if (c >= 8) {
-            *(u32 *) (q + c - 8) = b;
+    if (header != 0) {
+        *(u32 *) (block + header - 4) = count;
+        if (header >= 8) {
+            *(u32 *) (block + header - 8) = size;
         }
     }
-    if (d != 0) {
-        r = q + c;
-        p = r;
+    if (constructor != NULL) {
+        first = block + header;
+        element = first;
         try {
-            for (; a != 0; a--) {
-                d(p);
-                p += b;
+            for (; count != 0; count--) {
+                constructor(element);
+                element += size;
             }
         } catch (...) {
-            if (e != 0) {
-                func_020dad4c(r, p, b, e);
+            if (destructor != NULL) {
+                DestroyElementsDownTo(first, element, size, destructor);
             }
-            func_020b20b0(q);
+            func_020b20b0(block);
             throw;
         }
     }
-    return q + c;
+    return block + header;
 }

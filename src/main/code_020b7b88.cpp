@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-void func_020b7b88(s32 a, ...) {
-    NNS_SndArcSetCurrent(*(NNSSndArc **) &a);
+void SetCurrentSoundArchive(s32 sound, ...) {
+    NNS_SndArcSetCurrent(*(NNSSndArc **) &sound);
 }

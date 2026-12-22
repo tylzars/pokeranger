@@ -2,47 +2,47 @@
 
 #pragma thumb off
 
-s32 func_020d57d8(const void *x, const char *y, u32 c) {
-    const u8 *a = (const u8 *) x;
-    const u8 *b = (const u8 *) y;
-    u32 d;
-    u32 e;
+s32 func_020d57d8(const void *first, const char *second, u32 count) {
+    const u8 *left = (const u8 *) first;
+    const u8 *right = (const u8 *) second;
+    u32 rightChar;
+    u32 leftChar;
 
-    if (c != 0) {
+    if (count != 0) {
         do {
-            d = *b++;
-            e = *a++;
-            if (e != d) {
-                return e - d;
+            rightChar = *right++;
+            leftChar = *left++;
+            if (leftChar != rightChar) {
+                return leftChar - rightChar;
             }
-            if (e == 0) {
+            if (leftChar == 0) {
                 break;
             }
-            c--;
-        } while (c != 0);
+            count--;
+        } while (count != 0);
     }
     return 0;
 }
 
-char *func_020d579c(char *t, s32 b) {
-    u8 *a = (u8 *) t;
-    u32 c;
-    u8 d;
-    u8 *p;
+char *func_020d579c(char *string, s32 letter) {
+    u8 *bytes = (u8 *) string;
+    u32 current;
+    u8 target;
+    u8 *next;
 
-    c = *a;
-    d = b;
-    p = a + 1;
-    if (c != 0) {
+    current = *bytes;
+    target = letter;
+    next = bytes + 1;
+    if (current != 0) {
         do {
-            if (c == d) {
-                return (char *) (p - 1);
+            if (current == target) {
+                return (char *) (next - 1);
             }
-            c = *p++;
-        } while (c != 0);
+            current = *next++;
+        } while (current != 0);
     }
-    if (d != 0) {
-        return 0;
+    if (target != 0) {
+        return NULL;
     }
-    return (char *) (p - 1);
+    return (char *) (next - 1);
 }

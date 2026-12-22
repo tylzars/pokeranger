@@ -8,24 +8,24 @@
 #include "main/code_020da5a4.h"
 #include "swi_runtime_support_4.h"
 
-typedef struct Unk020d9560 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u8 *mUnk_0c;
-} Unk020d9560;
+typedef struct ExceptionSpec {
+    /* 00 */ u32 mTypeCount;
+    /* 04 */ u32 mCodeOffset;
+    /* 08 */ u32 mRecordOffset;
+    /* 0c */ u8 *mTypes;
+} ExceptionSpec;
 
-typedef struct Unk020d97a4 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-} Unk020d97a4;
+typedef struct ListedType {
+    /* 00 */ u32 mName;
+    /* 04 */ u32 mBaseOffset;
+} ListedType;
 
-extern "C" void func_020d90b0(Unk020da588D *a, Unk020da588B *b);
+extern "C" void ReadFrameHeader(Unk020da588D *a, Unk020da588B *b);
 extern "C" void RestoreSavedRegistersAndJump(Unk020da588D *a, Unk020da588B *b, u32 c);
 
-void func_020d9418(Unk020da588D *a);
-void func_020d94f8(Unk020da588D *a, s32 b, u32 c);
-u8 *func_020d9560(Unk020da588D *a, Unk020da588B *b, u32 *c);
-void func_020d973c(Unk020da588D *a, Unk020da588B *b, Unk020d9560 *c, u8 *d);
-s32 func_020d97a4(u32 a, Unk020d9560 *b);
-u8 *func_020d9828(Unk020da588D *a, Unk020da588B *b);
+void DispatchThrow(Unk020da588D *state);
+void StoreCaughtException(Unk020da588D *state, s32 recordOffset, u32 baseOffset);
+u8 *FindMatchingCatch(Unk020da588D *state, Unk020da588B *info, u32 *baseOffset);
+void EnterUnexpectedBlock(Unk020da588D *state, Unk020da588B *info, ExceptionSpec *spec, u8 *action);
+BOOL IsTypeListed(u32 typeName, ExceptionSpec *spec);
+u8 *FindActiveCatch(Unk020da588D *state, Unk020da588B *info);

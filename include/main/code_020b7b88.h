@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_020b7b88(s32 a, ...);
+void SetCurrentSoundArchive(s32 sound, ...);

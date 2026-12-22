@@ -3,99 +3,99 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-s32 func_020da798(const u8 *a, const u8 *b, u32 *c) {
-    const u8 *p;
-    u8 d;
-    u8 e;
-    u32 n;
+BOOL DoesCatchTypeMatch(const u8 *thrownName, const u8 *catchName, u32 *offsetOut) {
+    const u8 *cursor;
+    u8 charOne;
+    u8 charTwo;
+    u32 value;
 
-    p = b;
-    *c = 0;
-    if (b == 0) {
-        return 1;
+    cursor = catchName;
+    *offsetOut = 0;
+    if (catchName == NULL) {
+        return TRUE;
     }
-    if (*p == 'P') {
-        p++;
-        if (*p == 'V') {
-            p++;
+    if (*cursor == 'P') {
+        cursor++;
+        if (*cursor == 'V') {
+            cursor++;
         }
-        if (*p == 'K') {
-            p++;
+        if (*cursor == 'K') {
+            cursor++;
         }
-        if (*p == 'v') {
-            if (*a == 'P' || *a == '*') {
-                return 1;
+        if (*cursor == 'v') {
+            if (*thrownName == 'P' || *thrownName == '*') {
+                return TRUE;
             }
         }
-        p = b;
+        cursor = catchName;
     }
-    if (*(u8 *) a == '!' || *(u8 *) a == '*') {
-        e = *a;
-        d = *p;
-        p++;
-        a++;
-        if (e != d) {
-            return 0;
+    if (*(u8 *) thrownName == '!' || *(u8 *) thrownName == '*') {
+        charTwo = *thrownName;
+        charOne = *cursor;
+        cursor++;
+        thrownName++;
+        if (charTwo != charOne) {
+            return FALSE;
         }
     L840:
         do {
-            e = *a;
-            d = *p++;
-            if (e != d) {
+            charTwo = *thrownName;
+            charOne = *cursor++;
+            if (charTwo != charOne) {
                 goto L898;
             }
-            a++;
-        } while (e != '!');
-        n = 0;
-        while (*a != '!') {
-            n = n * 10 + *a++ - 48;
+            thrownName++;
+        } while (charTwo != '!');
+        value = 0;
+        while (*thrownName != '!') {
+            value = value * 10 + *thrownName++ - '0';
         }
-        *c = n;
-        return 1;
+        *offsetOut = value;
+        return TRUE;
     L898:
-        while (*a++ != '!') {
+        while (*thrownName++ != '!') {
         }
-        while (*a++ != '!') {
+        while (*thrownName++ != '!') {
         }
-        if (*a == 0) {
-            return 0;
+        if (*thrownName == 0) {
+            return FALSE;
         }
-        p = b + 1;
+        cursor = catchName + 1;
         goto L840;
     }
-    while (((d = *a) == 'P' || d == 'R') && d == *p) {
-        p++;
-        a++;
-        if (*p == 'K') {
-            p++;
-            if (*a == 'K') {
-                a++;
+    while (((charOne = *thrownName) == 'P' || charOne == 'R') && charOne == *cursor) {
+        cursor++;
+        thrownName++;
+        if (*cursor == 'K') {
+            cursor++;
+            if (*thrownName == 'K') {
+                thrownName++;
             }
         }
-        d = *a;
-        if (d == 'K') {
-            return 0;
+        charOne = *thrownName;
+        if (charOne == 'K') {
+            return FALSE;
         }
-        if (*p == 'V') {
-            if (d == 'V') {
-                a++;
+        if (*cursor == 'V') {
+            if (charOne == 'V') {
+                thrownName++;
             }
-            p++;
+            cursor++;
         }
-        if (*a == 'V') {
-            return 0;
+        if (*thrownName == 'V') {
+            return FALSE;
         }
     }
-    if (d == *p) {
+    if (charOne == *cursor) {
         for (;;) {
-            if (d == 0) {
-                return 1;
+            if (charOne == 0) {
+                return TRUE;
             }
-            d = *++a;
-            if (d != *++p) {
+            charOne = *++thrownName;
+            if (charOne != *++cursor) {
                 break;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
