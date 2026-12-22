@@ -1,6 +1,6 @@
-_ZN16DistselectPlayerD1Ev kind:function(thumb,size=0x1c) addr:0x020fa3a0
-_ZN16DistselectPlayerD0Ev kind:function(thumb,size=0x24) addr:0x020fa3bc
-_ZN14EffectFadeBase7func_v5Ev kind:function(thumb,size=0x8) addr:0x020fa3e0
+_ZN16DistselectPlayerD1Ev kind:function(thumb,size=0x1c) addr:0x020fa3a0 weak
+_ZN16DistselectPlayerD0Ev kind:function(thumb,size=0x24) addr:0x020fa3bc weak
+_ZN14EffectFadeBase7func_v5Ev kind:function(thumb,size=0x8) addr:0x020fa3e0 weak
 _ZN14ModeDistselect13func_020fa3e8Eii kind:function(thumb,size=0x8c) addr:0x020fa3e8
 _ZN14ModeDistselect9func_v119Ev kind:function(thumb,size=0x38) addr:0x020fa474
 _ZN14ModeDistselect9func_v118Ev kind:function(thumb,size=0x428) addr:0x020fa4ac
@@ -17,34 +17,34 @@ _ZN16DistselectPlayer13func_020fb1e4Ev kind:function(thumb,size=0xa0) addr:0x020
 _ZN16DistselectPlayer7func_v6Ev kind:function(thumb,size=0x40) addr:0x020fb284
 _ZN16DistselectPlayer7func_v4Ev kind:function(thumb,size=0x54) addr:0x020fb2c4
 _ZN16DistselectPlayerC1Ei kind:function(thumb,size=0x114) addr:0x020fb318
-_ZN18ModeDistselectInitD1Ev kind:function(thumb,size=0x14) addr:0x020fb42c
-_ZN18ModeDistselectInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fb440
-_ZN14EffectFadeBaseD1Ev kind:function(thumb,size=0x14) addr:0x020fb45c
-_ZN14EffectFadeBase7func_v4Ev kind:function(thumb,size=0x44) addr:0x020fb470
-_ZN14EffectFadeBase7func_v6Ev kind:function(thumb,size=0x8) addr:0x020fb4b4
-_ZN14EffectFadeBaseD0Ev kind:function(thumb,size=0x1c) addr:0x020fb4bc
-data_ov007_020fb4d8 kind:data(any) addr:0x020fb4d8
-data_ov007_020fb500 kind:data(any) addr:0x020fb500
-data_ov007_020fb508 kind:data(any) addr:0x020fb508
-data_ov007_020fb514 kind:data(any) addr:0x020fb514
-data_ov007_020fb520 kind:data(any) addr:0x020fb520
-data_ov007_020fb52c kind:data(any) addr:0x020fb52c
-data_ov007_020fb538 kind:data(any) addr:0x020fb538
-data_ov007_020fb54c kind:data(any) addr:0x020fb54c
-data_ov007_020fb560 kind:data(any) addr:0x020fb560
-data_ov007_020fb574 kind:data(any) addr:0x020fb574
-data_ov007_020fb58c kind:data(any) addr:0x020fb58c
-data_ov007_020fb5a4 kind:data(any) addr:0x020fb5a4
+_ZN18ModeDistselectInitD1Ev kind:function(thumb,size=0x14) addr:0x020fb42c weak
+_ZN18ModeDistselectInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fb440 weak
+_ZN14EffectFadeBaseD1Ev kind:function(thumb,size=0x14) addr:0x020fb45c weak
+_ZN14EffectFadeBase7func_v4Ev kind:function(thumb,size=0x44) addr:0x020fb470 weak
+_ZN14EffectFadeBase7func_v6Ev kind:function(thumb,size=0x8) addr:0x020fb4b4 weak
+_ZN14EffectFadeBaseD0Ev kind:function(thumb,size=0x1c) addr:0x020fb4bc weak
+data_ov007_020fb4d8 kind:data(any) addr:0x020fb4d8 local
+data_ov007_020fb500 kind:data(any) addr:0x020fb500 local
+_ZTI14ModeDistselect kind:data(any) addr:0x020fb508 weak
+_ZTI18ModeDistselectInit kind:data(any) addr:0x020fb514 weak
+_ZTI14EffectFadeBase kind:data(any) addr:0x020fb520 weak
+_ZTI16DistselectPlayer kind:data(any) addr:0x020fb52c weak
+_ZTS14ModeDistselect kind:data(any) addr:0x020fb538 weak
+_ZTS14EffectFadeBase kind:data(any) addr:0x020fb54c weak
+_ZTS16DistselectPlayer kind:data(any) addr:0x020fb560 weak
+_ZTS18ModeDistselectInit kind:data(any) addr:0x020fb574 weak
+data_ov007_020fb58c kind:data(any) addr:0x020fb58c local
+data_ov007_020fb5a4 kind:data(any) addr:0x020fb5a4 local
 _ZTV16DistselectPlayer kind:data(any) addr:0x020fb5bc
 data_ov007_020fb5c4 kind:data(any) addr:0x020fb5c4
 _ZTV14ModeDistselect kind:data(any) addr:0x020fb5e0
 data_ov007_020fb5e8 kind:data(any) addr:0x020fb5e8
-data_ov007_020fb7c8 kind:data(any) addr:0x020fb7c8
-data_ov007_020fb7e4 kind:data(any) addr:0x020fb7e4
-data_ov007_020fb7f8 kind:data(any) addr:0x020fb7f8
-data_ov007_020fb810 kind:data(any) addr:0x020fb810
-data_ov007_020fb82c kind:data(any) addr:0x020fb82c
-_ZTV18ModeDistselectInit kind:data(any) addr:0x020fb83c
+@5138 kind:data(any) addr:0x020fb7c8 local
+@5139 kind:data(any) addr:0x020fb7e4 local
+@5282 kind:data(any) addr:0x020fb7f8 local
+@5283 kind:data(any) addr:0x020fb810 local
+@5284 kind:data(any) addr:0x020fb82c local
+_ZTV18ModeDistselectInit kind:data(any) addr:0x020fb83c weak
 data_ov007_020fb844 kind:data(any) addr:0x020fb844
-_ZTV14EffectFadeBase kind:data(any) addr:0x020fba24
+_ZTV14EffectFadeBase kind:data(any) addr:0x020fba24 weak
 data_ov007_020fba2c kind:data(any) addr:0x020fba2c

@@ -1,6 +1,6 @@
-_ZN19MenuNameselectFirstD1Ev kind:function(thumb,size=0x14) addr:0x020fa3a0
-_ZN19MenuNameselectFirst7func_v6Ev kind:function(thumb,size=0x4) addr:0x020fa3b4
-_ZN19MenuNameselectFirstD0Ev kind:function(thumb,size=0x1c) addr:0x020fa3b8
+_ZN19MenuNameselectFirstD1Ev kind:function(thumb,size=0x14) addr:0x020fa3a0 weak
+_ZN19MenuNameselectFirst7func_v6Ev kind:function(thumb,size=0x4) addr:0x020fa3b4 weak
+_ZN19MenuNameselectFirstD0Ev kind:function(thumb,size=0x1c) addr:0x020fa3b8 weak
 _ZN19MenuNameselectInput7func_v6Ev kind:function(thumb,size=0x4) addr:0x020fa3d4
 _ZN21MenuNameselectConfirm7func_v6Ev kind:function(thumb,size=0x4) addr:0x020fa3d8
 _ZN20MenuNameselectFinish7func_v6Ev kind:function(thumb,size=0x4) addr:0x020fa3dc
@@ -60,7 +60,7 @@ _Z19func_ov005_020fd03cPN17NameselectPlayerS9SubEffectE kind:function(thumb,size
 _Z19func_ov005_020fd08cP17NameselectPlayerSi kind:function(thumb,size=0xbc) addr:0x020fd08c
 _Z19func_ov005_020fd148P17NameselectPlayerS kind:function(thumb,size=0x48) addr:0x020fd148
 _Z19func_ov005_020fd190P17NameselectPlayerS kind:function(thumb,size=0x6c) addr:0x020fd190
-_ZN17NameselectPlayerS9SubEffectD0Ev kind:function(thumb,size=0x34) addr:0x020fd1fc
+_ZN17NameselectPlayerS9SubEffectD0Ev kind:function(thumb,size=0x34) addr:0x020fd1fc weak
 _ZN17NameselectPlayerSD0Ev kind:function(thumb,size=0x6c) addr:0x020fd230
 _ZN17NameselectPlayerSD1Ev kind:function(thumb,size=0x68) addr:0x020fd29c
 _ZN17NameselectPlayerSC1Eh kind:function(thumb,size=0x164) addr:0x020fd304
@@ -69,83 +69,91 @@ _Z19func_ov005_020fd4a0P16NameselectPlayer kind:function(thumb,size=0x8) addr:0x
 _ZN16NameselectPlayerD0Ev kind:function(thumb,size=0x44) addr:0x020fd4a8
 _ZN16NameselectPlayerD1Ev kind:function(thumb,size=0x40) addr:0x020fd4ec
 _ZN16NameselectPlayerC1Eh kind:function(thumb,size=0xec) addr:0x020fd52c
-_ZN18ModeNameselectInitD1Ev kind:function(thumb,size=0x14) addr:0x020fd618
-_ZN18ModeNameselectInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fd62c
-_ZN17NameselectPlayerS9SubEffectD1Ev kind:function(thumb,size=0x30) addr:0x020fd648
-data_ov005_020fd678 kind:data(any) addr:0x020fd678
-data_ov005_020fd684 kind:data(any) addr:0x020fd684
-data_ov005_020fd690 kind:data(any) addr:0x020fd690
-data_ov005_020fd6a0 kind:data(any) addr:0x020fd6a0
-data_ov005_020fd6ac kind:data(any) addr:0x020fd6ac
-data_ov005_020fd6c0 kind:data(any) addr:0x020fd6c0
-data_ov005_020fd6c4 kind:data(any) addr:0x020fd6c4
-data_ov005_020fd6c8 kind:data(any) addr:0x020fd6c8
-data_ov005_020fd6cc kind:data(any) addr:0x020fd6cc
-data_ov005_020fd6d8 kind:data(any) addr:0x020fd6d8
-data_ov005_020fd6e4 kind:data(any) addr:0x020fd6e4
-data_ov005_020fd6e8 kind:data(any) addr:0x020fd6e8
-data_ov005_020fd6f0 kind:data(any) addr:0x020fd6f0
-data_ov005_020fd6fc kind:data(any) addr:0x020fd6fc
-data_ov005_020fd708 kind:data(any) addr:0x020fd708
-data_ov005_020fd714 kind:data(any) addr:0x020fd714
-data_ov005_020fd720 kind:data(any) addr:0x020fd720
-data_ov005_020fd72c kind:data(any) addr:0x020fd72c
-data_ov005_020fd738 kind:data(any) addr:0x020fd738
-data_ov005_020fd744 kind:data(any) addr:0x020fd744
-data_ov005_020fd750 kind:data(any) addr:0x020fd750
-data_ov005_020fd760 kind:data(any) addr:0x020fd760
-data_ov005_020fd770 kind:data(any) addr:0x020fd770
-data_ov005_020fd780 kind:data(any) addr:0x020fd780
-data_ov005_020fd790 kind:data(any) addr:0x020fd790
-data_ov005_020fd7a4 kind:data(any) addr:0x020fd7a4
-data_ov005_020fd7b8 kind:data(any) addr:0x020fd7b8
-data_ov005_020fd7cc kind:data(any) addr:0x020fd7cc
-data_ov005_020fd7e0 kind:data(any) addr:0x020fd7e0
-data_ov005_020fd7f8 kind:data(any) addr:0x020fd7f8
-data_ov005_020fd810 kind:data(any) addr:0x020fd810
-data_ov005_020fd828 kind:data(any) addr:0x020fd828
-data_ov005_020fd840 kind:data(any) addr:0x020fd840
+_ZN18ModeNameselectInitD1Ev kind:function(thumb,size=0x14) addr:0x020fd618 weak
+_ZN18ModeNameselectInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fd62c weak
+_ZN17NameselectPlayerS9SubEffectD1Ev kind:function(thumb,size=0x30) addr:0x020fd648 weak
+OV005_RODATA_START kind:data(any) addr:0x020fd678
+@4935 kind:data(any) addr:0x020fd684 local
+data_ov005_020fd690 kind:data(any) addr:0x020fd690 local
+@5768 kind:data(any) addr:0x020fd6a0 local
+@5909 kind:data(any) addr:0x020fd6ac local
+data_ov005_020fd6c0 kind:data(any) addr:0x020fd6c0 local
+data_ov005_020fd6c4 kind:data(any) addr:0x020fd6c4 local
+_ZTI16NameselectPlayer kind:data(any) addr:0x020fd6cc weak
+_ZTI18MenuNameselectBase kind:data(any) addr:0x020fd6d8 weak
+data_ov005_020fd6e4 kind:data(any) addr:0x020fd6e4 local
+_ZTI18ModeNameselectInit kind:data(any) addr:0x020fd6f0 weak
+_ZTI14ModeNameselect kind:data(any) addr:0x020fd6fc weak
+_ZTIN19NameselectSetString16NameselectCursorE kind:data(any) addr:0x020fd708 weak
+_ZTI20MenuNameselectFinish kind:data(any) addr:0x020fd714 weak
+_ZTI17NameselectPlayerS kind:data(any) addr:0x020fd720 weak
+_ZTI21MenuNameselectConfirm kind:data(any) addr:0x020fd72c weak
+_ZTI19MenuNameselectInput kind:data(any) addr:0x020fd738 weak
+_ZTI19MenuNameselectFirst kind:data(any) addr:0x020fd744 weak
+@4202 kind:data(any) addr:0x020fd750 local
+data_ov005_020fd760 kind:data(any) addr:0x020fd760 local
+@4201 kind:data(any) addr:0x020fd770 local
+data_ov005_020fd780 kind:data(any) addr:0x020fd780 local
+_ZTS14ModeNameselect kind:data(any) addr:0x020fd790 weak
+@4955 kind:data(any) addr:0x020fd7a4 local
+_ZTS16NameselectPlayer kind:data(any) addr:0x020fd7b8 weak
+_ZTS17NameselectPlayerS kind:data(any) addr:0x020fd7cc weak
+_ZTS18MenuNameselectBase kind:data(any) addr:0x020fd7e0 weak
+_ZTS18ModeNameselectInit kind:data(any) addr:0x020fd7f8 weak
+_ZTS19MenuNameselectInput kind:data(any) addr:0x020fd810 weak
+_ZTS19MenuNameselectFirst kind:data(any) addr:0x020fd828 weak
+_ZTS20MenuNameselectFinish kind:data(any) addr:0x020fd840 weak
+_ZTVN19NameselectSetString16NameselectCursorE kind:data(any) addr:0x020fd858
 data_ov005_020fd860 kind:data(any) addr:0x020fd860
+_ZTV17NameselectPlayerS kind:data(any) addr:0x020fd870
 data_ov005_020fd878 kind:data(any) addr:0x020fd878
-data_ov005_020fd888 kind:data(any) addr:0x020fd888
+_ZTS21MenuNameselectConfirm kind:data(any) addr:0x020fd888 weak
+_ZTV16NameselectPlayer kind:data(any) addr:0x020fd8a0
 data_ov005_020fd8a8 kind:data(any) addr:0x020fd8a8
-data_ov005_020fd8b8 kind:data(any) addr:0x020fd8b8
-data_ov005_020fd8d4 kind:data(any) addr:0x020fd8d4
-data_ov005_020fd8f4 kind:data(any) addr:0x020fd8f4
-data_ov005_020fd8f8 kind:data(any) addr:0x020fd8f8
-data_ov005_020fd918 kind:data(any) addr:0x020fd918
+@4954 kind:data(any) addr:0x020fd8b8 local
+data_ov005_020fd8d4 kind:data(any) addr:0x020fd8d4 local
+data_ov005_020fd8f4 kind:data(any) addr:0x020fd8f4 local
+_ZTSN19NameselectSetString16NameselectCursorE kind:data(any) addr:0x020fd918 weak
+_ZTV21MenuNameselectConfirm kind:data(any) addr:0x020fd944
 data_ov005_020fd94c kind:data(any) addr:0x020fd94c
+_ZTV19MenuNameselectInput kind:data(any) addr:0x020fd9b4
 data_ov005_020fd9bc kind:data(any) addr:0x020fd9bc
+_ZTV18MenuNameselectBase kind:data(any) addr:0x020fda24
 data_ov005_020fda2c kind:data(any) addr:0x020fda2c
+_ZTV20MenuNameselectFinish kind:data(any) addr:0x020fda98
 data_ov005_020fdaa0 kind:data(any) addr:0x020fdaa0
+_ZTV19MenuNameselectFirst kind:data(any) addr:0x020fdb0c
 data_ov005_020fdb14 kind:data(any) addr:0x020fdb14
+_ZTV14ModeNameselect kind:data(any) addr:0x020fdb80
 data_ov005_020fdb88 kind:data(any) addr:0x020fdb88
-data_ov005_020fdd68 kind:data(any) addr:0x020fdd68
-data_ov005_020fdd84 kind:data(any) addr:0x020fdd84
-data_ov005_020fdd94 kind:data(any) addr:0x020fdd94
-data_ov005_020fddac kind:data(any) addr:0x020fddac
-data_ov005_020fddbc kind:data(any) addr:0x020fddbc
-data_ov005_020fddd8 kind:data(any) addr:0x020fddd8
-data_ov005_020fddec kind:data(any) addr:0x020fddec
-data_ov005_020fde08 kind:data(any) addr:0x020fde08
-data_ov005_020fde1c kind:data(any) addr:0x020fde1c
-data_ov005_020fde38 kind:data(any) addr:0x020fde38
-data_ov005_020fde4c kind:data(any) addr:0x020fde4c
-data_ov005_020fde68 kind:data(any) addr:0x020fde68
-data_ov005_020fde7c kind:data(any) addr:0x020fde7c
-data_ov005_020fde98 kind:data(any) addr:0x020fde98
-data_ov005_020fdeac kind:data(any) addr:0x020fdeac
-data_ov005_020fdec4 kind:data(any) addr:0x020fdec4
-data_ov005_020fdee0 kind:data(any) addr:0x020fdee0
-data_ov005_020fdef8 kind:data(any) addr:0x020fdef8
-data_ov005_020fdf18 kind:data(any) addr:0x020fdf18
-data_ov005_020fdf24 kind:data(any) addr:0x020fdf24
-data_ov005_020fdf34 kind:data(any) addr:0x020fdf34
-data_ov005_020fdf44 kind:data(any) addr:0x020fdf44
-data_ov005_020fdf50 kind:data(any) addr:0x020fdf50
-data_ov005_020fdf60 kind:data(any) addr:0x020fdf60
-data_ov005_020fdf78 kind:data(any) addr:0x020fdf78
+@5428 kind:data(any) addr:0x020fdd68 local
+@5429 kind:data(any) addr:0x020fdd84 local
+@5506 kind:data(any) addr:0x020fdd94 local
+@5507 kind:data(any) addr:0x020fddac local
+@5508 kind:data(any) addr:0x020fddbc local
+@5509 kind:data(any) addr:0x020fddd8 local
+@6163 kind:data(any) addr:0x020fddec local
+@6164 kind:data(any) addr:0x020fde08 local
+@6165 kind:data(any) addr:0x020fde1c local
+@6166 kind:data(any) addr:0x020fde38 local
+@6551 kind:data(any) addr:0x020fde4c local
+@6552 kind:data(any) addr:0x020fde68 local
+@6553 kind:data(any) addr:0x020fde7c local
+@6554 kind:data(any) addr:0x020fde98 local
+@6555 kind:data(any) addr:0x020fdeac local
+@6556 kind:data(any) addr:0x020fdec4 local
+@6557 kind:data(any) addr:0x020fdee0 local
+@7029 kind:data(any) addr:0x020fdef8 local
+@7201 kind:data(any) addr:0x020fdf18 local
+@7202 kind:data(any) addr:0x020fdf24 local
+@7203 kind:data(any) addr:0x020fdf34 local
+@7204 kind:data(any) addr:0x020fdf44 local
+@7205 kind:data(any) addr:0x020fdf50 local
+@7283 kind:data(any) addr:0x020fdf60 local
+@7284 kind:data(any) addr:0x020fdf78 local
+_ZTV18ModeNameselectInit kind:data(any) addr:0x020fdf94 weak
 data_ov005_020fdf9c kind:data(any) addr:0x020fdf9c
+_ZTVN17NameselectPlayerS9SubEffectE kind:data(any) addr:0x020fe17c weak
 data_ov005_020fe184 kind:data(any) addr:0x020fe184
-data_ov005_020fe194 kind:data(any) addr:0x020fe194
-data_ov005_020fe1b4 kind:data(any) addr:0x020fe1b4
+_ZTSN17NameselectPlayerS9SubEffectE kind:data(any) addr:0x020fe194 weak
+_ZTIN17NameselectPlayerS9SubEffectE kind:data(any) addr:0x020fe1b4 weak

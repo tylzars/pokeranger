@@ -370,52 +370,52 @@ _Z19func_ov002_0210c0a4v kind:function(thumb,size=0x30) addr:0x0210c0a4
 _ZN9ModeField19func_ov002_0210c0d4Ev kind:function(thumb,size=0x20) addr:0x0210c0d4
 _ZN9ModeField19func_ov002_0210c0f4Ev kind:function(thumb,size=0x1b4) addr:0x0210c0f4
 _ZN9ModeField9func_v113Eiiii kind:function(thumb,size=0x64) addr:0x0210c2a8
-_ZN13ModeFieldInitD1Ev kind:function(thumb,size=0x14) addr:0x0210c30c
-_ZN13ModeFieldInitD0Ev kind:function(thumb,size=0x1c) addr:0x0210c320
-_ZThn52_N9ModeFieldD0Ev kind:function(thumb,size=0x1c) addr:0x0210c33c
-_ZThn52_N9ModeField8vfunc_14EiP12Unk02003260A kind:function(thumb,size=0x1c) addr:0x0210c358
-_ZThn52_N9ModeField8vfunc_13EiP12Unk02003260A kind:function(thumb,size=0x1c) addr:0x0210c374
-_ZThn52_N9ModeField8vfunc_12EiP12Unk020346f0DP12Unk02003260A kind:function(thumb,size=0x1c) addr:0x0210c390
-_ZThn52_N9ModeField8vfunc_11Eih kind:function(thumb,size=0x1c) addr:0x0210c3ac
-_ZThn52_N9ModeField8vfunc_10Ei kind:function(thumb,size=0x1c) addr:0x0210c3c8
-_ZThn52_N9ModeField7vfunc_9Ei kind:function(thumb,size=0x1c) addr:0x0210c3e4
-_ZThn52_N9ModeField7vfunc_8EiP4Vec3 kind:function(thumb,size=0x1c) addr:0x0210c400
-_ZThn52_N9ModeField7vfunc_7EiP4Vec3 kind:function(thumb,size=0x1c) addr:0x0210c41c
-_ZThn52_N9ModeField7vfunc_6Eih kind:function(thumb,size=0x1c) addr:0x0210c438
-_ZThn52_N9ModeField7vfunc_5Ei kind:function(thumb,size=0x1c) addr:0x0210c454
-_ZThn52_N9ModeField7vfunc_4Ei kind:function(thumb,size=0x1c) addr:0x0210c470
-_ZThn52_N9ModeField7vfunc_3Eih kind:function(thumb,size=0x1c) addr:0x0210c48c
-_ZThn52_N9ModeField7vfunc_2Ei kind:function(thumb,size=0x1c) addr:0x0210c4a8
-_ZThn52_N9ModeFieldD1Ev kind:function(thumb,size=0x1c) addr:0x0210c4c4
-data_ov002_0210c4e0 kind:data(any) addr:0x0210c4e0
-data_ov002_0210c4e4 kind:data(any) addr:0x0210c4e4
-data_ov002_0210c4f0 kind:data(any) addr:0x0210c4f0
-data_ov002_0210c520 kind:data(any) addr:0x0210c520
-data_ov002_0210c524 kind:data(any) addr:0x0210c524
-data_ov002_0210c528 kind:data(any) addr:0x0210c528
-data_ov002_0210c52c kind:data(any) addr:0x0210c52c
-data_ov002_0210c538 kind:data(any) addr:0x0210c538
-data_ov002_0210c544 kind:data(any) addr:0x0210c544
-data_ov002_0210c550 kind:data(any) addr:0x0210c550
-data_ov002_0210c560 kind:data(any) addr:0x0210c560
-data_ov002_0210c570 kind:data(any) addr:0x0210c570
-data_ov002_0210c584 kind:data(any) addr:0x0210c584
-data_ov002_0210c598 kind:data(any) addr:0x0210c598
-data_ov002_0210c5ac kind:data(any) addr:0x0210c5ac
-data_ov002_0210c5cc kind:data(any) addr:0x0210c5cc
+_ZN13ModeFieldInitD1Ev kind:function(thumb,size=0x14) addr:0x0210c30c weak
+_ZN13ModeFieldInitD0Ev kind:function(thumb,size=0x1c) addr:0x0210c320 weak
+_ZThn52_N9ModeFieldD0Ev kind:function(thumb,size=0x1c) addr:0x0210c33c weak
+_ZThn52_N9ModeField8vfunc_14EiP12Unk02003260A kind:function(thumb,size=0x1c) addr:0x0210c358 weak
+_ZThn52_N9ModeField8vfunc_13EiP12Unk02003260A kind:function(thumb,size=0x1c) addr:0x0210c374 weak
+_ZThn52_N9ModeField8vfunc_12EiP12Unk020346f0DP12Unk02003260A kind:function(thumb,size=0x1c) addr:0x0210c390 weak
+_ZThn52_N9ModeField8vfunc_11Eih kind:function(thumb,size=0x1c) addr:0x0210c3ac weak
+_ZThn52_N9ModeField8vfunc_10Ei kind:function(thumb,size=0x1c) addr:0x0210c3c8 weak
+_ZThn52_N9ModeField7vfunc_9Ei kind:function(thumb,size=0x1c) addr:0x0210c3e4 weak
+_ZThn52_N9ModeField7vfunc_8EiP4Vec3 kind:function(thumb,size=0x1c) addr:0x0210c400 weak
+_ZThn52_N9ModeField7vfunc_7EiP4Vec3 kind:function(thumb,size=0x1c) addr:0x0210c41c weak
+_ZThn52_N9ModeField7vfunc_6Eih kind:function(thumb,size=0x1c) addr:0x0210c438 weak
+_ZThn52_N9ModeField7vfunc_5Ei kind:function(thumb,size=0x1c) addr:0x0210c454 weak
+_ZThn52_N9ModeField7vfunc_4Ei kind:function(thumb,size=0x1c) addr:0x0210c470 weak
+_ZThn52_N9ModeField7vfunc_3Eih kind:function(thumb,size=0x1c) addr:0x0210c48c weak
+_ZThn52_N9ModeField7vfunc_2Ei kind:function(thumb,size=0x1c) addr:0x0210c4a8 weak
+_ZThn52_N9ModeFieldD1Ev kind:function(thumb,size=0x1c) addr:0x0210c4c4 weak
+data_ov002_0210c4e0 kind:data(any) addr:0x0210c4e0 local
+data_ov002_0210c4e4 kind:data(any) addr:0x0210c4e4 local
+@13674 kind:data(any) addr:0x0210c4f0 local
+data_ov002_0210c520 kind:data(any) addr:0x0210c520 local
+data_ov002_0210c524 kind:data(any) addr:0x0210c524 local
+data_ov002_0210c528 kind:data(any) addr:0x0210c528 local
+_ZTS9ModeField kind:data(any) addr:0x0210c52c weak
+_ZTIN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c538 weak
+_ZTI13ModeFieldInit kind:data(any) addr:0x0210c544 weak
+data_ov002_0210c550 kind:data(any) addr:0x0210c550 local
+_ZTS13ModeFieldInit kind:data(any) addr:0x0210c560 weak
+@7093 kind:data(any) addr:0x0210c570 local
+@7094 kind:data(any) addr:0x0210c584 local
+@7095 kind:data(any) addr:0x0210c598 local
+_ZTSN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c5ac weak
+_ZTI9ModeField kind:data(any) addr:0x0210c5cc weak
 _ZTVN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c5ec
 data_ov002_0210c5f4 kind:data(any) addr:0x0210c5f4
 _ZTV9ModeField kind:data(any) addr:0x0210c610
 data_ov002_0210c618 kind:data(any) addr:0x0210c618
 data_ov002_0210c834 kind:data(any) addr:0x0210c834
-data_ov002_0210c870 kind:data(any) addr:0x0210c870
-data_ov002_0210c884 kind:data(any) addr:0x0210c884
-data_ov002_0210c894 kind:data(any) addr:0x0210c894
-data_ov002_0210c8a4 kind:data(any) addr:0x0210c8a4
-data_ov002_0210c8a8 kind:data(any) addr:0x0210c8a8
-_ZTV13ModeFieldInit kind:data(any) addr:0x0210c8ac
+@15387 kind:data(any) addr:0x0210c870 local
+@15388 kind:data(any) addr:0x0210c884 local
+@15389 kind:data(any) addr:0x0210c894 local
+@22340 kind:data(any) addr:0x0210c8a4 local
+@22341 kind:data(any) addr:0x0210c8a8 local
+_ZTV13ModeFieldInit kind:data(any) addr:0x0210c8ac weak
 data_ov002_0210c8b4 kind:data(any) addr:0x0210c8b4
-data_ov002_0210ca94 kind:data(any) addr:0x0210ca94
-data_ov002_0210caa0 kind:bss addr:0x0210caa0
-data_ov002_0210caa4 kind:bss addr:0x0210caa4
-data_ov002_0210caa8 kind:bss addr:0x0210caa8
+_ZZN11Unk020fb90c26func_ov002_020fe8b8_inlineEvEs kind:data(any) addr:0x0210ca94 weak
+data_ov002_0210caa0 kind:bss addr:0x0210caa0 local
+data_ov002_0210caa4 kind:bss addr:0x0210caa4 local
+data_ov002_0210caa8 kind:bss addr:0x0210caa8 local

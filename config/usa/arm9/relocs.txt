@@ -8421,9 +8421,9 @@ from:0x02048f38 kind:arm_call_thumb to:0x02020114 module:main
 from:0x02048f4c kind:arm_call_thumb to:0x02020114 module:main
 from:0x02048fa4 kind:load to:0x020f18c8 module:main
 from:0x02049028 kind:arm_call_thumb to:0x02065784 module:main
-from:0x02049080 kind:load to:0x020dd998 module:main
+from:0x02049080 kind:load to:0x020dd990 add:0x8 module:main
 from:0x02049088 kind:load to:0x020dd990 module:main
-from:0x0204908c kind:load to:0x020dd994 module:main
+from:0x0204908c kind:load to:0x020dd990 add:0x4 module:main
 from:0x020491a8 kind:arm_call_thumb to:0x02007818 module:main
 from:0x020491b8 kind:arm_call_thumb to:0x02007818 module:main
 from:0x02049310 kind:arm_call_thumb to:0x02043c60 module:main
@@ -8855,9 +8855,9 @@ from:0x0204f5ac kind:load to:0x020f18ac module:main
 from:0x0204f5dc kind:arm_call_thumb to:0x0201e578 module:main
 from:0x0204f5e8 kind:load to:0x020f18c8 module:main
 from:0x0204f754 kind:load to:0x020dd9cc module:main
-from:0x0204f758 kind:load to:0x020dd9e2 module:main
+from:0x0204f758 kind:load to:0x020dd9cc add:0x16 module:main
 from:0x0204f804 kind:load to:0x020dd9cc module:main
-from:0x0204f808 kind:load to:0x020dd9ce module:main
+from:0x0204f808 kind:load to:0x020dd9cc add:0x2 module:main
 from:0x0204f864 kind:arm_call_thumb to:0x02058cf0 module:main
 from:0x0204f878 kind:arm_call_thumb to:0x02058a00 module:main
 from:0x0204f900 kind:arm_call to:0x0205407c module:main
@@ -11055,23 +11055,23 @@ from:0x02063e84 kind:thumb_call_arm to:0x020d8bd4 module:main
 from:0x02063eb0 kind:thumb_call to:0x02063c64 module:main
 from:0x02063edc kind:load to:0x020dde0c module:main
 from:0x02063ee0 kind:load to:0x020f1864 module:main
-from:0x02063ee4 kind:load to:0x020dde10 module:main
+from:0x02063ee4 kind:load to:0x020dde0c add:0x4 module:main
 from:0x02063ee8 kind:load to:0x020e81fc module:main
-from:0x02063eec kind:load to:0x020dde21 module:main
-from:0x02063f08 kind:load to:0x020dde1c module:main
-from:0x02063f0c kind:load to:0x020dde1d module:main
-from:0x02063f1c kind:load to:0x020dde20 module:main
-from:0x02063f2c kind:load to:0x020dde1e module:main
-from:0x02063f30 kind:load to:0x020dde22 module:main
-from:0x02063f34 kind:load to:0x020dde14 module:main
+from:0x02063eec kind:load to:0x020dde0c add:0x15 module:main
+from:0x02063f08 kind:load to:0x020dde0c add:0x10 module:main
+from:0x02063f0c kind:load to:0x020dde0c add:0x11 module:main
+from:0x02063f1c kind:load to:0x020dde0c add:0x14 module:main
+from:0x02063f2c kind:load to:0x020dde0c add:0x12 module:main
+from:0x02063f30 kind:load to:0x020dde0c add:0x16 module:main
+from:0x02063f34 kind:load to:0x020dde0c add:0x8 module:main
 from:0x02063fd0 kind:thumb_call_arm to:0x01ff8b04 module:itcm
 from:0x02063fd8 kind:thumb_call_arm to:0x01ff8b04 module:itcm
 from:0x0206400e kind:thumb_call to:0x02063c70 module:main
 from:0x0206404a kind:thumb_call_arm to:0x0200702c module:main
 from:0x02064054 kind:thumb_call_arm to:0x0200702c module:main
-from:0x0206411c kind:load to:0x020dde24 module:main
-from:0x0206413c kind:load to:0x020dde20 module:main
-from:0x0206415c kind:load to:0x020dde18 module:main
+from:0x0206411c kind:load to:0x020dde0c add:0x18 module:main
+from:0x0206413c kind:load to:0x020dde0c add:0x14 module:main
+from:0x0206415c kind:load to:0x020dde0c add:0xc module:main
 from:0x0206418a kind:thumb_call_arm to:0x02006fb8 module:main
 from:0x0206418e kind:thumb_call_arm to:0x020b6468 module:main
 from:0x02064196 kind:thumb_call_arm to:0x02006fb8 module:main
@@ -11336,8 +11336,8 @@ from:0x020666f8 kind:load to:0x020f4598 module:main
 from:0x02066710 kind:load to:0x020f4598 module:main
 from:0x02066728 kind:load to:0x020f4590 module:main
 from:0x02066740 kind:load to:0x020f4590 module:main
-from:0x02066758 kind:load to:0x020f4594 module:main
-from:0x02066770 kind:load to:0x020f4594 module:main
+from:0x02066758 kind:load to:0x020f4590 add:0x4 module:main
+from:0x02066770 kind:load to:0x020f4590 add:0x4 module:main
 from:0x02066a7c kind:arm_call to:0x01ff8b04 module:itcm
 from:0x02066a94 kind:load to:0x02064401 module:main
 from:0x02066aa4 kind:load to:0x02064421 module:main
@@ -23260,14 +23260,14 @@ from:0x020b01cc kind:thumb_call_arm to:0x020b1344 module:main
 from:0x020b01ea kind:thumb_call_arm to:0x020b1434 module:main
 from:0x020b02b8 kind:thumb_call to:0x0200568c module:main
 from:0x020b02c0 kind:load to:0x020ef5b0 module:main
-from:0x020b02c4 kind:load to:0x020ef754 module:main
-from:0x020b02c8 kind:load to:0x020ef76c module:main
-from:0x020b02d0 kind:load to:0x020ef794 module:main
+from:0x020b02c4 kind:load to:0x020ef5a8 add:0x1ac module:main
+from:0x020b02c8 kind:load to:0x020ef5a8 add:0x1c4 module:main
+from:0x020b02d0 kind:load to:0x020ef5a8 add:0x1ec module:main
 from:0x020b0338 kind:thumb_call to:0x0200568c module:main
 from:0x020b0340 kind:load to:0x020ef5b0 module:main
-from:0x020b0344 kind:load to:0x020ef754 module:main
-from:0x020b0348 kind:load to:0x020ef76c module:main
-from:0x020b0350 kind:load to:0x020ef794 module:main
+from:0x020b0344 kind:load to:0x020ef5a8 add:0x1ac module:main
+from:0x020b0348 kind:load to:0x020ef5a8 add:0x1c4 module:main
+from:0x020b0350 kind:load to:0x020ef5a8 add:0x1ec module:main
 from:0x020b0372 kind:thumb_call to:0x020058f0 module:main
 from:0x020b043e kind:thumb_call_arm to:0x020cbe2c module:main
 from:0x020b0446 kind:thumb_call to:0x020b45b8 module:main
@@ -23285,9 +23285,9 @@ from:0x020b05dc kind:thumb_call_arm to:0x02046d9c module:main
 from:0x020b060e kind:thumb_call_arm to:0x02046d9c module:main
 from:0x020b062e kind:thumb_call to:0x02007830 module:main
 from:0x020b0664 kind:load to:0x020ef5b0 module:main
-from:0x020b0668 kind:load to:0x020ef754 module:main
-from:0x020b066c kind:load to:0x020ef76c module:main
-from:0x020b0674 kind:load to:0x020ef794 module:main
+from:0x020b0668 kind:load to:0x020ef5a8 add:0x1ac module:main
+from:0x020b066c kind:load to:0x020ef5a8 add:0x1c4 module:main
+from:0x020b0674 kind:load to:0x020ef5a8 add:0x1ec module:main
 from:0x020b06b4 kind:load to:0x020f4fc8 module:main
 from:0x020b06c0 kind:load to:0x020ef7b4 module:main
 from:0x020b06c8 kind:load to:0x020df250 module:main

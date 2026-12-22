@@ -1,11 +1,11 @@
-_ZN10SaveDialogD1Ev kind:function(thumb,size=0x54) addr:0x020fa3a0
-_ZN10SaveDialogD0Ev kind:function(thumb,size=0x5c) addr:0x020fa3f4
-_ZN6SavingD1Ev kind:function(thumb,size=0x54) addr:0x020fa450
-_ZN6SavingD0Ev kind:function(thumb,size=0x58) addr:0x020fa4a4
+_ZN10SaveDialogD1Ev kind:function(thumb,size=0x54) addr:0x020fa3a0 weak
+_ZN10SaveDialogD0Ev kind:function(thumb,size=0x5c) addr:0x020fa3f4 weak
+_ZN6SavingD1Ev kind:function(thumb,size=0x54) addr:0x020fa450 weak
+_ZN6SavingD0Ev kind:function(thumb,size=0x58) addr:0x020fa4a4 weak
 _ZN16ModeSaveComplete9func_v119Ev kind:function(thumb,size=0x5c) addr:0x020fa4fc
 _ZN16ModeSaveComplete9func_v118Ev kind:function(thumb,size=0x6a4) addr:0x020fa558
-_ZN5StateD0Ev kind:function(thumb,size=0x14) addr:0x020fabfc
-_ZN5State7func_v2Ev kind:function(thumb,size=0x4) addr:0x020fac10
+_ZN5StateD0Ev kind:function(thumb,size=0x14) addr:0x020fabfc weak
+_ZN5State7func_v2Ev kind:function(thumb,size=0x4) addr:0x020fac10 weak
 _ZN10SaveDialogC2Ei kind:function(thumb,size=0xd8) addr:0x020fac14
 _Z19func_ov009_020facecv kind:function(thumb,size=0x3c) addr:0x020facec
 _ZN6Saving7func_v2Ev kind:function(thumb,size=0xd8) addr:0x020fad28
@@ -15,48 +15,58 @@ _ZN16ModeSaveCompleteD0Ev kind:function(thumb,size=0x74) addr:0x020faf60
 _ZN16ModeSaveCompleteD1Ev kind:function(thumb,size=0x70) addr:0x020fafd4
 _ZN16ModeSaveCompleteC1Ev kind:function(thumb,size=0xec) addr:0x020fb044
 _ZN20ModeSaveCompleteInitC2Ev kind:function(thumb,size=0xb0) addr:0x020fb130
-_ZN20ModeSaveCompleteInitD1Ev kind:function(thumb,size=0x14) addr:0x020fb1e0
-_ZN20ModeSaveCompleteInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fb1f4
-_ZN9RengerNetD1Ev kind:function(thumb,size=0x44) addr:0x020fb210
-_ZN9RengerNetD0Ev kind:function(thumb,size=0x4c) addr:0x020fb254
-_ZN11SaveDialog0D1Ev kind:function(thumb,size=0x5c) addr:0x020fb2a0
-_ZN11SaveDialog0D0Ev kind:function(thumb,size=0x64) addr:0x020fb2fc
-_ZN11SaveDialog1D1Ev kind:function(thumb,size=0x5c) addr:0x020fb360
-_ZN11SaveDialog1D0Ev kind:function(thumb,size=0x64) addr:0x020fb3bc
-_ZN11SaveDialog2D1Ev kind:function(thumb,size=0x5c) addr:0x020fb420
-_ZN11SaveDialog2D0Ev kind:function(thumb,size=0x64) addr:0x020fb47c
-_ZN5ErrorD1Ev kind:function(thumb,size=0x3c) addr:0x020fb4e0
-_ZN5ErrorD0Ev kind:function(thumb,size=0x44) addr:0x020fb51c
-_ZN5StateD1Ev kind:function(thumb,size=0xc) addr:0x020fb560
-_ZN9RengerNet7func_v2Ev kind:function(thumb,size=0x18) addr:0x020fb56c
-_ZN5Error7func_v2Ev kind:function(thumb,size=0x14) addr:0x020fb584
-data_ov009_020fb5a0 kind:data(any) addr:0x020fb5a0
-data_ov009_020fb5a8 kind:data(any) addr:0x020fb5a8
-data_ov009_020fb5b0 kind:data(any) addr:0x020fb5b0
-data_ov009_020fb5b8 kind:data(any) addr:0x020fb5b8
-data_ov009_020fb5c4 kind:data(any) addr:0x020fb5c4
-data_ov009_020fb5d0 kind:data(any) addr:0x020fb5d0
-data_ov009_020fb5dc kind:data(any) addr:0x020fb5dc
-data_ov009_020fb5e8 kind:data(any) addr:0x020fb5e8
-data_ov009_020fb5f8 kind:data(any) addr:0x020fb5f8
+_ZN20ModeSaveCompleteInitD1Ev kind:function(thumb,size=0x14) addr:0x020fb1e0 weak
+_ZN20ModeSaveCompleteInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fb1f4 weak
+_ZN9RengerNetD1Ev kind:function(thumb,size=0x44) addr:0x020fb210 weak
+_ZN9RengerNetD0Ev kind:function(thumb,size=0x4c) addr:0x020fb254 weak
+_ZN11SaveDialog0D1Ev kind:function(thumb,size=0x5c) addr:0x020fb2a0 weak
+_ZN11SaveDialog0D0Ev kind:function(thumb,size=0x64) addr:0x020fb2fc weak
+_ZN11SaveDialog1D1Ev kind:function(thumb,size=0x5c) addr:0x020fb360 weak
+_ZN11SaveDialog1D0Ev kind:function(thumb,size=0x64) addr:0x020fb3bc weak
+_ZN11SaveDialog2D1Ev kind:function(thumb,size=0x5c) addr:0x020fb420 weak
+_ZN11SaveDialog2D0Ev kind:function(thumb,size=0x64) addr:0x020fb47c weak
+_ZN5ErrorD1Ev kind:function(thumb,size=0x3c) addr:0x020fb4e0 weak
+_ZN5ErrorD0Ev kind:function(thumb,size=0x44) addr:0x020fb51c weak
+_ZN5StateD1Ev kind:function(thumb,size=0xc) addr:0x020fb560 weak
+_ZN9RengerNet7func_v2Ev kind:function(thumb,size=0x18) addr:0x020fb56c weak
+_ZN5Error7func_v2Ev kind:function(thumb,size=0x14) addr:0x020fb584 weak
+OV009_DATA_START kind:data(any) addr:0x020fb5a0
+_ZTI5State kind:data(any) addr:0x020fb5a8 weak
+_ZTS6Saving kind:data(any) addr:0x020fb5b0 weak
+_ZTI16ModeSaveComplete kind:data(any) addr:0x020fb5b8 weak
+_ZTI6Saving kind:data(any) addr:0x020fb5c4 weak
+_ZTI20ModeSaveCompleteInit kind:data(any) addr:0x020fb5d0 weak
+_ZTI10SaveDialog kind:data(any) addr:0x020fb5dc weak
+_ZTS10SaveDialog kind:data(any) addr:0x020fb5e8 weak
+_ZTS16ModeSaveComplete kind:data(any) addr:0x020fb5f8 weak
+_ZTV6Saving kind:data(any) addr:0x020fb60c
 data_ov009_020fb614 kind:data(any) addr:0x020fb614
+_ZTV10SaveDialog kind:data(any) addr:0x020fb620
 data_ov009_020fb628 kind:data(any) addr:0x020fb628
-data_ov009_020fb634 kind:data(any) addr:0x020fb634
+_ZTS20ModeSaveCompleteInit kind:data(any) addr:0x020fb634 weak
+_ZTV16ModeSaveComplete kind:data(any) addr:0x020fb64c
 data_ov009_020fb654 kind:data(any) addr:0x020fb654
+_ZTV5Error kind:data(any) addr:0x020fb834 weak
 data_ov009_020fb83c kind:data(any) addr:0x020fb83c
-data_ov009_020fb848 kind:data(any) addr:0x020fb848
-data_ov009_020fb850 kind:data(any) addr:0x020fb850
+_ZTS5Error kind:data(any) addr:0x020fb848 weak
+_ZTI5Error kind:data(any) addr:0x020fb850 weak
+_ZTV11SaveDialog2 kind:data(any) addr:0x020fb85c weak
 data_ov009_020fb864 kind:data(any) addr:0x020fb864
-data_ov009_020fb870 kind:data(any) addr:0x020fb870
-data_ov009_020fb880 kind:data(any) addr:0x020fb880
+_ZTS11SaveDialog2 kind:data(any) addr:0x020fb870 weak
+_ZTI11SaveDialog2 kind:data(any) addr:0x020fb880 weak
+_ZTV11SaveDialog1 kind:data(any) addr:0x020fb88c weak
 data_ov009_020fb894 kind:data(any) addr:0x020fb894
-data_ov009_020fb8a0 kind:data(any) addr:0x020fb8a0
-data_ov009_020fb8b0 kind:data(any) addr:0x020fb8b0
+_ZTS11SaveDialog1 kind:data(any) addr:0x020fb8a0 weak
+_ZTI11SaveDialog1 kind:data(any) addr:0x020fb8b0 weak
+_ZTV11SaveDialog0 kind:data(any) addr:0x020fb8bc weak
 data_ov009_020fb8c4 kind:data(any) addr:0x020fb8c4
-data_ov009_020fb8d0 kind:data(any) addr:0x020fb8d0
-data_ov009_020fb8e0 kind:data(any) addr:0x020fb8e0
+_ZTS11SaveDialog0 kind:data(any) addr:0x020fb8d0 weak
+_ZTI11SaveDialog0 kind:data(any) addr:0x020fb8e0 weak
+_ZTV9RengerNet kind:data(any) addr:0x020fb8ec weak
 data_ov009_020fb8f4 kind:data(any) addr:0x020fb8f4
-data_ov009_020fb900 kind:data(any) addr:0x020fb900
-data_ov009_020fb90c kind:data(any) addr:0x020fb90c
+_ZTS9RengerNet kind:data(any) addr:0x020fb900 weak
+_ZTI9RengerNet kind:data(any) addr:0x020fb90c weak
+_ZTV5State kind:data(any) addr:0x020fb918 weak
 data_ov009_020fb920 kind:data(any) addr:0x020fb920
+_ZTV20ModeSaveCompleteInit kind:data(any) addr:0x020fb92c weak
 data_ov009_020fb934 kind:data(any) addr:0x020fb934

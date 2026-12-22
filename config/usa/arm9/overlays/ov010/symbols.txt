@@ -10,14 +10,14 @@ data_ov010_020fa7d4 kind:data(any) addr:0x020fa7d4 local
 data_ov010_020fa7e4 kind:data(any) addr:0x020fa7e4 local
 data_ov010_020fa7f4 kind:data(any) addr:0x020fa7f4 local
 OV010_DATA_START kind:data(any) addr:0x020fa820
-@3460 kind:data(any) addr:0x020fa824 local
-@3462 kind:data(any) addr:0x020fa828 local
-@3466 kind:data(any) addr:0x020fa82c local
-@3464 kind:data(any) addr:0x020fa834 local
-@3465 kind:data(any) addr:0x020fa840 local
-@3463 kind:data(any) addr:0x020fa84c local
+@3491 kind:data(any) addr:0x020fa824 local
+@3493 kind:data(any) addr:0x020fa828 local
+@3497 kind:data(any) addr:0x020fa82c local
+@3495 kind:data(any) addr:0x020fa834 local
+@3496 kind:data(any) addr:0x020fa840 local
+@3494 kind:data(any) addr:0x020fa84c local
 _ZTI13ModeCopyright kind:data(any) addr:0x020fa858 weak
 _ZTS13ModeCopyright kind:data(any) addr:0x020fa864 weak
 _ZTV13ModeCopyright kind:data(any) addr:0x020fa874
 data_ov010_020fa87c kind:data(any) addr:0x020fa87c
-@3646 kind:data(any) addr:0x020faa5c local
+@3677 kind:data(any) addr:0x020faa5c local
