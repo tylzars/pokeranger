@@ -1,5 +1,5 @@
 #include "code_020d14e0.h"
-#include "code_020d0e48.h"
+#include "code_020d0988.h"
 
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 s32 WMi_CheckInitialized(void);

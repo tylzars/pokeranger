@@ -45,3 +45,13 @@ void NNSi_SndCaptureMain(void);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void func_020bdce4(void);
+
+#ifdef __cplusplus
+}
+#endif

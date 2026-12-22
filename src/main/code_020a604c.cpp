@@ -20,7 +20,7 @@
 #include "main/code_02073eb8.h"
 #include "code_020cbe2c.h"
 #include "code_020be510.h"
-#include "code_020c0f94.h"
+#include "code_020bfaf0.h"
 #include "file_archive_access_7.h"
 #include "main/code_02040018.h"
 #include "main/code_02047210.h"
@@ -37,7 +37,6 @@
 #include "main/code_02019218.h"
 #include "main/code_020147d4.h"
 #include "main/code_020701e4.h"
-#include "code_020c10a8.h"
 
 #pragma thumb on
 

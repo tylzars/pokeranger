@@ -1,5 +1,5 @@
 #include "code_020d140c.h"
-#include "code_020d0e48.h"
+#include "code_020d0988.h"
 
 s32 WMi_CheckInitialized(void);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);

@@ -3,7 +3,7 @@
 #include "code_020cf694.h"
 #include "card_removal_handling.h"
 #include "main/code_02000b44.h"
-#include "thread_scheduler_2.h"
+#include "code_020c6258.h"
 #include "code_020c615c.h"
 #include "code_020cff94.h"
 #include "code_020d058c.h"

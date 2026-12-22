@@ -1,5 +1,5 @@
 #include "code_020d058c.h"
-#include "thread_scheduler_2.h"
+#include "code_020c6258.h"
 #include "code_020ca19c.h"
 
 void func_020c6418(u16 *queue);

@@ -1,6 +1,6 @@
 #include "file_archive_access_3.h"
 #include "code_020ca33c.h"
-#include "code_020c63a4.h"
+#include "code_020c6258.h"
 
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);

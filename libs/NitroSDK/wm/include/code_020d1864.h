@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d0d28.h"
+#include "code_020d0988.h"
 
 typedef enum WirelessRequest {
     WIRELESS_REQUEST_ID_POWER_UP_STACK = 0,

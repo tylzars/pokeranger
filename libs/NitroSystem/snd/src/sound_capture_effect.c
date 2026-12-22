@@ -6,6 +6,13 @@
 #include "sound_main_init_and_channel_locks.h"
 #include "code_020c6ad0.h"
 
+extern s32 data_020f5a00;
+
+void func_020bdce4(void) {
+    data_020f5a00 = 0;
+    sCapParam.mActiveFlag = 0;
+}
+
 s32 NNSi_SndFaderGet(NNSSndFader *fade);
 static OSMessageQueue sMesgQ;
 void NNS_SndUnlockChannel(u32 channels);

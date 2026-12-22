@@ -11,7 +11,7 @@
 #include "code_020bd28c.h"
 #include "code_020bd20c.h"
 #include "code_020bf474.h"
-#include "code_020c0f94.h"
+#include "code_020bfaf0.h"
 #include "code_020bdf8c.h"
 #include "main/code_020b7ccc.h"
 #include "main/code_020a604c.h"
@@ -21,8 +21,6 @@
 #include "code_020bdd10.h"
 #include "code_020be1a8.h"
 #include "code_020bf404.h"
-#include "code_020c0d88.h"
-#include "code_020c1004.h"
 #include "code_020bd298.h"
 #include "code_020bf3cc.h"
 

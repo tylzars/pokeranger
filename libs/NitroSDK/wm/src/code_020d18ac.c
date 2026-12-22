@@ -1,5 +1,5 @@
 #include "code_020d18ac.h"
-#include "code_020d0e48.h"
+#include "code_020d0988.h"
 
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 void WMi_SetCallbackTable(u32 id, void (*callback)(void *));

@@ -5,7 +5,7 @@
 #include "code_020c5b4c.h"
 #include "code_020cf694.h"
 #include "code_020c615c.h"
-#include "thread_scheduler_2.h"
+#include "code_020c6258.h"
 #include "card_backup_identify_and_requests.h"
 
 void func_020c63a4(u16 *queue);

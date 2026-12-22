@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d0d28.h"
+#include "code_020d0988.h"
 #include "code_020d1864.h"
 
 #define GAME_INFO_LENGTH_LIMIT 0x70

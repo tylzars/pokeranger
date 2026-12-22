@@ -1,5 +1,5 @@
 #include "code_020c58cc.h"
-#include "code_020c5678.h"
+#include "code_020c52ec.h"
 #include "code_020c833c.h"
 
 extern u32 GXi_DmaId;

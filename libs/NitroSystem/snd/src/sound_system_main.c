@@ -3,7 +3,6 @@
 #include "code_020c90c0.h"
 #include "code_020c931c.h"
 #include "sound_main_init_and_channel_locks.h"
-#include "code_020bdce4.h"
 #include "sound_capture_effect.h"
 
 static s8 sCurDriverInfo;
