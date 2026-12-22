@@ -68,11 +68,11 @@ void UnkStruct_020fdb7c::func_ov000_020fca8c() {
     if (mUnk_0e != 0) {
         u32 x = mUnk_08 % 0xc6c;
         if (x < 0x12c) {
-            func_ov000_021005d0(mUnk_00, x);
+            mUnk_00->func_ov000_021005d0(x);
         } else if (x < 0x168) {
             func_ov000_020fcb50(0, 0x1000);
         } else {
-            func_ov000_0210021c(mUnk_04, x);
+            mUnk_04->func_ov000_0210021c(x);
             if (x < 0x5a) {
                 func_ov000_020fcb50(1, (s16) (((0x5a - x) << 12) / 0x5a));
             } else if (x >= 0x168 && x < 0x1d6) {
@@ -82,7 +82,7 @@ void UnkStruct_020fdb7c::func_ov000_020fca8c() {
             }
         }
     } else {
-        func_ov000_0210021c(mUnk_04, mUnk_08);
+        mUnk_04->func_ov000_0210021c(mUnk_08);
     }
 }
 
@@ -107,7 +107,7 @@ ModeTitleMsgWindow::~ModeTitleMsgWindow() {}
 
 inline ModeTitleInit::~ModeTitleInit() {}
 
-s32 UnkStruct_021017fc::func_ov000_020fc9e4(s32 a, s32 b) {
+s32 ModeTitleMsgWindow::func_ov000_020fc9e4(s32 a, s32 b) {
     if (mUnk_109 == 0) {
         u8 c = mUnk_52;
         u8 d = mUnk_51;

@@ -16,7 +16,7 @@
 class Unk020f4724B;
 
 struct Unk020fdb7cB;
-class UnkStruct_021017fc;
+class UnkStruct_02101820;
 
 void func_ov000_020fcb50(s32 a, s16 b);
 void func_ov000_020fc9cc();
@@ -34,6 +34,7 @@ class UnkStruct_020fdb7c {
 public:
     UnkStruct_020fdb7c();
     ~UnkStruct_020fdb7c();
+    void func_ov000_020fcc28();
     void func_ov000_020fca74(s32 a);
     s32 func_ov000_020fca78();
     void func_ov000_020fca7c(s32 a);
@@ -41,14 +42,14 @@ public:
     void func_ov000_020fca8c();
 
     /* 00 */ Unk020fdb7cB *mUnk_00;
-    /* 04 */ UnkStruct_021017fc *mUnk_04;
+    /* 04 */ UnkStruct_02101820 *mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u8 mUnk_0e;
     /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 10 */ u8 mUnk_10[0x4];
+    /* 14 */ u32 mUnk_14;
+    /* 18 */ u32 mUnk_18;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 pad_1d[0x3];
     /* 20 */ UnkStruct_020b7ac8 mUnk_20;

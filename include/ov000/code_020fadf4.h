@@ -22,6 +22,7 @@ public:
         mUnk_109 = c;
     }
     virtual ~ModeTitleMsgWindow();
+    s32 func_ov000_020fc9e4(s32 a, s32 b);
 
     /* 108 */ u8 mUnk_108;
     /* 109 */ u8 mUnk_109;

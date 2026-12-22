@@ -1,7 +1,7 @@
 _Z19func_ov008_020fa3a0v kind:function(arm,size=0x510) addr:0x020fa3a0
-_Z19func_ov008_020fa8b0P12Unk020fa8b0Ajjjjjjjjjjj kind:function(arm,size=0x110) addr:0x020fa8b0
-_Z19func_ov008_020fa9c0P12Unk020fa8b0B kind:function(arm,size=0x10) addr:0x020fa9c0
-_Z19func_ov008_020fa9d0P12Unk020fa8b0B kind:function(arm,size=0x10) addr:0x020fa9d0
+_ZN12Unk020fa8b0A19func_ov008_020fa8b0Ejjjjjjjjjjj kind:function(arm,size=0x110) addr:0x020fa8b0
+_ZN12Unk020fa8b0B19func_ov008_020fa9c0Ev kind:function(arm,size=0x10) addr:0x020fa9c0
+_ZN12Unk020fa8b0B19func_ov008_020fa9d0Ev kind:function(arm,size=0x10) addr:0x020fa9d0
 _ZN13ModeStaffroll9func_v119Ev kind:function(arm,size=0x2d0) addr:0x020fa9e0
 _ZN13ModeStaffroll9func_v118Ev kind:function(arm,size=0x1d8) addr:0x020facb0
 _ZN13ModeStaffrollD0Ev kind:function(arm,size=0x120) addr:0x020fae88

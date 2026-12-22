@@ -9,11 +9,14 @@ extern ModeStaffroll *data_ov008_020fd320;
 void func_ov008_020fa3a0();
 
 struct Unk020fa8b0A {
+    void func_ov008_020fa8b0(u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 l);
     /* 00 */ u32 mUnk_00;
     /* 04 */ u16 mUnk_04;
 };
 
 struct Unk020fa8b0B {
+    s32 func_ov008_020fa9c0();
+    s32 func_ov008_020fa9d0();
     Unk020fa8b0B(s32 a, s32 b, u16 c, u8 d) {
         mUnk_00 = a;
         mUnk_04 = b;
@@ -44,10 +47,6 @@ struct Unk020fa8b0B {
 
 struct Unk020fa8b0A;
 struct Unk020fa8b0B;
-
-void func_ov008_020fa8b0(Unk020fa8b0A *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 l);
-s32 func_ov008_020fa9c0(Unk020fa8b0B *a);
-s32 func_ov008_020fa9d0(Unk020fa8b0B *a);
 
 struct Unk020fc4f4B {
     /* 00 */ Unk020fc4f4A mUnk_00;

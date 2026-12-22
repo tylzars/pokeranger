@@ -39,13 +39,11 @@ extern char data_ov001_020ff5d8[];
 extern char data_ov001_020ff5ec[];
 extern char data_ov001_020ff604[];
 
-void func_ov001_020fba8c(UnkStruct_020fb6ccC *a, s16 b, s16 c, s32 d, s32 e);
-void func_ov001_020fb964(UnkStruct_020fb6ccC *a, s16 b, s16 c, s32 d, s16 e, s32 f, u8 g);
-
 class UnkStruct_020fb59c {
 public:
     UnkStruct_020fb59c();
-    virtual void func_v0(s32 a);
+    virtual void func_v0(u32 a);
+    void func_ov001_020fdd6c(s32 b);
 
     /* 04 */ Unk020fb59cC mUnk_04;
     /* 18 */ Unk020fb59cC mUnk_18;
@@ -58,6 +56,39 @@ public:
 class UnkStruct_020fb6ccC : public UnkStruct_020fb59c {
 public:
     UnkStruct_020fb6ccC();
+    virtual void func_v0(u32 b);
+    void func_ov001_020fd744(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+    void func_ov001_020fd84c(s32 b, s16 c, s16 d);
+
+    /* 7c */ Unk020fb59cC mUnk_7c;
+    /* 90 */ Unk020fb59cC mUnk_90;
+    /* a4 */ Unk020fb59cC mUnk_a4;
+    /* b8 */ Unk020fb59cC mUnk_b8;
+    /* cc */ Unk020fb59cC mUnk_cc;
+    /* e0 */ Unk020fb59cC mUnk_e0;
+    /* f4 */ Unk020fb59cC mUnk_f4;
+};
+
+class UnkStruct_020fef84 : public UnkStruct_020fb59c {
+public:
+    virtual void func_v0(u32 b);
+    void func_ov001_020fcf98(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+    void func_ov001_020fd128(s32 b, s32 c, s32 d, s32 e);
+
+    /* 7c */ Unk020fb59cC mUnk_7c;
+    /* 90 */ Unk020fb59cC mUnk_90;
+    /* a4 */ Unk020fb59cC mUnk_a4;
+    /* b8 */ Unk020fb59cC mUnk_b8;
+    /* cc */ Unk020fb59cC mUnk_cc;
+    /* e0 */ Unk020fb59cC mUnk_e0;
+};
+
+class UnkStruct_020fef60 : public UnkStruct_020fb59c {
+public:
+    virtual void func_v0(u32 b);
+    void func_ov001_020fb964(s16 b, s16 c, s32 d, s16 e, s32 f, u8 g);
+    void func_ov001_020fba8c(s16 b, s16 c, s32 d, s32 e);
+
     /* 7c */ Unk020fb59cC mUnk_7c;
     /* 90 */ Unk020fb59cC mUnk_90;
     /* a4 */ Unk020fb59cC mUnk_a4;
@@ -79,9 +110,10 @@ class UnkStruct_020fb6cc {
 public:
     UnkStruct_020fb6cc();
     ~UnkStruct_020fb6cc();
+    void func_ov001_020fac00();
 
     /* 00 */ Unk020fb6ccB *mUnk_00;
-    /* 04 */ UnkStruct_020fb6ccC *mUnk_04;
+    /* 04 */ UnkStruct_020fb59c *mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u8 mUnk_0e;

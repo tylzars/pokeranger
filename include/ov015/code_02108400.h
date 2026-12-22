@@ -164,6 +164,7 @@ struct Unk0210a210B {
 };
 
 struct Unk0210a210 {
+    void func_ov015_0210a210(void *param_2, u32 param_3, u32 param_4, u32 param_5);
     Unk0210a210B mUnk_00;
     Unk0210a210B mUnk_04;
     u8 mUnk_08;

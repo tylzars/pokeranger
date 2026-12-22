@@ -921,7 +921,7 @@ void func_ov015_021091cc() {
     }
     if (a->mUnk_19 == 0) {
         u32 b = 64 - func_ov015_0210a350();
-        func_ov015_0210a210(a->mUnk_08, a->mUnk_04, b, 3, a->mUnk_1c);
+        a->mUnk_08->func_ov015_0210a210(a->mUnk_04, b, 3, a->mUnk_1c);
         func_ov015_02109394(a->mUnk_08, b + func_ov015_0210a350(), 0xffff);
         a->mUnk_19 = 1;
         a->mUnk_1a = 60;
@@ -937,7 +937,7 @@ void func_ov015_02109110() {
             for (i = 0; i < 8; i++) {
                 if (b->mUnk_00[i].mUnk_09 != 0) {
                     u16 c = 1 << b->mUnk_00[i].mUnk_06;
-                    func_ov015_0210a210(a->mUnk_08, a->mUnk_04, 0, 0, 0xfd);
+                    a->mUnk_08->func_ov015_0210a210(a->mUnk_04, 0, 0, 0xfd);
                     func_ov015_02109394(a->mUnk_08, func_ov015_0210a350(), c);
                     b->mUnk_00[i].mUnk_09--;
                     return;
@@ -958,7 +958,7 @@ void func_ov015_02109110() {
                 }
                 a->mUnk_1b--;
             }
-            func_ov015_0210a210(a->mUnk_08, a->mUnk_04, 0, d, a->mUnk_1c);
+            a->mUnk_08->func_ov015_0210a210(a->mUnk_04, 0, d, a->mUnk_1c);
             func_ov015_02109394(a->mUnk_08, func_ov015_0210a350(), 0xffff);
         }
     }
