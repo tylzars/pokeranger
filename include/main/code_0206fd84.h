@@ -865,7 +865,8 @@ public:
     virtual void func_v28() = 0;
     virtual s32 func_v29(s32 a) = 0;
 
-    /* 0042 */ u8 pad_0042[0x2f42];
+    /* 0042 */ u8 pad_0042[0x2];
+    /* 0044 */ u32 mUnk_0044[0xbd0];
     /* 2f84 */ Unk02096248 mUnk_2f84;
     /* 2fa8 */ u8 pad_2fa8[0x156e];
     /* 4516 */ u8 pad_4516[0x1292];
@@ -1806,7 +1807,8 @@ public:
     /* 0050 */ u32 mUnk_0050;
     /* 0054 */ u8 pad_0054[0x117c];
     /* 11d0 */ u32 mUnk_11d0;
-    /* 11d4 */ u8 pad_11d4[0x2dbc];
+    /* 11d4 */ u8 pad_11d4[0x2b3c];
+    /* 3d10 */ u32 mUnk_3d10[0xa0];
     /* 3f90 */ Unk02096248 mUnk_3f90;
     /* 3fb4 */ u32 mUnk_3fb4;
     /* 3fb8 */ u8 pad_3fb8[0x55e];

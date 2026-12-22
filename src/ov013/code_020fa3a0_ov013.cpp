@@ -3016,7 +3016,7 @@ void ModeCommu::func_ov013_021009ac(u16 *a) {
 
 void ModeCommu::func_ov013_02100858(u16 *b) {
     u32 *q;
-    func_02096610(&mUnk_61b8, 22, 10, (u32 *) pad_1238);
+    func_02096610(&mUnk_61b8, 22, 10, mUnk_1238);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 1, 2, 3);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -3031,7 +3031,7 @@ void ModeCommu::func_ov013_02100858(u16 *b) {
 
 void ModeCommu::func_ov013_02100648(s32 b) {
     u32 *q;
-    func_02096610(&mUnk_61b8, 28, 6, (u32 *) pad_1238);
+    func_02096610(&mUnk_61b8, 28, 6, mUnk_1238);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 5, 6, 1);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -3044,7 +3044,7 @@ void ModeCommu::func_ov013_02100648(s32 b) {
     DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
     q = mUnk_61b8.mUnk_04;
     LoadBG1Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b41c)) + 0x40, mUnk_61b8.mUnk_08);
-    func_02096610(&mUnk_61b8, 24, 2, (u32 *) pad_1238);
+    func_02096610(&mUnk_61b8, 24, 2, mUnk_1238);
     func_020965f8(&mUnk_61b8, 0, 0);
     func_020965e8(&mUnk_61b8, 0, 0);
     func_02096608(&mUnk_61b8, 1, 2, 3);
@@ -3057,7 +3057,7 @@ void ModeCommu::func_ov013_02100648(s32 b) {
 
 void ModeCommu::func_ov013_021004f0(u16 *b) {
     u32 *q;
-    func_02096610(&mUnk_61b8, 12, 2, (u32 *) pad_1238);
+    func_02096610(&mUnk_61b8, 12, 2, mUnk_1238);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 2, 14, 10);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -3089,7 +3089,7 @@ void ModeCommu::func_ov013_021000f4(s32 b) {
     s32 n;
     if (b >= 0 && b < 7) {
         n = b + 0x1039;
-        func_02096610(&mUnk_61b8, 23, 2, (u32 *) pad_1238);
+        func_02096610(&mUnk_61b8, 23, 2, mUnk_1238);
         func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
         func_02096608(&mUnk_61b8, 2, 3, 0);
         mUnk_61b8.mUnk_00 &= ~2;
@@ -3099,13 +3099,13 @@ void ModeCommu::func_ov013_021000f4(s32 b) {
         func_020965c8(&mUnk_61b8, func_02015408(data_020f18ac, n));
         DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
         LoadBG0CharSub(mUnk_61b8.mUnk_04, 32, mUnk_61b8.mUnk_08);
-        func_02096610(&mUnk_61b8, 15, 2, (u32 *) pad_1238);
+        func_02096610(&mUnk_61b8, 15, 2, mUnk_1238);
         func_02096608(&mUnk_61b8, 2, 4, 0);
         func_02096524(&mUnk_61b8);
         func_020965c8(&mUnk_61b8, func_02097f74(data_020f474c, 5, func_02015348(data_020f18ac, n)));
         DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
         LoadBG0CharSub(mUnk_61b8.mUnk_04, 0x5e0, mUnk_61b8.mUnk_08);
-        func_02096610(&mUnk_61b8, 15, 2, (u32 *) pad_1238);
+        func_02096610(&mUnk_61b8, 15, 2, mUnk_1238);
         func_02096608(&mUnk_61b8, 2, 4, 0);
         func_02096524(&mUnk_61b8);
         func_020965c8(&mUnk_61b8, func_02097f74(data_020f474c, 0x11, 0xd50003));
@@ -3113,7 +3113,7 @@ void ModeCommu::func_ov013_021000f4(s32 b) {
         func_020965c8(&mUnk_61b8, func_02015380(data_020f18ac, n));
         DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
         LoadBG0CharSub(mUnk_61b8.mUnk_04, 0x9a0, mUnk_61b8.mUnk_08);
-        func_02096610(&mUnk_61b8, 26, 10, (u32 *) pad_1238);
+        func_02096610(&mUnk_61b8, 26, 10, mUnk_1238);
         func_02096608(&mUnk_61b8, 1, 5, 0);
         func_02096524(&mUnk_61b8);
         func_020965c8(&mUnk_61b8, func_020153c4(data_020f18ac, n));
@@ -3123,7 +3123,7 @@ void ModeCommu::func_ov013_021000f4(s32 b) {
 }
 
 void ModeCommu::func_ov013_020fff18(s32 b, s32 c) {
-    func_02096610(&mUnk_61b8, 26, 3, (u32 *) pad_1238);
+    func_02096610(&mUnk_61b8, 26, 3, mUnk_1238);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -3134,7 +3134,7 @@ void ModeCommu::func_ov013_020fff18(s32 b, s32 c) {
     DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
     LoadBG0CharSub(mUnk_61b8.mUnk_04, 32, mUnk_61b8.mUnk_08);
     data_020f474c->mUnk_18 = c;
-    func_02096610(&mUnk_61b8, 26, 16, (u32 *) pad_1238);
+    func_02096610(&mUnk_61b8, 26, 16, mUnk_1238);
     func_02096608(&mUnk_61b8, 3, 4, 0);
     func_020965f8(&mUnk_61b8, 0, 0);
     func_020965e8(&mUnk_61b8, 0, 0);
@@ -3145,7 +3145,7 @@ void ModeCommu::func_ov013_020fff18(s32 b, s32 c) {
 }
 
 void ModeCommu::func_ov013_020ffc40(s32 b) {
-    func_02096610(&mUnk_61b8, 26, 3, (u32 *) pad_1238);
+    func_02096610(&mUnk_61b8, 26, 3, mUnk_1238);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mUnk_00 &= ~2;
@@ -3155,7 +3155,7 @@ void ModeCommu::func_ov013_020ffc40(s32 b) {
     func_02096594(&mUnk_61b8, func_02097f74(data_020f474c, 0x11, 0xd5003f));
     DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
     LoadBG0CharSub(mUnk_61b8.mUnk_04, 32, mUnk_61b8.mUnk_08);
-    func_02096610(&mUnk_61b8, 28, 6, (u32 *) pad_1238);
+    func_02096610(&mUnk_61b8, 28, 6, mUnk_1238);
     func_020965f8(&mUnk_61b8, 0, 0);
     func_020965e8(&mUnk_61b8, 0, 0);
     func_02096608(&mUnk_61b8, 3, 4, 0);
@@ -3171,7 +3171,7 @@ void ModeCommu::func_ov013_020ffc40(s32 b) {
     func_020965c8(&mUnk_61b8, func_ov015_0210a354(func_ov015_02108e24(b)));
     DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
     LoadBG0CharSub(mUnk_61b8.mUnk_04, 0x9e0, mUnk_61b8.mUnk_08);
-    func_02096610(&mUnk_61b8, 28, 4, (u32 *) pad_1238);
+    func_02096610(&mUnk_61b8, 28, 4, mUnk_1238);
     func_020965f8(&mUnk_61b8, 0, 0);
     func_020965e8(&mUnk_61b8, 0, 0);
     func_02096524(&mUnk_61b8);
@@ -3183,7 +3183,7 @@ void ModeCommu::func_ov013_020ffc40(s32 b) {
 }
 
 void ModeCommu::func_ov013_020ffaec() {
-    func_02096610(&mUnk_61b8, 26, 3, (u32 *) pad_1238);
+    func_02096610(&mUnk_61b8, 26, 3, mUnk_1238);
     func_02096468(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     func_02096608(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mUnk_00 &= ~2;

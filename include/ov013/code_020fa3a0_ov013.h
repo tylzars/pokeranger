@@ -489,7 +489,7 @@ public:
     /* 0294 */ Unk02048accE mUnk_0294;
     /* 02a0 */ Unk020f46b0 mUnk_02a0;
     /* 1228 */ Unk020f1898B mUnk_1228;
-    /* 1238 */ u8 pad_1238[0x4f80];
+    /* 1238 */ u32 mUnk_1238[0x13e0];
     /* 61b8 */ Unk02096248 mUnk_61b8;
     /* 61dc */ Unk020f4fd0 mUnk_61dc;
     /* 61e0 */ UnkStruct_02097f74 mUnk_61e0;
