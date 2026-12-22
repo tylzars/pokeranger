@@ -3,7 +3,6 @@
 #include "main/code_0200f410.h"
 #include "main/code_02045a9c.h"
 #include "main/code_02017b34.h"
-#include "main/unk_020dd000.h"
 #include "main/code_02002e6c.h"
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
@@ -19,7 +18,15 @@
 #include "main/code_02046000.h"
 #include "main/code_020194b0.h"
 
+static const Vec4 data_020dd95c = {-0x1000, 0x1000, 0x1000, -0x1000};
+
+static const s32 data_020dd96c[5] = {0x2000, 0x3000, 0x4000, 0x5000, 0x6000};
+
+Unk02045a44A *data_020f44b4;
+
 #pragma thumb off
+
+inline UnkStruct_02046c30::~UnkStruct_02046c30() {}
 
 TPTargetMgr::TPTargetMgr() : mUnk_04(0) {
     s32 i;
@@ -54,8 +61,6 @@ UnkStruct_02046c30::UnkStruct_02046c30() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
 TPTargetMgr::~TPTargetMgr() {
     data_020f44b4 = 0;
 }
-
-UnkStruct_02046c30::~UnkStruct_02046c30() {}
 
 Unk02003260A *func_020468f0(TPTargetMgr *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f) {
     TPTarget *v1[16];
@@ -266,10 +271,6 @@ found:
     }
     return 0;
 }
-#pragma thumb on
-
-#pragma thumb off
-
 struct Unk020460e4W : Unk020346f0D {
     Unk020460e4W() {}
     ~Unk020460e4W() {}
@@ -360,10 +361,6 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
     }
     return r4;
 }
-#pragma thumb on
-
-#pragma thumb off
-
 void TPTargetMgr::func_02045bc0(s32 a) {
     u32 r8;
     u32 r7;
@@ -452,4 +449,3 @@ found:
     }
     vfunc_10(a);
 }
-#pragma thumb on

@@ -7,12 +7,13 @@
 #include "main/code_020b4d5c.h"
 #include "main/code_020d93b4.h"
 #include "main/code_02066c98.h"
-#include "main/unk_020dd000.h"
 #include "code_020c1504.h"
 #include "code_020c1734.h"
 #include "main/code_02007010.h"
 
 #pragma thumb on
+
+static const Vec4 data_020dd980 = {-0xc00, 0xc00, 0x1000, -0x1000};
 
 UnkStruct_02047104::UnkStruct_02047104() {
     mUnk_00 = 0;

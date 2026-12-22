@@ -12,8 +12,6 @@
 
 #pragma thumb on
 
-static char data_020e7060[] = "header_mapcoll";
-
 static inline s32 func_020569d0_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
@@ -215,7 +213,7 @@ MapData::MapData(s32 a) {
         mUnk_0348 = k;
         mUnk_034a = c;
         mUnk_034c = b->mUnk_06;
-        mUnk_0350 = (Unk020519ccS *) func_020b4fb0(mUnk_0314, data_020e7060);
+        mUnk_0350 = (Unk020519ccS *) func_020b4fb0(mUnk_0314, "header_mapcoll");
     } else if (p->mUnk_0c == 1) {
         s32 *z = (s32 *) func_020b4fb0(mUnk_0314, "binsize");
         mUnk_0328 = z[0];
@@ -240,7 +238,7 @@ MapData::MapData(s32 a) {
         mUnk_0348 = 0;
         mUnk_034a = 0;
         mUnk_034c = 0;
-        mUnk_0350 = (Unk020519ccS *) func_020b4fb0(mUnk_0314, data_020e7060);
+        mUnk_0350 = (Unk020519ccS *) func_020b4fb0(mUnk_0314, "header_mapcoll");
     } else {
         q = func_020b4fb0(mUnk_0314, "char");
         w = func_020b4fb0(mUnk_0314, "scrn");
@@ -266,13 +264,6 @@ MapData::MapData(s32 a) {
 
 #pragma thumb on
 
-Unk020519ccM *MapData::func_020568dc(s32 a) {
-    if (mUnk_0350 != 0 && a > 0) {
-        return (Unk020519ccM *) (mUnk_0350->mUnk_10 + a);
-    }
-    return 0;
-}
-
 MapData::~MapData() {
     if (mUnk_034c != 0) {
         func_020b20b0((void *) mUnk_0318);
@@ -281,4 +272,11 @@ MapData::~MapData() {
         ::operator delete(mUnk_0314);
     }
     func_020b20b0(mUnk_0310);
+}
+
+Unk020519ccM *MapData::func_020568dc(s32 a) {
+    if (mUnk_0350 != 0 && a > 0) {
+        return (Unk020519ccM *) (mUnk_0350->mUnk_10 + a);
+    }
+    return 0;
 }

@@ -122,6 +122,18 @@ inline Unk020f4584::~Unk020f4584() {
     data_020f4584 = 0;
 }
 
+static const Unk020dd9cc data_020dd9cc[7] = {
+    {1, {0, 74, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 74, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {3, {0, 73, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 73, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {5, {0, 69, 80, 73, 0, 0, 0, 0, 0, 0}, {0, 73, 65, 69, 0, 0, 0, 0, 0, 0}},
+    {7, {0, 68, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 68, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {9, {0, 144, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 145, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {6, {20, 69, 70, 73, 190, 73, 40, 69, 40, 65535}, {20, 69, 70, 73, 190, 73, 40, 69, 0, 0}},
+    {0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+};
+
+MapMgr *data_020f44bc = 0;
+
 Unk020f4584 data_020f44b8;
 
 void MapSpecial::func_v17(s32 a, s32 b) {
@@ -283,53 +295,53 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         }
     }
     if (h == 0 && i == 0) {
-        u8 *x = func_020b4fb0(mUnk_0314, data_020e6efc);
+        u8 *x = func_020b4fb0(mUnk_0314, "BgAnimDefault");
         if (x == 0) {
-            x = func_020b4fb0(mUnk_0314, data_020e6f0c);
+            x = func_020b4fb0(mUnk_0314, "DEFAULT");
         }
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, data_020e6f14);
+        x = func_020b4fb0(mUnk_0314, "BgAnimDefault2");
         if (x == 0) {
-            x = func_020b4fb0(mUnk_0314, data_020e6f24);
+            x = func_020b4fb0(mUnk_0314, "DEFAULT2");
         }
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, data_020e6f30);
+        x = func_020b4fb0(mUnk_0314, "DEFAULT3");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, data_020e6f3c);
+        x = func_020b4fb0(mUnk_0314, "DEFAULT4");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, data_020e6f48);
+        x = func_020b4fb0(mUnk_0314, "DEFAULT5");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, data_020e6f54);
+        x = func_020b4fb0(mUnk_0314, "DEFAULT6");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, data_020e6f60);
+        x = func_020b4fb0(mUnk_0314, "DEFAULT7");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, data_020e6f6c);
+        x = func_020b4fb0(mUnk_0314, "DEFAULT8");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, data_020e6f78);
+        x = func_020b4fb0(mUnk_0314, "DEFAULT9");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, data_020e6f84);
+        x = func_020b4fb0(mUnk_0314, "DEFAULT10");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
-        x = func_020b4fb0(mUnk_0314, data_020e6f90);
+        x = func_020b4fb0(mUnk_0314, "DEFAULT11");
         if (x != 0) {
             func_02054070(mUnk_19dc, (Unk02096248F *) x);
         }
@@ -404,11 +416,11 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     u8 *x = 0;
     if (a->mUnk_0e != 0) {
         if (a->mUnk_0d != 0) {
-            x = func_020b4fb0(mUnk_0314, data_020e6f9c);
+            x = func_020b4fb0(mUnk_0314, "freemode");
         } else if (a->mUnk_10 != 0) {
-            x = func_020b4fb0(mUnk_0314, data_020e6fa8);
+            x = func_020b4fb0(mUnk_0314, "common");
         } else if (a->mUnk_04 != -1) {
-            Unk020519ccN *t = (Unk020519ccN *) func_020b4fb0(mUnk_0314, data_020e6fb0);
+            Unk020519ccN *t = (Unk020519ccN *) func_020b4fb0(mUnk_0314, "mission");
             if (t != 0) {
                 for (; t->mUnk_00 != -1; t++) {
                     if (t->mUnk_00 == a->mUnk_04) {
@@ -421,9 +433,9 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     } else {
         s32 w = a->mUnk_04;
         if (w == 0) {
-            x = func_020b4fb0(mUnk_0314, data_020e6f9c);
+            x = func_020b4fb0(mUnk_0314, "freemode");
         } else if (w != -1) {
-            Unk020519ccN *t = (Unk020519ccN *) func_020b4fb0(mUnk_0314, data_020e6fb0);
+            Unk020519ccN *t = (Unk020519ccN *) func_020b4fb0(mUnk_0314, "mission");
             if (t != 0) {
                 for (; t->mUnk_00 != -1; t++) {
                     if (t->mUnk_00 == w) {
@@ -434,7 +446,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
             }
         }
         if (x == 0) {
-            x = func_020b4fb0(mUnk_0314, data_020e6fa8);
+            x = func_020b4fb0(mUnk_0314, "common");
         }
     }
     if (func_02057210(a->mUnk_00) != 0) {
@@ -1420,10 +1432,10 @@ void func_0204f760(Map *a, s32 b) {
         a->mUnk_1a40.func_v4(0);
     }
     s32 i = 0;
-    while (data_020dd9cc[i].mUnk_00[0] != 0) {
-        if (b == data_020dd9cc[i].mUnk_00[0]) {
+    while (data_020dd9cc[i].mUnk_00 != 0) {
+        if (b == data_020dd9cc[i].mUnk_00) {
             a->mUnk_1a3c = 1;
-            u16 *s = data_020dd9ce[i].mUnk_00;
+            const u16 *s = ((const u16(*)[21]) data_020dd9cc[0].mUnk_02)[i];
             u16 *d = (u16 *) a->mUnk_1a50;
             u32 k = 10;
             do {
@@ -1440,10 +1452,10 @@ void func_0204f6b0(Map *a, s32 b) {
         a->mUnk_1a40.func_v4(0);
     }
     s32 i = 0;
-    while (data_020dd9cc[i].mUnk_00[0] != 0) {
-        if (b == data_020dd9cc[i].mUnk_00[0]) {
+    while (data_020dd9cc[i].mUnk_00 != 0) {
+        if (b == data_020dd9cc[i].mUnk_00) {
             a->mUnk_1a3c = 1;
-            u16 *s = data_020dd9e2[i].mUnk_00;
+            const u16 *s = ((const u16(*)[21]) data_020dd9cc[0].mUnk_16)[i];
             u16 *d = (u16 *) a->mUnk_1a50;
             u32 k = 10;
             do {

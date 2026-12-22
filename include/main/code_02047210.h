@@ -654,28 +654,8 @@ public:
 };
 
 extern Unk020519ccU *data_020f44d4;
-extern char data_020e6efc[];
-extern char data_020e6f0c[];
-extern char data_020e6f14[];
-extern char data_020e6f24[];
-extern char data_020e6f30[];
-extern char data_020e6f3c[];
-extern char data_020e6f48[];
-extern char data_020e6f54[];
-extern char data_020e6f60[];
-extern char data_020e6f6c[];
-extern char data_020e6f78[];
-extern char data_020e6f84[];
-extern char data_020e6f90[];
-extern char data_020e6f9c[];
-extern char data_020e6fa8[];
-extern char data_020e6fb0[];
 
-struct Unk020346f0C;
 class UnkStruct_02028da8;
-class UnkStruct_020346f0;
-
-struct Unk0204efa8A;
 
 struct Unk02049e1cC {
     /* 00 */ Unk02003260G mUnk_00;
@@ -938,11 +918,7 @@ s32 func_0204a85c(MapSnatch *a);
 void func_0204a874(MapSnatch *a);
 void func_0204a894(MapSnatch *a, s32 b);
 
-class MapSnatch;
-
 int func_0204ac28(MapSnatch *a);
-
-class MapSnatch;
 
 s32 func_0204ccf4();
 int func_0204ccfc(MapSnatch *a);
@@ -990,8 +966,6 @@ struct Unk0204e0a4B {
 void func_0204e0a4(MapSnatch *a);
 
 #include "main/code_02027860.h"
-
-struct CaptureLine;
 
 Unk02003260A *func_0204e954(MapSnatch *a, s32 b, Vec3 *c, Unk02003260A *d);
 CaptureLine *func_0204ea54(MapSnatch *a);
@@ -1136,12 +1110,10 @@ void func_020503b4(Map *a, s32 b);
 #include "main/code_02040018.h"
 
 struct Unk020dd9cc {
-    /* 00 */ u16 mUnk_00[21];
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02[10];
+    /* 16 */ u16 mUnk_16[10];
 };
-
-extern Unk020dd9cc data_020dd9cc[];
-extern Unk020dd9cc data_020dd9ce[];
-extern Unk020dd9cc data_020dd9e2[];
 
 s32 func_0204f568(s32 a);
 void func_0204f5b4(Map *a);
@@ -1179,8 +1151,6 @@ Unk0204fc68A *func_0204fd28(void *a, u32 b);
 Vec3 func_0204fd64(Unk02040018E *a);
 
 #include "main/code_02058450.h"
-
-class Unk02040018E;
 
 struct Unk0204fc00B {
     /* 00 */ Unk0204fc00B *mUnk_00;

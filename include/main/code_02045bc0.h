@@ -7,6 +7,7 @@ struct Unk020346f0D;
 class TPTarget;
 
 struct Unk02003260A;
+struct Unk02045a44A;
 
 struct Unk02045bc0B {
     /* 00 */ u8 pad_00[0x88];
@@ -63,11 +64,6 @@ public:
     /* 04 */ TPTarget *mUnk_04;
     /* 08 */ UnkStruct_02046c30 mUnk_08[1];
 };
-
-struct Unk02003260A;
-struct Unk020346f0D;
-struct Unk02045a44A;
-class TPTargetMgr;
 
 int func_02046518(TPTargetMgr *a, s32 b);
 int func_020465b4(TPTargetMgr *a, s32 b);
