@@ -6,4 +6,4 @@ class UnkStruct_02064648;
 
 UnkStruct_02064648 *func_02064494();
 
-extern s32 data_020f4580;
+extern UnkStruct_02064648 *gDataFileCache;

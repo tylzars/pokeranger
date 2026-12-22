@@ -10,153 +10,154 @@
 
 #pragma thumb off
 
-static inline s32 func_02057214_inline(Unk02058450E *a, Vec3 *b) {
-    s32 r = func_02058540(a, b, 0x80000033);
-    if ((r & 0x80000000) == 0) {
-        r = 0;
+static inline s32 func_02057214_inline(Unk02058450E *probe, Vec3 *pos) {
+    s32 collision = func_02058540(probe, pos, 0x80000033);
+    if ((collision & 0x80000000) == 0) {
+        collision = 0;
     }
-    return r;
+    return collision;
 }
 
-static inline Unk02003260C *func_02057b8c_inline(Vec3 *a) {
-    MapMgr *g = data_020f44bc;
+static inline Unk02003260C *func_02057b8c_inline(Vec3 *pos) {
+    MapMgr *mapMgr = data_020f44bc;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (g->mUnk_6f1c[i] != 0 && g->mUnk_6f1c[i]->vfunc_34(a) != 0) {
-            return g->mUnk_6f1c[i];
+        if (mapMgr->mUnk_6f1c[i] != NULL && mapMgr->mUnk_6f1c[i]->vfunc_34(pos) != 0) {
+            return mapMgr->mUnk_6f1c[i];
         }
     }
-    return 0;
+    return NULL;
 }
 
-static inline Unk02058450D func_02057b8c_inline3(Unk02003260C *p, Vec3 *a) {
-    Unk02058450D v;
-    func_02057ffc(&v, p, a);
-    return v;
+static inline Unk02058450D func_02057b8c_inline3(Unk02003260C *map, Vec3 *pos) {
+    Unk02058450D cell;
+    func_02057ffc(&cell, map, pos);
+    return cell;
 }
 
-u16 *func_02057f00(Vec3 *a) {
-    Unk02003260C *p = func_02057b8c_inline(a);
-    if (p != 0) {
-        Unk02058450D d = func_02057b8c_inline3(p, a);
-        Unk02058450M *m;
-        m = p->mUnk_354;
-        if (m != 0) {
-            u16 *r = m->mUnk_00 + m->mUnk_04 * d.mUnk_04;
-            u16 e = r[d.mUnk_00];
-            u16 *q = r + d.mUnk_00;
-            if ((e & 0x8000) > 0) {
-                q = &p->mUnk_1ae8[e & 0x7fff].mUnk_10;
+u16 *FindBaseMapCell(Vec3 *pos) {
+    Unk02003260C *map = func_02057b8c_inline(pos);
+    if (map != NULL) {
+        Unk02058450D cell = func_02057b8c_inline3(map, pos);
+        Unk02058450M *header;
+        header = map->mUnk_354;
+        if (header != NULL) {
+            u16 *row = header->mUnk_00 + header->mUnk_04 * cell.mUnk_04;
+            u16 value = row[cell.mUnk_00];
+            u16 *cellPtr = row + cell.mUnk_00;
+            if ((value & 0x8000) > 0) {
+                cellPtr = &map->mUnk_1ae8[value & 0x7fff].mUnk_10;
             }
-            return q;
+            return cellPtr;
         }
-        return 0;
+        return NULL;
     }
-    return 0;
+    return NULL;
 }
 
-static inline Unk02058450D *func_02057c68_inline(Unk02003260C *p, Vec3 *a) {
-    Unk02058450D b = func_02057b8c_inline3(p, a);
-    Unk02058450M *m;
-    Unk02058450D *d;
-    m = p->mUnk_354;
-    if (m != 0 && b.mUnk_00 >= 0 && (u32) b.mUnk_00 < m->mUnk_04 && b.mUnk_04 >= 0 && (u32) b.mUnk_04 < m->mUnk_08) {
-        u16 *w = m->mUnk_00 + m->mUnk_04 * b.mUnk_04;
-        u16 e = w[b.mUnk_00];
-        if ((e & 0x8000) > 0) {
-            d = p->mUnk_1ae8[e & 0x7fff].mUnk_0c;
+static inline Unk02058450D *func_02057c68_inline(Unk02003260C *map, Vec3 *pos) {
+    Unk02058450D cell = func_02057b8c_inline3(map, pos);
+    Unk02058450M *header;
+    Unk02058450D *attr;
+    header = map->mUnk_354;
+    if (header != NULL && cell.mUnk_00 >= 0 && (u32) cell.mUnk_00 < header->mUnk_04 && cell.mUnk_04 >= 0 &&
+        (u32) cell.mUnk_04 < header->mUnk_08) {
+        u16 *row = header->mUnk_00 + header->mUnk_04 * cell.mUnk_04;
+        u16 value = row[cell.mUnk_00];
+        if ((value & 0x8000) > 0) {
+            attr = map->mUnk_1ae8[value & 0x7fff].mUnk_0c;
         } else {
-            d = &m->mUnk_0c[e & 0xff];
+            attr = &header->mUnk_0c[value & 0xff];
         }
     } else {
-        d = &p->mUnk_0c;
+        attr = &map->mUnk_0c;
     }
-    return d;
+    return attr;
 }
 
-s32 func_02057dcc(Vec3 *a) {
-    Unk02003260C *p = func_02057b8c_inline(a);
-    Unk02058450D *d;
-    if (p != 0) {
-        d = func_02057c68_inline(p, a);
+s32 GetMapCollisionAt(Vec3 *pos) {
+    Unk02003260C *map = func_02057b8c_inline(pos);
+    Unk02058450D *attr;
+    if (map != NULL) {
+        attr = func_02057c68_inline(map, pos);
     } else {
-        d = 0;
+        attr = NULL;
     }
-    if (d != 0) {
-        return d->mUnk_00;
+    if (attr != NULL) {
+        return attr->mUnk_00;
     }
     return 0;
 }
 
-static inline Vec3 func_02057314_inline(Unk02003260Y *l, Vec3 *b) {
-    Vec3 z;
-    if (l != 0) {
-        return l->vfunc_28(b);
+static inline Vec3 func_02057314_inline(Unk02003260Y *mapSpecial, Vec3 *pos) {
+    Vec3 zero;
+    if (mapSpecial != NULL) {
+        return mapSpecial->vfunc_28(pos);
     }
-    z.z = 0;
-    z.y = 0;
-    z.x = 0;
-    return z;
+    zero.z = 0;
+    zero.y = 0;
+    zero.x = 0;
+    return zero;
 }
 
-static inline void func_02057314_inline2(Vec3 *a, Vec3 *p) {
-    Vec3 v;
-    v.x = p->x;
-    v.y = p->y;
-    v.z = p->z;
-    func_020b141c(a, &v);
+static inline void func_02057314_inline2(Vec3 *vec, Vec3 *subtracted) {
+    Vec3 copy;
+    copy.x = subtracted->x;
+    copy.y = subtracted->y;
+    copy.z = subtracted->z;
+    func_020b141c(vec, &copy);
 }
 
-s32 func_02057db0(Vec3 *a) {
-    s32 r = func_02057dcc(a);
-    if ((r & 0x80000000) != 0) {
-        r = 0;
+s32 GetMapNonFlowCollisionAt(Vec3 *pos) {
+    s32 collision = GetMapCollisionAt(pos);
+    if ((collision & 0x80000000) != 0) {
+        collision = 0;
     }
-    return r;
+    return collision;
 }
 
-s32 func_02057d9c(Vec3 *a, s32 b) {
-    return b & func_02057db0(a);
+s32 func_02057d9c(Vec3 *pos, s32 mask) {
+    return mask & GetMapNonFlowCollisionAt(pos);
 }
 
 s32 func_02057c68(Vec3 *a) {
     Unk02003260C *p = func_02057b8c_inline(a);
     Unk02058450D *d;
-    if (p != 0) {
+    if (p != NULL) {
         d = func_02057c68_inline(p, a);
     } else {
-        d = 0;
+        d = NULL;
     }
-    if (d != 0) {
+    if (d != NULL) {
         return d->mUnk_04;
     }
     return 0;
 }
 
-static inline s32 func_02057b8c_inline2(Unk02003260C *p, Unk02058450D *b) {
-    Unk02058450M *m = p->mUnk_354;
-    if (m != 0) {
-        u16 *w = m->mUnk_00 + m->mUnk_04 * b->mUnk_04;
-        return (w[b->mUnk_00] & 0x8000) > 0;
+static inline s32 func_02057b8c_inline2(Unk02003260C *map, Unk02058450D *cell) {
+    Unk02058450M *header = map->mUnk_354;
+    if (header != NULL) {
+        u16 *row = header->mUnk_00 + header->mUnk_04 * cell->mUnk_04;
+        return (row[cell->mUnk_00] & 0x8000) > 0;
     }
     return 0;
 }
 
-s32 func_02057b8c(Vec3 *a) {
-    Unk02003260C *p = func_02057b8c_inline(a);
-    if (p != 0) {
-        Unk02058450D d = func_02057b8c_inline3(p, a);
-        return func_02057b8c_inline2(p, &d);
+s32 IsMapCellOverridden(Vec3 *pos) {
+    Unk02003260C *map = func_02057b8c_inline(pos);
+    if (map != NULL) {
+        Unk02058450D cell = func_02057b8c_inline3(map, pos);
+        return func_02057b8c_inline2(map, &cell);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02057b54(Unk02058450E *a, Vec3 *b, s32 c, s32 d) {
-    Vec3 v;
-    v.x = b->x + (c << 12);
-    v.y = b->y;
-    v.z = b->z + (d << 12);
-    return func_020587c8(a, &v);
+s32 IsAreaFreeAtCellOffset(Unk02058450E *probe, Vec3 *pos, s32 cellsX, s32 cellsZ) {
+    Vec3 target;
+    target.x = pos->x + (cellsX << 12);
+    target.y = pos->y;
+    target.z = pos->z + (cellsZ << 12);
+    return func_020587c8(probe, &target);
 }
 
 s32 func_0205777c(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
@@ -165,136 +166,136 @@ s32 func_0205777c(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
     s32 z;
     Vec3 v;
     if (c->x > 0x800) {
-        if (func_02057b54(a, b, 1, 1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 1, 1) != 0) {
             x = 1;
             z = 1;
             goto found;
         }
-        if (func_02057b54(a, b, 1, -1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 1, -1) != 0) {
             x = 1;
             z = -1;
             goto found;
         }
-        if (func_02057b54(a, b, 1, 2) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 1, 2) != 0) {
             x = 1;
             z = 1;
             goto found;
         }
-        if (func_02057b54(a, b, 1, -2) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 1, -2) != 0) {
             x = 1;
             z = -1;
             goto found;
         }
-        if (func_02057b54(a, b, 1, 3) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 1, 3) != 0) {
             x = 1;
             z = 1;
             goto found;
         }
-        if (func_02057b54(a, b, 1, -3) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 1, -3) != 0) {
             x = 1;
             z = -1;
             goto found;
         }
     } else if (c->x < -0x800) {
-        if (func_02057b54(a, b, -1, 1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -1, 1) != 0) {
             x = -1;
             z = 1;
             goto found;
         }
-        if (func_02057b54(a, b, -1, -1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -1, -1) != 0) {
             x = -1;
             z = -1;
             goto found;
         }
-        if (func_02057b54(a, b, -1, 2) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -1, 2) != 0) {
             x = -1;
             z = 1;
             goto found;
         }
-        if (func_02057b54(a, b, -1, -2) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -1, -2) != 0) {
             x = -1;
             z = -1;
             goto found;
         }
-        if (func_02057b54(a, b, -1, 3) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -1, 3) != 0) {
             x = -1;
             z = 1;
             goto found;
         }
-        if (func_02057b54(a, b, -1, -3) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -1, -3) != 0) {
             x = -1;
             z = -1;
             goto found;
         }
     } else if (c->z > 0x800) {
-        if (func_02057b54(a, b, 1, 1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 1, 1) != 0) {
             x = 1;
             z = 1;
             goto found;
         }
-        if (func_02057b54(a, b, -1, 1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -1, 1) != 0) {
             x = -1;
             z = 1;
             goto found;
         }
-        if (func_02057b54(a, b, 2, 1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 2, 1) != 0) {
             x = 1;
             z = 1;
             goto found;
         }
-        if (func_02057b54(a, b, -2, 1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -2, 1) != 0) {
             x = -1;
             z = 1;
             goto found;
         }
-        if (func_02057b54(a, b, 3, 1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 3, 1) != 0) {
             x = 1;
             z = 1;
             goto found;
         }
-        if (func_02057b54(a, b, -3, 1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -3, 1) != 0) {
             x = -1;
             z = 1;
             goto found;
         }
     } else if (c->z < -0x800) {
-        if (func_02057b54(a, b, 1, -1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 1, -1) != 0) {
             x = 1;
             z = -1;
             goto found;
         }
-        if (func_02057b54(a, b, -1, -1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -1, -1) != 0) {
             x = -1;
             z = -1;
             goto found;
         }
-        if (func_02057b54(a, b, 2, -1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 2, -1) != 0) {
             x = 1;
             z = -1;
             goto found;
         }
-        if (func_02057b54(a, b, -2, -1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -2, -1) != 0) {
             x = -1;
             z = -1;
             goto found;
         }
-        if (func_02057b54(a, b, 3, -1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, 3, -1) != 0) {
             x = 1;
             z = -1;
             goto found;
         }
-        if (func_02057b54(a, b, -3, -1) != 0) {
+        if (IsAreaFreeAtCellOffset(a, b, -3, -1) != 0) {
             x = -1;
             z = -1;
             goto found;
         }
     }
-    return 0;
+    return FALSE;
 found:
     func_020b1468(&v, x << 12, 0, z << 12);
     func_020b132c(&v);
     *d = v;
-    return 1;
+    return TRUE;
 }
 
 s32 func_02057738(void *a, Vec3 *b, Vec3 *c, Vec3 *d) {
@@ -302,19 +303,19 @@ s32 func_02057738(void *a, Vec3 *b, Vec3 *c, Vec3 *d) {
         func_020587e8(a);
     }
     *d = *c;
-    return 0;
+    return FALSE;
 }
 
 s32 func_0205768c(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
     Unk02058450E *a = (Unk02058450E *) p;
     Vec3 v = *c;
     s32 y = v.y;
-    s32 r = 0;
+    BOOL r = FALSE;
     if (func_020587ec(a) != 0) {
         if (func_01ffc51c(a, b, &v) != 0) {
             Vec3 t = a->mUnk_18;
             v = t;
-            r = 1;
+            r = TRUE;
         }
         func_020587e8(a);
     }
@@ -323,145 +324,145 @@ s32 func_0205768c(void *p, Vec3 *b, Vec3 *c, Vec3 *d) {
     return r;
 }
 
-s32 func_02057684(Unk02058450E *a) {
-    return a->mUnk_4c;
+s32 GetBaseFlowMode(Unk02058450E *mapSpecial) {
+    return mapSpecial->mUnk_4c;
 }
 
-Vec3 func_02057640(Unk02057214B *a) {
-    Vec3 v;
-    v.x = a->mUnk_3c;
-    v.y = a->mUnk_40;
-    v.z = a->mUnk_44;
-    func_020b13b4(&v, a->mUnk_48);
-    return v;
+Vec3 GetBaseFlowVelocity(Unk02057214B *mapSpecial) {
+    Vec3 velocity;
+    velocity.x = mapSpecial->mBaseFlowX;
+    velocity.y = mapSpecial->mBaseFlowY;
+    velocity.z = mapSpecial->mBaseFlowZ;
+    func_020b13b4(&velocity, mapSpecial->mBaseFlowSpeed);
+    return velocity;
 }
 
-s32 func_02057630(Unk02058450E *a, s32 b) {
-    return a->mUnk_50[b].mUnk_04;
+s32 GetFlowKindMode(Unk02058450E *mapSpecial, s32 kind) {
+    return mapSpecial->mUnk_50[kind].mMode;
 }
 
-s32 func_02057620(Unk02058450E *a, s32 b) {
-    return a->mUnk_50[b].mUnk_00;
+s32 GetFlowKindSpeed(Unk02058450E *mapSpecial, s32 kind) {
+    return mapSpecial->mUnk_50[kind].mSpeed;
 }
 
-u8 func_02057610(Unk02058450E *a, s32 b) {
-    return a->mUnk_50[b].mUnk_09;
+u8 GetFlowKindCentering(Unk02058450E *mapSpecial, s32 kind) {
+    return mapSpecial->mUnk_50[kind].mCentering;
 }
 
-Unk02053e88A func_02057314(Unk02058450E *a, Vec3 *b, s32 c) {
-    Vec3 r;
-    Vec3 s;
-    Vec3 t2;
-    Vec3 w;
-    func_020b1468(&r, 0, 0, 0);
-    if (a->mUnk_44 != 0) {
-        Unk02003260Y *l = a->mUnk_44->mUnk_1ae0;
-        s32 k;
-        s32 m;
-        s32 e;
-        s32 g;
-        s32 n;
-        if (l == 0) {
-            k = 0;
+Unk02053e88A GetFlowPushAt(Unk02058450E *probe, Vec3 *pos, s32 applyAll) {
+    Vec3 push;
+    Vec3 cellPush;
+    Vec3 center;
+    Vec3 basePush;
+    func_020b1468(&push, 0, 0, 0);
+    if (probe->mUnk_44 != NULL) {
+        Unk02003260Y *mapSpecial = probe->mUnk_44->mUnk_1ae0;
+        s32 mode;
+        s32 attr;
+        s32 kind;
+        s32 direction;
+        s32 value;
+        if (mapSpecial == NULL) {
+            mode = 0;
         } else {
-            k = l->vfunc_3c();
+            mode = mapSpecial->vfunc_3c();
         }
-        if (c != 0 || (k == 1 && c == 0) || k == 3) {
-            l = a->mUnk_44->mUnk_1ae0;
-            w = func_02057314_inline(l, b);
-            func_020b1434(&r, &w);
+        if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
+            mapSpecial = probe->mUnk_44->mUnk_1ae0;
+            basePush = func_02057314_inline(mapSpecial, pos);
+            func_020b1434(&push, &basePush);
         }
-        if ((func_02057214_inline(a, b) & 0x80000000) == 0) {
+        if ((func_02057214_inline(probe, pos) & 0x80000000) == 0) {
             goto end;
         }
-        m = func_02057214_inline(a, b);
-        e = m & 3;
-        g = m & 0x30;
-        l = a->mUnk_44->mUnk_1ae0;
-        if (l == 0) {
-            k = 0;
+        attr = func_02057214_inline(probe, pos);
+        kind = attr & 3;
+        direction = attr & 0x30;
+        mapSpecial = probe->mUnk_44->mUnk_1ae0;
+        if (mapSpecial == NULL) {
+            mode = 0;
         } else {
-            k = l->vfunc_4c(e);
+            mode = mapSpecial->vfunc_4c(kind);
         }
-        if (c != 0 || (k == 1 && c == 0) || k == 3) {
+        if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
         } else {
             goto end;
         }
-        l = a->mUnk_44->mUnk_1ae0;
-        if (l == 0) {
-            n = 0;
+        mapSpecial = probe->mUnk_44->mUnk_1ae0;
+        if (mapSpecial == NULL) {
+            value = 0;
         } else {
-            n = l->vfunc_40(e);
+            value = mapSpecial->vfunc_40(kind);
         }
-        if (n == 0) {
+        if (value == 0) {
             goto end;
         }
-        s.z = 0;
-        s.y = 0;
-        s.x = 0;
-        if (g == 0) {
-            s.z = -n;
-        } else if (g == 0x10) {
-            s.z = n;
-        } else if (g == 0x20) {
-            s.x = -n;
-        } else if (g == 0x30) {
-            s.x = n;
+        cellPush.z = 0;
+        cellPush.y = 0;
+        cellPush.x = 0;
+        if (direction == FLOW_DIR_NEG_Z) {
+            cellPush.z = -value;
+        } else if (direction == FLOW_DIR_POS_Z) {
+            cellPush.z = value;
+        } else if (direction == FLOW_DIR_NEG_X) {
+            cellPush.x = -value;
+        } else if (direction == FLOW_DIR_POS_X) {
+            cellPush.x = value;
         }
-        l = a->mUnk_44->mUnk_1ae0;
-        if (l == 0) {
-            n = 0;
+        mapSpecial = probe->mUnk_44->mUnk_1ae0;
+        if (mapSpecial == NULL) {
+            value = 0;
         } else {
-            n = l->vfunc_54(e);
+            value = mapSpecial->vfunc_54(kind);
         }
-        if (n != 0) {
-            t2 = *b;
-            if (g == 0 || g == 0x10) {
-                t2.x = (t2.x / 0x2000) << 13;
-                t2.x += 0x1000;
-            } else if (g == 0x20 || g == 0x30) {
-                t2.z = (t2.z / 0x2000) << 13;
-                t2.z += 0x1000;
+        if (value != 0) {
+            center = *pos;
+            if (direction == FLOW_DIR_NEG_Z || direction == FLOW_DIR_POS_Z) {
+                center.x = (center.x / 0x2000) << 13;
+                center.x += 0x1000;
+            } else if (direction == FLOW_DIR_NEG_X || direction == FLOW_DIR_POS_X) {
+                center.z = (center.z / 0x2000) << 13;
+                center.z += 0x1000;
             }
-            func_02057314_inline2(&t2, b);
-            t2.y = 0;
-            if (func_020b126c(&t2) > 0x200) {
-                func_020b12fc(&t2, 0x200);
+            func_02057314_inline2(&center, pos);
+            center.y = 0;
+            if (func_020b126c(&center) > 0x200) {
+                func_020b12fc(&center, 0x200);
             }
-            func_020b1434(&s, &t2);
+            func_020b1434(&cellPush, &center);
         }
-        func_020b1434(&r, &s);
+        func_020b1434(&push, &cellPush);
     }
 end:
-    return (Unk02053e88A &) r;
+    return (Unk02053e88A &) push;
 }
 
-u8 func_02057304(Unk02058450E *a, s32 b) {
-    return a->mUnk_50[b].mUnk_08;
+u8 GetFlowKindLock(Unk02058450E *mapSpecial, s32 kind) {
+    return mapSpecial->mUnk_50[kind].mLock;
 }
 
-s32 func_02057214(Unk02058450E *a, Vec3 *b) {
-    s32 c;
-    s32 r;
-    Unk02003260C *p;
-    if ((func_02057214_inline(a, b) & 0x80000000) != 0) {
-        c = func_02057214_inline(a, b) & 3;
-        p = a->mUnk_44;
-        if (p != 0) {
-            p = func_02057b8c_inline(b);
+s32 IsFlowLockedAt(Unk02058450E *probe, Vec3 *pos) {
+    s32 kind;
+    s32 locked;
+    Unk02003260C *map;
+    if ((func_02057214_inline(probe, pos) & 0x80000000) != 0) {
+        kind = func_02057214_inline(probe, pos) & 3;
+        map = probe->mUnk_44;
+        if (map != NULL) {
+            map = func_02057b8c_inline(pos);
         }
-        if (p != 0) {
-            Unk02003260Y *l = p->mUnk_1ae0;
-            if (l == 0) {
-                r = 0;
+        if (map != NULL) {
+            Unk02003260Y *mapSpecial = map->mUnk_1ae0;
+            if (mapSpecial == NULL) {
+                locked = 0;
             } else {
-                r = l->vfunc_50(c);
+                locked = mapSpecial->vfunc_50(kind);
             }
         } else {
-            r = 0;
+            locked = 0;
         }
     } else {
-        r = 0;
+        locked = 0;
     }
-    return r;
+    return locked;
 }

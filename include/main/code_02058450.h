@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#define FLOW_DIR_NEG_Z 0
+#define FLOW_DIR_POS_Z 0x10
+#define FLOW_DIR_NEG_X 0x20
+#define FLOW_DIR_POS_X 0x30
 struct Unk02003260C;
 struct Unk0204fc00B;
 
@@ -26,11 +30,11 @@ struct Unk02058450A {
     /* 1ae8 */ Unk0204fc00B *mUnk_1ae8;
 };
 
-struct Unk02058450R {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+struct FlowKind {
+    /* 00 */ s32 mSpeed;
+    /* 04 */ s32 mMode;
+    /* 08 */ u8 mLock;
+    /* 09 */ u8 mCentering;
     /* 0a */ u8 pad_0a[2];
 };
 
@@ -51,7 +55,7 @@ struct Unk02058450E {
     /* 44 */ Unk02003260C *mUnk_44;
     /* 48 */ u8 pad_48[4];
     /* 4c */ s32 mUnk_4c;
-    /* 50 */ Unk02058450R mUnk_50[1];
+    /* 50 */ FlowKind mUnk_50[1];
 };
 
-s32 func_02058450(Unk02058450E *a, Unk02058450D *b);
+s32 GetCellTerrain(Unk02058450E *probe, Unk02058450D *cell);

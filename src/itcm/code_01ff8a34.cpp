@@ -143,7 +143,7 @@ Vec3 func_01ff91f0(Unk02003260A *b) {
         }
     }
     if ((b->mUnk_464 == 0 || (b->mUnk_418 & 0x40000) != 0) && b->mUnk_48c == 1) {
-        Unk02053e88A t = func_02057314((Unk02058450E *) &b->mUnk_2fc, b->vfunc_130(), b->mUnk_600);
+        Unk02053e88A t = GetFlowPushAt((Unk02058450E *) &b->mUnk_2fc, b->vfunc_130(), b->mUnk_600);
         x = t;
         m = VEC_Mag(&x);
         e = Unk01ff91f0B_0;
@@ -154,7 +154,7 @@ Vec3 func_01ff91f0(Unk02003260A *b) {
             }
         }
         if (f != 0) {
-            if (func_02057214((Unk02058450E *) &b->mUnk_2fc, &v) != 0) {
+            if (IsFlowLockedAt((Unk02058450E *) &b->mUnk_2fc, &v) != 0) {
                 e = Unk01ff91f0B_1;
             }
         }

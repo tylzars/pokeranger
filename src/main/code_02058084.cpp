@@ -9,24 +9,24 @@
 
 #pragma thumb off
 
-static inline s32 func_02058108_inline(Unk02058450E *a, u32 b) {
-    if (a->mUnk_44 != 0) {
-        return func_0205017c(a->mUnk_44, b);
+static inline s32 func_02058108_inline(Unk02058450E *probe, u32 terrain) {
+    if (probe->mUnk_44 != NULL) {
+        return func_0205017c(probe->mUnk_44, terrain);
     }
-    if (data_020f44bc->mUnk_6f2c == 0) {
+    if (data_020f44bc->mUnk_6f2c == NULL) {
         return 0;
     }
-    return func_0205017c(data_020f44bc->mUnk_6f2c, b);
+    return func_0205017c(data_020f44bc->mUnk_6f2c, terrain);
 }
 
 s32 func_020583fc(void *p, Vec3 *b) {
     Unk02058450E *a = (Unk02058450E *) p;
-    if (a->mUnk_44 != 0) {
+    if (a->mUnk_44 != NULL) {
         Unk02058450D d;
         Unk02058450D v;
         func_02057ffc(&v, a->mUnk_44, b);
         d = v;
-        return func_02058450(a, &d);
+        return GetCellTerrain(a, &d);
     }
     return func_02057c68(b);
 }
@@ -35,30 +35,30 @@ s32 func_020583e8(void *a, Vec3 *b, s32 c) {
     return c & func_020583fc(a, b);
 }
 
-static inline Unk02058450D func_02058360_inline(Unk02003260C *p, Vec3 *b) {
-    Unk02058450D v;
-    func_02057ffc(&v, p, b);
-    return v;
+static inline Unk02058450D func_02058360_inline(Unk02003260C *map, Vec3 *pos) {
+    Unk02058450D cell;
+    func_02057ffc(&cell, map, pos);
+    return cell;
 }
 
 s32 func_02058360(void *p, Vec3 *b) {
     Unk02058450E *a = (Unk02058450E *) p;
-    if (a->mUnk_44 != 0) {
+    if (a->mUnk_44 != NULL) {
         Unk02058450D d = func_02058360_inline(a->mUnk_44, b);
         Unk02058450M *m;
         m = a->mUnk_44->mUnk_354;
-        if (m != 0) {
+        if (m != NULL) {
             u16 *w = m->mUnk_00 + m->mUnk_04 * d.mUnk_04;
             return (w[d.mUnk_00] & 0x8000) > 0;
         }
-        return 0;
+        return FALSE;
     }
-    return func_02057b8c(b);
+    return IsMapCellOverridden(b);
 }
 
 s32 func_02058338(Vec3 *a) {
-    u16 *r = func_02057f00(a);
-    if (r != 0) {
+    u16 *r = FindBaseMapCell(a);
+    if (r != NULL) {
         return (*r & 0x7f00) >> 8;
     }
     return 0;
@@ -66,102 +66,102 @@ s32 func_02058338(Vec3 *a) {
 
 enum Unk02058298A { Unk02058298A_0 };
 
-void func_02058298(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
-    Unk02058450M *m = b->mUnk_354;
-    u16 *p;
-    u16 *q;
-    Unk02058298A k;
-    if (m == 0) {
+void func_02058298(void *probe, Unk02003260C *map, Unk02058450D *cell, Unk0204fc00B *override) {
+    Unk02058450M *header = map->mUnk_354;
+    u16 *cellPtr;
+    u16 *savedPtr;
+    Unk02058298A row;
+    if (header == NULL) {
         return;
     }
-    k = (Unk02058298A) c->mUnk_04;
+    row = (Unk02058298A) cell->mUnk_04;
     {
-        Unk02058298A z = (Unk02058298A) c->mUnk_00;
-        p = m->mUnk_00 + m->mUnk_04 * (s32) k + (s32) z;
+        Unk02058298A column = (Unk02058298A) cell->mUnk_00;
+        cellPtr = header->mUnk_00 + header->mUnk_04 * (s32) row + (s32) column;
     }
-    if (m != 0) {
-        u16 e = *p;
-        q = p;
-        if ((e & 0x8000) > 0) {
-            q = &b->mUnk_1ae8[e & 0x7fff].mUnk_10;
+    if (header != NULL) {
+        u16 value = *cellPtr;
+        savedPtr = cellPtr;
+        if ((value & 0x8000) > 0) {
+            savedPtr = &map->mUnk_1ae8[value & 0x7fff].mUnk_10;
         }
     } else {
-        q = 0;
+        savedPtr = NULL;
     }
-    d->mUnk_10 = *q;
-    *p = (u16) (d - b->mUnk_1ae8) | 0x8000;
+    override->mUnk_10 = *savedPtr;
+    *cellPtr = (u16) (override - map->mUnk_1ae8) | 0x8000;
 }
 
-s32 func_02058244(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
-    Unk02058450M *m = b->mUnk_354;
-    if (m != 0) {
-        if ((((const Unk0204fc00B *) d)->mUnk_10 & 0x8000) <= 0) {
-            Unk02058298A k = (Unk02058298A) (m->mUnk_04 * c->mUnk_04);
-            Unk02058298A w = (Unk02058298A) (u32) m->mUnk_00;
-            u32 p = c->mUnk_00 * 2;
-            p += (u32) ((u16 *) (u32) w + (s32) k);
-            *(u16 *) p = d->mUnk_10;
-            return 1;
+s32 func_02058244(void *probe, Unk02003260C *map, Unk02058450D *cell, Unk0204fc00B *override) {
+    Unk02058450M *header = map->mUnk_354;
+    if (header != NULL) {
+        if ((((const Unk0204fc00B *) override)->mUnk_10 & 0x8000) <= 0) {
+            Unk02058298A rowStart = (Unk02058298A) (header->mUnk_04 * cell->mUnk_04);
+            Unk02058298A cells = (Unk02058298A) (u32) header->mUnk_00;
+            u32 address = cell->mUnk_00 * 2;
+            address += (u32) ((u16 *) (u32) cells + (s32) rowStart);
+            *(u16 *) address = override->mUnk_10;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02058154(void *p, Vec3 *b) {
-    Unk02058450E *a = (Unk02058450E *) p;
-    s32 e;
-    s32 c = 0;
-    u32 r = func_020583fc(a, b);
+s32 func_02058154(void *probeArg, Vec3 *pos) {
+    Unk02058450E *probe = (Unk02058450E *) probeArg;
+    s32 maxHeight;
+    s32 height = 0;
+    u32 terrain = func_020583fc(probe, pos);
     s32 i;
-    s32 d;
-    if (a->mUnk_44 != 0) {
-        e = func_0205017c(a->mUnk_44, r);
-    } else if (data_020f44bc->mUnk_6f2c == 0) {
-        e = 0;
+    s32 steps;
+    if (probe->mUnk_44 != NULL) {
+        maxHeight = func_0205017c(probe->mUnk_44, terrain);
+    } else if (data_020f44bc->mUnk_6f2c == NULL) {
+        maxHeight = 0;
     } else {
-        e = func_0205017c(data_020f44bc->mUnk_6f2c, r);
+        maxHeight = func_0205017c(data_020f44bc->mUnk_6f2c, terrain);
     }
-    Vec3 v = *b;
+    Vec3 point = *pos;
     i = 0;
-    d = e / 8 + 1;
-    while (i < d) {
-        if ((r & func_020583fc(a, &v)) == 0) {
+    steps = maxHeight / 8 + 1;
+    while (i < steps) {
+        if ((terrain & func_020583fc(probe, &point)) == 0) {
             break;
         }
-        c += 8;
-        v.z -= 0x1000;
+        height += 8;
+        point.z -= 0x1000;
         i++;
     }
 
-    c -= 7 - (b->z >> 9 & 7);
-    if (c > e) {
-        c = e;
-    } else if (c < 0) {
-        c = 0;
+    height -= 7 - (pos->z >> 9 & 7);
+    if (height > maxHeight) {
+        height = maxHeight;
+    } else if (height < 0) {
+        height = 0;
     }
-    return c;
+    return height;
 }
 
-s32 func_02058108(Unk02058450E *a, Vec3 *b) {
-    u32 r = func_020583fc(a, b);
-    return func_02058108_inline(a, r);
+s32 GetProbeTerrainHeight(Unk02058450E *probe, Vec3 *pos) {
+    u32 terrain = func_020583fc(probe, pos);
+    return func_02058108_inline(probe, terrain);
 }
 
-s32 func_020580d0(Unk02058450E *a, Vec3 *b) {
-    s32 c = func_02058108(a, b);
-    if (c == 0) {
+s32 func_020580d0(Unk02058450E *probe, Vec3 *pos) {
+    s32 height = GetProbeTerrainHeight(probe, pos);
+    if (height == 0) {
+        return FALSE;
+    }
+    return height == func_02058154(probe, pos);
+}
+
+s32 func_02058084(Unk02058450E *probe, Vec3 *pos) {
+    u32 terrain = func_020583fc(probe, pos);
+    if (probe->mUnk_44 != NULL) {
+        return func_02050110(probe->mUnk_44, terrain);
+    }
+    if (data_020f44bc->mUnk_6f2c == NULL) {
         return 0;
     }
-    return c == func_02058154(a, b);
-}
-
-s32 func_02058084(Unk02058450E *a, Vec3 *b) {
-    u32 r = func_020583fc(a, b);
-    if (a->mUnk_44 != 0) {
-        return func_02050110(a->mUnk_44, r);
-    }
-    if (data_020f44bc->mUnk_6f2c == 0) {
-        return 0;
-    }
-    return func_02050110(data_020f44bc->mUnk_6f2c, r);
+    return func_02050110(data_020f44bc->mUnk_6f2c, terrain);
 }

@@ -8,4 +8,4 @@ struct Unk02064694 {
     /* 0x08 */ Unk020b4f84 mUnk_08;
 };
 
-u8 *func_02064694(Unk02064694 *a, const char *b);
+u8 *FindDataEntryByName(Unk02064694 *file, const char *name);

@@ -4,6 +4,8 @@
 #include "main/code_020646a0.h"
 #include "main/code_020b4f84.h"
 #include "main/code_020b20b0.h"
+#define DATA_FILE_KEEP_BITS 3
+#define DATA_FILE_DELETE_ON_RELEASE 4
 #include "main/code_02064648.h"
 
 struct Unk0206450c {
@@ -19,9 +21,9 @@ struct Unk0206450c {
 
 struct Unk0206450cB {
     Unk0206450cB() {
-        mUnk_00 = 0;
+        mUnk_00 = NULL;
     }
     /* 0x00 */ Unk0206450c *mUnk_00;
 };
 
-void func_0206450c(UnkStruct_02064648 *a, Unk0206450c *b);
+void ReleaseCachedDataFile(UnkStruct_02064648 *cache, Unk0206450c *node);

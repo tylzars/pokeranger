@@ -272,7 +272,7 @@ extern "C" s32 func_01ffc51c(void *param_0, Vec3 *b, Vec3 *c) {
             z0 = j << 18;
             z1 = (j + 1) << 18;
             for (; i <= h[2]; i++) {
-                Unk02058450D e = func_020586a8(a, i, j);
+                Unk02058450D e = GetMaskedCellAttr(a, i, j);
                 s32 t;
                 if (e.mUnk_00 == 0 && e.mUnk_04 == 0) {
                     continue;

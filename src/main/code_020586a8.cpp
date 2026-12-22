@@ -6,9 +6,9 @@
 
 #pragma thumb off
 
-s32 func_0205880c(Unk02058450E *a, Unk02003260C *b) {
-    a->mUnk_44 = b;
-    return a->mUnk_44->mUnk_354 != 0;
+s32 func_0205880c(Unk02058450E *probe, Unk02003260C *map) {
+    probe->mUnk_44 = map;
+    return probe->mUnk_44->mUnk_354 != NULL;
 }
 
 s32 func_020587ec(void *p) {
@@ -18,9 +18,9 @@ s32 func_020587ec(void *p) {
 
 void func_020587e8(void *a) {}
 
-s32 func_020587d8(void *p, Vec3 *b) {
-    Unk02058450E *a = (Unk02058450E *) p;
-    return func_01ffc280(a, b, 0);
+s32 func_020587d8(void *probeArg, Vec3 *pos) {
+    Unk02058450E *probe = (Unk02058450E *) probeArg;
+    return func_01ffc280(probe, pos, 0);
 }
 
 s32 func_020587c8(void *p, Vec3 *b) {
@@ -28,42 +28,43 @@ s32 func_020587c8(void *p, Vec3 *b) {
     return func_01ffc280(a, b, a->mUnk_08);
 }
 
-Unk02058450D func_02058774(Unk02058450E *a, Unk02058450D b) {
-    Unk02058450D r;
-    s32 c = b.mUnk_00;
-    if ((c & 0x80000000) != 0) {
-        c = 0;
+Unk02058450D MaskCellAttr(Unk02058450E *probe, Unk02058450D attr) {
+    Unk02058450D masked;
+    s32 collision = attr.mUnk_00;
+    if ((collision & 0x80000000) != 0) {
+        collision = 0;
     }
-    r.mUnk_00 = c & a->mUnk_0c;
-    r.mUnk_04 = b.mUnk_04 & a->mUnk_10;
-    if (r.mUnk_04 != 0) {
-        r.mUnk_00 = r.mUnk_00 | 0x94;
+    masked.mUnk_00 = collision & probe->mUnk_0c;
+    masked.mUnk_04 = attr.mUnk_04 & probe->mUnk_10;
+    if (masked.mUnk_04 != 0) {
+        masked.mUnk_00 = masked.mUnk_00 | 0x94;
     }
-    return r;
+    return masked;
 }
 
-Unk02058450D func_020586a8(Unk02058450E *a, s32 b, s32 c) {
-    Unk02058450D r;
-    Unk02003260C *p = a->mUnk_44;
-    if (p != 0) {
-        Unk02058450M *m = p->mUnk_354;
-        Unk02058450D *d;
-        if (m != 0 && b >= 0 && (u32) b < m->mUnk_04 && c >= 0 && (u32) c < m->mUnk_08) {
-            u16 *w = m->mUnk_00 + m->mUnk_04 * c;
-            u16 e = w[b];
-            if ((e & 0x8000) > 0) {
-                d = p->mUnk_1ae8[e & 0x7fff].mUnk_0c;
+Unk02058450D GetMaskedCellAttr(Unk02058450E *probe, s32 column, s32 row) {
+    Unk02058450D none;
+    Unk02003260C *map = probe->mUnk_44;
+    if (map != NULL) {
+        Unk02058450M *header = map->mUnk_354;
+        Unk02058450D *attr;
+        if (header != NULL && column >= 0 && (u32) column < header->mUnk_04 && row >= 0 &&
+            (u32) row < header->mUnk_08) {
+            u16 *cellRow = header->mUnk_00 + header->mUnk_04 * row;
+            u16 value = cellRow[column];
+            if ((value & 0x8000) > 0) {
+                attr = map->mUnk_1ae8[value & 0x7fff].mUnk_0c;
             } else {
-                d = &m->mUnk_0c[e & 0xff];
+                attr = &header->mUnk_0c[value & 0xff];
             }
         } else {
-            d = &p->mUnk_0c;
+            attr = &map->mUnk_0c;
         }
-        if (d != 0) {
-            return func_02058774(a, *d);
+        if (attr != NULL) {
+            return MaskCellAttr(probe, *attr);
         }
     }
-    r.mUnk_00 = 0;
-    r.mUnk_04 = 0;
-    return r;
+    none.mUnk_00 = 0;
+    none.mUnk_04 = 0;
+    return none;
 }

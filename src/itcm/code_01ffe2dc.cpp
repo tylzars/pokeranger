@@ -26,7 +26,7 @@ extern "C" s32 func_01ffe2dc(Unk02058450E *a, s32 *b, s32 *c, s32 *d, s32 e) {
         for (m = c[0]; m <= c[2]; m++) {
             s32 p = n << 18;
             s32 o = (n + 1) << 18;
-            Unk02058450D u = func_020586a8(a, m, n);
+            Unk02058450D u = GetMaskedCellAttr(a, m, n);
             s32 s = u.mUnk_00;
             s32 t = u.mUnk_04;
             if (s == 0 && t == 0) {

@@ -3,9 +3,9 @@
 
 #pragma thumb on
 
-Unk020646a0 *func_020646a0(Unk020646a0 *a) {
-    if (a->mUnk_44 != 0) {
-        func_020b20b0(a->mUnk_44);
+Unk020646a0 *DestroyDataFile(Unk020646a0 *node) {
+    if (node->mData != NULL) {
+        func_020b20b0(node->mData);
     }
-    return a;
+    return node;
 }

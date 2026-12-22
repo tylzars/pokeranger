@@ -7,8 +7,8 @@
 u8 *func_02064420(Unk02064420 *a, const char *b) {
     Unk02064694 *p = a->mUnk_00;
     func_02064494();
-    if (p != 0) {
-        return func_02064694(p, b);
+    if (p != NULL) {
+        return FindDataEntryByName(p, b);
     }
-    return 0;
+    return NULL;
 }

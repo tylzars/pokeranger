@@ -8,6 +8,7 @@
 #include "main/code_0205a898.h"
 #include "main/code_020147d4.h"
 #include "main/code_02001afc.h"
+#define SPAWN_RESPAWN_FRAMES 0x708
 
 struct Unk02059db8H {
     /* 00 */ s32 mUnk_00;
@@ -109,9 +110,9 @@ struct Unk02059db8D {
     /* 10 */ Unk02059db8F *mUnk_10;
 };
 
-struct Unk02059db8G {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct MapScreenPoint {
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
 };
 
 struct Unk02059db8J {
@@ -138,74 +139,74 @@ struct Unk02059db8E {
     /* 278 */ s32 mUnk_278;
 };
 
-void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e);
+void func_02059db8(Unk02059db8 *slot, Unk02059db8E *manager, Unk02040018E *map, s32 ignoreScreen, u8 force);
 
-static inline void func_02059db8_inline4(Vec3 *w, const Vec3 *u) {
-    Vec3 t;
-    t.x = u->x;
-    t.y = u->y;
-    t.z = u->z;
-    func_020b141c(w, &t);
+static inline void func_02059db8_inline4(Vec3 *vec, const Vec3 *subtracted) {
+    Vec3 copy;
+    copy.x = subtracted->x;
+    copy.y = subtracted->y;
+    copy.z = subtracted->z;
+    func_020b141c(vec, &copy);
 }
 
-static inline s32 func_02059db8_inline(const Vec3 *u) {
+static inline s32 IsNearAnyPlayer(const Vec3 *pos) {
     s32 i;
-    s32 n = data_020f18ac->mUnk_56e2;
-    for (i = 0; i < n; i++) {
-        Vec3 w;
-        w = func_0205b12c(i);
-        func_02059db8_inline4(&w, u);
-        s32 q = w.x;
-        if (q < 0) {
-            q = -q;
+    s32 playerCount = data_020f18ac->mUnk_56e2;
+    for (i = 0; i < playerCount; i++) {
+        Vec3 offset;
+        offset = func_0205b12c(i);
+        func_02059db8_inline4(&offset, pos);
+        s32 distance = offset.x;
+        if (distance < 0) {
+            distance = -distance;
         }
-        if (q < 0x40000) {
-            q = w.z;
-            if (q < 0) {
-                q = -q;
+        if (distance < 0x40000) {
+            distance = offset.z;
+            if (distance < 0) {
+                distance = -distance;
             }
-            if (q < 0x40000) {
-                return 1;
+            if (distance < 0x40000) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_02059db8_inline5(const Vec3 *u) {
-    return func_02059db8_inline(u);
+static inline s32 IsNearAnyPlayerWrapper(const Vec3 *pos) {
+    return IsNearAnyPlayer(pos);
 }
 
-static inline s32 func_02059db8_inline7(const Vec3 *u) {
-    return func_02059db8_inline5(u);
+static inline s32 IsNearAnyPlayerOuterWrapper(const Vec3 *pos) {
+    return IsNearAnyPlayerWrapper(pos);
 }
 
-static inline Unk02059db8G func_02059db8_inline_c(Unk02040018E *c, s32 x, s32 y, s32 z) {
-    Unk02059db8G t;
-    s32 b = (z - c->mUnk_1a10.z - c->mUnk_19ec.z) >> 9;
-    b -= (y - c->mUnk_1a10.y - c->mUnk_19ec.y) >> 9;
-    t.mUnk_00 = ((x - c->mUnk_1a10.x - c->mUnk_19ec.x) >> 9) + 128;
-    t.mUnk_04 = b + 96;
-    return t;
+static inline MapScreenPoint MapToScreenPoint(Unk02040018E *map, s32 x, s32 y, s32 z) {
+    MapScreenPoint point;
+    s32 screenY = (z - map->mUnk_1a10.z - map->mUnk_19ec.z) >> 9;
+    screenY -= (y - map->mUnk_1a10.y - map->mUnk_19ec.y) >> 9;
+    point.mX = ((x - map->mUnk_1a10.x - map->mUnk_19ec.x) >> 9) + 128;
+    point.mY = screenY + 96;
+    return point;
 }
 
-static inline s32 func_02059db8_inline_d(const Unk02059db8G &u) {
-    if (u.mUnk_00 < -64 || u.mUnk_00 > 320 || u.mUnk_04 < -64 || u.mUnk_04 > 256) {
-        return 0;
+static inline BOOL IsPointNearScreen(const MapScreenPoint &point) {
+    if (point.mX < -64 || point.mX > 320 || point.mY < -64 || point.mY > 256) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-static inline s32 func_02059db8_inline_b(Unk02040018E *c, s32 x, s32 y, s32 z) {
-    if (c != 0) {
-        return func_02059db8_inline_d(func_02059db8_inline_c(c, x, y, z));
+static inline s32 IsXyzNearScreen(Unk02040018E *map, s32 x, s32 y, s32 z) {
+    if (map != NULL) {
+        return IsPointNearScreen(MapToScreenPoint(map, x, y, z));
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_02059db8_inline6(Unk02040018E *c, const Vec3 *u) {
-    if (c != 0) {
-        return func_02059db8_inline_d(func_02059db8_inline_c(c, u->x, u->y, u->z));
+static inline s32 IsVecNearScreen(Unk02040018E *map, const Vec3 *pos) {
+    if (map != NULL) {
+        return IsPointNearScreen(MapToScreenPoint(map, pos->x, pos->y, pos->z));
     }
-    return 0;
+    return FALSE;
 }

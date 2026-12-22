@@ -5,24 +5,24 @@
 
 #pragma thumb off
 
-s32 func_02058554(void *p, Vec3 *b) {
-    Unk02058450E *a = (Unk02058450E *) p;
-    if (a->mUnk_44 != 0) {
-        Unk02058450D d;
-        Unk02058450D v;
-        func_02057ffc(&v, a->mUnk_44, b);
-        d = v;
-        return func_020585a8(a, &d);
+s32 GetProbeCollisionAt(void *probeArg, Vec3 *pos) {
+    Unk02058450E *probe = (Unk02058450E *) probeArg;
+    if (probe->mUnk_44 != NULL) {
+        Unk02058450D cell;
+        Unk02058450D result;
+        func_02057ffc(&result, probe->mUnk_44, pos);
+        cell = result;
+        return GetCellCollision(probe, &cell);
     }
-    return func_02057dcc(b);
+    return GetMapCollisionAt(pos);
 }
 
 s32 func_02058540(void *a, Vec3 *b, u32 c) {
-    return c & func_02058554(a, b);
+    return c & GetProbeCollisionAt(a, b);
 }
 
 s32 func_02058524(void *a, Vec3 *b) {
-    s32 r = func_02058554(a, b);
+    s32 r = GetProbeCollisionAt(a, b);
     if ((r & 0x80000000) != 0) {
         r = 0;
     }

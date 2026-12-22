@@ -8,183 +8,185 @@
 
 #pragma thumb on
 
-static inline s32 func_02059db8_inline2(Unk02040018E *c, s32 n, s32 m) {
-    if (c != 0) {
-        Vec3 v = c->mUnk_19ec;
-        v.x += n << 9;
-        v.y = 0;
-        v.z += m << 9;
-        return func_02059db8_inline_b(c, v.x, v.y, v.z);
+static inline s32 IsCharacterPointNearScreen(Unk02040018E *map, s32 offsetX, s32 offsetZ) {
+    if (map != NULL) {
+        Vec3 point = map->mUnk_19ec;
+        point.x += offsetX << 9;
+        point.y = 0;
+        point.z += offsetZ << 9;
+        return IsXyzNearScreen(map, point.x, point.y, point.z);
     }
-    return 0;
+    return FALSE;
 }
-static inline s32 func_02059db8_inline3(Unk02040018E *c, s32 n, s32 m) {
-    if (c != 0) {
-        Vec3 v = c->mUnk_19ec;
-        v.x += n << 9;
-        v.y = 0;
-        v.z += m << 9;
-        return func_02059db8_inline5(&v);
+static inline s32 IsCharacterPointNearPlayer(Unk02040018E *map, s32 offsetX, s32 offsetZ) {
+    if (map != NULL) {
+        Vec3 point = map->mUnk_19ec;
+        point.x += offsetX << 9;
+        point.y = 0;
+        point.z += offsetZ << 9;
+        return IsNearAnyPlayerWrapper(&point);
     }
-    return 0;
+    return FALSE;
 }
-void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e) {
-    Unk02059db8B *p;
-    Unk02003260A *r;
-    Unk02003260A *o;
-    s32 k;
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 w;
-    s32 s;
-    if (a->mUnk_00 != 0 || (a->mUnk_04 != 0 && a->mUnk_04->mUnk_00 != 0)) {
-        func_0205a898(a, c, a->mUnk_10);
+void func_02059db8(Unk02059db8 *slot, Unk02059db8E *manager, Unk02040018E *map, s32 ignoreScreen, u8 force) {
+    Unk02059db8B *spawn;
+    Unk02003260A *character;
+    Unk02003260A *object;
+    s32 kind;
+    BOOL fourthMet;
+    BOOL thirdMet;
+    BOOL secondMet;
+    BOOL firstMet;
+    s32 scriptId;
+    if (slot->mUnk_00 != NULL || (slot->mUnk_04 != NULL && slot->mUnk_04->mUnk_00 != 0)) {
+        func_0205a898(slot, map, slot->mUnk_10);
         return;
     }
-    p = a->mUnk_04;
-    if (p == 0) {
+    spawn = slot->mUnk_04;
+    if (spawn == NULL) {
         return;
     }
-    if (p->mUnk_02 != 0) {
-        k = 1;
-    } else if (p->mUnk_04 != 0) {
-        k = 0;
-    } else if (p->mUnk_06 != 0) {
-        k = 5;
+    if (spawn->mUnk_02 != 0) {
+        kind = 1;
+    } else if (spawn->mUnk_04 != 0) {
+        kind = 0;
+    } else if (spawn->mUnk_06 != 0) {
+        kind = 5;
     } else {
         return;
     }
-    x = 0;
-    y = 0;
-    z = 0;
-    w = 0;
-    if (data_020f18b8 != 0) {
-        if (func_0201c184(data_020f18b8, &p->mUnk_2c) != 0) {
-            w = 1;
+    fourthMet = FALSE;
+    thirdMet = FALSE;
+    secondMet = FALSE;
+    firstMet = FALSE;
+    if (data_020f18b8 != NULL) {
+        if (func_0201c184(data_020f18b8, &spawn->mUnk_2c) != 0) {
+            firstMet = TRUE;
         }
     }
-    if (w != 0) {
-        if (func_0201c184(data_020f18b8, &a->mUnk_04->mUnk_38) != 0) {
-            z = 1;
+    if (firstMet != 0) {
+        if (func_0201c184(data_020f18b8, &slot->mUnk_04->mUnk_38) != 0) {
+            secondMet = TRUE;
         }
     }
-    if (z != 0) {
-        if (func_0201c184(data_020f18b8, &a->mUnk_04->mUnk_44) != 0) {
-            y = 1;
+    if (secondMet != 0) {
+        if (func_0201c184(data_020f18b8, &slot->mUnk_04->mUnk_44) != 0) {
+            thirdMet = TRUE;
         }
     }
-    if (y != 0) {
-        if (func_0201c184(data_020f18b8, &a->mUnk_04->mUnk_50) != 0) {
-            x = 1;
+    if (thirdMet != 0) {
+        if (func_0201c184(data_020f18b8, &slot->mUnk_04->mUnk_50) != 0) {
+            fourthMet = TRUE;
         }
     }
-    if (func_02007818(&a->mUnk_1c) == 0) {
-        if (x == 0) {
+    if (func_02007818(&slot->mUnk_1c) == 0) {
+        if (fourthMet == 0) {
             return;
         }
-        if (a->mUnk_0e != 0) {
-            a->mUnk_0e--;
+        if (slot->mUnk_0e != 0) {
+            slot->mUnk_0e--;
             return;
         }
-        if (d == 0 && e == 0) {
-            if (func_02059db8_inline2(c, a->mUnk_04->mUnk_0c, a->mUnk_04->mUnk_0e) != 0) {
+        if (ignoreScreen == 0 && force == 0) {
+            if (IsCharacterPointNearScreen(map, slot->mUnk_04->mUnk_0c, slot->mUnk_04->mUnk_0e) != 0) {
                 return;
             }
         }
-        if (k == 0) {
-            p = a->mUnk_04;
-            func_0205af0c(a, p->mUnk_04, p->mUnk_0c, p->mUnk_0e, c, a->mUnk_10, b);
-            a->mUnk_0e = 0x708;
-        } else if (k == 1) {
-            u16 m = a->mUnk_04->mUnk_0e;
-            u16 n = a->mUnk_04->mUnk_0c;
-            if (func_02059db8_inline3(c, n, m) != 0 || e != 0) {
-                p = a->mUnk_04;
-                s32 q = p->mUnk_02;
-                s32 f = (p->mUnk_12 & 1) != 0 ? 1 : 0;
-                if (e != 0) {
-                    r = func_0205ae30(a, q, p->mUnk_0c, p->mUnk_0e, p->mUnk_10, c, a->mUnk_10, 0, 0);
+        if (kind == 0) {
+            spawn = slot->mUnk_04;
+            func_0205af0c(slot, spawn->mUnk_04, spawn->mUnk_0c, spawn->mUnk_0e, map, slot->mUnk_10, manager);
+            slot->mUnk_0e = SPAWN_RESPAWN_FRAMES;
+        } else if (kind == 1) {
+            u16 offsetZ = slot->mUnk_04->mUnk_0e;
+            u16 offsetX = slot->mUnk_04->mUnk_0c;
+            if (IsCharacterPointNearPlayer(map, offsetX, offsetZ) != 0 || force != 0) {
+                spawn = slot->mUnk_04;
+                s32 pokemonId = spawn->mUnk_02;
+                s32 startMode = (spawn->mUnk_12 & 1) != 0 ? 1 : 0;
+                if (force != 0) {
+                    character = func_0205ae30(slot, pokemonId, spawn->mUnk_0c, spawn->mUnk_0e, spawn->mUnk_10, map,
+                                              slot->mUnk_10, 0, 0);
                 } else {
-                    r = func_0205ae30(a, q, p->mUnk_0c, p->mUnk_0e, p->mUnk_10, c, a->mUnk_10, f, 0);
+                    character = func_0205ae30(slot, pokemonId, spawn->mUnk_0c, spawn->mUnk_0e, spawn->mUnk_10, map,
+                                              slot->mUnk_10, startMode, 0);
                 }
-                if (r != 0) {
-                    if ((a->mUnk_04->mUnk_12 & 2) != 0) {
-                        r->mUnk_418 |= 0x80000;
+                if (character != NULL) {
+                    if ((slot->mUnk_04->mUnk_12 & 2) != 0) {
+                        character->mUnk_418 |= 0x80000;
                     }
-                    if ((a->mUnk_04->mUnk_12 & 8) != 0) {
-                        r->mUnk_418 |= 0x1000000;
+                    if ((slot->mUnk_04->mUnk_12 & 8) != 0) {
+                        character->mUnk_418 |= 0x1000000;
                     }
-                    if ((a->mUnk_04->mUnk_12 & 4) != 0) {
-                        r->mUnk_2fc = 1;
+                    if ((slot->mUnk_04->mUnk_12 & 4) != 0) {
+                        character->mUnk_2fc = 1;
                     }
-                    if ((a->mUnk_04->mUnk_12 & 0x100) != 0) {
-                        r->mUnk_418 |= 0x200000;
+                    if ((slot->mUnk_04->mUnk_12 & 0x100) != 0) {
+                        character->mUnk_418 |= 0x200000;
                     }
-                    u16 g = a->mUnk_04->mUnk_12;
-                    if ((g & 0x10) != 0) {
-                        ((UnkStruct_020346f0 *) r)->func_02043198(0);
-                    } else if ((g & 0x20) != 0) {
-                        ((UnkStruct_020346f0 *) r)->func_02043198(1);
+                    u16 spawnFlags = slot->mUnk_04->mUnk_12;
+                    if ((spawnFlags & 0x10) != 0) {
+                        ((UnkStruct_020346f0 *) character)->func_02043198(0);
+                    } else if ((spawnFlags & 0x20) != 0) {
+                        ((UnkStruct_020346f0 *) character)->func_02043198(1);
                     }
                 }
-                a->mUnk_0e = 0x708;
+                slot->mUnk_0e = SPAWN_RESPAWN_FRAMES;
             }
-        } else if (k == 5) {
-            p = a->mUnk_04;
-            func_0205abc8(a, p->mUnk_06, p->mUnk_0c, p->mUnk_0e, c, a->mUnk_10);
-            a->mUnk_0e = 0x708;
+        } else if (kind == 5) {
+            spawn = slot->mUnk_04;
+            func_0205abc8(slot, spawn->mUnk_06, spawn->mUnk_0c, spawn->mUnk_0e, map, slot->mUnk_10);
+            slot->mUnk_0e = SPAWN_RESPAWN_FRAMES;
         }
-        o = func_02007818(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
-        if (o == 0) {
+        object = func_02007818(&slot->mUnk_1c) != 0 ? slot->mUnk_1c.mUnk_00 : NULL;
+        if (object == NULL) {
             return;
         }
-        if (a->mUnk_04->mUnk_08 != 0) {
-            o->mUnk_478 = a->mUnk_04->mUnk_08;
+        if (slot->mUnk_04->mUnk_08 != 0) {
+            object->mUnk_478 = slot->mUnk_04->mUnk_08;
         }
-        s = func_0201ad40(data_020f18b4, o);
-        if (s == 0) {
-            s = a->mUnk_04->mUnk_28;
+        scriptId = func_0201ad40(data_020f18b4, object);
+        if (scriptId == 0) {
+            scriptId = slot->mUnk_04->mUnk_28;
         }
-        if (s > 0) {
-            func_02002770(data_020f1884, (Unk02002708 *) o, s);
+        if (scriptId > 0) {
+            func_02002770(data_020f1884, (Unk02002708 *) object, scriptId);
         }
-        a->mUnk_16 = o->mUnk_478;
-        a->mUnk_18 = s;
-        func_02003810(data_020f1884, (s32) o);
-    } else if (x == 0) {
-        if (func_020077fc(&a->mUnk_1c) == 4) {
+        slot->mUnk_16 = object->mUnk_478;
+        slot->mUnk_18 = scriptId;
+        func_02003810(data_020f1884, (s32) object);
+    } else if (fourthMet == 0) {
+        if (func_020077fc(&slot->mUnk_1c) == 4) {
             return;
         }
-        o = func_02007818(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
-        if (o != 0) {
-            o->vfunc_04();
+        object = func_02007818(&slot->mUnk_1c) != 0 ? slot->mUnk_1c.mUnk_00 : NULL;
+        if (object != NULL) {
+            object->vfunc_04();
         }
-        func_02007830(&a->mUnk_1c, 0);
-        a->mUnk_0e = 0;
+        func_02007830(&slot->mUnk_1c, NULL);
+        slot->mUnk_0e = 0;
     } else {
-        Vec3 *q = func_020077c8(&a->mUnk_1c);
-        if (func_02059db8_inline6(c, q) != 0) {
+        Vec3 *position = func_020077c8(&slot->mUnk_1c);
+        if (IsVecNearScreen(map, position) != 0) {
             return;
         }
-        q = func_020077c8(&a->mUnk_1c);
-        if (func_02059db8_inline(q) != 0) {
+        position = func_020077c8(&slot->mUnk_1c);
+        if (IsNearAnyPlayer(position) != 0) {
             return;
         }
-        if (func_020077fc(&a->mUnk_1c) == 5) {
+        if (func_020077fc(&slot->mUnk_1c) == 5) {
             return;
         }
-        if (func_020077fc(&a->mUnk_1c) == 6) {
+        if (func_020077fc(&slot->mUnk_1c) == 6) {
             return;
         }
-        if (func_020077fc(&a->mUnk_1c) == 4) {
+        if (func_020077fc(&slot->mUnk_1c) == 4) {
             return;
         }
-        o = func_02007818(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
-        if (o != 0) {
-            o->vfunc_04();
+        object = func_02007818(&slot->mUnk_1c) != 0 ? slot->mUnk_1c.mUnk_00 : NULL;
+        if (object != NULL) {
+            object->vfunc_04();
         }
-        func_02007830(&a->mUnk_1c, 0);
-        a->mUnk_0e = 0;
+        func_02007830(&slot->mUnk_1c, NULL);
+        slot->mUnk_0e = 0;
     }
 }

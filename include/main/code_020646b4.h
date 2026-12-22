@@ -3,6 +3,6 @@
 #include "types.h"
 #include "main/code_0206450c.h"
 
-void func_020646b4(Unk0206450c *a, const void *b);
-Unk0206450c *func_0206473c(Unk0206450c *a, u32 b, s32 c);
-Unk0206450c *func_0206477c(Unk0206450c *a, const char *b);
+void func_020646b4(Unk0206450c *node, const void *path);
+Unk0206450c *InitEmptyDataFile(Unk0206450c *node, u32 size, s32 flags);
+Unk0206450c *InitLoadedDataFile(Unk0206450c *node, const char *path);

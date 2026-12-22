@@ -7,149 +7,152 @@
 
 #pragma thumb on
 
-static inline s32 func_0205a33c_inline(Unk02040018E *d, s32 n, s32 m) {
-    if (d != 0) {
-        Vec3 v = d->mUnk_19ec;
-        v.x += n << 9;
-        v.y = 0;
-        v.z += m << 9;
-        return func_02059db8_inline_b(d, v.x, v.y, v.z);
+static inline s32 IsObjectPointNearScreen(Unk02040018E *map, s32 offsetX, s32 offsetZ) {
+    if (map != NULL) {
+        Vec3 point = map->mUnk_19ec;
+        point.x += offsetX << 9;
+        point.y = 0;
+        point.z += offsetZ << 9;
+        return IsXyzNearScreen(map, point.x, point.y, point.z);
     }
-    return 0;
+    return FALSE;
 }
-static inline s32 func_0205a33c_inline2(Unk02040018E *d, Unk02059db8D *c) {
-    if (d != 0) {
-        Vec3 v = d->mUnk_19ec;
-        v.x += c->mUnk_00 << 9;
-        v.y = 0;
-        v.z += c->mUnk_02 << 9;
-        return func_02059db8_inline5(&v);
+static inline s32 IsObjectNearPlayer(Unk02040018E *map, Unk02059db8D *spawn) {
+    if (map != NULL) {
+        Vec3 point = map->mUnk_19ec;
+        point.x += spawn->mUnk_00 << 9;
+        point.y = 0;
+        point.z += spawn->mUnk_02 << 9;
+        return IsNearAnyPlayerWrapper(&point);
     }
-    return 0;
+    return FALSE;
 }
-static inline s32 func_0205a33c_inline3(Unk02040018E *d, Unk02059db8D *c) {
-    if (d != 0) {
-        Vec3 v = d->mUnk_19ec;
-        v.x += c->mUnk_00 << 9;
-        v.y = 0;
-        v.z += c->mUnk_02 << 9;
-        return func_02059db8_inline7(&v);
+static inline s32 IsGeneListSpawnNearPlayer(Unk02040018E *map, Unk02059db8D *spawn) {
+    if (map != NULL) {
+        Vec3 point = map->mUnk_19ec;
+        point.x += spawn->mUnk_00 << 9;
+        point.y = 0;
+        point.z += spawn->mUnk_02 << 9;
+        return IsNearAnyPlayerOuterWrapper(&point);
     }
-    return 0;
+    return FALSE;
 }
-void func_0205a33c(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Unk02040018E *d, s32 e) {
-    Unk02003260A *o;
-    Unk02003260A *r;
-    s32 t;
-    s32 s;
-    Unk02059db8F *p;
-    if (c == 0) {
+void func_0205a33c(Unk02059db8 *slot, Unk02059db8E *manager, Unk02059db8D *spawn, Unk02040018E *map, s32 force) {
+    Unk02003260A *object;
+    Unk02003260A *character;
+    s32 progress;
+    s32 value;
+    Unk02059db8F *option;
+    if (spawn == NULL) {
         return;
     }
-    t = b->mUnk_04;
-    if (c->mUnk_09 == 3 && c->mUnk_0a >= c->mUnk_0b) {
-        if (c->mUnk_0a > t && c->mUnk_0b <= t) {
+    progress = manager->mUnk_04;
+    if (spawn->mUnk_09 == 3 && spawn->mUnk_0a >= spawn->mUnk_0b) {
+        if (spawn->mUnk_0a > progress && spawn->mUnk_0b <= progress) {
             return;
         }
     } else {
-        if ((c->mUnk_09 & 1) != 0 && c->mUnk_0a > t) {
+        if ((spawn->mUnk_09 & 1) != 0 && spawn->mUnk_0a > progress) {
             return;
         }
-        if ((c->mUnk_09 & 2) != 0 && c->mUnk_0b <= t) {
+        if ((spawn->mUnk_09 & 2) != 0 && spawn->mUnk_0b <= progress) {
             return;
         }
     }
-    if (func_02007818(&a->mUnk_1c) == 0) {
-        if (a->mUnk_0e != 0) {
-            a->mUnk_0e--;
+    if (func_02007818(&slot->mUnk_1c) == 0) {
+        if (slot->mUnk_0e != 0) {
+            slot->mUnk_0e--;
             return;
         }
-        s = func_0205a33c_inline(d, c->mUnk_00, c->mUnk_02);
-        if (s != 0 && e == 0) {
+        value = IsObjectPointNearScreen(map, spawn->mUnk_00, spawn->mUnk_02);
+        if (value != 0 && force == 0) {
             return;
         }
-        if (c->mUnk_06 == 0) {
-            func_0205af0c(a, c->mUnk_0c, c->mUnk_00, c->mUnk_02, d, a->mUnk_10, b);
-            a->mUnk_0e = 0x708;
-        } else if (c->mUnk_06 == 1) {
-            s = func_0205a33c_inline2(d, c);
-            if (s != 0 || e != 0) {
-                s32 q = c->mUnk_0c;
-                s32 g = 0;
-                s32 f = 0;
-                s32 h = 0;
-                s32 k = 0;
-                s32 l = 0;
-                p = c->mUnk_10;
-                if (p != 0) {
-                    if (p->mUnk_00 != 0) {
-                        g = p->mUnk_00;
-                        l = p->mUnk_02;
-                    } else if (p->mUnk_05 != 0) {
-                        f = 1;
-                        l = p->mUnk_02;
-                    } else if (p->mUnk_04 != 0) {
-                        h = p->mUnk_04;
-                        k = p->mUnk_06;
+        if (spawn->mUnk_06 == 0) {
+            func_0205af0c(slot, spawn->mUnk_0c, spawn->mUnk_00, spawn->mUnk_02, map, slot->mUnk_10, manager);
+            slot->mUnk_0e = SPAWN_RESPAWN_FRAMES;
+        } else if (spawn->mUnk_06 == 1) {
+            value = IsObjectNearPlayer(map, spawn);
+            if (value != 0 || force != 0) {
+                s32 pokemonId = spawn->mUnk_0c;
+                s32 startMode = 0;
+                BOOL useState18 = FALSE;
+                s32 raisedMode = 0;
+                s32 height = 0;
+                s32 directionIndex = 0;
+                option = spawn->mUnk_10;
+                if (option != NULL) {
+                    if (option->mUnk_00 != 0) {
+                        startMode = option->mUnk_00;
+                        directionIndex = option->mUnk_02;
+                    } else if (option->mUnk_05 != 0) {
+                        useState18 = TRUE;
+                        directionIndex = option->mUnk_02;
+                    } else if (option->mUnk_04 != 0) {
+                        raisedMode = option->mUnk_04;
+                        height = option->mUnk_06;
                     }
                 }
-                if (e != 0 && f == 0) {
-                    func_0205ae30(a, q, c->mUnk_00, c->mUnk_02, 0, d, a->mUnk_10, 0, 0);
-                } else if (h != 0) {
-                    func_0205ad54(a, q, c->mUnk_00, c->mUnk_02, d, a->mUnk_10, h, k);
-                } else if (f != 0) {
-                    r = func_0205ac88(a, q, c->mUnk_00, c->mUnk_02, d, a->mUnk_10, l);
-                    if (e != 0 && r != 0) {
-                        r->vfunc_cc();
-                        r->vfunc_d0();
+                if (force != 0 && useState18 == 0) {
+                    func_0205ae30(slot, pokemonId, spawn->mUnk_00, spawn->mUnk_02, 0, map, slot->mUnk_10, 0, 0);
+                } else if (raisedMode != 0) {
+                    func_0205ad54(slot, pokemonId, spawn->mUnk_00, spawn->mUnk_02, map, slot->mUnk_10, raisedMode,
+                                  height);
+                } else if (useState18 != 0) {
+                    character = func_0205ac88(slot, pokemonId, spawn->mUnk_00, spawn->mUnk_02, map, slot->mUnk_10,
+                                              directionIndex);
+                    if (force != 0 && character != NULL) {
+                        character->vfunc_cc();
+                        character->vfunc_d0();
                     }
                 } else {
-                    func_0205ae30(a, q, c->mUnk_00, c->mUnk_02, 0, d, a->mUnk_10, g, l);
+                    func_0205ae30(slot, pokemonId, spawn->mUnk_00, spawn->mUnk_02, 0, map, slot->mUnk_10, startMode,
+                                  directionIndex);
                 }
-                a->mUnk_0e = 0x708;
+                slot->mUnk_0e = SPAWN_RESPAWN_FRAMES;
             }
-        } else if (c->mUnk_06 == 2) {
-            s = func_0205a33c_inline3(d, c);
-            if (s != 0 || e != 0) {
-                func_0205afc8(a, b, c, d, a->mUnk_10);
-                a->mUnk_0e = 600;
+        } else if (spawn->mUnk_06 == 2) {
+            value = IsGeneListSpawnNearPlayer(map, spawn);
+            if (value != 0 || force != 0) {
+                func_0205afc8(slot, manager, spawn, map, slot->mUnk_10);
+                slot->mUnk_0e = 600;
             }
-        } else if (c->mUnk_06 == 5) {
-            func_0205abc8(a, c->mUnk_0c, c->mUnk_00, c->mUnk_02, d, a->mUnk_10);
+        } else if (spawn->mUnk_06 == 5) {
+            func_0205abc8(slot, spawn->mUnk_0c, spawn->mUnk_00, spawn->mUnk_02, map, slot->mUnk_10);
         }
-        o = func_02007818(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
-        if (o == 0) {
+        object = func_02007818(&slot->mUnk_1c) != 0 ? slot->mUnk_1c.mUnk_00 : NULL;
+        if (object == NULL) {
             return;
         }
-        if (c->mUnk_04 != 0) {
-            o->mUnk_478 = c->mUnk_04;
+        if (spawn->mUnk_04 != 0) {
+            object->mUnk_478 = spawn->mUnk_04;
         }
-        s = func_0201ad40(data_020f18b4, o);
-        if (s > 0) {
-            func_02002770(data_020f1884, (Unk02002708 *) o, s);
+        value = func_0201ad40(data_020f18b4, object);
+        if (value > 0) {
+            func_02002770(data_020f1884, (Unk02002708 *) object, value);
         }
-        a->mUnk_16 = o->mUnk_478;
-        a->mUnk_18 = s;
+        slot->mUnk_16 = object->mUnk_478;
+        slot->mUnk_18 = value;
     } else {
-        if (c->mUnk_06 == 0 || c->mUnk_06 == 5) {
+        if (spawn->mUnk_06 == 0 || spawn->mUnk_06 == 5) {
             return;
         }
-        Vec3 *q = func_020077c8(&a->mUnk_1c);
-        if (func_02059db8_inline6(d, q) != 0) {
+        Vec3 *position = func_020077c8(&slot->mUnk_1c);
+        if (IsVecNearScreen(map, position) != 0) {
             return;
         }
-        q = func_020077c8(&a->mUnk_1c);
-        if (func_02059db8_inline(q) != 0) {
+        position = func_020077c8(&slot->mUnk_1c);
+        if (IsNearAnyPlayer(position) != 0) {
             return;
         }
-        if (func_020077fc(&a->mUnk_1c) == 4) {
+        if (func_020077fc(&slot->mUnk_1c) == 4) {
             return;
         }
-        o = func_02007818(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
-        if (o != 0) {
-            o->vfunc_04();
+        object = func_02007818(&slot->mUnk_1c) != 0 ? slot->mUnk_1c.mUnk_00 : NULL;
+        if (object != NULL) {
+            object->vfunc_04();
         }
-        func_02007830(&a->mUnk_1c, 0);
-        a->mUnk_0e = 0;
+        func_02007830(&slot->mUnk_1c, NULL);
+        slot->mUnk_0e = 0;
     }
 }

@@ -135,7 +135,7 @@ extern "C" s32 func_01ffc280(Unk02058450E *a, Vec3 *b, s32 c) {
     if (t != 0) {
         return 0;
     }
-    Unk02058450D l = func_020586a8(a, k[0], k[1]);
+    Unk02058450D l = GetMaskedCellAttr(a, k[0], k[1]);
     if (l.mUnk_00 != 0 || l.mUnk_04 != 0) {
         return 0;
     }

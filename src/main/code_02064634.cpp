@@ -1,11 +1,11 @@
 #include "main/code_02064634.h"
 
-void func_02064634(UnkStruct_02064648 *a, Unk0206450c *b) {
-    if (b != 0) {
-        b->mUnk_04 = a->mUnk_00;
-        if (a->mUnk_00 != 0) {
-            a->mUnk_00->mUnk_00 = b;
+void AddCachedDataFile(UnkStruct_02064648 *cache, Unk0206450c *node) {
+    if (node != NULL) {
+        node->mUnk_04 = cache->mUnk_00;
+        if (cache->mUnk_00 != NULL) {
+            cache->mUnk_00->mUnk_00 = node;
         }
-        a->mUnk_00 = b;
+        cache->mUnk_00 = node;
     }
 }

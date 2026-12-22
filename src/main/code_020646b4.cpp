@@ -9,64 +9,64 @@
 
 #pragma thumb on
 
-static inline s32 func_020646b4_inline(FSFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 IsCachedFileOpen(FSFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-Unk0206450c *func_0206477c(Unk0206450c *a, const char *b) {
-    FSFile f;
-    a->mUnk_00 = 0;
-    a->mUnk_04 = 0;
-    func_020b5124(&a->mUnk_08);
-    a->mUnk_44 = 0;
-    a->mUnk_48 = b;
-    a->mUnk_4c = 0;
-    a->mUnk_50 = 1;
-    a->mUnk_52 = 0;
-    func_020cbe2c(&f);
-    if (func_020b45b8(&f, b) != 0) {
-        a->mUnk_44 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
-        a->mUnk_4c = ((func_020b4554(&f) >> 2) + 1) << 2;
-        func_020b44a0(&f, a->mUnk_44, 0);
-        DC_FlushRange(a->mUnk_44, func_020b4554(&f));
-        func_020b5148(&a->mUnk_08, a->mUnk_44, func_020b4554(&f));
+Unk0206450c *InitLoadedDataFile(Unk0206450c *node, const char *path) {
+    FSFile file;
+    node->mUnk_00 = NULL;
+    node->mUnk_04 = NULL;
+    func_020b5124(&node->mUnk_08);
+    node->mUnk_44 = NULL;
+    node->mUnk_48 = path;
+    node->mUnk_4c = 0;
+    node->mUnk_50 = 1;
+    node->mUnk_52 = 0;
+    func_020cbe2c(&file);
+    if (func_020b45b8(&file, path) != 0) {
+        node->mUnk_44 = func_020b20e8(((func_020b4554(&file) >> 2) + 1) << 2);
+        node->mUnk_4c = ((func_020b4554(&file) >> 2) + 1) << 2;
+        func_020b44a0(&file, node->mUnk_44, 0);
+        DC_FlushRange(node->mUnk_44, func_020b4554(&file));
+        func_020b5148(&node->mUnk_08, node->mUnk_44, func_020b4554(&file));
     }
-    if (func_020646b4_inline(&f)) {
-        FS_CloseFile(&f);
+    if (IsCachedFileOpen(&file)) {
+        FS_CloseFile(&file);
     }
-    return a;
+    return node;
 }
 
-Unk0206450c *func_0206473c(Unk0206450c *a, u32 b, s32 c) {
-    u32 d;
-    a->mUnk_00 = 0;
-    a->mUnk_04 = 0;
-    func_020b5124(&a->mUnk_08);
-    a->mUnk_44 = 0;
-    a->mUnk_48 = 0;
-    a->mUnk_4c = 0;
-    a->mUnk_50 = 1;
-    a->mUnk_52 = c;
-    d = (b >> 2) + 1;
-    a->mUnk_44 = func_020b20e8(d * 4);
-    a->mUnk_4c = d << 2;
-    return a;
+Unk0206450c *InitEmptyDataFile(Unk0206450c *node, u32 size, s32 flags) {
+    u32 words;
+    node->mUnk_00 = NULL;
+    node->mUnk_04 = NULL;
+    func_020b5124(&node->mUnk_08);
+    node->mUnk_44 = NULL;
+    node->mUnk_48 = NULL;
+    node->mUnk_4c = 0;
+    node->mUnk_50 = 1;
+    node->mUnk_52 = flags;
+    words = (size >> 2) + 1;
+    node->mUnk_44 = func_020b20e8(words * 4);
+    node->mUnk_4c = words << 2;
+    return node;
 }
 
-void func_020646b4(Unk0206450c *a, const void *b) {
-    FSFile f;
-    if (a->mUnk_44 != 0) {
-        func_020cbe2c(&f);
-        if (func_020b45b8(&f, (const char *) b) != 0) {
-            func_020b44a0(&f, a->mUnk_44, 0);
-            DC_FlushRange(a->mUnk_44, func_020b4554(&f));
-            func_020b5148(&a->mUnk_08, a->mUnk_44, func_020b4554(&f));
-            a->mUnk_48 = (const char *) b;
-            if (func_020646b4_inline(&f)) {
-                FS_CloseFile(&f);
+void func_020646b4(Unk0206450c *node, const void *path) {
+    FSFile file;
+    if (node->mUnk_44 != NULL) {
+        func_020cbe2c(&file);
+        if (func_020b45b8(&file, (const char *) path) != 0) {
+            func_020b44a0(&file, node->mUnk_44, 0);
+            DC_FlushRange(node->mUnk_44, func_020b4554(&file));
+            func_020b5148(&node->mUnk_08, node->mUnk_44, func_020b4554(&file));
+            node->mUnk_48 = (const char *) path;
+            if (IsCachedFileOpen(&file)) {
+                FS_CloseFile(&file);
             }
-        } else if (func_020646b4_inline(&f)) {
-            FS_CloseFile(&f);
+        } else if (IsCachedFileOpen(&file)) {
+            FS_CloseFile(&file);
         }
     }
 }

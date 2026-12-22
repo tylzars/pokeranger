@@ -14,4 +14,4 @@ public:
     /* 04 */ u32 mUnk_04;
 };
 
-u8 *func_02064688(Unk02064694 *a, u32 b);
+u8 *func_02064688(Unk02064694 *file, u32 index);

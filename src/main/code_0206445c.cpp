@@ -5,13 +5,13 @@
 #pragma thumb on
 
 Unk0206450cB *func_02064478(Unk0206450cB *a, const void *b) {
-    a->mUnk_00 = func_020645c8(func_02064494(), (const char *) b);
+    a->mUnk_00 = FindOrLoadDataFile(func_02064494(), (const char *) b);
     return a;
 }
 
-Unk0206450cB *func_0206445c(Unk0206450cB *a, const void *b, s32 c) {
-    a->mUnk_00 = func_02064580(func_02064494(), (u32) b, c);
-    return a;
+Unk0206450cB *func_0206445c(Unk0206450cB *ref, const void *size, s32 flags) {
+    ref->mUnk_00 = CreateEmptyDataFile(func_02064494(), (u32) size, flags);
+    return ref;
 }
 
 #pragma thumb off
