@@ -45,7 +45,7 @@ u8 *FindActiveCatch(Unk020da588D *state, Unk020da588B *info) {
     }
 done:
     ReadPackedSigned(walk.mUnk_00.mUnk_08 + 1, &offset);
-    record = (u8 *) walk.mUnk_18.mUnk_18 + offset;
+    record = walk.mUnk_18.mUnk_18 + offset;
     words = (u32 *) record;
     state->mUnk_00 = words[1];
     state->mUnk_04 = words[0];
@@ -74,7 +74,7 @@ void EnterUnexpectedBlock(Unk020da588D *state, Unk020da588B *info, ExceptionSpec
     u32 *record;
 
     RunUnwindActions(state, info, action);
-    record = (u32 *) ((u8 *) state->mUnk_18 + spec->mRecordOffset);
+    record = (u32 *) (state->mUnk_18 + spec->mRecordOffset);
     record[0] = state->mUnk_04;
     record[1] = state->mUnk_00;
     record[2] = state->mUnk_08;
@@ -144,7 +144,7 @@ void StoreCaughtException(Unk020da588D *state, s32 recordOffset, u32 baseOffset)
     u8 *frame;
     u32 *record;
 
-    frame = (u8 *) state->mUnk_18;
+    frame = state->mUnk_18;
     record = (u32 *) (frame + recordOffset);
     *(u32 *) (frame + recordOffset) = state->mUnk_04;
     record[1] = state->mUnk_00;

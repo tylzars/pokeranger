@@ -34,8 +34,8 @@ typedef struct Unk020da588D {
     /* 08 */ u32 mUnk_08;
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
+    /* 14 */ u8 *mUnk_14;
+    /* 18 */ u8 *mUnk_18;
     /* 1c */ Unk020da588C mUnk_1c;
 } Unk020da588D;
 

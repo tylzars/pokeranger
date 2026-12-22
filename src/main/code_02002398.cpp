@@ -56,7 +56,7 @@ void func_020025a0(CharacterMgr *a) {
         func_01ff90a0(&a->mUnk_30[i]);
         d = a->mUnk_30[i].mUnk_00;
         if (func_020b63a0(&a->mUnk_94[i]) == 0) {
-            func_020b62ac((Unk020b62ac *) &a->mUnk_94[i], 0, 128);
+            func_020b62ac(&a->mUnk_94[i], 0, 128);
         }
         if (func_020b63a0(&a->mUnk_94[i]) != 0 && c != d) {
             q = a->mUnk_d0[i];

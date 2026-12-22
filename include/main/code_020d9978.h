@@ -26,7 +26,7 @@
 typedef struct CatchRecord {
     /* 0x00 */ s32 mObject;
     /* 0x04 */ s32 mTypeName;
-    /* 0x08 */ void (*mDestructor)(void *, s32);
+    /* 0x08 */ void (*mDestructor)(s32, s32);
 } CatchRecord;
 
 void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target);

@@ -418,7 +418,7 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data) {
     }
     DC_FlushRange(palette->mColors, data->mUnk_0c->mUnk_04);
     if (func_020b63a0((Unk020b63a0 *) palette) == 0) {
-        func_020b62ac((Unk020b62ac *) palette, 0, data->mUnk_0c->mUnk_04);
+        func_020b62ac(palette, 0, data->mUnk_0c->mUnk_04);
     }
     func_020b5f7c(palette, palette->mColors, data->mUnk_0c->mUnk_04);
     return TRUE;

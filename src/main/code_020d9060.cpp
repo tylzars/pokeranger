@@ -44,9 +44,9 @@ void ReadFrameHeader(Unk020da588D *state, Unk020da588B *info) {
     }
     if (hasFramePointer != 0) {
         if (frameInLowReg != 0) {
-            state->mUnk_18 = state->mUnk_1c.mUnk_00[7];
+            state->mUnk_18 = (u8 *) state->mUnk_1c.mUnk_00[7];
         } else {
-            state->mUnk_18 = state->mUnk_1c.mUnk_00[11];
+            state->mUnk_18 = (u8 *) state->mUnk_1c.mUnk_00[11];
         }
     } else {
         state->mUnk_18 = state->mUnk_14;

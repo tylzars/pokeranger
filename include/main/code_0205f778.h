@@ -5,6 +5,7 @@
 #include "main/code_0205f2c4.h"
 #include "main/code_020b62ac.h"
 
+class UnkStruct_020b2690;
 struct Unk0205f738;
 // Fade length used when a caller passes -1.
 #define MAP_WEATHER_DEFAULT_FADE_FRAMES 0x78
@@ -130,7 +131,7 @@ struct HeapByteSwap {
     /* 00 */ u8 mSecondByte;
     /* 01 */ u8 mFirstByte;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u8 *mHeap;
+    /* 04 */ UnkStruct_020b2690 *mHeap;
     /* 08 */ u8 mOldFirstByte;
     /* 09 */ u8 mOldSecondByte;
 };
@@ -166,7 +167,12 @@ Unk0205f2c4B *ReleaseMapWeatherKomorebi(Unk0205f2c4B *komorebi);
 Unk0205f2c4B *InitMapWeatherKomorebi(Unk0205f2c4B *komorebi, Map *map);
 void LoadWipeTexture(Unk020519ccC *set, Unk020b63a0 *texture, const char *path, s32 format);
 void UpdateWipeFileBuffers(Unk020519ccC *set);
-u8 *FindOrAddWipeFileBuffer(Unk020519ccC *set, u8 *name, u32 size);
+void *FindOrAddWipeFileBuffer(Unk020519ccC *set, const char *name, u32 size);
+
+struct CircleCenter {
+    s32 x;
+    s32 y;
+};
 
 struct Unk0205f778B {
     /* 00 */ Map *mMap;
@@ -174,8 +180,7 @@ struct Unk0205f778B {
     /* 10 */ u8 mLoaded;
     /* 11 */ u8 mFadeToBlack;
     /* 12 */ u16 mFrames;
-    /* 14 */ s32 mCenterX;
-    /* 18 */ s32 mCenterY;
+    /* 14 */ CircleCenter mCenter;
     /* 1c */ s32 mUnk_1c;
 };
 

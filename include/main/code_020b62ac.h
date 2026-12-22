@@ -18,9 +18,7 @@ u32 RemoveVramRefUse(Unk020b5504B *ref);
 u32 func_020b64cc(Unk020b5504B *ref);
 void InitVramRef(Unk020b5504B *ref, Unk020b5214B *block);
 
-struct Unk020b62ac : Unk020b6494 {};
-
-u32 func_020b62ac(Unk020b62ac *handle, u32 textureSize, u32 paletteSize);
+u32 func_020b62ac(Unk020b6494 *handle, u32 textureSize, u32 paletteSize);
 
 struct Unk020b63a0 : Unk020b6494 {};
 

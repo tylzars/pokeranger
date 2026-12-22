@@ -315,7 +315,7 @@ public:
 };
 
 struct Unk020519ccO {
-    /* 00 */ u8 *mUnk_00;
+    /* 00 */ const char *mUnk_00;
     /* 04 */ void *mUnk_04;
     /* 08 */ s32 mUnk_08;
 };

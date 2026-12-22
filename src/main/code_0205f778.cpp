@@ -60,14 +60,14 @@ static inline BOOL IsWipeFileOpen(FSFile *file) {
 }
 
 // Returns the buffer for a wipe file name, evicting the least recently used of five when full.
-u8 *FindOrAddWipeFileBuffer(Unk020519ccC *set, u8 *name, u32 size) {
+void *FindOrAddWipeFileBuffer(Unk020519ccC *set, const char *name, u32 size) {
     s32 i;
     s32 slot;
     s32 oldestTimer;
     s32 count;
     s32 j;
     HeapByteSwap swap;
-    u8 *heap;
+    UnkStruct_020b2690 *heap;
 
     if ((size & 3) != 0) {
         size += 4 - (size & 3);
@@ -75,9 +75,9 @@ u8 *FindOrAddWipeFileBuffer(Unk020519ccC *set, u8 *name, u32 size) {
     i = 0;
     count = set->mUnk_0000;
     for (; i < count; i++) {
-        if (func_020d580c((const char *) set->mUnk_0004[i].mUnk_00, (const char *) name) == 0) {
+        if (func_020d580c(set->mUnk_0004[i].mUnk_00, name) == 0) {
             set->mUnk_0004[i].mUnk_08 = 20;
-            return (u8 *) set->mUnk_0004[i].mUnk_04;
+            return set->mUnk_0004[i].mUnk_04;
         }
     }
     slot = -1;
@@ -98,17 +98,17 @@ u8 *FindOrAddWipeFileBuffer(Unk020519ccC *set, u8 *name, u32 size) {
         set->mUnk_0000++;
     }
     swap.mSecondByte = 0;
-    heap = (u8 *) data_020f1864->mUnk_00;
+    heap = data_020f1864->mUnk_00;
     swap.mHeap = heap;
     swap.mFirstByte = 4;
-    swap.mOldFirstByte = func_020621c0(heap + 32, &swap.mFirstByte);
-    swap.mOldSecondByte = func_020621cc(heap + 34, &swap.mSecondByte);
+    swap.mOldFirstByte = func_020621c0(&heap->mUnk_20, &swap.mFirstByte);
+    swap.mOldSecondByte = func_020621cc(&heap->mUnk_22, &swap.mSecondByte);
     set->mUnk_0004[slot].mUnk_00 = name;
     set->mUnk_0004[slot].mUnk_08 = 20;
     set->mUnk_0004[slot].mUnk_04 = func_020b20e8(size);
-    swap.mHeap[34] = swap.mOldSecondByte;
-    swap.mHeap[32] = swap.mOldFirstByte;
-    return (u8 *) set->mUnk_0004[slot].mUnk_04;
+    swap.mHeap->mUnk_22 = swap.mOldSecondByte;
+    swap.mHeap->mUnk_20 = swap.mOldFirstByte;
+    return set->mUnk_0004[slot].mUnk_04;
 }
 
 void UpdateWipeFileBuffers(Unk020519ccC *set) {
@@ -138,7 +138,7 @@ void UpdateWipeFileBuffers(Unk020519ccC *set) {
 void LoadWipeTexture(Unk020519ccC *set, Unk020b63a0 *texture, const char *path, s32 format) {
     FSFile file;
     Unk020b4f84 archive;
-    u8 *data;
+    void *data;
     u8 *texels;
     u32 texelSize;
     u32 paletteSize;
@@ -149,7 +149,7 @@ void LoadWipeTexture(Unk020519ccC *set, Unk020b63a0 *texture, const char *path, 
     InitFile(&file);
     func_020b45b8(&file, path);
     fileSize = func_020b4554(&file);
-    data = FindOrAddWipeFileBuffer(set, (u8 *) path, fileSize);
+    data = FindOrAddWipeFileBuffer(set, path, fileSize);
     func_020b44a0(&file, data, 0);
     DC_FlushRange(data, fileSize);
     fileSize = func_020b4554(&file);
@@ -165,7 +165,7 @@ void LoadWipeTexture(Unk020519ccC *set, Unk020b63a0 *texture, const char *path, 
     if ((paletteSize & 3) != 0) {
         paletteSize += 4 - (paletteSize & 3);
     }
-    func_020b62ac((Unk020b62ac *) texture, texelSize, paletteSize);
+    func_020b62ac(texture, texelSize, paletteSize);
     func_020b5fcc(texture, format, texels, texelSize, 0, 0);
     func_020b5f7c(texture, paletteData, paletteSize);
     if (IsWipeFileOpen(&file) != 0) {
@@ -738,11 +738,6 @@ void FadeOutMapWeatherPulseKiri(PulseKiriView *view, s32 frames) {
     }
     view->mFastScroll = 0;
 }
-
-struct CircleCenter {
-    s32 x;
-    s32 y;
-};
 
 static inline void WriteCircleTexCoord(s16 texS, s16 texT) {
     reg_G3_TEXCOORD = (u16) texS | (u16) texT << 16;
@@ -1332,9 +1327,8 @@ void DrawMapWeatherKaze(Unk0205f2c4F *kaze) {
         reg_G3_TEXPLTT_BASE = palette >> 4;
         reg_G3_BEGIN_VTXS = 1;
         for (i = 0; i < 10; i++) {
-            Unk0205f2c4F *streak = (Unk0205f2c4F *) ((u8 *) kaze + i * 12);
-            left = (s16) (streak->mStreaks[0].mX - 0x3c00 + ((streak->mStreaks[0].mTravel >> 12) << 8));
-            top = streak->mStreaks[0].mY;
+            left = (s16) (kaze->mStreaks[i].mX - 0x3c00 + ((kaze->mStreaks[i].mTravel >> 12) << 8));
+            top = kaze->mStreaks[i].mY;
             reg_G3_TEXCOORD = 0x01000000;
             topBits = (u16) top << 16;
             leftBits = (u16) left;
@@ -1545,8 +1539,8 @@ Unk0205f778B *InitMapWeatherWCircle(Unk0205f778B *circle, Map *map) {
     circle->mUnk_1c = 0;
     circle->mFadeToBlack = 0;
     circle->mLoaded = 0;
-    circle->mCenterX = 0x80;
-    circle->mCenterY = 0x60;
+    circle->mCenter.x = 0x80;
+    circle->mCenter.y = 0x60;
     return circle;
 }
 
@@ -1611,7 +1605,7 @@ void DrawMapWeatherWCircle(Unk0205f778B *circle) {
         reg_G3_POLYGON_ATTR = 0x021f0080;
         reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x59200000;
         reg_G3_TEXPLTT_BASE = palette >> 4;
-        CircleCenter center = *(CircleCenter *) &circle->mCenterX;
+        CircleCenter center = circle->mCenter;
         x = (center.x - 0x80) << 13 >> 8;
         y = -(center.y - 0x60) << 13 >> 8;
         reg_G3_BEGIN_VTXS = 1;

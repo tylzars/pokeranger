@@ -15,8 +15,8 @@ void func_0205f4e0(Unk020519ccC *set, Unk0205f2c4J *point) {
     StartMapWeatherWCircle(&set->mUnk_03c4);
     set->mUnk_03c4.mFadeToBlack = 0;
     Unk0205f2c4J center = *point;
-    set->mUnk_03c4.mCenterX = center.mUnk_00;
-    set->mUnk_03c4.mCenterY = center.mUnk_04;
+    set->mUnk_03c4.mCenter.x = center.mUnk_00;
+    set->mUnk_03c4.mCenter.y = center.mUnk_04;
 }
 
 void func_0205f42c(Unk020519ccC *set) {

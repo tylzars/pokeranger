@@ -99,7 +99,7 @@ u32 func_020b63a0(Unk020b63a0 *handle) {
 
 #pragma thumb off
 
-u32 func_020b62ac(Unk020b62ac *handle, u32 textureSize, u32 paletteSize) {
+u32 func_020b62ac(Unk020b6494 *handle, u32 textureSize, u32 paletteSize) {
     Unk020b5504B *ref;
     if ((handle->mUnk_00 & 0x20) == 0) {
         if (paletteSize > 0x80) {
