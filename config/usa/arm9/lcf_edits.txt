@@ -6623,6 +6623,8 @@ alias data_ov000_02101820 _ZTV4Back 8
 
 alias data_020ed64c _ZTV13MessageWindow 8
 alias data_020eda0c _ZTV19MessageWindowObject 8
+alias data_020e7bcc _ZTV20MapWeatherSmokeWhite 8
+alias data_020e7bf0 _ZTV15MapWeatherSmoke 8
 
 alias data_ov001_020fef60 _ZTV7Forest2 8
 alias data_ov001_020fef6c _ZTV5Land2 8

@@ -229,11 +229,6 @@ public:
 };
 
 class Unk02040018E;
-struct Unk02059db8;
-struct Unk02059db8B;
-struct Unk02059db8D;
-struct Unk02059db8E;
-struct Unk02059db8H;
 struct Unk0205ed84;
 struct Unk020f4738;
 class UnkStruct_020346f0;

@@ -6610,8 +6610,8 @@ data_020e5200 kind:data(any) addr:0x020e5200
 data_020e5210 kind:data(any) addr:0x020e5210
 data_020e5220 kind:data(any) addr:0x020e5220 local
 data_020e5224 kind:data(any) addr:0x020e5224 local
-@3947 kind:data(any) addr:0x020e5230 local
-@3948 kind:data(any) addr:0x020e5240 local
+@3950 kind:data(any) addr:0x020e5230 local
+@3951 kind:data(any) addr:0x020e5240 local
 @3083 kind:data(any) addr:0x020e5250 local
 @3084 kind:data(any) addr:0x020e525c local
 @3085 kind:data(any) addr:0x020e5268 local
@@ -6627,9 +6627,9 @@ data_020e5224 kind:data(any) addr:0x020e5224 local
 @3106 kind:data(any) addr:0x020e52f0 local
 @3108 kind:data(any) addr:0x020e52fc local
 @3109 kind:data(any) addr:0x020e5304 local
-@4467 kind:data(any) addr:0x020e5310 local
-@4468 kind:data(any) addr:0x020e532c local
-@4469 kind:data(any) addr:0x020e533c local
+@4470 kind:data(any) addr:0x020e5310 local
+@4471 kind:data(any) addr:0x020e532c local
+@4472 kind:data(any) addr:0x020e533c local
 _ZTI8BgHandle kind:data(any) addr:0x020e5340
 _ZTS8BgHandle kind:data(any) addr:0x020e5348
 _ZTV8BgHandle kind:data(any) addr:0x020e5354
@@ -7056,11 +7056,13 @@ data_020e7b74 kind:data(any) addr:0x020e7b74
 data_020e7b78 kind:data(any) addr:0x020e7b78
 data_020e7b7c kind:data(any) addr:0x020e7b7c
 data_020e7b80 kind:data(any) addr:0x020e7b80
-data_020e7b84 kind:data(any) addr:0x020e7b84
-data_020e7b8c kind:data(any) addr:0x020e7b8c
-data_020e7b98 kind:data(any) addr:0x020e7b98
-data_020e7bac kind:data(any) addr:0x020e7bac
+_ZTI15MapWeatherSmoke kind:data(any) addr:0x020e7b84
+_ZTI20MapWeatherSmokeWhite kind:data(any) addr:0x020e7b8c
+_ZTS15MapWeatherSmoke kind:data(any) addr:0x020e7b98
+_ZTS20MapWeatherSmokeWhite kind:data(any) addr:0x020e7bac
+_ZTV20MapWeatherSmokeWhite kind:data(any) addr:0x020e7bc4
 data_020e7bcc kind:data(any) addr:0x020e7bcc
+_ZTV15MapWeatherSmoke kind:data(any) addr:0x020e7be8
 data_020e7bf0 kind:data(any) addr:0x020e7bf0
 data_020e7c0c kind:data(any) addr:0x020e7c0c
 data_020e7c6c kind:data(any) addr:0x020e7c6c

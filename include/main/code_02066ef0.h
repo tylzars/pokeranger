@@ -5,7 +5,6 @@
 struct Unk02003260A;
 struct PolygonEffect;
 struct Unk02067cf4;
-struct Unk020698d4_R;
 struct Unk020f46b0;
 
 struct Unk02066ea4B {

@@ -12,8 +12,5 @@ struct Unk02063534B {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ Unk02063534C *mUnk_0c;
 };
-extern u8 data_020e3fa8[];
-extern u8 data_020e401c[];
-extern u8 data_020e7e2c[];
 
 void func_02063534(Unk02063384 *a);

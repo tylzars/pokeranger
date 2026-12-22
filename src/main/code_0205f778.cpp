@@ -30,9 +30,6 @@
 #include "main/code_02048acc.h"
 #include "main/code_0205f738.h"
 
-static char data_020e7c7c[] = "wipe/kiri_zentai.dat";
-static char data_020e7ce0[] = "wipe/kiri3.dat";
-
 static Unk020e7c0c data_020e7c0c[6] = {
     {-112, 8, 10, 8, 3276, 4096}, {-96, -20, 12, 6, 1638, 4096}, {-48, -2, 16, 10, 2457, 4096},
     {16, 2, 10, 8, 3276, 4096},   {8, -64, 28, 10, 0, 4096},     {56, -48, 24, 8, 819, 4096},
@@ -406,8 +403,8 @@ void func_02061718(Unk0205f2c4D *a) {
         return;
     }
     if (a->mUnk_1c == 0) {
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_10, data_020e7c7c, 6);
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, data_020e7ce0, 6);
+        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_10, "wipe/kiri_zentai.dat", 6);
+        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/kiri3.dat", 6);
         a->mUnk_1c = 1;
     }
     h = data_020f44bc->mUnk_6f18;
@@ -603,7 +600,7 @@ void func_02061604(Unk0205f2c4C *a) {
         }
     }
     if (a->mUnk_14 > 0 && a->mUnk_10 == 0) {
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, data_020e7ce0, 6);
+        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/kiri3.dat", 6);
         a->mUnk_10 = 1;
     }
 }
@@ -773,7 +770,7 @@ void func_02061278(Unk02061324B *a) {
     }
     if (a->mUnk_14 > 0) {
         if (a->mUnk_10 == 0) {
-            func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, data_020e7ce0, 6);
+            func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/kiri3.dat", 6);
             a->mUnk_10 = 1;
         }
         if (a->mUnk_11 != 0) {
@@ -958,7 +955,7 @@ void MapWeatherSmoke::vfunc_2() {
         }
     }
     if (mUnk_1c > 0 && mUnk_10 == 0) {
-        func_02061f70(&mUnk_34->mUnk_0374, &mUnk_04, data_020e7ce0, 6);
+        func_02061f70(&mUnk_34->mUnk_0374, &mUnk_04, "wipe/kiri3.dat", 6);
         mUnk_10 = 1;
     }
 }
@@ -1747,7 +1744,7 @@ void func_0205fc04(Unk0205f778D *a) {
         return;
     }
     if (a->mUnk_11 == 0) {
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, data_020e7c7c, 6);
+        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/kiri_zentai.dat", 6);
         a->mUnk_11 = 1;
     }
     g = data_020f44bc->mUnk_6f18;
