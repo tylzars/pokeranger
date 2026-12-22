@@ -599,7 +599,7 @@ s32 func_020a0a80(UnkStruct_020a2fb4 *p) {
     s32 b = p->mUnk_34[p->mUnk_28--];
     UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, p->mUnk_34[p->mUnk_28--]);
     if (o != 0) {
-        ZSortCamera *q = data_020f18c8->vfunc_94(p->mUnk_160);
+        UnkStruct_02053f40 *q = data_020f18c8->vfunc_94(p->mUnk_160);
         if (a != 0) {
             q->func_02053a20((Unk02003260A *) o, b);
         } else {

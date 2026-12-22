@@ -263,11 +263,11 @@ s32 Yakumono::func_02002290() {
     return 5;
 }
 
-s32 UnkStruct_020b0264::func_020022e4() {
+s32 Item::func_020022e4() {
     return mUnk_49e;
 }
 
-s32 UnkStruct_020b0264::func_02002290() {
+s32 Item::func_02002290() {
     return 6;
 }
 
@@ -464,7 +464,7 @@ Unk02003260A *func_020590e0(Unk02059db8E *a, Unk020519ccB *b, u32 c, Map *d, s32
         s.mUnk_0c = b->mUnk_1e60[c].mUnk_08.z;
         s.mUnk_10 = 0;
         s.mUnk_12 = -1;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) UnkStruct_020b0264(&s, (Unk02003260C *) d, 0);
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, (Unk02003260C *) d, 0);
     }
     func_020592fc(b, c, r);
     return r;

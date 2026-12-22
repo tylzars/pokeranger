@@ -143,7 +143,7 @@ public:
     /* 0x5af0 */ Unk02048accE mUnk_5af0;
     /* 0x5afc */ Unk02048accF mUnk_5afc;
     /* 0x5be4 */ Unk020f46b0 mUnk_5be4;
-    /* 0x6b6c */ ZSortCamera mUnk_6b6c[5];
+    /* 0x6b6c */ UnkStruct_02053f40 mUnk_6b6c[5];
     /* 0x6f18 */ u8 *mUnk_6f18;
     /* 0x6f1c */ Unk02003260C *mUnk_6f1c[4];
     /* 0x6f2c */ UnkStruct_020f44bc_2 *mUnk_6f2c;

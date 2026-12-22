@@ -51,10 +51,10 @@ Unk02059db8E *func_020599e4(Unk02059db8E *a);
 Unk02059db8E *func_02059a24(Unk02059db8E *a, Map *b, Unk02059db8J *c, Unk020519ccB *d);
 void func_02059d7c(Unk02059db8E *a);
 
-class UnkStruct_020b0264 : public Character {
+class Item : public Character {
 public:
-    UnkStruct_020b0264(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d);
-    virtual ~UnkStruct_020b0264();
+    Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d);
+    virtual ~Item();
     virtual s32 func_02002290();
     virtual s32 func_020022a4();
     virtual s32 func_020022cc();

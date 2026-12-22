@@ -10,15 +10,15 @@
 
 #pragma thumb on
 
-ZSortCamera::ZSortCamera() {
+UnkStruct_02053f40::UnkStruct_02053f40() {
     mUnk_60 = 0;
     mUnk_b4.mUnk_00 = 0;
     func_02053ea8();
 }
 
-ZSortCamera::~ZSortCamera() {}
+UnkStruct_02053f40::~UnkStruct_02053f40() {}
 
-void ZSortCamera::func_02053ea8() {
+void UnkStruct_02053f40::func_02053ea8() {
     mUnk_7c = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;
@@ -95,7 +95,7 @@ static inline void func_02053d2c_inline(Vec3 *a, Vec3 *b) {
     func_020b144c(a, &u);
 }
 
-void ZSortCamera::func_02053d2c(Map *a) {
+void UnkStruct_02053f40::func_02053d2c(Map *a) {
     Vec3 w = func_02053dd0((u8 *) this, (Unk02003260C *) a);
     w.x &= 0xfffffe00;
     w.z &= 0xfffffe00;
@@ -114,7 +114,7 @@ void ZSortCamera::func_02053d2c(Map *a) {
     func_02053d2c_inline(&mUnk_00.mUnk_10, &w);
 }
 
-void ZSortCamera::func_02053c00() {
+void UnkStruct_02053f40::func_02053c00() {
     if (mUnk_60 == 0) {
         return;
     }
@@ -187,7 +187,7 @@ void ZSortCamera::func_02053c00() {
 
 enum Unk02053b5cA { Unk02053b5cA_0 };
 
-s32 ZSortCamera::func_02053b5c(Map *a) {
+s32 UnkStruct_02053f40::func_02053b5c(Map *a) {
     if (mUnk_60 == 0) {
         return 0;
     }
@@ -211,17 +211,17 @@ s32 ZSortCamera::func_02053b5c(Map *a) {
     return mUnk_00.func_v0();
 }
 
-void ZSortCamera::func_02053b44() {
+void UnkStruct_02053f40::func_02053b44() {
     if (mUnk_60 != 0) {
         mUnk_00.func_v1();
     }
 }
 
-void ZSortCamera::func_02053b28(s32 a) {
+void UnkStruct_02053f40::func_02053b28(s32 a) {
     func_02053a64(data_020f18ac->mUnk_56e4, a);
 }
 
-void ZSortCamera::func_02053adc(Vec3 *a, s32 b) {
+void UnkStruct_02053f40::func_02053adc(Vec3 *a, s32 b) {
     mUnk_a4 = 2;
     mUnk_a8 = a->x;
     mUnk_ac = a->y;
@@ -236,7 +236,7 @@ void ZSortCamera::func_02053adc(Vec3 *a, s32 b) {
     }
 }
 
-void ZSortCamera::func_02053aa0(s32 a, s32 b) {
+void UnkStruct_02053f40::func_02053aa0(s32 a, s32 b) {
     mUnk_a4 = 3;
     mUnk_a8 = a;
     mUnk_70 = mUnk_64;
@@ -249,7 +249,7 @@ void ZSortCamera::func_02053aa0(s32 a, s32 b) {
     }
 }
 
-void ZSortCamera::func_02053a64(s32 a, s32 b) {
+void UnkStruct_02053f40::func_02053a64(s32 a, s32 b) {
     mUnk_a4 = 1;
     mUnk_a8 = a;
     mUnk_70 = mUnk_64;
@@ -262,7 +262,7 @@ void ZSortCamera::func_02053a64(s32 a, s32 b) {
     }
 }
 
-void ZSortCamera::func_02053a20(Unk02003260A *a, s32 b) {
+void UnkStruct_02053f40::func_02053a20(Unk02003260A *a, s32 b) {
     mUnk_a4 = 4;
     func_02007830(&mUnk_b4, a);
     mUnk_70 = mUnk_64;

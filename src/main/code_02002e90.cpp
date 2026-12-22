@@ -220,7 +220,7 @@ s32 func_02002e90(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_0c = c->z;
             s.mUnk_10 = 0;
             s.mUnk_12 = -1;
-            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) UnkStruct_020b0264(&s, o, 0);
+            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, o, 0);
             if (h != 0) {
                 r->mUnk_478 = h;
             }

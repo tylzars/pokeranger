@@ -4,7 +4,7 @@
 
 struct Unk020f18b4;
 class UnkStruct_020f18c8;
-class ZSortCamera;
+class UnkStruct_02053f40;
 struct Unk02003260A;
 struct Unk02014c24;
 
@@ -48,7 +48,7 @@ struct Unk02004000 {
     s32 func_0201db50(s32 b, s32 c);
     s32 func_0201db6c(s32 b);
     s32 func_0201db88(s32 b);
-    ZSortCamera *func_02009aa4(s32 b);
+    UnkStruct_02053f40 *func_02009aa4(s32 b);
     void func_02015814(Unk02014c24 *b);
     s32 func_0201d93c(s32 b, s32 c, Unk02003260A *d, u8 e, u8 f);
     /* 0x00 */ u8 pad_00[0x64];

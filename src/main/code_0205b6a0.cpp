@@ -1610,7 +1610,7 @@ void MapSpecialScroll::func_v3(Unk0205dbd4A *a) {
     mUnk_94 = *(s32 *) ((u8 *) a + 0x64);
 }
 
-s32 MapSpecialScroll::func_v9(ZSortCamera *a, s32 b) {
+s32 MapSpecialScroll::func_v9(UnkStruct_02053f40 *a, s32 b) {
     if (mUnk_80 != 0) {
         func_0205ee84(mUnk_98, mUnk_88);
         func_0205ba44();

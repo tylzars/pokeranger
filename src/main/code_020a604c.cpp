@@ -482,7 +482,7 @@ s32 func_020a63b8(UnkStruct_020a7828 *a) {
 
 void func_020a6364(UnkStruct_020a7828 *a) {
     if (a->mUnk_318 != 0) {
-        ZSortCamera *p = (ZSortCamera *) data_020f44bc->mUnk_6f18;
+        UnkStruct_02053f40 *p = (UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18;
         if (p != 0) {
             if (p->func_02053b5c((Map *) a->mUnk_318) != 0) {
                 Vec3 *t = a->mUnk_01c.vfunc_08();

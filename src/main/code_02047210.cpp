@@ -864,7 +864,7 @@ void Map::func_0205088c(s32 a, s32 b) {
 
 void Map::func_02050888() {}
 
-void Map::vfunc_7(ZSortCamera *a) {
+void Map::vfunc_7(UnkStruct_02053f40 *a) {
     s32 d = mUnk_1a10.x >> 9;
     s32 e = mUnk_1a10.z >> 9;
     func_0205094c(d, e);
@@ -3346,7 +3346,7 @@ int MapSnatch::func_0204ac68() {
         Vec3 v = mUnk_19ec;
         v.x += 0x11000;
         v.z += mUnk_1ba4 + 0xc800;
-        ((ZSortCamera *) data_020f44bc->mUnk_6f18)->func_02053adc(&v, 0);
+        ((UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18)->func_02053adc(&v, 0);
     }
     if (mUnk_1aec == 2 || mUnk_1aec == 8 || mUnk_1aec == 19 || mUnk_1aec == 21 || mUnk_1aec == 22 || mUnk_1aec == 29) {
         func_0205f42c(&mUnk_0374);
@@ -3534,7 +3534,7 @@ s32 func_0204a7fc(MapSnatch *a) {
     return 0;
 }
 
-void MapSnatch::vfunc_7(ZSortCamera *a) {
+void MapSnatch::vfunc_7(UnkStruct_02053f40 *a) {
     s32 x = mUnk_1a10.x >> 9;
     s32 z = mUnk_1a10.z >> 9;
     func_0204cdc8(this);
@@ -4549,7 +4549,7 @@ u8 *MapMgr::func_02047ee4(s32 a) {
         u8 *f = &b[0x6bcc];
         if (b[0x6bcc] == 0) {
             u8 *p = (u8 *) mUnk_6b6c + o;
-            ((ZSortCamera *) p)->func_02053a64(a, 0);
+            ((UnkStruct_02053f40 *) p)->func_02053a64(a, 0);
             *f = 1;
             return p;
         }
@@ -4838,7 +4838,7 @@ s32 Map::func_020475d4() {
     return 0;
 }
 
-s32 Map::func_020475a4(ZSortCamera *a, s32 b) {
+s32 Map::func_020475a4(UnkStruct_02053f40 *a, s32 b) {
     if (mUnk_1ae0 == 0) {
         return 0;
     }

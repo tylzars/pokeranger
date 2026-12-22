@@ -442,7 +442,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
     return g;
 }
 
-ZSortCamera *Unk02004000::func_02009aa4(s32 b) {
+UnkStruct_02053f40 *Unk02004000::func_02009aa4(s32 b) {
     if (mUnk_64 == 0) {
         return 0;
     }

@@ -258,7 +258,7 @@ s32 func_020a28e4(UnkStruct_020a2fb4 *p) {
 
 s32 func_020a28ac(UnkStruct_020a2fb4 *p) {
     s32 x = p->mUnk_34[p->mUnk_28--];
-    ZSortCamera *r = (ZSortCamera *) data_020f18c8->vfunc_94(p->mUnk_160);
+    UnkStruct_02053f40 *r = (UnkStruct_02053f40 *) data_020f18c8->vfunc_94(p->mUnk_160);
     r->func_02053b28(x);
     return 3;
 }
@@ -268,7 +268,7 @@ s32 func_020a2848(UnkStruct_020a2fb4 *p) {
     s32 y = p->mUnk_34[p->mUnk_28--];
     CharacterMgr *g = data_020f1884;
     Unk02003260A *q = func_02003758(g, func_02003568(g, y));
-    ZSortCamera *r = (ZSortCamera *) data_020f18c8->vfunc_94(p->mUnk_160);
+    UnkStruct_02053f40 *r = (UnkStruct_02053f40 *) data_020f18c8->vfunc_94(p->mUnk_160);
     if (q != 0 && r != 0) {
         r->func_02053a20(q, x);
     }
@@ -283,7 +283,7 @@ s32 func_020a27e0(UnkStruct_020a2fb4 *p) {
     s32 x = p->mUnk_34[p->mUnk_28--];
     Vec3 t = func_0209b054(data_020f475c, p->mUnk_34[p->mUnk_28--]);
     Vec3 v = t;
-    ((ZSortCamera *) data_020f18c8->vfunc_94(p->mUnk_160))->func_02053adc(&v, x);
+    ((UnkStruct_02053f40 *) data_020f18c8->vfunc_94(p->mUnk_160))->func_02053adc(&v, x);
     return 3;
 }
 
@@ -293,7 +293,7 @@ s32 func_020a2764(UnkStruct_020a2fb4 *p) {
         (Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + p->mUnk_160 * 0x1340), 0);
     if (o != 0) {
         Vec3 v = *o->vfunc_130();
-        ((ZSortCamera *) data_020f18c8->vfunc_94(p->mUnk_160))->func_02053adc(&v, x);
+        ((UnkStruct_02053f40 *) data_020f18c8->vfunc_94(p->mUnk_160))->func_02053adc(&v, x);
     }
     return 3;
 }
@@ -305,7 +305,7 @@ s32 func_020a26e8(UnkStruct_020a2fb4 *p) {
     UnkStruct_020a2fb4B *q = (UnkStruct_020a2fb4B *) func_02003758(g, func_02003568(g, y));
     if (q != 0) {
         Vec3 v = *q->vfunc_130();
-        ((ZSortCamera *) data_020f18c8->vfunc_94(p->mUnk_160))->func_02053adc(&v, x);
+        ((UnkStruct_02053f40 *) data_020f18c8->vfunc_94(p->mUnk_160))->func_02053adc(&v, x);
     }
     return 3;
 }
@@ -315,7 +315,7 @@ s32 func_020a26e4(UnkStruct_020a2fb4 *p) {
 }
 
 s32 func_020a26a8(UnkStruct_020a2fb4 *p) {
-    ZSortCamera *r = (ZSortCamera *) data_020f18c8->vfunc_94(p->mUnk_160);
+    UnkStruct_02053f40 *r = (UnkStruct_02053f40 *) data_020f18c8->vfunc_94(p->mUnk_160);
     if (r->mUnk_8c != r->mUnk_90) {
         return 1;
     }

@@ -12,7 +12,7 @@ class Unk020519ccG;
 struct Unk020af558A;
 struct Unk020f4fc8;
 class UnkStruct_02007bc4;
-class UnkStruct_020b0264;
+class Item;
 class UnkStruct_B;
 
 void func_020af688(Unk020af558A *a);
@@ -20,9 +20,9 @@ void func_020afa7c(Unk020519ccG *a);
 void func_020afaa8(Unk020519ccG *a);
 void func_020afacc(Unk020519ccG *a);
 void func_020afaf4(Unk020519ccG *a);
-void func_020afb60(UnkStruct_020b0264 *a, UnkStruct_02007bc4 *b);
-void func_020afc34(UnkStruct_020b0264 *a, UnkStruct_02007bc4 *b);
-s32 func_020b024c(UnkStruct_020b0264 *a);
+void func_020afb60(Item *a, UnkStruct_02007bc4 *b);
+void func_020afc34(Item *a, UnkStruct_02007bc4 *b);
+s32 func_020b024c(Item *a);
 Unk02003260A *func_020b0364(Unk02003260A *a, Unk02040018R *b, Unk02003260C *c, Unk02003260A *d);
 
 typedef struct Unk020f4fc8D {

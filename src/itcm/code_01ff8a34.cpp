@@ -101,7 +101,7 @@ Vec3 func_01ff91f0(Unk02003260A *b) {
     s32 m;
     Unk01ff91f0B e;
     Unk01ff91f0B f;
-    ZSortCamera *p;
+    UnkStruct_02053f40 *p;
     s32 v1;
     s32 v2;
     s32 v3;

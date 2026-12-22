@@ -167,7 +167,7 @@ public:
     /* 2c */ s8 mUnk_2c;
 };
 
-class CommuScrollBarCtrl : public UnkStruct_020eb828 {
+class CommuScrollBarCtrl : public ScrollBarBase {
 public:
     class CommuArrowObj : public UnkStruct_0206fe3c {
     public:
@@ -481,8 +481,8 @@ public:
     /* 003c */ BgMgr mUnk_003c;
     /* 008c */ UnkStruct_020b7ac8 mUnk_008c;
     /* 009c */ UnkStruct_020b7ac8 mUnk_009c;
-    /* 00ac */ UnkStruct_020e4be8 mUnk_00ac;
-    /* 010c */ UnkStruct_020e4be8 mUnk_010c;
+    /* 00ac */ ZSortCamera mUnk_00ac;
+    /* 010c */ ZSortCamera mUnk_010c;
     /* 016c */ Unk020f46b4C mUnk_016c;
     /* 0198 */ Unk02048accJ mUnk_0198;
     /* 01ac */ Unk02048accF mUnk_01ac;

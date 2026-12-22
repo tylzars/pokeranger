@@ -1692,7 +1692,7 @@ static inline s32 func_0208d814_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_0208dc20(UnkStruct_020eb828 *a, s32 b, s32 c) {
+void func_0208dc20(ScrollBarBase *a, s32 b, s32 c) {
     s32 d;
     s32 e;
     if (a->mUnk_19 != 0) {
@@ -1764,14 +1764,14 @@ void func_0208dc20(UnkStruct_020eb828 *a, s32 b, s32 c) {
     }
 }
 
-void func_0208dc04(UnkStruct_020eb828 *a, u8 b, u8 c) {
+void func_0208dc04(ScrollBarBase *a, u8 b, u8 c) {
     a->mUnk_14 = b;
     a->mUnk_15 = c;
     a->func_v3();
     a->func_v1(0);
 }
 
-s32 func_0208dbd4(UnkStruct_020eb828 *a, s32 b) {
+s32 func_0208dbd4(ScrollBarBase *a, s32 b) {
     if (a->mUnk_15 < a->mUnk_14) {
         a->mUnk_15 = a->mUnk_15 + b;
         if (a->mUnk_15 > a->mUnk_14) {
@@ -1783,7 +1783,7 @@ s32 func_0208dbd4(UnkStruct_020eb828 *a, s32 b) {
     return 0;
 }
 
-s32 func_0208dba8(UnkStruct_020eb828 *a, s32 b) {
+s32 func_0208dba8(ScrollBarBase *a, s32 b) {
     if (a->mUnk_15 > 0) {
         a->mUnk_15 = a->mUnk_15 - b;
         if (a->mUnk_15 < 0) {
@@ -1795,7 +1795,7 @@ s32 func_0208dba8(UnkStruct_020eb828 *a, s32 b) {
     return 0;
 }
 
-u8 func_0208db44(UnkStruct_020eb828 *a, u32 b, s32 c, s32 d) {
+u8 func_0208db44(ScrollBarBase *a, u32 b, s32 c, s32 d) {
     s32 e;
     s32 f;
     if (b <= c) {
@@ -1832,7 +1832,7 @@ void func_0208daf4(UnkStruct_0206fe3c *a, s32 b, s32 c, s32 d) {
     func_0208fcd0(a, c, d, 10, 5, 0);
 }
 
-ScrollBarCtrl::ScrollBarCtrl(s32 a) : UnkStruct_020eb828(a) {
+ScrollBarCtrl::ScrollBarCtrl(s32 a) : ScrollBarBase(a) {
     s32 i;
     mUnk_1c = 0;
     mUnk_20 = 0;
@@ -1997,7 +1997,7 @@ s32 ScrollBarCtrl::func_v5(u32 b, u32 c) {
     return -1;
 }
 
-DictionaryScrollBarCtrl::DictionaryScrollBarCtrl(s32 a) : UnkStruct_020eb828(a) {
+DictionaryScrollBarCtrl::DictionaryScrollBarCtrl(s32 a) : ScrollBarBase(a) {
     s32 i;
     mUnk_1c = 0;
     mUnk_20 = 0;

@@ -533,7 +533,7 @@ Unk02003260A *func_0205abc8(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
     s.mUnk_0c = u.z;
     s.mUnk_10 = e->mUnk_08;
     s.mUnk_12 = f;
-    o = (Unk02003260A *) new (func_020038b0(data_020f1884)) UnkStruct_020b0264(&s, (Unk02003260C *) e, 0);
+    o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, (Unk02003260C *) e, 0);
     func_02007830(&a->mUnk_1c, o);
     return o;
 }

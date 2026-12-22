@@ -3512,7 +3512,7 @@ s32 Unk020fb90c::func_ov002_02106d04(s32 b) {
             return r;
         }
     }
-    ((ZSortCamera *) mUnk_20)->func_02053b28(b);
+    ((UnkStruct_02053f40 *) mUnk_20)->func_02053b28(b);
 }
 
 s32 ModeField::func_ov002_02106cd8(s32 b, s32 c) {
@@ -6487,7 +6487,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     }
                     {
                         UnkStruct_0204774c *p = func_020a60fc(a->mUnk_428);
-                        ZSortCamera *q = (ZSortCamera *) data_020f44bc->mUnk_6f18;
+                        UnkStruct_02053f40 *q = (UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18;
                         Vec3 m;
                         func_020b1468(&m, 0x11000, 0, 0xc800);
                         func_ov002_021001a4_inline19(&m, p->mUnk_19ec);
@@ -6920,8 +6920,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     k.mUnk_0c = v.z;
                     k.mUnk_10 = 0;
                     k.mUnk_12 = 0;
-                    a->mUnk_630 =
-                        new (func_020038b0(data_020f1884)) UnkStruct_020b0264(&k, (Unk02003260C *) p->mUnk_2f8, p);
+                    a->mUnk_630 = new (func_020038b0(data_020f1884)) Item(&k, (Unk02003260C *) p->mUnk_2f8, p);
                 }
                 a->mUnk_08 = 1;
                 break;
@@ -10580,7 +10579,7 @@ void Unk020fb90c::func_ov002_020fb14c() {
         }
     }
     mUnk_5dc = func_0204774c(data_020f44bc, &b);
-    ZSortCamera *o = (ZSortCamera *) data_020f44bc->mUnk_6f18;
+    UnkStruct_02053f40 *o = (UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18;
     Vec3 u;
     Vec3 t = mUnk_5dc->mUnk_19ec;
     u.x = t.x;
@@ -10719,7 +10718,7 @@ BOOL UnkStruct_020fae10::func_ov002_020fad88() {
 }
 
 void UnkStruct_020fae10::func_ov002_020faa4c() {
-    ZSortCamera *r4 = (ZSortCamera *) data_020f44bc->mUnk_6f18;
+    UnkStruct_02053f40 *r4 = (UnkStruct_02053f40 *) data_020f44bc->mUnk_6f18;
     if (mUnk_9c == 0) {
         func_020201cc(data_020f18c8, 5);
     } else if (mUnk_9c == 6) {

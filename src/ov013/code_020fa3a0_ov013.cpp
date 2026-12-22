@@ -1312,7 +1312,7 @@ void CommuScrollBarCtrl::CommuArrowObj::func_ov013_021054b0() {
     func_0208fdcc(this, 0);
 }
 
-CommuScrollBarCtrl::CommuScrollBarCtrl(s32 a) : UnkStruct_020eb828(a) {
+CommuScrollBarCtrl::CommuScrollBarCtrl(s32 a) : ScrollBarBase(a) {
     s32 i;
     mUnk_1c = 0;
     for (i = 0; i < 4; i++) {

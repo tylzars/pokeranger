@@ -115,7 +115,7 @@ struct Unk0210b130A {
 
 struct Unk02003260A;
 struct Billboard;
-class UnkStruct_020b0264;
+class Item;
 class UnkStruct_020b2690;
 
 struct Unk020fb90c;
@@ -218,7 +218,7 @@ class MapSnatch;
 class Map;
 
 struct Unk020af558A;
-class ZSortCamera;
+class UnkStruct_02053f40;
 class UnkStruct_020fae10;
 class ModeField;
 
@@ -462,7 +462,7 @@ struct Unk020fb90c {
     union {
         /* 020 */ s32 mUnk_20;
         /* 020 */ u8 *mUnk_20B;
-        /* 020 */ ZSortCamera *mUnk_20C;
+        /* 020 */ UnkStruct_02053f40 *mUnk_20C;
     };
     /* 024 */ UnkStruct_020b7ac8 mUnk_24[4];
     /* 064 */ s32 mUnk_64;
@@ -653,7 +653,7 @@ struct Unk020fb90c {
     /* 628 */ u16 mUnk_628;
     /* 62a */ u16 mUnk_62a;
     /* 62c */ s32 mUnk_62c;
-    /* 630 */ UnkStruct_020b0264 *mUnk_630;
+    /* 630 */ Item *mUnk_630;
     /* 634 */ s32 mUnk_634;
     /* 638 */ s32 mUnk_638;
     /* 63c */ s32 mUnk_63c;

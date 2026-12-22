@@ -97,7 +97,7 @@ class MapSpecial;
 struct Unk02048accH;
 class Map;
 class UnkStruct_020346f0;
-class ZSortCamera;
+class UnkStruct_02053f40;
 struct Unk020346f0C;
 struct CaptureLine;
 struct Unk02059db8E;
@@ -436,7 +436,7 @@ public:
     virtual s32 vfunc_4();
     virtual void vfunc_5();
     virtual void vfunc_6();
-    virtual void vfunc_7(ZSortCamera *a);
+    virtual void vfunc_7(UnkStruct_02053f40 *a);
     virtual void vfunc_8();
     virtual void vfunc_9();
     virtual Unk020346f0C *vfunc_10();
@@ -553,7 +553,7 @@ public:
     s32 func_02047350();
     s32 func_0204735c();
     s32 func_02047364();
-    s32 func_020475a4(ZSortCamera *a, s32 b);
+    s32 func_020475a4(UnkStruct_02053f40 *a, s32 b);
     s32 func_020475d4();
     void func_02047234();
     void func_02047238();
@@ -775,7 +775,7 @@ public:
     virtual s32 vfunc_81(UnkStruct_020346f0 *a);
     virtual s32 vfunc_3();
     virtual void vfunc_6();
-    virtual void vfunc_7(ZSortCamera *a);
+    virtual void vfunc_7(UnkStruct_02053f40 *a);
     int func_02049e1c(UnkStruct_020346f0 *a);
     int func_0204ac68();
     s32 *func_0204736c();

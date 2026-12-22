@@ -343,9 +343,9 @@ void func_0208cd80(MenuCompeTimer *a, s32 b);
 void func_0208ce24(MenuCompeTimer *a);
 void func_0208cf98(MenuCompeTimer *a, s32 b);
 
-class UnkStruct_020eb828 {
+class ScrollBarBase {
 public:
-    UnkStruct_020eb828(s32 a) : mUnk_04() {
+    ScrollBarBase(s32 a) : mUnk_04() {
         mUnk_14 = 0;
         mUnk_15 = 0;
         mUnk_16 = a;
@@ -374,7 +374,7 @@ public:
     /* 1b */ u8 mUnk_1b;
 };
 
-class DictionaryScrollBarCtrl : public UnkStruct_020eb828 {
+class DictionaryScrollBarCtrl : public ScrollBarBase {
 public:
     DictionaryScrollBarCtrl(s32 a);
     ~DictionaryScrollBarCtrl();
@@ -524,9 +524,9 @@ struct Unk020737c8B {
 };
 
 class UnkStruct_0206fe3c;
-class UnkStruct_020eb828;
+class ScrollBarBase;
 
-class ScrollBarCtrl : public UnkStruct_020eb828 {
+class ScrollBarCtrl : public ScrollBarBase {
 public:
     ScrollBarCtrl(s32 a);
     ~ScrollBarCtrl();
@@ -545,11 +545,11 @@ public:
 
 void func_0208daf4(UnkStruct_0206fe3c *a, s32 b, s32 c, s32 d);
 void func_0208db1c(UnkStruct_0206fe3c *a, s32 b);
-u8 func_0208db44(UnkStruct_020eb828 *a, u32 b, s32 c, s32 d);
-s32 func_0208dba8(UnkStruct_020eb828 *a, s32 b);
-s32 func_0208dbd4(UnkStruct_020eb828 *a, s32 b);
-void func_0208dc04(UnkStruct_020eb828 *a, u8 b, u8 c);
-void func_0208dc20(UnkStruct_020eb828 *a, s32 b, s32 c);
+u8 func_0208db44(ScrollBarBase *a, u32 b, s32 c, s32 d);
+s32 func_0208dba8(ScrollBarBase *a, s32 b);
+s32 func_0208dbd4(ScrollBarBase *a, s32 b);
+void func_0208dc04(ScrollBarBase *a, u8 b, u8 c);
+void func_0208dc20(ScrollBarBase *a, s32 b, s32 c);
 
 #include "main/code_020295fc.h"
 
