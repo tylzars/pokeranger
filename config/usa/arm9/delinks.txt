@@ -8,6 +8,14 @@
     .bss        start:0x020f16a0 end:0x020fa3a0 kind:bss align:32
 
 // provisional: file name and boundaries
+src/main/bios_calls.s:
+    .text       start:0x02000000 end:0x02000800
+
+// provisional: file name and boundaries
+src/main/entry.s:
+    .text       start:0x02000800 end:0x02000934
+
+// provisional: file name and boundaries
 src/main/backward_decompress_and_autoload.s:
     complete
     .text       start:0x02000934 end:0x02000a58
@@ -4513,6 +4521,10 @@ libs/NitroSDK/mi/src/code_020c833c.c:
     .text       start:0x020c833c end:0x020c87c4
 
 // provisional: file name and boundaries
+libs/NitroSDK/mi/src/asm_020c87c4.s:
+    .text       start:0x020c87c4 end:0x020c87d8
+
+// provisional: file name and boundaries
 libs/NitroSDK/mi/src/cpu_copy_fill.s:
     complete
     .text       start:0x020c87d8 end:0x020c883c
@@ -5242,9 +5254,17 @@ libs/msl/src/float_compare.s:
     .text       start:0x020d772c end:0x020d7a1c
 
 // provisional: file name and boundaries
+libs/msl/src/asm_020d7a1c.s:
+    .text       start:0x020d7a1c end:0x020d7b3c
+
+// provisional: file name and boundaries
 libs/msl/src/asm_020d7b3c.s:
     complete
     .text       start:0x020d7b3c end:0x020d7c4c
+
+// provisional: file name and boundaries
+libs/msl/src/asm_020d7c4c.s:
+    .text       start:0x020d7c4c end:0x020d7cd0
 
 // provisional: file name and boundaries
 libs/msl/src/asm_020d7cd0.s:
@@ -5252,8 +5272,16 @@ libs/msl/src/asm_020d7cd0.s:
     .text       start:0x020d7cd0 end:0x020d7de0
 
 // provisional: file name and boundaries
+libs/msl/src/asm_020d7de0.s:
+    .text       start:0x020d7de0 end:0x020d7e78
+
+// provisional: file name and boundaries
 libs/msl/src/asm_020d7e78.s:
     .text       start:0x020d7e78 end:0x020d7f88
+
+// provisional: file name and boundaries
+libs/msl/src/asm_020d7f88.s:
+    .text       start:0x020d7f88 end:0x020d8020
 
 // provisional: file name and boundaries
 libs/msl/src/double_compare_unordered.s:
@@ -5268,6 +5296,10 @@ libs/msl/src/float_int_convert_multiply.s:
 libs/msl/src/float_subtract_int64_muldiv.s:
     complete
     .text       start:0x020d89ac end:0x020d8bb4
+
+// provisional: file name and boundaries
+libs/msl/src/asm_020d8bb4.s:
+    .text       start:0x020d8bb4 end:0x020d8bd4
 
 // provisional: file name and boundaries
 libs/msl/src/signed_unsigned_division.s:

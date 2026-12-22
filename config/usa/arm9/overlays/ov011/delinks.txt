@@ -9,5 +9,9 @@ src/ov011/code_020fa3a0_ov011.cpp:
     .text       start:0x020fa3a0 end:0x020fb024
 
 // provisional: file name and boundaries
+src/ov011/asm_020fb024.s:
+    .text       start:0x020fb024 end:0x020fb030
+
+// provisional: file name and boundaries
 src/ov011/code_020fb030.cpp:
     .text       start:0x020fb030 end:0x020fb060

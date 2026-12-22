@@ -19,3 +19,7 @@ src/ov001/code_020fac00_ov001.cpp:
     .rodata     start:0x020feafc end:0x020febc0
     .data       start:0x020feef4 end:0x020ff620
     .bss        start:0x020ff620 end:0x020ff640
+
+// provisional: file name and boundaries
+src/ov001/asm_020feaf0.s:
+    .text       start:0x020feaf0 end:0x020feafc

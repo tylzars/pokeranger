@@ -17,3 +17,7 @@ src/ov000/code_020fca74.cpp:
     .rodata     start:0x02100fc4 end:0x02101088
     .data       start:0x02101788 end:0x02101ec0
     .bss        start:0x02101ec4 end:0x02101ee0
+
+// provisional: file name and boundaries
+src/ov000/asm_02100fa0.s:
+    .text       start:0x02100fa0 end:0x02100fac
