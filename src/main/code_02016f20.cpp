@@ -26,53 +26,53 @@ static inline UnkStruct_02007bc4 *func_02017b74_inline(Unk02017a30 *a, u32 b) {
     return 0;
 }
 
-s32 func_02017984(Unk02017a30 *a) {
-    Unk020f18ac *g = data_020f18ac;
-    s32 r = (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9ee;
-    if (func_02017a04(a) != -1) {
-        r++;
+s32 func_02017984(Unk02017a30 *party) {
+    Unk020f18ac *game = data_020f18ac;
+    s32 limit = (game->mUnk_56ec + game->mUnk_56e6[party->mUnk_00])->mUnk_9ee;
+    if (func_02017a04(party) != -1) {
+        limit++;
     }
-    if (func_020179d8(a) != -1) {
-        r++;
+    if (func_020179d8(party) != -1) {
+        limit++;
     }
-    return r;
+    return limit;
 }
 
-s32 func_0201795c(Unk02017a30 *a) {
-    s32 n = 0;
+s32 func_0201795c(Unk02017a30 *party) {
+    s32 count = 0;
     u32 i;
-    for (i = 0; i < a->mUnk_20; i++) {
-        if (a->mUnk_24[i].mUnk_00 == 1) {
-            n++;
+    for (i = 0; i < party->mUnk_20; i++) {
+        if (party->mUnk_24[i].mUnk_00 == 1) {
+            count++;
         }
     }
-    return n;
+    return count;
 }
 
-s32 func_020178c4(Unk02017a30 *a) {
-    s32 n = 0;
+s32 func_020178c4(Unk02017a30 *party) {
+    s32 count = 0;
     u32 i;
-    for (i = 0; i < a->mUnk_20; i++) {
-        if (a->mUnk_24[i].mUnk_00 == 1) {
-            u16 k;
-            if (func_02007818((u8 *) &a->mUnk_24[i] + 4)) {
-                k = func_02017b74_inline(a, i)->mUnk_478;
+    for (i = 0; i < party->mUnk_20; i++) {
+        if (party->mUnk_24[i].mUnk_00 == 1) {
+            u16 tag;
+            if (func_02007818((u8 *) &party->mUnk_24[i] + 4)) {
+                tag = func_02017b74_inline(party, i)->mUnk_478;
             } else {
-                k = a->mUnk_24[i].mUnk_0e;
+                tag = party->mUnk_24[i].mUnk_0e;
             }
-            if (k != 0xff00) {
-                if (func_02007818((u8 *) &a->mUnk_24[i] + 4)) {
-                    k = func_02017b74_inline(a, i)->mUnk_478;
+            if (tag != 0xff00) {
+                if (func_02007818((u8 *) &party->mUnk_24[i] + 4)) {
+                    tag = func_02017b74_inline(party, i)->mUnk_478;
                 } else {
-                    k = a->mUnk_24[i].mUnk_0e;
+                    tag = party->mUnk_24[i].mUnk_0e;
                 }
-                if (k != 0xff02) {
-                    n++;
+                if (tag != 0xff02) {
+                    count++;
                 }
             }
         }
     }
-    return n;
+    return count;
 }
 
 s32 func_020178b8(Unk02003260A *a) {
@@ -89,63 +89,63 @@ static inline Unk020177fcA func_020177fc_inline(Unk02017a30 *a, u32 b, u32 c) {
     return r;
 }
 
-s32 func_020177fc(Unk02017a30 *a, u32 b) {
-    Unk02017a30B *e = &a->mUnk_24[b];
-    s32 t = e->mUnk_00;
-    if (t == 1) {
-        s32 f;
-        s32 g;
-        UnkStruct_02007bc4 *o;
+s32 func_020177fc(Unk02017a30 *party, u32 index) {
+    Unk02017a30B *member = &party->mUnk_24[index];
+    s32 kind = member->mUnk_00;
+    if (kind == 1) {
+        s32 isPartner;
+        s32 isCandidate;
+        UnkStruct_02007bc4 *character;
         Unk020f398c *p;
-        Unk02017a30D v;
-        f = func_020177fc_inline(a, b, 0xff00);
-        if (f) {
-            g = 0;
-        } else if (t == 1 && a->mUnk_24[b].mUnk_0e == 0xff02) {
-            g = 0;
-        } else if (t == 1 && a->mUnk_24[b].mUnk_34.mUnk_31 == 0) {
-            g = 1;
+        Unk02017a30D saved;
+        isPartner = func_020177fc_inline(party, index, 0xff00);
+        if (isPartner) {
+            isCandidate = 0;
+        } else if (kind == 1 && party->mUnk_24[index].mUnk_0e == 0xff02) {
+            isCandidate = 0;
+        } else if (kind == 1 && party->mUnk_24[index].mUnk_34.mUnk_31 == 0) {
+            isCandidate = 1;
         } else {
-            g = 0;
+            isCandidate = 0;
         }
-        if (!g) {
-            return 0;
+        if (!isCandidate) {
+            return FALSE;
         }
-        o = func_02017b74(a, b);
-        if (o) {
+        character = func_02017b74(party, index);
+        if (character) {
             p = data_020f398c;
-            if (func_0202c43c(p, o->vfunc_10())) {
-                return 1;
+            if (func_0202c43c(p, character->vfunc_10())) {
+                return TRUE;
             }
         } else {
-            v = e->mUnk_34.mUnk_00;
+            saved = member->mUnk_34.mUnk_00;
             if (data_020f398c != 0) {
-                if (func_0202c43c(data_020f398c, v.mUnk_00.mUnk_00)) {
-                    return 1;
+                if (func_0202c43c(data_020f398c, saved.mUnk_00.mUnk_00)) {
+                    return TRUE;
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02017794(Unk02017a30 *a, Unk02003260A *b) {
-    s32 i = func_02017af0(a, b);
+s32 func_02017794(Unk02017a30 *party, Unk02003260A *character) {
+    s32 i = func_02017af0(party, character);
     if (i != -1) {
-        return func_020177fc(a, i);
+        return func_020177fc(party, i);
     }
-    if (b->vfunc_08() == 4) {
+    if (character->vfunc_08() == 4) {
         Unk020f398c *p;
-        if (b->mUnk_418 & 0x01000000) {
-            return 0;
+        if (character->mUnk_418 & 0x01000000) {
+            return FALSE;
         }
         p = data_020f398c;
         if (p != 0) {
-            func_0202c43c(p, b->vfunc_10());
-            return 1;
+            func_0202c43c(p, character->vfunc_10());
+            return TRUE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void func_0201772c(Unk02017a30 *a, s32 b, s32 c) {
@@ -171,186 +171,186 @@ void func_0201772c(Unk02017a30 *a, s32 b, s32 c) {
     }
 }
 
-void func_02017708(Unk02017a30 *a, Unk02003260A *b, s32 c) {
-    s32 i = func_02017af0(a, b);
-    if (i != -1) {
-        func_0201772c(a, i, c);
+void func_02017708(Unk02017a30 *party, Unk02003260A *character, s32 enabled) {
+    s32 index = func_02017af0(party, character);
+    if (index != -1) {
+        func_0201772c(party, index, enabled);
     }
 }
 
-s32 func_020176e4(Unk02017a30 *a) {
-    s32 n = 0;
+s32 func_020176e4(Unk02017a30 *party) {
+    s32 count = 0;
     u32 i;
-    for (i = 0; i < a->mUnk_20; i++) {
-        if (func_020177fc(a, i)) {
-            n++;
+    for (i = 0; i < party->mUnk_20; i++) {
+        if (func_020177fc(party, i)) {
+            count++;
         }
     }
-    return n;
+    return count;
 }
 
 enum Unk020175a8E { Unk020175a8E_0 };
 
-s32 Unk02017a30::func_020175a8(Unk020175a8A *b, u16 c, s32 d) {
+s32 Unk02017a30::InsertPlayerMember(Unk020175a8A *source, u16 tag, s32 index) {
     s32 i;
-    if (d == -1) {
-        d = mUnk_20;
+    if (index == -1) {
+        index = mUnk_20;
     }
     if (mUnk_20 == 24) {
         mUnk_20 = 23;
     }
-    for (i = mUnk_20; i >= d; i--) {
+    for (i = mUnk_20; i >= index; i--) {
         mUnk_24[i + 1] = mUnk_24[i];
     }
-    func_02017fd0((Unk02017fd0 *) &mUnk_24[d]);
-    mUnk_24[d].mUnk_00 = 2;
-    mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_00 = b->mUnk_00;
-    mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_04 = b->mUnk_04;
-    mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = b->mUnk_08;
-    mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c = b->mUnk_0c;
-    mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_18 = b->mUnk_18;
+    func_02017fd0((Unk02017fd0 *) &mUnk_24[index]);
+    mUnk_24[index].mUnk_00 = 2;
+    mUnk_24[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_00 = source->mUnk_00;
+    mUnk_24[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_04 = source->mUnk_04;
+    mUnk_24[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = source->mUnk_08;
+    mUnk_24[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c = source->mUnk_0c;
+    mUnk_24[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_18 = source->mUnk_18;
     {
         Unk020175a8E e;
         s32 y;
-        mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = b->mUnk_24;
-        e = (Unk020175a8E) b->mUnk_28.mUnk_00;
-        y = b->mUnk_28.mUnk_04;
-        mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00 = e;
-        mUnk_24[d].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 = y;
+        mUnk_24[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = source->mUnk_24;
+        e = (Unk020175a8E) source->mUnk_28.mUnk_00;
+        y = source->mUnk_28.mUnk_04;
+        mUnk_24[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00 = e;
+        mUnk_24[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 = y;
     }
-    mUnk_24[d].mUnk_0e = c;
+    mUnk_24[index].mUnk_0e = tag;
     mUnk_20++;
-    func_02017a88();
-    return d;
+    AssignMemberIndices();
+    return index;
 }
 
-s32 func_02017450(Unk02017a30 *a, Unk02017450A *b, u16 c, s32 d) {
+s32 func_02017450(Unk02017a30 *party, Unk02017450A *source, u16 tag, s32 index) {
     s32 i;
-    if (d == -1) {
-        d = a->mUnk_20;
+    if (index == -1) {
+        index = party->mUnk_20;
     }
-    if (a->mUnk_20 == 24) {
-        a->mUnk_20 = 23;
+    if (party->mUnk_20 == 24) {
+        party->mUnk_20 = 23;
     }
-    for (i = a->mUnk_20; i >= d; i--) {
-        a->mUnk_24[i + 1] = a->mUnk_24[i];
+    for (i = party->mUnk_20; i >= index; i--) {
+        party->mUnk_24[i + 1] = party->mUnk_24[i];
     }
-    func_02017fd0((Unk02017fd0 *) &a->mUnk_24[d]);
-    a->mUnk_24[d].mUnk_00 = 1;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_00 = b->mUnk_00;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_04 = b->mUnk_04;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_08 = b->mUnk_08;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_0c = b->mUnk_0c;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_18 = b->mUnk_18;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_1c = b->mUnk_1c;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_20 = b->mUnk_20;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_24 = b->mUnk_24;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_26 = b->mUnk_26;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_28 = b->mUnk_28;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_2a = b->mUnk_2a;
-    a->mUnk_24[d].mUnk_34.mUnk_00.mUnk_00.mUnk_2c = b->mUnk_2c;
-    a->mUnk_24[d].mUnk_34.mUnk_30 = 0;
-    a->mUnk_24[d].mUnk_34.mUnk_31 = 0;
-    a->mUnk_24[d].mUnk_0e = c;
-    a->mUnk_20++;
-    a->func_02017a88();
-    return d;
+    func_02017fd0((Unk02017fd0 *) &party->mUnk_24[index]);
+    party->mUnk_24[index].mUnk_00 = 1;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_00 = source->mUnk_00;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_04 = source->mUnk_04;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_08 = source->mUnk_08;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_0c = source->mUnk_0c;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_18 = source->mUnk_18;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_1c = source->mUnk_1c;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_20 = source->mUnk_20;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_24 = source->mUnk_24;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_26 = source->mUnk_26;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_28 = source->mUnk_28;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_2a = source->mUnk_2a;
+    party->mUnk_24[index].mUnk_34.mUnk_00.mUnk_00.mUnk_2c = source->mUnk_2c;
+    party->mUnk_24[index].mUnk_34.mUnk_30 = 0;
+    party->mUnk_24[index].mUnk_34.mUnk_31 = 0;
+    party->mUnk_24[index].mUnk_0e = tag;
+    party->mUnk_20++;
+    party->AssignMemberIndices();
+    return index;
 }
 
-s32 func_02017364(Unk02017a30 *a, Unk02003260A *b, s32 c) {
-    Unk020175a8A t;
-    u16 v[6];
+s32 AddPlayerCharacter(Unk02017a30 *party, Unk02003260A *character, s32 index) {
+    Unk020175a8A entry;
+    u16 zeroes[6];
     s32 i;
     s32 x;
-    s32 k;
+    s32 typeId;
     Unk02059db8E *r;
-    s32 m = b->vfunc_08();
-    if (m != 1 && m == 2) {
-        r = b->mUnk_2f8->mUnk_19e4;
-        t.mUnk_04 = 2;
-        t.mUnk_08 = 0;
-        __clear(v, 12);
-        t.mUnk_0c.mUnk_00[0] = v[0];
-        t.mUnk_0c.mUnk_00[1] = v[1];
-        t.mUnk_0c.mUnk_00[2] = v[2];
-        t.mUnk_0c.mUnk_00[3] = v[3];
-        t.mUnk_0c.mUnk_00[4] = v[4];
-        t.mUnk_0c.mUnk_00[5] = v[5];
-        t.mUnk_00 = a->mUnk_00;
-        t.mUnk_28.mUnk_00s[0] = b->vfunc_10();
-        k = b->vfunc_10();
+    s32 kind = character->vfunc_08();
+    if (kind != 1 && kind == 2) {
+        r = character->mUnk_2f8->mUnk_19e4;
+        entry.mUnk_04 = 2;
+        entry.mUnk_08 = 0;
+        __clear(zeroes, 12);
+        entry.mUnk_0c.mUnk_00[0] = zeroes[0];
+        entry.mUnk_0c.mUnk_00[1] = zeroes[1];
+        entry.mUnk_0c.mUnk_00[2] = zeroes[2];
+        entry.mUnk_0c.mUnk_00[3] = zeroes[3];
+        entry.mUnk_0c.mUnk_00[4] = zeroes[4];
+        entry.mUnk_0c.mUnk_00[5] = zeroes[5];
+        entry.mUnk_00 = party->mUnk_00;
+        entry.mUnk_28.mUnk_00s[0] = character->vfunc_10();
+        typeId = character->vfunc_10();
         x = -1;
-        if (k == x && b->mUnk_48c == 2) {
-            x = b->mUnk_55c;
+        if (typeId == x && character->mUnk_48c == 2) {
+            x = character->mUnk_55c;
         }
-        t.mUnk_28.mUnk_00s[1] = x;
-        t.mUnk_28.mUnk_04 = func_02058cf0(r, b);
-        t.mUnk_18.mUnk_00.x = 0;
-        t.mUnk_18.mUnk_00.y = 0;
-        t.mUnk_18.mUnk_00.z = 0;
-        t.mUnk_24 = 0;
-        i = a->func_020175a8(&t, b->mUnk_478, c);
-        func_02007830((Unk02003260G *) &a->mUnk_24[i].mUnk_04, b);
-        ((UnkStruct_02007bc4 *) b)->vfunc_190(i);
-        b->vfunc_38(a->mUnk_00);
+        entry.mUnk_28.mUnk_00s[1] = x;
+        entry.mUnk_28.mUnk_04 = func_02058cf0(r, character);
+        entry.mUnk_18.mUnk_00.x = 0;
+        entry.mUnk_18.mUnk_00.y = 0;
+        entry.mUnk_18.mUnk_00.z = 0;
+        entry.mUnk_24 = 0;
+        i = party->InsertPlayerMember(&entry, character->mUnk_478, index);
+        func_02007830((Unk02003260G *) &party->mUnk_24[i].mUnk_04, character);
+        ((UnkStruct_02007bc4 *) character)->vfunc_190(i);
+        character->vfunc_38(party->mUnk_00);
         return i;
     }
     return 0;
 }
 
-void func_020172b4(Unk02017a30 *a, u32 b) {
-    for (; b < a->mUnk_20 - 1; b++) {
-        a->mUnk_24[b] = a->mUnk_24[b + 1];
+void func_020172b4(Unk02017a30 *party, u32 index) {
+    for (; index < party->mUnk_20 - 1; index++) {
+        party->mUnk_24[index] = party->mUnk_24[index + 1];
     }
-    func_02017fd0((Unk02017fd0 *) &a->mUnk_24[a->mUnk_20 - 1]);
-    a->mUnk_20--;
-    a->func_02017a88();
+    func_02017fd0((Unk02017fd0 *) &party->mUnk_24[party->mUnk_20 - 1]);
+    party->mUnk_20--;
+    party->AssignMemberIndices();
 }
 
-void func_02017244(Unk02017a30 *a, Unk02003260A *b) {
+void func_02017244(Unk02017a30 *party, Unk02003260A *character) {
     u32 i;
-    for (i = 0; i < a->mUnk_20; i++) {
-        if (func_02017b74_inline(a, i) == b) {
-            func_020172b4(a, i);
-            if (b->vfunc_08() == 2) {
-                b->vfunc_38(-1);
-                ((UnkStruct_02007bc4 *) b)->vfunc_190(0xff);
+    for (i = 0; i < party->mUnk_20; i++) {
+        if (func_02017b74_inline(party, i) == character) {
+            func_020172b4(party, i);
+            if (character->vfunc_08() == 2) {
+                character->vfunc_38(-1);
+                ((UnkStruct_02007bc4 *) character)->vfunc_190(0xff);
             }
             return;
         }
     }
 }
 
-void func_02016f20(Unk02017a30 *a, Unk02003260A *b, s32 c) {
+void MoveMemberToIndex(Unk02017a30 *party, Unk02003260A *character, s32 targetIndex) {
     u32 i;
-    Unk02017a30B t;
-    if (c < 0 && (u32) c >= a->mUnk_20) {
+    Unk02017a30B swapped;
+    if (targetIndex < 0 && (u32) targetIndex >= party->mUnk_20) {
         return;
     }
-    for (i = 0; i < a->mUnk_20; i++) {
-        if (func_02017b74_inline(a, i) == b) {
-            s32 j;
-            t.mUnk_04.mUnk_00 = 0;
-            t.mUnk_14.mUnk_00 = 0;
-            t.mUnk_14.mUnk_08 = 0;
-            t.mUnk_14.mUnk_0c = 0;
-            t.mUnk_14.mUnk_10.x = t.mUnk_14.mUnk_10.y = t.mUnk_14.mUnk_10.z = 0;
-            func_02017fd0((Unk02017fd0 *) &t);
-            j = i;
-            while (c != j) {
-                if (c < j) {
-                    t = a->mUnk_24[j - 1];
-                    a->mUnk_24[j - 1] = a->mUnk_24[j];
-                    a->mUnk_24[j] = t;
-                    j--;
+    for (i = 0; i < party->mUnk_20; i++) {
+        if (func_02017b74_inline(party, i) == character) {
+            s32 current;
+            swapped.mUnk_04.mUnk_00 = 0;
+            swapped.mUnk_14.mUnk_00 = 0;
+            swapped.mUnk_14.mUnk_08 = 0;
+            swapped.mUnk_14.mUnk_0c = 0;
+            swapped.mUnk_14.mUnk_10.x = swapped.mUnk_14.mUnk_10.y = swapped.mUnk_14.mUnk_10.z = 0;
+            func_02017fd0((Unk02017fd0 *) &swapped);
+            current = i;
+            while (targetIndex != current) {
+                if (targetIndex < current) {
+                    swapped = party->mUnk_24[current - 1];
+                    party->mUnk_24[current - 1] = party->mUnk_24[current];
+                    party->mUnk_24[current] = swapped;
+                    current--;
                 } else {
-                    t = a->mUnk_24[j + 1];
-                    a->mUnk_24[j + 1] = a->mUnk_24[j];
-                    a->mUnk_24[j] = t;
-                    j++;
+                    swapped = party->mUnk_24[current + 1];
+                    party->mUnk_24[current + 1] = party->mUnk_24[current];
+                    party->mUnk_24[current] = swapped;
+                    current++;
                 }
             }
-            a->func_02017a88();
+            party->AssignMemberIndices();
             return;
         }
     }

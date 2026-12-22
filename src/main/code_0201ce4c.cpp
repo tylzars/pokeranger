@@ -12,29 +12,30 @@
 Unk0201c9c4::Unk0201c9c4() {
     s32 i;
     Unk020b5214B *p;
-    __cxa_vec_ctor((u8 *) mUnk_030, 8, 16, (void (*)(void *)) func_0201cf30, (void (*)(void *)) func_0201ce48);
-    mUnk_ab0.mUnk_00 = 0;
-    mUnk_ab0.mUnk_04 = 0;
-    mUnk_ab0.mUnk_08 = 0;
-    mUnk_ab0.mUnk_0c = 0;
-    __cxa_vec_ctor((u8 *) mUnk_ac0, 128, 8, (void (*)(void *)) func_0201cf48, (void (*)(void *)) func_0201ce4c);
+    __cxa_vec_ctor((u8 *) mRanges, 8, 16, (void (*)(void *)) ConstructRange, (void (*)(void *)) NopRangeDestructor);
+    mFreeNodes.mUnk_00 = 0;
+    mFreeNodes.mUnk_04 = 0;
+    mFreeNodes.mUnk_08 = NULL;
+    mFreeNodes.mUnk_0c = 0;
+    __cxa_vec_ctor((u8 *) mBlocks, 128, 8, (void (*)(void *)) ConstructRegionBlock,
+                   (void (*)(void *)) NopRegionBlockDestructor);
     data_020f18bc = this;
-    if (mUnk_ab0.mUnk_08 != 0) {
-        func_020b51f8((Unk020b51f8 *) &mUnk_ab0);
+    if (mFreeNodes.mUnk_08 != NULL) {
+        func_020b51f8((Unk020b51f8 *) &mFreeNodes);
     }
-    mUnk_ab0.mUnk_00 = 0;
-    mUnk_ab0.mUnk_04 = 128;
-    p = mUnk_0b0;
+    mFreeNodes.mUnk_00 = 0;
+    mFreeNodes.mUnk_04 = 128;
+    p = mNodes;
     for (i = 0; i < 128; i++) {
-        func_020b5354(&mUnk_ab0, p, 1, 1);
+        func_020b5354(&mFreeNodes, p, 1, 1);
         p++;
     }
 }
 
 Unk0201c9c4::~Unk0201c9c4() {
-    data_020f18bc = 0;
-    __cxa_vec_cleanup((u8 *) mUnk_ac0, 128, 8, (void (*)(void *)) func_0201ce4c);
-    __cxa_vec_cleanup((u8 *) mUnk_030, 8, 16, (void (*)(void *)) func_0201ce48);
+    data_020f18bc = NULL;
+    __cxa_vec_cleanup((u8 *) mBlocks, 128, 8, (void (*)(void *)) NopRegionBlockDestructor);
+    __cxa_vec_cleanup((u8 *) mRanges, 8, 16, (void (*)(void *)) NopRangeDestructor);
 }
 
-void func_0201ce4c() {}
+void NopRegionBlockDestructor() {}

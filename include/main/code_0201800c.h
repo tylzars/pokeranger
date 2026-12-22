@@ -81,11 +81,11 @@ struct Unk0201800cD {
     /* 0x0d */ u8 mUnk_0d;
 };
 
-void func_0201800c(Unk020f18ac *a);
+void SetLocalRecordIndex(Unk020f18ac *game);
 void func_0201802c(u8 *a);
 void func_02018058(Unk020f18ac *a);
 void func_020180f0(Unk020f18ac *a);
 void func_02018188(Unk020f18ac *a);
-void func_02018260(Unk02017a30 *a);
-void func_02018280(Unk02017a30 *a);
-void func_020182c8(Unk02017a30 *a, Unk02014c24 *b);
+void func_02018260(Unk02017a30 *party);
+void func_02018280(Unk02017a30 *party);
+void func_020182c8(Unk02017a30 *party, Unk02014c24 *view);

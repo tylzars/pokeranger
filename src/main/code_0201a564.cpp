@@ -1,19 +1,19 @@
 #include "main/code_0201a564.h"
 #include "main/code_0201a0ac.h"
 
-void func_0201a564(Unk0201a5c8 *a, u32 b, u32 c) {
-    u32 r5 = b & 0xfffff;
-    u32 r4 = b & 0xf00000;
-    u32 r3 = b & 0xf0000000;
-    if (r3 == 0x10000000) {
-        if (r4 != 0) {
-            if (r4 != 0x200000 || a->mUnk_08[r5] >= c) {
-                if (r4 != 0x100000 || a->mUnk_08[r5] <= c) {
+void func_0201a564(Unk0201a5c8 *stats, u32 statId, u32 value) {
+    u32 index = statId & STAT_INDEX_MASK;
+    u32 mode = statId & STAT_KEEP_MASK;
+    u32 type = statId & STAT_TYPE_MASK;
+    if (type == STAT_TYPE_VALUE) {
+        if (mode != 0) {
+            if (mode != STAT_KEEP_MAX || stats->mUnk_08[index] >= value) {
+                if (mode != STAT_KEEP_MIN || stats->mUnk_08[index] <= value) {
                     return;
                 }
             }
         }
-        a->mUnk_08[r5] = c;
-        func_0201a0ac(a, b, 0);
+        stats->mUnk_08[index] = value;
+        UpdateTotalStats(stats, statId, 0);
     }
 }

@@ -9,13 +9,13 @@ static inline UnkStruct_02007bc4 *func_02017b74_inline(Unk02017a30 *a, u32 b) {
     if (func_02007818((u8 *) &a->mUnk_24[b] + 4)) {
         return a->mUnk_24[b].mUnk_04.mUnk_00;
     }
-    return 0;
+    return NULL;
 }
 
-s32 func_02017af0(Unk02017a30 *a, Unk02003260A *b) {
+s32 func_02017af0(Unk02017a30 *party, Unk02003260A *character) {
     u32 i;
-    for (i = 0; i < a->mUnk_20; i++) {
-        if (func_02017b74_inline(a, i) == b) {
+    for (i = 0; i < party->mUnk_20; i++) {
+        if (func_02017b74_inline(party, i) == character) {
             return i;
         }
     }

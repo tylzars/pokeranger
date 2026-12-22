@@ -3,41 +3,41 @@
 
 #pragma thumb on
 
-Unk020b5214B **func_0201cf80(Unk0201cf54 *a, u32 b, s32 c) {
-    Unk020b5214B *x = a->mUnk_020.mUnk_08;
-    Unk020b5214B *y;
-    Unk020b5214B **p;
+Unk020b5214B **func_0201cf80(Unk0201cf54 *allocator, u32 size, s32 useFirst) {
+    Unk020b5214B *node = allocator->mFreeNodes.mUnk_08;
+    Unk020b5214B *block;
+    Unk020b5214B **slot;
     s32 i;
 
-    if (x == 0) {
-        return 0;
+    if (node == NULL) {
+        return NULL;
     }
-    func_020b54bc(x);
-    if (c != 0) {
-        y = func_020b5354(&a->mUnk_000, x, b, 0x20);
+    func_020b54bc(node);
+    if (useFirst != 0) {
+        block = func_020b5354(&allocator->mFirstRange, node, size, 0x20);
     } else {
-        y = func_020b5354(&a->mUnk_010, x, b, 0x20);
+        block = func_020b5354(&allocator->mSecondRange, node, size, 0x20);
     }
-    if (y != 0) {
-        p = a->mUnk_2b0;
+    if (block != NULL) {
+        slot = allocator->mBlocks;
         for (i = 0; i < 32; i++) {
-            if (*p == 0) {
-                *p = y;
-                return p;
+            if (*slot == NULL) {
+                *slot = block;
+                return slot;
             }
-            p++;
+            slot++;
         }
     }
-    func_020b5354(&a->mUnk_020, x, 1, 1);
-    return 0;
+    func_020b5354(&allocator->mFreeNodes, node, 1, 1);
+    return NULL;
 }
 
-void func_0201cf54(Unk0201cf54 *a, Unk020b5214B **b) {
-    if (b != 0) {
-        if (*b != 0) {
-            func_020b54bc(*b);
-            func_020b5354(&a->mUnk_020, *b, 1, 1);
+void func_0201cf54(Unk0201cf54 *allocator, Unk020b5214B **block) {
+    if (block != NULL) {
+        if (*block != NULL) {
+            func_020b54bc(*block);
+            func_020b5354(&allocator->mFreeNodes, *block, 1, 1);
         }
-        *b = 0;
+        *block = NULL;
     }
 }

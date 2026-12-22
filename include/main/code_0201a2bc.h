@@ -12,4 +12,4 @@ struct Unk0201a2bc {
     /* 0x7c */ Unk0201a2bcB mUnk_7c[1];
 };
 
-u64 func_0201a2bc(Unk0201a2bc *a, u32 b);
+u64 GetStat64(Unk0201a2bc *stats, u32 statId);

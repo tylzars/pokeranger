@@ -6,19 +6,19 @@
 
 #pragma thumb on
 
-void Unk02017a30::func_02017a88() {
+void Unk02017a30::AssignMemberIndices() {
     u32 i;
-    s32 f = 0;
+    s32 changed = 0;
     for (i = 0; i < mUnk_20; i++) {
         UnkStruct_02007bc4 *o = func_02017b74(this, i);
         if (o != 0) {
             if (i != o->vfunc_18c()) {
                 o->vfunc_190(i);
-                f = 1;
+                changed = 1;
             }
         }
     }
-    if (f != 0) {
-        func_02017adc((Unk02017adc *) this);
+    if (changed != 0) {
+        ClampStillFrames((Unk02017adc *) this);
     }
 }

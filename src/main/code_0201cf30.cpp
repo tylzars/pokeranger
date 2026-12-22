@@ -2,9 +2,9 @@
 
 #pragma thumb off
 
-void func_0201cf30(Unk0201cf30 *a) {
-    a->mUnk_00 = 0;
-    a->mUnk_04 = 0;
-    a->mUnk_08 = 0;
-    a->mUnk_0c = 0;
+void ConstructRange(Unk0201cf30 *range) {
+    range->mUnk_00 = 0;
+    range->mUnk_04 = 0;
+    range->mUnk_08 = 0;
+    range->mUnk_0c = 0;
 }

@@ -272,7 +272,7 @@ ModeDistselectInit::ModeDistselectInit() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     func_020b5600((Unk020b5504 *) data_020f5004, 0x20000, 0x10000);
-    func_0201ce14(data_020f18bc, 0, 0, 0x4000, 0x8000, 0x8000, 0xc000, 0xc000, 0x10000);
+    SetRegionRanges(data_020f18bc, 0, 0, 0x4000, 0x8000, 0x8000, 0xc000, 0xc000, 0x10000);
     func_0201cff4(data_020f18c0);
     func_020b1074(1, func_ov007_020fafb4);
 }

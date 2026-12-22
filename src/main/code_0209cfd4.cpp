@@ -138,7 +138,7 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
         case 13: {
             Unk02003260A *o = func_02003758(data_020f1884, a->mUnk_34[a->mUnk_28--]);
             if (o != 0) {
-                func_02016f20(&data_020f18ac->mUnk_60dc[a->mUnk_160], o, a->mUnk_34[a->mUnk_28--]);
+                MoveMemberToIndex(&data_020f18ac->mUnk_60dc[a->mUnk_160], o, a->mUnk_34[a->mUnk_28--]);
             }
             a->mUnk_34[++a->mUnk_28] = 0;
             break;

@@ -1,7 +1,7 @@
 #include "main/code_02017adc.h"
 
-void func_02017adc(Unk02017adc *a) {
-    if (a->mUnk_9e8 > 40) {
-        a->mUnk_9e8 = 40;
+void ClampStillFrames(Unk02017adc *party) {
+    if (party->mUnk_9e8 > 40) {
+        party->mUnk_9e8 = 40;
     }
 }

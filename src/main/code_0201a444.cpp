@@ -1,28 +1,31 @@
 #include "main/code_0201a444.h"
 #include "main/code_0201a0ac.h"
 
-void func_0201a444(Unk0201a5c8 *a, u32 b, u32 c, u32 d) {
-    u32 e;
-    u32 f;
-    u32 g;
+void SetStatEntry(Unk0201a5c8 *stats, u32 statId, u32 entry, u32 value) {
+    u32 index;
+    u32 type;
+    u32 mode;
 
-    e = b & 0xfffff;
-    f = b & 0xf0000000;
-    g = b & 0xf00000;
-    if (f == 0x20000000) {
-        if (g == 0 || (g == 0x200000 && (&a->mUnk_ac[c])[e] < d) || (g == 0x100000 && (&a->mUnk_ac[c])[e] > d)) {
-            (&a->mUnk_ac[c])[e] = d;
-            func_0201a0ac(a, b, c);
+    index = statId & STAT_INDEX_MASK;
+    type = statId & STAT_TYPE_MASK;
+    mode = statId & STAT_KEEP_MASK;
+    if (type == 0x20000000) {
+        if (mode == 0 || (mode == STAT_KEEP_MAX && (&stats->mUnk_ac[entry])[index] < value) ||
+            (mode == STAT_KEEP_MIN && (&stats->mUnk_ac[entry])[index] > value)) {
+            (&stats->mUnk_ac[entry])[index] = value;
+            UpdateTotalStats(stats, statId, entry);
         }
-    } else if (f == 0x30000000) {
-        if (g == 0 || (g == 0x200000 && (&a->mUnk_f8[c])[e] < d) || (g == 0x100000 && (&a->mUnk_f8[c])[e] > d)) {
-            (&a->mUnk_f8[c])[e] = d;
-            func_0201a0ac(a, b, c);
+    } else if (type == 0x30000000) {
+        if (mode == 0 || (mode == STAT_KEEP_MAX && (&stats->mUnk_f8[entry])[index] < value) ||
+            (mode == STAT_KEEP_MIN && (&stats->mUnk_f8[entry])[index] > value)) {
+            (&stats->mUnk_f8[entry])[index] = value;
+            UpdateTotalStats(stats, statId, entry);
         }
-    } else if (f == 0x40000000) {
-        if (g == 0 || (g == 0x200000 && (&a->mUnk_450[c])[e] < d) || (g == 0x100000 && (&a->mUnk_450[c])[e] > d)) {
-            (&a->mUnk_450[c])[e] = d;
-            func_0201a0ac(a, b, c);
+    } else if (type == 0x40000000) {
+        if (mode == 0 || (mode == STAT_KEEP_MAX && (&stats->mUnk_450[entry])[index] < value) ||
+            (mode == STAT_KEEP_MIN && (&stats->mUnk_450[entry])[index] > value)) {
+            (&stats->mUnk_450[entry])[index] = value;
+            UpdateTotalStats(stats, statId, entry);
         }
     }
 }

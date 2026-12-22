@@ -7,57 +7,59 @@
 
 enum Unk0201c324A { Unk0201c324A_0 };
 
-void func_0201c324(void *a, u32 b, u32 c) {
-    u32 v1 = b & 0xffff0000;
-    u32 v2 = b & 0xffff;
-    if (v1 == 0) {
+void func_0201c324(void *a, u32 variableId, u32 value) {
+    u32 scope = variableId & 0xffff0000;
+    u32 index = variableId & 0xffff;
+    if (scope == 0) {
         return;
     }
-    if (v1 == 0x01000000) {
+    if (scope == 0x01000000) {
         return;
     }
-    if (v1 == 0x00010000) {
-        data_020f18b4->mUnk_004[v2 & 0xffff] = c;
-    } else if (v1 == 0x00020000) {
-        data_020f18b4->mUnk_084[0][v2 & 0xffff] = c;
-    } else if (v1 == 0x00040000) {
-        data_020f18b4->mUnk_084[0][v2 & 0xffff] = c;
-    } else if (v1 == 0x00080000) {
-        Unk0201c324A k = (Unk0201c324A) ((v2 & 0xffff) * 4);
-        *(u32 *) ((s32) k + (u32) data_020f18b4 + 0x84) = c;
-    } else if (v1 == 0x00100000) {
-        data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4]].mUnk_024[v2 & 0xffff] = c;
-    } else if (v1 == 0x00200000) {
-        (data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4])->func_020194d4(b, c);
+    if (scope == 0x00010000) {
+        data_020f18b4->mUnk_004[index & 0xffff] = value;
+    } else if (scope == 0x00020000) {
+        data_020f18b4->mUnk_084[0][index & 0xffff] = value;
+    } else if (scope == 0x00040000) {
+        data_020f18b4->mUnk_084[0][index & 0xffff] = value;
+    } else if (scope == 0x00080000) {
+        Unk0201c324A k = (Unk0201c324A) ((index & 0xffff) * 4);
+        *(u32 *) ((s32) k + (u32) data_020f18b4 + 0x84) = value;
+    } else if (scope == 0x00100000) {
+        data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4]].mUnk_024[index & 0xffff] = value;
+    } else if (scope == 0x00200000) {
+        (data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4])
+            ->SetItemFlag(variableId, value);
     }
 }
 
-s32 func_0201c21c(void *a, u32 b) {
-    u32 v1 = b & 0xffff0000;
-    u32 v2 = b & 0xffff;
-    if (v1 == 0) {
+s32 func_0201c21c(void *a, u32 variableId) {
+    u32 scope = variableId & 0xffff0000;
+    u32 index = variableId & 0xffff;
+    if (scope == 0) {
         return 0;
     }
-    if (v1 == 0x01000000) {
+    if (scope == 0x01000000) {
         return 0;
     }
-    if (v1 == 0x00010000) {
-        return data_020f18b4->mUnk_004[v2 & 0xffff];
+    if (scope == 0x00010000) {
+        return data_020f18b4->mUnk_004[index & 0xffff];
     }
-    if (v1 == 0x00020000) {
-        return data_020f18b4->mUnk_084[data_020f18ac->mUnk_56e4][v2 & 0xffff];
+    if (scope == 0x00020000) {
+        return data_020f18b4->mUnk_084[data_020f18ac->mUnk_56e4][index & 0xffff];
     }
-    if (v1 == 0x00040000) {
-        return data_020f18b4->mUnk_084[0][v2 & 0xffff];
+    if (scope == 0x00040000) {
+        return data_020f18b4->mUnk_084[0][index & 0xffff];
     }
-    if (v1 == 0x00080000) {
+    if (scope == 0x00080000) {
         return 0;
     }
-    if (v1 == 0x00100000) {
-        return data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4]].mUnk_024[v2 & 0xffff];
+    if (scope == 0x00100000) {
+        return data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4]].mUnk_024[index & 0xffff];
     }
-    if (v1 == 0x00200000) {
-        return (data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4])->func_020194b0(b);
+    if (scope == 0x00200000) {
+        return (data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4])
+            ->GetItemFlag(variableId);
     }
     return 0;
 }

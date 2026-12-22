@@ -105,7 +105,7 @@ s32 func_020a53b0(s32 a) {
             r = 0;
             break;
         case 1:
-            r = (s32) (func_0201a2bc((Unk0201a2bc *) data_020f18b0, 0x13000000) / 60);
+            r = (s32) (GetStat64((Unk0201a2bc *) data_020f18b0, 0x13000000) / 60);
             break;
         case 2: {
             s64 t = func_0201a180(data_020f18b0, 0x14000000);

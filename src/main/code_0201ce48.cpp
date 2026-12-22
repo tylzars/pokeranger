@@ -2,4 +2,4 @@
 
 #pragma thumb off
 
-void func_0201ce48() {}
+void NopRangeDestructor() {}

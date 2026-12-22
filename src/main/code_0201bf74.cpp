@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-s32 func_0201bf74(Unk02003260A *p0, Unk0201b854D *p1, Vec3 *p2, Vec3 *p3) {
+s32 IsPointInTrigger(Unk02003260A *p0, Unk0201b854D *trigger, Vec3 *origin, Vec3 *point) {
     Vec3 a;
     Vec3 b;
     Vec3 c;
@@ -32,57 +32,57 @@ s32 func_0201bf74(Unk02003260A *p0, Unk0201b854D *p1, Vec3 *p2, Vec3 *p3) {
     c.x = c.y = c.z = 0;
     d.x = d.y = d.z = 0;
     e.x = e.y = e.z = 0;
-    e.x = p2->x + (p1->mUnk_08[0] << 9);
-    e.y = p2->y;
-    e.z = p2->z + (p1->mUnk_08[1] << 9);
-    c.x = p2->x + (p1->mUnk_08[2] << 9);
-    c.y = p2->y;
-    c.z = p2->z + (p1->mUnk_08[3] << 9);
+    e.x = origin->x + (trigger->mCorners[0] << 9);
+    e.y = origin->y;
+    e.z = origin->z + (trigger->mCorners[1] << 9);
+    c.x = origin->x + (trigger->mCorners[2] << 9);
+    c.y = origin->y;
+    c.z = origin->z + (trigger->mCorners[3] << 9);
     g1 = c;
     f1 = *func_020b141c(&g1, &e);
     func_020b144c(&a, &f1);
-    i1 = *p3;
+    i1 = *point;
     h1 = *func_020b141c(&i1, &e);
     func_020b144c(&b, &h1);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {
-        return 0;
+        return FALSE;
     }
-    d.x = p2->x + (p1->mUnk_08[4] << 9);
-    d.y = p2->y;
-    d.z = p2->z + (p1->mUnk_08[5] << 9);
+    d.x = origin->x + (trigger->mCorners[4] << 9);
+    d.y = origin->y;
+    d.z = origin->z + (trigger->mCorners[5] << 9);
     g2 = d;
     f2 = *func_020b141c(&g2, &c);
     func_020b144c(&a, &f2);
-    i2 = *p3;
+    i2 = *point;
     h2 = *func_020b141c(&i2, &c);
     func_020b144c(&b, &h2);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {
-        return 0;
+        return FALSE;
     }
-    c.x = p2->x + (p1->mUnk_08[6] << 9);
-    c.y = p2->y;
-    c.z = p2->z + (p1->mUnk_08[7] << 9);
+    c.x = origin->x + (trigger->mCorners[6] << 9);
+    c.y = origin->y;
+    c.z = origin->z + (trigger->mCorners[7] << 9);
     g3 = c;
     f3 = *func_020b141c(&g3, &d);
     func_020b144c(&a, &f3);
-    i3 = *p3;
+    i3 = *point;
     h3 = *func_020b141c(&i3, &d);
     func_020b144c(&b, &h3);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {
-        return 0;
+        return FALSE;
     }
     g4 = e;
     f4 = *func_020b141c(&g4, &c);
     func_020b144c(&a, &f4);
-    i4 = *p3;
+    i4 = *point;
     h4 = *func_020b141c(&i4, &c);
     func_020b144c(&b, &h4);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }

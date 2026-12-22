@@ -3,4 +3,4 @@
 #include "types.h"
 #include "main/code_0201c9c4.h"
 
-void func_0201c978(Unk0201c9c4 *a, Unk020b5214B **b);
+void FreeRegionBlock(Unk0201c9c4 *allocator, Unk020b5214B **block);

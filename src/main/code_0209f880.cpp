@@ -106,7 +106,7 @@ s32 func_0209f880(UnkStruct_020a2fb4 *a) {
                 a->mUnk_34[++a->mUnk_28] = func_02003810(data_020f1884, (s32) o);
                 break;
             }
-            func_02017364(&data_020f18ac->mUnk_60dc[a->mUnk_160], o, -1);
+            AddPlayerCharacter(&data_020f18ac->mUnk_60dc[a->mUnk_160], o, -1);
             a->mUnk_34[++a->mUnk_28] = func_02003810(data_020f1884, (s32) o);
             break;
         case 12:

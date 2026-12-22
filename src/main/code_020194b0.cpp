@@ -11,7 +11,7 @@ u32 func_020194f4(Unk020194b0 *a) {
     return 0;
 }
 
-void Unk020194b0::func_020194d4(u32 b, u32 c) {
+void Unk020194b0::SetItemFlag(u32 b, u32 c) {
     if (b != 0) {
         b &= 0xffff;
         if (b != 0) {
@@ -20,7 +20,7 @@ void Unk020194b0::func_020194d4(u32 b, u32 c) {
     }
 }
 
-u32 Unk020194b0::func_020194b0(u32 b) {
+u32 Unk020194b0::GetItemFlag(u32 b) {
     if (b != 0) {
         b &= 0xffff;
         if (b != 0) {

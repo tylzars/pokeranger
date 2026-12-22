@@ -1,24 +1,24 @@
 #include "main/code_0201a3d8.h"
 #include "main/code_0201a0ac.h"
 
-void func_0201a3d8(Unk0201a5c8 *a, u32 b, u32 c) {
-    u32 d;
-    u32 e;
-    u32 f;
-    u32 g;
-    u32 *p;
+void func_0201a3d8(Unk0201a5c8 *stats, u32 statId, u32 value) {
+    u32 index;
+    u32 mode;
+    u32 type;
+    u32 current;
+    u32 *slot;
 
-    d = b & 0xfffff;
-    e = b & 0xf00000;
-    f = b & 0xf0000000;
-    if (f != 0x10000000) {
+    index = statId & STAT_INDEX_MASK;
+    mode = statId & STAT_KEEP_MASK;
+    type = statId & STAT_TYPE_MASK;
+    if (type != STAT_TYPE_VALUE) {
         return;
     }
-    p = &a->mUnk_08[d];
-    g = *p;
-    c = c + g;
-    if (e == 0 || (e == 0x200000 && g < c) || (e == 0x100000 && g > c)) {
-        *p = c;
-        func_0201a0ac(a, b, 0);
+    slot = &stats->mUnk_08[index];
+    current = *slot;
+    value = value + current;
+    if (mode == 0 || (mode == STAT_KEEP_MAX && current < value) || (mode == STAT_KEEP_MIN && current > value)) {
+        *slot = value;
+        UpdateTotalStats(stats, statId, 0);
     }
 }

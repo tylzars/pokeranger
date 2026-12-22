@@ -74,7 +74,7 @@ ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
     DC_FlushRange(&mUnk_3c, 0x56e0);
     func_020202dc(this, 1);
     func_02020294(this, 1);
-    func_0201ce14(data_020f18bc, 0x4000, 0x8000, 0xc000, 0x10000, 0, 0, 0, 0);
+    SetRegionRanges(data_020f18bc, 0x4000, 0x8000, 0xc000, 0x10000, 0, 0, 0, 0);
     func_0201cff4(data_020f18c0);
 }
 

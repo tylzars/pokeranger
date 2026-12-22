@@ -6,55 +6,56 @@
 
 #pragma thumb on
 
-void func_0201d0d4(u32 *a) {
-    *a = 0;
+void ConstructBlockSlot(u32 *slot) {
+    *slot = 0;
 }
 
 Unk0201cf54::Unk0201cf54() {
     s32 i;
     Unk020b5214B *p;
-    mUnk_000.mUnk_00 = 0;
-    mUnk_000.mUnk_04 = 0;
-    mUnk_000.mUnk_08 = 0;
-    mUnk_000.mUnk_0c = 0;
-    mUnk_010.mUnk_00 = 0;
-    mUnk_010.mUnk_04 = 0;
-    mUnk_010.mUnk_08 = 0;
-    mUnk_010.mUnk_0c = 0;
-    mUnk_020.mUnk_00 = 0;
-    mUnk_020.mUnk_04 = 0;
-    mUnk_020.mUnk_08 = 0;
-    mUnk_020.mUnk_0c = 0;
-    __cxa_vec_ctor((u8 *) mUnk_2b0, 32, 4, (void (*)(void *)) func_0201d0d4, (void (*)(void *)) func_0201d028);
+    mFirstRange.mUnk_00 = 0;
+    mFirstRange.mUnk_04 = 0;
+    mFirstRange.mUnk_08 = NULL;
+    mFirstRange.mUnk_0c = 0;
+    mSecondRange.mUnk_00 = 0;
+    mSecondRange.mUnk_04 = 0;
+    mSecondRange.mUnk_08 = NULL;
+    mSecondRange.mUnk_0c = 0;
+    mFreeNodes.mUnk_00 = 0;
+    mFreeNodes.mUnk_04 = 0;
+    mFreeNodes.mUnk_08 = NULL;
+    mFreeNodes.mUnk_0c = 0;
+    __cxa_vec_ctor((u8 *) mBlocks, 32, 4, (void (*)(void *)) ConstructBlockSlot,
+                   (void (*)(void *)) NopBlockSlotDestructor);
     data_020f18c0 = this;
-    if (mUnk_020.mUnk_08 != 0) {
-        func_020b51f8((Unk020b51f8 *) &mUnk_020);
+    if (mFreeNodes.mUnk_08 != NULL) {
+        func_020b51f8((Unk020b51f8 *) &mFreeNodes);
     }
-    mUnk_020.mUnk_00 = 0;
-    mUnk_020.mUnk_04 = 32;
-    p = mUnk_030;
+    mFreeNodes.mUnk_00 = 0;
+    mFreeNodes.mUnk_04 = 32;
+    p = mNodes;
     for (i = 0; i < 32; i++) {
-        func_020b5354(&mUnk_020, p, 1, 1);
+        func_020b5354(&mFreeNodes, p, 1, 1);
         p++;
     }
 }
 
 Unk0201cf54::~Unk0201cf54() {
-    data_020f18c0 = 0;
-    __cxa_vec_cleanup((u8 *) mUnk_2b0, 32, 4, (void (*)(void *)) func_0201d028);
+    data_020f18c0 = NULL;
+    __cxa_vec_cleanup((u8 *) mBlocks, 32, 4, (void (*)(void *)) NopBlockSlotDestructor);
 }
 
-void func_0201d028() {}
+void NopBlockSlotDestructor() {}
 
-void func_0201cff4(Unk0201cf54 *a) {
-    if (a->mUnk_000.mUnk_08 != 0) {
-        func_020b51f8((Unk020b51f8 *) a);
+void func_0201cff4(Unk0201cf54 *allocator) {
+    if (allocator->mFirstRange.mUnk_08 != NULL) {
+        func_020b51f8((Unk020b51f8 *) allocator);
     }
-    a->mUnk_000.mUnk_00 = 0;
-    a->mUnk_000.mUnk_04 = 0x200;
-    if (a->mUnk_010.mUnk_08 != 0) {
-        func_020b51f8((Unk020b51f8 *) &a->mUnk_010);
+    allocator->mFirstRange.mUnk_00 = 0;
+    allocator->mFirstRange.mUnk_04 = 0x200;
+    if (allocator->mSecondRange.mUnk_08 != NULL) {
+        func_020b51f8((Unk020b51f8 *) &allocator->mSecondRange);
     }
-    a->mUnk_010.mUnk_00 = 0;
-    a->mUnk_010.mUnk_04 = 0x200;
+    allocator->mSecondRange.mUnk_00 = 0;
+    allocator->mSecondRange.mUnk_04 = 0x200;
 }

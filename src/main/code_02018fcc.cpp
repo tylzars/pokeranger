@@ -55,21 +55,21 @@ void func_02019124(Unk020194b0 *a, s32 b) {
 s32 func_02019100(Unk020194b0 *a, s32 b) {
     if (b >= 0 && b < 80) {
         if (a->mUnk_73c[b] == 1) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 func_020190dc(Unk020194b0 *a, s32 b) {
     if (b >= 0 && b < 80) {
         if (a->mUnk_73c[b] == 2) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 func_020190bc(Unk020194b0 *a) {

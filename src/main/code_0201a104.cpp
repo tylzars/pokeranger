@@ -3,45 +3,48 @@
 
 #pragma thumb on
 
-void func_0201a234(Unk0201a5c8 *a, u32 b, u64 c) {
-    u32 t = b & 0xfffff;
-    u32 k = b & 0xf00000;
-    if ((b & 0xf0000000) == 0x10000000) {
-        if (k == 0 || (k == 0x200000 && a->mUnk_7c[t] < c) || (k == 0x100000 && c < a->mUnk_7c[t])) {
-            a->mUnk_7c[t] = c;
-            func_0201a0ac(a, b, 0);
+void func_0201a234(Unk0201a5c8 *stats, u32 statId, u64 value) {
+    u32 index = statId & STAT_INDEX_MASK;
+    u32 mode = statId & STAT_KEEP_MASK;
+    if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {
+        if (mode == 0 || (mode == STAT_KEEP_MAX && stats->mUnk_7c[index] < value) ||
+            (mode == STAT_KEEP_MIN && value < stats->mUnk_7c[index])) {
+            stats->mUnk_7c[index] = value;
+            UpdateTotalStats(stats, statId, 0);
         }
     }
 }
 
-void func_0201a1b4(Unk0201a5c8 *a, u32 b, s32 c) {
-    u32 t = b & 0xfffff;
-    u32 k = b & 0xf00000;
-    if ((b & 0xf0000000) == 0x10000000) {
-        u64 s = (s64) c + a->mUnk_7c[t];
-        if (k == 0 || (k == 0x200000 && a->mUnk_7c[t] < s) || (k == 0x100000 && s < a->mUnk_7c[t])) {
-            a->mUnk_7c[t] = s;
-            func_0201a0ac(a, b, 0);
+void AddStat64(Unk0201a5c8 *stats, u32 statId, s32 delta) {
+    u32 index = statId & STAT_INDEX_MASK;
+    u32 mode = statId & STAT_KEEP_MASK;
+    if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {
+        u64 sum = (s64) delta + stats->mUnk_7c[index];
+        if (mode == 0 || (mode == STAT_KEEP_MAX && stats->mUnk_7c[index] < sum) ||
+            (mode == STAT_KEEP_MIN && sum < stats->mUnk_7c[index])) {
+            stats->mUnk_7c[index] = sum;
+            UpdateTotalStats(stats, statId, 0);
         }
     }
 }
 
-s64 func_0201a180(Unk0201a5c8 *a, u32 b) {
-    u32 t = b & 0xfffff;
-    if ((b & 0xf0000000) == 0x10000000) {
-        return a->mUnk_8c[t];
+s64 func_0201a180(Unk0201a5c8 *stats, u32 statId) {
+    u32 index = statId & STAT_INDEX_MASK;
+    if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {
+        return stats->mUnk_8c[index];
     }
     return 0;
 }
 
-void func_0201a104(Unk0201a5c8 *a, u32 b, s64 c) {
-    u32 t = b & 0xfffff;
-    u32 k = b & 0xf00000;
-    if ((b & 0xf0000000) == 0x10000000) {
-        s64 s = c + a->mUnk_8c[t];
-        if (k == 0 || (k == 0x200000 && a->mUnk_8c[t] < s) || (k == 0x100000 && s < a->mUnk_8c[t])) {
-            a->mUnk_8c[t] = s;
-            func_0201a0ac(a, b, 0);
+void func_0201a104(Unk0201a5c8 *stats, u32 statId, s64 delta) {
+    u32 index = statId & STAT_INDEX_MASK;
+    u32 mode = statId & STAT_KEEP_MASK;
+    if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {
+        s64 sum = delta + stats->mUnk_8c[index];
+        if (mode == 0 || (mode == STAT_KEEP_MAX && stats->mUnk_8c[index] < sum) ||
+            (mode == STAT_KEEP_MIN && sum < stats->mUnk_8c[index])) {
+            stats->mUnk_8c[index] = sum;
+            UpdateTotalStats(stats, statId, 0);
         }
     }
 }

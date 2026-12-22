@@ -2,6 +2,6 @@
 
 #pragma thumb on
 
-void func_0201cf48(u32 *a) {
-    *a = 0;
+void ConstructRegionBlock(u32 *block) {
+    *block = 0;
 }

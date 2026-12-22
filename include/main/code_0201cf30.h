@@ -9,4 +9,4 @@ struct Unk0201cf30 {
     /* 0x0c */ s32 mUnk_0c;
 };
 
-void func_0201cf30(Unk0201cf30 *a);
+void ConstructRange(Unk0201cf30 *range);

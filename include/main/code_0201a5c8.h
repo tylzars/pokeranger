@@ -2,6 +2,13 @@
 
 #include "types.h"
 
+// stat id fields: type, keep rule, index
+#define STAT_TYPE_MASK 0xf0000000
+#define STAT_TYPE_VALUE 0x10000000
+#define STAT_KEEP_MASK 0xf00000
+#define STAT_KEEP_MIN 0x100000
+#define STAT_KEEP_MAX 0x200000
+#define STAT_INDEX_MASK 0xfffff
 struct Unk0201a5c8 {
     /* 0x000 */ u64 mUnk_00;
     /* 0x008 */ u32 mUnk_08[1];
@@ -18,5 +25,5 @@ struct Unk0201a5c8 {
     /* 0x4c4 */ u8 mUnk_4c4[1];
 };
 
-u32 func_0201a5c8(Unk0201a5c8 *a, u32 b, u32 c);
-u32 func_0201a62c(Unk0201a5c8 *a, u32 b);
+u32 func_0201a5c8(Unk0201a5c8 *stats, u32 statId, u32 entry);
+u32 func_0201a62c(Unk0201a5c8 *stats, u32 statId);

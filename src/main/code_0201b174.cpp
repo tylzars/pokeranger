@@ -10,6 +10,7 @@
 #include "main/code_02001afc.h"
 #include "main/code_02001418.h"
 #include "main/code_020b44a0.h"
+#include "main/code_020147d4.h"
 
 #pragma thumb on
 
@@ -21,16 +22,16 @@ static inline u32 func_0201b174_inline2(FSFile *f, s32 n) {
     return func_020b4554(f) * n;
 }
 
-s32 func_0201b174(Unk0201b174 *a) {
-    FSFile f;
-    FSFile h;
-    char n[48];
+s32 func_0201b174(Unk0201b174 *missionData) {
+    FSFile file;
+    FSFile deliveryFile;
+    char name[48];
     Unk020b4f84 g;
-    s32 r = 0;
+    s32 loaded = 0;
     s32 f0;
-    s32 v1;
-    u8 *d = 0;
-    u32 e = 0;
+    s32 result;
+    u8 *bytes = NULL;
+    u32 size = 0;
     s32 n16;
     s32 m1;
     s32 j1;
@@ -48,99 +49,99 @@ s32 func_0201b174(Unk0201b174 *a) {
     s32 m;
     s32 i;
 
-    if (a->mUnk_000 < 0x1039 || a->mUnk_000 > 0x103f) {
-        func_020cbe2c(&f);
-        if (func_020b45b8(&f, a->mUnk_164)) {
-            r = 1;
-            e = func_020b4554(&f);
-            a->mUnk_138 = (u32 *) func_020b20e8(e);
-            func_020b44a0(&f, a->mUnk_138, 0);
-            DC_FlushRange(a->mUnk_138, e);
-            d = (u8 *) a->mUnk_138;
-            a->mUnk_14c = 0;
-            a->mUnk_150 = 0;
-            a->mUnk_154 = 0;
-            a->mUnk_158 = 0;
-            a->mUnk_15c = 0;
-            v1 = r;
+    if (missionData->mUnk_000 < 0x1039 || missionData->mUnk_000 > 0x103f) {
+        func_020cbe2c(&file);
+        if (func_020b45b8(&file, missionData->mUnk_164)) {
+            loaded = 1;
+            size = func_020b4554(&file);
+            missionData->mMissionFile = (u32 *) func_020b20e8(size);
+            func_020b44a0(&file, missionData->mMissionFile, 0);
+            DC_FlushRange(missionData->mMissionFile, size);
+            bytes = (u8 *) missionData->mMissionFile;
+            missionData->mUnk_14c = NULL;
+            missionData->mUnk_150 = NULL;
+            missionData->mUnk_154 = NULL;
+            missionData->mUnk_158 = 0;
+            missionData->mUnk_15c = 0;
+            result = loaded;
         } else {
-            v1 = 2;
+            result = 2;
         }
-        if (func_0201b174_inline(&f)) {
-            FS_CloseFile(&f);
+        if (func_0201b174_inline(&file)) {
+            FS_CloseFile(&file);
         }
     } else {
-        func_020cbe2c(&h);
-        if (func_020b45b8(&h, a->mUnk_164)) {
-            a->mUnk_138 = (u32 *) func_020b20e8(func_0201b174_inline2(&h, 1));
-            if (func_020b44a0(&h, a->mUnk_138, 0)) {
-                DC_FlushRange(a->mUnk_138, func_020b4554(&h));
-                r = 1;
-                v1 = r;
+        func_020cbe2c(&deliveryFile);
+        if (func_020b45b8(&deliveryFile, missionData->mUnk_164)) {
+            missionData->mMissionFile = (u32 *) func_020b20e8(func_0201b174_inline2(&deliveryFile, 1));
+            if (func_020b44a0(&deliveryFile, missionData->mMissionFile, 0)) {
+                DC_FlushRange(missionData->mMissionFile, func_020b4554(&deliveryFile));
+                loaded = 1;
+                result = loaded;
             } else {
-                v1 = 2;
+                result = 2;
             }
         } else {
-            v1 = 2;
+            result = 2;
         }
-        if (func_0201b174_inline(&h)) {
-            FS_CloseFile(&h);
+        if (func_0201b174_inline(&deliveryFile)) {
+            FS_CloseFile(&deliveryFile);
         }
-        if (r == 0) {
-            char *c1 = func_020d579c(a->mUnk_164, 0x2f);
-            func_020d59ac(n, c1 != 0 ? c1 + 1 : a->mUnk_164);
-            r6 = func_02001fb0(data_020f187c, n);
+        if (loaded == 0) {
+            char *c1 = func_020d579c(missionData->mUnk_164, 0x2f);
+            func_020d59ac(name, c1 != 0 ? c1 + 1 : missionData->mUnk_164);
+            r6 = func_02001fb0(data_020f187c, name);
             if (r6 == 0) {
-                a->mUnk_138 = (u32 *) func_020b20e8(0x20);
+                missionData->mMissionFile = (u32 *) func_020b20e8(0x20);
             } else {
-                a->mUnk_138 = (u32 *) func_020b20e8(r6);
+                missionData->mMissionFile = (u32 *) func_020b20e8(r6);
             }
-            switch (func_02002000(data_020f187c, a->mUnk_138, r6, n)) {
+            switch (func_02002000(data_020f187c, missionData->mMissionFile, r6, name)) {
                 case 0:
                     if (r6 > 0) {
-                        DC_FlushRange(a->mUnk_138, r6);
-                        r = 1;
-                        v1 = r;
+                        DC_FlushRange(missionData->mMissionFile, r6);
+                        loaded = 1;
+                        result = loaded;
                     } else {
-                        v1 = 2;
+                        result = 2;
                     }
                     break;
                 case 1:
                 case 3:
                 case 4:
-                    v1 = 2;
+                    result = 2;
                     break;
                 case 2:
                 case 5:
-                    v1 = 3;
+                    result = 3;
                     break;
             }
         }
-        if (r != 0) {
-            p = a->mUnk_138;
-            a->mUnk_14c = (u8 *) a->mUnk_138 + p[0];
-            a->mUnk_150 = (u8 *) a->mUnk_138 + p[2];
-            d = (u8 *) a->mUnk_138 + p[4];
-            a->mUnk_154 = (u8 *) a->mUnk_138 + p[6];
-            a->mUnk_158 = p[1];
-            a->mUnk_15c = p[3];
-            e = p[5];
+        if (loaded != 0) {
+            p = missionData->mMissionFile;
+            missionData->mUnk_14c = (u8 *) missionData->mMissionFile + p[0];
+            missionData->mUnk_150 = (u8 *) missionData->mMissionFile + p[2];
+            bytes = (u8 *) missionData->mMissionFile + p[4];
+            missionData->mUnk_154 = (u8 *) missionData->mMissionFile + p[6];
+            missionData->mUnk_158 = p[1];
+            missionData->mUnk_15c = p[3];
+            size = p[5];
         }
     }
-    if (r != 0) {
+    if (loaded != 0) {
         func_020b5124(&g);
-        func_020b5148(&g, d, e);
-        a->mUnk_104 = func_020b4fb0(&g, "missioninfo");
-        a->mUnk_118 = func_020b4fb0(&g, "pointlist");
-        a->mUnk_11c = func_020b4fb0(&g, "eventlist");
+        func_020b5148(&g, bytes, size);
+        missionData->mMissionInfo = func_020b4fb0(&g, "missioninfo");
+        missionData->mPointList = func_020b4fb0(&g, "pointlist");
+        missionData->mEventList = func_020b4fb0(&g, "eventlist");
         q = func_020b4fb0(&g, "eventlistend");
-        a->mUnk_12c = q != 0 ? (q - a->mUnk_11c) / 0x58 : 0;
-        a->mUnk_120 = func_020b4fb0(&g, "npclist");
+        missionData->mEventCount = q != 0 ? (q - missionData->mEventList) / 0x58 : 0;
+        missionData->mNpcList = func_020b4fb0(&g, "npclist");
         q = func_020b4fb0(&g, "npclistend");
-        a->mUnk_132 = q != 0 ? (q - a->mUnk_120) / 0x5c : 0;
-        c = a->mUnk_132;
+        missionData->mNpcCount = q != 0 ? (q - missionData->mNpcList) / 0x5c : 0;
+        c = missionData->mNpcCount;
         if (c != 0) {
-            s = a->mUnk_120;
+            s = missionData->mNpcList;
             n16 = q - s;
             if (((Unk0201b174D *) s)->mUnk_0c == 0 || ((Unk0201b174D *) s)->mUnk_0e == 0) {
                 v = 0;
@@ -187,9 +188,9 @@ s32 func_0201b174(Unk0201b174 *a) {
             if (v == 0) {
                 k1 = 0;
                 m1 = (u32) n16 / 0x50;
-                a->mUnk_13c = (Unk0201b174B *) func_020b20e8(m1 * 0x5c);
+                missionData->mConvertedNpcList = (Unk0201b174B *) func_020b20e8(m1 * 0x5c);
                 {
-                    Unk0201b174B *w = a->mUnk_13c;
+                    Unk0201b174B *w = missionData->mConvertedNpcList;
                     Unk0201b174C *x = (Unk0201b174C *) s;
                     s32 i;
                     for (i = 0; i < m1; i++, w++, x++) {
@@ -214,14 +215,14 @@ s32 func_0201b174(Unk0201b174 *a) {
                         }
                     }
                 }
-                a->mUnk_120 = (u8 *) a->mUnk_13c;
-                a->mUnk_132 = m1;
+                missionData->mNpcList = (u8 *) missionData->mConvertedNpcList;
+                missionData->mNpcCount = m1;
             } else if (v == 1) {
                 k2 = 0;
                 m2 = (u32) n16 / 0x50;
-                a->mUnk_13c = (Unk0201b174B *) func_020b20e8(m2 * 0x5c);
+                missionData->mConvertedNpcList = (Unk0201b174B *) func_020b20e8(m2 * 0x5c);
                 {
-                    Unk0201b174B *w = a->mUnk_13c;
+                    Unk0201b174B *w = missionData->mConvertedNpcList;
                     Unk0201b174D *x = (Unk0201b174D *) s;
                     s32 i;
                     s32 j2;
@@ -247,14 +248,14 @@ s32 func_0201b174(Unk0201b174 *a) {
                         }
                     }
                 }
-                a->mUnk_120 = (u8 *) a->mUnk_13c;
-                a->mUnk_132 = m2;
+                missionData->mNpcList = (u8 *) missionData->mConvertedNpcList;
+                missionData->mNpcCount = m2;
             } else if (v == 2) {
                 k3 = 0;
                 m3 = (u32) n16 / 0x54;
-                a->mUnk_13c = (Unk0201b174B *) func_020b20e8(m3 * 0x5c);
+                missionData->mConvertedNpcList = (Unk0201b174B *) func_020b20e8(m3 * 0x5c);
                 {
-                    Unk0201b174B *w = a->mUnk_13c;
+                    Unk0201b174B *w = missionData->mConvertedNpcList;
                     Unk0201b174E *x = (Unk0201b174E *) s;
                     s32 i;
                     for (i = 0; i < m3; i++, w++, x++) {
@@ -282,26 +283,26 @@ s32 func_0201b174(Unk0201b174 *a) {
                         }
                     }
                 }
-                a->mUnk_120 = (u8 *) a->mUnk_13c;
-                a->mUnk_132 = m3;
+                missionData->mNpcList = (u8 *) missionData->mConvertedNpcList;
+                missionData->mNpcCount = m3;
             }
         }
-        a->mUnk_124 = func_020b4fb0(&g, "npcparam");
-        a->mUnk_110 = func_020b4fb0(&g, "missiontrick");
+        missionData->mNpcParams = func_020b4fb0(&g, "npcparam");
+        missionData->mMissionTricks = func_020b4fb0(&g, "missiontrick");
         q = func_020b4fb0(&g, "missiontrickend");
-        a->mUnk_128 = q != 0 ? (q - a->mUnk_110) / 0x30 : 0;
-        a->mUnk_114 = func_020b4fb0(&g, "missionscore");
+        missionData->mMissionTrickCount = q != 0 ? (q - missionData->mMissionTricks) / 0x30 : 0;
+        missionData->mMissionScores = func_020b4fb0(&g, "missionscore");
         q = func_020b4fb0(&g, "missionscoreend");
-        a->mUnk_12a = q != 0 ? (q - a->mUnk_114) / 0x10 : 0;
-        a->mUnk_108 = func_020b4fb0(&g, "mapevent");
+        missionData->mMissionScoreCount = q != 0 ? (q - missionData->mMissionScores) / 0x10 : 0;
+        missionData->mMapEvents = func_020b4fb0(&g, "mapevent");
         q = func_020b4fb0(&g, "mapeventend");
-        a->mUnk_12e = q != 0 ? (q - a->mUnk_108) / 0x3c : 0;
-        a->mUnk_10c = func_020b4fb0(&g, "yakumsg");
+        missionData->mMapEventCount = q != 0 ? (q - missionData->mMapEvents) / 0x3c : 0;
+        missionData->mYakuMessages = func_020b4fb0(&g, "yakumsg");
         q = func_020b4fb0(&g, "yakumsgend");
-        a->mUnk_130 = q != 0 ? (q - a->mUnk_10c) / 0x40 : 0;
-        a->mUnk_134 = &a->mUnk_104;
+        missionData->mYakuMessageCount = q != 0 ? (q - missionData->mYakuMessages) / 0x40 : 0;
+        missionData->mUnk_134 = &missionData->mMissionInfo;
     }
-    return v1;
+    return result;
 }
 
 #pragma thumb off

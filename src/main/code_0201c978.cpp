@@ -3,12 +3,12 @@
 
 #pragma thumb on
 
-void func_0201c978(Unk0201c9c4 *a, Unk020b5214B **b) {
-    if (b != 0) {
-        if (*b != 0) {
-            func_020b54bc(*b);
-            func_020b5354(&a->mUnk_ab0, *b, 1, 1);
+void FreeRegionBlock(Unk0201c9c4 *allocator, Unk020b5214B **block) {
+    if (block != NULL) {
+        if (*block != NULL) {
+            func_020b54bc(*block);
+            func_020b5354(&allocator->mFreeNodes, *block, 1, 1);
         }
-        *b = 0;
+        *block = NULL;
     }
 }

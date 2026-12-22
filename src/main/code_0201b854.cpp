@@ -27,113 +27,116 @@
 #include "main/code_02057214.h"
 #include "main/code_020b44a0.h"
 
-BOOL func_0201bf2c(void *a, Unk0201b854D *b) {
-    if (func_0201c184(a, &b->mUnk_28) && func_0201c184(a, &b->mUnk_34) && func_0201c184(a, &b->mUnk_40) &&
-        func_0201c184(a, &b->mUnk_4c)) {
-        return 1;
+BOOL AreTriggerConditionsMet(void *a, Unk0201b854D *trigger) {
+    if (func_0201c184(a, &trigger->mUnk_28) && func_0201c184(a, &trigger->mUnk_34) &&
+        func_0201c184(a, &trigger->mUnk_40) && func_0201c184(a, &trigger->mUnk_4c)) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0201bd74(Unk02003260A *a, s32 b, Unk02040018E *c, Vec3 *d, Vec3 *e, s32 f) {
-    s32 n;
+s32 func_0201bd74(Unk02003260A *a, s32 playerIndex, Unk02040018E *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
+    s32 mapId;
     s32 i;
-    Vec3 *k;
+    Vec3 *origin;
     Vec3 g;
     Vec3 j;
     Vec3 h;
-    Unk0201b854D *p;
+    Unk0201b854D *trigger;
 
     if (a->mUnk_2c > 0) {
         g = *(Vec3 *) &a->mUnk_34;
-        h = *e;
+        h = *newPos;
         func_020b141c(&g, &h);
         if (a->mUnk_30 == 0) {
-            if (d->x != e->x || d->z != e->z) {
-                if (f != 0) {
-                    data_020f18c8->vfunc_112(b, a->mUnk_2c, 0, 0);
+            if (oldPos->x != newPos->x || oldPos->z != newPos->z) {
+                if (fire != 0) {
+                    data_020f18c8->vfunc_112(playerIndex, a->mUnk_2c, 0, 0);
                 }
-                return 1;
+                return TRUE;
             }
         } else if (func_020b126c(&g) >> 9 > a->mUnk_30) {
-            if (f != 0) {
-                data_020f18c8->vfunc_112(b, a->mUnk_2c, 0, 0);
+            if (fire != 0) {
+                data_020f18c8->vfunc_112(playerIndex, a->mUnk_2c, 0, 0);
             }
-            return 1;
+            return TRUE;
         }
     }
-    if (a->mUnk_10 != 0 && a->mUnk_10->mUnk_28 != 0) {
-        n = c->mUnk_08;
-        *(Unk02040480A *) &j = *(Unk02040480A *) &c->mUnk_19ec;
-        k = &j;
-        p = a->mUnk_10->mUnk_18;
-        for (i = 0; i < a->mUnk_10->mUnk_28; i++, p++) {
-            if (p->mUnk_00 != 0 && p->mUnk_04 == n && func_0201bf2c(a, p)) {
-                if (p->mUnk_06 == 0) {
-                    if (func_0201bf74(a, p, k, d) == 0 && func_0201bf74(a, p, k, e) != 0) {
-                        if (f != 0) {
-                            data_020f18c8->vfunc_112(b, p->mUnk_00, 0, 0);
+    if (a->mUnk_10 != 0 && a->mUnk_10->mEventCount != 0) {
+        mapId = map->mUnk_08;
+        *(Unk02040480A *) &j = *(Unk02040480A *) &map->mUnk_19ec;
+        origin = &j;
+        trigger = a->mUnk_10->mEventList;
+        for (i = 0; i < a->mUnk_10->mEventCount; i++, trigger++) {
+            if (trigger->mEventId != 0 && trigger->mMapId == mapId && AreTriggerConditionsMet(a, trigger)) {
+                if (trigger->mKind == 0) {
+                    if (IsPointInTrigger(a, trigger, origin, oldPos) == 0 &&
+                        IsPointInTrigger(a, trigger, origin, newPos) != 0) {
+                        if (fire != 0) {
+                            data_020f18c8->vfunc_112(playerIndex, trigger->mEventId, 0, 0);
                         }
-                        return 1;
+                        return TRUE;
                     }
-                } else if (p->mUnk_06 == 1) {
-                    if (func_0201bf74(a, p, k, e) != 0) {
-                        if (f != 0) {
-                            data_020f18c8->vfunc_112(b, p->mUnk_00, 0, 0);
-                            return 0;
+                } else if (trigger->mKind == AREA_TRIGGER_INSIDE) {
+                    if (IsPointInTrigger(a, trigger, origin, newPos) != 0) {
+                        if (fire != 0) {
+                            data_020f18c8->vfunc_112(playerIndex, trigger->mEventId, 0, 0);
+                            return FALSE;
                         }
-                        return 1;
+                        return TRUE;
                     }
-                } else if (p->mUnk_06 == 2) {
-                    if (func_0201bf74(a, p, k, d) != 0 && func_0201bf74(a, p, k, e) == 0) {
-                        if (f != 0) {
-                            data_020f18c8->vfunc_112(b, p->mUnk_00, 0, 0);
+                } else if (trigger->mKind == AREA_TRIGGER_LEAVE) {
+                    if (IsPointInTrigger(a, trigger, origin, oldPos) != 0 &&
+                        IsPointInTrigger(a, trigger, origin, newPos) == 0) {
+                        if (fire != 0) {
+                            data_020f18c8->vfunc_112(playerIndex, trigger->mEventId, 0, 0);
                         }
-                        return 1;
+                        return TRUE;
                     }
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0201bc7c(Unk02003260A *a, s32 b, Unk02040018E *c, Vec3 *d) {
-    s32 n;
+s32 func_0201bc7c(Unk02003260A *a, s32 playerIndex, Unk02040018E *map, Vec3 *position) {
+    s32 mapId;
     s32 i;
-    s32 m;
+    s32 count;
     Vec3 *k;
     Vec3 g;
-    Unk0201b854D *p;
+    Unk0201b854D *trigger;
 
-    n = c->mUnk_08;
-    *(Unk02040480A *) &g = *(Unk02040480A *) &c->mUnk_19ec;
+    mapId = map->mUnk_08;
+    *(Unk02040480A *) &g = *(Unk02040480A *) &map->mUnk_19ec;
     k = &g;
-    if (a->mUnk_10 != 0 && a->mUnk_10->mUnk_28 != 0) {
-        p = a->mUnk_10->mUnk_18;
-        for (i = 0; i < a->mUnk_10->mUnk_28; i++, p++) {
-            if (p->mUnk_04 == n && func_0201bf2c(a, p) && p->mUnk_06 == 3 && p->mUnk_00 != 0 &&
-                func_0201bf74(a, p, k, d) != 0) {
-                data_020f18c8->vfunc_112(b, p->mUnk_00, 0, 1);
-                return 1;
+    if (a->mUnk_10 != 0 && a->mUnk_10->mEventCount != 0) {
+        trigger = a->mUnk_10->mEventList;
+        for (i = 0; i < a->mUnk_10->mEventCount; i++, trigger++) {
+            if (trigger->mMapId == mapId && AreTriggerConditionsMet(a, trigger) && trigger->mKind == 3 &&
+                trigger->mEventId != 0 && IsPointInTrigger(a, trigger, k, position) != 0) {
+                data_020f18c8->vfunc_112(playerIndex, trigger->mEventId, 0, 1);
+                return TRUE;
             }
         }
     }
-    m = c->mUnk_1a6c;
-    if (m > 0) {
-        p = c->mUnk_1a70;
-        for (i = 0; i < m; i++, p++) {
-            if (func_0201bf2c(a, p) && p->mUnk_06 == 3 && p->mUnk_00 != 0 && func_0201bf74(a, p, &g, d) != 0) {
-                data_020f18c8->vfunc_30(b, p->mUnk_00, 0);
-                return 1;
+    count = map->mUnk_1a6c;
+    if (count > 0) {
+        trigger = map->mUnk_1a70;
+        for (i = 0; i < count; i++, trigger++) {
+            if (AreTriggerConditionsMet(a, trigger) && trigger->mKind == 3 && trigger->mEventId != 0 &&
+                IsPointInTrigger(a, trigger, &g, position) != 0) {
+                data_020f18c8->vfunc_30(playerIndex, trigger->mEventId, 0);
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-Vec3 func_0201bac8(Unk02040018E *a) {
-    Vec3 v;
+Vec3 func_0201bac8(Unk02040018E *map) {
+    Vec3 result;
     s32 o1;
     s32 o2;
     s32 v1;
@@ -151,39 +154,39 @@ Vec3 func_0201bac8(Unk02040018E *a) {
     s32 j;
     s32 n;
 
-    n = a->mUnk_354 != 0 ? a->mUnk_354->mUnk_18 : 0;
+    n = map->mUnk_354 != 0 ? map->mUnk_354->mUnk_18 : 0;
     while (n > 1) {
-        v = func_02050244(a, func_0205687c(a->mUnk_04, 1));
-        return v;
+        result = func_02050244(map, func_0205687c(map->mUnk_04, 1));
+        return result;
     }
-    Vec3 p = a->mUnk_19ec;
-    Vec3 q = a->mUnk_19f8;
+    Vec3 areaOrigin = map->mUnk_19ec;
+    Vec3 areaSize = map->mUnk_19f8;
     Vec3 w1;
     Vec3 w2;
     o1 = 0;
     o2 = 0;
-    if ((a->mUnk_328 & 1) == 0) {
+    if ((map->mUnk_328 & 1) == 0) {
         o1 = 0x800;
     }
-    if ((a->mUnk_32a & 1) == 0) {
+    if ((map->mUnk_32a & 1) == 0) {
         o2 = 0x800;
     }
-    v.x = p.x + (q.x >> 1) + o1;
-    v.y = 0;
-    v2 = q.z;
-    v1 = p.z;
-    v.z = v1 + (v2 >> 1) + o2;
-    if (func_02057d9c(&v, -7) == 0) {
-        return v;
+    result.x = areaOrigin.x + (areaSize.x >> 1) + o1;
+    result.y = 0;
+    v2 = areaSize.z;
+    v1 = areaOrigin.z;
+    result.z = v1 + (v2 >> 1) + o2;
+    if (func_02057d9c(&result, -7) == 0) {
+        return result;
     }
-    i = q.x / 3;
+    i = areaSize.x / 3;
     z3 = v2 / 3;
     v4 = z3 * 2;
     v5 = i * 2;
     m1 = -7;
     for (; i < v5; i += 0x1000) {
         j = z3;
-        v6 = p.x + i + o1;
+        v6 = areaOrigin.x + i + o1;
         for (; j < v4; j += 0x1000) {
             w1.x = v6;
             w1.y = 0;
@@ -196,9 +199,9 @@ Vec3 func_0201bac8(Unk02040018E *a) {
     v7 = 0;
     v8 = 0;
     m2 = -7;
-    for (i = 0; i < q.x; i += 0x1000) {
+    for (i = 0; i < areaSize.x; i += 0x1000) {
         j = v7;
-        v3 = p.x + i + o1;
+        v3 = areaOrigin.x + i + o1;
         for (; j < v2; j += 0x1000) {
             w2.x = v3;
             w2.y = v8;
@@ -208,26 +211,26 @@ Vec3 func_0201bac8(Unk02040018E *a) {
             }
         }
     }
-    return v;
+    return result;
 }
 
-void func_0201baa4(Unk0201b174 *a) {
+void func_0201baa4(Unk0201b174 *missionData) {
     s32 i;
     for (i = 0; i < 32; i++) {
-        a->mUnk_004[i] = 0;
+        missionData->mUnk_004[i] = 0;
     }
     for (i = 0; i < 32; i++) {
-        a->mUnk_084[i] = 0;
+        missionData->mUnk_084[i] = 0;
     }
 }
 
-void func_0201ba6c(Unk0201b174 *a, Unk0201b854A *b) {
+void func_0201ba6c(Unk0201b174 *missionData, Unk0201b854A *save) {
     s32 i;
     for (i = 0; i < 32; i++) {
-        a->mUnk_004[i] = b->mUnk_1544[i];
+        missionData->mUnk_004[i] = save->mUnk_1544[i];
     }
     for (i = 0; i < 32; i++) {
-        a->mUnk_084[i] = b->mUnk_15c4[i];
+        missionData->mUnk_084[i] = save->mUnk_15c4[i];
     }
 }
 
@@ -239,85 +242,85 @@ static inline u32 func_0201b944_inline2(FSFile *f, s32 n) {
     return func_020b4554(f) * n;
 }
 
-Unk0201b174 *func_0201b944(Unk0201b174 *a) {
+Unk0201b174 *func_0201b944(Unk0201b174 *missionData) {
     FSFile f;
     Unk020b4f84 g;
-    u32 e;
-    u8 *d;
-    u32 *q;
+    u32 size;
+    u8 *bytes;
+    u32 *maximum;
 
-    a->mUnk_000 = -1;
-    a->mUnk_138 = 0;
-    a->mUnk_13c = 0;
-    a->mUnk_140 = 0;
-    a->mUnk_144 = 0;
-    a->mUnk_148 = 0x41;
-    a->mUnk_14c = 0;
-    a->mUnk_150 = 0;
-    a->mUnk_154 = 0;
-    a->mUnk_158 = 0;
-    a->mUnk_15c = 0;
-    a->mUnk_160 = 0;
-    data_020f18b4 = (Unk020f18b4 *) a;
+    missionData->mUnk_000 = -1;
+    missionData->mMissionFile = NULL;
+    missionData->mConvertedNpcList = NULL;
+    missionData->mScenarioFile = NULL;
+    missionData->mScenarioList = NULL;
+    missionData->mMissionMax = 0x41;
+    missionData->mUnk_14c = NULL;
+    missionData->mUnk_150 = NULL;
+    missionData->mUnk_154 = NULL;
+    missionData->mUnk_158 = 0;
+    missionData->mUnk_15c = 0;
+    missionData->mUnk_160 = 0;
+    data_020f18b4 = (Unk020f18b4 *) missionData;
     func_020cbe2c(&f);
     if (func_020b45b8(&f, "scenario/scenario_csv.dat") != 0) {
-        a->mUnk_140 = (u8 *) func_020b20e8(func_0201b944_inline2(&f, 1));
-        func_020b44a0(&f, a->mUnk_140, 0);
-        DC_FlushRange(a->mUnk_140, func_020b4554(&f));
-        e = func_020b4554(&f);
-        d = a->mUnk_140;
+        missionData->mScenarioFile = (u8 *) func_020b20e8(func_0201b944_inline2(&f, 1));
+        func_020b44a0(&f, missionData->mScenarioFile, 0);
+        DC_FlushRange(missionData->mScenarioFile, func_020b4554(&f));
+        size = func_020b4554(&f);
+        bytes = missionData->mScenarioFile;
         func_020b5124(&g);
-        func_020b5148(&g, d, e);
-        a->mUnk_144 = func_020b4fb0(&g, "scenariolist");
-        q = (u32 *) func_020b4fb0(&g, "max");
-        if (q != 0) {
-            a->mUnk_148 = *q - 0x1000;
+        func_020b5148(&g, bytes, size);
+        missionData->mScenarioList = func_020b4fb0(&g, "scenariolist");
+        maximum = (u32 *) func_020b4fb0(&g, "max");
+        if (maximum != 0) {
+            missionData->mMissionMax = *maximum - 0x1000;
         }
     }
-    func_0201b8c0(a);
-    func_0201baa4(a);
+    func_0201b8c0(missionData);
+    func_0201baa4(missionData);
     if (func_0201b944_inline(&f)) {
         FS_CloseFile(&f);
     }
-    return a;
+    return missionData;
 }
 
-Unk0201b174 *func_0201b900(Unk0201b174 *a) {
-    if (a->mUnk_138 != 0) {
-        func_020b20b0(a->mUnk_138);
+Unk0201b174 *func_0201b900(Unk0201b174 *missionData) {
+    if (missionData->mMissionFile != NULL) {
+        func_020b20b0(missionData->mMissionFile);
     }
-    if (a->mUnk_13c != 0) {
-        func_020b20b0(a->mUnk_13c);
+    if (missionData->mConvertedNpcList != NULL) {
+        func_020b20b0(missionData->mConvertedNpcList);
     }
-    if (a->mUnk_140 != 0) {
-        func_020b20b0(a->mUnk_140);
+    if (missionData->mScenarioFile != NULL) {
+        func_020b20b0(missionData->mScenarioFile);
     }
-    data_020f18b4 = 0;
-    return a;
+    data_020f18b4 = NULL;
+    return missionData;
 }
 
-void func_0201b8c0(Unk0201b174 *a) {
-    if (a->mUnk_138 != 0) {
-        func_020b20b0(a->mUnk_138);
-        a->mUnk_138 = 0;
-        if (a->mUnk_13c != 0) {
-            func_020b20b0(a->mUnk_13c);
-            a->mUnk_13c = 0;
+void func_0201b8c0(Unk0201b174 *missionData) {
+    if (missionData->mMissionFile != NULL) {
+        func_020b20b0(missionData->mMissionFile);
+        missionData->mMissionFile = NULL;
+        if (missionData->mConvertedNpcList != NULL) {
+            func_020b20b0(missionData->mConvertedNpcList);
+            missionData->mConvertedNpcList = NULL;
         }
     }
-    a->mUnk_000 = -1;
-    a->mUnk_134 = 0;
+    missionData->mUnk_000 = -1;
+    missionData->mUnk_134 = NULL;
 }
 
-void func_0201b854(Unk0201b174 *a) {
-    char b[48];
-    char *c;
+void func_0201b854(Unk0201b174 *missionData) {
+    char name[48];
+    char *slash;
 
-    if (a->mUnk_000 >= 0x1039 && a->mUnk_000 <= 0x103f) {
-        c = func_020d579c(a->mUnk_164, 0x2f);
-        func_020d59ac(b, c != 0 ? c + 1 : a->mUnk_164);
-        func_02001fd4(data_020f187c, (const char *) b);
-        data_020f18ac->func_02015588(a->mUnk_000);
-        func_020154bc(data_020f18ac, a->mUnk_000, 0);
+    if (missionData->mUnk_000 >= 0x1039 && missionData->mUnk_000 <= 0x103f) {
+        slash = func_020d579c(missionData->mUnk_164, 0x2f);
+        func_020d59ac(name, slash != 0 ? slash + 1 : missionData->mUnk_164);
+        func_02001fd4(data_020f187c, (const char *) name);
+        data_020f18ac->func_02015588(missionData->mUnk_000);
+        func_020154bc(data_020f18ac, missionData->mUnk_000, 0);
     }
 }

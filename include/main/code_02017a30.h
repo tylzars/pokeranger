@@ -17,13 +17,13 @@ struct Unk02017a30J {
 };
 
 struct Unk02017a30C {
-    /* 0x00 */ Unk02017a30C *mUnk_00;
-    /* 0x04 */ Unk02017a30C *mUnk_04;
-    /* 0x08 */ u32 mUnk_08;
+    /* 0x00 */ Unk02017a30C *mOlder;
+    /* 0x04 */ Unk02017a30C *mNewer;
+    /* 0x08 */ u32 mSerial;
     /* 0x0c */ Vec3 mUnk_0c;
-    /* 0x18 */ s32 mUnk_18;
+    /* 0x18 */ s32 mStepLength;
     /* 0x1c */ s32 mUnk_1c;
-    /* 0x20 */ u8 mUnk_20;
+    /* 0x20 */ u8 mFlags;
     /* 0x21 */ u8 pad_21[0x3];
 };
 
@@ -80,9 +80,9 @@ struct Unk02017a30E {
     /* 0x04 */ u32 mUnk_04;
 };
 
-struct Unk02017a30F {
+struct TrailTarget {
     /* 0x00 */ Unk02017a30C *mUnk_00;
-    /* 0x04 */ u32 mUnk_04;
+    /* 0x04 */ u32 mSerial;
     /* 0x08 */ u8 mUnk_08;
     /* 0x09 */ u8 pad_09[0x3];
     /* 0x0c */ s32 mUnk_0c;
@@ -102,7 +102,7 @@ struct Unk02017a30B {
     /* 0x0c */ s16 mUnk_0c;
     /* 0x0e */ u16 mUnk_0e;
     /* 0x10 */ u32 mUnk_10;
-    /* 0x14 */ Unk02017a30F mUnk_14;
+    /* 0x14 */ TrailTarget mUnk_14;
     /* 0x30 */ u8 mUnk_30;
     /* 0x31 */ u8 mUnk_31;
     /* 0x32 */ u8 mUnk_32;
@@ -116,13 +116,13 @@ struct Unk02017a30 {
     s32 func_020161f4(s32 b);
     s32 func_0201625c(s32 b, Vec3 *c);
     s32 func_02016270(s32 b, Vec3 *c);
-    void func_02016b30();
-    s32 func_020175a8(Unk020175a8A *b, u16 c, s32 d);
-    void func_02017a88();
+    void CutTrailLoops();
+    s32 InsertPlayerMember(Unk020175a8A *b, u16 c, s32 d);
+    void AssignMemberIndices();
     /* 0x00 */ u32 mUnk_00;
     /* 0x04 */ Vec3 mUnk_04;
     /* 0x10 */ Vec3 mUnk_10;
-    /* 0x1c */ s32 mUnk_1c;
+    /* 0x1c */ s32 mSpacing;
     /* 0x20 */ u32 mUnk_20;
     /* 0x24 */ Unk02017a30B mUnk_24[24];
     /* 0x9e4 */ s32 mUnk_9e4;
@@ -131,11 +131,11 @@ struct Unk02017a30 {
     /* 0x9f0 */ s32 mUnk_9f0;
     /* 0x9f4 */ s32 mUnk_9f4;
     /* 0x9f8 */ s16 mUnk_9f8;
-    /* 0x9fa */ s16 mUnk_9fa;
-    /* 0x9fc */ s32 mUnk_9fc;
+    /* 0x9fa */ s16 mTrailTailIndex;
+    /* 0x9fc */ s32 mTrailSerial;
     /* 0xa00 */ Unk02017a30C mUnk_a00[64];
-    /* 0x1300 */ s8 mUnk_1300[64];
+    /* 0x1300 */ s8 mTrailLinks[64];
 };
 
-s32 func_02017a30(Unk02017a30 *a, u32 b);
-s32 func_02017a5c(Unk02017a30 *a, u32 b);
+s32 func_02017a30(Unk02017a30 *party, u32 index);
+s32 func_02017a5c(Unk02017a30 *party, u32 index);

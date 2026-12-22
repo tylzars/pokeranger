@@ -1,24 +1,24 @@
 #include "main/code_0201a5c8.h"
 
-u32 func_0201a62c(Unk0201a5c8 *a, u32 b) {
-    u32 t = b & 0xfffff;
-    if ((b & 0xf0000000) == 0x10000000) {
-        return a->mUnk_08[t];
+u32 func_0201a62c(Unk0201a5c8 *stats, u32 statId) {
+    u32 index = statId & STAT_INDEX_MASK;
+    if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {
+        return stats->mUnk_08[index];
     }
     return 0;
 }
 
-u32 func_0201a5c8(Unk0201a5c8 *a, u32 b, u32 c) {
-    u32 t = b & 0xfffff;
-    u32 m = b & 0xf0000000;
-    if (m == 0x20000000) {
-        return (&a->mUnk_ac[c])[t];
+u32 func_0201a5c8(Unk0201a5c8 *stats, u32 statId, u32 entry) {
+    u32 index = statId & STAT_INDEX_MASK;
+    u32 type = statId & STAT_TYPE_MASK;
+    if (type == 0x20000000) {
+        return (&stats->mUnk_ac[entry])[index];
     }
-    if (m == 0x30000000) {
-        return (&a->mUnk_f8[c])[t];
+    if (type == 0x30000000) {
+        return (&stats->mUnk_f8[entry])[index];
     }
-    if (m == 0x40000000) {
-        return (&a->mUnk_450[c])[t];
+    if (type == 0x40000000) {
+        return (&stats->mUnk_450[entry])[index];
     }
     return 0;
 }

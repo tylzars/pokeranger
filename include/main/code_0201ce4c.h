@@ -4,6 +4,6 @@
 
 struct Unk0201c9c4;
 
-void func_0201ce4c();
+void NopRegionBlockDestructor();
 
 extern Unk0201c9c4 *data_020f18bc;

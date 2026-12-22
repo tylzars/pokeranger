@@ -22,4 +22,4 @@ struct Unk02017fd0 {
     /* 0x32 */ u8 mUnk_32;
 };
 
-void func_02017fd0(Unk02017fd0 *a);
+void func_02017fd0(Unk02017fd0 *member);

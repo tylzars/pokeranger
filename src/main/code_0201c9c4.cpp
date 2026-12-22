@@ -4,44 +4,44 @@
 
 #pragma thumb on
 
-Unk0201c9c4B *func_0201c9c4(Unk0201c9c4 *a, s32 b, u32 c, u32 d) {
-    Unk020b5214B *x = a->mUnk_ab0.mUnk_08;
-    Unk020b5214B *y;
-    u32 w;
-    u32 s;
-    Unk0201c9c4B *p;
+Unk0201c9c4B *AllocInRegion(Unk0201c9c4 *allocator, s32 region, u32 size, u32 alignment) {
+    Unk020b5214B *node = allocator->mFreeNodes.mUnk_08;
+    Unk020b5214B *block;
+    u32 start;
+    u32 position;
+    Unk0201c9c4B *record;
     s32 i;
 
-    if (x == 0) {
-        return 0;
+    if (node == NULL) {
+        return NULL;
     }
-    func_020b54bc(x);
-    if (a->mUnk_028[b] != 0) {
-        y = func_020b5354(&a->mUnk_030[a->mUnk_020[b]], x, c, d);
+    func_020b54bc(node);
+    if (allocator->mRegionFromStart[region] != 0) {
+        block = func_020b5354(&allocator->mRanges[allocator->mRegionRanges[region]], node, size, alignment);
     } else {
-        y = func_020b5214(&a->mUnk_030[a->mUnk_020[b]], x, c, d);
+        block = func_020b5214(&allocator->mRanges[allocator->mRegionRanges[region]], node, size, alignment);
     }
-    if (y == 0) {
-        func_020b5354(&a->mUnk_ab0, x, 1, 1);
-        return 0;
+    if (block == NULL) {
+        func_020b5354(&allocator->mFreeNodes, node, 1, 1);
+        return NULL;
     }
-    w = a->mUnk_000[b];
-    s = y->mUnk_00;
-    if (s < w) {
-        if (y != 0) {
-            func_020b54bc(y);
-            ::operator delete(y);
+    start = allocator->mRegionStarts[region];
+    position = block->mUnk_00;
+    if (position < start) {
+        if (block != NULL) {
+            func_020b54bc(block);
+            ::operator delete(block);
         }
-        return 0;
+        return NULL;
     }
-    p = 0;
+    record = NULL;
     for (i = 0; i < 128; i++) {
-        if (a->mUnk_ac0[i].mUnk_00 == 0) {
-            p = &a->mUnk_ac0[i];
+        if (allocator->mBlocks[i].mUnk_00 == NULL) {
+            record = &allocator->mBlocks[i];
             break;
         }
     }
-    p->mUnk_04 = s - w;
-    p->mUnk_00 = y;
-    return p;
+    record->mOffset = position - start;
+    record->mUnk_00 = block;
+    return record;
 }

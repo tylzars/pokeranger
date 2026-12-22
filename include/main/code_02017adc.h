@@ -7,4 +7,4 @@ struct Unk02017adc {
     /* 0x9e8 */ u32 mUnk_9e8;
 };
 
-void func_02017adc(Unk02017adc *a);
+void ClampStillFrames(Unk02017adc *party);

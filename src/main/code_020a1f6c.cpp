@@ -481,7 +481,7 @@ s32 func_020a2064(UnkStruct_020a2fb4 *p) {
 s32 func_020a200c(UnkStruct_020a2fb4 *p) {
     s32 x = p->mUnk_34[p->mUnk_28--];
     Unk02003260A *q = func_02003758(data_020f1884, func_02003568(data_020f1884, x));
-    func_02017364((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + p->mUnk_160 * 0x1340), q, -1);
+    AddPlayerCharacter((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + p->mUnk_160 * 0x1340), q, -1);
     return 3;
 }
 
@@ -492,6 +492,6 @@ s32 func_020a1f6c(UnkStruct_020a2fb4 *p) {
     Vec3 v = *o->vfunc_130();
     UnkStruct_020a2fb4B *q = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, func_02003674(data_020f1884, x, &v));
     q->vfunc_134(0);
-    func_02017364((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + p->mUnk_160 * 0x1340), (Unk02003260A *) q, -1);
+    AddPlayerCharacter((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + p->mUnk_160 * 0x1340), (Unk02003260A *) q, -1);
     return 3;
 }
