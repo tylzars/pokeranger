@@ -12,65 +12,66 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_020319dc(Vec3 *b) {
-    s32 c;
-    s32 e;
-    Vec3 d;
-    Vec3 f;
-    Vec3 g;
-    Vec3 h;
+// Runs to a point away from the player or target, then turns around.
+void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
+    s32 heading;
+    s32 distance;
+    Vec3 targetPos;
+    Vec3 goal;
+    Vec3 probe;
+    Vec3 position;
     int i = 0;
-    int m;
-    int n;
-    int p;
-    Vec3 *q;
+    int angle;
+    int length;
+    int sine;
+    Vec3 *target;
     switch (mStep) {
         case 0:
             func_02042794();
-            if (mUnk_4a0 == 0) {
+            if (mKind == 0) {
 
-                s16 *t = data_020df688;
+                s16 *sineTable = data_020df688;
                 for (; i < 4; i++) {
                     switch (i) {
                         case 0:
-                            m = func_02041540();
-                            c = func_0204487c(m + 0x3244 + func_02044aa0(0xc91));
+                            angle = GetPlayerHeading();
+                            heading = func_0204487c(angle + 0x3244 + func_02044aa0(0xc91));
                             break;
                         case 1:
-                            c = func_0204487c(func_02041540() + 0x4b66);
+                            heading = func_0204487c(GetPlayerHeading() + 0x4b66);
                             break;
                         case 2:
-                            c = func_0204487c(func_02041540() + 0x1922);
+                            heading = func_0204487c(GetPlayerHeading() + 0x1922);
                             break;
                         case 3:
-                            m = func_02041540();
-                            c = func_0204487c(m + 0x3244 + func_02044aa0(0x1922));
+                            angle = GetPlayerHeading();
+                            heading = func_0204487c(angle + 0x3244 + func_02044aa0(0x1922));
                             break;
                     }
-                    f = *func_02044934();
-                    n = (func_02043d84() >> 9) * 2;
-                    if (c >= 0) {
-                        p = t[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    goal = *func_02044934();
+                    length = (func_02043d84() >> 9) * 2;
+                    if (heading >= 0) {
+                        sine = sineTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
-                        p = -t[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        sine = -sineTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     }
-                    f.x = f.x - ((n * p) >> 3);
-                    m = c;
-                    if (m < 0) {
-                        m = -m;
+                    goal.x = goal.x - ((length * sine) >> 3);
+                    angle = heading;
+                    if (angle < 0) {
+                        angle = -angle;
                     }
-                    f.z = f.z - ((n * t[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 3);
-                    mTargetX = f.x;
-                    mTargetY = f.y;
-                    mTargetZ = f.z;
-                    if (func_02040e78(&f) != 0) {
+                    goal.z = goal.z - ((length * sineTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 3);
+                    mTargetX = goal.x;
+                    mTargetY = goal.y;
+                    mTargetZ = goal.z;
+                    if (IsBlockedPosition(&goal) != 0) {
                         continue;
                     }
-                    if (mUnk_66b != 0) {
+                    if (mIgnoresHomeArea != 0) {
                         break;
                     }
-                    g = f;
-                    if (func_02041110(&g) != 0) {
+                    probe = goal;
+                    if (IsInHomeArea(&probe) != 0) {
                         break;
                     }
                 }
@@ -79,38 +80,38 @@ void UnkStruct_020346f0::func_020319dc(Vec3 *b) {
                     return;
                 }
             } else {
-                if (func_02040868(this, &d, &c, &e) != 0) {
-                    mTargetX = d.x;
-                    mTargetY = d.y;
-                    mTargetZ = d.z;
-                    m = func_020414fc();
-                    c = func_0204487c(m + 0x3244 + func_02044aa0(0xc91));
-                    q = (Vec3 *) &mTargetX;
-                    f = *q;
-                    n = (func_02043d44() >> 9) * 2 / 8;
-                    if (c >= 0) {
-                        p = data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                if (func_02040868(this, &targetPos, &heading, &distance) != 0) {
+                    mTargetX = targetPos.x;
+                    mTargetY = targetPos.y;
+                    mTargetZ = targetPos.z;
+                    angle = GetTargetHeading();
+                    heading = func_0204487c(angle + 0x3244 + func_02044aa0(0xc91));
+                    target = (Vec3 *) &mTargetX;
+                    goal = *target;
+                    length = (func_02043d44() >> 9) * 2 / 8;
+                    if (heading >= 0) {
+                        sine = data_020df688[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
-                        p = -data_020df688[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        sine = -data_020df688[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     }
-                    f.x = f.x - n * p;
-                    m = c;
-                    if (m < 0) {
-                        m = -m;
+                    goal.x = goal.x - length * sine;
+                    angle = heading;
+                    if (angle < 0) {
+                        angle = -angle;
                     }
-                    f.z = f.z - n * data_020df688[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-                    mTargetX = f.x;
-                    mTargetY = f.y;
-                    mTargetZ = f.z;
+                    goal.z = goal.z - length * data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+                    mTargetX = goal.x;
+                    mTargetY = goal.y;
+                    mTargetZ = goal.z;
                 } else {
                     SetState(2);
                     return;
                 }
             }
             func_02041584();
-            mUnk_6c0 = func_020414fc();
+            mTurnHeading = GetTargetHeading();
             mUnk_2b6 = 2;
-            mRunning = 1;
+            mRunning = TRUE;
             ResetMoveState();
             if (mMoveKind == 4) {
                 mStep = 10;
@@ -120,72 +121,72 @@ void UnkStruct_020346f0::func_020319dc(Vec3 *b) {
             }
             break;
         case 1:
-            if (mUnk_674 != 0) {
-                func_02041424(mUnk_6c0);
+            if (mSmoothTurnTimer != 0) {
+                TurnTowardHeading(mTurnHeading);
             } else {
-                mHeading = mUnk_6c0;
+                mHeading = mTurnHeading;
                 FaceHeading();
             }
-            m = func_02044728(mHeading, mUnk_6c0, 0x3243);
-            if (m < 0) {
-                m = -m;
+            angle = func_02044728(mHeading, mTurnHeading, 0x3243);
+            if (angle < 0) {
+                angle = -angle;
             }
-            if (m < 0x648) {
+            if (angle < 0x648) {
                 mUnk_61c = 60;
                 mStep = 2;
             }
             break;
         case 2:
-            if (mUnk_4a0 == 0 && mUnk_66b == 0) {
-                h = *vfunc_76();
-                if (func_02041110(&h) == 0) {
+            if (mKind == 0 && mIgnoresHomeArea == 0) {
+                position = *vfunc_76();
+                if (IsInHomeArea(&position) == 0) {
                     i = 1;
                 }
             }
-            if (AdvanceMove(b, GetRunSpeed()) != 0 || i != 0) {
-                mUnk_6c0 = func_0204487c(mUnk_6c0 + 0x3244);
+            if (AdvanceMove(move, GetRunSpeed()) != 0 || i != 0) {
+                mTurnHeading = func_0204487c(mTurnHeading + 0x3244);
                 mStep = 3;
             } else if (mUnk_61c == 0) {
                 if (mUnk_623 != 0 || vfunc_76()->y == 0) {
-                    mUnk_6c0 = func_0204487c(mUnk_6c0 + 0x3244);
+                    mTurnHeading = func_0204487c(mTurnHeading + 0x3244);
                     mStep = 3;
                 }
             }
             break;
         case 3:
-            if (mUnk_674 != 0) {
-                func_02041424(mUnk_6c0);
+            if (mSmoothTurnTimer != 0) {
+                TurnTowardHeading(mTurnHeading);
             } else {
-                mHeading = mUnk_6c0;
+                mHeading = mTurnHeading;
                 FaceHeading();
             }
-            m = func_02044728(mHeading, mUnk_6c0, 0x3243);
-            if (m < 0) {
-                m = -m;
+            angle = func_02044728(mHeading, mTurnHeading, 0x3243);
+            if (angle < 0) {
+                angle = -angle;
             }
-            if (m < 0x648) {
-                mUnk_674 = 60;
+            if (angle < 0x648) {
+                mSmoothTurnTimer = 60;
                 SetState(2);
             }
             break;
         case 10:
-            c = func_0204487c(mUnk_6c0 + 0x3244);
-            func_02041424(c);
-            m = func_02044728(mHeading, c, 0x3243);
-            if (m < 0) {
-                m = -m;
+            heading = func_0204487c(mTurnHeading + 0x3244);
+            TurnTowardHeading(heading);
+            angle = func_02044728(mHeading, heading, 0x3243);
+            if (angle < 0) {
+                angle = -angle;
             }
-            if (m < 0x648) {
-                mHeading = func_020414fc();
+            if (angle < 0x648) {
+                mHeading = GetTargetHeading();
                 SetAnimation(5);
                 mStep = 11;
             }
             break;
         case 11:
-            AdvanceMove(b, GetRunSpeed());
+            AdvanceMove(move, GetRunSpeed());
             if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
-                c = func_0204487c(mHeading + 0x3244);
-                mHeading = c;
+                heading = func_0204487c(mHeading + 0x3244);
+                mHeading = heading;
                 SetState(2);
             }
             break;

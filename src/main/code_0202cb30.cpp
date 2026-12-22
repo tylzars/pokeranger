@@ -119,8 +119,8 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_626 = 0;
     a->mUnk_627 = 0;
     a->mUnk_628 = 0;
-    a->mUnk_629 = 0;
-    a->mUnk_62a = 0;
+    a->mFootstepsEnabled = 0;
+    a->mGrown = 0;
     a->mUnk_62b = 0;
     a->mUnk_62c = 0;
     a->mUnk_62e = 0x1000;
@@ -172,23 +172,23 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_668 = 0;
     a->mUnk_669 = 0;
     a->mUnk_66a = 0;
-    a->mUnk_66b = 0;
+    a->mIgnoresHomeArea = 0;
     a->mUnk_66c = 0;
     a->mUnk_66d = 0;
     a->mUnk_66e = 0;
     a->mUnk_66f = 0;
-    a->mUnk_670 = 0;
+    a->mRepeatsEffect = 0;
     a->mUnk_671 = 0;
     a->mUnk_672 = 3;
     a->mUnk_673 = 0;
-    a->mUnk_674 = 0;
+    a->mSmoothTurnTimer = 0;
     a->mUnk_675 = 0;
     a->mUnk_676 = 0;
     a->mUnk_677 = 0;
-    a->mUnk_678 = 0;
-    a->mUnk_679 = 0;
+    a->mRestOverrideState = 0;
+    a->mRepeatRemaining = 0;
     a->mUnk_67a = 0;
-    a->mUnk_67c = 0;
+    a->mIdleActionTimer = 0;
     a->mUnk_67e = 0;
     a->mUnk_680 = 0;
     a->mUnk_682 = 0;
@@ -197,7 +197,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_6a0 = 0;
     a->mUnk_6b0.x = a->mUnk_6b0.y = a->mUnk_6b0.z = 0;
     a->mHeading = 0;
-    a->mUnk_6c0 = 0;
+    a->mTurnHeading = 0;
     a->mTargetHeight = 0;
     a->mVelocityY = 0;
     a->mFallAccel = 0;
@@ -211,7 +211,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_6da = 0;
     a->mTargetHeading = 0;
     a->mUnk_6e0 = 0;
-    a->mUnk_6ec = 0;
+    a->mEffectHeading = 0;
     a->mUnk_6f0 = 0;
     a->mUnk_6f2 = 0;
     a->mUnk_6f3 = 0;
@@ -254,9 +254,9 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
         e->mUnk_00 = a;
         a->mUnk_48c = e;
     }
-    a->mUnk_4a0 = b->mUnk_04;
+    a->mKind = b->mUnk_04;
     k = b->mUnk_00;
-    if (a->mUnk_4a0 == 2) {
+    if (a->mKind == 2) {
         switch (k) {
             case 0x57:
                 k = 0x59;
@@ -272,7 +272,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     }
     Vec3 v = b->mUnk_0c;
     if (a->mUnk_623 == 0) {
-        if (a->mUnk_4a0 == 2) {
+        if (a->mKind == 2) {
             if (data_020f18c8->vfunc_65(0) == 0) {
                 v.y = 0;
             }
@@ -298,7 +298,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     if (a->mUnk_498 != 0) {
         func_02044efc(a->mUnk_498, &v);
     }
-    switch (a->mUnk_4a0) {
+    switch (a->mKind) {
         case 0:
             a->mUnk_2bc = 32;
             a->mUnk_2bd = 0;
@@ -333,7 +333,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_358 = 4;
     ((Unk0202d20cB *) &a->mUnk_344)->vfunc_2(a);
     a->func_02040fe0(1);
-    switch (a->mUnk_4a0) {
+    switch (a->mKind) {
         case 1:
         case 2:
         case 3:
@@ -345,7 +345,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
             a->mUnk_418 &= 0xfffdffff;
             break;
     }
-    if (a->mUnk_4a0 != 1) {
+    if (a->mKind != 1) {
         a->mUnk_4a8 = b->mUnk_08;
     }
     for (i = 0; i < 2; i++) {
@@ -381,7 +381,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
             }
             break;
         case 0x8c:
-            if (a->mUnk_4a0 == 2) {
+            if (a->mKind == 2) {
                 a->mUnk_5f0 = 10;
             }
             break;
@@ -434,10 +434,10 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     func_02005420((Unk0206450cB *) ((u8 *) a + 0x45c), g, t, (Unk020054e0B *) data_020dd80c, 16, f, 1);
     a->mUnk_4b8 = (Unk0203f27cB *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_00;
     func_02090a4c((Unk02090a0c *) &a->mUnk_520, (a->mUnk_4b8->mUnk_24->mUnk_02 << 9) / 2);
-    a->mUnk_3e8 = a->mUnk_4b8->mUnk_04 << 9;
+    a->mUnk_3e8 = a->mUnk_4b8->mBodyRadius << 9;
     a->mUnk_604 = ComputeFallAccel(a, a->mUnk_4b8->mUnk_0e);
     a->mUnk_63e = a->mUnk_4b8->mUnk_1f;
-    if (a->mUnk_4a0 == 2) {
+    if (a->mKind == 2) {
         a->mUnk_62c = a->mUnk_4b8->mUnk_24->mUnk_09;
     }
     u8 x = a->mUnk_4b8->mUnk_08;
@@ -463,7 +463,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
             a->mUnk_623 = 1;
             break;
         case 9:
-            if (a->mUnk_4a0 != 1) {
+            if (a->mKind != 1) {
                 a->mUnk_625 = 1;
             }
             break;
@@ -471,11 +471,11 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
         case 28:
         case 29:
         case 30:
-            if (a->mUnk_4a0 == 0 || a->mUnk_4a0 == 2) {
+            if (a->mKind == 0 || a->mKind == 2) {
                 a->mUnk_65d = 1;
             }
             a->mUnk_626 = 1;
-            if (a->mUnk_4a0 == 2) {
+            if (a->mKind == 2) {
                 a->func_02042e3c(0);
             }
             break;

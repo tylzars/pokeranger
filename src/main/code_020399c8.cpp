@@ -20,7 +20,7 @@ u16 UnkStruct_020346f0::func_020399c8(Vec3 *move, s32 speed) {
     s32 distance = GetTargetDistance();
     s32 e;
     s32 f;
-    mTargetHeading = func_020414fc();
+    mTargetHeading = GetTargetHeading();
     if (DecrementRetargetTimer()) {
         if (mMoveStarting) {
             mUnk_6da = 0;

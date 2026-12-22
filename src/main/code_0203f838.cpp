@@ -86,7 +86,7 @@ int UnkStruct_020346f0::StartRunToViewEdge() {
     s32 i;
     s32 j;
     s32 r5;
-    if (mUnk_4a0 == 2) {
+    if (mKind == 2) {
         if (func_02040868(this, &w, &i, &j) != 0) {
             r5 = func_02044854(i);
             switch (r5) {
@@ -162,7 +162,7 @@ UnkStruct_020346f0 *UnkStruct_020346f0::func_0203f908() {
     s32 r6 = 0x7fffffff;
     UnkStruct_020346f0 *p = mUnk_48c->mUnk_00;
     while (p != 0) {
-        if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mUnk_4a0 == 1) {
+        if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mKind == 1) {
             void *d = data_020f398c;
             if (func_0202c42c(d, p->vfunc_4()) == 0) {
                 Vec3 *v1 = vfunc_76();

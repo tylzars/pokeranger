@@ -15,7 +15,7 @@ u16 UnkStruct_020346f0::func_02038a78(Vec3 *move, int speed) {
         } else {
             SetAnimation(1);
         }
-        mTargetHeading = func_020414fc();
+        mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
     }
     AddHeadingStep(move, speed, mHeading);

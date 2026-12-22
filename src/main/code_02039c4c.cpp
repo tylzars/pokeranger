@@ -19,7 +19,7 @@ u16 UnkStruct_020346f0::AdvanceZigzagMove(Vec3 *move, int speed) {
         mMoveStarting = 0;
         mUnk_6d3 = 0;
         SetAnimation(1);
-        mTargetHeading = func_020414fc();
+        mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
     }
     if (mUnk_6e4[1] > 0x4000) {
@@ -32,7 +32,7 @@ u16 UnkStruct_020346f0::AdvanceZigzagMove(Vec3 *move, int speed) {
     }
     if (nextState == 0) {
         mUnk_6e4[1] += speed;
-        if (distance < speed * 25 && (mUnk_4a0 == 1 || mState == 101)) {
+        if (distance < speed * 25 && (mKind == 1 || mState == 101)) {
             mHeading = mTargetHeading;
             FaceHeading();
             AddHeadingStep(move, speed, mHeading);

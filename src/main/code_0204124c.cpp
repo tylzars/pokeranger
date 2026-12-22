@@ -1,7 +1,7 @@
 #include "main/code_0204124c.h"
 
 s32 UnkStruct_020346f0::func_0204127c() {
-    s32 s = mUnk_4a0;
+    s32 s = mKind;
     if (s == 0) {
         Unk02042c50A *p = mUnk_4b8->mUnk_2c;
         return p->mUnk_0e + p->mUnk_10;
@@ -15,7 +15,7 @@ s32 UnkStruct_020346f0::func_0204127c() {
 }
 
 s32 UnkStruct_020346f0::GetHomeAreaExtent() {
-    s32 s = mUnk_4a0;
+    s32 s = mKind;
     if (s == 0) {
         return mUnk_4b8->mUnk_2c->mHomeAreaExtent << 9;
     }

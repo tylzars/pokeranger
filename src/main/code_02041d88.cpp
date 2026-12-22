@@ -10,53 +10,54 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02041ee4(int b) {
-    if (func_02042e0c() != 0) {
-        func_0206bae8(&mUnk_2f8->mUnk_19b0, 0xc1, this, b);
-    } else if (func_02042e24() != 0) {
-        func_0206bae8(&mUnk_2f8->mUnk_19b0, 0xbf, this, b);
+// Passes the fade level on to the ground effect.
+void UnkStruct_020346f0::SetGroundEffectLevel(int level) {
+    if (IsLargeSize() != 0) {
+        func_0206bae8(&mUnk_2f8->mUnk_19b0, 0xc1, this, level);
+    } else if (IsSmallSize() != 0) {
+        func_0206bae8(&mUnk_2f8->mUnk_19b0, 0xbf, this, level);
     } else {
-        func_0206bae8(&mUnk_2f8->mUnk_19b0, 0xc0, this, b);
+        func_0206bae8(&mUnk_2f8->mUnk_19b0, 0xc0, this, level);
     }
 }
 
 void UnkStruct_020346f0::func_02041e98() {
-    Vec3 *p = vfunc_76();
-    Vec3 *q = vfunc_76();
-    Vec3 v;
-    Unk0206a318C o;
-    func_020b1468(&v, p->x, 0, q->z);
-    func_0203ff9c(&o, this, 0x21, &v, 0, 0, 0xffff);
+    Vec3 *forX = vfunc_76();
+    Vec3 *forZ = vfunc_76();
+    Vec3 position;
+    Unk0206a318C handle;
+    func_020b1468(&position, forX->x, 0, forZ->z);
+    func_0203ff9c(&handle, this, 0x21, &position, NULL, NULL, 0xffff);
 }
 
-void UnkStruct_020346f0::func_02041e34(Unk0206a318C *b) {
-    Vec3 *p = vfunc_76();
-    Vec3 *q = vfunc_76();
-    Vec3 v;
-    Vec3 w;
-    Unk0206a318C o;
-    func_020b1468(&v, p->x, 0, q->z);
-    func_020b1468(&w, 0, 0, 1);
-    func_0203ff9c(&o, this, 0xc3, &v, 0, &w, 0xffff);
-    b->mUnk_00 = o.mUnk_00;
-    b->mUnk_04 = o.mUnk_04;
+void UnkStruct_020346f0::SpawnEffectBelow(Unk0206a318C *outHandle) {
+    Vec3 *forX = vfunc_76();
+    Vec3 *forZ = vfunc_76();
+    Vec3 position;
+    Vec3 direction;
+    Unk0206a318C handle;
+    func_020b1468(&position, forX->x, 0, forZ->z);
+    func_020b1468(&direction, 0, 0, 1);
+    func_0203ff9c(&handle, this, 0xc3, &position, NULL, &direction, 0xffff);
+    outHandle->mUnk_00 = handle.mUnk_00;
+    outHandle->mUnk_04 = handle.mUnk_04;
 }
 
-void UnkStruct_020346f0::func_02041de0() {
+void UnkStruct_020346f0::SpawnFacingRecordEffect() {
     if (func_0203fdf4() == 0) {
-        Vec3 v;
-        Unk0206a318C o;
-        v = GetFacingPointPosition(GetFacing());
-        func_0203ff9c(&o, this, mUnk_4b8->mUnk_28->mUnk_00, &v, 0, 0, 0xffff);
+        Vec3 position;
+        Unk0206a318C handle;
+        position = GetFacingPointPosition(GetFacing());
+        func_0203ff9c(&handle, this, mUnk_4b8->mUnk_28->mUnk_00, &position, NULL, NULL, 0xffff);
     }
 }
 
 void UnkStruct_020346f0::func_02041d88() {
-    Vec3 *p = vfunc_76();
-    Vec3 *q = vfunc_76();
-    Vec3 *r = vfunc_76();
-    Vec3 v;
-    Unk0206a318C o;
-    func_020b1468(&v, p->x, q->y, r->z + 1);
-    func_0203ff9c(&o, this, 0x68, &v, 0, 0, 0xffff);
+    Vec3 *forX = vfunc_76();
+    Vec3 *forY = vfunc_76();
+    Vec3 *forZ = vfunc_76();
+    Vec3 position;
+    Unk0206a318C handle;
+    func_020b1468(&position, forX->x, forY->y, forZ->z + 1);
+    func_0203ff9c(&handle, this, 0x68, &position, NULL, NULL, 0xffff);
 }

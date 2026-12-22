@@ -33,7 +33,7 @@ void UnkStruct_020346f0::func_0203750c(Vec3 *b) {
             d.x = c.x;
             d.y = c.y;
             d.z = c.z;
-            mUnk_6c0 = func_0204487c(func_020414c8(&d));
+            mTurnHeading = func_0204487c(GetPointHeading(&d));
             if (GetAnimation() == 8) {
                 mStep = 2;
             } else {
@@ -41,7 +41,7 @@ void UnkStruct_020346f0::func_0203750c(Vec3 *b) {
             }
             break;
         case 1:
-            e = func_02044728(mHeading, mUnk_6c0, 0x3243);
+            e = func_02044728(mHeading, mTurnHeading, 0x3243);
             if (e < 0) {
                 e = -e;
             }
@@ -50,12 +50,12 @@ void UnkStruct_020346f0::func_0203750c(Vec3 *b) {
                 break;
             }
             f = mHeading;
-            mHeading = func_0204487c(f + func_02044728(f, mUnk_6c0, GetTurnSpeed()));
+            mHeading = func_0204487c(f + func_02044728(f, mTurnHeading, GetTurnSpeed()));
             FaceHeading();
             break;
         case 2:
             if (func_020020d4(&mUnk_2a8, mUnk_38)) {
-                mHeading = mUnk_6c0;
+                mHeading = mTurnHeading;
                 FaceHeading();
                 SetState(8);
             }
@@ -86,7 +86,7 @@ void UnkStruct_020346f0::func_02037400(Vec3 *b) {
             break;
         case 1:
             if (mUnk_61c == 0) {
-                if (mUnk_4a0 == 0) {
+                if (mKind == 0) {
                     func_0203fe8c();
                     Vec3 *p = func_02044934();
                     mTargetX = p->x;
@@ -109,7 +109,7 @@ void UnkStruct_020346f0::func_02037290(Vec3 *b) {
         case 0:
             func_02041584();
             func_02042e7c();
-            mHeading = func_020414fc();
+            mHeading = GetTargetHeading();
             FaceHeading();
             if (mState == 16 || mState == 18) {
                 if (mState == 16) {
@@ -135,7 +135,7 @@ void UnkStruct_020346f0::func_02037290(Vec3 *b) {
                 func_02042e3c(1);
                 mUnk_624 = 0;
                 if (mState == 18) {
-                    mUnk_6c0 = func_02041540();
+                    mTurnHeading = GetPlayerHeading();
                     mStep = 2;
                 } else {
                     SetState(2);
@@ -143,9 +143,9 @@ void UnkStruct_020346f0::func_02037290(Vec3 *b) {
             }
             break;
         case 2:
-            mHeading = mUnk_6c0;
+            mHeading = mTurnHeading;
             FaceHeading();
-            c = func_02044728(mHeading, mUnk_6c0, 0x3243);
+            c = func_02044728(mHeading, mTurnHeading, 0x3243);
             if (c < 0) {
                 c = -c;
             }

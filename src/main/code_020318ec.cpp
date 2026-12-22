@@ -29,8 +29,8 @@ void UnkStruct_020346f0::func_020318ec(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            e = func_020414fc();
-            func_02041424(e);
+            e = GetTargetHeading();
+            TurnTowardHeading(e);
             e = func_02044728(mHeading, e, 0x3243);
             if (e < 0) {
                 e = -e;

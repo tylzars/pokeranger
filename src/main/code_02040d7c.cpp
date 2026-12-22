@@ -8,7 +8,7 @@ struct Unk02040d7cA {
 
 void GetFocusPosition(Vec3 *o, UnkStruct_020346f0 *a) {
     Vec3 b;
-    if (a->mUnk_4a0 == 0) {
+    if (a->mKind == 0) {
         b = *func_02044934();
     } else {
         b = func_0205683c(&a->mUnk_2f8);

@@ -35,17 +35,17 @@ void UnkStruct_020346f0::func_0203bb00() {
 }
 
 int UnkStruct_020346f0::func_0203b908() {
-    u32 b = func_02042db4();
+    u32 b = GetIdleActionChance();
     u32 c;
     if (func_02044ab4(100) < b) {
-        switch (func_02042de0()) {
+        switch (GetIdleAction()) {
             case 26:
-                if (mUnk_678 == 0) {
-                    mUnk_678 = 1;
-                    mUnk_710 = func_02042d84();
+                if (mRestOverrideState == 0) {
+                    mRestOverrideState = 1;
+                    mUnk_710 = GetIdleActionValue();
                     return (u16) GetRestState();
                 }
-                mUnk_678 = 0;
+                mRestOverrideState = 0;
                 break;
             case 27:
                 mRunning = 1;
@@ -63,7 +63,7 @@ int UnkStruct_020346f0::func_0203b908() {
                 s32 d = func_02041210();
                 if (d < func_02043d44()) {
                     if ((s32) mUnk_672 > 0) {
-                        d = func_0204115c();
+                        d = GetHomeDistance();
                         if (d > 0x2000) {
                             if (d < func_02043d44()) {
                                 return 40;
@@ -79,7 +79,7 @@ int UnkStruct_020346f0::func_0203b908() {
             case 13:
                 return 38;
             case 4: {
-                s32 d = func_0204115c();
+                s32 d = GetHomeDistance();
                 if (d > func_02043d84()) {
                     Vec3 *e = &mHomePosition;
                     mTargetX = e->x;
@@ -134,7 +134,7 @@ int UnkStruct_020346f0::func_0203b908() {
 
 int UnkStruct_020346f0::func_0203b884(int b) {
     int r = 0;
-    switch (mUnk_4a0) {
+    switch (mKind) {
         case 1:
             if ((mUnk_4b4 & 3) != (mUnk_620 & 3)) {
                 return r;
@@ -228,7 +228,7 @@ int UnkStruct_020346f0::func_0203b658(int b) {
             return 1;
         }
         if (d < func_02043d44()) {
-            if (func_020413f0(c) != 0) {
+            if (IsHeadingInView(c) != 0) {
                 if (func_0203b294(&v) != 0) {
                     return 1;
                 }
@@ -253,7 +253,7 @@ int UnkStruct_020346f0::func_0203b534() {
         d = 0;
         e = 0;
         for (p = mUnk_48c->mUnk_00; p != 0; p = p->mUnk_490) {
-            if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mUnk_4a0 == 2 && p->mUnk_632 != 0) {
+            if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mKind == 2 && p->mUnk_632 != 0) {
                 int f = vfunc_7();
                 if (f == p->vfunc_7()) {
                     c++;
@@ -268,7 +268,7 @@ int UnkStruct_020346f0::func_0203b534() {
         }
         if (mUnk_684 == 0 && d >= 1 && c == e) {
             for (p = mUnk_48c->mUnk_00; p != 0; p = p->mUnk_490) {
-                if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mUnk_4a0 == 2 && p->mUnk_632 != 0) {
+                if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mKind == 2 && p->mUnk_632 != 0) {
                     int g = vfunc_7();
                     if (g == p->vfunc_7()) {
                         if (p->mState != 0x34) {

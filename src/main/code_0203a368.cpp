@@ -36,7 +36,7 @@ u16 UnkStruct_020346f0::func_0203a368(Vec3 *move, s32 speed) {
                         SetAnimation(5);
                         break;
                     case 36:
-                        if (mUnk_4a0 == 2) {
+                        if (mKind == 2) {
                             SetAnimation(13);
                         }
                         break;
@@ -46,7 +46,7 @@ u16 UnkStruct_020346f0::func_0203a368(Vec3 *move, s32 speed) {
                 }
                 break;
         }
-        mTargetHeading = func_020414fc();
+        mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
     }
     if (func_020020d4(&mUnk_2a8, mUnk_38)) {

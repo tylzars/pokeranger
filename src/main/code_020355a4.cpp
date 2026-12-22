@@ -27,8 +27,8 @@ void UnkStruct_020346f0::func_02035678() {
     if (x < 30) {
         mUnk_682 = 30;
     }
-    if (func_02040dfc()) {
-        func_02042184();
+    if (DoesVanish()) {
+        SpawnEffectPairBelow();
         if (mUnk_626 != 0) {
             mUnk_65d = 1;
         }

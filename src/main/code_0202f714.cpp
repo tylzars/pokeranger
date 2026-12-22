@@ -115,7 +115,7 @@ void UnkStruct_020346f0::func_02030120(Vec3 *b) {
             mTargetY = p->y;
             mTargetZ = p->z;
             AdvanceMove(b, GetRunSpeed());
-            if (mUnk_61c == 0 || (func_0204115c() > GetHomeAreaExtent() && func_02041210() > func_02043d44())) {
+            if (mUnk_61c == 0 || (GetHomeDistance() > GetHomeAreaExtent() && func_02041210() > func_02043d44())) {
                 k = mUnk_682;
                 if (k < 240) {
                     mUnk_682 = 240;
@@ -130,7 +130,7 @@ void UnkStruct_020346f0::func_02030120(Vec3 *b) {
                         SetAnimation(5);
                         break;
                     case 5:
-                        mHeading = func_020414fc();
+                        mHeading = GetTargetHeading();
                         FaceHeading();
                         if (func_02007818(&mUnk_608) != 0) {
                             Vec3 w = GetFacingPointPosition(GetFacing());
@@ -158,7 +158,7 @@ void UnkStruct_020346f0::func_02030120(Vec3 *b) {
                 }
             }
             if (GetAnimation() == 5) {
-                func_02041458();
+                TurnTowardTarget();
             }
             break;
     }
@@ -232,7 +232,7 @@ void UnkStruct_020346f0::func_0202fe98(Vec3 *b) {
     s32 k;
     switch (mStep) {
         case 0:
-            func_02042184();
+            SpawnEffectPairBelow();
             func_02041f44(0);
             SetAnimation(3);
             mUnk_65d = 0;
@@ -242,7 +242,7 @@ void UnkStruct_020346f0::func_0202fe98(Vec3 *b) {
             break;
         case 1:
             if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
-                func_02042184();
+                SpawnEffectPairBelow();
                 mUnk_65d = 1;
                 func_02042e3c(0);
                 k = mUnk_682;
@@ -272,7 +272,7 @@ void UnkStruct_020346f0::func_0202fe5c(Vec3 *b) {
 
 void UnkStruct_020346f0::func_0202fd74(Vec3 *b) {
     if ((mUnk_620 & 15) == 0) {
-        func_02042184();
+        SpawnEffectPairBelow();
     }
     switch (mStep) {
         case 0:
@@ -300,7 +300,7 @@ void UnkStruct_020346f0::func_0202fc38(Vec3 *b) {
     switch (mStep) {
         case 0:
             func_02041f44(0);
-            func_02042184();
+            SpawnEffectPairBelow();
             SetAnimation(11);
             mVelocityY = GetJumpVelocity();
             vfunc_75(vfunc_76()->x, -0x8000, vfunc_76()->z);
@@ -325,7 +325,7 @@ void UnkStruct_020346f0::func_0202fc38(Vec3 *b) {
                 if (b->y + vfunc_76()->y <= 0) {
                     b->y = -vfunc_76()->y;
                     func_02042e3c(1);
-                    func_02042184();
+                    SpawnEffectPairBelow();
                     SetState(3);
                 }
             }
@@ -349,11 +349,11 @@ void UnkStruct_020346f0::func_0202f8ec(Vec3 *b) {
                 SetAnimation(1);
             }
             func_02041f44(0);
-            func_02042184();
+            SpawnEffectPairBelow();
             mVelocityY = GetJumpVelocity();
             vfunc_75(vfunc_76()->x, -0x8000, vfunc_76()->z);
             func_02040518(this);
-            mUnk_6c0 = mHeading;
+            mTurnHeading = mHeading;
             FaceHeading();
             mUnk_65d = 0;
             mStep = 1;
@@ -380,17 +380,17 @@ void UnkStruct_020346f0::func_0202f8ec(Vec3 *b) {
                             v.x = p->x;
                             v.y = p->y;
                             v.z = p->z;
-                            func_02042134(&v);
+                            SpawnEffectPairAt(&v);
                         }
                     }
                 }
             }
             mVelocityY += mUnk_604;
             b->y = mVelocityY;
-            AddHeadingStep(b, GetRunSpeed(), mUnk_6c0);
+            AddHeadingStep(b, GetRunSpeed(), mTurnHeading);
             if (b->y < 0) {
                 if (b->y + vfunc_76()->y <= 0) {
-                    func_02042184();
+                    SpawnEffectPairBelow();
                     if (mUnk_498 != 0) {
                         mUnk_65d = 1;
                         mStep = 3;
@@ -426,7 +426,7 @@ void UnkStruct_020346f0::func_0202f8ec(Vec3 *b) {
                         w.x = p->x;
                         w.y = p->y;
                         w.z = p->z;
-                        func_02042134(&w);
+                        SpawnEffectPairAt(&w);
                     }
                 } else {
                     if (mUnk_498->mUnk_00 != 0 && i <= mUnk_498->mUnk_00->mUnk_00) {
@@ -520,7 +520,7 @@ void UnkStruct_020346f0::func_0202f714(Vec3 *b) {
             break;
     }
     if (func_02042d58() == 35) {
-        if (mUnk_4a0 == 0) {
+        if (mKind == 0) {
             Vec3 *p = func_02044934();
             mTargetX = p->x;
             mTargetY = p->y;

@@ -46,22 +46,22 @@ struct Unk0203f27cI {
 struct Unk0203f27cE {
     /* 0x00 */ u16 mUnk_00;
     /* 0x02 */ u16 mUnk_02;
-    /* 0x04 */ u8 mUnk_04;
-    /* 0x05 */ u8 mUnk_05;
-    /* 0x06 */ u8 mUnk_06;
+    /* 0x04 */ u8 mEffectCountBase;
+    /* 0x05 */ u8 mEffectCountRange;
+    /* 0x06 */ u8 mSoundMode;
     /* 0x07 */ u8 mUnk_07;
-    /* 0x08 */ u8 mUnk_08;
-    /* 0x09 */ u8 mUnk_09;
-    /* 0x0a */ u16 mUnk_0a;
+    /* 0x08 */ u8 mShakeLevel;
+    /* 0x09 */ u8 mRepeatCount;
+    /* 0x0a */ u16 mEffectSpeed;
     /* 0x0c */ Unk0203f27cI mUnk_0c[2];
 };
 
 struct Unk02042c50A {
     /* 0x00 */ u16 mUnk_00;
     /* 0x02 */ s16 mUnk_02;
-    /* 0x04 */ u8 mUnk_04;
-    /* 0x05 */ u8 mUnk_05;
-    /* 0x06 */ s16 mUnk_06;
+    /* 0x04 */ u8 mIdleAction;
+    /* 0x05 */ u8 mIdleActionChance;
+    /* 0x06 */ s16 mIdleActionValue;
     /* 0x08 */ u8 mUnk_08;
     /* 0x09 */ u8 mUnk_09;
     /* 0x0a */ u16 mWalkSpeed;
@@ -84,9 +84,9 @@ struct Unk02042c50A {
 struct Unk02042c50B {
     /* 0x00 */ u16 mUnk_00;
     /* 0x02 */ s16 mUnk_02;
-    /* 0x04 */ u8 mUnk_04;
-    /* 0x05 */ u8 mUnk_05;
-    /* 0x06 */ s16 mUnk_06;
+    /* 0x04 */ u8 mIdleAction;
+    /* 0x05 */ u8 mIdleActionChance;
+    /* 0x06 */ s16 mIdleActionValue;
     /* 0x08 */ u16 mUnk_08;
     /* 0x0a */ s16 mUnk_0a;
     /* 0x0c */ u8 pad_0c;
@@ -130,7 +130,7 @@ struct Unk0203f27cB {
     /* 0x01 */ u8 mUnk_01;
     /* 0x02 */ u8 mUnk_02;
     /* 0x03 */ u8 mUnk_03;
-    /* 0x04 */ u8 mUnk_04;
+    /* 0x04 */ u8 mBodyRadius;
     /* 0x05 */ signed char mUnk_05;
     /* 0x06 */ signed char mUnk_06;
     /* 0x07 */ signed char mUnk_07;

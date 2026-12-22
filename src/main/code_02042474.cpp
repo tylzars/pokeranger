@@ -14,9 +14,9 @@ void UnkStruct_020346f0::func_02042474() {
     Unk0206a318C d;
     Unk0206a318C e;
     func_020b1468(&b, p->x, q->y, r->z + 0x400);
-    if (func_02042e0c() != 0) {
+    if (IsLargeSize() != 0) {
         func_0203ff9c(&c, this, 0xfd, &b, 0, 0, 0xffff);
-    } else if (func_02042e24() != 0) {
+    } else if (IsSmallSize() != 0) {
         func_0203ff9c(&d, this, 0xfb, &b, 0, 0, 0xffff);
     } else {
         func_0203ff9c(&e, this, 0xfc, &b, 0, 0, 0xffff);

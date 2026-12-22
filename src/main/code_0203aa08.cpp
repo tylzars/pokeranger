@@ -105,7 +105,7 @@ void UnkStruct_020346f0::func_0203b3d4() {
 }
 
 int UnkStruct_020346f0::func_0203b3a0(int b) {
-    if (func_02042d58() == 34 && b < (mUnk_4b8->mUnk_04 << 9)) {
+    if (func_02042d58() == 34 && b < (mUnk_4b8->mBodyRadius << 9)) {
         SetState(20);
         return 1;
     }
@@ -179,7 +179,7 @@ int UnkStruct_020346f0::func_0203aec8(int b, Vec3 *c, int d) {
             e = func_0203fc18();
             if (e != 0) {
                 if (func_02040288(this) != 0) {
-                    mUnk_670 = 1;
+                    mRepeatsEffect = 1;
                     mHeading = d;
                     SetFacing(func_02044854(d));
                     SetState(e);
@@ -289,7 +289,7 @@ int UnkStruct_020346f0::func_0203aec8(int b, Vec3 *c, int d) {
                 if (func_02040288(this) != 0) {
                     mHeading = d;
                     SetFacing(func_02044854(d));
-                    g = func_02042d84() << 9;
+                    g = GetIdleActionValue() << 9;
                     if (b > g) {
                         g = b;
                     }
@@ -331,30 +331,30 @@ int UnkStruct_020346f0::func_0203ad64(int b) {
     if (c != 0 && func_0203ad30()) {
         return 1;
     }
-    if (c != 0 && func_020413f0(func_02041540()) != 0) {
+    if (c != 0 && IsHeadingInView(GetPlayerHeading()) != 0) {
         c = func_02041210();
         d = 1;
-        if (mUnk_66b == 0) {
+        if (mIgnoresHomeArea == 0) {
             p = vfunc_76();
             f.x = p->x;
             f.y = p->y;
             f.z = p->z;
-            if (func_02041110(&f) == 0) {
+            if (IsInHomeArea(&f) == 0) {
                 d = 0;
             }
             p = func_02044934();
             g.x = p->x;
             g.y = p->y;
             g.z = p->z;
-            if (func_02041110(&g) == 0) {
+            if (IsInHomeArea(&g) == 0) {
                 d = 0;
             }
         }
         if (d != 0 && c < func_02043d44()) {
             if (b != 0) {
-                func_02041490();
+                TurnTowardPlayer();
             }
-            if (func_02042de0() == 8 && mUnk_680 == 1) {
+            if (GetIdleAction() == 8 && mUnk_680 == 1) {
                 e = 1;
             } else {
                 e = 0;

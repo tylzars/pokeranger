@@ -45,7 +45,7 @@ void UnkStruct_020346f0::func_0203e0cc(Vec3 *b) {
     if (mUnk_418 & 0x10) {
         func_0203d758();
         if (mSlowed != 0 && (mUnk_620 & 31) == 0) {
-            func_02042518();
+            SpawnSlowedEffect();
         }
         if (mUnk_626 != 0) {
             func_0203d86c();
@@ -85,10 +85,10 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
             break;
         default:
             if (vfunc_76()->y == 0) {
-                if (mUnk_629 != 0) {
+                if (mFootstepsEnabled != 0) {
                     if ((mUnk_620 & 15) == 0) {
                         if (b->x != 0 || b->z != 0) {
-                            func_020423e4();
+                            SpawnFootstepEffect();
                         }
                     }
                 }
@@ -98,7 +98,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
     if (d == 0) {
         switch (mMoveKind) {
             case 11:
-                if (mUnk_4a0 != 1) {
+                if (mKind != 1) {
                     func_0203dc48(b);
                 }
                 break;
@@ -107,7 +107,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
                 break;
         }
     }
-    if (mUnk_4a0 == 2 && mMoveKind == 39 && (mUnk_620 & 31) == 0) {
+    if (mKind == 2 && mMoveKind == 39 && (mUnk_620 & 31) == 0) {
         Vec3 f;
         func_020b1468(&f, 0, func_02042ab4(), 4);
         Vec3 *g = vfunc_76();
@@ -118,7 +118,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
         Unk0206a318C i;
         func_0203ff9c(&i, this, 0x148, &h, 0, &f, 0xffff);
     }
-    if (mUnk_4a0 == 2 && vfunc_4() == 137) {
+    if (mKind == 2 && vfunc_4() == 137) {
         if (mUnk_706 != 0) {
             mUnk_706--;
             if (mUnk_706 == 0) {
@@ -150,13 +150,13 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
                 s32 h = vfunc_76()->z + 0x1000;
                 Vec3 i;
                 func_020b1468(&i, g, 0, h);
-                func_02042134(&i);
+                SpawnEffectPairAt(&i);
                 Vec3 j;
                 func_020b1468(&j, g - 0x2000, 0, h);
-                func_02042134(&j);
+                SpawnEffectPairAt(&j);
                 Vec3 k;
                 func_020b1468(&k, g + 0x2000, 0, h);
-                func_02042134(&k);
+                SpawnEffectPairAt(&k);
             }
         } else {
             mUnk_8c &= ~2;
@@ -233,7 +233,7 @@ void UnkStruct_020346f0::func_0203db0c(Vec3 *b, int c) {
                 d = 1;
                 break;
             default:
-                if (mUnk_4a0 != 1 && mUnk_65d != 0) {
+                if (mKind != 1 && mUnk_65d != 0) {
                     d = 1;
                 }
                 break;
@@ -320,7 +320,7 @@ void UnkStruct_020346f0::func_0203d8fc(int b) {
     }
     if (mUnk_8c & 2) {
         if (func_0206efd8((Unk0206a318C *) &mUnk_554) == 0) {
-            func_02041e34((Unk0206a318C *) &mUnk_554);
+            SpawnEffectBelow((Unk0206a318C *) &mUnk_554);
         }
         if (func_0206efd8((Unk0206a318C *) &mUnk_554) != 0) {
             Vec3 g;
@@ -354,7 +354,7 @@ void UnkStruct_020346f0::func_0203d86c() {
             if ((mUnk_620 & 31) == 0) {
                 func_02041f44(1);
             }
-            func_02041ee4(mUnk_41f);
+            SetGroundEffectLevel(mUnk_41f);
         }
     }
 }
@@ -401,7 +401,7 @@ void UnkStruct_020346f0::func_0203d708(Vec3 *b) {
             func_0203d68c();
             return;
         }
-        switch (func_02042de0()) {
+        switch (GetIdleAction()) {
             case 8:
                 if ((mUnk_620 & 3) == 0) {
                     func_0203d61c();

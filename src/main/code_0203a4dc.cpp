@@ -9,7 +9,7 @@ void UnkStruct_020346f0::func_0203a4dc() {
     if (mState == 11) {
         if (GetAnimation() == 3 && mUnk_6da == mUnk_4b8->mUnk_28->mUnk_02) {
             if (func_0206efd8(&mUnk_564) == 0 || func_0206eca8(&mUnk_564) == 0) {
-                func_020375f0(&mUnk_564, GetFacing(), 0, 0);
+                SpawnRecordEffect(&mUnk_564, GetFacing(), 0, 0);
             }
         }
         mUnk_6da++;

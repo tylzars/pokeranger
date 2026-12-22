@@ -5,7 +5,7 @@ int UnkStruct_020346f0::GetWalkSpeed() {
     s32 speed;
     s32 kind;
 
-    kind = mUnk_4a0;
+    kind = mKind;
     if (kind == 0) {
         speed = mUnk_4b8->mUnk_2c->mWalkSpeed;
     } else if (kind == 1) {
@@ -24,7 +24,7 @@ int UnkStruct_020346f0::GetRunSpeed() {
     s32 speed;
     s32 kind;
 
-    kind = mUnk_4a0;
+    kind = mKind;
     if (kind == 0) {
         speed = mUnk_4b8->mUnk_2c->mRunSpeed;
     } else if (kind == 1) {

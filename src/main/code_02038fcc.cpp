@@ -24,7 +24,7 @@ u16 UnkStruct_020346f0::func_020396d0(Vec3 *move, int speed) {
                     SetAnimation(15);
                 }
             }
-            mTargetHeading = func_020414fc();
+            mTargetHeading = GetTargetHeading();
             switch (mState) {
                 case 83:
                     mTargetHeight = GetRandomHeight();
@@ -122,7 +122,7 @@ s32 UnkStruct_020346f0::func_020394c4(Vec3 *move, int speed) {
                     SetAnimation(13);
                 }
             }
-            mTargetHeading = func_020414fc();
+            mTargetHeading = GetTargetHeading();
             mTargetHeight = GetRandomHeight();
             e = distance / speed;
             if (e < 1) {
@@ -186,7 +186,7 @@ s32 UnkStruct_020346f0::func_020392cc(Vec3 *move, int speed) {
                 SetAnimation(13);
             }
         }
-        mTargetHeading = func_020414fc();
+        mTargetHeading = GetTargetHeading();
         switch (mState) {
             case 22:
             case 51:
@@ -265,7 +265,7 @@ s32 UnkStruct_020346f0::AdvanceBobMove(Vec3 *move, int speed) {
                 SetAnimation(13);
             }
         }
-        mTargetHeading = func_020414fc();
+        mTargetHeading = GetTargetHeading();
         f = distance / speed;
         if (mState == 22) {
             mTargetHeight = 0;
@@ -328,7 +328,7 @@ s32 UnkStruct_020346f0::AdvanceBobMove(Vec3 *move, int speed) {
         }
     }
     if (distance < speed * 2 || mUnk_627 != 0) {
-        if (mUnk_4a0 == 3) {
+        if (mKind == 3) {
             nextState = 99;
         } else if (func_0204127c() > 0) {
             nextState = 5;

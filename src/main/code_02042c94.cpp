@@ -4,7 +4,7 @@
 #pragma thumb on
 
 int UnkStruct_020346f0::GetRandomHeight() {
-    u32 kind = mUnk_4a0;
+    u32 kind = mKind;
     u32 base;
     u32 range;
     Unk02042c50B *record;

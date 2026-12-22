@@ -130,7 +130,7 @@ void func_020222a8(CaptureLine *a) {
         c = 0;
         q = data_020f44bc->mUnk_6f2c->vfunc_10()->mUnk_00;
         while (q != 0) {
-            if ((q->mUnk_418 & 0x10) && q->mUnk_4a0 == 2) {
+            if ((q->mUnk_418 & 0x10) && q->mKind == 2) {
                 c++;
             }
             q = q->mUnk_490;

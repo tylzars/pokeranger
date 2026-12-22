@@ -32,7 +32,7 @@ static inline int func_02035760_inline2(UnkStruct_020346f0 *a, const Vec3 &b) {
     g.x = b.x;
     g.y = b.y;
     g.z = b.z;
-    return a->func_020414c8(&g);
+    return a->GetPointHeading(&g);
 }
 
 static inline int func_02035760_inline(UnkStruct_020346f0 *a, const Vec3 &b) {
@@ -40,7 +40,7 @@ static inline int func_02035760_inline(UnkStruct_020346f0 *a, const Vec3 &b) {
     g.x = b.x;
     g.y = b.y;
     g.z = b.z;
-    return a->func_0204119c(&g);
+    return a->GetPointDistance(&g);
 }
 
 void UnkStruct_020346f0::func_02035760(Vec3 *b) {
@@ -64,8 +64,8 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             }
             b->y = b->y + (-(mUnk_2b4 >> 8) << 9);
             ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(5);
-            if (mUnk_62a != 0) {
-                func_02040eb0();
+            if (mGrown != 0) {
+                ResetGrowth();
             }
             mUnk_628 = 0;
             mUnk_65d = 0;

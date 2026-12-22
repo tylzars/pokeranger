@@ -4,23 +4,24 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::func_0204119c(Vec3 *b) {
-    Vec3 *p = vfunc_76();
-    Vec3 *q = vfunc_76();
-    return func_020446f0(p->x - b->x, q->z - b->z);
+int UnkStruct_020346f0::GetPointDistance(Vec3 *point) {
+    Vec3 *forX = vfunc_76();
+    Vec3 *forZ = vfunc_76();
+    return func_020446f0(forX->x - point->x, forZ->z - point->z);
 }
 
-int UnkStruct_020346f0::func_0204115c() {
-    Vec3 *p = vfunc_76();
-    Vec3 *q = vfunc_76();
-    return func_020446f0(p->x - mHomePosition.x, q->z - mHomePosition.z);
+int UnkStruct_020346f0::GetHomeDistance() {
+    Vec3 *forX = vfunc_76();
+    Vec3 *forZ = vfunc_76();
+    return func_020446f0(forX->x - mHomePosition.x, forZ->z - mHomePosition.z);
 }
 
-int UnkStruct_020346f0::func_02041110(Vec3 *b) {
-    Vec3 c = mHomePosition;
-    s32 r = GetHomeAreaExtent();
-    if (b->x < c.x - r || b->x > c.x + r || b->z < c.z - r || b->z > c.z + r) {
-        return 0;
+int UnkStruct_020346f0::IsInHomeArea(Vec3 *point) {
+    Vec3 home = mHomePosition;
+    s32 extent = GetHomeAreaExtent();
+    if (point->x < home.x - extent || point->x > home.x + extent || point->z < home.z - extent ||
+        point->z > home.z + extent) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }

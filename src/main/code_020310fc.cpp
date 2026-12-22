@@ -77,7 +77,7 @@ void UnkStruct_020346f0::func_0203163c(Vec3 *b) {
     switch (mStep) {
         case 0:
             func_02042794();
-            r = func_02041540();
+            r = GetPlayerHeading();
             e = vfunc_76()->z - mHomePosition.z;
             f = vfunc_76()->x - mHomePosition.x;
             r = func_02044728(r, func_0204487c(func_020c1b28(f, e)), 0x3243);
@@ -89,7 +89,7 @@ void UnkStruct_020346f0::func_0203163c(Vec3 *b) {
                 mTargetX = g->x;
                 mTargetY = g->y;
                 mTargetZ = g->z;
-                mUnk_6c0 = func_020414fc();
+                mTurnHeading = GetTargetHeading();
                 func_02041584();
                 mUnk_2b6 = 2;
                 ResetMoveState();
@@ -99,13 +99,13 @@ void UnkStruct_020346f0::func_0203163c(Vec3 *b) {
             }
             break;
         case 1:
-            if (mUnk_674 != 0) {
-                func_02041424(mUnk_6c0);
+            if (mSmoothTurnTimer != 0) {
+                TurnTowardHeading(mTurnHeading);
             } else {
-                mHeading = mUnk_6c0;
+                mHeading = mTurnHeading;
                 FaceHeading();
             }
-            r = func_02044728(mHeading, mUnk_6c0, 0x3243);
+            r = func_02044728(mHeading, mTurnHeading, 0x3243);
             if (r < 0) {
                 r = -r;
             }
@@ -115,41 +115,41 @@ void UnkStruct_020346f0::func_0203163c(Vec3 *b) {
             break;
         case 2:
             r = AdvanceMove(b, c);
-            if (func_0204115c() < 0x4000) {
+            if (GetHomeDistance() < 0x4000) {
                 func_02042e3c(0);
                 mVelocityY = 0x1000;
                 mStep = 10;
             } else if (r != 0) {
-                mUnk_6c0 = func_0204487c(mUnk_6c0 + 0x3244);
+                mTurnHeading = func_0204487c(mTurnHeading + 0x3244);
                 mStep = 3;
             }
             break;
         case 3:
-            if (mUnk_674 != 0) {
-                func_02041424(mUnk_6c0);
+            if (mSmoothTurnTimer != 0) {
+                TurnTowardHeading(mTurnHeading);
             } else {
-                mHeading = mUnk_6c0;
+                mHeading = mTurnHeading;
                 FaceHeading();
             }
-            r = func_02044728(mHeading, mUnk_6c0, 0x3243);
+            r = func_02044728(mHeading, mTurnHeading, 0x3243);
             if (r < 0) {
                 r = -r;
             }
             if (r < 0x648) {
-                mUnk_674 = 60;
+                mSmoothTurnTimer = 60;
                 SetState(2);
             }
             break;
         case 10:
             r = func_020413cc(this, 0x400);
-            if (func_0204115c() > r * 2) {
+            if (GetHomeDistance() > r * 2) {
                 AdvanceMove(b, r);
             }
             mVelocityY += ComputeFallAccel(this, 0x1000);
             b->y = mVelocityY;
             if (b->y + vfunc_76()->y < 0) {
                 b->y = -vfunc_76()->y;
-                func_0204204c();
+                SpawnTerrainEffect();
                 k = mUnk_682;
                 if (k < 240) {
                     mUnk_682 = 240;
@@ -210,7 +210,7 @@ void UnkStruct_020346f0::func_02031444(Vec3 *b) {
                     mTargetY = w.y;
                     mTargetZ = w.z;
                     mStep = 1;
-                    if (func_02042de0() == 9 && mUnk_680 == 0) {
+                    if (GetIdleAction() == 9 && mUnk_680 == 0) {
                         if ((func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0)->mUnk_680 != 0) {
                             SetState(35);
                         }
@@ -257,8 +257,7 @@ void UnkStruct_020346f0::func_020312d8() {
     }
     mUnk_65b = 1;
     for (q = mUnk_48c->mUnk_00; q != 0; q = q->mUnk_490) {
-        if (q != this && (q->mUnk_418 & 0x10) != 0 && (q->mUnk_4a0 == 0 || q->mUnk_4a0 == 2) &&
-            vfunc_4() == q->vfunc_4()) {
+        if (q != this && (q->mUnk_418 & 0x10) != 0 && (q->mKind == 0 || q->mKind == 2) && vfunc_4() == q->vfunc_4()) {
             t = q->vfunc_76();
             x = t->x;
             z = t->z;
@@ -276,7 +275,7 @@ void UnkStruct_020346f0::func_020310fc(Vec3 *b) {
     Vec3 v;
     Vec3 u;
     Unk0206a318C o;
-    func_02041490();
+    TurnTowardPlayer();
     k = mStep;
     if (k >= 10 && mUnk_61e > 0) {
         mUnk_61e = mUnk_61e - 1;
@@ -299,7 +298,7 @@ void UnkStruct_020346f0::func_020310fc(Vec3 *b) {
             if (s < func_02043d44()) {
                 if (s < func_02043d84()) {
                     if (mUnk_61c == 0) {
-                        if (mUnk_4dc != 0) {
+                        if (mStandAttack1Desc != 0) {
                             SetAnimation(8);
                             mStep = 2;
                         } else {
@@ -329,7 +328,7 @@ void UnkStruct_020346f0::func_020310fc(Vec3 *b) {
             break;
         case 10:
             if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
-                if (mUnk_4e0 != 0) {
+                if (mAttack1StandDesc != 0) {
                     SetAnimation(9);
                     mStep = 11;
                 } else {

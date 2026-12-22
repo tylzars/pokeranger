@@ -26,14 +26,14 @@ void UnkStruct_020346f0::func_02040efc(s32 b) {
         t = -t;
         y = (y + t) << 9;
         z = z << 9;
-        if (mUnk_62a != 0) {
+        if (mGrown != 0) {
             d = mUnk_78.x / 16;
-            mUnk_3e8 = ((d * mUnk_4b8->mUnk_04) >> 12) << 9;
+            mUnk_3e8 = ((d * mUnk_4b8->mBodyRadius) >> 12) << 9;
             x = (x * d) >> 12;
             y = (y * d) >> 12;
             z = (z * d) >> 12;
         } else {
-            mUnk_3e8 = mUnk_4b8->mUnk_04 << 9;
+            mUnk_3e8 = mUnk_4b8->mBodyRadius << 9;
         }
         func_020b1468(&v, x, y, z);
         mUnk_3a8 = v.x;

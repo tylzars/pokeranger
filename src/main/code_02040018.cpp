@@ -27,7 +27,7 @@ void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a) {
     w.x = p.x;
     w.y = p.y;
     w.z = p.z;
-    s32 s = a->func_020414c8(&w);
+    s32 s = a->GetPointHeading(&w);
     d = 0x80 - d;
     s32 c;
     if (s >= 0) {
@@ -67,7 +67,7 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
         if (m != 0 || d1 < v3) {
             e1 = x->vfunc_76()->z - v1.z;
             g1 = func_0204487c(func_020c1b28(x->vfunc_76()->x - v1.x, e1));
-            if (m != 0 || a->func_020413f0(g1) != 0) {
+            if (m != 0 || a->IsHeadingInView(g1) != 0) {
                 f1 = 1;
             }
         }
@@ -79,7 +79,7 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
         if (m != 0 || d2 < v3) {
             e2 = x->vfunc_76()->z - v2.z;
             g2 = func_0204487c(func_020c1b28(x->vfunc_76()->x - v2.x, e2));
-            if (m != 0 || a->func_020413f0(g2) != 0) {
+            if (m != 0 || a->IsHeadingInView(g2) != 0) {
                 f2 = 1;
             }
         }
@@ -162,7 +162,7 @@ void func_02040720(Vec3 *o, UnkStruct_020346f0 *a) {
         do {
             r.x = t.x + (func_02044aa0(h) << 3);
             r.z = z + (func_02044aa0(h) << 3);
-        } while (a->func_02040e78(&r) != 0);
+        } while (a->IsBlockedPosition(&r) != 0);
     } else if (x->mUnk_4a0 == 1) {
         r.x = x->mUnk_694;
         r.y = x->mUnk_698;
@@ -258,7 +258,7 @@ void func_02040518(UnkStruct_020346f0 *a) {
             }
         }
         if (f != 0) {
-            func_02040b80(&v2, a);
+            PickOffViewPoint(&v2, a);
             v8 = v2.x;
             v5 = v2.y;
             v9 = v2.z;
@@ -271,12 +271,12 @@ void func_02040518(UnkStruct_020346f0 *a) {
                 w.x = v8;
                 w.y = v5;
                 w.z = v9;
-                s32 t = a->func_0204119c(&w);
+                s32 t = a->GetPointDistance(&w);
                 if (t >= v6 && t <= v7) {
                     if (x->mUnk_623 != 0) {
                         break;
                     }
-                    s32 s = a->func_020414fc();
+                    s32 s = a->GetTargetHeading();
                     q = *x->vfunc_76();
                     s32 c;
                     if (s >= 0) {
@@ -289,7 +289,7 @@ void func_02040518(UnkStruct_020346f0 *a) {
                         s = -s;
                     }
                     q.z = q.z - data_020df688[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-                    if (a->func_02040e78(&q) == 0) {
+                    if (a->IsBlockedPosition(&q) == 0) {
                         break;
                     }
                 }
@@ -426,7 +426,7 @@ static inline s32 func_02040310_inline(UnkStruct_020346f0 *a) {
         w.y = v.y;
         w.z = v.z;
     }
-    return a->func_020414c8(&w);
+    return a->GetPointHeading(&w);
 }
 
 int func_020401ec(UnkStruct_020346f0 *a) {

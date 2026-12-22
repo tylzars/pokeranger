@@ -10,7 +10,7 @@
 #pragma thumb on
 
 int UnkStruct_020346f0::func_02043040() {
-    if (mUnk_4a0 == 1) {
+    if (mKind == 1) {
         return 1;
     }
     return 0;
@@ -89,7 +89,7 @@ u8 UnkStruct_020346f0::func_02042ee8() {
 }
 
 int UnkStruct_020346f0::func_02042eb8() {
-    if (mUnk_4a0 != 3) {
+    if (mKind != 3) {
         return 0;
     }
     if (mState == 100) {

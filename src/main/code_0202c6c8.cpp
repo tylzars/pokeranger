@@ -127,7 +127,7 @@ void func_0202c7cc(Unk020346f0C *a) {
 BOOL func_0202c794(Unk020346f0C *a) {
     UnkStruct_020346f0 *p;
     for (p = a->mUnk_00; p != 0; p = p->mUnk_490) {
-        if (p->mUnk_4a0 != 3 && (p->mUnk_418 & 0x10)) {
+        if (p->mKind != 3 && (p->mUnk_418 & 0x10)) {
             return 0;
         }
     }
@@ -138,7 +138,7 @@ void func_0202c724(Unk020346f0C *a) {
     s32 b = 0;
     UnkStruct_020346f0 *p;
     for (p = a->mUnk_00; p != 0; p = p->mUnk_490) {
-        if ((p->mUnk_418 & 0x10) && p->mUnk_4a0 == 2 && p->mUnk_637 != 0) {
+        if ((p->mUnk_418 & 0x10) && p->mKind == 2 && p->mUnk_637 != 0) {
             b = 1;
         }
     }
@@ -162,7 +162,7 @@ void func_0202c6c8(Unk020346f0C *a) {
     a->mUnk_14 = b;
     for (p = a->mUnk_00; p != 0; p = p->mUnk_490) {
         if (p->mUnk_418 & 0x10) {
-            if (p->mUnk_4a0 == 1) {
+            if (p->mKind == 1) {
                 p->mUnk_664 = 0;
                 p->mUnk_663 = 0;
             }

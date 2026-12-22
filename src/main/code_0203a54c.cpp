@@ -7,12 +7,12 @@ void UnkStruct_020346f0::func_0203a54c() {
             SetAnimation(3);
             break;
         case 3:
-            if (mMoveKind == 36 && mUnk_4dc != 0) {
+            if (mMoveKind == 36 && mStandAttack1Desc != 0) {
                 SetAnimation(8);
             }
             break;
         default:
-            if (mUnk_4dc != 0) {
+            if (mStandAttack1Desc != 0) {
                 SetAnimation(8);
             } else {
                 SetAnimation(3);

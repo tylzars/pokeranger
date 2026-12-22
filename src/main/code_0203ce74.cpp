@@ -35,14 +35,14 @@ void func_0203d5fc(UnkStruct_020346f0 *a) {
 }
 
 void func_0203d5c4(UnkStruct_020346f0 *a) {
-    if (a->func_02042de0() == 9) {
-        func_0206bd20(&a->mUnk_2f8->mUnk_19b0, a->func_02042d84(), (s32) a);
+    if (a->GetIdleAction() == 9) {
+        func_0206bd20(&a->mUnk_2f8->mUnk_19b0, a->GetIdleActionValue(), (s32) a);
     }
     a->mUnk_680 = 0;
 }
 
 int func_0203d5a4(UnkStruct_020346f0 *a) {
-    if (a->func_02042de0() == 9 && (s32) a->mUnk_680 > 0) {
+    if (a->GetIdleAction() == 9 && (s32) a->mUnk_680 > 0) {
         return 1;
     }
     return 0;
@@ -73,7 +73,7 @@ int func_0203d4f4(UnkStruct_020346f0 *a) {
         a->func_02041584();
         a->SetState(2);
     }
-    a->mHeading = a->func_02041540();
+    a->mHeading = a->GetPlayerHeading();
     a->FaceHeading();
     return 1;
 }
@@ -120,8 +120,8 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
             a->mUnk_6f3 = 1;
         }
     }
-    if (a->mUnk_674 != 0) {
-        a->mUnk_674--;
+    if (a->mSmoothTurnTimer != 0) {
+        a->mSmoothTurnTimer--;
     }
     a->mPositionHistory[a->mHistoryIndex] = *a->vfunc_76();
     a->mHistoryIndex++;
@@ -131,7 +131,7 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
     if (a->mUnk_6f5 == 0 && func_0203cc28(a) == 0) {
         a->mUnk_6f5 = 1;
     }
-    if (a->mUnk_4a0 == 2) {
+    if (a->mKind == 2) {
         if (a->mUnk_2f8->vfunc_42() != 0) {
             if (a->mUnk_686 != 0) {
                 a->mUnk_686--;
@@ -147,7 +147,7 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
                 default:
                     if ((a->mUnk_620 & 31) == 0) {
                         if (data_020f18c8->vfunc_24(0) == 0) {
-                            a->func_02042568();
+                            a->SpawnTimeLimitEffect();
                         }
                     }
                     break;
@@ -179,10 +179,10 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
         if (a->mUnk_677 != 0) {
             a->mUnk_677--;
         }
-        if (a->mUnk_67c != 0) {
-            a->mUnk_67c--;
+        if (a->mIdleActionTimer != 0) {
+            a->mIdleActionTimer--;
         }
-    } else if (a->mUnk_4a0 == 1) {
+    } else if (a->mKind == 1) {
         func_0203cf30(a);
         if (a->mUnk_66e == 0 && func_0203ce74(a) != 0) {
             return 1;
@@ -250,7 +250,7 @@ void func_0203cf30(UnkStruct_020346f0 *a) {
         }
         d->x += g * 0xa00 >> 12;
         d->z += data_020df688[(((((f < 0) ? (-f) : (f)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
-        if (a->func_02040e78(d) != 0) {
+        if (a->IsBlockedPosition(d) != 0) {
             if (h <= 2) {
                 a->mUnk_662 = 1;
                 a->func_0204462c(b, c, d);

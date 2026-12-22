@@ -13,19 +13,19 @@ void UnkStruct_020346f0::func_02041b14(int b) {
         v.x = q->x;
         v.y = q->y;
         v.z = q->z;
-        if (func_02042e0c()) {
+        if (IsLargeSize()) {
             Unk0206a318C t;
             func_0203ff9c(&t, this, 0x15a, &v, 0, 0, 0xffff);
-        } else if (func_02042e24()) {
+        } else if (IsSmallSize()) {
             Unk0206a318C t;
             func_0203ff9c(&t, this, 0x158, &v, 0, 0, 0xffff);
         } else {
             Unk0206a318C t;
             func_0203ff9c(&t, this, 0x159, &v, 0, 0, 0xffff);
         }
-    } else if (func_02042e0c()) {
+    } else if (IsLargeSize()) {
         func_0206bed8(&mUnk_2f8->mUnk_19b0, 0x15a, (s32) this);
-    } else if (func_02042e24()) {
+    } else if (IsSmallSize()) {
         func_0206bed8(&mUnk_2f8->mUnk_19b0, 0x158, (s32) this);
     } else {
         func_0206bed8(&mUnk_2f8->mUnk_19b0, 0x159, (s32) this);

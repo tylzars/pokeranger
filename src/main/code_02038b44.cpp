@@ -69,7 +69,7 @@ u16 UnkStruct_020346f0::func_02038b44(Vec3 *move, s32 speed) {
                 }
             } else {
                 if (GetAnimation() == 13) {
-                    if (mUnk_4f4) {
+                    if (mFlyStandDesc) {
                         SetAnimation(14);
                     } else {
                         SetAnimation(1);
@@ -90,7 +90,7 @@ u16 UnkStruct_020346f0::func_02038b44(Vec3 *move, s32 speed) {
             e = 68;
         }
         mUnk_6e4[0] = e;
-        mTargetHeading = func_020414fc();
+        mTargetHeading = GetTargetHeading();
         mRetargetTimer = 300;
     }
     if (func_020020d4(&mUnk_2a8, mUnk_38)) {

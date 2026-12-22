@@ -11,146 +11,147 @@
 #include "main/code_0203ea1c.h"
 #include "main/code_020043d8.h"
 
-static const Unk020375f0A data_020dd88c[8] = {
+static const EffectWeight gEffectWeights[8] = {
     {50, 15}, {52, 5}, {53, 5}, {74, 20}, {276, 20}, {75, 20}, {77, 15}, {0, 0},
 };
 
-void UnkStruct_020346f0::func_020375f0(Unk0206a318C *b, int c, Vec3 *d, Vec3 *e) {
-    Unk0206a318C k;
-    Unk0206a318C l;
-    Unk0206a318C m;
-    int n;
-    int o;
+// Spawns the record's effect in front of the object and returns its handle.
+void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3 *offset, Vec3 *spawnPos) {
+    Unk0206a318C offsetHandle;
+    Unk0206a318C plainHandle;
+    Unk0206a318C raisedHandle;
+    int speed;
+    int heading;
 
-    if (mUnk_4a0 == 1) {
+    if (mKind == 1) {
         switch (vfunc_17()) {
             case 17:
             case 18:
             case 23:
             case 30:
             case 48:
-                if (c == 1) {
-                    c = 0;
+                if (value == 1) {
+                    value = 0;
                 }
-                if (c == 2) {
-                    c = 3;
+                if (value == 2) {
+                    value = 3;
                 }
-                mHeading = func_02044844(c);
+                mHeading = func_02044844(value);
                 FaceHeading();
-                c = GetFacing();
+                value = GetFacing();
                 break;
         }
     }
     if (mMoveKind == 36) {
-        if (c == 1) {
-            c = 0;
+        if (value == 1) {
+            value = 0;
         }
-        if (c == 2) {
-            c = 3;
+        if (value == 2) {
+            value = 3;
         }
     }
-    o = func_0204487c(func_02044844(c));
-    if (c == 0 || c == 2) {
-        mUnk_6ec = o - 0x429;
+    heading = func_0204487c(func_02044844(value));
+    if (value == 0 || value == 2) {
+        mEffectHeading = heading - 0x429;
     } else {
-        mUnk_6ec = o + 0x429;
+        mEffectHeading = heading + 0x429;
     }
-    Vec3 f = func_020447c0(mUnk_6ec);
-    Vec3 g;
-    Vec3 h;
-    Vec3 j;
-    n = mUnk_4b8->mUnk_28->mUnk_0a;
-    f.x = (f.x * n) >> 12;
-    f.z = (f.z * n) >> 12;
-    j = GetFacingPointPosition(c);
-    g.x = j.x;
-    g.y = j.y;
-    g.z = j.z;
-    if (e != 0) {
-        e->x = g.x;
-        e->y = g.y;
-        e->z = g.z;
+    Vec3 velocity = func_020447c0(mEffectHeading);
+    Vec3 position;
+    Vec3 raisedPos;
+    Vec3 facingPos;
+    speed = mUnk_4b8->mUnk_28->mEffectSpeed;
+    velocity.x = (velocity.x * speed) >> 12;
+    velocity.z = (velocity.z * speed) >> 12;
+    facingPos = GetFacingPointPosition(value);
+    position.x = facingPos.x;
+    position.y = facingPos.y;
+    position.z = facingPos.z;
+    if (spawnPos != NULL) {
+        spawnPos->x = position.x;
+        spawnPos->y = position.y;
+        spawnPos->z = position.z;
     }
-    c = mUnk_4b8->mUnk_28->mUnk_00;
-    if (c == 0x18e) {
+    value = mUnk_4b8->mUnk_28->mUnk_00;
+    if (value == 0x18e) {
         if (func_02044ab4(2) != 0) {
-            c = 0x18f;
+            value = 0x18f;
         }
     }
     if (mState == 13) {
-        int p = 0;
-        int q = 0;
-        int r = func_02044ab4(100);
-        for (; data_020dd88c[p].mUnk_00 != 0; p++) {
-            q += data_020dd88c[p].mUnk_02;
-            if (q >= r) {
-                c = data_020dd88c[p].mUnk_00;
+        int row = 0;
+        int total = 0;
+        int roll = func_02044ab4(100);
+        for (; gEffectWeights[row].mEffectId != 0; row++) {
+            total += gEffectWeights[row].mWeight;
+            if (total >= roll) {
+                value = gEffectWeights[row].mEffectId;
                 break;
             }
         }
     }
     mUnk_673 = mUnk_4b8->mUnk_28->mUnk_07;
-    if (d != 0) {
-        func_0203ffe0(&k, this, c, &g, &f, d, 0xffff);
-        b->mUnk_00 = k.mUnk_00;
-        b->mUnk_04 = k.mUnk_04;
+    if (offset != NULL) {
+        func_0203ffe0(&offsetHandle, this, value, &position, &velocity, offset, 0xffff);
+        handle->mUnk_00 = offsetHandle.mUnk_00;
+        handle->mUnk_04 = offsetHandle.mUnk_04;
     } else {
-        func_0203fffc(&l, this, c, &g, &f, 0xffff);
-        b->mUnk_00 = l.mUnk_00;
-        b->mUnk_04 = l.mUnk_04;
+        func_0203fffc(&plainHandle, this, value, &position, &velocity, 0xffff);
+        handle->mUnk_00 = plainHandle.mUnk_00;
+        handle->mUnk_04 = plainHandle.mUnk_04;
     }
     mUnk_673 = 0;
     if (vfunc_7() == 209) {
-        h.x = g.x;
-        h.y = g.y;
-        h.z = g.z;
-        h.y = g.y + 0x8000;
-        func_0203fffc(&m, this, 0x164, &h, &f, 0xffff);
+        raisedPos.x = position.x;
+        raisedPos.y = position.y;
+        raisedPos.z = position.z;
+        raisedPos.y = position.y + 0x8000;
+        func_0203fffc(&raisedHandle, this, 0x164, &raisedPos, &velocity, 0xffff);
     }
     switch (mState) {
         case 12:
         case 13: {
-            Unk0205f51c *s = (Unk0205f51c *) &mUnk_2f8->mUnk_374;
-            if (s != 0) {
-                switch (c) {
+            Unk0205f51c *receiver = (Unk0205f51c *) &mUnk_2f8->mUnk_374;
+            if (receiver != NULL) {
+                switch (value) {
                     case 51:
-                        func_0205f588(s, &g);
+                        func_0205f588(receiver, &position);
                         break;
                     case 52:
-                        func_0205f68c(s, &g);
+                        func_0205f68c(receiver, &position);
                         break;
                     case 53:
-                        func_0205f5f4(s, &g);
+                        func_0205f5f4(receiver, &position);
                         break;
                     case 47:
-                        func_0205f51c(s, &g);
+                        func_0205f51c(receiver, &position);
                         break;
                 }
             }
         }
     }
-    if (mUnk_4a0 == 1) {
-        u32 t = 0;
+    if (mKind == 1) {
+        u32 hitFlags = 0;
         switch (vfunc_17()) {
             case 17:
-                t = 0x80;
+                hitFlags = 0x80;
                 break;
             case 18:
-                t = 0x400000;
+                hitFlags = 0x400000;
                 break;
             case 48:
-                t = 0x200000;
+                hitFlags = 0x200000;
                 break;
         }
-        if (t != 0) {
-            UnkStruct_020346f0 *u = mUnk_48c->mUnk_00;
-            while (u != 0) {
-                if (u != this && (u->mUnk_418 & 16) && u->mUnk_4a0 == 0) {
-                    if (u->func_020043d8() != 0) {
-                        u->func_0203ea1c(t, 0);
+        if (hitFlags != 0) {
+            UnkStruct_020346f0 *other = mUnk_48c->mUnk_00;
+            while (other != NULL) {
+                if (other != this && (other->mUnk_418 & 16) && other->mKind == 0) {
+                    if (other->func_020043d8() != 0) {
+                        other->func_0203ea1c(hitFlags, 0);
                     }
                 }
-                u = u->mUnk_490;
+                other = other->mUnk_490;
             }
         }
     }

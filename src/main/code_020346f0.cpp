@@ -87,7 +87,7 @@ void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
             break;
         case 1:
             if (func_020020d4(&mUnk_2a8, mUnk_38)) {
-                if (mUnk_4a0 == 0 || mUnk_4a0 == 2) {
+                if (mKind == 0 || mKind == 2) {
                     func_020a5d28(data_020f4fb8, 0x2053);
                 }
                 Vec3 v;
@@ -132,7 +132,7 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
                 mTargetZ = r->z;
                 mTargetHeight = mTargetY;
                 ResetMoveState();
-                mHeading = func_020414fc();
+                mHeading = GetTargetHeading();
                 SetFacing(func_02044854(mHeading));
                 mStep = 1;
             }
@@ -173,7 +173,7 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
     switch (mStep) {
         case 0:
             SetAnimation(13);
-            mHeading = func_020414fc();
+            mHeading = GetTargetHeading();
             SetFacing(func_02044854(mHeading));
             mTargetHeight = mTargetY;
             ResetMoveState();
@@ -288,7 +288,7 @@ void UnkStruct_020346f0::func_02034bcc(Vec3 *p) {
 }
 
 int UnkStruct_020346f0::func_02034ac8() {
-    s32 a = func_0204487c(func_020414fc() + 0x3ebf);
+    s32 a = func_0204487c(GetTargetHeading() + 0x3ebf);
     s32 b = a < 0 ? -a : a;
     s16 s = data_020df688[(((b << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     s32 c;
@@ -311,7 +311,7 @@ int UnkStruct_020346f0::func_02034ac8() {
     mTargetX = x;
     mTargetY = y;
     mTargetZ = z;
-    int t = func_020414fc();
+    int t = GetTargetHeading();
     Vec3 u;
     u.x = mTargetX;
     u.y = mTargetY;
@@ -399,7 +399,7 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
             mTargetY = o1.y;
             mTargetZ = o1.z;
             mUnk_653 = 1;
-            mHeading = func_020414fc();
+            mHeading = GetTargetHeading();
             FaceHeading();
             ResetMoveState();
             mStep = 1;

@@ -29,13 +29,13 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
     int i;
     Vec3 q;
     Vec3 w;
-    func_02038394();
+    UpdateOvershootTargetAndClearCount();
     switch (mStep) {
         case 0:
             mHeading = func_02044844(GetFacing());
             mUnk_654 = 0;
             if (mState != 101) {
-                if (mUnk_4a0 == 1) {
+                if (mKind == 1) {
                     if (data_020f18c8->vfunc_66()) {
                         Unk0204fe90 *m = (Unk0204fe90 *) mUnk_2f8;
                         if (func_0204fe90(m, vfunc_76(), -32, -32)) {
@@ -44,7 +44,7 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                         }
                     }
                 }
-                if (mUnk_653 == 0 && mUnk_4a0 != 1) {
+                if (mUnk_653 == 0 && mKind != 1) {
                     func_02040518(this);
                 }
             }
@@ -89,7 +89,7 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
             break;
         case 1:
             if (mUnk_625 == 0) {
-                func_02041458();
+                TurnTowardTarget();
             }
             if (func_020020d4(mUnk_2a8, mUnk_38)) {
                 if (GetAnimation() == 15) {
@@ -102,7 +102,7 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                 if (mUnk_625 != 0) {
                     mUnk_65d = 1;
                     if (func_02042b5c()) {
-                        mHeading = func_020414fc();
+                        mHeading = GetTargetHeading();
                         FaceHeading();
                     }
                     mStep = 10;
@@ -115,9 +115,9 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
             }
             break;
         case 2:
-            mUnk_6c0 = func_020414fc();
-            func_02041424(mUnk_6c0);
-            d = func_02044728(mHeading, mUnk_6c0, 0x3243);
+            mTurnHeading = GetTargetHeading();
+            TurnTowardHeading(mTurnHeading);
+            d = func_02044728(mHeading, mTurnHeading, 0x3243);
             if (d < 0) {
                 d = -d;
             }
@@ -126,7 +126,7 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
             }
             break;
         case 10:
-            if (mUnk_4a0 == 0 && mUnk_623 == 0) {
+            if (mKind == 0 && mUnk_623 == 0) {
 
                 int m;
                 int h;
@@ -151,26 +151,26 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                     }
                     g = data_020df688[((((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
                     func_020b1468(&w, f, q.y, q.z + (-g << 1));
-                    if (func_02040e78(&w)) {
+                    if (IsBlockedPosition(&w)) {
                         l = 1;
                         break;
                     }
                 }
                 if (l != 0) {
-                    mUnk_6c0 = func_020414fc();
-                    d = func_02044728(mHeading, mUnk_6c0, 0x3243);
+                    mTurnHeading = GetTargetHeading();
+                    d = func_02044728(mHeading, mTurnHeading, 0x3243);
                     if (d < 0) {
                         d = -d;
                     }
                     if (d > 0) {
-                        func_02041424(mUnk_6c0);
+                        TurnTowardHeading(mTurnHeading);
                         break;
                     }
                 }
             }
             mStep = 11;
         case 11:
-            if (mUnk_4a0 == 1) {
+            if (mKind == 1) {
                 s32 x = mUnk_694.x;
                 s32 y = mUnk_694.y;
                 s32 z = mUnk_694.z;
@@ -190,7 +190,7 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                 if (c == 0) {
                     break;
                 }
-                if (mUnk_4a0 == 0 || mUnk_4a0 == 2) {
+                if (mKind == 0 || mKind == 2) {
                     func_0203d5c4(this);
                 }
                 switch (mState) {
@@ -224,9 +224,9 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
             }
             break;
         case 20:
-            mUnk_6c0 = func_020414fc();
-            func_02041424(mUnk_6c0);
-            d = func_02044728(mHeading, mUnk_6c0, 0x3243);
+            mTurnHeading = GetTargetHeading();
+            TurnTowardHeading(mTurnHeading);
+            d = func_02044728(mHeading, mTurnHeading, 0x3243);
             if (d < 0) {
                 d = -d;
             }

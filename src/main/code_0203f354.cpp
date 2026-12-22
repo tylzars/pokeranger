@@ -13,7 +13,7 @@
 int UnkStruct_020346f0::TryPickRandomTarget() {
     Vec3 v;
     if (mState != 0x32) {
-        func_02040b80(&v, this);
+        PickOffViewPoint(&v, this);
         mTargetX = v.x;
         mTargetY = v.y;
         mTargetZ = v.z;
@@ -64,7 +64,7 @@ int UnkStruct_020346f0::func_0203f354() {
     if (r5 == 0) {
         switch (r6) {
             case 0x40:
-                mUnk_678 = 1;
+                mRestOverrideState = 1;
                 mUnk_710 = func_02042ce8();
                 r5 = (u16) GetRestState();
                 break;
@@ -72,7 +72,7 @@ int UnkStruct_020346f0::func_0203f354() {
                 r5 = TryPickRandomTarget();
                 break;
             case 0x20:
-                mUnk_670 = 1;
+                mRepeatsEffect = 1;
                 r5 = func_0203fc18();
                 break;
             case 0x24:
@@ -122,7 +122,7 @@ int UnkStruct_020346f0::func_0203f354() {
                     s32 x = p->x;
                     s32 y = p->y;
                     s32 z = p->z;
-                    s32 m = func_02042d84() << 9;
+                    s32 m = GetIdleActionValue() << 9;
                     s32 t;
                     s32 u;
                     if (r5 >= 0) {

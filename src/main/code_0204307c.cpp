@@ -282,7 +282,7 @@ s32 UnkStruct_020346f0::func_020432e0() {
     c = 0;
     e = mUnk_48c->mUnk_00;
     while (e != 0) {
-        if (e != this && (e->mUnk_418 & 0x10) != 0 && e->mUnk_4a0 == 2) {
+        if (e != this && (e->mUnk_418 & 0x10) != 0 && e->mKind == 2) {
             d = e->func_02043270(b);
             if (d > c) {
                 c = d;
@@ -354,7 +354,7 @@ void UnkStruct_020346f0::func_020431a4() {
 }
 
 void UnkStruct_020346f0::func_02043198(u8 b) {
-    mUnk_66b = b;
+    mIgnoresHomeArea = b;
 }
 
 void UnkStruct_020346f0::func_02043124() {

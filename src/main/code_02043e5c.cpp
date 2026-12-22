@@ -123,9 +123,9 @@ void UnkStruct_020346f0::func_02043fbc() {
     v.z = p->z;
     Unk0206a318C q;
     s32 r1;
-    if (func_02042e0c() != 0) {
+    if (IsLargeSize() != 0) {
         r1 = 0xeb;
-    } else if (func_02042e24() != 0) {
+    } else if (IsSmallSize() != 0) {
         r1 = 0xe9;
     } else {
         r1 = 0xea;

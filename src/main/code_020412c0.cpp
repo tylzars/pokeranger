@@ -5,13 +5,13 @@
 #pragma thumb on
 
 s32 UnkStruct_020346f0::func_020412c0() {
-    if (mUnk_4a0 == 0) {
+    if (mKind == 0) {
         return mUnk_4b8->mUnk_2c->mUnk_0e + func_02044ab4(mUnk_4b8->mUnk_2c->mUnk_10);
     }
-    if (mUnk_4a0 == 1) {
+    if (mKind == 1) {
         return mUnk_4b8->mUnk_34->mUnk_04 + func_02044ab4(mUnk_4b8->mUnk_34->mUnk_06);
     }
-    if (mUnk_4a0 == 2) {
+    if (mKind == 2) {
         return mUnk_4b8->mUnk_30->mUnk_16 + func_02044ab4(mUnk_4b8->mUnk_30->mUnk_18);
     }
 }

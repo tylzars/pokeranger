@@ -47,7 +47,7 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
     Vec3 x;
     switch (mStep) {
         case 0:
-            if (mUnk_4a0 == 1) {
+            if (mKind == 1) {
                 mStep = 10;
             } else {
                 mUnk_2b6 = 2;
@@ -56,7 +56,7 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
                 mTargetY = v.y;
                 mTargetZ = v.z;
                 mUnk_653 = 1;
-                mHeading = func_020414fc();
+                mHeading = GetTargetHeading();
                 FaceHeading();
                 ResetMoveState();
                 mStep = 1;
@@ -156,7 +156,7 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
             }
             break;
         case 16:
-            if (mUnk_4a0 == 1) {
+            if (mKind == 1) {
                 SetState(2);
             } else {
                 mStep = 20;
@@ -168,7 +168,7 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
             mTargetX = x.x;
             mTargetY = x.y;
             mTargetZ = x.z;
-            mHeading = func_020414fc();
+            mHeading = GetTargetHeading();
             FaceHeading();
             ResetMoveState();
             mStep = 21;
@@ -233,7 +233,7 @@ void UnkStruct_020346f0::func_02033ff8(Vec3 *b) {
             mTargetY = v.y;
             mTargetZ = v.z;
             mUnk_653 = 1;
-            mHeading = func_020414fc();
+            mHeading = GetTargetHeading();
             FaceHeading();
             ResetMoveState();
             mStep = 1;
@@ -298,7 +298,7 @@ void UnkStruct_020346f0::func_02033ff8(Vec3 *b) {
             mTargetY = v.y;
             mTargetZ = v.z;
             mUnk_653 = 1;
-            mHeading = func_020414fc();
+            mHeading = GetTargetHeading();
             FaceHeading();
             ResetMoveState();
             mStep = 21;
@@ -337,7 +337,7 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
             mTargetX = v.x;
             mTargetY = v.y;
             mTargetZ = v.z;
-            mHeading = func_020414fc();
+            mHeading = GetTargetHeading();
             FaceHeading();
             if (mMoveKind == 10) {
                 vfunc_74((Vec3 *) &mTargetX);
@@ -385,7 +385,7 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
         case 20: {
             UnkStruct_020346f0 *p;
             for (p = mUnk_48c->mUnk_00; p != 0; p = p->mUnk_490) {
-                if (p != this && (p->mUnk_418 & 0x10) && p->mUnk_4a0 == 2 && (p->mUnk_2bf & 1) && p->mUnk_639 == 0) {
+                if (p != this && (p->mUnk_418 & 0x10) && p->mKind == 2 && (p->mUnk_2bf & 1) && p->mUnk_639 == 0) {
                     p->func_0203ea1c(0x400, 0);
                 }
             }
@@ -400,7 +400,7 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
                 mTargetY = v.y;
                 mTargetZ = v.z;
                 mUnk_653 = 1;
-                mHeading = func_020414fc();
+                mHeading = GetTargetHeading();
                 FaceHeading();
                 ResetMoveState();
                 mStep = 21;
@@ -429,7 +429,7 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
         case 30: {
             UnkStruct_020346f0 *p;
             for (p = mUnk_48c->mUnk_00; p != 0; p = p->mUnk_490) {
-                if (p != this && (p->mUnk_418 & 0x10) && (p->mUnk_418 & 0x10) && p->mUnk_4a0 == 2) {
+                if (p != this && (p->mUnk_418 & 0x10) && (p->mUnk_418 & 0x10) && p->mKind == 2) {
                     p->func_02043418();
                 }
             }
@@ -460,7 +460,7 @@ void UnkStruct_020346f0::func_02033ae8(Vec3 *b) {
             func_0203fe78();
             func_02041584();
             mUnk_61e = mUnk_710;
-            if (func_02040ddc() != 0) {
+            if (ShouldSkipHop() != 0) {
                 mStep = 2;
             } else {
                 mVelocityY = 0x1000;
@@ -494,7 +494,7 @@ void UnkStruct_020346f0::func_02033ae8(Vec3 *b) {
             if (mUnk_61c == 0) {
                 mStep = 1;
             }
-            mHeading = func_020414fc();
+            mHeading = GetTargetHeading();
             FaceHeading();
             break;
     }
@@ -512,7 +512,7 @@ void UnkStruct_020346f0::func_02033938(Vec3 *b) {
             func_02041584();
             mHeading = func_0204487c(mHeading + 0x3244);
             FaceHeading();
-            if (func_02040ddc() != 0) {
+            if (ShouldSkipHop() != 0) {
                 mStep = 10;
             } else {
                 mVelocityY = 0xbb8;

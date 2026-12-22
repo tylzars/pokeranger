@@ -8,7 +8,7 @@
 #pragma thumb on
 
 u16 UnkStruct_020346f0::func_0203bb90() {
-    u32 b = func_02042db4();
+    u32 b = GetIdleActionChance();
     u32 c = mUnk_682;
     if (mState == 0) {
         b = 100;
@@ -16,16 +16,16 @@ u16 UnkStruct_020346f0::func_0203bb90() {
     } else if (mUnk_2f8->vfunc_42() == 0) {
         b = 0;
     }
-    switch (func_02042de0()) {
+    switch (GetIdleAction()) {
         case 26:
             if (func_02040288(this) != 0) {
                 if (func_02044ab4(100) < b) {
-                    if (mUnk_678 == 0) {
-                        mUnk_678 = 1;
-                        mUnk_710 = func_02042d84();
+                    if (mRestOverrideState == 0) {
+                        mRestOverrideState = 1;
+                        mUnk_710 = GetIdleActionValue();
                         return GetRestState();
                     }
-                    mUnk_678 = 0;
+                    mRestOverrideState = 0;
                 }
             }
             break;
@@ -38,7 +38,7 @@ u16 UnkStruct_020346f0::func_0203bb90() {
             break;
     }
     if (c == 0) {
-        if (func_02042de0() == 8) {
+        if (GetIdleAction() == 8) {
             if (func_02040288(this) != 0 && func_02044ab4(100) < b) {
                 mUnk_680 = 1;
             } else {
@@ -46,26 +46,26 @@ u16 UnkStruct_020346f0::func_0203bb90() {
             }
         }
         if (b > func_02044ab4(100)) {
-            if (func_02042de0() == 22) {
+            if (GetIdleAction() == 22) {
                 return 11;
             }
             if (func_020043d8() != 0) {
-                switch (func_02042de0()) {
+                switch (GetIdleAction()) {
                     case 1:
                         if (func_02040288(this) != 0) {
-                            mUnk_670 = 1;
+                            mRepeatsEffect = 1;
                             return 8;
                         }
                         break;
                     case 2:
                         if (func_02040288(this) != 0 && func_02040310(this) == 0) {
-                            mUnk_670 = 1;
+                            mRepeatsEffect = 1;
                             return 8;
                         }
                         break;
                     case 3:
                         if (func_02040288(this) != 0 && func_02040310(this) == 0) {
-                            mUnk_670 = 1;
+                            mRepeatsEffect = 1;
                             return 8;
                         }
                         return 10;
@@ -150,7 +150,7 @@ u16 UnkStruct_020346f0::func_0203bb90() {
                             s32 h = e->x;
                             s32 i = e->y;
                             s32 j = e->z;
-                            s32 f = func_02042d84() << 9;
+                            s32 f = GetIdleActionValue() << 9;
                             s32 g;
                             if (d >= 0) {
                                 g = data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) << 1];

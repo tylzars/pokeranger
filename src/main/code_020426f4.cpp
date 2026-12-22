@@ -14,7 +14,7 @@ void UnkStruct_020346f0::func_020429b8(s32 b) {
     Vec3 e;
     Vec3 f;
     s32 g;
-    if (mUnk_4a0 == 2 && func_02043364(b) != 0x12 && b != 0 && b != 0xb) {
+    if (mKind == 2 && func_02043364(b) != 0x12 && b != 0 && b != 0xb) {
         func_020b1468(&e, 0, func_02042ab4(), 0xb);
         f = *vfunc_76();
         g = func_02043270(b);
@@ -38,9 +38,9 @@ void UnkStruct_020346f0::func_020428ec() {
     func_0203ff9c(&b, this, 0x53, &f, 0, 0, 0xffff);
     h = vfunc_76();
     func_020b1468(&g, h->x, 0, vfunc_76()->z + 1);
-    if (func_02042e0c()) {
+    if (IsLargeSize()) {
         func_0203ff9c(&c, this, 0x5d, &g, 0, 0, 0xffff);
-    } else if (func_02042e24()) {
+    } else if (IsSmallSize()) {
         func_0203ff9c(&d, this, 0x5b, &g, 0, 0, 0xffff);
     } else {
         func_0203ff9c(&e, this, 0x5c, &g, 0, 0, 0xffff);
@@ -57,10 +57,10 @@ void UnkStruct_020346f0::func_02042818() {
     Vec3 h;
     Vec3 *i = vfunc_76();
     func_020b1468(&h, i->x, 0, vfunc_76()->z + 1);
-    if (func_02042e0c()) {
+    if (IsLargeSize()) {
         func_0203ff9c(&b, this, 0x60, &h, 0, 0, 0xffff);
         func_0203ff9c(&c, this, 0x63, &h, 0, 0, 0xffff);
-    } else if (func_02042e24()) {
+    } else if (IsSmallSize()) {
         func_0203ff9c(&d, this, 0x5f, &h, 0, 0, 0xffff);
         func_0203ff9c(&e, this, 0x62, &h, 0, 0, 0xffff);
     } else {

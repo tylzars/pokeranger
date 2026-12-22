@@ -9,7 +9,7 @@ void UnkStruct_020346f0::func_020441fc() {
         return;
     }
     mUnk_63d = 0;
-    if (mUnk_4a0 == 2) {
+    if (mKind == 2) {
         p = data_020f44bc->mUnk_6f2c;
         if (p != 0 && p->mUnk_19e8 != 0) {
             func_02026ff0(p->mUnk_19e8, this);

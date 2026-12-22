@@ -69,8 +69,8 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
             func_02042e3c(1);
             func_020441fc();
             func_0203fe8c();
-            if (func_02040dfc() != 0) {
-                func_02042184();
+            if (DoesVanish() != 0) {
+                SpawnEffectPairBelow();
                 if (mUnk_626 != 0) {
                     mUnk_65d = 1;
                 }

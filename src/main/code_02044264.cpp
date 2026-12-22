@@ -57,7 +57,7 @@ void UnkStruct_020346f0::func_0204462c(s32 b, s32 c, Vec3 *d) {
 void UnkStruct_020346f0::func_02044504(u32 b) {
     Vec3 v;
     func_020b1468(&v, 0, 0, 0);
-    if ((b & 0x20) != 0 && mUnk_4a0 == 0) {
+    if ((b & 0x20) != 0 && mKind == 0) {
         if (mUnk_6f4 != 0) {
             func_020438b4(mUnk_5f4);
         } else {
@@ -71,7 +71,7 @@ void UnkStruct_020346f0::func_02044504(u32 b) {
         func_020430cc();
     } else if ((b & 8) != 0) {
         func_02043124();
-    } else if ((b & 0x100) != 0 && mUnk_4a0 == 0) {
+    } else if ((b & 0x100) != 0 && mKind == 0) {
         Vec3 *p = func_02044934();
         mTargetX = p->x;
         mTargetY = p->y;

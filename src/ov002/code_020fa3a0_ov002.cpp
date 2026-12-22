@@ -10513,7 +10513,7 @@ void Unk020fb90c::func_ov002_020fb350() {
         {
             UnkStruct_020346f0 *l = (UnkStruct_020346f0 *) *a.mUnk_08->func_v10();
             while (l != NULL) {
-                if (l->mUnk_4a0 != 3) {
+                if (l->mKind != 3) {
                     a.mUnk_1c = l->vfunc_12();
                     break;
                 }

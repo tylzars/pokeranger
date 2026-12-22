@@ -130,8 +130,8 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
             mTargetX = v.x;
             mTargetY = v.y;
             mTargetZ = v.z;
-            p = &mUnk_6c0;
-            *p = func_020414fc();
+            p = &mTurnHeading;
+            *p = GetTargetHeading();
             mUnk_710 = *p;
             mStep = 1;
             break;
@@ -145,7 +145,7 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
                 d = &t;
                 e = d->y;
                 func_020b1468(&w, 0, e, 0);
-                func_020375f0(&mUnk_564, GetFacing(), &w, 0);
+                SpawnRecordEffect(&mUnk_564, GetFacing(), &w, 0);
                 mUnk_61c = 180;
                 mStep = 2;
             }
@@ -163,7 +163,7 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
                 c = -c;
             }
             b->z = b->z + (-(m * data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
-            c = mUnk_6c0;
+            c = mTurnHeading;
             if (c >= 0) {
                 e = data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
@@ -171,7 +171,7 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
             }
             m = m / 2;
             b->x = b->x + (-(m * e) >> 12);
-            c = mUnk_6c0;
+            c = mTurnHeading;
             if (c < 0) {
                 c = -c;
             }
@@ -285,7 +285,7 @@ void UnkStruct_020346f0::func_0202effc(Vec3 *b) {
             mTargetX = v.x;
             mTargetY = v.y;
             mTargetZ = v.z;
-            mHeading = func_020414fc();
+            mHeading = GetTargetHeading();
             mUnk_653 = 1;
             ResetMoveState();
             mStep = 2;
@@ -296,7 +296,7 @@ void UnkStruct_020346f0::func_0202effc(Vec3 *b) {
                 mTargetX = w.x;
                 mTargetY = w.y;
                 mTargetZ = w.z;
-                mHeading = func_020414fc();
+                mHeading = GetTargetHeading();
                 mUnk_653 = 1;
                 ResetMoveState();
                 mStep = 3;
@@ -504,7 +504,7 @@ void UnkStruct_020346f0::func_0202eac8(Vec3 *b) {
                 t = GetFacing();
                 c.mUnk_00 = 0;
                 c.mUnk_04 = 0;
-                func_020375f0(&c, t, 0, 0);
+                SpawnRecordEffect(&c, t, 0, 0);
                 t++;
                 if (t >= 4) {
                     t = 0;
@@ -685,7 +685,7 @@ void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
             if (mUnk_61c == 0) {
                 c.mUnk_00 = 0;
                 c.mUnk_04 = 0;
-                func_020375f0(&c, GetFacing(), 0, 0);
+                SpawnRecordEffect(&c, GetFacing(), 0, 0);
                 mStep = 10;
             }
             break;
@@ -778,7 +778,7 @@ void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
         case 1:
             if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
                 func_020b1468(&v, x - c, 0, z);
-                p = func_02040140(this, 82, &v, func_0204487c(func_020414c8(&v) + 12868));
+                p = func_02040140(this, 82, &v, func_0204487c(GetPointHeading(&v) + 12868));
                 if (p != 0) {
                     p->func_02042e7c();
                     if ((mUnk_418 & 0x20000) != 0) {
@@ -795,7 +795,7 @@ void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
         case 2:
             if (mUnk_61c == 0) {
                 func_020b1468(&w, x + c, 0, z);
-                p = func_02040140(this, 82, &w, func_0204487c(func_020414c8(&w) + 12868));
+                p = func_02040140(this, 82, &w, func_0204487c(GetPointHeading(&w) + 12868));
                 if (p != 0) {
                     p->func_02042e7c();
                     if ((mUnk_418 & 0x20000) != 0) {
@@ -897,9 +897,9 @@ void Pokemon::vfunc_14() {
         x = 0;
         y = 0;
         z = 0;
-        if (((UnkStruct_020346f0 *) this)->func_02042e0c() != 0) {
+        if (((UnkStruct_020346f0 *) this)->IsLargeSize() != 0) {
             t = 24;
-        } else if (((UnkStruct_020346f0 *) this)->func_02042e24() != 0) {
+        } else if (((UnkStruct_020346f0 *) this)->IsSmallSize() != 0) {
             t = 10;
         } else {
             t = 16;

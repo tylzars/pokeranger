@@ -19,12 +19,12 @@ u16 UnkStruct_020346f0::AdvanceJumpMove(Vec3 *move, int speed) {
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
         SetAnimation(1);
-        mTargetHeading = func_020414fc();
+        mTargetHeading = GetTargetHeading();
         if (vfunc_76()->y <= 0) {
             mVelocityY = GetJumpVelocity();
             if (mMoveKind == 8) {
-                if (mUnk_4a0 == 0 || mUnk_4a0 == 2) {
-                    if (func_02044ab4(100) < func_02042db4()) {
+                if (mKind == 0 || mKind == 2) {
+                    if (func_02044ab4(100) < GetIdleActionChance()) {
                         mVelocityY <<= 1;
                     }
                 }
@@ -37,7 +37,7 @@ u16 UnkStruct_020346f0::AdvanceJumpMove(Vec3 *move, int speed) {
         if (distance < 0x1000) {
             mUnk_6d2 = 1;
         }
-        if (mUnk_4a0 == 1 && mUnk_6d2 != 0) {
+        if (mKind == 1 && mUnk_6d2 != 0) {
             if (distance > 0x1000) {
                 distance = 0x1000;
             }
@@ -71,7 +71,7 @@ u16 UnkStruct_020346f0::AdvanceSlowingMove(Vec3 *move, int speed) {
         mMoveStarting = 0;
         mUnk_6e4[0] = GetRunSpeed();
         mUnk_6e4[1] = mUnk_6e4[0] / 30;
-        mTargetHeading = func_020414fc();
+        mTargetHeading = GetTargetHeading();
         if (mState == 22) {
             SetAnimation(1);
         }
@@ -91,7 +91,7 @@ u16 UnkStruct_020346f0::AdvanceSlowingMove(Vec3 *move, int speed) {
             mUnk_6e4[0] = e - mUnk_6e4[1];
         }
         AddHeadingStep(move, e, mHeading);
-        if (mUnk_4a0 == 1 && mUnk_6d2 != 0) {
+        if (mKind == 1 && mUnk_6d2 != 0) {
             if (distance > 0x1000) {
                 distance = 0x1000;
             }
@@ -120,7 +120,7 @@ u16 UnkStruct_020346f0::func_02039f10(Vec3 *move, int speed) {
             }
         }
         mRetargetTimer = func_02044ab4(60) + 30;
-        mTargetHeading = func_020414fc();
+        mTargetHeading = GetTargetHeading();
         v = mHeading;
         mHeading = func_0204487c(v + func_02044aa0(2) * 0x1922);
         if (mState == 22) {

@@ -85,7 +85,7 @@ void func_0203cd98(UnkStruct_020346f0 *a) {
 
 int func_0203cc28(UnkStruct_020346f0 *a) {
     s32 b = 0;
-    u32 c = a->mUnk_4a0;
+    u32 c = a->mKind;
     if (c == 0 || c == 2) {
         switch (a->vfunc_7()) {
             case 0xd3:
@@ -110,7 +110,7 @@ int func_0203cc28(UnkStruct_020346f0 *a) {
     if (a->GetAnimation() == 1) {
         a->mUnk_6f6 = a->mUnk_6f6 + 1;
         if (b != 0) {
-            if (a->mUnk_4a0 == 0) {
+            if (a->mKind == 0) {
                 Vec3 *p = func_02044934();
                 s32 d = p->x - a->vfunc_76()->x;
                 p = func_02044934();
@@ -203,7 +203,7 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
             *p = 0;
         }
     }
-    if (a->vfunc_4() == 139 && a->mUnk_4a0 == 2) {
+    if (a->vfunc_4() == 139 && a->mKind == 2) {
         a->func_0203b3d4();
     }
 }
@@ -355,14 +355,14 @@ void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
 }
 
 void func_0203c3c8(UnkStruct_020346f0 *a) {
-    if (a->mUnk_626 != 0 && a->mUnk_65d != 0 && a->mUnk_4a0 == 2) {
+    if (a->mUnk_626 != 0 && a->mUnk_65d != 0 && a->mKind == 2) {
         a->func_02042e3c(0);
     } else {
         a->func_02042e3c(1);
     }
     switch (a->vfunc_7()) {
         case 6:
-            if (a->mUnk_4a0 == 2) {
+            if (a->mKind == 2) {
                 a->mUnk_6f0 = 1;
             }
             if (a->vfunc_4() == 7) {
@@ -370,13 +370,13 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
             }
             break;
         case 0xcb:
-            if (a->mUnk_4a0 == 2) {
+            if (a->mKind == 2) {
                 a->mUnk_623 = 0;
                 a->mUnk_6f0 = func_02044ab4(300) + 0x708;
             }
             break;
         case 0x81:
-            if (a->mUnk_4a0 == 2) {
+            if (a->mKind == 2) {
                 a->mUnk_6f0 = func_02044ab4(300) + 0x2d0;
                 if (a->vfunc_4() == 0x88) {
                     u16 *p = &a->mUnk_706;
@@ -388,7 +388,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
             }
             break;
         case 0x82:
-            if (a->mUnk_4a0 == 2) {
+            if (a->mKind == 2) {
                 switch (a->vfunc_4()) {
                     case 0x8b:
                         a->SetState(0x61);
@@ -400,7 +400,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
             }
             break;
         case 0xd5:
-            if (a->mUnk_4a0 == 2) {
+            if (a->mKind == 2) {
                 if (a->vfunc_4() == 0xe5) {
                     a->mUnk_710 = 0;
                     a->SetState(0x5e);
@@ -422,20 +422,20 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
     } else {
         a->SetAnimation(0);
     }
-    if (a->mUnk_4a0 == 0 || a->mUnk_4a0 == 2) {
-        if (a->func_02042de0() == 8) {
+    if (a->mKind == 0 || a->mKind == 2) {
+        if (a->GetIdleAction() == 8) {
             a->mUnk_680 = 1;
             a->mUnk_41f = 2;
             a->func_0203d61c();
         }
     }
-    if (a->mUnk_4a0 == 2 && a->mMoveKind == 34) {
+    if (a->mKind == 2 && a->mMoveKind == 34) {
         a->mUnk_6a0 = a->mUnk_4b8->mUnk_28->mUnk_07;
         a->mUnk_2be = 2;
     }
     a->func_02044504(a->mUnk_4a8);
     if (a->mState == 0) {
-        if (a->mUnk_4a0 == 2) {
+        if (a->mKind == 2) {
             switch (a->mUnk_4b8->mUnk_30->mUnk_26) {
                 case 1:
                     a->SetState(3);
@@ -460,10 +460,10 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
 
 void func_0203c23c(UnkStruct_020346f0 *a) {
     if (a->mUnk_65d != 0 && (a->mUnk_8c & 1) == 0) {
-        a->func_02042184();
+        a->SpawnEffectPairBelow();
     }
     a->func_0203fe8c();
-    if (a->mUnk_4a0 == 2 && func_020401ec(a) != 0) {
+    if (a->mKind == 2 && func_020401ec(a) != 0) {
         a->func_02042e3c(0);
         a->func_020441fc();
         a->SetState(0x5b);
@@ -491,9 +491,9 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
         a->SetState(0x20);
         return;
     }
-    if (a->mUnk_4a0 == 3) {
+    if (a->mKind == 3) {
         a->SetState(0x63);
-    } else if (a->mUnk_4a0 == 1) {
+    } else if (a->mKind == 1) {
         s32 c = a->mUnk_694.x;
         s32 d = a->mUnk_694.z;
         Vec3 *p = a->vfunc_76();
@@ -503,9 +503,9 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
         } else {
             a->SetState(3);
         }
-    } else if (a->mUnk_4a0 == 2) {
+    } else if (a->mKind == 2) {
         a->func_0203bf48();
-    } else if (a->mUnk_4a0 == 0) {
+    } else if (a->mKind == 0) {
         a->func_0203bb00();
     }
 }
@@ -520,7 +520,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
                 a->mUnk_6f0 = func_02044ab4(60) + 0xe10;
                 return 0;
             case 7:
-                if (a->mUnk_4a0 == 2) {
+                if (a->mKind == 2) {
                     a->SetState(0x5f);
                     return 1;
                 }
@@ -544,7 +544,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
             case 0xe6:
             case 0xe8:
             case 0xea:
-                if (a->mUnk_4a0 == 2) {
+                if (a->mKind == 2) {
                     if (a->func_020043d8() == 0) {
                         a->mUnk_6f0 = 30;
                         break;
@@ -596,7 +596,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
         a->SetState(0x2e);
         return 1;
     }
-    if (a->mUnk_4a0 == 2) {
+    if (a->mKind == 2) {
         switch (a->vfunc_4()) {
             case 0xce: {
                 Unk0205f738 *q = &a->mUnk_2f8->mUnk_374;

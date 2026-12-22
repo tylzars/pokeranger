@@ -14,7 +14,7 @@ u16 UnkStruct_020346f0::AdvanceWeaveMove(Vec3 *move, int speed) {
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
         SetAnimation(1);
-        mTargetHeading = func_020414fc();
+        mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
         mUnk_6e4[0] = nextState;
     }

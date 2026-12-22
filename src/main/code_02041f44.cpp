@@ -16,12 +16,12 @@ void UnkStruct_020346f0::func_02041f44(int b) {
         Vec3 *p = vfunc_76();
         Vec3 *q = vfunc_76();
         func_020b1468(&c, p->x, 0, q->z);
-        if (func_02042e0c() != 0) {
+        if (IsLargeSize() != 0) {
             if (func_0206efd8(&mUnk_55c) == 0) {
                 func_0203ff9c(&d, this, 0xc1, &c, 0, 0, 0xffff);
                 mUnk_55c = d;
             }
-        } else if (func_02042e24() != 0) {
+        } else if (IsSmallSize() != 0) {
             if (func_0206efd8(&mUnk_55c) == 0) {
                 func_0203ff9c(&e, this, 0xbf, &c, 0, 0, 0xffff);
                 mUnk_55c = e;

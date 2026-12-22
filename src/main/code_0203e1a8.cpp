@@ -14,7 +14,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
     Vec3 v;
     mUnk_3b4.x = mUnk_3b4.y = mUnk_3b4.z = 0;
     if (mUnk_418 & 0x10) {
-        if (mUnk_4a0 == 0 && (mUnk_418 & 3) == 0) {
+        if (mKind == 0 && (mUnk_418 & 3) == 0) {
             func_02004388((Character *) this);
             return;
         }
@@ -41,23 +41,23 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     break;
                 case 4:
                     if (!func_0203b884(1)) {
-                        func_02038134(&v);
+                        UpdateGroundRestState(&v);
                     }
                     break;
                 case 5:
                     if (!func_0203b884(1)) {
-                        func_02037e50(&v);
+                        UpdateAirRestState(&v);
                     }
                     break;
                 case 7:
-                    func_02037e50(&v);
+                    UpdateAirRestState(&v);
                     break;
                 case 6:
-                    func_02038134(&v);
+                    UpdateGroundRestState(&v);
                     break;
                 case 8:
                 case 9:
-                    func_020378d0(&v);
+                    UpdateRecordEffectState(&v);
                     break;
                 case 10:
                     func_0203750c(&v);
@@ -67,7 +67,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     break;
                 case 12:
                 case 13:
-                    func_020378d0(&v);
+                    UpdateRecordEffectState(&v);
                     break;
                 case 15:
                     func_02037400(&v);
@@ -96,7 +96,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     func_02031ef0(&v);
                     break;
                 case 25:
-                    func_020319dc(&v);
+                    UpdateRetreatState(&v);
                     break;
                 case 26:
                     func_020318ec(&v);
@@ -288,12 +288,12 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     break;
                 case 85:
                     if (!func_0203b884(0)) {
-                        func_02038134(&v);
+                        UpdateGroundRestState(&v);
                     }
                     break;
                 case 86:
                     if (!func_0203b884(1)) {
-                        func_02037e50(&v);
+                        UpdateAirRestState(&v);
                     }
                     break;
                 case 87:

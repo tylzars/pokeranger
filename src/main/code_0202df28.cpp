@@ -98,7 +98,7 @@ s32 func_0202dfa0(UnkStruct_020346f0 *a) {
     if (a->mUnk_639 != 0) {
         return 0;
     }
-    if (a->mUnk_4a0 == 3) {
+    if (a->mKind == 3) {
         return 0;
     }
     n = 0;

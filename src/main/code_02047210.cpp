@@ -1776,7 +1776,7 @@ s32 MapSnatch::vfunc_23() {
 s32 MapSnatch::vfunc_24() {
     UnkStruct_020346f0 *p = vfunc_10()->mUnk_00;
     while (p != NULL) {
-        if (p->mUnk_4a0 != 3) {
+        if (p->mKind != 3) {
             if (p->vfunc_36() == 0 || (p->mUnk_418 & 0x10) != 0) {
                 return 0;
             }
@@ -2584,7 +2584,7 @@ void func_0204cd5c(MapSnatch *a) {
     if (a->mUnk_1cb4 != 0) {
         UnkStruct_020346f0 *p = a->vfunc_10()->mUnk_00;
         while (p != NULL) {
-            if (p->mUnk_4a0 != 3) {
+            if (p->mKind != 3) {
                 if ((p->mUnk_418 & 0x10) != 0) {
                     p->func_020429b8(a->mUnk_1cb4);
                 }

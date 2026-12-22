@@ -71,7 +71,7 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
                 func_02065688(c);
             }
             mUnk_2be = 0;
-            func_02043054(c->mUnk_46);
+            StartHopHitState(c->mUnk_46);
             break;
         }
 

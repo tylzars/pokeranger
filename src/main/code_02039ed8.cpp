@@ -5,7 +5,7 @@
 #include "main/code_0203fcf4.h"
 
 u16 UnkStruct_020346f0::func_02039ed8(Vec3 *move, int speed) {
-    mHeading = func_020414fc();
+    mHeading = GetTargetHeading();
     FaceHeading();
     if (GetTargetDistance() < speed * 2) {
         return GetRestState();

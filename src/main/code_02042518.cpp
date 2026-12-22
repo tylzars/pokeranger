@@ -6,34 +6,34 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02042568() {
-    Vec3 e;
-    Vec3 p;
-    Unk0206a318C o;
-    Vec3 *t;
-    s32 r;
+void UnkStruct_020346f0::SpawnTimeLimitEffect() {
+    Vec3 offset;
+    Vec3 position;
+    Unk0206a318C handle;
+    Vec3 *source;
+    s32 height;
     if (mUnk_626 != 0 && mUnk_65d != 0) {
-        r = func_02042a5c();
+        height = func_02042a5c();
     } else {
-        r = func_02042ab4();
+        height = func_02042ab4();
     }
-    func_020b1468(&e, 0, r, 4);
-    t = vfunc_76();
-    p.x = t->x;
-    p.y = t->y;
-    p.z = t->z;
-    func_0203ff9c(&o, this, 0x111, &p, 0, &e, 0xffff);
+    func_020b1468(&offset, 0, height, 4);
+    source = vfunc_76();
+    position.x = source->x;
+    position.y = source->y;
+    position.z = source->z;
+    func_0203ff9c(&handle, this, 0x111, &position, NULL, &offset, 0xffff);
 }
 
-void UnkStruct_020346f0::func_02042518() {
-    Vec3 e;
-    Vec3 p;
-    Unk0206a318C o;
-    Vec3 *t;
-    func_020b1468(&e, 0, func_02042ab4(), 8);
-    t = vfunc_76();
-    p.x = t->x;
-    p.y = t->y;
-    p.z = t->z;
-    func_0203ff9c(&o, this, 0x7d, &p, 0, &e, 0xffff);
+void UnkStruct_020346f0::SpawnSlowedEffect() {
+    Vec3 offset;
+    Vec3 position;
+    Unk0206a318C handle;
+    Vec3 *source;
+    func_020b1468(&offset, 0, func_02042ab4(), 8);
+    source = vfunc_76();
+    position.x = source->x;
+    position.y = source->y;
+    position.z = source->z;
+    func_0203ff9c(&handle, this, 0x7d, &position, NULL, &offset, 0xffff);
 }

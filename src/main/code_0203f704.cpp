@@ -19,7 +19,7 @@ u16 UnkStruct_020346f0::PickOtherAsTarget() {
 
     if (func_02044ab4(100) < 50) {
         v2 = 9999;
-        if (mUnk_4a0 == 0) {
+        if (mKind == 0) {
             v2 = GetHomeAreaExtent();
         }
         n = 0;

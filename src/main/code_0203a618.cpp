@@ -35,7 +35,7 @@ s32 UnkStruct_020346f0::AdvanceMove(Vec3 *move, s32 speed) {
         speed = speed << 2;
     }
     s32 g = mMoveKind;
-    if (mUnk_4a0 == 1 && g == 12) {
+    if (mKind == 1 && g == 12) {
         g = 0;
     }
     switch (g) {
@@ -98,7 +98,7 @@ s32 UnkStruct_020346f0::AdvanceMove(Vec3 *move, s32 speed) {
             break;
     }
     if (mUnk_6d3 != 0 && mUnk_6d2 == 0) {
-        mTargetHeading = func_020414fc();
+        mTargetHeading = GetTargetHeading();
         s32 h = func_02044728(mHeading, mTargetHeading, e);
         h = func_0204487c(h + mHeading);
         mHeading = h;
@@ -130,7 +130,7 @@ s32 UnkStruct_020346f0::AdvanceMove(Vec3 *move, s32 speed) {
     if (nextState != 0 && mState == 83 && distance < 0x1000) {
         u16 t = mTargetHeight > 0 ? 86 : 85;
         nextState = t;
-    } else if (nextState != 0 && mUnk_4a0 == 2 && vfunc_7() == 203 && mUnk_682 == 0 && mUnk_6f3 != 0 && mUnk_623 != 0) {
+    } else if (nextState != 0 && mKind == 2 && vfunc_7() == 203 && mUnk_682 == 0 && mUnk_6f3 != 0 && mUnk_623 != 0) {
         mUnk_623 = 0;
         nextState = 88;
     }

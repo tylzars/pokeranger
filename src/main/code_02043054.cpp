@@ -4,9 +4,9 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02043054(s32 b) {
+void UnkStruct_020346f0::StartHopHitState(s32 hitValue) {
     func_02042474();
-    if (b > 10) {
+    if (hitValue > 10) {
         SetState(57);
     } else {
         SetState(58);

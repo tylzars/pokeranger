@@ -3,7 +3,7 @@
 void UnkStruct_020346f0::SetState(s32 state) {
     mState = state;
     mStep = 0;
-    if (mUnk_4a0 == 2) {
+    if (mKind == 2) {
         switch (state) {
             case 88:
             case 94:
