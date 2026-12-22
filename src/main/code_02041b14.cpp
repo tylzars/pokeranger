@@ -1,6 +1,7 @@
 #include "main/code_02041b14.h"
 #include "main/code_02042d84.h"
 #include "main/code_0203ff9c.h"
+#include "main/code_02040018.h"
 #include "main/code_0206be70.h"
 
 #pragma thumb on
@@ -23,10 +24,10 @@ void func_02041b14(UnkStruct_020346f0 *a, int b) {
             func_0203ff9c(&t, a, 0x159, &v, 0, 0, 0xffff);
         }
     } else if (func_02042e0c(a)) {
-        func_0206bed8((Unk020698d4 *) ((u8 *) a->mUnk_2f8 + 0x19b0), 0x15a, (s32) a);
+        func_0206bed8(&a->mUnk_2f8->mUnk_19b0, 0x15a, (s32) a);
     } else if (func_02042e24(a)) {
-        func_0206bed8((Unk020698d4 *) ((u8 *) a->mUnk_2f8 + 0x19b0), 0x158, (s32) a);
+        func_0206bed8(&a->mUnk_2f8->mUnk_19b0, 0x158, (s32) a);
     } else {
-        func_0206bed8((Unk020698d4 *) ((u8 *) a->mUnk_2f8 + 0x19b0), 0x159, (s32) a);
+        func_0206bed8(&a->mUnk_2f8->mUnk_19b0, 0x159, (s32) a);
     }
 }

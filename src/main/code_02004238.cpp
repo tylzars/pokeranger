@@ -29,32 +29,32 @@ void Character::vfunc_0c() {
             Vec3 v = *p;
             Vec3 w = v;
             h = func_02006fc0((Unk02006fc8 *) ((u8 *) this + 8));
-            func_02006fc8((Unk02006fc8 *) ((u8 *) this + 8), 0x7fff);
+            func_02006fc8((u8 *) this + 8, 0x7fff);
             mUnk_408 = data_020f1884->mUnk_2c;
             w.x = w.x + mUnk_408;
-            func_0200702c((Unk02007010 *) ((u8 *) this + 8), &w);
+            func_0200702c((u8 *) this + 8, &w);
             func_01ff838c((Billboard *) ((u8 *) this + 8));
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.y = w.y + mUnk_408;
-            func_0200702c((Unk02007010 *) ((u8 *) this + 8), &w);
+            func_0200702c((u8 *) this + 8, &w);
             func_01ff838c((Billboard *) ((u8 *) this + 8));
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.x = w.x - mUnk_408;
-            func_0200702c((Unk02007010 *) ((u8 *) this + 8), &w);
+            func_0200702c((u8 *) this + 8, &w);
             func_01ff838c((Billboard *) ((u8 *) this + 8));
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
             w.y = w.y - mUnk_408;
-            func_0200702c((Unk02007010 *) ((u8 *) this + 8), &w);
+            func_0200702c((u8 *) this + 8, &w);
             func_01ff838c((Billboard *) ((u8 *) this + 8));
-            func_02006fc8((Unk02006fc8 *) ((u8 *) this + 8), h);
+            func_02006fc8((u8 *) this + 8, h);
             mUnk_48 = 0;
-            func_0200702c((Unk02007010 *) ((u8 *) this + 8), &v);
+            func_0200702c((u8 *) this + 8, &v);
         }
     }
 }

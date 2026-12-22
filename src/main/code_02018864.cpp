@@ -170,34 +170,34 @@ void func_02018864(Unk020194b0 *a, s32 b) {
     }
     switch (b) {
         default:
-            *(u32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x58ac) = 1;
+            data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_024[103] = 1;
             func_0201a564(data_020f18b0, 0x1100001c, 1);
             func_0201c324(data_020f18b8, 0x10006a, 2);
         case 0xd:
         case 0x100e:
         case 0x101e:
-            *(u32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x58e8) = 1;
+            data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_024[118] = 1;
         case 0xb:
         case 0xc:
         case 0x100c:
         case 0x100d:
         case 0x101d:
-            *(u32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x5718) = 1;
+            data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_024[2] = 1;
         case 0xa:
         case 0x100b:
         case 0x101b:
         case 0x101c:
-            *(u32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x58cc) = 1;
-            *(u32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x58d4) = 1;
-            *(u32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x58d8) = 1;
-            *(u32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x58f4) = 1;
+            data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_024[111] = 1;
+            data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_024[113] = 1;
+            data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_024[114] = 1;
+            data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_024[121] = 1;
         case 0x9:
         case 0x1009:
         case 0x100a:
         case 0x101a:
-            *(u32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x5714) = 1;
+            data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_024[1] = 1;
         case 0x1008:
-            *(u32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x58ec) = 1;
+            data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_024[119] = 1;
         case 0x6:
         case 0x7:
         case 0x8:
@@ -207,12 +207,12 @@ void func_02018864(Unk020194b0 *a, s32 b) {
         case 0x1017:
         case 0x1018:
         case 0x1019:
-            *(u32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x5710) = 1;
+            data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_024[0] = 1;
         case 0x5:
         case 0x1004:
         case 0x1015:
         case 0x1016:
-            *(u32 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x58b4) = 1;
+            data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_024[105] = 1;
         case 0x1:
         case 0x3:
         case 0x4:

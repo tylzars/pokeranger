@@ -13,7 +13,7 @@ inline void *ScriptControlRandomWalk::operator new(unsigned long a) {
 
 inline ScriptControlRandomWalk::ScriptControlRandomWalk(Unk020067acB *a) : ControlWalk(a, 0x100) {
     *((u8 *) this + 0x5c) = 1;
-    *((u8 *) this + 0x50) = 1;
+    mUnk_50 = 1;
 }
 
 Unk020027b8 *func_020027b8(void *a, s32 b) {

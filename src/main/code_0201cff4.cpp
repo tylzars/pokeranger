@@ -32,7 +32,7 @@ Unk0201cf54::Unk0201cf54() {
     }
     mUnk_020.mUnk_00 = 0;
     mUnk_020.mUnk_04 = 32;
-    p = (Unk020b5214B *) ((u8 *) this + 0x30);
+    p = mUnk_030;
     for (i = 0; i < 32; i++) {
         func_020b5354(&mUnk_020, p, 1, 1);
         p++;

@@ -24,7 +24,7 @@ Unk0201c9c4::Unk0201c9c4() {
     }
     mUnk_ab0.mUnk_00 = 0;
     mUnk_ab0.mUnk_04 = 128;
-    p = (Unk020b5214B *) ((u8 *) this + 0xb0);
+    p = mUnk_0b0;
     for (i = 0; i < 128; i++) {
         func_020b5354(&mUnk_ab0, p, 1, 1);
         p++;

@@ -36,11 +36,11 @@ void func_020248fc(Unk0206a318C *a, CaptureLine *b, s32 c, Vec3 *d, Unk02022808J
         }
     }
     if (i >= f && j >= 0) {
-        func_0206b4ac((Unk0206b4ac *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0), (Unk0206b4acB *) &e[j].mUnk_04);
+        func_0206b4ac((Unk0206b4ac *) &data_020f44bc->mUnk_6f2c->mUnk_19b0, (Unk0206b4acB *) &e[j].mUnk_04);
         i = j;
     }
     if (i < f) {
-        func_0206f048(&q, func_0206a390((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, c, 0, d, g, 0, 0xffff, h, 0, 6));
+        func_0206f048(&q, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, c, 0, d, g, 0, 0xffff, h, 0, 6));
         a->mUnk_00 = q.mUnk_00;
         a->mUnk_04 = q.mUnk_04;
         e[i].mUnk_04.mUnk_00 = a->mUnk_00;
@@ -145,7 +145,7 @@ void func_020242a0(CaptureLine *a) {
                 s32 m;
                 a->mUnk_e1c8 = 0;
                 k = (Unk02022808B *) ((u8 *) &((Unk02022808B *) a)[a->mUnk_1000 - 1] + 0x400);
-                func_020b1468(&v, (x - *(s16 *) &k->mUnk_00) << 9, 0, (y - *(s16 *) &k->mUnk_02) << 9);
+                func_020b1468(&v, (x - k->mUnk_00_s) << 9, 0, (y - k->mUnk_02_s) << 9);
                 m = VEC_Mag(&v);
                 if (m > 0) {
                     Unk020655e0B *p;
@@ -172,8 +172,8 @@ void func_020242a0(CaptureLine *a) {
                             w = func_02027570(a);
                             z = w;
                             z.y += func_0206b98c(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84);
-                            func_0206f048(&u, func_0206a390((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x84, 0, &z, &v,
-                                                            0, 0xffff, 4, 0, 6));
+                            func_0206f048(&u, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84, 0, &z, &v, 0,
+                                                            0xffff, 4, 0, 6));
                             a->mUnk_e138[i].mUnk_00 = u.mUnk_00;
                             a->mUnk_e138[i].mUnk_04 = u.mUnk_04;
                             break;
@@ -258,8 +258,8 @@ void func_02023fc8(CaptureLine *a) {
             Unk0206a318C u;
             v = func_02027570(a);
             w = v;
-            func_0206f048(
-                &u, func_0206a390((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x15e, 0, &w, 0, 0, 0xffff, 0x44, 0, 6));
+            func_0206f048(&u,
+                          func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x15e, 0, &w, 0, 0, 0xffff, 0x44, 0, 6));
         }
         func_02026444(a);
         func_02023590(a);
@@ -277,7 +277,7 @@ void func_02023d78(CaptureLine *a) {
         s32 x;
         s32 z;
         if (data_020f44bc->mUnk_6f2c) {
-            *(Unk02040480A *) &v = *(Unk02040480A *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19ec);
+            *(Unk02040480A *) &v = *(Unk02040480A *) &data_020f44bc->mUnk_6f2c->mUnk_19ec;
         } else {
             Vec3 t;
             t.z = 0;
@@ -303,8 +303,8 @@ void func_02023d78(CaptureLine *a) {
                     a->mUnk_de78[i].mUnk_08 += (data_020df688[v4 * 2 + 1] << 8) >> 16;
                     func_020b1468(&w, x + ((a->mUnk_de78[i].mUnk_06 + 8) << 9), 0,
                                   z + ((a->mUnk_de78[i].mUnk_08 + 3) << 9));
-                    func_0206f048(&u, func_0206a390((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x8d, 0, &w, 0, 0, 0xffff,
-                                                    4, 0, 6));
+                    func_0206f048(
+                        &u, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x8d, 0, &w, 0, 0, 0xffff, 4, 0, 6));
                     if (func_0206efd8(&u)) {
                         func_0206eb08(&u, func_0206ea58(&u) >> 1);
                     }
@@ -480,7 +480,7 @@ void func_02023760(CaptureLine *a) {
                         func_020273bc(a, q, a->mUnk_ddd8[i].mUnk_10, 0);
                         func_02007818(&a->mUnk_ddd8[i].mUnk_18);
                     }
-                    func_0206b4ac((Unk0206b4ac *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0),
+                    func_0206b4ac((Unk0206b4ac *) &data_020f44bc->mUnk_6f2c->mUnk_19b0,
                                   (Unk0206b4acB *) &a->mUnk_ddd8[i].mUnk_20);
                     func_02023760_inline3(&a->mUnk_ddd8[i].mUnk_20, 0);
                 }

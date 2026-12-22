@@ -15,7 +15,8 @@ struct Unk0201c9c4 {
     /* 0x000 */ u32 mUnk_000[8];
     /* 0x020 */ signed char mUnk_020[8];
     /* 0x028 */ u8 mUnk_028[8];
-    /* 0x030 */ Unk020b5214 mUnk_030[168];
+    /* 0x030 */ Unk020b5214 mUnk_030[8];
+    /* 0x0b0 */ Unk020b5214B mUnk_0b0[128];
     /* 0xab0 */ Unk020b5214 mUnk_ab0;
     /* 0xac0 */ Unk0201c9c4B mUnk_ac0[128];
 };

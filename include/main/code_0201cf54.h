@@ -10,7 +10,7 @@ struct Unk0201cf54 {
     /* 0x000 */ Unk020b5214 mUnk_000;
     /* 0x010 */ Unk020b5214 mUnk_010;
     /* 0x020 */ Unk020b5214 mUnk_020;
-    /* 0x030 */ u8 pad_030[0x280];
+    /* 0x030 */ Unk020b5214B mUnk_030[32];
     /* 0x2b0 */ Unk020b5214B *mUnk_2b0[32];
 };
 

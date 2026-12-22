@@ -24,6 +24,8 @@ struct Unk0201b854D {
     /* 0x4c */ Unk0201c184 mUnk_4c;
 };
 
+struct Unk02056854B;
+
 struct Unk0201b854E {
     /* 0x00 */ u8 pad_00[0x18];
     /* 0x18 */ Unk0201b854D *mUnk_18;
@@ -33,7 +35,7 @@ struct Unk0201b854E {
 
 struct Unk0201b854G {
     /* 0x00 */ u8 pad_00[0x14];
-    /* 0x14 */ u8 *mUnk_14;
+    /* 0x14 */ Unk02056854B *mUnk_14;
     /* 0x18 */ s32 mUnk_18;
 };
 

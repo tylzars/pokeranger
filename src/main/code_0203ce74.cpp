@@ -41,7 +41,7 @@ int func_0203ce74(UnkStruct_020346f0 *a) {
             f += g;
             if (func_02044678(&d, f) == 0) {
                 a->vfunc_74(&d);
-                func_0200702c((Unk02007010 *) (&a->mUnk_08), &d);
+                func_0200702c(&a->mUnk_08, &d);
                 func_02016048(&data_020f18ac->mUnk_60dc[b], c);
                 return 1;
             }
@@ -151,7 +151,7 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
             if ((a->mUnk_4a8 & 2) && (b & 31) == 0) {
                 func_02041ce8(a);
             }
-            if (*(s32 *) &a->mUnk_4a8 & 4) {
+            if (a->mUnk_4a8 & 4) {
                 if ((s32) a->mUnk_682 < 10) {
                     if ((s32) * (const u16 *) &a->mUnk_682 < 10) {
                         a->mUnk_682 = 10;

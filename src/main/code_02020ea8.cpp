@@ -142,7 +142,7 @@ void func_02020f68(CaptureLine *a) {
     Unk02026ff0B *p;
     for (i = 0; i < 10; i++) {
         s32 k = i * 12;
-        p = (Unk02026ff0B *) ((u8 *) a + 0x4d30 + k);
+        p = &a->mUnk_4d30[i];
         if (func_02007818(p) != 0) {
             r = (u8 *) a + k;
             q = r + 0x4d38;

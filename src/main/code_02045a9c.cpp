@@ -6,13 +6,11 @@
 #pragma thumb off
 
 int func_02045a9c(TPTargetMgr *a, s32 b, s32 c) {
-    u8 *p = (u8 *) a + b * 0x8c;
-    u8 *q = p + c;
-    u8 t = q[0xe];
+    u8 t = a->mUnk_08[b].mUnk_06[c];
     s32 r = 0;
     if (t == 0) {
     } else {
-        if (c <= *((s32 *) (p + 0x18))) {
+        if (c <= a->mUnk_08[b].mUnk_10) {
             r = 1;
         }
     }
@@ -20,27 +18,27 @@ int func_02045a9c(TPTargetMgr *a, s32 b, s32 c) {
 }
 
 u8 func_02045ac8(TPTargetMgr *a, s32 b) {
-    return *((u8 *) a + b * 0x8c + 0xd);
+    return a->mUnk_08[b].mUnk_05;
 }
 
 s32 func_02045ad8(TPTargetMgr *a, s32 b) {
-    return *(s32 *) ((u8 *) a + b * 0x8c + 0x18);
+    return a->mUnk_08[b].mUnk_10;
 }
 
 void func_02045ae8(TPTargetMgr *a, s32 b, s32 c) {
-    *(s32 *) ((u8 *) a + b * 0x8c + 0x18) = c;
+    a->mUnk_08[b].mUnk_10 = c;
 }
 
 void func_02045af8(TPTargetMgr *a, s32 b, u8 c) {
-    *((u8 *) a + b * 0x8c + 0xd) = c;
+    a->mUnk_08[b].mUnk_05 = c;
 }
 
 u8 func_02045b08(TPTargetMgr *a, s32 b) {
-    return *((u8 *) a + b * 0x8c + 0xc);
+    return a->mUnk_08[b].mUnk_04;
 }
 
 void func_02045b18(TPTargetMgr *a, s32 b, u8 c) {
-    *((u8 *) a + b * 0x8c + 0xc) = c;
+    a->mUnk_08[b].mUnk_04 = c;
     a->vfunc_11(b, c == 0);
 }
 

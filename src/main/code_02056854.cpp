@@ -7,7 +7,7 @@
 s32 func_0205689c(void *a, const char *b) {
     Unk0201b854G *p = *(Unk0201b854G **) ((u8 *) a + 0x350);
     if (p != 0) {
-        Unk02056854B *q = (Unk02056854B *) p->mUnk_14;
+        Unk02056854B *q = p->mUnk_14;
         if (q != 0) {
             u32 i;
             u32 n;
@@ -27,9 +27,9 @@ s32 func_0205689c(void *a, const char *b) {
 s32 func_0205687c(void *a, s32 b) {
     Unk0201b854G *p = *(Unk0201b854G **) ((u8 *) a + 0x350);
     if (p != 0) {
-        u8 *q = p->mUnk_14;
+        Unk02056854B *q = p->mUnk_14;
         if (q != 0) {
-            return (s32) (q + b * 24);
+            return (s32) &q[b];
         }
     }
     return 0;

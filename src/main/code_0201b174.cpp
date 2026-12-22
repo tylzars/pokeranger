@@ -91,13 +91,13 @@ s32 func_0201b174(Unk0201b174 *a) {
         if (r == 0) {
             char *c1 = func_020d579c(a->mUnk_164, 0x2f);
             func_020d59ac(n, c1 != 0 ? c1 + 1 : a->mUnk_164);
-            r6 = func_02001fb0(data_020f187c, (const char *) n);
+            r6 = func_02001fb0(data_020f187c, n);
             if (r6 == 0) {
                 a->mUnk_138 = (u32 *) func_020b20e8(0x20);
             } else {
                 a->mUnk_138 = (u32 *) func_020b20e8(r6);
             }
-            switch (func_02002000(data_020f187c, a->mUnk_138, r6, (const char *) n)) {
+            switch (func_02002000(data_020f187c, a->mUnk_138, r6, n)) {
                 case 0:
                     if (r6 > 0) {
                         DC_FlushRange(a->mUnk_138, r6);
@@ -163,8 +163,7 @@ s32 func_0201b174(Unk0201b174 *a) {
                     v = 2;
                     m = (u32) n16 / 0x50;
                     for (i = 0; i < m; i++) {
-                        if (((Unk0201b174D *) (s + i * 0x50))->mUnk_0c == 0 ||
-                            ((Unk0201b174D *) (s + i * 0x50))->mUnk_0e == 0) {
+                        if (((Unk0201b174D *) s)[i].mUnk_0c == 0 || ((Unk0201b174D *) s)[i].mUnk_0e == 0) {
                             v = 1;
                             break;
                         }
@@ -172,8 +171,7 @@ s32 func_0201b174(Unk0201b174 *a) {
                 } else if (f0 && f2) {
                     v = 3;
                     for (i = 0; i < c; i++) {
-                        if (((Unk0201b174D *) (s + i * 0x5c))->mUnk_0c == 0 ||
-                            ((Unk0201b174D *) (s + i * 0x5c))->mUnk_0e == 0) {
+                        if (((Unk0201b174B *) s)[i].mUnk_0c == 0 || ((Unk0201b174B *) s)[i].mUnk_0e == 0) {
                             v = 1;
                             break;
                         }
@@ -181,8 +179,7 @@ s32 func_0201b174(Unk0201b174 *a) {
                 } else if (f1 && f2) {
                     v = 3;
                     for (i = 0; i < c; i++) {
-                        if (((Unk0201b174D *) (s + i * 0x5c))->mUnk_0c == 0 ||
-                            ((Unk0201b174D *) (s + i * 0x5c))->mUnk_0e == 0) {
+                        if (((Unk0201b174B *) s)[i].mUnk_0c == 0 || ((Unk0201b174B *) s)[i].mUnk_0e == 0) {
                             v = 2;
                             break;
                         }
@@ -197,8 +194,7 @@ s32 func_0201b174(Unk0201b174 *a) {
                     Unk0201b174B *w = a->mUnk_13c;
                     Unk0201b174C *x = (Unk0201b174C *) s;
                     s32 i;
-                    for (i = 0; i < m1;
-                         i++, w = (Unk0201b174B *) ((u8 *) w + 0x5c), x = (Unk0201b174C *) ((u8 *) x + 0x50)) {
+                    for (i = 0; i < m1; i++, w++, x++) {
                         w->mUnk_00 = x->mUnk_00;
                         w->mUnk_02 = k1;
                         w->mUnk_04 = k1;
@@ -231,8 +227,7 @@ s32 func_0201b174(Unk0201b174 *a) {
                     Unk0201b174D *x = (Unk0201b174D *) s;
                     s32 i;
                     s32 j2;
-                    for (i = 0; i < m2;
-                         i++, w = (Unk0201b174B *) ((u8 *) w + 0x5c), x = (Unk0201b174D *) ((u8 *) x + 0x50)) {
+                    for (i = 0; i < m2; i++, w++, x++) {
                         w->mUnk_00 = x->mUnk_00;
                         w->mUnk_02 = x->mUnk_02;
                         w->mUnk_04 = x->mUnk_04;
@@ -264,8 +259,7 @@ s32 func_0201b174(Unk0201b174 *a) {
                     Unk0201b174B *w = a->mUnk_13c;
                     Unk0201b174E *x = (Unk0201b174E *) s;
                     s32 i;
-                    for (i = 0; i < m3;
-                         i++, w = (Unk0201b174B *) ((u8 *) w + 0x5c), x = (Unk0201b174E *) ((u8 *) x + 0x54)) {
+                    for (i = 0; i < m3; i++, w++, x++) {
                         s32 j3;
                         w->mUnk_00 = x->mUnk_00;
                         w->mUnk_02 = x->mUnk_02;

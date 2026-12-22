@@ -123,7 +123,7 @@ void func_02002bcc(CharacterMgr *a, Unk02003260A *b, Vec3 *c) {
     ControlMove *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = new (data_020f1884) ControlWalk((Unk020067acB *) c, 0x100);
+        p = new (data_020f1884) ControlWalk(c, 0x100);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }
@@ -141,7 +141,7 @@ void func_02002af4(CharacterMgr *a, Unk02003260A *b, Vec3 *c) {
     ControlRun *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = new (data_020f1884) ControlRun((Unk020067acB *) c, 0x200, 0);
+        p = new (data_020f1884) ControlRun(c, 0x200, 0);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }
@@ -150,7 +150,7 @@ void func_02002a50(CharacterMgr *a, Unk02003260A *b, Vec3 *c, s32 d) {
     ControlRun *p;
     if (b != 0) {
         func_02002e6c(a, b);
-        p = new (data_020f1884) ControlRun((Unk020067acB *) c, 0x200, d);
+        p = new (data_020f1884) ControlRun(c, 0x200, d);
         b->mUnk_464 = (Unk02002e6cA *) p;
     }
 }

@@ -26,7 +26,7 @@ Unk020011fc::Unk020011fc() : mUnk_04(data_020f10d8), mUnk_08(0), mUnk_0c(), mUnk
         d = func_020a6084(d);
     }
     mUnk_146d8 = d;
-    func_0201e754((Unk0201e754 *) &data_020f18c8->mUnk_08);
+    func_0201e754(&data_020f18c8->mUnk_08);
     func_0201f15c((Unk0201f158 *) data_020f18c8);
     mUnk_146e4 = 1;
     mUnk_146e8 = 0;

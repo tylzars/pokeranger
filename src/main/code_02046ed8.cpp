@@ -101,7 +101,7 @@ void UnkStruct_02047104::func_02046ed8() {
     o = (s32) (((s64) j * j + 0x800) >> 12) + (s32) (((s64) k * k + 0x800) >> 12);
     if (o > 40) {
         func_02066a68((EffectBase *) mUnk_320);
-        func_0200702c((Billboard *) mUnk_320, &c);
+        func_0200702c(mUnk_320, &c);
         func_01ff838c((Billboard *) mUnk_320);
     }
     Vec3 d;
@@ -135,7 +135,7 @@ void UnkStruct_02047104::func_02046ed8() {
             d.z = 0;
             p -= f;
             t -= g;
-            func_0200702c((Billboard *) mUnk_68, &d);
+            func_0200702c(mUnk_68, &d);
             func_01ff838c((Billboard *) mUnk_68);
         }
         mUnk_64 += 4;

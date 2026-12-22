@@ -1,4 +1,5 @@
 #include "main/code_0200568c.h"
+#include "main/code_02040018.h"
 #include "main/code_02002398.h"
 #include "main/code_02002708.h"
 #include "main/code_02006e80.h"
@@ -24,7 +25,7 @@ inline Billboard::~Billboard() {
 
 Character::~Character() {
     if (UnkStruct_020e421c::mUnk_00) {
-        func_0206be10((Unk020698d4 *) ((u8 *) UnkStruct_020e421c::mUnk_00 + 0x19b0), (s32) this);
+        func_0206be10(&(UnkStruct_020e421c::mUnk_00)->mUnk_19b0, (s32) this);
     }
     func_02002e6c(data_020f1884, (Unk02003260A *) this);
     func_02002708(data_020f1884, (Unk02002708 *) this);

@@ -106,7 +106,7 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk0206a318C *b, int c, Vec3 *d, Vec3 
     switch (a->mUnk_618) {
         case 12:
         case 13: {
-            Unk0205f51c *s = (Unk0205f51c *) ((u8 *) a->mUnk_2f8 + 0x374);
+            Unk0205f51c *s = (Unk0205f51c *) &a->mUnk_2f8->mUnk_374;
             if (s != 0) {
                 switch (c) {
                     case 51:
@@ -139,14 +139,14 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk0206a318C *b, int c, Vec3 *d, Vec3 
                 break;
         }
         if (t != 0) {
-            UnkStruct_020346f0 *u = (UnkStruct_020346f0 *) a->mUnk_48c->mUnk_00;
+            UnkStruct_020346f0 *u = a->mUnk_48c->mUnk_00;
             while (u != 0) {
                 if (u != a && (u->mUnk_418 & 16) && u->mUnk_4a0 == 0) {
                     if (func_020043d8(u) != 0) {
                         func_0203ea1c(u, t, 0);
                     }
                 }
-                u = (UnkStruct_020346f0 *) u->mUnk_490;
+                u = u->mUnk_490;
             }
         }
     }

@@ -214,10 +214,8 @@ s32 func_02026608(CaptureLine *a, s32 b, s16 c, s16 d, s16 e, s16 f, u8 g) {
         case 1:
         case 2:
         case 3:
-            *(s16 *) ((u8 *) OFFSET_PTR(s16, a, 0x4dcc) + (i << 4)) =
-                *(s16 *) ((u8 *) OFFSET_PTR(s16, a, 0x4dcc) + (i << 4)) >> 1;
-            *(s16 *) ((u8 *) OFFSET_PTR(s16, a, 0x4dce) + (i << 4)) =
-                *(s16 *) ((u8 *) OFFSET_PTR(s16, a, 0x4dce) + (i << 4)) >> 1;
+            a->mUnk_4dc0[i].mUnk_0c >>= 1;
+            a->mUnk_4dc0[i].mUnk_0e >>= 1;
             a->mUnk_4dc0[i].mUnk_02 = 192;
             switch (b) {
                 case 1:

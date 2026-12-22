@@ -10,17 +10,17 @@
 #pragma thumb on
 
 s32 func_020448bc(s32 a) {
-    return *(s32 *) ((u8 *) data_020f18ac + a * 0x1340 + 0x60fc);
+    return data_020f18ac->mUnk_60dc[a].mUnk_20;
 }
 
 void func_020448d8(s32 a, UnkStruct_020346f0 *b) {
-    func_02017244((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + a * 0x1340), (Unk02003260A *) b);
+    func_02017244(&data_020f18ac->mUnk_60dc[a], (Unk02003260A *) b);
 }
 
 void func_020448fc(s32 a) {
-    func_02065784((Unk02065784 *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x1948), a);
+    func_02065784(&data_020f44bc->mUnk_6f2c->mUnk_1948, a);
 }
 
 s32 func_02044920() {
-    return *(s32 *) ((u8 *) data_020f18ac + 0x6ac4);
+    return data_020f18ac->mUnk_60dc[0].mUnk_9e8;
 }

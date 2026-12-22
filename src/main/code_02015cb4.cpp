@@ -246,7 +246,7 @@ static inline Unk02017a30C *func_02015d6c_inline(Unk02017a30 *a, s32 i) {
 }
 
 static inline Vec3 *func_0201676c_inline(Unk02017a30C *n1) {
-    return (Vec3 *) (&n1->mUnk_0c);
+    return &n1->mUnk_0c;
 }
 
 void func_0201676c(Unk02017a30 *a, Vec3 *b, s32 c, s32 d, u8 e) {
@@ -353,7 +353,7 @@ void func_0201676c(Unk02017a30 *a, Vec3 *b, s32 c, s32 d, u8 e) {
                     if (((v13 & 4) ? (1) : (z)) == h) {
                         f = (v14 & 8) ? (1) : (z);
                         if (((v13 & 8) ? (1) : (z)) == f) {
-                            i = (Unk02017a30C *) (&a->mUnk_a00[r7]);
+                            i = &a->mUnk_a00[r7];
                             v7 = &i->mUnk_0c;
                             v5 = *v7;
                             v6 = *b;
@@ -603,7 +603,6 @@ s32 func_02016144(Unk02017a30 *a, s32 b) {
         return 0;
     }
     s32 t = 0;
-    s32 q = b * 0x68;
     Unk02017a30C *n = a->mUnk_24[b].mUnk_14.mUnk_00;
     if (n != 0) {
         u32 v1 = a->mUnk_24[b].mUnk_14.mUnk_04;
@@ -619,7 +618,7 @@ s32 func_02016144(Unk02017a30 *a, s32 b) {
                 u8 f = n->mUnk_20;
                 if ((f & 2) == 0 && (f & 4) == 0) {
                     r = 1;
-                    Unk02003260A **h = (Unk02003260A **) ((u8 *) a + 0x28 + q);
+                    Unk02003260A **h = (Unk02003260A **) &a->mUnk_24[b].mUnk_04;
                     Unk02003260A *o = func_02007818(h) ? *h : 0;
                     if (o != 0) {
                         if (o->vfunc_94(&n->mUnk_0c, o->mUnk_3ec)) {
@@ -812,8 +811,7 @@ void func_02015cb4(Unk02017a30 *a) {
     Unk02003260A *z = 0;
     for (u32 i = 0; i < a->mUnk_20; i++) {
         if (a->mUnk_24[i].mUnk_00 == 1) {
-            Unk02003260A *o =
-                func_02007818((u8 *) &a->mUnk_24[i] + 4) ? (Unk02003260A *) a->mUnk_24[i].mUnk_04.mUnk_00 : z;
+            Unk02003260A *o = func_02007818((u8 *) &a->mUnk_24[i] + 4) ? a->mUnk_24[i].mUnk_04.mUnk_00 : z;
             if (o) {
                 Unk02040018E *p = o->mUnk_2f8;
                 if (p) {

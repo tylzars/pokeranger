@@ -55,14 +55,14 @@ void Character::func_020045d4() {
 }
 
 void Character::func_020045c0() {
-    func_0200702c((Unk02007010 *) ((u8 *) this + 8), &mUnk_384);
+    func_0200702c((u8 *) this + 8, &mUnk_384);
 }
 
 void Character::func_0200455c() {
     if ((mUnk_418 & 0xe000) == 0) {
-        func_020071f8((Unk020071f8 *) ((u8 *) this + 8), 0, 0, 3, 0, mUnk_41f, 0);
-        func_02006fc8((Unk02006fc8 *) ((u8 *) this + 8), 0x7fff);
-        func_02007484((ZSort *) ((u8 *) this + 8), vfunc_08()->z, 3);
+        func_020071f8((u8 *) this + 8, 0, 0, 3, 0, mUnk_41f, 0);
+        func_02006fc8((u8 *) this + 8, 0x7fff);
+        func_02007484((u8 *) this + 8, vfunc_08()->z, 3);
     }
 }
 

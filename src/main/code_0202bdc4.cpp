@@ -29,7 +29,7 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
     u32 j;
     s32 x;
     u32 y;
-    u8 z[8];
+    s32 z[2];
     u16 *r;
     if (c > w) {
         return;
@@ -130,19 +130,19 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
         if (i >= v1[0]) {
             __clear(z, 8);
             if (v2[1] != 0) {
-                *(s32 *) z = v2[1] * 2;
-                func_0202bc5c(a, b, r + v2[0], s, *(s32 *) z);
+                z[0] = v2[1] * 2;
+                func_0202bc5c(a, b, r + v2[0], s, z[0]);
                 if (w == 64) {
                     if (v2[2] != 0) {
-                        *(s32 *) (z + 4) = v2[2] * 2;
+                        z[1] = v2[2] * 2;
                         func_0202bc5c(a, b, r + (v2[0] + v2[1]),
                                       func_0202bdc4_inline(func_0202c174((u32) a, b, c + v2[0] + v2[1], d + i), m),
-                                      *(s32 *) (z + 4));
+                                      z[1]);
                     }
                 }
             } else if (v2[2] != 0) {
-                *(s32 *) z = v2[2] * 2;
-                func_0202bc5c(a, b, r, s, *(s32 *) z);
+                z[0] = v2[2] * 2;
+                func_0202bc5c(a, b, r, s, z[0]);
             }
         }
     }
