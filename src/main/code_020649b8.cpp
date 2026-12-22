@@ -12,14 +12,14 @@ s32 func_020649bc() {
 }
 
 void func_020649c4(Unk020649b8 *a) {
-    Unk020649b8B *p;
+    CollCommon *p;
     for (p = a->mUnk_00; p != 0; p = p->mUnk_3c) {
         if ((p->mUnk_07 & 1) != 0) {
-            func_02064e58((CollCommon *) p);
+            func_02064e58(p);
         }
     }
     for (p = a->mUnk_00; p != 0; p = p->mUnk_3c) {
-        func_02064cd0((CollCommon *) p);
+        func_02064cd0(p);
         p->mUnk_07 &= ~2;
     }
 }

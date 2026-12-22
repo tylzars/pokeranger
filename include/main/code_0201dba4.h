@@ -72,11 +72,6 @@ s32 func_0201e7cc(Unk0201e754 *a, s32 b);
 extern u8 data_020e6138[];
 extern u8 data_020e6194[];
 extern u8 data_020e6164[];
-extern u8 data_020e59f4[];
-extern u8 data_020e60a4[];
-extern u8 data_020e60d4[];
-extern u8 data_020e6108[];
-extern u8 data_020e6094[];
 
 typedef struct Unk020f4fb0 {
     /* 00 */ u8 mUnk_00[0x1e];

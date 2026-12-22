@@ -7,7 +7,7 @@
 #include "main/code_02007010.h"
 #include "main/code_020071f8.h"
 #include "main/code_02007484.h"
-#include "main/code_0204fe18.h"
+#include "main/code_02047210.h"
 #include "main/code_02040018.h"
 #include "main/code_02002398.h"
 #include "main/code_02007bc4.h"

@@ -11,7 +11,7 @@
 #include "main/code_02046e8c.h"
 #include "main/code_020079b0.h"
 #include "main/code_02058450.h"
-#include "main/code_0204fc00.h"
+#include "main/code_02058450.h"
 
 struct Unk020dc6ac {
     /* 0x00 */ u16 mUnk_00;

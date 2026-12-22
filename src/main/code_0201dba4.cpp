@@ -30,7 +30,6 @@
 #include "main/code_0201cf54.h"
 #include "main/code_0201d38c.h"
 #include "main/code_02047210.h"
-#include "main/code_020519cc.h"
 #include "main/code_02092d04.h"
 #include "main/code_0209b0fc.h"
 #include "main/code_020a7828.h"
@@ -129,19 +128,19 @@ template <> Mode *Factory<FactoryModeDictionary, ModeDictionary>::func_v0() {
 
 #pragma thumb on
 
-Unk020f18d4 *data_020f18d4;
-Unk020f18e0 *data_020f18e0;
-Unk020f18f8 *data_020f18f8;
-s32 data_020f18f0;
-UnkStruct_0201e8d0B *data_020f18fc;
-Unk020f18d8 *data_020f18d8;
-s32 data_020f18d0;
-Unk020f18dc *data_020f18dc;
 Unk020f18ec *data_020f18ec;
-UnkStruct_0201e8d0B *data_020f18e4;
-Unk020f18f4 *data_020f18f4;
-static Unk020f18e8 *data_020f18e8;
 Unk020f18cc *data_020f18cc;
+UnkStruct_0201e8d0B *data_020f18e4;
+static Unk020f18e8 *data_020f18e8;
+Unk020f18d4 *data_020f18d4;
+s32 data_020f18d0;
+s32 data_020f18f0;
+Unk020f18f8 *data_020f18f8;
+Unk020f18e0 *data_020f18e0;
+Unk020f18d8 *data_020f18d8;
+Unk020f18dc *data_020f18dc;
+UnkStruct_0201e8d0B *data_020f18fc;
+Unk020f18f4 *data_020f18f4;
 
 s32 FactoryModeDictionary::func_v1() {
     return (s32) SDK_OVERLAY_OV014_ID;

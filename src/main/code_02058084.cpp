@@ -3,7 +3,7 @@
 #include "main/code_02048acc.h"
 #include "main/code_02057214.h"
 #include "main/code_02057ffc.h"
-#include "main/code_0204fef8.h"
+#include "main/code_02047210.h"
 #include "main/code_020585a8.h"
 #include "main/code_020346f0.h"
 

@@ -159,19 +159,19 @@ _Z19func_ov015_0210a654Pv kind:function(thumb,size=0xc) addr:0x0210a654
 _Z19func_ov015_0210a660t kind:function(thumb,size=0x2) addr:0x0210a660
 _Z19func_ov015_0210a664j kind:function(thumb,size=0x2) addr:0x0210a664
 OV015_DATA_START kind:data(any) addr:0x0210a680
-@294 kind:data(any) addr:0x0210a694 local
-@296 kind:data(any) addr:0x0210a6a8 local
-@302 kind:data(any) addr:0x0210a6bc local
-@295 kind:data(any) addr:0x0210a6d0 local
-@297 kind:data(any) addr:0x0210a6e8 local
-@299 kind:data(any) addr:0x0210a700 local
-@298 kind:data(any) addr:0x0210a71c local
-@301 kind:data(any) addr:0x0210a738 local
-@300 kind:data(any) addr:0x0210a754 local
+@3950 kind:data(any) addr:0x0210a694 local
+@3952 kind:data(any) addr:0x0210a6a8 local
+@3958 kind:data(any) addr:0x0210a6bc local
+@3951 kind:data(any) addr:0x0210a6d0 local
+@3953 kind:data(any) addr:0x0210a6e8 local
+@3955 kind:data(any) addr:0x0210a700 local
+@3954 kind:data(any) addr:0x0210a71c local
+@3957 kind:data(any) addr:0x0210a738 local
+@3956 kind:data(any) addr:0x0210a754 local
 data_ov015_0210a774 kind:data(any) addr:0x0210a774 local
-@1783 kind:data(any) addr:0x0210a79c local
-@1876 kind:data(any) addr:0x0210a7bc local
-@1877 kind:data(any) addr:0x0210a7c4 local
+@5439 kind:data(any) addr:0x0210a79c local
+@5532 kind:data(any) addr:0x0210a7bc local
+@5533 kind:data(any) addr:0x0210a7c4 local
 data_ov015_0210a7e0 kind:data(any) addr:0x0210a7e0 local
 data_ov015_0210a820 kind:bss addr:0x0210a820 local
 data_ov015_0210a824 kind:bss addr:0x0210a824 local

@@ -1,7 +1,7 @@
 #include "itcm/code_01ffc51c.h"
 #include "main/code_02058450.h"
 #include "main/code_02003260.h"
-#include "main/code_0204fc00.h"
+#include "main/code_02047210.h"
 #include "itcm/code_01ffe218.h"
 #include "itcm/code_01ffe930.h"
 #include "main/code_020586a8.h"

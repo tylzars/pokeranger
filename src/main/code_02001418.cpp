@@ -9,7 +9,6 @@
 #include "touch_panel_sampling.h"
 #include "main/code_02001184.h"
 #include "main/code_02047210.h"
-#include "main/code_020519cc.h"
 #include "main/code_02092d04.h"
 #include "main/code_0209b0fc.h"
 #include "main/code_020b27dc.h"

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_0206f9a0.h"
-#include "main/code_020519cc.h"
+#include "main/code_02047210.h"
 
 void func_0206f998(Unk0206f9a0 *a, u8 *b);
 void func_0206f940(Unk0206f9a0 *a, u8 *b);

@@ -6,12 +6,10 @@
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
 #include "main/code_02047210.h"
-#include "main/code_020519cc.h"
 #include "main/code_02059db8.h"
 #include "main/code_02092d04.h"
 #include "main/code_02007bc4.h"
 #include "main/code_0202c42c.h"
-#include "main/code_0204f568.h"
 
 #pragma thumb on
 

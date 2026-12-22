@@ -7,12 +7,16 @@
 #include "main/code_02053f40.h"
 #include "main/code_02053f70.h"
 #include "main/code_02007048.h"
-#include "main/code_0205399c.h"
 #include "main/code_02067a20.h"
 #include "main/code_020b20e8.h"
 #include "main/code_0206f0a8.h"
 #include "main/code_0206f4cc.h"
 #include "main/code_0206fa4c.h"
+
+class MapBase {
+public:
+    virtual ~MapBase();
+};
 
 struct Unk02048accH : public Unk020b2bfc {
     static void *operator new(unsigned long a) {
