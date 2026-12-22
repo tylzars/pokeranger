@@ -31,7 +31,7 @@
 #include "code_020c4954.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
-#include "ov000/code_020fb98c.h"
+#include "ov000/code_020fadf4.h"
 #include "main/code_02097160.h"
 #include "main/code_02088c34.h"
 #include "main/code_020756c4.h"

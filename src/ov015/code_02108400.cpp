@@ -1,45 +1,657 @@
 #include "ov015/code_02108400.h"
-#include "ov015/code_021096e8.h"
-#include "ov015/code_021096bc.h"
-#include "ov015/code_021099b8.h"
-#include "ov015/code_02109f48.h"
-#include "ov015/code_02109f88.h"
-#include "ov015/code_0210a1c0.h"
-#include "ov015/code_0210a1e0.h"
-#include "ov015/code_0210a210.h"
-#include "ov015/code_0210a350.h"
 #include "ov015/code_0210a354.h"
-#include "ov015/code_0210a4cc.h"
-#include "ov015/code_0210a484.h"
-#include "ov015/code_0210a494.h"
-#include "ov015/code_0210a4a8.h"
-#include "ov015/code_0210a4ec.h"
-#include "ov015/code_0210a500.h"
-#include "ov015/code_0210a514.h"
-#include "ov015/code_0210a524.h"
-#include "ov015/code_0210a584.h"
-#include "ov015/code_0210a5c4.h"
-#include "ov015/code_0210a5d4.h"
-#include "ov015/code_0210a5f0.h"
-#include "ov015/code_0210a600.h"
-#include "ov015/code_0210a60c.h"
-#include "ov015/code_0210a628.h"
-#include "ov015/code_0210a638.h"
 #include "ov015/code_0210a660.h"
-#include "code_020c6fb0.h"
-#include "code_020c80ec.h"
-#include "code_020c8100.h"
-#include "callees_020ca000.h"
-#include "cpu_copy_fill.h"
-#include "wireless_init_and_command_send.h"
-#include "wireless_link_control.h"
 #include "code_020d1218.h"
+#include "wireless_link_control.h"
+#include "code_020c80ec.h"
+#include "wireless_init_and_command_send.h"
+#include "ov015/code_0210a64c.h"
+#include "code_020c6fb0.h"
+#include "ov015/code_0210a1c0.h"
+#include "callees_020ca000.h"
+#include "ov015/code_0210a350.h"
+#include "code_020c8100.h"
+#include "cpu_copy_fill.h"
 #include "code_020d1650.h"
 #include "code_020d1864.h"
 #include "code_020d1a1c.h"
 #include "code_020d1cf4.h"
 #include "code_020d1da8.h"
 #include "ov013/code_020fa440.h"
+
+void func_ov015_0210a1ac() {
+    func_ov015_0210a61c(4);
+    func_ov015_02109420();
+}
+
+Unk0210a19c func_ov015_0210a19c(void *param_1) {
+    Unk0210a19c a;
+    a.mUnk_00 = func_ov015_0210a458(param_1);
+    return a;
+}
+
+Unk0210a188 func_ov015_0210a188(void *param_1) {
+    Unk0210a188 a;
+    a.mUnk_00 = func_ov015_0210a438(param_1);
+    return a;
+}
+
+BOOL func_ov015_0210a160() {
+    if (func_ov015_0210a60c() == 12) {
+        u8 *a = func_ov015_0210a638();
+        if (*(u32 *) (a + 0x1c) == 0) {
+            func_ov015_02109420();
+            *(u32 *) (a + 0x1c) = 1;
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void func_ov015_0210a134(s32 param_1) {
+    Unk0210a514 *a = func_ov015_0210a514();
+    for (s32 i = 0; i < 8; i++) {
+        if (a->mUnk_00[i].mUnk_00 != 0 && param_1 == a->mUnk_00[i].mUnk_06) {
+            a->mUnk_00[i].mUnk_08 = 0;
+            a->mUnk_00[i].mUnk_0a = 0;
+        }
+    }
+}
+
+u32 func_ov015_0210a0c8() {
+    Unk0210a514 *a = func_ov015_0210a514();
+    u16 b = a->mUnk_62;
+    if (b & 1) {
+        a->mUnk_62 &= ~1;
+        return 1;
+    }
+    if (b & 0x40) {
+        a->mUnk_62 &= ~0x40;
+        return 7;
+    }
+    if (b & 0x1000) {
+        a->mUnk_62 &= ~0x1000;
+        return 13;
+    }
+    return 0;
+}
+
+BOOL func_ov015_0210a084() {
+    Unk0210a514 *a = func_ov015_0210a514();
+    a->mUnk_60 = 1;
+    a->mUnk_62 = WM_GetAllowedChannel();
+    if (a->mUnk_62 == 0 || a->mUnk_62 == 0x8000) {
+        return FALSE;
+    }
+    a->mUnk_61 = 102;
+    a->mUnk_64 = 0;
+    return TRUE;
+}
+
+void func_ov015_0210a06c() {
+    ParentParameter *a = func_ov015_0210a640();
+    a->mBeaconPeriod = WM_GetDispersionBeaconPeriod();
+    a->mTgid = WM_GetNextTgid();
+}
+
+void func_ov015_0210a040() {
+    Unk0210a5c4 *a = func_ov015_0210a5c4();
+    a->mUnk_00 = func_ov015_0210a574();
+    a->mUnk_04 = func_ov015_0210a640()->mChannel;
+    a->mUnk_06 = WM_GetDispersionScanPeriod();
+    a->mUnk_08 = 0xff;
+    a->mUnk_09 = 0xff;
+    a->mUnk_0a = 0xff;
+    a->mUnk_0b = 0xff;
+    a->mUnk_0c = 0xff;
+    a->mUnk_0d = 0xff;
+}
+
+void func_ov015_0210a000() {
+    Unk0210a5c4 *a = func_ov015_0210a5c4();
+    u16 b = WM_GetAllowedChannel();
+    if (b != 0) {
+        for (s32 i = 0; i < 16; i++) {
+            s32 c = (a->mUnk_04 + i) % 16;
+            if (b & (1 << c)) {
+                a->mUnk_04 = c + 1;
+                break;
+            }
+        }
+    }
+}
+
+void func_ov015_02109fe4(WirelessMessage *param_1) {
+    func_ov015_0210a660(param_1->mState);
+    if (param_1->mResultCode == 8) {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a1ac();
+    }
+}
+
+void func_ov015_02109fcc(WirelessMessage *param_1) {
+    func_ov015_0210a660(param_1->mReplyState);
+    if (param_1->mResultCode != 0) {
+        func_ov015_0210a664(param_1->mResultCode);
+    }
+}
+
+void func_ov015_02109f88(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
+        func_ov015_0210a61c(2);
+        if (func_ov015_0210a60c() == 12) {
+            func_ov015_02109638();
+            func_ov015_0210a61c(2);
+        } else if (!func_ov015_02109468()) {
+            func_ov015_02109638();
+            func_ov015_0210a61c(2);
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_02109638();
+    }
+}
+
+void func_ov015_02109f48(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
+        if (func_ov015_0210a60c() == 12) {
+            WM_Finish();
+            func_ov015_0210a61c(12);
+            func_ov015_0210a534(1);
+        } else {
+            func_ov015_0210a61c(1);
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a61c(4);
+        func_020c80ec();
+    }
+}
+
+void func_ov015_02109edc(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
+        Unk0210a514 *a = func_ov015_0210a514();
+        u16 b = param_1->mUnk_0a;
+        if (a->mUnk_61 > b) {
+            a->mUnk_61 = b;
+            a->mUnk_64 = param_1->mReplyState;
+        }
+        u32 c = func_ov015_0210a0c8();
+        if (c) {
+            if (!func_ov015_02109608(c)) {
+                func_ov015_0210a1ac();
+            }
+        } else if (a->mUnk_61 < 0x66) {
+            func_ov015_0210a06c();
+            if (!func_ov015_021095c8()) {
+                func_ov015_0210a1ac();
+            }
+        } else {
+            func_ov015_0210a1ac();
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a1ac();
+    }
+}
+
+void func_ov015_02109eb0(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
+        if (!func_ov015_0210a160() && !func_ov015_021095a8()) {
+            func_ov015_0210a1ac();
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a1ac();
+    }
+}
+
+void func_ov015_02109d98(WirelessMessage *param_1) {
+    func_ov015_0210a660(param_1->mReplyState);
+    if (param_1->mResultCode == 0) {
+        Unk0210a514 *a = func_ov015_0210a514();
+        func_ov015_0210a61c(8);
+        if (func_ov015_0210a160()) {
+            return;
+        }
+        if (a->mUnk_60 == 1) {
+            a->mUnk_60 = 2;
+        }
+        switch (param_1->mReplyState) {
+            case 0:
+                if (!func_ov015_02109488()) {
+                    func_ov015_0210a1ac();
+                } else {
+                    func_ov015_0210a568(0);
+                }
+                break;
+            case 2:
+                break;
+            case 7:
+                func_ov015_0210a64c(func_ov015_0210a514());
+                if (a->mUnk_60 == 2) {
+                    Unk0210a210B *b = (Unk0210a210B *) param_1->mPeerBytes;
+                    if (b[0].mUnk_00_0 == func_ov015_0210a4bc() && b[0].mUnk_00_8 <= func_ov015_0210a4a8() &&
+                        b[1].mUnk_00_16 == func_ov015_0210a498()) {
+                        Unk0210a514 *c = func_ov015_0210a514();
+                        Unk0210a19c d = func_ov015_0210a19c(&param_1->mUnk_0a);
+                        Unk0210a188B e;
+                        e.mUnk_00 = func_ov015_0210a188(&param_1->mUnk_0a).mUnk_00;
+                        e.mUnk_02 = e.mUnk_00;
+                        for (s32 i = 0; i < 8; i++) {
+                            Unk0210a514B *g = &c->mUnk_00[i];
+                            if (g->mUnk_00 == d.mUnk_00) {
+                                g->mUnk_06 = param_1->mLength;
+                                g->mUnk_0a = 1;
+                                break;
+                            }
+                            if (g->mUnk_00 == 0) {
+                                g->mUnk_00 = d.mUnk_00;
+                                g->mUnk_04 = e.mUnk_02;
+                                g->mUnk_06 = param_1->mLength;
+                                g->mUnk_0a = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 9:
+                func_ov015_0210a134(param_1->mLength);
+                break;
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a1ac();
+    }
+}
+
+BOOL func_ov015_02109cf4(WirelessMessage *param_1, Unk0210a574 *param_2) {
+    Unk0210a51c *a = func_ov015_0210a51c();
+    Unk0210a19c c = func_ov015_0210a19c(&param_2->mUnk_04);
+    Unk0210a188 e = func_ov015_0210a188(&param_2->mUnk_04);
+    for (s32 i = 0; i < 8; i++) {
+        Unk0210a51cB *f = &a->mUnk_00[i];
+        Unk0210a51cD *g = &f->mUnk_34;
+        if (f->mUnk_00 == c.mUnk_00 && g->mUnk_00 == e.mUnk_00) {
+            return TRUE;
+        }
+        if (a->mUnk_00[i].mUnk_00 == 0) {
+            a->mUnk_00[i].mUnk_00 = c.mUnk_00;
+            a->mUnk_00[i].mUnk_04 = param_2->mUnk_58;
+            a->mUnk_00[i].mUnk_1c = param_2->mUnk_70;
+            a->mUnk_00[i].mUnk_34.mUnk_00 = e.mUnk_00;
+            a->mUnk_00[i].mUnk_34.mUnk_02 = param_1->mAid;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+void func_ov015_02109cdc() {
+    func_ov015_0210a000();
+    if (!func_ov015_02109580()) {
+        func_ov015_0210a1ac();
+    }
+}
+
+BOOL func_ov015_02109bf0(WirelessMessage *param_1) {
+    Unk0210a574 *a = func_ov015_0210a574();
+    Unk0210a51c *b = func_ov015_0210a51c();
+    if (func_ov015_0210a160()) {
+        return TRUE;
+    }
+    BOOL c = FALSE;
+    for (s32 i = 0; i < 8; i++) {
+        if (b->mUnk_00[i].mUnk_00 != 0) {
+            c = TRUE;
+            break;
+        }
+    }
+    if (c && b->mUnk_1c0 == 0) {
+        if (!func_ov015_02109560()) {
+            func_ov015_0210a1ac();
+        }
+        return TRUE;
+    }
+    DC_InvalidateRange(a, 0xc0);
+    func_ov015_0210a650(func_ov015_0210a51c());
+    if (param_1->mGameInfoLength >= 8 && a->mUnk_44 == func_ov015_0210a4cc()) {
+        Unk0210a210B *d = a->mUnk_50;
+        if (d[0].mUnk_00_0 == func_ov015_0210a4bc() && d[0].mUnk_00_8 <= func_ov015_0210a4a8() &&
+            d[1].mUnk_00_16 == func_ov015_0210a498()) {
+            if (func_ov015_02109cf4(param_1, a)) {
+                u8 *e = &func_ov015_0210a51c()->mUnk_1c2;
+                *e = *e + 1;
+                if (*e > 28 && !func_ov015_02109560()) {
+                    func_ov015_0210a1ac();
+                    return TRUE;
+                }
+            } else {
+                if (!func_ov015_02109560()) {
+                    func_ov015_0210a1ac();
+                }
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+
+void func_ov015_02109b78(WirelessMessage *param_1) {
+    func_ov015_0210a660(param_1->mReplyState);
+    if (param_1->mResultCode == 0) {
+        func_ov015_0210a654(func_ov015_0210a574());
+        func_ov015_0210a61c(6);
+        if (func_ov015_0210a160()) {
+            return;
+        }
+        if (func_ov015_0210a5f0() == 1) {
+            func_ov015_0210a51c()->mUnk_1c3_4 = 1;
+        }
+        switch (param_1->mReplyState) {
+            case 5:
+                if (func_ov015_02109bf0(param_1)) {
+                    return;
+                }
+            case 4:
+                func_ov015_02109cdc();
+                break;
+            default:
+                func_ov015_0210a664(param_1->mResultCode);
+                func_ov015_0210a1ac();
+                break;
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a1ac();
+    }
+}
+
+void func_ov015_02109b20(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
+        func_ov015_0210a61c(7);
+        if (!func_ov015_0210a160() && func_ov015_0210a5f0() == 1 && func_ov015_0210a51c()->mUnk_1c3_4 == 2) {
+            if (!func_ov015_0210952c()) {
+                func_ov015_0210a1ac();
+            } else {
+                func_ov015_0210a61c(3);
+            }
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a1ac();
+    }
+}
+
+void func_ov015_02109a98(WirelessMessage *param_1) {
+    func_ov015_0210a660(param_1->mReplyState);
+    if (param_1->mResultCode == 0) {
+        func_ov015_0210a61c(9);
+        if (!func_ov015_0210a160()) {
+            switch (param_1->mReplyState) {
+                case 6:
+                case 8:
+                    break;
+                case 7:
+                    func_ov015_0210a568(param_1->mUnk_0a);
+                    func_ov015_0210a54c(1);
+                    func_ov015_0210a540(0);
+                    if (!func_ov015_02109488()) {
+                        func_ov015_0210a1ac();
+                    }
+                    break;
+                case 9:
+                    if (func_ov015_0210a558()) {
+                        func_ov015_0210a540(1);
+                    }
+                    func_ov015_0210a54c(0);
+                    break;
+                default:
+                    func_ov015_0210a664(param_1->mResultCode);
+                    func_ov015_0210a1ac();
+                    break;
+            }
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a1ac();
+    }
+}
+
+void func_ov015_02109a40() {
+    u8 a = func_ov015_0210a5f0();
+    if (a != 1) {
+        if (a == 2) {
+            if (func_ov015_0210a084() && func_ov015_02109608(func_ov015_0210a0c8())) {
+                func_ov015_0210a514()->mUnk_60 = 1;
+                func_ov015_0210a61c(3);
+            } else {
+                func_ov015_0210a1ac();
+            }
+        }
+    } else {
+        func_ov015_0210a040();
+        if (!func_ov015_02109580()) {
+            func_ov015_0210a1ac();
+        } else {
+            func_ov015_0210a61c(3);
+        }
+    }
+}
+
+void func_ov015_02109a04(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
+        u16 a = param_1->mUnk_0a;
+        for (s32 i = 1; i < 16; i++) {
+            if (a & (1 << i)) {
+                func_ov015_0210a134(i);
+            }
+        }
+        if (func_ov015_0210a160() == 0) {
+            return;
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a1ac();
+    }
+}
+
+void func_ov015_021099b8(WirelessMessage *param_1) {
+    func_ov015_0210a660(param_1->mState);
+    if (param_1->mResultCode == 0) {
+        if (param_1->mCommand == 14 && func_ov015_0210a160()) {
+            return;
+        }
+        u8 a = func_ov015_0210a5f0();
+        if (a != 1) {
+            if (a == 2) {
+                func_ov015_0210a61c(10);
+            }
+        } else {
+            func_ov015_0210a61c(11);
+        }
+    } else if (param_1->mResultCode != 9 && param_1->mResultCode != 13 && param_1->mResultCode != 15) {
+        func_ov015_0210a1ac();
+    }
+}
+
+void func_ov015_0210994c(WirelessMessage *param_1) {
+    Unk0210a4ec *a = func_ov015_0210a4ec();
+    if (a->mUnk_19 == 1) {
+        Unk0210a210 *b = a->mUnk_0c;
+        DC_FlushRange(param_1->mData, param_1->mLength);
+        MI_CpuCopy8(param_1->mData, a->mUnk_0c, param_1->mLength);
+        if (b->mUnk_00.mUnk_00_0 == func_ov015_0210a4bc() && b->mUnk_00.mUnk_00_8 <= func_ov015_0210a4a8()) {
+            func_ov015_0210a1e0(a->mUnk_0c_b);
+            if (b->mUnk_08 == a->mUnk_1c) {
+                func_ov015_0210a648(a->mUnk_0c);
+                if (func_ov015_0210a1c0(a->mUnk_0c_c) && b->mUnk_09 != 1) {
+                    a->mUnk_19 = 2;
+                } else {
+                    a->mUnk_19 = 0;
+                }
+            }
+        }
+    }
+}
+
+void func_ov015_021098c4(WirelessMessage *param_1) {
+    Unk0210a4ec *a = func_ov015_0210a4ec();
+    if (func_ov015_0210a5f0() == 2 && a->mUnk_19 != 2) {
+        Unk0210a210 *b = a->mUnk_0c;
+        DC_FlushRange(param_1->mData, param_1->mLength);
+        MI_CpuCopy8(param_1->mData, a->mUnk_0c, param_1->mLength);
+        if (b->mUnk_00.mUnk_00_0 == func_ov015_0210a4bc() && b->mUnk_00.mUnk_00_8 <= func_ov015_0210a4a8()) {
+            func_ov015_0210a1e0(a->mUnk_0c_b);
+            if (b->mUnk_08 == 0xfd) {
+                Unk0210a514 *c = func_ov015_0210a514();
+                s32 i;
+                for (i = 0; i < 8; i++) {
+                    if (param_1->mAid == c->mUnk_00[i].mUnk_06) {
+                        c->mUnk_00[i].mUnk_08 = 1;
+                        c->mUnk_00[i].mUnk_09 = 3;
+                        a->mUnk_1a = 180;
+                        a->mUnk_19 = 0;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void func_ov015_0210981c(WirelessMessage *param_1) {
+    Unk0210a4ec *a = func_ov015_0210a4ec();
+    if (a->mUnk_1c == 0xfd) {
+        func_ov015_021098c4(param_1);
+        return;
+    }
+    if (a->mUnk_19 == 1 || *(const u8 *) &a->mUnk_19 == 3) {
+        if (a->mUnk_1b == 0) {
+            Unk0210a210 *b = a->mUnk_0c;
+            DC_FlushRange(param_1->mData, param_1->mLength);
+            MI_CpuCopy8(param_1->mData, a->mUnk_0c, param_1->mLength);
+            if (b->mUnk_00.mUnk_00_0 == func_ov015_0210a4bc() && b->mUnk_00.mUnk_00_8 <= func_ov015_0210a4a8()) {
+                func_ov015_0210a1e0(a->mUnk_0c_b);
+                if (b->mUnk_08 == a->mUnk_1c) {
+                    func_ov015_0210a648(a->mUnk_0c);
+                    a->mUnk_19 = 0;
+                    if (func_ov015_0210a1c0(a->mUnk_0c_c)) {
+                        if (b->mUnk_08 == 0xfd) {
+                            func_ov015_021098c4(param_1);
+                        } else {
+                            MI_CpuCopy8(a->mUnk_0c_c + b->mUnk_0c_0, a->mUnk_04, b->mUnk_0c_8);
+                        }
+                        b->mUnk_09 = 0;
+                        a->mUnk_1b = 4;
+                    } else {
+                        b->mUnk_09 = 1;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void func_ov015_02109798(WirelessMessage *param_1) {
+    func_ov015_0210a660(param_1->mState);
+    if (param_1->mResultCode == 0) {
+        switch (param_1->mState) {
+            case 21:
+                switch (func_ov015_0210a628()) {
+                    case 10:
+                    case 11:
+                        switch (func_ov015_0210a4ec()->mUnk_18) {
+                            case 1:
+                                func_ov015_0210994c(param_1);
+                                break;
+                            case 2:
+                                func_ov015_0210981c(param_1);
+                                break;
+                        }
+                        break;
+                }
+                break;
+            case 7:
+                func_ov015_0210a54c(1);
+                func_ov015_0210a540(0);
+                break;
+            case 9:
+                if (func_ov015_0210a558()) {
+                    func_ov015_0210a540(1);
+                }
+                switch (func_ov015_0210a628()) {
+                    case 10:
+                        func_ov015_0210a134(param_1->mAid);
+                        break;
+                    case 11:
+                        func_ov015_0210a54c(0);
+                        break;
+                }
+                break;
+        }
+    }
+}
+
+void func_ov015_0210976c(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
+        if (!func_ov015_0210a160()) {
+            func_ov015_02109a40();
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a61c(4);
+        func_020c80ec();
+    }
+}
+
+void func_ov015_02109740(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
+        if (!func_ov015_02109638()) {
+            func_020c80ec();
+        } else {
+            func_ov015_0210a61c(2);
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a1ac();
+    }
+}
+
+void func_ov015_021096e8(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
+        func_ov015_0210a568(0);
+        if (func_ov015_0210a60c() == 12) {
+            if (!func_ov015_021093fc()) {
+                func_020c80ec();
+            } else {
+                func_ov015_0210a61c(3);
+            }
+        } else {
+            if (!func_ov015_02109444()) {
+                func_020c80ec();
+            } else {
+                func_ov015_0210a61c(3);
+            }
+        }
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a61c(4);
+        func_020c80ec();
+    }
+}
+
+void func_ov015_021096bc(WirelessMessage *param_1) {
+    if (param_1->mResultCode == 0) {
+        func_ov015_0210a61c(12);
+        func_ov015_0210a534(1);
+    } else {
+        func_ov015_0210a664(param_1->mResultCode);
+        func_ov015_0210a61c(4);
+        func_020c80ec();
+    }
+}
 
 BOOL func_ov015_0210967c(void *param_1, u32 param_2, u16 param_3) {
     u16 b = func_ov015_0210a5d4();

@@ -2,7 +2,71 @@
 
 #include "types.h"
 #include "code_020d0d28.h"
-#include "ov015/code_021099b8.h"
+
+void func_ov015_021096bc(WirelessMessage *param_1);
+
+void func_ov015_021096e8(WirelessMessage *param_1);
+void func_ov015_02109740(WirelessMessage *param_1);
+void func_ov015_0210976c(WirelessMessage *param_1);
+void func_ov015_02109798(WirelessMessage *param_1);
+void func_ov015_0210981c(WirelessMessage *param_1);
+void func_ov015_021098c4(WirelessMessage *param_1);
+void func_ov015_0210994c(WirelessMessage *param_1);
+
+struct Unk0210a574;
+
+void func_ov015_021099b8(WirelessMessage *param_1);
+void func_ov015_02109a04(WirelessMessage *param_1);
+void func_ov015_02109a40();
+void func_ov015_02109a98(WirelessMessage *param_1);
+void func_ov015_02109b20(WirelessMessage *param_1);
+void func_ov015_02109b78(WirelessMessage *param_1);
+BOOL func_ov015_02109bf0(WirelessMessage *param_1);
+void func_ov015_02109cdc();
+BOOL func_ov015_02109cf4(WirelessMessage *param_1, Unk0210a574 *param_2);
+void func_ov015_02109d98(WirelessMessage *param_1);
+void func_ov015_02109eb0(WirelessMessage *param_1);
+void func_ov015_02109edc(WirelessMessage *param_1);
+
+struct Unk0210a51cC {
+    u16 mUnk_00[12];
+};
+
+struct Unk0210a514B {
+    /* 0x00 */ u32 mUnk_00;
+    /* 0x04 */ u16 mUnk_04;
+    /* 0x06 */ u16 mUnk_06;
+    /* 0x08 */ u8 mUnk_08;
+    /* 0x09 */ u8 mUnk_09;
+    /* 0x0a */ u8 mUnk_0a;
+    /* 0x0b */ u8 mUnk_0b;
+};
+
+struct Unk0210a51cD {
+    u16 mUnk_00;
+    u8 mUnk_02;
+    u8 mUnk_03;
+};
+
+struct Unk0210a51cB {
+    /* 0x00 */ u32 mUnk_00;
+    /* 0x04 */ Unk0210a51cC mUnk_04;
+    /* 0x1c */ Unk0210a51cC mUnk_1c;
+    /* 0x34 */ Unk0210a51cD mUnk_34;
+};
+
+struct Unk0210a19c {
+    u32 mUnk_00;
+};
+
+struct Unk0210a188 {
+    u16 mUnk_00;
+};
+
+struct Unk0210a188B {
+    u16 mUnk_00;
+    u16 mUnk_02;
+};
 
 struct Unk0210922c;
 struct Unk0210a1e0;
@@ -216,3 +280,35 @@ typedef struct Unk0210a820 {
 } Unk0210a820;
 
 extern Unk0210a820 *data_ov015_0210a820;
+
+void func_ov015_02109f48(WirelessMessage *param_1);
+
+struct Unk0210a188;
+struct Unk0210a19c;
+struct Unk0210a574;
+
+void func_ov015_02109f88(WirelessMessage *param_1);
+void func_ov015_02109fcc(WirelessMessage *param_1);
+void func_ov015_02109fe4(WirelessMessage *param_1);
+void func_ov015_0210a000();
+void func_ov015_0210a040();
+void func_ov015_0210a06c();
+BOOL func_ov015_0210a084();
+u32 func_ov015_0210a0c8();
+void func_ov015_0210a134(s32 param_1);
+BOOL func_ov015_0210a160();
+Unk0210a188 func_ov015_0210a188(void *param_1);
+Unk0210a19c func_ov015_0210a19c(void *param_1);
+void func_ov015_0210a1ac();
+
+struct Unk0210a5c4 {
+    /* 0x00 */ Unk0210a574 *mUnk_00;
+    /* 0x04 */ u16 mUnk_04;
+    /* 0x06 */ u16 mUnk_06;
+    /* 0x08 */ u8 mUnk_08;
+    /* 0x09 */ u8 mUnk_09;
+    /* 0x0a */ u8 mUnk_0a;
+    /* 0x0b */ u8 mUnk_0b;
+    /* 0x0c */ u8 mUnk_0c;
+    /* 0x0d */ u8 mUnk_0d;
+};

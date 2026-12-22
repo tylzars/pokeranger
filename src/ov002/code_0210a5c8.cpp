@@ -21,7 +21,7 @@
 #include "main/code_02007bc4.h"
 #include "main/code_02049e1c.h"
 #include "main/code_02001afc.h"
-#include "ov002/code_020ff9c8.h"
+#include "ov002/code_020fa3a0_ov002.h"
 
 s32 func_ov002_0210a5c8(ModeField *a, s32 b, s32 c) {
     func_02045ae8((TPTargetMgr *) ((u8 *) a + 0x34), b, c);

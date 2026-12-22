@@ -26,8 +26,6 @@
 #include "registers.h"
 #include "code_020c39b8.h"
 #include "ov000/code_020fcc28.h"
-#include "ov000/code_020fb98c.h"
-#include "ov000/code_020fda54.h"
 #include "ov000/code_020fadf4.h"
 #include "main/code_020147d4.h"
 #include "main/code_0201cf54.h"
@@ -44,7 +42,6 @@
 #include "main/code_020a2fb4.h"
 #include "main/code_02063534.h"
 #include "main/code_0201ce4c.h"
-#include "ov000/code_020ff6f0.h"
 
 void func_ov000_020fcb50(s32 a, s16 b) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
