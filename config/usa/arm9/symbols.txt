@@ -6346,8 +6346,8 @@ data_020de9c8 kind:data(any) addr:0x020de9c8
 data_020dea08 kind:data(any) addr:0x020dea08
 data_020dea48 kind:data(any) addr:0x020dea48
 data_020dea88 kind:data(any) addr:0x020dea88
-@1703 kind:data(any) addr:0x020deaa8 local
-@1713 kind:data(any) addr:0x020deab8 local
+@1769 kind:data(any) addr:0x020deaa8 local
+@1779 kind:data(any) addr:0x020deab8 local
 data_020deac8 kind:data(any) addr:0x020deac8
 data_020deacc kind:data(any) addr:0x020deacc
 data_020dead0 kind:data(any) addr:0x020dead0
@@ -6631,9 +6631,9 @@ data_020e5240 kind:data(any) addr:0x020e5240
 @1620 kind:data(any) addr:0x020e52f0 local
 @1622 kind:data(any) addr:0x020e52fc local
 @1623 kind:data(any) addr:0x020e5304 local
-@2845 kind:data(any) addr:0x020e5310 local
-@2846 kind:data(any) addr:0x020e532c local
-@2847 kind:data(any) addr:0x020e533c local
+@2941 kind:data(any) addr:0x020e5310 local
+@2942 kind:data(any) addr:0x020e532c local
+@2943 kind:data(any) addr:0x020e533c local
 data_020e5340 kind:data(any) addr:0x020e5340
 data_020e5348 kind:data(any) addr:0x020e5348
 _ZTV8BgHandle kind:data(any) addr:0x020e5354
@@ -6824,10 +6824,10 @@ _ZTV9BgMgrBase kind:data(any) addr:0x020e64f8
 data_020e6500 kind:data(any) addr:0x020e6500
 data_020e6508 kind:data(any) addr:0x020e6508
 data_020e6514 kind:data(any) addr:0x020e6514
-@1932 kind:data(any) addr:0x020e651c local
-@1933 kind:data(any) addr:0x020e6530 local
-@1934 kind:data(any) addr:0x020e6538 local
-@1935 kind:data(any) addr:0x020e6554 local
+@1969 kind:data(any) addr:0x020e651c local
+@1970 kind:data(any) addr:0x020e6530 local
+@1971 kind:data(any) addr:0x020e6538 local
+@1972 kind:data(any) addr:0x020e6554 local
 data_020e6570 kind:data(any) addr:0x020e6570
 data_020e6578 kind:data(any) addr:0x020e6578
 data_020e6584 kind:data(any) addr:0x020e6584

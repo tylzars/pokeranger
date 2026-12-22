@@ -77,7 +77,6 @@ ModeCommu::ModeCommu()
     u8 m[6];
     u32 s;
     s32 i;
-    Unk020b2bfc *p;
     mUnk_bc30 = 0;
     mUnk_bc34 = 0;
     mUnk_bc38 = 0;
@@ -127,13 +126,7 @@ ModeCommu::ModeCommu()
     s = OS_GetTickLo();
     OS_GetMacAddress(m);
     s *= m[3] * (m[2] * (m[0] * m[1]));
-    p = (Unk020b2bfc *) ::operator new(8);
-    if (p != 0) {
-        s |= 1;
-        p->mUnk_00 = s;
-        p->mUnk_04 = s;
-    }
-    mUnk_bc30 = p;
+    mUnk_bc30 = new Unk020b2bfc(s | 1);
     for (i = 0; i < reg_GX_VCOUNT; i++) {
         func_020b2bfc(mUnk_bc30);
     }
@@ -185,11 +178,11 @@ ModeCommu::ModeCommu()
     if (mUnk_b410 == 0) {
         mUnk_b410 = func_020b20e8(0x3c00);
     }
-    func_ov013_02102fd0(this, 0x00d50004);
-    func_ov013_02102e28(this, data_ov013_02108050);
-    func_ov013_021029d0(this);
-    func_ov013_02102af8(this);
-    func_ov013_02102570(this);
+    func_ov013_02102fd0(0x00d50004);
+    func_ov013_02102e28(data_ov013_02108050);
+    func_ov013_021029d0();
+    func_ov013_02102af8();
+    func_ov013_02102570();
     mUnk_bd64 = 0x100;
     reg_G2_BG1OFS = (mUnk_bd64 << 16) & 0x01ff0000;
     mUnk_bd66 = 0x100;
@@ -207,7 +200,7 @@ ModeCommu::ModeCommu()
         mUnk_bc44 = func_020b20e8(func_ov013_02103cf8_inline2(1));
         mUnk_bc48 = (u8 *) func_020b20e8(0xf000);
         if (func_02015270(data_020f18ac) != 0) {
-            mUnk_bd90 = func_ov013_020fa61c(this);
+            mUnk_bd90 = func_ov013_020fa61c();
             if (mUnk_bd90 < 22) {
                 if (func_020b2bd4(mUnk_bc30, 2) != 0) {
                     mUnk_bd94 = 0;
@@ -259,26 +252,26 @@ static inline u32 func_ov013_02102fd0_inline(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;
 }
 
-void func_ov013_02102fd0(ModeCommu *a, u32 b) {
+void ModeCommu::func_ov013_02102fd0(u32 b) {
     Unk020b4f84 u;
     FSFile f;
     func_020b5124(&u);
     func_020cbe2c(&f);
     func_020b45b8(&f, data_ov013_02108084);
-    if (a->mUnk_b404 == 0) {
-        a->mUnk_b404 = func_020b20e8(func_ov013_02102fd0_inline(&f, 1));
+    if (mUnk_b404 == 0) {
+        mUnk_b404 = func_020b20e8(func_ov013_02102fd0_inline(&f, 1));
     }
-    func_020b44a0(&f, a->mUnk_b404, 0);
-    DC_FlushRange(a->mUnk_b404, func_020b4554(&f));
-    func_020b5148(&u, a->mUnk_b404, func_020b4554(&f));
-    a->mUnk_b534 = (Unk0202ba08B *) func_020b4fb0(&u, data_ov013_0210809c);
-    a->mUnk_b534->mUnk_04->mUnk_04 = 0x600;
-    func_0202b6f4((Unk0202ba08 *) &a->mUnk_b444, 0x400);
-    func_0202b688((Unk0202ba08 *) &a->mUnk_b444, a->mUnk_7400);
-    func_0202b5c8((Unk0202ba08 *) &a->mUnk_b444, 2, 0x4000, 0x40, 0x400);
-    func_0202b708((Unk0202ba08 *) &a->mUnk_b444, a->mUnk_b534, 2, 0, 0);
-    func_ov013_021004f0(a, func_02097f74(data_020f474c, 17, 0x00d50000));
-    a->func_ov013_02100398(func_02097f74(data_020f474c, 17, b));
+    func_020b44a0(&f, mUnk_b404, 0);
+    DC_FlushRange(mUnk_b404, func_020b4554(&f));
+    func_020b5148(&u, mUnk_b404, func_020b4554(&f));
+    mUnk_b534 = (Unk0202ba08B *) func_020b4fb0(&u, data_ov013_0210809c);
+    mUnk_b534->mUnk_04->mUnk_04 = 0x600;
+    func_0202b6f4((Unk0202ba08 *) &mUnk_b444, 0x400);
+    func_0202b688((Unk0202ba08 *) &mUnk_b444, mUnk_7400);
+    func_0202b5c8((Unk0202ba08 *) &mUnk_b444, 2, 0x4000, 0x40, 0x400);
+    func_0202b708((Unk0202ba08 *) &mUnk_b444, mUnk_b534, 2, 0, 0);
+    func_ov013_021004f0(func_02097f74(data_020f474c, 17, 0x00d50000));
+    func_ov013_02100398(func_02097f74(data_020f474c, 17, b));
     if (func_ov013_02100398_inline2(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -287,11 +280,11 @@ void func_ov013_02102fd0(ModeCommu *a, u32 b) {
 void ModeCommu::func_v119() {
     if (mUnk_00ac.func_v0() != 0) {
         if (mUnk_bc34 != 0) {
-            func_ov013_02104b64(mUnk_bc34);
+            mUnk_bc34->func_ov013_02104b64();
         }
         mUnk_b678.func_ov013_0210685c();
         mUnk_b688.func_ov013_02105e58();
-        func_ov013_02105664(&mUnk_bc18);
+        mUnk_bc18.func_ov013_02105664();
         mUnk_00ac.func_v1();
     }
     if (mUnk_010c.func_v0() != 0) {
@@ -311,9 +304,9 @@ UnkStruct_0201e8d0B *ModeCommu::func_v118() {
     mUnk_b678.func_ov013_02106878(b, c);
     mUnk_b688.func_ov013_02105e70();
     func_0208ea0c(&mUnk_b540);
-    func_ov013_020ff940(this);
-    func_ov013_020ff89c(this);
-    func_ov013_020ff848(this);
+    func_ov013_020ff940();
+    func_ov013_020ff89c();
+    func_ov013_020ff848();
     if (mUnk_bc64 != 0) {
         func_ov015_02109060();
         if (func_ov015_02108c8c() != 0) {
@@ -333,64 +326,64 @@ UnkStruct_0201e8d0B *ModeCommu::func_v118() {
     }
     switch (mUnk_bd6c) {
         case 0:
-            r = func_ov013_020ff10c(this, b, c);
+            r = func_ov013_020ff10c(b, c);
             break;
         case 1:
-            r = func_ov013_020feab8(this, b, c);
+            r = func_ov013_020feab8(b, c);
             break;
         case 2:
-            r = func_ov013_020fe7e4(this, b, c);
+            r = func_ov013_020fe7e4(b, c);
             break;
         case 3:
-            r = func_ov013_020fe45c(this, b, c);
+            r = func_ov013_020fe45c(b, c);
             break;
         case 4:
-            r = func_ov013_020fe158(this, b, c);
+            r = func_ov013_020fe158(b, c);
             break;
         case 5:
-            r = func_ov013_020fdcec(this, b, c);
+            r = func_ov013_020fdcec(b, c);
             break;
         case 6:
-            r = func_ov013_020fdb10(this, b, c);
+            r = func_ov013_020fdb10(b, c);
             break;
         case 7:
-            r = func_ov013_020fd7b0(this, b, c);
+            r = func_ov013_020fd7b0(b, c);
             break;
         case 8:
-            r = func_ov013_020fd61c(this, b, c);
+            r = func_ov013_020fd61c(b, c);
             break;
         case 9:
-            r = func_ov013_020fd4c4(this, b, c);
+            r = func_ov013_020fd4c4(b, c);
             break;
         case 10:
-            r = func_ov013_020fd3dc(this, b, c);
+            r = func_ov013_020fd3dc(b, c);
             break;
         case 11:
-            r = func_ov013_020fd164(this, b, c);
+            r = func_ov013_020fd164(b, c);
             break;
         case 12:
-            r = func_ov013_020fcb10(this, b, c);
+            r = func_ov013_020fcb10(b, c);
             break;
         case 13:
-            r = func_ov013_020fc504(this, b, c);
+            r = func_ov013_020fc504(b, c);
             break;
         case 14:
-            r = func_ov013_020fbebc(this, b, c);
+            r = func_ov013_020fbebc(b, c);
             break;
         case 15:
-            r = func_ov013_020fb840(this, b, c);
+            r = func_ov013_020fb840(b, c);
             break;
         case 16:
-            r = func_ov013_020fb490(this, b, c);
+            r = func_ov013_020fb490(b, c);
             break;
         case 17:
-            r = func_ov013_020fb2ac(this, b, c);
+            r = func_ov013_020fb2ac(b, c);
             break;
         case 18:
-            r = func_ov013_020faff0(this, b, c);
+            r = func_ov013_020faff0(b, c);
             break;
     }
-    func_ov013_02105680(&mUnk_bc18);
+    mUnk_bc18.func_ov013_02105680();
     return r;
 }
 
@@ -509,7 +502,7 @@ ModeCommu::~ModeCommu() {
         func_020b20b0(mUnk_b418);
     }
     if (mUnk_bc30 != 0) {
-        ::operator delete(mUnk_bc30);
+        delete mUnk_bc30;
     }
     r = data_ov013_021083e4;
     if (r != 0) {

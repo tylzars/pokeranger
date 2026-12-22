@@ -14,6 +14,7 @@ public:
     void func_ov013_02105500(s32 a, s32 b);
     void func_ov013_02105664();
     void func_ov013_02105680();
+    void func_ov013_021055fc(s32 b);
 
     /* 00 */ void *mUnk_00;
     /* 04 */ Unk02007048B *mUnk_04[2];

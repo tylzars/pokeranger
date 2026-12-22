@@ -14,7 +14,7 @@ public:
     UnkStruct_0210600c(s32 a);
     virtual ~UnkStruct_0210600c();
     void func_ov013_02105d88(s32 a, s32 b);
-    void func_ov013_02105ef4(Unk02007048B *a);
+    void func_ov013_02105ef4(s32 a);
     void func_ov013_02105f08(s8 a);
     void func_ov013_02105f34();
     void func_ov013_02105f6c();

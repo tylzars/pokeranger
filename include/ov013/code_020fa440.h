@@ -4,9 +4,6 @@
 #include "ov015/code_02108400.h"
 
 struct Unk0210922c;
-class ModeCommu;
-
-void func_ov013_020fa440(ModeCommu *a);
 
 struct Unk020fa500B {
     /* 00 */ u8 pad_00[0x10];

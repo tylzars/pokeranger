@@ -23,8 +23,6 @@ public:
 
 class UnkStruct_02106cf0;
 
-void func_ov013_02106b24(UnkStruct_02106cf0 *a, s32 b, s32 c, s32 d);
-
 #include "main/code_02007048.h"
 #include "main/code_020878ac.h"
 
@@ -44,6 +42,7 @@ public:
     void func_ov013_02106be8();
     void func_ov013_02106c2c();
     s32 func_ov013_02106a84(s32 a, s32 b);
+    void func_ov013_02106b24(s32 b, s32 c, s32 d);
 
     /* 2b0 */ void *mUnk_2b0;
     /* 2b4 */ Unk02007048B *mUnk_2b4[9];

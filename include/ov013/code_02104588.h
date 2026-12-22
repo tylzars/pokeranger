@@ -64,7 +64,7 @@ public:
     /* 28 */ s8 mUnk_28;
     /* 29 */ s8 mUnk_29;
     /* 2a */ u8 mUnk_2a;
-    /* 2b */ s8 mUnk_2b;
+    /* 2b */ u8 mUnk_2b;
     /* 2c */ s8 mUnk_2c;
 };
 
@@ -90,12 +90,4 @@ public:
 
     /* 1c */ void *mUnk_1c;
     /* 20 */ UnkStruct_021073c4 *mUnk_20[4];
-};
-
-struct UnkStruct_02105468B {
-    UnkStruct_02105468B() {
-        mUnk_00 = data_020eb828;
-    }
-
-    /* 00 */ void *mUnk_00;
 };

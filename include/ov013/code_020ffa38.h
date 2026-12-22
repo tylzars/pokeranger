@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-class ModeCommu;
-
 struct Unk021075d0 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u8 pad_04[0x4];
@@ -11,17 +9,6 @@ struct Unk021075d0 {
 
 extern Unk021075d0 data_ov013_021075d0[];
 extern Unk021075d0 data_ov013_021075d4[];
-
-void func_ov013_021000f4(ModeCommu *a, s32 b);
-void func_ov013_020fff18(ModeCommu *a, s32 b, s32 c);
-void func_ov013_020fff18(ModeCommu *a, s32 b, s32 c);
-void func_ov013_020ffc40(ModeCommu *a, s32 b);
-void func_ov013_020ffc40(ModeCommu *a, s32 b);
-void func_ov013_020ffaec(ModeCommu *a);
-void func_ov013_020ffaec(ModeCommu *a);
-s32 func_ov013_020ffa98(ModeCommu *a, s32 b, s32 c);
-s32 func_ov013_020ffa38(ModeCommu *a, s32 b, s32 c);
-s32 func_ov013_020ffa38(ModeCommu *a, s32 b, s32 c);
 
 #include "main/code_020878ac.h"
 #include "main/code_02096248.h"
@@ -83,31 +70,3 @@ static inline Unk020f4fd0 *func_ov013_02100398_inline() {
     }
     return g;
 }
-
-class ModeCommu;
-
-void func_ov013_02100858(ModeCommu *a, u16 *b);
-void func_ov013_02100858(ModeCommu *a, u16 *b);
-void func_ov013_02100648(ModeCommu *a, s32 b);
-void func_ov013_02100648(ModeCommu *a, s32 b);
-void func_ov013_021004f0(ModeCommu *a, u16 *b);
-void func_ov013_021004f0(ModeCommu *a, u16 *b);
-
-class ModeCommu;
-
-void func_ov013_02100b00(ModeCommu *a, u16 *b);
-void func_ov013_02100b00(ModeCommu *a, u16 *b);
-
-struct Unk021033d4D {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ u32 **mUnk_20;
-};
-
-struct Unk021033d4C {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ Unk021033d4D *mUnk_1c;
-};
-
-class ModeCommu;
-
-void func_ov013_02100cc0(ModeCommu *a);

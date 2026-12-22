@@ -11,7 +11,7 @@
 #include "ov013/code_020fa3a0_ov013.h"
 
 #pragma thumb on
-void func_ov013_020fa440(ModeCommu *a) {
+void ModeCommu::func_ov013_020fa440() {
     u16 b[10];
     u32 c;
     u32 d;
@@ -33,7 +33,7 @@ void func_ov013_020fa440(ModeCommu *a) {
     Unk0210922c e = data_ov013_0210702c;
     e.mUnk_04 = b;
     e.mUnk_08 = p;
-    func_ov015_0210922c(&e, (u32) a->mUnk_bc54);
+    func_ov015_0210922c(&e, (u32) mUnk_bc54);
 }
 
 void ModeCommu::func_ov013_020fa500(Unk020fa500B *a) {

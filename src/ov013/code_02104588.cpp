@@ -81,10 +81,10 @@ void UnkStruct_02105784::func_ov013_02105618(s32 a) {
     func_0200702c(mUnk_0c[a], &v);
 }
 
-void func_ov013_021055fc(UnkStruct_02105784 *a, s32 b) {
+void UnkStruct_02105784::func_ov013_021055fc(s32 b) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        a->func_ov013_02105500(b, i);
+        func_ov013_02105500(b, i);
     }
 }
 
@@ -197,10 +197,10 @@ void CommuScrollBarCtrl::func_v2(s32 a, s32 b) {
             }
             break;
         case 1:
-            ((UnkStruct_021073c4 *) mUnk_20[1])->func_ov013_021054b0();
+            mUnk_20[1]->func_ov013_021054b0();
             break;
         case 2:
-            ((UnkStruct_021073c4 *) mUnk_20[2])->func_ov013_021054b0();
+            mUnk_20[2]->func_ov013_021054b0();
             break;
     }
 }
@@ -227,7 +227,7 @@ void CommuScrollBarCtrl::func_v0() {
         func_02029f10(mUnk_20[0], 240, 50);
         func_0208db1c(mUnk_20[0], 1);
         func_0208fdb4(mUnk_20[0], 1, -12, -8, 6, 8);
-        *OFFSET_PTR(u8, mUnk_20[0], 0x69) = 1;
+        mUnk_20[0]->mUnk_69 = 1;
         func_0208fdcc(mUnk_20[0], 1);
         func_02029ee4(mUnk_20[0], 2);
     }
@@ -381,9 +381,9 @@ UnkStruct_021048b0::~UnkStruct_021048b0() {
 }
 
 void UnkStruct_021048b0::func_ov013_02104df8() {
-    *OFFSET_PTR(u8, this, 0x29) = 0;
-    *OFFSET_PTR(u8, this, 0x2b) = 0;
-    *OFFSET_PTR(u8, this, 0x2c) = 0;
+    mUnk_29 = 0;
+    mUnk_2b = 0;
+    mUnk_2c = 0;
 }
 
 static inline Unk020519ccH *func_ov013_02104588_inline(void *p) {

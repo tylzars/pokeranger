@@ -59,13 +59,13 @@ s32 ModeCommu::func_ov013_020fac8c() {
         switch (r) {
             case 14:
             case 35:
-                ((UnkStruct_020b7ac8 *) ((u8 *) this + 0x8c))->func_v2(33);
+                mUnk_008c.func_v2(33);
                 func_0208e938(&mUnk_b540, (s8) (u8) r, 6, 6, 2, 10, 5);
                 mUnk_bd80 = 0;
                 return 1;
             case 15:
             case 36:
-                ((UnkStruct_020b7ac8 *) ((u8 *) this + 0x8c))->func_v2(32);
+                mUnk_008c.func_v2(32);
                 func_0208e938(&mUnk_b540, (s8) (u8) r, 6, 6, 2, 10, 5);
                 mUnk_bd80 = 1;
                 return 1;

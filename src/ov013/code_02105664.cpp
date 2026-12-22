@@ -214,7 +214,7 @@ void UnkStruct_0210570c::func_ov013_02105858() {
                     break;
                 case 5:
                     if (mUnk_304 == r->mUnk_04) {
-                        OFFSET_PTR(UnkStruct_020b7ac8, this, 0x2bc)->func_v2(r->mUnk_08);
+                        mUnk_2bc.func_v2(r->mUnk_08);
                     }
                     mUnk_300++;
                     break;
