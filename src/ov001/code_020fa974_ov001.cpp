@@ -26,7 +26,7 @@
 #include "main/code_0201e754.h"
 #include "main/code_02047210.h"
 #include "main/code_020b27dc.h"
-#include "main/code_020aef18.h"
+#include "main/code_020af4c8.h"
 #include "main/code_02001418.h"
 #include "main/code_020201a8.h"
 #include "main/code_020201cc.h"
@@ -38,37 +38,7 @@
 
 #pragma thumb on
 
-void Unk020fab80::func_ov001_020fabd4(s32 b, Unk020fab80B c) {
-    void *p = ::operator new(b);
-    if (p == 0) {
-        func_020d35ac(data_020ef56c, "Memory allocation failure");
-        func_020d2c84();
-    }
-    mUnk_00 = p;
-    mUnk_08 = b;
-}
-
-void Unk020fab80::func_ov001_020fab80(s32 b) {
-    if (b != 0) {
-        Unk020fab80B v;
-        Unk020fab80B w;
-        func_ov001_020fabd4(b, *(Unk020fab80B *) __clear(&v, 1));
-        __clear(&w, 1);
-        func_020d342c((u8 *) mUnk_00 + mUnk_04, 0, b);
-        mUnk_04 += b;
-    }
-}
-
-Unk020fab80 *Unk020fab80::func_ov001_020fab58() {
-    s32 b = mUnk_04;
-    s32 c;
-    __clear(&c, 1);
-    mUnk_04 -= b;
-    if (mUnk_00 != 0) {
-        ::operator delete(mUnk_00);
-    }
-    return this;
-}
+template struct Unk020af304B<u8>;
 
 s32 State2::func_v2() {
     mUnk_04++;

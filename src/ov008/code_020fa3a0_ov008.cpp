@@ -428,7 +428,7 @@ ModeStaffroll::~ModeStaffroll() {
     func_020b7d1c(data_020f500c, 0);
     func_020b1074(1, 0);
     data_ov008_020fd320 = 0;
-    func_020af21c(&mUnk_48);
+    mUnk_48.func_t0();
     if (mUnk_44 != 0) {
         ::operator delete(mUnk_44);
     }

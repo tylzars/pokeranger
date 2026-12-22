@@ -26,7 +26,7 @@ void func_020aee7c(Unk020aef18D *a) {}
 
 void func_020aee68(Unk020a9b4cA *a, u32 b) {
     if (b > a->mUnk_08) {
-        func_020af26c(a, b);
+        a->func_t2(b);
     }
 }
 
@@ -90,7 +90,7 @@ Unk020aef18G func_020aecec(Unk020aef18D a, Unk020aef18D b, Unk020aef18G c) {
 }
 
 Unk020a9b4cA *func_020aece0(Unk020a9b4cA *a) {
-    func_020af21c(a);
+    a->func_t0();
     return a;
 }
 

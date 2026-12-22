@@ -126,26 +126,9 @@ struct Unk020aef18C {
     /* 00 */ Unk020aef18B *mUnk_00;
 };
 
-extern u8 data_020ef530[];
-extern u8 data_020ef56c[];
-
 void func_020aef80(Unk020aef18B *a, s32 b);
 void func_020af0d0(Unk020aef18B *a);
 s32 func_020af1f8(s32 a, s32 b, s32 c);
-Unk020a9b4cA *func_020af21c(Unk020a9b4cA *a);
-void func_020af244(Unk020a9b4cA *a, Com **b, Unk020a9b4cG c);
-void func_020af26c(Unk020a9b4cA *a, u32 b);
-Unk020a9b4cA *func_020af304(Unk020a9b4cA *a);
-void func_020af32c(Unk020a9b4cA *a, u32 b, Com **c);
-u32 func_020af418(Unk020a9b4cA *a, u32 b);
-void func_020af48c(Unk020a9b4cA *a, u32 b, Unk020a9b4cG c);
-void func_020af4c8();
-Unk020a9b4cA *func_020af4e4(Unk020a9b4cA *a);
-Unk020a9b4cA *func_020af4f4(Unk020a9b4cA *a);
-void func_020af51c(Unk020a9b4cA *a, u32 b, Unk020a9b4cG c);
-inline void func_020af51c_inline(Unk020a9b4cA *a, u32 b, Unk020a9b4cG c) {
-    func_020af51c(a, b, c);
-}
 void func_020af558(Unk020af558A *a);
 s32 func_020af57c(Unk020af558A *a);
 s32 func_020af59c(Unk020af558A *a);

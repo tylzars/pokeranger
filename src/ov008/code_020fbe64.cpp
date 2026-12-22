@@ -230,8 +230,7 @@ void func_ov008_020fc868(void *a, s32 b) {
 void func_ov008_020fc83c(Unk020fc4f4A *a, u32 b, Unk020fc4f4G c) {
     u8 *d = (u8 *) ::operator new(b);
     if (d == 0) {
-        func_020d35ac(data_020ef56c, "Memory allocation failure");
-        func_020d2c84();
+        func_020af4c8_inline("Memory allocation failure");
     }
     a->mUnk_00 = d;
     a->mUnk_08 = b;
@@ -261,7 +260,7 @@ u32 func_ov008_020fc790(Unk020fc4f4A *a, u32 b) {
     u32 f;
     u32 *e;
     if (b > 0xffffffff - c) {
-        func_020af4c8();
+        Unk020af4c8<true>::func_t9();
     }
     if (c < 0x55555555) {
         d = (c + 1) * 3 / 5;
@@ -324,18 +323,13 @@ void func_ov008_020fc6bc(Unk020fc4f4A *a, u32 b) {
 }
 
 void func_ov008_020fc5d8(Unk020a9b4cA *a, u32 b) {
-    Unk020fc4f4F e;
+    Unk020af4e4<Com *> e(&a->mUnk_08);
     u32 h;
     u32 j;
     Com **k;
     Com **l;
-    e.mUnk_00 = 0;
-    e.mUnk_04 = 0;
-    e.mUnk_08 = 0;
-    e.mUnk_0c = &a->mUnk_08;
-    e.mUnk_10 = 0;
-    h = func_020af418(a, a->mUnk_04 + b - a->mUnk_08);
-    func_020af51c_inline(&e, h, Unk020a9b4cG());
+    h = a->func_t4(a->mUnk_04 + b - a->mUnk_08);
+    e.func_t7_inline(h, Unk020a9b4cG());
     e.mUnk_10 = a->mUnk_04;
     Unk020a9b4cG();
     func_020d342c(e.mUnk_00 + e.mUnk_10 + e.mUnk_04, 0, b * 4);
@@ -365,7 +359,6 @@ void func_ov008_020fc5d8(Unk020a9b4cA *a, u32 b) {
         a->mUnk_04 = e.mUnk_04;
         e.mUnk_04 = n;
     }
-    func_020af4e4(&e);
 }
 
 void func_ov008_020fc588(Unk020fc4f4A *a, u32 b, Unk020fc4f4G c) {
@@ -401,7 +394,7 @@ void func_ov008_020fc510(Unk020a9b4cA *a, u32 b, Unk020fc4f4G c) {
     if (b > a->mUnk_08 || a->mUnk_04 > a->mUnk_08 - b) {
         f = a->mUnk_04 + b - a->mUnk_08;
         __clear(&e[0], 1);
-        func_020af418(a, f);
+        a->func_t4(f);
     } else {
         func_020d342c(a->mUnk_00 + a->mUnk_04, 0, b * 4);
         a->mUnk_04 += b;

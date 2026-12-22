@@ -11,14 +11,8 @@ public:
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unk020a9b4cG {
-    /* 00 */ u8 mUnk_00;
-};
+#include "main/code_020af21c.h"
 
-struct Unk020a9b4cA {
-    /* 00 */ Com **mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
+struct Unk020a9b4cA : Unk020af21c<Com *> {};
 
 void func_020a9b4c(void *param_1, Unk020a9b4cA *b);

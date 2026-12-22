@@ -14,9 +14,9 @@ _ZN11ModeWarning5StateD1Ev kind:function(thumb,size=0xc) addr:0x020faa04
 _ZN6State07func_v2Ev kind:function(thumb,size=0x78) addr:0x020faa10
 _ZN6State17func_v2Ev kind:function(thumb,size=0x8c) addr:0x020faa88
 _ZN6State27func_v2Ev kind:function(thumb,size=0x44) addr:0x020fab14
-_ZN11Unk020fab8019func_ov001_020fab58Ev kind:function(thumb,size=0x26) addr:0x020fab58
-_ZN11Unk020fab8019func_ov001_020fab80Ei kind:function(thumb,size=0x52) addr:0x020fab80
-_ZN11Unk020fab8019func_ov001_020fabd4Ei12Unk020fab80B kind:function(thumb,size=0x2c) addr:0x020fabd4
+_ZN12Unk020af304BIhED2Ev kind:function(thumb,size=0x26) addr:0x020fab58 weak
+_ZN12Unk020af304BIhE7func_t6Ej kind:function(thumb,size=0x52) addr:0x020fab80 weak
+_ZN12Unk020af304BIhE7func_t5Ej12Unk020a9b4cG kind:function(thumb,size=0x2c) addr:0x020fabd4 weak
 _ZN18UnkStruct_020fb6cc19func_ov001_020fac00Ev kind:function(thumb,size=0xc4) addr:0x020fac00
 _Z19func_ov001_020facc4is kind:function(thumb,size=0xd8) addr:0x020facc4
 _ZN18UnkStruct_020fb6cc19func_ov001_020fad9cEv kind:function(thumb,size=0x800) addr:0x020fad9c
@@ -74,7 +74,7 @@ _ZTVN11ModeWarning5StateE kind:data(any) addr:0x020feea4
 data_ov001_020feeac kind:data(any) addr:0x020feeac
 _ZTSN11ModeWarning5StateE kind:data(any) addr:0x020feeb8
 _ZTIN11ModeWarning5StateE kind:data(any) addr:0x020feed0
-data_ov001_020feed8 kind:data(any) addr:0x020feed8
+_ZZN11Unk020af48cIhE14func_t8_inlineEjEs kind:data(any) addr:0x020feed8 weak
 data_ov001_020feef4 kind:data(any) addr:0x020feef4 local
 data_ov001_020feef8 kind:data(any) addr:0x020feef8 local
 data_ov001_020feefc kind:data(any) addr:0x020feefc local

@@ -29,7 +29,7 @@ inline void func_020ac358_inline2(Unk020a9b4cA *a, Com **b, Unk020a9b4cG c) {
         a->mUnk_04++;
         a->mUnk_00[a->mUnk_04 - 1] = *b;
     } else {
-        func_020af244(a, b, Unk020a9b4cG());
+        a->func_t1(b, Unk020a9b4cG());
     }
 }
 

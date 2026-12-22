@@ -4827,17 +4827,17 @@ _ZN7DemoPenD0Ev kind:function(thumb,size=0x1c) addr:0x020af1b4
 _ZN8ComDebug7func_v0EjP4Vec3 kind:function(thumb,size=0x14) addr:0x020af1d0
 _ZN7ComWait7func_v0EjP4Vec3 kind:function(thumb,size=0x12) addr:0x020af1e4
 _Z13func_020af1f8iii kind:function(thumb,size=0x24) addr:0x020af1f8
-_Z13func_020af21cP12Unk020a9b4cA kind:function(thumb,size=0x26) addr:0x020af21c
-_Z13func_020af244P12Unk020a9b4cAPP3Com12Unk020a9b4cG kind:function(thumb,size=0x26) addr:0x020af244
-_Z13func_020af26cP12Unk020a9b4cAj kind:function(thumb,size=0x98) addr:0x020af26c
-_Z13func_020af304P12Unk020a9b4cA kind:function(thumb,size=0x26) addr:0x020af304
-_Z13func_020af32cP12Unk020a9b4cAjPP3Com kind:function(thumb,size=0xec) addr:0x020af32c
-_Z13func_020af418P12Unk020a9b4cAj kind:function(thumb,size=0x74) addr:0x020af418
-_Z13func_020af48cP12Unk020a9b4cAj12Unk020a9b4cG kind:function(thumb,size=0x3c) addr:0x020af48c
-_Z13func_020af4c8v kind:function(thumb,size=0x1c) addr:0x020af4c8
-_Z13func_020af4e4P12Unk020a9b4cA kind:function(thumb,size=0x10) addr:0x020af4e4
-_Z13func_020af4f4P12Unk020a9b4cA kind:function(thumb,size=0x26) addr:0x020af4f4
-_Z13func_020af51cP12Unk020a9b4cAj12Unk020a9b4cG kind:function(thumb,size=0x3c) addr:0x020af51c
+_ZN11Unk020af21cIP3ComE7func_t0Ev kind:function(thumb,size=0x26) addr:0x020af21c weak
+_ZN11Unk020af21cIP3ComE7func_t1EPS1_12Unk020a9b4cG kind:function(thumb,size=0x26) addr:0x020af244 weak
+_ZN11Unk020af21cIP3ComE7func_t2Ej kind:function(thumb,size=0x98) addr:0x020af26c weak
+_ZN12Unk020af304BIP3ComED2Ev kind:function(thumb,size=0x26) addr:0x020af304 weak
+_ZN11Unk020af21cIP3ComE7func_t3EjPS1_ kind:function(thumb,size=0xec) addr:0x020af32c weak
+_ZN11Unk020af21cIP3ComE7func_t4Ej kind:function(thumb,size=0x74) addr:0x020af418 weak
+_ZN12Unk020af304BIP3ComE7func_t5Ej12Unk020a9b4cG kind:function(thumb,size=0x3c) addr:0x020af48c weak
+_ZN11Unk020af4c8ILb1EE7func_t9Ev kind:function(thumb,size=0x1c) addr:0x020af4c8 weak
+_ZN11Unk020af4e4IP3ComED1Ev kind:function(thumb,size=0x10) addr:0x020af4e4 weak
+_ZN11Unk020af4f4IP3ComED2Ev kind:function(thumb,size=0x26) addr:0x020af4f4 weak
+_ZN11Unk020af4f4IP3ComE7func_t7Ej12Unk020a9b4cG kind:function(thumb,size=0x3c) addr:0x020af51c weak
 _Z13func_020af558P12Unk020af558A kind:function(thumb,size=0x22) addr:0x020af558
 _Z13func_020af57cP12Unk020af558A kind:function(thumb,size=0x20) addr:0x020af57c
 _Z13func_020af59cP12Unk020af558A kind:function(thumb,size=0x2e) addr:0x020af59c
@@ -8397,7 +8397,7 @@ data_020ef51c kind:data(any) addr:0x020ef51c
 data_020ef530 kind:data(any) addr:0x020ef530
 data_020ef54c kind:data(any) addr:0x020ef54c
 data_020ef55c kind:data(any) addr:0x020ef55c
-data_020ef56c kind:data(any) addr:0x020ef56c
+_ZZ20func_020af4c8_inlinePKcEs kind:data(any) addr:0x020ef56c weak
 _ZTS4Item kind:data(any) addr:0x020ef578
 data_020ef580 kind:data(any) addr:0x020ef580
 _ZTI4Item kind:data(any) addr:0x020ef58c

@@ -26,7 +26,7 @@
 #include "main/code_0201e754.h"
 #include "main/code_02047210.h"
 #include "main/code_020b27dc.h"
-#include "main/code_020aef18.h"
+#include "main/code_020af21c.h"
 #include "main/code_02001418.h"
 #include "main/code_020201a8.h"
 #include "main/code_020201cc.h"
@@ -102,21 +102,6 @@ static inline void func_ov001_020fa684_inline2(ModeWarning *t, Unk020fa684B a) {
     }
 }
 
-struct Unk020fa684C : Unk020fab80 {
-    Unk020fa684C() {
-        mUnk_00 = 0;
-        mUnk_04 = 0;
-        mUnk_08 = 0;
-    }
-    ~Unk020fa684C() {}
-};
-
-struct Unk020fa684D : Unk020fa684C {
-    Unk020fa684D(s32 n) {
-        func_ov001_020fab80(n);
-    }
-};
-
 ModeWarning::ModeWarning() {
     State0 *p;
     FSFile f1;
@@ -137,29 +122,32 @@ ModeWarning::ModeWarning() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x100;
     VBlankIntrWait();
     func_020b46d8(&f1, "/title/warning_c.dat");
-    Unk020fa684D g1((func_020b4554(&f1) + 15) & ~15);
-    func_020b44a0(&f1, g1.mUnk_00, 0);
-    DC_FlushRange(g1.mUnk_00, g1.mUnk_04);
-    func_020c4bc4(g1.mUnk_00, 0, g1.mUnk_04);
-    g1.func_ov001_020fab58();
+    {
+        Unk020af304<u8> g1((func_020b4554(&f1) + 15) & ~15);
+        func_020b44a0(&f1, g1.mUnk_00, 0);
+        DC_FlushRange(g1.mUnk_00, g1.mUnk_04);
+        func_020c4bc4(g1.mUnk_00, 0, g1.mUnk_04);
+    }
     if ((f1.mStat & 0x10) != 0 ? 1 : 0) {
         FS_CloseFile(&f1);
     }
     func_020b46d8(&f2, "/title/warning_p.dat");
-    Unk020fa684D g2((func_020b4554(&f2) + 15) & ~15);
-    func_020b44a0(&f2, g2.mUnk_00, 0);
-    DC_FlushRange(g2.mUnk_00, g2.mUnk_04);
-    GXS_LoadBGPltt(g2.mUnk_00, 0, g2.mUnk_04);
-    g2.func_ov001_020fab58();
+    {
+        Unk020af304<u8> g2((func_020b4554(&f2) + 15) & ~15);
+        func_020b44a0(&f2, g2.mUnk_00, 0);
+        DC_FlushRange(g2.mUnk_00, g2.mUnk_04);
+        GXS_LoadBGPltt(g2.mUnk_00, 0, g2.mUnk_04);
+    }
     if ((f2.mStat & 0x10) != 0 ? 1 : 0) {
         FS_CloseFile(&f2);
     }
     func_020b46d8(&f3, "/title/warning_s.dat");
-    Unk020fa684D g3((func_020b4554(&f3) + 15) & ~15);
-    func_020b44a0(&f3, g3.mUnk_00, 0);
-    DC_FlushRange(g3.mUnk_00, g3.mUnk_04);
-    func_020c4f04(g3.mUnk_00, 0, g3.mUnk_04);
-    g3.func_ov001_020fab58();
+    {
+        Unk020af304<u8> g3((func_020b4554(&f3) + 15) & ~15);
+        func_020b44a0(&f3, g3.mUnk_00, 0);
+        DC_FlushRange(g3.mUnk_00, g3.mUnk_04);
+        func_020c4f04(g3.mUnk_00, 0, g3.mUnk_04);
+    }
     if ((f3.mStat & 0x10) != 0 ? 1 : 0) {
         FS_CloseFile(&f3);
     }

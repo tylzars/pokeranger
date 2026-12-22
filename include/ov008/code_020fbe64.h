@@ -53,9 +53,4 @@ struct Unk020fc4f4E : Unk020fc4f4A {
     /* 10 */ u32 mUnk_10;
 };
 
-struct Unk020fc4f4F : Unk020a9b4cA {
-    /* 0c */ u32 *mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-};
-
 void *func_ov008_020fcb78(void *a);
