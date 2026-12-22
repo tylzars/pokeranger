@@ -34,11 +34,13 @@ void func_020b0fa4(Unk020b0e6cB *a, u32 b, ...);
 void func_020b1018(void *a, Unk020b0e6cB *b, OSArenaId c, u32 d, ...);
 void func_020b104c(void *a);
 
-class UnkStruct_02000e64 : public UnkStruct_02000f90 {
+namespace HSN {
+
+class InitializeStd : public Initialize {
 public:
-    UnkStruct_02000e64();
-    UnkStruct_02000e64(Unk02000b88B *a);
-    virtual ~UnkStruct_02000e64();
+    InitializeStd();
+    InitializeStd(Unk02000b88B *a);
+    virtual ~InitializeStd();
     virtual void func_02000fe0();
     void func_020b0c2c();
     void func_020b0c68();
@@ -50,3 +52,5 @@ public:
     /* 48 */ u8 pad_48[0x4];
     /* 4c */ Unk020b4780 *mUnk_4c;
 };
+
+} // namespace HSN

@@ -12,24 +12,28 @@ struct Unk020b0e6cB {
     /* 08 */ s32 mUnk_08;
 };
 
-class UnkStruct_02000f90;
-extern UnkStruct_02000f90 *data_020f1868;
+namespace HSN {
+class Initialize;
+}
+extern HSN::Initialize *data_020f1868;
 
 class Unk02000f90A {
 public:
     Unk02000f90A() {
-        data_020f1868 = (UnkStruct_02000f90 *) this;
+        data_020f1868 = (HSN::Initialize *) this;
     }
 };
 
-class UnkStruct_02000f90 : public Unk02000f90A {
+namespace HSN {
+
+class Initialize : public Unk02000f90A {
 public:
-    UnkStruct_02000f90();
-    UnkStruct_02000f90(Unk02000b88B *a);
+    Initialize();
+    Initialize(Unk02000b88B *a);
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    virtual ~UnkStruct_02000f90();
+    virtual ~Initialize();
     virtual void func_02000fe0();
     void func_020b0d20();
 
@@ -39,3 +43,5 @@ public:
     /* 24 */ Unk020f4fd8 mUnk_24;
     /* 34 */ s32 mUnk_34;
 };
+
+} // namespace HSN

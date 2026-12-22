@@ -28,17 +28,17 @@ BuildInfo kind:data(any) addr:0x02000b4c
 main kind:function(thumb,size=0x200) addr:0x02000b88
 _ZN3HSN8HeapBaseD1Ev kind:function(arm,size=0x40) addr:0x02000d88
 _ZN3HSN8ObjLinkMINS_8HeapBaseEE3MgrD1Ev kind:function(arm,size=0x10) addr:0x02000dc8
-_ZN3HSN7HeapExpD1Ev kind:function(thumb,size=0x38) addr:0x02000dd8
+_ZN3HSN7HeapExpD1Ev kind:function(thumb,size=0x38) addr:0x02000dd8 weak
 _ZN18UnkStruct_02000e10D1Ev kind:function(arm,size=0x54) addr:0x02000e10
-_ZN18UnkStruct_02000e64D1Ev kind:function(arm,size=0x5c) addr:0x02000e64
+_ZN3HSN13InitializeStdD1Ev kind:function(arm,size=0x5c) addr:0x02000e64 weak
 _Z13func_02000ec0v kind:function(thumb,size=0x4) addr:0x02000ec0
-_ZN3HSN8HeapBaseD0Ev kind:function(thumb,size=0x2c) addr:0x02000ec4
-_ZN3HSN11HeapExpBaseD1Ev kind:function(thumb,size=0x30) addr:0x02000ef0
-_ZN3HSN11HeapExpBaseD0Ev kind:function(thumb,size=0x34) addr:0x02000f20
-_ZN3HSN7HeapExpD0Ev kind:function(thumb,size=0x3c) addr:0x02000f54
-_ZN18UnkStruct_02000f90D1Ev kind:function(arm,size=0x50) addr:0x02000f90
-_ZN18UnkStruct_02000f9013func_02000fe0Ev kind:function(arm,size=0x4) addr:0x02000fe0
-_ZN18UnkStruct_02000f90D0Ev kind:function(arm,size=0x58) addr:0x02000fe4
+_ZN3HSN8HeapBaseD0Ev kind:function(thumb,size=0x2c) addr:0x02000ec4 weak
+_ZN3HSN11HeapExpBaseD1Ev kind:function(thumb,size=0x30) addr:0x02000ef0 weak
+_ZN3HSN11HeapExpBaseD0Ev kind:function(thumb,size=0x34) addr:0x02000f20 weak
+_ZN3HSN7HeapExpD0Ev kind:function(thumb,size=0x3c) addr:0x02000f54 weak
+_ZN3HSN10InitializeD1Ev kind:function(arm,size=0x50) addr:0x02000f90
+_ZN3HSN10Initialize13func_02000fe0Ev kind:function(arm,size=0x4) addr:0x02000fe0
+_ZN3HSN10InitializeD0Ev kind:function(arm,size=0x58) addr:0x02000fe4
 _ZN3HSN8ObjLinkMINS_8HeapBaseEED0Ev kind:function(arm,size=0x30) addr:0x0200103c
 _ZN3HSN8ObjLinkMINS_8HeapBaseEE3MgrD0Ev kind:function(arm,size=0x20) addr:0x0200106c
 _ZN3HSN8HeapBase7func_v9Ev kind:function(arm,size=0x8) addr:0x0200108c
@@ -4893,12 +4893,12 @@ _Z13func_020b0b58P12Unk020b0aa8Ai kind:function(arm,size=0x20) addr:0x020b0b58
 _Z13func_020b0b78P12Unk020b0aa8Ai kind:function(arm,size=0x38) addr:0x020b0b78
 _Z13func_020b0bb0P12Unk020b0aa8A kind:function(arm,size=0x2c) addr:0x020b0bb0
 _Z13func_020b0bdcP12Unk020b0aa8APhi kind:function(arm,size=0xc) addr:0x020b0bdc
-_ZN18UnkStruct_02000e64D0Ev kind:function(thumb,size=0x44) addr:0x020b0be8
-_ZN18UnkStruct_02000e6413func_020b0c2cEv kind:function(thumb,size=0x3c) addr:0x020b0c2c
-_ZN18UnkStruct_02000e6413func_020b0c68Ev kind:function(thumb,size=0x78) addr:0x020b0c68
-_ZN18UnkStruct_02000e64C1EP12Unk02000b88B kind:function(thumb,size=0x40) addr:0x020b0ce0
-_ZN18UnkStruct_02000f9013func_020b0d20Ev kind:function(thumb,size=0x32) addr:0x020b0d20
-_ZN18UnkStruct_02000f90C2EP12Unk02000b88B kind:function(thumb,size=0x6c) addr:0x020b0d54
+_ZN3HSN13InitializeStdD0Ev kind:function(thumb,size=0x44) addr:0x020b0be8
+_ZN3HSN13InitializeStd13func_020b0c2cEv kind:function(thumb,size=0x3c) addr:0x020b0c2c
+_ZN3HSN13InitializeStd13func_020b0c68Ev kind:function(thumb,size=0x78) addr:0x020b0c68
+_ZN3HSN13InitializeStdC1EP12Unk02000b88B kind:function(thumb,size=0x40) addr:0x020b0ce0
+_ZN3HSN10Initialize13func_020b0d20Ev kind:function(thumb,size=0x32) addr:0x020b0d20
+_ZN3HSN10InitializeC2EP12Unk02000b88B kind:function(thumb,size=0x6c) addr:0x020b0d54
 _Z13func_020b0dc0v kind:function(thumb,size=0x54) addr:0x020b0dc0
 _Z13func_020b0e14v kind:function(thumb,size=0x38) addr:0x020b0e14
 _Z13func_020b0e4ciiz kind:function(thumb,size=0x20) addr:0x020b0e4c
@@ -6449,6 +6449,7 @@ _ZTVN3HSN8ObjLinkMINS_8HeapBaseEEE kind:data(any) addr:0x020e412c
 data_020e4134 kind:data(any) addr:0x020e4134
 _ZTSN3HSN8ObjLinkMINS_8HeapBaseEEE kind:data(any) addr:0x020e4158
 _ZTIN3HSN8ObjLinkMINS_8HeapBaseEEE kind:data(any) addr:0x020e4178
+_ZTVN3HSN10InitializeE kind:data(any) addr:0x020e4180
 data_020e4188 kind:data(any) addr:0x020e4188
 data_020e4194 kind:data(any) addr:0x020e4194
 data_020e41a8 kind:data(any) addr:0x020e41a8
@@ -8486,6 +8487,7 @@ data_020efff8 kind:data(any) addr:0x020efff8
 data_020f001c kind:data(any) addr:0x020f001c
 data_020f003c kind:data(any) addr:0x020f003c
 data_020f005c kind:data(any) addr:0x020f005c
+_ZTVN3HSN13InitializeStdE kind:data(any) addr:0x020f0068
 data_020f0070 kind:data(any) addr:0x020f0070
 data_020f007c kind:data(any) addr:0x020f007c
 data_020f0094 kind:data(any) addr:0x020f0094 local

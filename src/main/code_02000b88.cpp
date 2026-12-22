@@ -54,7 +54,7 @@ void main() {
     a.mUnk_04 = 3;
     a.mUnk_08 = -1;
     a.mUnk_0c = 1;
-    static UnkStruct_02000e64 d(&a);
+    static HSN::InitializeStd d(&a);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     u32 *e = func_020b0ef0(data_020f1870, 0);
     static UnkStruct_02000e10 f;

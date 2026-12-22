@@ -91,11 +91,11 @@ static void func_0200103c_inline(HSN::ObjLinkM<HSN::HeapBase> *a) {
     delete a;
 }
 
-UnkStruct_02000f90::~UnkStruct_02000f90() {
+HSN::Initialize::~Initialize() {
     data_020f186c = 0;
     func_020b4974(&mUnk_1c);
     data_020f1870 = 0;
     data_020f1868 = 0;
 }
 
-void UnkStruct_02000f90::func_02000fe0() {}
+void HSN::Initialize::func_02000fe0() {}

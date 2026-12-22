@@ -133,7 +133,7 @@ void func_020b0dc0() {
     MIi_CpuClearFast(b, (void *) HW_BG_PLTT, 0x400);
 }
 
-UnkStruct_02000f90::UnkStruct_02000f90(Unk02000b88B *a) {
+HSN::Initialize::Initialize(Unk02000b88B *a) {
     data_020f1870 = mUnk_04;
     func_020b4988((s32) &mUnk_1c);
     data_020f186c = &mUnk_20;
@@ -147,7 +147,7 @@ UnkStruct_02000f90::UnkStruct_02000f90(Unk02000b88B *a) {
     func_020b0fa4(mUnk_04, a->mUnk_00);
 }
 
-void UnkStruct_02000f90::func_020b0d20() {
+void HSN::Initialize::func_020b0d20() {
     func_020b0e14();
     func_020b0dc0();
     func_020b10c0(&mUnk_20);
@@ -161,7 +161,7 @@ static inline s32 func_020b0ce0_inline(const Unk02000b88B *a) {
     return a->mUnk_08;
 }
 
-UnkStruct_02000e64::UnkStruct_02000e64(Unk02000b88B *a) : UnkStruct_02000f90(a) {
+HSN::InitializeStd::InitializeStd(Unk02000b88B *a) : Initialize(a) {
     func_020b0c68();
     if (a->mUnk_0c != 0) {
         func_020b46fc((Unk020b46fc *) mUnk_40);
@@ -171,7 +171,7 @@ UnkStruct_02000e64::UnkStruct_02000e64(Unk02000b88B *a) : UnkStruct_02000f90(a) 
     }
 }
 
-void UnkStruct_02000e64::func_020b0c68() {
+void HSN::InitializeStd::func_020b0c68() {
     mUnk_3c = new (0) UnkStruct_020b28d8();
     mUnk_40 = new (0) Unk020b4734(-1);
     mUnk_44 = new (0) Unk020b6714();
@@ -180,20 +180,20 @@ void UnkStruct_02000e64::func_020b0c68() {
     func_02000fe0();
 }
 
-void UnkStruct_02000e64::func_020b0c2c() {
+void HSN::InitializeStd::func_020b0c2c() {
     if (mUnk_38 != 0) {
         delete mUnk_38;
     }
     mUnk_38 = new (1) Unk020b5504();
 }
 
-inline UnkStruct_02000f90::~UnkStruct_02000f90() {
+inline HSN::Initialize::~Initialize() {
     data_020f186c = 0;
     func_020b4974(&mUnk_1c);
     data_020f1870 = 0;
     data_020f1868 = 0;
 }
 
-UnkStruct_02000e64::~UnkStruct_02000e64() {}
+HSN::InitializeStd::~InitializeStd() {}
 
 #pragma thumb off
