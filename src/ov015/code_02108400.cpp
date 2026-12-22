@@ -16,7 +16,7 @@
 #include "code_020d1a1c.h"
 #include "code_020d1cf4.h"
 #include "code_020d1da8.h"
-#include "ov013/code_020fa440.h"
+#include "ov013/code_020fa3a0_ov013.h"
 
 static void (*data_ov015_0210a824)(const char *, ...);
 static Unk0210a820 *data_ov015_0210a820;
