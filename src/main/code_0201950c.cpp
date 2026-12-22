@@ -78,7 +78,7 @@ void func_02019fcc(Unk020f18ac *game) {
     game->mUnk_0003 = 2;
     game->mUnk_0008 = 0;
     game->mUnk_000a = 0;
-    game->mUnk_0010 = func_02001650();
+    game->mUnk_0010 = ComputeRandomFromMacAndTime();
 }
 
 void func_02019e10(Unk02014c24 *save) {

@@ -4,30 +4,30 @@
 
 #pragma thumb off
 
-s32 func_020021e8(void *a, u32 b, s32 c) {
-    Unk020020d4 *x = (Unk020020d4 *) a;
-    Unk02007048B *y = (Unk02007048B *) b;
-    u32 d[2];
-    u32 e[2];
-    s32 f;
-    s16 g;
-    if (x->mUnk_01 == c) {
-        return 0;
+s32 func_020021e8(void *player, u32 source, s32 animIndex) {
+    AnimPlayer *anim = (AnimPlayer *) player;
+    Unk02007048B *table = (Unk02007048B *) source;
+    u32 velocity[2];
+    u32 accel[2];
+    s32 count;
+    s16 timer;
+    if (anim->mAnimIndex == animIndex) {
+        return FALSE;
     }
-    f = y->mUnk_00->mUnk_04;
-    if (f != 0) {
-        if (f < c) {
-            c = 0;
+    count = table->mUnk_00->mCount;
+    if (count != 0) {
+        if (count < animIndex) {
+            animIndex = 0;
         }
     }
-    x->mUnk_01 = c;
-    if (x->mUnk_04 >= 0) {
-        __clear(d, 8);
-        __clear(e, 8);
-        g = x->mUnk_02;
-        ExecAnimCommands(x, y, d, e);
-        x->mUnk_02 = g;
-        return 1;
+    anim->mAnimIndex = animIndex;
+    if (anim->mCommandPos >= 0) {
+        __clear(velocity, 8);
+        __clear(accel, 8);
+        timer = anim->mFrameTimer;
+        ExecAnimCommands(anim, table, velocity, accel);
+        anim->mFrameTimer = timer;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

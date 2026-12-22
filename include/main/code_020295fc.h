@@ -112,7 +112,7 @@ struct Obj {
     /* 0x2e */ u8 mUnk_2e;
     /* 0x2f */ u8 pad_2f;
     /* 0x30 */ s32 mUnk_30;
-    /* 0x34 */ Unk020020d4 mUnk_34;
+    /* 0x34 */ AnimPlayer mUnk_34;
     /* 0x44 */ Obj *mNext;
     /* 0x48 */ Obj *mPrev;
 };

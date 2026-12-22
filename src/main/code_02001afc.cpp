@@ -8,50 +8,55 @@
 
 #pragma thumb on
 
-static char data_020e41ec[] = "wren.tsd";
-static char data_020e41f8[] = "hazel.tsd";
-static char data_020e4204[] = "siskin.tsd";
+#define SAVE_OPEN_CLOSED 0
+#define SAVE_OPEN_NEEDS_FORMAT 1
+#define SAVE_OPEN_READY 2
+#define SAVE_REQUEST_NONE 4
+#define SAVE_REQUEST_NAMED 3
+static char gWrenTsdName[] = "wren.tsd";
+static char gHazelTsdName[] = "hazel.tsd";
+static char gSiskinTsdName[] = "siskin.tsd";
 
-const char *func_020020a8(u32 a) {
-    switch (a) {
+const char *GetSaveFileName(u32 fileNumber) {
+    switch (fileNumber) {
         case 0:
-            return data_020e4204;
+            return gSiskinTsdName;
         case 1:
-            return data_020e41ec;
+            return gWrenTsdName;
         case 2:
-            return data_020e41f8;
+            return gHazelTsdName;
         default:
-            return 0;
+            return NULL;
     }
 }
 
 Unk020f187c::Unk020f187c() {
-    mUnk_78 = 0;
-    InitSaveStore(&mUnk_7c);
+    mOpenState = SAVE_OPEN_CLOSED;
+    InitSaveStore(&mStore);
     data_020f187c = this;
-    func_02001c34();
+    ClearSaveRequests();
 }
 
 Unk020f187c::~Unk020f187c() {
-    data_020f187c = 0;
-    ReleaseSaveStore(&mUnk_7c);
+    data_020f187c = NULL;
+    ReleaseSaveStore(&mStore);
 }
 
-s32 func_02002000(Unk020f187c *a, void *b, u32 c, const char *d) {
-    SaveFileRef e;
-    s32 f = a->func_02001c50();
-    if (f == 5) {
-        a->mUnk_78 = 1;
+s32 ReadSaveFileByName(Unk020f187c *manager, void *buffer, u32 size, const char *name) {
+    SaveFileRef file;
+    s32 status = manager->OpenSaveStore();
+    if (status == 5) {
+        manager->mOpenState = SAVE_OPEN_NEEDS_FORMAT;
     }
-    if (f == 0) {
-        InitSaveFileRefByName(&e, d);
-        if (IsSaveFileFound(&e) != 0) {
-            if (GetSaveFileRefSize(&e) > c) {
+    if (status == 0) {
+        InitSaveFileRefByName(&file, name);
+        if (IsSaveFileFound(&file) != 0) {
+            if (GetSaveFileRefSize(&file) > size) {
                 return 2;
             }
-            switch (ReadSaveFileRef(&e, b)) {
+            switch (ReadSaveFileRef(&file, buffer)) {
                 case 0:
-                    DC_FlushRange(b, c);
+                    DC_FlushRange(buffer, size);
                     return 0;
                 case 3:
                     return 2;
@@ -62,14 +67,14 @@ s32 func_02002000(Unk020f187c *a, void *b, u32 c, const char *d) {
             return 2;
         }
     }
-    return f;
+    return status;
 }
 
-s32 func_02001fd4(Unk020f187c *a, const char *b) {
-    SaveFileRef c;
-    InitSaveFileRefByName(&c, b);
-    if (IsSaveFileFound(&c) != 0) {
-        if (EraseSaveFileRef(&c) != 0) {
+s32 EraseSaveFile(Unk020f187c *manager, const char *name) {
+    SaveFileRef file;
+    InitSaveFileRefByName(&file, name);
+    if (IsSaveFileFound(&file) != 0) {
+        if (EraseSaveFileRef(&file) != 0) {
             return 0;
         }
         return 3;
@@ -77,55 +82,55 @@ s32 func_02001fd4(Unk020f187c *a, const char *b) {
     return 1;
 }
 
-s32 func_02001fb0(Unk020f187c *a, const char *b) {
-    SaveFileRef c;
-    InitSaveFileRefByName(&c, b);
-    if (IsSaveFileFound(&c) != 0) {
-        return GetSaveFileRefSize(&c);
+s32 GetSaveFileSize(Unk020f187c *manager, const char *name) {
+    SaveFileRef file;
+    InitSaveFileRefByName(&file, name);
+    if (IsSaveFileFound(&file) != 0) {
+        return GetSaveFileRefSize(&file);
     }
     return 0;
 }
 
-s32 func_02001f94(Unk020f187c *a, void *b, u32 c, u32 d) {
-    return func_02002000(a, b, c, func_020020a8(d));
+s32 func_02001f94(Unk020f187c *manager, void *buffer, u32 size, u32 fileNumber) {
+    return ReadSaveFileByName(manager, buffer, size, GetSaveFileName(fileNumber));
 }
 
-s32 Unk020f187c::func_02001f80() {
-    s32 b = func_02001c50();
-    if (b == 5) {
-        mUnk_78 = 1;
+s32 Unk020f187c::OpenSaveForWrite() {
+    s32 status = OpenSaveStore();
+    if (status == 5) {
+        mOpenState = SAVE_OPEN_NEEDS_FORMAT;
     }
-    return b;
+    return status;
 }
 
-s32 func_02001f54(Unk020f187c *a, void *b, u32 c) {
-    SaveFileRef d;
-    InitSaveFileRefByName(&d, func_020020a8(c));
-    if (WriteSaveFileRefTail(&d, b) != 0) {
+s32 func_02001f54(Unk020f187c *manager, void *buffer, u32 fileNumber) {
+    SaveFileRef file;
+    InitSaveFileRefByName(&file, GetSaveFileName(fileNumber));
+    if (WriteSaveFileRefTail(&file, buffer) != 0) {
         return 0;
     }
     return 3;
 }
 
-s32 Unk020f187c::func_02001ecc(void *b, u32 c, const char *d, u8 e) {
-    SaveFileRef f;
-    s32 g = func_02001f80();
-    if (g == 0 || g == 1 || g == 5) {
-        g = func_02001cc4();
-        if (g == 0) {
-            InitSaveFileRefByName(&f, d);
-            DC_FlushRange(b, c);
-            if (IsSaveFileFound(&f) != 0) {
-                if (IsSaveFileReadable(&f) == 0) {
+s32 Unk020f187c::WriteExistingSaveFile(void *data, u32 size, const char *name, u8 holdTail) {
+    SaveFileRef file;
+    s32 status = OpenSaveForWrite();
+    if (status == 0 || status == 1 || status == 5) {
+        status = FormatSaveStoreIfNeeded();
+        if (status == 0) {
+            InitSaveFileRefByName(&file, name);
+            DC_FlushRange(data, size);
+            if (IsSaveFileFound(&file) != 0) {
+                if (IsSaveFileReadable(&file) == 0) {
                     return 4;
                 }
-                if (e == 0) {
-                    if (WriteSaveFileRef(&f, b, 1) != 0) {
+                if (holdTail == 0) {
+                    if (WriteSaveFileRef(&file, data, 1) != 0) {
                         return 0;
                     }
                     return 3;
                 } else {
-                    if (WriteSaveFileRefExceptTail(&f, b) != 0) {
+                    if (WriteSaveFileRefExceptTail(&file, data) != 0) {
                         return 0;
                     }
                     return 3;
@@ -135,87 +140,88 @@ s32 Unk020f187c::func_02001ecc(void *b, u32 c, const char *d, u8 e) {
             }
         }
     }
-    return g;
+    return status;
 }
 
-s32 Unk020f187c::func_02001e8c(void *b, u32 c, const char *d, s32 e) {
-    s32 f = GetSaveStoreStatus(&mUnk_7c);
-    if (f == 1) {
-        if (func_02001bec(b, c, d, e) != 0) {
+s32 Unk020f187c::QueueSaveIfBusy(void *data, u32 size, const char *name, s32 kind) {
+    s32 busy = GetSaveStoreStatus(&mStore);
+    if (busy == 1) {
+        if (AddSaveRequest(data, size, name, kind) != 0) {
             return 6;
         }
         return 3;
-    } else if (f == 0) {
+    } else if (busy == 0) {
         return 0;
     }
     return 3;
 }
 
-s32 func_02001dd8(Unk020f187c *a, void *b, u32 c, s32 d, u8 e) {
-    u32 f;
-    SaveFileRef g;
-    s32 h = a->func_02001e8c(b, c, 0, d);
-    if (h != 0) {
-        return h;
+s32 func_02001dd8(Unk020f187c *manager, void *data, u32 size, s32 fileNumber, u8 holdTail) {
+    u32 created;
+    SaveFileRef file;
+    s32 status = manager->QueueSaveIfBusy(data, size, NULL, fileNumber);
+    if (status != 0) {
+        return status;
     }
-    h = a->func_02001ecc(b, c, func_020020a8(d), e);
-    if (h != 2) {
-        return h;
+    status = manager->WriteExistingSaveFile(data, size, GetSaveFileName(fileNumber), holdTail);
+    if (status != 2) {
+        return status;
     }
-    InitSaveFileRef(&g);
-    switch (d) {
+    InitSaveFileRef(&file);
+    switch (fileNumber) {
         case 0:
-            f = CreateSaveFileRef(&g, data_020e4204, b, c, 2, 0, 1);
+            created = CreateSaveFileRef(&file, gSiskinTsdName, data, size, 2, 0, 1);
             break;
         case 1:
-            f = CreateSaveFileRef(&g, data_020e41ec, b, c, 2, 0, 1);
+            created = CreateSaveFileRef(&file, gWrenTsdName, data, size, 2, 0, 1);
             break;
         case 2:
-            f = CreateSaveFileRef(&g, data_020e41f8, b, c, 2, 0, 1);
+            created = CreateSaveFileRef(&file, gHazelTsdName, data, size, 2, 0, 1);
             break;
     }
-    if (f != 0) {
+    if (created != 0) {
         return 0;
     }
     return 3;
 }
 
-s32 func_02001d80(Unk020f187c *a, void *b, u32 c, const char *d) {
-    s32 e = a->func_02001e8c(b, c, d, 3);
-    if (e != 0) {
-        return e;
+s32 func_02001d80(Unk020f187c *manager, void *data, u32 size, const char *name) {
+    s32 status = manager->QueueSaveIfBusy(data, size, name, SAVE_REQUEST_NAMED);
+    if (status != 0) {
+        return status;
     }
-    e = a->func_02001ecc(b, c, d, 0);
-    if (e != 2) {
-        return e;
+    status = manager->WriteExistingSaveFile(data, size, name, FALSE);
+    if (status != 2) {
+        return status;
     }
-    SaveFileRef g;
-    InitSaveFileRef(&g);
-    if (CreateSaveFileRef(&g, d, b, c, 1, 0, 1) != 0) {
+    SaveFileRef file;
+    InitSaveFileRef(&file);
+    if (CreateSaveFileRef(&file, name, data, size, 1, 0, 1) != 0) {
         return 0;
     }
     return 3;
 }
 
-s32 func_02001d70(Unk020f187c *a) {
-    return func_02001fd4(a, data_020e41f8);
+s32 func_02001d70(Unk020f187c *manager) {
+    return EraseSaveFile(manager, gHazelTsdName);
 }
 
-u32 func_02001d0c(Unk020f187c *a) {
-    switch (GetSaveStoreStatus(&a->mUnk_7c)) {
+// Starts the next queued write once the card is idle; 6 while writes remain.
+u32 func_02001d0c(Unk020f187c *manager) {
+    switch (GetSaveStoreStatus(&manager->mStore)) {
         case 0: {
-            Unk02001bbcB *b = a->func_02001bbc();
-            if (b != 0) {
-                switch (b->mUnk_00) {
-                    case 3:
-                        func_02001d80(a, b->mUnk_08, b->mUnk_04, b->mUnk_0c);
+            SaveRequest *request = manager->FindSaveRequest();
+            if (request != NULL) {
+                switch (request->mKind) {
+                    case SAVE_REQUEST_NAMED:
+                        func_02001d80(manager, request->mData, request->mSize, request->mName);
                         break;
                     default:
-                        func_02001dd8(a, b->mUnk_08, b->mUnk_04, *(u32 *) b, 0);
+                        func_02001dd8(manager, request->mData, request->mSize, *(u32 *) request, FALSE);
                         break;
                 }
-                b->mUnk_00 = 4;
-                b->mUnk_0c[0] = 0;
+                request->mKind = SAVE_REQUEST_NONE;
+                request->mName[0] = 0;
                 return 6;
             }
             return 0;
@@ -227,11 +233,11 @@ u32 func_02001d0c(Unk020f187c *a) {
     }
 }
 
-s32 Unk020f187c::func_02001cc4() {
-    if (mUnk_78 == 1) {
-        switch (FormatSaveStore(&mUnk_7c)) {
+s32 Unk020f187c::FormatSaveStoreIfNeeded() {
+    if (mOpenState == SAVE_OPEN_NEEDS_FORMAT) {
+        switch (FormatSaveStore(&mStore)) {
             case 0:
-                mUnk_78 = 2;
+                mOpenState = SAVE_OPEN_READY;
                 return 0;
             case 1:
             case 2:
@@ -242,24 +248,24 @@ s32 Unk020f187c::func_02001cc4() {
             case 7:
             case 8:
             default:
-                mUnk_78 = 2;
+                mOpenState = SAVE_OPEN_READY;
                 return 3;
         }
     }
     return 0;
 }
 
-s32 Unk020f187c::func_02001c50() {
-    u32 c;
-    if (mUnk_78 == 0) {
-        SaveStoreParams b = {"PKR-059", "a00", 0x1202, 10};
-        switch (MountSaveStore(&mUnk_7c, &b)) {
+s32 Unk020f187c::OpenSaveStore() {
+    u32 state;
+    if (mOpenState == SAVE_OPEN_CLOSED) {
+        SaveStoreParams params = {"PKR-059", "a00", 0x1202, 10};
+        switch (MountSaveStore(&mStore, &params)) {
             case 0:
-                mUnk_78 = 2;
+                mOpenState = SAVE_OPEN_READY;
                 return 0;
 
             case 2:
-                mUnk_78 = 1;
+                mOpenState = SAVE_OPEN_NEEDS_FORMAT;
                 return 1;
 
             case 6:
@@ -272,9 +278,9 @@ s32 Unk020f187c::func_02001c50() {
                 return 5;
         }
     }
-    c = mUnk_78;
-    switch (c) {
-        case 2:
+    state = mOpenState;
+    switch (state) {
+        case SAVE_OPEN_READY:
             return 0;
 
         default:
@@ -282,40 +288,40 @@ s32 Unk020f187c::func_02001c50() {
     }
 }
 
-void Unk020f187c::func_02001c34() {
+void Unk020f187c::ClearSaveRequests() {
     s32 i;
-    for (i = 0; i < 3; i++) {
-        mUnk_00[i].mUnk_00 = 4;
-        mUnk_00[i].mUnk_0c[0] = 0;
+    for (i = 0; i < SAVE_REQUEST_COUNT; i++) {
+        mRequests[i].mKind = SAVE_REQUEST_NONE;
+        mRequests[i].mName[0] = 0;
     }
 }
 
-s32 Unk020f187c::func_02001bec(void *b, u32 c, const char *d, s32 e) {
+BOOL Unk020f187c::AddSaveRequest(void *data, u32 size, const char *name, s32 kind) {
     s32 i;
-    for (i = 0; i < 3; i++) {
-        Unk02001bbcB *f = &mUnk_00[i];
-        if (f->mUnk_0c[0] == 0) {
-            f->mUnk_00 = e;
-            f->mUnk_04 = c;
-            f->mUnk_08 = b;
-            if (d != 0) {
-                CopyPaddedString(&mUnk_7c, f->mUnk_0c, d, 28);
+    for (i = 0; i < SAVE_REQUEST_COUNT; i++) {
+        SaveRequest *request = &mRequests[i];
+        if (request->mName[0] == 0) {
+            request->mKind = kind;
+            request->mSize = size;
+            request->mData = data;
+            if (name != NULL) {
+                CopyPaddedString(&mStore, request->mName, name, 28);
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-Unk02001bbcB *Unk020f187c::func_02001bbc() {
+SaveRequest *Unk020f187c::FindSaveRequest() {
     s32 i;
-    for (i = 0; i < 3; i++) {
-        Unk02001bbcB *b = &mUnk_00[i];
-        if (b->mUnk_00 != 4 || b->mUnk_0c[0] != 0) {
-            return b;
+    for (i = 0; i < SAVE_REQUEST_COUNT; i++) {
+        SaveRequest *request = &mRequests[i];
+        if (request->mKind != SAVE_REQUEST_NONE || request->mName[0] != 0) {
+            return request;
         }
     }
-    return 0;
+    return NULL;
 }
 
 u32 func_02001ba4(Unk02001af4 *a) {
@@ -360,7 +366,7 @@ s32 func_02001b1c(Unk02001af4 *a) {
     return 1;
 }
 
-u32 func_02001b18(Unk02001af4 *a) {
+u32 GetBit3KeyMask(Unk02001af4 *a) {
     return 8;
 }
 

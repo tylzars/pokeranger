@@ -10,5 +10,5 @@ void func_0202a148(void *a, int b) {
 }
 
 u8 func_0202a140(Obj *obj) {
-    return obj->mUnk_34.mUnk_01;
+    return obj->mUnk_34.mAnimIndex;
 }

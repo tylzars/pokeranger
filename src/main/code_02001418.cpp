@@ -47,8 +47,8 @@ s32 func_020014c0(Unk020011fc *c) {
     a[3] = a[0];
     a[4] = a[1];
     a[5] = a[2];
-    func_0200182c(data_020f1878);
-    func_02001724(data_020f1878, 30, a, &a[3]);
+    UpdateDemoPen(data_020f1878);
+    UpdateInputStates(data_020f1878, 30, a, &a[3]);
     func_0201e8d0(data_020f18c8);
     return 0;
 }

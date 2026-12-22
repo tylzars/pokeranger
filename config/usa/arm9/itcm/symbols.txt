@@ -1,7 +1,7 @@
-_Z11AdvanceAnimP11Unk020020d4P12Unk02007048BPjS3_i kind:function(arm,size=0x11c) addr:0x01ff8000
-_Z16ExecAnimCommandsP11Unk020020d4P12Unk02007048BPjS3_ kind:function(arm,size=0x178) addr:0x01ff811c
-_Z14RepeatAnimLoopP11Unk020020d4P12Unk02007048B kind:function(arm,size=0xa0) addr:0x01ff8294
-_Z13StartAnimLoopP11Unk020020d4P12Unk02007048BP12Unk020021e8C kind:function(arm,size=0x58) addr:0x01ff8334
+_Z11AdvanceAnimP10AnimPlayerP12Unk02007048BPjS3_i kind:function(arm,size=0x11c) addr:0x01ff8000
+_Z16ExecAnimCommandsP10AnimPlayerP12Unk02007048BPjS3_ kind:function(arm,size=0x178) addr:0x01ff811c
+_Z14RepeatAnimLoopP10AnimPlayerP12Unk02007048B kind:function(arm,size=0xa0) addr:0x01ff8294
+_Z13StartAnimLoopP10AnimPlayerP12Unk02007048BP11AnimCommand kind:function(arm,size=0x58) addr:0x01ff8334
 func_01ff838c kind:function(arm,size=0x6a8) addr:0x01ff838c
 _Z22QueueBillboardCellLoadP9Billboardj kind:function(arm,size=0xd0) addr:0x01ff8a34
 _Z13func_01ff8b04P9Billboard kind:function(arm,size=0xb8) addr:0x01ff8b04

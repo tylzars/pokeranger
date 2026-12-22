@@ -3,10 +3,10 @@
 
 #pragma thumb on
 
-void func_02002e4c(CharacterMgr *a) {
-    Unk02003260A *p = a->mUnk_1c;
-    while (p != 0) {
-        func_02002e6c(a, p);
-        p = p->mUnk_37c;
+void func_02002e4c(CharacterMgr *manager) {
+    Unk02003260A *character = manager->mUnk_1c;
+    while (character != NULL) {
+        func_02002e6c(manager, character);
+        character = character->mUnk_37c;
     }
 }

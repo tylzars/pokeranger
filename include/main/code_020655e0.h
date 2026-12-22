@@ -47,7 +47,7 @@ typedef struct Unk020655e0B {
     /* 082 */ u8 pad_082[0x2];
     /* 084 */ u16 mUnk_84;
     /* 086 */ u8 pad_086[0x2a0 - 0x86];
-    /* 2a0 */ Unk020020d4 mUnk_2a0;
+    /* 2a0 */ AnimPlayer mUnk_2a0;
     /* 2b0 */ u8 pad_2b0[0x6];
     /* 2b6 */ u16 mUnk_2b6;
     /* 2b8 */ u16 mUnk_2b8;

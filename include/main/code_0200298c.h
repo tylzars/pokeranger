@@ -8,4 +8,4 @@ struct Unk0200298c {
     /* 0x8 */ s32 mUnk_08;
 };
 
-void func_0200298c(Unk0200298c *a);
+void func_0200298c(Unk0200298c *words);

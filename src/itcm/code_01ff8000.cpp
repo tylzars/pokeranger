@@ -2,73 +2,73 @@
 
 #pragma thumb off
 
-Unk020021e8C *StartAnimLoop(Unk020020d4 *player, Unk02007048B *data, Unk020021e8C *command) {
+AnimCommand *StartAnimLoop(AnimPlayer *player, Unk02007048B *data, AnimCommand *command) {
     s16 *commandPos;
-    commandPos = &player->mUnk_04;
-    player->mUnk_06 = command->mUnk_02;
-    while (command != data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04]) {
+    commandPos = &player->mCommandPos;
+    player->mLoopRemaining = command->mValue;
+    while (command != data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos]) {
         *commandPos = *commandPos + 1;
     }
 
-    player->mUnk_04 += 1;
-    player->mUnk_08 = player->mUnk_04;
+    player->mCommandPos += 1;
+    player->mLoopStartPos = player->mCommandPos;
     return command + 1;
 }
 
-Unk020021e8C *RepeatAnimLoop(Unk020020d4 *player, Unk02007048B *data) {
-    Unk020021e8C *command;
+AnimCommand *RepeatAnimLoop(AnimPlayer *player, Unk02007048B *data) {
+    AnimCommand *command;
 
-    player->mUnk_06 = player->mUnk_06 - 1;
-    if (player->mUnk_06 <= 0) {
-        player->mUnk_04 = player->mUnk_04 + 1;
-        command = data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04];
+    player->mLoopRemaining = player->mLoopRemaining - 1;
+    if (player->mLoopRemaining <= 0) {
+        player->mCommandPos = player->mCommandPos + 1;
+        command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
         if (command == NULL) {
             player->mUnk_0c = 0;
             player->mUnk_0a = player->mUnk_0c;
-            player->mUnk_04 = player->mUnk_0a;
-            command = data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04];
+            player->mCommandPos = player->mUnk_0a;
+            command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
         }
     } else {
-        player->mUnk_04 = player->mUnk_08;
-        command = data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04];
+        player->mCommandPos = player->mLoopStartPos;
+        command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
     }
     return command;
 }
 
-void ExecAnimCommands(Unk020020d4 *player, Unk02007048B *data, u32 *velocity, u32 *accel) {
-    Unk020021e8C *command;
+void ExecAnimCommands(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32 *accel) {
+    AnimCommand *command;
     s32 running;
 
-    command = data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04];
+    command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
     if (command == NULL) {
         player->mUnk_0f = player->mUnk_0f | 1;
         return;
     }
     running = TRUE;
     while (running != 0) {
-        switch (command->mUnk_00) {
+        switch (command->mCode) {
             case 0x101:
-                player->mUnk_02 = command->mUnk_02;
+                player->mFrameTimer = command->mValue;
                 running = FALSE;
                 break;
             case 0x102:
-                player->mUnk_00 = command->mUnk_02;
+                player->mUnk_00 = command->mValue;
                 command++;
                 break;
             case 0x103:
-                velocity[0] = command->mUnk_02;
+                velocity[0] = command->mValue;
                 command++;
                 break;
             case 0x104:
-                velocity[1] = command->mUnk_02;
+                velocity[1] = command->mValue;
                 command++;
                 break;
             case 0x105:
-                accel[0] = command->mUnk_02;
+                accel[0] = command->mValue;
                 command++;
                 break;
             case 0x106:
-                accel[1] = command->mUnk_02;
+                accel[1] = command->mValue;
                 command++;
                 break;
             case 0x110:
@@ -87,26 +87,26 @@ void ExecAnimCommands(Unk020020d4 *player, Unk02007048B *data, u32 *velocity, u3
     }
 }
 
-void AdvanceAnim(Unk020020d4 *player, Unk02007048B *data, u32 *velocity, u32 *accel, s32 stopAtEnd) {
+void AdvanceAnim(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32 *accel, s32 stopAtEnd) {
     s32 i;
     s16 *commandPos;
 
     if (player->mUnk_0f & 1) {
         return;
     }
-    if (data->mUnk_00->mUnk_04 != 0) {
-        if (data->mUnk_00->mUnk_04 < player->mUnk_01) {
-            player->mUnk_01 = 0;
+    if (data->mUnk_00->mCount != 0) {
+        if (data->mUnk_00->mCount < player->mAnimIndex) {
+            player->mAnimIndex = 0;
         }
     }
-    commandPos = &player->mUnk_04;
-    for (i = 0; i < player->mUnk_0e; i++) {
-        player->mUnk_02 = player->mUnk_02 - 1;
-        if (player->mUnk_02 <= 0) {
+    commandPos = &player->mCommandPos;
+    for (i = 0; i < player->mStepsPerCall; i++) {
+        player->mFrameTimer = player->mFrameTimer - 1;
+        if (player->mFrameTimer <= 0) {
             *commandPos = *commandPos + 1;
-            if (data->mUnk_00->mUnk_00[player->mUnk_01][player->mUnk_04] == NULL) {
+            if (data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos] == NULL) {
                 if (stopAtEnd == 0) {
-                    player->mUnk_04 = 0;
+                    player->mCommandPos = 0;
                     player->mUnk_0c = 0;
                     player->mUnk_0a = player->mUnk_0c;
                 }

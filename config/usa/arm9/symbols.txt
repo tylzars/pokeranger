@@ -80,18 +80,18 @@ _Z13func_020014bcv kind:function(thumb,size=0x2) addr:0x020014bc
 _Z13func_020014c0P11Unk020011fc kind:function(thumb,size=0xa8) addr:0x020014c0
 _ZN11Unk020011fcD1Ev kind:function(thumb,size=0x3c) addr:0x02001568
 _ZN11Unk020011fcC1Ev kind:function(thumb,size=0xac) addr:0x020015a4
-_Z13func_02001650v kind:function(thumb,size=0x90) addr:0x02001650
+_Z27ComputeRandomFromMacAndTimev kind:function(thumb,size=0x90) addr:0x02001650
 _Z13func_020016e0jPjS_ kind:function(thumb,size=0x28) addr:0x020016e0
-_Z13func_02001708Ph kind:function(thumb,size=0x1a) addr:0x02001708
-_Z13func_02001724P18UnkStruct_020f1878jPtS1_ kind:function(thumb,size=0x108) addr:0x02001724
-_Z13func_0200182cP18UnkStruct_020f1878 kind:function(thumb,size=0x24) addr:0x0200182c
+_Z19GetLastFourMacBytesPh kind:function(thumb,size=0x1a) addr:0x02001708
+_Z17UpdateInputStatesP18UnkStruct_020f1878jPtS1_ kind:function(thumb,size=0x108) addr:0x02001724
+_Z13UpdateDemoPenP18UnkStruct_020f1878 kind:function(thumb,size=0x24) addr:0x0200182c
 _Z13func_02001850P18UnkStruct_020f1878 kind:function(thumb,size=0x1e) addr:0x02001850
 _Z13func_02001870P18UnkStruct_020f1878i kind:function(thumb,size=0x1a) addr:0x02001870
 _Z13func_0200188cP18UnkStruct_020f1878i kind:function(thumb,size=0x68) addr:0x0200188c
 _ZN18UnkStruct_020f1878D1Ev kind:function(thumb,size=0x6c) addr:0x020018f4
 _ZN18UnkStruct_020f1878C1Ev kind:function(thumb,size=0xa4) addr:0x02001960
 _Z13func_02001a04P11Unk02001af4 kind:function(thumb,size=0x22) addr:0x02001a04
-_Z13func_02001a28P11Unk02001af4Pt kind:function(thumb,size=0x90) addr:0x02001a28
+_Z16UpdateInputStateP11Unk02001af4Pt kind:function(thumb,size=0x90) addr:0x02001a28
 _Z13func_02001ab8P11Unk02001af4 kind:function(thumb,size=0x18) addr:0x02001ab8
 _ZN11Unk02001af4D1Ev kind:function(thumb,size=0x2) addr:0x02001ad0
 _ZN11Unk02001af4C1Ev kind:function(thumb,size=0x16) addr:0x02001ad4
@@ -100,39 +100,39 @@ _Z13func_02001af0P11Unk02001af4 kind:function(thumb,size=0x4) addr:0x02001af0
 _Z13func_02001af4Pv kind:function(thumb,size=0x4) addr:0x02001af4
 _Z13func_02001af8P11Unk02001af4 kind:function(thumb,size=0x4) addr:0x02001af8
 _Z13func_02001afcP11Unk02001af4 kind:function(thumb,size=0x1c) addr:0x02001afc
-_Z13func_02001b18P11Unk02001af4 kind:function(thumb,size=0x4) addr:0x02001b18
+_Z14GetBit3KeyMaskP11Unk02001af4 kind:function(thumb,size=0x4) addr:0x02001b18
 _Z13func_02001b1cP11Unk02001af4 kind:function(thumb,size=0x18) addr:0x02001b1c
 _Z13func_02001b34P11Unk02001af4 kind:function(thumb,size=0x1c) addr:0x02001b34
 _Z13func_02001b50P11Unk02001af4 kind:function(thumb,size=0x18) addr:0x02001b50
 _Z13func_02001b68P11Unk02001af4 kind:function(thumb,size=0x1c) addr:0x02001b68
 _Z13func_02001b84P11Unk02001af4 kind:function(thumb,size=0x20) addr:0x02001b84
 _Z13func_02001ba4P11Unk02001af4 kind:function(thumb,size=0x18) addr:0x02001ba4
-_ZN11Unk020f187c13func_02001bbcEv kind:function(thumb,size=0x2e) addr:0x02001bbc
-_ZN11Unk020f187c13func_02001becEPvjPKci kind:function(thumb,size=0x48) addr:0x02001bec
-_ZN11Unk020f187c13func_02001c34Ev kind:function(thumb,size=0x1c) addr:0x02001c34
-_ZN11Unk020f187c13func_02001c50Ev kind:function(thumb,size=0x74) addr:0x02001c50
-_ZN11Unk020f187c13func_02001cc4Ev kind:function(thumb,size=0x48) addr:0x02001cc4
+_ZN11Unk020f187c15FindSaveRequestEv kind:function(thumb,size=0x2e) addr:0x02001bbc
+_ZN11Unk020f187c14AddSaveRequestEPvjPKci kind:function(thumb,size=0x48) addr:0x02001bec
+_ZN11Unk020f187c17ClearSaveRequestsEv kind:function(thumb,size=0x1c) addr:0x02001c34
+_ZN11Unk020f187c13OpenSaveStoreEv kind:function(thumb,size=0x74) addr:0x02001c50
+_ZN11Unk020f187c23FormatSaveStoreIfNeededEv kind:function(thumb,size=0x48) addr:0x02001cc4
 _Z13func_02001d0cP11Unk020f187c kind:function(thumb,size=0x62) addr:0x02001d0c
 _Z13func_02001d70P11Unk020f187c kind:function(thumb,size=0x10) addr:0x02001d70
 _Z13func_02001d80P11Unk020f187cPvjPKc kind:function(thumb,size=0x56) addr:0x02001d80
 _Z13func_02001dd8P11Unk020f187cPvjih kind:function(thumb,size=0xb4) addr:0x02001dd8
-_ZN11Unk020f187c13func_02001e8cEPvjPKci kind:function(thumb,size=0x40) addr:0x02001e8c
-_ZN11Unk020f187c13func_02001eccEPvjPKch kind:function(thumb,size=0x86) addr:0x02001ecc
+_ZN11Unk020f187c15QueueSaveIfBusyEPvjPKci kind:function(thumb,size=0x40) addr:0x02001e8c
+_ZN11Unk020f187c21WriteExistingSaveFileEPvjPKch kind:function(thumb,size=0x86) addr:0x02001ecc
 _Z13func_02001f54P11Unk020f187cPvj kind:function(thumb,size=0x2a) addr:0x02001f54
-_ZN11Unk020f187c13func_02001f80Ev kind:function(thumb,size=0x12) addr:0x02001f80
+_ZN11Unk020f187c16OpenSaveForWriteEv kind:function(thumb,size=0x12) addr:0x02001f80
 _Z13func_02001f94P11Unk020f187cPvjj kind:function(thumb,size=0x1c) addr:0x02001f94
-_Z13func_02001fb0P11Unk020f187cPKc kind:function(thumb,size=0x22) addr:0x02001fb0
-_Z13func_02001fd4P11Unk020f187cPKc kind:function(thumb,size=0x2c) addr:0x02001fd4
-_Z13func_02002000P11Unk020f187cPvjPKc kind:function(thumb,size=0x68) addr:0x02002000
+_Z15GetSaveFileSizeP11Unk020f187cPKc kind:function(thumb,size=0x22) addr:0x02001fb0
+_Z13EraseSaveFileP11Unk020f187cPKc kind:function(thumb,size=0x2c) addr:0x02001fd4
+_Z18ReadSaveFileByNameP11Unk020f187cPvjPKc kind:function(thumb,size=0x68) addr:0x02002000
 _ZN11Unk020f187cD1Ev kind:function(thumb,size=0x1c) addr:0x02002068
 _ZN11Unk020f187cC1Ev kind:function(thumb,size=0x24) addr:0x02002084
-_Z13func_020020a8j kind:function(thumb,size=0x2c) addr:0x020020a8
+_Z15GetSaveFileNamej kind:function(thumb,size=0x2c) addr:0x020020a8
 _Z13func_020020d4PvS_ kind:function(arm,size=0xc0) addr:0x020020d4
-_ZN11Unk020020d413func_02002194Ev kind:function(arm,size=0x1c) addr:0x02002194
-_ZN11Unk020020d413func_020021b0Ev kind:function(arm,size=0x14) addr:0x020021b0
-_ZN11Unk020020d413func_020021c4Ev kind:function(arm,size=0x24) addr:0x020021c4
+_ZN10AnimPlayer15ResetToDefaultsEv kind:function(arm,size=0x1c) addr:0x02002194
+_ZN10AnimPlayer13ResetPlaybackEv kind:function(arm,size=0x14) addr:0x020021b0
+_ZN10AnimPlayer6RewindEv kind:function(arm,size=0x24) addr:0x020021c4
 _Z13func_020021e8Pvji kind:function(arm,size=0x8c) addr:0x020021e8
-_Z13func_02002274P11Unk020020d4 kind:function(thumb,size=0x1c) addr:0x02002274
+_Z13func_02002274P10AnimPlayer kind:function(thumb,size=0x1c) addr:0x02002274
 _ZN9Character13func_02002290Ev kind:function(thumb,size=0x4) addr:0x02002290
 _ZN9Character13func_02002294Ev kind:function(thumb,size=0xe) addr:0x02002294
 _ZN9Character13func_020022a4Ev kind:function(thumb,size=0x6) addr:0x020022a4
@@ -6443,9 +6443,9 @@ _ZTIN3HSN10InitializeE kind:data(any) addr:0x020e41a8
 _ZTSN3HSN9SingletonINS_10InitializeEEE kind:data(any) addr:0x020e41b4
 _ZTIN3HSN9SingletonINS_10InitializeEEE kind:data(any) addr:0x020e41d8
 @3381 kind:data(any) addr:0x020e41e0 local
-data_020e41ec kind:data(any) addr:0x020e41ec local
-data_020e41f8 kind:data(any) addr:0x020e41f8 local
-data_020e4204 kind:data(any) addr:0x020e4204 local
+gWrenTsdName kind:data(any) addr:0x020e41ec local
+gHazelTsdName kind:data(any) addr:0x020e41f8 local
+gSiskinTsdName kind:data(any) addr:0x020e4204 local
 data_020e4210 kind:data(any) addr:0x020e4210 local
 _ZTS5ZSort kind:data(any) addr:0x020e4214
 data_020e421c kind:data(any) addr:0x020e421c

@@ -18,7 +18,7 @@ struct Unk02007048C {
 };
 
 struct Unk02007048B {
-    /* 0x00 */ Unk020021e8B *mUnk_00;
+    /* 0x00 */ AnimList *mUnk_00;
     /* 0x04 */ Unk02007048C *mUnk_04;
     /* 0x08 */ Unk02007048C *mUnk_08;
     /* 0x0c */ Unk02007048D *mUnk_0c;
@@ -59,7 +59,7 @@ struct Billboard : public ZSort {
     /* 0x08a */ u8 pad_08a[0x2];
     /* 0x08c */ Unk02007558 mUnk_8c;
     /* 0x09e */ u8 pad_09e[0x202];
-    /* 0x2a0 */ Unk020020d4 mUnk_2a0;
+    /* 0x2a0 */ AnimPlayer mUnk_2a0;
 };
 
 void func_02007048(Billboard *billboard);

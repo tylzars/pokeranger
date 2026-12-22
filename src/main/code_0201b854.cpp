@@ -319,7 +319,7 @@ void func_0201b854(Unk0201b174 *missionData) {
     if (missionData->mUnk_000 >= 0x1039 && missionData->mUnk_000 <= 0x103f) {
         slash = func_020d579c(missionData->mUnk_164, 0x2f);
         func_020d59ac(name, slash != 0 ? slash + 1 : missionData->mUnk_164);
-        func_02001fd4(data_020f187c, (const char *) name);
+        EraseSaveFile(data_020f187c, (const char *) name);
         data_020f18ac->func_02015588(missionData->mUnk_000);
         func_020154bc(data_020f18ac, missionData->mUnk_000, 0);
     }

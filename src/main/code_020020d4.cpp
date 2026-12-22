@@ -2,60 +2,61 @@
 
 #pragma thumb off
 
-void Unk020020d4::func_020021c4() {
-    mUnk_02 = 0;
-    mUnk_04 = -1;
-    mUnk_08 = 0;
+void AnimPlayer::Rewind() {
+    mFrameTimer = 0;
+    mCommandPos = -1;
+    mLoopStartPos = 0;
     mUnk_0a = 0;
     mUnk_0c = 0;
-    mUnk_06 = 0;
+    mLoopRemaining = 0;
 }
 
-void Unk020020d4::func_020021b0() {
+void AnimPlayer::ResetPlayback() {
     mUnk_00 = 0;
-    func_020021c4();
+    Rewind();
 }
 
-void Unk020020d4::func_02002194() {
-    mUnk_0e = 1;
+void AnimPlayer::ResetToDefaults() {
+    mStepsPerCall = 1;
     mUnk_0f = 0;
-    func_020021b0();
+    ResetPlayback();
 }
 
-int func_020020d4(void *a, void *b) {
-    Unk020020d4 *x;
-    u16 *p;
-    u16 *e;
+// TRUE when the last frame of the current animation runs out on this update.
+int func_020020d4(void *player, void *data) {
+    AnimPlayer *anim;
+    u16 *command;
+    u16 *nextEntry;
     int i;
-    x = (Unk020020d4 *) a;
-    if (x->mUnk_04 >= 0 && x->mUnk_02 <= x->mUnk_0e) {
-        p = (*(*((u16 *****) b)))[x->mUnk_01][x->mUnk_04 + 1];
-        if (p == 0) {
-            return 1;
+    anim = (AnimPlayer *) player;
+    if (anim->mCommandPos >= 0 && anim->mFrameTimer <= anim->mStepsPerCall) {
+        command = (*(*((u16 *****) data)))[anim->mAnimIndex][anim->mCommandPos + 1];
+        if (command == NULL) {
+            return TRUE;
         }
-        if (x->mUnk_06 == 1) {
-            e = 0;
+        if (anim->mLoopRemaining == 1) {
+            nextEntry = NULL;
             i = 1;
             for (;;) {
-                u16 h;
-                if (p >= e) {
-                    x = (Unk020020d4 *) a;
+                u16 header;
+                if (command >= nextEntry) {
+                    anim = (AnimPlayer *) player;
                     i++;
                     if (i >= 3) {
-                        return 0;
+                        return FALSE;
                     }
-                    e = (*(*((u16 *****) b)))[x->mUnk_01][x->mUnk_04 + i];
-                    if (e == 0) {
-                        return 1;
+                    nextEntry = (*(*((u16 *****) data)))[anim->mAnimIndex][anim->mCommandPos + i];
+                    if (nextEntry == NULL) {
+                        return TRUE;
                     }
                 }
-                h = *p;
-                if (h == 0x101) {
-                    return 0;
+                header = *command;
+                if (header == 0x101) {
+                    return FALSE;
                 }
-                p += (h >> 8) + 1;
+                command += (header >> 8) + 1;
             }
         }
     }
-    return 0;
+    return FALSE;
 }

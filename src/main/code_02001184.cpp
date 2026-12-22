@@ -16,6 +16,7 @@
 #include "main/code_020b7ce0.h"
 
 #pragma thumb on
+#define SOFT_RESET_KEYS 0x30c
 
 inline UnkStruct_02001184::~UnkStruct_02001184() {
     data_020f1860 = 0;
@@ -23,67 +24,68 @@ inline UnkStruct_02001184::~UnkStruct_02001184() {
 
 inline GameMainLoop::~GameMainLoop() {}
 
+// Each pass builds the game system, runs its frames, then deletes it; also handles soft reset and the closed lid.
 void func_020011fc() {
-    u32 v0 = 0;
-    u32 r5 = 0;
-    u32 v8 = 0;
-    u32 v4 = 0;
-    u32 v20 = 0;
-    u32 v16 = 0;
-    u32 v12 = 0;
-    Unk020011fc *p;
+    u32 resetArmed = FALSE;
+    u32 lcdOff = FALSE;
+    u32 zeroArmed = 0;
+    u32 resetParameter = 0;
+    u32 zeroLcdOff = 0;
+    u32 zeroPower = 0;
+    u32 zeroSleepArg = 0;
+    Unk020011fc *system;
     while (1) {
-        p = ::new ((void *) ::operator new(0x146ec)) Unk020011fc();
+        system = ::new ((void *) ::operator new(0x146ec)) Unk020011fc();
         while (1) {
             G3X_Reset();
-            if (data_020f5004 != 0) {
+            if (data_020f5004 != NULL) {
                 FreeDelayedVramRefs((Unk020b5504 *) data_020f5004);
             }
-            if (func_020014c0(p) != 0) {
+            if (func_020014c0(system) != 0) {
                 break;
             }
-            func_02001494(p);
+            func_02001494(system);
             enum Unk020011fcA { Unk020011fcA_0 };
-            Unk020011fcA g = (Unk020011fcA) p->mUnk_146e8;
-            reg_G3_SWAP_BUFFERS = p->mUnk_146e4 | ((u32) g << 1);
-            if (data_020f500c != 0) {
+            Unk020011fcA g = (Unk020011fcA) system->mUnk_146e8;
+            reg_G3_SWAP_BUFFERS = system->mUnk_146e4 | ((u32) g << 1);
+            if (data_020f500c != NULL) {
                 func_020b7df0();
             }
-            if (v0 != 0) {
+            if (resetArmed != 0) {
                 if (((u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff) &
-                     0x30c) == 0x30c &&
-                    func_02001464(p) != 0) {
-                    if (p->mUnk_146dc != 0) {
-                        p->mUnk_146dc();
+                     SOFT_RESET_KEYS) == SOFT_RESET_KEYS &&
+                    func_02001464(system) != 0) {
+                    if (system->mUnk_146dc != NULL) {
+                        system->mUnk_146dc();
                     }
-                    StopDmaSendPxiThenWaitForReset(v4);
+                    StopDmaSendPxiThenWaitForReset(resetParameter);
                 } else {
-                    v0 = v8;
+                    resetArmed = zeroArmed;
                 }
             } else {
                 if (((u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff) &
-                     0x30c) != 0x30c) {
-                    v0 = 1;
+                     SOFT_RESET_KEYS) != SOFT_RESET_KEYS) {
+                    resetArmed = TRUE;
                 }
             }
-            if (((((OSSystemWork *) 0x027ffc00)->mButtonXY & 0x8000) >> 15) != 0) {
-                if (func_02001434(p) != 0) {
-                    PM_GoSleepMode(12, v12, v12);
+            if (((((OSSystemWork *) 0x027ffc00)->mButtonXY & PAD_DETECT_FOLD_MASK) >> 15) != 0) {
+                if (func_02001434(system) != 0) {
+                    PM_GoSleepMode(12, zeroSleepArg, zeroSleepArg);
                 } else {
-                    PM_SetLCDPower(v16);
-                    r5 = 1;
+                    PM_SetLCDPower(zeroPower);
+                    lcdOff = TRUE;
                 }
-            } else if (r5 != 0) {
+            } else if (lcdOff != 0) {
                 if (PM_SetLCDPower(1) != 0) {
-                    r5 = v20;
+                    lcdOff = zeroLcdOff;
                 }
             }
             VBlankIntrWait();
             NopAfterVBlankWait();
         }
-        if (p != 0) {
-            p->~Unk020011fc();
-            ::operator delete(p);
+        if (system != NULL) {
+            system->~Unk020011fc();
+            ::operator delete(system);
         }
     }
 }

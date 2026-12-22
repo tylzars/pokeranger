@@ -15,12 +15,12 @@
 
 #pragma thumb on
 
-u32 func_02001af0(Unk02001af4 *a) {
-    return a->mUnk_0a;
+u32 func_02001af0(Unk02001af4 *state) {
+    return state->mUnk_0a;
 }
 
-u16 func_02001aec(Unk02001af4 *a) {
-    return a->mUnk_0c;
+u16 func_02001aec(Unk02001af4 *state) {
+    return state->mUnk_0c;
 }
 
 Unk02001af4::Unk02001af4() {
@@ -37,64 +37,64 @@ Unk02001af4::Unk02001af4() {
 
 Unk02001af4::~Unk02001af4() {}
 
-void func_02001ab8(Unk02001af4 *a) {
-    u16 b[3];
-    b[0] = 0;
-    b[1] = 0;
-    b[2] = 0;
-    func_02001a28(a, b);
+void func_02001ab8(Unk02001af4 *state) {
+    u16 empty[3];
+    empty[0] = 0;
+    empty[1] = 0;
+    empty[2] = 0;
+    UpdateInputState(state, empty);
 }
 
-void func_02001a28(Unk02001af4 *a, u16 *b) {
-    if (a->mUnk_00 == 0) {
-        a->mUnk_02 = b[0];
-        a->mUnk_04 = b[1];
-        a->mUnk_14.mUnk_00 = a->mUnk_02;
-        a->mUnk_14.mUnk_04 = a->mUnk_04;
-        u16 c = b[2];
-        if (a->mUnk_01 != 0) {
-            c = 0;
+void UpdateInputState(Unk02001af4 *state, u16 *input) {
+    if (state->mUnk_00 == 0) {
+        state->mUnk_02 = input[0];
+        state->mUnk_04 = input[1];
+        state->mUnk_14.mUnk_00 = state->mUnk_02;
+        state->mUnk_14.mUnk_04 = state->mUnk_04;
+        u16 keys = input[2];
+        if (state->mUnk_01 != 0) {
+            keys = 0;
         }
-        u16 d = c ^ a->mUnk_06;
-        a->mUnk_08 = c & d;
-        a->mUnk_0a = a->mUnk_06 & d;
-        if (a->mUnk_06 != c) {
-            a->mUnk_0c = c;
-            a->mUnk_10 = data_020f1878->mUnk_a8;
+        u16 changed = keys ^ state->mUnk_06;
+        state->mUnk_08 = keys & changed;
+        state->mUnk_0a = state->mUnk_06 & changed;
+        if (state->mUnk_06 != keys) {
+            state->mUnk_0c = keys;
+            state->mUnk_10 = data_020f1878->mUnk_a8;
         } else {
-            a->mUnk_10--;
-            if (a->mUnk_10 == 0) {
-                a->mUnk_0c = c;
-                a->mUnk_10 = data_020f1878->mUnk_ac;
+            state->mUnk_10--;
+            if (state->mUnk_10 == 0) {
+                state->mUnk_0c = keys;
+                state->mUnk_10 = data_020f1878->mUnk_ac;
             } else {
-                a->mUnk_0c = 0;
+                state->mUnk_0c = 0;
             }
         }
-        a->mUnk_06 = c;
+        state->mUnk_06 = keys;
     } else {
-        a->mUnk_02 = a->mUnk_04 = 0;
-        a->mUnk_14.mUnk_00 = a->mUnk_14.mUnk_04 = 0;
-        a->mUnk_0a = a->mUnk_0c = 0;
-        a->mUnk_08 = a->mUnk_0a;
-        a->mUnk_06 = a->mUnk_08;
+        state->mUnk_02 = state->mUnk_04 = 0;
+        state->mUnk_14.mUnk_00 = state->mUnk_14.mUnk_04 = 0;
+        state->mUnk_0a = state->mUnk_0c = 0;
+        state->mUnk_08 = state->mUnk_0a;
+        state->mUnk_06 = state->mUnk_08;
     }
 }
 
-int func_02001a04(Unk02001af4 *a) {
-    u32 b = func_02001af4(a) & func_02001b18(a);
-    if (b != 0) {
-        return 1;
+int func_02001a04(Unk02001af4 *state) {
+    u32 hit = func_02001af4(state) & GetBit3KeyMask(state);
+    if (hit != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 UnkStruct_020f1878::UnkStruct_020f1878() {
     mUnk_a8 = 60;
     mUnk_ac = 6;
-    mUnk_b0 = 0;
-    mUnk_b1 = 0;
-    mUnk_b8 = 0;
-    mUnk_bc = 0;
+    mUnk_b0 = FALSE;
+    mUnk_b1 = FALSE;
+    mUnk_b8 = NULL;
+    mUnk_bc = NULL;
     data_020f1878 = this;
     mUnk_b2[0] = 0;
     mUnk_b2[1] = 0;
@@ -103,138 +103,141 @@ UnkStruct_020f1878::UnkStruct_020f1878() {
 }
 
 UnkStruct_020f1878::~UnkStruct_020f1878() {
-    data_020f1878 = 0;
+    data_020f1878 = NULL;
     if (mUnk_b0 != 0) {
-        func_0200188c(this, 0);
+        func_0200188c(this, FALSE);
     }
-    if (mUnk_bc != 0) {
+    if (mUnk_bc != NULL) {
         func_020b20b0(mUnk_bc);
     }
 }
 
-void func_0200188c(UnkStruct_020f1878 *a, s32 b) {
-    u16 c[3];
-    a->mUnk_b0 = b;
-    __clear(c, 6);
-    a->mUnk_b2[0] = c[0];
-    a->mUnk_b2[1] = c[1];
-    a->mUnk_b2[2] = c[2];
-    if (b != 0) {
-        if (a->mUnk_b8 == 0) {
-            Unk020aef18C *d = a->mUnk_bc;
-            if (d != 0) {
-                d = func_020aed98(d);
+void func_0200188c(UnkStruct_020f1878 *input, s32 enabled) {
+    u16 empty[3];
+    input->mUnk_b0 = enabled;
+    __clear(empty, 6);
+    input->mUnk_b2[0] = empty[0];
+    input->mUnk_b2[1] = empty[1];
+    input->mUnk_b2[2] = empty[2];
+    if (enabled != 0) {
+        if (input->mUnk_b8 == NULL) {
+            Unk020aef18C *player = input->mUnk_bc;
+            if (player != NULL) {
+                player = func_020aed98(player);
             }
-            a->mUnk_b8 = d;
+            input->mUnk_b8 = player;
         }
     } else {
-        if (a->mUnk_b8 != 0) {
-            func_020aed28(a->mUnk_b8);
-            a->mUnk_b8 = 0;
+        if (input->mUnk_b8 != NULL) {
+            func_020aed28(input->mUnk_b8);
+            input->mUnk_b8 = NULL;
         }
     }
 }
 
-void func_02001870(UnkStruct_020f1878 *a, s32 b) {
-    if (a->mUnk_b0 != 0) {
-        func_020aecb4(a->mUnk_b8, b);
+void func_02001870(UnkStruct_020f1878 *input, s32 pathSet) {
+    if (input->mUnk_b0 != 0) {
+        func_020aecb4(input->mUnk_b8, pathSet);
     }
 }
 
-s32 func_02001850(UnkStruct_020f1878 *a) {
-    if (a->mUnk_b0 != 0) {
-        return func_020aec90(a->mUnk_b8);
+s32 func_02001850(UnkStruct_020f1878 *input) {
+    if (input->mUnk_b0 != 0) {
+        return func_020aec90(input->mUnk_b8);
     }
-    return 1;
+    return TRUE;
 }
 
-void func_0200182c(UnkStruct_020f1878 *a) {
-    if (a->mUnk_b0 != 0) {
-        if (a->mUnk_b1 == 0) {
-            func_020aecc0(a->mUnk_b8);
+void UpdateDemoPen(UnkStruct_020f1878 *input) {
+    if (input->mUnk_b0 != 0) {
+        if (input->mUnk_b1 == 0) {
+            func_020aecc0(input->mUnk_b8);
         }
     }
 }
 
-void func_02001724(UnkStruct_020f1878 *a, u32 b, u16 *c, u16 *d) {
-    if (b & 1) {
-        u16 e[3];
-        __clear(e, 6);
-        e[2] |= d[2] & ~0x4000;
-        if ((d[2] & 0x4000) != 0) {
-            e[0] = d[0];
-            e[1] = d[1];
-            e[2] |= 0x4000;
+// Each mask bit picks input states to update; some take the demo pen input while it is on.
+void UpdateInputStates(UnkStruct_020f1878 *input, u32 updateMask, u16 *firstInput, u16 *secondInput) {
+    if (updateMask & 1) {
+        u16 filtered[3];
+        __clear(filtered, 6);
+        filtered[2] |= secondInput[2] & ~0x4000;
+        if ((secondInput[2] & 0x4000) != 0) {
+            filtered[0] = secondInput[0];
+            filtered[1] = secondInput[1];
+            filtered[2] |= 0x4000;
         }
-        func_02001a28(&a->mUnk_00, e);
+        UpdateInputState(&input->mUnk_00, filtered);
     }
-    if (b & 0x10) {
-        func_02001a28(&a->mUnk_38, c);
+    if (updateMask & 0x10) {
+        UpdateInputState(&input->mUnk_38, firstInput);
     }
-    if (a->mUnk_b0 != 0) {
-        if (b & 4) {
-            func_02001a28(&a->mUnk_70[0], a->mUnk_b2);
-            func_02001a28(&a->mUnk_8c[0], a->mUnk_b2);
+    if (input->mUnk_b0 != 0) {
+        if (updateMask & 4) {
+            UpdateInputState(&input->mUnk_70[0], input->mUnk_b2);
+            UpdateInputState(&input->mUnk_8c[0], input->mUnk_b2);
         }
-        if (b & 2) {
-            func_02001a28(&a->mUnk_1c, a->mUnk_b2);
+        if (updateMask & 2) {
+            UpdateInputState(&input->mUnk_1c, input->mUnk_b2);
         }
-        if (b & 8) {
-            func_02001a28(&a->mUnk_54, a->mUnk_b2);
+        if (updateMask & 8) {
+            UpdateInputState(&input->mUnk_54, input->mUnk_b2);
         }
     } else {
-        if (b & 4) {
-            func_02001a28(&a->mUnk_70[0], d);
-            func_02001a28(&a->mUnk_8c[0], d);
+        if (updateMask & 4) {
+            UpdateInputState(&input->mUnk_70[0], secondInput);
+            UpdateInputState(&input->mUnk_8c[0], secondInput);
         }
-        if (b & 2) {
-            func_02001a28(&a->mUnk_1c, c);
+        if (updateMask & 2) {
+            UpdateInputState(&input->mUnk_1c, firstInput);
         }
-        if (b & 8) {
-            func_02001a28(&a->mUnk_54, c);
+        if (updateMask & 8) {
+            UpdateInputState(&input->mUnk_54, firstInput);
         }
     }
 }
 
-u32 func_02001708(u8 *a) {
-    u32 b = 0;
+u32 GetLastFourMacBytes(u8 *mac) {
+    u32 word = 0;
     u32 i;
     for (i = 0; i < 4; i++) {
-        ((u8 *) &b)[i] = (a + i)[2];
+        ((u8 *) &word)[i] = (mac + i)[2];
     }
-    return b;
+    return word;
 }
 
-void func_020016e0(u32 a, u32 *b, u32 *c) {
-    *b = a % 10000;
-    *c = a / 10000 % 10000;
+// Splits the low eight decimal digits into two four-digit groups.
+void func_020016e0(u32 value, u32 *low, u32 *high) {
+    *low = value % 10000;
+    *high = value / 10000 % 10000;
 }
 
-u32 func_02001650() {
-    u32 b;
-    u8 a[6];
-    u32 c;
-    Unk020b2bfc d;
-    u32 e[3];
-    u32 n;
+// Random number seeded from the MAC address and the clock.
+u32 ComputeRandomFromMacAndTime() {
+    u32 macTail;
+    u8 macAddress[6];
+    u32 seed;
+    Unk020b2bfc random;
+    u32 time[3];
+    u32 steps;
     u32 i;
-    OS_GetMacAddress(a);
-    b = func_02001708(a);
-    c = *(u32 *) &b;
-    if (func_020cf2f4(e) != 0) {
-        MI_CpuFill8(e, 0, 12);
+    OS_GetMacAddress(macAddress);
+    macTail = GetLastFourMacBytes(macAddress);
+    seed = *(u32 *) &macTail;
+    if (func_020cf2f4(time) != 0) {
+        MI_CpuFill8(time, 0, 12);
     }
-    c ^= ((e[2] & 0x3f) << 1) | (((e[0] & 0x1f) << 12) | ((e[1] & 0x3f) << 7));
-    n = (OS_GetTickLo() & 0x1f) + 2;
-    d.mUnk_00 = *(u32 *) &c | 1;
-    d.mUnk_04 = d.mUnk_00;
-    for (i = 0; i < n; i++) {
-        func_020b2bfc(&d);
+    seed ^= ((time[2] & 0x3f) << 1) | (((time[0] & 0x1f) << 12) | ((time[1] & 0x3f) << 7));
+    steps = (OS_GetTickLo() & 0x1f) + 2;
+    random.mUnk_00 = *(u32 *) &seed | 1;
+    random.mUnk_04 = random.mUnk_00;
+    for (i = 0; i < steps; i++) {
+        func_020b2bfc(&random);
     }
-    d.mUnk_04 *= 0x5d588b65;
-    u32 f = d.mUnk_04;
-    d.mUnk_04 = f * 0x5d588b65;
-    return (f & 0xffff0000) | (d.mUnk_04 >> 16);
+    random.mUnk_04 *= 0x5d588b65;
+    u32 first = random.mUnk_04;
+    random.mUnk_04 = first * 0x5d588b65;
+    return (first & 0xffff0000) | (random.mUnk_04 >> 16);
 }
 
 #pragma thumb off

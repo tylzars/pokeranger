@@ -90,13 +90,13 @@ s32 func_0201b174(Unk0201b174 *missionData) {
         if (loaded == 0) {
             char *c1 = func_020d579c(missionData->mUnk_164, 0x2f);
             func_020d59ac(name, c1 != 0 ? c1 + 1 : missionData->mUnk_164);
-            r6 = func_02001fb0(data_020f187c, name);
+            r6 = GetSaveFileSize(data_020f187c, name);
             if (r6 == 0) {
                 missionData->mMissionFile = (u32 *) func_020b20e8(0x20);
             } else {
                 missionData->mMissionFile = (u32 *) func_020b20e8(r6);
             }
-            switch (func_02002000(data_020f187c, missionData->mMissionFile, r6, name)) {
+            switch (ReadSaveFileByName(data_020f187c, missionData->mMissionFile, r6, name)) {
                 case 0:
                     if (r6 > 0) {
                         DC_FlushRange(missionData->mMissionFile, r6);

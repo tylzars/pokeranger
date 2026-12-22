@@ -4,4 +4,4 @@
 
 struct CharacterMgr;
 
-void func_02002e4c(CharacterMgr *a);
+void func_02002e4c(CharacterMgr *manager);

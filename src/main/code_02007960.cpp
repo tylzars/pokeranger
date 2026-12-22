@@ -12,7 +12,7 @@ void func_02007960(Unk02007960 *anim) {
         if (anim->mIsDirectionSet != 0 && anim->mPrevAnimId == anim->mAnimId) {
             return;
         }
-        current = billboard->mUnk_2a0.mUnk_01;
+        current = billboard->mUnk_2a0.mAnimIndex;
         wanted = func_02005214(current, anim->mAngle, anim->mDirectionMode);
         if (current != wanted) {
             func_020021e8(&anim->mBillboard->mUnk_2a0, (u32) anim->mBillboard->mUnk_30, wanted);
