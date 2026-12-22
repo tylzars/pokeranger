@@ -6,89 +6,62 @@
 
 #pragma thumb on
 
-Unk0209b244B *func_0209b2a4(Unk0209b1a4 *a, s32 b, Unk02003260A *c, u32 d) {
-    Unk0209b244B *p = (Unk0209b244B *) func_0209b0fc(a, &a->mUnk_0c);
-    if (p != 0) {
-        func_02007830(&p->mUnk_154, c);
-        p->mUnk_0c = d;
-        func_0209b244(a, p, b);
-        func_0209b108(a, a, (Unk0209b118 *) p);
+// takes a free thread, gives it the owner and script and moves it to the running list
+Unk0209b244B *func_0209b2a4(Unk0209b1a4 *mgr, s32 scriptId, Unk02003260A *owner, u32 runByMgr) {
+    Unk0209b244B *thread = (Unk0209b244B *) func_0209b0fc(mgr, &mgr->mUnk_0c);
+    if (thread != NULL) {
+        func_02007830(&thread->mUnk_154, owner);
+        thread->mUnk_0c = runByMgr;
+        func_0209b244(mgr, thread, scriptId);
+        func_0209b108(mgr, mgr, (Unk0209b118 *) thread);
     } else {
         func_020c80ec();
     }
-    return p;
+    return thread;
 }
 
-void func_0209b284(Unk0209b1a4 *a, Unk0209b118 *b) {
-    func_0209b118(a, a, b);
-    func_0209b108(a, &a->mUnk_0c, b);
-}
-
-#pragma thumb on
-
-void func_0209b244(Unk0209b1a4 *a, Unk0209b244B *b, s32 c) {
-    b->mUnk_1c = func_0209b1c8(a, c);
-    b->mUnk_14 = b->mUnk_1c;
-    b->mUnk_20 = func_0209b1b4(a, c);
-    b->mUnk_28 = -1;
-    b->mUnk_2c = -1;
-    b->mUnk_30 = 30;
-    b->mUnk_13c = -1;
-    b->mUnk_150 = -1;
-    b->mUnk_24 = 0;
+void func_0209b284(Unk0209b1a4 *mgr, Unk0209b118 *thread) {
+    RemoveListNode(mgr, mgr, thread);
+    func_0209b108(mgr, &mgr->mUnk_0c, thread);
 }
 
 #pragma thumb on
 
-s32 func_0209b1e4(Unk0209b1a4 *a, s32 b) {
-    Unk0209b244B *p = (Unk0209b244B *) a->mUnk_00;
+void func_0209b244(Unk0209b1a4 *mgr, Unk0209b244B *thread, s32 scriptId) {
+    thread->mUnk_1c = GetScriptCode(mgr, scriptId);
+    thread->mUnk_14 = thread->mUnk_1c;
+    thread->mUnk_20 = GetScriptSize(mgr, scriptId);
+    thread->mUnk_28 = -1;
+    thread->mUnk_2c = -1;
+    thread->mUnk_30 = 30;
+    thread->mUnk_13c = -1;
+    thread->mUnk_150 = -1;
+    thread->mUnk_24 = 0;
+}
+
+#pragma thumb on
+
+s32 func_0209b1e4(Unk0209b1a4 *mgr, s32 threadNo) {
+    Unk0209b244B *thread = (Unk0209b244B *) mgr->mUnk_00;
     s32 i;
-    for (i = 0; i < a->mUnk_08; i++) {
-        if (p->mUnk_15c == b && func_0209b758(p) != 0) {
-            return 1;
+    for (i = 0; i < mgr->mUnk_08; i++) {
+        if (thread->mUnk_15c == threadNo && func_0209b758(thread) != 0) {
+            return TRUE;
         }
-        p = p->mUnk_04;
+        thread = thread->mUnk_04;
     }
-    p = (Unk0209b244B *) a->mUnk_0c.mUnk_00;
-    for (i = 0; i < a->mUnk_0c.mUnk_08; i++) {
-        if (p->mUnk_15c == b && func_0209b758(p) != 0) {
-            return 1;
+    thread = (Unk0209b244B *) mgr->mUnk_0c.mUnk_00;
+    for (i = 0; i < mgr->mUnk_0c.mUnk_08; i++) {
+        if (thread->mUnk_15c == threadNo && func_0209b758(thread) != 0) {
+            return TRUE;
         }
-        p = p->mUnk_04;
+        thread = thread->mUnk_04;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0209b1dc(Unk0209b1a4 *a, s32 b) {
-    return a->mUnk_24[b];
-}
-
-#pragma thumb off
-#pragma thumb on
-
-#pragma thumb on
-
-u32 *func_0209b1c8(Unk0209b1a4 *a, s32 b) {
-    u32 *r = 0;
-    if (a->mUnk_1c != 0) {
-        r = &a->mUnk_1c[b + 1]->mUnk_04;
-    }
-    return r;
-}
-
-u32 func_0209b1b4(Unk0209b1a4 *a, s32 b) {
-    u32 r = 0;
-    if (a->mUnk_1c != 0) {
-        r = a->mUnk_1c[b + 1]->mUnk_00;
-    }
-    return r;
-}
-
-void func_0209b1a4(void *a, Unk0209b118 *b, Unk0209b118 *c) {
-    c->mUnk_00 = b;
-    c->mUnk_04 = b->mUnk_04;
-    b->mUnk_04->mUnk_00 = c;
-    b->mUnk_04 = c;
+s32 func_0209b1dc(Unk0209b1a4 *mgr, s32 index) {
+    return mgr->mUnk_24[index];
 }
 
 #pragma thumb off
@@ -96,54 +69,83 @@ void func_0209b1a4(void *a, Unk0209b118 *b, Unk0209b118 *c) {
 
 #pragma thumb on
 
-Unk0209b118 *func_0209b150(void *a, Unk0209b118B *b, Unk0209b118 *c, Unk0209b118 *d) {
-    b->mUnk_08++;
-    if (d == 0) {
-        if (b->mUnk_04) {
-            func_0209b1a4(a, b->mUnk_04, c);
-        } else {
-            c->mUnk_00 = c;
-            c->mUnk_04 = c;
-            b->mUnk_00 = c;
-        }
-        b->mUnk_04 = c;
-        return b->mUnk_04;
+u32 *GetScriptCode(Unk0209b1a4 *mgr, s32 scriptId) {
+    u32 *code = NULL;
+    if (mgr->mUnk_1c != NULL) {
+        code = &mgr->mUnk_1c[scriptId + 1]->mUnk_04;
     }
-    if (c == 0) {
-        if (b->mUnk_00) {
-            func_0209b1a4(a, b->mUnk_00, d);
-        } else {
-            d->mUnk_00 = d;
-            d->mUnk_04 = d;
-            b->mUnk_04 = d;
-        }
-        b->mUnk_00 = d;
-        return b->mUnk_00;
+    return code;
+}
+
+u32 GetScriptSize(Unk0209b1a4 *mgr, s32 scriptId) {
+    u32 size = 0;
+    if (mgr->mUnk_1c != NULL) {
+        size = mgr->mUnk_1c[scriptId + 1]->mUnk_00;
     }
-    func_0209b1a4(a, c, d);
-    return d;
+    return size;
+}
+
+void LinkListNodeAfter(void *mgr, Unk0209b118 *prevNode, Unk0209b118 *node) {
+    node->mUnk_00 = prevNode;
+    node->mUnk_04 = prevNode->mUnk_04;
+    prevNode->mUnk_04->mUnk_00 = node;
+    prevNode->mUnk_04 = node;
+}
+
+#pragma thumb off
+#pragma thumb on
+
+#pragma thumb on
+
+// with no trailNode appends leadNode; with no leadNode links trailNode after the first node and makes it first
+Unk0209b118 *InsertListNode(void *mgr, Unk0209b118B *list, Unk0209b118 *leadNode, Unk0209b118 *trailNode) {
+    list->mUnk_08++;
+    if (trailNode == NULL) {
+        if (list->mUnk_04) {
+            LinkListNodeAfter(mgr, list->mUnk_04, leadNode);
+        } else {
+            leadNode->mUnk_00 = leadNode;
+            leadNode->mUnk_04 = leadNode;
+            list->mUnk_00 = leadNode;
+        }
+        list->mUnk_04 = leadNode;
+        return list->mUnk_04;
+    }
+    if (leadNode == NULL) {
+        if (list->mUnk_00) {
+            LinkListNodeAfter(mgr, list->mUnk_00, trailNode);
+        } else {
+            trailNode->mUnk_00 = trailNode;
+            trailNode->mUnk_04 = trailNode;
+            list->mUnk_04 = trailNode;
+        }
+        list->mUnk_00 = trailNode;
+        return list->mUnk_00;
+    }
+    LinkListNodeAfter(mgr, leadNode, trailNode);
+    return trailNode;
 }
 
 #pragma thumb on
 
-Unk0209b118 *func_0209b118(void *a, Unk0209b118B *b, Unk0209b118 *c) {
-    b->mUnk_08 = b->mUnk_08 - 1;
-    if (b->mUnk_08 != 0) {
-        Unk0209b118 *p = b->mUnk_00;
-        if (p == c) {
-            b->mUnk_00 = p->mUnk_04;
+Unk0209b118 *RemoveListNode(void *mgr, Unk0209b118B *list, Unk0209b118 *node) {
+    list->mUnk_08 = list->mUnk_08 - 1;
+    if (list->mUnk_08 != 0) {
+        Unk0209b118 *end = list->mUnk_00;
+        if (end == node) {
+            list->mUnk_00 = end->mUnk_04;
         }
-        p = b->mUnk_04;
-        if (p == c) {
-            b->mUnk_04 = p->mUnk_00;
+        end = list->mUnk_04;
+        if (end == node) {
+            list->mUnk_04 = end->mUnk_00;
         }
-        c->mUnk_04->mUnk_00 = c->mUnk_00;
-        c->mUnk_00->mUnk_04 = c->mUnk_04;
+        node->mUnk_04->mUnk_00 = node->mUnk_00;
+        node->mUnk_00->mUnk_04 = node->mUnk_04;
     } else {
-        b->mUnk_00 = 0;
-        b->mUnk_04 = 0;
+        list->mUnk_00 = NULL;
+        list->mUnk_04 = NULL;
     }
-    return c;
+    return node;
 }
 
 #pragma thumb off
@@ -151,12 +153,12 @@ Unk0209b118 *func_0209b118(void *a, Unk0209b118B *b, Unk0209b118 *c) {
 
 #pragma thumb on
 
-Unk0209b118 *func_0209b108(void *a, Unk0209b118B *b, Unk0209b118 *c) {
-    return func_0209b150(a, b, c, 0);
+Unk0209b118 *func_0209b108(void *mgr, Unk0209b118B *list, Unk0209b118 *node) {
+    return InsertListNode(mgr, list, node, NULL);
 }
 
 #pragma thumb on
 
-Unk0209b118 *func_0209b0fc(void *a, Unk0209b118B *b) {
-    return func_0209b118(a, b, b->mUnk_04);
+Unk0209b118 *func_0209b0fc(void *mgr, Unk0209b118B *list) {
+    return RemoveListNode(mgr, list, list->mUnk_04);
 }

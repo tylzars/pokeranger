@@ -31,10 +31,10 @@ void func_020a7828(UnkStruct_020a7828 *a) {
     s32 k;
     u32 e;
     Unk02001af4 *f;
-    a->mUnk_2ea = 1;
+    a->mUnk_2ea = TRUE;
     v = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_000] * 0x9f0 + 0x60d4));
     for (i = 0; i < 8; i++) {
-        a->mUnk_378[i].mUnk_09 = 0;
+        a->mUnk_378[i].mUnk_09 = FALSE;
     }
 
     s.mUnk_000 = 2;
@@ -73,6 +73,7 @@ void func_020a7828(UnkStruct_020a7828 *a) {
     func_02070814(data_020f4724, 0);
     c = a->mUnk_014;
     while (c->mUnk_00 != 3) {
+// runs the set-up commands up to the start command, then creates the map
         switch (c->mUnk_00) {
             case 1:
                 s.mUnk_000 = c->mUnk_04;
@@ -109,16 +110,16 @@ void func_020a7828(UnkStruct_020a7828 *a) {
 
             case 11:
                 if (c->mUnk_02 == 16) {
-                    a->mUnk_2eb = 1;
-                    a->mUnk_2ec = 0;
+                    a->mUnk_2eb = TRUE;
+                    a->mUnk_2ec = FALSE;
                     s.mUnk_01c = c->mUnk_04 * 60;
                 } else if (c->mUnk_02 == 17) {
-                    a->mUnk_2eb = 0;
-                    a->mUnk_2ec = 0;
+                    a->mUnk_2eb = FALSE;
+                    a->mUnk_2ec = FALSE;
                     s.mUnk_01c = 0x1734;
                 } else if (c->mUnk_02 == 62) {
-                    a->mUnk_2eb = 1;
-                    a->mUnk_2ec = 1;
+                    a->mUnk_2eb = TRUE;
+                    a->mUnk_2ec = TRUE;
                     s.mUnk_01c = c->mUnk_04 * 60;
                     s.mUnk_020[1] = 1;
                 }
@@ -136,14 +137,14 @@ void func_020a7828(UnkStruct_020a7828 *a) {
 
             case 15:
                 if (c->mUnk_02 == 16) {
-                    a->mUnk_2ed = 1;
+                    a->mUnk_2ed = TRUE;
                     k = c->mUnk_04;
                     if (k <= 0) {
                         k = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_000] * 0x9f0 + 0x60d8));
                     }
                     func_0207089c(data_020f4724, k, k);
                 } else if (c->mUnk_02 == 17) {
-                    a->mUnk_2ed = 0;
+                    a->mUnk_2ed = FALSE;
                 } else if (c->mUnk_02 == 91) {
                     k = c->mUnk_04;
                     if (k == 0) {
@@ -163,17 +164,17 @@ void func_020a7828(UnkStruct_020a7828 *a) {
             case 16:
                 if (c->mUnk_02 == 16) {
                     s.mUnk_020[6] = 1;
-                    a->mUnk_2ee = 1;
+                    a->mUnk_2ee = TRUE;
                 } else if (c->mUnk_02 == 17) {
                     s.mUnk_020[6] = 0;
-                    a->mUnk_2ee = 0;
+                    a->mUnk_2ee = FALSE;
                 }
                 c++;
                 break;
 
             case 12:
                 if (c->mUnk_02 == 2 || c->mUnk_02 == 35) {
-                    n = func_020a7420(a, c->mUnk_02, c->mUnk_04, b, c->mUnk_0c);
+                    n = PickTrialSpawns(a, c->mUnk_02, c->mUnk_04, b, c->mUnk_0c);
                     for (j = 0; j < n; j++) {
                         if (s.mUnk_02e < 8) {
                             s.mUnk_034[s.mUnk_02e].mUnk_00 = b[j].mUnk_00;
@@ -195,7 +196,7 @@ void func_020a7828(UnkStruct_020a7828 *a) {
                         a->mUnk_340 = 0;
                         a->mUnk_342 = c->mUnk_08;
                     } else {
-                        a->mUnk_33c = 0;
+                        a->mUnk_33c = NULL;
                     }
                 } else if (c->mUnk_02 == 37) {
                     if (c->mUnk_08 > 0) {
@@ -204,10 +205,10 @@ void func_020a7828(UnkStruct_020a7828 *a) {
                         a->mUnk_364 = c->mUnk_08;
                         a->mUnk_366 = c->mUnk_0c;
                     } else {
-                        a->mUnk_360 = 0;
+                        a->mUnk_360 = NULL;
                     }
                 } else if (c->mUnk_02 == 30) {
-                    n = func_020a7420(a, c->mUnk_02, c->mUnk_04, d, c->mUnk_0c);
+                    n = PickTrialSpawns(a, c->mUnk_02, c->mUnk_04, d, c->mUnk_0c);
                     for (j = 0; j < n; j++) {
                         if (s.mUnk_02e < 32) {
                             s.mUnk_134[s.mUnk_030].mUnk_00 = d[j].mUnk_00;
@@ -276,7 +277,7 @@ void func_020a7828(UnkStruct_020a7828 *a) {
             case 24:
                 i = c->mUnk_00 - 22;
                 if (c->mUnk_02 == 66) {
-                    a->mUnk_378[i - 1].mUnk_09 = 1;
+                    a->mUnk_378[i - 1].mUnk_09 = TRUE;
                 }
                 c++;
                 break;
@@ -286,7 +287,7 @@ void func_020a7828(UnkStruct_020a7828 *a) {
                 if (c != n2) {
                     c = n2;
                 } else {
-                    n2 = func_020a7f7c(a, c);
+                    n2 = ExecTrialMapCommands(a, c);
                     if (c != n2) {
                         c = n2;
                     } else {
@@ -309,10 +310,10 @@ void func_020a7828(UnkStruct_020a7828 *a) {
     a->mUnk_374 = s.mUnk_02e;
     j = 0;
     q = *a->mUnk_318->func_v10();
-    while (q != 0) {
+    while (q != NULL) {
         k = a->mUnk_374 - j - 1;
         func_02007830(&a->mUnk_378[k].mUnk_00, q);
-        a->mUnk_378[k].mUnk_08 = 0;
+        a->mUnk_378[k].mUnk_08 = FALSE;
         if (a->mUnk_378[k].mUnk_09 != 0) {
             func_02002e00(data_020f1884, q);
             a->mUnk_378[k].mUnk_0c = q->vfunc_130()->x;
@@ -322,7 +323,7 @@ void func_020a7828(UnkStruct_020a7828 *a) {
         q = (Unk02003260A *) q->mUnk_490;
     }
 
-    a->mUnk_2f5 = 1;
+    a->mUnk_2f5 = TRUE;
 }
 
 #pragma thumb off

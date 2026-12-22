@@ -13,9 +13,9 @@ struct Unk0209b118B {
     /* 0x08 */ s32 mUnk_08;
 };
 
-Unk0209b118 *func_0209b118(void *a, Unk0209b118B *b, Unk0209b118 *c);
+Unk0209b118 *RemoveListNode(void *mgr, Unk0209b118B *list, Unk0209b118 *node);
 
-Unk0209b118 *func_0209b0fc(void *a, Unk0209b118B *b);
+Unk0209b118 *func_0209b0fc(void *mgr, Unk0209b118B *list);
 
 struct Unk0209b1a4B {
     /* 0x00 */ u32 mUnk_00;
@@ -41,13 +41,13 @@ struct Unk0209b1a4 : public Unk0209b118B {
     /* 0x46a */ u8 pad_46a[0x2];
 };
 
-void func_0209b1a4(void *a, Unk0209b118 *b, Unk0209b118 *c);
-u32 func_0209b1b4(Unk0209b1a4 *a, s32 b);
-u32 *func_0209b1c8(Unk0209b1a4 *a, s32 b);
+void LinkListNodeAfter(void *mgr, Unk0209b118 *prevNode, Unk0209b118 *node);
+u32 GetScriptSize(Unk0209b1a4 *mgr, s32 scriptId);
+u32 *GetScriptCode(Unk0209b1a4 *mgr, s32 scriptId);
 
-Unk0209b118 *func_0209b150(void *a, Unk0209b118B *b, Unk0209b118 *c, Unk0209b118 *d);
+Unk0209b118 *InsertListNode(void *mgr, Unk0209b118B *list, Unk0209b118 *leadNode, Unk0209b118 *trailNode);
 
-Unk0209b118 *func_0209b108(void *a, Unk0209b118B *b, Unk0209b118 *c);
+Unk0209b118 *func_0209b108(void *mgr, Unk0209b118B *list, Unk0209b118 *node);
 
 #include "main/code_020588cc.h"
 #include "main/code_02003260G.h"
@@ -55,8 +55,8 @@ Unk0209b118 *func_0209b108(void *a, Unk0209b118B *b, Unk0209b118 *c);
 #include "main/code_02096248.h"
 #include "main/code_02002970.h"
 
-struct Unk0209b244C : public Unk02003260G {
-    Unk0209b244C() {
+struct ThreadOwnerRef : public Unk02003260G {
+    ThreadOwnerRef() {
         mUnk_00 = 0;
     }
 };
@@ -91,7 +91,7 @@ struct Unk0209b244B {
     /* 13c */ s32 mUnk_13c;
     /* 140 */ u8 pad_140[0x10];
     /* 150 */ s32 mUnk_150;
-    /* 154 */ Unk0209b244C mUnk_154;
+    /* 154 */ ThreadOwnerRef mUnk_154;
     /* 15c */ s32 mUnk_15c;
     /* 160 */ s32 mUnk_160;
     /* 164 */ s32 mUnk_164;
@@ -105,12 +105,12 @@ struct Unk0209b244B {
     /* 19c */ s32 mUnk_19c;
 };
 
-void func_0209b244(Unk0209b1a4 *a, Unk0209b244B *b, s32 c);
+void func_0209b244(Unk0209b1a4 *mgr, Unk0209b244B *thread, s32 scriptId);
 
-s32 func_0209b1dc(Unk0209b1a4 *a, s32 b);
-s32 func_0209b1e4(Unk0209b1a4 *a, s32 b);
+s32 func_0209b1dc(Unk0209b1a4 *mgr, s32 index);
+s32 func_0209b1e4(Unk0209b1a4 *mgr, s32 threadNo);
 
 #include "main/code_02003260.h"
 
-void func_0209b284(Unk0209b1a4 *a, Unk0209b118 *b);
-Unk0209b244B *func_0209b2a4(Unk0209b1a4 *a, s32 b, Unk02003260A *c, u32 d);
+void func_0209b284(Unk0209b1a4 *mgr, Unk0209b118 *thread);
+Unk0209b244B *func_0209b2a4(Unk0209b1a4 *mgr, s32 scriptId, Unk02003260A *owner, u32 runByMgr);

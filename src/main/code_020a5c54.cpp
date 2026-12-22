@@ -28,11 +28,11 @@
 
 Unk020a5c54 *data_020f4fb8;
 
-s32 func_020a6038() {
-    if (data_020f398c != 0) {
-        return 1;
+BOOL IsSpeciesTableLoaded() {
+    if (data_020f398c != NULL) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 #pragma thumb off
@@ -40,56 +40,57 @@ s32 func_020a6038() {
 
 #pragma thumb on
 
-void func_020a5fa8(Unk020f4fb4 *a, s32 b, s32 c) {
-    if (func_020a6038() != 0) {
-        if (a->mUnk_0c == -1) {
-            func_020a604c(a);
+// unless the last argument is set, the number names a species and its stream is played
+void func_020a5fa8(Unk020f4fb4 *stream, s32 number, s32 isStreamNo) {
+    if (IsSpeciesTableLoaded() != 0) {
+        if (stream->mUnk_0c == -1) {
+            InitStreamHeap(stream);
         }
-        if (c == 0) {
-            b = data_020f398c->mUnk_00[b].mUnk_00->mUnk_22 - 1;
+        if (isStreamNo == 0) {
+            number = data_020f398c->mUnk_00[number].mUnk_00->mUnk_22 - 1;
         }
         func_020b7ccc((s32) data_020f500c);
-        if (((u8 *) func_020bdf8c(b))[6] == 2) {
-            func_020c104c((NNSSndStrmPlayer **) a, -1, -1, b, 0);
+        if (((u8 *) func_020bdf8c(number))[6] == 2) {
+            func_020c104c((NNSSndStrmPlayer **) stream, -1, -1, number, 0);
         } else {
-            func_020c104c((NNSSndStrmPlayer **) a, a->mUnk_10, -1, b, 0);
-            if (a->mUnk_10 == 0) {
-                a->mUnk_10 = 1;
+            func_020c104c((NNSSndStrmPlayer **) stream, stream->mUnk_10, -1, number, 0);
+            if (stream->mUnk_10 == 0) {
+                stream->mUnk_10 = 1;
             } else {
-                a->mUnk_10 = 0;
+                stream->mUnk_10 = 0;
             }
-            func_020c0fb8((NNSSndStrmPlayer **) a, a->mUnk_14, 0);
+            func_020c0fb8((NNSSndStrmPlayer **) stream, stream->mUnk_14, 0);
         }
     }
 }
 
-s32 func_020a5f7c(Unk020f4fb4 *a) {
-    if (a->mUnk_0c != -1) {
+BOOL IsStreamPlaying(Unk020f4fb4 *stream) {
+    if (stream->mUnk_0c != -1) {
         func_020b7ccc((s32) data_020f500c);
-        if (func_020c0f48((NNSSndStrmPlayer **) a) != 0) {
-            return 1;
+        if (func_020c0f48((NNSSndStrmPlayer **) stream) != 0) {
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020a5f58(Unk020f4fb4 *a, s32 b) {
-    if (a->mUnk_0c != -1) {
+void func_020a5f58(Unk020f4fb4 *stream, s32 fadeFrames) {
+    if (stream->mUnk_0c != -1) {
         func_020b7ccc((s32) data_020f500c);
-        func_020c1004(b);
+        func_020c1004(fadeFrames);
     }
 }
 
-void func_020a5f3c(Unk020f4fb4 *a, s32 b) {
-    if (b < 0) {
-        b = 0;
+void func_020a5f3c(Unk020f4fb4 *stream, s32 volume) {
+    if (volume < 0) {
+        volume = 0;
     }
-    if (b > 127) {
-        b = 127;
+    if (volume > 127) {
+        volume = 127;
     }
-    a->mUnk_14 = b;
-    func_020c0fb8((NNSSndStrmPlayer **) a, a->mUnk_14, 0);
+    stream->mUnk_14 = volume;
+    func_020c0fb8((NNSSndStrmPlayer **) stream, stream->mUnk_14, 0);
 }
 
 static inline s32 func_020a5ec8_inline(FSFile *f) {
@@ -100,98 +101,98 @@ static inline u32 func_020a5ec8_inline2(FSFile *f, s32 n) {
     return func_020b4554(f) * n;
 }
 
-Unk020a5c54 *func_020a5ec8(Unk020a5c54 *a) {
-    FSFile f;
-    func_020cbe2c(&f);
-    func_020b45b8(&f, "snd_waza.sad");
-    a->mUnk_08 = (u8 *) func_020b20e8(func_020a5ec8_inline2(&f, 1));
-    func_020b44a0(&f, a->mUnk_08, 0);
-    a->mUnk_14c = 0x7f;
-    a->mUnk_150 = 0;
-    data_020f4fb8 = a;
-    func_020a5df4(a);
-    if (func_020a5ec8_inline(&f) != 0) {
-        FS_CloseFile(&f);
+Unk020a5c54 *func_020a5ec8(Unk020a5c54 *waza) {
+    FSFile file;
+    func_020cbe2c(&file);
+    func_020b45b8(&file, "snd_waza.sad");
+    waza->mUnk_08 = (u8 *) func_020b20e8(func_020a5ec8_inline2(&file, 1));
+    func_020b44a0(&file, waza->mUnk_08, 0);
+    waza->mUnk_14c = 0x7f;
+    waza->mUnk_150 = FALSE;
+    data_020f4fb8 = waza;
+    InitWazaSoundPlayers(waza);
+    if (func_020a5ec8_inline(&file) != 0) {
+        FS_CloseFile(&file);
     }
-    return a;
+    return waza;
 }
 
-Unk020a5c54 *func_020a5e8c(Unk020a5c54 *a) {
+Unk020a5c54 *func_020a5e8c(Unk020a5c54 *waza) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        NNS_SndHandleReleaseSeq(&a->mUnk_134[i]);
-        func_020b20b0(a->mUnk_0c[i]);
+        NNS_SndHandleReleaseSeq(&waza->mUnk_134[i]);
+        func_020b20b0(waza->mUnk_0c[i]);
     }
-    func_020b20b0(a->mUnk_08);
-    data_020f4fb8 = 0;
-    return a;
+    func_020b20b0(waza->mUnk_08);
+    data_020f4fb8 = NULL;
+    return waza;
 }
 
-void func_020a5df4(Unk020a5c54 *a) {
+void InitWazaSoundPlayers(Unk020a5c54 *sounds) {
     s32 i;
-    s32 l1 = 0;
-    s32 l2 = 0;
-    s32 l3 = 0;
+    s32 zeroGroup = 0;
+    s32 zeroFlag = 0;
+    s32 zeroPlayer = 0;
     for (i = 0; i < 2; i++) {
         NNSSndArc *arc;
-        a->mUnk_0c[i] = func_020b20e8(0x6f00);
-        a->mUnk_14[i] = NNS_SndHeapCreate((void *) (((u32) a->mUnk_0c[i] + 31) & ~31), 0x6ee0);
-        arc = (NNSSndArc *) a->mUnk_1c[i];
-        func_020be3c4((Unk020f5a6c *) arc, (const u8 *) "waza.sad", a->mUnk_14[i], l1);
+        sounds->mUnk_0c[i] = func_020b20e8(0x6f00);
+        sounds->mUnk_14[i] = NNS_SndHeapCreate((void *) (((u32) sounds->mUnk_0c[i] + 31) & ~31), 0x6ee0);
+        arc = (NNSSndArc *) sounds->mUnk_1c[i];
+        func_020be3c4((Unk020f5a6c *) arc, (const u8 *) "waza.sad", sounds->mUnk_14[i], zeroGroup);
         NNS_SndArcSetCurrent(arc);
-        NNS_SndArcPlayerSetup(a->mUnk_14[i]);
-        func_020be1a8((Unk020f5a6c *) arc, a->mUnk_14[i], l2);
-        func_020bf404(l3, a->mUnk_14[i]);
-        func_020bd28c(&a->mUnk_134[i]);
-        a->mUnk_13c[i] = NNS_SndHeapSaveState(a->mUnk_14[i]);
+        NNS_SndArcPlayerSetup(sounds->mUnk_14[i]);
+        func_020be1a8((Unk020f5a6c *) arc, sounds->mUnk_14[i], zeroFlag);
+        func_020bf404(zeroPlayer, sounds->mUnk_14[i]);
+        func_020bd28c(&sounds->mUnk_134[i]);
+        sounds->mUnk_13c[i] = NNS_SndHeapSaveState(sounds->mUnk_14[i]);
     }
-    a->mUnk_04 = 0;
-    a->mUnk_00 = 0;
+    sounds->mUnk_04 = 0;
+    sounds->mUnk_00 = 0;
 }
 
 #pragma thumb on
 
-s32 func_020a5d50(Unk020a5c54 *a, u32 b, s32 c) {
-    s32 i = a->mUnk_04;
-    a->mUnk_04 = i + 1;
-    if (a->mUnk_04 == 2) {
-        a->mUnk_04 = 0;
+s32 PlayWazaSoundEx(Unk020a5c54 *waza, u32 soundId, s32 volume) {
+    s32 i = waza->mUnk_04;
+    waza->mUnk_04 = i + 1;
+    if (waza->mUnk_04 == 2) {
+        waza->mUnk_04 = 0;
     }
-    a->mUnk_00++;
-    if (a->mUnk_00 == 0) {
-        a->mUnk_00 = 1;
+    waza->mUnk_00++;
+    if (waza->mUnk_00 == 0) {
+        waza->mUnk_00 = 1;
     }
-    NNS_SndArcSetCurrent((NNSSndArc *) a->mUnk_1c[i]);
-    NNSSndSeqPlayer **h = &a->mUnk_134[i];
-    NNS_SndPlayerStopSeq(h, 0);
-    NNS_SndHeapLoadState(a->mUnk_14[i], a->mUnk_13c[i]);
-    b &= 0xff;
-    func_020bf3cc(a->mUnk_08[b], a->mUnk_14[i]);
-    NNS_SndArcPlayerStartSeqArcEx(h, i + 10, -1, -1, 0, b);
-    NNS_SndPlayerSetVolume(h, c);
-    a->mUnk_144[i] = a->mUnk_00;
-    return a->mUnk_00;
+    NNS_SndArcSetCurrent((NNSSndArc *) waza->mUnk_1c[i]);
+    NNSSndSeqPlayer **seqPlayer = &waza->mUnk_134[i];
+    NNS_SndPlayerStopSeq(seqPlayer, 0);
+    NNS_SndHeapLoadState(waza->mUnk_14[i], waza->mUnk_13c[i]);
+    soundId &= 0xff;
+    func_020bf3cc(waza->mUnk_08[soundId], waza->mUnk_14[i]);
+    NNS_SndArcPlayerStartSeqArcEx(seqPlayer, i + 10, -1, -1, 0, soundId);
+    NNS_SndPlayerSetVolume(seqPlayer, volume);
+    waza->mUnk_144[i] = waza->mUnk_00;
+    return waza->mUnk_00;
 }
 
 #pragma thumb on
 
-s32 func_020a5d28(Unk020a5c54 *a, s32 b) {
-    if (a->mUnk_150 != 0) {
-        return func_020a5d50(a, b, 0x7f);
+s32 func_020a5d28(Unk020a5c54 *waza, s32 soundId) {
+    if (waza->mUnk_150 != 0) {
+        return PlayWazaSoundEx(waza, soundId, 0x7f);
     } else {
-        return func_020a5d50(a, b, a->mUnk_14c);
+        return PlayWazaSoundEx(waza, soundId, waza->mUnk_14c);
     }
 }
 
 #pragma thumb on
 
-void func_020a5ce0(Unk020a5c54 *a, s32 b) {
+void func_020a5ce0(Unk020a5c54 *waza, s32 serial) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (b == a->mUnk_144[i]) {
-            a->mUnk_144[i] = 0;
-            NNS_SndArcSetCurrent((NNSSndArc *) a->mUnk_1c[i]);
-            NNS_SndPlayerStopSeq(&a->mUnk_134[i], 0);
+        if (serial == waza->mUnk_144[i]) {
+            waza->mUnk_144[i] = 0;
+            NNS_SndArcSetCurrent((NNSSndArc *) waza->mUnk_1c[i]);
+            NNS_SndPlayerStopSeq(&waza->mUnk_134[i], 0);
             return;
         }
     }
@@ -199,28 +200,28 @@ void func_020a5ce0(Unk020a5c54 *a, s32 b) {
 
 #pragma thumb on
 
-void func_020a5cac(Unk020a5c54 *a, s32 b) {
+void func_020a5cac(Unk020a5c54 *waza, s32 fadeFrames) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        NNS_SndArcSetCurrent((NNSSndArc *) a->mUnk_1c[i]);
-        NNS_SndPlayerStopSeq(&a->mUnk_134[i], b);
+        NNS_SndArcSetCurrent((NNSSndArc *) waza->mUnk_1c[i]);
+        NNS_SndPlayerStopSeq(&waza->mUnk_134[i], fadeFrames);
     }
 }
 
 #pragma thumb on
 
-s32 func_020a5c54(Unk020a5c54 *a) {
+s32 func_020a5c54(Unk020a5c54 *waza) {
     s32 i;
     s32 z = 0;
     for (i = 0; i < 2; i++) {
-        if (a->mUnk_144[i] == 0) {
-            return 1;
+        if (waza->mUnk_144[i] == 0) {
+            return TRUE;
         }
-        NNS_SndArcSetCurrent((NNSSndArc *) a->mUnk_1c[i]);
-        s32 r = (a->mUnk_134[i] != 0) ? 1 : z;
-        if (r == 0) {
-            return 1;
+        NNS_SndArcSetCurrent((NNSSndArc *) waza->mUnk_1c[i]);
+        s32 playing = (waza->mUnk_134[i] != 0) ? 1 : z;
+        if (playing == 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

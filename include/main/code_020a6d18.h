@@ -6,10 +6,10 @@ struct Unk020a7828D;
 struct Unk020f4fbcD;
 struct UnkStruct_020a7828;
 
-s32 func_020a6d18(UnkStruct_020a7828 *a);
-void func_020a71a4(UnkStruct_020a7828 *a, u16 b, u16 c, s32 d, s32 e, s32 f);
-void func_020a7268(UnkStruct_020a7828 *a);
-s32 func_020a7420(UnkStruct_020a7828 *a, u16 b, s32 c, Unk020a7828D *d, s32 e);
+BOOL UpdateTrialConditions(UnkStruct_020a7828 *trial);
+void func_020a71a4(UnkStruct_020a7828 *trial, u16 kind, u16 variant, s32 arg1, s32 arg2, s32 arg3);
+void UpdateTrialSpawns(UnkStruct_020a7828 *trial);
+s32 PickTrialSpawns(UnkStruct_020a7828 *trial, u16 variant, s32 spawnId, Unk020a7828D *picks, s32 count);
 
 typedef struct Unk020f4fbcC {
     /* 0 */ Unk020f4fbcD *mUnk_00;
@@ -17,10 +17,10 @@ typedef struct Unk020f4fbcC {
     /* 6 */ u16 mUnk_06;
 } Unk020f4fbcC;
 
-s32 func_020a74f0(UnkStruct_020a7828 *a, Unk020f4fbcC *b, Unk020a7828D *c, s32 d);
-s32 func_020a7638(UnkStruct_020a7828 *a, Unk020f4fbcC *b, Unk020a7828D *c, s32 d);
-void func_020a7714(UnkStruct_020a7828 *a);
-void func_020a77a8(UnkStruct_020a7828 *a);
+s32 PickUnusedGroupEntries(UnkStruct_020a7828 *trial, Unk020f4fbcC *group, Unk020a7828D *picks, s32 count);
+s32 PickGroupEntries(UnkStruct_020a7828 *trial, Unk020f4fbcC *group, Unk020a7828D *picks, s32 count);
+void func_020a7714(UnkStruct_020a7828 *trial);
+void func_020a77a8(UnkStruct_020a7828 *trial);
 
 typedef struct Unk020f4fbcD {
     /* 00 */ u16 mUnk_00;
