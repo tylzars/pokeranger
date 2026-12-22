@@ -14,7 +14,7 @@ Unk02061324B *func_0206136c(Unk02061324B *a) {
 
 Unk02061324B *func_0206137c(Unk02061324B *a, Map *b) {
     a->mUnk_00 = b;
-    func_020b6494((Unk020b6494 *) &a->mUnk_04);
+    func_020b6494(&a->mUnk_04);
     a->mUnk_14 = 0;
     a->mUnk_24 = 0;
     a->mUnk_28 = 0;

@@ -33,10 +33,10 @@ void func_020b5530(Unk020b5504 *a) {
         do {
             c = b->mUnk_0c;
             if (b->mUnk_04 != 0) {
-                func_020b54bc((Unk020b54bc *) b->mUnk_04);
+                func_020b54bc(b->mUnk_04);
                 func_020b5354(&a->mUnk_2814, b->mUnk_04, 1, 1);
             }
-            func_020b64ec((Unk020b6494 *) b, 0);
+            func_020b64ec(b, 0);
             b->mUnk_0c = a->mUnk_0008;
             if (a->mUnk_0008 != 0) {
                 a->mUnk_0008->mUnk_08 = b;

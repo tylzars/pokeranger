@@ -2,9 +2,9 @@
 
 #pragma thumb off
 
-Unk020b54bc *func_020b54bc(Unk020b54bc *a) {
-    Unk020b54bc *p = a->mUnk_08;
-    Unk020b54bc *o = a->mUnk_10;
+Unk020b5214B *func_020b54bc(Unk020b5214B *a) {
+    Unk020b5214B *p = a->mUnk_08;
+    Unk020b5214 *o = a->mUnk_10;
     if (p != 0) {
         p->mUnk_0c = a->mUnk_0c;
     }

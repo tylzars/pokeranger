@@ -1,8 +1,9 @@
 #include "main/code_020b6494.h"
+#include "main/code_020b5504.h"
 
 #pragma thumb off
 
-void func_020b64ec(Unk020b6494 *a, u32 b) {
+void func_020b64ec(Unk020b5504B *a, Unk020b5214B *b) {
     a->mUnk_04 = b;
     a->mUnk_00 = 0;
     a->mUnk_0c = 0;
@@ -10,14 +11,14 @@ void func_020b64ec(Unk020b6494 *a, u32 b) {
     a->mUnk_10 = 0;
 }
 
-u32 func_020b64cc(Unk020b6494 *a) {
+u32 func_020b64cc(Unk020b5504B *a) {
     if (a->mUnk_00 < 0xffff) {
         a->mUnk_00 = a->mUnk_00 + 1;
     }
     return a->mUnk_00;
 }
 
-u32 func_020b64b4(Unk020b6494 *a) {
+u32 func_020b64b4(Unk020b5504B *a) {
     if (a->mUnk_00 != 0) {
         a->mUnk_00 = a->mUnk_00 - 1;
     }

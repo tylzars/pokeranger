@@ -54,7 +54,7 @@ static inline Unk020519ccH *func_ov013_02104588_inline(void *p) {
 }
 
 inline Billboard::Billboard() {
-    func_020b6494((Unk020b6494 *) &mUnk_3c);
+    func_020b6494(&mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);

@@ -10,13 +10,13 @@
 #pragma thumb off
 
 void func_020b5bdc(Unk020b5504B *a) {
-    func_020b64ec((Unk020b6494 *) a, 0);
+    func_020b64ec(a, 0);
 }
 
 Unk020b5504B *func_020b5ba8(Unk020b5504B *a) {
     Unk020b5214B *p = a->mUnk_04;
     if (p != 0) {
-        func_020b54bc((Unk020b54bc *) p);
+        func_020b54bc(p);
         ::operator delete(p);
     }
     return a;

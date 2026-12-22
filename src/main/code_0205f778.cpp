@@ -188,7 +188,7 @@ Unk0205f778C *func_0205fbb4(Unk0205f778C *a) {
 
 Unk0205f778C *func_0205fbc4(Unk0205f778C *a, Map *b) {
     a->mUnk_00 = b;
-    func_020b6494((Unk020b6494 *) &a->mUnk_04);
+    func_020b6494(&a->mUnk_04);
     a->mUnk_10 = 7;
     a->mUnk_14 = 7;
     a->mUnk_19 = 0;
@@ -336,7 +336,7 @@ Unk0205f778D *func_0205fee8(Unk0205f778D *a) {
 
 Unk0205f778D *func_0205fef8(Unk0205f778D *a, Map *b) {
     a->mUnk_00 = b;
-    func_020b6494((Unk020b6494 *) &a->mUnk_04);
+    func_020b6494(&a->mUnk_04);
     a->mUnk_10 = 0;
     a->mUnk_11 = 0;
     a->mUnk_14 = 0x40000;

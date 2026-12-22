@@ -12,7 +12,7 @@ Unk020b5214B **func_0201cf80(Unk0201cf54 *a, u32 b, s32 c) {
     if (x == 0) {
         return 0;
     }
-    func_020b54bc((Unk020b54bc *) x);
+    func_020b54bc(x);
     if (c != 0) {
         y = func_020b5354(&a->mUnk_000, x, b, 0x20);
     } else {
@@ -35,7 +35,7 @@ Unk020b5214B **func_0201cf80(Unk0201cf54 *a, u32 b, s32 c) {
 void func_0201cf54(Unk0201cf54 *a, Unk020b5214B **b) {
     if (b != 0) {
         if (*b != 0) {
-            func_020b54bc((Unk020b54bc *) *b);
+            func_020b54bc(*b);
             func_020b5354(&a->mUnk_020, *b, 1, 1);
         }
         *b = 0;

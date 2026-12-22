@@ -1,9 +1,10 @@
 #include "main/code_020b567c.h"
+#include "main/code_020b5504.h"
 
 #pragma thumb off
 
-void func_020b567c(Unk020b567c *a, Unk020b567cB *b) {
-    Unk020b567cB *p = b->mUnk_0c;
+void func_020b567c(Unk020b567c *a, Unk020b5504B *b) {
+    Unk020b5504B *p = b->mUnk_0c;
     if (p != 0) {
         p->mUnk_08 = b->mUnk_08;
     }
@@ -11,13 +12,13 @@ void func_020b567c(Unk020b567c *a, Unk020b567cB *b) {
     if (p != 0) {
         p->mUnk_0c = b->mUnk_0c;
     }
-    if (a->mUnk_04 == b) {
-        a->mUnk_04 = b->mUnk_0c;
+    if (a->mUnk_0004 == b) {
+        a->mUnk_0004 = b->mUnk_0c;
     }
-    b->mUnk_0c = a->mUnk_0c;
+    b->mUnk_0c = a->mUnk_000c;
     if (b->mUnk_0c != 0) {
         b->mUnk_0c->mUnk_08 = b;
     }
     b->mUnk_08 = 0;
-    a->mUnk_0c = b;
+    a->mUnk_000c = b;
 }

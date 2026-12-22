@@ -12,7 +12,7 @@
 #include "ov013/code_020fa3a0_ov013.h"
 
 inline Billboard::Billboard() {
-    func_020b6494((Unk020b6494 *) &mUnk_3c);
+    func_020b6494(&mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);

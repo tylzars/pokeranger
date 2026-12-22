@@ -297,7 +297,7 @@ Unk0205e7f4 *func_0205ed54(Unk0205e7f4 *a, Map *b) {
     a->mUnk_04 = 0;
     a->mUnk_06 = 0;
     a->mUnk_08 = 0;
-    func_020b6494((Unk020b6494 *) &a->mUnk_0c);
+    func_020b6494(&a->mUnk_0c);
     a->mUnk_1c = 0;
     a->mUnk_18 = a->mUnk_00->mUnk_0358;
     func_0205ebf0(a);

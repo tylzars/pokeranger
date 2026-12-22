@@ -1,4 +1,5 @@
 #include "main/code_020b60f8.h"
+#include "main/code_020b5504.h"
 #include "main/code_020b6714.h"
 #include "main/code_02074ad4.h"
 #include "code_020c5678.h"
@@ -7,7 +8,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-void func_020b60f8(Unk020b60f8 *a, Unk020b60f8C *b, s32 c, s32 d, u32 e, Unk020b60f8B *f, s32 g) {
+void func_020b60f8(Unk020b60f8 *a, Unk020b5504B *b, s32 c, s32 d, u32 e, Unk020b60f8B *f, s32 g) {
     u32 h = b->mUnk_04->mUnk_00;
     if (!(a->mUnk_00 & 0x10)) {
         func_020b6750(data_020f5008, 0x84);

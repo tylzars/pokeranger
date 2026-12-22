@@ -1,18 +1,19 @@
 #include "main/code_020b589c.h"
+#include "main/code_020b5504.h"
 #include "main/code_020b54bc.h"
 #include "main/code_020b6494.h"
 
 #pragma thumb off
 
-Unk020b5d48B *func_020b5958(Unk020b56d0 *a, u32 b) {
+Unk020b5504B *func_020b5958(Unk020b567c *a, u32 b) {
     Unk020b5214B *x = a->mUnk_2814.mUnk_08;
     Unk020b5214B *y;
-    Unk020b5d48B *p;
+    Unk020b5504B *p;
 
     if (x == 0) {
         return 0;
     }
-    func_020b54bc((Unk020b54bc *) x);
+    func_020b54bc(x);
     y = func_020b5354(&a->mUnk_2824, x, b, 16);
     if (y == 0) {
         func_020b5354(&a->mUnk_2814, x, 1, 1);
@@ -23,7 +24,7 @@ Unk020b5d48B *func_020b5958(Unk020b56d0 *a, u32 b) {
     if (a->mUnk_0008 != 0) {
         a->mUnk_0008->mUnk_08 = 0;
     }
-    func_020b64ec((Unk020b6494 *) p, (u32) y);
+    func_020b64ec(p, y);
     p->mUnk_0c = a->mUnk_0000;
     if (a->mUnk_0000 != 0) {
         a->mUnk_0000->mUnk_08 = p;
@@ -33,15 +34,15 @@ Unk020b5d48B *func_020b5958(Unk020b56d0 *a, u32 b) {
     return p;
 }
 
-Unk020b5d48B *func_020b589c(Unk020b56d0 *a, u32 b) {
+Unk020b5504B *func_020b589c(Unk020b567c *a, u32 b) {
     Unk020b5214B *x = a->mUnk_2814.mUnk_08;
     Unk020b5214B *y;
-    Unk020b5d48B *p;
+    Unk020b5504B *p;
 
     if (x == 0) {
         return 0;
     }
-    func_020b54bc((Unk020b54bc *) x);
+    func_020b54bc(x);
     y = func_020b5214(&a->mUnk_2824, x, b, 16);
     if (y == 0) {
         func_020b5354(&a->mUnk_2814, x, 1, 1);
@@ -52,7 +53,7 @@ Unk020b5d48B *func_020b589c(Unk020b56d0 *a, u32 b) {
     if (a->mUnk_0008 != 0) {
         a->mUnk_0008->mUnk_08 = 0;
     }
-    func_020b64ec((Unk020b6494 *) p, (u32) y);
+    func_020b64ec(p, y);
     p->mUnk_0c = a->mUnk_0000;
     if (a->mUnk_0000 != 0) {
         a->mUnk_0000->mUnk_08 = p;

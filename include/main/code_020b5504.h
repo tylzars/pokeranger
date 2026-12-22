@@ -6,11 +6,11 @@
 #include "main/code_020b20b0.h"
 
 struct Unk020b5504B {
-    /* 00 */ u8 pad_00[0x4];
+    /* 00 */ u32 mUnk_00;
     /* 04 */ Unk020b5214B *mUnk_04;
     /* 08 */ Unk020b5504B *mUnk_08;
     /* 0c */ Unk020b5504B *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
+    /* 10 */ s32 mUnk_10;
 };
 
 class Unk020b5504 {

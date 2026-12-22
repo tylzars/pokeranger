@@ -48,7 +48,7 @@ Unk02095ff4B *func_02095e3c(Unk02095df8 *a, signed char *b, s32 c, u32 d) {
         if (h == 0) {
             return 0;
         }
-        func_020b54bc((Unk020b54bc *) h);
+        func_020b54bc(h);
         if (e != 0) {
             k = func_020b5354(&a->mUnk_1c, h, d, c * 2);
             if (k == 0) {
@@ -82,7 +82,7 @@ Unk02095ff4B *func_02095e3c(Unk02095df8 *a, signed char *b, s32 c, u32 d) {
 
 void func_02095df8(Unk02095df8 *a, Unk02095d48B *b) {
     if (b->mUnk_00 != 0) {
-        func_020b54bc((Unk020b54bc *) b->mUnk_00);
+        func_020b54bc(b->mUnk_00);
         func_020b5354(&a->mUnk_2c, b->mUnk_00, 1, 1);
     }
     func_02096208(b);

@@ -15,7 +15,7 @@ Unk0201c9c4B *func_0201c9c4(Unk0201c9c4 *a, s32 b, u32 c, u32 d) {
     if (x == 0) {
         return 0;
     }
-    func_020b54bc((Unk020b54bc *) x);
+    func_020b54bc(x);
     if (a->mUnk_028[b] != 0) {
         y = func_020b5354(&a->mUnk_030[a->mUnk_020[b]], x, c, d);
     } else {
@@ -29,7 +29,7 @@ Unk0201c9c4B *func_0201c9c4(Unk0201c9c4 *a, s32 b, u32 c, u32 d) {
     s = y->mUnk_00;
     if (s < w) {
         if (y != 0) {
-            func_020b54bc((Unk020b54bc *) y);
+            func_020b54bc(y);
             ::operator delete(y);
         }
         return 0;
