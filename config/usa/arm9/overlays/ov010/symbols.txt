@@ -18,5 +18,6 @@ data_ov010_020fa840 kind:data(any) addr:0x020fa840
 data_ov010_020fa84c kind:data(any) addr:0x020fa84c
 data_ov010_020fa858 kind:data(any) addr:0x020fa858
 data_ov010_020fa864 kind:data(any) addr:0x020fa864
+_ZTV13ModeCopyright kind:data(any) addr:0x020fa874
 data_ov010_020fa87c kind:data(any) addr:0x020fa87c
 data_ov010_020faa5c kind:data(any) addr:0x020faa5c

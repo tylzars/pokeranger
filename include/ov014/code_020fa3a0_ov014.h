@@ -5,22 +5,11 @@
 struct Unk020fce18 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ const char *mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ const char *mUnk_08;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 pad_0e[0x2];
 };
-
-extern Unk020fce18 data_ov014_020fce18[];
-extern char data_ov014_020fd17c[];
-extern char data_ov014_020fd19c[];
-extern char data_ov014_020fd1b4[];
-extern char data_ov014_020fd1c4[];
-extern char data_ov014_020fd1e4[];
-extern char data_ov014_020fd1f4[];
-extern char data_ov014_020fd214[];
-
-extern const char *data_ov014_020fce8c[];
 
 #include "main/code_0208cca4.h"
 #include "main/code_0202c330.h"
@@ -32,17 +21,6 @@ extern const char *data_ov014_020fce8c[];
 
 struct Unk0202ba08B;
 class CursorObjBase;
-
-extern char data_ov014_020fd234[];
-extern char data_ov014_020fd254[];
-extern char data_ov014_020fd26c[];
-extern char data_ov014_020fd28c[];
-extern char data_ov014_020fd2a4[];
-extern char data_ov014_020fd2c4[];
-extern char data_ov014_020fd2dc[];
-extern char data_ov014_020fd2f4[];
-extern char data_ov014_020fd304[];
-extern char data_ov014_020fd320[];
 
 void func_ov014_020fcd8c();
 

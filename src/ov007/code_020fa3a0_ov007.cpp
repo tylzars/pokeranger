@@ -60,6 +60,11 @@
 
 #pragma thumb on
 
+static const Vec4 data_ov007_020fb4d8 = {0xc00, -0xc00, -0x1000, 0x1000};
+static Vec3 data_ov007_020fb58c[] = {{-0x500, -0x3e0, 0x400}, {0, -0x3e0, 0x400}};
+static Vec3 data_ov007_020fb5a4[] = {{0x480, -0x3e0, 0x400}, {0, -0x3e0, 0x400}};
+static Vec3 *data_ov007_020fb500[] = {data_ov007_020fb58c, data_ov007_020fb5a4};
+
 inline EffectFadeBase::EffectFadeBase() {
     mUnk_2b6 = 0;
     mUnk_2b8 = 0;
@@ -71,7 +76,7 @@ inline DistselectPlayer::~DistselectPlayer() {}
 
 inline ModeDistselectInit::~ModeDistselectInit() {}
 
-void EffectFadeBase::func_v6() {
+inline void EffectFadeBase::func_v6() {
     func_020669e0(this);
 }
 
@@ -86,7 +91,7 @@ static inline void func_ov007_020fb470_inline(EffectFadeBase *a) {
     }
 }
 
-void EffectFadeBase::func_v4() {
+inline void EffectFadeBase::func_v4() {
     func_ov007_020fb470_inline(this);
 }
 
@@ -103,11 +108,11 @@ DistselectPlayer::DistselectPlayer(s32 b) {
     func_020669d8(this, 0x15);
     func_020669d0(this, 0x1e);
     if (b == 0) {
-        func_02066aa8(this, data_ov007_020fb7f8);
+        func_02066aa8(this, "mainmenu/icon_hero.dat");
     } else {
-        func_02066aa8(this, data_ov007_020fb810);
+        func_02066aa8(this, "mainmenu/icon_heroine.dat");
     }
-    mUnk_2bc = func_02066a98(this, data_ov007_020fb82c);
+    mUnk_2bc = func_02066a98(this, "standObjDesc");
     func_020070c8(this, mUnk_2bc);
     mUnk_84 &= ~1;
     func_0200702c(this, data_ov007_020fb500[mUnk_2e4]);
@@ -307,12 +312,12 @@ ModeDistselect::ModeDistselect()
     func_020b144c(&mUnk_003c.mUnk_10, &x);
     func_020b5124(&u);
     func_020cbe2c(&f);
-    func_020b45b8(&f, data_ov007_020fb7c8);
+    func_020b45b8(&f, "mainmenu/charmake_back.dat");
     mUnk_3aa0 = func_020b20e8(func_ov007_020fab94_inline2(&f, 1));
     func_020b44a0(&f, mUnk_3aa0, 0);
     DC_FlushRange(mUnk_3aa0, func_020b4554(&f));
     func_020b5148(&u, mUnk_3aa0, func_020b4554(&f));
-    q = (Unk0202ba08B *) func_020b4fb0(&u, data_ov007_020fb7e4);
+    q = (Unk0202ba08B *) func_020b4fb0(&u, "charmake_backDesc");
     func_0202b6f4((Unk0202b6cc *) &mUnk_3aa4, 0x400);
     func_0202b688((Unk0202ba08 *) &mUnk_3aa4, &mUnk_32a0);
     func_0202b5c8((Unk0202ba08 *) &mUnk_3aa4, 3, 0x4000, 0xa0, 0x400);
@@ -493,6 +498,6 @@ s32 ModeDistselect::func_020fa3e8(s32 b, s32 c) {
     return -1;
 }
 
-void EffectFadeBase::func_v5() {
+inline void EffectFadeBase::func_v5() {
     func_02066a68(this);
 }

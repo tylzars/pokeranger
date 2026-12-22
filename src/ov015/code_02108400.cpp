@@ -18,6 +18,15 @@
 #include "code_020d1da8.h"
 #include "ov013/code_020fa440.h"
 
+static void (*data_ov015_0210a824)(const char *, ...);
+static Unk0210a820 *data_ov015_0210a820;
+
+static const char *data_ov015_0210a774[10] = {"mywh_SYSSTATE_STOP",         "mywh_SYSSTATE_IDLE",
+                                              "mywh_SYSSTATE_SCANNING",     "mywh_SYSSTATE_BUSY",
+                                              "mywh_SYSSTATE_CONNECTED",    "mywh_SYSSTATE_DATASHARING",
+                                              "mywh_SYSSTATE_KEYSHARING",   "mywh_SYSSTATE_MEASURECHANNEL",
+                                              "mywh_SYSSTATE_CONNECT_FAIL", "mywh_SYSSTATE_ERROR"};
+
 void func_ov015_0210a1ac() {
     func_ov015_0210a61c(4);
     func_ov015_02109420();
@@ -1287,11 +1296,11 @@ u32 func_ov015_02108c8c() {
 
 void func_ov015_02108c34(u32 param_1) {
     if (data_ov015_0210a824 != 0) {
-        data_ov015_0210a824(data_ov015_0210a7bc, data_ov015_0210a774[data_ov015_0210a820->mUnk_104c]);
+        data_ov015_0210a824("%s -> ", data_ov015_0210a774[data_ov015_0210a820->mUnk_104c]);
     }
     data_ov015_0210a820->mUnk_104c = param_1;
     if (data_ov015_0210a824 != 0) {
-        data_ov015_0210a824(data_ov015_0210a7c4, data_ov015_0210a774[data_ov015_0210a820->mUnk_104c]);
+        data_ov015_0210a824("%s\n", data_ov015_0210a774[data_ov015_0210a820->mUnk_104c]);
     }
 }
 
@@ -1396,7 +1405,7 @@ void func_ov015_02108940(WirelessMessage *param_1) {
             DC_InvalidateRange(data_ov015_0210a820->mUnk_0f00, 0xc0);
             if (param_1->mGameInfoLength < 8 || param_1->mGameInfo.mGgid != 0x179) {
                 if (data_ov015_0210a824 != 0) {
-                    data_ov015_0210a824(data_ov015_0210a79c, param_1->mGameInfo.mGgid, 0x179);
+                    data_ov015_0210a824("not my parent ggid (%d != %d)\n", param_1->mGameInfo.mGgid, 0x179);
                 }
             } else {
                 data_ov015_0210a820->mUnk_1068 = param_1->mAid;

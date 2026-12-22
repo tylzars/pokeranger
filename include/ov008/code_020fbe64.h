@@ -20,8 +20,6 @@ struct Unk020fc4f4A {
 
 struct Unk020fc4f4G;
 
-extern u8 data_ov008_020fd288[];
-
 struct Unk020fc4f4D {
     /* 00 */ s8 mUnk_00;
     /* 01 */ s8 mUnk_01;
@@ -31,8 +29,6 @@ struct Unk020fc4f4C {
     /* 00 */ Unk020fc4f4D mUnk_00[0xfe];
     /* 1fc */ s32 mUnk_1fc;
 };
-
-extern Unk020fc4f4C data_ov008_020fcd68;
 
 s32 func_ov008_020fc4f4(s32 a);
 u32 func_ov008_020fc4fc(u32 a);

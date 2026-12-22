@@ -35,12 +35,16 @@ data_ov007_020fb560 kind:data(any) addr:0x020fb560
 data_ov007_020fb574 kind:data(any) addr:0x020fb574
 data_ov007_020fb58c kind:data(any) addr:0x020fb58c
 data_ov007_020fb5a4 kind:data(any) addr:0x020fb5a4
+_ZTV16DistselectPlayer kind:data(any) addr:0x020fb5bc
 data_ov007_020fb5c4 kind:data(any) addr:0x020fb5c4
+_ZTV14ModeDistselect kind:data(any) addr:0x020fb5e0
 data_ov007_020fb5e8 kind:data(any) addr:0x020fb5e8
 data_ov007_020fb7c8 kind:data(any) addr:0x020fb7c8
 data_ov007_020fb7e4 kind:data(any) addr:0x020fb7e4
 data_ov007_020fb7f8 kind:data(any) addr:0x020fb7f8
 data_ov007_020fb810 kind:data(any) addr:0x020fb810
 data_ov007_020fb82c kind:data(any) addr:0x020fb82c
+_ZTV18ModeDistselectInit kind:data(any) addr:0x020fb83c
 data_ov007_020fb844 kind:data(any) addr:0x020fb844
+_ZTV14EffectFadeBase kind:data(any) addr:0x020fba24
 data_ov007_020fba2c kind:data(any) addr:0x020fba2c

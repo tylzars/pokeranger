@@ -2,15 +2,21 @@
 #include "ov015/code_02108400.h"
 #include "cpu_copy_fill_2.h"
 
+static u16 data_ov015_0210a828[10];
+static u8 data_ov015_0210a83c[0x284];
+
+static ParentParameter data_ov015_0210a7e0
+    __attribute__((aligned(32))) = {0, 0, {0, 0}, 0x400131, 0, 1, 9, 0, 0, 0, 200, {0}, 0, 0x40, 0x40};
+
+void func_ov015_0210a648(Unk0210a210 *param_1) {}
+
+ParentParameter *func_ov015_0210a640() {
+    return &data_ov015_0210a7e0;
+}
+
 u8 *func_ov015_0210a638() {
     return data_ov015_0210a83c;
 }
-
-ParentParameter *func_ov015_0210a640() {
-    return (ParentParameter *) data_ov015_0210a7e0;
-}
-
-void func_ov015_0210a648(Unk0210a210 *param_1) {}
 
 u8 func_ov015_0210a628() {
     return *func_ov015_0210a638();
@@ -88,12 +94,12 @@ u8 *func_ov015_0210a524() {
     return func_ov015_0210a638() + 0x90;
 }
 
-Unk0210a514 *func_ov015_0210a514() {
-    return (Unk0210a514 *) func_ov015_0210a524();
-}
-
 Unk0210a51c *func_ov015_0210a51c() {
     return (Unk0210a51c *) func_ov015_0210a524();
+}
+
+Unk0210a514 *func_ov015_0210a514() {
+    return (Unk0210a514 *) func_ov015_0210a524();
 }
 
 void func_ov015_0210a500() {

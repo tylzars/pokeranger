@@ -37,22 +37,24 @@ data_ov014_020fce3c kind:data(any) addr:0x020fce3c
 data_ov014_020fce54 kind:data(any) addr:0x020fce54
 data_ov014_020fce6c kind:data(any) addr:0x020fce6c
 data_ov014_020fce8c kind:data(any) addr:0x020fce8c
+_ZTV14ModeDictionary kind:data(any) addr:0x020fcf94
 data_ov014_020fcf9c kind:data(any) addr:0x020fcf9c
-data_ov014_020fd17c kind:data(any) addr:0x020fd17c
-data_ov014_020fd19c kind:data(any) addr:0x020fd19c
-data_ov014_020fd1b4 kind:data(any) addr:0x020fd1b4
-data_ov014_020fd1c4 kind:data(any) addr:0x020fd1c4
-data_ov014_020fd1e4 kind:data(any) addr:0x020fd1e4
-data_ov014_020fd1f4 kind:data(any) addr:0x020fd1f4
-data_ov014_020fd214 kind:data(any) addr:0x020fd214
-data_ov014_020fd234 kind:data(any) addr:0x020fd234
-data_ov014_020fd254 kind:data(any) addr:0x020fd254
-data_ov014_020fd26c kind:data(any) addr:0x020fd26c
-data_ov014_020fd28c kind:data(any) addr:0x020fd28c
-data_ov014_020fd2a4 kind:data(any) addr:0x020fd2a4
-data_ov014_020fd2c4 kind:data(any) addr:0x020fd2c4
-data_ov014_020fd2dc kind:data(any) addr:0x020fd2dc
-data_ov014_020fd2f4 kind:data(any) addr:0x020fd2f4
-data_ov014_020fd304 kind:data(any) addr:0x020fd304
-data_ov014_020fd320 kind:data(any) addr:0x020fd320
+@5897 kind:data(any) addr:0x020fd17c local
+@5898 kind:data(any) addr:0x020fd19c local
+@5899 kind:data(any) addr:0x020fd1b4 local
+@6043 kind:data(any) addr:0x020fd1c4 local
+@6044 kind:data(any) addr:0x020fd1e4 local
+@6045 kind:data(any) addr:0x020fd1f4 local
+@6046 kind:data(any) addr:0x020fd214 local
+@6115 kind:data(any) addr:0x020fd234 local
+@6116 kind:data(any) addr:0x020fd254 local
+@6117 kind:data(any) addr:0x020fd26c local
+@6118 kind:data(any) addr:0x020fd28c local
+@6119 kind:data(any) addr:0x020fd2a4 local
+@6120 kind:data(any) addr:0x020fd2c4 local
+@6140 kind:data(any) addr:0x020fd2dc local
+@6141 kind:data(any) addr:0x020fd2f4 local
+@6165 kind:data(any) addr:0x020fd304 local
+@6166 kind:data(any) addr:0x020fd320 local
+_ZTV18ModeDictionaryInit kind:data(any) addr:0x020fd334 weak
 data_ov014_020fd33c kind:data(any) addr:0x020fd33c

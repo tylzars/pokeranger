@@ -56,6 +56,8 @@ extern "C" char SDK_OVERLAY_OV015_ID[];
 
 #pragma thumb on
 
+ModeCheckSystem *data_ov012_020fb380;
+
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
@@ -385,8 +387,6 @@ UnkStruct_0201e8d0B *ModeCheckSystem::func_v118() {
 #pragma thumb off
 #pragma thumb on
 
-extern char data_ov012_020fb16c[];
-
 #pragma thumb on
 
 static inline s32 func_ov012_020fa3a4_inline(FSFile *f) {
@@ -402,7 +402,7 @@ void ModeCheckSystem::func_ov012_020fa3a4() {
     FSFile f;
     func_020b5124(&u);
     func_020cbe2c(&f);
-    func_020b45b8(&f, data_ov012_020fb16c);
+    func_020b45b8(&f, "mainmenu/menu_saveblack.dat");
     if (mUnk_600c == 0) {
         mUnk_600c = func_020b20e8(func_ov012_020fa3a4_inline2(&f, 1));
     }
@@ -419,4 +419,4 @@ void ModeCheckSystem::func_ov012_020fa3a4() {
     }
 }
 
-void func_ov012_020fa3a0() {}
+void ModeCheckSystem::func_v119() {}

@@ -6,12 +6,15 @@
 
 // provisional: file name and boundaries
 src/ov008/code_020fa3a0_ov008.cpp:
-    .text       start:0x020fa3a0 end:0x020fb0c0
-
-// provisional: file name and boundaries
-src/ov008/code_020fb0c0_ov008.cpp:
-    .text       start:0x020fb0c0 end:0x020fbe64
+    complete
+    .text       start:0x020fa3a0 end:0x020fbe64
+    .rodata     start:0x020fcd60 end:0x020fcd68
+    .data       start:0x020fcf80 end:0x020fd228
+    .bss        start:0x020fd320 end:0x020fd340
 
 // provisional: file name and boundaries
 src/ov008/code_020fbe64.cpp:
+    complete
     .text       start:0x020fbe64 end:0x020fcd60
+    .rodata     start:0x020fcd68 end:0x020fcf68
+    .data       start:0x020fd228 end:0x020fd320

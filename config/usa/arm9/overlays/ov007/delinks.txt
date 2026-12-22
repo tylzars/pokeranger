@@ -7,3 +7,4 @@
 // provisional: file name and boundaries
 src/ov007/code_020fa3a0_ov007.cpp:
     .text       start:0x020fa3a0 end:0x020fb4d8
+    .rodata     start:0x020fb4d8 end:0x020fb4e8

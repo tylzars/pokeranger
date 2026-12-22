@@ -150,12 +150,6 @@ BOOL func_ov015_02109638();
 BOOL func_ov015_0210965c();
 BOOL func_ov015_0210967c(void *param_1, u32 param_2, u16 param_3);
 
-extern void (*data_ov015_0210a824)(const char *, ...);
-extern char data_ov015_0210a79c[];
-extern char data_ov015_0210a7bc[];
-extern char data_ov015_0210a7c4[];
-extern const char *data_ov015_0210a774[10];
-
 struct Unk0210a210B {
     u32 mUnk_00_0 : 8;
     u32 mUnk_00_8 : 4;
@@ -279,8 +273,6 @@ typedef struct Unk0210a820 {
     /* 1078 */ void (*mUnk_1078)(u32);
     /* 107c */ u8 mUnk_107c[0x284];
 } Unk0210a820;
-
-extern Unk0210a820 *data_ov015_0210a820;
 
 void func_ov015_02109f48(WirelessMessage *param_1);
 

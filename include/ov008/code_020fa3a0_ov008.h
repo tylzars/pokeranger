@@ -1,10 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020a9b4c.h"
+#include "ov008/code_020fbe64.h"
+#include "main/code_0201f150.h"
+#include "main/code_020b20b0.h"
 
 class ModeStaffroll;
-
-extern ModeStaffroll *data_ov008_020fd320;
 
 void func_ov008_020fa3a0();
 
@@ -41,13 +43,6 @@ struct Unk020fa8b0B {
     /* 22 */ u8 mUnk_22;
 };
 
-#include "main/code_020a9b4c.h"
-#include "ov008/code_020fbe64.h"
-#include "main/code_0201f150.h"
-
-struct Unk020fa8b0A;
-struct Unk020fa8b0B;
-
 struct Unk020fc4f4B {
     /* 00 */ Unk020fc4f4A mUnk_00;
     /* 0c */ Unk020fc4f4A mUnk_0c;
@@ -69,4 +64,30 @@ public:
     /* 48 */ Unk020a9b4cA mUnk_48;
     /* 54 */ Unk020fa8b0A *mUnk_54;
     /* 58 */ Unk020fa8b0A *mUnk_58;
+};
+
+struct Unk020fb0c0A {
+    /* 00 */ void *mUnk_00;
+};
+
+struct Unk020fb0c0B {
+    Unk020fb0c0B(void *a) : mUnk_00(a) {}
+    ~Unk020fb0c0B() {
+        if (mUnk_00 != 0) {
+            ::operator delete(mUnk_00);
+        }
+    }
+    Unk020fb0c0A func_release() {
+        void *p = mUnk_00;
+        mUnk_00 = 0;
+        Unk020fb0c0A r;
+        r.mUnk_00 = p;
+        return r;
+    }
+
+    /* 00 */ void *mUnk_00;
+};
+
+struct Unk020fc4f4G {
+    /* 00 */ u8 mUnk_00;
 };

@@ -81,7 +81,9 @@ inline UnkStruct_0201f3d0::UnkStruct_0201f3d0() {
 s32 func_0201f4e8();
 s32 func_0201f500();
 
-class Mode : public ModeBank, public ModeBase {
+struct ModeFade {};
+
+class Mode : public ModeBank, public ModeBase, public ModeFade {
 public:
     Mode();
     virtual ~Mode();

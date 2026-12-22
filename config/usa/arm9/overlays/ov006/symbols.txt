@@ -10,6 +10,7 @@ data_ov006_020fac74 kind:data(any) addr:0x020fac74
 data_ov006_020fac84 kind:data(any) addr:0x020fac84
 data_ov006_020fac94 kind:data(any) addr:0x020fac94
 data_ov006_020faca4 kind:data(any) addr:0x020faca4
+_ZTV10ModeLetter kind:data(any) addr:0x020facb4
 data_ov006_020facbc kind:data(any) addr:0x020facbc
 data_ov006_020fae9c kind:data(any) addr:0x020fae9c
 data_ov006_020faeb4 kind:data(any) addr:0x020faeb4

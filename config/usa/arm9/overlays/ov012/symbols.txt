@@ -1,4 +1,4 @@
-_Z19func_ov012_020fa3a0v kind:function(thumb,size=0x2) addr:0x020fa3a0
+_ZN15ModeCheckSystem9func_v119Ev kind:function(thumb,size=0x2) addr:0x020fa3a0
 _ZN15ModeCheckSystem19func_ov012_020fa3a4Ev kind:function(thumb,size=0xe0) addr:0x020fa3a4
 _ZN15ModeCheckSystem9func_v118Ev kind:function(thumb,size=0x5f4) addr:0x020fa484
 _ZN15ModeCheckSystemD0Ev kind:function(thumb,size=0x118) addr:0x020faa78
@@ -12,7 +12,9 @@ data_ov012_020faf40 kind:data(any) addr:0x020faf40
 data_ov012_020faf4c kind:data(any) addr:0x020faf4c
 data_ov012_020faf58 kind:data(any) addr:0x020faf58
 data_ov012_020faf6c kind:data(any) addr:0x020faf6c
+_ZTV15ModeCheckSystem kind:data(any) addr:0x020faf84
 data_ov012_020faf8c kind:data(any) addr:0x020faf8c
-data_ov012_020fb16c kind:data(any) addr:0x020fb16c
+@4602 kind:data(any) addr:0x020fb16c local
+_ZTV19ModeCheckSystemInit kind:data(any) addr:0x020fb188 weak
 data_ov012_020fb190 kind:data(any) addr:0x020fb190
 data_ov012_020fb380 kind:bss addr:0x020fb380

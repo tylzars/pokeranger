@@ -34,6 +34,13 @@
 
 #pragma thumb on
 
+static u16 data_ov006_020fac60[] = {0, 0x7fff, 0x318c, 0x7fff};
+static char data_ov006_020fac94[] = "ptbl10x11.dat";
+static char data_ov006_020fac84[] = "font10x11.dat";
+static Unk020ebd00 data_ov006_020faca4[] = {{0, data_ov006_020fac84, data_ov006_020fac94, 10, 14}};
+static ModeLetter *data_ov006_020faee0;
+static s32 data_ov006_020faee4;
+
 struct Unk020fa800B {
     u8 *mUnk_00;
 };
@@ -190,7 +197,7 @@ ModeLetter::ModeLetter() {
     GX_LoadTex(buf, 0, func_020b4554(&f1));
     GX_EndLoadTex();
     ::operator delete(buf);
-    func_020b46d8(&f2, data_ov006_020faeb4);
+    func_020b46d8(&f2, "/letter/letter_p.dat");
     buf = (u8 *) func_020b20e8(((func_020b4554(&f2) >> 2) + 1) << 2);
     func_020b44a0(&f2, buf, 0);
     DC_FlushRange(buf, func_020b4554(&f2));

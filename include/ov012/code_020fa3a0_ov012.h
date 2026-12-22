@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-void func_ov012_020fa3a0();
-
 #include "main/code_020147d4.h"
 #include "main/code_0202c330.h"
 #include "main/code_02088c34.h"

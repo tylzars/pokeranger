@@ -8,8 +8,6 @@ u8 *func_ov015_0210a474();
 u32 func_ov015_0210a458(void *param_1);
 s16 func_ov015_0210a438(void *param_1);
 
-extern u16 data_ov015_0210a828[10];
-
 struct Unk0210a210B;
 
 Unk0210a210B *func_ov015_0210a484();
@@ -69,9 +67,6 @@ u8 func_ov015_0210a628();
 #include "code_020d1a1c.h"
 
 struct Unk0210a210;
-
-extern u8 data_ov015_0210a83c[];
-extern u8 data_ov015_0210a7e0[];
 
 u8 *func_ov015_0210a638();
 ParentParameter *func_ov015_0210a640();
