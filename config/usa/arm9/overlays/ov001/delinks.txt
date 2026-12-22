@@ -24,4 +24,5 @@ src/ov001/code_020fac00_ov001.cpp:
 
 // provisional: file name and boundaries
 src/ov001/asm_020feaf0.s:
+    complete
     .text       start:0x020feaf0 end:0x020feafc

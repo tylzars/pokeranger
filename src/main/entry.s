@@ -114,7 +114,7 @@ Entry_cleared_word:
 Entry_irq_handler:
     .word OS_IrqHandler
 Entry_main:
-    .word main+0x1
+    .word main
 Entry_return_address:
     .word 0xffff0000
     .size Entry, . - Entry

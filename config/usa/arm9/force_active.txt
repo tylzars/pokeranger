@@ -1,3 +1,16 @@
 # Data symbols the original link kept although nothing references them.
 NopAlwaysBitThirtyUncalled
 SoftFloatNan
+func_020d7a1c
+func_020d7aac
+CompareDoublesEqualFlags
+func_020d7ccc
+CompareDoublesOrderedFlags
+func_020d7e74
+_dgr
+_dgeq
+CompareDoublesOrderedFlagsZeroAdd
+func_020d801c
+DoublesAreUnordered
+DoublesAreOrdered
+func_020d8fc8

@@ -26,7 +26,7 @@ init_cp15:
     // region 1: main RAM, 8 MB
     ldr r0, init_cp15_region1_main_ram
     mcr p15, 0, r0, c6, c1, 0
-    // region 2: the 128 KB block holding data TCM
+    // region 2: 128 KB
     ldr r0, init_cp15_region2
     mcr p15, 0, r0, c6, c2, 0
     // region 3: 128 MB
@@ -85,8 +85,8 @@ init_cp15_region1_main_ram:
     // main RAM base, size field 0x16 (8 MB), enabled
     .word 0x0200002d
 init_cp15_region2:
-    // data TCM block base, size field 0x10 (128 KB), enabled
-    .word data_027c0000 + 0x21
+    // size field 0x10 (128 KB), enabled
+    .word 0x027e0021
 init_cp15_region3:
     // size field 0x1a (128 MB), enabled
     .word 0x08000035

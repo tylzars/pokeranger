@@ -62,6 +62,7 @@ src/itcm/code_01ffece4.cpp:
 
 // provisional: file name and boundaries
 libs/itcm/src/asm_01fff170.s:
+    complete
     .text       start:0x01fff170 end:0x01fff31c
 
 // provisional: file name and boundaries
@@ -71,6 +72,7 @@ libs/itcm/src/boot_jump.s:
 
 // provisional: file name and boundaries
 libs/itcm/src/asm_01fff3cc.s:
+    complete
     .text       start:0x01fff3cc end:0x01fff3e0
 
 // provisional: file name and boundaries
