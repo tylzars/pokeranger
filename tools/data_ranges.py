@@ -8,6 +8,9 @@ Data sections found this way are scanned too (vtables, tables of string pointers
 they point to. The result lists each compiled data section with its original address, checks that sections of
 one kind are laid out in object order without overlaps, and prints the delinks lines.
 
+Several units can emit one class's vtable and type records (weak symbols): the link keeps the copy of the first unit in
+link order, so a unit's later copies are left out of its ranges (weak_owners).
+
   data_ranges.py src/Main/Some/Unit.c [--write]
 
 --write replaces the unit's data ranges in delinks.txt (only when every section was placed consistently).
@@ -22,7 +25,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from link_check import BUILD, CFG, delinks_files, load_symbols, parse_units  # noqa: E402
+from link_check import BUILD, CFG, delinks_files, load_symbols, parse_units, weak_owners, write_whole  # noqa: E402
 from probe_compilers import module_bytes  # noqa: E402
 from project import placeholder  # noqa: E402  (tools/project.py)
 
@@ -77,6 +80,36 @@ def matched_functions(src: str) -> set[str]:
     return good
 
 
+def module_sections(delinks_path):
+    """{section: (start, end)} of the module: the header of its delinks.txt."""
+    bounds = {}
+    for line in delinks_path.read_text().splitlines():
+        if not line.startswith((" ", "\t")):
+            if line.strip() and not line.startswith("//"):
+                break
+            continue
+        if m := re.match(r"\s+(\.\w+)\s+start:(0x[0-9a-f]+)\s+end:(0x[0-9a-f]+)", line):
+            bounds[m.group(1)] = (int(m.group(2), 16), int(m.group(3), 16))
+    return bounds
+
+
+def initializer(syms, blob, mbase, data, rels):
+    """Address of a unit's static initializer: symbols.txt names it `__sinit_<address>`, the object after its file. The one
+    row whose code is the same outside relocations and whose known targets agree. rels: [(offset, address the object
+    expects there or None)]."""
+    at = {o & ~3 for o, _ in rels}
+    hits = []
+    for name, addr in syms.items():
+        off = addr - mbase
+        if not name.startswith("__sinit_") or not 0 <= off <= len(blob) - len(data):
+            continue
+        orig = blob[off:off + len(data)]
+        if all(data[i:i + 4] == orig[i:i + 4] for i in range(0, len(data) - 3, 4) if i not in at) and \
+                all(t is None or struct.unpack_from("<I", orig, o)[0] & ~1 == t & ~1 for o, t in rels):
+            hits.append((name, addr))
+    return hits[0] if len(hits) == 1 else None
+
+
 def analyse(src: str):
     module, delinks_path, unit = find_unit(src)
     syms = load_symbols(module)
@@ -93,7 +126,7 @@ def analyse(src: str):
         for sec in sections:
             if isinstance(sec, RelocationSection):
                 relocs.setdefault(sec["sh_info"], []).extend(sec.iter_relocations())
-        data_secs = {}
+        data_secs, first, others = {}, weak_owners(), []
         names_in: dict[int, list[str]] = {}
         binds_in: dict[int, set] = {}
         for s in symbols:
@@ -108,7 +141,10 @@ def analyse(src: str):
                 # In C++ code, weak singleton guards and instances are the kept copies of another unit (the first file
                 # that used them); a weak function-local static of an inline accessor (a table) belongs to this unit.
                 singleton = any(n.startswith("_ZGV") or n.endswith("GetEvE8instance") for n in names_in.get(idx, []))
-                if not weak or not singleton:
+                kept = next((first[n] for n in names_in.get(idx, []) if first.get(n, src) != src), None) if weak else None
+                if kept:
+                    others.append(f"{names_in[idx][0]}: the link keeps the copy of {kept}")
+                elif not weak or not singleton:
                     data_secs[idx] = sec
         contents = {idx: (sec.data() if sec["sh_type"] != "SHT_NOBITS" else b"") for idx, sec in data_secs.items()}
 
@@ -151,11 +187,32 @@ def analyse(src: str):
                     continue
                 addend = r["r_addend"] if r.is_RELA() else struct.unpack_from("<I", data, r["r_offset"])[0]
                 value = sym["st_value"] if sym["st_info"]["type"] != "STT_SECTION" else 0
+                if data_secs[tgt].name == ".init":
+                    orig &= ~1   # a pointer to Thumb code
                 place(tgt, (orig - value - addend) & 0xFFFFFFFF, f"from {src_addr + r['r_offset']:#x}")
 
         queue: list[int] = []
         for idx, addr in func_addr.items():
             scan(idx, addr, text_contents[idx])
+        for idx, sec in data_secs.items():
+            if idx in base or sec.name != ".init":
+                continue
+            rels = [(r["r_offset"], syms[s.name] + (r["r_addend"] if r.is_RELA() else 0)
+                     if r["r_info_type"] == R_ARM_ABS32 and (s := symbols[r["r_info_sym"]]).name in syms else None)
+                    for r in relocs.get(idx, [])]
+            if hit := initializer(syms, blob, mbase, contents[idx], rels):
+                place(idx, hit[1], hit[0])
+                for ctor, s in data_secs.items():   # the pointer the start code calls it through
+                    if s.name == ".ctor" and ".p" + hit[0] in syms:
+                        place(ctor, syms[".p" + hit[0]], hit[0])
+        # An exception index entry (function, its size, its table) sits where the ROM's index names that function.
+        lo, hi = module_sections(delinks_path).get(".exceptix", (0, 0))
+        for idx, sec in data_secs.items():
+            first = next((symbols[r["r_info_sym"]].name for r in relocs.get(idx, []) if r["r_offset"] == 0), None)
+            if sec.name == ".exceptix" and idx not in base and first in syms:
+                at = [a for a in range(lo, hi, 12) if (word(a) or 0) & ~1 == syms[first]]
+                if len(at) == 1:
+                    place(idx, at[0], first)
         while queue:
             idx = queue.pop()
             if data_secs[idx]["sh_type"] != "SHT_NOBITS":
@@ -192,7 +249,7 @@ def analyse(src: str):
                for u in users[idx]):
             del data_secs[idx]
     reloc_offsets = {idx: [r["r_offset"] for r in relocs.get(idx, [])] for idx in data_secs}
-    return module, delinks_path, unit, data_secs, names_in, base, conflicts, contents, (mbase, blob), reloc_offsets
+    return module, delinks_path, unit, data_secs, names_in, base, conflicts, contents, (mbase, blob), reloc_offsets, others
 
 
 def main():
@@ -202,18 +259,13 @@ def main():
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
     (module, delinks_path, unit, data_secs, names_in, base, conflicts, contents, (mbase, blob),
-     reloc_offsets) = analyse(args.source)
+     reloc_offsets, others) = analyse(args.source)
+    for o in others if args.verbose else ():
+        print(o)
 
     # The module's own section bounds (the header of its delinks.txt): a compiled .data section placed inside
     # the original's .rodata means the source disagrees about const-ness, and so on.
-    bounds = {}
-    for line in delinks_path.read_text().splitlines():
-        if not line.startswith((" ", "\t")):
-            if line.strip() and not line.startswith("//"):
-                break
-            continue
-        if m := re.match(r"\s+(\.\w+)\s+start:(0x[0-9a-f]+)\s+end:(0x[0-9a-f]+)", line):
-            bounds[m.group(1)] = (int(m.group(2), 16), int(m.group(3), 16))
+    bounds = module_sections(delinks_path)
     for idx, sec in data_secs.items():
         if idx in base and sec.name in bounds:
             lo, hi = bounds[sec.name]
@@ -277,7 +329,7 @@ def main():
         # padding, and a boundary symbol there would name nothing in the linked binary).
         sym_addrs = sorted(load_symbols_any(module))
         for name, (lo, hi) in list(ranges.items()):
-            if name in bounds and not any(hi <= a < bounds[name][1] for a in sym_addrs):
+            if name in bounds and name != ".init" and not any(hi <= a < bounds[name][1] for a in sym_addrs):
                 ranges[name] = (lo, bounds[name][1])
         # Several of these can run at once (tools/try_link.py): one writer at a time, and each file is replaced
         # whole so a reader never sees half of it.
@@ -287,14 +339,8 @@ def main():
             add_boundaries(module, ranges, bounds)
 
 
-def write_whole(path: Path, text: str):
-    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
-    tmp.write_text(text)
-    os.replace(tmp, path)
-
-
 def write_ranges(path: Path, src: str, ranges: dict[str, tuple[int, int]]):
-    order = [".text", ".init", ".rodata", ".ctor", ".data", ".bss", ".sbss"]
+    order = [".text", ".exception", ".exceptix", ".init", ".rodata", ".ctor", ".data", ".bss", ".sbss"]
     lines = path.read_text().splitlines()
     out, i = [], 0
     while i < len(lines):

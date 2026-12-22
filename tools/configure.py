@@ -160,7 +160,7 @@ scratch = (f"--scratch --compiler {DECOMP_ME_COMPILER} --c-flags {shlex.quote(' 
            if DECOMP_ME_COMPILER else "")
 w(f"rule objdiff_config\n  command = {DSD} objdiff -c $config -o . {scratch}--custom-make ninja "
   f"&& {PY} tools/objdiff_place.py objdiff.json $edits\n  description = OBJDIFF CONFIG\n")
-w(f"rule objdiff_report\n  command = {OBJDIFF} report generate -c combineTextSections=false -o $out\n  description = REPORT\n")
+w(f"rule objdiff_report\n  command = {OBJDIFF} report generate -c combineTextSections=false -o $out && {PY} tools/linked_data.py $out\n  description = REPORT\n")
 w(f"rule check_symbols\n  command = {DSD} check symbols -c $config --elf-path $in --fail --max-lines 20 && touch $out\n  description = CHECK SYMBOLS\n")
 w(f"rule configure\n  command = {PY} tools/configure.py {' '.join(shlex.quote(a) for a in sys.argv[1:])}\n  generator = 1\n  description = CONFIGURE\n")
 
@@ -266,7 +266,7 @@ build("objdiff.json", "objdiff_config", dsd_config_files, implicit=[DSD, "tools/
       variables={"config": str(dsd_config), "edits": lcf_edits})
 build("objdiff", "phony", ["objdiff.json"] + delink_files + compiled_objects)
 build(str(build_dir / "report.json"), "objdiff_report", ["objdiff.json"] + delink_files + compiled_objects + [arm9_o],
-      implicit=[OBJDIFF])
+      implicit=[OBJDIFF, "tools/linked_data.py"])
 build("report", "phony", [str(build_dir / "report.json")])
 
 # Re-run configure when the dsd config changes (a unit added to or removed from delinks.txt). A new source file is

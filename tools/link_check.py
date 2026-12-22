@@ -17,7 +17,11 @@ Prints one line per unit: READY, ORDER (with the out-of-order functions), DATA (
 Run `ninja report` first so the objects exist.
 """
 import argparse
+import fcntl
+import json
+import os
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -121,6 +125,55 @@ def mode_calls(elf) -> list[str]:
     return out
 
 
+def write_whole(path: Path, text: str):
+    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
+
+
+def weak_names(obj: Path):
+    """The weak functions and class data (vtables, type records, their names) an object defines: what several units can hold."""
+    d = obj.read_bytes()
+    shoff, shentsize, shnum = struct.unpack_from("<I", d, 32)[0], *struct.unpack_from("<HH", d, 46)
+    secs = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
+    out = []
+    for _, kind, _, _, off, size, link, *_ in secs:
+        if kind != 2:   # SHT_SYMTAB
+            continue
+        text = secs[link][4]
+        for at in range(off, off + size, 16):
+            name, _, _, info, _, shndx = struct.unpack_from("<IIIBBH", d, at)
+            if info >> 4 not in (0, 1) and shndx and (info & 15 == 2 or info & 15 == 1 and d[text + name:text + name + 4] in (b"_ZTV", b"_ZTI", b"_ZTS")):
+                out.append(d[text + name:d.index(b"\0", text + name)].decode())
+    return out
+
+
+def weak_owners():
+    """{weak function or class data: the first unit in link order that defines it, whose copy the link keeps}. Kept in build/, read again for the objects that changed."""
+    kept = BUILD / "weak_names.json"
+    with open(BUILD / ".weak_names.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            old = json.loads(kept.read_text())
+        except (OSError, ValueError):
+            old = {}
+        new, owner = {}, {}
+        for _, path in delinks_files():
+            units = [u for u in parse_units(path) if ".text" in u["ranges"]]
+            for u in sorted(units, key=lambda u: u["ranges"][".text"][0]):
+                obj = BUILD / Path(u["file"]).with_suffix(".o")
+                if not obj.exists():
+                    continue
+                stamp = obj.stat().st_mtime_ns
+                e = old.get(u["file"])
+                new[u["file"]] = e = e if e and e[0] == stamp else [stamp, weak_names(obj)]
+                for n in e[1]:
+                    owner.setdefault(n, u["file"])
+        if new != old:
+            write_whole(kept, json.dumps(new))
+    return owner
+
+
 def check(module: str, unit: dict, syms: dict[str, int]):
     obj = BUILD / Path(unit["file"]).with_suffix(".o")
     if not obj.exists():
@@ -163,6 +216,19 @@ def check(module: str, unit: dict, syms: dict[str, int]):
         problems.append("base copies symbols.txt does not name, left to the link (dropped when unused): " + ", ".join(twins[:5]))
         unknown = [n for n in unknown if n not in twins]
         addrs = [(a, n) for a, n in addrs if n not in twins]
+    # an inline function another unit before this one defines too: the link keeps that one
+    first = weak_owners()
+    copies = [n for a, n in addrs if first.get(n, unit["file"]) != unit["file"]]
+    if copies:
+        problems.append("copies of an earlier unit's inline functions, which the link drops: " + ", ".join(copies[:5]))
+        unknown = [n for n in unknown if n not in copies]
+        addrs = [(a, n) for a, n in addrs if n not in copies]
+    # any other weak function symbols.txt has no row for: the linker drops it when nothing calls it; the ROM compare decides
+    weak = [n for n in unknown if n in first]
+    if weak:
+        problems.append("weak functions symbols.txt does not name, left to the link (dropped when unused): " + ", ".join(weak[:5]))
+        unknown = [n for n in unknown if n not in weak]
+        addrs = [(a, n) for a, n in addrs if n not in weak]
     if unknown:
         problems.append("unknown symbols: " + ", ".join(unknown[:5]))
     lo, hi = unit["ranges"].get(".text", (0, 0))

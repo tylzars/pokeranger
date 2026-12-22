@@ -11,8 +11,9 @@ For each entry in a complete unit:
   - a name the check already accepts at that address is kept (`@N` matches any `@M`, `x$N` any `x$M`, as in dsd's
     check, so a renumbering after a source edit needs no resync); otherwise it is renamed to the linked name (a
     function only when its old name is nowhere in the linked binary, e.g. a C1 constructor the source emits as C2);
-  - an address the linked binary has no symbol for, inside a linked object (e.g. dsd's vtable symbol 8 bytes in),
-    is folded into that object and the relocations to it get an addend;
+  - an address the linked binary has no symbol for, inside a linked object (e.g. a member of a struct),
+    is folded into that object and the relocations to it get an addend; one inside a vtable (`_ZTV..`, its address
+    point) keeps its row and gets an `alias` line in lcf_edits.txt;
 For every entry in a complete unit, functions too, the local/weak flags follow the linked symbol.
 
 dsd delink refuses a relocation from one unit to a local symbol of another, so an entry is never made local while
@@ -88,7 +89,7 @@ def main():
         spans = []
         ends: dict[tuple[str, int], int] = {}
         for s in elf.get_section_by_name(".symtab").iter_symbols():
-            if not isinstance(s["st_shndx"], int) or not s.name or s.name.startswith(("$", ".")):
+            if not isinstance(s["st_shndx"], int) or not s.name or s.name.startswith(("$", ".")) and not s.name.startswith(".p__sinit_"):
                 continue
             if s["st_info"]["type"] not in ("STT_OBJECT", "STT_NOTYPE", "STT_FUNC"):
                 continue
@@ -110,6 +111,7 @@ def main():
 
     total = 0
     kept_global = []
+    aliases = []
     for module, delinks in modules:
         mod = SECTION_OF.get(module, module.upper())
         units = [u for u in parse_units(delinks) if u["complete"]]
@@ -155,6 +157,10 @@ def main():
                     print(f"{module}: {name} at {addr:#x}: nothing in the linked binary")
                     continue
                 start = inside[1]
+                if inside[0].startswith("_ZTV"):
+                    aliases.append(f"alias {name} {inside[0]} {addr - start}")
+                    print(f"{module}: {name} at {addr:#x} is inside {inside[0]}: kept, as an alias in lcf_edits.txt")
+                    continue
                 if start in starts:
                     print(f"{module}: {name} at {addr:#x} is inside {inside[0]}: removed")
                     lines[i] = None
@@ -190,6 +196,13 @@ def main():
         if changed and args.write:
             path.write_text("\n".join(ln for ln in lines if ln is not None) + "\n")
         total += changed
+    edits = CFG / "lcf_edits.txt"
+    have = edits.read_text() if edits.exists() else ""
+    named = {ln.split()[1] for ln in have.splitlines() if ln.startswith("alias ")}
+    aliases = [a for a in aliases if a.split()[1] not in named]
+    if aliases and args.write:
+        edits.write_text(have + ("" if not have or have.endswith("\n") else "\n") + "\n".join(aliases) + "\n")
+    total += len(aliases)
     for k in kept_global:
         print(f"kept global: {k}")
     print(f"{total} changed" + ("" if args.write else " (dry run)") + f", {len(kept_global)} kept global")

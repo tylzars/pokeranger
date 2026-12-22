@@ -255,13 +255,12 @@ def tu_text_range(obj: Path, module: str):
         return None
     rel = Path(*parts[parts.index("build") + 2:])
     delinks = symbols_path(module).with_name("delinks.txt")
-    entry = None
-    seen = False
+    here = seen = False
     for line in delinks.read_text().splitlines():
         if line and not line[0].isspace() and line.rstrip().endswith(":"):
-            entry = Path(line.rstrip()[:-1]).with_suffix("")
-            seen = seen or entry == rel
-        elif entry == rel and (m := re.match(r"\s+\.text\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", line)):
+            here = line.startswith(str(rel)) and Path(line.rstrip()[:-1]).with_suffix("") == rel
+            seen = seen or here
+        elif here and (m := re.match(r"\s+\.text\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", line)):
             return int(m.group(1), 16), int(m.group(2), 16)
     # a unit with no .text (an .init-only static-initializer unit) owns no function by bytes: an empty range
     return (0, 0) if seen else None
