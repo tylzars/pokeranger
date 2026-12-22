@@ -31,56 +31,63 @@
 #include "main/code_020147d4.h"
 #include "main/code_020a2fb4.h"
 #include "main/code_02001afc.h"
+#define LETTER_INTRO_FADE_FRAME 0x168
+#define LETTER_PICTURE_FRAME 0x1a4
+#define LETTER_DIM_FRAME 0x258
+#define LETTER_SCROLL_FRAME 0x294
+#define LETTER_FADE_OUT_FRAME 0xf50
+#define LETTER_END_FRAME 0xf8c
+#define LETTER_FADE_FRAMES 60
 
 #pragma thumb on
 
-static u16 data_ov006_020fac60[] = {0, 0x7fff, 0x318c, 0x7fff};
-static char data_ov006_020fac94[] = "ptbl10x11.dat";
-static char data_ov006_020fac84[] = "font10x11.dat";
-static Unk020ebd00 data_ov006_020faca4[] = {{0, data_ov006_020fac84, data_ov006_020fac94, 10, 14}};
-static ModeLetter *data_ov006_020faee0;
-static s32 data_ov006_020faee4;
+static u16 gLetterPalette[] = {0, 0x7fff, 0x318c, 0x7fff};
+static char gLetterPtblDatName[] = "ptbl10x11.dat";
+static char gLetterFontDatName[] = "font10x11.dat";
+static Unk020ebd00 gLetterFontTable[] = {{0, gLetterFontDatName, gLetterPtblDatName, 10, 14}};
+static ModeLetter *gModeLetter;
+static s32 gLetterScrollY;
 
-struct Unk020fa800B {
-    u8 *mUnk_00;
+struct LetterBufferRef {
+    u8 *mData;
 };
 
-struct Unk020fa800A {
-    Unk020fa800A(u8 *a) : mUnk_00(a) {}
-    ~Unk020fa800A() {
-        ::operator delete(mUnk_00);
+struct LetterBuffer {
+    LetterBuffer(u8 *a) : mData(a) {}
+    ~LetterBuffer() {
+        ::operator delete(mData);
     }
-    Unk020fa800B func_release() {
-        u8 *p = mUnk_00;
-        mUnk_00 = 0;
-        Unk020fa800B r;
-        r.mUnk_00 = p;
+    LetterBufferRef Detach() {
+        u8 *p = mData;
+        mData = NULL;
+        LetterBufferRef r;
+        r.mData = p;
         return r;
     }
 
-    u8 *mUnk_00;
+    u8 *mData;
 };
 
-static inline void func_020fa800_inline(ModeLetter *t, Unk020fa800B a) {
-    u8 *b = a.mUnk_00;
-    u8 *o = t->mUnk_40;
-    if (o != a.mUnk_00) {
-        ::operator delete(o);
-        t->mUnk_40 = b;
+static inline void SetLetterTextPixels(ModeLetter *mode, LetterBufferRef ref) {
+    u8 *pixels = ref.mData;
+    u8 *oldPixels = mode->mTextPixels;
+    if (oldPixels != ref.mData) {
+        ::operator delete(oldPixels);
+        mode->mTextPixels = pixels;
     }
 }
 
-static inline s32 func_ov006_020fa800_inline(FSFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsLetterFileOpen(FSFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 ModeLetter::ModeLetter() {
     s32 i;
-    mUnk_34 = 0;
-    mUnk_38 = 0;
-    mUnk_40 = 0;
-    data_ov006_020faee0 = this;
-    data_ov006_020faee4 = 0;
+    mPressFrame = 0;
+    mLetterFrames = 0;
+    mTextPixels = NULL;
+    gModeLetter = this;
+    gLetterScrollY = 0;
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     func_0201ef40(&(ModeBank &) *this);
     func_0201f114(&(ModeBank &) *this, 2);
@@ -97,123 +104,123 @@ ModeLetter::ModeLetter() {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 4;
     reg_G2S_DB_BG0CNT &= ~3;
     func_020b6714(data_020f5008, 0x2c, 1);
-    GX_LoadBGPltt(data_ov006_020fac60, 0, 8);
-    GXS_LoadBGPltt(data_ov006_020fac60, 0, 8);
-    u16 *p1 = (u16 *) G2_GetBG1ScrPtr();
-    u16 *p0 = (u16 *) G2S_GetBG0ScrPtr();
-    for (u32 m = 0; m < 0x400; m++) {
-        u16 *q = p0;
-        *p0++ = m;
-        *p1++ = *q;
+    GX_LoadBGPltt(gLetterPalette, 0, 8);
+    GXS_LoadBGPltt(gLetterPalette, 0, 8);
+    u16 *screen1 = (u16 *) G2_GetBG1ScrPtr();
+    u16 *screen0 = (u16 *) G2S_GetBG0ScrPtr();
+    for (u32 tile = 0; tile < 0x400; tile++) {
+        u16 *source = screen0;
+        *screen0++ = tile;
+        *screen1++ = *source;
     }
-    UnkStruct_020b0a74 u(0x800);
-    u16 *p = (u16 *) func_020b090c(&u, 0xd00006, 0xd0);
-    FSFile f1;
-    FSFile f2;
-    Unk020f4fd0 l;
-    Unk02096248 s;
-    func_020965e8(&s, 0, 0);
-    if (l.mUnk_00 == 0) {
-        Unk020ebd00 *e = data_ov006_020faca4;
-        Unk02096248B *r;
+    UnkStruct_020b0a74 messageFiles(0x800);
+    u16 *scrollText = (u16 *) func_020b090c(&messageFiles, 0xd00006, 0xd0);
+    FSFile textureFile;
+    FSFile paletteFile;
+    Unk020f4fd0 font;
+    Unk02096248 printer;
+    func_020965e8(&printer, 0, 0);
+    if (font.mUnk_00 == NULL) {
+        Unk020ebd00 *fontEntry = gLetterFontTable;
+        Unk02096248B *fontData;
         for (i = 0; i < 1; i++) {
-            Unk020ebd00 *h = &data_ov006_020faca4[i];
-            if (0 == h->mUnk_00) {
-                e = h;
+            Unk020ebd00 *candidate = &gLetterFontTable[i];
+            if (0 == candidate->mUnk_00) {
+                fontEntry = candidate;
                 break;
             }
         }
-        r = (Unk02096248B *) ::operator new(12);
-        if (r != 0) {
-            FSFile f3;
-            u32 k;
-            u8 b = e->mUnk_0d;
-            const char *w = e->mUnk_08;
-            const char *x = e->mUnk_04;
-            r->mUnk_08 = e->mUnk_0c;
-            r->mUnk_09 = b;
-            func_020b46d8(&f3, x);
-            k = func_020b4554(&f3);
-            r->mUnk_00 = (u8 *) func_020b20e8(k);
-            func_020b44a0(&f3, r->mUnk_00, 0);
-            DC_FlushRange(r->mUnk_00, k);
-            func_020b45b8(&f3, w);
-            k = func_020b4554(&f3);
-            r->mUnk_04 = (u8 *) func_020b20e8(k);
-            func_020b44a0(&f3, r->mUnk_04, 0);
-            DC_FlushRange(r->mUnk_04, k);
-            if (func_ov006_020fa800_inline(&f3) != 0) {
-                FS_CloseFile(&f3);
+        fontData = (Unk02096248B *) ::operator new(12);
+        if (fontData != NULL) {
+            FSFile file;
+            u32 size;
+            u8 height = fontEntry->mUnk_0d;
+            const char *tableName = fontEntry->mUnk_08;
+            const char *fontName = fontEntry->mUnk_04;
+            fontData->mUnk_08 = fontEntry->mUnk_0c;
+            fontData->mUnk_09 = height;
+            func_020b46d8(&file, fontName);
+            size = func_020b4554(&file);
+            fontData->mUnk_00 = (u8 *) func_020b20e8(size);
+            func_020b44a0(&file, fontData->mUnk_00, 0);
+            DC_FlushRange(fontData->mUnk_00, size);
+            func_020b45b8(&file, tableName);
+            size = func_020b4554(&file);
+            fontData->mUnk_04 = (u8 *) func_020b20e8(size);
+            func_020b44a0(&file, fontData->mUnk_04, 0);
+            DC_FlushRange(fontData->mUnk_04, size);
+            if (IsLetterFileOpen(&file) != 0) {
+                FS_CloseFile(&file);
             }
         }
-        l.mUnk_00 = r;
+        font.mUnk_00 = fontData;
     }
-    func_02096468(&s, l.mUnk_00);
-    mUnk_3c = 1;
-    for (i = 0; p[i] != 0; i++) {
-        if (p[i] == 10) {
-            mUnk_3c++;
+    func_02096468(&printer, font.mUnk_00);
+    mLineCount = 1;
+    for (i = 0; scrollText[i] != 0; i++) {
+        if (scrollText[i] == 10) {
+            mLineCount++;
         }
     }
     {
-        Unk020fa800A m((u8 *) func_020b20e8(mUnk_3c * 0xc00));
-        func_020fa800_inline(this, m.func_release());
+        LetterBuffer m((u8 *) func_020b20e8(mLineCount * 0xc00));
+        SetLetterTextPixels(this, m.Detach());
     }
-    s32 z = 0;
-    for (s32 j = 0; (u32) j < (u32) mUnk_3c; j++) {
-        func_02096610(&s, 0x20, 3, (u32 *) (mUnk_40 + j * 0xc00));
-        func_02096524(&s);
-        func_020965f0(&s, 0x10, z);
-        u16 c;
-        while ((c = *p) != 0 && c != 10) {
-            func_0209654c(&s, c);
-            p++;
+    s32 zero = 0;
+    for (s32 line = 0; (u32) line < (u32) mLineCount; line++) {
+        func_02096610(&printer, 0x20, 3, (u32 *) (mTextPixels + line * 0xc00));
+        func_02096524(&printer);
+        func_020965f0(&printer, 0x10, zero);
+        u16 character;
+        while ((character = *scrollText) != 0 && character != 10) {
+            func_0209654c(&printer, character);
+            scrollText++;
         }
-        p++;
+        scrollText++;
     }
-    DC_FlushRange(mUnk_40, mUnk_3c * 0xc00);
-    func_02096610(&s, 0x20, 0x18, (u32 *) G2_GetBG1CharPtr());
-    func_02096524(&s);
+    DC_FlushRange(mTextPixels, mLineCount * 0xc00);
+    func_02096610(&printer, 0x20, 0x18, (u32 *) G2_GetBG1CharPtr());
+    func_02096524(&printer);
     i = 0;
-    u16 *t = (u16 *) func_020b090c(&u, 0xd00005, 0xd0);
+    u16 *introText = (u16 *) func_020b090c(&messageFiles, 0xd00005, 0xd0);
     for (;;) {
-        u16 c;
-        func_020965f0(&s, 0x20, i * 24 + 0x40);
-        while ((c = *t) != 0 && c != 10) {
-            func_0209654c(&s, c);
-            t++;
+        u16 character;
+        func_020965f0(&printer, 0x20, i * 24 + 0x40);
+        while ((character = *introText) != 0 && character != 10) {
+            func_0209654c(&printer, character);
+            introText++;
         }
-        if (c == 0) {
+        if (character == 0) {
             break;
         }
-        t++;
+        introText++;
         i++;
     }
-    func_020b46d8(&f1, "/letter/letter_t.dat");
-    u8 *buf = (u8 *) func_020b20e8(((func_020b4554(&f1) >> 2) + 1) << 2);
-    func_020b44a0(&f1, buf, 0);
-    DC_FlushRange(buf, func_020b4554(&f1));
+    func_020b46d8(&textureFile, "/letter/letter_t.dat");
+    u8 *data = (u8 *) func_020b20e8(((func_020b4554(&textureFile) >> 2) + 1) << 2);
+    func_020b44a0(&textureFile, data, 0);
+    DC_FlushRange(data, func_020b4554(&textureFile));
     GX_BeginLoadTex();
-    GX_LoadTex(buf, 0, func_020b4554(&f1));
+    GX_LoadTex(data, 0, func_020b4554(&textureFile));
     GX_EndLoadTex();
-    ::operator delete(buf);
-    func_020b46d8(&f2, "/letter/letter_p.dat");
-    buf = (u8 *) func_020b20e8(((func_020b4554(&f2) >> 2) + 1) << 2);
-    func_020b44a0(&f2, buf, 0);
-    DC_FlushRange(buf, func_020b4554(&f2));
+    ::operator delete(data);
+    func_020b46d8(&paletteFile, "/letter/letter_p.dat");
+    data = (u8 *) func_020b20e8(((func_020b4554(&paletteFile) >> 2) + 1) << 2);
+    func_020b44a0(&paletteFile, data, 0);
+    DC_FlushRange(data, func_020b4554(&paletteFile));
     GX_BeginLoadTexPltt();
-    func_020c5548(buf, 0, func_020b4554(&f2));
+    func_020c5548(data, 0, func_020b4554(&paletteFile));
     func_020c54f0();
-    ::operator delete(buf);
-    if (func_ov006_020fa800_inline(&f2) != 0) {
-        FS_CloseFile(&f2);
+    ::operator delete(data);
+    if (IsLetterFileOpen(&paletteFile) != 0) {
+        FS_CloseFile(&paletteFile);
     }
-    if (func_ov006_020fa800_inline(&f1) != 0) {
-        FS_CloseFile(&f1);
+    if (IsLetterFileOpen(&textureFile) != 0) {
+        FS_CloseFile(&textureFile);
     }
-    func_020202dc(this, 60);
-    func_02020294(this, 60);
-    func_020b1074(1, func_ov006_020fa3a0);
+    func_020202dc(this, LETTER_FADE_FRAMES);
+    func_02020294(this, LETTER_FADE_FRAMES);
+    func_020b1074(1, ModeLetterVBlank);
     VBlankIntrWait();
     GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
@@ -224,83 +231,85 @@ ModeLetter::~ModeLetter() {
     func_020b6750(data_020f5008, 31);
     func_020b6750(data_020f5008, 26);
     func_020b6750(data_020f5008, 33);
-    func_020b1074(1, 0);
-    func_020b1074(1, 0);
-    data_ov006_020faee0 = 0;
-    ::operator delete(mUnk_40);
+    func_020b1074(1, NULL);
+    func_020b1074(1, NULL);
+    gModeLetter = NULL;
+    ::operator delete(mTextPixels);
 }
 
 FactoryBase *ModeLetter::func_v118() {
-    u32 a = mUnk_38++;
+    u32 oldFrames = mLetterFrames++;
     if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4001) != 0) {
-        mUnk_34 = mUnk_38;
+        mPressFrame = mLetterFrames;
     }
-    if (mUnk_38 >= 0x294 && mUnk_38 < 0xf50 && mUnk_34 != 0) {
+    if (mLetterFrames >= LETTER_SCROLL_FRAME && mLetterFrames < LETTER_FADE_OUT_FRAME && mPressFrame != 0) {
         if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4001) != 0) {
-            mUnk_38 += 4;
+            mLetterFrames += 4;
         }
     }
-    if (mUnk_38 > 0xf8c) {
+    if (mLetterFrames > LETTER_END_FRAME) {
         func_020180f0(data_020f18ac);
         return data_020f18f0;
     }
-    if (mUnk_38 >= 0x1a4 && a < 0x1a4) {
+    if (mLetterFrames >= LETTER_PICTURE_FRAME && oldFrames < LETTER_PICTURE_FRAME) {
         func_v84(0x331032, 0x28);
-        u16 *p = (u16 *) G2_GetBG1CharPtr();
+        u16 *pixel = (u16 *) G2_GetBG1CharPtr();
         for (u32 i = 0; i < 0x3000; i++) {
-            *p++ = 0;
+            *pixel++ = 0;
         }
     }
-    if ((a == 0 && mUnk_38 != 0) || (a <= 0x1a4 && mUnk_38 > 0x1a4)) {
-        func_020202dc(this, 60);
-        func_02020294(this, 60);
-    } else if ((a <= 0xf50 && mUnk_38 > 0xf50) || (a <= 0x168 && mUnk_38 > 0x168)) {
-        func_02020214(this, 60);
-        func_020201f0(this, 60);
+    if ((oldFrames == 0 && mLetterFrames != 0) ||
+        (oldFrames <= LETTER_PICTURE_FRAME && mLetterFrames > LETTER_PICTURE_FRAME)) {
+        func_020202dc(this, LETTER_FADE_FRAMES);
+        func_02020294(this, LETTER_FADE_FRAMES);
+    } else if ((oldFrames <= LETTER_FADE_OUT_FRAME && mLetterFrames > LETTER_FADE_OUT_FRAME) ||
+               (oldFrames <= LETTER_INTRO_FADE_FRAME && mLetterFrames > LETTER_INTRO_FADE_FRAME)) {
+        func_02020214(this, LETTER_FADE_FRAMES);
+        func_020201f0(this, LETTER_FADE_FRAMES);
     }
-    if (mUnk_38 >= 0x294) {
-        u32 w = mUnk_3c * 24 + 0xc0;
-        u32 d = w * (mUnk_38 - 0x294) / 0xcf8;
-        data_ov006_020faee4 = d;
-        if (d <= w + 0xc0) {
-            w -= 0xc0;
-            if (d < w) {
-                s32 x = (((s32) d / 8) << 11) / 2;
-                s32 y = ((((s32) d + 0xc0) / 8) << 11) / 2;
-                func_020c4b5c(mUnk_40 + x, y & 0x7fff, 0x400);
+    if (mLetterFrames >= LETTER_SCROLL_FRAME) {
+        u32 textHeight = mLineCount * 24 + 0xc0;
+        u32 scroll = textHeight * (mLetterFrames - LETTER_SCROLL_FRAME) / 0xcf8;
+        gLetterScrollY = scroll;
+        if (scroll <= textHeight + 0xc0) {
+            textHeight -= 0xc0;
+            if (scroll < textHeight) {
+                s32 x = (((s32) scroll / 8) << 11) / 2;
+                s32 y = ((((s32) scroll + 0xc0) / 8) << 11) / 2;
+                func_020c4b5c(mTextPixels + x, y & 0x7fff, 0x400);
             } else {
-                u8 *b = (u8 *) func_020b20e8(0x400);
+                u8 *blank = (u8 *) func_020b20e8(0x400);
                 for (u32 i = 0; i < 0x400; i++) {
-                    b[i] = 0;
+                    blank[i] = 0;
                 }
-                DC_FlushRange(b, 0x400);
-                func_020c4b5c(b, ((((data_ov006_020faee4 + 0xc0) / 8) << 11) / 2) & 0x7fff, 0x400);
-                func_020b20b0(b);
+                DC_FlushRange(blank, 0x400);
+                func_020c4b5c(blank, ((((gLetterScrollY + 0xc0) / 8) << 11) / 2) & 0x7fff, 0x400);
+                func_020b20b0(blank);
             }
         }
-        s32 m = data_ov006_020faee4;
-        if (m >= 0xc0) {
-            s32 x = (((m - 0xc0) / 8 << 11)) / 2;
-            s32 y = ((m / 8) << 11) / 2;
-            func_020c4bc4(mUnk_40 + x, y & 0x7fff, 0x400);
+        s32 scrollY = gLetterScrollY;
+        if (scrollY >= 0xc0) {
+            s32 x = (((scrollY - 0xc0) / 8 << 11)) / 2;
+            s32 y = ((scrollY / 8) << 11) / 2;
+            func_020c4bc4(mTextPixels + x, y & 0x7fff, 0x400);
         }
     }
-    return 0;
+    return NULL;
 }
 
 void ModeLetter::func_v119() {
-    if (mUnk_38 >= 0xf8c) {
+    if (mLetterFrames >= LETTER_END_FRAME) {
         return;
     }
     {
-        if (mUnk_38 >= 0x1a4) {
-            if (mUnk_38 < 0x258) {
+        if (mLetterFrames >= LETTER_PICTURE_FRAME) {
+            if (mLetterFrames < LETTER_DIM_FRAME) {
                 reg_G3_COLOR = 0x7fff;
-            } else if (mUnk_38 < 0x294) {
-                s32 d = mUnk_38 - 0x258;
-                s32 e = 31 - d * 11 / 60;
-                s32 f = 31 - d * 21 / 60;
-                reg_G3_COLOR = (u16) ((f << 10) | (e | (e << 5)));
+            } else if (mLetterFrames < LETTER_SCROLL_FRAME) {
+                s32 dimFrames = mLetterFrames - LETTER_DIM_FRAME;
+                s32 redGreen = 31 - dimFrames * 11 / 60;
+                s32 blue = 31 - dimFrames * 21 / 60;
+                reg_G3_COLOR = (u16) ((blue << 10) | (redGreen | (redGreen << 5)));
             } else {
                 reg_G3_COLOR = 0x2a94;
             }
@@ -320,11 +329,11 @@ void ModeLetter::func_v119() {
             reg_G3_VTX_XY = 0xf6abf800;
             reg_G3_END_VTXS = 0;
         }
-        u32 g = mUnk_38;
-        if (g < 60) {
+        u32 frames = mLetterFrames;
+        if (frames < 60) {
             reg_G2_BG1CNT |= 0x40;
-            u32 h = (60 - g) * 15 / 60;
-            ((vu8 *) &reg_G2_MOSAIC)[0] = h | (h << 4);
+            u32 mosaic = (60 - frames) * 15 / 60;
+            ((vu8 *) &reg_G2_MOSAIC)[0] = mosaic | (mosaic << 4);
         } else {
             reg_G2_BG1CNT &= ~0x40;
             ((vu8 *) &reg_G2_MOSAIC)[0] = 0;
@@ -332,8 +341,8 @@ void ModeLetter::func_v119() {
     }
 }
 
-void func_ov006_020fa3a0() {
-    reg_G2_BG1OFS = (data_ov006_020faee4 << 16) & 0x1ff0000;
-    reg_G2S_DB_BG0OFS = ((data_ov006_020faee4 - 0xc0) << 16) & 0x1ff0000;
+void ModeLetterVBlank() {
+    reg_G2_BG1OFS = (gLetterScrollY << 16) & 0x1ff0000;
+    reg_G2S_DB_BG0OFS = ((gLetterScrollY - 0xc0) << 16) & 0x1ff0000;
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }

@@ -49,18 +49,33 @@
 #include "file_archive_access_7.h"
 
 extern "C" char SDK_OVERLAY_OV015_ID[];
+#define CHECK_STATE_STOPPED 0
+#define CHECK_STATE_READ_DATA0 1
+#define CHECK_STATE_WAIT_DATA0 2
+#define CHECK_STATE_SHOW_ERROR0 3
+#define CHECK_STATE_CLOSE_ERROR0 4
+#define CHECK_STATE_REWRITE_DATA0 5
+#define CHECK_STATE_WAIT_WRITE0 6
+#define CHECK_STATE_READ_DATA1 7
+#define CHECK_STATE_WAIT_DATA1 8
+#define CHECK_STATE_SHOW_ERROR1 9
+#define CHECK_STATE_CLOSE_ERROR1 10
+#define CHECK_STATE_REWRITE_DATA1 11
+#define CHECK_STATE_WAIT_WRITE1 12
+#define CHECK_STATE_WRITE_FAILED 13
+#define CHECK_STATE_LEAVE 15
 
 #pragma thumb on
 
-ModeCheckSystem *data_ov012_020fb380;
+ModeCheckSystem *gModeCheckSystem;
 
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    data_020f3988 = 0;
+    data_020f3988 = NULL;
 }
 
-void func_ov012_020faee4() {
+void ModeCheckSystemVBlank() {
     *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
 }
 
@@ -86,46 +101,46 @@ ModeCheckSystemInit::ModeCheckSystemInit() {
     func_0201ca90(data_020f18bc, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0x4000, 0x8000,
                   0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     func_0201cff4(data_020f18c0);
-    func_020b1074(1, func_ov012_020faee4);
+    func_020b1074(1, ModeCheckSystemVBlank);
     EnableIntrWithVBlank(1);
     GX_VBlankIntr(1);
-    u16 t = reg_OS_IME;
+    u16 oldIme = reg_OS_IME;
     reg_OS_IME = 1;
 }
 
-ModeCheckSystem::ModeCheckSystem() : mUnk_5808(0), mUnk_600c(0), mUnk_6010(0) {
+ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSaveBlackBg(0) {
     mUnk_6038 = 0;
-    mUnk_603c = 0;
-    mUnk_6040 = 0;
-    mUnk_6044 = 1;
-    mUnk_6046 = 0;
-    func_ov012_020fa3a4();
+    mUnk_603c = NULL;
+    mUnk_6040 = NULL;
+    mState = CHECK_STATE_READ_DATA0;
+    mDelayTimer = 0;
+    LoadSaveBlackBg();
     mUnk_603c = (void *) new Unk02097e70[func_ov015_02108424()];
     mUnk_6040 = func_020b20e8(0xf000);
     func_0201e754(&data_020f18c8->mUnk_08);
     func_0201e584(&data_020f18c8->mUnk_08, 3);
     func_0201e584(&data_020f18c8->mUnk_08, 2);
-    data_ov012_020fb380 = this;
+    gModeCheckSystem = this;
 }
 
 ModeCheckSystem::~ModeCheckSystem() {
-    if (func_02098a3c(data_020f4754, mUnk_5808) != 0) {
-        MessageWindow *p = mUnk_5808;
-        if (p != 0) {
+    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+        MessageWindow *p = mMessageWindow;
+        if (p != NULL) {
             p->MessageWindow::~MessageWindow();
             ::operator delete(p);
         }
     }
-    if (mUnk_603c != 0) {
+    if (mUnk_603c != NULL) {
         func_020b20b0(mUnk_603c);
     }
-    if (mUnk_6040 != 0) {
+    if (mUnk_6040 != NULL) {
         func_020b20b0(mUnk_6040);
     }
-    if (mUnk_600c != 0) {
-        func_020b20b0(mUnk_600c);
+    if (mSaveBlackFile != NULL) {
+        func_020b20b0(mSaveBlackFile);
     }
-    func_020b1074(1, 0);
+    func_020b1074(1, NULL);
     DC_FlushAll();
     IC_InvalidateAll();
     FS_UnloadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
@@ -134,221 +149,221 @@ ModeCheckSystem::~ModeCheckSystem() {
 #pragma thumb on
 
 FactoryBase *ModeCheckSystem::func_v118() {
-    func_02098b48(&mUnk_579c);
-    switch (mUnk_6044) {
-        case 1:
-            mUnk_5714 = func_02001f94(data_020f187c, mUnk_0034, 0x260c, 0);
-            switch (mUnk_5714) {
+    func_02098b48(&mWindowMgr);
+    switch (mState) {
+        case CHECK_STATE_READ_DATA0:
+            mSaveResult = func_02001f94(data_020f187c, mSaveData0, 0x260c, 0);
+            switch (mSaveResult) {
                 case 0:
                 case 6:
-                    mUnk_6044 = 2;
+                    mState = CHECK_STATE_WAIT_DATA0;
                     break;
                 case 3:
                 case 4:
                 case 5:
-                    mUnk_6044 = 3;
+                    mState = CHECK_STATE_SHOW_ERROR0;
                     func_020202dc(this, 30);
                     break;
                 default:
-                    func_02019fcc((Unk020f18ac *) mUnk_0034);
-                    func_02019e10(&mUnk_2640);
-                    func_02015730(data_020f18ac, (Unk020f18ac *) mUnk_0034);
-                    func_02019d14(data_020f18ac, &mUnk_2640);
-                    mUnk_6044 = 15;
+                    func_02019fcc((Unk020f18ac *) mSaveData0);
+                    func_02019e10(&mSaveData1);
+                    func_02015730(data_020f18ac, (Unk020f18ac *) mSaveData0);
+                    func_02019d14(data_020f18ac, &mSaveData1);
+                    mState = CHECK_STATE_LEAVE;
                     break;
             }
             break;
-        case 2:
-            mUnk_5714 = func_02001d0c(data_020f187c);
-            switch (mUnk_5714) {
+        case CHECK_STATE_WAIT_DATA0:
+            mSaveResult = func_02001d0c(data_020f187c);
+            switch (mSaveResult) {
                 case 0:
-                    func_02015730(data_020f18ac, (Unk020f18ac *) mUnk_0034);
-                    mUnk_6044 = 7;
+                    func_02015730(data_020f18ac, (Unk020f18ac *) mSaveData0);
+                    mState = CHECK_STATE_READ_DATA1;
                     break;
                 case 3:
                 case 4:
                 case 5:
-                    mUnk_6044 = 3;
+                    mState = CHECK_STATE_SHOW_ERROR0;
                     func_020202dc(this, 30);
                     break;
             }
             break;
-        case 3:
+        case CHECK_STATE_SHOW_ERROR0:
             if (func_02020278(this) != 0) {
-                switch (mUnk_5714) {
+                switch (mSaveResult) {
                     case 3:
                     case 5:
-                        mUnk_5808 = func_0209ac38(6, 0x12e0064, 0, 0, 0, 0);
-                        mUnk_6044 = 4;
+                        mMessageWindow = func_0209ac38(6, 0x12e0064, 0, 0, 0, 0);
+                        mState = CHECK_STATE_CLOSE_ERROR0;
                         break;
                     case 4:
                         data_020f18c8->mUnk_14604 = 0;
-                        mUnk_5808 = func_0209ac38(6, 0x12e0066, 0, 0, 0, 0);
-                        mUnk_6044 = 0;
+                        mMessageWindow = func_0209ac38(6, 0x12e0066, 0, 0, 0, 0);
+                        mState = CHECK_STATE_STOPPED;
                         break;
                 }
             }
             break;
-        case 4:
+        case CHECK_STATE_CLOSE_ERROR0:
             if (func_0209ac08(6) == 0) {
                 func_0209abe0(6);
-                mUnk_6044 = 5;
-                mUnk_6046 = 2;
+                mState = CHECK_STATE_REWRITE_DATA0;
+                mDelayTimer = 2;
             }
             break;
-        case 5:
-            if (mUnk_6046 != 0) {
-                mUnk_6046 = mUnk_6046 - 1;
-                if (mUnk_6046 == 0) {
-                    if (func_02098a3c(data_020f4754, mUnk_5808) != 0) {
-                        delete mUnk_5808;
+        case CHECK_STATE_REWRITE_DATA0:
+            if (mDelayTimer != 0) {
+                mDelayTimer = mDelayTimer - 1;
+                if (mDelayTimer == 0) {
+                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                        delete mMessageWindow;
                     }
-                    mUnk_5808 = func_0209ac38(6, 0x12e0067, 0, 0, 0, 0);
+                    mMessageWindow = func_0209ac38(6, 0x12e0067, 0, 0, 0, 0);
                 }
             } else {
                 s32 r;
-                func_02019fcc((Unk020f18ac *) mUnk_0034);
-                func_02015730(data_020f18ac, (Unk020f18ac *) mUnk_0034);
-                r = func_02001dd8(data_020f187c, mUnk_0034, 0x260c, 0, 0);
+                func_02019fcc((Unk020f18ac *) mSaveData0);
+                func_02015730(data_020f18ac, (Unk020f18ac *) mSaveData0);
+                r = func_02001dd8(data_020f187c, mSaveData0, 0x260c, 0, 0);
                 switch (r) {
                     case 3:
                     case 4:
                     case 5:
-                        mUnk_6044 = 13;
+                        mState = CHECK_STATE_WRITE_FAILED;
                         break;
                     default:
-                        mUnk_6044 = 6;
+                        mState = CHECK_STATE_WAIT_WRITE0;
                         break;
                 }
             }
             break;
-        case 6: {
+        case CHECK_STATE_WAIT_WRITE0: {
             s32 r = func_02001d0c(data_020f187c);
             if (r == 0) {
-                func_02019e10(&mUnk_2640);
-                func_02019d14(data_020f18ac, &mUnk_2640);
-                r = func_02001dd8(data_020f187c, &mUnk_2640, 0x30d4, 1, 0);
-                mUnk_6044 = 12;
+                func_02019e10(&mSaveData1);
+                func_02019d14(data_020f18ac, &mSaveData1);
+                r = func_02001dd8(data_020f187c, &mSaveData1, 0x30d4, 1, 0);
+                mState = CHECK_STATE_WAIT_WRITE1;
             }
             switch (r) {
                 case 3:
                 case 4:
                 case 5:
-                    mUnk_6044 = 13;
+                    mState = CHECK_STATE_WRITE_FAILED;
                     break;
             }
             break;
         }
-        case 7:
+        case CHECK_STATE_READ_DATA1:
             data_020f18ac->mUnk_7440 = 0;
-            mUnk_5714 = func_02001f94(data_020f187c, &mUnk_2640, 0x30d4, 1);
-            switch (mUnk_5714) {
+            mSaveResult = func_02001f94(data_020f187c, &mSaveData1, 0x30d4, 1);
+            switch (mSaveResult) {
                 case 0:
                 case 6:
-                    mUnk_6044 = 8;
+                    mState = CHECK_STATE_WAIT_DATA1;
                     break;
                 case 3:
                 case 4:
                 case 5:
-                    mUnk_6044 = 9;
+                    mState = CHECK_STATE_SHOW_ERROR1;
                     func_020202dc(this, 30);
                     break;
                 default:
-                    func_02019e10(&mUnk_2640);
-                    func_02019d14(data_020f18ac, &mUnk_2640);
-                    mUnk_6044 = 15;
+                    func_02019e10(&mSaveData1);
+                    func_02019d14(data_020f18ac, &mSaveData1);
+                    mState = CHECK_STATE_LEAVE;
                     break;
             }
             break;
-        case 8:
-            mUnk_5714 = func_02001d0c(data_020f187c);
-            switch (mUnk_5714) {
+        case CHECK_STATE_WAIT_DATA1:
+            mSaveResult = func_02001d0c(data_020f187c);
+            switch (mSaveResult) {
                 case 0:
-                    func_02019d14(data_020f18ac, &mUnk_2640);
+                    func_02019d14(data_020f18ac, &mSaveData1);
                     data_020f18ac->mUnk_7440 = 1;
-                    mUnk_6044 = 15;
+                    mState = CHECK_STATE_LEAVE;
                     break;
                 case 3:
                 case 4:
                 case 5:
-                    mUnk_6044 = 9;
+                    mState = CHECK_STATE_SHOW_ERROR1;
                     func_020202dc(this, 30);
                     break;
             }
             break;
-        case 9:
+        case CHECK_STATE_SHOW_ERROR1:
             if (func_02020278(this) != 0) {
-                switch (mUnk_5714) {
+                switch (mSaveResult) {
                     case 3:
                     case 5:
-                        mUnk_5808 = func_0209ac38(6, 0x12e0064, 0, 0, 0, 0);
-                        mUnk_6044 = 10;
+                        mMessageWindow = func_0209ac38(6, 0x12e0064, 0, 0, 0, 0);
+                        mState = CHECK_STATE_CLOSE_ERROR1;
                         break;
                     case 4:
                         data_020f18c8->mUnk_14604 = 0;
-                        mUnk_5808 = func_0209ac38(6, 0x12e0066, 0, 0, 0, 0);
-                        mUnk_6044 = 0;
+                        mMessageWindow = func_0209ac38(6, 0x12e0066, 0, 0, 0, 0);
+                        mState = CHECK_STATE_STOPPED;
                         break;
                 }
             }
             break;
-        case 10:
+        case CHECK_STATE_CLOSE_ERROR1:
             if (func_0209ac08(6) == 0) {
                 func_0209abe0(6);
-                mUnk_6044 = 11;
-                mUnk_6046 = 2;
+                mState = CHECK_STATE_REWRITE_DATA1;
+                mDelayTimer = 2;
             }
             break;
-        case 11:
-            if (mUnk_6046 != 0) {
-                mUnk_6046 = mUnk_6046 - 1;
-                if (mUnk_6046 == 0) {
-                    if (func_02098a3c(data_020f4754, mUnk_5808) != 0) {
-                        delete mUnk_5808;
+        case CHECK_STATE_REWRITE_DATA1:
+            if (mDelayTimer != 0) {
+                mDelayTimer = mDelayTimer - 1;
+                if (mDelayTimer == 0) {
+                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                        delete mMessageWindow;
                     }
-                    mUnk_5808 = func_0209ac38(6, 0x12e0067, 0, 0, 0, 0);
+                    mMessageWindow = func_0209ac38(6, 0x12e0067, 0, 0, 0, 0);
                 }
             } else {
                 s32 r;
-                func_02019e10(&mUnk_2640);
-                func_02019d14(data_020f18ac, &mUnk_2640);
-                r = func_02001dd8(data_020f187c, &mUnk_2640, 0x30d4, 1, 0);
+                func_02019e10(&mSaveData1);
+                func_02019d14(data_020f18ac, &mSaveData1);
+                r = func_02001dd8(data_020f187c, &mSaveData1, 0x30d4, 1, 0);
                 switch (r) {
                     case 3:
                     case 4:
                     case 5:
-                        mUnk_6044 = 13;
+                        mState = CHECK_STATE_WRITE_FAILED;
                         break;
                     default:
-                        mUnk_6044 = 6;
+                        mState = CHECK_STATE_WAIT_WRITE0;
                         break;
                 }
-                mUnk_6044 = 12;
+                mState = CHECK_STATE_WAIT_WRITE1;
             }
             break;
-        case 12:
+        case CHECK_STATE_WAIT_WRITE1:
             if (func_0209ac08(6) == 0) {
                 switch (func_02001d0c(data_020f187c)) {
                     case 0:
                         func_020201cc(this, 30);
-                        mUnk_6044 = 15;
+                        mState = CHECK_STATE_LEAVE;
                         break;
                     case 3:
                     case 4:
                     case 5:
-                        mUnk_6044 = 13;
+                        mState = CHECK_STATE_WRITE_FAILED;
                         break;
                 }
             }
             break;
-        case 13:
-            if (func_02098a3c(data_020f4754, mUnk_5808) != 0) {
-                delete mUnk_5808;
+        case CHECK_STATE_WRITE_FAILED:
+            if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                delete mMessageWindow;
             }
-            mUnk_5808 = func_0209ac38(6, 0x12e0069, 0, 0, 0, 0);
-            mUnk_6044 = 0;
+            mMessageWindow = func_0209ac38(6, 0x12e0069, 0, 0, 0, 0);
+            mState = CHECK_STATE_STOPPED;
             break;
-        case 15:
+        case CHECK_STATE_LEAVE:
             if (func_02020278(this) != 0) {
                 if (func_0209ae50() != 0) {
                     return data_020f18d0;
@@ -357,16 +372,16 @@ FactoryBase *ModeCheckSystem::func_v118() {
             }
             break;
         case 16:
-            if (mUnk_6046 != 0) {
+            if (mDelayTimer != 0) {
                 if (mUnk_6038 == 2) {
                     data_020f18ac->mUnk_56e0 = 1;
                     func_ov015_02108784();
-                    mUnk_6044 = 17;
+                    mState = 17;
                 }
-                mUnk_6046 = mUnk_6046 - 1;
+                mDelayTimer = mDelayTimer - 1;
             } else {
                 func_ov015_02108784();
-                mUnk_6044 = 17;
+                mState = 17;
             }
             break;
         case 17:
@@ -377,7 +392,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 #pragma thumb off
@@ -385,33 +400,33 @@ FactoryBase *ModeCheckSystem::func_v118() {
 
 #pragma thumb on
 
-static inline s32 func_ov012_020fa3a4_inline(FSFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsSaveBlackFileOpen(FSFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline u32 func_ov012_020fa3a4_inline2(FSFile *f, s32 n) {
-    return (((func_020b4554(f) >> 2) + 1) << 2) * n;
+static inline u32 GetSaveBlackBufferSize(FSFile *file, s32 count) {
+    return (((func_020b4554(file) >> 2) + 1) << 2) * count;
 }
 
-void ModeCheckSystem::func_ov012_020fa3a4() {
-    Unk020b4f84 u;
-    FSFile f;
-    func_020b5124(&u);
-    func_020cbe2c(&f);
-    func_020b45b8(&f, "mainmenu/menu_saveblack.dat");
-    if (mUnk_600c == 0) {
-        mUnk_600c = func_020b20e8(func_ov012_020fa3a4_inline2(&f, 1));
+void ModeCheckSystem::LoadSaveBlackBg() {
+    Unk020b4f84 pack;
+    FSFile file;
+    func_020b5124(&pack);
+    func_020cbe2c(&file);
+    func_020b45b8(&file, "mainmenu/menu_saveblack.dat");
+    if (mSaveBlackFile == NULL) {
+        mSaveBlackFile = func_020b20e8(GetSaveBlackBufferSize(&file, 1));
     }
-    func_020b44a0(&f, mUnk_600c, 0);
-    DC_FlushRange(mUnk_600c, func_020b4554(&f));
-    func_020b5148(&u, mUnk_600c, func_020b4554(&f));
-    BgDesc *p = (BgDesc *) func_020b4f84(&u, 0);
-    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_6010, 0x400);
-    SetBgScreenMap((Unk0202ba08 *) &mUnk_6010, pad_580c);
-    InitBg((Unk0202ba08 *) &mUnk_6010, 3, 0x4000, 64, 0x400);
-    SetupBg((Unk0202ba08 *) &mUnk_6010, p, 3, 0, 0);
-    if (func_ov012_020fa3a4_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    func_020b44a0(&file, mSaveBlackFile, 0);
+    DC_FlushRange(mSaveBlackFile, func_020b4554(&file));
+    func_020b5148(&pack, mSaveBlackFile, func_020b4554(&file));
+    BgDesc *bgDesc = (BgDesc *) func_020b4f84(&pack, 0);
+    SetBgScreenEntryCount((Unk0202ba08 *) &mSaveBlackBg, 0x400);
+    SetBgScreenMap((Unk0202ba08 *) &mSaveBlackBg, mScreenMap);
+    InitBg((Unk0202ba08 *) &mSaveBlackBg, 3, 0x4000, 64, 0x400);
+    SetupBg((Unk0202ba08 *) &mSaveBlackBg, bgDesc, 3, 0, 0);
+    if (IsSaveBlackFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 

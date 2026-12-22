@@ -1,18 +1,18 @@
-_Z19func_ov006_020fa3a0v kind:function(thumb,size=0x44) addr:0x020fa3a0
+_Z16ModeLetterVBlankv kind:function(thumb,size=0x44) addr:0x020fa3a0
 _ZN10ModeLetter9func_v119Ev kind:function(thumb,size=0x148) addr:0x020fa3e4
 _ZN10ModeLetter9func_v118Ev kind:function(thumb,size=0x208) addr:0x020fa52c
 _ZN10ModeLetterD0Ev kind:function(thumb,size=0x68) addr:0x020fa734
 _ZN10ModeLetterD1Ev kind:function(thumb,size=0x64) addr:0x020fa79c
 _ZN10ModeLetterC1Ev kind:function(thumb,size=0x45c) addr:0x020fa800
-data_ov006_020fac60 kind:data(any) addr:0x020fac60 local
+gLetterPalette kind:data(any) addr:0x020fac60 local
 _ZTI10ModeLetter kind:data(any) addr:0x020fac68 weak
 _ZTS10ModeLetter kind:data(any) addr:0x020fac74 weak
-data_ov006_020fac84 kind:data(any) addr:0x020fac84 local
-data_ov006_020fac94 kind:data(any) addr:0x020fac94 local
-data_ov006_020faca4 kind:data(any) addr:0x020faca4 local
+gLetterFontDatName kind:data(any) addr:0x020fac84 local
+gLetterPtblDatName kind:data(any) addr:0x020fac94 local
+gLetterFontTable kind:data(any) addr:0x020faca4 local
 _ZTV10ModeLetter kind:data(any) addr:0x020facb4
 data_ov006_020facbc kind:data(any) addr:0x020facbc
 @4361 kind:data(any) addr:0x020fae9c local
 @4362 kind:data(any) addr:0x020faeb4 local
-data_ov006_020faee0 kind:bss addr:0x020faee0 local
-data_ov006_020faee4 kind:bss addr:0x020faee4 local
+gModeLetter kind:bss addr:0x020faee0 local
+gLetterScrollY kind:bss addr:0x020faee4 local

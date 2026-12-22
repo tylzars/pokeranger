@@ -22,52 +22,56 @@
 #include "registers.h"
 #include "main/code_020a2fb4.h"
 
-struct Unk020fa54cA {
+struct TitleSuffixes {
     const char *mUnk_00[3];
 };
+#define COPYRIGHT_PAGE_FRAMES 120
+#define COPYRIGHT_END_FRAMES 240
+#define COPYRIGHT_FADE_FRAMES 40
+#define COPYRIGHT_FADE_OUT_FRAME 80
 
-static inline const char *func_020fa54c_inline(Unk020fa54cA g, s32 j) {
-    return g.mUnk_00[j];
+static inline const char *GetTitleSuffix(TitleSuffixes suffixes, s32 index) {
+    return suffixes.mUnk_00[index];
 }
 
-static inline s32 func_ov010_020fa54c_inline(FSFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsTitleFileOpen(FSFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-struct Unk020fa7b4 {
+struct TitleStems {
     const char *mUnk_00[4];
 };
 
-struct Unk020fa7c4 {
+struct TitleLoaders {
     void (*mUnk_00[4])(const void *, u32, u32);
 };
 
-struct Unk020fa7f4 {
+struct TitleBankFuncs {
     void (*mUnk_00[2][2])(void);
 };
 
-static const Unk020fa54cA data_ov010_020fa7a8 = {{"c", "p", "s"}};
-static const Unk020fa7c4 data_ov010_020fa7c4 = {{func_020c4bc4, func_020c4c2c, func_020c4af4, func_020c4b5c}};
-static const Unk020fa7c4 data_ov010_020fa7d4 = {
+static const TitleSuffixes gTitleSuffixes = {{"c", "p", "s"}};
+static const TitleLoaders gTitleCharsLoaders = {{func_020c4bc4, func_020c4c2c, func_020c4af4, func_020c4b5c}};
+static const TitleLoaders gTitlePaletteLoaders = {
     {GXS_LoadBGExtPltt, GX_LoadBGExtPltt, GXS_LoadBGExtPltt, GX_LoadBGExtPltt}};
-static const Unk020fa7c4 data_ov010_020fa7e4 = {{func_020c4f04, func_020c4f6c, func_020c4e34, func_020c4e9c}};
-static const Unk020fa7f4 data_ov010_020fa7f4 = {
+static const TitleLoaders gTitleScreenLoaders = {{func_020c4f04, func_020c4f6c, func_020c4e34, func_020c4e9c}};
+static const TitleBankFuncs gTitlePlttBankFuncs = {
     {{func_020c460c, func_020c454c}, {GX_BeginLoadBGExtPltt, GX_EndLoadBGExtPltt}}};
-static const Unk020fa7b4 data_ov010_020fa7b4 = {{"pokemonco", "nintendo", "creatures", "hallab"}};
+static const TitleStems gTitleStems = {{"pokemonco", "nintendo", "creatures", "hallab"}};
 
 #pragma thumb on
 
 ModeCopyright::ModeCopyright() {
     u32 i;
-    u32 j;
-    s32 z1 = 0;
-    s32 z2 = 0;
-    s32 z3 = 0;
-    s32 z4 = 0;
-    s32 z5 = 0;
-    u32 n;
-    void *p;
-    mUnk_34 = 0;
+    u32 kind;
+    s32 readOffset = 0;
+    s32 charOffset = 0;
+    s32 screenOffset = 0;
+    s32 unused = 0;
+    s32 firstKind = 0;
+    u32 size;
+    void *data;
+    mShownFrames = 0;
     VBlankIntrWait();
     GX_DispOff();
     reg_GXS_DB_DISPCNT &= 0xfffeffff;
@@ -88,38 +92,38 @@ ModeCopyright::ModeCopyright() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     VBlankIntrWait();
     i = 0;
-    Unk020fa7b4 a = data_ov010_020fa7b4;
-    Unk020fa7c4 b = data_ov010_020fa7c4;
-    Unk020fa7c4 c = data_ov010_020fa7d4;
-    Unk020fa7c4 d = data_ov010_020fa7e4;
-    Unk020fa7f4 e = data_ov010_020fa7f4;
-    char buf[0x40];
-    FSFile f;
+    TitleStems stems = gTitleStems;
+    TitleLoaders charLoaders = gTitleCharsLoaders;
+    TitleLoaders paletteLoaders = gTitlePaletteLoaders;
+    TitleLoaders screenLoaders = gTitleScreenLoaders;
+    TitleBankFuncs bankFuncs = gTitlePlttBankFuncs;
+    char path[0x40];
+    FSFile file;
     for (; i < 4; i++) {
-        for (j = z5; j < 3; j++) {
-            Unk020fa54cA g = data_ov010_020fa7a8;
-            sprintf(buf, "/title/%s_%s.dat", a.mUnk_00[i], func_020fa54c_inline(g, j));
-            func_020b46d8(&f, (const char *) buf);
-            n = ((func_020b4554(&f) >> 2) + 1) << 2;
-            p = func_020b20e8(n);
-            func_020b44a0(&f, p, z1);
-            DC_FlushRange(p, n);
-            switch (j) {
+        for (kind = firstKind; kind < 3; kind++) {
+            TitleSuffixes suffixes = gTitleSuffixes;
+            sprintf(path, "/title/%s_%s.dat", stems.mUnk_00[i], GetTitleSuffix(suffixes, kind));
+            func_020b46d8(&file, (const char *) path);
+            size = ((func_020b4554(&file) >> 2) + 1) << 2;
+            data = func_020b20e8(size);
+            func_020b44a0(&file, data, readOffset);
+            DC_FlushRange(data, size);
+            switch (kind) {
                 case 0:
-                    b.mUnk_00[i](p, z2, n);
+                    charLoaders.mUnk_00[i](data, charOffset, size);
                     break;
                 case 1:
-                    e.mUnk_00[i & 1][0]();
-                    c.mUnk_00[i](p, (i >> 1) << 13, n);
-                    e.mUnk_00[i & 1][1]();
+                    bankFuncs.mUnk_00[i & 1][0]();
+                    paletteLoaders.mUnk_00[i](data, (i >> 1) << 13, size);
+                    bankFuncs.mUnk_00[i & 1][1]();
                     break;
                 case 2:
-                    d.mUnk_00[i](p, z3, n);
+                    screenLoaders.mUnk_00[i](data, screenOffset, size);
                     break;
             }
-            func_020b20b0(p);
-            if (func_ov010_020fa54c_inline(&f) != 0) {
-                FS_CloseFile(&f);
+            func_020b20b0(data);
+            if (IsTitleFileOpen(&file) != 0) {
+                FS_CloseFile(&file);
             }
         }
     }
@@ -133,36 +137,36 @@ ModeCopyright::~ModeCopyright() {
 }
 
 FactoryBase *ModeCopyright::func_v118() {
-    u32 r = mUnk_34 % 120;
-    u32 n;
-    mUnk_34 = mUnk_34 + 1;
-    n = mUnk_34;
-    if (n >= 240) {
+    u32 phase = mShownFrames % COPYRIGHT_PAGE_FRAMES;
+    u32 frames;
+    mShownFrames = mShownFrames + 1;
+    frames = mShownFrames;
+    if (frames >= COPYRIGHT_END_FRAMES) {
         func_020202dc(this, 0);
         func_020201f0(this, 0);
         return data_020f18fc;
     }
-    if (n % 120 < 40 && (r == 0 || r > 80)) {
-        func_020202dc(this, 40);
-        func_02020294(this, 40);
-    } else if (n % 120 >= 80 && r < 80) {
-        if ((n / 120) & 1) {
-            func_02020214(this, 40);
-            func_020201f0(this, 40);
+    if (frames % COPYRIGHT_PAGE_FRAMES < COPYRIGHT_FADE_FRAMES && (phase == 0 || phase > COPYRIGHT_FADE_OUT_FRAME)) {
+        func_020202dc(this, COPYRIGHT_FADE_FRAMES);
+        func_02020294(this, COPYRIGHT_FADE_FRAMES);
+    } else if (frames % COPYRIGHT_PAGE_FRAMES >= COPYRIGHT_FADE_OUT_FRAME && phase < COPYRIGHT_FADE_OUT_FRAME) {
+        if ((frames / COPYRIGHT_PAGE_FRAMES) & 1) {
+            func_02020214(this, COPYRIGHT_FADE_FRAMES);
+            func_020201f0(this, COPYRIGHT_FADE_FRAMES);
         } else {
-            func_020201cc(this, 40);
-            func_020201a8(this, 40);
+            func_020201cc(this, COPYRIGHT_FADE_FRAMES);
+            func_020201a8(this, COPYRIGHT_FADE_FRAMES);
         }
     }
-    return 0;
+    return NULL;
 }
 
 void ModeCopyright::func_v119() {
-    if (mUnk_34 > 1) {
+    if (mShownFrames > 1) {
         GX_DispOn();
         reg_GXS_DB_DISPCNT |= 0x10000;
     }
-    if ((mUnk_34 / 120) & 1) {
+    if ((mShownFrames / COPYRIGHT_PAGE_FRAMES) & 1) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x200;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x200;
     } else {
