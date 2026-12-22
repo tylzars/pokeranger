@@ -5,7 +5,6 @@
 #include "main/code_020b126c.h"
 #include "main/code_020b132c.h"
 #include "main/code_020054e0.h"
-#include "main/code_02010000.h"
 #include "main/code_020586a8.h"
 
 class Unk0200cd7cA {

@@ -1,14 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020117bc.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02003260.h"
 #include "main/code_02004000.h"
 #include "main/code_020054e0.h"
 #include "main/code_020077c8.h"
-#include "main/code_02012000.h"
-#include "main/code_020140ac.h"
 #include "main/code_020b132c.h"
 #include "fixed_vector_math_4.h"
 #include "code_020c1b28.h"

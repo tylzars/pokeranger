@@ -4,7 +4,7 @@
 #include "itcm/code_01ffb4f0.h"
 #include "main/code_02007bc4.h"
 #include "itcm/code_01ffc51c.h"
-#include "main/code_0201082c.h"
+#include "main/code_0200f410.h"
 #include "main/code_02017a30.h"
 #include "main/code_02017b9c.h"
 #include "main/code_02003e88.h"
@@ -17,7 +17,6 @@
 #include "main/code_02058510.h"
 #include "main/code_020586a8.h"
 #include "main/code_0200cd7c.h"
-#include "main/code_0201233c.h"
 
 struct Unk02009520 {
     /* 0x00 */ s32 mUnk_00;

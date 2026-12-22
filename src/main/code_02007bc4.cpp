@@ -1,7 +1,5 @@
 #include "main/code_02007bc4.h"
-#include "main/code_020140c8.h"
 #include "main/code_0200f410.h"
-#include "main/code_0201082c.h"
 #include "code_020c1504.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_0202d20c.h"
@@ -16,7 +14,6 @@
 #include "main/code_02017b34.h"
 #include "main/code_020b1218.h"
 #include "main/code_02004768.h"
-#include "main/code_02013eb4.h"
 
 #pragma thumb off
 

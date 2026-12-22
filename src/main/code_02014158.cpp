@@ -1,5 +1,4 @@
 #include "main/code_02014158.h"
-#include "main/code_0201233c.h"
 #include "main/code_0200f410.h"
 #include "main/code_020b20b0.h"
 #include "main/code_02001af4.h"
@@ -10,7 +9,6 @@
 #include "main/code_02016000.h"
 #include "main/code_02058000.h"
 #include "main/code_020147d4.h"
-#include "main/code_02012ef4.h"
 
 #pragma thumb on
 
