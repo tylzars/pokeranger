@@ -100,7 +100,7 @@ alias _Z13func_0208e6f4Pv _Z13func_0208e6f4P18UnkStruct_0208e818 0
 alias _Z13func_0208e818Pvi _Z13func_0208e818P18UnkStruct_0208e818i 0
 alias _Z13func_0208fbf8Pv _ZN18UnkStruct_0208fbf8D1Ev 0
 alias _Z13func_0208fd3cPvii _Z13func_0208fd3cP8TouchObjii 0
-alias _Z13func_0208fffcPv _ZN18UnkStruct_0208fffcC1Et 0
+alias _Z13func_0208fffcPv _ZN8TouchObjC1Et 0
 alias _Z13func_02096640Pv _ZN11Unk02096248D1Ev 0
 alias _Z13func_02096654Pv _ZN11Unk02096248C1Ev 0
 alias _Z13func_020b6714Pvii _Z13func_020b6714P11Unk020b6714ii 0
@@ -258,7 +258,7 @@ alias func_02063924 _Z13func_02063924P19InfoHpGaugePointObjii 0
 alias func_020639a0 _Z13func_020639a0P19InfoHpGaugePointObjii 0
 alias func_02064494 _Z13func_02064494v 0
 alias func_02064634 _Z13func_02064634P18UnkStruct_02064648P11Unk0206450c 0
-alias func_02064f60 _Z13func_02064f60P10CollCommon 0
+alias func_02064f60 _ZN10CollCommonD2Ev 0
 
 alias func_02002274 _Z13func_02002274P11Unk020020d4 0
 alias func_02002e00 _Z13func_02002e00PvP12Unk02003260A 0
@@ -755,7 +755,7 @@ alias func_0206f4cc _Z13func_0206f4ccP11Unk0206f4ccjhhP12Unk02003260A 0
 alias func_0206f9cc _Z13func_0206f9ccP11Unk0206fa4cii 0
 alias func_0208e938 _Z13func_0208e938P18UnkStruct_0208eebciiiaaa 0
 alias func_0208f674 _Z13func_0208f674P11Unk0208f674h 0
-alias func_0208fffc _ZN18UnkStruct_0208fffcC1Et 0
+alias func_0208fffc _ZN8TouchObjC1Et 0
 alias func_02090a4c _Z13func_02090a4cP11Unk02090a0ci 0
 alias func_020964f8 _Z13func_020964f8P11Unk02096248 0
 alias func_02096610 _Z13func_02096610P11Unk02096248hhPj 0
@@ -3353,8 +3353,8 @@ alias _Z13func_0206323cPhP4Vec3 _Z13func_0206323cP11Unk02063384P4Vec3 0
 alias func_02064a28 _Z13func_02064a28P10CollCommonP4Vec3S2_ 0
 alias func_02064cd0 _Z13func_02064cd0P10CollCommon 0
 alias func_02064e58 _Z13func_02064e58P10CollCommon 0
-alias func_02064fb0 _Z13func_02064fb0P10CollCommon 0
-alias func_02065014 _Z13func_02065014P10CollCommon 0
+alias func_02064fb0 _ZN10CollCommonD0Ev 0
+alias func_02065014 _ZN10CollCommonD1Ev 0
 alias func_020650e4 _Z13func_020650e4P11Unk020651f8S0_i 0
 alias func_0206518c _Z13func_0206518cP11Unk020651f8S0_ 0
 alias func_02065244 _Z13func_02065244P12Unk020519ccD 0
@@ -4390,7 +4390,7 @@ alias _Z13func_0208b708Pv _Z13func_0208b708P15MenuMiniMapBase 0
 alias _Z13func_0208b800Pv _Z13func_0208b800P15MenuMiniMapBase 0
 alias _Z13func_0208b920Pv _Z13func_0208b920P15MenuMiniMapBase 0
 alias _Z13func_0208fec8P8TouchObjS0_ _ZN8TouchObjC1ERS_ 0
-alias _Z13func_02090068P8TouchObji _ZN8TouchObjC1Et 0
+alias _Z13func_02090068P8TouchObji _ZN8TouchObjC2Et 0
 alias func_0208c07c _ZN15MenuMiniMapBaseD0Ev 0
 alias func_0208c1e0 _ZN15MenuMiniMapBaseD1Ev 0
 alias func_0208c340 _ZN15MenuMiniMapBaseC2EPi 0
@@ -4457,7 +4457,7 @@ alias func_0208fc94 _Z13func_0208fc94P8TouchObjiiiaaah 0
 alias func_0208fde8 _ZN8TouchObj8vfunc_08Ev 0
 alias func_0208fec8 _ZN8TouchObjC1ERS_ 0
 alias func_0208ff78 _ZN8TouchObjC1Ehiiiij 0
-alias func_02090068 _ZN8TouchObjC1Et 0
+alias func_02090068 _ZN8TouchObjC2Et 0
 alias func_020900d4 _Z13func_020900d4iPtih 0
 alias func_02090108 _Z13func_02090108iPtiihh 0
 alias func_02090248 _Z13func_02090248iPtji 0
@@ -6194,7 +6194,6 @@ alias _Z13func_0200568cP12Unk02003260A _ZN9CharacterD2Ev 0
 alias _Z13func_020058f0P12Unk02003260Ai _ZN9CharacterC2EP12Unk02040018E 0
 alias _ZN8TPTargetC2Ev _ZN8TPTargetC1Ev 0
 alias _ZN10CollCommonC2Ehi _Z13func_02065064P10CollCommonhi 0
-alias _ZN10CollCommonD2Ev _Z13func_02064f60P10CollCommon 0
 alias _ZN18UnkStruct_020b026413func_020022f0Eii _ZN9Character13func_020022f0Ev 0
 alias func_020b0264 _ZN18UnkStruct_020b0264D0Ev 0
 alias func_020b02e4 _ZN18UnkStruct_020b0264D1Ev 0
@@ -6344,7 +6343,6 @@ alias func_020afdcc _ZN18UnkStruct_020b02648func_v70Eii 0
 alias func_020afdf0 _ZN18UnkStruct_020b026413func_0200455cEv 0
 
 alias _ZN8TouchObjC2ERS_ _ZN8TouchObjC1ERS_ 0
-alias _ZN8TouchObjC2Et _ZN8TouchObjC1Et 0
 
 alias _ZN7Pokemon13func_020022a4Eiii _ZN9Character13func_020022a4Ev 0
 alias _ZN7Pokemon13func_020022acEv _ZN9Character13func_020022acEv 0

@@ -7,26 +7,6 @@
 
 #pragma thumb on
 
-TouchObj::TouchObj(u16 a) : Obj(a) {
-    mUnk_4c = 0;
-    mUnk_50 = 0;
-    mUnk_54 = 0;
-    mUnk_58 = 0;
-    mUnk_5c = 0;
-    mUnk_5e = 0;
-    mUnk_60 = 0;
-    mUnk_61 = 0;
-    mUnk_62 = 0;
-    mUnk_63 = 0;
-    mUnk_64 = 0;
-    mUnk_65 = 0;
-    mUnk_66 = 0;
-    mUnk_67 = 0;
-    mUnk_68 = 0;
-    mUnk_69 = 0;
-    mUnk_6a = 0;
-}
-
 s32 func_02090108(s32 a, u16 *b, s32 c, s32 d, u8 e, u8 f) {
     s32 i;
     u16 *g;
@@ -76,4 +56,24 @@ s32 func_020900d4(s32 a, u16 *b, s32 c, u8 d) {
         m = m / 10;
     }
     return func_020901d4(a, b, c, n, 0, d);
+}
+
+TouchObj::TouchObj(u16 a) : Obj(a) {
+    mUnk_4c = 0;
+    mUnk_50 = 0;
+    mUnk_54 = 0;
+    mUnk_58 = 0;
+    mUnk_5c = 0;
+    mUnk_5e = 0;
+    mUnk_60 = 0;
+    mUnk_61 = 0;
+    mUnk_62 = 0;
+    mUnk_63 = 0;
+    mUnk_64 = 0;
+    mUnk_65 = 0;
+    mUnk_66 = 0;
+    mUnk_67 = 0;
+    mUnk_68 = 0;
+    mUnk_69 = 0;
+    mUnk_6a = 0;
 }

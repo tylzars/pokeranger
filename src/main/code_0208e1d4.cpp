@@ -47,7 +47,7 @@ void func_0208e238(Unk0207e554D *a) {
     s32 c;
     TouchShadowObj *p;
     if (a->mUnk_84 == 0) {
-        p = new TouchShadowObj(*OFFSET_PTR(UnkStruct_0208fffc, a, 4));
+        p = new TouchShadowObj(*OFFSET_PTR(TouchObj, a, 4));
         a->mUnk_84 = p;
         b = func_02029eec(OFFSET_PTR(Obj, a, 4));
         c = func_02029ef4(OFFSET_PTR(Obj, a, 4));

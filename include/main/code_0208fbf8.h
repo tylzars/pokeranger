@@ -2,20 +2,10 @@
 
 #include "types.h"
 #include "main/code_020295fc.h"
+#include "main/code_0208fc40.h"
 #include "main/code_020b20e8.h"
 
-class UnkStruct_0208fffc : public Obj {
-public:
-    UnkStruct_0208fffc(u16 a);
-
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ u16 mUnk_5c;
-    /* 5e */ u16 mUnk_5e;
-    /* 60 */ signed char mUnk_60[0xb];
-};
+typedef TouchObj UnkStruct_0208fffc;
 
 struct Unk0208fbf8D {
     /* 0x00 */ void *mUnk_00;
@@ -84,7 +74,7 @@ public:
     /* 000 */ Unk0208fbf8B *mUnk_0000;
     /* 004 */ u8 mUnk_0004[0xc00];
     /* c04 */ u16 mUnk_0c04[16];
-    /* c24 */ UnkStruct_0208fffc mUnk_0c24;
+    /* c24 */ TouchObj mUnk_0c24;
     /* c90 */ Obj *mUnk_0c90;
     /* c94 */ Obj *mUnk_0c94;
     /* c98 */ s32 mUnk_0c98;

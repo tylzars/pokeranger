@@ -195,5 +195,4 @@ int func_0202025c(void *a);
 void func_0208cc78(MenuClearChecker *a, int b);
 void operator delete(void *a);
 void func_0201d5a8(BgHandle &a);
-void func_0208fffc(void *a);
 void func_0202a148(void *a, int b);
