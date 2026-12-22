@@ -5353,7 +5353,6 @@ alias func_02096890 _Z13func_02096890P18UnkStruct_02096674 0
 alias func_02096a98 _Z13func_02096a98P18UnkStruct_02096674 0
 alias func_02096ab8 _Z13func_02096ab8P18UnkStruct_02096674 0
 
-alias _ull_mul _ll_mul 0
 alias func_020a56a0 _ZN23ScriptControlRandomWalk7func_v8EP12Unk020067acC 0
 alias func_020a56b8 _ZN23ScriptControlRandomWalk7func_v2Ei 0
 alias func_020a5810 _ZN23ScriptControlLookPlayer7func_v2Ei 0
@@ -5575,16 +5574,15 @@ alias func_020db2dc _ZNSt9type_infoD1Ev 0
 
 alias _ZN8ModeBankC2Ev _ZN8ModeBankC1Ev 0
 
-alias _Z19func_ov001_020feaf0j func_ov001_020feaf0 0
 
-alias _Z19func_ov001_020fb964P11Unk020fbba8ssiisi _ZN18UnkStruct_020fef6019func_ov001_020fb964Essisih 0
-alias _Z19func_ov001_020fba8cP11Unk020fbba8ssis _ZN18UnkStruct_020fef6019func_ov001_020fba8cEssii 0
+alias _Z19func_ov001_020fb964P11Unk020fbba8ssiisi _ZN7Forest219func_ov001_020fb964Essisih 0
+alias _Z19func_ov001_020fba8cP11Unk020fbba8ssis _ZN7Forest219func_ov001_020fba8cEssii 0
 alias _Z19func_ov001_020fce5ciiiisPiS_S_ _Z19func_ov001_020fce5ciiiijPiS_S_ 0
 alias _Z19func_ov001_020fe5acP12Unk020fbba8Biiiiiii _Z19func_ov001_020fe5acP12Unk020fb59cCisisiii 0
 alias _Z19func_ov001_020fe7d4P12Unk020fbba8Biii _ZN12Unk020fb59cC19func_ov001_020fe7d4Eiii 0
-alias _Z19func_ov001_020feaf0i func_ov001_020feaf0 0
+alias _Z19func_ov001_020feaf0i _Z19func_ov001_020feaf0j 0
 
-alias _Z19func_ov001_020fb59cP12Unk020fad9cE _ZN18UnkStruct_020fb59cC1Ev 0
+alias _Z19func_ov001_020fb59cP12Unk020fad9cE _ZN5Back2C2Ev 0
 
 alias _Z19func_ov000_020fca74Pvi _ZN18UnkStruct_020fdb7c19func_ov000_020fca74Ei 0
 alias _Z19func_ov000_020fca78Pv _ZN18UnkStruct_020fdb7c19func_ov000_020fca78Ev 0
@@ -5959,7 +5957,7 @@ alias func_ov001_020fa9a4 _ZN6State1D1Ev 0
 alias func_ov001_020fa9b8 _ZN6State1D0Ev 0
 alias func_ov001_020fa9d4 _ZN6State2D1Ev 0
 alias func_ov001_020fa9e8 _ZN6State2D0Ev 0
-alias func_ov001_020fb59c _ZN18UnkStruct_020fb59cC1Ev 0
+alias func_ov001_020fb59c _ZN5Back2C2Ev 0
 alias func_ov001_020fb680 _ZN18UnkStruct_020fb6ccD1Ev 0
 alias func_ov001_020fb6cc _ZN18UnkStruct_020fb6ccC1Ev 0
 
@@ -6636,3 +6634,8 @@ alias data_ov000_02101820 _ZTV4Back 8
 
 alias data_020ed64c _ZTV13MessageWindow 8
 alias data_020eda0c _ZTV19MessageWindowObject 8
+
+alias data_ov001_020fef60 _ZTV7Forest2 8
+alias data_ov001_020fef6c _ZTV5Land2 8
+alias data_ov001_020fef84 _ZTV4Sea2 8
+alias data_ov001_020fef90 _ZTV5Back2 8
