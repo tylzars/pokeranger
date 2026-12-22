@@ -2,11 +2,13 @@
 
 #include "types.h"
 
-class UnkStruct_020db2ac;
+namespace std {
+class type_info;
+}
 
 struct Unk020dadacB {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ UnkStruct_020db2ac *mUnk_04;
+    /* 04 */ std::type_info *mUnk_04;
 };
 
 struct Unk020dadacC;
@@ -18,7 +20,7 @@ struct Unk020dadacD {
 
 struct Unk020dadacC {
     /* 00 */ u8 *mUnk_00;
-    /* 04 */ UnkStruct_020db2ac *mUnk_04;
+    /* 04 */ std::type_info *mUnk_04;
     /* 08 */ Unk020dadacC *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ Unk020dadacD mUnk_10[1];
@@ -26,8 +28,8 @@ struct Unk020dadacC {
 
 struct Unk020dadacE {
     /* 00 */ u8 *mUnk_00;
-    /* 04 */ UnkStruct_020db2ac *mUnk_04;
-    /* 08 */ UnkStruct_020db2ac *mUnk_08;
+    /* 04 */ std::type_info *mUnk_04;
+    /* 08 */ std::type_info *mUnk_08;
     /* 0c */ u8 *mUnk_0c;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
@@ -50,5 +52,5 @@ extern Unk020dadacB data_020f1608;
 extern Unk020dadacB data_020f1618;
 extern Unk020dadacB data_020f1628;
 
-extern "C" u8 *__dynamic_cast(u8 **a, UnkStruct_020db2ac *b, UnkStruct_020db2ac *c);
+extern "C" u8 *__dynamic_cast(u8 **a, std::type_info *b, std::type_info *c);
 void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c);

@@ -9,10 +9,10 @@ static inline s32 func_020dae88_inline(Unk020dadacB *p, Unk020dadacB *q) {
     Unk020dadacB *u = q;
 
     if (p != 0) {
-        UnkStruct_020db2ac *x = p->mUnk_04;
+        std::type_info *x = p->mUnk_04;
         s32 t = (s32) u->mUnk_04;
         if (x != 0) {
-            return func_020d580c(x->mUnk_04, ((UnkStruct_020db2ac *) t)->mUnk_04) == 0;
+            return func_020d580c(x->mUnk_04, ((std::type_info *) t)->mUnk_04) == 0;
         }
     }
     return 0;
@@ -23,7 +23,7 @@ void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
     s32 i;
     Unk020dadacF g;
 
-    if (c->mUnk_00 == a && func_020db270(c->mUnk_04, (UnkStruct_020db2ac *) b) != 0) {
+    if (c->mUnk_00 == a && func_020db270(c->mUnk_04, (std::type_info *) b) != 0) {
         if (c->mUnk_21 != 0) {
             c->mUnk_12 = 1;
         }
@@ -43,7 +43,7 @@ void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
     g.mUnk_00 = c->mUnk_1c;
     g.mUnk_04 = c->mUnk_20;
     g.mUnk_08 = c->mUnk_21;
-    if (func_020db270(c->mUnk_08, (UnkStruct_020db2ac *) b) != 0) {
+    if (func_020db270(c->mUnk_08, (std::type_info *) b) != 0) {
         if (c->mUnk_0c == 0) {
             c->mUnk_0c = a;
         } else if (c->mUnk_0c != a) {
@@ -87,7 +87,7 @@ void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c) {
     c->mUnk_21 = g.mUnk_08;
 }
 
-extern "C" u8 *__dynamic_cast(u8 **a, UnkStruct_020db2ac *b, UnkStruct_020db2ac *c) {
+extern "C" u8 *__dynamic_cast(u8 **a, std::type_info *b, std::type_info *c) {
     Unk020dadacB *p;
     Unk020dadacE s;
 

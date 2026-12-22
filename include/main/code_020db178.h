@@ -3,30 +3,38 @@
 #include "types.h"
 #include "main/code_02003260.h"
 
-class UnkStruct_020db2ac {
+namespace std {
+
+class type_info {
 public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    UnkStruct_020db2ac();
-    virtual ~UnkStruct_020db2ac();
+    type_info();
+    virtual ~type_info();
     /* 04 */ const char *mUnk_04;
 };
 
-s32 func_020db270(UnkStruct_020db2ac *a, UnkStruct_020db2ac *b);
+} // namespace std
 
-class UnkStruct_020db208 : public UnkStruct_020db2ac {
+s32 func_020db270(std::type_info *a, std::type_info *b);
+
+namespace abi {
+
+class __class_type_info : public std::type_info {
 public:
-    UnkStruct_020db208();
-    virtual ~UnkStruct_020db208();
+    __class_type_info();
+    virtual ~__class_type_info();
 };
 
-class UnkStruct_020db178 : public UnkStruct_020db208 {
+class __vmi_class_type_info : public __class_type_info {
 public:
-    virtual ~UnkStruct_020db178();
+    virtual ~__vmi_class_type_info();
 };
 
-class UnkStruct_020db1c0 : public UnkStruct_020db208 {
+class __si_class_type_info : public __class_type_info {
 public:
-    virtual ~UnkStruct_020db1c0();
+    virtual ~__si_class_type_info();
 };
+
+} // namespace abi

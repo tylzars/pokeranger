@@ -4,17 +4,17 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-UnkStruct_020db2ac::~UnkStruct_020db2ac() {}
+std::type_info::~type_info() {}
 
-s32 func_020db270(UnkStruct_020db2ac *a, UnkStruct_020db2ac *b) {
+s32 func_020db270(std::type_info *a, std::type_info *b) {
     if (a == b || func_020d580c(a->mUnk_04, b->mUnk_04) == 0) {
         return 1;
     }
     return 0;
 }
 
-UnkStruct_020db208::~UnkStruct_020db208() {}
+abi::__class_type_info::~__class_type_info() {}
 
-UnkStruct_020db1c0::~UnkStruct_020db1c0() {}
+abi::__si_class_type_info::~__si_class_type_info() {}
 
-UnkStruct_020db178::~UnkStruct_020db178() {}
+abi::__vmi_class_type_info::~__vmi_class_type_info() {}
