@@ -429,7 +429,7 @@ void ModeMgr::func_0201e8d0() {
     func_02065f9c((Unk020f458c *) ((u8 *) this + 0xceec));
 }
 
-s32 ModeMgr::func_v0(s32 a, s32 b) {
+s32 ModeMgr::func_v0(s32 a, u8 b) {
     if (mUnk_00064 != NULL) {
         mUnk_00064->func_v0((&data_020f18ac->mUnk_56e8)[a], b);
         return b;
@@ -729,51 +729,51 @@ void ModeMgr::func_v110(s32 a) {
     }
 }
 
-s32 ModeMgr::func_v109(s32 a) {
+BOOL ModeMgr::func_v109(s32 a) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v109(a);
     }
     return 0;
 }
 
-void ModeMgr::func_v108(s32 a, s32 b, s32 c) {
+void ModeMgr::func_v108(s32 a, s32 b, u8 c) {
     if (mUnk_00064 != NULL) {
         mUnk_00064->func_v108(a, b, c);
     }
 }
 
-s32 ModeMgr::func_v107() {
+u8 ModeMgr::func_v107() {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v107();
     }
     return 1;
 }
 
-void ModeMgr::func_v106(s32 a) {
+void ModeMgr::func_v106(u8 a) {
     if (mUnk_00064 != NULL) {
         mUnk_00064->func_v106(a);
     }
 }
 
-void ModeMgr::func_v105(s32 a) {
+void ModeMgr::func_v105(u8 a) {
     if (mUnk_00064 != NULL) {
         mUnk_00064->func_v105(a);
     }
 }
 
-void ModeMgr::func_v103(s32 a) {
+void ModeMgr::func_v103(Unk02003260A *a) {
     if (mUnk_00064 != NULL) {
         mUnk_00064->func_v103(a);
     }
 }
 
-void ModeMgr::func_v102(s32 a) {
+void ModeMgr::func_v102(u8 a) {
     if (mUnk_00064 != NULL) {
         mUnk_00064->func_v102(a);
     }
 }
 
-void ModeMgr::func_v101(s32 a) {
+void ModeMgr::func_v101(u8 a) {
     if (mUnk_00064 != NULL) {
         mUnk_00064->func_v101(a);
     }
@@ -845,7 +845,7 @@ s32 ModeMgr::func_v89(s32 a) {
     return 0;
 }
 
-s32 ModeMgr::func_v88(s32 a, s32 b) {
+s32 ModeMgr::func_v88(s32 a, u32 b) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v88(a, b);
     }
@@ -909,14 +909,14 @@ s32 ModeMgr::func_v79(s32 a) {
     return 0;
 }
 
-s32 ModeMgr::func_v78(s32 a, s32 b) {
+s32 ModeMgr::func_v78(s32 a, UnkStruct_020346f0 *b) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v78(a, b);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v77(s32 a, s32 b, s32 c) {
+s32 ModeMgr::func_v77(s32 a, UnkStruct_020346f0 *b, s32 c) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v77(a, b, c);
     }
@@ -975,7 +975,7 @@ s32 ModeMgr::func_v69(s32 a) {
     return 0;
 }
 
-void ModeMgr::func_v68(s32 a, s32 b, s32 c) {
+void ModeMgr::func_v68(s32 a, s32 b, u8 c) {
     if (mUnk_00064 != NULL) {
         mUnk_00064->func_v68(a, b, c);
     }
@@ -987,14 +987,14 @@ void ModeMgr::func_v67(s32 a) {
     }
 }
 
-s32 ModeMgr::func_v65(s32 a) {
+u8 ModeMgr::func_v65(s32 a) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v65(a);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v64(s32 a) {
+u8 ModeMgr::func_v64(s32 a) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v64(a);
     }
@@ -1008,7 +1008,7 @@ s32 ModeMgr::func_v63(s32 a) {
     return 0;
 }
 
-void ModeMgr::func_v62(s32 a, s32 b) {
+void ModeMgr::func_v62(s32 a, u8 b) {
     if (mUnk_00064 != NULL) {
         mUnk_00064->func_v62(a, b);
     }
@@ -1039,42 +1039,42 @@ void ModeMgr::func_v58(s32 a, s32 b) {
     }
 }
 
-s32 ModeMgr::func_v57(s32 a) {
+u8 *ModeMgr::func_v57(s32 a) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v57(a);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v56(s32 a) {
+u8 *ModeMgr::func_v56(s32 a) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v56(a);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v55(s32 a) {
+s32 ModeMgr::func_v55(Unk020fb90cC *a) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v55(a);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v54(s32 a) {
+s32 *ModeMgr::func_v54(s32 a) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v54(a);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v53(s32 a) {
+s32 ModeMgr::func_v53(Unk02092d04E *a) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v53(a);
     }
     return 0;
 }
 
-UnkStruct_0201f3d0 ModeMgr::func_v50(s32 a, s32 b) {
+UnkStruct_0201f3d0 ModeMgr::func_v50(Vec3 *a, UnkStruct_020346f0 *b) {
     return mUnk_00064 != NULL ? mUnk_00064->func_v50(a, b) : func_v50(a, b);
 }
 

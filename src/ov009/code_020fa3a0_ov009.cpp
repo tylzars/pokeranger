@@ -47,18 +47,6 @@ inline s32 RengerNet::func_v2() {
     return 0;
 }
 
-inline Error::~Error() {}
-
-inline SaveDialog2::~SaveDialog2() {}
-
-inline SaveDialog1::~SaveDialog1() {}
-
-inline SaveDialog0::~SaveDialog0() {}
-
-inline RengerNet::~RengerNet() {}
-
-inline ModeSaveCompleteInit::~ModeSaveCompleteInit() {}
-
 ModeSaveCompleteInit::ModeSaveCompleteInit() {
     func_0201ef40(&(ModeBank &) *this);
     func_0201f114(OFFSET_PTR(ModeBank, this, 8), 1);

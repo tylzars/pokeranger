@@ -15,7 +15,7 @@ s32 TPTargetMgr::vfunc_12(s32 a, Unk020346f0D *b, Unk02003260A *c) {
     return 1;
 }
 
-void TPTargetMgr::vfunc_11(s32 a, s32 b) {}
+void TPTargetMgr::vfunc_11(s32 a, u8 b) {}
 
 void TPTargetMgr::vfunc_10(s32 a) {}
 
@@ -25,7 +25,7 @@ void TPTargetMgr::vfunc_8(s32 a, Vec3 *b) {}
 
 void TPTargetMgr::vfunc_7(s32 a, Vec3 *b) {}
 
-void TPTargetMgr::vfunc_6(s32 a, s32 b) {}
+void TPTargetMgr::vfunc_6(s32 a, u8 b) {}
 
 void TPTargetMgr::vfunc_5(s32 a) {}
 

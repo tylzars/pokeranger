@@ -15,7 +15,6 @@ class State;
 class ModeSaveCompleteInit : public Mode {
 public:
     ModeSaveCompleteInit();
-    virtual ~ModeSaveCompleteInit();
 };
 
 class ModeSaveComplete : public ModeSaveCompleteInit {
@@ -183,7 +182,6 @@ struct Unk020fb044C {
 class RengerNet : public State {
 public:
     RengerNet();
-    virtual ~RengerNet();
     virtual s32 func_v2();
 
     union {
@@ -196,25 +194,21 @@ public:
 class SaveDialog0 : public SaveDialog {
 public:
     SaveDialog0(s32 a);
-    virtual ~SaveDialog0();
 };
 
 class SaveDialog1 : public SaveDialog {
 public:
     SaveDialog1(s32 a);
-    virtual ~SaveDialog1();
 };
 
 class SaveDialog2 : public SaveDialog {
 public:
     SaveDialog2(s32 a);
-    virtual ~SaveDialog2();
 };
 
 class Error : public State {
 public:
     Error(s32 a);
-    virtual ~Error();
     virtual s32 func_v2();
 
     /* 04 */ u32 mUnk_04;

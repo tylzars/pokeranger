@@ -49,12 +49,12 @@ public:
     virtual void vfunc_3(s32 a, u8 b);
     virtual void vfunc_4(s32 a);
     virtual void vfunc_5(s32 a);
-    virtual void vfunc_6(s32 a, s32 b);
+    virtual void vfunc_6(s32 a, u8 b);
     virtual void vfunc_7(s32 a, Vec3 *b);
     virtual void vfunc_8(s32 a, Vec3 *b);
     virtual void vfunc_9(s32 a);
     virtual void vfunc_10(s32 a);
-    virtual void vfunc_11(s32 a, s32 b);
+    virtual void vfunc_11(s32 a, u8 b);
     virtual s32 vfunc_12(s32 a, Unk020346f0D *b, Unk02003260A *c);
     virtual s32 vfunc_13(s32 a, Unk02003260A *b);
     virtual s32 vfunc_14(s32 a, Unk02003260A *b);
