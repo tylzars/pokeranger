@@ -33,8 +33,7 @@ s32 func_020a5d50(Unk020a5c54 *a, u32 b, s32 c);
 
 struct Unk020a5c54;
 
-extern u8 data_020ef1a8[];
-extern char data_020ef1b4[];
+extern Unk020a5c54 *data_020f4fb8;
 
 void func_020a5df4(Unk020a5c54 *a);
 Unk020a5c54 *func_020a5e8c(Unk020a5c54 *a);

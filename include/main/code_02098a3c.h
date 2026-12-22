@@ -102,9 +102,6 @@ struct Unk0209a3a8B {
     /* 0x0e */ u8 pad_0e[0x2];
 };
 
-extern char data_020edbe0[];
-extern char data_020edbf4[];
-
 class MessageWindowObject : public Obj {
 public:
     MessageWindowObject(Obj &a, s32 b, s32 c, s32 d);
@@ -128,14 +125,16 @@ MessageWindowObject *func_0209a818(MessageWindowObject *a, s32 b);
 void func_0209a830(Obj *a, s32 b, s32 c);
 void func_0209aaa0(s32 a, void *b, u32 c, s32 d);
 
-class Unk0209a708A {
+class MessageString {
 public:
-    Unk0209a708A() {
-        func_02098950((Unk02097f4c *) ((u8 *) this + 0x1c));
+    MessageString() {
+        func_02098950(&mUnk_1c);
     }
+
+    /* 00 */ Unk02097f4c mUnk_1c;
 };
 
-class MessageWindow : public Unk0209a708A, public MessageBitmap {
+class MessageWindow : public MessageString, public MessageBitmap {
 public:
     MessageWindow(s32 b, s32 c, s32 d, s32 e, s32 f);
     MessageWindow(Unk0209a3a8 *b);
@@ -163,7 +162,6 @@ public:
     void func_02099b80(s32 b, s32 c);
     void func_02099404();
 
-    /* 1c */ Unk02097f4c mUnk_1c;
     /* 48 */ u16 *mUnk_48;
     /* 4c */ u8 mUnk_4c;
     /* 4d */ u8 mUnk_4d;
@@ -216,8 +214,7 @@ public:
     /* f8 */ UnkStruct_020b7ac8 mUnk_f8;
 };
 
-extern Unk0209a610B data_020df1a8;
-extern Unk0209a610B data_020df1b4;
-extern Unk0209a610B data_020df1c0;
-extern Unk0209a610B data_020df1cc;
-extern MessageWindow *data_020f4750;
+extern const Unk0209a610B data_020df1a8;
+extern const Unk0209a610B data_020df1b4;
+extern const Unk0209a610B data_020df1c0;
+extern const Unk0209a610B data_020df1cc;

@@ -7,3 +7,5 @@ struct Unk020f44d8 {
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
+
+extern Unk020f44d8 data_020f44d8;

@@ -17,7 +17,5 @@ struct Unk020657c4C {
     /* 84 */ s32 mUnk_84;
 };
 
-extern Unk020657c4B *data_020e822c[];
-
 void func_020657c4(Unk020519ccE *a);
 void func_02065ac4(Unk020519ccE *a);

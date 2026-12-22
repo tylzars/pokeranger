@@ -11,30 +11,7 @@
 
 #pragma thumb on
 
-Unk020697bc_Y *func_020697bc(Unk020697bc_X *p, const char *q) {
-    func_020d59ac(p->mUnk_08.mUnk_00, "ef/");
-    func_020d5918(p->mUnk_08.mUnk_00, q);
-    return &p->mUnk_08;
-}
-
-Unk020f46b4A *func_020697e4(Unk020f46b4 *p, s32 q) {
-    return p->mUnk_00 + q;
-}
-
-Unk020f46b4B *func_020697ec(Unk020f46b4 *p, s32 q) {
-    return p->mUnk_04 + q;
-}
-
-Unk020697bc_Y *func_020697f8(Unk020697bc_X *p, const char *q) {
-    return func_020697bc(p, q + 12);
-}
-
-Unk020f46b4 *func_02069804(Unk020f46b4 *p) {
-    func_020b20b0(p->mUnk_04);
-    func_020b20b0(p->mUnk_00);
-    data_020f46b4 = 0;
-    return p;
-}
+Unk020f46b4 *data_020f46b4;
 
 static inline void *func_02069824_inline(FSFile *f, s32 n) {
     return func_020b20e8(func_020b4554(f) * n);
@@ -66,6 +43,31 @@ Unk020f46b4 *func_02069824(Unk020f46b4 *p) {
         FS_CloseFile(&f0);
     }
     return p;
+}
+
+Unk020f46b4 *func_02069804(Unk020f46b4 *p) {
+    func_020b20b0(p->mUnk_04);
+    func_020b20b0(p->mUnk_00);
+    data_020f46b4 = 0;
+    return p;
+}
+
+Unk020697bc_Y *func_020697f8(Unk020697bc_X *p, const char *q) {
+    return func_020697bc(p, q + 12);
+}
+
+Unk020f46b4B *func_020697ec(Unk020f46b4 *p, s32 q) {
+    return p->mUnk_04 + q;
+}
+
+Unk020f46b4A *func_020697e4(Unk020f46b4 *p, s32 q) {
+    return p->mUnk_00 + q;
+}
+
+Unk020697bc_Y *func_020697bc(Unk020697bc_X *p, const char *q) {
+    func_020d59ac(p->mUnk_08.mUnk_00, "ef/");
+    func_020d5918(p->mUnk_08.mUnk_00, q);
+    return &p->mUnk_08;
 }
 
 #pragma thumb off

@@ -19,41 +19,6 @@ static inline s32 func_02063534_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_02063534(Unk02063384 *a) {
-    FSFile f;
-    Unk020b4f84 g;
-    func_020cbe2c(&f);
-    func_020b5124(&g);
-    func_020b45b8(&f, "menu/base.dat");
-    a->mUnk_048 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
-    func_020b44a0(&f, a->mUnk_048, 0);
-    DC_FlushRange(a->mUnk_048, func_020b4554(&f));
-    func_020b5148(&g, a->mUnk_048, func_020b4554(&f));
-    a->mUnk_038 = (s32) func_020b4f84(&g, 0);
-    func_020b45b8(&f, "menu/disk.dat");
-    a->mUnk_04c = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
-    func_020b44a0(&f, a->mUnk_04c, 0);
-    DC_FlushRange(a->mUnk_04c, func_020b4554(&f));
-    func_020b5148(&g, a->mUnk_04c, func_020b4554(&f));
-    a->mUnk_03c = (s32) func_020b4f84(&g, 0);
-    func_020b45b8(&f, "menu/point.dat");
-    a->mUnk_050 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
-    func_020b44a0(&f, a->mUnk_050, 0);
-    DC_FlushRange(a->mUnk_050, func_020b4554(&f));
-    func_020b5148(&g, a->mUnk_050, func_020b4554(&f));
-    a->mUnk_040 = (s32) func_020b4f84(&g, 0);
-    ((Unk02063534B *) a->mUnk_040)->mUnk_0c->mUnk_04 = 0x60;
-    func_020b45b8(&f, data_020e7df8);
-    a->mUnk_054 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
-    func_020b44a0(&f, a->mUnk_054, 0);
-    DC_FlushRange(a->mUnk_054, func_020b4554(&f));
-    func_020b5148(&g, a->mUnk_054, func_020b4554(&f));
-    a->mUnk_044 = (s32) func_020b4f84(&g, 0);
-    if (func_02063534_inline(&f)) {
-        FS_CloseFile(&f);
-    }
-}
-
 inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
 inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
@@ -68,14 +33,6 @@ inline HSN::HeapExp::~HeapExp() {}
 
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
     : std::auto_ptr<u8>(static_cast<u8 *>(func_020b20e8(a))), HeapExp((u32 *) get(), a) {}
-
-Unk02063384::~Unk02063384() {
-    func_02062d9c(this);
-    func_020b20b0(mUnk_054);
-    func_020b20b0(mUnk_050);
-    func_020b20b0(mUnk_04c);
-    func_020b20b0(mUnk_048);
-}
 
 Unk02063384::Unk02063384()
     : mUnk_000(0xf00), mUnk_038(0), mUnk_03c(0), mUnk_040(0), mUnk_044(0), mUnk_048(0), mUnk_04c(0), mUnk_050(0),
@@ -100,5 +57,48 @@ Unk02063384::Unk02063384()
 }
 
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
+
+Unk02063384::~Unk02063384() {
+    func_02062d9c(this);
+    func_020b20b0(mUnk_054);
+    func_020b20b0(mUnk_050);
+    func_020b20b0(mUnk_04c);
+    func_020b20b0(mUnk_048);
+}
+
+void func_02063534(Unk02063384 *a) {
+    FSFile f;
+    Unk020b4f84 g;
+    func_020cbe2c(&f);
+    func_020b5124(&g);
+    func_020b45b8(&f, "menu/base.dat");
+    a->mUnk_048 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
+    func_020b44a0(&f, a->mUnk_048, 0);
+    DC_FlushRange(a->mUnk_048, func_020b4554(&f));
+    func_020b5148(&g, a->mUnk_048, func_020b4554(&f));
+    a->mUnk_038 = (s32) func_020b4f84(&g, 0);
+    func_020b45b8(&f, "menu/disk.dat");
+    a->mUnk_04c = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
+    func_020b44a0(&f, a->mUnk_04c, 0);
+    DC_FlushRange(a->mUnk_04c, func_020b4554(&f));
+    func_020b5148(&g, a->mUnk_04c, func_020b4554(&f));
+    a->mUnk_03c = (s32) func_020b4f84(&g, 0);
+    func_020b45b8(&f, "menu/point.dat");
+    a->mUnk_050 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
+    func_020b44a0(&f, a->mUnk_050, 0);
+    DC_FlushRange(a->mUnk_050, func_020b4554(&f));
+    func_020b5148(&g, a->mUnk_050, func_020b4554(&f));
+    a->mUnk_040 = (s32) func_020b4f84(&g, 0);
+    ((Unk02063534B *) a->mUnk_040)->mUnk_0c->mUnk_04 = 0x60;
+    func_020b45b8(&f, "menu/boost.dat");
+    a->mUnk_054 = func_020b20e8(((func_020b4554(&f) >> 2) + 1) << 2);
+    func_020b44a0(&f, a->mUnk_054, 0);
+    DC_FlushRange(a->mUnk_054, func_020b4554(&f));
+    func_020b5148(&g, a->mUnk_054, func_020b4554(&f));
+    a->mUnk_044 = (s32) func_020b4f84(&g, 0);
+    if (func_02063534_inline(&f)) {
+        FS_CloseFile(&f);
+    }
+}
 
 #pragma thumb off

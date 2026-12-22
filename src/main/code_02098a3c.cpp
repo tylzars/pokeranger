@@ -45,61 +45,65 @@
 
 #pragma thumb on
 
-static const Unk0209a610B data_020df154 = {3, 5, 15};
-static const Unk0209a610B data_020df178 = {3, 5, 15};
+static const Unk0209a610B data_020df148 = {2, 5, 15};
 static const Unk0209a610B data_020df184 = {1, 5, 15};
 static const Unk0209a610B data_020df19c = {1, 5, 15};
-static const Unk0209a610B data_020df148 = {2, 5, 15};
-static const Unk0209a610B data_020df16c = {3, 5, 15};
+static const Unk0209a610B data_020df178 = {3, 5, 15};
 static const Unk0209a610B data_020df190 = {4, 5, 15};
 static const Unk0209a610B data_020df160 = {2, 5, 15};
-static char data_020ed634[] = "ptbl10x11.dat";
 static char data_020ed624[] = "font10x11.dat";
+static char data_020ed634[] = "ptbl10x11.dat";
+static const Unk0209a610B data_020df16c = {3, 5, 15};
+Unk020f4754 *data_020f4754;
+static char data_020ed81c[] = "window/msgwin8_cg.dat";
+static char data_020ed72c[] = "window/msgwin3_cg.dat";
+static char data_020ed6b4[] = "window/msgwin0_cl.dat";
+static char data_020ed6e4[] = "window/msgwin1_cl.dat";
+static char data_020ed6fc[] = "window/msgwin2_cg.dat";
+static char data_020ed8f4[] = "window/msgwin0_b_cl.dat";
+static char data_020ed714[] = "window/msgwin2_cl.dat";
+static char data_020ed744[] = "window/msgwin3_cl.dat";
+static char data_020ed75c[] = "window/msgwin4_cg.dat";
+#pragma explicit_zero_data on
+static char data_020ed60c[] = "";
+#pragma explicit_zero_data reset
+static char data_020ed924[] = "window/msgwin2_b_cl.dat";
+static char data_020ed834[] = "window/msgwin8_cl.dat";
+static char data_020ed7a4[] = "window/msgwin5_cl.dat";
+static char data_020ed954[] = "window/msgwin4_b_cl.dat";
+static char data_020ed7bc[] = "window/msgwin6_cg.dat";
+static char data_020ed96c[] = "window/msgwin5_b_cl.dat";
 static Unk0209a3a8B data_020ed664[1] = {
     {0, data_020ed624, data_020ed634, 0xa, 0xe},
 };
-static char data_020ed60c[] = "";
-static char data_020ed714[] = "window/msgwin2_cl.dat";
-static char data_020ed6fc[] = "window/msgwin2_cg.dat";
-static char data_020ed90c[] = "window/msgwin1_b_cl.dat";
-static char data_020ed7ec[] = "window/msgwin7_cg.dat";
-static char data_020ed864[] = "window/msgwin9_cg.dat";
-static char data_020ed93c[] = "window/msgwin3_b_cl.dat";
-static char data_020ed75c[] = "window/msgwin4_cg.dat";
-static char data_020ed774[] = "window/msgwin4_cl.dat";
-static char data_020ed954[] = "window/msgwin4_b_cl.dat";
-static char data_020ed78c[] = "window/msgwin5_cg.dat";
-static char data_020ed7a4[] = "window/msgwin5_cl.dat";
-static char data_020ed984[] = "window/msgwin6_b_cl.dat";
-static char data_020ed7bc[] = "window/msgwin6_cg.dat";
 static char data_020ed7d4[] = "window/msgwin6_cl.dat";
-static char data_020ed99c[] = "window/msgwin7_b_cl.dat";
+static char data_020ed984[] = "window/msgwin6_b_cl.dat";
+static char data_020ed7ec[] = "window/msgwin7_cg.dat";
 static char data_020ed804[] = "window/msgwin7_cl.dat";
-static char data_020ed81c[] = "window/msgwin8_cg.dat";
+static const Unk0209a610B data_020df154 = {3, 5, 15};
+static char data_020ed8ac[] = "window/msgwin11_cg.dat";
+static char data_020ed864[] = "window/msgwin9_cg.dat";
+static MessageWindow *data_020f4750;
+static char data_020ed99c[] = "window/msgwin7_b_cl.dat";
 static char data_020ed9b4[] = "window/msgwin8_b_cl.dat";
-static char data_020ed834[] = "window/msgwin8_cl.dat";
 static char data_020ed684[] = "window/msgwin9_cl.dat";
 static char data_020ed8dc[] = "window/msgwin9_b_cl.dat";
 static char data_020ed69c[] = "window/msgwin0_cg.dat";
-static char data_020ed6b4[] = "window/msgwin0_cl.dat";
-static char data_020ed8f4[] = "window/msgwin0_b_cl.dat";
 static char data_020ed6cc[] = "window/msgwin1_cg.dat";
-static char data_020ed6e4[] = "window/msgwin1_cl.dat";
-static char data_020ed924[] = "window/msgwin2_b_cl.dat";
-static char data_020ed72c[] = "window/msgwin3_cg.dat";
-static char data_020ed744[] = "window/msgwin3_cl.dat";
-static char data_020ed96c[] = "window/msgwin5_b_cl.dat";
-static char data_020ed87c[] = "window/msgwin10_cg.dat";
-static char data_020ed894[] = "window/msgwin10_cl.dat";
-static char data_020ed9e8[] = "window/msgwin11_b_cl.dat";
-static char data_020ed8ac[] = "window/msgwin11_cg.dat";
-static char data_020ed8c4[] = "window/msgwin11_cl.dat";
-static char data_020ed9cc[] = "window/msgwin10_b_cl.dat";
 static Unk020eda40 data_020eda40[8][2] = {
     func_02097040, func_02096f20, func_02097070, func_02096f50, func_020546e4, func_02055050,
     func_020546b4, func_02055020, func_020970a0, func_02096f80, func_020970d0, func_02096fb0,
     func_02097100, func_02096fe0, func_02097130, func_02097010,
 };
+static char data_020ed90c[] = "window/msgwin1_b_cl.dat";
+static char data_020ed774[] = "window/msgwin4_cl.dat";
+static char data_020ed78c[] = "window/msgwin5_cg.dat";
+static char data_020ed93c[] = "window/msgwin3_b_cl.dat";
+static char data_020ed87c[] = "window/msgwin10_cg.dat";
+static char data_020ed9cc[] = "window/msgwin10_b_cl.dat";
+static char data_020ed9e8[] = "window/msgwin11_b_cl.dat";
+static char data_020ed894[] = "window/msgwin10_cl.dat";
+static char data_020ed8c4[] = "window/msgwin11_cl.dat";
 static Unk020eda80 data_020eda80[17] = {
     {data_020ed60c, data_020ed60c, data_020ed60c, 0}, {data_020ed69c, data_020ed6b4, data_020ed8f4, 0},
     {data_020ed69c, data_020ed6b4, data_020ed8f4, 1}, {data_020ed69c, data_020ed6b4, data_020ed8f4, 2},
@@ -150,7 +154,7 @@ MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
     switch (b) {
         case 1:
             mUnk_58 = 1;
-            func_020b45b8(&f, data_020edbe0);
+            func_020b45b8(&f, "obj_next_msg.dat");
             mUnk_54 = func_020b20e8(func_0209a910_inline2(&f, 1));
             func_020b44a0(&f, mUnk_54, 0);
             DC_FlushRange(mUnk_54, func_020b4554(&f));
@@ -162,7 +166,7 @@ MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
             break;
         case 2:
             mUnk_58 = 1;
-            func_020b45b8(&f, data_020edbf4);
+            func_020b45b8(&f, "obj_msg_icon.dat");
             mUnk_54 = func_020b20e8(func_0209a910_inline2(&f, 1));
             func_020b44a0(&f, mUnk_54, 0);
             DC_FlushRange(mUnk_54, func_020b4554(&f));
@@ -886,16 +890,16 @@ void MessageWindow::func_02099404() {
                 mUnk_88 = mUnk_88 + 1;
                 break;
             case 0xff01:
-                func_02097e5c(this, data_020df1a8);
+                func_02097e5c(this, *(Unk0209a610B *) &data_020df1a8);
                 break;
             case 0xff02:
-                func_02097e5c(this, data_020df1b4);
+                func_02097e5c(this, *(Unk0209a610B *) &data_020df1b4);
                 break;
             case 0xff03:
-                func_02097e5c(this, data_020df1c0);
+                func_02097e5c(this, *(Unk0209a610B *) &data_020df1c0);
                 break;
             case 0xff04:
-                func_02097e5c(this, data_020df1cc);
+                func_02097e5c(this, *(Unk0209a610B *) &data_020df1cc);
                 break;
             case 0xff05:
                 func_02097e5c(this, mUnk_94);
@@ -974,6 +978,11 @@ void MessageWindow::func_02099404() {
         mUnk_4d = mUnk_4d | 1;
     }
 }
+
+const Unk0209a610B data_020df1c0 = {3, 5, 15};
+const Unk0209a610B data_020df1a8 = {2, 5, 15};
+const Unk0209a610B data_020df1b4 = {4, 5, 15};
+const Unk0209a610B data_020df1cc = {6, 7, 15};
 
 #pragma thumb off
 

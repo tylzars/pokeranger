@@ -109,8 +109,6 @@ struct Unk0205f778B;
 struct Unk0205f778C;
 struct Unk0205f778D;
 
-extern Unk0205ed84H data_020e7b5c;
-
 Unk0205ed84H *func_0205f2c4();
 void func_0205f2cc(Unk020519ccC *a);
 void func_0205f37c(Unk020519ccC *a);

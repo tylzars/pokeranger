@@ -1094,7 +1094,6 @@ public:
 };
 
 extern UnkStruct_020f18c8 *data_020f18c8;
-extern struct Unk020a5c54 *data_020f4fb8;
 extern s16 data_020df688[];
 extern s32 data_020dd8ac[];
 

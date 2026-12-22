@@ -13,6 +13,7 @@ struct Unk0205ed84C {
     /* 00 */ Unk0205ed84B *mUnk_00;
     /* 04 */ Unk0205ed84C *mUnk_04;
     /* 08 */ Unk0205ed84C *mUnk_08;
+    /* 0c */ s32 mUnk_0c;
 };
 
 struct Unk0205ed84G {

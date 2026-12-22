@@ -6633,3 +6633,6 @@ alias data_ov000_021017f0 _ZTV6Forest 8
 alias data_ov000_021017fc _ZTV4Land 8
 alias data_ov000_02101814 _ZTV3Sea 8
 alias data_ov000_02101820 _ZTV4Back 8
+
+alias data_020ed64c _ZTV13MessageWindow 8
+alias data_020eda0c _ZTV19MessageWindowObject 8
