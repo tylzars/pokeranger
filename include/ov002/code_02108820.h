@@ -16,7 +16,7 @@ UnkStruct_02007bc4 *func_ov002_0210893c(Unk02003260C *a);
 void func_ov002_02108994(s32 a, Vec3 b, u8 c, u8 d);
 void func_ov002_021089dc(s32 a, Unk02003260A *b);
 s32 func_ov002_02108aac(s32 a);
-void func_ov002_02108adc(s32 a);
+void func_ov002_02108adc(s32 a, Vec3 *b);
 void func_ov002_02108b20(s32 a, Vec3 *b);
 void func_ov002_02108b70(s32 a, Vec3 *b);
 void func_ov002_02108bc0(s32 a);

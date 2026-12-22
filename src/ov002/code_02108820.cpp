@@ -141,7 +141,7 @@ s32 func_ov002_02108aac(s32 a) {
     return func_02017b34(&data_020f18ac->mUnk_60dc[a])->vfunc_b0();
 }
 
-void func_ov002_02108adc(s32 a) {
+void func_ov002_02108adc(s32 a, Vec3 *b) {
     func_020029a8(data_020f1884, func_02017b34(&data_020f18ac->mUnk_60dc[a]), -0x1922, -0x3ed5, 0x50);
 }
 

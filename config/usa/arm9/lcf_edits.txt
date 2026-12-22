@@ -6494,3 +6494,5 @@ alias data_ov007_020fb844 _ZTV18ModeDistselectInit 8
 alias data_ov007_020fba2c _ZTV14EffectFadeBase 8
 alias _ZTV19UnkStruct_020b4d5cB data_020e4bd0 16
 alias data_ov008_020fcfd4 _ZTV13ModeStaffroll 8
+
+alias func_ov002_02108adc _Z19func_ov002_02108adciP4Vec3 0

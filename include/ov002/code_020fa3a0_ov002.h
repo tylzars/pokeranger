@@ -9,6 +9,7 @@
 
 struct Unk02003260A;
 struct Billboard;
+class UnkStruct_020b0264;
 class UnkStruct_020b2690;
 
 struct Unk020fb90c;
@@ -377,9 +378,9 @@ struct Unk020fb90c {
     /* 07d */ u8 mUnk_7d;
     /* 07e */ u8 mUnk_7e;
     /* 07f */ u8 mUnk_7f;
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ u16 mUnk_84;
-    /* 086 */ u16 mUnk_86;
+    /* 080 */ Unk02096248F *mUnk_80;
+    /* 084 */ s16 mUnk_84;
+    /* 086 */ s16 mUnk_86;
     union {
         /* 088 */ s32 mUnk_88;
         /* 088 */ Unk02003260G mUnk_88B;
@@ -396,9 +397,9 @@ struct Unk020fb90c {
         /* 09c */ Unk0210b9d8C *mUnk_9c;
         /* 09c */ s32 mUnk_9cB;
     };
-    /* 0a0 */ u8 mUnk_a0;
+    /* 0a0 */ s8 mUnk_a0;
     /* 0a1 */ u8 mUnk_a1;
-    /* 0a2 */ u16 mUnk_a2;
+    /* 0a2 */ s16 mUnk_a2;
     union {
         /* 0a4 */ s32 mUnk_a4;
         /* 0a4 */ Unk02003260A *mUnk_a4B;
@@ -484,7 +485,7 @@ struct Unk020fb90c {
     /* 417 */ u8 mUnk_417;
     /* 418 */ s32 mUnk_418;
     /* 41c */ s32 mUnk_41c;
-    /* 420 */ s32 mUnk_420;
+    /* 420 */ u32 mUnk_420;
     /* 424 */ s32 mUnk_424;
     /* 428 */ UnkStruct_020a7828 *mUnk_428;
     /* 42c */ s32 mUnk_42c;
@@ -531,7 +532,7 @@ struct Unk020fb90c {
     /* 5f1 */ u8 mUnk_5f1;
     /* 5f2 */ u8 mUnk_5f2;
     /* 5f3 */ u8 pad_5f3;
-    /* 5f4 */ u16 mUnk_5f4;
+    /* 5f4 */ s16 mUnk_5f4;
     /* 5f6 */ u8 pad_5f6[0x2];
     union {
         /* 5f8 */ s32 mUnk_5f8;
@@ -558,7 +559,7 @@ struct Unk020fb90c {
     /* 628 */ u16 mUnk_628;
     /* 62a */ u16 mUnk_62a;
     /* 62c */ s32 mUnk_62c;
-    /* 630 */ Unk02003260A *mUnk_630;
+    /* 630 */ UnkStruct_020b0264 *mUnk_630;
     /* 634 */ s32 mUnk_634;
     /* 638 */ s32 mUnk_638;
     /* 63c */ s32 mUnk_63c;
@@ -566,7 +567,7 @@ struct Unk020fb90c {
     /* 642 */ u8 mUnk_642;
     /* 643 */ u8 pad_643;
     /* 644 */ s32 mUnk_644;
-    /* 648 */ s32 mUnk_648;
+    /* 648 */ u32 mUnk_648;
     /* 64c */ s32 mUnk_64c;
     /* 650 */ Unk020f18ac *mUnk_650;
     union {
@@ -702,18 +703,6 @@ public:
     virtual void vfunc_78();
     virtual void vfunc_79();
     virtual s32 vfunc_80(Vec3 **a);
-};
-
-struct Unk020fdeb4F {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ u8 pad_1a[0x2];
-    /* 1c */ u8 mUnk_1c;
 };
 
 extern const char data_ov002_0210ca94[];

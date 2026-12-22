@@ -7,9 +7,16 @@ struct Unk02056854A {
     /* 04 */ s32 mUnk_04;
 };
 
+struct Unk02096248F;
+
 struct Unk02056854B {
     /* 00 */ char *mUnk_00;
-    /* 04 */ u8 pad_04[0x14];
+    /* 04 */ u8 pad_04[0xa];
+    /* 0e */ u8 mUnk_0e;
+    /* 0f */ u8 pad_0f;
+    /* 10 */ u8 mUnk_10;
+    /* 11 */ u8 pad_11[0x3];
+    /* 14 */ Unk02096248F *mUnk_14;
 };
 
 s32 func_02056854(Unk02056854A *a);
