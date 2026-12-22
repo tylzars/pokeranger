@@ -132,7 +132,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
         }
     }
     if ((a->mUnk_41c & 0x300) > 0) {
-        if (func_0206efd8((Unk020655e0C *) &a->mUnk_454) == 0) {
+        if (func_0206efd8((Unk0206a318C *) &a->mUnk_454) == 0) {
             if (a->mUnk_44b == 0) {
                 e = a->vfunc_124();
                 f = *a->vfunc_130();

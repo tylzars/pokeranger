@@ -18,12 +18,11 @@
 
 void func_02023634(CaptureLine *a, Unk02003260A *b, s32 c, Vec3 *d, s32 e, s32 f) {
     Vec3 v = *d;
-    Unk020655e0C t;
+    Unk0206a318C t;
     s32 i;
     for (i = 0; i < 4; i++) {
         if (func_0206efd8(&a->mUnk_ddd8[i].mUnk_20) == 0) {
-            func_0206f048((Unk0206a318C *) &t,
-                          func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, c, 0, &v, 0, 0, 0xffff, 0, 0, 6));
+            func_0206f048(&t, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, c, 0, &v, 0, 0, 0xffff, 0, 0, 6));
             if (func_0206efd8(&t) != 0) {
                 a->mUnk_ddd8[i].mUnk_20.mUnk_00 = t.mUnk_00;
                 a->mUnk_ddd8[i].mUnk_20.mUnk_04 = t.mUnk_04;

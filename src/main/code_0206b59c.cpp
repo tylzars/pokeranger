@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_0206b6f0(Unk020698d4 *a, Unk020655e0C *b, Vec3 *c) {
+void func_0206b6f0(Unk020698d4 *a, Unk0206a318C *b, Vec3 *c) {
     Unk020655e0B *n = a->mUnk_0c;
     while (n != 0) {
         if (b->mUnk_04 == n->mUnk_354) {
@@ -15,7 +15,7 @@ void func_0206b6f0(Unk020698d4 *a, Unk020655e0C *b, Vec3 *c) {
     }
 }
 
-s32 func_0206b6ac(Unk020698d4 *a, Unk020655e0C *b) {
+s32 func_0206b6ac(Unk020698d4 *a, Unk0206a318C *b) {
     Unk020655e0B *n = a->mUnk_0c;
     while (n != 0) {
         if (b->mUnk_04 == n->mUnk_354) {
@@ -28,7 +28,7 @@ s32 func_0206b6ac(Unk020698d4 *a, Unk020655e0C *b) {
     return 0x1000;
 }
 
-s32 func_0206b690(Unk020698d4 *a, Unk020655e0C *b, s32 c) {
+s32 func_0206b690(Unk020698d4 *a, Unk0206a318C *b, s32 c) {
     Unk020655e0B *n = a->mUnk_0c;
     while (n != 0) {
         n = n->mUnk_360;
@@ -36,15 +36,15 @@ s32 func_0206b690(Unk020698d4 *a, Unk020655e0C *b, s32 c) {
     return 0x1000;
 }
 
-s32 func_0206b680(Unk020698d4 *a, Unk020655e0C *b) {
+s32 func_0206b680(Unk020698d4 *a, Unk0206a318C *b) {
     return func_0206b690(a, b, 1);
 }
 
-s32 func_0206b670(Unk020698d4 *a, Unk020655e0C *b) {
+s32 func_0206b670(Unk020698d4 *a, Unk0206a318C *b) {
     return func_0206b690(a, b, 2);
 }
 
-void func_0206b630(Unk020698d4 *a, Unk020655e0C *b, s32 c) {
+void func_0206b630(Unk020698d4 *a, Unk0206a318C *b, s32 c) {
     u8 d = c;
     Unk020655e0B *n = a->mUnk_0c;
     while (n != 0) {
@@ -55,7 +55,7 @@ void func_0206b630(Unk020698d4 *a, Unk020655e0C *b, s32 c) {
     }
 }
 
-void func_0206b59c(Unk020698d4 *a, Unk020655e0C *b, s32 c) {
+void func_0206b59c(Unk020698d4 *a, Unk0206a318C *b, s32 c) {
     Unk020655e0B *n;
     u32 i;
     for (n = a->mUnk_0c; n != 0; n = n->mUnk_360) {

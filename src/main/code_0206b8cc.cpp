@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_0206b8cc(Unk020655e0 *p, Unk020655e0C *q, Vec3 *r) {
+void func_0206b8cc(Unk020655e0 *p, Unk0206a318C *q, Vec3 *r) {
     Unk020655e0B *n = p->mUnk_0c;
     while (n != 0) {
         if (q->mUnk_04 == n->mUnk_354) {

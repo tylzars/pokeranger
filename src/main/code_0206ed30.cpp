@@ -2,8 +2,8 @@
 
 #pragma thumb off
 
-void func_0206eda0(Unk020655e0C *a, Vec3 *b) {
-    Unk020655e0B *p;
+void func_0206eda0(Unk0206a318C *a, Vec3 *b) {
+    Unk0206a318B *p;
     int c;
     int d;
     c = 0;
@@ -27,8 +27,8 @@ void func_0206eda0(Unk020655e0C *a, Vec3 *b) {
     }
 }
 
-void func_0206ed30(Unk020655e0C *a, s32 b) {
-    Unk020655e0B *p;
+void func_0206ed30(Unk0206a318C *a, s32 b) {
+    Unk0206a318B *p;
     int c;
     int d;
     c = 0;

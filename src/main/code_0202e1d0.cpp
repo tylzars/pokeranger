@@ -147,7 +147,7 @@ void func_0202e338(UnkStruct_020346f0 *a, Vec3 *b) {
                 }
             }
             func_0203fffc(&r, a, t, &w, &v, 0xffff);
-            a->mUnk_564.mUnk_00 = (Unk020655e0B *) r.mUnk_00;
+            a->mUnk_564.mUnk_00 = r.mUnk_00;
             a->mUnk_564.mUnk_04 = r.mUnk_04;
             a->mUnk_61a = 1;
             break;
@@ -235,7 +235,7 @@ void func_0202e5cc(UnkStruct_020346f0 *a, Vec3 *b) {
 }
 
 void func_0202e630(UnkStruct_020346f0 *a, Vec3 *b) {
-    Unk020655e0C c;
+    Unk0206a318C c;
     Unk0206a318C r;
     Vec3 w;
     u32 t;
@@ -448,7 +448,7 @@ void func_0202e9c4(UnkStruct_020346f0 *a, Vec3 *b) {
 
 void func_0202eac8(UnkStruct_020346f0 *a, Vec3 *b) {
     Vec3 v;
-    Unk020655e0C c;
+    Unk0206a318C c;
     u32 t;
     u16 *p;
     s32 k;

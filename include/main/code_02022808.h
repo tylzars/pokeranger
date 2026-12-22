@@ -55,7 +55,7 @@ struct Unk02022808G {
     virtual void vfunc_08(s32 a);
 };
 
-struct Unk02022808P : Unk020655e0C {
+struct Unk02022808P : Unk0206a318C {
     Unk02022808P() {
         mUnk_00 = 0;
         mUnk_04 = 0;
@@ -75,7 +75,7 @@ struct Unk02022808H {
     /* 0x10 */ s32 mUnk_10;
     /* 0x14 */ s32 mUnk_14;
     /* 0x18 */ Unk02003260G mUnk_18;
-    /* 0x20 */ Unk020655e0C mUnk_20;
+    /* 0x20 */ Unk0206a318C mUnk_20;
 };
 
 struct Unk02022808I {
@@ -108,7 +108,7 @@ struct Unk02022808J {
         mUnk_04.mUnk_04 = 0;
     }
     /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ Unk020655e0C mUnk_04;
+    /* 0x04 */ Unk0206a318C mUnk_04;
 };
 
 struct Unk02022808L {
@@ -120,7 +120,7 @@ struct Unk02022808L {
     /* 0x00 */ s32 mUnk_00;
     /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ Vec3 mUnk_08;
-    /* 0x14 */ Unk020655e0C mUnk_14;
+    /* 0x14 */ Unk0206a318C mUnk_14;
 };
 
 // the member at 0x55cc (vtable data_020e639c)

@@ -3,10 +3,10 @@
 
 #pragma thumb off
 
-BOOL func_0206efd8(Unk020655e0C *a) {
+BOOL func_0206efd8(Unk0206a318C *a) {
     int c = 0;
     int b = 0;
-    Unk020655e0B *p = a->mUnk_00;
+    Unk0206a318B *p = a->mUnk_00;
     if (p && p->mUnk_00 != 0) {
         b = 1;
     }

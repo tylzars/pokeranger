@@ -3,8 +3,8 @@
 
 #pragma thumb off
 
-void func_0206ec50(Unk020655e0C *a, Vec3 *b) {
-    Unk020655e0B *p;
+void func_0206ec50(Unk0206a318C *a, Vec3 *b) {
+    Unk0206a318B *p;
     int c;
     int d;
     c = 0;

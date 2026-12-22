@@ -34,7 +34,7 @@ public:
 void func_0206e3f8(Unk020655e0B *a, Unk020655e0B **b);
 void func_0206e430(Unk020655e0B *a, Unk020655e0B **b);
 Unk0206e45c *func_0206e45c(Unk020655e0B *a);
-void func_0206e48c(Unk020655e0B *a, Vec3 *b);
+void func_0206e48c(Unk0206a318B *a, Vec3 *b);
 void func_0206e5b0(Vec3 *a, s32 b);
 u8 func_0206e634(s32 a);
 s16 func_0206e66c(Vec3 *a);

@@ -43,7 +43,7 @@ void func_020248fc(Unk0206a318C *a, CaptureLine *b, s32 c, Vec3 *d, Unk02022808J
         func_0206f048(&q, func_0206a390((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, c, 0, d, g, 0, 0xffff, h, 0, 6));
         a->mUnk_00 = q.mUnk_00;
         a->mUnk_04 = q.mUnk_04;
-        e[i].mUnk_04.mUnk_00 = (Unk020655e0B *) a->mUnk_00;
+        e[i].mUnk_04.mUnk_00 = a->mUnk_00;
         e[i].mUnk_04.mUnk_04 = a->mUnk_04;
         e[i].mUnk_00 = 0;
     }
@@ -174,7 +174,7 @@ void func_020242a0(CaptureLine *a) {
                             z.y += func_0206b98c(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84);
                             func_0206f048(&u, func_0206a390((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x84, 0, &z, &v,
                                                             0, 0xffff, 4, 0, 6));
-                            a->mUnk_e138[i].mUnk_00 = (Unk020655e0B *) u.mUnk_00;
+                            a->mUnk_e138[i].mUnk_00 = u.mUnk_00;
                             a->mUnk_e138[i].mUnk_04 = u.mUnk_04;
                             break;
                         }
@@ -305,8 +305,8 @@ void func_02023d78(CaptureLine *a) {
                                   z + ((a->mUnk_de78[i].mUnk_08 + 3) << 9));
                     func_0206f048(&u, func_0206a390((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, 0x8d, 0, &w, 0, 0, 0xffff,
                                                     4, 0, 6));
-                    if (func_0206efd8((Unk020655e0C *) &u)) {
-                        func_0206eb08((Unk020655e0C *) &u, func_0206ea58((Unk020655e0C *) &u) >> 1);
+                    if (func_0206efd8(&u)) {
+                        func_0206eb08(&u, func_0206ea58(&u) >> 1);
                     }
                 } else {
                     a->mUnk_de78[i].mUnk_00 = 0;
@@ -385,7 +385,7 @@ static inline Unk02023760A func_02023760_inline2(UnkStruct_020f44bc_2 *a, Vec3 *
     return c;
 }
 
-static inline void func_02023760_inline3(Unk020655e0C *a, Unk020655e0B *b) {
+static inline void func_02023760_inline3(Unk0206a318C *a, Unk0206a318B *b) {
     a->mUnk_00 = b;
     if (b != 0) {
         a->mUnk_04 = b->mUnk_4c;

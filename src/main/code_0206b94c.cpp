@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-BOOL func_0206b94c(Unk020655e0 *p, Unk020655e0C *q) {
+BOOL func_0206b94c(Unk020655e0 *p, Unk0206a318C *q) {
     Unk020655e0B *n = p->mUnk_0c;
     while (n != 0) {
         if (q->mUnk_04 == n->mUnk_354 && n->mUnk_339_0 != 0) {

@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-s32 func_0206efac(Unk020655e0C *a) {
+s32 func_0206efac(Unk0206a318C *a) {
     if (a->mUnk_00 == 0) {
         return 0;
     }

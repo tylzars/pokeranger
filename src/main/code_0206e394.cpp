@@ -45,15 +45,15 @@ void func_0206e5b0(Vec3 *a, s32 b) {
     }
 }
 
-void func_0206e48c(Unk020655e0B *a, Vec3 *b) {
+void func_0206e48c(Unk0206a318B *a, Vec3 *b) {
     Vec3 v;
     s32 m;
     if (a != 0) {
-        v.x = b->x - a->mUnk_04;
+        v.x = b->x - a->mUnk_04.x;
         v.y = 0;
-        v.z = b->z - a->mUnk_0c;
+        v.z = b->z - a->mUnk_04.z;
         if (v.x != 0 || v.z != 0) {
-            v.y = b->y - a->mUnk_08;
+            v.y = b->y - a->mUnk_04.y;
             m = VEC_Mag(&a->mUnk_1c);
             if (m != 0) {
                 a->mUnk_2a = FX_DivS32(VEC_Mag(&v), m);

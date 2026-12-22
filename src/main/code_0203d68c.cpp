@@ -87,7 +87,7 @@ void func_0203d758(UnkStruct_020346f0 *a) {
         d = c->x;
         e = c->y;
         f = c->z;
-        if (func_0206efd8((Unk020655e0C *) &a->mUnk_574[b]) != 0) {
+        if (func_0206efd8((Unk0206a318C *) &a->mUnk_574[b]) != 0) {
             Vec3 g;
             g.x = d;
             g.y = e;
@@ -104,7 +104,7 @@ void func_0203d758(UnkStruct_020346f0 *a) {
                 h = -h;
             }
             g.z += -(data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
-            Unk020655e0C *j = (Unk020655e0C *) ((u8 *) a->mUnk_574 + b * 8);
+            Unk0206a318C *j = (Unk0206a318C *) ((u8 *) a->mUnk_574 + b * 8);
             g.y = func_0206ebb0(j)->y;
             func_0206ec18(j, &g);
         }
@@ -164,17 +164,17 @@ void func_0203d8fc(UnkStruct_020346f0 *a, int b) {
         }
     }
     if (a->mUnk_8c & 2) {
-        if (func_0206efd8((Unk020655e0C *) &a->mUnk_554) == 0) {
+        if (func_0206efd8((Unk0206a318C *) &a->mUnk_554) == 0) {
             func_02041e34(a, (Unk0206a318C *) &a->mUnk_554);
         }
-        if (func_0206efd8((Unk020655e0C *) &a->mUnk_554) != 0) {
+        if (func_0206efd8((Unk0206a318C *) &a->mUnk_554) != 0) {
             Vec3 g;
             func_020b1468(&g, 0, a->mUnk_8a << 9, 0);
             func_0206eb40(&a->mUnk_554, &g);
         }
-    } else if (func_0206efd8((Unk020655e0C *) &a->mUnk_554) != 0) {
+    } else if (func_0206efd8((Unk0206a318C *) &a->mUnk_554) != 0) {
         func_0206b4ac((Unk0206b4ac *) &a->mUnk_2f8->mUnk_19b0, (Unk0206b4acB *) &a->mUnk_554);
-        Unk020655e0B *g = 0;
+        Unk0206a318B *g = 0;
         a->mUnk_554 = g;
         if (g != 0) {
             a->mUnk_558 = g->mUnk_4c;
@@ -437,7 +437,7 @@ void func_0203e130(UnkStruct_020346f0 *a) {
         d.x = c->x;
         d.y = c->y;
         d.z = c->z;
-        if (func_0206efd8((Unk020655e0C *) &a->mUnk_574[b]) == 0) {
+        if (func_0206efd8((Unk0206a318C *) &a->mUnk_574[b]) == 0) {
             Unk0206a318C e;
             func_0203fffc(&e, a, 0x127, &d, 0, 0xffff);
             a->mUnk_574[b].mUnk_00 = (s32) e.mUnk_00;

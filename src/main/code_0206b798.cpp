@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-Vec3 *func_0206b874(Unk020698d4 *a, Unk020655e0C *b) {
+Vec3 *func_0206b874(Unk020698d4 *a, Unk0206a318C *b) {
     Unk020655e0B *n = a->mUnk_0c;
     while (n != 0) {
         if (b->mUnk_04 == n->mUnk_354 && n->mUnk_339_0 != 0) {
@@ -13,7 +13,7 @@ Vec3 *func_0206b874(Unk020698d4 *a, Unk020655e0C *b) {
     return 0;
 }
 
-void func_0206b7d8(Unk020698d4 *a, Unk020655e0C *b, Vec3 *c) {
+void func_0206b7d8(Unk020698d4 *a, Unk0206a318C *b, Vec3 *c) {
     Unk020655e0B *n = a->mUnk_0c;
     while (n != 0) {
         if (b->mUnk_04 == n->mUnk_354 && n->mUnk_337_4 == 9) {
@@ -27,7 +27,7 @@ void func_0206b7d8(Unk020698d4 *a, Unk020655e0C *b, Vec3 *c) {
     }
 }
 
-void func_0206b798(Unk020698d4 *a, Unk020655e0C *b, Vec3 *c) {
+void func_0206b798(Unk020698d4 *a, Unk0206a318C *b, Vec3 *c) {
     Unk020655e0B *n = a->mUnk_0c;
     while (n != 0) {
         if (b->mUnk_04 == n->mUnk_354) {

@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-u16 func_0206b564(Unk020655e0 *p, Unk020655e0C *q) {
+u16 func_0206b564(Unk020655e0 *p, Unk0206a318C *q) {
     Unk020655e0B *n = p->mUnk_0c;
     while (n != 0) {
         if (q->mUnk_04 == n->mUnk_354) {

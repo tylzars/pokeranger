@@ -6,18 +6,18 @@
 
 #pragma thumb off
 
-void func_0206ead0(Unk020655e0C *a, Vec3 *b) {
+void func_0206ead0(Unk0206a318C *a, Vec3 *b) {
     func_0206eda0(a, b);
     if (a->mUnk_00 != 0) {
         func_0206b6f0(a->mUnk_00->mUnk_58_p, a, b);
     }
 }
 
-s32 func_0206ea58(Unk020655e0C *a) {
+s32 func_0206ea58(Unk0206a318C *a) {
     int c;
     int d;
-    Unk020655e0B *p;
-    Unk020655e0B *q;
+    Unk0206a318B *p;
+    Unk0206a318B *q;
     c = 0;
     d = 0;
     p = a->mUnk_00;
@@ -43,11 +43,11 @@ s32 func_0206ea58(Unk020655e0C *a) {
     return func_0206b6ac(p->mUnk_58_p, a);
 }
 
-s32 func_0206e9e0(Unk020655e0C *a) {
+s32 func_0206e9e0(Unk0206a318C *a) {
     int c;
     int d;
-    Unk020655e0B *p;
-    Unk020655e0B *q;
+    Unk0206a318B *p;
+    Unk0206a318B *q;
     c = 0;
     d = 0;
     p = a->mUnk_00;
@@ -73,11 +73,11 @@ s32 func_0206e9e0(Unk020655e0C *a) {
     return func_0206b680(p->mUnk_58_p, a);
 }
 
-s32 func_0206e968(Unk020655e0C *a) {
+s32 func_0206e968(Unk0206a318C *a) {
     int c;
     int d;
-    Unk020655e0B *p;
-    Unk020655e0B *q;
+    Unk0206a318B *p;
+    Unk0206a318B *q;
     c = 0;
     d = 0;
     p = a->mUnk_00;
@@ -103,7 +103,7 @@ s32 func_0206e968(Unk020655e0C *a) {
     return func_0206b670(p->mUnk_58_p, a);
 }
 
-void func_0206e928(Unk020655e0C *a, s32 b) {
+void func_0206e928(Unk0206a318C *a, s32 b) {
     func_0206ed30(a, b);
     if (a->mUnk_00 != 0 && a->mUnk_00->mUnk_58_p != 0) {
         func_0206b630(a->mUnk_00->mUnk_58_p, a, b);
@@ -111,20 +111,20 @@ void func_0206e928(Unk020655e0C *a, s32 b) {
 }
 
 void func_0206e8f0(void *a, s32 b) {
-    Unk020655e0C *c = (Unk020655e0C *) a;
+    Unk0206a318C *c = (Unk0206a318C *) a;
     if (c->mUnk_00 != 0 && c->mUnk_00->mUnk_58_p != 0) {
         func_0206b59c(c->mUnk_00->mUnk_58_p, c, b);
     }
 }
 
 void func_0206e8b8(void *a, s32 b) {
-    Unk020655e0C *c = (Unk020655e0C *) a;
+    Unk0206a318C *c = (Unk0206a318C *) a;
     if (c->mUnk_00 != 0 && c->mUnk_00->mUnk_58_p != 0) {
         func_0206b34c(c->mUnk_00->mUnk_58_p, c, b);
     }
 }
 
-void func_0206e888(Unk020655e0C *a) {
+void func_0206e888(Unk0206a318C *a) {
     if (a->mUnk_00 != 0 && a->mUnk_00->mUnk_58_p != 0) {
         func_0206b530(a->mUnk_00->mUnk_58_p, a);
     }

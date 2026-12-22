@@ -115,14 +115,14 @@ void func_02044264(UnkStruct_020346f0 *a, s32 b, s32 c) {
     }
     if (a->mUnk_5f0 != 0 && r7 < b) {
         s32 i = (a->mUnk_5f0 - 1) * 8;
-        if (func_0206efd8((Unk020655e0C *) ((u8 *) a + 0x574 + i)) != 0) {
+        if (func_0206efd8((Unk0206a318C *) ((u8 *) a + 0x574 + i)) != 0) {
             Unk020346f0D *p = (Unk020346f0D *) ((u8 *) a + 0x574);
             Unk020346f0D *q = (Unk020346f0D *) ((u8 *) p + i);
-            Vec3 v = *func_0206ebb0((Unk020655e0C *) q);
+            Vec3 v = *func_0206ebb0((Unk0206a318C *) q);
             Unk0206a318C o;
             func_0206e858((Unk0206b4acB *) q);
-            Unk020655e0B *z = 0;
-            *(Unk020655e0B **) ((u8 *) p + i) = z;
+            Unk0206a318B *z = 0;
+            *(Unk0206a318B **) ((u8 *) p + i) = z;
             if (z != 0) {
                 *(s32 *) ((u8 *) a + i + 0x578) = z->mUnk_4c;
             } else {

@@ -80,51 +80,51 @@ Unk0204204cA func_02042244(UnkStruct_020346f0 *a, int b) {
         if (b == 0) {
             Unk0206a318C o1;
             func_0203ff9c(&o1, a, 0xf7, &p, 0, &e, 0xffff);
-            r.mUnk_00 = (Unk020655e0B *) o1.mUnk_00;
+            r.mUnk_00 = o1.mUnk_00;
             r.mUnk_04 = o1.mUnk_04;
         } else if (b == 1) {
             Unk0206a318C o2;
             func_0203ff9c(&o2, a, 0xf8, &p, 0, &e, 0xffff);
-            r.mUnk_00 = (Unk020655e0B *) o2.mUnk_00;
+            r.mUnk_00 = o2.mUnk_00;
             r.mUnk_04 = o2.mUnk_04;
         } else {
             Unk0206a318C o3;
             func_0203ff9c(&o3, a, 0xf9, &p, 0, &e, 0xffff);
-            r.mUnk_00 = (Unk020655e0B *) o3.mUnk_00;
+            r.mUnk_00 = o3.mUnk_00;
             r.mUnk_04 = o3.mUnk_04;
         }
     } else if (func_02042e24(a) != 0) {
         if (b == 0) {
             Unk0206a318C o4;
             func_0203ff9c(&o4, a, 0xf1, &p, 0, &e, 0xffff);
-            r.mUnk_00 = (Unk020655e0B *) o4.mUnk_00;
+            r.mUnk_00 = o4.mUnk_00;
             r.mUnk_04 = o4.mUnk_04;
         } else if (b == 1) {
             Unk0206a318C o5;
             func_0203ff9c(&o5, a, 0xf2, &p, 0, &e, 0xffff);
-            r.mUnk_00 = (Unk020655e0B *) o5.mUnk_00;
+            r.mUnk_00 = o5.mUnk_00;
             r.mUnk_04 = o5.mUnk_04;
         } else {
             Unk0206a318C o6;
             func_0203ff9c(&o6, a, 0xf3, &p, 0, &e, 0xffff);
-            r.mUnk_00 = (Unk020655e0B *) o6.mUnk_00;
+            r.mUnk_00 = o6.mUnk_00;
             r.mUnk_04 = o6.mUnk_04;
         }
     } else {
         if (b == 0) {
             Unk0206a318C o7;
             func_0203ff9c(&o7, a, 0xf4, &p, 0, &e, 0xffff);
-            r.mUnk_00 = (Unk020655e0B *) o7.mUnk_00;
+            r.mUnk_00 = o7.mUnk_00;
             r.mUnk_04 = o7.mUnk_04;
         } else if (b == 1) {
             Unk0206a318C o8;
             func_0203ff9c(&o8, a, 0xf5, &p, 0, &e, 0xffff);
-            r.mUnk_00 = (Unk020655e0B *) o8.mUnk_00;
+            r.mUnk_00 = o8.mUnk_00;
             r.mUnk_04 = o8.mUnk_04;
         } else {
             Unk0206a318C o9;
             func_0203ff9c(&o9, a, 0xf6, &p, 0, &e, 0xffff);
-            r.mUnk_00 = (Unk020655e0B *) o9.mUnk_00;
+            r.mUnk_00 = o9.mUnk_00;
             r.mUnk_04 = o9.mUnk_04;
         }
     }

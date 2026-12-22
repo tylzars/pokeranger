@@ -15,7 +15,7 @@
 void func_0203e94c(UnkStruct_020346f0 *a) {
     Unk02066ea4 *p;
     Unk02066ea4 *q;
-    Unk020655e0B *r;
+    Unk0206a318B *r;
     func_02042acc(a);
     p = a->mUnk_610.mUnk_00;
     if (!(p != 0 && a->mUnk_610.mUnk_04 == p->mUnk_30 && p->mUnk_34 != 0)) {

@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void func_0206b748(Unk020655e0 *a, Unk020655e0C *b, s32 c) {
+void func_0206b748(Unk020655e0 *a, Unk0206a318C *b, s32 c) {
     Unk020655e0B *p;
     for (p = a->mUnk_0c; p; p = p->mUnk_360) {
         if (b->mUnk_04 == p->mUnk_354) {

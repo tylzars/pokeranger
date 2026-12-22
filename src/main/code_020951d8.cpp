@@ -25,14 +25,14 @@ void func_020951d8(Unk02092d04B *a, s32 b) {
         if (a->mUnk_18 != 0) {
             for (s32 i = 0; i < 3; i++) {
                 Unk02092d04C *p = &a->mUnk_24[i];
-                if (func_0206efd8((Unk020655e0C *) p)) {
+                if (func_0206efd8((Unk0206a318C *) p)) {
                     func_0206e8f0(p, 1);
                 }
             }
         } else {
             for (s32 i = 0; i < 3; i++) {
                 Unk02092d04C *p = &a->mUnk_24[i];
-                if (func_0206efd8((Unk020655e0C *) p)) {
+                if (func_0206efd8((Unk0206a318C *) p)) {
                     func_0206e8f0(p, 0);
                 }
             }
@@ -241,7 +241,7 @@ void func_020956f8(Unk02092d04B *a, s32 b) {
     s32 z = 0;
     for (s32 i = 0; i < 3; i++) {
         if (b == a->mUnk_24[i].mUnk_08) {
-            if (func_0206efd8((Unk020655e0C *) &a->mUnk_24[i])) {
+            if (func_0206efd8((Unk0206a318C *) &a->mUnk_24[i])) {
                 func_0206e858((Unk0206b4acB *) &a->mUnk_24[i]);
             }
             a->mUnk_24[i].mUnk_08 = z;
@@ -250,8 +250,8 @@ void func_020956f8(Unk02092d04B *a, s32 b) {
 }
 
 void func_02095738(Unk02092d04B *a, Unk02092d04C *b) {
-    if (func_0206efd8((Unk020655e0C *) b)) {
-        func_0206eb08((Unk020655e0C *) b, a->mUnk_84);
+    if (func_0206efd8((Unk0206a318C *) b)) {
+        func_0206eb08((Unk0206a318C *) b, a->mUnk_84);
     }
 }
 
@@ -268,12 +268,12 @@ void func_02095758(Unk02092d04B *a, Yakumono *b, u32 c) {
     if (b->UnkStruct_020e421c::mUnk_00 != 0) {
         func_0206f048(&e, func_0206a390(&b->UnkStruct_020e421c::mUnk_00->mUnk_19b0, c, (UnkStruct_020346f0 *) b, &v, 0,
                                         &u, 0xffff, 16, 0, 6));
-        if (func_0206efd8((Unk020655e0C *) &e)) {
+        if (func_0206efd8(&e)) {
             a->mUnk_20 = a->mUnk_20 + 1;
             if (a->mUnk_20 == 3) {
                 a->mUnk_20 = 0;
             }
-            if (func_0206efd8((Unk020655e0C *) &a->mUnk_24[a->mUnk_20])) {
+            if (func_0206efd8((Unk0206a318C *) &a->mUnk_24[a->mUnk_20])) {
                 func_0206e858((Unk0206b4acB *) &a->mUnk_24[a->mUnk_20]);
             }
             Unk02092d04C *q = &a->mUnk_24[a->mUnk_20];
@@ -296,7 +296,7 @@ void func_0209587c(Unk02092d04B *a) {
     a->mUnk_8c = 0;
     for (s32 i = 0; i < 3; i++) {
         Unk02092d04C *p = &a->mUnk_24[i];
-        if (func_0206efd8((Unk020655e0C *) p)) {
+        if (func_0206efd8((Unk0206a318C *) p)) {
             func_0206e858((Unk0206b4acB *) p);
         }
         a->mUnk_24[i].mUnk_08 = 0;

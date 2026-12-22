@@ -112,7 +112,7 @@ void func_0203431c(UnkStruct_020346f0 *a, Vec3 *b) {
             u.y = w->y;
             u.z = w->z;
             func_0203ff9c(&t, a, 0x1a2, &u, NULL, NULL, 0xffff);
-            a->mUnk_56c.mUnk_00 = (Unk020655e0B *) t.mUnk_00;
+            a->mUnk_56c.mUnk_00 = t.mUnk_00;
             a->mUnk_56c.mUnk_04 = t.mUnk_04;
             a->mUnk_61e = a->vfunc_34();
             a->mUnk_710 = 0;
@@ -732,7 +732,7 @@ void func_0203336c(UnkStruct_020346f0 *a, Vec3 *b) {
             func_0203e94c(a);
             Unk0206a318C t;
             func_0203ff9c(&t, a, 0x172, &v, NULL, NULL, 0xffff);
-            a->mUnk_56c.mUnk_00 = (Unk020655e0B *) t.mUnk_00;
+            a->mUnk_56c.mUnk_00 = t.mUnk_00;
             a->mUnk_56c.mUnk_04 = t.mUnk_04;
             a->mUnk_714 = func_02044844(a->mUnk_3f4);
             a->mUnk_61a = 1;

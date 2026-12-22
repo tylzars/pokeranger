@@ -4,6 +4,8 @@
 #include "main/code_02003260G.h"
 
 struct Unk0206549c;
+struct Unk020655e0;
+struct Unk020698d4;
 
 typedef struct Unk0206a318B {
     /* 00 */ u16 mUnk_00;
@@ -39,7 +41,10 @@ typedef struct Unk0206a318B {
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ Unk02003260G mUnk_50;
-    /* 58 */ s32 mUnk_58;
+    union {
+        /* 58 */ struct Unk020655e0 *mUnk_58;
+        /* 58 */ struct Unk020698d4 *mUnk_58_p;
+    };
     /* 5c */ void (*mUnk_5c)(struct Unk0206549c *, struct Unk0206549c *);
 } Unk0206a318B;
 

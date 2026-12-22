@@ -3,10 +3,10 @@
 
 #pragma thumb off
 
-int func_0206eca8(Unk020655e0C *a) {
+int func_0206eca8(Unk0206a318C *a) {
     int b;
     int c;
-    Unk020655e0B *p;
+    Unk0206a318B *p;
     c = 0;
     b = 0;
     p = a->mUnk_00;

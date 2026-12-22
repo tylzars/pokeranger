@@ -3,8 +3,8 @@
 
 #pragma thumb off
 
-void func_0206eefc(Unk020655e0C *a, Vec3 *b) {
-    Unk020655e0B *p;
+void func_0206eefc(Unk0206a318C *a, Vec3 *b) {
+    Unk0206a318B *p;
     int c;
     int d;
     c = 0;
@@ -23,13 +23,13 @@ void func_0206eefc(Unk020655e0C *a, Vec3 *b) {
     }
     if (p) {
         if (func_0206e848(p->mUnk_00)) {
-            p->mUnk_04 = b->x;
-            p->mUnk_08 = b->y;
-            p->mUnk_0c = b->z;
+            p->mUnk_04.x = b->x;
+            p->mUnk_04.y = b->y;
+            p->mUnk_04.z = b->z;
         } else if (!func_0206e838(p->mUnk_00)) {
-            p->mUnk_04 = b->x;
-            p->mUnk_08 = b->y;
-            p->mUnk_0c = b->z;
+            p->mUnk_04.x = b->x;
+            p->mUnk_04.y = b->y;
+            p->mUnk_04.z = b->z;
         }
     }
 }

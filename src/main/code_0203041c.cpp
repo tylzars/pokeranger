@@ -288,7 +288,7 @@ void UnkStruct_020346f0::func_02030a78(Vec3 *p) {
             mUnk_68c = w.y;
             mUnk_690 = w.z;
             if ((mUnk_620 & 0x3f) == 0) {
-                Unk020655e0C z;
+                Unk0206a318C z;
                 z.mUnk_00 = 0;
                 z.mUnk_04 = 0;
                 func_020375f0(this, &z, func_020415d8(this), 0, 0);

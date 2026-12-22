@@ -11,7 +11,7 @@
 #include "main/code_0203ea1c.h"
 #include "main/code_020043d8.h"
 
-void func_020375f0(UnkStruct_020346f0 *a, Unk020655e0C *b, int c, Vec3 *d, Vec3 *e) {
+void func_020375f0(UnkStruct_020346f0 *a, Unk0206a318C *b, int c, Vec3 *d, Vec3 *e) {
     Unk0206a318C k;
     Unk0206a318C l;
     Unk0206a318C m;
@@ -88,11 +88,11 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk020655e0C *b, int c, Vec3 *d, Vec3 
     a->mUnk_673 = a->mUnk_4b8->mUnk_28->mUnk_07;
     if (d != 0) {
         func_0203ffe0(&k, a, c, &g, &f, d, 0xffff);
-        b->mUnk_00 = (Unk020655e0B *) k.mUnk_00;
+        b->mUnk_00 = k.mUnk_00;
         b->mUnk_04 = k.mUnk_04;
     } else {
         func_0203fffc(&l, a, c, &g, &f, 0xffff);
-        b->mUnk_00 = (Unk020655e0B *) l.mUnk_00;
+        b->mUnk_00 = l.mUnk_00;
         b->mUnk_04 = l.mUnk_04;
     }
     a->mUnk_673 = 0;
