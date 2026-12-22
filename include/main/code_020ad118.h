@@ -7,16 +7,20 @@
 
 struct Unk020a9b4cA;
 
+struct Unk020ad118B {
+    Unk020ad118B() {}
+    Unk020ad118B(u8 v) : mUnk_00(v) {}
+    /* 00 */ mutable u8 mUnk_00;
+};
+
 class UnkStruct_020ad118 {
 public:
-    UnkStruct_020ad118() {
-        u8 x[2];
-        x[0] = 0;
+    UnkStruct_020ad118(const Unk020ad118B &a = 0, const Unk020ad118B &b = Unk020ad118B()) {
         UnkStruct_020b2690 *p = data_020f1864->mUnk_00;
         mUnk_00 = p;
-        x[1] = 4;
-        mUnk_04 = func_020621c0(&p->mUnk_20, &x[1]);
-        mUnk_05 = func_020621cc(&p->mUnk_22, &x[0]);
+        b.mUnk_00 = 4;
+        mUnk_04 = func_020621c0(&p->mUnk_20, &b.mUnk_00);
+        mUnk_05 = func_020621cc(&p->mUnk_22, &a.mUnk_00);
     }
     ~UnkStruct_020ad118() {
         mUnk_00->mUnk_22 = mUnk_05;

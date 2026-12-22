@@ -218,7 +218,6 @@ void func_ov008_020fc6bc(Unk020fc4f4A *a, u32 b) {
 }
 
 void func_ov008_020fc5d8(Unk020a9b4cA *a, u32 b) {
-    Unk020a9b4cG m[5];
     Unk020fc4f4F e;
     u32 h;
     u32 j;
@@ -230,20 +229,19 @@ void func_ov008_020fc5d8(Unk020a9b4cA *a, u32 b) {
     e.mUnk_0c = &a->mUnk_08;
     e.mUnk_10 = 0;
     h = func_020af418(a, a->mUnk_04 + b - a->mUnk_08);
-    m[4] = *(Unk020a9b4cG *) __clear(&m[0], 1);
-    func_020af51c(&e, h, m[4]);
+    func_020af51c_inline(&e, h, Unk020a9b4cG());
     e.mUnk_10 = a->mUnk_04;
-    __clear(&m[1], 1);
+    Unk020a9b4cG();
     func_020d342c(e.mUnk_00 + e.mUnk_10 + e.mUnk_04, 0, b * 4);
     e.mUnk_04 += b;
     k = a->mUnk_00;
     l = k + a->mUnk_04;
-    __clear(&m[2], 1);
+    Unk020a9b4cG();
     j = l - k;
     e.mUnk_10 -= j;
     func_020d3440(e.mUnk_00 + e.mUnk_10, k, j * 4);
     e.mUnk_04 += j;
-    __clear(&m[3], 1);
+    Unk020a9b4cG();
     a->mUnk_04 = 0;
     {
         u32 *p = &e.mUnk_08;

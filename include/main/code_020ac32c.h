@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020a9b4c.h"
+#include "main/code_020aef18.h"
 
 class ComArc : public Unk020a9b4cB {
 public:
@@ -22,3 +23,16 @@ public:
 };
 
 void func_020ac358(Unk020a9b4cA *a, Unk020a9b4cB **b);
+
+inline void func_020ac358_inline2(Unk020a9b4cA *a, Unk020a9b4cB **b, Unk020a9b4cG c) {
+    if (a->mUnk_04 < a->mUnk_08) {
+        a->mUnk_04++;
+        a->mUnk_00[a->mUnk_04 - 1] = *b;
+    } else {
+        func_020af244(a, b, Unk020a9b4cG());
+    }
+}
+
+inline void func_020ac358_inline(Unk020a9b4cA *a, Unk020a9b4cB **b) {
+    func_020ac358_inline2(a, b, Unk020a9b4cG());
+}

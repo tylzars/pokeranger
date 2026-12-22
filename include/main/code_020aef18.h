@@ -147,6 +147,9 @@ void func_020af4c8();
 Unk020a9b4cA *func_020af4e4(Unk020a9b4cA *a);
 Unk020a9b4cA *func_020af4f4(Unk020a9b4cA *a);
 void func_020af51c(Unk020a9b4cA *a, u32 b, Unk020a9b4cG c);
+inline void func_020af51c_inline(Unk020a9b4cA *a, u32 b, Unk020a9b4cG c) {
+    func_020af51c(a, b, c);
+}
 void func_020af558(Unk020af558A *a);
 s32 func_020af57c(Unk020af558A *a);
 s32 func_020af59c(Unk020af558A *a);

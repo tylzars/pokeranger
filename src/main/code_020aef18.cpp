@@ -178,21 +178,15 @@ void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c) {
     Unk020a9b4cB **l;
     Unk020a9b4cB **d;
     u32 i;
-    u8 m0;
-    u8 m1;
-    u8 m2;
-    u8 m3;
-    Unk020a9b4cG t;
     z.e.mUnk_00 = 0;
     z.e.mUnk_04 = 0;
     z.e.mUnk_08 = 0;
     z.f = &a->mUnk_08;
     z.g = 0;
     h = func_020af418(a, a->mUnk_04 + b - a->mUnk_08);
-    t = *(Unk020a9b4cG *) __clear(&m0, 1);
-    func_020af51c(&z.e, h, t);
+    func_020af51c_inline(&z.e, h, Unk020a9b4cG());
     z.g = a->mUnk_04;
-    __clear(&m1, 1);
+    Unk020a9b4cG();
     i = b;
     d = z.e.mUnk_00 + z.g + z.e.mUnk_04;
     for (; i != 0; i--) {
@@ -201,12 +195,12 @@ void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c) {
     z.e.mUnk_04 += b;
     k = a->mUnk_00;
     l = k + a->mUnk_04;
-    __clear(&m2, 1);
+    Unk020a9b4cG();
     j = l - k;
     z.g -= j;
     func_020d3440(z.e.mUnk_00 + z.g, k, j * 4);
     z.e.mUnk_04 += j;
-    __clear(&m3, 1);
+    Unk020a9b4cG();
     a->mUnk_04 = 0;
     {
         u32 *q = &z.e.mUnk_08;
@@ -244,18 +238,17 @@ void func_020af26c(Unk020a9b4cA *a, u32 b) {
     Unk020a9b4cB **d;
     Unk020a9b4cB **e;
     u32 f;
-    u8 g[4];
     c.mUnk_00 = 0;
     c.mUnk_04 = 0;
     c.mUnk_08 = 0;
-    func_020af48c(&c, b, *(Unk020a9b4cG *) __clear(&g[0], 1));
+    func_020af48c(&c, b, Unk020a9b4cG());
     d = a->mUnk_00;
     e = d + a->mUnk_04;
-    __clear(&g[1], 1);
+    Unk020a9b4cG();
     f = e - d;
     func_020d3440(c.mUnk_00 + c.mUnk_04, d, f * 4);
     c.mUnk_04 += f;
-    __clear(&g[2], 1);
+    Unk020a9b4cG();
     a->mUnk_04 = 0;
     {
         u32 *q = &c.mUnk_08;

@@ -5,15 +5,7 @@
 #pragma thumb on
 
 void func_020ac358(Unk020a9b4cA *a, Unk020a9b4cB **b) {
-    u8 e[1];
-    u8 f[1];
-    __clear(&e[0], 1);
-    if (a->mUnk_04 < a->mUnk_08) {
-        a->mUnk_04++;
-        a->mUnk_00[a->mUnk_04 - 1] = *b;
-    } else {
-        func_020af244(a, b, *(Unk020a9b4cG *) __clear(&f[0], 1));
-    }
+    func_020ac358_inline2(a, b, Unk020a9b4cG());
 }
 
 ComArc::ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
