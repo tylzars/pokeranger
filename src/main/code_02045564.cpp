@@ -12,66 +12,67 @@ struct Unk02045590A {
     s16 mUnk_2a4;
 };
 
-void func_02045590(Unk02044b58 *a, s32 b) {
-    u8 f = a->mUnk_065;
-    s32 g;
-    if ((f & 1) == 0) {
-        g = 0;
+void AnimateSegmentChain(SegmentChainView *chain, s32 animKind) {
+    u8 flags = chain->mFlags;
+    s32 enabled;
+    if ((flags & 1) == 0) {
+        enabled = 0;
     } else {
-        g = 1;
+        enabled = 1;
     }
-    if (g != 0) {
-        s32 h;
-        if ((f & 4) == 0) {
-            h = 1;
+    if (enabled != 0) {
+        s32 animating;
+        if ((flags & 4) == 0) {
+            animating = 1;
         } else {
-            h = 0;
+            animating = 0;
         }
-        if (h != 0) {
-            Vec3 v = *a->mUnk_004->vfunc_76();
-            s32 e;
-            s32 i;
-            s32 j;
-            u32 k;
-            s32 l;
-            s32 d = a->mUnk_054.z - v.z;
-            if (d < 0) {
-                d = -d;
+        if (animating != 0) {
+            Vec3 position = *chain->mOwner->vfunc_76();
+            s32 movedX;
+            s32 animSet;
+            s32 setChanged;
+            u32 index;
+            s32 noAdvance;
+            s32 movedZ = chain->mLastOwnerPos.z - position.z;
+            if (movedZ < 0) {
+                movedZ = -movedZ;
             }
-            e = a->mUnk_054.x - v.x;
-            if (e < 0) {
-                e = -e;
+            movedX = chain->mLastOwnerPos.x - position.x;
+            if (movedX < 0) {
+                movedX = -movedX;
             }
-            a->mUnk_050 = a->mUnk_050 + (e + d);
-            a->mUnk_054 = v;
-            if (a->mUnk_004->vfunc_2() != 5 && a->mUnk_004->vfunc_7() == 0x52) {
-                a->mUnk_052 = a->mUnk_052 + *(signed char *) &a->mUnk_004->mUnk_2b6;
-                Unk02045590A *w = (Unk02045590A *) ((u8 *) a->mUnk_004 + 8);
+            chain->mDistanceMoved = chain->mDistanceMoved + (movedX + movedZ);
+            chain->mLastOwnerPos = position;
+            if (chain->mOwner->vfunc_2() != 5 && chain->mOwner->vfunc_7() == 0x52) {
+                chain->mUnk_052 = chain->mUnk_052 + *(signed char *) &chain->mOwner->mUnk_2b6;
+                Unk02045590A *w = (Unk02045590A *) ((u8 *) chain->mOwner + 8);
                 if (w->mUnk_2a4 == 0 && w->mUnk_2a2 == 10) {
-                    a->mUnk_052 = 0;
+                    chain->mUnk_052 = 0;
                 }
             }
-            i = func_0204596c(b);
-            j = i != a->mUnk_066;
-            l = 0;
-            for (k = 0; k < a->mUnk_000->mUnk_00; k++) {
-                if (j != 0) {
-                    func_02044b58(a, i, k, (a->mUnk_065 & 2) != 0 ? 1 : l);
+            animSet = GetSegmentAnimSet(animKind);
+            setChanged = animSet != chain->mAnimSet;
+            noAdvance = 0;
+            for (index = 0; index < chain->mData->mUnk_00; index++) {
+                if (setChanged != 0) {
+                    SetSegmentAnimation(chain, animSet, index, (chain->mFlags & 2) != 0 ? 1 : noAdvance);
                 }
-                func_02007960((Unk02007960 *) &a->mUnk_214[k]);
-                func_0200783c((Unk0200783c *) &a->mUnk_214[k]);
+                func_02007960((Unk02007960 *) &chain->mUnk_214[index]);
+                func_0200783c((Unk0200783c *) &chain->mUnk_214[index]);
             }
         }
     }
 }
 
-s32 func_02045564(s32 a, s32 b) {
-    s32 c = func_020c1b28(a, -b);
-    if (c > 0x6488) {
-        c -= 0x6488;
+// Which eighth of a full turn the (x, -z) direction falls in.
+s32 ComputeOctant(s32 vecX, s32 vecZ) {
+    s32 angle = func_020c1b28(vecX, -vecZ);
+    if (angle > 0x6488) {
+        angle -= 0x6488;
     }
-    if (c < 0) {
-        c += 0x6488;
+    if (angle < 0) {
+        angle += 0x6488;
     }
-    return (c << 3) / 0x6488;
+    return (angle << 3) / 0x6488;
 }

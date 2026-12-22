@@ -91,7 +91,7 @@ MapBg::MapBg(Unk02096248C *b) {
         if (mUnk_10.mUnk_00 != 0) {
             t = mUnk_e4;
         } else {
-            t = func_02055b20(mUnk_10.mUnk_2c, mUnk_10.mUnk_20, mUnk_10.mUnk_10);
+            t = ComputeBgAnimBounds(mUnk_10.mUnk_2c, mUnk_10.mUnk_20, mUnk_10.mUnk_10);
         }
         if (((const Unk02096248D *) &t)->mUnk_0c[0] != -1) {
             mUnk_e4.mUnk_0c[0] = t.mUnk_0c[0];
@@ -258,7 +258,7 @@ MapBg::~MapBg() {
         mUnk_0c = 0;
     }
     Unk020f458c *d = data_020f458c;
-    func_02065bc8(d, func_02055b0c(mUnk_46));
+    func_02065bc8(d, GetBgBit(mUnk_46));
 }
 
 void func_0205539c(MapBg *a, s32 b, s32 c, s32 d, s32 e) {
@@ -744,10 +744,10 @@ void MapBg::vfunc_2() {
     r = mUnk_8c;
     if (r != 0) {
         Unk020f458c *p = data_020f458c;
-        func_02065e30(p, func_02055b0c(mUnk_46), r, mUnk_90, mUnk_94, 0, 127);
+        func_02065e30(p, GetBgBit(mUnk_46), r, mUnk_90, mUnk_94, 0, 127);
     } else {
         Unk020f458c *p = data_020f458c;
-        func_02065bc8(p, func_02055b0c(mUnk_46));
+        func_02065bc8(p, GetBgBit(mUnk_46));
     }
 }
 
@@ -756,7 +756,7 @@ void MapBg::vfunc_3() {
     func_0201c970(data_020f18bc, (Unk020b5214B **) mUnk_0c);
     mUnk_0c = 0;
     Unk020f458c *p = data_020f458c;
-    func_02065bc8(p, func_02055b0c(mUnk_46));
+    func_02065bc8(p, GetBgBit(mUnk_46));
 }
 
 void func_020542f8(MapBg *a, s32 b, s32 c) {

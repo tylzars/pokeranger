@@ -4,10 +4,10 @@
 
 #pragma thumb on
 
-void func_020452a0(Unk02044bd4 *a) {
-    s32 f = (a->mUnk_65 & 1) != 0;
-    if (f) {
-        func_020452c4(a);
-        func_02044cc0(a);
+void func_020452a0(Unk02044bd4 *chain) {
+    s32 enabled = (chain->mUnk_65 & 1) != 0;
+    if (enabled) {
+        PlaceSegmentsAlongTrail(chain);
+        func_02044cc0(chain);
     }
 }

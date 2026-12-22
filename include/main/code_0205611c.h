@@ -38,18 +38,18 @@ public:
     virtual s32 vfunc_25();
 };
 
-void func_0205611c(Unk02059db8I *a, Unk02003260A *b, s32 c);
-s32 func_020561bc(Unk02059db8I *a, s32 b);
-void func_020561ec(Unk02059db8I *a, Map *b);
+void func_0205611c(Unk02059db8I *geneState, Unk02003260A *object, s32 row);
+BOOL func_020561bc(Unk02059db8I *geneState, s32 index);
+void func_020561ec(Unk02059db8I *geneState, Map *map);
 s32 func_0205657c();
 s32 func_02056580();
 s32 func_02056584();
-void func_02056588(Unk02059db8I *a);
-Unk02059db8I *func_0205658c(Unk02059db8I *a);
-u32 func_02056634(Unk02048accD *a, u32 b);
-u32 func_02056650(Unk02048accD *a, s32 b);
-s32 func_02056750(Unk02040018E **a, u32 b);
-Vec3 func_0205675c(Unk02040018E **a, s32 b);
+void func_02056588(Unk02059db8I *geneState);
+Unk02059db8I *func_0205658c(Unk02059db8I *geneState);
+u32 func_02056634(Unk02048accD *list, u32 geneId);
+u32 func_02056650(Unk02048accD *list, s32 row);
+s32 func_02056750(Unk02040018E **map, u32 mask);
+Vec3 func_0205675c(Unk02040018E **map, s32 unused);
 u32 func_02056768(Unk02040018E **a);
 u32 func_02056784(Unk02040018E **a);
 s32 func_020567a0(Unk02040018E **a, s32 b);

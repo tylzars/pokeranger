@@ -3,36 +3,36 @@
 #include "types.h"
 #include "main/code_020346f0.h"
 
-struct Unk02044b58D {
-    /* 0x00 */ u16 mUnk_00;
+struct SegmentDefView {
+    /* 0x00 */ u16 mPart;
     /* 0x02 */ u8 pad_02[10];
 };
 
-struct Unk02044b58B {
+struct SegmentChainDataView {
     /* 0x00 */ u16 mUnk_00;
     /* 0x02 */ u8 pad_02[0x6];
-    /* 0x08 */ Unk02044b58D *mUnk_08;
+    /* 0x08 */ SegmentDefView *mSegmentDefs;
 };
 
-struct Unk02044b58E {
+struct SegmentAnimatorView {
     /* 0x00 */ void *mUnk_00;
-    /* 0x04 */ void *mUnk_04;
+    /* 0x04 */ void *mAnimation;
     /* 0x08 */ u8 pad_08[0x20];
 };
 
-struct Unk02044b58 {
-    /* 0x000 */ Unk02044b58B *mUnk_000;
-    /* 0x004 */ UnkStruct_020346f0 *mUnk_004;
-    /* 0x008 */ void *mUnk_008[10];
-    /* 0x030 */ u8 mUnk_030[0x20];
-    /* 0x050 */ u16 mUnk_050;
+struct SegmentChainView {
+    /* 0x000 */ SegmentChainDataView *mData;
+    /* 0x004 */ UnkStruct_020346f0 *mOwner;
+    /* 0x008 */ void *mBillboards[10];
+    /* 0x030 */ u8 mAnimations[0x20];
+    /* 0x050 */ u16 mDistanceMoved;
     /* 0x052 */ u16 mUnk_052;
-    /* 0x054 */ Vec3 mUnk_054;
+    /* 0x054 */ Vec3 mLastOwnerPos;
     /* 0x060 */ u8 mUnk_060[0x5];
-    /* 0x065 */ u8 mUnk_065;
-    /* 0x066 */ u8 mUnk_066;
+    /* 0x065 */ u8 mFlags;
+    /* 0x066 */ u8 mAnimSet;
     /* 0x067 */ u8 pad_067[0x1ad];
-    /* 0x214 */ Unk02044b58E mUnk_214[1];
+    /* 0x214 */ SegmentAnimatorView mUnk_214[1];
 };
 
-void func_02044b58(Unk02044b58 *a, s32 b, s32 c, s32 d);
+void SetSegmentAnimation(SegmentChainView *chain, s32 animSet, s32 index, s32 advance);

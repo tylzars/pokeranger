@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-char *func_020459c4(int a, int b);
+char *BuildSegmentDescName(int animSet, int part);

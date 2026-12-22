@@ -65,7 +65,7 @@ void AnimatePokemonList(PokemonList *list) {
     for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
         object->vfunc_69();
         if (object->mUnk_498 != NULL) {
-            func_02045590((Unk02044b58 *) object->mUnk_498, partArg);
+            AnimateSegmentChain((SegmentChainView *) object->mUnk_498, partArg);
         }
     }
 }
@@ -91,7 +91,7 @@ void DrawPokemonList(PokemonList *list) {
     for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
         object->vfunc_70();
         if (object->mUnk_498 != NULL) {
-            func_02045384(object->mUnk_498);
+            DrawSegmentChain(object->mUnk_498);
         }
     }
 }
@@ -102,7 +102,7 @@ void DrawFlaggedPokemon(PokemonList *list) {
         if (object->mUnk_418 & 0x100000) {
             object->vfunc_70();
             if (object->mUnk_498 != NULL) {
-                func_02045384(object->mUnk_498);
+                DrawSegmentChain(object->mUnk_498);
             }
         }
     }

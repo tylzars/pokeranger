@@ -3,12 +3,12 @@
 
 #pragma thumb on
 
-void func_02044ac8(Unk02044bd4 *a) {
+void func_02044ac8(Unk02044bd4 *chain) {
     u32 i;
     for (i = 0; i < 3; i++) {
-        Unk020f39bc *p = &data_020f39bc[i];
-        if (p->mUnk_000 == a) {
-            p->mUnk_000 = 0;
+        SegmentChainSlot *slot = &gSegmentChainSlots[i];
+        if (slot->mChain == chain) {
+            slot->mChain = NULL;
             break;
         }
     }

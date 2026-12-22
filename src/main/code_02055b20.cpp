@@ -7,35 +7,36 @@
 
 #pragma thumb off
 
-s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
-    s32 r = 0;
+// Advances the script by one call; returns which kind of change its last color, map or tile command made.
+s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
+    s32 changed = 0;
     s32 i;
     s32 j;
-    if (a->mUnk_30 == 0) {
+    if (anim->mScript == 0) {
         return 0;
     }
-    a->mUnk_38++;
-    a->mUnk_3c--;
-    if (a->mUnk_3c < 0) {
-        for (i = 0; i < 100 && a->mUnk_3c < 0; i++) {
-            switch (a->mUnk_34->mUnk_00) {
-                case 1:
-                    a->mUnk_3c = a->mUnk_34->mUnk_04w - 1;
-                    a->mUnk_34++;
+    anim->mRunFrames++;
+    anim->mWaitTimer--;
+    if (anim->mWaitTimer < 0) {
+        for (i = 0; i < 100 && anim->mWaitTimer < 0; i++) {
+            switch (anim->mCommand->mOpcode) {
+                case BG_ANIM_WAIT:
+                    anim->mWaitTimer = anim->mCommand->mAmount - 1;
+                    anim->mCommand++;
                     break;
 
-                case 2:
-                    a->mUnk_3c = 1;
+                case BG_ANIM_HOLD:
+                    anim->mWaitTimer = 1;
                     break;
 
-                case 3:
-                    a->mUnk_34 += a->mUnk_34->mUnk_04w;
+                case BG_ANIM_JUMP:
+                    anim->mCommand += anim->mCommand->mAmount;
                     break;
 
-                case 5: {
-                    Unk02055b20A *q = a->mUnk_34;
-                    u16 *p = a->mUnk_20 + q->mUnk_02 * 16 + q->mUnk_03;
-                    s32 n = q->mUnk_04 - q->mUnk_03;
+                case BG_ANIM_ROTATE_UP: {
+                    BgAnimCommand *q = anim->mCommand;
+                    u16 *p = anim->mPalette + q->mPaletteRow * 16 + q->mFirstColor;
+                    s32 n = q->mLastColor - q->mFirstColor;
                     u16 *e = p + n;
                     u16 t = *e;
                     while (e > p) {
@@ -44,15 +45,15 @@ s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
                     }
 
                     *p = t;
-                    a->mUnk_34++;
-                    r = 1;
+                    anim->mCommand++;
+                    changed = BG_ANIM_PALETTE_CHANGED;
                     break;
                 }
 
-                case 6: {
-                    Unk02055b20A *q = a->mUnk_34;
-                    u16 *p = a->mUnk_20 + q->mUnk_02 * 16 + q->mUnk_03;
-                    s32 n = q->mUnk_04 - q->mUnk_03;
+                case BG_ANIM_ROTATE_DOWN: {
+                    BgAnimCommand *q = anim->mCommand;
+                    u16 *p = anim->mPalette + q->mPaletteRow * 16 + q->mFirstColor;
+                    s32 n = q->mLastColor - q->mFirstColor;
                     u16 *e = p + n;
                     u16 t = *p;
                     while (p < e) {
@@ -61,17 +62,17 @@ s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
                     }
 
                     *e = t;
-                    a->mUnk_34++;
-                    r = 1;
+                    anim->mCommand++;
+                    changed = BG_ANIM_PALETTE_CHANGED;
                     break;
                 }
 
-                case 7:
-                    if (b != -1) {
-                        Unk02055b20A *q = a->mUnk_34;
-                        u16 v1 = q->mUnk_02h;
-                        u16 v2 = q->mUnk_04h;
-                        u16 v3 = q->mUnk_06h;
+                case BG_ANIM_COPY_TILES:
+                    if (background != -1) {
+                        BgAnimCommand *q = anim->mCommand;
+                        u16 v1 = q->mRectStart;
+                        u16 v2 = q->mRectEnd;
+                        u16 v3 = q->mDestPosition;
                         s32 e = v1 & 15;
                         s32 g = v2 & 15;
                         s32 h = v2 >> 4;
@@ -95,33 +96,33 @@ s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
                             f = h;
                             h = z;
                         }
-                        n = a->mUnk_18;
-                        f -= a->mUnk_1a;
+                        n = anim->mOriginX;
+                        f -= anim->mOriginY;
                         g -= n;
                         m -= n;
-                        x = a->mUnk_2e * (g - m + 1);
-                        h -= a->mUnk_1a;
+                        x = anim->mTileBytes * (g - m + 1);
+                        h -= anim->mOriginY;
                         o = h - f + 1;
-                        v = a->mUnk_1c - n + 1;
+                        v = anim->mSourceMaxX - n + 1;
                         for (u = 0; u < o; u++) {
-                            w = a->mUnk_2e * (k + (l + u << 4));
-                            y = a->mUnk_28 + w;
-                            MI_CpuCopy8(a->mUnk_08 + a->mUnk_2e * (v * (f + u) + m), y, x);
+                            w = anim->mTileBytes * (k + (l + u << 4));
+                            y = anim->mChars + w;
+                            MI_CpuCopy8(anim->mSourceChars + anim->mTileBytes * (v * (f + u) + m), y, x);
                             DC_FlushRange(y, x);
-                            if (b == 2) {
-                                func_020b6674(data_020f5008, 64, (s32) y, c + w, x);
-                            } else if (b == 3) {
-                                func_020b6674(data_020f5008, 65, (s32) y, c + w, x);
+                            if (background == 2) {
+                                func_020b6674(data_020f5008, 64, (s32) y, vramOffset + w, x);
+                            } else if (background == 3) {
+                                func_020b6674(data_020f5008, 65, (s32) y, vramOffset + w, x);
                             }
                         }
                     }
-                    a->mUnk_34++;
-                    r = 4;
+                    anim->mCommand++;
+                    changed = BG_ANIM_CHARS_CHANGED;
                     break;
 
-                case 8:
-                    if (b != -1) {
-                        Unk02055b20A *q;
+                case BG_ANIM_WRITE_MAP:
+                    if (background != -1) {
+                        BgAnimCommand *q;
                         u16 v1;
                         u16 v2;
                         u32 k;
@@ -138,15 +139,15 @@ s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
                         u32 o;
                         u16 *y;
                         u16 *z;
-                        q = a->mUnk_34;
-                        v3 = q->mUnk_06h;
-                        v1 = q->mUnk_02h;
+                        q = anim->mCommand;
+                        v3 = q->mDestPosition;
+                        v1 = q->mRectStart;
                         e = v1 & 15;
                         m = e;
-                        v2 = q->mUnk_04h;
+                        v2 = q->mRectEnd;
                         g = v2 & 15;
                         f = v1 >> 4;
-                        v4 = q[1].mUnk_00;
+                        v4 = q[1].mOpcode;
                         h = v2 >> 4;
                         if (e > g) {
                             m = g;
@@ -162,8 +163,8 @@ s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
                         for (u = 0; u < o; u++) {
                             k = f + u;
                             k = m + (k << 4);
-                            j = a->mUnk_2c * (v4 + u);
-                            y = a->mUnk_24 + j;
+                            j = anim->mMapWidth * (v4 + u);
+                            y = anim->mScreenMap + j;
                             y += v3;
                             z = y;
                             for (w = 0; w < v; w++, z++) {
@@ -173,104 +174,105 @@ s32 func_02055d08(Unk02055b20B *a, s32 b, s32 c) {
                             DC_FlushRange(y, v);
                         }
                     }
-                    a->mUnk_34 += 2;
-                    r = 2;
+                    anim->mCommand += 2;
+                    changed = BG_ANIM_MAP_CHANGED;
                     break;
             }
         }
 
-        return r;
+        return changed;
     }
     return 0;
 }
 
-Unk02096248D func_02055b20(s32 a, s32 b, u32 c) {
-    Unk02096248D t = data_020ddaf4;
-    Unk02055b20A **p = (Unk02055b20A **) a;
+// Color range of the rotate commands and tile rectangle of the copy commands, over scripts 1 onward.
+Unk02096248D ComputeBgAnimBounds(s32 scripts, s32 width, u32 tileBytes) {
+    Unk02096248D bounds = gEmptyBgAnimBounds;
+    BgAnimCommand **list = (BgAnimCommand **) scripts;
     s32 i;
-    Unk02055b20A *q;
-    if (p != 0) {
-        for (i = 1; (q = p[i]) != 0; i++) {
-            while (q != 0) {
-                switch (q->mUnk_00) {
-                    case 1:
-                        q++;
+    BgAnimCommand *command;
+    if (list != NULL) {
+        for (i = 1; (command = list[i]) != NULL; i++) {
+            while (command != NULL) {
+                switch (command->mOpcode) {
+                    case BG_ANIM_WAIT:
+                        command++;
                         break;
-                    case 2:
-                        q = 0;
+                    case BG_ANIM_HOLD:
+                        command = NULL;
                         break;
-                    case 3:
-                        q = 0;
+                    case BG_ANIM_JUMP:
+                        command = NULL;
                         break;
-                    case 5: {
-                        u16 x = q->mUnk_03 + (q->mUnk_02 << 4);
-                        u16 y = q->mUnk_04 - q->mUnk_03 + x;
-                        if (t.mUnk_00 == -1) {
-                            t.mUnk_00 = x;
-                            t.mUnk_02 = y;
+                    case BG_ANIM_ROTATE_UP: {
+                        u16 x = command->mFirstColor + (command->mPaletteRow << 4);
+                        u16 y = command->mLastColor - command->mFirstColor + x;
+                        if (bounds.mUnk_00 == -1) {
+                            bounds.mUnk_00 = x;
+                            bounds.mUnk_02 = y;
                         } else {
-                            if (t.mUnk_00 > x) {
-                                t.mUnk_00 = x;
+                            if (bounds.mUnk_00 > x) {
+                                bounds.mUnk_00 = x;
                             }
-                            if (t.mUnk_02 < y) {
-                                t.mUnk_02 = y;
+                            if (bounds.mUnk_02 < y) {
+                                bounds.mUnk_02 = y;
                             }
                         }
-                        q++;
+                        command++;
                         break;
                     }
-                    case 6: {
-                        u16 x = q->mUnk_03 + (q->mUnk_02 << 4);
-                        u16 y = q->mUnk_04 - q->mUnk_03 + x;
-                        if (t.mUnk_00 == -1) {
-                            t.mUnk_00 = x;
-                            t.mUnk_02 = y;
+                    case BG_ANIM_ROTATE_DOWN: {
+                        u16 x = command->mFirstColor + (command->mPaletteRow << 4);
+                        u16 y = command->mLastColor - command->mFirstColor + x;
+                        if (bounds.mUnk_00 == -1) {
+                            bounds.mUnk_00 = x;
+                            bounds.mUnk_02 = y;
                         } else {
-                            if (t.mUnk_00 > x) {
-                                t.mUnk_00 = x;
+                            if (bounds.mUnk_00 > x) {
+                                bounds.mUnk_00 = x;
                             }
-                            if (t.mUnk_02 < y) {
-                                t.mUnk_02 = y;
+                            if (bounds.mUnk_02 < y) {
+                                bounds.mUnk_02 = y;
                             }
                         }
-                        q++;
+                        command++;
                         break;
                     }
-                    case 7: {
-                        u16 x = q->mUnk_02h;
-                        u16 y = q->mUnk_04h;
+                    case BG_ANIM_COPY_TILES: {
+                        u16 x = command->mRectStart;
+                        u16 y = command->mRectEnd;
                         s32 e = x & 15;
                         s32 f = x >> 4;
                         s32 g = y & 15;
                         s32 h = y >> 4;
-                        if (t.mUnk_0c[0] == -1) {
-                            t.mUnk_0c[0] = e;
-                            t.mUnk_0c[1] = f;
-                            t.mUnk_0c[2] = g;
-                            t.mUnk_0c[3] = h;
+                        if (bounds.mUnk_0c[0] == -1) {
+                            bounds.mUnk_0c[0] = e;
+                            bounds.mUnk_0c[1] = f;
+                            bounds.mUnk_0c[2] = g;
+                            bounds.mUnk_0c[3] = h;
                         } else {
-                            if (t.mUnk_0c[0] > e) {
-                                t.mUnk_0c[0] = e;
+                            if (bounds.mUnk_0c[0] > e) {
+                                bounds.mUnk_0c[0] = e;
                             }
-                            if (t.mUnk_0c[1] > f) {
-                                t.mUnk_0c[1] = f;
+                            if (bounds.mUnk_0c[1] > f) {
+                                bounds.mUnk_0c[1] = f;
                             }
-                            if (t.mUnk_0c[2] < g) {
-                                t.mUnk_0c[2] = g;
+                            if (bounds.mUnk_0c[2] < g) {
+                                bounds.mUnk_0c[2] = g;
                             }
-                            if (t.mUnk_0c[3] < h) {
-                                t.mUnk_0c[3] = h;
+                            if (bounds.mUnk_0c[3] < h) {
+                                bounds.mUnk_0c[3] = h;
                             }
                         }
-                        q++;
+                        command++;
                         break;
                     }
-                    case 8:
-                        q += 2;
+                    case BG_ANIM_WRITE_MAP:
+                        command += 2;
                         break;
                 }
             }
         }
     }
-    return t;
+    return bounds;
 }

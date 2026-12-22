@@ -12,52 +12,53 @@
 
 #pragma thumb on
 
-void func_02045384(Unk02044bd4 *a) {
-    u16 t;
-    s32 e;
-    s32 f;
-    s32 g;
-    s32 h;
+void DrawSegmentChain(Unk02044bd4 *chain) {
+    u16 color;
+    s32 hiddenDefault;
+    s32 fallbackHidden;
+    s32 toonAttr;
+    s32 plainAttr;
     u32 i;
-    u32 j;
-    s32 k = (a->mUnk_65 & 1) != 0;
-    if (k) {
+    u32 hidden;
+    s32 enabled = (chain->mUnk_65 & 1) != 0;
+    if (enabled) {
         reg_G3_POLYGON_ATTR = 0x101e00c0;
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-        Vec3 v = *a->mUnk_04->vfunc_76();
-        t = func_02006fc0((Unk02006fc8 *) ((u8 *) a->mUnk_04 + 8));
-        g = h = f = e = i = 0;
-        for (; i < a->mUnk_00->mUnk_00; i++) {
-            if (a->mUnk_00 != 0 && i <= a->mUnk_00->mUnk_00) {
-                j = ((a->mUnk_214[i].mUnk_00->mUnk_84 & 1) == 0) ? e : 1;
+        Vec3 lastPosition = *chain->mUnk_04->vfunc_76();
+        color = func_02006fc0((Unk02006fc8 *) ((u8 *) chain->mUnk_04 + 8));
+        toonAttr = plainAttr = fallbackHidden = hiddenDefault = i = 0;
+        for (; i < chain->mUnk_00->mUnk_00; i++) {
+            if (chain->mUnk_00 != NULL && i <= chain->mUnk_00->mUnk_00) {
+                hidden = ((chain->mUnk_214[i].mUnk_00->mUnk_84 & 1) == 0) ? hiddenDefault : 1;
             } else {
-                j = f;
+                hidden = fallbackHidden;
             }
-            if (j > 0) {
+            if (hidden > 0) {
                 continue;
             }
-            Vec3 c = *a->mUnk_214[i].mUnk_00->vfunc_08();
-            if (v.x == c.x && v.y == c.y && v.z == c.z) {
+            Vec3 position = *chain->mUnk_214[i].mUnk_00->vfunc_08();
+            if (lastPosition.x == position.x && lastPosition.y == position.y && lastPosition.z == position.z) {
                 continue;
             }
-            v = c;
-            func_02006fc8(a->mUnk_214[i].mUnk_00, t);
-            Billboard *p = a->mUnk_214[i].mUnk_00;
-            p->mUnk_8c.mUnk_0e = a->mUnk_04->mUnk_40c;
-            p->mUnk_84 |= 0x100;
-            u8 w = a->mUnk_04->mUnk_412;
-            p = a->mUnk_214[i].mUnk_00;
-            p->mUnk_8c.mUnk_10 = a->mUnk_04->mUnk_410;
-            p->mUnk_8c.mUnk_0c = w;
-            p->mUnk_84 |= 0x100;
-            if (a->mUnk_04->vfunc_2() != 5 && a->mUnk_04->vfunc_2() != 3 && a->mUnk_04->mUnk_62b != 0) {
+            lastPosition = position;
+            func_02006fc8(chain->mUnk_214[i].mUnk_00, color);
+            Billboard *billboard = chain->mUnk_214[i].mUnk_00;
+            billboard->mUnk_8c.mUnk_0e = chain->mUnk_04->mUnk_40c;
+            billboard->mUnk_84 |= 0x100;
+            u8 alpha = chain->mUnk_04->mUnk_412;
+            billboard = chain->mUnk_214[i].mUnk_00;
+            billboard->mUnk_8c.mUnk_10 = chain->mUnk_04->mUnk_410;
+            billboard->mUnk_8c.mUnk_0c = alpha;
+            billboard->mUnk_84 |= 0x100;
+            if (chain->mUnk_04->vfunc_2() != 5 && chain->mUnk_04->vfunc_2() != 3 && chain->mUnk_04->mUnk_62b != 0) {
                 reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
                 G3X_SetToonTable((const u16 *) func_02005c60());
-                func_020071f8(a->mUnk_214[i].mUnk_00, g, 2, 3, 16, a->mUnk_04->mUnk_41f, g);
+                func_020071f8(chain->mUnk_214[i].mUnk_00, toonAttr, 2, 3, 16, chain->mUnk_04->mUnk_41f, toonAttr);
             } else {
-                func_020071f8(a->mUnk_214[i].mUnk_00, h, h, 3, 16, a->mUnk_04->mUnk_41f, h);
+                func_020071f8(chain->mUnk_214[i].mUnk_00, plainAttr, plainAttr, 3, 16, chain->mUnk_04->mUnk_41f,
+                              plainAttr);
             }
-            func_02007484(a->mUnk_214[i].mUnk_00, c.z + (i - a->mUnk_00->mUnk_00 - 1) * 100, 3);
+            func_02007484(chain->mUnk_214[i].mUnk_00, position.z + (i - chain->mUnk_00->mUnk_00 - 1) * 100, 3);
         }
     }
 }

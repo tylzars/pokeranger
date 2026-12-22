@@ -2120,34 +2120,34 @@ _Z13func_020449f4P4Vec3 kind:function(thumb,size=0xac) addr:0x020449f4
 _Z13func_02044aa0i kind:function(thumb,size=0x14) addr:0x02044aa0
 _Z13func_02044ab4i kind:function(thumb,size=0x14) addr:0x02044ab4
 _Z13func_02044ac8P11Unk02044bd4 kind:function(thumb,size=0x30) addr:0x02044ac8
-_Z13func_02044af8j kind:function(thumb,size=0x30) addr:0x02044af8
+_Z17AllocSegmentChainj kind:function(thumb,size=0x30) addr:0x02044af8
 _Z13func_02044b28P11Unk02044bd4j kind:function(thumb,size=0x30) addr:0x02044b28
-_Z13func_02044b58P11Unk02044b58iii kind:function(thumb,size=0x7c) addr:0x02044b58
+_Z19SetSegmentAnimationP16SegmentChainViewiii kind:function(thumb,size=0x7c) addr:0x02044b58
 _Z13func_02044bd4P11Unk02044bd4 kind:function(thumb,size=0x1a) addr:0x02044bd4
 _Z13func_02044bf0P11Unk02044bd4j kind:function(thumb,size=0x20) addr:0x02044bf0
-_Z13func_02044c10P11Unk02044bd4P4Vec3 kind:function(thumb,size=0x42) addr:0x02044c10
-_Z13func_02044c54P11Unk02044bd4P4Vec3 kind:function(thumb,size=0x40) addr:0x02044c54
-_Z13func_02044c94P11Unk02044bd4P4Vec3 kind:function(thumb,size=0x2a) addr:0x02044c94
+_Z20PushOldestTrailPointP11Unk02044bd4P4Vec3 kind:function(thumb,size=0x42) addr:0x02044c10
+_Z14PushTrailPointP11Unk02044bd4P4Vec3 kind:function(thumb,size=0x40) addr:0x02044c54
+_Z9FillTrailP11Unk02044bd4P4Vec3 kind:function(thumb,size=0x2a) addr:0x02044c94
 _Z13func_02044cc0P11Unk02044bd4 kind:function(thumb,size=0x160) addr:0x02044cc0
-_Z13func_02044e20P11Unk02044bd4PiP4Vec3S1_ kind:function(thumb,size=0xdc) addr:0x02044e20
+_Z11SampleTrailP11Unk02044bd4PiP4Vec3S1_ kind:function(thumb,size=0xdc) addr:0x02044e20
 _Z13func_02044efcP11Unk02044bd4P4Vec3 kind:function(thumb,size=0xac) addr:0x02044efc
 _Z13func_02044fa8P11Unk02044bd4P4Vec3 kind:function(thumb,size=0x11c) addr:0x02044fa8
 _Z13func_020450c4P11Unk02044bd4P4Vec3 kind:function(thumb,size=0x10c) addr:0x020450c4
-_Z13func_020451d0P11Unk02044bd4P4Vec3 kind:function(thumb,size=0xd0) addr:0x020451d0
+_Z16RecordTrailPointP11Unk02044bd4P4Vec3 kind:function(thumb,size=0xd0) addr:0x020451d0
 _Z13func_020452a0P11Unk02044bd4 kind:function(thumb,size=0x24) addr:0x020452a0
-_Z13func_020452c4P11Unk02044bd4 kind:function(thumb,size=0xc0) addr:0x020452c4
-_Z13func_02045384P11Unk02044bd4 kind:function(thumb,size=0x1e0) addr:0x02045384
-_Z13func_02045564ii kind:function(thumb,size=0x2c) addr:0x02045564
-_Z13func_02045590P11Unk02044b58i kind:function(thumb,size=0x13c) addr:0x02045590
+_Z23PlaceSegmentsAlongTrailP11Unk02044bd4 kind:function(thumb,size=0xc0) addr:0x020452c4
+_Z16DrawSegmentChainP11Unk02044bd4 kind:function(thumb,size=0x1e0) addr:0x02045384
+_Z13ComputeOctantii kind:function(thumb,size=0x2c) addr:0x02045564
+_Z19AnimateSegmentChainP16SegmentChainViewi kind:function(thumb,size=0x13c) addr:0x02045590
 _Z13func_020456ccP11Unk02044bd4 kind:function(thumb,size=0x7c) addr:0x020456cc
 _ZN11Unk02045748C1EP18UnkStruct_020346f0i kind:function(thumb,size=0x218) addr:0x02045748
-_Z13func_02045960P11Unk020079b0 kind:function(thumb,size=0xc) addr:0x02045960
-_Z13func_0204596ci kind:function(thumb,size=0x16) addr:0x0204596c
-_Z13func_02045984i kind:function(thumb,size=0x14) addr:0x02045984
+_Z21InitBillboardAnimatorP11Unk020079b0 kind:function(thumb,size=0xc) addr:0x02045960
+_Z17GetSegmentAnimSeti kind:function(thumb,size=0x16) addr:0x0204596c
+_Z19GetSegmentChainDatai kind:function(thumb,size=0x14) addr:0x02045984
 _Z13func_02045998i kind:function(thumb,size=0xc) addr:0x02045998
 _Z13func_020459a4v kind:function(thumb,size=0x20) addr:0x020459a4
-_Z13func_020459c4ii kind:function(thumb,size=0x2c) addr:0x020459c4
-_Z13func_020459f0v kind:function(thumb,size=0x8) addr:0x020459f0
+_Z20BuildSegmentDescNameii kind:function(thumb,size=0x2c) addr:0x020459c4
+_Z19GetKind119ChainDatav kind:function(thumb,size=0x8) addr:0x020459f0
 _ZN8TPTarget7func_v2Ei kind:function(arm,size=0x4) addr:0x020459f8
 _ZN8TPTarget7func_v3Ev kind:function(arm,size=0x8) addr:0x020459fc
 _ZN11TPTargetMgr7vfunc_2Ei kind:function(arm,size=0x4) addr:0x02045a04
@@ -2535,9 +2535,9 @@ _Z13func_0205539cP5MapBgiiii kind:function(arm,size=0x24) addr:0x0205539c
 _ZN5MapBgD0Ev kind:function(arm,size=0xf8) addr:0x020553c0
 _ZN5MapBgD1Ev kind:function(arm,size=0xf0) addr:0x020554b8
 _ZN5MapBgC1EP12Unk02096248C kind:function(thumb,size=0x564) addr:0x020555a8
-_Z13func_02055b0ci kind:function(thumb,size=0x14) addr:0x02055b0c
-_Z13func_02055b20iij kind:function(arm,size=0x1e8) addr:0x02055b20
-_Z13func_02055d08P12Unk02055b20Bii kind:function(arm,size=0x414) addr:0x02055d08
+_Z8GetBgBiti kind:function(thumb,size=0x14) addr:0x02055b0c
+_Z19ComputeBgAnimBoundsiij kind:function(arm,size=0x1e8) addr:0x02055b20
+_Z13AdvanceBgAnimP6BgAnimii kind:function(arm,size=0x414) addr:0x02055d08
 _Z13func_0205611cP12Unk02059db8IP12Unk02003260Ai kind:function(thumb,size=0xa0) addr:0x0205611c
 _Z13func_020561bcP12Unk02059db8Ii kind:function(thumb,size=0x30) addr:0x020561bc
 _Z13func_020561ecP12Unk02059db8IP3Map kind:function(thumb,size=0x390) addr:0x020561ec
@@ -6296,14 +6296,14 @@ data_020dd7cc kind:data(any) addr:0x020dd7cc
 data_020dd80c kind:data(any) addr:0x020dd80c
 gEffectWeights kind:data(any) addr:0x020dd88c local
 data_020dd8ac kind:data(any) addr:0x020dd8ac local
-data_020dd8ec kind:data(any) addr:0x020dd8ec local
-data_020dd8fc kind:data(any) addr:0x020dd8fc local
+gKind119ChainData kind:data(any) addr:0x020dd8ec local
+gKind119SegmentDefs kind:data(any) addr:0x020dd8fc local
 data_020dd95c kind:data(any) addr:0x020dd95c local
 data_020dd96c kind:data(any) addr:0x020dd96c local
 data_020dd980 kind:data(any) addr:0x020dd980 local
 data_020dd990 kind:data(any) addr:0x020dd990 local
 data_020dd9cc kind:data(any) addr:0x020dd9cc local
-data_020ddaf4 kind:data(any) addr:0x020ddaf4
+gEmptyBgAnimBounds kind:data(any) addr:0x020ddaf4
 data_020ddb08 kind:data(any) addr:0x020ddb08 local
 data_020ddb28 kind:data(any) addr:0x020ddb28
 data_020ddb30 kind:data(any) addr:0x020ddb30
@@ -6885,17 +6885,17 @@ data_020e6900 kind:data(any) addr:0x020e6900
 data_020e6930 kind:data(any) addr:0x020e6930
 data_020e6958 kind:data(any) addr:0x020e6958
 data_020e6968 kind:data(any) addr:0x020e6968 local
-data_020e69a0 kind:data(any) addr:0x020e69a0 local
-data_020e69ac kind:data(any) addr:0x020e69ac local
-data_020e69b8 kind:data(any) addr:0x020e69b8 local
-data_020e69c4 kind:data(any) addr:0x020e69c4 local
-data_020e69d4 kind:data(any) addr:0x020e69d4 local
-data_020e69e4 kind:data(any) addr:0x020e69e4 local
-data_020e69f4 kind:data(any) addr:0x020e69f4 local
-data_020e6a04 kind:data(any) addr:0x020e6a04 local
-data_020e6a14 kind:data(any) addr:0x020e6a14 local
+gStandBodyName kind:data(any) addr:0x020e69a0 local
+gStandNeckName kind:data(any) addr:0x020e69ac local
+gStandTailName kind:data(any) addr:0x020e69b8 local
+gAbilityBodyName kind:data(any) addr:0x020e69c4 local
+gAbilityNeckName kind:data(any) addr:0x020e69d4 local
+gAbilityTailName kind:data(any) addr:0x020e69e4 local
+gStandSebireName kind:data(any) addr:0x020e69f4 local
+gAbilitySebireName kind:data(any) addr:0x020e6a04 local
+gSegmentAnimNames kind:data(any) addr:0x020e6a14 local
 @15 kind:data(any) addr:0x020e6a34 local
-data_020e6a3c kind:data(any) addr:0x020e6a3c local
+gKind119HitAreaDefs kind:data(any) addr:0x020e6a3c local
 _ZTI11TPTargetMgr kind:data(any) addr:0x020e6a74 weak
 _ZTS11TPTargetMgr kind:data(any) addr:0x020e6a7c weak
 _ZTV8TPTarget kind:data(any) addr:0x020e6a8c
@@ -8667,8 +8667,8 @@ data_020f398c kind:bss addr:0x020f398c
 data_020f3990 kind:bss addr:0x020f3990
 data_020f3994 kind:bss addr:0x020f3994
 data_020f3998 kind:bss addr:0x020f3998
-data_020f399c kind:bss addr:0x020f399c local
-data_020f39bc kind:bss addr:0x020f39bc
+gSegmentDescName kind:bss addr:0x020f399c local
+gSegmentChainSlots kind:bss addr:0x020f39bc
 data_020f44b4 kind:bss addr:0x020f44b4 local
 data_020f44b8 kind:bss addr:0x020f44b8
 data_020f44bc kind:bss addr:0x020f44bc

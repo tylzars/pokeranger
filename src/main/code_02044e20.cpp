@@ -3,24 +3,24 @@
 
 #pragma thumb on
 
-void func_02044e20(Unk02044bd4 *a, s32 *b, Vec3 *c, s32 *d) {
-    s32 e = *b - *(s32 *) ((u8 *) a + 0x60);
-    s32 f = e >> 11;
-    s32 g = e & 0x7ff;
-    Vec3 *p = func_02044bf0(a, f);
-    *c = *p;
-    Vec3 h = *func_02044bf0(a, f + 1);
-    h.x -= c->x;
-    h.y -= c->y;
-    h.z -= c->z;
-    *d = func_02045564(h.x, h.z);
-    if (g != 0) {
-        s64 t;
-        t = (s64) h.x * g;
-        c->x += (s32) ((t + 0x800) >> 12) * 2;
-        t = (s64) h.y * g;
-        c->y += (s32) ((t + 0x800) >> 12) * 2;
-        t = (s64) h.z * g;
-        c->z += (s32) ((t + 0x800) >> 12) * 2;
+void SampleTrail(Unk02044bd4 *chain, s32 *distance, Vec3 *outPosition, s32 *outOctant) {
+    s32 behind = *distance - *(s32 *) ((u8 *) chain + 0x60);
+    s32 index = behind >> 11;
+    s32 fraction = behind & 0x7ff;
+    Vec3 *newer = func_02044bf0(chain, index);
+    *outPosition = *newer;
+    Vec3 span = *func_02044bf0(chain, index + 1);
+    span.x -= outPosition->x;
+    span.y -= outPosition->y;
+    span.z -= outPosition->z;
+    *outOctant = ComputeOctant(span.x, span.z);
+    if (fraction != 0) {
+        s64 product;
+        product = (s64) span.x * fraction;
+        outPosition->x += (s32) ((product + 0x800) >> 12) * 2;
+        product = (s64) span.y * fraction;
+        outPosition->y += (s32) ((product + 0x800) >> 12) * 2;
+        product = (s64) span.z * fraction;
+        outPosition->z += (s32) ((product + 0x800) >> 12) * 2;
     }
 }

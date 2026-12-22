@@ -3,9 +3,9 @@
 
 #pragma thumb on
 
-const Unk02045748D *func_02045984(int a) {
-    if (a == 0x77) {
-        return func_020459f0();
+const Unk02045748D *GetSegmentChainData(int kind) {
+    if (kind == 0x77) {
+        return GetKind119ChainData();
     }
-    return 0;
+    return NULL;
 }

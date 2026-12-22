@@ -5,29 +5,31 @@
 
 #pragma thumb on
 
-void func_02044fa8(Unk02044bd4 *a, Vec3 *b) {
-    if (a->mUnk_65 & 0x40) {
-        a->mUnk_65 &= ~0x40;
-        func_02044c94(a, b);
+// Extends the oldest end of the trail toward the point; the owner is then moved along the trail.
+void func_02044fa8(Unk02044bd4 *chain, Vec3 *goal) {
+    if (chain->mUnk_65 & 0x40) {
+        chain->mUnk_65 &= ~0x40;
+        FillTrail(chain, goal);
     }
-    Vec3 d;
-    Vec3 c = *func_02044bd4(a);
-    VEC_Subtract(b, &c, &d);
-    s32 s = FX_Sqrt(((s32) (((s64) d.z * d.z + 0x800) >> 12)) +
-                    (((s32) (((s64) d.x * d.x + 0x800) >> 12)) + ((s32) (((s64) d.y * d.y + 0x800) >> 12))));
-    if (s != 0 && s != 0) {
-        u32 n = s / 0x800;
+    Vec3 step;
+    Vec3 point = *func_02044bd4(chain);
+    VEC_Subtract(goal, &point, &step);
+    s32 length =
+        FX_Sqrt(((s32) (((s64) step.z * step.z + 0x800) >> 12)) +
+                (((s32) (((s64) step.x * step.x + 0x800) >> 12)) + ((s32) (((s64) step.y * step.y + 0x800) >> 12))));
+    if (length != 0 && length != 0) {
+        u32 stepCount = length / 0x800;
         u32 i;
-        VEC_Normalize(&d, &d);
-        d.x >>= 1;
-        d.y >>= 1;
-        d.z >>= 1;
-        a->mUnk_65 |= 0x80;
-        for (i = 0; i < n; i++) {
-            c.x += d.x;
-            c.y += d.y;
-            c.z += d.z;
-            func_02044c10(a, &c);
+        VEC_Normalize(&step, &step);
+        step.x >>= 1;
+        step.y >>= 1;
+        step.z >>= 1;
+        chain->mUnk_65 |= 0x80;
+        for (i = 0; i < stepCount; i++) {
+            point.x += step.x;
+            point.y += step.y;
+            point.z += step.z;
+            PushOldestTrailPoint(chain, &point);
         }
     }
 }

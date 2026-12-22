@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_02055b0c(s32 a);
+s32 GetBgBit(s32 background);

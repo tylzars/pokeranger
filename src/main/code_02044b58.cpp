@@ -6,25 +6,25 @@
 
 #pragma thumb on
 
-void func_02044b58(Unk02044b58 *a, s32 b, s32 c, s32 d) {
-    void *x;
-    u8 *y;
-    Unk02044b58E *p;
+void SetSegmentAnimation(SegmentChainView *chain, s32 animSet, s32 index, s32 advance) {
+    void *billboard;
+    u8 *animation;
+    SegmentAnimatorView *animator;
     u32 i;
-    u32 n;
-    a->mUnk_066 = b;
-    y = a->mUnk_030 + b * 16 + (a->mUnk_000->mUnk_08[c].mUnk_00 << 2);
-    x = a->mUnk_008[c];
-    func_020079b0((Unk020079b0 *) (&a->mUnk_214[c]));
-    a->mUnk_214[c].mUnk_00 = x;
-    a->mUnk_214[c].mUnk_04 = y;
-    if (d != 0) {
-        n = func_020459a4();
-        p = a->mUnk_214;
-        p += c;
-        func_02007960((Unk02007960 *) p);
-        for (i = 0; i < n; i++) {
-            func_0200783c((Unk0200783c *) p);
+    u32 stepCount;
+    chain->mAnimSet = animSet;
+    animation = chain->mAnimations + animSet * 16 + (chain->mData->mSegmentDefs[index].mPart << 2);
+    billboard = chain->mBillboards[index];
+    func_020079b0((Unk020079b0 *) (&chain->mUnk_214[index]));
+    chain->mUnk_214[index].mUnk_00 = billboard;
+    chain->mUnk_214[index].mAnimation = animation;
+    if (advance != 0) {
+        stepCount = func_020459a4();
+        animator = chain->mUnk_214;
+        animator += index;
+        func_02007960((Unk02007960 *) animator);
+        for (i = 0; i < stepCount; i++) {
+            func_0200783c((Unk0200783c *) animator);
         }
     }
 }

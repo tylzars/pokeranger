@@ -1,7 +1,7 @@
 #include "main/code_02045960.h"
 
-int func_0204596c(int a) {
-    switch (a) {
+int GetSegmentAnimSet(int kind) {
+    switch (kind) {
         case 0:
             return 0;
         case 5:
@@ -10,7 +10,7 @@ int func_0204596c(int a) {
     return 0;
 }
 
-Unk020079b0 *func_02045960(Unk020079b0 *a) {
-    func_020079b0(a);
-    return a;
+Unk020079b0 *InitBillboardAnimator(Unk020079b0 *animator) {
+    func_020079b0(animator);
+    return animator;
 }

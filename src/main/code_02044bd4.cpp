@@ -1,48 +1,49 @@
 #include "main/code_02044bd4.h"
 
-void func_02044c94(Unk02044bd4 *a, Vec3 *b) {
+void FillTrail(Unk02044bd4 *chain, Vec3 *point) {
     u32 i;
     for (i = 0; i < 32; i++) {
-        a->mUnk_94[i] = *b;
+        chain->mTrailPoints[i] = *point;
     }
 }
 
-void func_02044c54(Unk02044bd4 *a, Vec3 *b) {
-    if (a->mUnk_64 < 31) {
-        a->mUnk_64++;
+void PushTrailPoint(Unk02044bd4 *chain, Vec3 *point) {
+    if (chain->mTrailHead < 31) {
+        chain->mTrailHead++;
     } else {
-        a->mUnk_64 = 0;
+        chain->mTrailHead = 0;
     }
-    a->mUnk_94[a->mUnk_64] = *b;
+    chain->mTrailPoints[chain->mTrailHead] = *point;
 }
 
-void func_02044c10(Unk02044bd4 *a, Vec3 *b) {
-    a->mUnk_94[a->mUnk_64] = *b;
-    if (a->mUnk_64 == 0) {
-        a->mUnk_64 = 31;
+// Writes the point as the oldest entry of the ring.
+void PushOldestTrailPoint(Unk02044bd4 *chain, Vec3 *point) {
+    chain->mTrailPoints[chain->mTrailHead] = *point;
+    if (chain->mTrailHead == 0) {
+        chain->mTrailHead = 31;
     } else {
-        a->mUnk_64--;
+        chain->mTrailHead--;
     }
 }
 
-Vec3 *func_02044bf0(Unk02044bd4 *a, u32 b) {
-    s32 r;
-    if (a->mUnk_64 < b) {
-        b &= 31;
+Vec3 *func_02044bf0(Unk02044bd4 *chain, u32 stepsBack) {
+    s32 slot;
+    if (chain->mTrailHead < stepsBack) {
+        stepsBack &= 31;
     }
-    r = a->mUnk_64 - b;
-    if (r < 0) {
-        r += 32;
+    slot = chain->mTrailHead - stepsBack;
+    if (slot < 0) {
+        slot += 32;
     }
-    return &a->mUnk_94[r];
+    return &chain->mTrailPoints[slot];
 }
 
-Vec3 *func_02044bd4(Unk02044bd4 *a) {
-    u32 r;
-    if (a->mUnk_64 == 31) {
-        r = 0;
+Vec3 *func_02044bd4(Unk02044bd4 *chain) {
+    u32 slot;
+    if (chain->mTrailHead == 31) {
+        slot = 0;
     } else {
-        r = a->mUnk_64 + 1;
+        slot = chain->mTrailHead + 1;
     }
-    return &a->mUnk_94[r];
+    return &chain->mTrailPoints[slot];
 }

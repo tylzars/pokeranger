@@ -303,4 +303,4 @@ struct Yakumono : public Character {
     /* 6a0 */ Unk02007048B *mUnk_6a0[19];
 };
 
-void func_020452a0(Unk02044bd4 *a);
+void func_020452a0(Unk02044bd4 *chain);

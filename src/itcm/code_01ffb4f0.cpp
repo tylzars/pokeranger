@@ -382,13 +382,13 @@ extern "C" void func_01ffb8b4(MapBg *mapBg) {
             *(BgAnimBoundsData *) &mapBg->mUnk_f8[i].mUnk_0c = setup.mUnk_0cA;
             mapBg->mUnk_f8[i].mUnk_20 = setup.mUnk_20;
             if (!IsBgAnimAbsentOrHeld(mapBg->mUnk_f8[i].mUnk_34)) {
-                changed = func_02055d08((Unk02055b20B *) &mapBg->mUnk_f8[(u32) i], mapBg->mUnk_46,
+                changed = AdvanceBgAnim((BgAnim *) &mapBg->mUnk_f8[(u32) i], mapBg->mUnk_46,
                                         func_0201cf50((Unk0201cf50 *) mapBg->mUnk_0c));
-                if (changed & 1) {
+                if (changed & BG_ANIM_PALETTE_CHANGED) {
                     func_020541e0(mapBg);
                     mapBg->mUnk_42 = TRUE;
                 }
-                if (changed & 2) {
+                if (changed & BG_ANIM_MAP_CHANGED) {
                     mapBg->mUnk_43 = TRUE;
                 }
             }

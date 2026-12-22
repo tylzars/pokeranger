@@ -1,5 +1,6 @@
 #include "main/code_020567c4.h"
 
+// World position to screen pixels; height moves a point up the screen.
 Unk02040018F func_020567c4(Unk02040018E **a, Vec3 *b) {
     Unk02040018E *e = *a;
     Unk02040018F r;

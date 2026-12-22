@@ -44,7 +44,7 @@ struct Unk02045748B {
 struct Unk02045748 {
     Unk02045748(UnkStruct_020346f0 *b, s32 c);
     static void *operator new(unsigned long a) {
-        return func_02044af8(a);
+        return AllocSegmentChain(a);
     }
 
     /* 0x000 */ const Unk02045748D *mUnk_00;

@@ -9,20 +9,21 @@
 
 #pragma thumb on
 
-Unk02044bd4 *func_020456cc(Unk02044bd4 *a) {
-    Unk0206549cB *p;
+Unk02044bd4 *func_020456cc(Unk02044bd4 *chain) {
+    Unk0206549cB *hitAreas;
     u32 i;
-    if (data_020f44bc != 0 && data_020f44bc->mUnk_6f2c != 0 && (p = &data_020f44bc->mUnk_6f2c->mUnk_798) != 0) {
+    if (data_020f44bc != NULL && data_020f44bc->mUnk_6f2c != NULL &&
+        (hitAreas = &data_020f44bc->mUnk_6f2c->mUnk_798) != NULL) {
         for (i = 0; i < 32; i++) {
-            Unk02044bd4 *s = (Unk02044bd4 *) ((u8 *) a + i * 4);
-            if (s->mUnk_6c[0] != 0) {
-                func_02065300(p, s->mUnk_6c[0]);
+            Unk02044bd4 *entry = (Unk02044bd4 *) ((u8 *) chain + i * 4);
+            if (entry->mUnk_6c[0] != 0) {
+                func_02065300(hitAreas, entry->mUnk_6c[0]);
             }
         }
     }
-    for (i = 0; i < a->mUnk_00->mUnk_00; i++) {
-        func_02006dbc(data_020f1888, a->mUnk_08[i]);
+    for (i = 0; i < chain->mUnk_00->mUnk_00; i++) {
+        func_02006dbc(data_020f1888, chain->mBillboards[i]);
     }
-    __cxa_vec_cleanup((u8 *) a->mUnk_214, 10, 40, (void (*)(void *)) func_020138e8);
-    return a;
+    __cxa_vec_cleanup((u8 *) chain->mUnk_214, 10, 40, (void (*)(void *)) func_020138e8);
+    return chain;
 }

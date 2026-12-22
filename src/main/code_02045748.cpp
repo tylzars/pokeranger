@@ -53,7 +53,7 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *b, s32 c)
     if (c == 0) {
         c = b->vfunc_4();
     }
-    mUnk_00 = func_02045984(c);
+    mUnk_00 = GetSegmentChainData(c);
     mUnk_65 = mUnk_00->mUnk_02;
     mUnk_65 |= 0x40;
     if (mUnk_00 == 0) {
@@ -63,7 +63,7 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *b, s32 c)
     mUnk_65 |= 0x10;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            mUnk_30[i][j] = b->func_02005400(func_020459c4(i, j));
+            mUnk_30[i][j] = b->func_02005400(BuildSegmentDescName(i, j));
         }
     }
     func_020b1468(&v, 0x10000, 0x10000, 0x1000);

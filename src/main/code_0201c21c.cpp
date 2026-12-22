@@ -28,8 +28,7 @@ void func_0201c324(void *a, u32 variableId, u32 value) {
     } else if (scope == 0x00100000) {
         data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4]].mUnk_024[index & 0xffff] = value;
     } else if (scope == 0x00200000) {
-        (data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4])
-            ->SetItemFlag(variableId, value);
+        (data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4])->SetItemFlag(variableId, value);
     }
 }
 
@@ -58,8 +57,7 @@ s32 func_0201c21c(void *a, u32 variableId) {
         return data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4]].mUnk_024[index & 0xffff];
     }
     if (scope == 0x00200000) {
-        return (data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4])
-            ->GetItemFlag(variableId);
+        return (data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[data_020f18ac->mUnk_56e4])->GetItemFlag(variableId);
     }
     return 0;
 }

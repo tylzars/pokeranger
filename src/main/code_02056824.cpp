@@ -2,6 +2,6 @@
 
 #pragma thumb on
 
-Vec3 func_02056824(Unk02040018E **a) {
-    return (*a)->mUnk_19f8;
+Vec3 func_02056824(Unk02040018E **map) {
+    return (*map)->mUnk_19f8;
 }

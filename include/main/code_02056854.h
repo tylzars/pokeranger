@@ -10,7 +10,7 @@ struct Unk02056854A {
 struct Unk02096248F;
 
 struct Unk02056854B {
-    /* 00 */ char *mUnk_00;
+    /* 00 */ char *mName;
     /* 04 */ u8 pad_04[0xa];
     /* 0e */ u8 mUnk_0e;
     /* 0f */ u8 pad_0f;
@@ -19,6 +19,6 @@ struct Unk02056854B {
     /* 14 */ Unk02096248F *mUnk_14;
 };
 
-s32 func_02056854(Unk02056854A *a);
-s32 func_0205687c(void *a, s32 b);
-s32 func_0205689c(void *a, const char *b);
+s32 func_02056854(Unk02056854A *object);
+s32 func_0205687c(void *object, s32 index);
+s32 func_0205689c(void *object, const char *name);

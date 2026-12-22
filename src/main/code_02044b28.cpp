@@ -3,12 +3,12 @@
 
 #pragma thumb on
 
-Vec3 *func_02044b28(Unk02044bd4 *a, u32 b) {
-    if (a->mUnk_00 != 0 && b <= a->mUnk_00->mUnk_00) {
-        Billboard *p = a->mUnk_214[b].mUnk_00;
-        if (p != 0) {
-            return p->vfunc_08();
+Vec3 *func_02044b28(Unk02044bd4 *chain, u32 index) {
+    if (chain->mUnk_00 != NULL && index <= chain->mUnk_00->mUnk_00) {
+        Billboard *billboard = chain->mUnk_214[index].mUnk_00;
+        if (billboard != NULL) {
+            return billboard->vfunc_08();
         }
     }
-    return 0;
+    return NULL;
 }

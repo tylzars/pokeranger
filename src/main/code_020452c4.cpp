@@ -9,30 +9,30 @@
 
 #pragma thumb on
 
-void func_020452c4(Unk02044bd4 *a) {
-    s32 b;
-    s32 c;
-    s32 d;
-    Vec3 *h;
+void PlaceSegmentsAlongTrail(Unk02044bd4 *chain) {
+    s32 distance;
+    s32 octant;
+    s32 headOctant;
+    Vec3 *position;
     u32 i;
 
-    if ((a->mUnk_65 & 0x80) == 0) {
-        h = a->mUnk_04->vfunc_76();
-        Vec3 g = *h;
-        a->mUnk_60 = func_020451d0(a, &g);
+    if ((chain->mUnk_65 & 0x80) == 0) {
+        position = chain->mUnk_04->vfunc_76();
+        Vec3 ownerPosition = *position;
+        chain->mUnk_60 = RecordTrailPoint(chain, &ownerPosition);
     }
-    b = 0;
-    for (i = 0; i < a->mUnk_00->mUnk_00; i++) {
-        Vec3 e;
-        b += a->mUnk_00->mUnk_08[i].mUnk_04;
-        func_02044e20(a, &b, &e, &c);
-        func_0200702c(a->mUnk_214[i].mUnk_00, &e);
-        func_020021e8(&a->mUnk_214[i].mUnk_00->mUnk_2a0, (u32) a->mUnk_214[i].mUnk_00->mUnk_30, c);
+    distance = 0;
+    for (i = 0; i < chain->mUnk_00->mUnk_00; i++) {
+        Vec3 segmentPos;
+        distance += chain->mUnk_00->mSegmentDefs[i].mUnk_04;
+        SampleTrail(chain, &distance, &segmentPos, &octant);
+        func_0200702c(chain->mUnk_214[i].mUnk_00, &segmentPos);
+        func_020021e8(&chain->mUnk_214[i].mUnk_00->mUnk_2a0, (u32) chain->mUnk_214[i].mUnk_00->mUnk_30, octant);
     }
-    if ((a->mUnk_65 & 0x80) != 0) {
-        Vec3 f;
-        b = a->mUnk_60;
-        func_02044e20(a, &b, &f, &d);
-        a->mUnk_04->vfunc_74(&f);
+    if ((chain->mUnk_65 & 0x80) != 0) {
+        Vec3 headPos;
+        distance = chain->mUnk_60;
+        SampleTrail(chain, &distance, &headPos, &headOctant);
+        chain->mUnk_04->vfunc_74(&headPos);
     }
 }

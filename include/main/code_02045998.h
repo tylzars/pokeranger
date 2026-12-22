@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-int func_02045998(int a);
+BOOL func_02045998(int kind);

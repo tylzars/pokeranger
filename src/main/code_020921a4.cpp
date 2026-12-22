@@ -83,7 +83,7 @@ void Yakumono::func_020045d4() {
         func_01ff8b04(mUnk_5c0);
     }
     if (mUnk_4f8 != 0) {
-        func_02045590((Unk02044b58 *) mUnk_4f8, 0);
+        AnimateSegmentChain((SegmentChainView *) mUnk_4f8, 0);
     }
     func_02093818(this);
     if (func_02092a58_inline(mUnk_500) != 0) {
@@ -257,7 +257,7 @@ void Yakumono::func_0200455c() {
                         }
                     }
                 }
-                func_02045384(mUnk_4f8);
+                DrawSegmentChain(mUnk_4f8);
             }
         }
         func_020951d8(&mUnk_520, 0);

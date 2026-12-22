@@ -4,17 +4,17 @@
 
 #pragma thumb on
 
-s32 func_0205689c(void *a, const char *b) {
-    Unk0201b854G *p = *(Unk0201b854G **) ((u8 *) a + 0x350);
-    if (p != 0) {
-        Unk02056854B *q = p->mUnk_14;
-        if (q != 0) {
+s32 func_0205689c(void *object, const char *name) {
+    Unk0201b854G *table = *(Unk0201b854G **) ((u8 *) object + 0x350);
+    if (table != NULL) {
+        Unk02056854B *record = table->mUnk_14;
+        if (record != NULL) {
             u32 i;
-            u32 n;
+            u32 count;
             i = 0;
-            n = p->mUnk_18;
-            for (; i < n; i++, q++) {
-                if (func_020d580c(q->mUnk_00, b) == 0) {
+            count = table->mUnk_18;
+            for (; i < count; i++, record++) {
+                if (func_020d580c(record->mName, name) == 0) {
                     return i;
                 }
             }
@@ -24,29 +24,30 @@ s32 func_0205689c(void *a, const char *b) {
     return 0;
 }
 
-s32 func_0205687c(void *a, s32 b) {
-    Unk0201b854G *p = *(Unk0201b854G **) ((u8 *) a + 0x350);
-    if (p != 0) {
-        Unk02056854B *q = p->mUnk_14;
-        if (q != 0) {
-            return (s32) &q[b];
+s32 func_0205687c(void *object, s32 index) {
+    Unk0201b854G *table = *(Unk0201b854G **) ((u8 *) object + 0x350);
+    if (table != NULL) {
+        Unk02056854B *records = table->mUnk_14;
+        if (records != NULL) {
+            return (s32) &records[index];
         }
     }
     return 0;
 }
 
-s32 func_02056854(Unk02056854A *a) {
-    s32 r = a->mUnk_04;
-    if (r == 87) {
+// Fixed record index for four map values.
+s32 func_02056854(Unk02056854A *object) {
+    s32 value = object->mUnk_04;
+    if (value == 87) {
         return 11;
     }
-    if (r == 177) {
+    if (value == 177) {
         return 8;
     }
-    if (r == 100) {
+    if (value == 100) {
         return 10;
     }
-    if (r == 37) {
+    if (value == 37) {
         return 7;
     }
     return -1;

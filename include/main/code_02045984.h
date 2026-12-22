@@ -4,4 +4,4 @@
 
 struct Unk02045748D;
 
-const Unk02045748D *func_02045984(int a);
+const Unk02045748D *GetSegmentChainData(int kind);

@@ -2,23 +2,23 @@
 
 #pragma thumb off
 
-void func_02045a78(Unk02045a44A *a, Unk02045a44B *b) {
-    b->mUnk_04 = a->mUnk_04;
-    if (b->mUnk_04 != 0) {
-        b->mUnk_04->mUnk_08 = b;
+void func_02045a78(Unk02045a44A *list, Unk02045a44B *node) {
+    node->mNext = list->mHead;
+    if (node->mNext != NULL) {
+        node->mNext->mPrev = node;
     }
-    b->mUnk_08 = 0;
-    a->mUnk_04 = b;
+    node->mPrev = NULL;
+    list->mHead = node;
 }
 
-void func_02045a44(Unk02045a44A *a, Unk02045a44B *b) {
-    if (b->mUnk_04 != 0) {
-        b->mUnk_04->mUnk_08 = b->mUnk_08;
+void func_02045a44(Unk02045a44A *list, Unk02045a44B *node) {
+    if (node->mNext != NULL) {
+        node->mNext->mPrev = node->mPrev;
     }
-    if (b->mUnk_08 != 0) {
-        b->mUnk_08->mUnk_04 = b->mUnk_04;
+    if (node->mPrev != NULL) {
+        node->mPrev->mNext = node->mNext;
     }
-    if (a->mUnk_04 == b) {
-        a->mUnk_04 = b->mUnk_04;
+    if (list->mHead == node) {
+        list->mHead = node->mNext;
     }
 }
