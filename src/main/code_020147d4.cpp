@@ -639,7 +639,7 @@ s32 func_02015244(Unk020f18ac *a) {
 
 void Unk020f18ac::func_02014de0(s32 b) {
     Unk02014de0A l;
-    Unk02014c24 *t = (Unk02014c24 *) ::operator new(0x30d4);
+    Unk02014c24 *t = new Unk02014c24;
     Unk02014c24 *s = func_02019d08(data_020f18ac);
     s32 i;
     s32 j;
@@ -767,7 +767,7 @@ s32 func_02014dc0(u32 a) {
 }
 
 void func_02014c24(Unk020f18ac *a, Unk02014c24 *b) {
-    Unk02014c24 *t = (Unk02014c24 *) ::operator new(0x30d4);
+    Unk02014c24 *t = new Unk02014c24;
     s32 i;
     s32 j;
     func_020157b4(a, t);
@@ -838,7 +838,7 @@ Unk02017a30 *func_02014b78(Unk02017a30 *a) {
         func_02017fd0((Unk02017fd0 *) p);
         p++;
     } while (p != &a->mUnk_24[24]);
-    __cxa_vec_ctor((u8 *) a->mUnk_a00, 0x40, 0x24, (void (*)(void *)) func_02014bd0, func_02014938);
+    __cxa_vec_ctor((u8 *) a->mUnk_a00, 0x40, 0x24, func_02014bd0, func_02014938);
     return a;
 }
 
@@ -851,7 +851,7 @@ Unk020f18ac *Unk020f18ac::func_02014974() {
     s32 j;
     s32 k;
     u32 s;
-    u8 *t;
+    void *t;
     mUnk_56e0 = 0;
     p = mUnk_56ec;
     p->mUnk_000 = 0;
@@ -893,7 +893,7 @@ Unk020f18ac *Unk020f18ac::func_02014974() {
     func_020b44a0(&f, mUnk_742c, 0);
     DC_FlushRange(mUnk_742c, func_020b4554(&f));
     s = func_020b4554(&f);
-    t = (u8 *) mUnk_742c;
+    t = mUnk_742c;
     func_020b5124(&d);
     func_020b5148(&d, t, s);
     mUnk_7430 = func_020b4fb0(&d, data_020e51dc);
@@ -949,7 +949,7 @@ Unk020f1898 *func_020147d4(Unk020f1898 *a) {
     DC_FlushRange(a->mUnk_00, func_020b4554(&f));
     {
         u32 s = func_020b4554(&f);
-        u8 *p = (u8 *) a->mUnk_00;
+        void *p = a->mUnk_00;
         func_020b5124(&d);
         func_020b5148(&d, p, s);
     }
@@ -963,7 +963,7 @@ Unk020f1898 *func_020147d4(Unk020f1898 *a) {
     DC_FlushRange(a->mUnk_04, func_020b4554(&h));
     {
         u32 s = func_020b4554(&h);
-        u8 *p = (u8 *) a->mUnk_04;
+        void *p = a->mUnk_04;
         func_020b5124(&g);
         func_020b5148(&g, p, s);
     }

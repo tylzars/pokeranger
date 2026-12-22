@@ -8,9 +8,9 @@
 #pragma thumb off
 
 ObjMainMgr::ObjMainMgr(s32 b) : ObjMgrBase(b) {
-    data_020f197c = (Unk020f1984 *) this;
+    data_020f197c = this;
 }
 
 ObjSubMgr::ObjSubMgr(s32 b) : ObjMgrBase(b) {
-    data_020f1984 = (Unk020f1984 *) this;
+    data_020f1984 = this;
 }

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020020d4.h"
+#include "main/code_02095b14.h"
 
 struct Unk020295fcD {
     union {
@@ -34,10 +35,6 @@ struct Unk020295fcE {
     /* 04 */ ObjDataBlock *mFrames;
     /* 08 */ ObjDataBlock *mChars;
     /* 0c */ ObjDataBlock *mPalette;
-};
-
-struct Unk020295fcG {
-    /* 00 */ s32 mUnk_00;
 };
 
 struct Unk020295fcJ {
@@ -84,10 +81,6 @@ struct Unk020295fcN {
     /* 04 */ ObjFrame **mUnk_04;
 };
 
-struct Unk020295fcH {
-    /* 00 */ Unk020295fcG *mUnk_00;
-};
-
 struct Obj {
     Obj(u32 a);
     Obj(Obj &a);
@@ -102,7 +95,7 @@ struct Obj {
     /* 0x14 */ u32 mAccelerationX;
     /* 0x18 */ u32 mAccelerationY;
     /* 0x1c */ s32 mUnk_1c;
-    /* 0x20 */ Unk020295fcH *mUnk_20;
+    /* 0x20 */ CharsVramRef *mUnk_20;
     /* 0x24 */ Unk020295fcB *mUnk_24;
     /* 0x28 */ u16 mUnk_28;
     /* 0x2a */ signed char mUploadedCellIndex;

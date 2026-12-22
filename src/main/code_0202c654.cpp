@@ -1,9 +1,10 @@
 #include "main/code_0202c654.h"
+#include "main/code_020346f0.h"
 
 #pragma thumb off
 
 // Hands out numbers so that odd and even holders stay balanced.
-s32 AllocStaggerNumber(Unk0202c654 *list) {
+s32 AllocStaggerNumber(PokemonList *list) {
     s32 *numberPtr = &list->mLastStaggerNumber;
     list->mLastStaggerNumber++;
     if (list->mOddStaggerCount > list->mEvenStaggerCount) {

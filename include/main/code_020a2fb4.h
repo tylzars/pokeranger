@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02003260.h"
+#include "main/code_02003260G.h"
 
 class Unk02040018E;
 class MessageWindow;
@@ -298,8 +299,8 @@ struct UnkStruct_020a2fb4 {
     /* 0x13c */ s32 mUnk_13c;
     /* 0x140 */ s32 mUnk_140[4];
     /* 0x150 */ s32 mUnk_150;
-    /* 0x154 */ s32 mUnk_154;
-    /* 0x158 */ u8 mUnk_158[8];
+    /* 0x154 */ Unk02003260G mUnk_154;
+    /* 0x15c */ u8 mUnk_15c[4];
     /* 0x160 */ s32 mUnk_160;
     /* 0x164 */ s32 mUnk_164;
     /* 0x168 */ u8 mUnk_168[0x8];

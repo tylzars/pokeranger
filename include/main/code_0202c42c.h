@@ -19,7 +19,7 @@ BOOL func_0202c42c(void *a, s32 b);
 
 typedef struct Unk020f398cB {
     /* 00 */ Unk020f398cC *mUnk_00;
-    /* 04 */ u32 mUnk_04;
+    /* 04 */ const void *mUnk_04;
 } Unk020f398cB;
 
 class Pokemon : public Character, public HSN::ObjLink<Pokemon> {

@@ -236,7 +236,7 @@ void AdvanceEffectMotion(Unk020655e0B *effect) {
                 shadows->mUnk_98[i] = 1;
                 ((Unk02090a0c *) (shadows->mUnk_94 + byteOffset))->mUnk_33 = 0;
                 func_02090a4c((Unk02090a0c *) (shadows->mUnk_94 + byteOffset), size);
-                func_02090bd4((Unk02090bd4 *) (shadows->mUnk_94 + byteOffset), 0x20);
+                func_02090bd4((Unk02090a0c *) (shadows->mUnk_94 + byteOffset), 0x20);
                 shadow = (Unk02090a0c *) (shadows->mUnk_94 + byteOffset);
                 shadow->mUnk_04.x = pos.x;
                 shadow->mUnk_04.y = pos.y;

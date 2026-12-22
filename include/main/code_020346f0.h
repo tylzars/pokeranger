@@ -7,6 +7,8 @@
 #include "main/code_0206549c.h"
 #include "main/code_02003260.h"
 #include "main/code_02090a0c.h"
+#include "main/code_02045a44.h"
+#include "main/code_0206450c.h"
 #include "main/code_020655e0.h"
 #include "main/code_0206e77c.h"
 #include "main/code_0206a318.h"
@@ -50,7 +52,7 @@ struct PokemonList {
     /* 0x0d */ u8 mUnk_0d[0x3];
     /* 0x10 */ s32 mDiscHoldTimer;
     /* 0x14 */ u32 mPrevMemberCount;
-    /* 0x18 */ u8 mUnk_18[0x4];
+    /* 0x18 */ s32 mLastStaggerNumber;
     /* 0x1c */ s32 mOddStaggerCount;
     /* 0x20 */ s32 mEvenStaggerCount;
 };
@@ -372,7 +374,7 @@ public:
     virtual void vfunc_47();
     virtual void vfunc_48();
     virtual void vfunc_49();
-    virtual void *vfunc_50();
+    virtual Unk02007048B **vfunc_50();
     virtual void vfunc_51();
     virtual void vfunc_52();
     virtual s32 vfunc_53();
@@ -482,10 +484,7 @@ public:
     /* 2fd */ u8 pad_2fd[0xb];
     /* 308 */ s32 mUnk_308;
     /* 30c */ u8 mUnk_30c[0x38];
-    /* 344 */ s32 mUnk_344;
-    /* 348 */ u8 mUnk_348[0x8];
-    /* 350 */ u8 mUnk_350;
-    /* 351 */ u8 mUnk_351[0x3];
+    /* 344 */ Unk02045a44B mUnk_344;
     /* 354 */ s32 mUnk_354;
     /* 358 */ s32 mUnk_358;
     /* 35c */ s32 mUnk_35c;
@@ -525,7 +524,9 @@ public:
     /* 418 */ u32 mUnk_418;
     /* 41c */ u8 mUnk_41c[3];
     /* 41f */ u8 mUnk_41f;
-    /* 420 */ u8 mUnk_420[0x44];
+    /* 420 */ u8 mUnk_420[0x3c];
+    /* 45c */ Unk0206450cB mUnk_45c;
+    /* 460 */ u8 mUnk_460[0x4];
     /* 464 */ s32 mUnk_464;
     /* 468 */ s32 mUnk_468;
     /* 46c */ u8 mUnk_46c[0x4];
@@ -568,7 +569,7 @@ public:
     /* 4fc */ MapFgmHandle mUnk_4fc[1];
     /* 51c */ u8 mUnk_51c;
     /* 51d */ u8 mUnk_51d[0x3];
-    /* 520 */ Unk02090bd4 mUnk_520;
+    /* 520 */ Unk02090a0c mUnk_520;
     /* 554 */ Unk0206a318C mUnk_554;
     /* 55c */ Unk0206a318C mUnk_55c;
     /* 564 */ Unk0206a318C mUnk_564;

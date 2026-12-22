@@ -112,7 +112,7 @@ Unk020961bc *FindFreePaletteVramRef(Unk02095ff4 *mgr) {
 
 #pragma thumb off
 
-Unk020961bc *func_02095e3c(Unk02095df8 *mgr, signed char *data, s32 colorCount, u32 size) {
+Unk020961bc *func_02095e3c(ObjPlttVramMgrBase *mgr, signed char *data, s32 colorCount, u32 size) {
     PaletteVramEntry *entry;
     s32 isExt = 0;
     Unk020b5214B *node;
@@ -127,7 +127,7 @@ Unk020961bc *func_02095e3c(Unk02095df8 *mgr, signed char *data, s32 colorCount, 
     }
     entry = NULL;
     if (data != NULL) {
-        entry = (isExt != 0) ? (mgr->mUnk_08) : (mgr->mUnk_04);
+        entry = (isExt != 0) ? (mgr->mFirstExtEntry) : (mgr->mFirstEntry);
         for (; entry != NULL; entry = entry->mNext) {
             other = entry->mData;
             if (other == data) {
@@ -152,22 +152,22 @@ Unk020961bc *func_02095e3c(Unk02095df8 *mgr, signed char *data, s32 colorCount, 
         if (entry == NULL) {
             return NULL;
         }
-        node = mgr->mUnk_2c.mHead;
+        node = mgr->mNodeHeap.mHead;
         if (node == NULL) {
             return NULL;
         }
         RemoveHeapBlock(node);
         if (isExt != 0) {
-            block = AllocHeapBlockFromStart(&mgr->mUnk_1c, node, size, colorCount * 2);
+            block = AllocHeapBlockFromStart(&mgr->mExtVramHeap, node, size, colorCount * 2);
             if (block == NULL) {
-                AllocHeapBlockFromStart(&mgr->mUnk_2c, node, 1, 1);
+                AllocHeapBlockFromStart(&mgr->mNodeHeap, node, 1, 1);
                 return NULL;
             }
             LinkExtPaletteVramEntry((Unk02095d48 *) mgr, entry);
         } else {
-            block = AllocHeapBlockFromStart(&mgr->mUnk_0c, node, size, colorCount * 2);
+            block = AllocHeapBlockFromStart(&mgr->mVramHeap, node, size, colorCount * 2);
             if (block == NULL) {
-                AllocHeapBlockFromStart(&mgr->mUnk_2c, node, 1, 1);
+                AllocHeapBlockFromStart(&mgr->mNodeHeap, node, 1, 1);
                 return NULL;
             }
             LinkPaletteVramEntry((Unk02095d48 *) mgr, entry);
@@ -188,10 +188,10 @@ Unk020961bc *func_02095e3c(Unk02095df8 *mgr, signed char *data, s32 colorCount, 
     }
 }
 
-void FreePaletteVramEntry(Unk02095df8 *mgr, PaletteVramEntry *entry) {
+void FreePaletteVramEntry(ObjPlttVramMgrBase *mgr, PaletteVramEntry *entry) {
     if (entry->mBlock != NULL) {
         RemoveHeapBlock(entry->mBlock);
-        AllocHeapBlockFromStart(&mgr->mUnk_2c, entry->mBlock, 1, 1);
+        AllocHeapBlockFromStart(&mgr->mNodeHeap, entry->mBlock, 1, 1);
     }
     ClearPaletteVramEntry(entry);
 }

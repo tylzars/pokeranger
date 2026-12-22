@@ -321,16 +321,16 @@ void func_0201eec4(Unk0201e8d0C *a) {
 inline ModeSoundLoad::~ModeSoundLoad() {}
 
 ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
-    func_020a5ec8((Unk020a5c54 *) ((u8 *) this + 0xc850));
-    data_020f18b0 = (Unk0201a5c8 *) ((u8 *) this + 0xc9a4);
-    func_0202c47c((Unk020f398c *) ((u8 *) this + 0xce9c));
+    func_020a5ec8(&mUnk_0c850);
+    data_020f18b0 = &mUnk_0c9a4;
+    func_0202c47c(&mUnk_0ce9c);
     func_02090c44(&mUnk_0ceac);
-    func_020b0838((Unk020f4fc8 *) ((u8 *) this + 0xcec0));
-    func_020a92d8((Unk020f4fbc *) ((u8 *) this + 0xced4));
-    func_020662ec((Unk020f458c *) ((u8 *) this + 0xceec));
-    func_020a5b44((Unk020f4fb0 *) ((u8 *) this + 0xcf14));
-    ((Unk020f18ac *) ((u8 *) this + 0xcf64))->func_02014974();
-    func_0201b944((Unk0201b174 *) ((u8 *) this + 0x143e0));
+    func_020b0838(&mUnk_0cec0);
+    func_020a92d8(&mUnk_0ced4);
+    func_020662ec(&mUnk_0ceec);
+    func_020a5b44(&mUnk_0cf14);
+    mUnk_0cf64.func_02014974();
+    func_0201b944(&mUnk_143e0);
     mUnk_14604 = 1;
     mUnk_14605 = 1;
     mUnk_14606 = 0;
@@ -350,37 +350,36 @@ ModeMgr::~ModeMgr() {
         delete mUnk_00064;
     }
     data_020f18c8 = NULL;
-    func_0201b900((Unk0201b174 *) ((u8 *) this + 0x143e0));
-    ((Unk020f18ac *) ((u8 *) this + 0xcf64))->func_0201493c();
-    func_020a5b24((Unk020f4fb0 *) ((u8 *) this + 0xcf14));
+    func_0201b900(&mUnk_143e0);
+    mUnk_0cf64.func_0201493c();
+    func_020a5b24(&mUnk_0cf14);
     data_020f458c = NULL;
-    func_020a92b4((Unk020f4fbc *) ((u8 *) this + 0xced4));
-    func_020b0820((Unk020f4fc8 *) ((u8 *) this + 0xcec0));
+    func_020a92b4(&mUnk_0ced4);
+    func_020b0820(&mUnk_0cec0);
     func_02090c28(&mUnk_0ceac);
-    func_0202c454((Unk020f398c *) ((u8 *) this + 0xce9c));
+    func_0202c454(&mUnk_0ce9c);
     data_020f18b0 = NULL;
-    func_020a5e8c((Unk020a5c54 *) ((u8 *) this + 0xc850));
+    func_020a5e8c(&mUnk_0c850);
 }
 
 void ModeMgr::func_0201e8d0() {
     FactoryBase *r = mUnk_0006c;
-    u8 *a;
     if (r != NULL) {
         mUnk_0006c = NULL;
         if (mUnk_00064 != NULL) {
             Unk0201e8d0C t;
-            Unk0201e8d0C *q = (Unk0201e8d0C *) &mUnk_00064->mUnk_00;
-            t.mUnk_00 = q->mUnk_00;
-            t.mUnk_04 = q->mUnk_04;
-            t.mUnk_08 = q->mUnk_08;
-            t.mUnk_0c = q->mUnk_0c;
-            t.mUnk_10 = q->mUnk_10;
-            t.mUnk_14 = q->mUnk_14;
-            t.mUnk_18 = q->mUnk_18;
-            t.mUnk_1c = q->mUnk_1c;
-            t.mUnk_20 = q->mUnk_20;
-            t.mUnk_24 = q->mUnk_24;
-            t.mUnk_28 = q->mUnk_28;
+            ModeBank &q = *mUnk_00064;
+            t.mUnk_00 = q.mUnk_00;
+            t.mUnk_04 = q.mUnk_04;
+            t.mUnk_08 = q.mUnk_08;
+            t.mUnk_0c = q.mUnk_0c;
+            t.mUnk_10 = q.mUnk_10;
+            t.mUnk_14 = q.mUnk_14;
+            t.mUnk_18 = q.mUnk_18;
+            t.mUnk_1c = q.mUnk_1c;
+            t.mUnk_20 = q.mUnk_20;
+            t.mUnk_24 = q.mUnk_24;
+            t.mUnk_28 = q.mUnk_28;
             delete mUnk_00064;
             func_0201eec4(&t);
             if (mUnk_0006c != NULL) {
@@ -415,16 +414,15 @@ void ModeMgr::func_0201e8d0() {
             mUnk_14608 = 0;
         }
     }
-    a = (u8 *) this;
-    func_02029354((Unk020f1984 *) (a + 0x1360));
-    func_02029354((Unk020f1984 *) (a + 0x6dd8));
-    func_02029328((Unk020f1984 *) ((u8 *) this + (u32) 0x1360));
-    func_02029328((Unk020f1984 *) ((u8 *) this + (u32) 0x6dd8));
-    func_020292a0((Unk020f1984 *) ((u8 *) this + 0x1360));
-    func_020292a0((Unk020f1984 *) ((u8 *) this + 0x6dd8));
+    func_02029354(&mUnk_01360.mUnk_0000);
+    func_02029354(&mUnk_01360.mUnk_5a78);
+    func_02029328(&mUnk_01360.mUnk_0000);
+    func_02029328(&mUnk_01360.mUnk_5a78);
+    func_020292a0(&mUnk_01360.mUnk_0000);
+    func_020292a0(&mUnk_01360.mUnk_5a78);
     func_0201ffac(this);
-    func_020a5a50((Unk020f4fb0 *) ((u8 *) this + 0xcf14));
-    func_02065f9c((Unk020f458c *) ((u8 *) this + 0xceec));
+    func_020a5a50(&mUnk_0cf14);
+    func_02065f9c(&mUnk_0ceec);
 }
 
 s32 ModeMgr::func_v0(s32 a, u8 b) {

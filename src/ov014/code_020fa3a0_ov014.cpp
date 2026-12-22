@@ -763,7 +763,7 @@ void ModeDictionary::func_ov014_020fb1d8() {
     func_020965c8(&mUnk_449c, func_02097f74(data_020f474c, 18, 0xd80002));
     DC_FlushRange(mUnk_449c.mUnk_04, mUnk_449c.mUnk_08);
     func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_449c.mUnk_04,
-                  mUnk_9be8->mUnk_20->mUnk_00->mUnk_00 + 0x400, mUnk_449c.mUnk_08);
+                  mUnk_9be8->mUnk_20->mBlock->mUnk_00 + 0x400, mUnk_449c.mUnk_08);
 }
 
 void ModeDictionary::func_ov014_020fb038(s32 a, u16 *b) {
@@ -785,9 +785,9 @@ void ModeDictionary::func_ov014_020fb038(s32 a, u16 *b) {
     DC_FlushRange(mUnk_449c.mUnk_04, mUnk_449c.mUnk_08);
     if (a != 0) {
         t = (a * 46 + 88) * 32;
-        x = t + mUnk_9bb8[0]->mUnk_20->mUnk_00->mUnk_00;
+        x = t + mUnk_9bb8[0]->mUnk_20->mBlock->mUnk_00;
     } else {
-        x = mUnk_9bb8[0]->mUnk_20->mUnk_00->mUnk_00 + 0x580;
+        x = mUnk_9bb8[0]->mUnk_20->mBlock->mUnk_00 + 0x580;
     }
     func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_449c.mUnk_04, x, mUnk_449c.mUnk_08);
 }

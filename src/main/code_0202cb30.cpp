@@ -165,7 +165,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     s32 i;
     PokemonList *e;
     s32 k;
-    func_02090c04((Unk02090a0c *) &a->mUnk_520, 0);
+    func_02090c04(&a->mUnk_520, 0);
     a->mUnk_554.mUnk_00 = 0;
     a->mUnk_554.mUnk_04 = 0;
     a->mUnk_55c.mUnk_00 = 0;
@@ -349,7 +349,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     }
     func_0202cd68(a, k);
     if (a->mUnk_48c != 0) {
-        a->mUnk_4b4 = AllocStaggerNumber((Unk0202c654 *) a->mUnk_48c);
+        a->mUnk_4b4 = AllocStaggerNumber(a->mUnk_48c);
     }
     Vec3 v = b->mUnk_0c;
     if (a->mUnk_623 == 0) {
@@ -410,9 +410,9 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_3dc = 0x860;
     a->vfunc_77(b->mUnk_18);
     func_020053c8((Character *) a, 0);
-    func_02046d9c((Unk02045a44B *) &a->mUnk_344, 1);
+    func_02046d9c(&a->mUnk_344, 1);
     a->mUnk_358 = 4;
-    ((Unk0202d20cB *) &a->mUnk_344)->vfunc_2(a);
+    (&a->mUnk_344)->vfunc_2(a);
     a->func_02040fe0(1);
     switch (a->mKind) {
         case 1:
@@ -503,15 +503,15 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     if (a->mUnk_49c <= 0 && a->mUnk_49c >= 236) {
         a->mUnk_49c = 19;
     }
-    const void *t = (const void *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_04;
-    Unk02007048B **f = (Unk02007048B **) a->vfunc_50();
+    const void *t = data_020f398c->mUnk_00[a->vfunc_4()].mUnk_04;
+    Unk02007048B **f = a->vfunc_50();
     Billboard *g = (Billboard *) a;
     if (a != 0) {
         g = (Billboard *) ((u8 *) a + 8);
     }
-    func_02005420((Unk0206450cB *) ((u8 *) a + 0x45c), g, t, data_020dd80c, 16, f, 1);
+    func_02005420(&a->mUnk_45c, g, t, data_020dd80c, 16, f, 1);
     a->mUnk_4b8 = (Unk0203f27cB *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_00;
-    func_02090a4c((Unk02090a0c *) &a->mUnk_520, (a->mUnk_4b8->mUnk_24->mUnk_02 << 9) / 2);
+    func_02090a4c(&a->mUnk_520, (a->mUnk_4b8->mUnk_24->mUnk_02 << 9) / 2);
     a->mUnk_3e8 = a->mUnk_4b8->mBodyRadius << 9;
     a->mUnk_604 = ComputeFallAccel(a, a->mUnk_4b8->mUnk_0e);
     a->mUnk_63e = a->mUnk_4b8->mUnk_1f;
@@ -613,7 +613,7 @@ void func_0202cbec(UnkStruct_020346f0 *a) {
     n *= (c & 0x7c00) >> 10;
     d = func_020b11c4();
     s32 q = FX_DivS32(n, 31);
-    func_02006fc8((Unk02006fc8 *) ((u8 *) a + 8), (u16) ((q << 10) | (r | (d << 5))));
+    func_02006fc8((u8 *) a + 8, (u16) ((q << 10) | (r | (d << 5))));
     a->mUnk_a2 = a->mUnk_40c;
     a->mUnk_8c |= 0x100;
     u8 t = a->mUnk_412;
@@ -625,9 +625,9 @@ void func_0202cbec(UnkStruct_020346f0 *a) {
         G3X_SetToonTable(func_02005c60());
         func_020071f8((Unk020071f8 *) ((u8 *) a + 8), 0, 2, 3, 16, a->mUnk_41f, 0);
     } else {
-        func_020071f8((Unk020071f8 *) ((u8 *) a + 8), 0, 0, 3, 16, a->mUnk_41f, 0);
+        func_020071f8((u8 *) a + 8, 0, 0, 3, 16, a->mUnk_41f, 0);
     }
-    func_02007484((ZSort *) ((u8 *) a + 8), a->vfunc_76()->z, 3);
+    func_02007484((u8 *) a + 8, a->vfunc_76()->z, 3);
 }
 
 void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {

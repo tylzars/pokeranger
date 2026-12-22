@@ -7,9 +7,11 @@ void NopBlockHeapWrapper(BlockHeap *heap);
 
 void func_02095b20(BlockHeap *heap, u32 size);
 
+struct Unk02095b54;
+
 struct CharsVramRef {
     /* 0x00 */ Unk020b5214B *mBlock;
-    /* 0x04 */ u32 mMgr;
+    /* 0x04 */ Unk02095b54 *mMgr;
 };
 
 struct Unk02095b54 {
@@ -24,9 +26,4 @@ CharsVramRef *func_02095b9c(Unk02095b54 *mgr, u32 size, u32 alignment);
 
 Unk02095b54 *func_02095c48(Unk02095b54 *mgr, u32 vramSize);
 
-struct Unk02095d20 {
-    /* 0x00 */ Unk020b5214B *mUnk_00;
-    /* 0x04 */ Unk02095b54 *mUnk_04;
-};
-
-Unk02095d20 *func_02095d20(Unk02095d20 *ref);
+CharsVramRef *func_02095d20(CharsVramRef *ref);

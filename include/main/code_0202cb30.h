@@ -14,13 +14,6 @@ struct Unk02003260A;
 class Unk02040018E;
 struct Unk02040018S;
 
-class Unk0202d20cB {
-public:
-    virtual void vfunc_0();
-    virtual void vfunc_1();
-    virtual void vfunc_2(UnkStruct_020346f0 *a);
-};
-
 class Pokemon;
 
 extern HSN::ObjLink<Pokemon> *data_020f3994;

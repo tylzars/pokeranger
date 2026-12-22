@@ -36,16 +36,7 @@ struct Unk02090a0c;
 
 void func_02090a4c(Unk02090a0c *shadow, s32 size);
 
-struct Unk02090bd4 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ Vec3 mUnk_04;
-    /* 10 */ u8 pad_10[0x21];
-    /* 31 */ u8 mAlpha;
-    /* 32 */ u8 pad_32;
-    /* 33 */ u8 mUnk_33;
-};
-
-void func_02090bd4(Unk02090bd4 *shadow, s32 rate);
+void func_02090bd4(Unk02090a0c *shadow, s32 rate);
 
 s32 func_02090bfc(void *shadow);
 

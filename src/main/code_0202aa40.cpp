@@ -5,17 +5,17 @@
 #pragma thumb off
 
 Obj **GetParkedObjHead(Obj *obj) {
-    return &func_0202ac08(obj)->mUnk_40c;
+    return &func_0202ac08(obj)->mUnk_040c;
 }
 
 Obj **GetObjHead(Obj *obj) {
-    return &func_0202ac08(obj)->mUnk_408;
+    return &func_0202ac08(obj)->mUnk_0408;
 }
 
 Obj **GetParkedObjTail(Obj *obj) {
-    return &func_0202ac08(obj)->mUnk_414;
+    return &func_0202ac08(obj)->mUnk_0414;
 }
 
 Obj **GetObjTail(Obj *obj) {
-    return &func_0202ac08(obj)->mUnk_410;
+    return &func_0202ac08(obj)->mUnk_0410;
 }

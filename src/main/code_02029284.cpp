@@ -77,16 +77,16 @@ u8 *ObjBase::func_02029380(u8 *name) {
     return func_02064420((Unk02064420 *) mDataFile, (const char *) name);
 }
 
-void func_02029354(Unk020f1984 *mgr) {
-    Obj *obj = mgr->mUnk_408;
+void func_02029354(ObjMgrBase *mgr) {
+    Obj *obj = mgr->mUnk_0408;
     while (obj != NULL) {
         obj->vfunc_08();
         obj = obj->mNext;
     }
 }
 
-void func_02029328(Unk020f1984 *mgr) {
-    Obj *obj = mgr->mUnk_408;
+void func_02029328(ObjMgrBase *mgr) {
+    Obj *obj = mgr->mUnk_0408;
     while (obj != NULL) {
         obj->vfunc_0c();
         obj = obj->mNext;
@@ -94,26 +94,26 @@ void func_02029328(Unk020f1984 *mgr) {
 }
 
 // Draws every listed sprite, pushes the unused entries off screen and loads the table.
-void func_020292a0(Unk020f1984 *mgr) {
-    Obj *obj = mgr->mUnk_408;
-    u32 prevCount = mgr->mUnk_04;
-    mgr->mUnk_04 = 0;
+void func_020292a0(ObjMgrBase *mgr) {
+    Obj *obj = mgr->mUnk_0408;
+    u32 prevCount = mgr->mUnk_0004;
+    mgr->mUnk_0004 = 0;
     while (obj != NULL) {
         obj->vfunc_10();
         obj = obj->mNext;
     }
-    u32 i = mgr->mUnk_04;
+    u32 i = mgr->mUnk_0004;
     if (prevCount != i) {
         for (; i < 128; i++) {
-            mgr->mUnk_08[0].mUnk_00[i].mUnk_00 = 0xc0;
+            mgr->mUnk_0008[0].mUnk_00[i].mUnk_00 = 0xc0;
         }
     }
-    DC_FlushRange(&mgr->mUnk_08, 0x400);
-    mgr->vfunc_0c(&mgr->mUnk_08, 0x400);
+    DC_FlushRange(&mgr->mUnk_0008, 0x400);
+    mgr->func_v3((s32) mgr->mUnk_0008, 0x400);
 }
 
-Unk020f1984B *TakeOamEntry(Unk020f1984 *mgr) {
-    Unk020f1984B *entry = &mgr->mUnk_08[0].mUnk_00[mgr->mUnk_04];
-    mgr->mUnk_04 = mgr->mUnk_04 + 1;
+Unk020f1984B *TakeOamEntry(ObjMgrBase *mgr) {
+    Unk020f1984B *entry = &mgr->mUnk_0008[0].mUnk_00[mgr->mUnk_0004];
+    mgr->mUnk_0004 = mgr->mUnk_0004 + 1;
     return entry;
 }

@@ -4,7 +4,7 @@
 #include "main/code_020295fc.h"
 
 struct Unk0206450cB;
-struct Unk020f1984;
+class ObjMgrBase;
 
 typedef struct Unk020f1984B {
     union {
@@ -19,10 +19,10 @@ typedef struct Unk020f1984B {
     /* 0x6 */ s16 mUnk_06;
 } Unk020f1984B;
 
-Unk020f1984B *TakeOamEntry(Unk020f1984 *mgr);
-void func_020292a0(Unk020f1984 *mgr);
-void func_02029328(Unk020f1984 *mgr);
-void func_02029354(Unk020f1984 *mgr);
+Unk020f1984B *TakeOamEntry(ObjMgrBase *mgr);
+void func_020292a0(ObjMgrBase *mgr);
+void func_02029328(ObjMgrBase *mgr);
+void func_02029354(ObjMgrBase *mgr);
 Unk020f1984B *func_020295e4(Obj *obj);
 
 class ObjBase : public Obj {

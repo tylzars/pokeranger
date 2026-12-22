@@ -12,7 +12,7 @@ Obj::~Obj() {
     if ((mUnk_28 & 0x10) != 0) {
         if (func_0202a3a8(this) == 0) {
             if (mUnk_20 != 0) {
-                func_02095d20((Unk02095d20 *) mUnk_20);
+                func_02095d20(mUnk_20);
             }
         }
         if (func_0202a360(this) == 0) {
@@ -28,7 +28,7 @@ Obj::~Obj() {
         }
         if (mUnk_20 != 0) {
             if (mUnk_20 != 0) {
-                func_02095d20((Unk02095d20 *) mUnk_20);
+                func_02095d20(mUnk_20);
             }
         }
     }

@@ -29,7 +29,7 @@ s32 func_02090bfc(void *shadow) {
 
 #pragma thumb off
 
-void func_02090bd4(Unk02090bd4 *shadow, s32 rate) {
+void func_02090bd4(Unk02090a0c *shadow, s32 rate) {
     u32 fullAlpha;
     fullAlpha = func_02090bfc(shadow);
     shadow->mAlpha = (u32) (fullAlpha * rate) >> 5;

@@ -12,7 +12,7 @@ void func_02029de4(Obj *obj) {
     if ((obj->mUnk_28 & 0x10) != 0) {
         if (func_0202a3a8(obj) == 0) {
             if (obj->mUnk_20 != NULL) {
-                func_02095d20((Unk02095d20 *) obj->mUnk_20);
+                func_02095d20(obj->mUnk_20);
             }
         }
         obj->mUnk_20 = NULL;
@@ -23,7 +23,7 @@ void func_02029de4(Obj *obj) {
         }
     } else {
         if (obj->mUnk_20 != NULL) {
-            func_02095d20((Unk02095d20 *) obj->mUnk_20);
+            func_02095d20(obj->mUnk_20);
         }
         obj->mUnk_20 = NULL;
     }

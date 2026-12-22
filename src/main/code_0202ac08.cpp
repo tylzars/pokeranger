@@ -21,7 +21,7 @@ void FreeBit(u32 *usedMask, s32 bit) {
     *usedMask = *usedMask & ~(1 << bit);
 }
 
-Unk020f1984 *func_0202ac08(Obj *obj) {
+ObjMgrBase *func_0202ac08(Obj *obj) {
     if (obj->mUnk_28 & 0x20) {
         return data_020f1984;
     }

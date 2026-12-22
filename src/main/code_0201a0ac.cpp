@@ -21,6 +21,6 @@ void UpdateTotalStats(Unk0201a5c8 *stats, u32 statId, u32 entry) {
         }
         func_0201a564(stats, 0x1100000a, total);
     } else if (statId == 0x13000000) {
-        stats->mUnk_00 = GetStat64((Unk0201a2bc *) stats, 0x13000000);
+        stats->mUnk_00 = GetStat64(stats, 0x13000000);
     }
 }

@@ -30,10 +30,10 @@ void LinkExtPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry);
 void UnlinkPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry);
 void LinkPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry);
 
-class Unk02095df8;
+class ObjPlttVramMgrBase;
 
 struct Unk020961bc {
-    /* 0x00 */ Unk02095df8 *mUnk_00;
+    /* 0x00 */ ObjPlttVramMgrBase *mUnk_00;
     /* 0x04 */ PaletteVramEntry *mUnk_04;
 };
 
@@ -51,21 +51,8 @@ typedef struct Unk02095ff4 {
 Unk020961bc *FindFreePaletteVramRef(Unk02095ff4 *mgr);
 Unk02095ff4C *FindFreePaletteVramEntry(Unk02095ff4 *mgr);
 
-class Unk02095df8 {
-public:
-    virtual s32 func_v0();
-
-    /* 0x04 */ PaletteVramEntry *mUnk_04;
-    /* 0x08 */ PaletteVramEntry *mUnk_08;
-    /* 0x0c */ BlockHeap mUnk_0c;
-    /* 0x1c */ BlockHeap mUnk_1c;
-    /* 0x2c */ BlockHeap mUnk_2c;
-};
-
-void FreePaletteVramEntry(Unk02095df8 *mgr, PaletteVramEntry *entry);
-Unk020961bc *func_02095e3c(Unk02095df8 *mgr, signed char *data, s32 colorCount, u32 size);
-
-class ObjPlttVramMgrBase;
+void FreePaletteVramEntry(ObjPlttVramMgrBase *mgr, PaletteVramEntry *entry);
+Unk020961bc *func_02095e3c(ObjPlttVramMgrBase *mgr, signed char *data, s32 colorCount, u32 size);
 
 struct Unk02096064B {
     /* 00 */ u32 mUnk_00;
@@ -87,8 +74,8 @@ public:
     ~ObjPlttVramMgrBase() {}
     virtual s32 func_v0() = 0;
 
-    /* 0004 */ s32 mFirstEntry;
-    /* 0008 */ s32 mFirstExtEntry;
+    /* 0004 */ PaletteVramEntry *mFirstEntry;
+    /* 0008 */ PaletteVramEntry *mFirstExtEntry;
     /* 000c */ BlockHeap mVramHeap;
     /* 001c */ BlockHeap mExtVramHeap;
     /* 002c */ BlockHeap mNodeHeap;

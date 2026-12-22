@@ -1,7 +1,7 @@
 # place / alias / inner edits for the linker script, see tools/lcf_force_active.py.
 alias _Z13func_020273bcPviii _Z13func_020273bcP11CaptureLineiii 0
 alias _Z13func_0203fffcPvP18UnkStruct_020346f0iP4Vec3ii _Z13func_0203fffcP12Unk0206a318CP18UnkStruct_020346f0jP4Vec3S4_t 0
-alias _Z13func_02090bd4Pv _Z13func_02090bd4P11Unk02090bd4i 0
+alias _Z13func_02090bd4Pv _Z13func_02090bd4P11Unk02090a0ci 0
 alias _Z13func_020a5d28Pvi _Z13func_020a5d28P11Unk020a5c54i 0
 alias _Z8FX_Atan2ii FX_Atan2 0
 alias func_020346f0 _ZN18UnkStruct_020346f013func_020346f0EP4Vec3 0
@@ -150,7 +150,7 @@ alias func_0201920c _Z13func_0201920cP11Unk020194b0j 0
 alias GetItemFlag _ZN11Unk020194b011GetItemFlagEj 0
 alias SetItemFlag _ZN11Unk020194b011SetItemFlagEjj 0
 alias func_020194f4 _Z13func_020194f4P11Unk020194b0 0
-alias GetStat64 _Z9GetStat64P11Unk0201a2bcj 0
+alias GetStat64 _Z9GetStat64P11Unk0201a5c8j 0
 alias func_0201a5c8 _Z13func_0201a5c8P11Unk0201a5c8jj 0
 alias func_0201a62c _Z13func_0201a62cP11Unk0201a5c8j 0
 alias func_0201c968 _Z13func_0201c968P11Unk0201c9c4PP12Unk020b5214B 0
@@ -194,7 +194,7 @@ alias GetBgScreenOffset _Z17GetBgScreenOffsetjjjj 0
 alias AddBgToList _Z11AddBgToListP2BgPS0_ 0
 alias GetBgListHead _Z13GetBgListHeadP2Bg 0
 alias GetWazaIconCount _Z16GetWazaIconCountP11Unk020f398ci 0
-alias AllocStaggerNumber _Z18AllocStaggerNumberP11Unk0202c654 0
+alias AllocStaggerNumber _Z18AllocStaggerNumberP11PokemonList 0
 alias DecrementRetargetTimer _ZN18UnkStruct_020346f022DecrementRetargetTimerEv 0
 alias ResetMoveState _ZN18UnkStruct_020346f014ResetMoveStateEv 0
 alias ApplyFall _ZN18UnkStruct_020346f09ApplyFallEP4Vec3 0
@@ -656,7 +656,7 @@ alias func_0208f75c _Z13func_0208f75cP18UnkStruct_0208fbf8iii 0
 alias func_0208f7e8 _Z13func_0208f7e8P18UnkStruct_0208fbf8h 0
 alias func_020901d4 _Z13func_020901d4iPtiihh 0
 alias SetShadowScale _Z14SetShadowScaleP11Unk02090a0ci 0
-alias func_02090bd4 _Z13func_02090bd4P11Unk02090bd4i 0
+alias func_02090bd4 _Z13func_02090bd4P11Unk02090a0ci 0
 alias NopBlockHeapWrapper _Z19NopBlockHeapWrapperP9BlockHeap 0
 alias ClearPaletteVramEntry _Z21ClearPaletteVramEntryP16PaletteVramEntry 0
 alias DrawTextGlyph _Z13DrawTextGlyphP11Unk02096248i 0
@@ -771,8 +771,8 @@ alias func_0208fdcc _Z13func_0208fdccP8TouchObji 0
 alias func_02090c04 _Z13func_02090c04P11Unk02090a0ci 0
 alias FreeCharsVramBlock _Z18FreeCharsVramBlockP11Unk02095b54PP12Unk020b5214B 0
 alias func_02095b9c _Z13func_02095b9cP11Unk02095b54jj 0
-alias FreePaletteVramEntry _Z20FreePaletteVramEntryP11Unk02095df8P16PaletteVramEntry 0
-alias func_02095e3c _Z13func_02095e3cP11Unk02095df8Paij 0
+alias FreePaletteVramEntry _Z20FreePaletteVramEntryP18ObjPlttVramMgrBaseP16PaletteVramEntry 0
+alias func_02095e3c _Z13func_02095e3cP18ObjPlttVramMgrBasePaij 0
 alias PrintCharWithWrap _Z17PrintCharWithWrapP11Unk02096248i 0
 alias func_02096640 _ZN11Unk02096248D1Ev 0
 alias func_0209b284 _Z13func_0209b284P11Unk0209b1a4P11Unk0209b118 0
@@ -804,7 +804,7 @@ alias StopHitEffect _Z13StopHitEffectP11Unk020655e0 0
 alias func_0206b4ac _Z13func_0206b4acP11Unk020698d4P12Unk0206a318C 0
 alias PlayEmitterSound _Z16PlayEmitterSoundP17EffectEmitterViewP19EffectReqCsvRowView 0
 alias func_0208f878 _Z13func_0208f878P18UnkStruct_0208fbf8i 0
-alias func_02095d20 _Z13func_02095d20P11Unk02095d20 0
+alias func_02095d20 _Z13func_02095d20P12CharsVramRef 0
 alias func_020961bc _Z13func_020961bcP11Unk020961bc 0
 alias func_0209654c _Z13func_0209654cP11Unk02096248i 0
 alias func_0209a2b0 _ZN13MessageWindow13func_0209a2b0Ei 0
@@ -1949,9 +1949,9 @@ alias _Z13func_0201d02cPv _ZN11Unk0201cf54D1Ev 0
 alias _Z13func_0201d054Pv _ZN11Unk0201cf54C1Ev 0
 alias _Z13func_0201d4e4Pv _ZN12Unk0201d4f8AD1Ev 0
 alias _Z13func_0201d4f8Pv _ZN12Unk0201d4f8AC1Ev 0
-alias _Z13func_020292a0Pv _Z13func_020292a0P11Unk020f1984 0
-alias _Z13func_02029328Pv _Z13func_02029328P11Unk020f1984 0
-alias _Z13func_02029354Pv _Z13func_02029354P11Unk020f1984 0
+alias _Z13func_020292a0Pv _Z13func_020292a0P10ObjMgrBase 0
+alias _Z13func_02029328Pv _Z13func_02029328P10ObjMgrBase 0
+alias _Z13func_02029354Pv _Z13func_02029354P10ObjMgrBase 0
 alias _Z13func_0202c454Pv _Z13func_0202c454P11Unk020f398c 0
 alias _Z13func_0202c47cPv _Z13func_0202c47cP11Unk020f398c 0
 alias _Z13func_02065f9cPv _Z13func_02065f9cP11Unk020f458c 0
@@ -2469,10 +2469,10 @@ alias func_02029214 _ZN18UnkStruct_0202914c13func_02029214EP4Vec3 0
 alias func_02029228 _ZN18UnkStruct_0202914c13func_02029228Ev 0
 alias func_0202924c _ZN18UnkStruct_0202914c13func_0202924cEv 0
 alias func_02029268 _ZN18UnkStruct_0202914c13func_02029268Ev 0
-alias TakeOamEntry _Z12TakeOamEntryP11Unk020f1984 0
-alias func_020292a0 _Z13func_020292a0P11Unk020f1984 0
-alias func_02029328 _Z13func_02029328P11Unk020f1984 0
-alias func_02029354 _Z13func_02029354P11Unk020f1984 0
+alias TakeOamEntry _Z12TakeOamEntryP10ObjMgrBase 0
+alias func_020292a0 _Z13func_020292a0P10ObjMgrBase 0
+alias func_02029328 _Z13func_02029328P10ObjMgrBase 0
+alias func_02029354 _Z13func_02029354P10ObjMgrBase 0
 alias func_02029380 _ZN7ObjBase13func_02029380EPh 0
 alias func_02029390 _ZN7ObjBase13func_02029390EPKc 0
 alias func_020295e4 _Z13func_020295e4P3Obj 0

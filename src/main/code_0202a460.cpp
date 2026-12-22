@@ -85,7 +85,7 @@ Obj::Obj(Obj &a) {
     if (a.mUnk_2b == -1) {
         mUnk_2b = -1;
     } else {
-        ReadObjMatrix(&func_0202ac08(this)->mUnk_08[a.mUnk_2b], t);
+        ReadObjMatrix(&func_0202ac08(this)->mUnk_0008[a.mUnk_2b], t);
         func_0202967c(this, t);
     }
     mUnk_2c = a.mUnk_2c;

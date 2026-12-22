@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-Unk020f1984 *data_020f1984;
+ObjSubMgr *data_020f1984;
 u32 gStagingWordCount;
 u32 data_020f1988[0x800];
 

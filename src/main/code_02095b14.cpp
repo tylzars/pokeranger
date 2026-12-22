@@ -3,9 +3,9 @@
 
 #pragma thumb off
 
-Unk02095d20 *func_02095d20(Unk02095d20 *ref) {
-    if (ref->mUnk_00 != 0) {
-        FreeCharsVramBlock(ref->mUnk_04, (Unk020b5214B **) ref);
+CharsVramRef *func_02095d20(CharsVramRef *ref) {
+    if (ref->mBlock != 0) {
+        FreeCharsVramBlock(ref->mMgr, &ref->mBlock);
     }
     return ref;
 }
@@ -40,7 +40,7 @@ Unk02095b54 *func_02095c48(Unk02095b54 *mgr, u32 vramSize) {
     for (s32 i = 0; i < 512; i++, ref++) {
         if (ref != NULL) {
             ref->mBlock = NULL;
-            ref->mMgr = (u32) mgr;
+            ref->mMgr = mgr;
         }
     }
     return mgr;
