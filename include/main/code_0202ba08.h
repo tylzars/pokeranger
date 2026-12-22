@@ -6,7 +6,7 @@
 #include "main/code_0202c330.h"
 
 struct BgData {
-    /* 0x00 */ void *mData;
+    /* 0x00 */ u8 *mData;
     /* 0x04 */ u16 mSize;
 };
 

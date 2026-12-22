@@ -98,9 +98,9 @@ Unk02095ff4C *FindFreePaletteVramEntry(Unk02095ff4 *mgr) {
     return NULL;
 }
 
-Unk02095ff4B *FindFreePaletteVramRef(Unk02095ff4 *mgr) {
+Unk020961bc *FindFreePaletteVramRef(Unk02095ff4 *mgr) {
     s32 i;
-    Unk02095ff4B *ref = mgr->mUnk_1a3c;
+    Unk020961bc *ref = mgr->mUnk_1a3c;
     for (i = 0; i < 128; ref++, i++) {
         if (ref->mUnk_04 == 0) {
             return ref;
@@ -112,7 +112,7 @@ Unk02095ff4B *FindFreePaletteVramRef(Unk02095ff4 *mgr) {
 
 #pragma thumb off
 
-Unk02095ff4B *func_02095e3c(Unk02095df8 *mgr, signed char *data, s32 colorCount, u32 size) {
+Unk020961bc *func_02095e3c(Unk02095df8 *mgr, signed char *data, s32 colorCount, u32 size) {
     PaletteVramEntry *entry;
     s32 isExt = 0;
     Unk020b5214B *node;
@@ -182,8 +182,8 @@ Unk02095ff4B *func_02095e3c(Unk02095df8 *mgr, signed char *data, s32 colorCount,
         entry->mRefCount = entry->mRefCount + 1;
     }
     {
-        Unk02095ff4B *ref = FindFreePaletteVramRef((Unk02095ff4 *) mgr);
-        ref->mUnk_04 = (s32) entry;
+        Unk020961bc *ref = FindFreePaletteVramRef((Unk02095ff4 *) mgr);
+        ref->mUnk_04 = entry;
         return ref;
     }
 }

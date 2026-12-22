@@ -133,7 +133,7 @@ public:
     /* 354 */ Unk0201b854G *mUnk_354;
     /* 358 */ u8 mUnk_358[0x8];
     /* 360 */ Unk02096248F **mUnk_360;
-    /* 364 */ u8 mUnk_364[0x4];
+    /* 364 */ s32 mUnk_364;
     /* 368 */ Unk0205e7f4 *mUnk_368;
     /* 36c */ u8 pad_36c[0x8];
     /* 374 */ Unk0205f738 mUnk_374;
@@ -443,4 +443,3 @@ int func_02040288(UnkStruct_020346f0 *a);
 int func_02040310(UnkStruct_020346f0 *a);
 int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d);
 void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a);
-

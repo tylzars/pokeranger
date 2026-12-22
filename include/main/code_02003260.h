@@ -904,7 +904,9 @@ struct Unk02003260Z {
 
 struct Unk02003260P {
     /* 0x00 */ const char *mUnk_00;
-    /* 0x04 */ u8 pad_04[0x8];
+    /* 0x04 */ u16 mUnk_04;
+    /* 0x06 */ u16 mUnk_06;
+    /* 0x08 */ u8 pad_08[0x4];
     /* 0x0c */ u8 mUnk_0c;
     /* 0x0d */ u8 mUnk_0d;
     /* 0x0e */ u8 mUnk_0e;
