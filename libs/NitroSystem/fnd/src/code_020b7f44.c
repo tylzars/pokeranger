@@ -209,7 +209,7 @@ void *func_020b7fa8(u32 a) {
     if (data_020f5010 != 0) {
         return data_020f5010(a);
     }
-    return OS_AllocFromHeap(0, -1, a);
+    return OS_AllocFromHeap(ARENA_SLOT_MAIN_RAM, -1, a);
 }
 
 void func_020b7f60(void *a) {
@@ -217,7 +217,7 @@ void func_020b7f60(void *a) {
         data_020f5014(a);
         return;
     }
-    OS_FreeToHeap(0, -1, a);
+    OS_FreeToHeap(ARENA_SLOT_MAIN_RAM, -1, a);
 }
 
 void func_020b7f44(void *(*a)(u32), void (*b)(void *)) {

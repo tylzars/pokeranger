@@ -4,13 +4,14 @@
 #include "main/code_020b2c1c.h"
 #include "main/code_02003260.h"
 #include "main/hsn.h"
+#include "code_020c6950.h"
 
 struct Unk02000b88B;
 
 struct Unk020b0e6cB {
     /* 00 */ void *mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ OSArenaId mUnk_08;
 };
 
 namespace HSN {

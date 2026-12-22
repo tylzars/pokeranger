@@ -8,7 +8,7 @@ typedef void (*SwitchThreadCallback)(OSThread *a, OSThread *b);
 extern "C" {
 #endif
 
-void OSi_IdleThreadProc(void);
+void OSi_IdleThreadProc(void *arg);
 SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback a);
 
 #ifdef __cplusplus

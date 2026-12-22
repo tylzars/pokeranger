@@ -11,7 +11,7 @@ u16 ReadAgbMakerCode(void);
 u16 GetAgbMakerCode(void);
 u32 ReadAgbIdWord(void);
 u32 GetAgbIdWord(void);
-u8 CTRDGi_IsAgbCartridgeAtInit(void);
+BOOL CTRDGi_IsAgbCartridgeAtInit(void);
 s32 IsAgbCartridgeExisting(void);
 
 #ifdef __cplusplus

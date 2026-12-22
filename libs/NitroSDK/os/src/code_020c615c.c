@@ -17,7 +17,7 @@ SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback a) {
     return b;
 }
 
-void OSi_IdleThreadProc(void) {
+void OSi_IdleThreadProc(void *arg) {
     OS_EnableInterrupts();
     for (;;) {
         OS_Halt();

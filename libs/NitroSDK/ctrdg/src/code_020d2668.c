@@ -9,7 +9,7 @@ s32 IsAgbCartridgeExisting(void) {
     return 0;
 }
 
-u8 CTRDGi_IsAgbCartridgeAtInit(void) {
+BOOL CTRDGi_IsAgbCartridgeAtInit(void) {
     CTRDGModuleInfo *m;
 
     m = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;

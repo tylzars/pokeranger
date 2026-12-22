@@ -63,7 +63,7 @@ void InitThread(void) {
     gThreadSystem.mUnk_04 = 0;
     *(u32 *) 0x027fffa0 = (u32) &gThreadSystem;
     SetSwitchThreadCallback(0);
-    CreateThread(&gIdleThread, (void (*)(void *)) OSi_IdleThreadProc, 0, gIdleThreadStack + 50, 200, 31);
+    CreateThread(&gIdleThread, OSi_IdleThreadProc, 0, gIdleThreadStack + 50, 200, 31);
     gIdleThread.mPriority = 32;
     gIdleThread.mState = 1;
 }

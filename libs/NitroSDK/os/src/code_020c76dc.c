@@ -45,7 +45,7 @@ static inline u32 func_020c78e8_inline(void) {
     return OS_DisableInterrupts();
 }
 
-void *OS_AllocFromHeap(s32 id, s32 heap, s32 size) {
+void *OS_AllocFromHeap(OSArenaId id, OSHeapHandle heap, u32 size) {
     u32 enabled = func_020c78e8_inline();
     OSHeapInfo *heapInfo = gHeapInfos[id];
     HeapDesc *hd;
@@ -63,9 +63,9 @@ void *OS_AllocFromHeap(s32 id, s32 heap, s32 size) {
     hd = &heapInfo->mHeapArray[heap];
     freeList = hd->mFree;
     size = size + 32;
-    size = (size + 31U) & ~31;
+    size = ((s32) size + 31) & ~31;
     for (cell = freeList; cell != 0; cell = cell->next) {
-        if (size <= cell->size) {
+        if ((s32) size <= cell->size) {
             break;
         }
     }
@@ -97,7 +97,7 @@ void *OS_AllocFromHeap(s32 id, s32 heap, s32 size) {
     return (u8 *) cell + 32;
 }
 
-void OS_FreeToHeap(s32 id, s32 heap, void *ptr) {
+void OS_FreeToHeap(OSArenaId id, OSHeapHandle heap, void *ptr) {
     HeapDesc *hd;
     u32 enabled = OS_DisableInterrupts();
     OSHeapInfo *heapInfo = gHeapInfos[id];
@@ -111,17 +111,17 @@ void OS_FreeToHeap(s32 id, s32 heap, void *ptr) {
     OS_RestoreInterrupts(enabled);
 }
 
-s32 OS_SetCurrentHeap(s32 id, s32 heap) {
+OSHeapHandle OS_SetCurrentHeap(OSArenaId id, OSHeapHandle heap) {
     u32 enabled = OS_DisableInterrupts();
     OSHeapInfo *heapInfo = gHeapInfos[id];
-    s32 previousHeap = heapInfo->mCurrentHeap;
+    OSHeapHandle previousHeap = heapInfo->mCurrentHeap;
 
     heapInfo->mCurrentHeap = heap;
     OS_RestoreInterrupts(enabled);
     return previousHeap;
 }
 
-void *OS_InitAlloc(s32 id, void *arenaStart, void *arenaEnd, s32 maxHeaps) {
+void *OS_InitAlloc(OSArenaId id, void *arenaStart, void *arenaEnd, s32 maxHeaps) {
     OSHeapInfo *heapInfo = arenaStart;
     s32 i;
     s32 arraySize;
@@ -144,13 +144,13 @@ void *OS_InitAlloc(s32 id, void *arenaStart, void *arenaEnd, s32 maxHeaps) {
     }
 
     heapInfo->mCurrentHeap = -1;
-    heapInfo->mArenaStart = (Unk020c7530N *) ((u32) heapInfo->mHeapArray + arraySize + 31 & ~31);
-    heapInfo->mArenaEnd = (Unk020c7530N *) ((u32) arenaEnd & ~31);
+    heapInfo->mArenaStart = (void *) ((u32) heapInfo->mHeapArray + arraySize + 31 & ~31);
+    heapInfo->mArenaEnd = (void *) ((u32) arenaEnd & ~31);
     OS_RestoreInterrupts(enabled);
     return heapInfo->mArenaStart;
 }
 
-s32 OS_CreateHeap(s32 id, void *start, u8 *end) {
+OSHeapHandle OS_CreateHeap(OSArenaId id, void *start, void *end) {
     u32 enabled = OS_DisableInterrupts();
     OSHeapInfo *heapInfo = gHeapInfos[id];
     HeapDesc *hd;
@@ -159,7 +159,7 @@ s32 OS_CreateHeap(s32 id, void *start, u8 *end) {
     s32 numHeaps;
 
     start = (void *) (((u32) start + 31) & ~31);
-    end = (u8 *) ((u32) end & ~31);
+    end = (void *) ((u32) end & ~31);
     cell = start;
     numHeaps = heapInfo->mNumHeaps;
     i = 0;

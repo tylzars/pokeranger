@@ -2,7 +2,7 @@
 #include "code_020cf4f8.h"
 #include "code_020cf694.h"
 
-void CARD_LockBackup(u32 lockId) {
+void CARD_LockBackup(u16 lockId) {
     LockResource(lockId, 2);
 }
 

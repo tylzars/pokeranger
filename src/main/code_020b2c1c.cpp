@@ -95,7 +95,7 @@ s32 WriteSaveDirectoryIfAsked(SaveWriteJob *jobArg, ...) {
     if (job->mWriteDirectory == 0) {
         return TRUE;
     }
-    if (CARD_GetResultCode() == 0) {
+    if (CARD_GetResultCode() == BACKUP_RESULT_SUCCESS) {
         result = WriteSaveDirectory(gSaveStore);
         if (result == 0) {
             return TRUE;
@@ -636,11 +636,11 @@ s32 GetSaveCopyOffset(SaveStore *store, SaveFileEntry *entry, s32 copy, u8 isMai
 }
 
 s32 GetSaveStoreStatus(SaveStore *store) {
-    s32 cardResult;
+    CARDResult cardResult;
     switch (store->mWriteJob.mState) {
         case SAVE_JOB_IDLE:
             cardResult = CARD_GetResultCode();
-            if (cardResult == 0) {
+            if (cardResult == BACKUP_RESULT_SUCCESS) {
                 return 0;
             }
             switch (store->mWriteJob.mOperation) {

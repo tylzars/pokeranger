@@ -2,6 +2,9 @@
 
 #include "types.h"
 #include "os_alloc.h"
+#include "code_020c6950.h"
+
+typedef s32 OSHeapHandle;
 
 typedef Cell Unk020c7530N;
 
@@ -12,10 +15,10 @@ typedef struct HeapDesc {
 } HeapDesc;
 
 typedef struct OSHeapInfo {
-    /* 00 */ s32 mCurrentHeap;
+    /* 00 */ volatile OSHeapHandle mCurrentHeap;
     /* 04 */ s32 mNumHeaps;
-    /* 08 */ Unk020c7530N *mArenaStart;
-    /* 0c */ Unk020c7530N *mArenaEnd;
+    /* 08 */ void *mArenaStart;
+    /* 0c */ void *mArenaEnd;
     /* 10 */ HeapDesc *mHeapArray;
 } OSHeapInfo;
 

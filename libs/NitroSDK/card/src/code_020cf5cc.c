@@ -25,6 +25,6 @@ u32 IsCardInitialized(void) {
     return gAccessState.mFlag != 0 ? 1 : 0;
 }
 
-u32 CARD_GetResultCode(void) {
-    return gAccessState.mCmd->mResult;
+CARDResult CARD_GetResultCode(void) {
+    return (CARDResult) gAccessState.mCmd->mResult;
 }
