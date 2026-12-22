@@ -21,4 +21,4 @@ public:
     /* 08 */ s32 mUnk_08;
 };
 
-s32 func_02097b48(UnkStruct_02097b48 *a);
+BOOL func_02097b48(UnkStruct_02097b48 *task);

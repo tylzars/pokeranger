@@ -11,42 +11,43 @@
 
 #pragma thumb on
 
-static inline s32 func_02090c44_inline(FSFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 IsYakumonoFileOpen(FSFile *file) {
+    return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-Unk020f4734 *func_02090c44(Unk020f4734 *a) {
-    FSFile f;
-    Unk020b4f84 g;
-    u32 n;
-    void *p;
-    DataFileEntry *q;
-    a->mUnk_00 = 0xa1;
-    data_020f4734 = a;
-    func_020b46d8(&f, "yakumono/yakumono_csv");
-    a->mUnk_10 = func_020b20e8(func_020b4554(&f) * (a != 0 ? 1 : 1));
-    func_020b44a0(&f, a->mUnk_10, 0);
-    DC_FlushRange(a->mUnk_10, func_020b4554(&f));
-    n = func_020b4554(&f);
-    p = a->mUnk_10;
-    func_020b5124(&g);
-    func_020b5148(&g, p, n);
-    q = (DataFileEntry *) func_020b4fb0(&g, "kind_max");
-    if (q != 0) {
-        a->mUnk_00 = q->mOffset;
+// yakumono: the objects placed on a map; their tables come from one csv file
+Unk020f4734 *func_02090c44(Unk020f4734 *tables) {
+    FSFile file;
+    Unk020b4f84 dataFile;
+    u32 size;
+    void *data;
+    DataFileEntry *kindMax;
+    tables->mUnk_00 = 0xa1;
+    data_020f4734 = tables;
+    func_020b46d8(&file, "yakumono/yakumono_csv");
+    tables->mUnk_10 = func_020b20e8(func_020b4554(&file) * (tables != 0 ? 1 : 1));
+    func_020b44a0(&file, tables->mUnk_10, 0);
+    DC_FlushRange(tables->mUnk_10, func_020b4554(&file));
+    size = func_020b4554(&file);
+    data = tables->mUnk_10;
+    func_020b5124(&dataFile);
+    func_020b5148(&dataFile, data, size);
+    kindMax = (DataFileEntry *) func_020b4fb0(&dataFile, "kind_max");
+    if (kindMax != NULL) {
+        tables->mUnk_00 = kindMax->mOffset;
     }
-    a->mUnk_04 = (Unk020f4734B *) func_020b4fb0(&g, "yakumono");
-    a->mUnk_08 = func_020b4fb0(&g, "yakumonolist");
-    a->mUnk_0c = (Unk020f4734E *) func_020b4fb0(&g, "animlist");
-    if (func_02090c44_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    tables->mUnk_04 = (Unk020f4734B *) func_020b4fb0(&dataFile, "yakumono");
+    tables->mUnk_08 = func_020b4fb0(&dataFile, "yakumonolist");
+    tables->mUnk_0c = (YakumonoAnim *) func_020b4fb0(&dataFile, "animlist");
+    if (IsYakumonoFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
-    return a;
+    return tables;
 }
 
-Unk020f4734 *func_02090c28(Unk020f4734 *a) {
-    data_020f4734 = 0;
-    func_020b20b0(a->mUnk_10);
-    a->mUnk_08 = 0;
-    return a;
+Unk020f4734 *func_02090c28(Unk020f4734 *tables) {
+    data_020f4734 = NULL;
+    func_020b20b0(tables->mUnk_10);
+    tables->mUnk_08 = NULL;
+    return tables;
 }

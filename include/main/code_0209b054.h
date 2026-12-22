@@ -4,7 +4,7 @@
 
 struct Unk020f475c;
 
-Vec3 func_0209b054(Unk020f475c *a, s32 b);
+Vec3 func_0209b054(Unk020f475c *mgr, s32 pointId);
 
 typedef struct Unk0209b054B {
     /* 00 */ u16 mUnk_00;

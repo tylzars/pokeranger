@@ -16,4 +16,4 @@ typedef struct Unk02095940 {
     /* 0a */ s16 mUnk_0a;
 } Unk02095940;
 
-void func_02095940(Unk02095940 *p, s32 q);
+void func_02095940(Unk02095940 *channels, s32 channel);

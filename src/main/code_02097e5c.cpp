@@ -4,10 +4,10 @@
 
 #pragma thumb on
 
-void func_02097e5c(MessageBitmap *a, Unk0209a610B b) {
-    a->mUnk_10 = b.mUnk_00;
-    a->mUnk_12 = b.mUnk_04;
-    a->mUnk_11 = b.mUnk_08;
+void func_02097e5c(MessageBitmap *bitmap, Unk0209a610B colors) {
+    bitmap->mUnk_10 = colors.mUnk_00;
+    bitmap->mUnk_12 = colors.mUnk_04;
+    bitmap->mUnk_11 = colors.mUnk_08;
 }
 
 #pragma thumb off

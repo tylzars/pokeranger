@@ -5,4 +5,4 @@
 struct Unk0209a610B;
 class MessageBitmap;
 
-void func_02097e5c(MessageBitmap *a, Unk0209a610B b);
+void func_02097e5c(MessageBitmap *bitmap, Unk0209a610B colors);

@@ -1,54 +1,58 @@
 #include "main/code_0209ade8.h"
 
 #pragma thumb off
+#define CARTRIDGE_DATA_SIZE_ADDRESS 0x8100000
+#define CARTRIDGE_DATA_ADDRESS 0x08100010
 
-u32 data_020edc08[11] = {0x5a50334a, 0x5a50344a, 0x5a50354a, 0x5a50364a, 0x5a50374a, 0x5a52334a,
-                         0x5a52344a, 0x5a52354a, 0x5a52364a, 0x5a52374a, 0};
+u32 gSupportedGameCodes[11] = {0x5a50334a, 0x5a50344a, 0x5a50354a, 0x5a50364a, 0x5a50374a, 0x5a52334a,
+                               0x5a52344a, 0x5a52354a, 0x5a52364a, 0x5a52374a, 0};
 
-s32 func_0209aecc(void) {
+BOOL IsSupportedGameCode(void) {
     u32 i;
-    u32 c;
-    u32 a = GetAgbIdWord();
-    u32 b = ((a & 0xff) << 24) | (((a >> 8) & 0xff) << 16) | (((a >> 16) & 0xff) << 8) | ((a >> 24) & 0xff);
-    for (i = 0; i < (c = data_020edc08[i]); i++) {
-        if (b == c) {
-            return 1;
+    u32 entry;
+    u32 code = GetAgbIdWord();
+    u32 swapped =
+        ((code & 0xff) << 24) | (((code >> 8) & 0xff) << 16) | (((code >> 16) & 0xff) << 8) | ((code >> 24) & 0xff);
+    for (i = 0; i < (entry = gSupportedGameCodes[i]); i++) {
+        if (swapped == entry) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0209ae80(void) {
+BOOL IsSupportedCartridge(void) {
     InitCartridge();
     if (IsAgbCartridgeExisting() == 0) {
-        return 0;
+        return FALSE;
     }
     if (GetAgbMakerCode() != 0x3130) {
-        return 0;
+        return FALSE;
     }
-    return func_0209aecc() != 0 ? 1 : 0;
+    return IsSupportedGameCode() != 0 ? 1 : 0;
 }
 
 u32 func_0209ae50(void) {
-    u32 a;
-    if (func_0209ae80() == 0) {
+    u32 size;
+    if (IsSupportedCartridge() == 0) {
         return 0;
     }
-    ReadCartridge32(0x8100000, &a);
-    return a;
+    ReadCartridge32(0x8100000, &size);
+    return size;
 }
 
-s32 func_0209ade8(u8 *a, s32 b) {
-    s32 c;
-    if (func_0209ae80() == 0) {
-        return 0;
+// the cartridge holds a size word, then that much data
+BOOL func_0209ade8(u8 *dest, s32 size) {
+    s32 result;
+    if (IsSupportedCartridge() == 0) {
+        return FALSE;
     }
-    if (b == 0) {
-        b = func_0209ae50();
+    if (size == 0) {
+        size = func_0209ae50();
     }
-    c = CopyCartridge16(0x08100010, (u32) a, b) != 0 ? 1 : 0;
+    result = CopyCartridge16(0x08100010, (u32) dest, size) != 0 ? 1 : 0;
     if (CTRDG_IsExisting() == 0) {
-        return 0;
+        return FALSE;
     }
-    return c;
+    return result;
 }

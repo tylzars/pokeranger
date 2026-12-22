@@ -6,22 +6,22 @@
 
 #pragma thumb on
 
-s32 func_0209ab90(u32 a) {
-    switch (a) {
+BOOL func_0209ab90(u32 bgIndex) {
+    switch (bgIndex) {
         case 0:
         case 1:
         case 2:
         case 3:
         case 8:
-            return 1;
+            return TRUE;
         case 4:
         case 5:
         case 6:
         case 7:
         case 9:
-            return 0;
+            return FALSE;
         default:
-            return 1;
+            return TRUE;
     }
 }
 
@@ -30,18 +30,18 @@ s32 func_0209ab90(u32 a) {
 
 #pragma thumb on
 
-Unk020b5214B **func_0209ab3c(u32 a, u32 b) {
-    switch (a) {
+Unk020b5214B **func_0209ab3c(u32 bgIndex, u32 size) {
+    switch (bgIndex) {
         case 0:
         case 1:
         case 2:
         case 3:
-            return (Unk020b5214B **) func_0201c9b8(data_020f18bc, a, b, 0x20);
+            return (Unk020b5214B **) func_0201c9b8(data_020f18bc, bgIndex, size, 0x20);
         case 4:
         case 5:
         case 6:
         case 7:
-            return (Unk020b5214B **) func_0201c9a8(data_020f18bc, a - 4, b, 0x20);
+            return (Unk020b5214B **) func_0201c9a8(data_020f18bc, bgIndex - 4, size, 0x20);
         case 8:
         case 9:
         default:
@@ -54,19 +54,19 @@ Unk020b5214B **func_0209ab3c(u32 a, u32 b) {
 
 #pragma thumb on
 
-void func_0209aaf8(u32 a, Unk020b5214B **b) {
-    switch (a) {
+void func_0209aaf8(u32 bgIndex, Unk020b5214B **block) {
+    switch (bgIndex) {
         case 0:
         case 1:
         case 2:
         case 3:
-            func_0201c970(data_020f18bc, b);
+            func_0201c970(data_020f18bc, block);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
-            func_0201c968(data_020f18bc, b);
+            func_0201c968(data_020f18bc, block);
             break;
         case 8:
         case 9:

@@ -5,8 +5,8 @@
 
 Unk02096248::Unk02096248() {
     mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_0a = 0;
+    mUnk_04 = NULL;
+    mUnk_0a = FALSE;
     mUnk_0b = 0;
     mUnk_0c = 0;
     mUnk_0d = 0;
@@ -24,7 +24,7 @@ Unk02096248::Unk02096248() {
 #pragma thumb on
 
 Unk02096248::~Unk02096248() {
-    if (mUnk_0a != 0) {
+    if (mUnk_0a != FALSE) {
         func_020b20b0(mUnk_04);
     }
 }

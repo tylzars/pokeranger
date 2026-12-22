@@ -3,81 +3,81 @@
 
 #pragma thumb off
 
-Unk02095d48B *func_02096208(Unk02095d48B *a) {
-    if (a->mUnk_04) {
-        func_02095d48(a->mUnk_14, a);
+PaletteVramEntry *ClearPaletteVramEntry(PaletteVramEntry *entry) {
+    if (entry->mIsExtended) {
+        UnlinkExtPaletteVramEntry(entry->mMgr, entry);
     } else {
-        func_02095da0(a->mUnk_14, a);
+        UnlinkPaletteVramEntry(entry->mMgr, entry);
     }
-    a->mUnk_00 = 0;
-    return a;
+    entry->mBlock = NULL;
+    return entry;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-Unk020961bc *func_020961bc(Unk020961bc *a) {
-    Unk02095d48B *b = a->mUnk_04;
-    if (b != 0) {
-        if (b->mUnk_0c != 0) {
-            b->mUnk_0c--;
+Unk020961bc *func_020961bc(Unk020961bc *ref) {
+    PaletteVramEntry *entry = ref->mUnk_04;
+    if (entry != NULL) {
+        if (entry->mRefCount != 0) {
+            entry->mRefCount--;
         }
-        if (b->mUnk_0c == 0) {
-            func_02095df8(a->mUnk_00, a->mUnk_04);
+        if (entry->mRefCount == 0) {
+            FreePaletteVramEntry(ref->mUnk_00, ref->mUnk_04);
         }
     }
-    a->mUnk_04 = 0;
-    return a;
+    ref->mUnk_04 = NULL;
+    return ref;
 }
 #pragma thumb on
 
 #pragma thumb off
 
 ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
-    mUnk_000c.mStart = 0;
-    mUnk_000c.mEnd = 0;
-    mUnk_000c.mHead = 0;
-    mUnk_000c.mTail = 0;
-    mUnk_001c.mStart = 0;
-    mUnk_001c.mEnd = 0;
-    mUnk_001c.mHead = 0;
-    mUnk_001c.mTail = 0;
-    mUnk_002c.mStart = 0;
-    mUnk_002c.mEnd = 0;
-    mUnk_002c.mHead = 0;
-    mUnk_002c.mTail = 0;
-    if (mUnk_000c.mHead != 0) {
-        NopBlockHeap((Unk020b51f8 *) &mUnk_000c);
+    mVramHeap.mStart = 0;
+    mVramHeap.mEnd = 0;
+    mVramHeap.mHead = NULL;
+    mVramHeap.mTail = NULL;
+    mExtVramHeap.mStart = 0;
+    mExtVramHeap.mEnd = 0;
+    mExtVramHeap.mHead = NULL;
+    mExtVramHeap.mTail = NULL;
+    mNodeHeap.mStart = 0;
+    mNodeHeap.mEnd = 0;
+    mNodeHeap.mHead = NULL;
+    mNodeHeap.mTail = NULL;
+    if (mVramHeap.mHead != NULL) {
+        NopBlockHeap((Unk020b51f8 *) &mVramHeap);
     }
-    mUnk_000c.mStart = 0;
-    mUnk_000c.mEnd = 512;
-    if (mUnk_001c.mHead != 0) {
-        NopBlockHeap((Unk020b51f8 *) &mUnk_001c);
+    mVramHeap.mStart = 0;
+    mVramHeap.mEnd = 512;
+    if (mExtVramHeap.mHead != NULL) {
+        NopBlockHeap((Unk020b51f8 *) &mExtVramHeap);
     }
-    mUnk_001c.mStart = 0;
-    mUnk_001c.mEnd = 0x2000;
-    mUnk_0004 = 0;
-    mUnk_0008 = 0;
-    if (mUnk_002c.mHead != 0) {
-        NopBlockHeap((Unk020b51f8 *) &mUnk_002c);
+    mExtVramHeap.mStart = 0;
+    mExtVramHeap.mEnd = 0x2000;
+    mFirstEntry = 0;
+    mFirstExtEntry = 0;
+    if (mNodeHeap.mHead != NULL) {
+        NopBlockHeap((Unk020b51f8 *) &mNodeHeap);
     }
-    mUnk_002c.mStart = 0;
-    mUnk_002c.mEnd = 128;
-    Unk020b5214B *q = mUnk_003c;
+    mNodeHeap.mStart = 0;
+    mNodeHeap.mEnd = 128;
+    Unk020b5214B *q = mNodes;
     for (s32 i = 0; i < 128; i++, q++) {
-        AllocHeapBlockFromStart(&mUnk_002c, q, 1, 1);
+        AllocHeapBlockFromStart(&mNodeHeap, q, 1, 1);
     }
-    Unk02096064B *p = mUnk_0a3c;
+    Unk02096064B *p = mEntries;
     for (s32 i = 0; i < 128; i++, p++) {
-        if (p != 0) {
+        if (p != NULL) {
             p->mUnk_00 = 0;
             p->mUnk_0c = 0;
             p->mUnk_14 = this;
         }
     }
-    Unk02096064C *r = mUnk_1a3c;
+    Unk02096064C *r = mRefs;
     for (s32 i = 0; i < 128; i++, r++) {
-        if (r != 0) {
+        if (r != NULL) {
             r->mUnk_00 = this;
             r->mUnk_04 = 0;
         }
@@ -87,157 +87,157 @@ ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
 
 #pragma thumb off
 
-Unk02095ff4C *func_0209602c(Unk02095ff4 *p) {
+Unk02095ff4C *FindFreePaletteVramEntry(Unk02095ff4 *mgr) {
     s32 i;
-    Unk02095ff4C *e = p->mUnk_0a3c;
-    for (i = 0; i < 128; e++, i++) {
-        if (e->mUnk_00 == 0) {
-            return e;
+    Unk02095ff4C *entry = mgr->mUnk_0a3c;
+    for (i = 0; i < 128; entry++, i++) {
+        if (entry->mUnk_00 == 0) {
+            return entry;
         }
     }
-    return 0;
+    return NULL;
 }
 
-Unk02095ff4B *func_02095ff4(Unk02095ff4 *p) {
+Unk02095ff4B *FindFreePaletteVramRef(Unk02095ff4 *mgr) {
     s32 i;
-    Unk02095ff4B *e = p->mUnk_1a3c;
-    for (i = 0; i < 128; e++, i++) {
-        if (e->mUnk_04 == 0) {
-            return e;
+    Unk02095ff4B *ref = mgr->mUnk_1a3c;
+    for (i = 0; i < 128; ref++, i++) {
+        if (ref->mUnk_04 == 0) {
+            return ref;
         }
     }
-    return 0;
+    return NULL;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-Unk02095ff4B *func_02095e3c(Unk02095df8 *a, signed char *b, s32 c, u32 d) {
-    Unk02095d48B *f;
-    s32 e = 0;
-    Unk020b5214B *h;
-    Unk020b5214B *k;
-    signed char *p;
-    signed char *q;
+Unk02095ff4B *func_02095e3c(Unk02095df8 *mgr, signed char *data, s32 colorCount, u32 size) {
+    PaletteVramEntry *entry;
+    s32 isExt = 0;
+    Unk020b5214B *node;
+    Unk020b5214B *block;
+    signed char *other;
+    signed char *wanted;
     u32 i;
-    if (c == 0x100) {
-        if (a->func_v0() != 0) {
-            e = 1;
+    if (colorCount == 0x100) {
+        if (mgr->func_v0() != 0) {
+            isExt = 1;
         }
     }
-    f = 0;
-    if (b != 0) {
-        f = (e != 0) ? (a->mUnk_08) : (a->mUnk_04);
-        for (; f != 0; f = f->mUnk_1c) {
-            p = f->mUnk_10;
-            if (p == b) {
+    entry = NULL;
+    if (data != NULL) {
+        entry = (isExt != 0) ? (mgr->mUnk_08) : (mgr->mUnk_04);
+        for (; entry != NULL; entry = entry->mNext) {
+            other = entry->mData;
+            if (other == data) {
                 break;
             }
-            if (p != 0 && f->mUnk_08 == d) {
-                q = b;
-                for (i = 0; i < d; i++) {
-                    if (*(p++) != *(q++)) {
+            if (other != NULL && entry->mSize == size) {
+                wanted = data;
+                for (i = 0; i < size; i++) {
+                    if (*(other++) != *(wanted++)) {
                         break;
                     }
                 }
 
-                if (i == d) {
+                if (i == size) {
                     break;
                 }
             }
         }
     }
-    if (f == 0) {
-        f = (Unk02095d48B *) func_0209602c((Unk02095ff4 *) a);
-        if (f == 0) {
-            return 0;
+    if (entry == NULL) {
+        entry = (PaletteVramEntry *) FindFreePaletteVramEntry((Unk02095ff4 *) mgr);
+        if (entry == NULL) {
+            return NULL;
         }
-        h = a->mUnk_2c.mHead;
-        if (h == 0) {
-            return 0;
+        node = mgr->mUnk_2c.mHead;
+        if (node == NULL) {
+            return NULL;
         }
-        RemoveHeapBlock(h);
-        if (e != 0) {
-            k = AllocHeapBlockFromStart(&a->mUnk_1c, h, d, c * 2);
-            if (k == 0) {
-                AllocHeapBlockFromStart(&a->mUnk_2c, h, 1, 1);
-                return 0;
+        RemoveHeapBlock(node);
+        if (isExt != 0) {
+            block = AllocHeapBlockFromStart(&mgr->mUnk_1c, node, size, colorCount * 2);
+            if (block == NULL) {
+                AllocHeapBlockFromStart(&mgr->mUnk_2c, node, 1, 1);
+                return NULL;
             }
-            func_02095d7c((Unk02095d48 *) a, f);
+            LinkExtPaletteVramEntry((Unk02095d48 *) mgr, entry);
         } else {
-            k = AllocHeapBlockFromStart(&a->mUnk_0c, h, d, c * 2);
-            if (k == 0) {
-                AllocHeapBlockFromStart(&a->mUnk_2c, h, 1, 1);
-                return 0;
+            block = AllocHeapBlockFromStart(&mgr->mUnk_0c, node, size, colorCount * 2);
+            if (block == NULL) {
+                AllocHeapBlockFromStart(&mgr->mUnk_2c, node, 1, 1);
+                return NULL;
             }
-            func_02095dd4((Unk02095d48 *) a, f);
+            LinkPaletteVramEntry((Unk02095d48 *) mgr, entry);
         }
-        f->mUnk_04 = e;
-        f->mUnk_00 = k;
-        f->mUnk_05 = c;
-        f->mUnk_10 = b;
-        f->mUnk_08 = d;
+        entry->mIsExtended = isExt;
+        entry->mBlock = block;
+        entry->mColorCount = colorCount;
+        entry->mData = data;
+        entry->mSize = size;
     }
-    if (f->mUnk_0c < 0xffffffff) {
-        f->mUnk_0c = f->mUnk_0c + 1;
+    if (entry->mRefCount < 0xffffffff) {
+        entry->mRefCount = entry->mRefCount + 1;
     }
     {
-        Unk02095ff4B *r = func_02095ff4((Unk02095ff4 *) a);
-        r->mUnk_04 = (s32) f;
-        return r;
+        Unk02095ff4B *ref = FindFreePaletteVramRef((Unk02095ff4 *) mgr);
+        ref->mUnk_04 = (s32) entry;
+        return ref;
     }
 }
 
-void func_02095df8(Unk02095df8 *a, Unk02095d48B *b) {
-    if (b->mUnk_00 != 0) {
-        RemoveHeapBlock(b->mUnk_00);
-        AllocHeapBlockFromStart(&a->mUnk_2c, b->mUnk_00, 1, 1);
+void FreePaletteVramEntry(Unk02095df8 *mgr, PaletteVramEntry *entry) {
+    if (entry->mBlock != NULL) {
+        RemoveHeapBlock(entry->mBlock);
+        AllocHeapBlockFromStart(&mgr->mUnk_2c, entry->mBlock, 1, 1);
     }
-    func_02096208(b);
+    ClearPaletteVramEntry(entry);
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void func_02095dd4(Unk02095d48 *p, Unk02095d48B *q) {
-    q->mUnk_1c = p->mUnk_04;
-    q->mUnk_18 = 0;
-    if (q->mUnk_1c != 0) {
-        q->mUnk_1c->mUnk_18 = q;
+void LinkPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry) {
+    entry->mNext = mgr->mUnk_04;
+    entry->mPrev = NULL;
+    if (entry->mNext != NULL) {
+        entry->mNext->mPrev = entry;
     }
-    p->mUnk_04 = q;
+    mgr->mUnk_04 = entry;
 }
 
-void func_02095da0(Unk02095d48 *p, Unk02095d48B *q) {
-    if (q->mUnk_1c != 0) {
-        q->mUnk_1c->mUnk_18 = q->mUnk_18;
+void UnlinkPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry) {
+    if (entry->mNext != NULL) {
+        entry->mNext->mPrev = entry->mPrev;
     }
-    if (q->mUnk_18 != 0) {
-        q->mUnk_18->mUnk_1c = q->mUnk_1c;
+    if (entry->mPrev != NULL) {
+        entry->mPrev->mNext = entry->mNext;
     }
-    if (p->mUnk_04 == q) {
-        p->mUnk_04 = q->mUnk_1c;
+    if (mgr->mUnk_04 == entry) {
+        mgr->mUnk_04 = entry->mNext;
     }
 }
 
-void func_02095d7c(Unk02095d48 *p, Unk02095d48B *q) {
-    q->mUnk_1c = p->mUnk_08;
-    q->mUnk_18 = 0;
-    if (q->mUnk_1c != 0) {
-        q->mUnk_1c->mUnk_18 = q;
+void LinkExtPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry) {
+    entry->mNext = mgr->mUnk_08;
+    entry->mPrev = NULL;
+    if (entry->mNext != NULL) {
+        entry->mNext->mPrev = entry;
     }
-    p->mUnk_08 = q;
+    mgr->mUnk_08 = entry;
 }
 
-void func_02095d48(Unk02095d48 *p, Unk02095d48B *q) {
-    if (q->mUnk_1c != 0) {
-        q->mUnk_1c->mUnk_18 = q->mUnk_18;
+void UnlinkExtPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry) {
+    if (entry->mNext != NULL) {
+        entry->mNext->mPrev = entry->mPrev;
     }
-    if (q->mUnk_18 != 0) {
-        q->mUnk_18->mUnk_1c = q->mUnk_1c;
+    if (entry->mPrev != NULL) {
+        entry->mPrev->mNext = entry->mNext;
     }
-    if (p->mUnk_08 == q) {
-        p->mUnk_08 = q->mUnk_1c;
+    if (mgr->mUnk_08 == entry) {
+        mgr->mUnk_08 = entry->mNext;
     }
 }
 #pragma thumb on

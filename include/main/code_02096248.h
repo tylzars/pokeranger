@@ -139,6 +139,7 @@ public:
     /* 0f8 */ Unk02096248E mUnk_f8[16];
 };
 
+#define TEXT_PRINTER_NO_WRAP 1
 struct Unk02096248 {
     Unk02096248();
     ~Unk02096248();
@@ -167,33 +168,33 @@ struct Unk02096248 {
     /* 0x20 */ Unk02096248B *mUnk_20;
 };
 
-u8 func_02096248(Unk02096248 *a, s32 b);
-u8 *func_02096264(Unk02096248 *a, s32 b);
-void func_02096278(Unk02096248 *a);
-void func_02096468(Unk02096248 *a, Unk02096248B *b);
-void func_020965e8(Unk02096248 *a, u8 b, u8 c);
-void func_020965f8(Unk02096248 *a, u8 b, u8 c);
-void func_02096608(Unk02096248 *a, u8 b, u8 c, u8 d);
+u8 func_02096248(Unk02096248 *printer, s32 code);
+u8 *GetGlyphImage(Unk02096248 *printer, s32 code);
+void ScrollTextUpOneRow(Unk02096248 *printer);
+void func_02096468(Unk02096248 *printer, Unk02096248B *font);
+void func_020965e8(Unk02096248 *printer, u8 charSpacing, u8 lineSpacing);
+void func_020965f8(Unk02096248 *printer, u8 x, u8 y);
+void func_02096608(Unk02096248 *printer, u8 textColor, u8 secondColor, u8 backColor);
 
-void func_020962e4(Unk02096248 *a, s32 b);
+void DrawTextGlyph(Unk02096248 *printer, s32 code);
 
-void func_02096418(Unk02096248 *a, s32 b);
+void PrintCharWithWrap(Unk02096248 *printer, s32 code);
 
-u16 func_02096478(Unk02096248 *a, u16 *b);
-void func_020964d4(Unk02096248 *a);
+u16 GetTextLineWidth(Unk02096248 *printer, u16 *text);
+void func_020964d4(Unk02096248 *printer);
 
-void func_020964f8(Unk02096248 *a);
+void func_020964f8(Unk02096248 *printer);
 
-void func_02096524(Unk02096248 *a);
+void func_02096524(Unk02096248 *printer);
 
-void func_0209654c(Unk02096248 *a, s32 b);
+void func_0209654c(Unk02096248 *printer, s32 code);
 
-void func_02096568(Unk02096248 *a, u16 *b);
+void func_02096568(Unk02096248 *printer, u16 *text);
 
-void func_02096594(Unk02096248 *a, u16 *b);
+void func_02096594(Unk02096248 *printer, u16 *text);
 
-void func_020965c8(Unk02096248 *a, u16 *b);
+void func_020965c8(Unk02096248 *printer, u16 *text);
 
-void func_020965f0(Unk02096248 *a, u8 b, u8 c);
+void func_020965f0(Unk02096248 *printer, u8 x, u8 y);
 
-void func_02096610(Unk02096248 *a, u8 b, u8 c, u32 *d);
+void func_02096610(Unk02096248 *printer, u8 tileWidth, u8 tileHeight, u32 *pixels);

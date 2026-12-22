@@ -3,8 +3,8 @@
 #include "types.h"
 #include "main/code_02092d04.h"
 
-Unk02092d04L *func_02092260(Yakumono *a, s32 b);
-void func_020922dc(Yakumono *a);
-void func_0209248c(Billboard *a, s32 b, s32 c);
+Unk02092d04L *func_02092260(Yakumono *yakumono, s32 entryId);
+void func_020922dc(Yakumono *yakumono);
+void DrawBillboardOutline(Billboard *billboard, s32 outlinePalette, s32 offset);
 
-void func_02092c24(Yakumono *a);
+void func_02092c24(Yakumono *yakumono);

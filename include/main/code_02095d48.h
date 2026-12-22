@@ -5,29 +5,30 @@
 
 struct Unk02095d48;
 
-typedef struct Unk02095d48B {
-    /* 00 */ Unk020b5214B *mUnk_00;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
+typedef struct PaletteVramEntry {
+    /* 00 */ Unk020b5214B *mBlock;
+    /* 04 */ u8 mIsExtended;
+// 256 is stored as 0
+    /* 05 */ u8 mColorCount;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ signed char *mUnk_10;
-    /* 14 */ struct Unk02095d48 *mUnk_14;
-    /* 18 */ struct Unk02095d48B *mUnk_18;
-    /* 1c */ struct Unk02095d48B *mUnk_1c;
-} Unk02095d48B;
+    /* 08 */ s32 mSize;
+    /* 0c */ u32 mRefCount;
+    /* 10 */ signed char *mData;
+    /* 14 */ struct Unk02095d48 *mMgr;
+    /* 18 */ struct PaletteVramEntry *mPrev;
+    /* 1c */ struct PaletteVramEntry *mNext;
+} PaletteVramEntry;
 
 typedef struct Unk02095d48 {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk02095d48B *mUnk_04;
-    /* 08 */ Unk02095d48B *mUnk_08;
+    /* 04 */ PaletteVramEntry *mUnk_04;
+    /* 08 */ PaletteVramEntry *mUnk_08;
 } Unk02095d48;
 
-void func_02095d48(Unk02095d48 *p, Unk02095d48B *q);
-void func_02095d7c(Unk02095d48 *p, Unk02095d48B *q);
-void func_02095da0(Unk02095d48 *p, Unk02095d48B *q);
-void func_02095dd4(Unk02095d48 *p, Unk02095d48B *q);
+void UnlinkExtPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry);
+void LinkExtPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry);
+void UnlinkPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry);
+void LinkPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry);
 
 typedef struct Unk02095ff4B {
     /* 00 */ s32 mUnk_00;
@@ -45,22 +46,22 @@ typedef struct Unk02095ff4 {
     /* 1a3c */ Unk02095ff4B mUnk_1a3c[128];
 } Unk02095ff4;
 
-Unk02095ff4B *func_02095ff4(Unk02095ff4 *p);
-Unk02095ff4C *func_0209602c(Unk02095ff4 *p);
+Unk02095ff4B *FindFreePaletteVramRef(Unk02095ff4 *mgr);
+Unk02095ff4C *FindFreePaletteVramEntry(Unk02095ff4 *mgr);
 
 class Unk02095df8 {
 public:
     virtual s32 func_v0();
 
-    /* 0x04 */ Unk02095d48B *mUnk_04;
-    /* 0x08 */ Unk02095d48B *mUnk_08;
+    /* 0x04 */ PaletteVramEntry *mUnk_04;
+    /* 0x08 */ PaletteVramEntry *mUnk_08;
     /* 0x0c */ BlockHeap mUnk_0c;
     /* 0x1c */ BlockHeap mUnk_1c;
     /* 0x2c */ BlockHeap mUnk_2c;
 };
 
-void func_02095df8(Unk02095df8 *a, Unk02095d48B *b);
-Unk02095ff4B *func_02095e3c(Unk02095df8 *a, signed char *b, s32 c, u32 d);
+void FreePaletteVramEntry(Unk02095df8 *mgr, PaletteVramEntry *entry);
+Unk02095ff4B *func_02095e3c(Unk02095df8 *mgr, signed char *data, s32 colorCount, u32 size);
 
 class ObjPlttVramMgrBase;
 
@@ -84,21 +85,21 @@ public:
     ~ObjPlttVramMgrBase() {}
     virtual s32 func_v0() = 0;
 
-    /* 0004 */ s32 mUnk_0004;
-    /* 0008 */ s32 mUnk_0008;
-    /* 000c */ BlockHeap mUnk_000c;
-    /* 001c */ BlockHeap mUnk_001c;
-    /* 002c */ BlockHeap mUnk_002c;
-    /* 003c */ Unk020b5214B mUnk_003c[128];
-    /* 0a3c */ Unk02096064B mUnk_0a3c[128];
-    /* 1a3c */ Unk02096064C mUnk_1a3c[128];
+    /* 0004 */ s32 mFirstEntry;
+    /* 0008 */ s32 mFirstExtEntry;
+    /* 000c */ BlockHeap mVramHeap;
+    /* 001c */ BlockHeap mExtVramHeap;
+    /* 002c */ BlockHeap mNodeHeap;
+    /* 003c */ Unk020b5214B mNodes[128];
+    /* 0a3c */ Unk02096064B mEntries[128];
+    /* 1a3c */ Unk02096064C mRefs[128];
 };
 
 struct Unk020961bc {
     /* 0x00 */ Unk02095df8 *mUnk_00;
-    /* 0x04 */ Unk02095d48B *mUnk_04;
+    /* 0x04 */ PaletteVramEntry *mUnk_04;
 };
 
-Unk020961bc *func_020961bc(Unk020961bc *a);
+Unk020961bc *func_020961bc(Unk020961bc *ref);
 
-Unk02095d48B *func_02096208(Unk02095d48B *a);
+PaletteVramEntry *ClearPaletteVramEntry(PaletteVramEntry *entry);

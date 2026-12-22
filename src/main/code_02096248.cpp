@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-static const u32 data_020de548[256] = {
+static const u32 gByteToNibbles[256] = {
     0x00000000, 0x10000000, 0x01000000, 0x11000000, 0x00100000, 0x10100000, 0x01100000, 0x11100000, 0x00010000,
     0x10010000, 0x01010000, 0x11010000, 0x00110000, 0x10110000, 0x01110000, 0x11110000, 0x00001000, 0x10001000,
     0x01001000, 0x11001000, 0x00101000, 0x10101000, 0x01101000, 0x11101000, 0x00011000, 0x10011000, 0x01011000,
@@ -36,34 +36,34 @@ static const u32 data_020de548[256] = {
     0x00111111, 0x10111111, 0x01111111, 0x11111111,
 };
 
-void func_02096610(Unk02096248 *a, u8 b, u8 c, u32 *d) {
-    a->mUnk_14 = b;
-    a->mUnk_15 = c;
-    a->mUnk_16 = b << 3;
-    a->mUnk_18 = c << 3;
-    a->mUnk_08 = (b * c) << 5;
-    if (d != 0) {
-        a->mUnk_04 = d;
-        a->mUnk_0a = 0;
+void func_02096610(Unk02096248 *printer, u8 tileWidth, u8 tileHeight, u32 *pixels) {
+    printer->mUnk_14 = tileWidth;
+    printer->mUnk_15 = tileHeight;
+    printer->mUnk_16 = tileWidth << 3;
+    printer->mUnk_18 = tileHeight << 3;
+    printer->mUnk_08 = (tileWidth * tileHeight) << 5;
+    if (pixels != NULL) {
+        printer->mUnk_04 = pixels;
+        printer->mUnk_0a = FALSE;
     } else {
-        a->mUnk_04 = (u32 *) func_020b20e8(a->mUnk_08);
-        a->mUnk_0a = 1;
+        printer->mUnk_04 = (u32 *) func_020b20e8(printer->mUnk_08);
+        printer->mUnk_0a = TRUE;
     }
 }
 
 #pragma thumb on
 
-void func_02096608(Unk02096248 *a, u8 b, u8 c, u8 d) {
-    a->mUnk_11 = b;
-    a->mUnk_12 = c;
-    a->mUnk_13 = d;
+void func_02096608(Unk02096248 *printer, u8 textColor, u8 secondColor, u8 backColor) {
+    printer->mUnk_11 = textColor;
+    printer->mUnk_12 = secondColor;
+    printer->mUnk_13 = backColor;
 }
 
-void func_020965f8(Unk02096248 *a, u8 b, u8 c) {
-    a->mUnk_0b = b;
-    a->mUnk_0d = a->mUnk_0b;
-    a->mUnk_0c = c;
-    a->mUnk_0e = a->mUnk_0c;
+void func_020965f8(Unk02096248 *printer, u8 x, u8 y) {
+    printer->mUnk_0b = x;
+    printer->mUnk_0d = printer->mUnk_0b;
+    printer->mUnk_0c = y;
+    printer->mUnk_0e = printer->mUnk_0c;
 }
 
 #pragma thumb off
@@ -71,16 +71,16 @@ void func_020965f8(Unk02096248 *a, u8 b, u8 c) {
 
 #pragma thumb on
 
-void func_020965f0(Unk02096248 *a, u8 b, u8 c) {
-    a->mUnk_0b = b;
-    a->mUnk_0c = c;
+void func_020965f0(Unk02096248 *printer, u8 x, u8 y) {
+    printer->mUnk_0b = x;
+    printer->mUnk_0c = y;
 }
 
 #pragma thumb on
 
-void func_020965e8(Unk02096248 *a, u8 b, u8 c) {
-    a->mUnk_0f = b;
-    a->mUnk_10 = c;
+void func_020965e8(Unk02096248 *printer, u8 charSpacing, u8 lineSpacing) {
+    printer->mUnk_0f = charSpacing;
+    printer->mUnk_10 = lineSpacing;
 }
 
 #pragma thumb off
@@ -88,113 +88,113 @@ void func_020965e8(Unk02096248 *a, u8 b, u8 c) {
 
 #pragma thumb on
 
-void func_020965c8(Unk02096248 *a, u16 *b) {
-    if (b != 0) {
-        while (*b != 0) {
-            func_0209654c(a, *b);
-            b++;
+void func_020965c8(Unk02096248 *printer, u16 *text) {
+    if (text != NULL) {
+        while (*text != 0) {
+            func_0209654c(printer, *text);
+            text++;
         }
     }
 }
 
 #pragma thumb on
 
-void func_02096594(Unk02096248 *a, u16 *b) {
-    u16 c;
+void func_02096594(Unk02096248 *printer, u16 *text) {
+    u16 width;
 
-    if (b != 0) {
-        c = func_02096478(a, b);
-        if (c >= a->mUnk_16) {
-            a->mUnk_0b = 0;
+    if (text != NULL) {
+        width = GetTextLineWidth(printer, text);
+        if (width >= printer->mUnk_16) {
+            printer->mUnk_0b = 0;
         } else {
-            a->mUnk_0b = (a->mUnk_16 - c) / 2;
+            printer->mUnk_0b = (printer->mUnk_16 - width) / 2;
         }
-        func_020965c8(a, b);
+        func_020965c8(printer, text);
     }
 }
 
 #pragma thumb on
 
-void func_02096568(Unk02096248 *a, u16 *b) {
-    u16 c;
+void func_02096568(Unk02096248 *printer, u16 *text) {
+    u16 width;
 
-    if (b != 0) {
-        c = func_02096478(a, b);
-        if (c >= a->mUnk_16) {
-            a->mUnk_0b = 0;
+    if (text != NULL) {
+        width = GetTextLineWidth(printer, text);
+        if (width >= printer->mUnk_16) {
+            printer->mUnk_0b = 0;
         } else {
-            a->mUnk_0b = a->mUnk_16 - c;
+            printer->mUnk_0b = printer->mUnk_16 - width;
         }
-        func_020965c8(a, b);
+        func_020965c8(printer, text);
     }
 }
 
 #pragma thumb on
 
-void func_0209654c(Unk02096248 *a, s32 b) {
-    if (b != 0) {
-        if (b == 10) {
-            func_020964f8(a);
+void func_0209654c(Unk02096248 *printer, s32 code) {
+    if (code != NULL) {
+        if (code == '\n') {
+            func_020964f8(printer);
         } else {
-            func_02096418(a, b);
+            PrintCharWithWrap(printer, code);
         }
     }
 }
 
 #pragma thumb on
 
-void func_02096524(Unk02096248 *a) {
-    vu32 m = a->mUnk_13 * 0x11111111;
-    MIi_CpuClearFast(m, a->mUnk_04, a->mUnk_08);
-    a->mUnk_0b = a->mUnk_0d;
-    a->mUnk_0c = a->mUnk_0e;
+void func_02096524(Unk02096248 *printer) {
+    vu32 fill = printer->mUnk_13 * 0x11111111;
+    MIi_CpuClearFast(fill, printer->mUnk_04, printer->mUnk_08);
+    printer->mUnk_0b = printer->mUnk_0d;
+    printer->mUnk_0c = printer->mUnk_0e;
 }
 
 #pragma thumb on
 
-void func_020964f8(Unk02096248 *a) {
-    a->mUnk_0b = a->mUnk_0d;
-    if (a->mUnk_0c + a->mUnk_1b < a->mUnk_18 - a->mUnk_1b) {
-        a->mUnk_0c += a->mUnk_1b + a->mUnk_10;
+void func_020964f8(Unk02096248 *printer) {
+    printer->mUnk_0b = printer->mUnk_0d;
+    if (printer->mUnk_0c + printer->mUnk_1b < printer->mUnk_18 - printer->mUnk_1b) {
+        printer->mUnk_0c += printer->mUnk_1b + printer->mUnk_10;
     } else {
-        a->mUnk_1c = a->mUnk_1b + a->mUnk_10;
-        func_020964d4(a);
+        printer->mUnk_1c = printer->mUnk_1b + printer->mUnk_10;
+        func_020964d4(printer);
     }
 }
 
 #pragma thumb on
 
-void func_020964d4(Unk02096248 *a) {
-    while (a->mUnk_1c != 0) {
-        func_02096278(a);
-        a->mUnk_1c--;
+void func_020964d4(Unk02096248 *printer) {
+    while (printer->mUnk_1c != 0) {
+        ScrollTextUpOneRow(printer);
+        printer->mUnk_1c--;
     }
 }
 
-u16 func_02096478(Unk02096248 *a, u16 *b) {
-    u16 c;
-    if (b == 0) {
+u16 GetTextLineWidth(Unk02096248 *printer, u16 *text) {
+    u16 width;
+    if (text == NULL) {
         return 0;
     }
-    c = 0;
-    if (a->mUnk_00 & 2) {
-        for (; *b != 0 && *b != 10; b++) {
-            c = c + (a->mUnk_1a + a->mUnk_0f);
+    width = 0;
+    if (printer->mUnk_00 & 2) {
+        for (; *text != 0 && *text != '\n'; text++) {
+            width = width + (printer->mUnk_1a + printer->mUnk_0f);
         }
     } else {
-        for (; *b != 0 && *b != 10; b++) {
-            c = c + (a->mUnk_0f + func_02096248(a, *b));
+        for (; *text != 0 && *text != '\n'; text++) {
+            width = width + (printer->mUnk_0f + func_02096248(printer, *text));
         }
     }
-    return c - a->mUnk_0f;
+    return width - printer->mUnk_0f;
 }
 
 #pragma thumb on
 
-void func_02096468(Unk02096248 *a, Unk02096248B *b) {
-    a->mUnk_20 = b;
-    a->mUnk_1a = a->mUnk_20->mUnk_08;
-    a->mUnk_1b = a->mUnk_20->mUnk_09;
+void func_02096468(Unk02096248 *printer, Unk02096248B *font) {
+    printer->mUnk_20 = font;
+    printer->mUnk_1a = printer->mUnk_20->mUnk_08;
+    printer->mUnk_1b = printer->mUnk_20->mUnk_09;
 }
 
 #pragma thumb off
@@ -202,108 +202,110 @@ void func_02096468(Unk02096248 *a, Unk02096248B *b) {
 
 #pragma thumb on
 
-void func_02096418(Unk02096248 *a, s32 b) {
-    u8 c;
+void PrintCharWithWrap(Unk02096248 *printer, s32 code) {
+    u8 width;
 
-    if ((a->mUnk_00 & 2) != 0) {
-        c = a->mUnk_1a;
+    if ((printer->mUnk_00 & 2) != 0) {
+        width = printer->mUnk_1a;
     } else {
-        c = a->mUnk_0f + func_02096248(a, b);
+        width = printer->mUnk_0f + func_02096248(printer, code);
     }
-    if (a->mUnk_0b + c > a->mUnk_16) {
-        if ((a->mUnk_00 & 1) != 0) {
+    if (printer->mUnk_0b + width > printer->mUnk_16) {
+        if ((printer->mUnk_00 & TEXT_PRINTER_NO_WRAP) != 0) {
             return;
         }
-        func_020964f8(a);
+        func_020964f8(printer);
     }
-    func_020962e4(a, b);
-    a->mUnk_0b = a->mUnk_0b + (c + a->mUnk_0f);
+    DrawTextGlyph(printer, code);
+    printer->mUnk_0b = printer->mUnk_0b + (width + printer->mUnk_0f);
 }
 
 #pragma thumb on
 
-void func_020962e4(Unk02096248 *a, s32 b) {
-    u8 *r = func_02096264(a, b);
-    s32 n;
-    s32 c;
+// a glyph has two bit planes, each with its own color
+void DrawTextGlyph(Unk02096248 *printer, s32 code) {
+    u8 *glyph = GetGlyphImage(printer, code);
+    s32 rows;
+    s32 row;
     s32 i;
-    s32 f;
-    s32 d = (a->mUnk_0b & 7) * 4;
-    s32 e = 32 - d;
-    c = a->mUnk_0c & 7;
-    u32 *q = (u32 *) ((u8 *) a->mUnk_04 + (((a->mUnk_0b >> 3) + (a->mUnk_0c >> 3) * a->mUnk_14) << 5) + c * 4);
-    f = (a->mUnk_14 - 1) << 3;
-    n = a->mUnk_1b;
-    s32 g = a->mUnk_18;
-    if (a->mUnk_0c + n >= g) {
-        n = g - a->mUnk_0c;
+    s32 rowSkip;
+    s32 shift = (printer->mUnk_0b & 7) * 4;
+    s32 backShift = 32 - shift;
+    row = printer->mUnk_0c & 7;
+    u32 *dest = (u32 *) ((u8 *) printer->mUnk_04 +
+                         (((printer->mUnk_0b >> 3) + (printer->mUnk_0c >> 3) * printer->mUnk_14) << 5) + row * 4);
+    rowSkip = (printer->mUnk_14 - 1) << 3;
+    rows = printer->mUnk_1b;
+    s32 height = printer->mUnk_18;
+    if (printer->mUnk_0c + rows >= height) {
+        rows = height - printer->mUnk_0c;
     }
-    for (i = 0; i < n; i++) {
-        u32 x = data_020de548[r[0]];
-        u32 y = data_020de548[r[0x20]];
-        u32 s = a->mUnk_12 * y + a->mUnk_11 * x;
-        u32 t = (y + x) * 15;
-        q[8] = (q[8] & ~(t >> e)) + (s >> e);
-        q[0] = (q[0] & ~(t << d)) + (s << d);
-        x = data_020de548[r[1]];
-        y = data_020de548[r[0x21]];
-        s = a->mUnk_12 * y + a->mUnk_11 * x;
-        t = (y + x) * 15;
-        q[16] = (q[16] & ~(t >> e)) + (s >> e);
-        q[8] = (q[8] & ~(t << d)) + (s << d);
-        r += 2;
-        c++;
-        q++;
-        if ((c & 7) == 0) {
-            q += f;
+    for (i = 0; i < rows; i++) {
+        u32 plane = gByteToNibbles[glyph[0]];
+        u32 plane2 = gByteToNibbles[glyph[0x20]];
+        u32 color = printer->mUnk_12 * plane2 + printer->mUnk_11 * plane;
+        u32 mask = (plane2 + plane) * 15;
+        dest[8] = (dest[8] & ~(mask >> backShift)) + (color >> backShift);
+        dest[0] = (dest[0] & ~(mask << shift)) + (color << shift);
+        plane = gByteToNibbles[glyph[1]];
+        plane2 = gByteToNibbles[glyph[0x21]];
+        color = printer->mUnk_12 * plane2 + printer->mUnk_11 * plane;
+        mask = (plane2 + plane) * 15;
+        dest[16] = (dest[16] & ~(mask >> backShift)) + (color >> backShift);
+        dest[8] = (dest[8] & ~(mask << shift)) + (color << shift);
+        glyph += 2;
+        row++;
+        dest++;
+        if ((row & 7) == 0) {
+            dest += rowSkip;
         }
     }
 }
 
 #pragma thumb on
 
-void func_02096278(Unk02096248 *a) {
-    u32 *p = a->mUnk_04;
-    s32 n = a->mUnk_14 * (a->mUnk_15 - 1);
+void ScrollTextUpOneRow(Unk02096248 *printer) {
+    u32 *row = printer->mUnk_04;
+    s32 count = printer->mUnk_14 * (printer->mUnk_15 - 1);
     s32 i;
     s32 j;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < count; i++) {
         for (j = 0; j < 7; j++) {
-            p[j] = p[j + 1];
+            row[j] = row[j + 1];
         }
-        p[7] = p[a->mUnk_14 << 3];
-        p += 8;
+        row[7] = row[printer->mUnk_14 << 3];
+        row += 8;
     }
-    u32 m = a->mUnk_13 * 0x11111111;
-    s32 k;
-    s32 l;
-    for (k = 0; k < a->mUnk_14; k++) {
-        for (l = 0; l < 7; l++) {
-            p[l] = p[l + 1];
+    u32 fill = printer->mUnk_13 * 0x11111111;
+    s32 col;
+    s32 line;
+    for (col = 0; col < printer->mUnk_14; col++) {
+        for (line = 0; line < 7; line++) {
+            row[line] = row[line + 1];
         }
-        p[7] = m;
-        p += 8;
+        row[7] = fill;
+        row += 8;
     }
 }
 
-u8 *func_02096264(Unk02096248 *a, s32 b) {
-    Unk02096248B *p = a->mUnk_20;
-    if (b < 32) {
-        return p->mUnk_00;
+u8 *GetGlyphImage(Unk02096248 *printer, s32 code) {
+    Unk02096248B *font = printer->mUnk_20;
+    if (code < 32) {
+        return font->mUnk_00;
     }
-    return p->mUnk_00 + ((b - 32) << 6);
+    return font->mUnk_00 + ((code - 32) << 6);
 }
 
-u8 func_02096248(Unk02096248 *a, s32 b) {
-    Unk02096248B *p = a->mUnk_20;
-    if (b < 32) {
+u8 func_02096248(Unk02096248 *printer, s32 code) {
+    Unk02096248B *font = printer->mUnk_20;
+    if (code < 32) {
         return 0;
     }
-    u8 c = (p->mUnk_04 + b)[-32];
-    if (c == 0) {
-        c = 3;
+    u8 width = (font->mUnk_04 + code)[-32];
+    if (width == 0) {
+        width = 3;
     }
-    return c;
+    return width;
 }
 
 #pragma thumb off

@@ -4,6 +4,6 @@
 
 class MessageBitmap;
 
-void func_02097c4c(MessageBitmap *a, s32 b, s32 c, s32 d, s32 e);
-void func_02097cf4(MessageBitmap *a, s32 b);
-void func_02097d10(MessageBitmap *a, s32 b);
+void func_02097c4c(MessageBitmap *bitmap, s32 destY, s32 srcY, s32 rows, s32 clearRows);
+void func_02097cf4(MessageBitmap *bitmap, s32 code);
+void func_02097d10(MessageBitmap *bitmap, s32 code);

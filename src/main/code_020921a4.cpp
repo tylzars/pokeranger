@@ -32,37 +32,38 @@
 
 #pragma thumb off
 
-static inline int func_02092a58_inline(s32 a) {
-    if (a == 3 || a == 4 || a == 5 || a == 6 || a == 7 || a == 19 || a == 21 || a == 27 || a == 25 || a == 24 ||
-        a == 30 || a == 28) {
-        return 1;
+static inline BOOL func_02092a58_inline(s32 kind) {
+    if (kind == 3 || kind == 4 || kind == 5 || kind == 6 || kind == 7 || kind == 19 || kind == 21 || kind == 27 ||
+        kind == 25 || kind == 24 || kind == 30 || kind == 28) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02092c24(Yakumono *a) {
-    Unk0206549cB *l;
-    Unk0206549c *p;
-    Yakumono *z;
-    if ((a->mUnk_418 & 3) == 0) {
+void func_02092c24(Yakumono *yakumono) {
+    Unk0206549cB *list;
+    Unk0206549c *area;
+    Yakumono *none;
+    if ((yakumono->mUnk_418 & 3) == 0) {
         return;
     }
-    if (a->mUnk_4f1 == 0) {
+    if (yakumono->mUnk_4f1 == 0) {
         return;
     }
-    l = &data_020f44bc->mUnk_6f2c->mUnk_798;
-    if (l == 0) {
+    list = &data_020f44bc->mUnk_6f2c->mUnk_798;
+    if (list == NULL) {
         return;
     }
-    z = 0;
-    for (p = l->mUnk_00; p != 0; p = func_020655d8(p)) {
-        if ((p->mUnk_44 & 1) != 0) {
-            if ((p->mUnk_45 & 8) != 0) {
-                if (((func_02007818(&p->mUnk_2c) != 0) ? ((Yakumono *) p->mUnk_2c.mUnk_00) : (z)) != a) {
-                    func_02064e58((CollCommon *) ((u8 *) a + 0x2b8));
-                    if (func_01ffea60(p, &a->CollCommon::mUnk_08) != 0) {
-                        func_02065610(p, (UnkStruct_02007bc4 *) a);
-                        a->func_020024ac(p);
+    none = NULL;
+    for (area = list->mUnk_00; area != NULL; area = func_020655d8(area)) {
+        if ((area->mUnk_44 & 1) != 0) {
+            if ((area->mUnk_45 & 8) != 0) {
+                if (((func_02007818(&area->mUnk_2c) != 0) ? ((Yakumono *) area->mUnk_2c.mUnk_00) : (none)) !=
+                    yakumono) {
+                    func_02064e58((CollCommon *) ((u8 *) yakumono + 0x2b8));
+                    if (func_01ffea60(area, &yakumono->CollCommon::mUnk_08) != 0) {
+                        func_02065610(area, (UnkStruct_02007bc4 *) yakumono);
+                        yakumono->func_020024ac(area);
                     }
                 }
             }
@@ -71,18 +72,18 @@ void func_02092c24(Yakumono *a) {
 }
 
 void Yakumono::func_020045d4() {
-    if (mUnk_494 != 0 && mUnk_494->mUnk_14 != 0 && mUnk_50c == 1 &&
+    if (mUnk_494 != NULL && mUnk_494->mUnk_14 != 0 && mUnk_50c == 1 &&
         ((UnkStruct_020346f0 *) this)->func_020043d8() == 0) {
         return;
     }
-    if (mUnk_650[mUnk_3f8] == 0) {
+    if (mUnk_650[mUnk_3f8] == NULL) {
         return;
     }
     Character::func_020045d4();
-    if (mUnk_5c0 != 0 && (mUnk_418 & 0x400) != 0) {
+    if (mUnk_5c0 != NULL && (mUnk_418 & 0x400) != 0) {
         func_01ff8b04(mUnk_5c0);
     }
-    if (mUnk_4f8 != 0) {
+    if (mUnk_4f8 != NULL) {
         AnimateSegmentChain((SegmentChainView *) mUnk_4f8, 0);
     }
     func_02093818(this);
@@ -115,144 +116,144 @@ void Yakumono::func_020045d4() {
 
 enum Unk020925bcA { Unk020925bcA_0 };
 
-static inline u16 func_020925bc_inline(s32 a, s32 b) {
-    func_020b11e8((a & 31) * (b & 31), 31);
-    Unk020925bcA g = (Unk020925bcA) (((a & 0x3e0) >> 5) * ((b & 0x3e0) >> 5));
-    s32 j = func_020b11c4();
-    func_020b11e8(g, 31);
-    Unk020925bcA h = (Unk020925bcA) (((a & 0x7c00) >> 10) * ((b & 0x7c00) >> 10));
-    s32 l = func_020b11c4();
-    s32 k = FX_DivS32(h, 31);
-    return (k << 10) | (j | l << 5);
+static inline u16 MultiplyYakumonoColors(s32 color, s32 color2) {
+    func_020b11e8((color & 31) * (color2 & 31), 31);
+    Unk020925bcA green = (Unk020925bcA) (((color & 0x3e0) >> 5) * ((color2 & 0x3e0) >> 5));
+    s32 red = func_020b11c4();
+    func_020b11e8(green, 31);
+    Unk020925bcA blue = (Unk020925bcA) (((color & 0x7c00) >> 10) * ((color2 & 0x7c00) >> 10));
+    s32 greenOut = func_020b11c4();
+    s32 blueOut = FX_DivS32(blue, 31);
+    return (blueOut << 10) | (red | greenOut << 5);
 }
 
-static inline void func_020925bc_inline2(Billboard *a, u16 c) {
-    a->mUnk_8c.mUnk_0e = c;
-    a->mUnk_84 |= 0x100;
+static inline void func_020925bc_inline2(Billboard *billboard, u16 color) {
+    billboard->mUnk_8c.mUnk_0e = color;
+    billboard->mUnk_84 |= 0x100;
 }
 
-static inline void func_020925bc_inline3(Billboard *a, u16 c, u8 d) {
-    a->mUnk_8c.mUnk_10 = c;
-    a->mUnk_8c.mUnk_0c = d;
-    a->mUnk_84 |= 0x100;
+static inline void func_020925bc_inline3(Billboard *billboard, u16 value, u8 value2) {
+    billboard->mUnk_8c.mUnk_10 = value;
+    billboard->mUnk_8c.mUnk_0c = value2;
+    billboard->mUnk_84 |= 0x100;
 }
 
-static inline u16 func_020925bc_inline4(s32 a, s32 b) {
-    s32 r = a & 31;
-    s32 g = (a & 0x3e0) >> 5;
-    s32 h = (a & 0x7c00) >> 10;
-    s32 r2 = b & 31;
-    s32 g2 = (b & 0x3e0) >> 5;
-    s32 h2 = (b & 0x7c00) >> 10;
-    r += r2;
-    if (r > 31) {
-        r = 31;
+static inline u16 AddColors(s32 color, s32 color2) {
+    s32 red = color & 31;
+    s32 green = (color & 0x3e0) >> 5;
+    s32 blue = (color & 0x7c00) >> 10;
+    s32 red2 = color2 & 31;
+    s32 green2 = (color2 & 0x3e0) >> 5;
+    s32 blue2 = (color2 & 0x7c00) >> 10;
+    red += red2;
+    if (red > 31) {
+        red = 31;
     }
-    g += g2;
-    if (g > 31) {
-        g = 31;
+    green += green2;
+    if (green > 31) {
+        green = 31;
     }
-    h += h2;
-    if (h > 31) {
-        h = 31;
+    blue += blue2;
+    if (blue > 31) {
+        blue = 31;
     }
-    return r | (g << 5) | (h << 10);
+    return red | (green << 5) | (blue << 10);
 }
 
 void Yakumono::func_0200455c() {
-    s32 t;
+    s32 alpha;
     u32 i;
     if (((UnkStruct_020346f0 *) this)->func_020043d8() == 0) {
         func_0200702c((Billboard *) ((u8 *) this + 8), vfunc_08());
         return;
     }
     if ((mUnk_418 & 0xe000) == 0) {
-        if (mUnk_498 != 0) {
-            u16 c3;
-            u16 c4;
-            u8 c5;
-            s16 v;
-            s32 c1 = mUnk_40c;
-            s32 c2 = mUnk_520.mUnk_68.mUnk_00;
-            c3 = func_020925bc_inline4(c1, c2);
-            Billboard::mUnk_8c.mUnk_0e = c3;
+        if (mUnk_498 != NULL) {
+            u16 color;
+            u16 vertexColor;
+            u8 value;
+            s16 clipHeight;
+            s32 baseColor = mUnk_40c;
+            s32 tint = mUnk_520.mUnk_68.mUnk_00;
+            color = AddColors(baseColor, tint);
+            Billboard::mUnk_8c.mUnk_0e = color;
             mUnk_84 |= 0x100;
-            if (mUnk_5c0 != 0) {
-                func_020925bc_inline2(mUnk_5c0, c3);
+            if (mUnk_5c0 != NULL) {
+                func_020925bc_inline2(mUnk_5c0, color);
             }
-            s32 d1 = mUnk_40e;
-            s32 d2 = mUnk_520.mUnk_54.mUnk_00;
-            c4 = func_020925bc_inline(d1, d2);
-            func_02006fc8((Billboard *) ((u8 *) this + 8), c4);
-            if (mUnk_5c0 != 0) {
-                func_02006fc8(mUnk_5c0, c4);
+            s32 vertexBase = mUnk_40e;
+            s32 vertexTint = mUnk_520.mUnk_54.mUnk_00;
+            vertexColor = MultiplyYakumonoColors(vertexBase, vertexTint);
+            func_02006fc8((Billboard *) ((u8 *) this + 8), vertexColor);
+            if (mUnk_5c0 != NULL) {
+                func_02006fc8(mUnk_5c0, vertexColor);
             }
-            c3 = mUnk_410;
-            c5 = mUnk_412;
-            Billboard::mUnk_8c.mUnk_10 = c3;
-            Billboard::mUnk_8c.mUnk_0c = c5;
+            color = mUnk_410;
+            value = mUnk_412;
+            Billboard::mUnk_8c.mUnk_10 = color;
+            Billboard::mUnk_8c.mUnk_0c = value;
             mUnk_84 |= 0x100;
-            if (mUnk_5c0 != 0) {
-                func_020925bc_inline3(mUnk_5c0, c3, c5);
+            if (mUnk_5c0 != NULL) {
+                func_020925bc_inline3(mUnk_5c0, color, value);
             }
             mUnk_41f = (((mUnk_520.mUnk_7c << 8) / 30) * mUnk_498->mUnk_0c) >> 8;
-            v = mUnk_520.mUnk_8c;
-            if (v == 0) {
+            clipHeight = mUnk_520.mUnk_8c;
+            if (clipHeight == 0) {
                 mUnk_84 &= ~2;
             } else {
                 mUnk_84 |= 2;
-                mUnk_82 = v;
+                mUnk_82 = clipHeight;
             }
-            Vec3 w = *vfunc_08();
-            w.x += mUnk_498->mUnk_08 << 9;
-            w.z -= mUnk_498->mUnk_0a << 9;
-            w.x += mUnk_5b8;
-            w.z += mUnk_5bc;
-            w.x += mUnk_520.mUnk_48 << 9;
-            w.y += (mUnk_520.mUnk_4a - v) << 9;
-            func_0200702c((Billboard *) ((u8 *) this + 8), &w);
-            if (mUnk_5c0 != 0) {
-                func_0200702c(mUnk_5c0, &w);
+            Vec3 pos = *vfunc_08();
+            pos.x += mUnk_498->mUnk_08 << 9;
+            pos.z -= mUnk_498->mUnk_0a << 9;
+            pos.x += mUnk_5b8;
+            pos.z += mUnk_5bc;
+            pos.x += mUnk_520.mUnk_48 << 9;
+            pos.y += (mUnk_520.mUnk_4a - clipHeight) << 9;
+            func_0200702c((Billboard *) ((u8 *) this + 8), &pos);
+            if (mUnk_5c0 != NULL) {
+                func_0200702c(mUnk_5c0, &pos);
             }
-            t = mUnk_41f;
-            if (mUnk_4f8 != 0) {
+            alpha = mUnk_41f;
+            if (mUnk_4f8 != NULL) {
                 if (func_02094288(this, vfunc_08()) != 0) {
-                    t = 0;
+                    alpha = 0;
                 }
             }
-            if (t > 0) {
-                func_020071f8((Billboard *) ((u8 *) this + 8), 0, 0, 3, 1, t, 0);
-                if (mUnk_5c0 != 0) {
-                    func_020071f8(mUnk_5c0, 0, 0, 3, 1, t, 0);
+            if (alpha > 0) {
+                func_020071f8((Billboard *) ((u8 *) this + 8), 0, 0, 3, 1, alpha, 0);
+                if (mUnk_5c0 != NULL) {
+                    func_020071f8(mUnk_5c0, 0, 0, 3, 1, alpha, 0);
                 }
                 if (mUnk_498->mUnk_0d == 0) {
-                    func_02007484((Billboard *) ((u8 *) this + 8), w.z, 3);
-                    if (mUnk_5c0 != 0) {
-                        func_02007484(mUnk_5c0, w.z, 3);
+                    func_02007484((Billboard *) ((u8 *) this + 8), pos.z, 3);
+                    if (mUnk_5c0 != NULL) {
+                        func_02007484(mUnk_5c0, pos.z, 3);
                     }
                 } else if (mUnk_498->mUnk_0d == 1) {
-                    func_02007484((Billboard *) ((u8 *) this + 8), w.z - 0x1f4000, 3);
-                    if (mUnk_5c0 != 0) {
-                        func_02007484(mUnk_5c0, w.z - 0x1f4000, 3);
+                    func_02007484((Billboard *) ((u8 *) this + 8), pos.z - 0x1f4000, 3);
+                    if (mUnk_5c0 != NULL) {
+                        func_02007484(mUnk_5c0, pos.z - 0x1f4000, 3);
                     }
                 } else if (mUnk_498->mUnk_0d == 2) {
-                    func_02007484((Billboard *) ((u8 *) this + 8), w.z + 0x1f4000, 3);
-                    if (mUnk_5c0 != 0) {
-                        func_02007484(mUnk_5c0, w.z + 0x1f4000, 3);
+                    func_02007484((Billboard *) ((u8 *) this + 8), pos.z + 0x1f4000, 3);
+                    if (mUnk_5c0 != NULL) {
+                        func_02007484(mUnk_5c0, pos.z + 0x1f4000, 3);
                     }
                 }
             }
-            if (mUnk_4f8 != 0) {
+            if (mUnk_4f8 != NULL) {
                 for (i = 0; i < mUnk_4f8->mUnk_00->mUnk_00; i++) {
-                    Vec3 *e = func_02044b28(mUnk_4f8, i);
-                    if (e != 0) {
-                        s32 f = func_02094288(this, e);
-                        if (mUnk_4f8->mUnk_00 != 0 && i <= mUnk_4f8->mUnk_00->mUnk_00) {
-                            Billboard *h = mUnk_4f8->mUnk_214[i].mUnk_00;
-                            if (f != 0) {
-                                h->mUnk_84 |= 1;
+                    Vec3 *segmentPos = func_02044b28(mUnk_4f8, i);
+                    if (segmentPos != NULL) {
+                        s32 hidden = func_02094288(this, segmentPos);
+                        if (mUnk_4f8->mUnk_00 != NULL && i <= mUnk_4f8->mUnk_00->mUnk_00) {
+                            Billboard *billboard = mUnk_4f8->mUnk_214[i].mUnk_00;
+                            if (hidden != 0) {
+                                billboard->mUnk_84 |= 1;
                             } else {
-                                h->mUnk_84 &= ~1;
+                                billboard->mUnk_84 &= ~1;
                             }
                         }
                     }
@@ -269,142 +270,143 @@ void Yakumono::func_0200455c() {
 
 #pragma thumb off
 
-void func_0209248c(Billboard *a, s32 b, s32 c) {
-    u16 r4;
-    a->mUnk_48 = b;
-    Vec3 v = *(Vec3 *) &a->mUnk_4c;
-    Vec3 w = v;
-    r4 = func_02006fc0((Unk02006fc8 *) a);
-    func_02006fc8(a, 0x7fff);
-    w.x += c;
-    func_0200702c(a, &w);
-    func_01ff838c(a);
-    w.x = v.x;
-    w.y = v.y;
-    w.z = v.z;
-    w.y += c;
-    func_0200702c(a, &w);
-    func_01ff838c(a);
-    w.x = v.x;
-    w.y = v.y;
-    w.z = v.z;
-    w.x -= c;
-    func_0200702c(a, &w);
-    func_01ff838c(a);
-    w.x = v.x;
-    w.y = v.y;
-    w.z = v.z;
-    w.y -= c;
-    func_0200702c(a, &w);
-    func_01ff838c(a);
-    func_02006fc8(a, r4);
-    a->mUnk_48 = 0;
-    func_0200702c(a, &v);
+// draws the billboard four times around its place with the given palette
+void DrawBillboardOutline(Billboard *billboard, s32 outlinePalette, s32 offset) {
+    u16 oldColor;
+    billboard->mUnk_48 = outlinePalette;
+    Vec3 center = *(Vec3 *) &billboard->mUnk_4c;
+    Vec3 shifted = center;
+    oldColor = func_02006fc0((Unk02006fc8 *) billboard);
+    func_02006fc8(billboard, 0x7fff);
+    shifted.x += offset;
+    func_0200702c(billboard, &shifted);
+    func_01ff838c(billboard);
+    shifted.x = center.x;
+    shifted.y = center.y;
+    shifted.z = center.z;
+    shifted.y += offset;
+    func_0200702c(billboard, &shifted);
+    func_01ff838c(billboard);
+    shifted.x = center.x;
+    shifted.y = center.y;
+    shifted.z = center.z;
+    shifted.x -= offset;
+    func_0200702c(billboard, &shifted);
+    func_01ff838c(billboard);
+    shifted.x = center.x;
+    shifted.y = center.y;
+    shifted.z = center.z;
+    shifted.y -= offset;
+    func_0200702c(billboard, &shifted);
+    func_01ff838c(billboard);
+    func_02006fc8(billboard, oldColor);
+    billboard->mUnk_48 = 0;
+    func_0200702c(billboard, &center);
 }
 
 void Yakumono::vfunc_0c() {
-    s32 r6;
+    s32 outlinePalette;
     s32 i;
-    s32 f;
+    s32 outlineExtras;
     func_020937bc(this);
     Character::vfunc_0c();
     if ((mUnk_418 & 0x3e0) == 0) {
         return;
     }
-    r6 = func_0200446c(this);
-    if (r6 == 0) {
+    outlinePalette = func_0200446c(this);
+    if (outlinePalette == 0) {
         return;
     }
-    if (mUnk_5c0 != 0) {
-        func_0209248c(mUnk_5c0, r6, mUnk_408);
+    if (mUnk_5c0 != NULL) {
+        DrawBillboardOutline(mUnk_5c0, outlinePalette, mUnk_408);
     }
-    f = 0;
-    if (mUnk_494 != 0) {
+    outlineExtras = 0;
+    if (mUnk_494 != NULL) {
         if (mUnk_494->mUnk_36 == 1) {
-            f = 1;
+            outlineExtras = 1;
         }
     }
-    if (f == 0) {
+    if (outlineExtras == 0) {
         return;
     }
     for (i = 0; i < 3; i++) {
         if (mUnk_5c4[i] != 0) {
-            func_0209248c((Billboard *) mUnk_5c4[i], r6, mUnk_408);
+            DrawBillboardOutline((Billboard *) mUnk_5c4[i], outlinePalette, mUnk_408);
         }
     }
 }
 
-void func_020922dc(Yakumono *a) {
-    s32 r5;
-    s32 r1;
-    if (((UnkStruct_020346f0 *) a)->func_020043d8() != 0) {
-        if ((a->mUnk_418 & 0xe000) == 0) {
-            Vec3 v = *a->vfunc_08();
-            v.y = 0;
-            if (a->mUnk_498 != 0) {
-                v.x += a->mUnk_498->mUnk_11 << 9;
-                v.z -= a->mUnk_498->mUnk_12 << 9;
+void func_020922dc(Yakumono *yakumono) {
+    s32 alpha;
+    s32 shadowAlpha;
+    if (((UnkStruct_020346f0 *) yakumono)->func_020043d8() != 0) {
+        if ((yakumono->mUnk_418 & 0xe000) == 0) {
+            Vec3 ground = *yakumono->vfunc_08();
+            ground.y = 0;
+            if (yakumono->mUnk_498 != NULL) {
+                ground.x += yakumono->mUnk_498->mUnk_11 << 9;
+                ground.z -= yakumono->mUnk_498->mUnk_12 << 9;
             }
-            a->mUnk_49c.mUnk_04 = v;
-            r5 = a->mUnk_520.mUnk_7c;
-            r1 = (r5 - 1) * ((func_02090bfc(&a->mUnk_49c) - 1) * 10000) / 29 / 10000 + 1;
-            if (r1 > 30) {
-                r1 = 30;
-            } else if (r1 < 1) {
-                r1 = 1;
+            yakumono->mUnk_49c.mUnk_04 = ground;
+            alpha = yakumono->mUnk_520.mUnk_7c;
+            shadowAlpha = (alpha - 1) * ((func_02090bfc(&yakumono->mUnk_49c) - 1) * 10000) / 29 / 10000 + 1;
+            if (shadowAlpha > 30) {
+                shadowAlpha = 30;
+            } else if (shadowAlpha < 1) {
+                shadowAlpha = 1;
             }
-            a->mUnk_49c.mAlpha = r1;
-            func_01ffef2c(&a->mUnk_49c);
-            func_020951d8(&a->mUnk_520, 0);
+            yakumono->mUnk_49c.mAlpha = shadowAlpha;
+            func_01ffef2c(&yakumono->mUnk_49c);
+            func_020951d8(&yakumono->mUnk_520, 0);
         } else {
-            func_020951d8(&a->mUnk_520, 1);
+            func_020951d8(&yakumono->mUnk_520, 1);
         }
     }
 }
 
-Unk02092d04L *func_02092260(Yakumono *a, s32 b) {
+Unk02092d04L *func_02092260(Yakumono *yakumono, s32 entryId) {
     s32 i;
-    Unk020f4734C *v1;
+    Unk020f4734C *group;
     s32 j;
-    if (a->mUnk_490 != 0 && a->mUnk_494 != 0) {
+    if (yakumono->mUnk_490 != NULL && yakumono->mUnk_494 != NULL) {
         for (i = 0; i < 4; i++) {
-            v1 = &(*(Unk020f4734B **) &a->mUnk_490)->mUnk_20[i];
+            group = &(*(Unk020f4734B **) &yakumono->mUnk_490)->mUnk_20[i];
             for (j = 0; j < 4; j++) {
-                if (b == v1->mUnk_04[j].mUnk_00) {
-                    return &a->mUnk_494->mUnk_38[i];
+                if (entryId == group->mUnk_04[j].mUnk_00) {
+                    return &yakumono->mUnk_494->mUnk_38[i];
                 }
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 Yakumono::func_02002324(s32 a, u32 b, s32 c) {
-    s32 r = -1;
+s32 Yakumono::func_02002324(s32 entryId, u32 amount, s32 includeSingle) {
+    s32 result = -1;
     s32 i;
     if (mUnk_50c != 1) {
         return -1;
     }
-    if (a == 0) {
+    if (entryId == 0) {
         return -1;
     }
-    Unk020f4734B *p = mUnk_490;
-    if (p != 0 && mUnk_494 != 0) {
+    Unk020f4734B *data = mUnk_490;
+    if (data != NULL && mUnk_494 != NULL) {
         for (i = 0; i < 4; i++) {
-            Unk020f4734C *q = &p->mUnk_20[i];
+            Unk020f4734C *group = &data->mUnk_20[i];
             s32 j;
             for (j = 0; j < 4; j++) {
-                if (a == q->mUnk_04[j].mUnk_00) {
-                    if (b >= q->mUnk_04[j].mUnk_01) {
-                        if (q->mUnk_00 != 0 || c == 1) {
+                if (entryId == group->mUnk_04[j].mUnk_00) {
+                    if (amount >= group->mUnk_04[j].mUnk_01) {
+                        if (group->mUnk_00 != 0 || includeSingle == 1) {
                             return 1;
                         }
                     }
-                    r = 0;
+                    result = 0;
                 }
             }
         }
     }
-    return r;
+    return result;
 }
 #pragma thumb on

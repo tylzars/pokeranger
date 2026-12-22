@@ -12,103 +12,104 @@
 
 #pragma thumb on
 
-const Unk0209accc data_020df1d8[8] = {
+const WindowPreset gWindowPresets[8] = {
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},   {2, 17, 28, 6, 5, 1, 0, 1, 2, 1}, {2, 17, 28, 6, 5, 1, 0, 1, 2, 1},
     {2, 17, 28, 6, 5, 1, 0, 1, 0, 1}, {2, 21, 28, 2, 5, 1, 0, 1, 2, 1}, {2, 17, 28, 6, 5, 1, 0, 1, 2, 1},
     {2, 17, 28, 6, 5, 1, 0, 1, 2, 1}, {2, 19, 28, 4, 5, 1, 0, 1, 2, 0},
 };
 
-const Unk0209accc *data_020f4758;
+const WindowPreset *gCurrentWindowPreset;
 
-MessageWindow *func_0209accc(u8 a) {
-    UnkStruct_020ad118 g;
-    MessageWindow *e;
-    const Unk0209accc *p;
-    u8 h;
-    u8 i;
-    u8 j;
-    data_020f4758 = &data_020df1d8[a];
-    e = (MessageWindow *) func_02098a8c((Unk02098a8c *) data_020f4754, a);
-    if (e == 0) {
-        e = ::new ((void *) ::operator new(0x10c)) MessageWindow(1, data_020f4758->mUnk_00, data_020f4758->mUnk_01,
-                                                                 data_020f4758->mUnk_02, data_020f4758->mUnk_03);
-        func_02099c90(e, data_020f4758->mUnk_04, data_020f4758->mUnk_05);
-        p = data_020f4758;
-        h = p->mUnk_06;
-        i = p->mUnk_07;
-        e->mUnk_57 = h;
-        e->mUnk_58 = i;
-        j = p->mUnk_08;
-        if (j == 0) {
-            e->mUnk_8e = j;
+MessageWindow *func_0209accc(u8 kind) {
+    UnkStruct_020ad118 scope;
+    MessageWindow *window;
+    const WindowPreset *preset;
+    u8 charSpacing;
+    u8 lineSpacing;
+    u8 hasDelay;
+    gCurrentWindowPreset = &gWindowPresets[kind];
+    window = (MessageWindow *) func_02098a8c((Unk02098a8c *) data_020f4754, kind);
+    if (window == NULL) {
+        window = ::new ((void *) ::operator new(0x10c))
+            MessageWindow(1, gCurrentWindowPreset->mCol, gCurrentWindowPreset->mRow, gCurrentWindowPreset->mWidth,
+                          gCurrentWindowPreset->mHeight);
+        func_02099c90(window, gCurrentWindowPreset->mTextX, gCurrentWindowPreset->mTextY);
+        preset = gCurrentWindowPreset;
+        charSpacing = preset->mCharSpacing;
+        lineSpacing = preset->mLineSpacing;
+        window->mUnk_57 = charSpacing;
+        window->mUnk_58 = lineSpacing;
+        hasDelay = preset->mHasTextDelay;
+        if (hasDelay == 0) {
+            window->mUnk_8e = hasDelay;
         }
-        if (a != 7) {
-            func_02099104(e, data_020f18ac->mUnk_0002);
+        if (kind != 7) {
+            func_02099104(window, data_020f18ac->mUnk_0002);
         } else {
-            func_02099104(e, p->mUnk_09);
+            func_02099104(window, preset->mStyle);
         }
-        e->mUnk_4c = a;
+        window->mUnk_4c = kind;
     } else {
-        e->func_0209a350();
-        e->func_v0();
+        window->func_0209a350();
+        window->func_v0();
     }
-    Unk02097f4c *k = (Unk02097f4c *) e;
-    if (e != 0) {
-        k = &e->mUnk_1c;
+    Unk02097f4c *dest = (Unk02097f4c *) window;
+    if (window != NULL) {
+        dest = &window->mUnk_1c;
     }
-    func_02097f4c((Unk02097f4c *) data_020f474c, k);
-    return e;
+    CopyMessageArgs((Unk02097f4c *) data_020f474c, dest);
+    return window;
 }
 
-MessageWindow *func_0209ac60(u8 a, s32 b, s32 c) {
-    Unk02003260A *d = func_02003758(data_020f1884, b);
-    MessageWindow *e = func_0209accc(a);
-    if (d != 0) {
-        if (d->vfunc_08() == 3 || d->vfunc_08() == 4) {
-            e->func_02099bd8(2);
-        } else if (d->vfunc_24() == 0) {
-            e->func_02099bd8(0);
+MessageWindow *func_0209ac60(u8 kind, s32 speakerId, s32 textId) {
+    Unk02003260A *speaker = func_02003758(data_020f1884, speakerId);
+    MessageWindow *window = func_0209accc(kind);
+    if (speaker != NULL) {
+        if (speaker->vfunc_08() == 3 || speaker->vfunc_08() == 4) {
+            window->func_02099bd8(2);
+        } else if (speaker->vfunc_24() == 0) {
+            window->func_02099bd8(0);
         } else {
-            e->func_02099bd8(1);
+            window->func_02099bd8(1);
         }
     }
-    func_02099e20(e, c);
-    return e;
+    func_02099e20(window, textId);
+    return window;
 }
 
-MessageWindow *func_0209ac38(u8 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    MessageWindow *g = func_0209accc(a);
-    g->mUnk_1c.mUnk_08 = c;
-    g->mUnk_1c.mUnk_0a = d;
-    g->mUnk_1c.mUnk_10 = e;
-    g->mUnk_1c.mUnk_14 = f;
-    func_02099e20(g, b);
-    return g;
+MessageWindow *func_0209ac38(u8 kind, s32 textId, s32 pokemonId1, s32 pokemonId2, s32 yakumonoId1, s32 yakumonoId2) {
+    MessageWindow *window = func_0209accc(kind);
+    window->mUnk_1c.mUnk_08 = pokemonId1;
+    window->mUnk_1c.mUnk_0a = pokemonId2;
+    window->mUnk_1c.mUnk_10 = yakumonoId1;
+    window->mUnk_1c.mUnk_14 = yakumonoId2;
+    func_02099e20(window, textId);
+    return window;
 }
 
-s32 func_0209ac08(u8 a) {
-    Unk02098a8cB *b = func_02098a8c((Unk02098a8c *) data_020f4754, a);
-    if (b != 0) {
-        if ((b->mUnk_4d & 8) > 0) {
-            return 0;
+BOOL func_0209ac08(u8 kind) {
+    Unk02098a8cB *window = func_02098a8c((Unk02098a8c *) data_020f4754, kind);
+    if (window != NULL) {
+        if ((window->mUnk_4d & 8) > 0) {
+            return FALSE;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0209abe0(u8 a) {
-    Unk02098a8cB *b = func_02098a8c((Unk02098a8c *) data_020f4754, a);
-    if (b != 0) {
-        b->mUnk_4d |= 7;
+void func_0209abe0(u8 kind) {
+    Unk02098a8cB *window = func_02098a8c((Unk02098a8c *) data_020f4754, kind);
+    if (window != NULL) {
+        window->mUnk_4d |= 7;
     }
 }
 
-s32 func_0209abc0(u8 a) {
-    if (func_02098a8c((Unk02098a8c *) data_020f4754, a) == 0) {
-        return 1;
+BOOL func_0209abc0(u8 kind) {
+    if (func_02098a8c((Unk02098a8c *) data_020f4754, kind) == NULL) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 #pragma thumb off

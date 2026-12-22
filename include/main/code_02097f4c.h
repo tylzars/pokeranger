@@ -2,6 +2,34 @@
 
 #include "types.h"
 
+#define MESSAGE_TAG_BEGIN 2
+#define MESSAGE_TAG_END 3
+#define MESSAGE_TAG_NAME 0x101
+#define MESSAGE_TAG_POKEMON_1 0x201
+#define MESSAGE_TAG_POKEMON_2 0x301
+#define MESSAGE_TAG_POKEMON_3 0x401
+#define MESSAGE_TAG_POKEMON_ARG 0x702
+#define MESSAGE_TAG_YAKUMONO_1 0x501
+#define MESSAGE_TAG_YAKUMONO_2 0x601
+#define MESSAGE_TAG_NUMBER_1 0x801
+#define MESSAGE_TAG_NUMBER_2 0x901
+#define MESSAGE_TAG_MAP_NAME 0xff28
+#define MESSAGE_TAG_SCENARIO_NAME 0xff29
+#define MESSAGE_TAG_TEXT_1 0xff2a
+#define MESSAGE_TAG_TEXT_2 0xff2b
+#define MESSAGE_IF_END 0xff20
+#define MESSAGE_IF_EQUAL 0xff21
+#define MESSAGE_IF_LESS 0xff22
+#define MESSAGE_IF_LESS_OR_EQUAL 0xff23
+#define MESSAGE_IF_GREATER 0xff24
+#define MESSAGE_IF_GREATER_OR_EQUAL 0xff25
+#define MESSAGE_IF_NOT_EQUAL 0xff26
+#define MESSAGE_IF_VARIABLE 0xff27
+#define TEXT_ID_POKEMON_NAME 0x01f70000
+#define TEXT_ID_YAKUMONO_NAME 0x01f50000
+#define TEXT_ID_POKEMON_BUNRUI 0x01f80000
+#define TEXT_ID_MAP_NAME 0x01f90000
+#define TEXT_ID_SCENARIO_NAME 0x01f60000
 struct Unk02097f4c {
     /* 0x00 */ u8 mUnk_00;
     /* 0x01 */ u8 pad_01[0x3];
@@ -19,7 +47,7 @@ struct Unk02097f4c {
     /* 0x28 */ u16 mUnk_28;
 };
 
-void func_02097f4c(Unk02097f4c *a, Unk02097f4c *b);
+void CopyMessageArgs(Unk02097f4c *source, Unk02097f4c *dest);
 
 class UnkStruct_02097f74 : public Unk02097f4c {
 public:
@@ -29,27 +57,27 @@ public:
     /* 2c */ u16 *mUnk_2c;
 };
 
-struct Unk020deac8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+struct TextKindRow {
+    /* 00 */ s32 mHasTags;
+    /* 04 */ u32 mFileId;
+    /* 08 */ u32 mShift;
 };
 
-struct Unk020debe8 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ const char *mUnk_04;
+struct TextFileRow {
+    /* 00 */ u32 mFileId;
+    /* 04 */ const char *mPath;
 };
 
-u16 *func_02097f74(UnkStruct_02097f74 *a, s32 b, u32 c);
-u16 *func_02097fc4(UnkStruct_02097f74 *a, u32 b, u8 c);
-u16 *func_02098000(UnkStruct_02097f74 *a, u32 b, u8 c);
+u16 *func_02097f74(UnkStruct_02097f74 *mgr, s32 kind, u32 index);
+u16 *func_02097fc4(UnkStruct_02097f74 *mgr, u32 pokemonId, u8 variant);
+u16 *func_02098000(UnkStruct_02097f74 *mgr, u32 pokemonId, u8 variant);
 
-void func_02098084(void *a, u16 **b);
-void func_020980fc(void *a, u16 **b, u16 **c);
+void SkipMessageBranch(void *args, u16 **source);
+void CopyMessageBranch(void *args, u16 **dest, u16 **source);
 
-s32 func_0209814c(void *a, s32 b, s32 c, s32 d, s32 e);
+BOOL TestMessageCondition(void *args, s32 code, s32 value, s32 operand, s32 compare);
 
-u16 *func_020981dc(void *a, u16 *b, u16 *c, ...);
+u16 *ResolveMessageConditions(void *args, u16 *dest, u16 *source, ...);
 
 struct Unk02097f4c;
 class UnkStruct_02097f74;
@@ -64,28 +92,28 @@ struct Unk020982c0C {
     /* 0x04 */ u16 mUnk_04[400];
 };
 
-u32 func_020982c0(Unk02097f4c *a, u32 b, u16 *c);
-u16 *func_02098350(UnkStruct_02097f74 *a, Unk020982c0B *b, s32 c);
-u32 func_0209836c(Unk02097f4c *a, u32 b, u16 *c);
-u16 *func_02098448(Unk02097f4c *a, u16 *b, u16 *c);
+u32 func_020982c0(Unk02097f4c *args, u32 textId, u16 *dest);
+u16 *func_02098350(UnkStruct_02097f74 *mgr, Unk020982c0B *file, s32 index);
+u32 ReadMessageText(Unk02097f4c *args, u32 textId, u16 *dest);
+u16 *ExpandMessageTags(Unk02097f4c *args, u16 *source, u16 *dest);
 
-s32 func_02098814(void *a, s32 b);
+s32 GetMessageCodeLength(void *args, s32 code);
 
-u16 *func_02098900(void *a, u16 *b, u16 *c);
+u16 *AppendText(void *args, u16 *dest, u16 *source);
 
-u16 *func_02098914(void *a, u16 *b, u16 *c);
+u16 *CopyText(void *args, u16 *dest, u16 *source);
 
 struct Unk02097f4c;
 
-void func_0209892c(Unk02097f4c *a);
+void ResetModeMessageArgs(Unk02097f4c *args);
 
 struct Unk02097f4cB : public Unk02097f4c {
     Unk02097f4cB() {
-        func_0209892c(this);
+        ResetModeMessageArgs(this);
     }
 };
 
-void func_02098950(Unk02097f4c *a);
-void func_02098974(u16 *a, char *b);
-const char *func_0209898c(u32 a);
-void func_020989b8(u16 *a);
+void func_02098950(Unk02097f4c *args);
+void CopyAsciiText(u16 *dest, char *source);
+const char *GetTextFilePath(u32 textId);
+void FixNameCase(u16 *name);

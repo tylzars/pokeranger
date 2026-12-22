@@ -6,112 +6,113 @@
 
 #pragma thumb on
 
-void func_02095b04(void *a) {
-    Unk02095958A *p = (Unk02095958A *) a;
-    p->mUnk_00 = 0;
-    p->mUnk_02 = -1;
-    p->mUnk_04 = 0;
-    p->mUnk_08 = 0;
-    p->mUnk_0c = -1;
+void InitMapObjectRecord(void *mem) {
+    Unk02095958A *record = (Unk02095958A *) mem;
+    record->mUnk_00 = 0;
+    record->mUnk_02 = -1;
+    record->mUnk_04 = 0;
+    record->mUnk_08 = 0;
+    record->mUnk_0c = -1;
 }
 
-u8 *func_02095ad8(u8 *a) {
-    __cxa_vec_ctor(a, 128, 16, func_02095b04, func_02095ab4);
-    data_020f4738 = (Unk020f4738 *) a;
-    return a;
+u8 *func_02095ad8(u8 *table) {
+    __cxa_vec_ctor(table, 128, 16, InitMapObjectRecord, NopMapObjectRecord);
+    data_020f4738 = (Unk020f4738 *) table;
+    return table;
 }
 
-u8 *func_02095ab8(u8 *a) {
-    data_020f4738 = 0;
-    __cxa_vec_cleanup(a, 128, 16, func_02095ab4);
-    return a;
+u8 *func_02095ab8(u8 *table) {
+    data_020f4738 = NULL;
+    __cxa_vec_cleanup(table, 128, 16, NopMapObjectRecord);
+    return table;
 }
 
-void func_02095ab4(void *a) {}
+void NopMapObjectRecord(void *mem) {}
 
 #pragma thumb on
 
-u8 *func_02095a88(Unk02095a88 *p, s32 q, s32 r) {
+u8 *func_02095a88(Unk02095a88 *record, s32 mapId, s32 index) {
     s32 i;
-    if (q != 0) {
-        for (i = 0; i < 128; p++, i++) {
-            if (p->mUnk_00 == q && p->mUnk_02 == r) {
-                return p->mUnk_04;
+    if (mapId != 0) {
+        for (i = 0; i < 128; record++, i++) {
+            if (record->mUnk_00 == mapId && record->mUnk_02 == index) {
+                return record->mUnk_04;
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
 #pragma thumb on
 
-u8 *func_02095a44(Unk02095a88 *a, s32 b, s32 c) {
-    if (b == 0) {
-        return 0;
+// per map object data, kept by map id and object index
+u8 *func_02095a44(Unk02095a88 *record, s32 mapId, s32 index) {
+    if (mapId == 0) {
+        return NULL;
     }
-    u8 *r = func_02095a88(a, b, c);
-    if (r != 0) {
-        return r;
+    u8 *data = func_02095a88(record, mapId, index);
+    if (data != NULL) {
+        return data;
     }
-    for (s32 i = 0; i < 128; a++, i++) {
-        if (a->mUnk_00 == 0) {
-            a->mUnk_00 = b;
-            a->mUnk_02 = c;
-            *(s32 *) &a->mUnk_04[0] = 0;
-            *(s32 *) &a->mUnk_04[4] = 0;
-            *(s16 *) &a->mUnk_04[8] = -1;
-            return a->mUnk_04;
+    for (s32 i = 0; i < 128; record++, i++) {
+        if (record->mUnk_00 == 0) {
+            record->mUnk_00 = mapId;
+            record->mUnk_02 = index;
+            *(s32 *) &record->mUnk_04[0] = 0;
+            *(s32 *) &record->mUnk_04[4] = 0;
+            *(s16 *) &record->mUnk_04[8] = -1;
+            return record->mUnk_04;
         }
     }
-    return 0;
+    return NULL;
 }
 
-void func_02095a20(Unk02095a88 *a, void *b) {
-    if (b != 0) {
-        for (s32 i = 0; i < 128; a++, i++) {
-            if (a->mUnk_04 == b) {
-                a->mUnk_00 = 0;
-                a->mUnk_02 = -1;
+void func_02095a20(Unk02095a88 *record, void *data) {
+    if (data != NULL) {
+        for (s32 i = 0; i < 128; record++, i++) {
+            if (record->mUnk_04 == data) {
+                record->mUnk_00 = 0;
+                record->mUnk_02 = -1;
                 return;
             }
         }
     }
 }
 
-void func_020959c8(Unk02095958A *a, Unk02095958 *b) {
-    b->mUnk_1644 = 1;
+void func_020959c8(Unk02095958A *records, Unk02095958 *copy) {
+    copy->mUnk_1644 = TRUE;
     for (s32 i = 0; i < 128; i++) {
-        b->mUnk_1648[i].mUnk_00 = a->mUnk_08;
-        b->mUnk_1648[i].mUnk_04 = a->mUnk_04;
-        b->mUnk_1648[i].mUnk_0c = a->mUnk_0c;
-        b->mUnk_1648[i].mUnk_08 = a->mUnk_00;
-        b->mUnk_1648[i].mUnk_0a = a->mUnk_02;
-        a++;
+        copy->mUnk_1648[i].mYakumonoStatus = records->mUnk_08;
+        copy->mUnk_1648[i].mYakumonoId = records->mUnk_04;
+        copy->mUnk_1648[i].mUnk_0c = records->mUnk_0c;
+        copy->mUnk_1648[i].mMapId = records->mUnk_00;
+        copy->mUnk_1648[i].mIndex = records->mUnk_02;
+        records++;
     }
 }
 
-void func_020959b4(Unk02095958A *a) {
+void ResetMapObjectRecords(Unk02095958A *record) {
     for (s32 i = 0; i < 128; i++) {
-        a->mUnk_00 = 0;
-        a->mUnk_02 = -1;
-        a++;
+        record->mUnk_00 = 0;
+        record->mUnk_02 = -1;
+        record++;
     }
 }
 
-void func_02095958(Unk02095958A *a, Unk02095958 *b) {
-    if (b->mUnk_1644 != 0) {
+void func_02095958(Unk02095958A *records, Unk02095958 *copy) {
+    if (copy->mUnk_1644 != 0) {
         for (s32 i = 0; i < 128; i++) {
-            s16 c = b->mUnk_1648[i].mUnk_0c;
-            s32 x = b->mUnk_1648[i].mUnk_00;
-            s32 y = b->mUnk_1648[i].mUnk_04;
-            a->mUnk_04 = y;
-            a->mUnk_08 = x;
-            a->mUnk_0c = c;
-            a->mUnk_00 = b->mUnk_1648[i].mUnk_08;
-            a->mUnk_02 = b->mUnk_1648[i].mUnk_0a;
-            a++;
+            s16 spawnIndex = copy->mUnk_1648[i].mUnk_0c;
+            s32 status = copy->mUnk_1648[i].mYakumonoStatus;
+            s32 yakumonoId = copy->mUnk_1648[i].mYakumonoId;
+            records->mUnk_04 = yakumonoId;
+            records->mUnk_08 = status;
+            records->mUnk_0c = spawnIndex;
+            records->mUnk_00 = copy->mUnk_1648[i].mMapId;
+            records->mUnk_02 = copy->mUnk_1648[i].mIndex;
+            records++;
         }
     } else {
-        func_020959b4(a);
+        ResetMapObjectRecords(records);
     }
 }

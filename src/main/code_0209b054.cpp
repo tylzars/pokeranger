@@ -7,40 +7,41 @@
 #pragma thumb on
 
 enum Unk0209b054C { Unk0209b054C_0 };
+#define MAP_POINT_ID_BASE 0x1000
 
-Vec3 func_0209b054(Unk020f475c *a, s32 b) {
-    Vec3 v;
-    Unk02003260C *c;
-    MapMgr *g;
-    Unk0209b054B *e;
-    Unk0209b054C k;
+Vec3 func_0209b054(Unk020f475c *mgr, s32 pointId) {
+    Vec3 pos;
+    Unk02003260C *map;
+    MapMgr *mapMgr;
+    Unk0209b054B *point;
+    Unk0209b054C mapId;
     s32 i;
-    s32 j;
-    if (b < 0x1000) {
-        return func_02047acc((int) data_020f44bc, b);
+    s32 index;
+    if (pointId < MAP_POINT_ID_BASE) {
+        return func_02047acc((int) data_020f44bc, pointId);
     }
-    j = b - 0x1000;
-    func_020b1468(&v, 0, 0, 0);
-    g = data_020f44bc;
-    e = &a->mUnk_030[j];
-    k = (Unk0209b054C) e->mUnk_00;
+    index = pointId - MAP_POINT_ID_BASE;
+    func_020b1468(&pos, 0, 0, 0);
+    mapMgr = data_020f44bc;
+    point = &mgr->mUnk_030[index];
+    mapId = (Unk0209b054C) point->mUnk_00;
     for (i = 0; i < 4; i++) {
-        c = g->mUnk_6f1c[i];
-        if (c && k == c->mUnk_08) {
+        map = mapMgr->mUnk_6f1c[i];
+        if (map && mapId == map->mUnk_08) {
             goto found;
         }
     }
-    c = 0;
+    map = NULL;
 found:
-    if (c) {
-        Vec3 u;
-        Vec3 w = c->mUnk_19ec;
-        u.x = w.x;
-        u.y = w.y;
-        u.z = w.z;
-        func_020b144c(&v, &u);
-        v.x += a->mUnk_030[j].mUnk_02 << 9;
-        v.z += a->mUnk_030[j].mUnk_04 << 9;
+    if (map) {
+        Vec3 origin;
+        Vec3 mapPos = map->mUnk_19ec;
+        origin.x = mapPos.x;
+        origin.y = mapPos.y;
+        origin.z = mapPos.z;
+        func_020b144c(&pos, &origin);
+        pos.x += mgr->mUnk_030[index].mUnk_02 << 9;
+        pos.z += mgr->mUnk_030[index].mUnk_04 << 9;
     }
-    return v;
+    return pos;
 }

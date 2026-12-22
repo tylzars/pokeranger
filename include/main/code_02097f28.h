@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_02097f28(s32 a);
+s32 SpreadByteBits(s32 bits);
