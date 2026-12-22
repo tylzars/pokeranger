@@ -36,27 +36,10 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5();
+    virtual s32 func_v5();
     virtual s32 func_v6();
     virtual s32 func_v7();
-    virtual s32 func_v8(s32 a);
     virtual s32 func_v9(s32 a, s32 b);
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual void func_v13();
-    virtual void func_v14();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v17();
-    virtual s32 func_v18();
-    virtual s32 func_v19();
-    virtual void func_v20();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
-    virtual void func_v25();
 
     void func_ov000_020fa3b4(s32 b);
     void func_ov000_020fa3cc(s32 b);

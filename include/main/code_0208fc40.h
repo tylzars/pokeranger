@@ -5,7 +5,7 @@
 
 class TouchObj : public Obj {
 public:
-    TouchObj(u16 a);
+    TouchObj(u32 a);
     TouchObj(TouchObj &a);
     TouchObj(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g);
     static void *operator new(unsigned long a) {

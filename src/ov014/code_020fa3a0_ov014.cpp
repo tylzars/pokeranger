@@ -466,11 +466,7 @@ void ModeDictionary::func_ov014_020fbb28() {
         mUnk_9ba4 = func_020b4fb0(&u, v1 = "standObjDesc");
     }
     if (mUnk_9bb8[0] == 0) {
-        p = (CursorObjBase *) ::operator new(0xa4);
-        if (p != 0) {
-            func_0208e698(p, 0x800);
-            p->mUnk_80 = 0;
-        }
+        p = (CursorObjBase *) new Unk0208e19c(0x800);
         mUnk_9bb8[0] = p;
         func_0208e074(mUnk_9bb8[0], (s32) mUnk_9ba4, 0, 0, 2, 1, 0);
         func_0208e140(mUnk_9bb8[0], a, 49);
@@ -481,11 +477,7 @@ void ModeDictionary::func_ov014_020fbb28() {
     }
     for (i = 1; i < 6; i++) {
         if (mUnk_9bb8[i] == 0) {
-            p = (CursorObjBase *) ::operator new(0xa4);
-            if (p != 0) {
-                func_0208e5cc(p, mUnk_9bb8[0]);
-                p->mUnk_80 = 0;
-            }
+            p = (CursorObjBase *) new Unk0208e19c(*mUnk_9bb8[0]);
             mUnk_9bb8[i] = p;
             func_0208e140(mUnk_9bb8[i], a, i * 30 + 49);
             func_0208e160(mUnk_9bb8[i], i);
@@ -525,11 +517,7 @@ void ModeDictionary::func_ov014_020fbb28() {
         mUnk_9bac = func_020b4fb0(&u, v1);
     }
     if (mUnk_9be8 == 0) {
-        p = (CursorObjBase *) ::operator new(0xa4);
-        if (p != 0) {
-            func_0208e698(p, 0x800);
-            p->mUnk_80 = 0;
-        }
+        p = (CursorObjBase *) new Unk0208e19c(0x800);
         mUnk_9be8 = p;
         func_0208e074(mUnk_9be8, (s32) mUnk_9bac, 0, 2, 2, 1, 1);
         func_0208e140(mUnk_9be8, 215, 20);

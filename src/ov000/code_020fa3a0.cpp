@@ -966,8 +966,8 @@ static inline Unk020f4fd0 *func_020fa448_inline() {
     return g;
 }
 
-void MenuFileSelect::func_v5() {
-    func_0202025c(this);
+s32 MenuFileSelect::func_v5() {
+    return func_0202025c(this);
 }
 
 void MenuFileSelect::func_v4() {

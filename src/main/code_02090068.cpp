@@ -116,7 +116,7 @@ s32 func_020900d4(s32 a, u16 *b, s32 c, u8 d) {
     return func_020901d4(a, b, c, n, 0, d);
 }
 
-TouchObj::TouchObj(u16 a) : Obj(a) {
+TouchObj::TouchObj(u32 a) : Obj(a) {
     mUnk_4c = 0;
     mUnk_50 = 0;
     mUnk_54 = 0;

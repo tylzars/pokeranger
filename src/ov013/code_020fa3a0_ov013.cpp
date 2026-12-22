@@ -2435,11 +2435,7 @@ void ModeCommu::func_ov013_02102570() {
     DC_FlushRange(mUnk_b5b4, 4);
     func_020b5148(&u, mUnk_b5b4, func_020b4554(&f));
     t = (s32) func_020b4f84(&u, 0);
-    p = (CursorObjBase *) ::operator new(0xa4);
-    if (p != 0) {
-        func_0208e698(p, 0x800);
-        p->mUnk_80 = 0;
-    }
+    p = (CursorObjBase *) new Unk0208e19c(0x800);
     mUnk_b600 = p;
     func_0208e074(mUnk_b600, t, 0, 2, 2, 1, 1);
     func_0208e140(mUnk_b600, 210, 13);
@@ -2493,11 +2489,7 @@ void ModeCommu::func_ov013_02102570() {
 void ModeCommu::func_ov013_021023dc() {
     CursorObjBase *p;
     if (mUnk_b5d8[0] == 0) {
-        p = (CursorObjBase *) ::operator new(0xa4);
-        if (p != 0) {
-            func_0208e698(p, 0x800);
-            p->mUnk_80 = 0;
-        }
+        p = (CursorObjBase *) new Unk0208e19c(0x800);
         mUnk_b5d8[0] = p;
         func_0208e074(mUnk_b5d8[0], mUnk_b630, 0, 0, 3, 1, 0);
         func_0208e140(mUnk_b5d8[0], 0xd2, 13);
@@ -2510,11 +2502,7 @@ void ModeCommu::func_ov013_021023dc() {
     }
     if (mUnk_bda2 != 0 && func_02015280(data_020f18ac) != 0 && func_02015244(data_020f18ac) == 0) {
         if (mUnk_b5d8[1] == 0) {
-            p = (CursorObjBase *) ::operator new(0xa4);
-            if (p != 0) {
-                func_0208e5cc(p, mUnk_b5d8[0]);
-                p->mUnk_80 = 0;
-            }
+            p = (CursorObjBase *) new Unk0208e19c(*mUnk_b5d8[0]);
             mUnk_b5d8[1] = p;
             func_0208e140(mUnk_b5d8[1], 0, 0xe0);
             func_0208e160(mUnk_b5d8[1], 1);
@@ -2533,11 +2521,7 @@ void ModeCommu::func_ov013_021023dc() {
 void ModeCommu::func_ov013_02102278() {
     CursorObjBase *p;
     if (mUnk_b5d8[0] == 0) {
-        p = (CursorObjBase *) ::operator new(0xa4);
-        if (p != 0) {
-            func_0208e698(p, 0x800);
-            p->mUnk_80 = 0;
-        }
+        p = (CursorObjBase *) new Unk0208e19c(0x800);
         mUnk_b5d8[0] = p;
         func_0208e074(mUnk_b5d8[0], mUnk_b630, 0, 0, 3, 1, 0);
         func_0208e140(mUnk_b5d8[0], 0xd2, 13);
@@ -2549,11 +2533,7 @@ void ModeCommu::func_ov013_02102278() {
         func_ov013_021016b4(0, func_02097f74(data_020f474c, 17, 0x00d50002), 0);
     }
     if (mUnk_b5d8[1] == 0) {
-        p = (CursorObjBase *) ::operator new(0xa4);
-        if (p != 0) {
-            func_0208e5cc(p, mUnk_b5d8[0]);
-            p->mUnk_80 = 0;
-        }
+        p = (CursorObjBase *) new Unk0208e19c(*mUnk_b5d8[0]);
         mUnk_b5d8[1] = p;
         func_0208e140(mUnk_b5d8[1], 0, 0xe0);
         func_0208e160(mUnk_b5d8[1], 1);
@@ -2570,11 +2550,7 @@ void ModeCommu::func_ov013_0210214c() {
     s32 i;
     CursorObjBase *p;
     if (mUnk_b5e4[0] == 0) {
-        p = (CursorObjBase *) ::operator new(0xa4);
-        if (p != 0) {
-            func_0208e698(p, 0x800);
-            p->mUnk_80 = 0;
-        }
+        p = (CursorObjBase *) new Unk0208e19c(0x800);
         mUnk_b5e4[0] = p;
         func_0208e074(mUnk_b5e4[0], mUnk_b634, 0, 0, 3, 1, 0);
         func_0208e140(mUnk_b5e4[0], 0xd2, 13);
@@ -2586,11 +2562,7 @@ void ModeCommu::func_ov013_0210214c() {
     }
     for (i = 1; i < 5; i++) {
         if (mUnk_b5e4[i] == 0) {
-            p = (CursorObjBase *) ::operator new(0xa4);
-            if (p != 0) {
-                func_0208e5cc(p, mUnk_b5e4[0]);
-                p->mUnk_80 = 0;
-            }
+            p = (CursorObjBase *) new Unk0208e19c(*mUnk_b5e4[0]);
             mUnk_b5e4[i] = p;
             func_0208e140(mUnk_b5e4[i], 0, 0xe0);
             func_0208e160(mUnk_b5e4[i], i);
@@ -2620,11 +2592,7 @@ void ModeCommu::func_ov013_02101ff8(u32 b, s32 c, s32 d, u32 e) {
         }
     }
     if (mUnk_b5f8 == 0) {
-        p = (CursorObjBase *) ::operator new(0xa4);
-        if (p != 0) {
-            func_0208e698(p, 0x800);
-            p->mUnk_80 = 0;
-        }
+        p = (CursorObjBase *) new Unk0208e19c(0x800);
         mUnk_b5f8 = p;
         func_0208e074(mUnk_b5f8, mUnk_b638, 0, 2, 2, 1, 1);
         func_0208df64(mUnk_b5f8, 2, 2, -1);
@@ -2656,11 +2624,7 @@ void ModeCommu::func_ov013_02101e78() {
         }
     }
     if (mUnk_b5fc == 0) {
-        p = (CursorObjBase *) ::operator new(0xa4);
-        if (p != 0) {
-            func_0208e698(p, 0x800);
-            p->mUnk_80 = 0;
-        }
+        p = (CursorObjBase *) new Unk0208e19c(0x800);
         mUnk_b5fc = p;
         func_0208e074(mUnk_b5fc, mUnk_b63c, 0, 2, 2, 1, 1);
         func_0208df64(mUnk_b5fc, 2, 2, -1);
