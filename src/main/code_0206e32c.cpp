@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_0206e32c(Unk020655e0B *p) {
-    p->mUnk_84 |= 1;
-    p->mUnk_339_0 = 2;
+void MarkEffectFinished(Unk020655e0B *effect) {
+    effect->mUnk_84 |= 1;
+    effect->mUnk_339_0 = 2;
 }

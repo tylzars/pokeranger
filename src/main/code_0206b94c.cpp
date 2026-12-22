@@ -2,13 +2,13 @@
 
 #pragma thumb off
 
-BOOL func_0206b94c(Unk020655e0 *p, Unk0206a318C *q) {
-    Unk020655e0B *n = p->mUnk_0c;
-    while (n != 0) {
-        if (q->mUnk_04 == n->mUnk_354 && n->mUnk_339_0 != 0) {
-            return 1;
+BOOL IsEffectAliveBySerial(Unk020655e0 *manager, Unk0206a318C *handle) {
+    Unk020655e0B *effect = manager->mUnk_0c;
+    while (effect != NULL) {
+        if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_339_0 != 0) {
+            return TRUE;
         }
-        n = n->mUnk_360;
+        effect = effect->mUnk_360;
     }
-    return 0;
+    return FALSE;
 }

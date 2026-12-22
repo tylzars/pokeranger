@@ -4,10 +4,10 @@
 #include "main/code_020698d4.h"
 #include "main/code_0206d444.h"
 
-void func_0206b6f0(Unk020698d4 *a, Unk0206a318C *b, Vec3 *c);
-s32 func_0206b6ac(Unk020698d4 *a, Unk0206a318C *b);
-s32 func_0206b690(Unk020698d4 *a, Unk0206a318C *b, s32 c);
-s32 func_0206b680(Unk020698d4 *a, Unk0206a318C *b);
-s32 func_0206b670(Unk020698d4 *a, Unk0206a318C *b);
-void func_0206b630(Unk020698d4 *a, Unk0206a318C *b, s32 c);
-void func_0206b59c(Unk020698d4 *a, Unk0206a318C *b, s32 c);
+void SetEffectScaleBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 *scale);
+s32 GetEffectScaleXBySerial(Unk020698d4 *manager, Unk0206a318C *handle);
+s32 GetEffectAxisScaleBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 axis);
+s32 GetEffectScaleYBySerial(Unk020698d4 *manager, Unk0206a318C *handle);
+s32 GetEffectScaleZBySerial(Unk020698d4 *manager, Unk0206a318C *handle);
+void SetEffectAlphaMaxBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 alpha);
+void SetEffectHiddenBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 hidden);

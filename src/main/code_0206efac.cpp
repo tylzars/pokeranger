@@ -7,5 +7,5 @@ s32 func_0206efac(Unk0206a318C *a) {
     if (a->mUnk_00 == 0) {
         return 0;
     }
-    return func_0206b90c(a->mUnk_00->mUnk_58_p, a);
+    return IsEffectFinishingBySerial(a->mUnk_00->mUnk_58_p, a);
 }

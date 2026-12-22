@@ -10,118 +10,122 @@
 
 #pragma thumb off
 
-Unk0206a318B *func_0206a390(void *a, u32 b, UnkStruct_020346f0 *c, Vec3 *d, Vec3 *e, Vec3 *f, u16 g, u16 h, u16 i,
-                            int j) {
-    Unk0206a390 *k = (Unk0206a390 *) a;
-    Unk020f46b4A *l;
-    Unk0206a318B *m;
-    u8 n;
-    Vec3 o;
-    Vec3 p;
-    Vec3 *w;
-    Unk0206a318C q;
-    Unk0206a318C r;
-    u16 s;
-    u16 t;
-    if (b == 0) {
-        return 0;
+Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *owner, Vec3 *pos, Vec3 *direction,
+                            Vec3 *offset, u16 duration, u16 targetMask, u16 strength, int endKind) {
+    Unk0206a390 *manager = (Unk0206a390 *) managerPtr;
+    Unk020f46b4A *request;
+    Unk0206a318B *emitter;
+    u8 isSequence;
+    Vec3 zeroVec;
+    Vec3 scaled;
+    Vec3 *rawDirection;
+    Unk0206a318C childHandle;
+    Unk0206a318C childHandle2;
+    u16 emitFrames;
+    u16 lifeFrames;
+    if (effectId == 0) {
+        return NULL;
     }
-    if (func_0206e838((u16) b) != 0) {
-        l = 0;
-        n = 1;
+    if (func_0206e838((u16) effectId) != 0) {
+        request = NULL;
+        isSequence = TRUE;
     } else {
-        l = func_020697e4(data_020f46b4, b);
-        k->mUnk_1c++;
-        if (k->mUnk_1e < k->mUnk_1c + 2) {
-            k->mUnk_1c--;
-            if (l->mUnk_03 != 0) {
-                return 0;
+        request = func_020697e4(data_020f46b4, effectId);
+        manager->mSpawnRequestCount++;
+        if (manager->mFreeCount < manager->mSpawnRequestCount + 2) {
+            manager->mSpawnRequestCount--;
+            if (request->mUnk_03 != 0) {
+                return NULL;
             }
         }
-        if (k->mUnk_1e < k->mUnk_1c + 1) {
-            k->mUnk_1c--;
-            if (func_020698d4((Unk020698d4 *) a, l->mUnk_03) == 0) {
-                return 0;
+        if (manager->mFreeCount < manager->mSpawnRequestCount + 1) {
+            manager->mSpawnRequestCount--;
+            if (func_020698d4((Unk020698d4 *) managerPtr, request->mUnk_03) == 0) {
+                return NULL;
             }
         }
-        n = 0;
+        isSequence = FALSE;
     }
-    m = func_0206a318((Unk0206a318 *) a);
-    if (m != 0) {
-        func_0206a7d4((s32) a, b, (Unk02003260A *) c, h, i, (Unk0206a7d4 *) m, (Unk0206a7d4B *) l);
-        if (n != 0) {
-            if (func_02069c40(a, b, (Unk02003260A *) c, h, (Unk02069c40 *) m) != 0) {
-                return m;
+    emitter = AllocEffectEmitter((Unk0206a318 *) managerPtr);
+    if (emitter != NULL) {
+        InitEffectEmitter((s32) managerPtr, effectId, (Unk02003260A *) owner, targetMask, strength,
+                          (EffectEmitter *) emitter, (Unk0206a7d4B *) request);
+        if (isSequence != 0) {
+            if (func_02069c40(managerPtr, effectId, (Unk02003260A *) owner, targetMask, (Unk02069c40 *) emitter) != 0) {
+                return emitter;
             }
-            m->mUnk_00 = 0;
-            return 0;
+            emitter->mUnk_00 = 0;
+            return NULL;
         }
-        if (g == 0xffff) {
-            j = 6;
-            s = l->mUnk_32;
-            t = 0xffff;
-        } else if (l->mUnk_32 == 1) {
-            s = 1;
-            t = g;
+        if (duration == 0xffff) {
+            endKind = 6;
+            emitFrames = request->mUnk_32;
+            lifeFrames = 0xffff;
+        } else if (request->mUnk_32 == 1) {
+            emitFrames = 1;
+            lifeFrames = duration;
         } else {
-            s = g;
-            t = 0xffff;
+            emitFrames = duration;
+            lifeFrames = 0xffff;
         }
-        m->mUnk_28 = s;
-        m->mUnk_2a = t;
-        m->mUnk_3d_4 = (u8) j;
-        w = e;
-        __clear(&o, 12);
-        if (d == 0) {
-            d = &o;
+        emitter->mUnk_28 = emitFrames;
+        emitter->mUnk_2a = lifeFrames;
+        emitter->mUnk_3d_4 = (u8) endKind;
+        rawDirection = direction;
+        __clear(&zeroVec, 12);
+        if (pos == NULL) {
+            pos = &zeroVec;
         }
-        if (f == 0) {
-            f = &o;
+        if (offset == NULL) {
+            offset = &zeroVec;
         }
-        if (e == 0) {
-            u8 u = l->mUnk_2f;
-            if (u != 3 && u != 5 && u != 6 && u != 11) {
-                e = &o;
+        if (direction == NULL) {
+            u8 pattern = request->mUnk_2f;
+            if (pattern != EFFECT_EMIT_ALL_AROUND && pattern != EFFECT_EMIT_UPWARD && pattern != EFFECT_EMIT_JITTERED &&
+                pattern != EFFECT_EMIT_FALLING) {
+                direction = &zeroVec;
             } else {
-                p.x = (s32) (((s64) 0x1000 * l->mUnk_30 + 0x800) >> 12);
-                p.y = 0;
-                p.z = 0;
-                e = &p;
+                scaled.x = MUL_FIXED12_ROUNDED(0x1000, request->mUnk_30);
+                scaled.y = 0;
+                scaled.z = 0;
+                direction = &scaled;
             }
         } else {
-            p.x = (s32) (((s64) e->x * l->mUnk_30 + 0x800) >> 12);
-            p.y = (s32) (((s64) e->y * l->mUnk_30 + 0x800) >> 12);
-            p.z = (s32) (((s64) e->z * l->mUnk_30 + 0x800) >> 12);
-            e = &p;
+            scaled.x = MUL_FIXED12_ROUNDED(direction->x, request->mUnk_30);
+            scaled.y = MUL_FIXED12_ROUNDED(direction->y, request->mUnk_30);
+            scaled.z = MUL_FIXED12_ROUNDED(direction->z, request->mUnk_30);
+            direction = &scaled;
         }
-        if (func_0206e848((u32) (u16) b) != 0) {
-            if (func_020699d0((s32) a, b, (Unk02003260A *) c, d, e, s, h, (Unk020698d4_Q *) m, (Unk020698d4_P *) l) !=
-                0) {
-                if (l->mUnk_38_11 != 0) {
-                    func_0206f048(&q, func_0206a390(a, l->mUnk_38_11, c, d, w, 0, 0xffff, 0, 0, 6));
+        if (func_0206e848((u32) (u16) effectId) != 0) {
+            if (func_020699d0((s32) managerPtr, effectId, (Unk02003260A *) owner, pos, direction, emitFrames,
+                              targetMask, (Unk020698d4_Q *) emitter, (Unk020698d4_P *) request) != 0) {
+                if (request->mUnk_38_11 != 0) {
+                    func_0206f048(&childHandle, func_0206a390(managerPtr, request->mUnk_38_11, owner, pos, rawDirection,
+                                                              NULL, 0xffff, 0, 0, 6));
                 }
-                return m;
+                return emitter;
             }
-            m->mUnk_00 = 0;
-            return 0;
+            emitter->mUnk_00 = 0;
+            return NULL;
         }
-        m->mUnk_04 = *d;
-        m->mUnk_10 = *f;
-        m->mUnk_1c = *e;
-        m->mUnk_2c = l->mUnk_2d;
-        m->mUnk_3c = l->mUnk_2e;
-        m->mUnk_3b = 0;
-        if (l->mUnk_38_11 != 0) {
-            func_0206f048(&r, func_0206a390(a, l->mUnk_38_11, c, d, w, 0, 0xffff, 0, 0, 6));
+        emitter->mUnk_04 = *pos;
+        emitter->mUnk_10 = *offset;
+        emitter->mUnk_1c = *direction;
+        emitter->mUnk_2c = request->mUnk_2d;
+        emitter->mUnk_3c = request->mUnk_2e;
+        emitter->mUnk_3b = 0;
+        if (request->mUnk_38_11 != 0) {
+            func_0206f048(&childHandle2, func_0206a390(managerPtr, request->mUnk_38_11, owner, pos, rawDirection, NULL,
+                                                       0xffff, 0, 0, 6));
         }
-        m->mUnk_48 = 0;
-        if (l->mUnk_3c != 0xffff) {
-            if (func_0206e688(d) != 0) {
-                func_0206e734((Unk020698d4_Q *) m, (Unk020698d4_P *) l);
+        emitter->mUnk_48 = 0;
+        if (request->mUnk_3c != 0xffff) {
+            if (func_0206e688(pos) != 0) {
+                func_0206e734((Unk020698d4_Q *) emitter, (Unk020698d4_P *) request);
             }
         }
-        m->mUnk_3f = l->mUnk_03;
-        return m;
+        emitter->mUnk_3f = request->mUnk_03;
+        return emitter;
     }
-    return 0;
+    return NULL;
 }

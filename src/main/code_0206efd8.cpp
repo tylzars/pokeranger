@@ -19,7 +19,7 @@ BOOL func_0206efd8(Unk0206a318C *a) {
         if (p == 0) {
             return 0;
         }
-        return func_0206b94c(p->mUnk_58, a);
+        return IsEffectAliveBySerial(p->mUnk_58, a);
     }
     return 1;
 }

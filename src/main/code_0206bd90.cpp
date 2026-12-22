@@ -3,19 +3,19 @@
 
 #pragma thumb off
 
-void func_0206bd90(Unk020698d4 *a, u32 b, s32 c) {
+void RemoveEffectEmittersByIdOwner(Unk020698d4 *manager, u32 effectId, s32 owner) {
     u32 i;
-    for (i = 0; i < a->mUnk_1a; i++) {
-        u32 o = i * 96;
-        s32 *q = &((Unk0206e77c *) ((u8 *) a->mUnk_04 + o))->mUnk_50;
-        s32 d;
-        if (func_02007818(q) != 0) {
-            d = *q;
+    for (i = 0; i < manager->mUnk_1a; i++) {
+        u32 byteOffset = i * 96;
+        s32 *ownerWord = &((Unk0206e77c *) ((u8 *) manager->mUnk_04 + byteOffset))->mUnk_50;
+        s32 ownerRef;
+        if (func_02007818(ownerWord) != 0) {
+            ownerRef = *ownerWord;
         } else {
-            d = 0;
+            ownerRef = 0;
         }
-        if (d == c && b == *(u16 *) ((u8 *) a->mUnk_04 + o)) {
-            func_0206e77c((Unk0206e77c *) ((u8 *) a->mUnk_04 + o));
+        if (ownerRef == owner && effectId == *(u16 *) ((u8 *) manager->mUnk_04 + byteOffset)) {
+            func_0206e77c((Unk0206e77c *) ((u8 *) manager->mUnk_04 + byteOffset));
         }
     }
 }

@@ -2,20 +2,20 @@
 
 #pragma thumb off
 
-static s32 data_020e846c = 1;
+static s32 gNextEffectSerial = 1;
 
-Unk0206a318B *func_0206a318(Unk0206a318 *p) {
+Unk0206a318B *AllocEffectEmitter(Unk0206a318 *manager) {
     u32 i;
-    u32 n = p->mUnk_1a;
-    for (i = 0; i < n; i++) {
-        if (p->mUnk_04[i].mUnk_00 == 0) {
-            s32 v = data_020e846c++;
-            if (data_020e846c == 0) {
-                data_020e846c++;
+    u32 count = manager->mUnk_1a;
+    for (i = 0; i < count; i++) {
+        if (manager->mUnk_04[i].mUnk_00 == 0) {
+            s32 serial = gNextEffectSerial++;
+            if (gNextEffectSerial == 0) {
+                gNextEffectSerial++;
             }
-            p->mUnk_04[i].mUnk_4c = v;
-            return &p->mUnk_04[i];
+            manager->mUnk_04[i].mUnk_4c = serial;
+            return &manager->mUnk_04[i];
         }
     }
-    return 0;
+    return NULL;
 }

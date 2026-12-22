@@ -2,39 +2,39 @@
 
 #pragma thumb off
 
-Vec3 *func_0206b874(Unk020698d4 *a, Unk0206a318C *b) {
-    Unk020655e0B *n = a->mUnk_0c;
-    while (n != 0) {
-        if (b->mUnk_04 == n->mUnk_354 && n->mUnk_339_0 != 0) {
-            return n->mUnk_00_v->mUnk_08(n);
+Vec3 *GetEffectPosBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
+    Unk020655e0B *effect = manager->mUnk_0c;
+    while (effect != NULL) {
+        if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_339_0 != 0) {
+            return effect->mUnk_00_v->mUnk_08(effect);
         }
-        n = n->mUnk_360;
+        effect = effect->mUnk_360;
     }
-    return 0;
+    return NULL;
 }
 
-void func_0206b7d8(Unk020698d4 *a, Unk0206a318C *b, Vec3 *c) {
-    Unk020655e0B *n = a->mUnk_0c;
-    while (n != 0) {
-        if (b->mUnk_04 == n->mUnk_354 && n->mUnk_337_4 == 9) {
-            Vec3 v = n->mUnk_2d8;
-            v.x += c->x;
-            v.y += c->y;
-            v.z += c->z;
-            func_0200702c(n, &v);
+void PlaceFollowEffectBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 *anchor) {
+    Unk020655e0B *effect = manager->mUnk_0c;
+    while (effect != NULL) {
+        if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_337_4 == 9) {
+            Vec3 pos = effect->mUnk_2d8;
+            pos.x += anchor->x;
+            pos.y += anchor->y;
+            pos.z += anchor->z;
+            func_0200702c(effect, &pos);
         }
-        n = n->mUnk_360;
+        effect = effect->mUnk_360;
     }
 }
 
-void func_0206b798(Unk020698d4 *a, Unk0206a318C *b, Vec3 *c) {
-    Unk020655e0B *n = a->mUnk_0c;
-    while (n != 0) {
-        if (b->mUnk_04 == n->mUnk_354) {
-            n->mUnk_2d8.x = c->x;
-            n->mUnk_2d8.y = c->y;
-            n->mUnk_2d8.z = c->z;
+void SetEffectOffsetBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 *offset) {
+    Unk020655e0B *effect = manager->mUnk_0c;
+    while (effect != NULL) {
+        if (handle->mUnk_04 == effect->mUnk_354) {
+            effect->mUnk_2d8.x = offset->x;
+            effect->mUnk_2d8.y = offset->y;
+            effect->mUnk_2d8.z = offset->z;
         }
-        n = n->mUnk_360;
+        effect = effect->mUnk_360;
     }
 }

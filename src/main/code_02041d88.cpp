@@ -13,11 +13,11 @@
 // Passes the fade level on to the ground effect.
 void UnkStruct_020346f0::SetGroundEffectLevel(int level) {
     if (IsLargeSize() != 0) {
-        func_0206bae8(&mUnk_2f8->mUnk_19b0, 0xc1, this, level);
+        SetEffectAlphaMaxByIdOwner(&mUnk_2f8->mUnk_19b0, 0xc1, this, level);
     } else if (IsSmallSize() != 0) {
-        func_0206bae8(&mUnk_2f8->mUnk_19b0, 0xbf, this, level);
+        SetEffectAlphaMaxByIdOwner(&mUnk_2f8->mUnk_19b0, 0xbf, this, level);
     } else {
-        func_0206bae8(&mUnk_2f8->mUnk_19b0, 0xc0, this, level);
+        SetEffectAlphaMaxByIdOwner(&mUnk_2f8->mUnk_19b0, 0xc0, this, level);
     }
 }
 

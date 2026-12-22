@@ -59,7 +59,7 @@ void func_0206c838(Unk020655e0B *a, s32 b) {
     if (a->mUnk_339_0 == 0) {
         return;
     }
-    if (func_0206cb2c(a) == 0) {
+    if (IsEffectInViewOrCull(a) == 0) {
         return;
     }
     h = func_020669bc((EffectBase *) a);
@@ -126,7 +126,7 @@ void func_0206c7d0(Unk020655e0B *a) {
     a->mUnk_32a = a->mUnk_32a + a->mUnk_328;
     p = &a->mUnk_32a;
     while (a->mUnk_32a >= 0x1000) {
-        func_0206cba4(a);
+        AdvanceEffectAnimAndEnd(a);
         func_02066a68((EffectBase *) a);
         *p = *p - 0x1000;
     }
@@ -385,10 +385,10 @@ void func_0206c054(Unk020519ccH *a) {
     if (data_020f46b0 != 0) {
         func_020671b0(data_020f46b0);
     }
-    func_0206a190(a);
+    AdvanceEffectEmitters(a);
     for (n = a->mUnk_000c; n != 0; n = v1) {
         v1 = n->mUnk_360;
-        func_0206dd2c(n);
+        AdvanceActiveEffect(n);
         if (n->mUnk_339_0 == 2) {
             n->mUnk_339_0 = 0;
             func_0206e3f8(n, &a->mUnk_000c);

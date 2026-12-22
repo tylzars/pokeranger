@@ -5,18 +5,18 @@
 
 #pragma thumb off
 
-void func_0206be10(Unk020698d4 *a, s32 b) {
-    Unk020655e0B *p;
-    for (p = a->mUnk_0c; p != 0; p = p->mUnk_360) {
-        s32 d;
-        if (func_02007818(&p->mUnk_34c) != 0) {
-            d = p->mUnk_34c;
+void func_0206be10(Unk020698d4 *manager, s32 owner) {
+    Unk020655e0B *effect;
+    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+        s32 ownerRef;
+        if (func_02007818(&effect->mUnk_34c) != 0) {
+            ownerRef = effect->mUnk_34c;
         } else {
-            d = 0;
+            ownerRef = 0;
         }
-        if (d == b) {
-            func_0206e29c(p);
+        if (ownerRef == owner) {
+            StopActiveEffect(effect);
         }
     }
-    func_0206be70(a, b);
+    RemoveEffectEmittersByOwner(manager, owner);
 }

@@ -2,76 +2,77 @@
 
 #pragma thumb off
 
-void func_0206b6f0(Unk020698d4 *a, Unk0206a318C *b, Vec3 *c) {
-    Unk020655e0B *n = a->mUnk_0c;
-    while (n != 0) {
-        if (b->mUnk_04 == n->mUnk_354) {
-            n->mUnk_2e8 = c->x;
-            n->mUnk_2ea = c->y;
-            n->mUnk_2ec = c->z;
-            func_0206d444(n);
+void SetEffectScaleBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 *scale) {
+    Unk020655e0B *effect = manager->mUnk_0c;
+    while (effect != NULL) {
+        if (handle->mUnk_04 == effect->mUnk_354) {
+            effect->mUnk_2e8 = scale->x;
+            effect->mUnk_2ea = scale->y;
+            effect->mUnk_2ec = scale->z;
+            RefreshEffectScale(effect);
         }
-        n = n->mUnk_360;
+        effect = effect->mUnk_360;
     }
 }
 
-s32 func_0206b6ac(Unk020698d4 *a, Unk0206a318C *b) {
-    Unk020655e0B *n = a->mUnk_0c;
-    while (n != 0) {
-        if (b->mUnk_04 == n->mUnk_354) {
-            if (n->mUnk_339_0 != 0) {
-                return n->mUnk_2e8;
+s32 GetEffectScaleXBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
+    Unk020655e0B *effect = manager->mUnk_0c;
+    while (effect != NULL) {
+        if (handle->mUnk_04 == effect->mUnk_354) {
+            if (effect->mUnk_339_0 != 0) {
+                return effect->mUnk_2e8;
             }
         }
-        n = n->mUnk_360;
+        effect = effect->mUnk_360;
     }
     return 0x1000;
 }
 
-s32 func_0206b690(Unk020698d4 *a, Unk0206a318C *b, s32 c) {
-    Unk020655e0B *n = a->mUnk_0c;
-    while (n != 0) {
-        n = n->mUnk_360;
+// Always 1.0: the walk reads no object
+s32 GetEffectAxisScaleBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 axis) {
+    Unk020655e0B *effect = manager->mUnk_0c;
+    while (effect != NULL) {
+        effect = effect->mUnk_360;
     }
     return 0x1000;
 }
 
-s32 func_0206b680(Unk020698d4 *a, Unk0206a318C *b) {
-    return func_0206b690(a, b, 1);
+s32 GetEffectScaleYBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
+    return GetEffectAxisScaleBySerial(manager, handle, 1);
 }
 
-s32 func_0206b670(Unk020698d4 *a, Unk0206a318C *b) {
-    return func_0206b690(a, b, 2);
+s32 GetEffectScaleZBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
+    return GetEffectAxisScaleBySerial(manager, handle, 2);
 }
 
-void func_0206b630(Unk020698d4 *a, Unk0206a318C *b, s32 c) {
-    u8 d = c;
-    Unk020655e0B *n = a->mUnk_0c;
-    while (n != 0) {
-        if (b->mUnk_04 == n->mUnk_354) {
-            n->mUnk_2f4_0 = d;
+void SetEffectAlphaMaxBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 alpha) {
+    u8 alphaByte = alpha;
+    Unk020655e0B *effect = manager->mUnk_0c;
+    while (effect != NULL) {
+        if (handle->mUnk_04 == effect->mUnk_354) {
+            effect->mUnk_2f4_0 = alphaByte;
         }
-        n = n->mUnk_360;
+        effect = effect->mUnk_360;
     }
 }
 
-void func_0206b59c(Unk020698d4 *a, Unk0206a318C *b, s32 c) {
-    Unk020655e0B *n;
+void SetEffectHiddenBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 hidden) {
+    Unk020655e0B *effect;
     u32 i;
-    for (n = a->mUnk_0c; n != 0; n = n->mUnk_360) {
-        if (b->mUnk_04 == n->mUnk_354) {
-            if (c != 0) {
-                n->mUnk_84 |= 1;
+    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+        if (handle->mUnk_04 == effect->mUnk_354) {
+            if (hidden != 0) {
+                effect->mUnk_84 |= 1;
             } else {
-                n->mUnk_84 &= ~1;
+                effect->mUnk_84 &= ~1;
             }
         }
     }
-    for (i = 0; i < a->mUnk_1a; i++) {
-        Unk0206e77c *q = &a->mUnk_04[i];
-        if (q->mUnk_00 != 0) {
-            if (b->mUnk_04 == q->mUnk_4c) {
-                q->mUnk_3e_5 = 1;
+    for (i = 0; i < manager->mUnk_1a; i++) {
+        Unk0206e77c *emitter = &manager->mUnk_04[i];
+        if (emitter->mUnk_00 != 0) {
+            if (handle->mUnk_04 == emitter->mUnk_4c) {
+                emitter->mUnk_3e_5 = TRUE;
             }
         }
     }

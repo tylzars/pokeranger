@@ -23,7 +23,7 @@ int func_0206eca8(Unk0206a318C *a) {
             return 1;
         }
     } else if (p) {
-        if (func_0206b564(p->mUnk_58, a) == 0) {
+        if (GetEffectLifeBySerial(p->mUnk_58, a) == 0) {
             return 1;
         }
     }

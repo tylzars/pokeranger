@@ -2,89 +2,90 @@
 
 #pragma thumb off
 
-void func_0206b41c(Unk020698d4 *a, Unk0206a318C *b, void (*c)(Unk02024a4c *, Unk020655e0 *)) {
-    Unk020655e0B *n;
+void func_0206b41c(Unk020698d4 *manager, Unk0206a318C *handle, void (*callback)(Unk02024a4c *, Unk020655e0 *)) {
+    Unk020655e0B *effect;
     u32 i;
-    for (n = a->mUnk_0c; n != 0; n = n->mUnk_360) {
-        if (b->mUnk_04 == n->mUnk_354) {
-            func_0206e274(n, c);
+    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+        if (handle->mUnk_04 == effect->mUnk_354) {
+            SetEffectHitCallback(effect, callback);
         }
     }
-    for (i = 0; i < a->mUnk_1a; i++) {
-        Unk0206e77c *q = &a->mUnk_04[i];
-        if (q->mUnk_00 != 0) {
-            if (b->mUnk_04 == q->mUnk_4c) {
-                q->mUnk_5c = c;
+    for (i = 0; i < manager->mUnk_1a; i++) {
+        Unk0206e77c *emitter = &manager->mUnk_04[i];
+        if (emitter->mUnk_00 != 0) {
+            if (handle->mUnk_04 == emitter->mUnk_4c) {
+                emitter->mUnk_5c = callback;
             }
         }
     }
 }
 
-void func_0206b34c(Unk020698d4 *a, Unk0206a318C *b, s32 c) {
-    Unk020655e0B *n;
+void SetEffectViewCullBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 cull) {
+    Unk020655e0B *effect;
     u32 i;
-    for (n = a->mUnk_0c; n != 0; n = n->mUnk_360) {
-        if (b->mUnk_04 == n->mUnk_354) {
-            n->mUnk_33b_6 = (u8) (c == 0 ? 1 : 0);
+    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+        if (handle->mUnk_04 == effect->mUnk_354) {
+            effect->mUnk_33b_6 = (u8) (cull == 0 ? 1 : 0);
         }
     }
-    for (i = 0; i < a->mUnk_1a; i++) {
-        Unk0206e77c *q = &a->mUnk_04[i];
-        if (q->mUnk_00 != 0) {
-            if (b->mUnk_04 == q->mUnk_4c) {
-                q->mUnk_3e_7 = (u8) (c == 0 ? 1 : 0);
+    for (i = 0; i < manager->mUnk_1a; i++) {
+        Unk0206e77c *emitter = &manager->mUnk_04[i];
+        if (emitter->mUnk_00 != 0) {
+            if (handle->mUnk_04 == emitter->mUnk_4c) {
+                emitter->mUnk_3e_7 = (u8) (cull == 0 ? 1 : 0);
             }
         }
     }
 }
 
-Unk020655e0B *func_0206b314(Unk020698d4 *a, Unk0206a318C *b) {
-    Unk020655e0B *n;
-    for (n = a->mUnk_0c; n != 0; n = n->mUnk_360) {
-        if (b->mUnk_04 == n->mUnk_354) {
-            a->mUnk_14 = 1;
-            return n;
+Unk020655e0B *func_0206b314(Unk020698d4 *manager, Unk0206a318C *handle) {
+    Unk020655e0B *effect;
+    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+        if (handle->mUnk_04 == effect->mUnk_354) {
+            manager->mUnk_14 = 1;
+            return effect;
         }
     }
-    return 0;
+    return NULL;
 }
 
-void func_0206b158(Unk0206a944 *a, Unk0206a318B *b, Unk020655e0B *c) {
-    Unk0206549c *o;
-    c->mUnk_302 = b->mUnk_2e;
-    if (b->mUnk_2e != 0 && a->mUnk_00 != 0) {
-        Unk02003260A *x = func_02007818(&b->mUnk_50) != 0 ? b->mUnk_50.mUnk_00 : 0;
-        s32 p;
-        s32 q;
-        s32 t;
-        c->mUnk_304 = func_02065328(a->mUnk_00, x, &b->mUnk_04, 0, 0x1000, 0x1000, b->mUnk_3a);
-        o = func_0206549c(a->mUnk_00, c->mUnk_304);
-        if (o != 0) {
-            o->mUnk_48 = c->mUnk_2f8;
-            o->mUnk_45 = b->mUnk_2e;
-            o->mUnk_00 = b->mUnk_04.x;
-            o->mUnk_04 = b->mUnk_04.y;
-            o->mUnk_08 = b->mUnk_04.z;
-            if (c->mUnk_33b_3 != 0) {
-                o->mUnk_44 &= ~1;
+void AddEffectHitArea(Unk0206a944 *manager, Unk0206a318B *emitter, Unk020655e0B *effect) {
+    Unk0206549c *area;
+    effect->mUnk_302 = emitter->mUnk_2e;
+    if (emitter->mUnk_2e != 0 && manager->mHitAreas != NULL) {
+        Unk02003260A *character = func_02007818(&emitter->mUnk_50) != 0 ? emitter->mUnk_50.mUnk_00 : 0;
+        s32 extent;
+        s32 holeExtent;
+        s32 size;
+        effect->mUnk_304 =
+            func_02065328(manager->mHitAreas, character, &emitter->mUnk_04, 0, 0x1000, 0x1000, emitter->mUnk_3a);
+        area = func_0206549c(manager->mHitAreas, effect->mUnk_304);
+        if (area != NULL) {
+            area->mUnk_48 = effect->mUnk_2f8;
+            area->mUnk_45 = emitter->mUnk_2e;
+            area->mUnk_00 = emitter->mUnk_04.x;
+            area->mUnk_04 = emitter->mUnk_04.y;
+            area->mUnk_08 = emitter->mUnk_04.z;
+            if (effect->mUnk_33b_3 != 0) {
+                area->mUnk_44 &= ~1;
             }
-            t = c->mUnk_314 >> 4;
-            p = MUL_FIXED12_ROUNDED(c->mUnk_30c, t);
-            q = MUL_FIXED12_ROUNDED(c->mUnk_310, t);
-            if (c->mUnk_2e8 != 0x1000) {
-                p = MUL_FIXED12_ROUNDED(p, c->mUnk_2e8);
-                q = MUL_FIXED12_ROUNDED(q, c->mUnk_2e8);
+            size = effect->mUnk_314 >> 4;
+            extent = MUL_FIXED12_ROUNDED(effect->mUnk_30c, size);
+            holeExtent = MUL_FIXED12_ROUNDED(effect->mUnk_310, size);
+            if (effect->mUnk_2e8 != 0x1000) {
+                extent = MUL_FIXED12_ROUNDED(extent, effect->mUnk_2e8);
+                holeExtent = MUL_FIXED12_ROUNDED(holeExtent, effect->mUnk_2e8);
             }
-            o->mUnk_18 = p;
-            o->mUnk_1c = q;
-            o->mUnk_24 = MUL_FIXED12_ROUNDED(o->mUnk_20, o->mUnk_18);
-            o->mUnk_28 = MUL_FIXED12_ROUNDED(o->mUnk_20, o->mUnk_1c);
-            o->mUnk_0c = b->mUnk_1c.x;
-            o->mUnk_10 = b->mUnk_1c.y;
-            o->mUnk_14 = b->mUnk_1c.z;
-            o->mUnk_34 = c;
-            if (b->mUnk_5c != 0) {
-                o->mUnk_40 = b->mUnk_5c;
+            area->mUnk_18 = extent;
+            area->mUnk_1c = holeExtent;
+            area->mUnk_24 = MUL_FIXED12_ROUNDED(area->mUnk_20, area->mUnk_18);
+            area->mUnk_28 = MUL_FIXED12_ROUNDED(area->mUnk_20, area->mUnk_1c);
+            area->mUnk_0c = emitter->mUnk_1c.x;
+            area->mUnk_10 = emitter->mUnk_1c.y;
+            area->mUnk_14 = emitter->mUnk_1c.z;
+            area->mUnk_34 = effect;
+            if (emitter->mUnk_5c != NULL) {
+                area->mUnk_40 = emitter->mUnk_5c;
             }
         }
     }

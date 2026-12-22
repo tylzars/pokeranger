@@ -15,7 +15,7 @@
 
 #pragma thumb off
 
-void func_0206a190(void *b) {
+void AdvanceEffectEmitters(void *b) {
     Unk0206a944 *a = (Unk0206a944 *) b;
     s32 i;
     s32 z0 = 0;
@@ -28,8 +28,8 @@ void func_0206a190(void *b) {
     Unk0206a318B *p;
     PolygonEffect *o;
 
-    for (i = 0; i < a->mUnk_1a; i++) {
-        p = &a->mUnk_04[i];
+    for (i = 0; i < a->mEmitterCount; i++) {
+        p = &a->mEmitters[i];
         if (p->mUnk_00 == 0) {
             continue;
         }
@@ -46,7 +46,7 @@ void func_0206a190(void *b) {
             }
         } else if (func_0206e848(p->mUnk_00)) {
             o = func_02066ea4(data_020f46b0->mUnk_0000, p->mUnk_10.x);
-            if (o == 0) {
+            if (o == NULL) {
                 p->mUnk_00 = z1;
                 if (p->mUnk_48 != 0) {
                     func_0206f9cc(data_020f4720, p->mUnk_48, z1);
@@ -60,7 +60,7 @@ void func_0206a190(void *b) {
             if (p->mUnk_3b != 0) {
                 p->mUnk_3b--;
             } else {
-                func_02069c98(a, p);
+                EmitEffects(a, p);
                 p->mUnk_3b = p->mUnk_3c;
                 if (p->mUnk_3b == 0) {
                     p->mUnk_00 = z3;
@@ -76,183 +76,184 @@ void func_0206a190(void *b) {
     }
 }
 
-void func_0206a0d0(Unk0206a944 *a, Unk0206a318B *b, s32 c) {
-    Vec3 v;
-    Unk020655e0B *o;
+// Three objects: one straight ahead and one turned to each side
+void EmitEffectFan(Unk0206a944 *manager, Unk0206a318B *emitter, s32 angle) {
+    Vec3 velocity;
+    Unk020655e0B *effect;
 
-    func_0206a944(a, b);
-    v.x = b->mUnk_1c.x;
-    v.y = b->mUnk_1c.y;
-    v.z = b->mUnk_1c.z;
-    func_020b15c0(&v, c);
-    o = func_0206a944(a, b);
-    if (o != 0) {
-        o->mUnk_2c0 = v.x;
-        o->mUnk_2c4 = v.y;
-        o->mUnk_2c8 = v.z;
+    SpawnEmitterEffect(manager, emitter);
+    velocity.x = emitter->mUnk_1c.x;
+    velocity.y = emitter->mUnk_1c.y;
+    velocity.z = emitter->mUnk_1c.z;
+    func_020b15c0(&velocity, angle);
+    effect = SpawnEmitterEffect(manager, emitter);
+    if (effect != NULL) {
+        effect->mUnk_2c0 = velocity.x;
+        effect->mUnk_2c4 = velocity.y;
+        effect->mUnk_2c8 = velocity.z;
     }
-    v.x = b->mUnk_1c.x;
-    v.y = b->mUnk_1c.y;
-    v.z = b->mUnk_1c.z;
-    func_020b15c0(&v, -c);
-    o = func_0206a944(a, b);
-    if (o != 0) {
-        o->mUnk_2c0 = v.x;
-        o->mUnk_2c4 = v.y;
-        o->mUnk_2c8 = v.z;
+    velocity.x = emitter->mUnk_1c.x;
+    velocity.y = emitter->mUnk_1c.y;
+    velocity.z = emitter->mUnk_1c.z;
+    func_020b15c0(&velocity, -angle);
+    effect = SpawnEmitterEffect(manager, emitter);
+    if (effect != NULL) {
+        effect->mUnk_2c0 = velocity.x;
+        effect->mUnk_2c4 = velocity.y;
+        effect->mUnk_2c8 = velocity.z;
     }
 }
 
-void func_02069ffc(Unk0206a944 *a, Unk0206a318B *b) {
-    s32 d = FX_DivS32(0x6488, b->mUnk_2c);
-    s32 k = 0;
-    s32 i = k;
-    Vec3 v;
-    Unk020655e0B *o;
+void EmitEffectRing(Unk0206a944 *manager, Unk0206a318B *emitter) {
+    s32 angleStep = FX_DivS32(0x6488, emitter->mUnk_2c);
+    s32 angle = 0;
+    s32 i = angle;
+    Vec3 velocity;
+    Unk020655e0B *effect;
 
-    for (; i < b->mUnk_2c; i++) {
-        v.x = b->mUnk_1c.x;
-        v.y = b->mUnk_1c.y;
-        v.z = b->mUnk_1c.z;
-        func_020b15c0(&v, k);
-        k += d;
-        o = func_0206a944(a, b);
-        if (o != 0) {
-            if (v.x != 0 || v.z != 0) {
-                func_0206c440(o, func_020c1b28(-v.x, -v.z));
+    for (; i < emitter->mUnk_2c; i++) {
+        velocity.x = emitter->mUnk_1c.x;
+        velocity.y = emitter->mUnk_1c.y;
+        velocity.z = emitter->mUnk_1c.z;
+        func_020b15c0(&velocity, angle);
+        angle += angleStep;
+        effect = SpawnEmitterEffect(manager, emitter);
+        if (effect != NULL) {
+            if (velocity.x != 0 || velocity.z != 0) {
+                func_0206c440(effect, func_020c1b28(-velocity.x, -velocity.z));
             }
-            o->mUnk_2c0 = v.x;
-            o->mUnk_2c4 = v.y;
-            o->mUnk_2c8 = v.z;
+            effect->mUnk_2c0 = velocity.x;
+            effect->mUnk_2c4 = velocity.y;
+            effect->mUnk_2c8 = velocity.z;
         }
     }
 }
 
-void func_02069f64(Unk0206a944 *a, Unk0206a318B *b) {
+void EmitEffectsAllAround(Unk0206a944 *manager, Unk0206a318B *emitter) {
     s32 i;
-    Vec3 v;
-    Unk020655e0B *o;
+    Vec3 velocity;
+    Unk020655e0B *effect;
 
-    for (i = 0; i < b->mUnk_2c; i++) {
-        v.x = b->mUnk_1c.x;
-        v.y = b->mUnk_1c.y;
-        v.z = b->mUnk_1c.z;
-        func_020b15c0(&v, func_020b2bb8(a->mUnk_20, 0x6488));
-        o = func_0206a944(a, b);
-        if (o != 0) {
-            o->mUnk_2c0 = v.x;
-            o->mUnk_2c4 = v.y;
-            o->mUnk_2c8 = v.z;
+    for (i = 0; i < emitter->mUnk_2c; i++) {
+        velocity.x = emitter->mUnk_1c.x;
+        velocity.y = emitter->mUnk_1c.y;
+        velocity.z = emitter->mUnk_1c.z;
+        func_020b15c0(&velocity, func_020b2bb8(manager->mRandom, 0x6488));
+        effect = SpawnEmitterEffect(manager, emitter);
+        if (effect != NULL) {
+            effect->mUnk_2c0 = velocity.x;
+            effect->mUnk_2c4 = velocity.y;
+            effect->mUnk_2c8 = velocity.z;
         }
     }
 }
 
-void func_02069ec8(Unk0206a944 *a, Unk0206a318B *b) {
-    s32 m = VEC_Mag(&b->mUnk_1c);
+void EmitEffectsUpward(Unk0206a944 *manager, Unk0206a318B *emitter) {
+    s32 speed = VEC_Mag(&emitter->mUnk_1c);
     s32 i = 0;
-    s32 z = i;
-    Vec3 v;
-    Unk020655e0B *o;
+    s32 zero = i;
+    Vec3 velocity;
+    Unk020655e0B *effect;
 
-    for (; i < b->mUnk_2c; i++) {
-        v.x = z;
-        v.y = m;
-        v.z = z;
-        func_020b1478(&v, func_020b2bb8(a->mUnk_20, 0x2ca));
-        o = func_0206a944(a, b);
-        if (o != 0) {
-            o->mUnk_2c0 = v.x;
-            o->mUnk_2c4 = v.y;
-            o->mUnk_2c8 = v.z;
+    for (; i < emitter->mUnk_2c; i++) {
+        velocity.x = zero;
+        velocity.y = speed;
+        velocity.z = zero;
+        func_020b1478(&velocity, func_020b2bb8(manager->mRandom, 0x2ca));
+        effect = SpawnEmitterEffect(manager, emitter);
+        if (effect != NULL) {
+            effect->mUnk_2c0 = velocity.x;
+            effect->mUnk_2c4 = velocity.y;
+            effect->mUnk_2c8 = velocity.z;
         }
     }
 }
 
-void func_02069e30(Unk0206a944 *a, Unk0206a318B *b) {
+void EmitEffectsJittered(Unk0206a944 *manager, Unk0206a318B *emitter) {
     s32 i;
-    Vec3 v;
-    Unk020655e0B *o;
+    Vec3 velocity;
+    Unk020655e0B *effect;
 
-    for (i = 0; i < b->mUnk_2c; i++) {
-        v.x = b->mUnk_1c.x;
-        v.y = b->mUnk_1c.y;
-        v.z = b->mUnk_1c.z;
-        func_020b15c0(&v, func_020b2bb8(a->mUnk_20, 0x2ca));
-        o = func_0206a944(a, b);
-        if (o != 0) {
-            o->mUnk_2c0 = v.x;
-            o->mUnk_2c4 = v.y;
-            o->mUnk_2c8 = v.z;
+    for (i = 0; i < emitter->mUnk_2c; i++) {
+        velocity.x = emitter->mUnk_1c.x;
+        velocity.y = emitter->mUnk_1c.y;
+        velocity.z = emitter->mUnk_1c.z;
+        func_020b15c0(&velocity, func_020b2bb8(manager->mRandom, 0x2ca));
+        effect = SpawnEmitterEffect(manager, emitter);
+        if (effect != NULL) {
+            effect->mUnk_2c0 = velocity.x;
+            effect->mUnk_2c4 = velocity.y;
+            effect->mUnk_2c8 = velocity.z;
         }
     }
 }
 
-void func_02069d5c(Unk0206a944 *a, Unk0206a318B *b) {
+void EmitFallingEffects(Unk0206a944 *manager, Unk0206a318B *emitter) {
     u32 i;
-    s32 z = 0;
-    s32 m = b->mUnk_1c.x;
-    s32 d;
-    Vec3 *s = &b->mUnk_04;
-    if (m < 0) {
-        m = -m;
+    s32 zero = 0;
+    s32 velocityY = emitter->mUnk_1c.x;
+    s32 negated;
+    Vec3 *source = &emitter->mUnk_04;
+    if (velocityY < 0) {
+        velocityY = -velocityY;
     }
-    d = -m;
-    m = d;
-    m = m;
+    negated = -velocityY;
+    velocityY = negated;
+    velocityY = velocityY;
     for (i = 0; i < 4; i++) {
-        Unk020655e0B *o;
-        Vec3 c = b->mUnk_04;
-        Vec3 v = c;
-        o = func_0206a944(a, b);
-        v.x += func_020b2bb8(a->mUnk_20, 0x1000) << 4;
-        v.y += func_020b2bb8(a->mUnk_20, 0x1000) << 2;
-        v.z += func_020b2bb8(a->mUnk_20, 0x1000) << 4;
-        v.y += 0x18000;
-        if (o != 0) {
-            func_0200702c((Unk02007010 *) o, &v);
-            o->mUnk_2c0 = z;
-            o->mUnk_2c4 = m;
-            o->mUnk_2c8 = z;
+        Unk020655e0B *effect;
+        Vec3 center = emitter->mUnk_04;
+        Vec3 position = center;
+        effect = SpawnEmitterEffect(manager, emitter);
+        position.x += func_020b2bb8(manager->mRandom, 0x1000) << 4;
+        position.y += func_020b2bb8(manager->mRandom, 0x1000) << 2;
+        position.z += func_020b2bb8(manager->mRandom, 0x1000) << 4;
+        position.y += 0x18000;
+        if (effect != NULL) {
+            func_0200702c(effect, &position);
+            effect->mUnk_2c0 = zero;
+            effect->mUnk_2c4 = velocityY;
+            effect->mUnk_2c8 = zero;
         }
     }
 }
 
-void func_02069c98(Unk0206a944 *a, Unk0206a318B *b) {
-    switch (b->mUnk_3d_0) {
-        case 0:
+void EmitEffects(Unk0206a944 *manager, Unk0206a318B *emitter) {
+    switch (emitter->mUnk_3d_0) {
+        case EFFECT_EMIT_NONE:
             break;
-        case 1:
-            func_0206a944(a, b);
+        case EFFECT_EMIT_SINGLE:
+            SpawnEmitterEffect(manager, emitter);
             break;
-        case 2:
-            func_02069ffc(a, b);
+        case EFFECT_EMIT_RING:
+            EmitEffectRing(manager, emitter);
             break;
-        case 3:
-            func_02069f64(a, b);
+        case EFFECT_EMIT_ALL_AROUND:
+            EmitEffectsAllAround(manager, emitter);
             break;
-        case 4:
-            func_0206a944(a, b);
+        case EFFECT_EMIT_SINGLE_4:
+            SpawnEmitterEffect(manager, emitter);
             break;
-        case 5:
-            func_02069ec8(a, b);
+        case EFFECT_EMIT_UPWARD:
+            EmitEffectsUpward(manager, emitter);
             break;
-        case 6:
-            func_02069e30(a, b);
+        case EFFECT_EMIT_JITTERED:
+            EmitEffectsJittered(manager, emitter);
             break;
-        case 7:
-            func_0206a0d0(a, b, 0x648);
+        case EFFECT_EMIT_FAN_NARROW:
+            EmitEffectFan(manager, emitter, 0x648);
             break;
-        case 8:
-            func_0206a0d0(a, b, 0xa0d);
+        case EFFECT_EMIT_FAN_MEDIUM:
+            EmitEffectFan(manager, emitter, 0xa0d);
             break;
-        case 9:
-            func_0206a0d0(a, b, 0xc91);
+        case EFFECT_EMIT_FAN_WIDE:
+            EmitEffectFan(manager, emitter, 0xc91);
             break;
-        case 10:
-            func_0206a944(a, b);
+        case EFFECT_EMIT_SINGLE_10:
+            SpawnEmitterEffect(manager, emitter);
             break;
-        case 11:
-            func_02069d5c(a, b);
+        case EFFECT_EMIT_FALLING:
+            EmitFallingEffects(manager, emitter);
             break;
     }
 }

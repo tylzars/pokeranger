@@ -2,4 +2,4 @@
 
 #include "main/code_020655e0.h"
 
-u16 func_0206b564(Unk020655e0 *p, Unk0206a318C *q);
+u16 GetEffectLifeBySerial(Unk020655e0 *manager, Unk0206a318C *handle);

@@ -2,12 +2,12 @@
 
 #pragma thumb off
 
-void func_0206b530(Unk020698d4 *a, Unk0206a318C *b) {
-    Unk020655e0B *n = a->mUnk_0c;
-    while (n != 0) {
-        if (b->mUnk_04 == n->mUnk_354) {
-            n->mUnk_339_3 = 2;
+void RequestEffectFinishBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
+    Unk020655e0B *effect = manager->mUnk_0c;
+    while (effect != NULL) {
+        if (handle->mUnk_04 == effect->mUnk_354) {
+            effect->mUnk_339_3 = 2;
         }
-        n = n->mUnk_360;
+        effect = effect->mUnk_360;
     }
 }

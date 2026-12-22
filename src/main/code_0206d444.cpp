@@ -2,26 +2,26 @@
 
 #pragma thumb off
 
-void func_0206d444(Unk020655e0B *p) {
-    s32 a;
-    s32 b;
-    s32 c;
-    if (p->mUnk_2e8 == 0x1000) {
-        a = p->mUnk_2cc;
+void RefreshEffectScale(Unk020655e0B *effect) {
+    s32 sizeX;
+    s32 sizeY;
+    s32 sizeZ;
+    if (effect->mUnk_2e8 == 0x1000) {
+        sizeX = effect->mUnk_2cc;
     } else {
-        a = (s32) (((s64) p->mUnk_2cc * p->mUnk_2e8 + 0x800) >> 12);
+        sizeX = (s32) (((s64) effect->mUnk_2cc * effect->mUnk_2e8 + 0x800) >> 12);
     }
-    if (p->mUnk_2ea == 0x1000) {
-        b = p->mUnk_2d0;
+    if (effect->mUnk_2ea == 0x1000) {
+        sizeY = effect->mUnk_2d0;
     } else {
-        b = (s32) (((s64) p->mUnk_2d0 * p->mUnk_2ea + 0x800) >> 12);
+        sizeY = (s32) (((s64) effect->mUnk_2d0 * effect->mUnk_2ea + 0x800) >> 12);
     }
-    if (p->mUnk_2ec == 0x1000) {
-        c = p->mUnk_2d4;
+    if (effect->mUnk_2ec == 0x1000) {
+        sizeZ = effect->mUnk_2d4;
     } else {
-        c = (s32) (((s64) p->mUnk_2d4 * p->mUnk_2ec + 0x800) >> 12);
+        sizeZ = (s32) (((s64) effect->mUnk_2d4 * effect->mUnk_2ec + 0x800) >> 12);
     }
-    p->mUnk_70 = a;
-    p->mUnk_74 = b;
-    p->mUnk_78 = c;
+    effect->mUnk_70 = sizeX;
+    effect->mUnk_74 = sizeY;
+    effect->mUnk_78 = sizeZ;
 }

@@ -108,7 +108,7 @@ void func_02069928(Unk020698d4 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
             if (v == f) {
                 s32 h = n->mUnk_2b6;
                 if (h == a || h == b || h == c || h == d || h == e) {
-                    func_0206e29c(n);
+                    StopActiveEffect(n);
                 }
             }
         }
@@ -121,7 +121,7 @@ BOOL func_020698d4(Unk020698d4 *p, u32 q) {
 
     while (n != 0) {
         if (n->mUnk_339_0 == 1 && n->mUnk_33d >= q) {
-            func_0206e29c(n);
+            StopActiveEffect(n);
             return 1;
         }
         n = n->mUnk_360;

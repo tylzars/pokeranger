@@ -9,9 +9,7 @@
 
 struct Unk02024a4c;
 
-// Declared here until the code that defines them is added.
-
-void func_0206b41c(Unk020698d4 *a, Unk0206a318C *b, void (*c)(Unk02024a4c *, Unk020655e0 *));
-void func_0206b34c(Unk020698d4 *a, Unk0206a318C *b, s32 c);
-Unk020655e0B *func_0206b314(Unk020698d4 *a, Unk0206a318C *b);
-void func_0206b158(Unk0206a944 *a, Unk0206a318B *b, Unk020655e0B *c);
+void func_0206b41c(Unk020698d4 *manager, Unk0206a318C *handle, void (*callback)(Unk02024a4c *, Unk020655e0 *));
+void SetEffectViewCullBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 cull);
+Unk020655e0B *func_0206b314(Unk020698d4 *manager, Unk0206a318C *handle);
+void AddEffectHitArea(Unk0206a944 *manager, Unk0206a318B *emitter, Unk020655e0B *effect);

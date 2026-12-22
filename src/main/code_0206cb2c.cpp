@@ -14,237 +14,243 @@
 
 #pragma thumb off
 
-s32 func_0206d374(Unk020655e0B *a, s32 b) {
-    s32 r = 0;
-    switch (a->mUnk_33a_3) {
+s32 AdvanceEffectEndCondition(Unk020655e0B *effect, s32 animEnding) {
+    BOOL isOver = FALSE;
+    switch (effect->mUnk_33a_3) {
         case 0:
-            if (a->mUnk_2b8 != 0) {
-                a->mUnk_2b8 = a->mUnk_2b8 - 1;
-                if (a->mUnk_2b8 == 0) {
-                    r = 1;
+            if (effect->mUnk_2b8 != 0) {
+                effect->mUnk_2b8 = effect->mUnk_2b8 - 1;
+                if (effect->mUnk_2b8 == 0) {
+                    isOver = TRUE;
                 }
             }
             break;
         case 1:
-            if (b != 0) {
-                if (a->mUnk_2b8 != 0) {
-                    a->mUnk_2b8 = a->mUnk_2b8 - 1;
-                    if (a->mUnk_2b8 == 0) {
-                        r = 1;
+            if (animEnding != 0) {
+                if (effect->mUnk_2b8 != 0) {
+                    effect->mUnk_2b8 = effect->mUnk_2b8 - 1;
+                    if (effect->mUnk_2b8 == 0) {
+                        isOver = TRUE;
                     }
                 }
             }
             break;
         case 2:
-            if (a->mUnk_33a_0 != 0) {
-                if (a->mUnk_2f4_5 == 0) {
-                    r = 1;
+            if (effect->mUnk_33a_0 != 0) {
+                if (effect->mUnk_2f4_5 == 0) {
+                    isOver = TRUE;
                 }
             }
             break;
         case 3:
-            if (a->mUnk_2f0_0 == a->mUnk_2f2_0) {
-                r = 1;
+            if (effect->mUnk_2f0_0 == effect->mUnk_2f2_0) {
+                isOver = TRUE;
             }
             break;
     }
-    return r;
+    return isOver;
 }
 
-void func_0206d30c(Unk020655e0B *a) {
-    switch (a->mUnk_33b_0) {
+void AdvanceEffectSpin(Unk020655e0B *effect) {
+    switch (effect->mUnk_33b_0) {
         case 0:
             break;
-        case 1:
-            a->mUnk_2bc = a->mUnk_2bc - a->mUnk_2ee;
-            a->mUnk_80 = a->mUnk_2bc;
+        case EFFECT_SPIN_SUBTRACT:
+            effect->mUnk_2bc = effect->mUnk_2bc - effect->mUnk_2ee;
+            effect->mUnk_80 = effect->mUnk_2bc;
             break;
-        case 2:
-            a->mUnk_2bc = a->mUnk_2bc + a->mUnk_2ee;
-            a->mUnk_80 = a->mUnk_2bc;
+        case EFFECT_SPIN_ADD:
+            effect->mUnk_2bc = effect->mUnk_2bc + effect->mUnk_2ee;
+            effect->mUnk_80 = effect->mUnk_2bc;
             break;
         case 3:
             break;
     }
 }
 
-void func_0206d140(Unk020655e0B *a) {
-    switch (a->mUnk_33a_0) {
+void AdvanceEffectResize(Unk020655e0B *effect) {
+    switch (effect->mUnk_33a_0) {
         case 0:
             break;
-        case 1:
-            if (a->mUnk_2f4_5 != 0) {
-                a->mUnk_2cc = a->mUnk_2cc - FX_DivS32(a->mUnk_2cc - a->mUnk_2e4, a->mUnk_2f4_5);
-                a->mUnk_2d0 = a->mUnk_2cc;
-                a->mUnk_2f4_5--;
-                if (a->mUnk_2f4_5 == 0) {
-                    a->mUnk_2cc = a->mUnk_2e4;
-                    a->mUnk_2d0 = a->mUnk_2e4;
+        case EFFECT_RESIZE_BOTH:
+            if (effect->mUnk_2f4_5 != 0) {
+                effect->mUnk_2cc =
+                    effect->mUnk_2cc - FX_DivS32(effect->mUnk_2cc - effect->mUnk_2e4, effect->mUnk_2f4_5);
+                effect->mUnk_2d0 = effect->mUnk_2cc;
+                effect->mUnk_2f4_5--;
+                if (effect->mUnk_2f4_5 == 0) {
+                    effect->mUnk_2cc = effect->mUnk_2e4;
+                    effect->mUnk_2d0 = effect->mUnk_2e4;
                 }
-                func_0206d444(a);
+                RefreshEffectScale(effect);
             }
             break;
-        case 2:
-            if (a->mUnk_2f4_5 != 0) {
-                a->mUnk_2d0 = a->mUnk_2d0 - FX_DivS32(a->mUnk_2d0 - a->mUnk_2e4, a->mUnk_2f4_5);
-                a->mUnk_2f4_5--;
-                if (a->mUnk_2f4_5 == 0) {
-                    a->mUnk_2d0 = a->mUnk_2e4;
+        case EFFECT_RESIZE_Y:
+            if (effect->mUnk_2f4_5 != 0) {
+                effect->mUnk_2d0 =
+                    effect->mUnk_2d0 - FX_DivS32(effect->mUnk_2d0 - effect->mUnk_2e4, effect->mUnk_2f4_5);
+                effect->mUnk_2f4_5--;
+                if (effect->mUnk_2f4_5 == 0) {
+                    effect->mUnk_2d0 = effect->mUnk_2e4;
                 }
-                func_0206d444(a);
+                RefreshEffectScale(effect);
             }
             break;
-        case 3:
-            if (a->mUnk_2f4_5 != 0) {
-                a->mUnk_2cc = a->mUnk_2cc - FX_DivS32(a->mUnk_2cc - a->mUnk_2e4, a->mUnk_2f4_5);
-                a->mUnk_2f4_5--;
-                if (a->mUnk_2f4_5 == 0) {
-                    a->mUnk_2cc = a->mUnk_2e4;
+        case EFFECT_RESIZE_X:
+            if (effect->mUnk_2f4_5 != 0) {
+                effect->mUnk_2cc =
+                    effect->mUnk_2cc - FX_DivS32(effect->mUnk_2cc - effect->mUnk_2e4, effect->mUnk_2f4_5);
+                effect->mUnk_2f4_5--;
+                if (effect->mUnk_2f4_5 == 0) {
+                    effect->mUnk_2cc = effect->mUnk_2e4;
                 }
-                func_0206d444(a);
+                RefreshEffectScale(effect);
             }
             break;
     }
 }
 
-void func_0206cf8c(Unk020655e0B *a) {
-    if (a->mUnk_2f0_5 != 0) {
-        a->mUnk_2f0_5--;
-    } else if (a->mUnk_2f2_5 != 0) {
-        a->mUnk_2f0_0 =
-            (u8) (FX_DivS32((a->mUnk_2f2_5 - 1) * (a->mUnk_2f0_0 - a->mUnk_2f2_0), a->mUnk_2f2_5) + a->mUnk_2f2_0);
-        a->mUnk_2f2_5--;
-        if (a->mUnk_2f2_5 == 0) {
-            a->mUnk_2f0_0 = a->mUnk_2f2_0;
+void AdvanceEffectAlpha(Unk020655e0B *effect) {
+    if (effect->mUnk_2f0_5 != 0) {
+        effect->mUnk_2f0_5--;
+    } else if (effect->mUnk_2f2_5 != 0) {
+        effect->mUnk_2f0_0 =
+            (u8) (FX_DivS32((effect->mUnk_2f2_5 - 1) * (effect->mUnk_2f0_0 - effect->mUnk_2f2_0), effect->mUnk_2f2_5) +
+                  effect->mUnk_2f2_0);
+        effect->mUnk_2f2_5--;
+        if (effect->mUnk_2f2_5 == 0) {
+            effect->mUnk_2f0_0 = effect->mUnk_2f2_0;
         }
-        if (a->mUnk_302 != 0) {
-            if (a->mUnk_2f0_0 <= 10) {
-                if (a->mUnk_364->mUnk_00 != 0) {
-                    func_020652c0(a->mUnk_364->mUnk_00, a->mUnk_304, 0);
+        if (effect->mUnk_302 != 0) {
+            if (effect->mUnk_2f0_0 <= 10) {
+                if (effect->mUnk_364->mUnk_00 != NULL) {
+                    func_020652c0(effect->mUnk_364->mUnk_00, effect->mUnk_304, 0);
                 }
-            } else if (a->mUnk_33b_3 == 0) {
-                if (a->mUnk_364->mUnk_00 != 0) {
-                    func_020652c0(a->mUnk_364->mUnk_00, a->mUnk_304, 1);
+            } else if (effect->mUnk_33b_3 == 0) {
+                if (effect->mUnk_364->mUnk_00 != NULL) {
+                    func_020652c0(effect->mUnk_364->mUnk_00, effect->mUnk_304, 1);
                 }
             }
         }
     }
-    if (a->mUnk_2f4_0 > a->mUnk_2f0_0) {
-        func_020669d0((EffectBase *) a, a->mUnk_2f0_0);
+    if (effect->mUnk_2f4_0 > effect->mUnk_2f0_0) {
+        func_020669d0((EffectBase *) effect, effect->mUnk_2f0_0);
     } else {
-        func_020669d0((EffectBase *) a, a->mUnk_2f4_0);
+        func_020669d0((EffectBase *) effect, effect->mUnk_2f4_0);
     }
 }
 
-void func_0206ceb0(Unk020655e0B *a) {
-    UnkStruct_020346f0 *r;
-    if (a->mUnk_2fc != 0) {
-        if (func_020b2bd4(a->mUnk_364->mUnk_20, 6) == 0) {
-            Vec3 v = *((UnkStruct_0206cb2c *) a)->func_v2();
-            v.x += func_020b2bb8(a->mUnk_364->mUnk_20, 0x1000);
-            v.z += func_020b2bb8(a->mUnk_364->mUnk_20, 0x1000);
-            r = (UnkStruct_020346f0 *) (func_02007818(&a->mUnk_34c) != 0 ? a->mUnk_34c : 0);
-            func_0206a390(a->mUnk_364, a->mUnk_2fc, r, &v, 0, 0, 0x14, 0, 0, 6);
-        }
-    }
-}
-
-void func_0206cdc0(Unk020655e0B *a, u32 b, u16 c) {
-    Unk0206a318B *p;
-    UnkStruct_020346f0 *r;
-    Vec3 v = *((UnkStruct_0206cb2c *) a)->func_v2();
-    Vec3 w;
-    func_0206e5b0(&w, a->mUnk_2f6_0);
-    r = (UnkStruct_020346f0 *) (func_02007818(&a->mUnk_34c) != 0 ? a->mUnk_34c : 0);
-    p = func_0206a390(a->mUnk_364, b, r, &v, &w, 0, 0xffff, c, 0, 6);
-    if (p != 0) {
-        if (a->mUnk_33b_4 == 1) {
-            p->mUnk_34 = a->mUnk_2e8;
-            p->mUnk_36 = a->mUnk_2ea;
-            p->mUnk_38 = a->mUnk_2ec;
-        }
-        if (a->mUnk_33b_6 == 1) {
-            p->mUnk_3e_7 = 1;
+void SpawnTrailEffect(Unk020655e0B *effect) {
+    UnkStruct_020346f0 *owner;
+    if (effect->mUnk_2fc != 0) {
+        if (func_020b2bd4(effect->mUnk_364->mUnk_20, 6) == 0) {
+            Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+            pos.x += func_020b2bb8(effect->mUnk_364->mUnk_20, 0x1000);
+            pos.z += func_020b2bb8(effect->mUnk_364->mUnk_20, 0x1000);
+            owner = (UnkStruct_020346f0 *) (func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+            func_0206a390(effect->mUnk_364, effect->mUnk_2fc, owner, &pos, NULL, NULL, 0x14, 0, 0, 6);
         }
     }
 }
 
-void func_0206cd50(Unk020655e0B *a) {
-    func_0206e29c(a);
-    if (a->mUnk_330 != 0xffff) {
-        func_0206fa4c(data_020f4720, a->mUnk_330);
-    }
-    if (a->mUnk_2fe != 0) {
-        func_0206cdc0(a, a->mUnk_2fe, 0);
-    }
-    if (a->mUnk_300 != 0) {
-        func_0206cdc0(a, a->mUnk_300, a->mUnk_302);
-    }
-}
-
-void func_0206ccd0(Unk020655e0B *a) {
-    Unk0206e45c *p;
-    if (a->mUnk_302 != 0 && a->mUnk_33a_6 != 0) {
-        p = func_0206e45c(a);
-        if (p != 0) {
-            Vec3 v = p->mUnk_00;
-            v.x += a->mUnk_2a0.mUnk_0c >> 8;
-            v.z += a->mUnk_2a0.mUnk_0c >> 8;
-            p->mUnk_00.x = v.x;
-            p->mUnk_00.y = v.y;
-            p->mUnk_00.z = v.z;
+void SpawnEffectAtObject(Unk020655e0B *effect, u32 effectId, u16 targetMask) {
+    Unk0206a318B *child;
+    UnkStruct_020346f0 *owner;
+    Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+    Vec3 direction;
+    func_0206e5b0(&direction, effect->mUnk_2f6_0);
+    owner = (UnkStruct_020346f0 *) (func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+    child = func_0206a390(effect->mUnk_364, effectId, owner, &pos, &direction, NULL, 0xffff, targetMask, 0, 6);
+    if (child != NULL) {
+        if (effect->mUnk_33b_4 == 1) {
+            child->mUnk_34 = effect->mUnk_2e8;
+            child->mUnk_36 = effect->mUnk_2ea;
+            child->mUnk_38 = effect->mUnk_2ec;
+        }
+        if (effect->mUnk_33b_6 == 1) {
+            child->mUnk_3e_7 = TRUE;
         }
     }
 }
 
-void func_0206cba4(Unk020655e0B *a) {
-    s32 r;
-    ((UnkStruct_0206cb2c *) a)->func_v2();
-    r = 0;
-    if (a->mUnk_358 != 0) {
-        a->mUnk_332 = a->mUnk_358->mUnk_15[0] | (a->mUnk_358->mUnk_15[1] << 5) | (a->mUnk_358->mUnk_15[2] << 10);
-        if (func_0206f1c8(a->mUnk_358) == 0) {
-            a->mUnk_358 = 0;
+void FinishEffect(Unk020655e0B *effect) {
+    StopActiveEffect(effect);
+    if (effect->mUnk_330 != 0xffff) {
+        func_0206fa4c(data_020f4720, effect->mUnk_330);
+    }
+    if (effect->mUnk_2fe != 0) {
+        SpawnEffectAtObject(effect, effect->mUnk_2fe, 0);
+    }
+    if (effect->mUnk_300 != 0) {
+        SpawnEffectAtObject(effect, effect->mUnk_300, effect->mUnk_302);
+    }
+}
+
+void ShiftEffectHitArea(Unk020655e0B *effect) {
+    Unk0206e45c *area;
+    if (effect->mUnk_302 != 0 && effect->mUnk_33a_6 != 0) {
+        area = func_0206e45c(effect);
+        if (area != NULL) {
+            Vec3 pos = area->mUnk_00;
+            pos.x += effect->mUnk_2a0.mUnk_0c >> 8;
+            pos.z += effect->mUnk_2a0.mUnk_0c >> 8;
+            area->mUnk_00.x = pos.x;
+            area->mUnk_00.y = pos.y;
+            area->mUnk_00.z = pos.z;
         }
     }
-    s32 t = func_020020d4(&a->mUnk_2a0, (void *) a->mUnk_30);
-    if (t != 0) {
-        if (a->mUnk_338_4 == 1) {
-            a->mUnk_2a0.mUnk_0f |= 1;
+}
+
+void AdvanceEffectAnimAndEnd(Unk020655e0B *effect) {
+    BOOL isOver;
+    ((UnkStruct_0206cb2c *) effect)->func_v2();
+    isOver = FALSE;
+    if (effect->mUnk_358 != NULL) {
+        effect->mUnk_332 =
+            effect->mUnk_358->mUnk_15[0] | (effect->mUnk_358->mUnk_15[1] << 5) | (effect->mUnk_358->mUnk_15[2] << 10);
+        if (func_0206f1c8(effect->mUnk_358) == 0) {
+            effect->mUnk_358 = NULL;
         }
     }
-    if (func_0206d374(a, t) != 0) {
-        r = 1;
-    } else if (a->mUnk_339_3 != 0) {
-        r = 1;
-    } else if (a->mUnk_33b_5 == 1) {
-        a->mUnk_330 = 0xffff;
-        a->mUnk_2fe = 0;
-        a->mUnk_300 = 0;
-        r = 1;
+    s32 animEnding = func_020020d4(&effect->mUnk_2a0, (void *) effect->mUnk_30);
+    if (animEnding != 0) {
+        if (effect->mUnk_338_4 == 1) {
+            effect->mUnk_2a0.mUnk_0f |= 1;
+        }
     }
-    if (r == 0) {
-        func_0206d30c(a);
-        func_0206d140(a);
-        func_0206cf8c(a);
-        func_0206ceb0(a);
-        func_0206ccd0(a);
+    if (AdvanceEffectEndCondition(effect, animEnding) != 0) {
+        isOver = TRUE;
+    } else if (effect->mUnk_339_3 != 0) {
+        isOver = TRUE;
+    } else if (effect->mUnk_33b_5 == 1) {
+        effect->mUnk_330 = 0xffff;
+        effect->mUnk_2fe = 0;
+        effect->mUnk_300 = 0;
+        isOver = TRUE;
+    }
+    if (isOver == FALSE) {
+        AdvanceEffectSpin(effect);
+        AdvanceEffectResize(effect);
+        AdvanceEffectAlpha(effect);
+        SpawnTrailEffect(effect);
+        ShiftEffectHitArea(effect);
     } else {
-        func_0206cd50(a);
+        FinishEffect(effect);
     }
 }
 
-s32 func_0206cb2c(Unk020655e0B *a) {
-    if (data_020f44bc == 0) {
-        return 1;
+// FALSE also marks the object to end
+s32 IsEffectInViewOrCull(Unk020655e0B *effect) {
+    if (data_020f44bc == NULL) {
+        return TRUE;
     }
-    if (a->mUnk_33b_6 != 0) {
-        return 1;
+    if (effect->mUnk_33b_6 != 0) {
+        return TRUE;
     }
-    Unk0204fe90 *r = (Unk0204fe90 *) data_020f44bc->mUnk_6f30;
-    if (func_0206e6c0(r, ((UnkStruct_0206cb2c *) a)->func_v2()) != 0) {
-        return 1;
+    Unk0204fe90 *view = (Unk0204fe90 *) data_020f44bc->mUnk_6f30;
+    if (func_0206e6c0(view, ((UnkStruct_0206cb2c *) effect)->func_v2()) != 0) {
+        return TRUE;
     }
-    a->mUnk_33b_5 = 1;
-    return 0;
+    effect->mUnk_33b_5 = TRUE;
+    return FALSE;
 }

@@ -3,14 +3,14 @@
 
 #pragma thumb off
 
-void func_0206b748(Unk020655e0 *a, Unk0206a318C *b, s32 c) {
-    Unk020655e0B *p;
-    for (p = a->mUnk_0c; p; p = p->mUnk_360) {
-        if (b->mUnk_04 == p->mUnk_354) {
-            p->mUnk_2e8 = c;
-            p->mUnk_2ea = c;
-            p->mUnk_2ec = c;
-            func_0206d444(p);
+void SetEffectUniformScaleBySerial(Unk020655e0 *manager, Unk0206a318C *handle, s32 scale) {
+    Unk020655e0B *effect;
+    for (effect = manager->mUnk_0c; effect; effect = effect->mUnk_360) {
+        if (handle->mUnk_04 == effect->mUnk_354) {
+            effect->mUnk_2e8 = scale;
+            effect->mUnk_2ea = scale;
+            effect->mUnk_2ec = scale;
+            RefreshEffectScale(effect);
         }
     }
 }

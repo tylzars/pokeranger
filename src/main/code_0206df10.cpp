@@ -8,105 +8,107 @@
 
 #pragma thumb off
 
-void func_0206e274(Unk020655e0B *a, void (*b)(Unk02024a4c *, Unk020655e0 *)) {
-    Unk0206e45c *p;
-    if (a->mUnk_302 == 0) {
+void SetEffectHitCallback(Unk020655e0B *effect, void (*callback)(Unk02024a4c *, Unk020655e0 *)) {
+    Unk0206e45c *area;
+    if (effect->mUnk_302 == 0) {
         return;
     }
-    p = func_0206e45c(a);
-    if (p != 0) {
-        p->mUnk_40 = b;
+    area = func_0206e45c(effect);
+    if (area != NULL) {
+        area->mUnk_40 = callback;
     }
 }
 
-void func_0206e25c(Unk020655e0B *a) {
-    a->mUnk_339_6 = 0;
-    a->mUnk_324 = 0;
+void ClearEffectSteering(Unk020655e0B *effect) {
+    effect->mUnk_339_6 = 0;
+    effect->mUnk_324 = 0;
 }
 
-void func_0206e1d4(Unk020655e0B *a, Vec3 *b, s32 c) {
-    a->mUnk_339_6 = 1;
-    a->mUnk_318.x = b->x;
-    a->mUnk_318.y = b->y;
-    a->mUnk_318.z = b->z;
-    a->mUnk_318.y = 0;
-    VEC_Normalize(&a->mUnk_318, &a->mUnk_318);
-    a->mUnk_324 = MUL_FIXED12_ROUNDED(c, 0x6488);
+void func_0206e1d4(Unk020655e0B *effect, Vec3 *direction, s32 turns) {
+    effect->mUnk_339_6 = 1;
+    effect->mUnk_318.x = direction->x;
+    effect->mUnk_318.y = direction->y;
+    effect->mUnk_318.z = direction->z;
+    effect->mUnk_318.y = 0;
+    VEC_Normalize(&effect->mUnk_318, &effect->mUnk_318);
+    effect->mUnk_324 = MUL_FIXED12_ROUNDED(turns, 0x6488);
 }
 
-static inline s32 func_0206df10_inline(s32 t, s32 r) {
-    return MUL_FIXED12_ROUNDED(t, r);
+static inline s32 MulByInverseLength(s32 dot, s32 inverse) {
+    return MUL_FIXED12_ROUNDED(dot, inverse);
 }
 
-void func_0206df10(Unk020655e0B *a) {
-    s32 r;
-    s32 d;
-    s32 t;
-    s32 k;
-    switch (a->mUnk_339_6) {
+void AdvanceEffectSteering(Unk020655e0B *effect) {
+    s32 invLenOrRate;
+    s32 crossOrDist;
+    s32 dot;
+    s32 turnOrRatio;
+    switch (effect->mUnk_339_6) {
         case 0:
             break;
         case 1:
-            if (a->mUnk_2c0 == 0 && a->mUnk_2c8 == 0) {
+            if (effect->mUnk_2c0 == 0 && effect->mUnk_2c8 == 0) {
                 return;
             }
-            if (a->mUnk_324 == 0) {
+            if (effect->mUnk_324 == 0) {
                 return;
             }
-            r = ComputeInverseSqrt(MUL_FIXED12_ROUNDED(a->mUnk_2c0, a->mUnk_2c0) +
-                                   MUL_FIXED12_ROUNDED(a->mUnk_2c8, a->mUnk_2c8));
-            d = MUL_FIXED12_ROUNDED(a->mUnk_318.x, a->mUnk_2c8) - MUL_FIXED12_ROUNDED(a->mUnk_318.z, a->mUnk_2c0);
-            t = MUL_FIXED12_ROUNDED(a->mUnk_318.x, a->mUnk_2c0) + MUL_FIXED12_ROUNDED(a->mUnk_318.z, a->mUnk_2c8);
-            t = func_0206df10_inline(t, r);
-            k = 0;
-            if (t >= 0) {
-                if (t < 0x1000) {
-                    k = func_020b1218(t >> 2);
+            invLenOrRate = ComputeInverseSqrt(MUL_FIXED12_ROUNDED(effect->mUnk_2c0, effect->mUnk_2c0) +
+                                              MUL_FIXED12_ROUNDED(effect->mUnk_2c8, effect->mUnk_2c8));
+            crossOrDist = MUL_FIXED12_ROUNDED(effect->mUnk_318.x, effect->mUnk_2c8) -
+                          MUL_FIXED12_ROUNDED(effect->mUnk_318.z, effect->mUnk_2c0);
+            dot = MUL_FIXED12_ROUNDED(effect->mUnk_318.x, effect->mUnk_2c0) +
+                  MUL_FIXED12_ROUNDED(effect->mUnk_318.z, effect->mUnk_2c8);
+            dot = MulByInverseLength(dot, invLenOrRate);
+            turnOrRatio = 0;
+            if (dot >= 0) {
+                if (dot < 0x1000) {
+                    turnOrRatio = func_020b1218(dot >> 2);
                 }
             } else {
-                if (t <= -0x1000) {
-                    k = 0x3244;
+                if (dot <= -0x1000) {
+                    turnOrRatio = 0x3244;
                 } else {
-                    k = 0x3244 - func_020b1218(-t >> 2);
+                    turnOrRatio = 0x3244 - func_020b1218(-dot >> 2);
                 }
             }
-            if (k > a->mUnk_324) {
-                k = a->mUnk_324;
+            if (turnOrRatio > effect->mUnk_324) {
+                turnOrRatio = effect->mUnk_324;
             } else {
-                a->mUnk_324 = 0;
+                effect->mUnk_324 = 0;
             }
-            if (d < 0) {
-                func_020b15c0((Vec3 *) &a->mUnk_2c0, -k);
+            if (crossOrDist < 0) {
+                func_020b15c0((Vec3 *) &effect->mUnk_2c0, -turnOrRatio);
             } else {
-                func_020b15c0((Vec3 *) &a->mUnk_2c0, k);
+                func_020b15c0((Vec3 *) &effect->mUnk_2c0, turnOrRatio);
             }
             break;
         case 2:
-            if (a->mUnk_2c0 == 0 && a->mUnk_2c8 == 0) {
+            if (effect->mUnk_2c0 == 0 && effect->mUnk_2c8 == 0) {
                 return;
             }
-            if (a->mUnk_324 == 0) {
+            if (effect->mUnk_324 == 0) {
                 return;
             }
             {
-                Vec3 v = *((UnkStruct_0206cb2c *) a)->func_v2();
-                v.x = a->mUnk_318.x - v.x;
-                v.z = a->mUnk_318.z - v.z;
-                d = FX_Sqrt(MUL_FIXED12_ROUNDED(v.x, v.x) + MUL_FIXED12_ROUNDED(v.z, v.z));
-                r = a->mUnk_324;
-                if (d < r) {
-                    v.x = a->mUnk_318.x;
-                    v.z = a->mUnk_318.z;
-                    func_0200702c(a, &v);
-                    a->mUnk_2c8 = 0;
-                    a->mUnk_2c0 = a->mUnk_2c8;
-                    a->mUnk_324 = 0;
+                Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+                pos.x = effect->mUnk_318.x - pos.x;
+                pos.z = effect->mUnk_318.z - pos.z;
+                crossOrDist = FX_Sqrt(MUL_FIXED12_ROUNDED(pos.x, pos.x) + MUL_FIXED12_ROUNDED(pos.z, pos.z));
+                invLenOrRate = effect->mUnk_324;
+                if (crossOrDist < invLenOrRate) {
+                    pos.x = effect->mUnk_318.x;
+                    pos.z = effect->mUnk_318.z;
+                    func_0200702c(effect, &pos);
+                    effect->mUnk_2c8 = 0;
+                    effect->mUnk_2c0 = effect->mUnk_2c8;
+                    effect->mUnk_324 = 0;
                 } else {
-                    k = func_020c1734(v.x, d);
-                    a->mUnk_2c0 = MUL_FIXED12_ROUNDED(k, r);
-                    r = a->mUnk_324;
-                    k = func_020c1734(v.z, d);
-                    a->mUnk_2c8 = MUL_FIXED12_ROUNDED(k, r);
+                    turnOrRatio = func_020c1734(pos.x, crossOrDist);
+                    effect->mUnk_2c0 = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
+                    invLenOrRate = effect->mUnk_324;
+                    turnOrRatio = func_020c1734(pos.z, crossOrDist);
+                    effect->mUnk_2c8 = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
                 }
             }
             break;

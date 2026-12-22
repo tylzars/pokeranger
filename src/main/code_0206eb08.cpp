@@ -7,6 +7,6 @@
 void func_0206eb08(Unk0206a318C *a, s32 b) {
     func_0206ee10(a, b);
     if (a->mUnk_00 != 0) {
-        func_0206b748(a->mUnk_00->mUnk_58, a, b);
+        SetEffectUniformScaleBySerial(a->mUnk_00->mUnk_58, a, b);
     }
 }
