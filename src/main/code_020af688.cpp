@@ -320,13 +320,10 @@ void UnkStruct_020b0264::func_020045d4() {
     }
 }
 
-// non-matching: size, frame: the halfword at +0x410 in r4 and the byte at +0x412 in r6 vs r6 and r4; the
-// halfword at +4 of the +0x480 member stored to sp+28 vs sp+16; the stores to sp+16 and sp+20 hold a copy of the
-// multiplier vs the masked halves; the shifted third component in a register vs stored to sp+28; 4 bytes smaller
 void UnkStruct_020b0264::func_0200455c() {
     Vec3 *p;
     u32 f;
-    u8 n;
+    s32 n;
     u16 c;
     s32 t;
     s32 d;
@@ -367,13 +364,22 @@ void UnkStruct_020b0264::func_0200455c() {
             k = q->mUnk_0004;
             v4 = k;
             v4 &= 0x1f;
+            v4 -= v1;
+            v4 *= d;
+            v4 >>= 14;
+            r = v1 + v4;
             v5 = k;
             v5 &= 0x3e0;
             v5 >>= 5;
+            v5 -= v2;
+            v5 *= d;
+            v5 >>= 14;
+            g = v2 + v5;
             v6 = (k & 0x7c00) >> 10;
-            r = v1 + (((v4 - v1) * d) >> 14);
-            g = v2 + (((v5 - v2) * d) >> 14);
-            v7 = v3 + (((v6 - v3) * d) >> 14);
+            v6 -= v3;
+            v6 *= d;
+            v6 >>= 14;
+            v7 = v3 + v6;
             if (r > 31) {
                 r = 31;
             } else if (r < 0) {
@@ -389,7 +395,7 @@ void UnkStruct_020b0264::func_0200455c() {
             } else if (v7 < 0) {
                 v7 = 0;
             }
-            c = (v7 << 10) | (g << 5) | r;
+            c = (v7 << 10) | (r | (g << 5));
             if (n > t) {
                 n = (u8) n;
             } else {

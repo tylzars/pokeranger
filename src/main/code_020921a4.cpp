@@ -79,8 +79,6 @@ void Yakumono::vfunc_0c() {
     }
 }
 
-// non-matching: size: the pool load of the member offset and its add into r0 sit between the field copies at
-// +0x78..+0x88 where mine places them at +0xd0; the multiply at +0x9c writes r2 where r1; 8 bytes smaller
 void func_020922dc(Yakumono *a) {
     s32 r5;
     s32 r1;
@@ -94,8 +92,7 @@ void func_020922dc(Yakumono *a) {
             }
             a->mUnk_49c.mUnk_04 = v;
             r5 = a->mUnk_520.mUnk_7c;
-            r1 = (func_02090bfc(&a->mUnk_520) - 1) * 10000;
-            r1 = ((r5 - 1) * r1 / 29) / 10000 + 1;
+            r1 = (r5 - 1) * ((func_02090bfc(&a->mUnk_49c) - 1) * 10000) / 29 / 10000 + 1;
             if (r1 > 30) {
                 r1 = 30;
             } else if (r1 < 1) {

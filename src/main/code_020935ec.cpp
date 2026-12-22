@@ -238,9 +238,6 @@ Vec3 Yakumono::func_02002504(s32 a) {
     return v;
 }
 
-// non-matching: size: the pool word of the +0x60dc offset and the 0x1340 stride are loaded before the outer
-// loop where the other loads them after the test of the halfword at +0x5e4; the move into r10 follows the clear of
-// r9; 4 bytes smaller
 s32 func_02093c1c(Yakumono *a) {
     s32 i;
     s32 j;
@@ -269,6 +266,7 @@ s32 func_02093c1c(Yakumono *a) {
                     return 1;
                 }
             }
+            return 0;
         }
     }
     return 0;
@@ -376,8 +374,8 @@ void func_02093698(Yakumono *a, s32 b) {
     func_020a60cc(&a->mUnk_4f0, b);
 }
 
-// non-matching: size: the product (x - 200) * 127 * 10000 is one multiply by a single pool word where the other has
-// mov r0, #127, a multiply, and a second multiply by a pool word of 10000; 8 bytes smaller
+enum Unk020935ecA { Unk020935ecA_0 = 10000 };
+
 void func_020935ec(Yakumono *a) {
     Unk02040018F q = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
     s32 x = q.mUnk_00 - 128;
@@ -397,7 +395,8 @@ void func_020935ec(Yakumono *a) {
     } else if (x > 200) {
         x = 0;
     } else {
-        x = ((x - 200) * 127 * 10000) / -1200000;
+        Unk020935ecA t = Unk020935ecA_0;
+        x = (x - 200) * 127 * t / -1200000;
     }
     ((UnkStruct_020b7ac8 *) &a->mUnk_4d0)->func_v8(x);
 }

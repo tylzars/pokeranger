@@ -789,12 +789,8 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
     return r;
 }
 
-// non-matching: regs: the pointer loaded from data_020f18ac is in r1 where it is in r2, the add of 0x60dc uses r2 where
-// it uses r0, and the multiply by 0x1340 is done in r1 where it is in r2 (+0x10..+0x1e); 4 words differ
 MapSpecialLaplace::MapSpecialLaplace(Unk02040018E *a, s32 b) {
-    Unk020f18ac *d = data_020f18ac;
-    Unk02017a30 *t = d->mUnk_60dc;
-    if (func_02016ed4(t + d->mUnk_56e4) != 3) {
+    if (func_02016ed4(&(*(Unk020f18ac **) &data_020f18ac)->mUnk_60dc[data_020f18ac->mUnk_56e4]) != 3) {
         Vec3 w = func_0205032c(a, b);
         w.x += 0x6000;
         func_0205bfa4(a, &w);

@@ -41,8 +41,13 @@
 
 inline MapSpecialLaplace::~MapSpecialLaplace() {}
 
-// non-matching: size, frame: the flag set by the test at +0x38 should be in r4 and the one set by the test at +0x44 in
-// the stack slot at sp+8; here they are swapped and the stack slots shift by 4; 4 bytes smaller
+static inline Vec3 func_0205a898_inline(Unk02040018E *b, s32 x, s32 z) {
+    Vec3 t = b->mUnk_19ec;
+    t.x += x << 9;
+    t.z += z << 9;
+    return t;
+}
+
 Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c) {
     s32 v;
     s32 e;
@@ -53,10 +58,10 @@ Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c) {
     Unk02059db8B *k;
     Unk02003260A *o;
     if (a->mUnk_00 != 0) {
+        v = 0;
         e = 0;
-        v = e;
-        f = e;
-        g = e;
+        f = 0;
+        g = 0;
         if (data_020f18b8 != 0) {
             if (func_0201c184(data_020f18b8, &a->mUnk_00->mUnk_20) != 0) {
                 g = 1;
@@ -78,10 +83,10 @@ Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c) {
             }
         }
     } else if (a->mUnk_04 != 0) {
+        v = 0;
         e = 0;
-        v = e;
-        f = e;
-        g = e;
+        f = 0;
+        g = 0;
         if (data_020f18b8 != 0) {
             if (func_0201c184(data_020f18b8, &a->mUnk_04->mUnk_2c) != 0) {
                 g = 1;
@@ -121,20 +126,14 @@ Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c) {
             if (a->mUnk_00 != 0) {
                 s.mUnk_28 = a->mUnk_00->mUnk_00;
                 h = a->mUnk_00;
-                Vec3 t = b->mUnk_19ec;
-                t.x += h->mUnk_08 << 9;
-                t.z += h->mUnk_0c << 9;
-                Vec3 u = t;
+                Vec3 u = func_0205a898_inline(b, h->mUnk_08, h->mUnk_0c);
                 s.mUnk_18.x = u.x;
                 s.mUnk_18.y = u.y;
                 s.mUnk_18.z = u.z;
             } else if (a->mUnk_04 != 0) {
                 s.mUnk_28 = a->mUnk_04->mUnk_00;
                 k = a->mUnk_04;
-                Vec3 t = b->mUnk_19ec;
-                t.x += k->mUnk_0c << 9;
-                t.z += k->mUnk_0e << 9;
-                Vec3 u = t;
+                Vec3 u = func_0205a898_inline(b, k->mUnk_0c, k->mUnk_0e);
                 s.mUnk_18.x = u.x;
                 s.mUnk_18.y = u.y;
                 s.mUnk_18.z = u.z;

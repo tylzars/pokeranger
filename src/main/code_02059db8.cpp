@@ -18,9 +18,16 @@ static inline s32 func_02059db8_inline2(Unk02040018E *c, s32 n, s32 m) {
     }
     return 0;
 }
-// non-matching: frame, regs, order: the str at +0xee: sp+48 vs sp+52; the Vec3 copy at +0xf8: sp+100 vs sp+88; the ldrh
-// at +0x1aa: r0, stored to sp+52 vs r6; the x sum at +0x1c8: stored to v only vs stored to sp+40 and v; 95 words differ
-// (first +0xec)
+static inline s32 func_02059db8_inline3(Unk02040018E *c, s32 n, s32 m) {
+    if (c != 0) {
+        Vec3 v = c->mUnk_19ec;
+        v.x += n << 9;
+        v.y = 0;
+        v.z += m << 9;
+        return func_02059db8_inline5(&v);
+    }
+    return 0;
+}
 void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e) {
     Unk02059db8B *p;
     Unk02003260A *r;
@@ -92,21 +99,14 @@ void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e
         } else if (k == 1) {
             u16 m = a->mUnk_04->mUnk_0e;
             u16 n = a->mUnk_04->mUnk_0c;
-            s32 t = 0;
-            if (c != 0) {
-                Vec3 v = c->mUnk_19ec;
-                v.x += n << 9;
-                v.y = 0;
-                v.z += m << 9;
-                t = func_02059db8_inline(&v);
-            }
-            if (t != 0 || e != 0) {
+            if (func_02059db8_inline3(c, n, m) != 0 || e != 0) {
                 p = a->mUnk_04;
+                s32 q = p->mUnk_02;
                 s32 f = (p->mUnk_12 & 1) != 0 ? 1 : 0;
                 if (e != 0) {
-                    r = func_0205ae30(a, p->mUnk_02, p->mUnk_0c, p->mUnk_0e, p->mUnk_10, c, a->mUnk_10, 0, 0);
+                    r = func_0205ae30(a, q, p->mUnk_0c, p->mUnk_0e, p->mUnk_10, c, a->mUnk_10, 0, 0);
                 } else {
-                    r = func_0205ae30(a, p->mUnk_02, p->mUnk_0c, p->mUnk_0e, p->mUnk_10, c, a->mUnk_10, f, 0);
+                    r = func_0205ae30(a, q, p->mUnk_0c, p->mUnk_0e, p->mUnk_10, c, a->mUnk_10, f, 0);
                 }
                 if (r != 0) {
                     if ((a->mUnk_04->mUnk_12 & 2) != 0) {
@@ -164,7 +164,7 @@ void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e
         a->mUnk_0e = 0;
     } else {
         Vec3 *q = func_020077c8(&a->mUnk_1c);
-        if (func_02059db8_inline_b(c, q->x, q->y, q->z) != 0) {
+        if (func_02059db8_inline6(c, q) != 0) {
             return;
         }
         q = func_020077c8(&a->mUnk_1c);

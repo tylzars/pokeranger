@@ -26,13 +26,22 @@ struct Unk02035760A {
     Vec3 m;
 };
 
+static inline int func_02035760_inline2(UnkStruct_020346f0 *a, const Vec3 &b) {
+    Vec3 g;
+    g.x = b.x;
+    g.y = b.y;
+    g.z = b.z;
+    return func_020414c8(a, &g);
+}
+
 static inline int func_02035760_inline(UnkStruct_020346f0 *a, const Vec3 &b) {
-    Vec3 g = b;
+    Vec3 g;
+    g.x = b.x;
+    g.y = b.y;
+    g.z = b.z;
     return func_0204119c(a, &g);
 }
 
-// non-matching: size, frame: case 1 stack slots: the second Vec3 copy an ldmia from k at sp+4 vs three member stores
-// from r7 and two spill words at sp+0, sp+4 with k at sp+12; size 0x7d8 vs 0x7dc; 181 words differ (first +0x1dc)
 void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
     Unk02035760A k;
     Unk02035760A k2;
@@ -40,7 +49,6 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
     Unk02035760A k4;
     Unk02035760A l;
     Vec3 f;
-    Vec3 g;
     int c;
     int d;
     int e;
@@ -109,17 +117,16 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
                     a->mUnk_61a = 2;
                 }
             } else {
-                d = (data_020f18ac->mUnk_7478 * 500) >> 12;
+                int h = (data_020f18ac->mUnk_7478 * 500) >> 12;
                 q = &f;
                 func_02040d7c(q, a);
                 k = *(Unk02035760A *) q;
-                g = k.m;
-                c = func_020414c8(a, &g);
+                c = func_02035760_inline2(a, k.m);
                 if (func_02035760_inline(a, k.m) > 0x2000) {
                     func_0203a91c(a, b, 1000, c);
                 }
                 if (a->vfunc_76()->y > 0x2000) {
-                    b->y = -d;
+                    b->y = -h;
                 }
             }
             break;
@@ -133,7 +140,7 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
             if (a->vfunc_7() != 82) {
                 a->mUnk_62c = 4;
             }
-            d = 0x40000 / a->mUnk_63e;
+            d = 0x64000 / a->mUnk_63e;
             d = (d * a->mUnk_63d) >> 12;
             if (d < 10) {
                 a->mUnk_61c = 0;
@@ -283,9 +290,10 @@ void func_02035760(UnkStruct_020346f0 *a, Vec3 *b) {
             q = a->vfunc_76();
             if (q->y > 0x1a000 && func_020403d0(a) != 0) {
                 if (a->mUnk_498 != 0) {
-                    for (i = 0; (u32) i < a->mUnk_498->mUnk_00->mUnk_00; i++) {
-                        if (a->mUnk_498->mUnk_00 != 0 && (u32) i <= a->mUnk_498->mUnk_00->mUnk_00) {
-                            a->mUnk_498->mUnk_214[i].mUnk_00->mUnk_84 |= 1;
+                    for (i = 0; (u32) i < ((const Unk02044bd4 *) a->mUnk_498)->mUnk_00->mUnk_00; i++) {
+                        Unk02044bd4 *m = a->mUnk_498;
+                        if (m->mUnk_00 != 0 && (u32) i <= m->mUnk_00->mUnk_00) {
+                            m->mUnk_214[i].mUnk_00->mUnk_84 |= 1;
                         }
                     }
                 }

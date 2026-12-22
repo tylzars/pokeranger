@@ -64,13 +64,11 @@ static void func_0202dbec_inline(UnkStruct_0202dbec *a) {
     delete a;
 }
 
-// non-matching: size, frame: the 15-pair loop steps a pointer by 8 and ends on bne vs a bcc compare; the placement-
-// new array construction has cmp r0, #0 / beq.n vs none; 8 bytes larger
+// non-matching: pool, regs, order: the placement array construction has cmp r0, #0 / beq.n and stores the destructor
+// word to [sp] after them vs no test and the store first; each test of k at 0x57 / 0x58 is a bne.n over movs r1, #89
+// vs beq.n, beq.n, b.n to two movs r1, #89 blocks; 190 words differ (first +0x60)
 Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     UnkStruct_020346f0 *a = (UnkStruct_020346f0 *) p;
-    Vec3 v;
-    Vec3 t;
-    Vec3 w;
     s32 i;
     Unk020346f0C *e;
     s32 k;
@@ -101,10 +99,12 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     a->mUnk_564.mUnk_04 = 0;
     a->mUnk_56c.mUnk_00 = 0;
     a->mUnk_56c.mUnk_04 = 0;
-    for (i = 0; i < 15; i++) {
-        a->mUnk_574[i].mUnk_00 = 0;
-        a->mUnk_574[i].mUnk_04 = 0;
-    }
+    Unk020346f0D *n = a->mUnk_574;
+    do {
+        n->mUnk_00 = 0;
+        n->mUnk_04 = 0;
+        n++;
+    } while (n != a->mUnk_574 + 15);
     a->mUnk_5ec = 0;
     a->mUnk_5f0 = 0;
     a->mUnk_5f4 = 0;
@@ -265,7 +265,8 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     if (a->mUnk_4a0 == 2) {
         if (k == 0x57) {
             k = 0x59;
-        } else if (k == 0x58) {
+        }
+        if (k == 0x58) {
             k = 0x59;
         }
     }
@@ -273,11 +274,11 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     if (a->mUnk_48c != 0) {
         a->mUnk_4b4 = func_0202c654((Unk0202c654 *) a->mUnk_48c);
     }
-    v = b->mUnk_0c;
+    Vec3 v = b->mUnk_0c;
     if (a->mUnk_623 == 0) {
         if (a->mUnk_4a0 == 2) {
             if (data_020f18c8->vfunc_65(0) == 0) {
-                v.z = 0;
+                v.y = 0;
             }
         }
     }
@@ -289,6 +290,7 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     a->mUnk_5f8.z = v.z;
     a->mUnk_4ac = b->mUnk_26;
     a->mUnk_4ae = b->mUnk_24;
+    Vec3 t;
     func_020b1468(&t, 0x10000, 0x10000, 0x1000);
     a->mUnk_78.x = t.x;
     a->mUnk_78.y = t.y;
@@ -335,12 +337,17 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     a->mUnk_358 = 4;
     ((Unk0202d20cB *) &a->mUnk_344)->vfunc_2(a);
     func_02040fe0(a, 1);
-    if (a->mUnk_4a0 == 1 || a->mUnk_4a0 == 2 || a->mUnk_4a0 == 3) {
-        a->mUnk_418 |= 0x10000;
-        a->mUnk_418 |= 0x20000;
-    } else {
-        a->mUnk_418 &= 0xfffeffff;
-        a->mUnk_418 &= 0xfffdffff;
+    switch (a->mUnk_4a0) {
+        case 1:
+        case 2:
+        case 3:
+            a->mUnk_418 |= 0x10000;
+            a->mUnk_418 |= 0x20000;
+            break;
+        default:
+            a->mUnk_418 &= 0xfffeffff;
+            a->mUnk_418 &= 0xfffdffff;
+            break;
     }
     if (a->mUnk_4a0 != 1) {
         a->mUnk_4a8 = b->mUnk_08;
@@ -360,18 +367,11 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     a->mUnk_688 = 0;
     a->mUnk_68c = 0;
     a->mUnk_690 = 0;
+    Vec3 w;
     func_020b1468(&w, 0, 0, 0);
     {
         Vec3 *q = func_020b144c(&a->mUnk_6b0, &w);
-        a->mUnk_6a4.x = q->x;
-        a->mUnk_6a4.y = q->y;
-        a->mUnk_6a4.z = q->z;
-        a->mUnk_370.x = a->mUnk_6a4.x;
-        a->mUnk_370.y = a->mUnk_6a4.y;
-        a->mUnk_370.z = a->mUnk_6a4.z;
-        a->mUnk_694.x = a->mUnk_370.x;
-        a->mUnk_694.y = a->mUnk_370.y;
-        a->mUnk_694.z = a->mUnk_370.z;
+        a->mUnk_694 = a->mUnk_370 = a->mUnk_6a4 = *q;
     }
     if (a->vfunc_99() != 255) {
         a->mUnk_4b0 = b->mUnk_28;
@@ -423,22 +423,22 @@ Pokemon::~Pokemon() {
     }
 }
 
-// non-matching: frame, pool, regs, order: the vfunc_50 call at +0x22 before the table pool word load vs after
-// the table loads; its result in r6 vs [sp, #4]; the table word in r3 at +0x4c vs r5 held from before the calls;
-// 130 words differ (first +0x1c)
+// non-matching: regs: the zero stored to mUnk_354, mUnk_626 and mUnk_65d is in r2 vs r5; the byte of mUnk_4b8 at +8
+// and the bytes read back are in r3 vs r2 and r1; the address of mUnk_4a4 is in r1 vs r2; 19 words differ (first +0xc8)
 void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
-    s32 i;
+    u32 i;
     Unk02045748 *q;
-    Unk02005450B **f;
-    Billboard *g;
     a->mUnk_49c = b;
     if (a->mUnk_49c <= 0 && a->mUnk_49c >= 236) {
         a->mUnk_49c = 19;
     }
-    f = (Unk02005450B **) a->vfunc_50();
-    g = (Billboard *) (a != 0 ? (u8 *) a + 8 : (u8 *) a);
-    func_02005420((Unk0206450cB *) ((u8 *) a + 0x45c), g, (const void *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_04,
-                  (Unk020054e0B *) data_020dd80c, 16, f, 1);
+    const void *t = (const void *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_04;
+    Unk02005450B **f = (Unk02005450B **) a->vfunc_50();
+    Billboard *g = (Billboard *) a;
+    if (a != 0) {
+        g = (Billboard *) ((u8 *) a + 8);
+    }
+    func_02005420((Unk0206450cB *) ((u8 *) a + 0x45c), g, t, (Unk020054e0B *) data_020dd80c, 16, f, 1);
     a->mUnk_4b8 = (Unk0203f27cB *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_00;
     func_02090a4c((Unk02090a0c *) &a->mUnk_520, (a->mUnk_4b8->mUnk_24->mUnk_02 << 9) / 2);
     a->mUnk_3e8 = a->mUnk_4b8->mUnk_04 << 9;
@@ -447,8 +447,9 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     if (a->mUnk_4a0 == 2) {
         a->mUnk_62c = a->mUnk_4b8->mUnk_24->mUnk_09;
     }
+    u8 x = a->mUnk_4b8->mUnk_08;
     a->mUnk_354 = 0;
-    a->mUnk_368 = a->mUnk_4b8->mUnk_08;
+    a->mUnk_368 = x;
     a->mUnk_4a4 = a->mUnk_4b8->mUnk_01;
     a->mUnk_623 = a->mUnk_625 = a->mUnk_626 = 0;
     a->mUnk_65d = 0;
@@ -499,14 +500,16 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
         } else {
             a->mUnk_498->mUnk_65 &= ~1;
         }
-        for (i = 0; i < a->mUnk_498->mUnk_00->mUnk_00; i++) {
+        for (i = 0; i < ((const Unk02044bd4 *) a->mUnk_498)->mUnk_00->mUnk_00; i++) {
             if (a->mUnk_4a4 == 30) {
-                if (a->mUnk_498->mUnk_00 != 0 && i <= a->mUnk_498->mUnk_00->mUnk_00) {
-                    ((Unk02005450 *) a->mUnk_498->mUnk_214[i].mUnk_00)->mUnk_84 |= 1;
+                Unk02044bd4 *m = a->mUnk_498;
+                if (m->mUnk_00 != 0 && i <= m->mUnk_00->mUnk_00) {
+                    ((Unk02005450 *) m->mUnk_214[i].mUnk_00)->mUnk_84 |= 1;
                 }
             } else {
-                if (a->mUnk_498->mUnk_00 != 0 && i <= a->mUnk_498->mUnk_00->mUnk_00) {
-                    ((Unk02005450 *) a->mUnk_498->mUnk_214[i].mUnk_00)->mUnk_84 &= ~1;
+                Unk02044bd4 *m = a->mUnk_498;
+                if (m->mUnk_00 != 0 && i <= m->mUnk_00->mUnk_00) {
+                    ((Unk02005450 *) m->mUnk_214[i].mUnk_00)->mUnk_84 &= ~1;
                 }
             }
         }

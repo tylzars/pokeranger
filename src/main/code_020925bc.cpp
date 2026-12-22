@@ -106,63 +106,76 @@ void Yakumono::func_020045d4() {
     }
 }
 
-// non-matching: frame, regs, order: push at +0x0: {r4, r5, r6, r7, lr} vs {r4, r5, r6, r7, r8, lr}; sub sp at +0x4: #28
-// vs #24; at +0x5c: ldrh #136 then ldrh #12 vs ldrh #12 then ldrh #136; 117 words differ (first +0x0)
+enum Unk020925bcA { Unk020925bcA_0 };
+
+static inline u16 func_020925bc_inline(s32 a, s32 b) {
+    func_020b11e8((a & 31) * (b & 31), 31);
+    Unk020925bcA g = (Unk020925bcA) (((a & 0x3e0) >> 5) * ((b & 0x3e0) >> 5));
+    s32 j = func_020b11c4();
+    func_020b11e8(g, 31);
+    Unk020925bcA h = (Unk020925bcA) (((a & 0x7c00) >> 10) * ((b & 0x7c00) >> 10));
+    s32 l = func_020b11c4();
+    s32 k = FX_DivS32(h, 31);
+    return (k << 10) | (j | l << 5);
+}
+
+static inline void func_020925bc_inline2(Billboard *a, u16 c) {
+    a->mUnk_8c.mUnk_0e = c;
+    a->mUnk_84 |= 0x100;
+}
+
+static inline void func_020925bc_inline3(Billboard *a, u16 c, u8 d) {
+    a->mUnk_8c.mUnk_10 = c;
+    a->mUnk_8c.mUnk_0c = d;
+    a->mUnk_84 |= 0x100;
+}
+
+static inline u16 func_020925bc_inline4(s32 a, s32 b) {
+    s32 r = a & 31;
+    s32 g = (a & 0x3e0) >> 5;
+    s32 h = (a & 0x7c00) >> 10;
+    s32 r2 = b & 31;
+    s32 g2 = (b & 0x3e0) >> 5;
+    s32 h2 = (b & 0x7c00) >> 10;
+    r += r2;
+    if (r > 31) {
+        r = 31;
+    }
+    g += g2;
+    if (g > 31) {
+        g = 31;
+    }
+    h += h2;
+    if (h > 31) {
+        h = 31;
+    }
+    return r | (g << 5) | (h << 10);
+}
+
 void Yakumono::func_0200455c() {
     s32 t;
-    s32 i;
-    Vec3 w;
+    u32 i;
     if (func_020043d8((UnkStruct_020346f0 *) this) == 0) {
         func_0200702c((Billboard *) ((u8 *) this + 8), vfunc_08());
         return;
     }
     if ((mUnk_418 & 0xe000) == 0) {
         if (mUnk_498 != 0) {
-            u16 c1;
-            u16 c2;
-            s32 r;
-            s32 g;
-            s32 b;
             u16 c3;
             u16 c4;
             u8 c5;
-            u32 x;
-            u32 y;
-            u32 z;
-            s32 p;
             s16 v;
-            c1 = mUnk_40c;
-            c2 = mUnk_520.mUnk_68.mUnk_00;
-            r = (c1 & 31) + (c2 & 31);
-            g = ((c1 & 0x3e0) >> 5) + ((c2 & 0x3e0) >> 5);
-            b = ((c1 & 0x7c00) >> 10) + ((c2 & 0x7c00) >> 10);
-            if (r > 31) {
-                r = 31;
-            }
-            if (g > 31) {
-                g = 31;
-            }
-            if (b > 31) {
-                b = 31;
-            }
-            c3 = r | (g << 5) | (b << 10);
+            s32 c1 = mUnk_40c;
+            s32 c2 = mUnk_520.mUnk_68.mUnk_00;
+            c3 = func_020925bc_inline4(c1, c2);
             Billboard::mUnk_8c.mUnk_0e = c3;
             mUnk_84 |= 0x100;
             if (mUnk_5c0 != 0) {
-                mUnk_5c0->mUnk_8c.mUnk_0e = c3;
-                mUnk_5c0->mUnk_84 |= 0x100;
+                func_020925bc_inline2(mUnk_5c0, c3);
             }
-            c1 = mUnk_40e;
-            c2 = mUnk_520.mUnk_54.mUnk_00;
-            func_020b11e8((c1 & 31) * (c2 & 31), 31);
-            p = ((c1 & 0x3e0) >> 5) * ((c2 & 0x3e0) >> 5);
-            x = func_020b11c4();
-            func_020b11e8(p, 31);
-            p = ((c1 & 0x7c00) >> 10) * ((c2 & 0x7c00) >> 10);
-            y = func_020b11c4();
-            z = FX_DivS32(p, 31);
-            x |= y << 5;
-            c4 = (z << 10) | x;
+            s32 d1 = mUnk_40e;
+            s32 d2 = mUnk_520.mUnk_54.mUnk_00;
+            c4 = func_020925bc_inline(d1, d2);
             func_02006fc8((Billboard *) ((u8 *) this + 8), c4);
             if (mUnk_5c0 != 0) {
                 func_02006fc8(mUnk_5c0, c4);
@@ -173,9 +186,7 @@ void Yakumono::func_0200455c() {
             Billboard::mUnk_8c.mUnk_0c = c5;
             mUnk_84 |= 0x100;
             if (mUnk_5c0 != 0) {
-                mUnk_5c0->mUnk_8c.mUnk_10 = c3;
-                mUnk_5c0->mUnk_8c.mUnk_0c = c5;
-                mUnk_5c0->mUnk_84 |= 0x100;
+                func_020925bc_inline3(mUnk_5c0, c3, c5);
             }
             mUnk_41f = (((mUnk_520.mUnk_7c << 8) / 30) * mUnk_498->mUnk_0c) >> 8;
             v = mUnk_520.mUnk_8c;
@@ -185,7 +196,7 @@ void Yakumono::func_0200455c() {
                 mUnk_84 |= 2;
                 mUnk_82 = v;
             }
-            w = *vfunc_08();
+            Vec3 w = *vfunc_08();
             w.x += mUnk_498->mUnk_08 << 9;
             w.z -= mUnk_498->mUnk_0a << 9;
             w.x += mUnk_5b8;

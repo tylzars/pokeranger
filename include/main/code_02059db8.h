@@ -139,17 +139,21 @@ struct Unk02059db8E {
 
 void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e);
 
-static inline s32 func_02059db8_inline(Vec3 *u) {
+static inline void func_02059db8_inline4(Vec3 *w, const Vec3 *u) {
+    Vec3 t;
+    t.x = u->x;
+    t.y = u->y;
+    t.z = u->z;
+    func_020b141c(w, &t);
+}
+
+static inline s32 func_02059db8_inline(const Vec3 *u) {
     s32 i;
     s32 n = data_020f18ac->mUnk_56e2;
     for (i = 0; i < n; i++) {
         Vec3 w;
         w = func_0205b12c(i);
-        Vec3 t;
-        t.x = u->x;
-        t.y = u->y;
-        t.z = u->z;
-        func_020b141c(&w, &t);
+        func_02059db8_inline4(&w, u);
         s32 q = w.x;
         if (q < 0) {
             q = -q;
@@ -165,6 +169,14 @@ static inline s32 func_02059db8_inline(Vec3 *u) {
         }
     }
     return 0;
+}
+
+static inline s32 func_02059db8_inline5(const Vec3 *u) {
+    return func_02059db8_inline(u);
+}
+
+static inline s32 func_02059db8_inline7(const Vec3 *u) {
+    return func_02059db8_inline5(u);
 }
 
 static inline Unk02059db8G func_02059db8_inline_c(Unk02040018E *c, s32 x, s32 y, s32 z) {
@@ -186,6 +198,13 @@ static inline s32 func_02059db8_inline_d(const Unk02059db8G &u) {
 static inline s32 func_02059db8_inline_b(Unk02040018E *c, s32 x, s32 y, s32 z) {
     if (c != 0) {
         return func_02059db8_inline_d(func_02059db8_inline_c(c, x, y, z));
+    }
+    return 0;
+}
+
+static inline s32 func_02059db8_inline6(Unk02040018E *c, const Vec3 *u) {
+    if (c != 0) {
+        return func_02059db8_inline_d(func_02059db8_inline_c(c, u->x, u->y, u->z));
     }
     return 0;
 }

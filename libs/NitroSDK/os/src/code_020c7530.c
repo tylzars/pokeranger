@@ -9,18 +9,16 @@ static inline Unk020c7530N *func_020c7530_inline(Unk020c7530E *e) {
     return e->mUnk_04;
 }
 
-// non-matching: regs: the ldr and cmp at +0x108 and +0x10c: r1 vs ip; at +0x114, +0x118 and +0x120: r7 vs r1; at
-// +0x128, +0x12c, +0x134, +0x154, +0x160, +0x184 and +0x188: ip vs r1
 s32 func_020c7530(s32 a, s32 b) {
     s32 total = 0;
     s32 x = 0;
     s32 result = -1;
     u32 s;
     Unk020c7530 *h;
+    Unk020c7530N *k;
     Unk020c7530E *e;
     Unk020c7530N *n;
     Unk020c7530N *m;
-    Unk020c7530N *q;
     s32 size;
 
     s = OS_DisableInterrupts();
@@ -76,38 +74,40 @@ s32 func_020c7530(s32 a, s32 b) {
     if (n != 0 && n->prev != 0) {
         goto done;
     }
-    while (n != 0) {
-        if (h->mUnk_08 > n) {
-            goto done;
-        }
-        if (n >= h->mUnk_0c) {
-            goto done;
-        }
-        if ((u32) n & 31) {
-            goto done;
-        }
-        q = n->next;
-        if (q != 0 && q->prev != n) {
-            goto done;
-        }
-        if ((u32) n->size < 0x40) {
-            goto done;
-        }
-        if (n->size & 31) {
-            goto done;
-        }
-        if (q != 0 && (u8 *) n + n->size >= (u8 *) q) {
-            goto done;
-        }
-        total += n->size;
-        x += n->size - 32;
-        if (total <= 0) {
-            goto done;
-        }
-        if (total > size) {
-            goto done;
-        }
-        n = q;
+    if (n != 0) {
+        k = h->mUnk_08;
+        do {
+            if (k > n) {
+                goto done;
+            }
+            if (n >= h->mUnk_0c) {
+                goto done;
+            }
+            if ((u32) n & 31) {
+                goto done;
+            }
+            if (n->next != 0 && n->next->prev != n) {
+                goto done;
+            }
+            if ((u32) n->size < 0x40) {
+                goto done;
+            }
+            if (n->size & 31) {
+                goto done;
+            }
+            if (n->next != 0 && (u8 *) n + n->size >= (u8 *) n->next) {
+                goto done;
+            }
+            total += n->size;
+            x += n->size - 32;
+            if (total <= 0) {
+                goto done;
+            }
+            if (total > size) {
+                goto done;
+            }
+            n = n->next;
+        } while (n != 0);
     }
     if (total == size) {
         result = x;

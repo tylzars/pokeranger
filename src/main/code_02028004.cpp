@@ -242,23 +242,22 @@ s32 func_020287fc(u32 a, s32 b) {
     return d << 8;
 }
 
-// non-matching: sched: adds r1, r7, #0 before the ldr of the constant at +0x58 vs the ldr before the adds; 1 words
-// differ (first +0x58)
 void func_02028780(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e) {
     Vec3 v = *c;
+    u32 n = d;
     s32 f = d;
     u32 i;
-    d++;
+    n++;
     if (e) {
         i = 1;
-        v.x = c->x + func_020287fc(d, 0);
+        v.x = c->x + func_020287fc(n, 0);
         func_0200702c(&b->mUnk_d8c, &v);
     } else {
         i = 0;
-        d--;
+        n--;
     }
-    for (; i <= d; i++) {
-        v.x = c->x + func_020287fc(d, i);
+    for (; i <= n; i++) {
+        v.x = c->x + func_020287fc(n, i);
         func_0200702c(&b->mUnk_01c[f--], &v);
     }
 }
