@@ -6,12 +6,6 @@ struct MenuMgr;
 class Unk020f4724B;
 
 // Declared here until the code that defines them is added.
-Unk020f4724B *func_0208ab64(Unk020f4724B *a, s32 *b);
-
-Unk020f4724B *func_0208b514(Unk020f4724B *a, s32 *b);
-Unk020f4724B *func_0207eb30(Unk020f4724B *a, s32 *b);
-Unk020f4724B *func_02080748(Unk020f4724B *a, s32 *b);
-Unk020f4724B *func_0207fc68(Unk020f4724B *a, s32 *b);
 void func_02070808(MenuMgr *a, s32 b);
 void func_02070814(MenuMgr *a, s32 b);
 void func_02070820(MenuMgr *a, s32 b);

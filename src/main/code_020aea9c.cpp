@@ -13,8 +13,6 @@
 #include "code_020c1734.h"
 #include "fixed_arctangent.h"
 
-UnkStruct_020636ac *func_020aee8c(UnkStruct_020636ac *a, u32 b);
-
 #pragma thumb on
 
 void func_020aee80(Unk020a9b4cA *a) {
@@ -39,9 +37,7 @@ void func_020aee58(Unk020aef18D *a, const Unk020aef18D &b) {
     a->mUnk_00 = b.mUnk_00;
 }
 
-inline Unk020aef18B::Unk020aef18B() : mUnk_54(0), mUnk_58(0) {
-    func_020aef18(&mUnk_5c);
-    func_020aee8c(OFFSET_PTR(UnkStruct_020636ac, this, 0x68), 0x800);
+inline Unk020aef18B::Unk020aef18B() : mUnk_54(0), mUnk_58(0), mUnk_68(0x800) {
     func_020aee80(&mUnk_a0);
     func_020aee7c(&mUnk_ac);
     func_020aee68(&mUnk_a0, 0x80);
@@ -62,7 +58,7 @@ Unk020aef18C *func_020aed28(Unk020aef18C *a) {
     if (b != 0) {
         func_020aecec(func_020aed20(&b->mUnk_a0), func_020aed14(&b->mUnk_a0), *(Unk020aef18G *) func_020d93b4(&e, 1));
         func_020aece0(&b->mUnk_a0);
-        OFFSET_PTR(UnkStruct_020636ac, b, 0x68)->UnkStruct_020636ac::~UnkStruct_020636ac();
+        b->mUnk_68.UnkStruct_020636ac::~UnkStruct_020636ac();
         b->mUnk_00.DemoPen::~DemoPen();
         func_020b20cc(b);
     }

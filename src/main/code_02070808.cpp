@@ -1,4 +1,6 @@
 #include "main/code_02070808.h"
+#include "main/code_02079d88.h"
+#include "main/code_0207f60c.h"
 #include "main/code_02062970.h"
 #include "main/code_020627e0.h"
 #include "main/code_0208c1e0.h"
@@ -20,6 +22,8 @@
 #include "main/code_02075fcc.h"
 #include "main/code_02077398.h"
 #include "main/code_0208c954.h"
+#include "main/code_02089a2c.h"
+#include "main/code_0208acc4.h"
 
 #pragma thumb on
 
@@ -264,24 +268,15 @@ void func_02070c74(MenuMgr *a, s32 b) {
 }
 
 void func_02070c90(MenuMgr *a, s32 b, s32 *c) {
-    Unk020f4724B *d;
     switch (b) {
         case 1:
             a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x8e8)) MenuMiniMapFirst(c);
             break;
         case 2:
             if (data_020f18c8->vfunc_21(0)) {
-                d = (Unk020f4724B *) func_020b2118(0x59b4);
-                if (d != 0) {
-                    d = func_0208ab64(d, c);
-                }
-                a->mUnk_09c = d;
+                a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x59b4)) MenuMiniMapCapture(c);
             } else {
-                d = (Unk020f4724B *) func_020b2118(0x59c0);
-                if (d != 0) {
-                    d = func_0208b514(d, c);
-                }
-                a->mUnk_09c = d;
+                a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x59c0)) MenuMiniMapNormal(c);
             }
             break;
         case 3:
@@ -300,11 +295,7 @@ void func_02070c90(MenuMgr *a, s32 b, s32 *c) {
             a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x5500)) MenuMission(c);
             break;
         case 10:
-            d = (Unk020f4724B *) func_020b2118(0x81b4);
-            if (d != 0) {
-                d = func_0207eb30(d, c);
-            }
-            a->mUnk_09c = d;
+            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x81b4)) MenuFile(*(Unk020737c8D *) c);
             break;
         case 13:
             a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x60f0)) MenuPokemon(*(Unk020737c8D *) c, 13, 3);
@@ -322,18 +313,10 @@ void func_02070c90(MenuMgr *a, s32 b, s32 *c) {
             a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x5fe8)) MenuPokemonTap(*(Unk020737c8D *) c, 17);
             break;
         case 18:
-            d = (Unk020f4724B *) func_020b2118(0x5fd0);
-            if (d != 0) {
-                d = func_02080748(d, c);
-            }
-            a->mUnk_09c = d;
+            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x5fd0)) MenuPokemonNewEntry(*(Unk020737c8D *) c);
             break;
         case 19:
-            d = (Unk020f4724B *) func_020b2118(0x5ff4);
-            if (d != 0) {
-                d = func_0207fc68(d, c);
-            }
-            a->mUnk_09c = d;
+            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x5ff4)) MenuYakumono(*(Unk020737c8D *) c);
             break;
         case 20:
             a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x3dc8)) MenuCapture(c);

@@ -1171,7 +1171,7 @@ alias func_02001464 _Z13func_02001464P11Unk020011fc 0
 alias func_02001494 _Z13func_02001494P11Unk020011fc 0
 alias func_020014bc _Z13func_020014bcv 0
 alias func_020014c0 _Z13func_020014c0P11Unk020011fc 0
-alias func_02001568 _Z13func_02001568P11Unk020011fc 0
+alias func_02001568 _ZN11Unk020011fcD1Ev 0
 alias func_02001650 _Z13func_02001650v 0
 alias func_020016e0 _Z13func_020016e0jPjS_ 0
 alias func_02001708 _Z13func_02001708Ph 0

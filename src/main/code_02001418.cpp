@@ -20,16 +20,13 @@
 
 #pragma thumb on
 
-Unk020011fc *func_02001568(Unk020011fc *a) {
-    Unk020f500c *b = a->mUnk_00;
+Unk020011fc::~Unk020011fc() {
+    Unk020f500c *b = mUnk_00;
     if (b != 0) {
         func_020b7ec8(b);
         func_020b20cc(b);
     }
-    func_020b20b0(a->mUnk_146e0);
-    func_0201eb84(&a->mUnk_cc);
-    a->mUnk_0c.~UnkStruct_020f1878();
-    return a;
+    func_020b20b0(mUnk_146e0);
 }
 
 s32 func_020014c0(Unk020011fc *c) {

@@ -1,3 +1,5 @@
+#include "main/code_02005dd4.h"
+#include "main/code_02006e80.h"
 #include "main/code_02003260.h"
 #include "main/code_020140c8.h"
 #include "main/code_02006e80.h"
@@ -121,6 +123,7 @@ CharacterMgr::CharacterMgr(u32 b) {
     Unk02003260B *r;
     Unk02003260B *s;
     s32 k;
+    Unk02040018E *e;
 
     mUnk_00 = data_020e42d0;
     mUnk_04 = b;
@@ -133,16 +136,10 @@ CharacterMgr::CharacterMgr(u32 b) {
     data_020f1884 = this;
     mUnk_08 = (Unk02003260A *) func_020b20e8(mUnk_04 * 0x920);
     q = mUnk_08;
-    k = 0;
+    e = 0;
     for (i = 0; i < mUnk_04; i++) {
         p = q + i;
-        if (p != 0) {
-            func_020058f0(p, k);
-            *(const void **) p = data_020e45c4;
-            p->mUnk_08 = (u32) data_020e4768;
-            p->mUnk_2b8 = (u32) data_020e4780;
-            p->mUnk_344 = (u32) data_020e47a8;
-        }
+        new (p) UnkStruct_02003ca8(e);
         if (p != 0) {
             p->vfunc_04();
         }

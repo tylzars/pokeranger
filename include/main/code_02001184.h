@@ -143,6 +143,7 @@ typedef struct Unk020f500c {
 
 struct Unk020011fc {
     Unk020011fc();
+    ~Unk020011fc();
 
     /* 00000 */ Unk020f500c *mUnk_00;
     /* 00004 */ void *mUnk_04;
@@ -159,7 +160,6 @@ struct Unk020011fc {
 
 // Declared here until the code that defines them is added.
 
-void func_0201eb84(void *a);
 void func_020b5530();
 extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
 void func_020b1178();

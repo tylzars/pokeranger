@@ -249,10 +249,10 @@ struct Unk020519ccW {
     /* 00 */ u8 pad_00[0x60];
 };
 
-class Unk020519ccC {
+class Unk0205f808A {
 public:
-    Unk020519ccC(Map *a);
-    ~Unk020519ccC();
+    inline Unk0205f808A(Map *a);
+    inline ~Unk0205f808A();
 
     /* 0000 */ s32 mUnk_0000;
     /* 0004 */ Unk020519ccO mUnk_0004[5];
@@ -273,10 +273,17 @@ public:
     /* 0118 */ Unk02061324B mUnk_0118;
     /* 014c */ Unk0205f2c4F mUnk_014c;
     /* 0208 */ Unk0205f2c4G mUnk_0208;
-    /* 0244 */ Unk020519ccW mUnk_0244;
-    /* 02a4 */ Unk020519ccW mUnk_02a4;
-    /* 0304 */ Unk020519ccW mUnk_0304;
-    /* 0364 */ Unk020519ccW mUnk_0364;
+};
+
+class Unk020519ccC : public Unk0205f808A {
+public:
+    Unk020519ccC(Map *a);
+    ~Unk020519ccC();
+
+    /* 0244 */ MapWeatherSmokeWhite mUnk_0244;
+    /* 02a4 */ MapWeatherSmokeWhite mUnk_02a4;
+    /* 0304 */ MapWeatherSmokeWhite mUnk_0304;
+    /* 0364 */ MapWeatherSmokeWhite mUnk_0364;
     /* 03c4 */ Unk0205f778B mUnk_03c4;
     /* 03e4 */ Unk0205f778C mUnk_03e4;
     /* 0408 */ Unk0205f778D mUnk_0408;

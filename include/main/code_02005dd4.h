@@ -5,5 +5,6 @@
 
 class UnkStruct_02003ca8 : public Character {
 public:
+    UnkStruct_02003ca8(Unk02040018E *b) : Character(b) {}
     virtual ~UnkStruct_02003ca8();
 };

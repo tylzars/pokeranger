@@ -3,7 +3,6 @@
 #include "main/code_02013eb4.h"
 #include "main/code_02045000.h"
 #include "main/code_02017b34.h"
-#include "main/code_020b4d5c.h"
 #include "main/unk_020dd000.h"
 #include "main/code_02002e6c.h"
 #include "main/code_020346f0.h"
@@ -31,21 +30,17 @@ TPTargetMgr::TPTargetMgr() : mUnk_04(0) {
     vfunc_11(0, mUnk_08[0].mUnk_04 == 0);
 }
 
-UnkStruct_02046c30::UnkStruct_02046c30() {
-    mUnk_14 = 0;
-    mUnk_15 = 0;
-    mUnk_16 = 0;
-    func_020b4d5c(mUnk_18);
+UnkStruct_02046c30::UnkStruct_02046c30() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
     Vec3 v = {0, 0, 0};
     mUnk_68 = v;
     Vec3 *t = &mUnk_68;
     mUnk_5c = *t;
     Vec4 w = data_020dd95c;
-    mUnk_58 = 2;
-    mUnk_48 = w.x;
-    mUnk_4c = w.y;
-    mUnk_50 = w.z;
-    mUnk_54 = w.wComponent;
+    mUnk_18.mUnk_40 = 2;
+    mUnk_18.mUnk_30 = w.x;
+    mUnk_18.mUnk_34 = w.y;
+    mUnk_18.mUnk_38 = w.z;
+    mUnk_18.mUnk_3c = w.wComponent;
     mUnk_78 = 0;
 }
 

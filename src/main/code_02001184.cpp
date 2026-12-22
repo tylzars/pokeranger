@@ -84,7 +84,7 @@ void func_020011fc() {
             func_020b1178();
         }
         if (p != 0) {
-            func_02001568(p);
+            p->~Unk020011fc();
             func_020b20cc(p);
         }
     }

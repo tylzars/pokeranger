@@ -65,6 +65,28 @@ void func_0205f804(Unk0205f738 *a, s32 b) {
     a->mUnk_50.mUnk_14 = b;
 }
 
+inline Unk0205f808A::Unk0205f808A(Map *a)
+    : mUnk_0040(0), mUnk_0041(0), mUnk_0042(0), mUnk_0043(0), mUnk_0044(0), mUnk_0045(0), mUnk_0046(0), mUnk_0047(0),
+      mUnk_004c(a) {
+    func_02061f08(&mUnk_0050, a);
+    func_020616e4(&mUnk_007c, a);
+    func_02061b9c(&mUnk_00a8, a, 0x7fff, -1, -1);
+    func_02061700(&mUnk_00e0, a);
+    func_0206137c(&mUnk_0118, a);
+    func_02060a94(&mUnk_014c, a);
+    func_020605b8(&mUnk_0208, a);
+}
+
+inline Unk0205f808A::~Unk0205f808A() {
+    func_020605a8(&mUnk_0208);
+    func_02060a7c(&mUnk_014c);
+    func_0206136c(&mUnk_0118);
+    func_02061b74(&mUnk_00e0);
+    func_02061b88(&mUnk_00a8);
+    func_020616d4(&mUnk_007c);
+    func_02061ef0(&mUnk_0050);
+}
+
 Unk020519ccC::~Unk020519ccC() {
     s32 i;
 
@@ -75,40 +97,10 @@ Unk020519ccC::~Unk020519ccC() {
     func_0205fee8(&mUnk_0408);
     func_0205fbb4(&mUnk_03e4);
     func_02060290(&mUnk_03c4);
-    ((MapWeatherSmokeWhite *) &mUnk_0364)->MapWeatherSmokeWhite::~MapWeatherSmokeWhite();
-    ((MapWeatherSmokeWhite *) &mUnk_0304)->MapWeatherSmokeWhite::~MapWeatherSmokeWhite();
-    ((MapWeatherSmokeWhite *) &mUnk_02a4)->MapWeatherSmokeWhite::~MapWeatherSmokeWhite();
-    ((MapWeatherSmokeWhite *) &mUnk_0244)->MapWeatherSmokeWhite::~MapWeatherSmokeWhite();
-    func_020605a8(&mUnk_0208);
-    func_02060a7c(&mUnk_014c);
-    func_0206136c(&mUnk_0118);
-    func_02061b74(&mUnk_00e0);
-    func_02061b88(&mUnk_00a8);
-    func_020616d4(&mUnk_007c);
-    func_02061ef0(&mUnk_0050);
 }
 
-Unk020519ccC::Unk020519ccC(Map *a) {
-    mUnk_0040 = 0;
-    mUnk_0041 = 0;
-    mUnk_0042 = 0;
-    mUnk_0043 = 0;
-    mUnk_0044 = 0;
-    mUnk_0045 = 0;
-    mUnk_0046 = 0;
-    mUnk_0047 = 0;
-    mUnk_004c = a;
-    func_02061f08(&mUnk_0050, a);
-    func_020616e4(&mUnk_007c, a);
-    func_02061b9c(&mUnk_00a8, a, 0x7fff, -1, -1);
-    func_02061700(&mUnk_00e0, a);
-    func_0206137c(&mUnk_0118, a);
-    func_02060a94(&mUnk_014c, a);
-    func_020605b8(&mUnk_0208, a);
-    func_02060c48(&mUnk_0244, a, 0x7fff);
-    func_02060c48(&mUnk_02a4, a, 0x14a5);
-    func_02060c48(&mUnk_0304, a, 0x7c1f);
-    func_02060c48(&mUnk_0364, a, 0x5294);
+Unk020519ccC::Unk020519ccC(Map *a)
+    : Unk0205f808A(a), mUnk_0244(a, 0x7fff), mUnk_02a4(a, 0x14a5), mUnk_0304(a, 0x7c1f), mUnk_0364(a, 0x5294) {
     func_020602a0(&mUnk_03c4, a);
     func_0205fbc4(&mUnk_03e4, a);
     func_0205fef8(&mUnk_0408, a);

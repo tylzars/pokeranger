@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02053f40.h"
 
 struct Unk020346f0D;
 class TPTarget;
@@ -31,12 +32,7 @@ public:
     /* 15 */ u8 mUnk_15;
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 pad_17;
-    /* 18 */ u8 mUnk_18[0x30];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
+    /* 18 */ UnkStruct_020b4d5c mUnk_18;
     /* 5c */ Vec3 mUnk_5c;
     /* 68 */ Vec3 mUnk_68;
     /* 74 */ u8 pad_74[4];

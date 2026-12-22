@@ -10,6 +10,7 @@
 #include "main/code_02029284.h"
 #include "main/code_020b7ac8.h"
 #include "main/code_02000b88.h"
+#include "main/code_020aee8c.h"
 
 struct Unk020aef18D {
     Unk020aef18D() {}
@@ -51,6 +52,14 @@ public:
     /* 50 */ void *mUnk_50;
 };
 
+void func_020aef18(Vec3 *a);
+
+struct Unk020aed98A : public Vec3 {
+    Unk020aed98A() {
+        func_020aef18(this);
+    }
+};
+
 class Unk020aef18B {
 public:
     inline Unk020aef18B();
@@ -61,8 +70,8 @@ public:
     /* 00 */ DemoPen mUnk_00;
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mUnk_58;
-    /* 5c */ Vec3 mUnk_5c;
-    /* 68 */ u8 pad_68[0x38];
+    /* 5c */ Unk020aed98A mUnk_5c;
+    /* 68 */ UnkStruct_020636ac mUnk_68;
     /* a0 */ Unk020a9b4cA mUnk_a0;
     /* ac */ Unk020aef18D mUnk_ac;
 };
@@ -124,7 +133,6 @@ extern u8 data_020ef54c[];
 extern u8 data_020ef55c[];
 extern s32 data_020f4fc0;
 
-void func_020aef18(Vec3 *a);
 void func_020aef80(Unk020aef18B *a, s32 b);
 void func_020af0d0(Unk020aef18B *a);
 s32 func_020af1f8(s32 a, s32 b, s32 c);
