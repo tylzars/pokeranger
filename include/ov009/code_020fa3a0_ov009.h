@@ -3,11 +3,9 @@
 #include "types.h"
 #include "registers.h"
 #include "main/code_02098a3c.h"
-#include "main/code_0208eebc.h"
-#include "main/code_0208eb20.h"
+#include "main/code_0206fd84.h"
 #include "main/code_0209abc0.h"
 #include "main/code_02006e80.h"
-#include "main/code_02085d20.h"
 #include "main/code_02003260.h"
 
 void func_ov009_020fa4fc();

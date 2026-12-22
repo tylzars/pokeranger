@@ -4,8 +4,7 @@
 
 #include "ov009/code_020fa3a0_ov009.h"
 #include "main/code_02097f4c.h"
-#include "main/code_02088c34.h"
-#include "main/code_0207208c.h"
+#include "main/code_0206fd84.h"
 #include "main/code_0201f150.h"
 
 s32 func_ov009_020facec();

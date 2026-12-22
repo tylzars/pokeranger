@@ -35,13 +35,11 @@
 #include "main/code_02003260.h"
 #include "main/code_02040000.h"
 #include "main/code_02043000.h"
-#include "main/code_02062000.h"
-#include "main/code_02070000.h"
+#include "main/code_0205f778.h"
+#include "main/code_0206fd84.h"
 #include "main/code_02042e7c.h"
 #include "main/code_02047210.h"
-#include "main/code_0207018c.h"
 #include "main/code_020147d4.h"
-#include "main/code_02070808.h"
 
 #pragma thumb on
 void UnkStruct_020346f0::func_0203431c(Vec3 *b) {

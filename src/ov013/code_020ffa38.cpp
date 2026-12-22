@@ -8,8 +8,7 @@
 #include "ov013/code_02102fd0.h"
 #include "main/code_0208fc40.h"
 #include "ov013/code_020fa3a0_ov013.h"
-#include "main/code_0208e8bc.h"
-#include "main/code_0208eac8.h"
+#include "main/code_0206fd84.h"
 #include "code_020c833c.h"
 #include "code_020c4fd4.h"
 #include "code_020c4954.h"
@@ -19,7 +18,6 @@
 #include "ov015/code_0210a354.h"
 #include "main/code_020147d4.h"
 #include "main/code_02001af4.h"
-#include "main/code_02073eb8.h"
 
 void ModeCommu::func_ov013_02101878(u32 a) {
     func_02096610(&mUnk_61b8, 8, 2, OFFSET_PTR(u32, this, 0x4638));

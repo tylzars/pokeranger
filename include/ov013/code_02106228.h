@@ -24,7 +24,7 @@ public:
 class UnkStruct_02106cf0;
 
 #include "main/code_02007048.h"
-#include "main/code_020878ac.h"
+#include "main/code_0206fd84.h"
 
 extern char data_ov013_02108168[];
 extern char data_ov013_02108180[];

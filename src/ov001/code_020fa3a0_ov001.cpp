@@ -7,7 +7,7 @@
 #include "ov001/code_020fbba8.h"
 #include "main/code_0201dba4.h"
 #include "main/code_0201f8d4.h"
-#include "main/code_020878ac.h"
+#include "main/code_0206fd84.h"
 #include "code_020c39b8.h"
 #include "code_020c5094.h"
 #include "code_020c1f28.h"

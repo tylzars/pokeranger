@@ -16,7 +16,7 @@
 #include "ov013/code_020fa3a0_ov013.h"
 #include "main/code_0202ba08.h"
 #include "main/code_0208fc40.h"
-#include "main/code_0208ddd4.h"
+#include "main/code_0206fd84.h"
 #include "main/code_02098a3c.h"
 #include "main/code_02001afc.h"
 #include "ov013/code_021019e4.h"
@@ -32,10 +32,7 @@
 #include "main/code_0202b5c8.h"
 #include "main/code_0202b708.h"
 #include "main/code_02097f4c.h"
-#include "main/code_02073eb8.h"
 #include "main/code_0206bfb4.h"
-#include "main/code_0208e160.h"
-#include "main/code_0208ea0c.h"
 #include "main/code_0201dba4.h"
 #include "main/code_02064494.h"
 #include "main/code_020644a0.h"
@@ -49,11 +46,9 @@
 #include "main/code_020519cc.h"
 #include "main/code_02092d04.h"
 #include "main/code_0209b0fc.h"
-#include "main/code_02088c34.h"
 #include "main/code_02007bc4.h"
 #include "main/code_020a2fb4.h"
 #include "ov013/code_02106228.h"
-#include "main/code_02085d20.h"
 
 static inline void func_ov013_02103cf8_inline(Vec3 *a, Vec3 *b) {
     Vec3 c;

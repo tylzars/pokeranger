@@ -37,7 +37,7 @@ extern Unk0210570cB *data_ov013_02107260[];
 
 #include "main/code_02007048.h"
 #include "main/code_020b7ac8.h"
-#include "main/code_020878ac.h"
+#include "main/code_0206fd84.h"
 
 struct Unk0210570cB;
 

@@ -9,8 +9,7 @@ extern ModeTitle *data_ov000_02101ec0;
 #include "main/code_0202c330.h"
 #include "main/code_02098a3c.h"
 #include "main/code_02096248.h"
-#include "main/code_02072d54.h"
-#include "main/code_0208eebc.h"
+#include "main/code_0206fd84.h"
 
 extern Unk0209a610B data_ov000_02100fac;
 extern Unk0209a610B data_ov000_02100fb8;

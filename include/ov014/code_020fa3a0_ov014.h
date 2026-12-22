@@ -11,7 +11,7 @@ struct Unk020fce18 {
     /* 0e */ u8 pad_0e[0x2];
 };
 
-#include "main/code_0208cca4.h"
+#include "main/code_0206fd84.h"
 #include "main/code_0202c330.h"
 #include "main/code_02064648.h"
 #include "main/code_02096af4.h"

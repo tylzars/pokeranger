@@ -21,12 +21,11 @@ extern char data_ov013_0210809c[];
 #include "ov013/code_02106228.h"
 #include "main/code_02007340.h"
 #include "main/code_020147d4.h"
-#include "main/code_02097160.h"
+#include "main/code_02096af4.h"
 #include "main/code_02098a3c.h"
 #include "main/code_020697bc.h"
-#include "main/code_02088c34.h"
+#include "main/code_0206fd84.h"
 #include "main/code_0202ad04.h"
-#include "main/code_0208eebc.h"
 #include "main/code_020b7ac8.h"
 
 struct Unk0202ba08B;

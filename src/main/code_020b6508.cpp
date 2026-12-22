@@ -13,7 +13,7 @@
 #include "code_020c5034.h"
 #include "code_020c5094.h"
 #include "code_020c52ec.h"
-#include "main/code_02078df0.h"
+#include "main/code_0206fd84.h"
 #include "main/code_020c2000.h"
 #include "main/code_020c4000.h"
 #include "main/code_020c5000.h"

@@ -10,14 +10,13 @@
 #include "main/code_02022f98.h"
 #include "main/code_02023168.h"
 #include "main/code_02020000.h"
-#include "main/code_02070000.h"
+#include "main/code_0206fd84.h"
 #include "fixed_vector_math.h"
 #include "code_020c1504.h"
 #include "registers.h"
 #include "main/code_02024a4c.h"
 #include "main/code_02047210.h"
 #include "main/code_0206facc.h"
-#include "main/code_0207018c.h"
 #include "main/code_020147d4.h"
 
 #pragma thumb off

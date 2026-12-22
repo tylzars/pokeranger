@@ -3,7 +3,7 @@
 #include "main/code_02020ea8.h"
 #include "main/code_02040018.h"
 #include "registers.h"
-#include "main/code_02073eb8.h"
+#include "main/code_0206fd84.h"
 
 #pragma thumb off
 

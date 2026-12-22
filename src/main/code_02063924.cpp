@@ -1,4 +1,5 @@
 #include "main/code_02063924.h"
+#include "main/code_0206fd84.h"
 
 void func_02063924(InfoHpGaugePointObj *a, int b, int c) {
     u8 s = a->mUnk_51;

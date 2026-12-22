@@ -5,7 +5,7 @@
 #include "main/code_02001af4.h"
 #include "main/code_02001afc.h"
 #include "main/code_020346f0.h"
-#include "main/code_02073eb8.h"
+#include "main/code_0206fd84.h"
 #include "main/code_020b12fc.h"
 #include "main/code_02016000.h"
 #include "main/code_02058000.h"

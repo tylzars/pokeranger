@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020295fc.h"
 #include "main/code_0202ad04.h"
-#include "main/code_0206facc.h"
+#include "main/code_0206fd84.h"
 
 class UnkStruct_021073c4 : public UnkStruct_0206fe3c {
 public:

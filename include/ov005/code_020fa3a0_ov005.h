@@ -11,13 +11,9 @@
 #include "main/code_020aee8c.h"
 #include "main/code_02063534.h"
 #include "main/code_02098a3c.h"
-#include "main/code_02088c34.h"
-#include "main/code_0207208c.h"
+#include "main/code_0206fd84.h"
 #include "main/code_0202ad04.h"
-#include "main/code_02072d54.h"
 #include "main/code_02007340.h"
-#include "main/code_02070808.h"
-#include "main/code_0208eebc.h"
 
 class NameselectSetString {
 public:

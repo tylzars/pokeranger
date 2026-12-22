@@ -1,6 +1,6 @@
 #include "main/code_020200cc.h"
 #include "main/code_020b6508.h"
-#include "main/code_02073eb8.h"
+#include "main/code_0206fd84.h"
 
 void func_020200cc(void *a, s32 b) {
     data_020f1910 = b;

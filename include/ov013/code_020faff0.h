@@ -14,8 +14,7 @@ extern char data_ov013_02107ef8[];
 
 extern char data_ov013_02107f10[];
 
-#include "main/code_0208e818.h"
-#include "main/code_020878ac.h"
+#include "main/code_0206fd84.h"
 
 class UnkStruct_0208e818B : public UnkStruct_0208e818 {
 public:

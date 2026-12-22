@@ -10,13 +10,12 @@ struct Unk021075d0 {
 extern Unk021075d0 data_ov013_021075d0[];
 extern Unk021075d0 data_ov013_021075d4[];
 
-#include "main/code_020878ac.h"
+#include "main/code_0206fd84.h"
 #include "main/code_02096248.h"
 #include "main/code_020b44a0.h"
 #include "main/code_020b45b8.h"
 #include "main/code_020b46d8.h"
 #include "file_archive_access_7.h"
-#include "main/code_0207208c.h"
 #include "main/code_02003260.h"
 
 extern UnkStruct_020e89dc data_ov013_0210718c[];

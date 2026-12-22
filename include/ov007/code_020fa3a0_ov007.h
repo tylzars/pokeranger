@@ -9,12 +9,10 @@
 #include "main/code_0202c330.h"
 #include "main/code_02048acc.h"
 #include "main/code_02097f4c.h"
-#include "main/code_02088c34.h"
-#include "main/code_0207208c.h"
+#include "main/code_0206fd84.h"
 #include "main/code_0201f150.h"
 #include "main/code_0202ad04.h"
 #include "main/code_02066774.h"
-#include "main/code_0208eebc.h"
 #include "main/code_020b7ac8.h"
 
 void func_ov007_020fafb4();

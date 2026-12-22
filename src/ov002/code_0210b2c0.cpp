@@ -15,8 +15,8 @@
 #include "main/code_020daa10.h"
 #include "main/code_020dab14.h"
 #include "main/code_020a5c54.h"
-#include "main/code_02070808.h"
-#include "main/code_02097160.h"
+#include "main/code_0206fd84.h"
+#include "main/code_02096af4.h"
 #include "main/code_02096248.h"
 #include "main/code_020200e8.h"
 #include "main/code_020b6508.h"
@@ -36,7 +36,6 @@
 #include "main/code_02092d04.h"
 #include "main/code_0209b054.h"
 #include "main/code_0201a654.h"
-#include "main/code_0207018c.h"
 #include "main/code_0209af3c.h"
 #include "main/code_02007bc4.h"
 #include "main/code_020a2fb4.h"
@@ -46,7 +45,6 @@
 #include "main/code_0201f8d4.h"
 #include "main/code_02002708.h"
 #include "main/code_02001184.h"
-#include "main/code_0207107c.h"
 #include "main/code_02006e80.h"
 
 s32 ModeField::func_ov002_0210c2a8(s32 b, s32 c, s32 d, s32 e) {

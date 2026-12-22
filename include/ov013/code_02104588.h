@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02007048.h"
 #include "main/code_020295fc.h"
-#include "main/code_020878ac.h"
+#include "main/code_0206fd84.h"
 
 class Unk020519ccH;
 
@@ -72,8 +72,6 @@ extern char data_ov013_021080c0[];
 extern char data_ov013_021080e0[];
 extern char data_ov013_02108100[];
 extern void *data_ov013_021073c4[];
-
-#include "main/code_0208cca4.h"
 
 class UnkStruct_021073c4;
 

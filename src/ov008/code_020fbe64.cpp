@@ -9,7 +9,7 @@
 #include "main/code_020aef18.h"
 #include "main/code_020b6508.h"
 #include "main/code_020b1064.h"
-#include "main/code_0209b7a8.h"
+#include "main/code_0209b2f0.h"
 #include "main/code_020d93b4.h"
 #include "code_020c39b8.h"
 #include "cpu_copy_fill.h"

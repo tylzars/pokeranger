@@ -1,5 +1,5 @@
 #include "ov000/code_020fa3a0.h"
-#include "main/code_02073eb8.h"
+#include "main/code_0206fd84.h"
 #include "main/code_020201f0.h"
 #include "main/code_02029f5c.h"
 #include "main/code_02029ee4.h"
@@ -19,8 +19,6 @@
 #include "main/code_0202b708.h"
 #include "main/code_0202b680.h"
 #include "main/code_0201cf50.h"
-#include "main/code_0208e8bc.h"
-#include "main/code_0208ea70.h"
 #include "main/code_02001af4.h"
 #include "main/code_020147d4.h"
 #include "main/code_02098a3c.h"
@@ -30,11 +28,8 @@
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
 #include "ov000/code_020fadf4.h"
-#include "main/code_02097160.h"
-#include "main/code_02088c34.h"
-#include "main/code_020756c4.h"
+#include "main/code_02096af4.h"
 #include "main/code_02001afc.h"
-#include "main/code_02085d20.h"
 
 static inline s32 func_020fa5ac_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;

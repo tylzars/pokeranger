@@ -1,6 +1,5 @@
-#include "main/code_0208f8c8.h"
+#include "main/code_0206fd84.h"
 #include "main/code_02029ee4.h"
-#include "main/code_02073eb8.h"
 #include "main/code_02020470.h"
 
 #pragma thumb on
