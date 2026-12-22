@@ -26,3 +26,5 @@ u32 OS_EnableInterrupts(void);
 #ifdef __cplusplus
 }
 #endif
+
+extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];

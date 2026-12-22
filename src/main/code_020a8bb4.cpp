@@ -33,6 +33,7 @@
 
 #pragma thumb on
 
+Unk020f4fbc *data_020f4fbc;
 static char data_020ef204[] = "demo/arrow.dat";
 
 static inline u32 func_020a92d8_inline(FSFile *f, s32 n) {

@@ -15,6 +15,7 @@ void func_020cff10(void);
 #ifdef __cplusplus
 }
 #endif
+
 typedef struct Unk020f90a0 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

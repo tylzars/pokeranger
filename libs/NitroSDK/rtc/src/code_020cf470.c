@@ -4,7 +4,8 @@
 
 void func_020c9fb8(void);
 static u16 data_020f89fc;
-extern RTCWork rtcWork;
+
+RTCWork rtcWork;
 
 void RTC_Init(void) {
     if (data_020f89fc != 0) {

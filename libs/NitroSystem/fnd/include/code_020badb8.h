@@ -48,3 +48,5 @@ s32 func_020bc0c8(u32 a);
 #ifdef __cplusplus
 }
 #endif
+
+extern const u8 data_020df584[0x40];

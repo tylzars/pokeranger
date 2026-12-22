@@ -1,6 +1,5 @@
 #include "interrupt_control_9.h"
-
-extern OSIrqCallbackInfo OSi_IrqCallbackInfo[];
+#include "interrupt_control_4.h"
 
 void OS_SetIrqFunction(u32 intrBit, void (*function)(u32)) {
     s32 i;

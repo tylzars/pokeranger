@@ -3,8 +3,7 @@
 #include "code_020cbe2c.h"
 #include "file_archive_access_2.h"
 #include "file_archive_access_7.h"
-
-extern Unk020f88cc data_020f88cc;
+#include "code_020caef8.h"
 
 u32 func_020cbccc(FSFile *a, const u8 *b, void *c, void *d) {
     FileCommandData e;

@@ -1,7 +1,7 @@
 #include "code_020c4fd4.h"
 #include "code_020c833c.h"
+#include "code_020c1f28.h"
 
-extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GXS_LoadOBJ(const void *src, u32 offset, u32 size) {

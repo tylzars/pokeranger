@@ -13,7 +13,7 @@ typedef struct Unk020d4de0 {
     /* 0x0c */ s32 mUnk_12;
 } Unk020d4de0;
 
-extern u16 data_020e3d38[];
+extern const u16 data_020e3d38[128];
 
 #ifdef __cplusplus
 extern "C" {

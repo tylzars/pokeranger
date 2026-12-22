@@ -12,7 +12,8 @@ static u32 sSndInitialized;
 #include "code_020c6f30.h"
 #include "code_020c6ad0.h"
 #include "code_020ca19c.h"
-extern Unk020c6f30 sSndMutex;
+
+Unk020c6f30 sSndMutex;
 
 // Counts the records that were sent and not yet taken back.
 s32 SND_CountWaitingCommand(void) {

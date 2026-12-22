@@ -46,8 +46,8 @@ static inline Unk020a3c78A func_020a3c78_inline(Unk020a3c78B y, s32 x) {
     return t;
 }
 
-s32 func_020a3fec(UnkStruct_020a2fb4 *p) {
-    UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, p->mUnk_34[p->mUnk_28--]);
+s32 UnkStruct_020a2fb4::func_020a3fec(s32) {
+    UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, mUnk_34[mUnk_28--]);
     if (o != 0) {
         s32 a = o->vfunc_138() + 0x3244;
         Vec3 v;
@@ -72,8 +72,8 @@ s32 func_020a3fec(UnkStruct_020a2fb4 *p) {
     return 3;
 }
 
-s32 func_020a3ed0(UnkStruct_020a2fb4 *p) {
-    UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, p->mUnk_34[p->mUnk_28--]);
+s32 UnkStruct_020a2fb4::func_020a3ed0(s32) {
+    UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, mUnk_34[mUnk_28--]);
     if (o != 0) {
         s32 a = o->vfunc_138();
         Vec3 v;
@@ -98,8 +98,8 @@ s32 func_020a3ed0(UnkStruct_020a2fb4 *p) {
     return 3;
 }
 
-s32 func_020a3e98(UnkStruct_020a2fb4 *p) {
-    UnkStruct_020a2fb4B *q = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, p->mUnk_34[p->mUnk_28--]);
+s32 UnkStruct_020a2fb4::func_020a3e98(s32) {
+    UnkStruct_020a2fb4B *q = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, mUnk_34[mUnk_28--]);
     if (q != 0) {
         if (q->vfunc_b0() == 0) {
             return 1;
@@ -108,16 +108,16 @@ s32 func_020a3e98(UnkStruct_020a2fb4 *p) {
     return 3;
 }
 
-s32 func_020a3e64(UnkStruct_020a2fb4 *p) {
-    Unk02003260A *q = func_02003758(data_020f1884, p->mUnk_34[p->mUnk_28--]);
+s32 UnkStruct_020a2fb4::func_020a3e64(s32) {
+    Unk02003260A *q = func_02003758(data_020f1884, mUnk_34[mUnk_28--]);
     if (q != 0) {
         func_02002e00(data_020f1884, q);
     }
     return 3;
 }
 
-s32 func_020a3e20(UnkStruct_020a2fb4 *p) {
-    UnkStruct_020a2fb4B *q = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, p->mUnk_34[p->mUnk_28--]);
+s32 UnkStruct_020a2fb4::func_020a3e20(s32) {
+    UnkStruct_020a2fb4B *q = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, mUnk_34[mUnk_28--]);
     if (q != 0) {
         q->mUnk_418 = q->mUnk_418 | 0x200000;
         func_02004150((Character *) q, 1);
@@ -125,8 +125,8 @@ s32 func_020a3e20(UnkStruct_020a2fb4 *p) {
     return 3;
 }
 
-s32 func_020a3ddc(UnkStruct_020a2fb4 *p) {
-    UnkStruct_020a2fb4B *q = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, p->mUnk_34[p->mUnk_28--]);
+s32 UnkStruct_020a2fb4::func_020a3ddc(s32) {
+    UnkStruct_020a2fb4B *q = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, mUnk_34[mUnk_28--]);
     if (q != 0) {
         q->mUnk_418 = q->mUnk_418 & 0xffdfffff;
         func_02004150((Character *) q, 0);
@@ -134,24 +134,24 @@ s32 func_020a3ddc(UnkStruct_020a2fb4 *p) {
     return 3;
 }
 
-s32 func_020a3d48(UnkStruct_020a2fb4 *p) {
-    UnkStruct_020a2fb4B *q = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, p->mUnk_34[p->mUnk_28--]);
+s32 UnkStruct_020a2fb4::func_020a3d48(s32) {
+    UnkStruct_020a2fb4B *q = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, mUnk_34[mUnk_28--]);
     if (q != 0) {
         if (q->vfunc_08() == 3 || q->vfunc_08() == 4) {
             s32 v = q->vfunc_d4();
-            p->mUnk_34[++p->mUnk_28] = v;
+            mUnk_34[++mUnk_28] = v;
         } else {
             s32 v = (q->mUnk_418 & 0xe000) != 0 ? 1 : 0;
-            p->mUnk_34[++p->mUnk_28] = v;
+            mUnk_34[++mUnk_28] = v;
         }
     } else {
-        p->mUnk_34[++p->mUnk_28] = 0;
+        mUnk_34[++mUnk_28] = 0;
     }
     return 3;
 }
 
-s32 func_020a3c78(UnkStruct_020a2fb4 *p) {
-    s32 x = p->mUnk_34[p->mUnk_28--];
+s32 UnkStruct_020a2fb4::func_020a3c78(s32) {
+    s32 x = mUnk_34[mUnk_28--];
     s32 f = 0;
     UnkStruct_020a2fb4B *q = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, x);
     if (q != 0 && (q->mUnk_418 & 0xe000) == 0) {
@@ -162,6 +162,6 @@ s32 func_020a3c78(UnkStruct_020a2fb4 *p) {
                                                    ((v->x - r->mUnk_1a10.x - r->mUnk_19ec.x) >> 9)),
                               f);
     }
-    p->mUnk_34[++p->mUnk_28] = f;
+    mUnk_34[++mUnk_28] = f;
     return 3;
 }

@@ -10,7 +10,6 @@
 
 void func_020c63a4(u16 *queue);
 void func_020c6418(u16 *queue);
-extern CARDiCommon gAccessState;
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

@@ -1,5 +1,7 @@
 #include "code_020c931c.h"
 #include "code_020c90c0.h"
+#include "data_020f87e0.h"
+#include "data_020f8840.h"
 
 void func_020c9098(void);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
@@ -13,18 +15,25 @@ s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 
 SNDCommand *sFreeListEnd;
 static u32 sCurrentTag;
-static u32 sFinishedTag;
+static SNDCommand *sReserveListEnd;
 SNDCommand *sReserveList;
 SNDCommand *sFreeList;
-static SNDCommand *sReserveListEnd;
+static u32 sFinishedTag;
 static s32 sWaitingCommandListQueue;
 static s32 sWaitingCommandListQueueWrite;
 static s32 sWaitingCommandListCount;
 static SNDCommand *sWaitingCommandListQueueRead[9];
 static SNDSharedWork sSharedWork __attribute__((aligned(32)));
 static SNDCommand sCommandArray[256];
-extern AlarmCallbackInfo sCallbackTable[8];
-extern SNDSharedWork *SNDi_SharedWork;
+const s16 gVolumeDecibelTable[128] = {
+    -723, -421, -361, -325, -300, -281, -265, -252, -240, -230, -221, -212, -205, -198, -192, -186, -180, -175, -170,
+    -165, -161, -156, -152, -148, -145, -141, -138, -134, -131, -128, -125, -122, -120, -117, -114, -112, -110, -107,
+    -105, -103, -100, -98, -96, -94, -92, -90, -88, -86, -85, -83, -81, -79, -78, -76, -74, -73, -71, -70, -68, -67,
+    -65, -64, -62, -61, -60, -58, -57, -56, -54, -53, -52, -51, -49, -48, -47, -46, -45, -43, -42, -41, -40, -39, -38,
+    -37, -36, -35, -34, -33, -32, -31, -30, -29, -28, -27, -26, -25, -24, -23, -23, -22, -21, -20, -19, -18, -17, -17,
+    -16, -15, -14, -13, -12, -12, -11, -10, -9, -9, -8, -7, -6, -6, -5, -4, -3, -3, -2, -1, -1, 0,
+};
+
 static const u8 VolumeTable[724] = {
     0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
     0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,

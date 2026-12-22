@@ -1,9 +1,7 @@
 #include "code_020cbec0.h"
 #include "code_020caef8.h"
 #include "callees_020ca000.h"
-
-extern u32 fsi_default_dma_no;
-extern FSArchive fsi_arc_rom;
+#include "code_020cbf14.h"
 
 u32 func_020cbec0(u32 a) {
     u32 b;

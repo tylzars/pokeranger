@@ -6,3 +6,5 @@
 u32 func_02026558(CaptureLine *a) {
     return data_020dd784[a->mUnk_e1f8];
 }
+
+const u32 data_020dd784[18] = {0, 0, 3, 0, 5, 0, 0, 0, 0, 6, 9, 2, 8, 7, 4, 0, 1, 0};

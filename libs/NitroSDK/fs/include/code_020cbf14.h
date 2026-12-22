@@ -26,3 +26,10 @@ void FSi_InitRom(u32 dmaNo);
 #ifdef __cplusplus
 }
 #endif
+
+extern u32 is_init;
+extern u32 fsi_card_lock_id;
+extern u32 fsi_default_dma_no;
+extern Unk020cbf14 fsi_ovt9;
+extern Unk020cbf14 fsi_ovt7;
+extern FSArchive fsi_arc_rom;

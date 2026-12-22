@@ -1,9 +1,9 @@
 #include "file_archive_access_2.h"
+#include "code_020caef8.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 u32 FSi_GetPackedName(const u8 *name, s32 nameLen);
-extern FSArchive *arc_list;
 
 FSArchive *FS_FindArchive(const u8 *name, s32 nameLen) {
     OSIntrMode e;

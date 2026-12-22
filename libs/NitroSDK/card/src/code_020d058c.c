@@ -1,9 +1,9 @@
 #include "code_020d058c.h"
 #include "code_020c6258.h"
 #include "code_020ca19c.h"
+#include "code_020cf694.h"
 
 void func_020c6418(u16 *queue);
-extern CARDiCommon gAccessState;
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void OS_SpinWait(u32 a);

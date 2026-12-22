@@ -22,6 +22,8 @@
 
 #pragma thumb on
 
+Unk020f44d0 *data_020f44d0;
+
 s32 func_020567b8(Unk02040018E **a, s32 b) {
     return func_0205008c(*a, b);
 }

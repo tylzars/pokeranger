@@ -2,8 +2,7 @@
 #include "cpu_copy_fill.h"
 #include "code_020c2b08.h"
 #include "code_020c833c.h"
-
-extern u32 GXi_DmaId;
+#include "code_020c1f28.h"
 
 void func_020c4f6c(const void *a, u32 b, u32 c) {
     u8 *p = G2_GetBG0ScrPtr();

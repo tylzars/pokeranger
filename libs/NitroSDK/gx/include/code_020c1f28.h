@@ -14,5 +14,7 @@ void GX_DispOn(void);
 #ifdef __cplusplus
 }
 #endif
+
 extern u16 gDispOn;
-extern u16 gSavedDispMode;
+extern u32 GXi_DmaId;
+extern u16 gVramLockId;

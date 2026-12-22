@@ -2,6 +2,9 @@
 
 #pragma thumb off
 
+u32 data_020edc08[11] = {0x5a50334a, 0x5a50344a, 0x5a50354a, 0x5a50364a, 0x5a50374a, 0x5a52334a,
+                         0x5a52344a, 0x5a52354a, 0x5a52364a, 0x5a52374a, 0};
+
 s32 func_0209aecc(void) {
     u32 i;
     u32 c;

@@ -9,6 +9,8 @@
 
 #pragma thumb off
 
+Unk020b567c *data_020f5004;
+
 void ConstructVramRef(Unk020b5504B *ref) {
     InitVramRef(ref, NULL);
 }

@@ -3,6 +3,7 @@
     .extern OSi_UserExceptionHandlerArg
     .extern OS_EnableProtectionUnit
     .extern OS_DisableProtectionUnit
+    .extern OSi_ExContext
     .arm
 
 // Saves the interrupted program's registers into the exception context at OSi_ExContext, from the block
@@ -107,10 +108,3 @@ OSi_DisplayExContext_context:
     // the exception context, the callback's first argument
     .word OSi_ExContext
     .size OSi_DisplayExContext, . - OSi_DisplayExContext
-
-    .bss
-    .global OSi_ExContext
-    .type OSi_ExContext, @object
-OSi_ExContext:
-    .space 0x80
-    .size OSi_ExContext, . - OSi_ExContext

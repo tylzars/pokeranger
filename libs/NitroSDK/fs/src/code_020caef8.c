@@ -11,8 +11,10 @@
 #include "code_020cb898.h"
 #include "callees_020ca000.h"
 #include "cpu_copy_fill_2.h"
+#include "sound_archive_load.h"
 
-extern FSArchive *arc_list;
+FSArchive *arc_list;
+Unk020f88cc data_020f88cc;
 
 u32 func_020cb248(FSArchive *a, const u8 *b, s32 c) {
     u32 d;

@@ -16,8 +16,10 @@ void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void DC_FlushRange(const void *startAddr, u32 nBytes);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_WaitWriteBufferEmpty(void);
-extern CARDiCommon gAccessState;
 extern u8 BuildInfo[];
+
+s32 data_020f9080 __attribute__((aligned(32)));
+Unk020f90a0 data_020f90a0 __attribute__((aligned(32)));
 
 void func_020cff10(void) {
     CARDiCommon *p = &gAccessState;

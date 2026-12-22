@@ -13,6 +13,9 @@
 #define SAVE_OPEN_READY 2
 #define SAVE_REQUEST_NONE 4
 #define SAVE_REQUEST_NAMED 3
+
+Unk020f187c *data_020f187c;
+
 static char gWrenTsdName[] = "wren.tsd";
 static char gHazelTsdName[] = "hazel.tsd";
 static char gSiskinTsdName[] = "siskin.tsd";

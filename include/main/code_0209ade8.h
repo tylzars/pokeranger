@@ -14,7 +14,7 @@ extern "C" {
 }
 #endif
 
-extern u32 data_020edc08[];
+extern u32 data_020edc08[11];
 
 s32 func_0209aecc(void);
 s32 func_0209ae80(void);

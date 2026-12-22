@@ -7,6 +7,8 @@ static u16 FifoCtrlInit;
 u32 OS_DisableInterrupts(void);
 void PXIi_HandlerRecvFifoNotEmpty(void);
 
+void (*FifoRecvCallbackTable[32])(u32 a, u32 b, u32 c);
+
 void PXI_InitFifo(void) {
     u32 s;
     s32 i;

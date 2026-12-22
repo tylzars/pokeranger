@@ -9,6 +9,10 @@
 
 #pragma thumb off
 
+Unk020b0e6cB *data_020f1870;
+HSN::Initialize *data_020f1868;
+s32 *data_020f186c;
+
 inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
     func_v8();
 }

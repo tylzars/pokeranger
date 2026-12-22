@@ -19,7 +19,7 @@ typedef struct Unk020c7530 {
     /* 10 */ Unk020c7530E *mUnk_10;
 } Unk020c7530;
 
-extern Unk020c7530 *data_020f6be8[];
+extern Unk020c7530 *data_020f6be8[9];
 
 #ifdef __cplusplus
 extern "C" {

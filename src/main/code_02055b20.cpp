@@ -276,3 +276,5 @@ Unk02096248D ComputeBgAnimBounds(s32 scripts, s32 width, u32 tileBytes) {
     }
     return bounds;
 }
+
+const Unk02096248D gEmptyBgAnimBounds = {{{-1, -1}}, {{-1, -1, -1, -1}}, {{-1, -1, -1, -1}}};

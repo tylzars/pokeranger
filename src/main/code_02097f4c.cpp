@@ -451,9 +451,9 @@ u16 *func_02098448(Unk02097f4c *a, u16 *b, u16 *c) {
                     break;
                 case 0x801:
                     if (a->mUnk_00 == 1) {
-                        sprintf(e, data_020ed600, a->mUnk_18);
+                        sprintf(e, "%d", a->mUnk_18);
                     } else {
-                        func_020d59ac((char *) k, data_020ed604);
+                        func_020d59ac((char *) k, "%01d");
                         k[2] = a->mUnk_04 + 48;
                         sprintf(e, k, a->mUnk_18);
                     }
@@ -462,9 +462,9 @@ u16 *func_02098448(Unk02097f4c *a, u16 *b, u16 *c) {
                     break;
                 case 0x901:
                     if (a->mUnk_00 == 1) {
-                        sprintf(e, data_020ed600, a->mUnk_1c);
+                        sprintf(e, "%d", a->mUnk_1c);
                     } else {
-                        func_020d59ac((char *) k, data_020ed604);
+                        func_020d59ac((char *) k, "%01d");
                         k[2] = a->mUnk_04 + 48;
                         sprintf(e, k, a->mUnk_1c);
                     }
@@ -492,17 +492,17 @@ u16 *func_02098448(Unk02097f4c *a, u16 *b, u16 *c) {
                     }
                     break;
                 case 0xff2c:
-                    sprintf(e, data_020ed600, func_0201c21c(data_020f18b8, 0x10007e));
+                    sprintf(e, "%d", func_0201c21c(data_020f18b8, 0x10007e));
                     func_02098974(d, e);
                     c = func_02098900(a, c, d);
                     break;
                 case 0xff2d:
-                    sprintf(e, data_020ed600, func_0201c21c(data_020f18b8, 0x1000cf));
+                    sprintf(e, "%d", func_0201c21c(data_020f18b8, 0x1000cf));
                     func_02098974(d, e);
                     c = func_02098900(a, c, d);
                     break;
                 case 0xff2e:
-                    sprintf(e, data_020ed600, func_0201c21c(data_020f18b8, 0x1000cd));
+                    sprintf(e, "%d", func_0201c21c(data_020f18b8, 0x1000cd));
                     func_02098974(d, e);
                     c = func_02098900(a, c, d);
                     break;

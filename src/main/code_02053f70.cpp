@@ -23,6 +23,8 @@
 
 #pragma thumb on
 
+Unk020f44cc *data_020f44cc;
+
 enum Unk020555a8A { Unk020555a8A_0 };
 
 MapBg::MapBg(Unk02096248C *b) {

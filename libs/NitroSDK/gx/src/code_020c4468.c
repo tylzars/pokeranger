@@ -5,6 +5,7 @@
 #include "code_020c833c.h"
 #include "code_020c273c.h"
 #include "code_020c26b0.h"
+#include "code_020c1f28.h"
 
 static u32 data_020f6904;
 static u32 data_020f68ec;
@@ -14,7 +15,6 @@ static u32 gBgExtPaletteLoadBaseOffset;
 static u32 gBgExtPaletteLoadBase;
 static u32 sBGExtPltt;
 
-extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GX_BeginLoadBGExtPltt(void) {
@@ -77,8 +77,6 @@ void GX_BeginLoadOBJExtPltt(void) {
     }
 }
 
-extern u32 GXi_DmaId;
-
 void func_020c4688(const void *a, u32 b, u32 c) {
     u32 d = gObjExtPaletteLoadBase + b;
 
@@ -102,7 +100,6 @@ void func_020c460c(void) {
     data_020f68ec = GX_ResetBankForSubBGExtPltt();
 }
 
-extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
@@ -112,8 +109,6 @@ void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
         MIi_CpuCopy32(src, (void *) (offset + 0x6898000), size);
     }
 }
-
-extern u32 GXi_DmaId;
 
 void func_020c454c(void) {
     if (GXi_DmaId != -1) {
@@ -127,7 +122,6 @@ void func_020c4528(void) {
     data_020f6904 = GX_ResetBankForSubOBJExtPltt();
 }
 
-extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
@@ -137,8 +131,6 @@ void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
         MIi_CpuCopy32(src, (void *) (offset + 0x68a0000), size);
     }
 }
-
-extern u32 GXi_DmaId;
 
 void func_020c4468(void) {
     if (GXi_DmaId != -1) {

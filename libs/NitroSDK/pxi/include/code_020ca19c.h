@@ -8,7 +8,7 @@
 // Test, set or clear bit n of v.
 #define TEST_BIT(v, n) (((1 << (n)) & (v)) != 0)
 
-extern void (*FifoRecvCallbackTable[])(u32 a, u32 b, u32 c);
+extern void (*FifoRecvCallbackTable[32])(u32 a, u32 b, u32 c);
 
 #ifdef __cplusplus
 extern "C" {

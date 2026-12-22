@@ -13,3 +13,5 @@ void MIC_Init(void);
 #ifdef __cplusplus
 }
 #endif
+
+extern MICWork micWork;

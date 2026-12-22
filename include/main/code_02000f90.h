@@ -17,6 +17,8 @@ namespace HSN {
 class Initialize;
 }
 extern HSN::Initialize *data_020f1868;
+extern s32 *data_020f186c;
+extern Unk020b0e6cB *data_020f1870;
 
 namespace HSN {
 

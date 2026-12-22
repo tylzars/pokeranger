@@ -145,3 +145,5 @@ extern SNDCommand *sFreeListEnd;
 #ifdef __cplusplus
 }
 #endif
+
+extern const s16 gVolumeDecibelTable[128];

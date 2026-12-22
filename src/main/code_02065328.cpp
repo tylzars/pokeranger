@@ -5,6 +5,8 @@
 
 #pragma thumb off
 
+s32 gLastHitAreaId;
+
 s32 func_02065328(Unk0206549cB *list, void *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale,
                   s32 strength) {
     Unk0206549c *area = list[1].mUnk_00;

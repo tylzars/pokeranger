@@ -5,15 +5,12 @@
 #include "linked_list_ops.h"
 #include "sound_fader.h"
 #include "sound_player_control.h"
+#include "code_020bc990.h"
 
-extern NNSFndList data_020f5058;
-extern NNSFndList sPrioList;
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
-extern NNSSndSeqPlayer sSeqPlayer[16];
 void ForceStopSeq(NNSSndSeqPlayer *seq);
 void ShutdownPlayer(NNSSndSeqPlayer *seq);
 s32 NNSi_SndFaderGet(NNSSndFader *fade);
-extern const s16 gVolumeDecibelTable[128];
 void NNS_SndHandleReleaseSeq(NNSSndSeqPlayer **handle);
 NNSSndSeqPlayer *AllocSeqPlayer(int priority);
 void InsertPlayerList(NNSSndPlayer *player, NNSSndSeqPlayer *seq);

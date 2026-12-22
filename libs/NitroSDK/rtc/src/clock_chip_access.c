@@ -1,8 +1,7 @@
 #include "clock_chip_access.h"
 #include "clock_chip_access_2.h"
 #include "code_020cf4f8.h"
-
-extern RTCWork rtcWork;
+#include "code_020cf470.h"
 
 // Receives the reply of the other processor: decodes the shared date and time words into the buffer by mSequence,
 // then ends the request and calls its callback.

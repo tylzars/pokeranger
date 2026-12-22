@@ -27,12 +27,23 @@
 
 #pragma thumb on
 
-static u8 data_020f189c;
 static u8 data_020f18a4;
+static u8 data_020f189c;
 static u8 data_020f18a0;
 static s32 data_020f18a8;
 static u8 data_020e50d8 = 1;
 static u8 data_020e50dc = 1;
+s32 data_020e50e0 = 1;
+static char data_020e5138[] = "mission/set_delivery002.dat";
+static char data_020e5170[] = "mission/set_delivery004.dat";
+static char data_020e518c[] = "mission/set_delivery005.dat";
+static char data_020e50e4[] = "mission/set_delivery007.dat";
+static char data_020e5100[] = "mission/set_delivery001.dat";
+static char data_020e5154[] = "mission/set_delivery003.dat";
+static char data_020e51a8[] = "mission/set_delivery006.dat";
+static char data_020e511c[] = "mission/set_delivery008.dat";
+const Unk020dd264 gDeliveryMissionPaths = {{data_020e5100, data_020e5138, data_020e5154, data_020e5170, data_020e518c,
+                                            data_020e51a8, data_020e50e4, data_020e511c}};
 static const Unk020dd284 gMissionProgressTable[13] = {
     {13, 0x100e}, {12, 0x100d}, {11, 0x100c}, {10, 0x100b}, {9, 0x100a}, {8, 0x1007}, {7, 0x1006},
     {6, 0x1005},  {5, 0x1004},  {4, 0x1003},  {3, 0x1002},  {1, 0x1001}, {0, 0},

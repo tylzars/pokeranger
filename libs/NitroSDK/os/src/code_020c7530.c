@@ -3,7 +3,7 @@
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 state);
 
-extern Unk020c7530 *data_020f6be8[];
+Unk020c7530 *data_020f6be8[9];
 
 static inline Unk020c7530N *func_020c7530_inline(Unk020c7530E *e) {
     return e->mUnk_04;

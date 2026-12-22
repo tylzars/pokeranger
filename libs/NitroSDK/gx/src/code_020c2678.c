@@ -1,7 +1,7 @@
 #include "code_020c2678.h"
+#include "code_020c22f0.h"
 
 void GX_VRAMCNT_SetLCDC_(u32 lcdc);
-extern Unk020c2678 gVramBankMasks;
 
 u32 resetBankForX_(u16 *group) {
     u16 r;

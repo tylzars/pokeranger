@@ -1,8 +1,7 @@
 #include "code_020c2540.h"
 #include "code_020c2678.h"
 #include "registers.h"
-
-extern Unk020c2678 gVramBankMasks;
+#include "code_020c22f0.h"
 
 u32 GX_ResetBankForBG(void) {
     return resetBankForX_(&gVramBankMasks.mUnk_02);

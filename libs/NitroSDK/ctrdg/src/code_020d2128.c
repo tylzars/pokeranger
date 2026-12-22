@@ -1,8 +1,8 @@
 #include "code_020d2128.h"
 #include "code_020c833c.h"
 #include "cpu_copy_fill.h"
+#include "cartridge_slot_access.h"
 
-extern u16 CTRDGi_Work[2];
 s32 OS_UnLockCartridge(u16 a);
 s32 func_020c5ec4(u16 a);
 void MI_StopDma(u32 a);

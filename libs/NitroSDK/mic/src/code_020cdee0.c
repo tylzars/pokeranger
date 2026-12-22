@@ -1,10 +1,12 @@
 #include "code_020cdee0.h"
 #include "code_020ca19c.h"
+#include "microphone_sampling_2.h"
 
 void MicCommonCallback(u32 tag, u32 data, u32 err);
 void func_020c9fb8(void);
 static u16 micInitialized;
-extern MICWork micWork;
+
+MICWork micWork;
 
 void MIC_Init(void) {
     if (micInitialized != 0) {

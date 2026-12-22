@@ -1,6 +1,6 @@
 #include "touch_panel_sampling.h"
+#include "code_020cd8d0.h"
 
-extern TouchPanelSamplingState gTouchPanelState;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 

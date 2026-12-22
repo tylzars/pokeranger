@@ -20,6 +20,10 @@
 
 #pragma thumb off
 
+u16 gLastShadowAlpha;
+u16 gLastShadowTexture;
+Unk020f4730 *data_020f4730;
+
 #define SHADOW_TEX_FIRST_SPAN_S 1
 #define SHADOW_TEX_FIRST_SPAN_T 2
 Unk02090a0c *InitDefaultShadow(Unk02090a0c *shadow) {

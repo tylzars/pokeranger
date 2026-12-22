@@ -15,3 +15,6 @@ void OS_InitArena(void);
 #ifdef __cplusplus
 }
 #endif
+
+extern u32 OSi_Initialized;
+extern u32 OSi_MainExArenaEnabled;

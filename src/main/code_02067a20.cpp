@@ -10,6 +10,8 @@
 
 #pragma thumb off
 
+Unk020f46b0 *data_020f46b0;
+
 BOOL func_02067c70(Unk02067cf4 *a) {
     PolygonEffect *p = func_02066ea4(data_020f46b0->mUnk_0000, a->mUnk_04);
     if (p != 0 && p->mUnk_35 == 2 && p->mUnk_3c >= 70) {

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020c2678.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -25,3 +26,5 @@ u32 func_020c2448(void);
 #ifdef __cplusplus
 }
 #endif
+
+extern Unk020c2678 gVramBankMasks;

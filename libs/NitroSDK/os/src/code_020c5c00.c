@@ -1,7 +1,6 @@
 #include "code_020c5c00.h"
 #include "code_020c5b4c.h"
-
-extern OSIrqCallbackInfo OSi_IrqCallbackInfo[];
+#include "interrupt_control_4.h"
 
 void OSi_EnterTimerCallback(s32 timerNo, void (*callback)(u32), s32 arg) {
     (OSi_IrqCallbackInfo + 4)[timerNo].mFunc = callback;

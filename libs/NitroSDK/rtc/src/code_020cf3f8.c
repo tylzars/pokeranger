@@ -1,6 +1,6 @@
 #include "code_020cf3f8.h"
+#include "code_020cf470.h"
 
-extern RTCWork rtcWork;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 BOOL RTCi_ReadRawDateAsync(void);

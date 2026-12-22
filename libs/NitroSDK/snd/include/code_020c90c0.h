@@ -2,6 +2,7 @@
 
 #include "registers.h"
 #include "types.h"
+#include "code_020c6f30.h"
 #include "sound_command_requests.h"
 #include "sound_archive_load.h"
 
@@ -20,3 +21,5 @@ s32 SND_CountWaitingCommand(void);
 #ifdef __cplusplus
 }
 #endif
+
+extern Unk020c6f30 sSndMutex;

@@ -1,11 +1,11 @@
 #include "code_020cf220.h"
 #include "code_020cf4f8.h"
 #include "code_020cf55c.h"
+#include "code_020cf470.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void func_020cebe4(void);
-extern RTCWork rtcWork;
 
 s32 func_020cf2f4(void *a) {
     rtcWork.mCommonResult = RTC_GetTimeAsync(a, RtcGetResultCallback, 0);

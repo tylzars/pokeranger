@@ -12,4 +12,3 @@ void GX_InitGXState(void);
 #ifdef __cplusplus
 }
 #endif
-extern u16 gVramLockId;

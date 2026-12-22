@@ -4,6 +4,10 @@
 
 #pragma thumb off
 
+s32 data_020f1890;
+s32 data_020f188c;
+ZSort *data_020f1894;
+
 void AddZSort(ZSort *entry) {
     ZSort *prev;
     ZSort *next;

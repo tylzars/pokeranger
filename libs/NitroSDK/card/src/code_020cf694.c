@@ -9,6 +9,7 @@
 #include "code_020c615c.h"
 #include "code_020d058c.h"
 #include "code_020ca19c.h"
+#include "card_backup_identify_and_requests.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
@@ -19,9 +20,12 @@ void MIi_CpuClearFast(u32 data, void *dstp, u32 size);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void MI_CpuFill8(void *dstp, u32 b, u32 c);
 void DC_FlushRange(const void *startAddr, u32 nBytes);
-extern CARDiCommon gAccessState;
 static Unk020cfc5c data_020f8a40 __attribute__((aligned(32)));
 extern u8 BuildInfo[];
+
+s32 data_020f8a24;
+CARDiCommon gAccessState;
+u64 data_020f8c80[0x80];
 
 u32 func_020cfc48(void *a) {
     return gAccessState.mCmd->mUnk_20;

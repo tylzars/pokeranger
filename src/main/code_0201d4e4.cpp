@@ -2,6 +2,8 @@
 
 #pragma thumb off
 
+BgHandleEntry *gBgHandleEntries;
+
 Unk0201d4f8A::Unk0201d4f8A() {
     s32 i;
     gBgHandleEntries = mEntries;

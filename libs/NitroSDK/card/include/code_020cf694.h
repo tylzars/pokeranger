@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "card_backup_identify_and_requests.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -19,5 +20,8 @@ u32 func_020cfc48(void *a);
 #ifdef __cplusplus
 }
 #endif
+
 extern s32 data_020f8a24;
 extern s32 data_020f9080;
+extern CARDiCommon gAccessState;
+extern u64 data_020f8c80[0x80];

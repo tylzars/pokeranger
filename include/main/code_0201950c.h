@@ -18,7 +18,7 @@ struct Unk020dd264 {
     /* 0x00 */ const char *mUnk_00[8];
 };
 
-extern Unk020dd264 gDeliveryMissionPaths;
+extern const Unk020dd264 gDeliveryMissionPaths;
 
 void func_0201950c(Unk020194b0 *record);
 void func_02019520(Unk020194b0 *record);

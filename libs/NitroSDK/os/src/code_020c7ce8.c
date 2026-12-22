@@ -2,6 +2,11 @@
 #include "code_020c6014.h"
 #include "code_020c6950.h"
 
+void (*data_020f6c0c)(struct Unk020b4998 *a);
+struct Unk020f6c14 *data_020f6c14;
+s32 OSi_UserExceptionHandlerArg;
+UnkExContext OSi_ExContext;
+
 typedef struct Unk027c3000 {
     /* 000 */ u8 pad_000[0xfdc];
     /* fdc */ u32 mUnk_fdc;

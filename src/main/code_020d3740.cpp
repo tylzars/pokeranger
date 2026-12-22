@@ -168,7 +168,7 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                         d += 4;
                         r = *(u16 **) (d - 4);
                         if (r == 0) {
-                            r = data_020f14a4;
+                            r = (u16 *) L"";
                         }
                         if ((s32) func_020d32d8(f, r, 512) < 0) {
                             goto L_default;
@@ -179,7 +179,7 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
                         p = *(u8 **) (d - 4);
                     }
                     if (p == 0) {
-                        p = data_020f14a8;
+                        p = (u8 *) "";
                     }
                     if (e.mUnk_03 != 0) {
                         j = *p++;

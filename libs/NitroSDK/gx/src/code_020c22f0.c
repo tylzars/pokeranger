@@ -3,7 +3,7 @@
 #include "vram_bank_display_setup_4.h"
 #include "registers.h"
 
-extern Unk020c2678 gVramBankMasks;
+Unk020c2678 gVramBankMasks;
 
 u32 func_020c2448(void) {
     return disableBankForX_(&gVramBankMasks.mUnk_02);

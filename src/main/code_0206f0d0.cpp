@@ -14,6 +14,8 @@
 
 #pragma thumb on
 
+Unk0206f0a8 *gEffectColorAnimPool;
+
 #define EFFECT_ANIM_CMD_WAIT 1
 #define EFFECT_ANIM_CMD_COLOR 2
 #define EFFECT_ANIM_CMD_LEVEL 3

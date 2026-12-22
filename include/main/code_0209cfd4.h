@@ -31,5 +31,3 @@ struct Unk0209cfd4C {
     /* 2a */ s16 mUnk_2a;
     /* 2c */ s32 mUnk_2c;
 };
-
-s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b);

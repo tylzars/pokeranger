@@ -1,13 +1,9 @@
 #include "code_020c7d94.h"
 #include "code_020c5b4c.h"
 #include "code_020c5c00.h"
+#include "data_020f6cac.h"
+#include "data_020f6cb8.h"
 
-extern u32 OSi_VAlarmQueue[2];
-extern u32 OSi_PreviousVCount;
-extern u32 OSi_VFrameCount;
-extern u16 OSi_UseVAlarm;
-extern u32 OSi_AlarmQueue[2];
-extern u16 OSi_UseAlarm;
 void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

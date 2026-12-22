@@ -1,4 +1,5 @@
 #include "main/code_020b2c1c.h"
+#include "main/code_02000f90.h"
 #include "main/code_020b0be8.h"
 #include "main/code_02001afc.h"
 #include "main/code_0209b2f0.h"
@@ -13,6 +14,10 @@
 #pragma thumb on
 
 #pragma optimization_level 0
+
+CardBackup *gCardBackup;
+SaveStore *gSaveStore;
+
 s32 WriteSaveDirectory(SaveStore *store) {
     s32 result;
     s32 offset;

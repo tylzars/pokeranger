@@ -16,3 +16,5 @@ void func_020cea5c(void);
 #ifdef __cplusplus
 }
 #endif
+
+extern PMData16 PMi_RegisterBuffer[4];

@@ -1,9 +1,9 @@
 #include "code_020cc7f0.h"
+#include "code_020cbf14.h"
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void MI_CpuFill8(void *dstp, u32 b, u32 c);
 void IC_InvalidateRange(void *startAddr, u32 nBytes);
-extern FSArchive fsi_arc_rom;
 
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info) {
     if (info->mCompressedSizeAndFlags.bytes[3] & 1) {

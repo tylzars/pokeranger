@@ -1,7 +1,7 @@
 #include "vram_bank_display_setup.h"
 
 extern u16 gDispOn[2];
-extern u16 gSavedDispMode;
+u16 gSavedDispMode;
 
 void GX_DispOff(void) {
     u32 cnt = reg_GX_DISPCNT;

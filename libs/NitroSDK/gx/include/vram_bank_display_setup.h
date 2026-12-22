@@ -12,3 +12,5 @@ void GX_DispOff(void);
 #ifdef __cplusplus
 }
 #endif
+
+extern u16 gSavedDispMode;

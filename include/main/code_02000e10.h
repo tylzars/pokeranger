@@ -11,5 +11,3 @@ public:
 
     /* 04 */ HSN::HeapBase mUnk_04;
 };
-
-extern s32 *data_020f186c;

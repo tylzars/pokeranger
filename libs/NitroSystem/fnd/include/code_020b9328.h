@@ -28,8 +28,6 @@ typedef struct Unk020b9328 {
     /* 0x4c */ s32 mUnk_4c;
 } Unk020b9328;
 
-extern const u8 data_020df584[0x40];
-
 s32 func_020b9328(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020b9328B *d, Unk020ba6f4B *e);
 s32 func_020b95a4(Unk020ba6f4 *a, Unk020ba6f4 *b, Unk020ba6f4 *c, Unk020b9328B *d, Unk020ba6f4B *e);
 s32 func_020b9650(Unk020b9328B *a, Unk020ba6f4 *b, Unk020ba6f4B *c);

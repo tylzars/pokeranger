@@ -1,9 +1,9 @@
 #include "code_020c1ed8.h"
 #include "code_020c833c.h"
+#include "code_020c1f28.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-extern u32 GXi_DmaId;
 
 u32 func_020c1edc(u32 a) {
     u32 b = GXi_DmaId;

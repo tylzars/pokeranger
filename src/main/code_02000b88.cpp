@@ -18,6 +18,9 @@
 
 #pragma thumb on
 
+s32 data_020f1860;
+HeapMgr *data_020f1864;
+
 inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::Mgr() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
 
 inline HSN::ObjLinkM<HSN::HeapBase>::ObjLinkM() {

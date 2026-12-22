@@ -1,6 +1,6 @@
 #include "code_020cd5c8.h"
+#include "code_020cd8d0.h"
 
-extern TouchPanelSamplingState gTouchPanelState;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);

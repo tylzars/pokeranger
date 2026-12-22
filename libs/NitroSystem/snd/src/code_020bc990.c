@@ -10,10 +10,13 @@ void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps);
 void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 void NNS_SndHeapClear(NNSSndHeap *heap);
 void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object);
-extern NNSFndList sPrioList;
-extern NNSFndList data_020f5058;
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 void NNS_SndHeapDestroy(NNSSndHeap *heap);
+
+NNSFndList data_020f5058;
+NNSFndList sPrioList;
+NNSSndSeqPlayer sSeqPlayer[16];
+NNSSndPlayer sPlayer[32];
 
 // Prepares the sequence at offset of data on the sequence player, restricts its tracks to the channels
 // of the player when it has any, and marks it as playing.

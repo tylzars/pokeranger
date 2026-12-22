@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/code_02001afc.h"
 
-struct Unk020b0e6cB;
 struct HeapMgr;
 
 struct Unk02000b88B {
@@ -29,4 +28,3 @@ public:
 };
 
 extern s32 data_020f1860;
-extern Unk020b0e6cB *data_020f1870;

@@ -1,26 +1,26 @@
 #include "code_020c20d8.h"
 #include "code_020c833c.h"
+#include "code_020c1f28.h"
+#include "code_020c22f0.h"
 
-extern u16 gVramBankMasks[13];
 s32 OS_GetLockID(void);
 void func_020c80ec(void);
 void func_020c87c4(u32 data, void *destp, u32 size);
-extern u32 GXi_DmaId;
 
 void GX_InitGXState(void) {
-    gVramBankMasks[0] = 0;
-    gVramBankMasks[1] = 0;
-    gVramBankMasks[2] = 0;
-    gVramBankMasks[3] = 0;
-    gVramBankMasks[4] = 0;
-    gVramBankMasks[5] = 0;
-    gVramBankMasks[6] = 0;
-    gVramBankMasks[7] = 0;
-    gVramBankMasks[8] = 0;
-    gVramBankMasks[9] = 0;
-    gVramBankMasks[10] = 0;
-    gVramBankMasks[11] = 0;
-    gVramBankMasks[12] = 0;
+    gVramBankMasks.mUnk_00 = 0;
+    gVramBankMasks.mUnk_02 = 0;
+    gVramBankMasks.mUnk_04 = 0;
+    gVramBankMasks.mUnk_06 = 0;
+    gVramBankMasks.mUnk_08 = 0;
+    gVramBankMasks.mUnk_0a = 0;
+    gVramBankMasks.mUnk_0c = 0;
+    gVramBankMasks.mUnk_0e = 0;
+    gVramBankMasks.mUnk_10 = 0;
+    gVramBankMasks.mUnk_12 = 0;
+    gVramBankMasks.mUnk_14 = 0;
+    gVramBankMasks.mUnk_16 = 0;
+    gVramBankMasks.mUnk_18 = 0;
     *(vu32 *) 0x4000240 = 0;
     reg_GX_VRAMCNT_E = 0;
     reg_GX_VRAMCNT_F = 0;

@@ -1,6 +1,10 @@
 #include "code_020c1f28.h"
 #include "registers.h"
+#include "vram_bank_display_setup.h"
 
+u16 gDispOn = 1;
+u32 GXi_DmaId = 3;
+u16 gVramLockId;
 
 void GX_DispOn(void) {
     u16 a;

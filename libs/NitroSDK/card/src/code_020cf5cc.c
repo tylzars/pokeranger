@@ -1,10 +1,9 @@
 #include "code_020cf5cc.h"
+#include "code_020cf694.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void func_020c6418(u16 *queue);
-extern CARDiCommon gAccessState;
-extern s32 data_020f8a24;
 
 void func_020cf658(u32 a) {
     data_020f8a24 = a;

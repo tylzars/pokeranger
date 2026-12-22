@@ -27,3 +27,5 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err);
 #ifdef __cplusplus
 }
 #endif
+
+extern TouchPanelSamplingState gTouchPanelState;

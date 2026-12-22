@@ -5,6 +5,8 @@
 
 #pragma thumb on
 
+Unk0206fa4c *gEffectSoundQueue;
+
 s32 func_0206fab8(Unk0206fa94 *flyingEffects) {
     if (flyingEffects->mArrivedCount != 0) {
         flyingEffects->mArrivedCount = flyingEffects->mArrivedCount - 1;

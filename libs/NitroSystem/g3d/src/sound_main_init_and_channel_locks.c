@@ -1,7 +1,9 @@
 #include "sound_main_init_and_channel_locks.h"
 
-static u32 sAlarmLock;
+u32 sChannelLock;
 static u32 sCaptureLock;
+
+static u32 sAlarmLock;
 
 void NNS_SndUnlockCapture(u32 captures) {
     sCaptureLock &= ~captures;

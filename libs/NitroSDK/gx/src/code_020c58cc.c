@@ -1,8 +1,8 @@
 #include "code_020c58cc.h"
 #include "code_020c52ec.h"
 #include "code_020c833c.h"
+#include "code_020c1f28.h"
 
-extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void func_020c58cc(s32 a, const void *b, u32 c, u32 d) {

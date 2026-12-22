@@ -5,6 +5,8 @@
 
 #pragma thumb on
 
+UnkStruct_02064648 *gDataFileCache;
+
 u8 *func_02064688(Unk02064694 *file, u32 index) {
     return func_020b4f84(&file->mUnk_08, index);
 }

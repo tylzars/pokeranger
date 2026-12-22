@@ -1,10 +1,12 @@
 #include "code_020cd8d0.h"
 #include "code_020ca19c.h"
+#include "touch_panel_sampling.h"
 
 void func_020c80ec(void);
-extern TouchPanelSamplingState gTouchPanelState;
 void func_020c9fb8(void);
 static u16 gTouchPanelInitialized;
+
+TouchPanelSamplingState gTouchPanelState;
 
 void TPi_TpCallback(u32 tag, u32 data, u32 err) {
     u32 f;

@@ -1,6 +1,6 @@
 #include "code_020d23c4.h"
+#include "cartridge_slot_access.h"
 
-extern u16 CTRDGi_Work[2];
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void WaitByLoop(s32 a);

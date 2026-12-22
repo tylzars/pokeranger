@@ -14,6 +14,11 @@
 #pragma thumb on
 #pragma optimization_level 0
 
+Unk020b4780 *data_020f4ff0;
+s32 gCompressionHeader;
+Unk020b4734 *gFileSystem;
+s32 gMicBufferFullCount;
+
 void OnMicBufferFull(s32 result, s8 *buffer, ...) {
     s8 *samples;
     s32 sum;

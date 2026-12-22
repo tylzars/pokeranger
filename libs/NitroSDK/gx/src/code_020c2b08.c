@@ -1,6 +1,5 @@
 #include "code_020c2b08.h"
-
-extern Unk020c2678 gVramBankMasks;
+#include "code_020c22f0.h"
 
 void *G2_GetBG0ScrPtr(void) {
     u32 control;

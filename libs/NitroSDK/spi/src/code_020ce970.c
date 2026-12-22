@@ -1,9 +1,9 @@
 #include "code_020ce970.h"
 #include "code_020ceb20.h"
+#include "code_020cea5c.h"
 
 extern vu32 PMi_SyncFlag;
 extern vu32 PMi_SleepEndFlag;
-extern PMData16 PMi_RegisterBuffer[4];
 extern PMiWork PMi_Work;
 
 // Receive handler of the tag-8 channel. An error finishes the command with 2. Replies 0x70-0x73 store their byte

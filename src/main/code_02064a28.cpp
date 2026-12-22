@@ -11,6 +11,8 @@
 
 #pragma thumb off
 
+Unk020f4584 *data_020f4584;
+
 void func_02064e58(CollCommon *object) {
     s32 changed;
     s32 value;

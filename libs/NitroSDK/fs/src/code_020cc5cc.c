@@ -2,14 +2,12 @@
 #include "code_020cbe2c.h"
 #include "code_020cc7f0.h"
 #include "file_archive_access_7.h"
+#include "code_020cbf14.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 u32 func_020cbb2c(FSFile *file, FSFileID fileID);
 u32 func_020cbba8(FSFile *file, FSArchive *archive, u32 start, u32 end, u32 d);
 s32 func_020cb968(FSFile *file, void *dst, s32 len);
-extern Unk020cbf14 fsi_ovt9;
-extern Unk020cbf14 fsi_ovt7;
-extern FSArchive fsi_arc_rom;
 
 u32 func_020cc6e0(FSOverlayInfo *a, u32 b, u32 c, FSArchive *d, u32 e, u32 f, u32 g, u32 h) {
     u32 file[17];

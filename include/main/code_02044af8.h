@@ -7,6 +7,6 @@ struct SegmentChainSlot {
     /* 004 */ u8 mStorage[0x3a4];
 };
 
-extern SegmentChainSlot gSegmentChainSlots[];
+extern SegmentChainSlot gSegmentChainSlots[3];
 
 void *AllocSegmentChain(u32 size);

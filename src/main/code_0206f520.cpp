@@ -12,6 +12,8 @@
 
 #pragma thumb on
 
+Unk0206f4cc *gEffectSequencePool;
+
 static inline u32 GetEffectSeqFileBytes(FSFile *file, s32 count) {
     return func_020b4554(file) * count;
 }

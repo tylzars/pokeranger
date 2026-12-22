@@ -12,3 +12,5 @@ void CTRDG_TerminateForPulledOut(void);
 #ifdef __cplusplus
 }
 #endif
+
+extern u16 CTRDGi_Work[2];
