@@ -137,10 +137,7 @@ void func_02094104(Yakumono *a) {
     if (a->mUnk_494 != 0 && a->mUnk_494->mUnk_36 != 4 && a->mUnk_494->mUnk_36 == 5) {
         Unk02045748 *p;
         Vec3 v = *a->vfunc_08();
-        p = (Unk02045748 *) func_02044af8(0x3a4);
-        if (p != 0) {
-            p = func_02045748(p, (UnkStruct_020346f0 *) a, 119);
-        }
+        p = new Unk02045748((UnkStruct_020346f0 *) a, 119);
         a->mUnk_4f8 = (Unk02044bd4 *) p;
         if (a->mUnk_4f8->mUnk_00 != 0) {
             a->mUnk_4f8->mUnk_65 |= 1;

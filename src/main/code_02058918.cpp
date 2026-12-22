@@ -7,6 +7,7 @@
 #include "main/code_0200405c.h"
 #include "main/code_02012ef4.h"
 #include "main/code_0202d20c.h"
+#include "main/code_0202c42c.h"
 #include "main/code_02002e90.h"
 #include "main/code_02044264.h"
 #include "main/code_0201950c.h"
@@ -413,10 +414,7 @@ Unk02003260A *func_020590e0(Unk02059db8E *a, Unk020519ccB *b, u32 c, Map *d, s32
         s.mUnk_28 = 1;
         s.mUnk_2c = 0;
         s.mUnk_2a = 0;
-        r = func_020038b0(data_020f1884);
-        if (r != 0) {
-            r = func_0202d20c(r, &s, (Unk02040018E *) d);
-        }
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) d);
     } else if (b->mUnk_1e60[c].mUnk_18 == 4) {
         Unk02040018S s;
         s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
@@ -431,10 +429,7 @@ Unk02003260A *func_020590e0(Unk02059db8E *a, Unk020519ccB *b, u32 c, Map *d, s32
         s.mUnk_28 = 0;
         s.mUnk_2c = 0;
         s.mUnk_2a = 0;
-        r = func_020038b0(data_020f1884);
-        if (r != 0) {
-            r = func_0202d20c(r, &s, (Unk02040018E *) d);
-        }
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) d);
     } else if (b->mUnk_1e60[c].mUnk_18 == 5) {
         Unk02040018R s;
         s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;

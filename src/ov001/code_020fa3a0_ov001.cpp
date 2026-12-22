@@ -380,20 +380,23 @@ static inline void func_ov001_020fa684_inline2(ModeWarning *t, Unk020fa684B a) {
     }
 }
 
-static inline void func_ov001_020fa684_inline(Unk020fab80 *a, s32 n) {
-    a->mUnk_00 = 0;
-    a->mUnk_04 = 0;
-    a->mUnk_08 = 0;
-    a->func_ov001_020fab80(n);
-}
+struct Unk020fa684C : Unk020fab80 {
+    Unk020fa684C() {
+        mUnk_00 = 0;
+        mUnk_04 = 0;
+        mUnk_08 = 0;
+    }
+    ~Unk020fa684C() {}
+};
 
-// non-matching: frame, order: movs r0, #0 and three str r0 before the add forming the address vs add r0 first and three
-// str r2 after movs r2, #0 at +0xec, +0x14c and +0x1ac; 9 words differ (first +0xec)
+struct Unk020fa684D : Unk020fa684C {
+    Unk020fa684D(s32 n) {
+        func_ov001_020fab80(n);
+    }
+};
+
 ModeWarning::ModeWarning() {
     State0 *p;
-    Unk020fab80 g1;
-    Unk020fab80 g2;
-    Unk020fab80 g3;
     FSFile f1;
     FSFile f2;
     FSFile f3;
@@ -412,7 +415,7 @@ ModeWarning::ModeWarning() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x100;
     VBlankIntrWait();
     func_020b46d8(&f1, data_ov001_020fede4);
-    func_ov001_020fa684_inline(&g1, (func_020b4554(&f1) + 15) & ~15);
+    Unk020fa684D g1((func_020b4554(&f1) + 15) & ~15);
     func_020b44a0(&f1, g1.mUnk_00, 0);
     DC_FlushRange(g1.mUnk_00, g1.mUnk_04);
     func_020c4bc4(g1.mUnk_00, 0, g1.mUnk_04);
@@ -421,7 +424,7 @@ ModeWarning::ModeWarning() {
         FS_CloseFile(&f1);
     }
     func_020b46d8(&f2, data_ov001_020fedfc);
-    func_ov001_020fa684_inline(&g2, (func_020b4554(&f2) + 15) & ~15);
+    Unk020fa684D g2((func_020b4554(&f2) + 15) & ~15);
     func_020b44a0(&f2, g2.mUnk_00, 0);
     DC_FlushRange(g2.mUnk_00, g2.mUnk_04);
     GXS_LoadBGPltt(g2.mUnk_00, 0, g2.mUnk_04);
@@ -430,7 +433,7 @@ ModeWarning::ModeWarning() {
         FS_CloseFile(&f2);
     }
     func_020b46d8(&f3, data_ov001_020fee14);
-    func_ov001_020fa684_inline(&g3, (func_020b4554(&f3) + 15) & ~15);
+    Unk020fa684D g3((func_020b4554(&f3) + 15) & ~15);
     func_020b44a0(&f3, g3.mUnk_00, 0);
     DC_FlushRange(g3.mUnk_00, g3.mUnk_04);
     func_020c4f04(g3.mUnk_00, 0, g3.mUnk_04);

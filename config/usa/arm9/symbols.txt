@@ -1636,7 +1636,7 @@ _Z13func_0202cbecP18UnkStruct_020346f0 kind:function(thumb,size=0x17c) addr:0x02
 _Z13func_0202cd68P18UnkStruct_020346f0i kind:function(thumb,size=0x2cc) addr:0x0202cd68
 _ZN7PokemonD0Ev kind:function(thumb,size=0xec) addr:0x0202d034
 _ZN7PokemonD1Ev kind:function(thumb,size=0xec) addr:0x0202d120
-_Z13func_0202d20cP12Unk02003260AP12Unk02040018SP12Unk02040018E kind:function(thumb,size=0x9e0) addr:0x0202d20c
+_ZN7PokemonC1EP12Unk02040018SP12Unk02040018E kind:function(thumb,size=0x9e0) addr:0x0202d20c
 _ZN18UnkStruct_0202dbecD0Ev kind:function(thumb,size=0x1c) addr:0x0202dbec
 _ZN18UnkStruct_0202dbecD1Ev kind:function(arm,size=0x28) addr:0x0202dc08
 _ZN18UnkStruct_0202dbec13func_0202dc30Ev kind:function(arm,size=0x3c) addr:0x0202dc30
@@ -2139,7 +2139,7 @@ _Z13func_02045384P11Unk02044bd4 kind:function(thumb,size=0x1e0) addr:0x02045384
 _Z13func_02045564ii kind:function(thumb,size=0x2c) addr:0x02045564
 _Z13func_02045590P11Unk02044b58i kind:function(thumb,size=0x13c) addr:0x02045590
 _Z13func_020456ccP11Unk02044bd4 kind:function(thumb,size=0x7c) addr:0x020456cc
-_Z13func_02045748P11Unk02045748P18UnkStruct_020346f0i kind:function(thumb,size=0x218) addr:0x02045748
+_ZN11Unk02045748C1EP18UnkStruct_020346f0i kind:function(thumb,size=0x218) addr:0x02045748
 _Z13func_02045960P11Unk020079b0 kind:function(thumb,size=0xc) addr:0x02045960
 _Z13func_0204596ci kind:function(thumb,size=0x16) addr:0x0204596c
 _Z13func_02045984i kind:function(thumb,size=0x14) addr:0x02045984
@@ -6824,10 +6824,10 @@ _ZTV9BgMgrBase kind:data(any) addr:0x020e64f8
 data_020e6500 kind:data(any) addr:0x020e6500
 data_020e6508 kind:data(any) addr:0x020e6508
 data_020e6514 kind:data(any) addr:0x020e6514
-@1999 kind:data(any) addr:0x020e651c local
-@2000 kind:data(any) addr:0x020e6530 local
-@2001 kind:data(any) addr:0x020e6538 local
-@2002 kind:data(any) addr:0x020e6554 local
+@2002 kind:data(any) addr:0x020e651c local
+@2003 kind:data(any) addr:0x020e6530 local
+@2004 kind:data(any) addr:0x020e6538 local
+@2005 kind:data(any) addr:0x020e6554 local
 data_020e6570 kind:data(any) addr:0x020e6570
 data_020e6578 kind:data(any) addr:0x020e6578
 data_020e6584 kind:data(any) addr:0x020e6584

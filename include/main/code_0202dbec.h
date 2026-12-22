@@ -8,6 +8,9 @@ public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
+    UnkStruct_0202dbec() : mUnk_04(0), mUnk_08(0) {
+        func_0202c618();
+    }
     virtual ~UnkStruct_0202dbec();
     virtual s32 func_0202dc30();
     virtual void *func_0202dc6c();

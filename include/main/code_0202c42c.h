@@ -6,6 +6,7 @@
 #include "main/code_02002970.h"
 
 struct Unk0203f27cB;
+struct Unk02040018S;
 struct Unk020f398c;
 struct Unk020f398cC;
 class UnkStruct_020346f0;
@@ -24,7 +25,7 @@ typedef struct Unk020f398cB {
 class Pokemon : public Character, public UnkStruct_0202dbec {
 public:
     static void operator delete(void *a) {}
-    Pokemon();
+    Pokemon(Unk02040018S *b, Unk02040018E *c);
     virtual void func_v2(CollCommon *a);
     virtual ~Pokemon();
     virtual s32 func_02002290();

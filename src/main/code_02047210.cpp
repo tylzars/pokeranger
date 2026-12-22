@@ -1,4 +1,5 @@
 #include "main/code_02047210.h"
+#include "main/code_0202c42c.h"
 #include "main/code_0204f568.h"
 #include "main/code_02006e80.h"
 #include "main/code_0204e000.h"
@@ -194,10 +195,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
                 s.mUnk_28 = mUnk_1af0;
                 s.mUnk_2c = 0;
                 s.mUnk_2a = 0;
-                p = func_020038b0(data_020f1884);
-                if (p != 0) {
-                    p = func_0202d20c(p, &s, (Unk02040018E *) this);
-                }
+                p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) this);
                 func_02004a24((UnkStruct_02007bc4 *) p);
                 func_02007830(&mUnk_1bc8[e].mUnk_00, p);
                 mUnk_1bc8[e].mUnk_08 = a->mUnk_34[e].mUnk_18;
@@ -245,14 +243,9 @@ Unk02003260A *func_0204e954(MapSnatch *a, s32 b, Vec3 *c, Unk02003260A *d) {
     s.mUnk_2a = 0;
     a->mUnk_1b2e = 1;
     if (d != 0) {
-        if (d != 0) {
-            d = func_0202d20c(d, &s, (Unk02040018E *) a);
-        }
+        d = (Unk02003260A *) new (d) Pokemon(&s, (Unk02040018E *) a);
     } else {
-        d = func_020038b0(data_020f1884);
-        if (d != 0) {
-            d = func_0202d20c(d, &s, (Unk02040018E *) a);
-        }
+        d = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) a);
     }
     a->mUnk_1b2e = 0;
     return d;
@@ -1016,10 +1009,7 @@ void func_0204d7cc(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = func_020038b0(data_020f1884);
-    if (p != 0) {
-        p = func_0202d20c(p, &s, (Unk02040018E *) a);
-    }
+    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) a);
     a->mUnk_1b70 = (Unk02049e1cF *) p;
     ((UnkStruct_020346f0 *) a->mUnk_1b70)->func_02043444();
     a->vfunc_52(1);
@@ -1064,10 +1054,7 @@ void func_0204d968(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = func_020038b0(data_020f1884);
-    if (p != 0) {
-        p = func_0202d20c(p, &s, (Unk02040018E *) a);
-    }
+    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) a);
     a->mUnk_1b70 = (Unk02049e1cF *) p;
     ((UnkStruct_020346f0 *) a->mUnk_1b70)->func_02043474();
     a->mUnk_1b82 = data_020f4724->mUnk_204;
@@ -1096,10 +1083,7 @@ void func_0204dab4(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = func_020038b0(data_020f1884);
-    if (p != 0) {
-        p = func_0202d20c(p, &s, (Unk02040018E *) a);
-    }
+    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) a);
     a->mUnk_1b70 = (Unk02049e1cF *) p;
     ((UnkStruct_020346f0 *) a->mUnk_1b70)->func_020434a4();
     func_020707e8((Unk020707e8 *) data_020f4724);
@@ -1126,10 +1110,7 @@ void func_0204dbd8(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = func_020038b0(data_020f1884);
-    if (p != 0) {
-        p = func_0202d20c(p, &s, (Unk02040018E *) a);
-    }
+    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) a);
     a->mUnk_1b70 = (Unk02049e1cF *) p;
     ((UnkStruct_020346f0 *) a->mUnk_1b70)->func_0204350c(data_020f4724->mUnk_0b4.mUnk_10a);
     func_0207082c(data_020f4724, 0);
@@ -2552,10 +2533,7 @@ void MapSnatch::vfunc_43(Unk0204efa8A *a) {
             s.mUnk_28 = mUnk_1af0;
             s.mUnk_2c = 0;
             s.mUnk_2a = 0;
-            p = func_020038b0(data_020f1884);
-            if (p != 0) {
-                p = func_0202d20c(p, &s, (Unk02040018E *) this);
-            }
+            p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) this);
             ((UnkStruct_020346f0 *) p)->func_02043708();
             for (j = 0; j < 8; j++) {
                 if (func_02007818(&mUnk_1bc8[j]) == 0) {

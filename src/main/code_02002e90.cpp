@@ -1,6 +1,7 @@
 #include "main/code_02002e90.h"
 #include "main/code_02092d04.h"
 #include "main/code_0202d20c.h"
+#include "main/code_0202c42c.h"
 #include "main/code_0204fef8.h"
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
@@ -112,10 +113,7 @@ s32 func_0200305c(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_28 = 1;
             s.mUnk_2c = 0;
             s.mUnk_2a = 0;
-            r = func_020038b0(data_020f1884);
-            if (r != 0) {
-                r = func_0202d20c(r, &s, (Unk02040018E *) o);
-            }
+            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) o);
             if (h != 0) {
                 r->mUnk_478 = h;
             }

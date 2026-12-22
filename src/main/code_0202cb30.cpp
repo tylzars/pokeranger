@@ -45,13 +45,6 @@
 #include "main/code_02044ac8.h"
 #include "main/code_020456cc.h"
 
-extern u8 data_020e66ec[];
-extern u8 data_020e6890[];
-extern u8 data_020e68a8[];
-extern u8 data_020e68d0[];
-extern u8 data_020e6900[];
-extern u8 data_020e6930[];
-
 #pragma thumb on
 
 inline UnkStruct_0202dbec::~UnkStruct_0202dbec() {
@@ -62,32 +55,12 @@ static void func_0202dbec_inline(UnkStruct_0202dbec *a) {
     delete a;
 }
 
-// non-matching: pool, regs, order: the placement array construction has cmp r0, #0 / beq.n and stores the destructor
-// word to [sp] after them vs no test and the store first; each test of k at 0x57 / 0x58 is a bne.n over movs r1, #89
-// vs beq.n, beq.n, b.n to two movs r1, #89 blocks; 190 words differ (first +0x60)
-Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
-    UnkStruct_020346f0 *a = (UnkStruct_020346f0 *) p;
+Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
+    : Character(c), mUnk_48c(0), mUnk_490(0), mUnk_494(0), mUnk_498(0), mUnk_4a8(0), mUnk_4b0(0), mUnk_4b4(0) {
+    UnkStruct_020346f0 *a = (UnkStruct_020346f0 *) this;
     s32 i;
     Unk020346f0C *e;
     s32 k;
-    func_020058f0(p, (s32) c);
-    *(const void **) &a->mUnk_480 = data_020e6930;
-    a->mUnk_484 = 0;
-    a->mUnk_488 = 0;
-    ((UnkStruct_0202dbec *) &a->mUnk_480)->func_0202c618();
-    *(const void **) a = data_020e66ec;
-    a->mUnk_08 = (s32) data_020e6890;
-    a->mUnk_2b8 = (s32) data_020e68a8;
-    a->mUnk_344 = (s32) data_020e68d0;
-    *(const void **) &a->mUnk_480 = data_020e6900;
-    a->mUnk_48c = 0;
-    a->mUnk_490 = 0;
-    a->mUnk_494 = 0;
-    a->mUnk_498 = 0;
-    a->mUnk_4a8 = 0;
-    a->mUnk_4b0 = 0;
-    a->mUnk_4b4 = 0;
-    new (&a->mUnk_4fc) Unk0202d20cE;
     func_02090c04((Unk02090a0c *) &a->mUnk_520, 0);
     a->mUnk_554 = 0;
     a->mUnk_558 = 0;
@@ -261,11 +234,13 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     a->mUnk_4a0 = b->mUnk_04;
     k = b->mUnk_00;
     if (a->mUnk_4a0 == 2) {
-        if (k == 0x57) {
-            k = 0x59;
-        }
-        if (k == 0x58) {
-            k = 0x59;
+        switch (k) {
+            case 0x57:
+                k = 0x59;
+                break;
+            case 0x58:
+                k = 0x59;
+                break;
         }
     }
     func_0202cd68(a, k);
@@ -389,7 +364,6 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
             break;
     }
     func_0203c3c8(a);
-    return p;
 }
 #pragma thumb off
 
@@ -485,10 +459,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     }
     if (func_02045998(a->vfunc_4()) != 0) {
         if (a->mUnk_498 == 0) {
-            q = (Unk02045748 *) func_02044af8(0x3a4);
-            if (q != 0) {
-                q = func_02045748(q, a, 0);
-            }
+            q = new Unk02045748(a, 0);
             a->mUnk_498 = (Unk02044bd4 *) q;
         }
         if (a->mUnk_498->mUnk_00 != 0) {

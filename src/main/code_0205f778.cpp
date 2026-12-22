@@ -216,13 +216,9 @@ static inline void func_0205fc04_inline2(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | (u16) y << 16;
 }
 static inline void func_0205fc04_inline3(s16 x, s16 y, s16 z) {
-    u32 p = (u16) y << 16;
-    p |= (u16) x;
-    reg_G3_VTX_16 = p;
+    reg_G3_VTX_16 = (u16) x | (u16) y << 16;
     reg_G3_VTX_16 = z;
 }
-// non-matching: frame, pool, regs, order: x in r4 vs stored to sp+20 at +0xd0; the value stored at +0x12a copied to
-// r1 and or-ed there vs or-ed in r3; 65 words differ (first +0xd0)
 void func_0205fc04(Unk0205f778D *a) {
     u8 *g;
     u32 t1;
@@ -230,7 +226,7 @@ void func_0205fc04(Unk0205f778D *a) {
     s32 k;
     s32 x;
     s32 z;
-    u16 c;
+    s16 c;
 
     if (a->mUnk_10 == 0) {
         return;
@@ -271,28 +267,30 @@ void func_0205fc04(Unk0205f778D *a) {
     func_0205fc04_inline2(x, z);
     func_0205fc04_inline(c, 0x800);
     func_0205fc04_inline2(x - 0x2000, z);
-    func_0205fc04_inline(0, c);
+    func_0205fc04_inline(0x800, c);
     func_0205fc04_inline3(x, z + 0x2000, 0);
     func_0205fc04_inline(c, c);
     func_0205fc04_inline2(x + 0x2000, z + 0x2000);
-    func_0205fc04_inline(c, 0);
+    func_0205fc04_inline(c, 0x800);
     func_0205fc04_inline2(x + 0x2000, z);
     func_0205fc04_inline(0x800, 0x800);
     func_0205fc04_inline2(x, z);
-    func_0205fc04_inline(c, 0);
+    func_0205fc04_inline(c, 0x800);
     func_0205fc04_inline3(x - 0x2000, z, 0);
     func_0205fc04_inline(0x800, 0x800);
     func_0205fc04_inline2(x, z);
-    func_0205fc04_inline(0, c);
+    func_0205fc04_inline(0x800, c);
     func_0205fc04_inline2(x, z - 0x2000);
     func_0205fc04_inline(c, c);
     func_0205fc04_inline2(x - 0x2000, z - 0x2000);
     func_0205fc04_inline(0x800, 0x800);
     func_0205fc04_inline3(x, z, 0);
-    func_0205fc04_inline(c, 0);
+    func_0205fc04_inline(c, 0x800);
     func_0205fc04_inline2(x + 0x2000, z);
-    func_0205fc04_inline(0, c);
+    func_0205fc04_inline(c, c);
     func_0205fc04_inline2(x + 0x2000, z - 0x2000);
+    func_0205fc04_inline(0x800, c);
+    func_0205fc04_inline2(x, z - 0x2000);
     reg_G3_END_VTXS = 0;
 }
 

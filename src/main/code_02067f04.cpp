@@ -55,10 +55,6 @@ static inline void func_02067f04_inline11(s32 a) {
     reg_G3_MTX_POP = a;
 }
 
-// non-matching: frame, regs, order: the block before the loop (+0x1bc to +0x370) has the same instructions in another
-// order: asr of the negated value ahead of the first smull vs after it, the lsl of the byte at +0x0d at +0x1f8 vs
-// +0x260; in the loop the table index in r3 and the asr #16 result in r2 vs r2 and r3; ldr of the member at +0x1c in r2
-// and sub in r1 vs r1, r2; 115 words differ (first +0x1bc)
 void func_02067f04(Unk02068fa4 *a) {
     Unk02068fa4_B *p = &a->mUnk_3c;
     Unk020b2bfc v(p->mUnk_10);
@@ -139,11 +135,8 @@ void func_02067f04(Unk02068fa4 *a) {
     reg_G3_POLYGON_ATTR = 0x140000c0 | (p->mUnk_1a << 16);
 
     s32 w;
-    s16 s;
-    s16 o;
     s16 x;
     s32 l;
-    s32 f;
     s32 y3;
     s32 x2;
     s16 x1;
@@ -152,40 +145,40 @@ void func_02067f04(Unk02068fa4 *a) {
     u32 r;
     s32 u;
     s16 y4;
-    s32 f2;
     s16 x4;
     x3 = p->mUnk_00;
-    s = func_02067f04_inline6(p->mUnk_12);
-    o = func_02067f04_inline7(p->mUnk_12);
-    x4 = 0;
     z = p->mUnk_08;
-    x = p->mUnk_16;
-    x1 = func_02067f04_inline5(x, s);
-    w = (p->mUnk_0d << 2) & 0x3f;
-    y1 = func_02067f04_inline5(x, (s16) -o);
+    x4 = 0;
     y4 = 0;
-    func_02067f04_inline8();
+    x = p->mUnk_16;
+    w = ((p->mUnk_0d << 2) & 0x3f) << 12;
+    x1 = ((s64) func_02067f04_inline6(p->mUnk_12) * x + 0x800) >> 12;
+    y1 = func_02067f04_inline5(x, (s16) -func_02067f04_inline7(p->mUnk_12));
     l = 0x1000;
-    x2 = func_02067f04_inline5(o, l);
-    y2 = func_02067f04_inline5(s, l);
+    x2 = func_02067f04_inline5(l, func_02067f04_inline7(p->mUnk_12));
+    y2 = func_02067f04_inline5(l, func_02067f04_inline6(p->mUnk_12));
     y = (k << 12) + 0x800;
-    w <<= 12;
+    func_02067f04_inline8();
     func_02067f04_inline9(1);
     func_02067f04_inline4(x3, p->mUnk_04, z);
     func_02067f04_inline(w, -0x800);
-    func_02067f04_inline2(x2 + x1, 0, y2 + y1);
+    s32 v2 = x1;
+    s32 v3 = y1;
+    func_02067f04_inline2(x2 + v2, 0, y2 + v3);
     func_02067f04_inline(w, y);
     y3 = z + y2;
     x3 += x2;
     w -= 0x8000;
-    func_02067f04_inline3(x2 + (u32) -x1, y2 + (u32) -y1);
+    v2 = -v2;
+    v3 = -v3;
+    func_02067f04_inline3(x2 + v2, y2 + v3);
     func_02067f04_inline(w, y);
     func_02067f04_inline3(0, 0);
     func_02067f04_inline(w, -0x800);
     func_02067f04_inline3(0, 0);
     func_02067f04_inline10();
     func_02067f04_inline11(1);
-    while (l < p->mUnk_1c - 0x2000) {
+    while (l < *(s32 *) &p->mUnk_1c - 0x2000) {
         r = func_020b2bd4(&v, 16);
         u = (r << 11 >> 4) + 0x1000;
         h = func_02067f04_inline5(func_02067f04_inline7(p->mUnk_12), u);
@@ -198,11 +191,8 @@ void func_02067f04(Unk02068fa4 *a) {
         func_02067f04_inline(w, y);
         func_02067f04_inline3(x4 - x1, y4 - y1);
         w -= u << 3;
-        f = func_020b2bb8(&v, 16);
+        s16 f2 = (data_020de478[p->mUnk_c_0] * func_020b2bb8(&v, 16)) >> 4;
         l += u;
-        s32 k1 = data_020de478[p->mUnk_c_0];
-        k1 = k1 * f;
-        f2 = (k1 << 12) >> 16;
         x4 = func_02067f04_inline5(f2, func_02067f04_inline6(p->mUnk_12));
         y4 = func_02067f04_inline5(f2, -func_02067f04_inline7(p->mUnk_12));
         func_02067f04_inline(w, y);

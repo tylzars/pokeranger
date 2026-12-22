@@ -417,136 +417,117 @@ void func_0201665c(Unk02017a30 *a) {
     }
 }
 
-// non-matching: size, frame: param b kept in r7 and the product b * t in r1 vs param b stored at [sp,#0] and the
-// product in r7; the call result kept in a stack word vs in r7; 0x3b8 bytes vs 0x3b0 bytes, 174 words differ (first
-// +0x4)
+static inline void func_020162ac_inline(Vec3 *a, const Vec3 &b) {
+    Vec3 c;
+    c = b;
+    func_020b141c(a, &c);
+}
+
+static inline void func_020162ac_inline2(Vec3 *a, const Vec3 &b) {
+    Vec3 c;
+    c = b;
+    func_020b1434(a, &c);
+}
+
+static inline Vec3 *func_020162ac_inline3(Unk02017a30 *a) {
+    return &a->mUnk_04;
+}
+
+static inline Vec3 *func_020162ac_inline4(Unk02017a30F *a) {
+    return &a->mUnk_10;
+}
+
 s32 func_020162ac(Unk02017a30 *a, s32 b, Vec3 *c, u8 d, u8 e, u8 f) {
-    Vec3 *v1;
     s32 t = a->mUnk_1c;
     s32 r7 = b * t;
     if (b == 255) {
-        s32 u = a->mUnk_20 * a->mUnk_1c;
+        r7 = a->mUnk_20 * t;
         s32 n = func_02016740(a);
         if (n < 2) {
-            v1 = &a->mUnk_04;
-            *c = *v1;
-            return 1;
-        }
-        s32 i = 1;
-        for (; i < n; i++) {
-            Unk02017a30C *p = func_02015d6c_inline(a, i - 1);
-            Unk02017a30C *q = func_02015d6c_inline(a, i);
-            if (q->mUnk_1c > u) {
-                s32 r = func_020c1734(u - p->mUnk_1c, q->mUnk_1c - p->mUnk_1c);
-                if (r <= 0) {
-                    v1 = &p->mUnk_0c;
-                    *c = *v1;
-                } else if (r >= 0x1000) {
-                    v1 = &q->mUnk_0c;
-                    *c = *v1;
-                } else {
-                    Vec3 w;
-                    w = q->mUnk_0c;
-                    Vec3 z1;
-                    z1 = p->mUnk_0c;
-                    func_020b141c(&w, &z1);
-                    func_020b12fc(&w, r);
-                    Vec3 z2;
-                    z2 = p->mUnk_0c;
-                    func_020b1434(&w, &z2);
-                    *c = w;
+            *c = *func_020162ac_inline3(a);
+        } else {
+            s32 i = 1;
+            for (; i < n; i++) {
+                Unk02017a30C *p = func_02015d6c_inline(a, i - 1);
+                Unk02017a30C *q = func_02015d6c_inline(a, i);
+                if (q->mUnk_1c > r7) {
+                    s32 r = func_020c1734(r7 - p->mUnk_1c, q->mUnk_1c - p->mUnk_1c);
+                    if (r <= 0) {
+                        *c = *func_0201676c_inline(p);
+                    } else if (r >= 0x1000) {
+                        *c = *func_0201676c_inline(q);
+                    } else {
+                        Vec3 w;
+                        w = *func_0201676c_inline(q);
+                        func_020162ac_inline(&w, *func_0201676c_inline(p));
+                        func_020b12fc(&w, r);
+                        func_020162ac_inline2(&w, *func_0201676c_inline(p));
+                        *c = w;
+                    }
+                    break;
                 }
-                break;
             }
-        }
-        if (i == n) {
-            v1 = &func_02015d6c_inline(a, n - 1)->mUnk_0c;
-            *c = *v1;
+            if (i == n) {
+                *c = *func_0201676c_inline(func_02015d6c_inline(a, n - 1));
+            }
         }
         return 1;
     }
     a->mUnk_24[b].mUnk_30 = e;
-    s32 v2 = 0;
-    Unk02017a30C *n = a->mUnk_24[b].mUnk_14.mUnk_00;
+    Unk02017a30F *s = &a->mUnk_24[b].mUnk_14;
+    t = 0;
+    Unk02017a30C *n = s->mUnk_00;
     if (n != 0) {
-        if (a->mUnk_24[b].mUnk_14.mUnk_04 == n->mUnk_08) {
-            v2 = 1;
+        if (s->mUnk_04 == n->mUnk_08) {
+            t = 1;
         }
     }
-    if (v2 != 0) {
+    if (t != 0) {
         Unk02017a30C *m = n->mUnk_04;
         s32 l = n->mUnk_1c;
-        if (l > 0) {
-            if (e != 0) {
-                if (n->mUnk_20 & 2) {
-                    v1 = &n->mUnk_0c;
-                    *c = *v1;
-                    return 1;
-                }
-                if (m->mUnk_20 & 4) {
-                    v1 = &n->mUnk_0c;
-                    *c = *v1;
-                    return 1;
-                }
+        if (l > 0 && (e == 0 || (!(n->mUnk_20 & 2) && !(m->mUnk_20 & 4))) && m->mUnk_1c < r7 && r7 <= l) {
+            r7 = func_020c1734(r7 - m->mUnk_1c, l - m->mUnk_1c);
+            if (r7 <= 0) {
+                *c = *func_0201676c_inline(m);
+            } else if (r7 >= 0x1000) {
+                *c = *func_0201676c_inline(n);
+            } else {
+                Vec3 w;
+                w = *func_0201676c_inline(n);
+                func_020162ac_inline(&w, *func_0201676c_inline(m));
+                func_020b12fc(&w, r7);
+                func_020162ac_inline2(&w, *func_0201676c_inline(m));
+                *c = w;
             }
-            s32 k = m->mUnk_1c;
-            if (k < r7 && r7 <= l) {
-                r7 = func_020c1734(r7 - k, l - k);
-                if (r7 <= 0) {
-                    v1 = &m->mUnk_0c;
-                    *c = *v1;
-                } else if (r7 >= 0x1000) {
-                    v1 = &n->mUnk_0c;
-                    *c = *v1;
-                } else {
-                    Vec3 w;
-                    w = n->mUnk_0c;
-                    Vec3 z1;
-                    z1 = m->mUnk_0c;
-                    func_020b141c(&w, &z1);
-                    func_020b12fc(&w, r7);
-                    Vec3 z2;
-                    z2 = m->mUnk_0c;
-                    func_020b1434(&w, &z2);
-                    *c = w;
-                }
-                if (f != 0 && b > 0) {
-                    Vec3 u;
-                    u = m->mUnk_0c;
-                    Vec3 v;
-                    v = n->mUnk_0c;
-                    func_020b141c(&u, &v);
-                    if (func_020b126c(&u) > 0) {
-                        func_020b12cc(&u);
-                        u.x = MUL_FIXED12_ROUNDED(u.x, 0x1000);
-                        u.z = MUL_FIXED12_ROUNDED(u.z, 0x1000);
-                        b &= 1;
-                        if (b != 0) {
-                            c->x -= u.z;
-                            c->z += u.x;
-                        } else {
-                            c->x += u.z;
-                            c->z -= u.x;
-                        }
+            if (f != 0 && b > 0) {
+                Vec3 u;
+                u = *func_0201676c_inline(m);
+                func_020162ac_inline(&u, *func_0201676c_inline(n));
+                if (func_020b126c(&u) > 0) {
+                    func_020b12cc(&u);
+                    u.x = MUL_FIXED12_ROUNDED(u.x, 0x1000);
+                    u.z = MUL_FIXED12_ROUNDED(u.z, 0x1000);
+                    b &= 1;
+                    if (b != 0) {
+                        c->x -= u.z;
+                        c->z += u.x;
+                    } else {
+                        c->x += u.z;
+                        c->z -= u.x;
                     }
                 }
-                return 1;
             }
+        } else {
+            *c = *func_0201676c_inline(n);
         }
-        v1 = &n->mUnk_0c;
-        *c = *v1;
-        return 1;
-    }
-    if (a->mUnk_24[b].mUnk_14.mUnk_08 != 0) {
-        v1 = &a->mUnk_24[b].mUnk_14.mUnk_10;
-        *c = *v1;
+    } else if (s->mUnk_08 != 0) {
+        *c = *func_020162ac_inline4(s);
     } else {
         void *h = &a->mUnk_24[b].mUnk_04;
         if (func_02007818(h)) {
             *c = *func_020077c8((Unk02003260G *) h);
         } else {
-            v1 = &a->mUnk_04;
-            *c = *v1;
+            *c = *func_020162ac_inline3(a);
         }
     }
     return 1;

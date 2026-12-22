@@ -5,6 +5,7 @@
 #include "main/code_02040d7c.h"
 #include "main/code_02042b98.h"
 #include "main/code_0202d20c.h"
+#include "main/code_0202c42c.h"
 #include "main/code_02058918.h"
 #include "main/code_02047210.h"
 #include "main/code_020519cc.h"
@@ -71,11 +72,7 @@ UnkStruct_020346f0 *func_02040140(UnkStruct_020346f0 *a, int b, Vec3 *c, int d) 
     s.mUnk_28 = 1;
     s.mUnk_2a = 0;
     s.mUnk_2c = a;
-    Unk02003260A *t = func_020038b0(data_020f1884);
-    if (t != 0) {
-        return (UnkStruct_020346f0 *) func_0202d20c(t, &s, x->mUnk_2f8);
-    }
-    return (UnkStruct_020346f0 *) t;
+    return (UnkStruct_020346f0 *) new (func_020038b0(data_020f1884)) Pokemon(&s, x->mUnk_2f8);
 }
 
 int func_02040198(UnkStruct_020346f0 *a) {

@@ -95,10 +95,9 @@ static inline Unk020f4fd0 *func_020756c4_inline3() {
     return g;
 }
 
-// non-matching: pool, regs, order: the pool load of GXS_LoadOBJ into r4 comes before the load of the +0x20 member
-// chain vs after the chain and the add of 0x1280 at the first call of the five; 10 words differ (first +0x120)
 void func_020756c4(MenuClearChecker *a) {
     Unk020f4fd0 *g;
+    u32 e;
     func_02096610(OFFSET_PTR(Unk02096248, a, 0xb04), 12, 2, OFFSET_PTR(u32, a, 0x44));
     g = func_020756c4_inline3();
     func_02096468(OFFSET_PTR(Unk02096248, a, 0xb04), g->mUnk_00);
@@ -109,32 +108,37 @@ void func_020756c4(MenuClearChecker *a) {
     func_02096524(OFFSET_PTR(Unk02096248, a, 0xb04));
     func_02096594(OFFSET_PTR(Unk02096248, a, 0xb04), func_02097f74(data_020f474c, 22, 0xd40028));
     DC_FlushRange(OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04, OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04,
-                  a->mUnk_1440->mUnk_20->mUnk_00->mUnk_00 + 0x1280, OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
+    e = a->mUnk_1440->mUnk_20->mUnk_00->mUnk_00 + 0x1280;
+    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04, e,
+                  OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
     func_02096610(OFFSET_PTR(Unk02096248, a, 0xb04), 8, 2, OFFSET_PTR(u32, a, 0x44) + 0xc0);
     func_02096524(OFFSET_PTR(Unk02096248, a, 0xb04));
     func_02096594(OFFSET_PTR(Unk02096248, a, 0xb04), func_02097f74(data_020f474c, 22, 0xd40029));
     DC_FlushRange(OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04, OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04,
-                  a->mUnk_1440->mUnk_20->mUnk_00->mUnk_00 + 0x1580, OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
+    e = a->mUnk_1440->mUnk_20->mUnk_00->mUnk_00 + 0x1580;
+    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04, e,
+                  OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
     func_02096610(OFFSET_PTR(Unk02096248, a, 0xb04), 5, 2, OFFSET_PTR(u32, a, 0x44) + 0x140);
     func_02096524(OFFSET_PTR(Unk02096248, a, 0xb04));
     func_02096594(OFFSET_PTR(Unk02096248, a, 0xb04), func_02097f74(data_020f474c, 22, 0xd4002a));
     DC_FlushRange(OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04, OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04,
-                  a->mUnk_1440->mUnk_20->mUnk_00->mUnk_00 + 0x1780, OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
+    e = a->mUnk_1440->mUnk_20->mUnk_00->mUnk_00 + 0x1780;
+    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04, e,
+                  OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
     func_02096610(OFFSET_PTR(Unk02096248, a, 0xb04), 13, 2, OFFSET_PTR(u32, a, 0x44) + 0x190);
     func_02096524(OFFSET_PTR(Unk02096248, a, 0xb04));
     func_02096594(OFFSET_PTR(Unk02096248, a, 0xb04), func_02097f74(data_020f474c, 22, 0xd4002b));
     DC_FlushRange(OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04, OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04,
-                  a->mUnk_1440->mUnk_20->mUnk_00->mUnk_00 + 0x18c0, OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
+    e = a->mUnk_1440->mUnk_20->mUnk_00->mUnk_00 + 0x18c0;
+    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04, e,
+                  OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
     func_02096610(OFFSET_PTR(Unk02096248, a, 0xb04), 5, 2, OFFSET_PTR(u32, a, 0x44) + 0x260);
     func_02096524(OFFSET_PTR(Unk02096248, a, 0xb04));
     func_02096594(OFFSET_PTR(Unk02096248, a, 0xb04), func_02097f74(data_020f474c, 22, 0xd4002c));
     DC_FlushRange(OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04, OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04,
-                  a->mUnk_1440->mUnk_20->mUnk_00->mUnk_00 + 0x1c00, OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
+    e = a->mUnk_1440->mUnk_20->mUnk_00->mUnk_00 + 0x1c00;
+    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_04, e,
+                  OFFSET_PTR(Unk02096248, a, 0xb04)->mUnk_08);
 }
 
 void func_020759fc(MenuClearChecker *a) {

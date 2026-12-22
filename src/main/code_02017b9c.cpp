@@ -7,6 +7,7 @@
 #include "main/code_02007bc4.h"
 #include "main/code_02012ef4.h"
 #include "main/code_0202d20c.h"
+#include "main/code_0202c42c.h"
 #include "main/code_02092d04.h"
 #include "main/code_02058918.h"
 #include "main/code_02059db8.h"
@@ -190,10 +191,7 @@ UnkStruct_02007bc4 *func_02017ea0(Unk02017a30B *a, Unk02040018E *b) {
         }
     } else if (a->mUnk_00 == 1) {
         Unk02059db8E *p;
-        o = (UnkStruct_02007bc4 *) func_020038b0(data_020f1884);
-        if (o != 0) {
-            o = (UnkStruct_02007bc4 *) func_0202d20c(o, (Unk02040018S *) &a->mUnk_34.mUnk_00, b);
-        }
+        o = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884)) Pokemon((Unk02040018S *) &a->mUnk_34.mUnk_00, b);
         if (a->mUnk_34.mUnk_00.mUnk_00.mUnk_24 == b->mUnk_08 && a->mUnk_34.mUnk_00.mUnk_00.mUnk_26 != -1) {
             p = b->mUnk_19e4;
             if (p != 0) {

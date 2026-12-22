@@ -5,6 +5,7 @@
 #include "code_020c1504.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_0202d20c.h"
+#include "main/code_0202c42c.h"
 #include "main/code_0200db4c.h"
 #include "main/code_02007818.h"
 #include "main/code_020147d4.h"
@@ -135,10 +136,7 @@ Unk02003260A *UnkStruct_02007bc4::func_02008488() {
         q.mUnk_26 = -1;
         q.mUnk_28 = 0;
         q.mUnk_2c = 0;
-        a = func_020038b0(data_020f1884);
-        if (a) {
-            a = func_0202d20c(a, &q, mUnk_2f8);
-        }
+        a = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&q, mUnk_2f8);
         func_02002e00(data_020f1884, a);
     }
     return a;

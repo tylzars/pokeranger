@@ -267,8 +267,6 @@ void func_02023fc8(CaptureLine *a) {
     func_02023d78(a);
 }
 
-// non-matching: regs, sched: the element base +0xde00 and the s16 table base sit in r3 and r2 vs r1 and r3, and the two
-// table loads are placed after the first store vs before it; 19 words differ
 void func_02023d78(CaptureLine *a) {
     s32 i;
     for (i = 0; i < 10; i++) {
@@ -299,8 +297,8 @@ void func_02023d78(CaptureLine *a) {
                     Unk0206a318C u;
                     s32 v3 = FX_Atan2Idx(v1 << 12, v2 << 12);
                     s32 v4 = (u16) (v3 + func_020b2bb8(&data_020f44bc->mUnk_04, 0x4000)) >> 4;
-                    a->mUnk_de78[i].mUnk_06 += (data_020df688[v4 * 2] << 8) >> 16;
-                    a->mUnk_de78[i].mUnk_08 += (data_020df688[v4 * 2 + 1] << 8) >> 16;
+                    a->mUnk_de78[i].mUnk_06 += (s16) ((data_020df688[v4 * 2] * 16) >> 12);
+                    a->mUnk_de78[i].mUnk_08 += (s16) ((data_020df688[v4 * 2 + 1] * 16) >> 12);
                     func_020b1468(&w, x + ((a->mUnk_de78[i].mUnk_06 + 8) << 9), 0,
                                   z + ((a->mUnk_de78[i].mUnk_08 + 3) << 9));
                     func_0206f048(

@@ -7,6 +7,7 @@
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
 #include "main/code_0202d20c.h"
+#include "main/code_0202c42c.h"
 #include "main/code_0204307c.h"
 #include "main/code_02043e5c.h"
 #include "main/code_020147d4.h"
@@ -429,10 +430,7 @@ s32 func_0209bc7c(UnkStruct_020a2fb4 *a) {
         v1.mUnk_04 = 1;
         v1.mUnk_28 = a->mUnk_160;
         v1.mUnk_2a = 0;
-        Unk02003260A *o = func_020038b0(data_020f1884);
-        if (o != 0) {
-            o = func_0202d20c(o, &v1, p->mUnk_2f8);
-        }
+        Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v1, p->mUnk_2f8);
         func_02002e00(data_020f1884, o);
         a->mUnk_34[++a->mUnk_28] = func_02003810(data_020f1884, (s32) o);
         o->mUnk_418 |= 0x80000;
@@ -487,10 +485,7 @@ s32 func_0209bc7c(UnkStruct_020a2fb4 *a) {
                 if (o != 0) {
                     o->vfunc_04();
                 }
-                o = func_020038b0(data_020f1884);
-                if (o != 0) {
-                    o = func_0202d20c(o, &v1, p->mUnk_2f8);
-                }
+                o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v1, p->mUnk_2f8);
                 func_02002e00(data_020f1884, o);
                 a->mUnk_34[++a->mUnk_28] = func_02003810(data_020f1884, (s32) o);
                 o->mUnk_418 |= 0x80000;

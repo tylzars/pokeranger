@@ -8,116 +8,98 @@
 
 #pragma thumb off
 
-// non-matching: size, frame: ldrh r0, r2, r1 at +0x30 to +0x38 vs ldrh r1, r0, r2; ldr r4, [pc] at +0x58 vs ldr r6,
-// [pc] at +0x44; 4 bytes larger (0x3c8 vs 0x3c4); 99 words differ (first +0x14)
+static inline void func_020687d0_inline(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) z;
+}
+
+static inline void func_020687d0_inline2(s16 x, s16 y) {
+    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+}
+
+static inline void func_020687d0_inline3(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
+    reg_G3_MTX_TRANS = z;
+}
+
+static inline void func_020687d0_inline4(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_SCALE = x;
+    reg_G3_MTX_SCALE = y;
+    reg_G3_MTX_SCALE = z;
+}
+
 void func_020687d0(PolygonEffect *a) {
-    Unk020687d0B *q = OFFSET_PTR(Unk020687d0B, a, 0x3c);
-    s32 i = 0;
-    s32 z0 = 0;
-    s32 z1 = 0;
-    s32 z2 = 0;
-    s32 z3 = 0;
-    s32 z4 = 0;
-    s32 z5 = 0;
-    s32 z6 = 0;
-    s32 z7 = 0;
-    s32 n = 31;
-    s32 k = 1;
-    s32 t0;
-    s32 t1;
-    s32 t2;
-    s32 t3;
-    s32 m1;
-    s32 m2;
+    Unk020687d0B *q;
+    s32 i;
+    s16 t0;
+    s16 t1;
+    s16 t2;
+    s16 t3;
     s16 e;
     s16 f;
     s16 g;
     s16 p1;
     s16 p2;
-    u32 w0;
-    u32 w1;
-    u32 w2;
-    u32 w3;
-    u32 w4;
-    u32 w5;
-    u32 w6;
-    u32 w7;
     Unk02003260A *o;
     Unk020687d0D *c;
-    s32 h;
-    u32 x;
+    s16 h;
+    u16 x;
     u32 r;
     u32 g2;
     u32 b;
 
-    reg_G3_TEXIMAGE_PARAM = i;
+    reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = 0x141e00d0;
+    q = OFFSET_PTR(Unk020687d0B, a, 0x3c);
     t2 = data_020df688[(q->mUnk_12 >> 4) * 2 + 1];
     t3 = data_020df688[(q->mUnk_0e >> 4) * 2];
     t1 = data_020df688[(q->mUnk_0c >> 4) * 2 + 1];
     t0 = data_020df688[(q->mUnk_0c >> 4) * 2];
-    m1 = (t1 >> 7) * (t2 >> 6);
-    m2 = (t1 >> 7) * (t3 >> 7) + 0x400;
-    e = t1 << 15 >> 16;
-    f = t0 << 15 >> 16;
-    g = t0 << 14 >> 16;
-    p1 = m1;
-    p2 = m2;
-    w0 = (u16) -p1 | ((u16) -f << 16);
-    w1 = (u16) -e | ((u16) g << 16);
-    w2 = (u16) g | ((u16) -e << 16);
-    w3 = (u16) -g | ((u16) e << 16);
-    w4 = (u16) p1 | ((u16) f << 16);
-    w5 = (u16) f | ((u16) p2 << 16);
-    w6 = (u16) e | ((u16) -g << 16);
-    w7 = (u16) -f | ((u16) -p2 << 16);
-    do {
-        reg_G3_MTX_PUSH = z0;
-        o = func_02007818(&a->mUnk_138) ? a->mUnk_138.mUnk_00 : (Unk02003260A *) z1;
+    e = t1 >> 1;
+    f = t0 >> 1;
+    g = t0 >> 2;
+    p2 = (t1 >> 7) * (t3 >> 7) + 0x400;
+    p1 = (t1 >> 7) * (t2 >> 6);
+    for (i = 0; i < 16; i++) {
+        reg_G3_MTX_PUSH = 0;
+        o = func_02007818(&a->mUnk_138) ? a->mUnk_138.mUnk_00 : 0;
         Vec3 v = *o->vfunc_130();
         c = (Unk020687d0D *) ((u8 *) q + i * 14);
-        reg_G3_MTX_TRANS = v.x + (c->mUnk_14.mUnk_00 << 4);
-        reg_G3_MTX_TRANS = v.y + (c->mUnk_14.mUnk_02 << 4);
-        reg_G3_MTX_TRANS = v.z + 1;
-        reg_G3_MTX_SCALE = c->mUnk_14.mUnk_0a;
-        reg_G3_MTX_SCALE = c->mUnk_14.mUnk_0a;
-        reg_G3_MTX_SCALE = c->mUnk_14.mUnk_0a;
-        h = (s16) (data_020df688[(q->mUnk_0c >> 4) * 2 + 1] << 7 >> 16);
+        func_020687d0_inline3(v.x + (c->mUnk_14.mUnk_00 << 4), v.y + (c->mUnk_14.mUnk_02 << 4), v.z + 1);
+        func_020687d0_inline4(c->mUnk_14.mUnk_0a, c->mUnk_14.mUnk_0a, c->mUnk_14.mUnk_0a);
+        h = (data_020df688[(q->mUnk_0c >> 4) * 2 + 1] * 8) >> 12;
         if (h > 0) {
-            g2 = (c->mUnk_14.mUnk_08 & 0x3e0) ? n : h;
-            r = (c->mUnk_14.mUnk_08 & 0x1f) ? n : h;
-            b = (c->mUnk_14.mUnk_08 & 0x7c00) ? n : h;
-            x = (u16) (r | (g2 << 5) | (b << 10));
+            g2 = (c->mUnk_14.mUnk_08 & 0x3e0) ? 31 : h;
+            r = (c->mUnk_14.mUnk_08 & 0x1f) ? 31 : h;
+            b = (c->mUnk_14.mUnk_08 & 0x7c00) ? 31 : h;
+            x = r | (g2 << 5) | (b << 10);
         } else {
-            g2 = (c->mUnk_14.mUnk_08 & 0x3e0) ? h + 31 : z2;
-            r = (c->mUnk_14.mUnk_08 & 0x1f) ? h + 31 : z3;
-            b = (c->mUnk_14.mUnk_08 & 0x7c00) ? h + 31 : z4;
-            x = (u16) (r | (g2 << 5) | (b << 10));
+            g2 = (c->mUnk_14.mUnk_08 & 0x3e0) ? h + 31 : 0;
+            r = (c->mUnk_14.mUnk_08 & 0x1f) ? h + 31 : 0;
+            b = (c->mUnk_14.mUnk_08 & 0x7c00) ? h + 31 : 0;
+            x = r | (g2 << 5) | (b << 10);
         }
-        x = x | (x << 16);
-        reg_G3_DIF_AMB = x | 0x8000;
-        reg_G3_SPE_EMI = x;
-        reg_G3_BEGIN_VTXS = k;
+        reg_G3_DIF_AMB = x | (x << 16) | 0x8000;
+        reg_G3_SPE_EMI = x | (x << 16);
+        reg_G3_BEGIN_VTXS = 1;
         switch (c->mUnk_14.mUnk_0c) {
             case 0:
-                reg_G3_VTX_16 = w5;
-                reg_G3_VTX_16 = z5;
-                reg_G3_VTX_XY = w6;
-                reg_G3_VTX_XY = w7;
-                reg_G3_VTX_XY = w1;
+                func_020687d0_inline(f, p2, 0);
+                func_020687d0_inline2(e, -g);
+                func_020687d0_inline2(-f, -p2);
+                func_020687d0_inline2(-e, g);
                 break;
             case 1:
-                reg_G3_VTX_16 = w4;
-                reg_G3_VTX_16 = z6;
-                reg_G3_VTX_XY = w2;
-                reg_G3_VTX_XY = w0;
-                reg_G3_VTX_XY = w3;
+                func_020687d0_inline(p1, f, 0);
+                func_020687d0_inline2(g, -e);
+                func_020687d0_inline2(-p1, -f);
+                func_020687d0_inline2(-g, e);
                 break;
         }
-        reg_G3_END_VTXS = z7;
-        reg_G3_MTX_POP = k;
-        i++;
-    } while (i < 16);
+        reg_G3_END_VTXS = 0;
+        reg_G3_MTX_POP = 1;
+    }
 }
 
 void func_02068b94(PolygonEffect *a) {

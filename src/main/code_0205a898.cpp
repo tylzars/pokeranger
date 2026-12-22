@@ -44,6 +44,8 @@
 #include "main/code_02002e90.h"
 #include "main/code_02012ef4.h"
 #include "main/code_02019288.h"
+#include "main/code_0202d20c.h"
+#include "main/code_0202c42c.h"
 #include "main/code_0204307c.h"
 #include "main/code_020438b4.h"
 #include "main/code_0204386c.h"
@@ -1453,7 +1455,6 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
     }
     if (r == 0) {
         Unk02040018S s;
-        UnkStruct_020346f0 *t;
         s.mUnk_00 = 90;
         s.mUnk_04 = 0;
         s.mUnk_08 = 0;
@@ -1468,11 +1469,7 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
         s.mUnk_28 = 1;
         s.mUnk_2c = 0;
         s.mUnk_2a = 0;
-        t = (UnkStruct_020346f0 *) func_020038b0(data_020f1884);
-        r = t;
-        if (t != 0) {
-            r = (UnkStruct_020346f0 *) func_0202d20c((Unk02003260A *) t, &s, a);
-        }
+        r = (UnkStruct_020346f0 *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
     } else {
         r->vfunc_74(b);
     }
@@ -1762,10 +1759,7 @@ Unk02003260A *func_0205ac88(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
     s.mUnk_28 = 1;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    o = func_020038b0(data_020f1884);
-    if (o != 0) {
-        o = func_0202d20c(o, &s, e);
-    }
+    o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, e);
     ((UnkStruct_020346f0 *) o)->func_0204371c(func_0205b688(g));
     n = o->vfunc_1c();
     if (e->mUnk_1a38 != 0) {
@@ -1795,10 +1789,7 @@ Unk02003260A *func_0205ad54(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
     s.mUnk_28 = 1;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    o = func_020038b0(data_020f1884);
-    if (o != 0) {
-        o = func_0202d20c(o, &s, e);
-    }
+    o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, e);
     if (g == 1) {
         ((UnkStruct_020346f0 *) o)->func_02043890();
     } else if (g == 2) {
@@ -1831,10 +1822,7 @@ Unk02003260A *func_0205ae30(Unk02059db8 *a, s32 b, s32 c, s32 d, s32 e, Unk02040
     s.mUnk_28 = 1;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    o = func_020038b0(data_020f1884);
-    if (o != 0) {
-        o = func_0202d20c(o, &s, f);
-    }
+    o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, f);
     if (h == 1) {
         ((UnkStruct_020346f0 *) o)->func_020438e0();
     } else if (h == 2) {

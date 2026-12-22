@@ -7,6 +7,7 @@
 #include "main/code_020346f0.h"
 #include "main/code_0203041c.h"
 #include "main/code_0202d20c.h"
+#include "main/code_0202c42c.h"
 #include "main/code_02058918.h"
 #include "main/code_02090d04.h"
 #include "main/code_020935ec.h"
@@ -217,10 +218,7 @@ void Yakumono::func_020023b8() {
                     v3.mUnk_28 = 1;
                     v3.mUnk_2a = 0;
                     v3.mUnk_2c = 0;
-                    v1 = func_020038b0(data_020f1884);
-                    if (v1 != 0) {
-                        v1 = func_0202d20c(v1, &v3, UnkStruct_020e421c::mUnk_00);
-                    }
+                    v1 = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v3, UnkStruct_020e421c::mUnk_00);
                     if (func_02092d04_inline(mUnk_494)) {
                         ((UnkStruct_020346f0 *) v1)->func_02043b2c();
                     } else if (mUnk_5e4[i].mUnk_0a == 1) {

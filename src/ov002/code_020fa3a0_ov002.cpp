@@ -4861,10 +4861,7 @@ s32 Unk020fb90c::func_ov002_020fe284(s32 a, MapSnatch *b) {
         s48.mUnk_28 = 1;
         s48.mUnk_2c = 0;
         s48.mUnk_2a = 0;
-        Unk02003260A *o = func_020038b0(data_020f1884);
-        if (o != 0) {
-            o = func_0202d20c(o, &s48, (Unk02040018E *) mUnk_1cC);
-        }
+        Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s48, (Unk02040018E *) mUnk_1cC);
         o->mUnk_418 |= 0x80000;
         o->mUnk_418 |= 0x200000;
         o->mUnk_418 |= 2;
