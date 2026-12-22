@@ -4899,6 +4899,11 @@ libs/NitroSDK/tp/src/code_020cd8d0.c:
     .bss        start:0x020f8944 end:0x020f8948
 
 // provisional: file name and boundaries
+libs/NitroSDK/mic/src/asm_020cdc20.s:
+    complete
+    .text       start:0x020cdc20 end:0x020cdc38
+
+// provisional: file name and boundaries
 libs/msl/src/microphone_sampling_2.c:
     complete
     .text       start:0x020cdc38 end:0x020cdc48
@@ -4987,6 +4992,11 @@ libs/NitroSDK/spi/src/code_020cea5c.c:
 libs/NitroSDK/pm/src/code_020ceb20.c:
     complete
     .text       start:0x020ceb20 end:0x020cebe4
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/asm_020cebe4.s:
+    complete
+    .text       start:0x020cebe4 end:0x020cebfc
 
 // provisional: file name and boundaries
 libs/NitroSDK/rtc/src/clock_chip_access_2.c:
