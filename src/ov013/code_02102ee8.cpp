@@ -1,5 +1,5 @@
 #include "ov013/code_02102ee8.h"
-#include "ov013/code_02100398.h"
+#include "ov013/code_020ffa38.h"
 #include "main/code_020b20e8.h"
 #include "main/code_020b44a0.h"
 #include "main/code_020b45b8.h"
@@ -15,7 +15,7 @@
 #include "code_020cbe2c.h"
 #include "registers.h"
 #include "ov013/code_020fa440.h"
-#include "ov013/code_02103cf8.h"
+#include "ov013/code_02102fd0.h"
 #include "ov013/code_020fa3a0_ov013.h"
 
 void ModeCommu::func_ov013_02102ee8(const char *a, s16 b, s32 c) {

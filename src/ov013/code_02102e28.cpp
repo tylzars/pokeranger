@@ -1,5 +1,5 @@
 #include "ov013/code_02102e28.h"
-#include "ov013/code_02100398.h"
+#include "ov013/code_020ffa38.h"
 #include "main/code_020b4f84.h"
 #include "main/code_020b5148.h"
 #include "main/code_0202b6cc.h"
@@ -11,7 +11,7 @@
 #include "code_020c833c.h"
 #include "registers.h"
 #include "ov013/code_020fa440.h"
-#include "ov013/code_02103cf8.h"
+#include "ov013/code_02102fd0.h"
 #include "ov013/code_020fa3a0_ov013.h"
 
 void func_ov013_02102e28(ModeCommu *a, const char *b) {
