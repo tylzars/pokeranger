@@ -640,7 +640,7 @@ Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c) {
             if ((g & 0x80) != 0) {
                 s.mUnk_08 = 2;
             }
-            o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player((Unk02003260D *) &s, (Unk02003260C *) b);
+            o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&s, (Unk02003260C *) b);
             if (a->mUnk_04 != 0 && a->mUnk_04->mUnk_08 != 0) {
                 o->mUnk_478 = a->mUnk_04->mUnk_08;
             }

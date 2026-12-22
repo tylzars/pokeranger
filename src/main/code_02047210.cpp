@@ -1535,9 +1535,9 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
         mUnk_1b48 = new UnkStruct_02028da8;
     }
     vfunc_8();
-    mUnk_1b88 = mUnk_1a04.x;
-    mUnk_1b8c = mUnk_1a04.y;
-    mUnk_1b90 = mUnk_1a04.z;
+    mUnk_1b88.x = mUnk_1a04.x;
+    mUnk_1b88.y = mUnk_1a04.y;
+    mUnk_1b88.z = mUnk_1a04.z;
     mUnk_1af0 = a->mUnk_14;
     if (a->mUnk_28 != 0) {
         func_0204fb34(this, 1, 0, 0xffff);
@@ -1546,7 +1546,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
         func_0204fad4(this, 1, 0, 0xffff);
     }
     if (a->mUnk_2c == 0) {
-        s32 h = *(u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_14] * 0x9f0 + 0x60d4);
+        s32 h = data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[a->mUnk_14]].mUnk_9e8;
         mUnk_19e8 = func_0204ea54(this);
         mUnk_19e8->mUnk_1010 = h;
         mUnk_19e8->mUnk_4da8 = a->mUnk_24;
@@ -2666,7 +2666,7 @@ s32 MapSnatch::vfunc_2() {
         case 1:
             a = 0;
             mUnk_1b01 = 0;
-            if (func_02020278((MenuClearChecker *) data_020f18c8) != 0) {
+            if (func_02020278(data_020f18c8) != 0) {
                 data_020f1908 = 1;
                 data_020f1904 = 1;
                 func_020202dc(data_020f18c8, 10);
@@ -2741,7 +2741,7 @@ s32 MapSnatch::vfunc_2() {
             break;
         case 3:
             mUnk_1b01 = 0;
-            if (func_02020278((MenuClearChecker *) data_020f18c8) != 0) {
+            if (func_02020278(data_020f18c8) != 0) {
                 func_020a5f58(data_020f4fb4, 0);
                 data_020f1908 = 1;
                 data_020f1904 = 0;
@@ -2855,12 +2855,12 @@ s32 MapSnatch::vfunc_2() {
                 } else if (mUnk_1cb4 == 16) {
                     c = q->vfunc_34();
                     d = q->vfunc_35();
-                    func_020273bc((CaptureLine *) mUnk_19e8, mUnk_1cb4, c, d);
+                    func_020273bc(mUnk_19e8, mUnk_1cb4, c, d);
                     mUnk_1b76 = 1;
                 } else {
                     c = q->vfunc_34();
                     d = q->vfunc_35();
-                    func_020273bc((CaptureLine *) mUnk_19e8, mUnk_1cb4, c, d);
+                    func_020273bc(mUnk_19e8, mUnk_1cb4, c, d);
                 }
                 mUnk_1ba2 = 40;
                 mUnk_1aec = 7;
@@ -3872,7 +3872,7 @@ void MapSnatch::vfunc_43(Unk0204efa8A *a) {
     s32 n;
     s32 k;
     if (a->mUnk_2e != 0) {
-        Vec3 v = *(Vec3 *) &mUnk_1b88;
+        Vec3 v = mUnk_1b88;
         for (e = 0; e < a->mUnk_2e; e++) {
             Unk02040018S s;
             Unk02003260A *p;
@@ -4440,7 +4440,7 @@ void MapMgr::func_020480ec(s32 a) {
             f[i] = z;
             for (j = 0; j < 5; j++) {
                 if (mUnk_6b6c[j].mUnk_60 != 0) {
-                    Vec3 v = *(Vec3 *) &(const Vec3 &) func_02053e88((u8 *) &mUnk_6b6c[j]);
+                    Vec3 v = (const Vec3 &) func_02053e88(&mUnk_6b6c[j]);
                     if (mUnk_6f1c[i]->vfunc_34(&v) != 0) {
                         f[i] = 1;
                         break;
@@ -4474,7 +4474,7 @@ void MapMgr::func_020480ec(s32 a) {
                 mUnk_6b6c[b].func_02053c00();
             }
         }
-        if (((ModeMgr *) data_020f18c8)->mUnk_14606 == 0 && (a & 2) != 0) {
+        if (data_020f18c8->mUnk_14606 == 0 && (a & 2) != 0) {
             for (b = 0; b < 4; b++) {
                 if (mUnk_6f1c[b] != 0) {
                     if (f[b] != 0 || mUnk_6f1c[b]->mUnk_1a64 != 2) {
@@ -4499,7 +4499,7 @@ void MapMgr::func_020480ec(s32 a) {
             }
         }
     }
-    func_020038c8(&mUnk_56b8, (u8 *) mUnk_6b6c, 5);
+    func_020038c8(&mUnk_56b8, mUnk_6b6c, 5);
 }
 
 void MapMgr::func_020480dc() {
@@ -4824,7 +4824,7 @@ s32 func_0204769c(MapMgr *a, s32 b, Map *c) {
     if (c != 0 && c->mUnk_1a2b != 0) {
         return 0xe100d;
     }
-    return *(s32 *) ((u8 *) a->mUnk_6f38 + b * 0x5c + 0x2c);
+    return a->mUnk_6f38[b].mUnk_2c;
 }
 
 void Map::vfunc_16(Vec3 *a) {
@@ -4958,7 +4958,7 @@ s32 MapSnatch::vfunc_25() {
 }
 
 Vec3 *MapSnatch::vfunc_17() {
-    return (Vec3 *) &mUnk_1b88;
+    return &mUnk_1b88;
 }
 
 s32 Map::vfunc_81(UnkStruct_020346f0 *a) {

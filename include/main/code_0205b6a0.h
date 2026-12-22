@@ -81,9 +81,7 @@ public:
     /* 10 */ s32 mUnk_10;
     /* 14 */ MapSpecialFgmPoint *mUnk_14;
     /* 18 */ Unk0205dbd4E mUnk_18[1];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
+    /* 3c */ Vec3 mUnk_3c;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ Unk0205dbd4C mUnk_50[4];

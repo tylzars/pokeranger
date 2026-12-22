@@ -923,7 +923,7 @@ struct Unk02003260P {
     /* 0x20 */ struct Unk02003260U *mUnk_20;
     /* 0x24 */ u8 pad_24[0x4];
     /* 0x28 */ s32 mUnk_28;
-    /* 0x2c */ u8 pad_2c[0x4];
+    /* 0x2c */ s32 mUnk_2c;
     /* 0x30 */ s32 mUnk_30;
     /* 0x34 */ s32 mUnk_34;
     /* 0x38 */ u8 pad_38[0x4];
@@ -1003,7 +1003,8 @@ inline void *operator new(unsigned long a, CharacterMgr *b) {
     return func_02003878(b);
 }
 Unk02003260A *func_020038b0(CharacterMgr *a);
-void func_020038c8(CharacterMgr *a, u8 *b, s32 c);
+class UnkStruct_02053f40;
+void func_020038c8(CharacterMgr *a, UnkStruct_02053f40 *b, s32 c);
 void func_020039e0(CharacterMgr *a, Unk02003260A *b);
 void func_02003a20(CharacterMgr *a, Unk02003260A *b);
 void func_02003a4c(CharacterMgr *a, Unk02003260A *b);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_020a5584.h"
 #include "types.h"
 
 Vec3 func_02047acc(int a, u32 b);
@@ -113,7 +114,7 @@ struct Unk020519ccV {
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 mUnk_2c[0x10];
+    /* 2c */ Unk020067acC mUnk_2c;
     /* 3c */ Unk02003260E mUnk_3c;
 };
 
@@ -806,9 +807,7 @@ public:
     /* 1b82 */ s16 mUnk_1b82;
     /* 1b84 */ s16 mUnk_1b84;
     /* 1b86 */ u8 pad_1b86[0x2];
-    /* 1b88 */ s32 mUnk_1b88;
-    /* 1b8c */ s32 mUnk_1b8c;
-    /* 1b90 */ s32 mUnk_1b90;
+    /* 1b88 */ Vec3 mUnk_1b88;
     /* 1b94 */ s32 mUnk_1b94;
     /* 1b98 */ s32 mUnk_1b98;
     /* 1b9c */ s32 mUnk_1b9c;

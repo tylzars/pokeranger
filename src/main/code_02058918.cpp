@@ -205,7 +205,7 @@ s32 func_0205978c(Unk02059db8E *a, Unk020519ccB *b, u32 c, Unk02059db8 *d, Unk02
             f = 1;
         }
         g = d->mUnk_10;
-        if ((u32) g >= a->mUnk_258) {
+        if (g >= a->mUnk_258) {
             f = 1;
         }
     }
@@ -248,7 +248,7 @@ s32 func_0205978c(Unk02059db8E *a, Unk020519ccB *b, u32 c, Unk02059db8 *d, Unk02
         b->mUnk_1e60[c].mUnk_28 = func_02003ce0(e);
         b->mUnk_1e60[c].mUnk_20 = e->mUnk_470;
         if (e->mUnk_468 != 0) {
-            e->mUnk_468->func_v8((Unk020067acC *) b->mUnk_1e60[c].mUnk_2c);
+            e->mUnk_468->func_v8(&b->mUnk_1e60[c].mUnk_2c);
         }
         return 1;
     }
@@ -387,7 +387,7 @@ void func_020592fc(Unk020519ccB *a, u32 b, Unk02003260A *c) {
     c->mUnk_46c = a->mUnk_1e60[b].mUnk_24;
     if (a->mUnk_1e60[b].mUnk_28 != 0) {
         func_02002770(data_020f1884, c, a->mUnk_1e60[b].mUnk_28);
-        c->mUnk_468->func_v9((Unk020067acC *) a->mUnk_1e60[b].mUnk_2c);
+        c->mUnk_468->func_v9(&a->mUnk_1e60[b].mUnk_2c);
     }
     c->mUnk_470 = a->mUnk_1e60[b].mUnk_20;
 }
@@ -416,7 +416,7 @@ Unk02003260A *func_020590e0(Unk02059db8E *a, Unk020519ccB *b, u32 c, Map *d, s32
         s.mUnk_2a = -1;
         s.mUnk_2c = -1;
         s.mUnk_28 = b->mUnk_1e60[c].mUnk_04;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player((Unk02003260D *) &s, (Unk02003260C *) d);
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&s, (Unk02003260C *) d);
     } else if (b->mUnk_1e60[c].mUnk_18 == 3) {
         Unk02040018S s;
         s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
@@ -482,7 +482,7 @@ void func_02058f54(Unk02059db8E *a, Unk020519ccB *b, Map *c) {
         if (k == -1) {
             func_020590e0(a, b, i, c, -1);
         } else if (k < 0x1000) {
-            if ((u32) k < a->mUnk_258) {
+            if (k < a->mUnk_258) {
                 p = &a->mUnk_254[k];
                 o = func_02007818(&p->mUnk_1c) != 0 ? p->mUnk_1c.mUnk_00 : z;
                 if (o != 0) {
@@ -629,7 +629,7 @@ Unk02003260A *func_02058c70(Unk02059db8E *a, s32 b) {
         for (; i < n; i++) {
             Unk02059db8 *q = &a->mUnk_264[i];
             Unk02059db8 *c = a->mUnk_264;
-            if (b == *(const s16 *) &q->mUnk_10) {
+            if (b == q->mUnk_10) {
                 r = func_02007818(&c[i].mUnk_1c) != 0 ? q->mUnk_1c.mUnk_00 : 0;
                 break;
             }

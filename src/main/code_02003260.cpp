@@ -209,14 +209,14 @@ void func_020039e0(CharacterMgr *a, Unk02003260A *b) {
     }
 }
 
-static inline s32 func_020038c8_inline(Unk02003260A *a, u8 *b) {
+static inline s32 func_020038c8_inline(Unk02003260A *a, UnkStruct_02053f40 *b) {
     Vec3 v;
     Vec3 w;
     Vec3 *p;
 
     p = a->vfunc_130();
     v = *p;
-    if (b[0x60] == 0) {
+    if (b->mUnk_60 == 0) {
         return 0;
     }
     v.y = 0;
@@ -229,7 +229,7 @@ static inline s32 func_020038c8_inline(Unk02003260A *a, u8 *b) {
     return 0;
 }
 
-void func_020038c8(CharacterMgr *a, u8 *b, s32 c) {
+void func_020038c8(CharacterMgr *a, UnkStruct_02053f40 *b, s32 c) {
     Unk02003260A *p;
     Unk02003260A *q;
     s32 i;
@@ -253,8 +253,8 @@ void func_020038c8(CharacterMgr *a, u8 *b, s32 c) {
         Unk02003260A *n = q->mUnk_37c;
         f = 0;
         for (i = 0; i < c; i++) {
-            if ((b + i * 0xbc)[0x60] != 0) {
-                if (func_020038c8_inline(q, b + i * 0xbc) != 0) {
+            if (b[i].mUnk_60 != 0) {
+                if (func_020038c8_inline(q, &b[i]) != 0) {
                     f = 1;
                     break;
                 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0201c184.h"
 #include "main/code_02003260.h"
 #include "main/code_020f4730.h"
 #include "main/code_020b2bfc.h"
@@ -104,7 +105,7 @@ struct Unk02048accF : public Unk0206f4cc {
 };
 
 struct Unk02048accO {
-    /* 00 */ s32 mUnk_00[6];
+    /* 00 */ Unk0201c184 mUnk_00[2];
 };
 
 struct Unk02048accN {
