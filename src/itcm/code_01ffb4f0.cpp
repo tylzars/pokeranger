@@ -129,57 +129,52 @@ static inline s32 func_01ffb8b4_inline(Unk02096248F *a) {
 }
 
 struct Unk01ffb8b4A {
-    u16 mUnk_00;
-    u16 mUnk_02;
-    s16 mUnk_04[4];
-    s16 mUnk_0c[4];
-};
-struct Unk01ffb8b4B {
     s16 mUnk_00[10];
 };
-struct Unk01ffb8b4C {
-    void *mUnk_00[3];
-    u16 mUnk_0c;
-    u16 mUnk_0e;
+
+struct Unk01ffb8b4B {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    union {
+        /* 0c */ Unk02096248D mUnk_0c;
+        /* 0c */ Unk01ffb8b4A mUnk_0cA;
+    };
+    /* 20 */ Unk02096248H mUnk_20;
 };
-// non-matching: frame, order: sub sp #36 vs #52: the two stack structs at sp+0 and sp+20 vs sp+12 and sp+32; 26 words
-// differ (first +0x4)
+
 extern "C" void func_01ffb8b4(MapBg *a) {
     s32 i;
     u32 h;
     if (a->mUnk_0c != 0) {
         for (i = 0; i < 16; i++) {
-            Unk02096248D v;
-            Unk01ffb8b4C w;
-            u32 p;
-            u32 q;
-            u32 r;
+            Unk01ffb8b4B t;
             if (a->mUnk_10.mUnk_00 != 0) {
-                p = a->mUnk_10.mUnk_14;
-                q = a->mUnk_10.mUnk_1c;
-                r = a->mUnk_10.mUnk_08;
-                *(Unk01ffb8b4A *) &v = *(Unk01ffb8b4A *) &a->mUnk_e4;
-                w.mUnk_00[0] = a->mUnk_64;
-                w.mUnk_00[1] = a->mUnk_68;
-                w.mUnk_00[2] = a->mUnk_60;
-                w.mUnk_0c = a->mUnk_10.mUnk_20;
-                w.mUnk_0e = a->mUnk_10.mUnk_10;
+                t.mUnk_00 = a->mUnk_10.mUnk_14;
+                t.mUnk_04 = a->mUnk_10.mUnk_1c;
+                t.mUnk_08 = a->mUnk_10.mUnk_08;
+                t.mUnk_0c = a->mUnk_e4;
+                t.mUnk_20.mUnk_00 = a->mUnk_64;
+                t.mUnk_20.mUnk_04 = a->mUnk_68;
+                t.mUnk_20.mUnk_08 = a->mUnk_60;
+                t.mUnk_20.mUnk_0c = a->mUnk_10.mUnk_20;
+                t.mUnk_20.mUnk_0e = a->mUnk_10.mUnk_10;
             } else {
-                p = (u32) a->mUnk_64;
-                q = (u32) a->mUnk_68;
-                r = (u32) a->mUnk_60;
-                *(Unk01ffb8b4A *) &v = *(Unk01ffb8b4A *) &a->mUnk_e4;
-                w.mUnk_00[0] = (void *) a->mUnk_10.mUnk_14;
-                w.mUnk_00[1] = (void *) a->mUnk_10.mUnk_1c;
-                w.mUnk_00[2] = (void *) a->mUnk_10.mUnk_08;
-                w.mUnk_0c = a->mUnk_10.mUnk_20;
-                w.mUnk_0e = a->mUnk_10.mUnk_10;
+                t.mUnk_00 = (u32) a->mUnk_64;
+                t.mUnk_04 = (u32) a->mUnk_68;
+                t.mUnk_08 = (u32) a->mUnk_60;
+                t.mUnk_0c = a->mUnk_e4;
+                t.mUnk_20.mUnk_00 = (void *) a->mUnk_10.mUnk_14;
+                t.mUnk_20.mUnk_04 = (void *) a->mUnk_10.mUnk_1c;
+                t.mUnk_20.mUnk_08 = (void *) a->mUnk_10.mUnk_08;
+                t.mUnk_20.mUnk_0c = a->mUnk_10.mUnk_20;
+                t.mUnk_20.mUnk_0e = a->mUnk_10.mUnk_10;
             }
-            a->mUnk_f8[i].mUnk_00 = p;
-            a->mUnk_f8[i].mUnk_04 = q;
-            a->mUnk_f8[i].mUnk_08 = r;
-            *(Unk01ffb8b4B *) &a->mUnk_f8[i].mUnk_0c = *(Unk01ffb8b4B *) &v;
-            a->mUnk_f8[i].mUnk_20 = *(Unk02096248H *) &w;
+            a->mUnk_f8[i].mUnk_00 = t.mUnk_00;
+            a->mUnk_f8[i].mUnk_04 = t.mUnk_04;
+            a->mUnk_f8[i].mUnk_08 = t.mUnk_08;
+            *(Unk01ffb8b4A *) &a->mUnk_f8[i].mUnk_0c = t.mUnk_0cA;
+            a->mUnk_f8[i].mUnk_20 = t.mUnk_20;
             if (!func_01ffb8b4_inline(a->mUnk_f8[i].mUnk_34)) {
                 h = func_02055d08((Unk02055b20B *) &a->mUnk_f8[(u32) i], a->mUnk_46,
                                   func_0201cf50((Unk0201cf50 *) a->mUnk_0c));
@@ -410,33 +405,38 @@ static inline Vec3 func_01ffc280_inline(Unk02003260C *a) {
     return a->mUnk_19ec;
 }
 
-// non-matching: frame, regs, order: mov r5, r0 at +0x8 vs mov r4, r0; the Vec3 copy at +0x90: sp+52 vs sp+36; the array
-// stores at +0xf0: sp+36 vs sp+48; loop counter r6 vs r5; 53 words differ (first +0x8)
 extern "C" s32 func_01ffc280(Unk02058450E *a, Vec3 *b, s32 c) {
     s32 j[2];
     s32 k[2];
-    s32 n[4];
-    Vec3 m;
-    s32 o;
-    if (a->mUnk_44 == 0) {
+    Unk02003260C *s = a->mUnk_44;
+    if (s == 0) {
         a->mUnk_44 = func_01ffc280_inline2(data_020f44bc, b);
+        s = a->mUnk_44;
     }
-    if (a->mUnk_44 == 0) {
+    if (s == 0) {
         return 0;
     }
-    Unk02003260C *s = a->mUnk_44;
-    m = func_01ffc280_inline(s);
+    Vec3 m = func_01ffc280_inline(s);
+    s32 n[4];
     j[0] = b->x - m.x;
     j[1] = b->z - m.z;
-    o = c + 0x800;
-    n[0] = (j[0] - o) >> 12;
-    n[1] = (j[1] - o) >> 12;
-    n[2] = (j[0] + o) >> 12;
-    n[3] = (j[1] + o) >> 12;
+    s32 x = j[0];
+    s32 z = j[1];
+    s32 x2 = j[0];
+    s32 z2 = j[1];
+    s32 o = c + 0x800;
+    x -= o;
+    z -= o;
+    x2 += o;
+    z2 += o;
+    n[0] = x >> 12;
+    n[1] = z >> 12;
+    n[2] = x2 >> 12;
+    n[3] = z2 >> 12;
     k[0] = j[0] >> 12;
     k[1] = j[1] >> 12;
-    Unk02058450M *r = s->mUnk_354;
     s32 t = 0;
+    Unk02058450M *r = s->mUnk_354;
     if (r != 0) {
         if (k[0] < 0) {
             k[0] = 0;

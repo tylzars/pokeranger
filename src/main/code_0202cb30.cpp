@@ -421,8 +421,6 @@ Pokemon::~Pokemon() {
     }
 }
 
-// non-matching: regs: the zero stored to mUnk_354, mUnk_626 and mUnk_65d is in r2 vs r5; the byte of mUnk_4b8 at +8
-// and the bytes read back are in r3 vs r2 and r1; the address of mUnk_4a4 is in r1 vs r2; 19 words differ (first +0xc8)
 void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     u32 i;
     Unk02045748 *q;
@@ -469,7 +467,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
             break;
         case 9:
             if (a->mUnk_4a0 != 1) {
-                a->mUnk_623 = 1;
+                a->mUnk_625 = 1;
             }
             break;
         case 27:

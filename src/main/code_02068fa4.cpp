@@ -13,12 +13,6 @@
 
 #pragma thumb off
 
-static inline s32 func_02068fa4_inline(s32 a, s32 b) {
-    return (((s64) a * b) + 0x800) >> 12;
-}
-
-// non-matching: regs, sched: ldr r3, [r7] and ldr sl, [r7, #4] at +0x19c vs ldr sl, [r7] and ldr r9, [r7, #4]; ldr
-// r9, [r7, #8] before the first smull vs ldr r2, [r7, #8] after the second smull; 21 words differ (first +0x19c)
 void func_02068fa4(Unk02068fa4 *p) {
     Unk02068fa4_B *q = &p->mUnk_3c;
     Unk020b2bfc *r = &data_020f44bc->mUnk_04;
@@ -61,15 +55,16 @@ void func_02068fa4(Unk02068fa4 *p) {
                     e->mUnk_44 &= ~1;
                 } else {
                     e->mUnk_44 |= 1;
-                    s32 a = q->mUnk_00;
-                    s32 b = q->mUnk_04;
+                    s32 x = q->mUnk_00;
+                    s32 y = q->mUnk_04;
+                    s32 z = q->mUnk_08;
                     s32 k = (q->mUnk_12 >> 4) * 2;
                     s32 c = data_020df688[k + 1];
                     s32 d = data_020df688[k];
-                    s32 x = a + func_02068fa4_inline(c, t);
-                    s32 z = q->mUnk_08 + func_02068fa4_inline(d, t);
+                    x += MUL_FIXED12_ROUNDED(c, t);
+                    z += MUL_FIXED12_ROUNDED(d, t);
                     e->mUnk_00 = x;
-                    e->mUnk_04 = b;
+                    e->mUnk_04 = y;
                     e->mUnk_08 = z;
                     t += 0x8000;
                 }

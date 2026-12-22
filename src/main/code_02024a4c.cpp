@@ -68,8 +68,6 @@ void func_02025a54(CaptureLine *a) {
     a->mUnk_e2bc = 0;
 }
 
-// non-matching: regs, order: the ldrh at +0xd4 into r0 vs r2; the add of i*3072 at +0xd8 into r1 vs r3; the ldrh at
-// +0xec from [r9, #22] vs [r8, #2]; 22 words differ (first +0xd0)
 void func_02025858(CaptureLine *a) {
     s32 i;
     for (i = 0; i < 5; i++) {

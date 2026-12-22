@@ -196,24 +196,23 @@ s32 func_020ca988(FSFile *a) {
     return 0;
 }
 
-// non-matching: size, frame: sub sp #228 vs #220; 8 bytes smaller; h and e in r4 and r5 vs r5 and r4 from +0x3c on;
-// the second sum p + (m + n): add r1, r7, r8 vs add r1, r9, r8 with mov r9, #0 first
 s32 func_020ca5c8(FSFile *a) {
     struct FSDirEntry b;
-    FSFile g;
+    Unk020ca5c8A g;
     FSArchive *c;
     FileCommandData *d;
-    u32 e;
     u32 h;
+    u32 e;
     u32 k;
     u32 m;
+    u32 o;
     u32 n;
     u8 *p;
     u32 q;
 
     c = a->mArc;
     d = &a->mArg;
-    func_020cbe2c(&g);
+    func_020cbe2c((FSFile *) &g);
     g.mArc = a->mArc;
     if (((a->mStat & 0x20) ? 1 : 0) != 0) {
         h = a->mProp.h.mOwnId;
@@ -227,19 +226,19 @@ s32 func_020ca5c8(FSFile *a) {
             m = 0;
             h = 0x10000;
             do {
-                func_020cadbc(&g, k);
+                func_020cadbc((FSFile *) &g, k);
                 if (k == 0) {
                     m = g.mPosition;
                 }
-                g.mArg.w.mUnk_00 = (u32) &b;
-                g.mArg.w.mUnk_04 = 1;
-                if (func_020ca33c(&g, 3) == 0) {
+                g.mArg.e.mEntry = &b;
+                g.mArg.e.mSkipString = 1;
+                if (func_020ca33c((FSFile *) &g, 3) == 0) {
                     do {
                         if (b.mUnk_0c == 0 && b.mUnk_00.w.mUnk_04 == e) {
                             h = g.mProp.h.mOwnId;
                             break;
                         }
-                    } while (func_020ca33c(&g, 3) == 0);
+                    } while (func_020ca33c((FSFile *) &g, 3) == 0);
                 }
                 if (h != 0x10000) {
                     break;
@@ -267,18 +266,18 @@ s32 func_020ca5c8(FSFile *a) {
         }
         k = h;
         if (h != 0) {
-            func_020cadbc(&g, h);
+            func_020cadbc((FSFile *) &g, h);
             do {
-                func_020cadbc(&g, g.mPosition);
-                g.mArg.w.mUnk_00 = (u32) &b;
-                g.mArg.w.mUnk_04 = 1;
-                if (func_020ca33c(&g, 3) == 0) {
+                func_020cadbc((FSFile *) &g, g.mPosition);
+                g.mArg.e.mEntry = &b;
+                g.mArg.e.mSkipString = 1;
+                if (func_020ca33c((FSFile *) &g, 3) == 0) {
                     do {
                         if (b.mUnk_0c != 0 && b.mUnk_00.h.mOwnId == k) {
                             m += b.mUnk_10 + 1;
                             break;
                         }
-                    } while (func_020ca33c(&g, 3) == 0);
+                    } while (func_020ca33c((FSFile *) &g, 3) == 0);
                 }
                 k = g.mProp.h.mOwnId;
             } while (k != 0);
@@ -294,7 +293,7 @@ s32 func_020ca5c8(FSFile *a) {
     if (d->b.mBufLen < q) {
         return 1;
     }
-    m = 0;
+    o = 0;
     if (c->mName <= 0xff) {
         n = 1;
     } else if (c->mName <= 0xff00) {
@@ -303,41 +302,42 @@ s32 func_020ca5c8(FSFile *a) {
         n = 3;
     }
     MI_CpuCopy8(c, p, n);
-    MI_CpuCopy8(data_020f11d8, p + (m + n), 2);
-    func_020cadbc(&g, h);
+    o += n;
+    MI_CpuCopy8(data_020f11d8, p + o, 2);
+    func_020cadbc((FSFile *) &g, h);
     if (e != 0x10000) {
-        g.mArg.w.mUnk_00 = (u32) &b;
-        g.mArg.w.mUnk_04 = 0;
-        if (func_020ca33c(&g, 3) == 0) {
+        g.mArg.e.mEntry = &b;
+        g.mArg.e.mSkipString = 0;
+        if (func_020ca33c((FSFile *) &g, 3) == 0) {
             do {
                 if (b.mUnk_0c == 0 && b.mUnk_00.w.mUnk_04 == e) {
                     break;
                 }
-            } while (func_020ca33c(&g, 3) == 0);
+            } while (func_020ca33c((FSFile *) &g, 3) == 0);
         }
         e = b.mUnk_10 + 1;
         MI_CpuCopy8(b.mUnk_14, p + q - e, e);
         q -= e;
     } else {
-        p[q - 1] = 0;
+        *(p + q - 1) = 0;
         q -= 1;
     }
     if (h != 0) {
         do {
-            func_020cadbc(&g, g.mPosition);
-            p[q - 1] = 0x2f;
+            func_020cadbc((FSFile *) &g, g.mPosition);
+            g.mArg.e.mEntry = &b;
+            g.mArg.e.mSkipString = 0;
+            *(p + q - 1) = 0x2f;
             q -= 1;
-            g.mArg.w.mUnk_00 = (u32) &b;
-            g.mArg.w.mUnk_04 = 0;
-            if (func_020ca33c(&g, 3) == 0) {
+            if (func_020ca33c((FSFile *) &g, 3) == 0) {
                 do {
                     if (b.mUnk_0c != 0 && b.mUnk_00.h.mOwnId == h) {
-                        h = b.mUnk_10;
-                        MI_CpuCopy8(b.mUnk_14, p + q - h, h);
-                        q -= h;
+                        n = b.mUnk_10;
+                        MI_CpuCopy8(b.mUnk_14, p + q - n, n);
+                        q -= n;
                         break;
                     }
-                } while (func_020ca33c(&g, 3) == 0);
+                } while (func_020ca33c((FSFile *) &g, 3) == 0);
             }
             h = g.mProp.h.mOwnId;
         } while (h != 0);

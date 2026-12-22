@@ -24,12 +24,14 @@ struct Unk02022808D {
 
 struct Unk02022808B {
     union {
-        /* 0x00 */ u16 mUnk_00;
-        /* 0x00 */ s16 mUnk_00_s;
-    };
-    union {
-        /* 0x02 */ u16 mUnk_02;
-        /* 0x02 */ s16 mUnk_02_s;
+        struct {
+            /* 0x00 */ u16 mUnk_00;
+            /* 0x02 */ u16 mUnk_02;
+        };
+        struct {
+            /* 0x00 */ s16 mUnk_00_s;
+            /* 0x02 */ s16 mUnk_02_s;
+        };
     };
     /* 0x04 */ Unk02022808D mUnk_04;
     /* 0x14 */ s32 mUnk_14;
