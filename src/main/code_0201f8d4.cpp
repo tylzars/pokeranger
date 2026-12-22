@@ -1,23 +1,62 @@
 #include "main/code_0201f8d4.h"
+#include "main/code_02003260.h"
+#include "main/code_020346f0.h"
+#include "main/code_020b6508.h"
+#include "main/code_02062280.h"
+#include "main/code_02020378.h"
+#include "main/code_02020388.h"
+#include "main/code_0206fd84.h"
 #include "registers.h"
 #include "code_020c3de4.h"
 #include "code_020bc990.h"
-#include "main/code_02003260.h"
 #include "main/code_02017a30.h"
 #include "main/code_02040018.h"
-#include "main/code_020b6508.h"
 #include "main/code_020147d4.h"
 #include "main/code_020a5c54.h"
 #include "main/code_02007bc4.h"
 #include "main/code_020a2fb4.h"
 #include "main/code_02001afc.h"
-#include "main/code_02020388.h"
-#include "main/code_02062280.h"
 #include "main/code_02017b34.h"
 #include "main/code_020a410c.h"
 #include "main/code_020a5584.h"
 #include "main/code_020b5bec.h"
 #include "code_020c1734.h"
+
+void func_0202017c(void *a, s32 b, s32 c) {
+    func_02020378(a, 0, 3);
+    func_02020388((s32) a, 0, 2, c, 0);
+    data_020f1900 = b;
+}
+
+void func_02020150(void *a, s32 b, s32 c) {
+    func_02020378(a, 0, 3);
+    func_02020388((s32) a, 0, 1, c, 0);
+    data_020f1900 = b;
+}
+
+void func_02020130(void *a, s32 b) {
+    func_02020378(a, 0, 4);
+    func_02020388((s32) a, 0, 2, 90, 0);
+}
+
+void func_02020114(void *a, s32 b) {
+    data_020f190c = b;
+    func_020b6714(data_020f5008, 40, data_020f190c);
+}
+
+void func_020200f4(s32 a, s32 b) {
+    data_020f190c |= b;
+    func_020b6714(data_020f5008, 40, data_020f190c);
+}
+
+s32 func_020200e8(UnkStruct_020f18c8 *a) {
+    return data_020f190c;
+}
+
+void func_020200cc(void *a, s32 b) {
+    data_020f1910 = b;
+    func_020b6714(data_020f5008, 0x2c, b);
+}
 
 void func_0202004c() {
     s32 i;
@@ -65,9 +104,21 @@ inline Unk020b63a0C::Unk020b63a0C() {
     func_020b6494(this);
 }
 
-static s32 data_020f1914[2];
+s32 data_020f1910;
+s32 data_020f190c;
+u8 data_020f1908;
+u8 data_020f1904;
+u8 data_020f1900;
 static s16 data_020e61bc = 0x7f;
 static s16 data_020e61b8 = 0x7f;
+static const u32 data_020dd314[16] = {
+    0xf8f8f8f8, 0xf8f8f8f8, 0xf9f9f9f8, 0xf9f9f9f9, 0xfafaf9f8, 0xfafafafa, 0xfbfaf9f8, 0xfbfbfbfb,
+    0xfbfaf9f8, 0xfcfcfcfc, 0xfbfaf9f8, 0xfdfdfdfc, 0xfbfaf9f8, 0xfefefdfc, 0xfbfaf9f8, 0xfffefdfc,
+};
+const s32 data_020dd300[5] = {1, 60, 60, 30, 30};
+static const u16 data_020dd2f0[8] = {0, 0x1ce7, 0x2d6b, 0x3def, 0x4e73, 0x5ef7, 0x6f7b, 0x7fff};
+static const u16 data_020dd2ec[2] = {0, 0};
+static s32 data_020f1914[2];
 static const u32 data_020dd354[256] = {
     0,          0,          0,          0,          0,          0,          0,          0xf8000000, 0,
     0,          0,          0,          0,          0,          0,          0xf8000000, 0,          0,
@@ -99,13 +150,6 @@ static const u32 data_020dd354[256] = {
     0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8,
     0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8,
 };
-static const u32 data_020dd314[16] = {
-    0xf8f8f8f8, 0xf8f8f8f8, 0xf9f9f9f8, 0xf9f9f9f9, 0xfafaf9f8, 0xfafafafa, 0xfbfaf9f8, 0xfbfbfbfb,
-    0xfbfaf9f8, 0xfcfcfcfc, 0xfbfaf9f8, 0xfdfdfdfc, 0xfbfaf9f8, 0xfefefdfc, 0xfbfaf9f8, 0xfffefdfc,
-};
-const s32 data_020dd300[5] = {1, 60, 60, 30, 30};
-static const u16 data_020dd2f0[8] = {0, 0x1ce7, 0x2d6b, 0x3def, 0x4e73, 0x5ef7, 0x6f7b, 0x7fff};
-static const u16 data_020dd2ec[2] = {0, 0};
 Unk020b63a0C data_020f191c;
 Unk020b63a0C data_020f1934;
 

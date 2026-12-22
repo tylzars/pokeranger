@@ -8300,8 +8300,8 @@ data_020eeee4 kind:data(any) addr:0x020eeee4 local
 data_020eef04 kind:data(any) addr:0x020eef04 local
 data_020eef24 kind:data(any) addr:0x020eef24 local
 .L_020ef022 kind:label(arm) addr:0x020ef022
-@6191 kind:data(any) addr:0x020ef08c local
-@6192 kind:data(any) addr:0x020ef094 local
+@6196 kind:data(any) addr:0x020ef08c local
+@6197 kind:data(any) addr:0x020ef094 local
 _ZTI23ScriptControlLookPlayer kind:data(any) addr:0x020ef0a0
 _ZTI22ScriptControlRandomDir kind:data(any) addr:0x020ef0ac
 _ZTI23ScriptControlRandomWalk kind:data(any) addr:0x020ef0b8
@@ -8646,9 +8646,9 @@ data_020f190c kind:bss addr:0x020f190c
 data_020f1910 kind:bss addr:0x020f1910
 data_020f1914 kind:bss addr:0x020f1914 local
 data_020f191c kind:bss addr:0x020f191c
-@2341 kind:bss addr:0x020f1928 local
+@3543 kind:bss addr:0x020f1928 local
 data_020f1934 kind:bss addr:0x020f1934
-@2340 kind:bss addr:0x020f1940 local
+@3542 kind:bss addr:0x020f1940 local
 data_020f194c kind:bss addr:0x020f194c
 data_020f1950 kind:bss addr:0x020f1950
 data_020f1954 kind:bss addr:0x020f1954

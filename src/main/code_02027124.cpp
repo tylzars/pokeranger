@@ -23,7 +23,6 @@
 #include "main/code_0206450c.h"
 #include "main/code_02006e80.h"
 #include "main/code_02028004.h"
-#include "main/code_020200e8.h"
 #include "main/code_02064494.h"
 #include "registers.h"
 #include "code_020d3510.h"
@@ -39,6 +38,7 @@
 #include "main/code_02026570.h"
 #include "main/code_020b2bb8.h"
 #include "main/code_02066e28.h"
+#include "main/code_0201f8d4.h"
 
 static const s32 data_020dd754[4] = {-0xc00, 0xc00, -0x1000, 0x1000};
 static const u16 data_020dd764[16] = {0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff,

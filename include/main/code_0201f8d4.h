@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
+
 #include "main/code_020346f0.h"
-#include "main/code_020200e8.h"
 #include "main/code_020203f8.h"
 
 struct Unk0202004c {
@@ -19,6 +19,7 @@ void func_0202004c();
 
 struct Unk020b63a0C;
 struct Unk020f4fb4;
+class UnkStruct_020f18c8;
 
 struct Unk0201fb7c {
     /* 00 */ s32 mUnk_00[2];
@@ -38,6 +39,13 @@ void func_0201ff7c(void *a, s32 b);
 void func_0201ff94(void *a, s32 b);
 void func_0201ffac(void *a);
 void func_0201ffbc(void *a);
+void func_020200cc(void *a, s32 b);
+s32 func_020200e8(UnkStruct_020f18c8 *a);
+void func_020200f4(s32 a, s32 b);
+void func_02020114(void *a, s32 b);
+void func_02020130(void *a, s32 b);
+void func_02020150(void *a, s32 b, s32 c);
+void func_0202017c(void *a, s32 b, s32 c);
 
 extern Unk020b63a0C data_020f1934;
 
@@ -46,3 +54,5 @@ extern Unk020f4fb4 *data_020f4fb4;
 extern u8 data_020f1900;
 extern u8 data_020f1904;
 extern u8 data_020f1908;
+extern s32 data_020f190c;
+extern s32 data_020f1910;

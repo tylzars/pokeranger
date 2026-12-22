@@ -875,22 +875,12 @@ src/main/code_0201dba4.cpp:
 // provisional: file name and boundaries
 src/main/code_0201f8d4.cpp:
     complete
-    .text       start:0x0201f8d4 end:0x020200cc
+    .text       start:0x0201f8d4 end:0x020201a8
     .init       start:0x020db55c end:0x020db598
     .ctor       start:0x020e3e40 end:0x020e3e44
     .rodata     start:0x020dd2ec end:0x020dd754
     .data       start:0x020e61b8 end:0x020e61c0
-    .bss        start:0x020f1914 end:0x020f194c
-
-// provisional: file name and boundaries
-src/main/code_020200cc.cpp:
-    complete
-    .text       start:0x020200cc end:0x020200e8
-
-// provisional: file name and boundaries
-src/main/code_020200e8.cpp:
-    complete
-    .text       start:0x020200e8 end:0x020201a8
+    .bss        start:0x020f1900 end:0x020f194c
 
 // provisional: file name and boundaries
 src/main/code_020201a8.cpp:
