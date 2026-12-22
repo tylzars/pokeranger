@@ -17,7 +17,7 @@ s32 WriteSaveDirectory(SaveStore *store) {
     s32 result;
     s32 offset;
     s32 secondOffset;
-    result = func_020b3b5c(store);
+    result = PrepareSaveDirectory(store);
     if (result != 0) {
         return result;
     }
@@ -39,24 +39,24 @@ struct SaveCopyHeaderWords {
 
 // Writes the header of one copy of a file and gives back the key its data is scrambled with
 s32 WriteSaveCopyHeader(SaveStore *store, u32 offset, u32 crc, u32 saveCount, u32 sequence, u32 *outKey, u16 hasData,
-                        Unk020b4058 *outHeader, ...) {
+                        SaveCopyHeader *outHeader, ...) {
     u8 timeOk;
-    Unk020b4058 header;
-    header.mUnk_00 = func_020b3c74(store);
-    header.mUnk_04 = crc;
-    timeOk = func_020b3bcc(store, (Unk020b3bccA *) &header.mUnk_0c, (Unk020b3bccB *) &header.mUnk_08);
+    SaveCopyHeader header;
+    header.mKey = MakeSaveScrambleKey(store);
+    header.mDataCrc = crc;
+    timeOk = GetPackedDateTime(store, (PackedDate *) &header.mDate, (PackedTime *) &header.mTime);
     if (timeOk == 0) {
         return 7;
     }
     if (sequence < ~1U) {
         sequence++;
     }
-    header.mUnk_10 = sequence;
+    header.mSequence = sequence;
     if (saveCount < 0xffff) {
         saveCount++;
     }
-    header.mUnk_0e = saveCount;
-    header.mUnk_14 = hasData;
+    header.mSaveCount = saveCount;
+    header.mHasData = hasData;
     if (outHeader != NULL) {
         *(SaveCopyHeaderWords *) outHeader = *(SaveCopyHeaderWords *) &header;
         *(SaveCopyHeaderWords *) outHeader;
@@ -68,16 +68,16 @@ s32 WriteSaveCopyHeader(SaveStore *store, u32 offset, u32 crc, u32 saveCount, u3
     return 0;
 }
 
-s32 WriteSaveCopyData(SaveStore *store, Unk020b3d7c *entry, void *data, u32 copy, u32 key, ...) {
+s32 WriteSaveCopyData(SaveStore *store, SaveFileEntry *entry, void *data, u32 copy, u32 key, ...) {
     s32 offset;
-    ScrambleData(store, key, entry->mUnk_24, data);
-    offset = entry->mUnk_20 + GetSaveCopyOffset(store, entry, copy, TRUE) + SAVE_COPY_HEADER_SIZE;
-    if (WriteCardBackup(gCardBackup, offset, data, entry->mUnk_24) == 0) {
+    ScrambleData(store, key, entry->mDataSize, data);
+    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE) + SAVE_COPY_HEADER_SIZE;
+    if (WriteCardBackup(gCardBackup, offset, data, entry->mDataSize) == 0) {
         return 5;
     }
-    if ((entry->mUnk_1c & SAVE_ENTRY_MIRRORED) != 0) {
-        offset = entry->mUnk_20 + GetSaveCopyOffset(store, entry, copy, FALSE);
-        if (WriteCardBackup(gCardBackup, offset, data, entry->mUnk_24) == 0) {
+    if ((entry->mFlags & SAVE_ENTRY_MIRRORED) != 0) {
+        offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, FALSE);
+        if (WriteCardBackup(gCardBackup, offset, data, entry->mDataSize) == 0) {
             return 5;
         }
     }
@@ -129,20 +129,20 @@ static inline CardBackup *GetBackupForPrimary(void) {
     return gCardBackup;
 }
 
-void WriteSaveCopyDataAsync(SaveStore *store, Unk020b3d7c *entry, void *data, u32 copy, u32 key, u8 writeDirectory,
+void WriteSaveCopyDataAsync(SaveStore *store, SaveFileEntry *entry, void *data, u32 copy, u32 key, u8 writeDirectory,
                             ...) {
     s32 offset;
     s32 size;
     store->mWriteJob.mOperation = 2;
-    offset = entry->mUnk_20 + GetSaveCopyOffset(store, entry, copy, TRUE) + SAVE_COPY_HEADER_SIZE;
-    if ((entry->mUnk_1c & SAVE_ENTRY_MIRRORED) != 0) {
+    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE) + SAVE_COPY_HEADER_SIZE;
+    if ((entry->mFlags & SAVE_ENTRY_MIRRORED) != 0) {
         store->mWriteJob.mMirrorData = (s32) data;
-        store->mWriteJob.mMirrorOffset = entry->mUnk_20 + GetSaveCopyOffset(store, entry, copy, FALSE);
-        store->mWriteJob.mMirrorSize = entry->mUnk_24;
+        store->mWriteJob.mMirrorOffset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, FALSE);
+        store->mWriteJob.mMirrorSize = entry->mDataSize;
     } else {
         store->mWriteJob.mMirrorSize = 0;
     }
-    size = entry->mUnk_24;
+    size = entry->mDataSize;
     if (writeDirectory != 0) {
         store->mWriteJob.mWriteDirectory = 1;
     } else {
@@ -155,35 +155,35 @@ void WriteSaveCopyDataAsync(SaveStore *store, Unk020b3d7c *entry, void *data, u3
 }
 
 // Picks the copy to overwrite: an empty one, or the one with the lowest sequence number
-s32 FindOldestSaveCopy(SaveStore *store, Unk020b3d7c *entry, u32 *outSaveCount, u32 *outCopy, u32 *outSequence, ...) {
+s32 FindOldestSaveCopy(SaveStore *store, SaveFileEntry *entry, u32 *outSaveCount, u32 *outCopy, u32 *outSequence, ...) {
     u32 newest = 0;
     u32 oldest = ~1U;
     u32 copy;
     s32 result;
-    Unk020b4058 header;
+    SaveCopyHeader header;
     u32 found = 0;
     u32 index;
-    for (index = 0; index < entry->mUnk_1e; index++) {
-        result = func_020b40e8(store, entry, &header, index);
+    for (index = 0; index < entry->mCopyCount; index++) {
+        result = ReadSaveCopyHeader(store, entry, &header, index);
         if (result == 0) {
-            if (header.mUnk_00 == 0) {
+            if (header.mKey == 0) {
                 oldest = 0;
                 copy = index;
                 found = 1;
             } else {
                 ScrambleCopyHeader(store, &header);
-                if (header.mUnk_14 != 1) {
+                if (header.mHasData != 1) {
                     oldest = 0;
                     copy = index;
                     found = 1;
                 } else {
-                    if (newest < header.mUnk_10) {
-                        newest = header.mUnk_10;
+                    if (newest < header.mSequence) {
+                        newest = header.mSequence;
                     }
-                    if (oldest > header.mUnk_10) {
-                        oldest = header.mUnk_10;
+                    if (oldest > header.mSequence) {
+                        oldest = header.mSequence;
                         copy = index;
-                        *outSaveCount = header.mUnk_0e;
+                        *outSaveCount = header.mSaveCount;
                         found = 1;
                     }
                 }
@@ -199,8 +199,8 @@ s32 FindOldestSaveCopy(SaveStore *store, Unk020b3d7c *entry, u32 *outSaveCount, 
     return result;
 }
 
-s32 WriteSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, void *data, u8 async, u8 holdTail, Unk020b4058 *outHeader,
-                       ...) {
+s32 WriteSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *data, u8 async, u8 holdTail,
+                       SaveCopyHeader *outHeader, ...) {
     s32 status;
     s32 offsetA;
     s32 offsetB;
@@ -213,9 +213,9 @@ s32 WriteSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, void *data, u8 asyn
     s32 offset;
     s32 writeResult;
     s32 dataResult;
-    status = func_020b4178(store, 0);
+    status = LoadSaveDirectory(store, 0);
     if (status != 0) {
-        status = func_020b4178(store, 1);
+        status = LoadSaveDirectory(store, 1);
         if (status != 0) {
             status = FormatSaveStore(store);
             if (status != 0) {
@@ -228,9 +228,9 @@ s32 WriteSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, void *data, u8 asyn
             return 5;
         }
     } else {
-        status = func_020b4178(store, 1);
+        status = LoadSaveDirectory(store, 1);
         if (status != 0) {
-            status = func_020b4178(store, 0);
+            status = LoadSaveDirectory(store, 0);
             if (status != 0) {
                 return status;
             }
@@ -244,8 +244,8 @@ s32 WriteSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, void *data, u8 asyn
     if (result != 0) {
         return result;
     }
-    crc = GetCRC16(0, data, entry->mUnk_24);
-    offset = entry->mUnk_20 + GetSaveCopyOffset(store, entry, copy, TRUE);
+    crc = GetCRC16(0, data, entry->mDataSize);
+    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE);
     writeResult = WriteSaveCopyHeader(store, offset, crc, saveCount, sequence, &key, 1, outHeader);
     if (writeResult != 0) {
         return 5;
@@ -256,7 +256,7 @@ s32 WriteSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, void *data, u8 asyn
             return dataResult;
         }
     } else if (holdTail != 0) {
-        func_020b3c88(store, entry, data, copy, key, FALSE);
+        WriteSaveCopyBodyAsync(store, entry, data, copy, key, FALSE);
         store->mTailCopy = copy;
     } else {
         WriteSaveCopyDataAsync(store, entry, data, copy, key, FALSE);
@@ -264,9 +264,9 @@ s32 WriteSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, void *data, u8 asyn
     return 0;
 }
 
-s32 WriteSaveTail(SaveStore *store, Unk020b3d7c *entry, void *data, ...) {
+s32 WriteSaveTail(SaveStore *store, SaveFileEntry *entry, void *data, ...) {
     s32 result;
-    result = func_020b3d04(store, entry, (u8 *) data, store->mTailCopy);
+    result = WriteSaveCopyTail(store, entry, (u8 *) data, store->mTailCopy);
     store->mTailCopy = SAVE_NO_TAIL_COPY;
     return result;
 }
@@ -306,22 +306,22 @@ void ScrambleWords(void *store, u32 key, u32 size, u32 *data, ...) {
     }
 }
 
-void ScrambleSaveDirectory(SaveStore *store, Unk020b3b5c *directory) {
+void ScrambleSaveDirectory(SaveStore *store, SaveDirectory *directory) {
     u32 size;
     u32 body;
     size = store->mDirectorySize - 16;
     body = (u32) directory + 16;
-    ScrambleWords(store, directory->mUnk_0c, size, (u32 *) body);
+    ScrambleWords(store, directory->mKey, size, (u32 *) body);
     store->mDirectoryScrambled = store->mDirectoryScrambled == 0;
 }
 
-u32 ScrambleCopyHeader(void *store, Unk020b4058 *header, ...) {
+u32 ScrambleCopyHeader(void *store, SaveCopyHeader *header, ...) {
     ScrambleStream stream;
     u32 count;
     u32 *word;
     u32 index;
-    SeedStream(&stream, header->mUnk_00);
-    word = &header->mUnk_04;
+    SeedStream(&stream, header->mKey);
+    word = &header->mDataCrc;
     count = 5;
     for (index = 0; index < count; index++) {
         *word ^= NextStreamWord(&stream);
@@ -383,22 +383,22 @@ s32 MountSaveStore(SaveStore *store, SaveStoreParams *params) {
     size = store->mEntryMax * SAVE_ENTRY_SIZE + SAVE_DIRECTORY_HEADER_SIZE;
     IdentifyCardBackup(gCardBackup, params->mBackupType);
     store->mDirectorySize = RoundUpToSector(store, size);
-    store->mDirectory = (Unk020b3b5c *) func_020b0e98(data_020f1870, 0, store->mDirectorySize);
-    result = func_020b4178(store, 0);
+    store->mDirectory = (SaveDirectory *) func_020b0e98(data_020f1870, 0, store->mDirectorySize);
+    result = LoadSaveDirectory(store, 0);
     if (result != 0) {
-        result = func_020b4178(store, 1);
+        result = LoadSaveDirectory(store, 1);
     }
     return result;
 }
 
-void ClearSaveFileEntry(void *store, Unk020b3d7c *entry) {
+void ClearSaveFileEntry(void *store, SaveFileEntry *entry) {
     func_020d342c(entry, 0, SAVE_ENTRY_SIZE);
-    entry->mUnk_00 = 0;
+    entry->mName = 0;
 }
 
 s32 FormatSaveStore(SaveStore *store) {
-    Unk020b3b5c *directory = store->mDirectory;
-    Unk020b3d7c *entries;
+    SaveDirectory *directory = store->mDirectory;
+    SaveFileEntry *entries;
     u32 index;
     s32 result;
     store->mDirectoryScrambled = 0;
@@ -406,10 +406,10 @@ s32 FormatSaveStore(SaveStore *store) {
         return 8;
     }
     CopyPaddedString(store, directory, store->mMagic, SAVE_MAGIC_SIZE);
-    CopyPaddedString(store, directory->mUnk_08, store->mTag, SAVE_TAG_SIZE);
+    CopyPaddedString(store, directory->mTag, store->mTag, SAVE_TAG_SIZE);
     directory->mUnk_1e = 0;
-    directory->mUnk_1c = store->mEntryMax;
-    directory->mUnk_1a = 0;
+    directory->mEntryMax = store->mEntryMax;
+    directory->mSaveCount = 0;
     entries = GetSaveFileEntries(store);
     for (index = 0; index < store->mEntryMax; index++) {
         ClearSaveFileEntry(store, &entries[index]);
@@ -418,11 +418,11 @@ s32 FormatSaveStore(SaveStore *store) {
     return result;
 }
 
-Unk020b3d7c *FindFreeSaveFileEntry(SaveStore *store, ...) {
-    Unk020b3d7c *entries = GetSaveFileEntries(store);
+SaveFileEntry *FindFreeSaveFileEntry(SaveStore *store, ...) {
+    SaveFileEntry *entries = GetSaveFileEntries(store);
     u32 index;
     for (index = 0; index < store->mEntryMax; index++) {
-        if (entries[index].mUnk_00 == 0) {
+        if (entries[index].mName == 0) {
             return &entries[index];
         }
     }
@@ -430,8 +430,8 @@ Unk020b3d7c *FindFreeSaveFileEntry(SaveStore *store, ...) {
 }
 
 s32 CreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data, u32 copies, u16 flags, u8 async,
-                        Unk020b4058 *outHeader, ...) {
-    Unk020b3d7c *entry;
+                        SaveCopyHeader *outHeader, ...) {
+    SaveFileEntry *entry;
     u32 span;
     u32 offset;
     u32 copy;
@@ -458,21 +458,21 @@ s32 CreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data
             return 11;
         }
         CopyPaddedString(store, entry, name, SAVE_NAME_SIZE);
-        entry->mUnk_1c = flags;
-        entry->mUnk_1e = copies;
-        entry->mUnk_20 = offset;
-        entry->mUnk_24 = size;
-        entry->mUnk_28 = span;
+        entry->mFlags = flags;
+        entry->mCopyCount = copies;
+        entry->mOffset = offset;
+        entry->mDataSize = size;
+        entry->mAreaSize = span;
         entry->mUnk_2c = 0;
         for (copy = 1; copy < copies; copy++) {
-            blockOffset = entry->mUnk_20 + GetSaveCopyOffset(store, entry, copy, TRUE);
+            blockOffset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE);
             result = WriteSaveCopyHeader(store, blockOffset, 0, 0, copy, &blankKey, 0, outHeader);
             if (result != 0) {
                 return result;
             }
         }
-        crc = GetCRC16(0, data, entry->mUnk_24);
-        firstOffset = entry->mUnk_20 + GetSaveCopyOffset(store, entry, 0, TRUE);
+        crc = GetCRC16(0, data, entry->mDataSize);
+        firstOffset = entry->mOffset + GetSaveCopyOffset(store, entry, 0, TRUE);
         writeResult = WriteSaveCopyHeader(store, firstOffset, crc, 0, copies, &key, 1, outHeader);
         if (writeResult != 0) {
             return writeResult;
@@ -493,13 +493,13 @@ s32 CreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data
     }
 }
 
-s32 EraseSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, ...) {
+s32 EraseSaveFileEntry(SaveStore *store, SaveFileEntry *entry, ...) {
     s32 offset;
     u32 key;
     s32 result;
     u32 copy;
-    for (copy = 0; copy < entry->mUnk_1e; copy++) {
-        offset = GetSaveCopyOffset(store, entry, copy, TRUE) + entry->mUnk_20;
+    for (copy = 0; copy < entry->mCopyCount; copy++) {
+        offset = GetSaveCopyOffset(store, entry, copy, TRUE) + entry->mOffset;
         result = WriteSaveCopyHeader(store, offset, 0, 0, copy, &key, 0, 0);
         if (result != 0) {
             return result;
@@ -508,8 +508,8 @@ s32 EraseSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, ...) {
     return 0;
 }
 
-Unk020b3d7c *FindSaveFileEntry(SaveStore *store, const char *name, ...) {
-    Unk020b3d7c *entries = GetSaveFileEntries(store);
+SaveFileEntry *FindSaveFileEntry(SaveStore *store, const char *name, ...) {
+    SaveFileEntry *entries = GetSaveFileEntries(store);
     u32 index;
     for (index = 0; index < store->mEntryMax; index++) {
         if (func_020d57d8(&entries[index], name, SAVE_NAME_SIZE) == 0) {
@@ -519,7 +519,7 @@ Unk020b3d7c *FindSaveFileEntry(SaveStore *store, const char *name, ...) {
     return NULL;
 }
 
-s32 IsWrongSaveMagic(SaveStore *store, Unk020b3b5c *directory, ...) {
+s32 IsWrongSaveMagic(SaveStore *store, SaveDirectory *directory, ...) {
     if (func_020d57d8(directory, store->mMagic, SAVE_MAGIC_SIZE) != 0) {
         return TRUE;
     }
@@ -539,7 +539,7 @@ u32 RoundUpToSector(void *store, u32 size, ...) {
     return size;
 }
 
-u32 ComputeSaveDirectoryCrc(SaveStore *store, Unk020b3b5c *directory, ...) {
+u32 ComputeSaveDirectoryCrc(SaveStore *store, SaveDirectory *directory, ...) {
     u32 size;
     u8 *body;
     u32 crc;
@@ -549,8 +549,8 @@ u32 ComputeSaveDirectoryCrc(SaveStore *store, Unk020b3b5c *directory, ...) {
     return crc;
 }
 
-Unk020b3b5c *GetSaveDirectory(SaveStore *store) {
-    Unk020b3b5c *directory = store->mDirectory;
+SaveDirectory *GetSaveDirectory(SaveStore *store) {
+    SaveDirectory *directory = store->mDirectory;
     if (directory != NULL) {
         if (store->mDirectoryScrambled != 0) {
             ScrambleSaveDirectory(store, directory);
@@ -560,23 +560,23 @@ Unk020b3b5c *GetSaveDirectory(SaveStore *store) {
     return NULL;
 }
 
-Unk020b3d7c *GetSaveFileEntries(SaveStore *store, ...) {
+SaveFileEntry *GetSaveFileEntries(SaveStore *store, ...) {
     u8 *entries = (u8 *) GetSaveDirectory(store);
     entries += SAVE_DIRECTORY_HEADER_SIZE;
-    return (Unk020b3d7c *) entries;
+    return (SaveFileEntry *) entries;
 }
 
 // Offset for a new file of size bytes, 0 when it does not fit
 u32 FindSaveSpace(SaveStore *store, u32 size, ...) {
-    Unk020b3d7c *entries;
+    SaveFileEntry *entries;
     u32 end;
     u32 fileEnd;
     u32 index;
     entries = GetSaveFileEntries(store);
     end = store->mDirectorySize * 2;
     for (index = 0; index < store->mEntryMax; index++) {
-        if (entries[index].mUnk_00 != 0) {
-            fileEnd = entries[index].mUnk_20 + entries[index].mUnk_28;
+        if (entries[index].mName != 0) {
+            fileEnd = entries[index].mOffset + entries[index].mAreaSize;
             if (fileEnd > end) {
                 if ((gCardBackup->mType != 0 ? CARD_GetBackupTotalSize() : 0) < fileEnd + size) {
                     return 0;
@@ -604,14 +604,14 @@ s32 GetSaveDirectoryCopyOffset(SaveStore *store, s32 copy, ...) {
     return offset;
 }
 
-s32 GetSaveCopyOffset(SaveStore *store, Unk020b3d7c *entry, s32 copy, u8 isMain, ...) {
+s32 GetSaveCopyOffset(SaveStore *store, SaveFileEntry *entry, s32 copy, u8 isMain, ...) {
     u32 blockSize;
     u32 copySpan;
     s32 offset;
-    blockSize = RoundUpToSector(store, entry->mUnk_24 + SAVE_COPY_HEADER_SIZE);
+    blockSize = RoundUpToSector(store, entry->mDataSize + SAVE_COPY_HEADER_SIZE);
     copySpan = blockSize;
-    if ((entry->mUnk_1c & SAVE_ENTRY_MIRRORED) != 0) {
-        copySpan += RoundUpToSector(store, entry->mUnk_24);
+    if ((entry->mFlags & SAVE_ENTRY_MIRRORED) != 0) {
+        copySpan += RoundUpToSector(store, entry->mDataSize);
     }
     switch (copy) {
         case 0:

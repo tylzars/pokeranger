@@ -8,8 +8,8 @@ struct Unk020b4998 {
     /* 80 */ s32 mUnk_80;
 };
 
-struct Unk020b4a14 {
-    /* 00 */ s32 mUnk_00[16];
+struct Matrix4x4 {
+    /* 00 */ s32 mValues[16];
 };
 
 extern "C" {
@@ -19,12 +19,13 @@ void IC_InvalidateAll(void);
 void DC_WaitWriteBufferEmpty(void);
 }
 
-void func_020b494c(void *a);
-void *func_020b4974(void *a);
-void func_020b4988(s32 a);
-void func_020b4998(Unk020b4998 *a);
-void func_020b49e0(HSN::CameraStd *a, Vec3 *b);
-void func_020b4a14(HSN::CameraStd *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, Unk020b4a14 *h);
+void func_020b494c(void *handler);
+void *func_020b4974(void *handler);
+void func_020b4988(s32 handler);
+void OnUserException(Unk020b4998 *context);
+void func_020b49e0(HSN::CameraStd *camera, Vec3 *position);
+void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far,
+                         Matrix4x4 *outMatrix);
 
 class UnkStruct_020b4d5cB : public HSN::CameraStd {
 public:

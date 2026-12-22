@@ -20,7 +20,7 @@ Unk020f4734 *func_02090c44(Unk020f4734 *a) {
     Unk020b4f84 g;
     u32 n;
     void *p;
-    Unk020b4f84B *q;
+    DataFileEntry *q;
     a->mUnk_00 = 0xa1;
     data_020f4734 = a;
     func_020b46d8(&f, "yakumono/yakumono_csv");
@@ -31,9 +31,9 @@ Unk020f4734 *func_02090c44(Unk020f4734 *a) {
     p = a->mUnk_10;
     func_020b5124(&g);
     func_020b5148(&g, p, n);
-    q = (Unk020b4f84B *) func_020b4fb0(&g, "kind_max");
+    q = (DataFileEntry *) func_020b4fb0(&g, "kind_max");
     if (q != 0) {
-        a->mUnk_00 = q->mUnk_00;
+        a->mUnk_00 = q->mOffset;
     }
     a->mUnk_04 = (Unk020f4734B *) func_020b4fb0(&g, "yakumono");
     a->mUnk_08 = func_020b4fb0(&g, "yakumonolist");

@@ -15,26 +15,26 @@ Unk02095d20 *func_02095d20(Unk02095d20 *a) {
 
 static inline void func_02095b20_inline(Unk020b51f8 *a, u32 b) {
     if (a->mUnk_08 != 0) {
-        func_020b51f8(a);
+        NopBlockHeap(a);
     }
     a->mUnk_00 = 0;
     a->mUnk_04 = b;
 }
 
 Unk02095b54 *func_02095c48(Unk02095b54 *a, u32 b) {
-    *(s32 *) &a->mUnk_0000.mUnk_00 = 0;
-    a->mUnk_0000.mUnk_04 = 0;
-    a->mUnk_0000.mUnk_08 = 0;
-    a->mUnk_0000.mUnk_0c = 0;
-    a->mUnk_0010.mUnk_00 = 0;
-    a->mUnk_0010.mUnk_04 = 0;
-    a->mUnk_0010.mUnk_08 = 0;
-    a->mUnk_0010.mUnk_0c = 0;
+    *(s32 *) &a->mUnk_0000.mStart = 0;
+    a->mUnk_0000.mEnd = 0;
+    a->mUnk_0000.mHead = 0;
+    a->mUnk_0000.mTail = 0;
+    a->mUnk_0010.mStart = 0;
+    a->mUnk_0010.mEnd = 0;
+    a->mUnk_0010.mHead = 0;
+    a->mUnk_0010.mTail = 0;
     func_02095b20_inline((Unk020b51f8 *) &a->mUnk_0000, b);
     func_02095b20_inline((Unk020b51f8 *) &a->mUnk_0010, 512);
     Unk020b5214B *q = a->mUnk_0020;
     for (s32 i = 0; i < 512; i++, q++) {
-        func_020b5354(&a->mUnk_0010, q, 1, 1);
+        AllocHeapBlockFromStart(&a->mUnk_0010, q, 1, 1);
     }
     Unk02095b54B *p = a->mUnk_2820;
     for (s32 i = 0; i < 512; i++, p++) {
@@ -50,7 +50,7 @@ Unk02095b54 *func_02095c48(Unk02095b54 *a, u32 b) {
 #pragma thumb off
 
 Unk02095b54B *func_02095b9c(Unk02095b54 *a, u32 b, u32 c) {
-    Unk020b5214B *x = a->mUnk_0010.mUnk_08;
+    Unk020b5214B *x = a->mUnk_0010.mHead;
     Unk020b5214B *y;
     Unk02095b54B *p;
     s32 i;
@@ -58,8 +58,8 @@ Unk02095b54B *func_02095b9c(Unk02095b54 *a, u32 b, u32 c) {
     if (x == 0) {
         return 0;
     }
-    func_020b54bc(x);
-    y = func_020b5354(&a->mUnk_0000, x, b, c);
+    RemoveHeapBlock(x);
+    y = AllocHeapBlockFromStart(&a->mUnk_0000, x, b, c);
     if (y != 0) {
         p = a->mUnk_2820;
         for (i = 0; i < 512; i++) {
@@ -72,15 +72,15 @@ Unk02095b54B *func_02095b9c(Unk02095b54 *a, u32 b, u32 c) {
     } else {
         func_02095b14((Unk020b51f8 *) a);
     }
-    func_020b5354(&a->mUnk_0010, x, 1, 1);
+    AllocHeapBlockFromStart(&a->mUnk_0010, x, 1, 1);
     return 0;
 }
 
 void func_02095b54(Unk02095b54 *a, Unk020b5214B **b) {
     if (b != 0) {
         if (*b != 0) {
-            func_020b54bc(*b);
-            func_020b5354(&a->mUnk_0010, *b, 1, 1);
+            RemoveHeapBlock(*b);
+            AllocHeapBlockFromStart(&a->mUnk_0010, *b, 1, 1);
         }
         *b = 0;
     }
@@ -91,7 +91,7 @@ void func_02095b54(Unk02095b54 *a, Unk020b5214B **b) {
 
 void func_02095b20(Unk020b51f8 *a, u32 b) {
     if (a->mUnk_08 != 0) {
-        func_020b51f8(a);
+        NopBlockHeap(a);
     }
     a->mUnk_00 = 0;
     a->mUnk_04 = b;
@@ -101,6 +101,6 @@ void func_02095b20(Unk020b51f8 *a, u32 b) {
 #pragma thumb off
 
 void func_02095b14(Unk020b51f8 *a) {
-    func_020b51f8(a);
+    NopBlockHeap(a);
 }
 #pragma thumb on

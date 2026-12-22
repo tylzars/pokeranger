@@ -7,9 +7,9 @@ struct Unk0201cf54 {
     Unk0201cf54();
     ~Unk0201cf54();
 
-    /* 0x000 */ Unk020b5214 mFirstRange;
-    /* 0x010 */ Unk020b5214 mSecondRange;
-    /* 0x020 */ Unk020b5214 mFreeNodes;
+    /* 0x000 */ BlockHeap mFirstRange;
+    /* 0x010 */ BlockHeap mSecondRange;
+    /* 0x020 */ BlockHeap mFreeNodes;
     /* 0x030 */ Unk020b5214B mNodes[32];
     /* 0x2b0 */ Unk020b5214B *mBlocks[32];
 };

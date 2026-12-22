@@ -54,9 +54,9 @@ public:
 
     /* 0x04 */ Unk02095d48B *mUnk_04;
     /* 0x08 */ Unk02095d48B *mUnk_08;
-    /* 0x0c */ Unk020b5214 mUnk_0c;
-    /* 0x1c */ Unk020b5214 mUnk_1c;
-    /* 0x2c */ Unk020b5214 mUnk_2c;
+    /* 0x0c */ BlockHeap mUnk_0c;
+    /* 0x1c */ BlockHeap mUnk_1c;
+    /* 0x2c */ BlockHeap mUnk_2c;
 };
 
 void func_02095df8(Unk02095df8 *a, Unk02095d48B *b);
@@ -86,9 +86,9 @@ public:
 
     /* 0004 */ s32 mUnk_0004;
     /* 0008 */ s32 mUnk_0008;
-    /* 000c */ Unk020b5214 mUnk_000c;
-    /* 001c */ Unk020b5214 mUnk_001c;
-    /* 002c */ Unk020b5214 mUnk_002c;
+    /* 000c */ BlockHeap mUnk_000c;
+    /* 001c */ BlockHeap mUnk_001c;
+    /* 002c */ BlockHeap mUnk_002c;
     /* 003c */ Unk020b5214B mUnk_003c[128];
     /* 0a3c */ Unk02096064B mUnk_0a3c[128];
     /* 1a3c */ Unk02096064C mUnk_1a3c[128];

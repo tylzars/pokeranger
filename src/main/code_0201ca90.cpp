@@ -148,11 +148,11 @@ void func_0201ca90(Unk0201c9c4 *allocator, u32 b, u32 c, u32 d, u32 e, u32 f, u3
             u32 z;
             z = v4[x];
             y = v3[x];
-            if (allocator->mRanges[x].mUnk_08 != 0) {
-                func_020b51f8((Unk020b51f8 *) &allocator->mRanges[x]);
+            if (allocator->mRanges[x].mHead != 0) {
+                NopBlockHeap((Unk020b51f8 *) &allocator->mRanges[x]);
             }
-            allocator->mRanges[x].mUnk_00 = y;
-            allocator->mRanges[x].mUnk_04 = z;
+            allocator->mRanges[x].mStart = y;
+            allocator->mRanges[x].mEnd = z;
         }
     }
 }

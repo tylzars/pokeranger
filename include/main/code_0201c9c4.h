@@ -15,9 +15,9 @@ struct Unk0201c9c4 {
     /* 0x000 */ u32 mRegionStarts[8];
     /* 0x020 */ signed char mRegionRanges[8];
     /* 0x028 */ u8 mRegionFromStart[8];
-    /* 0x030 */ Unk020b5214 mRanges[8];
+    /* 0x030 */ BlockHeap mRanges[8];
     /* 0x0b0 */ Unk020b5214B mNodes[128];
-    /* 0xab0 */ Unk020b5214 mFreeNodes;
+    /* 0xab0 */ BlockHeap mFreeNodes;
     /* 0xac0 */ Unk0201c9c4B mBlocks[128];
 };
 

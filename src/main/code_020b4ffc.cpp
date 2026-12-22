@@ -3,72 +3,73 @@
 #pragma thumb on
 
 #pragma optimization_level 0
-void func_020b5124(Unk020b4f84 *a) {
-    a->mUnk_20 = 0;
-    a->mUnk_24 = 0;
-    a->mUnk_28 = 0;
-    a->mUnk_2c = 0;
-    a->mUnk_30 = 0;
-    a->mUnk_34 = 0;
-    a->mUnk_38 = 0;
+void func_020b5124(Unk020b4f84 *dataFile) {
+    dataFile->mUnk_20 = NULL;
+    dataFile->mUnk_24 = NULL;
+    dataFile->mUnk_28 = NULL;
+    dataFile->mUnk_2c = 0;
+    dataFile->mUnk_30 = NULL;
+    dataFile->mUnk_34 = NULL;
+    dataFile->mUnk_38 = NULL;
 }
 
-void func_020b4ffc(Unk020b4f84 *a) {
-    u32 i;
-    u32 p;
-    u32 t;
-    u8 *s;
-    u8 *d;
-    s32 j;
-    s32 k;
-    u32 l;
-    u32 v;
-    u32 t2;
-    u8 *s2;
-    u8 *d2;
-    s32 j2;
-    u8 *q;
-    s32 k2;
-    for (i = 0; i < a->mUnk_08; i++) {
-        p = (u32) (a->mUnk_24 + a->mUnk_30[i]);
-        if ((p & 3) != 0) {
-            s = (u8 *) p;
-            d = (u8 *) &t;
-            for (j = 0; j < 4; j++) {
-                d[j] = s[j];
+// Turns stored offsets into pointers and zeroes every link of the listed chains.
+void RelocateDataFile(Unk020b4f84 *dataFile) {
+    u32 index;
+    u32 slot;
+    u32 word;
+    u8 *source;
+    u8 *dest;
+    s32 byteIndex;
+    s32 storeIndex;
+    u32 chain;
+    u32 next;
+    u32 linkWord;
+    u8 *linkSource;
+    u8 *linkDest;
+    s32 linkByte;
+    u8 *link;
+    s32 zeroByte;
+    for (index = 0; index < dataFile->mUnk_08; index++) {
+        slot = (u32) (dataFile->mUnk_24 + dataFile->mUnk_30[index]);
+        if ((slot & 3) != 0) {
+            source = (u8 *) slot;
+            dest = (u8 *) &word;
+            for (byteIndex = 0; byteIndex < 4; byteIndex++) {
+                dest[byteIndex] = source[byteIndex];
             }
-            t = t + (u32) a->mUnk_24;
-            for (k = 0; k < 4; k++) {
-                s[k] = d[k];
+            word = word + (u32) dataFile->mUnk_24;
+            for (storeIndex = 0; storeIndex < 4; storeIndex++) {
+                source[storeIndex] = dest[storeIndex];
             }
         } else {
-            *(u32 *) p += (u32) a->mUnk_24;
+            *(u32 *) slot += (u32) dataFile->mUnk_24;
         }
     }
-    for (l = 0; l < a->mUnk_10; l++) {
-        q = a->mUnk_24 + a->mUnk_38[l].mUnk_00;
+    for (chain = 0; chain < dataFile->mUnk_10; chain++) {
+        link = dataFile->mUnk_24 + dataFile->mUnk_38[chain].mOffset;
         while (1) {
-            if (((u32) q & 3) != 0) {
-                s2 = q;
-                d2 = (u8 *) &t2;
-                for (j2 = 0; j2 < 4; j2++) {
-                    d2[j2] = s2[j2];
+            if (((u32) link & 3) != 0) {
+                linkSource = link;
+                linkDest = (u8 *) &linkWord;
+                for (linkByte = 0; linkByte < 4; linkByte++) {
+                    linkDest[linkByte] = linkSource[linkByte];
                 }
-                v = t2;
-                for (k2 = 0; k2 < 4; k2++) {
-                    s2[k2] = 0;
+                next = linkWord;
+                for (zeroByte = 0; zeroByte < 4; zeroByte++) {
+                    linkSource[zeroByte] = 0;
                 }
-                if (v == (u32) -1) {
+                if (next == (u32) -1) {
                     break;
                 }
-                q = a->mUnk_24 + v;
+                link = dataFile->mUnk_24 + next;
             } else {
-                v = *(u32 *) q;
-                *(u32 *) q = 0;
-                if (v == (u32) -1) {
+                next = *(u32 *) link;
+                *(u32 *) link = 0;
+                if (next == (u32) -1) {
                     break;
                 }
-                q = a->mUnk_24 + v;
+                link = dataFile->mUnk_24 + next;
             }
         }
     }

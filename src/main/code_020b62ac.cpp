@@ -4,94 +4,94 @@
 
 #pragma thumb off
 
-void func_020b64ec(Unk020b5504B *a, Unk020b5214B *b) {
-    a->mUnk_04 = b;
-    a->mUnk_00 = 0;
-    a->mUnk_0c = 0;
-    a->mUnk_08 = 0;
-    a->mUnk_10 = 0;
+void InitVramRef(Unk020b5504B *ref, Unk020b5214B *block) {
+    ref->mUnk_04 = block;
+    ref->mUnk_00 = 0;
+    ref->mUnk_0c = NULL;
+    ref->mUnk_08 = NULL;
+    ref->mUnk_10 = 0;
 }
 
-u32 func_020b64cc(Unk020b5504B *a) {
-    if (a->mUnk_00 < 0xffff) {
-        a->mUnk_00 = a->mUnk_00 + 1;
+u32 func_020b64cc(Unk020b5504B *ref) {
+    if (ref->mUnk_00 < 0xffff) {
+        ref->mUnk_00 = ref->mUnk_00 + 1;
     }
-    return a->mUnk_00;
+    return ref->mUnk_00;
 }
 
-u32 func_020b64b4(Unk020b5504B *a) {
-    if (a->mUnk_00 != 0) {
-        a->mUnk_00 = a->mUnk_00 - 1;
+u32 RemoveVramRefUse(Unk020b5504B *ref) {
+    if (ref->mUnk_00 != 0) {
+        ref->mUnk_00 = ref->mUnk_00 - 1;
     }
-    return a->mUnk_00;
+    return ref->mUnk_00;
 }
 
-void func_020b6494(Unk020b6494 *a) {
-    a->mUnk_00 = 0;
-    a->mUnk_04 = 0;
-    a->mUnk_08 = 0;
-    a->mUnk_00 = a->mUnk_00 | 1;
-}
-#pragma thumb on
-
-#pragma thumb off
-
-Unk02007558 *func_020b6480(Unk02007558 *a) {
-    func_020b6468(a);
-    return a;
+void func_020b6494(Unk020b6494 *handle) {
+    handle->mUnk_00 = 0;
+    handle->mUnk_04 = NULL;
+    handle->mUnk_08 = NULL;
+    handle->mUnk_00 = handle->mUnk_00 | 1;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void func_020b6468(Unk02007558 *a) {
-    func_020b641c((Unk020b6494 *) a);
-    func_020b63d0((Unk020b6494 *) a);
+Unk02007558 *func_020b6480(Unk02007558 *handle) {
+    func_020b6468(handle);
+    return handle;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void func_020b641c(Unk020b6494 *a) {
-    if (a->mUnk_04 == 0) {
+void func_020b6468(Unk02007558 *handle) {
+    func_020b641c((Unk020b6494 *) handle);
+    func_020b63d0((Unk020b6494 *) handle);
+}
+#pragma thumb on
+
+#pragma thumb off
+
+void func_020b641c(Unk020b6494 *handle) {
+    if (handle->mUnk_04 == NULL) {
         return;
     }
-    if (func_020b64b4(a->mUnk_04) == 0) {
-        func_020b5848(data_020f5004, a->mUnk_04);
+    if (RemoveVramRefUse(handle->mUnk_04) == 0) {
+        ReleaseTextureRef(data_020f5004, handle->mUnk_04);
     }
-    a->mUnk_04 = 0;
-    a->mUnk_00 &= ~4;
+    handle->mUnk_04 = NULL;
+    handle->mUnk_00 &= ~4;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void func_020b63d0(Unk020b6494 *a) {
-    if (a->mUnk_08 == 0) {
+void func_020b63d0(Unk020b6494 *handle) {
+    if (handle->mUnk_08 == NULL) {
         return;
     }
-    if (func_020b64b4(a->mUnk_08) == 0) {
-        func_020b567c(data_020f5004, a->mUnk_08);
+    if (RemoveVramRefUse(handle->mUnk_08) == 0) {
+        ReleasePaletteRef(data_020f5004, handle->mUnk_08);
     }
-    a->mUnk_08 = 0;
-    a->mUnk_00 &= ~8;
+    handle->mUnk_08 = NULL;
+    handle->mUnk_00 &= ~8;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-u32 func_020b63b8(Unk020b63a0 *a) {
-    Unk020b5504B *p = a->mUnk_04;
-    if (p != 0) {
-        return p->mUnk_04->mUnk_00;
+u32 func_020b63b8(Unk020b63a0 *handle) {
+    Unk020b5504B *ref = handle->mUnk_04;
+    if (ref != NULL) {
+        return ref->mUnk_04->mUnk_00;
     }
     return 0;
 }
 
-u32 func_020b63a0(Unk020b63a0 *a) {
-    Unk020b5504B *p = a->mUnk_08;
-    if (p != 0) {
-        return p->mUnk_04->mUnk_00;
+u32 func_020b63a0(Unk020b63a0 *handle) {
+    Unk020b5504B *ref = handle->mUnk_08;
+    if (ref != NULL) {
+        return ref->mUnk_04->mUnk_00;
     }
     return 0;
 }
@@ -99,39 +99,39 @@ u32 func_020b63a0(Unk020b63a0 *a) {
 
 #pragma thumb off
 
-u32 func_020b62ac(Unk020b62ac *a, u32 b, u32 c) {
-    Unk020b5504B *n;
-    if ((a->mUnk_00 & 0x20) == 0) {
-        if (c > 0x80) {
-            c = 0x80;
+u32 func_020b62ac(Unk020b62ac *handle, u32 textureSize, u32 paletteSize) {
+    Unk020b5504B *ref;
+    if ((handle->mUnk_00 & 0x20) == 0) {
+        if (paletteSize > 0x80) {
+            paletteSize = 0x80;
         }
     }
-    func_020b6468((Unk02007558 *) a);
-    if (b != 0 && a->mUnk_04 == 0) {
-        if ((a->mUnk_00 & 1) != 0) {
-            n = func_020b5958(data_020f5004, b);
+    func_020b6468((Unk02007558 *) handle);
+    if (textureSize != 0 && handle->mUnk_04 == NULL) {
+        if ((handle->mUnk_00 & 1) != 0) {
+            ref = func_020b5958(data_020f5004, textureSize);
         } else {
-            n = func_020b589c(data_020f5004, b);
+            ref = func_020b589c(data_020f5004, textureSize);
         }
-        if (n == 0) {
-            return 0;
+        if (ref == NULL) {
+            return FALSE;
         }
-        a->mUnk_04 = n;
-        func_020b64cc(n);
+        handle->mUnk_04 = ref;
+        func_020b64cc(ref);
     }
-    if (c != 0 && a->mUnk_08 == 0) {
-        if ((a->mUnk_00 & 1) != 0) {
-            n = func_020b578c(data_020f5004, c);
+    if (paletteSize != 0 && handle->mUnk_08 == NULL) {
+        if ((handle->mUnk_00 & 1) != 0) {
+            ref = func_020b578c(data_020f5004, paletteSize);
         } else {
-            n = func_020b56d0(data_020f5004, c);
+            ref = func_020b56d0(data_020f5004, paletteSize);
         }
-        if (n == 0) {
-            return 0;
+        if (ref == NULL) {
+            return FALSE;
         }
-        a->mUnk_08 = n;
-        func_020b64cc(n);
+        handle->mUnk_08 = ref;
+        func_020b64cc(ref);
     }
-    a->mUnk_00 |= 2;
-    return 1;
+    handle->mUnk_00 |= 2;
+    return TRUE;
 }
 #pragma thumb on

@@ -13,8 +13,8 @@ struct Unk02095b54B {
 };
 
 struct Unk02095b54 {
-    /* 0x0000 */ Unk020b5214 mUnk_0000;
-    /* 0x0010 */ Unk020b5214 mUnk_0010;
+    /* 0x0000 */ BlockHeap mUnk_0000;
+    /* 0x0010 */ BlockHeap mUnk_0010;
     /* 0x0020 */ Unk020b5214B mUnk_0020[512];
     /* 0x2820 */ Unk02095b54B mUnk_2820[512];
 };

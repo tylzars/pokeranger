@@ -16,9 +16,9 @@
 #define SAVE_JOB_WRITING 2
 #define SAVE_JOB_WRITING_MIRROR 3
 #define SAVE_JOB_FAILED 4
-struct Unk020b3b5c;
-struct Unk020b3d7c;
-struct Unk020b4058;
+struct SaveDirectory;
+struct SaveFileEntry;
+struct SaveCopyHeader;
 struct SaveStore;
 
 struct SaveStoreParams {
@@ -46,33 +46,33 @@ CardBackup *func_020b2e34(CardBackup *backup);
 void FinishCardBackupWrite(void *arg);
 void *CopyPaddedString(void *store, void *dest, const char *source, u32 size, ...);
 s32 GetSaveStoreStatus(SaveStore *store);
-s32 GetSaveCopyOffset(SaveStore *store, Unk020b3d7c *entry, s32 copy, u8 isMain, ...);
+s32 GetSaveCopyOffset(SaveStore *store, SaveFileEntry *entry, s32 copy, u8 isMain, ...);
 s32 GetSaveDirectoryCopyOffset(SaveStore *store, s32 copy, ...);
 u32 FindSaveSpace(SaveStore *store, u32 size, ...);
-Unk020b3d7c *GetSaveFileEntries(SaveStore *store, ...);
-Unk020b3b5c *GetSaveDirectory(SaveStore *store);
-u32 ComputeSaveDirectoryCrc(SaveStore *store, Unk020b3b5c *directory, ...);
+SaveFileEntry *GetSaveFileEntries(SaveStore *store, ...);
+SaveDirectory *GetSaveDirectory(SaveStore *store);
+u32 ComputeSaveDirectoryCrc(SaveStore *store, SaveDirectory *directory, ...);
 u32 RoundUpToSector(void *store, u32 size, ...);
-s32 IsWrongSaveMagic(SaveStore *store, Unk020b3b5c *directory, ...);
-Unk020b3d7c *FindSaveFileEntry(SaveStore *store, const char *name, ...);
-s32 EraseSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, ...);
+s32 IsWrongSaveMagic(SaveStore *store, SaveDirectory *directory, ...);
+SaveFileEntry *FindSaveFileEntry(SaveStore *store, const char *name, ...);
+s32 EraseSaveFileEntry(SaveStore *store, SaveFileEntry *entry, ...);
 s32 CreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data, u32 copies, u16 flags, u8 async,
-                        Unk020b4058 *outHeader, ...);
-Unk020b3d7c *FindFreeSaveFileEntry(SaveStore *store, ...);
+                        SaveCopyHeader *outHeader, ...);
+SaveFileEntry *FindFreeSaveFileEntry(SaveStore *store, ...);
 s32 FormatSaveStore(SaveStore *store);
-void ClearSaveFileEntry(void *store, Unk020b3d7c *entry);
+void ClearSaveFileEntry(void *store, SaveFileEntry *entry);
 s32 MountSaveStore(SaveStore *store, SaveStoreParams *params);
 SaveStore *ReleaseSaveStore(SaveStore *store);
 SaveStore *InitSaveStore(SaveStore *store);
 u32 ScrambleData(void *store, u32 key, u32 size, void *data, ...);
-u32 ScrambleCopyHeader(void *store, Unk020b4058 *header, ...);
-void ScrambleSaveDirectory(SaveStore *store, Unk020b3b5c *directory);
+u32 ScrambleCopyHeader(void *store, SaveCopyHeader *header, ...);
+void ScrambleSaveDirectory(SaveStore *store, SaveDirectory *directory);
 void ScrambleWords(void *store, u32 key, u32 size, u32 *data, ...);
-s32 WriteSaveTail(SaveStore *store, Unk020b3d7c *entry, void *data, ...);
-s32 WriteSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, void *data, u8 async, u8 holdTail, Unk020b4058 *outHeader,
-                       ...);
-s32 FindOldestSaveCopy(SaveStore *store, Unk020b3d7c *entry, u32 *outSaveCount, u32 *outCopy, u32 *outSequence, ...);
-void WriteSaveCopyDataAsync(SaveStore *store, Unk020b3d7c *entry, void *data, u32 copy, u32 key, u8 writeDirectory,
+s32 WriteSaveTail(SaveStore *store, SaveFileEntry *entry, void *data, ...);
+s32 WriteSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *data, u8 async, u8 holdTail,
+                       SaveCopyHeader *outHeader, ...);
+s32 FindOldestSaveCopy(SaveStore *store, SaveFileEntry *entry, u32 *outSaveCount, u32 *outCopy, u32 *outSequence, ...);
+void WriteSaveCopyDataAsync(SaveStore *store, SaveFileEntry *entry, void *data, u32 copy, u32 key, u8 writeDirectory,
                             ...);
 
 // Mirror write and directory update that follow an asynchronous save
@@ -88,7 +88,7 @@ typedef struct SaveWriteJob {
 // Files on the card backup: two copies of a directory, then the file data
 struct SaveStore {
     /* 00 */ u32 mEntryMax;
-    /* 04 */ Unk020b3b5c *mDirectory;
+    /* 04 */ SaveDirectory *mDirectory;
     /* 08 */ s32 mDirectorySize;
     /* 0c */ char mMagic[8];
     /* 14 */ u8 pad_14[0x18];
@@ -103,9 +103,9 @@ struct SaveStore {
 void OnSavePrimaryWritten(SaveWriteJob *jobArg);
 void OnSaveMirrorWritten(SaveWriteJob *jobArg, ...);
 s32 WriteSaveDirectoryIfAsked(SaveWriteJob *jobArg, ...);
-s32 WriteSaveCopyData(SaveStore *store, Unk020b3d7c *entry, void *data, u32 copy, u32 key, ...);
+s32 WriteSaveCopyData(SaveStore *store, SaveFileEntry *entry, void *data, u32 copy, u32 key, ...);
 s32 WriteSaveCopyHeader(SaveStore *store, u32 offset, u32 crc, u32 saveCount, u32 sequence, u32 *outKey, u16 hasData,
-                        Unk020b4058 *outHeader, ...);
+                        SaveCopyHeader *outHeader, ...);
 s32 WriteSaveDirectory(SaveStore *store);
 
 extern CardBackup *gCardBackup;

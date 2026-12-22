@@ -3,14 +3,14 @@
 #pragma thumb on
 
 #pragma optimization_level 0
-u8 *func_020b4f84(Unk020b4f84 *a, u32 b) {
-    if (a->mUnk_20 == 0) {
-        return 0;
+u8 *func_020b4f84(Unk020b4f84 *dataFile, u32 index) {
+    if (dataFile->mUnk_20 == NULL) {
+        return NULL;
     }
-    if (b < a->mUnk_0c) {
-        return a->mUnk_24 + a->mUnk_34[b].mUnk_00;
+    if (index < dataFile->mUnk_0c) {
+        return dataFile->mUnk_24 + dataFile->mUnk_34[index].mOffset;
     }
-    return 0;
+    return NULL;
 }
 
 #pragma thumb off

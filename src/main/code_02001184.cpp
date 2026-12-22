@@ -37,7 +37,7 @@ void func_020011fc() {
         while (1) {
             G3X_Reset();
             if (data_020f5004 != 0) {
-                func_020b5530((Unk020b5504 *) data_020f5004);
+                FreeDelayedVramRefs((Unk020b5504 *) data_020f5004);
             }
             if (func_020014c0(p) != 0) {
                 break;

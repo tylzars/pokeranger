@@ -34,38 +34,38 @@ Unk020961bc *func_020961bc(Unk020961bc *a) {
 #pragma thumb off
 
 ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
-    mUnk_000c.mUnk_00 = 0;
-    mUnk_000c.mUnk_04 = 0;
-    mUnk_000c.mUnk_08 = 0;
-    mUnk_000c.mUnk_0c = 0;
-    mUnk_001c.mUnk_00 = 0;
-    mUnk_001c.mUnk_04 = 0;
-    mUnk_001c.mUnk_08 = 0;
-    mUnk_001c.mUnk_0c = 0;
-    mUnk_002c.mUnk_00 = 0;
-    mUnk_002c.mUnk_04 = 0;
-    mUnk_002c.mUnk_08 = 0;
-    mUnk_002c.mUnk_0c = 0;
-    if (mUnk_000c.mUnk_08 != 0) {
-        func_020b51f8((Unk020b51f8 *) &mUnk_000c);
+    mUnk_000c.mStart = 0;
+    mUnk_000c.mEnd = 0;
+    mUnk_000c.mHead = 0;
+    mUnk_000c.mTail = 0;
+    mUnk_001c.mStart = 0;
+    mUnk_001c.mEnd = 0;
+    mUnk_001c.mHead = 0;
+    mUnk_001c.mTail = 0;
+    mUnk_002c.mStart = 0;
+    mUnk_002c.mEnd = 0;
+    mUnk_002c.mHead = 0;
+    mUnk_002c.mTail = 0;
+    if (mUnk_000c.mHead != 0) {
+        NopBlockHeap((Unk020b51f8 *) &mUnk_000c);
     }
-    mUnk_000c.mUnk_00 = 0;
-    mUnk_000c.mUnk_04 = 512;
-    if (mUnk_001c.mUnk_08 != 0) {
-        func_020b51f8((Unk020b51f8 *) &mUnk_001c);
+    mUnk_000c.mStart = 0;
+    mUnk_000c.mEnd = 512;
+    if (mUnk_001c.mHead != 0) {
+        NopBlockHeap((Unk020b51f8 *) &mUnk_001c);
     }
-    mUnk_001c.mUnk_00 = 0;
-    mUnk_001c.mUnk_04 = 0x2000;
+    mUnk_001c.mStart = 0;
+    mUnk_001c.mEnd = 0x2000;
     mUnk_0004 = 0;
     mUnk_0008 = 0;
-    if (mUnk_002c.mUnk_08 != 0) {
-        func_020b51f8((Unk020b51f8 *) &mUnk_002c);
+    if (mUnk_002c.mHead != 0) {
+        NopBlockHeap((Unk020b51f8 *) &mUnk_002c);
     }
-    mUnk_002c.mUnk_00 = 0;
-    mUnk_002c.mUnk_04 = 128;
+    mUnk_002c.mStart = 0;
+    mUnk_002c.mEnd = 128;
     Unk020b5214B *q = mUnk_003c;
     for (s32 i = 0; i < 128; i++, q++) {
-        func_020b5354(&mUnk_002c, q, 1, 1);
+        AllocHeapBlockFromStart(&mUnk_002c, q, 1, 1);
     }
     Unk02096064B *p = mUnk_0a3c;
     for (s32 i = 0; i < 128; i++, p++) {
@@ -152,22 +152,22 @@ Unk02095ff4B *func_02095e3c(Unk02095df8 *a, signed char *b, s32 c, u32 d) {
         if (f == 0) {
             return 0;
         }
-        h = a->mUnk_2c.mUnk_08;
+        h = a->mUnk_2c.mHead;
         if (h == 0) {
             return 0;
         }
-        func_020b54bc(h);
+        RemoveHeapBlock(h);
         if (e != 0) {
-            k = func_020b5354(&a->mUnk_1c, h, d, c * 2);
+            k = AllocHeapBlockFromStart(&a->mUnk_1c, h, d, c * 2);
             if (k == 0) {
-                func_020b5354(&a->mUnk_2c, h, 1, 1);
+                AllocHeapBlockFromStart(&a->mUnk_2c, h, 1, 1);
                 return 0;
             }
             func_02095d7c((Unk02095d48 *) a, f);
         } else {
-            k = func_020b5354(&a->mUnk_0c, h, d, c * 2);
+            k = AllocHeapBlockFromStart(&a->mUnk_0c, h, d, c * 2);
             if (k == 0) {
-                func_020b5354(&a->mUnk_2c, h, 1, 1);
+                AllocHeapBlockFromStart(&a->mUnk_2c, h, 1, 1);
                 return 0;
             }
             func_02095dd4((Unk02095d48 *) a, f);
@@ -190,8 +190,8 @@ Unk02095ff4B *func_02095e3c(Unk02095df8 *a, signed char *b, s32 c, u32 d) {
 
 void func_02095df8(Unk02095df8 *a, Unk02095d48B *b) {
     if (b->mUnk_00 != 0) {
-        func_020b54bc(b->mUnk_00);
-        func_020b5354(&a->mUnk_2c, b->mUnk_00, 1, 1);
+        RemoveHeapBlock(b->mUnk_00);
+        AllocHeapBlockFromStart(&a->mUnk_2c, b->mUnk_00, 1, 1);
     }
     func_02096208(b);
 }

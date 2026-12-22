@@ -4,222 +4,222 @@
 
 #pragma thumb off
 
-Unk020b5504B *func_020b5958(Unk020b567c *a, u32 b) {
-    Unk020b5214B *x = a->mUnk_2814.mUnk_08;
-    Unk020b5214B *y;
-    Unk020b5504B *p;
+Unk020b5504B *func_020b5958(Unk020b567c *manager, u32 size) {
+    Unk020b5214B *node = manager->mUnk_2814.mHead;
+    Unk020b5214B *block;
+    Unk020b5504B *ref;
 
-    if (x == 0) {
-        return 0;
+    if (node == NULL) {
+        return NULL;
     }
-    func_020b54bc(x);
-    y = func_020b5354(&a->mUnk_2824, x, b, 16);
-    if (y == 0) {
-        func_020b5354(&a->mUnk_2814, x, 1, 1);
-        return 0;
+    RemoveHeapBlock(node);
+    block = AllocHeapBlockFromStart(&manager->mUnk_2824, node, size, 16);
+    if (block == NULL) {
+        AllocHeapBlockFromStart(&manager->mUnk_2814, node, 1, 1);
+        return NULL;
     }
-    p = a->mUnk_0008;
-    a->mUnk_0008 = p->mUnk_0c;
-    if (a->mUnk_0008 != 0) {
-        a->mUnk_0008->mUnk_08 = 0;
+    ref = manager->mUnk_0008;
+    manager->mUnk_0008 = ref->mUnk_0c;
+    if (manager->mUnk_0008 != NULL) {
+        manager->mUnk_0008->mUnk_08 = NULL;
     }
-    func_020b64ec(p, y);
-    p->mUnk_0c = a->mUnk_0000;
-    if (a->mUnk_0000 != 0) {
-        a->mUnk_0000->mUnk_08 = p;
+    InitVramRef(ref, block);
+    ref->mUnk_0c = manager->mUnk_0000;
+    if (manager->mUnk_0000 != NULL) {
+        manager->mUnk_0000->mUnk_08 = ref;
     }
-    p->mUnk_08 = 0;
-    a->mUnk_0000 = p;
-    return p;
+    ref->mUnk_08 = NULL;
+    manager->mUnk_0000 = ref;
+    return ref;
 }
 
-Unk020b5504B *func_020b589c(Unk020b567c *a, u32 b) {
-    Unk020b5214B *x = a->mUnk_2814.mUnk_08;
-    Unk020b5214B *y;
-    Unk020b5504B *p;
+Unk020b5504B *func_020b589c(Unk020b567c *manager, u32 size) {
+    Unk020b5214B *node = manager->mUnk_2814.mHead;
+    Unk020b5214B *block;
+    Unk020b5504B *ref;
 
-    if (x == 0) {
-        return 0;
+    if (node == NULL) {
+        return NULL;
     }
-    func_020b54bc(x);
-    y = func_020b5214(&a->mUnk_2824, x, b, 16);
-    if (y == 0) {
-        func_020b5354(&a->mUnk_2814, x, 1, 1);
-        return 0;
+    RemoveHeapBlock(node);
+    block = AllocHeapBlockFromEnd(&manager->mUnk_2824, node, size, 16);
+    if (block == NULL) {
+        AllocHeapBlockFromStart(&manager->mUnk_2814, node, 1, 1);
+        return NULL;
     }
-    p = a->mUnk_0008;
-    a->mUnk_0008 = p->mUnk_0c;
-    if (a->mUnk_0008 != 0) {
-        a->mUnk_0008->mUnk_08 = 0;
+    ref = manager->mUnk_0008;
+    manager->mUnk_0008 = ref->mUnk_0c;
+    if (manager->mUnk_0008 != NULL) {
+        manager->mUnk_0008->mUnk_08 = NULL;
     }
-    func_020b64ec(p, y);
-    p->mUnk_0c = a->mUnk_0000;
-    if (a->mUnk_0000 != 0) {
-        a->mUnk_0000->mUnk_08 = p;
+    InitVramRef(ref, block);
+    ref->mUnk_0c = manager->mUnk_0000;
+    if (manager->mUnk_0000 != NULL) {
+        manager->mUnk_0000->mUnk_08 = ref;
     }
-    p->mUnk_08 = 0;
-    a->mUnk_0000 = p;
-    return p;
-}
-#pragma thumb on
-
-#pragma thumb off
-
-void func_020b5848(Unk020b567c *a, Unk020b5504B *b) {
-    Unk020b5504B *p = b->mUnk_0c;
-    if (p != 0) {
-        p->mUnk_08 = b->mUnk_08;
-    }
-    p = b->mUnk_08;
-    if (p != 0) {
-        p->mUnk_0c = b->mUnk_0c;
-    }
-    if (a->mUnk_0000 == b) {
-        a->mUnk_0000 = b->mUnk_0c;
-    }
-    b->mUnk_0c = a->mUnk_000c;
-    if (b->mUnk_0c != 0) {
-        b->mUnk_0c->mUnk_08 = b;
-    }
-    b->mUnk_08 = 0;
-    a->mUnk_000c = b;
+    ref->mUnk_08 = NULL;
+    manager->mUnk_0000 = ref;
+    return ref;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-Unk020b5504B *func_020b578c(Unk020b567c *a, u32 b) {
-    Unk020b5214B *x = a->mUnk_2814.mUnk_08;
-    Unk020b5214B *y;
-    Unk020b5504B *p;
-
-    if (x == 0) {
-        return 0;
+void ReleaseTextureRef(Unk020b567c *manager, Unk020b5504B *ref) {
+    Unk020b5504B *neighbor = ref->mUnk_0c;
+    if (neighbor != NULL) {
+        neighbor->mUnk_08 = ref->mUnk_08;
     }
-    func_020b54bc(x);
-    y = func_020b5354(&a->mUnk_2834, x, b, 16);
-    if (y == 0) {
-        func_020b5354(&a->mUnk_2814, x, 1, 1);
-        return 0;
+    neighbor = ref->mUnk_08;
+    if (neighbor != NULL) {
+        neighbor->mUnk_0c = ref->mUnk_0c;
     }
-    p = a->mUnk_0008;
-    a->mUnk_0008 = p->mUnk_0c;
-    if (a->mUnk_0008 != 0) {
-        a->mUnk_0008->mUnk_08 = 0;
+    if (manager->mUnk_0000 == ref) {
+        manager->mUnk_0000 = ref->mUnk_0c;
     }
-    func_020b64ec(p, y);
-    p->mUnk_0c = a->mUnk_0004;
-    if (a->mUnk_0004 != 0) {
-        a->mUnk_0004->mUnk_08 = p;
+    ref->mUnk_0c = manager->mUnk_000c;
+    if (ref->mUnk_0c != NULL) {
+        ref->mUnk_0c->mUnk_08 = ref;
     }
-    p->mUnk_08 = 0;
-    a->mUnk_0004 = p;
-    return p;
-}
-
-Unk020b5504B *func_020b56d0(Unk020b567c *a, u32 b) {
-    Unk020b5214B *x = a->mUnk_2814.mUnk_08;
-    Unk020b5214B *y;
-    Unk020b5504B *p;
-
-    if (x == 0) {
-        return 0;
-    }
-    func_020b54bc(x);
-    y = func_020b5214(&a->mUnk_2834, x, b, 16);
-    if (y == 0) {
-        func_020b5354(&a->mUnk_2814, x, 1, 1);
-        return 0;
-    }
-    p = a->mUnk_0008;
-    a->mUnk_0008 = p->mUnk_0c;
-    if (a->mUnk_0008 != 0) {
-        a->mUnk_0008->mUnk_08 = 0;
-    }
-    func_020b64ec(p, y);
-    p->mUnk_0c = a->mUnk_0004;
-    if (a->mUnk_0004 != 0) {
-        a->mUnk_0004->mUnk_08 = p;
-    }
-    p->mUnk_08 = 0;
-    a->mUnk_0004 = p;
-    return p;
+    ref->mUnk_08 = NULL;
+    manager->mUnk_000c = ref;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void func_020b567c(Unk020b567c *a, Unk020b5504B *b) {
-    Unk020b5504B *p = b->mUnk_0c;
-    if (p != 0) {
-        p->mUnk_08 = b->mUnk_08;
+Unk020b5504B *func_020b578c(Unk020b567c *manager, u32 size) {
+    Unk020b5214B *node = manager->mUnk_2814.mHead;
+    Unk020b5214B *block;
+    Unk020b5504B *ref;
+
+    if (node == NULL) {
+        return NULL;
     }
-    p = b->mUnk_08;
-    if (p != 0) {
-        p->mUnk_0c = b->mUnk_0c;
+    RemoveHeapBlock(node);
+    block = AllocHeapBlockFromStart(&manager->mUnk_2834, node, size, 16);
+    if (block == NULL) {
+        AllocHeapBlockFromStart(&manager->mUnk_2814, node, 1, 1);
+        return NULL;
     }
-    if (a->mUnk_0004 == b) {
-        a->mUnk_0004 = b->mUnk_0c;
+    ref = manager->mUnk_0008;
+    manager->mUnk_0008 = ref->mUnk_0c;
+    if (manager->mUnk_0008 != NULL) {
+        manager->mUnk_0008->mUnk_08 = NULL;
     }
-    b->mUnk_0c = a->mUnk_000c;
-    if (b->mUnk_0c != 0) {
-        b->mUnk_0c->mUnk_08 = b;
+    InitVramRef(ref, block);
+    ref->mUnk_0c = manager->mUnk_0004;
+    if (manager->mUnk_0004 != NULL) {
+        manager->mUnk_0004->mUnk_08 = ref;
     }
-    b->mUnk_08 = 0;
-    a->mUnk_000c = b;
+    ref->mUnk_08 = NULL;
+    manager->mUnk_0004 = ref;
+    return ref;
+}
+
+Unk020b5504B *func_020b56d0(Unk020b567c *manager, u32 size) {
+    Unk020b5214B *node = manager->mUnk_2814.mHead;
+    Unk020b5214B *block;
+    Unk020b5504B *ref;
+
+    if (node == NULL) {
+        return NULL;
+    }
+    RemoveHeapBlock(node);
+    block = AllocHeapBlockFromEnd(&manager->mUnk_2834, node, size, 16);
+    if (block == NULL) {
+        AllocHeapBlockFromStart(&manager->mUnk_2814, node, 1, 1);
+        return NULL;
+    }
+    ref = manager->mUnk_0008;
+    manager->mUnk_0008 = ref->mUnk_0c;
+    if (manager->mUnk_0008 != NULL) {
+        manager->mUnk_0008->mUnk_08 = NULL;
+    }
+    InitVramRef(ref, block);
+    ref->mUnk_0c = manager->mUnk_0004;
+    if (manager->mUnk_0004 != NULL) {
+        manager->mUnk_0004->mUnk_08 = ref;
+    }
+    ref->mUnk_08 = NULL;
+    manager->mUnk_0004 = ref;
+    return ref;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void func_020b5600(Unk020b5504 *a, u32 b, u32 c) {
-    func_020b55d0(a);
-    if (a->mUnk_2824.mUnk_08 != 0) {
-        func_020b51f8(&a->mUnk_2824);
+void ReleasePaletteRef(Unk020b567c *manager, Unk020b5504B *ref) {
+    Unk020b5504B *neighbor = ref->mUnk_0c;
+    if (neighbor != NULL) {
+        neighbor->mUnk_08 = ref->mUnk_08;
     }
-    a->mUnk_2824.mUnk_00 = 16;
-    a->mUnk_2824.mUnk_04 = b;
-    if (a->mUnk_2834.mUnk_08 != 0) {
-        func_020b51f8(&a->mUnk_2834);
+    neighbor = ref->mUnk_08;
+    if (neighbor != NULL) {
+        neighbor->mUnk_0c = ref->mUnk_0c;
     }
-    a->mUnk_2834.mUnk_00 = 16;
-    a->mUnk_2834.mUnk_04 = c;
-    func_020b5504(a);
+    if (manager->mUnk_0004 == ref) {
+        manager->mUnk_0004 = ref->mUnk_0c;
+    }
+    ref->mUnk_0c = manager->mUnk_000c;
+    if (ref->mUnk_0c != NULL) {
+        ref->mUnk_0c->mUnk_08 = ref;
+    }
+    ref->mUnk_08 = NULL;
+    manager->mUnk_000c = ref;
+}
+#pragma thumb on
+
+#pragma thumb off
+
+void func_020b5600(Unk020b5504 *manager, u32 textureSize, u32 paletteSize) {
+    func_020b55d0(manager);
+    if (manager->mUnk_2824.mUnk_08 != NULL) {
+        NopBlockHeap(&manager->mUnk_2824);
+    }
+    manager->mUnk_2824.mUnk_00 = 16;
+    manager->mUnk_2824.mUnk_04 = textureSize;
+    if (manager->mUnk_2834.mUnk_08 != NULL) {
+        NopBlockHeap(&manager->mUnk_2834);
+    }
+    manager->mUnk_2834.mUnk_00 = 16;
+    manager->mUnk_2834.mUnk_04 = paletteSize;
+    NopVramManagerHeaps(manager);
 }
 
-void func_020b55d0(Unk020b5504 *a) {
-    while (a->mUnk_000c != 0 || a->mUnk_0010 != 0) {
-        func_020b5530(a);
+void func_020b55d0(Unk020b5504 *manager) {
+    while (manager->mUnk_000c != NULL || manager->mUnk_0010 != NULL) {
+        FreeDelayedVramRefs(manager);
     }
 }
 
-void func_020b5530(Unk020b5504 *a) {
-    Unk020b5504B *b;
-    Unk020b5504B *c;
-    b = a->mUnk_0010;
-    if (b != 0) {
+void FreeDelayedVramRefs(Unk020b5504 *manager) {
+    Unk020b5504B *ref;
+    Unk020b5504B *nextRef;
+    ref = manager->mUnk_0010;
+    if (ref != NULL) {
         do {
-            c = b->mUnk_0c;
-            if (b->mUnk_04 != 0) {
-                func_020b54bc(b->mUnk_04);
-                func_020b5354(&a->mUnk_2814, b->mUnk_04, 1, 1);
+            nextRef = ref->mUnk_0c;
+            if (ref->mUnk_04 != NULL) {
+                RemoveHeapBlock(ref->mUnk_04);
+                AllocHeapBlockFromStart(&manager->mUnk_2814, ref->mUnk_04, 1, 1);
             }
-            func_020b64ec(b, 0);
-            b->mUnk_0c = a->mUnk_0008;
-            if (a->mUnk_0008 != 0) {
-                a->mUnk_0008->mUnk_08 = b;
+            InitVramRef(ref, NULL);
+            ref->mUnk_0c = manager->mUnk_0008;
+            if (manager->mUnk_0008 != NULL) {
+                manager->mUnk_0008->mUnk_08 = ref;
             }
-            b->mUnk_08 = 0;
-            a->mUnk_0008 = b;
-            b = c;
-        } while (c != 0);
+            ref->mUnk_08 = NULL;
+            manager->mUnk_0008 = ref;
+            ref = nextRef;
+        } while (nextRef != NULL);
     }
-    a->mUnk_0010 = a->mUnk_000c;
-    a->mUnk_000c = 0;
+    manager->mUnk_0010 = manager->mUnk_000c;
+    manager->mUnk_000c = NULL;
 }
 
-void func_020b5504(Unk020b5504 *a) {
-    func_020b51f8(&a->mUnk_2824);
-    func_020b51f8(&a->mUnk_2834);
+void NopVramManagerHeaps(Unk020b5504 *manager) {
+    NopBlockHeap(&manager->mUnk_2824);
+    NopBlockHeap(&manager->mUnk_2834);
 }
 #pragma thumb on

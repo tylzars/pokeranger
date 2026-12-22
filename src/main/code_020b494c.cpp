@@ -8,24 +8,24 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-static const Vec3 data_020df538 = {0, 0, 0x1000};
-static const Vec3 data_020df544 = {0, 0x1000, 0};
-static s32 data_020f5000;
+static const Vec3 gCameraDefaultTarget = {0, 0, 0x1000};
+static const Vec3 gCameraDefaultUp = {0, 0x1000, 0};
+static s32 gExceptionHandler;
 static s32 data_020f4ffc;
-static void (*data_020f4ff8)(Unk020b4998 *a);
+static void (*gExceptionCallback)(Unk020b4998 *a);
 
 void HSN::Camera::func_v1() {
     reg_G3_MTX_POP = 1;
 }
 
 s32 HSN::Camera::func_v0() {
-    Vec3 a = {0, 0, 0};
-    Vec3 b = data_020df538;
-    Vec3 c = data_020df544;
+    Vec3 eye = {0, 0, 0};
+    Vec3 target = gCameraDefaultTarget;
+    Vec3 upVector = gCameraDefaultUp;
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_MTX_MODE = 0;
     LoadOrWriteMatrix44(0xddb, 0xddb, 1, 0x1000, 0x190000, 0x1000, 1, 0);
-    G3i_LookAt_(&a, &c, &b, 1, 0);
+    G3i_LookAt_(&eye, &upVector, &target, 1, NULL);
     reg_G3_MTX_STORE = 0;
     reg_G3_MTX_PUSH = 0;
     return 1;
@@ -51,114 +51,116 @@ s32 HSN::CameraStd::func_v0() {
             LoadOrWriteMatrix44(mUnk_38, mUnk_3c, mUnk_30, mUnk_28, mUnk_2c, 0x1000, 1, 0);
             break;
         case 2:
-            func_020b4a14(this, mUnk_30, mUnk_34, mUnk_38, mUnk_3c, mUnk_28, mUnk_2c, 0);
+            LoadOrthoProjection(this, mUnk_30, mUnk_34, mUnk_38, mUnk_3c, mUnk_28, mUnk_2c, NULL);
             break;
     }
-    G3i_LookAt_(&mUnk_04, &mUnk_1c, &mUnk_10, 1, 0);
+    G3i_LookAt_(&mUnk_04, &mUnk_1c, &mUnk_10, 1, NULL);
     reg_G3_MTX_STORE = 0;
     reg_G3_MTX_PUSH = 0;
     return 1;
 }
 
-void func_020b4a14(HSN::CameraStd *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, Unk020b4a14 *h) {
-    s64 i;
-    s32 j;
-    s64 k;
-    s32 l;
-    s64 m;
-    s32 n;
-    FX_InvAsync(e - d);
+// Loads an orthographic projection matrix and copies it to outMatrix when one is given.
+void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far,
+                         Matrix4x4 *outMatrix) {
+    s64 invWidth;
+    s32 scaleX;
+    s64 invHeight;
+    s32 scaleY;
+    s64 invDepth;
+    s32 scaleZ;
+    FX_InvAsync(right - left);
     reg_G3_MTX_MODE = 0;
-    if (h != 0) {
-        h->mUnk_00[1] = 0;
-        h->mUnk_00[2] = 0;
-        h->mUnk_00[3] = 0;
-        h->mUnk_00[4] = 0;
-        h->mUnk_00[6] = 0;
-        h->mUnk_00[7] = 0;
-        h->mUnk_00[8] = 0;
-        h->mUnk_00[9] = 0;
-        h->mUnk_00[11] = 0;
-        h->mUnk_00[15] = 0x1000;
+    if (outMatrix != NULL) {
+        outMatrix->mValues[1] = 0;
+        outMatrix->mValues[2] = 0;
+        outMatrix->mValues[3] = 0;
+        outMatrix->mValues[4] = 0;
+        outMatrix->mValues[6] = 0;
+        outMatrix->mValues[7] = 0;
+        outMatrix->mValues[8] = 0;
+        outMatrix->mValues[9] = 0;
+        outMatrix->mValues[11] = 0;
+        outMatrix->mValues[15] = 0x1000;
     }
-    i = FX_GetDivResult();
+    invWidth = FX_GetDivResult();
     reg_CP_DIV_NUMER = (u64) 0x1000 << 32;
-    reg_CP_DIV_DENOM = (u32) (b - c);
-    j = (i * 0x2000 + 0x800) >> 12;
-    reg_G3_MTX_LOAD_4x4 = j;
+    reg_CP_DIV_DENOM = (u32) (top - bottom);
+    scaleX = (invWidth * 0x2000 + 0x800) >> 12;
+    reg_G3_MTX_LOAD_4x4 = scaleX;
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
-    if (h != 0) {
-        h->mUnk_00[0] = j;
+    if (outMatrix != NULL) {
+        outMatrix->mValues[0] = scaleX;
     }
     reg_G3_MTX_LOAD_4x4 = 0;
-    k = FX_GetDivResult();
+    invHeight = FX_GetDivResult();
     reg_CP_DIV_NUMER = (u64) 0x1000 << 32;
-    reg_CP_DIV_DENOM = (u32) (f - g);
-    l = (k * 0x2000 + 0x800) >> 12;
-    reg_G3_MTX_LOAD_4x4 = l;
+    reg_CP_DIV_DENOM = (u32) (near - far);
+    scaleY = (invHeight * 0x2000 + 0x800) >> 12;
+    reg_G3_MTX_LOAD_4x4 = scaleY;
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
-    if (h != 0) {
-        h->mUnk_00[5] = l;
+    if (outMatrix != NULL) {
+        outMatrix->mValues[5] = scaleY;
     }
     reg_G3_MTX_LOAD_4x4 = 0;
     reg_G3_MTX_LOAD_4x4 = 0;
-    m = FX_GetDivResult();
-    n = (m * 0x2000 + 0x800) >> 12;
-    reg_G3_MTX_LOAD_4x4 = n;
+    invDepth = FX_GetDivResult();
+    scaleZ = (invDepth * 0x2000 + 0x800) >> 12;
+    reg_G3_MTX_LOAD_4x4 = scaleZ;
     reg_G3_MTX_LOAD_4x4 = 0;
-    if (h != 0) {
-        h->mUnk_00[10] = n;
+    if (outMatrix != NULL) {
+        outMatrix->mValues[10] = scaleZ;
     }
     {
-        s32 v1 = -(e + d);
-        s32 v2 = -(b + c);
-        s32 v3 = g + f;
-        s32 o = ((s64) v1 * i + 0x800) >> 12;
-        s32 p = ((s64) v2 * k + 0x800) >> 12;
-        s32 q = ((s64) v3 * m + 0x800) >> 12;
-        if (h != 0) {
-            h->mUnk_00[12] = o;
-            h->mUnk_00[13] = p;
-            h->mUnk_00[14] = q;
+        s32 sumX = -(right + left);
+        s32 sumY = -(top + bottom);
+        s32 sumZ = far + near;
+        s32 transX = ((s64) sumX * invWidth + 0x800) >> 12;
+        s32 transY = ((s64) sumY * invHeight + 0x800) >> 12;
+        s32 transZ = ((s64) sumZ * invDepth + 0x800) >> 12;
+        if (outMatrix != NULL) {
+            outMatrix->mValues[12] = transX;
+            outMatrix->mValues[13] = transY;
+            outMatrix->mValues[14] = transZ;
         }
-        reg_G3_MTX_LOAD_4x4 = o;
-        reg_G3_MTX_LOAD_4x4 = p;
-        reg_G3_MTX_LOAD_4x4 = q;
+        reg_G3_MTX_LOAD_4x4 = transX;
+        reg_G3_MTX_LOAD_4x4 = transY;
+        reg_G3_MTX_LOAD_4x4 = transZ;
         reg_G3_MTX_LOAD_4x4 = 0x1000;
     }
 }
 
-void func_020b49e0(HSN::CameraStd *a, Vec3 *b) {
-    Vec3 c;
-    c = *b;
-    func_020b144c(&a->mUnk_04, &c);
+void func_020b49e0(HSN::CameraStd *camera, Vec3 *position) {
+    Vec3 copy;
+    copy = *position;
+    func_020b144c(&camera->mUnk_04, &copy);
 }
 
-void func_020b4998(Unk020b4998 *a) {
+void OnUserException(Unk020b4998 *context) {
     if (data_020f4ffc != 0) {
-        a->mUnk_80 = data_020f4ffc;
+        context->mUnk_80 = data_020f4ffc;
     } else {
-        a->mUnk_80 = 0;
+        context->mUnk_80 = 0;
     }
-    if (data_020f4ff8 != 0) {
-        data_020f4ff8(a);
+    if (gExceptionCallback != NULL) {
+        gExceptionCallback(context);
     }
 }
 
-void func_020b4988(s32 a) {
-    data_020f5000 = a;
+void func_020b4988(s32 handler) {
+    gExceptionHandler = handler;
 }
 
-void *func_020b4974(void *a) {
-    data_020f5000 = 0;
-    return a;
+void *func_020b4974(void *handler) {
+    gExceptionHandler = 0;
+    return handler;
 }
 
-void func_020b494c(void *a) {
-    func_020c7ce8(func_020b4998, 0);
+void func_020b494c(void *handler) {
+    func_020c7ce8(OnUserException, 0);
     DC_FlushAll();
     DC_WaitWriteBufferEmpty();
 }

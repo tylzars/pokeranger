@@ -6,51 +6,51 @@
 #include "main/code_020d580c.h"
 #include "main/code_020d59ac.h"
 
-static char data_020f1134[] = ".cat";
+static char gCatExtension[] = ".cat";
 
 #pragma thumb on
 #pragma optimization_level 0
 
-static inline s32 func_020b45b8_inline(FSFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 IsCompressibleFileOpen(FSFile *file) {
+    return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline void *func_020b45b8_inline2(u32 n, u32 s) {
-    return func_020b20e8(n * s);
+static inline void *AllocPathBuffer(u32 count, u32 unit) {
+    return func_020b20e8(count * unit);
 }
 
-u32 func_020b45b8(FSFile *a, const char *b, ...) {
-    u8 *c;
-    s8 *d;
-    u32 e;
+u32 func_020b45b8(FSFile *file, const char *path, ...) {
+    u8 *fullPath;
+    s8 *extension;
+    u32 isOpened;
 
-    if (func_020b45b8_inline(a) != 0) {
-        FS_CloseFile(a);
+    if (IsCompressibleFileOpen(file) != 0) {
+        FS_CloseFile(file);
     }
-    c = (u8 *) func_020b45b8_inline2(strlen(*(const u8 **) (&a + 1)) + 5, 1);
-    func_020d59ac((char *) c, *(const char **) (&a + 1));
-    d = (s8 *) func_020d5758((char *) c, 46);
-    if (d == 0) {
-        d = (s8 *) (c + strlen(c));
+    fullPath = (u8 *) AllocPathBuffer(strlen(*(const u8 **) (&file + 1)) + 5, 1);
+    func_020d59ac((char *) fullPath, *(const char **) (&file + 1));
+    extension = (s8 *) func_020d5758((char *) fullPath, 46);
+    if (extension == NULL) {
+        extension = (s8 *) (fullPath + strlen(fullPath));
     }
-    if (d[0] == 0) {
-        func_020d59ac((char *) d, data_020f1134);
-        if (*&(e = FS_OpenFile(a, c)) != 0) {
-            ((Unk020b45b8 *) a)->mUnk_44_0 = 1;
+    if (extension[0] == 0) {
+        func_020d59ac((char *) extension, gCatExtension);
+        if (*&(isOpened = FS_OpenFile(file, fullPath)) != 0) {
+            ((CompressibleFile *) file)->mIsCompressed = 1;
         } else {
-            func_020d59ac((char *) d, ".dat");
-            if (*&(e = FS_OpenFile(a, c)) != 0) {
-                ((Unk020b45b8 *) a)->mUnk_44_0 = 0;
+            func_020d59ac((char *) extension, ".dat");
+            if (*&(isOpened = FS_OpenFile(file, fullPath)) != 0) {
+                ((CompressibleFile *) file)->mIsCompressed = 0;
             }
         }
     } else {
-        if (func_020d580c((char *) d, data_020f1134) == 0 || func_020d580c((char *) d, ".usc") == 0) {
-            ((Unk020b45b8 *) a)->mUnk_44_0 = 1;
+        if (func_020d580c((char *) extension, gCatExtension) == 0 || func_020d580c((char *) extension, ".usc") == 0) {
+            ((CompressibleFile *) file)->mIsCompressed = 1;
         } else {
-            ((Unk020b45b8 *) a)->mUnk_44_0 = 0;
+            ((CompressibleFile *) file)->mIsCompressed = 0;
         }
-        e = FS_OpenFile(a, c);
+        isOpened = FS_OpenFile(file, fullPath);
     }
-    func_020b20b0(c);
-    return e != 0 ? 1 : 0;
+    func_020b20b0(fullPath);
+    return isOpened != 0 ? 1 : 0;
 }

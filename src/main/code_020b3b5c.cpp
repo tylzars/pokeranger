@@ -5,182 +5,186 @@
 #include "code_020cf220.h"
 
 #pragma thumb on
-static u32 data_020f4fe0[2];
+static u32 gSaveProbeBuffer[2];
 
 #pragma optimization_level 0
 
-Unk020b4408 *func_020b446c(Unk020b4408 *a) {
-    a->mUnk_00 = 0;
-    a->mUnk_0a = 0;
-    return a;
+SaveFileRef *InitSaveFileRef(SaveFileRef *ref) {
+    ref->mEntry = NULL;
+    ref->mHasSavedStamp = 0;
+    return ref;
 }
 
-Unk020b4408 *func_020b4448(Unk020b4408 *a, const char *b) {
-    a->mUnk_00 = 0;
-    a->mUnk_0a = 0;
-    if (b != 0) {
-        func_020b4408(a, b);
+SaveFileRef *InitSaveFileRefByName(SaveFileRef *ref, const char *name) {
+    ref->mEntry = NULL;
+    ref->mHasSavedStamp = 0;
+    if (name != NULL) {
+        FindSaveFileRef(ref, name);
     }
-    return a;
+    return ref;
 }
 
-s32 func_020b4434(Unk020b4408 *a) {
-    if (a->mUnk_00 != 0) {
-        return 1;
+BOOL IsSaveFileFound(SaveFileRef *ref) {
+    if (ref->mEntry != NULL) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL FindSaveFileRef(SaveFileRef *ref, const char *name, ...) {
+    ref->mEntry = FindSaveFileEntry(gSaveStore, name);
+    if (ref->mEntry != NULL) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u32 GetSaveFileRefSize(SaveFileRef *ref) {
+    if (ref->mEntry != NULL) {
+        return ref->mEntry->mDataSize;
     }
     return 0;
 }
 
-s32 func_020b4408(Unk020b4408 *a, const char *b, ...) {
-    a->mUnk_00 = FindSaveFileEntry(gSaveStore, b);
-    if (a->mUnk_00 != 0) {
-        return 1;
-    }
-    return 0;
-}
-
-u32 func_020b43f4(Unk020b4408 *a) {
-    if (a->mUnk_00 != 0) {
-        return a->mUnk_00->mUnk_24;
-    }
-    return 0;
-}
-
-s32 func_020b43c8(Unk020b4408 *a) {
-    s32 b;
-    if (a->mUnk_00 != 0) {
-        b = func_020b4130(gSaveStore, a->mUnk_00);
-        if (b == 0) {
-            return 1;
+BOOL IsSaveFileReadable(SaveFileRef *ref) {
+    s32 result;
+    if (ref->mEntry != NULL) {
+        result = ProbeSaveFileEntry(gSaveStore, ref->mEntry);
+        if (result == 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b4384(Unk020b4408 *a, void *e, ...) {
-    s32 b;
-    Unk020b4058 c;
-    if (a->mUnk_00 != 0) {
-        b = func_020b3d7c(gSaveStore, a->mUnk_00, e, &c);
-        if (b == 0) {
-            a->mUnk_0a = 1;
-            a->mUnk_04 = c.mUnk_08;
-            a->mUnk_08 = c.mUnk_0c;
+s32 ReadSaveFileRef(SaveFileRef *ref, void *buffer, ...) {
+    s32 result;
+    SaveCopyHeader header;
+    if (ref->mEntry != NULL) {
+        result = ReadSaveFileEntry(gSaveStore, ref->mEntry, buffer, &header);
+        if (result == 0) {
+            ref->mHasSavedStamp = 1;
+            ref->mSavedTime = header.mTime;
+            ref->mSavedDate = header.mDate;
         }
-        return b;
+        return result;
     }
     return 9;
 }
 
 enum Unk020b4334A { Unk020b4334A_0 };
 
-static inline s32 func_020b4334_inline(enum Unk020b4334A p, Unk020b4408 *q, void *d, u8 e, u8 f, Unk020b4058 *c) {
-    return WriteSaveFileEntry((SaveStore *) p, q->mUnk_00, d, e, f, c);
+static inline s32 CallWriteSaveFileEntry(enum Unk020b4334A store, SaveFileRef *ref, void *data, u8 isAsync, u8 isSplit,
+                                         SaveCopyHeader *header) {
+    return WriteSaveFileEntry((SaveStore *) store, ref->mEntry, data, isAsync, isSplit, header);
 }
 
-s32 func_020b4334(Unk020b4408 *a, void *d, u8 e, ...) {
-    s32 b;
-    Unk020b4058 c;
-    if (a->mUnk_00 != 0) {
-        b = func_020b4334_inline((enum Unk020b4334A) gSaveStore, a, d, e, 0, &c);
-        if (b == 0) {
-            a->mUnk_0a = 1;
-            a->mUnk_04 = c.mUnk_08;
-            a->mUnk_08 = c.mUnk_0c;
-            return 1;
+BOOL WriteSaveFileRef(SaveFileRef *ref, void *data, u8 isAsync, ...) {
+    s32 result;
+    SaveCopyHeader header;
+    if (ref->mEntry != NULL) {
+        result = CallWriteSaveFileEntry((enum Unk020b4334A) gSaveStore, ref, data, isAsync, FALSE, &header);
+        if (result == 0) {
+            ref->mHasSavedStamp = 1;
+            ref->mSavedTime = header.mTime;
+            ref->mSavedDate = header.mDate;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 enum Unk020b42e8A { Unk020b42e8A_0 };
 
-static inline s32 func_020b42e8_inline(enum Unk020b42e8A p, Unk020b4408 *q, void *d, u8 e, u8 f, Unk020b4058 *c) {
-    return WriteSaveFileEntry((SaveStore *) p, q->mUnk_00, d, e, f, c);
+static inline s32 CallSplitWriteSaveFileEntry(enum Unk020b42e8A store, SaveFileRef *ref, void *data, u8 isAsync,
+                                              u8 isSplit, SaveCopyHeader *header) {
+    return WriteSaveFileEntry((SaveStore *) store, ref->mEntry, data, isAsync, isSplit, header);
 }
 
-s32 func_020b42e8(Unk020b4408 *a, void *d, ...) {
-    s32 b;
-    Unk020b4058 c;
-    if (a->mUnk_00 != 0) {
-        b = func_020b42e8_inline((enum Unk020b42e8A) gSaveStore, a, d, 1, 1, &c);
-        if (b == 0) {
-            a->mUnk_0a = 1;
-            a->mUnk_04 = c.mUnk_08;
-            a->mUnk_08 = c.mUnk_0c;
-            return 1;
+// Leaves the last 64 bytes out; WriteSaveFileRefTail writes them.
+BOOL WriteSaveFileRefExceptTail(SaveFileRef *ref, void *data, ...) {
+    s32 result;
+    SaveCopyHeader header;
+    if (ref->mEntry != NULL) {
+        result = CallSplitWriteSaveFileEntry((enum Unk020b42e8A) gSaveStore, ref, data, TRUE, TRUE, &header);
+        if (result == 0) {
+            ref->mHasSavedStamp = 1;
+            ref->mSavedTime = header.mTime;
+            ref->mSavedDate = header.mDate;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b42b4(Unk020b4408 *a, void *c, ...) {
-    s32 b;
-    if (a->mUnk_00 != 0) {
-        b = WriteSaveTail(gSaveStore, a->mUnk_00, c);
-        if (b == 0) {
-            return 1;
+BOOL WriteSaveFileRefTail(SaveFileRef *ref, void *data, ...) {
+    s32 result;
+    if (ref->mEntry != NULL) {
+        result = WriteSaveTail(gSaveStore, ref->mEntry, data);
+        if (result == 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b4284(Unk020b4408 *a) {
-    s32 b;
-    if (a->mUnk_00 != 0) {
-        b = EraseSaveFileEntry(gSaveStore, a->mUnk_00);
-        if (b == 0) {
-            a->mUnk_0a = 0;
-            return 1;
+BOOL EraseSaveFileRef(SaveFileRef *ref) {
+    s32 result;
+    if (ref->mEntry != NULL) {
+        result = EraseSaveFileEntry(gSaveStore, ref->mEntry);
+        if (result == 0) {
+            ref->mHasSavedStamp = 0;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 enum Unk020b4224A { Unk020b4224A_0 };
 
-static inline s32 func_020b4224_inline(enum Unk020b4224A p, const char *b, u32 d, void *c, s32 e, u16 f, u8 g,
-                                       Unk020b4058 *i) {
-    return CreateSaveFileEntry((SaveStore *) p, b, d, c, e, f, g, i);
+static inline s32 CallCreateSaveFileEntry(enum Unk020b4224A store, const char *name, u32 size, void *data, s32 copies,
+                                          u16 flags, u8 isAsync, SaveCopyHeader *header) {
+    return CreateSaveFileEntry((SaveStore *) store, name, size, data, copies, flags, isAsync, header);
 }
 
-s32 func_020b4224(Unk020b4408 *a, const char *b, void *c, u32 d, s32 e, u16 f, u8 g, ...) {
-    s32 h;
-    Unk020b4058 i;
-    h = func_020b4224_inline((enum Unk020b4224A) gSaveStore, b, d, c, e, f, g, &i);
-    if (h == 0) {
-        a->mUnk_00 = FindSaveFileEntry(gSaveStore, b);
-        a->mUnk_0a = 1;
-        a->mUnk_04 = i.mUnk_08;
-        a->mUnk_08 = i.mUnk_0c;
-        return 1;
+BOOL CreateSaveFileRef(SaveFileRef *ref, const char *name, void *data, u32 size, s32 copies, u16 flags, u8 isAsync,
+                       ...) {
+    s32 result;
+    SaveCopyHeader header;
+    result = CallCreateSaveFileEntry((enum Unk020b4224A) gSaveStore, name, size, data, copies, flags, isAsync, &header);
+    if (result == 0) {
+        ref->mEntry = FindSaveFileEntry(gSaveStore, name);
+        ref->mHasSavedStamp = 1;
+        ref->mSavedTime = header.mTime;
+        ref->mSavedDate = header.mDate;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-u8 func_020b41fc(SaveStore *a, u16 d, u32 e, void *f, ...) {
-    u32 b;
-    b = GetCRC16(0, f, e);
-    if (b == d) {
-        return 1;
+u8 IsDataCrcValid(SaveStore *store, u16 expectedCrc, u32 size, void *data, ...) {
+    u32 crc;
+    crc = GetCRC16(0, data, size);
+    if (crc == expectedCrc) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b4178(SaveStore *a, s32 f, ...) {
-    u8 b;
-    Unk020b3b5c *c;
-    s32 d;
-    s32 e;
-    d = GetSaveDirectoryCopyOffset(a, f);
-    if (ReadCardBackup(gCardBackup, d, a->mDirectory, a->mDirectorySize) != 0) {
-        c = a->mDirectory;
-        a->mDirectoryScrambled = 1;
-        if (IsWrongSaveMagic(a, c) == 0) {
-            ScrambleSaveDirectory(a, c);
-            e = ComputeSaveDirectoryCrc(a, c);
-            b = c->mUnk_10 == e;
-            if (b != 0) {
+s32 LoadSaveDirectory(SaveStore *store, s32 copy, ...) {
+    u8 isMatch;
+    SaveDirectory *directory;
+    s32 offset;
+    s32 checksum;
+    offset = GetSaveDirectoryCopyOffset(store, copy);
+    if (ReadCardBackup(gCardBackup, offset, store->mDirectory, store->mDirectorySize) != 0) {
+        directory = store->mDirectory;
+        store->mDirectoryScrambled = 1;
+        if (IsWrongSaveMagic(store, directory) == 0) {
+            ScrambleSaveDirectory(store, directory);
+            checksum = ComputeSaveDirectoryCrc(store, directory);
+            isMatch = directory->mCrc == checksum;
+            if (isMatch != 0) {
                 return 0;
             }
             return 6;
@@ -190,84 +194,85 @@ s32 func_020b4178(SaveStore *a, s32 f, ...) {
     return 4;
 }
 
-s32 func_020b4130(SaveStore *a, Unk020b3d7c *b) {
-    s32 c;
-    s32 d;
-    c = GetSaveCopyOffset(a, b, 0, 1);
-    d = ReadCardBackup(gCardBackup, b->mUnk_20 + c, data_020f4fe0, 4);
-    if (d == 0) {
+s32 ProbeSaveFileEntry(SaveStore *store, SaveFileEntry *entry) {
+    s32 offset;
+    s32 isRead;
+    offset = GetSaveCopyOffset(store, entry, 0, 1);
+    isRead = ReadCardBackup(gCardBackup, entry->mOffset + offset, gSaveProbeBuffer, 4);
+    if (isRead == 0) {
         return 4;
     }
     return 0;
 }
 
-s32 func_020b40e8(SaveStore *a, Unk020b3d7c *b, void *e, s32 f, ...) {
-    u8 d;
-    s32 c;
-    c = GetSaveCopyOffset(a, b, f, 1);
-    d = ReadCardBackup(gCardBackup, b->mUnk_20 + c, e, 24);
-    if (d == 0) {
+s32 ReadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, void *header, s32 copy, ...) {
+    u8 isRead;
+    s32 offset;
+    offset = GetSaveCopyOffset(store, entry, copy, 1);
+    isRead = ReadCardBackup(gCardBackup, entry->mOffset + offset, header, 24);
+    if (isRead == 0) {
         return 4;
     }
     return 0;
 }
 
-s32 func_020b40bc(SaveStore *a, s32 b, s32 c, void *d, ...) {
-    s32 e;
-    e = ReadCardBackup(gCardBackup, b, d, c);
-    if (e == 0) {
+s32 ReadSaveBytes(SaveStore *store, s32 offset, s32 size, void *buffer, ...) {
+    s32 isRead;
+    isRead = ReadCardBackup(gCardBackup, offset, buffer, size);
+    if (isRead == 0) {
         return 4;
     }
     return 0;
 }
 
-s32 func_020b4058(SaveStore *a, Unk020b3d7c *b, Unk020b4058 *c, u32 *d, s32 e, ...) {
-    s32 f;
-    f = func_020b40e8(a, b, c, e);
-    if (f != 0) {
-        return f;
+s32 LoadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *header, u32 *dataKey, s32 copy, ...) {
+    s32 result;
+    result = ReadSaveCopyHeader(store, entry, header, copy);
+    if (result != 0) {
+        return result;
     }
-    if (c->mUnk_00 == 0) {
+    if (header->mKey == 0) {
         return 3;
     }
-    if ((c->mUnk_00 & 1) == 0) {
+    if ((header->mKey & 1) == 0) {
         return 6;
     }
-    *d = ScrambleCopyHeader(a, c);
-    if (c->mUnk_14 == 0) {
+    *dataKey = ScrambleCopyHeader(store, header);
+    if (header->mHasData == 0) {
         return 3;
     }
-    if (c->mUnk_14 != 1) {
+    if (header->mHasData != 1) {
         return 6;
     }
-    return f;
+    return result;
 }
 
-s32 func_020b3f84(SaveStore *a, Unk020b3d7c *b, Unk020b4058 *c, void *d, s32 e, s32 f, ...) {
-    u8 g;
-    s32 h;
-    s32 i;
-    h = b->mUnk_20 + GetSaveCopyOffset(a, b, f, 1);
-    i = func_020b40bc(a, h + 24, b->mUnk_24, d);
-    if (i == 0) {
-        ScrambleData(a, e, b->mUnk_24, d);
-        g = func_020b41fc(a, c->mUnk_04, b->mUnk_24, d);
+s32 LoadSaveCopyData(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *header, void *buffer, s32 dataKey,
+                     s32 copy, ...) {
+    u8 isValid;
+    s32 offset;
+    s32 result;
+    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, 1);
+    result = ReadSaveBytes(store, offset + 24, entry->mDataSize, buffer);
+    if (result == 0) {
+        ScrambleData(store, dataKey, entry->mDataSize, buffer);
+        isValid = IsDataCrcValid(store, header->mDataCrc, entry->mDataSize, buffer);
     }
-    if (i != 0 || g == 0) {
-        if ((b->mUnk_1c & 1) != 0) {
-            h = b->mUnk_20 + GetSaveCopyOffset(a, b, f, 0);
-            i = func_020b40bc(a, h, b->mUnk_24, d);
-            if (i != 0) {
-                return i;
+    if (result != 0 || isValid == 0) {
+        if ((entry->mFlags & SAVE_FILE_MIRRORED) != 0) {
+            offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, 0);
+            result = ReadSaveBytes(store, offset, entry->mDataSize, buffer);
+            if (result != 0) {
+                return result;
             }
-            ScrambleData(a, e, b->mUnk_24, d);
-            g = func_020b41fc(a, c->mUnk_04, b->mUnk_24, d);
-            if (g == 0) {
+            ScrambleData(store, dataKey, entry->mDataSize, buffer);
+            isValid = IsDataCrcValid(store, header->mDataCrc, entry->mDataSize, buffer);
+            if (isValid == 0) {
                 return 6;
             }
         } else {
-            if (i != 0) {
-                return i;
+            if (result != 0) {
+                return result;
             }
             return 6;
         }
@@ -275,108 +280,109 @@ s32 func_020b3f84(SaveStore *a, Unk020b3d7c *b, Unk020b4058 *c, void *d, s32 e, 
     return 0;
 }
 
-void func_020b3f44(SaveStore *a, Unk020b3d7c *b, s32 c, ...) {
-    u8 e[24];
-    s32 d;
-    d = b->mUnk_20 + GetSaveCopyOffset(a, b, c, 1);
-    MI_CpuFill8(e, 0, 24);
-    WriteCardBackup(gCardBackup, d, e, 24);
+void EraseSaveCopy(SaveStore *store, SaveFileEntry *entry, s32 copy, ...) {
+    u8 blank[24];
+    s32 offset;
+    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, 1);
+    MI_CpuFill8(blank, 0, 24);
+    WriteCardBackup(gCardBackup, offset, blank, 24);
 }
 
-struct Unk020b3d7cA {
-    u32 mUnk_00[4];
-    u32 mUnk_10[2];
+struct SaveFileCopyHeaderWords {
+    u32 mFirstWords[4];
+    u32 mLastWords[2];
 };
 
-s32 func_020b3d7c(SaveStore *a, Unk020b3d7c *b, void *c, Unk020b4058 *d, ...) {
-    s32 e;
-    u32 f;
-    u32 g;
-    s32 h;
-    u32 i;
-    s32 j;
-    u32 k;
-    s32 l;
-    Unk020b4058 m;
-    Unk020b4058 n;
-    if (b->mUnk_1e > 1) {
-        h = func_020b4058(a, b, &m, &g, 0);
-        j = func_020b4058(a, b, &n, &i, 1);
-        if (h != 0) {
-            if (j != 0) {
-                return j;
+// Reads the newest good copy and blanks a copy whose data fails to read.
+s32 ReadSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *buffer, SaveCopyHeader *outHeader, ...) {
+    s32 result;
+    u32 chosen;
+    u32 firstKey;
+    s32 firstResult;
+    u32 secondKey;
+    s32 secondResult;
+    u32 singleKey;
+    s32 singleResult;
+    SaveCopyHeader first;
+    SaveCopyHeader second;
+    if (entry->mCopyCount > 1) {
+        firstResult = LoadSaveCopyHeader(store, entry, &first, &firstKey, 0);
+        secondResult = LoadSaveCopyHeader(store, entry, &second, &secondKey, 1);
+        if (firstResult != 0) {
+            if (secondResult != 0) {
+                return secondResult;
             }
-            e = func_020b3f84(a, b, &n, c, i, 1);
-            f = (u32) &n;
-            if (e != 0) {
-                func_020b3f44(a, b, 1);
+            result = LoadSaveCopyData(store, entry, &second, buffer, secondKey, 1);
+            chosen = (u32) &second;
+            if (result != 0) {
+                EraseSaveCopy(store, entry, 1);
             }
-        } else if (j != 0) {
-            e = func_020b3f84(a, b, &m, c, g, 0);
-            f = (u32) &m;
-            if (e != 0) {
-                func_020b3f44(a, b, 0);
+        } else if (secondResult != 0) {
+            result = LoadSaveCopyData(store, entry, &first, buffer, firstKey, 0);
+            chosen = (u32) &first;
+            if (result != 0) {
+                EraseSaveCopy(store, entry, 0);
             }
-        } else if (m.mUnk_10 > n.mUnk_10) {
-            e = func_020b3f84(a, b, &m, c, g, 0);
-            if (e != 0) {
-                func_020b3f44(a, b, 0);
-                e = func_020b3f84(a, b, &n, c, i, 1);
-                f = (u32) &n;
-                if (e != 0) {
-                    func_020b3f44(a, b, 1);
+        } else if (first.mSequence > second.mSequence) {
+            result = LoadSaveCopyData(store, entry, &first, buffer, firstKey, 0);
+            if (result != 0) {
+                EraseSaveCopy(store, entry, 0);
+                result = LoadSaveCopyData(store, entry, &second, buffer, secondKey, 1);
+                chosen = (u32) &second;
+                if (result != 0) {
+                    EraseSaveCopy(store, entry, 1);
                 }
             } else {
-                f = (u32) &m;
+                chosen = (u32) &first;
             }
         } else {
-            e = func_020b3f84(a, b, &n, c, i, 1);
-            if (e != 0) {
-                func_020b3f44(a, b, 1);
-                e = func_020b3f84(a, b, &m, c, g, 0);
-                f = (u32) &m;
-                if (e != 0) {
-                    func_020b3f44(a, b, 0);
+            result = LoadSaveCopyData(store, entry, &second, buffer, secondKey, 1);
+            if (result != 0) {
+                EraseSaveCopy(store, entry, 1);
+                result = LoadSaveCopyData(store, entry, &first, buffer, firstKey, 0);
+                chosen = (u32) &first;
+                if (result != 0) {
+                    EraseSaveCopy(store, entry, 0);
                 }
             } else {
-                f = (u32) &n;
+                chosen = (u32) &second;
             }
         }
     } else {
-        l = func_020b4058(a, b, &m, &k, 0);
-        if (l != 0) {
-            return l;
+        singleResult = LoadSaveCopyHeader(store, entry, &first, &singleKey, 0);
+        if (singleResult != 0) {
+            return singleResult;
         }
-        f = (u32) &m;
-        e = func_020b3f84(a, b, (Unk020b4058 *) f, c, k, 0);
+        chosen = (u32) &first;
+        result = LoadSaveCopyData(store, entry, (SaveCopyHeader *) chosen, buffer, singleKey, 0);
     }
-    if (e == 0) {
-        if (d != 0) {
-            *(Unk020b3d7cA *) d = *(Unk020b3d7cA *) f;
+    if (result == 0) {
+        if (outHeader != NULL) {
+            *(SaveFileCopyHeaderWords *) outHeader = *(SaveFileCopyHeaderWords *) chosen;
         }
         return 0;
     }
-    return e;
+    return result;
 }
 
-void func_020b3d58(void *a, ...) {
-    SaveWriteJob *b = (SaveWriteJob *) a;
-    if (WriteSaveDirectoryIfAsked(b) != 0) {
-        b->mState = 0;
+void OnSaveBodyWritten(void *jobArg, ...) {
+    SaveWriteJob *job = (SaveWriteJob *) jobArg;
+    if (WriteSaveDirectoryIfAsked(job) != 0) {
+        job->mState = 0;
     } else {
-        b->mState = 4;
+        job->mState = 4;
     }
 }
 
-s32 func_020b3d04(SaveStore *a, Unk020b3d7c *b, u8 *c, s32 d, ...) {
-    s32 e;
-    s32 f;
-    e = b->mUnk_20 + GetSaveCopyOffset(a, b, d, 1);
-    e += 24;
-    e += b->mUnk_24 - 64;
-    f = 64;
-    c = c + b->mUnk_24 - 64;
-    if (WriteCardBackup(gCardBackup, e, c, f) == 0) {
+s32 WriteSaveCopyTail(SaveStore *store, SaveFileEntry *entry, u8 *data, s32 copy, ...) {
+    s32 offset;
+    s32 size;
+    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, 1);
+    offset += 24;
+    offset += entry->mDataSize - 64;
+    size = 64;
+    data = data + entry->mDataSize - 64;
+    if (WriteCardBackup(gCardBackup, offset, data, size) == 0) {
         return 5;
     }
     return 0;
@@ -384,63 +390,64 @@ s32 func_020b3d04(SaveStore *a, Unk020b3d7c *b, u8 *c, s32 d, ...) {
 
 enum Unk020b3c88A { Unk020b3c88A_0 };
 
-static inline void func_020b3c88_inline(enum Unk020b3c88A p, s32 g, void *c, s32 h, SaveStore *a) {
-    WriteCardBackupAsync((CardBackup *) p, g, c, h - 64, func_020b3d58, &a->mWriteJob);
+static inline void StartSaveBodyWrite(enum Unk020b3c88A device, s32 offset, void *data, s32 size, SaveStore *store) {
+    WriteCardBackupAsync((CardBackup *) device, offset, data, size - 64, OnSaveBodyWritten, &store->mWriteJob);
 }
 
-void func_020b3c88(SaveStore *a, Unk020b3d7c *b, void *c, s32 d, s32 e, u8 f, ...) {
-    s32 g;
-    s32 h;
-    a->mWriteJob.mOperation = 2;
-    g = b->mUnk_20 + GetSaveCopyOffset(a, b, d, 1) + 24;
-    h = b->mUnk_24;
-    if (f != 0) {
-        a->mWriteJob.mWriteDirectory = 1;
+void WriteSaveCopyBodyAsync(SaveStore *store, SaveFileEntry *entry, void *data, s32 copy, s32 dataKey,
+                            u8 writeDirectory, ...) {
+    s32 offset;
+    s32 size;
+    store->mWriteJob.mOperation = 2;
+    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, 1) + 24;
+    size = entry->mDataSize;
+    if (writeDirectory != 0) {
+        store->mWriteJob.mWriteDirectory = 1;
     } else {
-        a->mWriteJob.mWriteDirectory = 0;
+        store->mWriteJob.mWriteDirectory = 0;
     }
-    ScrambleData(a, e, h, c);
-    a->mWriteJob.mState = 2;
-    func_020b3c88_inline((enum Unk020b3c88A) gCardBackup, g, c, h, a);
+    ScrambleData(store, dataKey, size, data);
+    store->mWriteJob.mState = 2;
+    StartSaveBodyWrite((enum Unk020b3c88A) gCardBackup, offset, data, size, store);
 }
 
-u32 func_020b3c74(void *a) {
+u32 MakeSaveScrambleKey(void *store) {
     return ((u32) OS_GetTick() & ~1) + 1;
 }
 
-u8 func_020b3bcc(void *a, Unk020b3bccA *b, Unk020b3bccB *c) {
-    s32 d;
-    s32 e[4];
-    s32 f[4];
-    d = func_020cf220(e, f);
-    if (d == 0) {
-        b->mUnk_00_0 = e[0];
-        b->mUnk_00_7 = e[1];
-        b->mUnk_00_11 = e[2];
-        c->mUnk_00_16 = f[0];
-        c->mUnk_00_0 = f[1];
-        c->mUnk_00_6 = f[2];
-        return 1;
+u8 GetPackedDateTime(void *store, PackedDate *date, PackedTime *time) {
+    s32 result;
+    s32 dateWords[4];
+    s32 timeWords[4];
+    result = func_020cf220(dateWords, timeWords);
+    if (result == 0) {
+        date->mYear = dateWords[0];
+        date->mMonth = dateWords[1];
+        date->mDay = dateWords[2];
+        time->mHour = timeWords[0];
+        time->mMinute = timeWords[1];
+        time->mSecond = timeWords[2];
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b3b5c(SaveStore *a) {
-    Unk020b3b5c *b;
-    u8 c;
-    b = GetSaveDirectory(a);
-    if (b == 0) {
+s32 PrepareSaveDirectory(SaveStore *store) {
+    SaveDirectory *directory;
+    u8 isRead;
+    directory = GetSaveDirectory(store);
+    if (directory == NULL) {
         return 8;
     }
-    b->mUnk_0c = func_020b3c74(a);
-    c = func_020b3bcc(a, &b->mUnk_18, &b->mUnk_14);
-    if (c == 0) {
+    directory->mKey = MakeSaveScrambleKey(store);
+    isRead = GetPackedDateTime(store, &directory->mDate, &directory->mTime);
+    if (isRead == 0) {
         return 7;
     }
-    if (b->mUnk_1a < 0xffff) {
-        b->mUnk_1a++;
+    if (directory->mSaveCount < 0xffff) {
+        directory->mSaveCount++;
     }
-    b->mUnk_10 = ComputeSaveDirectoryCrc(a, b);
-    ScrambleSaveDirectory(a, b);
+    directory->mCrc = ComputeSaveDirectoryCrc(store, directory);
+    ScrambleSaveDirectory(store, directory);
     return 0;
 }

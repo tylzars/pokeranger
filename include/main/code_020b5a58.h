@@ -12,5 +12,5 @@ extern "C" {
 }
 #endif
 
-Unk020b5504B *func_020b5ba8(Unk020b5504B *a);
-void func_020b5bdc(Unk020b5504B *a);
+Unk020b5504B *DestructVramRef(Unk020b5504B *ref);
+void ConstructVramRef(Unk020b5504B *ref);

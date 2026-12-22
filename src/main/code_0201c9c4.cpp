@@ -5,7 +5,7 @@
 #pragma thumb on
 
 Unk0201c9c4B *AllocInRegion(Unk0201c9c4 *allocator, s32 region, u32 size, u32 alignment) {
-    Unk020b5214B *node = allocator->mFreeNodes.mUnk_08;
+    Unk020b5214B *node = allocator->mFreeNodes.mHead;
     Unk020b5214B *block;
     u32 start;
     u32 position;
@@ -15,21 +15,21 @@ Unk0201c9c4B *AllocInRegion(Unk0201c9c4 *allocator, s32 region, u32 size, u32 al
     if (node == NULL) {
         return NULL;
     }
-    func_020b54bc(node);
+    RemoveHeapBlock(node);
     if (allocator->mRegionFromStart[region] != 0) {
-        block = func_020b5354(&allocator->mRanges[allocator->mRegionRanges[region]], node, size, alignment);
+        block = AllocHeapBlockFromStart(&allocator->mRanges[allocator->mRegionRanges[region]], node, size, alignment);
     } else {
-        block = func_020b5214(&allocator->mRanges[allocator->mRegionRanges[region]], node, size, alignment);
+        block = AllocHeapBlockFromEnd(&allocator->mRanges[allocator->mRegionRanges[region]], node, size, alignment);
     }
     if (block == NULL) {
-        func_020b5354(&allocator->mFreeNodes, node, 1, 1);
+        AllocHeapBlockFromStart(&allocator->mFreeNodes, node, 1, 1);
         return NULL;
     }
     start = allocator->mRegionStarts[region];
     position = block->mUnk_00;
     if (position < start) {
         if (block != NULL) {
-            func_020b54bc(block);
+            RemoveHeapBlock(block);
             ::operator delete(block);
         }
         return NULL;

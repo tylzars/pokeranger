@@ -13,21 +13,21 @@ Unk0201c9c4::Unk0201c9c4() {
     s32 i;
     Unk020b5214B *p;
     __cxa_vec_ctor((u8 *) mRanges, 8, 16, (void (*)(void *)) ConstructRange, (void (*)(void *)) NopRangeDestructor);
-    mFreeNodes.mUnk_00 = 0;
-    mFreeNodes.mUnk_04 = 0;
-    mFreeNodes.mUnk_08 = NULL;
-    mFreeNodes.mUnk_0c = 0;
+    mFreeNodes.mStart = 0;
+    mFreeNodes.mEnd = 0;
+    mFreeNodes.mHead = NULL;
+    mFreeNodes.mTail = 0;
     __cxa_vec_ctor((u8 *) mBlocks, 128, 8, (void (*)(void *)) ConstructRegionBlock,
                    (void (*)(void *)) NopRegionBlockDestructor);
     data_020f18bc = this;
-    if (mFreeNodes.mUnk_08 != NULL) {
-        func_020b51f8((Unk020b51f8 *) &mFreeNodes);
+    if (mFreeNodes.mHead != NULL) {
+        NopBlockHeap((Unk020b51f8 *) &mFreeNodes);
     }
-    mFreeNodes.mUnk_00 = 0;
-    mFreeNodes.mUnk_04 = 128;
+    mFreeNodes.mStart = 0;
+    mFreeNodes.mEnd = 128;
     p = mNodes;
     for (i = 0; i < 128; i++) {
-        func_020b5354(&mFreeNodes, p, 1, 1);
+        AllocHeapBlockFromStart(&mFreeNodes, p, 1, 1);
         p++;
     }
 }

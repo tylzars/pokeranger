@@ -4,178 +4,178 @@
 
 #pragma thumb off
 
-Unk020b5214B *func_020b54bc(Unk020b5214B *a) {
-    Unk020b5214B *p = a->mUnk_08;
-    Unk020b5214 *o = a->mUnk_10;
-    if (p != 0) {
-        p->mUnk_0c = a->mUnk_0c;
+Unk020b5214B *RemoveHeapBlock(Unk020b5214B *block) {
+    Unk020b5214B *neighbor = block->mUnk_08;
+    BlockHeap *heap = block->mUnk_10;
+    if (neighbor != NULL) {
+        neighbor->mUnk_0c = block->mUnk_0c;
     }
-    p = a->mUnk_0c;
-    if (p != 0) {
-        p->mUnk_08 = a->mUnk_08;
+    neighbor = block->mUnk_0c;
+    if (neighbor != NULL) {
+        neighbor->mUnk_08 = block->mUnk_08;
     }
-    if (o->mUnk_08 == a) {
-        o->mUnk_08 = a->mUnk_0c;
+    if (heap->mHead == block) {
+        heap->mHead = block->mUnk_0c;
     }
-    if (o->mUnk_0c == a) {
-        o->mUnk_0c = a->mUnk_08;
+    if (heap->mTail == block) {
+        heap->mTail = block->mUnk_08;
     }
-    return a;
+    return block;
 }
 #pragma thumb on
 
 #pragma optimize_for_size off
 #pragma thumb off
 
-static inline void func_020b5214_inline(Unk020b5214B *b, u32 e, u32 c, Unk020b5214B *r, Unk020b5214 *a) {
-    b->mUnk_00 = e;
-    b->mUnk_04 = c;
-    b->mUnk_08 = r;
-    b->mUnk_0c = r != 0 ? r->mUnk_0c : a->mUnk_08;
-    b->mUnk_10 = a;
+static inline void InitHeapBlock(Unk020b5214B *block, u32 start, u32 size, Unk020b5214B *prevBlock, BlockHeap *heap) {
+    block->mUnk_00 = start;
+    block->mUnk_04 = size;
+    block->mUnk_08 = prevBlock;
+    block->mUnk_0c = prevBlock != NULL ? prevBlock->mUnk_0c : heap->mHead;
+    block->mUnk_10 = heap;
 }
 
-Unk020b5214B *func_020b5354(Unk020b5214 *a, Unk020b5214B *b, u32 c, u32 d) {
-    Unk020b5214B *p;
-    Unk020b5214B *q;
-    u32 e;
-    s32 f;
-    e = a->mUnk_00;
-    if (d != 0) {
-        u32 g = d - e % d;
-        if (g < d) {
-            e += g;
+Unk020b5214B *AllocHeapBlockFromStart(BlockHeap *heap, Unk020b5214B *node, u32 size, u32 alignment) {
+    Unk020b5214B *block;
+    Unk020b5214B *nextBlock;
+    u32 start;
+    s32 space;
+    start = heap->mStart;
+    if (alignment != 0) {
+        u32 pad = alignment - start % alignment;
+        if (pad < alignment) {
+            start += pad;
         }
     }
-    p = a->mUnk_08;
-    if (p == 0) {
-        f = a->mUnk_04 - e;
-        if (f > 0 && (u32) f >= c) {
-            p = 0;
+    block = heap->mHead;
+    if (block == NULL) {
+        space = heap->mEnd - start;
+        if (space > 0 && (u32) space >= size) {
+            block = NULL;
         } else {
-            return 0;
+            return NULL;
         }
     } else {
-        f = p->mUnk_00 - e;
-        if (f > 0 && (u32) f >= c) {
-            p = 0;
+        space = block->mUnk_00 - start;
+        if (space > 0 && (u32) space >= size) {
+            block = NULL;
         } else {
-            while (p != 0) {
-                e = p->mUnk_00 + p->mUnk_04;
-                if (d != 0) {
-                    u32 g = d - e % d;
-                    if (g < d) {
-                        e += g;
+            while (block != NULL) {
+                start = block->mUnk_00 + block->mUnk_04;
+                if (alignment != 0) {
+                    u32 pad = alignment - start % alignment;
+                    if (pad < alignment) {
+                        start += pad;
                     }
                 }
-                q = p->mUnk_0c;
-                if (q != 0) {
-                    f = q->mUnk_00 - e;
+                nextBlock = block->mUnk_0c;
+                if (nextBlock != NULL) {
+                    space = nextBlock->mUnk_00 - start;
                 } else {
-                    f = a->mUnk_04 - e;
+                    space = heap->mEnd - start;
                 }
-                if (f > 0 && (u32) f >= c) {
+                if (space > 0 && (u32) space >= size) {
                     break;
                 }
-                p = q;
+                block = nextBlock;
             }
-            if (p == 0) {
-                return 0;
+            if (block == NULL) {
+                return NULL;
             }
         }
     }
-    if (b == 0) {
-        b = (Unk020b5214B *) ::operator new(20);
+    if (node == NULL) {
+        node = (Unk020b5214B *) ::operator new(20);
     } else {
-        b = new (b) Unk020b5214B;
+        node = new (node) Unk020b5214B;
     }
-    func_020b5214_inline(b, e, c, p, a);
-    if (b->mUnk_08 != 0) {
-        b->mUnk_08->mUnk_0c = b;
+    InitHeapBlock(node, start, size, block, heap);
+    if (node->mUnk_08 != NULL) {
+        node->mUnk_08->mUnk_0c = node;
     } else {
-        a->mUnk_08 = b;
+        heap->mHead = node;
     }
-    if (b->mUnk_0c != 0) {
-        b->mUnk_0c->mUnk_08 = b;
+    if (node->mUnk_0c != NULL) {
+        node->mUnk_0c->mUnk_08 = node;
     } else {
-        a->mUnk_0c = b;
+        heap->mTail = node;
     }
-    return b;
+    return node;
 }
 
-Unk020b5214B *func_020b5214(Unk020b5214 *a, Unk020b5214B *b, u32 c, u32 d) {
-    Unk020b5214B *r;
-    Unk020b5214B *p;
-    Unk020b5214B *q;
-    u32 e;
-    s32 f;
-    e = a->mUnk_04 - c;
-    if (d != 0) {
-        e -= e % d;
+Unk020b5214B *AllocHeapBlockFromEnd(BlockHeap *heap, Unk020b5214B *node, u32 size, u32 alignment) {
+    Unk020b5214B *prevBlock;
+    Unk020b5214B *block;
+    Unk020b5214B *lowerBlock;
+    u32 start;
+    s32 space;
+    start = heap->mEnd - size;
+    if (alignment != 0) {
+        start -= start % alignment;
     }
-    if (a->mUnk_08 == 0) {
-        f = e - a->mUnk_00;
-        if (f >= 0) {
-            r = 0;
+    if (heap->mHead == NULL) {
+        space = start - heap->mStart;
+        if (space >= 0) {
+            prevBlock = NULL;
         } else {
-            return 0;
+            return NULL;
         }
     } else {
-        p = a->mUnk_0c;
-        f = e - (p->mUnk_00 + p->mUnk_04);
-        if (f >= 0) {
-            r = p;
+        block = heap->mTail;
+        space = start - (block->mUnk_00 + block->mUnk_04);
+        if (space >= 0) {
+            prevBlock = block;
         } else {
-            while (p != 0) {
-                e = p->mUnk_00 - c;
-                if (d != 0) {
-                    e -= e % d;
+            while (block != NULL) {
+                start = block->mUnk_00 - size;
+                if (alignment != 0) {
+                    start -= start % alignment;
                 }
-                q = p->mUnk_08;
-                if (q != 0) {
-                    f = e - (q->mUnk_00 + q->mUnk_04);
+                lowerBlock = block->mUnk_08;
+                if (lowerBlock != NULL) {
+                    space = start - (lowerBlock->mUnk_00 + lowerBlock->mUnk_04);
                 } else {
-                    f = e - a->mUnk_00;
+                    space = start - heap->mStart;
                 }
-                if (f >= 0) {
-                    r = q;
+                if (space >= 0) {
+                    prevBlock = lowerBlock;
                     break;
                 }
-                p = q;
+                block = lowerBlock;
             }
-            if (p == 0) {
-                return 0;
+            if (block == NULL) {
+                return NULL;
             }
         }
     }
-    if (b == 0) {
-        b = (Unk020b5214B *) ::operator new(20);
+    if (node == NULL) {
+        node = (Unk020b5214B *) ::operator new(20);
     } else {
-        b = new (b) Unk020b5214B;
+        node = new (node) Unk020b5214B;
     }
-    func_020b5214_inline(b, e, c, r, a);
-    if (b->mUnk_08 != 0) {
-        b->mUnk_08->mUnk_0c = b;
+    InitHeapBlock(node, start, size, prevBlock, heap);
+    if (node->mUnk_08 != NULL) {
+        node->mUnk_08->mUnk_0c = node;
     } else {
-        a->mUnk_08 = b;
+        heap->mHead = node;
     }
-    if (b->mUnk_0c != 0) {
-        b->mUnk_0c->mUnk_08 = b;
+    if (node->mUnk_0c != NULL) {
+        node->mUnk_0c->mUnk_08 = node;
     } else {
-        a->mUnk_0c = b;
+        heap->mTail = node;
     }
-    return b;
+    return node;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void func_020b51f8(Unk020b51f8 *a) {
-    Unk020b51f8B *p = a->mUnk_08;
-    if (p != 0) {
+void NopBlockHeap(Unk020b51f8 *heap) {
+    HeapBlockView *block = heap->mUnk_08;
+    if (block != NULL) {
         do {
-            p = p->mUnk_0c;
-        } while (p != 0);
+            block = block->mNext;
+        } while (block != NULL);
     }
 }
 #pragma thumb on

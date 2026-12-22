@@ -4,7 +4,7 @@
 #pragma thumb on
 
 Unk020b5214B **func_0201cf80(Unk0201cf54 *allocator, u32 size, s32 useFirst) {
-    Unk020b5214B *node = allocator->mFreeNodes.mUnk_08;
+    Unk020b5214B *node = allocator->mFreeNodes.mHead;
     Unk020b5214B *block;
     Unk020b5214B **slot;
     s32 i;
@@ -12,11 +12,11 @@ Unk020b5214B **func_0201cf80(Unk0201cf54 *allocator, u32 size, s32 useFirst) {
     if (node == NULL) {
         return NULL;
     }
-    func_020b54bc(node);
+    RemoveHeapBlock(node);
     if (useFirst != 0) {
-        block = func_020b5354(&allocator->mFirstRange, node, size, 0x20);
+        block = AllocHeapBlockFromStart(&allocator->mFirstRange, node, size, 0x20);
     } else {
-        block = func_020b5354(&allocator->mSecondRange, node, size, 0x20);
+        block = AllocHeapBlockFromStart(&allocator->mSecondRange, node, size, 0x20);
     }
     if (block != NULL) {
         slot = allocator->mBlocks;
@@ -28,15 +28,15 @@ Unk020b5214B **func_0201cf80(Unk0201cf54 *allocator, u32 size, s32 useFirst) {
             slot++;
         }
     }
-    func_020b5354(&allocator->mFreeNodes, node, 1, 1);
+    AllocHeapBlockFromStart(&allocator->mFreeNodes, node, 1, 1);
     return NULL;
 }
 
 void func_0201cf54(Unk0201cf54 *allocator, Unk020b5214B **block) {
     if (block != NULL) {
         if (*block != NULL) {
-            func_020b54bc(*block);
-            func_020b5354(&allocator->mFreeNodes, *block, 1, 1);
+            RemoveHeapBlock(*block);
+            AllocHeapBlockFromStart(&allocator->mFreeNodes, *block, 1, 1);
         }
         *block = NULL;
     }

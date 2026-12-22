@@ -4,32 +4,32 @@
 #pragma thumb on
 #pragma optimization_level 0
 
-void func_020b5148(Unk020b4f84 *a, const void *b, u32 c) {
-    u32 d = 0;
-    a->mUnk_20 = (Unk020b4f84C *) b;
-    *(Unk020b4f84C *) a = *a->mUnk_20;
-    if (a->mUnk_00 != c) {
+void func_020b5148(Unk020b4f84 *dataFile, const void *data, u32 size) {
+    u32 offset = 0;
+    dataFile->mUnk_20 = (DataFileHeader *) data;
+    *(DataFileHeader *) dataFile = *dataFile->mUnk_20;
+    if (dataFile->mUnk_00 != size) {
         func_020c80ec();
     }
-    d += 32;
-    if (a->mUnk_04 != 0) {
-        a->mUnk_24 = (u8 *) b + d;
-        d += a->mUnk_04;
+    offset += sizeof(DataFileHeader);
+    if (dataFile->mUnk_04 != 0) {
+        dataFile->mUnk_24 = (u8 *) data + offset;
+        offset += dataFile->mUnk_04;
     }
-    if (a->mUnk_08 != 0) {
-        a->mUnk_30 = (u32 *) ((u8 *) b + d);
-        d += a->mUnk_08 << 2;
+    if (dataFile->mUnk_08 != 0) {
+        dataFile->mUnk_30 = (u32 *) ((u8 *) data + offset);
+        offset += dataFile->mUnk_08 << 2;
     }
-    if (a->mUnk_0c != 0) {
-        a->mUnk_34 = (Unk020b4f84B *) ((u8 *) b + d);
-        d += a->mUnk_0c << 3;
+    if (dataFile->mUnk_0c != 0) {
+        dataFile->mUnk_34 = (DataFileEntry *) ((u8 *) data + offset);
+        offset += dataFile->mUnk_0c << 3;
     }
-    if (a->mUnk_10 != 0) {
-        a->mUnk_38 = (Unk020b4f84B *) ((u8 *) b + d);
-        d += a->mUnk_10 << 3;
+    if (dataFile->mUnk_10 != 0) {
+        dataFile->mUnk_38 = (DataFileEntry *) ((u8 *) data + offset);
+        offset += dataFile->mUnk_10 << 3;
     }
-    if (d < a->mUnk_00) {
-        a->mUnk_28 = (u8 *) b + d;
+    if (offset < dataFile->mUnk_00) {
+        dataFile->mUnk_28 = (u8 *) data + offset;
     }
-    func_020b4ffc(a);
+    RelocateDataFile(dataFile);
 }

@@ -38,18 +38,18 @@ Unk020f187c::~Unk020f187c() {
 }
 
 s32 func_02002000(Unk020f187c *a, void *b, u32 c, const char *d) {
-    Unk020b4408 e;
+    SaveFileRef e;
     s32 f = a->func_02001c50();
     if (f == 5) {
         a->mUnk_78 = 1;
     }
     if (f == 0) {
-        func_020b4448(&e, d);
-        if (func_020b4434(&e) != 0) {
-            if (func_020b43f4(&e) > c) {
+        InitSaveFileRefByName(&e, d);
+        if (IsSaveFileFound(&e) != 0) {
+            if (GetSaveFileRefSize(&e) > c) {
                 return 2;
             }
-            switch (func_020b4384(&e, b)) {
+            switch (ReadSaveFileRef(&e, b)) {
                 case 0:
                     DC_FlushRange(b, c);
                     return 0;
@@ -66,10 +66,10 @@ s32 func_02002000(Unk020f187c *a, void *b, u32 c, const char *d) {
 }
 
 s32 func_02001fd4(Unk020f187c *a, const char *b) {
-    Unk020b4408 c;
-    func_020b4448(&c, b);
-    if (func_020b4434(&c) != 0) {
-        if (func_020b4284(&c) != 0) {
+    SaveFileRef c;
+    InitSaveFileRefByName(&c, b);
+    if (IsSaveFileFound(&c) != 0) {
+        if (EraseSaveFileRef(&c) != 0) {
             return 0;
         }
         return 3;
@@ -78,10 +78,10 @@ s32 func_02001fd4(Unk020f187c *a, const char *b) {
 }
 
 s32 func_02001fb0(Unk020f187c *a, const char *b) {
-    Unk020b4408 c;
-    func_020b4448(&c, b);
-    if (func_020b4434(&c) != 0) {
-        return func_020b43f4(&c);
+    SaveFileRef c;
+    InitSaveFileRefByName(&c, b);
+    if (IsSaveFileFound(&c) != 0) {
+        return GetSaveFileRefSize(&c);
     }
     return 0;
 }
@@ -99,33 +99,33 @@ s32 Unk020f187c::func_02001f80() {
 }
 
 s32 func_02001f54(Unk020f187c *a, void *b, u32 c) {
-    Unk020b4408 d;
-    func_020b4448(&d, func_020020a8(c));
-    if (func_020b42b4(&d, b) != 0) {
+    SaveFileRef d;
+    InitSaveFileRefByName(&d, func_020020a8(c));
+    if (WriteSaveFileRefTail(&d, b) != 0) {
         return 0;
     }
     return 3;
 }
 
 s32 Unk020f187c::func_02001ecc(void *b, u32 c, const char *d, u8 e) {
-    Unk020b4408 f;
+    SaveFileRef f;
     s32 g = func_02001f80();
     if (g == 0 || g == 1 || g == 5) {
         g = func_02001cc4();
         if (g == 0) {
-            func_020b4448(&f, d);
+            InitSaveFileRefByName(&f, d);
             DC_FlushRange(b, c);
-            if (func_020b4434(&f) != 0) {
-                if (func_020b43c8(&f) == 0) {
+            if (IsSaveFileFound(&f) != 0) {
+                if (IsSaveFileReadable(&f) == 0) {
                     return 4;
                 }
                 if (e == 0) {
-                    if (func_020b4334(&f, b, 1) != 0) {
+                    if (WriteSaveFileRef(&f, b, 1) != 0) {
                         return 0;
                     }
                     return 3;
                 } else {
-                    if (func_020b42e8(&f, b) != 0) {
+                    if (WriteSaveFileRefExceptTail(&f, b) != 0) {
                         return 0;
                     }
                     return 3;
@@ -153,7 +153,7 @@ s32 Unk020f187c::func_02001e8c(void *b, u32 c, const char *d, s32 e) {
 
 s32 func_02001dd8(Unk020f187c *a, void *b, u32 c, s32 d, u8 e) {
     u32 f;
-    Unk020b4408 g;
+    SaveFileRef g;
     s32 h = a->func_02001e8c(b, c, 0, d);
     if (h != 0) {
         return h;
@@ -162,16 +162,16 @@ s32 func_02001dd8(Unk020f187c *a, void *b, u32 c, s32 d, u8 e) {
     if (h != 2) {
         return h;
     }
-    func_020b446c(&g);
+    InitSaveFileRef(&g);
     switch (d) {
         case 0:
-            f = func_020b4224(&g, data_020e4204, b, c, 2, 0, 1);
+            f = CreateSaveFileRef(&g, data_020e4204, b, c, 2, 0, 1);
             break;
         case 1:
-            f = func_020b4224(&g, data_020e41ec, b, c, 2, 0, 1);
+            f = CreateSaveFileRef(&g, data_020e41ec, b, c, 2, 0, 1);
             break;
         case 2:
-            f = func_020b4224(&g, data_020e41f8, b, c, 2, 0, 1);
+            f = CreateSaveFileRef(&g, data_020e41f8, b, c, 2, 0, 1);
             break;
     }
     if (f != 0) {
@@ -189,9 +189,9 @@ s32 func_02001d80(Unk020f187c *a, void *b, u32 c, const char *d) {
     if (e != 2) {
         return e;
     }
-    Unk020b4408 g;
-    func_020b446c(&g);
-    if (func_020b4224(&g, d, b, c, 1, 0, 1) != 0) {
+    SaveFileRef g;
+    InitSaveFileRef(&g);
+    if (CreateSaveFileRef(&g, d, b, c, 1, 0, 1) != 0) {
         return 0;
     }
     return 3;

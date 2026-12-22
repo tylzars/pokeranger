@@ -6,8 +6,8 @@
 void FreeRegionBlock(Unk0201c9c4 *allocator, Unk020b5214B **block) {
     if (block != NULL) {
         if (*block != NULL) {
-            func_020b54bc(*block);
-            func_020b5354(&allocator->mFreeNodes, *block, 1, 1);
+            RemoveHeapBlock(*block);
+            AllocHeapBlockFromStart(&allocator->mFreeNodes, *block, 1, 1);
         }
         *block = NULL;
     }

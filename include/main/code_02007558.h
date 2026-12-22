@@ -10,5 +10,5 @@ struct Unk02007558 {
     /* 0x10 */ u16 mUnk_10;
 };
 
-void func_020b6468(Unk02007558 *a);
+void func_020b6468(Unk02007558 *handle);
 void func_02007558(void *a);
