@@ -229,7 +229,7 @@ void ObjSubMgr::func_v2(s32 a, s32 b) {
 
 inline ObjMgrBase::~ObjMgrBase() {}
 
-ObjMainMgr::~ObjMainMgr() {
+inline ObjMainMgr::~ObjMainMgr() {
     data_020f197c = NULL;
     mUnk_3c3c = (s32) data_020e6164;
     data_020f473c = 0;
@@ -521,7 +521,7 @@ void func_0201eec4(Unk0201e8d0C *a) {
     func_020b6750(data_020f5008, 36);
 }
 
-ObjSubMgr::~ObjSubMgr() {
+inline ObjSubMgr::~ObjSubMgr() {
     data_020f1984 = NULL;
     mUnk_3c3c = (s32) data_020e6138;
     data_020f4740 = 0;
@@ -530,17 +530,7 @@ ObjSubMgr::~ObjSubMgr() {
 
 inline ModeSoundLoad::~ModeSoundLoad() {}
 
-ModeMgr::ModeMgr() {
-    u8 *q;
-    mUnk_00064 = NULL;
-    mUnk_00068 = 0;
-    mUnk_0006c = 0;
-    func_0201d4f8((Unk0201d38c *) ((u8 *) this + 0x70));
-    func_0201ce8c((Unk0201c9c4 *) ((u8 *) this + 0x170));
-    func_0201d054((Unk0201cf54 *) ((u8 *) this + 0x1030));
-    q = (u8 *) this + 0x1360;
-    func_0202ab60(q, 0x10000);
-    func_0202aab8(q + 0x5a78, 0x4000);
+ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
     func_020a5ec8((Unk020a5c54 *) ((u8 *) this + 0xc850));
     data_020f18b0 = (Unk0201a5c8 *) ((u8 *) this + 0xc9a4);
     func_0202c47c((Unk020f398c *) ((u8 *) this + 0xce9c));
@@ -580,21 +570,6 @@ ModeMgr::~ModeMgr() {
     func_0202c454((Unk020f398c *) ((u8 *) this + 0xce9c));
     data_020f18b0 = NULL;
     func_020a5e8c((Unk020a5c54 *) ((u8 *) this + 0xc850));
-    *(void **) ((u8 *) this + 0x6dd8) = data_020e60a4;
-    data_020f1984 = NULL;
-    *(s32 *) ((u8 *) this + 0xaa14) = (s32) data_020e6138;
-    data_020f4740 = 0;
-    *(s32 *) ((u8 *) this + 0xaa14) = (s32) data_020e6194;
-    *(void **) ((u8 *) this + 0x6dd8) = data_020e6108;
-    *(void **) ((u8 *) this + 0x1360) = data_020e60d4;
-    data_020f197c = NULL;
-    *(s32 *) ((u8 *) this + 0x4f9c) = (s32) data_020e6164;
-    data_020f473c = 0;
-    *(s32 *) ((u8 *) this + 0x4f9c) = (s32) data_020e6194;
-    *(void **) ((u8 *) this + 0x1360) = data_020e6108;
-    func_0201d02c((Unk0201cf54 *) ((u8 *) this + 0x1030));
-    func_0201ce50((Unk0201c9c4 *) ((u8 *) this + 0x170));
-    func_0201d4e4((Unk0201d38c *) ((u8 *) this + 0x70));
 }
 
 void ModeMgr::func_0201e8d0() {

@@ -4,6 +4,9 @@
 #include "main/code_020b5214.h"
 
 struct Unk0201cf54 {
+    Unk0201cf54();
+    ~Unk0201cf54();
+
     /* 0x000 */ Unk020b5214 mUnk_000;
     /* 0x010 */ Unk020b5214 mUnk_010;
     /* 0x020 */ Unk020b5214 mUnk_020;

@@ -78,6 +78,7 @@
 #include "main/code_020a604c.h"
 #include "main/code_020aef18.h"
 #include "main/code_020af688.h"
+#include "main/code_02058918.h"
 #include "main/code_020b2bd4.h"
 #include "main/code_020b5504.h"
 #include "ov002/code_020ff090.h"
@@ -2983,10 +2984,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     k.mUnk_0c = v->z + 0x200;
                     k.mUnk_10 = 0;
                     k.mUnk_12 = 0;
-                    m = func_020038b0(data_020f1884);
-                    if (m != 0) {
-                        m = func_020b0364(m, &k, (Unk02003260C *) p->mUnk_2f8, p);
-                    }
+                    m = (Unk02003260A *) new (func_020038b0(data_020f1884))
+                        UnkStruct_020b0264(&k, (Unk02003260C *) p->mUnk_2f8, p);
                     a->mUnk_630 = m;
                 }
                 a->mUnk_08 = 1;

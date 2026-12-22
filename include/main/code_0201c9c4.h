@@ -9,6 +9,9 @@ struct Unk0201c9c4B {
 };
 
 struct Unk0201c9c4 {
+    Unk0201c9c4();
+    ~Unk0201c9c4();
+
     /* 0x000 */ u32 mUnk_000[8];
     /* 0x020 */ signed char mUnk_020[8];
     /* 0x028 */ u8 mUnk_028[8];

@@ -6,6 +6,9 @@
 #include "main/code_02095c48.h"
 #include "main/code_0202ac88.h"
 #include "main/code_0201f5e0.h"
+#include "main/code_0201c9c4.h"
+#include "main/code_0201cf54.h"
+#include "main/code_0201d4e4.h"
 
 struct Unk0201e754;
 struct Unk02003260A;
@@ -247,6 +250,35 @@ public:
     virtual s32 func_v1();
 };
 
+class ObjSubMgr : public ObjMgrBase {
+public:
+    ObjSubMgr(s32 b);
+    virtual ~ObjSubMgr();
+    virtual void func_v2(s32 a, s32 b);
+    virtual void func_v3(s32 a, s32 b);
+
+    /* 3c3c */ s32 mUnk_3c3c;
+    /* 3c40 */ u8 pad_3c40[0x1e38];
+};
+
+class ObjMainMgr : public ObjMgrBase {
+public:
+    ObjMainMgr(s32 b);
+    virtual ~ObjMainMgr();
+    virtual void func_v2(s32 a, s32 b);
+    virtual void func_v3(s32 a, s32 b);
+
+    /* 3c3c */ s32 mUnk_3c3c;
+    /* 3c40 */ u8 pad_3c40[0x1e38];
+};
+
+struct Unk0201ecd4A {
+    Unk0201ecd4A() : mUnk_0000(0x10000), mUnk_5a78(0x4000) {}
+
+    /* 0000 */ ObjMainMgr mUnk_0000;
+    /* 5a78 */ ObjSubMgr mUnk_5a78;
+};
+
 class ModeMgr : public ModeBase, public ModeSoundLoad {
 public:
     ModeMgr();
@@ -375,29 +407,11 @@ public:
     /* 00064 */ Mode *mUnk_00064;
     /* 00068 */ UnkStruct_0201e8d0B *mUnk_00068;
     /* 0006c */ UnkStruct_0201e8d0B *mUnk_0006c;
-    /* 00070 */ u8 pad_00070[0xbb0];
-    /* 00c20 */ s32 mUnk_00c20;
-    /* 00c24 */ s32 mUnk_00c24;
-    /* 00c28 */ s32 mUnk_00c28;
-    /* 00c2c */ s32 mUnk_00c2c;
-    /* 00c30 */ u8 pad_00c30[0x400];
-    /* 01030 */ s32 mUnk_01030;
-    /* 01034 */ s32 mUnk_01034;
-    /* 01038 */ s32 mUnk_01038;
-    /* 0103c */ s32 mUnk_0103c;
-    /* 01040 */ s32 mUnk_01040;
-    /* 01044 */ s32 mUnk_01044;
-    /* 01048 */ s32 mUnk_01048;
-    /* 0104c */ s32 mUnk_0104c;
-    /* 01050 */ s32 mUnk_01050;
-    /* 01054 */ s32 mUnk_01054;
-    /* 01058 */ s32 mUnk_01058;
-    /* 0105c */ s32 mUnk_0105c;
-    /* 01060 */ u8 pad_01060[0x3f3c];
-    /* 04f9c */ s32 mUnk_04f9c;
-    /* 04fa0 */ u8 pad_04fa0[0x5a74];
-    /* 0aa14 */ s32 mUnk_0aa14;
-    /* 0aa18 */ u8 pad_0aa18[0x1e3c];
+    /* 00070 */ Unk0201d4f8A mUnk_00070;
+    /* 00170 */ Unk0201c9c4 mUnk_00170;
+    /* 01030 */ Unk0201cf54 mUnk_01030;
+    /* 01360 */ Unk0201ecd4A mUnk_01360;
+    /* 0c850 */ u8 pad_0c850[0x4];
     /* 0c854 */ s32 mUnk_0c854;
     /* 0c858 */ void *mUnk_0c858;
     /* 0c85c */ u8 pad_0c85c[0x140];
@@ -496,26 +510,6 @@ public:
     /* 14606 */ u8 mUnk_14606;
     /* 14607 */ u8 mUnk_14607;
     /* 14608 */ u8 mUnk_14608;
-};
-
-class ObjSubMgr : public ObjMgrBase {
-public:
-    ObjSubMgr(s32 b);
-    virtual ~ObjSubMgr();
-    virtual void func_v2(s32 a, s32 b);
-    virtual void func_v3(s32 a, s32 b);
-
-    /* 3c3c */ s32 mUnk_3c3c;
-};
-
-class ObjMainMgr : public ObjMgrBase {
-public:
-    ObjMainMgr(s32 b);
-    virtual ~ObjMainMgr();
-    virtual void func_v2(s32 a, s32 b);
-    virtual void func_v3(s32 a, s32 b);
-
-    /* 3c3c */ s32 mUnk_3c3c;
 };
 
 extern s32 *data_020f473c;
