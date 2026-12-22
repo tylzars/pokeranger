@@ -7,11 +7,24 @@
 #include "code_020c2910.h"
 #include "code_020c2b08.h"
 
-extern u32 sTexLCDCBlk1;
-extern u32 sTexLCDCBlk2;
-extern Unk020c5678 gTextureBlockTable[16];
-extern u32 sTex;
-extern u32 gTextureLoadBankMask;
+static u32 gTexturePaletteLoadBankMask;
+static u32 sTexPltt;
+static u32 sTexLCDCBlk1;
+static u32 sTexLCDCBlk2;
+static u32 gClearImageLoadBankMask;
+static u8 *gClearImageLoadBase;
+static u32 gTextureLoadBankMask;
+static u32 sTex;
+
+static const u16 gTexturePaletteBaseTable[8] = {0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880};
+
+const Unk020c5678 gTextureBlockTable[16] = {
+    {0, 0, 0},      {0x6800, 0, 0},         {0x6820, 0, 0},         {0x6800, 0, 0},
+    {0x6840, 0, 0}, {0x6800, 0x6840, 0x20}, {0x6820, 0, 0},         {0x6800, 0, 0},
+    {0x6860, 0, 0}, {0x6800, 0x6860, 0x20}, {0x6820, 0x6860, 0x20}, {0x6800, 0x6860, 0x40},
+    {0x6840, 0, 0}, {0x6800, 0x6840, 0x20}, {0x6820, 0, 0},         {0x6800, 0, 0},
+};
+
 extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
@@ -73,7 +86,6 @@ void GX_EndLoadTex(void) {
 }
 
 extern u32 GXi_DmaId;
-extern u16 gTexturePaletteBaseTable[];
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void func_020c5604(s32 a, const void *b, u32 c, u32 d) {
@@ -86,9 +98,6 @@ void func_020c5604(s32 a, const void *b, u32 c, u32 d) {
     }
 }
 
-extern u32 gTexturePaletteLoadBankMask;
-extern u16 gTexturePaletteBaseTable[];
-
 void GX_BeginLoadTexPltt(void) {
     s32 r = GX_ResetBankForTexPltt();
 
@@ -98,15 +107,6 @@ void GX_BeginLoadTexPltt(void) {
 
 extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
-
-void func_020c54f0(void) {
-    if (GXi_DmaId != -1) {
-        MI_WaitDma(GXi_DmaId);
-    }
-    GX_SetBankForTexPltt(gTexturePaletteLoadBankMask);
-    gTexturePaletteLoadBankMask = 0;
-    sTexPltt = 0;
-}
 
 void func_020c5548(const void *src, u32 offset, u32 size) {
     u32 d = sTexPltt + offset;
@@ -118,8 +118,15 @@ void func_020c5548(const void *src, u32 offset, u32 size) {
     MIi_CpuCopy32(src, (void *) d, size);
 }
 
-extern u32 gClearImageLoadBankMask;
-extern u8 *gClearImageLoadBase;
+void func_020c54f0(void) {
+    if (GXi_DmaId != -1) {
+        MI_WaitDma(GXi_DmaId);
+    }
+    GX_SetBankForTexPltt(gTexturePaletteLoadBankMask);
+    gTexturePaletteLoadBankMask = 0;
+    sTexPltt = 0;
+}
+
 extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
@@ -163,8 +170,6 @@ void GX_LoadClearImageDepth(const void *src, u32 size) {
 }
 
 extern u32 GXi_DmaId;
-extern u32 gClearImageLoadBankMask;
-extern u8 *gClearImageLoadBase;
 
 void func_020c52ec(void) {
     if (GXi_DmaId != -1) {

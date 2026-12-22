@@ -1,5 +1,6 @@
 #include "code_020c677c.h"
 #include "code_020c615c.h"
+#include "code_020c6258.h"
 
 s32 func_020c682c(void) {
     s32 i;

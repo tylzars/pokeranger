@@ -26,5 +26,3 @@ typedef struct Unk020f699c {
     /* 10 */ Unk020f699cB mUnk_10;
     /* 14 */ OSThread *mUnk_14[16];
 } Unk020f699c;
-
-extern Unk020f699c data_020f699c;

@@ -37,8 +37,6 @@ void func_020c5548(const void *src, u32 offset, u32 size);
 #ifdef __cplusplus
 }
 #endif
-extern s32 sTexPltt;
-extern u32 gTexturePaletteLoadBankMask;
 
 #ifdef __cplusplus
 extern "C" {
@@ -65,6 +63,8 @@ typedef struct Unk020c5678 {
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
 } Unk020c5678;
+
+extern const Unk020c5678 gTextureBlockTable[16];
 
 #ifdef __cplusplus
 extern "C" {

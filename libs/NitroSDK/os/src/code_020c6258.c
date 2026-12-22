@@ -7,14 +7,19 @@
 #include "code_020c80ec.h"
 #include "interrupt_control_4.h"
 
+static u32 data_020f6998;
+static Unk020f6994 *data_020f6994;
+static Unk020f699cB data_020f698c;
+static u32 data_020f6990;
+Unk020f699c data_020f699c;
+static OSThread data_020f6a84;
+OSThread data_020f69f0;
+static u32 data_020f6b18[50];
+
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void ThreadInitContext(OSThread *a, void (*b)(void *), u8 *c);
 void func_020c87c4(u32 data, void *destp, u32 size);
-extern u32 data_020f6990;
-extern OSThread data_020f6a84;
-extern OSThread data_020f69f0;
-extern u8 OSi_Initialized[];
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
 
@@ -58,7 +63,7 @@ void func_020c65fc(void) {
     data_020f699c.mUnk_04 = 0;
     *(u32 *) 0x027fffa0 = (u32) &data_020f699c;
     func_020c6170(0);
-    func_020c64f4(&data_020f69f0, (void (*)(void *)) func_020c615c, 0, OSi_Initialized, 200, 31);
+    func_020c64f4(&data_020f69f0, (void (*)(void *)) func_020c615c, 0, data_020f6b18 + 50, 200, 31);
     data_020f69f0.mPriority = 32;
     data_020f69f0.mState = 1;
 }
@@ -165,7 +170,6 @@ OSThread *func_020c6344(void) {
     return t;
 }
 
-extern u32 data_020f6998;
 u32 OS_GetProcMode(void);
 u32 OS_SaveContext(OSThread *thread);
 void OS_LoadContext(OSThread *thread);

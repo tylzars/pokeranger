@@ -10,8 +10,13 @@
 #include "code_020c9fb8.h"
 #include "arm_fifo_messaging.h"
 
-extern u32 tgid_bak;
-extern WMArm9Buf *wm9buf;
+static u32 tgid_bak = 0x10000;
+static u16 wmInitialized;
+static WMArm9Buf *wm9buf;
+static OSMessageQueue data_020f92d0;
+static OSMessage data_020f92e4[10];
+static Unk020f930c data_020f930c;
+static u8 data_020f9360[10][0x100] __attribute__((aligned(32)));
 
 u16 WM_GetDispersionBeaconPeriod(void) {
     u8 address[6];
@@ -67,11 +72,6 @@ s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     return result;
 }
 
-extern WMArm9Buf *wm9buf;
-extern OSMessageQueue data_020f92d0;
-extern OSMessage data_020f92e4[];
-extern u8 data_020f9360[];
-
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 
@@ -114,7 +114,7 @@ s32 func_020d1038(WMArm9Buf *a, u16 b, u32 c) {
         func_020d1650(d, 0, 0);
     }
     func_020c6ce0(&data_020f92d0, data_020f92e4, 10);
-    f = data_020f9360;
+    f = data_020f9360[0];
     for (e = 0; e < 10; e++) {
         ((WirelessMessage *) f)->mCommand = 0x8000;
         DC_StoreRange(f, 2);
@@ -126,7 +126,6 @@ s32 func_020d1038(WMArm9Buf *a, u16 b, u32 c) {
 }
 
 s32 WMi_CheckInitialized(void);
-extern WMArm9Buf *wm9buf;
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 
 s32 WM_Finish(void) {
@@ -150,14 +149,8 @@ void WMi_SetCallbackTable(u32 id, void (*callback)(void *)) {
     wm9buf->mCommandCallbacks[id] = callback;
 }
 
-extern WMArm9Buf *wm9buf;
-
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-
-WMArm9Buf *func_020d0e48(void) {
-    return wm9buf;
-}
 
 s32 func_020d0e58(u32 id, u16 paramNum, ...) {
     Unk020d0e58 *e;
@@ -196,8 +189,11 @@ s32 func_020d0e58(u32 id, u16 paramNum, ...) {
     return 2;
 }
 
+WMArm9Buf *func_020d0e48(void) {
+    return wm9buf;
+}
+
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
-extern WMArm9Buf *wm9buf;
 
 s32 WMi_CheckInitialized(void) {
     if (wmInitialized != 0) {
@@ -246,9 +242,6 @@ s32 WMi_CheckStateEx(s32 paramNum, ...) {
 done:
     return c;
 }
-
-extern WMArm9Buf *wm9buf;
-extern WirelessMessage data_020f930c;
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_StoreRange(const void *startAddr, u32 nBytes);

@@ -6387,10 +6387,8 @@ data_020df688 kind:data(any) addr:0x020df688
 data_020e0fde kind:data(any) addr:0x020e0fde
 data_020e3688 kind:data(any) addr:0x020e3688 local
 FX_AtanIdxTable_ kind:data(any) addr:0x020e378c local
-gTexturePaletteBaseTable kind:data(any) addr:0x020e3890
+gTexturePaletteBaseTable kind:data(any) addr:0x020e3890 local
 gTextureBlockTable kind:data(any) addr:0x020e38a0
-data_020e38a2 kind:data(any) addr:0x020e38a2
-data_020e38a4 kind:data(any) addr:0x020e38a4
 gVolumeDecibelTable kind:data(any) addr:0x020e3900
 VolumeTable kind:data(any) addr:0x020e3a00 local
 data_020e3cd4 kind:data(any) addr:0x020e3cd4 local
@@ -8467,7 +8465,7 @@ gRomArchiveLabel kind:data(any) addr:0x020f11dc local
 fsi_digest_key_ptr kind:data(any) addr:0x020f11e0 local
 fsi_digest_key_len kind:data(any) addr:0x020f11e4 local
 data_020f11e8 kind:data(any) addr:0x020f11e8 local
-tgid_bak kind:data(any) addr:0x020f11ec
+tgid_bak kind:data(any) addr:0x020f11ec local
 data_020f11f0 kind:data(any) addr:0x020f11f0
 data_020f123c kind:data(any) addr:0x020f123c
 data_020f1288 kind:data(any) addr:0x020f1288
@@ -8724,26 +8722,24 @@ sSeqPlayer kind:bss addr:0x020f5070
 sPlayer kind:bss addr:0x020f54b0
 data_020f54c8 kind:bss addr:0x020f54c8
 data_020f54cc kind:bss addr:0x020f54cc
-data_020f5930 kind:bss addr:0x020f5930
-sStrmList kind:bss addr:0x020f5934
-data_020f5940 kind:bss addr:0x020f5940
-sStrmChannel kind:bss addr:0x020f5980
-data_020f5a00 kind:bss addr:0x020f5a00
+data_020f5930 kind:bss addr:0x020f5930 local
+sStrmList kind:bss addr:0x020f5934 local
+data_020f5940 kind:bss addr:0x020f5940 local
+sStrmChannel kind:bss addr:0x020f5980 local
+data_020f5a00 kind:bss addr:0x020f5a00 local
 sMesgQ kind:bss addr:0x020f5a04 local
-sCapParam kind:bss addr:0x020f5a18
+sCapParam kind:bss addr:0x020f5a18 local
 sCurrent kind:bss addr:0x020f5a6c
 sWaveArcHeader kind:bss addr:0x020f5a70 local
-data_020f5aac kind:bss addr:0x020f5aac
-data_020f5ab0 kind:bss addr:0x020f5ab0
-data_020f5ab4 kind:bss addr:0x020f5ab4
-sFreeCommandList kind:bss addr:0x020f5ab8
-data_020f5ac4 kind:bss addr:0x020f5ac4
+data_020f5aac kind:bss addr:0x020f5aac local
+data_020f5ab0 kind:bss addr:0x020f5ab0 local
+data_020f5ab4 kind:bss addr:0x020f5ab4 local
+sFreeCommandList kind:bss addr:0x020f5ab8 local
+data_020f5ac4 kind:bss addr:0x020f5ac4 local
 data_020f5ad8 kind:bss addr:0x020f5ad8 local
 data_020f5c60 kind:bss addr:0x020f5c60 local
-data_020f5e60 kind:bss addr:0x020f5e60
-data_020f62f8 kind:bss addr:0x020f62f8
-data_020f630c kind:bss addr:0x020f630c
-data_020f6318 kind:bss addr:0x020f6318
+data_020f5e60 kind:bss addr:0x020f5e60 local
+data_020f6318 kind:bss addr:0x020f6318 local
 gVramLockId kind:bss addr:0x020f68c8
 gSavedDispMode kind:bss addr:0x020f68cc
 gVramBankMasks kind:bss addr:0x020f68d0
@@ -8759,21 +8755,21 @@ data_020f68e2 kind:bss addr:0x020f68e2
 data_020f68e4 kind:bss addr:0x020f68e4
 data_020f68e6 kind:bss addr:0x020f68e6
 data_020f68e8 kind:bss addr:0x020f68e8
-data_020f68ec kind:bss addr:0x020f68ec
-gObjExtPaletteLoadBase kind:bss addr:0x020f68f0
-sOBJExtPltt kind:bss addr:0x020f68f4
+data_020f68ec kind:bss addr:0x020f68ec local
+gObjExtPaletteLoadBase kind:bss addr:0x020f68f0 local
+sOBJExtPltt kind:bss addr:0x020f68f4 local
 gBgExtPaletteLoadBaseOffset kind:bss addr:0x020f68f8 local
 gBgExtPaletteLoadBase kind:bss addr:0x020f68fc local
 sBGExtPltt kind:bss addr:0x020f6900 local
-data_020f6904 kind:bss addr:0x020f6904
-gClearImageLoadBankMask kind:bss addr:0x020f6908
-sTexLCDCBlk1 kind:bss addr:0x020f690c
-sTexPltt kind:bss addr:0x020f6910
-gTexturePaletteLoadBankMask kind:bss addr:0x020f6914
-gClearImageLoadBase kind:bss addr:0x020f6918
-gTextureLoadBankMask kind:bss addr:0x020f691c
-sTex kind:bss addr:0x020f6920
-sTexLCDCBlk2 kind:bss addr:0x020f6924
+data_020f6904 kind:bss addr:0x020f6904 local
+gClearImageLoadBankMask kind:bss addr:0x020f6908 local
+sTexLCDCBlk1 kind:bss addr:0x020f690c local
+sTexPltt kind:bss addr:0x020f6910 local
+gTexturePaletteLoadBankMask kind:bss addr:0x020f6914 local
+gClearImageLoadBase kind:bss addr:0x020f6918 local
+gTextureLoadBankMask kind:bss addr:0x020f691c local
+sTex kind:bss addr:0x020f6920 local
+sTexLCDCBlk2 kind:bss addr:0x020f6924 local
 OSi_IrqCallbackInfo kind:bss addr:0x020f6928
 data_020f692c kind:bss addr:0x020f692c
 data_020f6930 kind:bss addr:0x020f6930
@@ -8781,15 +8777,14 @@ data_020f6958 kind:bss addr:0x020f6958
 data_020f695c kind:bss addr:0x020f695c
 data_020f6960 kind:bss addr:0x020f6960
 gLockInitialized kind:bss addr:0x020f6988 local
-data_020f698c kind:bss addr:0x020f698c
-data_020f6990 kind:bss addr:0x020f6990
-data_020f6994 kind:bss addr:0x020f6994
-data_020f6998 kind:bss addr:0x020f6998
+data_020f698c kind:bss addr:0x020f698c local
+data_020f6990 kind:bss addr:0x020f6990 local
+data_020f6994 kind:bss addr:0x020f6994 local
+data_020f6998 kind:bss addr:0x020f6998 local
 data_020f699c kind:bss addr:0x020f699c
-data_020f69a4 kind:bss addr:0x020f69a4
-data_020f69b0 kind:bss addr:0x020f69b0
 data_020f69f0 kind:bss addr:0x020f69f0
-data_020f6a84 kind:bss addr:0x020f6a84
+data_020f6a84 kind:bss addr:0x020f6a84 local
+data_020f6b18 kind:bss addr:0x020f6b18 local
 OSi_Initialized kind:bss addr:0x020f6be0
 OSi_MainExArenaEnabled kind:bss addr:0x020f6be4
 data_020f6be8 kind:bss addr:0x020f6be8
@@ -8863,14 +8858,12 @@ data_020f9080 kind:bss addr:0x020f9080
 data_020f90a0 kind:bss addr:0x020f90a0
 gRemovalSeen kind:bss addr:0x020f92c0 local
 gRemovalCallback kind:bss addr:0x020f92c4 local
-wmInitialized kind:bss addr:0x020f92c8
-wm9buf kind:bss addr:0x020f92cc
-data_020f92d0 kind:bss addr:0x020f92d0
-data_020f92e4 kind:bss addr:0x020f92e4
-data_020f930c kind:bss addr:0x020f930c
-data_020f9320 kind:bss addr:0x020f9320
-data_020f9330 kind:bss addr:0x020f9330
-data_020f9360 kind:bss addr:0x020f9360
+wmInitialized kind:bss addr:0x020f92c8 local
+wm9buf kind:bss addr:0x020f92cc local
+data_020f92d0 kind:bss addr:0x020f92d0 local
+data_020f92e4 kind:bss addr:0x020f92e4 local
+data_020f930c kind:bss addr:0x020f930c local
+data_020f9360 kind:bss addr:0x020f9360 local
 CTRDGi_Work kind:bss addr:0x020f9d60
 data_020f9d64 kind:bss addr:0x020f9d64 local
 data_020f9d68 kind:bss addr:0x020f9d68 local

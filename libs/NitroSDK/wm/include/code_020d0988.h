@@ -71,6 +71,23 @@ typedef struct WMArm9Buf {
     /* 144 */ u16 mUnk_144;
 } WMArm9Buf;
 
+typedef struct Unk020f930c {
+    /* 00 */ u16 mCommand;
+    /* 02 */ u16 mResultCode;
+    /* 04 */ u16 mState;
+    /* 06 */ u16 mPort;
+    /* 08 */ void *mRecvBuf;
+    /* 0c */ void *mData;
+    /* 10 */ u16 mLength;
+    /* 12 */ u16 mAid;
+    /* 14 */ u8 mPeerBytes[6];
+    /* 1a */ u16 mSeqNo;
+    /* 1c */ void *mArg;
+    /* 20 */ u16 mOwnIndex;
+    /* 22 */ u8 mUnk_22[2];
+    /* 24 */ u8 mSsid[0x18];
+} Unk020f930c;
+
 // The name part of UserGameDetails: mName.
 typedef struct UserGameNameBlock {
     /* 00 */ u8 mUnk_00[2];
@@ -196,7 +213,6 @@ s32 WMi_CheckInitialized(void);
 #ifdef __cplusplus
 }
 #endif
-extern u16 wmInitialized;
 
 #ifdef __cplusplus
 extern "C" {
@@ -225,7 +241,6 @@ s32 func_020d0e58(u32 id, u16 paramNum, ...);
 #ifdef __cplusplus
 }
 #endif
-extern OSMessageQueue data_020f92d0;
 
 #ifdef __cplusplus
 extern "C" {

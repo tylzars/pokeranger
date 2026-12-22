@@ -6,13 +6,16 @@
 #include "code_020c273c.h"
 #include "code_020c26b0.h"
 
-static u32 sBGExtPltt;
+static u32 data_020f6904;
+static u32 data_020f68ec;
+static u32 gObjExtPaletteLoadBase;
+static u32 sOBJExtPltt;
 static u32 gBgExtPaletteLoadBaseOffset;
 static u32 gBgExtPaletteLoadBase;
+static u32 sBGExtPltt;
+
 extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
-extern u32 sOBJExtPltt;
-extern u32 gObjExtPaletteLoadBase;
 
 void GX_BeginLoadBGExtPltt(void) {
     s32 r = GX_ResetBankForBGExtPltt();
@@ -75,8 +78,6 @@ void GX_BeginLoadOBJExtPltt(void) {
 }
 
 extern u32 GXi_DmaId;
-extern u32 gObjExtPaletteLoadBase;
-extern u32 sOBJExtPltt;
 
 void func_020c4688(const void *a, u32 b, u32 c) {
     u32 d = gObjExtPaletteLoadBase + b;

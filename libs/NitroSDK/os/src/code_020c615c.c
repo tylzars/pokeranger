@@ -1,4 +1,5 @@
 #include "code_020c615c.h"
+#include "code_020c6258.h"
 #include "interrupt_control_4.h"
 
 void OS_Halt(void);

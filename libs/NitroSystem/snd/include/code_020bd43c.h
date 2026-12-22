@@ -64,8 +64,6 @@ void NNS_SndStrmFreeChannel(NNSSndStrm *stream);
 }
 #endif
 
-extern NNSSndStrmChannel sStrmChannel[16];
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -116,8 +114,6 @@ BOOL func_020bd950(NNSSndStrm *stream, s32 count, u8 *channels);
 #ifdef __cplusplus
 }
 #endif
-
-extern NNSFndList sStrmList;
 
 #ifdef __cplusplus
 extern "C" {

@@ -4,6 +4,7 @@
 #include "code_020c6e34.h"
 #include "code_020c6ea4.h"
 #include "code_020c615c.h"
+#include "code_020c6258.h"
 
 static void (*data_020f9e40)(void);
 static s32 data_020f9e4c;

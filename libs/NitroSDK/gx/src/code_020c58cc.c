@@ -3,7 +3,6 @@
 #include "code_020c833c.h"
 
 extern u32 GXi_DmaId;
-extern Unk020c5678 gTextureBlockTable[16];
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void func_020c58cc(s32 a, const void *b, u32 c, u32 d) {

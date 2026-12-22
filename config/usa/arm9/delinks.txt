@@ -4022,13 +4022,15 @@ libs/NitroSystem/g3d/src/code_020bd3c4.c:
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_020bd43c.c:
+    complete
     .text       start:0x020bd43c end:0x020bda38
-    .bss        start:0x020f5940 end:0x020f5980
+    .bss        start:0x020f5930 end:0x020f5a00
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/sound_capture_effect.c:
+    complete
     .text       start:0x020bda38 end:0x020bdd04
-    .bss        start:0x020f5a04 end:0x020f5a18
+    .bss        start:0x020f5a00 end:0x020f5a6c
 
 // provisional: file name and boundaries
 libs/NitroSystem/g3d/src/sound_archive_load.c:
@@ -4173,9 +4175,10 @@ libs/NitroSystem/snd/src/code_020bf9e8.c:
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_020bfaf0.c:
+    complete
     .text       start:0x020bfaf0 end:0x020c1308
     .rodata     start:0x020df5c4 end:0x020df688
-    .bss        start:0x020f5ad8 end:0x020f5e60
+    .bss        start:0x020f5aac end:0x020f68c8
 
 // provisional: file name and boundaries
 libs/NitroSystem/g3d/src/sound_fader.c:
@@ -4328,8 +4331,9 @@ libs/NitroSDK/gx/src/code_020c3de4.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_020c4468.c:
+    complete
     .text       start:0x020c4468 end:0x020c4954
-    .bss        start:0x020f68f8 end:0x020f6904
+    .bss        start:0x020f68ec end:0x020f6908
 
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_020c4954.c:
@@ -4352,7 +4356,10 @@ libs/NitroSDK/gx/src/code_020c5094.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_020c52ec.c:
+    complete
     .text       start:0x020c52ec end:0x020c58cc
+    .rodata     start:0x020e3890 end:0x020e3900
+    .bss        start:0x020f6908 end:0x020f6928
 
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_020c58cc.c:
@@ -4481,7 +4488,9 @@ libs/NitroSDK/os/src/code_020c61a4.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020c6258.c:
+    complete
     .text       start:0x020c6258 end:0x020c677c
+    .bss        start:0x020f698c end:0x020f6be0
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020c677c.c:
@@ -5100,7 +5109,10 @@ libs/NitroSDK/wm/src/wireless_system_commands.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_020d0988.c:
+    complete
     .text       start:0x020d0988 end:0x020d140c
+    .data       start:0x020f11ec end:0x020f11f0
+    .bss        start:0x020f92c8 end:0x020f9d60
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_020d140c.c:

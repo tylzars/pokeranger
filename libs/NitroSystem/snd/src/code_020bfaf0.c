@@ -19,10 +19,15 @@
 #include "code_020c6d70.h"
 #include "code_020c6fb0.h"
 
-extern s32 data_020f5aac;
-
-static u8 data_020f5ad8[8][0x30];
+static Unk020f5ab0 *data_020f5ab0;
+static s32 data_020f5aac;
+static u8 *data_020f5ab4;
+static NNSFndList sFreeCommandList;
+static OSMutex data_020f5ac4;
+static LoadCommand data_020f5ad8[8];
 static u8 data_020f5c60[0x200] __attribute__((aligned(32)));
+static Unk020f5ab0 data_020f5e60;
+static NNSSndStrmPlayer data_020f6318[4];
 
 void func_020c1204(s32 a, NNSSndHeap *b) {
     s32 i;
@@ -35,7 +40,7 @@ void func_020c1204(s32 a, NNSSndHeap *b) {
     data_020f5aac = 1;
     NNS_FndInitList(&sFreeCommandList, 0);
     for (i = 0; i < 8; i++) {
-        NNS_FndAppendListObject(&sFreeCommandList, data_020f5ad8[i]);
+        NNS_FndAppendListObject(&sFreeCommandList, &data_020f5ad8[i]);
     }
     func_020c6f30(&data_020f5ac4);
     data_020f5ab4 = data_020f5c60;
@@ -308,26 +313,6 @@ BOOL func_020c0aac(NNSSndStrmPlayer **a, Unk020c0aac *b, s32 c, s32 d, s32 e, u3
     return 1;
 }
 
-extern Unk020c6f30 data_020f62f8;
-
-void func_020c09a4(NNSSndStrmPlayer *a) {
-    func_020c6ea4(&data_020f62f8);
-    if (data_020f5ab0 != 0) {
-        func_020c6ea4(&data_020f5ab0->mUnk_498);
-    }
-    if (a->mPlayFlag) {
-        NNS_SndStrmStop(&a->mStream);
-    }
-    if (a->mActiveFlag) {
-        a->mUnk_168(a);
-    }
-    func_020c0930(a);
-    func_020c6e34(&data_020f62f8);
-    if (data_020f5ab0 != 0) {
-        func_020c6e34(&data_020f5ab0->mUnk_498);
-    }
-}
-
 void func_020c0a48(NNSSndStrmPlayer *a, s32 b) {
     if (!a->mPlayFlag) {
         func_020c09a4(a);
@@ -342,7 +327,23 @@ void func_020c0a48(NNSSndStrmPlayer *a, s32 b) {
     a->mPrio = 0;
 }
 
-extern NNSFndList data_020f630c;
+void func_020c09a4(NNSSndStrmPlayer *a) {
+    func_020c6ea4(&data_020f5e60.mUnk_498);
+    if (data_020f5ab0 != 0) {
+        func_020c6ea4(&data_020f5ab0->mUnk_498);
+    }
+    if (a->mPlayFlag) {
+        NNS_SndStrmStop(&a->mStream);
+    }
+    if (a->mActiveFlag) {
+        a->mUnk_168(a);
+    }
+    func_020c0930(a);
+    func_020c6e34(&data_020f5e60.mUnk_498);
+    if (data_020f5ab0 != 0) {
+        func_020c6e34(&data_020f5ab0->mUnk_498);
+    }
+}
 
 void func_020c0930(NNSSndStrmPlayer *player) {
     if (!player->mActiveFlag) {
@@ -350,7 +351,7 @@ void func_020c0930(NNSSndStrmPlayer *player) {
     }
     func_020c08a8(player);
     player->mUnk_160(player);
-    RemoveCommandByPlayer(&data_020f630c, player);
+    RemoveCommandByPlayer(&data_020f5e60.mUnk_4ac, player);
     if (data_020f5ab0 != 0) {
         RemoveCommandByPlayer((NNSFndList *) ((u8 *) data_020f5ab0 + 0x4ac), player);
     }
@@ -451,8 +452,66 @@ void FreeCommandBuffer(LoadCommand *command) {
     OS_RestoreInterrupts(enabled);
 }
 
-extern NNSFndList data_020f630c;
-extern Unk020c6f30 data_020f62f8;
+void func_020c0638(s32 a, s32 b, NNSSndStrmPlayer *c) {
+    if (a != (s32) c->mUnk_128) {
+        return;
+    }
+    func_020c6ea4(&data_020f5e60.mUnk_498);
+    if (data_020f5ab0 != 0) {
+        func_020c6ea4(&data_020f5ab0->mUnk_498);
+    }
+    func_020c09a4(c);
+    c->mUnk_128 = 0;
+    c->mUnk_12c = 0;
+    c->mUnk_120 = 0;
+    if (c->mAllocChannelCount > 0) {
+        NNS_SndStrmFreeChannel(&c->mStream);
+        c->mAllocChannelCount = 0;
+    }
+    func_020c6e34(&data_020f5e60.mUnk_498);
+    if (data_020f5ab0 != 0) {
+        func_020c6e34(&data_020f5ab0->mUnk_498);
+    }
+}
+
+void func_020c04e4(s32 a, s32 b, void **c, s32 d, s32 g1, NNSSndStrmPlayer *e) {
+    LoadCommand *f;
+    LoadCommand *g;
+    s32 i;
+    Unk020f5ab0 *h;
+
+    if (e->mCommandCount >= 2) {
+        for (f = NNS_FndGetNextListObject(&data_020f5e60.mUnk_4ac, 0); f != 0;
+             f = NNS_FndGetNextListObject(&data_020f5e60.mUnk_4ac, f)) {
+            if (f->mPlayer == e) {
+                break;
+            }
+        }
+        for (i = 0; i < f->mUnk_10; i++) {
+            MI_CpuFill8(f->mUnk_14[i], 0, f->mUnk_2c);
+        }
+        NNS_FndRemoveListObject(&data_020f5e60.mUnk_4ac, f);
+        e->mCommandCount--;
+        FreeCommandBuffer(f);
+    }
+    g = func_020c071c();
+    g->mPlayer = e;
+    g->mUnk_0c = a;
+    g->mUnk_10 = b;
+    for (i = 0; i < b; i++) {
+        g->mUnk_14[i] = c[i];
+    }
+    g->mUnk_2c = d;
+    h = &data_020f5e60;
+    if (a == 0) {
+        if (data_020f5ab0 != 0) {
+            h = data_020f5ab0;
+        }
+    }
+    e->mCommandCount++;
+    NNS_FndAppendListObject(&h->mUnk_4ac, g);
+    func_020c63a4(&h->mUnk_494);
+}
 
 void func_020c0380(NNSSndStrmPlayer *a) {
     u32 b[2];
@@ -500,66 +559,6 @@ void func_020c0380(NNSSndStrmPlayer *a) {
         a->mUnk_10c_4 = 0;
     }
     a->mUnk_10c_5 = 0;
-}
-
-void func_020c04e4(s32 a, s32 b, void **c, s32 d, s32 g1, NNSSndStrmPlayer *e) {
-    LoadCommand *f;
-    LoadCommand *g;
-    s32 i;
-    Unk020f5ab0 *h;
-
-    if (e->mCommandCount >= 2) {
-        for (f = NNS_FndGetNextListObject(&data_020f630c, 0); f != 0; f = NNS_FndGetNextListObject(&data_020f630c, f)) {
-            if (f->mPlayer == e) {
-                break;
-            }
-        }
-        for (i = 0; i < f->mUnk_10; i++) {
-            MI_CpuFill8(f->mUnk_14[i], 0, f->mUnk_2c);
-        }
-        NNS_FndRemoveListObject(&data_020f630c, f);
-        e->mCommandCount--;
-        FreeCommandBuffer(f);
-    }
-    g = func_020c071c();
-    g->mPlayer = e;
-    g->mUnk_0c = a;
-    g->mUnk_10 = b;
-    for (i = 0; i < b; i++) {
-        g->mUnk_14[i] = c[i];
-    }
-    g->mUnk_2c = d;
-    h = &data_020f5e60;
-    if (a == 0) {
-        if (data_020f5ab0 != 0) {
-            h = data_020f5ab0;
-        }
-    }
-    e->mCommandCount++;
-    NNS_FndAppendListObject(&h->mUnk_4ac, g);
-    func_020c63a4(&h->mUnk_494);
-}
-
-void func_020c0638(s32 a, s32 b, NNSSndStrmPlayer *c) {
-    if (a != (s32) c->mUnk_128) {
-        return;
-    }
-    func_020c6ea4(&data_020f62f8);
-    if (data_020f5ab0 != 0) {
-        func_020c6ea4(&data_020f5ab0->mUnk_498);
-    }
-    func_020c09a4(c);
-    c->mUnk_128 = 0;
-    c->mUnk_12c = 0;
-    c->mUnk_120 = 0;
-    if (c->mAllocChannelCount > 0) {
-        NNS_SndStrmFreeChannel(&c->mStream);
-        c->mAllocChannelCount = 0;
-    }
-    func_020c6e34(&data_020f62f8);
-    if (data_020f5ab0 != 0) {
-        func_020c6e34(&data_020f5ab0->mUnk_498);
-    }
 }
 
 static const s8 data_020df5c4[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};

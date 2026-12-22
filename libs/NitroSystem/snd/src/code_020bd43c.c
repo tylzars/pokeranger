@@ -11,7 +11,10 @@
 #include "code_020c8db8.h"
 #include "code_020cdf6c.h"
 
-extern s32 data_020f5930;
+static s32 data_020f5930;
+static NNSFndList sStrmList;
+static void *data_020f5940[16];
+static NNSSndStrmChannel sStrmChannel[16];
 
 void func_020bd9b4(NNSSndStrm *stream) {
     if (data_020f5930 == 0) {
@@ -172,20 +175,6 @@ void func_020bd548(NNSSndStrm *stream) {
 
 s32 _u32_div_f(s32 a, s32 b);
 
-static void *data_020f5940[16];
-
-void func_020bd43c(NNSSndStrm *stream) {
-    u32 tag;
-
-    if (!stream->mStartFlag) {
-        return;
-    }
-    SND_StopTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
-    tag = SND_GetCurrentCommandTag();
-    SND_FlushCommand(1);
-    SND_WaitForCommandProc(tag);
-}
-
 void func_020bd490(NNSSndStrm *stream, s32 status) {
     s32 i;
     u32 len;
@@ -201,4 +190,16 @@ void func_020bd490(NNSSndStrm *stream, s32 status) {
     if (stream->mCurBuffer >= stream->mInterval) {
         stream->mCurBuffer = 0;
     }
+}
+
+void func_020bd43c(NNSSndStrm *stream) {
+    u32 tag;
+
+    if (!stream->mStartFlag) {
+        return;
+    }
+    SND_StopTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
+    tag = SND_GetCurrentCommandTag();
+    SND_FlushCommand(1);
+    SND_WaitForCommandProc(tag);
 }

@@ -99,9 +99,6 @@ void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player);
 }
 #endif
 
-extern u8 *data_020f5ab4;
-extern OSMutex data_020f5ac4;
-
 typedef enum Unk020bfaf0A {
     Unk020bfaf0A_0,
     Unk020bfaf0A_1,
@@ -130,7 +127,6 @@ void func_020c0638(s32 a, s32 b, NNSSndStrmPlayer *c);
 #ifdef __cplusplus
 }
 #endif
-extern Unk020f5ab0 *data_020f5ab0;
 
 #ifdef __cplusplus
 extern "C" {
@@ -270,10 +266,6 @@ void func_020c1090(NNSSndStrmPlayer **a);
 #endif
 
 #include "code_020be510.h"
-
-extern NNSFndList sFreeCommandList;
-extern Unk020f5ab0 data_020f5e60;
-extern NNSSndStrmPlayer data_020f6318[4];
 
 #ifdef __cplusplus
 extern "C" {

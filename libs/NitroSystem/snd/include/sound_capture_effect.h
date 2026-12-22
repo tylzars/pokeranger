@@ -31,8 +31,6 @@ typedef struct CaptureParam {
 #define SOUND_CAPTURE_CHANNEL_BITS 0xa
 #define SOUND_CAPTURE_UNIT_BITS 0x3
 
-extern CaptureParam sCapParam;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
