@@ -270,9 +270,9 @@ MessageWindow::~MessageWindow() {
     if (mUnk_5c != 0) {
         func_020b20b0(mUnk_5c);
     }
-    func_02099e88((UnkStruct_02099e88 *) mUnk_e8);
+    func_02099e88(mUnk_e8);
     mUnk_ec = 0;
-    func_02098ab4((Unk02098a8c *) data_020f4754, (Unk02098a8cB *) this);
+    func_02098ab4(data_020f4754, this);
 }
 void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
     FSFile f;
@@ -549,7 +549,7 @@ void MessageWindow::func_02099ea4(s32 b, s32 c, s32 d, s32 e) {
     }
 }
 
-void MessageWindow::func_02099e88(UnkStruct_02099e88 *b) {
+void MessageWindow::func_02099e88(MessageWindowObject *b) {
     if (b != 0) {
         func_02099e88(b->mUnk_4c);
         delete b;
@@ -562,12 +562,12 @@ void MessageWindow::func_02099e68(u16 *b) {
     mUnk_8c = 0;
 }
 
-void func_02099e3c(MessageWindow *a, s32 b) {
+void func_02099e3c(MessageWindow *a, u16 *b) {
     if (a->mUnk_dd == 1) {
         func_02099388(a);
     }
     a->mUnk_4d = 0;
-    a->func_02099e68((u16 *) b);
+    a->func_02099e68(b);
 }
 
 void func_02099e20(MessageWindow *a, s32 b) {
@@ -638,7 +638,7 @@ void MessageWindow::func_v0() {
     u8 b = mUnk_50;
     mUnk_13 = mUnk_4f;
     mUnk_14 = b;
-    func_02099e88((UnkStruct_02099e88 *) mUnk_e8);
+    func_02099e88(mUnk_e8);
     mUnk_e8 = 0;
     mUnk_ec = 0;
     func_02099388(this);
@@ -821,7 +821,7 @@ void MessageWindow::func_02099404() {
                 func_02099ea4(1, b, h, 1);
                 t = func_02099404_inline(data_020f1878) ? 1 : 0;
                 if (t != 0) {
-                    func_02099e88((UnkStruct_02099e88 *) mUnk_e8);
+                    func_02099e88(mUnk_e8);
                     mUnk_e8 = 0;
                     mUnk_ec = 0;
                     if (mUnk_f4 != 0) {
@@ -1375,7 +1375,7 @@ u32 func_02098ad4(Unk020f4754 *a, u32 b, s32 c) {
 
 #pragma thumb on
 
-void func_02098ab4(Unk02098a8c *a, Unk02098a8cB *b) {
+void func_02098ab4(Unk020f4754 *a, MessageWindow *b) {
     s32 i;
     for (i = 0; i < 8; i++) {
         if (a->mUnk_34[i] == b) {
@@ -1384,10 +1384,10 @@ void func_02098ab4(Unk02098a8c *a, Unk02098a8cB *b) {
     }
 }
 
-Unk02098a8cB *func_02098a8c(Unk02098a8c *a, u8 b) {
+MessageWindow *func_02098a8c(Unk020f4754 *a, u8 b) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        Unk02098a8cB *p = a->mUnk_34[i];
+        MessageWindow *p = a->mUnk_34[i];
         if (p != 0 && b == p->mUnk_4c) {
             return p;
         }

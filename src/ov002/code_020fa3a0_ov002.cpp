@@ -3500,7 +3500,7 @@ inline MapFgmHandle::MapFgmHandle() {
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
-    func_020588cc((Unk02058848B *) this);
+    func_020588cc(this);
 }
 
 s32 Unk020fb90c::func_ov002_02106d04(s32 b) {
@@ -5824,9 +5824,9 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     v = *func_020077c8(&a->mUnk_5f8B);
                 }
                 v4.mUnk_00 = 0;
-                v4.mUnk_04 = v.x;
-                v4.mUnk_08 = v.y;
-                v4.mUnk_0c = v.z;
+                v4.mUnk_04.x = v.x;
+                v4.mUnk_04.y = v.y;
+                v4.mUnk_04.z = v.z;
                 v4.mUnk_10 = 0;
                 v4.mUnk_12 = -1;
                 {
@@ -6913,9 +6913,9 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     v.y += 0x3000;
                     v.z += 0x200;
                     k.mUnk_00 = a->mUnk_62c;
-                    k.mUnk_04 = v.x;
-                    k.mUnk_08 = v.y;
-                    k.mUnk_0c = v.z;
+                    k.mUnk_04.x = v.x;
+                    k.mUnk_04.y = v.y;
+                    k.mUnk_04.z = v.z;
                     k.mUnk_10 = 0;
                     k.mUnk_12 = 0;
                     a->mUnk_630 = new (func_020038b0(data_020f1884)) Item(&k, (Unk02003260C *) p->mUnk_2f8, p);

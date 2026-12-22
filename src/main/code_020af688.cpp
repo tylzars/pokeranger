@@ -141,10 +141,10 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
     mUnk_70 = v.x;
     mUnk_74 = v.y;
     mUnk_78 = v.z;
-    func_02002474((Vec3 *) &b->mUnk_04);
-    mUnk_390 = b->mUnk_04;
-    mUnk_394 = b->mUnk_08;
-    mUnk_398 = b->mUnk_0c;
+    func_02002474(&b->mUnk_04);
+    mUnk_390 = b->mUnk_04.x;
+    mUnk_394 = b->mUnk_04.y;
+    mUnk_398 = b->mUnk_04.z;
     mUnk_404 = 0;
     func_020053c8(this, 0);
     mUnk_418 |= 0x10;

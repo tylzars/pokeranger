@@ -11,7 +11,7 @@
 #pragma thumb on
 
 inline MapFgmHandle::~MapFgmHandle() {
-    func_020588cc((Unk02058848B *) this);
+    func_020588cc(this);
 }
 
 inline MapFgmHandle::MapFgmHandle() {

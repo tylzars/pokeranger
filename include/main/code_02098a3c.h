@@ -17,19 +17,8 @@ void func_02098a58(Unk020f4754 *a, s32 b);
 
 extern Unk020f4754 *data_020f4754;
 
-struct Unk02098a8cB {
-    /* 0x00 */ u8 pad_00[0x4c];
-    /* 0x4c */ u8 mUnk_4c;
-    /* 0x4d */ u8 mUnk_4d;
-};
-
-struct Unk02098a8c {
-    /* 0x00 */ u8 pad_00[0x34];
-    /* 0x34 */ Unk02098a8cB *mUnk_34[8];
-};
-
-Unk02098a8cB *func_02098a8c(Unk02098a8c *a, u8 b);
-void func_02098ab4(Unk02098a8c *a, Unk02098a8cB *b);
+MessageWindow *func_02098a8c(Unk020f4754 *a, u8 b);
+void func_02098ab4(Unk020f4754 *a, MessageWindow *b);
 
 struct Unk0209a610B;
 struct Unk020b5214B;
@@ -73,15 +62,7 @@ struct Unk0209a610B {
 void func_02099c90(MessageWindow *a, u8 b, u8 c);
 
 void func_02099e20(MessageWindow *a, s32 b);
-void func_02099e3c(MessageWindow *a, s32 b);
-
-class UnkStruct_02099e88 {
-public:
-    virtual ~UnkStruct_02099e88();
-
-    /* 0x04 */ u8 pad_04[0x48];
-    /* 0x4c */ UnkStruct_02099e88 *mUnk_4c;
-};
+void func_02099e3c(MessageWindow *a, u16 *b);
 
 void func_0209a054(MessageWindow *a, s32 b);
 
@@ -149,7 +130,7 @@ public:
     ~MessageWindow();
     virtual void func_v0();
     virtual s32 func_v1();
-    void func_02099e88(UnkStruct_02099e88 *b);
+    void func_02099e88(MessageWindowObject *b);
     void func_02099bd8(s32 b);
     void func_02099cc0();
     void func_02099d5c(s32 b, s32 c);

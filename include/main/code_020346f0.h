@@ -20,6 +20,7 @@
 #include "main/code_0204487c.h"
 #include "main/code_02044934.h"
 #include "main/code_020b132c.h"
+#include "main/code_020027b8.h"
 
 struct Unk02014c24;
 struct CaptureLine;
@@ -332,7 +333,7 @@ public:
     virtual s32 vfunc_8();
     virtual void vfunc_9();
     virtual s32 vfunc_10();
-    virtual void vfunc_11();
+    virtual s32 vfunc_11();
     virtual int vfunc_12();
     virtual int vfunc_13();
     virtual void vfunc_14();
@@ -564,8 +565,7 @@ public:
     /* 4f0 */ u8 mUnk_4f0[0x4];
     /* 4f4 */ s32 mFlyStandDesc;
     /* 4f8 */ s32 mUnk_4f8;
-    /* 4fc */ u8 mUnk_4fc;
-    /* 4fd */ u8 mUnk_4fd[0x1f];
+    /* 4fc */ MapFgmHandle mUnk_4fc[1];
     /* 51c */ u8 mUnk_51c;
     /* 51d */ u8 mUnk_51d[0x3];
     /* 520 */ Unk02090bd4 mUnk_520;

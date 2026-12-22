@@ -7,13 +7,13 @@
 void UnkStruct_020346f0::func_0203fe28() {
     switch (mUnk_4b8->mUnk_30->mUnk_10) {
         case 0:
-            ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(19);
+            mUnk_4fc[0].func_v2(19);
             break;
         case 1:
-            ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(20);
+            mUnk_4fc[0].func_v2(20);
             break;
         case 2:
-            ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(21);
+            mUnk_4fc[0].func_v2(21);
             break;
     }
 }

@@ -171,23 +171,23 @@ s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b) {
     switch (a->mUnk_34[a->mUnk_28--]) {
         case 0: {
             s32 x = a->mUnk_34[a->mUnk_28--];
-            ((s32 *) &data_020f474c->mUnk_18)[a->mUnk_34[a->mUnk_28--]] = x;
+            (&data_020f474c->mUnk_18)[a->mUnk_34[a->mUnk_28--]] = x;
             break;
         }
         case 6: {
             s32 x = a->mUnk_34[a->mUnk_28--];
             s32 y = a->mUnk_34[a->mUnk_28--];
-            ((u16 *) &data_020f474c->mUnk_08)[y] = func_020a5570(x);
+            (&data_020f474c->mUnk_08)[y] = func_020a5570(x);
             break;
         }
         case 7: {
             s32 x = a->mUnk_34[a->mUnk_28--];
-            ((s32 *) &data_020f474c->mUnk_10)[a->mUnk_34[a->mUnk_28--]] = x;
+            (&data_020f474c->mUnk_10)[a->mUnk_34[a->mUnk_28--]] = x;
             break;
         }
         case 8: {
             s32 x = a->mUnk_34[a->mUnk_28--];
-            ((u16 *) &data_020f474c->mUnk_0c)[a->mUnk_34[a->mUnk_28--]] = x;
+            (&data_020f474c->mUnk_0c)[a->mUnk_34[a->mUnk_28--]] = x;
             break;
         }
         case 1: {
@@ -281,8 +281,8 @@ s32 func_0209c508(UnkStruct_020a2fb4 *a) {
         case 1: {
             s32 k = a->mUnk_28;
             a->mUnk_28--;
-            u8 *p = (u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[a->mUnk_160] * 0x9f0;
-            a->mUnk_34[++a->mUnk_28] = *(p + a->mUnk_34[k] + 0x5cfc) != 0 ? 1 : 0;
+            a->mUnk_34[++a->mUnk_28] =
+                data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[a->mUnk_160]].mUnk_610[a->mUnk_34[k]] != 0 ? 1 : 0;
             break;
         }
         case 2:
@@ -747,8 +747,8 @@ void func_0209b7a8(UnkStruct_020a2fb4 *a, s32 b, s32 c, s32 d) {
     UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[b], 0);
     UnkStruct_02053f40 *t = data_020f18c8->vfunc_94(b);
     UnkStruct_020f18c8 *g = data_020f18c8;
-    const Vec3 &v = func_02053dd0(t, (Unk02003260C *) p->mUnk_2f8);
-    Unk02092d04E e = g->vfunc_50((Vec3 *) &v, 0);
+    Unk02053e88A v = func_02053dd0(t, (Unk02003260C *) p->mUnk_2f8);
+    Unk02092d04E e = g->vfunc_50(&v, 0);
     e.mUnk_00 = b;
     e.mUnk_06 = n;
     e.mUnk_14 = a->mUnk_458;
@@ -823,7 +823,7 @@ inline MapFgmHandle::MapFgmHandle() {
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
-    func_020588cc((Unk02058848B *) this);
+    func_020588cc(this);
 }
 
 void func_0209b7a0(Unk0209b244B *a) {

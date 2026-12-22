@@ -62,7 +62,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 break;
             }
             b->y = b->y + (-(mUnk_2b4 >> 8) << 9);
-            ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(5);
+            mUnk_4fc[0].func_v2(5);
             if (mGrown != 0) {
                 ResetGrowth();
             }
@@ -183,7 +183,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             if (k2.m.y <= 0) {
                 k2.m.y = 0;
                 mVelocityY = 0x1000;
-                ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(60);
+                mUnk_4fc[0].func_v2(60);
                 mUnk_65d = 0;
                 mStep = 30;
             } else if (vfunc_7() != 82) {
@@ -240,7 +240,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 }
             }
             mUnk_637 = 0;
-            ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(6);
+            mUnk_4fc[0].func_v2(6);
             mStep = 40;
             if (func_0203fdf4() != 0 && func_02044044() >= 100) {
                 mStep = 36;
@@ -335,7 +335,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             mUnk_8c |= 1;
             mUnk_520.mUnk_33 = 1;
             mUnk_418 &= ~0x10;
-            ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(54);
+            mUnk_4fc[0].func_v2(54);
             SetState(115);
             break;
     }

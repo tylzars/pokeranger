@@ -92,7 +92,7 @@ struct Unk02042c50B {
     /* 0x0c */ u8 pad_0c;
     /* 0x0d */ u8 mUnk_0d;
     /* 0x0e */ u8 mUnk_0e;
-    /* 0x0f */ u8 pad_0f;
+    /* 0x0f */ u8 mUnk_0f;
     /* 0x10 */ u8 mUnk_10;
     /* 0x11 */ u8 mTimeLimit;
     /* 0x12 */ u16 mWalkSpeed;
@@ -109,6 +109,7 @@ struct Unk02042c50B {
     /* 0x23 */ u8 mRandomTargetChance[0x2];
     /* 0x25 */ u8 mUnk_25;
     /* 0x26 */ u8 mUnk_26;
+    /* 0x27 */ u8 mUnk_27;
 };
 
 struct Unk02042c50C {

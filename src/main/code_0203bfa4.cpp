@@ -122,12 +122,12 @@ int func_0203cc28(UnkStruct_020346f0 *a) {
                         g = 127;
                     }
                     if (g > 24) {
-                        ((Unk0202d20cE *) &a->mUnk_4fc)->mUnk_00[0].func_v2(17);
-                        ((Unk0202d20cE *) &a->mUnk_4fc)->mUnk_00[0].func_v8(g);
+                        a->mUnk_4fc[0].func_v2(17);
+                        a->mUnk_4fc[0].func_v8(g);
                     }
                 }
             } else {
-                ((Unk0202d20cE *) &a->mUnk_4fc)->mUnk_00[0].func_v2(147);
+                a->mUnk_4fc[0].func_v2(147);
             }
             func_020448fc(1);
         }

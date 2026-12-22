@@ -30,7 +30,7 @@ inline Control::~Control() {
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
-    func_020588cc((Unk02058848B *) this);
+    func_020588cc(this);
 }
 
 static inline s32 func_02006984_inline(s32 c) {

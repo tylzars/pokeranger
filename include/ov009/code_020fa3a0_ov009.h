@@ -65,7 +65,7 @@ struct Unk020fa3a0 {
         }
     }
     ~Unk020fa3a0() {
-        func_02098ab4((Unk02098a8c *) data_020f4754, (Unk02098a8cB *) mUnk_00);
+        func_02098ab4(data_020f4754, mUnk_00);
         MessageWindow *p = mUnk_00;
         if (p != 0) {
             p->~MessageWindow();

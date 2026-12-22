@@ -14,18 +14,18 @@ Unk020519ccU::~Unk020519ccU() {
 }
 
 void func_02058888(Unk020519ccU *a, s32 b) {
-    Unk02058848B *p;
+    MapFgmHandle *p;
     if (a->mUnk_04 != b) {
         a->mUnk_04 = b;
         p = a->mUnk_00;
         while (p != 0) {
-            func_0205893c((MapFgmHandle *) p);
+            func_0205893c(p);
             p = p->mUnk_18;
         }
     }
 }
 
-void func_02058870(Unk02058848A *a, Unk02058848B *b) {
+void func_02058870(Unk02058848A *a, MapFgmHandle *b) {
     b->mUnk_14 = 0;
     b->mUnk_18 = a->mUnk_00;
     if (b->mUnk_18 != 0) {

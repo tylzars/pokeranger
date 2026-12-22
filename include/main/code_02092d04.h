@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02095958.h"
 #include "main/code_02090a0c.h"
 #include "main/code_02095940.h"
 #include "main/code_020075cc.h"
@@ -24,7 +25,7 @@ struct Yakumono;
 struct Unk02040018R;
 
 struct Unk02092d04J {
-    /* 00 */ const void *mUnk_00;
+    /* 00 */ void *mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ s16 mUnk_06;
     /* 08 */ s16 mUnk_08;
@@ -102,12 +103,6 @@ struct Unk02092d04I {
 struct Unk02092d04N {
     /* 00 */ Unk02092d04I *mUnk_00;
     /* 04 */ s32 mUnk_04;
-};
-
-struct Unk02092d04K {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
 };
 
 struct Unk02092d04M {

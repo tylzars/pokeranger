@@ -233,7 +233,7 @@ alias func_0205683c _Z13func_0205683cPP12Unk02040018E 0
 alias GetCellTerrain _Z14GetCellTerrainP12Unk02058450EP12Unk02058450D 0
 alias GetCellCollision _Z16GetCellCollisionP12Unk02058450EP12Unk02058450D 0
 alias func_02058668 _Z13func_02058668ii 0
-alias func_02058848 _Z13func_02058848P12Unk02058848AP12Unk02058848B 0
+alias func_02058848 _Z13func_02058848P12Unk02058848AP12MapFgmHandle 0
 alias func_0205f51c _Z13func_0205f51cP11Unk0205f51cP4Vec3 0
 alias func_0205f588 _Z13func_0205f588P11Unk0205f51cP4Vec3 0
 alias func_0205f5f4 _Z13func_0205f5f4P11Unk0205f51cP4Vec3 0
@@ -551,10 +551,10 @@ alias func_02098950 _Z13func_02098950P11Unk02097f4c 0
 alias CopyAsciiText _Z13CopyAsciiTextPtPc 0
 alias GetTextFilePath _Z15GetTextFilePathj 0
 alias FixNameCase _Z11FixNameCasePt 0
-alias func_02098a8c _Z13func_02098a8cP11Unk02098a8ch 0
-alias func_02098ab4 _Z13func_02098ab4P11Unk02098a8cP12Unk02098a8cB 0
+alias func_02098a8c _Z13func_02098a8cP11Unk020f4754h 0
+alias func_02098ab4 _Z13func_02098ab4P11Unk020f4754P13MessageWindow 0
 alias func_02099c90 _Z13func_02099c90P13MessageWindowhh 0
-alias func_02099e88 _ZN13MessageWindow13func_02099e88EP18UnkStruct_02099e88 0
+alias func_02099e88 _ZN13MessageWindow13func_02099e88EP19MessageWindowObject 0
 alias func_0209a350 _ZN13MessageWindow13func_0209a350Ev 0
 alias func_0209aaf8 _Z13func_0209aaf8jPP12Unk020b5214B 0
 alias func_0209ab90 _Z13func_0209ab90j 0
@@ -638,7 +638,7 @@ alias func_02046d9c _Z13func_02046d9cP12Unk02045a44Bi 0
 alias func_02047acc _Z13func_02047accij 0
 alias func_0204fe18 _Z13func_0204fe18P11Unk0204fe90P4Vec3S2_ 0
 alias func_02053dd0 _Z13func_02053dd0P18UnkStruct_02053f40P12Unk02003260C 0
-alias func_020588cc _Z13func_020588ccP12Unk02058848B 0
+alias func_020588cc _Z13func_020588ccP12MapFgmHandle 0
 alias func_0205f738 _Z13func_0205f738P11Unk0205f738ii 0
 alias func_02065064 _ZN10CollCommonC2Ehi 0
 alias func_02065300 _Z13func_02065300P12Unk0206549cBi 0
@@ -3803,7 +3803,7 @@ alias func_020587d8 _Z13func_020587d8PvP4Vec3 0
 alias func_020587e8 _Z13func_020587e8Pv 0
 alias func_020587ec _Z13func_020587ecPv 0
 alias func_0205880c _Z13func_0205880cP12Unk02058450EP12Unk02003260C 0
-alias func_02058870 _Z13func_02058870P12Unk02058848AP12Unk02058848B 0
+alias func_02058870 _Z13func_02058870P12Unk02058848AP12MapFgmHandle 0
 alias func_02058888 _Z13func_02058888P12Unk020519ccUi 0
 alias func_020588a4 _ZN12Unk020519ccUD1Ev 0
 alias func_020588e0 _Z13func_020588e0P12MapFgmHandle 0
@@ -4209,7 +4209,7 @@ alias func_02099d14 _ZN13MessageWindow7func_v0Ev 0
 alias func_02099d5c _ZN13MessageWindow13func_02099d5cEii 0
 alias func_02099df4 _ZN13MessageWindow13func_02099df4Ei 0
 alias func_02099e20 _Z13func_02099e20P13MessageWindowi 0
-alias func_02099e3c _Z13func_02099e3cP13MessageWindowi 0
+alias func_02099e3c _Z13func_02099e3cP13MessageWindowPt 0
 alias func_02099e68 _ZN13MessageWindow13func_02099e68EPt 0
 alias func_02099ea4 _ZN13MessageWindow13func_02099ea4Eiiii 0
 alias func_02099f18 _ZN13MessageWindow13func_02099f18Eiii 0
@@ -4982,7 +4982,7 @@ alias func_0209587c _Z13func_0209587cP12Unk02092d04B 0
 alias func_02095958 _Z13func_02095958P12Unk02095958AP11Unk02095958 0
 alias ResetMapObjectRecords _Z21ResetMapObjectRecordsP12Unk02095958A 0
 alias func_020959c8 _Z13func_020959c8P12Unk02095958AP11Unk02095958 0
-alias func_02095a20 _Z13func_02095a20P11Unk02095a88Pv 0
+alias func_02095a20 _Z13func_02095a20P11Unk02095a88P12Unk02092d04K 0
 alias func_02095a44 _Z13func_02095a44P11Unk02095a88ii 0
 alias NopMapObjectRecord _Z18NopMapObjectRecordPv 0
 alias func_02095ab8 _Z13func_02095ab8Ph 0

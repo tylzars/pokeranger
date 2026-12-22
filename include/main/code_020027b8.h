@@ -14,8 +14,8 @@ public:
     virtual void func_v8(s32 a, ...);
 
     /* 10 */ Unk02058848A *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ void *mUnk_18;
+    /* 14 */ MapFgmHandle *mUnk_14;
+    /* 18 */ MapFgmHandle *mUnk_18;
     /* 1c */ s32 mUnk_1c;
 };
 

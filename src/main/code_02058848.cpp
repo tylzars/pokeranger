@@ -1,6 +1,6 @@
 #include "main/code_02058848.h"
 
-int func_02058848(Unk02058848A *a, Unk02058848B *b) {
+int func_02058848(Unk02058848A *a, MapFgmHandle *b) {
     if (b->mUnk_14 != 0) {
         b->mUnk_14->mUnk_18 = b->mUnk_18;
     }

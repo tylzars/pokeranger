@@ -15615,7 +15615,7 @@ static inline void *func_02070208_inline(Unk020f4734 *g, s32 n) {
     if (g->mUnk_04[n].mUnk_08 != 0) {
         return *g->mUnk_04[n].mUnk_08;
     } else if (g->mUnk_04[n].mUnk_10 != 0) {
-        return *(void **) g->mUnk_04[n].mUnk_10;
+        return g->mUnk_04[n].mUnk_10->mUnk_00;
     } else {
         return 0;
     }

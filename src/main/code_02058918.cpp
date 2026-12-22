@@ -450,18 +450,18 @@ Unk02003260A *func_020590e0(Unk02059db8E *a, Unk020519ccB *b, u32 c, Map *d, s32
     } else if (b->mUnk_1e60[c].mUnk_18 == 5) {
         Unk02040018R s;
         s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
-        s.mUnk_04 = b->mUnk_1e60[c].mUnk_08.x;
-        s.mUnk_08 = b->mUnk_1e60[c].mUnk_08.y;
-        s.mUnk_0c = b->mUnk_1e60[c].mUnk_08.z;
+        s.mUnk_04.x = b->mUnk_1e60[c].mUnk_08.x;
+        s.mUnk_04.y = b->mUnk_1e60[c].mUnk_08.y;
+        s.mUnk_04.z = b->mUnk_1e60[c].mUnk_08.z;
         s.mUnk_10 = 0;
         s.mUnk_12 = -1;
         r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&s, (Unk02040018E *) d);
     } else if (b->mUnk_1e60[c].mUnk_18 == 6) {
         Unk02040018R s;
         s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
-        s.mUnk_04 = b->mUnk_1e60[c].mUnk_08.x;
-        s.mUnk_08 = b->mUnk_1e60[c].mUnk_08.y;
-        s.mUnk_0c = b->mUnk_1e60[c].mUnk_08.z;
+        s.mUnk_04.x = b->mUnk_1e60[c].mUnk_08.x;
+        s.mUnk_04.y = b->mUnk_1e60[c].mUnk_08.y;
+        s.mUnk_04.z = b->mUnk_1e60[c].mUnk_08.z;
         s.mUnk_10 = 0;
         s.mUnk_12 = -1;
         r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, (Unk02003260C *) d, 0);

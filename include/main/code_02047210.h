@@ -307,7 +307,7 @@ public:
 
 class Unk020519ccU : public Unk02058848A {
 public:
-    Unk020519ccU(Unk02058848B *a, s32 b) {
+    Unk020519ccU(MapFgmHandle *a, s32 b) {
         mUnk_00 = a;
         mUnk_04 = b;
     }

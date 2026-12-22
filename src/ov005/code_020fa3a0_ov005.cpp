@@ -1033,7 +1033,7 @@ s32 MenuNameselectInput::func_v2() {
             if (mUnk_10a0.mUnk_24 != 0) {
                 mUnk_109c->func_v0();
                 if (mUnk_112e[0] != 0) {
-                    func_02099e3c(mUnk_109c, (s32) mUnk_112e);
+                    func_02099e3c(mUnk_109c, mUnk_112e);
                     func_02097e5c(mUnk_109c, (Unk0209a610B){1, 7, 0});
                 }
                 mUnk_112c = 600;

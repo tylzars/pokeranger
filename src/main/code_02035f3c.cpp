@@ -54,7 +54,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
                 mTargetZ = p->z;
                 mHeading = GetTargetHeading();
                 FaceHeading();
-                ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(46);
+                mUnk_4fc[0].func_v2(46);
                 SetState(15);
             } else if ((mUnk_4a8 & 0x80) != 0) {
                 mVelocityY = 0;
@@ -70,7 +70,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
                 mUnk_6a4.z = v.z;
                 mUnk_6a0 = 0;
                 mUnk_2be = 2;
-                ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(46);
+                mUnk_4fc[0].func_v2(46);
                 SetState(15);
             } else {
                 s32 d = func_0204487c(GetPlayerHeading() + 0x3244);
@@ -650,18 +650,18 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
             func_02041584();
             switch (mMoveKind) {
                 case 9:
-                    ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(59);
+                    mUnk_4fc[0].func_v2(59);
                     func_020421ec();
                     SetAnimation(6);
                     mStep = 20;
                     break;
                 case 18:
-                    ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(59);
+                    mUnk_4fc[0].func_v2(59);
                     mUnk_680 = 1;
                     mStep = 30;
                     break;
                 case 10:
-                    ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(59);
+                    mUnk_4fc[0].func_v2(59);
                     SetAnimation(5);
                     mStep = 20;
                     break;
@@ -674,7 +674,7 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
                     mHeading = GetTargetHeading();
                     FaceHeading();
                     if (DoesVanish() != 0) {
-                        ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(59);
+                        mUnk_4fc[0].func_v2(59);
                         if (mUnk_65d == 0) {
                             SpawnEffectPairBelow();
                         }
@@ -706,7 +706,7 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
         case 11:
             f = AdvanceMove(b, d);
             if (func_02040444(this) != 0) {
-                ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(59);
+                mUnk_4fc[0].func_v2(59);
                 mUnk_62c = 4;
                 mStep = 12;
             } else if (f != 0) {

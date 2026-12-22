@@ -17,7 +17,7 @@ void InitMapObjectRecord(void *mem) {
 
 u8 *func_02095ad8(u8 *table) {
     __cxa_vec_ctor(table, 128, 16, InitMapObjectRecord, NopMapObjectRecord);
-    data_020f4738 = (Unk020f4738 *) table;
+    data_020f4738 = (Unk02095a88 *) table;
     return table;
 }
 
@@ -31,12 +31,12 @@ void NopMapObjectRecord(void *mem) {}
 
 #pragma thumb on
 
-u8 *func_02095a88(Unk02095a88 *record, s32 mapId, s32 index) {
+Unk02092d04K *func_02095a88(Unk02095a88 *record, s32 mapId, s32 index) {
     s32 i;
     if (mapId != 0) {
         for (i = 0; i < 128; record++, i++) {
             if (record->mUnk_00 == mapId && record->mUnk_02 == index) {
-                return record->mUnk_04;
+                return &record->mUnk_04;
             }
         }
     }
@@ -46,11 +46,11 @@ u8 *func_02095a88(Unk02095a88 *record, s32 mapId, s32 index) {
 #pragma thumb on
 
 // per map object data, kept by map id and object index
-u8 *func_02095a44(Unk02095a88 *record, s32 mapId, s32 index) {
+Unk02092d04K *func_02095a44(Unk02095a88 *record, s32 mapId, s32 index) {
     if (mapId == 0) {
         return NULL;
     }
-    u8 *data = func_02095a88(record, mapId, index);
+    Unk02092d04K *data = func_02095a88(record, mapId, index);
     if (data != NULL) {
         return data;
     }
@@ -58,19 +58,19 @@ u8 *func_02095a44(Unk02095a88 *record, s32 mapId, s32 index) {
         if (record->mUnk_00 == 0) {
             record->mUnk_00 = mapId;
             record->mUnk_02 = index;
-            *(s32 *) &record->mUnk_04[0] = 0;
-            *(s32 *) &record->mUnk_04[4] = 0;
-            *(s16 *) &record->mUnk_04[8] = -1;
-            return record->mUnk_04;
+            record->mUnk_04.mUnk_00 = 0;
+            record->mUnk_04.mUnk_04 = 0;
+            record->mUnk_04.mUnk_08 = -1;
+            return &record->mUnk_04;
         }
     }
     return NULL;
 }
 
-void func_02095a20(Unk02095a88 *record, void *data) {
+void func_02095a20(Unk02095a88 *record, Unk02092d04K *data) {
     if (data != NULL) {
         for (s32 i = 0; i < 128; record++, i++) {
-            if (record->mUnk_04 == data) {
+            if (&record->mUnk_04 == data) {
                 record->mUnk_00 = 0;
                 record->mUnk_02 = -1;
                 return;

@@ -48,7 +48,7 @@ inline MapFgmHandle::MapFgmHandle() {
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
-    func_020588cc((Unk02058848B *) this);
+    func_020588cc(this);
 }
 
 static char data_020eb95c[] = "standObjDesc";
@@ -140,13 +140,13 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         mUnk_480 = h;
         *h = this;
     }
-    mUnk_510 = (Unk02092d04K *) func_02095a88((Unk02095a88 *) data_020f4738, mUnk_514, mUnk_516);
+    mUnk_510 = func_02095a88(data_020f4738, mUnk_514, mUnk_516);
     if (mUnk_510 != 0) {
         if (mUnk_48c != mUnk_510->mUnk_00) {
             mUnk_48c = mUnk_510->mUnk_00;
         }
     } else {
-        mUnk_510 = (Unk02092d04K *) func_02095a44((Unk02095a88 *) data_020f4738, mUnk_514, mUnk_516);
+        mUnk_510 = func_02095a44(data_020f4738, mUnk_514, mUnk_516);
         if (mUnk_510 != 0) {
             mUnk_510->mUnk_00 = mUnk_48c;
             mUnk_510->mUnk_04 = 0;
@@ -159,7 +159,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         mUnk_490 = 0;
     }
     if (mUnk_490 != 0 && mUnk_490->mUnk_10 != 0) {
-        mUnk_498 = (Unk02092d04J *) mUnk_490->mUnk_10;
+        mUnk_498 = mUnk_490->mUnk_10;
     } else if (mUnk_494 != 0) {
         mUnk_498 = mUnk_494->mUnk_08;
     } else {
@@ -173,7 +173,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
     if (i2 == 0) {
         d = 0;
     } else {
-        Unk02092d04J *j = (Unk02092d04J *) func_02094888_inline3(data_020f4734, (Unk02094888A) i2->mUnk_00)->mUnk_10;
+        Unk02092d04J *j = func_02094888_inline3(data_020f4734, (Unk02094888A) i2->mUnk_00)->mUnk_10;
         d = j != 0 ? j->mUnk_00 : 0;
         if (d == 0) {
             j = i2->mUnk_08;
@@ -191,7 +191,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
             mUnk_650[i] = 0;
         }
     }
-    func_02006fc8((Unk02006fc8 *) (Billboard *) ((u8 *) this + 8), 0x7fff);
+    func_02006fc8(((u8 *) this + 8), 0x7fff);
     if (mUnk_498 != 0) {
         if (mUnk_498->mUnk_0c != 31) {
             mUnk_41f = mUnk_498->mUnk_0c;
@@ -214,7 +214,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
     mUnk_70 = v.x;
     mUnk_74 = v.y;
     Billboard::mUnk_78 = v.z;
-    Vec3 w = *(Vec3 *) &b->mUnk_04;
+    Vec3 w = b->mUnk_04;
     func_02002474(&w);
     mUnk_390 = w.x;
     mUnk_394 = w.y;
@@ -313,7 +313,7 @@ Yakumono::~Yakumono() {
     if (k != 0 && k->mUnk_04 == 0) {
         s32 t = k->mUnk_00;
         if (t == func_020022a4() && mUnk_510->mUnk_08 == -1) {
-            func_02095a20((Unk02095a88 *) data_020f4738, mUnk_510);
+            func_02095a20(data_020f4738, mUnk_510);
         }
     }
     if (mUnk_5c0 != 0) {

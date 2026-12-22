@@ -28,7 +28,7 @@ MessageWindow *func_0209accc(u8 kind) {
     u8 lineSpacing;
     u8 hasDelay;
     gCurrentWindowPreset = &gWindowPresets[kind];
-    window = (MessageWindow *) func_02098a8c((Unk02098a8c *) data_020f4754, kind);
+    window = func_02098a8c(data_020f4754, kind);
     if (window == NULL) {
         window = ::new ((void *) ::operator new(0x10c))
             MessageWindow(1, gCurrentWindowPreset->mCol, gCurrentWindowPreset->mRow, gCurrentWindowPreset->mWidth,
@@ -88,7 +88,7 @@ MessageWindow *func_0209ac38(u8 kind, s32 textId, s32 pokemonId1, s32 pokemonId2
 }
 
 BOOL func_0209ac08(u8 kind) {
-    Unk02098a8cB *window = func_02098a8c((Unk02098a8c *) data_020f4754, kind);
+    MessageWindow *window = func_02098a8c(data_020f4754, kind);
     if (window != NULL) {
         if ((window->mUnk_4d & 8) > 0) {
             return FALSE;
@@ -99,14 +99,14 @@ BOOL func_0209ac08(u8 kind) {
 }
 
 void func_0209abe0(u8 kind) {
-    Unk02098a8cB *window = func_02098a8c((Unk02098a8c *) data_020f4754, kind);
+    MessageWindow *window = func_02098a8c(data_020f4754, kind);
     if (window != NULL) {
         window->mUnk_4d |= 7;
     }
 }
 
 BOOL func_0209abc0(u8 kind) {
-    if (func_02098a8c((Unk02098a8c *) data_020f4754, kind) == NULL) {
+    if (func_02098a8c(data_020f4754, kind) == NULL) {
         return TRUE;
     }
     return FALSE;

@@ -119,7 +119,7 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
             if (mUnk_61c == 0) {
                 if (mUnk_61e > 0 && data_020f4724->mUnk_204 < data_020f4724->mUnk_0b4.mUnk_104) {
                     func_02070838(data_020f4724);
-                    ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(0x3a);
+                    mUnk_4fc[0].func_v2(0x3a);
                     mUnk_61e--;
                 } else {
                     mUnk_61e = 0;

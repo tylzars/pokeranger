@@ -227,10 +227,10 @@ public:
 };
 
 struct Unk0205ed84;
-struct Unk020f4738;
 class UnkStruct_020346f0;
 
-extern Unk020f4738 *data_020f4738;
+struct Unk02095a88;
+extern Unk02095a88 *data_020f4738;
 
 struct Unk0205b6a0A {
     /* 00 */ u16 mUnk_00;

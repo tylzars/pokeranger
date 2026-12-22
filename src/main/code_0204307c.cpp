@@ -135,7 +135,7 @@ int func_020446f0(int a, int b) {
 
 static inline void func_02044678_inline(Vec3 *o) {
     if (data_020f44bc->mUnk_6f2c != 0) {
-        *(Unk02040480A *) o = *(Unk02040480A *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19ec);
+        *(Unk02040480A *) o = *(Unk02040480A *) &data_020f44bc->mUnk_6f2c->mUnk_19ec;
     } else {
         Vec3 u;
         u.z = 0;
@@ -158,9 +158,9 @@ s32 func_02044678(Vec3 *a, s32 b) {
 
 void UnkStruct_020346f0::func_0204462c(s32 b, s32 c, Vec3 *d) {
     if (mUnk_623 != 0) {
-        func_02016284((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + b * 0x1340), c, d);
+        func_02016284(&data_020f18ac->mUnk_60dc[b], c, d);
     } else {
-        func_02016298((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + b * 0x1340), c, d);
+        func_02016298(&data_020f18ac->mUnk_60dc[b], c, d);
     }
 }
 
@@ -776,7 +776,7 @@ int UnkStruct_020346f0::func_020438f4(Unk02003260A *b) {
         } else {
             SetAnimation(5);
         }
-        ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(0x41);
+        mUnk_4fc[0].func_v2(0x41);
         mStep = 2;
         return 1;
     }

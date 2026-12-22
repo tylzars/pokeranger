@@ -76,9 +76,9 @@ void UnkStruct_020346f0::func_02037400(Vec3 *b) {
                 mUnk_624 = 0;
                 c = mUnk_4a8;
                 if (c & 0x80) {
-                    ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(0x54);
+                    mUnk_4fc[0].func_v2(0x54);
                 } else if (c & 0x40) {
-                    ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(0x40);
+                    mUnk_4fc[0].func_v2(0x40);
                 }
                 mUnk_61c = 10;
                 mStep = 1;

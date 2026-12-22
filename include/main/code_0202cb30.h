@@ -21,10 +21,6 @@ public:
     virtual void vfunc_2(UnkStruct_020346f0 *a);
 };
 
-struct Unk0202d20cE {
-    MapFgmHandle mUnk_00[1];
-};
-
 class Pokemon;
 
 extern HSN::ObjLink<Pokemon> *data_020f3994;

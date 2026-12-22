@@ -12,12 +12,12 @@ void UnkStruct_020346f0::func_020417f0() {
         case 0x80:
         case 0x100:
         case 0x200000:
-            ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(94);
+            mUnk_4fc[0].func_v2(94);
             break;
         case 4:
         case 8:
         case 0x10:
-            ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(93);
+            mUnk_4fc[0].func_v2(93);
             break;
     }
 }

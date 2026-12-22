@@ -396,22 +396,22 @@ Unk02003260A *func_0205afc8(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Un
 Unk02003260A *func_0205af0c(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f, Unk02059db8E *g) {
     Unk02040018R s;
     Unk02003260A *o;
-    s32 *q;
+    Unk02092d04K *q;
     if (b != 0) {
-        q = (s32 *) func_02095a88((Unk02095a88 *) data_020f4738, e->mUnk_08, f);
+        q = func_02095a88(data_020f4738, e->mUnk_08, f);
         if (q != 0) {
-            if (q[1] == 5) {
+            if (q->mUnk_04 == 5) {
                 return 0;
             }
-            if (((s16 *) q)[4] != -1) {
-                func_02058dcc(g, ((s16 *) q)[4]);
+            if (q->mUnk_08 != -1) {
+                func_02058dcc(g, q->mUnk_08);
             }
         }
         s.mUnk_00 = b;
         Vec3 u = func_0205abc8_inline(e, c, d);
-        s.mUnk_04 = u.x;
-        s.mUnk_08 = u.y;
-        s.mUnk_0c = u.z;
+        s.mUnk_04.x = u.x;
+        s.mUnk_04.y = u.y;
+        s.mUnk_04.z = u.z;
         s.mUnk_10 = e->mUnk_08;
         s.mUnk_12 = f;
         o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&s, e);
@@ -525,9 +525,9 @@ Unk02003260A *func_0205abc8(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
     }
     s.mUnk_00 = b;
     Vec3 u = func_0205abc8_inline(e, c, d);
-    s.mUnk_04 = u.x;
-    s.mUnk_08 = u.y;
-    s.mUnk_0c = u.z;
+    s.mUnk_04.x = u.x;
+    s.mUnk_04.y = u.y;
+    s.mUnk_04.z = u.z;
     s.mUnk_10 = e->mUnk_08;
     s.mUnk_12 = f;
     o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, (Unk02003260C *) e, 0);

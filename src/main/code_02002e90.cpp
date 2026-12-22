@@ -151,9 +151,9 @@ s32 func_02002fa4(CharacterMgr *a, u32 b, Vec3 *c) {
         }
         if (b != 0) {
             s.mUnk_00 = b;
-            s.mUnk_04 = c->x;
-            s.mUnk_08 = c->y;
-            s.mUnk_0c = c->z;
+            s.mUnk_04.x = c->x;
+            s.mUnk_04.y = c->y;
+            s.mUnk_04.z = c->z;
             s.mUnk_10 = 0;
             s.mUnk_12 = -1;
             r = (Unk02040018G *) new (func_020038b0(data_020f1884)) Yakumono(&s, (Unk02040018E *) o);
@@ -206,9 +206,9 @@ s32 func_02002e90(CharacterMgr *a, u32 b, Vec3 *c) {
         }
         if (b != 0) {
             s.mUnk_00 = b;
-            s.mUnk_04 = c->x;
-            s.mUnk_08 = c->y;
-            s.mUnk_0c = c->z;
+            s.mUnk_04.x = c->x;
+            s.mUnk_04.y = c->y;
+            s.mUnk_04.z = c->z;
             s.mUnk_10 = 0;
             s.mUnk_12 = -1;
             r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, o, 0);

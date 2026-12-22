@@ -72,7 +72,7 @@ void UnkStruct_020346f0::func_02030308(Vec3 *b) {
         case 2:
             if (mUnk_61c == 0) {
                 mUnk_61c = 120;
-                func_020a60ec(&mUnk_4fd[0x1f], vfunc_4(), 0);
+                func_020a60ec(&mUnk_51c, vfunc_4(), 0);
             }
             if (func_02007818(&mUnk_608) != 0) {
                 SetAnimation(0);
@@ -140,7 +140,7 @@ void UnkStruct_020346f0::func_02030120(Vec3 *b) {
                             (func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0)->vfunc_94(&u);
                         }
                         func_02007830((Unk02003260G *) &mUnk_608, 0);
-                        ((Unk0202d20cE *) &mUnk_4fc)->mUnk_00[0].func_v2(63);
+                        mUnk_4fc[0].func_v2(63);
                         if (mUnk_4e8 != 0) {
                             SetAnimation(11);
                             break;

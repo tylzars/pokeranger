@@ -93,7 +93,7 @@ inline MapFgmHandle::MapFgmHandle() {
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
-    func_020588cc((Unk02058848B *) this);
+    func_020588cc(this);
 }
 
 inline MapSpecialLaplace::~MapSpecialLaplace() {}
@@ -1134,17 +1134,17 @@ UnkStruct_020346f0 *MapSpecialEnemybaseSensor::func_0205c7c8(UnkStruct_020346f0 
     Unk02040018R s;
     Vec3 *p;
     UnkStruct_020346f0 *t;
-    s32 *q;
+    Unk02092d04K *q;
     s.mUnk_00 = b;
     p = a->vfunc_76();
-    s.mUnk_04 = p->x;
-    s.mUnk_08 = p->y;
-    s.mUnk_0c = p->z;
+    s.mUnk_04.x = p->x;
+    s.mUnk_04.y = p->y;
+    s.mUnk_04.z = p->z;
     s.mUnk_10 = mUnk_08->mUnk_08;
     s.mUnk_12 = func_02058cf0(k, (Unk02003260A *) a);
-    q = (s32 *) func_02095a88((Unk02095a88 *) data_020f4738, s.mUnk_10, s.mUnk_12);
-    if (q != 0 && b != *q) {
-        *q = b;
+    q = func_02095a88(data_020f4738, s.mUnk_10, s.mUnk_12);
+    if (q != 0 && b != q->mUnk_00) {
+        q->mUnk_00 = b;
     }
     if (a != 0) {
         a->vfunc_1();
@@ -1489,9 +1489,9 @@ UnkStruct_020346f0 *func_0205bea8(Unk02040018E *a, Vec3 *b) {
     Unk02040018R s;
     UnkStruct_020346f0 *o;
     s.mUnk_00 = 0x59;
-    s.mUnk_04 = b->x;
-    s.mUnk_08 = b->y;
-    s.mUnk_0c = b->z;
+    s.mUnk_04.x = b->x;
+    s.mUnk_04.y = b->y;
+    s.mUnk_04.z = b->z;
     s.mUnk_10 = 0;
     s.mUnk_12 = -1;
     o = (UnkStruct_020346f0 *) new (func_020038b0(data_020f1884)) Yakumono(&s, a);
