@@ -12,6 +12,8 @@
 
 #pragma thumb on
 
+static char data_020e7060[] = "header_mapcoll";
+
 static inline s32 func_020569d0_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
@@ -177,11 +179,11 @@ MapData::MapData(s32 a) {
                     break;
                 } else if (func_020d57d8(x, "ATTR", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-                } else if (func_020d57d8(x, data_020e7140, 4) == 0) {
+                } else if (func_020d57d8(x, "LINK", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-                } else if (func_020d57d8(x, data_020e7138, 4) == 0) {
+                } else if (func_020d57d8(x, "CMNT", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-                } else if (func_020d57d8(x, data_020e7130, 4) == 0) {
+                } else if (func_020d57d8(x, "EXTR", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
                 }
             }
@@ -199,9 +201,9 @@ MapData::MapData(s32 a) {
                         s14 = 0x200;
                     }
                     break;
-                } else if (func_020d57d8(x, data_020e7118, 4) == 0) {
+                } else if (func_020d57d8(x, "CMNT", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-                } else if (func_020d57d8(x, data_020e7110, 4) == 0) {
+                } else if (func_020d57d8(x, "EXTR", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
                 }
             }

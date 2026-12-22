@@ -6,6 +6,9 @@
 
 #pragma thumb on
 
+static s8 data_020e7da8[8][4] = {{8, 14, 22, 28}, {10, 18, 28, 36}, {8, 18, 38, 48}, {8, 18, 38, 48},
+                                 {8, 18, 38, 48}, {8, 18, 38, 48},  {8, 18, 38, 48}, {8, 18, 38, 48}};
+
 void func_020625b0(Unk02062244 *a, u32 b, u32 c, s32 d) {
     u32 f = c;
     s32 n;
@@ -65,7 +68,6 @@ void func_020623e4(Unk02062244 *a, s32 b, s32 c) {
     s32 e;
     s32 f;
     s32 g;
-    s32 j;
     s32 k;
     s32 h;
 
@@ -110,28 +112,27 @@ void func_020623e4(Unk02062244 *a, s32 b, s32 c) {
     if (a->mUnk_14f != 0) {
         a->mUnk_14b = 0;
     }
-    j = g * 4;
-    if (a->mUnk_14b >= (data_020e7da8 + 3)[j]) {
+    if (a->mUnk_14b >= data_020e7da8[g][3]) {
         a->mUnk_14b = 0;
     } else {
         h = a->mUnk_14b;
         if (h == 0) {
             c = 1;
-        } else if (a->mUnk_14b == data_020e7da8[j]) {
+        } else if (a->mUnk_14b == data_020e7da8[g][0]) {
             if (g >= 3) {
                 d += 16;
             } else {
                 d += 64;
             }
             c = 1;
-        } else if (h == (data_020e7da8 + 1)[j]) {
+        } else if (h == data_020e7da8[g][1]) {
             if (g >= 3) {
                 d += 32;
             } else {
                 d += 128;
             }
             c = 1;
-        } else if (h == (data_020e7da8 + 2)[j]) {
+        } else if (h == data_020e7da8[g][2]) {
             if (g >= 3) {
                 d += 16;
             } else {

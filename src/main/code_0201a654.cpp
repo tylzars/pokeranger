@@ -21,6 +21,11 @@
 #include "main/code_02003e88.h"
 #include "main/code_0201950c.h"
 
+#pragma explicit_zero_data on
+static char data_020e5220[] = "";
+#pragma explicit_zero_data reset
+static char data_020e5224[] = "mission/";
+
 s32 func_0201b088(Unk0201b174 *a) {
     Unk020f18b4 *g;
     s32 c;

@@ -5,10 +5,14 @@
 #include "main/code_02029640.h"
 #include "main/code_02095b14.h"
 #include "main/code_0202ac88.h"
-#include "main/code_0201f5e0.h"
 #include "main/code_0201c9c4.h"
 #include "main/code_0201cf54.h"
 #include "main/code_0201d4e4.h"
+
+class ModeSoundLoad {
+public:
+    virtual ~ModeSoundLoad();
+};
 
 struct Unk0201e754;
 struct Unk02003260A;
@@ -249,6 +253,33 @@ public:
     virtual Mode *func_v0();
     virtual s32 func_v1();
 };
+
+struct Unk020f18cc;
+struct Unk020f18d4;
+struct Unk020f18dc;
+struct Unk020f18e0;
+struct Unk020f18e8;
+struct Unk020f18ec;
+struct Unk020f18f4;
+
+extern s32 data_020f18d0;
+extern UnkStruct_0201e8d0B *data_020f18e4;
+extern s32 data_020f18f0;
+extern Unk020f18cc *data_020f18cc;
+extern Unk020f18d4 *data_020f18d4;
+
+class Unk020f18d8 : public UnkStruct_0201e8d0B {};
+
+extern Unk020f18d8 *data_020f18d8;
+extern Unk020f18dc *data_020f18dc;
+extern Unk020f18e0 *data_020f18e0;
+extern Unk020f18ec *data_020f18ec;
+extern Unk020f18f4 *data_020f18f4;
+
+class Unk020f18f8 : public UnkStruct_0201e8d0B {};
+
+extern Unk020f18f8 *data_020f18f8;
+extern UnkStruct_0201e8d0B *data_020f18fc;
 
 class ObjSubMgr : public ObjMgrBase {
 public:
@@ -543,3 +574,29 @@ typedef struct Unk020f1984 {
 } Unk020f1984;
 
 extern Unk020f1984 *data_020f197c;
+
+void func_0201f008(void *a, u32 b);
+void func_0201efe8(void *a, u32 b, u32 c);
+
+Mode *func_ov014_020fc8e0(Mode *a);
+Mode *func_ov012_020faca4(Mode *a);
+Mode *func_ov008_020fb0c0(Mode *a);
+Mode *func_ov011_020fa9b0(Mode *a);
+Mode *func_ov001_020fa684(Mode *a);
+Mode *func_ov007_020fab94(Mode *a);
+Mode *func_ov005_020fc250(Mode *a);
+Mode *func_ov002_0210bc28(Mode *a);
+Mode *func_ov000_020fc6bc(Mode *a);
+Mode *func_0201f878();
+Mode *func_0201f850();
+Mode *func_0201f828();
+Mode *func_0201f800();
+Mode *func_0201f7dc();
+Mode *func_0201f7b8();
+Mode *func_0201f794();
+Mode *func_0201f770();
+Mode *func_0201f74c();
+Mode *func_0201f728();
+Mode *func_0201f700();
+Mode *func_0201f6d8();
+Mode *func_0201f6b0();

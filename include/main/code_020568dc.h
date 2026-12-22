@@ -13,11 +13,3 @@ struct Unk020569d0B {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
-
-extern u8 data_020e7020[];
-extern char data_020e7060[];
-extern char data_020e7110[];
-extern char data_020e7118[];
-extern char data_020e7130[];
-extern char data_020e7138[];
-extern char data_020e7140[];

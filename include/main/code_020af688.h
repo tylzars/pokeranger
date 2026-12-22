@@ -20,10 +20,6 @@ struct Unk020af688A {
     /* 004 */ u16 mUnk_004[400];
 };
 
-extern u8 data_020ef5b0[];
-extern u8 data_020ef754[];
-extern u8 data_020ef76c[];
-extern u8 data_020ef794[];
 extern const char data_020ef7b4[];
 extern const char data_020ef7c4[];
 extern const char data_020ef7d8[];

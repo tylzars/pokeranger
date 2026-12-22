@@ -24,11 +24,6 @@ struct Unk02063c04B {
     /* 18 */ s32 mUnk_18;
 };
 
-extern Unk02063c04B data_020dde0c[];
-extern Vec4 data_020dddfc;
-extern char data_020e81fc[];
-extern u8 data_020e7e10[];
-
 class UnkStruct_02063c04 {
 public:
     UnkStruct_02063c04(s32 a);

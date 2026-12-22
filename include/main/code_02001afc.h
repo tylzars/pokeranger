@@ -7,11 +7,6 @@ struct Unk02001af4;
 struct Unk020f18ac;
 
 // Declared here until the code that defines them is added.
-extern char data_020e4204[];
-
-extern char data_020e41ec[];
-extern char data_020e41f8[];
-
 extern "C" void DC_FlushRange(const void *a, u32 b);
 s32 func_02001afc(Unk02001af4 *a);
 u32 func_02001b18(Unk02001af4 *a);

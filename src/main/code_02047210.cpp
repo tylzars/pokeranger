@@ -42,7 +42,6 @@
 #include "main/code_020707e8.h"
 #include "main/code_0203336c.h"
 #include "main/code_0204f000.h"
-#include "main/code_02050400.h"
 #include "main/code_02065784.h"
 #include "main/code_020a5000.h"
 #include "main/code_020a5c54.h"
@@ -58,7 +57,6 @@
 #include "main/code_020657c4.h"
 #include "main/code_0201950c.h"
 #include "main/code_0201a000.h"
-#include "main/code_0201e000.h"
 #include "main/code_02017000.h"
 #include "main/code_02017b34.h"
 #include "main/code_02019000.h"
@@ -2853,6 +2851,8 @@ int func_02049090(MapSnatch *a) {
     }
     return a->vfunc_23();
 }
+
+static const Unk02048fd0A data_020dd990[5] = {{0, 0, 0}, {4, 16, 1}, {8, 32, 1}, {12, 48, 1}, {16, 64, 1}};
 
 void MapSnatch::vfunc_70(s32 a) {
     if (a == 0) {

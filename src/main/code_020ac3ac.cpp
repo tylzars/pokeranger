@@ -14,11 +14,11 @@ void func_020ac3ac(void *param_1, Unk020a9b4cA *b) {
     Com *a[31];
     a[0] = new ComWait(60, 2);
     func_020ac358_inline(b, &a[0]);
-    a[1] = new ComDebug(0, data_020ef3a4);
+    a[1] = new ComDebug(0, "HIROINE_HIRO_04");
     func_020ac358_inline(b, &a[1]);
     a[2] = new ComWait(90, 2);
     func_020ac358_inline(b, &a[2]);
-    a[3] = new ComDebug(0, data_020ef3b4);
+    a[3] = new ComDebug(0, "HIROINE_HIRO_05");
     func_020ac358_inline(b, &a[3]);
     a[4] = new ComLinear(10, 2, 140, 140);
     func_020ac358_inline(b, &a[4]);
@@ -28,11 +28,11 @@ void func_020ac3ac(void *param_1, Unk020a9b4cA *b) {
     func_020ac358_inline(b, &a[6]);
     a[7] = new ComArc(300, 0, 128, 76, 10, 1000, 32000);
     func_020ac358_inline(b, &a[7]);
-    a[8] = new ComDebug(0, data_020ef3c4);
+    a[8] = new ComDebug(0, "HIROINE_HIRO_06");
     func_020ac358_inline(b, &a[8]);
     a[9] = new ComWait(60, 0);
     func_020ac358_inline(b, &a[9]);
-    a[10] = new ComDebug(0, data_020ef3d4);
+    a[10] = new ComDebug(0, "HIRONE_HIRO_09");
     func_020ac358_inline(b, &a[10]);
     a[11] = new ComLinear(60, 1, 245, 180);
     func_020ac358_inline(b, &a[11]);
@@ -44,7 +44,7 @@ void func_020ac3ac(void *param_1, Unk020a9b4cA *b) {
     func_020ac358_inline(b, &a[14]);
     a[15] = new ComWait(30, 2);
     func_020ac358_inline(b, &a[15]);
-    a[16] = new ComDebug(0, data_020ef3e4);
+    a[16] = new ComDebug(0, "HEROINE_HERO_07");
     func_020ac358_inline(b, &a[16]);
     a[17] = new ComLinear(60, 2, 64, 64);
     func_020ac358_inline(b, &a[17]);
@@ -60,7 +60,7 @@ void func_020ac3ac(void *param_1, Unk020a9b4cA *b) {
     func_020ac358_inline(b, &a[22]);
     a[23] = new ComWait(30, 2);
     func_020ac358_inline(b, &a[23]);
-    a[24] = new ComDebug(0, data_020ef3f4);
+    a[24] = new ComDebug(0, "HEROINE_HERO_08");
     func_020ac358_inline(b, &a[24]);
     a[25] = new ComWait(30, 1);
     func_020ac358_inline(b, &a[25]);

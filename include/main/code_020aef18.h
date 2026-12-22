@@ -35,13 +35,13 @@ public:
 
 class ComDebug : public Com {
 public:
-    ComDebug(s32 a, u32 *b) : Com(a), mUnk_08(b) {}
+    ComDebug(s32 a, const char *const &b) : Com(a), mUnk_08(b) {}
     virtual s32 func_v0(u32 a, Vec3 *b);
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
 
-    /* 08 */ u32 *mUnk_08;
+    /* 08 */ const char *mUnk_08;
 };
 
 class DemoPen : public ObjBase {
@@ -126,12 +126,10 @@ struct Unk020aef18C {
     /* 00 */ Unk020aef18B *mUnk_00;
 };
 
-extern u8 data_020ef51c[];
 extern u8 data_020ef530[];
 extern u8 data_020ef56c[];
 extern u8 data_020ef54c[];
 extern u8 data_020ef55c[];
-extern s32 data_020f4fc0;
 
 void func_020aef80(Unk020aef18B *a, s32 b);
 void func_020af0d0(Unk020aef18B *a);
@@ -154,5 +152,3 @@ void func_020af558(Unk020af558A *a);
 s32 func_020af57c(Unk020af558A *a);
 s32 func_020af59c(Unk020af558A *a);
 void func_020af5cc(Unk020af558A *a, Unk02003260A *b, u32 c);
-
-extern s32 data_020f4fc4;

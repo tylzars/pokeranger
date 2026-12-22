@@ -1,4 +1,3 @@
-#include "main/code_02050400.h"
 #include "main/code_0205e7f4.h"
 #include "main/code_0205f2c4.h"
 #include "main/code_020649b8.h"
@@ -110,11 +109,7 @@ void Map::vfunc_8() {
     mUnk_19f8.x = mUnk_0324 << 12;
     mUnk_19f8.y = 0;
     mUnk_19f8.z = mUnk_0326 << 12;
-    Vec3 v;
-    func_02047d24(&v, data_020f44bc, &mUnk_19f8);
-    mUnk_19ec.x = v.x;
-    mUnk_19ec.y = v.y;
-    mUnk_19ec.z = v.z;
+    mUnk_19ec = data_020f44bc->func_02047d24(&mUnk_19f8);
 }
 
 void Map::func_02051100() {

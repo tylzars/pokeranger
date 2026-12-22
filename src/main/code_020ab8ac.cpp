@@ -9,7 +9,7 @@ void func_020ab8ac(void *param_1, Unk020a9b4cA *b) {
     Com *a[68];
     a[0] = new ComWait(60, 2);
     func_020ac358(b, &a[0]);
-    a[1] = new ComDebug(0, data_020ef350);
+    a[1] = new ComDebug(0, "DOCTOR_20");
     func_020ac358(b, &a[1]);
     a[2] = new ComLinear(120, 2, 64, 180);
     func_020ac358(b, &a[2]);
@@ -23,7 +23,7 @@ void func_020ab8ac(void *param_1, Unk020a9b4cA *b) {
     func_020ac358(b, &a[6]);
     a[7] = new ComWait(30, 1);
     func_020ac358(b, &a[7]);
-    a[8] = new ComDebug(0, data_020ef35c);
+    a[8] = new ComDebug(0, "DOCTOR_21");
     func_020ac358(b, &a[8]);
     a[9] = new ComLinear(60, 2, 64, 64);
     func_020ac358(b, &a[9]);
@@ -55,7 +55,7 @@ void func_020ab8ac(void *param_1, Unk020a9b4cA *b) {
     func_020ac358(b, &a[22]);
     a[23] = new ComWait(30, 2);
     func_020ac358(b, &a[23]);
-    a[24] = new ComDebug(0, data_020ef368);
+    a[24] = new ComDebug(0, "DOCTOR_22");
     func_020ac358(b, &a[24]);
     a[25] = new ComLinear(30, 2, 128, 88);
     func_020ac358(b, &a[25]);
@@ -69,7 +69,7 @@ void func_020ab8ac(void *param_1, Unk020a9b4cA *b) {
     func_020ac358(b, &a[29]);
     a[30] = new ComWait(60, 1);
     func_020ac358(b, &a[30]);
-    a[31] = new ComDebug(0, data_020ef374);
+    a[31] = new ComDebug(0, "DOCTOR_23");
     func_020ac358(b, &a[31]);
     a[32] = new ComWait(30, 1);
     func_020ac358(b, &a[32]);
@@ -107,7 +107,7 @@ void func_020ab8ac(void *param_1, Unk020a9b4cA *b) {
     func_020ac358(b, &a[48]);
     a[49] = new ComWait(20, 1);
     func_020ac358(b, &a[49]);
-    a[50] = new ComDebug(0, data_020ef380);
+    a[50] = new ComDebug(0, "DOCTOR_24");
     func_020ac358(b, &a[50]);
     a[51] = new ComWait(20, 1);
     func_020ac358(b, &a[51]);
@@ -119,13 +119,13 @@ void func_020ab8ac(void *param_1, Unk020a9b4cA *b) {
     func_020ac358(b, &a[54]);
     a[55] = new ComArc(30, 0, 128, 0, 0, 0, 512);
     func_020ac358(b, &a[55]);
-    a[56] = new ComDebug(0, data_020ef38c);
+    a[56] = new ComDebug(0, "DOCTOR_25");
     func_020ac358(b, &a[56]);
     a[57] = new ComArc(30, 0, 128, 0, 0, 0, 512);
     func_020ac358(b, &a[57]);
     a[58] = new ComWait(90, 0);
     func_020ac358(b, &a[58]);
-    a[59] = new ComDebug(0, data_020ef398);
+    a[59] = new ComDebug(0, "DOCTOR_26");
     func_020ac358(b, &a[59]);
     a[60] = new ComWait(30, 0);
     func_020ac358(b, &a[60]);

@@ -4,13 +4,6 @@
 #include "main/code_0201f034.h"
 #include "main/code_0201dba4.h"
 
-struct Unk020f18cc;
-struct Unk020f18d4;
-struct Unk020f18dc;
-struct Unk020f18e0;
-struct Unk020f18e8;
-struct Unk020f18ec;
-struct Unk020f18f4;
 class UnkStruct_0201f3d0;
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
@@ -135,23 +128,3 @@ public:
     virtual UnkStruct_0201e8d0B *func_v118() = 0;
     virtual void func_v119();
 };
-
-extern s32 data_020f18d0;
-extern UnkStruct_0201e8d0B *data_020f18e4;
-extern s32 data_020f18f0;
-extern Unk020f18cc *data_020f18cc;
-extern Unk020f18d4 *data_020f18d4;
-
-class Unk020f18d8 : public UnkStruct_0201e8d0B {};
-
-extern Unk020f18d8 *data_020f18d8;
-extern Unk020f18dc *data_020f18dc;
-extern Unk020f18e0 *data_020f18e0;
-extern Unk020f18e8 *data_020f18e8;
-extern Unk020f18ec *data_020f18ec;
-extern Unk020f18f4 *data_020f18f4;
-
-class Unk020f18f8 : public UnkStruct_0201e8d0B {};
-
-extern Unk020f18f8 *data_020f18f8;
-extern UnkStruct_0201e8d0B *data_020f18fc;

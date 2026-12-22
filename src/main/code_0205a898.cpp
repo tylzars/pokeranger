@@ -64,6 +64,28 @@
 
 #pragma thumb on
 
+static const s32 data_020ddb08[8] = {0, -3217, -6434, -9651, 12868, 9651, 6434, 3217};
+
+static const Unk0205ceb0A data_020ddb28[2] = {{0x1ca, 0xfd}, {0, 0}};
+static const Unk0205ceb0A data_020ddb38[2] = {{0x474, 0x288}, {0, 0}};
+static const Unk0205ceb0A data_020ddb30[2] = {{0x80, 0xa4}, {0, 0}};
+
+static const Unk0205c1fcB data_020ddb4c[1] = {{0, 0, 0, 0, 0}};
+
+static const Unk0205b6a0A data_020ddb5c[5] = {
+    {0x4000, 0, {0}, 120, 150, 210, 0},
+    {0x4001, 0, {0}, 210, 150, 210, 0},
+    {0x4002, 1, {0}, 90, 150, 210, 0},
+    {0x4003, 0, {0}, 30, 150, 210, 0},
+    {0, 0, {0}, 0, 0, 0, 0},
+};
+
+static const Unk0205d34cC data_020ddb98[9] = {
+    {0, 120, 120, 30, 60},   {30, 120, 120, 30, 60},  {60, 120, 120, 30, 60},
+    {110, 120, 120, 30, 60}, {140, 120, 120, 30, 60}, {170, 120, 120, 30, 60},
+    {220, 120, 120, 30, 60}, {250, 120, 120, 30, 60}, {280, 120, 120, 30, 60},
+};
+
 enum Unk0205dbd4F { Unk0205dbd4F_0 };
 
 inline MapFgmHandle::MapFgmHandle() {
@@ -835,7 +857,7 @@ s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d) {
 }
 
 MapSpecialForestSunlight::MapSpecialForestSunlight(Unk02040018E *a) : MapSpecial(a) {
-    Unk0205ceb0A *t = 0;
+    const Unk0205ceb0A *t = 0;
     s32 k = mUnk_08->mUnk_08;
     s32 i;
     s32 l;
@@ -1088,7 +1110,7 @@ MapSpecialEnemybaseSensor::MapSpecialEnemybaseSensor(Unk02040018E *a) : MapSpeci
         mUnk_84 = 0;
     }
     for (i = 0; i < 4; i++) {
-        Unk0205b6a0A *t = &data_020ddb5c[i];
+        const Unk0205b6a0A *t = &data_020ddb5c[i];
         if (t->mUnk_00 != 0) {
             mUnk_88[i].mUnk_04 = t->mUnk_04;
             if (mUnk_84 == 0 && t->mUnk_02 != 0) {
@@ -1229,7 +1251,7 @@ void MapSpecialEnemybaseSensor::func_v4() {
                 p->mUnk_88.mUnk_04--;
             } else {
                 if (p->mUnk_88.mUnk_00 == 0) {
-                    Unk0205b6a0A *t = &data_020ddb5c[i];
+                    const Unk0205b6a0A *t = &data_020ddb5c[i];
                     u16 w = t->mUnk_0a;
                     if (w != 0) {
                         p->mUnk_88.mUnk_00 = 1;
@@ -1350,7 +1372,7 @@ MapSpecialSeaTide::MapSpecialSeaTide(Unk02040018E *a) {
     enum Unk0205c24cA j;
     s32 k;
     for (i = Unk0205c24cA_0; (u32) i < 1; i = (Unk0205c24cA) (i + 1)) {
-        Unk0205c1fcB *e = &data_020ddb4c[i];
+        const Unk0205c1fcB *e = &data_020ddb4c[i];
         if (e->mUnk_0c == 0 || f == 0) {
             if (e->mUnk_00 != 0 || e->mUnk_02 != 0) {
                 n++;
@@ -1362,7 +1384,7 @@ MapSpecialSeaTide::MapSpecialSeaTide(Unk02040018E *a) {
         mUnk_80 = (Unk0205c1fcA *) func_020b20e8(mUnk_84 * 12);
         k = 0;
         for (j = Unk0205c24cA_0; (u32) j < 1; j = (Unk0205c24cA) (j + 1)) {
-            Unk0205c1fcB *e = &data_020ddb4c[j];
+            const Unk0205c1fcB *e = &data_020ddb4c[j];
             if (e->mUnk_0c == 0 || f == 0) {
                 s32 x = e->mUnk_00;
                 if (x != 0 || e->mUnk_02 != 0) {
@@ -1403,7 +1425,7 @@ void MapSpecialSeaTide::func_v4() {
             if (k != -1) {
                 enum Unk0205c1fcA { Unk0205c1fcA_0 };
                 Unk0205c1fcA t = (Unk0205c1fcA) mUnk_08->mUnk_08;
-                data_020f18c8->vfunc_14(i, (s32) t, data_020ddb54[mUnk_80[k].mUnk_08].mUnk_00, 0x68);
+                data_020f18c8->vfunc_14(i, (s32) t, data_020ddb4c[mUnk_80[k].mUnk_08].mUnk_08, 0x68);
                 break;
             }
         }
@@ -1416,7 +1438,7 @@ void MapSpecialSeaTide::func_v5() {
         Unk02040018E *e = mUnk_08;
         Vec3 u;
         u = a;
-        Vec3 b = data_020ddb40;
+        Vec3 b = {0xd8c00, 0, 0x9d200};
         Vec3 w;
         Vec3 c = e->mUnk_19ec;
         w = c;

@@ -6,6 +6,8 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
+static Unk020fa370 data_020fa370[7];
+
 s32 func_020d5614(s32 a) {
     Unk020fa370 b;
 

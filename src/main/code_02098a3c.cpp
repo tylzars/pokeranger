@@ -35,7 +35,8 @@
 #include "main/code_0201cf50.h"
 #include "main/code_020b447c.h"
 #include "main/code_0209a000.h"
-#include "main/unk_020ed000.h"
+#include "main/code_02096f20.h"
+#include "main/code_02053f70.h"
 #include "main/code_02097c4c.h"
 #include "main/code_02018fcc.h"
 #include "main/code_02001af4.h"
@@ -47,6 +48,73 @@
 #include "main/code_02097f4c.h"
 
 #pragma thumb on
+
+static const Unk0209a610B data_020df154 = {3, 5, 15};
+static const Unk0209a610B data_020df178 = {3, 5, 15};
+static const Unk0209a610B data_020df184 = {1, 5, 15};
+static const Unk0209a610B data_020df19c = {1, 5, 15};
+static const Unk0209a610B data_020df148 = {2, 5, 15};
+static const Unk0209a610B data_020df16c = {3, 5, 15};
+static const Unk0209a610B data_020df190 = {4, 5, 15};
+static const Unk0209a610B data_020df160 = {2, 5, 15};
+static char data_020ed634[] = "ptbl10x11.dat";
+static char data_020ed624[] = "font10x11.dat";
+static Unk0209a3a8B data_020ed664[1] = {
+    {0, data_020ed624, data_020ed634, 0xa, 0xe},
+};
+static char data_020ed60c[] = "";
+static char data_020ed714[] = "window/msgwin2_cl.dat";
+static char data_020ed6fc[] = "window/msgwin2_cg.dat";
+static char data_020ed90c[] = "window/msgwin1_b_cl.dat";
+static char data_020ed7ec[] = "window/msgwin7_cg.dat";
+static char data_020ed864[] = "window/msgwin9_cg.dat";
+static char data_020ed93c[] = "window/msgwin3_b_cl.dat";
+static char data_020ed75c[] = "window/msgwin4_cg.dat";
+static char data_020ed774[] = "window/msgwin4_cl.dat";
+static char data_020ed954[] = "window/msgwin4_b_cl.dat";
+static char data_020ed78c[] = "window/msgwin5_cg.dat";
+static char data_020ed7a4[] = "window/msgwin5_cl.dat";
+static char data_020ed984[] = "window/msgwin6_b_cl.dat";
+static char data_020ed7bc[] = "window/msgwin6_cg.dat";
+static char data_020ed7d4[] = "window/msgwin6_cl.dat";
+static char data_020ed99c[] = "window/msgwin7_b_cl.dat";
+static char data_020ed804[] = "window/msgwin7_cl.dat";
+static char data_020ed81c[] = "window/msgwin8_cg.dat";
+static char data_020ed9b4[] = "window/msgwin8_b_cl.dat";
+static char data_020ed834[] = "window/msgwin8_cl.dat";
+static char data_020ed684[] = "window/msgwin9_cl.dat";
+static char data_020ed8dc[] = "window/msgwin9_b_cl.dat";
+static char data_020ed69c[] = "window/msgwin0_cg.dat";
+static char data_020ed6b4[] = "window/msgwin0_cl.dat";
+static char data_020ed8f4[] = "window/msgwin0_b_cl.dat";
+static char data_020ed6cc[] = "window/msgwin1_cg.dat";
+static char data_020ed6e4[] = "window/msgwin1_cl.dat";
+static char data_020ed924[] = "window/msgwin2_b_cl.dat";
+static char data_020ed72c[] = "window/msgwin3_cg.dat";
+static char data_020ed744[] = "window/msgwin3_cl.dat";
+static char data_020ed96c[] = "window/msgwin5_b_cl.dat";
+static char data_020ed87c[] = "window/msgwin10_cg.dat";
+static char data_020ed894[] = "window/msgwin10_cl.dat";
+static char data_020ed9e8[] = "window/msgwin11_b_cl.dat";
+static char data_020ed8ac[] = "window/msgwin11_cg.dat";
+static char data_020ed8c4[] = "window/msgwin11_cl.dat";
+static char data_020ed9cc[] = "window/msgwin10_b_cl.dat";
+static Unk020eda40 data_020eda40[8][2] = {
+    func_02097040, func_02096f20, func_02097070, func_02096f50, func_020546e4, func_02055050,
+    func_020546b4, func_02055020, func_020970a0, func_02096f80, func_020970d0, func_02096fb0,
+    func_02097100, func_02096fe0, func_02097130, func_02097010,
+};
+static Unk020eda80 data_020eda80[17] = {
+    {data_020ed60c, data_020ed60c, data_020ed60c, 0}, {data_020ed69c, data_020ed6b4, data_020ed8f4, 0},
+    {data_020ed69c, data_020ed6b4, data_020ed8f4, 1}, {data_020ed69c, data_020ed6b4, data_020ed8f4, 2},
+    {data_020ed69c, data_020ed6b4, data_020ed8f4, 3}, {data_020ed69c, data_020ed6b4, data_020ed8f4, 4},
+    {data_020ed6cc, data_020ed6e4, data_020ed90c, 0}, {data_020ed6fc, data_020ed714, data_020ed924, 0},
+    {data_020ed72c, data_020ed744, data_020ed93c, 0}, {data_020ed75c, data_020ed774, data_020ed954, 0},
+    {data_020ed78c, data_020ed7a4, data_020ed96c, 0}, {data_020ed7bc, data_020ed7d4, data_020ed984, 0},
+    {data_020ed7ec, data_020ed804, data_020ed99c, 0}, {data_020ed81c, data_020ed834, data_020ed9b4, 0},
+    {data_020ed864, data_020ed684, data_020ed8dc, 0}, {data_020ed87c, data_020ed894, data_020ed9cc, 0},
+    {data_020ed8ac, data_020ed8c4, data_020ed9e8, 0},
+};
 
 void func_0209aaa0(s32 a, void *b, u32 c, s32 d) {
     switch (a) {
@@ -358,7 +426,7 @@ void MessageWindow::func_0209a0ac() {
         }
         return;
     }
-    if (func_020b45b8(&f, data_020eda80[mUnk_70 * 4])) {
+    if (func_020b45b8(&f, data_020eda80[mUnk_70].mUnk_00)) {
         if (mUnk_74 != 0) {
             func_020b20b0(mUnk_74);
         }
@@ -370,26 +438,26 @@ void MessageWindow::func_0209a0ac() {
             mUnk_80 = func_0209ab3c(mUnk_4e, r);
         }
         c = mUnk_4e;
-        data_020eda44[c * 2](mUnk_74, func_0201cf50((Unk0201cf50 *) mUnk_80), r);
+        data_020eda40[c][1]((s32) mUnk_74, func_0201cf50((Unk0201cf50 *) mUnk_80), r);
     }
-    if (func_020b45b8(&f, data_020eda84[mUnk_70 * 4])) {
+    if (func_020b45b8(&f, data_020eda80[mUnk_70].mUnk_04)) {
         if (mUnk_78 != 0) {
             func_020b20b0(mUnk_78);
         }
         mUnk_78 = func_020b20e8(0x20);
-        func_020b447c(&f, data_020eda8c[mUnk_70 * 4] << 5);
+        func_020b447c(&f, data_020eda80[mUnk_70].mUnk_0c << 5);
         func_020b44a0(&f, mUnk_78, 0x20);
         if (mUnk_84 == 0) {
             Unk0201cf54 *h = data_020f18c0;
             mUnk_84 = func_0201cf80(h, 0x20, func_0209ab90(mUnk_4e));
         }
     }
-    if (func_020b45b8(&f, data_020eda88[mUnk_70 * 4])) {
+    if (func_020b45b8(&f, data_020eda80[mUnk_70].mUnk_08)) {
         if (mUnk_7c != 0) {
             func_020b20b0(mUnk_7c);
         }
         mUnk_7c = func_020b20e8(0x20);
-        func_020b447c(&f, data_020eda8c[mUnk_70 * 4] << 5);
+        func_020b447c(&f, data_020eda80[mUnk_70].mUnk_0c << 5);
         func_020b44a0(&f, mUnk_7c, 0x20);
         if (mUnk_84 == 0) {
             Unk0201cf54 *h = data_020f18c0;
@@ -431,7 +499,7 @@ void MessageWindow::func_02099f88(s32 b) {
                     FS_CloseFile(&f);
                 }
             } else {
-                func_020b45b8(&f, data_020edbc8);
+                func_020b45b8(&f, "menu/icon_zukanwaza.dat");
                 mUnk_5c = func_020b20e8(func_0209a910_inline2(&f, 1));
                 func_020b44a0(&f, mUnk_5c, 0);
                 DC_FlushRange(mUnk_5c, func_020b4554(&f));
@@ -1006,10 +1074,10 @@ void func_020991c4(MessageWindow *a) {
     u8 d;
     DC_FlushRange(a->mUnk_6c, 32);
     d = a->mUnk_4e;
-    data_020eda44[d * 2](a->mUnk_6c, func_0201cf50((Unk0201cf50 *) a->mUnk_68), 32);
+    data_020eda40[d][1]((s32) a->mUnk_6c, func_0201cf50((Unk0201cf50 *) a->mUnk_68), 32);
     DC_FlushRange(b, c);
     d = a->mUnk_4e;
-    data_020eda44[d * 2](b, func_0201cf50((Unk0201cf50 *) a->mUnk_64), c);
+    data_020eda40[d][1]((s32) b, func_0201cf50((Unk0201cf50 *) a->mUnk_64), c);
 }
 
 void func_02099128(MessageWindow *a, u16 *b) {
@@ -1153,7 +1221,7 @@ void *func_02098da8(Unk020f4754 *a, s32 b) {
     func_020cbe2c(&f);
     if (b != 0) {
         if (a->mUnk_64 == 0) {
-            func_020b45b8(&f, data_020edb90);
+            func_020b45b8(&f, "window/msgwin_font_n.dat");
             a->mUnk_64 = func_020b20e8(func_020b4554(&f) / 2 * 2);
             func_020b44a0(&f, a->mUnk_64, 0);
             DC_FlushRange(a->mUnk_64, func_020b4554(&f));
@@ -1165,7 +1233,7 @@ void *func_02098da8(Unk020f4754 *a, s32 b) {
         return c;
     }
     if (a->mUnk_68 == 0) {
-        func_020b45b8(&f, data_020edbac);
+        func_020b45b8(&f, "window/msgwin_font_b.dat");
         a->mUnk_68 = func_020b20e8(func_020b4554(&f) / 2 * 2);
         func_020b44a0(&f, a->mUnk_68, 0);
         DC_FlushRange(a->mUnk_68, func_020b4554(&f));
@@ -1194,7 +1262,7 @@ void func_02098d1c(Unk020f4754 *a, s32 b, u32 c) {
     d = a->mUnk_2c;
     e = 0;
     f = e;
-    i = &data_020eda40[b * 2];
+    i = &data_020eda40[b][0];
     for (; f < 0x400; f++) {
         if (e == 0) {
             if (c != d[f]) {
@@ -1203,7 +1271,7 @@ void func_02098d1c(Unk020f4754 *a, s32 b, u32 c) {
                 g = f;
             }
         } else if (c == d[f]) {
-            (*i)(d + g, g * 2, h * 2);
+            (*i)((s32) (d + g), g * 2, h * 2);
             e = 0;
         } else {
             h++;
@@ -1247,7 +1315,7 @@ void func_02098b48(Unk020f4754 *a) {
         }
         DC_FlushRange(a->mUnk_2c, 0x800);
         if (a->mUnk_30 == 0) {
-            data_020eda40[d * 2](a->mUnk_2c, 0, 0x800);
+            data_020eda40[d][0]((s32) a->mUnk_2c, 0, 0x800);
         } else {
             k = (func_0201cf50((Unk0201cf50 *) (*h)->mUnk_68) << 11) >> 16;
             func_02098d1c(a, d, k);

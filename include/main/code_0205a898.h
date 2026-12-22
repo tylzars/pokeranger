@@ -183,8 +183,6 @@ struct Unk0205ed84;
 struct Unk020f4738;
 class UnkStruct_020346f0;
 
-extern s32 data_020ddb08[];
-
 Vec3 func_0205b12c(s32 a);
 Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c);
 Unk02003260A *func_0205abc8(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e, s32 f);
@@ -294,11 +292,6 @@ struct Unk0205c1fcB {
     /* 0d */ u8 pad_0d[0x3];
 };
 
-struct Unk0205c1fcC {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-};
-
 struct Unk0205ceb0A {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -311,15 +304,6 @@ struct Unk0205d34cC {
     /* 06 */ u16 mUnk_06;
     /* 08 */ u16 mUnk_08;
 };
-
-extern Vec3 data_020ddb40;
-extern Unk0205c1fcB data_020ddb4c[];
-extern Unk0205c1fcC data_020ddb54[];
-extern Unk0205b6a0A data_020ddb5c[];
-extern Unk0205d34cC data_020ddb98[];
-extern Unk0205ceb0A data_020ddb28[];
-extern Unk0205ceb0A data_020ddb30[];
-extern Unk0205ceb0A data_020ddb38[];
 
 UnkStruct_020346f0 *func_0205bea8(Unk02040018E *a, Vec3 *b);
 UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b);

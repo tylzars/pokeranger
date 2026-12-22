@@ -8,10 +8,12 @@ struct Unk020b4058;
 struct Unk020b4178;
 
 struct Unk02001c50B {
-    /* 00 */ u32 mUnk_00[5];
+    /* 00 */ char mUnk_00[8];
+    /* 08 */ char mUnk_08[4];
+    /* 0c */ u32 mUnk_0c;
+    /* 10 */ u32 mUnk_10;
 };
 
-extern Unk02001c50B data_020dc698;
 extern char data_020f1124[8];
 extern char data_020f1130[4];
 

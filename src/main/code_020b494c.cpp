@@ -8,6 +8,12 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
+static const Vec3 data_020df544 = {0, 0x1000, 0};
+static const Vec3 data_020df538 = {0, 0, 0x1000};
+static void (*data_020f4ff8)(Unk020b4998 *a);
+static s32 data_020f5000;
+static s32 data_020f4ffc;
+
 void UnkStruct_020b4e9c::func_v1() {
     reg_G3_MTX_POP = 1;
 }

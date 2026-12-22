@@ -8,6 +8,10 @@
 
 #pragma thumb on
 
+static char data_020e41ec[] = "wren.tsd";
+static char data_020e41f8[] = "hazel.tsd";
+static char data_020e4204[] = "siskin.tsd";
+
 const char *func_020020a8(u32 a) {
     switch (a) {
         case 0:
@@ -248,7 +252,7 @@ s32 Unk020f187c::func_02001cc4() {
 s32 Unk020f187c::func_02001c50() {
     u32 c;
     if (mUnk_78 == 0) {
-        Unk02001c50B b = data_020dc698;
+        Unk02001c50B b = {"PKR-059", "a00", 0x1202, 10};
         switch (func_020b33e8(&mUnk_7c, &b)) {
             case 0:
                 mUnk_78 = 2;

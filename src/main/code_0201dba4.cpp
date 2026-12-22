@@ -1,6 +1,4 @@
 #include "main/code_0201dba4.h"
-#include "main/code_0201f89c.h"
-#include "main/code_0201f6b0.h"
 #include "ov006/code_020fa3a0_ov006.h"
 #include "ov009/code_020fa558.h"
 #include "ov010/code_020fa3a0_ov010.h"
@@ -9,13 +7,11 @@
 #include "main/code_0201f150.h"
 #include "main/code_020b6508.h"
 #include "main/code_02062280.h"
-#include "main/code_0201f568.h"
 #include "registers.h"
 #include "main/code_02096248.h"
 #include "main/code_02020470.h"
 #include "code_020c22f0.h"
 #include "main/code_0201f034.h"
-#include "main/code_0201efe8.h"
 #include "cpu_copy_fill.h"
 #include "main/code_020af688.h"
 #include "main/code_020a8bb4.h"
@@ -165,6 +161,20 @@ Mode *func_0201f6b0() {
 }
 
 #pragma thumb on
+
+Unk020f18d4 *data_020f18d4;
+Unk020f18e0 *data_020f18e0;
+Unk020f18f8 *data_020f18f8;
+s32 data_020f18f0;
+UnkStruct_0201e8d0B *data_020f18fc;
+Unk020f18d8 *data_020f18d8;
+s32 data_020f18d0;
+Unk020f18dc *data_020f18dc;
+Unk020f18ec *data_020f18ec;
+UnkStruct_0201e8d0B *data_020f18e4;
+Unk020f18f4 *data_020f18f4;
+static Unk020f18e8 *data_020f18e8;
+Unk020f18cc *data_020f18cc;
 
 s32 func_0201f6a8() {
     return (s32) SDK_OVERLAY_OV014_ID;

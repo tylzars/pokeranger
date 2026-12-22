@@ -362,19 +362,19 @@ s32 func_020b33e8(Unk020b4178 *a, Unk02001c50B *b) {
     if (a->mUnk_04 != 0) {
         return 0;
     }
-    if (((s8 *) b)[0] != 0) {
-        func_020b2e8c(a, a->mUnk_0c, (const char *) b, 8);
+    if (b->mUnk_00[0] != 0) {
+        func_020b2e8c(a, a->mUnk_0c, b->mUnk_00, 8);
     } else {
         func_020b2e8c(a, a->mUnk_0c, data_020f1124, 8);
     }
-    if (((s8 *) b)[8] != 0) {
-        func_020b2e8c(a, a->mUnk_2c, (const char *) b + 8, 4);
+    if (b->mUnk_08[0] != 0) {
+        func_020b2e8c(a, a->mUnk_2c, b->mUnk_08, 4);
     } else {
         func_020b2e8c(a, a->mUnk_2c, data_020f1130, 4);
     }
-    a->mUnk_00 = b->mUnk_00[4];
+    a->mUnk_00 = b->mUnk_10;
     x = a->mUnk_00 * 48 + 32;
-    func_020b2dec(data_020f4fd8, b->mUnk_00[3]);
+    func_020b2dec(data_020f4fd8, b->mUnk_0c);
     a->mUnk_08 = func_020b30ac(a, x);
     a->mUnk_04 = (Unk020b3b5c *) func_020b0e98(data_020f1870, 0, a->mUnk_08);
     r = func_020b4178(a, 0);

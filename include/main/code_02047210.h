@@ -46,8 +46,6 @@ struct Unk02048fd0A {
     /* 0x08 */ u32 mUnk_08;
 };
 
-extern Unk02048fd0A data_020dd990[];
-
 void func_02047c6c(void *a, s32 b, Unk02040018E *c, s32 d);
 void func_02047ce8(void *a, s32 b, s32 c, Unk02040018E *d);
 void func_02048ca8(MapSnatch *a);

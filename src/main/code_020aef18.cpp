@@ -24,6 +24,9 @@
 #include "code_020d339c.h"
 #include "code_020d3544.h"
 
+static s32 data_020f4fc0;
+static s32 data_020f4fc4;
+
 #pragma thumb on
 
 void func_020af5cc(Unk020af558A *a, Unk02003260A *b, u32 c) {
@@ -125,7 +128,7 @@ Unk020a9b4cA *func_020af4e4(Unk020a9b4cA *a) {
 }
 
 void func_020af4c8() {
-    func_020d35ac(data_020ef56c, data_020ef51c);
+    func_020d35ac(data_020ef56c, "vector length error");
     func_020d2c84();
 }
 

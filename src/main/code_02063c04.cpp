@@ -34,6 +34,51 @@
 
 #pragma thumb on
 
+static char data_020e7f44[] = "stand";
+static char data_020e81b4[] = "menu/icon_capcount.dat";
+
+static const Unk02063c04B data_020dde0c[39] = {
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, {0}, 0},
+    {data_020e81b4, data_020e7f44, 0, 138, 2, -1, 60, 1, 0, 0, {0}, 2},
+    {data_020e81b4, data_020e7f44, 0, 138, 1, -1, 60, 1, 0, 0, {0}, 3},
+    {data_020e81b4, data_020e7f44, 0, 138, 0, -1, 60, 1, 0, 0, {0}, 4},
+    {data_020e81b4, data_020e7f44, 0, 139, 3, -1, 60, 1, 0, 0, {0}, 0},
+    {data_020e81b4, data_020e7f44, 0, 137, 4, -1, 120, 1, 0, 0, {0}, 0},
+    {"telop/mission_clear.dat", data_020e7f44, 0, 0, 0, -1, 180, 1, 40, 0, {0}, 0},
+    {"telop/classup.dat", data_020e7f44, 0, 0, 0, -1, 30, 0, 40, 20, {0}, 0},
+    {"menu/icon_round.dat", data_020e7f44, 0, 0, 0, 1, 30, 1, 0, 0, {0}, 9},
+    {data_020e81b4, data_020e7f44, 0, 139, 3, -1, 30, 1, 0, 0, {0}, 0},
+    {data_020e81b4, data_020e7f44, 0, 137, 4, -1, 60, 1, 0, 0, {0}, 11},
+    {"menu/icon_fail.dat", data_020e7f44, 0, 28, 0, -1, 60, 1, 0, 0, {0}, 0},
+    {"menu/icon_pass.dat", data_020e7f44, 0, 16, 0, -1, 60, 1, 0, 0, {0}, 0},
+    {"menu/icon_levelup.dat", data_020e7f44, 0, 0, 0, -1, 60, 1, 16, 0, {0}, 0},
+    {"menu/icon_levelmax.dat", data_020e7f44, 0, 0, 0, -1, 60, 1, 16, 0, {0}, 0},
+    {"telop/title10.dat", data_020e7f44, 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m00.dat", "m00", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m01.dat", "m01", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m02.dat", "m02", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m03.dat", "m03", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m04.dat", "m04", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m05.dat", "m05", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m06.dat", "m06", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m07.dat", "m07", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m08.dat", "m08", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m09.dat", "m09", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m10.dat", "m10", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_m11.dat", "m11", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_ex1.dat", "ex1", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_ex2.dat", "ex2", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_ex3.dat", "ex3", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_sp01.dat", "sp01", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_sp02.dat", "sp02", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_sp03.dat", "sp03", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_sp04.dat", "sp04", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_sp05.dat", "sp05", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_sp06.dat", "sp06", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_sp07.dat", "sp07", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {"telop/title_sp08.dat", "sp08", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+};
+
 inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
 inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
@@ -114,7 +159,7 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
             }
         }
         func_020d59ac(s, data_020dde0c[a].mUnk_04);
-        func_020d5918(s, data_020e81fc);
+        func_020d5918(s, "ObjDesc");
         v = (Unk02007048B *) func_020b4fb0(mUnk_000, s);
         func_020070c8(&mUnk_00c, v);
         func_020b1468(&t, 0, data_020dde0c[a].mUnk_15 << 9, 0x800);
@@ -254,7 +299,7 @@ UnkStruct_02063c04::~UnkStruct_02063c04() {
 UnkStruct_02063c04::UnkStruct_02063c04(s32 a)
     : mUnk_000(0), mUnk_004(0), mUnk_5b0(0x1000), mUnk_5b4(0), mUnk_5b8(0), mUnk_5bc(0), mUnk_5cc(0), mUnk_5ce(0),
       mUnk_5d0(0), mUnk_5d4(0), mUnk_5d8() {
-    Vec4 l = data_020dddfc;
+    Vec4 l = {0xc000, -0xc000, -0x10000, 0x10000};
     Vec3 t1;
     Vec3 t2;
     Vec3 t3;

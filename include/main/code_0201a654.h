@@ -59,9 +59,6 @@ struct Unk0201a654C {
     /* 0x30 */ Unk0201c184 mUnk_30;
 };
 
-extern char data_020e5220[];
-extern char data_020e5224[];
-
 void func_0201a654(Unk0201a5c8 *a, Unk02014c24 *b);
 void func_0201a6cc(Unk0201a5c8 *a, Unk02014c24 *b);
 void func_0201a74c(Unk02014c24M *a);

@@ -39,17 +39,4 @@ public:
     /* 08 */ Com *mUnk_08[54];
 };
 
-extern u32 data_020ef404[];
-extern u32 data_020ef410[];
-extern u32 data_020ef41c[];
-extern u32 data_020ef428[];
-extern u32 data_020ef434[];
-extern u32 data_020ef440[];
-extern u32 data_020ef44c[];
-extern u32 data_020ef458[];
-extern u32 data_020ef464[];
-extern u32 data_020ef470[];
-extern u32 data_020ef47c[];
-extern u32 data_020ef488[];
-
 void func_020ad118(void *param_1, Unk020a9b4cA *b);

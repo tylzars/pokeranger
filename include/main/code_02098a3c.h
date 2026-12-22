@@ -30,16 +30,14 @@ void func_02098ab4(Unk02098a8c *a, Unk02098a8cB *b);
 struct Unk0209a610B;
 struct Unk020b5214B;
 
-typedef void (*Unk020eda40)(void *a, u32 b, u32 c);
+typedef void (*Unk020eda40)(s32 a, s32 b, s32 c);
 
-extern Unk020eda40 data_020eda40[];
-extern Unk020eda40 data_020eda44[];
-extern char data_020edb90[];
-extern char data_020edbac[];
-extern Unk0209a610B data_020df178;
-extern Unk0209a610B data_020df160;
-extern Unk0209a610B data_020df190;
-extern Unk0209a610B data_020df19c;
+struct Unk020eda80 {
+    /* 00 */ char *mUnk_00;
+    /* 04 */ char *mUnk_04;
+    /* 08 */ char *mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+};
 
 u32 func_02098ad4(Unk020f4754 *a, u32 b, s32 c);
 void func_02098b48(Unk020f4754 *a);
@@ -57,13 +55,6 @@ void func_02099220(MessageWindow *a);
 void func_02099278(MessageWindow *a);
 void func_02099388(MessageWindow *a);
 void func_02099390(MessageWindow *a, u16 **b);
-
-extern Unk0209a610B data_020df148;
-extern Unk0209a610B data_020df154;
-extern Unk0209a610B data_020df1a8;
-extern Unk0209a610B data_020df1b4;
-extern Unk0209a610B data_020df1c0;
-extern Unk0209a610B data_020df1cc;
 
 void func_02099b40(MessageWindow *a, u32 b);
 
@@ -90,11 +81,6 @@ public:
 
 void func_0209a054(MessageWindow *a, s32 b);
 
-extern const char *data_020eda80[];
-extern const char *data_020eda84[];
-extern const char *data_020eda88[];
-extern s32 data_020eda8c[];
-
 struct Unk0209a3a8 {
     /* 0x00 */ s32 mUnk_00;
     /* 0x04 */ s32 mUnk_04;
@@ -116,10 +102,6 @@ struct Unk0209a3a8B {
     /* 0x0e */ u8 pad_0e[0x2];
 };
 
-extern Unk0209a3a8B data_020ed664[];
-
-extern Unk0209a610B data_020df184;
-extern Unk0209a610B data_020df16c;
 extern char data_020edbe0[];
 extern char data_020edbf4[];
 
@@ -234,4 +216,8 @@ public:
     /* f8 */ UnkStruct_020b7ac8 mUnk_f8;
 };
 
+extern Unk0209a610B data_020df1a8;
+extern Unk0209a610B data_020df1b4;
+extern Unk0209a610B data_020df1c0;
+extern Unk0209a610B data_020df1cc;
 extern MessageWindow *data_020f4750;

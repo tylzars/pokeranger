@@ -31,12 +31,14 @@ public:
 
 struct Unk020deac8 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
 };
 
-extern Unk020deac8 data_020deac8[];
-extern Unk020deac8 data_020deacc[];
-extern Unk020deac8 data_020dead0[];
+struct Unk020debe8 {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ const char *mUnk_04;
+};
 
 u16 *func_02097f74(UnkStruct_02097f74 *a, s32 b, u32 c);
 u16 *func_02097fc4(UnkStruct_02097f74 *a, u32 b, u8 c);
@@ -62,7 +64,7 @@ struct Unk020982c0C {
     /* 0x04 */ u16 mUnk_04[400];
 };
 
-extern u8 data_020ed600[];
+extern char data_020ed600[];
 extern char data_020ed604[];
 
 u32 func_020982c0(Unk02097f4c *a, u32 b, u16 *c);
@@ -82,9 +84,5 @@ void func_0209892c(Unk02097f4c *a);
 
 void func_02098950(Unk02097f4c *a);
 void func_02098974(u16 *a, char *b);
-u32 func_0209898c(u32 a);
+const char *func_0209898c(u32 a);
 void func_020989b8(u16 *a);
-
-extern u32 data_020debe8[];
-extern u32 data_020debec[];
-extern u16 data_020ed594[];
