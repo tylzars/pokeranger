@@ -1,10 +1,9 @@
 #include "main/code_020687d0.h"
 #include "main/code_02067a20.h"
 #include "main/code_02068fa4.h"
-#include "main/code_02066f78.h"
+#include "main/code_02066e28.h"
 #include "registers.h"
 #include "matrix_3x3_basic_3.h"
-#include "main/code_02066ef0.h"
 
 #pragma thumb off
 

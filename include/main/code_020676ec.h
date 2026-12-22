@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02066ea4.h"
+#include "main/code_02066e28.h"
 #include "main/code_02067cf4.h"
 #include "main/code_02067a20.h"
 #include "main/code_020346f0.h"

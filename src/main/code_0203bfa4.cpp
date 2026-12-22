@@ -1,4 +1,4 @@
-#include "main/code_02066ea4.h"
+#include "main/code_02066e28.h"
 #include "main/code_02067a20.h"
 #include "main/code_0203bfa4.h"
 #include "main/code_0203b534.h"
@@ -12,7 +12,6 @@
 #include "main/code_020053c8.h"
 #include "main/code_0205f738.h"
 #include "main/code_0206bc64.h"
-#include "main/code_02067000.h"
 #include "main/code_0206fd84.h"
 #include "main/code_02040018.h"
 #include "main/code_0203fd6c.h"

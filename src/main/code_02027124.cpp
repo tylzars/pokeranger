@@ -38,6 +38,7 @@
 #include "main/code_02026558.h"
 #include "main/code_02026570.h"
 #include "main/code_020b2bb8.h"
+#include "main/code_02066e28.h"
 
 static const s32 data_020dd754[4] = {-0xc00, 0xc00, -0x1000, 0x1000};
 static const u16 data_020dd764[16] = {0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff,

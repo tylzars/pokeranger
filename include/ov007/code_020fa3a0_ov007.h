@@ -14,6 +14,7 @@
 #include "main/code_0201f150.h"
 #include "main/code_0202ad04.h"
 #include "main/code_02066774.h"
+#include "main/code_02066e28.h"
 #include "main/code_020b7ac8.h"
 
 void func_ov007_020fafb4();

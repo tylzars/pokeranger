@@ -1,5 +1,5 @@
 #include "main/code_02066774.h"
-#include "main/code_02066ea4.h"
+#include "main/code_02066e28.h"
 #include "main/code_02002274.h"
 #include "main/code_02006f38.h"
 #include "main/code_02007574.h"
@@ -87,6 +87,7 @@ void func_020669d8(EffectBase *a, s32 b) {
 }
 
 enum Unk020669e0A {};
+
 static inline void func_020669e0_inline(Unk020669e0A x, Unk020669e0A y) {
     reg_G3_POLYGON_ATTR = (x << 24) | 0xc0 | (y << 16);
 }
@@ -181,14 +182,4 @@ EffectBase::EffectBase(const void *b, s32 c) {
 EffectBase::EffectBase(char *b) {
     func_020669a4(this);
     func_02066aa8(this, b);
-}
-
-PolygonEffect::~PolygonEffect() {}
-
-void func_02066e70(Unk020f46b0 *a) {
-    for (u32 i = 0; i < 12; i++) {
-        if (a->mUnk_0000[i].mUnk_34 != 0) {
-            func_02067d10((Unk02068fa4 *) &a->mUnk_0000[i]);
-        }
-    }
 }

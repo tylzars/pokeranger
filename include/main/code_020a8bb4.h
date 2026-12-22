@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02066774.h"
+#include "main/code_02066e28.h"
 
 struct Unk020a7828C;
 struct Unk020f4fbc;

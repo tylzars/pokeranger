@@ -5,6 +5,7 @@
 #include "main/code_0206549c.h"
 #include "main/code_020b20b0.h"
 #include "main/code_02066774.h"
+#include "main/code_02066e28.h"
 
 extern u8 data_020e8494[];
 

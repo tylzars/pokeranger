@@ -1,7 +1,6 @@
 #include "main/code_02067f04.h"
 #include "main/code_02067a20.h"
-#include "main/code_02066ef0.h"
-#include "main/code_02066f78.h"
+#include "main/code_02066e28.h"
 #include "main/code_020b2bb8.h"
 #include "main/code_020b2bd4.h"
 #include "registers.h"

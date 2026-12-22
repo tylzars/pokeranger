@@ -3308,7 +3308,6 @@ alias func_02067c20 _Z13func_02067c20P11Unk02067cf4P4Vec3 0
 alias func_02067c70 _Z13func_02067c70P11Unk02067cf4 0
 alias func_02067e08 _Z13func_02067e08P13PolygonEffect 0
 alias func_02067e28 _Z13func_02067e28P13PolygonEffect 0
-alias func_02067eb8 _Z13func_02067eb8P13PolygonEffect 0
 alias func_020687d0 _Z13func_020687d0P13PolygonEffect 0
 alias func_02068b94 _Z13func_02068b94P13PolygonEffect 0
 alias func_02068e78 _Z13func_02068e78v 0
@@ -3585,7 +3584,6 @@ alias func_02066c98 _ZN10EffectBaseC1Ev 0
 alias func_02066cec _ZN10EffectBaseC2Ev 0
 alias func_02066d40 _ZN10EffectBaseC2EPKvi 0
 alias func_02066dbc _ZN10EffectBaseC1EPc 0
-alias func_02066e28 _ZN13PolygonEffectD2Ev 0
 alias func_02066e48 _ZN13PolygonEffectD0Ev 0
 alias func_02066e70 _Z13func_02066e70P11Unk020f46b0 0
 alias func_02066ef0 _Z13func_02066ef0P11Unk020f46b0i 0
@@ -3594,7 +3592,6 @@ alias func_02066f78 _Z13func_02066f78P11Unk020f46b0iPjS1_ 0
 alias func_02067118 _Z13func_02067118P11Unk020f46b0 0
 alias func_02067164 _Z13func_02067164P11Unk020f46b0 0
 alias func_020671b0 _Z13func_020671b0P11Unk020f46b0 0
-alias func_020671e4 _Z13func_020671e4P13PolygonEffect 0
 alias func_02067214 _Z13func_02067214P11Unk02067cf4P11Unk020f46b0P4Vec3S4_hsP12Unk02003260Aitiiii 0
 alias func_02067418 _Z13func_02067418P11Unk02067cf4P11Unk020f46b0P12Unk02003260Ai 0
 alias func_0206763c _Z13func_0206763cP11Unk02067cf4P11Unk020f46b0P12Unk02003260Ai 0
@@ -6397,3 +6394,9 @@ alias data_020ef120 _ZTV22ScriptControlRandomDir 8
 alias data_020ef150 _ZTV23ScriptControlRandomWalk 8
 alias data_020ef180 _ZTV23ScriptControlLookPlayer 8
 alias data_ov001_020fec04 _ZTV11ModeWarning 8
+alias func_02067eb8 _ZN13PolygonEffect8vfunc_0cEv 0
+alias func_02066e28 _ZN13PolygonEffectD1Ev 0
+alias func_020671e4 _ZN13PolygonEffect8vfunc_08Ev 0
+alias data_020e7e10 _ZTV14InfoHpGaugeObj 8
+alias data_020e7e2c _ZTVN3HSN10HeapExpBufE 8
+alias data_020e83dc _ZTV13PolygonEffect 8

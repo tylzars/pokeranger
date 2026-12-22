@@ -38,4 +38,3 @@ void func_02066a68(EffectBase *a);
 Unk02007048B *func_02066a88(EffectBase *a, s32 b);
 Unk02007048B *func_02066a98(EffectBase *a, char *b);
 void func_02066aa8(EffectBase *a, char *b);
-void func_02066e70(Unk020f46b0 *a);

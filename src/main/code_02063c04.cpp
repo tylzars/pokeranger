@@ -10,6 +10,7 @@
 #include "main/code_020070c8.h"
 #include "main/code_020621c0.h"
 #include "main/code_02063534.h"
+#include "main/code_02063384.h"
 #include "main/code_02064420.h"
 #include "main/code_02064494.h"
 #include "main/code_02064648.h"
@@ -334,9 +335,5 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
 void UnkStruct_02063c04::func_02063c64(s32 a) {
     func_02063c70(a, 0);
 }
-
-InfoHpGaugeObj::~InfoHpGaugeObj() {}
-
-HSN::HeapExpBuf::~HeapExpBuf() {}
 
 #pragma thumb off

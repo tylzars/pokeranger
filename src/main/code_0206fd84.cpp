@@ -40,6 +40,7 @@
 #include "main/code_020b2760.h"
 #include "main/code_020b2690.h"
 #include "main/code_02063534.h"
+#include "main/code_02063384.h"
 #include "main/code_02000b88.h"
 #include "main/code_020202dc.h"
 #include "main/code_02020294.h"

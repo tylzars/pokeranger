@@ -7,21 +7,21 @@
 
 #pragma thumb off
 
-void func_02067eb8(PolygonEffect *a) {
-    switch (a->mUnk_35) {
+void PolygonEffect::vfunc_0c() {
+    switch (mUnk_35) {
         case 0:
             break;
         case 1:
             func_02068e78();
             break;
         case 2:
-            func_02068b94(a);
+            func_02068b94(this);
             break;
         case 3:
         case 4:
             break;
         case 5:
-            func_02067f04((Unk02068fa4 *) a);
+            func_02067f04((Unk02068fa4 *) this);
             break;
     }
 }

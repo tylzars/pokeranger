@@ -1,8 +1,12 @@
+#include "main/code_020aee8c.h"
 #include "main/code_02063534.h"
+#include "main/code_02063384.h"
+#include "main/code_02029640.h"
+#include "main/code_020d93b4.h"
+#include "main/code_0206fd84.h"
 #include "main/code_02062970.h"
 #include "main/code_02001afc.h"
 #include "main/code_02006e80.h"
-#include "main/code_0206fd84.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "main/code_020b4fb0.h"
@@ -12,7 +16,129 @@
 #include "code_020cbe2c.h"
 #include "main/code_020b44a0.h"
 
-#pragma thumb on
+InfoHpGaugePointObj::InfoHpGaugePointObj(u16 a) : InfoHpGaugeObj(a) {
+    mUnk_4c = 0x1000;
+    mUnk_50 = 0;
+    mUnk_51 = 0;
+    mUnk_52 = 0;
+}
+
+InfoHpGaugePointObj::InfoHpGaugePointObj(InfoHpGaugePointObj &a) : InfoHpGaugeObj(a) {
+    mUnk_4c = a.mUnk_4c;
+    mUnk_50 = a.mUnk_50;
+    mUnk_51 = a.mUnk_51;
+    mUnk_52 = a.mUnk_52;
+}
+
+void InfoHpGaugePointObj::vfunc_08() {
+    s32 b[4];
+    switch (mUnk_51) {
+        case 0:
+        case 1:
+            func_0202a148(this, mUnk_50);
+            break;
+        case 2:
+        case 3:
+        case 4:
+            mUnk_52 = mUnk_52 - 1;
+            if (mUnk_52 == 0) {
+                func_02029e7c(this, 0);
+                func_02029ee4(this, 1);
+                if (mUnk_51 == 4) {
+                    mUnk_51 = 5;
+                    mUnk_52 = 60;
+                } else if (mUnk_51 == 3) {
+                    mUnk_51 = 1;
+                    func_0202a148(this, mUnk_50);
+                } else {
+                    mUnk_51 = 0;
+                    func_0202a148(this, mUnk_50);
+                }
+            } else {
+                if (mUnk_52 >= 10) {
+                    mUnk_4c = mUnk_4c - 0x200;
+                    if (mUnk_4c < 0x800) {
+                        mUnk_4c = 0x800;
+                        func_0202a148(this, 2);
+                    }
+                } else {
+                    mUnk_4c = mUnk_4c + 0x200;
+                    if (mUnk_4c > 0x1000) {
+                        mUnk_4c = 0x1000;
+                    }
+                    if (mUnk_51 == 4) {
+                        func_0202a148(this, 4);
+                    } else {
+                        func_0202a148(this, mUnk_50);
+                    }
+                }
+                __clear(b, 16);
+                b[0] = mUnk_4c;
+                b[3] = mUnk_4c;
+                func_02029640(this);
+                func_0202967c(this, b);
+            }
+            break;
+        case 5:
+            mUnk_52 = mUnk_52 - 1;
+            if (mUnk_52 == 0) {
+                mUnk_51 = 0;
+                func_0202a148(this, mUnk_50);
+            }
+            break;
+    }
+}
+
+void func_020639a0(InfoHpGaugePointObj *a, int b, int c) {
+    if (a->mUnk_51 == 3) {
+        if (func_0202a140(a) != 2) {
+            func_0202a148(a, 1);
+        }
+        if (b != 0) {
+            a->mUnk_51 = 4;
+        } else {
+            a->mUnk_51 = 2;
+        }
+    }
+    if (a->mUnk_51 == 1) {
+        if (c == 0) {
+            a->mUnk_51 = 0;
+        } else {
+            a->mUnk_52 = 20;
+            if (b != 0) {
+                a->mUnk_51 = 4;
+            } else {
+                a->mUnk_51 = 2;
+            }
+            a->mUnk_4c = 0x1000;
+            func_02029e7c(a, 0x100);
+            func_02029ee4(a, 0);
+            func_0202a148(a, 4);
+        }
+    }
+    a->mUnk_50 = 1;
+}
+
+void func_02063924(InfoHpGaugePointObj *a, int b, int c) {
+    u8 s = a->mUnk_51;
+    if (s == 2 || s == 4) {
+        if (func_0202a140(a) != 2) {
+            func_0202a148(a, b);
+        }
+        a->mUnk_51 = 3;
+    } else if (s == 0 || s == 5) {
+        if (c == 0) {
+            a->mUnk_51 = 1;
+        } else {
+            a->mUnk_52 = 20;
+            a->mUnk_51 = 3;
+            a->mUnk_4c = 0x1000;
+            func_02029e7c(a, 0x100);
+            func_02029ee4(a, 0);
+        }
+    }
+    a->mUnk_50 = b;
+}
 
 static inline s32 func_02063534_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
@@ -100,4 +226,4 @@ void func_02063534(Unk02063384 *a) {
     }
 }
 
-#pragma thumb off
+inline InfoHpGaugeObj::~InfoHpGaugeObj() {}
