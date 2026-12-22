@@ -5,28 +5,28 @@
 
 #pragma thumb on
 
-s32 func_0206fab8(Unk0206fa94 *a) {
-    if (a->mUnk_04 != 0) {
-        a->mUnk_04 = a->mUnk_04 - 1;
-        return 1;
+s32 func_0206fab8(Unk0206fa94 *flyingEffects) {
+    if (flyingEffects->mArrivedCount != 0) {
+        flyingEffects->mArrivedCount = flyingEffects->mArrivedCount - 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0206fa94(Unk0206fa94 *a) {
+void func_0206fa94(Unk0206fa94 *flyingEffects) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (func_0206fc5c(&a->mUnk_08[i]) != 0) {
-            a->mUnk_04 = a->mUnk_04 + 1;
+        if (func_0206fc5c(&flyingEffects->mEffects[i]) != 0) {
+            flyingEffects->mArrivedCount = flyingEffects->mArrivedCount + 1;
         }
     }
 }
 
 Unk02048accE::Unk02048accE() {
-    data_020f4720 = mUnk_00;
+    gEffectSoundQueue = mUnk_00;
     MI_CpuFill8(this, 0, 12);
 }
 
 Unk02048accE::~Unk02048accE() {
-    data_020f4720 = 0;
+    gEffectSoundQueue = NULL;
 }

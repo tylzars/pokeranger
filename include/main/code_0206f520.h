@@ -4,4 +4,4 @@
 #include "main/code_02048acc.h"
 #include "main/code_02047210.h"
 
-void func_0206f520(Unk0206f4cc *a, Unk020519ccH *b);
+void AdvanceEffectSequences(Unk0206f4cc *pool, Unk020519ccH *system);

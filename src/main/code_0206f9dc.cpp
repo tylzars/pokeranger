@@ -4,9 +4,9 @@
 
 #pragma thumb on
 
-s32 func_0206f9dc(void *a, s32 b) {
+s32 PlayEffectSound(void *queue, s32 soundId) {
     if (func_020a5c54(data_020f4fb8) != 0) {
-        return func_020a5d28(data_020f4fb8, b);
+        return func_020a5d28(data_020f4fb8, soundId);
     }
     return 0;
 }

@@ -3,33 +3,33 @@
 
 #pragma thumb off
 
-void func_0206eefc(Unk0206a318C *a, Vec3 *b) {
-    Unk0206a318B *p;
-    int c;
-    int d;
-    c = 0;
-    d = 0;
-    p = a->mUnk_00;
-    if (p && p->mUnk_00 != 0) {
-        d = 1;
+void SetEmitterPos(Unk0206a318C *handle, Vec3 *position) {
+    Unk0206a318B *emitter;
+    BOOL isSame;
+    BOOL isUsed;
+    isSame = FALSE;
+    isUsed = FALSE;
+    emitter = handle->mUnk_00;
+    if (emitter && emitter->mUnk_00 != 0) {
+        isUsed = TRUE;
     }
-    if (d) {
-        if (p->mUnk_4c == a->mUnk_04) {
-            c = 1;
+    if (isUsed) {
+        if (emitter->mUnk_4c == handle->mUnk_04) {
+            isSame = TRUE;
         }
     }
-    if (!c) {
-        p = 0;
+    if (!isSame) {
+        emitter = NULL;
     }
-    if (p) {
-        if (func_0206e848(p->mUnk_00)) {
-            p->mUnk_04.x = b->x;
-            p->mUnk_04.y = b->y;
-            p->mUnk_04.z = b->z;
-        } else if (!func_0206e838(p->mUnk_00)) {
-            p->mUnk_04.x = b->x;
-            p->mUnk_04.y = b->y;
-            p->mUnk_04.z = b->z;
+    if (emitter) {
+        if (IsPolygonEffectId(emitter->mUnk_00)) {
+            emitter->mUnk_04.x = position->x;
+            emitter->mUnk_04.y = position->y;
+            emitter->mUnk_04.z = position->z;
+        } else if (!IsSequenceEffectId(emitter->mUnk_00)) {
+            emitter->mUnk_04.x = position->x;
+            emitter->mUnk_04.y = position->y;
+            emitter->mUnk_04.z = position->z;
         }
     }
 }

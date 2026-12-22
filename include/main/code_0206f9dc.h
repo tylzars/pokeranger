@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_0206f9dc(void *a, s32 b);
+s32 PlayEffectSound(void *queue, s32 soundId);

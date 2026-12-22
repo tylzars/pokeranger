@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-void func_0206f9cc(Unk0206fa4c *a, s32 b, s32 c) {
-    func_020a5ce0(data_020f4fb8, b);
+void StopEffectSound(Unk0206fa4c *queue, s32 playingId, s32 unused) {
+    func_020a5ce0(data_020f4fb8, playingId);
 }

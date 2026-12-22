@@ -2,27 +2,27 @@
 
 #pragma thumb off
 
-void func_0206ee10(Unk0206a318C *p, s32 q) {
-    s32 c;
-    Unk0206a318B *e;
-    s32 b = 0;
-    s32 a = 0;
-    e = p->mUnk_00;
-    if (e != 0 && e->mUnk_00 != 0) {
-        a = 1;
+void SetEmitterUniformScale(Unk0206a318C *handle, s32 scale) {
+    s32 serial;
+    Unk0206a318B *emitter;
+    BOOL isSame = FALSE;
+    BOOL isUsed = FALSE;
+    emitter = handle->mUnk_00;
+    if (emitter != NULL && emitter->mUnk_00 != 0) {
+        isUsed = TRUE;
     }
-    if (a) {
-        c = p->mUnk_04;
-        if (e->mUnk_4c == c) {
-            b = 1;
+    if (isUsed) {
+        serial = handle->mUnk_04;
+        if (emitter->mUnk_4c == serial) {
+            isSame = TRUE;
         }
     }
-    if (!b) {
-        e = 0;
+    if (!isSame) {
+        emitter = NULL;
     }
-    if (e != 0) {
-        e->mUnk_34 = q;
-        e->mUnk_36 = q;
-        e->mUnk_38 = q;
+    if (emitter != NULL) {
+        emitter->mUnk_34 = scale;
+        emitter->mUnk_36 = scale;
+        emitter->mUnk_38 = scale;
     }
 }

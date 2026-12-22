@@ -2,6 +2,6 @@
 
 #pragma thumb on
 
-void func_0206f614(u8 **p, u8 *q) {
-    *p = q;
+void SetEffectScript(u8 **slot, u8 *script) {
+    *slot = script;
 }

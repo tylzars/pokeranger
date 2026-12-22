@@ -4,9 +4,9 @@
 
 #pragma thumb off
 
-void func_0206eb08(Unk0206a318C *a, s32 b) {
-    func_0206ee10(a, b);
-    if (a->mUnk_00 != 0) {
-        SetEffectUniformScaleBySerial(a->mUnk_00->mUnk_58, a, b);
+void func_0206eb08(Unk0206a318C *handle, s32 scale) {
+    SetEmitterUniformScale(handle, scale);
+    if (handle->mUnk_00 != NULL) {
+        SetEffectUniformScaleBySerial(handle->mUnk_00->mUnk_58, handle, scale);
     }
 }

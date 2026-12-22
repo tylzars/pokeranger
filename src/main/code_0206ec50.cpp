@@ -3,23 +3,23 @@
 
 #pragma thumb off
 
-void func_0206ec50(Unk0206a318C *a, Vec3 *b) {
-    Unk0206a318B *p;
-    int c;
-    int d;
-    c = 0;
-    d = 0;
-    p = a->mUnk_00;
-    if (p && p->mUnk_00 != 0) {
-        d = 1;
+void func_0206ec50(Unk0206a318C *handle, Vec3 *point) {
+    Unk0206a318B *emitter;
+    BOOL isSame;
+    BOOL isUsed;
+    isSame = FALSE;
+    isUsed = FALSE;
+    emitter = handle->mUnk_00;
+    if (emitter && emitter->mUnk_00 != 0) {
+        isUsed = TRUE;
     }
-    if (d) {
-        if (p->mUnk_4c == a->mUnk_04) {
-            c = 1;
+    if (isUsed) {
+        if (emitter->mUnk_4c == handle->mUnk_04) {
+            isSame = TRUE;
         }
     }
-    if (!c) {
-        p = 0;
+    if (!isSame) {
+        emitter = NULL;
     }
-    func_0206e48c(p, b);
+    AimEmitterAtPoint(emitter, point);
 }

@@ -3,7 +3,7 @@
 #pragma thumb off
 
 void func_0206bc64(Unk020698d4 *manager, s32 owner) {
-    Unk020655e0B *effect = manager->mUnk_0c;
+    Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (effect->mUnk_339_0 != 0) {
             s32 ownerRef = func_02007818(&effect->mUnk_34c) ? effect->mUnk_34c : 0;

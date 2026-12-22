@@ -13,7 +13,7 @@ void SetEffectHitCallback(Unk020655e0B *effect, void (*callback)(Unk02024a4c *, 
     if (effect->mUnk_302 == 0) {
         return;
     }
-    area = func_0206e45c(effect);
+    area = GetEffectHitArea(effect);
     if (area != NULL) {
         area->mUnk_40 = callback;
     }

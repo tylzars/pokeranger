@@ -94,7 +94,7 @@ BOOL CreateJaggedBeamEffect(s32 manager, s32 effectId, Unk02003260A *owner, Vec3
         emitter->mUnk_44 = request->mUnk_3e;
         emitter->mUnk_48 = 0;
         if (request->mUnk_3c != 0xffff) {
-            func_0206e734(emitter, request);
+            PlayEmitterSound(emitter, request);
         }
         return TRUE;
     }
@@ -102,7 +102,7 @@ BOOL CreateJaggedBeamEffect(s32 manager, s32 effectId, Unk02003260A *owner, Vec3
 }
 
 void StopOwnerEffectsByIds(Unk020698d4 *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, s32 owner) {
-    Unk020698d4_N *node = manager->mUnk_0c;
+    Unk020698d4_N *node = manager->mActiveList;
 
     while (node != NULL) {
         if (node->mUnk_339_0 == 1) {
@@ -119,7 +119,7 @@ void StopOwnerEffectsByIds(Unk020698d4 *manager, s32 id0, s32 id1, s32 id2, s32 
 }
 
 BOOL StopLowPriorityEffect(Unk020698d4 *manager, u32 priority) {
-    Unk020698d4_N *node = manager->mUnk_0c;
+    Unk020698d4_N *node = manager->mActiveList;
 
     while (node != NULL) {
         if (node->mUnk_339_0 == 1 && node->mUnk_33d >= priority) {

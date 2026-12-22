@@ -6,10 +6,11 @@
 
 struct Unk02003260A;
 
+#define EFFECT_SEQUENCE_COUNT 4
 struct Unk0206f4cc {
-    /* 0x000 */ Unk0206f9a0 mUnk_00[4];
-    /* 0x0e0 */ Unk020b4f84 *mUnk_e0;
-    /* 0x0e4 */ void *mUnk_e4;
+    /* 0x000 */ EffectSequence mSequences[4];
+    /* 0x0e0 */ Unk020b4f84 *mScriptTable;
+    /* 0x0e4 */ void *mScriptFile;
 };
 
-Unk0206f9a0 *func_0206f4cc(Unk0206f4cc *a, u32 b, u8 c, u8 d, Unk02003260A *e);
+EffectSequence *StartEffectSequence(Unk0206f4cc *pool, u32 scriptId, u8 hitMask, u8 hitStrength, Unk02003260A *owner);

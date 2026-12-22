@@ -5,16 +5,16 @@
 void func_0206b41c(Unk020698d4 *manager, Unk0206a318C *handle, void (*callback)(Unk02024a4c *, Unk020655e0 *)) {
     Unk020655e0B *effect;
     u32 i;
-    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (handle->mUnk_04 == effect->mUnk_354) {
             SetEffectHitCallback(effect, callback);
         }
     }
-    for (i = 0; i < manager->mUnk_1a; i++) {
-        Unk0206e77c *emitter = &manager->mUnk_04[i];
-        if (emitter->mUnk_00 != 0) {
-            if (handle->mUnk_04 == emitter->mUnk_4c) {
-                emitter->mUnk_5c = callback;
+    for (i = 0; i < manager->mEmitterCount; i++) {
+        Unk0206e77c *emitter = &manager->mEmitters[i];
+        if (emitter->mEffectId != 0) {
+            if (handle->mUnk_04 == emitter->mSerial) {
+                emitter->mHitCallback = callback;
             }
         }
     }
@@ -23,16 +23,16 @@ void func_0206b41c(Unk020698d4 *manager, Unk0206a318C *handle, void (*callback)(
 void SetEffectViewCullBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 cull) {
     Unk020655e0B *effect;
     u32 i;
-    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (handle->mUnk_04 == effect->mUnk_354) {
             effect->mUnk_33b_6 = (u8) (cull == 0 ? 1 : 0);
         }
     }
-    for (i = 0; i < manager->mUnk_1a; i++) {
-        Unk0206e77c *emitter = &manager->mUnk_04[i];
-        if (emitter->mUnk_00 != 0) {
-            if (handle->mUnk_04 == emitter->mUnk_4c) {
-                emitter->mUnk_3e_7 = (u8) (cull == 0 ? 1 : 0);
+    for (i = 0; i < manager->mEmitterCount; i++) {
+        Unk0206e77c *emitter = &manager->mEmitters[i];
+        if (emitter->mEffectId != 0) {
+            if (handle->mUnk_04 == emitter->mSerial) {
+                emitter->mCullDisabled = (u8) (cull == 0 ? 1 : 0);
             }
         }
     }
@@ -40,7 +40,7 @@ void SetEffectViewCullBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 c
 
 Unk020655e0B *func_0206b314(Unk020698d4 *manager, Unk0206a318C *handle) {
     Unk020655e0B *effect;
-    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (handle->mUnk_04 == effect->mUnk_354) {
             manager->mUnk_14 = 1;
             return effect;

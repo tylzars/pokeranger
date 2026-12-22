@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-BOOL func_0206e808(u32 a);
+BOOL IsBillboardEffectId(u32 effectId);

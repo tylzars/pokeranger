@@ -12,46 +12,46 @@
 
 #pragma thumb on
 
-static inline u32 func_0206f56c_inline(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+static inline u32 GetEffectSeqFileBytes(FSFile *file, s32 count) {
+    return func_020b4554(file) * count;
 }
 
-static inline s32 func_0206f56c_inline2(FSFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 IsEffectSeqFileOpen(FSFile *file) {
+    return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 Unk02048accF::Unk02048accF() {
-    FSFile f;
-    Unk020b4f84 *p;
-    mUnk_e4 = 0;
-    data_020f471c = this;
-    func_020b46d8(&f, "ef/effect_sequence_csv.dat");
-    mUnk_e4 = func_020b20e8(func_0206f56c_inline(&f, 1));
-    func_020b44a0(&f, mUnk_e4, 0);
-    p = (Unk020b4f84 *) ::operator new(60);
-    if (p != 0) {
-        u32 s = func_020b4554(&f);
-        void *t = mUnk_e4;
-        func_020b5124(p);
-        func_020b5148(p, t, s);
+    FSFile file;
+    Unk020b4f84 *table;
+    mScriptFile = NULL;
+    gEffectSequencePool = this;
+    func_020b46d8(&file, "ef/effect_sequence_csv.dat");
+    mScriptFile = func_020b20e8(GetEffectSeqFileBytes(&file, 1));
+    func_020b44a0(&file, mScriptFile, 0);
+    table = (Unk020b4f84 *) ::operator new(60);
+    if (table != NULL) {
+        u32 fileSize = func_020b4554(&file);
+        void *data = mScriptFile;
+        func_020b5124(table);
+        func_020b5148(table, data, fileSize);
     }
-    mUnk_e0 = p;
-    if (func_0206f56c_inline2(&f)) {
-        FS_CloseFile(&f);
+    mScriptTable = table;
+    if (IsEffectSeqFileOpen(&file)) {
+        FS_CloseFile(&file);
     }
 }
 
 Unk02048accF::~Unk02048accF() {
-    if (mUnk_e0 != 0) {
-        ::operator delete(mUnk_e0);
+    if (mScriptTable != NULL) {
+        ::operator delete(mScriptTable);
     }
-    func_020b20b0(mUnk_e4);
-    data_020f471c = 0;
+    func_020b20b0(mScriptFile);
+    gEffectSequencePool = NULL;
 }
 
-void func_0206f520(Unk0206f4cc *a, Unk020519ccH *b) {
+void AdvanceEffectSequences(Unk0206f4cc *pool, Unk020519ccH *system) {
     u32 i;
-    for (i = 0; i < 4; i++) {
-        func_0206f618(&a->mUnk_00[i], b);
+    for (i = 0; i < EFFECT_SEQUENCE_COUNT; i++) {
+        AdvanceEffectSequence(&pool->mSequences[i], system);
     }
 }

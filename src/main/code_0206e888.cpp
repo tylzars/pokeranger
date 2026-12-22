@@ -6,126 +6,127 @@
 
 #pragma thumb off
 
-void func_0206ead0(Unk0206a318C *a, Vec3 *b) {
-    func_0206eda0(a, b);
-    if (a->mUnk_00 != 0) {
-        SetEffectScaleBySerial(a->mUnk_00->mUnk_58_p, a, b);
+// A handle outlives its emitter slot: the effects it made are still found by serial.
+void func_0206ead0(Unk0206a318C *handle, Vec3 *scale) {
+    SetEmitterScale(handle, scale);
+    if (handle->mUnk_00 != NULL) {
+        SetEffectScaleBySerial(handle->mUnk_00->mUnk_58_p, handle, scale);
     }
 }
 
-s32 func_0206ea58(Unk0206a318C *a) {
-    int c;
-    int d;
-    Unk0206a318B *p;
-    Unk0206a318B *q;
-    c = 0;
-    d = 0;
-    p = a->mUnk_00;
-    if (p && p->mUnk_00 != 0) {
-        d = 1;
+s32 func_0206ea58(Unk0206a318C *handle) {
+    BOOL isSame;
+    BOOL isUsed;
+    Unk0206a318B *emitter;
+    Unk0206a318B *liveEmitter;
+    isSame = FALSE;
+    isUsed = FALSE;
+    emitter = handle->mUnk_00;
+    if (emitter && emitter->mUnk_00 != 0) {
+        isUsed = TRUE;
     }
-    if (d) {
-        if (p->mUnk_4c == a->mUnk_04) {
-            c = 1;
+    if (isUsed) {
+        if (emitter->mUnk_4c == handle->mUnk_04) {
+            isSame = TRUE;
         }
     }
-    if (c) {
-        q = p;
+    if (isSame) {
+        liveEmitter = emitter;
     } else {
-        q = 0;
+        liveEmitter = NULL;
     }
-    if (q) {
-        return q->mUnk_34;
+    if (liveEmitter) {
+        return liveEmitter->mUnk_34;
     }
-    if (p == 0) {
+    if (emitter == NULL) {
         return 0x1000;
     }
-    return GetEffectScaleXBySerial(p->mUnk_58_p, a);
+    return GetEffectScaleXBySerial(emitter->mUnk_58_p, handle);
 }
 
-s32 func_0206e9e0(Unk0206a318C *a) {
-    int c;
-    int d;
-    Unk0206a318B *p;
-    Unk0206a318B *q;
-    c = 0;
-    d = 0;
-    p = a->mUnk_00;
-    if (p && p->mUnk_00 != 0) {
-        d = 1;
+s32 func_0206e9e0(Unk0206a318C *handle) {
+    BOOL isSame;
+    BOOL isUsed;
+    Unk0206a318B *emitter;
+    Unk0206a318B *liveEmitter;
+    isSame = FALSE;
+    isUsed = FALSE;
+    emitter = handle->mUnk_00;
+    if (emitter && emitter->mUnk_00 != 0) {
+        isUsed = TRUE;
     }
-    if (d) {
-        if (p->mUnk_4c == a->mUnk_04) {
-            c = 1;
+    if (isUsed) {
+        if (emitter->mUnk_4c == handle->mUnk_04) {
+            isSame = TRUE;
         }
     }
-    if (c) {
-        q = p;
+    if (isSame) {
+        liveEmitter = emitter;
     } else {
-        q = 0;
+        liveEmitter = NULL;
     }
-    if (q) {
-        return q->mUnk_36;
+    if (liveEmitter) {
+        return liveEmitter->mUnk_36;
     }
-    if (p == 0) {
+    if (emitter == NULL) {
         return 0x1000;
     }
-    return GetEffectScaleYBySerial(p->mUnk_58_p, a);
+    return GetEffectScaleYBySerial(emitter->mUnk_58_p, handle);
 }
 
-s32 func_0206e968(Unk0206a318C *a) {
-    int c;
-    int d;
-    Unk0206a318B *p;
-    Unk0206a318B *q;
-    c = 0;
-    d = 0;
-    p = a->mUnk_00;
-    if (p && p->mUnk_00 != 0) {
-        d = 1;
+s32 func_0206e968(Unk0206a318C *handle) {
+    BOOL isSame;
+    BOOL isUsed;
+    Unk0206a318B *emitter;
+    Unk0206a318B *liveEmitter;
+    isSame = FALSE;
+    isUsed = FALSE;
+    emitter = handle->mUnk_00;
+    if (emitter && emitter->mUnk_00 != 0) {
+        isUsed = TRUE;
     }
-    if (d) {
-        if (p->mUnk_4c == a->mUnk_04) {
-            c = 1;
+    if (isUsed) {
+        if (emitter->mUnk_4c == handle->mUnk_04) {
+            isSame = TRUE;
         }
     }
-    if (c) {
-        q = p;
+    if (isSame) {
+        liveEmitter = emitter;
     } else {
-        q = 0;
+        liveEmitter = NULL;
     }
-    if (q) {
-        return q->mUnk_38;
+    if (liveEmitter) {
+        return liveEmitter->mUnk_38;
     }
-    if (p == 0) {
+    if (emitter == NULL) {
         return 0x1000;
     }
-    return GetEffectScaleZBySerial(p->mUnk_58_p, a);
+    return GetEffectScaleZBySerial(emitter->mUnk_58_p, handle);
 }
 
-void func_0206e928(Unk0206a318C *a, s32 b) {
-    func_0206ed30(a, b);
-    if (a->mUnk_00 != 0 && a->mUnk_00->mUnk_58_p != 0) {
-        SetEffectAlphaMaxBySerial(a->mUnk_00->mUnk_58_p, a, b);
+void func_0206e928(Unk0206a318C *handle, s32 alpha) {
+    SetEmitterAlphaMax(handle, alpha);
+    if (handle->mUnk_00 != NULL && handle->mUnk_00->mUnk_58_p != NULL) {
+        SetEffectAlphaMaxBySerial(handle->mUnk_00->mUnk_58_p, handle, alpha);
     }
 }
 
-void func_0206e8f0(void *a, s32 b) {
-    Unk0206a318C *c = (Unk0206a318C *) a;
-    if (c->mUnk_00 != 0 && c->mUnk_00->mUnk_58_p != 0) {
-        SetEffectHiddenBySerial(c->mUnk_00->mUnk_58_p, c, b);
+void func_0206e8f0(void *rawHandle, s32 hidden) {
+    Unk0206a318C *handle = (Unk0206a318C *) rawHandle;
+    if (handle->mUnk_00 != NULL && handle->mUnk_00->mUnk_58_p != NULL) {
+        SetEffectHiddenBySerial(handle->mUnk_00->mUnk_58_p, handle, hidden);
     }
 }
 
-void func_0206e8b8(void *a, s32 b) {
-    Unk0206a318C *c = (Unk0206a318C *) a;
-    if (c->mUnk_00 != 0 && c->mUnk_00->mUnk_58_p != 0) {
-        SetEffectViewCullBySerial(c->mUnk_00->mUnk_58_p, c, b);
+void func_0206e8b8(void *rawHandle, s32 canCull) {
+    Unk0206a318C *handle = (Unk0206a318C *) rawHandle;
+    if (handle->mUnk_00 != NULL && handle->mUnk_00->mUnk_58_p != NULL) {
+        SetEffectViewCullBySerial(handle->mUnk_00->mUnk_58_p, handle, canCull);
     }
 }
 
-void func_0206e888(Unk0206a318C *a) {
-    if (a->mUnk_00 != 0 && a->mUnk_00->mUnk_58_p != 0) {
-        RequestEffectFinishBySerial(a->mUnk_00->mUnk_58_p, a);
+void func_0206e888(Unk0206a318C *handle) {
+    if (handle->mUnk_00 != NULL && handle->mUnk_00->mUnk_58_p != NULL) {
+        RequestEffectFinishBySerial(handle->mUnk_00->mUnk_58_p, handle);
     }
 }

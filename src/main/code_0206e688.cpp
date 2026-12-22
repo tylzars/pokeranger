@@ -4,9 +4,9 @@
 
 #pragma thumb off
 
-int func_0206e688(Vec3 *a) {
-    if (data_020f44bc == 0) {
-        return 1;
+int IsPointInCurrentView(Vec3 *point) {
+    if (data_020f44bc == NULL) {
+        return TRUE;
     }
-    return func_0206e6c0((Unk0204fe90 *) data_020f44bc->mUnk_6f2c, a);
+    return IsPointInMapView((Unk0204fe90 *) data_020f44bc->mUnk_6f2c, point);
 }

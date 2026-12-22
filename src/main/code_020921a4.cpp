@@ -353,7 +353,7 @@ void func_020922dc(Yakumono *a) {
             } else if (r1 < 1) {
                 r1 = 1;
             }
-            a->mUnk_49c.mUnk_31 = r1;
+            a->mUnk_49c.mAlpha = r1;
             func_01ffef2c(&a->mUnk_49c);
             func_020951d8(&a->mUnk_520, 0);
         } else {

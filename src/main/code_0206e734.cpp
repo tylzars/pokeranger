@@ -2,10 +2,10 @@
 
 #pragma thumb off
 
-void func_0206e734(EffectEmitterView *a, EffectReqCsvRowView *b) {
-    if (a->mUnk_41_7 == 0) {
-        a->mUnk_48 = func_0206f9dc((void *) data_020f4720, b->mUnk_3c);
+void PlayEmitterSound(EffectEmitterView *emitter, EffectReqCsvRowView *requestRow) {
+    if (emitter->mUnk_41_7 == 0) {
+        emitter->mUnk_48 = PlayEffectSound((void *) gEffectSoundQueue, requestRow->mUnk_3c);
     } else {
-        func_0206fa4c((Unk0206fa4c *) data_020f4720, b->mUnk_3c);
+        QueueEffectSound((Unk0206fa4c *) gEffectSoundQueue, requestRow->mUnk_3c);
     }
 }

@@ -84,7 +84,7 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             if (effect->mUnk_2f6_4 == 0) {
                 effect->mUnk_358 = NULL;
             } else {
-                effect->mUnk_358 = func_0206f0d0(data_020f4718, row->mColorAnimId - 1);
+                effect->mUnk_358 = StartEffectColorAnim(gEffectColorAnimPool, row->mColorAnimId - 1);
             }
             effect->mUnk_2f6_10 = request->mUnk_2d;
             effect->mUnk_2f8 = request->mUnk_04;
@@ -158,8 +158,8 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             effect->mUnk_33f_0 = emitter->mUnk_41_0;
             effect->mUnk_33f_7 = emitter->mUnk_41_7;
             effect->mUnk_33e = emitter->mUnk_40;
-            func_0206e3f8(effect, &manager->mFreeList);
-            func_0206e430(effect, &manager->mActiveList);
+            RemoveEffectFromList(effect, &manager->mFreeList);
+            AddEffectToList(effect, &manager->mActiveList);
             manager->mFreeCount--;
             effect->mUnk_364 = (Unk020655e0D *) manager;
             Unk02003260G ownerRef = emitter->mUnk_50;
@@ -185,7 +185,7 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
         }
     }
     if (emitter->mUnk_48 != 0) {
-        func_0206f9cc(data_020f4720, emitter->mUnk_48, 0);
+        StopEffectSound(gEffectSoundQueue, emitter->mUnk_48, 0);
         emitter->mUnk_48 = 0;
     }
     return NULL;

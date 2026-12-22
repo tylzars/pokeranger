@@ -6,7 +6,7 @@
 
 void func_0206bd20(Unk020698d4 *manager, s16 effectId, s32 owner) {
     Unk020655e0B *effect;
-    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         s32 ownerRef;
         if (func_02007818(&effect->mUnk_34c) != 0) {
             ownerRef = effect->mUnk_34c;

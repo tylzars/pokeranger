@@ -8,7 +8,7 @@
 #pragma thumb off
 
 void func_0206bbec(Unk020698d4 *manager, s32 effectId, s32 owner) {
-    Unk020655e0B *effect = manager->mUnk_0c;
+    Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
             s32 ownerRef = func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
@@ -26,18 +26,18 @@ void SetEffectAlphaMaxByIdOwner(Unk020698d4 *manager, s32 effectId, UnkStruct_02
     u32 i;
     s32 ownerRef;
     s32 zero = 0;
-    for (i = 0; i < manager->mUnk_1a; i++) {
+    for (i = 0; i < manager->mEmitterCount; i++) {
         u32 byteOffset = i * 96;
-        ownerWord = &((Unk0206e77c *) ((u8 *) manager->mUnk_04 + byteOffset))->mUnk_50;
+        ownerWord = &((Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset))->mUnk_50;
         ownerRef = func_02007818(ownerWord) != 0 ? *ownerWord : zero;
         if (ownerRef == (s32) owner) {
-            Unk0206e77c *emitter = (Unk0206e77c *) ((u8 *) manager->mUnk_04 + byteOffset);
-            if (effectId == emitter->mUnk_00) {
+            Unk0206e77c *emitter = (Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset);
+            if (effectId == emitter->mEffectId) {
                 emitter->mUnk_3e_0 = (u8) alpha;
             }
         }
     }
-    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
             ownerRef = func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
             if (ownerRef == (s32) owner) {
@@ -49,7 +49,7 @@ void SetEffectAlphaMaxByIdOwner(Unk020698d4 *manager, s32 effectId, UnkStruct_02
 
 Unk020655e0B *func_0206ba70(Unk020698d4 *manager, s32 effectId, s32 owner) {
     Unk020655e0B *effect;
-    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
             s32 ownerRef = func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
             if (ownerRef == owner) {
@@ -64,7 +64,7 @@ Unk020655e0B *func_0206ba70(Unk020698d4 *manager, s32 effectId, s32 owner) {
 Unk020655e0B *func_0206b9d8(Unk020698d4 *manager, s32 effectId, s32 owner) {
     s32 matches = 0;
     Unk020655e0B *effect;
-    for (effect = manager->mUnk_0c; effect != NULL; effect = effect->mUnk_360) {
+    for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
             s32 ownerRef = func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
             if (ownerRef == owner) {

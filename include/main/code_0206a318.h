@@ -61,5 +61,5 @@ typedef struct Unk0206a318C {
 } Unk0206a318C;
 
 Unk0206a318B *AllocEffectEmitter(Unk0206a318 *manager);
-void func_0206ee10(Unk0206a318C *p, s32 q);
-void func_0206f048(Unk0206a318C *p, Unk0206a318B *q);
+void SetEmitterUniformScale(Unk0206a318C *handle, s32 scale);
+void func_0206f048(Unk0206a318C *handle, Unk0206a318B *emitter);

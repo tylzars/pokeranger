@@ -17,7 +17,7 @@ void UpdateEffectHitArea(Unk020655e0B *effect) {
     s32 scale;
     if (effect->mUnk_302 != 0) {
         Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
-        area = func_0206e45c(effect);
+        area = GetEffectHitArea(effect);
         if (area != NULL) {
             area->mUnk_48 = effect->mUnk_2f8;
             area->mUnk_45 = effect->mUnk_302;

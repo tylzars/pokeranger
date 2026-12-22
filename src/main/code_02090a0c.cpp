@@ -5,34 +5,34 @@
 
 #pragma thumb off
 
-static const s32 data_020de4a0[4] = {
+static const s32 gShadowSizeDivisors[4] = {
     0x1800,
     0x2000,
     0x3000,
     0x8000,
 };
 
-Unk02090a0c *func_02090c04(Unk02090a0c *a, s32 b) {
-    a->mUnk_31 = 16;
-    a->mUnk_33 = 0;
-    func_02090a4c(a, b);
-    return a;
+Unk02090a0c *func_02090c04(Unk02090a0c *shadow, s32 size) {
+    shadow->mAlpha = SHADOW_FULL_ALPHA;
+    shadow->mUnk_33 = 0;
+    func_02090a4c(shadow, size);
+    return shadow;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-s32 func_02090bfc(void *a) {
-    return 16;
+s32 func_02090bfc(void *shadow) {
+    return SHADOW_FULL_ALPHA;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void func_02090bd4(Unk02090bd4 *a, s32 b) {
-    u32 c;
-    c = func_02090bfc(a);
-    a->mUnk_31 = (u32) (c * b) >> 5;
+void func_02090bd4(Unk02090bd4 *shadow, s32 rate) {
+    u32 fullAlpha;
+    fullAlpha = func_02090bfc(shadow);
+    shadow->mAlpha = (u32) (fullAlpha * rate) >> 5;
 }
 #pragma thumb on
 
@@ -40,45 +40,46 @@ void func_02090bd4(Unk02090bd4 *a, s32 b) {
 
 enum Unk02090a4cA { Unk02090a4cA_0 };
 
-void func_02090a4c(Unk02090a0c *a, s32 b) {
-    u32 c;
-    b = b << 1;
-    c = b >> 9;
-    if (c < 14) {
-        a->mUnk_32 = 0;
-    } else if (c < 20) {
-        a->mUnk_32 = 1;
-    } else if (c < 32) {
-        a->mUnk_32 = 2;
+// Picks the texture by size, then sets scale, offsets and quad corners.
+void func_02090a4c(Unk02090a0c *shadow, s32 size) {
+    u32 width;
+    size = size << 1;
+    width = size >> 9;
+    if (width < 14) {
+        shadow->mSizeClass = SHADOW_SIZE_SS;
+    } else if (width < 20) {
+        shadow->mSizeClass = SHADOW_SIZE_S;
+    } else if (width < 32) {
+        shadow->mSizeClass = SHADOW_SIZE_M;
     } else {
-        a->mUnk_32 = 3;
+        shadow->mSizeClass = SHADOW_SIZE_L;
     }
-    func_02090a0c(a, b);
-    Unk02090a4cA g = (Unk02090a4cA) a->mUnk_32;
-    a->mUnk_20 = func_020b63b8(&data_020f4730->mUnk_04[g]);
-    g = (Unk02090a4cA) a->mUnk_32;
-    a->mUnk_22 = func_020b63a0(&data_020f4730->mUnk_04[g]);
-    g = (Unk02090a4cA) a->mUnk_32;
-    s32 x = data_020f4730->mUnk_34[g].mUnk_00 << 5;
-    a->mUnk_24 = ((s64) x * a->mUnk_10 + 0x800) >> 12;
-    g = (Unk02090a4cA) a->mUnk_32;
-    s32 y = data_020f4730->mUnk_34[g].mUnk_01 << 5;
-    a->mUnk_28 = ((s64) y * a->mUnk_14 + 0x800) >> 12;
-    g = (Unk02090a4cA) a->mUnk_32;
-    a->mUnk_30_0 = data_020f4730->mUnk_34[g].mUnk_02;
-    g = (Unk02090a4cA) a->mUnk_32;
-    a->mUnk_30_4 = data_020f4730->mUnk_34[g].mUnk_03;
-    a->mUnk_2c = (0x1000 << a->mUnk_30_0) >> 4;
-    a->mUnk_2e = -(0x1000 << a->mUnk_30_4) >> 4;
+    SetShadowScale(shadow, size);
+    Unk02090a4cA sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    shadow->mTextureAddress = func_020b63b8(&data_020f4730->mUnk_04[sizeClass]);
+    sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    shadow->mPaletteAddress = func_020b63a0(&data_020f4730->mUnk_04[sizeClass]);
+    sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    s32 x = data_020f4730->mUnk_34[sizeClass].mUnk_00 << 5;
+    shadow->mOffsetX = ((s64) x * shadow->mScaleX + 0x800) >> 12;
+    sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    s32 y = data_020f4730->mUnk_34[sizeClass].mUnk_01 << 5;
+    shadow->mOffsetY = ((s64) y * shadow->mScaleY + 0x800) >> 12;
+    sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    shadow->mSizeShiftS = data_020f4730->mUnk_34[sizeClass].mUnk_02;
+    sizeClass = (Unk02090a4cA) shadow->mSizeClass;
+    shadow->mSizeShiftT = data_020f4730->mUnk_34[sizeClass].mUnk_03;
+    shadow->mQuadWidth = (0x1000 << shadow->mSizeShiftS) >> 4;
+    shadow->mQuadHeight = -(0x1000 << shadow->mSizeShiftT) >> 4;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void func_02090a0c(Unk02090a0c *a, s32 b) {
-    a->mUnk_00 = b;
-    a->mUnk_18 = func_020c1734(a->mUnk_00, data_020de4a0[a->mUnk_32]) << 4;
-    a->mUnk_14 = a->mUnk_18;
-    a->mUnk_10 = a->mUnk_14;
+void SetShadowScale(Unk02090a0c *shadow, s32 size) {
+    shadow->mSize = size;
+    shadow->mScaleZ = func_020c1734(shadow->mSize, gShadowSizeDivisors[shadow->mSizeClass]) << 4;
+    shadow->mScaleY = shadow->mScaleZ;
+    shadow->mScaleX = shadow->mScaleY;
 }
 #pragma thumb on

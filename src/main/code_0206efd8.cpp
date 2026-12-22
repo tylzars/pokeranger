@@ -3,23 +3,23 @@
 
 #pragma thumb off
 
-BOOL func_0206efd8(Unk0206a318C *a) {
-    int c = 0;
-    int b = 0;
-    Unk0206a318B *p = a->mUnk_00;
-    if (p && p->mUnk_00 != 0) {
-        b = 1;
+BOOL func_0206efd8(Unk0206a318C *handle) {
+    BOOL isSame = FALSE;
+    BOOL isUsed = FALSE;
+    Unk0206a318B *emitter = handle->mUnk_00;
+    if (emitter && emitter->mUnk_00 != 0) {
+        isUsed = TRUE;
     }
-    if (b) {
-        if (p->mUnk_4c == a->mUnk_04) {
-            c = 1;
+    if (isUsed) {
+        if (emitter->mUnk_4c == handle->mUnk_04) {
+            isSame = TRUE;
         }
     }
-    if (!c) {
-        if (p == 0) {
-            return 0;
+    if (!isSame) {
+        if (emitter == NULL) {
+            return FALSE;
         }
-        return IsEffectAliveBySerial(p->mUnk_58, a);
+        return IsEffectAliveBySerial(emitter->mUnk_58, handle);
     }
-    return 1;
+    return TRUE;
 }

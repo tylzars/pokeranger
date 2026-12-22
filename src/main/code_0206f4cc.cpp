@@ -4,26 +4,26 @@
 
 #pragma thumb on
 
-Unk0206f9a0 *func_0206f4cc(Unk0206f4cc *a, u32 b, u8 c, u8 d, Unk02003260A *e) {
+EffectSequence *StartEffectSequence(Unk0206f4cc *pool, u32 scriptId, u8 hitMask, u8 hitStrength, Unk02003260A *owner) {
     u32 i;
-    u8 *r;
-    Unk0206f9a0 *p;
-    Unk0206f9a0 *f;
-    f = a->mUnk_00;
+    u8 *script;
+    EffectSequence *sequence;
+    EffectSequence *sequences;
+    sequences = pool->mSequences;
     i = 0;
-    while (i < 4) {
-        if (f[i].mUnk_00 == 0) {
-            r = func_020b4f84(a->mUnk_e0, b);
-            p = &f[i];
-            p->mUnk_0d = c;
-            p->mUnk_0e = d;
-            func_02007830(&p->mUnk_30, e);
-            func_0206f614(&p->mUnk_00, r);
-            func_0206f9a0(p);
-            return p;
+    while (i < EFFECT_SEQUENCE_COUNT) {
+        if (sequences[i].mScript == NULL) {
+            script = func_020b4f84(pool->mScriptTable, scriptId);
+            sequence = &sequences[i];
+            sequence->mHitTargetMask = hitMask;
+            sequence->mHitStrength = hitStrength;
+            func_02007830(&sequence->mOwner, owner);
+            SetEffectScript(&sequence->mScript, script);
+            ResetEffectSequence(sequence);
+            return sequence;
         }
         i++;
     }
 
-    return 0;
+    return NULL;
 }

@@ -46,40 +46,40 @@ extern "C" void func_01ffef2c(void *p) {
     if (a->mUnk_33 != 0) {
         return;
     }
-    f = a->mUnk_31;
+    f = a->mAlpha;
     if (f == 0) {
         return;
     }
     if (data_020f4730 != 0 && data_020f4730->mUnk_00 != 0) {
         return;
     }
-    if (data_020f472c != f) {
+    if (gLastShadowAlpha != f) {
         reg_G3_POLYGON_ATTR = 0x130000c0 | (f << 16);
-        data_020f472c = a->mUnk_31;
+        gLastShadowAlpha = a->mAlpha;
     }
-    if (data_020f4728 != a->mUnk_20) {
-        func_01ffef2c_inline(3, 1, a->mUnk_30_0, a->mUnk_30_4, 3, 3, 1, a->mUnk_20);
-        func_01ffef2c_inline2(a->mUnk_22);
-        data_020f4728 = a->mUnk_20;
+    if (gLastShadowTexture != a->mTextureAddress) {
+        func_01ffef2c_inline(3, 1, a->mSizeShiftS, a->mSizeShiftT, 3, 3, 1, a->mTextureAddress);
+        func_01ffef2c_inline2(a->mPaletteAddress);
+        gLastShadowTexture = a->mTextureAddress;
     }
-    b = data_020f4730->mUnk_34[a->mUnk_32].mUnk_04 >> 8;
-    c = data_020f4730->mUnk_34[a->mUnk_32].mUnk_08 >> 8;
-    d = data_020f4730->mUnk_34[a->mUnk_32].mUnk_0c >> 8;
-    e = data_020f4730->mUnk_34[a->mUnk_32].mUnk_10 >> 8;
+    b = data_020f4730->mUnk_34[a->mSizeClass].mUnk_04 >> 8;
+    c = data_020f4730->mUnk_34[a->mSizeClass].mUnk_08 >> 8;
+    d = data_020f4730->mUnk_34[a->mSizeClass].mUnk_0c >> 8;
+    e = data_020f4730->mUnk_34[a->mSizeClass].mUnk_10 >> 8;
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
-    func_01ffef2c_inline3(a->mUnk_04.x + a->mUnk_24, a->mUnk_04.y - a->mUnk_28, a->mUnk_04.z);
+    func_01ffef2c_inline3(a->mUnk_04.x + a->mOffsetX, a->mUnk_04.y - a->mOffsetY, a->mUnk_04.z);
     reg_G3_MTX_MODE = 1;
-    func_01ffef2c_inline4(a->mUnk_10, a->mUnk_14, a->mUnk_18);
+    func_01ffef2c_inline4(a->mScaleX, a->mScaleY, a->mScaleZ);
     reg_G3_BEGIN_VTXS = 1;
     func_01ffef2c_inline5(d, e);
     reg_G3_VTX_10 = 0;
     func_01ffef2c_inline5(d, c);
-    func_01ffef2c_inline6(0, a->mUnk_2e);
+    func_01ffef2c_inline6(0, a->mQuadHeight);
     func_01ffef2c_inline5(b, c);
-    func_01ffef2c_inline6(a->mUnk_2c, a->mUnk_2e);
+    func_01ffef2c_inline6(a->mQuadWidth, a->mQuadHeight);
     func_01ffef2c_inline5(b, e);
-    func_01ffef2c_inline6(a->mUnk_2c, 0);
+    func_01ffef2c_inline6(a->mQuadWidth, 0);
     reg_G3_END_VTXS = 0;
     reg_G3_MTX_POP = 1;
 }

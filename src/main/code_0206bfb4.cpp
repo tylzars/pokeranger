@@ -253,7 +253,7 @@ void func_0206c508(Unk020655e0B *a) {
 
 void func_0206c440(Unk020655e0B *a, s32 b) {
     if (a->mUnk_33c == 1) {
-        if ((u32) (func_0206e634(b) - 2) <= 1) {
+        if ((u32) (GetHeadingQuadrant(b) - 2) <= 1) {
             a->mUnk_2f6_0 = 1;
             func_020021e8(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
             return;
@@ -263,7 +263,7 @@ void func_0206c440(Unk020655e0B *a, s32 b) {
         return;
     }
     if (a->mUnk_33c == 2) {
-        a->mUnk_2f6_0 = func_0206e634(b);
+        a->mUnk_2f6_0 = GetHeadingQuadrant(b);
         func_020021e8(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
     }
 }
@@ -344,7 +344,7 @@ Unk020519ccH::Unk020519ccH(s32 a, s32 b, s32 c, Unk020519ccD *d)
     mUnk_0004 = (Unk0206e77c *) __cxa_vec_new(mUnk_001a, 0x60, 0, (void (*)(void *)) func_0206c2f0, 0);
     for (j = 0; j < mUnk_001a; j++) {
         u32 o = j * 96;
-        ((Unk0206e77c *) ((u8 *) mUnk_0004 + o))->mUnk_00 = 0;
+        ((Unk0206e77c *) ((u8 *) mUnk_0004 + o))->mEffectId = 0;
     }
     if (data_020f44bc != 0) {
         mUnk_0020 = &data_020f44bc->mUnk_04;
@@ -379,8 +379,8 @@ Unk020519ccH::~Unk020519ccH() {
 void func_0206c054(Unk020519ccH *a) {
     Unk020655e0B *n;
     Unk020655e0B *v1;
-    if (data_020f471c != 0) {
-        func_0206f520(data_020f471c, a);
+    if (gEffectSequencePool != 0) {
+        AdvanceEffectSequences(gEffectSequencePool, a);
     }
     if (data_020f46b0 != 0) {
         func_020671b0(data_020f46b0);
@@ -391,12 +391,12 @@ void func_0206c054(Unk020519ccH *a) {
         AdvanceActiveEffect(n);
         if (n->mUnk_339_0 == 2) {
             n->mUnk_339_0 = 0;
-            func_0206e3f8(n, &a->mUnk_000c);
-            func_0206e430(n, &a->mUnk_0008);
+            RemoveEffectFromList(n, &a->mUnk_000c);
+            AddEffectToList(n, &a->mUnk_0008);
             a->mUnk_001e++;
         }
     }
-    func_0206fa00(data_020f4720);
+    AdvanceEffectSoundQueue(gEffectSoundQueue);
     a->mUnk_001c = 0;
 }
 

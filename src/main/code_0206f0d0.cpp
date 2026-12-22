@@ -14,213 +14,233 @@
 
 #pragma thumb on
 
-static inline u32 func_0206f130_inline(FSFile *f, s32 n) {
-    return func_020b4554(f) * n;
+#define EFFECT_ANIM_CMD_WAIT 1
+#define EFFECT_ANIM_CMD_COLOR 2
+#define EFFECT_ANIM_CMD_LEVEL 3
+#define EFFECT_ANIM_CMD_LOOP_START 4
+#define EFFECT_ANIM_CMD_LOOP_END 5
+#define EFFECT_ANIM_CMD_JUMP 6
+#define EFFECT_ANIM_CMD_END 7
+#define EFFECT_ANIM_CMD_COLOR_TARGET 8
+#define EFFECT_ANIM_CMD_LEVEL_TARGET 9
+#define EFFECT_ANIM_CMD_COLOR_FADE 10
+#define EFFECT_ANIM_CMD_LEVEL_FADE 11
+#define EFFECT_ANIM_CMD_SOUND 12
+#define EFFECT_ANIM_REPEAT 2
+#define EFFECT_ANIM_DONE 4
+#define EFFECT_ANIM_JUMPED 8
+#define EFFECT_ANIM_IN_LOOP 0x10
+#define EFFECT_ANIM_COLOR_FADING 0x20
+#define EFFECT_ANIM_LEVEL_FADING 0x40
+static inline u32 GetEffectAnimFileBytes(FSFile *file, s32 count) {
+    return func_020b4554(file) * count;
 }
 
-static inline s32 func_0206f130_inline2(FSFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 IsEffectAnimFileOpen(FSFile *file) {
+    return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-Unk0206f484 *func_0206f460(Unk0206f484 *a) {
-    a->mUnk_00 = 0;
-    a->mUnk_04 = 0;
-    a->mUnk_08 = 0;
-    func_0206f4b0(a, &data_020f4718->mUnk_08);
-    func_0206f428(a);
-    return a;
+EffectColorAnim *InitEffectColorAnim(EffectColorAnim *anim) {
+    anim->mScript = NULL;
+    anim->mNext = NULL;
+    anim->mPrev = NULL;
+    PushEffectColorAnim(anim, &gEffectColorAnimPool->mFreeList);
+    ResetEffectColorAnim(anim);
+    return anim;
 }
 
-void func_0206f428(Unk0206f484 *a) {
+void ResetEffectColorAnim(EffectColorAnim *anim) {
     u32 i;
-    a->mUnk_0c = 0;
-    a->mUnk_0e = 0;
-    a->mUnk_10 = 0;
-    a->mUnk_12 = 0;
-    a->mUnk_14 = 0;
+    anim->mCommandIndex = 0;
+    anim->mWaitTimer = 0;
+    anim->mLoopsRemaining = 0;
+    anim->mLoopStartIndex = 0;
+    anim->mFlags = 0;
     for (i = 0; i < 4; i++) {
-        a->mUnk_15[i] = 30;
-        a->mUnk_19[i] = 0;
-        a->mUnk_1d[i] = 0;
+        anim->mColor[i] = 30;
+        anim->mTargetColor[i] = 0;
+        anim->mStartColor[i] = 0;
     }
-    a->mUnk_21 = 0;
-    a->mUnk_22 = 0;
-    a->mUnk_23 = 0;
-    a->mUnk_24 = 0;
+    anim->mColorFadeFrameCount = 0;
+    anim->mLevelFadeFrameCount = 0;
+    anim->mColorFadeFrames = 0;
+    anim->mLevelFadeFrames = 0;
 }
 
-u8 func_0206f3fc(s32 a, s32 b, s32 c) {
-    s32 t;
-    u32 d;
-    d = b - c;
-    b = d * a;
-    t = b / 0x1000 + c;
-    if (t > 31) {
-        t = 31;
-    } else if (t < 0) {
-        t = 0;
+u8 BlendColorChannel(s32 ratio, s32 target, s32 start) {
+    s32 level;
+    u32 difference;
+    difference = target - start;
+    target = difference * ratio;
+    level = target / 0x1000 + start;
+    if (level > 31) {
+        level = 31;
+    } else if (level < 0) {
+        level = 0;
     }
-    return t;
+    return level;
 }
 
-s32 func_0206f1c8(Unk0206f484 *a) {
-    u8 *p;
-    s32 r;
-    if (a->mUnk_00 != 0 && (a->mUnk_14 & 5) == 0) {
-        if ((a->mUnk_14 & 0x20) != 0) {
-            a->mUnk_23 = a->mUnk_23 + 1;
-            if (a->mUnk_23 <= a->mUnk_21) {
-                r = FX_DivS32(a->mUnk_23 << 12, a->mUnk_21);
-                a->mUnk_15[0] = func_0206f3fc(r, a->mUnk_19[0], a->mUnk_1d[0]);
-                a->mUnk_15[1] = func_0206f3fc(r, a->mUnk_19[1], a->mUnk_1d[1]);
-                a->mUnk_15[2] = func_0206f3fc(r, a->mUnk_19[2], a->mUnk_1d[2]);
+// Steps the fades and script commands; FALSE on the call that ends the script.
+s32 AdvanceEffectColorAnim(EffectColorAnim *anim) {
+    u8 *command;
+    s32 ratio;
+    if (anim->mScript != NULL && (anim->mFlags & 5) == 0) {
+        if ((anim->mFlags & EFFECT_ANIM_COLOR_FADING) != 0) {
+            anim->mColorFadeFrames = anim->mColorFadeFrames + 1;
+            if (anim->mColorFadeFrames <= anim->mColorFadeFrameCount) {
+                ratio = FX_DivS32(anim->mColorFadeFrames << 12, anim->mColorFadeFrameCount);
+                anim->mColor[0] = BlendColorChannel(ratio, anim->mTargetColor[0], anim->mStartColor[0]);
+                anim->mColor[1] = BlendColorChannel(ratio, anim->mTargetColor[1], anim->mStartColor[1]);
+                anim->mColor[2] = BlendColorChannel(ratio, anim->mTargetColor[2], anim->mStartColor[2]);
             } else {
-                a->mUnk_14 &= ~0x20;
+                anim->mFlags &= ~EFFECT_ANIM_COLOR_FADING;
             }
         }
-        if ((a->mUnk_14 & 0x40) != 0) {
-            a->mUnk_24 = a->mUnk_24 + 1;
-            if (a->mUnk_24 <= a->mUnk_22) {
-                r = FX_DivS32(a->mUnk_24 << 12, a->mUnk_22);
-                a->mUnk_15[3] = func_0206f3fc(r, a->mUnk_19[3], a->mUnk_1d[3]);
+        if ((anim->mFlags & EFFECT_ANIM_LEVEL_FADING) != 0) {
+            anim->mLevelFadeFrames = anim->mLevelFadeFrames + 1;
+            if (anim->mLevelFadeFrames <= anim->mLevelFadeFrameCount) {
+                ratio = FX_DivS32(anim->mLevelFadeFrames << 12, anim->mLevelFadeFrameCount);
+                anim->mColor[3] = BlendColorChannel(ratio, anim->mTargetColor[3], anim->mStartColor[3]);
             } else {
-                a->mUnk_14 &= ~0x40;
+                anim->mFlags &= ~EFFECT_ANIM_LEVEL_FADING;
             }
         }
         for (;;) {
-            if (a->mUnk_0e != 0) {
-                a->mUnk_0e = a->mUnk_0e - 1;
+            if (anim->mWaitTimer != 0) {
+                anim->mWaitTimer = anim->mWaitTimer - 1;
                 break;
             }
-            p = a->mUnk_00 + a->mUnk_0c * 4;
-            switch (p[0]) {
-                case 1:
-                    a->mUnk_0e = p[1];
+            command = anim->mScript + anim->mCommandIndex * 4;
+            switch (command[0]) {
+                case EFFECT_ANIM_CMD_WAIT:
+                    anim->mWaitTimer = command[1];
                     break;
-                case 2:
-                    a->mUnk_15[0] = p[1];
-                    a->mUnk_15[1] = p[2];
-                    a->mUnk_15[2] = p[3];
+                case EFFECT_ANIM_CMD_COLOR:
+                    anim->mColor[0] = command[1];
+                    anim->mColor[1] = command[2];
+                    anim->mColor[2] = command[3];
                     break;
-                case 3:
-                    a->mUnk_15[3] = p[1];
+                case EFFECT_ANIM_CMD_LEVEL:
+                    anim->mColor[3] = command[1];
                     break;
-                case 4:
-                    a->mUnk_12 = a->mUnk_0c;
+                case EFFECT_ANIM_CMD_LOOP_START:
+                    anim->mLoopStartIndex = anim->mCommandIndex;
                     break;
-                case 5:
-                    if ((a->mUnk_14 & 0x10) != 0) {
-                        if (a->mUnk_10 == 1) {
-                            a->mUnk_14 &= ~0x10;
-                            a->mUnk_10 = 0;
+                case EFFECT_ANIM_CMD_LOOP_END:
+                    if ((anim->mFlags & EFFECT_ANIM_IN_LOOP) != 0) {
+                        if (anim->mLoopsRemaining == 1) {
+                            anim->mFlags &= ~EFFECT_ANIM_IN_LOOP;
+                            anim->mLoopsRemaining = 0;
                             break;
                         }
-                        if (a->mUnk_10 != 0) {
-                            a->mUnk_10 = a->mUnk_10 - 1;
+                        if (anim->mLoopsRemaining != 0) {
+                            anim->mLoopsRemaining = anim->mLoopsRemaining - 1;
                         }
-                        a->mUnk_0c = a->mUnk_12;
+                        anim->mCommandIndex = anim->mLoopStartIndex;
                     } else {
-                        a->mUnk_14 |= 0x10;
-                        a->mUnk_10 = p[1];
-                        a->mUnk_0c = a->mUnk_12;
+                        anim->mFlags |= EFFECT_ANIM_IN_LOOP;
+                        anim->mLoopsRemaining = command[1];
+                        anim->mCommandIndex = anim->mLoopStartIndex;
                     }
                     break;
-                case 6:
-                    a->mUnk_0c = p[1];
-                    a->mUnk_14 |= 8;
+                case EFFECT_ANIM_CMD_JUMP:
+                    anim->mCommandIndex = command[1];
+                    anim->mFlags |= EFFECT_ANIM_JUMPED;
                     break;
-                case 7:
-                    if ((a->mUnk_14 & 2) != 0) {
-                        a->mUnk_0c = 0;
-                        a->mUnk_14 |= 8;
+                case EFFECT_ANIM_CMD_END:
+                    if ((anim->mFlags & EFFECT_ANIM_REPEAT) != 0) {
+                        anim->mCommandIndex = 0;
+                        anim->mFlags |= EFFECT_ANIM_JUMPED;
                     } else {
-                        a->mUnk_14 |= 4;
-                        func_0206f484(a, &data_020f4718->mUnk_04);
-                        func_0206f4b0(a, &data_020f4718->mUnk_08);
-                        a->mUnk_00 = 0;
-                        return 0;
+                        anim->mFlags |= EFFECT_ANIM_DONE;
+                        RemoveEffectColorAnim(anim, &gEffectColorAnimPool->mUsedList);
+                        PushEffectColorAnim(anim, &gEffectColorAnimPool->mFreeList);
+                        anim->mScript = NULL;
+                        return FALSE;
                     }
                     break;
-                case 8:
-                    a->mUnk_1d[0] = a->mUnk_15[0];
-                    a->mUnk_1d[1] = a->mUnk_15[1];
-                    a->mUnk_1d[2] = a->mUnk_15[2];
-                    a->mUnk_19[0] = p[1];
-                    a->mUnk_19[1] = p[2];
-                    a->mUnk_19[2] = p[3];
+                case EFFECT_ANIM_CMD_COLOR_TARGET:
+                    anim->mStartColor[0] = anim->mColor[0];
+                    anim->mStartColor[1] = anim->mColor[1];
+                    anim->mStartColor[2] = anim->mColor[2];
+                    anim->mTargetColor[0] = command[1];
+                    anim->mTargetColor[1] = command[2];
+                    anim->mTargetColor[2] = command[3];
                     break;
-                case 9:
-                    a->mUnk_1d[3] = a->mUnk_15[0];
-                    a->mUnk_19[3] = p[1];
+                case EFFECT_ANIM_CMD_LEVEL_TARGET:
+                    anim->mStartColor[3] = anim->mColor[0];
+                    anim->mTargetColor[3] = command[1];
                     break;
-                case 10:
-                    a->mUnk_21 = p[1];
-                    a->mUnk_23 = 0;
-                    a->mUnk_14 |= 0x20;
+                case EFFECT_ANIM_CMD_COLOR_FADE:
+                    anim->mColorFadeFrameCount = command[1];
+                    anim->mColorFadeFrames = 0;
+                    anim->mFlags |= EFFECT_ANIM_COLOR_FADING;
                     break;
-                case 11:
-                    a->mUnk_22 = p[1];
-                    a->mUnk_24 = 0;
-                    a->mUnk_14 |= 0x40;
+                case EFFECT_ANIM_CMD_LEVEL_FADE:
+                    anim->mLevelFadeFrameCount = command[1];
+                    anim->mLevelFadeFrames = 0;
+                    anim->mFlags |= EFFECT_ANIM_LEVEL_FADING;
                     break;
-                case 12:
-                    func_0206f9dc((void *) data_020f4720, p[1]);
+                case EFFECT_ANIM_CMD_SOUND:
+                    PlayEffectSound((void *) gEffectSoundQueue, command[1]);
                     break;
             }
-            if ((a->mUnk_14 & 4) != 0) {
+            if ((anim->mFlags & EFFECT_ANIM_DONE) != 0) {
                 break;
             }
-            if ((a->mUnk_14 & 8) != 0) {
-                a->mUnk_14 &= ~8;
+            if ((anim->mFlags & EFFECT_ANIM_JUMPED) != 0) {
+                anim->mFlags &= ~EFFECT_ANIM_JUMPED;
             } else {
-                a->mUnk_0c = a->mUnk_0c + 1;
+                anim->mCommandIndex = anim->mCommandIndex + 1;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 Unk02048accJ::Unk02048accJ() {
-    FSFile f;
-    Unk020b4f84 *p;
-    mUnk_04.mUnk_00 = 0;
-    mUnk_08.mUnk_00 = 0;
-    mUnk_10 = 0;
-    data_020f4718 = this;
-    func_020b46d8(&f, "ef/effect_anim_csv.dat");
-    mUnk_10 = func_020b20e8(func_0206f130_inline(&f, 1));
-    func_020b44a0(&f, mUnk_10, 0);
-    p = (Unk020b4f84 *) ::operator new(60);
-    if (p != 0) {
-        u32 s = func_020b4554(&f);
-        void *t = mUnk_10;
-        func_020b5124(p);
-        func_020b5148(p, t, s);
+    FSFile file;
+    Unk020b4f84 *table;
+    mUsedList.mHead = NULL;
+    mFreeList.mHead = NULL;
+    mScriptFile = NULL;
+    gEffectColorAnimPool = this;
+    func_020b46d8(&file, "ef/effect_anim_csv.dat");
+    mScriptFile = func_020b20e8(GetEffectAnimFileBytes(&file, 1));
+    func_020b44a0(&file, mScriptFile, 0);
+    table = (Unk020b4f84 *) ::operator new(60);
+    if (table != NULL) {
+        u32 fileSize = func_020b4554(&file);
+        void *data = mScriptFile;
+        func_020b5124(table);
+        func_020b5148(table, data, fileSize);
     }
-    mUnk_0c = p;
-    mUnk_00 = (Unk0206f484 *) __cxa_vec_new(48, 40, 0, (void (*)(void *)) func_0206f460, 0);
-    if (func_0206f130_inline2(&f)) {
-        FS_CloseFile(&f);
+    mScriptTable = table;
+    mAnims =
+        (EffectColorAnim *) __cxa_vec_new(48, sizeof(EffectColorAnim), 0, (void (*)(void *)) InitEffectColorAnim, 0);
+    if (IsEffectAnimFileOpen(&file)) {
+        FS_CloseFile(&file);
     }
 }
 
 Unk02048accJ::~Unk02048accJ() {
-    func_020b20b0(mUnk_00);
-    if (mUnk_0c != 0) {
-        ::operator delete(mUnk_0c);
+    func_020b20b0(mAnims);
+    if (mScriptTable != NULL) {
+        ::operator delete(mScriptTable);
     }
-    func_020b20b0(mUnk_10);
-    data_020f4718 = 0;
+    func_020b20b0(mScriptFile);
+    gEffectColorAnimPool = NULL;
 }
 
-Unk0206f484 *func_0206f0d0(Unk0206f0a8 *a, s32 b) {
-    Unk0206f484 *p = a->mUnk_08.mUnk_00;
-    if (p != 0) {
-        p->mUnk_00 = func_020b4f84(a->mUnk_0c, b);
-        func_0206f428(p);
-        func_0206f484(p, &a->mUnk_08);
-        func_0206f4b0(p, &a->mUnk_04);
-        return p;
+EffectColorAnim *StartEffectColorAnim(Unk0206f0a8 *pool, s32 scriptId) {
+    EffectColorAnim *anim = pool->mFreeList.mHead;
+    if (anim != NULL) {
+        anim->mScript = func_020b4f84(pool->mScriptTable, scriptId);
+        ResetEffectColorAnim(anim);
+        RemoveEffectColorAnim(anim, &pool->mFreeList);
+        PushEffectColorAnim(anim, &pool->mUsedList);
+        return anim;
     }
-    return 0;
+    return NULL;
 }

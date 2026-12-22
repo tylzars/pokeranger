@@ -6,106 +6,109 @@
 
 #pragma thumb off
 
-s16 func_0206e66c(Vec3 *a) {
-    return func_020c1b28(-a->x, -a->z);
+// Heading of the horizontal part of a vector.
+s16 GetVectorHeading(Vec3 *vector) {
+    return func_020c1b28(-vector->x, -vector->z);
 }
 
-u8 func_0206e634(s32 a) {
-    if (a < (s32) 0xffffe6de) {
+u8 GetHeadingQuadrant(s32 heading) {
+    if (heading < (s32) 0xffffe6de) {
         return 3;
     }
-    if (a < 0) {
+    if (heading < 0) {
         return 2;
     }
-    if (a < 0x1922) {
+    if (heading < 0x1922) {
         return 1;
     }
     return 0;
 }
 
-void func_0206e5b0(Vec3 *a, s32 b) {
-    a->y = 0;
-    switch (b) {
+// Unit vector on the ground plane for a heading quadrant.
+void GetQuadrantDirection(Vec3 *direction, s32 quadrant) {
+    direction->y = 0;
+    switch (quadrant) {
         case 0:
-            a->x = 0xfffff225;
-            a->z = 0x800;
+            direction->x = 0xfffff225;
+            direction->z = 0x800;
             break;
         case 1:
-            a->x = 0xfffff225;
-            a->z = -0x800;
+            direction->x = 0xfffff225;
+            direction->z = -0x800;
             break;
         case 2:
-            a->x = 0xddb;
-            a->z = -0x800;
+            direction->x = 0xddb;
+            direction->z = -0x800;
             break;
         case 3:
-            a->x = 0xddb;
-            a->z = 0x800;
+            direction->x = 0xddb;
+            direction->z = 0x800;
             break;
     }
 }
 
-void func_0206e48c(Unk0206a318B *a, Vec3 *b) {
-    Vec3 v;
-    s32 m;
-    if (a != 0) {
-        v.x = b->x - a->mUnk_04.x;
-        v.y = 0;
-        v.z = b->z - a->mUnk_04.z;
-        if (v.x != 0 || v.z != 0) {
-            v.y = b->y - a->mUnk_04.y;
-            m = VEC_Mag(&a->mUnk_1c);
-            if (m != 0) {
-                a->mUnk_2a = FX_DivS32(VEC_Mag(&v), m);
-                VEC_Normalize(&v, &v);
-                v.x = MUL_FIXED12_ROUNDED(v.x, m);
-                v.y = MUL_FIXED12_ROUNDED(v.y, m);
-                v.z = MUL_FIXED12_ROUNDED(v.z, m);
-                a->mUnk_1c.x = v.x;
-                a->mUnk_1c.y = v.y;
-                a->mUnk_1c.z = v.z;
-                a->mUnk_30 = func_0206e66c(&v);
-                a->mUnk_3d_7 = 1;
+// Turns the emitter velocity to the point at the same speed; new effects live until they reach it.
+void AimEmitterAtPoint(Unk0206a318B *emitter, Vec3 *point) {
+    Vec3 offset;
+    s32 speed;
+    if (emitter != NULL) {
+        offset.x = point->x - emitter->mUnk_04.x;
+        offset.y = 0;
+        offset.z = point->z - emitter->mUnk_04.z;
+        if (offset.x != 0 || offset.z != 0) {
+            offset.y = point->y - emitter->mUnk_04.y;
+            speed = VEC_Mag(&emitter->mUnk_1c);
+            if (speed != 0) {
+                emitter->mUnk_2a = FX_DivS32(VEC_Mag(&offset), speed);
+                VEC_Normalize(&offset, &offset);
+                offset.x = MUL_FIXED12_ROUNDED(offset.x, speed);
+                offset.y = MUL_FIXED12_ROUNDED(offset.y, speed);
+                offset.z = MUL_FIXED12_ROUNDED(offset.z, speed);
+                emitter->mUnk_1c.x = offset.x;
+                emitter->mUnk_1c.y = offset.y;
+                emitter->mUnk_1c.z = offset.z;
+                emitter->mUnk_30 = GetVectorHeading(&offset);
+                emitter->mUnk_3d_7 = 1;
             } else {
-                a->mUnk_2a = 0;
-                a->mUnk_3d_7 = 0;
+                emitter->mUnk_2a = 0;
+                emitter->mUnk_3d_7 = 0;
             }
         }
     }
 }
 
-Unk0206e45c *func_0206e45c(Unk020655e0B *a) {
-    if (a->mUnk_364->mUnk_00 == 0) {
-        return 0;
+Unk0206e45c *GetEffectHitArea(Unk020655e0B *effect) {
+    if (effect->mUnk_364->mUnk_00 == NULL) {
+        return NULL;
     }
-    return (Unk0206e45c *) func_0206549c(a->mUnk_364->mUnk_00, a->mUnk_304);
+    return (Unk0206e45c *) func_0206549c(effect->mUnk_364->mUnk_00, effect->mUnk_304);
 }
 
-void func_0206e430(Unk020655e0B *a, Unk020655e0B **b) {
-    if (*b != 0) {
-        (*b)->mUnk_35c = a;
-        a->mUnk_360 = *b;
+void AddEffectToList(Unk020655e0B *effect, Unk020655e0B **head) {
+    if (*head != NULL) {
+        (*head)->mUnk_35c = effect;
+        effect->mUnk_360 = *head;
     } else {
-        a->mUnk_360 = 0;
+        effect->mUnk_360 = NULL;
     }
-    a->mUnk_35c = 0;
-    *b = a;
+    effect->mUnk_35c = NULL;
+    *head = effect;
 }
 
-void func_0206e3f8(Unk020655e0B *a, Unk020655e0B **b) {
-    if (a->mUnk_360 != 0) {
-        a->mUnk_360->mUnk_35c = a->mUnk_35c;
+void RemoveEffectFromList(Unk020655e0B *effect, Unk020655e0B **head) {
+    if (effect->mUnk_360 != NULL) {
+        effect->mUnk_360->mUnk_35c = effect->mUnk_35c;
     }
-    if (a->mUnk_35c != 0) {
-        a->mUnk_35c->mUnk_360 = a->mUnk_360;
+    if (effect->mUnk_35c != NULL) {
+        effect->mUnk_35c->mUnk_360 = effect->mUnk_360;
         return;
     }
-    if (*b == a) {
-        *b = a->mUnk_360;
+    if (*head == effect) {
+        *head = effect->mUnk_360;
     }
 }
 
-Unk020655e0B::Unk020655e0B(Unk020519ccH *a) {
+Unk020655e0B::Unk020655e0B(Unk020519ccH *system) {
     func_02066cec(this);
     mUnk_00_v = (Unk020655e0F *) data_020e8494;
     mUnk_2b6 = 0;
@@ -113,7 +116,7 @@ Unk020655e0B::Unk020655e0B(Unk020519ccH *a) {
     mUnk_339_0 = 0;
     mUnk_34c = 0;
     mUnk_354 = 0;
-    mUnk_358 = 0;
-    mUnk_35c = 0;
-    func_0206e430(this, &a->mUnk_0008);
+    mUnk_358 = NULL;
+    mUnk_35c = NULL;
+    AddEffectToList(this, &system->mUnk_0008);
 }

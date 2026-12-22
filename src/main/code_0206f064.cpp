@@ -5,14 +5,14 @@
 
 #pragma thumb on
 
-Unk0206f078::Unk0206f078(s32 a) {
-    EffectFileCache *p;
-    mUnk_00 = (EffectFileEntry *) func_020b20e8(a & ~3);
-    p = (EffectFileCache *) ::operator new(12);
-    if (p != 0) {
-        p = InitEffectFileCache(p, mUnk_00, a);
+Unk0206f078::Unk0206f078(s32 size) {
+    EffectFileCache *cache;
+    mUnk_00 = (EffectFileEntry *) func_020b20e8(size & ~3);
+    cache = (EffectFileCache *) ::operator new(12);
+    if (cache != NULL) {
+        cache = InitEffectFileCache(cache, mUnk_00, size);
     }
-    mUnk_04 = p;
+    mUnk_04 = cache;
 }
 
 Unk0206f078::~Unk0206f078() {

@@ -3,29 +3,29 @@
 
 #pragma thumb off
 
-void func_0206ee78(Unk0206a318C *a, Vec3 *b) {
-    int c;
-    int d;
-    Unk0206a318B *p;
-    c = 0;
-    d = 0;
-    p = a->mUnk_00;
-    if (p && p->mUnk_00 != 0) {
-        d = 1;
+void SetEmitterOffset(Unk0206a318C *handle, Vec3 *offset) {
+    BOOL isSame;
+    BOOL isUsed;
+    Unk0206a318B *emitter;
+    isSame = FALSE;
+    isUsed = FALSE;
+    emitter = handle->mUnk_00;
+    if (emitter && emitter->mUnk_00 != 0) {
+        isUsed = TRUE;
     }
-    if (d) {
-        if (p->mUnk_4c == a->mUnk_04) {
-            c = 1;
+    if (isUsed) {
+        if (emitter->mUnk_4c == handle->mUnk_04) {
+            isSame = TRUE;
         }
     }
-    if (!c) {
-        p = 0;
+    if (!isSame) {
+        emitter = NULL;
     }
-    if (p) {
-        if (func_0206e808(p->mUnk_00)) {
-            p->mUnk_10.x = b->x;
-            p->mUnk_10.y = b->y;
-            p->mUnk_10.z = b->z;
+    if (emitter) {
+        if (IsBillboardEffectId(emitter->mUnk_00)) {
+            emitter->mUnk_10.x = offset->x;
+            emitter->mUnk_10.y = offset->y;
+            emitter->mUnk_10.z = offset->z;
         }
     }
 }

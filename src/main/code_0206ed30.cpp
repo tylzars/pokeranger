@@ -2,50 +2,50 @@
 
 #pragma thumb off
 
-void func_0206eda0(Unk0206a318C *a, Vec3 *b) {
-    Unk0206a318B *p;
-    int c;
-    int d;
-    c = 0;
-    d = 0;
-    p = a->mUnk_00;
-    if (p && p->mUnk_00 != 0) {
-        d = 1;
+void SetEmitterScale(Unk0206a318C *handle, Vec3 *scale) {
+    Unk0206a318B *emitter;
+    BOOL isSame;
+    BOOL isUsed;
+    isSame = FALSE;
+    isUsed = FALSE;
+    emitter = handle->mUnk_00;
+    if (emitter && emitter->mUnk_00 != 0) {
+        isUsed = TRUE;
     }
-    if (d) {
-        if (p->mUnk_4c == a->mUnk_04) {
-            c = 1;
+    if (isUsed) {
+        if (emitter->mUnk_4c == handle->mUnk_04) {
+            isSame = TRUE;
         }
     }
-    if (!c) {
-        p = 0;
+    if (!isSame) {
+        emitter = NULL;
     }
-    if (p) {
-        p->mUnk_34 = b->x;
-        p->mUnk_36 = b->y;
-        p->mUnk_38 = b->z;
+    if (emitter) {
+        emitter->mUnk_34 = scale->x;
+        emitter->mUnk_36 = scale->y;
+        emitter->mUnk_38 = scale->z;
     }
 }
 
-void func_0206ed30(Unk0206a318C *a, s32 b) {
-    Unk0206a318B *p;
-    int c;
-    int d;
-    c = 0;
-    d = 0;
-    p = a->mUnk_00;
-    if (p && p->mUnk_00 != 0) {
-        d = 1;
+void SetEmitterAlphaMax(Unk0206a318C *handle, s32 alpha) {
+    Unk0206a318B *emitter;
+    BOOL isSame;
+    BOOL isUsed;
+    isSame = FALSE;
+    isUsed = FALSE;
+    emitter = handle->mUnk_00;
+    if (emitter && emitter->mUnk_00 != 0) {
+        isUsed = TRUE;
     }
-    if (d) {
-        if (p->mUnk_4c == a->mUnk_04) {
-            c = 1;
+    if (isUsed) {
+        if (emitter->mUnk_4c == handle->mUnk_04) {
+            isSame = TRUE;
         }
     }
-    if (!c) {
-        p = 0;
+    if (!isSame) {
+        emitter = NULL;
     }
-    if (p) {
-        p->mUnk_3e_0 = (u8) b;
+    if (emitter) {
+        emitter->mUnk_3e_0 = (u8) alpha;
     }
 }

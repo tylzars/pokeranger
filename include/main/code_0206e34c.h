@@ -32,10 +32,10 @@ public:
     virtual ~EffectControl();
 };
 
-void func_0206e3f8(Unk020655e0B *a, Unk020655e0B **b);
-void func_0206e430(Unk020655e0B *a, Unk020655e0B **b);
-Unk0206e45c *func_0206e45c(Unk020655e0B *a);
-void func_0206e48c(Unk0206a318B *a, Vec3 *b);
-void func_0206e5b0(Vec3 *a, s32 b);
-u8 func_0206e634(s32 a);
-s16 func_0206e66c(Vec3 *a);
+void RemoveEffectFromList(Unk020655e0B *effect, Unk020655e0B **head);
+void AddEffectToList(Unk020655e0B *effect, Unk020655e0B **head);
+Unk0206e45c *GetEffectHitArea(Unk020655e0B *effect);
+void AimEmitterAtPoint(Unk0206a318B *emitter, Vec3 *point);
+void GetQuadrantDirection(Vec3 *direction, s32 quadrant);
+u8 GetHeadingQuadrant(s32 heading);
+s16 GetVectorHeading(Vec3 *vector);

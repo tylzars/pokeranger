@@ -5,4 +5,4 @@
 #include "main/code_020a5c54.h"
 #include "main/code_0206fa4c.h"
 
-void func_0206f9cc(Unk0206fa4c *a, s32 b, s32 c);
+void StopEffectSound(Unk0206fa4c *queue, s32 playingId, s32 unused);

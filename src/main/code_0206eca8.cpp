@@ -3,29 +3,29 @@
 
 #pragma thumb off
 
-int func_0206eca8(Unk0206a318C *a) {
-    int b;
-    int c;
-    Unk0206a318B *p;
-    c = 0;
-    b = 0;
-    p = a->mUnk_00;
-    if (p && p->mUnk_00 != 0) {
-        b = 1;
+int IsEffectTimerZero(Unk0206a318C *handle) {
+    BOOL isUsed;
+    BOOL isSame;
+    Unk0206a318B *emitter;
+    isSame = FALSE;
+    isUsed = FALSE;
+    emitter = handle->mUnk_00;
+    if (emitter && emitter->mUnk_00 != 0) {
+        isUsed = TRUE;
     }
-    if (b) {
-        if (p->mUnk_4c == a->mUnk_04) {
-            c = 1;
+    if (isUsed) {
+        if (emitter->mUnk_4c == handle->mUnk_04) {
+            isSame = TRUE;
         }
     }
-    if (c) {
-        if (p->mUnk_28 == 0) {
-            return 1;
+    if (isSame) {
+        if (emitter->mUnk_28 == 0) {
+            return TRUE;
         }
-    } else if (p) {
-        if (GetEffectLifeBySerial(p->mUnk_58, a) == 0) {
-            return 1;
+    } else if (emitter) {
+        if (GetEffectLifeBySerial(emitter->mUnk_58, handle) == 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

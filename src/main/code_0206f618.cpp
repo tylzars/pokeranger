@@ -13,189 +13,211 @@
 
 #pragma thumb on
 
-void func_0206f998(Unk0206f9a0 *a, u8 *b) {
-    a->mUnk_06 = (s8) b[1];
+#define EFFECT_SEQ_CMD_WAIT 1
+#define EFFECT_SEQ_CMD_POSITION 2
+#define EFFECT_SEQ_CMD_EFFECT_ID 3
+#define EFFECT_SEQ_CMD_SPAWN 4
+#define EFFECT_SEQ_CMD_LOOP_START 5
+#define EFFECT_SEQ_CMD_LOOP_END 6
+#define EFFECT_SEQ_CMD_JUMP 7
+#define EFFECT_SEQ_CMD_END 8
+#define EFFECT_SEQ_CMD_VELOCITY 9
+#define EFFECT_SEQ_CMD_CLEAR_VELOCITY 10
+#define EFFECT_SEQ_CMD_AT_OWNER 11
+#define EFFECT_SEQ_CMD_AT_POSITION 12
+#define EFFECT_SEQ_CMD_ANGLE 13
+#define EFFECT_SEQ_CMD_SHAKE 14
+#define EFFECT_SEQ_CMD_SOUND 15
+#define EFFECT_SEQ_REPEAT 2
+#define EFFECT_SEQ_DONE 4
+#define EFFECT_SEQ_JUMPED 8
+#define EFFECT_SEQ_IN_LOOP 0x10
+#define EFFECT_SEQ_HAS_VELOCITY 0x20
+#define EFFECT_SEQ_USE_OWNER_POSITION 0x40
+void SetSequenceWait(EffectSequence *sequence, u8 *command) {
+    sequence->mWaitTimer = (s8) command[1];
 }
 
-void func_0206f940(Unk0206f9a0 *a, u8 *b) {
-    Vec3 v;
-    if (data_020f44bc != 0 && data_020f44bc->mUnk_6f2c != 0) {
-        v = *data_020f44bc->mUnk_6f2c->vfunc_17();
+void SetSequencePosition(EffectSequence *sequence, u8 *command) {
+    Vec3 origin;
+    if (data_020f44bc != NULL && data_020f44bc->mUnk_6f2c != NULL) {
+        origin = *data_020f44bc->mUnk_6f2c->vfunc_17();
     } else {
-        v.z = 0;
-        v.y = 0;
-        v.x = 0;
+        origin.z = 0;
+        origin.y = 0;
+        origin.x = 0;
     }
-    a->mUnk_10.x = v.x + ((s8) b[1] << 11);
-    a->mUnk_10.y = v.y + ((s8) b[2] << 11);
-    a->mUnk_10.z = v.z + ((s8) b[3] << 11);
+    sequence->mPosition.x = origin.x + ((s8) command[1] << 11);
+    sequence->mPosition.y = origin.y + ((s8) command[2] << 11);
+    sequence->mPosition.z = origin.z + ((s8) command[3] << 11);
 }
 
-void func_0206f930(Unk0206f9a0 *a, u8 *b) {
-    a->mUnk_28 = (s8) b[1] + ((s8) b[2] << 7);
+void SetSequenceEffectId(EffectSequence *sequence, u8 *command) {
+    sequence->mEffectId = (s8) command[1] + ((s8) command[2] << 7);
 }
 
-void func_0206f840(Unk0206f9a0 *a, Unk020519ccH *b) {
-    Unk02003260A *o;
-    Unk0206a318B *r;
-    Vec3 v;
-    Vec3 *v1;
-    if (func_02007818(&a->mUnk_30) != 0) {
-        o = a->mUnk_30.mUnk_00;
+void SpawnSequenceEffect(EffectSequence *sequence, Unk020519ccH *system) {
+    Unk02003260A *owner;
+    Unk0206a318B *emitter;
+    Vec3 ownerPosition;
+    Vec3 *position;
+    if (func_02007818(&sequence->mOwner) != 0) {
+        owner = sequence->mOwner.mUnk_00;
     } else {
-        o = 0;
+        owner = NULL;
     }
-    if ((a->mUnk_0c & 0x40) != 0 && o != 0) {
-        *(Unk02040480A *) &v = *(Unk02040480A *) o->vfunc_130();
-        v1 = &v;
+    if ((sequence->mFlags & EFFECT_SEQ_USE_OWNER_POSITION) != 0 && owner != NULL) {
+        *(Unk02040480A *) &ownerPosition = *(Unk02040480A *) owner->vfunc_130();
+        position = &ownerPosition;
     } else {
-        v1 = &a->mUnk_10;
+        position = &sequence->mPosition;
     }
-    if ((a->mUnk_0c & 0x20) != 0) {
-        r = func_0206a390(b, a->mUnk_28, (UnkStruct_020346f0 *) o, v1, &a->mUnk_1c, 0, 0xffff, a->mUnk_0d, a->mUnk_0e,
-                          6);
+    if ((sequence->mFlags & EFFECT_SEQ_HAS_VELOCITY) != 0) {
+        emitter = func_0206a390(system, sequence->mEffectId, (UnkStruct_020346f0 *) owner, position,
+                                &sequence->mVelocity, 0, 0xffff, sequence->mHitTargetMask, sequence->mHitStrength, 6);
     } else {
-        r = func_0206a390(b, a->mUnk_28, (UnkStruct_020346f0 *) o, v1, 0, 0, 0xffff, a->mUnk_0d, a->mUnk_0e, 6);
+        emitter = func_0206a390(system, sequence->mEffectId, (UnkStruct_020346f0 *) owner, position, 0, 0, 0xffff,
+                                sequence->mHitTargetMask, sequence->mHitStrength, 6);
     }
-    if (r != 0) {
-        r->mUnk_3e_7 = 1;
-        if (a->mUnk_2c != 0 && func_0206e848((u32) (u16) a->mUnk_28) != 0) {
-            PolygonEffect *t = func_02066ea4(data_020f46b0->mUnk_0000, r->mUnk_10.x);
-            s16 s = a->mUnk_2c;
-            if (t->mUnk_35 == 5) {
-                t->mUnk_48_h[1] = s;
+    if (emitter != NULL) {
+        emitter->mUnk_3e_7 = 1;
+        if (sequence->mEffectAngle != 0 && IsPolygonEffectId((u32) (u16) sequence->mEffectId) != 0) {
+            PolygonEffect *polygon = func_02066ea4(data_020f46b0->mUnk_0000, emitter->mUnk_10.x);
+            s16 angle = sequence->mEffectAngle;
+            if (polygon->mUnk_35 == 5) {
+                polygon->mUnk_48_h[1] = angle;
             }
         }
     }
 }
 
-void func_0206f804(Unk0206f9a0 *a, u8 *b) {
-    if ((a->mUnk_0c & 0x10) != 0) {
-        if (a->mUnk_08 == 1) {
-            a->mUnk_0c &= ~0x10;
-            a->mUnk_08 = 0;
+void EndSequenceLoop(EffectSequence *sequence, u8 *command) {
+    if ((sequence->mFlags & EFFECT_SEQ_IN_LOOP) != 0) {
+        if (sequence->mLoopsRemaining == 1) {
+            sequence->mFlags &= ~EFFECT_SEQ_IN_LOOP;
+            sequence->mLoopsRemaining = 0;
             return;
         }
-        if (a->mUnk_08 != 0) {
-            a->mUnk_08 = a->mUnk_08 - 1;
+        if (sequence->mLoopsRemaining != 0) {
+            sequence->mLoopsRemaining = sequence->mLoopsRemaining - 1;
         }
-        a->mUnk_04 = a->mUnk_0a;
+        sequence->mCommandIndex = sequence->mLoopStartIndex;
     } else {
-        a->mUnk_0c |= 0x10;
-        a->mUnk_08 = (s8) b[1];
-        a->mUnk_04 = a->mUnk_0a;
+        sequence->mFlags |= EFFECT_SEQ_IN_LOOP;
+        sequence->mLoopsRemaining = (s8) command[1];
+        sequence->mCommandIndex = sequence->mLoopStartIndex;
     }
 }
 
-void func_0206f7d8(Unk0206f9a0 *a) {
-    if ((a->mUnk_0c & 2) != 0) {
-        a->mUnk_04 = 0;
-        a->mUnk_0c |= 8;
+void EndSequence(EffectSequence *sequence) {
+    if ((sequence->mFlags & EFFECT_SEQ_REPEAT) != 0) {
+        sequence->mCommandIndex = 0;
+        sequence->mFlags |= EFFECT_SEQ_JUMPED;
     } else {
-        a->mUnk_0c |= 4;
+        sequence->mFlags |= EFFECT_SEQ_DONE;
     }
-    func_0206f614(&a->mUnk_00, 0);
+    SetEffectScript(&sequence->mScript, NULL);
 }
 
-void func_0206f7b4(Unk0206f9a0 *a, u8 *b) {
-    a->mUnk_0c |= 0x20;
-    a->mUnk_1c.x = (s8) b[1] << 9;
-    a->mUnk_1c.y = (s8) b[2] << 9;
-    a->mUnk_1c.z = (s8) b[3] << 9;
+void SetSequenceVelocity(EffectSequence *sequence, u8 *command) {
+    sequence->mFlags |= EFFECT_SEQ_HAS_VELOCITY;
+    sequence->mVelocity.x = (s8) command[1] << 9;
+    sequence->mVelocity.y = (s8) command[2] << 9;
+    sequence->mVelocity.z = (s8) command[3] << 9;
 }
 
-void func_0206f784(Unk0206f9a0 *a, u8 *b, Unk020519ccH *c) {
-    s32 d = (s8) b[1] << 1;
-    if ((s8) b[2] != 0) {
-        d += func_020b2bb8(c->mUnk_0020, (s8) b[2]) << 1;
+void SetSequenceEffectAngle(EffectSequence *sequence, u8 *command, Unk020519ccH *system) {
+    s32 angle = (s8) command[1] << 1;
+    if ((s8) command[2] != 0) {
+        angle += func_020b2bb8(system->mUnk_0020, (s8) command[2]) << 1;
     }
-    if (func_020b2bd4(c->mUnk_0020, 2) != 0) {
-        d = -d;
+    if (func_020b2bd4(system->mUnk_0020, 2) != 0) {
+        angle = -angle;
     }
-    a->mUnk_2c = d;
+    sequence->mEffectAngle = angle;
 }
 
-void func_0206f754(Unk0206f9a0 *a, u8 *b) {
-    if (data_020f44bc != 0 && data_020f44bc->mUnk_6f2c != 0) {
-        func_02065784(&data_020f44bc->mUnk_6f2c->mUnk_1948, (s8) b[1]);
+void StartSequenceShake(EffectSequence *sequence, u8 *command) {
+    if (data_020f44bc != NULL && data_020f44bc->mUnk_6f2c != NULL) {
+        func_02065784(&data_020f44bc->mUnk_6f2c->mUnk_1948, (s8) command[1]);
     }
 }
 
-void func_0206f738(Unk0206f9a0 *a, u8 *b) {
-    func_0206fa4c(data_020f4720, (s8) b[1] + ((s8) b[2] << 7));
+void QueueSequenceSound(EffectSequence *sequence, u8 *command) {
+    QueueEffectSound(gEffectSoundQueue, (s8) command[1] + ((s8) command[2] << 7));
 }
 
-void func_0206f618(Unk0206f9a0 *a, Unk020519ccH *b) {
-    u8 *p;
-    u8 *q;
-    if (a->mUnk_00 == 0) {
+void AdvanceEffectSequence(EffectSequence *sequence, Unk020519ccH *system) {
+    u8 *command;
+    u8 *flags;
+    if (sequence->mScript == NULL) {
         return;
     }
-    if ((a->mUnk_0c & 5) != 0) {
+    if ((sequence->mFlags & 5) != 0) {
         return;
     }
-    q = &a->mUnk_0c;
+    flags = &sequence->mFlags;
     for (;;) {
-        if (a->mUnk_06 != 0) {
-            a->mUnk_06 = a->mUnk_06 - 1;
+        if (sequence->mWaitTimer != 0) {
+            sequence->mWaitTimer = sequence->mWaitTimer - 1;
             return;
         }
-        p = a->mUnk_00 + a->mUnk_04 * 4;
-        switch (p[0]) {
-            case 1:
-                func_0206f998(a, p);
+        command = sequence->mScript + sequence->mCommandIndex * 4;
+        switch (command[0]) {
+            case EFFECT_SEQ_CMD_WAIT:
+                SetSequenceWait(sequence, command);
                 break;
-            case 2:
-                func_0206f940(a, p);
+            case EFFECT_SEQ_CMD_POSITION:
+                SetSequencePosition(sequence, command);
                 break;
-            case 3:
-                func_0206f930(a, p);
+            case EFFECT_SEQ_CMD_EFFECT_ID:
+                SetSequenceEffectId(sequence, command);
                 break;
-            case 4:
-                func_0206f840(a, b);
+            case EFFECT_SEQ_CMD_SPAWN:
+                SpawnSequenceEffect(sequence, system);
                 break;
-            case 5:
-                a->mUnk_0a = a->mUnk_04;
+            case EFFECT_SEQ_CMD_LOOP_START:
+                sequence->mLoopStartIndex = sequence->mCommandIndex;
                 break;
-            case 6:
-                func_0206f804(a, p);
+            case EFFECT_SEQ_CMD_LOOP_END:
+                EndSequenceLoop(sequence, command);
                 break;
-            case 7:
-                a->mUnk_04 = (s8) p[1];
-                a->mUnk_0c |= 8;
+            case EFFECT_SEQ_CMD_JUMP:
+                sequence->mCommandIndex = (s8) command[1];
+                sequence->mFlags |= EFFECT_SEQ_JUMPED;
                 break;
-            case 8:
-                func_0206f7d8(a);
+            case EFFECT_SEQ_CMD_END:
+                EndSequence(sequence);
                 return;
-            case 9:
-                func_0206f7b4(a, p);
+            case EFFECT_SEQ_CMD_VELOCITY:
+                SetSequenceVelocity(sequence, command);
                 break;
-            case 10:
-                a->mUnk_0c &= ~0x20;
+            case EFFECT_SEQ_CMD_CLEAR_VELOCITY:
+                sequence->mFlags &= ~EFFECT_SEQ_HAS_VELOCITY;
                 break;
-            case 11:
-                a->mUnk_0c |= 0x40;
+            case EFFECT_SEQ_CMD_AT_OWNER:
+                sequence->mFlags |= EFFECT_SEQ_USE_OWNER_POSITION;
                 break;
-            case 12:
-                *q &= ~0x40;
+            case EFFECT_SEQ_CMD_AT_POSITION:
+                *flags &= ~EFFECT_SEQ_USE_OWNER_POSITION;
                 break;
-            case 13:
-                func_0206f784(a, p, b);
+            case EFFECT_SEQ_CMD_ANGLE:
+                SetSequenceEffectAngle(sequence, command, system);
                 break;
-            case 14:
-                func_0206f754(a, p);
+            case EFFECT_SEQ_CMD_SHAKE:
+                StartSequenceShake(sequence, command);
                 break;
-            case 15:
-                func_0206f738(a, p);
+            case EFFECT_SEQ_CMD_SOUND:
+                QueueSequenceSound(sequence, command);
                 break;
         }
-        if ((a->mUnk_0c & 4) != 0) {
+        if ((sequence->mFlags & EFFECT_SEQ_DONE) != 0) {
             return;
         }
-        if ((a->mUnk_0c & 8) != 0) {
-            a->mUnk_0c &= ~8;
+        if ((sequence->mFlags & EFFECT_SEQ_JUMPED) != 0) {
+            sequence->mFlags &= ~EFFECT_SEQ_JUMPED;
         } else {
-            a->mUnk_04 = a->mUnk_04 + 1;
+            sequence->mCommandIndex = sequence->mCommandIndex + 1;
         }
     }
 }

@@ -9,22 +9,22 @@ void StopEffectFamilyByOwner(Unk020698d4 *manager, u16 effectId, s32 owner) {
     u32 i;
     StopOwnerEffectsByIds(manager, effectId, request->mUnk_34, request->mUnk_36, request->mUnk_38_0,
                           request->mChildEffectId, owner);
-    for (i = 0; i < manager->mUnk_1a; i++) {
+    for (i = 0; i < manager->mEmitterCount; i++) {
         u32 byteOffset = i * 96;
-        u16 slotId = *(u16 *) ((u8 *) manager->mUnk_04 + byteOffset);
-        Unk0206e77c *emitter = (Unk0206e77c *) ((u8 *) manager->mUnk_04 + byteOffset);
+        u16 slotId = *(u16 *) ((u8 *) manager->mEmitters + byteOffset);
+        Unk0206e77c *emitter = (Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset);
         if (effectId == slotId || request->mUnk_34 == slotId || request->mUnk_36 == slotId ||
             request->mUnk_38_0 == slotId || request->mChildEffectId == slotId) {
-            func_0206e77c(emitter);
+            ReleaseEffectEmitter(emitter);
         }
     }
 }
 
 void RemoveEffectEmittersByOwner(Unk020698d4 *manager, s32 owner) {
     s32 i;
-    for (i = 0; i < manager->mUnk_1a; i++) {
+    for (i = 0; i < manager->mEmitterCount; i++) {
         u32 byteOffset = i * 96;
-        s32 *ownerWord = &((Unk0206e77c *) ((u8 *) manager->mUnk_04 + byteOffset))->mUnk_50;
+        s32 *ownerWord = &((Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset))->mUnk_50;
         s32 ownerRef;
         if (func_02007818(ownerWord) != 0) {
             ownerRef = *ownerWord;
@@ -32,7 +32,7 @@ void RemoveEffectEmittersByOwner(Unk020698d4 *manager, s32 owner) {
             ownerRef = 0;
         }
         if (ownerRef == owner) {
-            func_0206e77c((Unk0206e77c *) ((u8 *) manager->mUnk_04 + byteOffset));
+            ReleaseEffectEmitter((Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset));
         }
     }
 }

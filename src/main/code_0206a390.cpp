@@ -26,7 +26,7 @@ Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *
     if (effectId == 0) {
         return NULL;
     }
-    if (func_0206e838((u16) effectId) != 0) {
+    if (IsSequenceEffectId((u16) effectId) != 0) {
         request = NULL;
         isSequence = TRUE;
     } else {
@@ -97,7 +97,7 @@ Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *
             scaled.z = MUL_FIXED12_ROUNDED(direction->z, request->mSpeed);
             direction = &scaled;
         }
-        if (func_0206e848((u32) (u16) effectId) != 0) {
+        if (IsPolygonEffectId((u32) (u16) effectId) != 0) {
             if (CreateJaggedBeamEffect((s32) managerPtr, effectId, (Unk02003260A *) owner, pos, direction, emitFrames,
                                        targetMask, (EffectEmitterView *) emitter,
                                        (EffectReqCsvRowView *) request) != 0) {
@@ -122,8 +122,8 @@ Unk0206a318B *func_0206a390(void *managerPtr, u32 effectId, UnkStruct_020346f0 *
         }
         emitter->mUnk_48 = 0;
         if (request->mUnk_3c != 0xffff) {
-            if (func_0206e688(pos) != 0) {
-                func_0206e734((EffectEmitterView *) emitter, (EffectReqCsvRowView *) request);
+            if (IsPointInCurrentView(pos) != 0) {
+                PlayEmitterSound((EffectEmitterView *) emitter, (EffectReqCsvRowView *) request);
             }
         }
         emitter->mUnk_3f = request->mPriority;

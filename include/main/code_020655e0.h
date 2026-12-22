@@ -123,7 +123,7 @@ typedef struct Unk020655e0B {
     /* 34c */ s32 mUnk_34c;
     /* 350 */ s32 mUnk_350;
     /* 354 */ s32 mUnk_354;
-    /* 358 */ Unk0206f484 *mUnk_358;
+    /* 358 */ EffectColorAnim *mUnk_358;
     /* 35c */ struct Unk020655e0B *mUnk_35c;
     /* 360 */ struct Unk020655e0B *mUnk_360;
     /* 364 */ Unk020655e0D *mUnk_364;

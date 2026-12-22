@@ -3,7 +3,7 @@
 #pragma thumb off
 
 Vec3 *GetEffectPosBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
-    Unk020655e0B *effect = manager->mUnk_0c;
+    Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_339_0 != 0) {
             return effect->mUnk_00_v->mUnk_08(effect);
@@ -14,7 +14,7 @@ Vec3 *GetEffectPosBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
 }
 
 void PlaceFollowEffectBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 *anchor) {
-    Unk020655e0B *effect = manager->mUnk_0c;
+    Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_337_4 == 9) {
             Vec3 pos = effect->mUnk_2d8;
@@ -28,7 +28,7 @@ void PlaceFollowEffectBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 
 }
 
 void SetEffectOffsetBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 *offset) {
-    Unk020655e0B *effect = manager->mUnk_0c;
+    Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {
             effect->mUnk_2d8.x = offset->x;

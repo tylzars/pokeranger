@@ -158,7 +158,7 @@ void SpawnEffectAtObject(Unk020655e0B *effect, u32 effectId, u16 targetMask) {
     UnkStruct_020346f0 *owner;
     Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
     Vec3 direction;
-    func_0206e5b0(&direction, effect->mUnk_2f6_0);
+    GetQuadrantDirection(&direction, effect->mUnk_2f6_0);
     owner = (UnkStruct_020346f0 *) (func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
     child = func_0206a390(effect->mUnk_364, effectId, owner, &pos, &direction, NULL, 0xffff, targetMask, 0, 6);
     if (child != NULL) {
@@ -176,7 +176,7 @@ void SpawnEffectAtObject(Unk020655e0B *effect, u32 effectId, u16 targetMask) {
 void FinishEffect(Unk020655e0B *effect) {
     StopActiveEffect(effect);
     if (effect->mUnk_330 != 0xffff) {
-        func_0206fa4c(data_020f4720, effect->mUnk_330);
+        QueueEffectSound(gEffectSoundQueue, effect->mUnk_330);
     }
     if (effect->mUnk_2fe != 0) {
         SpawnEffectAtObject(effect, effect->mUnk_2fe, 0);
@@ -189,7 +189,7 @@ void FinishEffect(Unk020655e0B *effect) {
 void ShiftEffectHitArea(Unk020655e0B *effect) {
     Unk0206e45c *area;
     if (effect->mUnk_302 != 0 && effect->mUnk_33a_6 != 0) {
-        area = func_0206e45c(effect);
+        area = GetEffectHitArea(effect);
         if (area != NULL) {
             Vec3 pos = area->mUnk_00;
             pos.x += effect->mUnk_2a0.mUnk_0c >> 8;
@@ -207,8 +207,8 @@ void AdvanceEffectAnimAndEnd(Unk020655e0B *effect) {
     isOver = FALSE;
     if (effect->mUnk_358 != NULL) {
         effect->mUnk_332 =
-            effect->mUnk_358->mUnk_15[0] | (effect->mUnk_358->mUnk_15[1] << 5) | (effect->mUnk_358->mUnk_15[2] << 10);
-        if (func_0206f1c8(effect->mUnk_358) == 0) {
+            effect->mUnk_358->mColor[0] | (effect->mUnk_358->mColor[1] << 5) | (effect->mUnk_358->mColor[2] << 10);
+        if (AdvanceEffectColorAnim(effect->mUnk_358) == 0) {
             effect->mUnk_358 = NULL;
         }
     }
@@ -248,7 +248,7 @@ s32 IsEffectInViewOrCull(Unk020655e0B *effect) {
         return TRUE;
     }
     Unk0204fe90 *view = (Unk0204fe90 *) data_020f44bc->mUnk_6f30;
-    if (func_0206e6c0(view, ((UnkStruct_0206cb2c *) effect)->func_v2()) != 0) {
+    if (IsPointInMapView(view, ((UnkStruct_0206cb2c *) effect)->func_v2()) != 0) {
         return TRUE;
     }
     effect->mUnk_33b_5 = TRUE;

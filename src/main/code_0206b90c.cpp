@@ -3,7 +3,7 @@
 #pragma thumb off
 
 BOOL IsEffectFinishingBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
-    Unk020655e0B *effect = manager->mUnk_0c;
+    Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_339_3 != 0) {
             return TRUE;

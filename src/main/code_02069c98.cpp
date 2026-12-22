@@ -34,7 +34,7 @@ void AdvanceEffectEmitters(void *b) {
             continue;
         }
         p->mUnk_02++;
-        if (func_0206e838(p->mUnk_00)) {
+        if (IsSequenceEffectId(p->mUnk_00)) {
             if (p->mUnk_04.x != 0) {
                 f = *(s32 *) p->mUnk_04.x != 0 ? 1 : z0;
                 if (f == 0) {
@@ -44,12 +44,12 @@ void AdvanceEffectEmitters(void *b) {
             } else {
                 p->mUnk_00 = z2;
             }
-        } else if (func_0206e848(p->mUnk_00)) {
+        } else if (IsPolygonEffectId(p->mUnk_00)) {
             o = func_02066ea4(data_020f46b0->mUnk_0000, p->mUnk_10.x);
             if (o == NULL) {
                 p->mUnk_00 = z1;
                 if (p->mUnk_48 != 0) {
-                    func_0206f9cc(data_020f4720, p->mUnk_48, z1);
+                    StopEffectSound(gEffectSoundQueue, p->mUnk_48, z1);
                 }
             } else if (o->mUnk_35 == 5) {
                 o->mUnk_3c = p->mUnk_04.x;

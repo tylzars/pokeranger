@@ -6,4 +6,4 @@
 #include "main/code_0206f9dc.h"
 #include "main/code_0206fa4c.h"
 
-void func_0206e734(EffectEmitterView *a, EffectReqCsvRowView *b);
+void PlayEmitterSound(EffectEmitterView *emitter, EffectReqCsvRowView *requestRow);

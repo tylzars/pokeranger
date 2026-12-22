@@ -2,11 +2,11 @@
 
 #pragma thumb off
 
-void func_0206f048(Unk0206a318C *p, Unk0206a318B *q) {
-    p->mUnk_00 = q;
-    if (q != 0) {
-        p->mUnk_04 = q->mUnk_4c;
+void func_0206f048(Unk0206a318C *handle, Unk0206a318B *emitter) {
+    handle->mUnk_00 = emitter;
+    if (emitter != NULL) {
+        handle->mUnk_04 = emitter->mUnk_4c;
     } else {
-        p->mUnk_04 = 0;
+        handle->mUnk_04 = 0;
     }
 }

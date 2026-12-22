@@ -3,9 +3,9 @@
 
 #pragma thumb off
 
-BOOL func_0206e808(u32 a) {
-    if (func_0206e848(a) != 0) {
-        return 0;
+BOOL IsBillboardEffectId(u32 effectId) {
+    if (IsPolygonEffectId(effectId) != 0) {
+        return FALSE;
     }
-    return func_0206e838(a) == 0;
+    return IsSequenceEffectId(effectId) == 0;
 }
