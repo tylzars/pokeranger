@@ -12,5 +12,3 @@ struct Unk02108254A {
     /* 0e */ u8 mUnk_0e;
     /* 0f */ u8 mUnk_0f;
 };
-
-s32 func_ov002_02108254(ModeField *a, s32 b, s32 c, Unk02040018E *d, s32 e, s32 f);

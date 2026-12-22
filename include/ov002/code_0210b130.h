@@ -17,6 +17,7 @@ struct Unk0210b130B {
 };
 
 struct Unk0210b130A {
+    void func_ov002_0210b130(s32 b);
     /* 0000 */ u8 pad_0000[0xec4];
     /* 0ec4 */ u8 mUnk_0ec4;
     /* 0ec5 */ u8 pad_0ec5[0x1];
@@ -46,5 +47,3 @@ struct Unk0210b130A {
     /* 1645 */ u8 pad_1645[0x803];
     /* 1e48 */ u8 mUnk_1e48;
 };
-
-void func_ov002_0210b130(Unk0210b130A *a, s32 b);

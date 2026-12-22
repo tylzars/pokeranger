@@ -509,6 +509,13 @@ public:
     void func_020475dc(Vec3 *a);
     Vec3 *func_02047634();
     void func_02047644(Vec3 *a);
+    Unk020519ccG *func_ov002_02105fd0();
+    Unk020519ccK *func_ov002_02106028();
+    u8 func_ov002_0210605c();
+    void func_ov002_02106164(s32 b);
+    void func_ov002_02106180(s32 b);
+    Unk020519ccF *func_ov002_021061b8();
+    Unk020519ccH *func_ov002_021061c4();
 
     /* 036c */ Unk020519ccU mUnk_036c;
     /* 0374 */ Unk020519ccC mUnk_0374;

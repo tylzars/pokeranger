@@ -122,6 +122,7 @@ public:
     virtual void vfunc_81();
     virtual void vfunc_82();
     virtual void vfunc_83();
+    Vec3 func_ov002_020fdbd0(Vec3 *b);
     /* 04 */ u8 mUnk_04[0x4];
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 mUnk_0c[0x31c];

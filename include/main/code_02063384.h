@@ -11,6 +11,8 @@
 struct Unk02063384 {
     Unk02063384();
     ~Unk02063384();
+    s16 func_ov002_02106134();
+    s8 func_ov002_02106140();
 
     /* 000 */ HSN::HeapExpBuf mUnk_000;
 

@@ -22,13 +22,13 @@
 #include "main/code_02001afc.h"
 #include "ov002/code_020fa3a0_ov002.h"
 
-s32 func_ov002_0210a5c8(ModeField *a, s32 b, s32 c) {
-    func_02045ae8((TPTargetMgr *) ((u8 *) a + 0x34), b, c);
+s32 ModeField::func_ov002_0210a5c8(s32 b, s32 c) {
+    func_02045ae8((TPTargetMgr *) ((u8 *) this + 0x34), b, c);
     return 1;
 }
 
-s32 func_ov002_0210a5d8(ModeField *a, s32 b, u8 c) {
-    func_02045af8((TPTargetMgr *) ((u8 *) a + 0x34), b, c);
+s32 ModeField::func_ov002_0210a5d8(s32 b, u8 c) {
+    func_02045af8((TPTargetMgr *) ((u8 *) this + 0x34), b, c);
     return 1;
 }
 
@@ -133,18 +133,18 @@ s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a) {
     return 0;
 }
 
-void func_ov002_0210a858(ModeField *a) {
+void ModeField::func_ov002_0210a858() {
     s32 e = data_020f18ac->mUnk_56e4;
     Unk020fb90c **p;
-    func_020710ec((MenuMgr *) a->mUnk_bfa8);
-    p = &a->mUnk_bfa4[e];
+    func_020710ec((MenuMgr *) mUnk_bfa8);
+    p = &mUnk_bfa4[e];
     if (*p != 0) {
-        func_ov002_021000f0(*p);
+        (*p)->func_ov002_021000f0();
     }
-    ((MapMgr *) ((u8 *) a + 0x910))->func_02047f58();
+    ((MapMgr *) ((u8 *) this + 0x910))->func_02047f58();
     if (*p != 0) {
-        func_ov002_021000ac(*p);
+        (*p)->func_ov002_021000ac();
     }
-    func_02045b4c((TPTargetMgr *) ((u8 *) a + 0x34));
-    ((UnkStruct_02063c04 *) ((u8 *) a + 0xb38c))->func_02063f3c();
+    func_02045b4c((TPTargetMgr *) ((u8 *) this + 0x34));
+    ((UnkStruct_02063c04 *) ((u8 *) this + 0xb38c))->func_02063f3c();
 }

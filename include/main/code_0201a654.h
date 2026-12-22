@@ -70,6 +70,9 @@ s32 func_0201a788(s64 a);
 s32 func_0201a7b0(s64 a);
 
 typedef struct Unk020f18b4 {
+    s32 func_ov002_02106068(s32 b);
+    s32 func_ov002_02106090();
+    s32 func_ov002_021060d0();
     /* 000 */ s16 mUnk_000;
     /* 002 */ s16 mUnk_002;
     /* 004 */ u32 mUnk_004[1];

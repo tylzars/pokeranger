@@ -231,6 +231,8 @@ public:
     int func_0204e8bc();
     void func_0204e8d4();
     void func_0204e8e0();
+    void func_ov002_020fe204();
+    void func_ov002_020fe244();
 
     /* 1aec */ s32 mUnk_1aec;
     /* 1af0 */ s16 mUnk_1af0;

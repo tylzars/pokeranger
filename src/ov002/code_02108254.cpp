@@ -1,4 +1,5 @@
 #include "ov002/code_02108254.h"
+#include "ov002/code_0210b2c0.h"
 #include "main/code_0204fef8.h"
 #include "main/code_02017b9c.h"
 #include "main/code_02015cb4.h"
@@ -41,7 +42,7 @@ static inline Unk02017a30 *func_ov002_02108254_inline3(u32 b) {
     return &data_020f18ac->mUnk_60dc[b];
 }
 
-s32 func_ov002_02108254(ModeField *a, s32 b, s32 c, Unk02040018E *d, s32 e, s32 f) {
+s32 ModeField::func_ov002_02108254(s32 b, s32 c, Unk02040018E *d, s32 e, s32 f) {
     s32 i;
     s32 n;
     s32 r;

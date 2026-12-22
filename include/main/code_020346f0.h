@@ -21,6 +21,7 @@ struct Unk0203f27cB;
 
 struct Unk02092d04E;
 class UnkStruct_020346f0;
+struct Yakumono;
 struct Unk02044bd4;
 
 struct Unk020346f0D {
@@ -426,6 +427,13 @@ public:
     void func_0203515c(Vec3 *p);
     void func_02035230(Vec3 *p);
     void func_0203526c(Vec3 *p);
+    void func_ov002_020fdb6c(Yakumono *b);
+    Vec3 func_ov002_020fdb98(Yakumono *b);
+    s32 func_ov002_02105fc0();
+    UnkStruct_020346f0 *func_ov002_02105fdc();
+    s32 func_ov002_02105fec();
+    u8 func_ov002_0210619c();
+    UnkStruct_020346f0 *func_ov002_021061a8();
 
     /* 04 */ u8 mUnk_04[0x4];
     /* 08 */ s32 mUnk_08;
