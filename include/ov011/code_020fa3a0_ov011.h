@@ -5,10 +5,6 @@
 #include "ov011/code_020fb030.h"
 #include "main/code_020b7ac8.h"
 
-extern u8 data_ov011_020fb0a4[];
-extern u8 data_ov011_020fb4c4[];
-extern u16 data_ov011_020fb060[];
-
 void func_ov011_020fabc4();
 
 struct UnkStruct_020fb6e0 {
@@ -18,8 +14,6 @@ struct UnkStruct_020fb6e0 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
-extern UnkStruct_020fb6e0 *data_ov011_020fb6e0;
 
 class UnkStruct_020fada8 {
 public:
