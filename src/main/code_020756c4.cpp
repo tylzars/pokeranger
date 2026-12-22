@@ -53,7 +53,7 @@ static inline Unk02096248B *func_020756c4_inline4(UnkStruct_020e89dc *e) {
     u32 n;
     const char *u;
     s32 s;
-    Unk02096248B *r = (Unk02096248B *) ::operator new(12);
+    Unk02096248B *r = new Unk02096248B;
     if (r != 0) {
         u8 b = e->mUnk_0d;
         s = e->mUnk_08;

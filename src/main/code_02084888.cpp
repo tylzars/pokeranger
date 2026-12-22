@@ -92,7 +92,7 @@ static inline Unk020f4fd0 *func_02084888_inline2(s32 m, s32 n, s32 o, s32 z) {
                 break;
             }
         }
-        r = (Unk02096248B *) ::operator new(12);
+        r = new Unk02096248B;
         if (r != 0) {
             u8 b = e->mUnk_0d;
             s = e->mUnk_08;
@@ -138,7 +138,7 @@ static inline Unk020f4fd0 *func_02084af8_inline2() {
                 break;
             }
         }
-        r = (Unk02096248B *) ::operator new(12);
+        r = new Unk02096248B;
         if (r != 0) {
             u8 b = e->mUnk_0d;
             s = e->mUnk_08;

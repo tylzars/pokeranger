@@ -289,7 +289,7 @@ Unk02096248B *func_02097440(Unk02096248B **a, s32 b) {
                 break;
             }
         }
-        r = (Unk02096248B *) ::operator new(12);
+        r = new Unk02096248B;
         if (r != 0) {
             u8 d = e->mUnk_0d;
             const char *s = e->mUnk_08;

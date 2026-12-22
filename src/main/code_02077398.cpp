@@ -138,7 +138,7 @@ static inline Unk020f4fd0 *func_0207e270_inline3() {
                 break;
             }
         }
-        r = (Unk02096248B *) ::operator new(12);
+        r = new Unk02096248B;
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s = e->mUnk_08;
@@ -1702,7 +1702,7 @@ static inline Unk020f4fd0 *func_0207b7c0_inline2() {
                 break;
             }
         }
-        r = (Unk02096248B *) ::operator new(12);
+        r = new Unk02096248B;
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s = e->mUnk_08;
@@ -2211,7 +2211,7 @@ static inline Unk020f4fd0 *func_0207b038_inline2() {
                 break;
             }
         }
-        r = (Unk02096248B *) ::operator new(12);
+        r = new Unk02096248B;
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s = e->mUnk_08;
@@ -2362,7 +2362,7 @@ static inline Unk02096248B *func_0207acdc_inline3(UnkStruct_020e89dc *e) {
     u32 n;
     const char *u;
     s32 s;
-    Unk02096248B *r = (Unk02096248B *) ::operator new(12);
+    Unk02096248B *r = new Unk02096248B;
     if (r != 0) {
         u8 a = e->mUnk_0d;
         s = e->mUnk_08;
@@ -3232,7 +3232,7 @@ static inline Unk02096248B *func_0207932c_inline3(UnkStruct_020e89dc *e) {
     u32 n;
     const char *u;
     s32 s;
-    Unk02096248B *r = (Unk02096248B *) ::operator new(12);
+    Unk02096248B *r = new Unk02096248B;
     if (r != 0) {
         u8 a = e->mUnk_0d;
         s = e->mUnk_08;
@@ -3498,7 +3498,7 @@ static inline Unk020f4fd0 *func_02078df0_inline2() {
                 break;
             }
         }
-        r = (Unk02096248B *) ::operator new(12);
+        r = new Unk02096248B;
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s = e->mUnk_08;

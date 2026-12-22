@@ -418,7 +418,7 @@ static inline Unk020f4fd0 *func_02073eb8_inline2() {
                 break;
             }
         }
-        r = (Unk02096248B *) ::operator new(12);
+        r = new Unk02096248B;
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s = e->mUnk_08;
