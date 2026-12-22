@@ -1436,6 +1436,7 @@ alias func_02006984 _ZN11ControlTurn7func_v2Ei 0
 alias func_02006c08 _Z13func_02006c08P9Character 0
 alias func_02006d54 _ZN9BillboardD0Ev 0
 alias func_02006d90 _ZN9Billboard8vfunc_08Ev 0
+alias _ZN9Billboard8vfunc_0cEv func_01ff838c 0
 alias func_02006d94 _ZN9BillboardD1Ev 0
 alias func_02006e10 _Z13func_02006e10P11Unk02006e80P12Unk02007048B 0
 alias func_02006fc0 _Z13func_02006fc0P11Unk02006fc8 0
@@ -5656,7 +5657,6 @@ alias func_ov005_020fca00 _ZN19NameselectSetString16NameselectCursorD1Ev 0
 alias func_ov005_020fca30 _ZN19NameselectSetString16NameselectCursorC1EP12Unk02007048B 0
 alias func_ov005_020fcab0 _Z19func_ov005_020fcab0P19NameselectSetString 0
 alias _Z19func_ov013_02106b24P18UnkStruct_0210600ciii _ZN13CommuCharCtrl9CommuChar19func_ov013_02106b24Eiii 0
-alias _ZN13ModeCommuInitC2Ev _ZN13ModeCommuInitC1Ev 0
 alias func_ov013_02103cf8 _ZN9ModeCommuC1Ev 0
 alias _Z19func_ov015_02109608v _Z19func_ov015_02109608j 0
 alias func_ov015_021099b8 _Z19func_ov015_021099b8P15WirelessMessage 0
@@ -5895,7 +5895,6 @@ alias func_ov012_020faca4 _ZN15ModeCheckSystemC1Ev 0
 alias func_ov012_020fad90 _ZN19ModeCheckSystemInitC2Ev 0
 alias func_ov012_020faefc _ZN19ModeCheckSystemInitD1Ev 0
 alias func_ov012_020faf10 _ZN19ModeCheckSystemInitD0Ev 0
-alias func_ov013_02104588 _ZN13ModeCommuInitC1Ev 0
 alias func_ov013_021048b0 _ZN14CommuSetString14CommuCursorSubD0Ev 0
 alias func_ov013_021048cc _ZN14CommuSetString14CommuCursorSubD1Ev 0
 alias func_ov013_021048e0 _ZN14CommuSetString14CommuCursorSubC1EPh 0
@@ -6407,3 +6406,4 @@ alias _ZN10CollCommon7vfunc_7Ev _Z13func_0200253cv 1
 alias data_020f1154 _ZTVN3HSN9CameraStdE 8
 alias data_020f1164 _ZTVN3HSN6CameraE 8
 alias data_020e4be8 _ZTV11ZSortCamera 8
+alias func_ov013_02104588 _ZN13ModeCommuInitC2Ev 0

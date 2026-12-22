@@ -74,8 +74,6 @@ inline EffectFadeBase::~EffectFadeBase() {}
 
 inline DistselectPlayer::~DistselectPlayer() {}
 
-inline ModeDistselectInit::~ModeDistselectInit() {}
-
 inline void EffectFadeBase::func_v6() {
     func_020669e0(this);
 }

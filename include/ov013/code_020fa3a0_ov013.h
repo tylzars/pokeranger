@@ -4,92 +4,7 @@
 #include "main/code_020295fc.h"
 #include "main/code_0202ad04.h"
 #include "main/code_0206facc.h"
-
-class CommuAntennaObj : public Obj {
-public:
-    static void operator delete(void *a) {
-        ::operator delete(a);
-    }
-    CommuAntennaObj(u16 a) : Obj(a) {
-        mUnk_4c = 0;
-        mUnk_4d = 0;
-    }
-    virtual ~CommuAntennaObj() {}
-    void func_ov013_02106eb8(u8 a);
-    virtual void vfunc_08();
-
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 mUnk_4d;
-};
-
-inline BgMgrBase::~BgMgrBase() {}
-
-inline BgMgr::~BgMgr() {
-    data_020f3988 = 0;
-}
-
-#include "ov015/code_02108400.h"
-
-struct Unk0210922c;
-
-struct Unk020fa500B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unk0210922c {
-    /* 0x00 */ Unk0210a210B mUnk_00;
-    /* 0x04 */ u16 *mUnk_04;
-    /* 0x08 */ u16 *mUnk_08;
-};
-
-#include "main/code_0201f150.h"
-
-void func_ov013_02106f20(u32 a);
-
-class ModeCommuInit : public Mode {
-public:
-    ModeCommuInit();
-    virtual ~ModeCommuInit();
-};
-
-#include "main/code_0206fd84.h"
-
-class UnkStruct_0208e818B : public UnkStruct_0208e818 {
-public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
-    }
-};
-
-struct Unk021075d0 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-};
-
-#include "main/code_02096248.h"
-#include "main/code_020b44a0.h"
-#include "main/code_020b45b8.h"
-#include "main/code_020b46d8.h"
-#include "file_archive_access_7.h"
-#include "main/code_02003260.h"
-
-#include "sound_archive_load.h"
-
-static inline u32 func_ov013_02101c6c_inline(FSFile *f, s32 n) {
-    return (((func_020b4554(f) >> 2) + 1) << 2) * n;
-}
-
-struct Unk021074ac {
-    /* 00 */ const char *mUnk_00;
-    /* 04 */ const char *mUnk_04;
-};
-
-#include "main/code_02007048.h"
-
-class Unk020519ccH;
+#include "main/code_02020470.h"
 
 class CommuSetString {
 public:
@@ -121,6 +36,12 @@ public:
     virtual ~CommuCursorSub();
 };
 
+#include "main/code_0208fc40.h"
+#include "main/code_0206fd84.h"
+#include "main/code_02007048.h"
+
+struct Unk02007048B;
+
 class CommuSetString::CommuCursor : public Billboard {
 public:
     static void *operator new(unsigned long a) {
@@ -140,31 +61,70 @@ public:
     /* 2b8 */ u8 mUnk_2b8;
 };
 
-void func_ov013_02104878();
-void func_ov013_02104890(Obj *a, s8 b, s32 c, s32 d);
-
-#include "main/code_020b7ac8.h"
-
-class UnkStruct_021048b0 {
+class CommuAntennaObj : public Obj {
 public:
-    UnkStruct_021048b0(u8 a);
-    ~UnkStruct_021048b0();
-    void func_ov013_02104b64();
-    s32 func_ov013_02104b70(u16 *a, s32 b, s32 c);
-    void func_ov013_02104df8();
+    static void operator delete(void *a) {
+        ::operator delete(a);
+    }
+    CommuAntennaObj(u16 a) : Obj(a) {
+        mUnk_4c = 0;
+        mUnk_4d = 0;
+    }
+    virtual ~CommuAntennaObj() {}
+    void func_ov013_02106eb8(u8 a);
+    virtual void vfunc_08();
 
-    /* 00 */ UnkStruct_020b7ac8 mUnk_00;
-    /* 10 */ CommuSetString::CommuCursor *mUnk_10;
-    /* 14 */ CommuSetString::CommuCursorSub *mUnk_14;
-    /* 18 */ CommuSetString::CommuCursorSub *mUnk_18;
-    /* 1c */ CommuSetString::CommuCursorSub *mUnk_1c;
-    /* 20 */ void *mUnk_20;
-    /* 24 */ void *mUnk_24;
-    /* 28 */ s8 mUnk_28;
-    /* 29 */ s8 mUnk_29;
-    /* 2a */ u8 mUnk_2a;
-    /* 2b */ u8 mUnk_2b;
-    /* 2c */ s8 mUnk_2c;
+    /* 4c */ u8 mUnk_4c;
+    /* 4d */ u8 mUnk_4d;
+};
+
+inline BgMgrBase::~BgMgrBase() {}
+
+inline BgMgr::~BgMgr() {
+    data_020f3988 = 0;
+}
+
+class CommuCharCtrl::CommuChar : public Billboard {
+public:
+    CommuChar(s32 a);
+    virtual ~CommuChar();
+    void func_ov013_02106b00(s32 a);
+    void func_ov013_02106bc0(s8 a);
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+    void func_ov013_02106be8();
+    void func_ov013_02106c2c();
+    s32 func_ov013_02106a84(s32 a, s32 b);
+    void func_ov013_02106b24(s32 b, s32 c, s32 d);
+
+    /* 2b0 */ void *mUnk_2b0;
+    /* 2b4 */ Unk02007048B *mUnk_2b4[9];
+    /* 2d8 */ s32 mUnk_2d8;
+    /* 2dc */ s32 mUnk_2dc;
+    /* 2e0 */ s32 mUnk_2e0;
+    /* 2e4 */ s32 mUnk_2e4;
+    /* 2e8 */ u8 mUnk_2e8;
+    /* 2e9 */ u8 mUnk_2e9;
+    /* 2ea */ u8 mUnk_2ea;
+};
+
+class CommuMachineCtrl::CommuMachine : public Billboard {
+public:
+    CommuMachine(s32 a);
+    virtual ~CommuMachine();
+    void func_ov013_02105d88(s32 a, s32 b);
+    void func_ov013_02105ef4(s32 a);
+    void func_ov013_02105f08(s8 a);
+    void func_ov013_02105f34();
+    void func_ov013_02105f6c();
+
+    /* 2b0 */ void *mUnk_2b0;
+    /* 2b4 */ Unk02007048B *mUnk_2b4[2];
+    /* 2bc */ s32 mUnk_2bc;
+    /* 2c0 */ s32 mUnk_2c0;
+    /* 2c4 */ u8 mUnk_2c4;
+    /* 2c5 */ u8 mUnk_2c5;
 };
 
 class CommuScrollBarCtrl : public ScrollBarBase {
@@ -198,6 +158,86 @@ public:
 
     /* 1c */ void *mUnk_1c;
     /* 20 */ CommuArrowObj *mUnk_20[4];
+};
+
+#include "ov015/code_02108400.h"
+
+struct Unk0210922c;
+
+struct Unk020fa500B {
+    /* 00 */ u8 pad_00[0x10];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+};
+
+struct Unk0210922c {
+    /* 0x00 */ Unk0210a210B mUnk_00;
+    /* 0x04 */ u16 *mUnk_04;
+    /* 0x08 */ u16 *mUnk_08;
+};
+
+#include "main/code_0201f150.h"
+
+void func_ov013_02106f20(u32 a);
+
+class UnkStruct_0208e818B : public UnkStruct_0208e818 {
+public:
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+};
+
+struct Unk021075d0 {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+};
+
+#include "main/code_02096248.h"
+#include "main/code_020b44a0.h"
+#include "main/code_020b45b8.h"
+#include "main/code_020b46d8.h"
+#include "file_archive_access_7.h"
+#include "main/code_02003260.h"
+
+#include "sound_archive_load.h"
+
+static inline u32 func_ov013_02101c6c_inline(FSFile *f, s32 n) {
+    return (((func_020b4554(f) >> 2) + 1) << 2) * n;
+}
+
+struct Unk021074ac {
+    /* 00 */ const char *mUnk_00;
+    /* 04 */ const char *mUnk_04;
+};
+
+class Unk020519ccH;
+
+void func_ov013_02104878();
+void func_ov013_02104890(Obj *a, s8 b, s32 c, s32 d);
+
+#include "main/code_020b7ac8.h"
+
+class UnkStruct_021048b0 {
+public:
+    UnkStruct_021048b0(u8 a);
+    ~UnkStruct_021048b0();
+    void func_ov013_02104b64();
+    s32 func_ov013_02104b70(u16 *a, s32 b, s32 c);
+    void func_ov013_02104df8();
+
+    /* 00 */ UnkStruct_020b7ac8 mUnk_00;
+    /* 10 */ CommuSetString::CommuCursor *mUnk_10;
+    /* 14 */ CommuSetString::CommuCursorSub *mUnk_14;
+    /* 18 */ CommuSetString::CommuCursorSub *mUnk_18;
+    /* 1c */ CommuSetString::CommuCursorSub *mUnk_1c;
+    /* 20 */ void *mUnk_20;
+    /* 24 */ void *mUnk_24;
+    /* 28 */ s8 mUnk_28;
+    /* 29 */ s8 mUnk_29;
+    /* 2a */ u8 mUnk_2a;
+    /* 2b */ u8 mUnk_2b;
+    /* 2c */ s8 mUnk_2c;
 };
 
 struct Unk02007048B;
@@ -267,24 +307,6 @@ public:
     /* 305 */ u8 mUnk_305;
 };
 
-class CommuMachineCtrl::CommuMachine : public Billboard {
-public:
-    CommuMachine(s32 a);
-    virtual ~CommuMachine();
-    void func_ov013_02105d88(s32 a, s32 b);
-    void func_ov013_02105ef4(s32 a);
-    void func_ov013_02105f08(s8 a);
-    void func_ov013_02105f34();
-    void func_ov013_02105f6c();
-
-    /* 2b0 */ void *mUnk_2b0;
-    /* 2b4 */ Unk02007048B *mUnk_2b4[2];
-    /* 2bc */ s32 mUnk_2bc;
-    /* 2c0 */ s32 mUnk_2c0;
-    /* 2c4 */ u8 mUnk_2c4;
-    /* 2c5 */ u8 mUnk_2c5;
-};
-
 class UnkStruct_02105e88 {
 public:
     UnkStruct_02105e88();
@@ -315,29 +337,9 @@ public:
     /* 0e */ u8 mUnk_0e[2];
 };
 
-class CommuCharCtrl::CommuChar : public Billboard {
+class ModeCommuInit : public Mode {
 public:
-    CommuChar(s32 a);
-    virtual ~CommuChar();
-    void func_ov013_02106b00(s32 a);
-    void func_ov013_02106bc0(s8 a);
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
-    }
-    void func_ov013_02106be8();
-    void func_ov013_02106c2c();
-    s32 func_ov013_02106a84(s32 a, s32 b);
-    void func_ov013_02106b24(s32 b, s32 c, s32 d);
-
-    /* 2b0 */ void *mUnk_2b0;
-    /* 2b4 */ Unk02007048B *mUnk_2b4[9];
-    /* 2d8 */ s32 mUnk_2d8;
-    /* 2dc */ s32 mUnk_2dc;
-    /* 2e0 */ s32 mUnk_2e0;
-    /* 2e4 */ s32 mUnk_2e4;
-    /* 2e8 */ u8 mUnk_2e8;
-    /* 2e9 */ u8 mUnk_2e9;
-    /* 2ea */ u8 mUnk_2ea;
+    ModeCommuInit();
 };
 
 class ModeCommu;

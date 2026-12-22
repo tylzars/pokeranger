@@ -7243,20 +7243,20 @@ data_020e8590 kind:data(any) addr:0x020e8590
 data_020e8598 kind:data(any) addr:0x020e8598
 data_020e85a0 kind:data(any) addr:0x020e85a0
 data_020e85a8 kind:data(any) addr:0x020e85a8
-data_020e85b0 kind:data(any) addr:0x020e85b0
+_ZTI13ScrollBarBase kind:data(any) addr:0x020e85b0
 data_020e85b8 kind:data(any) addr:0x020e85b8
 data_020e85c0 kind:data(any) addr:0x020e85c0
 data_020e85c8 kind:data(any) addr:0x020e85c8
 data_020e85d0 kind:data(any) addr:0x020e85d0
 data_020e85dc kind:data(any) addr:0x020e85dc
 data_020e85e8 kind:data(any) addr:0x020e85e8
-data_020e85f4 kind:data(any) addr:0x020e85f4
+_ZTS8TouchObj kind:data(any) addr:0x020e85f4
 data_020e8600 kind:data(any) addr:0x020e8600
 data_020e860c kind:data(any) addr:0x020e860c
 _ZTS8MenuBase kind:data(any) addr:0x020e8618
 data_020e8624 kind:data(any) addr:0x020e8624
 data_020e8630 kind:data(any) addr:0x020e8630
-data_020e863c kind:data(any) addr:0x020e863c
+_ZTI8TouchObj kind:data(any) addr:0x020e863c
 data_020e8648 kind:data(any) addr:0x020e8648
 data_020e8654 kind:data(any) addr:0x020e8654
 data_020e8660 kind:data(any) addr:0x020e8660
@@ -7286,7 +7286,7 @@ data_020e8774 kind:data(any) addr:0x020e8774
 data_020e8780 kind:data(any) addr:0x020e8780
 data_020e878c kind:data(any) addr:0x020e878c
 data_020e8798 kind:data(any) addr:0x020e8798
-data_020e87a4 kind:data(any) addr:0x020e87a4
+_ZTIN13ScrollBarBase8ArrowObjE kind:data(any) addr:0x020e87a4
 data_020e87b0 kind:data(any) addr:0x020e87b0
 data_020e87bc kind:data(any) addr:0x020e87bc
 data_020e87c8 kind:data(any) addr:0x020e87c8
@@ -7313,7 +7313,7 @@ data_020e88ec kind:data(any) addr:0x020e88ec
 data_020e88fc kind:data(any) addr:0x020e88fc
 data_020e890c kind:data(any) addr:0x020e890c
 data_020e891c kind:data(any) addr:0x020e891c
-data_020e892c kind:data(any) addr:0x020e892c
+_ZTS13ScrollBarBase kind:data(any) addr:0x020e892c
 data_020e893c kind:data(any) addr:0x020e893c
 data_020e894c kind:data(any) addr:0x020e894c
 data_020e895c kind:data(any) addr:0x020e895c
@@ -7387,7 +7387,7 @@ data_020e8ee8 kind:data(any) addr:0x020e8ee8
 data_020e8f04 kind:data(any) addr:0x020e8f04
 data_020e8f20 kind:data(any) addr:0x020e8f20
 data_020e8f3c kind:data(any) addr:0x020e8f3c
-data_020e8f58 kind:data(any) addr:0x020e8f58
+_ZTSN13ScrollBarBase8ArrowObjE kind:data(any) addr:0x020e8f58
 data_020e8f7c kind:data(any) addr:0x020e8f7c
 data_020e8f98 kind:data(any) addr:0x020e8f98
 data_020e8fb4 kind:data(any) addr:0x020e8fb4
@@ -7396,6 +7396,7 @@ _ZTV12Unk0208e19cA kind:data(any) addr:0x020e8fe4
 data_020e8fec kind:data(any) addr:0x020e8fec
 _ZTVN13ScrollBarBase8ArrowObjE kind:data(any) addr:0x020e9000
 data_020e9008 kind:data(any) addr:0x020e9008
+_ZTV13SubTextureObj kind:data(any) addr:0x020e901c
 data_020e9024 kind:data(any) addr:0x020e9024
 _ZTV8TouchObj kind:data(any) addr:0x020e9038
 data_020e9040 kind:data(any) addr:0x020e9040
@@ -7616,6 +7617,7 @@ data_020eb778 kind:data(any) addr:0x020eb778
 data_020eb798 kind:data(any) addr:0x020eb798
 _ZTV8MenuBase kind:data(any) addr:0x020eb7b0
 data_020eb7b8 kind:data(any) addr:0x020eb7b8
+_ZTV13ScrollBarBase kind:data(any) addr:0x020eb820
 data_020eb828 kind:data(any) addr:0x020eb828
 _ZTV14TouchShadowObj kind:data(any) addr:0x020eb840
 data_020eb848 kind:data(any) addr:0x020eb848

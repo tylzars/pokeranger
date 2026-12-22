@@ -78,20 +78,15 @@
 
 #pragma thumb on
 
-static const Unk020fd690 data_ov005_020fd690 = {0xc00, -0xc00, -0x1000, 0x1000};
-
-static u32 data_ov005_020fd6c0[] = {0xce0010};
-static Unk020fd6c4 data_ov005_020fd6c4[] = {{"mainmenu/charmake_eisuu.dat", "charmake_eisuuDesc"}};
-static Unk020fd6e4 data_ov005_020fd6e4[] = {{175, 189, 3}, {271, 285, 3}};
-static u16 data_ov005_020fd760[] = {0x184, 0x196, 0x19c, 0x1a4, 0x1b6, 0x1bc, 0};
-static UnkStruct_020e89dc data_ov005_020fd780[] = {{0, "font10x11.dat", (s32) "ptbl10x11.dat", 10, 14}};
 static u32 data_ov005_020fd8d4[] = {0xce0006, 0xce0007, 0xce0008, 0xce0009, 0xce000a, 0xce000b, 0xce000c, 0xce000d};
-static char data_ov005_020fdd84[] = "standObjDesc";
-static char data_ov005_020fdd94[] = "menubg/menu_toumei.dat";
-static char data_ov005_020fddac[] = "menu_toumeiDesc";
 static Unk020fd6e4 data_ov005_020fd8f4[] = {
     {139, 162, 2}, {164, 169, 2}, {175, 189, 3}, {235, 258, 2}, {260, 265, 2}, {271, 285, 3},
 };
+static UnkStruct_020e89dc data_ov005_020fd780[] = {{0, "font10x11.dat", (s32) "ptbl10x11.dat", 10, 14}};
+static u32 data_ov005_020fd6c0[] = {0xce0010};
+static Unk020fd6e4 data_ov005_020fd6e4[] = {{175, 189, 3}, {271, 285, 3}};
+static u16 data_ov005_020fd760[] = {0x184, 0x196, 0x19c, 0x1a4, 0x1b6, 0x1bc, 0};
+static const Unk020fd690 data_ov005_020fd690 = {0xc00, -0xc00, -0x1000, 0x1000};
 
 static inline s32 func_020fcac8_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
@@ -137,7 +132,7 @@ NameselectPlayer::NameselectPlayer(u8 a) : mUnk_2b0(0) {
     func_020b44a0(&f, mUnk_2b0, 0);
     DC_FlushRange(mUnk_2b0, func_020b4554(&f));
     func_020b5148(&u, mUnk_2b0, func_020b4554(&f));
-    func_020070c8(this, (Unk02007048B *) func_020b4fb0(&u, data_ov005_020fdd84));
+    func_020070c8(this, (Unk02007048B *) func_020b4fb0(&u, "standObjDesc"));
     if (func_020fcac8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -174,7 +169,7 @@ NameselectPlayerS::NameselectPlayerS(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2c8(
     func_020b44a0(&f, mUnk_2b0, 0);
     DC_FlushRange(mUnk_2b0, func_020b4554(&f));
     func_020b5148(&u, mUnk_2b0, func_020b4554(&f));
-    mUnk_2d0[0] = (Unk02007048B *) func_020b4fb0(&u, data_ov005_020fdd84);
+    mUnk_2d0[0] = (Unk02007048B *) func_020b4fb0(&u, "standObjDesc");
     mUnk_2d0[1] = (Unk02007048B *) func_020b4fb0(&u, "stand2ObjDesc");
     mUnk_2d0[2] = (Unk02007048B *) func_020b4fb0(&u, "poseObjDesc");
     mUnk_2d0[3] = (Unk02007048B *) func_020b4fb0(&u, "pose_koObjDesc");
@@ -193,8 +188,6 @@ NameselectPlayerS::~NameselectPlayerS() {
         func_020b20b0(mUnk_2b0);
     }
 }
-
-NameselectPlayerS::SubEffect::~SubEffect() {}
 
 void func_ov005_020fd190(NameselectPlayerS *a) {
     func_01ff8b04(a);
@@ -264,7 +257,7 @@ NameselectSetString::NameselectSetString(s32 a) {
     func_020b44a0(&f, mUnk_1c, 0);
     DC_FlushRange(mUnk_1c, func_020b4554(&f));
     func_020b5148(&u, mUnk_1c, func_020b4554(&f));
-    t = (Unk02007048B *) func_020b4fb0(&u, data_ov005_020fdd84);
+    t = (Unk02007048B *) func_020b4fb0(&u, "standObjDesc");
     mUnk_10 = new NameselectSetString::NameselectCursor(t);
     mUnk_14 = new NameselectSetString::NameselectCursor(t);
     mUnk_18 = new NameselectSetString::NameselectCursor(t);
@@ -535,8 +528,6 @@ ModeNameselectInit::ModeNameselectInit() {
     func_020b1074(1, func_ov005_020fc8d8);
 }
 
-inline ModeNameselectInit::~ModeNameselectInit() {}
-
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
@@ -598,7 +589,7 @@ ModeNameselect::ModeNameselect()
     func_020b44a0(&f, mUnk_11ec, 0);
     DC_FlushRange(mUnk_11ec, func_020b4554(&f));
     func_020b5148(&u, mUnk_11ec, func_020b4554(&f));
-    x = (Unk0202ba08B *) func_020b4fb0(&u, data_ov005_020fdd84);
+    x = (Unk0202ba08B *) func_020b4fb0(&u, "standObjDesc");
     mUnk_11f0 = new Obj(32);
     func_0202a088(mUnk_11f0, (s32) x, 2, 1);
     func_0202a148(mUnk_11f0, 0);
@@ -610,7 +601,7 @@ ModeNameselect::ModeNameselect()
     func_020b44a0(&f, mUnk_11f4, 0);
     DC_FlushRange(mUnk_11f4, func_020b4554(&f));
     func_020b5148(&u, mUnk_11f4, func_020b4554(&f));
-    x = (Unk0202ba08B *) func_020b4fb0(&u, data_ov005_020fdd84);
+    x = (Unk0202ba08B *) func_020b4fb0(&u, "standObjDesc");
     mUnk_11f8 = new Obj(32);
     func_0202a088(mUnk_11f8, (s32) x, 1, 1);
     func_0202a148(mUnk_11f8, 0);
@@ -929,8 +920,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     MessageWindow *q = mUnk_109c;
     q->mUnk_f4 = 0;
     q->mUnk_f6 = 0;
-    Unk0209a610B c = {1, 7, 0};
-    func_02097e5c(mUnk_109c, c);
+    func_02097e5c(mUnk_109c, (Unk0209a610B){1, 7, 0});
     mUnk_109c->func_v0();
     func_02097ed8(mUnk_109c, 0);
     mUnk_10c8.mUnk_40 = 2;
@@ -957,6 +947,8 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     func_ov005_020fd08c(mUnk_1128, 0);
     func_020202dc(this, 10);
 }
+
+static Unk020fd6c4 data_ov005_020fd6c4[] = {{"mainmenu/charmake_eisuu.dat", "charmake_eisuuDesc"}};
 
 MenuNameselectInput::~MenuNameselectInput() {
     if (func_02098a3c(data_020f4754, mUnk_109c) != 0) {
@@ -1044,8 +1036,7 @@ s32 MenuNameselectInput::func_v2() {
                 mUnk_109c->func_v0();
                 if (mUnk_112e[0] != 0) {
                     func_02099e3c(mUnk_109c, (s32) mUnk_112e);
-                    Unk0209a610B c = {1, 7, 0};
-                    func_02097e5c(mUnk_109c, c);
+                    func_02097e5c(mUnk_109c, (Unk0209a610B){1, 7, 0});
                 }
                 mUnk_112c = 600;
             }
@@ -1089,12 +1080,12 @@ void MenuNameselectInput::func_ov005_020fadd4(s32 a) {
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (mUnk_1044 == 0) {
-        func_020b45b8(&f, data_ov005_020fdd94);
+        func_020b45b8(&f, "menubg/menu_toumei.dat");
         mUnk_1044 = func_020b20e8(func_020fcac8_inline2(&f, 1));
         func_020b44a0(&f, mUnk_1044, 0);
         DC_FlushRange(mUnk_1044, func_020b4554(&f));
         func_020b5148(&u, mUnk_1044, func_020b4554(&f));
-        p = (Unk0202ba08B *) func_020b4fb0(&u, data_ov005_020fddac);
+        p = (Unk0202ba08B *) func_020b4fb0(&u, "menu_toumeiDesc");
         func_0202b6f4((Unk0202ba08 *) &mUnk_104c, 0x800);
         func_0202b688((Unk0202ba08 *) &mUnk_104c, pad_0042);
         func_0202b5c8((Unk0202ba08 *) &mUnk_104c, 2, 0x2c00, 32, 0x800);
@@ -1262,12 +1253,12 @@ void MenuNameselectConfirm::func_ov005_020fa6fc() {
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (mUnk_1044 == 0) {
-        func_020b45b8(&f, data_ov005_020fdd94);
+        func_020b45b8(&f, "menubg/menu_toumei.dat");
         mUnk_1044 = func_020b20e8(func_020fcac8_inline2(&f, 1));
         func_020b44a0(&f, mUnk_1044, 0);
         DC_FlushRange(mUnk_1044, func_020b4554(&f));
         func_020b5148(&u, mUnk_1044, func_020b4554(&f));
-        p = (Unk0202ba08B *) func_020b4fb0(&u, data_ov005_020fddac);
+        p = (Unk0202ba08B *) func_020b4fb0(&u, "menu_toumeiDesc");
         func_0202b6f4((Unk0202ba08 *) &mUnk_104c, 0x800);
         func_0202b688((Unk0202ba08 *) &mUnk_104c, pad_0042);
         func_0202b5c8((Unk0202ba08 *) &mUnk_104c, 2, 0x2c00, 32, 0x800);
@@ -1324,7 +1315,7 @@ MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &a) : MenuNamesele
     func_020b44a0(&f, mUnk_1640, 0);
     DC_FlushRange(mUnk_1640, func_020b4554(&f));
     func_020b5148(&u, mUnk_1640, func_020b4554(&f));
-    x = (s32) func_020b4fb0(&u, data_ov005_020fdd84);
+    x = (s32) func_020b4fb0(&u, "standObjDesc");
     mUnk_1644 = new Obj(64);
     func_0202a088(mUnk_1644, x, 1, 1);
     func_0202a148(mUnk_1644, 0);
@@ -1386,11 +1377,11 @@ void MenuNameselectFinish::func_v4() {
     mUnk_1660 = 1;
 }
 
+void MenuNameselectBase::func_v3() {}
+
 s32 MenuNameselectFinish::func_v6() {
     return 34;
 }
-
-void MenuNameselectBase::func_v3() {}
 
 s32 MenuNameselectConfirm::func_v6() {
     return 33;
@@ -1400,7 +1391,7 @@ s32 MenuNameselectInput::func_v6() {
     return 32;
 }
 
-s32 MenuNameselectFirst::func_v6() {
+inline s32 MenuNameselectFirst::func_v6() {
     return 31;
 }
 

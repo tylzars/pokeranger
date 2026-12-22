@@ -29,6 +29,7 @@ struct Billboard : public ZSort {
     Billboard(Unk02007048B *b);
     virtual ~Billboard();
     virtual Vec3 *vfunc_08();
+    virtual void vfunc_0c();
 
     /* 0x030 */ Unk02007048B *mUnk_30;
     /* 0x034 */ Unk020b60f8B *mUnk_34;

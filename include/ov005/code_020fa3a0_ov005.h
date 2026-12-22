@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02007354.h"
+#include "main/code_0201f034.h"
 #include "main/code_02007048.h"
 #include "main/code_0201f150.h"
 #include "main/code_020b7ac8.h"
@@ -15,6 +17,62 @@
 #include "main/code_0206fd84.h"
 #include "main/code_0202ad04.h"
 #include "main/code_02007340.h"
+#include "main/code_02053f40.h"
+
+class NameselectPlayer : public Billboard {
+public:
+    NameselectPlayer(u8 a);
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+    static void operator delete(void *a) {
+        ::operator delete(a);
+    }
+    virtual ~NameselectPlayer();
+
+    /* 2b0 */ void *mUnk_2b0;
+};
+
+void func_ov005_020fd468(NameselectPlayer *a);
+void func_ov005_020fd4a0(NameselectPlayer *a);
+
+class NameselectPlayerS : public Billboard {
+public:
+    class SubEffect : public Billboard {
+    public:
+        static void *operator new(unsigned long a) {
+            return ::operator new(a);
+        }
+        static void operator delete(void *a) {
+            ::operator delete(a);
+        }
+        SubEffect(Unk02007048B *a);
+        virtual ~SubEffect() {}
+    };
+
+    NameselectPlayerS(u8 a);
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+    static void operator delete(void *a) {
+        ::operator delete(a);
+    }
+    virtual ~NameselectPlayerS();
+
+    /* 2b0 */ void *mUnk_2b0;
+    /* 2b4 */ SubEffect *mUnk_2b4;
+    /* 2b8 */ UnkStruct_020b7ac8 mUnk_2b8;
+    /* 2c8 */ s32 mUnk_2c8;
+    /* 2cc */ s8 mUnk_2cc;
+    /* 2cd */ u8 mUnk_2cd;
+    /* 2ce */ u8 pad_2ce[0x2];
+    /* 2d0 */ Unk02007048B *mUnk_2d0[4];
+};
+
+void func_ov005_020fd03c(NameselectPlayerS::SubEffect *a);
+void func_ov005_020fd08c(NameselectPlayerS *a, s32 b);
+void func_ov005_020fd148(NameselectPlayerS *a);
+void func_ov005_020fd190(NameselectPlayerS *a);
 
 class NameselectSetString {
 public:
@@ -58,97 +116,17 @@ public:
 void func_ov005_020fcab0(NameselectSetString *a);
 s32 func_ov005_020fcac8(NameselectSetString *a, u16 *b);
 
-class NameselectPlayerS : public Billboard {
-public:
-    class SubEffect : public Billboard {
-    public:
-        static void *operator new(unsigned long a) {
-            return ::operator new(a);
-        }
-        static void operator delete(void *a) {
-            ::operator delete(a);
-        }
-        SubEffect(Unk02007048B *a);
-        virtual ~SubEffect();
-    };
-
-    NameselectPlayerS(u8 a);
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
-    }
-    static void operator delete(void *a) {
-        ::operator delete(a);
-    }
-    virtual ~NameselectPlayerS();
-
-    /* 2b0 */ void *mUnk_2b0;
-    /* 2b4 */ SubEffect *mUnk_2b4;
-    /* 2b8 */ UnkStruct_020b7ac8 mUnk_2b8;
-    /* 2c8 */ s32 mUnk_2c8;
-    /* 2cc */ s8 mUnk_2cc;
-    /* 2cd */ u8 mUnk_2cd;
-    /* 2ce */ u8 pad_2ce[0x2];
-    /* 2d0 */ Unk02007048B *mUnk_2d0[4];
-};
-
-void func_ov005_020fd03c(NameselectPlayerS::SubEffect *a);
-void func_ov005_020fd08c(NameselectPlayerS *a, s32 b);
-void func_ov005_020fd148(NameselectPlayerS *a);
-void func_ov005_020fd190(NameselectPlayerS *a);
-
-class NameselectPlayer : public Billboard {
-public:
-    NameselectPlayer(u8 a);
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
-    }
-    static void operator delete(void *a) {
-        ::operator delete(a);
-    }
-    virtual ~NameselectPlayer();
-
-    /* 2b0 */ void *mUnk_2b0;
-};
-
-void func_ov005_020fd468(NameselectPlayer *a);
-void func_ov005_020fd4a0(NameselectPlayer *a);
-
 class ModeNameselectInit : public Mode {
 public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
     ModeNameselectInit();
-    virtual ~ModeNameselectInit();
 };
 
 struct Unk020700dc;
 
 void func_ov005_020fc8d8();
-
-class MenuNameselectBase : public MenuBase {
-public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
-    }
-    MenuNameselectBase(const Unk020737c8D &a);
-    virtual ~MenuNameselectBase();
-    virtual s32 func_v2();
-    virtual void func_v3();
-    virtual s32 func_v26() = 0;
-
-    void func_ov005_020fb75c();
-
-    /* 0042 */ u8 pad_0042[0x2];
-    /* 0044 */ u32 mUnk_0044[0x160];
-    /* 05c4 */ Unk02096248 mUnk_05c4;
-    /* 05e8 */ u8 mUnk_05e8[0x800];
-    /* 0de8 */ u8 mUnk_0de8[0x800];
-    /* 15e8 */ void *mUnk_15e8;
-    /* 15ec */ void *mUnk_15ec;
-    /* 15f0 */ Bg mUnk_15f0;
-    /* 1618 */ Bg mUnk_1618;
-};
 
 class UnkStruct_020fbf4cC {
 public:
@@ -189,6 +167,30 @@ public:
     /* 11f8 */ Obj *mUnk_11f8;
 };
 
+class MenuNameselectBase : public MenuBase {
+public:
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+    MenuNameselectBase(const Unk020737c8D &a);
+    virtual ~MenuNameselectBase();
+    virtual s32 func_v2();
+    virtual void func_v3();
+    virtual s32 func_v26() = 0;
+
+    void func_ov005_020fb75c();
+
+    /* 0042 */ u8 pad_0042[0x2];
+    /* 0044 */ u32 mUnk_0044[0x160];
+    /* 05c4 */ Unk02096248 mUnk_05c4;
+    /* 05e8 */ u8 mUnk_05e8[0x800];
+    /* 0de8 */ u8 mUnk_0de8[0x800];
+    /* 15e8 */ void *mUnk_15e8;
+    /* 15ec */ void *mUnk_15ec;
+    /* 15f0 */ Bg mUnk_15f0;
+    /* 1618 */ Bg mUnk_1618;
+};
+
 typedef struct Unk020fd690 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -207,13 +209,44 @@ struct Unk020fd6e4 {
     /* 04 */ u16 mUnk_04;
 };
 
-class UnkStruct_020faa88B : public HSN::CameraStd {
+class MenuNameselectFirst : public MenuNameselectBase {
 public:
-    UnkStruct_020faa88B() {
-        func_02007340(&mUnk_44);
-    }
+    MenuNameselectFirst(const Unk020737c8D &a) : MenuNameselectBase(a), mUnk_1640(120), mUnk_1644(0) {}
+    virtual ~MenuNameselectFirst();
+    virtual void func_v4();
+    virtual s32 func_v5();
+    virtual s32 func_v6();
+    virtual s32 func_v26();
 
-    /* 44 */ u32 mUnk_44;
+    /* 1640 */ s32 mUnk_1640;
+    /* 1644 */ u8 mUnk_1644;
+};
+
+class MenuNameselectInput : public MenuBase {
+public:
+    MenuNameselectInput(const Unk020737c8D &a);
+    virtual ~MenuNameselectInput();
+    virtual s32 func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
+    virtual s32 func_v5();
+    virtual s32 func_v6();
+
+    void func_ov005_020fadd4(s32 a);
+
+    /* 0042 */ u8 pad_0042[0x1002];
+    /* 1044 */ void *mUnk_1044;
+    /* 1048 */ void *mUnk_1048;
+    /* 104c */ Bg mUnk_104c;
+    /* 1074 */ Bg mUnk_1074;
+    /* 109c */ MessageWindow *mUnk_109c;
+    /* 10a0 */ NameselectSetString mUnk_10a0;
+    /* 10c8 */ ZSortCamera mUnk_10c8;
+    /* 1128 */ NameselectPlayerS *mUnk_1128;
+    /* 112c */ s16 mUnk_112c;
+    /* 112e */ u16 mUnk_112e[16];
+    /* 114e */ u8 mUnk_114e;
+    /* 114f */ u8 mUnk_114f;
 };
 
 class MenuNameselectConfirm : public MenuBase {
@@ -236,52 +269,10 @@ public:
     /* 1074 */ Bg mUnk_1074;
     /* 109c */ MessageWindow *mUnk_109c;
     /* 10a0 */ UnkStruct_0208eebc mUnk_10a0;
-    /* 1110 */ UnkStruct_020faa88B mUnk_1110;
-    /* 1158 */ u8 pad_1158[0x18];
+    /* 1110 */ ZSortCamera mUnk_1110;
     /* 1170 */ NameselectPlayer *mUnk_1170;
     /* 1174 */ s32 mUnk_1174;
     /* 1178 */ u8 mUnk_1178;
-};
-
-class MenuNameselectInput : public MenuBase {
-public:
-    MenuNameselectInput(const Unk020737c8D &a);
-    virtual ~MenuNameselectInput();
-    virtual s32 func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual s32 func_v6();
-
-    void func_ov005_020fadd4(s32 a);
-
-    /* 0042 */ u8 pad_0042[0x1002];
-    /* 1044 */ void *mUnk_1044;
-    /* 1048 */ void *mUnk_1048;
-    /* 104c */ Bg mUnk_104c;
-    /* 1074 */ Bg mUnk_1074;
-    /* 109c */ MessageWindow *mUnk_109c;
-    /* 10a0 */ NameselectSetString mUnk_10a0;
-    /* 10c8 */ UnkStruct_020faa88B mUnk_10c8;
-    /* 1110 */ u8 pad_1110[0x18];
-    /* 1128 */ NameselectPlayerS *mUnk_1128;
-    /* 112c */ s16 mUnk_112c;
-    /* 112e */ u16 mUnk_112e[16];
-    /* 114e */ u8 mUnk_114e;
-    /* 114f */ u8 mUnk_114f;
-};
-
-class MenuNameselectFirst : public MenuNameselectBase {
-public:
-    MenuNameselectFirst(const Unk020737c8D &a) : MenuNameselectBase(a), mUnk_1640(120), mUnk_1644(0) {}
-    virtual ~MenuNameselectFirst();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual s32 func_v6();
-    virtual s32 func_v26();
-
-    /* 1640 */ s32 mUnk_1640;
-    /* 1644 */ u8 mUnk_1644;
 };
 
 class MenuNameselectFinish : public MenuNameselectBase {

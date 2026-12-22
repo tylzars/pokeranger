@@ -107,8 +107,6 @@
 static ModeCommu *data_ov013_021083e0;
 static Unk020519ccH *data_ov013_021083e4;
 
-static const Unk0210922c data_ov013_0210702c = {{0x16, 1, 0, 0x15}, 0, 0};
-
 inline Billboard::Billboard() {
     func_020b6494(&mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
@@ -152,68 +150,7 @@ void CommuAntennaObj::func_ov013_02106eb8(u8 a) {
     }
 }
 
-static u16 data_ov013_02107060[] = L" ";
-
 static char data_ov013_0210711c[] = "standObjDesc";
-
-static char data_ov013_021071bc[] = "biribiriObjDesc";
-
-static char *data_ov013_02107064[] = {data_ov013_0210711c, "actionObjDesc"};
-
-static char *data_ov013_0210706c[] = {data_ov013_0210711c, "seikouObjDesc"};
-
-static char *data_ov013_02107074[] = {data_ov013_0210711c, data_ov013_021071bc};
-
-static UnkStruct_020e89dc data_ov013_0210718c[] = {{0, "font10x11.dat", (s32) "ptbl10x11.dat", 0x0a, 0x0e}};
-
-static u32 data_ov013_021071cc[] = {0x00d50011, 0x00d50012, 0x00d50013, 0x00d50014};
-
-static char data_ov013_021072a8[] = "mainmenu/menu_rnet1.dat";
-
-static char data_ov013_0210734c[] = "mainmenu/menu_rnet5_up1.dat";
-
-static char data_ov013_02107368[] = "mainmenu/menu_rnet5_up2.dat";
-
-static char *data_ov013_02107460[] = {
-    "walkObjDesc",  "runObjDesc",        "hurimukiObjDesc", "kyorokyoroObjDesc", "mitsuketaObjDesc",
-    "junbiObjDesc", data_ov013_021071bc, "yattaObjDesc",    "zannenObjDesc",
-};
-
-static Unk021074ac data_ov013_021074ac[] = {
-    {0, 0},
-    {"mainmenu/menu_haishin.dat", "mainmenu/menu_haishin_b.dat"},
-    {data_ov013_021072a8, 0},
-    {data_ov013_0210734c, data_ov013_02107368},
-    {"mainmenu/menu_rnet9_up1.dat", "mainmenu/menu_rnet9_up2.dat"},
-    {data_ov013_0210734c, "mainmenu/password2.dat"},
-};
-
-static u16 data_ov013_021074dc[] = L"Recover the Precious Egg!";
-
-static Unk0210570cB data_ov013_02107510[8] = {
-    {1, 0, 4096, 4096}, {2, 0, 30, 0},    {3, 0, 0, 0},    {2, 0x32, 30, 21},
-    {0, 0x32, 0, 0},    {2, 0x32, 30, 0}, {0, 0x32, 0, 0}, {6, 0, 0, 0},
-};
-
-static Unk0210570cB data_ov013_02107570[8] = {
-    {1, 0, 4096, 4096}, {2, 0, 30, 0},    {3, 0, 0, 0},    {2, 0x1e, 30, 30},
-    {0, 0x1e, 0, 0},    {2, 0x1e, 30, 0}, {0, 0x1e, 0, 0}, {7, 0, 2, 0},
-};
-
-static Unk021075d0 data_ov013_021075d0[] = {
-    {0x00d5001c, 0x00d5001d}, {0x00d5001c, 0x00d5001e}, {0x00d5001c, 0x00d5001f}, {0x00d5001c, 0x00d50020},
-    {0x00d5001c, 0x00d50021}, {0x00d5001c, 0x00d50022}, {0x00d5001c, 0x00d50023}, {0x00d5001c, 0x00d50024},
-    {0x00d5001c, 0x00d50025}, {0x00d50029, 0x00d5002a}, {0x00d5002d, 0x00d5002e}, {0x00d5002d, 0x00d50031},
-    {0x00d50035, 0x00d50036}, {0x00d5002d, 0x00d50039},
-};
-
-static Unk0210570cB data_ov013_02107640[26] = {
-    {1, 0, 4096, 4096}, {2, 0, 30, 0},      {3, 0, 0, 0}, {3, 0, 910, 0},  {0, 1, 0, 0},   {3, 0, 1820, 0},
-    {0, 1, 0, 0},       {3, 0, 3641, 0},    {0, 1, 0, 0}, {3, 0, 6372, 0}, {0, 1, 0, 0},   {3, 0, 10012, 0},
-    {0, 1, 0, 0},       {3, 0, 64625, 0},   {0, 1, 0, 0}, {3, 0, 910, 0},  {0, 1, 0, 0},   {3, 0, 0, 0},
-    {0, 0x26, 0, 0},    {1, 0, 4608, 3712}, {0, 8, 0, 0}, {4, 0, 0, 361},  {5, 0, 0, 146}, {1, 0, 3264, 4928},
-    {0, 0xc, 0, 0},     {8, 0, 0, 0},
-};
 
 static Unk0210570cB data_ov013_02107778[29] = {
     {1, 0, 4096, 4096}, {2, 0, 30, 0}, {3, 0, 0, 0},       {0, 0x258, 0, 0}, {1, 4, 4160, 4064}, {0, 4, 0, 0},
@@ -223,12 +160,76 @@ static Unk0210570cB data_ov013_02107778[29] = {
     {1, 4, 4080, 4128}, {0, 4, 0, 0},  {1, 4, 4096, 4096}, {0, 4, 0, 0},     {6, 0, 0, 0},
 };
 
+static char data_ov013_02107330[] = "mainmenu/menu_haishin_b.dat";
+
+static char data_ov013_0210734c[] = "mainmenu/menu_rnet5_up1.dat";
+
+static char data_ov013_02107368[] = "mainmenu/menu_rnet5_up2.dat";
+
+static char data_ov013_02107204[] = "kyorokyoroObjDesc";
+
+static char data_ov013_0210716c[] = "seikouObjDesc";
+
+static char data_ov013_021071bc[] = "biribiriObjDesc";
+
+static u32 data_ov013_021071cc[] = {0x00d50011, 0x00d50012, 0x00d50013, 0x00d50014};
+
+static char data_ov013_0210712c[] = "yattaObjDesc";
+
 static Unk0210570cB data_ov013_021078d4[29] = {
     {1, 0, 4096, 4096}, {2, 0, 30, 0}, {3, 0, 0, 0},       {0, 0x12c, 0, 0}, {1, 4, 4288, 3840}, {0, 4, 0, 0},
     {1, 4, 4096, 4096}, {0, 4, 0, 0},  {1, 4, 3840, 4288}, {0, 4, 0, 0},     {1, 4, 4096, 4096}, {0, 4, 0, 0},
     {1, 4, 4224, 3904}, {0, 4, 0, 0},  {1, 4, 4096, 4096}, {0, 4, 0, 0},     {1, 4, 3904, 4224}, {0, 4, 0, 0},
     {1, 4, 4096, 4096}, {0, 4, 0, 0},  {1, 4, 4160, 3968}, {0, 4, 0, 0},     {1, 4, 4096, 4096}, {0, 4, 0, 0},
     {1, 4, 3968, 4160}, {0, 4, 0, 0},  {1, 4, 4096, 4096}, {0, 4, 0, 0},     {6, 0, 0, 0},
+};
+
+static char data_ov013_0210717c[] = "actionObjDesc";
+
+static u16 data_ov013_021074dc[] = L"Recover the Precious Egg!";
+
+static Unk0210570cB data_ov013_02107510[8] = {
+    {1, 0, 4096, 4096}, {2, 0, 30, 0},    {3, 0, 0, 0},    {2, 0x32, 30, 21},
+    {0, 0x32, 0, 0},    {2, 0x32, 30, 0}, {0, 0x32, 0, 0}, {6, 0, 0, 0},
+};
+
+static char *data_ov013_0210706c[] = {data_ov013_0210711c, data_ov013_0210716c};
+
+static char data_ov013_021072a8[] = "mainmenu/menu_rnet1.dat";
+
+static Unk0210570cB data_ov013_02107570[8] = {
+    {1, 0, 4096, 4096}, {2, 0, 30, 0},    {3, 0, 0, 0},    {2, 0x1e, 30, 30},
+    {0, 0x1e, 0, 0},    {2, 0x1e, 30, 0}, {0, 0x1e, 0, 0}, {7, 0, 2, 0},
+};
+
+static char *data_ov013_02107064[] = {data_ov013_0210711c, data_ov013_0210717c};
+
+static Unk021075d0 data_ov013_021075d0[] = {
+    {0x00d5001c, 0x00d5001d}, {0x00d5001c, 0x00d5001e}, {0x00d5001c, 0x00d5001f}, {0x00d5001c, 0x00d50020},
+    {0x00d5001c, 0x00d50021}, {0x00d5001c, 0x00d50022}, {0x00d5001c, 0x00d50023}, {0x00d5001c, 0x00d50024},
+    {0x00d5001c, 0x00d50025}, {0x00d50029, 0x00d5002a}, {0x00d5002d, 0x00d5002e}, {0x00d5002d, 0x00d50031},
+    {0x00d50035, 0x00d50036}, {0x00d5002d, 0x00d50039},
+};
+
+static Unk021074ac data_ov013_021074ac[] = {
+    {0, 0},
+    {"mainmenu/menu_haishin.dat", data_ov013_02107330},
+    {data_ov013_021072a8, 0},
+    {data_ov013_0210734c, data_ov013_02107368},
+    {"mainmenu/menu_rnet9_up1.dat", "mainmenu/menu_rnet9_up2.dat"},
+    {data_ov013_0210734c, "mainmenu/password2.dat"},
+};
+
+static const Unk0210922c data_ov013_0210702c = {{0x16, 1, 0, 0x15}, 0, 0};
+
+static u16 data_ov013_02107060[] = L" ";
+
+static Unk0210570cB data_ov013_02107640[26] = {
+    {1, 0, 4096, 4096}, {2, 0, 30, 0},      {3, 0, 0, 0}, {3, 0, 910, 0},  {0, 1, 0, 0},   {3, 0, 1820, 0},
+    {0, 1, 0, 0},       {3, 0, 3641, 0},    {0, 1, 0, 0}, {3, 0, 6372, 0}, {0, 1, 0, 0},   {3, 0, 10012, 0},
+    {0, 1, 0, 0},       {3, 0, 64625, 0},   {0, 1, 0, 0}, {3, 0, 910, 0},  {0, 1, 0, 0},   {3, 0, 0, 0},
+    {0, 0x26, 0, 0},    {1, 0, 4608, 3712}, {0, 8, 0, 0}, {4, 0, 0, 361},  {5, 0, 0, 146}, {1, 0, 3264, 4928},
+    {0, 0xc, 0, 0},     {8, 0, 0, 0},
 };
 
 static Unk0210570cB data_ov013_02107c18[54] = {
@@ -245,19 +246,19 @@ static Unk0210570cB data_ov013_02107c18[54] = {
     {0, 4, 0, 0},       {1, 4, 4096, 4096}, {0, 4, 0, 0},       {6, 0, 0, 0},
 };
 
+static UnkStruct_020e89dc data_ov013_0210718c[] = {{0, "font10x11.dat", (s32) "ptbl10x11.dat", 0x0a, 0x0e}};
+
 static Unk0210570cB *data_ov013_02107260[] = {
     data_ov013_02107778, data_ov013_021078d4, data_ov013_02107c18,
     data_ov013_02107510, data_ov013_02107570, data_ov013_02107640,
 };
 
-static char data_ov013_02107ea0[] = "scenariolist";
+static char *data_ov013_02107460[] = {
+    "walkObjDesc",  "runObjDesc",        "hurimukiObjDesc",   data_ov013_02107204, "mitsuketaObjDesc",
+    "junbiObjDesc", data_ov013_021071bc, data_ov013_0210712c, "zannenObjDesc",
+};
 
-static char data_ov013_02107f10[] = "mainmenu/menu_saveblack.dat";
-static char data_ov013_02107ec8[] = "mainmenu/menu_rnet5.dat";
-
-static char data_ov013_02107ee0[] = "mainmenu/menu_rnet6.dat";
-
-static char data_ov013_02108050[] = "mainmenu/menu_rnet4.dat";
+static char *data_ov013_02107074[] = {data_ov013_0210711c, data_ov013_021071bc};
 
 static inline s32 func_ov013_02100398_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
@@ -1897,7 +1898,7 @@ ModeCommu::ModeCommu()
         mUnk_b410 = func_020b20e8(0x3c00);
     }
     func_ov013_02102fd0(0x00d50004);
-    func_ov013_02102e28(data_ov013_02108050);
+    func_ov013_02102e28("mainmenu/menu_rnet4.dat");
     func_ov013_021029d0();
     func_ov013_02102af8();
     func_ov013_02102570();
@@ -2212,8 +2213,6 @@ void ModeCommu::func_v119() {
     }
 }
 
-inline ModeCommuInit::~ModeCommuInit() {}
-
 void ModeCommu::func_ov013_02102fd0(u32 b) {
     Unk020b4f84 u;
     FSFile f;
@@ -2334,7 +2333,7 @@ void ModeCommu::func_ov013_02102af8() {
     Unk0202ba08B *p;
     func_020b5124(&u);
     func_020cbe2c(&f);
-    func_020b45b8(&f, data_ov013_02108050);
+    func_020b45b8(&f, "mainmenu/menu_rnet4.dat");
     if (mUnk_b414 == 0) {
         mUnk_b414 = func_020b20e8(func_ov013_02102570_inline(&f, 1));
     }
@@ -4058,7 +4057,7 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
                 func_020b5124(&t);
                 func_020b5148(&t, q, r);
                 mUnk_bd54 =
-                    func_02015550(data_020f18ac, func_ov013_020fa55c(func_020b4fb0(&t, data_ov013_02107ea0)) + 0x1039);
+                    func_02015550(data_020f18ac, func_ov013_020fa55c(func_020b4fb0(&t, "scenariolist")) + 0x1039);
                 u = func_020b0b28(&s);
                 for (i = 0;; i++) {
                     mUnk_bc66[i] = u[i];
@@ -4456,8 +4455,8 @@ FactoryBase *ModeCommu::func_ov013_020fd3dc(s32 b, s32 c) {
                         mUnk_627c = 0;
                     }
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x0a00;
-                    func_ov013_02102ee8(data_ov013_02107f10, 0, 0);
-                    func_ov013_02102e28(data_ov013_02107f10);
+                    func_ov013_02102ee8("mainmenu/menu_saveblack.dat", 0, 0);
+                    func_ov013_02102e28("mainmenu/menu_saveblack.dat");
                     mUnk_bd6e = 1;
                     func_020202dc(this, 1);
                 }
@@ -4486,7 +4485,7 @@ FactoryBase *ModeCommu::func_ov013_020fd164(s32 b, s32 c) {
             func_ov013_020fa420(0x00461028, 20);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 30, 16, 16);
             mUnk_bc18.func_ov013_021055fc(1);
-            func_ov013_02102ee8(data_ov013_02107ec8, 128, 0);
+            func_ov013_02102ee8("mainmenu/menu_rnet5.dat", 128, 0);
             mUnk_bd68 = 2;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
             reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
@@ -4567,7 +4566,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
     func_ov013_02101b54();
     switch (mUnk_bd6e) {
         case 0:
-            func_ov013_02102ee8(data_ov013_02107ee0, 0x80, 0);
+            func_ov013_02102ee8("mainmenu/menu_rnet6.dat", 0x80, 0);
             mUnk_bd68 = 2;
             func_ov013_02101878(0x00d50016);
             mUnk_bd69 = 2;
@@ -4819,7 +4818,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
                 if (mUnk_bc64 != 0) {
                     func_ov015_02108c9c();
                 }
-                func_ov013_02102ee8(data_ov013_02107ee0, 0x80, 0);
+                func_ov013_02102ee8("mainmenu/menu_rnet6.dat", 0x80, 0);
                 mUnk_bd68 = 2;
                 mUnk_bd60 = 30;
                 mUnk_bd6e = 18;
@@ -5078,7 +5077,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
             if (mUnk_bd68 == 0) {
                 reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
                 func_ov013_02101a98();
-                func_ov013_02102ee8(data_ov013_02107ee0, 0x80, 0);
+                func_ov013_02102ee8("mainmenu/menu_rnet6.dat", 0x80, 0);
                 mUnk_bd68 = 2;
                 mUnk_bd60 = 30;
                 if (mUnk_bc64 != 0) {
@@ -5204,7 +5203,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
     switch (mUnk_bd6e) {
         case 0:
             mUnk_bc18.func_ov013_021055fc(1);
-            func_ov013_02102ee8(data_ov013_02107ec8, 0x80, 0);
+            func_ov013_02102ee8("mainmenu/menu_rnet5.dat", 0x80, 0);
             mUnk_bd68 = 2;
             func_ov013_02100398(func_02097f74(data_020f474c, 0x11, 0xd50042));
             func_ov013_02102c84(4);
@@ -5338,7 +5337,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
         case 18:
             if (mUnk_bd68 == 0) {
                 func_ov013_02101a1c();
-                func_ov013_02102ee8(data_ov013_02107ee0, 0x80, 0);
+                func_ov013_02102ee8("mainmenu/menu_rnet6.dat", 0x80, 0);
                 mUnk_bd68 = 2;
                 mUnk_bd60 = 30;
                 mUnk_bd6e = 19;
@@ -6033,7 +6032,7 @@ void ModeCommu::func_ov013_020fa500(Unk020fa500B *a) {
     u16 *h;
     func_020b5124(&b);
     func_020b5148(&b, c, d);
-    h = func_02098350(data_020f474c, e, *(s32 *) (func_020b4fb0(&b, data_ov013_02107ea0) + 0x50));
+    h = func_02098350(data_020f474c, e, *(s32 *) (func_020b4fb0(&b, "scenariolist") + 0x50));
     for (i = 0;; i++) {
         mUnk_bc66[i] = h[i];
         if (mUnk_bc66[i] == 0) {

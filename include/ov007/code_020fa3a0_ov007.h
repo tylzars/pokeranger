@@ -1,23 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020b494c.h"
-#include "main/code_020075cc.h"
-#include "main/code_020147d4.h"
-#include "main/code_02064648.h"
-#include "main/code_02007340.h"
-#include "main/code_02098a3c.h"
-#include "main/code_0202c330.h"
-#include "main/code_02048acc.h"
-#include "main/code_02097f4c.h"
-#include "main/code_0206fd84.h"
-#include "main/code_0201f150.h"
-#include "main/code_0202ad04.h"
+#include "main/code_02020470.h"
 #include "main/code_02066774.h"
 #include "main/code_02066e28.h"
-#include "main/code_020b7ac8.h"
-
-void func_ov007_020fafb4();
 
 class EffectFadeBase : public EffectBase {
 public:
@@ -31,6 +17,22 @@ public:
     /* 2b8 */ u16 mUnk_2b8;
     /* 2ba */ u8 mUnk_2ba;
 };
+
+#include "main/code_020b494c.h"
+#include "main/code_020075cc.h"
+#include "main/code_020147d4.h"
+#include "main/code_02064648.h"
+#include "main/code_02007340.h"
+#include "main/code_02098a3c.h"
+#include "main/code_0202c330.h"
+#include "main/code_02048acc.h"
+#include "main/code_02097f4c.h"
+#include "main/code_0206fd84.h"
+#include "main/code_0201f150.h"
+#include "main/code_0202ad04.h"
+#include "main/code_020b7ac8.h"
+
+void func_ov007_020fafb4();
 
 class DistselectPlayer : public EffectFadeBase {
 public:
@@ -58,7 +60,6 @@ public:
 class ModeDistselectInit : public Mode {
 public:
     ModeDistselectInit();
-    virtual ~ModeDistselectInit();
 };
 
 class ModeDistselect : public ModeDistselectInit {
