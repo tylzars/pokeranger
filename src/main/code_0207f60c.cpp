@@ -1095,16 +1095,12 @@ MenuPokemon::~MenuPokemon() {
     func_020b66c8(data_020f5008, 128, 0, 0);
     for (i = 0; i < 5; i++) {
         if (mUnk_5fc8[i] != 0) {
-            if (mUnk_5fc8[i] != 0) {
-                mUnk_5fc8[i]->vfunc_04();
-            }
+            delete mUnk_5fc8[i];
         }
     }
     for (i = 0; i < 3; i++) {
         if (mUnk_5fdc[i] != 0) {
-            if (mUnk_5fdc[i] != 0) {
-                mUnk_5fdc[i]->vfunc_04();
-            }
+            delete mUnk_5fdc[i];
         }
     }
     if (mUnk_5fc0 != 0) {
@@ -1547,15 +1543,11 @@ void MenuPokemonTap::func_v4() {
 MenuPokemonTap::~MenuPokemonTap() {
     s32 i;
     if (mUnk_5fc8 != 0) {
-        if (mUnk_5fc8 != 0) {
-            mUnk_5fc8->vfunc_04();
-        }
+        delete mUnk_5fc8;
     }
     for (i = 0; i < 3; i++) {
         if (mUnk_5fcc[i] != 0) {
-            if (mUnk_5fcc[i] != 0) {
-                mUnk_5fcc[i]->vfunc_04();
-            }
+            delete mUnk_5fcc[i];
         }
     }
     if (mUnk_5fc0 != 0) {
@@ -1908,9 +1900,7 @@ MenuYakumono::~MenuYakumono() {
     s32 i;
     for (i = 0; i < 12; i++) {
         if (mUnk_5fc4[i] != 0) {
-            if (mUnk_5fc4[i] != 0) {
-                mUnk_5fc4[i]->vfunc_04();
-            }
+            delete mUnk_5fc4[i];
         }
     }
     if (mUnk_5fc0 != 0) {
@@ -2148,9 +2138,7 @@ MenuPokemonNewEntry::~MenuPokemonNewEntry() {
     s32 i;
     for (i = 0; i < 3; i++) {
         if (mUnk_5fc4[i] != 0) {
-            if (mUnk_5fc4[i] != 0) {
-                mUnk_5fc4[i]->vfunc_04();
-            }
+            delete mUnk_5fc4[i];
         }
     }
     if (mUnk_5fc0 != 0) {

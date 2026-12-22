@@ -10,7 +10,7 @@
 
 struct Obj;
 class Unk020f4724B;
-class UnkStruct_0208ddd4;
+class SubTextureObj;
 
 struct Unk0207018c {
     /* 0x00 */ u8 pad_00[0xa8];
@@ -37,7 +37,7 @@ typedef struct MenuMgr : public Unk020f4724E {
     /* 09c */ Unk020f4724B *mUnk_09c;
     /* 0a0 */ s32 mUnk_0a0;
     /* 0a4 */ s32 mUnk_0a4;
-    /* 0a8 */ UnkStruct_0208ddd4 *mUnk_0a8;
+    /* 0a8 */ SubTextureObj *mUnk_0a8;
     /* 0ac */ s32 mUnk_0ac;
     /* 0b0 */ s32 mUnk_0b0;
     /* 0b4 */ Unk02063384 mUnk_0b4;

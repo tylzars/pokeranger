@@ -327,9 +327,7 @@ UnkStruct_02096d18::~UnkStruct_02096d18() {
     }
     func_02096ec8(this);
     if (mUnk_35e0 != 0) {
-        if (mUnk_35e0 != 0) {
-            mUnk_35e0->vfunc_04();
-        }
+        delete mUnk_35e0;
     }
     data_020f4744 = 0;
 }

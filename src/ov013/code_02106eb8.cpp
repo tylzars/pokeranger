@@ -67,7 +67,7 @@ void func_ov013_02106f20(u32 a) {
     data_ov013_021083e0->func_ov013_020fa704(a);
 }
 
-void CommuAntennaObj::func_ov013_02106ed4() {
+void CommuAntennaObj::vfunc_08() {
     s32 a = -1;
     if (mUnk_4d != 0) {
         switch (mUnk_4c) {

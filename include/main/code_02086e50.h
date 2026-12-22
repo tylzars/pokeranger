@@ -8,7 +8,7 @@
 #include "main/code_0208eebc.h"
 #include "main/code_0208fbf8.h"
 
-class UnkStruct_0208ddd4;
+class SubTextureObj;
 
 class MenuMissionQuestBase : public MenuBase {
 public:
@@ -67,7 +67,7 @@ public:
     /* 54de */ u8 pad_54de[0x2];
     /* 54e0 */ void *mUnk_54e0;
     /* 54e4 */ Obj *mUnk_54e4[2];
-    /* 54ec */ UnkStruct_0208ddd4 *mUnk_54ec;
+    /* 54ec */ SubTextureObj *mUnk_54ec;
     /* 54f0 */ u16 mUnk_54f0;
     /* 54f2 */ u16 mUnk_54f2;
     /* 54f4 */ u8 mUnk_54f4;

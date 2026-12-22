@@ -203,58 +203,42 @@ void func_02062d9c(Unk02063384 *a) {
 
     for (i = 0; i < 15; i++) {
         if (a->mUnk_074[i] != 0) {
-            if (a->mUnk_074[i] != 0) {
-                a->mUnk_074[i]->vfunc_04();
-            }
+            delete a->mUnk_074[i];
             a->mUnk_074[i] = 0;
         }
         if (a->mUnk_0b0[i] != 0) {
-            if (a->mUnk_0b0[i] != 0) {
-                a->mUnk_0b0[i]->vfunc_04();
-            }
+            delete a->mUnk_0b0[i];
             a->mUnk_0b0[i] = 0;
         }
     }
     for (i = 0; i < 5; i++) {
         if (a->mUnk_0ec[i] != 0) {
-            if (a->mUnk_0ec[i] != 0) {
-                a->mUnk_0ec[i]->vfunc_04();
-            }
+            delete a->mUnk_0ec[i];
             a->mUnk_0ec[i] = 0;
         }
     }
     if (a->mUnk_070 != 0) {
-        if (a->mUnk_070 != 0) {
-            a->mUnk_070->vfunc_04();
-        }
+        delete a->mUnk_070;
         a->mUnk_070 = 0;
     }
     if (a->mUnk_058 != 0) {
-        if (a->mUnk_058 != 0) {
-            a->mUnk_058->vfunc_04();
-        }
+        delete a->mUnk_058;
         a->mUnk_058 = 0;
     }
     for (i = 0; i < 2; i++) {
         if (a->mUnk_060[i] != 0) {
-            if (a->mUnk_060[i] != 0) {
-                a->mUnk_060[i]->vfunc_04();
-            }
+            delete a->mUnk_060[i];
             a->mUnk_060[i] = 0;
         }
     }
     for (i = 0; i < 2; i++) {
         if (a->mUnk_068[i] != 0) {
-            if (a->mUnk_068[i] != 0) {
-                a->mUnk_068[i]->vfunc_04();
-            }
+            delete a->mUnk_068[i];
             a->mUnk_068[i] = 0;
         }
     }
     if (a->mUnk_05c != 0) {
-        if (a->mUnk_05c != 0) {
-            a->mUnk_05c->vfunc_04();
-        }
+        delete a->mUnk_05c;
         a->mUnk_05c = 0;
     }
 }

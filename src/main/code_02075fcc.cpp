@@ -163,41 +163,31 @@ MenuContest::~MenuContest() {
     for (s32 i = 0; i < 4; i++) {
         Obj *p = t->mUnk_1480[i];
         if (p != 0) {
-            if (p != 0) {
-                p->vfunc_04();
-            }
+            delete p;
         }
     }
     for (s32 i = 0; i < 7; i++) {
         Obj *p = t->mUnk_1464[i];
         if (p != 0) {
-            if (p != 0) {
-                p->vfunc_04();
-            }
+            delete p;
         }
     }
     for (s32 i = 0; i < 3; i++) {
         Obj *p = t->mUnk_1458[i];
         if (p != 0) {
-            if (p != 0) {
-                p->vfunc_04();
-            }
+            delete p;
         }
     }
     for (s32 i = 0; i < 5; i++) {
         Obj *p = t->mUnk_1444[i];
         if (p != 0) {
-            if (p != 0) {
-                p->vfunc_04();
-            }
+            delete p;
         }
     }
     {
         Obj *p = t->mUnk_1440;
         if (p != 0) {
-            if (p != 0) {
-                p->vfunc_04();
-            }
+            delete p;
         }
     }
     if (t->mUnk_1328 != 0) {

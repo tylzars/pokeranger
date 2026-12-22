@@ -53,7 +53,7 @@
 
 #pragma thumb on
 
-inline UnkStruct_0208ddd4::UnkStruct_0208ddd4() : Obj(0x60) {
+inline SubTextureObj::SubTextureObj() : Obj(0x60) {
     mUnk_54 = 0;
     mUnk_58 = 0x6400;
     mUnk_4c = func_020b20e8(0x6400);
@@ -493,7 +493,7 @@ void MenuMissionQuestBase::func_02086bd4() {
     s32 v;
     u16 h;
     if (mUnk_54ec == 0) {
-        mUnk_54ec = new UnkStruct_0208ddd4();
+        mUnk_54ec = new SubTextureObj();
     }
     if (mUnk_54ec->mUnk_54 != 0) {
         func_0208ddd4(mUnk_54ec);

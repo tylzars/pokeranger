@@ -112,9 +112,7 @@ void func_02071104(MenuMgr *a) {
 
 MenuMgr::~MenuMgr() {
     if (mUnk_0a8 != 0) {
-        if (mUnk_0a8 != 0) {
-            mUnk_0a8->vfunc_04();
-        }
+        delete mUnk_0a8;
         mUnk_0a8 = 0;
     }
     if (mUnk_09c != 0) {
@@ -125,7 +123,7 @@ MenuMgr::~MenuMgr() {
     }
 }
 
-inline UnkStruct_0208ddd4::UnkStruct_0208ddd4() : Obj(0x60) {
+inline SubTextureObj::SubTextureObj() : Obj(0x60) {
     mUnk_54 = 0;
     mUnk_58 = 0x6400;
     mUnk_4c = func_020b20e8(0x6400);
@@ -153,7 +151,7 @@ MenuMgr::MenuMgr()
     e = (u32) &mUnk_004;
     f = func_0200140c((u32 *) data_020f1864, &e);
     if (mUnk_0a8 == 0) {
-        mUnk_0a8 = new UnkStruct_0208ddd4();
+        mUnk_0a8 = new SubTextureObj();
     }
     g = f;
     func_0200140c((u32 *) data_020f1864, &g);

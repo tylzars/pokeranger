@@ -270,33 +270,25 @@ MenuFile::~MenuFile() {
     }
     for (i = 0; i < 7; i++) {
         if (mUnk_7128[i] != 0) {
-            if (mUnk_7128[i] != 0) {
-                mUnk_7128[i]->vfunc_04();
-            }
+            delete mUnk_7128[i];
             mUnk_7128[i] = 0;
         }
     }
     for (i = 15; i >= 0; i--) {
         if (mUnk_7088[i] != 0) {
-            if (mUnk_7088[i] != 0) {
-                ((Obj *) mUnk_7088[i])->vfunc_04();
-            }
+            delete (Obj *) mUnk_7088[i];
             mUnk_7088[i] = 0;
         }
     }
     for (i = 13; i >= 0; i--) {
         if (mUnk_70c8[i] != 0) {
-            if (mUnk_70c8[i] != 0) {
-                mUnk_70c8[i]->vfunc_04();
-            }
+            delete mUnk_70c8[i];
             mUnk_70c8[i] = 0;
         }
     }
     for (i = 9; i >= 0; i--) {
         if (mUnk_7100[i] != 0) {
-            if (mUnk_7100[i] != 0) {
-                mUnk_7100[i]->vfunc_04();
-            }
+            delete mUnk_7100[i];
             mUnk_7100[i] = 0;
         }
     }
@@ -310,9 +302,7 @@ MenuFile::~MenuFile() {
     }
     for (i = 0; i < 3; i++) {
         if (mUnk_7144[i] != 0) {
-            if (mUnk_7144[i] != 0) {
-                mUnk_7144[i]->vfunc_04();
-            }
+            delete mUnk_7144[i];
             mUnk_7144[i] = 0;
         }
     }
@@ -4031,9 +4021,7 @@ void CaptureExpWinObj::func_02077f80() {
 CaptureExpWinObj::~CaptureExpWinObj() {
     Obj *p = mUnk_20;
     if (p != 0) {
-        if (p != 0) {
-            p->vfunc_04();
-        }
+        delete p;
     }
     if (mUnk_1c != 0) {
         func_020b20b0(mUnk_1c);
@@ -4139,9 +4127,7 @@ CaptureTimeWinObj::~CaptureTimeWinObj() {
     for (s32 i = 0; i < 5; i++) {
         Obj *p = mUnk_20[i];
         if (p != 0) {
-            if (p != 0) {
-                p->vfunc_04();
-            }
+            delete p;
         }
     }
     if (mUnk_1c != 0) {

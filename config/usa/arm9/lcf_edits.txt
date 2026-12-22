@@ -928,8 +928,8 @@ alias func_02044efc _Z13func_02044efcP11Unk02044bd4P4Vec3 0
 alias func_02062ea0 _Z13func_02062ea0P11Unk02063384 0
 alias func_02067cc0 _Z13func_02067cc0P11Unk02067cf4 0
 alias func_0206e77c _Z13func_0206e77cP11Unk0206e77c 0
-alias func_0208ddd4 _Z13func_0208ddd4P18UnkStruct_0208ddd4 0
-alias func_0208de00 _Z13func_0208de00P18UnkStruct_0208ddd4i 0
+alias func_0208ddd4 _Z13func_0208ddd4P13SubTextureObj 0
+alias func_0208de00 _Z13func_0208de00P13SubTextureObji 0
 alias func_0208ee74 _ZN18UnkStruct_0208eebcD1Ev 0
 alias func_0208f0e8 _Z13func_0208f0e8P18UnkStruct_0208fbf8 0
 
@@ -2226,8 +2226,8 @@ alias func_0201d4e4 _ZN12Unk0201d4f8AD1Ev 0
 alias func_0201d4f8 _ZN12Unk0201d4f8AC1Ev 0
 alias func_0201d5c4 _Z13func_0201d5c4P8BgHandle 0
 alias func_0201d5e0 _Z13func_0201d5e0R8BgHandlei 0
-alias func_0201d6c8 _Z13func_0201d6c8v 0
-alias func_0201d6cc _Z13func_0201d6ccPv 0
+alias func_0201d6c8 _ZN3Obj8vfunc_08Ev 0
+alias func_0201d6cc _ZN3Obj8vfunc_0cEv 0
 alias func_0201d6d4 _Z13func_0201d6d4v 0
 alias func_0201d6d8 _Z13func_0201d6d8v 0
 alias func_0201d6dc _Z13func_0201d6dcv 0
@@ -3217,7 +3217,7 @@ alias func_02063534 _Z13func_02063534P11Unk02063384 0
 alias func_020636ac _ZN11Unk02063384D1Ev 0
 alias func_0206371c _ZN11Unk02063384C1Ev 0
 alias func_020638e0 _ZN3HSN10HeapExpBufD1Ev 0
-alias func_02063a3c _Z13func_02063a3cP19InfoHpGaugePointObj 0
+alias func_02063a3c _ZN19InfoHpGaugePointObj8vfunc_08Ev 0
 alias func_02063c04 _ZN3HSN10HeapExpBufD0Ev 0
 alias func_02063c64 _ZN18UnkStruct_02063c0413func_02063c64Ei 0
 alias func_02063c70 _ZN18UnkStruct_02063c0413func_02063c70Eii 0
@@ -3761,7 +3761,7 @@ alias func_0206fd98 _ZN8TouchObjD0Ev 0
 alias func_0206fdb4 _ZN13CursorObjBaseD1Ev 0
 alias func_0206fdd0 _ZN13CursorObjBaseD0Ev 0
 alias func_0206fdf4 _ZN13SubTextureObjD1Ev 0
-alias func_0206fe10 _ZN13SubTextureObj7func_v4Ev 0
+alias func_0206fe10 _ZN13SubTextureObj8vfunc_10Ev 0
 alias func_0206fe18 _ZN13SubTextureObjD0Ev 0
 alias func_0206fe3c _ZN18UnkStruct_0206fe3cD1Ev 0
 alias func_0206fe58 _ZN18UnkStruct_0206fe3cD0Ev 0
@@ -4456,7 +4456,7 @@ alias func_020900d4 _Z13func_020900d4iPtih 0
 alias func_02090108 _Z13func_02090108iPtiihh 0
 alias func_02090248 _Z13func_02090248iPtji 0
 alias func_020902b0 _ZN14TouchShadowObjD1Ev 0
-alias func_020902c4 _ZN14TouchShadowObj8vfunc_00Ev 0
+alias func_020902c4 _ZN14TouchShadowObj8vfunc_08Ev 0
 alias func_020904dc _Z13func_020904dcP11Unk020f4730 0
 alias func_0209053c _Z13func_0209053cP11Unk020f4730 0
 alias func_02090798 _Z13func_02090798P11Unk020f4730P11Unk02090798i 0
@@ -5421,9 +5421,9 @@ alias func_0208dba8 _Z13func_0208dba8P18UnkStruct_020eb828i 0
 alias func_0208dbd4 _Z13func_0208dbd4P18UnkStruct_020eb828i 0
 alias func_0208dc04 _Z13func_0208dc04P18UnkStruct_020eb828hh 0
 alias func_0208dc20 _Z13func_0208dc20P18UnkStruct_020eb828ii 0
-alias func_0208ddec _Z13func_0208ddecP3Obj 0
-alias func_0208de18 _Z13func_0208de18P18UnkStruct_0208ddd4PKci 0
-alias func_0208dea0 _Z13func_0208dea0P18UnkStruct_0208ddd4PKcS2_i 0
+alias func_0208ddec _ZN13SubTextureObj8vfunc_0cEv 0
+alias func_0208de18 _Z13func_0208de18P13SubTextureObjPKci 0
+alias func_0208dea0 _Z13func_0208dea0P13SubTextureObjPKcS2_i 0
 alias func_0208df2c _Z13func_0208df2cP13CursorObjBase 0
 alias func_0208df34 _Z13func_0208df34P13CursorObjBasei 0
 alias func_0208df3c _Z13func_0208df3cP13CursorObjBaseh 0
@@ -6366,3 +6366,5 @@ alias _ZN7Pokemon13func_0200465cEv _ZN9Character13func_0200465cEv 0
 alias func_0205c700 _ZN8Yakumono13func_020022a4Ev 0
 
 alias func_020db270 _Z13func_020db270PSt9type_infoS0_ 0
+
+alias func_ov013_02106ed4 _ZN15CommuAntennaObj8vfunc_08Ev 0

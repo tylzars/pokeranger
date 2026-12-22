@@ -299,14 +299,10 @@ ModeNameselect::~ModeNameselect() {
         func_020b20b0(mUnk_11f4);
     }
     if (mUnk_11f0 != 0) {
-        if (mUnk_11f0 != 0) {
-            mUnk_11f0->vfunc_04();
-        }
+        delete mUnk_11f0;
     }
     if (mUnk_11f8 != 0) {
-        if (mUnk_11f8 != 0) {
-            mUnk_11f8->vfunc_04();
-        }
+        delete mUnk_11f8;
     }
     if (mUnk_190 != 0) {
         delete mUnk_190;

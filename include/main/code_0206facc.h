@@ -142,11 +142,15 @@ public:
 
 class SubTextureObj : public Obj {
 public:
+    SubTextureObj();
     virtual ~SubTextureObj();
-    virtual void func_v3();
-    virtual void func_v4();
+    virtual void vfunc_0c();
+    virtual void vfunc_10();
 
     /* 4c */ void *mUnk_4c;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ u8 mUnk_54;
+    /* 58 */ s32 mUnk_58;
 };
 
 class UnkStruct_0206fe3c : public TouchObj {

@@ -166,9 +166,7 @@ CommuScrollBarCtrl::~CommuScrollBarCtrl() {
     s32 i;
     for (i = 3; i >= 0; i--) {
         if (mUnk_20[i] != 0) {
-            if (mUnk_20[i] != 0) {
-                mUnk_20[i]->vfunc_04();
-            }
+            delete mUnk_20[i];
         }
     }
     if (mUnk_1c != 0) {
@@ -366,19 +364,13 @@ UnkStruct_021048b0::~UnkStruct_021048b0() {
         delete mUnk_10;
     }
     if (mUnk_14 != 0) {
-        if (mUnk_14 != 0) {
-            mUnk_14->vfunc_04();
-        }
+        delete mUnk_14;
     }
     if (mUnk_18 != 0) {
-        if (mUnk_18 != 0) {
-            mUnk_18->vfunc_04();
-        }
+        delete mUnk_18;
     }
     if (mUnk_1c != 0) {
-        if (mUnk_1c != 0) {
-            mUnk_1c->vfunc_04();
-        }
+        delete mUnk_1c;
     }
     if (mUnk_20 != 0) {
         func_020b20b0(mUnk_20);

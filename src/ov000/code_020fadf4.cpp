@@ -266,31 +266,21 @@ MenuFileSelect::~MenuFileSelect() {
     }
     for (i = 0; i < 10; i++) {
         if (mUnk_6fcc[i] != 0) {
-            if (mUnk_6fcc[i] != 0) {
-                mUnk_6fcc[i]->vfunc_04();
-            }
+            delete mUnk_6fcc[i];
             mUnk_6fcc[i] = 0;
         }
     }
     if (mUnk_6ff4 != 0) {
-        if (mUnk_6ff4 != 0) {
-            mUnk_6ff4->vfunc_04();
-        }
+        delete mUnk_6ff4;
     }
     if (mUnk_6ff8 != 0) {
-        if (mUnk_6ff8 != 0) {
-            mUnk_6ff8->vfunc_04();
-        }
+        delete mUnk_6ff8;
     }
     if (mUnk_6ffc != 0) {
-        if (mUnk_6ffc != 0) {
-            mUnk_6ffc->vfunc_04();
-        }
+        delete mUnk_6ffc;
     }
     if (mUnk_7000 != 0) {
-        if (mUnk_7000 != 0) {
-            mUnk_7000->vfunc_04();
-        }
+        delete mUnk_7000;
     }
     if (mUnk_6fb8 != 0) {
         func_020b20b0(mUnk_6fb8);

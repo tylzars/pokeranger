@@ -117,7 +117,7 @@ void ModeCommu::func_ov013_020fa758() {
     }
 }
 
-inline UnkStruct_0208ddd4::UnkStruct_0208ddd4() : Obj(0x60) {
+inline SubTextureObj::SubTextureObj() : Obj(0x60) {
     mUnk_54 = 0;
     mUnk_58 = 0x6400;
     mUnk_4c = func_020b20e8(0x6400);
@@ -125,7 +125,7 @@ inline UnkStruct_0208ddd4::UnkStruct_0208ddd4() : Obj(0x60) {
 
 void func_ov013_020fa788(ModeCommu *a, s32 b) {
     if (a->mUnk_b62c == 0) {
-        a->mUnk_b62c = new UnkStruct_0208ddd4();
+        a->mUnk_b62c = new SubTextureObj();
     }
     if (a->mUnk_b62c->mUnk_54 != 0) {
         func_0208ddd4(a->mUnk_b62c);

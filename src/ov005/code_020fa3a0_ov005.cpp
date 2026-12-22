@@ -543,9 +543,7 @@ MenuNameselectFinish::~MenuNameselectFinish() {
         func_020b20b0(mUnk_1640);
     }
     if (mUnk_1644 != 0) {
-        if (mUnk_1644 != 0) {
-            mUnk_1644->vfunc_04();
-        }
+        delete mUnk_1644;
     }
 }
 

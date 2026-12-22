@@ -34,7 +34,7 @@ public:
     }
     virtual ~CommuAntennaObj();
     void func_ov013_02106eb8(u8 a);
-    void func_ov013_02106ed4();
+    virtual void vfunc_08();
 
     /* 4c */ u8 mUnk_4c;
     /* 4d */ u8 mUnk_4d;

@@ -443,34 +443,24 @@ ModeCommu::~ModeCommu() {
     }
     q = mUnk_b61c;
     if (q != 0) {
-        if (q != 0) {
-            q->vfunc_04();
-        }
+        delete q;
     }
     q = mUnk_b618;
     if (q != 0) {
-        if (q != 0) {
-            q->vfunc_04();
-        }
+        delete q;
     }
     q = mUnk_b620;
     if (q != 0) {
-        if (q != 0) {
-            q->vfunc_04();
-        }
+        delete q;
     }
     q = mUnk_b62c;
     if (q != 0) {
-        if (q != 0) {
-            q->vfunc_04();
-        }
+        delete q;
     }
     for (i = 0; i < 5; i++) {
         q = mUnk_b604[i];
         if (q != 0) {
-            if (q != 0) {
-                q->vfunc_04();
-            }
+            delete q;
         }
     }
     if (mUnk_b5b0 != 0) {

@@ -11,14 +11,6 @@ extern void *data_020eb848[];
 extern void *data_020e8fec[];
 extern void *data_020e9040[];
 
-class Unk0208e19cB : public Obj {
-public:
-    ~Unk0208e19cB();
-    virtual void vfunc_00();
-};
-
-inline Unk0208e19cB::~Unk0208e19cB() {}
-
 void func_0208e160(CursorObjBase *a, s32 b);
 CursorObjBase *func_0208e19c(CursorObjBase *a);
 void func_0208e1d4(Unk0207e554D *a, s32 b, s32 c, s32 d, signed char e);

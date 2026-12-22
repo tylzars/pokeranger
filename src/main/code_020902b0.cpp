@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-void TouchShadowObj::vfunc_00() {
+void TouchShadowObj::vfunc_08() {
     TouchObj *p = mUnk_4c;
     signed char a = p->mUnk_61;
     signed char b = p->mUnk_60;

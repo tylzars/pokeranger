@@ -91,9 +91,7 @@ struct Unk020295fcH {
 struct Obj {
     Obj(u32 a);
     Obj(Obj &a);
-    ~Obj();
-    virtual void vfunc_00();
-    virtual void vfunc_04();
+    virtual ~Obj();
     virtual void vfunc_08();
     virtual void vfunc_0c();
     virtual void vfunc_10();

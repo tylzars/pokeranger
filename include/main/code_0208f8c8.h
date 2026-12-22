@@ -15,8 +15,8 @@ public:
         mUnk_52 = 2;
         mUnk_4c = &a;
     }
-    ~TouchShadowObj();
-    virtual void vfunc_00();
+    virtual ~TouchShadowObj();
+    virtual void vfunc_08();
 
     static void *operator new(unsigned long a) {
         return ::operator new(a);

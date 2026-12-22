@@ -10,9 +10,7 @@ inline CursorObjBase::~CursorObjBase() {}
 CursorObjBase *func_0208e19c(CursorObjBase *a) {
     TouchShadowObj *p = a->mUnk_80;
     if (p != 0) {
-        if (p != 0) {
-            p->vfunc_04();
-        }
+        delete p;
         a->mUnk_80 = 0;
     }
     a->CursorObjBase::~CursorObjBase();

@@ -4,60 +4,60 @@
 
 #pragma thumb on
 
-void func_02063a3c(InfoHpGaugePointObj *a) {
+void InfoHpGaugePointObj::vfunc_08() {
     s32 b[4];
-    switch (a->mUnk_51) {
+    switch (mUnk_51) {
         case 0:
         case 1:
-            func_0202a148(a, a->mUnk_50);
+            func_0202a148(this, mUnk_50);
             break;
         case 2:
         case 3:
         case 4:
-            a->mUnk_52 = a->mUnk_52 - 1;
-            if (a->mUnk_52 == 0) {
-                func_02029e7c(a, 0);
-                func_02029ee4(a, 1);
-                if (a->mUnk_51 == 4) {
-                    a->mUnk_51 = 5;
-                    a->mUnk_52 = 60;
-                } else if (a->mUnk_51 == 3) {
-                    a->mUnk_51 = 1;
-                    func_0202a148(a, a->mUnk_50);
+            mUnk_52 = mUnk_52 - 1;
+            if (mUnk_52 == 0) {
+                func_02029e7c(this, 0);
+                func_02029ee4(this, 1);
+                if (mUnk_51 == 4) {
+                    mUnk_51 = 5;
+                    mUnk_52 = 60;
+                } else if (mUnk_51 == 3) {
+                    mUnk_51 = 1;
+                    func_0202a148(this, mUnk_50);
                 } else {
-                    a->mUnk_51 = 0;
-                    func_0202a148(a, a->mUnk_50);
+                    mUnk_51 = 0;
+                    func_0202a148(this, mUnk_50);
                 }
             } else {
-                if (a->mUnk_52 >= 10) {
-                    a->mUnk_4c = a->mUnk_4c - 0x200;
-                    if (a->mUnk_4c < 0x800) {
-                        a->mUnk_4c = 0x800;
-                        func_0202a148(a, 2);
+                if (mUnk_52 >= 10) {
+                    mUnk_4c = mUnk_4c - 0x200;
+                    if (mUnk_4c < 0x800) {
+                        mUnk_4c = 0x800;
+                        func_0202a148(this, 2);
                     }
                 } else {
-                    a->mUnk_4c = a->mUnk_4c + 0x200;
-                    if (a->mUnk_4c > 0x1000) {
-                        a->mUnk_4c = 0x1000;
+                    mUnk_4c = mUnk_4c + 0x200;
+                    if (mUnk_4c > 0x1000) {
+                        mUnk_4c = 0x1000;
                     }
-                    if (a->mUnk_51 == 4) {
-                        func_0202a148(a, 4);
+                    if (mUnk_51 == 4) {
+                        func_0202a148(this, 4);
                     } else {
-                        func_0202a148(a, a->mUnk_50);
+                        func_0202a148(this, mUnk_50);
                     }
                 }
                 __clear(b, 16);
-                b[0] = a->mUnk_4c;
-                b[3] = a->mUnk_4c;
-                func_02029640(a);
-                func_0202967c(a, b);
+                b[0] = mUnk_4c;
+                b[3] = mUnk_4c;
+                func_02029640(this);
+                func_0202967c(this, b);
             }
             break;
         case 5:
-            a->mUnk_52 = a->mUnk_52 - 1;
-            if (a->mUnk_52 == 0) {
-                a->mUnk_51 = 0;
-                func_0202a148(a, a->mUnk_50);
+            mUnk_52 = mUnk_52 - 1;
+            if (mUnk_52 == 0) {
+                mUnk_51 = 0;
+                func_0202a148(this, mUnk_50);
             }
             break;
     }

@@ -37,7 +37,7 @@ void func_ov013_02105680(UnkStruct_02105784 *a);
 
 struct Unk0202ba08B;
 class CursorObjBase;
-class UnkStruct_0208ddd4;
+class SubTextureObj;
 class UnkStruct_0208e818;
 
 struct Unk020fa500B;
@@ -221,7 +221,7 @@ public:
     /* b620 */ Obj *mUnk_b620;
     /* b624 */ Obj *mUnk_b624;
     /* b628 */ Obj *mUnk_b628;
-    /* b62c */ UnkStruct_0208ddd4 *mUnk_b62c;
+    /* b62c */ SubTextureObj *mUnk_b62c;
     /* b630 */ s32 mUnk_b630;
     /* b634 */ s32 mUnk_b634;
     /* b638 */ s32 mUnk_b638;

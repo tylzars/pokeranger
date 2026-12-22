@@ -1,6 +1,4 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020295fc.h"
-
-void func_0208ddec(Obj *a);
+#include "main/code_0206facc.h"

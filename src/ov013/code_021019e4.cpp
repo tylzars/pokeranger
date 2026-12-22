@@ -612,9 +612,7 @@ void ModeCommu::func_ov013_02101a54() {
 
 void ModeCommu::func_ov013_02101a1c() {
     if (mUnk_b624 != 0) {
-        if (mUnk_b624 != 0) {
-            mUnk_b624->vfunc_04();
-        }
+        delete mUnk_b624;
         mUnk_b624 = 0;
     }
     if (mUnk_b5d0 != 0) {
@@ -625,9 +623,7 @@ void ModeCommu::func_ov013_02101a1c() {
 
 void ModeCommu::func_ov013_021019e4() {
     if (mUnk_b628 != 0) {
-        if (mUnk_b628 != 0) {
-            mUnk_b628->vfunc_04();
-        }
+        delete mUnk_b628;
         mUnk_b628 = 0;
     }
     if (mUnk_b5d4 != 0) {

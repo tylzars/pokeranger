@@ -562,8 +562,8 @@ s32 func_0201d6d4() {
     return 1;
 }
 
-void func_0201d6cc(void *a) {
-    func_0202971c((Obj *) a);
+void Obj::vfunc_0c() {
+    func_0202971c(this);
 }
 
-void func_0201d6c8() {}
+void Obj::vfunc_08() {}

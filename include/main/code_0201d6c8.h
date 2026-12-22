@@ -12,7 +12,6 @@ struct Unk0201d6c8A {
 };
 
 void func_0201d784(UnkStruct_0201f3d0 *a);
-void func_0201d6cc(void *a);
 s32 func_0201db88(Unk02004000 *a, s32 b);
 s32 func_0201db6c(Unk02004000 *a, s32 b);
 s32 func_0201db50(Unk02004000 *a, s32 b, s32 c);
@@ -144,4 +143,3 @@ void func_0201d6e0();
 void func_0201d6dc();
 void func_0201d6d8();
 s32 func_0201d6d4();
-void func_0201d6c8();

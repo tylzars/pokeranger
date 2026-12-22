@@ -200,23 +200,17 @@ MenuPlayerSub::~MenuPlayerSub() {
     for (i = 0; i < 10; i++) {
         p = mUnk_368c[i];
         if (p != 0) {
-            if (p != 0) {
-                p->vfunc_04();
-            }
+            delete p;
             mUnk_368c[i] = 0;
         }
     }
     p = mUnk_36b4;
     if (p != 0) {
-        if (p != 0) {
-            p->vfunc_04();
-        }
+        delete p;
     }
     p = mUnk_36b8;
     if (p != 0) {
-        if (p != 0) {
-            p->vfunc_04();
-        }
+        delete p;
     }
     if (mUnk_3680 != 0) {
         func_020b20b0(mUnk_3680);
@@ -506,9 +500,7 @@ MenuMiniMapCapture::MenuMiniMapCapture(s32 *a) : MenuMiniMapBase(a) {
 
 void MenuMiniMapNormal::func_0208ab90() {
     if (mUnk_59b8 != 0) {
-        if (mUnk_59b8 != 0) {
-            mUnk_59b8->vfunc_04();
-        }
+        delete mUnk_59b8;
         mUnk_59b8 = 0;
     }
     if (mUnk_59b4 != 0) {

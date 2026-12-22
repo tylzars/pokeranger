@@ -129,7 +129,7 @@ SubTextureObj::~SubTextureObj() {
     func_020b20b0(mUnk_4c);
 }
 
-void SubTextureObj::func_v4() {
+void SubTextureObj::vfunc_10() {
     Obj::vfunc_10();
 }
 

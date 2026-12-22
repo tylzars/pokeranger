@@ -4,8 +4,8 @@
 
 #pragma thumb on
 
-void func_0208ddec(Obj *a) {
-    if (func_02029e68(a) == 0) {
-        func_0202971c(a);
+void SubTextureObj::vfunc_0c() {
+    if (func_02029e68(this) == 0) {
+        func_0202971c(this);
     }
 }

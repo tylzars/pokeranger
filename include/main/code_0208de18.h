@@ -3,10 +3,8 @@
 #include "types.h"
 #include "main/code_0206facc.h"
 
-class UnkStruct_0208ddd4;
-
-void func_0208de18(UnkStruct_0208ddd4 *a, const char *b, s32 c);
-void func_0208dea0(UnkStruct_0208ddd4 *a, const char *b, const char *c, s32 d);
+void func_0208de18(SubTextureObj *a, const char *b, s32 c);
+void func_0208dea0(SubTextureObj *a, const char *b, const char *c, s32 d);
 void func_0208df2c(CursorObjBase *a);
 void func_0208df34(CursorObjBase *a, s32 b);
 void func_0208df3c(CursorObjBase *a, u8 b);

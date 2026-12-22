@@ -484,9 +484,7 @@ void func_02072b4c(MenuDictionary *a) {
             a->mUnk_7570[i] = 0;
         }
         if (a->mUnk_7588[i] != 0) {
-            if (a->mUnk_7588[i] != 0) {
-                a->mUnk_7588[i]->vfunc_04();
-            }
+            delete a->mUnk_7588[i];
             a->mUnk_7588[i] = 0;
         }
     }
