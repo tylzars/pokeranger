@@ -9,7 +9,7 @@
 #include "main/code_0204efa8.h"
 #include "main/code_020519cc.h"
 #include "main/code_02007bc4.h"
-#include "main/code_02097ef0.h"
+#include "main/code_02097e70.h"
 #include "main/code_0209abc0.h"
 
 #pragma thumb on

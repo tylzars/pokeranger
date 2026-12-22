@@ -61,7 +61,7 @@
 #include "main/code_020201a8.h"
 #include "main/code_020201cc.h"
 #include "main/code_02065d68.h"
-#include "main/code_020a56a0.h"
+#include "main/code_020a410c.h"
 #include "main/code_020a5df4.h"
 #include "main/code_020b7ce0.h"
 

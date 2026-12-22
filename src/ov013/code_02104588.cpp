@@ -29,7 +29,7 @@
 #include "main/code_02029f5c.h"
 #include "main/code_02029ee4.h"
 #include "main/code_0202a088.h"
-#include "main/code_02074ad4.h"
+#include "main/code_02073eb8.h"
 #include "code_020c39b8.h"
 #include "code_020c1f28.h"
 #include "registers.h"

@@ -4,7 +4,7 @@
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "main/code_02001418.h"
-#include "main/code_02074ad4.h"
+#include "main/code_02073eb8.h"
 #include "main/code_02001fb0.h"
 #include "code_020c39b8.h"
 #include "power_management_commands.h"

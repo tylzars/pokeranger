@@ -17,7 +17,7 @@
 #include "main/code_020b44a0.h"
 #include "main/code_020b45b8.h"
 #include "main/code_02097f74.h"
-#include "main/code_02074ad4.h"
+#include "main/code_02073eb8.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
 #include "registers.h"

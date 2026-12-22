@@ -27,13 +27,12 @@
 #include "main/code_0202ad04.h"
 #include "main/code_02088c34.h"
 #include "main/code_0201f150.h"
-#include "main/code_02097ef0.h"
+#include "main/code_02097e70.h"
 #include "main/code_020a2fb4.h"
 #include "ov012/code_020fa484.h"
 #include "main/code_0201ce4c.h"
 #include "main/code_02085d20.h"
 #include "ov015/code_02108400.h"
-#include "main/code_02097e70.h"
 
 extern "C" char SDK_OVERLAY_OV015_ID[];
 

@@ -32,7 +32,7 @@
 #include "main/code_02092d04.h"
 #include "main/code_020073a0.h"
 #include "main/code_020071b0.h"
-#include "main/code_02074ad4.h"
+#include "main/code_02073eb8.h"
 
 #pragma thumb off
 

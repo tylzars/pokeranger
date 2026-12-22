@@ -1,7 +1,25 @@
 #include "main/code_02097e70.h"
+#include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "cpu_copy_fill_2.h"
-#include "main/code_02097ef0.h"
+
+#pragma thumb on
+
+MessageBitmap::MessageBitmap() {
+    data_020f4748 = this;
+    mUnk_04 = 2;
+}
+
+#pragma thumb off
+
+#pragma thumb on
+
+MessageBitmap::~MessageBitmap() {
+    if ((mUnk_04 & 1) != 0) {
+        func_020b20b0(mUnk_0c);
+    }
+}
+#pragma thumb off
 
 #pragma thumb on
 

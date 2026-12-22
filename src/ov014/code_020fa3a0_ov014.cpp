@@ -2,7 +2,7 @@
 #include "ov014/code_020faf70.h"
 #include "ov014/code_020fbf08.h"
 #include "ov014/code_020fbfe0.h"
-#include "main/code_02074ad4.h"
+#include "main/code_02073eb8.h"
 #include "main/code_02097f74.h"
 #include "main/code_0208de18.h"
 #include "main/code_020201cc.h"

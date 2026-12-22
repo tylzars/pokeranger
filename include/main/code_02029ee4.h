@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_020295fc.h"
-#include "main/code_02074ad4.h"
+#include "main/code_02073eb8.h"
 
 struct Unk02029efc {
     /* 0x0 */ s32 mUnk_00;

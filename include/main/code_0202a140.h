@@ -3,6 +3,6 @@
 #include "types.h"
 #include "main/code_020295fc.h"
 #include "main/code_02003260.h"
-#include "main/code_02074ad4.h"
+#include "main/code_02073eb8.h"
 
 u8 func_0202a140(Obj *a);

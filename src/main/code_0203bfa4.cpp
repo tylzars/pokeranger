@@ -14,7 +14,7 @@
 #include "main/code_0205f738.h"
 #include "main/code_0206bc64.h"
 #include "main/code_02067000.h"
-#include "main/code_02074ad4.h"
+#include "main/code_02073eb8.h"
 #include "main/code_02040018.h"
 #include "main/code_0203fd6c.h"
 #include "main/code_0203fcf4.h"

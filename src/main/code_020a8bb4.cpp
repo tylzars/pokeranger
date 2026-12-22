@@ -25,7 +25,7 @@
 #include "main/code_020a7f7c.h"
 #include "code_020c7d94.h"
 #include "file_archive_access_7.h"
-#include "main/code_02074ad4.h"
+#include "main/code_02073eb8.h"
 #include "main/code_020147d4.h"
 #include "main/code_0201dba4.h"
 #include "main/code_02001afc.h"

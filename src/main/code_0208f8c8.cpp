@@ -1,9 +1,14 @@
 #include "main/code_0208f8c8.h"
+#include "main/code_0208fbf8.h"
+#include "main/code_0208fbcc.h"
+#include "main/code_02073eb8.h"
+#include "main/code_02029ee4.h"
+#include "main/code_0208fb60.h"
+#include "main/code_02029d60.h"
 #include "main/code_0208f674.h"
 #include "main/code_0208f830.h"
 #include "main/code_02029ab4.h"
 #include "main/code_02029640.h"
-#include "main/code_02029ee4.h"
 #include "main/code_0202a088.h"
 #include "main/code_020878ac.h"
 #include "main/code_020b4f84.h"
@@ -13,6 +18,55 @@
 #include "code_020cbe2c.h"
 #include "code_020c833c.h"
 #include "main/code_020b44a0.h"
+
+#pragma thumb on
+
+UnkStruct_0208fbf8::~UnkStruct_0208fbf8() {
+    if (mUnk_0c90 != 0) {
+        if (mUnk_0c90 != 0) {
+            mUnk_0c90->vfunc_04();
+        }
+    }
+    if (mUnk_0c94 != 0) {
+        if (mUnk_0c94 != 0) {
+            mUnk_0c94->vfunc_04();
+        }
+    }
+}
+#pragma thumb off
+
+#pragma thumb on
+
+void func_0208fbcc(UnkStruct_0208802cD *p, s32 q, s32 r) {
+    func_02029f10(&p->mUnk_0c24, q, r);
+    if (p->mUnk_c90 != 0) {
+        func_02029f10(p->mUnk_c90, q, r);
+    }
+}
+#pragma thumb off
+
+#pragma thumb on
+
+void UnkStruct_0208fbf8::func_0208fb60() {
+    if (mUnk_0c94 != 0) {
+        if (mUnk_0c94 != 0) {
+            mUnk_0c94->vfunc_04();
+        }
+        mUnk_0c94 = 0;
+    }
+    func_02029de4(&mUnk_0c24);
+    func_02029d60(&mUnk_0c24);
+    if (mUnk_0c90 != 0) {
+        func_02029de4(mUnk_0c90);
+        func_02029d60(mUnk_0c90);
+        if (mUnk_0c90 != 0) {
+            mUnk_0c90->vfunc_04();
+        }
+        mUnk_0c90 = 0;
+    }
+    mUnk_0cc1 = 0;
+}
+#pragma thumb off
 
 #pragma thumb on
 
@@ -86,3 +140,4 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, s32 b, s32 c, u8 d, u8 e) {
         FS_CloseFile(&f);
     }
 }
+#pragma thumb off
