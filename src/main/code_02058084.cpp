@@ -19,28 +19,92 @@ static inline s32 func_02058108_inline(Unk02058450E *a, u32 b) {
     return func_0205017c(data_020f44bc->mUnk_6f2c, b);
 }
 
-s32 func_02058084(Unk02058450E *a, Vec3 *b) {
-    u32 r = func_020583fc(a, b);
+s32 func_020583fc(void *p, Vec3 *b) {
+    Unk02058450E *a = (Unk02058450E *) p;
     if (a->mUnk_44 != 0) {
-        return func_02050110(a->mUnk_44, r);
+        Unk02058450D d;
+        Unk02058450D v;
+        func_02057ffc(&v, a->mUnk_44, b);
+        d = v;
+        return func_02058450(a, &d);
     }
-    if (data_020f44bc->mUnk_6f2c == 0) {
-        return 0;
-    }
-    return func_02050110(data_020f44bc->mUnk_6f2c, r);
+    return func_02057c68(b);
 }
 
-s32 func_020580d0(Unk02058450E *a, Vec3 *b) {
-    s32 c = func_02058108(a, b);
-    if (c == 0) {
-        return 0;
-    }
-    return c == func_02058154(a, b);
+s32 func_020583e8(void *a, Vec3 *b, s32 c) {
+    return c & func_020583fc(a, b);
 }
 
-s32 func_02058108(Unk02058450E *a, Vec3 *b) {
-    u32 r = func_020583fc(a, b);
-    return func_02058108_inline(a, r);
+static inline Unk02058450D func_02058360_inline(Unk02003260C *p, Vec3 *b) {
+    Unk02058450D v;
+    func_02057ffc(&v, p, b);
+    return v;
+}
+
+s32 func_02058360(void *p, Vec3 *b) {
+    Unk02058450E *a = (Unk02058450E *) p;
+    if (a->mUnk_44 != 0) {
+        Unk02058450D d = func_02058360_inline(a->mUnk_44, b);
+        Unk02058450M *m;
+        m = a->mUnk_44->mUnk_354;
+        if (m != 0) {
+            u16 *w = m->mUnk_00 + m->mUnk_04 * d.mUnk_04;
+            return (w[d.mUnk_00] & 0x8000) > 0;
+        }
+        return 0;
+    }
+    return func_02057b8c(b);
+}
+
+s32 func_02058338(Vec3 *a) {
+    u16 *r = func_02057f00(a);
+    if (r != 0) {
+        return (*r & 0x7f00) >> 8;
+    }
+    return 0;
+}
+
+enum Unk02058298A { Unk02058298A_0 };
+
+void func_02058298(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
+    Unk02058450M *m = b->mUnk_354;
+    u16 *p;
+    u16 *q;
+    Unk02058298A k;
+    if (m == 0) {
+        return;
+    }
+    k = (Unk02058298A) c->mUnk_04;
+    {
+        Unk02058298A z = (Unk02058298A) c->mUnk_00;
+        p = m->mUnk_00 + m->mUnk_04 * (s32) k + (s32) z;
+    }
+    if (m != 0) {
+        u16 e = *p;
+        q = p;
+        if ((e & 0x8000) > 0) {
+            q = &b->mUnk_1ae8[e & 0x7fff].mUnk_10;
+        }
+    } else {
+        q = 0;
+    }
+    d->mUnk_10 = *q;
+    *p = (u16) (d - b->mUnk_1ae8) | 0x8000;
+}
+
+s32 func_02058244(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
+    Unk02058450M *m = b->mUnk_354;
+    if (m != 0) {
+        if ((((const Unk0204fc00B *) d)->mUnk_10 & 0x8000) <= 0) {
+            Unk02058298A k = (Unk02058298A) (m->mUnk_04 * c->mUnk_04);
+            Unk02058298A w = (Unk02058298A) (u32) m->mUnk_00;
+            u32 p = c->mUnk_00 * 2;
+            p += (u32) ((u16 *) (u32) w + (s32) k);
+            *(u16 *) p = d->mUnk_10;
+            return 1;
+        }
+    }
+    return 0;
 }
 
 s32 func_02058154(void *p, Vec3 *b) {
@@ -78,90 +142,26 @@ s32 func_02058154(void *p, Vec3 *b) {
     return c;
 }
 
-enum Unk02058298A { Unk02058298A_0 };
-
-s32 func_02058244(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
-    Unk02058450M *m = b->mUnk_354;
-    if (m != 0) {
-        if ((((const Unk0204fc00B *) d)->mUnk_10 & 0x8000) <= 0) {
-            Unk02058298A k = (Unk02058298A) (m->mUnk_04 * c->mUnk_04);
-            Unk02058298A w = (Unk02058298A) (u32) m->mUnk_00;
-            u32 p = c->mUnk_00 * 2;
-            p += (u32) ((u16 *) (u32) w + (s32) k);
-            *(u16 *) p = d->mUnk_10;
-            return 1;
-        }
-    }
-    return 0;
+s32 func_02058108(Unk02058450E *a, Vec3 *b) {
+    u32 r = func_020583fc(a, b);
+    return func_02058108_inline(a, r);
 }
 
-void func_02058298(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
-    Unk02058450M *m = b->mUnk_354;
-    u16 *p;
-    u16 *q;
-    Unk02058298A k;
-    if (m == 0) {
-        return;
-    }
-    k = (Unk02058298A) c->mUnk_04;
-    {
-        Unk02058298A z = (Unk02058298A) c->mUnk_00;
-        p = m->mUnk_00 + m->mUnk_04 * (s32) k + (s32) z;
-    }
-    if (m != 0) {
-        u16 e = *p;
-        q = p;
-        if ((e & 0x8000) > 0) {
-            q = &b->mUnk_1ae8[e & 0x7fff].mUnk_10;
-        }
-    } else {
-        q = 0;
-    }
-    d->mUnk_10 = *q;
-    *p = (u16) (d - b->mUnk_1ae8) | 0x8000;
-}
-
-s32 func_02058338(Vec3 *a) {
-    u16 *r = func_02057f00(a);
-    if (r != 0) {
-        return (*r & 0x7f00) >> 8;
-    }
-    return 0;
-}
-
-static inline Unk02058450D func_02058360_inline(Unk02003260C *p, Vec3 *b) {
-    Unk02058450D v;
-    func_02057ffc(&v, p, b);
-    return v;
-}
-
-s32 func_02058360(void *p, Vec3 *b) {
-    Unk02058450E *a = (Unk02058450E *) p;
-    if (a->mUnk_44 != 0) {
-        Unk02058450D d = func_02058360_inline(a->mUnk_44, b);
-        Unk02058450M *m;
-        m = a->mUnk_44->mUnk_354;
-        if (m != 0) {
-            u16 *w = m->mUnk_00 + m->mUnk_04 * d.mUnk_04;
-            return (w[d.mUnk_00] & 0x8000) > 0;
-        }
+s32 func_020580d0(Unk02058450E *a, Vec3 *b) {
+    s32 c = func_02058108(a, b);
+    if (c == 0) {
         return 0;
     }
-    return func_02057b8c(b);
+    return c == func_02058154(a, b);
 }
 
-s32 func_020583e8(void *a, Vec3 *b, s32 c) {
-    return c & func_020583fc(a, b);
-}
-
-s32 func_020583fc(void *p, Vec3 *b) {
-    Unk02058450E *a = (Unk02058450E *) p;
+s32 func_02058084(Unk02058450E *a, Vec3 *b) {
+    u32 r = func_020583fc(a, b);
     if (a->mUnk_44 != 0) {
-        Unk02058450D d;
-        Unk02058450D v;
-        func_02057ffc(&v, a->mUnk_44, b);
-        d = v;
-        return func_02058450(a, &d);
+        return func_02050110(a->mUnk_44, r);
     }
-    return func_02057c68(b);
+    if (data_020f44bc->mUnk_6f2c == 0) {
+        return 0;
+    }
+    return func_02050110(data_020f44bc->mUnk_6f2c, r);
 }

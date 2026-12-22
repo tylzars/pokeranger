@@ -3,6 +3,7 @@
 
 // provisional: file name and boundaries
 src/itcm/code_01ff8000.cpp:
+    complete
     .text       start:0x01ff8000 end:0x01ff838c
 
 // provisional: file name and boundaries
@@ -12,6 +13,7 @@ src/itcm/code_01ff838c.cpp:
 
 // provisional: file name and boundaries
 src/itcm/code_01ff8a34.cpp:
+    complete
     .text       start:0x01ff8a34 end:0x01ff97a8
 
 // provisional: file name and boundaries
@@ -21,6 +23,7 @@ src/itcm/code_01ff97a8.cpp:
 
 // provisional: file name and boundaries
 src/itcm/code_01ff9ddc.cpp:
+    complete
     .text       start:0x01ff9ddc end:0x01ffa148
 
 // provisional: file name and boundaries
@@ -29,6 +32,7 @@ src/itcm/code_01ffa148.cpp:
 
 // provisional: file name and boundaries
 src/itcm/code_01ffb4f0.cpp:
+    complete
     .text       start:0x01ffb4f0 end:0x01ffc51c
 
 // provisional: file name and boundaries
@@ -48,10 +52,12 @@ src/itcm/code_01ffe2dc.cpp:
 
 // provisional: file name and boundaries
 src/itcm/code_01ffe930.cpp:
+    complete
     .text       start:0x01ffe930 end:0x01ffece4
 
 // provisional: file name and boundaries
 src/itcm/code_01ffece4.cpp:
+    complete
     .text       start:0x01ffece4 end:0x01fff170
 
 // provisional: file name and boundaries

@@ -6,6 +6,42 @@
 
 #pragma thumb off
 
+s32 func_0205880c(Unk02058450E *a, Unk02003260C *b) {
+    a->mUnk_44 = b;
+    return a->mUnk_44->mUnk_354 != 0;
+}
+
+s32 func_020587ec(void *p) {
+    Unk02058450E *a = (Unk02058450E *) p;
+    return func_0205880c(a, (Unk02003260C *) data_020f44bc->mUnk_6f2c);
+}
+
+void func_020587e8(void *a) {}
+
+s32 func_020587d8(void *p, Vec3 *b) {
+    Unk02058450E *a = (Unk02058450E *) p;
+    return func_01ffc280(a, b, 0);
+}
+
+s32 func_020587c8(void *p, Vec3 *b) {
+    Unk02058450E *a = (Unk02058450E *) p;
+    return func_01ffc280(a, b, a->mUnk_08);
+}
+
+Unk02058450D func_02058774(Unk02058450E *a, Unk02058450D b) {
+    Unk02058450D r;
+    s32 c = b.mUnk_00;
+    if ((c & 0x80000000) != 0) {
+        c = 0;
+    }
+    r.mUnk_00 = c & a->mUnk_0c;
+    r.mUnk_04 = b.mUnk_04 & a->mUnk_10;
+    if (r.mUnk_04 != 0) {
+        r.mUnk_00 = r.mUnk_00 | 0x94;
+    }
+    return r;
+}
+
 Unk02058450D func_020586a8(Unk02058450E *a, s32 b, s32 c) {
     Unk02058450D r;
     Unk02003260C *p = a->mUnk_44;
@@ -30,40 +66,4 @@ Unk02058450D func_020586a8(Unk02058450E *a, s32 b, s32 c) {
     r.mUnk_00 = 0;
     r.mUnk_04 = 0;
     return r;
-}
-
-Unk02058450D func_02058774(Unk02058450E *a, Unk02058450D b) {
-    Unk02058450D r;
-    s32 c = b.mUnk_00;
-    if ((c & 0x80000000) != 0) {
-        c = 0;
-    }
-    r.mUnk_00 = c & a->mUnk_0c;
-    r.mUnk_04 = b.mUnk_04 & a->mUnk_10;
-    if (r.mUnk_04 != 0) {
-        r.mUnk_00 = r.mUnk_00 | 0x94;
-    }
-    return r;
-}
-
-s32 func_020587c8(void *p, Vec3 *b) {
-    Unk02058450E *a = (Unk02058450E *) p;
-    return func_01ffc280(a, b, a->mUnk_08);
-}
-
-s32 func_020587d8(void *p, Vec3 *b) {
-    Unk02058450E *a = (Unk02058450E *) p;
-    return func_01ffc280(a, b, 0);
-}
-
-void func_020587e8(void *a) {}
-
-s32 func_020587ec(void *p) {
-    Unk02058450E *a = (Unk02058450E *) p;
-    return func_0205880c(a, (Unk02003260C *) data_020f44bc->mUnk_6f2c);
-}
-
-s32 func_0205880c(Unk02058450E *a, Unk02003260C *b) {
-    a->mUnk_44 = b;
-    return a->mUnk_44->mUnk_354 != 0;
 }

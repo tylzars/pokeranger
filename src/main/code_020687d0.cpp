@@ -29,77 +29,46 @@ static inline void func_020687d0_inline4(s32 x, s32 y, s32 z) {
     reg_G3_MTX_SCALE = z;
 }
 
-void func_020687d0(PolygonEffect *a) {
-    Unk020687d0B *q;
-    s32 i;
-    s16 t0;
-    s16 t1;
-    s16 t2;
-    s16 t3;
-    s16 e;
-    s16 f;
-    s16 g;
-    s16 p1;
-    s16 p2;
-    Unk02003260A *o;
-    Unk020687d0D *c;
-    s16 h;
-    u16 x;
-    u32 r;
-    u32 g2;
-    u32 b;
-
-    reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_POLYGON_ATTR = 0x141e00d0;
-    q = OFFSET_PTR(Unk020687d0B, a, 0x3c);
-    t2 = data_020df688[(q->mUnk_12 >> 4) * 2 + 1];
-    t3 = data_020df688[(q->mUnk_0e >> 4) * 2];
-    t1 = data_020df688[(q->mUnk_0c >> 4) * 2 + 1];
-    t0 = data_020df688[(q->mUnk_0c >> 4) * 2];
-    e = t1 >> 1;
-    f = t0 >> 1;
-    g = t0 >> 2;
-    p2 = (t1 >> 7) * (t3 >> 7) + 0x400;
-    p1 = (t1 >> 7) * (t2 >> 6);
-    for (i = 0; i < 16; i++) {
-        reg_G3_MTX_PUSH = 0;
-        o = func_02007818(&a->mUnk_138) ? a->mUnk_138.mUnk_00 : 0;
-        Vec3 v = *o->vfunc_130();
-        c = (Unk020687d0D *) ((u8 *) q + i * 14);
-        func_020687d0_inline3(v.x + (c->mUnk_14.mUnk_00 << 4), v.y + (c->mUnk_14.mUnk_02 << 4), v.z + 1);
-        func_020687d0_inline4(c->mUnk_14.mUnk_0a, c->mUnk_14.mUnk_0a, c->mUnk_14.mUnk_0a);
-        h = (data_020df688[(q->mUnk_0c >> 4) * 2 + 1] * 8) >> 12;
-        if (h > 0) {
-            g2 = (c->mUnk_14.mUnk_08 & 0x3e0) ? 31 : h;
-            r = (c->mUnk_14.mUnk_08 & 0x1f) ? 31 : h;
-            b = (c->mUnk_14.mUnk_08 & 0x7c00) ? 31 : h;
-            x = r | (g2 << 5) | (b << 10);
-        } else {
-            g2 = (c->mUnk_14.mUnk_08 & 0x3e0) ? h + 31 : 0;
-            r = (c->mUnk_14.mUnk_08 & 0x1f) ? h + 31 : 0;
-            b = (c->mUnk_14.mUnk_08 & 0x7c00) ? h + 31 : 0;
-            x = r | (g2 << 5) | (b << 10);
-        }
-        reg_G3_DIF_AMB = x | (x << 16) | 0x8000;
-        reg_G3_SPE_EMI = x | (x << 16);
-        reg_G3_BEGIN_VTXS = 1;
-        switch (c->mUnk_14.mUnk_0c) {
-            case 0:
-                func_020687d0_inline(f, p2, 0);
-                func_020687d0_inline2(e, -g);
-                func_020687d0_inline2(-f, -p2);
-                func_020687d0_inline2(-e, g);
-                break;
-            case 1:
-                func_020687d0_inline(p1, f, 0);
-                func_020687d0_inline2(g, -e);
-                func_020687d0_inline2(-p1, -f);
-                func_020687d0_inline2(-g, e);
-                break;
-        }
-        reg_G3_END_VTXS = 0;
-        reg_G3_MTX_POP = 1;
+void func_02068f28(PolygonEffect *a) {
+    if (a->mUnk_34 == 0) {
+        return;
     }
+    switch (a->mUnk_35) {
+        case 0:
+        case 1:
+            break;
+        case 2:
+            func_020693b8((Unk02068fa4_H *) a);
+            func_0206957c((Unk02068fa4 *) a);
+            break;
+        case 3:
+            func_02069260((Unk02068fa4_F *) a);
+            func_0206957c((Unk02068fa4 *) a);
+            break;
+        case 4:
+            func_020691fc((Unk020691fc *) a);
+            func_0206957c((Unk02068fa4 *) a);
+            break;
+        case 5:
+            func_02068fa4((Unk02068fa4 *) a);
+            func_0206957c((Unk02068fa4 *) a);
+            break;
+    }
+}
+
+void func_02068e78(void) {
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_DIF_AMB = 0x7fffffff;
+    reg_G3_SPE_EMI = 0x7fff7fff;
+    reg_G3_POLYGON_ATTR = 0x141e00c0;
+    reg_G3_COLOR = 0x7fff;
+    reg_G3_BEGIN_VTXS = 1;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_XY = 0x7d000000;
+    reg_G3_VTX_XY = 0x7d007d00;
+    reg_G3_VTX_XY = 0x7d00;
+    reg_G3_END_VTXS = 0;
 }
 
 void func_02068b94(PolygonEffect *a) {
@@ -182,44 +151,75 @@ void func_02068b94(PolygonEffect *a) {
     reg_G3_MTX_POP = 1;
 }
 
-void func_02068e78(void) {
-    reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_DIF_AMB = 0x7fffffff;
-    reg_G3_SPE_EMI = 0x7fff7fff;
-    reg_G3_POLYGON_ATTR = 0x141e00c0;
-    reg_G3_COLOR = 0x7fff;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_VTX_16 = 0;
-    reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = 0x7d000000;
-    reg_G3_VTX_XY = 0x7d007d00;
-    reg_G3_VTX_XY = 0x7d00;
-    reg_G3_END_VTXS = 0;
-}
+void func_020687d0(PolygonEffect *a) {
+    Unk020687d0B *q;
+    s32 i;
+    s16 t0;
+    s16 t1;
+    s16 t2;
+    s16 t3;
+    s16 e;
+    s16 f;
+    s16 g;
+    s16 p1;
+    s16 p2;
+    Unk02003260A *o;
+    Unk020687d0D *c;
+    s16 h;
+    u16 x;
+    u32 r;
+    u32 g2;
+    u32 b;
 
-void func_02068f28(PolygonEffect *a) {
-    if (a->mUnk_34 == 0) {
-        return;
-    }
-    switch (a->mUnk_35) {
-        case 0:
-        case 1:
-            break;
-        case 2:
-            func_020693b8((Unk02068fa4_H *) a);
-            func_0206957c((Unk02068fa4 *) a);
-            break;
-        case 3:
-            func_02069260((Unk02068fa4_F *) a);
-            func_0206957c((Unk02068fa4 *) a);
-            break;
-        case 4:
-            func_020691fc((Unk020691fc *) a);
-            func_0206957c((Unk02068fa4 *) a);
-            break;
-        case 5:
-            func_02068fa4((Unk02068fa4 *) a);
-            func_0206957c((Unk02068fa4 *) a);
-            break;
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_POLYGON_ATTR = 0x141e00d0;
+    q = OFFSET_PTR(Unk020687d0B, a, 0x3c);
+    t2 = data_020df688[(q->mUnk_12 >> 4) * 2 + 1];
+    t3 = data_020df688[(q->mUnk_0e >> 4) * 2];
+    t1 = data_020df688[(q->mUnk_0c >> 4) * 2 + 1];
+    t0 = data_020df688[(q->mUnk_0c >> 4) * 2];
+    e = t1 >> 1;
+    f = t0 >> 1;
+    g = t0 >> 2;
+    p2 = (t1 >> 7) * (t3 >> 7) + 0x400;
+    p1 = (t1 >> 7) * (t2 >> 6);
+    for (i = 0; i < 16; i++) {
+        reg_G3_MTX_PUSH = 0;
+        o = func_02007818(&a->mUnk_138) ? a->mUnk_138.mUnk_00 : 0;
+        Vec3 v = *o->vfunc_130();
+        c = (Unk020687d0D *) ((u8 *) q + i * 14);
+        func_020687d0_inline3(v.x + (c->mUnk_14.mUnk_00 << 4), v.y + (c->mUnk_14.mUnk_02 << 4), v.z + 1);
+        func_020687d0_inline4(c->mUnk_14.mUnk_0a, c->mUnk_14.mUnk_0a, c->mUnk_14.mUnk_0a);
+        h = (data_020df688[(q->mUnk_0c >> 4) * 2 + 1] * 8) >> 12;
+        if (h > 0) {
+            g2 = (c->mUnk_14.mUnk_08 & 0x3e0) ? 31 : h;
+            r = (c->mUnk_14.mUnk_08 & 0x1f) ? 31 : h;
+            b = (c->mUnk_14.mUnk_08 & 0x7c00) ? 31 : h;
+            x = r | (g2 << 5) | (b << 10);
+        } else {
+            g2 = (c->mUnk_14.mUnk_08 & 0x3e0) ? h + 31 : 0;
+            r = (c->mUnk_14.mUnk_08 & 0x1f) ? h + 31 : 0;
+            b = (c->mUnk_14.mUnk_08 & 0x7c00) ? h + 31 : 0;
+            x = r | (g2 << 5) | (b << 10);
+        }
+        reg_G3_DIF_AMB = x | (x << 16) | 0x8000;
+        reg_G3_SPE_EMI = x | (x << 16);
+        reg_G3_BEGIN_VTXS = 1;
+        switch (c->mUnk_14.mUnk_0c) {
+            case 0:
+                func_020687d0_inline(f, p2, 0);
+                func_020687d0_inline2(e, -g);
+                func_020687d0_inline2(-f, -p2);
+                func_020687d0_inline2(-e, g);
+                break;
+            case 1:
+                func_020687d0_inline(p1, f, 0);
+                func_020687d0_inline2(g, -e);
+                func_020687d0_inline2(-p1, -f);
+                func_020687d0_inline2(-g, e);
+                break;
+        }
+        reg_G3_END_VTXS = 0;
+        reg_G3_MTX_POP = 1;
     }
 }

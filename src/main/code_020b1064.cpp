@@ -16,6 +16,10 @@ void func_020b117c(u32 *a, u32 *b) {
     *b = reg_CP_DIVREM_RESULT_L;
 }
 
+void func_020b1178() {}
+
+void func_020b1174() {}
+
 void func_020b1118() {
     if (data_020f5008 != 0) {
         func_020b6524();
@@ -46,10 +50,6 @@ void func_020b1074(u32 a, void (*b)()) {
     }
     OS_SetIrqFunction(a, (void (*)(u32)) b);
 }
-
-void func_020b1174() {}
-
-void func_020b1178() {}
 
 OSIrqMask func_020b1064(OSIrqMask a) {
     return OS_EnableIrqMask(a | 1);

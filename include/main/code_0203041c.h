@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_020426a4.h"
 #include "main/code_02043d44.h"
+#include "main/code_02044844.h"
 
 class UnkStruct_020346f0;
 
@@ -42,5 +43,4 @@ public:
     virtual void vfunc_31(int a, UnkStruct_020346f0 *b, UnkStruct_020346f0 *c);
 };
 
-int func_02044844(int a);
 Vec3 func_020447c0(s32 a);

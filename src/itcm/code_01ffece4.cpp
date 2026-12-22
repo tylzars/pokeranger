@@ -6,67 +6,35 @@
 
 #pragma thumb off
 
-extern "C" void func_01ffece4(s32 a, s32 b, s32 c) {
-    u32 x, y;
-    switch (a) {
-        case 0:
-            func_02066960(&x, &y);
-            reg_G2_BG0OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
-            break;
-        case 1:
-            func_0206691c(&x, &y);
-            reg_G2_BG1OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
-            break;
-        case 2:
-            func_020668d8(&x, &y);
-            reg_G2_BG2OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
-            break;
-        case 3:
-            func_02066894(&x, &y);
-            reg_G2_BG3OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
-            break;
-        case 4:
-            func_02066850(&x, &y);
-            reg_G2S_DB_BG0OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
-            break;
-        case 5:
-            func_0206680c(&x, &y);
-            reg_G2S_DB_BG1OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
-            break;
-        case 6:
-            func_020667c8(&x, &y);
-            reg_G2S_DB_BG2OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
-            break;
-        case 7:
-            func_02066784(&x, &y);
-            reg_G2S_DB_BG3OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
-            break;
-    }
-}
-
 static inline void func_01ffef2c_inline(s32 v1, s32 v2, s32 v3, s32 v4, s32 v5, s32 v6, s32 v7, u32 v8) {
     reg_G3_TEXIMAGE_PARAM =
         (v8 >> 3) | (v1 << 26) | (v2 << 30) | (v3 << 20) | (v4 << 23) | (v5 << 16) | (v6 << 18) | (v7 << 29);
 }
+
 static inline void func_01ffef2c_inline2(u32 addr) {
     reg_G3_TEXPLTT_BASE = addr >> 4;
 }
+
 static inline void func_01ffef2c_inline3(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;
 }
+
 static inline void func_01ffef2c_inline4(s32 x, s32 y, s32 z) {
     reg_G3_MTX_SCALE = x;
     reg_G3_MTX_SCALE = y;
     reg_G3_MTX_SCALE = z;
 }
+
 static inline void func_01ffef2c_inline5(s16 s, s16 t) {
     reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
 }
+
 static inline void func_01ffef2c_inline6(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
+
 extern "C" void func_01ffef2c(void *p) {
     Unk02090a0c *a = (Unk02090a0c *) p;
     s32 b;
@@ -113,4 +81,41 @@ extern "C" void func_01ffef2c(void *p) {
     func_01ffef2c_inline6(a->mUnk_2c, 0);
     reg_G3_END_VTXS = 0;
     reg_G3_MTX_POP = 1;
+}
+extern "C" void func_01ffece4(s32 a, s32 b, s32 c) {
+    u32 x, y;
+    switch (a) {
+        case 0:
+            func_02066960(&x, &y);
+            reg_G2_BG0OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
+            break;
+        case 1:
+            func_0206691c(&x, &y);
+            reg_G2_BG1OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
+            break;
+        case 2:
+            func_020668d8(&x, &y);
+            reg_G2_BG2OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
+            break;
+        case 3:
+            func_02066894(&x, &y);
+            reg_G2_BG3OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
+            break;
+        case 4:
+            func_02066850(&x, &y);
+            reg_G2S_DB_BG0OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
+            break;
+        case 5:
+            func_0206680c(&x, &y);
+            reg_G2S_DB_BG1OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
+            break;
+        case 6:
+            func_020667c8(&x, &y);
+            reg_G2S_DB_BG2OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
+            break;
+        case 7:
+            func_02066784(&x, &y);
+            reg_G2S_DB_BG3OFS = ((x + b) & 0x1ff) | (((y + c) << 16) & 0x1ff0000);
+            break;
+    }
 }

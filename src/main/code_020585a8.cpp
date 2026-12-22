@@ -4,6 +4,22 @@
 
 #pragma thumb off
 
+s32 func_02058668(s32 a, s32 b) {
+    s32 t = b - (b & -0x1000);
+    u32 c;
+    if (((t < 0) ? (-t) : (t)) < 0x200) {
+        c = b;
+        c = (u32) (c & -0x1000);
+        if (t > 0) {
+            c += 0x200;
+            b = c;
+        } else {
+            b = c - 0x200;
+        }
+    }
+    return b;
+}
+
 s32 func_020585a8(Unk02058450E *a, Unk02058450D *b) {
     Unk02003260C *p = a->mUnk_44;
     s32 v;
@@ -32,20 +48,4 @@ s32 func_020585a8(Unk02058450E *a, Unk02058450D *b) {
         v = 0;
     }
     return v;
-}
-
-s32 func_02058668(s32 a, s32 b) {
-    s32 t = b - (b & -0x1000);
-    u32 c;
-    if (((t < 0) ? (-t) : (t)) < 0x200) {
-        c = b;
-        c = (u32) (c & -0x1000);
-        if (t > 0) {
-            c += 0x200;
-            b = c;
-        } else {
-            b = c - 0x200;
-        }
-    }
-    return b;
 }

@@ -5,6 +5,24 @@
 
 #pragma thumb on
 
+s32 func_020451d0(Unk02044bd4 *a, Vec3 *b) {
+    if (a->mUnk_65 & 0x40) {
+        a->mUnk_65 &= ~0x40;
+        func_02044c94(a, b);
+        return 0;
+    }
+    Vec3 d;
+    VEC_Subtract(b, func_02044bf0(a, 0), &d);
+    s32 s = FX_Sqrt(((s32) (((s64) d.z * d.z + 0x800) >> 12)) +
+                    (((s32) (((s64) d.x * d.x + 0x800) >> 12)) + ((s32) (((s64) d.y * d.y + 0x800) >> 12))));
+    if (s > 0x800) {
+        func_02044c54(a, b);
+        s -= 0x800;
+        a->mUnk_65 &= ~0x80;
+    }
+    return s;
+}
+
 void func_020450c4(Unk02044bd4 *a, Vec3 *b) {
     if (a->mUnk_65 & 0x40) {
         a->mUnk_65 &= ~0x40;
@@ -30,22 +48,4 @@ void func_020450c4(Unk02044bd4 *a, Vec3 *b) {
             func_02044c54(a, &c);
         }
     }
-}
-
-s32 func_020451d0(Unk02044bd4 *a, Vec3 *b) {
-    if (a->mUnk_65 & 0x40) {
-        a->mUnk_65 &= ~0x40;
-        func_02044c94(a, b);
-        return 0;
-    }
-    Vec3 d;
-    VEC_Subtract(b, func_02044bf0(a, 0), &d);
-    s32 s = FX_Sqrt(((s32) (((s64) d.z * d.z + 0x800) >> 12)) +
-                    (((s32) (((s64) d.x * d.x + 0x800) >> 12)) + ((s32) (((s64) d.y * d.y + 0x800) >> 12))));
-    if (s > 0x800) {
-        func_02044c54(a, b);
-        s -= 0x800;
-        a->mUnk_65 &= ~0x80;
-    }
-    return s;
 }

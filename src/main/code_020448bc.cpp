@@ -9,18 +9,18 @@
 
 #pragma thumb on
 
-s32 func_020448bc(s32 a) {
-    return data_020f18ac->mUnk_60dc[a].mUnk_20;
-}
-
-void func_020448d8(s32 a, UnkStruct_020346f0 *b) {
-    func_02017244(&data_020f18ac->mUnk_60dc[a], (Unk02003260A *) b);
+s32 func_02044920() {
+    return data_020f18ac->mUnk_60dc[0].mUnk_9e8;
 }
 
 void func_020448fc(s32 a) {
     func_02065784(&data_020f44bc->mUnk_6f2c->mUnk_1948, a);
 }
 
-s32 func_02044920() {
-    return data_020f18ac->mUnk_60dc[0].mUnk_9e8;
+void func_020448d8(s32 a, UnkStruct_020346f0 *b) {
+    func_02017244(&data_020f18ac->mUnk_60dc[a], (Unk02003260A *) b);
+}
+
+s32 func_020448bc(s32 a) {
+    return data_020f18ac->mUnk_60dc[a].mUnk_20;
 }

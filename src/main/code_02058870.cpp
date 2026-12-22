@@ -4,14 +4,13 @@
 
 #pragma thumb on
 
-void func_02058870(Unk02058848A *a, Unk02058848B *b) {
-    b->mUnk_14 = 0;
-    b->mUnk_18 = a->mUnk_00;
-    if (b->mUnk_18 != 0) {
-        b->mUnk_18->mUnk_14 = b;
+Unk020519ccU::~Unk020519ccU() {
+    if (data_020f44d4 == this) {
+        data_020f44d4 = 0;
     }
-    b->mUnk_10 = a;
-    a->mUnk_00 = b;
+    while (mUnk_00 != 0) {
+        func_02058848(this, mUnk_00);
+    }
 }
 
 void func_02058888(Unk020519ccU *a, s32 b) {
@@ -26,11 +25,12 @@ void func_02058888(Unk020519ccU *a, s32 b) {
     }
 }
 
-Unk020519ccU::~Unk020519ccU() {
-    if (data_020f44d4 == this) {
-        data_020f44d4 = 0;
+void func_02058870(Unk02058848A *a, Unk02058848B *b) {
+    b->mUnk_14 = 0;
+    b->mUnk_18 = a->mUnk_00;
+    if (b->mUnk_18 != 0) {
+        b->mUnk_18->mUnk_14 = b;
     }
-    while (mUnk_00 != 0) {
-        func_02058848(this, mUnk_00);
-    }
+    b->mUnk_10 = a;
+    a->mUnk_00 = b;
 }

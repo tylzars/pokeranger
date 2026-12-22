@@ -21,12 +21,12 @@ static inline Vec3 func_02044948_inline(UnkStruct_020f44bc_2 *q, s32 *l) {
     return u;
 }
 
-int func_02044948(Vec3 *a) {
+int func_020449f4(Vec3 *a) {
     MapMgr *p = data_020f44bc;
     UnkStruct_020f44bc_2 *q = p->mUnk_6f2c;
     s32 l[2];
     Vec3 w;
-    if (q != 0 && q->mUnk_19e8 != 0 && func_020275ec(q->mUnk_19e8, l) != 0) {
+    if (q != 0 && q->mUnk_19e8 != 0 && func_02027668(q->mUnk_19e8, l) != 0) {
         w = func_02044948_inline(p->mUnk_6f2c, l);
         a->x = w.x;
         a->y = w.y;
@@ -36,12 +36,12 @@ int func_02044948(Vec3 *a) {
     return 0;
 }
 
-int func_020449f4(Vec3 *a) {
+int func_02044948(Vec3 *a) {
     MapMgr *p = data_020f44bc;
     UnkStruct_020f44bc_2 *q = p->mUnk_6f2c;
     s32 l[2];
     Vec3 w;
-    if (q != 0 && q->mUnk_19e8 != 0 && func_02027668(q->mUnk_19e8, l) != 0) {
+    if (q != 0 && q->mUnk_19e8 != 0 && func_020275ec(q->mUnk_19e8, l) != 0) {
         w = func_02044948_inline(p->mUnk_6f2c, l);
         a->x = w.x;
         a->y = w.y;

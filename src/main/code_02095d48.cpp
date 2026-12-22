@@ -87,22 +87,22 @@ ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
 
 #pragma thumb off
 
-Unk02095ff4B *func_02095ff4(Unk02095ff4 *p) {
+Unk02095ff4C *func_0209602c(Unk02095ff4 *p) {
     s32 i;
-    Unk02095ff4B *e = p->mUnk_1a3c;
+    Unk02095ff4C *e = p->mUnk_0a3c;
     for (i = 0; i < 128; e++, i++) {
-        if (e->mUnk_04 == 0) {
+        if (e->mUnk_00 == 0) {
             return e;
         }
     }
     return 0;
 }
 
-Unk02095ff4C *func_0209602c(Unk02095ff4 *p) {
+Unk02095ff4B *func_02095ff4(Unk02095ff4 *p) {
     s32 i;
-    Unk02095ff4C *e = p->mUnk_0a3c;
+    Unk02095ff4B *e = p->mUnk_1a3c;
     for (i = 0; i < 128; e++, i++) {
-        if (e->mUnk_00 == 0) {
+        if (e->mUnk_04 == 0) {
             return e;
         }
     }
@@ -199,25 +199,13 @@ void func_02095df8(Unk02095df8 *a, Unk02095d48B *b) {
 
 #pragma thumb off
 
-void func_02095d48(Unk02095d48 *p, Unk02095d48B *q) {
-    if (q->mUnk_1c != 0) {
-        q->mUnk_1c->mUnk_18 = q->mUnk_18;
-    }
-    if (q->mUnk_18 != 0) {
-        q->mUnk_18->mUnk_1c = q->mUnk_1c;
-    }
-    if (p->mUnk_08 == q) {
-        p->mUnk_08 = q->mUnk_1c;
-    }
-}
-
-void func_02095d7c(Unk02095d48 *p, Unk02095d48B *q) {
-    q->mUnk_1c = p->mUnk_08;
+void func_02095dd4(Unk02095d48 *p, Unk02095d48B *q) {
+    q->mUnk_1c = p->mUnk_04;
     q->mUnk_18 = 0;
     if (q->mUnk_1c != 0) {
         q->mUnk_1c->mUnk_18 = q;
     }
-    p->mUnk_08 = q;
+    p->mUnk_04 = q;
 }
 
 void func_02095da0(Unk02095d48 *p, Unk02095d48B *q) {
@@ -232,12 +220,24 @@ void func_02095da0(Unk02095d48 *p, Unk02095d48B *q) {
     }
 }
 
-void func_02095dd4(Unk02095d48 *p, Unk02095d48B *q) {
-    q->mUnk_1c = p->mUnk_04;
+void func_02095d7c(Unk02095d48 *p, Unk02095d48B *q) {
+    q->mUnk_1c = p->mUnk_08;
     q->mUnk_18 = 0;
     if (q->mUnk_1c != 0) {
         q->mUnk_1c->mUnk_18 = q;
     }
-    p->mUnk_04 = q;
+    p->mUnk_08 = q;
+}
+
+void func_02095d48(Unk02095d48 *p, Unk02095d48B *q) {
+    if (q->mUnk_1c != 0) {
+        q->mUnk_1c->mUnk_18 = q->mUnk_18;
+    }
+    if (q->mUnk_18 != 0) {
+        q->mUnk_18->mUnk_1c = q->mUnk_1c;
+    }
+    if (p->mUnk_08 == q) {
+        p->mUnk_08 = q->mUnk_1c;
+    }
 }
 #pragma thumb on

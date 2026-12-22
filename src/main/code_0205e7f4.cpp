@@ -17,6 +17,190 @@
 
 #pragma thumb on
 
+Unk0205e7f4 *func_0205ed54(Unk0205e7f4 *a, Map *b) {
+    a->mUnk_00 = b;
+    a->mUnk_04 = 0;
+    a->mUnk_06 = 0;
+    a->mUnk_08 = 0;
+    func_020b6494(&a->mUnk_0c);
+    a->mUnk_1c = 0;
+    a->mUnk_18 = a->mUnk_00->mUnk_0358;
+    func_0205ebf0(a);
+    return a;
+}
+
+Unk0205e7f4 *func_0205ed34(Unk0205e7f4 *a) {
+    func_020b6468((Unk02007558 *) &a->mUnk_0c);
+    if (a->mUnk_1c != 0) {
+        func_020b20b0(a->mUnk_1c);
+    }
+    func_020b6480((Unk02007558 *) &a->mUnk_0c);
+    return a;
+}
+
+void func_0205ebf0(Unk0205e7f4 *a) {
+    s32 i;
+    s32 n = a->mUnk_18;
+    Unk0205e7f4C *r;
+    Unk0205e7f4B *p;
+    s32 v1;
+    s32 z1;
+    s32 z2;
+
+    if (n == 0) {
+        return;
+    }
+    Map *c = a->mUnk_00;
+    Vec3 v = c->mUnk_19ec;
+    r = (Unk0205e7f4C *) c->mUnk_0354;
+    a->mUnk_1c = (Unk0205e7f4B *) func_020b20e8(n * 28);
+    p = a->mUnk_1c;
+    i = 0;
+    v1 = v.z;
+    z1 = 0;
+    z2 = 0;
+    for (; i < a->mUnk_18; i++, r++, p++) {
+        Unk020519ccM *m = a->mUnk_00->func_020568dc(r->mUnk_00);
+        p->mUnk_00 = v.x + (m->mUnk_14 << 12);
+        p->mUnk_04 = v1 + (m->mUnk_16 << 12);
+        p->mUnk_08 = v.x + ((m->mUnk_18 + 1) << 12);
+        p->mUnk_0c = v1 + ((m->mUnk_1a + 1) << 12);
+        p->mUnk_18 = 1;
+        p->mUnk_19 = z1;
+        p->mUnk_1b = z1;
+        switch (m->mUnk_09) {
+            case 0:
+                p->mUnk_1a = 1;
+                p->mUnk_0c += 0x4000;
+                p->mUnk_10 = (p->mUnk_00 + p->mUnk_08) >> 1;
+                p->mUnk_14 = p->mUnk_04 - 0x5000;
+                break;
+            case 4:
+                p->mUnk_1a = 2;
+                p->mUnk_04 -= 0x4000;
+                p->mUnk_10 = (p->mUnk_00 + p->mUnk_08) >> 1;
+                p->mUnk_14 = p->mUnk_0c + 0x5000;
+                break;
+            case 6:
+                p->mUnk_1a = 3;
+                p->mUnk_08 += 0x4000;
+                p->mUnk_10 = p->mUnk_00 - 0x5000;
+                p->mUnk_14 = (p->mUnk_04 + p->mUnk_0c) >> 1;
+                break;
+            case 2:
+                p->mUnk_1a = 4;
+                p->mUnk_00 -= 0x4000;
+                p->mUnk_10 = p->mUnk_08 + 0x5000;
+                p->mUnk_14 = (p->mUnk_04 + p->mUnk_0c) >> 1;
+                break;
+            default:
+                p->mUnk_18 = z2;
+                break;
+        }
+    }
+}
+
+void func_0205eab0(Unk0205e7f4 *a) {
+    UnkStruct_02007bc4 *p = func_02017b34(&data_020f18ac->mUnk_60dc[data_020f18ac->mUnk_56e4]);
+    Vec3 v = *p->vfunc_130();
+    s32 i = 0;
+    s32 z1 = 0;
+    s32 z3 = 0;
+    s32 z2 = 0;
+    s32 z4 = 0;
+    s32 v1;
+    for (i = 0; i < a->mUnk_18; i++) {
+        Unk0205e7f4B *q = &a->mUnk_1c[i];
+        s32 g;
+        s32 d;
+        s32 t;
+        s32 f;
+        if (q->mUnk_18 == 0) {
+            continue;
+        }
+        if (q->mUnk_00 <= v.x && q->mUnk_08 >= v.x && q->mUnk_04 <= (v1 = v.z) && q->mUnk_0c >= v1) {
+            g = p->vfunc_138();
+            switch (q->mUnk_1a) {
+                case 1:
+                    t = z1;
+                    break;
+
+                case 2:
+                    t = -0x3244;
+                    break;
+
+                case 3:
+                    t = -0x1922;
+                    break;
+
+                case 4:
+                    t = 0x1922;
+                    break;
+
+                default:
+                    f = z2;
+                    goto done;
+            }
+
+            d = t - g;
+            if (d > 0x3244) {
+                d -= (d + 0x3244) / 0x6488 * 0x6488;
+            } else if (d < -0x3244) {
+                d += (((d < 0) ? (-d) : (d)) + 0x3244) / 0x6488 * 0x6488;
+            }
+            if (d < 0) {
+                d = -d;
+            }
+            if (d < 0xc91) {
+                f = 1;
+            } else {
+                f = z3;
+            }
+        done:
+            if (f != 0) {
+                q->mUnk_19 = 1;
+                continue;
+            }
+        }
+        q->mUnk_19 = z4;
+    }
+}
+
+void func_0205e9fc(Unk0205e7f4 *a) {
+    s32 i;
+
+    a->mUnk_05 = 0;
+    a->mUnk_06++;
+    if (a->mUnk_06 == 30) {
+        a->mUnk_06 = 0;
+    }
+    a->mUnk_08 = a->mUnk_06 * 68;
+    for (i = 0; i < a->mUnk_18; i++) {
+        Unk0205e7f4B *p = &a->mUnk_1c[i];
+        if (p->mUnk_18 == 0) {
+            continue;
+        }
+        if (p->mUnk_19 != 0) {
+            if (p->mUnk_1b < 10) {
+                p->mUnk_1b++;
+            }
+        } else if (p->mUnk_1b != 0) {
+            p->mUnk_1b--;
+        }
+        if (p->mUnk_19 != 0 || p->mUnk_1b != 0) {
+            a->mUnk_05 = 1;
+        }
+    }
+    if (a->mUnk_05 != 0) {
+        if (func_020b63b8(&a->mUnk_0c) == 0) {
+            func_020b5fcc((Unk020b60f8 *) &a->mUnk_0c, 2, (s32) data_020ddcfc, 0x100, 0, 0);
+            func_020b5f7c((Unk020b60f8 *) &a->mUnk_0c, (s32) data_020ddcf4, 8);
+        }
+    } else {
+        func_020b6468((Unk02007558 *) &a->mUnk_0c);
+    }
+}
+
 void func_0205e7f4(Unk0205e7f4 *a) {
     s32 i = 0;
     s32 k = 0;
@@ -117,188 +301,4 @@ void func_0205e7f4(Unk0205e7f4 *a) {
         reg_G3_END_VTXS = k;
         reg_G3_MTX_POP = 1;
     }
-}
-
-void func_0205e9fc(Unk0205e7f4 *a) {
-    s32 i;
-
-    a->mUnk_05 = 0;
-    a->mUnk_06++;
-    if (a->mUnk_06 == 30) {
-        a->mUnk_06 = 0;
-    }
-    a->mUnk_08 = a->mUnk_06 * 68;
-    for (i = 0; i < a->mUnk_18; i++) {
-        Unk0205e7f4B *p = &a->mUnk_1c[i];
-        if (p->mUnk_18 == 0) {
-            continue;
-        }
-        if (p->mUnk_19 != 0) {
-            if (p->mUnk_1b < 10) {
-                p->mUnk_1b++;
-            }
-        } else if (p->mUnk_1b != 0) {
-            p->mUnk_1b--;
-        }
-        if (p->mUnk_19 != 0 || p->mUnk_1b != 0) {
-            a->mUnk_05 = 1;
-        }
-    }
-    if (a->mUnk_05 != 0) {
-        if (func_020b63b8(&a->mUnk_0c) == 0) {
-            func_020b5fcc((Unk020b60f8 *) &a->mUnk_0c, 2, (s32) data_020ddcfc, 0x100, 0, 0);
-            func_020b5f7c((Unk020b60f8 *) &a->mUnk_0c, (s32) data_020ddcf4, 8);
-        }
-    } else {
-        func_020b6468((Unk02007558 *) &a->mUnk_0c);
-    }
-}
-
-void func_0205eab0(Unk0205e7f4 *a) {
-    UnkStruct_02007bc4 *p = func_02017b34(&data_020f18ac->mUnk_60dc[data_020f18ac->mUnk_56e4]);
-    Vec3 v = *p->vfunc_130();
-    s32 i = 0;
-    s32 z1 = 0;
-    s32 z3 = 0;
-    s32 z2 = 0;
-    s32 z4 = 0;
-    s32 v1;
-    for (i = 0; i < a->mUnk_18; i++) {
-        Unk0205e7f4B *q = &a->mUnk_1c[i];
-        s32 g;
-        s32 d;
-        s32 t;
-        s32 f;
-        if (q->mUnk_18 == 0) {
-            continue;
-        }
-        if (q->mUnk_00 <= v.x && q->mUnk_08 >= v.x && q->mUnk_04 <= (v1 = v.z) && q->mUnk_0c >= v1) {
-            g = p->vfunc_138();
-            switch (q->mUnk_1a) {
-                case 1:
-                    t = z1;
-                    break;
-
-                case 2:
-                    t = -0x3244;
-                    break;
-
-                case 3:
-                    t = -0x1922;
-                    break;
-
-                case 4:
-                    t = 0x1922;
-                    break;
-
-                default:
-                    f = z2;
-                    goto done;
-            }
-
-            d = t - g;
-            if (d > 0x3244) {
-                d -= (d + 0x3244) / 0x6488 * 0x6488;
-            } else if (d < -0x3244) {
-                d += (((d < 0) ? (-d) : (d)) + 0x3244) / 0x6488 * 0x6488;
-            }
-            if (d < 0) {
-                d = -d;
-            }
-            if (d < 0xc91) {
-                f = 1;
-            } else {
-                f = z3;
-            }
-        done:
-            if (f != 0) {
-                q->mUnk_19 = 1;
-                continue;
-            }
-        }
-        q->mUnk_19 = z4;
-    }
-}
-
-void func_0205ebf0(Unk0205e7f4 *a) {
-    s32 i;
-    s32 n = a->mUnk_18;
-    Unk0205e7f4C *r;
-    Unk0205e7f4B *p;
-    s32 v1;
-    s32 z1;
-    s32 z2;
-
-    if (n == 0) {
-        return;
-    }
-    Map *c = a->mUnk_00;
-    Vec3 v = c->mUnk_19ec;
-    r = (Unk0205e7f4C *) c->mUnk_0354;
-    a->mUnk_1c = (Unk0205e7f4B *) func_020b20e8(n * 28);
-    p = a->mUnk_1c;
-    i = 0;
-    v1 = v.z;
-    z1 = 0;
-    z2 = 0;
-    for (; i < a->mUnk_18; i++, r++, p++) {
-        Unk020519ccM *m = a->mUnk_00->func_020568dc(r->mUnk_00);
-        p->mUnk_00 = v.x + (m->mUnk_14 << 12);
-        p->mUnk_04 = v1 + (m->mUnk_16 << 12);
-        p->mUnk_08 = v.x + ((m->mUnk_18 + 1) << 12);
-        p->mUnk_0c = v1 + ((m->mUnk_1a + 1) << 12);
-        p->mUnk_18 = 1;
-        p->mUnk_19 = z1;
-        p->mUnk_1b = z1;
-        switch (m->mUnk_09) {
-            case 0:
-                p->mUnk_1a = 1;
-                p->mUnk_0c += 0x4000;
-                p->mUnk_10 = (p->mUnk_00 + p->mUnk_08) >> 1;
-                p->mUnk_14 = p->mUnk_04 - 0x5000;
-                break;
-            case 4:
-                p->mUnk_1a = 2;
-                p->mUnk_04 -= 0x4000;
-                p->mUnk_10 = (p->mUnk_00 + p->mUnk_08) >> 1;
-                p->mUnk_14 = p->mUnk_0c + 0x5000;
-                break;
-            case 6:
-                p->mUnk_1a = 3;
-                p->mUnk_08 += 0x4000;
-                p->mUnk_10 = p->mUnk_00 - 0x5000;
-                p->mUnk_14 = (p->mUnk_04 + p->mUnk_0c) >> 1;
-                break;
-            case 2:
-                p->mUnk_1a = 4;
-                p->mUnk_00 -= 0x4000;
-                p->mUnk_10 = p->mUnk_08 + 0x5000;
-                p->mUnk_14 = (p->mUnk_04 + p->mUnk_0c) >> 1;
-                break;
-            default:
-                p->mUnk_18 = z2;
-                break;
-        }
-    }
-}
-
-Unk0205e7f4 *func_0205ed34(Unk0205e7f4 *a) {
-    func_020b6468((Unk02007558 *) &a->mUnk_0c);
-    if (a->mUnk_1c != 0) {
-        func_020b20b0(a->mUnk_1c);
-    }
-    func_020b6480((Unk02007558 *) &a->mUnk_0c);
-    return a;
-}
-
-Unk0205e7f4 *func_0205ed54(Unk0205e7f4 *a, Map *b) {
-    a->mUnk_00 = b;
-    a->mUnk_04 = 0;
-    a->mUnk_06 = 0;
-    a->mUnk_08 = 0;
-    func_020b6494(&a->mUnk_0c);
-    a->mUnk_1c = 0;
-    a->mUnk_18 = a->mUnk_00->mUnk_0358;
-    func_0205ebf0(a);
-    return a;
 }

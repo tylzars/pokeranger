@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0206fd84.h"
 #include "main/code_0201dba4.h"
+#include "main/code_020b1064.h"
 
 struct Unk020b567c;
 
@@ -161,7 +162,6 @@ struct Unk020011fc {
 
 void func_020b5530();
 extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
-void func_020b1178();
 extern "C" void VBlankIntrWait();
 void func_020011fc();
 

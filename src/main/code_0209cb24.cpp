@@ -19,6 +19,30 @@
 
 #pragma thumb on
 
+void func_0209cf58(s32 a, s32 b, s32 c) {
+    func_0201e754(&data_020f18c8->mUnk_08);
+    func_0201e590(&data_020f18c8->mUnk_08, 3);
+    func_0201e590(&data_020f18c8->mUnk_08, 2);
+    func_0201e584(&data_020f18c8->mUnk_08, 6);
+    func_0204f5b4((Map *) func_02017b74(&data_020f18ac->mUnk_60dc[a], 0)->mUnk_2f8);
+    data_020f18c8->vfunc_83(b, c);
+}
+
+s32 func_0209ced4(UnkStruct_020a2fb4 *a) {
+    s32 r0 = a->mUnk_34[a->mUnk_28--];
+    s32 r2 = a->mUnk_34[a->mUnk_28--];
+    s32 r6 = a->mUnk_34[a->mUnk_28--];
+    s32 r4;
+    if (r0 == 4) {
+        Vec3 t = func_0209b054(data_020f475c, r2);
+        r4 = func_02002e90(data_020f1884, r6, &t);
+        CharacterMgr *p = data_020f1884;
+        func_02002e00(p, func_02003758(p, r4));
+    }
+    a->mUnk_34[++a->mUnk_28] = r4;
+    return 3;
+}
+
 s32 func_0209cb24(UnkStruct_020a2fb4 *a) {
     s32 r5 = a->mUnk_34[a->mUnk_28--];
     s32 v = data_020f18c8->vfunc_87();
@@ -138,30 +162,6 @@ s32 func_0209cb24(UnkStruct_020a2fb4 *a) {
         }
     }
     return 3;
-}
-
-s32 func_0209ced4(UnkStruct_020a2fb4 *a) {
-    s32 r0 = a->mUnk_34[a->mUnk_28--];
-    s32 r2 = a->mUnk_34[a->mUnk_28--];
-    s32 r6 = a->mUnk_34[a->mUnk_28--];
-    s32 r4;
-    if (r0 == 4) {
-        Vec3 t = func_0209b054(data_020f475c, r2);
-        r4 = func_02002e90(data_020f1884, r6, &t);
-        CharacterMgr *p = data_020f1884;
-        func_02002e00(p, func_02003758(p, r4));
-    }
-    a->mUnk_34[++a->mUnk_28] = r4;
-    return 3;
-}
-
-void func_0209cf58(s32 a, s32 b, s32 c) {
-    func_0201e754(&data_020f18c8->mUnk_08);
-    func_0201e590(&data_020f18c8->mUnk_08, 3);
-    func_0201e590(&data_020f18c8->mUnk_08, 2);
-    func_0201e584(&data_020f18c8->mUnk_08, 6);
-    func_0204f5b4((Map *) func_02017b74(&data_020f18ac->mUnk_60dc[a], 0)->mUnk_2f8);
-    data_020f18c8->vfunc_83(b, c);
 }
 
 #pragma thumb off

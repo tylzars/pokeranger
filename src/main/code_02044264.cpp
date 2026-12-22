@@ -22,6 +22,81 @@
 
 #pragma thumb on
 
+static inline void func_02044678_inline(Vec3 *o) {
+    if (data_020f44bc->mUnk_6f2c != 0) {
+        *(Unk02040480A *) o = *(Unk02040480A *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19ec);
+    } else {
+        Vec3 u;
+        u.z = 0;
+        u.y = 0;
+        u.x = 0;
+        *(Unk02040480A *) o = *(Unk02040480A *) &u;
+    }
+}
+
+s32 func_02044678(Vec3 *a, s32 b) {
+    Vec3 v;
+    func_02044678_inline(&v);
+    s32 x = v.x;
+    s32 z = v.z;
+    if (a->x > x - b && a->x < x + b + 0x100 && a->z > z - b && a->z < z + b + 0xc0) {
+        return 1;
+    }
+    return 0;
+}
+
+void UnkStruct_020346f0::func_0204462c(s32 b, s32 c, Vec3 *d) {
+    if (mUnk_623 != 0) {
+        func_02016284((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + b * 0x1340), c, d);
+    } else {
+        func_02016298((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + b * 0x1340), c, d);
+    }
+}
+
+void UnkStruct_020346f0::func_02044504(u32 b) {
+    Vec3 v;
+    func_020b1468(&v, 0, 0, 0);
+    if ((b & 0x20) != 0 && mUnk_4a0 == 0) {
+        if (mUnk_6f4 != 0) {
+            func_020438b4(mUnk_5f4);
+        } else {
+            func_020438e0();
+        }
+    } else if ((b & 0x10) != 0) {
+        mUnk_4a8 &= ~0x10;
+    } else if ((b & 2) != 0) {
+        func_0204307c();
+    } else if ((b & 4) != 0) {
+        func_020430cc();
+    } else if ((b & 8) != 0) {
+        func_02043124();
+    } else if ((b & 0x100) != 0 && mUnk_4a0 == 0) {
+        Vec3 *p = func_02044934();
+        mUnk_688 = p->x;
+        mUnk_68c = p->y;
+        mUnk_690 = p->z;
+        mUnk_653 = 1;
+        mUnk_652 = 1;
+        func_0203fd6c(3);
+    } else if ((b & 0x400) != 0) {
+        mUnk_65d = 1;
+        mUnk_8c |= 1;
+        mUnk_520.mUnk_33 = 1;
+        func_02041f44(1);
+    }
+}
+
+int UnkStruct_020346f0::func_020444f4() {
+    return vfunc_4();
+}
+
+s32 UnkStruct_020346f0::func_020444cc() {
+    if (mUnk_626 != 0 && mUnk_65d != 0) {
+        return 0;
+    }
+    return mUnk_628;
+}
+
 void UnkStruct_020346f0::func_02044264(s32 b, s32 c) {
     u8 r7;
     if (mUnk_639 != 0) {
@@ -137,79 +212,4 @@ void UnkStruct_020346f0::func_02044264(s32 b, s32 c) {
             }
         }
     }
-}
-
-s32 UnkStruct_020346f0::func_020444cc() {
-    if (mUnk_626 != 0 && mUnk_65d != 0) {
-        return 0;
-    }
-    return mUnk_628;
-}
-
-int UnkStruct_020346f0::func_020444f4() {
-    return vfunc_4();
-}
-
-void UnkStruct_020346f0::func_02044504(u32 b) {
-    Vec3 v;
-    func_020b1468(&v, 0, 0, 0);
-    if ((b & 0x20) != 0 && mUnk_4a0 == 0) {
-        if (mUnk_6f4 != 0) {
-            func_020438b4(mUnk_5f4);
-        } else {
-            func_020438e0();
-        }
-    } else if ((b & 0x10) != 0) {
-        mUnk_4a8 &= ~0x10;
-    } else if ((b & 2) != 0) {
-        func_0204307c();
-    } else if ((b & 4) != 0) {
-        func_020430cc();
-    } else if ((b & 8) != 0) {
-        func_02043124();
-    } else if ((b & 0x100) != 0 && mUnk_4a0 == 0) {
-        Vec3 *p = func_02044934();
-        mUnk_688 = p->x;
-        mUnk_68c = p->y;
-        mUnk_690 = p->z;
-        mUnk_653 = 1;
-        mUnk_652 = 1;
-        func_0203fd6c(3);
-    } else if ((b & 0x400) != 0) {
-        mUnk_65d = 1;
-        mUnk_8c |= 1;
-        mUnk_520.mUnk_33 = 1;
-        func_02041f44(1);
-    }
-}
-
-void UnkStruct_020346f0::func_0204462c(s32 b, s32 c, Vec3 *d) {
-    if (mUnk_623 != 0) {
-        func_02016284((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + b * 0x1340), c, d);
-    } else {
-        func_02016298((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + b * 0x1340), c, d);
-    }
-}
-
-static inline void func_02044678_inline(Vec3 *o) {
-    if (data_020f44bc->mUnk_6f2c != 0) {
-        *(Unk02040480A *) o = *(Unk02040480A *) ((u8 *) data_020f44bc->mUnk_6f2c + 0x19ec);
-    } else {
-        Vec3 u;
-        u.z = 0;
-        u.y = 0;
-        u.x = 0;
-        *(Unk02040480A *) o = *(Unk02040480A *) &u;
-    }
-}
-
-s32 func_02044678(Vec3 *a, s32 b) {
-    Vec3 v;
-    func_02044678_inline(&v);
-    s32 x = v.x;
-    s32 z = v.z;
-    if (a->x > x - b && a->x < x + b + 0x100 && a->z > z - b && a->z < z + b + 0xc0) {
-        return 1;
-    }
-    return 0;
 }

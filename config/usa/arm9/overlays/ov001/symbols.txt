@@ -48,8 +48,8 @@ _Z19func_ov001_020feabci kind:function(thumb,size=0x18) addr:0x020feabc
 _Z19func_ov001_020fead4i kind:function(thumb,size=0x1c) addr:0x020fead4
 _Z19func_ov001_020feaf0j kind:function(arm,size=0xc) addr:0x020feaf0
 data_ov001_020feafc kind:data(any) addr:0x020feafc local
-@5122 kind:data(any) addr:0x020feb00 local
-@5142 kind:data(any) addr:0x020feb20 local
+@5132 kind:data(any) addr:0x020feb00 local
+@5152 kind:data(any) addr:0x020feb20 local
 data_ov001_020feb40 kind:data(any) addr:0x020feb40 local
 data_ov001_020febe0 kind:data(any) addr:0x020febe0
 data_ov001_020febec kind:data(any) addr:0x020febec

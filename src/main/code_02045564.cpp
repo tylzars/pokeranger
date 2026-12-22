@@ -6,17 +6,6 @@
 
 #pragma thumb on
 
-s32 func_02045564(s32 a, s32 b) {
-    s32 c = func_020c1b28(a, -b);
-    if (c > 0x6488) {
-        c -= 0x6488;
-    }
-    if (c < 0) {
-        c += 0x6488;
-    }
-    return (c << 3) / 0x6488;
-}
-
 struct Unk02045590A {
     u8 pad_00[0x2a2];
     s16 mUnk_2a2;
@@ -74,4 +63,15 @@ void func_02045590(Unk02044b58 *a, s32 b) {
             }
         }
     }
+}
+
+s32 func_02045564(s32 a, s32 b) {
+    s32 c = func_020c1b28(a, -b);
+    if (c > 0x6488) {
+        c -= 0x6488;
+    }
+    if (c < 0) {
+        c += 0x6488;
+    }
+    return (c << 3) / 0x6488;
 }
