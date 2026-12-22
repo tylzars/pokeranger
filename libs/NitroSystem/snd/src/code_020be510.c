@@ -7,7 +7,7 @@
 #include "code_020beaf0.h"
 
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-s32 func_020bdd8c(u32 fileId, void *buffer, u32 size, u32 offset);
+s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
 BOOL InitHeap(NNSSndHeap *heap, void *handle);
 void EraseSync(void);
@@ -55,7 +55,7 @@ BOOL LoadSingleWave(SNDWaveArc *waveArc, s32 waveNo, u32 fileId, NNSSndHeap *hea
     if (buffer == 0) {
         return FALSE;
     }
-    if (func_020bdd8c(fileId, buffer, len, startOffset) != len) {
+    if (ArcReadFile(fileId, buffer, len, startOffset) != len) {
         return FALSE;
     }
     DC_StoreRange(buffer, len);

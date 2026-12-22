@@ -16,12 +16,12 @@ void func_020cff10(void);
 }
 #endif
 
-typedef struct Unk020f90a0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+typedef struct RomStat {
+    /* 00 */ s32 mReadFunc;
+    /* 04 */ s32 mCtrl;
+    /* 08 */ u32 mCachePage;
     /* 0c */ u8 mUnk_0c[0x14];
-    /* 20 */ u32 mUnk_20[0x80];
-} Unk020f90a0;
+    /* 20 */ u32 mCacheBuf[0x80];
+} RomStat;
 
-extern Unk020f90a0 data_020f90a0;
+extern RomStat gCardRomStat;

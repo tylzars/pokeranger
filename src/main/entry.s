@@ -5,7 +5,7 @@
     .extern _Z13func_020da768v
     .extern data_027c0000
     .extern do_autoload
-    .extern func_020d8fc4
+    .extern NopStartup
     .extern init_cp15
     .extern main
     .arm
@@ -92,7 +92,7 @@ Entry_flush_line:
     ldr r0, Entry_irq_handler
     str r0, [r1]
     // three start-up calls
-    bl func_020d8fc4
+    bl NopStartup
     bl _Z13func_02000b48v
     bl _Z13func_020da768v
     // jump to main (Thumb) with lr = the return-address word

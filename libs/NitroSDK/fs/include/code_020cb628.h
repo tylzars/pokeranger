@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-FSFile *func_020cb628(FSArchive *arc);
-s32 func_020cb820(FSArchive *arc, void *dst, u32 src, u32 len);
-s32 func_020cb844(FSArchive *arc, const void *src, u32 dst, u32 len);
-s32 func_020cb870(FSArchive *arc, void *dst, u32 src, u32 len);
+FSFile *NextCommand(FSArchive *arc);
+s32 FSi_ReadMemoryCore(FSArchive *arc, void *dst, u32 src, u32 len);
+s32 WriteMemCallback(FSArchive *arc, const void *src, u32 dst, u32 len);
+s32 ReadMemCallback(FSArchive *arc, void *dst, u32 src, u32 len);
 
 #ifdef __cplusplus
 }

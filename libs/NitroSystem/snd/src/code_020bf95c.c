@@ -4,12 +4,12 @@
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
-void func_020bf98c(NNSSndStrmPlayer *player) {
+void StopFileStrm(NNSSndStrmPlayer *player) {
     CancelFile(&player->mFile);
 }
 
-BOOL func_020bf95c(NNSSndStrmPlayer *player, u32 a) {
-    player->mFile.mUnk_44 = (FileCommandData *) ArcGetFileAddress(a);
+BOOL OpenMemoryStrm(NNSSndStrmPlayer *player, u32 fileId) {
+    player->mFile.mUnk_44 = (FileCommandData *) ArcGetFileAddress(fileId);
     MI_CpuCopy8(player->mFile.mUnk_44, player->mHeader, 0x40);
-    return 1;
+    return TRUE;
 }

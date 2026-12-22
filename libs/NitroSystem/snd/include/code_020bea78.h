@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void func_020bea78(void *mem, u32 size, void *data1, u32 data2);
-void func_020beab4(void *mem, u32 size, void *data1, u32 data2);
+void WaveArcDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
+void BankDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 
 #ifdef __cplusplus
 }

@@ -9,68 +9,68 @@
 #include "code_020cbe2c.h"
 #include "code_020bdd28.h"
 
-void func_020be3c4(Unk020f5a6c *a, const u8 *b, NNSSndHeap *c, BOOL d) {
-    a->mUnk_88 = 0;
-    a->mUnk_80 = 0;
-    a->mUnk_84 = 0;
-    if (ConvertPathToFileID(&a->mUnk_78, b) == 0) {
+void ArcInit(Unk020f5a6c *arc, const u8 *filePath, NNSSndHeap *heap, BOOL symbolLoadFlag) {
+    arc->mUnk_88 = NULL;
+    arc->mUnk_80 = NULL;
+    arc->mUnk_84 = NULL;
+    if (ConvertPathToFileID(&arc->mUnk_78, filePath) == 0) {
         return;
     }
-    InitFile((FSFile *) a->mUnk_34);
-    if (OpenFileFast((FSFile *) a->mUnk_34, a->mUnk_78) == 0) {
+    InitFile((FSFile *) arc->mUnk_34);
+    if (OpenFileFast((FSFile *) arc->mUnk_34, arc->mUnk_78) == 0) {
         return;
     }
-    a->mUnk_30 = 1;
-    if (ArcSetup(a, c, d) != 0) {
-        sCurrent = a;
+    arc->mUnk_30 = 1;
+    if (ArcSetup(arc, heap, symbolLoadFlag) != 0) {
+        sCurrent = arc;
     }
 }
 
-BOOL ArcSetup(Unk020f5a6c *a, NNSSndHeap *b, BOOL c) {
-    s32 n;
+BOOL ArcSetup(Unk020f5a6c *arc, NNSSndHeap *heap, BOOL symbolLoadFlag) {
+    s32 bytesRead;
 
-    if (SeekFile((FSFile *) a->mUnk_34, 0, 0) == 0) {
-        return 0;
+    if (SeekFile((FSFile *) arc->mUnk_34, 0, 0) == 0) {
+        return FALSE;
     }
-    if (ReadFile((FSFile *) a->mUnk_34, a, 0x30) != 0x30) {
-        return 0;
+    if (ReadFile((FSFile *) arc->mUnk_34, arc, 0x30) != 0x30) {
+        return FALSE;
     }
-    if (b != 0) {
-        a->mUnk_88 = NNS_SndHeapAlloc(b, a->mUnk_00.mInfoSize, SymbolDisposeCallback, a, 0);
-        if (a->mUnk_88 == 0) {
-            return 0;
+    if (heap != NULL) {
+        arc->mUnk_88 = NNS_SndHeapAlloc(heap, arc->mUnk_00.mInfoSize, SymbolDisposeCallback, arc, 0);
+        if (arc->mUnk_88 == NULL) {
+            return FALSE;
         }
-        if (SeekFile((FSFile *) a->mUnk_34, a->mUnk_00.mInfoOffset, 0) == 0) {
-            return 0;
+        if (SeekFile((FSFile *) arc->mUnk_34, arc->mUnk_00.mInfoOffset, 0) == 0) {
+            return FALSE;
         }
-        n = ReadFile((FSFile *) a->mUnk_34, a->mUnk_88, a->mUnk_00.mInfoSize);
-        if (n != a->mUnk_00.mInfoSize) {
-            return 0;
+        bytesRead = ReadFile((FSFile *) arc->mUnk_34, arc->mUnk_88, arc->mUnk_00.mInfoSize);
+        if (bytesRead != arc->mUnk_00.mInfoSize) {
+            return FALSE;
         }
-        a->mUnk_80 = NNS_SndHeapAlloc(b, a->mUnk_00.mFatSize, func_020bdd10, a, 0);
-        if (a->mUnk_80 == 0) {
-            return 0;
+        arc->mUnk_80 = NNS_SndHeapAlloc(heap, arc->mUnk_00.mFatSize, func_020bdd10, arc, 0);
+        if (arc->mUnk_80 == NULL) {
+            return FALSE;
         }
-        if (SeekFile((FSFile *) a->mUnk_34, a->mUnk_00.mFatOffset, 0) == 0) {
-            return 0;
+        if (SeekFile((FSFile *) arc->mUnk_34, arc->mUnk_00.mFatOffset, 0) == 0) {
+            return FALSE;
         }
-        n = ReadFile((FSFile *) a->mUnk_34, a->mUnk_80, a->mUnk_00.mFatSize);
-        if (n != a->mUnk_00.mFatSize) {
-            return 0;
+        bytesRead = ReadFile((FSFile *) arc->mUnk_34, arc->mUnk_80, arc->mUnk_00.mFatSize);
+        if (bytesRead != arc->mUnk_00.mFatSize) {
+            return FALSE;
         }
-        if (c != 0 && a->mUnk_00.mSymbolDataSize != 0) {
-            a->mUnk_84 = NNS_SndHeapAlloc(b, a->mUnk_00.mSymbolDataSize, FatDisposeCallback, a, 0);
-            if (a->mUnk_84 == 0) {
-                return 0;
+        if (symbolLoadFlag != 0 && arc->mUnk_00.mSymbolDataSize != 0) {
+            arc->mUnk_84 = NNS_SndHeapAlloc(heap, arc->mUnk_00.mSymbolDataSize, FatDisposeCallback, arc, 0);
+            if (arc->mUnk_84 == NULL) {
+                return FALSE;
             }
-            if (SeekFile((FSFile *) a->mUnk_34, a->mUnk_00.mSymbolDataOffset, 0) == 0) {
-                return 0;
+            if (SeekFile((FSFile *) arc->mUnk_34, arc->mUnk_00.mSymbolDataOffset, 0) == 0) {
+                return FALSE;
             }
-            n = ReadFile((FSFile *) a->mUnk_34, a->mUnk_84, a->mUnk_00.mSymbolDataSize);
-            if (n != a->mUnk_00.mSymbolDataSize) {
-                return 0;
+            bytesRead = ReadFile((FSFile *) arc->mUnk_34, arc->mUnk_84, arc->mUnk_00.mSymbolDataSize);
+            if (bytesRead != arc->mUnk_00.mSymbolDataSize) {
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }

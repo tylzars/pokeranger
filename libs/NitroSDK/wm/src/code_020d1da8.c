@@ -51,13 +51,13 @@ s32 StartMPEx(WirelessMessageCallback a, void *b, s32 c, void *d, u16 e, u16 f, 
     if (work->mStatusArea->mMpFlag == 1) {
         return 3;
     }
-    if (c < func_020d14e0()) {
+    if (c < GetMPReceiveBufferSize()) {
         return 6;
     }
     if (c & 0x3f) {
         return 6;
     }
-    if (e < func_020d15cc()) {
+    if (e < GetMPSendBufferSize()) {
         return 6;
     }
     if ((e & 0x1f) != 0) {
@@ -86,8 +86,8 @@ s32 SetMPDataToPortEx(WirelessMessageCallback a, void *b, void *c, u16 d, u16 e,
     if (r != 0) {
         return r;
     }
-    DC_InvalidateRange(&s->mUnk_18e, 2);
-    v6 = s->mUnk_18e;
+    DC_InvalidateRange(&s->mMpSendSize, 2);
+    v6 = s->mMpSendSize;
     DC_InvalidateRange(&s->mUnk_184w, 2);
     v7 = s->mUnk_184w == 0;
     if (v7 == 1) {

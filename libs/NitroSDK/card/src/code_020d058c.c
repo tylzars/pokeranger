@@ -2,6 +2,7 @@
 #include "code_020c6258.h"
 #include "code_020ca19c.h"
 #include "code_020cf694.h"
+#include "code_020d0824.h"
 
 void SleepThread(u16 *queue);
 
@@ -14,94 +15,94 @@ s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
-void func_020d07d4(u32 a, u32 b, u32 c) {
-    CARDiCommon *d;
-    CARDiCommon *e;
+void OnFifoRecv(u32 tag, u32 data, u32 err) {
+    CARDiCommon *common;
+    CARDiCommon *access;
 
-    if (a != 11) {
+    if (tag != CARD_PXI_TAG) {
         return;
     }
-    if (c == 0) {
+    if (err == 0) {
         return;
     }
-    d = &gAccessState;
-    e = (CARDiCommon *) &gAccessState;
-    e->mFlag &= ~0x20;
-    OS_WakeupThreadDirect(d->mCurTh);
+    common = &gAccessState;
+    access = (CARDiCommon *) &gAccessState;
+    access->mFlag &= ~ACCESS_FLAG_REQUEST_PENDING;
+    OS_WakeupThreadDirect(common->mCurTh);
 }
 
-void func_020d0778(void) {
-    CARDiCommon *a = &gAccessState;
-    u32 c;
+void TaskThread(void) {
+    CARDiCommon *common = &gAccessState;
+    u32 enabled;
 
     while (1) {
-        c = OS_DisableInterrupts();
-        while ((a->mFlag & 8) == 0) {
-            a->mCurTh = &a->mThread;
-            SleepThread(0);
+        enabled = OS_DisableInterrupts();
+        while ((common->mFlag & ACCESS_FLAG_TASK_PENDING) == 0) {
+            common->mCurTh = &common->mThread;
+            SleepThread(NULL);
         }
-        OS_RestoreInterrupts(c);
-        a->mTaskFunc(a);
+        OS_RestoreInterrupts(enabled);
+        common->mTaskFunc(common);
     }
 }
 
-u32 func_020d0624(CARDiCommon *a, u32 b, s32 c) {
-    u32 d;
-    s32 e;
-    u32 f;
+u32 RequestCardCommand(CARDiCommon *common, u32 reqType, s32 retryCount) {
+    u32 enabled;
+    s32 result;
+    u32 cmdAddress;
 
-    if ((a->mFlag & 2) == 0) {
-        a->mFlag |= 2;
-        if (PXI_IsCallbackReady(11, 1) == 0) {
+    if ((common->mFlag & ACCESS_FLAG_REQUEST_SETUP_STARTED) == 0) {
+        common->mFlag |= ACCESS_FLAG_REQUEST_SETUP_STARTED;
+        if (PXI_IsCallbackReady(CARD_PXI_TAG, 1) == 0) {
             do {
                 OS_SpinWait(100);
-            } while (PXI_IsCallbackReady(11, 1) == 0);
+            } while (PXI_IsCallbackReady(CARD_PXI_TAG, 1) == 0);
         }
-        func_020d0624(a, 0, 1);
+        RequestCardCommand(common, 0, 1);
     }
-    DC_FlushRange(a->mCmd, 0x40);
+    DC_FlushRange(common->mCmd, 0x40);
     DC_WaitWriteBufferEmpty();
     do {
-        a->mCommand = b;
-        a->mFlag |= 0x20;
-        while (PXI_SendWordByFifo(11, b, 1) < 0) {
+        common->mCommand = reqType;
+        common->mFlag |= ACCESS_FLAG_REQUEST_PENDING;
+        while (PXI_SendWordByFifo(CARD_PXI_TAG, reqType, 1) < 0) {
         }
-        if (b == 0) {
-            f = (u32) a->mCmd;
-            while (PXI_SendWordByFifo(11, f, 1) < 0) {
+        if (reqType == 0) {
+            cmdAddress = (u32) common->mCmd;
+            while (PXI_SendWordByFifo(CARD_PXI_TAG, cmdAddress, 1) < 0) {
             }
         }
-        d = OS_DisableInterrupts();
-        while (a->mFlag & 0x20) {
-            SleepThread(0);
+        enabled = OS_DisableInterrupts();
+        while (common->mFlag & ACCESS_FLAG_REQUEST_PENDING) {
+            SleepThread(NULL);
         }
-        OS_RestoreInterrupts(d);
-        DC_InvalidateRange(a->mCmd, 0x40);
-        e = a->mCmd->mResult;
-        if (e != 4) {
+        OS_RestoreInterrupts(enabled);
+        DC_InvalidateRange(common->mCmd, 0x40);
+        result = common->mCmd->mResult;
+        if (result != 4) {
             break;
         }
-        c--;
-    } while (c > 0);
-    return e == 0;
+        retryCount--;
+    } while (retryCount > 0);
+    return result == 0;
 }
 
-u32 func_020d058c(Unk020f90a0 *a) {
-    CARDiCommon *e = &gAccessState;
-    u32 b = (u32) e->mSrc & -512;
-    u32 c;
-    u32 d;
+u32 ReadFromCache(RomStat *romStat) {
+    CARDiCommon *common = &gAccessState;
+    u32 page = (u32) common->mSrc & -512;
+    u32 size;
+    u32 offset;
 
-    if (b == a->mUnk_08) {
-        d = (u32) e->mSrc - b;
-        c = 512 - d;
-        if (c > e->mLen) {
-            c = e->mLen;
+    if (page == romStat->mCachePage) {
+        offset = (u32) common->mSrc - page;
+        size = 512 - offset;
+        if (size > common->mLen) {
+            size = common->mLen;
         }
-        MI_CpuCopy8((u8 *) a->mUnk_20 + d, e->mDst, c);
-        e->mSrc += c;
-        e->mDst += c;
-        e->mLen -= c;
+        MI_CpuCopy8((u8 *) romStat->mCacheBuf + offset, common->mDst, size);
+        common->mSrc += size;
+        common->mDst += size;
+        common->mLen -= size;
     }
-    return e->mLen != 0;
+    return common->mLen != 0;
 }

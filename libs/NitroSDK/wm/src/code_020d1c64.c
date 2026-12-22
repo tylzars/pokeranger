@@ -4,30 +4,30 @@
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
 
-s32 func_020d1cac(WirelessMessageCallback a) {
-    s32 b = WMi_CheckStateEx(1, 1);
+s32 WM_PowerOn(WirelessMessageCallback callback) {
+    s32 result = WMi_CheckStateEx(1, WIRELESS_UNIT_PHASE_ENABLED);
 
-    if (b != 0) {
-        return b;
+    if (result != 0) {
+        return result;
     }
-    WMi_SetCallbackTable(5, (void (*)(void *)) a);
-    b = SendWirelessCommand(5, 0);
-    if (b == 0) {
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_RADIO_ON, (void (*)(void *)) callback);
+    result = SendWirelessCommand(WIRELESS_REQUEST_ID_RADIO_ON, 0);
+    if (result == 0) {
         return 2;
     }
-    return b;
+    return result;
 }
 
-s32 func_020d1c64(WirelessMessageCallback a) {
-    s32 b = WMi_CheckStateEx(1, 2);
+s32 WM_PowerOff(WirelessMessageCallback callback) {
+    s32 result = WMi_CheckStateEx(1, WIRELESS_UNIT_PHASE_POWERED_ON);
 
-    if (b != 0) {
-        return b;
+    if (result != 0) {
+        return result;
     }
-    WMi_SetCallbackTable(6, (void (*)(void *)) a);
-    b = SendWirelessCommand(6, 0);
-    if (b == 0) {
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_RADIO_OFF, (void (*)(void *)) callback);
+    result = SendWirelessCommand(WIRELESS_REQUEST_ID_RADIO_OFF, 0);
+    if (result == 0) {
         return 2;
     }
-    return b;
+    return result;
 }

@@ -111,7 +111,7 @@ s32 InitWirelessCore(WMArm9Buf *a, u16 b, u32 c) {
     WmClearFifoRecvFlag();
     wm9buf->mDmaNo = b;
     for (d = 0; d < 16; d++) {
-        func_020d1650(d, 0, 0);
+        SetPortCallback(d, 0, 0);
     }
     InitMessageQueue(&gWirelessRequestQueue, gWirelessRequestSlots, 10);
     f = gWirelessRequestBuffers[0];

@@ -11,7 +11,7 @@ void MI_CpuFill8(void *dstp, u32 b, u32 c);
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-s32 func_020bdd8c(u32 fileId, void *buffer, u32 size, u32 offset);
+s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
 void *ArcGetFileAddress(u32 fileId);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
@@ -25,7 +25,7 @@ SNDWaveArc *LoadWaveArcTable(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
 
     tableArc = ArcGetFileAddress(fileId);
     if (tableArc == 0) {
-        if (func_020bdd8c(fileId, &sWaveArcHeader, 0x3c, 0) != 0x3c) {
+        if (ArcReadFile(fileId, &sWaveArcHeader, 0x3c, 0) != 0x3c) {
             return 0;
         }
         offsetBytes = sWaveArcHeader.mWaveCount * 4;
@@ -38,7 +38,7 @@ SNDWaveArc *LoadWaveArcTable(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
         if (tableArc == 0) {
             return 0;
         }
-        bytesRead = func_020bdd8c(fileId, tableArc, offsetBytes + 0x3c, 0);
+        bytesRead = ArcReadFile(fileId, tableArc, offsetBytes + 0x3c, 0);
         if (bytesRead != offsetBytes + 0x3c) {
             return 0;
         }

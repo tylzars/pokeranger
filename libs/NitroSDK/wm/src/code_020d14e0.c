@@ -11,117 +11,117 @@ u32 OS_RestoreInterrupts(u32 a);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void MI_CpuFill8(void *dstp, u32 b, u32 c);
 
-s32 func_020d1794(WirelessMessageCallback a, void *b, void *d, s32 e, u16 f) {
-    u16 *c = b;
-    Unk020d1794 *g;
-    s32 h = WMi_CheckStateEx(1, 2);
+s32 StartConnectEx(WirelessMessageCallback callback, void *info, void *ssid, s32 powerSave, u16 authMode) {
+    u16 *infoWords = info;
+    WirelessConnectRequest *request;
+    s32 result = WMi_CheckStateEx(1, WIRELESS_UNIT_PHASE_POWERED_ON);
 
-    if (h != 0) {
-        return h;
+    if (result != 0) {
+        return result;
     }
-    if (c == 0) {
+    if (infoWords == NULL) {
         return 6;
     }
-    DC_StoreRange(c, *c << 1);
-    WMi_SetCallbackTable(12, (void (*)(void *)) a);
-    g = GetSystemWork()->mRequestArea;
-    g->mUnk_00 = 12;
-    g->mUnk_04 = c;
-    if (d != 0) {
-        MI_CpuCopy8(d, g->mUnk_08, 0x18);
+    DC_StoreRange(infoWords, *infoWords << 1);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_ENTER_HOST, (void (*)(void *)) callback);
+    request = GetSystemWork()->mRequestArea;
+    request->mRequestId = WIRELESS_REQUEST_ID_ENTER_HOST;
+    request->mInfo = infoWords;
+    if (ssid != NULL) {
+        MI_CpuCopy8(ssid, request->mSsid, 0x18);
     } else {
-        MI_CpuFill8(g->mUnk_08, 0, 0x18);
+        MI_CpuFill8(request->mSsid, 0, 0x18);
     }
-    g->mUnk_20 = e;
-    g->mUnk_26 = f;
-    h = SendWirelessCommand(12, 0);
-    if (h == 0) {
+    request->mPowerSave = powerSave;
+    request->mAuthMode = authMode;
+    result = SendWirelessCommand(WIRELESS_REQUEST_ID_ENTER_HOST, 0);
+    if (result == 0) {
         return 2;
     }
-    return h;
+    return result;
 }
 
-s32 func_020d16f8(WirelessMessageCallback a, u16 c) {
-    WMArm9Buf *b = GetSystemWork();
-    s32 d = WMi_CheckStateEx(2, 7, 9);
+s32 DisconnectWirelessChildren(WirelessMessageCallback callback, u16 aidBitmap) {
+    WMArm9Buf *work = GetSystemWork();
+    s32 result = WMi_CheckStateEx(2, WIRELESS_UNIT_PHASE_PARENT_STARTED, WIRELESS_UNIT_PHASE_PARENT_WITH_MP);
 
-    if (d != 0) {
-        return d;
+    if (result != 0) {
+        return result;
     }
-    DC_InvalidateRange(&b->mStatusArea->mConnectedChildren, 2);
-    if ((b->mStatusArea->mConnectedChildren & c & 0xfffe) == 0) {
+    DC_InvalidateRange(&work->mStatusArea->mConnectedChildren, 2);
+    if ((work->mStatusArea->mConnectedChildren & aidBitmap & 0xfffe) == 0) {
         return 7;
     }
-    WMi_SetCallbackTable(13, (void (*)(void *)) a);
-    d = SendWirelessCommand(13, 1, c);
-    if (d == 0) {
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_LEAVE, (void (*)(void *)) callback);
+    result = SendWirelessCommand(WIRELESS_REQUEST_ID_LEAVE, 1, aidBitmap);
+    if (result == 0) {
         return 2;
     }
-    return d;
+    return result;
 }
 
-s32 func_020d16ac(WirelessMessageCallback a) {
-    u32 b = OS_DisableInterrupts();
-    s32 c = WMi_CheckInitialized();
+s32 SetIndCallback(WirelessMessageCallback callback) {
+    u32 enabled = OS_DisableInterrupts();
+    s32 result = WMi_CheckInitialized();
 
-    if (c != 0) {
-        OS_RestoreInterrupts(b);
-        return c;
+    if (result != 0) {
+        OS_RestoreInterrupts(enabled);
+        return result;
     }
-    GetSystemWork()->mIndicationCallback = (void (*)(void *)) a;
-    OS_RestoreInterrupts(b);
+    GetSystemWork()->mIndicationCallback = (void (*)(void *)) callback;
+    OS_RestoreInterrupts(enabled);
     return 0;
 }
 
-s32 func_020d1650(u16 a, WirelessMessageCallback b, void *c) {
-    u32 d = OS_DisableInterrupts();
-    s32 e = WMi_CheckInitialized();
-    WMArm9Buf *f;
+s32 SetPortCallback(u16 port, WirelessMessageCallback callback, void *arg) {
+    u32 enabled = OS_DisableInterrupts();
+    s32 result = WMi_CheckInitialized();
+    WMArm9Buf *work;
 
-    if (e != 0) {
-        OS_RestoreInterrupts(d);
-        return e;
+    if (result != 0) {
+        OS_RestoreInterrupts(enabled);
+        return result;
     }
-    f = GetSystemWork();
-    f->mPortCallbacks[a] = (WirelessPortCallback) b;
-    f->mPortCallbackArgs[a] = c;
-    OS_RestoreInterrupts(d);
+    work = GetSystemWork();
+    work->mPortCallbacks[port] = (WirelessPortCallback) callback;
+    work->mPortCallbackArgs[port] = arg;
+    OS_RestoreInterrupts(enabled);
     return 0;
 }
 
-s32 func_020d15cc(void) {
-    WMArm9Buf *a = GetSystemWork();
+s32 GetMPSendBufferSize(void) {
+    WMArm9Buf *work = GetSystemWork();
 
-    if (WMi_CheckStateEx(2, 7, 8) != 0) {
+    if (WMi_CheckStateEx(2, WIRELESS_UNIT_PHASE_PARENT_STARTED, WIRELESS_UNIT_PHASE_CHILD_CONNECTED) != 0) {
         return 0;
     }
-    DC_InvalidateRange(&a->mStatusArea->mMpFlag, 4);
-    if (a->mStatusArea->mMpFlag == 1) {
+    DC_InvalidateRange(&work->mStatusArea->mMpFlag, 4);
+    if (work->mStatusArea->mMpFlag == 1) {
         return 0;
     }
-    DC_InvalidateRange(&a->mStatusArea->mUnk_18e, 4);
-    return (a->mStatusArea->mUnk_18e + 0x1f) & ~0x1f;
+    DC_InvalidateRange(&work->mStatusArea->mMpSendSize, 4);
+    return (work->mStatusArea->mMpSendSize + 0x1f) & ~0x1f;
 }
 
-s32 func_020d14e0(void) {
-    WMArm9Buf *a = GetSystemWork();
-    u32 b;
-    u32 c;
+s32 GetMPReceiveBufferSize(void) {
+    WMArm9Buf *work = GetSystemWork();
+    u32 isParent;
+    u32 recvSize;
 
-    if (WMi_CheckStateEx(2, 7, 8) != 0) {
+    if (WMi_CheckStateEx(2, WIRELESS_UNIT_PHASE_PARENT_STARTED, WIRELESS_UNIT_PHASE_CHILD_CONNECTED) != 0) {
         return 0;
     }
-    DC_InvalidateRange(&a->mStatusArea->mMpFlag, 4);
-    if (a->mStatusArea->mMpFlag == 1) {
+    DC_InvalidateRange(&work->mStatusArea->mMpFlag, 4);
+    if (work->mStatusArea->mMpFlag == 1) {
         return 0;
     }
-    DC_InvalidateRange(&a->mStatusArea->mOwnMemberIndex, 2);
-    b = a->mStatusArea->mOwnMemberIndex == 0;
-    DC_InvalidateRange(&a->mStatusArea->mUnk_190, 2);
-    c = a->mStatusArea->mUnk_190;
-    if (b != 1) {
-        return ((c + 0x51) & ~0x1f) << 1;
+    DC_InvalidateRange(&work->mStatusArea->mOwnMemberIndex, 2);
+    isParent = work->mStatusArea->mOwnMemberIndex == 0;
+    DC_InvalidateRange(&work->mStatusArea->mMpRecvSize, 2);
+    recvSize = work->mStatusArea->mMpRecvSize;
+    if (isParent != 1) {
+        return ((recvSize + 0x51) & ~0x1f) << 1;
     }
-    DC_InvalidateRange(&a->mStatusArea->mMaxEntry, 2);
-    return (((c + 12) * a->mStatusArea->mMaxEntry + 0x29) & ~0x1f) << 1;
+    DC_InvalidateRange(&work->mStatusArea->mMaxEntry, 2);
+    return (((recvSize + 12) * work->mStatusArea->mMaxEntry + 0x29) & ~0x1f) << 1;
 }

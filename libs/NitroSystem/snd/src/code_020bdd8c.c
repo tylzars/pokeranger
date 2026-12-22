@@ -4,31 +4,31 @@
 #include "code_020bdd10.h"
 #include "code_020bdd28.h"
 
-u32 func_020bde10(u32 a) {
-    Unk020f5a6cB *t = sCurrent->mUnk_80;
+u32 ArcGetFileSize(u32 fileId) {
+    Unk020f5a6cB *fat = sCurrent->mUnk_80;
 
-    if (a >= t->mUnk_08) {
+    if (fileId >= fat->mUnk_08) {
         return 0;
     }
-    return t->mUnk_0c[a].mUnk_04;
+    return fat->mUnk_0c[fileId].mUnk_04;
 }
 
-s32 func_020bdd8c(u32 a, void *b, u32 c, u32 d) {
-    Unk020f5a6c *p = sCurrent;
-    Unk020f5a6cB *t = p->mUnk_80;
-    Unk020f5a6cC *e;
-    u32 n;
+s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset) {
+    Unk020f5a6c *arc = sCurrent;
+    Unk020f5a6cB *fat = arc->mUnk_80;
+    Unk020f5a6cC *entry;
+    u32 restSize;
 
-    if (a >= t->mUnk_08) {
+    if (fileId >= fat->mUnk_08) {
         return -1;
     }
-    e = &t->mUnk_0c[a];
-    n = e->mUnk_04 - d;
-    if (c > n) {
-        c = n;
+    entry = &fat->mUnk_0c[fileId];
+    restSize = entry->mUnk_04 - offset;
+    if (size > restSize) {
+        size = restSize;
     }
-    if (SeekFile((FSFile *) p->mUnk_34, e->mUnk_00 + d, 0) == 0) {
+    if (SeekFile((FSFile *) arc->mUnk_34, entry->mUnk_00 + offset, 0) == 0) {
         return -1;
     }
-    return ReadFile((FSFile *) p->mUnk_34, b, c);
+    return ReadFile((FSFile *) arc->mUnk_34, buffer, size);
 }

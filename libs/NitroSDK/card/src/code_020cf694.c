@@ -53,11 +53,11 @@ u32 IdentifyBackup(u32 a) {
     OS_RestoreInterrupts(b);
     IdentifyBackupCore(a);
     gAccessState.mCurTh = gThreadSystem.mCurrent;
-    func_020d0624(p, 2, 1);
+    RequestCardCommand(p, 2, 1);
     p->mCmd->mUnk_0c = 0;
     p->mCmd->mUnk_10 = p->mBackupCachePageBuf;
     p->mCmd->mLength = 1;
-    func_020d0624(p, 6, 1);
+    RequestCardCommand(p, 6, 1);
     d = p->mCallback;
     e = p->mCallbackArg;
     b = OS_DisableInterrupts();
@@ -218,9 +218,9 @@ void InitCommon(void) {
     p->mLockQueue = 0;
     p->mBusyQ = 0;
     p->mPriority = 4;
-    CreateThread(&p->mThread, (void (*)(void *)) func_020d0778, 0, &gCardThreadStack, 0x400, p->mPriority);
+    CreateThread(&p->mThread, (void (*)(void *)) TaskThread, 0, &gCardThreadStack, 0x400, p->mPriority);
     OS_WakeupThreadDirect(&p->mThread);
-    PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b)) func_020d07d4);
+    PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b)) OnFifoRecv);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
         EnableCard(1);
     }

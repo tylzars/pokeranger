@@ -4,28 +4,28 @@
 #include "code_020d0988.h"
 #include "code_020d1864.h"
 
-typedef struct Unk020d18ac {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08[6];
-} Unk020d18ac;
+typedef struct ScanParam {
+    /* 00 */ void *mScanBuf;
+    /* 04 */ u16 mChannel;
+    /* 06 */ u16 mMaxChannelTime;
+    /* 08 */ u8 mBssid[6];
+} ScanParam;
 
-typedef struct Unk020d18acB {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 mUnk_0a[6];
-} Unk020d18acB;
+typedef struct WirelessScanRequest {
+    /* 00 */ u16 mRequestId;
+    /* 02 */ u16 mChannel;
+    /* 04 */ void *mScanBuf;
+    /* 08 */ u16 mMaxChannelTime;
+    /* 0a */ u8 mBssid[6];
+} WirelessScanRequest;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-s32 func_020d18ac(WirelessMessageCallback a, void *b);
-s32 func_020d19b0(WirelessMessageCallback a);
-s32 func_020d19c0(WirelessMessageCallback a, s32 c);
+s32 StartScan(WirelessMessageCallback callback, void *param);
+s32 StartParent(WirelessMessageCallback callback);
+s32 StartParentEx(WirelessMessageCallback callback, s32 powerSave);
 
 #ifdef __cplusplus
 }

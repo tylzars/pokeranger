@@ -719,7 +719,7 @@ BOOL SetWirelessParentParameter() {
 }
 
 BOOL StartWirelessParentMode() {
-    s32 result = func_020d19b0(ReceiveParentModeReply);
+    s32 result = StartParent(ReceiveParentModeReply);
     if (result != 2) {
         NopWirelessError(result);
         return FALSE;
@@ -728,7 +728,7 @@ BOOL StartWirelessParentMode() {
 }
 
 BOOL StartParentScan() {
-    s32 result = func_020d18ac(ReceiveScanReply, GetScanParameter());
+    s32 result = StartScan(ReceiveScanReply, GetScanParameter());
     if (result != 2) {
         NopWirelessError(result);
         return FALSE;
@@ -748,7 +748,7 @@ BOOL StopParentScan() {
 BOOL ConnectToParent() {
     u8 *ssid = GetConnectSsid();
     ScannedBeacon *beacon = GetBeaconBuffer();
-    s32 result = func_020d1794(ReceiveConnectReply, beacon, ssid, 1, 0);
+    s32 result = StartConnectEx(ReceiveConnectReply, beacon, ssid, 1, 0);
     if (result != 2) {
         NopWirelessError(result);
         return FALSE;
@@ -757,7 +757,7 @@ BOOL ConnectToParent() {
 }
 
 BOOL DisconnectChildren(u16 aidBits) {
-    s32 result = func_020d16f8(ReceiveDisconnectReply, aidBits);
+    s32 result = DisconnectWirelessChildren(ReceiveDisconnectReply, aidBits);
     if (result != 2) {
         NopWirelessError(result);
         return FALSE;
@@ -766,7 +766,7 @@ BOOL DisconnectChildren(u16 aidBits) {
 }
 
 BOOL StartWirelessMp() {
-    s32 portResult = func_020d1650(4, ReceivePortMessage, 0);
+    s32 portResult = SetPortCallback(4, ReceivePortMessage, 0);
     if (portResult != 0) {
         NopWirelessError(portResult);
         return FALSE;
@@ -785,7 +785,7 @@ BOOL StartWirelessMp() {
 }
 
 BOOL PowerOnWireless() {
-    s32 result = func_020d1cac(ReceivePowerOnReply);
+    s32 result = WM_PowerOn(ReceivePowerOnReply);
     if (result != 2) {
         NopWirelessError(result);
         return FALSE;
@@ -794,7 +794,7 @@ BOOL PowerOnWireless() {
 }
 
 BOOL PowerOffWireless() {
-    s32 result = func_020d1c64(ReceivePowerOffReply);
+    s32 result = WM_PowerOff(ReceivePowerOffReply);
     if (result != 2) {
         NopWirelessError(result);
         OS_Terminate();
@@ -824,7 +824,7 @@ BOOL EndWireless() {
 }
 
 BOOL SetWirelessIndicationCallback() {
-    s32 result = func_020d16ac(ReceiveWirelessIndication);
+    s32 result = SetIndCallback(ReceiveWirelessIndication);
     if (result != 0) {
         SetWirelessState(WIRELESS_STATE_ERROR);
         return FALSE;
@@ -1378,7 +1378,7 @@ BOOL StartBeaconScan() {
             gBeaconDownload->mScanBssid[j] = gBeaconDownload->mParentMacAddress[j];
         }
     }
-    s32 result = func_020d18ac(ReceiveBeaconScanReply, &gBeaconDownload->mScanBuffer);
+    s32 result = StartScan(ReceiveBeaconScanReply, &gBeaconDownload->mScanBuffer);
     if (result != 2) {
         SetBeaconError(result);
         return FALSE;
@@ -1506,7 +1506,7 @@ void ReceiveBeaconInitReply(WirelessMessage *message) {
         SetBeaconError(message->mResultCode);
         SetBeaconState(10);
     } else {
-        s32 result = func_020d16ac(ReceiveBeaconIndication);
+        s32 result = SetIndCallback(ReceiveBeaconIndication);
         if (result != 0) {
             SetBeaconError(result);
             SetBeaconState(10);

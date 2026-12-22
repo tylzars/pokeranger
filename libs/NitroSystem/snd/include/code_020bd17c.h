@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-void func_020bd17c(NNSSndSeqPlayer **handle, u32 trackBitMask, int pan);
-void func_020bd1ac(NNSSndSeqPlayer **handle, u32 trackBitMask, int pitch);
-void func_020bd1dc(NNSSndSeqPlayer **handle, int prio);
+void PlayerSetTrackPan(NNSSndSeqPlayer **handle, u32 trackBitMask, int pan);
+void PlayerSetTrackPitch(NNSSndSeqPlayer **handle, u32 trackBitMask, int pitch);
+void PlayerSetChannelPriority(NNSSndSeqPlayer **handle, int priority);
 
 #ifdef __cplusplus
 }

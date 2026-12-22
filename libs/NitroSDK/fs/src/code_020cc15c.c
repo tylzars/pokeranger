@@ -5,6 +5,6 @@
 
 // Archive read callback that reads from the card in the background.
 s32 FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len) {
-    func_020cff94(fsi_default_dma_no, src, dst, len, OnRomReadDone, archive, 1);
+    ReadRom(fsi_default_dma_no, src, dst, len, OnRomReadDone, archive, 1);
     return ARCHIVE_RESULT_RUNNING_IN_BACKGROUND;
 }

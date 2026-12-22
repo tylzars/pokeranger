@@ -19,7 +19,7 @@ void DC_WaitWriteBufferEmpty(void);
 extern u8 BuildInfo[];
 
 s32 gCardThreadStack __attribute__((aligned(32)));
-Unk020f90a0 data_020f90a0 __attribute__((aligned(32)));
+RomStat gCardRomStat __attribute__((aligned(32)));
 
 void func_020cff10(void) {
     CARDiCommon *p = &gAccessState;
@@ -33,7 +33,7 @@ void func_020cff10(void) {
     p->mCallbackArg = 0;
     gCardThreadStack = 0;
     InitCommon();
-    data_020f90a0.mUnk_00 = (s32) func_020cfef8();
+    gCardRomStat.mReadFunc = (s32) func_020cfef8();
     CARD_InitPulledOutCallback();
 }
 
@@ -42,7 +42,7 @@ u32 func_020cff04(void) {
 }
 
 void *func_020cfef8(void) {
-    return (void *) func_020d0160;
+    return (void *) ReadCard;
 }
 
 void func_020cfd64(void *v) {
@@ -84,11 +84,11 @@ void func_020cfd64(void *v) {
             a->mCmd->mUnk_0c = f;
             a->mCmd->mUnk_10 = (u8 *) a->mDst;
         }
-        if (func_020d0624(a, b, d) == 0) {
+        if (RequestCardCommand(a, b, d) == 0) {
             break;
         }
         if (c == 2) {
-            if (func_020d0624(a, g, h) == 0) {
+            if (RequestCardCommand(a, g, h) == 0) {
                 break;
             }
         } else if (c == 0) {

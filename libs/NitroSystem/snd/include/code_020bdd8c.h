@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-s32 func_020bdd8c(u32 a, void *b, u32 c, u32 d);
-u32 func_020bde10(u32 a);
+s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
+u32 ArcGetFileSize(u32 fileId);
 
 #ifdef __cplusplus
 }

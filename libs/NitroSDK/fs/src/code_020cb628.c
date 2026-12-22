@@ -2,85 +2,86 @@
 #include "code_020cbe2c.h"
 #include "file_command_handlers.h"
 #include "file_archive_access_3.h"
+#include "file_archive_access_7.h"
 #include "callees_020ca000.h"
 
-s32 func_020cb870(FSArchive *a, void *b, u32 c, u32 d) {
-    MI_CpuCopy8((const void *) (a->mBase + c), b, d);
-    return 0;
+s32 ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size) {
+    MI_CpuCopy8((const void *) (archive->mBase + pos), dst, size);
+    return ARCHIVE_COMMAND_RESULT_SUCCESS;
 }
 
-s32 func_020cb844(FSArchive *a, const void *b, u32 c, u32 d) {
-    MI_CpuCopy8(b, (void *) (a->mBase + c), d);
-    return 0;
+s32 WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size) {
+    MI_CpuCopy8(src, (void *) (archive->mBase + pos), size);
+    return ARCHIVE_COMMAND_RESULT_SUCCESS;
 }
 
-s32 func_020cb820(FSArchive *a, void *b, u32 c, u32 d) {
-    MI_CpuCopy8((const void *) c, b, d);
-    return 0;
+s32 FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size) {
+    MI_CpuCopy8((const void *) pos, dst, size);
+    return ARCHIVE_COMMAND_RESULT_SUCCESS;
 }
 
-FSFile *func_020cb628(FSArchive *a) {
-    FSFile *f;
-    FSFile *n;
-    u32 g[17];
-    u32 e;
-    u32 r;
+FSFile *NextCommand(FSArchive *archive) {
+    FSFile *file;
+    FSFile *nextFile;
+    u32 tempFile[17];
+    u32 enabled;
+    u32 isFirstRun;
 
-    e = OS_DisableInterrupts();
-    if (a->mFlag & 0x20) {
-        a->mFlag &= ~0x20;
-        f = a->mList.mNext;
-        if (f != 0) {
+    enabled = OS_DisableInterrupts();
+    if (archive->mFlag & ARCHIVE_FLAG_CANCEL_PENDING) {
+        archive->mFlag &= ~ARCHIVE_FLAG_CANCEL_PENDING;
+        file = archive->mList.mNext;
+        if (file != NULL) {
             do {
-                n = f->mLink.mNext;
-                if ((f->mStat & 2) ? 1 : 0) {
-                    if (a->mList.mNext == f) {
-                        a->mList.mNext = n;
+                nextFile = file->mLink.mNext;
+                if ((file->mStat & FS_FILE_CANCEL_REQUESTED) ? 1 : 0) {
+                    if (archive->mList.mNext == file) {
+                        archive->mList.mNext = nextFile;
                     }
-                    FSi_ReleaseCommand(f, 3);
-                    if (n == 0) {
-                        n = a->mList.mNext;
+                    FSi_ReleaseCommand(file, ARCHIVE_COMMAND_RESULT_CANCELED);
+                    if (nextFile == NULL) {
+                        nextFile = archive->mList.mNext;
                     }
                 }
-                f = n;
-            } while (f != 0);
+                file = nextFile;
+            } while (file != NULL);
         }
     }
-    if ((a->mFlag & 0x40) == 0 && ((a->mFlag & 8) ? 1 : 0) == 0) {
-        f = a->mList.mNext;
-        if (f != 0) {
-            r = ((a->mFlag & 0x10) ? 1 : 0) == 0;
-            if (r != 0) {
-                a->mFlag |= 0x10;
+    if ((archive->mFlag & FS_ARCHIVE_STOP_REQUESTED) == 0 && ((archive->mFlag & FS_ARCHIVE_STOPPED) ? 1 : 0) == 0) {
+        file = archive->mList.mNext;
+        if (file != NULL) {
+            isFirstRun = ((archive->mFlag & ARCHIVE_FLAG_RUNNING) ? 1 : 0) == 0;
+            if (isFirstRun != 0) {
+                archive->mFlag |= ARCHIVE_FLAG_RUNNING;
             }
-            OS_RestoreInterrupts(e);
-            if (r != 0 && (a->mProcFlag & 0x200)) {
-                a->mProc(f, 9);
+            OS_RestoreInterrupts(enabled);
+            if (isFirstRun != 0 && (archive->mProcFlag & 0x200)) {
+                archive->mProc(file, ARCHIVE_COMMAND_START_RUN);
             }
-            e = OS_DisableInterrupts();
-            f->mStat |= 0x40;
-            if ((f->mStat & 4) ? 1 : 0) {
-                WakeupThread((u16 *) &f->mQueue);
-                OS_RestoreInterrupts(e);
-                return 0;
+            enabled = OS_DisableInterrupts();
+            file->mStat |= FILE_STAT_STARTED;
+            if ((file->mStat & FILE_STAT_SYNC) ? 1 : 0) {
+                WakeupThread((u16 *) &file->mQueue);
+                OS_RestoreInterrupts(enabled);
+                return NULL;
             }
-            OS_RestoreInterrupts(e);
-            return f;
+            OS_RestoreInterrupts(enabled);
+            return file;
         }
     }
-    if (a->mFlag & 0x10) {
-        a->mFlag &= ~0x10;
-        if (a->mProcFlag & 0x400) {
-            InitFile((FSFile *) g);
-            ((FSFile *) g)->mArc = a;
-            a->mProc((FSFile *) g, 10);
+    if (archive->mFlag & ARCHIVE_FLAG_RUNNING) {
+        archive->mFlag &= ~ARCHIVE_FLAG_RUNNING;
+        if (archive->mProcFlag & 0x400) {
+            InitFile((FSFile *) tempFile);
+            ((FSFile *) tempFile)->mArc = archive;
+            archive->mProc((FSFile *) tempFile, ARCHIVE_COMMAND_STOP_RUN);
         }
     }
-    if (a->mFlag & 0x40) {
-        a->mFlag &= ~0x40;
-        a->mFlag |= 8;
-        WakeupThread(&a->mStatQ);
+    if (archive->mFlag & FS_ARCHIVE_STOP_REQUESTED) {
+        archive->mFlag &= ~FS_ARCHIVE_STOP_REQUESTED;
+        archive->mFlag |= FS_ARCHIVE_STOPPED;
+        WakeupThread(&archive->mStatQ);
     }
-    OS_RestoreInterrupts(e);
-    return 0;
+    OS_RestoreInterrupts(enabled);
+    return NULL;
 }

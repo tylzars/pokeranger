@@ -61,8 +61,8 @@ u32 LoadArchive(FSArchive *a, u8 *b, u32 c, u32 d, u32 e, u32 g, FS_ARCHIVE_READ
     a->mFntSize = g;
     a->mFntBak = e;
     a->mFnt = a->mFntBak;
-    h = h ? h : func_020cb870;
-    i = i ? i : func_020cb844;
+    h = h ? h : ReadMemCallback;
+    i = i ? i : WriteMemCallback;
     a->mRead = h;
     a->mWrite = i;
     a->mTable = a->mRead;
@@ -97,7 +97,7 @@ u32 LoadArchiveTables(FSArchive *a, u32 b, u32 c) {
         }
         a->mFnt = (u32) e;
         a->mLoadMem = b;
-        a->mTable = func_020cb820;
+        a->mTable = FSi_ReadMemoryCore;
         a->mFlag |= 4;
     }
     return d;
@@ -133,7 +133,7 @@ u32 ResumeArchive(FSArchive *a) {
     r = ((a->mFlag & 8) ? 1 : 0) == 0;
     if (r == 0) {
         a->mFlag &= ~8;
-        f = func_020cb628(a);
+        f = NextCommand(a);
     }
     OS_RestoreInterrupts(e);
     if (f != 0) {
@@ -160,7 +160,7 @@ void NotifyArchiveAsyncEnd(FSArchive *a, s32 b) {
         f = a->mList.mNext;
         a->mFlag &= ~0x100;
         FSi_ReleaseCommand(f, b);
-        f = func_020cb628(a);
+        f = NextCommand(a);
         if (f == 0) {
             return;
         }

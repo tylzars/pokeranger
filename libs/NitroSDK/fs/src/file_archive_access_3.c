@@ -4,7 +4,7 @@
 
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
-FSFile *func_020cb628(FSArchive *archive);
+FSFile *NextCommand(FSArchive *archive);
 void FSi_ReleaseCommand(FSFile *file, s32 result);
 
 // Runs the given command and then the following queued ones, until one continues in the background or one has a thread
@@ -30,7 +30,7 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
         if (TranslateCommand(file, file->mCommand) == ARCHIVE_COMMAND_RESULT_RUNNING_IN_BACKGROUND) {
             return;
         }
-        file = func_020cb628(archive);
+        file = NextCommand(archive);
     } while (file != 0);
 }
 
@@ -40,7 +40,7 @@ u32 FSi_ExecuteSyncCommand(FSFile *file) {
     FSFile *next;
 
     FSi_ReleaseCommand(file, TranslateCommand(file, file->mCommand));
-    next = func_020cb628(file->mArc);
+    next = NextCommand(file->mArc);
     if (next != 0) {
         FSi_ExecuteAsyncCommand(next);
     }

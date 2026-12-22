@@ -138,11 +138,11 @@ void InitWazaSoundPlayers(Unk020a5c54 *sounds) {
         sounds->mUnk_0c[i] = func_020b20e8(0x6f00);
         sounds->mUnk_14[i] = NNS_SndHeapCreate((void *) (((u32) sounds->mUnk_0c[i] + 31) & ~31), 0x6ee0);
         arc = (NNSSndArc *) sounds->mUnk_1c[i];
-        func_020be3c4((Unk020f5a6c *) arc, (const u8 *) "waza.sad", sounds->mUnk_14[i], zeroGroup);
+        ArcInit((Unk020f5a6c *) arc, (const u8 *) "waza.sad", sounds->mUnk_14[i], zeroGroup);
         NNS_SndArcSetCurrent(arc);
         NNS_SndArcPlayerSetup(sounds->mUnk_14[i]);
         ArcSetup((Unk020f5a6c *) arc, sounds->mUnk_14[i], zeroFlag);
-        func_020bf404(zeroPlayer, sounds->mUnk_14[i]);
+        ArcLoadSeqArc(zeroPlayer, sounds->mUnk_14[i]);
         HandleInit(&sounds->mUnk_134[i]);
         sounds->mUnk_13c[i] = NNS_SndHeapSaveState(sounds->mUnk_14[i]);
     }

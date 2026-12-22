@@ -4,56 +4,57 @@
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
 
-s32 func_020d19c0(WirelessMessageCallback a, s32 c) {
-    s32 d = WMi_CheckStateEx(1, 2);
+s32 StartParentEx(WirelessMessageCallback callback, s32 powerSave) {
+    s32 result = WMi_CheckStateEx(1, WIRELESS_UNIT_PHASE_POWERED_ON);
 
-    if (d != 0) {
-        return d;
+    if (result != 0) {
+        return result;
     }
-    WMi_SetCallbackTable(8, (void (*)(void *)) a);
-    d = SendWirelessCommand(8, 1, c);
-    if (d == 0) {
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_OPEN_HOST, (void (*)(void *)) callback);
+    result = SendWirelessCommand(WIRELESS_REQUEST_ID_OPEN_HOST, 1, powerSave);
+    if (result == 0) {
         return 2;
     }
-    return d;
+    return result;
 }
 
-s32 func_020d19b0(WirelessMessageCallback a) {
-    return func_020d19c0(a, 1);
+s32 StartParent(WirelessMessageCallback callback) {
+    return StartParentEx(callback, TRUE);
 }
 
-s32 func_020d18ac(WirelessMessageCallback a, void *b) {
-    Unk020d18ac *c = b;
-    Unk020d18acB *d;
-    s32 e = WMi_CheckStateEx(3, 2, 3, 5);
+s32 StartScan(WirelessMessageCallback callback, void *param) {
+    ScanParam *scanParam = param;
+    WirelessScanRequest *request;
+    s32 result = WMi_CheckStateEx(3, WIRELESS_UNIT_PHASE_POWERED_ON, WIRELESS_UNIT_PHASE_SCAN_START_EXTRA,
+                                  WIRELESS_UNIT_PHASE_SCANNING);
 
-    if (e != 0) {
-        return e;
+    if (result != 0) {
+        return result;
     }
-    if (c == 0) {
+    if (scanParam == NULL) {
         return 6;
     }
-    if (c->mUnk_00 == 0) {
+    if (scanParam->mScanBuf == NULL) {
         return 6;
     }
-    if (c->mUnk_04 < 1 || c->mUnk_04 > 14) {
+    if (scanParam->mChannel < 1 || scanParam->mChannel > 14) {
         return 6;
     }
-    WMi_SetCallbackTable(10, (void (*)(void *)) a);
-    d = GetSystemWork()->mRequestArea;
-    d->mUnk_00 = 10;
-    d->mUnk_02 = c->mUnk_04;
-    d->mUnk_04 = c->mUnk_00;
-    d->mUnk_08 = c->mUnk_06;
-    d->mUnk_0a[0] = c->mUnk_08[0];
-    d->mUnk_0a[1] = c->mUnk_08[1];
-    d->mUnk_0a[2] = c->mUnk_08[2];
-    d->mUnk_0a[3] = c->mUnk_08[3];
-    d->mUnk_0a[4] = c->mUnk_08[4];
-    d->mUnk_0a[5] = c->mUnk_08[5];
-    e = SendWirelessCommand(10, 0);
-    if (e == 0) {
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_BEGIN_SEARCH, (void (*)(void *)) callback);
+    request = GetSystemWork()->mRequestArea;
+    request->mRequestId = WIRELESS_REQUEST_ID_BEGIN_SEARCH;
+    request->mChannel = scanParam->mChannel;
+    request->mScanBuf = scanParam->mScanBuf;
+    request->mMaxChannelTime = scanParam->mMaxChannelTime;
+    request->mBssid[0] = scanParam->mBssid[0];
+    request->mBssid[1] = scanParam->mBssid[1];
+    request->mBssid[2] = scanParam->mBssid[2];
+    request->mBssid[3] = scanParam->mBssid[3];
+    request->mBssid[4] = scanParam->mBssid[4];
+    request->mBssid[5] = scanParam->mBssid[5];
+    result = SendWirelessCommand(WIRELESS_REQUEST_ID_BEGIN_SEARCH, 0);
+    if (result == 0) {
         return 2;
     }
-    return e;
+    return result;
 }

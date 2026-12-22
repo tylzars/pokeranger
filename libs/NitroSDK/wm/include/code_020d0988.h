@@ -45,8 +45,8 @@ typedef struct WMStatus {
     };
     /* 186 */ u8 mUnk_186[0x4];
     /* 18a */ u8 mUnk_18a[0x4];
-    /* 18e */ u16 mUnk_18e;
-    /* 190 */ u16 mUnk_190;
+    /* 18e */ u16 mMpSendSize;
+    /* 190 */ u16 mMpRecvSize;
     /* 192 */ u8 mUnk_192[0x62e];
 } WMStatus;
 

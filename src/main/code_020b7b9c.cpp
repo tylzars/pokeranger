@@ -23,7 +23,7 @@ s32 func_020b7c44(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 seqArcNo, u3
     if (HasSeqPlayer(handle) != 0) {
         func_020b7c28(sound, handle, 0);
     }
-    isLoaded = func_020bf404(seqArcNo, sound->mUnk_8c);
+    isLoaded = ArcLoadSeqArc(seqArcNo, sound->mUnk_8c);
     if (isLoaded == 0) {
         return FALSE;
     }
@@ -46,12 +46,12 @@ void func_020b7bf0(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 volume, ...
 
 void func_020b7bcc(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pitch, ...) {
     SetCurrentSoundArchive((s32) sound);
-    func_020bd1ac(handle, 0xffff, pitch);
+    PlayerSetTrackPitch(handle, 0xffff, pitch);
 }
 
 void func_020b7b9c(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pan, ...) {
     SetCurrentSoundArchive((s32) sound);
     if (pan >= -128 && pan <= 127) {
-        func_020bd17c(handle, 0xffff, pan);
+        PlayerSetTrackPan(handle, 0xffff, pan);
     }
 }

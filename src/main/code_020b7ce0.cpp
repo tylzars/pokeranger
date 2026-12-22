@@ -36,7 +36,7 @@ Unk020f500c *ReleaseSound(Unk020f500c *sound) {
 
 s32 func_020b7e90(Unk020f500c *sound, s32 path, ...) {
     s32 isSetUp;
-    func_020be3c4((Unk020f5a6c *) sound, (const u8 *) path, sound->mUnk_8c, 0);
+    ArcInit((Unk020f5a6c *) sound, (const u8 *) path, sound->mUnk_8c, 0);
     isSetUp = NNS_SndArcPlayerSetup(sound->mUnk_8c) != 0;
     return isSetUp;
 }
@@ -82,7 +82,7 @@ s32 func_020b7d44(Unk020f500c *sound, s32 seqNo, s32 fadeFrames, ...) {
     s32 isLoaded;
     s32 isStarted;
     SetCurrentSoundArchive((s32) sound);
-    isLoaded = func_020bf43c(seqNo, sound->mUnk_8c);
+    isLoaded = ArcLoadSeq(seqNo, sound->mUnk_8c);
     if (isLoaded != 0) {
         0;
     } else {

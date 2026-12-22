@@ -5,50 +5,50 @@
 #include "code_020beaf0.h"
 #include "code_020be180.h"
 
-NNSSndSeqData *func_020bee38(u32 a, NNSSndHeap *b, BOOL c) {
-    NNSSndSeqData *r = ArcGetFileAddress(a);
+NNSSndSeqData *LoadSeq(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
+    NNSSndSeqData *seqData = ArcGetFileAddress(fileId);
 
-    if (r == 0) {
-        r = NNSi_SndArcLoadFile(a, SeqDisposeCallback, c ? ArcGetCurrent() : 0, a, b);
-        if (c != 0 && r != 0) {
-            ArcSetFileAddress(a, r);
+    if (seqData == NULL) {
+        seqData = NNSi_SndArcLoadFile(fileId, SeqDisposeCallback, bSetAddr ? ArcGetCurrent() : NULL, fileId, heap);
+        if (bSetAddr != 0 && seqData != NULL) {
+            ArcSetFileAddress(fileId, seqData);
         }
     }
-    return r;
+    return seqData;
 }
 
-NNSSndSeqArc *func_020bedbc(u32 a, NNSSndHeap *b, BOOL c) {
-    NNSSndSeqArc *r = ArcGetFileAddress(a);
+NNSSndSeqArc *LoadSeqArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
+    NNSSndSeqArc *seqArc = ArcGetFileAddress(fileId);
 
-    if (r == 0) {
-        r = NNSi_SndArcLoadFile(a, SeqDisposeCallback, c ? ArcGetCurrent() : 0, a, b);
-        if (c != 0 && r != 0) {
-            ArcSetFileAddress(a, r);
+    if (seqArc == NULL) {
+        seqArc = NNSi_SndArcLoadFile(fileId, SeqDisposeCallback, bSetAddr ? ArcGetCurrent() : NULL, fileId, heap);
+        if (bSetAddr != 0 && seqArc != NULL) {
+            ArcSetFileAddress(fileId, seqArc);
         }
     }
-    return r;
+    return seqArc;
 }
 
-SNDBankData *func_020bed40(u32 a, NNSSndHeap *b, BOOL c) {
-    SNDBankData *r = ArcGetFileAddress(a);
+SNDBankData *LoadBank(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
+    SNDBankData *bank = ArcGetFileAddress(fileId);
 
-    if (r == 0) {
-        r = NNSi_SndArcLoadFile(a, func_020beab4, c ? ArcGetCurrent() : 0, a, b);
-        if (c != 0 && r != 0) {
-            ArcSetFileAddress(a, r);
+    if (bank == NULL) {
+        bank = NNSi_SndArcLoadFile(fileId, BankDisposeCallback, bSetAddr ? ArcGetCurrent() : NULL, fileId, heap);
+        if (bSetAddr != 0 && bank != NULL) {
+            ArcSetFileAddress(fileId, bank);
         }
     }
-    return r;
+    return bank;
 }
 
-SNDWaveArc *func_020becc4(u32 a, NNSSndHeap *b, BOOL c) {
-    SNDWaveArc *r = ArcGetFileAddress(a);
+SNDWaveArc *LoadWaveArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
+    SNDWaveArc *waveArc = ArcGetFileAddress(fileId);
 
-    if (r == 0) {
-        r = NNSi_SndArcLoadFile(a, func_020bea78, c ? ArcGetCurrent() : 0, a, b);
-        if (c != 0 && r != 0) {
-            ArcSetFileAddress(a, r);
+    if (waveArc == NULL) {
+        waveArc = NNSi_SndArcLoadFile(fileId, WaveArcDisposeCallback, bSetAddr ? ArcGetCurrent() : NULL, fileId, heap);
+        if (bSetAddr != 0 && waveArc != NULL) {
+            ArcSetFileAddress(fileId, waveArc);
         }
     }
-    return r;
+    return waveArc;
 }

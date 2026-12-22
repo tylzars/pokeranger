@@ -10,30 +10,30 @@
 #include "code_020bf9d8.h"
 #include "code_020cbb2c.h"
 
-void func_020bfa68(NNSSndStrmPlayer *a, u32 b) {
-    if (ArcGetFileAddress(b) == 0) {
-        a->mOpenFunc = func_020bf9e8;
-        a->mCloseFunc = CloseFileStrm;
-        a->mReadFunc = ReadFileStrm;
-        a->mStopFunc = func_020bf98c;
+void SetStrmSourceFuncs(NNSSndStrmPlayer *player, u32 fileId) {
+    if (ArcGetFileAddress(fileId) == NULL) {
+        player->mOpenFunc = OpenFileStrm;
+        player->mCloseFunc = CloseFileStrm;
+        player->mReadFunc = ReadFileStrm;
+        player->mStopFunc = StopFileStrm;
         return;
     }
-    a->mOpenFunc = func_020bf95c;
-    a->mCloseFunc = NopCloseMemoryStrm;
-    a->mReadFunc = ReadMemoryStrm;
-    a->mStopFunc = NopStopMemoryStrm;
+    player->mOpenFunc = OpenMemoryStrm;
+    player->mCloseFunc = NopCloseMemoryStrm;
+    player->mReadFunc = ReadMemoryStrm;
+    player->mStopFunc = NopStopMemoryStrm;
 }
 
-BOOL func_020bf9e8(NNSSndStrmPlayer *a, u32 b) {
-    Unk020f5a6cF c;
+BOOL OpenFileStrm(NNSSndStrmPlayer *player, u32 fileId) {
+    Unk020f5a6cF arcFileId;
 
-    if (func_020bdd8c(b, a->mHeader, 0x40, 0) != 0x40) {
-        return 0;
+    if (ArcReadFile(fileId, player->mHeader, 0x40, 0) != 0x40) {
+        return FALSE;
     }
-    GetArcFileId(&c);
-    if (OpenFileFast(&a->mFile, c) == 0) {
-        return 0;
+    GetArcFileId(&arcFileId);
+    if (OpenFileFast(&player->mFile, arcFileId) == 0) {
+        return FALSE;
     }
-    a->mFile.mUnk_44 = (FileCommandData *) GetArcFileOffset(b);
-    return 1;
+    player->mFile.mUnk_44 = (FileCommandData *) GetArcFileOffset(fileId);
+    return TRUE;
 }

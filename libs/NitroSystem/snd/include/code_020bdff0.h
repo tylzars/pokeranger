@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-NNSSndArcWaveArcInfo *func_020bdff0(s32 a);
-NNSSndArcBankInfo *func_020be054(s32 a);
-NNSSndArcSeqArcInfo *func_020be0b8(s32 a);
-NNSSndArcSeqInfo *func_020be11c(s32 a);
+NNSSndArcWaveArcInfo *ArcGetWaveArcInfo(s32 waveArcNo);
+NNSSndArcBankInfo *ArcGetBankInfo(s32 bankNo);
+NNSSndArcSeqArcInfo *ArcGetSeqArcInfo(s32 seqArcNo);
+NNSSndArcSeqInfo *ArcGetSeqInfo(s32 seqNo);
 
 #ifdef __cplusplus
 }

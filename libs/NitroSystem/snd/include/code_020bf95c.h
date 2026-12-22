@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-BOOL func_020bf95c(NNSSndStrmPlayer *player, u32 a);
-void func_020bf98c(NNSSndStrmPlayer *player);
+BOOL OpenMemoryStrm(NNSSndStrmPlayer *player, u32 fileId);
+void StopFileStrm(NNSSndStrmPlayer *player);
 
 #ifdef __cplusplus
 }

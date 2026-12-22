@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-s32 func_020d1c64(WirelessMessageCallback a);
-s32 func_020d1cac(WirelessMessageCallback a);
+s32 WM_PowerOff(WirelessMessageCallback callback);
+s32 WM_PowerOn(WirelessMessageCallback callback);
 
 #ifdef __cplusplus
 }

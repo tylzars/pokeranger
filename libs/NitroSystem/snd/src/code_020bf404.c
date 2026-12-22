@@ -1,9 +1,9 @@
 #include "code_020bf404.h"
 
-BOOL func_020bf43c(s32 a, NNSSndHeap *b) {
-    return NNSi_SndArcLoadSeq(a, 0xff, b, 1, 0) == NNS_SND_ARC_LOAD_SUCESS;
+BOOL ArcLoadSeq(s32 seqNo, NNSSndHeap *heap) {
+    return NNSi_SndArcLoadSeq(seqNo, 0xff, heap, TRUE, NULL) == NNS_SND_ARC_LOAD_SUCESS;
 }
 
-BOOL func_020bf404(s32 a, NNSSndHeap *b) {
-    return NNSi_SndArcLoadSeqArc(a, 0xff, b, 1, 0) == NNS_SND_ARC_LOAD_SUCESS;
+BOOL ArcLoadSeqArc(s32 seqArcNo, NNSSndHeap *heap) {
+    return NNSi_SndArcLoadSeqArc(seqArcNo, 0xff, heap, TRUE, NULL) == NNS_SND_ARC_LOAD_SUCESS;
 }

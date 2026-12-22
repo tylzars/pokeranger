@@ -7,12 +7,12 @@
 extern "C" {
 #endif
 
-void func_020cff94(u32 a, u32 b, u8 *c, u32 d, void (*e)(void *a), void *f, s32 g);
-void func_020d00bc(void *a);
-void func_020d0160(Unk020f90a0 *a);
-u32 func_020d0260(Unk020f90a0 *a);
-void func_020d03bc(void);
-void func_020d0494(void);
+void ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *dma), void *callbackArg, s32 isAsync);
+void ReadRomSyncCore(void *taskCommon);
+void ReadCard(RomStat *romStat);
+u32 TryReadCardDma(RomStat *romStat);
+void OnReadCard(void);
+void SetCardDma(void);
 
 #ifdef __cplusplus
 }

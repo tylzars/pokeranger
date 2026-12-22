@@ -4,6 +4,7 @@
 #include "code_020d058c.h"
 #include "code_020c5b4c.h"
 #include "code_020cf694.h"
+#include "code_020d0824.h"
 #include "code_020c615c.h"
 #include "code_020c6258.h"
 #include "card_backup_identify_and_requests.h"
@@ -22,219 +23,220 @@ void DC_WaitWriteBufferEmpty(void);
 void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 
-void func_020d0494(void) {
-    CARDiCommon *const r = &gAccessState;
-    u32 a;
+void SetCardDma(void) {
+    CARDiCommon *const common = &gAccessState;
+    u32 src;
 
-    MIi_CardDmaCopy32(r->mDma, (void *) 0x04100010, r->mDst, 0x200);
-    a = (u32) r->mSrc;
-    CARDi_SetRomOp((a >> 8) | 0xb7000000, a << 24);
-    reg_MI_MCCNT1 = data_020f90a0.mUnk_04;
+    MIi_CardDmaCopy32(common->mDma, (void *) 0x04100010, common->mDst, ROM_READ_PAGE_SIZE);
+    src = (u32) common->mSrc;
+    CARDi_SetRomOp((src >> 8) | 0xb7000000, src << 24);
+    reg_MI_MCCNT1 = gCardRomStat.mCtrl;
 }
 
-void func_020d03bc(void) {
-    CARDiCommon *r;
-    void (*a)(void *a);
-    void *b;
-    u32 c;
+void OnReadCard(void) {
+    CARDiCommon *common;
+    void (*callback)(void *callback);
+    void *callbackArg;
+    u32 enabled;
 
     MI_StopDma(gAccessState.mDma);
-    gAccessState.mSrc += 0x200;
-    gAccessState.mDst += 0x200;
-    gAccessState.mLen -= 0x200;
+    gAccessState.mSrc += ROM_READ_PAGE_SIZE;
+    gAccessState.mDst += ROM_READ_PAGE_SIZE;
+    gAccessState.mLen -= ROM_READ_PAGE_SIZE;
     if (gAccessState.mLen == 0) {
-        CARDiCommon *const e = &gAccessState;
+        CARDiCommon *const access = &gAccessState;
 
-        OS_DisableIrqMask(0x80000);
-        OS_ResetRequestIrqMask(0x80000);
-        r = e;
-        r->mCmd->mResult = 0;
-        a = r->mCallback;
-        b = r->mCallbackArg;
-        c = OS_DisableInterrupts();
-        r->mFlag = r->mFlag & ~0xc;
-        WakeupThread(&r->mBusyQ);
-        if (r->mFlag & 0x10) {
-            OS_WakeupThreadDirect(&r->mThread);
+        OS_DisableIrqMask(CARD_IRQ_MASK);
+        OS_ResetRequestIrqMask(CARD_IRQ_MASK);
+        common = access;
+        common->mCmd->mResult = 0;
+        callback = common->mCallback;
+        callbackArg = common->mCallbackArg;
+        enabled = OS_DisableInterrupts();
+        common->mFlag = common->mFlag & ~(ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING);
+        WakeupThread(&common->mBusyQ);
+        if (common->mFlag & ACCESS_FLAG_WAKE_WORKER) {
+            OS_WakeupThreadDirect(&common->mThread);
         }
-        OS_RestoreInterrupts(c);
-        if (a != 0) {
-            a(b);
+        OS_RestoreInterrupts(enabled);
+        if (callback != NULL) {
+            callback(callbackArg);
         }
     } else {
-        func_020d0494();
+        SetCardDma();
     }
 }
 
-u32 func_020d0260(Unk020f90a0 *a) {
-    CARDiCommon *r = &gAccessState;
-    u32 e = (u32) r->mDst;
-    u32 f = r->mLen;
-    u32 b = 0;
-    u32 c = 0;
-    u32 d = 0;
-    u32 g;
-    u32 i;
-    u32 j;
+u32 TryReadCardDma(RomStat *romStat) {
+    CARDiCommon *common = &gAccessState;
+    u32 dst = (u32) common->mDst;
+    u32 len = common->mLen;
+    u32 useDma = 0;
+    u32 isAligned = 0;
+    u32 isBufferUsable = 0;
+    u32 dtcm;
+    u32 hitsTcm;
+    u32 scratch;
 
-    if ((e & 3) == 0 && r->mDma <= 3) {
-        g = (u32) OS_GetDTCMAddress();
-        i = 1;
-        j = b;
-        if (e + f > 0x01ff8000) {
-            if (e < 0x2000000) {
-                j = 1;
+    if ((dst & 3) == 0 && common->mDma <= ROM_CARD_LAST_DMA_CHANNEL) {
+        dtcm = (u32) OS_GetDTCMAddress();
+        hitsTcm = 1;
+        scratch = useDma;
+        if (dst + len > 0x01ff8000) {
+            if (dst < 0x2000000) {
+                scratch = 1;
             }
         }
-        if (j == 0) {
-            if (g >= e + f || g + 0x4000 <= e) {
-                i = 0;
+        if (scratch == 0) {
+            if (dtcm >= dst + len || dtcm + 0x4000 <= dst) {
+                hitsTcm = 0;
             }
         }
-        if (i == 0) {
-            d = 1;
+        if (hitsTcm == 0) {
+            isBufferUsable = 1;
         }
     }
-    if (d != 0) {
-        if ((((u32) r->mSrc | f) & 0x1ff) == 0) {
-            c = 1;
+    if (isBufferUsable != 0) {
+        if ((((u32) common->mSrc | len) & 0x1ff) == 0) {
+            isAligned = 1;
         }
     }
-    if (c != 0 && f != 0) {
-        b = 1;
+    if (isAligned != 0 && len != 0) {
+        useDma = 1;
     }
-    a->mUnk_04 = (*(u32 *) 0x027ffe60 & ~0x7000000) | 0xa1000000;
-    if (b != 0) {
-        j = OS_DisableInterrupts();
-        IC_InvalidateRange((void *) e, f);
-        if ((e & 0x1f) != 0) {
-            e -= e & 0x1f;
-            DC_StoreRange((void *) e, 0x20);
-            DC_StoreRange((void *) (e + f), 0x20);
-            f += 0x20;
+    romStat->mCtrl = (*(u32 *) 0x027ffe60 & ~0x7000000) | 0xa1000000;
+    if (useDma != 0) {
+        scratch = OS_DisableInterrupts();
+        IC_InvalidateRange((void *) dst, len);
+        if ((dst & 0x1f) != 0) {
+            dst -= dst & 0x1f;
+            DC_StoreRange((void *) dst, 0x20);
+            DC_StoreRange((void *) (dst + len), 0x20);
+            len += 0x20;
         }
-        DC_InvalidateRange((void *) e, f);
+        DC_InvalidateRange((void *) dst, len);
         DC_WaitWriteBufferEmpty();
-        OS_SetIrqFunction(0x80000, (void (*)(u32)) func_020d03bc);
-        OS_ResetRequestIrqMask(0x80000);
-        OS_EnableIrqMask(0x80000);
-        OS_RestoreInterrupts(j);
-        func_020d0494();
+        OS_SetIrqFunction(CARD_IRQ_MASK, (void (*)(u32)) OnReadCard);
+        OS_ResetRequestIrqMask(CARD_IRQ_MASK);
+        OS_EnableIrqMask(CARD_IRQ_MASK);
+        OS_RestoreInterrupts(scratch);
+        SetCardDma();
     }
-    return b;
+    return useDma;
 }
 
-void func_020d0160(Unk020f90a0 *a) {
-    CARDiCommon *r = &gAccessState;
-    u32 *d;
-    u32 *b = a->mUnk_20;
-    u32 c;
-    u32 e;
-    u32 f;
-    u32 g;
-    u32 h;
-    u32 i;
-    u32 j;
+void ReadCard(RomStat *romStat) {
+    CARDiCommon *common = &gAccessState;
+    u32 *buffer;
+    u32 *cacheBuf = romStat->mCacheBuf;
+    u32 pageMask;
+    u32 value;
+    u32 pageOrData;
+    u32 wordIndex;
+    u32 nextSrc;
+    u32 nextDst;
+    u32 nextLen;
 
-    c = -512;
+    pageMask = -512;
     while (1) {
-        e = (u32) r->mSrc;
-        f = e & c;
-        if (f != e || (((u32) (d = (u32 *) r->mDst)) & 3) != 0 || r->mLen < 0x200) {
-            d = b;
-            a->mUnk_08 = f;
+        value = (u32) common->mSrc;
+        pageOrData = value & pageMask;
+        if (pageOrData != value || (((u32) (buffer = (u32 *) common->mDst)) & 3) != 0 ||
+            common->mLen < ROM_READ_PAGE_SIZE) {
+            buffer = cacheBuf;
+            romStat->mCachePage = pageOrData;
         }
-        CARDi_SetRomOp((f >> 8) | 0xb7000000, f << 24);
-        reg_MI_MCCNT1 = a->mUnk_04;
-        g = 0;
+        CARDi_SetRomOp((pageOrData >> 8) | 0xb7000000, pageOrData << 24);
+        reg_MI_MCCNT1 = romStat->mCtrl;
+        wordIndex = 0;
         do {
-            e = reg_MI_MCCNT1;
-            if (e & 0x800000) {
-                f = reg_MI_MCD1;
-                if (g < 0x200) {
-                    d[g] = f;
-                    g++;
+            value = reg_MI_MCCNT1;
+            if (value & 0x800000) {
+                pageOrData = reg_MI_MCD1;
+                if (wordIndex < 0x200) {
+                    buffer[wordIndex] = pageOrData;
+                    wordIndex++;
                 }
             }
-        } while (e & 0x80000000);
-        if (d == (u32 *) gAccessState.mDst) {
-            h = (u32) r->mSrc + 0x200;
-            h = (u32) h;
-            i = (u32) r->mDst + 0x200;
-            j = r->mLen - 0x200;
-            gAccessState.mSrc = (u8 *) h;
-            gAccessState.mDst = (u8 *) i;
-            gAccessState.mLen = j;
-            if (j == 0) {
+        } while (value & 0x80000000);
+        if (buffer == (u32 *) gAccessState.mDst) {
+            nextSrc = (u32) common->mSrc + ROM_READ_PAGE_SIZE;
+            nextSrc = (u32) nextSrc;
+            nextDst = (u32) common->mDst + ROM_READ_PAGE_SIZE;
+            nextLen = common->mLen - ROM_READ_PAGE_SIZE;
+            gAccessState.mSrc = (u8 *) nextSrc;
+            gAccessState.mDst = (u8 *) nextDst;
+            gAccessState.mLen = nextLen;
+            if (nextLen == 0) {
                 return;
             }
-        } else if (func_020d058c(a) == 0) {
+        } else if (ReadFromCache(romStat) == 0) {
             return;
         }
     }
 }
 
-void func_020d00bc(void *a) {
-    Unk020f90a0 *k = &data_020f90a0;
-    CARDiCommon *r;
-    void (*b)(void *a);
-    void *c;
-    u32 d;
+void ReadRomSyncCore(void *taskCommon) {
+    RomStat *romStat = &gCardRomStat;
+    CARDiCommon *common;
+    void (*callback)(void *taskCommon);
+    void *callbackArg;
+    u32 enabled;
 
-    if (func_020d058c(k) != 0) {
-        ((void (*)(Unk020f90a0 *)) k->mUnk_00)(k);
+    if (ReadFromCache(romStat) != 0) {
+        ((void (*)(RomStat *)) romStat->mReadFunc)(romStat);
     }
     {
-        CARDiCommon *const e = &gAccessState;
+        CARDiCommon *const access = &gAccessState;
 
-        r = e;
-        r->mCmd->mResult = 0;
-        b = r->mCallback;
-        c = r->mCallbackArg;
-        d = OS_DisableInterrupts();
-        r->mFlag = r->mFlag & ~0xc;
-        WakeupThread(&r->mBusyQ);
-        if (r->mFlag & 0x10) {
-            OS_WakeupThreadDirect(&r->mThread);
+        common = access;
+        common->mCmd->mResult = 0;
+        callback = common->mCallback;
+        callbackArg = common->mCallbackArg;
+        enabled = OS_DisableInterrupts();
+        common->mFlag = common->mFlag & ~(ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING);
+        WakeupThread(&common->mBusyQ);
+        if (common->mFlag & ACCESS_FLAG_WAKE_WORKER) {
+            OS_WakeupThreadDirect(&common->mThread);
         }
-        OS_RestoreInterrupts(d);
-        if (b != 0) {
-            b(c);
+        OS_RestoreInterrupts(enabled);
+        if (callback != NULL) {
+            callback(callbackArg);
         }
     }
 }
 
-void func_020cff94(u32 a, u32 b, u8 *c, u32 d, void (*e)(void *a), void *f, s32 g) {
-    CARDiCommon *const r = &gAccessState;
-    Unk020f90a0 *k = &data_020f90a0;
-    u32 h;
+void ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *dma), void *callbackArg, s32 isAsync) {
+    CARDiCommon *const common = &gAccessState;
+    RomStat *romStat = &gCardRomStat;
+    u32 enabled;
 
     CARD_CheckEnabled();
-    h = OS_DisableInterrupts();
-    while (r->mFlag & 4) {
-        SleepThread(&r->mBusyQ);
+    enabled = OS_DisableInterrupts();
+    while (common->mFlag & ACCESS_FLAG_BUSY) {
+        SleepThread(&common->mBusyQ);
     }
-    r->mFlag |= 4;
-    r->mCallback = e;
-    r->mCallbackArg = f;
-    OS_RestoreInterrupts(h);
-    r->mDma = a;
-    r->mSrc = (u8 *) (b + gCardThreadStack);
-    r->mDst = c;
-    r->mLen = d;
-    if (a <= 3) {
-        MI_StopDma(a);
+    common->mFlag |= ACCESS_FLAG_BUSY;
+    common->mCallback = callback;
+    common->mCallbackArg = callbackArg;
+    OS_RestoreInterrupts(enabled);
+    common->mDma = dma;
+    common->mSrc = (u8 *) (src + gCardThreadStack);
+    common->mDst = dst;
+    common->mLen = len;
+    if (dma <= ROM_CARD_LAST_DMA_CHANNEL) {
+        MI_StopDma(dma);
     }
-    if (func_020d0260(k) != 0) {
-        if (g == 0) {
+    if (TryReadCardDma(romStat) != 0) {
+        if (isAsync == 0) {
             func_020cff04();
         }
         return;
     }
-    if (g != 0) {
-        StartCardTask(func_020d00bc);
+    if (isAsync != 0) {
+        StartCardTask(ReadRomSyncCore);
         return;
     }
-    r->mCurTh = gThreadSystem.mCurrent;
-    func_020d00bc(r);
+    common->mCurTh = gThreadSystem.mCurrent;
+    ReadRomSyncCore(common);
 }

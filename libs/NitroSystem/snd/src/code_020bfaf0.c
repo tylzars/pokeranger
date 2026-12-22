@@ -253,7 +253,7 @@ BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 
     if (player == 0) {
         return FALSE;
     }
-    func_020bfa68(player, info->mFileId);
+    SetStrmSourceFuncs(player, info->mFileId);
     if (!player->mOpenFunc(player, info->mFileId)) {
         FreePlayer(player);
         return FALSE;
@@ -539,7 +539,7 @@ void SwitchToNextStrm(NNSSndStrmPlayer *player) {
     format = player->mSampleFormat;
     sampleRate = player->mSampleRate;
     player->mCloseFunc(player);
-    func_020bfa68(player, *info);
+    SetStrmSourceFuncs(player, *info);
     if (player->mOpenFunc(player, *info) == 0) {
         return;
     }

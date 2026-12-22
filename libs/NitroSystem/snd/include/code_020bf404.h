@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-BOOL func_020bf404(s32 a, NNSSndHeap *b);
-BOOL func_020bf43c(s32 a, NNSSndHeap *b);
+BOOL ArcLoadSeqArc(s32 seqArcNo, NNSSndHeap *heap);
+BOOL ArcLoadSeq(s32 seqNo, NNSSndHeap *heap);
 
 #ifdef __cplusplus
 }
