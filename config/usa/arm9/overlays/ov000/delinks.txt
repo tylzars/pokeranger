@@ -6,8 +6,10 @@
 
 // provisional: file name and boundaries
 src/ov000/code_020fa3a0.cpp:
+    complete
     .text       start:0x020fa3a0 end:0x020fca74
     .rodata     start:0x02100fac end:0x02100fc4
+    .data       start:0x021010a0 end:0x02101788
     .bss        start:0x02101ec0 end:0x02101ec4
 
 // provisional: file name and boundaries

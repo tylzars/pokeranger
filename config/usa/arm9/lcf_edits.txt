@@ -6642,3 +6642,14 @@ alias _Z13func_02096064Pi _ZN18ObjPlttVramMgrBaseC2Ev 0
 alias data_020e535c _ZTV8BgHandle 8
 alias data_020e6480 _ZTV7ObjBase 8
 alias _ZN12Unk020b63a0CD1Ev _Z13func_020b6480P11Unk02007558 0
+alias _ZN8MenuBase8func_v10Ei _ZN12Unk020f4724B8vfunc_10Ei 0
+alias _ZN8MenuBase8func_v11Ei _ZN12Unk020f4724B8vfunc_11Ei 0
+alias _ZN8MenuBase8func_v12Ei _Z13func_0204d38cv 0
+alias _ZN8MenuBase8func_v13Ei _Z13func_0204d390v 0
+alias _ZN8MenuBase8func_v16Ei _Z13func_020222a4v 1
+alias _ZN8MenuBase8func_v17Eii _ZN12Unk020f4724B8vfunc_17Eii 0
+alias _ZN8MenuBase8func_v19Ev _Z13func_0204ccf4v 0
+alias data_ov000_0210121c _ZTV14MenuFileSelect 8
+alias data_ov000_0210128c _ZTV9ModeTitle 8
+alias data_ov000_0210156c _ZTV13ModeTitleInit 8
+alias data_ov000_02101754 _ZTV18ModeTitleMsgWindow 8

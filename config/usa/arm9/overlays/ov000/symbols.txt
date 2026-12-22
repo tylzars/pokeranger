@@ -15,7 +15,7 @@ _ZN14MenuFileSelect7func_v4Ev kind:function(thumb,size=0xc) addr:0x020fade0
 _ZN14MenuFileSelect7func_v5Ev kind:function(thumb,size=0x8) addr:0x020fadec
 _ZN14MenuFileSelect7func_v2Ev kind:function(thumb,size=0xb98) addr:0x020fadf4
 .L_020fb948 kind:label(thumb) addr:0x020fb948 local
-_ZN18ModeTitleMsgWindowD0Ev kind:function(thumb,size=0x1c) addr:0x020fb98c
+_ZN18ModeTitleMsgWindowD0Ev kind:function(thumb,size=0x1c) addr:0x020fb98c weak
 _ZN14MenuFileSelectD0Ev kind:function(thumb,size=0x228) addr:0x020fb9a8
 _ZN14MenuFileSelectD1Ev kind:function(thumb,size=0x220) addr:0x020fbbd0
 _ZN14MenuFileSelectC1ERK12Unk020737c8Di kind:function(thumb,size=0x41c) addr:0x020fbdf0
@@ -30,9 +30,9 @@ _ZN9ModeTitleC1Ev kind:function(thumb,size=0x13c) addr:0x020fc6bc
 _ZN13ModeTitleInitC2Ev kind:function(thumb,size=0x1d4) addr:0x020fc7f8
 _Z19func_ov000_020fc9ccv kind:function(thumb,size=0x18) addr:0x020fc9cc
 _ZN18ModeTitleMsgWindow19func_ov000_020fc9e4Eii kind:function(thumb,size=0x4c) addr:0x020fc9e4
-_ZN13ModeTitleInitD1Ev kind:function(thumb,size=0x14) addr:0x020fca30
-_ZN13ModeTitleInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fca44
-_ZN18ModeTitleMsgWindowD1Ev kind:function(thumb,size=0x14) addr:0x020fca60
+_ZN13ModeTitleInitD1Ev kind:function(thumb,size=0x14) addr:0x020fca30 weak
+_ZN13ModeTitleInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fca44 weak
+_ZN18ModeTitleMsgWindowD1Ev kind:function(thumb,size=0x14) addr:0x020fca60 weak
 _ZN18UnkStruct_020fdb7c19func_ov000_020fca74Ei kind:function(thumb,size=0x4) addr:0x020fca74
 _ZN18UnkStruct_020fdb7c19func_ov000_020fca78Ev kind:function(thumb,size=0x4) addr:0x020fca78
 _ZN18UnkStruct_020fdb7c19func_ov000_020fca7cEi kind:function(thumb,size=0x8) addr:0x020fca7c
@@ -67,47 +67,47 @@ _ZN12Unk02101820B19func_ov000_02100ebcEiPviiS0_i kind:function(thumb,size=0xb0) 
 _Z19func_ov000_02100f6ci kind:function(thumb,size=0x18) addr:0x02100f6c
 _Z19func_ov000_02100f84i kind:function(thumb,size=0x1c) addr:0x02100f84
 func_ov000_02100fa0 kind:function(arm,size=0xc) addr:0x02100fa0
-data_ov000_02100fac kind:data(any) addr:0x02100fac
-data_ov000_02100fb8 kind:data(any) addr:0x02100fb8
+data_ov000_02100fac kind:data(any) addr:0x02100fac local
+data_ov000_02100fb8 kind:data(any) addr:0x02100fb8 local
 data_ov000_02100fc4 kind:data(any) addr:0x02100fc4 local
-@4149 kind:data(any) addr:0x02100fc8 local
-@4172 kind:data(any) addr:0x02100fe8 local
+@4168 kind:data(any) addr:0x02100fc8 local
+@4191 kind:data(any) addr:0x02100fe8 local
 data_ov000_02101008 kind:data(any) addr:0x02101008 local
-data_ov000_021010a0 kind:data(any) addr:0x021010a0
-data_ov000_021010ac kind:data(any) addr:0x021010ac
-data_ov000_021010b8 kind:data(any) addr:0x021010b8
-data_ov000_021010c4 kind:data(any) addr:0x021010c4
-data_ov000_021010d4 kind:data(any) addr:0x021010d4
-data_ov000_021010e4 kind:data(any) addr:0x021010e4
-data_ov000_021010f4 kind:data(any) addr:0x021010f4
-data_ov000_02101104 kind:data(any) addr:0x02101104
-data_ov000_02101114 kind:data(any) addr:0x02101114
-data_ov000_02101128 kind:data(any) addr:0x02101128
-data_ov000_0210113c kind:data(any) addr:0x0210113c
-data_ov000_02101154 kind:data(any) addr:0x02101154
-data_ov000_02101184 kind:data(any) addr:0x02101184
-data_ov000_021011b4 kind:data(any) addr:0x021011b4
-data_ov000_021011e4 kind:data(any) addr:0x021011e4
+_ZTS9ModeTitle kind:data(any) addr:0x021010a0 weak
+_ZTI13ModeTitleInit kind:data(any) addr:0x021010ac weak
+_ZTI9ModeTitle kind:data(any) addr:0x021010b8 weak
+@4953 kind:data(any) addr:0x021010c4 local
+@4954 kind:data(any) addr:0x021010d4 local
+_ZTS13ModeTitleInit kind:data(any) addr:0x021010e4 weak
+data_ov000_021010f4 kind:data(any) addr:0x021010f4 local
+data_ov000_02101104 kind:data(any) addr:0x02101104 local
+_ZTS14MenuFileSelect kind:data(any) addr:0x02101114 weak
+data_ov000_02101128 kind:data(any) addr:0x02101128 local
+_ZTI14MenuFileSelect kind:data(any) addr:0x0210113c weak
+data_ov000_02101154 kind:data(any) addr:0x02101154 local
+data_ov000_02101184 kind:data(any) addr:0x02101184 local
+data_ov000_021011b4 kind:data(any) addr:0x021011b4 local
+data_ov000_021011e4 kind:data(any) addr:0x021011e4 local
 _ZTV14MenuFileSelect kind:data(any) addr:0x02101214
 data_ov000_0210121c kind:data(any) addr:0x0210121c
 _ZTV9ModeTitle kind:data(any) addr:0x02101284
 data_ov000_0210128c kind:data(any) addr:0x0210128c
-data_ov000_0210146c kind:data(any) addr:0x0210146c
-data_ov000_02101488 kind:data(any) addr:0x02101488
-data_ov000_02101498 kind:data(any) addr:0x02101498
-data_ov000_021014b4 kind:data(any) addr:0x021014b4
-data_ov000_021014d0 kind:data(any) addr:0x021014d0
-data_ov000_021014e8 kind:data(any) addr:0x021014e8
-data_ov000_02101508 kind:data(any) addr:0x02101508
-data_ov000_02101520 kind:data(any) addr:0x02101520
-data_ov000_02101530 kind:data(any) addr:0x02101530
-data_ov000_0210154c kind:data(any) addr:0x0210154c
-_ZTV13ModeTitleInit kind:data(any) addr:0x02101564
+@6140 kind:data(any) addr:0x0210146c local
+@6141 kind:data(any) addr:0x02101488 local
+@6142 kind:data(any) addr:0x02101498 local
+@6143 kind:data(any) addr:0x021014b4 local
+@6144 kind:data(any) addr:0x021014d0 local
+@6145 kind:data(any) addr:0x021014e8 local
+@6167 kind:data(any) addr:0x02101508 local
+@6168 kind:data(any) addr:0x02101520 local
+@6190 kind:data(any) addr:0x02101530 local
+@6191 kind:data(any) addr:0x0210154c local
+_ZTV13ModeTitleInit kind:data(any) addr:0x02101564 weak
 data_ov000_0210156c kind:data(any) addr:0x0210156c
-_ZTV18ModeTitleMsgWindow kind:data(any) addr:0x0210174c
+_ZTV18ModeTitleMsgWindow kind:data(any) addr:0x0210174c weak
 data_ov000_02101754 kind:data(any) addr:0x02101754
-data_ov000_02101764 kind:data(any) addr:0x02101764
-data_ov000_0210177c kind:data(any) addr:0x0210177c
+_ZTS18ModeTitleMsgWindow kind:data(any) addr:0x02101764 weak
+_ZTI18ModeTitleMsgWindow kind:data(any) addr:0x0210177c weak
 data_ov000_02101788 kind:data(any) addr:0x02101788 local
 data_ov000_0210178c kind:data(any) addr:0x0210178c local
 data_ov000_02101790 kind:data(any) addr:0x02101790 local
@@ -202,5 +202,5 @@ _ZZN12Unk020fdb7cBC1EvEs_2 kind:data(any) addr:0x02101e54 weak
 _ZZN12Unk020fdb7cBC1EvEs_1 kind:data(any) addr:0x02101e68 weak
 _ZZN12Unk020fdb7cBC1EvEs_0 kind:data(any) addr:0x02101e7c weak
 _ZZN12Unk020fdb7cBC1EvEs kind:data(any) addr:0x02101e94 weak
-data_ov000_02101ec0 kind:bss addr:0x02101ec0
+data_ov000_02101ec0 kind:bss addr:0x02101ec0 local
 data_ov000_02101ec4 kind:bss addr:0x02101ec4 local
