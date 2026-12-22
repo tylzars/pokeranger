@@ -47,17 +47,8 @@ void func_0208a04c(MenuPlayerSub *a);
 
 // callees without a header yet
 void func_020b66c8(Unk020b6714 *a, s32 b, s32 c, s32 d);
-
-extern u8 data_020eb5f0[];
-extern u8 data_020eb60c[];
-extern u8 data_020eb620[];
-extern u8 data_020eb638[];
-extern u8 data_020eb650[];
-extern u8 data_020eb668[];
-extern u8 data_020eb680[];
-extern u8 data_020eb2d8[];
-extern u8 data_020eb2f0[];
-extern u8 data_020eb690[];
+extern char data_020eb2d8[];
+extern char data_020eb2f0[];
 extern u16 data_020e8548[];
 
 class MenuMiniMapCapture : public MenuMiniMapBase {

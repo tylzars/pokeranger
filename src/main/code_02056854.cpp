@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-s32 func_0205689c(void *a, const u8 *b) {
+s32 func_0205689c(void *a, const char *b) {
     Unk0201b854G *p = *(Unk0201b854G **) ((u8 *) a + 0x350);
     if (p != 0) {
         Unk02056854B *q = (Unk02056854B *) p->mUnk_14;

@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-u8 *func_020d5758(u8 *a, s32 b);
+char *func_020d5758(char *a, s32 b);

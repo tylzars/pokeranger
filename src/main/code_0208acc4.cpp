@@ -85,7 +85,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     Unk02096248B *q;
-    const u8 *u;
+    const char *u;
     s32 v;
     u32 n;
     u32 k;
@@ -143,7 +143,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
                 q->mUnk_00 = (u8 *) func_020b20e8(n);
                 func_020b44a0(&f, q->mUnk_00, 0);
                 DC_FlushRange(q->mUnk_00, n);
-                func_020b45b8(&f, (u8 *) v);
+                func_020b45b8(&f, (const char *) v);
                 n = func_020b4554(&f);
                 q->mUnk_04 = (u8 *) func_020b20e8(n);
                 func_020b44a0(&f, q->mUnk_04, 0);
@@ -235,11 +235,11 @@ void MenuMiniMapNormal::func_v28() {
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     Unk02096248B *q;
-    const u8 *u;
+    const char *u;
     UnkStruct_020e89dc *e1;
     UnkStruct_020e89dc *h1;
     Unk02096248B *q1;
-    const u8 *u1;
+    const char *u1;
     s32 j1;
     u32 n1;
     s32 y;
@@ -273,7 +273,7 @@ void MenuMiniMapNormal::func_v28() {
             q->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, q->mUnk_00, 0);
             DC_FlushRange(q->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) v);
+            func_020b45b8(&f, (const char *) v);
             n = func_020b4554(&f);
             q->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, q->mUnk_04, 0);
@@ -334,7 +334,7 @@ void MenuMiniMapNormal::func_v28() {
             q1->mUnk_00 = (u8 *) func_020b20e8(n1);
             func_020b44a0(&f2, q1->mUnk_00, 0);
             DC_FlushRange(q1->mUnk_00, n1);
-            func_020b45b8(&f2, (u8 *) v2);
+            func_020b45b8(&f2, (const char *) v2);
             n1 = func_020b4554(&f2);
             q1->mUnk_04 = (u8 *) func_020b20e8(n1);
             func_020b44a0(&f2, q1->mUnk_04, 0);
@@ -447,7 +447,7 @@ void func_0208b708(MenuMiniMapBase *a) {
 
     func_020cbe2c(&f);
     func_020b5124(&g);
-    func_020b45b8(&f, data_020eb6a4);
+    func_020b45b8(&f, "menu/icon_minimap.dat");
     a->mUnk_585c = func_020b20e8(func_0208acc4_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_585c, 0);
     DC_FlushRange(a->mUnk_585c, func_020b4554(&f));

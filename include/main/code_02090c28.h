@@ -5,12 +5,6 @@
 struct Unk020f4734B;
 struct Unk020f4734E;
 
-extern u8 data_020eb8bc[];
-extern u8 data_020eb8d4[];
-extern u8 data_020eb8e0[];
-extern u8 data_020eb8ec[];
-extern u8 data_020eb8fc[];
-
 typedef struct Unk020f4734 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ Unk020f4734B *mUnk_04;

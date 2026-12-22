@@ -13,7 +13,7 @@
 #include "main/code_0202c330.h"
 #include "ov012/code_020fa484.h"
 
-extern u8 data_ov012_020fb16c[];
+extern char data_ov012_020fb16c[];
 
 #pragma thumb on
 

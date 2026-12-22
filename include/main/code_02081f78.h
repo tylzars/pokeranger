@@ -7,12 +7,12 @@ struct Unk02082178A {
     /* 00 */ s16 mUnk_00[7];
 };
 
-extern u8 data_020eb2a0[];
-extern u8 data_020eb2b8[];
-extern u8 data_020eb158[];
-extern u8 data_020eb300[];
-extern u8 data_020eb2d8[];
-extern u8 data_020eb2f0[];
+extern char data_020eb2a0[];
+extern char data_020eb2b8[];
+extern char data_020eb158[];
+extern char data_020eb300[];
+extern char data_020eb2d8[];
+extern char data_020eb2f0[];
 
 class MenuPokemon : public MenuPokemonBase {
 public:

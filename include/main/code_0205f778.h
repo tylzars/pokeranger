@@ -45,13 +45,9 @@ struct Unk0205f778D {
     /* 18 */ s32 mUnk_18;
 };
 
-extern u8 data_020e7c6c[];
-extern u8 data_020e7c7c[];
-extern u8 data_020e7c94[];
-extern u8 data_020e7ca8[];
-extern u8 data_020e7cbc[];
-extern u8 data_020e7ccc[];
-extern u8 data_020e7ce0[];
+extern char data_020e7c6c[];
+extern char data_020e7c7c[];
+extern char data_020e7ce0[];
 
 void func_0205f778(Unk0205f738 *a, s32 b, s32 c);
 void func_0205f9e0(Unk0205f778C *a);

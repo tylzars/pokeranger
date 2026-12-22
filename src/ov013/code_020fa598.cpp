@@ -135,8 +135,8 @@ void func_ov013_020fa788(ModeCommu *a, s32 b) {
         return;
     }
     func_0208dea0(a->mUnk_b62c,
-                  (u8 *) *OFFSET_PTR(u32, data_020f1898->mUnk_08,
-                                     *OFFSET_PTR(u16, OFFSET_PTR(u8, data_020f18ac, b * 0x56c), 0x74) * 20),
+                  (const char *) *OFFSET_PTR(u32, data_020f1898->mUnk_08,
+                                             *OFFSET_PTR(u16, OFFSET_PTR(u8, data_020f18ac, b * 0x56c), 0x74) * 20),
                   data_ov013_0210711c, 1);
     func_02029eb4(a->mUnk_b62c);
     func_02029f5c(a->mUnk_b62c, 0);

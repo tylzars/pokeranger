@@ -113,7 +113,7 @@ Unk02007048B *func_02066a88(EffectBase *a, s32 b) {
 }
 
 Unk02007048B *func_02066a98(EffectBase *a, char *b) {
-    return (Unk02007048B *) func_02064420((Unk02064420 *) a->mUnk_2b0, (u8 *) b);
+    return (Unk02007048B *) func_02064420((Unk02064420 *) a->mUnk_2b0, b);
 }
 
 void func_02066aa8(EffectBase *a, char *b) {

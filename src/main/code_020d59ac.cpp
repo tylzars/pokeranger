@@ -2,7 +2,9 @@
 
 #pragma thumb off
 
-u8 *func_020d59ac(u8 *a, const u8 *b) {
+char *func_020d59ac(char *h, const char *s) {
+    u8 *a = (u8 *) h;
+    const u8 *b = (const u8 *) s;
     u8 *d;
     u32 f;
     u32 g;
@@ -20,14 +22,14 @@ u8 *func_020d59ac(u8 *a, const u8 *b) {
     if (f != 0) {
         *d = *b;
         if (*d == 0) {
-            return a;
+            return (char *) a;
         }
         f = 3 - f;
         if (f != 0) {
             do {
                 *++d = *++b;
                 if (*d == 0) {
-                    return a;
+                    return (char *) a;
                 }
                 f--;
             } while (f != 0);
@@ -52,10 +54,10 @@ u8 *func_020d59ac(u8 *a, const u8 *b) {
 L_bytes:
     *d = *b;
     if (*d == 0) {
-        return a;
+        return (char *) a;
     }
     do {
         *++d = *++b;
     } while (*d != 0);
-    return a;
+    return (char *) a;
 }

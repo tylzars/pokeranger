@@ -32,8 +32,6 @@ extern void *data_020e8c74[];
 extern void *data_020e9008[];
 extern void *data_020e917c[];
 extern void *data_020eb828[];
-extern u8 data_020eb778[];
-extern u8 data_020eb760[];
 
 // Declared here until the code that defines them is added.
 void func_02090068(TouchObj *a, s32 b);

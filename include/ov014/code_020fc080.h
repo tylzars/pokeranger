@@ -12,16 +12,16 @@
 struct Unk0202ba08B;
 class CursorObjBase;
 
-extern u8 data_ov014_020fd234[];
-extern u8 data_ov014_020fd254[];
-extern u8 data_ov014_020fd26c[];
-extern u8 data_ov014_020fd28c[];
-extern u8 data_ov014_020fd2a4[];
-extern u8 data_ov014_020fd2c4[];
-extern u8 data_ov014_020fd2dc[];
-extern u8 data_ov014_020fd2f4[];
-extern u8 data_ov014_020fd304[];
-extern u8 data_ov014_020fd320[];
+extern char data_ov014_020fd234[];
+extern char data_ov014_020fd254[];
+extern char data_ov014_020fd26c[];
+extern char data_ov014_020fd28c[];
+extern char data_ov014_020fd2a4[];
+extern char data_ov014_020fd2c4[];
+extern char data_ov014_020fd2dc[];
+extern char data_ov014_020fd2f4[];
+extern char data_ov014_020fd304[];
+extern char data_ov014_020fd320[];
 
 void func_ov014_020fcd8c();
 

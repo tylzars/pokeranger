@@ -81,7 +81,7 @@ ModeCopyright::ModeCopyright() {
         for (j = z5; j < 3; j++) {
             Unk020fa54cA g = {{"c", "p", "s"}};
             sprintf(buf, "/title/%s_%s.dat", a[i], func_020fa54c_inline(g, j));
-            func_020b46d8(&f, (const u8 *) buf);
+            func_020b46d8(&f, (const char *) buf);
             n = ((func_020b4554(&f) >> 2) + 1) << 2;
             p = func_020b20e8(n);
             func_020b44a0(&f, p, z1);

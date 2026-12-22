@@ -45,7 +45,7 @@ void func_020893d8(MenuPlayerSub *a) {
     u32 n;
     u32 l;
     s32 s;
-    const u8 *u;
+    const char *u;
     u16 *t;
     u32 k;
     u32 z;
@@ -73,7 +73,7 @@ void func_020893d8(MenuPlayerSub *a) {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);

@@ -53,7 +53,7 @@ static inline s32 func_ov000_02100d68_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-Unk02101820B *func_ov000_02100d68(Unk02101820B *g, s32 a, const u8 *b, s32 c, s32 d, const u8 *e, s32 f) {
+Unk02101820B *func_ov000_02100d68(Unk02101820B *g, s32 a, const char *b, s32 c, s32 d, const char *e, s32 f) {
     FSFile h;
     FSFile i;
     void *j;

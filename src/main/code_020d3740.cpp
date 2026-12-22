@@ -29,7 +29,7 @@ s32 func_020d3740(s32 (*a)(void *, u8 *, s32), void *b, u8 *c, u8 *d) {
     k = 0;
     if (*c != 0) {
         do {
-            h = func_020d579c(c, 37);
+            h = (u8 *) func_020d579c((char *) c, 37);
             if (h == 0) {
                 i = strlen(c);
                 k += i;

@@ -11,9 +11,6 @@ void func_02081c00(MenuPokemon *a);
 void func_02081d50(MenuPokemon *a);
 void func_02081e50(MenuPokemon *a);
 
-extern u8 data_020eb310[];
-extern u8 data_020eb328[];
-
 class MenuPokemonTap : public MenuPokemonBase {
 public:
     MenuPokemonTap(const Unk020737c8D &a, s32 b);

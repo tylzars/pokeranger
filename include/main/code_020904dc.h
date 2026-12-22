@@ -47,9 +47,9 @@ void func_02090798(Unk020f4730 *a, Unk02090798 *b, s32 c);
 void func_020908d0(Unk020f4730 *a);
 Unk02090a0c *func_020909fc(Unk02090a0c *a);
 
-extern u8 data_020eb87c[];
-extern u8 data_020eb88c[];
-extern u8 data_020eb89c[];
-extern u8 data_020eb8ac[];
+extern char data_020eb87c[];
+extern char data_020eb88c[];
+extern char data_020eb89c[];
+extern char data_020eb8ac[];
 extern u16 data_020f4728;
 extern u16 data_020f472c;

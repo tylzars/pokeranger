@@ -11,8 +11,8 @@
 
 #pragma thumb on
 
-Unk020697bc_Y *func_020697bc(Unk020697bc_X *p, u8 *q) {
-    func_020d59ac(p->mUnk_08.mUnk_00, data_020e843c);
+Unk020697bc_Y *func_020697bc(Unk020697bc_X *p, const char *q) {
+    func_020d59ac(p->mUnk_08.mUnk_00, "ef/");
     func_020d5918(p->mUnk_08.mUnk_00, q);
     return &p->mUnk_08;
 }
@@ -25,7 +25,7 @@ Unk020f46b4B *func_020697ec(Unk020f46b4 *p, s32 q) {
     return p->mUnk_04 + q;
 }
 
-Unk020697bc_Y *func_020697f8(Unk020697bc_X *p, u8 *q) {
+Unk020697bc_Y *func_020697f8(Unk020697bc_X *p, const char *q) {
     return func_020697bc(p, q + 12);
 }
 
@@ -51,8 +51,8 @@ Unk020f46b4 *func_02069824(Unk020f46b4 *p) {
     data_020f46b4 = p;
     func_020cbe2c(&f0);
     func_020cbe2c(&f1);
-    func_020b45b8(&f0, data_020e8440);
-    func_020b45b8(&f1, data_020e8454);
+    func_020b45b8(&f0, "ef/effect_csv.dat");
+    func_020b45b8(&f1, "ef/effect_req_csv.dat");
     p->mUnk_00 = (Unk020f46b4A *) func_02069824_inline(&f1, 1);
     func_020b44a0(&f1, p->mUnk_00, 0);
     DC_FlushRange(p->mUnk_00, 4);

@@ -118,7 +118,7 @@ void MenuMissionQuestBase::func_v29() {
         if (r != 0) {
             u8 t = h->mUnk_0d;
             s32 u = h->mUnk_08;
-            const u8 *v = h->mUnk_04;
+            const char *v = h->mUnk_04;
             r->mUnk_08 = h->mUnk_0c;
             r->mUnk_09 = t;
             func_020b46d8(&s, v);
@@ -126,7 +126,7 @@ void MenuMissionQuestBase::func_v29() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&s, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&s, (u8 *) u);
+            func_020b45b8(&s, (const char *) u);
             n = func_020b4554(&s);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&s, r->mUnk_04, 0);

@@ -326,7 +326,7 @@ s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
     Unk020b4f84 d;
     Unk020f18acC *v1;
     Unk020f18acC *e;
-    u8 v2[12];
+    char v2[12];
     u16 *r;
     u16 *s;
     s32 k;
@@ -335,7 +335,7 @@ s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
     func_020b5124(&d);
     func_020b5148(&d, p, n);
     v1 = (Unk020f18acC *) func_020b4fb0(&d, data_020e5210);
-    func_020d59ac(v2, func_020d579c((u8 *) v1, 0x30));
+    func_020d59ac(v2, func_020d579c((char *) v1, 0x30));
     k = 0;
     for (i = 0; i < 10; i++) {
         s32 c = (s8) v2[i];

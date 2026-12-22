@@ -66,10 +66,10 @@ void func_02070208(MenuMgr *a, s32 b, s32 c) {
             func_0208de00(a->mUnk_0a8, 3);
         } else if (a->mUnk_0b0 != 0 && a->mUnk_0b0 == b && c == 0) {
         } else if (a->mUnk_2b8 == 46) {
-            func_0208de18(a->mUnk_0a8, data_020ead08, 1);
+            func_0208de18(a->mUnk_0a8, "pz/haganeil_z.dat", 1);
         } else {
             void *f = func_02070208_inline(data_020f4734, b);
-            func_0208dea0(a->mUnk_0a8, (u8 *) f, data_020ead1c, 3);
+            func_0208dea0(a->mUnk_0a8, (const char *) f, data_020ead1c, 3);
         }
         func_02029f10(a->mUnk_0a8, -40, 220);
         func_02029eb4(a->mUnk_0a8);
@@ -95,7 +95,7 @@ void func_02070318(MenuMgr *a, s32 b) {
     func_020b44a0(&d, e, 0);
     DC_FlushRange(e, func_020b4554(&d));
     func_020b5148(&c, e, func_020b4554(&d));
-    func_0208de18(a->mUnk_0a8, ((u8 **) func_020b4fb0(&c, data_020ead48))[b], 1);
+    func_0208de18(a->mUnk_0a8, ((char **) func_020b4fb0(&c, "pokemon_deoxys_filename"))[b], 1);
     func_020b20b0(e);
     if (func_02070318_inline2(&d)) {
         FS_CloseFile(&d);
@@ -109,7 +109,7 @@ void func_02070318(MenuMgr *a, s32 b) {
     a->mUnk_0b0 = 0;
 }
 
-void func_02070418(MenuMgr *a, s32 b, const u8 *c, s32 d) {
+void func_02070418(MenuMgr *a, s32 b, const char *c, s32 d) {
     Unk020b4f84 e;
     FSFile f;
     void *g;
@@ -136,7 +136,7 @@ void func_02070418(MenuMgr *a, s32 b, const u8 *c, s32 d) {
             func_020b44a0(&f, g, 0);
             DC_FlushRange(g, func_020b4554(&f));
             func_020b5148(&e, g, func_020b4554(&f));
-            func_0208dea0(a->mUnk_0a8, ((u8 **) func_020b4fb0(&e, data_020ead60))[b], c, 1);
+            func_0208dea0(a->mUnk_0a8, ((char **) func_020b4fb0(&e, data_020ead60))[b], c, 1);
             func_020b20b0(g);
             if (func_02070318_inline2(&f)) {
                 FS_CloseFile(&f);
@@ -182,9 +182,9 @@ void func_02070578(MenuMgr *a, s32 b, s32 c) {
             func_020b5148(&d, f, func_020b4554(&e));
             g = func_020b4fb0(&d, data_020ead60);
             if ((u32) (b - 28) <= 1) {
-                func_0208dea0(a->mUnk_0a8, ((u8 **) g)[b], data_020ead1c, 1);
+                func_0208dea0(a->mUnk_0a8, ((char **) g)[b], data_020ead1c, 1);
             } else {
-                func_0208de18(a->mUnk_0a8, ((u8 **) g)[b], 1);
+                func_0208de18(a->mUnk_0a8, ((char **) g)[b], 1);
             }
             func_020b20b0(f);
             if (func_02070318_inline2(&e)) {

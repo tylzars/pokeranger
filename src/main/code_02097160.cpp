@@ -292,8 +292,8 @@ Unk02096248B *func_02097440(Unk02096248B **a, s32 b) {
         r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 d = e->mUnk_0d;
-            const u8 *s = e->mUnk_08;
-            const u8 *u = e->mUnk_04;
+            const char *s = e->mUnk_08;
+            const char *u = e->mUnk_04;
             u32 n;
             r->mUnk_08 = e->mUnk_0c;
             r->mUnk_09 = d;
@@ -350,7 +350,7 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
         if (b >= 16) {
             b = 1;
         }
-        const u8 *p[16] = {
+        const char *p[16] = {
             data_020ebcac, data_020ebd3c, data_020ebd3c, data_020ebd3c, data_020ebd3c, data_020ebd3c,
             data_020ebd54, data_020ebd6c, data_020ebd84, data_020ebd9c, data_020ebe44, data_020ebdb4,
             data_020ebdcc, data_020ebde4, data_020ebdfc, data_020ebf1c,
@@ -360,7 +360,7 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
         if (func_02097160_inline(&f1) != 0) {
             FS_CloseFile(&f1);
         }
-        const u8 *q[16] = {
+        const char *q[16] = {
             data_020ebcac, data_020ebe14, data_020ebe14, data_020ebe14, data_020ebe14, data_020ebe14,
             data_020ebe2c, data_020ebe5c, data_020ebe74, data_020ebe8c, data_020ebea4, data_020ebebc,
             data_020ebed4, data_020ebeec, data_020ebd24, data_020ebf04,
@@ -371,12 +371,12 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
         func_020b46d8(&f2, q[b]);
         func_020b447c(&f2, r[b] << 5);
         func_020b44a0(&f2, a->mUnk_10c8, 0x20);
-        func_020b45b8(&f2, data_020ec084);
+        func_020b45b8(&f2, "window/msgmoji_cl.dat");
         func_020b44a0(&f2, a->mUnk_10c8, 0);
         if (func_02097160_inline(&f2) != 0) {
             FS_CloseFile(&f2);
         }
-        const u8 *s[16] = {
+        const char *s[16] = {
             data_020ebcac, data_020ebf34, data_020ebf34, data_020ebf34, data_020ebf34, data_020ebf34,
             data_020ebf4c, data_020ebf64, data_020ebf7c, data_020ebf94, data_020ebfac, data_020ebfc4,
             data_020ebfdc, data_020ebff4, data_020ec00c, data_020ec024,
@@ -387,7 +387,7 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
         func_020b46d8(&f3, s[b]);
         func_020b447c(&f3, t[b] << 5);
         func_020b44a0(&f3, a->mUnk_10e8, 0x20);
-        func_020b45b8(&f3, data_020ec09c);
+        func_020b45b8(&f3, "window/msgmoji_b_cl.dat");
         func_020b44a0(&f3, a->mUnk_10e8, 0);
         if (func_02097160_inline(&f3) != 0) {
             FS_CloseFile(&f3);

@@ -34,7 +34,7 @@ static inline Unk020f4fd0 *func_02078df0_inline2() {
     FSFile f;
     u32 n;
     s32 s;
-    const u8 *u;
+    const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
@@ -62,7 +62,7 @@ static inline Unk020f4fd0 *func_02078df0_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);

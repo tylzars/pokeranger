@@ -45,16 +45,16 @@ u8 *func_020d3fc0(double a, u8 *b, Unk020d4de0 c) {
             if (a < 0.0) {
                 p = b - 5;
                 if ((f < 0 || f >= 128) ? 0 : data_020e3d38[f] & 0x200) {
-                    func_020d59ac(p, data_020f14ac);
+                    func_020d59ac((char *) p, data_020f14ac);
                 } else {
-                    func_020d59ac(p, data_020f14b4);
+                    func_020d59ac((char *) p, data_020f14b4);
                 }
             } else {
                 p = b - 4;
                 if ((f < 0 || f >= 128) ? 0 : data_020e3d38[f] & 0x200) {
-                    func_020d59ac(p, data_020f14bc);
+                    func_020d59ac((char *) p, data_020f14bc);
                 } else {
-                    func_020d59ac(p, data_020f14c0);
+                    func_020d59ac((char *) p, data_020f14c0);
                 }
             }
             return p;
@@ -62,16 +62,16 @@ u8 *func_020d3fc0(double a, u8 *b, Unk020d4de0 c) {
             if (e.mUnk_00 != 0) {
                 p = b - 5;
                 if ((f < 0 || f >= 128) ? 0 : data_020e3d38[f] & 0x200) {
-                    func_020d59ac(p, data_020f14c4);
+                    func_020d59ac((char *) p, data_020f14c4);
                 } else {
-                    func_020d59ac(p, data_020f14cc);
+                    func_020d59ac((char *) p, data_020f14cc);
                 }
             } else {
                 p = b - 4;
                 if ((f < 0 || f >= 128) ? 0 : data_020e3d38[f] & 0x200) {
-                    func_020d59ac(p, data_020f14d4);
+                    func_020d59ac((char *) p, data_020f14d4);
                 } else {
-                    func_020d59ac(p, data_020f14d8);
+                    func_020d59ac((char *) p, data_020f14d8);
                 }
             }
             return p;

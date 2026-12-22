@@ -2,9 +2,6 @@
 
 #include "types.h"
 
-extern u8 data_020e6af4[];
-extern u8 data_020e6b08[];
-
 class UnkStruct_02047104 {
 public:
     UnkStruct_02047104();

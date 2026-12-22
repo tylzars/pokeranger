@@ -102,27 +102,11 @@ struct Unk0201b174 {
     /* 158 */ u32 mUnk_158;
     /* 15c */ u32 mUnk_15c;
     /* 160 */ u32 mUnk_160;
-    /* 164 */ u8 mUnk_164[1];
+    /* 164 */ char mUnk_164[1];
     /* 165 */ u8 mUnk_165[0x3f];
-    /* 1a4 */ u8 mUnk_1a4[1];
+    /* 1a4 */ char mUnk_1a4[1];
     /* 1a5 */ u8 mUnk_1a5[0x3f];
-    /* 1e4 */ u8 mUnk_1e4[1];
+    /* 1e4 */ char mUnk_1e4[1];
 };
-
-extern u8 data_020e5250[];
-extern u8 data_020e525c[];
-extern u8 data_020e5268[];
-extern u8 data_020e5274[];
-extern u8 data_020e5284[];
-extern u8 data_020e528c[];
-extern u8 data_020e5298[];
-extern u8 data_020e52a4[];
-extern u8 data_020e52b4[];
-extern u8 data_020e52c4[];
-extern u8 data_020e52d4[];
-extern u8 data_020e52e4[];
-extern u8 data_020e52f0[];
-extern u8 data_020e52fc[];
-extern u8 data_020e5304[];
 
 s32 func_0201b174(Unk0201b174 *a);

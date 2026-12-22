@@ -110,18 +110,18 @@ Unk020f398c *func_0202c47c(Unk020f398c *a) {
     u32 s;
     void *t;
     data_020f398c = a;
-    func_020b46d8(&f, data_020e651c);
+    func_020b46d8(&f, "pokemon/pokemon_csv");
     a->mUnk_04 = func_020b20e8(func_0202c47c_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_04, 0);
     s = func_020b4554(&f);
     t = a->mUnk_04;
     func_020b5124(&u);
     func_020b5148(&u, t, s);
-    a->mUnk_00 = (Unk020f398cB *) func_020b4fb0(&u, data_020e6530);
-    func_020b45b8(&f, data_020e6538);
+    a->mUnk_00 = (Unk020f398cB *) func_020b4fb0(&u, "pokemon");
+    func_020b45b8(&f, "pokemon/typeline_csv.dat");
     a->mUnk_08 = (u8 *) func_020b20e8(func_0202c47c_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_08, 0);
-    func_020b45b8(&f, data_020e6554);
+    func_020b45b8(&f, "pokemon/experience_csv.dat");
     a->mUnk_0c = func_020b20e8(func_0202c47c_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_0c, 0);
     if (func_0202c47c_inline(&f)) {

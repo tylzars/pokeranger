@@ -53,10 +53,10 @@ void func_0209b748(Unk0209b244B *a, s32 b) {
     func_0209b244(a->mUnk_08, a, b);
 }
 
-extern const u8 *data_020eef24[];
-extern const u8 *data_020eef28[];
-extern u8 data_020ef08c[];
-extern u8 data_020ef094[];
+extern const char *data_020eef24[];
+extern const char *data_020eef28[];
+extern char data_020ef08c[];
+extern char data_020ef094[];
 
 static inline s32 func_0209b45c_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
@@ -68,8 +68,8 @@ Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
     Unk020b4f84 h;
     Unk020b4f84 k;
     Unk020b4f84 l;
-    const u8 *r4;
-    const u8 *r6;
+    const char *r4;
+    const char *r6;
     s32 v;
     u32 n;
     void *q;
@@ -107,8 +107,8 @@ Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
                 r4 = data_020eef24[v * 2];
                 r6 = data_020eef28[v * 2];
             } else {
-                r4 = OFFSET_PTR(const u8, data_020f18b4, 0x1a4);
-                r6 = OFFSET_PTR(const u8, data_020f18b4, 0x1e4);
+                r4 = OFFSET_PTR(const char, data_020f18b4, 0x1a4);
+                r6 = OFFSET_PTR(const char, data_020f18b4, 0x1e4);
             }
             func_020cbe2c(&f);
             if (func_020b45b8(&f, r4)) {
@@ -136,14 +136,14 @@ Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
                 FS_CloseFile(&f);
             }
         } else {
-            r4 = (const u8 *) data_020f18b4->mUnk_14c;
-            r6 = (const u8 *) data_020f18b4->mUnk_158;
+            r4 = (const char *) data_020f18b4->mUnk_14c;
+            r6 = (const char *) data_020f18b4->mUnk_158;
             func_020b5124(&k);
             func_020b5148(&k, r4, (u32) r6);
             a->mUnk_1c = (Unk0209b1a4B **) func_020b4fb0(&k, data_020ef08c);
             a->mUnk_28 = *(s32 *) a->mUnk_1c;
-            r4 = (const u8 *) data_020f18b4->mUnk_150;
-            r6 = (const u8 *) data_020f18b4->mUnk_15c;
+            r4 = (const char *) data_020f18b4->mUnk_150;
+            r6 = (const char *) data_020f18b4->mUnk_15c;
             func_020b5124(&l);
             func_020b5148(&l, r4, (u32) r6);
             a->mUnk_24 = (s32 *) func_020b4fb0(&l, data_020ef094);

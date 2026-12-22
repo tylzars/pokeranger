@@ -74,10 +74,6 @@ struct Unk0202817c {
     /* 0x4b8 */ Unk0202817cB *mUnk_4b8;
 };
 
-extern u8 data_020e642c[];
-extern u8 data_020e6434[];
-extern u8 data_020e6440[];
-
 struct Unk02028d70 {
     /* 0x00 */ u8 pad_00[0x30];
 };
@@ -117,7 +113,7 @@ void func_02028a74(Unk02028004 *a, Vec3 *b, UnkStruct_020346f0 *c);
 s32 func_02028b14(Unk02028004 *a);
 Billboard *func_02028c3c(Billboard *a);
 s32 func_02028c7c(u32 a);
-void func_02028cd4(const u8 *a, void **b, Unk02007048B **c);
+void func_02028cd4(const char *a, void **b, Unk02007048B **c);
 void func_02028d54(Billboard *a);
 void func_02028d70(Unk02028d70 *a);
 void func_02028d8c(Unk02028d70 *a);

@@ -12,12 +12,8 @@ struct Unk0207e554D;
 class CursorObjBase;
 class UnkStruct_0208fbf8;
 
-extern u8 data_020eb158[];
-extern u8 data_020eb170[];
-extern u8 data_020eb188[];
-extern u8 data_020eb1a0[];
-extern u8 data_020eb1b0[];
-extern u8 data_020eb1c8[];
+extern char data_020eb158[];
+extern char data_020eb170[];
 
 struct Unk0207e554F {
     /* 00 */ u16 mUnk_00;

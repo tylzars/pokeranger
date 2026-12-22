@@ -17,11 +17,11 @@ void func_020646b4(Unk0206450c *a, const void *b) {
     FSFile f;
     if (a->mUnk_44 != 0) {
         func_020cbe2c(&f);
-        if (func_020b45b8(&f, (const u8 *) b) != 0) {
+        if (func_020b45b8(&f, (const char *) b) != 0) {
             func_020b44a0(&f, a->mUnk_44, 0);
             DC_FlushRange(a->mUnk_44, func_020b4554(&f));
             func_020b5148(&a->mUnk_08, a->mUnk_44, func_020b4554(&f));
-            a->mUnk_48 = (const u8 *) b;
+            a->mUnk_48 = (const char *) b;
             if (func_020646b4_inline(&f)) {
                 FS_CloseFile(&f);
             }
@@ -47,7 +47,7 @@ Unk0206450c *func_0206473c(Unk0206450c *a, u32 b, s32 c) {
     return a;
 }
 
-Unk0206450c *func_0206477c(Unk0206450c *a, const u8 *b) {
+Unk0206450c *func_0206477c(Unk0206450c *a, const char *b) {
     FSFile f;
     a->mUnk_00 = 0;
     a->mUnk_04 = 0;

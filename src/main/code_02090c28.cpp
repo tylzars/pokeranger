@@ -24,7 +24,7 @@ Unk020f4734 *func_02090c44(Unk020f4734 *a) {
     Unk020b4f84B *q;
     a->mUnk_00 = 0xa1;
     data_020f4734 = a;
-    func_020b46d8(&f, data_020eb8bc);
+    func_020b46d8(&f, "yakumono/yakumono_csv");
     a->mUnk_10 = func_020b20e8(func_020b4554(&f) * (a != 0 ? 1 : 1));
     func_020b44a0(&f, a->mUnk_10, 0);
     DC_FlushRange(a->mUnk_10, func_020b4554(&f));
@@ -32,13 +32,13 @@ Unk020f4734 *func_02090c44(Unk020f4734 *a) {
     p = a->mUnk_10;
     func_020b5124(&g);
     func_020b5148(&g, p, n);
-    q = (Unk020b4f84B *) func_020b4fb0(&g, data_020eb8d4);
+    q = (Unk020b4f84B *) func_020b4fb0(&g, "kind_max");
     if (q != 0) {
         a->mUnk_00 = q->mUnk_00;
     }
-    a->mUnk_04 = (Unk020f4734B *) func_020b4fb0(&g, data_020eb8e0);
-    a->mUnk_08 = func_020b4fb0(&g, data_020eb8ec);
-    a->mUnk_0c = (Unk020f4734E *) func_020b4fb0(&g, data_020eb8fc);
+    a->mUnk_04 = (Unk020f4734B *) func_020b4fb0(&g, "yakumono");
+    a->mUnk_08 = func_020b4fb0(&g, "yakumonolist");
+    a->mUnk_0c = (Unk020f4734E *) func_020b4fb0(&g, "animlist");
     if (func_02090c44_inline(&f) != 0) {
         FS_CloseFile(&f);
     }

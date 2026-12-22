@@ -25,11 +25,6 @@ struct Unk020e7c0c {
 };
 
 extern Unk020e7c0c data_020e7c0c[];
-extern u8 data_020e7cf0[];
-extern u8 data_020e7d04[];
-extern u8 data_020e7d0c[];
-extern u8 data_020e7d14[];
-extern u8 data_020e7d1c[];
 
 void func_020613cc(Map *a, Unk020b63a0 *b, u32 c, s32 d, s32 e, s32 f, s32 g);
 void func_0206159c(Unk0205f2c4C *a);
@@ -51,6 +46,6 @@ void func_02061e9c(Unk0205f2c4B *a);
 void func_02061eec(Unk0205f2c4B *a);
 Unk0205f2c4B *func_02061ef0(Unk0205f2c4B *a);
 Unk0205f2c4B *func_02061f08(Unk0205f2c4B *a, Map *b);
-void func_02061f70(Unk020519ccC *a, Unk020b63a0 *b, u8 *c, s32 d);
+void func_02061f70(Unk020519ccC *a, Unk020b63a0 *b, const char *c, s32 d);
 void func_02062064(Unk020519ccC *a);
 u8 *func_020620d0(Unk020519ccC *a, u8 *b, u32 c);

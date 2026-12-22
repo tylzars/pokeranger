@@ -76,8 +76,8 @@ inline Unk02022808N::Unk02022808N() : EffectBase(data_020e63f8) {
     func_02006fb8((Unk02006fb8 *) this)->mUnk_00 |= 0x20;
     func_020669d8(this, 0x15);
     func_020669d0(this, 0x1e);
-    mUnk_2b8 = func_02066a98(this, data_020e63e8);
-    mUnk_2bc = func_02066a98(this, data_020e63dc);
+    mUnk_2b8 = func_02066a98(this, "standObjDesc");
+    mUnk_2bc = func_02066a98(this, "hideObjDesc");
     func_020070c8(this, mUnk_2b8);
     func_020b1468(&v1, 0, 0, 0x800);
     func_0200702c(this, &v1);

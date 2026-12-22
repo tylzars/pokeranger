@@ -14,14 +14,13 @@ s32 func_020807f4(MenuPokemonTap *a, s32 b, s32 c);
 
 // Declared here until the code that defines them is added.
 
-extern u8 data_020eb158[];
-extern u8 data_020eb170[];
-extern u8 data_020eb2a0[];
-extern u8 data_020eb2b8[];
-extern u8 data_020eb2c8[];
-extern u8 data_020eb2d8[];
-extern u8 data_020eb2f0[];
-extern u8 data_020eb300[];
+extern char data_020eb158[];
+extern char data_020eb170[];
+extern char data_020eb2a0[];
+extern char data_020eb2b8[];
+extern char data_020eb2d8[];
+extern char data_020eb2f0[];
+extern char data_020eb300[];
 
 // Menu screen for one yakumono: its name, text, picture and the icons of the Pokemon moves it lists.
 class MenuYakumono : public MenuPokemonBase {

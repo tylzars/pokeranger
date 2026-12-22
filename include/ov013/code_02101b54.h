@@ -6,14 +6,14 @@
 
 class ModeCommu;
 
-extern u8 data_ov013_02107f94[];
+extern char data_ov013_02107f94[];
 
 void func_ov013_02101ff8(ModeCommu *a, u32 b, s32 c, s32 d, u32 e);
 void func_ov013_02101ff8(ModeCommu *a, u32 b, s32 c, s32 d, u32 e);
 
-extern u8 data_ov013_02107f48[];
-extern u8 data_ov013_02107f64[];
-extern u8 data_ov013_02107f7c[];
+extern char data_ov013_02107f48[];
+extern char data_ov013_02107f64[];
+extern char data_ov013_02107f7c[];
 
 static inline u32 func_ov013_02101c6c_inline(FSFile *f, s32 n) {
     return (((func_020b4554(f) >> 2) + 1) << 2) * n;

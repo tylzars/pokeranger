@@ -135,7 +135,7 @@ public:
     void func_ov013_02101b18();
     void func_ov013_0210214c();
     void func_ov013_02102c84(s32 a);
-    void func_ov013_02102ee8(const u8 *a, s16 b, s32 c);
+    void func_ov013_02102ee8(const char *a, s16 b, s32 c);
 
     /* 0034 */ UnkStruct_02064648 mUnk_0034;
     /* 003c */ BgMgr mUnk_003c;
@@ -276,4 +276,4 @@ public:
 extern ModeCommu *data_ov013_021083e0;
 extern Vec4 data_ov013_02107038;
 extern Vec4 data_ov013_02107048;
-extern u8 data_ov013_02108050[];
+extern char data_ov013_02108050[];

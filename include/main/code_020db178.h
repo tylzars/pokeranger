@@ -10,7 +10,7 @@ public:
     }
     UnkStruct_020db2ac();
     virtual ~UnkStruct_020db2ac();
-    /* 04 */ const u8 *mUnk_04;
+    /* 04 */ const char *mUnk_04;
 };
 
 s32 func_020db270(UnkStruct_020db2ac *a, UnkStruct_020db2ac *b);

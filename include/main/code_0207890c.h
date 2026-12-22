@@ -19,7 +19,7 @@ public:
     virtual void func_v4();
 
     void func_020785e4(s32 a, s32 b, s32 c);
-    void func_020785fc(const u8 *a);
+    void func_020785fc(const char *a);
     void func_020786c4(s32 a, s32 b);
     void func_020786ec(s32 a, s32 b, s32 c, u8 d);
     void func_02078718();

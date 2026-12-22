@@ -17,7 +17,7 @@ static inline void *func_020b45b8_inline2(u32 n, u32 s) {
     return func_020b20e8(n * s);
 }
 
-u32 func_020b45b8(FSFile *a, const u8 *b, ...) {
+u32 func_020b45b8(FSFile *a, const char *b, ...) {
     u8 *c;
     s8 *d;
     u32 e;
@@ -26,23 +26,23 @@ u32 func_020b45b8(FSFile *a, const u8 *b, ...) {
         FS_CloseFile(a);
     }
     c = (u8 *) func_020b45b8_inline2(strlen(*(const u8 **) (&a + 1)) + 5, 1);
-    func_020d59ac(c, *(const u8 **) (&a + 1));
-    d = (s8 *) func_020d5758(c, 46);
+    func_020d59ac((char *) c, *(const char **) (&a + 1));
+    d = (s8 *) func_020d5758((char *) c, 46);
     if (d == 0) {
         d = (s8 *) (c + strlen(c));
     }
     if (d[0] == 0) {
-        func_020d59ac((u8 *) d, data_020f1134);
+        func_020d59ac((char *) d, data_020f1134);
         if (*&(e = FS_OpenFile(a, c)) != 0) {
             ((Unk020b45b8 *) a)->mUnk_44_0 = 1;
         } else {
-            func_020d59ac((u8 *) d, data_020f113c);
+            func_020d59ac((char *) d, data_020f113c);
             if (*&(e = FS_OpenFile(a, c)) != 0) {
                 ((Unk020b45b8 *) a)->mUnk_44_0 = 0;
             }
         }
     } else {
-        if (func_020d580c((u8 *) d, data_020f1134) == 0 || func_020d580c((u8 *) d, data_020f1144) == 0) {
+        if (func_020d580c((char *) d, data_020f1134) == 0 || func_020d580c((char *) d, data_020f1144) == 0) {
             ((Unk020b45b8 *) a)->mUnk_44_0 = 1;
         } else {
             ((Unk020b45b8 *) a)->mUnk_44_0 = 0;

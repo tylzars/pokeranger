@@ -38,7 +38,7 @@ static inline s32 func_0207932c_inline(FSFile *f) {
 static inline Unk02096248B *func_0207932c_inline3(UnkStruct_020e89dc *e) {
     FSFile f;
     u32 n;
-    const u8 *u;
+    const char *u;
     s32 s;
     Unk02096248B *r = (Unk02096248B *) ::operator new(12);
     if (r != 0) {
@@ -52,7 +52,7 @@ static inline Unk02096248B *func_0207932c_inline3(UnkStruct_020e89dc *e) {
         r->mUnk_00 = (u8 *) func_020b20e8(n);
         func_020b44a0(&f, r->mUnk_00, 0);
         DC_FlushRange(r->mUnk_00, n);
-        func_020b45b8(&f, (u8 *) s);
+        func_020b45b8(&f, (const char *) s);
         n = func_020b4554(&f);
         r->mUnk_04 = (u8 *) func_020b20e8(n);
         func_020b44a0(&f, r->mUnk_04, 0);

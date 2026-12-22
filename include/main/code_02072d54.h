@@ -15,22 +15,6 @@ class MenuDictionary;
 class MenuClearChecker;
 
 extern u8 data_020ea3fc[];
-extern u8 data_020ead74[];
-extern u8 data_020ead94[];
-extern u8 data_020eadb4[];
-extern u8 data_020eadd4[];
-extern u8 data_020eadf4[];
-extern u8 data_020eae1c[];
-extern u8 data_020eae30[];
-extern u8 data_020eae50[];
-extern u8 data_020eae68[];
-extern u8 data_020eae88[];
-extern u8 data_020eaea0[];
-extern u8 data_020eaec0[];
-extern u8 data_020eaed8[];
-extern u8 data_020eaef0[];
-extern u8 data_020eaf00[];
-extern u8 data_020eaf1c[];
 
 void func_02072d54(MenuDictionary *a);
 void func_02072f14(MenuDictionary *a);

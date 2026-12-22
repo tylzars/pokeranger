@@ -237,8 +237,8 @@ void func_020695b0(s32 a, s32 b, Vec3 *c) {
     }
 }
 
-u8 *func_02069788(u8 *p, const u8 *q) {
-    func_020d59ac(p, data_020e8434);
+char *func_02069788(char *p, const char *q) {
+    func_020d59ac(p, "/pe/pe_");
     func_020d5918(p, q);
     return p;
 }

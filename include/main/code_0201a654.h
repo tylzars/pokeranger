@@ -59,10 +59,8 @@ struct Unk0201a654C {
     /* 0x30 */ Unk0201c184 mUnk_30;
 };
 
-extern u8 data_020e5220[];
-extern u8 data_020e5224[];
-extern u8 data_020e5230[];
-extern u8 data_020e5240[];
+extern char data_020e5220[];
+extern char data_020e5224[];
 
 void func_0201a654(Unk0201a5c8 *a, Unk02014c24 *b);
 void func_0201a6cc(Unk0201a5c8 *a, Unk02014c24 *b);
@@ -91,7 +89,7 @@ typedef struct Unk020f18b4 {
 
 void func_0201a7d8(Unk020f18b4 *a);
 s32 func_0201a8a8(Unk020f18b4 *a, s32 b, s32 c, s32 d);
-s32 func_0201a904(Unk020f18b4 *a, s32 b, s32 c, u8 *d, u8 *e, u8 *f);
+s32 func_0201a904(Unk020f18b4 *a, s32 b, s32 c, char *d, char *e, char *f);
 s32 func_0201a92c(Unk020f18b4 *a, Yakumono *b);
 s32 func_0201aa88(Unk020f18b4 *a, Character *b);
 s32 func_0201abe4(Unk020f18b4 *a, Character *b);

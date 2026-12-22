@@ -116,20 +116,7 @@ struct Unk02077694C {
 
 extern void *data_020e9608[];
 extern void *data_020eb7b8[];
-extern u8 data_020eb010[];
-extern u8 data_020eb02c[];
-extern u8 data_020eb040[];
-extern u8 data_020eb05c[];
-extern u8 data_020eb070[];
-extern u8 data_020eb08c[];
-extern u8 *data_020e8580;
-extern u8 data_020eb0a0[];
-extern u8 data_020eb0b8[];
-extern u8 data_020eb0d0[];
-extern u8 data_020eb0f0[];
-extern u8 data_020eb108[];
-extern u8 data_020eb120[];
-extern u8 data_020eb138[];
+extern char *data_020e8580;
 
 class MenuCapture : public MenuBase {
 public:

@@ -73,7 +73,7 @@ static inline void func_02082234_inline(Unk020f4fd0 *g) {
     s32 i;
     s32 n;
     s32 s;
-    const u8 *u;
+    const char *u;
     if (g->mUnk_00 == 0) {
         e = data_020e89dc;
         for (i = 0; i < 1; i++) {
@@ -95,7 +95,7 @@ static inline void func_02082234_inline(Unk020f4fd0 *g) {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);

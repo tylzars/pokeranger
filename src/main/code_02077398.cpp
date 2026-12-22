@@ -194,32 +194,32 @@ MenuCapture::MenuCapture(s32 *a)
     func_020b66c8(data_020f5008, 129, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
-    func_020b45b8(&d, data_020eb010);
+    func_020b45b8(&d, "menubg/menu_capture1.dat");
     mUnk_3b6c = func_020b20e8(func_02077398_inline(&d, 1));
     func_020b44a0(&d, mUnk_3b6c, 0);
     DC_FlushRange(mUnk_3b6c, func_020b4554(&d));
     func_020b5148(&c, mUnk_3b6c, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, data_020eb02c);
+    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_capture1Desc");
     func_0202b6f4((Unk0202ba08 *) &mUnk_3ba0, 0x400);
     func_0202b688((Unk0202ba08 *) &mUnk_3ba0, &mUnk_1b68);
     func_0202b5c8((Unk0202ba08 *) &mUnk_3ba0, 4, 0x4000, 32, 0x400);
     func_0202b708((Unk0202ba08 *) &mUnk_3ba0, e, 4, 0, 0);
-    func_020b45b8(&d, data_020eb040);
+    func_020b45b8(&d, "menubg/menu_capture3.dat");
     mUnk_3b70 = func_020b20e8(func_02077398_inline(&d, 1));
     func_020b44a0(&d, mUnk_3b70, 0);
     DC_FlushRange(mUnk_3b70, func_020b4554(&d));
     func_020b5148(&c, mUnk_3b70, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, data_020eb05c);
+    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_capture3Desc");
     func_0202b6f4((Unk0202ba08 *) &mUnk_3bc8, 0x800);
     func_0202b688((Unk0202ba08 *) &mUnk_3bc8, &mUnk_2368);
     func_0202b5c8((Unk0202ba08 *) &mUnk_3bc8, 5, 0x2400, 0x60, 0x800);
     func_0202b708((Unk0202ba08 *) &mUnk_3bc8, e, 5, 0, 0);
-    func_020b45b8(&d, data_020eb070);
+    func_020b45b8(&d, "menubg/menu_capture2.dat");
     mUnk_3b74 = func_020b20e8(func_02077398_inline(&d, 1));
     func_020b44a0(&d, mUnk_3b74, 0);
     DC_FlushRange(mUnk_3b74, func_020b4554(&d));
     func_020b5148(&c, mUnk_3b74, func_020b4554(&d));
-    mUnk_3c24 = (Unk0202ba08B *) func_020b4fb0(&c, data_020eb08c);
+    mUnk_3c24 = (Unk0202ba08B *) func_020b4fb0(&c, "menu_capture2Desc");
     func_0202b6f4((Unk0202ba08 *) &mUnk_3bf0, 0x400);
     func_0202b688((Unk0202ba08 *) &mUnk_3bf0, &mUnk_3368);
     func_0202b5c8((Unk0202ba08 *) &mUnk_3bf0, 6, 0x1c00, 0x40, 0x400);
@@ -307,11 +307,11 @@ void CaptureExpWinObj::func_02077f80() {
     Unk020b4f84 c;
     FSFile d;
     s32 e;
-    func_020785fc(data_020eb0a0);
+    func_020785fc("menu/menu_capwin2.dat");
     func_020b5124(&c);
     func_020cbe2c(&d);
     if (mUnk_1c == 0) {
-        func_020b45b8(&d, data_020eb0b8);
+        func_020b45b8(&d, "menu/menu_capicon.dat");
         mUnk_1c = func_020b20e8(func_02077398_inline(&d, 1));
         func_020b44a0(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, func_020b4554(&d));
@@ -325,7 +325,7 @@ void CaptureExpWinObj::func_02077f80() {
         func_02029f1c(mUnk_20, 1);
     }
     if (mUnk_24 == 0) {
-        func_020b45b8(&d, data_020eb0d0);
+        func_020b45b8(&d, "menubg/menu_capwin2_paPalt.dat");
         mUnk_24 = func_020b20e8(func_02077398_inline(&d, 1));
         func_020b44a0(&d, mUnk_24, 0);
         DC_FlushRange(mUnk_24, func_020b4554(&d));
@@ -421,11 +421,11 @@ void CaptureTimeWinObj::func_020782a0() {
     Unk020b4f84 c;
     FSFile d;
     s32 e;
-    func_020785fc(data_020eb0f0);
+    func_020785fc("menu/menu_capwin3.dat");
     if (mUnk_1c == 0) {
         func_020b5124(&c);
         func_020cbe2c(&d);
-        func_020b45b8(&d, data_020eb108);
+        func_020b45b8(&d, "menu/menu_capture.dat");
         mUnk_1c = func_020b20e8(func_02077398_inline(&d, 1));
         func_020b44a0(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, func_020b4554(&d));
@@ -495,11 +495,11 @@ void CaptureNameWinObj::func_v4() {
 void CaptureNameWinObj::func_020784ec() {
     Unk020b4f84 c;
     FSFile d;
-    func_020785fc(data_020eb120);
+    func_020785fc("menu/menu_capwin1.dat");
     if (mUnk_1c == 0) {
         func_020b5124(&c);
         func_020cbe2c(&d);
-        func_020b45b8(&d, data_020eb138);
+        func_020b45b8(&d, "menubg/menu_capwin1_paPalt.dat");
         mUnk_1c = func_020b20e8(func_02077398_inline(&d, 1));
         func_020b44a0(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, func_020b4554(&d));
@@ -533,7 +533,7 @@ void CaptureWinObj::func_020785e4(s32 a, s32 b, s32 c) {
     }
 }
 
-void CaptureWinObj::func_020785fc(const u8 *a) {
+void CaptureWinObj::func_020785fc(const char *a) {
     Unk020b4f84 c;
     FSFile d;
     s32 e;

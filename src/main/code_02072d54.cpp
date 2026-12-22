@@ -113,7 +113,7 @@ void func_02072f14(MenuDictionary *a) {
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (a->mUnk_7540 == 0) {
-        func_020b45b8(&f, data_020ead74);
+        func_020b45b8(&f, "mainmenu/icon_rangerdict1.dat");
         a->mUnk_7540 = func_020b20e8(func_02072d54_inline2(&f, 1));
         func_020b44a0(&f, a->mUnk_7540, 0);
         DC_FlushRange(a->mUnk_7540, func_020b4554(&f));
@@ -121,7 +121,7 @@ void func_02072f14(MenuDictionary *a) {
         a->mUnk_7558 = (s32) func_020b4fb0(&u, data_020ead1c);
     }
     if (a->mUnk_7544 == 0) {
-        func_020b45b8(&f, data_020ead94);
+        func_020b45b8(&f, "mainmenu/icon_rangerdict4.dat");
         a->mUnk_7544 = func_020b20e8(func_02072d54_inline2(&f, 1));
         func_020b44a0(&f, a->mUnk_7544, 0);
         DC_FlushRange(a->mUnk_7544, func_020b4554(&f));
@@ -129,7 +129,7 @@ void func_02072f14(MenuDictionary *a) {
         a->mUnk_755c = (s32) func_020b4fb0(&u, data_020ead1c);
     }
     if (a->mUnk_7548 == 0) {
-        func_020b45b8(&f, data_020eadb4);
+        func_020b45b8(&f, "mainmenu/icon_rangerdict2.dat");
         a->mUnk_7548 = func_020b20e8(func_02072d54_inline2(&f, 1));
         func_020b44a0(&f, a->mUnk_7548, 0);
         DC_FlushRange(a->mUnk_7548, func_020b4554(&f));
@@ -152,7 +152,7 @@ void func_02072f14(MenuDictionary *a) {
     }
     func_02072390(a);
     if (a->mUnk_754c == 0) {
-        func_020b45b8(&f, data_020eadd4);
+        func_020b45b8(&f, "mainmenu/icon_rangerdict5.dat");
         a->mUnk_754c = func_020b20e8(func_02072d54_inline2(&f, 1));
         func_020b44a0(&f, a->mUnk_754c, 0);
         DC_FlushRange(a->mUnk_754c, func_020b4554(&f));
@@ -177,12 +177,12 @@ void func_020731a0(MenuDictionary *a, s32 b) {
         func_0202b688((Unk0202ba08 *) &a->mUnk_7510, OFFSET_PTR(void, a, 0x6c84));
         func_0202b5c8((Unk0202ba08 *) &a->mUnk_7510, 6, 0x5000, 0x1e0, 0x400);
     }
-    func_020b45b8(&f, data_020eadf4);
+    func_020b45b8(&f, "mainmenu/dictionary_filename_csv.dat");
     p = func_020b20e8(func_02072d54_inline2(&f, 1));
     func_020b44a0(&f, p, 0);
     DC_FlushRange(p, func_020b4554(&f));
     func_020b5148(&u, p, func_020b4554(&f));
-    func_020b45b8(&f, ((const u8 **) func_020b4fb0(&u, data_020eae1c))[b]);
+    func_020b45b8(&f, ((const char **) func_020b4fb0(&u, "dictionary_filename"))[b]);
     func_020b44a0(&f, a->mUnk_7494, 0);
     DC_FlushRange(a->mUnk_7494, func_020b4554(&f));
     func_020b5148(&u, a->mUnk_7494, func_020b4554(&f));
@@ -208,12 +208,12 @@ void func_02073320(MenuDictionary *a) {
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (a->mUnk_7484 == 0) {
-        func_020b45b8(&f, data_020eae30);
+        func_020b45b8(&f, "mainmenu/menu_rangerdict1.dat");
         a->mUnk_7484 = func_020b20e8(func_02072d54_inline2(&f, 1));
         func_020b44a0(&f, a->mUnk_7484, 0);
         DC_FlushRange(a->mUnk_7484, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_7484, func_020b4554(&f));
-        b = (Unk0202ba08B *) func_020b4fb0(&u, data_020eae50);
+        b = (Unk0202ba08B *) func_020b4fb0(&u, "menu_rangerdict1Desc");
         b->mUnk_04->mUnk_04 = 0x400;
         func_0202b6f4((Unk0202ba08 *) &a->mUnk_7498, 0x400);
         func_0202b688((Unk0202ba08 *) &a->mUnk_7498, OFFSET_PTR(void, a, 0x4484));
@@ -221,20 +221,20 @@ void func_02073320(MenuDictionary *a) {
         func_0202b708((Unk0202ba08 *) &a->mUnk_7498, b, 1, 0, 0);
     }
     if (a->mUnk_7488 == 0) {
-        func_020b45b8(&f, data_020eae68);
+        func_020b45b8(&f, "mainmenu/menu_rangerdict2.dat");
         a->mUnk_7488 = func_020b20e8(func_02072d54_inline2(&f, 1));
         func_020b44a0(&f, a->mUnk_7488, 0);
         DC_FlushRange(a->mUnk_7488, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_7488, func_020b4554(&f));
-        a->mUnk_7538 = func_020b4fb0(&u, data_020eae88);
+        a->mUnk_7538 = func_020b4fb0(&u, "menu_rangerdict2Desc");
     }
     if (a->mUnk_748c == 0) {
-        func_020b45b8(&f, data_020eaea0);
+        func_020b45b8(&f, "mainmenu/menu_rangerdict3.dat");
         a->mUnk_748c = func_020b20e8(func_02072d54_inline2(&f, 1));
         func_020b44a0(&f, a->mUnk_748c, 0);
         DC_FlushRange(a->mUnk_748c, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_748c, func_020b4554(&f));
-        a->mUnk_753c = func_020b4fb0(&u, data_020eaec0);
+        a->mUnk_753c = func_020b4fb0(&u, "menu_rangerdict3Desc");
     }
     func_0201d5c4(OFFSET_PTR(BgHandle, a, 0x44));
     if (func_02072d54_inline(&f) != 0) {
@@ -251,12 +251,12 @@ void func_020734f4(MenuDictionary *a) {
     MIi_CpuClear16(z, a->mUnk_5c84, 0x1000);
     func_020b5124(&u);
     func_020cbe2c(&f);
-    func_020b45b8(&f, data_020eaed8);
+    func_020b45b8(&f, "mainmenu/ziten_TX.dat");
     a->mUnk_7490 = func_020b20e8(func_02072d54_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_7490, 0);
     DC_FlushRange(a->mUnk_7490, func_020b4554(&f));
     func_020b5148(&u, a->mUnk_7490, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&u, data_020eaef0);
+    b = (Unk0202ba08B *) func_020b4fb0(&u, "ziten_TXDesc");
     func_0202b6f4((Unk0202ba08 *) &a->mUnk_74e8, 0x800);
     func_0202b688((Unk0202ba08 *) &a->mUnk_74e8, a->mUnk_5c84);
     func_0202b5c8((Unk0202ba08 *) &a->mUnk_74e8, 5, 0xe00, 0x20, 0x800);
@@ -272,14 +272,14 @@ void func_020735e8(MenuDictionary *a) {
     if (a->mUnk_75ec == 0) {
         func_020b5124(&u);
         func_020cbe2c(&f);
-        func_020b45b8(&f, data_020eaf00);
+        func_020b45b8(&f, "mainmenu/dictionary_csv.dat");
         if (a->mUnk_75e8 == 0) {
             a->mUnk_75e8 = func_020b20e8(func_02072d54_inline2(&f, 1));
         }
         func_020b44a0(&f, a->mUnk_75e8, 0);
         DC_FlushRange(a->mUnk_75e8, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_75e8, func_020b4554(&f));
-        a->mUnk_75ec = (Unk020737c8B *) func_020b4fb0(&u, data_020eaf1c);
+        a->mUnk_75ec = (Unk020737c8B *) func_020b4fb0(&u, "dictionary_param");
         if (func_02072d54_inline(&f) != 0) {
             FS_CloseFile(&f);
         }

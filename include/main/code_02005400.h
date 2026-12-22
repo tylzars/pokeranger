@@ -6,4 +6,4 @@
 #include "main/code_020346f0.h"
 #include "main/code_02005420.h"
 
-u8 *func_02005400(UnkStruct_020346f0 *a, u8 *b);
+u8 *func_02005400(UnkStruct_020346f0 *a, const char *b);

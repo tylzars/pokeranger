@@ -43,4 +43,4 @@ public:
 
 extern u8 data_020ea9a4[];
 extern u8 data_020ea9a5[];
-extern u8 data_020ead1c[];
+extern char data_020ead1c[];

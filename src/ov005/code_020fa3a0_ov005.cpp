@@ -58,20 +58,20 @@
 #include "main/code_02001afc.h"
 #include "main/code_02085d20.h"
 
-extern u8 data_ov005_020fdd68[];
-extern u8 data_ov005_020fdd84[];
-extern u8 data_ov005_020fdd94[];
-extern u8 data_ov005_020fddac[];
-extern u8 data_ov005_020fddbc[];
-extern u8 data_ov005_020fddd8[];
+extern char data_ov005_020fdd68[];
+extern char data_ov005_020fdd84[];
+extern char data_ov005_020fdd94[];
+extern char data_ov005_020fddac[];
+extern char data_ov005_020fddbc[];
+extern char data_ov005_020fddd8[];
 extern Unk0209a610B data_ov005_020fd678;
 extern Unk0209a610B data_ov005_020fd684;
 extern Unk0209a610B data_ov005_020fd6a0;
 extern Unk0209a610B data_ov005_020fd6ac;
 
 struct Unk020fd6c4 {
-    /* 00 */ const u8 *mUnk_00;
-    /* 04 */ const u8 *mUnk_04;
+    /* 00 */ const char *mUnk_00;
+    /* 04 */ const char *mUnk_04;
 };
 extern Unk020fd6c4 data_ov005_020fd6c4[];
 

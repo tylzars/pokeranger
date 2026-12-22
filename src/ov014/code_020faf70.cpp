@@ -49,7 +49,7 @@ static inline Unk020f4fd0 *func_ov014_020fb038_inline() {
     FSFile f;
     u32 n;
     s32 s;
-    const u8 *u;
+    const char *u;
     Unk020f4fd0 *g;
     Unk020fce18 *e;
     Unk020fce18 *h;
@@ -77,7 +77,7 @@ static inline Unk020f4fd0 *func_ov014_020fb038_inline() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -195,8 +195,8 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
     Unk020f4fd0 *g2;
     u32 n1;
     u32 n2;
-    const u8 *u;
-    const u8 *u2;
+    const char *u;
+    const char *u2;
     Unk02096248B *r;
     Unk02096248B *r2;
     u32 *q;
@@ -232,7 +232,7 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
                     r->mUnk_00 = (u8 *) func_020b20e8(n1);
                     func_020b44a0(&f, r->mUnk_00, 0);
                     DC_FlushRange(r->mUnk_00, n1);
-                    func_020b45b8(&f, (u8 *) s);
+                    func_020b45b8(&f, (const char *) s);
                     n1 = func_020b4554(&f);
                     r->mUnk_04 = (u8 *) func_020b20e8(n1);
                     func_020b44a0(&f, r->mUnk_04, 0);
@@ -290,7 +290,7 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
                 r2->mUnk_00 = (u8 *) func_020b20e8(n2);
                 func_020b44a0(&f2, r2->mUnk_00, 0);
                 DC_FlushRange(r2->mUnk_00, n2);
-                func_020b45b8(&f2, (u8 *) s2);
+                func_020b45b8(&f2, (const char *) s2);
                 n2 = func_020b4554(&f2);
                 r2->mUnk_04 = (u8 *) func_020b20e8(n2);
                 func_020b44a0(&f2, r2->mUnk_04, 0);

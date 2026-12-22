@@ -74,7 +74,7 @@ void UnkStruct_02063c04::func_02063c64(s32 a) {
 void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
     FSFile f;
     Unk02007048B *v;
-    u8 s[0x20];
+    char s[0x20];
     Vec3 t;
     if (a == 0) {
         mUnk_5b4 = 0;

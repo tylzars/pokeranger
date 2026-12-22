@@ -57,7 +57,7 @@ void func_0205ff3c(Unk0205f778B *a) {
     if (n < 30) {
         if (a->mUnk_10 == 0) {
             a->mUnk_10 = 1;
-            func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, data_020e7c94, 6);
+            func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/w_circle.dat", 6);
         }
         k = 0x1000 - a->mUnk_12 * 0x88;
         func_020601ec(a, 0x7fff);
@@ -305,7 +305,7 @@ void func_02060548(Unk0205f2c4G *a) {
     }
     if (a->mUnk_08 != 0 && a->mUnk_04 == 0) {
         a->mUnk_04 = 1;
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_30, data_020e7ca8, 6);
+        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_30, "wipe/sandstorm.dat", 6);
     }
 }
 
@@ -512,8 +512,8 @@ void func_020609d0(Unk0205f2c4F *a) {
         }
     }
     if (a->mUnk_08 != 0 && a->mUnk_04 == 0) {
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_a4, data_020e7cbc, 6);
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_b0, data_020e7ccc, 6);
+        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_a4, "wipe/kaze4.dat", 6);
+        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_b0, "wipe/kaze_bg.dat", 6);
         a->mUnk_04 = 1;
     }
 }

@@ -19,7 +19,7 @@ Unk0206450c *func_02064580(UnkStruct_02064648 *a, u32 b, s32 c) {
     return p;
 }
 
-Unk0206450c *func_020645c8(UnkStruct_02064648 *a, const u8 *b) {
+Unk0206450c *func_020645c8(UnkStruct_02064648 *a, const char *b) {
     Unk0206450c *p;
     for (p = a->mUnk_00; p != 0; p = p->mUnk_04) {
         if (p->mUnk_48 != 0 && func_020d580c(p->mUnk_48, b) == 0) {

@@ -51,7 +51,7 @@ static inline u32 func_020756c4_inline2(FSFile *f, s32 n) {
 static inline Unk02096248B *func_020756c4_inline4(UnkStruct_020e89dc *e) {
     FSFile f;
     u32 n;
-    const u8 *u;
+    const char *u;
     s32 s;
     Unk02096248B *r = (Unk02096248B *) ::operator new(12);
     if (r != 0) {
@@ -65,7 +65,7 @@ static inline Unk02096248B *func_020756c4_inline4(UnkStruct_020e89dc *e) {
         r->mUnk_00 = (u8 *) func_020b20e8(n);
         func_020b44a0(&f, r->mUnk_00, 0);
         DC_FlushRange(r->mUnk_00, n);
-        func_020b45b8(&f, (u8 *) s);
+        func_020b45b8(&f, (const char *) s);
         n = func_020b4554(&f);
         r->mUnk_04 = (u8 *) func_020b20e8(n);
         func_020b44a0(&f, r->mUnk_04, 0);
@@ -147,7 +147,7 @@ void func_020759fc(MenuClearChecker *a) {
     if (a->mUnk_143c == 0) {
         func_020b5124(&u);
         func_020cbe2c(&f);
-        func_020b45b8(&f, data_020eaf98);
+        func_020b45b8(&f, "menu/capture_taikai.dat");
         a->mUnk_143c = (u32) func_020b20e8(func_020756c4_inline2(&f, 1));
         func_020b44a0(&f, (void *) a->mUnk_143c, 0);
         DC_FlushRange((void *) a->mUnk_143c, func_020b4554(&f));
@@ -203,12 +203,12 @@ void func_02075bf4(MenuClearChecker *a) {
     Unk0202ba08B *b;
     func_020b5124(&u);
     func_020cbe2c(&f);
-    func_020b45b8(&f, data_020eafb0);
+    func_020b45b8(&f, "menubg/capture_taikai_BG.dat");
     a->mUnk_1328 = func_020b20e8(func_020756c4_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_1328, 0);
     DC_FlushRange(a->mUnk_1328, func_020b4554(&f));
     func_020b5148(&u, a->mUnk_1328, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&u, data_020eafd0);
+    b = (Unk0202ba08B *) func_020b4fb0(&u, "capture_taikai_BGDesc");
     func_0202b6f4(&a->mUnk_132c, 0x400);
     func_0202b688(&a->mUnk_132c, &a->mUnk_b28);
     func_0202b5c8(&a->mUnk_132c, 6, 0x4000, 0x80, 0x400);

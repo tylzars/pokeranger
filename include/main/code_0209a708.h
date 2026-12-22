@@ -14,8 +14,8 @@ struct Unk020b5214B;
 
 extern Unk0209a610B data_020df184;
 extern Unk0209a610B data_020df16c;
-extern u8 data_020edbe0[];
-extern u8 data_020edbf4[];
+extern char data_020edbe0[];
+extern char data_020edbf4[];
 
 class MessageWindowObject : public Obj {
 public:

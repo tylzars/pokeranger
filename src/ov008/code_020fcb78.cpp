@@ -9,10 +9,10 @@
 #include "vram_load_3d_graphics.h"
 #include "file_archive_access_7.h"
 
-extern u8 data_ov008_020fd2a4[];
-extern u8 data_ov008_020fd2c0[];
-extern u8 data_ov008_020fd2dc[];
-extern u8 data_ov008_020fd2f8[];
+extern char data_ov008_020fd2a4[];
+extern char data_ov008_020fd2c0[];
+extern char data_ov008_020fd2dc[];
+extern char data_ov008_020fd2f8[];
 
 #pragma thumb on
 

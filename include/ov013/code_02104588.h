@@ -36,7 +36,7 @@ public:
 };
 
 extern Unk020519ccH *data_ov013_021083e4;
-extern u8 data_ov013_021080ac[];
+extern char data_ov013_021080ac[];
 
 void func_ov013_02104878();
 void func_ov013_02104890(Obj *a, s8 b, s32 c, s32 d);

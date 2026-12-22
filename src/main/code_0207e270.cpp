@@ -77,7 +77,7 @@ static inline Unk020f4fd0 *func_0207e270_inline3() {
     FSFile f;
     u32 n;
     s32 s;
-    const u8 *u;
+    const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
@@ -105,7 +105,7 @@ static inline Unk020f4fd0 *func_0207e270_inline3() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -135,14 +135,14 @@ void MenuFile::vfunc_2() {
     func_020cbe2c(&f);
     func_020b6674(data_020f5008, 39, 1, 3, 1);
     func_020b6618(data_020f5008, 74, 1, 0, 1, 4);
-    func_020b45b8(&f, data_020eb278);
+    func_020b45b8(&f, "menubg/menu_zukan3.dat");
     if (mUnk_6fb8 == 0) {
         mUnk_6fb8 = func_020b20e8(func_0207e270_inline(&f, m));
     }
     func_020b44a0(&f, mUnk_6fb8, 0);
     DC_FlushRange(mUnk_6fb8, func_020b4554(&f));
     func_020b5148(&u, mUnk_6fb8, func_020b4554(&f));
-    q = func_020b4fb0(&u, data_020eb290);
+    q = func_020b4fb0(&u, "menu_zukan3Desc");
     func_0202b6f4((Unk0202ba08 *) &mUnk_6fec, 0x800);
     func_0202b688((Unk0202ba08 *) &mUnk_6fec, OFFSET_PTR(void, this, 0x47b4));
     func_0202b5c8((Unk0202ba08 *) &mUnk_6fec, 2, 0x2c00, 32, 0x800);

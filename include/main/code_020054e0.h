@@ -7,7 +7,7 @@
 
 struct Unk020054e0B {
     /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u8 *mUnk_04;
+    /* 0x04 */ char *mUnk_04;
 };
 
 s32 func_020054e0(Unk0206450cB *a, const void *b, Unk020054e0B *c, s32 d, Unk02005450B **e);

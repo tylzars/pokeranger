@@ -2,7 +2,8 @@
 
 #pragma thumb off
 
-u8 *func_020d5758(u8 *a, s32 b) {
+char *func_020d5758(char *t, s32 b) {
+    u8 *a = (u8 *) t;
     u8 *p;
     u32 c;
     u8 *r;
@@ -21,10 +22,10 @@ u8 *func_020d5758(u8 *a, s32 b) {
         } while (c != 0);
     }
     if (r != 0) {
-        return r;
+        return (char *) (r);
     }
     if (d != 0) {
         return 0;
     }
-    return p - 1;
+    return (char *) (p - 1);
 }

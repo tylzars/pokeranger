@@ -75,18 +75,18 @@
 
 extern UnkStruct_020e89dc data_ov005_020fd780[];
 extern u32 data_ov005_020fd8d4[];
-extern u8 data_ov005_020fddec[];
-extern u8 data_ov005_020fde08[];
-extern u8 data_ov005_020fde1c[];
-extern u8 data_ov005_020fde38[];
-extern u8 data_ov005_020fde4c[];
-extern u8 data_ov005_020fde68[];
-extern u8 data_ov005_020fde7c[];
-extern u8 data_ov005_020fde98[];
-extern u8 data_ov005_020fdeac[];
-extern u8 data_ov005_020fdec4[];
-extern u8 data_ov005_020fdd84[];
-extern u8 data_ov005_020fdee0[];
+extern char data_ov005_020fddec[];
+extern char data_ov005_020fde08[];
+extern char data_ov005_020fde1c[];
+extern char data_ov005_020fde38[];
+extern char data_ov005_020fde4c[];
+extern char data_ov005_020fde68[];
+extern char data_ov005_020fde7c[];
+extern char data_ov005_020fde98[];
+extern char data_ov005_020fdeac[];
+extern char data_ov005_020fdec4[];
+extern char data_ov005_020fdd84[];
+extern char data_ov005_020fdee0[];
 
 #pragma thumb on
 
@@ -448,7 +448,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
     s32 j;
     s32 n;
     u32 n2;
-    const u8 *u;
+    const char *u;
     u16 *x;
     for (i = 0; i < 8; i++) {
         func_02096610(&mUnk_05c4, 22, 2, mUnk_0044);
@@ -474,7 +474,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
                 r->mUnk_00 = (u8 *) func_020b20e8(n);
                 func_020b44a0(&f, r->mUnk_00, a32);
                 DC_FlushRange(r->mUnk_00, n);
-                func_020b45b8(&f, (u8 *) s);
+                func_020b45b8(&f, (const char *) s);
                 n2 = func_020b4554(&f);
                 r->mUnk_04 = (u8 *) func_020b20e8(n2);
                 func_020b44a0(&f, r->mUnk_04, a40);
@@ -522,7 +522,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
             r2->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f2, r2->mUnk_00, 0);
             DC_FlushRange(r2->mUnk_00, n);
-            func_020b45b8(&f2, (u8 *) s2);
+            func_020b45b8(&f2, (const char *) s2);
             n2 = func_020b4554(&f2);
             r2->mUnk_04 = (u8 *) func_020b20e8(n2);
             func_020b44a0(&f2, r2->mUnk_04, 0);

@@ -111,29 +111,29 @@ MenuMiniMapBase::MenuMiniMapBase(s32 *a)
     Unk0202ba08B *e;
     func_020b5124(&c);
     func_020cbe2c(&d);
-    func_020b45b8(&d, data_020eb6bc);
+    func_020b45b8(&d, "menubg/menu_radarmes.dat");
     mUnk_57ac = func_020b20e8(func_0208c1e0_inline(&d, 1));
     func_020b44a0(&d, mUnk_57ac, 0);
     DC_FlushRange(mUnk_57ac, func_020b4554(&d));
     func_020b5148(&c, mUnk_57ac, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, data_020eb6d8);
+    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_radarmesDesc");
     func_0202b6f4((Unk0202ba08 *) &mUnk_57e0, 0x400);
     func_0202b688((Unk0202ba08 *) &mUnk_57e0, OFFSET_PTR(void, this, 0x37a8));
     func_0202b5c8((Unk0202ba08 *) &mUnk_57e0, 4, 0x4000, 32, 0x400);
     func_0202b708((Unk0202ba08 *) &mUnk_57e0, e, 4, 0, 0);
-    func_020b45b8(&d, data_020eb6ec);
+    func_020b45b8(&d, "menubg/menu_radar.dat");
     mUnk_57b0 = func_020b20e8(func_0208c1e0_inline(&d, 1));
     func_020b44a0(&d, mUnk_57b0, 0);
     DC_FlushRange(mUnk_57b0, func_020b4554(&d));
     func_020b5148(&c, mUnk_57b0, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, data_020eb704);
+    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_radarDesc");
     func_0202b6f4((Unk0202ba08 *) &mUnk_5808, 0x800);
     func_0202b688((Unk0202ba08 *) &mUnk_5808, OFFSET_PTR(void, this, 0x3fa8));
     func_0202b5c8((Unk0202ba08 *) &mUnk_5808, 5, 0x3000, 0x60, 0x800);
     func_0202b708((Unk0202ba08 *) &mUnk_5808, e, 5, 0, 0);
-    func_020b45b8(&d, data_020eb714);
+    func_020b45b8(&d, "menubg/menu_radar1x1.dat");
     u32 f = func_020b4554(&d);
-    func_020b45b8(&d, data_020eb730);
+    func_020b45b8(&d, "menubg/menu_radar2x2.dat");
     if (f < func_020b4554(&d)) {
         f = func_020b4554(&d);
     }
@@ -141,7 +141,7 @@ MenuMiniMapBase::MenuMiniMapBase(s32 *a)
     func_020b44a0(&d, mUnk_57b4, 0);
     DC_FlushRange(mUnk_57b4, func_020b4554(&d));
     func_020b5148(&c, mUnk_57b4, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, data_020eb74c);
+    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_radar2x2Desc");
     func_0202b6f4((Unk0202ba08 *) &mUnk_5830, 0x400);
     func_0202b688((Unk0202ba08 *) &mUnk_5830, OFFSET_PTR(void, this, 0x4fa8));
     func_0202b5c8((Unk0202ba08 *) &mUnk_5830, 6, 0x1000, 0x80, 0x400);

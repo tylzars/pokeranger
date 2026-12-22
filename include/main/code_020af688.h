@@ -24,16 +24,16 @@ extern u8 data_020ef5b0[];
 extern u8 data_020ef754[];
 extern u8 data_020ef76c[];
 extern u8 data_020ef794[];
-extern const u8 data_020ef7b4[];
-extern const u8 data_020ef7c4[];
-extern const u8 data_020ef7d8[];
-extern const u8 data_020ef7e4[];
-extern const u8 data_020ef7ec[];
+extern const char data_020ef7b4[];
+extern const char data_020ef7c4[];
+extern const char data_020ef7d8[];
+extern const char data_020ef7e4[];
+extern const char data_020ef7ec[];
 extern Unk020054e0B data_020df250[];
 extern const u8 data_020f001c[];
 extern const u8 data_020f003c[];
 extern s32 data_020df260[];
-extern const u8 *data_020df264[];
+extern const char *data_020df264[];
 
 void func_020af688(Unk020af558A *a);
 void func_020afa7c(Unk020519ccG *a);
@@ -49,7 +49,7 @@ Unk020f4fc8 *func_020b0838(Unk020f4fc8 *a);
 u8 *func_020b090c(UnkStruct_020b0a74 *a, s32 b, s32 c);
 
 typedef struct Unk020f4fc8D {
-    /* 00 */ const u8 *mUnk_00;
+    /* 00 */ const char *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x8];
     /* 10 */ u8 mUnk_10;

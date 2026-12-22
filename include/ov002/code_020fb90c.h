@@ -173,10 +173,10 @@ struct Unk020fb90c {
     s32 func_ov002_020fe764();
     s32 func_ov002_020fe7c8(s32 a);
     s32 func_ov002_020fe7e8(s32 a, u8 b);
-    s32 func_ov002_020fe81c(s32 a, const u8 *b, s32 c);
+    s32 func_ov002_020fe81c(s32 a, const char *b, s32 c);
     s32 func_ov002_020fe880(s32 a, u8 b, u8 c);
     s32 func_ov002_020fe8b8(s32 a, UnkStruct_020346f0 *b, u8 c, u8 d);
-    s32 func_ov002_020fe9e4(s32 a, const u8 *b, s32 c);
+    s32 func_ov002_020fe9e4(s32 a, const char *b, s32 c);
     s32 func_ov002_020feac0(s32 a, s32 b);
     s32 func_ov002_020febf0(u32 a);
     s32 func_ov002_020feca0(u32 a, s32 b);
@@ -215,7 +215,7 @@ struct Unk020fb90c {
     /* 024 */ UnkStruct_020b7ac8 mUnk_24[4];
     /* 064 */ s32 mUnk_64;
     /* 068 */ s32 mUnk_68;
-    /* 06c */ u8 mUnk_6c[0x10];
+    /* 06c */ char mUnk_6c[0x10];
     /* 07c */ u8 mUnk_7c;
     /* 07d */ u8 mUnk_7d;
     /* 07e */ u8 mUnk_7e;

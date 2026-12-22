@@ -16,7 +16,7 @@ struct Unk020982c0C {
 };
 
 extern u8 data_020ed600[];
-extern u8 data_020ed604[];
+extern char data_020ed604[];
 
 u32 func_020982c0(Unk02097f4c *a, u32 b, u16 *c);
 u16 *func_02098350(UnkStruct_02097f74 *a, Unk020982c0B *b, s32 c);

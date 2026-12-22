@@ -60,7 +60,7 @@ static inline Unk020f4fd0 *func_02080a50_inline2() {
     FSFile f;
     u32 n;
     s32 s;
-    const u8 *u;
+    const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
@@ -88,7 +88,7 @@ static inline Unk020f4fd0 *func_02080a50_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -110,7 +110,7 @@ static inline void func_02080a50_inline3(Unk020f4fd0 *g) {
     s32 i;
     s32 n;
     s32 s;
-    const u8 *u;
+    const char *u;
     if (g->mUnk_00 == 0) {
         e = data_020e89dc;
         for (i = 0; i < 1; i++) {
@@ -132,7 +132,7 @@ static inline void func_02080a50_inline3(Unk020f4fd0 *g) {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -194,7 +194,7 @@ void MenuPokemonTap::func_v31() {
         }
     }
     if (mUnk_5fc0 == 0) {
-        func_020b45b8(&f, data_020eb310);
+        func_020b45b8(&f, "menu/icon_unknown.dat");
         mUnk_5fc0 = func_020b20e8((((func_020b4554(&f) >> 2) + 1) << 2) * m);
         func_020b44a0(&f, mUnk_5fc0, 0);
         DC_FlushRange(mUnk_5fc0, func_020b4554(&f));
@@ -657,7 +657,7 @@ void func_02081e50(MenuPokemon *a) {
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (a->mUnk_5fc0 == 0) {
-        func_020b45b8(&f, data_020eb328);
+        func_020b45b8(&f, "menu/icon_release.dat");
         a->mUnk_5fc0 = func_020b20e8((((func_020b4554(&f) >> 2) + 1) << 2) * m);
         func_020b44a0(&f, a->mUnk_5fc0, 0);
         DC_FlushRange(a->mUnk_5fc0, func_020b4554(&f));

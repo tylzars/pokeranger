@@ -25,13 +25,13 @@ UnkStruct_02047104::UnkStruct_02047104() {
     mUnk_64 = 0;
     func_02066c98((Billboard *) mUnk_68);
     func_02066c98((Billboard *) mUnk_320);
-    func_02066aa8((EffectBase *) mUnk_320, (char *) data_020e6af4);
+    func_02066aa8((EffectBase *) mUnk_320, "fieldline/top.dat");
     func_020070c8((Billboard *) mUnk_320, func_02066a88((EffectBase *) mUnk_320, 1));
     func_020669d0((EffectBase *) mUnk_320, 30);
     ((Unk020655e0B *) mUnk_320)->mUnk_70 = 0x1000;
     ((Unk020655e0B *) mUnk_320)->mUnk_74 = 0x1000;
     ((Unk020655e0B *) mUnk_320)->mUnk_78 = 0x1000;
-    func_02066aa8((EffectBase *) mUnk_68, (char *) data_020e6b08);
+    func_02066aa8((EffectBase *) mUnk_68, "fieldline/body.dat");
     func_020070c8((Billboard *) mUnk_68, func_02066a88((EffectBase *) mUnk_68, 0));
     func_020669d0((EffectBase *) mUnk_68, 30);
     ((Unk020655e0B *) mUnk_68)->mUnk_70 = 0x1000;

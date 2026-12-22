@@ -27,7 +27,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, s32 b, s32 c, u8 d, u8 e) {
     s32 i;
     func_020b5124(&g);
     func_020cbe2c(&f);
-    func_020b45b8(&f, *OFFSET_PTR(const u8 *, &data_020ea990, a * 24));
+    func_020b45b8(&f, *OFFSET_PTR(const char *, &data_020ea990, a * 24));
     func_020b44a0(&f, &mUnk_0004, 0);
     DC_FlushRange(&mUnk_0004, func_020b4554(&f));
     func_020b5148(&g, &mUnk_0004, func_020b4554(&f));

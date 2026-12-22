@@ -210,10 +210,10 @@ public:
     s32 func_ov002_021078f0(s32 a, u32 b, s32 c);
     s32 func_ov002_021078cc(s32 a, s32 b);
     s32 func_ov002_021078a8(s32 a, s32 b, s32 c);
-    s32 func_ov002_02107880(s32 a, s32 b, const u8 *c, s32 d);
+    s32 func_ov002_02107880(s32 a, s32 b, const char *c, s32 d);
     s32 func_ov002_02107854(s32 a, s32 b, UnkStruct_020346f0 *c, u8 d, u8 e);
     s32 func_ov002_02107824(s32 a, s32 b, u8 c, u8 d);
-    s32 func_ov002_021077fc(s32 a, s32 b, const u8 *c, s32 d);
+    s32 func_ov002_021077fc(s32 a, s32 b, const char *c, s32 d);
     s32 func_ov002_021077d8(s32 a, s32 b, u8 c);
     s32 func_ov002_021077b4(s32 a, s32 b);
     s32 func_ov002_02107794(s32 a);

@@ -84,7 +84,7 @@ static inline Unk020f4fd0 *func_02075fcc_inline3() {
     FSFile f;
     u32 n;
     s32 s;
-    const u8 *u;
+    const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
@@ -112,7 +112,7 @@ static inline Unk020f4fd0 *func_02075fcc_inline3() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -271,7 +271,7 @@ void func_02076508(void *a, s32 b) {
     if (e[0] != -1) {
         func_020b5124(&c);
         func_020cbe2c(&d);
-        func_020b45b8(&d, ((const u8 **) &data_020e8580)[((s8 *) data_020e93a4)[b * 2]]);
+        func_020b45b8(&d, ((const char **) &data_020e8580)[((s8 *) data_020e93a4)[b * 2]]);
         func_020b44a0(&d, t->mUnk_3c20, 0);
         DC_FlushRange(t->mUnk_3c20, func_020b4554(&d));
         func_020b5148(&c, t->mUnk_3c20, func_020b4554(&d));
@@ -468,7 +468,7 @@ void func_02076adc(void *a) {
 void MenuCapture::func_v22() {
     Unk02077694C *t = (Unk02077694C *) this;
     if ((u16) (t->mUnk_3cca + 0xffe4) <= 1) {
-        func_02070418(data_020f4724, t->mUnk_3cca, data_020eafe8, 1);
+        func_02070418(data_020f4724, t->mUnk_3cca, "stand_walkObjDesc", 1);
         func_020701d0(data_020f4724, 78, 130 - t->mUnk_3cd2);
         t->mUnk_3cc8 = 6;
     } else {
@@ -499,7 +499,7 @@ void func_02076dd0(void *a, u16 b, u16 c, u8 d) {
                 func_02070418(data_020f4724, t->mUnk_3cca, data_020ead1c, 0);
                 t->mUnk_3cc8 = 4;
             } else {
-                func_02070418(data_020f4724, t->mUnk_3cca, data_020eaffc, 1);
+                func_02070418(data_020f4724, t->mUnk_3cca, "walk_standObjDesc", 1);
                 t->mUnk_3cc8 = 3;
             }
             func_020701d0(data_020f4724, 78, 130 - t->mUnk_3cd2);

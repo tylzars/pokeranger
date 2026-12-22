@@ -4,8 +4,6 @@
 #include "main/code_02007048.h"
 #include "main/code_020b20e8.h"
 
-extern u8 data_020e6450[];
-
 class UnkStruct_0202914c {
 public:
     UnkStruct_0202914c();

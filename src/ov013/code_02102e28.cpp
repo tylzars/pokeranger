@@ -14,7 +14,7 @@
 #include "ov013/code_02103cf8.h"
 #include "ov013/code_020fa3a0_ov013.h"
 
-void func_ov013_02102e28(ModeCommu *a, u8 *b) {
+void func_ov013_02102e28(ModeCommu *a, const char *b) {
     Unk020b4f84 u;
     FSFile f;
     Unk0202ba08B *p;

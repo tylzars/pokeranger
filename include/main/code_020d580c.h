@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-u8 *func_020d5918(u8 *a, const u8 *b);
-s32 func_020d580c(const u8 *a, const u8 *b);
+char *func_020d5918(char *a, const char *b);
+s32 func_020d580c(const char *a, const char *b);

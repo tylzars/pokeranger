@@ -207,11 +207,11 @@ BOOL func_02083c0c(Unk02083c0c *a, s32 b) {
     if (b == 10 || b == 11) {
         if (a->mUnk_04 == 0 || a->mUnk_14 == 0) {
             a->mUnk_14 = 1;
-            func_020b45b8(&d, data_020eb340);
+            func_020b45b8(&d, "menu/pokemon_zukan_csv.dat");
             func_020b44a0(&d, a->mUnk_00, 0);
             DC_FlushRange(a->mUnk_00, func_020b4554(&d));
             func_020b5148(&c, a->mUnk_00, func_020b4554(&d));
-            a->mUnk_04 = (Unk0207e554C *) func_020b4fb0(&c, data_020eb35c);
+            a->mUnk_04 = (Unk0207e554C *) func_020b4fb0(&c, "pokemon_zukan");
             a->mUnk_0c = 0;
             a->mUnk_10 = 0;
             for (i = 1; i < 214; i++) {
@@ -232,11 +232,11 @@ BOOL func_02083c0c(Unk02083c0c *a, s32 b) {
     if (b == 12) {
         if (a->mUnk_08 == 0 || a->mUnk_14 == 1) {
             a->mUnk_14 = 0;
-            func_020b45b8(&d, data_020eb36c);
+            func_020b45b8(&d, "menu/yakumono_zukan_csv.dat");
             func_020b44a0(&d, a->mUnk_00, 0);
             DC_FlushRange(a->mUnk_00, func_020b4554(&d));
             func_020b5148(&c, a->mUnk_00, func_020b4554(&d));
-            a->mUnk_08 = (Unk0207e554B *) func_020b4fb0(&c, data_020eb388);
+            a->mUnk_08 = (Unk0207e554B *) func_020b4fb0(&c, "yakumono_zukan");
             a->mUnk_0c = 0;
             a->mUnk_10 = 0;
             for (i = 1; i < 47; i++) {
@@ -449,7 +449,7 @@ void MenuSetUpBase::func_020845f4() {
     if (mUnk_7038 == 0) {
         func_020b5124(&c);
         func_020cbe2c(&d);
-        func_020b45b8(&d, data_020eb3ec);
+        func_020b45b8(&d, "menu/icon_create.dat");
         mUnk_7038 = func_020b20e8(func_020834ec_inline2(&d, 1));
         func_020b44a0(&d, mUnk_7038, 0);
         DC_FlushRange(mUnk_7038, func_020b4554(&d));

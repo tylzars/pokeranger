@@ -75,7 +75,7 @@ void ObjBase::func_02029390(const void *a) {
 }
 
 u8 *ObjBase::func_02029380(u8 *a) {
-    return func_02064420((Unk02064420 *) mUnk_4c, a);
+    return func_02064420((Unk02064420 *) mUnk_4c, (const char *) a);
 }
 
 void func_02029354(Unk020f1984 *a) {

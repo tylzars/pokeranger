@@ -9,16 +9,16 @@ struct Unk020f18ac;
 struct MenuMgr;
 class UnkStruct_02097f74;
 
-extern u8 data_020e5098[];
-extern u8 data_020e50ac[];
-extern u8 data_020e50b8[];
-extern u8 data_020e50cc[];
-extern u8 data_020e51c4[];
-extern u8 data_020e51dc[];
-extern u8 data_020e51e8[];
-extern u8 data_020e51f4[];
-extern u8 data_020e5200[];
-extern u8 data_020e5210[];
+extern char data_020e5098[];
+extern char data_020e50ac[];
+extern char data_020e50b8[];
+extern char data_020e50cc[];
+extern char data_020e51c4[];
+extern char data_020e51dc[];
+extern char data_020e51e8[];
+extern char data_020e51f4[];
+extern char data_020e5200[];
+extern char data_020e5210[];
 extern u32 data_020dd254[];
 
 struct Unk02014c24B {

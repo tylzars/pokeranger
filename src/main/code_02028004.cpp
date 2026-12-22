@@ -54,7 +54,7 @@ void func_02028d54(Billboard *a) {
     a->vfunc_0c();
 }
 
-void func_02028cd4(const u8 *a, void **b, Unk02007048B **c) {
+void func_02028cd4(const char *a, void **b, Unk02007048B **c) {
     FSFile f;
     Unk020b4f84 d;
     u32 s;
@@ -98,9 +98,9 @@ Unk02027124C::Unk02027124C() {}
 
 Unk02028004::Unk02028004() : mUnk_1c(0x7dc0), mUnk_1e(0x25f) {
     func_0202803c(this);
-    func_02028cd4(data_020e642c, &mUnk_10, &mUnk_00);
-    func_02028cd4(data_020e6434, &mUnk_14, &mUnk_08);
-    func_02028cd4(data_020e6440, &mUnk_18, &mUnk_0c);
+    func_02028cd4("num.dat", &mUnk_10, &mUnk_00);
+    func_02028cd4("num_ok.dat", &mUnk_14, &mUnk_08);
+    func_02028cd4("num_mark.dat", &mUnk_18, &mUnk_0c);
     mUnk_04 = mUnk_00;
 }
 

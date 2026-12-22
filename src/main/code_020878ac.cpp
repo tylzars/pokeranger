@@ -52,7 +52,7 @@ void MenuNoteBase::func_0208802c() {
     UnkStruct_0208802cC *p = (UnkStruct_0208802cC *) *(void **) ((u8 *) data_020f44bc + 0x6f38) + mUnk_14;
     FSFile f;
     u32 n;
-    const u8 *u;
+    const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
@@ -81,7 +81,7 @@ void MenuNoteBase::func_0208802c() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);

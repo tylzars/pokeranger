@@ -72,7 +72,7 @@ UnkStruct_020b0a74::~UnkStruct_020b0a74() {
 
 u8 *func_020b090c(UnkStruct_020b0a74 *a, s32 b, s32 c) {
     Unk020f18b4 *q;
-    u8 d[64];
+    char d[64];
     FSFile f;
     Unk020af688A h;
     u8 *e;

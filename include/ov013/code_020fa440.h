@@ -22,4 +22,4 @@ struct Unk0210922c {
 };
 
 extern Unk0210922c data_ov013_0210702c;
-extern u8 data_ov013_02107ea0[];
+extern char data_ov013_02107ea0[];

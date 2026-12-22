@@ -61,7 +61,7 @@ void func_02066f78(Unk020f46b0 *a, s32 b, u32 *c, u32 *d) {
     }
     FSFile f;
     FSFile g;
-    u8 s[0x28];
+    char s[0x28];
     a->mUnk_0f00[r].mUnk_1c = b;
     func_020b46d8(&f, func_02069788(s, data_020e83ec[b]));
     func_020b44a0(&f, a->mUnk_0f00[r].mUnk_00, 0);

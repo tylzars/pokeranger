@@ -51,7 +51,7 @@ static inline Unk020f4fd0 *func_02073eb8_inline2() {
     FSFile f;
     u32 n;
     s32 s;
-    const u8 *u;
+    const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
@@ -79,7 +79,7 @@ static inline Unk020f4fd0 *func_02073eb8_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -229,7 +229,7 @@ void func_020745ec(MenuClearChecker *a) {
     Unk0202ba08B *b;
     func_020b5124(&u);
     func_020cbe2c(&f);
-    func_020b45b8(&f, data_020eaf30);
+    func_020b45b8(&f, "menubg/menu_record1_R.dat");
     if (a->mUnk_8748 == 0) {
         a->mUnk_8748 = func_020b20e8(func_020745ec_inline(&f, 1));
     }
@@ -260,7 +260,7 @@ void func_020746f8(MenuClearChecker *a) {
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (a->mUnk_a2c0 == 0) {
-        func_020b45b8(&f, data_020eaf4c);
+        func_020b45b8(&f, "menu/icon_record2.dat");
         a->mUnk_a2c0 = func_020b20e8(func_020745ec_inline(&f, 1));
         func_020b44a0(&f, a->mUnk_a2c0, 0);
         DC_FlushRange(a->mUnk_a2c0, func_020b4554(&f));
@@ -279,7 +279,7 @@ void func_020746f8(MenuClearChecker *a) {
         a->mUnk_a2c8->mUnk_69 = 1;
     }
     if (a->mUnk_a2c4 == 0) {
-        func_020b45b8(&f, data_020eaf64);
+        func_020b45b8(&f, "menu/icon_record1.dat");
         a->mUnk_a2c4 = func_020b20e8(func_020745ec_inline(&f, 1));
         func_020b44a0(&f, a->mUnk_a2c4, 0);
         DC_FlushRange(a->mUnk_a2c4, func_020b4554(&f));
@@ -332,7 +332,7 @@ void MenuClearChecker::vfunc_2() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
     func_020b6674(data_020f5008, 39, 1, 3, 1);
     func_020b6618(data_020f5008, 74, 1, 0, 1, 4);
-    func_020b45b8(&f, data_020eaf7c);
+    func_020b45b8(&f, "menubg/menu_record2_R.dat");
     if (mUnk_874c == 0) {
         mUnk_874c = func_020b20e8(func_020745ec_inline(&f, 1));
     }

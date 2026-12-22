@@ -418,7 +418,7 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     func_0201ff94(data_020f18c8, 0);
     data_020f18c8->vfunc_84(0x51009, 0);
     mUnk_08->mUnk_1a31 = 1;
-    const u8 *r7 = data_ov002_0210c870;
+    const char *r7 = data_ov002_0210c870;
     t = data_ov002_0210c4e4;
     r4 = (u8 *) t.mUnk_00[mUnk_00];
     mUnk_3c.mUnk_40 = 2;
@@ -439,7 +439,7 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     v5.z = v4.z;
     func_020b144c(&mUnk_3c.mUnk_1c, &v5);
     func_020cbe2c(&f);
-    func_020b45b8(&f, r4);
+    func_020b45b8(&f, (const char *) r4);
     n = func_020b4554(&f);
     mUnk_34 = (u8 *) func_020b20e8(n);
     func_020b44a0(&f, mUnk_34, 0);

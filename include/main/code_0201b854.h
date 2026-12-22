@@ -37,10 +37,6 @@ struct Unk0201b854G {
     /* 0x18 */ s32 mUnk_18;
 };
 
-extern u8 data_020e5310[];
-extern u8 data_020e532c[];
-extern u8 data_020e533c[];
-
 void func_0201b854(Unk0201b174 *a);
 void func_0201b8c0(Unk0201b174 *a);
 Unk0201b174 *func_0201b900(Unk0201b174 *a);

@@ -630,19 +630,19 @@ void MenuFile::func_0207a9a0() {
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (mUnk_8178 < 11) {
-        func_020b45b8(&f, data_020eb188);
+        func_020b45b8(&f, "menu/pokemon_sort.dat");
         n = func_020b20e8(func_0207a9a0_inline(&f, 1));
         func_020b44a0(&f, n, 0);
         DC_FlushRange(n, func_020b4554(&f));
         func_020b5148(&u, n, func_020b4554(&f));
-        p = (Unk0207e554F *) func_020b4fb0(&u, data_020eb1a0);
+        p = (Unk0207e554F *) func_020b4fb0(&u, "pokemon_sort");
     } else {
-        func_020b45b8(&f, data_020eb1b0);
+        func_020b45b8(&f, "menu/yakumono_sort.dat");
         n = func_020b20e8(func_0207a9a0_inline(&f, 1));
         func_020b44a0(&f, n, 0);
         DC_FlushRange(n, func_020b4554(&f));
         func_020b5148(&u, n, func_020b4554(&f));
-        p = (Unk0207e554F *) func_020b4fb0(&u, data_020eb1c8);
+        p = (Unk0207e554F *) func_020b4fb0(&u, "yakumono_sort");
     }
     MI_CpuFill8(mUnk_7fca, 0, 0x1ac);
     mUnk_81a0 = 0;

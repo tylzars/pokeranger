@@ -16,10 +16,10 @@ struct Unk02064824 {
 };
 
 Unk02064824B *func_02064824(Unk02064824 *a);
-Unk02064824B *func_02064838(Unk02064824 *a, const u8 *b);
+Unk02064824B *func_02064838(Unk02064824 *a, const char *b);
 Unk02064824B *func_0206486c(Unk02064824 *a);
 void *func_02064898(Unk02064824 *a, u32 b);
 void func_020648b0(Unk02064824 *a, Unk02064824B *b);
-Unk02007048B *func_020648bc(Unk02064824 *a, const u8 *b);
+Unk02007048B *func_020648bc(Unk02064824 *a, const char *b);
 void func_02064998(Unk02064824 *a);
 Unk02064824 *func_020649a8(Unk02064824 *a, Unk02064824B *b, u32 c);

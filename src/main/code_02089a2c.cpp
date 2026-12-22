@@ -69,7 +69,7 @@ void func_02089abc(MenuPlayerSub *a) {
 
     func_020b5124(&g);
     func_020cbe2c(&f);
-    func_020b45b8(&f, data_020eb5f0);
+    func_020b45b8(&f, "menu/icon_rangerrank.dat");
     a->mUnk_3680 = func_020b20e8(func_02089abc_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_3680, 0);
     DC_FlushRange(a->mUnk_3680, func_020b4554(&f));
@@ -96,9 +96,9 @@ void func_02089abc(MenuPlayerSub *a) {
         func_02029f5c(a->mUnk_368c[i], 0);
     }
     if (*(u8 *) (((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0) + 0x56ec) == 0) {
-        func_020b45b8(&f, data_020eb60c);
+        func_020b45b8(&f, "menu/icon_hero.dat");
     } else {
-        func_020b45b8(&f, data_020eb620);
+        func_020b45b8(&f, "menu/icon_heroine.dat");
     }
     a->mUnk_3684 = func_020b20e8(func_02089abc_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_3684, 0);
@@ -116,9 +116,9 @@ void func_02089abc(MenuPlayerSub *a) {
     }
     func_02029f1c(a->mUnk_36b4, 1);
     if (*(u8 *) (((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0) + 0x56ec) == 0) {
-        func_020b45b8(&f, data_020eb638);
+        func_020b45b8(&f, "menu/icon_complete.dat");
     } else {
-        func_020b45b8(&f, data_020eb650);
+        func_020b45b8(&f, "menu/icon_complete2.dat");
     }
     a->mUnk_3688 = func_020b20e8(func_02089abc_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_3688, 0);
@@ -149,12 +149,12 @@ void func_02089e3c(MenuPlayerSub *a) {
 
     func_020b5124(&g);
     func_020cbe2c(&f);
-    func_020b45b8(&f, data_020eb668);
+    func_020b45b8(&f, "menubg/player_menu.dat");
     a->mUnk_3628 = func_020b20e8(func_02089abc_inline2(&f, 1));
     func_020b44a0(&f, a->mUnk_3628, 0);
     DC_FlushRange(a->mUnk_3628, func_020b4554(&f));
     func_020b5148(&g, a->mUnk_3628, func_020b4554(&f));
-    b = (Unk0202ba08B *) func_020b4fb0(&g, data_020eb680);
+    b = (Unk0202ba08B *) func_020b4fb0(&g, "player_menuDesc");
     func_0202b6f4((Unk0202b6cc *) &a->mUnk_3630, 0x800);
     func_0202b688((Unk0202ba08 *) &a->mUnk_3630, &a->mUnk_1e28[0]);
     func_0202b5c8((Unk0202ba08 *) &a->mUnk_3630, 5, 0x3800, 0x60, 0x800);
@@ -270,7 +270,7 @@ s32 MenuMiniMapCapture::func_v29(s32 b) {
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     Unk02096248B *q;
-    const u8 *u;
+    const char *u;
     s32 v;
     u32 n;
     FSFile f;
@@ -309,7 +309,7 @@ s32 MenuMiniMapCapture::func_v29(s32 b) {
                     q->mUnk_00 = (u8 *) func_020b20e8(n);
                     func_020b44a0(&f, q->mUnk_00, 0);
                     DC_FlushRange(q->mUnk_00, n);
-                    func_020b45b8(&f, (u8 *) v);
+                    func_020b45b8(&f, (const char *) v);
                     n = func_020b4554(&f);
                     q->mUnk_04 = (u8 *) func_020b20e8(n);
                     func_020b44a0(&f, q->mUnk_04, 0);
@@ -369,11 +369,11 @@ void MenuMiniMapCapture::func_v28() {
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     Unk02096248B *q;
-    const u8 *u;
+    const char *u;
     UnkStruct_020e89dc *e1;
     UnkStruct_020e89dc *h1;
     Unk02096248B *q1;
-    const u8 *u1;
+    const char *u1;
     s32 j1;
     u32 n1;
     FSFile f;
@@ -410,7 +410,7 @@ void MenuMiniMapCapture::func_v28() {
             q->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, q->mUnk_00, 0);
             DC_FlushRange(q->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) v);
+            func_020b45b8(&f, (const char *) v);
             n = func_020b4554(&f);
             q->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, q->mUnk_04, 0);
@@ -472,7 +472,7 @@ void MenuMiniMapCapture::func_v28() {
             q1->mUnk_00 = (u8 *) func_020b20e8(n1);
             func_020b44a0(&f2, q1->mUnk_00, 0);
             DC_FlushRange(q1->mUnk_00, n1);
-            func_020b45b8(&f2, (u8 *) v2);
+            func_020b45b8(&f2, (const char *) v2);
             n1 = func_020b4554(&f2);
             q1->mUnk_04 = (u8 *) func_020b20e8(n1);
             func_020b44a0(&f2, q1->mUnk_04, 0);
@@ -531,7 +531,7 @@ void MenuMiniMapNormal::func_0208abc8(s32 a) {
     if (mUnk_59b4 == 0) {
         func_020b5124(&g);
         func_020cbe2c(&f);
-        func_020b45b8(&f, data_020eb690);
+        func_020b45b8(&f, "menu/icon_radar.dat");
         mUnk_59b4 = func_020b20e8(func_02089abc_inline2(&f, 1));
         func_020b44a0(&f, mUnk_59b4, 0);
         DC_FlushRange(mUnk_59b4, func_020b4554(&f));

@@ -2,7 +2,9 @@
 
 #pragma thumb off
 
-u8 *func_020d5918(u8 *a, const u8 *b) {
+char *func_020d5918(char *t, const char *s) {
+    u8 *a = (u8 *) t;
+    const u8 *b = (const u8 *) s;
     u8 *p;
     u8 *q;
     u32 c;
@@ -17,10 +19,12 @@ u8 *func_020d5918(u8 *a, const u8 *b) {
         q = p;
         *p++ = c;
     } while (*q != 0);
-    return a;
+    return (char *) a;
 }
 
-s32 func_020d580c(const u8 *a, const u8 *b) {
+s32 func_020d580c(const char *h, const char *i) {
+    const u8 *a = (const u8 *) h;
+    const u8 *b = (const u8 *) i;
     u32 c;
     u32 d;
     s32 e;

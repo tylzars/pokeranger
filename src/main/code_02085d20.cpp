@@ -99,7 +99,7 @@ MenuCaptureCompe::MenuCaptureCompe(s32 *param_1) : MenuMissionQuestBase(*(Unk020
     func_020b44a0(&d, t->mUnk_38ec, 0);
     DC_FlushRange(t->mUnk_38ec, func_020b4554(&d));
     func_020b5148(&c, t->mUnk_38ec, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, data_020eb4dc);
+    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_capturecompe_bDesc");
     func_0202b6f4((Unk0202ba08 *) &t->mUnk_3918, 0x400);
     func_0202b688((Unk0202ba08 *) &t->mUnk_3918, &t->mUnk_30e8);
     func_0202b5c8((Unk0202ba08 *) &t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
@@ -144,7 +144,7 @@ void MenuRangerTest::func_v29() {
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s32 s = e->mUnk_08;
-            const u8 *u = e->mUnk_04;
+            const char *u = e->mUnk_04;
             r->mUnk_08 = e->mUnk_0c;
             r->mUnk_09 = a;
             func_020b46d8(&f, u);
@@ -152,7 +152,7 @@ void MenuRangerTest::func_v29() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -418,24 +418,24 @@ MenuMission::MenuMission(s32 *param_1) : MenuMissionQuestBase(*(Unk020737c8D *) 
     func_020b5124(&c);
     func_020cbe2c(&d);
     if (t->mUnk_38e8 == 0) {
-        func_020b45b8(&d, data_020eb4f4);
+        func_020b45b8(&d, "menubg/menu_mission.dat");
         t->mUnk_38e8 = func_020b20e8(func_02085d20_inline2(&d, 1));
         func_020b44a0(&d, t->mUnk_38e8, 0);
         DC_FlushRange(t->mUnk_38e8, func_020b4554(&d));
         func_020b5148(&c, t->mUnk_38e8, func_020b4554(&d));
-        e = (Unk0202ba08B *) func_020b4fb0(&c, data_020eb50c);
+        e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_missionDesc");
         func_0202b6f4((Unk0202ba08 *) &t->mUnk_38f0, 0x800);
         func_0202b688((Unk0202ba08 *) &t->mUnk_38f0, &t->mUnk_20e8);
         func_0202b5c8((Unk0202ba08 *) &t->mUnk_38f0, 5, 0x4000, 0x60, 0x800);
         func_0202b708((Unk0202ba08 *) &t->mUnk_38f0, e, 5, 0, 0);
     }
     if (t->mUnk_38ec == 0) {
-        func_020b45b8(&d, data_020eb520);
+        func_020b45b8(&d, "menubg/menu_mission_b.dat");
         t->mUnk_38ec = func_020b20e8(func_02085d20_inline2(&d, 1));
         func_020b44a0(&d, t->mUnk_38ec, 0);
         DC_FlushRange(t->mUnk_38ec, func_020b4554(&d));
         func_020b5148(&c, t->mUnk_38ec, func_020b4554(&d));
-        e = (Unk0202ba08B *) func_020b4fb0(&c, data_020eb53c);
+        e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_mission_bDesc");
         func_0202b6f4((Unk0202ba08 *) &t->mUnk_3918, 0x400);
         func_0202b688((Unk0202ba08 *) &t->mUnk_3918, &t->mUnk_30e8);
         func_0202b5c8((Unk0202ba08 *) &t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
@@ -514,7 +514,7 @@ void MenuMissionQuestBase::func_02086bd4() {
             h = *OFFSET_PTR(u16, OFFSET_PTR(u8, g->mUnk_144, k * 100), 0x5c);
         }
         if (h != 0) {
-            func_0208dea0(mUnk_54ec, (u8 *) *OFFSET_PTR(u32, data_020f1898->mUnk_08, h * 20), data_020ead1c, 1);
+            func_0208dea0(mUnk_54ec, (const char *) *OFFSET_PTR(u32, data_020f1898->mUnk_08, h * 20), data_020ead1c, 1);
             func_02029eb4(mUnk_54ec);
             func_02029f5c(mUnk_54ec, 0);
             func_02029ee4(mUnk_54ec, 1);

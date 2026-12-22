@@ -5,17 +5,14 @@
 
 struct MenuMgr;
 struct Unk020f4734;
-
-extern u8 data_020ead08[];
-extern u8 data_020ead1c[];
-extern u8 data_020ead2c[];
-extern u8 data_020ead48[];
-extern u8 data_020ead60[];
+extern char data_020ead1c[];
+extern char data_020ead2c[];
+extern char data_020ead60[];
 
 void func_020701e4(MenuMgr *a);
 void func_02070208(MenuMgr *a, s32 b, s32 c);
 void func_02070318(MenuMgr *a, s32 b);
-void func_02070418(MenuMgr *a, s32 b, const u8 *c, s32 d);
+void func_02070418(MenuMgr *a, s32 b, const char *c, s32 d);
 void func_02070578(MenuMgr *a, s32 b, s32 c);
 void func_020706f4(MenuMgr *a);
 void func_02070700(MenuMgr *a, s32 b, s32 c);

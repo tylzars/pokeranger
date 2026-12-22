@@ -228,7 +228,7 @@ Billboard::Billboard() {
 void MapMgr::func_020486f4() {
     FSFile f;
     Unk020b4f84 d;
-    func_020b46d8(&f, data_020e6e78);
+    func_020b46d8(&f, "map/map_csv");
     mUnk_6f34 = func_020b20e8(func_020486f4_inline(&f, 1));
     func_020b44a0(&f, mUnk_6f34, 0);
     DC_FlushRange(mUnk_6f34, func_020b4554(&f));
@@ -238,9 +238,9 @@ void MapMgr::func_020486f4() {
         func_020b5124(&d);
         func_020b5148(&d, t, s);
     }
-    mUnk_6f38 = (Unk02003260P *) func_020b4fb0(&d, data_020e6e84);
-    Unk02003260X *q = (Unk02003260X *) func_020b4fb0(&d, data_020e6e90);
-    Unk02003260X *e = (Unk02003260X *) func_020b4fb0(&d, data_020e6e9c);
+    mUnk_6f38 = (Unk02003260P *) func_020b4fb0(&d, "mapparam");
+    Unk02003260X *q = (Unk02003260X *) func_020b4fb0(&d, "attrparam");
+    Unk02003260X *e = (Unk02003260X *) func_020b4fb0(&d, "attrparamend");
     s32 n = e - q;
     Unk02003260X *m = q;
     s32 i;
@@ -262,8 +262,8 @@ void MapMgr::func_020486f4() {
             }
         }
     }
-    u8 *a = func_020b4fb0(&d, data_020e6eac);
-    u8 *b = func_020b4fb0(&d, data_020e6ebc);
+    u8 *a = func_020b4fb0(&d, "mapeventlist");
+    u8 *b = func_020b4fb0(&d, "mapeventlistend");
     if (a != 0 && b != 0) {
         mUnk_73c4 = (Unk02003260Q *) a;
         mUnk_73c0 = (b - a) / 0x58;
@@ -271,8 +271,8 @@ void MapMgr::func_020486f4() {
         mUnk_73c4 = 0;
         mUnk_73c0 = 0;
     }
-    a = func_020b4fb0(&d, data_020e6ecc);
-    b = func_020b4fb0(&d, data_020e6ed4);
+    a = func_020b4fb0(&d, "yakumsg");
+    b = func_020b4fb0(&d, "yakumsgend");
     if (a != 0 && b != 0) {
         mUnk_73cc = (Unk02003260R *) a;
         mUnk_73c8 = (b - a) / 0x3c;
@@ -280,7 +280,7 @@ void MapMgr::func_020486f4() {
         mUnk_73cc = 0;
         mUnk_73c8 = 0;
     }
-    mUnk_73bc = (Unk02048accN *) func_020b4fb0(&d, data_020e6ee0);
+    mUnk_73bc = (Unk02048accN *) func_020b4fb0(&d, "mapenv");
     if (func_020486f4_inline2(&f)) {
         FS_CloseFile(&f);
     }

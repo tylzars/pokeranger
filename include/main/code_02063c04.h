@@ -10,8 +10,8 @@ struct Unk02064420;
 struct Unk020b4f84;
 
 struct Unk02063c04B {
-    /* 00 */ const u8 *mUnk_00;
-    /* 04 */ const u8 *mUnk_04;
+    /* 00 */ const char *mUnk_00;
+    /* 04 */ const char *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s8 mUnk_10;
@@ -26,7 +26,7 @@ struct Unk02063c04B {
 
 extern Unk02063c04B data_020dde0c[];
 extern Vec4 data_020dddfc;
-extern u8 data_020e81fc[];
+extern char data_020e81fc[];
 extern u8 data_020e7e10[];
 
 class UnkStruct_02063c04 {

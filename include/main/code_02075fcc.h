@@ -9,11 +9,9 @@
 class Unk020f4724B;
 
 extern void *data_020e9918[];
-extern u8 data_020eafe8[];
-extern u8 data_020eaffc[];
 extern u8 data_020e93a4[];
 extern u8 data_020e93a5[];
-extern const u8 *data_020e9514[];
+extern const char *data_020e9514[];
 
 void func_02076424(void *a);
 void func_02076508(void *a, s32 b);

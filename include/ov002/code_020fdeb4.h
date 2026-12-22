@@ -99,4 +99,4 @@ struct Unk020fdeb4F {
     /* 1c */ u8 mUnk_1c;
 };
 
-extern const u8 data_ov002_0210ca94[];
+extern const char data_ov002_0210ca94[];

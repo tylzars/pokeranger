@@ -10,7 +10,7 @@ Unk0206450cB *func_0206445c(Unk0206450cB *a, const void *b, s32 c) {
 }
 
 Unk0206450cB *func_02064478(Unk0206450cB *a, const void *b) {
-    a->mUnk_00 = func_020645c8(func_02064494(), (const u8 *) b);
+    a->mUnk_00 = func_020645c8(func_02064494(), (const char *) b);
     return a;
 }
 

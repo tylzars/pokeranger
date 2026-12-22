@@ -113,7 +113,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
                 mUnk_1bc8[e].mUnk_0e = 0;
             }
         }
-        func_020648bc(mUnk_19b0.mUnk_0024.mUnk_04, data_020e6ee8);
+        func_020648bc(mUnk_19b0.mUnk_0024.mUnk_04, "ef/dekai_kira_l.dat");
     }
     {
         Vec3 w;

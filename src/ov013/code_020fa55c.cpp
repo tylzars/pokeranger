@@ -9,7 +9,7 @@ s32 ModeCommu::func_ov013_020fa55c(u8 *a) {
     char b[16];
     s32 r;
     u32 i;
-    func_020d59ac((u8 *) b, func_020d579c(a, 48));
+    func_020d59ac(b, func_020d579c((char *) a, 48));
     i = r = 0;
     for (; i < 10; i++) {
         s32 c = b[i];

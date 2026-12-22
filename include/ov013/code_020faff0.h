@@ -19,8 +19,8 @@ public:
 };
 
 extern u8 data_ov013_021074dc[];
-extern u8 data_ov013_02107eb0[];
-extern u8 data_ov013_021072a8[];
+extern char data_ov013_02107eb0[];
+extern char data_ov013_021072a8[];
 
 s32 func_ov013_02104b70(void *a, u16 *b, s16 c, s16 d);
 void *func_ov013_02104e70(void *a, u8 b);

@@ -26,7 +26,7 @@ static inline u32 func_0201b174_inline2(FSFile *f, s32 n) {
 s32 func_0201b174(Unk0201b174 *a) {
     FSFile f;
     FSFile h;
-    u8 n[48];
+    char n[48];
     Unk020b4f84 g;
     s32 r = 0;
     s32 f0;
@@ -89,8 +89,8 @@ s32 func_0201b174(Unk0201b174 *a) {
             FS_CloseFile(&h);
         }
         if (r == 0) {
-            q = func_020d579c(a->mUnk_164, 0x2f);
-            func_020d59ac(n, q != 0 ? q + 1 : a->mUnk_164);
+            char *c1 = func_020d579c(a->mUnk_164, 0x2f);
+            func_020d59ac(n, c1 != 0 ? c1 + 1 : a->mUnk_164);
             r6 = func_02001fb0(data_020f187c, (const char *) n);
             if (r6 == 0) {
                 a->mUnk_138 = (u32 *) func_020b20e8(0x20);
@@ -132,13 +132,13 @@ s32 func_0201b174(Unk0201b174 *a) {
     if (r != 0) {
         func_020b5124(&g);
         func_020b5148(&g, d, e);
-        a->mUnk_104 = func_020b4fb0(&g, data_020e5250);
-        a->mUnk_118 = func_020b4fb0(&g, data_020e525c);
-        a->mUnk_11c = func_020b4fb0(&g, data_020e5268);
-        q = func_020b4fb0(&g, data_020e5274);
+        a->mUnk_104 = func_020b4fb0(&g, "missioninfo");
+        a->mUnk_118 = func_020b4fb0(&g, "pointlist");
+        a->mUnk_11c = func_020b4fb0(&g, "eventlist");
+        q = func_020b4fb0(&g, "eventlistend");
         a->mUnk_12c = q != 0 ? (q - a->mUnk_11c) / 0x58 : 0;
-        a->mUnk_120 = func_020b4fb0(&g, data_020e5284);
-        q = func_020b4fb0(&g, data_020e528c);
+        a->mUnk_120 = func_020b4fb0(&g, "npclist");
+        q = func_020b4fb0(&g, "npclistend");
         a->mUnk_132 = q != 0 ? (q - a->mUnk_120) / 0x5c : 0;
         c = a->mUnk_132;
         if (c != 0) {
@@ -294,18 +294,18 @@ s32 func_0201b174(Unk0201b174 *a) {
                 a->mUnk_132 = m3;
             }
         }
-        a->mUnk_124 = func_020b4fb0(&g, data_020e5298);
-        a->mUnk_110 = func_020b4fb0(&g, data_020e52a4);
-        q = func_020b4fb0(&g, data_020e52b4);
+        a->mUnk_124 = func_020b4fb0(&g, "npcparam");
+        a->mUnk_110 = func_020b4fb0(&g, "missiontrick");
+        q = func_020b4fb0(&g, "missiontrickend");
         a->mUnk_128 = q != 0 ? (q - a->mUnk_110) / 0x30 : 0;
-        a->mUnk_114 = func_020b4fb0(&g, data_020e52c4);
-        q = func_020b4fb0(&g, data_020e52d4);
+        a->mUnk_114 = func_020b4fb0(&g, "missionscore");
+        q = func_020b4fb0(&g, "missionscoreend");
         a->mUnk_12a = q != 0 ? (q - a->mUnk_114) / 0x10 : 0;
-        a->mUnk_108 = func_020b4fb0(&g, data_020e52e4);
-        q = func_020b4fb0(&g, data_020e52f0);
+        a->mUnk_108 = func_020b4fb0(&g, "mapevent");
+        q = func_020b4fb0(&g, "mapeventend");
         a->mUnk_12e = q != 0 ? (q - a->mUnk_108) / 0x3c : 0;
-        a->mUnk_10c = func_020b4fb0(&g, data_020e52fc);
-        q = func_020b4fb0(&g, data_020e5304);
+        a->mUnk_10c = func_020b4fb0(&g, "yakumsg");
+        q = func_020b4fb0(&g, "yakumsgend");
         a->mUnk_130 = q != 0 ? (q - a->mUnk_10c) / 0x40 : 0;
         a->mUnk_134 = &a->mUnk_104;
     }

@@ -25,15 +25,15 @@
 #include "main/code_020147d4.h"
 #include "main/code_02001afc.h"
 
-extern u8 data_ov005_020fdd84[];
-extern u8 data_ov005_020fdef8[];
-extern u8 data_ov005_020fdf18[];
-extern u8 data_ov005_020fdf24[];
-extern u8 data_ov005_020fdf34[];
-extern u8 data_ov005_020fdf44[];
-extern u8 data_ov005_020fdf50[];
-extern u8 data_ov005_020fdf60[];
-extern u8 data_ov005_020fdf78[];
+extern char data_ov005_020fdd84[];
+extern char data_ov005_020fdef8[];
+extern char data_ov005_020fdf18[];
+extern char data_ov005_020fdf24[];
+extern char data_ov005_020fdf34[];
+extern char data_ov005_020fdf44[];
+extern char data_ov005_020fdf50[];
+extern char data_ov005_020fdf60[];
+extern char data_ov005_020fdf78[];
 extern u32 data_ov005_020fd6c0[];
 extern u16 data_ov005_020fd760[];
 

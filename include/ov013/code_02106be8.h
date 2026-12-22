@@ -4,9 +4,9 @@
 #include "main/code_02007048.h"
 #include "main/code_020878ac.h"
 
-extern u8 data_ov013_02108168[];
-extern u8 data_ov013_02108180[];
-extern u8 *data_ov013_02107460[];
+extern char data_ov013_02108168[];
+extern char data_ov013_02108180[];
+extern char *data_ov013_02107460[];
 
 class UnkStruct_02106cf0 : public Billboard {
 public:

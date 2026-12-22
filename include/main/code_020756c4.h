@@ -4,11 +4,7 @@
 
 class MenuClearChecker;
 class MenuContest;
-
-extern u8 data_020eaf98[];
-extern u8 data_020ead1c[];
-extern u8 data_020eafb0[];
-extern u8 data_020eafd0[];
+extern char data_020ead1c[];
 
 void func_020756c4(MenuClearChecker *a);
 void func_020759fc(MenuClearChecker *a);

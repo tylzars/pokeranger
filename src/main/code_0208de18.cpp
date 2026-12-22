@@ -25,7 +25,7 @@ static inline s32 func_0208de18_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_0208de18(UnkStruct_0208ddd4 *a, const u8 *b, s32 c) {
+void func_0208de18(UnkStruct_0208ddd4 *a, const char *b, s32 c) {
     Unk020b4f84 d;
     FSFile e;
     func_020b5124(&d);
@@ -43,7 +43,7 @@ void func_0208de18(UnkStruct_0208ddd4 *a, const u8 *b, s32 c) {
     }
 }
 
-void func_0208dea0(UnkStruct_0208ddd4 *a, const u8 *b, const u8 *c, s32 d) {
+void func_0208dea0(UnkStruct_0208ddd4 *a, const char *b, const char *c, s32 d) {
     Unk020b4f84 e;
     FSFile f;
     func_020b5124(&e);

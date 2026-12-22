@@ -6,7 +6,7 @@
 struct Unk020a5c54;
 
 extern u8 data_020ef1a8[];
-extern u8 data_020ef1b4[];
+extern char data_020ef1b4[];
 
 void func_020a5df4(Unk020a5c54 *a);
 Unk020a5c54 *func_020a5e8c(Unk020a5c54 *a);

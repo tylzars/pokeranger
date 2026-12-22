@@ -56,14 +56,13 @@ extern void *data_020e9a6c[];
 extern void *data_020e9bc8[];
 extern void *data_020e9ae0[];
 extern void *data_020e9b54[];
-extern u8 data_020eb404[];
-extern u8 data_020eb424[];
-extern u8 data_020eb43c[];
-extern u8 data_020eb45c[];
-extern u8 data_020eb474[];
-extern u8 data_020eb490[];
-extern u8 data_020eb4a4[];
-extern u8 data_020eb4c4[];
+extern char data_020eb404[];
+extern char data_020eb424[];
+extern char data_020eb43c[];
+extern char data_020eb474[];
+extern char data_020eb490[];
+extern char data_020eb4a4[];
+extern char data_020eb4c4[];
 
 class MenuSetUpBase : public MenuPlayerSub {
 public:

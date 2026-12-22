@@ -13,7 +13,7 @@ struct Unk02090d04B {
     /* 0x48 */ u32 mUnk_48;
 };
 
-extern u8 *data_020eba74[];
+extern char *data_020eba74[];
 
 // Declared here until the code that defines it is added.
 

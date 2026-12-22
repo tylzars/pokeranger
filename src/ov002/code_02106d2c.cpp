@@ -475,7 +475,7 @@ s32 ModeField::func_ov002_021078a8(s32 a, s32 b, s32 c) {
     return 1;
 }
 
-s32 ModeField::func_ov002_02107880(s32 a, s32 b, const u8 *c, s32 d) {
+s32 ModeField::func_ov002_02107880(s32 a, s32 b, const char *c, s32 d) {
     Unk020fb90c *p = mUnk_bfa4[a];
     if (p != 0) {
         return p->func_ov002_020fe9e4(b, c, d);
@@ -499,7 +499,7 @@ s32 ModeField::func_ov002_02107824(s32 a, s32 b, u8 c, u8 d) {
     return 0;
 }
 
-s32 ModeField::func_ov002_021077fc(s32 a, s32 b, const u8 *c, s32 d) {
+s32 ModeField::func_ov002_021077fc(s32 a, s32 b, const char *c, s32 d) {
     Unk020fb90c *p = mUnk_bfa4[a];
     if (p != 0) {
         return p->func_ov002_020fe81c(b, c, d);

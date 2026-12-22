@@ -2,8 +2,7 @@
 
 #include "types.h"
 
-extern const u8 *data_020e6a14[][4];
-extern u8 data_020f399c[];
-extern const u8 data_020e6a34[];
+extern const char *data_020e6a14[][4];
+extern char data_020f399c[];
 
-u8 *func_020459c4(int a, int b);
+char *func_020459c4(int a, int b);

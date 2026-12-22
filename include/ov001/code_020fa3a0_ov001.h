@@ -9,9 +9,9 @@ extern "C" void VBlankIntrWait();
 
 extern u8 data_ov001_020feed8[];
 extern s32 data_ov001_020feef4;
-extern u8 data_ov001_020fede4[];
-extern u8 data_ov001_020fedfc[];
-extern u8 data_ov001_020fee14[];
+extern char data_ov001_020fede4[];
+extern char data_ov001_020fedfc[];
+extern char data_ov001_020fee14[];
 
 void func_ov001_020facc4(s32 a, s16 b);
 void func_ov001_020fac00(UnkStruct_020fb6cc *a);

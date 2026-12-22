@@ -442,7 +442,7 @@ s32 Unk020fb90c::func_ov002_020fe7e8(s32 a, u8 b) {
     return 0;
 }
 
-s32 Unk020fb90c::func_ov002_020fe81c(s32 a, const u8 *b, s32 c) {
+s32 Unk020fb90c::func_ov002_020fe81c(s32 a, const char *b, s32 c) {
     if (mUnk_68 == 0) {
         mUnk_68 = a;
         func_020d59ac(mUnk_6c, b);
@@ -520,7 +520,7 @@ s32 Unk020fb90c::func_ov002_020fe8b8(s32 a, UnkStruct_020346f0 *b, u8 c, u8 d) {
     return 1;
 }
 
-s32 Unk020fb90c::func_ov002_020fe9e4(s32 a, const u8 *b, s32 c) {
+s32 Unk020fb90c::func_ov002_020fe9e4(s32 a, const char *b, s32 c) {
     if (mUnk_68 == 0) {
         u8 e;
         u32 f;
@@ -595,7 +595,7 @@ s32 Unk020fb90c::func_ov002_020feac0(s32 a, s32 b) {
             u8 r6 = m->mUnk_08;
             const Vec3 &v = func_0205032c((Unk02040018E *) r4, b);
             mUnk_68 = m->mUnk_00;
-            func_020d59ac(mUnk_6c, (const u8 *) m->mUnk_04);
+            func_020d59ac(mUnk_6c, (const char *) m->mUnk_04);
             mUnk_7d = r6;
             mUnk_7e = r12;
             mUnk_84 = r7;

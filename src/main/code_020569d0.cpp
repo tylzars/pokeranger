@@ -108,15 +108,15 @@ MapData::MapData(s32 a) {
             }
         }
     }
-    mUnk_035c = (s32) func_020b4fb0(mUnk_0314, data_020e7028);
-    mUnk_0354 = func_020b4fb0(mUnk_0314, data_020e7034);
+    mUnk_035c = (s32) func_020b4fb0(mUnk_0314, "anim_table");
+    mUnk_0354 = func_020b4fb0(mUnk_0314, "arrow_mapcoll");
     if (mUnk_0354 != 0) {
-        mUnk_0358 = *(s32 *) func_020b4fb0(mUnk_0314, data_020e7044);
+        mUnk_0358 = *(s32 *) func_020b4fb0(mUnk_0314, "arrow_mapcoll_max");
     } else {
         mUnk_0358 = 0;
     }
     if (p->mUnk_0e == 1) {
-        Unk020569d0B *b = (Unk020569d0B *) func_020b4fb0(mUnk_0314, data_020e7058);
+        Unk020569d0B *b = (Unk020569d0B *) func_020b4fb0(mUnk_0314, "bmpdata");
         mUnk_0328 = 0;
         mUnk_032c = b->mUnk_04 << 1;
         c = b->mUnk_06 << 3;
@@ -132,22 +132,22 @@ MapData::MapData(s32 a) {
         mUnk_034c = b->mUnk_06;
         mUnk_0350 = (Unk020519ccS *) func_020b4fb0(mUnk_0314, data_020e7060);
     } else if (p->mUnk_0c == 1) {
-        s32 *z = (s32 *) func_020b4fb0(mUnk_0314, data_020e7070);
+        s32 *z = (s32 *) func_020b4fb0(mUnk_0314, "binsize");
         mUnk_0328 = z[0];
         mUnk_032c = z[1];
-        mUnk_031c = (s32) func_020b4fb0(mUnk_0314, data_020e7078);
-        mUnk_0320 = (s32) func_020b4fb0(mUnk_0314, data_020e7080);
-        u16 *h = (u16 *) func_020b4fb0(mUnk_0314, data_020e7088);
+        mUnk_031c = (s32) func_020b4fb0(mUnk_0314, "map_cgx");
+        mUnk_0320 = (s32) func_020b4fb0(mUnk_0314, "map_pal");
+        u16 *h = (u16 *) func_020b4fb0(mUnk_0314, "map_scr");
         mUnk_0324 = h[0];
         mUnk_0326 = h[1];
         mUnk_0318 = (s32) (h + 2);
-        z = (s32 *) func_020b4fb0(mUnk_0314, data_020e7090);
+        z = (s32 *) func_020b4fb0(mUnk_0314, "binsize2");
         if (z != 0) {
             mUnk_0340 = z[0];
             mUnk_0344 = z[1];
-            mUnk_0334 = (s32) func_020b4fb0(mUnk_0314, data_020e709c);
-            mUnk_0338 = (s32) func_020b4fb0(mUnk_0314, data_020e70a8);
-            h = (u16 *) func_020b4fb0(mUnk_0314, data_020e70b4);
+            mUnk_0334 = (s32) func_020b4fb0(mUnk_0314, "map2_cgx");
+            mUnk_0338 = (s32) func_020b4fb0(mUnk_0314, "map2_pal");
+            h = (u16 *) func_020b4fb0(mUnk_0314, "map2_scr");
             mUnk_033c = h[0];
             mUnk_033e = h[1];
             mUnk_0330 = (s32) (h + 2);
@@ -157,14 +157,14 @@ MapData::MapData(s32 a) {
         mUnk_034c = 0;
         mUnk_0350 = (Unk020519ccS *) func_020b4fb0(mUnk_0314, data_020e7060);
     } else {
-        q = func_020b4fb0(mUnk_0314, data_020e70c0);
-        w = func_020b4fb0(mUnk_0314, data_020e70c8);
-        r = func_020b4fb0(mUnk_0314, data_020e70d0);
-        if (q != 0 && func_020d57d8(q, data_020e7158, 4) == 0) {
+        q = func_020b4fb0(mUnk_0314, "char");
+        w = func_020b4fb0(mUnk_0314, "scrn");
+        r = func_020b4fb0(mUnk_0314, "pltt");
+        if (q != 0 && func_020d57d8(q, "NCCG", 4) == 0) {
             d = ((q[15] << 8) + q[14]);
             x = q + ((q[13] << 8) + q[12]);
             for (k = 0; k < d; k++) {
-                if (func_020d57d8(x, data_020e7150, 4) == 0) {
+                if (func_020d57d8(x, "CHAR", 4) == 0) {
                     u32 b0 = (x[8] + ((x[9] << 8) + ((x[11] << 24) + (x[10] << 16))));
                     u32 b1 = (x[12] + ((x[13] << 8) + ((x[15] << 24) + (x[14] << 16))));
                     s8 = (s32) (x + 20);
@@ -174,7 +174,7 @@ MapData::MapData(s32 a) {
                         s1 = (b0 * b1) << 6;
                     }
                     break;
-                } else if (func_020d57d8(x, data_020e7148, 4) == 0) {
+                } else if (func_020d57d8(x, "ATTR", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
                 } else if (func_020d57d8(x, data_020e7140, 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
@@ -185,11 +185,11 @@ MapData::MapData(s32 a) {
                 }
             }
         }
-        if (r != 0 && func_020d57d8(r, data_020e7128, 4) == 0) {
+        if (r != 0 && func_020d57d8(r, "NCCL", 4) == 0) {
             d = ((r[15] << 8) + r[14]);
             x = r + ((r[13] << 8) + r[12]);
             for (k = 0; k < d; k++) {
-                if (func_020d57d8(x, data_020e7120, 4) == 0) {
+                if (func_020d57d8(x, "PALT", 4) == 0) {
                     u32 b1 = (x[12] + ((x[13] << 8) + ((x[15] << 24) + (x[14] << 16))));
                     s10 = (s32) (x + 16);
                     if ((x[8] + ((x[9] << 8) + ((x[11] << 24) + (x[10] << 16)))) == 0x100 && b1 == 16) {
@@ -205,24 +205,24 @@ MapData::MapData(s32 a) {
                 }
             }
         }
-        if (w != 0 && func_020d57d8(w, data_020e7108, 4) == 0) {
+        if (w != 0 && func_020d57d8(w, "NCSC", 4) == 0) {
             d = ((w[15] << 8) + w[14]);
             x = w + ((w[13] << 8) + w[12]);
             for (k = 0; k < d; k++) {
-                if (func_020d57d8(x, data_020e7100, 4) == 0) {
+                if (func_020d57d8(x, "SCRN", 4) == 0) {
                     s18 = (x[8] + ((x[9] << 8) + ((x[11] << 24) + (x[10] << 16))));
                     s1c = (x[12] + ((x[13] << 8) + ((x[15] << 24) + (x[14] << 16))));
                     s20 = (s32) (x + 24);
                     break;
-                } else if (func_020d57d8(x, data_020e70f8, 4) == 0) {
+                } else if (func_020d57d8(x, "CLRF", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-                } else if (func_020d57d8(x, data_020e70f0, 4) == 0) {
+                } else if (func_020d57d8(x, "CLRC", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-                } else if (func_020d57d8(x, data_020e70e8, 4) == 0) {
+                } else if (func_020d57d8(x, "LINK", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-                } else if (func_020d57d8(x, data_020e70e0, 4) == 0) {
+                } else if (func_020d57d8(x, "CMNT", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
-                } else if (func_020d57d8(x, data_020e70d8, 4) == 0) {
+                } else if (func_020d57d8(x, "EXTR", 4) == 0) {
                     x += (x[4] + ((x[5] << 8) + ((x[7] << 24) + (x[6] << 16))));
                 }
             }

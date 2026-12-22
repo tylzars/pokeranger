@@ -21,15 +21,15 @@ struct Unk020d4738 {
     /* 0x02 */ s16 mUnk_02;
 };
 
-extern const u8 data_020f14ac[];
-extern const u8 data_020f14b4[];
-extern const u8 data_020f14bc[];
-extern const u8 data_020f14c0[];
-extern const u8 data_020f14c4[];
-extern const u8 data_020f14cc[];
-extern const u8 data_020f14d4[];
-extern const u8 data_020f14d8[];
-extern const u8 data_020f14dc[];
+extern const char data_020f14ac[];
+extern const char data_020f14b4[];
+extern const char data_020f14bc[];
+extern const char data_020f14c0[];
+extern const char data_020f14c4[];
+extern const char data_020f14cc[];
+extern const char data_020f14d4[];
+extern const char data_020f14d8[];
+extern const char data_020f14dc[];
 
 extern "C" void func_020d5ef4(Unk020d4738 *a, double b, Unk020d4618 *c);
 u8 *func_020d4738(double a, u8 *b, Unk020d4de0 c);

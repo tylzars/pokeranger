@@ -10,11 +10,11 @@ struct UnkStruct_020a7828;
 
 extern char data_020ef204[];
 extern char data_020ef1f4[];
-extern u8 data_020ef214[];
-extern u8 data_020ef228[];
-extern u8 data_020ef234[];
-extern u8 data_020ef23c[];
-extern u8 data_020ef244[];
+extern char data_020ef214[];
+extern char data_020ef228[];
+extern char data_020ef234[];
+extern char data_020ef23c[];
+extern char data_020ef244[];
 
 u32 func_020a8bb4(UnkStruct_020a7828 *a, s32 b);
 void func_020a8bf0(UnkStruct_020a7828 *a);

@@ -18,10 +18,10 @@ class Map;
 // Declared here until the code that defines them is added.
 s32 func_ov002_02106d04(Unk020fb90c *a, s32 b);
 
-extern u8 data_ov002_0210c884[];
-extern u8 data_ov002_0210c894[];
-extern u8 data_ov002_0210c870[];
-extern u8 data_ov002_0210c550[];
+extern char data_ov002_0210c884[];
+extern char data_ov002_0210c894[];
+extern char data_ov002_0210c870[];
+extern char data_ov002_0210c550[];
 
 struct Unk020fae10F {
     /* 00 */ const u8 *mUnk_00[3];

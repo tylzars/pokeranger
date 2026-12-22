@@ -38,11 +38,11 @@ s32 func_0201b088(Unk0201b174 *a) {
                 }
                 p = g->mUnk_144 + c * 100;
                 func_020d59ac(a->mUnk_164, data_020e5224);
-                func_020d5918(a->mUnk_164, p + 0x2c);
-                func_020d59ac(a->mUnk_1a4, data_020e5230);
-                func_020d5918(a->mUnk_1a4, p + 0x2c);
-                func_020d59ac(a->mUnk_1e4, data_020e5240);
-                func_020d5918(a->mUnk_1e4, p + 0x2c);
+                func_020d5918(a->mUnk_164, (const char *) p + 0x2c);
+                func_020d59ac(a->mUnk_1a4, "mission/script_");
+                func_020d5918(a->mUnk_1a4, (const char *) p + 0x2c);
+                func_020d59ac(a->mUnk_1e4, "mission/param_");
+                func_020d5918(a->mUnk_1e4, (const char *) p + 0x2c);
             } else {
                 g = data_020f18b4;
                 c = a->mUnk_000 - 0x1000;
@@ -51,7 +51,7 @@ s32 func_0201b088(Unk0201b174 *a) {
                 }
                 p = g->mUnk_144 + c * 100;
                 func_020d59ac(a->mUnk_164, data_020e5224);
-                func_020d5918(a->mUnk_164, p + 0x2c);
+                func_020d5918(a->mUnk_164, (const char *) p + 0x2c);
             }
         }
         return func_0201b174(a);
@@ -60,22 +60,22 @@ s32 func_0201b088(Unk0201b174 *a) {
 }
 
 void func_0201afe4(Unk0201b174 *a, s32 b, s32 c) {
-    u8 d[64];
-    u8 e[64];
-    u8 f[64];
+    char d[64];
+    char e[64];
+    char f[64];
 
     func_0201b8c0(a);
     a->mUnk_000 = 0x1000;
     func_0201a904(data_020f18b4, b, c, d, e, f);
-    if (strlen(d) != 0) {
+    if (strlen((const u8 *) d) != 0) {
         func_020d59ac(a->mUnk_164, data_020e5224);
         func_020d5918(a->mUnk_164, d);
     }
-    if (strlen(e) != 0) {
+    if (strlen((const u8 *) e) != 0) {
         func_020d59ac(a->mUnk_1a4, data_020e5224);
         func_020d5918(a->mUnk_1a4, e);
     }
-    if (strlen(f) != 0) {
+    if (strlen((const u8 *) f) != 0) {
         func_020d59ac(a->mUnk_1e4, data_020e5224);
         func_020d5918(a->mUnk_1e4, f);
     }
@@ -335,7 +335,7 @@ s32 func_0201a92c(Unk020f18b4 *a, Yakumono *b) {
     return 0;
 }
 
-s32 func_0201a904(Unk020f18b4 *a, s32 b, s32 c, u8 *d, u8 *e, u8 *f) {
+s32 func_0201a904(Unk020f18b4 *a, s32 b, s32 c, char *d, char *e, char *f) {
     func_020d59ac(d, data_020e5220);
     func_020d59ac(e, data_020e5220);
     func_020d59ac(f, data_020e5220);
@@ -343,12 +343,12 @@ s32 func_0201a904(Unk020f18b4 *a, s32 b, s32 c, u8 *d, u8 *e, u8 *f) {
 }
 
 s32 func_0201a8a8(Unk020f18b4 *a, s32 b, s32 c, s32 d) {
-    u8 e[64];
-    u8 f[64];
-    u8 g[64];
-    u8 h[64];
-    u8 i[64];
-    u8 j[64];
+    char e[64];
+    char f[64];
+    char g[64];
+    char h[64];
+    char i[64];
+    char j[64];
 
     func_0201a904(a, b, c, e, f, g);
     func_0201a904(a, b, d, h, i, j);

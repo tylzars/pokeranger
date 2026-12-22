@@ -68,7 +68,7 @@ UnkStruct_020b0264::UnkStruct_020b0264(Unk02040018R *b, Unk02003260C *c, Unk0200
     Unk020f4fc8 *t;
     Unk020f4fc8B *e;
     Unk020f4fc8D *h;
-    const u8 *s;
+    const char *s;
     FSFile f;
     Vec3 v;
     Unk02005450B **q;

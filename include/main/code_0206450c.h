@@ -11,7 +11,7 @@ struct Unk0206450c {
     /* 0x04 */ Unk0206450c *mUnk_04;
     /* 0x08 */ Unk020b4f84 mUnk_08;
     /* 0x44 */ void *mUnk_44;
-    /* 0x48 */ const u8 *mUnk_48;
+    /* 0x48 */ const char *mUnk_48;
     /* 0x4c */ u32 mUnk_4c;
     /* 0x50 */ u16 mUnk_50;
     /* 0x52 */ u16 mUnk_52;

@@ -90,7 +90,7 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
     VBlankIntrWait();
     u32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
     n = (t[a] * (d * (2 << func_ov011_020fb024(c - 1)))) >> 2;
-    func_020b46d8(&g, (const u8 *) b);
+    func_020b46d8(&g, (const char *) b);
     p = func_020b20e8(((func_020b4554(&g) >> 2) + 1) << 2);
     func_020b44a0(&g, p, 0);
     DC_FlushRange(p, func_020b4554(&g));
@@ -100,7 +100,7 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
     ::operator delete(p);
     if (e != 0) {
         FSFile h;
-        func_020b46d8(&h, (const u8 *) e);
+        func_020b46d8(&h, (const char *) e);
         p = func_020b20e8(((func_020b4554(&h) >> 2) + 1) << 2);
         func_020b44a0(&h, p, 0);
         DC_FlushRange(p, func_020b4554(&h));

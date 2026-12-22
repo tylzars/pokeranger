@@ -76,7 +76,7 @@ static inline Unk020f4fd0 *func_02084888_inline2(s32 m, s32 n, s32 o, s32 z) {
     FSFile f;
     UnkStruct_020e89dc *e;
     s32 s;
-    const u8 *u;
+    const char *u;
     u32 l;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *h;
@@ -104,7 +104,7 @@ static inline Unk020f4fd0 *func_02084888_inline2(s32 m, s32 n, s32 o, s32 z) {
             r->mUnk_00 = (u8 *) func_020b20e8(l);
             func_020b44a0(&f, r->mUnk_00, n);
             DC_FlushRange(r->mUnk_00, l);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             l = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(l);
             func_020b44a0(&f, r->mUnk_04, o);
@@ -121,7 +121,7 @@ static inline Unk020f4fd0 *func_02084888_inline2(s32 m, s32 n, s32 o, s32 z) {
 static inline Unk020f4fd0 *func_02084af8_inline2() {
     FSFile f;
     s32 s;
-    const u8 *u;
+    const char *u;
     u32 l;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -150,7 +150,7 @@ static inline Unk020f4fd0 *func_02084af8_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(l);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, l);
-            func_020b45b8(&f, (u8 *) s);
+            func_020b45b8(&f, (const char *) s);
             l = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(l);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -419,7 +419,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(s32 *a) : MenuRankingBase(a) {
     func_020b44a0(&d, mUnk_38ec, 0);
     DC_FlushRange(mUnk_38ec, func_020b4554(&d));
     func_020b5148(&c, mUnk_38ec, func_020b4554(&d));
-    e = (Unk0202ba08B *) func_020b4fb0(&c, data_020eb45c);
+    e = (Unk0202ba08B *) func_020b4fb0(&c, "menu_captureCompe_bDesc");
     func_0202b6f4((Unk0202ba08 *) &mUnk_3918, 0x400);
     func_0202b688((Unk0202ba08 *) &mUnk_3918, &mUnk_30e8);
     func_0202b5c8((Unk0202ba08 *) &mUnk_3918, 6, 0x1000, 0x80, 0x400);

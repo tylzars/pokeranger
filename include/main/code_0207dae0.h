@@ -5,13 +5,13 @@
 struct Obj;
 class TouchShadowObj;
 
-extern u8 data_020eb1d8[];
-extern u8 data_020eb1f0[];
-extern u8 data_020eb200[];
-extern u8 data_020eb218[];
-extern u8 data_020eb230[];
-extern u8 data_020eb248[];
-extern u8 data_020eb25c[];
+extern char data_020eb1d8[];
+extern char data_020eb1f0[];
+extern char data_020eb200[];
+extern char data_020eb218[];
+extern char data_020eb230[];
+extern char data_020eb248[];
+extern char data_020eb25c[];
 extern u32 data_020e88e4[];
 
 struct Unk0207e554D {

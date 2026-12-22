@@ -262,7 +262,7 @@ Unk0201b174 *func_0201b944(Unk0201b174 *a) {
     a->mUnk_160 = 0;
     data_020f18b4 = (Unk020f18b4 *) a;
     func_020cbe2c(&f);
-    if (func_020b45b8(&f, data_020e5310) != 0) {
+    if (func_020b45b8(&f, "scenario/scenario_csv.dat") != 0) {
         a->mUnk_140 = (u8 *) func_020b20e8(func_0201b944_inline2(&f, 1));
         func_020b44a0(&f, a->mUnk_140, 0);
         DC_FlushRange(a->mUnk_140, func_020b4554(&f));
@@ -270,8 +270,8 @@ Unk0201b174 *func_0201b944(Unk0201b174 *a) {
         d = a->mUnk_140;
         func_020b5124(&g);
         func_020b5148(&g, d, e);
-        a->mUnk_144 = func_020b4fb0(&g, data_020e532c);
-        q = (u32 *) func_020b4fb0(&g, data_020e533c);
+        a->mUnk_144 = func_020b4fb0(&g, "scenariolist");
+        q = (u32 *) func_020b4fb0(&g, "max");
         if (q != 0) {
             a->mUnk_148 = *q - 0x1000;
         }
@@ -312,8 +312,8 @@ void func_0201b8c0(Unk0201b174 *a) {
 }
 
 void func_0201b854(Unk0201b174 *a) {
-    u8 b[48];
-    u8 *c;
+    char b[48];
+    char *c;
 
     if (a->mUnk_000 >= 0x1039 && a->mUnk_000 <= 0x103f) {
         c = func_020d579c(a->mUnk_164, 0x2f);

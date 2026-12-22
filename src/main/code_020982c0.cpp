@@ -90,7 +90,7 @@ u16 *func_02098448(Unk02097f4c *a, u16 *b, u16 *c) {
                     if (a->mUnk_00 == 1) {
                         sprintf(e, (const char *) data_020ed600, a->mUnk_18);
                     } else {
-                        func_020d59ac((u8 *) k, data_020ed604);
+                        func_020d59ac((char *) k, data_020ed604);
                         k[2] = a->mUnk_04 + 48;
                         sprintf(e, k, a->mUnk_18);
                     }
@@ -101,7 +101,7 @@ u16 *func_02098448(Unk02097f4c *a, u16 *b, u16 *c) {
                     if (a->mUnk_00 == 1) {
                         sprintf(e, (const char *) data_020ed600, a->mUnk_1c);
                     } else {
-                        func_020d59ac((u8 *) k, data_020ed604);
+                        func_020d59ac((char *) k, data_020ed604);
                         k[2] = a->mUnk_04 + 48;
                         sprintf(e, k, a->mUnk_1c);
                     }
@@ -167,7 +167,7 @@ u32 func_0209836c(Unk02097f4c *a, u32 b, u16 *c) {
         func_020cbe2c(&f);
         u32 q = func_0209898c(b);
         d.mUnk_00 = 0;
-        if (func_020b45b8(&f, (const u8 *) q) != 0) {
+        if (func_020b45b8(&f, (const char *) q) != 0) {
             func_020b44a0(&f, &d.mUnk_00, 4);
             func_020b44a0(&f, d.mUnk_04, d.mUnk_00);
             h = 1;

@@ -24,7 +24,7 @@ struct Unk020dd284 {
 extern Unk020dd284 data_020dd284[13];
 
 struct Unk020dd264 {
-    /* 0x00 */ const u8 *mUnk_00[8];
+    /* 0x00 */ const char *mUnk_00[8];
 };
 
 extern Unk020dd264 data_020dd264;

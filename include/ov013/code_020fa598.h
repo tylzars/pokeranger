@@ -20,4 +20,4 @@ public:
     virtual void func_v4(s32 a);
 };
 
-extern u8 data_ov013_0210711c[];
+extern char data_ov013_0210711c[];

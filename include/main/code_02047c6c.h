@@ -35,15 +35,6 @@ struct Unk02048fd0A {
 };
 
 extern Unk02048fd0A data_020dd990[];
-extern u8 data_020e6e78[];
-extern u8 data_020e6e84[];
-extern u8 data_020e6e90[];
-extern u8 data_020e6e9c[];
-extern u8 data_020e6eac[];
-extern u8 data_020e6ebc[];
-extern u8 data_020e6ecc[];
-extern u8 data_020e6ed4[];
-extern u8 data_020e6ee0[];
 
 void func_02047c6c(void *a, s32 b, Unk02040018E *c, s32 d);
 void func_02047ce8(void *a, s32 b, s32 c, Unk02040018E *d);

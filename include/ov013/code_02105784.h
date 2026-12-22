@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-extern u8 data_ov013_0210811c[];
-extern u8 *data_ov013_02107064[];
+extern char data_ov013_0210811c[];
+extern char *data_ov013_02107064[];

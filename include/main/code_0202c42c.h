@@ -10,11 +10,6 @@ struct Unk020f398c;
 struct Unk020f398cC;
 class UnkStruct_020346f0;
 
-extern u8 data_020e651c[];
-extern u8 data_020e6530[];
-extern u8 data_020e6538[];
-extern u8 data_020e6554[];
-
 u8 *func_0202c5ac(UnkStruct_020346f0 *a);
 Unk020f398c *func_0202c47c(Unk020f398c *a);
 Unk020f398c *func_0202c454(Unk020f398c *a);

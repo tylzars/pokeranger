@@ -26,7 +26,7 @@ struct UnkStruct_0208802cC {
 
 struct UnkStruct_020e89dc {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ const u8 *mUnk_04;
+    /* 04 */ const char *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
@@ -145,6 +145,6 @@ extern "C" void DC_FlushRange(const void *a, u32 b);
 
 extern UnkStruct_020e89dc data_020e89dc[];
 extern UnkStruct_020ea990 data_020ea990;
-extern u8 data_020eb550[];
-extern u8 data_020eb568[];
+extern char data_020eb550[];
+extern char data_020eb568[];
 extern Unk020b6714 *data_020f5008;

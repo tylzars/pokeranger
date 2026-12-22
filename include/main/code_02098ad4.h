@@ -11,8 +11,8 @@ typedef void (*Unk020eda40)(void *a, u32 b, u32 c);
 
 extern Unk020eda40 data_020eda40[];
 extern Unk020eda40 data_020eda44[];
-extern u8 data_020edb90[];
-extern u8 data_020edbac[];
+extern char data_020edb90[];
+extern char data_020edbac[];
 extern Unk0209a610B data_020df178;
 extern Unk0209a610B data_020df160;
 extern Unk0209a610B data_020df190;

@@ -13,13 +13,6 @@ class MessageWindow;
 
 extern void *data_020e9db4[];
 extern void *data_020e98a8[];
-extern u8 data_020eb6bc[];
-extern u8 data_020eb6d8[];
-extern u8 data_020eb6ec[];
-extern u8 data_020eb704[];
-extern u8 data_020eb714[];
-extern u8 data_020eb730[];
-extern u8 data_020eb74c[];
 
 class MenuMiniMapFirst : public MenuBase {
 public:

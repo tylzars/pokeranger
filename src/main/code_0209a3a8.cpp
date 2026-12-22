@@ -39,8 +39,8 @@ void func_0209a3a8(MessageWindow *a, Unk0209a3a8 *b) {
     Unk0209a3a8B *e;
     Unk02096248B *r;
     s32 n;
-    const u8 *u;
-    const u8 *s;
+    const char *u;
+    const char *s;
 
     a->mUnk_4e = b->mUnk_00;
     func_02098e70(data_020f4754, a, 0);

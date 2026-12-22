@@ -6,7 +6,7 @@
 struct Unk020f46b4B;
 
 typedef struct Unk020697bc_Y {
-    /* 00 */ u8 mUnk_00[1];
+    /* 00 */ char mUnk_00[1];
 } Unk020697bc_Y;
 
 typedef struct Unk020697bc_X {
@@ -14,10 +14,7 @@ typedef struct Unk020697bc_X {
     /* 08 */ Unk020697bc_Y mUnk_08;
 } Unk020697bc_X;
 
-extern u8 data_020e8440[];
-extern u8 data_020e8454[];
-
-Unk020697bc_Y *func_020697bc(Unk020697bc_X *p, u8 *q);
+Unk020697bc_Y *func_020697bc(Unk020697bc_X *p, const char *q);
 
 typedef struct Unk020f46b4A {
     /* 00 */ u8 mUnk_00[3];
@@ -58,7 +55,7 @@ typedef struct Unk020f46b4B {
 } Unk020f46b4B;
 
 Unk020f46b4B *func_020697ec(Unk020f46b4 *p, s32 q);
-Unk020697bc_Y *func_020697f8(Unk020697bc_X *p, u8 *q);
+Unk020697bc_Y *func_020697f8(Unk020697bc_X *p, const char *q);
 Unk020f46b4 *func_02069804(Unk020f46b4 *p);
 Unk020f46b4 *func_02069824(Unk020f46b4 *p);
 

@@ -96,7 +96,7 @@ void func_ov008_020fc1e4(Unk020fa8b0B *a, s32 b, s32 c, u32 d, bool e, s32 f, s3
 
 Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
     Unk020fc4f4G m[9];
-    u8 v1[67];
+    char v1[67];
     Unk020fc4f4A *p;
     Unk020fc4f4A *q;
     FSFile f1;

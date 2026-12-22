@@ -447,7 +447,7 @@ void func_02061c34(Unk0205f2c4B *a) {
         return;
     }
     if (a->mUnk_10 == 0) {
-        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, data_020e7cf0, 1);
+        func_02061f70(&a->mUnk_00->mUnk_0374, &a->mUnk_04, "wipe/komorebi.dat", 1);
         a->mUnk_10 = 1;
     }
     k = a->mUnk_14;
@@ -550,7 +550,7 @@ Unk0205f2c4B *func_02061f08(Unk0205f2c4B *a, Map *b) {
     return a;
 }
 
-void func_02061f70(Unk020519ccC *a, Unk020b63a0 *b, u8 *c, s32 d) {
+void func_02061f70(Unk020519ccC *a, Unk020b63a0 *b, const char *c, s32 d) {
     FSFile f;
     Unk020b4f84 u;
     u8 *p;
@@ -564,16 +564,16 @@ void func_02061f70(Unk020519ccC *a, Unk020b63a0 *b, u8 *c, s32 d) {
     func_020cbe2c(&f);
     func_020b45b8(&f, c);
     n = func_020b4554(&f);
-    p = func_020620d0(a, c, n);
+    p = func_020620d0(a, (u8 *) c, n);
     func_020b44a0(&f, p, 0);
     DC_FlushRange(p, n);
     n = func_020b4554(&f);
     func_020b5124(&u);
     func_020b5148(&u, p, n);
-    q = func_020b4fb0(&u, data_020e7d04);
-    t = func_020b4fb0(&u, data_020e7d0c);
-    r = *(u32 *) func_020b4fb0(&u, data_020e7d14);
-    s = *(u32 *) func_020b4fb0(&u, data_020e7d1c);
+    q = func_020b4fb0(&u, "texel");
+    t = func_020b4fb0(&u, "palette");
+    r = *(u32 *) func_020b4fb0(&u, "texsize");
+    s = *(u32 *) func_020b4fb0(&u, "pltsize");
     if ((r & 3) != 0) {
         r += 4 - (r & 3);
     }
@@ -627,7 +627,7 @@ u8 *func_020620d0(Unk020519ccC *a, u8 *b, u32 c) {
     i = 0;
     n = a->mUnk_0000;
     for (; i < n; i++) {
-        if (func_020d580c(a->mUnk_0004[i].mUnk_00, b) == 0) {
+        if (func_020d580c((const char *) a->mUnk_0004[i].mUnk_00, (const char *) b) == 0) {
             a->mUnk_0004[i].mUnk_08 = 20;
             return (u8 *) a->mUnk_0004[i].mUnk_04;
         }

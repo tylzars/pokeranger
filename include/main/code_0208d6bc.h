@@ -7,7 +7,7 @@ class UnkStruct_0206fe3c;
 class UnkStruct_020eb828;
 
 extern void *data_020e91bc[];
-extern u8 data_020eb798[];
+extern char data_020eb798[];
 
 class ScrollBarCtrl : public UnkStruct_020eb828 {
 public:

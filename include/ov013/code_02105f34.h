@@ -3,10 +3,10 @@
 #include "types.h"
 #include "main/code_02007048.h"
 
-extern u8 data_ov013_02108130[];
-extern u8 data_ov013_02108148[];
-extern u8 *data_ov013_02107074[];
-extern u8 *data_ov013_0210706c[];
+extern char data_ov013_02108130[];
+extern char data_ov013_02108148[];
+extern char *data_ov013_02107074[];
+extern char *data_ov013_0210706c[];
 
 class UnkStruct_0210600c : public Billboard {
 public:

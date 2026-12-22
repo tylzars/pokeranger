@@ -16,11 +16,6 @@ struct Unk020e95ac {
 
 extern Unk020e95ac data_020e95ac[];
 extern u8 data_020e9074[];
-extern u8 data_020eb578[];
-extern u8 data_020eb594[];
-extern u8 data_020eb5a8[];
-extern u8 data_020eb5c4[];
-extern u8 data_020eb5d8[];
 
 class MenuPlayerNoMenu : public MenuPlayerSub {
 public:

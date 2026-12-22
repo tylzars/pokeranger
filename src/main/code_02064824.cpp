@@ -27,7 +27,7 @@ Unk02064824B *func_02064824(Unk02064824 *a) {
     return 0;
 }
 
-Unk02064824B *func_02064838(Unk02064824 *a, const u8 *b) {
+Unk02064824B *func_02064838(Unk02064824 *a, const char *b) {
     Unk02064824B *p = a->mUnk_00;
     u32 c = 0x20;
     s32 d = 0;
@@ -71,7 +71,7 @@ void func_020648b0(Unk02064824 *a, Unk02064824B *b) {
     b->mUnk_24 = 0;
 }
 
-Unk02007048B *func_020648bc(Unk02064824 *a, const u8 *b) {
+Unk02007048B *func_020648bc(Unk02064824 *a, const char *b) {
     FSFile f;
     Unk020b4f84 g;
     Unk02064824B *e = func_02064838(a, b);
@@ -89,7 +89,7 @@ Unk02007048B *func_020648bc(Unk02064824 *a, const u8 *b) {
         if (l != e) {
             l->mUnk_24 = e;
         }
-        func_020d5948((u8 *) e, b, 0x20);
+        func_020d5948((u8 *) e, (const u8 *) b, 0x20);
         func_020b46d8(&f, b);
         s = ((func_020b4554(&f) >> 2) + 1) << 2;
         v1 = (u8 *) func_02064898(a, s);

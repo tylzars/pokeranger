@@ -4,16 +4,16 @@
 
 struct UnkStruct_020e89dc;
 
-extern u8 data_ov000_0210146c[];
-extern u8 data_ov000_02101488[];
-extern u8 data_ov000_02101498[];
-extern u8 data_ov000_021014b4[];
-extern u8 data_ov000_021014d0[];
-extern u8 data_ov000_021014e8[];
-extern u8 data_ov000_02101508[];
-extern u8 data_ov000_02101520[];
-extern u8 data_ov000_02101530[];
-extern u8 data_ov000_0210154c[];
+extern char data_ov000_0210146c[];
+extern char data_ov000_02101488[];
+extern char data_ov000_02101498[];
+extern char data_ov000_021014b4[];
+extern char data_ov000_021014d0[];
+extern char data_ov000_021014e8[];
+extern char data_ov000_02101508[];
+extern char data_ov000_02101520[];
+extern char data_ov000_02101530[];
+extern char data_ov000_0210154c[];
 
 struct Unk020fa3a0B {
     /* 00 */ u8 mUnk_00;

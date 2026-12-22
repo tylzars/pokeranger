@@ -111,7 +111,7 @@ void func_0208ce24(MenuCompeTimer *a) {
     if (a->mUnk_3c == 0) {
         func_020b5124(&f);
         func_020cbe2c(&g);
-        func_020b45b8(&g, data_020eb760);
+        func_020b45b8(&g, "menu/icon_capcompe.dat");
         a->mUnk_3c = func_020b20e8(func_0208cca4_inline(&g, 1));
         func_020b44a0(&g, a->mUnk_3c, 0);
         DC_FlushRange(a->mUnk_3c, func_020b4554(&g));
@@ -283,7 +283,7 @@ void DictionaryScrollBarCtrl::func_v0() {
     func_020b5124(&c);
     func_020cbe2c(&d);
     if (mUnk_1c == 0) {
-        func_020b45b8(&d, data_020eb778);
+        func_020b45b8(&d, "mainmenu/icon_rangerdict3.dat");
         mUnk_1c = func_020b20e8(func_0208cca4_inline(&d, 1));
         func_020b44a0(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, func_020b4554(&d));

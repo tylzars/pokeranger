@@ -128,8 +128,8 @@ ModeLetter::ModeLetter() {
             FSFile f3;
             u32 k;
             u8 b = e->mUnk_0d;
-            const u8 *w = e->mUnk_08;
-            const u8 *x = e->mUnk_04;
+            const char *w = e->mUnk_08;
+            const char *x = e->mUnk_04;
             r->mUnk_08 = e->mUnk_0c;
             r->mUnk_09 = b;
             func_020b46d8(&f3, x);

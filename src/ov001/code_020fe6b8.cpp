@@ -32,7 +32,7 @@ s16 func_ov001_020feabc(s32 a) {
     return data_020df688[((a & 0xffff) >> 4) << 1];
 }
 
-Unk020fb59cC *func_ov001_020fe8b8(Unk020fb59cC *a, s32 b, const u8 *c, s32 d, s32 e, const u8 *f, s32 g) {
+Unk020fb59cC *func_ov001_020fe8b8(Unk020fb59cC *a, s32 b, const char *c, s32 d, s32 e, const char *f, s32 g) {
     FSFile f1;
     FSFile f2;
     u32 n;

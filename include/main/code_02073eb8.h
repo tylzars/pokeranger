@@ -13,10 +13,6 @@ extern Unk020ea6d4 data_020ea6d4[];
 extern Unk020ea6d4 data_020ea6d8[];
 extern Unk020ea6d4 data_020ea6dc[];
 extern Unk020ea6d4 data_020ea6e0[];
-extern u8 data_020eaf30[];
-extern u8 data_020eaf4c[];
-extern u8 data_020eaf64[];
-extern u8 data_020eaf7c[];
 
 void func_02073eb8(MenuClearChecker *a, int b, signed char c);
 void func_02074308(MenuClearChecker *a);
