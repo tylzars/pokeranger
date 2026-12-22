@@ -23,6 +23,7 @@
 #include "code_020c1b28.h"
 #include "main/code_02047210.h"
 #include "main/code_0205e7d4.h"
+#include "main/code_0205e7e0.h"
 #include "main/code_0201a654.h"
 #include "main/code_02002970.h"
 #include "main/code_02003e88.h"
@@ -680,7 +681,7 @@ Vec3 MapSpecialDragonWind::func_v10(Vec3 *a) {
     return p;
 }
 
-MapSpecialDragonFire::MapSpecialDragonFire(Unk02040018E *a, Unk0205d34cA *b, s32 c) : MapSpecial(a) {
+MapSpecialDragonFire::MapSpecialDragonFire(Unk02040018E *a, const Unk0205d34cA *b, s32 c) : MapSpecial(a) {
     Unk020f18b4 *q;
     s32 i;
     s32 t;

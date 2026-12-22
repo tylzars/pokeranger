@@ -4,7 +4,9 @@
 
 struct Unk020011fc;
 struct Unk020f187c;
-class UnkStruct_020b28d8;
+namespace HSN {
+class ControllerStd;
+}
 class UnkStruct_020f18c8;
 
 // Declared here until the code that defines them is added.
@@ -16,5 +18,5 @@ void func_02001494(Unk020011fc *a);
 void func_020014bc();
 s32 func_020014c0(Unk020011fc *a);
 
-extern UnkStruct_020b28d8 *data_020f1874;
+extern HSN::ControllerStd *data_020f1874;
 extern Unk020f187c *data_020f187c;

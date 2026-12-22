@@ -3,15 +3,7 @@
 #include "types.h"
 #include "touch_panel_sampling.h"
 #include "main/code_02001418.h"
-
-struct Unk020b27dc {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ u16 mUnk_04;
-};
-
-u16 func_020b27dc(Unk020b27dc *a, u16 b, ...);
-u16 func_020b27f8(Unk020b27dc *a);
-void func_020b2914(Unk020b27dc *a);
+#include "main/hsn.h"
 
 typedef struct Unk020f1874B {
     /* 00 */ u16 mUnk_00;
@@ -29,16 +21,30 @@ s32 func_020b2950(Unk020f1874B *a);
 void func_020b2964(Unk020f1874B *a);
 Unk020f1874B *func_020b2aec(Unk020f1874B *a, u32 b, ...);
 
-class Unk020b28d8A {
+namespace HSN {
+
+class Controller {
 public:
-    Unk020b28d8A() {
-        data_020f1874 = (UnkStruct_020b28d8 *) this;
+    Controller() : mUnk_04(0) {}
+    virtual void func_v0();
+    virtual u16 func_v1();
+    virtual u16 func_v2(u16 b, ...);
+
+    /* 04 */ u16 mUnk_04;
+};
+
+class ControllerStd;
+
+template <> class Singleton<ControllerStd> {
+public:
+    Singleton() {
+        data_020f1874 = (ControllerStd *) this;
     }
 };
 
-class UnkStruct_020b28d8 : public Unk020b28d8A {
+class ControllerStd : public Singleton<ControllerStd> {
 public:
-    UnkStruct_020b28d8();
+    ControllerStd();
     virtual void func_v0();
     void func_020b2800(u16 b);
 
@@ -51,3 +57,5 @@ public:
     /* 16 */ u16 mUnk_16;
     /* 18 */ Unk020f1874B mUnk_18;
 };
+
+} // namespace HSN

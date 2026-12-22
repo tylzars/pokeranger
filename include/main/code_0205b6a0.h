@@ -191,7 +191,7 @@ public:
 
 class MapSpecialDragonFire : public MapSpecial {
 public:
-    MapSpecialDragonFire(Unk02040018E *a, Unk0205d34cA *b, s32 c);
+    MapSpecialDragonFire(Unk02040018E *a, const Unk0205d34cA *b, s32 c);
     virtual ~MapSpecialDragonFire();
     void func_0205d254(s32 a);
     virtual void func_v2(Unk0205dbd4A *a);
@@ -200,7 +200,7 @@ public:
     virtual void func_v5();
 
     /* 80 */ s32 mUnk_80;
-    /* 84 */ Unk0205d34cA *mUnk_84;
+    /* 84 */ const Unk0205d34cA *mUnk_84;
     /* 88 */ Unk02003260G *mUnk_88;
     /* 8c */ Unk0205dbd4B mUnk_8c[9];
 };

@@ -12,6 +12,6 @@ void func_02002770(void *a, Unk02002708 *b, s32 c) {
             b->mUnk_474 = (Unk0209b118 *) func_0209b2a4((Unk0209b1a4 *) data_020f475c, c, (Unk02003260A *) b, 0);
         }
     } else {
-        b->mUnk_468 = (Unk02002708B *) func_020027b8(a, c);
+        b->mUnk_468 = func_020027b8(a, c);
     }
 }

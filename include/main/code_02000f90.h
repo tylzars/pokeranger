@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_020b2c1c.h"
 #include "main/code_02003260.h"
+#include "main/hsn.h"
 
 struct Unk02000b88B;
 
@@ -17,16 +18,16 @@ class Initialize;
 }
 extern HSN::Initialize *data_020f1868;
 
-class Unk02000f90A {
+namespace HSN {
+
+template <> class Singleton<Initialize> {
 public:
-    Unk02000f90A() {
-        data_020f1868 = (HSN::Initialize *) this;
+    Singleton() {
+        data_020f1868 = (Initialize *) this;
     }
 };
 
-namespace HSN {
-
-class Initialize : public Unk02000f90A {
+class Initialize : public Singleton<Initialize> {
 public:
     Initialize();
     Initialize(Unk02000b88B *a);

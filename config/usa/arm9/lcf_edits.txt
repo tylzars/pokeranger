@@ -741,7 +741,7 @@ alias func_020b7b30 _ZN18UnkStruct_020b7ac8C1Ev 0
 alias func_020b7b5c _ZN18UnkStruct_020b7ac8C2Ev 0
 alias func_020b7ccc _Z13func_020b7ccciz 0
 alias func_020b20e8 _Z13func_020b20e8j 0
-alias func_020028f4 _ZN11ControlWalkC1EP4Vec3i 0
+alias func_020028f4 _ZN11ControlWalkC2EP4Vec3i 0
 alias func_02013910 _ZN12MapFgmHandleC1Ev 0
 alias AllocInRegion _Z13AllocInRegionP11Unk0201c9c4ijj 0
 alias func_0201cf54 _Z13func_0201cf54P11Unk0201cf54PP12Unk020b5214B 0
@@ -1037,7 +1037,6 @@ alias _ZN3HSN8HeapBase13func_020010ecEv _ZN3HSN7HeapExp8func_v19Ej 0
 alias _ZN3HSN8HeapBase13func_020010fcEv _ZN3HSN7HeapExp7func_v9Ev 0
 alias _ZN3HSN8HeapBase13func_02001104Ev _ZN3HSN7HeapExp8func_v10Ev 0
 alias _ZN3HSN8HeapBase13func_0200110cEv _ZN3HSN7HeapExp8func_v11Ev 0
-alias _ZN3HSN13InitializeStd13func_02000fe0Ev _ZN3HSN10Initialize13func_02000fe0Ev 0
 alias _ZN3HSN13InitializeStdC1EPv _ZN3HSN13InitializeStdC1EP12Unk02000b88B 0
 alias func_02000b44 _Z13func_02000b44v 0
 alias func_02000b48 _Z13func_02000b48v 0
@@ -4585,7 +4584,6 @@ alias func_020942d8 _ZN8Yakumono13func_02003d78Ev 0
 alias func_0209436c _ZN8Yakumono13func_020022d0Ev 0
 alias func_020943bc _ZN8Yakumono13func_020022bcEv 0
 alias func_020943f4 _ZN8Yakumono13func_02002294Ev 0
-alias _Z13func_020b28d8Pv _ZN18UnkStruct_020b28d8C1Ev 0
 alias _Z13func_020b2e10Pv _Z13func_020b2e10P10CardBackup 0
 alias _Z13func_020b2e34Pv _Z13func_020b2e34P10CardBackup 0
 alias _Z13func_020b46fcPv _Z13func_020b46fcP11Unk020b46fc 0
@@ -4595,7 +4593,6 @@ alias _Z13func_020b4988Pv _Z13func_020b4988i 0
 alias _Z13func_020b5a14Pv _ZN11Unk020b5504D1Ev 0
 alias _Z13func_020b5a58Pv _ZN11Unk020b5504C1Ev 0
 alias _Z13func_020b6524v _Z13func_020b6524P11Unk020b6714 0
-alias func_020b0c2c _ZN3HSN13InitializeStd13func_020b0c2cEv 0
 alias func_020b0c68 _ZN3HSN13InitializeStd13func_020b0c68Ev 0
 alias func_020b0ce0 _ZN3HSN13InitializeStdC1EP12Unk02000b88B 0
 alias func_020b0d20 _ZN3HSN10Initialize13func_020b0d20Ev 0
@@ -4749,7 +4746,6 @@ alias func_0205d2e4 _ZN20MapSpecialDragonFire7func_v3EP12Unk0205dbd4A 0
 alias func_0205d31c _ZN20MapSpecialDragonFire7func_v2EP12Unk0205dbd4A 0
 alias func_0205d34c _ZN20MapSpecialDragonFireD0Ev 0
 alias func_0205d374 _ZN20MapSpecialDragonFireD1Ev 0
-alias func_0205d394 _ZN20MapSpecialDragonFireC1EP12Unk02040018EP12Unk0205d34cAi 0
 alias func_0205d47c _ZN20MapSpecialDragonWind8func_v10EP4Vec3 0
 alias func_0205d56c _ZN20MapSpecialDragonWind7func_v5Ev 0
 alias func_0205d5fc _ZN20MapSpecialDragonWind7func_v4Ev 0
@@ -5129,12 +5125,6 @@ alias HasBlockOfSpan _Z14HasBlockOfSpanP10TwoEndHeapj 0
 alias HasFreedBlock _Z13HasFreedBlockP10TwoEndHeap 0
 alias GetTwoEndFreeSize _Z17GetTwoEndFreeSizeP10TwoEndHeapi 0
 alias CountTwoEndBlocks _Z17CountTwoEndBlocksP10TwoEndHeap 0
-alias func_020b27dc _Z13func_020b27dcP11Unk020b27dctz 0
-alias func_020b27f8 _Z13func_020b27f8P11Unk020b27dc 0
-alias func_020b2800 _ZN18UnkStruct_020b28d813func_020b2800Et 0
-alias func_020b2864 _ZN18UnkStruct_020b28d87func_v0Ev 0
-alias func_020b28d8 _ZN18UnkStruct_020b28d8C1Ev 0
-alias func_020b2914 _Z13func_020b2914P11Unk020b27dc 0
 alias func_020b2940 _Z13func_020b2940P12Unk020f1874B 0
 alias func_020b2948 _Z13func_020b2948P12Unk020f1874B 0
 alias func_020b2950 _Z13func_020b2950P12Unk020f1874B 0
@@ -5734,7 +5724,6 @@ alias func_ov002_020ff694 _ZN11Unk020fb90c19func_ov002_020ff694Ev 0
 alias func_ov002_020ff7ec _ZN11Unk020fb90c19func_ov002_020ff7ecEv 0
 alias func_ov002_020ff938 _ZN11Unk020fb90c19func_ov002_020ff938Ev 0
 alias func_ov002_020ff9ac _ZN11Unk020fb90c19func_ov002_020ff9acEv 0
-alias _ZN11ControlWalkC2EP4Vec3i _ZN11ControlWalkC1EP4Vec3i 0
 alias _Z13func_02028c3cP9Billboard _ZN13CaptureEffectC1Ev 0
 alias func_ov012_020faa78 _ZN15ModeCheckSystemD0Ev 0
 alias func_ov012_020fab90 _ZN15ModeCheckSystemD1Ev 0
@@ -6321,3 +6310,17 @@ alias func_0204a8c4 _ZN9MapSnatch7vfunc_6Ev 0
 alias func_0204a9e0 _ZN9MapSnatch7vfunc_3Ev 0
 alias data_020e6fc0 _ZTV7MapBase 8
 alias data_020e6a94 _ZTV8TPTarget 8
+alias _Z13func_020b28d8Pv _ZN3HSN13ControllerStdC1Ev 0
+alias func_020b27dc _ZN3HSN10Controller7func_v2Etz 0
+alias func_020b27f8 _ZN3HSN10Controller7func_v1Ev 0
+alias data_020f10b8 _ZTVN3HSN13ControllerStdE 8
+alias data_020f10d8 _ZTVN3HSN10ControllerE 8
+alias func_020b2800 _ZN3HSN13ControllerStd13func_020b2800Et 0
+alias func_020b2864 _ZN3HSN13ControllerStd7func_v0Ev 0
+alias func_020b28d8 _ZN3HSN13ControllerStdC1Ev 0
+alias func_020b2914 _ZN3HSN10Controller7func_v0Ev 0
+alias func_0205d394 _ZN20MapSpecialDragonFireC1EP12Unk02040018EPK12Unk0205d34cAi 0
+alias data_020f4598 data_020f4590 8
+alias data_020e825c _ZTV10EffectBase 8
+alias func_020b0c2c _ZN3HSN13InitializeStd13func_02000fe0Ev 0
+alias data_020f0070 _ZTVN3HSN13InitializeStdE 8

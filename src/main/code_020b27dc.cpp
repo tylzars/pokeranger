@@ -143,11 +143,11 @@ u16 func_020b2940(Unk020f1874B *a) {
     return a->mUnk_02;
 }
 
-void func_020b2914(Unk020b27dc *a) {
-    a->mUnk_04 = ((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff;
+void HSN::Controller::func_v0() {
+    mUnk_04 = ((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff;
 }
 
-UnkStruct_020b28d8::UnkStruct_020b28d8() {
+HSN::ControllerStd::ControllerStd() {
     mUnk_04 = 6;
     mUnk_08 = 0x3c;
     mUnk_0c = 0;
@@ -161,7 +161,7 @@ static inline u16 func_020b28d8_inline(void) {
     return ((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff;
 }
 
-void UnkStruct_020b28d8::func_v0() {
+void HSN::ControllerStd::func_v0() {
     func_020b2964(&mUnk_18);
     if (func_020b2950(&mUnk_18) != 0) {
         func_020b2800(func_020b28d8_inline() | 0x4000);
@@ -171,7 +171,7 @@ void UnkStruct_020b28d8::func_v0() {
     func_020b2964(&mUnk_18);
 }
 
-void UnkStruct_020b28d8::func_020b2800(u16 b) {
+void HSN::ControllerStd::func_020b2800(u16 b) {
     u16 x;
     x = b ^ mUnk_16;
     mUnk_10 = b & x;
@@ -191,10 +191,10 @@ void UnkStruct_020b28d8::func_020b2800(u16 b) {
     mUnk_16 = b;
 }
 
-u16 func_020b27f8(Unk020b27dc *a) {
-    return a->mUnk_04;
+u16 HSN::Controller::func_v1() {
+    return mUnk_04;
 }
 
-u16 func_020b27dc(Unk020b27dc *a, u16 b, ...) {
-    return b & a->mUnk_04;
+u16 HSN::Controller::func_v2(u16 b, ...) {
+    return b & mUnk_04;
 }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_020b27dc.h"
 #include "types.h"
 #include "main/code_0206fd84.h"
 #include "main/code_0201dba4.h"
@@ -146,9 +147,7 @@ struct Unk020011fc {
     ~Unk020011fc();
 
     /* 00000 */ Unk020f500c *mUnk_00;
-    /* 00004 */ void *mUnk_04;
-    /* 00008 */ u16 mUnk_08;
-    /* 0000a */ u8 pad_0000a[0x2];
+    /* 00004 */ HSN::Controller mUnk_04;
     /* 0000c */ UnkStruct_020f1878 mUnk_0c;
     /* 000cc */ ModeMgr mUnk_cc;
     /* 146d8 */ void *mUnk_146d8;

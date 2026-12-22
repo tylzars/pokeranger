@@ -23,3 +23,5 @@ DoublesAreOrdered
 func_020d8fc8
 _Z13func_020d3740PFiPvPhiES_S0_S0_
 _ZTV9PlayerPad
+_ZN10EffectBaseC1EPc
+_ZN10EffectBaseC1Ev

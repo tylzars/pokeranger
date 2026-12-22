@@ -1,8 +1,13 @@
 #include "main/code_02002708.h"
+#include "main/code_02002760.h"
 #include "main/code_0209b0fc.h"
 #include "main/code_0209af3c.h"
 
 #pragma thumb on
+
+inline Control::~Control() {
+    mUnk_04 = 0;
+}
 
 void func_02002708(void *a, Unk02002708 *b) {
     s32 c = 1;
@@ -21,7 +26,7 @@ void func_02002708(void *a, Unk02002708 *b) {
         }
         if (b->mUnk_468 != 0) {
             if (b->mUnk_468 != 0) {
-                b->mUnk_468->vfunc_0();
+                b->mUnk_468->~Control();
             }
             b->mUnk_468 = 0;
         }

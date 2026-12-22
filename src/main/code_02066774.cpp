@@ -20,100 +20,44 @@
 
 #pragma thumb off
 
-s32 func_02066774() {
-    return reg_GX_DISPCNT & 7;
+inline Billboard::Billboard() {
+    func_020b6494((Unk020b6494 *) &mUnk_3c);
+    func_02007574((Unk020b6494 *) &mUnk_8c);
+    func_02002274(&mUnk_2a0);
+    func_02006f38(this);
 }
 
-void func_02066784(u32 *a, u32 *b) {
-    *a = reg_G2S_DB_BG3OFS & 0x1ff;
-    *b = (reg_G2S_DB_BG3OFS & 0x1ff0000) >> 16;
+inline Billboard::~Billboard() {
+    func_020b6480(&mUnk_8c);
+    func_020b6480((Unk02007558 *) &mUnk_3c);
 }
 
-void func_020667c8(u32 *a, u32 *b) {
-    *a = reg_G2S_DB_BG2OFS & 0x1ff;
-    *b = (reg_G2S_DB_BG2OFS & 0x1ff0000) >> 16;
+EffectBase::EffectBase(char *b) {
+    func_020669a4(this);
+    func_02066aa8(this, b);
 }
 
-void func_0206680c(u32 *a, u32 *b) {
-    *a = reg_G2S_DB_BG1OFS & 0x1ff;
-    *b = (reg_G2S_DB_BG1OFS & 0x1ff0000) >> 16;
-}
-
-void func_02066850(u32 *a, u32 *b) {
-    *a = reg_G2S_DB_BG0OFS & 0x1ff;
-    *b = (reg_G2S_DB_BG0OFS & 0x1ff0000) >> 16;
-}
-
-void func_02066894(u32 *a, u32 *b) {
-    *a = reg_G2_BG3OFS & 0x1ff;
-    *b = (reg_G2_BG3OFS & 0x1ff0000) >> 16;
-}
-
-void func_020668d8(u32 *a, u32 *b) {
-    *a = reg_G2_BG2OFS & 0x1ff;
-    *b = (reg_G2_BG2OFS & 0x1ff0000) >> 16;
-}
-
-void func_0206691c(u32 *a, u32 *b) {
-    *a = reg_G2_BG1OFS & 0x1ff;
-    *b = (reg_G2_BG1OFS & 0x1ff0000) >> 16;
-}
-
-void func_02066960(u32 *a, u32 *b) {
-    *a = reg_G2_BG0OFS & 0x1ff;
-    *b = (reg_G2_BG0OFS & 0x1ff0000) >> 16;
-}
-
-void func_020669a4(EffectBase *a) {
-    a->mUnk_2b0 = 0;
-    a->mUnk_2b5 = 30;
-    a->mUnk_2b4 = 0;
-}
-
-u8 func_020669bc(EffectBase *a) {
-    return a->mUnk_2b5;
-}
-
-s8 func_020669c4(EffectBase *a) {
-    return a->mUnk_2b4;
-}
-
-void func_020669d0(EffectBase *a, s32 b) {
-    a->mUnk_2b5 = b;
-}
-
-void func_020669d8(EffectBase *a, s32 b) {
-    a->mUnk_2b4 = b;
-}
-
-enum Unk020669e0A {};
-
-static inline void func_020669e0_inline(Unk020669e0A x, Unk020669e0A y) {
-    reg_G3_POLYGON_ATTR = (x << 24) | 0xc0 | (y << 16);
-}
-
-void func_020669e0(EffectBase *a) {
-    if (a->mUnk_2b5 != 0) {
-        reg_G3_DIF_AMB = 0x7fffffff;
-        reg_G3_SPE_EMI = 0x7fff;
-        func_020669e0_inline((Unk020669e0A) a->mUnk_2b4, (Unk020669e0A) a->mUnk_2b5);
-        reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-        a->vfunc_0c();
+EffectBase::EffectBase(const void *b, s32 c) {
+    func_020669a4(this);
+    Unk0206450cB *n = (Unk0206450cB *) ::operator new(4);
+    if (n != 0) {
+        n = func_0206445c(n, b, c);
     }
+    mUnk_2b0 = n;
 }
 
-void func_02066a68(EffectBase *a) {
-    if (a->mUnk_2b5 != 0) {
-        func_01ff8b04(a);
+EffectBase::EffectBase() {
+    func_020669a4(this);
+}
+
+EffectBase::~EffectBase() {
+    Unk0206450cB *p = mUnk_2b0;
+    if (p != 0) {
+        if (p != 0) {
+            func_02064440(p);
+            ::operator delete(p);
+        }
     }
-}
-
-Unk02007048B *func_02066a88(EffectBase *a, s32 b) {
-    return (Unk02007048B *) func_02064400((Unk02064420 *) a->mUnk_2b0, b);
-}
-
-Unk02007048B *func_02066a98(EffectBase *a, char *b) {
-    return (Unk02007048B *) func_02064420((Unk02064420 *) a->mUnk_2b0, b);
 }
 
 void func_02066aa8(EffectBase *a, char *b) {
@@ -144,42 +88,98 @@ void func_02066aa8(EffectBase *a, char *b) {
     a->mUnk_2b0 = n;
 }
 
-inline Billboard::Billboard() {
-    func_020b6494((Unk020b6494 *) &mUnk_3c);
-    func_02007574((Unk020b6494 *) &mUnk_8c);
-    func_02002274(&mUnk_2a0);
-    func_02006f38(this);
+Unk02007048B *func_02066a98(EffectBase *a, char *b) {
+    return (Unk02007048B *) func_02064420((Unk02064420 *) a->mUnk_2b0, b);
 }
 
-inline Billboard::~Billboard() {
-    func_020b6480(&mUnk_8c);
-    func_020b6480((Unk02007558 *) &mUnk_3c);
+Unk02007048B *func_02066a88(EffectBase *a, s32 b) {
+    return (Unk02007048B *) func_02064400((Unk02064420 *) a->mUnk_2b0, b);
 }
 
-EffectBase::~EffectBase() {
-    Unk0206450cB *p = mUnk_2b0;
-    if (p != 0) {
-        if (p != 0) {
-            func_02064440(p);
-            ::operator delete(p);
-        }
+void func_02066a68(EffectBase *a) {
+    if (a->mUnk_2b5 != 0) {
+        func_01ff8b04(a);
     }
 }
 
-EffectBase::EffectBase() {
-    func_020669a4(this);
+enum Unk020669e0A {};
+
+static inline void func_020669e0_inline(Unk020669e0A x, Unk020669e0A y) {
+    reg_G3_POLYGON_ATTR = (x << 24) | 0xc0 | (y << 16);
 }
 
-EffectBase::EffectBase(const void *b, s32 c) {
-    func_020669a4(this);
-    Unk0206450cB *n = (Unk0206450cB *) ::operator new(4);
-    if (n != 0) {
-        n = func_0206445c(n, b, c);
+void func_020669e0(EffectBase *a) {
+    if (a->mUnk_2b5 != 0) {
+        reg_G3_DIF_AMB = 0x7fffffff;
+        reg_G3_SPE_EMI = 0x7fff;
+        func_020669e0_inline((Unk020669e0A) a->mUnk_2b4, (Unk020669e0A) a->mUnk_2b5);
+        reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
+        a->vfunc_0c();
     }
-    mUnk_2b0 = n;
 }
 
-EffectBase::EffectBase(char *b) {
-    func_020669a4(this);
-    func_02066aa8(this, b);
+void func_020669d8(EffectBase *a, s32 b) {
+    a->mUnk_2b4 = b;
+}
+
+void func_020669d0(EffectBase *a, s32 b) {
+    a->mUnk_2b5 = b;
+}
+
+s8 func_020669c4(EffectBase *a) {
+    return a->mUnk_2b4;
+}
+
+u8 func_020669bc(EffectBase *a) {
+    return a->mUnk_2b5;
+}
+
+void func_020669a4(EffectBase *a) {
+    a->mUnk_2b0 = 0;
+    a->mUnk_2b5 = 30;
+    a->mUnk_2b4 = 0;
+}
+
+void func_02066960(u32 *a, u32 *b) {
+    *a = reg_G2_BG0OFS & 0x1ff;
+    *b = (reg_G2_BG0OFS & 0x1ff0000) >> 16;
+}
+
+void func_0206691c(u32 *a, u32 *b) {
+    *a = reg_G2_BG1OFS & 0x1ff;
+    *b = (reg_G2_BG1OFS & 0x1ff0000) >> 16;
+}
+
+void func_020668d8(u32 *a, u32 *b) {
+    *a = reg_G2_BG2OFS & 0x1ff;
+    *b = (reg_G2_BG2OFS & 0x1ff0000) >> 16;
+}
+
+void func_02066894(u32 *a, u32 *b) {
+    *a = reg_G2_BG3OFS & 0x1ff;
+    *b = (reg_G2_BG3OFS & 0x1ff0000) >> 16;
+}
+
+void func_02066850(u32 *a, u32 *b) {
+    *a = reg_G2S_DB_BG0OFS & 0x1ff;
+    *b = (reg_G2S_DB_BG0OFS & 0x1ff0000) >> 16;
+}
+
+void func_0206680c(u32 *a, u32 *b) {
+    *a = reg_G2S_DB_BG1OFS & 0x1ff;
+    *b = (reg_G2S_DB_BG1OFS & 0x1ff0000) >> 16;
+}
+
+void func_020667c8(u32 *a, u32 *b) {
+    *a = reg_G2S_DB_BG2OFS & 0x1ff;
+    *b = (reg_G2S_DB_BG2OFS & 0x1ff0000) >> 16;
+}
+
+void func_02066784(u32 *a, u32 *b) {
+    *a = reg_G2S_DB_BG3OFS & 0x1ff;
+    *b = (reg_G2S_DB_BG3OFS & 0x1ff0000) >> 16;
+}
+
+s32 func_02066774() {
+    return reg_GX_DISPCNT & 7;
 }

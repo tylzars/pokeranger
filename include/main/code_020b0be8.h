@@ -8,7 +8,6 @@
 struct Unk02000b88B;
 struct Unk020b6714;
 class Unk020b5504;
-class UnkStruct_020b28d8;
 class Unk020b4734;
 class Unk020b4780;
 
@@ -36,17 +35,18 @@ void func_020b104c(void *a);
 
 namespace HSN {
 
+class ControllerStd;
+
 class InitializeStd : public Initialize {
 public:
     InitializeStd();
     InitializeStd(Unk02000b88B *a);
     virtual ~InitializeStd();
     virtual void func_02000fe0();
-    void func_020b0c2c();
     void func_020b0c68();
 
     /* 38 */ Unk020b5504 *mUnk_38;
-    /* 3c */ UnkStruct_020b28d8 *mUnk_3c;
+    /* 3c */ ControllerStd *mUnk_3c;
     /* 40 */ Unk020b4734 *mUnk_40;
     /* 44 */ Unk020b6714 *mUnk_44;
     /* 48 */ u8 pad_48[0x4];

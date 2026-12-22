@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-Unk020011fc::Unk020011fc() : mUnk_04(data_020f10d8), mUnk_08(0), mUnk_0c(), mUnk_cc() {
+Unk020011fc::Unk020011fc() : mUnk_04(), mUnk_0c(), mUnk_cc() {
     mUnk_146dc = 0;
     u32 b = (u32) func_020b20e8(0x6df60);
     b = b + (0x40 - (b & 0x3f));

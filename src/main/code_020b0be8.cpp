@@ -172,7 +172,7 @@ HSN::InitializeStd::InitializeStd(Unk02000b88B *a) : Initialize(a) {
 }
 
 void HSN::InitializeStd::func_020b0c68() {
-    mUnk_3c = new (0) UnkStruct_020b28d8();
+    mUnk_3c = new (0) HSN::ControllerStd();
     mUnk_40 = new (0) Unk020b4734(-1);
     mUnk_44 = new (0) Unk020b6714();
     mUnk_4c = new (0) Unk020b4780();
@@ -180,7 +180,7 @@ void HSN::InitializeStd::func_020b0c68() {
     func_02000fe0();
 }
 
-void HSN::InitializeStd::func_020b0c2c() {
+void HSN::InitializeStd::func_02000fe0() {
     if (mUnk_38 != 0) {
         delete mUnk_38;
     }
@@ -194,6 +194,6 @@ inline HSN::Initialize::~Initialize() {
     data_020f1868 = 0;
 }
 
-HSN::InitializeStd::~InitializeStd() {}
+inline HSN::InitializeStd::~InitializeStd() {}
 
 #pragma thumb off
