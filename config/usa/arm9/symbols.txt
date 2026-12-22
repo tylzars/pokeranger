@@ -6458,14 +6458,14 @@ data_020e4204 kind:data(any) addr:0x020e4204 local
 data_020e4210 kind:data(any) addr:0x020e4210
 _ZTS5ZSort kind:data(any) addr:0x020e4214
 data_020e421c kind:data(any) addr:0x020e421c
-data_020e4224 kind:data(any) addr:0x020e4224
+_ZTI8TPTarget kind:data(any) addr:0x020e4224
 data_020e422c kind:data(any) addr:0x020e422c
 data_020e4234 kind:data(any) addr:0x020e4234
 data_020e423c kind:data(any) addr:0x020e423c
 _ZTI5ZSort kind:data(any) addr:0x020e4244
 data_020e424c kind:data(any) addr:0x020e424c
 data_020e4254 kind:data(any) addr:0x020e4254
-data_020e4260 kind:data(any) addr:0x020e4260
+_ZTS8TPTarget kind:data(any) addr:0x020e4260
 data_020e426c kind:data(any) addr:0x020e426c
 _ZTS9Billboard kind:data(any) addr:0x020e4278
 data_020e4284 kind:data(any) addr:0x020e4284
@@ -6863,8 +6863,8 @@ data_020e6a04 kind:data(any) addr:0x020e6a04
 data_020e6a14 kind:data(any) addr:0x020e6a14
 @15 kind:data(any) addr:0x020e6a34 local
 data_020e6a3c kind:data(any) addr:0x020e6a3c
-data_020e6a74 kind:data(any) addr:0x020e6a74
-data_020e6a7c kind:data(any) addr:0x020e6a7c
+_ZTI11TPTargetMgr kind:data(any) addr:0x020e6a74
+_ZTS11TPTargetMgr kind:data(any) addr:0x020e6a7c
 _ZTV8TPTarget kind:data(any) addr:0x020e6a8c
 data_020e6a94 kind:data(any) addr:0x020e6a94
 data_020e6ab8 kind:data(any) addr:0x020e6ab8

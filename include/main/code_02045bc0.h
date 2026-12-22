@@ -45,7 +45,7 @@ public:
     TPTargetMgr();
     virtual ~TPTargetMgr();
     virtual void vfunc_2(s32 a);
-    virtual void vfunc_3();
+    virtual void vfunc_3(s32 a, u8 b);
     virtual void vfunc_4(s32 a);
     virtual void vfunc_5(s32 a);
     virtual void vfunc_6(s32 a, s32 b);
