@@ -29,8 +29,9 @@
 
 #pragma thumb off
 
-static inline int func_02092d04_inline(Unk02092d04I *p) {
+static inline int func_02092d04_inline(Yakumono *a) {
     int r = 0;
+    Unk02092d04I *p = a->mUnk_494;
     if (p != 0) {
         if (p->mUnk_1b != 0) {
             r = 1;
@@ -39,8 +40,33 @@ static inline int func_02092d04_inline(Unk02092d04I *p) {
     return r;
 }
 
-// non-matching: size, frame: sub sp at +0x4: #468 vs #300; the object pointer at +0x8: r4 vs r9; at
-// +0x18: r5 vs r4; 40 bytes smaller
+static inline int func_02092d04_inline2(const Yakumono *a) {
+    int r = 0;
+    Unk02092d04I *p = a->mUnk_494;
+    if (p != 0) {
+        if (p->mUnk_1b != 0) {
+            r = 1;
+        }
+    }
+    return r;
+}
+
+static inline int func_02092d04_inline3(const Yakumono *a) {
+    if (a == 0) {
+        return 0;
+    }
+    if (a->mUnk_464 != 0) {
+        return 0;
+    }
+    if (!func_02092d04_inline2(a)) {
+        return 0;
+    }
+    if (data_020f18c8->vfunc_66() != 0) {
+        return 0;
+    }
+    return 1;
+}
+
 void Yakumono::func_020023b8() {
     int r4 = mUnk_464 != 0;
     if (mUnk_4f3 == 0) {
@@ -70,18 +96,8 @@ void Yakumono::func_020023b8() {
         case 6:
             break;
         case 1: {
-            if (func_02092d04_inline(mUnk_494)) {
-                int g;
-                if (this == 0) {
-                    g = 0;
-                } else if (mUnk_464 != 0) {
-                    g = 0;
-                } else if (!func_02092d04_inline(mUnk_494)) {
-                    g = 0;
-                } else {
-                    g = data_020f18c8->vfunc_66() == 0 ? 1 : 0;
-                }
-                if (g != 0) {
+            if (func_02092d04_inline(this)) {
+                if (func_02092d04_inline3(this)) {
                     if (mUnk_4f4 == 0) {
                         if (func_020950cc(UnkStruct_020e421c::mUnk_00, mUnk_516) == 0) {
                             if (mUnk_518 != 0) {
@@ -129,7 +145,7 @@ void Yakumono::func_020023b8() {
                 func_02093704(this, mUnk_51a);
             }
             if (mUnk_51c->mUnk_12 == 1) {
-                if (!func_02092d04_inline(mUnk_494)) {
+                if (!func_02092d04_inline(this)) {
                     if (mUnk_510 != 0) {
                         mUnk_510->mUnk_04 = 5;
                     }
@@ -166,6 +182,7 @@ void Yakumono::func_020023b8() {
                 mUnk_520.mUnk_1c = 0;
                 func_02093704(r8, mUnk_51a);
             }
+            s16 r6;
             Unk02059db8E *r5 = UnkStruct_020e421c::mUnk_00->mUnk_19e4;
             if (mUnk_51c->mUnk_18 != 0) {
                 int i;
@@ -183,7 +200,7 @@ void Yakumono::func_020023b8() {
                 if (mUnk_5e4[i].mUnk_00 != 0) {
                     r7 = mUnk_5e4[i].mUnk_00;
                 }
-                s16 r6 = mUnk_516;
+                r6 = mUnk_516;
                 if ((mUnk_418 & 4) == 0) {
                     if (r5 != 0) {
                         if (mUnk_510 != 0) {
@@ -194,15 +211,8 @@ void Yakumono::func_020023b8() {
                         }
                     }
                 }
-                int v2 = 0;
-                if (mUnk_510 != 0) {
-                    if (mUnk_510->mUnk_08 != -1) {
-                        if (func_02058c70(r5, mUnk_510->mUnk_08) != 0) {
-                            v2 = 1;
-                        }
-                    }
-                }
-                if (!v2 && r7 != 0) {
+                if (!(mUnk_510 != 0 && mUnk_510->mUnk_08 != -1 && func_02058c70(r5, mUnk_510->mUnk_08) != 0) &&
+                    r7 != 0) {
                     Vec3 w = *vfunc_08();
                     w.x = w.x + (mUnk_51c->mUnk_19 << 9);
                     w.y = w.y + (mUnk_51c->mUnk_1a << 9);
@@ -216,10 +226,10 @@ void Yakumono::func_020023b8() {
                     v3.mUnk_24 = mUnk_514;
                     v3.mUnk_26 = r6;
                     v3.mUnk_28 = 1;
-                    v3.mUnk_2a = 0;
                     v3.mUnk_2c = 0;
+                    v3.mUnk_2a = 0;
                     v1 = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v3, UnkStruct_020e421c::mUnk_00);
-                    if (func_02092d04_inline(mUnk_494)) {
+                    if (func_02092d04_inline(this)) {
                         ((UnkStruct_020346f0 *) v1)->func_02043b2c();
                     } else if (mUnk_5e4[i].mUnk_0a == 1) {
                         ((UnkStruct_020346f0 *) v1)->func_0204371c(func_0205b688(mUnk_5e4[i].mUnk_08));

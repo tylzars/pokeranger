@@ -521,29 +521,33 @@ void func_02054be0(MapBg *a, s32 b, s32 c) {
     }
 }
 
-// non-matching: size, frame: 0x4dc vs 0x4cc; the ldrsh at +0xb8 before the bl at +0xc4 vs after it; the str at +0xe8
-// and +0xf8: [sp, #4] and [sp, #8] vs [sp, #12] and [sp, #16]; the mov r0, #0 at +0x300 vs a strh and an ldrh of sp+36
-// at +0x2e8 and +0x2f4; the str at +0x304: [sp, #12] vs [sp, #20]
 void func_02054714(MapBg *a, s32 b, s32 c) {
-    s32 d;
-    s32 e;
     s32 g;
+    s32 p1;
+    s32 e;
     s32 f;
+    s16 *w;
+    s16 *s;
+    s32 q1;
+    s32 k1;
+    s32 n1;
+    s32 l1;
+    s32 m1;
+    s32 o1;
+    s32 e2;
+    s32 g1;
+    s16 *r;
+    s32 d;
     s32 h;
     s32 i;
-    s32 j;
-    s32 k;
-    s32 l;
-    s32 m;
-    s32 n;
-    s32 o;
-    s32 p;
-    s32 q;
-    s16 *s;
-    s16 *r;
-    s16 *t;
-    s16 u = 0;
     s32 v;
+    s16 *t;
+    s32 h1;
+    s32 e3;
+    s32 f3;
+    s32 g3;
+    s32 k3;
+    u16 u[2];
     d = a->mUnk_10.mUnk_28 << 3;
     a->mUnk_58 = (b / d) * d;
     a->mUnk_5a = (c / d) * d;
@@ -560,50 +564,47 @@ void func_02054714(MapBg *a, s32 b, s32 c) {
     h = a->mUnk_5c / e;
     i = a->mUnk_5e / e;
     if (t == 0) {
-        j = a->mUnk_10.mUnk_24 * a->mUnk_10.mUnk_26;
-        for (k = 0; k < j; k++) {
+        s32 j = a->mUnk_10.mUnk_24 * a->mUnk_10.mUnk_26;
+        for (s32 k = 0; k < j; k++) {
             r[k] = -1;
         }
-        l = 0;
-        for (k = 0; k < f; k++) {
-            if (g > 0) {
-                m = i + k;
-                for (n = 0; n < g; n++) {
-                    o = h + n;
-                    if (o >= 0 && o < a->mUnk_10.mUnk_24 && m >= 0 && m < a->mUnk_10.mUnk_26) {
-                        p = (s16) (m * a->mUnk_10.mUnk_24 + o);
-                        s[l] = p;
-                        r[p] = l;
-                        l++;
-                    }
+        s32 l = 0;
+        for (s32 y = 0; y < f; y++) {
+            for (s32 x = 0; x < g; x++) {
+                s32 o = h + x;
+                s32 m = i + y;
+                if (o >= 0 && o < a->mUnk_10.mUnk_24 && m >= 0 && m < a->mUnk_10.mUnk_26) {
+                    s32 p = (s16) (m * a->mUnk_10.mUnk_24 + o);
+                    s[l] = p;
+                    r[p] = l;
+                    l++;
                 }
             }
         }
     } else {
-        l = g * f;
+        s32 l = g * f;
         t = (s16 *) func_020b20e8(l * 2);
-        q = 0;
-        for (k = 0; k < l; k++) {
+        s32 q = 0;
+        for (s32 k = 0; k < l; k++) {
             s[k] = -1;
         }
-        for (j = 0; j < f; j++) {
-            if (g > 0) {
-                m = i + j;
-                for (n = 0; n < g; n++) {
-                    o = h + n;
-                    if (o >= 0 && o < a->mUnk_10.mUnk_24 && m >= 0 && m < a->mUnk_10.mUnk_26) {
-                        p = (s16) (m * a->mUnk_10.mUnk_24 + o);
-                        if (r[p] != -1) {
-                            s[r[p]] = p;
-                        } else {
-                            t[q] = p;
-                            q++;
-                        }
+        for (s32 y = 0; y < f; y++) {
+            for (s32 x = 0; x < g; x++) {
+                s32 o = h + x;
+                s32 m = i + y;
+                if (o >= 0 && o < a->mUnk_10.mUnk_24 && m >= 0 && m < a->mUnk_10.mUnk_26) {
+                    s32 p = (s16) (m * a->mUnk_10.mUnk_24 + o);
+                    if (r[p] != -1) {
+                        s[r[p]] = p;
+                    } else {
+                        t[q] = p;
+                        q++;
                     }
                 }
             }
         }
-        k = 0;
+        s32 j;
+        s32 k = 0;
         for (j = 0; j < q; j++) {
             for (; k < l; k++) {
                 if (s[k] == -1) {
@@ -615,42 +616,44 @@ void func_02054714(MapBg *a, s32 b, s32 c) {
         }
         func_020b20b0(t);
     }
-    e = a->mUnk_10.mUnk_28;
-    v = e * (e * (a->mUnk_84 * a->mUnk_86)) * 2;
-    MIi_CpuClear16(u, a->mUnk_74, v);
-    j = a->mUnk_84 * a->mUnk_86;
-    r = (s16 *) a->mUnk_74;
-    for (k = 0; k < j; k++) {
-        l = s[k];
-        if (l != -1) {
-            m = a->mUnk_10.mUnk_24;
-            n = a->mUnk_10.mUnk_28;
-            o = n * (l % m) - a->mUnk_5c;
-            p = n * (l / m) - a->mUnk_5e;
-            q = 0;
-            for (g = 0; g < n; g++) {
-                for (h = 0; h < n; h++) {
-                    i = o + h;
-                    if (i >= 0 && i < a->mUnk_84 * n && p + g >= 0 && p + g < a->mUnk_86 * n) {
-                        r[(p + g) * (a->mUnk_84 * n) + i] = k * n * n + q + 1;
+    e2 = a->mUnk_10.mUnk_28;
+    u[0] = 0;
+    v = e2 * (e2 * (a->mUnk_84 * a->mUnk_86)) * 2;
+    MIi_CpuClear16(*(u16 *) u, a->mUnk_74, v);
+    n1 = a->mUnk_84 * a->mUnk_86;
+    w = (s16 *) a->mUnk_74;
+    for (k1 = 0; k1 < n1; k1++) {
+        l1 = ((s16 *) a->mUnk_7c)[k1];
+        if (l1 != -1) {
+            m1 = a->mUnk_10.mUnk_24;
+            o1 = a->mUnk_10.mUnk_28 * (l1 % m1) - a->mUnk_5c;
+            p1 = a->mUnk_10.mUnk_28 * (l1 / m1) - a->mUnk_5e;
+            q1 = 0;
+            for (g1 = 0; g1 < a->mUnk_10.mUnk_28; g1++) {
+                for (h1 = 0; h1 < a->mUnk_10.mUnk_28; h1++) {
+                    s32 x1 = o1 + h1;
+                    s32 y1 = p1 + g1;
+                    if (x1 >= 0 && x1 < a->mUnk_84 * a->mUnk_10.mUnk_28 && y1 >= 0 &&
+                        y1 < a->mUnk_86 * a->mUnk_10.mUnk_28) {
+                        w[a->mUnk_10.mUnk_28 * (y1 * a->mUnk_84) + x1] =
+                            a->mUnk_10.mUnk_28 * (k1 * a->mUnk_10.mUnk_28) + q1 + 1;
                     }
-                    q++;
+                    q1++;
                 }
-                n = a->mUnk_10.mUnk_28;
             }
         }
     }
     DC_FlushRange(a->mUnk_74, v);
-    e = a->mUnk_10.mUnk_28;
-    f = a->mUnk_84 * e;
-    g = a->mUnk_86 * e;
-    for (k = 0; k < g; k++) {
-        s32 x = (s32) a->mUnk_74 + k * f * 2;
-        s32 y = k * a->mUnk_48 * 2;
+    e3 = a->mUnk_10.mUnk_28;
+    f3 = a->mUnk_84 * e3;
+    g3 = a->mUnk_86 * e3;
+    for (k3 = 0; k3 < g3; k3++) {
+        s32 x = (s32) a->mUnk_74 + k3 * f3 * 2;
+        s32 y = k3 * a->mUnk_48 * 2;
         if (a->mUnk_46 == 2) {
-            func_020b6674(data_020f5008, 58, x, y, f * 2);
+            func_020b6674(data_020f5008, 58, x, y, f3 * 2);
         } else if (a->mUnk_46 == 3) {
-            func_020b6674(data_020f5008, 59, x, y, f * 2);
+            func_020b6674(data_020f5008, 59, x, y, f3 * 2);
         }
     }
 }

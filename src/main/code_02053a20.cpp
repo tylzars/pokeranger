@@ -1,5 +1,4 @@
 #include "main/code_02053a20.h"
-#include "main/code_02007340.h"
 #include "main/code_020b132c.h"
 #include "main/code_02003260.h"
 #include "fixed_vector_math_4.h"
@@ -12,13 +11,11 @@
 #pragma thumb on
 
 ZSortCamera::ZSortCamera() {
-    func_02007340(&mUnk_44);
     mUnk_60 = 0;
     mUnk_b4.mUnk_00 = 0;
     func_02053ea8();
 }
 
-// non-matching: size: ldr, str, bx lr, nop and 2 pool words vs bx lr; 0xa bytes larger; 3 words differ (first +0x0)
 ZSortCamera::~ZSortCamera() {}
 
 void ZSortCamera::func_02053ea8() {
@@ -41,7 +38,7 @@ void ZSortCamera::func_02053ea8() {
     u.x = w.x;
     u.y = w.y;
     u.z = w.z;
-    func_020b144c(&mUnk_1c, &u);
+    func_020b144c(&mUnk_00.mUnk_1c, &u);
     mUnk_64 = v.x;
     mUnk_68 = v.y;
     mUnk_6c = v.z;
@@ -113,8 +110,8 @@ void ZSortCamera::func_02053d2c(Map *a) {
     Vec3 q = w;
     q.y += 0x100000;
     q.z += 0x100000;
-    func_020b49e0(this, &q);
-    func_02053d2c_inline(&mUnk_10, &w);
+    func_020b49e0(&mUnk_00, &q);
+    func_02053d2c_inline(&mUnk_00.mUnk_10, &w);
 }
 
 void ZSortCamera::func_02053c00() {
@@ -205,18 +202,18 @@ s32 ZSortCamera::func_02053b5c(Map *a) {
         e = MUL_FIXED12_ROUNDED(t, 0x20000);
         d = (Unk02053b5cA) 0;
     }
-    mUnk_40 = 2;
-    mUnk_30 = b;
-    mUnk_34 = c;
-    mUnk_38 = (s32) d;
-    mUnk_3c = e;
+    mUnk_00.mUnk_40 = 2;
+    mUnk_00.mUnk_30 = b;
+    mUnk_00.mUnk_34 = c;
+    mUnk_00.mUnk_38 = (s32) d;
+    mUnk_00.mUnk_3c = e;
     func_02053d2c(a);
-    return func_v0();
+    return mUnk_00.func_v0();
 }
 
 void ZSortCamera::func_02053b44() {
     if (mUnk_60 != 0) {
-        func_v1();
+        mUnk_00.func_v1();
     }
 }
 

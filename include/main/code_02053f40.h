@@ -3,6 +3,7 @@
 #include "types.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_02003260G.h"
+#include "main/code_02007340.h"
 
 struct Unk02003260A;
 class Map;
@@ -31,12 +32,21 @@ public:
     /* 40 */ s32 mUnk_40;
 };
 
-class ZSortCamera : public UnkStruct_020b4d5c {
+class UnkStruct_020e4be8 : public UnkStruct_020b4d5c {
+public:
+    UnkStruct_020e4be8() {
+        func_02007340(mUnk_44);
+    }
+    virtual s32 func_v0();
+    virtual void func_v1();
+
+    /* 44 */ u32 mUnk_44[7];
+};
+
+class ZSortCamera {
 public:
     ZSortCamera();
     ~ZSortCamera();
-    virtual s32 func_v0();
-    virtual void func_v1();
     void func_02053a20(Unk02003260A *a, s32 b);
     void func_02053a64(s32 a, s32 b);
     void func_02053aa0(s32 a, s32 b);
@@ -48,13 +58,7 @@ public:
     void func_02053d2c(Map *a);
     void func_02053ea8();
 
-    /* 44 */ u32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
+    /* 00 */ UnkStruct_020e4be8 mUnk_00;
     /* 60 */ u8 mUnk_60;
     /* 61 */ u8 pad_61[0x3];
     /* 64 */ s32 mUnk_64;

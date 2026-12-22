@@ -139,6 +139,13 @@ struct Unk02092d04C {
     /* 08 */ s32 mUnk_08;
 };
 
+struct Unk02092d04D : public Unk020075cc {
+    Unk02092d04D() {
+        func_020075fc(this);
+    }
+    ~Unk02092d04D() {}
+};
+
 struct Unk02092d04B {
     Unk02092d04B();
 
@@ -155,8 +162,8 @@ struct Unk02092d04B {
     /* 4e */ s16 mUnk_4e;
     /* 50 */ s16 mUnk_50;
     /* 52 */ u8 pad_52[2];
-    /* 54 */ Unk020075cc mUnk_54;
-    /* 68 */ Unk020075cc mUnk_68;
+    /* 54 */ Unk02092d04D mUnk_54;
+    /* 68 */ Unk02092d04D mUnk_68;
     /* 7c */ u8 mUnk_7c;
     /* 7d */ u8 mUnk_7d;
     /* 7e */ u8 mUnk_7e;
