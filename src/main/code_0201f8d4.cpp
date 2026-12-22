@@ -22,12 +22,13 @@
 
 #pragma thumb on
 
-static const u16 data_020dd2ec[2] = {0, 0};
-static const u16 data_020dd2f0[8] = {0, 0x1ce7, 0x2d6b, 0x3def, 0x4e73, 0x5ef7, 0x6f7b, 0x7fff};
-static const u32 data_020dd314[16] = {
-    0xf8f8f8f8, 0xf8f8f8f8, 0xf9f9f9f8, 0xf9f9f9f9, 0xfafaf9f8, 0xfafafafa, 0xfbfaf9f8, 0xfbfbfbfb,
-    0xfbfaf9f8, 0xfcfcfcfc, 0xfbfaf9f8, 0xfdfdfdfc, 0xfbfaf9f8, 0xfefefdfc, 0xfbfaf9f8, 0xfffefdfc,
-};
+inline Unk020b63a0C::Unk020b63a0C() {
+    func_020b6494(this);
+}
+
+static s32 data_020f1914[2];
+static s16 data_020e61bc = 0x7f;
+static s16 data_020e61b8 = 0x7f;
 static const u32 data_020dd354[256] = {
     0,          0,          0,          0,          0,          0,          0,          0xf8000000, 0,
     0,          0,          0,          0,          0,          0,          0xf8000000, 0,          0,
@@ -59,9 +60,15 @@ static const u32 data_020dd354[256] = {
     0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8,
     0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8,
 };
-static s16 data_020e61b8 = 0x7f;
-static s16 data_020e61bc = 0x7f;
-static s32 data_020f1914[2];
+static const u32 data_020dd314[16] = {
+    0xf8f8f8f8, 0xf8f8f8f8, 0xf9f9f9f8, 0xf9f9f9f9, 0xfafaf9f8, 0xfafafafa, 0xfbfaf9f8, 0xfbfbfbfb,
+    0xfbfaf9f8, 0xfcfcfcfc, 0xfbfaf9f8, 0xfdfdfdfc, 0xfbfaf9f8, 0xfefefdfc, 0xfbfaf9f8, 0xfffefdfc,
+};
+const s32 data_020dd300[5] = {1, 60, 60, 30, 30};
+static const u16 data_020dd2f0[8] = {0, 0x1ce7, 0x2d6b, 0x3def, 0x4e73, 0x5ef7, 0x6f7b, 0x7fff};
+static const u16 data_020dd2ec[2] = {0, 0};
+Unk020b63a0C data_020f191c;
+Unk020b63a0C data_020f1934;
 
 void func_0201ffbc(void *a) {
     s32 r;
@@ -375,6 +382,3 @@ void func_0201f8d4(void *a) {
         }
     }
 }
-
-Unk020b63a0C data_020f191c;
-Unk020b63a0C data_020f1934;

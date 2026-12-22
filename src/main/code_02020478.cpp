@@ -6,6 +6,14 @@
 
 #pragma thumb off
 
+void func_02020788(CaptureLine *a) {
+    a->mUnk_0178[1].func_v2(0x2d);
+}
+
+void func_02020764(CaptureLine *a) {
+    a->mUnk_0178[1].func_v2(3);
+}
+
 void func_020205ac(CaptureLine *a, s32 b, s32 c) {
     s32 d;
     s32 e;
@@ -59,14 +67,6 @@ void func_020205ac(CaptureLine *a, s32 b, s32 c) {
             a->mUnk_4c90 = 0;
         }
     }
-}
-
-void func_02020788(CaptureLine *a) {
-    a->mUnk_0178[1].func_v2(0x2d);
-}
-
-void func_02020764(CaptureLine *a) {
-    a->mUnk_0178[1].func_v2(3);
 }
 
 void func_02020550(CaptureLine *a) {

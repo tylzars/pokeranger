@@ -6634,3 +6634,6 @@ alias func_0201f134 _ZN8ModeBankC2Ev 0
 alias func_0201f4e8 _ZN18ObjPlttVramMainMgr7func_v0Ev 0
 alias func_0201f500 _ZN17ObjPlttVramSubMgr7func_v0Ev 0
 alias _Z13func_02096064Pi _ZN18ObjPlttVramMgrBaseC2Ev 0
+
+alias data_020e535c _ZTV8BgHandle 8
+alias data_020e6480 _ZTV7ObjBase 8

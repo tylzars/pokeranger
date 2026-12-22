@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/code_0202004c.h"
 
-extern s32 data_020dd300[];
 extern s32 data_020f1950;
 extern s32 data_020f1954;
 extern s32 data_020f1958;

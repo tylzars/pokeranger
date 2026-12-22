@@ -6630,12 +6630,12 @@ data_020e5224 kind:data(any) addr:0x020e5224 local
 @4467 kind:data(any) addr:0x020e5310 local
 @4468 kind:data(any) addr:0x020e532c local
 @4469 kind:data(any) addr:0x020e533c local
-data_020e5340 kind:data(any) addr:0x020e5340
-data_020e5348 kind:data(any) addr:0x020e5348
+_ZTI8BgHandle kind:data(any) addr:0x020e5340
+_ZTS8BgHandle kind:data(any) addr:0x020e5348
 _ZTV8BgHandle kind:data(any) addr:0x020e5354
 data_020e535c kind:data(any) addr:0x020e535c
-data_020e536c kind:data(any) addr:0x020e536c
-data_020e5378 kind:data(any) addr:0x020e5378
+_ZTS7ObjBase kind:data(any) addr:0x020e536c
+_ZTI7ObjBase kind:data(any) addr:0x020e5378
 _ZTS3Obj kind:data(any) addr:0x020e5384
 _ZTI3Obj kind:data(any) addr:0x020e538c
 _ZTS4Mode kind:data(any) addr:0x020e5394
@@ -6839,6 +6839,7 @@ data_020e6440 kind:data(any) addr:0x020e6440
 data_020e6450 kind:data(any) addr:0x020e6450
 data_020e6460 kind:data(any) addr:0x020e6460
 data_020e646c kind:data(any) addr:0x020e646c
+_ZTV7ObjBase kind:data(any) addr:0x020e6478
 data_020e6480 kind:data(any) addr:0x020e6480
 _ZTV3Obj kind:data(any) addr:0x020e6494
 data_020e649c kind:data(any) addr:0x020e649c

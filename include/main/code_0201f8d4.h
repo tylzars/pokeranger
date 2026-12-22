@@ -11,6 +11,7 @@ struct Unk0201fb7c {
     ~Unk0201fb7c() {}
 };
 
+extern const s32 data_020dd300[5];
 extern Unk020b63a0C data_020f191c;
 
 void func_0201f8d4(void *a);
