@@ -15,7 +15,7 @@ inline CharacterHandleKey::~CharacterHandleKey() {
     mUnk_04 = 0;
 }
 
-inline UnkStruct_02005c68::~UnkStruct_02005c68() {}
+inline TPTargetCharacter::~TPTargetCharacter() {}
 
 inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);

@@ -20,7 +20,7 @@
 
 #pragma thumb on
 
-s32 Unk02092d04::func_02002394() {
+s32 Yakumono::func_02002394() {
     Unk02092d04I *p = mUnk_494;
     int r;
     if (p != 0) {

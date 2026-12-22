@@ -194,7 +194,7 @@ void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b) {
     func_ov002_02106d04(a, 0);
     func_02047c6c(data_020f44bc, a->mUnk_0c, (Unk02040018E *) a->mUnk_1cC, 0);
     func_ov002_0210727c(a->mUnk_00, a->mUnk_0c, a->mUnk_1c);
-    func_02045b18(OFFSET_PTR(UnkStruct_02045bc0, a->mUnk_00, 0x34), (&data_020f18ac->mUnk_56e8)[a->mUnk_0c], 1);
+    func_02045b18(OFFSET_PTR(TPTargetMgr, a->mUnk_00, 0x34), (&data_020f18ac->mUnk_56e8)[a->mUnk_0c], 1);
     func_ov002_02106748(a, b);
     a->mUnk_04 = 1;
     a->mUnk_08 = 90;

@@ -15,7 +15,7 @@
 
 #pragma thumb off
 
-UnkStruct_02045bc0::UnkStruct_02045bc0() : mUnk_04(0) {
+TPTargetMgr::TPTargetMgr() : mUnk_04(0) {
     s32 i;
     data_020f44b4 = (Unk02045a44A *) this;
     mUnk_08[0].mUnk_00 = 0;
@@ -49,18 +49,18 @@ UnkStruct_02046c30::UnkStruct_02046c30() {
     mUnk_78 = 0;
 }
 
-UnkStruct_02045bc0::~UnkStruct_02045bc0() {
+TPTargetMgr::~TPTargetMgr() {
     data_020f44b4 = 0;
 }
 
 UnkStruct_02046c30::~UnkStruct_02046c30() {}
 
-Unk02003260A *func_020468f0(UnkStruct_02045bc0 *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f) {
-    UnkStruct_02046e18 *v1[16];
-    UnkStruct_02046e18 *q;
+Unk02003260A *func_020468f0(TPTargetMgr *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f) {
+    TPTarget *v1[16];
+    TPTarget *q;
     s32 i;
     s32 n;
-    UnkStruct_02046e18 *p;
+    TPTarget *p;
     s32 m;
     s32 j;
     s32 v2;
@@ -221,7 +221,7 @@ int func_02046638(s32 a, Unk020346f0D *b, s32 c) {
     return 1;
 }
 
-int func_020465b4(UnkStruct_02045bc0 *a, s32 b) {
+int func_020465b4(TPTargetMgr *a, s32 b) {
     Unk020f18ac *g = data_020f18ac;
     UnkStruct_02007bc4 *p;
     s32 i;
@@ -241,7 +241,7 @@ found:
     return 0;
 }
 
-int func_02046518(UnkStruct_02045bc0 *a, s32 b) {
+int func_02046518(TPTargetMgr *a, s32 b) {
     Unk020f18ac *g;
     UnkStruct_02007bc4 *p;
     s32 i;

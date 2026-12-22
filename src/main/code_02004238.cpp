@@ -61,8 +61,8 @@ void Character::vfunc_0c() {
 
 void func_02004238(Character *a) {
     if ((a->mUnk_418 & 0xe000) != 0) {
-        a->UnkStruct_02046e18::mUnk_0c &= ~2;
+        a->TPTarget::mUnk_0c &= ~2;
     } else {
-        a->UnkStruct_02046e18::mUnk_0c |= 2;
+        a->TPTarget::mUnk_0c |= 2;
     }
 }

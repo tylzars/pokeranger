@@ -120,7 +120,7 @@ void func_ov002_020fc814(Unk020fb90c *a) {
                 a->mUnk_4d4 = 10;
             } else {
                 a->mUnk_4dc = 0;
-                a->mUnk_4d8 = func_02007818(&a->mUnk_454) != 0 ? (Unk02092d04 *) a->mUnk_454.mUnk_00 : 0;
+                a->mUnk_4d8 = func_02007818(&a->mUnk_454) != 0 ? (Yakumono *) a->mUnk_454.mUnk_00 : 0;
                 if (func_ov002_0210004c(a) == 14) {
                     Unk02003260A *e;
                     Unk02003260A *g;

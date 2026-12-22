@@ -8,4 +8,4 @@ typedef struct Unk020942a0 {
     /* 4f8 */ s32 mUnk_4f8;
 } Unk020942a0;
 
-BOOL func_020942a0(Unk02092d04 *p);
+BOOL func_020942a0(Yakumono *p);

@@ -40,7 +40,7 @@ static inline int func_02092d04_inline(Unk02092d04I *p) {
 
 // non-matching: size, frame: sub sp at +0x4: #468 vs #300; the object pointer at +0x8: r4 vs r9; at
 // +0x18: r5 vs r4; 40 bytes smaller
-void Unk02092d04::func_020023b8() {
+void Yakumono::func_020023b8() {
     int r4 = mUnk_464 != 0;
     if (mUnk_4f3 == 0) {
         func_02093ec8(this);
@@ -121,7 +121,7 @@ void Unk02092d04::func_020023b8() {
                     break;
                 }
             }
-            Unk02092d04 *r8 = 0;
+            Yakumono *r8 = 0;
             Unk02003260A *v1 = 0;
             int r7 = 0;
             if (mUnk_51a != -1) {
@@ -135,7 +135,7 @@ void Unk02092d04::func_020023b8() {
                 }
                 mUnk_418 = mUnk_418 | 4;
                 if (func_02091160(this) != 0) {
-                    Unk02092d04 *q = *mUnk_480;
+                    Yakumono *q = *mUnk_480;
                     while (q != 0) {
                         func_02091280(q);
                         q = q->mUnk_488;
@@ -158,7 +158,7 @@ void Unk02092d04::func_020023b8() {
                 s.mUnk_0c = s.mUnk_0c + (mUnk_520.mUnk_4c << 9);
                 s.mUnk_10 = mUnk_514;
                 s.mUnk_12 = mUnk_516;
-                r8 = ::new (func_020038b0(data_020f1884)) Unk02092d04(&s, UnkStruct_020e421c::mUnk_00);
+                r8 = ::new (func_020038b0(data_020f1884)) Yakumono(&s, UnkStruct_020e421c::mUnk_00);
                 if (mUnk_520.mUnk_1c != 0) {
                     func_02091548(r8, 1, mUnk_520.mUnk_1c);
                 }

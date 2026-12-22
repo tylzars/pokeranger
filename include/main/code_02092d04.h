@@ -19,7 +19,7 @@ struct Unk0206549c;
 struct Unk0206a318B;
 struct Unk020f4734B;
 
-struct Unk02092d04;
+struct Yakumono;
 struct Unk02040018R;
 
 struct Unk02092d04J {
@@ -213,9 +213,10 @@ struct Unk02092d04E {
     /* 30 */ Unk02092d04F mUnk_30[8];
 };
 
-struct Unk02092d04 : public Character {
-    Unk02092d04(Unk02040018R *b, Unk02040018E *c);
-    virtual ~Unk02092d04();
+// A map object that Pokemon moves can act on; its data comes from the yakumonolist and yakumono tables.
+struct Yakumono : public Character {
+    Yakumono(Unk02040018R *b, Unk02040018E *c);
+    virtual ~Yakumono();
     virtual s32 func_02002290();
     virtual s32 func_02002294();
     virtual s32 func_020022a4();
@@ -252,9 +253,9 @@ struct Unk02092d04 : public Character {
     virtual Vec3 func_02002504(s32 a);
     virtual void vfunc_14();
 
-    /* 480 */ Unk02092d04 **mUnk_480;
-    /* 484 */ Unk02092d04 *mUnk_484;
-    /* 488 */ Unk02092d04 *mUnk_488;
+    /* 480 */ Yakumono **mUnk_480;
+    /* 484 */ Yakumono *mUnk_484;
+    /* 488 */ Yakumono *mUnk_488;
     /* 48c */ s32 mUnk_48c;
     /* 490 */ Unk020f4734B *mUnk_490;
     /* 494 */ Unk02092d04I *mUnk_494;

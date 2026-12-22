@@ -65,8 +65,8 @@ void Pokemon::vfunc_14() {
         } else {
             t = 16;
         }
-        UnkStruct_02046e18::mUnk_10 = 0;
-        *(s32 *) &this->UnkStruct_02046e18::mUnk_24 = t;
+        TPTarget::mUnk_10 = 0;
+        *(s32 *) &this->TPTarget::mUnk_24 = t;
     } else {
         s32 p = mUnk_4b8->mUnk_09;
         s32 q = mUnk_4b8->mUnk_0a;
@@ -79,16 +79,16 @@ void Pokemon::vfunc_14() {
         y = q - (Billboard::mUnk_2a0.mUnk_0c >> 8) << 9;
         z <<= 9;
         t = mUnk_4b8->mUnk_08;
-        UnkStruct_02046e18::mUnk_10 = 0;
-        *(s32 *) &this->UnkStruct_02046e18::mUnk_24 = t;
+        TPTarget::mUnk_10 = 0;
+        *(s32 *) &this->TPTarget::mUnk_24 = t;
     }
     func_020b1468(&v, x, y, z);
     w = *vfunc_08();
     func_020b1434(&v, &w);
     Unk02040018F r = func_020567c4(&this->UnkStruct_020e421c::mUnk_00, &v);
-    UnkStruct_02046e18::mUnk_18 = r.mUnk_00;
-    UnkStruct_02046e18::mUnk_1c = r.mUnk_04;
-    UnkStruct_02046e18::mUnk_20 = v.z;
+    TPTarget::mUnk_18 = r.mUnk_00;
+    TPTarget::mUnk_1c = r.mUnk_04;
+    TPTarget::mUnk_20 = v.z;
 }
 
 s32 Pokemon::func_v70(s32 a, s32 b) {

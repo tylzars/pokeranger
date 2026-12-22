@@ -352,7 +352,7 @@ Unk02003260A *func_0205af0c(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
         s.mUnk_0c = u.z;
         s.mUnk_10 = e->mUnk_08;
         s.mUnk_12 = f;
-        o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Unk02092d04(&s, e);
+        o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&s, e);
         func_02007830(&a->mUnk_1c, o);
         return o;
     }

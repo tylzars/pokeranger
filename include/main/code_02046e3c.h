@@ -2,17 +2,17 @@
 
 #include "types.h"
 
-class UnkStruct_02046e18 {
+class TPTarget {
 public:
-    UnkStruct_02046e18();
-    virtual ~UnkStruct_02046e18();
+    TPTarget();
+    virtual ~TPTarget();
     virtual void func_v2(s32 a);
     virtual s32 func_v3();
     virtual s32 func_v4(s32 a, s32 b);
     virtual void vfunc_14();
     virtual s32 func_v70(s32 a, s32 b);
 
-    /* 04 */ UnkStruct_02046e18 *mUnk_04;
+    /* 04 */ TPTarget *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 pad_0d[0x3];

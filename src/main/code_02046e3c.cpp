@@ -4,6 +4,6 @@
 
 #pragma thumb off
 
-UnkStruct_02046e18::~UnkStruct_02046e18() {
+TPTarget::~TPTarget() {
     func_02046d9c((Unk02045a44B *) this, 0);
 }

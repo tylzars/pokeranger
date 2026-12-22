@@ -23,6 +23,7 @@ extern u8 data_020eb2d8[];
 extern u8 data_020eb2f0[];
 extern u8 data_020eb300[];
 
+// Menu screen for one yakumono: its name, text, picture and the icons of the Pokemon moves it lists.
 class MenuYakumono : public MenuPokemonBase {
 public:
     MenuYakumono(const Unk020737c8D &a);

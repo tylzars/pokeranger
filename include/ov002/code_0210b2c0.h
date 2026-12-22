@@ -137,7 +137,7 @@ struct Unk0210b9d8H : public Unk02095958A {
     }
 };
 
-class ModeField : public ModeFieldInit, public UnkStruct_02045bc0 {
+class ModeField : public ModeFieldInit, public TPTargetMgr {
 public:
     ModeField();
     s32 func_ov002_020fa88c(s32 a, s32 b);

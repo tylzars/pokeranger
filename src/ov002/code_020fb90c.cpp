@@ -464,8 +464,7 @@ s32 func_ov002_020fbdac(Unk020fb90c *a) {
     if (func_ov002_020fff98(a) == 0) {
         return 0;
     }
-    if (func_02045a9c(OFFSET_PTR(UnkStruct_02045bc0, a->mUnk_00, 0x34), (&data_020f18ac->mUnk_56e8)[a->mUnk_0c], 5) ==
-        0) {
+    if (func_02045a9c(OFFSET_PTR(TPTargetMgr, a->mUnk_00, 0x34), (&data_020f18ac->mUnk_56e8)[a->mUnk_0c], 5) == 0) {
         return 0;
     }
     if (func_ov002_020fd938(a) != 0 || a->mUnk_04 != 1) {
@@ -554,8 +553,7 @@ s32 func_ov002_020fbca0(Unk020fb90c *a) {
 
 s32 func_ov002_020fbc38(Unk020fb90c *a) {
     if (func_ov002_0210009c(a) != 0 && a->mUnk_488 != 0) {
-        if (func_02045a9c(OFFSET_PTR(UnkStruct_02045bc0, a->mUnk_00, 0x34), (&data_020f18ac->mUnk_56e8)[a->mUnk_0c],
-                          5) != 0) {
+        if (func_02045a9c(OFFSET_PTR(TPTargetMgr, a->mUnk_00, 0x34), (&data_020f18ac->mUnk_56e8)[a->mUnk_0c], 5) != 0) {
             if (func_ov002_020fd938(a) == 0) {
                 a->mUnk_488 -= 1;
                 if (a->mUnk_488 == 0) {

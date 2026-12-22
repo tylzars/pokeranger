@@ -11,7 +11,7 @@
 
 #pragma thumb off
 
-void UnkStruct_02045bc0::func_02045bc0(s32 a) {
+void TPTargetMgr::func_02045bc0(s32 a) {
     u32 r8;
     u32 r7;
     u32 r6;

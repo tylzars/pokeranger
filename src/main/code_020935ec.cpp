@@ -34,7 +34,7 @@
 
 #pragma thumb off
 
-static inline int func_02093818_inline(Unk02092d04 *a) {
+static inline int func_02093818_inline(Yakumono *a) {
     int r = 0;
     Unk02092d04I *p = a->mUnk_494;
     if (p != 0) {
@@ -45,7 +45,7 @@ static inline int func_02093818_inline(Unk02092d04 *a) {
     return r;
 }
 
-static inline int func_02093e28_inline(Unk02092d04 *a) {
+static inline int func_02093e28_inline(Yakumono *a) {
     int r = 0;
     Unk02092d04I *p = *(Unk02092d04I *const *) &a->mUnk_494;
     if (p != 0) {
@@ -64,11 +64,11 @@ static inline s32 func_02093a2c_inline(Unk020b2bfc *r, u32 n) {
     return ((u64) ((a & 0xffff0000) | (r->mUnk_04 >> 16)) * n) >> 32;
 }
 
-s32 func_02094288(Unk02092d04 *a, Vec3 *b) {
+s32 func_02094288(Yakumono *a, Vec3 *b) {
     return b->z < a->mUnk_4fc;
 }
 
-void func_02094104(Unk02092d04 *a) {
+void func_02094104(Yakumono *a) {
     s32 i;
     s32 j;
     s32 z;
@@ -111,7 +111,7 @@ void func_02094104(Unk02092d04 *a) {
     }
 }
 
-static inline void *func_02093ec8_inline(Unk02092d04 *a) {
+static inline void *func_02093ec8_inline(Yakumono *a) {
     MapMgr *d = data_020f44bc;
     Vec3 *v = a->vfunc_08();
     s32 i;
@@ -125,7 +125,7 @@ static inline void *func_02093ec8_inline(Unk02092d04 *a) {
     return 0;
 }
 
-void func_02093ec8(Unk02092d04 *a) {
+void func_02093ec8(Yakumono *a) {
     Unk020935ecB *r9;
     s32 i;
     s32 k;
@@ -188,12 +188,12 @@ void func_02093ec8(Unk02092d04 *a) {
     a->mUnk_4f3 = 1;
 }
 
-void Unk02092d04::func_02002430() {
+void Yakumono::func_02002430() {
     mUnk_3fc = 0;
     mUnk_400 = 0;
 }
 
-void func_02093e28(Unk02092d04 *a) {
+void func_02093e28(Yakumono *a) {
     s32 i;
     if (a->mUnk_50c == 1 && a->mUnk_494 != 0 && a->mUnk_490 != 0) {
         if (func_02093e28_inline(a) != 0) {
@@ -208,7 +208,7 @@ void func_02093e28(Unk02092d04 *a) {
     }
 }
 
-Vec3 Unk02092d04::func_02002504(s32 a) {
+Vec3 Yakumono::func_02002504(s32 a) {
     Vec3 v;
     Unk02092d04I *p;
     v.z = 0;
@@ -241,7 +241,7 @@ Vec3 Unk02092d04::func_02002504(s32 a) {
 // non-matching: size: the pool word of the +0x60dc offset and the 0x1340 stride are loaded before the outer
 // loop where the other loads them after the test of the halfword at +0x5e4; the move into r10 follows the clear of
 // r9; 4 bytes smaller
-s32 func_02093c1c(Unk02092d04 *a) {
+s32 func_02093c1c(Yakumono *a) {
     s32 i;
     s32 j;
     for (i = 0; i < 4; i++) {
@@ -274,7 +274,7 @@ s32 func_02093c1c(Unk02092d04 *a) {
     return 0;
 }
 
-void func_02093a2c(Unk02092d04 *a) {
+void func_02093a2c(Yakumono *a) {
     s32 i;
     Billboard *p;
     if (func_02093818_inline(a) != 0) {
@@ -315,7 +315,7 @@ void func_02093a2c(Unk02092d04 *a) {
     }
 }
 
-void func_02093818(Unk02092d04 *a) {
+void func_02093818(Yakumono *a) {
     s32 i;
     if (func_02093818_inline(a) != 0 && (a->mUnk_418 & 0x400) != 0) {
         for (i = 0; i < 3; i++) {
@@ -337,7 +337,7 @@ void func_02093818(Unk02092d04 *a) {
     }
 }
 
-void func_020937bc(Unk02092d04 *a) {
+void func_020937bc(Yakumono *a) {
     s32 i;
     if (func_02093818_inline(a) != 0) {
         for (i = 0; i < 3; i++) {
@@ -348,7 +348,7 @@ void func_020937bc(Unk02092d04 *a) {
     }
 }
 
-void func_02093704(Unk02092d04 *a, s32 b) {
+void func_02093704(Yakumono *a, s32 b) {
     Unk020194b0 *p;
     if (b == -1) {
         return;
@@ -363,7 +363,7 @@ void func_02093704(Unk02092d04 *a, s32 b) {
     }
 }
 
-void func_020936cc(Unk02092d04 *a, s32 b) {
+void func_020936cc(Yakumono *a, s32 b) {
     if (b < 200) {
         ((UnkStruct_020b7ac8 *) &a->mUnk_4d0)->func_v2(b);
     } else {
@@ -371,14 +371,14 @@ void func_020936cc(Unk02092d04 *a, s32 b) {
     }
 }
 
-void func_02093698(Unk02092d04 *a, s32 b) {
+void func_02093698(Yakumono *a, s32 b) {
     ((UnkStruct_020b7ac8 *) &a->mUnk_4d0)->func_v4(b);
     func_020a60cc(&a->mUnk_4f0, b);
 }
 
 // non-matching: size: the product (x - 200) * 127 * 10000 is one multiply by a single pool word where the other has
 // mov r0, #127, a multiply, and a second multiply by a pool word of 10000; 8 bytes smaller
-void func_020935ec(Unk02092d04 *a) {
+void func_020935ec(Yakumono *a) {
     Unk02040018F q = func_020567c4(&a->UnkStruct_020e421c::mUnk_00, a->vfunc_08());
     s32 x = q.mUnk_00 - 128;
     s32 y;

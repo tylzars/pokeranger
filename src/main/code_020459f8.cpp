@@ -3,9 +3,9 @@
 
 #pragma thumb off
 
-void UnkStruct_02046e18::func_v2(s32 a) {}
+void TPTarget::func_v2(s32 a) {}
 
-s32 UnkStruct_02046e18::func_v3() {
+s32 TPTarget::func_v3() {
     return 0;
 }
 

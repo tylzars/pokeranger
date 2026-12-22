@@ -47,7 +47,7 @@ void func_0209248c(Billboard *a, s32 b, s32 c) {
     func_0200702c(a, &v);
 }
 
-void Unk02092d04::vfunc_0c() {
+void Yakumono::vfunc_0c() {
     s32 r6;
     s32 i;
     s32 f;
@@ -81,7 +81,7 @@ void Unk02092d04::vfunc_0c() {
 
 // non-matching: size: the pool load of the member offset and its add into r0 sit between the field copies at
 // +0x78..+0x88 where mine places them at +0xd0; the multiply at +0x9c writes r2 where r1; 8 bytes smaller
-void func_020922dc(Unk02092d04 *a) {
+void func_020922dc(Yakumono *a) {
     s32 r5;
     s32 r1;
     if (func_020043d8((UnkStruct_020346f0 *) a) != 0) {
@@ -110,7 +110,7 @@ void func_020922dc(Unk02092d04 *a) {
     }
 }
 
-Unk02092d04L *func_02092260(Unk02092d04 *a, s32 b) {
+Unk02092d04L *func_02092260(Yakumono *a, s32 b) {
     s32 i;
     Unk020f4734C *v1;
     s32 j;
@@ -127,7 +127,7 @@ Unk02092d04L *func_02092260(Unk02092d04 *a, s32 b) {
     return 0;
 }
 
-s32 Unk02092d04::func_02002324(s32 a, u32 b, s32 c) {
+s32 Yakumono::func_02002324(s32 a, u32 b, s32 c) {
     s32 r = -1;
     s32 i;
     if (mUnk_50c != 1) {

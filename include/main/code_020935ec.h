@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02092d04;
+struct Yakumono;
 struct Unk020f398cD;
 
 struct Unk020935ecD {
@@ -28,18 +28,18 @@ struct Unk020935ecB {
     /* 10 */ Unk020935ecC *mUnk_10;
 };
 
-s32 func_02094288(Unk02092d04 *a, Vec3 *b);
-void func_02094104(Unk02092d04 *a);
-void func_02093ec8(Unk02092d04 *a);
-void func_02093e28(Unk02092d04 *a);
-s32 func_02093c1c(Unk02092d04 *a);
-void func_02093a2c(Unk02092d04 *a);
-void func_02093818(Unk02092d04 *a);
-void func_020937bc(Unk02092d04 *a);
-void func_02093704(Unk02092d04 *a, s32 b);
-void func_020936cc(Unk02092d04 *a, s32 b);
-void func_02093698(Unk02092d04 *a, s32 b);
-void func_020935ec(Unk02092d04 *a);
+s32 func_02094288(Yakumono *a, Vec3 *b);
+void func_02094104(Yakumono *a);
+void func_02093ec8(Yakumono *a);
+void func_02093e28(Yakumono *a);
+s32 func_02093c1c(Yakumono *a);
+void func_02093a2c(Yakumono *a);
+void func_02093818(Yakumono *a);
+void func_020937bc(Yakumono *a);
+void func_02093704(Yakumono *a, s32 b);
+void func_020936cc(Yakumono *a, s32 b);
+void func_02093698(Yakumono *a, s32 b);
+void func_020935ec(Yakumono *a);
 
 typedef struct Unk020f398cE {
     /* 00 */ u8 pad_00[0xc];

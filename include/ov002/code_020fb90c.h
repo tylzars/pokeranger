@@ -343,7 +343,7 @@ struct Unk020fb90c {
     /* 48a */ u16 mUnk_48a;
     /* 48c */ Unk020fb90cB mUnk_48c[6];
     /* 4d4 */ s32 mUnk_4d4;
-    /* 4d8 */ Unk02092d04 *mUnk_4d8;
+    /* 4d8 */ Yakumono *mUnk_4d8;
     /* 4dc */ u8 mUnk_4dc;
     /* 4dd */ u8 mUnk_4dd;
     /* 4de */ u8 mUnk_4de;

@@ -164,7 +164,7 @@ s32 func_02002fa4(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_0c = c->z;
             s.mUnk_10 = 0;
             s.mUnk_12 = -1;
-            r = (Unk02040018G *) new (func_020038b0(data_020f1884)) Unk02092d04(&s, (Unk02040018E *) o);
+            r = (Unk02040018G *) new (func_020038b0(data_020f1884)) Yakumono(&s, (Unk02040018E *) o);
             if (h != 0) {
                 r->mUnk_478 = h;
             }

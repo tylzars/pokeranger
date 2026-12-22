@@ -24,12 +24,12 @@
 #include "ov002/code_020ff9c8.h"
 
 s32 func_ov002_0210a5c8(ModeField *a, s32 b, s32 c) {
-    func_02045ae8((UnkStruct_02045bc0 *) ((u8 *) a + 0x34), b, c);
+    func_02045ae8((TPTargetMgr *) ((u8 *) a + 0x34), b, c);
     return 1;
 }
 
 s32 func_ov002_0210a5d8(ModeField *a, s32 b, u8 c) {
-    func_02045af8((UnkStruct_02045bc0 *) ((u8 *) a + 0x34), b, c);
+    func_02045af8((TPTargetMgr *) ((u8 *) a + 0x34), b, c);
     return 1;
 }
 
@@ -146,6 +146,6 @@ void func_ov002_0210a858(ModeField *a) {
     if (*p != 0) {
         func_ov002_021000ac(*p);
     }
-    func_02045b4c((UnkStruct_02045bc0 *) ((u8 *) a + 0x34));
+    func_02045b4c((TPTargetMgr *) ((u8 *) a + 0x34));
     ((UnkStruct_02063c04 *) ((u8 *) a + 0xb38c))->func_02063f3c();
 }

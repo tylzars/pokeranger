@@ -177,8 +177,8 @@ s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
         }
         if (x == 0) {
             if (d == 0 && u == 0) {
-                if (func_02045a9c(OFFSET_PTR(UnkStruct_02045bc0, a, 0x34), *(&data_020f18ac->mUnk_56e8 + p->mUnk_0c),
-                                  5) != 0 &&
+                if (func_02045a9c(OFFSET_PTR(TPTargetMgr, a, 0x34), *(&data_020f18ac->mUnk_56e8 + p->mUnk_0c), 5) !=
+                        0 &&
                     s == 0) {
                     w = data_020f44bc;
                     if (w->mUnk_6f18 != 0) {
@@ -193,8 +193,7 @@ s32 func_ov002_02109f14(ModeField *a, s32 b, Unk02108820C *c, Unk02108820B *d) {
                     }
                 }
             }
-            if (func_02045a9c(OFFSET_PTR(UnkStruct_02045bc0, a, 0x34), *(&data_020f18ac->mUnk_56e8 + p->mUnk_0c), 5) !=
-                0) {
+            if (func_02045a9c(OFFSET_PTR(TPTargetMgr, a, 0x34), *(&data_020f18ac->mUnk_56e8 + p->mUnk_0c), 5) != 0) {
                 func_ov002_02108e14(p, 0);
             }
             g3 = 0;

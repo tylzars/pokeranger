@@ -8,7 +8,7 @@ struct Unk02014c24;
 struct Unk02014c24M;
 struct Unk0201a5c8;
 struct Unk0201b174;
-struct Unk02092d04;
+struct Yakumono;
 struct Unk020f18b4B;
 class Character;
 
@@ -92,7 +92,7 @@ typedef struct Unk020f18b4 {
 void func_0201a7d8(Unk020f18b4 *a);
 s32 func_0201a8a8(Unk020f18b4 *a, s32 b, s32 c, s32 d);
 s32 func_0201a904(Unk020f18b4 *a, s32 b, s32 c, u8 *d, u8 *e, u8 *f);
-s32 func_0201a92c(Unk020f18b4 *a, Unk02092d04 *b);
+s32 func_0201a92c(Unk020f18b4 *a, Yakumono *b);
 s32 func_0201aa88(Unk020f18b4 *a, Character *b);
 s32 func_0201abe4(Unk020f18b4 *a, Character *b);
 s32 func_0201ad40(Unk020f18b4 *a, Unk02003260A *b);

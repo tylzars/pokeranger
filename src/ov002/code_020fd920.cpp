@@ -125,25 +125,25 @@ Vec3 func_ov002_020fdbd0(Unk02040018E *a, Vec3 *b) {
     return v1;
 }
 
-Vec3 func_ov002_020fdb98(UnkStruct_020346f0 *a, Unk02092d04 *b) {
+Vec3 func_ov002_020fdb98(UnkStruct_020346f0 *a, Yakumono *b) {
     a->vfunc_51();
     Vec3 t = func_02090f98(b, a);
     return t;
 }
 
-void func_ov002_020fdb90(Unk02092d04 *a, Character *b) {
+void func_ov002_020fdb90(Yakumono *a, Character *b) {
     func_02090f38(a, b);
 }
 
-s32 func_ov002_020fdb88(Unk02092d04 *a) {
+s32 func_ov002_020fdb88(Yakumono *a) {
     return func_02090f2c(a);
 }
 
-void func_ov002_020fdb80(Unk02092d04 *a, Character *b) {
+void func_ov002_020fdb80(Yakumono *a, Character *b) {
     func_02090eb8(a, b);
 }
 
-void func_ov002_020fdb6c(UnkStruct_020346f0 *a, Unk02092d04 *b) {
+void func_ov002_020fdb6c(UnkStruct_020346f0 *a, Yakumono *b) {
     a->vfunc_52();
     func_02090e88(b);
 }

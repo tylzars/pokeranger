@@ -55,7 +55,7 @@ CharacterHandleKey::~CharacterHandleKey() {
     mUnk_04 = 0;
 }
 
-s32 UnkStruct_02046e18::func_v70(s32 a, s32 b) {
+s32 TPTarget::func_v70(s32 a, s32 b) {
     return 0;
 }
 
@@ -74,7 +74,7 @@ ScriptControlWait::~ScriptControlWait() {}
 
 ControlWait::~ControlWait() {}
 
-UnkStruct_02005c68::~UnkStruct_02005c68() {}
+TPTargetCharacter::~TPTargetCharacter() {}
 
 u8 *func_02005c60() {
     return data_020dc6d4;

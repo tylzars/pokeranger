@@ -50,7 +50,7 @@ Unk02040018G *func_020400c8(UnkStruct_020346f0 *a, int b, Vec3 *c) {
     s.mUnk_0c = c->z;
     s.mUnk_10 = x->vfunc_11();
     s.mUnk_12 = x->vfunc_10();
-    Unk02040018G *r = (Unk02040018G *) new (func_020038b0(data_020f1884)) Unk02092d04(&s, x->mUnk_2f8);
+    Unk02040018G *r = (Unk02040018G *) new (func_020038b0(data_020f1884)) Yakumono(&s, x->mUnk_2f8);
     func_02058c0c(x->mUnk_2f8->mUnk_19e4, (Unk02003260A *) r, x->mUnk_4ac);
     r->mUnk_478 = x->mUnk_478;
     return r;

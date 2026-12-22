@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk020346f0D;
-class UnkStruct_02046e18;
+class TPTarget;
 
 struct Unk02003260A;
 
@@ -44,10 +44,10 @@ public:
     /* 7c */ u8 pad_7c[0x10];
 };
 
-class UnkStruct_02045bc0 {
+class TPTargetMgr {
 public:
-    UnkStruct_02045bc0();
-    virtual ~UnkStruct_02045bc0();
+    TPTargetMgr();
+    virtual ~TPTargetMgr();
     virtual void vfunc_2(s32 a);
     virtual void vfunc_3();
     virtual void vfunc_4(s32 a);
@@ -64,6 +64,6 @@ public:
 
     void func_02045bc0(s32 a);
 
-    /* 04 */ UnkStruct_02046e18 *mUnk_04;
+    /* 04 */ TPTarget *mUnk_04;
     /* 08 */ UnkStruct_02046c30 mUnk_08[1];
 };

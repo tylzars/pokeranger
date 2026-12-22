@@ -65,7 +65,7 @@ class Character : public CharacterHandleKey,
                   public CollCommon,
                   public UnkStruct_020e421c,
                   public UnkStruct_020e423c,
-                  public UnkStruct_02005c68 {
+                  public TPTargetCharacter {
 public:
     static void operator delete(void *a) {}
     Character(Unk02040018E *b);

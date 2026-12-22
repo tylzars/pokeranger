@@ -96,17 +96,17 @@ s32 func_02002538() {
     return 1;
 }
 
-void UnkStruct_02046e18::vfunc_14() {}
+void TPTarget::vfunc_14() {}
 
-s32 UnkStruct_02046e18::func_v4(s32 a, s32 b) {
+s32 TPTarget::func_v4(s32 a, s32 b) {
     return 0;
 }
 
-s32 UnkStruct_02005c68::func_v3() {
+s32 TPTargetCharacter::func_v3() {
     return mUnk_28;
 }
 
-void UnkStruct_02005c68::func_v2(s32 a) {
+void TPTargetCharacter::func_v2(s32 a) {
     mUnk_28 = a;
 }
 

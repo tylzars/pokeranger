@@ -281,7 +281,7 @@ s32 func_0201aa88(Unk020f18b4 *a, Character *b) {
     return 0;
 }
 
-s32 func_0201a92c(Unk020f18b4 *a, Unk02092d04 *b) {
+s32 func_0201a92c(Unk020f18b4 *a, Yakumono *b) {
     s32 i;
     s32 z0 = 0;
     s32 z1 = 0;

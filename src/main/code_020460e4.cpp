@@ -15,7 +15,7 @@ struct Unk020460e4W : Unk020346f0D {
     ~Unk020460e4W() {}
 };
 
-int func_020460e4(UnkStruct_02045bc0 *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u8 g, u8 h) {
+int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u8 g, u8 h) {
     s32 r4 = 0;
     Unk020460e4W s2;
     Unk020460e4W t2;

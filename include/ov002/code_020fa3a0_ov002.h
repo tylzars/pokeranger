@@ -29,7 +29,7 @@ struct Unk020fae10F {
 
 extern Unk020fae10F data_ov002_0210c4e4;
 
-class UnkStruct_020fa8f8 : public UnkStruct_02046e18 {
+class UnkStruct_020fa8f8 : public TPTarget {
 public:
     UnkStruct_020fa8f8();
     virtual ~UnkStruct_020fa8f8();

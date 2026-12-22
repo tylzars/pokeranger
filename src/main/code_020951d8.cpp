@@ -40,13 +40,13 @@ void func_020951d8(Unk02092d04B *a, s32 b) {
     }
 }
 
-void func_02095240(Unk02092d04B *a, s32 b, s32 c, Unk02092d04 *d) {
+void func_02095240(Unk02092d04B *a, s32 b, s32 c, Yakumono *d) {
     func_02095940(a->mUnk_00, b);
     a->mUnk_00[b].mUnk_00 = (Unk02095940B *) c;
     func_020953ec(a, &a->mUnk_00[b], d);
 }
 
-void func_02095264(Unk02092d04B *a, Unk02092d04 *b, int c) {
+void func_02095264(Unk02092d04B *a, Yakumono *b, int c) {
     func_020953ec(a, &a->mUnk_00[0], b);
     if (c == 0) {
         func_020953ec(a, &a->mUnk_00[1], b);
@@ -102,7 +102,7 @@ void func_02095264(Unk02092d04B *a, Unk02092d04 *b, int c) {
     }
 }
 
-void func_020953ec(Unk02092d04B *a, Unk02095940 *b, Unk02092d04 *c) {
+void func_020953ec(Unk02092d04B *a, Unk02095940 *b, Yakumono *c) {
     if (b->mUnk_00 == 0) {
         return;
     }
@@ -255,7 +255,7 @@ void func_02095738(Unk02092d04B *a, Unk02092d04C *b) {
     }
 }
 
-void func_02095758(Unk02092d04B *a, Unk02092d04 *b, u32 c) {
+void func_02095758(Unk02092d04B *a, Yakumono *b, u32 c) {
     Vec3 v = *b->vfunc_08();
     Vec3 u = func_02091d78(b);
     Unk0206a318C e;

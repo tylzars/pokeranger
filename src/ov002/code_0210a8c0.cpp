@@ -92,7 +92,7 @@ UnkStruct_0201e8d0B *ModeField::func_v118() {
     s32 f = 0;
     Unk02014c24 *r4;
     s32 r6;
-    func_02045b7c(OFFSET_PTR(UnkStruct_02045bc0, this, 0x34));
+    func_02045b7c(OFFSET_PTR(TPTargetMgr, this, 0x34));
     if (mUnk_bf90 == 0) {
         return 0;
     }

@@ -49,10 +49,10 @@ public:
     virtual void func_v9();
 };
 
-class UnkStruct_02005c68 : public UnkStruct_02046e18 {
+class TPTargetCharacter : public TPTarget {
 public:
-    UnkStruct_02005c68();
-    virtual ~UnkStruct_02005c68();
+    TPTargetCharacter();
+    virtual ~TPTargetCharacter();
     virtual void func_v2(s32 a);
     virtual s32 func_v3();
 

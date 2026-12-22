@@ -34,10 +34,10 @@ static inline int func_02092a58_inline(s32 a) {
     return 0;
 }
 
-void func_02092c24(Unk02092d04 *a) {
+void func_02092c24(Yakumono *a) {
     Unk0206549cB *l;
     Unk0206549c *p;
-    Unk02092d04 *z;
+    Yakumono *z;
     if ((a->mUnk_418 & 3) == 0) {
         return;
     }
@@ -52,7 +52,7 @@ void func_02092c24(Unk02092d04 *a) {
     for (p = l->mUnk_00; p != 0; p = func_020655d8(p)) {
         if ((p->mUnk_44 & 1) != 0) {
             if ((p->mUnk_45 & 8) != 0) {
-                if (((func_02007818(&p->mUnk_2c) != 0) ? ((Unk02092d04 *) p->mUnk_2c.mUnk_00) : (z)) != a) {
+                if (((func_02007818(&p->mUnk_2c) != 0) ? ((Yakumono *) p->mUnk_2c.mUnk_00) : (z)) != a) {
                     func_02064e58((CollCommon *) ((u8 *) a + 0x2b8));
                     if (func_01ffea60(p, &a->CollCommon::mUnk_08) != 0) {
                         func_02065610(p, (UnkStruct_02007bc4 *) a);
@@ -64,7 +64,7 @@ void func_02092c24(Unk02092d04 *a) {
     }
 }
 
-void Unk02092d04::func_020045d4() {
+void Yakumono::func_020045d4() {
     if (mUnk_494 != 0 && mUnk_494->mUnk_14 != 0 && mUnk_50c == 1 && func_020043d8((UnkStruct_020346f0 *) this) == 0) {
         return;
     }
@@ -108,7 +108,7 @@ void Unk02092d04::func_020045d4() {
 
 // non-matching: frame, regs, order: push at +0x0: {r4, r5, r6, r7, lr} vs {r4, r5, r6, r7, r8, lr}; sub sp at +0x4: #28
 // vs #24; at +0x5c: ldrh #136 then ldrh #12 vs ldrh #12 then ldrh #136; 117 words differ (first +0x0)
-void Unk02092d04::func_0200455c() {
+void Yakumono::func_0200455c() {
     s32 t;
     s32 i;
     Vec3 w;

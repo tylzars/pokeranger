@@ -47,7 +47,7 @@ void MapSpecialDragonFire::func_0205d254(s32 a) {
                 if (func_02007818(&mUnk_88[i]) != 0) {
                     Unk02003260G *g = &mUnk_88[i];
                     Unk02003260A *o = func_02007818(g) != 0 ? g->mUnk_00 : z;
-                    func_020914f8((Unk02092d04 *) o, 1, n);
+                    func_020914f8((Yakumono *) o, 1, n);
                 }
             }
         }
@@ -449,7 +449,7 @@ UnkStruct_020346f0 *MapSpecialEnemybaseSensor::func_0205c7c8(UnkStruct_020346f0 
     if (a != 0) {
         a->vfunc_1();
     }
-    t = (UnkStruct_020346f0 *) ::new (func_020038b0(data_020f1884)) Unk02092d04(&s, mUnk_08);
+    t = (UnkStruct_020346f0 *) ::new (func_020038b0(data_020f1884)) Yakumono(&s, mUnk_08);
     t->mUnk_478 = v1;
     func_02058c0c(k, (Unk02003260A *) t, s.mUnk_12);
     return t;
@@ -489,14 +489,14 @@ void MapSpecialEnemybaseSensor::func_0205c70c(s32 a, s32 b) {
                 r4 = func_0205c7c8(r4, t);
             }
             if (u != 0) {
-                func_020914e4((Unk02092d04 *) r4, u);
+                func_020914e4((Yakumono *) r4, u);
             }
         }
         r4 = v3;
     }
 }
 
-s32 Unk02092d04::func_020022a4() {
+s32 Yakumono::func_020022a4() {
     return mUnk_48c;
 }
 
@@ -810,7 +810,7 @@ UnkStruct_020346f0 *func_0205bea8(Unk02040018E *a, Vec3 *b) {
     s.mUnk_0c = b->z;
     s.mUnk_10 = 0;
     s.mUnk_12 = -1;
-    o = (UnkStruct_020346f0 *) new (func_020038b0(data_020f1884)) Unk02092d04(&s, a);
+    o = (UnkStruct_020346f0 *) new (func_020038b0(data_020f1884)) Yakumono(&s, a);
     o->mUnk_2fc = 1;
     o->mUnk_418 |= 0x80000;
     o->mUnk_418 |= 0x200000;

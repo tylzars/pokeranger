@@ -3,6 +3,6 @@
 
 #pragma thumb off
 
-BOOL func_020942a0(Unk02092d04 *p) {
+BOOL func_020942a0(Yakumono *p) {
     return p->mUnk_4f8 != 0;
 }

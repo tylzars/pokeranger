@@ -39,7 +39,7 @@ inline CharacterHandleKey::CharacterHandleKey() {
     }
 }
 
-inline UnkStruct_02005c68::UnkStruct_02005c68() {
+inline TPTargetCharacter::TPTargetCharacter() {
     mUnk_28 = 0;
 }
 
