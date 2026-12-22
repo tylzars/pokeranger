@@ -36,7 +36,7 @@ void func_020b6494(Unk020b6494 *handle) {
 
 #pragma thumb off
 
-Unk02007558 *func_020b6480(Unk02007558 *handle) {
+Unk020b6494 *func_020b6480(Unk020b6494 *handle) {
     func_020b6468(handle);
     return handle;
 }
@@ -44,9 +44,9 @@ Unk02007558 *func_020b6480(Unk02007558 *handle) {
 
 #pragma thumb off
 
-void func_020b6468(Unk02007558 *handle) {
-    func_020b641c((Unk020b6494 *) handle);
-    func_020b63d0((Unk020b6494 *) handle);
+void func_020b6468(Unk020b6494 *handle) {
+    func_020b641c(handle);
+    func_020b63d0(handle);
 }
 #pragma thumb on
 
@@ -106,7 +106,7 @@ u32 func_020b62ac(Unk020b62ac *handle, u32 textureSize, u32 paletteSize) {
             paletteSize = 0x80;
         }
     }
-    func_020b6468((Unk02007558 *) handle);
+    func_020b6468(handle);
     if (textureSize != 0 && handle->mUnk_04 == NULL) {
         if ((handle->mUnk_00 & 1) != 0) {
             ref = func_020b5958(data_020f5004, textureSize);

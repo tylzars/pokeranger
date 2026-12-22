@@ -116,7 +116,7 @@ inline Billboard::Billboard() {
 
 inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
-    func_020b6480((Unk02007558 *) &mUnk_3c);
+    func_020b6480(&mUnk_3c);
 }
 
 void func_ov013_02106f20(u32 a) {
@@ -246,7 +246,7 @@ static Unk0210570cB data_ov013_02107c18[54] = {
     {0, 4, 0, 0},       {1, 4, 4096, 4096}, {0, 4, 0, 0},       {6, 0, 0, 0},
 };
 
-static UnkStruct_020e89dc data_ov013_0210718c[] = {{0, "font10x11.dat", (s32) "ptbl10x11.dat", 0x0a, 0x0e}};
+static UnkStruct_020e89dc data_ov013_0210718c[] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
 
 static Unk0210570cB *data_ov013_02107260[] = {
     data_ov013_02107778, data_ov013_021078d4, data_ov013_02107c18,
@@ -267,7 +267,7 @@ static inline s32 func_ov013_02100398_inline2(FSFile *f) {
 static inline Unk020f4fd0 *func_ov013_02100398_inline() {
     FSFile f;
     u32 n;
-    s32 s;
+    const char *s;
     const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -296,7 +296,7 @@ static inline Unk020f4fd0 *func_ov013_02100398_inline() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -3572,7 +3572,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
             s32 g = 0;
             if (mUnk_b5b0 == 0) {
                 mUnk_b5b0 = new UnkStruct_0208e818B;
-                func_0208e818(mUnk_b5b0, (s32) "mainmenu/icon_haishin.dat");
+                func_0208e818(mUnk_b5b0, "mainmenu/icon_haishin.dat");
                 func_02029f10(&mUnk_b5b0->mUnk_0e00, 24, -0x20);
                 func_02029f5c(&mUnk_b5b0->mUnk_0e00, 0);
                 func_0208e6e0(mUnk_b5b0, 22, 21);

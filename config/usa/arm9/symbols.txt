@@ -1478,7 +1478,7 @@ _Z13func_020292a0P11Unk020f1984 kind:function(arm,size=0x88) addr:0x020292a0
 _Z13func_02029328P11Unk020f1984 kind:function(arm,size=0x2c) addr:0x02029328
 _Z13func_02029354P11Unk020f1984 kind:function(arm,size=0x2c) addr:0x02029354
 _ZN7ObjBase13func_02029380EPh kind:function(arm,size=0x10) addr:0x02029380
-_ZN7ObjBase13func_02029390EPKv kind:function(arm,size=0xa4) addr:0x02029390
+_ZN7ObjBase13func_02029390EPKc kind:function(arm,size=0xa4) addr:0x02029390
 _ZN7ObjBaseD2Ev kind:function(arm,size=0x50) addr:0x02029434
 _ZN7ObjBaseD0Ev kind:function(arm,size=0x58) addr:0x02029484
 _ZN7ObjBaseD1Ev kind:function(arm,size=0x50) addr:0x020294dc
@@ -2993,7 +2993,7 @@ _ZN18UnkStruct_02064648C1Ev kind:function(thumb,size=0x10) addr:0x02064678
 _Z13func_02064688P11Unk02064694j kind:function(thumb,size=0xc) addr:0x02064688
 _Z19FindDataEntryByNameP11Unk02064694PKc kind:function(thumb,size=0xc) addr:0x02064694
 _Z15DestroyDataFileP11Unk020646a0 kind:function(thumb,size=0x12) addr:0x020646a0
-_Z13func_020646b4P11Unk0206450cPKv kind:function(thumb,size=0x86) addr:0x020646b4
+_Z13func_020646b4P11Unk0206450cPKc kind:function(thumb,size=0x86) addr:0x020646b4
 _Z17InitEmptyDataFileP11Unk0206450cji kind:function(thumb,size=0x40) addr:0x0206473c
 _Z18InitLoadedDataFileP11Unk0206450cPKc kind:function(thumb,size=0xa8) addr:0x0206477c
 _Z17GetLastEffectFileP15EffectFileCache kind:function(thumb,size=0x14) addr:0x02064824
@@ -3979,7 +3979,7 @@ _ZN13CursorObjBaseC1Ehiiiij kind:function(thumb,size=0x58) addr:0x0208e640
 _ZN13CursorObjBaseC1Ej kind:function(thumb,size=0x48) addr:0x0208e698
 _Z13func_0208e6e0P18UnkStruct_0208e818ss kind:function(thumb,size=0x14) addr:0x0208e6e0
 _Z13func_0208e6f4P18UnkStruct_0208e818 kind:function(thumb,size=0x124) addr:0x0208e6f4
-_Z13func_0208e818P18UnkStruct_0208e818i kind:function(thumb,size=0xa4) addr:0x0208e818
+_Z13func_0208e818P18UnkStruct_0208e818PKc kind:function(thumb,size=0xa4) addr:0x0208e818
 _Z13func_0208e8bcP18UnkStruct_0208eebc kind:function(thumb,size=0x2c) addr:0x0208e8bc
 _Z13func_0208e8e8P18UnkStruct_0208eebc kind:function(thumb,size=0x28) addr:0x0208e8e8
 _Z13func_0208e910P18UnkStruct_0208eebc kind:function(thumb,size=0x28) addr:0x0208e910
@@ -4175,8 +4175,8 @@ _Z18NopMapObjectRecordPv kind:function(thumb,size=0x2) addr:0x02095ab4
 _Z13func_02095ab8Ph kind:function(thumb,size=0x20) addr:0x02095ab8
 _Z13func_02095ad8Ph kind:function(thumb,size=0x2c) addr:0x02095ad8
 _Z19InitMapObjectRecordPv kind:function(thumb,size=0x10) addr:0x02095b04
-_Z19NopBlockHeapWrapperP11Unk020b51f8 kind:function(arm,size=0xc) addr:0x02095b14
-_Z13func_02095b20P11Unk020b51f8j kind:function(arm,size=0x34) addr:0x02095b20
+_Z19NopBlockHeapWrapperP9BlockHeap kind:function(arm,size=0xc) addr:0x02095b14
+_Z13func_02095b20P9BlockHeapj kind:function(arm,size=0x34) addr:0x02095b20
 _Z18FreeCharsVramBlockP11Unk02095b54PP12Unk020b5214B kind:function(arm,size=0x48) addr:0x02095b54
 _Z13func_02095b9cP11Unk02095b54jj kind:function(arm,size=0xac) addr:0x02095b9c
 _Z13func_02095c48P11Unk02095b54j kind:function(arm,size=0xd8) addr:0x02095c48
@@ -5065,7 +5065,7 @@ _Z13func_020b4fb0P11Unk020b4f84PKcz kind:function(thumb,size=0x4c) addr:0x020b4f
 _Z16RelocateDataFileP11Unk020b4f84 kind:function(thumb,size=0x126) addr:0x020b4ffc
 _Z13func_020b5124P11Unk020b4f84 kind:function(thumb,size=0x22) addr:0x020b5124
 _Z13func_020b5148P11Unk020b4f84PKvj kind:function(thumb,size=0xb0) addr:0x020b5148
-_Z12NopBlockHeapP11Unk020b51f8 kind:function(arm,size=0x1c) addr:0x020b51f8
+_Z12NopBlockHeapP9BlockHeap kind:function(arm,size=0x1c) addr:0x020b51f8
 _Z21AllocHeapBlockFromEndP9BlockHeapP12Unk020b5214Bjj kind:function(arm,size=0x140) addr:0x020b5214
 _Z23AllocHeapBlockFromStartP9BlockHeapP12Unk020b5214Bjj kind:function(arm,size=0x168) addr:0x020b5354
 _Z15RemoveHeapBlockP12Unk020b5214B kind:function(arm,size=0x48) addr:0x020b54bc
@@ -5083,23 +5083,23 @@ _ZN11Unk020b5504D1Ev kind:function(arm,size=0x44) addr:0x020b5a14
 _ZN11Unk020b5504C1Ev kind:function(arm,size=0x150) addr:0x020b5a58
 _Z15DestructVramRefP12Unk020b5504B kind:function(arm,size=0x34) addr:0x020b5ba8
 _Z16ConstructVramRefP12Unk020b5504B kind:function(arm,size=0x10) addr:0x020b5bdc
-_Z13func_020b5becP11Unk020b60f8ij kind:function(arm,size=0x48) addr:0x020b5bec
-_Z13func_020b5c34P11Unk020b60f8iijP12Unk020b60f8Bi kind:function(arm,size=0x58) addr:0x020b5c34
-_Z13func_020b5c8cP11Unk020b60f8ij kind:function(arm,size=0xbc) addr:0x020b5c8c
-_Z13func_020b5d48P11Unk020b60f8iijP12Unk020b60f8Bi kind:function(arm,size=0xbc) addr:0x020b5d48
-_Z13func_020b5e04P11Unk020b60f8ij kind:function(arm,size=0xbc) addr:0x020b5e04
-_Z13func_020b5ec0P11Unk020b60f8iijP12Unk020b60f8Bi kind:function(arm,size=0xbc) addr:0x020b5ec0
-_Z13func_020b5f7cP11Unk020b60f8ij kind:function(arm,size=0x50) addr:0x020b5f7c
-_Z13func_020b5fccP11Unk020b60f8iijP12Unk020b60f8Bi kind:function(arm,size=0x70) addr:0x020b5fcc
-_Z13func_020b603cP11Unk020b6494P12Unk020b5504Bij kind:function(arm,size=0xbc) addr:0x020b603c
-_Z13func_020b60f8P11Unk020b60f8P12Unk020b5504BiijP12Unk020b60f8Bi kind:function(arm,size=0x1b4) addr:0x020b60f8
+_Z13func_020b5becP11Unk020b6494PKvj kind:function(arm,size=0x48) addr:0x020b5bec
+_Z13func_020b5c34P11Unk020b6494iPKvjP12Unk020b60f8Bi kind:function(arm,size=0x58) addr:0x020b5c34
+_Z13func_020b5c8cP11Unk020b6494PKvj kind:function(arm,size=0xbc) addr:0x020b5c8c
+_Z13func_020b5d48P11Unk020b6494iPKvjP12Unk020b60f8Bi kind:function(arm,size=0xbc) addr:0x020b5d48
+_Z13func_020b5e04P11Unk020b6494PKvj kind:function(arm,size=0xbc) addr:0x020b5e04
+_Z13func_020b5ec0P11Unk020b6494iPKvjP12Unk020b60f8Bi kind:function(arm,size=0xbc) addr:0x020b5ec0
+_Z13func_020b5f7cP11Unk020b6494PKvj kind:function(arm,size=0x50) addr:0x020b5f7c
+_Z13func_020b5fccP11Unk020b6494iPKvjP12Unk020b60f8Bi kind:function(arm,size=0x70) addr:0x020b5fcc
+_Z13func_020b603cP11Unk020b6494P12Unk020b5504BPKvj kind:function(arm,size=0xbc) addr:0x020b603c
+_Z13func_020b60f8P11Unk020b6494P12Unk020b5504BiPKvjP12Unk020b60f8Bi kind:function(arm,size=0x1b4) addr:0x020b60f8
 _Z13func_020b62acP11Unk020b62acjj kind:function(arm,size=0xf4) addr:0x020b62ac
 _Z13func_020b63a0P11Unk020b63a0 kind:function(arm,size=0x18) addr:0x020b63a0
 _Z13func_020b63b8P11Unk020b63a0 kind:function(arm,size=0x18) addr:0x020b63b8
 _Z13func_020b63d0P11Unk020b6494 kind:function(arm,size=0x4c) addr:0x020b63d0
 _Z13func_020b641cP11Unk020b6494 kind:function(arm,size=0x4c) addr:0x020b641c
-_Z13func_020b6468P11Unk02007558 kind:function(arm,size=0x18) addr:0x020b6468
-_Z13func_020b6480P11Unk02007558 kind:function(arm,size=0x14) addr:0x020b6480
+_Z13func_020b6468P11Unk020b6494 kind:function(arm,size=0x18) addr:0x020b6468
+_Z13func_020b6480P11Unk020b6494 kind:function(arm,size=0x14) addr:0x020b6480
 _Z13func_020b6494P11Unk020b6494 kind:function(arm,size=0x20) addr:0x020b6494
 _Z16RemoveVramRefUseP12Unk020b5504B kind:function(arm,size=0x18) addr:0x020b64b4
 _Z13func_020b64ccP12Unk020b5504B kind:function(arm,size=0x20) addr:0x020b64cc
@@ -7060,18 +7060,18 @@ data_020e7bcc kind:data(any) addr:0x020e7bcc
 _ZTV15MapWeatherSmoke kind:data(any) addr:0x020e7be8
 data_020e7bf0 kind:data(any) addr:0x020e7bf0
 gKomorebiBeams kind:data(any) addr:0x020e7c0c local
-@3438 kind:data(any) addr:0x020e7c6c local
-@3553 kind:data(any) addr:0x020e7c7c local
-@3715 kind:data(any) addr:0x020e7c94 local
-@3850 kind:data(any) addr:0x020e7ca8 local
-@4017 kind:data(any) addr:0x020e7cbc local
-@4018 kind:data(any) addr:0x020e7ccc local
-@4224 kind:data(any) addr:0x020e7ce0 local
-@4596 kind:data(any) addr:0x020e7cf0 local
-@4669 kind:data(any) addr:0x020e7d04 local
-@4670 kind:data(any) addr:0x020e7d0c local
-@4671 kind:data(any) addr:0x020e7d14 local
-@4672 kind:data(any) addr:0x020e7d1c local
+@3458 kind:data(any) addr:0x020e7c6c local
+@3573 kind:data(any) addr:0x020e7c7c local
+@3735 kind:data(any) addr:0x020e7c94 local
+@3870 kind:data(any) addr:0x020e7ca8 local
+@4037 kind:data(any) addr:0x020e7cbc local
+@4038 kind:data(any) addr:0x020e7ccc local
+@4244 kind:data(any) addr:0x020e7ce0 local
+@4616 kind:data(any) addr:0x020e7cf0 local
+@4689 kind:data(any) addr:0x020e7d04 local
+@4690 kind:data(any) addr:0x020e7d0c local
+@4691 kind:data(any) addr:0x020e7d14 local
+@4692 kind:data(any) addr:0x020e7d1c local
 _ZTI14InfoHpGaugeObj kind:data(any) addr:0x020e7d24
 data_020e7d30 kind:data(any) addr:0x020e7d30
 data_020e7d3c kind:data(any) addr:0x020e7d3c

@@ -82,7 +82,7 @@ static u32 data_ov005_020fd8d4[] = {0xce0006, 0xce0007, 0xce0008, 0xce0009, 0xce
 static Unk020fd6e4 data_ov005_020fd8f4[] = {
     {139, 162, 2}, {164, 169, 2}, {175, 189, 3}, {235, 258, 2}, {260, 265, 2}, {271, 285, 3},
 };
-static UnkStruct_020e89dc data_ov005_020fd780[] = {{0, "font10x11.dat", (s32) "ptbl10x11.dat", 10, 14}};
+static UnkStruct_020e89dc data_ov005_020fd780[] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
 static u32 data_ov005_020fd6c0[] = {0xce0010};
 static Unk020fd6e4 data_ov005_020fd6e4[] = {{175, 189, 3}, {271, 285, 3}};
 static u16 data_ov005_020fd760[] = {0x184, 0x196, 0x19c, 0x1a4, 0x1b6, 0x1bc, 0};
@@ -97,7 +97,7 @@ static inline u32 func_020fcac8_inline2(FSFile *f, s32 n) {
 }
 
 inline Billboard::Billboard() {
-    func_020b6494((Unk020b6494 *) &mUnk_3c);
+    func_020b6494(&mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
@@ -105,11 +105,11 @@ inline Billboard::Billboard() {
 
 inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
-    func_020b6480((Unk02007558 *) &mUnk_3c);
+    func_020b6480(&mUnk_3c);
 }
 
 inline Billboard::Billboard(Unk02007048B *b) {
-    func_020b6494((Unk020b6494 *) &mUnk_3c);
+    func_020b6494(&mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
@@ -764,8 +764,8 @@ void MenuNameselectBase::func_ov005_020fb75c() {
     UnkStruct_020e89dc *h2;
     Unk02096248B *r;
     Unk02096248B *r2;
-    s32 s;
-    s32 s2;
+    const char *s;
+    const char *s2;
     s32 j;
     s32 n;
     u32 n2;
@@ -795,7 +795,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
                 r->mUnk_00 = (u8 *) func_020b20e8(n);
                 func_020b44a0(&f, r->mUnk_00, a32);
                 DC_FlushRange(r->mUnk_00, n);
-                func_020b45b8(&f, (const char *) s);
+                func_020b45b8(&f, s);
                 n2 = func_020b4554(&f);
                 r->mUnk_04 = (u8 *) func_020b20e8(n2);
                 func_020b44a0(&f, r->mUnk_04, a40);
@@ -842,7 +842,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
             r2->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f2, r2->mUnk_00, 0);
             DC_FlushRange(r2->mUnk_00, n);
-            func_020b45b8(&f2, (const char *) s2);
+            func_020b45b8(&f2, s2);
             n2 = func_020b4554(&f2);
             r2->mUnk_04 = (u8 *) func_020b20e8(n2);
             func_020b44a0(&f2, r2->mUnk_04, 0);

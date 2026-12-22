@@ -420,7 +420,7 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data) {
     if (func_020b63a0((Unk020b63a0 *) palette) == 0) {
         func_020b62ac((Unk020b62ac *) palette, 0, data->mUnk_0c->mUnk_04);
     }
-    func_020b5f7c((Unk020b60f8 *) palette, (s32) palette->mColors, data->mUnk_0c->mUnk_04);
+    func_020b5f7c(palette, palette->mColors, data->mUnk_0c->mUnk_04);
     return TRUE;
 }
 
@@ -520,7 +520,8 @@ void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {
     for (i = 0; i < partCount; i++) {
         texture = &billboard->mUnk_34[parts[i].mUnk_00];
         size = texture->mUnk_04;
-        func_020b6674(data_020f5008, 0x85, billboard->mUnk_34[parts[i].mUnk_00].mUnk_00, texAddress + loadedSize, size);
+        func_020b6674(data_020f5008, 0x85, (s32) billboard->mUnk_34[parts[i].mUnk_00].mUnk_00, texAddress + loadedSize,
+                      size);
         loadedSize += size;
     }
     func_020b6750(data_020f5008, 0x86);

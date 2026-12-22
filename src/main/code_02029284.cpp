@@ -47,7 +47,7 @@ ObjBase::~ObjBase() {
     }
 }
 
-void ObjBase::func_02029390(const void *path) {
+void ObjBase::func_02029390(const char *path) {
     Unk0206450cB *file = mDataFile;
     if (file != NULL) {
         Unk0206450c *opened = file->mUnk_00;

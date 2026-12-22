@@ -30,9 +30,9 @@ void FadeInMainScreenEx(void *fade, s32 frames, s32 delay) {
     }
     func_02020388((s32) fade, 0, 1, frames, delay);
     if (func_020b63b8(&data_020f191c) != 0) {
-        func_020b6468((Unk02007558 *) &data_020f191c);
+        func_020b6468(&data_020f191c);
     }
     if (func_020b63b8(&data_020f1934) != 0) {
-        func_020b6468((Unk02007558 *) &data_020f1934);
+        func_020b6468(&data_020f1934);
     }
 }

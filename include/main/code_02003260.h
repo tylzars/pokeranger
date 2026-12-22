@@ -4,6 +4,7 @@
 #include "main/code_02003260G.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_020b2bfc.h"
+#include "main/code_02007558.h"
 #include "main/code_020b62ac.h"
 #include "main/code_020dab14.h"
 #include "main/code_020dac8c.h"
@@ -552,7 +553,7 @@ struct Unk02003260A {
     /* 0x038 */ void *mUnk_38;
     /* 0x03c */ u8 mUnk_3c[0x8];
     /* 0x044 */ Unk02007558 mUnk_44;
-    /* 0x056 */ u8 mUnk_56[0xe];
+    /* 0x058 */ u8 mUnk_58[0xc];
     /* 0x064 */ Unk02003260H *mUnk_64;
     /* 0x068 */ u8 mUnk_68[0x10];
     /* 0x078 */ s32 mUnk_78;
@@ -565,7 +566,7 @@ struct Unk02003260A {
     /* 0x08f */ u8 mUnk_8f;
     /* 0x090 */ u8 mUnk_90[0x4];
     /* 0x094 */ Unk02007558 mUnk_94;
-    /* 0x0a6 */ u8 mUnk_a6[0x202];
+    /* 0x0a8 */ u8 mUnk_a8[0x200];
     /* 0x2a8 */ u8 mUnk_2a8[0x4];
     /* 0x2ac */ s16 mUnk_2ac;
     /* 0x2ae */ u8 mUnk_2ae[0x9];

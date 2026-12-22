@@ -166,8 +166,8 @@ void LoadWipeTexture(Unk020519ccC *set, Unk020b63a0 *texture, const char *path, 
         paletteSize += 4 - (paletteSize & 3);
     }
     func_020b62ac((Unk020b62ac *) texture, texelSize, paletteSize);
-    func_020b5fcc((Unk020b60f8 *) texture, format, (s32) texels, texelSize, 0, 0);
-    func_020b5f7c((Unk020b60f8 *) texture, (s32) paletteData, paletteSize);
+    func_020b5fcc(texture, format, texels, texelSize, 0, 0);
+    func_020b5f7c(texture, paletteData, paletteSize);
     if (IsWipeFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
@@ -177,17 +177,17 @@ Unk0205f2c4B *InitMapWeatherKomorebi(Unk0205f2c4B *komorebi, Map *map) {
     s32 i;
 
     komorebi->mMap = map;
-    func_020b6494((Unk020b6494 *) &komorebi->mKomorebiDat);
-    komorebi->mRandomSeed = 7;
-    komorebi->mRandomState = 7;
+    func_020b6494(&komorebi->mKomorebiDat);
+    komorebi->mRandom.mUnk_00 = 7;
+    komorebi->mRandom.mUnk_04 = 7;
     komorebi->mLoaded = 0;
     komorebi->mLevel = 0;
     komorebi->mOffsetX = 0;
     komorebi->mOffsetY = 0;
     komorebi->mBeamStates = (Unk0200298c *) func_020b20e8(0x48);
     for (i = 0; (u32) i < 6; i++) {
-        komorebi->mBeamStates[i].mUnk_00 = func_020b2bd4((Unk020b2bfc *) &komorebi->mRandomSeed, 100);
-        komorebi->mBeamStates[i].mUnk_04 = func_020b2bd4((Unk020b2bfc *) &komorebi->mRandomSeed, 8);
+        komorebi->mBeamStates[i].mUnk_00 = func_020b2bd4(&komorebi->mRandom, 100);
+        komorebi->mBeamStates[i].mUnk_04 = func_020b2bd4(&komorebi->mRandom, 8);
         komorebi->mBeamStates[i].mUnk_08 = 0;
     }
     return komorebi;
@@ -197,7 +197,7 @@ Unk0205f2c4B *ReleaseMapWeatherKomorebi(Unk0205f2c4B *komorebi) {
     if (komorebi->mBeamStates != 0) {
         func_020b20b0(komorebi->mBeamStates);
     }
-    func_020b6480((Unk02007558 *) &komorebi->mKomorebiDat);
+    func_020b6480(&komorebi->mKomorebiDat);
     return komorebi;
 }
 
@@ -210,7 +210,7 @@ void AnimateMapWeatherKomorebi(Unk0205f2c4B *komorebi) {
         for (i = 0; (u32) i < 6; i++) {
             komorebi->mBeamStates[i].mUnk_00++;
             if ((komorebi->mBeamStates[i].mUnk_00 & 15) == 0) {
-                komorebi->mBeamStates[i].mUnk_04 = func_020b2bd4((Unk020b2bfc *) &komorebi->mRandomSeed, 8);
+                komorebi->mBeamStates[i].mUnk_04 = func_020b2bd4(&komorebi->mRandom, 8);
             }
         }
     }
@@ -302,8 +302,8 @@ void DrawMapWeatherKomorebi(Unk0205f2c4B *layer) {
 
 Unk0205f2c4D *InitMapWeatherKiri(Unk0205f2c4D *kiri, Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha) {
     kiri->mMap = map;
-    func_020b6494((Unk020b6494 *) &kiri->mKiri3Dat);
-    func_020b6494((Unk020b6494 *) &kiri->mKiriZentaiDat);
+    func_020b6494(&kiri->mKiri3Dat);
+    func_020b6494(&kiri->mKiriZentaiDat);
     kiri->mVisible = 0;
     kiri->mLevel = 0;
     kiri->mTexOffsetX = 0;
@@ -325,8 +325,8 @@ Unk0205f2c4D *InitMapWeatherKiri(Unk0205f2c4D *kiri, Map *map, s32 color, s32 ki
 
 Unk0205f2c4E *InitMapWeatherKiriWhite(Unk0205f2c4E *kiri, Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha) {
     kiri->mMap = map;
-    func_020b6494((Unk020b6494 *) &kiri->mKiri3Dat);
-    func_020b6494((Unk020b6494 *) &kiri->mKiriZentaiDat);
+    func_020b6494(&kiri->mKiri3Dat);
+    func_020b6494(&kiri->mKiriZentaiDat);
     kiri->mVisible = 0;
     kiri->mLevel = 0;
     kiri->mTexOffsetX = 0;
@@ -347,14 +347,14 @@ Unk0205f2c4E *InitMapWeatherKiriWhite(Unk0205f2c4E *kiri, Map *map, s32 color, s
 }
 
 Unk0205f2c4E *ReleaseMapWeatherKiriWhite(Unk0205f2c4E *kiri) {
-    func_020b6480((Unk02007558 *) &kiri->mKiriZentaiDat);
-    func_020b6480((Unk02007558 *) &kiri->mKiri3Dat);
+    func_020b6480(&kiri->mKiriZentaiDat);
+    func_020b6480(&kiri->mKiri3Dat);
     return kiri;
 }
 
 Unk0205f2c4D *ReleaseMapWeatherKiri(Unk0205f2c4D *kiri) {
-    func_020b6480((Unk02007558 *) &kiri->mKiriZentaiDat);
-    func_020b6480((Unk02007558 *) &kiri->mKiri3Dat);
+    func_020b6480(&kiri->mKiriZentaiDat);
+    func_020b6480(&kiri->mKiri3Dat);
     return kiri;
 }
 
@@ -543,7 +543,7 @@ Unk0205f2c4D *InitMapWeatherKiriBlack(Unk0205f2c4D *kiri, Map *map) {
 
 Unk0205f2c4C *InitMapWeatherKiri3(Unk0205f2c4C *kiri, Map *map) {
     kiri->mMap = map;
-    func_020b6494((Unk020b6494 *) &kiri->mKiri3Dat);
+    func_020b6494(&kiri->mKiri3Dat);
     kiri->mFadeLevel = 0;
     kiri->mFadeTargetLevel = 0;
     kiri->mTexOffsetX = 0;
@@ -553,7 +553,7 @@ Unk0205f2c4C *InitMapWeatherKiri3(Unk0205f2c4C *kiri, Map *map) {
 }
 
 Unk0205f2c4C *ReleaseMapWeatherKiri3(Unk0205f2c4C *kiri) {
-    func_020b6480((Unk02007558 *) &kiri->mKiri3Dat);
+    func_020b6480(&kiri->mKiri3Dat);
     return kiri;
 }
 
@@ -709,7 +709,7 @@ Unk02061324B *InitMapWeatherPulseKiri(Unk02061324B *kiri, Map *map) {
 }
 
 Unk02061324B *ReleaseMapWeatherPulseKiri(Unk02061324B *kiri) {
-    func_020b6480((Unk02007558 *) &kiri->mKiri3Dat);
+    func_020b6480(&kiri->mKiri3Dat);
     return kiri;
 }
 
@@ -894,7 +894,7 @@ void DrawMapWeatherPulseKiri(Unk02061324B *kiri) {
 }
 
 MapWeatherSmoke::MapWeatherSmoke(Map *a) {
-    func_020b6494((Unk020b6494 *) &mKiri3Dat);
+    func_020b6494(&mKiri3Dat);
     mMap = a;
     mFadeLevel = 0;
     mFadeTargetLevel = 0;
@@ -918,7 +918,7 @@ MapWeatherSmoke::MapWeatherSmoke(Map *a) {
 }
 
 MapWeatherSmoke::~MapWeatherSmoke() {
-    func_020b6480((Unk02007558 *) &mKiri3Dat);
+    func_020b6480(&mKiri3Dat);
 }
 
 void MapWeatherSmoke::StartFadeIn(s32 frames) {
@@ -1142,10 +1142,10 @@ Unk0205f2c4F *InitMapWeatherKaze(Unk0205f2c4F *kaze, Map *map) {
     Unk0205f2c4F *slot;
 
     kaze->mMap = map;
-    kaze->mRandomSeed = 7;
-    kaze->mRandomState = 7;
-    func_020b6494((Unk020b6494 *) &kaze->mKaze4Dat);
-    func_020b6494((Unk020b6494 *) &kaze->mKazeBgDat);
+    kaze->mRandom.mUnk_00 = 7;
+    kaze->mRandom.mUnk_04 = 7;
+    func_020b6494(&kaze->mKaze4Dat);
+    func_020b6494(&kaze->mKazeBgDat);
     kaze->mState = MAP_WEATHER_FADE_OFF;
     kaze->mBackScroll = 0;
     kaze->mFadeFrames = 0;
@@ -1157,11 +1157,11 @@ Unk0205f2c4F *InitMapWeatherKaze(Unk0205f2c4F *kaze, Map *map) {
     kaze->mUnk_14 = data_020df688[1];
     for (i = 0; i < 10; i++) {
         Unk02060a94A offset = (Unk02060a94A) (i * 12);
-        s16 startX = func_020b2bb8((Unk020b2bfc *) &kaze->mRandomSeed, 0x1680);
+        s16 startX = func_020b2bb8(&kaze->mRandom, 0x1680);
         slot = (Unk0205f2c4F *) ((u8 *) kaze + (s32) offset);
         slot->mStreaks[0].mX = startX;
-        slot->mStreaks[0].mY = func_020b2bb8((Unk020b2bfc *) &kaze->mRandomSeed, 0xc00);
-        slot->mStreaks[0].mTravel = func_020b2bd4((Unk020b2bfc *) &kaze->mRandomSeed, 0x78) << 12;
+        slot->mStreaks[0].mY = func_020b2bb8(&kaze->mRandom, 0xc00);
+        slot->mStreaks[0].mTravel = func_020b2bd4(&kaze->mRandom, 0x78) << 12;
         if (i < 3) {
             slot->mStreaks[0].mTravelPerFrame = 0x1000;
         } else if (i < 6) {
@@ -1174,8 +1174,8 @@ Unk0205f2c4F *InitMapWeatherKaze(Unk0205f2c4F *kaze, Map *map) {
 }
 
 Unk0205f2c4F *ReleaseMapWeatherKaze(Unk0205f2c4F *kaze) {
-    func_020b6480((Unk02007558 *) &kaze->mKazeBgDat);
-    func_020b6480((Unk02007558 *) &kaze->mKaze4Dat);
+    func_020b6480(&kaze->mKazeBgDat);
+    func_020b6480(&kaze->mKaze4Dat);
     return kaze;
 }
 
@@ -1229,7 +1229,7 @@ void AnimateMapWeatherKaze(Unk0205f2c4F *kaze) {
             kaze->mStreaks[i].mTravel = kaze->mStreaks[i].mTravel + kaze->mStreaks[i].mTravelPerFrame;
             if (kaze->mStreaks[i].mTravel >> 12 > 120) {
                 kaze->mStreaks[i].mX = -0xe80;
-                kaze->mStreaks[i].mY = func_020b2bb8((Unk020b2bfc *) &kaze->mRandomSeed, 0xc00);
+                kaze->mStreaks[i].mY = func_020b2bb8(&kaze->mRandom, 0xc00);
                 kaze->mStreaks[i].mTravel = 0;
             }
         }
@@ -1390,9 +1390,9 @@ void DrawMapWeatherKaze(Unk0205f2c4F *kaze) {
 
 Unk0205f2c4G *InitMapWeatherSandstorm(Unk0205f2c4G *sandstorm, Map *map) {
     sandstorm->mMap = map;
-    sandstorm->mRandomSeed = 7;
-    sandstorm->mRandomState = 7;
-    func_020b6494((Unk020b6494 *) &sandstorm->mSandstormDat);
+    sandstorm->mRandom.mUnk_00 = 7;
+    sandstorm->mRandom.mUnk_04 = 7;
+    func_020b6494(&sandstorm->mSandstormDat);
     sandstorm->mState = MAP_WEATHER_FADE_OFF;
     sandstorm->mScroll = 0;
     sandstorm->mFadeFrames = 0;
@@ -1407,7 +1407,7 @@ Unk0205f2c4G *InitMapWeatherSandstorm(Unk0205f2c4G *sandstorm, Map *map) {
 }
 
 Unk0205f2c4G *ReleaseMapWeatherSandstorm(Unk0205f2c4G *sandstorm) {
-    func_020b6480((Unk02007558 *) &sandstorm->mSandstormDat);
+    func_020b6480(&sandstorm->mSandstormDat);
     return sandstorm;
 }
 
@@ -1541,7 +1541,7 @@ void DrawMapWeatherSandstorm(Unk0205f2c4G *sandstorm) {
 
 Unk0205f778B *InitMapWeatherWCircle(Unk0205f778B *circle, Map *map) {
     circle->mMap = map;
-    func_020b6494((Unk020b6494 *) &circle->mWCircleDat);
+    func_020b6494(&circle->mWCircleDat);
     circle->mUnk_1c = 0;
     circle->mFadeToBlack = 0;
     circle->mLoaded = 0;
@@ -1551,7 +1551,7 @@ Unk0205f778B *InitMapWeatherWCircle(Unk0205f778B *circle, Map *map) {
 }
 
 Unk0205f778B *ReleaseMapWeatherWCircle(Unk0205f778B *circle) {
-    func_020b6480((Unk02007558 *) &circle->mWCircleDat);
+    func_020b6480(&circle->mWCircleDat);
     return circle;
 }
 
@@ -1594,7 +1594,7 @@ void DrawMapWeatherWCircle(Unk0205f778B *circle) {
     if (circle->mUnk_1c == 0) {
         if (circle->mLoaded != 0) {
             circle->mLoaded = 0;
-            func_020b6468((Unk02007558 *) &circle->mWCircleDat);
+            func_020b6468(&circle->mWCircleDat);
         }
         return;
     }
@@ -1707,7 +1707,7 @@ Unk0205f778D *InitMapWeatherKiriZentai(Unk0205f778D *kiri, Map *map) {
 }
 
 Unk0205f778D *ReleaseMapWeatherKiriZentai(Unk0205f778D *kiri) {
-    func_020b6480((Unk02007558 *) &kiri->mKiriZentaiDat);
+    func_020b6480(&kiri->mKiriZentaiDat);
     return kiri;
 }
 
@@ -1854,8 +1854,8 @@ void func_0205fbe8(Unk0205f778D *kiri) {
 Unk0205f778C *InitMapWeatherNoise(Unk0205f778C *noise, Map *map) {
     noise->mMap = map;
     func_020b6494(&noise->mNoiseDat);
-    noise->mRandomSeed = 7;
-    noise->mRandomState = 7;
+    noise->mRandom.mUnk_00 = 7;
+    noise->mRandom.mUnk_04 = 7;
     noise->mVisible = 0;
     noise->mLoaded = 0;
     noise->mTexOffsetX = 0;
@@ -1865,7 +1865,7 @@ Unk0205f778C *InitMapWeatherNoise(Unk0205f778C *noise, Map *map) {
 }
 
 Unk0205f778C *ReleaseMapWeatherNoise(Unk0205f778C *noise) {
-    func_020b6480((Unk02007558 *) &noise->mNoiseDat);
+    func_020b6480(&noise->mNoiseDat);
     return noise;
 }
 
@@ -1885,9 +1885,9 @@ void AnimateMapWeatherNoise(Unk0205f778C *noise) {
             noise->mJitterTimer--;
             return;
         }
-        noise->mJitterTimer = func_020b2bd4((Unk020b2bfc *) &noise->mRandomSeed, 4) + 1;
-        noise->mTexOffsetX = func_020b2bd4((Unk020b2bfc *) &noise->mRandomSeed, 16);
-        noise->mTexOffsetY = func_020b2bd4((Unk020b2bfc *) &noise->mRandomSeed, 16);
+        noise->mJitterTimer = func_020b2bd4(&noise->mRandom, 4) + 1;
+        noise->mTexOffsetX = func_020b2bd4(&noise->mRandom, 16);
+        noise->mTexOffsetY = func_020b2bd4(&noise->mRandom, 16);
     }
 }
 

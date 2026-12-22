@@ -73,7 +73,7 @@
 
 static const Unk0209a610B data_ov000_02100fb8 = {3, 5, 15};
 static const Unk0209a610B data_ov000_02100fac = {1, 5, 15};
-static UnkStruct_020e89dc data_ov000_021010f4[1] = {{0, "font10x11.dat", (s32) "ptbl10x11.dat", 0x0a, 0x0e}};
+static UnkStruct_020e89dc data_ov000_021010f4[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
 static Unk020fa3a0C data_ov000_02101154[4] = {
     {0, 4, 2, 0, 0, 0},
     {0, 4, 4, 3, 0x28, 0x38},
@@ -923,7 +923,7 @@ static inline u32 func_020fa5ac_inline2(FSFile *f, s32 n) {
 static inline Unk020f4fd0 *func_020fa448_inline() {
     FSFile f;
     u32 n;
-    s32 s;
+    const char *s;
     const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -952,7 +952,7 @@ static inline Unk020f4fd0 *func_020fa448_inline() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);

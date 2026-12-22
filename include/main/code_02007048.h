@@ -8,7 +8,7 @@
 #include "main/code_020b60f8.h"
 
 struct Unk02007048D {
-    /* 0x00 */ s32 mUnk_00;
+    /* 0x00 */ const void *mUnk_00;
     /* 0x04 */ u16 mUnk_04;
 };
 
@@ -58,7 +58,7 @@ struct Billboard : public ZSort {
     /* 0x088 */ u16 mUnk_88;
     /* 0x08a */ u8 pad_08a[0x2];
     /* 0x08c */ Unk02007558 mUnk_8c;
-    /* 0x09e */ u8 pad_09e[0x202];
+    /* 0x0a0 */ u8 pad_0a0[0x200];
     /* 0x2a0 */ AnimPlayer mUnk_2a0;
 };
 

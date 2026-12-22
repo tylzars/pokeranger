@@ -268,7 +268,7 @@ void func_02066f78(Unk020f46b0 *a, s32 b, u32 *c, u32 *d) {
     func_020b44a0(&f, a->mUnk_0f00[r].mUnk_00, 0);
     DC_FlushRange(a->mUnk_0f00[r].mUnk_00, func_020b4554(&f));
     Unk020b60f8 *q = (Unk020b60f8 *) a->mUnk_0f00[r].mUnk_10;
-    a->mUnk_0f00[r].mUnk_08 = func_020b5fcc(q, 3, (s32) a->mUnk_0f00[r].mUnk_00, 0x400, 0, 0);
+    a->mUnk_0f00[r].mUnk_08 = func_020b5fcc(q, 3, a->mUnk_0f00[r].mUnk_00, 0x400, 0, 0);
     *c = a->mUnk_0f00[r].mUnk_08;
     if (func_02066f78_inline(&f)) {
         FS_CloseFile(&f);
@@ -276,7 +276,7 @@ void func_02066f78(Unk020f46b0 *a, s32 b, u32 *c, u32 *d) {
     func_020b46d8(&g, func_02069788(s, data_020e8410[b]));
     func_020b44a0(&g, a->mUnk_0f00[r].mUnk_04, 0);
     DC_FlushRange(a->mUnk_0f00[r].mUnk_04, 32);
-    a->mUnk_0f00[r].mUnk_0c = func_020b5f7c(q, (s32) a->mUnk_0f00[r].mUnk_04, 32);
+    a->mUnk_0f00[r].mUnk_0c = func_020b5f7c(q, a->mUnk_0f00[r].mUnk_04, 32);
     *d = a->mUnk_0f00[r].mUnk_0c;
     if (func_02066f78_inline(&g)) {
         FS_CloseFile(&g);
@@ -286,10 +286,10 @@ void func_02066f78(Unk020f46b0 *a, s32 b, u32 *c, u32 *d) {
 void func_02066efc(Unk020f46b0 *a) {
     vu32 m = 0x7fff7fff;
     MIi_CpuClearFast(m, a->mUnk_0f60, 32);
-    a->mUnk_0f68 = func_020b5f7c((Unk020b60f8 *) a->mUnk_0f70, (s32) a->mUnk_0f60, 32);
+    a->mUnk_0f68 = func_020b5f7c((Unk020b6494 *) a->mUnk_0f70, a->mUnk_0f60, 32);
     vu32 n = 0x00570057;
     MIi_CpuClearFast(n, a->mUnk_0f64, 32);
-    a->mUnk_0f6c = func_020b5f7c((Unk020b60f8 *) (a->mUnk_0f70 + 0xc), (s32) a->mUnk_0f64, 32);
+    a->mUnk_0f6c = func_020b5f7c((Unk020b6494 *) (a->mUnk_0f70 + 0xc), a->mUnk_0f64, 32);
 }
 
 u32 func_02066ef0(Unk020f46b0 *a, s32 b) {

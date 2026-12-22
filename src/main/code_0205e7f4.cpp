@@ -52,11 +52,11 @@ Unk0205e7f4 *func_0205ed54(Unk0205e7f4 *arrows, Map *map) {
 }
 
 Unk0205e7f4 *func_0205ed34(Unk0205e7f4 *arrows) {
-    func_020b6468((Unk02007558 *) &arrows->mTexture);
+    func_020b6468(&arrows->mTexture);
     if (arrows->mArrows != 0) {
         func_020b20b0(arrows->mArrows);
     }
-    func_020b6480((Unk02007558 *) &arrows->mTexture);
+    func_020b6480(&arrows->mTexture);
     return arrows;
 }
 
@@ -216,11 +216,11 @@ void func_0205e9fc(Unk0205e7f4 *arrows) {
     }
     if (arrows->mAnyShown != 0) {
         if (func_020b63b8(&arrows->mTexture) == 0) {
-            func_020b5fcc((Unk020b60f8 *) &arrows->mTexture, 2, (s32) gMapArrowTexels, 0x100, 0, 0);
-            func_020b5f7c((Unk020b60f8 *) &arrows->mTexture, (s32) gMapArrowPalette, 8);
+            func_020b5fcc(&arrows->mTexture, 2, gMapArrowTexels, 0x100, 0, 0);
+            func_020b5f7c(&arrows->mTexture, gMapArrowPalette, 8);
         }
     } else {
-        func_020b6468((Unk02007558 *) &arrows->mTexture);
+        func_020b6468(&arrows->mTexture);
     }
 }
 

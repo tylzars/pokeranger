@@ -150,13 +150,13 @@ CaptureLine::CaptureLine()
     }
     for (i = 0; i < 18; i++) {
         if (mUnk_004c[i]) {
-            func_020b5f7c((Unk020b60f8 *) &mUnk_0094[i], (s32) ((Unk02007048B *) mUnk_004c[i])->mUnk_0c->mUnk_00,
+            func_020b5f7c(&mUnk_0094[i], ((Unk02007048B *) mUnk_004c[i])->mUnk_0c->mUnk_00,
                           ((Unk02007048B *) mUnk_004c[i])->mUnk_0c->mUnk_04);
-            func_020b5fcc((Unk020b60f8 *) &mUnk_0094[i], 3, ((Unk02007048B *) mUnk_004c[i])->mUnk_08->mUnk_00->mUnk_00,
+            func_020b5fcc(&mUnk_0094[i], 3, ((Unk02007048B *) mUnk_004c[i])->mUnk_08->mUnk_00->mUnk_00,
                           ((Unk02007048B *) mUnk_004c[i])->mUnk_08->mUnk_00->mUnk_04, 0, 0);
         }
     }
-    func_020b5f7c((Unk020b60f8 *) &mUnk_0094[18], (s32) data_020dd764, 0x20);
+    func_020b5f7c(&mUnk_0094[18], data_020dd764, 0x20);
     mUnk_4c86 = 0;
     mUnk_4c84 = mUnk_4c86;
     func_020d342c(mUnk_0400, 0, 0xc00);
@@ -201,7 +201,7 @@ CaptureLine::~CaptureLine() {
 
 inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
-    func_020b6480((Unk02007558 *) &mUnk_3c);
+    func_020b6480(&mUnk_3c);
 }
 inline CaptureEffect::~CaptureEffect() {}
 

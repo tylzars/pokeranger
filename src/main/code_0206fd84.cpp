@@ -235,7 +235,7 @@ static Unk020e95ac data_020e95ac[21] = {
     {0x64, 0x84}, {0x64, 0x6c}, {0x64, 0x4c}, {0x68, 0x3c}, {0x6d, 0x27}, {0x62, 0x17}, {0x78, 0x17},
 };
 static const char *data_020e8580[2] = {"menubg/menu_capcolPalt.dat", "menubg/menu_capcol_bPalt.dat"};
-static UnkStruct_020e89dc data_020e89dc[1] = {{0, "font10x11.dat", (s32) "ptbl10x11.dat", 0xa, 0xe, {0, 0}}};
+static UnkStruct_020e89dc data_020e89dc[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 0xa, 0xe, {0, 0}}};
 static const char *data_020e9514[19] = {
     data_020e9094,
     "menubg/menu_capture3_fPalt.dat",
@@ -1197,12 +1197,12 @@ static inline s32 func_0208e818_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_0208e818(UnkStruct_0208e818 *a, s32 b) {
+void func_0208e818(UnkStruct_0208e818 *a, const char *b) {
     Unk020b4f84 c;
     FSFile d;
     func_020b5124(&c);
     InitFile(&d);
-    func_020b45b8(&d, (const char *) b);
+    func_020b45b8(&d, b);
     func_020b44a0(&d, a, 0);
     DC_FlushRange(a, func_020b4554(&d));
     func_020b5148(&c, a, func_020b4554(&d));
@@ -3038,8 +3038,8 @@ void MenuMiniMapNormal::func_v26() {
 
 void MenuMiniMapNormal::func_v28() {
     u16 *buf;
-    s32 v;
-    s32 v2;
+    const char *v;
+    const char *v2;
     UnkStruct_0208802cC *rec;
     u16 *w;
     u16 *x;
@@ -3091,7 +3091,7 @@ void MenuMiniMapNormal::func_v28() {
             q->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, q->mUnk_00, 0);
             DC_FlushRange(q->mUnk_00, n);
-            func_020b45b8(&f, (const char *) v);
+            func_020b45b8(&f, v);
             n = func_020b4554(&f);
             q->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, q->mUnk_04, 0);
@@ -3152,7 +3152,7 @@ void MenuMiniMapNormal::func_v28() {
             q1->mUnk_00 = (u8 *) func_020b20e8(n1);
             func_020b44a0(&f2, q1->mUnk_00, 0);
             DC_FlushRange(q1->mUnk_00, n1);
-            func_020b45b8(&f2, (const char *) v2);
+            func_020b45b8(&f2, v2);
             n1 = func_020b4554(&f2);
             q1->mUnk_04 = (u8 *) func_020b20e8(n1);
             func_020b44a0(&f2, q1->mUnk_04, 0);
@@ -3195,7 +3195,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
     UnkStruct_020e89dc *h;
     Unk02096248B *q;
     const char *u;
-    s32 v;
+    const char *v;
     u32 n;
     u32 k;
     u32 z;
@@ -3252,7 +3252,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
                 q->mUnk_00 = (u8 *) func_020b20e8(n);
                 func_020b44a0(&f, q->mUnk_00, 0);
                 DC_FlushRange(q->mUnk_00, n);
-                func_020b45b8(&f, (const char *) v);
+                func_020b45b8(&f, v);
                 n = func_020b4554(&f);
                 q->mUnk_04 = (u8 *) func_020b20e8(n);
                 func_020b44a0(&f, q->mUnk_04, 0);
@@ -3387,8 +3387,8 @@ void MenuMiniMapCapture::func_v26() {}
 void MenuMiniMapCapture::func_v27() {}
 
 void MenuMiniMapCapture::func_v28() {
-    s32 v;
-    s32 v2;
+    const char *v;
+    const char *v2;
     u16 *w;
     u16 *x;
     Unk020f4fd0 *g2;
@@ -3443,7 +3443,7 @@ void MenuMiniMapCapture::func_v28() {
             q->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, q->mUnk_00, 0);
             DC_FlushRange(q->mUnk_00, n);
-            func_020b45b8(&f, (const char *) v);
+            func_020b45b8(&f, v);
             n = func_020b4554(&f);
             q->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, q->mUnk_04, 0);
@@ -3505,7 +3505,7 @@ void MenuMiniMapCapture::func_v28() {
             q1->mUnk_00 = (u8 *) func_020b20e8(n1);
             func_020b44a0(&f2, q1->mUnk_00, 0);
             DC_FlushRange(q1->mUnk_00, n1);
-            func_020b45b8(&f2, (const char *) v2);
+            func_020b45b8(&f2, v2);
             n1 = func_020b4554(&f2);
             q1->mUnk_04 = (u8 *) func_020b20e8(n1);
             func_020b44a0(&f2, q1->mUnk_04, 0);
@@ -3549,7 +3549,7 @@ s32 MenuMiniMapCapture::func_v29(s32 b) {
     UnkStruct_020e89dc *h;
     Unk02096248B *q;
     const char *u;
-    s32 v;
+    const char *v;
     u32 n;
     FSFile f;
 
@@ -3587,7 +3587,7 @@ s32 MenuMiniMapCapture::func_v29(s32 b) {
                     q->mUnk_00 = (u8 *) func_020b20e8(n);
                     func_020b44a0(&f, q->mUnk_00, 0);
                     DC_FlushRange(q->mUnk_00, n);
-                    func_020b45b8(&f, (const char *) v);
+                    func_020b45b8(&f, v);
                     n = func_020b4554(&f);
                     q->mUnk_04 = (u8 *) func_020b20e8(n);
                     func_020b44a0(&f, q->mUnk_04, 0);
@@ -3821,9 +3821,9 @@ void func_02089abc(MenuPlayerSub *a) {
 
 void func_02089a2c(MenuPlayerSub *a, s32 b, s32 c, u16 d) {
     if (((MenuMiniMapBase *) a)->func_v6() == 3 || ((MenuMiniMapBase *) a)->func_v6() == 4) {
-        func_0208e818(&a->mUnk_36bc, (s32) data_020ea990[25].mUnk_00);
+        func_0208e818(&a->mUnk_36bc, data_020ea990[25].mUnk_00);
     } else {
-        func_0208e818(&a->mUnk_36bc, (s32) data_020ea990[4].mUnk_00);
+        func_0208e818(&a->mUnk_36bc, data_020ea990[4].mUnk_00);
     }
     func_02029f10(&a->mUnk_36bc.mUnk_0e00, b, c);
     func_0208e6e0(&a->mUnk_36bc, 25, 19);
@@ -3864,7 +3864,7 @@ void func_020893d8(MenuPlayerSub *a) {
     FSFile f;
     u32 n;
     u32 l;
-    s32 s;
+    const char *s;
     const char *u;
     u16 *t;
     u32 k;
@@ -3893,7 +3893,7 @@ void func_020893d8(MenuPlayerSub *a) {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -4497,7 +4497,7 @@ static inline s32 func_0208802c_inline(FSFile *f) {
 }
 
 void MenuNoteBase::func_0208802c() {
-    s32 s;
+    const char *s;
     UnkStruct_0208802cC *p = (UnkStruct_0208802cC *) *(void **) ((u8 *) data_020f44bc + 0x6f38) + mUnk_0014.mUnk_00;
     FSFile f;
     u32 n;
@@ -4530,7 +4530,7 @@ void MenuNoteBase::func_0208802c() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -4582,7 +4582,7 @@ MenuNote::MenuNote(s32 *param_1) : MenuNoteBase(param_1), mUnk_24e4(0), mUnk_251
     if (func_0208802c_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
-    func_0208e818(&mUnk_2580, (s32) data_020ea990[1].mUnk_00);
+    func_0208e818(&mUnk_2580, data_020ea990[1].mUnk_00);
     func_02029f10(&mUnk_2580.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_2580.mUnk_0e00, 0);
     mUnk_2580.mUnk_0e4c = 3;
@@ -4709,7 +4709,7 @@ s32 MenuNote::func_v5() {
 }
 
 MenuNoteTap::MenuNoteTap(s32 *a) : MenuNoteBase(a), mUnk_24e4(0) {
-    func_0208e818(&mUnk_2510, (s32) data_020ea990[1].mUnk_00);
+    func_0208e818(&mUnk_2510, data_020ea990[1].mUnk_00);
     func_02029f10(&mUnk_2510.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_2510.mUnk_0e00, 0);
     mUnk_2510.mUnk_0e4c = 3;
@@ -4927,7 +4927,7 @@ void MenuMissionQuestBase::func_v29() {
         r = new Unk02096248B;
         if (r != 0) {
             u8 t = h->mUnk_0d;
-            s32 u = h->mUnk_08;
+            const char *u = h->mUnk_08;
             const char *v = h->mUnk_04;
             r->mUnk_08 = h->mUnk_0c;
             r->mUnk_09 = t;
@@ -4936,7 +4936,7 @@ void MenuMissionQuestBase::func_v29() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&s, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&s, (const char *) u);
+            func_020b45b8(&s, u);
             n = func_020b4554(&s);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&s, r->mUnk_04, 0);
@@ -5158,7 +5158,7 @@ MenuMission::MenuMission(s32 *param_1) : MenuMissionQuestBase(*(Unk020737c8D *) 
         SetupBg(&t->mUnk_3918, e, 6, 0, 0);
     }
     func_020200cc(this, 22);
-    func_0208e818(&t->mUnk_3940, (s32) data_020ea990[7].mUnk_00);
+    func_0208e818(&t->mUnk_3940, data_020ea990[7].mUnk_00);
     func_02029f10(&t->mUnk_3940.mUnk_0e00, 24, -32);
     func_02029f5c(&t->mUnk_3940.mUnk_0e00, 0);
     func_0208e6e0(&t->mUnk_3940, 22, 21);
@@ -5331,7 +5331,7 @@ MenuRangerTest::MenuRangerTest(s32 *param_1) : MenuMissionQuestBase(*(Unk020737c
     InitBg(&t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
     SetupBg(&t->mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
-    func_0208e818(&t->mUnk_3940, (s32) data_020ea990[26].mUnk_00);
+    func_0208e818(&t->mUnk_3940, data_020ea990[26].mUnk_00);
     func_02029f10(&t->mUnk_3940.mUnk_0e00, 24, -32);
     func_02029f5c(&t->mUnk_3940.mUnk_0e00, 0);
     t->mUnk_3940.mUnk_0e4c = 3;
@@ -5401,7 +5401,7 @@ void MenuRangerTest::func_v29() {
         r = new Unk02096248B;
         if (r != 0) {
             u8 a = e->mUnk_0d;
-            s32 s = e->mUnk_08;
+            const char *s = e->mUnk_08;
             const char *u = e->mUnk_04;
             r->mUnk_08 = e->mUnk_0c;
             r->mUnk_09 = a;
@@ -5410,7 +5410,7 @@ void MenuRangerTest::func_v29() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -5488,7 +5488,7 @@ MenuCaptureCompe::MenuCaptureCompe(s32 *param_1) : MenuMissionQuestBase(*(Unk020
     InitBg(&t->mUnk_3918, 6, 0x1000, 0x80, 0x400);
     SetupBg(&t->mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
-    func_0208e818(&t->mUnk_3940, (s32) data_020ea990[27].mUnk_00);
+    func_0208e818(&t->mUnk_3940, data_020ea990[27].mUnk_00);
     func_02029f10(&t->mUnk_3940.mUnk_0e00, 24, -32);
     func_02029f5c(&t->mUnk_3940.mUnk_0e00, 0);
     t->mUnk_3940.mUnk_0e4c = 3;
@@ -5519,7 +5519,7 @@ static inline s32 func_02084af8_inline(FSFile *f) {
 static inline Unk020f4fd0 *func_02084888_inline2(s32 m, s32 n, s32 o, s32 z) {
     FSFile f;
     UnkStruct_020e89dc *e;
-    s32 s;
+    const char *s;
     const char *u;
     u32 l;
     Unk020f4fd0 *g;
@@ -5548,7 +5548,7 @@ static inline Unk020f4fd0 *func_02084888_inline2(s32 m, s32 n, s32 o, s32 z) {
             r->mUnk_00 = (u8 *) func_020b20e8(l);
             func_020b44a0(&f, r->mUnk_00, n);
             DC_FlushRange(r->mUnk_00, l);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             l = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(l);
             func_020b44a0(&f, r->mUnk_04, o);
@@ -5564,7 +5564,7 @@ static inline Unk020f4fd0 *func_02084888_inline2(s32 m, s32 n, s32 o, s32 z) {
 
 static inline Unk020f4fd0 *func_02084af8_inline2() {
     FSFile f;
-    s32 s;
+    const char *s;
     const char *u;
     u32 l;
     Unk020f4fd0 *g;
@@ -5594,7 +5594,7 @@ static inline Unk020f4fd0 *func_02084af8_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(l);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, l);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             l = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(l);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -5756,7 +5756,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(s32 *a) : MenuRankingBase(a) {
     InitBg(&mUnk_3918, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
-    func_0208e818(&mUnk_3940, (s32) data_020ea990[7].mUnk_00);
+    func_0208e818(&mUnk_3940, data_020ea990[7].mUnk_00);
     func_02029f10(&mUnk_3940.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_3940.mUnk_0e00, 0);
     mUnk_3940.mUnk_0e4c = 3;
@@ -5797,7 +5797,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(s32 *a) : MenuRankingBase(a) {
     InitBg(&mUnk_3918, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
-    func_0208e818(&mUnk_3940, (s32) data_020ea990[7].mUnk_00);
+    func_0208e818(&mUnk_3940, data_020ea990[7].mUnk_00);
     func_02029f10(&mUnk_3940.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_3940.mUnk_0e00, 0);
     mUnk_3940.mUnk_0e4c = 3;
@@ -6478,7 +6478,7 @@ MenuPokemon::MenuPokemon(const Unk020737c8D &a, s32 b, s32 c)
     }
     func_v31();
     func_v32();
-    func_0208e818(&mUnk_5164, (s32) data_020ea990[3].mUnk_00);
+    func_0208e818(&mUnk_5164, data_020ea990[3].mUnk_00);
     func_02029f10(&mUnk_5164.mUnk_0e00, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a);
     func_02029f5c(&mUnk_5164.mUnk_0e00, 0);
     if (mUnk_5fe8 == 13) {
@@ -6507,7 +6507,7 @@ static inline void func_02082234_inline(Unk020f4fd0 *g) {
     FSFile f;
     s32 i;
     s32 n;
-    s32 s;
+    const char *s;
     const char *u;
     if (g->mUnk_00 == 0) {
         e = data_020e89dc;
@@ -6530,7 +6530,7 @@ static inline void func_02082234_inline(Unk020f4fd0 *g) {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -7055,7 +7055,7 @@ static inline s32 func_02080a50_inline(FSFile *f) {
 static inline Unk020f4fd0 *func_02080a50_inline2() {
     FSFile f;
     u32 n;
-    s32 s;
+    const char *s;
     const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -7084,7 +7084,7 @@ static inline Unk020f4fd0 *func_02080a50_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -7105,7 +7105,7 @@ static inline void func_02080a50_inline3(Unk020f4fd0 *g) {
     FSFile f;
     s32 i;
     s32 n;
-    s32 s;
+    const char *s;
     const char *u;
     if (g->mUnk_00 == 0) {
         e = data_020e89dc;
@@ -7128,7 +7128,7 @@ static inline void func_02080a50_inline3(Unk020f4fd0 *g) {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -7317,7 +7317,7 @@ MenuPokemonTap::MenuPokemonTap(const Unk020737c8D &a, s32 b) : MenuPokemonBase(a
     func_v27();
     func_v31();
     func_v32();
-    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), (s32) data_020ea990[3].mUnk_00);
+    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), data_020ea990[3].mUnk_00);
     func_02029f10(OFFSET_PTR(void, this, 0x5f64), *OFFSET_PTR(s16, this, 0x1c), *OFFSET_PTR(s16, this, 0x1e));
     func_02029f5c(OFFSET_PTR(Obj, this, 0x5f64), 0);
     mUnk_5164.mUnk_0e4c = 3;
@@ -7683,7 +7683,7 @@ static inline s32 func_0207f60c_inline(FSFile *f) {
 static inline Unk020f4fd0 *func_0207f60c_inline2() {
     FSFile f;
     u32 n;
-    s32 s;
+    const char *s;
     const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -7712,7 +7712,7 @@ static inline Unk020f4fd0 *func_0207f60c_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -7825,7 +7825,7 @@ MenuPokemonNewEntry::MenuPokemonNewEntry(const Unk020737c8D &a) : MenuPokemonBas
     func_v27();
     func_v31();
     func_v32();
-    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), (s32) data_020ea990[3].mUnk_00);
+    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), data_020ea990[3].mUnk_00);
     func_02029f10(OFFSET_PTR(void, this, 0x5f64), *OFFSET_PTR(s16, this, 0x1c), *OFFSET_PTR(s16, this, 0x1e));
     func_02029f5c(OFFSET_PTR(Obj, this, 0x5f64), 0);
     mUnk_5164.mUnk_0e4c = 3;
@@ -8061,7 +8061,7 @@ MenuYakumono::MenuYakumono(const Unk020737c8D &a) : MenuPokemonBase(a) {
     func_v27();
     func_v31();
     func_v32();
-    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), (s32) data_020ea990[3].mUnk_00);
+    func_0208e818(OFFSET_PTR(UnkStruct_0208e818, this, 0x5164), data_020ea990[3].mUnk_00);
     func_02029f10(OFFSET_PTR(void, this, 0x5f64), *OFFSET_PTR(s16, this, 0x1c), *OFFSET_PTR(s16, this, 0x1e));
     func_02029f5c(OFFSET_PTR(Obj, this, 0x5f64), 0);
     mUnk_5164.mUnk_0e4c = 3;
@@ -8189,7 +8189,7 @@ static inline s32 func_0207e270_inline2(FSFile *f) {
 static inline Unk020f4fd0 *func_0207e270_inline3() {
     FSFile f;
     u32 n;
-    s32 s;
+    const char *s;
     const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -8218,7 +8218,7 @@ static inline Unk020f4fd0 *func_0207e270_inline3() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -8457,7 +8457,7 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     func_020789b4();
     func_02078b74();
     func_0201d5e0(*this, 2);
-    func_0208e818(&mUnk_7168, (s32) data_020ea990[10].mUnk_00);
+    func_0208e818(&mUnk_7168, data_020ea990[10].mUnk_00);
     func_02029f10(OFFSET_PTR(Obj, this, 0x7f68), 24, -32);
     mUnk_7168.mUnk_0e50 = 4;
     mUnk_7168.mUnk_0e52 = 0;
@@ -9696,7 +9696,7 @@ void MenuFile::func_0207c450() {
 static inline Unk020f4fd0 *func_0207b7c0_inline2() {
     FSFile f;
     u32 n;
-    s32 s;
+    const char *s;
     const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -9725,7 +9725,7 @@ static inline Unk020f4fd0 *func_0207b7c0_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -10209,7 +10209,7 @@ static inline s32 func_0207b038_inline(FSFile *f) {
 static inline Unk020f4fd0 *func_0207b038_inline2() {
     FSFile f;
     u32 n;
-    s32 s;
+    const char *s;
     const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -10238,7 +10238,7 @@ static inline Unk020f4fd0 *func_0207b038_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -10372,7 +10372,7 @@ static inline Unk02096248B *func_0207acdc_inline3(UnkStruct_020e89dc *e) {
     FSFile f;
     u32 n;
     const char *u;
-    s32 s;
+    const char *s;
     Unk02096248B *r = new Unk02096248B;
     if (r != 0) {
         u8 a = e->mUnk_0d;
@@ -10385,7 +10385,7 @@ static inline Unk02096248B *func_0207acdc_inline3(UnkStruct_020e89dc *e) {
         r->mUnk_00 = (u8 *) func_020b20e8(n);
         func_020b44a0(&f, r->mUnk_00, 0);
         DC_FlushRange(r->mUnk_00, n);
-        func_020b45b8(&f, (const char *) s);
+        func_020b45b8(&f, s);
         n = func_020b4554(&f);
         r->mUnk_04 = (u8 *) func_020b20e8(n);
         func_020b44a0(&f, r->mUnk_04, 0);
@@ -11236,7 +11236,7 @@ static inline Unk02096248B *func_0207932c_inline3(UnkStruct_020e89dc *e) {
     FSFile f;
     u32 n;
     const char *u;
-    s32 s;
+    const char *s;
     Unk02096248B *r = new Unk02096248B;
     if (r != 0) {
         u8 a = e->mUnk_0d;
@@ -11249,7 +11249,7 @@ static inline Unk02096248B *func_0207932c_inline3(UnkStruct_020e89dc *e) {
         r->mUnk_00 = (u8 *) func_020b20e8(n);
         func_020b44a0(&f, r->mUnk_00, 0);
         DC_FlushRange(r->mUnk_00, n);
-        func_020b45b8(&f, (const char *) s);
+        func_020b45b8(&f, s);
         n = func_020b4554(&f);
         r->mUnk_04 = (u8 *) func_020b20e8(n);
         func_020b44a0(&f, r->mUnk_04, 0);
@@ -11480,7 +11480,7 @@ static inline s32 func_02078df0_inline(FSFile *f) {
 static inline Unk020f4fd0 *func_02078df0_inline2() {
     FSFile f;
     u32 n;
-    s32 s;
+    const char *s;
     const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -11509,7 +11509,7 @@ static inline Unk020f4fd0 *func_02078df0_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -12376,7 +12376,7 @@ static inline u32 func_02075fcc_inline2(FSFile *f, s32 n) {
 static inline Unk020f4fd0 *func_02075fcc_inline3() {
     FSFile f;
     u32 n;
-    s32 s;
+    const char *s;
     const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -12405,7 +12405,7 @@ static inline Unk020f4fd0 *func_02075fcc_inline3() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -13019,7 +13019,7 @@ static inline Unk02096248B *func_020756c4_inline4(UnkStruct_020e89dc *e) {
     FSFile f;
     u32 n;
     const char *u;
-    s32 s;
+    const char *s;
     Unk02096248B *r = new Unk02096248B;
     if (r != 0) {
         u8 b = e->mUnk_0d;
@@ -13032,7 +13032,7 @@ static inline Unk02096248B *func_020756c4_inline4(UnkStruct_020e89dc *e) {
         r->mUnk_00 = (u8 *) func_020b20e8(n);
         func_020b44a0(&f, r->mUnk_00, 0);
         DC_FlushRange(r->mUnk_00, n);
-        func_020b45b8(&f, (const char *) s);
+        func_020b45b8(&f, s);
         n = func_020b4554(&f);
         r->mUnk_04 = (u8 *) func_020b20e8(n);
         func_020b44a0(&f, r->mUnk_04, 0);
@@ -13444,7 +13444,7 @@ MenuClearChecker::MenuClearChecker(s32 *a)
     func_0201d5e0(*this, 2);
     func_0208a028(this);
     func_020899f4(this);
-    func_0208e818(&mUnk_87a0, (s32) data_020ea990[9].mUnk_00);
+    func_0208e818(&mUnk_87a0, data_020ea990[9].mUnk_00);
     func_02029f10(&mUnk_87a0.mUnk_0e00, 24, -32);
     func_02029f5c(&mUnk_87a0.mUnk_0e00, 0);
     mUnk_87a0.mUnk_0e4c = 3;
@@ -13675,7 +13675,7 @@ static inline s32 func_02073eb8_inline(FSFile *f) {
 static inline Unk020f4fd0 *func_02073eb8_inline2() {
     FSFile f;
     u32 n;
-    s32 s;
+    const char *s;
     const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -13704,7 +13704,7 @@ static inline Unk020f4fd0 *func_02073eb8_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -14457,7 +14457,7 @@ void func_020729b8(MenuDictionary *a, u16 *b) {
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     s32 i;
-    s32 s;
+    const char *s;
     Unk02096248B *r;
     void *w;
     func_02096610((&a->mUnk_4460), 20, 3, OFFSET_PTR(u32, a, 0x60));
@@ -14483,7 +14483,7 @@ void func_020729b8(MenuDictionary *a, u16 *b) {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -14521,8 +14521,8 @@ void func_02072650(MenuDictionary *a, u16 *b) {
     UnkStruct_020e89dc *h2;
     s32 m;
     s32 m2;
-    s32 s;
-    s32 s2;
+    const char *s;
+    const char *s2;
     Unk020f4fd0 *g;
     Unk020f4fd0 *g2;
     u32 n;
@@ -14562,7 +14562,7 @@ void func_02072650(MenuDictionary *a, u16 *b) {
                     r->mUnk_00 = (u8 *) func_020b20e8(n);
                     func_020b44a0(&f, r->mUnk_00, 0);
                     DC_FlushRange(r->mUnk_00, n);
-                    func_020b45b8(&f, (const char *) s);
+                    func_020b45b8(&f, s);
                     n = func_020b4554(&f);
                     r->mUnk_04 = (u8 *) func_020b20e8(n);
                     func_020b44a0(&f, r->mUnk_04, 0);
@@ -14620,7 +14620,7 @@ void func_02072650(MenuDictionary *a, u16 *b) {
                 r2->mUnk_00 = (u8 *) func_020b20e8(n2);
                 func_020b44a0(&f2, r2->mUnk_00, 0);
                 DC_FlushRange(r2->mUnk_00, n2);
-                func_020b45b8(&f2, (const char *) s2);
+                func_020b45b8(&f2, s2);
                 n2 = func_020b4554(&f2);
                 r2->mUnk_04 = (u8 *) func_020b20e8(n2);
                 func_020b44a0(&f2, r2->mUnk_04, 0);
@@ -14658,7 +14658,7 @@ void func_02072500(MenuDictionary *a, u16 *b) {
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     s32 i;
-    s32 s;
+    const char *s;
     Unk02096248B *r;
     void *w;
     func_02096610((&a->mUnk_4460), 26, 4, OFFSET_PTR(u32, a, 0x60));
@@ -14684,7 +14684,7 @@ void func_02072500(MenuDictionary *a, u16 *b) {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -14716,7 +14716,7 @@ void func_02072390(MenuDictionary *a) {
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     s32 i;
-    s32 s;
+    const char *s;
     Unk02096248B *r;
     func_02096610((&a->mUnk_4460), 4, 2, OFFSET_PTR(u32, a, 0x20e0));
     g = data_020f4fd0;
@@ -14741,7 +14741,7 @@ void func_02072390(MenuDictionary *a) {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);
@@ -14771,7 +14771,7 @@ void func_020721ec(MenuDictionary *a, s32 b, u16 *c) {
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     s32 i;
-    s32 s;
+    const char *s;
     s32 e2;
     Unk02096248B *r;
     func_02096610((&a->mUnk_4460), 23, 2, OFFSET_PTR(u32, a, 0x21e0) + b * 0x170);
@@ -14797,7 +14797,7 @@ void func_020721ec(MenuDictionary *a, s32 b, u16 *c) {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);

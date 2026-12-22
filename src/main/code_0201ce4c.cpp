@@ -21,7 +21,7 @@ Unk0201c9c4::Unk0201c9c4() {
                    (void (*)(void *)) NopRegionBlockDestructor);
     data_020f18bc = this;
     if (mFreeNodes.mHead != NULL) {
-        NopBlockHeap((Unk020b51f8 *) &mFreeNodes);
+        NopBlockHeap(&mFreeNodes);
     }
     mFreeNodes.mStart = 0;
     mFreeNodes.mEnd = 128;

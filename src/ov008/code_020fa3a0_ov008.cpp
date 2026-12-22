@@ -48,7 +48,7 @@ static ModeStaffroll *data_ov008_020fd320;
 
 static char data_ov008_020fcf9c[] = "ptbl10x11.dat";
 static char data_ov008_020fcf8c[] = "font10x11.dat";
-static UnkStruct_020e89dc data_ov008_020fcfac[1] = {{0, data_ov008_020fcf8c, (s32) data_ov008_020fcf9c, 10, 14}};
+static UnkStruct_020e89dc data_ov008_020fcfac[1] = {{0, data_ov008_020fcf8c, data_ov008_020fcf9c, 10, 14}};
 
 #pragma thumb off
 
@@ -59,7 +59,7 @@ static inline s32 func_ov008_020fb0c0_inline(FSFile *f) {
 static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
     FSFile f;
     u32 n;
-    s32 s;
+    const char *s;
     const char *u;
     Unk020f4fd0 *g;
     UnkStruct_020e89dc *e;
@@ -86,7 +86,7 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
             r->mUnk_00 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_00, 0);
             DC_FlushRange(r->mUnk_00, n);
-            func_020b45b8(&f, (const char *) s);
+            func_020b45b8(&f, s);
             n = func_020b4554(&f);
             r->mUnk_04 = (u8 *) func_020b20e8(n);
             func_020b44a0(&f, r->mUnk_04, 0);

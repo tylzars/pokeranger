@@ -93,7 +93,7 @@ inline HSN::HeapExpBase::~HeapExpBase() {}
 inline HSN::HeapExp::~HeapExp() {}
 
 inline Billboard::Billboard() {
-    func_020b6494((Unk020b6494 *) &mUnk_3c);
+    func_020b6494(&mUnk_3c);
     func_02007574((Unk020b6494 *) &mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
@@ -101,7 +101,7 @@ inline Billboard::Billboard() {
 
 inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
-    func_020b6480((Unk02007558 *) &mUnk_3c);
+    func_020b6480(&mUnk_3c);
 }
 
 static inline s32 func_02063c70_inline(FSFile *f) {
@@ -169,8 +169,8 @@ void UnkStruct_02063c04::func_020641a4() {
 }
 
 void UnkStruct_02063c04::func_02064184() {
-    func_020b6468((Unk02007558 *) func_02006fb8((Unk02006fb8 *) &mUnk_00c));
-    func_020b6468((Unk02007558 *) func_02006fb8((Unk02006fb8 *) &mUnk_2bc));
+    func_020b6468(func_02006fb8((Unk02006fb8 *) &mUnk_00c));
+    func_020b6468(func_02006fb8((Unk02006fb8 *) &mUnk_2bc));
 }
 
 s32 UnkStruct_02063c04::func_02064164() {

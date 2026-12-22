@@ -7,7 +7,7 @@
 
 inline Billboard::~Billboard() {
     func_020b6480(&mUnk_8c);
-    func_020b6480((Unk02007558 *) &mUnk_3c);
+    func_020b6480(&mUnk_3c);
 }
 
 Billboard *func_02027fbc(Billboard *a) {

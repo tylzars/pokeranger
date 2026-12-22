@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020b2bfc.h"
 #include "main/code_020b62ac.h"
 #include "main/code_0200298c.h"
 // Fade state of the kaze and sandstorm layers.
@@ -27,8 +28,7 @@ struct Unk0205f2c4B {
     /* 18 */ s32 mOffsetX;
     /* 1c */ s32 mOffsetY;
     /* 20 */ Unk0200298c *mBeamStates;
-    /* 24 */ s32 mRandomSeed;
-    /* 28 */ s32 mRandomState;
+    /* 24 */ Unk020b2bfc mRandom;
 };
 
 struct Unk0205f2c4C {
@@ -84,8 +84,7 @@ struct Unk0205f2c4F {
     /* 1e */ u16 mFadeFrameCount;
     /* 20 */ u16 mStrength;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ s32 mRandomSeed;
-    /* 28 */ s32 mRandomState;
+    /* 24 */ Unk020b2bfc mRandom;
     /* 2c */ WindStreak mStreaks[10];
     /* a4 */ Unk020b63a0 mKaze4Dat;
     /* b0 */ Unk020b63a0 mKazeBgDat;
@@ -105,8 +104,7 @@ struct Unk0205f2c4G {
     /* 22 */ u16 mFadeFrameCount;
     /* 24 */ u16 mStrength;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ s32 mRandomSeed;
-    /* 2c */ s32 mRandomState;
+    /* 28 */ Unk020b2bfc mRandom;
     /* 30 */ Unk020b63a0 mSandstormDat;
 };
 

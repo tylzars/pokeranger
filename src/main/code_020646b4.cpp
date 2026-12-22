@@ -53,15 +53,15 @@ Unk0206450c *InitEmptyDataFile(Unk0206450c *node, u32 size, s32 flags) {
     return node;
 }
 
-void func_020646b4(Unk0206450c *node, const void *path) {
+void func_020646b4(Unk0206450c *node, const char *path) {
     FSFile file;
     if (node->mUnk_44 != NULL) {
         InitFile(&file);
-        if (func_020b45b8(&file, (const char *) path) != 0) {
+        if (func_020b45b8(&file, path) != 0) {
             func_020b44a0(&file, node->mUnk_44, 0);
             DC_FlushRange(node->mUnk_44, func_020b4554(&file));
             func_020b5148(&node->mUnk_08, node->mUnk_44, func_020b4554(&file));
-            node->mUnk_48 = (const char *) path;
+            node->mUnk_48 = path;
             if (IsCachedFileOpen(&file)) {
                 FS_CloseFile(&file);
             }

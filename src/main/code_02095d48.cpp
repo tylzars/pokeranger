@@ -47,19 +47,19 @@ ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
     mNodeHeap.mHead = NULL;
     mNodeHeap.mTail = NULL;
     if (mVramHeap.mHead != NULL) {
-        NopBlockHeap((Unk020b51f8 *) &mVramHeap);
+        NopBlockHeap(&mVramHeap);
     }
     mVramHeap.mStart = 0;
     mVramHeap.mEnd = 512;
     if (mExtVramHeap.mHead != NULL) {
-        NopBlockHeap((Unk020b51f8 *) &mExtVramHeap);
+        NopBlockHeap(&mExtVramHeap);
     }
     mExtVramHeap.mStart = 0;
     mExtVramHeap.mEnd = 0x2000;
     mFirstEntry = 0;
     mFirstExtEntry = 0;
     if (mNodeHeap.mHead != NULL) {
-        NopBlockHeap((Unk020b51f8 *) &mNodeHeap);
+        NopBlockHeap(&mNodeHeap);
     }
     mNodeHeap.mStart = 0;
     mNodeHeap.mEnd = 128;

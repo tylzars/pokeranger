@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020b2bfc.h"
 #include "main/code_0205f2c4.h"
 #include "main/code_020b62ac.h"
 
@@ -181,8 +182,7 @@ struct Unk0205f778B {
 struct Unk0205f778C {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mNoiseDat;
-    /* 10 */ s32 mRandomSeed;
-    /* 14 */ s32 mRandomState;
+    /* 10 */ Unk020b2bfc mRandom;
     /* 18 */ u8 mLoaded;
     /* 19 */ u8 mVisible;
     /* 1a */ s16 mTexOffsetX;

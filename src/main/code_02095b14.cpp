@@ -13,12 +13,12 @@ Unk02095d20 *func_02095d20(Unk02095d20 *ref) {
 
 #pragma thumb off
 
-static inline void InitBlockHeap(Unk020b51f8 *heap, u32 size) {
-    if (heap->mUnk_08 != NULL) {
+static inline void InitBlockHeap(BlockHeap *heap, u32 size) {
+    if (heap->mHead != NULL) {
         NopBlockHeap(heap);
     }
-    heap->mUnk_00 = 0;
-    heap->mUnk_04 = size;
+    heap->mStart = 0;
+    heap->mEnd = size;
 }
 
 Unk02095b54 *func_02095c48(Unk02095b54 *mgr, u32 vramSize) {
@@ -30,8 +30,8 @@ Unk02095b54 *func_02095c48(Unk02095b54 *mgr, u32 vramSize) {
     mgr->mUnk_0010.mEnd = 0;
     mgr->mUnk_0010.mHead = NULL;
     mgr->mUnk_0010.mTail = NULL;
-    InitBlockHeap((Unk020b51f8 *) &mgr->mUnk_0000, vramSize);
-    InitBlockHeap((Unk020b51f8 *) &mgr->mUnk_0010, 512);
+    InitBlockHeap(&mgr->mUnk_0000, vramSize);
+    InitBlockHeap(&mgr->mUnk_0010, 512);
     Unk020b5214B *node = mgr->mUnk_0020;
     for (s32 i = 0; i < 512; i++, node++) {
         AllocHeapBlockFromStart(&mgr->mUnk_0010, node, 1, 1);
@@ -70,7 +70,7 @@ CharsVramRef *func_02095b9c(Unk02095b54 *mgr, u32 size, u32 alignment) {
             ref++;
         }
     } else {
-        NopBlockHeapWrapper((Unk020b51f8 *) mgr);
+        NopBlockHeapWrapper(&mgr->mUnk_0000);
     }
     AllocHeapBlockFromStart(&mgr->mUnk_0010, node, 1, 1);
     return NULL;
@@ -89,18 +89,18 @@ void FreeCharsVramBlock(Unk02095b54 *mgr, Unk020b5214B **block) {
 
 #pragma thumb off
 
-void func_02095b20(Unk020b51f8 *heap, u32 size) {
-    if (heap->mUnk_08 != NULL) {
+void func_02095b20(BlockHeap *heap, u32 size) {
+    if (heap->mHead != NULL) {
         NopBlockHeap(heap);
     }
-    heap->mUnk_00 = 0;
-    heap->mUnk_04 = size;
+    heap->mStart = 0;
+    heap->mEnd = size;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void NopBlockHeapWrapper(Unk020b51f8 *heap) {
+void NopBlockHeapWrapper(BlockHeap *heap) {
     NopBlockHeap(heap);
 }
 #pragma thumb on

@@ -29,7 +29,7 @@ Unk0201cf54::Unk0201cf54() {
                    (void (*)(void *)) NopBlockSlotDestructor);
     data_020f18c0 = this;
     if (mFreeNodes.mHead != NULL) {
-        NopBlockHeap((Unk020b51f8 *) &mFreeNodes);
+        NopBlockHeap(&mFreeNodes);
     }
     mFreeNodes.mStart = 0;
     mFreeNodes.mEnd = 32;
@@ -49,12 +49,12 @@ void NopBlockSlotDestructor() {}
 
 void func_0201cff4(Unk0201cf54 *allocator) {
     if (allocator->mFirstRange.mHead != NULL) {
-        NopBlockHeap((Unk020b51f8 *) allocator);
+        NopBlockHeap(&allocator->mFirstRange);
     }
     allocator->mFirstRange.mStart = 0;
     allocator->mFirstRange.mEnd = 0x200;
     if (allocator->mSecondRange.mHead != NULL) {
-        NopBlockHeap((Unk020b51f8 *) &allocator->mSecondRange);
+        NopBlockHeap(&allocator->mSecondRange);
     }
     allocator->mSecondRange.mStart = 0;
     allocator->mSecondRange.mEnd = 0x200;

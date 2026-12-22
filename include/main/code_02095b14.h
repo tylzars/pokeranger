@@ -3,9 +3,9 @@
 #include "types.h"
 #include "main/code_020b51f8.h"
 
-void NopBlockHeapWrapper(Unk020b51f8 *heap);
+void NopBlockHeapWrapper(BlockHeap *heap);
 
-void func_02095b20(Unk020b51f8 *heap, u32 size);
+void func_02095b20(BlockHeap *heap, u32 size);
 
 struct CharsVramRef {
     /* 0x00 */ Unk020b5214B *mBlock;

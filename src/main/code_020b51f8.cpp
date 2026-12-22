@@ -170,11 +170,11 @@ Unk020b5214B *AllocHeapBlockFromEnd(BlockHeap *heap, Unk020b5214B *node, u32 siz
 
 #pragma thumb off
 
-void NopBlockHeap(Unk020b51f8 *heap) {
-    HeapBlockView *block = heap->mUnk_08;
+void NopBlockHeap(BlockHeap *heap) {
+    Unk020b5214B *block = heap->mHead;
     if (block != NULL) {
         do {
-            block = block->mNext;
+            block = block->mUnk_0c;
         } while (block != NULL);
     }
 }

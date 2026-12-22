@@ -37,17 +37,17 @@ Unk020b5504::Unk020b5504() {
     mUnk_2814.mEnd = 0;
     mUnk_2814.mHead = NULL;
     mUnk_2814.mTail = NULL;
-    mUnk_2824.mUnk_00 = 0;
-    mUnk_2824.mUnk_04 = 0;
-    mUnk_2824.mUnk_08 = NULL;
-    mUnk_2830 = 0;
-    mUnk_2834.mUnk_00 = 0;
-    mUnk_2834.mUnk_04 = 0;
-    mUnk_2834.mUnk_08 = NULL;
-    mUnk_2840 = 0;
+    mUnk_2824.mStart = 0;
+    mUnk_2824.mEnd = 0;
+    mUnk_2824.mHead = NULL;
+    mUnk_2824.mTail = NULL;
+    mUnk_2834.mStart = 0;
+    mUnk_2834.mEnd = 0;
+    mUnk_2834.mHead = NULL;
+    mUnk_2834.mTail = NULL;
     data_020f5004 = (Unk020b567c *) this;
     if (mUnk_2814.mHead != NULL) {
-        NopBlockHeap((Unk020b51f8 *) &mUnk_2814);
+        NopBlockHeap(&mUnk_2814);
     }
     mUnk_2814.mStart = 0;
     mUnk_2814.mEnd = TEXTURE_VRAM_REF_COUNT;

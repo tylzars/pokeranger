@@ -555,7 +555,7 @@ public:
     /* e56 */ s16 mUnk_0e56;
 };
 
-void func_0208e818(UnkStruct_0208e818 *a, s32 b);
+void func_0208e818(UnkStruct_0208e818 *a, const char *b);
 
 void func_0208e6f4(UnkStruct_0208e818 *a);
 
@@ -1232,7 +1232,7 @@ struct UnkStruct_0208802cC {
 struct UnkStruct_020e89dc {
     /* 00 */ s32 mUnk_00;
     /* 04 */ const char *mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ const char *mUnk_08;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 mUnk_0e[2];

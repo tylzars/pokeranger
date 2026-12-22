@@ -1,9 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02007558.h"
-
-Unk02007558 *func_020b6480(Unk02007558 *handle);
 
 struct Unk020b5214B;
 struct Unk020b5504B;
@@ -16,6 +13,7 @@ struct Unk020b6494 {
 };
 
 void func_020b6494(Unk020b6494 *handle);
+Unk020b6494 *func_020b6480(Unk020b6494 *handle);
 u32 RemoveVramRefUse(Unk020b5504B *ref);
 u32 func_020b64cc(Unk020b5504B *ref);
 void InitVramRef(Unk020b5504B *ref, Unk020b5214B *block);

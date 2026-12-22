@@ -174,16 +174,16 @@ void ReleasePaletteRef(Unk020b567c *manager, Unk020b5504B *ref) {
 
 void func_020b5600(Unk020b5504 *manager, u32 textureSize, u32 paletteSize) {
     func_020b55d0(manager);
-    if (manager->mUnk_2824.mUnk_08 != NULL) {
+    if (manager->mUnk_2824.mHead != NULL) {
         NopBlockHeap(&manager->mUnk_2824);
     }
-    manager->mUnk_2824.mUnk_00 = 16;
-    manager->mUnk_2824.mUnk_04 = textureSize;
-    if (manager->mUnk_2834.mUnk_08 != NULL) {
+    manager->mUnk_2824.mStart = 16;
+    manager->mUnk_2824.mEnd = textureSize;
+    if (manager->mUnk_2834.mHead != NULL) {
         NopBlockHeap(&manager->mUnk_2834);
     }
-    manager->mUnk_2834.mUnk_00 = 16;
-    manager->mUnk_2834.mUnk_04 = paletteSize;
+    manager->mUnk_2834.mStart = 16;
+    manager->mUnk_2834.mEnd = paletteSize;
     NopVramManagerHeaps(manager);
 }
 

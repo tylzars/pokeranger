@@ -10,7 +10,7 @@ struct Unk020b5504B {
     /* 04 */ Unk020b5214B *mUnk_04;
     /* 08 */ Unk020b5504B *mUnk_08;
     /* 0c */ Unk020b5504B *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ const void *mUnk_10;
 };
 
 // Texture and palette VRAM; a released block is freed by the second update after its release.
@@ -29,10 +29,8 @@ public:
     /* 0010 */ Unk020b5504B *mUnk_0010;
     /* 0014 */ u8 pad_0014[0x2800];
     /* 2814 */ BlockHeap mUnk_2814;
-    /* 2824 */ Unk020b51f8 mUnk_2824;
-    /* 2830 */ u32 mUnk_2830;
-    /* 2834 */ Unk020b51f8 mUnk_2834;
-    /* 2840 */ u32 mUnk_2840;
+    /* 2824 */ BlockHeap mUnk_2824;
+    /* 2834 */ BlockHeap mUnk_2834;
 };
 
 void NopVramManagerHeaps(Unk020b5504 *manager);

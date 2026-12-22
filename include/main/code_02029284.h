@@ -30,7 +30,7 @@ public:
     ObjBase(u16 a, const void *b);
     virtual ~ObjBase();
     u8 *func_02029380(u8 *a);
-    void func_02029390(const void *a);
+    void func_02029390(const char *a);
 
     /* 4c */ Unk0206450cB *mDataFile;
 };

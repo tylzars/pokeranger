@@ -32,7 +32,7 @@ struct ShadowImage {
 };
 
 struct ShadowPalette {
-    /* 0x00 */ s32 mData;
+    /* 0x00 */ const void *mData;
     /* 0x04 */ u16 mByteCount;
 };
 

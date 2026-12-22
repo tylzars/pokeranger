@@ -64,7 +64,7 @@ void func_020025a0(CharacterMgr *a) {
                 *q++ = d;
             }
             DC_FlushRange(a->mUnk_d0[i], 128);
-            func_020b5f7c((Unk020b60f8 *) &a->mUnk_94[i], (s32) a->mUnk_d0[i], 128);
+            func_020b5f7c(&a->mUnk_94[i], a->mUnk_d0[i], 128);
         }
     }
 }

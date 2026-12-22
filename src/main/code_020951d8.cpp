@@ -143,12 +143,12 @@ void func_020953ec(Unk02092d04B *a, Unk02095940 *b, Yakumono *c) {
                 a->mUnk_4a = b->mUnk_00->mUnk_06;
                 break;
             case 6:
-                a->mUnk_48 = b->mUnk_00->mUnk_04 + func_020b2bd4((Unk020b2bfc *) &data_020f44bc->mUnk_04,
-                                                                 b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
+                a->mUnk_48 = b->mUnk_00->mUnk_04 +
+                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
                 break;
             case 7:
-                a->mUnk_4a = b->mUnk_00->mUnk_04 + func_020b2bd4((Unk020b2bfc *) &data_020f44bc->mUnk_04,
-                                                                 b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
+                a->mUnk_4a = b->mUnk_00->mUnk_04 +
+                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
                 break;
             case 8:
                 a->mUnk_48 = a->mUnk_48 + b->mUnk_00->mUnk_04;
@@ -190,12 +190,12 @@ void func_020953ec(Unk02092d04B *a, Unk02095940 *b, Yakumono *c) {
                 a->mUnk_50 = b->mUnk_00->mUnk_06;
                 break;
             case 15:
-                a->mUnk_4e = b->mUnk_00->mUnk_04 + func_020b2bd4((Unk020b2bfc *) &data_020f44bc->mUnk_04,
-                                                                 b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
+                a->mUnk_4e = b->mUnk_00->mUnk_04 +
+                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
                 break;
             case 16:
-                a->mUnk_50 = b->mUnk_00->mUnk_04 + func_020b2bd4((Unk020b2bfc *) &data_020f44bc->mUnk_04,
-                                                                 b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
+                a->mUnk_50 = b->mUnk_00->mUnk_04 +
+                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mUnk_00->mUnk_06 - b->mUnk_00->mUnk_04 + 1);
                 break;
             case 17:
                 func_02095758(a, c, b->mUnk_00->mUnk_04);
