@@ -175,7 +175,7 @@ ModeDictionaryInit::ModeDictionaryInit() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    func_020b5600((Unk020b5504 *) data_020f5004, 0x20000, 0x10000);
+    func_020b5600(data_020f5004, 0x20000, 0x10000);
     func_0201ca90(data_020f18bc, 0x4000, 0x8000, 0x8000, 0xc000, 0xc000, 0x14000, 0x14000, 0x1c000, 0x4000, 0x8000,
                   0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     func_0201cff4(data_020f18c0);
@@ -233,9 +233,7 @@ ModeDictionary::~ModeDictionary() {
             mUnk_9bb8[i] = 0;
         }
         if (mUnk_9bd0[i] != 0) {
-            if (mUnk_9bd0[i] != 0) {
-                ((Unk020f4724C *) mUnk_9bd0[i])->vfunc_1();
-            }
+            delete mUnk_9bd0[i];
             mUnk_9bd0[i] = 0;
         }
     }
@@ -247,14 +245,10 @@ ModeDictionary::~ModeDictionary() {
         }
     }
     if (mUnk_9bec != 0) {
-        if (mUnk_9bec != 0) {
-            ((Unk020f4724C *) mUnk_9bec)->vfunc_1();
-        }
+        delete mUnk_9bec;
     }
     if (mUnk_9bf0 != 0) {
-        if (mUnk_9bf0 != 0) {
-            ((Unk020f4724C *) mUnk_9bf0)->vfunc_1();
-        }
+        delete mUnk_9bf0;
     }
     if (mUnk_9b90 != 0) {
         func_020b20b0(mUnk_9b90);
@@ -466,7 +460,7 @@ void ModeDictionary::func_ov014_020fbb28() {
         mUnk_9ba4 = func_020b4fb0(&u, v1 = "standObjDesc");
     }
     if (mUnk_9bb8[0] == 0) {
-        p = (CursorObjBase *) new Unk0208e19c(0x800);
+        p = &(new Unk0208e19c(0x800))->mUnk_00;
         mUnk_9bb8[0] = p;
         func_0208e074(mUnk_9bb8[0], (s32) mUnk_9ba4, 0, 0, 2, 1, 0);
         func_0208e140(mUnk_9bb8[0], a, 49);
@@ -477,7 +471,7 @@ void ModeDictionary::func_ov014_020fbb28() {
     }
     for (i = 1; i < 6; i++) {
         if (mUnk_9bb8[i] == 0) {
-            p = (CursorObjBase *) new Unk0208e19c(*mUnk_9bb8[0]);
+            p = &(new Unk0208e19c(*mUnk_9bb8[0]))->mUnk_00;
             mUnk_9bb8[i] = p;
             func_0208e140(mUnk_9bb8[i], a, i * 30 + 49);
             func_0208e160(mUnk_9bb8[i], i);
@@ -517,7 +511,7 @@ void ModeDictionary::func_ov014_020fbb28() {
         mUnk_9bac = func_020b4fb0(&u, v1);
     }
     if (mUnk_9be8 == 0) {
-        p = (CursorObjBase *) new Unk0208e19c(0x800);
+        p = &(new Unk0208e19c(0x800))->mUnk_00;
         mUnk_9be8 = p;
         func_0208e074(mUnk_9be8, (s32) mUnk_9bac, 0, 2, 2, 1, 1);
         func_0208e140(mUnk_9be8, 215, 20);
@@ -960,7 +954,7 @@ FactoryBase *ModeDictionary::func_ov014_020fa744(s32 a, s32 b) {
                     }
                     mUnk_9c91 = 1;
                     if (mUnk_9bf4.mUnk_18 != 0) {
-                        OFFSET_PTR(Unk020737c8C, this, 0x8c)->vfunc_2(37);
+                        mUnk_8c.func_v2(37);
                     }
                 } else {
                     mUnk_9c84 = func_ov014_020fafd8(a, b);
@@ -970,12 +964,12 @@ FactoryBase *ModeDictionary::func_ov014_020fa744(s32 a, s32 b) {
                 func_0208df44(mUnk_9bb8[(mUnk_9c90 + mUnk_9c84) % 6], 0, 0, 1, 0, 0);
                 mUnk_9c8c = mUnk_9c30[mUnk_9c90 + mUnk_9c84];
                 func_02019124(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0], mUnk_9c8c);
-                OFFSET_PTR(Unk020737c8C, this, 0x8c)->vfunc_2(29);
+                mUnk_8c.func_v2(29);
                 mUnk_9c8a = 3;
             } else {
                 if (func_ov014_020faf70(a, b) != 0) {
                     func_0208df44(mUnk_9be8, 0, 2, 1, 0, 0);
-                    OFFSET_PTR(Unk020737c8C, this, 0x8c)->vfunc_2(32);
+                    mUnk_8c.func_v2(32);
                     mUnk_9c8a = 5;
                 }
             }

@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-Unk020b5504B *func_020b5958(Unk020b567c *manager, u32 size) {
+Unk020b5504B *func_020b5958(Unk020b5504 *manager, u32 size) {
     Unk020b5214B *node = manager->mUnk_2814.mHead;
     Unk020b5214B *block;
     Unk020b5504B *ref;
@@ -33,7 +33,7 @@ Unk020b5504B *func_020b5958(Unk020b567c *manager, u32 size) {
     return ref;
 }
 
-Unk020b5504B *func_020b589c(Unk020b567c *manager, u32 size) {
+Unk020b5504B *func_020b589c(Unk020b5504 *manager, u32 size) {
     Unk020b5214B *node = manager->mUnk_2814.mHead;
     Unk020b5214B *block;
     Unk020b5504B *ref;
@@ -65,7 +65,7 @@ Unk020b5504B *func_020b589c(Unk020b567c *manager, u32 size) {
 
 #pragma thumb off
 
-void ReleaseTextureRef(Unk020b567c *manager, Unk020b5504B *ref) {
+void ReleaseTextureRef(Unk020b5504 *manager, Unk020b5504B *ref) {
     Unk020b5504B *neighbor = ref->mUnk_0c;
     if (neighbor != NULL) {
         neighbor->mUnk_08 = ref->mUnk_08;
@@ -88,7 +88,7 @@ void ReleaseTextureRef(Unk020b567c *manager, Unk020b5504B *ref) {
 
 #pragma thumb off
 
-Unk020b5504B *func_020b578c(Unk020b567c *manager, u32 size) {
+Unk020b5504B *func_020b578c(Unk020b5504 *manager, u32 size) {
     Unk020b5214B *node = manager->mUnk_2814.mHead;
     Unk020b5214B *block;
     Unk020b5504B *ref;
@@ -117,7 +117,7 @@ Unk020b5504B *func_020b578c(Unk020b567c *manager, u32 size) {
     return ref;
 }
 
-Unk020b5504B *func_020b56d0(Unk020b567c *manager, u32 size) {
+Unk020b5504B *func_020b56d0(Unk020b5504 *manager, u32 size) {
     Unk020b5214B *node = manager->mUnk_2814.mHead;
     Unk020b5214B *block;
     Unk020b5504B *ref;
@@ -149,7 +149,7 @@ Unk020b5504B *func_020b56d0(Unk020b567c *manager, u32 size) {
 
 #pragma thumb off
 
-void ReleasePaletteRef(Unk020b567c *manager, Unk020b5504B *ref) {
+void ReleasePaletteRef(Unk020b5504 *manager, Unk020b5504B *ref) {
     Unk020b5504B *neighbor = ref->mUnk_0c;
     if (neighbor != NULL) {
         neighbor->mUnk_08 = ref->mUnk_08;

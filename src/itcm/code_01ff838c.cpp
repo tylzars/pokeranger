@@ -58,7 +58,7 @@ extern "C" void func_01ff838c(Billboard *billboard) {
     if (texAddress == 0 || paletteAddress == 0) {
         return;
     }
-    Vec3 position = *(Vec3 *) &billboard->mUnk_4c;
+    Vec3 position = billboard->mUnk_4c;
     texParamBit = (billboard->mUnk_84 & 0x20) ? TEX_PARAM_BIT_CLEAR : TEX_PARAM_BIT_SET;
     reg_G3_COLOR = billboard->mUnk_88;
     parts = (Unk020295fcJ *) billboard->mUnk_38[billboard->mUnk_2a0.mUnk_00].mUnk_00;
@@ -142,8 +142,8 @@ extern "C" void func_01ff838c(Billboard *billboard) {
         if (billboard->mUnk_80 == 0) {
             WriteBillboardTranslation(position.x + shiftX, position.y - shiftY, position.z);
         } else {
-            WriteBillboardTranslation(billboard->mUnk_4c + billboard->mUnk_7c, billboard->mUnk_50 - billboard->mUnk_7e,
-                                      billboard->mUnk_54);
+            WriteBillboardTranslation(billboard->mUnk_4c.x + billboard->mUnk_7c,
+                                      billboard->mUnk_4c.y - billboard->mUnk_7e, billboard->mUnk_4c.z);
             G3_RotZ(sinAngle, cosAngle);
             WriteBillboardTranslation(shiftX - billboard->mUnk_7c, billboard->mUnk_7e - shiftY, 0);
         }

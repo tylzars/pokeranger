@@ -323,7 +323,7 @@ void func_020284d4(Unk02028004 *a, Unk02027124C *b) {
     s32 f;
     s32 d = b->mUnk_018;
     s32 c = b->mUnk_014;
-    e = b->mUnk_01c[0].mUnk_54;
+    e = b->mUnk_01c[0].mUnk_4c.z;
     Vec3 v;
     if (func_020020d4(&b->mUnk_adc.mUnk_2a0, b->mUnk_adc.mUnk_30) == 0) {
         func_01ff8b04(&b->mUnk_adc);

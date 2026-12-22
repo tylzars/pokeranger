@@ -9,7 +9,7 @@
 
 #pragma thumb off
 
-Unk020b567c *data_020f5004;
+Unk020b5504 *data_020f5004;
 
 void ConstructVramRef(Unk020b5504B *ref) {
     InitVramRef(ref, NULL);
@@ -45,7 +45,7 @@ Unk020b5504::Unk020b5504() {
     mUnk_2834.mEnd = 0;
     mUnk_2834.mHead = NULL;
     mUnk_2834.mTail = NULL;
-    data_020f5004 = (Unk020b567c *) this;
+    data_020f5004 = this;
     if (mUnk_2814.mHead != NULL) {
         NopBlockHeap(&mUnk_2814);
     }

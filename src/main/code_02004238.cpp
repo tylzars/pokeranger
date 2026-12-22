@@ -25,10 +25,10 @@ void Character::vfunc_0c() {
         s32 r = func_0200446c(this);
         if (r != 0) {
             mUnk_48 = r;
-            p = (Vec3 *) &mUnk_4c;
+            p = &mUnk_4c;
             Vec3 v = *p;
             Vec3 w = v;
-            h = func_02006fc0((Unk02006fc8 *) ((u8 *) this + 8));
+            h = func_02006fc0(&(Billboard &) *this);
             func_02006fc8((u8 *) this + 8, 0x7fff);
             mUnk_408 = data_020f1884->mUnk_2c;
             w.x = w.x + mUnk_408;

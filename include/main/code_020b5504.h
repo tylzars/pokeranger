@@ -22,8 +22,8 @@ public:
         ::operator delete(a);
     }
 
-    /* 0000 */ u32 mUnk_0000;
-    /* 0004 */ u32 mUnk_0004;
+    /* 0000 */ Unk020b5504B *mUnk_0000;
+    /* 0004 */ Unk020b5504B *mUnk_0004;
     /* 0008 */ Unk020b5504B *mUnk_0008;
     /* 000c */ Unk020b5504B *mUnk_000c;
     /* 0010 */ Unk020b5504B *mUnk_0010;
@@ -38,27 +38,12 @@ void FreeDelayedVramRefs(Unk020b5504 *manager);
 void func_020b55d0(Unk020b5504 *manager);
 void func_020b5600(Unk020b5504 *manager, u32 textureSize, u32 paletteSize);
 
-struct Unk020b5504B;
+void ReleasePaletteRef(Unk020b5504 *manager, Unk020b5504B *ref);
 
-struct Unk020b567c {
-    /* 0x0000 */ Unk020b5504B *mUnk_0000;
-    /* 0x0004 */ Unk020b5504B *mUnk_0004;
-    /* 0x0008 */ Unk020b5504B *mUnk_0008;
-    /* 0x000c */ Unk020b5504B *mUnk_000c;
-    /* 0x0010 */ u8 pad_0010[0x2804];
-    /* 0x2814 */ BlockHeap mUnk_2814;
-    /* 0x2824 */ BlockHeap mUnk_2824;
-    /* 0x2834 */ BlockHeap mUnk_2834;
-};
+Unk020b5504B *func_020b56d0(Unk020b5504 *manager, u32 size);
+Unk020b5504B *func_020b578c(Unk020b5504 *manager, u32 size);
 
-void ReleasePaletteRef(Unk020b567c *manager, Unk020b5504B *ref);
+void ReleaseTextureRef(Unk020b5504 *manager, Unk020b5504B *ref);
 
-Unk020b5504B *func_020b56d0(Unk020b567c *manager, u32 size);
-Unk020b5504B *func_020b578c(Unk020b567c *manager, u32 size);
-
-struct Unk020b567c;
-
-void ReleaseTextureRef(Unk020b567c *manager, Unk020b5504B *ref);
-
-Unk020b5504B *func_020b589c(Unk020b567c *manager, u32 size);
-Unk020b5504B *func_020b5958(Unk020b567c *manager, u32 size);
+Unk020b5504B *func_020b589c(Unk020b5504 *manager, u32 size);
+Unk020b5504B *func_020b5958(Unk020b5504 *manager, u32 size);

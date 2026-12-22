@@ -582,8 +582,8 @@ alias RelocateDataFile _Z16RelocateDataFileP11Unk020b4f84 0
 alias func_020b5124 _Z13func_020b5124P11Unk020b4f84 0
 alias NopBlockHeap _Z12NopBlockHeapP9BlockHeap 0
 alias RemoveHeapBlock _Z15RemoveHeapBlockP12Unk020b5214B 0
-alias ReleasePaletteRef _Z17ReleasePaletteRefP11Unk020b567cP12Unk020b5504B 0
-alias ReleaseTextureRef _Z17ReleaseTextureRefP11Unk020b567cP12Unk020b5504B 0
+alias ReleasePaletteRef _Z17ReleasePaletteRefP11Unk020b5504P12Unk020b5504B 0
+alias ReleaseTextureRef _Z17ReleaseTextureRefP11Unk020b5504P12Unk020b5504B 0
 alias func_020b63a0 _Z13func_020b63a0P11Unk020b63a0 0
 alias func_020b63b8 _Z13func_020b63b8P11Unk020b63a0 0
 alias func_020b6494 _Z13func_020b6494P11Unk020b6494 0
@@ -778,10 +778,10 @@ alias func_02096640 _ZN11Unk02096248D1Ev 0
 alias func_0209b284 _Z13func_0209b284P11Unk0209b1a4P11Unk0209b118 0
 alias func_0209b2a4 _Z13func_0209b2a4P11Unk0209b1a4iP12Unk02003260Aj 0
 alias func_020b45b8 _Z13func_020b45b8P6FSFilePKcz 0
-alias func_020b56d0 _Z13func_020b56d0P11Unk020b567cj 0
-alias func_020b578c _Z13func_020b578cP11Unk020b567cj 0
-alias func_020b589c _Z13func_020b589cP11Unk020b567cj 0
-alias func_020b5958 _Z13func_020b5958P11Unk020b567cj 0
+alias func_020b56d0 _Z13func_020b56d0P11Unk020b5504j 0
+alias func_020b578c _Z13func_020b578cP11Unk020b5504j 0
+alias func_020b589c _Z13func_020b589cP11Unk020b5504j 0
+alias func_020b5958 _Z13func_020b5958P11Unk020b5504j 0
 alias func_020b6480 _Z13func_020b6480P11Unk020b6494 0
 alias func_020dac8c __cxa_vec_new 0
 alias func_02002708 _Z13func_02002708PvP12Unk02003260A 0
@@ -1424,7 +1424,7 @@ alias func_02006d90 _ZN9Billboard8vfunc_08Ev 0
 alias _ZN9Billboard8vfunc_0cEv func_01ff838c 0
 alias func_02006d94 _ZN9BillboardD1Ev 0
 alias func_02006e10 _Z13func_02006e10P11Unk02006e80P12Unk02007048B 0
-alias func_02006fc0 _Z13func_02006fc0P11Unk02006fc8 0
+alias func_02006fc0 _Z13func_02006fc0P9Billboard 0
 alias func_02006fd0 _Z13func_02006fd0P9Billboard 0
 alias func_020071b0 _ZN5ZSort8vfunc_0cEv 0
 alias SetupZSortCamera _Z16SetupZSortCamerai 0

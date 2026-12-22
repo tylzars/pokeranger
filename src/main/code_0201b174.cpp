@@ -54,10 +54,10 @@ s32 func_0201b174(Unk0201b174 *missionData) {
         if (func_020b45b8(&file, missionData->mUnk_164)) {
             loaded = 1;
             size = func_020b4554(&file);
-            missionData->mMissionFile = (u32 *) func_020b20e8(size);
+            missionData->mMissionFile = (u8 *) func_020b20e8(size);
             func_020b44a0(&file, missionData->mMissionFile, 0);
             DC_FlushRange(missionData->mMissionFile, size);
-            bytes = (u8 *) missionData->mMissionFile;
+            bytes = missionData->mMissionFile;
             missionData->mUnk_14c = NULL;
             missionData->mUnk_150 = NULL;
             missionData->mUnk_154 = NULL;
@@ -73,7 +73,7 @@ s32 func_0201b174(Unk0201b174 *missionData) {
     } else {
         InitFile(&deliveryFile);
         if (func_020b45b8(&deliveryFile, missionData->mUnk_164)) {
-            missionData->mMissionFile = (u32 *) func_020b20e8(func_0201b174_inline2(&deliveryFile, 1));
+            missionData->mMissionFile = (u8 *) func_020b20e8(func_0201b174_inline2(&deliveryFile, 1));
             if (func_020b44a0(&deliveryFile, missionData->mMissionFile, 0)) {
                 DC_FlushRange(missionData->mMissionFile, func_020b4554(&deliveryFile));
                 loaded = 1;
@@ -92,9 +92,9 @@ s32 func_0201b174(Unk0201b174 *missionData) {
             func_020d59ac(name, c1 != 0 ? c1 + 1 : missionData->mUnk_164);
             r6 = GetSaveFileSize(data_020f187c, name);
             if (r6 == 0) {
-                missionData->mMissionFile = (u32 *) func_020b20e8(0x20);
+                missionData->mMissionFile = (u8 *) func_020b20e8(0x20);
             } else {
-                missionData->mMissionFile = (u32 *) func_020b20e8(r6);
+                missionData->mMissionFile = (u8 *) func_020b20e8(r6);
             }
             switch (ReadSaveFileByName(data_020f187c, missionData->mMissionFile, r6, name)) {
                 case 0:
@@ -118,11 +118,11 @@ s32 func_0201b174(Unk0201b174 *missionData) {
             }
         }
         if (loaded != 0) {
-            p = missionData->mMissionFile;
-            missionData->mUnk_14c = (u8 *) missionData->mMissionFile + p[0];
-            missionData->mUnk_150 = (u8 *) missionData->mMissionFile + p[2];
-            bytes = (u8 *) missionData->mMissionFile + p[4];
-            missionData->mUnk_154 = (u8 *) missionData->mMissionFile + p[6];
+            p = (u32 *) missionData->mMissionFile;
+            missionData->mUnk_14c = missionData->mMissionFile + p[0];
+            missionData->mUnk_150 = missionData->mMissionFile + p[2];
+            bytes = missionData->mMissionFile + p[4];
+            missionData->mUnk_154 = missionData->mMissionFile + p[6];
             missionData->mUnk_158 = p[1];
             missionData->mUnk_15c = p[3];
             size = p[5];

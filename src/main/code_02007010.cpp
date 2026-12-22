@@ -4,9 +4,9 @@
 
 void func_0200702c(void *self, Vec3 *position) {
     Unk02007010 *billboard = (Unk02007010 *) self;
-    billboard->mUnk_4c = position->x;
-    billboard->mUnk_50 = position->y;
-    billboard->mUnk_54 = position->z;
+    billboard->mUnk_4c.x = position->x;
+    billboard->mUnk_4c.y = position->y;
+    billboard->mUnk_4c.z = position->z;
 }
 
 void ResetBillboardColors(Unk02007010 *billboard) {

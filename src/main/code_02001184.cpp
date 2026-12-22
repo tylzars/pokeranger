@@ -39,7 +39,7 @@ void func_020011fc() {
         while (1) {
             G3X_Reset();
             if (data_020f5004 != NULL) {
-                FreeDelayedVramRefs((Unk020b5504 *) data_020f5004);
+                FreeDelayedVramRefs(data_020f5004);
             }
             if (func_020014c0(system) != 0) {
                 break;

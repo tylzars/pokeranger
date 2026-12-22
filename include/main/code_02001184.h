@@ -6,7 +6,7 @@
 #include "main/code_0201dba4.h"
 #include "main/code_020b1064.h"
 
-struct Unk020b567c;
+class Unk020b5504;
 
 class UnkStruct_020011fcB {
 public:
@@ -161,7 +161,7 @@ extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
 extern "C" void VBlankIntrWait();
 void func_020011fc();
 
-extern Unk020b567c *data_020f5004;
+extern Unk020b5504 *data_020f5004;
 extern Unk020f500c *data_020f500c;
 
 class Unk02000b88C {

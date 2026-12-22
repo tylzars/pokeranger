@@ -345,7 +345,7 @@ void func_02093a2c(Yakumono *a) {
             }
             if (i < 3) {
                 p = func_02006e10(data_020f1888, a->mUnk_650[0]);
-                a->mUnk_5c4[i] = (s32) p;
+                a->mUnk_5c4[i] = p;
                 if (p != 0) {
                     s32 d;
                     s32 e;
@@ -377,7 +377,7 @@ void func_02093818(Yakumono *a) {
     s32 i;
     if (func_02093818_inline(a) != 0 && (a->mUnk_418 & 0x400) != 0) {
         for (i = 0; i < 3; i++) {
-            Billboard *p = (Billboard *) a->mUnk_5c4[i];
+            Billboard *p = a->mUnk_5c4[i];
             if (p != 0) {
                 func_01ff8b04(p);
                 if (func_020020d4(&p->mUnk_2a0, p->mUnk_30) != 0) {
@@ -400,7 +400,7 @@ void func_020937bc(Yakumono *a) {
     if (func_02093818_inline(a) != 0) {
         for (i = 0; i < 3; i++) {
             if (a->mUnk_5c4[i] != 0) {
-                func_01ff838c((Billboard *) a->mUnk_5c4[i]);
+                func_01ff838c(a->mUnk_5c4[i]);
             }
         }
     }

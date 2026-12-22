@@ -36,9 +36,7 @@ struct Billboard : public ZSort {
     /* 0x038 */ Unk020b60f8B *mUnk_38;
     /* 0x03c */ Unk020b60f8 mUnk_3c;
     /* 0x048 */ s32 mUnk_48;
-    /* 0x04c */ s32 mUnk_4c;
-    /* 0x050 */ s32 mUnk_50;
-    /* 0x054 */ s32 mUnk_54;
+    /* 0x04c */ Vec3 mUnk_4c;
     /* 0x058 */ u32 mUnk_58;
     /* 0x05c */ u32 mUnk_5c;
     /* 0x060 */ u32 mUnk_60;

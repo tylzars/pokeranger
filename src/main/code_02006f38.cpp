@@ -9,9 +9,9 @@ void func_02006f38(Billboard *billboard) {
     billboard->mUnk_30 = NULL;
     billboard->mUnk_34 = NULL;
     billboard->mUnk_38 = NULL;
-    billboard->mUnk_54 = 0;
-    billboard->mUnk_50 = billboard->mUnk_54;
-    billboard->mUnk_4c = billboard->mUnk_50;
+    billboard->mUnk_4c.z = 0;
+    billboard->mUnk_4c.y = billboard->mUnk_4c.z;
+    billboard->mUnk_4c.x = billboard->mUnk_4c.y;
     billboard->mUnk_80 = 0;
     billboard->mUnk_7e = 0;
     billboard->mUnk_7c = billboard->mUnk_7e;

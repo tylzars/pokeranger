@@ -521,7 +521,7 @@ ModeNameselectInit::ModeNameselectInit() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    func_020b5600((Unk020b5504 *) data_020f5004, 0x20000, 0x10000);
+    func_020b5600(data_020f5004, 0x20000, 0x10000);
     func_0201ca90(data_020f18bc, 0, 0, 0x4000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0, 0, 0x4000, 0x8000,
                   0x8000, 0x10000, 0x10000, 0x18000);
     func_0201cff4(data_020f18c0);

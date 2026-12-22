@@ -285,7 +285,7 @@ struct Yakumono : public Character {
     /* 5b8 */ s32 mUnk_5b8;
     /* 5bc */ s32 mUnk_5bc;
     /* 5c0 */ Billboard *mUnk_5c0;
-    /* 5c4 */ s32 mUnk_5c4[3];
+    /* 5c4 */ Billboard *mUnk_5c4[3];
     /* 5d0 */ u16 mUnk_5d0;
     /* 5d2 */ u8 pad_5d2[0x12];
     /* 5e4 */ Unk02092d04M mUnk_5e4[3];

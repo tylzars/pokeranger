@@ -25,7 +25,7 @@ void DrawSegmentChain(Unk02044bd4 *chain) {
         reg_G3_POLYGON_ATTR = 0x101e00c0;
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
         Vec3 lastPosition = *chain->mUnk_04->vfunc_76();
-        color = func_02006fc0((Unk02006fc8 *) ((u8 *) chain->mUnk_04 + 8));
+        color = func_02006fc0((Billboard *) ((u8 *) chain->mUnk_04 + 8));
         toonAttr = plainAttr = fallbackHidden = hiddenDefault = i = 0;
         for (; i < chain->mUnk_00->mUnk_00; i++) {
             if (chain->mUnk_00 != NULL && i <= chain->mUnk_00->mUnk_00) {

@@ -71,7 +71,7 @@ u32 func_020b5f7c(Unk020b6494 *a, const void *b, u32 c) {
 #pragma thumb off
 #pragma optimize_for_size off
 
-static inline Unk020b5504B *func_020b5ec0_inline(Unk020b567c *const *l, const void *b) {
+static inline Unk020b5504B *func_020b5ec0_inline(Unk020b5504 *const *l, const void *b) {
     Unk020b5504B *n = (*l)->mUnk_0000;
     if (n != 0) {
         do {
@@ -105,7 +105,7 @@ u32 func_020b5ec0(Unk020b6494 *a, s32 b, const void *c, u32 d, Unk020b60f8B *e, 
 #pragma optimize_for_size off
 #pragma thumb off
 
-static inline Unk020b5504B *func_020b5e04_inline(Unk020b567c *const *l, const void *b) {
+static inline Unk020b5504B *func_020b5e04_inline(Unk020b5504 *const *l, const void *b) {
     Unk020b5504B *n = (*l)->mUnk_0004;
     if (n != 0) {
         do {
@@ -144,7 +144,7 @@ u32 func_020b5e04(Unk020b6494 *a, const void *b, u32 c) {
 #pragma thumb off
 #pragma optimize_for_size off
 
-static inline Unk020b5504B *func_020b5d48_inline(Unk020b567c *const *l, const void *b) {
+static inline Unk020b5504B *func_020b5d48_inline(Unk020b5504 *const *l, const void *b) {
     Unk020b5504B *n = (*l)->mUnk_0000;
     if (n != 0) {
         do {
@@ -178,7 +178,7 @@ u32 func_020b5d48(Unk020b6494 *a, s32 b, const void *c, u32 d, Unk020b60f8B *e, 
 #pragma optimize_for_size off
 #pragma thumb off
 
-static inline Unk020b5504B *func_020b5c8c_inline(Unk020b567c *const *l, const void *b) {
+static inline Unk020b5504B *func_020b5c8c_inline(Unk020b5504 *const *l, const void *b) {
     Unk020b5504B *n = (*l)->mUnk_0004;
     if (n != 0) {
         do {

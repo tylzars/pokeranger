@@ -91,7 +91,7 @@ struct Unk0201b174 {
     /* 130 */ u16 mYakuMessageCount;
     /* 132 */ u16 mNpcCount;
     /* 134 */ u8 **mUnk_134;
-    /* 138 */ u32 *mMissionFile;
+    /* 138 */ u8 *mMissionFile;
     /* 13c */ Unk0201b174B *mConvertedNpcList;
     /* 140 */ u8 *mScenarioFile;
     /* 144 */ u8 *mScenarioList;

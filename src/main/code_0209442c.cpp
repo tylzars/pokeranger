@@ -328,7 +328,7 @@ Yakumono::~Yakumono() {
     }
     for (s32 i = 0; i < 3; i++) {
         if (mUnk_5c4[i] != 0) {
-            func_02006dbc(data_020f1888, (Billboard *) mUnk_5c4[i]);
+            func_02006dbc(data_020f1888, mUnk_5c4[i]);
         }
     }
     r = func_02091160(this);

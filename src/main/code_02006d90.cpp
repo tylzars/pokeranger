@@ -5,7 +5,7 @@
 #pragma thumb on
 
 Vec3 *Billboard::vfunc_08() {
-    return (Vec3 *) &mUnk_4c;
+    return &mUnk_4c;
 }
 
 #pragma thumb off
