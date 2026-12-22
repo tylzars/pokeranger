@@ -18,7 +18,7 @@
 #include "main/code_020b20e8.h"
 #include "main/code_020b20b0.h"
 #include "main/code_0209a000.h"
-#include "main/code_02099b80.h"
+#include "main/code_02098a3c.h"
 #include "main/code_020a5000.h"
 #include "main/code_02053dd0.h"
 #include "main/code_02007818.h"
@@ -35,7 +35,6 @@
 #include "main/code_020a6d18.h"
 #include "main/code_02097ef0.h"
 #include "main/code_02097f74.h"
-#include "main/code_0209a708.h"
 #include "main/code_02002708.h"
 #include "main/code_02085d20.h"
 #include "main/code_0209abc0.h"
@@ -81,7 +80,7 @@ s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b) {
                     }
                     a->mUnk_190 = func_0209ac60(1, r7, (s << 16) | r6);
                     if ((a->mUnk_198 | a->mUnk_19c) != 0) {
-                        func_02099b80(a->mUnk_190, a->mUnk_19c, a->mUnk_198);
+                        a->mUnk_190->func_02099b80(a->mUnk_19c, a->mUnk_198);
                         a->mUnk_198 = 0;
                         a->mUnk_19c = 0;
                     }
@@ -104,7 +103,7 @@ s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b) {
                 }
                 a->mUnk_190 = func_0209ac60(2, 0, (r7 << 16) | r6);
                 if ((a->mUnk_198 | a->mUnk_19c) != 0) {
-                    func_02099b80(a->mUnk_190, a->mUnk_19c, a->mUnk_198);
+                    a->mUnk_190->func_02099b80(a->mUnk_19c, a->mUnk_198);
                     a->mUnk_198 = 0;
                     a->mUnk_19c = 0;
                 }
@@ -131,7 +130,7 @@ s32 func_0209c824(UnkStruct_020a2fb4 *a, s32 b) {
             s32 x = a->mUnk_34[a->mUnk_28--];
             if (b == 0) {
                 if (a->mUnk_190 != 0) {
-                    func_02099df4(a->mUnk_190, x);
+                    a->mUnk_190->func_02099df4(x);
                 }
                 return 1;
             }

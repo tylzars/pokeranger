@@ -2,7 +2,7 @@
 #include "main/code_02003260.h"
 #include "main/code_02002708.h"
 #include "main/code_02002770.h"
-#include "main/code_02099b80.h"
+#include "main/code_02098a3c.h"
 #include "main/code_0209a000.h"
 #include "main/code_020346f0.h"
 #include "main/code_02002e6c.h"
@@ -10,7 +10,6 @@
 #include "main/code_020519cc.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02097ef0.h"
-#include "main/code_0209a708.h"
 #include "main/code_0209abc0.h"
 
 #pragma thumb on
@@ -261,7 +260,7 @@ s32 func_0209f708(UnkStruct_020a2fb4 *a, s32 b) {
                 a->mUnk_190 = func_0209ac60(1, r6, y);
             }
             if ((a->mUnk_198 | a->mUnk_19c) != 0) {
-                func_02099b80(a->mUnk_190, a->mUnk_19c, a->mUnk_198);
+                a->mUnk_190->func_02099b80(a->mUnk_19c, a->mUnk_198);
                 a->mUnk_198 = 0;
                 a->mUnk_19c = 0;
             }

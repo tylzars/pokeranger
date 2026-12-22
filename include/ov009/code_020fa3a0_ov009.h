@@ -2,13 +2,11 @@
 
 #include "types.h"
 #include "registers.h"
-#include "main/code_02098a8c.h"
+#include "main/code_02098a3c.h"
 #include "main/code_0208eebc.h"
 #include "main/code_0208eb20.h"
-#include "main/code_02099b40.h"
 #include "main/code_0209abc0.h"
 #include "main/code_02006e80.h"
-#include "main/code_0209a708.h"
 #include "main/code_02085d20.h"
 #include "main/code_02003260.h"
 

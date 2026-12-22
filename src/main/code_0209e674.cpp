@@ -15,7 +15,7 @@
 #include "main/code_02070000.h"
 #include "main/code_02074ad4.h"
 #include "main/code_020346f0.h"
-#include "main/code_02099b80.h"
+#include "main/code_02098a3c.h"
 #include "main/code_0209a000.h"
 #include "main/code_0209b000.h"
 #include "main/code_020a5000.h"
@@ -33,7 +33,6 @@
 #include "main/code_02047c6c.h"
 #include "main/code_0209af3c.h"
 #include "main/code_02097ef0.h"
-#include "main/code_0209a708.h"
 #include "main/code_02001afc.h"
 #include "main/code_02003e88.h"
 #include "main/code_02002708.h"
@@ -262,7 +261,7 @@ s32 func_0209e674(UnkStruct_020a2fb4 *a, s32 b) {
                 s32 c = a->mUnk_19c;
                 s32 d = a->mUnk_198;
                 if ((d | c) != 0) {
-                    func_02099b80(a->mUnk_190, c, d);
+                    a->mUnk_190->func_02099b80(c, d);
                     a->mUnk_198 = 0;
                     a->mUnk_19c = 0;
                 }

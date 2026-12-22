@@ -1,10 +1,5 @@
 #include "main/code_0209abc0.h"
-#include "main/code_0209a350.h"
-#include "main/code_02098a8c.h"
-#include "main/code_02098ad4.h"
-#include "main/code_02099c90.h"
-#include "main/code_02099cc0.h"
-#include "main/code_02099bd8.h"
+#include "main/code_02098a3c.h"
 #include "main/code_02097f4c.h"
 #include "main/code_02003260.h"
 #include "main/code_020ad118.h"
@@ -13,7 +8,6 @@
 #include "main/code_020147d4.h"
 #include "main/code_02088c34.h"
 #include "main/code_02097ef0.h"
-#include "main/code_0209a708.h"
 #include "main/code_02085d20.h"
 #include "main/code_02006e80.h"
 
@@ -48,7 +42,7 @@ MessageWindow *func_0209accc(u8 a) {
         }
         e->mUnk_4c = a;
     } else {
-        func_0209a350((Unk0209a350 *) e);
+        e->func_0209a350();
         e->func_v0();
     }
     Unk02097f4c *k = (Unk02097f4c *) e;
@@ -64,11 +58,11 @@ MessageWindow *func_0209ac60(u8 a, s32 b, s32 c) {
     MessageWindow *e = func_0209accc(a);
     if (d != 0) {
         if (d->vfunc_08() == 3 || d->vfunc_08() == 4) {
-            func_02099bd8(e, 2);
+            e->func_02099bd8(2);
         } else if (d->vfunc_24() == 0) {
-            func_02099bd8(e, 0);
+            e->func_02099bd8(0);
         } else {
-            func_02099bd8(e, 1);
+            e->func_02099bd8(1);
         }
     }
     func_02099e20(e, c);

@@ -27,7 +27,7 @@
 #include "main/code_0209af3c.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02097ef0.h"
-#include "main/code_0209a708.h"
+#include "main/code_02098a3c.h"
 #include "main/code_020a2fb4.h"
 #include "main/code_02001afc.h"
 #include "main/code_02019218.h"
@@ -37,7 +37,6 @@
 #include "main/code_0201a104.h"
 #include "main/code_02047acc.h"
 #include "main/code_0204f568.h"
-#include "main/code_02099b80.h"
 #include "main/code_0209abc0.h"
 #include "main/code_0209b1dc.h"
 #include "main/code_0209b2f0.h"
@@ -266,7 +265,7 @@ s32 func_020a4744(UnkStruct_020a2fb4 *a, s32 b) {
         s32 c = a->mUnk_19c;
         s32 d = a->mUnk_198;
         if ((d | c) != 0) {
-            func_02099b80(a->mUnk_190, c, d);
+            a->mUnk_190->func_02099b80(c, d);
             a->mUnk_198 = 0;
             a->mUnk_19c = 0;
         }
@@ -324,7 +323,7 @@ s32 func_020a485c(UnkStruct_020a2fb4 *a, s32 b) {
             s32 c = a->mUnk_19c;
             s32 d = a->mUnk_198;
             if ((d | c) != 0) {
-                func_02099b80(a->mUnk_190, c, d);
+                a->mUnk_190->func_02099b80(c, d);
                 a->mUnk_198 = 0;
                 a->mUnk_19c = 0;
             }

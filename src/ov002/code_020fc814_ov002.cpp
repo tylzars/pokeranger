@@ -10,11 +10,10 @@
 #include "main/code_02001afc.h"
 #include "main/code_020147d4.h"
 #include "main/code_02007bc4.h"
-#include "main/code_0209a708.h"
+#include "main/code_02098a3c.h"
 #include "main/code_0207018c.h"
 #include "main/code_02047c6c.h"
 #include "main/code_02085d20.h"
-#include "main/code_02099b80.h"
 #include "main/code_02002e00.h"
 #include "main/code_02002e6c.h"
 #include "main/code_02003260.h"
@@ -30,7 +29,6 @@
 #include "main/code_02070808.h"
 #include "main/code_0209215c.h"
 #include "main/code_020935ec.h"
-#include "main/code_02099b80.h"
 #include "main/code_0209abc0.h"
 #include "main/code_02040018.h"
 #include "main/code_0200405c.h"
@@ -511,13 +509,12 @@ void func_ov002_020fc814(Unk020fb90c *a) {
                     func_0209ac60(1, y, 0x012e0041);
                 } else if (a->mUnk_00->mUnk_b998 == 0) {
                     if (n == 1) {
-                        func_02099b80(func_0209ac38(3, 0x012e0041, func_020076f8(&a->mUnk_44c), 0, 0, 0), 1, 0);
+                        (func_0209ac38(3, 0x012e0041, func_020076f8(&a->mUnk_44c), 0, 0, 0))->func_02099b80(1, 0);
                     } else {
                         Unk020fc814A w = data_ov002_0210c4f0;
                         data_ov002_0210caa4 = (data_ov002_0210caa4 + 1) & 3;
-                        func_02099b80(
-                            func_0209ac38(3, w.mUnk_00[data_ov002_0210caa4], func_020076f8(&a->mUnk_44c), 0, 0, 0), 1,
-                            0);
+                        (func_0209ac38(3, w.mUnk_00[data_ov002_0210caa4], func_020076f8(&a->mUnk_44c), 0, 0, 0))
+                            ->func_02099b80(1, 0);
                     }
                 }
             }

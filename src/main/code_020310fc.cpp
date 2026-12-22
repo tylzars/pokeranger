@@ -51,7 +51,7 @@
 #include "main/code_02041000.h"
 #include "main/code_02041028.h"
 #include "main/code_020415d8.h"
-#include "main/code_02099404.h"
+#include "main/code_02098a3c.h"
 #include "main/code_0203a91c.h"
 #include "main/code_02007048.h"
 #include "main/code_02041210.h"

@@ -12,7 +12,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_02095ab4.h"
 #include "main/code_0209892c.h"
-#include "main/code_02098ad4.h"
+#include "main/code_02098a3c.h"
 #include "main/code_02097f4c.h"
 #include "main/code_020697bc.h"
 #include "main/code_02088c34.h"

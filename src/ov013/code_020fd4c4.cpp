@@ -19,10 +19,7 @@
 #include "main/code_020b4f84.h"
 #include "main/code_020b4fb0.h"
 #include "main/code_020b5148.h"
-#include "main/code_02098ad4.h"
 #include "main/code_02098a3c.h"
-#include "main/code_02099b40.h"
-#include "main/code_02099cc0.h"
 #include "main/code_0209abc0.h"
 #include "main/code_0209ade8.h"
 #include "main/code_020b20b0.h"
@@ -37,7 +34,6 @@
 #include "main/code_0204efa8.h"
 #include "main/code_020519cc.h"
 #include "main/code_02007bc4.h"
-#include "main/code_0209a708.h"
 #include "main/code_02001418.h"
 #include "main/code_02085d20.h"
 

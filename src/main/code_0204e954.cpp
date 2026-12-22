@@ -7,7 +7,7 @@
 #include "main/code_02027124.h"
 #include "main/code_02088c34.h"
 #include "main/code_0209aaf8.h"
-#include "main/code_02099b80.h"
+#include "main/code_02098a3c.h"
 #include "main/code_020b20b0.h"
 #include "main/code_02019218.h"
 #include "main/code_0201a3d8.h"
@@ -21,7 +21,6 @@
 #include "main/code_02028da8.h"
 #include "main/code_02097ef0.h"
 #include "main/code_02097f74.h"
-#include "main/code_0209a708.h"
 #include "main/code_020147d4.h"
 #include "main/code_0209abc0.h"
 
@@ -138,11 +137,11 @@ void func_0204eb94(MapSnatch *a) {
             } else if (a->mUnk_2021 == 1) {
                 if (a->mUnk_2022 != 0) {
                     MessageWindow *r = func_0209ac38(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
-                    func_02099b80(r, 1, 0);
+                    r->func_02099b80(1, 0);
                     r->mUnk_f4 = 0;
                     r->mUnk_f6 = 0;
                 } else {
-                    func_02099b80(func_0209ac38(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0), 1, 0);
+                    (func_0209ac38(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0))->func_02099b80(1, 0);
                 }
             }
         }

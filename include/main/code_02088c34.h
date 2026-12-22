@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02097f4c.h"
+#include "main/code_02098a3c.h"
 
 struct Unk020b5214B;
 class MessageWindow;
@@ -20,4 +21,3 @@ typedef struct Unk020f4754 : Unk02097f4c {
 } Unk020f4754;
 
 // callees without a header yet
-s32 func_02098a3c(Unk020f4754 *a, MessageWindow *b);

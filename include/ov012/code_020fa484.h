@@ -8,7 +8,7 @@
 #include "main/code_0201f150.h"
 #include "main/code_0202ad04.h"
 #include "main/code_02097f74.h"
-#include "main/code_02098ad4.h"
+#include "main/code_02098a3c.h"
 
 struct Unk020f4754B : public Unk020f4754 {
     Unk020f4754B() {

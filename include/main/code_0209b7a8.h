@@ -4,7 +4,7 @@
 #include "main/code_0209af3c.h"
 #include "main/code_020a2fb4.h"
 #include "main/code_02092d04.h"
-#include "main/code_02099cc0.h"
+#include "main/code_02098a3c.h"
 #include "code_020d339c.h"
 
 extern s32 data_020eef04[];

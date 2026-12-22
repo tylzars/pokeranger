@@ -70,7 +70,7 @@
 #include "main/code_02070808.h"
 #include "main/code_02074ad4.h"
 #include "main/code_02091280.h"
-#include "main/code_02099b80.h"
+#include "main/code_02098a3c.h"
 #include "main/code_0209abc0.h"
 #include "main/code_0209b2f0.h"
 #include "main/code_020a5cac.h"
@@ -91,7 +91,6 @@
 #include "main/code_0206facc.h"
 #include "main/code_02092d04.h"
 #include "main/code_02097f4c.h"
-#include "main/code_02099bd8.h"
 #include "main/code_020b3b5c.h"
 #include "main/code_020b567c.h"
 #include "main/code_0202c42c.h"
@@ -102,7 +101,6 @@
 #include "main/code_020a6d18.h"
 #include "main/code_02002970.h"
 #include "main/code_02097ef0.h"
-#include "main/code_0209a708.h"
 #include "main/code_020a2fb4.h"
 #include "ov002/code_0210b2c0.h"
 #include "main/code_02001418.h"
@@ -952,12 +950,11 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (a->mUnk_08 != 0) {
                     break;
                 }
-                func_02099b80(
-                    func_0209ac38(
-                        3, 0x12e0054,
-                        ((Unk02105fa8D *) func_ov002_0210612c((Unk02105fa8B *) data_020f398c, a->mUnk_350[0]))->mUnk_22,
-                        0, 0, 0),
-                    2, 0);
+                (func_0209ac38(
+                     3, 0x12e0054,
+                     ((Unk02105fa8D *) func_ov002_0210612c((Unk02105fa8B *) data_020f398c, a->mUnk_350[0]))->mUnk_22, 0,
+                     0, 0))
+                    ->func_02099b80(2, 0);
                 break;
             }
             if (func_0209ac08(3) != 0) {
@@ -1964,7 +1961,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 p = 0;
             }
             func_ov002_02108d70(a->mUnk_0c, p);
-            func_02099b80(func_0209ac38(3, 0x12e0041, func_020076f8(&a->mUnk_5f8B), 0, 0, 0), 1, 0);
+            (func_0209ac38(3, 0x12e0041, func_020076f8(&a->mUnk_5f8B), 0, 0, 0))->func_02099b80(1, 0);
             a->mUnk_04 = 66;
             break;
         }
