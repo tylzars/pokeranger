@@ -4955,7 +4955,7 @@ _Z13func_020b2624P11Unk020b2624Pji kind:function(arm,size=0x34) addr:0x020b2624
 _Z13func_020b2658Pvj kind:function(arm,size=0x38) addr:0x020b2658
 _Z13func_020b2690P12Unk020b2690Bj kind:function(arm,size=0x20) addr:0x020b2690
 _Z13func_020b26b0PvjjP18UnkStruct_020b2690 kind:function(arm,size=0xb0) addr:0x020b26b0
-_ZN3HSN8HeapBaseC1EPji kind:function(arm,size=0x7c) addr:0x020b2760
+_ZN3HSN8HeapBaseC2EPji kind:function(arm,size=0x7c) addr:0x020b2760
 _Z13func_020b27dcP11Unk020b27dctz kind:function(thumb,size=0x1c) addr:0x020b27dc
 _Z13func_020b27f8P11Unk020b27dc kind:function(thumb,size=0x8) addr:0x020b27f8
 _ZN18UnkStruct_020b28d813func_020b2800Et kind:function(thumb,size=0x62) addr:0x020b2800
@@ -7209,7 +7209,7 @@ data_020e85e8 kind:data(any) addr:0x020e85e8
 data_020e85f4 kind:data(any) addr:0x020e85f4
 data_020e8600 kind:data(any) addr:0x020e8600
 data_020e860c kind:data(any) addr:0x020e860c
-data_020e8618 kind:data(any) addr:0x020e8618
+_ZTS8MenuBase kind:data(any) addr:0x020e8618
 data_020e8624 kind:data(any) addr:0x020e8624
 data_020e8630 kind:data(any) addr:0x020e8630
 data_020e863c kind:data(any) addr:0x020e863c
@@ -7217,7 +7217,7 @@ data_020e8648 kind:data(any) addr:0x020e8648
 data_020e8654 kind:data(any) addr:0x020e8654
 data_020e8660 kind:data(any) addr:0x020e8660
 data_020e866c kind:data(any) addr:0x020e866c
-data_020e8678 kind:data(any) addr:0x020e8678
+_ZTI8MenuBase kind:data(any) addr:0x020e8678
 data_020e8684 kind:data(any) addr:0x020e8684
 data_020e8690 kind:data(any) addr:0x020e8690
 data_020e869c kind:data(any) addr:0x020e869c
@@ -7570,6 +7570,7 @@ data_020eb74c kind:data(any) addr:0x020eb74c
 data_020eb760 kind:data(any) addr:0x020eb760
 data_020eb778 kind:data(any) addr:0x020eb778
 data_020eb798 kind:data(any) addr:0x020eb798
+_ZTV8MenuBase kind:data(any) addr:0x020eb7b0
 data_020eb7b8 kind:data(any) addr:0x020eb7b8
 data_020eb828 kind:data(any) addr:0x020eb828
 _ZTV14TouchShadowObj kind:data(any) addr:0x020eb840
@@ -7850,7 +7851,7 @@ data_020ed624 kind:data(any) addr:0x020ed624
 data_020ed634 kind:data(any) addr:0x020ed634
 _ZTV13MessageWindow kind:data(any) addr:0x020ed644
 data_020ed64c kind:data(any) addr:0x020ed64c
-data_020ed654 kind:data(any) addr:0x020ed654
+_ZTS13MessageWindow kind:data(any) addr:0x020ed654
 data_020ed664 kind:data(any) addr:0x020ed664
 data_020ed674 kind:data(any) addr:0x020ed674
 data_020ed684 kind:data(any) addr:0x020ed684
@@ -7891,7 +7892,7 @@ data_020ed9b4 kind:data(any) addr:0x020ed9b4
 data_020ed9cc kind:data(any) addr:0x020ed9cc
 data_020ed9e8 kind:data(any) addr:0x020ed9e8
 data_020eda0c kind:data(any) addr:0x020eda0c
-data_020eda20 kind:data(any) addr:0x020eda20
+_ZTI13MessageWindow kind:data(any) addr:0x020eda20
 data_020eda40 kind:data(any) addr:0x020eda40
 data_020eda44 kind:data(any) addr:0x020eda44
 data_020eda80 kind:data(any) addr:0x020eda80
