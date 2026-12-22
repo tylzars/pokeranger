@@ -48,7 +48,7 @@ Unk02045748 *func_02045748(Unk02045748 *a, UnkStruct_020346f0 *b, int c) {
     a->mUnk_65 |= 0x10;
     for (i = 0; i < 2; i++) {
         for (j = z; j < 4; j++) {
-            a->mUnk_30[i][j] = func_02005400(b, func_020459c4(i, j));
+            a->mUnk_30[i][j] = b->func_02005400(func_020459c4(i, j));
         }
     }
     func_020b1468(&v, 0x10000, 0x10000, 0x1000);

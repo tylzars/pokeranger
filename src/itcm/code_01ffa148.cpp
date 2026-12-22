@@ -92,7 +92,7 @@ extern "C" void func_01ffb1d4(UnkStruct_020346f0 *a) {
         *(Unk01ffb1d4A *) &v = *(Unk01ffb1d4A *) a->vfunc_76();
         b = a->mUnk_4b8->mUnk_24->mUnk_04;
         c = a->mUnk_4b8->mUnk_24->mUnk_05;
-        if ((u32) func_020415d8(a) >= 2) {
+        if ((u32) a->func_020415d8() >= 2) {
             b = -b;
         }
         b += a->mUnk_2b2 >> 8;
@@ -496,7 +496,7 @@ extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
     u8 ty;
 
     c = a->mUnk_4c78;
-    ty = func_02044070(b) == 1 ? 8 : 7;
+    ty = b->func_02044070() == 1 ? 8 : 7;
     if (data_020f44bc->mUnk_6f2c != 0) {
         v = data_020f44bc->mUnk_6f2c->mUnk_19ec;
     } else {
@@ -559,7 +559,7 @@ extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
             j = m;
         }
     }
-    if (func_02044070(b) == 0) {
+    if (b->func_02044070() == 0) {
         func_02062d74(&data_020f4724->mUnk_0b4, &x, &y);
         x = u0 + ((x + 8) << 9);
         y = u1 + ((y + 3) << 9);

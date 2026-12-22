@@ -15,29 +15,29 @@
 
 #pragma thumb off
 
-void func_0202ca28(UnkStruct_020346f0 *a) {
+void UnkStruct_020346f0::func_0202ca28() {
     Vec3 *v;
-    if ((a->mUnk_2bf & 1) == 0) {
-        ((Character *) a)->Character::func_0200465c();
-        a->mUnk_627 = 0;
+    if ((mUnk_2bf & 1) == 0) {
+        ((Character *) this)->Character::func_0200465c();
+        mUnk_627 = 0;
         return;
     }
-    if (a->mUnk_623 != 0 || a->mUnk_624 != 0) {
-        a->mUnk_308 = 0x20000002;
+    if (mUnk_623 != 0 || mUnk_624 != 0) {
+        mUnk_308 = 0x20000002;
     } else {
-        a->mUnk_308 = 0x20000096;
+        mUnk_308 = 0x20000096;
     }
-    v = a->vfunc_76();
-    a->mUnk_390 = v->x;
-    a->mUnk_394 = v->y;
-    a->mUnk_398 = v->z;
-    Vec3 t = *a->vfunc_76();
+    v = vfunc_76();
+    mUnk_390 = v->x;
+    mUnk_394 = v->y;
+    mUnk_398 = v->z;
+    Vec3 t = *vfunc_76();
     Vec3 u;
-    VEC_Add(&t, &a->mUnk_3b4, &u);
-    VEC_Add(&u, &a->mUnk_370, &u);
-    a->mUnk_370.x = a->mUnk_370.y = a->mUnk_370.z = 0;
-    a->mUnk_627 = func_01ffbab0(&a->mUnk_2fc, &t, &u, &u);
-    a->vfunc_74(&u);
+    VEC_Add(&t, &mUnk_3b4, &u);
+    VEC_Add(&u, &mUnk_370, &u);
+    mUnk_370.x = mUnk_370.y = mUnk_370.z = 0;
+    mUnk_627 = func_01ffbab0(&mUnk_2fc, &t, &u, &u);
+    vfunc_74(&u);
 }
 
 void func_0202c984(Unk020346f0C *a) {

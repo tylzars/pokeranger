@@ -25,14 +25,4 @@ struct Unk020117bcA {
     /* 0x08 */ u8 pad_08[0x4];
 };
 
-s32 func_020117bc(UnkStruct_02007bc4 *a);
-s32 func_020117f4(UnkStruct_02007bc4 *a);
-s32 func_02011824(UnkStruct_02007bc4 *a, Vec3 *b);
-s32 func_0201194c(UnkStruct_02007bc4 *a);
-s32 func_02011c64(UnkStruct_02007bc4 *a);
-s32 func_02011f04(UnkStruct_02007bc4 *a, Vec3 *b);
-s32 func_02011fb8(UnkStruct_02007bc4 *a);
-s32 func_020120f8(UnkStruct_02007bc4 *a, s32 b, s32 c, s32 d);
-s32 func_02012310(UnkStruct_02007bc4 *a);
-
 // Declared here until the code that defines them is added.

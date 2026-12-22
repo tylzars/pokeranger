@@ -2,5 +2,3 @@
 
 #include "types.h"
 #include "main/code_020346f0.h"
-
-Vec3 func_02042a8c(UnkStruct_020346f0 *a);

@@ -113,18 +113,18 @@ void func_020222a8(CaptureLine *a) {
                 e = t;
             }
             if ((e->mUnk_418 & 0x10) && (e->mUnk_2bf & 1) && e->mUnk_636 == 0 && e->mUnk_639 == 0 && e->mUnk_63d != 0 &&
-                func_02044064(e) == 0) {
+                e->func_02044064() == 0) {
                 v1[n] = e;
                 n++;
-                func_02044148(e, func_020b2bd4(&data_020f44bc->mUnk_04, h));
+                e->func_02044148(func_020b2bd4(&data_020f44bc->mUnk_04, h));
                 if (a->mUnk_4da8 != 0) {
-                    if (func_02043f8c(e) == 0) {
+                    if (e->func_02043f8c() == 0) {
                         f = o;
                     }
                 }
                 func_02007830(&p->mUnk_00, u);
             } else {
-                func_020441fc(e);
+                e->func_020441fc();
             }
         }
     }
@@ -147,21 +147,21 @@ void func_020222a8(CaptureLine *a) {
         g = z1;
         e = v1[v2];
         if (f != 0) {
-            func_02044148(e, m);
-        } else if (func_02043f8c(e) != 0) {
+            e->func_02044148(m);
+        } else if (e->func_02043f8c() != 0) {
             g = o;
             w++;
         }
         s32 k = z2;
         if (g == 0 && g2 != 0) {
-            func_020431a4(e);
+            e->func_020431a4();
             g2 = z3;
             k = o;
             func_02026444(a);
         }
         if (k == 0) {
             e->mUnk_639 = v2 + 1;
-            if (func_02043f8c(e) != 0) {
+            if (e->func_02043f8c() != 0) {
                 func_02028814(&a->mUnk_5b48, e);
             }
         }
@@ -169,7 +169,7 @@ void func_020222a8(CaptureLine *a) {
     if (f == 0) {
         for (b = 0; b < n; b++) {
             e = v1[b];
-            if (func_02043f8c(e) != 0) {
+            if (e->func_02043f8c() != 0) {
                 e->mUnk_72c = w;
                 data_020f44bc->mUnk_6f2c->vfunc_50(e, w);
             }

@@ -130,10 +130,10 @@ void func_02019e10(Unk02014c24 *a) {
     a->mUnk_1e48.mUnk_0000 = 0;
 }
 
-void func_02019de8(Unk020f18ac *a) {
+void Unk020f18ac::func_02019de8() {
     Unk02014c24 *t = (Unk02014c24 *) ::operator new(0x30d4);
     func_02019e10(t);
-    func_02019d14(a, t);
+    func_02019d14(this, t);
     ::operator delete(t);
 }
 
@@ -153,7 +153,7 @@ void func_02019d14(Unk020f18ac *a, Unk02014c24 *b) {
         a->mUnk_7428 = b->mUnk_151c.mUnk_10;
         a->mUnk_7429 = b->mUnk_151c.mUnk_11;
     }
-    func_02014be4(data_020f18ac);
+    data_020f18ac->func_02014be4();
 }
 
 Unk02014c24 *func_02019d08(Unk020f18ac *a) {
@@ -215,7 +215,7 @@ void func_02019af4(Unk020194b0 *a, Unk02014c24 *b) {
     func_02019550(a);
     func_02019520(a);
     func_0201950c(a);
-    if (func_020148d4(data_020f18ac) != 0) {
+    if (data_020f18ac->func_020148d4() != 0) {
         a->mUnk_024[0xd7] = 1;
     } else {
         a->mUnk_024[0xd7] = 0;

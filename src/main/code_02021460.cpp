@@ -175,7 +175,7 @@ s32 func_02021460(CaptureLine *a, Unk02022808B *b, s32 c) {
     n = 0;
     for (p = ((const MapMgr *) data_020f44bc)->mUnk_6f2c->vfunc_10()->mUnk_00; p != 0; p = p->mUnk_490) {
         if ((p->mUnk_418 & 16) != 0 && (p->mUnk_2bf & 1) != 0 && p->mUnk_636 == 0 && p->mUnk_639 == 0 &&
-            func_020444cc(p) != 0) {
+            p->func_020444cc() != 0) {
             Vec3 *q = p->vfunc_80();
             s32 x = q->x - v.x - 0x1000 >> 9;
             s32 z = q->z - q->y - v.z - 0x600 >> 9;

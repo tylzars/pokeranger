@@ -99,7 +99,6 @@ void func_02028228(Unk02028004 *a);
 void func_020282c0(Unk02028004 *a, Unk02027124C *b, s32 c);
 void func_02028320(Unk02028004 *a);
 void func_02028370(Unk02028004 *a, Unk02027124C *b);
-u8 func_020284c8(UnkStruct_020346f0 *a);
 void func_020284d4(Unk02028004 *a, Unk02027124C *b);
 void func_0202857c(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e);
 void func_02028710(Unk02028004 *a, Unk02027124C *b, s32 c, s32 d);

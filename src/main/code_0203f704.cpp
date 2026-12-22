@@ -6,7 +6,7 @@
 
 #pragma thumb on
 
-u16 func_0203f704(UnkStruct_020346f0 *a) {
+u16 UnkStruct_020346f0::func_0203f704() {
     UnkStruct_020346f0 *v1[10];
     s32 n;
     s32 v2;
@@ -19,11 +19,11 @@ u16 func_0203f704(UnkStruct_020346f0 *a) {
 
     if (func_02044ab4(100) < 50) {
         v2 = 9999;
-        if (a->mUnk_4a0 == 0) {
-            v2 = func_0204124c(a);
+        if (mUnk_4a0 == 0) {
+            v2 = func_0204124c();
         }
         n = 0;
-        p = a->mUnk_2f8->mUnk_19a0;
+        p = mUnk_2f8->mUnk_19a0;
         for (; p != 0; p = p->mUnk_488) {
             q = p->mUnk_494;
             if (q != 0) {
@@ -34,8 +34,8 @@ u16 func_0203f704(UnkStruct_020346f0 *a) {
             if (k == 2) {
                 r = p->vfunc_76();
                 s = p->vfunc_76();
-                d = func_020446f0(r->x - a->mUnk_5f8.x, s->z - a->mUnk_5f8.z);
-                if (d > func_02043d84(a) && d < v2) {
+                d = func_020446f0(r->x - mUnk_5f8.x, s->z - mUnk_5f8.z);
+                if (d > func_02043d84() && d < v2) {
                     v1[n++] = p;
                     if (n >= 10) {
                         break;
@@ -47,16 +47,16 @@ u16 func_0203f704(UnkStruct_020346f0 *a) {
             p = v1[func_02044ab4(n)];
             if (p->vfunc_41()) {
                 const Vec3 &w = p->vfunc_42();
-                a->mUnk_688 = w.x;
-                a->mUnk_68c = w.y;
-                a->mUnk_690 = w.z;
+                mUnk_688 = w.x;
+                mUnk_68c = w.y;
+                mUnk_690 = w.z;
             } else {
                 r = p->vfunc_76();
-                a->mUnk_688 = r->x;
-                a->mUnk_68c = r->y;
-                a->mUnk_690 = r->z;
+                mUnk_688 = r->x;
+                mUnk_68c = r->y;
+                mUnk_690 = r->z;
             }
-            a->mUnk_653 = 1;
+            mUnk_653 = 1;
             return 3;
         }
     }

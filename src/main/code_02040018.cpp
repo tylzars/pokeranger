@@ -83,7 +83,7 @@ int func_02040198(UnkStruct_020346f0 *a) {
     int v = x->vfunc_4();
     if (v == 0xe7 || v == 0xe9 || v == 0xeb) {
         if (x->mUnk_639 != 0) {
-            if (func_02044044(a) >= 100) {
+            if (a->func_02044044() >= 100) {
                 return 1;
             }
         }
@@ -113,7 +113,7 @@ int func_020401ec(UnkStruct_020346f0 *a) {
         return 1;
     }
     if (x->mUnk_686 == 0) {
-        if (func_02042b98(a) != 0) {
+        if (a->func_02042b98() != 0) {
             return 1;
         }
     }
@@ -165,7 +165,7 @@ static inline s32 func_02040310_inline(UnkStruct_020346f0 *a) {
         w.y = v.y;
         w.z = v.z;
     }
-    return func_020414c8(a, &w);
+    return a->func_020414c8(&w);
 }
 
 int func_02040310(UnkStruct_020346f0 *a) {
@@ -250,7 +250,7 @@ void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a) {
     w.x = p.x;
     w.y = p.y;
     w.z = p.z;
-    s32 s = func_020414c8(a, &w);
+    s32 s = a->func_020414c8(&w);
     d = 0x80 - d;
     s32 c;
     if (s >= 0) {
@@ -272,14 +272,14 @@ void func_02040720(Vec3 *o, UnkStruct_020346f0 *a) {
     Vec3 r;
     if (x->mUnk_4a0 == 0) {
         Vec3 t = x->mUnk_5f8;
-        s32 g = func_0204124c(a);
+        s32 g = a->func_0204124c();
         r.y = t.y;
         s32 h = g >> 3;
         s32 z = t.z;
         do {
             r.x = t.x + (func_02044aa0(h) << 3);
             r.z = z + (func_02044aa0(h) << 3);
-        } while (func_02040e78(a, &r) != 0);
+        } while (a->func_02040e78(&r) != 0);
     } else if (x->mUnk_4a0 == 1) {
         r.x = x->mUnk_694;
         r.y = x->mUnk_698;
@@ -335,7 +335,7 @@ void func_02040720(Vec3 *o, UnkStruct_020346f0 *a) {
 
 int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
     Unk02040018C *x = (Unk02040018C *) a;
-    s32 v3 = func_02043d44(a);
+    s32 v3 = a->func_02043d44();
     s32 d1;
     s32 d2;
     s32 g1;
@@ -356,7 +356,7 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
         if (m != 0 || d1 < v3) {
             e1 = x->vfunc_76()->z - v1.z;
             g1 = func_0204487c(func_020c1b28(x->vfunc_76()->x - v1.x, e1));
-            if (m != 0 || func_020413f0(a, g1) != 0) {
+            if (m != 0 || a->func_020413f0(g1) != 0) {
                 f1 = 1;
             }
         }
@@ -368,7 +368,7 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
         if (m != 0 || d2 < v3) {
             e2 = x->vfunc_76()->z - v2.z;
             g2 = func_0204487c(func_020c1b28(x->vfunc_76()->x - v2.x, e2));
-            if (m != 0 || func_020413f0(a, g2) != 0) {
+            if (m != 0 || a->func_020413f0(g2) != 0) {
                 f2 = 1;
             }
         }
@@ -461,10 +461,10 @@ void func_02040518(UnkStruct_020346f0 *a) {
         v5 = v1.y;
         v9 = v1.z;
     } else {
-        func_02042be8(a, &v6, &v7);
+        a->func_02042be8(&v6, &v7);
         f = 0;
         if (x->mUnk_4a0 == 0 || x->mUnk_4a0 == 2) {
-            r = func_02042bb8(a);
+            r = a->func_02042bb8();
             if (r != 0) {
                 if (func_02044ab4(100) < r) {
                     if (x->mUnk_4a0 == 2 && func_02040288(a) == 0) {
@@ -494,12 +494,12 @@ void func_02040518(UnkStruct_020346f0 *a) {
                 w.x = v8;
                 w.y = v5;
                 w.z = v9;
-                s32 t = func_0204119c(a, &w);
+                s32 t = a->func_0204119c(&w);
                 if (t >= v6 && t <= v7) {
                     if (x->mUnk_623 != 0) {
                         break;
                     }
-                    s32 s = func_020414fc(a);
+                    s32 s = a->func_020414fc();
                     q = *x->vfunc_76();
                     s32 c;
                     if (s >= 0) {
@@ -512,7 +512,7 @@ void func_02040518(UnkStruct_020346f0 *a) {
                         s = -s;
                     }
                     q.z = q.z - data_020df688[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-                    if (func_02040e78(a, &q) == 0) {
+                    if (a->func_02040e78(&q) == 0) {
                         break;
                     }
                 }

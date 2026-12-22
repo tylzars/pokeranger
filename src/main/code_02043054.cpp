@@ -4,12 +4,12 @@
 
 #pragma thumb on
 
-void func_02043054(UnkStruct_020346f0 *a, s32 b) {
-    func_02042474(a);
+void UnkStruct_020346f0::func_02043054(s32 b) {
+    func_02042474();
     if (b > 10) {
-        func_0203fd6c(a, 57);
+        func_0203fd6c(57);
     } else {
-        func_0203fd6c(a, 58);
+        func_0203fd6c(58);
     }
 }
 

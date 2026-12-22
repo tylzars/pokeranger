@@ -21,14 +21,14 @@
 
 s32 UnkStruct_02007bc4::func_02008878() {
     mUnk_65c = 0;
-    func_0200dc84(this);
-    func_0200ebf4(this);
+    func_0200dc84();
+    func_0200ebf4();
     return 1;
 }
 
 s32 UnkStruct_02007bc4::func_02008744(Vec3 *param_1) {
     mUnk_65c = 0;
-    func_0200dc84(this);
+    func_0200dc84();
     Vec3 a;
     a.x = param_1->x;
     a.y = param_1->y;
@@ -57,8 +57,8 @@ s32 UnkStruct_02007bc4::func_02008744(Vec3 *param_1) {
         mUnk_70c = d;
     }
     mUnk_710 = 0;
-    func_02004ed4(this, 1);
-    func_0200eb30(this, param_1);
+    func_02004ed4(1);
+    func_0200eb30(param_1);
     return 1;
 }
 
@@ -83,7 +83,7 @@ s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
         param_1->mUnk_2bf &= ~0x20;
     }
     mUnk_65c = 0;
-    func_0200dc84(this);
+    func_0200dc84();
     s32 q;
     if (mUnk_6a8 > 0) {
         q = 0x25b3;
@@ -91,13 +91,13 @@ s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
         q = -0x25b3;
     }
     if (k != 3) {
-        func_0200f50c(this);
+        func_0200f50c();
     } else {
-        func_0200f3a0(this);
+        func_0200f3a0();
     }
-    func_020102f4(this, k, 1);
+    func_020102f4(k, 1);
     func_020140ac(this, q);
-    func_02014094(this, q);
+    func_02014094(q);
     return 1;
 }
 
@@ -170,14 +170,14 @@ s32 UnkStruct_02007bc4::func_02008364(Vec3 *param_1, s32 param_2, s32 param_3) {
     }
     if (param_2) {
         if (mUnk_750 == 3) {
-            func_0200f29c(this, param_1);
+            func_0200f29c(param_1);
         } else {
-            func_0200f410(this);
+            func_0200f410();
         }
     } else {
         func_02008488();
-        func_0201044c(this);
-        func_02010114(this);
+        func_0201044c();
+        func_02010114();
     }
     return 1;
 }
@@ -198,9 +198,9 @@ void UnkStruct_02007bc4::func_020082d4() {
     if ((u32) (mUnk_5f0 - 9) > 1) {
         return;
     }
-    func_020102b4(this);
+    func_020102b4();
     mUnk_2b7 &= ~1;
-    func_02010114(this);
+    func_02010114();
 }
 
 void UnkStruct_02007bc4::func_02008298(s32 param_1) {
@@ -212,11 +212,11 @@ void UnkStruct_02007bc4::func_02008298(s32 param_1) {
 }
 
 s32 UnkStruct_02007bc4::func_0200828c() {
-    return func_0200e998(this);
+    return func_0200e998();
 }
 
 void UnkStruct_02007bc4::func_0200827c() {
-    func_0200fb18(this, 10);
+    func_0200fb18(10);
 }
 
 s32 UnkStruct_02007bc4::func_02008238() {
@@ -235,7 +235,7 @@ s32 UnkStruct_02007bc4::func_0200820c(s32 param_1) {
     if (param_1 == 0) {
         param_1 = 0x2000;
     }
-    func_0200e9dc(this);
+    func_0200e9dc();
     mUnk_6e8 = param_1;
     return 1;
 }
@@ -244,12 +244,12 @@ void UnkStruct_02007bc4::func_02008194() {
     enum Unk02008194A { Unk02008194A_0 };
     Unk02008194A v = (Unk02008194A) mUnk_5f0;
     if (v == 30) {
-        func_020117f4(this);
-        func_0200ff9c(this);
+        func_020117f4();
+        func_0200ff9c();
         mUnk_508.vfunc_2(func_02010fdc(func_020583fc(&mUnk_2fc, vfunc_130())));
     } else if (v == 31) {
-        func_020117f4(this);
-        func_0200fda4(this);
+        func_020117f4();
+        func_0200fda4();
     }
 }
 
@@ -366,18 +366,18 @@ void Player::func_v2(CollCommon *b) {
                 func_020b12fc(&v, a);
                 v.y = (self->mUnk_62c->mUnk_aa << 9) / 60;
                 if (self->mUnk_750 != 0) {
-                    func_0200f8f8(self, &v, (self->mUnk_62c->mUnk_ac << 9) / 3600);
+                    self->func_0200f8f8(&v, (self->mUnk_62c->mUnk_ac << 9) / 3600);
                 } else {
-                    func_0200f9dc(self, &v, (self->mUnk_62c->mUnk_ac << 9) / 3600);
+                    self->func_0200f9dc(&v, (self->mUnk_62c->mUnk_ac << 9) / 3600);
                 }
             } else {
                 if (self->mUnk_750 != 0) {
-                    func_0200f984(self);
+                    self->func_0200f984();
                 } else {
-                    func_0200fa74(self);
+                    self->func_0200fa74();
                 }
             }
-            func_02004ed4(self, 1);
+            self->func_02004ed4(1);
             self->mUnk_610 = self->mUnk_62c->mUnk_a4;
             s32 x = self->mUnk_62c->mUnk_ae;
             self->mUnk_618 = x;

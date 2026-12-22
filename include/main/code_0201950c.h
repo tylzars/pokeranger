@@ -49,7 +49,6 @@ u32 func_02019ce8(Unk020194b0 *a);
 void func_02019cf8(Unk020f18ac *a);
 Unk02014c24 *func_02019d08(Unk020f18ac *a);
 void func_02019d14(Unk020f18ac *a, Unk02014c24 *b);
-void func_02019de8(Unk020f18ac *a);
 void func_02019e10(Unk02014c24 *a);
 void func_02019fcc(Unk020f18ac *a);
 void func_02019ff8();

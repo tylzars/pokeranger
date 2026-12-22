@@ -1766,7 +1766,7 @@ Unk02003260A *func_0205ac88(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
     if (o != 0) {
         o = func_0202d20c(o, &s, e);
     }
-    func_0204371c((UnkStruct_020346f0 *) o, func_0205b688(g));
+    ((UnkStruct_020346f0 *) o)->func_0204371c(func_0205b688(g));
     n = o->vfunc_1c();
     if (e->mUnk_1a38 != 0) {
         e->mUnk_1a38[n] = e->mUnk_1a38[n] & 1;
@@ -1800,9 +1800,9 @@ Unk02003260A *func_0205ad54(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
         o = func_0202d20c(o, &s, e);
     }
     if (g == 1) {
-        func_02043890((UnkStruct_020346f0 *) o);
+        ((UnkStruct_020346f0 *) o)->func_02043890();
     } else if (g == 2) {
-        func_0204386c((UnkStruct_020346f0 *) o);
+        ((UnkStruct_020346f0 *) o)->func_0204386c();
     }
     n = o->vfunc_1c();
     if (e->mUnk_1a38 != 0) {
@@ -1836,9 +1836,9 @@ Unk02003260A *func_0205ae30(Unk02059db8 *a, s32 b, s32 c, s32 d, s32 e, Unk02040
         o = func_0202d20c(o, &s, f);
     }
     if (h == 1) {
-        func_020438e0((UnkStruct_020346f0 *) o);
+        ((UnkStruct_020346f0 *) o)->func_020438e0();
     } else if (h == 2) {
-        func_020438b4((UnkStruct_020346f0 *) o, func_0205b688(i));
+        ((UnkStruct_020346f0 *) o)->func_020438b4(func_0205b688(i));
     }
     n = o->vfunc_1c();
     if (f->mUnk_1a38 != 0) {
@@ -2012,9 +2012,9 @@ Unk02059db8 *func_0205b184(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8B *c, Map
                         o->mUnk_418 |= 0x200000;
                     }
                     if ((c->mUnk_12 & 0x10) != 0) {
-                        func_02043198((UnkStruct_020346f0 *) o, 0);
+                        ((UnkStruct_020346f0 *) o)->func_02043198(0);
                     } else if ((c->mUnk_12 & 0x20) != 0) {
-                        func_02043198((UnkStruct_020346f0 *) o, 1);
+                        ((UnkStruct_020346f0 *) o)->func_02043198(1);
                     }
                 }
             } else if (c->mUnk_04 != 0) {
@@ -2115,9 +2115,9 @@ Unk02059db8 *func_0205b3ec(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Map
             }
             if (o != 0) {
                 if (p->mUnk_08 == 2) {
-                    func_02043198((UnkStruct_020346f0 *) o, 0);
+                    ((UnkStruct_020346f0 *) o)->func_02043198(0);
                 } else if (p->mUnk_08 == 1) {
-                    func_02043198((UnkStruct_020346f0 *) o, 1);
+                    ((UnkStruct_020346f0 *) o)->func_02043198(1);
                 }
             }
         } else {

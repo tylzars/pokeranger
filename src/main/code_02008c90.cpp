@@ -161,11 +161,11 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
     return 1;
 }
 
-s32 func_020090a4(Unk02004000 *a, s32 b, s32 c, s32 d) {
-    if (a->mUnk_64 == 0) {
+s32 Unk02004000::func_020090a4(s32 b, s32 c, s32 d) {
+    if (mUnk_64 == 0) {
         return 0;
     }
-    return a->mUnk_64->vfunc_13(b, c, d);
+    return mUnk_64->vfunc_13(b, c, d);
 }
 
 s32 func_020090d0() {
@@ -443,11 +443,11 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
     return g;
 }
 
-class ZSortCamera *func_02009aa4(Unk02004000 *a, s32 b) {
-    if (a->mUnk_64 == 0) {
+ZSortCamera *Unk02004000::func_02009aa4(s32 b) {
+    if (mUnk_64 == 0) {
         return 0;
     }
-    return a->mUnk_64->vfunc_94(b);
+    return mUnk_64->vfunc_94(b);
 }
 
 s32 func_02009ad0() {
@@ -602,7 +602,7 @@ void func_02009b68(Unk02003260A *a) {
             }
         }
     } else if (a->mUnk_48c == 2) {
-        if (b->vfunc_18c() == 255 || a->mUnk_464 != 0 || func_020043d8((UnkStruct_020346f0 *) a) != 0) {
+        if (b->vfunc_18c() == 255 || a->mUnk_464 != 0 || ((UnkStruct_020346f0 *) a)->func_020043d8() != 0) {
             a->mUnk_55e = 120;
             return;
         }
@@ -639,7 +639,7 @@ void UnkStruct_02007bc4::func_0200a03c() {
     if (mUnk_60e != 0) {
         return;
     }
-    if (mUnk_48c == 2 && mUnk_5f0 == 1 && func_020043d8((UnkStruct_020346f0 *) this) == 0) {
+    if (mUnk_48c == 2 && mUnk_5f0 == 1 && ((UnkStruct_020346f0 *) this)->func_020043d8() == 0) {
         return;
     }
     func_0200783c((Unk0200783c *) ((u8 *) this + 0x68c));

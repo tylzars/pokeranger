@@ -135,20 +135,20 @@ s32 func_0202dfa0(UnkStruct_020346f0 *a) {
 }
 
 void func_0202df94(UnkStruct_020346f0 *a, Unk0206549c *b) {
-    func_0203ea1c(a, b->mUnk_48, (Unk020655e0 *) b);
+    a->func_0203ea1c(b->mUnk_48, (Unk020655e0 *) b);
 }
 
 void func_0202df28(UnkStruct_020346f0 *a, Unk020655e0 *b, UnkStruct_020346f0 *c) {
     if (c->vfunc_2() == 1) {
         if (func_02065658(b) == 29) {
-            func_020426a4(a);
+            a->func_020426a4();
             Vec3 *v = c->vfunc_76();
             a->mUnk_688 = v->x;
             a->mUnk_68c = v->y;
             a->mUnk_690 = v->z;
             a->mUnk_653 = 1;
             a->mUnk_652 = 1;
-            func_0203fd6c(a, 3);
+            a->func_0203fd6c(3);
         }
     }
 }

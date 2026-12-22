@@ -292,7 +292,7 @@ void func_020a8cb4(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c, s32 d) {
     Unk02003260A *p = func_02007818(g) != 0 ? g->mUnk_00.mUnk_00 : 0;
     if (p != 0) {
         func_02002e6c(data_020f1884, p);
-        func_020434d4((UnkStruct_020346f0 *) p, d);
+        ((UnkStruct_020346f0 *) p)->func_020434d4(d);
         a->mUnk_378[c - 1].mUnk_08 = 1;
         a->mUnk_378[c - 1].mUnk_09 = 0;
     }
@@ -313,7 +313,7 @@ void func_020a8bf0(UnkStruct_020a7828 *a) {
     for (i = 0; i < a->mUnk_374; i++) {
         Unk020a7828G *g = &a->mUnk_378[i];
         Unk02003260A *p = func_02007818(g) != 0 ? a->mUnk_378[i].mUnk_00.mUnk_00 : 0;
-        if (p != 0 && a->mUnk_378[i].mUnk_08 != 0 && func_020434c0((UnkStruct_020346f0 *) p) != 0) {
+        if (p != 0 && a->mUnk_378[i].mUnk_08 != 0 && ((UnkStruct_020346f0 *) p)->func_020434c0() != 0) {
             a->mUnk_378[i].mUnk_08 = 0;
             if (p != 0) {
                 p->vfunc_04();

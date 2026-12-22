@@ -4,10 +4,10 @@
 
 #pragma thumb on
 
-int func_02041210(UnkStruct_020346f0 *a) {
-    Vec3 *b = a->vfunc_76();
+int UnkStruct_020346f0::func_02041210() {
+    Vec3 *b = vfunc_76();
     Vec3 *c = func_02044934();
-    Vec3 *d = a->vfunc_76();
+    Vec3 *d = vfunc_76();
     Vec3 *e = func_02044934();
     return func_020446f0(b->x - c->x, d->z - e->z);
 }

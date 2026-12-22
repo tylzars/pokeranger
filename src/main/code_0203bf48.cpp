@@ -6,18 +6,18 @@
 
 #pragma thumb on
 
-void func_0203bf48(UnkStruct_020346f0 *a) {
+void UnkStruct_020346f0::func_0203bf48() {
     u16 b = 0;
-    func_0203bb8c(a);
-    func_0203bb40(a, &b);
+    func_0203bb8c();
+    func_0203bb40(&b);
     if (b == 0) {
-        b = func_0203bb90(a);
+        b = func_0203bb90();
     }
     if (b == 0) {
         b = 3;
     }
-    if (a->mUnk_4a4 == 0x23 && b == 3) {
+    if (mUnk_4a4 == 0x23 && b == 3) {
         b = 4;
     }
-    func_0203fd6c(a, b);
+    func_0203fd6c(b);
 }

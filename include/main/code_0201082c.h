@@ -18,20 +18,10 @@
 #include "main/code_02058000.h"
 #include "main/code_0206549c.h"
 
-void func_02010b18(UnkStruct_02007bc4 *a);
-void func_02010b58(UnkStruct_02007bc4 *a);
-void func_02010ba4(UnkStruct_02007bc4 *a);
-void func_02010bec(UnkStruct_02007bc4 *a, Unk02003260E b);
 s32 func_02010c5c(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
-s32 func_02010cdc(UnkStruct_02007bc4 *a, Vec3 *b, s32 c, s32 d);
-s32 func_02010d18(UnkStruct_02007bc4 *a);
-s32 func_02010d84(UnkStruct_02007bc4 *a);
 s32 func_02010f7c(Unk02003260A *a);
 s32 func_02010fa8();
 void func_02010fb0(Unk02003260A *a, s32 b);
 void func_02010fd8();
 s32 func_02010fdc(s32 a);
 s32 func_02011004(Unk02003260A *a);
-s32 func_02011018(UnkStruct_02007bc4 *a);
-s32 func_02011080(UnkStruct_02007bc4 *a);
-s32 func_020110f0(UnkStruct_02007bc4 *a);

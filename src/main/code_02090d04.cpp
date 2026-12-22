@@ -83,7 +83,7 @@ Vec3 func_02090f98(Yakumono *a, UnkStruct_020346f0 *b) {
     s32 i;
     a->mUnk_69c = b->vfunc_4();
     for (i = 0; i < 8; i++) {
-        a->mUnk_6a0[i] = (Unk02007048B *) func_02005400(b, data_020eba74[i]);
+        a->mUnk_6a0[i] = (Unk02007048B *) b->func_02005400(data_020eba74[i]);
     }
     a->mUnk_5c0 = func_02006e10((Unk02006e80 *) data_020f1888, a->mUnk_6a0[0]);
     func_02006fc8(a->mUnk_5c0, 0x7fff);

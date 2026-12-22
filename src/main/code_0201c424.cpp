@@ -171,9 +171,9 @@ s32 func_0201c66c(s32 a) {
 
 void func_0201c668() {}
 
-void func_0201c64c(Unk02004000 *a, s32 b, s32 c, s32 d) {
-    if (a->mUnk_64 != 0) {
-        a->mUnk_64->vfunc_111(b, c, d);
+void Unk02004000::func_0201c64c(s32 b, s32 c, s32 d) {
+    if (mUnk_64 != 0) {
+        mUnk_64->vfunc_111(b, c, d);
     }
 }
 

@@ -14,7 +14,7 @@ void func_02044cc0(Unk02044bd4 *a) {
     Unk02044bd4E *r6 = a->mUnk_00->mUnk_0c;
     s32 i = 0;
     s32 v1 = 0;
-    s32 v2 = func_020444cc(a->mUnk_04);
+    s32 v2 = a->mUnk_04->func_020444cc();
     s32 r7;
     if (a->mUnk_04->mUnk_2be == 2) {
         r7 = ~0;

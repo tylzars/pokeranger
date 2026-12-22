@@ -3,14 +3,14 @@
 #include "main/code_0203f27c.h"
 #include "main/code_02016f20.h"
 
-s32 func_0203f224(UnkStruct_020346f0 *a, u32 b) {
-    s32 r = func_0203f27c(a, b);
+s32 UnkStruct_020346f0::func_0203f224(u32 b) {
+    s32 r = func_0203f27c(b);
     u32 v;
     if (r == 0) {
         return 0;
     }
     enum Unk0203f224A { Unk0203f224A_0 };
-    Unk0203f224A k = (Unk0203f224A) a->mUnk_4b8->mUnk_02;
+    Unk0203f224A k = (Unk0203f224A) mUnk_4b8->mUnk_02;
     v = (data_020f398c->mUnk_08 + k)[b * 20];
     if (v == 0) {
         return 0;

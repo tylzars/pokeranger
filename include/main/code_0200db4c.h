@@ -25,19 +25,7 @@ struct Unk0200db4cA {
 // Declared here until the code that defines them is added.
 
 s32 func_0200db4c(Unk02003260A *a, s32 b);
-void func_0200db74(UnkStruct_02007bc4 *a);
-void func_0200dbf4(UnkStruct_02007bc4 *a);
-void func_0200dc0c(UnkStruct_02007bc4 *a);
 s32 func_0200dc24(Unk02003260A *a);
-s32 func_0200dc54(UnkStruct_02007bc4 *a, s32 b);
-void func_0200dc84(UnkStruct_02007bc4 *a);
-s32 func_0200dca0(UnkStruct_02007bc4 *a);
-s32 func_0200dd00(UnkStruct_02007bc4 *a);
-void func_0200dd6c(UnkStruct_02007bc4 *a);
-s32 func_0200dd70(UnkStruct_02007bc4 *a, s32 *b);
 void func_0200de44(Unk0206a318C *a, UnkStruct_02007bc4 *b, s32 c, s32 d);
 void func_0200ded4(Unk02040018E *a, Vec3 *b);
 void func_0200ded8(Unk02040018E *a, Vec3 *b, s32 c);
-void func_0200e0d8(UnkStruct_02007bc4 *a);
-void func_0200e108(UnkStruct_02007bc4 *a);
-void func_0200e114(UnkStruct_02007bc4 *a);

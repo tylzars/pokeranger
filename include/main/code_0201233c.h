@@ -35,17 +35,7 @@ struct Unk0201233cA {
     /* 0x44 */ s32 mUnk_44;
 };
 
-s32 func_0201233c(UnkStruct_02007bc4 *a);
-void func_02012574(UnkStruct_02007bc4 *a);
-void func_02012630(UnkStruct_02007bc4 *a, s32 b);
-void func_020126c0(UnkStruct_02007bc4 *a);
-void func_0201276c(UnkStruct_02007bc4 *a, s32 b);
-void func_020127d0(UnkStruct_02007bc4 *a, s32 b);
-s32 func_02012810(UnkStruct_02007bc4 *a, s32 b);
-void func_02012a88(UnkStruct_02007bc4 *a, Vec3 *b);
 s32 func_02012ac0(UnkStruct_02007bc4 *a);
-void func_02012b58(UnkStruct_02007bc4 *a, s32 b);
-s32 func_02012b9c(UnkStruct_02007bc4 *a);
 void func_02012c44(UnkStruct_02007bc4 *a);
 void func_02012c50(UnkStruct_02007bc4 *a);
 s32 func_02013f80(UnkStruct_02007bc4 *a);

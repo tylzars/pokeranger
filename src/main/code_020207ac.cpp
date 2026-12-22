@@ -58,7 +58,7 @@ s32 func_020209b0(CaptureLine *a) {
         s32 j;
         s32 k;
         s32 l;
-        if ((c->mUnk_418 & 16) != 0 && (c->mUnk_2bf & 1) != 0 && c->mUnk_636 == 0 && func_020444cc(c) != 0) {
+        if ((c->mUnk_418 & 16) != 0 && (c->mUnk_2bf & 1) != 0 && c->mUnk_636 == 0 && c->func_020444cc() != 0) {
             s = c->vfunc_80();
             func_020b1468(&r, (s->x - v.x - 0x1000) >> 9, 0, (s->z - s->y - v.z - 0x600) >> 9);
             e = c->vfunc_79() >> 9;
@@ -90,7 +90,7 @@ s32 func_020209b0(CaptureLine *a) {
                         }
                         k = data_020df688[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
                         func_020b1468(&t, l, 0, (s16) - (k << 2 >> 2));
-                        func_020436b8(c, &t);
+                        c->func_020436b8(&t);
                         s = c->vfunc_80();
                         w.x = s->x;
                         w.y = s->y;
@@ -98,7 +98,7 @@ s32 func_020209b0(CaptureLine *a) {
                         func_0206f048(&m, func_0206a390(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xbc, 0, &w, 0, 0, 0xffff,
                                                         0, 0, 6));
                     } else {
-                        func_02043e5c(c);
+                        c->func_02043e5c();
                     }
                     if (a->mUnk_4c9c == 0 && c->mUnk_668 == 0) {
                         if (a->mUnk_4c94 == 0) {

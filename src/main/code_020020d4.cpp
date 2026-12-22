@@ -2,24 +2,24 @@
 
 #pragma thumb off
 
-void func_020021c4(Unk020020d4 *a) {
-    a->mUnk_02 = 0;
-    a->mUnk_04 = -1;
-    a->mUnk_08 = 0;
-    a->mUnk_0a = 0;
-    a->mUnk_0c = 0;
-    a->mUnk_06 = 0;
+void Unk020020d4::func_020021c4() {
+    mUnk_02 = 0;
+    mUnk_04 = -1;
+    mUnk_08 = 0;
+    mUnk_0a = 0;
+    mUnk_0c = 0;
+    mUnk_06 = 0;
 }
 
-void func_020021b0(Unk020020d4 *a) {
-    a->mUnk_00 = 0;
-    func_020021c4(a);
+void Unk020020d4::func_020021b0() {
+    mUnk_00 = 0;
+    func_020021c4();
 }
 
-void func_02002194(Unk020020d4 *a) {
-    a->mUnk_0e = 1;
-    a->mUnk_0f = 0;
-    func_020021b0(a);
+void Unk020020d4::func_02002194() {
+    mUnk_0e = 1;
+    mUnk_0f = 0;
+    func_020021b0();
 }
 
 int func_020020d4(void *a, void *b) {

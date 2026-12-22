@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020426a4.h"
+#include "main/code_02043d44.h"
 
 class UnkStruct_020346f0;
 
@@ -40,10 +42,5 @@ public:
     virtual void vfunc_31(int a, UnkStruct_020346f0 *b, UnkStruct_020346f0 *c);
 };
 
-int func_020415d8(UnkStruct_020346f0 *a);
 int func_02044844(int a);
-void func_020426a4(UnkStruct_020346f0 *a);
-Vec3 func_02041028(UnkStruct_020346f0 *a, int b);
 Vec3 func_020447c0(s32 a);
-void func_0203fe78(UnkStruct_020346f0 *a);
-int func_02043d44(UnkStruct_020346f0 *a);

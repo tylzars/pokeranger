@@ -11,15 +11,15 @@
 #include "main/code_0203ea1c.h"
 #include "main/code_020043d8.h"
 
-void func_020375f0(UnkStruct_020346f0 *a, Unk0206a318C *b, int c, Vec3 *d, Vec3 *e) {
+void UnkStruct_020346f0::func_020375f0(Unk0206a318C *b, int c, Vec3 *d, Vec3 *e) {
     Unk0206a318C k;
     Unk0206a318C l;
     Unk0206a318C m;
     int n;
     int o;
 
-    if (a->mUnk_4a0 == 1) {
-        switch (a->vfunc_17()) {
+    if (mUnk_4a0 == 1) {
+        switch (vfunc_17()) {
             case 17:
             case 18:
             case 23:
@@ -31,13 +31,13 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk0206a318C *b, int c, Vec3 *d, Vec3 
                 if (c == 2) {
                     c = 3;
                 }
-                a->mUnk_6bc = func_02044844(c);
-                func_020415bc(a);
-                c = func_020415d8(a);
+                mUnk_6bc = func_02044844(c);
+                func_020415bc();
+                c = func_020415d8();
                 break;
         }
     }
-    if (a->mUnk_4a4 == 36) {
+    if (mUnk_4a4 == 36) {
         if (c == 1) {
             c = 0;
         }
@@ -47,18 +47,18 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk0206a318C *b, int c, Vec3 *d, Vec3 
     }
     o = func_0204487c(func_02044844(c));
     if (c == 0 || c == 2) {
-        a->mUnk_6ec = o - 0x429;
+        mUnk_6ec = o - 0x429;
     } else {
-        a->mUnk_6ec = o + 0x429;
+        mUnk_6ec = o + 0x429;
     }
-    Vec3 f = func_020447c0(a->mUnk_6ec);
+    Vec3 f = func_020447c0(mUnk_6ec);
     Vec3 g;
     Vec3 h;
     Vec3 j;
-    n = a->mUnk_4b8->mUnk_28->mUnk_0a;
+    n = mUnk_4b8->mUnk_28->mUnk_0a;
     f.x = (f.x * n) >> 12;
     f.z = (f.z * n) >> 12;
-    j = func_02041028(a, c);
+    j = func_02041028(c);
     g.x = j.x;
     g.y = j.y;
     g.z = j.z;
@@ -67,13 +67,13 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk0206a318C *b, int c, Vec3 *d, Vec3 
         e->y = g.y;
         e->z = g.z;
     }
-    c = a->mUnk_4b8->mUnk_28->mUnk_00;
+    c = mUnk_4b8->mUnk_28->mUnk_00;
     if (c == 0x18e) {
         if (func_02044ab4(2) != 0) {
             c = 0x18f;
         }
     }
-    if (a->mUnk_618 == 13) {
+    if (mUnk_618 == 13) {
         int p = 0;
         int q = 0;
         int r = func_02044ab4(100);
@@ -85,28 +85,28 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk0206a318C *b, int c, Vec3 *d, Vec3 
             }
         }
     }
-    a->mUnk_673 = a->mUnk_4b8->mUnk_28->mUnk_07;
+    mUnk_673 = mUnk_4b8->mUnk_28->mUnk_07;
     if (d != 0) {
-        func_0203ffe0(&k, a, c, &g, &f, d, 0xffff);
+        func_0203ffe0(&k, this, c, &g, &f, d, 0xffff);
         b->mUnk_00 = k.mUnk_00;
         b->mUnk_04 = k.mUnk_04;
     } else {
-        func_0203fffc(&l, a, c, &g, &f, 0xffff);
+        func_0203fffc(&l, this, c, &g, &f, 0xffff);
         b->mUnk_00 = l.mUnk_00;
         b->mUnk_04 = l.mUnk_04;
     }
-    a->mUnk_673 = 0;
-    if (a->vfunc_7() == 209) {
+    mUnk_673 = 0;
+    if (vfunc_7() == 209) {
         h.x = g.x;
         h.y = g.y;
         h.z = g.z;
         h.y = g.y + 0x8000;
-        func_0203fffc(&m, a, 0x164, &h, &f, 0xffff);
+        func_0203fffc(&m, this, 0x164, &h, &f, 0xffff);
     }
-    switch (a->mUnk_618) {
+    switch (mUnk_618) {
         case 12:
         case 13: {
-            Unk0205f51c *s = (Unk0205f51c *) &a->mUnk_2f8->mUnk_374;
+            Unk0205f51c *s = (Unk0205f51c *) &mUnk_2f8->mUnk_374;
             if (s != 0) {
                 switch (c) {
                     case 51:
@@ -125,9 +125,9 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk0206a318C *b, int c, Vec3 *d, Vec3 
             }
         }
     }
-    if (a->mUnk_4a0 == 1) {
+    if (mUnk_4a0 == 1) {
         u32 t = 0;
-        switch (a->vfunc_17()) {
+        switch (vfunc_17()) {
             case 17:
                 t = 0x80;
                 break;
@@ -139,11 +139,11 @@ void func_020375f0(UnkStruct_020346f0 *a, Unk0206a318C *b, int c, Vec3 *d, Vec3 
                 break;
         }
         if (t != 0) {
-            UnkStruct_020346f0 *u = a->mUnk_48c->mUnk_00;
+            UnkStruct_020346f0 *u = mUnk_48c->mUnk_00;
             while (u != 0) {
-                if (u != a && (u->mUnk_418 & 16) && u->mUnk_4a0 == 0) {
-                    if (func_020043d8(u) != 0) {
-                        func_0203ea1c(u, t, 0);
+                if (u != this && (u->mUnk_418 & 16) && u->mUnk_4a0 == 0) {
+                    if (u->func_020043d8() != 0) {
+                        u->func_0203ea1c(t, 0);
                     }
                 }
                 u = u->mUnk_490;

@@ -538,7 +538,7 @@ ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
     func_020a92d8((Unk020f4fbc *) ((u8 *) this + 0xced4));
     func_020662ec((Unk020f458c *) ((u8 *) this + 0xceec));
     func_020a5b44((Unk020f4fb0 *) ((u8 *) this + 0xcf14));
-    func_02014974((Unk020f18ac *) ((u8 *) this + 0xcf64));
+    ((Unk020f18ac *) ((u8 *) this + 0xcf64))->func_02014974();
     func_0201b944((Unk0201b174 *) ((u8 *) this + 0x143e0));
     mUnk_14604 = 1;
     mUnk_14605 = 1;
@@ -560,7 +560,7 @@ ModeMgr::~ModeMgr() {
     }
     data_020f18c8 = NULL;
     func_0201b900((Unk0201b174 *) ((u8 *) this + 0x143e0));
-    func_0201493c((Unk020f18ac *) ((u8 *) this + 0xcf64));
+    ((Unk020f18ac *) ((u8 *) this + 0xcf64))->func_0201493c();
     func_020a5b24((Unk020f4fb0 *) ((u8 *) this + 0xcf14));
     data_020f458c = NULL;
     func_020a92b4((Unk020f4fbc *) ((u8 *) this + 0xced4));
@@ -882,7 +882,7 @@ void ModeBase::func_v2(s32 a, s32 b) {
     Unk020f18ac *q;
     Unk020194b0 *p;
     s32 i;
-    func_02019de8(data_020f18ac);
+    data_020f18ac->func_02019de8();
     func_02018830(data_020f18ac->mUnk_60dc, 0);
     p = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0];
     if (a > 0x1000) {
@@ -894,7 +894,7 @@ void ModeBase::func_v2(s32 a, s32 b) {
     }
     func_02018864(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0], a);
     if (a >= 0x1039 && a <= 0x103f) {
-        func_02014de0(data_020f18ac, a);
+        data_020f18ac->func_02014de0(a);
     }
     data_020f18b4->mUnk_002 = a;
     t.mUnk_08 = 0;
@@ -909,7 +909,7 @@ void ModeBase::func_v2(s32 a, s32 b) {
 }
 
 void func_0201e320(void *a, s32 b) {
-    func_02014de0(data_020f18ac, b);
+    data_020f18ac->func_02014de0(b);
 }
 
 s32 ModeBase::func_v1(s32 a, s32 b) {

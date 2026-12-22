@@ -10,6 +10,9 @@ struct Unk020194b0B {
 };
 
 struct Unk020194b0 {
+    void func_0201931c();
+    u32 func_020194b0(u32 b);
+    void func_020194d4(u32 b, u32 c);
     /* 0x000 */ u8 mUnk_000;
     /* 0x001 */ u8 pad_001[0x1];
     /* 0x002 */ u16 mUnk_002;
@@ -40,6 +43,4 @@ struct Unk020194b0 {
     /* 0x9ee */ u16 mUnk_9ee;
 };
 
-u32 func_020194b0(Unk020194b0 *a, u32 b);
-void func_020194d4(Unk020194b0 *a, u32 b, u32 c);
 u32 func_020194f4(Unk020194b0 *a);

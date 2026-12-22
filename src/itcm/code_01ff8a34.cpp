@@ -506,7 +506,7 @@ void func_01ff9620(Unk02003260A *a) {
     v.y = 0;
     v.x = 0;
     if (a->mUnk_5f0 == 7) {
-        if (func_02011824((UnkStruct_02007bc4 *) a, &t) != 0) {
+        if (((UnkStruct_02007bc4 *) a)->func_02011824(&t) != 0) {
             u = t;
             func_020b144c(&v, &u);
         } else {

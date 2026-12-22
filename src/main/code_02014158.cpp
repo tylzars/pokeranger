@@ -175,14 +175,14 @@ void func_0201417c(Unk0200cd7cA *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
     Vec3 w;
     Vec3 x;
     f = b->vfunc_18c();
-    if (func_020161f4(&data_020f18ac->mUnk_60dc[c], f) == 0) {
+    if (data_020f18ac->mUnk_60dc[c].func_020161f4(f) == 0) {
         e = 1;
     } else {
         e = 0;
     }
-    func_0201625c(&data_020f18ac->mUnk_60dc[c], f, &a->mUnk_30);
+    data_020f18ac->mUnk_60dc[c].func_0201625c(f, &a->mUnk_30);
     if (e != 0 || func_020587d8((u8 *) b + 0x2fc, &a->mUnk_30) == 0) {
-        func_0201625c(&data_020f18ac->mUnk_60dc[b->vfunc_34()], f, &a->mUnk_30);
+        data_020f18ac->mUnk_60dc[b->vfunc_34()].func_0201625c(f, &a->mUnk_30);
     }
     a->mUnk_3c = h;
     a->mUnk_2c = 0;

@@ -110,6 +110,15 @@ struct Unk02017a30B {
 };
 
 struct Unk02017a30 {
+    void func_02016048(s32 b);
+    Vec3 func_020160c0(s32 b);
+    s32 func_02016144(s32 b);
+    s32 func_020161f4(s32 b);
+    s32 func_0201625c(s32 b, Vec3 *c);
+    s32 func_02016270(s32 b, Vec3 *c);
+    void func_02016b30();
+    s32 func_020175a8(Unk020175a8A *b, u16 c, s32 d);
+    void func_02017a88();
     /* 0x00 */ u32 mUnk_00;
     /* 0x04 */ Vec3 mUnk_04;
     /* 0x10 */ Vec3 mUnk_10;

@@ -8,7 +8,6 @@ class UnkStruct_020346f0;
 // Declared here until the code that defines them is added.
 extern "C" {}
 
-void func_0202ca28(UnkStruct_020346f0 *a);
 void func_0202c984(Unk020346f0C *a);
 void func_0202c938(Unk020346f0C *a);
 void func_0202c90c(Unk020346f0C *a);

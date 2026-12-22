@@ -6,11 +6,11 @@
 
 #pragma thumb on
 
-void func_02017a88(Unk02017a30 *a) {
+void Unk02017a30::func_02017a88() {
     u32 i;
     s32 f = 0;
-    for (i = 0; i < a->mUnk_20; i++) {
-        UnkStruct_02007bc4 *o = func_02017b74(a, i);
+    for (i = 0; i < mUnk_20; i++) {
+        UnkStruct_02007bc4 *o = func_02017b74(this, i);
         if (o != 0) {
             if (i != o->vfunc_18c()) {
                 o->vfunc_190(i);
@@ -19,6 +19,6 @@ void func_02017a88(Unk02017a30 *a) {
         }
     }
     if (f != 0) {
-        func_02017adc((Unk02017adc *) a);
+        func_02017adc((Unk02017adc *) this);
     }
 }

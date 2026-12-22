@@ -159,5 +159,3 @@ struct Unk0203f27cB {
     /* 0x34 */ Unk02042c50C *mUnk_34;
     /* 0x38 */ Unk0203f27cC *mUnk_38;
 };
-
-u32 func_0203f27c(UnkStruct_020346f0 *a, u32 b);

@@ -3,13 +3,13 @@
 #pragma thumb off
 
 void func_02007088(Billboard *a) {
-    func_020021c4(&a->mUnk_2a0);
+    a->mUnk_2a0.func_020021c4();
     a->mUnk_58 = a->mUnk_5c = a->mUnk_60 = 0;
     a->mUnk_64 = a->mUnk_68 = a->mUnk_6c = 0;
 }
 
 void func_02007048(Billboard *a) {
-    func_02002194(&a->mUnk_2a0);
+    a->mUnk_2a0.func_02002194();
     a->mUnk_58 = a->mUnk_5c = a->mUnk_60 = 0;
     a->mUnk_64 = a->mUnk_68 = a->mUnk_6c = 0;
 }

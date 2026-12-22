@@ -1,5 +1,5 @@
 #include "main/code_02006d48.h"
 
-void func_02006d48(Unk02006d48 *a) {
-    a->mUnk_47c = 0;
+void Character::func_02006d48() {
+    mUnk_47c = 0;
 }

@@ -24,9 +24,9 @@ s32 Pokemon::func_02002408() {
 
 void func_02004038() {}
 
-void func_02004018(Unk02004000 *a, s32 b, s32 c, void *d, u8 e) {
-    if (a->mUnk_64 != 0) {
-        a->mUnk_64->vfunc_112(b, c, d, e);
+void Unk02004000::func_02004018(s32 b, s32 c, void *d, u8 e) {
+    if (mUnk_64 != 0) {
+        mUnk_64->vfunc_112(b, c, d, e);
     }
 }
 
@@ -34,9 +34,9 @@ s32 func_02004014() {
     return 0;
 }
 
-s32 func_02004000(Unk02004000 *a, s32 b, s32 c, void *d) {
-    if (a->mUnk_64 != 0) {
-        return a->mUnk_64->vfunc_30(b, c, d);
+s32 Unk02004000::func_02004000(s32 b, s32 c, void *d) {
+    if (mUnk_64 != 0) {
+        return mUnk_64->vfunc_30(b, c, d);
     }
     return 0;
 }

@@ -96,5 +96,5 @@ Character::Character(Unk02040018E *b) : CollCommon(0, (s32) this), UnkStruct_020
     mUnk_74 = 0x1000;
     mUnk_78 = 0x1000;
     mUnk_418 = 0x1c00;
-    func_02006d48((Unk02006d48 *) this);
+    func_02006d48();
 }

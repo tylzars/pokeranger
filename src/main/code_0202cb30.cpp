@@ -294,9 +294,9 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     a->mUnk_78.y = t.y;
     a->mUnk_78.z = t.z;
     a->mUnk_418 |= 0x10;
-    func_02040efc(a, 1);
+    a->func_02040efc(1);
     a->mUnk_6bc = a->mUnk_5f4;
-    func_020415bc(a);
+    a->func_020415bc();
     if (a->mUnk_498 != 0) {
         func_02044efc(a->mUnk_498, &v);
     }
@@ -309,7 +309,7 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
         case 2:
             a->mUnk_2bc = 16;
             a->mUnk_2bd = 0;
-            a->mUnk_686 = func_02042b98(a) * 60;
+            a->mUnk_686 = a->func_02042b98() * 60;
             if (a->mUnk_686 != 0) {
                 a->mUnk_686 = a->mUnk_686 + 600;
             }
@@ -325,7 +325,7 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
             break;
     }
     a->mUnk_404 = 4;
-    a->mUnk_3d0 = func_02041378(a);
+    a->mUnk_3d0 = a->func_02041378();
     a->mUnk_3d4 = 0x7fffffff;
     a->mUnk_3d8 = 204;
     a->mUnk_3dc = 0x860;
@@ -334,7 +334,7 @@ Unk02003260A *func_0202d20c(Unk02003260A *p, Unk02040018S *b, Unk02040018E *c) {
     func_02046d9c((Unk02045a44B *) &a->mUnk_344, 1);
     a->mUnk_358 = 4;
     ((Unk0202d20cB *) &a->mUnk_344)->vfunc_2(a);
-    func_02040fe0(a, 1);
+    a->func_02040fe0(1);
     switch (a->mUnk_4a0) {
         case 1:
         case 2:
@@ -479,7 +479,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
             }
             a->mUnk_626 = 1;
             if (a->mUnk_4a0 == 2) {
-                func_02042e3c(a, 0);
+                a->func_02042e3c(0);
             }
             break;
     }
@@ -513,7 +513,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     func_020053c8((UnkStruct_020053c8 *) a, a->mUnk_3f8);
     func_02007048((Billboard *) ((u8 *) a + 8));
     a->mUnk_3f4 = 0;
-    func_020415bc(a);
+    a->func_020415bc();
 }
 
 void func_0202cbec(UnkStruct_020346f0 *a) {

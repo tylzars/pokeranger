@@ -37,9 +37,9 @@ void func_0200cd34(Vec3 *a, Vec3 *b) {
     *a = *b;
 }
 
-void func_0200cd50(Unk02004000 *a, s32 b) {
-    if (a->mUnk_64 != 0) {
-        a->mUnk_64->vfunc_104(b);
+void Unk02004000::func_0200cd50(s32 b) {
+    if (mUnk_64 != 0) {
+        mUnk_64->vfunc_104(b);
     }
 }
 

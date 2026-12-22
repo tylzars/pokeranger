@@ -10,5 +10,3 @@ struct Unk020375f0A {
 };
 
 extern Unk020375f0A data_020dd88c[];
-
-void func_020375f0(UnkStruct_020346f0 *a, Unk0206a318C *b, int c, Vec3 *d, Vec3 *e);

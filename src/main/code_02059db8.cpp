@@ -123,9 +123,9 @@ void func_02059db8(Unk02059db8 *a, Unk02059db8E *b, Unk02040018E *c, s32 d, u8 e
                     }
                     u16 g = a->mUnk_04->mUnk_12;
                     if ((g & 0x10) != 0) {
-                        func_02043198((UnkStruct_020346f0 *) r, 0);
+                        ((UnkStruct_020346f0 *) r)->func_02043198(0);
                     } else if ((g & 0x20) != 0) {
-                        func_02043198((UnkStruct_020346f0 *) r, 1);
+                        ((UnkStruct_020346f0 *) r)->func_02043198(1);
                     }
                 }
                 a->mUnk_0e = 0x708;

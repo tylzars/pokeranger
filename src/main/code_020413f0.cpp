@@ -9,9 +9,9 @@
 
 #pragma thumb on
 
-int func_020413f0(UnkStruct_020346f0 *a, int b) {
-    int r = func_02044728(a->mUnk_6bc, b, 0x3243);
-    int l = func_02043d10(a);
+int UnkStruct_020346f0::func_020413f0(int b) {
+    int r = func_02044728(mUnk_6bc, b, 0x3243);
+    int l = func_02043d10();
     if (r < 0) {
         r = -r;
     }
@@ -21,33 +21,33 @@ int func_020413f0(UnkStruct_020346f0 *a, int b) {
     return 0;
 }
 
-void func_02041424(UnkStruct_020346f0 *a, int b) {
-    int c = a->mUnk_6bc;
+void UnkStruct_020346f0::func_02041424(int b) {
+    int c = mUnk_6bc;
     if (b != c) {
-        a->mUnk_6bc = func_0204487c(c + func_02044728(c, b, func_02042b68(a)));
-        func_020415bc(a);
+        mUnk_6bc = func_0204487c(c + func_02044728(c, b, func_02042b68()));
+        func_020415bc();
     }
 }
 
-void func_02041458(UnkStruct_020346f0 *a) {
-    int b = func_020414fc(a);
-    int c = a->mUnk_6bc;
+void UnkStruct_020346f0::func_02041458() {
+    int b = func_020414fc();
+    int c = mUnk_6bc;
     if (b != c) {
-        a->mUnk_6bc = func_0204487c(c + func_02044728(c, b, func_02042b68(a)));
-        func_020415bc(a);
+        mUnk_6bc = func_0204487c(c + func_02044728(c, b, func_02042b68()));
+        func_020415bc();
     }
 }
 
-void func_02041490(UnkStruct_020346f0 *a) {
-    int b = func_02041540(a);
-    int c = a->mUnk_6bc;
+void UnkStruct_020346f0::func_02041490() {
+    int b = func_02041540();
+    int c = mUnk_6bc;
     if (b != c) {
-        a->mUnk_6bc = func_0204487c(c + func_02044728(c, b, func_02042b68(a)));
-        func_020415bc(a);
+        mUnk_6bc = func_0204487c(c + func_02044728(c, b, func_02042b68()));
+        func_020415bc();
     }
 }
 
-int func_020414c8(UnkStruct_020346f0 *a, Vec3 *b) {
-    s32 d = a->vfunc_76()->z - b->z;
-    return func_0204487c(func_020c1b28(a->vfunc_76()->x - b->x, d));
+int UnkStruct_020346f0::func_020414c8(Vec3 *b) {
+    s32 d = vfunc_76()->z - b->z;
+    return func_0204487c(func_020c1b28(vfunc_76()->x - b->x, d));
 }

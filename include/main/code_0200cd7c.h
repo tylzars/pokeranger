@@ -32,5 +32,3 @@ public:
 // Declared here until the code that defines them is added.
 
 void func_0200cd7c(UnkStruct_02007bc4 *a);
-void func_0200cedc(UnkStruct_02007bc4 *a);
-void func_0200d140(UnkStruct_02007bc4 *a);

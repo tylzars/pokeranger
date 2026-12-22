@@ -4603,7 +4603,7 @@ void Unk020fb90c::func_ov002_020ff090() {
                     mUnk_2cc[i].mUnk_08B.mUnk_00 = mUnk_21c[i].mUnk_0c.mUnk_00;
                     mUnk_2cc[i].mUnk_08B.mUnk_04 = mUnk_21c[i].mUnk_0c.mUnk_04;
                     if (r4 != 0) {
-                        func_02044504((UnkStruct_020346f0 *) r4, p->mUnk_4a8);
+                        ((UnkStruct_020346f0 *) r4)->func_02044504(p->mUnk_4a8);
                     }
                 }
                 func_02007830(&mUnk_21c[i].mUnk_0c, 0);
@@ -6620,7 +6620,7 @@ Unk02003260A *Unk020fb90c::func_ov002_020fbf24(s32 b, s32 c) {
     v4 = w.y;
     v5 = w.z;
     for (; p != 0; p = p->mUnk_488) {
-        if (func_020043d8((UnkStruct_020346f0 *) p) != 0) {
+        if (((UnkStruct_020346f0 *) p)->func_020043d8() != 0) {
             Vec3 d1;
             s32 x;
             s32 z;

@@ -23,8 +23,8 @@ void func_02021130(CaptureLine *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
     } else {
         a->mUnk_5b48.mUnk_1e = 0x25f;
     }
-    if (func_02043e38(c) != 0) {
-        if (a->mUnk_e1f8 == 1 && func_02044044(c) < 100) {
+    if (c->func_02043e38() != 0) {
+        if (a->mUnk_e1f8 == 1 && c->func_02044044() < 100) {
             a->mUnk_5b48.mUnk_1c = 0x51df;
         } else {
             a->mUnk_5b48.mUnk_1c = 0x7dc0;
@@ -32,7 +32,7 @@ void func_02021130(CaptureLine *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
         func_020288b0(&a->mUnk_5b48, c);
     }
     k = -1;
-    f = func_02044070(c);
+    f = c->func_02044070();
     for (i = 0; i < 10; i++) {
         p = &a->mUnk_4cb8[i];
         if (func_02007818(p) != 0) {
@@ -66,25 +66,25 @@ void func_02021130(CaptureLine *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
         }
     }
     if (k >= 0) {
-        func_02044264(c, a->mUnk_4cb8[k].mUnk_08, e);
+        c->func_02044264(a->mUnk_4cb8[k].mUnk_08, e);
         if (b != 0) {
-            func_020440e4(c);
+            c->func_020440e4();
         }
-        if (func_02044044(c) >= 100) {
-            func_02043fbc(c);
+        if (c->func_02044044() >= 100) {
+            c->func_02043fbc();
         }
         if (b != 0) {
             func_01ffa148(a, c);
         }
         x = c->mUnk_63d - 1;
         if (x < 99) {
-            s32 r = func_02044038(c);
+            s32 r = c->func_02044038();
             if (r > 0) {
                 r--;
             }
             x = func_020210c0(a, x, r);
         } else {
-            func_02044148(c, 0);
+            c->func_02044148(0);
             c->mUnk_639 = k + 1;
             func_02028814(&a->mUnk_5b48, c);
             c->mUnk_72c = 1;
@@ -97,7 +97,7 @@ void func_02021130(CaptureLine *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
             *d = x;
         }
     }
-    if (func_02044060(c) != 0) {
+    if (c->func_02044060() != 0) {
         Unk02026ff0B *r = &a->mUnk_4cb8[k];
         if (func_02007818(r) != 0) {
             c->mUnk_639 = k + 1;
@@ -156,7 +156,7 @@ void func_02020f68(CaptureLine *a) {
                         c = (UnkStruct_020346f0 *) t;
                     }
                     if ((c->mUnk_418 & 16) != 0 && (c->mUnk_2bf & 1) != 0 && c->mUnk_636 == 0 &&
-                        func_020444cc(c) != 0) {
+                        c->func_020444cc() != 0) {
                         func_02021130(a, z, c, &m, r[0x4d3a]);
                         f = o;
                     }
@@ -184,7 +184,7 @@ void func_02020ea8(CaptureLine *a, UnkStruct_020346f0 *b, s32 c) {
             Unk02020ea8A k = (Unk02020ea8A) b->mUnk_4b8->mUnk_02;
             u8 *q = data_020f398c->mUnk_08;
             s32 n = (q + k)[20];
-            s32 r = func_0203f27c(b, 1);
+            s32 r = b->func_0203f27c(1);
             if (n >= 2 && r >= 100) {
                 func_02007830(&e->mUnk_00, (Unk02003260A *) b);
                 a->mUnk_4d30[i].mUnk_08 = 15;

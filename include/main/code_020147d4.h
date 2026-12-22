@@ -317,7 +317,6 @@ typedef struct Unk020f1898 {
 } Unk020f1898;
 
 Unk020f1898 *func_020147d4(Unk020f1898 *a);
-s32 func_020148d4(Unk020f18ac *a);
 
 typedef struct Unk020f18acB {
     /* 00 */ u16 mUnk_00;
@@ -332,16 +331,12 @@ typedef struct Unk020f18acB {
 s32 func_02014908(Unk020f18acB *a);
 Unk02017a30 *func_02014918(Unk02017a30 *a);
 void func_02014938(void *a);
-Unk020f18ac *func_0201493c(Unk020f18ac *a);
-Unk020f18ac *func_02014974(Unk020f18ac *a);
 Unk02017a30 *func_02014b78(Unk02017a30 *a);
 void func_02014bd0(void *a);
 void func_02014bd4(Unk020f18ac *a);
-void func_02014be4(Unk020f18ac *a);
 void func_02014c18(Unk020f18ac *a);
 void func_02014c24(Unk020f18ac *a, Unk02014c24 *b);
 s32 func_02014dc0(u32 a);
-void func_02014de0(Unk020f18ac *a, s32 b);
 s32 func_02015244(Unk020f18ac *a);
 void func_02015254(Unk020f18ac *a);
 s32 func_02015260(Unk020f18ac *a);
@@ -364,12 +359,10 @@ s32 func_02015480(Unk020f18ac *a, s32 b);
 void func_020154bc(Unk020f18ac *a, s32 b, s32 c);
 s32 func_02015500(Unk020f18ac *a, s32 b);
 s32 func_02015550(Unk020f18ac *a, s32 b);
-void func_02015588(Unk020f18ac *a, s32 b);
 s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b);
 void func_02015730(Unk020f18ac *a, Unk020f18ac *b);
 void func_0201579c(Unk020f18ac *a, Unk020f18ac *b);
 void func_020157b4(Unk020f18ac *a, Unk02014c24 *b);
-void func_02015814(Unk02004000 *a, Unk02014c24 *b);
 void func_02015830();
 void func_02015834(Unk02017a30 *a);
 void func_0201592c(Unk02017a30 *a);
@@ -398,6 +391,13 @@ typedef struct Unk020f18acD {
 } Unk020f18acD;
 
 typedef struct Unk020f18ac {
+    s32 func_020148d4();
+    Unk020f18ac *func_0201493c();
+    Unk020f18ac *func_02014974();
+    void func_02014be4();
+    void func_02014de0(s32 b);
+    void func_02015588(s32 b);
+    void func_02019de8();
     /* 0000 */ u8 mUnk_0000;
     /* 0001 */ u8 mUnk_0001;
     /* 0002 */ s8 mUnk_0002;

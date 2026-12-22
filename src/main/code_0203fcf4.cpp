@@ -1,7 +1,7 @@
 #include "main/code_0203fcf4.h"
 
-s32 func_0203fcf4(UnkStruct_020346f0 *a) {
-    switch (a->mUnk_4a4) {
+s32 UnkStruct_020346f0::func_0203fcf4() {
+    switch (mUnk_4a4) {
         case 15:
         case 17:
         case 18:
@@ -15,7 +15,7 @@ s32 func_0203fcf4(UnkStruct_020346f0 *a) {
         case 16:
         case 21:
         case 22:
-            if (a->vfunc_76()->y > 0) {
+            if (vfunc_76()->y > 0) {
                 return 5;
             }
             break;

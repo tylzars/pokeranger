@@ -319,7 +319,7 @@ void func_0201b854(Unk0201b174 *a) {
         c = func_020d579c(a->mUnk_164, 0x2f);
         func_020d59ac(b, c != 0 ? c + 1 : a->mUnk_164);
         func_02001fd4(data_020f187c, (const char *) b);
-        func_02015588(data_020f18ac, a->mUnk_000);
+        data_020f18ac->func_02015588(a->mUnk_000);
         func_020154bc(data_020f18ac, a->mUnk_000, 0);
     }
 }

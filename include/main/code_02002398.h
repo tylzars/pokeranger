@@ -171,6 +171,7 @@ public:
     virtual void func_020024f8(s32 a);
     virtual Vec3 func_02002504(s32 a);
     virtual s32 func_02002524();
+    void func_02006d48();
 
     /* 370 */ s32 mUnk_370;
     /* 374 */ s32 mUnk_374;

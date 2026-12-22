@@ -11,39 +11,39 @@
 
 #pragma thumb on
 
-int func_0203f354(UnkStruct_020346f0 *a) {
+int UnkStruct_020346f0::func_0203f354() {
     s32 r5 = 0;
-    u32 r6 = func_02042d08(a);
-    switch (a->vfunc_4()) {
+    u32 r6 = func_02042d08();
+    switch (vfunc_4()) {
         case 8:
-            if (a->mUnk_63d != 0 || a->mUnk_618 == 0x5c) {
-                func_0202cd68(a, 6);
+            if (mUnk_63d != 0 || mUnk_618 == 0x5c) {
+                func_0202cd68(this, 6);
                 r5 = 0x5f;
             }
             break;
         case 0xdb:
-            if (a->mUnk_623 == 0) {
-                a->mUnk_623 = 1;
+            if (mUnk_623 == 0) {
+                mUnk_623 = 1;
                 r5 = 0x58;
             }
             break;
         case 0x88:
-            a->mUnk_6f3 = r5;
-            a->mUnk_6f0 = func_02044ab4(0xb4) + 0xe10;
-            a->mUnk_704 = (a->mUnk_706 = r5);
-            func_0202cd68(a, 0x89);
+            mUnk_6f3 = r5;
+            mUnk_6f0 = func_02044ab4(0xb4) + 0xe10;
+            mUnk_704 = (mUnk_706 = r5);
+            func_0202cd68(this, 0x89);
             r5 = 0x60;
             break;
         case 0x89:
-            if (a->mUnk_63d != 0 || a->mUnk_618 == 0x5c) {
-                a->mUnk_6f3 = 0;
-                a->mUnk_6f0 = func_02044ab4(300) + 0x2d0;
-                a->mUnk_704 = (a->mUnk_706 = 0);
-                func_0202cd68(a, 0x88);
+            if (mUnk_63d != 0 || mUnk_618 == 0x5c) {
+                mUnk_6f3 = 0;
+                mUnk_6f0 = func_02044ab4(300) + 0x2d0;
+                mUnk_704 = (mUnk_706 = 0);
+                func_0202cd68(this, 0x88);
             }
             break;
         case 0xe4:
-            if (a->mUnk_618 != 0x5c) {
+            if (mUnk_618 != 0x5c) {
                 return 1;
             }
             break;
@@ -51,38 +51,38 @@ int func_0203f354(UnkStruct_020346f0 *a) {
     if (r5 == 0) {
         switch (r6) {
             case 0x40:
-                a->mUnk_678 = 1;
-                a->mUnk_710 = func_02042ce8(a);
-                r5 = (u16) func_0203fcf4(a);
+                mUnk_678 = 1;
+                mUnk_710 = func_02042ce8();
+                r5 = (u16) func_0203fcf4();
                 break;
             case 0x28:
-                r5 = func_0203f6b0(a);
+                r5 = func_0203f6b0();
                 break;
             case 0x20:
-                a->mUnk_670 = 1;
-                r5 = func_0203fc18(a);
+                mUnk_670 = 1;
+                r5 = func_0203fc18();
                 break;
             case 0x24:
-                r5 = func_0203fc18(a);
+                r5 = func_0203fc18();
                 if (r5 == 8) {
                     r5 = 12;
                 }
                 break;
             case 0x38:
-                if (a->mUnk_632 == 0 && a->mUnk_618 != 0x34) {
+                if (mUnk_632 == 0 && mUnk_618 != 0x34) {
                     r5 = 0x34;
                 }
                 break;
             case 0x2a:
-                a->mUnk_666 = 1;
-                a->mUnk_667 = 0;
-                a->mUnk_710 = func_02042ce8(a);
+                mUnk_666 = 1;
+                mUnk_667 = 0;
+                mUnk_710 = func_02042ce8();
                 r5 = 0x54;
                 break;
             case 0x2b:
-                a->mUnk_666 = 0;
-                a->mUnk_667 = 0;
-                a->mUnk_710 = func_02042ce8(a);
+                mUnk_666 = 0;
+                mUnk_667 = 0;
+                mUnk_710 = func_02042ce8();
                 r5 = 0x54;
                 break;
             case 0x39:
@@ -98,18 +98,18 @@ int func_0203f354(UnkStruct_020346f0 *a) {
                 r5 = 0x2b;
                 break;
             case 0x3d:
-                if (a->mUnk_618 != 0x25) {
+                if (mUnk_618 != 0x25) {
                     r5 = 0x25;
                 }
                 break;
             case 0x3f:
-                if (a->mUnk_618 != 0xe) {
-                    r5 = a->mUnk_6bc;
-                    Vec3 *p = a->vfunc_76();
+                if (mUnk_618 != 0xe) {
+                    r5 = mUnk_6bc;
+                    Vec3 *p = vfunc_76();
                     s32 x = p->x;
                     s32 y = p->y;
                     s32 z = p->z;
-                    s32 m = func_02042d84(a) << 9;
+                    s32 m = func_02042d84() << 9;
                     s32 t;
                     s32 u;
                     if (r5 >= 0) {
@@ -126,41 +126,41 @@ int func_0203f354(UnkStruct_020346f0 *a) {
                     t = ((r5 << 16) / 0x6488) & 0xffff;
                     m *= data_020df688[(t >> 4) * 2 + 1];
                     z += -m >> 12;
-                    a->mUnk_688 = x;
-                    a->mUnk_68c = y;
-                    a->mUnk_690 = z;
+                    mUnk_688 = x;
+                    mUnk_68c = y;
+                    mUnk_690 = z;
                     r5 = 0xe;
                 }
                 break;
         }
     }
-    if (r5 == 0 && a->vfunc_4() == 0xce && a->mUnk_2f8->mUnk_374.mUnk_45 == 0) {
-        func_0202cd68(a, 0xcf);
-        a->mUnk_6f0 = 0x30c;
+    if (r5 == 0 && vfunc_4() == 0xce && mUnk_2f8->mUnk_374.mUnk_45 == 0) {
+        func_0202cd68(this, 0xcf);
+        mUnk_6f0 = 0x30c;
         r5 = 0x2f;
     }
     if (r5 != 0) {
-        a->mUnk_640 = 0;
-        func_0203e94c(a);
-        a->mUnk_2b6 = 1;
+        mUnk_640 = 0;
+        func_0203e94c();
+        mUnk_2b6 = 1;
         if (r5 != 0x32) {
-            a->mUnk_653 = 0;
+            mUnk_653 = 0;
         }
-        func_0203fd6c(a, r5);
+        func_0203fd6c(r5);
         return 1;
     }
     return 0;
 }
 
-int func_0203f6b0(UnkStruct_020346f0 *a) {
+int UnkStruct_020346f0::func_0203f6b0() {
     Vec3 v;
-    if (a->mUnk_618 != 0x32) {
-        func_02040b80(&v, a);
-        a->mUnk_688 = v.x;
-        a->mUnk_68c = v.y;
-        a->mUnk_690 = v.z;
-        a->mUnk_653 = 1;
-        a->mUnk_652 = 1;
+    if (mUnk_618 != 0x32) {
+        func_02040b80(&v, this);
+        mUnk_688 = v.x;
+        mUnk_68c = v.y;
+        mUnk_690 = v.z;
+        mUnk_653 = 1;
+        mUnk_652 = 1;
         return 0x32;
     }
     return 0;

@@ -20,7 +20,7 @@ void func_02026f78(CaptureLine *a) {
             } else {
                 x = t;
             }
-            func_020441fc(x);
+            x->func_020441fc();
             func_02007830(&p->mUnk_00, u);
         }
     }

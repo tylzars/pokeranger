@@ -71,7 +71,8 @@ void func_02092c24(Yakumono *a) {
 }
 
 void Yakumono::func_020045d4() {
-    if (mUnk_494 != 0 && mUnk_494->mUnk_14 != 0 && mUnk_50c == 1 && func_020043d8((UnkStruct_020346f0 *) this) == 0) {
+    if (mUnk_494 != 0 && mUnk_494->mUnk_14 != 0 && mUnk_50c == 1 &&
+        ((UnkStruct_020346f0 *) this)->func_020043d8() == 0) {
         return;
     }
     if (mUnk_650[mUnk_3f8] == 0) {
@@ -161,7 +162,7 @@ static inline u16 func_020925bc_inline4(s32 a, s32 b) {
 void Yakumono::func_0200455c() {
     s32 t;
     u32 i;
-    if (func_020043d8((UnkStruct_020346f0 *) this) == 0) {
+    if (((UnkStruct_020346f0 *) this)->func_020043d8() == 0) {
         func_0200702c((Billboard *) ((u8 *) this + 8), vfunc_08());
         return;
     }
@@ -336,7 +337,7 @@ void Yakumono::vfunc_0c() {
 void func_020922dc(Yakumono *a) {
     s32 r5;
     s32 r1;
-    if (func_020043d8((UnkStruct_020346f0 *) a) != 0) {
+    if (((UnkStruct_020346f0 *) a)->func_020043d8() != 0) {
         if ((a->mUnk_418 & 0xe000) == 0) {
             Vec3 v = *a->vfunc_08();
             v.y = 0;

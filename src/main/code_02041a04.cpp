@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void func_02041a04(UnkStruct_020346f0 *a, Vec3 *b) {
+void UnkStruct_020346f0::func_02041a04(Vec3 *b) {
     Unk0206a318C c;
-    func_0203ff9c(&c, a, 0xd7, b, 0, 0, 0xffff);
+    func_0203ff9c(&c, this, 0xd7, b, 0, 0, 0xffff);
 }

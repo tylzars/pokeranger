@@ -222,11 +222,11 @@ void Yakumono::func_020023b8() {
                         v1 = func_0202d20c(v1, &v3, UnkStruct_020e421c::mUnk_00);
                     }
                     if (func_02092d04_inline(mUnk_494)) {
-                        func_02043b2c((UnkStruct_020346f0 *) v1);
+                        ((UnkStruct_020346f0 *) v1)->func_02043b2c();
                     } else if (mUnk_5e4[i].mUnk_0a == 1) {
-                        func_0204371c((UnkStruct_020346f0 *) v1, func_0205b688(mUnk_5e4[i].mUnk_08));
+                        ((UnkStruct_020346f0 *) v1)->func_0204371c(func_0205b688(mUnk_5e4[i].mUnk_08));
                     } else if (mUnk_5e4[i].mUnk_0a == 2) {
-                        func_020436d4((UnkStruct_020346f0 *) v1, func_0205b688(mUnk_5e4[i].mUnk_08));
+                        ((UnkStruct_020346f0 *) v1)->func_020436d4(func_0205b688(mUnk_5e4[i].mUnk_08));
                     }
                     if (func_02002318() != 0) {
                         if (mUnk_51c->mUnk_1f != 0) {

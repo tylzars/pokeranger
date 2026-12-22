@@ -5,11 +5,11 @@
 
 #pragma thumb on
 
-void func_02004204(UnkStruct_02007bc4 *a, s32 b) {
+void UnkStruct_02007bc4::func_02004204(s32 b) {
     if (b != 0) {
-        a->mUnk_418 |= 0x2000;
+        mUnk_418 |= 0x2000;
     } else {
-        a->mUnk_418 &= ~0x2000;
+        mUnk_418 &= ~0x2000;
     }
-    func_02004238((Character *) a);
+    func_02004238((Character *) this);
 }

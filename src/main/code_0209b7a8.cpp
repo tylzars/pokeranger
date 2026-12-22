@@ -454,11 +454,11 @@ s32 func_0209bc7c(UnkStruct_020a2fb4 *a) {
     {
         switch (x) {
             case 0:
-                func_02043764((UnkStruct_020346f0 *) o, func_0209c084(a->mUnk_34[a->mUnk_28--] & 7));
+                ((UnkStruct_020346f0 *) o)->func_02043764(func_0209c084(a->mUnk_34[a->mUnk_28--] & 7));
                 a->mUnk_34[++a->mUnk_28] = 0;
                 break;
             case 1:
-                func_02043708((UnkStruct_020346f0 *) o);
+                ((UnkStruct_020346f0 *) o)->func_02043708();
                 a->mUnk_34[++a->mUnk_28] = 0;
                 break;
             case 2:
@@ -470,7 +470,7 @@ s32 func_0209bc7c(UnkStruct_020a2fb4 *a) {
                 a->mUnk_34[++a->mUnk_28] = 0;
                 break;
             case 4:
-                a->mUnk_34[++a->mUnk_28] = func_020440b8((UnkStruct_020346f0 *) o);
+                a->mUnk_34[++a->mUnk_28] = ((UnkStruct_020346f0 *) o)->func_020440b8();
                 break;
             case 6: {
                 UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0);
@@ -504,11 +504,11 @@ s32 func_0209bc7c(UnkStruct_020a2fb4 *a) {
                 break;
             }
             case 7:
-                func_02043574((UnkStruct_020346f0 *) o, a->mUnk_34[a->mUnk_28--]);
+                ((UnkStruct_020346f0 *) o)->func_02043574(a->mUnk_34[a->mUnk_28--]);
                 a->mUnk_34[++a->mUnk_28] = 0;
                 break;
             case 8:
-                a->mUnk_34[++a->mUnk_28] = func_02044090((UnkStruct_020346f0 *) o);
+                a->mUnk_34[++a->mUnk_28] = ((UnkStruct_020346f0 *) o)->func_02044090();
                 break;
             case 9:
                 func_02015a90(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0);

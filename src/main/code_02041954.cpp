@@ -4,9 +4,9 @@
 
 #pragma thumb on
 
-void func_02041954(UnkStruct_020346f0 *a, Vec3 *b) {
+void UnkStruct_020346f0::func_02041954(Vec3 *b) {
     Vec3 c;
     Unk0206a318C d;
     func_020b1468(&c, 0, 0, 1);
-    func_0203ff9c(&d, a, 0x152, b, 0, &c, 0xffff);
+    func_0203ff9c(&d, this, 0x152, b, 0, &c, 0xffff);
 }

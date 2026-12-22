@@ -13,4 +13,3 @@
 class UnkStruct_020346f0;
 
 // Declared here until the code that defines them is added.
-void func_02042ef4();

@@ -48,8 +48,8 @@ void func_020261d0(CaptureLine *a) {
             } else {
                 x = 0;
             }
-            func_02044160(x);
-            func_020441fc(x);
+            x->func_02044160();
+            x->func_020441fc();
             func_02007830(&r->mUnk_00, 0);
         }
     }

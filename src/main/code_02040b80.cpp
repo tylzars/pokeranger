@@ -14,10 +14,10 @@ void func_02040b80(Vec3 *o, UnkStruct_020346f0 *a) {
     *(Unk02040480A *) &v = *(Unk02040480A *) &t;
     v.z -= a->vfunc_76()->y;
     s32 r;
-    if (func_020043d8(a) != 0) {
+    if (a->func_020043d8() != 0) {
         r = func_02044ab4(4);
     } else {
-        r = (func_02040d28(a, &v) + 2) & 3;
+        r = (a->func_02040d28(&v) + 2) & 3;
     }
     s32 m = a->mUnk_4b8->mUnk_08;
     m = m + m;
@@ -62,14 +62,14 @@ void func_02040b80(Vec3 *o, UnkStruct_020346f0 *a) {
     *(Unk02040480A *) o = *(Unk02040480A *) &v;
 }
 
-int func_02040d28(UnkStruct_020346f0 *a, Vec3 *b) {
-    if (a->vfunc_76()->x < b->x) {
-        if (a->vfunc_76()->z < b->z) {
+int UnkStruct_020346f0::func_02040d28(Vec3 *b) {
+    if (vfunc_76()->x < b->x) {
+        if (vfunc_76()->z < b->z) {
             return 1;
         }
         return 0;
     }
-    if (a->vfunc_76()->z < b->z) {
+    if (vfunc_76()->z < b->z) {
         return 2;
     }
     return 3;

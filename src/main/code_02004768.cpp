@@ -22,14 +22,14 @@
 
 #pragma thumb on
 
-void func_02004ed4(UnkStruct_02007bc4 *a, s32 b) {
+void UnkStruct_02007bc4::func_02004ed4(s32 b) {
     if (b) {
-        if ((a->mUnk_41c & 0x1000) == 0) {
-            a->mUnk_41c |= 0x1000;
-            a->mUnk_44a = 0;
+        if ((mUnk_41c & 0x1000) == 0) {
+            mUnk_41c |= 0x1000;
+            mUnk_44a = 0;
         }
     } else {
-        a->mUnk_41c &= ~0x1000;
+        mUnk_41c &= ~0x1000;
     }
 }
 
@@ -146,7 +146,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
     }
     if ((a->mUnk_41c & 0x1000) != 0) {
         if (a->mUnk_44a == 0x20) {
-            func_02004ed4(a, 0);
+            a->func_02004ed4(0);
         } else {
             p = a->mUnk_44a % 16;
             if (p == 0) {
@@ -194,7 +194,7 @@ void func_02004768(UnkStruct_02007bc4 *a) {
     }
     if (a->mUnk_3fc != 0 || a->mUnk_400 != 0) {
         if ((a->mUnk_418 & 0x1000) != 0) {
-            func_02005598(a, func_020051a8(a));
+            func_02005598(a, a->func_020051a8());
         }
         b = (s32) (((s64) a->mUnk_3d0 * a->mUnk_3e0 + 0x800) >> 12);
         d = a->mUnk_3cc;

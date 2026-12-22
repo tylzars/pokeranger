@@ -6,34 +6,34 @@
 
 #pragma thumb on
 
-void func_02042518(UnkStruct_020346f0 *a) {
+void UnkStruct_020346f0::func_02042518() {
     Vec3 e;
     Vec3 p;
     Unk0206a318C o;
     Vec3 *t;
-    func_020b1468(&e, 0, func_02042ab4(a), 8);
-    t = a->vfunc_76();
+    func_020b1468(&e, 0, func_02042ab4(), 8);
+    t = vfunc_76();
     p.x = t->x;
     p.y = t->y;
     p.z = t->z;
-    func_0203ff9c(&o, a, 0x7d, &p, 0, &e, 0xffff);
+    func_0203ff9c(&o, this, 0x7d, &p, 0, &e, 0xffff);
 }
 
-void func_02042568(UnkStruct_020346f0 *a) {
+void UnkStruct_020346f0::func_02042568() {
     Vec3 e;
     Vec3 p;
     Unk0206a318C o;
     Vec3 *t;
     s32 r;
-    if (a->mUnk_626 != 0 && a->mUnk_65d != 0) {
-        r = func_02042a5c(a);
+    if (mUnk_626 != 0 && mUnk_65d != 0) {
+        r = func_02042a5c();
     } else {
-        r = func_02042ab4(a);
+        r = func_02042ab4();
     }
     func_020b1468(&e, 0, r, 4);
-    t = a->vfunc_76();
+    t = vfunc_76();
     p.x = t->x;
     p.y = t->y;
     p.z = t->z;
-    func_0203ff9c(&o, a, 0x111, &p, 0, &e, 0xffff);
+    func_0203ff9c(&o, this, 0x111, &p, 0, &e, 0xffff);
 }
