@@ -8318,9 +8318,9 @@ data_020ef228 kind:data(any) addr:0x020ef228
 data_020ef234 kind:data(any) addr:0x020ef234
 data_020ef23c kind:data(any) addr:0x020ef23c
 data_020ef244 kind:data(any) addr:0x020ef244
-data_020ef254 kind:data(any) addr:0x020ef254
+_ZTS3Com kind:data(any) addr:0x020ef254
 data_020ef25c kind:data(any) addr:0x020ef25c
-data_020ef264 kind:data(any) addr:0x020ef264
+_ZTI3Com kind:data(any) addr:0x020ef264
 data_020ef26c kind:data(any) addr:0x020ef26c
 data_020ef278 kind:data(any) addr:0x020ef278
 data_020ef284 kind:data(any) addr:0x020ef284
@@ -8375,6 +8375,7 @@ _ZTV8ComDebug kind:data(any) addr:0x020ef4b8
 data_020ef4c0 kind:data(any) addr:0x020ef4c0
 data_020ef4c4 kind:data(any) addr:0x020ef4c4
 data_020ef4d0 kind:data(any) addr:0x020ef4d0
+_ZTV3Com kind:data(any) addr:0x020ef4dc
 data_020ef4e4 kind:data(any) addr:0x020ef4e4
 data_020ef4f0 kind:data(any) addr:0x020ef4f0
 data_020ef504 kind:data(any) addr:0x020ef504

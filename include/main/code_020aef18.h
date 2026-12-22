@@ -128,8 +128,6 @@ struct Unk020aef18C {
 
 extern u8 data_020ef530[];
 extern u8 data_020ef56c[];
-extern u8 data_020ef54c[];
-extern u8 data_020ef55c[];
 
 void func_020aef80(Unk020aef18B *a, s32 b);
 void func_020af0d0(Unk020aef18B *a);

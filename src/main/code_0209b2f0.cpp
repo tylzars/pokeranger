@@ -52,9 +52,6 @@
 #include "main/code_020b44a0.h"
 #include "main/code_020588cc.h"
 
-static char data_020ef08c[] = "table";
-static char data_020ef094[] = "paramlist";
-
 struct Unk020eef24 {
     /* 00 */ const char *mUnk_00;
     /* 04 */ const char *mUnk_04;
@@ -919,7 +916,7 @@ Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
                 q = a->mUnk_18;
                 func_020b5124(&g);
                 func_020b5148(&g, q, n);
-                a->mUnk_1c = (Unk0209b1a4B **) func_020b4fb0(&g, data_020ef08c);
+                a->mUnk_1c = (Unk0209b1a4B **) func_020b4fb0(&g, "table");
                 a->mUnk_28 = *(s32 *) a->mUnk_1c;
             }
             if (func_020b45b8(&f, r6)) {
@@ -930,7 +927,7 @@ Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
                 q = a->mUnk_20;
                 func_020b5124(&h);
                 func_020b5148(&h, q, n);
-                a->mUnk_24 = (s32 *) func_020b4fb0(&h, data_020ef094);
+                a->mUnk_24 = (s32 *) func_020b4fb0(&h, "paramlist");
             }
             if (func_0209b45c_inline(&f) != 0) {
                 FS_CloseFile(&f);
@@ -940,13 +937,13 @@ Unk0209b1a4 *func_0209b45c(Unk0209b1a4 *a, s32 b, s32 c) {
             r6 = (const char *) data_020f18b4->mUnk_158;
             func_020b5124(&k);
             func_020b5148(&k, r4, (u32) r6);
-            a->mUnk_1c = (Unk0209b1a4B **) func_020b4fb0(&k, data_020ef08c);
+            a->mUnk_1c = (Unk0209b1a4B **) func_020b4fb0(&k, "table");
             a->mUnk_28 = *(s32 *) a->mUnk_1c;
             r4 = (const char *) data_020f18b4->mUnk_150;
             r6 = (const char *) data_020f18b4->mUnk_15c;
             func_020b5124(&l);
             func_020b5148(&l, r4, (u32) r6);
-            a->mUnk_24 = (s32 *) func_020b4fb0(&l, data_020ef094);
+            a->mUnk_24 = (s32 *) func_020b4fb0(&l, "paramlist");
         }
     }
     a->mUnk_00 = 0;

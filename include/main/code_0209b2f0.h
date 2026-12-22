@@ -17,12 +17,6 @@ s32 func_0209b770(Unk0209b244B *a);
 void func_0209b788(Unk0209b244B *a, Unk02003260A *b);
 void func_0209b7a0(Unk0209b244B *a);
 
-struct Unk0209b788B {
-    /* 0x000 */ u8 pad_000[0x168];
-    /* 0x168 */ s32 mUnk_168;
-    /* 0x16c */ s32 mUnk_16c;
-};
-
 struct Unk02003260A;
 
 // Declared here until the code that defines it is added.

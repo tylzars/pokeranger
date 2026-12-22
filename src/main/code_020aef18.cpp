@@ -26,6 +26,10 @@
 
 static s32 data_020f4fc0;
 static s32 data_020f4fc4;
+u8 data_020ef530[] = "Memory allocation failure";
+u8 data_020ef56c[] = "Error: %s\n";
+static u8 data_020ef54c[] = "standObjDesc";
+static u8 data_020ef55c[] = "demo/pen.dat";
 
 #pragma thumb on
 
