@@ -70,8 +70,8 @@ func_ov000_02100fa0 kind:function(arm,size=0xc) addr:0x02100fa0
 data_ov000_02100fac kind:data(any) addr:0x02100fac local
 data_ov000_02100fb8 kind:data(any) addr:0x02100fb8 local
 data_ov000_02100fc4 kind:data(any) addr:0x02100fc4 local
-@4208 kind:data(any) addr:0x02100fc8 local
-@4231 kind:data(any) addr:0x02100fe8 local
+@4207 kind:data(any) addr:0x02100fc8 local
+@4230 kind:data(any) addr:0x02100fe8 local
 data_ov000_02101008 kind:data(any) addr:0x02101008 local
 _ZTS9ModeTitle kind:data(any) addr:0x021010a0 weak
 _ZTI13ModeTitleInit kind:data(any) addr:0x021010ac weak

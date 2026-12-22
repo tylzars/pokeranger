@@ -13,6 +13,8 @@ class MessageWindow;
 s32 func_02098a3c(Unk020f4754 *a, MessageWindow *b);
 void func_02098a58(Unk020f4754 *a, s32 b);
 
+extern Unk020f4754 *data_020f4754;
+
 struct Unk02098a8cB {
     /* 0x00 */ u8 pad_00[0x4c];
     /* 0x4c */ u8 mUnk_4c;

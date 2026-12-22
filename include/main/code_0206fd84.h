@@ -15,7 +15,6 @@ void func_020701d0(MenuMgr *p, s32 q, s32 r);
 
 #include "main/code_02091280.h"
 
-struct MenuMgr;
 struct Unk020f4734;
 
 void func_020701e4(MenuMgr *a);
@@ -45,7 +44,6 @@ typedef struct Unk020f4734B {
 
 extern Unk020f4734 *data_020f4734;
 
-struct MenuMgr;
 class Unk020f4724B;
 
 // Declared here until the code that defines them is added.
@@ -96,7 +94,6 @@ public:
     virtual void vfunc_2(s32 a);
 };
 
-struct MenuMgr;
 class MenuDictionary;
 
 class Unk020f4724C {
@@ -113,8 +110,6 @@ void func_02071104(MenuMgr *a);
 void func_020714f8(MenuDictionary *a, s32 b);
 s32 func_0207152c(MenuDictionary *a, u16 b, u16 c);
 
-class MenuDictionary;
-
 void func_020729b8(MenuDictionary *a, u16 *b);
 void func_020721ec(MenuDictionary *a, s32 b, u16 *c);
 void func_02072500(MenuDictionary *a, u16 *b);
@@ -123,7 +118,6 @@ s32 func_0207211c(MenuDictionary *a, u16 b, u16 c);
 void func_02072b4c(MenuDictionary *a);
 
 struct Unk02096248B;
-class MenuDictionary;
 
 s32 func_0207208c(MenuDictionary *a, u16 b, u16 c);
 void func_02072390(MenuDictionary *a);
@@ -214,7 +208,6 @@ struct Unk020ea5c4 {
     /* 0c */ u32 *mUnk_0c;
 };
 
-struct Obj;
 class TouchShadowObj;
 
 #include "main/code_02097f4c.h"
@@ -256,12 +249,9 @@ struct Unk020893d8B {
 
 void func_020893d8(MenuPlayerSub *a);
 
-class MenuPlayerSub;
-
 void func_020899f4(MenuPlayerSub *a);
 void func_02089a0c(MenuPlayerSub *a);
 
-class Unk020f4724B;
 class MenuBase;
 
 void func_0208c9d4(MenuBase *a, s32 b);
@@ -283,7 +273,6 @@ s32 func_0208cc4c(void *p, s32 q);
 #include "main/code_020b2624.h"
 #include "main/code_020b7ac8.h"
 
-struct Obj;
 class TouchObj;
 
 struct Unk0208ccecB {
@@ -396,11 +385,8 @@ public:
 #include "main/code_0202c330.h"
 #include "main/code_02096248.h"
 
-struct Obj;
 struct Unk020737c8B;
 class CursorObjBase;
-class MenuDictionary;
-class MenuClearChecker;
 
 void func_02072d54(MenuDictionary *a);
 void func_02072f14(MenuDictionary *a);
@@ -637,8 +623,6 @@ public:
     /* 6c */ s32 mUnk_6c;
 };
 
-class Unk020f4724B;
-
 void func_02076424(void *a);
 void func_02076508(void *a, s32 b);
 void func_020765e0(void *a, s32 b);
@@ -693,13 +677,6 @@ public:
     /* 149c */ s32 mUnk_149c;
     /* 14a0 */ u8 mUnk_14a0;
     /* 14a1 */ u8 pad_14a1[3];
-};
-
-struct Obj;
-class Unk020f4724B;
-
-struct Unk02077980B {
-    /* 00 */ s32 mUnk_00[9];
 };
 
 class CaptureExpWinObj : public CaptureWinObj {
@@ -875,10 +852,6 @@ public:
 
 #include "main/code_0202b680.h"
 
-struct Obj;
-class Unk020f4724B;
-class MessageWindow;
-
 class MenuMiniMapFirst : public MenuBase {
 public:
     MenuMiniMapFirst(s32 *a);
@@ -946,8 +919,6 @@ public:
     /* 59b0 */ u8 mUnk_59b0;
     /* 59b1 */ u8 mUnk_59b1;
 };
-
-struct Obj;
 
 s32 func_0208b610(MenuMiniMapBase *a, s32 b, s32 c);
 void func_0208b708(MenuMiniMapBase *a);
@@ -1017,8 +988,6 @@ struct Unk0208f674 {
 void func_0208f674(Unk0208f674 *a, u8 b);
 
 #include "main/code_0208fc40.h"
-
-class TouchShadowObj;
 
 class Unk0208f6ecB : public TouchObj {
 public:
@@ -1231,9 +1200,7 @@ public:
 
 struct Unk020f4754;
 struct Unk020f4fbc;
-class MessageWindow;
 
-extern Unk020f4754 *data_020f4754;
 extern Unk020f4fbc *data_020f4fbc;
 
 class MenuMission : public MenuMissionQuestBase {
@@ -1351,11 +1318,7 @@ void *operator new(unsigned long a);
 u32 func_0201cf50();
 extern "C" void DC_FlushRange(const void *a, u32 b);
 
-extern Unk020b6714 *data_020f5008;
-
 #include "main/code_020b6508.h"
-
-struct Unk020b6714;
 
 class MenuPlayerSub : public MenuBase {
 public:
@@ -1398,9 +1361,6 @@ public:
     virtual void func_v28();
     virtual s32 func_v29(s32 a);
 };
-
-class CursorObjBase;
-class Unk020f4724B;
 
 struct UnkStruct_020e9c34 {
     /* 00 */ s32 mUnk_00;
@@ -1563,8 +1523,6 @@ struct Unk020700dc {
 };
 
 s32 func_02070174(Unk0207018c *a);
-
-class TouchShadowObj;
 
 class CursorObjBase : public TouchObj {
 public:
@@ -1768,8 +1726,6 @@ public:
 
 #include "main/code_0201d69c.h"
 
-class ZukanIcon;
-class CursorObjBase;
 class UnkStruct_0208fbf8;
 
 struct Unk0207e554F {
@@ -2120,7 +2076,6 @@ public:
 };
 
 class UnkStruct_02097b48;
-class MessageWindow;
 
 class MenuPlayer : public MenuPlayerSub {
 public:
@@ -2161,13 +2116,11 @@ void func_0208e114(CursorObjBase *a, u32 b, s32 c);
 
 void func_0208e140(CursorObjBase *p, s32 q, s32 r);
 
-class ZukanIcon;
 class UnkStruct_0208e818;
 
 void func_0208e160(CursorObjBase *a, s32 b);
 CursorObjBase *func_0208e19c(CursorObjBase *a);
 void func_0208e1d4(ZukanIcon *a, s32 b, s32 c, s32 d, signed char e);
-void func_0208e238(ZukanIcon *a);
 void func_0208e2a8(ZukanIcon *a, s32 b, s32 c);
 void func_0208e2c4(ZukanIcon *a, u8 b);
 void func_0208e2fc(ZukanIcon *a, s32 b, s32 c);
@@ -2181,8 +2134,6 @@ void func_0208e6e0(UnkStruct_0208e818 *a, s16 b, s16 c);
 #include "main/code_020346f0.h"
 #include "main/code_02029f5c.h"
 #include "main/code_020b20b0.h"
-
-class MenuClearChecker;
 
 struct Unk020e93a4 {
     /* 00 */ s8 mUnk_00;
@@ -2201,13 +2152,6 @@ void func_02074308(MenuClearChecker *a);
 void func_02074480(MenuClearChecker *a);
 void func_020745ec(MenuClearChecker *a);
 void func_020746f8(MenuClearChecker *a);
-
-class MenuClearChecker;
-
-struct UnkStruct_02074ad4E {
-    /* 00 */ u8 mUnk_00[0x2d];
-    /* 2d */ u8 mUnk_2d;
-};
 
 struct Unk02001af4 {
     Unk02001af4();
@@ -2322,7 +2266,6 @@ public:
 };
 
 extern UnkStruct_020f1878 *data_020f1878;
-extern Unk020b6714 *data_020f5008;
 
 int func_02020278(void *a);
 int func_0202025c(void *a);
@@ -2333,10 +2276,6 @@ void func_0202a148(void *a, int b);
 
 #include "main/code_0202ad04.h"
 #include "main/code_02063384.h"
-
-struct Obj;
-class Unk020f4724B;
-class SubTextureObj;
 
 struct Unk0207018c {
     /* 0x00 */ u8 pad_00[0xa8];
