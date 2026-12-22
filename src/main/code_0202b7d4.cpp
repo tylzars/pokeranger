@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void SetupBgPalette(Unk0202ba08 *background) {
+void SetupBgPalette(Bg *background) {
     u16 flags = background->mFlags;
     if ((flags & BG_FLAG_NO_PALETTE_ALLOC) == 0) {
         u16 setSize = background->mPaletteSize;

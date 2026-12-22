@@ -1250,7 +1250,7 @@ struct UnkStruct_020ea990 {
     /* 17 */ u8 mUnk_17;
 };
 
-class UnkStruct_0202c2e0 : public Unk0202ba08 {
+class UnkStruct_0202c2e0 : public Bg {
 public:
     UnkStruct_0202c2e0();
     ~UnkStruct_0202c2e0();
@@ -1426,8 +1426,8 @@ public:
     /* 6fdc */ void *mUnk_6fdc;
     /* 6fe0 */ Bg mUnk_6fe0;
     /* 7008 */ Bg mUnk_7008;
-    /* 7030 */ void *mUnk_7030;
-    /* 7034 */ s32 mUnk_7034;
+    /* 7030 */ BgDesc *mUnk_7030;
+    /* 7034 */ BgDesc *mUnk_7034;
     /* 7038 */ void *mUnk_7038;
     /* 703c */ void *mUnk_703c[2];
     /* 7044 */ CursorObjBase *mUnk_7044[5];

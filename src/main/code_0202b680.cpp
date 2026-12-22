@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-u32 GetBgCharsBlock(Unk0202b680 *background) {
+Unk0201c9c4B *GetBgCharsBlock(Bg *background) {
     return background->mCharsBlock;
 }

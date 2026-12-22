@@ -3,10 +3,10 @@
 
 #pragma thumb off
 
-void QueueBgPaletteWrapper(Unk0202ba08 *background, u32 bgNumber, void *src, u32 size) {
+void QueueBgPaletteWrapper(Bg *background, u32 bgNumber, void *src, u32 size) {
     QueueBgPalette(background, bgNumber, src, size);
 }
 
-void QueueBgCharsWrapper(Unk0202ba08 *background, u32 bgNumber, void *src, u32 size, s32 offset) {
+void QueueBgCharsWrapper(Bg *background, u32 bgNumber, void *src, u32 size, s32 offset) {
     QueueBgChars(background, bgNumber, src, size, offset);
 }

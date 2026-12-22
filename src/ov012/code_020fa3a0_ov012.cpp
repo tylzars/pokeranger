@@ -421,10 +421,10 @@ void ModeCheckSystem::LoadSaveBlackBg() {
     DC_FlushRange(mSaveBlackFile, func_020b4554(&file));
     func_020b5148(&pack, mSaveBlackFile, func_020b4554(&file));
     BgDesc *bgDesc = (BgDesc *) func_020b4f84(&pack, 0);
-    SetBgScreenEntryCount((Unk0202ba08 *) &mSaveBlackBg, 0x400);
-    SetBgScreenMap((Unk0202ba08 *) &mSaveBlackBg, mScreenMap);
-    InitBg((Unk0202ba08 *) &mSaveBlackBg, 3, 0x4000, 64, 0x400);
-    SetupBg((Unk0202ba08 *) &mSaveBlackBg, bgDesc, 3, 0, 0);
+    SetBgScreenEntryCount(&mSaveBlackBg, 0x400);
+    SetBgScreenMap(&mSaveBlackBg, mScreenMap);
+    InitBg(&mSaveBlackBg, 3, 0x4000, 64, 0x400);
+    SetupBg(&mSaveBlackBg, bgDesc, 3, 0, 0);
     if (IsSaveBlackFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }

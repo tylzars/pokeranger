@@ -13,6 +13,8 @@
 // BG numbers from this one on are on the sub screen
 #define BG_SUB_BASE 4
 struct Unk020b5214B;
+struct Unk0201c9c4B;
+struct BgDesc;
 
 struct Bg {
     Bg(u16 b);
@@ -20,12 +22,12 @@ struct Bg {
     virtual void func_v2();
     virtual void func_v3();
 
-    /* 0x04 */ u32 mDesc;
-    /* 0x08 */ Unk020b5214B **mCharsBlock;
+    /* 0x04 */ BgDesc *mDesc;
+    /* 0x08 */ Unk0201c9c4B *mCharsBlock;
     /* 0x0c */ Unk020b5214B **mPaletteBlock;
     /* 0x10 */ void *mScreenMap;
     /* 0x14 */ u16 mFlags;
-    /* 0x16 */ u8 pad_16[2];
+    /* 0x16 */ u16 mBgNumber;
     /* 0x18 */ u16 mScreenEntryCount;
     /* 0x1a */ u16 mCharsSize;
     /* 0x1c */ u16 mPaletteSize;

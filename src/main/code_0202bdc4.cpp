@@ -17,8 +17,7 @@ static inline u32 AddScreenOffset(u32 offset, u32 blockOffset) {
 }
 // Clips a block of screen entries at tile x, y to the screen and queues its visible rows.
 
-void QueueBgScreenRect(Unk0202ba08 *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *entries, s32 width,
-                       s32 height) {
+void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *entries, s32 width, s32 height) {
     u16 bgWidth = data_020f3988->mBgSizes[bgNumber].mWidth;
     u16 bgHeight = data_020f3988->mBgSizes[bgNumber].mHeight;
     s32 blockOffset = data_020f3988->mBgSizes[bgNumber].mNextBlockOffset;

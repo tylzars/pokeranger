@@ -2227,10 +2227,10 @@ void ModeCommu::func_ov013_02102fd0(u32 b) {
     func_020b5148(&u, mUnk_b404, func_020b4554(&f));
     mUnk_b534 = (BgDesc *) func_020b4fb0(&u, "menu_rnet2Desc");
     mUnk_b534->mChars->mSize = 0x600;
-    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_b444, 0x400);
-    SetBgScreenMap((Unk0202ba08 *) &mUnk_b444, mUnk_7400);
-    InitBg((Unk0202ba08 *) &mUnk_b444, 2, 0x4000, 0x40, 0x400);
-    SetupBg((Unk0202ba08 *) &mUnk_b444, mUnk_b534, 2, 0, 0);
+    SetBgScreenEntryCount(&mUnk_b444, 0x400);
+    SetBgScreenMap(&mUnk_b444, mUnk_7400);
+    InitBg(&mUnk_b444, 2, 0x4000, 0x40, 0x400);
+    SetupBg(&mUnk_b444, mUnk_b534, 2, 0, 0);
     func_ov013_021004f0(func_02097f74(data_020f474c, 17, 0x00d50000));
     func_ov013_02100398(func_02097f74(data_020f474c, 17, b));
     if (func_ov013_02100398_inline2(&f) != 0) {
@@ -2252,10 +2252,10 @@ void ModeCommu::func_ov013_02102ee8(const char *a, s16 b, s32 c) {
     if (c != 0) {
         p->mChars->mSize = c << 5;
     }
-    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_b41c, 0x800);
-    SetBgScreenMap((Unk0202ba08 *) &mUnk_b41c, mUnk_6400);
-    InitBg((Unk0202ba08 *) &mUnk_b41c, 1, 0x4000, 0x40, 0x800);
-    SetupBg((Unk0202ba08 *) &mUnk_b41c, p, 1, 0, 0);
+    SetBgScreenEntryCount(&mUnk_b41c, 0x800);
+    SetBgScreenMap(&mUnk_b41c, mUnk_6400);
+    InitBg(&mUnk_b41c, 1, 0x4000, 0x40, 0x800);
+    SetupBg(&mUnk_b41c, p, 1, 0, 0);
     mUnk_bd64 = b;
     reg_G2_BG1OFS = (mUnk_bd64 << 16) & 0x1ff0000;
     if (func_ov013_02100398_inline2(&f) != 0) {
@@ -2274,10 +2274,10 @@ void ModeCommu::func_ov013_02102e28(const char *b) {
     DC_FlushRange(mUnk_b408, func_020b4554(&f));
     func_020b5148(&u, mUnk_b408, func_020b4554(&f));
     p = (BgDesc *) func_020b4f84(&u, 0);
-    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_b46c, 0x400);
-    SetBgScreenMap((Unk0202ba08 *) &mUnk_b46c, mUnk_7c00);
-    InitBg((Unk0202ba08 *) &mUnk_b46c, 3, 0x4000, 0x20, 0x400);
-    SetupBg((Unk0202ba08 *) &mUnk_b46c, p, 3, 0, 0);
+    SetBgScreenEntryCount(&mUnk_b46c, 0x400);
+    SetBgScreenMap(&mUnk_b46c, mUnk_7c00);
+    InitBg(&mUnk_b46c, 3, 0x4000, 0x20, 0x400);
+    SetupBg(&mUnk_b46c, p, 3, 0, 0);
     if (func_ov013_02100398_inline2(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -2299,10 +2299,10 @@ void ModeCommu::func_ov013_02102c84(s32 a) {
         DC_FlushRange(mUnk_b40c, func_020b4554(&f));
         func_020b5148(&u, mUnk_b40c, func_020b4554(&f));
         p = (BgDesc *) func_020b4f84(&u, 0);
-        SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_b494, 0x800);
-        SetBgScreenMap((Unk0202ba08 *) &mUnk_b494, mUnk_8400);
-        InitBg((Unk0202ba08 *) &mUnk_b494, 4, 0x4000, 0x60, 0x800);
-        SetupBg((Unk0202ba08 *) &mUnk_b494, p, 4, 0, 0);
+        SetBgScreenEntryCount(&mUnk_b494, 0x800);
+        SetBgScreenMap(&mUnk_b494, mUnk_8400);
+        InitBg(&mUnk_b494, 4, 0x4000, 0x60, 0x800);
+        SetupBg(&mUnk_b494, p, 4, 0, 0);
     }
     if (data_ov013_021074ac[a].mUnk_04 != 0) {
         y = 0;
@@ -2312,10 +2312,10 @@ void ModeCommu::func_ov013_02102c84(s32 a) {
         DC_FlushRange(mUnk_b410, func_020b4554(&f));
         func_020b5148(&u, mUnk_b410, func_020b4554(&f));
         p = (BgDesc *) func_020b4f84(&u, 0);
-        SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_b4bc, 0x800);
-        SetBgScreenMap((Unk0202ba08 *) &mUnk_b4bc, mUnk_9400);
-        InitBg((Unk0202ba08 *) &mUnk_b4bc, 5, 0x4000, 0xa0, 0x800);
-        SetupBg((Unk0202ba08 *) &mUnk_b4bc, p, 5, 0, 0);
+        SetBgScreenEntryCount(&mUnk_b4bc, 0x800);
+        SetBgScreenMap(&mUnk_b4bc, mUnk_9400);
+        InitBg(&mUnk_b4bc, 5, 0x4000, 0xa0, 0x800);
+        SetupBg(&mUnk_b4bc, p, 5, 0, 0);
     }
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1f00;
     if (func_ov013_02100398_inline2(&f) != 0) {
@@ -2341,10 +2341,10 @@ void ModeCommu::func_ov013_02102af8() {
     DC_FlushRange(mUnk_b414, func_020b4554(&f));
     func_020b5148(&u, mUnk_b414, func_020b4554(&f));
     p = (BgDesc *) func_020b4f84(&u, 0);
-    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_b4e4, 0x400);
-    SetBgScreenMap((Unk0202ba08 *) &mUnk_b4e4, mUnk_a400);
-    InitBg((Unk0202ba08 *) &mUnk_b4e4, 6, 0x4000, 0x20, 0x400);
-    SetupBg((Unk0202ba08 *) &mUnk_b4e4, p, 6, 0, 0);
+    SetBgScreenEntryCount(&mUnk_b4e4, 0x400);
+    SetBgScreenMap(&mUnk_b4e4, mUnk_a400);
+    InitBg(&mUnk_b4e4, 6, 0x4000, 0x20, 0x400);
+    SetupBg(&mUnk_b4e4, p, 6, 0, 0);
     func_020b45b8(&f, "mainmenu/menu_rnet_up.dat");
     if (mUnk_b418 == 0) {
         mUnk_b418 = func_020b20e8(func_ov013_02102570_inline(&f, 1));
@@ -2353,10 +2353,10 @@ void ModeCommu::func_ov013_02102af8() {
     DC_FlushRange(mUnk_b418, func_020b4554(&f));
     func_020b5148(&u, mUnk_b418, func_020b4554(&f));
     p = (BgDesc *) func_020b4f84(&u, 0);
-    SetBgScreenEntryCount((Unk0202ba08 *) &mUnk_b50c, 0x400);
-    SetBgScreenMap((Unk0202ba08 *) &mUnk_b50c, mUnk_ac00);
-    InitBg((Unk0202ba08 *) &mUnk_b50c, 7, 0x4400, 0x80, 0x400);
-    SetupBg((Unk0202ba08 *) &mUnk_b50c, p, 7, 0, 0);
+    SetBgScreenEntryCount(&mUnk_b50c, 0x400);
+    SetBgScreenMap(&mUnk_b50c, mUnk_ac00);
+    InitBg(&mUnk_b50c, 7, 0x4400, 0x80, 0x400);
+    SetupBg(&mUnk_b50c, p, 7, 0, 0);
     if (func_ov013_02100398_inline2(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -2400,10 +2400,9 @@ void ModeCommu::func_ov013_021029d0() {
 }
 
 void ModeCommu::func_ov013_02102964(s32 b) {
-    func_020b6674(data_020f5008, 0x67, (s32) mUnk_b538 + (b << 5),
-                  (*GetBgPaletteBlock((Unk0202ba08 *) &mUnk_b494))->mUnk_00, 0x20);
+    func_020b6674(data_020f5008, 0x67, (s32) mUnk_b538 + (b << 5), (*GetBgPaletteBlock(&mUnk_b494))->mUnk_00, 0x20);
     func_020b6674(data_020f5008, 0x67, (s32) mUnk_b53c + ((b + 2) << 5),
-                  (*GetBgPaletteBlock((Unk0202ba08 *) &mUnk_b4bc))->mUnk_00 + 0x40, 0x20);
+                  (*GetBgPaletteBlock(&mUnk_b4bc))->mUnk_00 + 0x40, 0x20);
 }
 
 void ModeCommu::func_ov013_02102570() {
@@ -3012,8 +3011,7 @@ void ModeCommu::func_ov013_021009ac(u16 *a) {
     func_020965c8(&mUnk_61b8, a);
     DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
     q = mUnk_61b8.mUnk_04;
-    LoadBG1Char(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_b41c)) + 0xe0,
-                mUnk_61b8.mUnk_08);
+    LoadBG1Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b41c)) + 0xe0, mUnk_61b8.mUnk_08);
 }
 
 void ModeCommu::func_ov013_02100858(u16 *b) {
@@ -3028,8 +3026,7 @@ void ModeCommu::func_ov013_02100858(u16 *b) {
     func_020965c8(&mUnk_61b8, b);
     DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
     q = mUnk_61b8.mUnk_04;
-    LoadBG1Char(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_b41c)) + 0xc0,
-                mUnk_61b8.mUnk_08);
+    LoadBG1Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b41c)) + 0xc0, mUnk_61b8.mUnk_08);
 }
 
 void ModeCommu::func_ov013_02100648(s32 b) {
@@ -3046,8 +3043,7 @@ void ModeCommu::func_ov013_02100648(s32 b) {
     func_020965c8(&mUnk_61b8, func_02097f74(data_020f474c, 0x11, 0xd5003a));
     DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
     q = mUnk_61b8.mUnk_04;
-    LoadBG1Char(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_b41c)) + 0x40,
-                mUnk_61b8.mUnk_08);
+    LoadBG1Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b41c)) + 0x40, mUnk_61b8.mUnk_08);
     func_02096610(&mUnk_61b8, 24, 2, (u32 *) pad_1238);
     func_020965f8(&mUnk_61b8, 0, 0);
     func_020965e8(&mUnk_61b8, 0, 0);
@@ -3056,8 +3052,7 @@ void ModeCommu::func_ov013_02100648(s32 b) {
     func_02096594(&mUnk_61b8, func_02097f74(data_020f474c, 0x11, 0xd5003d));
     DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
     q = mUnk_61b8.mUnk_04;
-    LoadBG1Char(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_b41c)) + 0x15e0,
-                mUnk_61b8.mUnk_08);
+    LoadBG1Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b41c)) + 0x15e0, mUnk_61b8.mUnk_08);
 }
 
 void ModeCommu::func_ov013_021004f0(u16 *b) {
@@ -3072,8 +3067,7 @@ void ModeCommu::func_ov013_021004f0(u16 *b) {
     func_02096594(&mUnk_61b8, b);
     DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
     q = mUnk_61b8.mUnk_04;
-    LoadBG2Char(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_b444)) + 0x600,
-                mUnk_61b8.mUnk_08);
+    LoadBG2Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b444)) + 0x600, mUnk_61b8.mUnk_08);
 }
 
 void ModeCommu::func_ov013_02100398(u16 *a) {
@@ -3088,8 +3082,7 @@ void ModeCommu::func_ov013_02100398(u16 *a) {
     func_020965c8(&mUnk_61b8, a);
     DC_FlushRange(mUnk_61b8.mUnk_04, mUnk_61b8.mUnk_08);
     q = mUnk_61b8.mUnk_04;
-    LoadBG2Char(q, func_0201cf50((Unk0201cf50 *) GetBgCharsBlock((Unk0202b680 *) &mUnk_b444)) + 0x900,
-                mUnk_61b8.mUnk_08);
+    LoadBG2Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b444)) + 0x900, mUnk_61b8.mUnk_08);
 }
 
 void ModeCommu::func_ov013_021000f4(s32 b) {

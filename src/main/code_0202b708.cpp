@@ -7,7 +7,7 @@
 #pragma thumb off
 
 // Stores a description, sets up the blocks again and queues it, the screen at tile x, y.
-void SetupBg(Unk0202ba08 *background, BgDesc *desc, u32 bgNumber, s32 tileX, s32 tileY) {
+void SetupBg(Bg *background, BgDesc *desc, u32 bgNumber, s32 tileX, s32 tileY) {
     background->mDesc = desc;
     background->mBgNumber = bgNumber;
     SetupBgChars(background, bgNumber);

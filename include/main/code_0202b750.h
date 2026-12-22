@@ -2,4 +2,4 @@
 
 #include "types.h"
 #include "main/code_0202ba08.h"
-void SetupBgScreenMap(Unk0202ba08 *background);
+void SetupBgScreenMap(Bg *background);

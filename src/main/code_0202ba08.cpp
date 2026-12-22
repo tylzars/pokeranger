@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void QueueBgChars(Unk0202ba08 *background, u32 bgNumber, void *src, u32 size, s32 offset) {
+void QueueBgChars(Bg *background, u32 bgNumber, void *src, u32 size, s32 offset) {
     s32 dest;
 
     DC_FlushRange(src, size);

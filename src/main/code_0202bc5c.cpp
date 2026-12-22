@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void QueueBgScreenMap(Unk0202ba08 *background, u32 bgNumber, void *src, s32 dest, u32 size) {
+void QueueBgScreenMap(Bg *background, u32 bgNumber, void *src, s32 dest, u32 size) {
     DC_FlushRange(src, size);
     if (background->mFlags & BG_FLAG_SUB_SCREEN) {
         bgNumber += BG_SUB_BASE;

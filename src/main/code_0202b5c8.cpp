@@ -7,7 +7,7 @@
 #pragma thumb off
 
 // Sets the sizes and BG number, then sets up the chars, palette and screen map blocks.
-void InitBg(Unk0202ba08 *background, u32 bgNumber, u16 charsSize, u16 paletteSize, u32 screenEntries) {
+void InitBg(Bg *background, u32 bgNumber, u16 charsSize, u16 paletteSize, u32 screenEntries) {
     SetBgCharsSize(background, charsSize);
     SetBgPaletteSize(background, paletteSize);
     SetBgScreenEntryCount(background, screenEntries);

@@ -316,10 +316,10 @@ ModeDistselect::ModeDistselect()
     DC_FlushRange(mUnk_3aa0, func_020b4554(&f));
     func_020b5148(&u, mUnk_3aa0, func_020b4554(&f));
     q = (BgDesc *) func_020b4fb0(&u, "charmake_backDesc");
-    SetBgScreenEntryCount((Unk0202b6cc *) &mUnk_3aa4, 0x400);
-    SetBgScreenMap((Unk0202ba08 *) &mUnk_3aa4, &mUnk_32a0);
-    InitBg((Unk0202ba08 *) &mUnk_3aa4, 3, 0x4000, 0xa0, 0x400);
-    SetupBg((Unk0202ba08 *) &mUnk_3aa4, q, 3, 0, 0);
+    SetBgScreenEntryCount(&mUnk_3aa4, 0x400);
+    SetBgScreenMap(&mUnk_3aa4, &mUnk_32a0);
+    InitBg(&mUnk_3aa4, 3, 0x4000, 0xa0, 0x400);
+    SetupBg(&mUnk_3aa4, q, 3, 0, 0);
     if (func_ov007_020fab94_inline(&f) != 0) {
         FS_CloseFile(&f);
     }

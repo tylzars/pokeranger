@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void SetupBgScreenMap(Unk0202ba08 *background) {
+void SetupBgScreenMap(Bg *background) {
     u32 count;
     u32 setCount;
     BgScreenData *screen;
