@@ -543,7 +543,7 @@ s32 func_02010558(UnkStruct_02007bc4 *a) {
     return a->mUnk_558;
 }
 
-void UnkStruct_02012c6c::vfunc_14() {
+void Player::vfunc_14() {
     UnkStruct_02007bc4 *a = (UnkStruct_02007bc4 *) this;
     if (a->mUnk_2f8 != 0) {
         Unk02040018F q = func_020567c4(&a->mUnk_2f8, a->vfunc_130());
@@ -593,7 +593,7 @@ s32 func_020105f4(UnkStruct_02007bc4 *a, s32 b) {
     return 0;
 }
 
-s32 UnkStruct_02012c6c::func_v70(s32 b, s32 c) {
+s32 Player::func_v70(s32 b, s32 c) {
     Character::func_v70(b, c);
     return 1;
 }

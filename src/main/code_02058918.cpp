@@ -399,8 +399,7 @@ Unk02003260A *func_020590e0(Unk02059db8E *a, Unk020519ccB *b, u32 c, Map *d, s32
         s.mUnk_2a = -1;
         s.mUnk_2c = -1;
         s.mUnk_28 = b->mUnk_1e60[c].mUnk_04;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884))
-            UnkStruct_02012c6c((Unk02003260D *) &s, (Unk02003260C *) d);
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player((Unk02003260D *) &s, (Unk02003260C *) d);
     } else if (b->mUnk_1e60[c].mUnk_18 == 3) {
         Unk02040018S s;
         s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;

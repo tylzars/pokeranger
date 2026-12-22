@@ -438,7 +438,7 @@ s32 func_02003674(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_2c = -1;
             s.mUnk_18 = *c;
             s.mUnk_24 = 0;
-            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) UnkStruct_02012c6c((Unk02003260D *) &s, o);
+            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player((Unk02003260D *) &s, o);
             if (h != 0) {
                 r->mUnk_478 = h;
             }

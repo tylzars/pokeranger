@@ -277,7 +277,7 @@ s32 UnkStruct_02007bc4::func_0200812c(s32 a, s32 b, s32 c) {
 
 enum Unk02007bc4A { Unk02007bc4A_0 };
 
-void UnkStruct_02012c6c::func_v2(CollCommon *b) {
+void Player::func_v2(CollCommon *b) {
     UnkStruct_02007bc4 *self = (UnkStruct_02007bc4 *) this;
     UnkStruct_B *param_1 = (UnkStruct_B *) b;
     u8 t = param_1->mUnk_04;

@@ -168,8 +168,8 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
             d.mUnk_18 = v;
             d.mUnk_24 = 0;
             Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884))
-                UnkStruct_02012c6c((Unk02003260D *) &d,
-                                   (Unk02003260C *) func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0)->mUnk_2f8);
+                Player((Unk02003260D *) &d,
+                       (Unk02003260C *) func_02017b74(&data_020f18ac->mUnk_60dc[a->mUnk_160], 0)->mUnk_2f8);
             a->mUnk_34[++a->mUnk_28] = func_02003810(data_020f1884, (s32) o);
             break;
         }

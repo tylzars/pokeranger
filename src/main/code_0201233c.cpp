@@ -328,7 +328,7 @@ inline Unk02012ef4E::Unk02012ef4E() {
     func_02090c04((Unk02090a0c *) this, 0);
 }
 
-UnkStruct_02012c6c::UnkStruct_02012c6c(Unk02003260D *b, Unk02003260C *c)
+Player::Player(Unk02003260D *b, Unk02003260C *c)
     : Character((Unk02040018E *) c), mUnk_480(0), mUnk_484(0), mUnk_488(0) {
     Unk02003260A *a = (Unk02003260A *) this;
     Vec3 v;
@@ -934,7 +934,7 @@ static inline void func_02012c6c_inline(Unk02003260A *a) {
     }
 }
 
-UnkStruct_02012c6c::~UnkStruct_02012c6c() {
+Player::~Player() {
     Unk02003260A *a = (Unk02003260A *) this;
     s32 i;
     if (a->mUnk_480 != 0) {
