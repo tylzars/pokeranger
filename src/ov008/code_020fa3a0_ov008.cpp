@@ -36,6 +36,7 @@
 #include "main/code_020a2fb4.h"
 #include "main/code_020b7ce0.h"
 #include "main/code_020a410c.h"
+#include "main/code_020a5584.h"
 #include "main/code_020201f0.h"
 #include "main/code_020aef18.h"
 #include "code_020c1734.h"

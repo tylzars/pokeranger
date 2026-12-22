@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020a410c.h"
+#include "main/code_020a5584.h"
 
 extern Unk020a410cA data_020f47e0[16];
 extern Unk020a410cA data_020f48e0[16];

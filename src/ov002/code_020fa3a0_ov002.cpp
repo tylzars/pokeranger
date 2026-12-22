@@ -30,6 +30,7 @@
 #include "code_020c1f28.h"
 #include "main/code_0201b174.h"
 #include "main/code_0201cf54.h"
+#include "main/code_0205b6a0.h"
 #include "main/code_0206450c.h"
 #include "main/code_0206facc.h"
 #include "main/code_02092d04.h"

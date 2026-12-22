@@ -39,6 +39,7 @@
 #include "main/code_0201a3d8.h"
 #include "main/code_02019218.h"
 #include "main/code_020a410c.h"
+#include "main/code_020a5584.h"
 #include "main/code_020a604c.h"
 #include "main/code_020194b0.h"
 #include "main/code_02097f4c.h"

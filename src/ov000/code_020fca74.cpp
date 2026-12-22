@@ -30,6 +30,7 @@
 #include "main/code_020346f0.h"
 #include "main/code_0201dba4.h"
 #include "main/code_0201f8d4.h"
+#include "main/code_020a5584.h"
 
 static const u16 data_ov000_02100fc4[2] = {0x7fff, 0x7fff};
 static const u8 data_ov000_02101008[128] = {

@@ -2,6 +2,7 @@
 #include "main/code_02003260.h"
 #include "main/code_020027b8.h"
 #include "main/code_020a410c.h"
+#include "main/code_020a5584.h"
 
 #pragma thumb on
 

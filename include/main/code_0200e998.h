@@ -12,6 +12,7 @@
 #include "main/code_020b132c.h"
 #include "fixed_vector_math_4.h"
 #include "code_020c1b28.h"
+#include "main/code_0205b6a0.h"
 #include "main/code_0205a898.h"
 #include "main/code_02058084.h"
 

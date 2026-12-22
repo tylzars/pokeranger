@@ -4,6 +4,7 @@
 #include "main/code_020a2fb4.h"
 #include "main/code_02016f20.h"
 #include "main/code_020a410c.h"
+#include "main/code_020a5584.h"
 #include "main/code_02003260.h"
 
 struct Unk0209cfd4B {

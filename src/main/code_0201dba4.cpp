@@ -59,6 +59,7 @@
 #include "main/code_020201cc.h"
 #include "main/code_02065d68.h"
 #include "main/code_020a410c.h"
+#include "main/code_020a5584.h"
 #include "main/code_020a5c54.h"
 #include "main/code_020b7ce0.h"
 
