@@ -66,24 +66,26 @@ void func_020138e8(void);
 
 struct Unk020dc87c {
     /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u8 pad_04[0x24];
+    /* 0x04 */ s32 mUnk_04;
+    /* 0x08 */ s32 mUnk_08;
+    /* 0x0c */ s32 mUnk_0c;
+    /* 0x10 */ s32 mUnk_10;
+    /* 0x14 */ u16 mUnk_14[6];
+    /* 0x20 */ s32 mUnk_20;
+    /* 0x24 */ u16 mUnk_24;
 };
 
-struct Unk020dc890 {
-    /* 0x00 */ u16 mUnk_00[20];
+struct Unk020dc730 {
+    /* 0x00 */ s32 mUnk_00;
+    /* 0x04 */ s32 mUnk_04;
 };
 
-extern Unk020dc87c data_020dc87c[];
-extern Unk020dc87c data_020dc880[];
-extern Unk020dc87c data_020dc888[];
-extern Unk020dc87c data_020dc88c[];
-extern Unk020dc890 data_020dc890[];
-extern Unk020dc87c data_020dc89c[];
-extern Unk020dc890 data_020dc8a0[];
+struct Unk020dcd54 {
+    /* 0x00 */ s32 mUnk_00;
+    /* 0x04 */ u8 mUnk_04[16];
+};
 
-extern UnkStruct_T data_020dcd58[];
-extern UnkStruct_T data_020dcd59[];
-extern UnkStruct_T data_020dcd67[];
+extern const Unk020dcd54 data_020dcd54[];
 
 s32 func_02013f6c(UnkStruct_02007bc4 *a);
 s32 func_02013fdc(UnkStruct_02007bc4 *a);
@@ -181,13 +183,11 @@ public:
 #include "code_020c1b28.h"
 
 struct Unk0200f410 {
-    /* 0x00 */ u8 pad_00[0x4];
-    /* 0x04 */ const void *mUnk_04;
-    /* 0x08 */ u8 pad_08[0x4];
+    /* 0x00 */ s32 mUnk_00;
+    /* 0x04 */ const char *mUnk_04;
+    /* 0x08 */ u16 mUnk_08;
+    /* 0x0a */ u16 mUnk_0a;
 };
-
-extern Unk0200f410 data_020dc748[];
-extern u8 data_020dc784[];
 
 void func_020104e4(Unk02003260I *a);
 void func_02010514(Unk02003260I *a);
