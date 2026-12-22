@@ -19,9 +19,9 @@ static inline u32 AddScreenOffset(u32 offset, u32 blockOffset) {
 
 void QueueBgScreenRect(Unk0202ba08 *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *entries, s32 width,
                        s32 height) {
-    u16 bgWidth = data_020f3988->mUnk_08[bgNumber].mUnk_00;
-    u16 bgHeight = data_020f3988->mUnk_08[bgNumber].mUnk_02;
-    s32 blockOffset = data_020f3988->mUnk_08[bgNumber].mUnk_04;
+    u16 bgWidth = data_020f3988->mBgSizes[bgNumber].mWidth;
+    u16 bgHeight = data_020f3988->mBgSizes[bgNumber].mHeight;
+    s32 blockOffset = data_020f3988->mBgSizes[bgNumber].mNextBlockOffset;
     u32 rowSpans[4];
     u32 colSpans[4];
     s32 k;

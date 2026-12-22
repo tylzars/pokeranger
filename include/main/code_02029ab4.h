@@ -10,7 +10,7 @@ struct Unk02029ab4 {
     /* 0x28 */ u16 mUnk_28;
 };
 
-void func_02029ab4(Unk02029ab4 *a, void *b, u32 c);
-void func_02029b14(Unk02029ab4 *a, void *b, u32 c);
-void func_02029b74(Unk02029ab4 *a, void *b, u32 c);
-void func_02029be8(Unk02029ab4 *a, void *b, u32 c);
+void func_02029ab4(Unk02029ab4 *obj, void *data, u32 size);
+void func_02029b14(Unk02029ab4 *obj, void *data, u32 size);
+void func_02029b74(Unk02029ab4 *obj, void *data, u32 size);
+void func_02029be8(Unk02029ab4 *obj, void *data, u32 size);

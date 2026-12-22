@@ -6,18 +6,19 @@
 
 #pragma thumb on
 
-void func_02020294(void *a, s32 b) {
+// Fades the sub screen in, keeping its current fade mode.
+void func_02020294(void *fade, s32 frames) {
     switch (data_020f194c[1].mUnk_00) {
         case 0:
         case 3:
         case 4:
             break;
         case 1:
-            func_020201f0(a, b);
+            func_020201f0(fade, frames);
             break;
         case 2:
-            func_020201a8(a, b);
+            func_020201a8(fade, frames);
             break;
     }
-    func_02020388((s32) a, 1, 1, b, 0);
+    func_02020388((s32) fade, 1, 1, frames, 0);
 }

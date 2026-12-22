@@ -9,6 +9,6 @@ void func_0202a148(void *a, int b) {
     func_020021e8(&x->mUnk_34, x->mUnk_1c, b);
 }
 
-u8 func_0202a140(Obj *a) {
-    return a->mUnk_34.mUnk_01;
+u8 func_0202a140(Obj *obj) {
+    return obj->mUnk_34.mUnk_01;
 }

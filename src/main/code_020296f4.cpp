@@ -4,21 +4,21 @@
 
 #pragma thumb off
 
-void func_0202971c(Obj *a) {
-    if ((a->mUnk_28 & 8) == 0) {
-        if ((a->mUnk_28 & 0x1000) != 0) {
-            AdvanceAnim(&a->mUnk_34, (Unk02007048B *) a->mUnk_1c, &a->mUnk_0c, &a->mUnk_14, 1);
+void func_0202971c(Obj *obj) {
+    if ((obj->mUnk_28 & 8) == 0) {
+        if ((obj->mUnk_28 & 0x1000) != 0) {
+            AdvanceAnim(&obj->mUnk_34, (Unk02007048B *) obj->mUnk_1c, &obj->mVelocityX, &obj->mAccelerationX, 1);
         } else {
-            AdvanceAnim(&a->mUnk_34, (Unk02007048B *) a->mUnk_1c, &a->mUnk_0c, &a->mUnk_14, 0);
+            AdvanceAnim(&obj->mUnk_34, (Unk02007048B *) obj->mUnk_1c, &obj->mVelocityX, &obj->mAccelerationX, 0);
         }
-        if ((a->mUnk_28 & 0x40) != 0) {
-            u8 t = a->mUnk_34.mUnk_00;
-            if ((a->mUnk_28 & 0x80) != 0 || a->mUnk_2a != t) {
-                func_01ffaf24(a, t);
-                a->mUnk_2a = t;
+        if ((obj->mUnk_28 & 0x40) != 0) {
+            u8 cell = obj->mUnk_34.mUnk_00;
+            if ((obj->mUnk_28 & 0x80) != 0 || obj->mUploadedCellIndex != cell) {
+                func_01ffaf24(obj, cell);
+                obj->mUploadedCellIndex = cell;
             }
         }
-        a->mUnk_28 &= ~0x80;
+        obj->mUnk_28 &= ~0x80;
     }
 }
 

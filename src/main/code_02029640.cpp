@@ -4,23 +4,23 @@
 
 #pragma thumb off
 
-void func_0202967c(Obj *a, s32 *b) {
-    Unk020f1984 *p = func_0202ac08(a);
-    Unk020f1984C *q;
-    if (a->mUnk_2b == -1) {
-        a->mUnk_2b = func_0202ac44(&p->mUnk_3c38);
+void func_0202967c(Obj *obj, s32 *values) {
+    Unk020f1984 *mgr = func_0202ac08(obj);
+    Unk020f1984C *matrix;
+    if (obj->mUnk_2b == -1) {
+        obj->mUnk_2b = AllocBit(&mgr->mUnk_3c38);
     }
-    q = &p->mUnk_08[a->mUnk_2b];
-    q->mUnk_00[0].mUnk_06 = b[0] >> 4;
-    q->mUnk_00[1].mUnk_06 = b[1] >> 4;
-    q->mUnk_00[2].mUnk_06 = b[2] >> 4;
-    q->mUnk_00[3].mUnk_06 = b[3] >> 4;
+    matrix = &mgr->mUnk_08[obj->mUnk_2b];
+    matrix->mUnk_00[0].mUnk_06 = values[0] >> 4;
+    matrix->mUnk_00[1].mUnk_06 = values[1] >> 4;
+    matrix->mUnk_00[2].mUnk_06 = values[2] >> 4;
+    matrix->mUnk_00[3].mUnk_06 = values[3] >> 4;
 }
 
-void func_02029640(Obj *a) {
-    if (a->mUnk_2b != -1) {
-        u32 *p = &func_0202ac08(a)->mUnk_3c38;
-        func_0202ac2c(p, a->mUnk_2b);
-        a->mUnk_2b = -1;
+void func_02029640(Obj *obj) {
+    if (obj->mUnk_2b != -1) {
+        u32 *usedMask = &func_0202ac08(obj)->mUnk_3c38;
+        FreeBit(usedMask, obj->mUnk_2b);
+        obj->mUnk_2b = -1;
     }
 }

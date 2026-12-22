@@ -2,10 +2,10 @@
 
 #pragma thumb off
 
-u32 func_02029c5c(u32 a, u32 b) {
-    switch (a) {
+u32 func_02029c5c(u32 firstCode, u32 secondCode) {
+    switch (firstCode) {
         case 0:
-            switch (b) {
+            switch (secondCode) {
                 case 0:
                     return 0;
                 case 1:
@@ -15,7 +15,7 @@ u32 func_02029c5c(u32 a, u32 b) {
             }
             break;
         case 1:
-            switch (b) {
+            switch (secondCode) {
                 case 0:
                     return 0x4000;
                 case 1:
@@ -25,7 +25,7 @@ u32 func_02029c5c(u32 a, u32 b) {
             }
             break;
         case 2:
-            switch (b) {
+            switch (secondCode) {
                 case 0:
                     return 0x40004000;
                 case 1:
@@ -37,7 +37,7 @@ u32 func_02029c5c(u32 a, u32 b) {
             }
             break;
         case 3:
-            switch (b) {
+            switch (secondCode) {
                 case 2:
                     return 0xc0004000;
                 case 3:

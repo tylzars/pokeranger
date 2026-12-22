@@ -5,31 +5,32 @@
 
 #pragma thumb off
 
-void func_02029f5c(Obj *a, s32 b) {
-    Obj **c;
-    if (b != 0) {
-        if ((a->mUnk_28 & 1) == 0 && (a->mUnk_28 & 0x2000) == 0) {
-            func_0202a938(a);
-            if ((a->mUnk_28 & 0x800) != 0) {
-                c = func_0202aa98(a);
-                func_0202a9d0(a, c, func_0202aa58(a));
+// Parking moves a sprite to a list that is neither updated nor drawn; one that stays linked only gets the flag.
+void func_02029f5c(Obj *obj, s32 parked) {
+    Obj **head;
+    if (parked != 0) {
+        if ((obj->mUnk_28 & 1) == 0 && (obj->mUnk_28 & 0x2000) == 0) {
+            func_0202a938(obj);
+            if ((obj->mUnk_28 & 0x800) != 0) {
+                head = GetParkedObjHead(obj);
+                LinkObjAtTail(obj, head, GetParkedObjTail(obj));
             } else {
-                c = func_0202aa98(a);
-                func_0202aa08(a, c, func_0202aa58(a));
+                head = GetParkedObjHead(obj);
+                LinkObjAtHead(obj, head, GetParkedObjTail(obj));
             }
         }
-        a->mUnk_28 = a->mUnk_28 | 1;
+        obj->mUnk_28 = obj->mUnk_28 | 1;
     } else {
-        if ((a->mUnk_28 & 1) != 0 && (a->mUnk_28 & 0x2000) == 0) {
-            func_0202a938(a);
-            if ((a->mUnk_28 & 0x800) != 0) {
-                c = func_0202aa78(a);
-                func_0202a9d0(a, c, func_0202aa40(a));
+        if ((obj->mUnk_28 & 1) != 0 && (obj->mUnk_28 & 0x2000) == 0) {
+            func_0202a938(obj);
+            if ((obj->mUnk_28 & 0x800) != 0) {
+                head = GetObjHead(obj);
+                LinkObjAtTail(obj, head, GetObjTail(obj));
             } else {
-                c = func_0202aa78(a);
-                func_0202aa08(a, c, func_0202aa40(a));
+                head = GetObjHead(obj);
+                LinkObjAtHead(obj, head, GetObjTail(obj));
             }
         }
-        a->mUnk_28 = a->mUnk_28 & ~1;
+        obj->mUnk_28 = obj->mUnk_28 & ~1;
     }
 }

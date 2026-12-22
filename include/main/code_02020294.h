@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_02020294(void *a, s32 b);
+void func_02020294(void *fade, s32 frames);

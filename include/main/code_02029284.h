@@ -19,11 +19,11 @@ typedef struct Unk020f1984B {
     /* 0x6 */ s16 mUnk_06;
 } Unk020f1984B;
 
-Unk020f1984B *func_02029284(Unk020f1984 *a);
-void func_020292a0(Unk020f1984 *a);
-void func_02029328(Unk020f1984 *a);
-void func_02029354(Unk020f1984 *a);
-Unk020f1984B *func_020295e4(Obj *a);
+Unk020f1984B *TakeOamEntry(Unk020f1984 *mgr);
+void func_020292a0(Unk020f1984 *mgr);
+void func_02029328(Unk020f1984 *mgr);
+void func_02029354(Unk020f1984 *mgr);
+Unk020f1984B *func_020295e4(Obj *obj);
 
 class ObjBase : public Obj {
 public:
@@ -32,5 +32,5 @@ public:
     u8 *func_02029380(u8 *a);
     void func_02029390(const void *a);
 
-    /* 4c */ Unk0206450cB *mUnk_4c;
+    /* 4c */ Unk0206450cB *mDataFile;
 };

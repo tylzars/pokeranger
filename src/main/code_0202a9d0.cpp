@@ -2,30 +2,30 @@
 
 #pragma thumb off
 
-void func_0202aa08(Unk0202a3f0 *a, Unk0202a3f0 **b, Unk0202a3f0 **c) {
-    if (*b != 0) {
-        (*b)->mUnk_48 = a;
-        a->mUnk_44 = *b;
+void LinkObjAtHead(Unk0202a3f0 *obj, Unk0202a3f0 **head, Unk0202a3f0 **tail) {
+    if (*head != NULL) {
+        (*head)->mPrev = obj;
+        obj->mNext = *head;
     } else {
-        a->mUnk_44 = 0;
+        obj->mNext = NULL;
     }
-    a->mUnk_48 = 0;
-    *b = a;
-    if (*c == 0) {
-        *c = a;
+    obj->mPrev = NULL;
+    *head = obj;
+    if (*tail == NULL) {
+        *tail = obj;
     }
 }
 
-void func_0202a9d0(Unk0202a3f0 *a, Unk0202a3f0 **b, Unk0202a3f0 **c) {
-    if (*c != 0) {
-        (*c)->mUnk_44 = a;
-        a->mUnk_48 = *c;
+void LinkObjAtTail(Unk0202a3f0 *obj, Unk0202a3f0 **head, Unk0202a3f0 **tail) {
+    if (*tail != NULL) {
+        (*tail)->mNext = obj;
+        obj->mPrev = *tail;
     } else {
-        a->mUnk_48 = 0;
+        obj->mPrev = NULL;
     }
-    a->mUnk_44 = 0;
-    *c = a;
-    if (*b == 0) {
-        *b = a;
+    obj->mNext = NULL;
+    *tail = obj;
+    if (*head == NULL) {
+        *head = obj;
     }
 }

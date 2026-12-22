@@ -3,15 +3,10 @@
 #include "types.h"
 #include "main/code_020295fc.h"
 
-struct Unk02029efc {
-    /* 0x0 */ s32 mUnk_00;
-    /* 0x4 */ s32 mUnk_04;
-};
-
-void func_02029ee4(Obj *a, s32 b);
-s32 func_02029eec(Obj *a);
-void func_02029efc(Obj *a, Vec3 *b);
-void func_02029f1c(Obj *a, s32 b);
-void func_02029f3c(Obj *a, s32 b);
-s32 func_02029ef4(void *a);
-void func_02029f10(void *a, int b, int c);
+void func_02029ee4(Obj *obj, s32 value);
+s32 func_02029eec(Obj *obj);
+void func_02029efc(Obj *obj, Vec3 *pos);
+void func_02029f1c(Obj *obj, s32 reverse);
+void func_02029f3c(Obj *obj, s32 paused);
+s32 func_02029ef4(void *self);
+void func_02029f10(void *self, int posX, int posY);

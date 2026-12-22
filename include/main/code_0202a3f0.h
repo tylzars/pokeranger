@@ -5,5 +5,5 @@
 
 typedef Obj Unk0202a3f0;
 
-int func_0202a3f0(Unk0202a3f0 *a, Unk0202a3f0 *b);
-int func_0202a428(Unk0202a3f0 *a, Unk0202a3f0 *b);
+BOOL ListHasSamePalette(Unk0202a3f0 *obj, Unk0202a3f0 *other);
+BOOL ListHasSameChars(Unk0202a3f0 *obj, Unk0202a3f0 *other);

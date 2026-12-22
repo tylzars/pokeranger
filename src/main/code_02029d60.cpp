@@ -5,50 +5,50 @@
 
 #pragma thumb off
 
-void func_02029de4(Obj *a) {
-    if (a->mUnk_20 == 0) {
+void func_02029de4(Obj *obj) {
+    if (obj->mUnk_20 == NULL) {
         return;
     }
-    if ((a->mUnk_28 & 0x10) != 0) {
-        if (func_0202a3a8(a) == 0) {
-            if (a->mUnk_20 != 0) {
-                func_02095d20((Unk02095d20 *) a->mUnk_20);
+    if ((obj->mUnk_28 & 0x10) != 0) {
+        if (func_0202a3a8(obj) == 0) {
+            if (obj->mUnk_20 != NULL) {
+                func_02095d20((Unk02095d20 *) obj->mUnk_20);
             }
         }
-        a->mUnk_20 = 0;
-        if (a->mUnk_20 == 0) {
-            if (a->mUnk_24 == 0) {
-                a->mUnk_28 &= ~0x10;
+        obj->mUnk_20 = NULL;
+        if (obj->mUnk_20 == NULL) {
+            if (obj->mUnk_24 == NULL) {
+                obj->mUnk_28 &= ~0x10;
             }
         }
     } else {
-        if (a->mUnk_20 != 0) {
-            func_02095d20((Unk02095d20 *) a->mUnk_20);
+        if (obj->mUnk_20 != NULL) {
+            func_02095d20((Unk02095d20 *) obj->mUnk_20);
         }
-        a->mUnk_20 = 0;
+        obj->mUnk_20 = NULL;
     }
 }
 
-void func_02029d60(Obj *a) {
-    if (a->mUnk_24 == 0) {
+void func_02029d60(Obj *obj) {
+    if (obj->mUnk_24 == NULL) {
         return;
     }
-    if ((a->mUnk_28 & 0x10) != 0) {
-        if (func_0202a360(a) == 0) {
-            if (a->mUnk_24 != 0) {
-                func_020961bc((Unk020961bc *) a->mUnk_24);
+    if ((obj->mUnk_28 & 0x10) != 0) {
+        if (func_0202a360(obj) == 0) {
+            if (obj->mUnk_24 != NULL) {
+                func_020961bc((Unk020961bc *) obj->mUnk_24);
             }
         }
-        a->mUnk_24 = 0;
-        if (a->mUnk_20 == 0) {
-            if (a->mUnk_24 == 0) {
-                a->mUnk_28 &= ~0x10;
+        obj->mUnk_24 = NULL;
+        if (obj->mUnk_20 == NULL) {
+            if (obj->mUnk_24 == NULL) {
+                obj->mUnk_28 &= ~0x10;
             }
         }
     } else {
-        if (a->mUnk_24 != 0) {
-            func_020961bc((Unk020961bc *) a->mUnk_24);
+        if (obj->mUnk_24 != NULL) {
+            func_020961bc((Unk020961bc *) obj->mUnk_24);
         }
-        a->mUnk_24 = 0;
+        obj->mUnk_24 = NULL;
     }
 }

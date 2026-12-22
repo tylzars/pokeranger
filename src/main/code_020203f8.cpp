@@ -3,28 +3,28 @@
 
 #pragma thumb on
 
-s32 func_02020450(void *a) {
+s32 func_02020450(void *fade) {
     if (data_020f194c[0].mUnk_04 == 2 && data_020f194c[0].mUnk_0c == 0x1000) {
         return 1;
     }
     return 0;
 }
 
-s32 func_02020430(void *a) {
+s32 func_02020430(void *fade) {
     if (data_020f194c[1].mUnk_04 == 2 && data_020f194c[1].mUnk_0c == 0x1000) {
         return 1;
     }
     return 0;
 }
 
-s32 func_02020414(void *a) {
+s32 func_02020414(void *fade) {
     if (data_020f194c[0].mUnk_04 == 1 && data_020f194c[0].mUnk_0c == 0) {
         return 1;
     }
     return 0;
 }
 
-s32 func_020203f8(void *a) {
+s32 func_020203f8(void *fade) {
     if (data_020f194c[1].mUnk_04 == 1 && data_020f194c[1].mUnk_0c == 0) {
         return 1;
     }

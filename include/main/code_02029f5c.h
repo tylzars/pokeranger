@@ -3,4 +3,4 @@
 #include "types.h"
 #include "main/code_020295fc.h"
 
-void func_02029f5c(Obj *a, s32 b);
+void func_02029f5c(Obj *obj, s32 parked);

@@ -6,22 +6,22 @@
 
 #pragma thumb off
 
-void func_0202a088(Obj *a, s32 b, u32 c, s32 d) {
-    Obj **e;
+void func_0202a088(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
+    Obj **head;
 
-    if (a->mUnk_1c == 0) {
-        func_0202a938(a);
-        if (a->mUnk_28 & 0x800) {
-            e = func_0202aa78(a);
-            func_0202a9d0(a, e, func_0202aa40(a));
+    if (obj->mUnk_1c == 0) {
+        func_0202a938(obj);
+        if (obj->mUnk_28 & 0x800) {
+            head = GetObjHead(obj);
+            LinkObjAtTail(obj, head, GetObjTail(obj));
         } else {
-            e = func_0202aa78(a);
-            func_0202aa08(a, e, func_0202aa40(a));
+            head = GetObjHead(obj);
+            LinkObjAtHead(obj, head, GetObjTail(obj));
         }
     }
-    if (a->mUnk_28 & 0x20) {
-        func_020297c0(a, b, c, d);
+    if (obj->mUnk_28 & 0x20) {
+        SetSubObjDesc(obj, desc, paletteCount, upload);
     } else {
-        func_02029908(a, b, c, d);
+        SetMainObjDesc(obj, desc, paletteCount, upload);
     }
 }

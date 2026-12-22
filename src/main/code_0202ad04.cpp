@@ -10,331 +10,332 @@ BgMgrBase::BgMgrBase() {
 
 BgMgr::BgMgr() {
     data_020f3988 = this;
-    func_0202ad0c();
+    RefreshBgSizes();
 }
 
-static inline Unk0202ad04B func_0202b290_inline(u16 a) {
-    Unk0202ad04B b;
-    b.mUnk_00 = a;
-    return b;
+static inline BgCntWord MakeBgCntWord(u16 value) {
+    BgCntWord word;
+    word.mRaw = value;
+    return word;
 }
 
-void func_0202b4f8(u32 a, Unk020f3988B *b) {
-    switch (a) {
+// Each lookup turns a layer's size code into its width, height and next block offset.
+void LookupBg32To64Size(u32 sizeCode, BgMapSize *size) {
+    switch (sizeCode) {
         case 0:
-            b->mUnk_00 = 32;
-            b->mUnk_02 = 32;
-            b->mUnk_04 = 0;
+            size->mWidth = 32;
+            size->mHeight = 32;
+            size->mNextBlockOffset = 0;
             break;
         case 1:
-            b->mUnk_00 = 64;
-            b->mUnk_02 = 32;
-            b->mUnk_04 = 1984;
+            size->mWidth = 64;
+            size->mHeight = 32;
+            size->mNextBlockOffset = 1984;
             break;
         case 2:
-            b->mUnk_00 = 32;
-            b->mUnk_02 = 64;
-            b->mUnk_04 = 0;
+            size->mWidth = 32;
+            size->mHeight = 64;
+            size->mNextBlockOffset = 0;
             break;
         case 3:
-            b->mUnk_00 = 64;
-            b->mUnk_02 = 64;
-            b->mUnk_04 = 1984;
+            size->mWidth = 64;
+            size->mHeight = 64;
+            size->mNextBlockOffset = 1984;
             break;
     }
 }
 
-void func_0202b47c(u32 a, Unk020f3988B *b) {
-    switch (a) {
+void LookupBg16To128Size(u32 sizeCode, BgMapSize *size) {
+    switch (sizeCode) {
         case 0:
-            b->mUnk_00 = 16;
-            b->mUnk_02 = 16;
-            b->mUnk_04 = 0;
+            size->mWidth = 16;
+            size->mHeight = 16;
+            size->mNextBlockOffset = 0;
             break;
         case 1:
-            b->mUnk_00 = 32;
-            b->mUnk_02 = 32;
-            b->mUnk_04 = 0;
+            size->mWidth = 32;
+            size->mHeight = 32;
+            size->mNextBlockOffset = 0;
             break;
         case 2:
-            b->mUnk_00 = 64;
-            b->mUnk_02 = 64;
-            b->mUnk_04 = 0;
+            size->mWidth = 64;
+            size->mHeight = 64;
+            size->mNextBlockOffset = 0;
             break;
         case 3:
-            b->mUnk_00 = 128;
-            b->mUnk_02 = 128;
-            b->mUnk_04 = 0;
+            size->mWidth = 128;
+            size->mHeight = 128;
+            size->mNextBlockOffset = 0;
             break;
     }
 }
 
-void func_0202b400(u32 a, Unk020f3988B *b) {
-    switch (a) {
+void BgMgrLookupBg16To128Size(u32 sizeCode, BgMapSize *size) {
+    switch (sizeCode) {
         case 0:
-            b->mUnk_00 = 16;
-            b->mUnk_02 = 16;
-            b->mUnk_04 = 0;
+            size->mWidth = 16;
+            size->mHeight = 16;
+            size->mNextBlockOffset = 0;
             break;
         case 1:
-            b->mUnk_00 = 32;
-            b->mUnk_02 = 32;
-            b->mUnk_04 = 0;
+            size->mWidth = 32;
+            size->mHeight = 32;
+            size->mNextBlockOffset = 0;
             break;
         case 2:
-            b->mUnk_00 = 64;
-            b->mUnk_02 = 64;
-            b->mUnk_04 = 0;
+            size->mWidth = 64;
+            size->mHeight = 64;
+            size->mNextBlockOffset = 0;
             break;
         case 3:
-            b->mUnk_00 = 128;
-            b->mUnk_02 = 128;
-            b->mUnk_04 = 0;
+            size->mWidth = 128;
+            size->mHeight = 128;
+            size->mNextBlockOffset = 0;
             break;
     }
 }
 
-void func_0202b380(u32 a, Unk020f3988B *b) {
-    switch (a) {
+void LookupBg16To64Size(u32 sizeCode, BgMapSize *size) {
+    switch (sizeCode) {
         case 0:
-            b->mUnk_00 = 16;
-            b->mUnk_02 = 16;
-            b->mUnk_04 = 0;
+            size->mWidth = 16;
+            size->mHeight = 16;
+            size->mNextBlockOffset = 0;
             break;
         case 1:
-            b->mUnk_00 = 32;
-            b->mUnk_02 = 32;
-            b->mUnk_04 = 0;
+            size->mWidth = 32;
+            size->mHeight = 32;
+            size->mNextBlockOffset = 0;
             break;
         case 2:
-            b->mUnk_00 = 64;
-            b->mUnk_02 = 32;
-            b->mUnk_04 = 0;
+            size->mWidth = 64;
+            size->mHeight = 32;
+            size->mNextBlockOffset = 0;
             break;
         case 3:
-            b->mUnk_00 = 64;
-            b->mUnk_02 = 64;
-            b->mUnk_04 = 0;
+            size->mWidth = 64;
+            size->mHeight = 64;
+            size->mNextBlockOffset = 0;
             break;
     }
 }
 
-void BgMgr::func_0202b30c() {
-    Unk0202ad04B b1;
-    volatile Unk0202ad04B a1;
-    Unk0202ad04B a2;
-    Unk0202ad04B b2;
-    a1.mUnk_00 = reg_G2_BG0CNT;
+void BgMgr::RefreshMainBg01Sizes() {
+    BgCntWord b1;
+    volatile BgCntWord a1;
+    BgCntWord a2;
+    BgCntWord b2;
+    a1.mRaw = reg_G2_BG0CNT;
     a1.mUnk_00S;
-    b1.mUnk_00 = a1.mUnk_00;
-    func_0202b4f8(b1.mUnk_00C.mUnk_00_14, &mUnk_08[0]);
-    a2.mUnk_00 = reg_G2_BG1CNT;
-    ((volatile Unk0202ad04B &) a2).mUnk_00S;
+    b1.mRaw = a1.mRaw;
+    LookupBg32To64Size(b1.mUnk_00C.mScreenSize, &mBgSizes[0]);
+    a2.mRaw = reg_G2_BG1CNT;
+    ((volatile BgCntWord &) a2).mUnk_00S;
     b2 = a2;
-    func_0202b4f8(b2.mUnk_00C.mUnk_00_14, &mUnk_08[1]);
+    LookupBg32To64Size(b2.mUnk_00C.mScreenSize, &mBgSizes[1]);
 }
 
-void BgMgr::func_0202b2cc() {
-    Unk0202ad04B b;
-    volatile Unk0202ad04B a;
-    a.mUnk_00 = reg_G2_BG2CNT;
+void BgMgr::RefreshMainBg2Size() {
+    BgCntWord b;
+    volatile BgCntWord a;
+    a.mRaw = reg_G2_BG2CNT;
     a.mUnk_00S;
-    b.mUnk_00 = a.mUnk_00;
-    func_0202b4f8(b.mUnk_00C.mUnk_00_14, &mUnk_08[2]);
+    b.mRaw = a.mRaw;
+    LookupBg32To64Size(b.mUnk_00C.mScreenSize, &mBgSizes[2]);
 }
 
-void BgMgr::func_0202b290() {
-    Unk0202ad04B b = func_0202b290_inline(reg_G2_BG3CNT);
-    func_0202b4f8(b.mUnk_00C.mUnk_00_14, &mUnk_08[3]);
+void BgMgr::RefreshMainBg3Size() {
+    BgCntWord b = MakeBgCntWord(reg_G2_BG3CNT);
+    LookupBg32To64Size(b.mUnk_00C.mScreenSize, &mBgSizes[3]);
 }
 
-void BgMgr::func_0202b250() {
-    Unk0202ad04B b;
-    volatile Unk0202ad04B a;
-    a.mUnk_00 = reg_G2_BG2CNT;
+void BgMgr::RefreshMainBg2SquareSize() {
+    BgCntWord b;
+    volatile BgCntWord a;
+    a.mRaw = reg_G2_BG2CNT;
     a.mUnk_00S;
-    b.mUnk_00 = a.mUnk_00;
-    func_0202b47c(b.mUnk_00C.mUnk_00_14, &mUnk_08[2]);
+    b.mRaw = a.mRaw;
+    LookupBg16To128Size(b.mUnk_00C.mScreenSize, &mBgSizes[2]);
 }
 
-void BgMgr::func_0202b214() {
-    Unk0202ad04B b = func_0202b290_inline(reg_G2_BG3CNT);
-    func_0202b47c(b.mUnk_00C.mUnk_00_14, &mUnk_08[3]);
+void BgMgr::RefreshMainBg3SquareSize() {
+    BgCntWord b = MakeBgCntWord(reg_G2_BG3CNT);
+    LookupBg16To128Size(b.mUnk_00C.mScreenSize, &mBgSizes[3]);
 }
 
-void BgMgr::func_0202b19c() {
-    Unk0202ad04B b1;
-    Unk0202ad04B b2;
-    volatile Unk0202ad04B a1;
-    volatile Unk0202ad04B a2;
+void BgMgr::RefreshMainBg2SizeByCnt() {
+    BgCntWord b1;
+    BgCntWord b2;
+    volatile BgCntWord a1;
+    volatile BgCntWord a2;
     if ((reg_G2_BG2CNT & 0x84) == 0) {
-        a1.mUnk_00 = reg_G2_BG2CNT;
+        a1.mRaw = reg_G2_BG2CNT;
         a1.mUnk_00S;
-        b1.mUnk_00 = a1.mUnk_00;
-        func_0202b400(b1.mUnk_00C.mUnk_00_14, &mUnk_08[2]);
+        b1.mRaw = a1.mRaw;
+        BgMgrLookupBg16To128Size(b1.mUnk_00C.mScreenSize, &mBgSizes[2]);
     } else {
-        a2.mUnk_00 = reg_G2_BG2CNT;
+        a2.mRaw = reg_G2_BG2CNT;
         a2.mUnk_00S;
-        b2.mUnk_00 = a2.mUnk_00;
-        func_0202b380(b2.mUnk_00C.mUnk_00_14, &mUnk_08[2]);
+        b2.mRaw = a2.mRaw;
+        LookupBg16To64Size(b2.mUnk_00C.mScreenSize, &mBgSizes[2]);
     }
 }
 
-void BgMgr::func_0202b12c() {
-    Unk0202ad04B b1;
-    Unk0202ad04B b2;
+void BgMgr::RefreshMainBg3SizeByCnt() {
+    BgCntWord b1;
+    BgCntWord b2;
     if ((reg_G2_BG3CNT & 0x84) == 0) {
-        b1 = func_0202b290_inline(reg_G2_BG3CNT);
-        func_0202b400(b1.mUnk_00C.mUnk_00_14, &mUnk_08[3]);
+        b1 = MakeBgCntWord(reg_G2_BG3CNT);
+        BgMgrLookupBg16To128Size(b1.mUnk_00C.mScreenSize, &mBgSizes[3]);
     } else {
-        b2 = func_0202b290_inline(reg_G2_BG3CNT);
-        func_0202b380(b2.mUnk_00C.mUnk_00_14, &mUnk_08[3]);
+        b2 = MakeBgCntWord(reg_G2_BG3CNT);
+        LookupBg16To64Size(b2.mUnk_00C.mScreenSize, &mBgSizes[3]);
     }
 }
 
-void BgMgr::func_0202b0bc() {
-    Unk0202ad04B b1;
-    volatile Unk0202ad04B a1;
-    Unk0202ad04B a2;
-    Unk0202ad04B b2;
-    a1.mUnk_00 = reg_G2S_DB_BG0CNT;
-    b1.mUnk_00 = a1.mUnk_00;
-    func_0202b4f8(b1.mUnk_00C.mUnk_00_14, &mUnk_08[4]);
-    a2.mUnk_00 = reg_G2S_DB_BG1CNT;
-    ((volatile Unk0202ad04B &) a2).mUnk_00S;
+void BgMgr::RefreshSubBg01Sizes() {
+    BgCntWord b1;
+    volatile BgCntWord a1;
+    BgCntWord a2;
+    BgCntWord b2;
+    a1.mRaw = reg_G2S_DB_BG0CNT;
+    b1.mRaw = a1.mRaw;
+    LookupBg32To64Size(b1.mUnk_00C.mScreenSize, &mBgSizes[4]);
+    a2.mRaw = reg_G2S_DB_BG1CNT;
+    ((volatile BgCntWord &) a2).mUnk_00S;
     b2 = a2;
-    func_0202b4f8(b2.mUnk_00C.mUnk_00_14, &mUnk_08[5]);
+    LookupBg32To64Size(b2.mUnk_00C.mScreenSize, &mBgSizes[5]);
 }
 
-void BgMgr::func_0202b07c() {
-    Unk0202ad04B b;
-    volatile Unk0202ad04B a;
-    a.mUnk_00 = reg_G2S_DB_BG2CNT;
+void BgMgr::RefreshSubBg2Size() {
+    BgCntWord b;
+    volatile BgCntWord a;
+    a.mRaw = reg_G2S_DB_BG2CNT;
     a.mUnk_00S;
-    b.mUnk_00 = a.mUnk_00;
-    func_0202b4f8(b.mUnk_00C.mUnk_00_14, &mUnk_08[6]);
+    b.mRaw = a.mRaw;
+    LookupBg32To64Size(b.mUnk_00C.mScreenSize, &mBgSizes[6]);
 }
 
-void BgMgr::func_0202b040() {
-    Unk0202ad04B b = func_0202b290_inline(reg_G2S_DB_BG3CNT);
-    func_0202b4f8(b.mUnk_00C.mUnk_00_14, &mUnk_08[7]);
+void BgMgr::RefreshSubBg3Size() {
+    BgCntWord b = MakeBgCntWord(reg_G2S_DB_BG3CNT);
+    LookupBg32To64Size(b.mUnk_00C.mScreenSize, &mBgSizes[7]);
 }
 
-void BgMgr::func_0202b000() {
-    Unk0202ad04B b;
-    volatile Unk0202ad04B a;
-    a.mUnk_00 = reg_G2S_DB_BG2CNT;
+void BgMgr::RefreshSubBg2SquareSize() {
+    BgCntWord b;
+    volatile BgCntWord a;
+    a.mRaw = reg_G2S_DB_BG2CNT;
     a.mUnk_00S;
-    b.mUnk_00 = a.mUnk_00;
-    func_0202b47c(b.mUnk_00C.mUnk_00_14, &mUnk_08[6]);
+    b.mRaw = a.mRaw;
+    LookupBg16To128Size(b.mUnk_00C.mScreenSize, &mBgSizes[6]);
 }
 
-void BgMgr::func_0202afc4() {
-    Unk0202ad04B b = func_0202b290_inline(reg_G2S_DB_BG3CNT);
-    func_0202b47c(b.mUnk_00C.mUnk_00_14, &mUnk_08[7]);
+void BgMgr::RefreshSubBg3SquareSize() {
+    BgCntWord b = MakeBgCntWord(reg_G2S_DB_BG3CNT);
+    LookupBg16To128Size(b.mUnk_00C.mScreenSize, &mBgSizes[7]);
 }
 
-void BgMgr::func_0202af4c() {
-    Unk0202ad04B b1;
-    Unk0202ad04B b2;
-    volatile Unk0202ad04B a1;
-    volatile Unk0202ad04B a2;
+void BgMgr::RefreshSubBg2SizeByCnt() {
+    BgCntWord b1;
+    BgCntWord b2;
+    volatile BgCntWord a1;
+    volatile BgCntWord a2;
     if ((reg_G2S_DB_BG2CNT & 0x84) == 0) {
-        a1.mUnk_00 = reg_G2S_DB_BG2CNT;
+        a1.mRaw = reg_G2S_DB_BG2CNT;
         a1.mUnk_00S;
-        b1.mUnk_00 = a1.mUnk_00;
-        func_0202b400(b1.mUnk_00C.mUnk_00_14, &mUnk_08[6]);
+        b1.mRaw = a1.mRaw;
+        BgMgrLookupBg16To128Size(b1.mUnk_00C.mScreenSize, &mBgSizes[6]);
     } else {
-        a2.mUnk_00 = reg_G2S_DB_BG2CNT;
+        a2.mRaw = reg_G2S_DB_BG2CNT;
         a2.mUnk_00S;
-        b2.mUnk_00 = a2.mUnk_00;
-        func_0202b380(b2.mUnk_00C.mUnk_00_14, &mUnk_08[6]);
+        b2.mRaw = a2.mRaw;
+        LookupBg16To64Size(b2.mUnk_00C.mScreenSize, &mBgSizes[6]);
     }
 }
 
-void BgMgr::func_0202aedc() {
-    Unk0202ad04B b1;
-    Unk0202ad04B b2;
+void BgMgr::RefreshSubBg3SizeByCnt() {
+    BgCntWord b1;
+    BgCntWord b2;
     if ((reg_G2S_DB_BG3CNT & 0x84) == 0) {
-        b1 = func_0202b290_inline(reg_G2S_DB_BG3CNT);
-        func_0202b400(b1.mUnk_00C.mUnk_00_14, &mUnk_08[7]);
+        b1 = MakeBgCntWord(reg_G2S_DB_BG3CNT);
+        BgMgrLookupBg16To128Size(b1.mUnk_00C.mScreenSize, &mBgSizes[7]);
     } else {
-        b2 = func_0202b290_inline(reg_G2S_DB_BG3CNT);
-        func_0202b380(b2.mUnk_00C.mUnk_00_14, &mUnk_08[7]);
+        b2 = MakeBgCntWord(reg_G2S_DB_BG3CNT);
+        LookupBg16To64Size(b2.mUnk_00C.mScreenSize, &mBgSizes[7]);
     }
 }
 
-void BgMgr::func_0202ad0c() {
-    u32 a = reg_GX_DISPCNT;
-    volatile u32 c = a;
-    c;
-    mUnk_48.mUnk_00 = a;
-    u32 b = reg_GXS_DB_DISPCNT;
-    volatile u32 d = b;
-    d;
-    mUnk_4c.mUnk_00 = b;
-    switch (mUnk_48.mUnk_00C.mUnk_00_0) {
+void BgMgr::RefreshBgSizes() {
+    u32 mainValue = reg_GX_DISPCNT;
+    volatile u32 mainRead = mainValue;
+    mainRead;
+    mMainDispCnt.mRaw = mainValue;
+    u32 subValue = reg_GXS_DB_DISPCNT;
+    volatile u32 subRead = subValue;
+    subRead;
+    mSubDispCnt.mRaw = subValue;
+    switch (mMainDispCnt.mUnk_00C.mBgMode) {
         case 0:
-            func_0202b30c();
-            func_0202b2cc();
-            func_0202b290();
+            RefreshMainBg01Sizes();
+            RefreshMainBg2Size();
+            RefreshMainBg3Size();
             break;
         case 1:
-            func_0202b30c();
-            func_0202b2cc();
-            func_0202b214();
+            RefreshMainBg01Sizes();
+            RefreshMainBg2Size();
+            RefreshMainBg3SquareSize();
             break;
         case 2:
-            func_0202b30c();
-            func_0202b250();
-            func_0202b214();
+            RefreshMainBg01Sizes();
+            RefreshMainBg2SquareSize();
+            RefreshMainBg3SquareSize();
             break;
         case 3:
-            func_0202b30c();
-            func_0202b2cc();
-            func_0202b12c();
+            RefreshMainBg01Sizes();
+            RefreshMainBg2Size();
+            RefreshMainBg3SizeByCnt();
             break;
         case 4:
-            func_0202b30c();
-            func_0202b250();
-            func_0202b12c();
+            RefreshMainBg01Sizes();
+            RefreshMainBg2SquareSize();
+            RefreshMainBg3SizeByCnt();
             break;
         case 5:
-            func_0202b30c();
-            func_0202b19c();
-            func_0202b12c();
+            RefreshMainBg01Sizes();
+            RefreshMainBg2SizeByCnt();
+            RefreshMainBg3SizeByCnt();
             break;
     }
-    switch (mUnk_4c.mUnk_00C.mUnk_00_0) {
+    switch (mSubDispCnt.mUnk_00C.mBgMode) {
         case 0:
-            func_0202b0bc();
-            func_0202b07c();
-            func_0202b040();
+            RefreshSubBg01Sizes();
+            RefreshSubBg2Size();
+            RefreshSubBg3Size();
             break;
         case 1:
-            func_0202b0bc();
-            func_0202b07c();
-            func_0202afc4();
+            RefreshSubBg01Sizes();
+            RefreshSubBg2Size();
+            RefreshSubBg3SquareSize();
             break;
         case 2:
-            func_0202b0bc();
-            func_0202b000();
-            func_0202afc4();
+            RefreshSubBg01Sizes();
+            RefreshSubBg2SquareSize();
+            RefreshSubBg3SquareSize();
             break;
         case 3:
-            func_0202b0bc();
-            func_0202b07c();
-            func_0202aedc();
+            RefreshSubBg01Sizes();
+            RefreshSubBg2Size();
+            RefreshSubBg3SizeByCnt();
             break;
         case 4:
-            func_0202b0bc();
-            func_0202b000();
-            func_0202aedc();
+            RefreshSubBg01Sizes();
+            RefreshSubBg2SquareSize();
+            RefreshSubBg3SizeByCnt();
             break;
         case 5:
-            func_0202b0bc();
-            func_0202af4c();
-            func_0202aedc();
+            RefreshSubBg01Sizes();
+            RefreshSubBg2SizeByCnt();
+            RefreshSubBg3SizeByCnt();
             break;
     }
 }

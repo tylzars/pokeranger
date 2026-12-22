@@ -2,16 +2,16 @@
 
 #pragma thumb off
 
-void func_020295fc(Obj *a) {
-    a->mUnk_1c = 0;
-    a->mUnk_20 = 0;
-    a->mUnk_24 = 0;
-    a->mUnk_04 = a->mUnk_08 = 0;
-    a->mUnk_28 = 0;
-    a->mUnk_2a = -1;
-    a->mUnk_2b = -1;
-    a->mUnk_2c = 0;
-    a->mUnk_2e = 0;
-    a->mUnk_30 = 0;
-    func_02029eb4(a);
+void ResetObj(Obj *obj) {
+    obj->mUnk_1c = 0;
+    obj->mUnk_20 = NULL;
+    obj->mUnk_24 = NULL;
+    obj->mUnk_04 = obj->mUnk_08 = 0;
+    obj->mUnk_28 = 0;
+    obj->mUploadedCellIndex = -1;
+    obj->mUnk_2b = -1;
+    obj->mUnk_2c = 0;
+    obj->mUnk_2e = 0;
+    obj->mUnk_30 = 0;
+    func_02029eb4(obj);
 }

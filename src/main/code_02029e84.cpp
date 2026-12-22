@@ -2,10 +2,10 @@
 
 #pragma thumb off
 
-void func_02029e84(Obj *a) {
-    a->mUnk_34.func_02002194();
-    a->mUnk_10 = 0;
-    a->mUnk_0c = a->mUnk_10;
-    a->mUnk_18 = 0;
-    a->mUnk_14 = a->mUnk_18;
+void func_02029e84(Obj *obj) {
+    obj->mUnk_34.func_02002194();
+    obj->mVelocityY = 0;
+    obj->mVelocityX = obj->mVelocityY;
+    obj->mAccelerationY = 0;
+    obj->mAccelerationX = obj->mAccelerationY;
 }

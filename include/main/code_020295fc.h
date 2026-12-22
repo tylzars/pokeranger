@@ -24,16 +24,16 @@ struct Unk020295fcB {
     /* 04 */ Unk020295fcC *mUnk_04;
 };
 
-struct Unk020295fcF {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u16 mUnk_04;
+struct ObjDataBlock {
+    /* 00 */ void *mData;
+    /* 04 */ u16 mSize;
 };
 
 struct Unk020295fcE {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk020295fcF *mUnk_04;
-    /* 08 */ Unk020295fcF *mUnk_08;
-    /* 0c */ Unk020295fcF *mUnk_0c;
+    /* 04 */ ObjDataBlock *mFrames;
+    /* 08 */ ObjDataBlock *mChars;
+    /* 0c */ ObjDataBlock *mPalette;
 };
 
 struct Unk020295fcG {
@@ -73,7 +73,7 @@ struct Unk020295fcP {
     /* 04 */ u16 mUnk_04;
 };
 
-struct Unk020295fcO {
+struct ObjFrame {
     /* 00 */ Unk020295fcP *mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 pad_06[0x2];
@@ -81,7 +81,7 @@ struct Unk020295fcO {
 
 struct Unk020295fcN {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk020295fcO **mUnk_04;
+    /* 04 */ ObjFrame **mUnk_04;
 };
 
 struct Unk020295fcH {
@@ -97,15 +97,15 @@ struct Obj {
     virtual void vfunc_10();
     /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ u32 mUnk_0c;
-    /* 0x10 */ u32 mUnk_10;
-    /* 0x14 */ u32 mUnk_14;
-    /* 0x18 */ u32 mUnk_18;
+    /* 0x0c */ u32 mVelocityX;
+    /* 0x10 */ u32 mVelocityY;
+    /* 0x14 */ u32 mAccelerationX;
+    /* 0x18 */ u32 mAccelerationY;
     /* 0x1c */ s32 mUnk_1c;
     /* 0x20 */ Unk020295fcH *mUnk_20;
     /* 0x24 */ Unk020295fcB *mUnk_24;
     /* 0x28 */ u16 mUnk_28;
-    /* 0x2a */ signed char mUnk_2a;
+    /* 0x2a */ signed char mUploadedCellIndex;
     /* 0x2b */ signed char mUnk_2b;
     /* 0x2c */ signed char mUnk_2c;
     /* 0x2d */ signed char mUnk_2d;
@@ -113,9 +113,9 @@ struct Obj {
     /* 0x2f */ u8 pad_2f;
     /* 0x30 */ s32 mUnk_30;
     /* 0x34 */ Unk020020d4 mUnk_34;
-    /* 0x44 */ Obj *mUnk_44;
-    /* 0x48 */ Obj *mUnk_48;
+    /* 0x44 */ Obj *mNext;
+    /* 0x48 */ Obj *mPrev;
 };
 
-void func_02029eb4(Obj *a);
-void func_020295fc(Obj *a);
+void func_02029eb4(Obj *obj);
+void ResetObj(Obj *obj);

@@ -10,4 +10,4 @@ extern s16 data_020f195c;
 extern s16 data_020f195e;
 extern s16 data_020f1960;
 
-void func_02020388(s32 a, s32 b, s32 c, s32 d, s32 e);
+void func_02020388(s32 fade, s32 screen, s32 state, s32 frames, s32 delay);

@@ -11,28 +11,29 @@
 
 #pragma thumb off
 
-static inline Vec3 func_020209b0_inline() {
-    Vec3 u;
-    if (data_020f44bc->mUnk_6f2c != 0) {
+static inline Vec3 GetViewOrigin() {
+    Vec3 offset;
+    if (data_020f44bc->mUnk_6f2c != NULL) {
         return data_020f44bc->mUnk_6f2c->mUnk_19ec;
     }
-    u.z = 0;
-    u.y = 0;
-    u.x = 0;
-    return u;
+    offset.z = 0;
+    offset.y = 0;
+    offset.x = 0;
+    return offset;
 }
 
-static inline void func_020209b0_inline2(Vec3 *o, Vec3 *s) {
+static inline void CopyPosition(Vec3 *dst, Vec3 *src) {
     Vec3 y;
-    y.x = s->x;
-    y.y = s->y;
-    y.z = s->z;
-    func_020b144c(o, &y);
+    y.x = src->x;
+    y.y = src->y;
+    y.z = src->z;
+    func_020b144c(dst, &y);
 }
 
+// Tests the drawn line against the characters and records where it is hit.
 s32 func_020209b0(CaptureLine *a) {
-    s32 f;
-    s32 g;
+    BOOL f;
+    BOOL g;
     s32 n = a->mUnk_1000;
     Vec3 p;
     Vec3 q;
@@ -46,12 +47,12 @@ s32 func_020209b0(CaptureLine *a) {
     if (n < 0) {
         return 0;
     }
-    f = 0;
-    g = 0;
-    v = func_020209b0_inline();
+    f = FALSE;
+    g = FALSE;
+    v = GetViewOrigin();
     func_020b1468(&p, (s16) a->mUnk_0400[n].mUnk_00, 0, (s16) a->mUnk_0400[n].mUnk_02);
     func_020b1468(&q, (s16) a->mUnk_0400[0].mUnk_00, 0, (s16) a->mUnk_0400[0].mUnk_02);
-    for (c = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst; c != 0; c = c->mUnk_490) {
+    for (c = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst; c != NULL; c = c->mUnk_490) {
         Vec3 *s;
         s32 e;
         s32 i;
@@ -71,7 +72,7 @@ s32 func_020209b0(CaptureLine *a) {
                     a->mUnk_4cac.y = 0;
                     a->mUnk_4c94 = h;
                 }
-                g = 1;
+                g = TRUE;
                 f = g;
             } else {
                 i = q.x - r.x;
@@ -103,17 +104,17 @@ s32 func_020209b0(CaptureLine *a) {
                     if (a->mUnk_4c9c == 0 && c->mUnk_668 == 0) {
                         if (a->mUnk_4c94 == 0) {
                             func_020b144c(&a->mUnk_4ca0, &r);
-                            func_020209b0_inline2(&a->mUnk_4cac, c->vfunc_80());
+                            CopyPosition(&a->mUnk_4cac, c->vfunc_80());
                         }
                         if (c->mUnk_2be == 2) {
                             h = c->mUnk_6a0 / 10;
                             if (a->mUnk_4c94 < h) {
                                 func_020b144c(&a->mUnk_4ca0, &r);
-                                func_020209b0_inline2(&a->mUnk_4cac, c->vfunc_80());
+                                CopyPosition(&a->mUnk_4cac, c->vfunc_80());
                                 a->mUnk_4c94 = h;
                             }
                         }
-                        f = 1;
+                        f = TRUE;
                     }
                 }
             }
@@ -122,19 +123,20 @@ s32 func_020209b0(CaptureLine *a) {
     return f;
 }
 
-static inline Vec3 func_020207ac_inline(MapMgr *d) {
-    Vec3 u;
-    if (d->mUnk_6f2c != 0) {
-        return d->mUnk_6f2c->mUnk_19ec;
+static inline Vec3 GetViewOriginOf(MapMgr *mapMgr) {
+    Vec3 offset;
+    if (mapMgr->mUnk_6f2c != NULL) {
+        return mapMgr->mUnk_6f2c->mUnk_19ec;
     }
-    u.z = 0;
-    u.y = 0;
-    u.x = 0;
-    return u;
+    offset.z = 0;
+    offset.y = 0;
+    offset.x = 0;
+    return offset;
 }
 
+// The same test against the circles placed on the map.
 s32 func_020207ac(CaptureLine *a) {
-    s32 f;
+    BOOL f;
     MapMgr *d;
     Vec3 v;
     Vec3 t;
@@ -146,13 +148,13 @@ s32 func_020207ac(CaptureLine *a) {
     if (a->mUnk_1000 < 0) {
         return 0;
     }
-    f = 0;
+    f = FALSE;
     d = data_020f44bc;
-    v = func_020207ac_inline(d);
+    v = GetViewOriginOf(d);
     x = v.x;
     z = v.z;
     l = &d->mUnk_6f2c->mUnk_798;
-    for (e = l->mUnk_00; e != 0; e = func_020655d8(e)) {
+    for (e = l->mUnk_00; e != NULL; e = func_020655d8(e)) {
         if ((e->mUnk_44 & 1) != 0 && (e->mUnk_45 & 1) != 0) {
             s32 k;
             t.x = e->mUnk_00;
@@ -171,7 +173,7 @@ s32 func_020207ac(CaptureLine *a) {
                         func_020b144c(&a->mUnk_4cac, &t);
                         a->mUnk_4c94 = k;
                     }
-                    f = 1;
+                    f = TRUE;
                 }
                 if (IsHitEffectKept((Unk020655e0 *) e) == 0) {
                     RequestHitAreaRemoval(l, e);

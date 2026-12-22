@@ -4,18 +4,18 @@
 
 #pragma thumb off
 
-Obj **func_0202aa98(Obj *a) {
-    return &func_0202ac08(a)->mUnk_40c;
+Obj **GetParkedObjHead(Obj *obj) {
+    return &func_0202ac08(obj)->mUnk_40c;
 }
 
-Obj **func_0202aa78(Obj *a) {
-    return &func_0202ac08(a)->mUnk_408;
+Obj **GetObjHead(Obj *obj) {
+    return &func_0202ac08(obj)->mUnk_408;
 }
 
-Obj **func_0202aa58(Obj *a) {
-    return &func_0202ac08(a)->mUnk_414;
+Obj **GetParkedObjTail(Obj *obj) {
+    return &func_0202ac08(obj)->mUnk_414;
 }
 
-Obj **func_0202aa40(Obj *a) {
-    return &func_0202ac08(a)->mUnk_410;
+Obj **GetObjTail(Obj *obj) {
+    return &func_0202ac08(obj)->mUnk_410;
 }

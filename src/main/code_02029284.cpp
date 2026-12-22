@@ -13,106 +13,107 @@
 
 #pragma thumb off
 
-static inline s32 func_02029390_inline(Unk0206450c *q) {
-    if (q != 0) {
-        if ((q->mUnk_52 & 1) != 0) {
-            return 1;
+static inline BOOL CanReuseDataFile(Unk0206450c *file) {
+    if (file != NULL) {
+        if ((file->mUnk_52 & 1) != 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-Unk020f1984B *func_020295e4(Obj *a) {
-    return func_02029284(func_0202ac08(a));
+Unk020f1984B *func_020295e4(Obj *obj) {
+    return TakeOamEntry(func_0202ac08(obj));
 }
 
-ObjBase::ObjBase(u16 a, const void *b) : Obj(a) {
-    mUnk_4c = 0;
-    if (b != 0) {
-        Unk0206450cB *p = (Unk0206450cB *) ::operator new(4);
-        if (p != 0) {
-            p = func_0206445c(p, b, 1);
+ObjBase::ObjBase(u16 flags, const void *path) : Obj(flags) {
+    mDataFile = NULL;
+    if (path != NULL) {
+        Unk0206450cB *file = (Unk0206450cB *) ::operator new(4);
+        if (file != NULL) {
+            file = func_0206445c(file, path, 1);
         }
-        mUnk_4c = p;
+        mDataFile = file;
     }
 }
 
 ObjBase::~ObjBase() {
-    Unk0206450cB *p = mUnk_4c;
-    if (p != 0) {
-        if (p != 0) {
+    Unk0206450cB *p = mDataFile;
+    if (p != NULL) {
+        if (p != NULL) {
             func_02064440(p);
             ::operator delete(p);
         }
     }
 }
 
-void ObjBase::func_02029390(const void *a) {
-    Unk0206450cB *p = mUnk_4c;
-    if (p != 0) {
-        Unk0206450c *q = p->mUnk_00;
+void ObjBase::func_02029390(const void *path) {
+    Unk0206450cB *file = mDataFile;
+    if (file != NULL) {
+        Unk0206450c *opened = file->mUnk_00;
         func_02064494();
-        if (func_02029390_inline(q)) {
-            Unk0206450c *r = mUnk_4c->mUnk_00;
+        if (CanReuseDataFile(opened)) {
+            Unk0206450c *current = mDataFile->mUnk_00;
             func_02064494();
-            if (r != 0) {
-                func_020646b4(r, a);
+            if (current != NULL) {
+                func_020646b4(current, path);
             }
             return;
         }
-        Unk0206450cB *t = mUnk_4c;
-        if (t != 0) {
-            func_02064440(t);
-            ::operator delete(t);
+        Unk0206450cB *stale = mDataFile;
+        if (stale != NULL) {
+            func_02064440(stale);
+            ::operator delete(stale);
         }
     }
-    Unk0206450cB *n = (Unk0206450cB *) ::operator new(4);
-    if (n != 0) {
-        n = func_02064478(n, a);
+    Unk0206450cB *created = (Unk0206450cB *) ::operator new(4);
+    if (created != NULL) {
+        created = func_02064478(created, path);
     }
-    mUnk_4c = n;
+    mDataFile = created;
 }
 
-u8 *ObjBase::func_02029380(u8 *a) {
-    return func_02064420((Unk02064420 *) mUnk_4c, (const char *) a);
+u8 *ObjBase::func_02029380(u8 *name) {
+    return func_02064420((Unk02064420 *) mDataFile, (const char *) name);
 }
 
-void func_02029354(Unk020f1984 *a) {
-    Obj *p = a->mUnk_408;
-    while (p != 0) {
-        p->vfunc_08();
-        p = p->mUnk_44;
-    }
-}
-
-void func_02029328(Unk020f1984 *a) {
-    Obj *p = a->mUnk_408;
-    while (p != 0) {
-        p->vfunc_0c();
-        p = p->mUnk_44;
+void func_02029354(Unk020f1984 *mgr) {
+    Obj *obj = mgr->mUnk_408;
+    while (obj != NULL) {
+        obj->vfunc_08();
+        obj = obj->mNext;
     }
 }
 
-void func_020292a0(Unk020f1984 *a) {
-    Obj *p = a->mUnk_408;
-    u32 n = a->mUnk_04;
-    a->mUnk_04 = 0;
-    while (p != 0) {
-        p->vfunc_10();
-        p = p->mUnk_44;
+void func_02029328(Unk020f1984 *mgr) {
+    Obj *obj = mgr->mUnk_408;
+    while (obj != NULL) {
+        obj->vfunc_0c();
+        obj = obj->mNext;
     }
-    u32 i = a->mUnk_04;
-    if (n != i) {
+}
+
+// Draws every listed sprite, pushes the unused entries off screen and loads the table.
+void func_020292a0(Unk020f1984 *mgr) {
+    Obj *obj = mgr->mUnk_408;
+    u32 prevCount = mgr->mUnk_04;
+    mgr->mUnk_04 = 0;
+    while (obj != NULL) {
+        obj->vfunc_10();
+        obj = obj->mNext;
+    }
+    u32 i = mgr->mUnk_04;
+    if (prevCount != i) {
         for (; i < 128; i++) {
-            a->mUnk_08[0].mUnk_00[i].mUnk_00 = 0xc0;
+            mgr->mUnk_08[0].mUnk_00[i].mUnk_00 = 0xc0;
         }
     }
-    DC_FlushRange(&a->mUnk_08, 0x400);
-    a->vfunc_0c(&a->mUnk_08, 0x400);
+    DC_FlushRange(&mgr->mUnk_08, 0x400);
+    mgr->vfunc_0c(&mgr->mUnk_08, 0x400);
 }
 
-Unk020f1984B *func_02029284(Unk020f1984 *a) {
-    Unk020f1984B *p = &a->mUnk_08[0].mUnk_00[a->mUnk_04];
-    a->mUnk_04 = a->mUnk_04 + 1;
-    return p;
+Unk020f1984B *TakeOamEntry(Unk020f1984 *mgr) {
+    Unk020f1984B *entry = &mgr->mUnk_08[0].mUnk_00[mgr->mUnk_04];
+    mgr->mUnk_04 = mgr->mUnk_04 + 1;
+    return entry;
 }

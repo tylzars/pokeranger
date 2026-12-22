@@ -2,26 +2,26 @@
 
 #pragma thumb off
 
-int func_0202a428(Unk0202a3f0 *a, Unk0202a3f0 *b) {
-    for (; b != 0; b = b->mUnk_44) {
-        if (b != a && b->mUnk_20 == a->mUnk_20) {
+BOOL ListHasSameChars(Unk0202a3f0 *obj, Unk0202a3f0 *other) {
+    for (; other != NULL; other = other->mNext) {
+        if (other != obj && other->mUnk_20 == obj->mUnk_20) {
             break;
         }
     }
-    if (b == 0) {
-        return 0;
+    if (other == NULL) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-int func_0202a3f0(Unk0202a3f0 *a, Unk0202a3f0 *b) {
-    for (; b != 0; b = b->mUnk_44) {
-        if (b != a && b->mUnk_24 == a->mUnk_24) {
+BOOL ListHasSamePalette(Unk0202a3f0 *obj, Unk0202a3f0 *other) {
+    for (; other != NULL; other = other->mNext) {
+        if (other != obj && other->mUnk_24 == obj->mUnk_24) {
             break;
         }
     }
-    if (b == 0) {
-        return 0;
+    if (other == NULL) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }

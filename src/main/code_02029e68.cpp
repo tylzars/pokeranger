@@ -2,12 +2,12 @@
 
 #pragma thumb off
 
-void func_02029e7c(Obj *a, s32 b) {
-    a->mUnk_30 = b;
+void func_02029e7c(Obj *obj, s32 bits) {
+    obj->mUnk_30 = bits;
 }
 
-s32 func_02029e68(Obj *a) {
-    if (a->mUnk_28 & 1) {
+s32 func_02029e68(Obj *obj) {
+    if (obj->mUnk_28 & 1) {
         return 1;
     }
     return 0;
