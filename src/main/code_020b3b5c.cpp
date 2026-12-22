@@ -5,6 +5,8 @@
 #include "code_020cf220.h"
 
 #pragma thumb on
+static u32 data_020f4fe0[2];
+
 #pragma optimization_level 0
 
 Unk020b4408 *func_020b446c(Unk020b4408 *a) {
@@ -192,7 +194,7 @@ s32 func_020b4130(Unk020b4178 *a, Unk020b3d7c *b) {
     s32 c;
     s32 d;
     c = func_020b2f34(a, b, 0, 1);
-    d = func_020b2d58(data_020f4fd8, b->mUnk_20 + c, &data_020f4fe0, 4);
+    d = func_020b2d58(data_020f4fd8, b->mUnk_20 + c, data_020f4fe0, 4);
     if (d == 0) {
         return 4;
     }

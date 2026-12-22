@@ -5,26 +5,26 @@ void func_020c9098(void);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void func_020c90ac(void);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
-extern SNDSharedWork *SNDi_SharedWork;
 void DC_FlushRange(const void *startAddr, u32 nBytes);
-extern AlarmCallbackInfo sCallbackTable[8];
-extern SNDCommand *sFreeList;
-extern u32 sFinishedTag;
-extern SNDCommand *sReserveList;
-extern SNDCommand *sFreeListEnd;
-extern SNDCommand *sReserveListEnd;
 void OS_SpinWait(u32 a);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 
-static s32 sWaitingCommandListQueue;
-static s32 sWaitingCommandListCount;
-static s32 sWaitingCommandListQueueWrite;
+SNDCommand *sFreeListEnd;
 static u32 sCurrentTag;
+static u32 sFinishedTag;
+SNDCommand *sReserveList;
+SNDCommand *sFreeList;
+static SNDCommand *sReserveListEnd;
+static s32 sWaitingCommandListQueue;
+static s32 sWaitingCommandListQueueWrite;
+static s32 sWaitingCommandListCount;
 static SNDCommand *sWaitingCommandListQueueRead[9];
 static SNDSharedWork sSharedWork __attribute__((aligned(32)));
 static SNDCommand sCommandArray[256];
+extern AlarmCallbackInfo sCallbackTable[8];
+extern SNDSharedWork *SNDi_SharedWork;
 static const u8 VolumeTable[724] = {
     0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
     0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,

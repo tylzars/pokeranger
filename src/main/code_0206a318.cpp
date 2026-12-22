@@ -2,6 +2,8 @@
 
 #pragma thumb off
 
+static s32 data_020e846c = 1;
+
 Unk0206a318B *func_0206a318(Unk0206a318 *p) {
     u32 i;
     u32 n = p->mUnk_1a;

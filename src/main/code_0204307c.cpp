@@ -22,6 +22,8 @@
 
 #pragma thumb on
 
+static s32 data_020e6968[14] = {0, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+
 void UnkStruct_020346f0::func_02043764(s32 b) {
     s32 c;
     s32 d;

@@ -69,7 +69,7 @@ Unk02048accD::Unk02048accD() {
     mUnk_00.mUnk_04 = 7;
     mUnk_08 = 0;
     data_020f44d0 = (Unk020f44d0 *) this;
-    func_020b46d8(&f, data_020e6ff4);
+    func_020b46d8(&f, "map/gene_csv");
     mUnk_08 = (u8 *) func_020b20e8(func_020b4554(&f) * (this != 0 ? 1 : 1));
     func_020b44a0(&f, mUnk_08, 0);
     DC_FlushRange(mUnk_08, func_020b4554(&f));
@@ -77,8 +77,8 @@ Unk02048accD::Unk02048accD() {
     q = mUnk_08;
     func_020b5124(&g);
     func_020b5148(&g, q, n);
-    mUnk_0c = (Unk02048accK *) func_020b4fb0(&g, data_020e7004);
-    mUnk_10 = (Unk02048accL *) func_020b4fb0(&g, data_020e7010);
+    mUnk_0c = (Unk02048accK *) func_020b4fb0(&g, "genelist");
+    mUnk_10 = (Unk02048accL *) func_020b4fb0(&g, "SCORE");
     if (func_020566ac_inline(&f) != 0) {
         FS_CloseFile(&f);
     }

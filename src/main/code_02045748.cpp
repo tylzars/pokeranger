@@ -53,7 +53,7 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *b, s32 c)
     if (c == 0) {
         c = b->vfunc_4();
     }
-    mUnk_00 = (Unk02045748D *) func_02045984(c);
+    mUnk_00 = func_02045984(c);
     mUnk_65 = mUnk_00->mUnk_02;
     mUnk_65 |= 0x40;
     if (mUnk_00 == 0) {

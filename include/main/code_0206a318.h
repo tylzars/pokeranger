@@ -60,8 +60,6 @@ typedef struct Unk0206a318C {
     /* 04 */ s32 mUnk_04;
 } Unk0206a318C;
 
-extern s32 data_020e846c;
-
 Unk0206a318B *func_0206a318(Unk0206a318 *p);
 void func_0206ee10(Unk0206a318C *p, s32 q);
 void func_0206f048(Unk0206a318C *p, Unk0206a318B *q);

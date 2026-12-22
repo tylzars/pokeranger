@@ -25,7 +25,7 @@ Unk02048accF::Unk02048accF() {
     Unk020b4f84 *p;
     mUnk_e4 = 0;
     data_020f471c = this;
-    func_020b46d8(&f, data_020e84bc);
+    func_020b46d8(&f, "ef/effect_sequence_csv.dat");
     mUnk_e4 = func_020b20e8(func_0206f56c_inline(&f, 1));
     func_020b44a0(&f, mUnk_e4, 0);
     p = (Unk020b4f84 *) ::operator new(60);

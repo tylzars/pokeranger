@@ -8,8 +8,4 @@ struct Unk020b45b8 {
     /* 0x44 */ u32 mUnk_44_0 : 1;
 };
 
-extern char data_020f1134[];
-extern char data_020f113c[];
-extern char data_020f1144[];
-
 u32 func_020b45b8(FSFile *a, const char *b, ...);

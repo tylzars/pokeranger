@@ -7,15 +7,22 @@
 
 struct Unk02045748C {
     /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u8 pad_02[6];
+    /* 0x02 */ u8 pad_02[2];
+    /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ s32 mUnk_08;
+};
+
+struct Unk02045748E {
+    /* 0x00 */ s32 mUnk_00;
+    /* 0x04 */ s32 mUnk_04;
 };
 
 struct Unk02045748D {
     /* 0x00 */ u16 mUnk_00;
     /* 0x02 */ u8 mUnk_02;
     /* 0x03 */ u8 pad_03[5];
-    /* 0x08 */ Unk02045748C *mUnk_08;
+    /* 0x08 */ const Unk02045748C *mUnk_08;
+    /* 0x0c */ Unk02045748E *mUnk_0c;
 };
 
 struct Unk02045748B {
@@ -40,7 +47,7 @@ struct Unk02045748 {
         return func_02044af8(a);
     }
 
-    /* 0x000 */ Unk02045748D *mUnk_00;
+    /* 0x000 */ const Unk02045748D *mUnk_00;
     /* 0x004 */ UnkStruct_020346f0 *mUnk_04;
     /* 0x008 */ Billboard *mUnk_08[10];
     /* 0x030 */ u8 *mUnk_30[2][4];

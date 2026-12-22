@@ -8,6 +8,10 @@
 
 #pragma thumb off
 
+static const s16 data_020de478[8] = {
+    0x0400, 0x0800, 0x0000, 0x1000, 0x1400, 0x1400, 0x1400, 0x0000,
+};
+
 static inline void func_02067f04_inline(s32 a, s32 b) {
     reg_G3_TEXCOORD = (u16) (s16) (a >> 8) | ((u16) (s16) (b >> 8) << 16);
 }

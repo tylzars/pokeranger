@@ -72,8 +72,6 @@ struct Unk020b4408 {
     /* 0a */ u8 mUnk_0a;
 };
 
-extern u32 data_020f4fe0;
-
 extern "C" {
 u32 GetCRC16(u32 a, void *b, u32 c);
 }

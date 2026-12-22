@@ -365,12 +365,12 @@ s32 func_020b33e8(Unk020b4178 *a, Unk02001c50B *b) {
     if (b->mUnk_00[0] != 0) {
         func_020b2e8c(a, a->mUnk_0c, b->mUnk_00, 8);
     } else {
-        func_020b2e8c(a, a->mUnk_0c, data_020f1124, 8);
+        func_020b2e8c(a, a->mUnk_0c, "HSN a00 ", 8);
     }
     if (b->mUnk_08[0] != 0) {
         func_020b2e8c(a, a->mUnk_2c, b->mUnk_08, 4);
     } else {
-        func_020b2e8c(a, a->mUnk_2c, data_020f1130, 4);
+        func_020b2e8c(a, a->mUnk_2c, "", 4);
     }
     a->mUnk_00 = b->mUnk_10;
     x = a->mUnk_00 * 48 + 32;

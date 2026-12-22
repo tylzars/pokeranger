@@ -229,7 +229,7 @@ u8 *func_020d4738(double a, u8 *b, Unk020d4de0 c) {
     func_020d5ef4(&d, a, &f);
     if (fabs(a) == 0.0) {
         p = b - 6;
-        func_020d59ac((char *) p, data_020f14dc);
+        func_020d59ac((char *) p, "0x0p0");
         return p;
     }
     if (f.mUnk_05[0] == 'I') {

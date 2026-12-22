@@ -7934,11 +7934,11 @@ data_020eda0c kind:data(any) addr:0x020eda0c
 _ZTI13MessageWindow kind:data(any) addr:0x020eda20 weak
 data_020eda40 kind:data(any) addr:0x020eda40 local
 data_020eda80 kind:data(any) addr:0x020eda80 local
-@4561 kind:data(any) addr:0x020edb90 local
-@4562 kind:data(any) addr:0x020edbac local
-@5125 kind:data(any) addr:0x020edbc8 local
-@5430 kind:data(any) addr:0x020edbe0 local
-@5431 kind:data(any) addr:0x020edbf4 local
+@4520 kind:data(any) addr:0x020edb90 local
+@4521 kind:data(any) addr:0x020edbac local
+@5084 kind:data(any) addr:0x020edbc8 local
+@5389 kind:data(any) addr:0x020edbe0 local
+@5390 kind:data(any) addr:0x020edbf4 local
 data_020edc08 kind:data(any) addr:0x020edc08
 data_020edc34 kind:data(any) addr:0x020edc34
 data_020edc3c kind:data(any) addr:0x020edc3c
@@ -8491,6 +8491,7 @@ data_020f1130 kind:data(any) addr:0x020f1130
 data_020f1134 kind:data(any) addr:0x020f1134
 data_020f113c kind:data(any) addr:0x020f113c
 data_020f1144 kind:data(any) addr:0x020f1144
+data_020f114c kind:data(any) addr:0x020f114c
 data_020f1154 kind:data(any) addr:0x020f1154
 data_020f1164 kind:data(any) addr:0x020f1164
 data_020f1174 kind:data(any) addr:0x020f1174

@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-extern s32 data_020dd8ec[];
+struct Unk02045748D;
 
-s32 *func_020459f0();
+const Unk02045748D *func_020459f0();

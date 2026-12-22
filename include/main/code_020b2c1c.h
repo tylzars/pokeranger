@@ -14,9 +14,6 @@ struct Unk02001c50B {
     /* 10 */ u32 mUnk_10;
 };
 
-extern char data_020f1124[8];
-extern char data_020f1130[4];
-
 typedef struct Unk020f4fd8 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u16 mUnk_04;

@@ -175,8 +175,6 @@ void func_020965e8(Unk02096248 *a, u8 b, u8 c);
 void func_020965f8(Unk02096248 *a, u8 b, u8 c);
 void func_02096608(Unk02096248 *a, u8 b, u8 c, u8 d);
 
-extern u32 data_020de548[];
-
 void func_020962e4(Unk02096248 *a, s32 b);
 
 void func_02096418(Unk02096248 *a, s32 b);

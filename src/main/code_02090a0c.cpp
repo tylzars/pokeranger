@@ -5,6 +5,13 @@
 
 #pragma thumb off
 
+static const s32 data_020de4a0[4] = {
+    0x1800,
+    0x2000,
+    0x3000,
+    0x8000,
+};
+
 Unk02090a0c *func_02090c04(Unk02090a0c *a, s32 b) {
     a->mUnk_31 = 16;
     a->mUnk_33 = 0;

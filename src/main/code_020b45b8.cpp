@@ -6,6 +6,8 @@
 #include "main/code_020d580c.h"
 #include "main/code_020d59ac.h"
 
+static char data_020f1134[] = ".cat";
+
 #pragma thumb on
 #pragma optimization_level 0
 
@@ -36,13 +38,13 @@ u32 func_020b45b8(FSFile *a, const char *b, ...) {
         if (*&(e = FS_OpenFile(a, c)) != 0) {
             ((Unk020b45b8 *) a)->mUnk_44_0 = 1;
         } else {
-            func_020d59ac((char *) d, data_020f113c);
+            func_020d59ac((char *) d, ".dat");
             if (*&(e = FS_OpenFile(a, c)) != 0) {
                 ((Unk020b45b8 *) a)->mUnk_44_0 = 0;
             }
         }
     } else {
-        if (func_020d580c((char *) d, data_020f1134) == 0 || func_020d580c((char *) d, data_020f1144) == 0) {
+        if (func_020d580c((char *) d, data_020f1134) == 0 || func_020d580c((char *) d, ".usc") == 0) {
             ((Unk020b45b8 *) a)->mUnk_44_0 = 1;
         } else {
             ((Unk020b45b8 *) a)->mUnk_44_0 = 0;

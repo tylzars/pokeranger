@@ -138,6 +138,10 @@ void SND_DestroyWaveArc(SNDWaveArc *waveArc);
 void SND_DestroyBank(SNDBankData *bank);
 void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc);
 
+extern SNDCommand *sFreeList;
+extern SNDCommand *sReserveList;
+extern SNDCommand *sFreeListEnd;
+
 #ifdef __cplusplus
 }
 #endif

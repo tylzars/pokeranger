@@ -24,8 +24,6 @@ struct Unk02090a0c {
     /* 33 */ u8 mUnk_33;
 };
 
-extern s32 data_020de4a0[];
-
 void func_02090a0c(Unk02090a0c *a, s32 b);
 
 struct Unk02090a0c;

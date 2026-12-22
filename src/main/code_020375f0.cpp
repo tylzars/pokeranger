@@ -11,6 +11,10 @@
 #include "main/code_0203ea1c.h"
 #include "main/code_020043d8.h"
 
+static const Unk020375f0A data_020dd88c[8] = {
+    {50, 15}, {52, 5}, {53, 5}, {74, 20}, {276, 20}, {75, 20}, {77, 15}, {0, 0},
+};
+
 void UnkStruct_020346f0::func_020375f0(Unk0206a318C *b, int c, Vec3 *d, Vec3 *e) {
     Unk0206a318C k;
     Unk0206a318C l;
@@ -80,7 +84,7 @@ void UnkStruct_020346f0::func_020375f0(Unk0206a318C *b, int c, Vec3 *d, Vec3 *e)
         for (; data_020dd88c[p].mUnk_00 != 0; p++) {
             q += data_020dd88c[p].mUnk_02;
             if (q >= r) {
-                c = ((Unk020375f0A *) data_020dd88c)[p].mUnk_00;
+                c = data_020dd88c[p].mUnk_00;
                 break;
             }
         }

@@ -38,10 +38,6 @@ public:
     virtual s32 vfunc_25();
 };
 
-extern char data_020e6ff4[];
-extern char data_020e7004[];
-extern char data_020e7010[];
-
 void func_0205611c(Unk02059db8I *a, Unk02003260A *b, s32 c);
 s32 func_020561bc(Unk02059db8I *a, s32 b);
 void func_020561ec(Unk02059db8I *a, Map *b);

@@ -8,5 +8,3 @@ struct Unk020375f0A {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
 };
-
-extern Unk020375f0A data_020dd88c[];

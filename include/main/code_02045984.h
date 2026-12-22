@@ -2,4 +2,6 @@
 
 #include "types.h"
 
-s32 *func_02045984(int a);
+struct Unk02045748D;
+
+const Unk02045748D *func_02045984(int a);

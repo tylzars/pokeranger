@@ -187,7 +187,7 @@ Unk02048accJ::Unk02048accJ() {
     mUnk_08.mUnk_00 = 0;
     mUnk_10 = 0;
     data_020f4718 = this;
-    func_020b46d8(&f, data_020e84a4);
+    func_020b46d8(&f, "ef/effect_anim_csv.dat");
     mUnk_10 = func_020b20e8(func_0206f130_inline(&f, 1));
     func_020b44a0(&f, mUnk_10, 0);
     p = (Unk020b4f84 *) ::operator new(60);

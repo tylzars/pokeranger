@@ -9,19 +9,10 @@ struct Unk020f18acB;
 
 struct Unk02014c24;
 
-extern s32 data_020f18a8;
-extern u8 data_020e50d8;
-extern u8 data_020e50dc;
-extern u8 data_020f18a4;
-extern u8 data_020f18a0;
-extern u8 data_020f189c;
-
 struct Unk020dd284 {
     /* 0x0 */ u32 mUnk_00;
     /* 0x4 */ s32 mUnk_04;
 };
-
-extern Unk020dd284 data_020dd284[13];
 
 struct Unk020dd264 {
     /* 0x00 */ const char *mUnk_00[8];

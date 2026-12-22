@@ -16,8 +16,6 @@ struct Unk020b0aa8B {
     /* 18 */ u8 pad_18[0x10];
 };
 
-extern u8 data_020df4b8[];
-
 s32 func_020b0aa8(u8 *a, s32 b, u8 *c);
 void func_020b0af4(void *a);
 void *func_020b0b00(u32 a);

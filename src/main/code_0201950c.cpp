@@ -27,6 +27,17 @@
 
 #pragma thumb on
 
+static u8 data_020f189c;
+static u8 data_020f18a4;
+static u8 data_020f18a0;
+static s32 data_020f18a8;
+static u8 data_020e50d8 = 1;
+static u8 data_020e50dc = 1;
+static const Unk020dd284 data_020dd284[13] = {
+    {13, 0x100e}, {12, 0x100d}, {11, 0x100c}, {10, 0x100b}, {9, 0x100a}, {8, 0x1007}, {7, 0x1006},
+    {6, 0x1005},  {5, 0x1004},  {4, 0x1003},  {3, 0x1002},  {1, 0x1001}, {0, 0},
+};
+
 static inline s32 func_02019ff8_inline(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
@@ -310,7 +321,7 @@ void func_020198a0(Unk020194b0 *a, s32 b) {
     a->mUnk_9dd = b;
 }
 
-static inline s32 func_0201984c_inline2(Unk020194b0 *a, s32 i, Unk020dd284 *const p) {
+static inline s32 func_0201984c_inline2(Unk020194b0 *a, s32 i, const Unk020dd284 *const p) {
     return (p[i].mUnk_04 > 0x1000) ? (a->mUnk_7cc[p[i].mUnk_04 - 0x1000].mUnk_01 != 0) : 0;
 }
 

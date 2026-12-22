@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-s32 *func_02045984(int a) {
+const Unk02045748D *func_02045984(int a) {
     if (a == 0x77) {
         return func_020459f0();
     }

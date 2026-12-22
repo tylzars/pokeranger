@@ -20,6 +20,10 @@
 #include "main/code_020b132c.h"
 #include "code_020c80ec.h"
 
+static const s32 data_020df228[10] = {
+    0x0, 0x77, 0x78, 0x79, 0x148, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f,
+};
+
 s32 func_020a3b44(UnkStruct_020a2fb4 *p) {
     s32 a = p->mUnk_34[p->mUnk_28--];
     s32 b = p->mUnk_34[p->mUnk_28--];

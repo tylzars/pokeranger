@@ -151,4 +151,3 @@ struct UnkStruct_020a2fb4 {
 };
 
 extern s16 data_020df688[];
-extern s32 data_020df228[];

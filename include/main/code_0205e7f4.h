@@ -34,9 +34,6 @@ struct Unk0205e7f4 {
     /* 1c */ Unk0205e7f4B *mUnk_1c;
 };
 
-extern u8 data_020ddcf4[];
-extern u8 data_020ddcfc[];
-
 void func_0205e7f4(Unk0205e7f4 *a);
 void func_0205e9fc(Unk0205e7f4 *a);
 void func_0205eab0(Unk0205e7f4 *a);
