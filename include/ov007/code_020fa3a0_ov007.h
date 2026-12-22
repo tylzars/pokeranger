@@ -84,7 +84,7 @@ public:
     /* 32a0 */ u8 mUnk_32a0[0x800];
     /* 3aa0 */ void *mUnk_3aa0;
     /* 3aa4 */ Bg mUnk_3aa4;
-    /* 3acc */ Unk02048accA mUnk_3acc;
+    /* 3acc */ Unk02006e80 mUnk_3acc;
     /* 90d4 */ DistselectPlayer mUnk_90d4;
     /* 93c4 */ DistselectPlayer mUnk_93c4;
     /* 96b4 */ UnkStruct_0208eebc mUnk_96b4;

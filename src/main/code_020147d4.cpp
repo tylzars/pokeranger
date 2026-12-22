@@ -967,7 +967,7 @@ Unk020f1898 *func_020147d4(Unk020f1898 *a) {
         func_020b5124(&g);
         func_020b5148(&g, p, s);
     }
-    a->mUnk_0c = (s32) func_020b4fb0(&g, data_020e50cc);
+    a->mUnk_0c = (Unk02003260L *) func_020b4fb0(&g, data_020e50cc);
     if (func_020147d4_inline2(&h)) {
         FS_CloseFile(&h);
     }

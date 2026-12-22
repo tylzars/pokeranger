@@ -337,7 +337,6 @@ Unk02003260A *func_02003758(CharacterMgr *a, s32 b) {
     Unk02003260G *p;
     s32 i;
     Unk02003260A *q;
-    u32 o;
 
     if (b == -1) {
         return 0;
@@ -366,9 +365,8 @@ Unk02003260A *func_02003758(CharacterMgr *a, s32 b) {
         }
         return q;
     }
-    o = b * 8;
-    if (func_02007818((Unk02003260G *) ((u8 *) a->mUnk_10 + o)) != 0) {
-        p = (Unk02003260G *) ((u8 *) a->mUnk_10 + o);
+    if (func_02007818(&a->mUnk_10[b]) != 0) {
+        p = &a->mUnk_10[b];
         if (func_02007818(p) != 0) {
             return p->mUnk_00;
         }
@@ -379,16 +377,13 @@ Unk02003260A *func_02003758(CharacterMgr *a, s32 b) {
 
 static inline Unk02003260C *func_02003674_inline(Vec3 *c) {
     MapMgr *m;
-    Unk02003260C **v1;
     s32 i;
 
     m = data_020f44bc;
     for (i = 0; i < 4; i++) {
-        u8 *q = (u8 *) m + i * 4;
-        v1 = (Unk02003260C **) (q + 0x6f1c);
-        if (*(Unk02003260C **) (q + 0x6f1c) != 0) {
-            if ((*(Unk02003260C **) (q + 0x6f1c))->vfunc_34(c) != 0) {
-                return *v1;
+        if (m->mUnk_6f1c[i] != 0) {
+            if (m->mUnk_6f1c[i]->vfunc_34(c) != 0) {
+                return m->mUnk_6f1c[i];
             }
         }
     }
@@ -419,7 +414,7 @@ s32 func_02003674(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_2c = -1;
             s.mUnk_18 = *c;
             s.mUnk_24 = 0;
-            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player((Unk02003260D *) &s, o);
+            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&s, o);
             if (h != 0) {
                 r->mUnk_478 = h;
             }
@@ -434,7 +429,7 @@ s32 func_02003568(CharacterMgr *a, u32 b) {
     u32 i;
     Unk02003260A *q;
     u32 j;
-    u8 *v1;
+    Unk02003260A *v1;
 
     if (b >= 0x4000) {
         u32 v2 = (u16) b;
@@ -444,9 +439,9 @@ s32 func_02003568(CharacterMgr *a, u32 b) {
                 return i;
             }
         }
-        v1 = (u8 *) a->mUnk_08;
+        v1 = a->mUnk_08;
         for (j = 0; j < a->mUnk_04; j++) {
-            q = (Unk02003260A *) (v1 + j * 0x920);
+            q = &v1[j];
             if (q->mUnk_04 != 0 && q->vfunc_08() == 2 && v2 == q->mUnk_478) {
                 return func_02003810(a, (s32) q);
             }
@@ -458,9 +453,9 @@ s32 func_02003568(CharacterMgr *a, u32 b) {
                 return i;
             }
         }
-        v1 = (u8 *) a->mUnk_08;
+        v1 = a->mUnk_08;
         for (j = 0; j < a->mUnk_04; j++) {
-            q = (Unk02003260A *) (v1 + j * 0x920);
+            q = &v1[j];
             if (q->mUnk_04 != 0 && q->vfunc_08() == 2 && b == (u32) q->vfunc_10()) {
                 return func_02003810(a, (s32) q);
             }
@@ -474,7 +469,7 @@ s32 func_0200345c(CharacterMgr *a, u32 b) {
     u32 i;
     Unk02003260A *q;
     u32 j;
-    u8 *v1;
+    Unk02003260A *v1;
 
     if (b >= 0x4000) {
         u32 v2 = (u16) b;
@@ -484,9 +479,9 @@ s32 func_0200345c(CharacterMgr *a, u32 b) {
                 return i;
             }
         }
-        v1 = (u8 *) a->mUnk_08;
+        v1 = a->mUnk_08;
         for (j = 0; j < a->mUnk_04; j++) {
-            q = (Unk02003260A *) (v1 + j * 0x920);
+            q = &v1[j];
             if (q->mUnk_04 != 0 && q->vfunc_08() == 5 && v2 == q->mUnk_478) {
                 return func_02003810(a, (s32) q);
             }
@@ -498,9 +493,9 @@ s32 func_0200345c(CharacterMgr *a, u32 b) {
                 return i;
             }
         }
-        v1 = (u8 *) a->mUnk_08;
+        v1 = a->mUnk_08;
         for (j = 0; j < a->mUnk_04; j++) {
-            q = (Unk02003260A *) (v1 + j * 0x920);
+            q = &v1[j];
             if (q->mUnk_04 != 0 && q->vfunc_08() == 5 && b == (u32) q->vfunc_10()) {
                 return func_02003810(a, (s32) q);
             }
@@ -515,7 +510,7 @@ s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d) {
         s32 v2 = d << 9;
         Unk02003260G *p = a->mUnk_10;
         u32 i;
-        u8 *v3;
+        Unk02003260A *v3;
         u32 j;
         Unk02003260A *q;
 
@@ -531,9 +526,9 @@ s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d) {
                 }
             }
         }
-        v3 = (u8 *) a->mUnk_08;
+        v3 = a->mUnk_08;
         for (j = 0; j < a->mUnk_04; j++) {
-            q = (Unk02003260A *) (v3 + j * 0x920);
+            q = &v3[j];
             if (q->mUnk_04 != 0 && q->vfunc_08() == 5 && v1 == q->mUnk_478) {
                 Vec3 v;
                 Vec3 w;
@@ -549,7 +544,7 @@ s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d) {
         s32 v2 = d << 9;
         Unk02003260G *p = a->mUnk_10;
         u32 i;
-        u8 *v3;
+        Unk02003260A *v3;
         u32 j;
         Unk02003260A *q;
 
@@ -565,9 +560,9 @@ s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d) {
                 }
             }
         }
-        v3 = (u8 *) a->mUnk_08;
+        v3 = a->mUnk_08;
         for (j = 0; j < a->mUnk_04; j++) {
-            q = (Unk02003260A *) (v3 + j * 0x920);
+            q = &v3[j];
             if (q->mUnk_04 != 0 && q->vfunc_08() == 5 && b == (u32) q->vfunc_10()) {
                 Vec3 v;
                 Vec3 w;

@@ -95,10 +95,10 @@ void UnkStruct_02007bc4::func_0200d250() {
         s32 playStep;
         soundId = playStep = 0;
         if (mUnk_5f0 != 62) {
-            s32 prevFrame = mUnk_68c.mUnk_10 << 12;
-            s32 frame = mUnk_68c.mUnk_0e << 12;
+            s32 prevFrame = mUnk_68c.mPrevFrameIndex << 12;
+            s32 frame = mUnk_68c.mFrameIndex << 12;
             s32 motion = mUnk_67c;
-            s32 playRate = mUnk_68c.mUnk_14;
+            s32 playRate = mUnk_68c.mPlayRate;
             if (motion == 3) {
                 if (PassesFrame(prevFrame, frame, playRate, 0x9000) != 0 ||
                     PassesFrame(prevFrame, frame, playRate, 0x1d000) != 0) {

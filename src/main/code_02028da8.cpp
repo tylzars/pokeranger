@@ -32,13 +32,13 @@ static inline s32 func_02028e28_inline(FSFile *f) {
 
 void UnkStruct_0202914c::func_02029268() {
     if (mUnk_00 == 0) {
-        mUnk_00 = func_02006e80((Unk02006e80 *) data_020f1888);
+        mUnk_00 = func_02006e80(data_020f1888);
     }
 }
 
 void UnkStruct_0202914c::func_0202924c() {
     if (mUnk_00 != 0) {
-        func_02006dbc(data_020f1888, (Unk02006dbc *) mUnk_00);
+        func_02006dbc(data_020f1888, mUnk_00);
         mUnk_00 = 0;
     }
 }

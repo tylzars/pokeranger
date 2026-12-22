@@ -286,7 +286,7 @@ Unk02059db8 *func_0205b184(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8B *c, Map
                         o->mUnk_418 |= 0x1000000;
                     }
                     if ((c->mUnk_12 & 4) != 0) {
-                        o->mUnk_2fc = 1;
+                        o->mUnk_2fc.mUnk_00 = 1;
                     }
                     if ((c->mUnk_12 & 0x100) != 0) {
                         o->mUnk_418 |= 0x200000;
@@ -657,7 +657,7 @@ Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c) {
                 func_02002770(data_020f1884, o, f);
             }
             if ((g & 4) != 0) {
-                o->mUnk_2fc = 1;
+                o->mUnk_2fc.mUnk_00 = 1;
             }
             if ((g & 0x100) != 0) {
                 o->mUnk_418 |= 0x200000;

@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void func_02005450(Unk02005450 *a, Unk02007048B **b, s32 c, s32 d) {
+void func_02005450(Billboard *a, Unk02007048B **b, s32 c, s32 d) {
     u32 e = 0;
     u32 f = 0;
     s32 g;

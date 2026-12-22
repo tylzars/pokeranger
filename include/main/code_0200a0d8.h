@@ -2,4 +2,5 @@
 
 #include "types.h"
 
-extern u32 *data_020f1888;
+struct Unk02006e80;
+extern Unk02006e80 *data_020f1888;

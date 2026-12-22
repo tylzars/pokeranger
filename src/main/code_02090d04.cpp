@@ -85,7 +85,7 @@ Vec3 func_02090f98(Yakumono *a, UnkStruct_020346f0 *b) {
     for (i = 0; i < 8; i++) {
         a->mUnk_6a0[i] = (Unk02007048B *) b->func_02005400(data_020eba74[i]);
     }
-    a->mUnk_5c0 = func_02006e10((Unk02006e80 *) data_020f1888, a->mUnk_6a0[0]);
+    a->mUnk_5c0 = func_02006e10(data_020f1888, a->mUnk_6a0[0]);
     func_02006fc8(a->mUnk_5c0, 0x7fff);
     func_020b1468(&t, 0x10000, 0x10000, 0x1000);
     w = a->mUnk_5c0;
@@ -132,7 +132,7 @@ void func_02090eb8(Yakumono *a, Character *b) {
 
 void func_02090e88(Yakumono *a) {
     if (a->mUnk_5c0 != 0) {
-        func_02006dbc(data_020f1888, (Unk02006dbc *) a->mUnk_5c0);
+        func_02006dbc(data_020f1888, a->mUnk_5c0);
         a->mUnk_5c0 = 0;
     }
 }

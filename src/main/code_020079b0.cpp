@@ -5,10 +5,10 @@ void func_020079b0(Unk020079b0 *anim) {
     anim->mIsDirectionSet = FALSE;
     anim->mAnimId = -1;
     anim->mPrevAnimId = -1;
-    anim->mUnk_0e = 0;
-    anim->mUnk_10 = 0;
-    anim->mUnk_14 = 0x1000;
-    anim->mUnk_18 = 0;
+    anim->mFrameIndex = 0;
+    anim->mPrevFrameIndex = 0;
+    anim->mPlayRate = 0x1000;
+    anim->mFrameFraction = 0;
     anim->mAngle = 0;
     anim->mDirectionMode = 0;
     anim->mUnk_24 = 0;

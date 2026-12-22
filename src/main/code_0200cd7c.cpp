@@ -26,7 +26,7 @@ void UnkStruct_02007bc4::func_0200d140() {
         } else if (vfunc_18c() != 255) {
             c = 0;
         } else {
-            Vec3 *q = (Vec3 *) &mUnk_390;
+            Vec3 *q = &mUnk_390;
             v = *q;
             w = *vfunc_130();
             func_020b141c(&v, &w);
@@ -116,7 +116,7 @@ void func_0200cd7c(UnkStruct_02007bc4 *a) {
         if (a->mUnk_564 == 0) {
             u8 c = a->mUnk_612;
             v = *a->vfunc_130();
-            Vec3 *q = (Vec3 *) &a->mUnk_390;
+            Vec3 *q = &a->mUnk_390;
             w = *q;
             func_020b141c(&v, &w);
             if (func_020b126c(&v) > 1024) {

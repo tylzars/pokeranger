@@ -153,9 +153,9 @@ void UnkStruct_02007bc4::func_0200a03c() {
     if (mUnk_48c == 2 && mUnk_5f0 == 1 && ((UnkStruct_020346f0 *) this)->func_020043d8() == 0) {
         return;
     }
-    func_0200783c((Unk0200783c *) ((u8 *) this + 0x68c));
+    func_0200783c(&mUnk_68c);
     if (mUnk_6b8.mBillboard != 0) {
-        func_0200783c((Unk0200783c *) &mUnk_6b8);
+        func_0200783c(&mUnk_6b8);
     }
     mUnk_680 = mUnk_67c;
 }
@@ -191,17 +191,17 @@ void func_02009b68(Unk02003260A *a) {
             } else if ((u32) (c - 34) > 1) {
                 v.y = 0;
             } else {
-                func_020b144c(&v, (Vec3 *) &a->mUnk_738);
+                func_020b144c(&v, &a->mUnk_738);
             }
-            s32 d = VEC_Mag((Vec3 *) &a->mUnk_744);
+            s32 d = VEC_Mag(&a->mUnk_744);
             if (d > 0) {
                 s32 i = d - 0x200;
                 if (i < 0) {
                     i = 0;
                 }
-                func_020b12fc((Vec3 *) &a->mUnk_744, i);
+                func_020b12fc(&a->mUnk_744, i);
                 if (i > 0) {
-                    func_020b1434(&v, (Vec3 *) &a->mUnk_744);
+                    func_020b1434(&v, &a->mUnk_744);
                 }
             }
             func_02009b68_inline7(a, v);
@@ -209,7 +209,7 @@ void func_02009b68(Unk02003260A *a) {
         if (a->mUnk_464 != 0) {
             return;
         }
-        Vec3 *q = (Vec3 *) &a->mUnk_390;
+        Vec3 *q = &a->mUnk_390;
         Vec3 p8;
         p8 = *q;
         func_02009b68_inline6(&p8, *a->vfunc_130());
@@ -237,10 +237,10 @@ void func_02009b68(Unk02003260A *a) {
             a->mUnk_55e = 120;
             return;
         }
-        if (*(u16 *) &a->mUnk_55e != 0) {
-            *(u16 *) &a->mUnk_55e = *(u16 *) &a->mUnk_55e - 1;
+        if (a->mUnk_55e != 0) {
+            a->mUnk_55e = a->mUnk_55e - 1;
         }
-        if (*(u16 *) &a->mUnk_55e != 0) {
+        if (a->mUnk_55e != 0) {
             return;
         }
         Unk02009b68E n = (Unk02009b68E) a->mUnk_5f0;
@@ -326,11 +326,11 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
                 func_020b144c(&f, &p1);
                 break;
             }
-            Vec3 p2 = *(Vec3 *) &a->mUnk_314;
+            Vec3 p2 = a->mUnk_2fc.mUnk_18;
             e = p2;
             Unk01ffc46cA p3 = func_01ffc46c(&a->mUnk_2fc);
             l = p3;
-            Vec3 p4 = *(Vec3 *) &a->mUnk_32c;
+            Vec3 p4 = a->mUnk_2fc.mUnk_30;
             m = p4;
             Vec3 p5;
             p5 = e;
@@ -476,9 +476,9 @@ void UnkStruct_02007bc4::func_020090d8() {
         return;
     }
     p = vfunc_130();
-    mUnk_390 = p->x;
-    mUnk_394 = p->y;
-    mUnk_398 = p->z;
+    mUnk_390.x = p->x;
+    mUnk_390.y = p->y;
+    mUnk_390.z = p->z;
     Vec3 b = *vfunc_130();
     Vec3 c = func_01ff91f0(this);
     Vec3 d = c;

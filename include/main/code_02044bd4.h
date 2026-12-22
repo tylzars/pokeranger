@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct Unk02006dbc;
-
 class UnkStruct_020346f0;
 struct Billboard;
 
@@ -34,7 +32,7 @@ struct SegmentAnimator {
 struct Unk02044bd4 {
     /* 00 */ SegmentChainData *mUnk_00;
     /* 04 */ UnkStruct_020346f0 *mUnk_04;
-    /* 08 */ struct Unk02006dbc *mBillboards[22];
+    /* 08 */ struct Billboard *mBillboards[22];
     /* 60 */ s32 mUnk_60;
     /* 64 */ u8 mTrailHead;
     /* 65 */ u8 mUnk_65;

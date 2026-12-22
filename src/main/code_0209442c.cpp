@@ -181,12 +181,11 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         }
     }
     if (d != 0) {
-        if (func_020054e0((Unk0206450cB *) &mUnk_45c, d, (Unk020054e0B *) data_020de4b0, 19, func_020023fc()) == 0) {
-            func_020054e0((Unk0206450cB *) &mUnk_45c, "kanban.dat", (Unk020054e0B *) data_020de4b0, 19,
-                          func_020023fc());
+        if (func_020054e0((Unk0206450cB *) &mUnk_45c, d, data_020de4b0, 19, func_020023fc()) == 0) {
+            func_020054e0((Unk0206450cB *) &mUnk_45c, "kanban.dat", data_020de4b0, 19, func_020023fc());
         }
         Unk02007048B **q = func_020023fc();
-        func_02005450((Unk02005450 *) (Billboard *) this, q, 19, 1);
+        func_02005450(this, q, 19, 1);
     } else {
         for (int i = 0; i < 19; i++) {
             mUnk_650[i] = 0;
@@ -318,7 +317,7 @@ Yakumono::~Yakumono() {
         }
     }
     if (mUnk_5c0 != 0) {
-        func_02006dbc(data_020f1888, (Unk02006dbc *) mUnk_5c0);
+        func_02006dbc(data_020f1888, mUnk_5c0);
     }
     Unk02044bd4 *p = mUnk_4f8;
     if (p != 0) {
@@ -329,7 +328,7 @@ Yakumono::~Yakumono() {
     }
     for (s32 i = 0; i < 3; i++) {
         if (mUnk_5c4[i] != 0) {
-            func_02006dbc(data_020f1888, (Unk02006dbc *) mUnk_5c4[i]);
+            func_02006dbc(data_020f1888, (Billboard *) mUnk_5c4[i]);
         }
     }
     r = func_02091160(this);

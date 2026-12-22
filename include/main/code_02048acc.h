@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_0201c184.h"
+#include "main/code_02006e80.h"
 #include "main/code_02003260.h"
 #include "main/code_020f4730.h"
 #include "main/code_020b2bfc.h"
@@ -24,14 +25,6 @@ struct Unk02048accH : public Unk020b2bfc {
         return ::operator new(a);
     }
     Unk02048accH();
-};
-
-struct Unk02048accA {
-    Unk02048accA();
-    ~Unk02048accA();
-
-    /* 0x00 */ u32 mUnk_00[2];
-    /* 0x08 */ Billboard mUnk_08[32];
 };
 
 struct Unk02048accB : public Unk020f4730 {

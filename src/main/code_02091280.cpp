@@ -266,7 +266,7 @@ s32 func_02091a38(Yakumono *a, s32 b) {
 void func_0209193c(Yakumono *a, s32 b) {
     if (a->mUnk_5c0 == 0) {
         if (a->mUnk_650[b] != 0) {
-            a->mUnk_5c0 = func_02006e10((Unk02006e80 *) data_020f1888, a->mUnk_650[b]);
+            a->mUnk_5c0 = func_02006e10(data_020f1888, a->mUnk_650[b]);
         }
     }
     if (a->mUnk_69c != 0) {

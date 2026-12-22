@@ -59,7 +59,7 @@ void func_02005530(Unk02003260A *a, s32 b) {
     }
 }
 
-s32 func_020054e0(Unk0206450cB *a, const void *b, Unk020054e0B *c, s32 d, Unk02007048B **e) {
+s32 func_020054e0(Unk0206450cB *a, const void *b, const Unk020054e0B *c, s32 d, Unk02007048B **e) {
     s32 i;
     if (a != 0) {
         func_02064440(a);

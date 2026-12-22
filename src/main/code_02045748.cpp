@@ -70,7 +70,7 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *b, s32 c)
     for (i = 0; i < mUnk_00->mUnk_00; i++) {
         u32 n;
         u32 k;
-        mUnk_08[i] = func_02006e80((Unk02006e80 *) data_020f1888);
+        mUnk_08[i] = func_02006e80(data_020f1888);
         func_02045748_inline(mUnk_08[i], &v);
         func_02045748_inline3(&mUnk_214[i], mUnk_08[i], &mUnk_30[mUnk_66][mUnk_00->mUnk_08[i].mUnk_00]);
         func_02045748_inline2(mUnk_214[i].mUnk_00, mUnk_00->mUnk_08[i].mUnk_08);
@@ -78,7 +78,7 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *b, s32 c)
         n = func_020459a4();
         func_02007960((Unk020079b0 *) &mUnk_214[i]);
         for (k = 0; k < n; k++) {
-            func_0200783c((Unk0200783c *) &mUnk_214[i]);
+            func_0200783c((Unk020079b0 *) &mUnk_214[i]);
         }
     }
     for (i = 0; i < 32; i++) {

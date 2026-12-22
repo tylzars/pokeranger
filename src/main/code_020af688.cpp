@@ -120,10 +120,9 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
         FS_CloseFile(&f);
     }
     if (s != 0) {
-        if (func_020054e0((Unk0206450cB *) &mUnk_45c, s, (Unk020054e0B *) data_020df250, 2,
-                          (Unk02007048B **) func_020023fc()) != 0) {
-            q = (Unk02007048B **) func_020023fc();
-            func_02005450((Unk02005450 *) (Billboard *) this, q, 2, 1);
+        if (func_020054e0((Unk0206450cB *) &mUnk_45c, s, data_020df250, 2, func_020023fc()) != 0) {
+            q = func_020023fc();
+            func_02005450(this, q, 2, 1);
         } else {
             goto l1;
         }

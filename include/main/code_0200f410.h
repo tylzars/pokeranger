@@ -29,7 +29,7 @@ typedef struct Unk020f18b4B {
     /* 14 */ Unk020f18b4C *mUnk_14;
     /* 18 */ u8 mUnk_18[0x4];
     /* 1c */ Unk02059db8B *mUnk_1c;
-    /* 20 */ u8 *mUnk_20;
+    /* 20 */ Unk02003260M *mUnk_20;
     /* 24 */ u8 mUnk_24[0x6];
     /* 2a */ u16 mUnk_2a;
     /* 2c */ u16 mUnk_2c;
@@ -75,25 +75,6 @@ extern u8 data_020e4e20[];
 extern u8 data_020e4fc4[];
 extern u8 data_020e4fdc[];
 extern u8 data_020e5004[];
-
-struct Unk0201233cB {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-};
-
-struct Unk0201233cA {
-    /* 0x00 */ u8 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ Unk0201233cB mUnk_0c;
-    /* 0x14 */ u8 mUnk_14;
-    /* 0x15 */ u8 mUnk_15;
-    /* 0x18 */ Vec3 mUnk_18;
-    /* 0x24 */ Vec3 mUnk_24;
-    /* 0x30 */ Vec3 mUnk_30;
-    /* 0x3c */ Unk0201233cB mUnk_3c;
-    /* 0x44 */ s32 mUnk_44;
-};
 
 s32 func_02012ac0(UnkStruct_02007bc4 *a);
 void func_02012c44(UnkStruct_02007bc4 *a);

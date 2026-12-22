@@ -309,11 +309,13 @@ struct Unk020155c8 {
     /* 0x18 */ s32 mUnk_18;
 };
 
+struct Unk02003260L;
+
 typedef struct Unk020f1898 {
     /* 00 */ void *mUnk_00;
     /* 04 */ void *mUnk_04;
     /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ Unk02003260L *mUnk_0c;
 } Unk020f1898;
 
 Unk020f1898 *func_020147d4(Unk020f1898 *a);

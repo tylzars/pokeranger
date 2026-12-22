@@ -11,7 +11,6 @@
 #include "main/code_0209b0fc.h"
 #include "main/code_020452a0.h"
 
-struct Unk02007048B;
 struct Billboard;
 struct Unk02007048B;
 class Unk02040018E;

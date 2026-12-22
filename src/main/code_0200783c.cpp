@@ -4,7 +4,7 @@
 
 enum PlayerOffset { PLAYER_OFFSET_ZERO };
 
-void func_0200783c(Unk0200783c *anim) {
+void func_0200783c(Unk020079b0 *anim) {
     s32 steps;
     s32 count;
     s32 i;

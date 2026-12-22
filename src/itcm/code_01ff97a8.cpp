@@ -41,7 +41,7 @@ static inline Unk01ff97a8A func_01ff97a8_inline2(UnkStruct_02007bc4 *a) {
 }
 
 extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
-    Unk02006dbc *p;
+    Billboard *p;
     Vec3 q;
     Unk0206a318C s;
     u8 c;
@@ -61,7 +61,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
     a->mUnk_8c |= 0x100;
     p = a->mUnk_6e0;
     if (p != 0) {
-        p->mUnk_9a = n2;
+        p->mUnk_8c.mUnk_0e = n2;
         p->mUnk_84 |= 0x100;
     }
     n3 = a->mUnk_40e;
@@ -110,8 +110,8 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
     a->mUnk_8c |= 0x100;
     p = a->mUnk_6e0;
     if (p != 0) {
-        p->mUnk_9c = n;
-        p->mUnk_98 = c;
+        p->mUnk_8c.mUnk_10 = n;
+        p->mUnk_8c.mUnk_0c = c;
         p->mUnk_84 |= 0x100;
     }
     q = *a->vfunc_130();

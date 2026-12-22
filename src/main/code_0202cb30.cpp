@@ -509,7 +509,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     if (a != 0) {
         g = (Billboard *) ((u8 *) a + 8);
     }
-    func_02005420((Unk0206450cB *) ((u8 *) a + 0x45c), g, t, (Unk020054e0B *) data_020dd80c, 16, f, 1);
+    func_02005420((Unk0206450cB *) ((u8 *) a + 0x45c), g, t, data_020dd80c, 16, f, 1);
     a->mUnk_4b8 = (Unk0203f27cB *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_00;
     func_02090a4c((Unk02090a0c *) &a->mUnk_520, (a->mUnk_4b8->mUnk_24->mUnk_02 << 9) / 2);
     a->mUnk_3e8 = a->mUnk_4b8->mBodyRadius << 9;
@@ -572,12 +572,12 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
             if (a->mMoveKind == 30) {
                 Unk02044bd4 *m = a->mUnk_498;
                 if (m->mUnk_00 != 0 && i <= m->mUnk_00->mUnk_00) {
-                    ((Unk02005450 *) m->mUnk_214[i].mUnk_00)->mUnk_84 |= 1;
+                    m->mUnk_214[i].mUnk_00->mUnk_84 |= 1;
                 }
             } else {
                 Unk02044bd4 *m = a->mUnk_498;
                 if (m->mUnk_00 != 0 && i <= m->mUnk_00->mUnk_00) {
-                    ((Unk02005450 *) m->mUnk_214[i].mUnk_00)->mUnk_84 &= ~1;
+                    m->mUnk_214[i].mUnk_00->mUnk_84 &= ~1;
                 }
             }
         }

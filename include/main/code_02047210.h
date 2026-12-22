@@ -23,15 +23,15 @@ struct Unk020700dc;
 
 class MapSnatch;
 
-inline Unk02048accA::Unk02048accA() {
+inline Unk02006e80::Unk02006e80() {
     s32 i;
     for (i = 0; i < 2; i++) {
         mUnk_00[i] = 0;
     }
-    data_020f1888 = mUnk_00;
+    data_020f1888 = this;
 }
 
-inline Unk02048accA::~Unk02048accA() {
+inline Unk02006e80::~Unk02006e80() {
     data_020f1888 = 0;
 }
 
@@ -1119,7 +1119,7 @@ public:
     void func_020486f4();
 
     /* 0x0004 */ Unk02048accH mUnk_04;
-    /* 0x000c */ Unk02048accA mUnk_0c;
+    /* 0x000c */ Unk02006e80 mUnk_0c;
     /* 0x5614 */ Unk02048accB mUnk_5614;
     /* 0x56b8 */ CharacterMgr mUnk_56b8;
     /* 0x5a08 */ Unk020f44cc mUnk_5a08;

@@ -118,7 +118,7 @@ void func_02059db8(Unk02059db8 *slot, Unk02059db8E *manager, Unk02040018E *map, 
                         character->mUnk_418 |= 0x1000000;
                     }
                     if ((slot->mUnk_04->mUnk_12 & 4) != 0) {
-                        character->mUnk_2fc = 1;
+                        character->mUnk_2fc.mUnk_00 = 1;
                     }
                     if ((slot->mUnk_04->mUnk_12 & 0x100) != 0) {
                         character->mUnk_418 |= 0x200000;

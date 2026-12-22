@@ -316,13 +316,13 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *a) {
         if (p->vfunc_08() == 2) {
             s32 i = p->vfunc_10();
             Unk020f18b4B *q = data_020f18b4->mUnk_134;
-            u8 *e;
+            Unk02003260M *e;
             if (q != 0) {
-                e = q->mUnk_20 + i * 24;
+                e = &q->mUnk_20[i];
             } else {
                 e = 0;
             }
-            n = ((u16 *) e)[6] << 9;
+            n = e->mUnk_0c << 9;
         }
         mUnk_18.x = mUnk_64;
         mUnk_18.y = mUnk_68;

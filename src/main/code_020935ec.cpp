@@ -344,7 +344,7 @@ void func_02093a2c(Yakumono *a) {
                 }
             }
             if (i < 3) {
-                p = func_02006e10((Unk02006e80 *) data_020f1888, a->mUnk_650[0]);
+                p = func_02006e10(data_020f1888, a->mUnk_650[0]);
                 a->mUnk_5c4[i] = (s32) p;
                 if (p != 0) {
                     s32 d;
