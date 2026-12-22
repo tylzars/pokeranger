@@ -965,7 +965,7 @@ struct Unk0204e0a4B {
 
 void func_0204e0a4(MapSnatch *a);
 
-#include "main/code_02027860.h"
+#include "main/code_02027124.h"
 
 Unk02003260A *func_0204e954(MapSnatch *a, s32 b, Vec3 *c, Unk02003260A *d);
 CaptureLine *func_0204ea54(MapSnatch *a);

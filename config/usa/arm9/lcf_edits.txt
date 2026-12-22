@@ -628,7 +628,7 @@ alias func_020021e8 _Z13func_020021e8Pvji 0
 alias func_02006dbc _Z13func_02006dbcPjP11Unk02006dbc 0
 alias func_02006f38 _Z13func_02006f38P9Billboard 0
 alias func_02007484 _Z13func_02007484Pvii 0
-alias func_0200752c _ZN5ZSortC1Ev 0
+alias func_0200752c _ZN5ZSortC2Ev 0
 alias func_02007574 _Z13func_02007574P11Unk020b6494 0
 alias func_0200783c _Z13func_0200783cP11Unk0200783c 0
 alias func_0201a3d8 _Z13func_0201a3d8P11Unk0201a5c8jj 0
@@ -719,7 +719,7 @@ alias func_020b7b10 _ZN18UnkStruct_020b7ac8D1Ev 0
 alias func_020b7b88 _Z13func_020b7b88iz 0
 alias func_020b7cb8 _Z13func_020b7cb8iz 0
 
-alias _ZN5ZSortC2Ev _ZN5ZSortC1Ev 0
+alias _ZN5ZSortC1Ev _ZN5ZSortC2Ev 0
 alias func_02002970 _ZN12MapFgmHandleD1Ev 0
 alias func_02006e80 _Z13func_02006e80P11Unk02006e80 0
 alias func_02007960 _Z13func_02007960P11Unk02007960 0
@@ -2546,8 +2546,8 @@ alias func_02027668 _Z13func_02027668P11CaptureLinePi 0
 alias func_020276ec _ZN12Unk02027124CD1Ev 0
 alias func_02027774 _ZN13CaptureEffectD1Ev 0
 alias func_020277a4 _ZN11CaptureLineD1Ev 0
-alias func_02027f94 _Z13func_02027f94P9LineFlash 0
-alias func_02027fa8 _Z13func_02027fa8P6Anchor 0
+alias func_02027f94 _ZN9LineFlashD1Ev 0
+alias func_02027fa8 _ZN6AnchorD1Ev 0
 alias func_02027fbc _Z13func_02027fbcP9Billboard 0
 alias func_02028004 _Z13func_02028004P6Anchor 0
 alias func_02028020 _Z13func_02028020P9LineFlash 0
