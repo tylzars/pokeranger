@@ -1,4 +1,5 @@
 #include "main/code_02045bc0.h"
+#include "main/code_02045a44.h"
 #include "main/code_02007bc4.h"
 #include "main/code_0200f410.h"
 #include "main/code_02045a9c.h"
@@ -6,25 +7,41 @@
 #include "main/code_02002e6c.h"
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
-#include "main/code_02045a44.h"
 #include "main/code_020147d4.h"
-#include "main/code_02046e3c.h"
 #include "main/code_02001afc.h"
 #include "main/code_02003260.h"
 #include "main/code_020b132c.h"
 #include "main/code_02007818.h"
 #include "main/code_02019288.h"
 #include "main/code_02001000.h"
-#include "main/code_02046000.h"
 #include "main/code_020194b0.h"
+
+#pragma thumb off
+
+static Unk02045a44A *data_020f44b4;
+
+TPTarget::~TPTarget() {
+    func_02046d9c((Unk02045a44B *) this, 0);
+}
+
+void func_02046d9c(Unk02045a44B *a, int b) {
+    if ((a->mUnk_0c & 1) > 0) {
+        if (b == 0) {
+            func_02045a44(data_020f44b4, a);
+        }
+    } else if (b != 0) {
+        func_02045a78(data_020f44b4, a);
+    }
+    if (b != 0) {
+        a->mUnk_0c |= 1;
+    } else {
+        a->mUnk_0c &= ~1;
+    }
+}
 
 static const Vec4 data_020dd95c = {-0x1000, 0x1000, 0x1000, -0x1000};
 
 static const s32 data_020dd96c[5] = {0x2000, 0x3000, 0x4000, 0x5000, 0x6000};
-
-Unk02045a44A *data_020f44b4;
-
-#pragma thumb off
 
 inline UnkStruct_02046c30::~UnkStruct_02046c30() {}
 

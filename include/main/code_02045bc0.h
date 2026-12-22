@@ -1,11 +1,36 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02045a44.h"
+
+void func_02046d9c(Unk02045a44B *a, int b);
+
+class TPTarget {
+public:
+    TPTarget();
+    virtual ~TPTarget();
+    virtual void func_v2(s32 a);
+    virtual s32 func_v3();
+    virtual s32 func_v4(s32 a, s32 b);
+    virtual void vfunc_14();
+    virtual s32 func_v70(s32 a, s32 b);
+
+    /* 04 */ TPTarget *mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 pad_0d[0x3];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s16 mUnk_24;
+    /* 26 */ s16 mUnk_26;
+};
+
 #include "main/code_02053f40.h"
 
 struct Unk020346f0D;
-class TPTarget;
-
 struct Unk02003260A;
 struct Unk02045a44A;
 
@@ -65,11 +90,8 @@ public:
     /* 08 */ UnkStruct_02046c30 mUnk_08[1];
 };
 
+int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u8 g, u8 h);
 int func_02046518(TPTargetMgr *a, s32 b);
 int func_020465b4(TPTargetMgr *a, s32 b);
 int func_02046638(s32 a, Unk020346f0D *b, s32 c);
 Unk02003260A *func_020468f0(TPTargetMgr *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 f);
-
-extern Unk02045a44A *data_020f44b4;
-
-#include "main/code_02046000.h"

@@ -72,7 +72,6 @@
 #include "main/code_02019218.h"
 #include "main/code_02001650.h"
 #include "main/code_0201a3d8.h"
-#include "main/code_02046e3c.h"
 #include "main/code_02002e6c.h"
 #include "main/code_02017af0.h"
 #include "main/code_02015cb4.h"
@@ -151,7 +150,6 @@
 #include "itcm/code_01ff8a34.h"
 #include "main/code_02006e10.h"
 #include "main/code_02007340.h"
-#include "main/code_02046d9c.h"
 #include "main/code_020b494c.h"
 #include "file_archive_access_7.h"
 #include "main/code_0200a0d8.h"
@@ -160,14 +158,14 @@
 #include "code_020cbe2c.h"
 
 static const u8 data_ov002_0210c4e0[4] = {0, 0, 0, 0};
-static s32 data_ov002_0210c524 = 5;
 static s32 data_ov002_0210c528 = 10;
 static s32 data_ov002_0210c520 = 3;
+static s32 data_ov002_0210c524 = 5;
 static char data_ov002_0210c550[] = "standObjDesc";
 static const Unk020fae10F data_ov002_0210c4e4 = {{"wipe/encount.dat", "wipe/encount2.dat", "wipe/encount3.dat"}};
 static u16 data_ov002_0210caa0;
-static s32 data_ov002_0210caa8;
 static s32 data_ov002_0210caa4;
+static s32 data_ov002_0210caa8;
 
 s32 ModeField::func_v113(s32 b, s32 c, s32 d, s32 e) {
     mUnk_bf98 = b;
@@ -367,10 +365,7 @@ ModeField::~ModeField() {
     data_020f1904 = 0;
 }
 
-UnkStruct_02047104::~UnkStruct_02047104() {
-    ((EffectBase *) mUnk_320)->EffectBase::~EffectBase();
-    ((EffectBase *) mUnk_68)->EffectBase::~EffectBase();
-}
+UnkStruct_02047104::~UnkStruct_02047104() {}
 
 void ModeField::func_v98(Unk02014c24 *b) {
     Unk020fb90c *p = mUnk_bfa4[data_020f18ac->mUnk_56e4];

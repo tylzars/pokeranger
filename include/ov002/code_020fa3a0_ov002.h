@@ -107,7 +107,7 @@ struct Unk0210b130A {
 };
 
 #include "main/code_02003260G.h"
-#include "main/code_02046e3c.h"
+#include "main/code_02045bc0.h"
 #include "main/code_02053f40.h"
 #include "main/code_02096248.h"
 #include "main/code_020b7ac8.h"
@@ -914,7 +914,6 @@ s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a);
 #include "main/code_02003260.h"
 #include "main/code_02014158.h"
 #include "main/code_02095958.h"
-#include "main/code_02045bc0.h"
 #include "main/code_02046ed8.h"
 #include "main/code_02063c04.h"
 #include "main/code_02096af4.h"

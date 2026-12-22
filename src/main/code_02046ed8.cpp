@@ -1,13 +1,10 @@
 #include "main/code_02046ed8.h"
-#include "main/code_020655e0.h"
 #include "main/code_02066774.h"
 #include "main/code_02066e28.h"
 #include "main/code_02027124.h"
 #include "main/code_020070c8.h"
 #include "main/code_01ff8000.h"
-#include "main/code_020b4d5c.h"
 #include "main/code_020d93b4.h"
-#include "main/code_02066c98.h"
 #include "code_020c1504.h"
 #include "code_020c1734.h"
 #include "main/code_02007010.h"
@@ -16,38 +13,29 @@
 
 static const Vec4 data_020dd980 = {-0xc00, 0xc00, 0x1000, -0x1000};
 
-UnkStruct_02047104::UnkStruct_02047104() {
-    mUnk_00 = 0;
-    mUnk_01 = 0;
-    mUnk_02 = 0;
-    mUnk_03 = 0;
-    mUnk_04 = 16;
-    func_020b4d5c(mUnk_08);
-    mUnk_64 = 0;
-    func_02066c98((Billboard *) mUnk_68);
-    func_02066c98((Billboard *) mUnk_320);
-    func_02066aa8((EffectBase *) mUnk_320, "fieldline/top.dat");
-    func_020070c8((Billboard *) mUnk_320, func_02066a88((EffectBase *) mUnk_320, 1));
-    func_020669d0((EffectBase *) mUnk_320, 30);
-    ((Unk020655e0B *) mUnk_320)->mUnk_70 = 0x1000;
-    ((Unk020655e0B *) mUnk_320)->mUnk_74 = 0x1000;
-    ((Unk020655e0B *) mUnk_320)->mUnk_78 = 0x1000;
-    func_02066aa8((EffectBase *) mUnk_68, "fieldline/body.dat");
-    func_020070c8((Billboard *) mUnk_68, func_02066a88((EffectBase *) mUnk_68, 0));
-    func_020669d0((EffectBase *) mUnk_68, 30);
-    ((Unk020655e0B *) mUnk_68)->mUnk_70 = 0x1000;
-    ((Unk020655e0B *) mUnk_68)->mUnk_74 = 0x1000;
-    ((Unk020655e0B *) mUnk_68)->mUnk_78 = 0x1000;
+UnkStruct_02047104::UnkStruct_02047104() : mUnk_00(0), mUnk_01(0), mUnk_02(0), mUnk_03(0), mUnk_04(16), mUnk_64(0) {
+    func_02066aa8(&mUnk_320, "fieldline/top.dat");
+    func_020070c8(&mUnk_320, func_02066a88(&mUnk_320, 1));
+    func_020669d0(&mUnk_320, 30);
+    mUnk_320.mUnk_70 = 0x1000;
+    mUnk_320.mUnk_74 = 0x1000;
+    mUnk_320.mUnk_78 = 0x1000;
+    func_02066aa8(&mUnk_68, "fieldline/body.dat");
+    func_020070c8(&mUnk_68, func_02066a88(&mUnk_68, 0));
+    func_020669d0(&mUnk_68, 30);
+    mUnk_68.mUnk_70 = 0x1000;
+    mUnk_68.mUnk_74 = 0x1000;
+    mUnk_68.mUnk_78 = 0x1000;
     Vec3 v = {0, 0, 0};
     mUnk_58 = v;
     Vec3 *t = &mUnk_58;
     mUnk_4c = *t;
     Vec4 w = data_020dd980;
-    mUnk_48 = 2;
-    mUnk_38 = w.x;
-    mUnk_3c = w.y;
-    mUnk_40 = w.z;
-    mUnk_44 = w.wComponent;
+    mUnk_08.mUnk_40 = 2;
+    mUnk_08.mUnk_30 = w.x;
+    mUnk_08.mUnk_34 = w.y;
+    mUnk_08.mUnk_38 = w.z;
+    mUnk_08.mUnk_3c = w.wComponent;
 }
 
 void UnkStruct_02047104::func_02046ed8() {
@@ -80,7 +68,7 @@ void UnkStruct_02047104::func_02046ed8() {
     if (mUnk_04 == 0) {
         return;
     }
-    if (((Unk02046ed8A *) mUnk_08)->vfunc_0() == 0) {
+    if (((Unk02046ed8A *) &mUnk_08)->vfunc_0() == 0) {
         return;
     }
     Vec3 a = mUnk_4c;
@@ -101,9 +89,9 @@ void UnkStruct_02047104::func_02046ed8() {
     k = l - c.y;
     o = (s32) (((s64) j * j + 0x800) >> 12) + (s32) (((s64) k * k + 0x800) >> 12);
     if (o > 40) {
-        func_02066a68((EffectBase *) mUnk_320);
-        func_0200702c(mUnk_320, &c);
-        func_01ff838c((Billboard *) mUnk_320);
+        func_02066a68(&mUnk_320);
+        func_0200702c(&mUnk_320, &c);
+        func_01ff838c(&mUnk_320);
     }
     Vec3 d;
     if (o > 140) {
@@ -114,14 +102,14 @@ void UnkStruct_02047104::func_02046ed8() {
         e = func_020c1734(k, q);
         if (mUnk_02 != 0) {
             if (mUnk_01 != 0) {
-                mUnk_68[0x87] = 0;
+                mUnk_68.mUnk_87 = 0;
             } else {
-                mUnk_68[0x87] = 1;
+                mUnk_68.mUnk_87 = 1;
             }
         } else {
-            mUnk_68[0x87] = 2;
+            mUnk_68.mUnk_87 = 2;
         }
-        func_02066a68((EffectBase *) mUnk_68);
+        func_02066a68(&mUnk_68);
         r = 0x400;
         f = func_020c1734(o, 0x8000);
         g = func_020c1734(e, 0x8000);
@@ -136,8 +124,8 @@ void UnkStruct_02047104::func_02046ed8() {
             d.z = 0;
             p -= f;
             t -= g;
-            func_0200702c(mUnk_68, &d);
-            func_01ff838c((Billboard *) mUnk_68);
+            func_0200702c(&mUnk_68, &d);
+            func_01ff838c(&mUnk_68);
         }
         mUnk_64 += 4;
         if (mUnk_64 > 32) {

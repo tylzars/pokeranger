@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02053f40.h"
+#include "main/code_02066774.h"
 
 class UnkStruct_02047104 {
 public:
@@ -13,17 +15,12 @@ public:
     /* 02 */ u8 mUnk_02;
     /* 03 */ u8 mUnk_03;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[0x30];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
+    /* 08 */ HSN::CameraStd mUnk_08;
     /* 4c */ Vec3 mUnk_4c;
     /* 58 */ Vec3 mUnk_58;
     /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 mUnk_68[0x2b8];
-    /* 320 */ u8 mUnk_320[0x2b8];
+    /* 68 */ EffectBase mUnk_68;
+    /* 320 */ EffectBase mUnk_320;
 };
 
 class Unk02046ed8A {

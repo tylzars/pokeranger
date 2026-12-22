@@ -6322,3 +6322,4 @@ alias func_02049d14 _ZN9MapSnatch8vfunc_33Ev 0
 alias func_0204a8c4 _ZN9MapSnatch7vfunc_6Ev 0
 alias func_0204a9e0 _ZN9MapSnatch7vfunc_3Ev 0
 alias data_020e6fc0 _ZTV7MapBase 8
+alias data_020e6a94 _ZTV8TPTarget 8

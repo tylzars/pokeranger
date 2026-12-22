@@ -17,7 +17,7 @@
 #include "main/code_020071f8.h"
 #include "main/code_02007010.h"
 #include "main/code_02045a44.h"
-#include "main/code_02046d9c.h"
+#include "main/code_02045bc0.h"
 #include "main/code_02090a0c.h"
 #include "main/code_020dab14.h"
 #include "main/code_020b126c.h"
