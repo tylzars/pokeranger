@@ -123,7 +123,7 @@ public:
     ModeNameselectInit();
 };
 
-struct Unk020700dc;
+struct Unk020737c8D;
 
 void func_ov005_020fc8d8();
 
@@ -136,7 +136,7 @@ public:
     virtual s32 func_v5();
     virtual s32 func_v6();
     virtual s32 func_v7();
-    virtual s32 func_v8(Unk020700dc *a);
+    virtual s32 func_v8(Unk020737c8D *a);
 };
 
 class ModeNameselect : public ModeNameselectInit {

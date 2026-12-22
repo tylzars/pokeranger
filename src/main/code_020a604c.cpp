@@ -345,7 +345,7 @@ u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
                 UnkStruct_020f1878 *input;
                 func_0209abe0(3);
                 if (data_020f4724->mUnk_09c != NULL) {
-                    data_020f4724->mUnk_09c->vfunc_11(15);
+                    data_020f4724->mUnk_09c->func_v11(15);
                 }
                 func_0201ff94(data_020f18c8, 127);
                 input = data_020f1878;
@@ -358,7 +358,7 @@ u8 UpdateQuitPrompt(UnkStruct_020a7828 *trial) {
             } else {
                 s32 choice;
                 if (data_020f4724->mUnk_09c != NULL) {
-                    choice = data_020f4724->mUnk_09c->vfunc_19();
+                    choice = data_020f4724->mUnk_09c->func_v19();
                 } else {
                     choice = -1;
                 }

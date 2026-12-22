@@ -287,7 +287,7 @@ s32 UnkStruct_020a2fb4::func_0209e674(s32 b) {
                 func_02070aac(data_020f4724, 17, 128, 96, 0);
                 return 1;
             }
-            s32 v = data_020f4724->mUnk_09c != 0 ? data_020f4724->mUnk_09c->vfunc_19() : -1;
+            s32 v = data_020f4724->mUnk_09c != 0 ? data_020f4724->mUnk_09c->func_v19() : -1;
             if (v == -1) {
                 return 1;
             }

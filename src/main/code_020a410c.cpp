@@ -700,8 +700,8 @@ s32 UnkStruct_020a2fb4::func_020a46ac(s32 b) {
         func_02070aac(data_020f4724, 7, 128, 96, 0);
         return 1;
     }
-    Unk020f4724B *p = data_020f4724->mUnk_09c;
-    s32 r = p != 0 ? p->vfunc_19() : -1;
+    MenuBase *p = data_020f4724->mUnk_09c;
+    s32 r = p != 0 ? p->func_v19() : -1;
     if (r == -1) {
         return 1;
     }

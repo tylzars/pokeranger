@@ -45,8 +45,6 @@ typedef struct Unk020f4734B {
 
 extern Unk020f4734 *data_020f4734;
 
-class Unk020f4724B;
-
 void func_02070808(MenuMgr *a, s32 b);
 void func_02070814(MenuMgr *a, s32 b);
 void func_02070820(MenuMgr *a, s32 b);
@@ -69,16 +67,22 @@ void func_02070aac(MenuMgr *a, s32 b, s32 c, s32 d, u8 e);
 void func_02070bfc(MenuMgr *a);
 void func_02070c4c(MenuMgr *a, s32 b);
 void func_02070c74(MenuMgr *a, s32 b);
-void func_02070c90(MenuMgr *a, s32 b, s32 *c);
+struct Unk020737c8D;
+
+void func_02070c90(MenuMgr *a, s32 b, const Unk020737c8D &c);
 void func_02070fc4(MenuMgr *a, s32 b);
 
 struct Unk020737c8D {
-    /* 00 */ u32 mUnk_00;
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
     /* 08 */ s16 mUnk_08;
     /* 0a */ s16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x11];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 mUnk_1c;
     /* 1d */ signed char mUnk_1d;
     /* 1e */ u8 mUnk_1e;
     /* 1f */ u8 mUnk_1f;
@@ -271,26 +275,7 @@ s32 func_0208cc4c(void *p, s32 q);
 
 class TouchObj;
 
-struct Unk0208ccecB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 pad_1d;
-    /* 1e */ u8 mUnk_1e;
-    /* 1f */ u8 mUnk_1f;
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 mUnk_22;
-};
-
-void func_0208ccec(Unk0208ccecB *a);
+void func_0208ccec(Unk020737c8D *a);
 
 void func_0208cca4(MenuBase *a, int b, int c, int d, int e);
 
@@ -384,12 +369,9 @@ void func_020735e8(MenuDictionary *a);
 void func_02073e00(MenuClearChecker *a, int b);
 void func_02073e3c(MenuClearChecker *a);
 
-struct Unk020700dc;
-
 class MenuBase : public ModeFade {
 public:
     MenuBase(const Unk020737c8D &a) : mUnk_0014(a), mUnk_0038(0), mUnk_003c(0), mUnk_0040(0) {}
-    MenuBase(s32 *a) : mUnk_0014(*(const Unk020737c8D *) a), mUnk_0038(0), mUnk_003c(0), mUnk_0040(0) {}
     virtual ~MenuBase() {}
     virtual s32 func_v2() = 0;
     virtual void func_v3() = 0;
@@ -397,7 +379,7 @@ public:
     virtual s32 func_v5() = 0;
     virtual inline s32 func_v6();
     virtual inline s32 func_v7();
-    virtual inline void func_v8(Unk020700dc *b);
+    virtual inline void func_v8(Unk020737c8D *b);
     virtual inline s32 func_v9(s32 a, s32 b);
     virtual inline void func_v10(s32 a);
     virtual inline void func_v11(s32 a);
@@ -437,12 +419,12 @@ public:
     virtual void vfunc_3();
 
     /* 0050 */ UnkStruct_020b7ac8 mUnk_0050;
-    /* 0060 */ u8 pad_0060[0x4400];
+    /* 0060 */ u32 mUnk_0060[0x1100];
     /* 4460 */ Unk02096248 mUnk_4460;
-    /* 4484 */ u8 pad_4484[0x92];
-    /* 4516 */ u8 pad_4516[0x176e];
+    /* 4484 */ u8 mUnk_4484[0x800];
+    /* 4c84 */ u8 mUnk_4c84[0x1000];
     /* 5c84 */ u8 mUnk_5c84[0x1000];
-    /* 6c84 */ u8 pad_6c84[0x800];
+    /* 6c84 */ u8 mUnk_6c84[0x800];
     /* 7484 */ void *mUnk_7484;
     /* 7488 */ void *mUnk_7488;
     /* 748c */ void *mUnk_748c;
@@ -569,17 +551,19 @@ public:
     /* 6c */ s32 mUnk_6c;
 };
 
-void func_02076424(void *a);
-void func_02076508(void *a, s32 b);
-void func_020765e0(void *a, s32 b);
-void func_0207675c(void *a);
-void func_02076984(void *a);
-void func_02076adc(void *a);
-void func_02076dd0(void *a, u16 b, u16 c, u8 d);
+class MenuCapture;
+
+void func_02076424(MenuCapture *a);
+void func_02076508(MenuCapture *a, s32 b);
+void func_020765e0(MenuCapture *a, s32 b);
+void func_0207675c(MenuCapture *a);
+void func_02076984(MenuCapture *a);
+void func_02076adc(MenuCapture *a);
+void func_02076dd0(MenuCapture *a, u16 b, u16 c, u8 d);
 
 class MenuContest : public MenuBase {
 public:
-    MenuContest(s32 *a);
+    MenuContest(const Unk020737c8D &a);
     virtual ~MenuContest();
     virtual s32 func_v2();
     virtual void func_v3();
@@ -611,7 +595,7 @@ public:
     /* 13c4 */ UnkStruct_0208eebc mUnk_13c4;
     /* 1434 */ s32 mUnk_1434;
     /* 1438 */ u32 mUnk_1438;
-    /* 143c */ u32 mUnk_143c;
+    /* 143c */ void *mUnk_143c;
     /* 1440 */ Obj *mUnk_1440;
     /* 1444 */ Obj *mUnk_1444[5];
     /* 1458 */ Obj *mUnk_1458[3];
@@ -679,55 +663,9 @@ public:
     /* 24 */ s16 mUnk_24;
 };
 
-struct Unk02077694C {
-    /* 0000 */ u8 pad_0000[0x1344];
-    /* 1344 */ Unk02096248 mUnk_1344;
-    /* 1368 */ u8 pad_1368[0x824 - sizeof(Unk02096248)];
-    /* 1b68 */ u8 mUnk_1b68[0x800];
-    /* 2368 */ u8 mUnk_2368[0x1000];
-    /* 3368 */ u8 mUnk_3368[0x800];
-    /* 3b68 */ void *mUnk_3b68;
-    /* 3b6c */ void *mUnk_3b6c;
-    /* 3b70 */ void *mUnk_3b70;
-    /* 3b74 */ void *mUnk_3b74;
-    /* 3b78 */ Bg mUnk_3b78;
-    /* 3ba0 */ Bg mUnk_3ba0;
-    /* 3bc8 */ Bg mUnk_3bc8;
-    /* 3bf0 */ Bg mUnk_3bf0;
-    /* 3c18 */ void *mUnk_3c18;
-    /* 3c1c */ void *mUnk_3c1c;
-    /* 3c20 */ void *mUnk_3c20;
-    /* 3c24 */ BgDesc *mUnk_3c24;
-    /* 3c28 */ void *mUnk_3c28;
-    /* 3c2c */ u8 **mUnk_3c2c;
-    /* 3c30 */ u8 **mUnk_3c30;
-    /* 3c34 */ CaptureNameWinObj mUnk_3c34;
-    /* 3c5c */ CaptureTimeWinObj mUnk_3c5c;
-    /* 3c94 */ CaptureExpWinObj mUnk_3c94;
-    /* 3cc4 */ u16 mUnk_3cc4;
-    /* 3cc6 */ u8 mUnk_3cc6;
-    /* 3cc7 */ u8 mUnk_3cc7;
-    /* 3cc8 */ u8 mUnk_3cc8;
-    /* 3cc9 */ u8 mUnk_3cc9;
-    /* 3cca */ u16 mUnk_3cca;
-    /* 3ccc */ u16 mUnk_3ccc;
-    /* 3cce */ u16 mUnk_3cce;
-    /* 3cd0 */ u16 mUnk_3cd0;
-    /* 3cd2 */ u16 mUnk_3cd2;
-    /* 3cd4 */ u16 mUnk_3cd4;
-    /* 3cd6 */ u16 mUnk_3cd6;
-    /* 3cd8 */ UnkStruct_0208eebc mUnk_3cd8;
-    /* 3d48 */ UnkStruct_0208eebc mUnk_3d48;
-    /* 3db8 */ s32 mUnk_3db8;
-    /* 3dbc */ s32 mUnk_3dbc;
-    /* 3dc0 */ s32 mUnk_3dc0;
-    /* 3dc4 */ u8 mUnk_3dc4;
-    /* 3dc5 */ u8 mUnk_3dc5;
-};
-
 class MenuCapture : public MenuBase {
 public:
-    MenuCapture(s32 *a);
+    MenuCapture(const Unk020737c8D &a);
     virtual ~MenuCapture();
     virtual s32 func_v2();
     virtual void func_v3();
@@ -750,7 +688,8 @@ public:
     virtual void func_v23(s32 *a);
     virtual void func_v24();
 
-    /* 0042 */ u8 pad_0042[0x1302];
+    /* 0042 */ u8 pad_0042[0x2];
+    /* 0044 */ u32 mUnk_0044[0x4c0];
     /* 1344 */ Unk02096248 mUnk_1344;
     /* 1368 */ u8 pad_1368[0x800];
     /* 1b68 */ u8 mUnk_1b68[0x800];
@@ -800,7 +739,7 @@ public:
 
 class MenuMiniMapFirst : public MenuBase {
 public:
-    MenuMiniMapFirst(s32 *a);
+    MenuMiniMapFirst(const Unk020737c8D &a);
     virtual ~MenuMiniMapFirst();
     virtual s32 func_v2();
     virtual void func_v3();
@@ -824,7 +763,7 @@ s32 func_0208c744(MenuMiniMapFirst *a, s32 b, s32 c);
 
 class MenuMiniMapBase : public MenuBase {
 public:
-    MenuMiniMapBase(s32 *a);
+    MenuMiniMapBase(const Unk020737c8D &a);
     virtual ~MenuMiniMapBase();
     virtual s32 func_v2();
     virtual void func_v3();
@@ -876,7 +815,7 @@ void func_0208b920(MenuMiniMapBase *a);
 
 class MenuMiniMapNormal : public MenuMiniMapBase {
 public:
-    MenuMiniMapNormal(s32 *a);
+    MenuMiniMapNormal(const Unk020737c8D &a);
     virtual ~MenuMiniMapNormal();
     virtual void func_v26();
     virtual void func_v27();
@@ -912,29 +851,7 @@ BOOL func_0208f614(UnkStruct_0208fbf8 *p);
 
 #include "main/code_02029ab4.h"
 
-struct Unk0208f674C {
-    /* 0x00 */ void *mUnk_00;
-};
-
-struct Unk0208f674B {
-    /* 0x00 */ u8 pad_00[0xc];
-    /* 0x0c */ Unk0208f674C *mUnk_0c;
-};
-
-struct Unk0208f674 {
-    /* 0x000 */ Unk0208f674B *mUnk_00;
-    /* 0x004 */ u8 pad_004[0xc00];
-    /* 0xc04 */ u8 mUnk_0c04[0x20];
-    /* 0xc24 */ Obj mUnk_0c24;
-    /* 0xc70 */ u8 pad_0c70[0x1d];
-    /* 0xc8d */ u8 mUnk_0c8d;
-    /* 0xc8e */ u8 pad_0c8e[0x33];
-    /* 0xcc1 */ u8 mUnk_0cc1;
-    /* 0xcc2 */ u8 pad_0cc2[2];
-    /* 0xcc4 */ u32 mUnk_0cc4;
-};
-
-void func_0208f674(Unk0208f674 *a, u8 b);
+void func_0208f674(UnkStruct_0208fbf8 *a, u8 b);
 
 #include "main/code_0208fc40.h"
 
@@ -1104,7 +1021,7 @@ extern Unk020f4fbc *data_020f4fbc;
 
 class MenuMission : public MenuMissionQuestBase {
 public:
-    MenuMission(s32 *a);
+    MenuMission(const Unk020737c8D &a);
     virtual ~MenuMission();
     virtual s32 func_v6();
     virtual s32 func_v26();
@@ -1147,7 +1064,7 @@ public:
 
 class MenuNoteBase : public MenuBase {
 public:
-    MenuNoteBase(s32 *a);
+    MenuNoteBase(const Unk020737c8D &a);
     virtual ~MenuNoteBase();
     virtual void func_v3();
     void func_0208802c();
@@ -1167,7 +1084,7 @@ public:
 
 class MenuNoteTap : public MenuNoteBase {
 public:
-    MenuNoteTap(s32 *a);
+    MenuNoteTap(const Unk020737c8D &a);
     virtual ~MenuNoteTap();
     virtual s32 func_v2();
     virtual void func_v4();
@@ -1181,7 +1098,7 @@ public:
 
 class MenuNote : public MenuNoteBase {
 public:
-    MenuNote(s32 *a);
+    MenuNote(const Unk020737c8D &a);
     virtual ~MenuNote();
     virtual s32 func_v2();
     virtual void func_v4();
@@ -1207,7 +1124,7 @@ extern "C" void DC_FlushRange(const void *a, u32 b);
 
 class MenuPlayerSub : public MenuBase {
 public:
-    MenuPlayerSub(s32 *a);
+    MenuPlayerSub(const Unk020737c8D &a);
     virtual ~MenuPlayerSub();
 
     /* 0044 */ u32 mUnk_0044[0x680];
@@ -1239,7 +1156,7 @@ void func_0208a04c(MenuPlayerSub *a);
 
 class MenuMiniMapCapture : public MenuMiniMapBase {
 public:
-    MenuMiniMapCapture(s32 *a);
+    MenuMiniMapCapture(const Unk020737c8D &a);
     virtual ~MenuMiniMapCapture();
     virtual void func_v26();
     virtual void func_v27();
@@ -1259,7 +1176,7 @@ struct UnkStruct_020e9c34 {
 
 class MenuSetUpBase : public MenuPlayerSub {
 public:
-    MenuSetUpBase(s32 *a);
+    MenuSetUpBase(const Unk020737c8D &a);
     virtual ~MenuSetUpBase();
     void func_02084888();
     void func_02084af8();
@@ -1300,7 +1217,7 @@ public:
 
 class MenuRankingBase : public MenuBase {
 public:
-    MenuRankingBase(s32 *a)
+    MenuRankingBase(const Unk020737c8D &a)
         : MenuBase(a), mUnk_38e8(0), mUnk_38ec(0), mUnk_38f0(0), mUnk_3918(0), mUnk_4798(0, 2), mUnk_4808(0),
           mUnk_480c(-1), mUnk_4810(0), mUnk_4811(1) {}
     virtual ~MenuRankingBase();
@@ -1335,49 +1252,7 @@ public:
 #include "main/code_020655e0.h"
 #include "main/code_0206b4ac.h"
 
-struct Unk0207018c;
-
-struct Unk020700dcB {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ s16 mUnk_1a;
-    /* 1c */ s16 mUnk_1c;
-    /* 1e */ s16 mUnk_1e;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ signed char mUnk_31;
-    /* 32 */ u8 mUnk_32;
-    /* 33 */ u8 mUnk_33;
-    /* 34 */ u8 mUnk_34;
-    /* 35 */ u8 mUnk_35;
-    /* 36 */ u8 mUnk_36;
-};
-
-struct Unk020700dc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ signed char mUnk_1d;
-    /* 1e */ u8 mUnk_1e;
-    /* 1f */ u8 mUnk_1f;
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 mUnk_22;
-    /* 23 */ u8 pad_23;
-};
-
-s32 func_02070174(Unk0207018c *a);
+s32 func_02070174(MenuMgr *a);
 
 class CursorObjBase : public TouchObj {
 public:
@@ -1459,7 +1334,7 @@ public:
 
 class MenuRangerTest : public MenuMissionQuestBase {
 public:
-    MenuRangerTest(s32 *a);
+    MenuRangerTest(const Unk020737c8D &a);
     virtual ~MenuRangerTest();
     virtual s32 func_v6();
     virtual s32 func_v26();
@@ -1470,7 +1345,7 @@ public:
 
 class MenuCaptureCompe : public MenuMissionQuestBase {
 public:
-    MenuCaptureCompe(s32 *a);
+    MenuCaptureCompe(const Unk020737c8D &a);
     virtual ~MenuCaptureCompe();
     virtual s32 func_v6();
     virtual s32 func_v26();
@@ -1480,7 +1355,7 @@ public:
 
 class MenuRangerTestRanking : public MenuRankingBase {
 public:
-    MenuRangerTestRanking(s32 *a);
+    MenuRangerTestRanking(const Unk020737c8D &a);
     virtual ~MenuRangerTestRanking();
     virtual s32 func_v6();
     virtual void func_v26();
@@ -1488,7 +1363,7 @@ public:
 
 class MenuCaptureCompeRanking : public MenuRankingBase {
 public:
-    MenuCaptureCompeRanking(s32 *a);
+    MenuCaptureCompeRanking(const Unk020737c8D &a);
     virtual ~MenuCaptureCompeRanking();
     virtual s32 func_v6();
     virtual void func_v26();
@@ -1496,7 +1371,7 @@ public:
 
 class MenuSetUpSub : public MenuSetUpBase {
 public:
-    MenuSetUpSub(s32 *a);
+    MenuSetUpSub(const Unk020737c8D &a);
     virtual ~MenuSetUpSub() {}
     void func_02083e1c();
     virtual s32 func_v26();
@@ -1549,8 +1424,10 @@ public:
     /* 11d0 */ u32 mUnk_11d0;
     /* 11d4 */ u8 pad_11d4[0x1630];
     /* 2804 */ Unk02096248 mUnk_2804;
-    /* 2828 */ u8 pad_2828[0x1cee];
-    /* 4516 */ u8 pad_4516[0xb12];
+    /* 2828 */ u8 pad_2828[0x800];
+    /* 3028 */ u8 mUnk_3028[0x800];
+    /* 3828 */ u8 mUnk_3828[0x1000];
+    /* 4828 */ u8 mUnk_4828[0x800];
     /* 5028 */ void *mUnk_5028;
     /* 502c */ void *mUnk_502c;
     /* 5030 */ void *mUnk_5030;
@@ -1569,7 +1446,7 @@ public:
 
 class MenuSetUp : public MenuSetUpBase, public BgHandle {
 public:
-    MenuSetUp(s32 *a);
+    MenuSetUp(const Unk020737c8D &a);
     virtual ~MenuSetUp();
     void func_0208405c();
     virtual s32 func_v26();
@@ -1598,13 +1475,6 @@ struct Unk0207e554F {
     /* 16 */ u16 mUnk_16;
     /* 18 */ u16 mUnk_18;
     /* 1a */ u16 mUnk_1a;
-};
-
-class Unk0207e554G {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2(s32 a);
 };
 
 class MenuFile : public MenuBase, public BgHandle {
@@ -1702,8 +1572,9 @@ public:
     /* 3d10 */ u32 mUnk_3d10[0xa0];
     /* 3f90 */ Unk02096248 mUnk_3f90;
     /* 3fb4 */ u32 mUnk_3fb4;
-    /* 3fb8 */ u8 pad_3fb8[0x55e];
-    /* 4516 */ u8 pad_4516[0x1a9e];
+    /* 3fb8 */ u8 pad_3fb8[0x7fc];
+    /* 47b4 */ u8 mUnk_47b4[0x1000];
+    /* 57b4 */ u8 mUnk_57b4[0x800];
     /* 5fb4 */ u8 mUnk_5fb4[0x1000];
     /* 6fb4 */ void *mUnk_6fb4;
     /* 6fb8 */ void *mUnk_6fb8;
@@ -1769,12 +1640,6 @@ struct Unk0207e270A {
 
 struct Unk0207e270B {
     /* 00 */ u8 mUnk_00[4];
-};
-
-struct Unk0207e270C {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x56];
 };
 
 class MenuPokemonTap;
@@ -1915,7 +1780,7 @@ struct Unk020e95ac {
 
 class MenuPlayerNoMenu : public MenuPlayerSub {
 public:
-    MenuPlayerNoMenu(s32 *a);
+    MenuPlayerNoMenu(const Unk020737c8D &a);
     virtual ~MenuPlayerNoMenu();
     virtual s32 func_v2();
     virtual void func_v3();
@@ -1933,7 +1798,7 @@ class UnkStruct_02097b48;
 
 class MenuPlayer : public MenuPlayerSub {
 public:
-    MenuPlayer(s32 *a);
+    MenuPlayer(const Unk020737c8D &a);
     virtual ~MenuPlayer();
     virtual s32 func_v2();
     virtual void func_v3();
@@ -2045,43 +1910,9 @@ struct UnkStruct_020f1878 {
     /* bc */ Unk020aef18C *mUnk_bc;
 };
 
-class UnkStruct_020f18c8B {
-public:
-    virtual void vfunc_0();
-    virtual void vfunc_1();
-    virtual void vfunc_2();
-    virtual void vfunc_3();
-    virtual void vfunc_4();
-    virtual void vfunc_5();
-    virtual void vfunc_6();
-    virtual void vfunc_7();
-    virtual void vfunc_8();
-    virtual void vfunc_9();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual u32 vfunc_25(int a);
-    virtual void vfunc_26();
-    virtual u32 vfunc_27(int a);
-    virtual u32 vfunc_28(int a);
-    virtual void vfunc_29(int a, int b);
-};
-
 class MenuClearChecker : public MenuPlayerSub, public BgHandle {
 public:
-    MenuClearChecker(s32 *a);
+    MenuClearChecker(const Unk020737c8D &a);
     virtual ~MenuClearChecker();
     virtual void vfunc_2();
     virtual void vfunc_3();
@@ -2131,11 +1962,6 @@ void func_0202a148(void *a, int b);
 #include "main/code_0202ad04.h"
 #include "main/code_020621d8.h"
 
-struct Unk0207018c {
-    /* 0x00 */ u8 pad_00[0xa8];
-    /* 0xa8 */ Obj *mUnk_a8;
-};
-
 typedef struct MenuMgr : public ModeFade {
     MenuMgr();
     virtual ~MenuMgr();
@@ -2143,7 +1969,7 @@ typedef struct MenuMgr : public ModeFade {
     /* 004 */ HSN::HeapExpBuf mUnk_004;
     /* 03c */ BgMgr mUnk_03c;
     /* 08c */ UnkStruct_020b7ac8 mUnk_08c;
-    /* 09c */ Unk020f4724B *mUnk_09c;
+    /* 09c */ MenuBase *mUnk_09c;
     /* 0a0 */ s32 mUnk_0a0;
     /* 0a4 */ s32 mUnk_0a4;
     /* 0a8 */ SubTextureObj *mUnk_0a8;
@@ -2157,23 +1983,7 @@ typedef struct MenuMgr : public ModeFade {
     /* 2a8 */ u16 mUnk_2a8;
     /* 2aa */ u8 mUnk_2aa;
     /* 2ab */ u8 pad_2ab;
-    /* 2ac */ s32 mUnk_2ac;
-    /* 2b0 */ u16 mUnk_2b0;
-    /* 2b2 */ u16 mUnk_2b2;
-    /* 2b4 */ u16 mUnk_2b4;
-    /* 2b6 */ s16 mUnk_2b6;
-    /* 2b8 */ s32 mUnk_2b8;
-    /* 2bc */ s32 mUnk_2bc;
-    /* 2c0 */ s32 mUnk_2c0;
-    /* 2c4 */ s32 mUnk_2c4;
-    /* 2c8 */ u8 mUnk_2c8;
-    /* 2c9 */ u8 mUnk_2c9;
-    /* 2ca */ u8 mUnk_2ca;
-    /* 2cb */ u8 mUnk_2cb;
-    /* 2cc */ u8 mUnk_2cc;
-    /* 2cd */ u8 mUnk_2cd;
-    /* 2ce */ u8 mUnk_2ce;
-    /* 2cf */ u8 pad_2cf;
+    /* 2ac */ Unk020737c8D mUnk_2ac;
     /* 2d0 */ u8 mUnk_2d0;
     /* 2d1 */ u8 pad_2d1[0x3];
     /* 2d4 */ s32 mUnk_2d4;
@@ -2184,8 +1994,8 @@ typedef struct MenuMgr : public ModeFade {
 
 void func_0207018c(MenuMgr *a, s32 b);
 
-s32 func_020701a0(Unk0207018c *a);
-s32 func_020701b8(Unk0207018c *a);
+s32 func_020701a0(MenuMgr *a);
+s32 func_020701b8(MenuMgr *a);
 
 void func_020707e8(MenuMgr *a);
 

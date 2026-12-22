@@ -666,26 +666,26 @@ void ModeNameselect::func_v119() {
 }
 
 void ModeNameselect::func_ov005_020fbdbc(s32 a) {
-    Unk0208ccecB u;
+    Unk020737c8D u;
     func_0208ccec(&u);
     if (mUnk_190 != 0) {
-        mUnk_190->func_v8((Unk020700dc *) &u);
+        mUnk_190->func_v8(&u);
         delete mUnk_190;
     }
     {
         Unk020aef18E l(&mUnk_158);
         switch (a) {
             case 31:
-                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectFirst(*(Unk020737c8D *) &u);
+                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectFirst(u);
                 break;
             case 32:
-                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectInput(*(Unk020737c8D *) &u);
+                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectInput(u);
                 break;
             case 33:
-                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectConfirm(*(Unk020737c8D *) &u);
+                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectConfirm(u);
                 break;
             case 34:
-                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectFinish(*(Unk020737c8D *) &u);
+                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectFinish(u);
                 break;
         }
     }

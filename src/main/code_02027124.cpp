@@ -352,9 +352,9 @@ void func_020273bc(CaptureLine *a, s32 b, s32 c, s32 d) {
     func_020070c8(&a->mUnk_55cc, a->mUnk_55cc.mUnk_2b8);
     a->mUnk_5888.mUnk_87 = data_020dc684[func_02026558(a)];
     s32 e = a->mUnk_e200;
-    Unk020f4724B *q = data_020f4724->mUnk_09c;
+    MenuBase *q = data_020f4724->mUnk_09c;
     if (q) {
-        q->vfunc_16(e);
+        q->func_v16(e);
     }
 }
 

@@ -76,10 +76,10 @@ void func_02022078(CaptureLine *a) {
     if (func_0206fab8((Unk0206fa94 *) &a->mUnk_01f8) != 0) {
         func_02070808(data_020f4724, 5);
     }
-    Unk020f4724B *p = data_020f4724->mUnk_09c;
+    MenuBase *p = data_020f4724->mUnk_09c;
     s32 e = a->mUnk_e200;
     if (p != 0) {
-        p->vfunc_16(e);
+        p->func_v16(e);
     }
     a->mUnk_e2b8++;
 }

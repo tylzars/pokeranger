@@ -194,9 +194,7 @@ ModeTitle::~ModeTitle() {
     func_0201e590(&data_020f18c8->mUnk_08, 2);
     func_0201e584(&data_020f18c8->mUnk_08, 6);
     if (mUnk_194 != 0) {
-        if (mUnk_194 != 0) {
-            mUnk_194->vfunc_1();
-        }
+        delete mUnk_194;
         mUnk_194 = 0;
     }
     func_020644b8(func_02064494());
@@ -209,12 +207,12 @@ FactoryBase *ModeTitle::func_v118() {
     func_02098b48(OFFSET_PTR(Unk020f4754, this, 0xc0));
     {
         Unk020aef18E l(OFFSET_PTR(void, this, 0x15c));
-        r = mUnk_194->vfunc_2();
+        r = mUnk_194->func_v2();
     }
-    t = mUnk_194->vfunc_6();
+    t = mUnk_194->func_v6();
     if (r != t) {
         if (r == 26) {
-            switch (mUnk_194->vfunc_7()) {
+            switch (mUnk_194->func_v7()) {
                 case 0:
                 case 3:
                     break;
@@ -238,22 +236,20 @@ void ModeTitle::func_v119() {
 }
 
 void ModeTitle::func_ov000_020fc298(s32 a, s32 b) {
-    Unk0208ccecB u;
+    Unk020737c8D u;
     func_0208ccec(&u);
     if (mUnk_194 != 0) {
-        mUnk_194->vfunc_8((Unk020700dc *) &u);
-        if (mUnk_194 != 0) {
-            mUnk_194->vfunc_1();
-        }
+        mUnk_194->func_v8(&u);
+        delete mUnk_194;
     }
     {
         Unk020aef18E l(OFFSET_PTR(void, this, 0x15c));
         switch (a) {
             case 21:
-                mUnk_194 = (Unk020f4724B *) new MenuSetUpSub((s32 *) &u);
+                mUnk_194 = new MenuSetUpSub(u);
                 break;
             case 30:
-                mUnk_194 = (Unk020f4724B *) new MenuFileSelect(*(Unk020737c8D *) &u, b);
+                mUnk_194 = (MenuBase *) new MenuFileSelect(u, b);
                 break;
         }
     }

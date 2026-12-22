@@ -19,7 +19,7 @@ void func_02047c34(void *a, s32 b, u32 c);
 #include "main/code_0200a0d8.h"
 
 class Unk02040018E;
-struct Unk020700dc;
+struct Unk020737c8D;
 
 class MapSnatch;
 
@@ -61,7 +61,7 @@ public:
     virtual s32 vfunc_5();
     virtual s32 vfunc_6();
     virtual s32 vfunc_7();
-    virtual void vfunc_8(Unk020700dc *a);
+    virtual void vfunc_8(Unk020737c8D *a);
     virtual s32 vfunc_9(s32 a, s32 b);
     virtual void vfunc_10(s32 a);
     virtual void vfunc_11(s32 a);

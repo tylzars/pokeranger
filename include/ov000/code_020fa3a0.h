@@ -107,8 +107,6 @@ public:
 #include "ov000/code_020fca74.h"
 #include "main/code_02003260.h"
 
-class Unk020f4724B;
-
 void func_ov000_020fc9cc();
 
 class ModeTitleInit : public Mode {
@@ -136,7 +134,7 @@ public:
     /* 0c0 */ Unk020f4754B mUnk_c0;
     /* 12c */ UnkStruct_020fdb7c mUnk_12c;
     /* 15c */ HSN::HeapExpBuf mUnk_15c;
-    /* 194 */ Unk020f4724B *mUnk_194;
+    /* 194 */ MenuBase *mUnk_194;
     /* 198 */ s32 mUnk_198;
     /* 19c */ s32 mUnk_19c;
 };
