@@ -5,21 +5,16 @@
 #include "main/code_0203fd6c.h"
 #include "main/code_02041210.h"
 #include "main/code_020414fc.h"
-#include "main/code_02041000.h"
 #include "main/code_020413cc.h"
 #include "main/code_020043d8.h"
 #include "main/code_02041624.h"
 #include "main/code_020319dc.h"
 #include "main/code_020426a4.h"
-#include "main/code_02042000.h"
 #include "main/code_02042d84.h"
 #include "main/code_02043d44.h"
 #include "main/code_02044844.h"
 #include "main/code_02044934.h"
-#include "main/code_0203e000.h"
-#include "main/code_0203f000.h"
-#include "main/code_02043000.h"
-#include "main/code_02044000.h"
+#include "main/code_020448bc.h"
 
 #pragma thumb on
 

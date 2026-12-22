@@ -172,7 +172,6 @@ public:
 #include "main/code_020071f8.h"
 #include "main/code_020079b0.h"
 #include "main/code_02007960.h"
-#include "main/code_02017000.h"
 #include "main/code_02064440.h"
 #include "main/code_02004058.h"
 #include "main/code_0200405c.h"
@@ -202,7 +201,7 @@ void func_02010828();
 #include "main/code_0200e998.h"
 #include "main/code_020b12fc.h"
 #include "main/code_020b2bd4.h"
-#include "main/code_02058000.h"
+#include "main/code_02058510.h"
 #include "main/code_0206549c.h"
 
 s32 func_02010c5c(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
@@ -215,7 +214,6 @@ s32 func_02011004(Unk02003260A *a);
 
 #include "main/code_020b126c.h"
 #include "code_020c1734.h"
-#include "main/code_02058510.h"
 
 struct Unk020117bcA {
     /* 0x00 */ u16 mUnk_00;

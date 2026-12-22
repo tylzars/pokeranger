@@ -1,8 +1,6 @@
 #include "main/code_0201950c.h"
 #include "main/code_020147d4.h"
 #include "main/code_0201800c.h"
-#include "main/code_02018000.h"
-#include "main/code_02019000.h"
 #include "main/code_02019218.h"
 #include "main/code_0201a000.h"
 #include "main/code_0201a0ac.h"

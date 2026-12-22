@@ -2,7 +2,7 @@
 #include "main/code_02002398.h"
 #include "main/code_02064420.h"
 #include "main/code_02064440.h"
-#include "main/code_02064478.h"
+#include "main/code_0206445c.h"
 #include "main/code_02005214.h"
 #include "fixed_vector_math.h"
 

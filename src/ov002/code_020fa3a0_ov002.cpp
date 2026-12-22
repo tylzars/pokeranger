@@ -124,7 +124,6 @@
 #include "main/code_020af688.h"
 #include "main/code_02058918.h"
 #include "main/code_020b2bd4.h"
-#include "main/code_02045000.h"
 #include "main/code_0205e7f4.h"
 #include "main/code_02097f4c.h"
 #include "main/code_020b3b5c.h"

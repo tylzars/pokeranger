@@ -8,10 +8,8 @@
 #include "main/code_020346f0.h"
 #include "main/code_020b2bb8.h"
 #include "main/code_0206a390.h"
-#include "main/code_020669d0.h"
 #include "main/code_02065244.h"
 #include "main/code_0206d444.h"
-#include "main/code_0206c2fc.h"
 #include "fixed_vector_math.h"
 
 #pragma thumb off

@@ -9,9 +9,6 @@
 #include "main/code_02027080.h"
 #include "main/code_02035760.h"
 #include "main/code_02003260.h"
-#include "main/code_02040000.h"
-#include "main/code_0203f000.h"
-#include "main/code_02042000.h"
 
 #pragma thumb on
 void UnkStruct_020346f0::func_020353cc(Vec3 *b) {

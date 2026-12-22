@@ -1,7 +1,5 @@
 #include "main/code_020184c8.h"
 #include "main/code_020147d4.h"
-#include "main/code_02018000.h"
-#include "main/code_02019000.h"
 #include "main/code_020194b0.h"
 #include "main/code_020d93b4.h"
 #include "main/code_02017fd0.h"

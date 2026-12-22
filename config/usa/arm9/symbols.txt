@@ -6610,8 +6610,8 @@ data_020e5200 kind:data(any) addr:0x020e5200
 data_020e5210 kind:data(any) addr:0x020e5210
 data_020e5220 kind:data(any) addr:0x020e5220 local
 data_020e5224 kind:data(any) addr:0x020e5224 local
-@3988 kind:data(any) addr:0x020e5230 local
-@3989 kind:data(any) addr:0x020e5240 local
+@3943 kind:data(any) addr:0x020e5230 local
+@3944 kind:data(any) addr:0x020e5240 local
 @3079 kind:data(any) addr:0x020e5250 local
 @3080 kind:data(any) addr:0x020e525c local
 @3081 kind:data(any) addr:0x020e5268 local
@@ -6627,9 +6627,9 @@ data_020e5224 kind:data(any) addr:0x020e5224 local
 @3102 kind:data(any) addr:0x020e52f0 local
 @3104 kind:data(any) addr:0x020e52fc local
 @3105 kind:data(any) addr:0x020e5304 local
-@4508 kind:data(any) addr:0x020e5310 local
-@4509 kind:data(any) addr:0x020e532c local
-@4510 kind:data(any) addr:0x020e533c local
+@4463 kind:data(any) addr:0x020e5310 local
+@4464 kind:data(any) addr:0x020e532c local
+@4465 kind:data(any) addr:0x020e533c local
 data_020e5340 kind:data(any) addr:0x020e5340
 data_020e5348 kind:data(any) addr:0x020e5348
 _ZTV8BgHandle kind:data(any) addr:0x020e5354

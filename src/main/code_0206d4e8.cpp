@@ -3,7 +3,7 @@
 #include "main/code_02003260.h"
 #include "main/code_020346f0.h"
 #include "main/code_02007010.h"
-#include "main/code_0206c2fc.h"
+#include "main/code_0206bfb4.h"
 #include "fixed_vector_math.h"
 #include "main/code_02047210.h"
 #include "main/code_02090a0c.h"

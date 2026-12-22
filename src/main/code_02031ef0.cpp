@@ -2,8 +2,8 @@
 #include "main/code_020346f0.h"
 #include "main/code_0203f27c.h"
 #include "main/code_02041210.h"
-#include "main/code_0203f000.h"
-#include "main/code_02042000.h"
+#include "main/code_0204204c.h"
+#include "main/code_02042e7c.h"
 #include "main/code_020319dc.h"
 #include "main/code_0203fe78.h"
 #include "main/code_0206eb08.h"
@@ -27,7 +27,6 @@
 #include "main/code_02040d7c.h"
 #include "main/code_020567c4.h"
 #include "main/code_02040018.h"
-#include "main/code_02041000.h"
 #include "main/code_02041324.h"
 #include "main/code_020414fc.h"
 #include "main/code_02041584.h"
@@ -42,7 +41,6 @@
 #include "main/code_02044934.h"
 #include "main/code_020b132c.h"
 #include "code_020c1b28.h"
-#include "main/code_02042e7c.h"
 #include "main/code_02022808.h"
 
 #pragma thumb on

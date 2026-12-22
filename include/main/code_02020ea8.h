@@ -5,9 +5,6 @@
 #include "main/code_020346f0.h"
 #include "itcm/code_01ff9ddc.h"
 #include "itcm/code_01ffa148.h"
-#include "main/code_02028000.h"
-#include "main/code_02043000.h"
-#include "main/code_02044000.h"
 #include "main/code_02035760.h"
 
 void func_02020ea8(CaptureLine *a, UnkStruct_020346f0 *b, s32 c);
