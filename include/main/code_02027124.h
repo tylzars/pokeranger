@@ -14,7 +14,7 @@ struct Unk02027124B {
 };
 
 extern char *data_020e3ec4[];
-extern u8 data_020dc684[];
+extern const u8 data_020dc684[18];
 
 void func_02027124(CaptureLine *a, Vec3 *b);
 void func_02027274(CaptureLine *a, Vec3 *b);
@@ -27,4 +27,3 @@ class MapFgmHandle;
 
 extern char data_020e6404[];
 extern char data_020e6414[];
-

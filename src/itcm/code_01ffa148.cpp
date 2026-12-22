@@ -3,7 +3,6 @@
 #include "main/code_020415d8.h"
 #include "main/code_02091280.h"
 #include "main/code_0203f27c.h"
-#include "main/unk_020dd000.h"
 #include "main/code_020295fc.h"
 #include "main/code_0202ac88.h"
 #include "main/code_02029284.h"
@@ -11,7 +10,6 @@
 #include "main/code_0202ac08.h"
 #include "code_020c1504.h"
 #include "code_020c1734.h"
-#include "main/unk_020e6000.h"
 #include "main/code_020b6508.h"
 #include "main/code_02001afc.h"
 #include "code_020c4fd4.h"
@@ -33,6 +31,20 @@
 #include "main/code_02047210.h"
 
 #pragma thumb off
+
+const s32 data_020dd7cc[16] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 0,
+};
+u8 data_020e6460[3][4] = {
+    {8, 16, 32, 64},
+    {8, 8, 16, 32},
+    {16, 32, 32, 64},
+};
+u8 data_020e646c[3][4] = {
+    {8, 16, 32, 64},
+    {16, 32, 32, 64},
+    {8, 8, 16, 32},
+};
 
 extern "C" void func_01ffb280(UnkStruct_020346f0 *a) {
     Vec3 *p;

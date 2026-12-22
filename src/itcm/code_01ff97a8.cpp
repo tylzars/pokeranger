@@ -198,7 +198,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
     func_0200702c(&a->mUnk_08, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline(&q));
     if (a->mUnk_614 != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
-        G3X_SetToonTable((const u16 *) func_02005c60());
+        G3X_SetToonTable(func_02005c60());
         func_020071f8(&a->mUnk_08, 0, 2, 3, 21, u, 0);
     } else {
         func_020071f8(&a->mUnk_08, 0, 0, 3, 21, u, 0);
@@ -208,7 +208,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
         func_0200702c(a->mUnk_6e0, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline(&w));
         if (a->mUnk_614 != 0) {
             reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
-            G3X_SetToonTable((const u16 *) func_02005c60());
+            G3X_SetToonTable(func_02005c60());
             func_020071f8(a->mUnk_6e0, 0, 2, 3, 21, u, 0);
         } else {
             func_020071f8(a->mUnk_6e0, 0, 0, 3, 21, u, 0);

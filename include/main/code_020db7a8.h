@@ -27,14 +27,3 @@ extern Unk020a410cB data_020f4de0[16];
 extern Unk020a410cB data_020f4e60[16];
 extern Unk020a410cB data_020f4ee0[16];
 extern Unk020a410cB data_020f4f60[10];
-
-extern Unk020a410cB data_020edc3c;
-extern Unk020a410cB data_020edc5c;
-extern Unk020a410cB data_020edc64;
-extern Unk020a410cB data_020edd14;
-extern Unk020a410cB data_020edddc;
-extern Unk020a410cB data_020ede6c;
-extern Unk020a410cB data_020edfd4;
-extern Unk020a410cB data_020edfdc;
-extern Unk020a410cB data_020ee064;
-extern Unk020a410cB data_020ee0f4;

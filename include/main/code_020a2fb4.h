@@ -19,6 +19,16 @@ public:
 struct Unk0209b1a4;
 
 struct UnkStruct_020a2fb4 {
+    s32 func_0209c824(s32 b);
+    s32 func_0209c508(s32 b);
+    s32 func_0209c4d4(s32 b);
+    s32 func_0209c498(s32 b);
+    s32 func_0209c41c(s32 b);
+    s32 func_0209c18c(s32 b);
+    s32 func_0209c094(s32 b);
+    s32 func_0209bc7c(s32 b);
+    s32 func_0209bb10(s32 b);
+    s32 func_0209e674(s32 b);
     s32 func_0209cfd4(s32 b);
     s32 func_020a0b14(s32 b);
     s32 func_0209cb24(s32 b);

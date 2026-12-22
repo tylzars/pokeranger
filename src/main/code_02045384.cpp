@@ -52,7 +52,7 @@ void DrawSegmentChain(Unk02044bd4 *chain) {
             billboard->mUnk_84 |= 0x100;
             if (chain->mUnk_04->vfunc_2() != 5 && chain->mUnk_04->vfunc_2() != 3 && chain->mUnk_04->mUnk_62b != 0) {
                 reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
-                G3X_SetToonTable((const u16 *) func_02005c60());
+                G3X_SetToonTable(func_02005c60());
                 func_020071f8(chain->mUnk_214[i].mUnk_00, toonAttr, 2, 3, 16, chain->mUnk_04->mUnk_41f, toonAttr);
             } else {
                 func_020071f8(chain->mUnk_214[i].mUnk_00, plainAttr, plainAttr, 3, 16, chain->mUnk_04->mUnk_41f,

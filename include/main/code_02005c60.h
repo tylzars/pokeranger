@@ -6,13 +6,13 @@
 
 struct Unk02003260A;
 
-extern u8 data_020dc6d4[];
+extern const u16 data_020dc6d4[32];
 extern u8 data_020e45c4[];
 extern u8 data_020e4768[];
 extern u8 data_020e4780[];
 extern u8 data_020e47a8[];
 
-u8 *func_02005c60();
+const u16 *func_02005c60();
 Unk02003260A *func_02005d08(Unk02003260A *a);
 s32 func_02005dbc();
 

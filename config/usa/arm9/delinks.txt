@@ -1194,7 +1194,7 @@ src/main/code_0202ac08.cpp:
 src/main/code_0202ac88.cpp:
     complete
     .text       start:0x0202ac88 end:0x0202acd0
-    .bss        start:0x020f1980 end:0x020f1984
+    .bss        start:0x020f1980 end:0x020f3988
 
 // provisional: file name and boundaries
 src/main/code_0202acd0.cpp:

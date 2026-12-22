@@ -6,6 +6,10 @@ struct CaptureLine;
 struct Obj;
 class UnkStruct_020346f0;
 
+extern const s32 data_020dd7cc[16];
+extern u8 data_020e6460[3][4];
+extern u8 data_020e646c[3][4];
+
 extern "C" {
 void func_01ffb280(UnkStruct_020346f0 *a);
 void func_01ffb1d4(UnkStruct_020346f0 *a);

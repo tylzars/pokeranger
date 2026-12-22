@@ -263,7 +263,6 @@ class ObjPlttVramMainMgr;
 
 extern ObjPlttVramMainMgr *data_020f473c;
 extern ObjPlttVramSubMgr *data_020f4740;
-extern Unk020f1984 *data_020f1984;
 extern Unk020f1984 *data_020f197c;
 
 class ObjPlttVramMainMgr : public ObjPlttVramMgrBase {

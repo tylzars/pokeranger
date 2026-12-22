@@ -2,7 +2,9 @@
 
 #pragma thumb off
 
+Unk020f1984 *data_020f1984;
 u32 gStagingWordCount;
+u32 data_020f1988[0x800];
 
 // Words for a queued load come from a ring buffer that wraps to the start when full.
 u32 *func_0202ac94(u32 count) {

@@ -994,7 +994,7 @@ extern u8 data_020e4768[];
 extern u8 data_020e4780[];
 extern u8 data_020e47a8[];
 extern u8 data_020e48a8[];
-extern Unk020dc6ac data_020dc6ac[5];
+extern const Unk020dc6ac data_020dc6ac[5];
 
 s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d);
 s32 func_0200345c(CharacterMgr *a, u32 b);

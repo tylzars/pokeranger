@@ -15,6 +15,8 @@ struct Unk02062ea0A {
     Unk02062ea0A() {}
     ~Unk02062ea0A() {}
 };
+signed char data_020e7d3c[15] = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4};
+
 void func_02062ea0(Unk02063384 *a) {
     Unk02062ea0A c;
     UnkStruct_020b2690 *b = (UnkStruct_020b2690 *) a;

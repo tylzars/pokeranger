@@ -136,17 +136,12 @@ Unk020a410cB data_020f4ee0[16] = {
     &UnkStruct_020a2fb4::func_020a0238, &UnkStruct_020a2fb4::func_020a01d8, &UnkStruct_020a2fb4::func_020a00e4,
     &UnkStruct_020a2fb4::func_0209f880, &UnkStruct_020a2fb4::func_0209f828, &UnkStruct_020a2fb4::func_0209f708,
     &UnkStruct_020a2fb4::func_0209f5d4, &UnkStruct_020a2fb4::func_0209f4f0, &UnkStruct_020a2fb4::func_0209f2c4,
-    &UnkStruct_020a2fb4::func_0209f2ac, &UnkStruct_020a2fb4::func_0209f1a8, data_020ee064,
+    &UnkStruct_020a2fb4::func_0209f2ac, &UnkStruct_020a2fb4::func_0209f1a8, &UnkStruct_020a2fb4::func_0209e674,
     &UnkStruct_020a2fb4::func_0209dfa0, &UnkStruct_020a2fb4::func_0209d900, &UnkStruct_020a2fb4::func_0209cfd4,
     &UnkStruct_020a2fb4::func_0209ced4};
 
-Unk020a410cB data_020f4f60[10] = {&UnkStruct_020a2fb4::func_0209cb24,
-                                  data_020edc5c,
-                                  data_020edd14,
-                                  data_020ede6c,
-                                  data_020edddc,
-                                  data_020edfd4,
-                                  data_020edc3c,
-                                  data_020edc64,
-                                  data_020ee0f4,
-                                  data_020edfdc};
+Unk020a410cB data_020f4f60[10] = {&UnkStruct_020a2fb4::func_0209cb24, &UnkStruct_020a2fb4::func_0209c824,
+                                  &UnkStruct_020a2fb4::func_0209c508, &UnkStruct_020a2fb4::func_0209c4d4,
+                                  &UnkStruct_020a2fb4::func_0209c498, &UnkStruct_020a2fb4::func_0209c41c,
+                                  &UnkStruct_020a2fb4::func_0209c18c, &UnkStruct_020a2fb4::func_0209c094,
+                                  &UnkStruct_020a2fb4::func_0209bc7c, &UnkStruct_020a2fb4::func_0209bb10};

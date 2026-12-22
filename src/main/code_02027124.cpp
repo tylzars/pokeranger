@@ -40,6 +40,11 @@
 #include "main/code_02066e28.h"
 #include "main/code_0201f8d4.h"
 
+const u8 data_020dc684[18] = {0, 0, 1, 0, 2, 0, 0, 3, 0, 4, 5, 6, 7, 8, 9, 0, 10, 0};
+char *data_020e3ec4[17] = {
+    "normal", "kakutou", "doku",  "jimen", "hikou", "musi", "iwa",    "normal", "normal",
+    "honoo",  "mizu",    "denki", "kusa",  "koori", "esp",  "normal", "aku",
+};
 static const s32 data_020dd754[4] = {-0xc00, 0xc00, -0x1000, 0x1000};
 static const u16 data_020dd764[16] = {0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff,
                                       0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff};

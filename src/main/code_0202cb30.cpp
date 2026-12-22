@@ -622,7 +622,7 @@ void func_0202cbec(UnkStruct_020346f0 *a) {
     a->mUnk_8c |= 0x100;
     if (a->mUnk_62b != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
-        G3X_SetToonTable((const u16 *) func_02005c60());
+        G3X_SetToonTable(func_02005c60());
         func_020071f8((Unk020071f8 *) ((u8 *) a + 8), 0, 2, 3, 16, a->mUnk_41f, 0);
     } else {
         func_020071f8((Unk020071f8 *) ((u8 *) a + 8), 0, 0, 3, 16, a->mUnk_41f, 0);
@@ -634,7 +634,7 @@ void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {
     s32 i;
     if (a->mUnk_62b != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
-        G3X_SetToonTable((const u16 *) func_02005c60());
+        G3X_SetToonTable(func_02005c60());
         reg_G3_POLYGON_ATTR = (c << 16) | 0x100000e0;
     } else {
         reg_G3_POLYGON_ATTR = (c << 16) | 0x100000c0;

@@ -16,6 +16,13 @@
 #include "main/code_02007818.h"
 #include "main/code_020346f0.h"
 
+u16 data_020f1880;
+CharacterMgr *data_020f1884;
+
+const Unk020dc6ac data_020dc6ac[5] = {
+    {0x7fff, 0x001f, 60}, {0x7fff, 0x7fe0, 60}, {0x7fff, 0x027f, 30}, {0x7fff, 0x03e0, 60}, {0x280a, 0x7fff, 30},
+};
+
 s32 func_02003e48(Unk02003260A *a) {
     if (data_020f18b8 != 0) {
         if (func_0201c21c(data_020f18b8, 0x1000d6) == 1) {
