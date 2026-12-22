@@ -282,7 +282,7 @@ void func_020a7828(UnkStruct_020a7828 *a) {
                 break;
 
             default:
-                n2 = func_020a86a0(a, c);
+                n2 = ExecTrialCommand(a, c);
                 if (c != n2) {
                     c = n2;
                 } else {

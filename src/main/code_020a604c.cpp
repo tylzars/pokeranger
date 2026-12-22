@@ -108,7 +108,7 @@ void func_020a6be0(UnkStruct_020a7828 *a) {
         a->mUnk_336--;
     } else {
         while (a->mUnk_336 == 0) {
-            p = func_020a86a0(a, a->mUnk_018);
+            p = ExecTrialCommand(a, a->mUnk_018);
             if (a->mUnk_018 == p) {
                 p = func_020a7f7c(a, a->mUnk_018);
             }

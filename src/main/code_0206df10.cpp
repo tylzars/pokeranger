@@ -63,13 +63,13 @@ void AdvanceEffectSteering(Unk020655e0B *effect) {
             turnOrRatio = 0;
             if (dot >= 0) {
                 if (dot < 0x1000) {
-                    turnOrRatio = func_020b1218(dot >> 2);
+                    turnOrRatio = LookupArcCos(dot >> 2);
                 }
             } else {
                 if (dot <= -0x1000) {
                     turnOrRatio = 0x3244;
                 } else {
-                    turnOrRatio = 0x3244 - func_020b1218(-dot >> 2);
+                    turnOrRatio = 0x3244 - LookupArcCos(-dot >> 2);
                 }
             }
             if (turnOrRatio > effect->mUnk_324) {
@@ -78,9 +78,9 @@ void AdvanceEffectSteering(Unk020655e0B *effect) {
                 effect->mUnk_324 = 0;
             }
             if (crossOrDist < 0) {
-                func_020b15c0((Vec3 *) &effect->mUnk_2c0, -turnOrRatio);
+                RotateVecY((Vec3 *) &effect->mUnk_2c0, -turnOrRatio);
             } else {
-                func_020b15c0((Vec3 *) &effect->mUnk_2c0, turnOrRatio);
+                RotateVecY((Vec3 *) &effect->mUnk_2c0, turnOrRatio);
             }
             break;
         case 2:

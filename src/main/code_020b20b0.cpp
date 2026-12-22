@@ -6,9 +6,9 @@
 #pragma thumb off
 
 void operator delete(void *a) {
-    func_020b2658(data_020f1864, (u32) a);
+    FreeInOwningHeap(data_020f1864, (u32) a);
 }
 
-void func_020b20b0(void *a) {
-    func_020b2658(data_020f1864, (u32) a);
+void func_020b20b0(void *block) {
+    FreeInOwningHeap(data_020f1864, (u32) block);
 }

@@ -3,9 +3,9 @@
 #include "types.h"
 #include "main/code_020b2624.h"
 
-s32 func_020b23ec(Unk020b2624 *a, u32 b);
-s32 func_020b2470(Unk020b2624 *a, u32 b);
-s32 func_020b249c(Unk020b2624 *a, u32 b);
-s32 func_020b2530(Unk020b2624 *a);
-s32 func_020b2598(Unk020b2624 *a, s32 b);
-s32 func_020b25c8(Unk020b2624 *a);
+s32 IsInUsedBlock(TwoEndHeap *heap, u32 address);
+s32 IsEndBlock(TwoEndHeap *heap, u32 block);
+s32 HasBlockOfSpan(TwoEndHeap *heap, u32 span);
+s32 HasFreedBlock(TwoEndHeap *heap);
+s32 GetTwoEndFreeSize(TwoEndHeap *heap, s32 alignment);
+s32 CountTwoEndBlocks(TwoEndHeap *heap);

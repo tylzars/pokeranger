@@ -27,14 +27,14 @@ const char *func_020020a8(u32 a) {
 
 Unk020f187c::Unk020f187c() {
     mUnk_78 = 0;
-    func_020b34c8(&mUnk_7c);
+    InitSaveStore(&mUnk_7c);
     data_020f187c = this;
     func_02001c34();
 }
 
 Unk020f187c::~Unk020f187c() {
     data_020f187c = 0;
-    func_020b34a8(&mUnk_7c);
+    ReleaseSaveStore(&mUnk_7c);
 }
 
 s32 func_02002000(Unk020f187c *a, void *b, u32 c, const char *d) {
@@ -139,7 +139,7 @@ s32 Unk020f187c::func_02001ecc(void *b, u32 c, const char *d, u8 e) {
 }
 
 s32 Unk020f187c::func_02001e8c(void *b, u32 c, const char *d, s32 e) {
-    s32 f = func_020b2ed4(&mUnk_7c);
+    s32 f = GetSaveStoreStatus(&mUnk_7c);
     if (f == 1) {
         if (func_02001bec(b, c, d, e) != 0) {
             return 6;
@@ -202,7 +202,7 @@ s32 func_02001d70(Unk020f187c *a) {
 }
 
 u32 func_02001d0c(Unk020f187c *a) {
-    switch (func_020b2ed4(&a->mUnk_7c)) {
+    switch (GetSaveStoreStatus(&a->mUnk_7c)) {
         case 0: {
             Unk02001bbcB *b = a->func_02001bbc();
             if (b != 0) {
@@ -229,7 +229,7 @@ u32 func_02001d0c(Unk020f187c *a) {
 
 s32 Unk020f187c::func_02001cc4() {
     if (mUnk_78 == 1) {
-        switch (func_020b3354(&mUnk_7c)) {
+        switch (FormatSaveStore(&mUnk_7c)) {
             case 0:
                 mUnk_78 = 2;
                 return 0;
@@ -252,8 +252,8 @@ s32 Unk020f187c::func_02001cc4() {
 s32 Unk020f187c::func_02001c50() {
     u32 c;
     if (mUnk_78 == 0) {
-        Unk02001c50B b = {"PKR-059", "a00", 0x1202, 10};
-        switch (func_020b33e8(&mUnk_7c, &b)) {
+        SaveStoreParams b = {"PKR-059", "a00", 0x1202, 10};
+        switch (MountSaveStore(&mUnk_7c, &b)) {
             case 0:
                 mUnk_78 = 2;
                 return 0;
@@ -299,7 +299,7 @@ s32 Unk020f187c::func_02001bec(void *b, u32 c, const char *d, s32 e) {
             f->mUnk_04 = c;
             f->mUnk_08 = b;
             if (d != 0) {
-                func_020b2e8c(&mUnk_7c, f->mUnk_0c, d, 28);
+                CopyPaddedString(&mUnk_7c, f->mUnk_0c, d, 28);
             }
             return 1;
         }

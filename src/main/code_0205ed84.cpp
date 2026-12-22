@@ -68,16 +68,16 @@ void func_0205f058(Unk0205ed84G *a, s32 b, s32 c, Vec3 *d) {
 
     if (r[1].mUnk_00 == 0) {
         func_0205f118(a, b - 3, v1);
-        func_020b187c(d, v1, c);
+        EvaluateBSplineBeforeLast(d, v1, c);
     } else if (r[2].mUnk_00 == 0) {
         func_0205f118(a, b - 2, v1);
-        func_020b1b08(d, v1, c);
+        EvaluateBSplineLast(d, v1, c);
     } else if (r[3].mUnk_00 == 0) {
         func_0205f118(a, b - 1, v1);
-        func_020b1dd8(d, v1, c);
+        EvaluateBSpline(d, v1, c);
     } else {
         func_0205f118(a, b, v1);
-        func_020b1dd8(d, v1, c);
+        EvaluateBSpline(d, v1, c);
     }
 }
 

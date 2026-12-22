@@ -39,7 +39,7 @@ typedef struct Unk020f187c {
 
     /* 00 */ Unk02001bbcB mUnk_00[3];
     /* 78 */ s32 mUnk_78;
-    /* 7c */ Unk020b4178 mUnk_7c;
+    /* 7c */ SaveStore mUnk_7c;
 } Unk020f187c;
 
 u32 func_02001d0c(Unk020f187c *a);

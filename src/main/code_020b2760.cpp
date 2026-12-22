@@ -12,7 +12,7 @@ inline HSN::ObjLinkM<HSN::HeapBase>::ObjLinkM() {
     mUnk_0c = 0;
 }
 
-HSN::HeapBase::HeapBase(u32 *a, s32 b) {
-    UnkStruct_020b2690 *d = func_020b26b0(data_020f1864, (u32) a, b, &data_020f1864->mUnk_04);
-    func_v5((Mgr *) ((u8 *) d + 16));
+HSN::HeapBase::HeapBase(u32 *buffer, s32 size) {
+    UnkStruct_020b2690 *parent = FindContainingHeap(data_020f1864, (u32) buffer, size, &data_020f1864->mRootHeap);
+    func_v5((Mgr *) ((u8 *) parent + 16));
 }

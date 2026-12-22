@@ -87,7 +87,7 @@ ModeCheckSystemInit::ModeCheckSystemInit() {
                   0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     func_0201cff4(data_020f18c0);
     func_020b1074(1, func_ov012_020faee4);
-    func_020b1064(1);
+    EnableIntrWithVBlank(1);
     GX_VBlankIntr(1);
     u16 t = reg_OS_IME;
     reg_OS_IME = 1;

@@ -85,7 +85,7 @@ void EmitEffectFan(Unk0206a944 *manager, Unk0206a318B *emitter, s32 angle) {
     velocity.x = emitter->mUnk_1c.x;
     velocity.y = emitter->mUnk_1c.y;
     velocity.z = emitter->mUnk_1c.z;
-    func_020b15c0(&velocity, angle);
+    RotateVecY(&velocity, angle);
     effect = SpawnEmitterEffect(manager, emitter);
     if (effect != NULL) {
         effect->mUnk_2c0 = velocity.x;
@@ -95,7 +95,7 @@ void EmitEffectFan(Unk0206a944 *manager, Unk0206a318B *emitter, s32 angle) {
     velocity.x = emitter->mUnk_1c.x;
     velocity.y = emitter->mUnk_1c.y;
     velocity.z = emitter->mUnk_1c.z;
-    func_020b15c0(&velocity, -angle);
+    RotateVecY(&velocity, -angle);
     effect = SpawnEmitterEffect(manager, emitter);
     if (effect != NULL) {
         effect->mUnk_2c0 = velocity.x;
@@ -115,7 +115,7 @@ void EmitEffectRing(Unk0206a944 *manager, Unk0206a318B *emitter) {
         velocity.x = emitter->mUnk_1c.x;
         velocity.y = emitter->mUnk_1c.y;
         velocity.z = emitter->mUnk_1c.z;
-        func_020b15c0(&velocity, angle);
+        RotateVecY(&velocity, angle);
         angle += angleStep;
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
@@ -138,7 +138,7 @@ void EmitEffectsAllAround(Unk0206a944 *manager, Unk0206a318B *emitter) {
         velocity.x = emitter->mUnk_1c.x;
         velocity.y = emitter->mUnk_1c.y;
         velocity.z = emitter->mUnk_1c.z;
-        func_020b15c0(&velocity, func_020b2bb8(manager->mRandom, 0x6488));
+        RotateVecY(&velocity, func_020b2bb8(manager->mRandom, 0x6488));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
             effect->mUnk_2c0 = velocity.x;
@@ -159,7 +159,7 @@ void EmitEffectsUpward(Unk0206a944 *manager, Unk0206a318B *emitter) {
         velocity.x = zero;
         velocity.y = speed;
         velocity.z = zero;
-        func_020b1478(&velocity, func_020b2bb8(manager->mRandom, 0x2ca));
+        RotateVecZ(&velocity, func_020b2bb8(manager->mRandom, 0x2ca));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
             effect->mUnk_2c0 = velocity.x;
@@ -178,7 +178,7 @@ void EmitEffectsJittered(Unk0206a944 *manager, Unk0206a318B *emitter) {
         velocity.x = emitter->mUnk_1c.x;
         velocity.y = emitter->mUnk_1c.y;
         velocity.z = emitter->mUnk_1c.z;
-        func_020b15c0(&velocity, func_020b2bb8(manager->mRandom, 0x2ca));
+        RotateVecY(&velocity, func_020b2bb8(manager->mRandom, 0x2ca));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
             effect->mUnk_2c0 = velocity.x;

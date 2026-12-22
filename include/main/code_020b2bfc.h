@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+#define RANDOM_MULTIPLIER 0x5d588b65
 struct Unk020b2bfc {
     Unk020b2bfc() {}
     Unk020b2bfc(s32 a) {
@@ -13,4 +14,4 @@ struct Unk020b2bfc {
     /* 0x04 */ u32 mUnk_04;
 };
 
-u32 func_020b2bfc(Unk020b2bfc *a);
+u32 func_020b2bfc(Unk020b2bfc *random);

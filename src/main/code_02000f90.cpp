@@ -16,23 +16,23 @@ inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
 inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
 void HSN::HeapExp::func_v15() {
-    func_020b2380(&mUnk_24);
+    WalkTwoEndHeap(&mUnk_24);
 }
 
 void HSN::HeapExp::func_v14(u32 *a) {
-    func_020b2148(&mUnk_24, a);
+    FreeTwoEndBlock(&mUnk_24, a);
 }
 
 u32 *HSN::HeapExp::func_v13(s32 a) {
-    return func_020b21f8(&mUnk_24, a, mUnk_22, mUnk_20, mUnk_21, mUnk_23);
+    return AllocTwoEndBlock(&mUnk_24, a, mUnk_22, mUnk_20, mUnk_21, mUnk_23);
 }
 
 s32 HSN::HeapExp::func_v12() {
-    return func_020b2598(&mUnk_24, mUnk_20);
+    return GetTwoEndFreeSize(&mUnk_24, mUnk_20);
 }
 
 s32 HSN::HeapExp::func_v11() {
-    return func_020b25c8(&mUnk_24);
+    return CountTwoEndBlocks(&mUnk_24);
 }
 
 s32 HSN::HeapExp::func_v10() {
@@ -44,19 +44,19 @@ s32 HSN::HeapExp::func_v9() {
 }
 
 s32 HSN::HeapExp::func_v19(u32 a) {
-    return func_020b23ec(&mUnk_24, a);
+    return IsInUsedBlock(&mUnk_24, a);
 }
 
 s32 HSN::HeapExp::func_v18(u32 a) {
-    return func_020b2470(&mUnk_24, a);
+    return IsEndBlock(&mUnk_24, a);
 }
 
 s32 HSN::HeapExp::func_v17(u32 a) {
-    return func_020b249c(&mUnk_24, a);
+    return HasBlockOfSpan(&mUnk_24, a);
 }
 
 s32 HSN::HeapExp::func_v16() {
-    return func_020b2530(&mUnk_24);
+    return HasFreedBlock(&mUnk_24);
 }
 
 void HSN::HeapBase::func_v15() {}

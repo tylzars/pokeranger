@@ -29,7 +29,7 @@ inline HSN::ObjLinkM<HSN::HeapBase>::ObjLinkM() {
 inline HSN::HeapBase::HeapBase() {}
 
 inline UnkStruct_02000e10B::UnkStruct_02000e10B() {
-    data_020f1864 = (Unk020b2690B *) this;
+    data_020f1864 = (HeapMgr *) this;
     mUnk_00 = 0;
 }
 

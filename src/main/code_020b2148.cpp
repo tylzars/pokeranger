@@ -4,119 +4,120 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-u32 func_020b2380(Unk020b2624 *a) {
-    u32 *p = 0;
-    u32 *l;
-    u32 *q;
-    u32 *t = a->mUnk_00;
-    u32 x;
-    if (t != 0) {
+// Follows both block chains without changing or reporting anything
+u32 WalkTwoEndHeap(TwoEndHeap *heap) {
+    u32 *stop = NULL;
+    u32 *found;
+    u32 *walk;
+    u32 *first = heap->mLowEnd;
+    u32 link;
+    if (first != NULL) {
         do {
-            l = 0;
-            q = t;
-            if (t != p) {
+            found = NULL;
+            walk = first;
+            if (first != stop) {
                 do {
-                    l = q;
-                    q = (u32 *) (*q & ~3);
-                } while (q != p);
+                    found = walk;
+                    walk = (u32 *) (*walk & ~BLOCK_TAG_MASK);
+                } while (walk != stop);
             }
-            p = l;
-        } while (p != t);
+            stop = found;
+        } while (stop != first);
     }
-    x = *a->mUnk_04;
-    if (x == 0) {
-        return x;
+    link = *heap->mHighEnd;
+    if (link == 0) {
+        return link;
     }
     do {
-        x = *(u32 *) (x & ~3);
-    } while (x != 0);
-    return x;
+        link = *(u32 *) (link & ~BLOCK_TAG_MASK);
+    } while (link != 0);
+    return link;
 }
 
-u32 *func_020b21f8(Unk020b2624 *a, u32 b, s32 c, u32 d, u8 e, u8 f) {
-    b = (b + 3) & ~3;
+u32 *AllocTwoEndBlock(TwoEndHeap *heap, u32 size, s32 fromLow, u32 alignment, u8 reuseFreed, u8 mark) {
+    size = (size + 3) & ~3;
     u32 *n;
     u32 *m;
     u32 *o;
     u32 t;
     u32 g;
-    if (b > func_020b2598(a, d)) {
-        return 0;
+    if (size > GetTwoEndFreeSize(heap, alignment)) {
+        return NULL;
     }
-    if (c != 0) {
-        if (e != 0) {
-            n = a->mUnk_00;
-            m = (u32 *) ((u32) n & ~3);
-            if (m != 0) {
+    if (fromLow != 0) {
+        if (reuseFreed != 0) {
+            n = heap->mLowEnd;
+            m = (u32 *) ((u32) n & ~BLOCK_TAG_MASK);
+            if (m != NULL) {
                 do {
                     t = *m;
-                    if ((t & 1) != 0) {
-                        if (b == (u32) n - (u32) m - 4) {
-                            *m = t & ~1;
+                    if ((t & BLOCK_FREE) != 0) {
+                        if (size == (u32) n - (u32) m - 4) {
+                            *m = t & ~BLOCK_FREE;
                             return m + 1;
                         }
                     }
                     n = m;
-                    m = (u32 *) (t & ~3);
-                } while (m != 0);
+                    m = (u32 *) (t & ~BLOCK_TAG_MASK);
+                } while (m != NULL);
             }
         }
-        n = a->mUnk_00;
-        g = (u32) (n + 1) + d;
-        o = (u32 *) ((g - 1) & ~(d - 1));
-        g = f != 0 ? 2 : 0;
-        o[-1] = (*n & ~3) | g;
-        a->mUnk_00 = (u32 *) ((u32) o + b);
-        *a->mUnk_00 = (u32) (o - 1);
+        n = heap->mLowEnd;
+        g = (u32) (n + 1) + alignment;
+        o = (u32 *) ((g - 1) & ~(alignment - 1));
+        g = mark != 0 ? BLOCK_MARKED : 0;
+        o[-1] = (*n & ~BLOCK_TAG_MASK) | g;
+        heap->mLowEnd = (u32 *) ((u32) o + size);
+        *heap->mLowEnd = (u32) (o - 1);
         return o;
     }
-    if (e != 0) {
-        m = a->mUnk_04;
+    if (reuseFreed != 0) {
+        m = heap->mHighEnd;
         t = *m;
         if (t != 0) {
             do {
-                if ((t & 1) != 0) {
-                    if (b == (t & ~3) - (u32) m - 4) {
-                        *m = *m & ~1;
+                if ((t & BLOCK_FREE) != 0) {
+                    if (size == (t & ~BLOCK_TAG_MASK) - (u32) m - 4) {
+                        *m = *m & ~BLOCK_FREE;
                         return m + 1;
                     }
                 }
-                m = (u32 *) (t & ~3);
+                m = (u32 *) (t & ~BLOCK_TAG_MASK);
                 t = *m;
             } while (t != 0);
         }
     }
-    n = a->mUnk_04;
-    g = (u32) n - b;
-    o = (u32 *) (g & ~(d - 1));
-    a->mUnk_04 = o - 1;
-    g = f != 0 ? 2 : 0;
-    *a->mUnk_04 = ((u32) n & ~3) | g;
+    n = heap->mHighEnd;
+    g = (u32) n - size;
+    o = (u32 *) (g & ~(alignment - 1));
+    heap->mHighEnd = o - 1;
+    g = mark != 0 ? BLOCK_MARKED : 0;
+    *heap->mHighEnd = ((u32) n & ~BLOCK_TAG_MASK) | g;
     return o;
 }
 
-void func_020b2148(Unk020b2624 *a, u32 *b) {
-    u32 *n = b - 1;
+void FreeTwoEndBlock(TwoEndHeap *heap, u32 *block) {
+    u32 *n = block - 1;
     u32 *m;
     u32 t;
-    if (n == (u32 *) *a->mUnk_00) {
-        m = (u32 *) (*n & ~3);
-        while ((*m & 1) != 0) {
+    if (n == (u32 *) *heap->mLowEnd) {
+        m = (u32 *) (*n & ~BLOCK_TAG_MASK);
+        while ((*m & BLOCK_FREE) != 0) {
             n = m;
-            m = (u32 *) (*(u32 *) n & ~3);
+            m = (u32 *) (*(u32 *) n & ~BLOCK_TAG_MASK);
         }
-        a->mUnk_00 = n;
-        *a->mUnk_00 &= ~3;
-    } else if (n == a->mUnk_04) {
-        m = (u32 *) (*n & ~3);
+        heap->mLowEnd = n;
+        *heap->mLowEnd &= ~BLOCK_TAG_MASK;
+    } else if (n == heap->mHighEnd) {
+        m = (u32 *) (*n & ~BLOCK_TAG_MASK);
         t = *m;
-        while ((t & 1) != 0) {
-            m = (u32 *) (t & ~3);
+        while ((t & BLOCK_FREE) != 0) {
+            m = (u32 *) (t & ~BLOCK_TAG_MASK);
             t = *m;
         }
-        a->mUnk_04 = m;
-        *a->mUnk_04 &= ~3;
+        heap->mHighEnd = m;
+        *heap->mHighEnd &= ~BLOCK_TAG_MASK;
     } else {
-        *n |= 1;
+        *n |= BLOCK_FREE;
     }
 }

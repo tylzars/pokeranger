@@ -2,90 +2,111 @@
 
 #include "types.h"
 
+#define SAVE_COPY_HEADER_SIZE 24
+#define SAVE_NAME_SIZE 28
+#define SAVE_ENTRY_SIZE 48
+#define SAVE_DIRECTORY_HEADER_SIZE 32
+#define SAVE_MAGIC_SIZE 8
+#define SAVE_TAG_SIZE 4
+// Flag of a file that keeps a mirror of each copy
+#define SAVE_ENTRY_MIRRORED 1
+#define SAVE_NO_TAIL_COPY 0xff
+// States of the write job
+#define SAVE_JOB_IDLE 0
+#define SAVE_JOB_WRITING 2
+#define SAVE_JOB_WRITING_MIRROR 3
+#define SAVE_JOB_FAILED 4
 struct Unk020b3b5c;
 struct Unk020b3d7c;
 struct Unk020b4058;
-struct Unk020b4178;
+struct SaveStore;
 
-struct Unk02001c50B {
-    /* 00 */ char mUnk_00[8];
-    /* 08 */ char mUnk_08[4];
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
+struct SaveStoreParams {
+    /* 00 */ char mMagic[8];
+    /* 08 */ char mTag[4];
+    /* 0c */ u32 mBackupType;
+    /* 10 */ u32 mEntryMax;
 };
 
-typedef struct Unk020f4fd8 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ void (*mUnk_08)(void *, ...);
-    /* 0c */ void *mUnk_0c;
-} Unk020f4fd8;
+typedef struct CardBackup {
+    /* 00 */ u32 mType;
+    /* 04 */ u16 mLockId;
+    /* 06 */ u16 mFlags;
+    /* 08 */ void (*mCallback)(void *, ...);
+    /* 0c */ void *mCallbackArg;
+} CardBackup;
 
-void func_020b2c1c(Unk020f4fd8 *a, s32 b, void *c, s32 d, void (*e)(void *, ...), void *f, ...);
-s32 func_020b2cc4(Unk020f4fd8 *a, s32 b, void *c, s32 d, ...);
-u8 func_020b2d58(Unk020f4fd8 *a, s32 b, void *c, s32 d, ...);
-void func_020b2dec(Unk020f4fd8 *a, u32 b);
-void func_020b2e10(Unk020f4fd8 *a);
-Unk020f4fd8 *func_020b2e34(Unk020f4fd8 *a);
-void func_020b2e54(void *a);
-void *func_020b2e8c(void *a, void *b, const char *c, u32 d, ...);
-s32 func_020b2ed4(Unk020b4178 *a);
-s32 func_020b2f34(Unk020b4178 *a, Unk020b3d7c *b, s32 c, u8 d, ...);
-s32 func_020b2f98(Unk020b4178 *a, s32 b, ...);
-u32 func_020b2fbc(Unk020b4178 *a, u32 b, ...);
-Unk020b3d7c *func_020b3040(Unk020b4178 *a, ...);
-Unk020b3b5c *func_020b3058(Unk020b4178 *a);
-u32 func_020b3080(Unk020b4178 *a, Unk020b3b5c *b, ...);
-u32 func_020b30ac(void *a, u32 b, ...);
-s32 func_020b30e8(Unk020b4178 *a, Unk020b3b5c *b, ...);
-Unk020b3d7c *func_020b310c(Unk020b4178 *a, const char *b, ...);
-s32 func_020b3150(Unk020b4178 *a, Unk020b3d7c *b, ...);
-s32 func_020b31a8(Unk020b4178 *a, const char *b, u32 c, void *d, u32 e, u16 f, u8 g, Unk020b4058 *h, ...);
-Unk020b3d7c *func_020b3318(Unk020b4178 *a, ...);
-s32 func_020b3354(Unk020b4178 *a);
-void func_020b33d4(void *a, Unk020b3d7c *b);
-s32 func_020b33e8(Unk020b4178 *a, Unk02001c50B *b);
-Unk020b4178 *func_020b34a8(Unk020b4178 *a);
-Unk020b4178 *func_020b34c8(Unk020b4178 *a);
-u32 func_020b3504(void *a, u32 b, u32 c, void *d, ...);
-u32 func_020b3560(void *a, Unk020b4058 *b, ...);
-void func_020b35b8(Unk020b4178 *a, Unk020b3b5c *b);
-void func_020b35f0(void *a, u32 b, u32 c, u32 *d, ...);
-s32 func_020b3648(Unk020b4178 *a, Unk020b3d7c *b, void *c, ...);
-s32 func_020b3674(Unk020b4178 *a, Unk020b3d7c *b, void *c, u8 d, u8 e, Unk020b4058 *f, ...);
-s32 func_020b37e4(Unk020b4178 *a, Unk020b3d7c *b, u32 *c, u32 *d, u32 *e, ...);
-void func_020b3888(Unk020b4178 *a, Unk020b3d7c *b, void *c, u32 d, u32 e, u8 f, ...);
+void WriteCardBackupAsync(CardBackup *backup, s32 offset, void *source, s32 size, void (*callback)(void *, ...),
+                          void *callbackArg, ...);
+s32 WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...);
+u8 ReadCardBackup(CardBackup *backup, s32 offset, void *dest, s32 size, ...);
+void IdentifyCardBackup(CardBackup *backup, u32 type);
+void func_020b2e10(CardBackup *backup);
+CardBackup *func_020b2e34(CardBackup *backup);
+void FinishCardBackupWrite(void *arg);
+void *CopyPaddedString(void *store, void *dest, const char *source, u32 size, ...);
+s32 GetSaveStoreStatus(SaveStore *store);
+s32 GetSaveCopyOffset(SaveStore *store, Unk020b3d7c *entry, s32 copy, u8 isMain, ...);
+s32 GetSaveDirectoryCopyOffset(SaveStore *store, s32 copy, ...);
+u32 FindSaveSpace(SaveStore *store, u32 size, ...);
+Unk020b3d7c *GetSaveFileEntries(SaveStore *store, ...);
+Unk020b3b5c *GetSaveDirectory(SaveStore *store);
+u32 ComputeSaveDirectoryCrc(SaveStore *store, Unk020b3b5c *directory, ...);
+u32 RoundUpToSector(void *store, u32 size, ...);
+s32 IsWrongSaveMagic(SaveStore *store, Unk020b3b5c *directory, ...);
+Unk020b3d7c *FindSaveFileEntry(SaveStore *store, const char *name, ...);
+s32 EraseSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, ...);
+s32 CreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data, u32 copies, u16 flags, u8 async,
+                        Unk020b4058 *outHeader, ...);
+Unk020b3d7c *FindFreeSaveFileEntry(SaveStore *store, ...);
+s32 FormatSaveStore(SaveStore *store);
+void ClearSaveFileEntry(void *store, Unk020b3d7c *entry);
+s32 MountSaveStore(SaveStore *store, SaveStoreParams *params);
+SaveStore *ReleaseSaveStore(SaveStore *store);
+SaveStore *InitSaveStore(SaveStore *store);
+u32 ScrambleData(void *store, u32 key, u32 size, void *data, ...);
+u32 ScrambleCopyHeader(void *store, Unk020b4058 *header, ...);
+void ScrambleSaveDirectory(SaveStore *store, Unk020b3b5c *directory);
+void ScrambleWords(void *store, u32 key, u32 size, u32 *data, ...);
+s32 WriteSaveTail(SaveStore *store, Unk020b3d7c *entry, void *data, ...);
+s32 WriteSaveFileEntry(SaveStore *store, Unk020b3d7c *entry, void *data, u8 async, u8 holdTail, Unk020b4058 *outHeader,
+                       ...);
+s32 FindOldestSaveCopy(SaveStore *store, Unk020b3d7c *entry, u32 *outSaveCount, u32 *outCopy, u32 *outSequence, ...);
+void WriteSaveCopyDataAsync(SaveStore *store, Unk020b3d7c *entry, void *data, u32 copy, u32 key, u8 writeDirectory,
+                            ...);
 
-typedef struct Unk020b392c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-} Unk020b392c;
+// Mirror write and directory update that follow an asynchronous save
+typedef struct SaveWriteJob {
+    /* 00 */ s32 mMirrorData;
+    /* 04 */ s32 mMirrorOffset;
+    /* 08 */ s32 mMirrorSize;
+    /* 0c */ s32 mWriteDirectory;
+    /* 10 */ u8 mState;
+    /* 11 */ u8 mOperation;
+} SaveWriteJob;
 
-struct Unk020b4178 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ Unk020b3b5c *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ char mUnk_0c[8];
+// Files on the card backup: two copies of a directory, then the file data
+struct SaveStore {
+    /* 00 */ u32 mEntryMax;
+    /* 04 */ Unk020b3b5c *mDirectory;
+    /* 08 */ s32 mDirectorySize;
+    /* 0c */ char mMagic[8];
     /* 14 */ u8 pad_14[0x18];
-    /* 2c */ char mUnk_2c[4];
+    /* 2c */ char mTag[4];
     /* 30 */ u8 pad_30[0xc];
-    /* 3c */ u8 mUnk_3c;
-    /* 3d */ u8 mUnk_3d;
+    /* 3c */ u8 mDirectoryScrambled;
+    /* 3d */ u8 mTailCopy;
     /* 3e */ u8 pad_3e[0x2];
-    /* 40 */ Unk020b392c mUnk_40;
+    /* 40 */ SaveWriteJob mWriteJob;
 };
 
-void func_020b392c(Unk020b392c *a);
-void func_020b3974(Unk020b392c *a, ...);
-s32 func_020b3998(Unk020b392c *a, ...);
-s32 func_020b39d4(Unk020b4178 *a, Unk020b3d7c *b, void *c, u32 d, u32 e, ...);
-s32 func_020b3a50(Unk020b4178 *a, u32 b, u32 c, u32 d, u32 e, u32 *f, u16 g, Unk020b4058 *h, ...);
-s32 func_020b3afc(Unk020b4178 *a);
+void OnSavePrimaryWritten(SaveWriteJob *jobArg);
+void OnSaveMirrorWritten(SaveWriteJob *jobArg, ...);
+s32 WriteSaveDirectoryIfAsked(SaveWriteJob *jobArg, ...);
+s32 WriteSaveCopyData(SaveStore *store, Unk020b3d7c *entry, void *data, u32 copy, u32 key, ...);
+s32 WriteSaveCopyHeader(SaveStore *store, u32 offset, u32 crc, u32 saveCount, u32 sequence, u32 *outKey, u16 hasData,
+                        Unk020b4058 *outHeader, ...);
+s32 WriteSaveDirectory(SaveStore *store);
 
-extern Unk020f4fd8 *data_020f4fd8;
-extern Unk020b4178 *data_020f4fdc;
+extern CardBackup *gCardBackup;
+extern SaveStore *gSaveStore;

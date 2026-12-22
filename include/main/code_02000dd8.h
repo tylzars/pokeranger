@@ -22,13 +22,13 @@ public:
     virtual s32 func_v18(u32 a);
     virtual s32 func_v19(u32 a);
 
-    /* 24 */ Unk020b2624 mUnk_24;
+    /* 24 */ TwoEndHeap mUnk_24;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
 };
 
 inline HeapExp::HeapExp(u32 *a, s32 b) : HeapExpBase(a, b) {
-    func_020b2624(&mUnk_24, a, b);
+    InitTwoEndHeap(&mUnk_24, a, b);
     mUnk_2c = (s32) a;
     mUnk_30 = b;
 }

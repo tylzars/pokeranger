@@ -2,7 +2,8 @@
 
 #pragma thumb off
 
-static s32 data_020f0094[1024] = {
+// Arc cosine of index / 1024, in fixed-point radians
+static s32 gArcCosTable[1024] = {
     0x00001921, 0x0000191d, 0x00001919, 0x00001915, 0x00001911, 0x0000190d, 0x00001909, 0x00001905, 0x00001901,
     0x000018fd, 0x000018f9, 0x000018f5, 0x000018f1, 0x000018ed, 0x000018e9, 0x000018e5, 0x000018e1, 0x000018dd,
     0x000018d9, 0x000018d5, 0x000018d1, 0x000018cd, 0x000018c9, 0x000018c5, 0x000018c1, 0x000018bd, 0x000018b9,
@@ -119,10 +120,10 @@ static s32 data_020f0094[1024] = {
     0x000001df, 0x000001bb, 0x00000194, 0x0000016a, 0x00000139, 0x00000100, 0x000000b5,
 };
 
-s32 func_020b1228(Vec3 *a) {
-    return ((a->z == 0) & ((a->x == 0) & (a->y == 0))) != 0 ? 1 : 0;
+s32 func_020b1228(Vec3 *vec) {
+    return ((vec->z == 0) & ((vec->x == 0) & (vec->y == 0))) != 0 ? TRUE : FALSE;
 }
 
-s32 func_020b1218(s32 a) {
-    return data_020f0094[a];
+s32 LookupArcCos(s32 index) {
+    return gArcCosTable[index];
 }

@@ -79,7 +79,7 @@ extern "C" s32 func_01ffea60(void *p, void *q) {
     if (func_01ffeb44(a, &v, b, s) == 0) {
         return 0;
     }
-    s32 t = func_020b1708(&v);
+    s32 t = GetVecLengthSquared(&v);
     if (t < MUL_FIXED12_ROUNDED(s, s)) {
         if (a->mScaledHoleExtent > b->mScaledExtent) {
             s32 d = a->mScaledHoleExtent - b->mScaledExtent;

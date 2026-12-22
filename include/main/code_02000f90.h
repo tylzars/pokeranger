@@ -40,7 +40,7 @@ public:
     /* 04 */ Unk020b0e6cB mUnk_04[2];
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ Unk020f4fd8 mUnk_24;
+    /* 24 */ CardBackup mUnk_24;
     /* 34 */ s32 mUnk_34;
 };
 

@@ -3,10 +3,10 @@
 
 #pragma thumb off
 
-s32 func_020b126c(Vec3 *a) {
-    s64 s = (s64) a->x * a->x + (s64) a->z * a->z;
+s32 func_020b126c(Vec3 *vec) {
+    s64 lengthSquared = (s64) vec->x * vec->x + (s64) vec->z * vec->z;
     reg_CP_SQRTCNT = 1;
-    reg_CP_SQRT_PARAM = s << 2;
+    reg_CP_SQRT_PARAM = lengthSquared << 2;
     while (reg_CP_SQRTCNT & 0x8000) {
     }
     return ((s32) reg_CP_SQRT_RESULT + 1) >> 1;

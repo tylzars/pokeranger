@@ -12,7 +12,7 @@ s32 IsOverlappingFlat(Unk020651f8 *shape, Unk020651f8 *other) {
         return FALSE;
     }
     delta.y = 0;
-    return func_020b1708(&delta) < MUL_FIXED12_ROUNDED(extentSum, extentSum);
+    return GetVecLengthSquared(&delta) < MUL_FIXED12_ROUNDED(extentSum, extentSum);
 }
 
 s32 IsOverlappingWithHeightSlack(Unk020651f8 *shape, Unk020651f8 *other, s32 heightSlack) {
@@ -34,5 +34,5 @@ s32 IsOverlappingWithHeightSlack(Unk020651f8 *shape, Unk020651f8 *other, s32 hei
             delta.y = 0;
         }
     }
-    return func_020b1708(&delta) < MUL_FIXED12_ROUNDED(extentSum, extentSum);
+    return GetVecLengthSquared(&delta) < MUL_FIXED12_ROUNDED(extentSum, extentSum);
 }

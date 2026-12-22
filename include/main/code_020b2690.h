@@ -28,10 +28,10 @@ public:
     /* 0x22 */ u8 mUnk_22;
 };
 
-struct Unk020b2690B {
+struct HeapMgr {
     /* 0x00 */ UnkStruct_020b2690 *mUnk_00;
-    /* 0x04 */ UnkStruct_020b2690 mUnk_04;
+    /* 0x04 */ UnkStruct_020b2690 mRootHeap;
 };
 
-void *func_020b2690(Unk020b2690B *a, u32 b);
-UnkStruct_020b2690 *func_020b26b0(void *a, u32 b, u32 c, UnkStruct_020b2690 *d);
+void *AllocFromCurrentHeap(HeapMgr *mgr, u32 size);
+UnkStruct_020b2690 *FindContainingHeap(void *mgr, u32 address, u32 size, UnkStruct_020b2690 *heap);

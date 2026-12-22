@@ -79,7 +79,7 @@ void func_020011fc() {
                 }
             }
             VBlankIntrWait();
-            func_020b1178();
+            NopAfterVBlankWait();
         }
         if (p != 0) {
             p->~Unk020011fc();

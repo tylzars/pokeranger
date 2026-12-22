@@ -4,7 +4,7 @@
 #include "main/code_02001afc.h"
 
 struct Unk020b0e6cB;
-struct Unk020b2690B;
+struct HeapMgr;
 
 struct Unk02000b88B {
     /* 00 */ s32 mUnk_00;
@@ -18,7 +18,7 @@ extern "C" s32 func_020c7510(s32 a, u32 *b);
 
 void main();
 
-extern Unk020b2690B *data_020f1864;
+extern HeapMgr *data_020f1864;
 
 class UnkStruct_02000e10B {
 public:

@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_020b2658(void *a, u32 b);
+void FreeInOwningHeap(void *mgr, u32 address);

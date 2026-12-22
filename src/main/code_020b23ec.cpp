@@ -3,111 +3,111 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-s32 func_020b25c8(Unk020b2624 *a) {
-    s32 n = 0;
-    u32 *p = (u32 *) (*a->mUnk_00 & ~3);
+s32 CountTwoEndBlocks(TwoEndHeap *heap) {
+    s32 count = 0;
+    u32 *p = (u32 *) (*heap->mLowEnd & ~BLOCK_TAG_MASK);
     u32 x = *p;
     while (x != 0) {
-        p = (u32 *) (x & ~3);
+        p = (u32 *) (x & ~BLOCK_TAG_MASK);
         x = *p;
-        n++;
+        count++;
     }
-    x = *a->mUnk_04;
-    while ((x & 3) != 0) {
-        p = (u32 *) (x & ~3);
+    x = *heap->mHighEnd;
+    while ((x & BLOCK_TAG_MASK) != 0) {
+        p = (u32 *) (x & ~BLOCK_TAG_MASK);
         x = *p;
-        n++;
+        count++;
     }
-    return n;
+    return count;
 }
 
-s32 func_020b2598(Unk020b2624 *a, s32 b) {
-    s32 m = b - 1;
-    s32 t = (s32) a->mUnk_00 + 8 + b;
-    s32 r = (s32) a->mUnk_04 - ((t - 1) & ~m);
-    if (r <= 0) {
-        r = 0;
+s32 GetTwoEndFreeSize(TwoEndHeap *heap, s32 alignment) {
+    s32 alignMask = alignment - 1;
+    s32 lowEnd = (s32) heap->mLowEnd + 8 + alignment;
+    s32 space = (s32) heap->mHighEnd - ((lowEnd - 1) & ~alignMask);
+    if (space <= 0) {
+        space = 0;
     }
-    return r;
+    return space;
 }
 
-s32 func_020b2530(Unk020b2624 *a) {
-    u32 x = *(u32 *) (*a->mUnk_00 & ~3);
+s32 HasFreedBlock(TwoEndHeap *heap) {
+    u32 x = *(u32 *) (*heap->mLowEnd & ~BLOCK_TAG_MASK);
     while (x != 0) {
-        if (x & 1) {
-            return 1;
+        if (x & BLOCK_FREE) {
+            return TRUE;
         }
-        x = *(u32 *) (x & ~3);
+        x = *(u32 *) (x & ~BLOCK_TAG_MASK);
     }
-    x = *a->mUnk_04;
+    x = *heap->mHighEnd;
     while (x != 0) {
-        if (x & 1) {
-            return 1;
+        if (x & BLOCK_FREE) {
+            return TRUE;
         }
-        x = *(u32 *) (x & ~3);
+        x = *(u32 *) (x & ~BLOCK_TAG_MASK);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b249c(Unk020b2624 *a, u32 b) {
+s32 HasBlockOfSpan(TwoEndHeap *heap, u32 span) {
     u32 *q;
-    u32 *p = a->mUnk_00;
+    u32 *p = heap->mLowEnd;
     u32 x;
-    q = (u32 *) (*p & ~3);
-    while (q != 0 && (x = *q) != 0) {
-        if (b == (u32) p - (u32) q) {
-            return 1;
+    q = (u32 *) (*p & ~BLOCK_TAG_MASK);
+    while (q != NULL && (x = *q) != 0) {
+        if (span == (u32) p - (u32) q) {
+            return TRUE;
         }
         p = q;
-        q = (u32 *) (x & ~3);
+        q = (u32 *) (x & ~BLOCK_TAG_MASK);
     }
     u32 x2;
-    u32 *p2 = a->mUnk_04;
+    u32 *p2 = heap->mHighEnd;
     u32 *q2;
-    q2 = (u32 *) (*p2 & ~3);
-    while (q2 != 0 && (x2 = *q2) != 0) {
-        if (b == (u32) q2 - (u32) p2) {
-            return 1;
+    q2 = (u32 *) (*p2 & ~BLOCK_TAG_MASK);
+    while (q2 != NULL && (x2 = *q2) != 0) {
+        if (span == (u32) q2 - (u32) p2) {
+            return TRUE;
         }
         p2 = q2;
-        q2 = (u32 *) (x2 & ~3);
+        q2 = (u32 *) (x2 & ~BLOCK_TAG_MASK);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020b2470(Unk020b2624 *a, u32 b) {
-    s32 r = 1;
-    u32 *t = (u32 *) (b - 4);
-    if (*a->mUnk_00 != (u32) t) {
-        if (a->mUnk_04 != t) {
-            r = 0;
+s32 IsEndBlock(TwoEndHeap *heap, u32 block) {
+    s32 result = TRUE;
+    u32 *header = (u32 *) (block - 4);
+    if (*heap->mLowEnd != (u32) header) {
+        if (heap->mHighEnd != header) {
+            result = FALSE;
         }
     }
-    return r;
+    return result;
 }
 
-s32 func_020b23ec(Unk020b2624 *a, u32 b) {
-    u32 *p = a->mUnk_00;
-    u32 *q = (u32 *) (*p & ~3);
-    while (q != 0) {
-        if ((u32) q <= b && b < (u32) p) {
-            if ((*q & 1) == 0) {
-                return 1;
+s32 IsInUsedBlock(TwoEndHeap *heap, u32 address) {
+    u32 *p = heap->mLowEnd;
+    u32 *q = (u32 *) (*p & ~BLOCK_TAG_MASK);
+    while (q != NULL) {
+        if ((u32) q <= address && address < (u32) p) {
+            if ((*q & BLOCK_FREE) == 0) {
+                return TRUE;
             }
         }
         p = q;
-        q = (u32 *) (*q & ~3);
+        q = (u32 *) (*q & ~BLOCK_TAG_MASK);
     }
-    u32 *r = a->mUnk_04;
-    u32 *s = (u32 *) (*r & ~3);
-    while (s != 0) {
-        if ((u32) r <= b && b < (u32) s) {
+    u32 *r = heap->mHighEnd;
+    u32 *s = (u32 *) (*r & ~BLOCK_TAG_MASK);
+    while (s != NULL) {
+        if ((u32) r <= address && address < (u32) s) {
             if (((u32) r & 1) == 0) {
-                return 1;
+                return TRUE;
             }
         }
         r = s;
-        s = (u32 *) (*s & ~3);
+        s = (u32 *) (*s & ~BLOCK_TAG_MASK);
     }
-    return 0;
+    return FALSE;
 }

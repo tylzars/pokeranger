@@ -9,12 +9,12 @@ extern Unk020b6714 *data_020f5008;
 
 extern void (*data_027c0000[22])(void);
 
-OSIrqMask func_020b1064(OSIrqMask a);
-void func_020b1074(u32 a, void (*b)());
-void func_020b10c0(void *a);
-void func_020b1118();
-void func_020b1174();
-void func_020b1178();
-void func_020b117c(u32 *a, u32 *b);
+OSIrqMask EnableIntrWithVBlank(OSIrqMask mask);
+void func_020b1074(u32 mask, void (*handler)());
+void func_020b10c0(void *unused);
+void RunVBlankIntr();
+void NopAfterVBlankIntr();
+void NopAfterVBlankWait();
+void func_020b117c(u32 *quotient, u32 *remainder);
 
-extern void (*data_020f4fd4)();
+extern void (*gVBlankCallback)();

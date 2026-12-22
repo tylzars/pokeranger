@@ -7,36 +7,36 @@
 
 #pragma thumb off
 
-void (*data_020f4fd4)();
+void (*gVBlankCallback)();
 
-void func_020b117c(u32 *a, u32 *b) {
+void func_020b117c(u32 *quotient, u32 *remainder) {
     while ((reg_CP_DIVCNT & 0x8000) != 0) {
     }
-    *a = reg_CP_DIV_RESULT_L;
+    *quotient = reg_CP_DIV_RESULT_L;
     while ((reg_CP_DIVCNT & 0x8000) != 0) {
     }
-    *b = reg_CP_DIVREM_RESULT_L;
+    *remainder = reg_CP_DIVREM_RESULT_L;
 }
 
-void func_020b1178() {}
+void NopAfterVBlankWait() {}
 
-void func_020b1174() {}
+void NopAfterVBlankIntr() {}
 
-void func_020b1118() {
-    if (data_020f5008 != 0) {
+void RunVBlankIntr() {
+    if (data_020f5008 != NULL) {
         func_020b6524(data_020f5008);
     }
-    if (data_020f4fd4 != 0) {
-        data_020f4fd4();
+    if (gVBlankCallback != NULL) {
+        gVBlankCallback();
     } else {
         ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
     }
-    func_020b1174();
+    NopAfterVBlankIntr();
 }
 
-void func_020b10c0(void *a) {
-    data_020f4fd4 = 0;
-    OS_SetIrqFunction(1, (void (*)(u32)) func_020b1118);
+void func_020b10c0(void *unused) {
+    gVBlankCallback = NULL;
+    OS_SetIrqFunction(1, (void (*)(u32)) RunVBlankIntr);
     OS_EnableIrqMask(1);
     GX_VBlankIntr(1);
     u16 c = reg_OS_IME;
@@ -44,15 +44,15 @@ void func_020b10c0(void *a) {
     OS_EnableInterrupts();
 }
 
-void func_020b1074(u32 a, void (*b)()) {
-    if ((a & 1) != 0) {
-        data_020f4fd4 = b;
-        OS_SetIrqFunction(a | 1, (void (*)(u32)) func_020b1118);
-        a &= ~1;
+void func_020b1074(u32 mask, void (*handler)()) {
+    if ((mask & 1) != 0) {
+        gVBlankCallback = handler;
+        OS_SetIrqFunction(mask | 1, (void (*)(u32)) RunVBlankIntr);
+        mask &= ~1;
     }
-    OS_SetIrqFunction(a, (void (*)(u32)) b);
+    OS_SetIrqFunction(mask, (void (*)(u32)) handler);
 }
 
-OSIrqMask func_020b1064(OSIrqMask a) {
-    return OS_EnableIrqMask(a | 1);
+OSIrqMask EnableIntrWithVBlank(OSIrqMask mask) {
+    return OS_EnableIrqMask(mask | 1);
 }

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020b4178;
+struct SaveStore;
 
 struct Unk020b3bccA {
     /* 00 */ u16 mUnk_00_0 : 7;
@@ -78,19 +78,19 @@ u32 GetCRC16(u32 a, void *b, u32 c);
 
 u32 func_020b3c74(void *a);
 u8 func_020b3bcc(void *a, Unk020b3bccA *b, Unk020b3bccB *c);
-s32 func_020b3b5c(Unk020b4178 *a);
-void func_020b3c88(Unk020b4178 *a, Unk020b3d7c *b, void *c, s32 d, s32 e, u8 f, ...);
-s32 func_020b3d04(Unk020b4178 *a, Unk020b3d7c *b, u8 *c, s32 d, ...);
+s32 func_020b3b5c(SaveStore *a);
+void func_020b3c88(SaveStore *a, Unk020b3d7c *b, void *c, s32 d, s32 e, u8 f, ...);
+s32 func_020b3d04(SaveStore *a, Unk020b3d7c *b, u8 *c, s32 d, ...);
 void func_020b3d58(void *a, ...);
-s32 func_020b3d7c(Unk020b4178 *a, Unk020b3d7c *b, void *c, Unk020b4058 *d, ...);
-void func_020b3f44(Unk020b4178 *a, Unk020b3d7c *b, s32 c, ...);
-s32 func_020b3f84(Unk020b4178 *a, Unk020b3d7c *b, Unk020b4058 *c, void *d, s32 e, s32 f, ...);
-s32 func_020b4058(Unk020b4178 *a, Unk020b3d7c *b, Unk020b4058 *c, u32 *d, s32 e, ...);
-s32 func_020b40bc(Unk020b4178 *a, s32 b, s32 c, void *d, ...);
-s32 func_020b40e8(Unk020b4178 *a, Unk020b3d7c *b, void *e, s32 f, ...);
-s32 func_020b4130(Unk020b4178 *a, Unk020b3d7c *b);
-s32 func_020b4178(Unk020b4178 *a, s32 f, ...);
-u8 func_020b41fc(Unk020b4178 *a, u16 d, u32 e, void *f, ...);
+s32 func_020b3d7c(SaveStore *a, Unk020b3d7c *b, void *c, Unk020b4058 *d, ...);
+void func_020b3f44(SaveStore *a, Unk020b3d7c *b, s32 c, ...);
+s32 func_020b3f84(SaveStore *a, Unk020b3d7c *b, Unk020b4058 *c, void *d, s32 e, s32 f, ...);
+s32 func_020b4058(SaveStore *a, Unk020b3d7c *b, Unk020b4058 *c, u32 *d, s32 e, ...);
+s32 func_020b40bc(SaveStore *a, s32 b, s32 c, void *d, ...);
+s32 func_020b40e8(SaveStore *a, Unk020b3d7c *b, void *e, s32 f, ...);
+s32 func_020b4130(SaveStore *a, Unk020b3d7c *b);
+s32 func_020b4178(SaveStore *a, s32 f, ...);
+u8 func_020b41fc(SaveStore *a, u16 d, u32 e, void *f, ...);
 s32 func_020b4224(Unk020b4408 *a, const char *b, void *c, u32 d, s32 e, u16 f, u8 g, ...);
 s32 func_020b4284(Unk020b4408 *a);
 s32 func_020b42b4(Unk020b4408 *a, void *c, ...);

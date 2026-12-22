@@ -6,17 +6,17 @@
 #pragma thumb off
 
 void *operator new(unsigned long a) {
-    Unk02096248B *b = (Unk02096248B *) func_020b2690(data_020f1864, a);
-    if (b == 0) {
+    Unk02096248B *b = (Unk02096248B *) AllocFromCurrentHeap(data_020f1864, a);
+    if (b == NULL) {
         *(s32 *) 0 = 0;
     }
     return b;
 }
 
-void *func_020b20e8(u32 a) {
-    void *b = func_020b2690(data_020f1864, a);
-    if (b == 0) {
+void *func_020b20e8(u32 size) {
+    void *block = AllocFromCurrentHeap(data_020f1864, size);
+    if (block == NULL) {
         *(s32 *) 0 = 0;
     }
-    return b;
+    return block;
 }

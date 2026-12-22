@@ -2,28 +2,28 @@
 
 #pragma thumb off
 
-UnkStruct_020b2690 *func_020b26b0(void *a, u32 b, u32 c, UnkStruct_020b2690 *d) {
-    if (d->vfunc_24() <= b) {
-        u32 e = d->vfunc_24();
-        u32 f = d->vfunc_28();
-        if (b + c <= e + f) {
-            UnkStruct_020b2690 *g = d->mUnk_18;
-            if (g != 0) {
+UnkStruct_020b2690 *FindContainingHeap(void *mgr, u32 address, u32 size, UnkStruct_020b2690 *heap) {
+    if (heap->vfunc_24() <= address) {
+        u32 start = heap->vfunc_24();
+        u32 length = heap->vfunc_28();
+        if (address + size <= start + length) {
+            UnkStruct_020b2690 *child = heap->mUnk_18;
+            if (child != NULL) {
                 do {
-                    UnkStruct_020b2690 *h = func_020b26b0(a, b, c, g);
-                    if (h != 0) {
-                        return h;
+                    UnkStruct_020b2690 *found = FindContainingHeap(mgr, address, size, child);
+                    if (found != NULL) {
+                        return found;
                     }
-                    g = g->vfunc_10();
-                } while (g != 0);
+                    child = child->vfunc_10();
+                } while (child != NULL);
             }
-            return d;
+            return heap;
         }
     }
-    return 0;
+    return NULL;
 }
 
-void *func_020b2690(Unk020b2690B *a, u32 b) {
-    UnkStruct_020b2690 *p = a->mUnk_00;
-    return p->vfunc_34(b);
+void *AllocFromCurrentHeap(HeapMgr *mgr, u32 size) {
+    UnkStruct_020b2690 *heap = mgr->mUnk_00;
+    return heap->vfunc_34(size);
 }
