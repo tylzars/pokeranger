@@ -42,10 +42,10 @@ class ModeDictionary : public ModeDictionaryInit {
 public:
     ModeDictionary();
     virtual ~ModeDictionary();
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
     void func_ov014_020fbf08(u32 a);
-    UnkStruct_0201e8d0B *func_ov014_020fa744(s32 a, s32 b);
+    FactoryBase *func_ov014_020fa744(s32 a, s32 b);
     void func_ov014_020fa3a0(signed char a);
     s32 func_ov014_020faf70(s32 a, s32 b);
     s32 func_ov014_020fafd8(s32 a, s32 b);
@@ -53,9 +53,9 @@ public:
     void func_ov014_020fb344(u16 *a);
     void func_ov014_020fbf08(signed char a);
     void func_ov014_020fc03c();
-    UnkStruct_0201e8d0B *func_ov014_020fa3c0();
-    UnkStruct_0201e8d0B *func_ov014_020fa50c();
-    UnkStruct_0201e8d0B *func_ov014_020fa628();
+    FactoryBase *func_ov014_020fa3c0();
+    FactoryBase *func_ov014_020fa50c();
+    FactoryBase *func_ov014_020fa628();
     void func_ov014_020fb1d8();
     void func_ov014_020fb494(u16 *a);
     void func_ov014_020fb7fc();
@@ -123,11 +123,5 @@ public:
     /* 9c90 */ u8 mUnk_9c90;
     /* 9c91 */ u8 mUnk_9c91;
 };
-
-inline BgMgrBase::~BgMgrBase() {}
-
-inline BgMgr::~BgMgr() {
-    data_020f3988 = 0;
-}
 
 inline ModeDictionaryInit::~ModeDictionaryInit() {}

@@ -4,15 +4,42 @@
 #include "main/code_02090c28.h"
 #include "main/code_02029640.h"
 #include "main/code_02095b14.h"
+#include "main/code_02095d48.h"
 #include "main/code_0202ac88.h"
 #include "main/code_0201c9c4.h"
 #include "main/code_0201cf54.h"
 #include "main/code_0201d4e4.h"
+#include "main/code_02020470.h"
+#include "main/code_0201f034.h"
+#include "main/code_020b6508.h"
+#include "code_020c22f0.h"
+#include "registers.h"
 
-class ModeSoundLoad {
-public:
-    virtual ~ModeSoundLoad();
-};
+extern "C" char SDK_OVERLAY_OV014_ID[];
+
+extern "C" char SDK_OVERLAY_OV013_ID[];
+
+extern "C" char SDK_OVERLAY_OV012_ID[];
+
+extern "C" char SDK_OVERLAY_OV009_ID[];
+
+extern "C" char SDK_OVERLAY_OV008_ID[];
+
+extern "C" char SDK_OVERLAY_OV011_ID[];
+
+extern "C" char SDK_OVERLAY_OV010_ID[];
+
+extern "C" char SDK_OVERLAY_OV001_ID[];
+
+extern "C" char SDK_OVERLAY_OV006_ID[];
+
+extern "C" char SDK_OVERLAY_OV007_ID[];
+
+extern "C" char SDK_OVERLAY_OV005_ID[];
+
+extern "C" char SDK_OVERLAY_OV002_ID[];
+
+extern "C" char SDK_OVERLAY_OV000_ID[];
 
 struct Unk0201e754;
 struct Unk02003260A;
@@ -69,10 +96,6 @@ s32 func_0201e784(Unk0201e754 *a, s32 b);
 s32 func_0201e7a4(Unk0201e754 *a, s32 b, s32 c);
 s32 func_0201e7cc(Unk0201e754 *a, s32 b);
 
-extern u8 data_020e6138[];
-extern u8 data_020e6194[];
-extern u8 data_020e6164[];
-
 typedef struct Unk020f4fb0 {
     /* 00 */ u8 mUnk_00[0x1e];
     /* 1e */ u8 mUnk_1e[0x1e];
@@ -92,32 +115,6 @@ typedef struct Unk020f4fbc {
     /* 10 */ Unk020f4fbcE *mUnk_10;
     /* 14 */ Unk020f4fbcC *mUnk_14;
 } Unk020f4fbc;
-
-class ObjMgrBase {
-public:
-    ObjMgrBase(s32 b) {
-        mUnk_0004 = -1;
-        mUnk_0408 = 0;
-        mUnk_040c = 0;
-        mUnk_0410 = 0;
-        mUnk_0414 = 0;
-        func_02095c48((Unk02095b54 *) &mUnk_0418, b);
-        func_0202ac88(&mUnk_3c38);
-    }
-    virtual ~ObjMgrBase();
-    virtual void func_v2(s32 a, s32 b) = 0;
-    virtual void func_v3(s32 a, s32 b) = 0;
-
-    /* 0004 */ s32 mUnk_0004;
-    /* 0008 */ u8 pad_0008[0x400];
-    /* 0408 */ s32 mUnk_0408;
-    /* 040c */ s32 mUnk_040c;
-    /* 0410 */ s32 mUnk_0410;
-    /* 0414 */ s32 mUnk_0414;
-    /* 0418 */ u8 mUnk_0418;
-    /* 0419 */ u8 pad_0419[0x381f];
-    /* 3c38 */ u32 mUnk_3c38;
-};
 
 class ModeBase {
 public:
@@ -238,7 +235,6 @@ public:
     virtual s32 func_v113(s32 a, s32 b, s32 c, s32 d);
     virtual s32 func_v114(s32 a);
     virtual void func_v115(s32 a);
-    virtual ~ModeBase();
 
     /* 04 */ s32 mUnk_04;
 };
@@ -257,6 +253,103 @@ class ModeCheckSystem;
 class ModeCommu;
 class ModeDictionary;
 
+class ObjPlttVramSubMgr;
+class ObjPlttVramMainMgr;
+
+extern ObjPlttVramMainMgr *data_020f473c;
+extern ObjPlttVramSubMgr *data_020f4740;
+extern Unk020f1984 *data_020f1984;
+extern Unk020f1984 *data_020f197c;
+
+class ObjPlttVramMainMgr : public ObjPlttVramMgrBase {
+public:
+    ObjPlttVramMainMgr() {
+        data_020f473c = this;
+    }
+    ~ObjPlttVramMainMgr() {
+        data_020f473c = NULL;
+    }
+    virtual s32 func_v0() {
+        return func_020c2300() != 0;
+    }
+};
+
+class ObjPlttVramSubMgr : public ObjPlttVramMgrBase {
+public:
+    ObjPlttVramSubMgr() {
+        data_020f4740 = this;
+    }
+    ~ObjPlttVramSubMgr() {
+        data_020f4740 = NULL;
+    }
+    virtual s32 func_v0() {
+        return func_020c22f0() != 0;
+    }
+};
+
+class ObjMgrBase {
+public:
+    ObjMgrBase(s32 b) {
+        mUnk_0004 = -1;
+        mUnk_0408 = 0;
+        mUnk_040c = 0;
+        mUnk_0410 = 0;
+        mUnk_0414 = 0;
+        func_02095c48((Unk02095b54 *) &mUnk_0418, b);
+        func_0202ac88(&mUnk_3c38);
+    }
+    virtual ~ObjMgrBase() {}
+    virtual void func_v2(s32 a, s32 b) = 0;
+    virtual void func_v3(s32 a, s32 b) = 0;
+
+    /* 0004 */ s32 mUnk_0004;
+    /* 0008 */ u8 pad_0008[0x400];
+    /* 0408 */ s32 mUnk_0408;
+    /* 040c */ s32 mUnk_040c;
+    /* 0410 */ s32 mUnk_0410;
+    /* 0414 */ s32 mUnk_0414;
+    /* 0418 */ u8 mUnk_0418;
+    /* 0419 */ u8 pad_0419[0x381f];
+    /* 3c38 */ u32 mUnk_3c38;
+};
+
+class ObjMainMgr : public ObjMgrBase {
+public:
+    ObjMainMgr(s32 b);
+    virtual ~ObjMainMgr() {
+        data_020f197c = NULL;
+    }
+    virtual void func_v2(s32 a, s32 b) {
+        ((u8 *) &reg_G2_MOSAIC)[1] = a | (b << 4);
+    }
+    virtual void func_v3(s32 a, s32 b) {
+        func_020b6674(data_020f5008, 53, a, 0, b);
+    }
+
+    /* 3c3c */ ObjPlttVramMainMgr mUnk_3c3c;
+};
+
+class ObjSubMgr : public ObjMgrBase {
+public:
+    ObjSubMgr(s32 b);
+    virtual ~ObjSubMgr() {
+        data_020f1984 = NULL;
+    }
+    virtual void func_v2(s32 a, s32 b) {
+        ((u8 *) &reg_G2S_DB_MOSAIC)[1] = a | (b << 4);
+    }
+    virtual void func_v3(s32 a, s32 b) {
+        func_020b6674(data_020f5008, 102, a, 0, b);
+    }
+
+    /* 3c3c */ ObjPlttVramSubMgr mUnk_3c3c;
+};
+
+class ModeSoundLoad {
+public:
+    virtual ~ModeSoundLoad();
+};
+
 class FactoryBase {
 public:
     virtual Mode *func_v0() = 0;
@@ -274,135 +367,119 @@ public:
 class FactoryModeTitle : public Factory<FactoryModeTitle, ModeTitle> {
 public:
     inline FactoryModeTitle();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV000_ID;
+    }
 };
 
 class FactoryModeField : public Factory<FactoryModeField, ModeField> {
 public:
     inline FactoryModeField();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV002_ID;
+    }
 };
 
 class FactoryModeNameselect : public Factory<FactoryModeNameselect, ModeNameselect> {
 public:
     inline FactoryModeNameselect();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV005_ID;
+    }
 };
 
 class FactoryModeDistselect : public Factory<FactoryModeDistselect, ModeDistselect> {
 public:
     inline FactoryModeDistselect();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV007_ID;
+    }
 };
 
 class FactoryModeLetter : public Factory<FactoryModeLetter, ModeLetter> {
 public:
     inline FactoryModeLetter();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV006_ID;
+    }
 };
 
 class FactoryModeWarning : public Factory<FactoryModeWarning, ModeWarning> {
 public:
     inline FactoryModeWarning();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV001_ID;
+    }
 };
 
 class FactoryModeCopyright : public Factory<FactoryModeCopyright, ModeCopyright> {
 public:
     inline FactoryModeCopyright();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV010_ID;
+    }
 };
 
 class FactoryModeTravel : public Factory<FactoryModeTravel, ModeTravel> {
 public:
     inline FactoryModeTravel();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV011_ID;
+    }
 };
 
 class FactoryModeStaffroll : public Factory<FactoryModeStaffroll, ModeStaffroll> {
 public:
     inline FactoryModeStaffroll();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV008_ID;
+    }
 };
 
 class FactoryModeSaveComplete : public Factory<FactoryModeSaveComplete, ModeSaveComplete> {
 public:
     inline FactoryModeSaveComplete();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV009_ID;
+    }
 };
 
 class FactoryModeCheckSystem : public Factory<FactoryModeCheckSystem, ModeCheckSystem> {
 public:
     inline FactoryModeCheckSystem();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV012_ID;
+    }
 };
 
 class FactoryModeCommu : public Factory<FactoryModeCommu, ModeCommu> {
 public:
     inline FactoryModeCommu();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV013_ID;
+    }
 };
 
 class FactoryModeDictionary : public Factory<FactoryModeDictionary, ModeDictionary> {
 public:
     inline FactoryModeDictionary();
-    virtual s32 func_v1();
+    virtual s32 func_v1() {
+        return (s32) SDK_OVERLAY_OV014_ID;
+    }
 };
 
-class UnkStruct_0201e8d0B {
-public:
-    virtual Mode *func_v0();
-    virtual s32 func_v1();
-};
-
-struct Unk020f18cc;
-struct Unk020f18d4;
-struct Unk020f18dc;
-struct Unk020f18e0;
-struct Unk020f18e8;
-struct Unk020f18ec;
-struct Unk020f18f4;
-
-extern s32 data_020f18d0;
-extern UnkStruct_0201e8d0B *data_020f18e4;
-extern s32 data_020f18f0;
-extern Unk020f18cc *data_020f18cc;
-extern Unk020f18d4 *data_020f18d4;
-
-class Unk020f18d8 : public UnkStruct_0201e8d0B {};
-
-extern Unk020f18d8 *data_020f18d8;
-extern Unk020f18dc *data_020f18dc;
-extern Unk020f18e0 *data_020f18e0;
-extern Unk020f18ec *data_020f18ec;
-extern Unk020f18f4 *data_020f18f4;
-
-class Unk020f18f8 : public UnkStruct_0201e8d0B {};
-
-extern Unk020f18f8 *data_020f18f8;
-extern UnkStruct_0201e8d0B *data_020f18fc;
-
-class ObjSubMgr : public ObjMgrBase {
-public:
-    ObjSubMgr(s32 b);
-    virtual ~ObjSubMgr();
-    virtual void func_v2(s32 a, s32 b);
-    virtual void func_v3(s32 a, s32 b);
-
-    /* 3c3c */ s32 mUnk_3c3c;
-    /* 3c40 */ u8 pad_3c40[0x1e38];
-};
-
-class ObjMainMgr : public ObjMgrBase {
-public:
-    ObjMainMgr(s32 b);
-    virtual ~ObjMainMgr();
-    virtual void func_v2(s32 a, s32 b);
-    virtual void func_v3(s32 a, s32 b);
-
-    /* 3c3c */ s32 mUnk_3c3c;
-    /* 3c40 */ u8 pad_3c40[0x1e38];
-};
+extern FactoryModeDictionary *data_020f18cc;
+extern FactoryModeCommu *data_020f18d0;
+extern FactoryModeCheckSystem *data_020f18d4;
+extern FactoryModeSaveComplete *data_020f18d8;
+extern FactoryModeStaffroll *data_020f18dc;
+extern FactoryModeTravel *data_020f18e0;
+extern FactoryModeCopyright *data_020f18e4;
+extern FactoryModeLetter *data_020f18ec;
+extern FactoryModeDistselect *data_020f18f0;
+extern FactoryModeNameselect *data_020f18f4;
+extern FactoryModeField *data_020f18f8;
+extern FactoryModeTitle *data_020f18fc;
 
 struct Unk0201ecd4A {
     Unk0201ecd4A() : mUnk_0000(0x10000), mUnk_5a78(0x4000) {}
@@ -411,7 +488,15 @@ struct Unk0201ecd4A {
     /* 5a78 */ ObjSubMgr mUnk_5a78;
 };
 
-class ModeMgr : public ModeBase, public ModeSoundLoad {
+class Mode : public ModeBank, public ModeBase, public ModeFade {
+public:
+    Mode();
+    virtual ~Mode();
+    virtual FactoryBase *func_v118() = 0;
+    virtual void func_v119();
+};
+
+class ModeMgr : public ModeBase, public ModeFade, public ModeSoundLoad {
 public:
     ModeMgr();
     virtual s32 func_v0(s32 a, s32 b);
@@ -537,8 +622,8 @@ public:
 
     /* 0000c */ u8 pad_0000c[0x58];
     /* 00064 */ Mode *mUnk_00064;
-    /* 00068 */ UnkStruct_0201e8d0B *mUnk_00068;
-    /* 0006c */ UnkStruct_0201e8d0B *mUnk_0006c;
+    /* 00068 */ FactoryBase *mUnk_00068;
+    /* 0006c */ FactoryBase *mUnk_0006c;
     /* 00070 */ Unk0201d4f8A mUnk_00070;
     /* 00170 */ Unk0201c9c4 mUnk_00170;
     /* 01030 */ Unk0201cf54 mUnk_01030;
@@ -644,10 +729,6 @@ public:
     /* 14608 */ u8 mUnk_14608;
 };
 
-extern s32 *data_020f473c;
-extern s32 *data_020f4740;
-extern Unk020f1984 *data_020f1984;
-
 typedef struct Unk020f458c {
     /* 00 */ u32 mUnk_00[8];
     /* 20 */ s32 mUnk_20;
@@ -674,14 +755,5 @@ typedef struct Unk020f1984 {
     /* 0x3c38 */ u32 mUnk_3c38;
 } Unk020f1984;
 
-extern Unk020f1984 *data_020f197c;
-
 void func_0201f008(void *a, u32 b);
 void func_0201efe8(void *a, u32 b, u32 c);
-
-Mode *func_ov014_020fc8e0(Mode *a);
-Mode *func_ov012_020faca4(Mode *a);
-Mode *func_ov007_020fab94(Mode *a);
-Mode *func_ov005_020fc250(Mode *a);
-Mode *func_ov002_0210bc28(Mode *a);
-Mode *func_ov000_020fc6bc(Mode *a);

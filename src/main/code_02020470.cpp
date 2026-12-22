@@ -1,5 +1,5 @@
 #include "main/code_02020470.h"
 
-void func_02020474(void *a) {}
+ModeFade::ModeFade() {}
 
-void func_02020470(void *a) {}
+ModeFade::~ModeFade() {}

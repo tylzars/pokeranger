@@ -47,7 +47,7 @@ class ModeTravel : public ModeTravelInit {
 public:
     ModeTravel();
     virtual ~ModeTravel();
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
 
     /* 034 */ UnkStruct_020fb6e0 mUnk_034;

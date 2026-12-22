@@ -434,7 +434,7 @@ ModeStaffroll::~ModeStaffroll() {
     }
 }
 
-UnkStruct_0201e8d0B *ModeStaffroll::func_v118() {
+FactoryBase *ModeStaffroll::func_v118() {
     Unk02001af4 *r4;
     s32 q;
     s32 c;

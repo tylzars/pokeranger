@@ -132,7 +132,7 @@ ModeCopyright::~ModeCopyright() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffffe0ff;
 }
 
-UnkStruct_0201e8d0B *ModeCopyright::func_v118() {
+FactoryBase *ModeCopyright::func_v118() {
     u32 r = mUnk_34 % 120;
     u32 n;
     mUnk_34 = mUnk_34 + 1;

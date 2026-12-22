@@ -230,7 +230,7 @@ ModeLetter::~ModeLetter() {
     ::operator delete(mUnk_40);
 }
 
-UnkStruct_0201e8d0B *ModeLetter::func_v118() {
+FactoryBase *ModeLetter::func_v118() {
     u32 a = mUnk_38++;
     if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4001) != 0) {
         mUnk_34 = mUnk_38;
@@ -242,7 +242,7 @@ UnkStruct_0201e8d0B *ModeLetter::func_v118() {
     }
     if (mUnk_38 > 0xf8c) {
         func_020180f0(data_020f18ac);
-        return (UnkStruct_0201e8d0B *) data_020f18f0;
+        return data_020f18f0;
     }
     if (mUnk_38 >= 0x1a4 && a < 0x1a4) {
         func_v84(0x331032, 0x28);

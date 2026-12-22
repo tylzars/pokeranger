@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020fa3a0B {
+struct Unk020fa3a0C {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 mUnk_02;
@@ -136,20 +136,11 @@ public:
     ModeTitleInit();
 };
 
-struct Unk020f4754B : public Unk020f4754 {
-    Unk020f4754B() {
-        func_02098fac(this);
-    }
-    ~Unk020f4754B() {
-        func_02098f18(this);
-    }
-};
-
 class ModeTitle : public ModeTitleInit {
 public:
     ModeTitle();
     virtual ~ModeTitle();
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
     void func_ov000_020fc20c();
     void func_ov000_020fc26c(s32 a, s32 b);

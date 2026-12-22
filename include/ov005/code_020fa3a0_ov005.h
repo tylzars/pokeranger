@@ -171,21 +171,6 @@ public:
     /* 1618 */ Bg mUnk_1618;
 };
 
-struct Unk02097f4cB : public Unk02097f4c {
-    Unk02097f4cB() {
-        func_0209892c(this);
-    }
-};
-
-struct Unk020f4754B : public Unk020f4754 {
-    Unk020f4754B() {
-        func_02098fac(this);
-    }
-    ~Unk020f4754B() {
-        func_02098f18(this);
-    }
-};
-
 class UnkStruct_020fbf4cC {
 public:
     virtual ~UnkStruct_020fbf4cC();
@@ -202,7 +187,7 @@ class ModeNameselect : public ModeNameselectInit {
 public:
     ModeNameselect();
     virtual ~ModeNameselect();
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
     void func_ov005_020fbdbc(s32 a);
 

@@ -2102,8 +2102,8 @@ ModeCommu::~ModeCommu() {
     FS_UnloadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_v118() {
-    UnkStruct_0201e8d0B *r = 0;
+FactoryBase *ModeCommu::func_v118() {
+    FactoryBase *r = 0;
     u16 c;
     u16 b;
     func_0206c054(data_ov013_021083e4);
@@ -3337,7 +3337,7 @@ void ModeCommu::func_ov013_020ff848() {
     }
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
     s32 i;
     switch (mUnk_bd6e) {
         case 0:
@@ -3603,7 +3603,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
     s32 d = 1;
     if (mUnk_b5b0 != 0) {
         func_0208e6f4(mUnk_b5b0);
@@ -3788,7 +3788,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
     switch (mUnk_bd6e) {
         case 0:
             mUnk_bd6e = 1;
@@ -3875,7 +3875,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
     u8 *p = func_ov015_02108400();
     switch (mUnk_bd6e) {
         case 0:
@@ -3981,7 +3981,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
     if (mUnk_bc40 != 0) {
         mUnk_bc40 -= 1;
     }
@@ -4074,7 +4074,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
     switch (mUnk_bd6e) {
         case 0: {
             Unk020b0aa8A s;
@@ -4217,7 +4217,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fdb10(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fdb10(s32 b, s32 c) {
     switch (mUnk_bd6e) {
         case 0:
             mUnk_bd6e = 4;
@@ -4290,7 +4290,7 @@ static inline void func_ov013_020fd7b0_inline(s32 a, BOOL b) {
     reg_G2_WININ = t;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
     switch (mUnk_bd6e) {
         case 0:
             mUnk_008c.func_v2(0x88);
@@ -4394,7 +4394,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fd61c(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fd61c(s32 b, s32 c) {
     switch (mUnk_bd6e) {
         case 0:
             mUnk_bd62 = 0x1c20;
@@ -4439,7 +4439,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fd61c(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fd4c4(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fd4c4(s32 b, s32 c) {
     switch (mUnk_bd6e) {
         case 0:
             mUnk_bd6e = 4;
@@ -4482,7 +4482,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fd4c4(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fd3dc(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fd3dc(s32 b, s32 c) {
     switch (mUnk_bd6e) {
         case 0:
             if (func_02020278(this)) {
@@ -4515,7 +4515,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fd3dc(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fd164(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fd164(s32 b, s32 c) {
     func_ov013_02101bc8();
     switch (mUnk_bd6e) {
         case 0:
@@ -4598,7 +4598,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fd164(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
     func_ov013_02101c04();
     func_ov013_02101b54();
     switch (mUnk_bd6e) {
@@ -4811,7 +4811,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
     s32 f = 1;
     s32 i;
     s32 j;
@@ -5023,7 +5023,7 @@ static inline void func_ov013_020fbebc_inline2(s32 a, BOOL b) {
     reg_G2_WINOUT = t;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
     s32 r;
     func_ov013_02101c38(0x80, 0x6e);
     func_ov013_02101b54();
@@ -5227,7 +5227,7 @@ static inline void func_ov013_020fb840_inline(s32 a, BOOL b) {
     reg_G2_WININ = t;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
     vu16 z;
     s32 i;
     u16 *p;
@@ -5456,7 +5456,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fb490(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fb490(s32 b, s32 c) {
     s32 e = 0;
     vu16 z;
     vu16 y;
@@ -5573,7 +5573,7 @@ static inline void func_ov013_020fb2ac_inline(s32 a, BOOL b) {
     reg_G2_WININ = t;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fb2ac(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020fb2ac(s32 b, s32 c) {
     if (mUnk_bc34 != 0) {
         mUnk_bc34->func_ov013_02104b70(mUnk_bc38, mUnk_bd64, mUnk_bd66);
     }
@@ -5622,7 +5622,7 @@ UnkStruct_0201e8d0B *ModeCommu::func_ov013_020fb2ac(s32 b, s32 c) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
+FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
     s32 s;
     if (mUnk_bc34 != 0) {
         mUnk_bc34->func_ov013_02104b70(mUnk_bc38, mUnk_bd64, mUnk_bd66);

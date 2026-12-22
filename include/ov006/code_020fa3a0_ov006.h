@@ -13,7 +13,7 @@ public:
     }
     ModeLetter();
     virtual ~ModeLetter();
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
 
     /* 34 */ s32 mUnk_34;

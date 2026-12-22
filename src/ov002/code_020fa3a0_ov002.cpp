@@ -750,7 +750,7 @@ static inline s32 func_ov002_0210a8c0_inlineC(Unk020f18b4 *h) {
     return r;
 }
 
-UnkStruct_0201e8d0B *ModeField::func_v118() {
+FactoryBase *ModeField::func_v118() {
     s32 e = 0;
     s32 f = 0;
     Unk02014c24 *r4;

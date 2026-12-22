@@ -11,7 +11,7 @@ public:
     }
     ModeCopyright();
     virtual ~ModeCopyright();
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
 
     /* 34 */ u32 mUnk_34;

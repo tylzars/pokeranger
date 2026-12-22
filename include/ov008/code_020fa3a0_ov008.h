@@ -53,7 +53,7 @@ class ModeStaffroll : public Mode {
 public:
     ModeStaffroll();
     virtual ~ModeStaffroll();
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
 
     /* 34 */ Unk020fa8b0B *mUnk_34;

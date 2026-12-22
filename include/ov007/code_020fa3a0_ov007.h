@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020b494c.h"
 #include "main/code_020075cc.h"
 #include "main/code_020147d4.h"
 #include "main/code_02064648.h"
@@ -16,41 +17,6 @@
 #include "main/code_020b7ac8.h"
 
 void func_ov007_020fafb4();
-
-inline BgMgrBase::~BgMgrBase() {}
-
-inline BgMgr::~BgMgr() {
-    data_020f3988 = 0;
-}
-
-struct Unk02007340B {
-    Unk02007340B() {
-        func_02007340(mUnk_00);
-    }
-
-    /* 00 */ u32 mUnk_00[7];
-};
-
-struct Unk02097f4cB : public Unk02097f4c {
-    Unk02097f4cB() {
-        func_0209892c(this);
-    }
-};
-
-struct Unk020f4754B : public Unk020f4754 {
-    Unk020f4754B() {
-        func_02098fac(this);
-    }
-    ~Unk020f4754B() {
-        func_02098f18(this);
-    }
-};
-
-class UnkStruct_020b4d5cB : public UnkStruct_020b4d5c {
-public:
-    virtual s32 func_v0();
-    virtual void func_v1();
-};
 
 class EffectFadeBase : public EffectBase {
 public:
@@ -98,7 +64,7 @@ class ModeDistselect : public ModeDistselectInit {
 public:
     ModeDistselect();
     virtual ~ModeDistselect();
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
     s32 func_020fa3e8(s32 b, s32 c);
 

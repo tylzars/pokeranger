@@ -26,9 +26,6 @@ struct Unk0201f158 {
     /* 6c */ void *mUnk_6c;
 };
 
-extern u8 data_020e562c[];
-extern u8 data_020e5454[];
-
 void func_0201f150(Unk0201f158 *a, void *b);
 void func_0201f158(Unk0201f158 *a, void *b);
 void func_0201f15c(Unk0201f158 *a);
@@ -77,16 +74,3 @@ public:
 inline UnkStruct_0201f3d0::UnkStruct_0201f3d0() {
     func_0201f4d4(this);
 }
-
-s32 func_0201f4e8();
-s32 func_0201f500();
-
-struct ModeFade {};
-
-class Mode : public ModeBank, public ModeBase, public ModeFade {
-public:
-    Mode();
-    virtual ~Mode();
-    virtual UnkStruct_0201e8d0B *func_v118() = 0;
-    virtual void func_v119();
-};

@@ -133,7 +133,7 @@ ModeCheckSystem::~ModeCheckSystem() {
 
 #pragma thumb on
 
-UnkStruct_0201e8d0B *ModeCheckSystem::func_v118() {
+FactoryBase *ModeCheckSystem::func_v118() {
     func_02098b48(&mUnk_579c);
     switch (mUnk_6044) {
         case 1:
@@ -351,7 +351,7 @@ UnkStruct_0201e8d0B *ModeCheckSystem::func_v118() {
         case 15:
             if (func_02020278(this) != 0) {
                 if (func_0209ae50() != 0) {
-                    return (UnkStruct_0201e8d0B *) data_020f18d0;
+                    return data_020f18d0;
                 }
                 return data_020f18e4;
             }

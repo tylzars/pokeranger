@@ -380,15 +380,6 @@ struct Unk020f1898B : public Unk020f1898 {
     }
 };
 
-struct Unk020f4754B : public Unk020f4754 {
-    Unk020f4754B() {
-        func_02098fac(this);
-    }
-    ~Unk020f4754B() {
-        func_02098f18(this);
-    }
-};
-
 class ModeCommu : public ModeCommuInit {
 public:
     static void *operator new(unsigned long a) {
@@ -396,7 +387,7 @@ public:
     }
     ModeCommu();
     virtual ~ModeCommu();
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
     void func_ov013_020fa420(s32 a, s32 b);
     void func_ov013_020fa500(Unk020fa500B *a);
@@ -435,25 +426,25 @@ public:
     void func_ov013_020fa848(s32 b, s32 c, u16 **d);
     void func_ov013_020fabac(s32 b, u16 **c);
     void func_ov013_020faeec();
-    UnkStruct_0201e8d0B *func_ov013_020faff0(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fb2ac(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fb490(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fb840(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fbebc(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fc504(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fcb10(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fd164(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fd3dc(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fd4c4(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fd61c(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fd7b0(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fdb10(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fdcec(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fe158(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fe45c(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020fe7e4(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020feab8(s32 b, s32 c);
-    UnkStruct_0201e8d0B *func_ov013_020ff10c(s32 b, s32 c);
+    FactoryBase *func_ov013_020faff0(s32 b, s32 c);
+    FactoryBase *func_ov013_020fb2ac(s32 b, s32 c);
+    FactoryBase *func_ov013_020fb490(s32 b, s32 c);
+    FactoryBase *func_ov013_020fb840(s32 b, s32 c);
+    FactoryBase *func_ov013_020fbebc(s32 b, s32 c);
+    FactoryBase *func_ov013_020fc504(s32 b, s32 c);
+    FactoryBase *func_ov013_020fcb10(s32 b, s32 c);
+    FactoryBase *func_ov013_020fd164(s32 b, s32 c);
+    FactoryBase *func_ov013_020fd3dc(s32 b, s32 c);
+    FactoryBase *func_ov013_020fd4c4(s32 b, s32 c);
+    FactoryBase *func_ov013_020fd61c(s32 b, s32 c);
+    FactoryBase *func_ov013_020fd7b0(s32 b, s32 c);
+    FactoryBase *func_ov013_020fdb10(s32 b, s32 c);
+    FactoryBase *func_ov013_020fdcec(s32 b, s32 c);
+    FactoryBase *func_ov013_020fe158(s32 b, s32 c);
+    FactoryBase *func_ov013_020fe45c(s32 b, s32 c);
+    FactoryBase *func_ov013_020fe7e4(s32 b, s32 c);
+    FactoryBase *func_ov013_020feab8(s32 b, s32 c);
+    FactoryBase *func_ov013_020ff10c(s32 b, s32 c);
     void func_ov013_020ff848();
     void func_ov013_020ff89c();
     void func_ov013_020ff940();

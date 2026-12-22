@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02020470.h"
 
 struct MenuMgr;
 extern MenuMgr *data_020f4724;
@@ -254,6 +255,15 @@ typedef struct Unk020f4754 : Unk02097f4c {
     /* 68 */ void *mUnk_68;
 } Unk020f4754;
 
+struct Unk020f4754B : public Unk020f4754 {
+    Unk020f4754B() {
+        func_02098fac(this);
+    }
+    ~Unk020f4754B() {
+        func_02098f18(this);
+    }
+};
+
 // callees without a header yet
 
 class MenuPlayerSub;
@@ -431,13 +441,7 @@ void func_020735e8(MenuDictionary *a);
 void func_02073e00(MenuClearChecker *a, int b);
 void func_02073e3c(MenuClearChecker *a);
 
-class UnkStruct_02020470 {
-public:
-    UnkStruct_02020470();
-    virtual ~UnkStruct_02020470();
-};
-
-class MenuBase : public UnkStruct_02020470 {
+class MenuBase : public ModeFade {
 public:
     MenuBase(const Unk020737c8D &a) : mUnk_0014(a), mUnk_0038(0), mUnk_003c(0), mUnk_0040(0) {}
     MenuBase(s32 *a) : mUnk_0014(*(const Unk020737c8D *) a), mUnk_0038(0), mUnk_003c(0), mUnk_0040(0) {}
@@ -2583,7 +2587,6 @@ void func_0202a148(void *a, int b);
 
 #include "main/code_0202ad04.h"
 #include "main/code_02063384.h"
-#include "main/code_02020470.h"
 
 struct Obj;
 class Unk020f4724B;
@@ -2594,17 +2597,7 @@ struct Unk0207018c {
     /* 0xa8 */ Obj *mUnk_a8;
 };
 
-class Unk020f4724E {
-public:
-    Unk020f4724E() {
-        func_02020474(this);
-    }
-    ~Unk020f4724E() {
-        func_02020470(this);
-    }
-};
-
-typedef struct MenuMgr : public Unk020f4724E {
+typedef struct MenuMgr : public ModeFade {
     MenuMgr();
     virtual ~MenuMgr();
 

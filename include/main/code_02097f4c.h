@@ -82,6 +82,12 @@ struct Unk02097f4c;
 
 void func_0209892c(Unk02097f4c *a);
 
+struct Unk02097f4cB : public Unk02097f4c {
+    Unk02097f4cB() {
+        func_0209892c(this);
+    }
+};
+
 void func_02098950(Unk02097f4c *a);
 void func_02098974(u16 *a, char *b);
 const char *func_0209898c(u32 a);

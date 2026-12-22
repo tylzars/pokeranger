@@ -209,7 +209,7 @@ ModeTravel::~ModeTravel() {
     func_020b1074(1, 0);
 }
 
-UnkStruct_0201e8d0B *ModeTravel::func_v118() {
+FactoryBase *ModeTravel::func_v118() {
     if (mUnk_15c == 90) {
         func_020202dc(this, 60);
     } else if (mUnk_15c == 0x582) {
@@ -230,7 +230,7 @@ UnkStruct_0201e8d0B *ModeTravel::func_v118() {
     mUnk_15c++;
     if (mUnk_15c >= 0x5be) {
         func_020180f0(data_020f18ac);
-        return (UnkStruct_0201e8d0B *) data_020f18f8;
+        return data_020f18f8;
     }
     return 0;
 }

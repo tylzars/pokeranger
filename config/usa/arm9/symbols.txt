@@ -1232,7 +1232,7 @@ _Z13func_0201f0b4P8ModeBanki kind:function(thumb,size=0x20) addr:0x0201f0b4
 _Z13func_0201f0d4P8ModeBanki kind:function(thumb,size=0x20) addr:0x0201f0d4
 _Z13func_0201f0f4P8ModeBanki kind:function(thumb,size=0x20) addr:0x0201f0f4
 _Z13func_0201f114P8ModeBanki kind:function(thumb,size=0x20) addr:0x0201f114
-_ZN8ModeBankC1Ev kind:function(thumb,size=0x1a) addr:0x0201f134
+_ZN8ModeBankC2Ev kind:function(thumb,size=0x1a) addr:0x0201f134
 _Z13func_0201f150P11Unk0201f158Pv kind:function(thumb,size=0x8) addr:0x0201f150
 _Z13func_0201f158P11Unk0201f158Pv kind:function(thumb,size=0x4) addr:0x0201f158
 _Z13func_0201f15cP11Unk0201f158 kind:function(thumb,size=0x204) addr:0x0201f15c
@@ -1242,8 +1242,8 @@ _ZN4ModeD1Ev kind:function(thumb,size=0x14) addr:0x0201f390
 _ZN4ModeC2Ev kind:function(thumb,size=0x2c) addr:0x0201f3a4
 _ZN18UnkStruct_0201f3d0C1ERKS_ kind:function(thumb,size=0x102) addr:0x0201f3d0
 _Z13func_0201f4d4P18UnkStruct_0201f3d0 kind:function(thumb,size=0x14) addr:0x0201f4d4
-_Z13func_0201f4e8v kind:function(thumb,size=0x16) addr:0x0201f4e8
-_Z13func_0201f500v kind:function(thumb,size=0x16) addr:0x0201f500
+_ZN18ObjPlttVramMainMgr7func_v0Ev kind:function(thumb,size=0x16) addr:0x0201f4e8
+_ZN17ObjPlttVramSubMgr7func_v0Ev kind:function(thumb,size=0x16) addr:0x0201f500
 _ZN10ObjMgrBaseD1Ev kind:function(thumb,size=0xc) addr:0x0201f518
 _ZN10ObjMgrBaseD0Ev kind:function(thumb,size=0x14) addr:0x0201f524
 _ZN10ObjMainMgr7func_v2Eii kind:function(thumb,size=0x10) addr:0x0201f538
@@ -1320,8 +1320,8 @@ _Z13func_020203f8Pv kind:function(thumb,size=0x1c) addr:0x020203f8
 _Z13func_02020414Pv kind:function(thumb,size=0x1c) addr:0x02020414
 _Z13func_02020430Pv kind:function(thumb,size=0x20) addr:0x02020430
 _Z13func_02020450Pv kind:function(thumb,size=0x20) addr:0x02020450
-_Z13func_02020470Pv kind:function(thumb,size=0x2) addr:0x02020470
-_Z13func_02020474Pv kind:function(thumb,size=0x2) addr:0x02020474
+_ZN8ModeFadeD2Ev kind:function(thumb,size=0x2) addr:0x02020470
+_ZN8ModeFadeC2Ev kind:function(thumb,size=0x2) addr:0x02020474
 _Z13func_02020478P11CaptureLine kind:function(arm,size=0xb4) addr:0x02020478
 _Z13func_0202052cP11CaptureLine kind:function(arm,size=0x24) addr:0x0202052c
 _Z13func_02020550P11CaptureLine kind:function(arm,size=0x5c) addr:0x02020550
@@ -4190,7 +4190,7 @@ _Z13func_02095df8P11Unk02095df8P12Unk02095d48B kind:function(arm,size=0x44) addr
 _Z13func_02095e3cP11Unk02095df8Paij kind:function(arm,size=0x1b8) addr:0x02095e3c
 _Z13func_02095ff4P11Unk02095ff4 kind:function(arm,size=0x38) addr:0x02095ff4
 _Z13func_0209602cP11Unk02095ff4 kind:function(arm,size=0x38) addr:0x0209602c
-_Z13func_02096064P11Unk02096064 kind:function(arm,size=0x158) addr:0x02096064
+_ZN18ObjPlttVramMgrBaseC2Ev kind:function(arm,size=0x158) addr:0x02096064
 _Z13func_020961bcP11Unk020961bc kind:function(arm,size=0x4c) addr:0x020961bc
 _Z13func_02096208P12Unk02095d48B kind:function(arm,size=0x40) addr:0x02096208
 _Z13func_02096248P11Unk02096248i kind:function(thumb,size=0x1a) addr:0x02096248
@@ -6248,7 +6248,7 @@ __sinit_020db790 kind:function(arm,size=0x4) addr:0x020db790
 __sinit_020db794 kind:function(arm,size=0x14) addr:0x020db794
 __sinit_020db7a8 kind:function(thumb,size=0xedc) addr:0x020db7a8
 data_020dc684 kind:data(any) addr:0x020dc684
-@2977 kind:data(any) addr:0x020dc698 local
+@2983 kind:data(any) addr:0x020dc698 local
 data_020dc6ac kind:data(any) addr:0x020dc6ac
 data_020dc6d4 kind:data(any) addr:0x020dc6d4
 data_020dc714 kind:data(any) addr:0x020dc714
@@ -6347,8 +6347,8 @@ data_020de9c8 kind:data(any) addr:0x020de9c8
 data_020dea08 kind:data(any) addr:0x020dea08
 data_020dea48 kind:data(any) addr:0x020dea48
 data_020dea88 kind:data(any) addr:0x020dea88
-@3240 kind:data(any) addr:0x020deaa8 local
-@3250 kind:data(any) addr:0x020deab8 local
+@3246 kind:data(any) addr:0x020deaa8 local
+@3256 kind:data(any) addr:0x020deab8 local
 data_020deac8 kind:data(any) addr:0x020deac8 local
 data_020debe8 kind:data(any) addr:0x020debe8 local
 data_020df148 kind:data(any) addr:0x020df148 local
@@ -6610,26 +6610,26 @@ data_020e5200 kind:data(any) addr:0x020e5200
 data_020e5210 kind:data(any) addr:0x020e5210
 data_020e5220 kind:data(any) addr:0x020e5220 local
 data_020e5224 kind:data(any) addr:0x020e5224 local
-@3760 kind:data(any) addr:0x020e5230 local
-@3761 kind:data(any) addr:0x020e5240 local
-@3118 kind:data(any) addr:0x020e5250 local
-@3119 kind:data(any) addr:0x020e525c local
-@3120 kind:data(any) addr:0x020e5268 local
-@3121 kind:data(any) addr:0x020e5274 local
-@3123 kind:data(any) addr:0x020e5284 local
-@3124 kind:data(any) addr:0x020e528c local
-@3133 kind:data(any) addr:0x020e5298 local
-@3134 kind:data(any) addr:0x020e52a4 local
-@3135 kind:data(any) addr:0x020e52b4 local
-@3137 kind:data(any) addr:0x020e52c4 local
-@3138 kind:data(any) addr:0x020e52d4 local
-@3140 kind:data(any) addr:0x020e52e4 local
-@3141 kind:data(any) addr:0x020e52f0 local
-@3143 kind:data(any) addr:0x020e52fc local
-@3144 kind:data(any) addr:0x020e5304 local
-@3985 kind:data(any) addr:0x020e5310 local
-@3986 kind:data(any) addr:0x020e532c local
-@3987 kind:data(any) addr:0x020e533c local
+@3764 kind:data(any) addr:0x020e5230 local
+@3765 kind:data(any) addr:0x020e5240 local
+@3124 kind:data(any) addr:0x020e5250 local
+@3125 kind:data(any) addr:0x020e525c local
+@3126 kind:data(any) addr:0x020e5268 local
+@3127 kind:data(any) addr:0x020e5274 local
+@3129 kind:data(any) addr:0x020e5284 local
+@3130 kind:data(any) addr:0x020e528c local
+@3139 kind:data(any) addr:0x020e5298 local
+@3140 kind:data(any) addr:0x020e52a4 local
+@3141 kind:data(any) addr:0x020e52b4 local
+@3143 kind:data(any) addr:0x020e52c4 local
+@3144 kind:data(any) addr:0x020e52d4 local
+@3146 kind:data(any) addr:0x020e52e4 local
+@3147 kind:data(any) addr:0x020e52f0 local
+@3149 kind:data(any) addr:0x020e52fc local
+@3150 kind:data(any) addr:0x020e5304 local
+@3991 kind:data(any) addr:0x020e5310 local
+@3992 kind:data(any) addr:0x020e532c local
+@3993 kind:data(any) addr:0x020e533c local
 data_020e5340 kind:data(any) addr:0x020e5340
 data_020e5348 kind:data(any) addr:0x020e5348
 _ZTV8BgHandle kind:data(any) addr:0x020e5354
@@ -6639,125 +6639,158 @@ data_020e5378 kind:data(any) addr:0x020e5378
 _ZTS3Obj kind:data(any) addr:0x020e5384
 _ZTI3Obj kind:data(any) addr:0x020e538c
 _ZTS4Mode kind:data(any) addr:0x020e5394
-data_020e539c kind:data(any) addr:0x020e539c
+_ZTI13ModeSoundLoad kind:data(any) addr:0x020e539c
 _ZTI8ModeFade kind:data(any) addr:0x020e53a4
 _ZTI8ModeBank kind:data(any) addr:0x020e53ac
 _ZTI8ModeBase kind:data(any) addr:0x020e53b4
-data_020e53bc kind:data(any) addr:0x020e53bc
+_ZTS7ModeMgr kind:data(any) addr:0x020e53bc
 _ZTS8ModeBase kind:data(any) addr:0x020e53c8
 _ZTS8ModeFade kind:data(any) addr:0x020e53d4
 _ZTS8ModeBank kind:data(any) addr:0x020e53e0
-data_020e53ec kind:data(any) addr:0x020e53ec
-data_020e53fc kind:data(any) addr:0x020e53fc
+_ZTS13ModeSoundLoad kind:data(any) addr:0x020e53ec
+_ZTI7ModeMgr kind:data(any) addr:0x020e53fc
 _ZTI4Mode kind:data(any) addr:0x020e5424
 _ZTV8ModeBase kind:data(any) addr:0x020e544c
 data_020e5454 kind:data(any) addr:0x020e5454
+_ZTV4Mode kind:data(any) addr:0x020e5624
 data_020e562c kind:data(any) addr:0x020e562c
+_ZTV7ModeMgr kind:data(any) addr:0x020e580c
 data_020e5814 kind:data(any) addr:0x020e5814
 data_020e59f4 kind:data(any) addr:0x020e59f4
+_ZTV21FactoryModeDictionary kind:data(any) addr:0x020e59fc
 data_020e5a04 kind:data(any) addr:0x020e5a04
-data_020e5a0c kind:data(any) addr:0x020e5a0c
-data_020e5a24 kind:data(any) addr:0x020e5a24
+_ZTS21FactoryModeDictionary kind:data(any) addr:0x020e5a0c
+_ZTI21FactoryModeDictionary kind:data(any) addr:0x020e5a24
+_ZTV7FactoryI21FactoryModeDictionary14ModeDictionaryE kind:data(any) addr:0x020e5a30
 data_020e5a38 kind:data(any) addr:0x020e5a38
-data_020e5a40 kind:data(any) addr:0x020e5a40
-data_020e5a74 kind:data(any) addr:0x020e5a74
+_ZTS7FactoryI21FactoryModeDictionary14ModeDictionaryE kind:data(any) addr:0x020e5a40
+_ZTI7FactoryI21FactoryModeDictionary14ModeDictionaryE kind:data(any) addr:0x020e5a74
+_ZTV16FactoryModeCommu kind:data(any) addr:0x020e5a80
 data_020e5a88 kind:data(any) addr:0x020e5a88
-data_020e5a90 kind:data(any) addr:0x020e5a90
-data_020e5aa4 kind:data(any) addr:0x020e5aa4
+_ZTS16FactoryModeCommu kind:data(any) addr:0x020e5a90
+_ZTI16FactoryModeCommu kind:data(any) addr:0x020e5aa4
+_ZTV7FactoryI16FactoryModeCommu9ModeCommuE kind:data(any) addr:0x020e5ab0
 data_020e5ab8 kind:data(any) addr:0x020e5ab8
-data_020e5ac0 kind:data(any) addr:0x020e5ac0
-data_020e5ae8 kind:data(any) addr:0x020e5ae8
+_ZTS7FactoryI16FactoryModeCommu9ModeCommuE kind:data(any) addr:0x020e5ac0
+_ZTI7FactoryI16FactoryModeCommu9ModeCommuE kind:data(any) addr:0x020e5ae8
+_ZTV22FactoryModeCheckSystem kind:data(any) addr:0x020e5af4
 data_020e5afc kind:data(any) addr:0x020e5afc
-data_020e5b04 kind:data(any) addr:0x020e5b04
-data_020e5b20 kind:data(any) addr:0x020e5b20
+_ZTS22FactoryModeCheckSystem kind:data(any) addr:0x020e5b04
+_ZTI22FactoryModeCheckSystem kind:data(any) addr:0x020e5b20
+_ZTV7FactoryI22FactoryModeCheckSystem15ModeCheckSystemE kind:data(any) addr:0x020e5b2c
 data_020e5b34 kind:data(any) addr:0x020e5b34
-data_020e5b3c kind:data(any) addr:0x020e5b3c
-data_020e5b70 kind:data(any) addr:0x020e5b70
+_ZTS7FactoryI22FactoryModeCheckSystem15ModeCheckSystemE kind:data(any) addr:0x020e5b3c
+_ZTI7FactoryI22FactoryModeCheckSystem15ModeCheckSystemE kind:data(any) addr:0x020e5b70
+_ZTV23FactoryModeSaveComplete kind:data(any) addr:0x020e5b7c
 data_020e5b84 kind:data(any) addr:0x020e5b84
-data_020e5b8c kind:data(any) addr:0x020e5b8c
-data_020e5ba8 kind:data(any) addr:0x020e5ba8
+_ZTS23FactoryModeSaveComplete kind:data(any) addr:0x020e5b8c
+_ZTI23FactoryModeSaveComplete kind:data(any) addr:0x020e5ba8
+_ZTV7FactoryI23FactoryModeSaveComplete16ModeSaveCompleteE kind:data(any) addr:0x020e5bb4
 data_020e5bbc kind:data(any) addr:0x020e5bbc
-data_020e5bc4 kind:data(any) addr:0x020e5bc4
-data_020e5bfc kind:data(any) addr:0x020e5bfc
+_ZTS7FactoryI23FactoryModeSaveComplete16ModeSaveCompleteE kind:data(any) addr:0x020e5bc4
+_ZTI7FactoryI23FactoryModeSaveComplete16ModeSaveCompleteE kind:data(any) addr:0x020e5bfc
+_ZTV20FactoryModeStaffroll kind:data(any) addr:0x020e5c08
 data_020e5c10 kind:data(any) addr:0x020e5c10
-data_020e5c18 kind:data(any) addr:0x020e5c18
-data_020e5c30 kind:data(any) addr:0x020e5c30
+_ZTS20FactoryModeStaffroll kind:data(any) addr:0x020e5c18
+_ZTI20FactoryModeStaffroll kind:data(any) addr:0x020e5c30
+_ZTV7FactoryI20FactoryModeStaffroll13ModeStaffrollE kind:data(any) addr:0x020e5c3c
 data_020e5c44 kind:data(any) addr:0x020e5c44
-data_020e5c4c kind:data(any) addr:0x020e5c4c
-data_020e5c7c kind:data(any) addr:0x020e5c7c
+_ZTS7FactoryI20FactoryModeStaffroll13ModeStaffrollE kind:data(any) addr:0x020e5c4c
+_ZTI7FactoryI20FactoryModeStaffroll13ModeStaffrollE kind:data(any) addr:0x020e5c7c
+_ZTV17FactoryModeTravel kind:data(any) addr:0x020e5c88
 data_020e5c90 kind:data(any) addr:0x020e5c90
-data_020e5c98 kind:data(any) addr:0x020e5c98
-data_020e5cac kind:data(any) addr:0x020e5cac
+_ZTS17FactoryModeTravel kind:data(any) addr:0x020e5c98
+_ZTI17FactoryModeTravel kind:data(any) addr:0x020e5cac
+_ZTV7FactoryI17FactoryModeTravel10ModeTravelE kind:data(any) addr:0x020e5cb8
 data_020e5cc0 kind:data(any) addr:0x020e5cc0
-data_020e5cc8 kind:data(any) addr:0x020e5cc8
-data_020e5cf4 kind:data(any) addr:0x020e5cf4
+_ZTS7FactoryI17FactoryModeTravel10ModeTravelE kind:data(any) addr:0x020e5cc8
+_ZTI7FactoryI17FactoryModeTravel10ModeTravelE kind:data(any) addr:0x020e5cf4
+_ZTV20FactoryModeCopyright kind:data(any) addr:0x020e5d00
 data_020e5d08 kind:data(any) addr:0x020e5d08
-data_020e5d10 kind:data(any) addr:0x020e5d10
-data_020e5d28 kind:data(any) addr:0x020e5d28
+_ZTS20FactoryModeCopyright kind:data(any) addr:0x020e5d10
+_ZTI20FactoryModeCopyright kind:data(any) addr:0x020e5d28
+_ZTV7FactoryI20FactoryModeCopyright13ModeCopyrightE kind:data(any) addr:0x020e5d34
 data_020e5d3c kind:data(any) addr:0x020e5d3c
-data_020e5d44 kind:data(any) addr:0x020e5d44
-data_020e5d74 kind:data(any) addr:0x020e5d74
+_ZTS7FactoryI20FactoryModeCopyright13ModeCopyrightE kind:data(any) addr:0x020e5d44
+_ZTI7FactoryI20FactoryModeCopyright13ModeCopyrightE kind:data(any) addr:0x020e5d74
+_ZTV18FactoryModeWarning kind:data(any) addr:0x020e5d80
 data_020e5d88 kind:data(any) addr:0x020e5d88
-data_020e5d90 kind:data(any) addr:0x020e5d90
-data_020e5da8 kind:data(any) addr:0x020e5da8
+_ZTS18FactoryModeWarning kind:data(any) addr:0x020e5d90
+_ZTI18FactoryModeWarning kind:data(any) addr:0x020e5da8
+_ZTV7FactoryI18FactoryModeWarning11ModeWarningE kind:data(any) addr:0x020e5db4
 data_020e5dbc kind:data(any) addr:0x020e5dbc
-data_020e5dc4 kind:data(any) addr:0x020e5dc4
-data_020e5df0 kind:data(any) addr:0x020e5df0
+_ZTS7FactoryI18FactoryModeWarning11ModeWarningE kind:data(any) addr:0x020e5dc4
+_ZTI7FactoryI18FactoryModeWarning11ModeWarningE kind:data(any) addr:0x020e5df0
+_ZTV17FactoryModeLetter kind:data(any) addr:0x020e5dfc
 data_020e5e04 kind:data(any) addr:0x020e5e04
-data_020e5e0c kind:data(any) addr:0x020e5e0c
-data_020e5e20 kind:data(any) addr:0x020e5e20
+_ZTS17FactoryModeLetter kind:data(any) addr:0x020e5e0c
+_ZTI17FactoryModeLetter kind:data(any) addr:0x020e5e20
+_ZTV7FactoryI17FactoryModeLetter10ModeLetterE kind:data(any) addr:0x020e5e2c
 data_020e5e34 kind:data(any) addr:0x020e5e34
-data_020e5e3c kind:data(any) addr:0x020e5e3c
-data_020e5e68 kind:data(any) addr:0x020e5e68
+_ZTS7FactoryI17FactoryModeLetter10ModeLetterE kind:data(any) addr:0x020e5e3c
+_ZTI7FactoryI17FactoryModeLetter10ModeLetterE kind:data(any) addr:0x020e5e68
+_ZTV21FactoryModeDistselect kind:data(any) addr:0x020e5e74
 data_020e5e7c kind:data(any) addr:0x020e5e7c
-data_020e5e84 kind:data(any) addr:0x020e5e84
-data_020e5e9c kind:data(any) addr:0x020e5e9c
+_ZTS21FactoryModeDistselect kind:data(any) addr:0x020e5e84
+_ZTI21FactoryModeDistselect kind:data(any) addr:0x020e5e9c
+_ZTV7FactoryI21FactoryModeDistselect14ModeDistselectE kind:data(any) addr:0x020e5ea8
 data_020e5eb0 kind:data(any) addr:0x020e5eb0
-data_020e5eb8 kind:data(any) addr:0x020e5eb8
-data_020e5eec kind:data(any) addr:0x020e5eec
+_ZTS7FactoryI21FactoryModeDistselect14ModeDistselectE kind:data(any) addr:0x020e5eb8
+_ZTI7FactoryI21FactoryModeDistselect14ModeDistselectE kind:data(any) addr:0x020e5eec
+_ZTV21FactoryModeNameselect kind:data(any) addr:0x020e5ef8
 data_020e5f00 kind:data(any) addr:0x020e5f00
-data_020e5f08 kind:data(any) addr:0x020e5f08
-data_020e5f20 kind:data(any) addr:0x020e5f20
+_ZTS21FactoryModeNameselect kind:data(any) addr:0x020e5f08
+_ZTI21FactoryModeNameselect kind:data(any) addr:0x020e5f20
+_ZTV7FactoryI21FactoryModeNameselect14ModeNameselectE kind:data(any) addr:0x020e5f2c
 data_020e5f34 kind:data(any) addr:0x020e5f34
-data_020e5f3c kind:data(any) addr:0x020e5f3c
-data_020e5f70 kind:data(any) addr:0x020e5f70
+_ZTS7FactoryI21FactoryModeNameselect14ModeNameselectE kind:data(any) addr:0x020e5f3c
+_ZTI7FactoryI21FactoryModeNameselect14ModeNameselectE kind:data(any) addr:0x020e5f70
+_ZTV16FactoryModeField kind:data(any) addr:0x020e5f7c
 data_020e5f84 kind:data(any) addr:0x020e5f84
-data_020e5f8c kind:data(any) addr:0x020e5f8c
-data_020e5fa0 kind:data(any) addr:0x020e5fa0
+_ZTS16FactoryModeField kind:data(any) addr:0x020e5f8c
+_ZTI16FactoryModeField kind:data(any) addr:0x020e5fa0
+_ZTV7FactoryI16FactoryModeField9ModeFieldE kind:data(any) addr:0x020e5fac
 data_020e5fb4 kind:data(any) addr:0x020e5fb4
-data_020e5fbc kind:data(any) addr:0x020e5fbc
-data_020e5fe4 kind:data(any) addr:0x020e5fe4
+_ZTS7FactoryI16FactoryModeField9ModeFieldE kind:data(any) addr:0x020e5fbc
+_ZTI7FactoryI16FactoryModeField9ModeFieldE kind:data(any) addr:0x020e5fe4
+_ZTV16FactoryModeTitle kind:data(any) addr:0x020e5ff0
 data_020e5ff8 kind:data(any) addr:0x020e5ff8
-data_020e6000 kind:data(any) addr:0x020e6000
-data_020e6014 kind:data(any) addr:0x020e6014
+_ZTS16FactoryModeTitle kind:data(any) addr:0x020e6000
+_ZTI16FactoryModeTitle kind:data(any) addr:0x020e6014
+_ZTV7FactoryI16FactoryModeTitle9ModeTitleE kind:data(any) addr:0x020e6020
 data_020e6028 kind:data(any) addr:0x020e6028
-data_020e6030 kind:data(any) addr:0x020e6030
-data_020e6058 kind:data(any) addr:0x020e6058
+_ZTS7FactoryI16FactoryModeTitle9ModeTitleE kind:data(any) addr:0x020e6030
+_ZTI7FactoryI16FactoryModeTitle9ModeTitleE kind:data(any) addr:0x020e6058
+_ZTV11FactoryBase kind:data(any) addr:0x020e6064
 data_020e606c kind:data(any) addr:0x020e606c
-data_020e6074 kind:data(any) addr:0x020e6074
-data_020e6084 kind:data(any) addr:0x020e6084
+_ZTS11FactoryBase kind:data(any) addr:0x020e6074
+_ZTI11FactoryBase kind:data(any) addr:0x020e6084
+_ZTV13ModeSoundLoad kind:data(any) addr:0x020e608c
 data_020e6094 kind:data(any) addr:0x020e6094
 _ZTV9ObjSubMgr kind:data(any) addr:0x020e609c
 data_020e60a4 kind:data(any) addr:0x020e60a4
-data_020e60b4 kind:data(any) addr:0x020e60b4
-data_020e60c0 kind:data(any) addr:0x020e60c0
+_ZTS9ObjSubMgr kind:data(any) addr:0x020e60b4
+_ZTI9ObjSubMgr kind:data(any) addr:0x020e60c0
 _ZTV10ObjMainMgr kind:data(any) addr:0x020e60cc
 data_020e60d4 kind:data(any) addr:0x020e60d4
-data_020e60e4 kind:data(any) addr:0x020e60e4
-data_020e60f4 kind:data(any) addr:0x020e60f4
+_ZTS10ObjMainMgr kind:data(any) addr:0x020e60e4
+_ZTI10ObjMainMgr kind:data(any) addr:0x020e60f4
 _ZTV10ObjMgrBase kind:data(any) addr:0x020e6100
 data_020e6108 kind:data(any) addr:0x020e6108
-data_020e6118 kind:data(any) addr:0x020e6118
-data_020e6128 kind:data(any) addr:0x020e6128
+_ZTS10ObjMgrBase kind:data(any) addr:0x020e6118
+_ZTI10ObjMgrBase kind:data(any) addr:0x020e6128
+_ZTV17ObjPlttVramSubMgr kind:data(any) addr:0x020e6130
 data_020e6138 kind:data(any) addr:0x020e6138
-data_020e613c kind:data(any) addr:0x020e613c
-data_020e6150 kind:data(any) addr:0x020e6150
+_ZTS17ObjPlttVramSubMgr kind:data(any) addr:0x020e613c
+_ZTI17ObjPlttVramSubMgr kind:data(any) addr:0x020e6150
+_ZTV18ObjPlttVramMainMgr kind:data(any) addr:0x020e615c
 data_020e6164 kind:data(any) addr:0x020e6164
-data_020e6168 kind:data(any) addr:0x020e6168
-data_020e6180 kind:data(any) addr:0x020e6180
+_ZTS18ObjPlttVramMainMgr kind:data(any) addr:0x020e6168
+_ZTI18ObjPlttVramMainMgr kind:data(any) addr:0x020e6180
+_ZTV18ObjPlttVramMgrBase kind:data(any) addr:0x020e618c
 data_020e6194 kind:data(any) addr:0x020e6194
-data_020e6198 kind:data(any) addr:0x020e6198
-data_020e61b0 kind:data(any) addr:0x020e61b0
+_ZTS18ObjPlttVramMgrBase kind:data(any) addr:0x020e6198
+_ZTI18ObjPlttVramMgrBase kind:data(any) addr:0x020e61b0
 data_020e61b8 kind:data(any) addr:0x020e61b8
 data_020e61bc kind:data(any) addr:0x020e61bc
 data_020e61c0 kind:data(any) addr:0x020e61c0
@@ -6821,10 +6854,10 @@ _ZTV9BgMgrBase kind:data(any) addr:0x020e64f8
 data_020e6500 kind:data(any) addr:0x020e6500
 data_020e6508 kind:data(any) addr:0x020e6508
 data_020e6514 kind:data(any) addr:0x020e6514
-@3040 kind:data(any) addr:0x020e651c local
-@3041 kind:data(any) addr:0x020e6530 local
-@3042 kind:data(any) addr:0x020e6538 local
-@3043 kind:data(any) addr:0x020e6554 local
+@3046 kind:data(any) addr:0x020e651c local
+@3047 kind:data(any) addr:0x020e6530 local
+@3048 kind:data(any) addr:0x020e6538 local
+@3049 kind:data(any) addr:0x020e6554 local
 data_020e6570 kind:data(any) addr:0x020e6570
 data_020e6578 kind:data(any) addr:0x020e6578
 data_020e6584 kind:data(any) addr:0x020e6584
@@ -7150,9 +7183,9 @@ data_020e83dc kind:data(any) addr:0x020e83dc
 data_020e83ec kind:data(any) addr:0x020e83ec
 data_020e8410 kind:data(any) addr:0x020e8410
 data_020e8434 kind:data(any) addr:0x020e8434
-@2662 kind:data(any) addr:0x020e843c local
-@2695 kind:data(any) addr:0x020e8440 local
-@2696 kind:data(any) addr:0x020e8454 local
+@2668 kind:data(any) addr:0x020e843c local
+@2701 kind:data(any) addr:0x020e8440 local
+@2702 kind:data(any) addr:0x020e8454 local
 data_020e846c kind:data(any) addr:0x020e846c
 data_020e8470 kind:data(any) addr:0x020e8470
 data_020e847c kind:data(any) addr:0x020e847c
@@ -7583,11 +7616,11 @@ data_020eb87c kind:data(any) addr:0x020eb87c
 data_020eb88c kind:data(any) addr:0x020eb88c
 data_020eb89c kind:data(any) addr:0x020eb89c
 data_020eb8ac kind:data(any) addr:0x020eb8ac
-@2644 kind:data(any) addr:0x020eb8bc local
-@2645 kind:data(any) addr:0x020eb8d4 local
-@2646 kind:data(any) addr:0x020eb8e0 local
-@2647 kind:data(any) addr:0x020eb8ec local
-@2648 kind:data(any) addr:0x020eb8fc local
+@2650 kind:data(any) addr:0x020eb8bc local
+@2651 kind:data(any) addr:0x020eb8d4 local
+@2652 kind:data(any) addr:0x020eb8e0 local
+@2653 kind:data(any) addr:0x020eb8ec local
+@2654 kind:data(any) addr:0x020eb8fc local
 data_020eb908 kind:data(any) addr:0x020eb908
 data_020eb914 kind:data(any) addr:0x020eb914
 data_020eb920 kind:data(any) addr:0x020eb920
@@ -7898,11 +7931,11 @@ data_020eda0c kind:data(any) addr:0x020eda0c
 _ZTI13MessageWindow kind:data(any) addr:0x020eda20 weak
 data_020eda40 kind:data(any) addr:0x020eda40 local
 data_020eda80 kind:data(any) addr:0x020eda80 local
-@4555 kind:data(any) addr:0x020edb90 local
-@4556 kind:data(any) addr:0x020edbac local
-@5119 kind:data(any) addr:0x020edbc8 local
-@5424 kind:data(any) addr:0x020edbe0 local
-@5425 kind:data(any) addr:0x020edbf4 local
+@4561 kind:data(any) addr:0x020edb90 local
+@4562 kind:data(any) addr:0x020edbac local
+@5125 kind:data(any) addr:0x020edbc8 local
+@5430 kind:data(any) addr:0x020edbe0 local
+@5431 kind:data(any) addr:0x020edbf4 local
 data_020edc08 kind:data(any) addr:0x020edc08
 data_020edc34 kind:data(any) addr:0x020edc34
 data_020edc3c kind:data(any) addr:0x020edc3c
@@ -8271,8 +8304,8 @@ data_020ef120 kind:data(any) addr:0x020ef120
 _ZTV23ScriptControlRandomWalk kind:data(any) addr:0x020ef148
 data_020ef150 kind:data(any) addr:0x020ef150
 data_020ef180 kind:data(any) addr:0x020ef180
-@3901 kind:data(any) addr:0x020ef1a8 local
-@3933 kind:data(any) addr:0x020ef1b4 local
+@4069 kind:data(any) addr:0x020ef1a8 local
+@4101 kind:data(any) addr:0x020ef1b4 local
 data_020ef1c4 kind:data(any) addr:0x020ef1c4
 data_020ef1cc kind:data(any) addr:0x020ef1cc
 data_020ef1dc kind:data(any) addr:0x020ef1dc

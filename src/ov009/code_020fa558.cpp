@@ -231,7 +231,7 @@ inline SaveDialog1::SaveDialog1(s32 a) : SaveDialog(a) {}
 
 inline SaveDialog0::SaveDialog0(s32 a) : SaveDialog(a) {}
 
-UnkStruct_0201e8d0B *ModeSaveComplete::func_v118() {
+FactoryBase *ModeSaveComplete::func_v118() {
     func_02098b48(data_020f4754);
     if (mUnk_e4B == 0) {
         if (func_02015338(data_020f18ac) == 0) {

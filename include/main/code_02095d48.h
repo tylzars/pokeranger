@@ -62,24 +62,28 @@ public:
 void func_02095df8(Unk02095df8 *a, Unk02095d48B *b);
 Unk02095ff4B *func_02095e3c(Unk02095df8 *a, signed char *b, s32 c, u32 d);
 
-struct Unk02096064;
+class ObjPlttVramMgrBase;
 
 struct Unk02096064B {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u8 pad_04[8];
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u8 pad_10[4];
-    /* 14 */ Unk02096064 *mUnk_14;
+    /* 14 */ ObjPlttVramMgrBase *mUnk_14;
     /* 18 */ u8 pad_18[8];
 };
 
 struct Unk02096064C {
-    /* 00 */ Unk02096064 *mUnk_00;
+    /* 00 */ ObjPlttVramMgrBase *mUnk_00;
     /* 04 */ u32 mUnk_04;
 };
 
-struct Unk02096064 {
-    /* 0000 */ const void *mUnk_0000;
+class ObjPlttVramMgrBase {
+public:
+    ObjPlttVramMgrBase();
+    ~ObjPlttVramMgrBase() {}
+    virtual s32 func_v0() = 0;
+
     /* 0004 */ s32 mUnk_0004;
     /* 0008 */ s32 mUnk_0008;
     /* 000c */ Unk020b5214 mUnk_000c;
@@ -89,8 +93,6 @@ struct Unk02096064 {
     /* 0a3c */ Unk02096064B mUnk_0a3c[128];
     /* 1a3c */ Unk02096064C mUnk_1a3c[128];
 };
-
-Unk02096064 *func_02096064(Unk02096064 *a);
 
 struct Unk020961bc {
     /* 0x00 */ Unk02095df8 *mUnk_00;

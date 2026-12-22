@@ -51,6 +51,12 @@
 #include "main/code_0201ce4c.h"
 #include "main/code_02001184.h"
 
+inline BgMgrBase::~BgMgrBase() {}
+
+inline BgMgr::~BgMgr() {
+    data_020f3988 = 0;
+}
+
 #pragma thumb on
 
 static const Vec4 data_ov007_020fb4d8 = {0xc00, -0xc00, -0x1000, 0x1000};
@@ -338,7 +344,7 @@ static inline s32 func_ov007_020fa4ac_inline(DistselectPlayer *p) {
     return p->mUnk_2e0 != 0 ? 1 : 0;
 }
 
-UnkStruct_0201e8d0B *ModeDistselect::func_v118() {
+FactoryBase *ModeDistselect::func_v118() {
     func_02098b48(&mUnk_3230);
     switch (mUnk_9728) {
         case 0:
@@ -453,7 +459,7 @@ UnkStruct_0201e8d0B *ModeDistselect::func_v118() {
             if (func_02020278(this) != 0) {
                 func_02019d14(data_020f18ac, &mUnk_00ac);
                 func_02018188(data_020f18ac);
-                return (UnkStruct_0201e8d0B *) data_020f18f8;
+                return data_020f18f8;
             }
             break;
     }

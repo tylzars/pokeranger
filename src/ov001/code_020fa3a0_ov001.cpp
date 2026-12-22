@@ -189,7 +189,7 @@ ModeWarning::~ModeWarning() {
     delete mUnk_34;
 }
 
-UnkStruct_0201e8d0B *ModeWarning::func_v118() {
+FactoryBase *ModeWarning::func_v118() {
     if (mUnk_38->func_v2()) {
         if (dynamic_cast<State0 *>(mUnk_38)) {
             delete mUnk_38;

@@ -649,7 +649,7 @@ ModeNameselect::~ModeNameselect() {
     func_020644b8(func_02064494());
 }
 
-UnkStruct_0201e8d0B *ModeNameselect::func_v118() {
+FactoryBase *ModeNameselect::func_v118() {
     volatile u32 a;
     u32 b;
     u32 c;
@@ -663,7 +663,7 @@ UnkStruct_0201e8d0B *ModeNameselect::func_v118() {
     if (d != mUnk_190->func_v6()) {
         if (d == 26) {
             func_02018058(data_020f18ac);
-            return (UnkStruct_0201e8d0B *) data_020f18f8;
+            return data_020f18f8;
         }
         func_ov005_020fbdbc(d);
     }

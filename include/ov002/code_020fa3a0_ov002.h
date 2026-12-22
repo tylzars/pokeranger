@@ -977,21 +977,6 @@ struct Unk0210b9d8F : public Unk020f46b4 {
     /* 08 */ u8 pad_08[0x24];
 };
 
-struct Unk02097f4cB : public Unk02097f4c {
-    Unk02097f4cB() {
-        func_0209892c(this);
-    }
-};
-
-struct Unk020f4754B : public Unk020f4754 {
-    Unk020f4754B() {
-        func_02098fac(this);
-    }
-    ~Unk020f4754B() {
-        func_02098f18(this);
-    }
-};
-
 struct Unk0210b9d8I : public Unk02003260G {
     Unk0210b9d8I() {
         mUnk_00 = 0;
@@ -1251,7 +1236,7 @@ public:
     virtual s32 func_v113(s32 a, s32 b, s32 c, s32 d);
     virtual s32 func_v114(s32 a);
     virtual void func_v115(s32 a);
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
     virtual void vfunc_2(s32 a);
     virtual void vfunc_3(s32 a, u8 b);

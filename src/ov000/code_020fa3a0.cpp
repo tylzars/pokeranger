@@ -74,31 +74,31 @@
 static const Unk0209a610B data_ov000_02100fb8 = {3, 5, 15};
 static const Unk0209a610B data_ov000_02100fac = {1, 5, 15};
 static UnkStruct_020e89dc data_ov000_021010f4[1] = {{0, "font10x11.dat", (s32) "ptbl10x11.dat", 0x0a, 0x0e}};
-static Unk020fa3a0B data_ov000_02101154[4] = {
+static Unk020fa3a0C data_ov000_02101154[4] = {
     {0, 4, 2, 0, 0, 0},
     {0, 4, 4, 3, 0x28, 0x38},
     {0, 4, 3, 2, 0, 0},
     {0, 0, 0, 0, 0, 0},
 };
-static Unk020fa3a0B data_ov000_02101184[4] = {
+static Unk020fa3a0C data_ov000_02101184[4] = {
     {0, 8, 1, 1, 0, 0x40},
     {0, 4, 2, 0, 0, 0},
     {0, 4, 4, 3, 0x68, 0x78},
     {0, 4, 3, 2, 0, 0},
 };
-static Unk020fa3a0B data_ov000_021011b4[4] = {
+static Unk020fa3a0C data_ov000_021011b4[4] = {
     {0, 4, 2, 0, 0, 0},
     {0, 4, 3, 2, 0, 0},
     {0, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0},
 };
-static Unk020fa3a0B data_ov000_021011e4[4] = {
+static Unk020fa3a0C data_ov000_021011e4[4] = {
     {0, 8, 1, 1, 0, 0x40},
     {0, 4, 2, 0, 0, 0},
     {0, 4, 3, 2, 0, 0},
     {0, 0, 0, 0, 0, 0},
 };
-static Unk020fa3a0B *data_ov000_02101104[4] = {data_ov000_02101154, data_ov000_02101184, data_ov000_021011b4,
+static Unk020fa3a0C *data_ov000_02101104[4] = {data_ov000_02101154, data_ov000_02101184, data_ov000_021011b4,
                                                data_ov000_021011e4};
 static s32 data_ov000_02101128[5] = {0xd40080, 0xd40088, 0xd40082, 0xd40083, 0xd40084};
 static ModeTitle *data_ov000_02101ec0;
@@ -203,7 +203,7 @@ ModeTitle::~ModeTitle() {
     func_020644b8(func_02064494());
 }
 
-UnkStruct_0201e8d0B *ModeTitle::func_v118() {
+FactoryBase *ModeTitle::func_v118() {
     s32 r;
     s32 t;
     mUnk_12c.func_ov000_020fcc28();
@@ -222,9 +222,9 @@ UnkStruct_0201e8d0B *ModeTitle::func_v118() {
                 case 1:
                     return data_020f18f8;
                 case 2:
-                    return (UnkStruct_0201e8d0B *) data_020f18ec;
+                    return (FactoryBase *) data_020f18ec;
                 case 4:
-                    return (UnkStruct_0201e8d0B *) data_020f18d0;
+                    return (FactoryBase *) data_020f18d0;
             }
         } else {
             func_ov000_020fc298(r, 0);
@@ -302,8 +302,8 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
     Unk02014c24 *g;
     s32 i;
     Unk0209a3a8 t;
-    Unk020fa3a0B *p;
-    Unk020fa3a0B *row;
+    Unk020fa3a0C *p;
+    Unk020fa3a0C *row;
     ModeTitleMsgWindow *o;
     ModeTitleMsgWindow *x;
     u8 c1 = 0;
@@ -661,7 +661,7 @@ s32 MenuFileSelect::func_v2() {
                 if (mUnk_184c[i] != 0 && mUnk_184c[i]->func_ov000_020fc9e4(r7, r8) != 0) {
                     mUnk_700b = mUnk_184c[i]->mUnk_108;
                     func_ov000_020fac28(i, 1);
-                    Unk020fa3a0B *row = &data_ov000_02101104[mUnk_700a][i];
+                    Unk020fa3a0C *row = &data_ov000_02101104[mUnk_700a][i];
                     u32 a = row->mUnk_04;
                     if (a != 0 || row->mUnk_08 != 0) {
                         u32 b = row->mUnk_08;
@@ -995,7 +995,7 @@ s32 MenuFileSelect::func_v9(s32 a, s32 b) {
 }
 
 void MenuFileSelect::func_ov000_020fac28(s32 a, s32 b) {
-    Unk020fa3a0B *p = data_ov000_02101104[mUnk_700a];
+    Unk020fa3a0C *p = data_ov000_02101104[mUnk_700a];
     u16 c;
     u16 d;
     u16 e;

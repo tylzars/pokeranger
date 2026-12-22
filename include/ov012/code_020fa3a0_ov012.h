@@ -10,15 +10,6 @@
 #include "main/code_02097f4c.h"
 #include "main/code_02098a3c.h"
 
-struct Unk020f4754B : public Unk020f4754 {
-    Unk020f4754B() {
-        func_02098fac(this);
-    }
-    ~Unk020f4754B() {
-        func_02098f18(this);
-    }
-};
-
 class ModeCheckSystemInit : public Mode {
 public:
     ModeCheckSystemInit();
@@ -30,7 +21,7 @@ public:
     ModeCheckSystem();
     void func_ov012_020fa3a4();
     virtual ~ModeCheckSystem();
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
 
     /* 0034 */ u8 mUnk_0034[0x260c];

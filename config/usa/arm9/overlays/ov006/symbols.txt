@@ -12,7 +12,7 @@ data_ov006_020fac94 kind:data(any) addr:0x020fac94 local
 data_ov006_020faca4 kind:data(any) addr:0x020faca4 local
 _ZTV10ModeLetter kind:data(any) addr:0x020facb4
 data_ov006_020facbc kind:data(any) addr:0x020facbc
-@4164 kind:data(any) addr:0x020fae9c local
-@4165 kind:data(any) addr:0x020faeb4 local
+@4316 kind:data(any) addr:0x020fae9c local
+@4317 kind:data(any) addr:0x020faeb4 local
 data_ov006_020faee0 kind:bss addr:0x020faee0 local
 data_ov006_020faee4 kind:bss addr:0x020faee4 local

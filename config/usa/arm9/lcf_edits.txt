@@ -168,8 +168,6 @@ alias func_0202025c _Z13func_0202025cPv 0
 alias func_02020278 _Z13func_02020278Pv 0
 alias func_020202dc _Z13func_020202dcPvi 0
 alias func_02020378 _Z13func_02020378Pvii 0
-alias func_02020470 _Z13func_02020470Pv 0
-alias func_02020474 _Z13func_02020474Pv 0
 alias func_02026558 _Z13func_02026558P11CaptureLine 0
 alias func_020295fc _Z13func_020295fcP3Obj 0
 alias func_02029e68 _Z13func_02029e68P3Obj 0
@@ -368,7 +366,6 @@ alias _Z13func_020b5124Pv _Z13func_020b5124P11Unk020b4f84 0
 alias _Z13func_020b5148PvS_j _Z13func_020b5148P11Unk020b4f84PKvj 0
 alias _Z13func_020b6674PviS_jj _Z13func_020b6674P11Unk020b6714iiii 0
 alias _Z13func_020cbe2cP6FSFile func_020cbe2c 0
-alias _ZN18UnkStruct_02020470D2Ev _Z13func_02020470Pv 0
 alias _ZN18UnkStruct_0202a830C1Ei _ZN3ObjC1Ej 0
 alias _ZN18UnkStruct_0202a830D1Ev _ZN3ObjD1Ev 0
 alias _ZN18UnkStruct_0202c2e0C1Ev _ZN2BgC1Et 0
@@ -2184,7 +2181,6 @@ alias func_0201f0b4 _Z13func_0201f0b4P8ModeBanki 0
 alias func_0201f0d4 _Z13func_0201f0d4P8ModeBanki 0
 alias func_0201f0f4 _Z13func_0201f0f4P8ModeBanki 0
 alias func_0201f114 _Z13func_0201f114P8ModeBanki 0
-alias func_0201f134 _ZN8ModeBankC1Ev 0
 alias func_0201f568 _ZN10ObjMainMgrD0Ev 0
 alias func_0201f5e0 _ZN9ObjSubMgrD0Ev 0
 
@@ -2402,8 +2398,6 @@ alias func_0201f158 _Z13func_0201f158P11Unk0201f158Pv 0
 alias func_0201f15c _Z13func_0201f15cP11Unk0201f158 0
 alias func_0201f3a4 _ZN4ModeC2Ev 0
 alias func_0201f4d4 _Z13func_0201f4d4P18UnkStruct_0201f3d0 0
-alias func_0201f4e8 _Z13func_0201f4e8v 0
-alias func_0201f500 _Z13func_0201f500v 0
 alias func_0201f648 _ZN16FactoryModeTitle7func_v1Ev 0
 alias func_0201f650 _ZN16FactoryModeField7func_v1Ev 0
 alias func_0201f658 _ZN21FactoryModeNameselect7func_v1Ev 0
@@ -2589,7 +2583,6 @@ alias func_02028d70 _Z13func_02028d70P11Unk02028d70 0
 alias func_02028d8c _Z13func_02028d8cP11Unk02028d70 0
 
 alias _Z13func_02095c48Ph _Z13func_02095c48P11Unk02095b54j 0
-alias _Z13func_02096064Pi _Z13func_02096064P11Unk02096064 0
 alias func_02028da8 _ZN18UnkStruct_02028da813func_02028da8EP4Vec3i 0
 alias func_02028ee4 _ZN18UnkStruct_02028ee413func_02028ee4Ev 0
 alias func_02028f04 _ZN18UnkStruct_02028ee413func_02028f04Ev 0
@@ -4357,7 +4350,6 @@ alias func_0207c418 _ZN8MenuFile13func_0207c418Ev 0
 alias func_0207c450 _ZN8MenuFile13func_0207c450Ev 0
 alias func_0207c718 _ZN8MenuFile13func_0207c718Ev 0
 
-alias _ZN18UnkStruct_02020470C2Ev _Z13func_02020474Pv 0
 alias _ZN13MenuPlayerSubC2EPi _ZN13MenuPlayerSubC1EPi 0
 alias func_02089a2c _Z13func_02089a2cP13MenuPlayerSubiit 0
 alias func_02089abc _Z13func_02089abcP13MenuPlayerSub 0
@@ -5572,7 +5564,6 @@ alias func_020db2ac _ZNSt9type_infoD2Ev 0
 alias func_020db2bc _ZNSt9type_infoD0Ev 0
 alias func_020db2dc _ZNSt9type_infoD1Ev 0
 
-alias _ZN8ModeBankC2Ev _ZN8ModeBankC1Ev 0
 
 
 alias _Z19func_ov001_020fb964P11Unk020fbba8ssiisi _ZN7Forest219func_ov001_020fb964Essisih 0
@@ -6362,7 +6353,6 @@ alias func_020db270 _Z13func_020db270PSt9type_infoS0_ 0
 
 alias func_ov013_02106ed4 _ZN15CommuAntennaObj8vfunc_08Ev 0
 alias data_020e64c4 _ZTV2Bg 8
-alias _ZN8ModeBaseD2Ev _Z13func_02020470Pv 1
 alias _ZN8ModeBase8func_v65Ei _Z13func_0201d7bcv 1
 alias _ZN8ModeBase8func_v66Eii _Z13func_02010fa8v 0
 alias _ZN8ModeBase8func_v67Ei _Z13func_0201d7c0v 1
@@ -6639,3 +6629,9 @@ alias data_ov001_020fef60 _ZTV7Forest2 8
 alias data_ov001_020fef6c _ZTV5Land2 8
 alias data_ov001_020fef84 _ZTV4Sea2 8
 alias data_ov001_020fef90 _ZTV5Back2 8
+alias func_02020470 _ZN8ModeFadeD2Ev 0
+alias func_02020474 _ZN8ModeFadeC2Ev 0
+alias func_0201f134 _ZN8ModeBankC2Ev 0
+alias func_0201f4e8 _ZN18ObjPlttVramMainMgr7func_v0Ev 0
+alias func_0201f500 _ZN17ObjPlttVramSubMgr7func_v0Ev 0
+alias _Z13func_02096064Pi _ZN18ObjPlttVramMgrBaseC2Ev 0

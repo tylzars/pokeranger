@@ -59,6 +59,12 @@
 #include "main/code_0202025c.h"
 #include "main/code_02020294.h"
 
+inline BgMgrBase::~BgMgrBase() {}
+
+inline BgMgr::~BgMgr() {
+    data_020f3988 = 0;
+}
+
 static Unk020fce18 data_ov014_020fce18[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
 static const char *data_ov014_020fce8c[66] = {"mainmenu/ziten_hyousi_BG.dat", "mainmenu/ziten_BG.dat"};
 
@@ -287,7 +293,7 @@ ModeDictionary::~ModeDictionary() {
     func_020b1074(1, 0);
 }
 
-UnkStruct_0201e8d0B *ModeDictionary::func_v118() {
+FactoryBase *ModeDictionary::func_v118() {
     u16 a = data_020f1878->mUnk_1c.mUnk_02;
     u16 b = data_020f1878->mUnk_1c.mUnk_04;
     switch (mUnk_9c88) {
@@ -827,7 +833,7 @@ s32 ModeDictionary::func_ov014_020faf70(s32 a, s32 b) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeDictionary::func_ov014_020fa744(s32 a, s32 b) {
+FactoryBase *ModeDictionary::func_ov014_020fa744(s32 a, s32 b) {
     s32 i;
     s32 m;
     s32 n;
@@ -1032,7 +1038,7 @@ UnkStruct_0201e8d0B *ModeDictionary::func_ov014_020fa744(s32 a, s32 b) {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeDictionary::func_ov014_020fa628() {
+FactoryBase *ModeDictionary::func_ov014_020fa628() {
     s32 p;
     s32 q;
     switch (mUnk_9c8a) {
@@ -1076,7 +1082,7 @@ UnkStruct_0201e8d0B *ModeDictionary::func_ov014_020fa628() {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeDictionary::func_ov014_020fa50c() {
+FactoryBase *ModeDictionary::func_ov014_020fa50c() {
     s32 p;
     s32 q;
     switch (mUnk_9c8a) {
@@ -1120,7 +1126,7 @@ UnkStruct_0201e8d0B *ModeDictionary::func_ov014_020fa50c() {
     return 0;
 }
 
-UnkStruct_0201e8d0B *ModeDictionary::func_ov014_020fa3c0() {
+FactoryBase *ModeDictionary::func_ov014_020fa3c0() {
     s32 p;
     s32 q;
     switch (mUnk_9c8a) {

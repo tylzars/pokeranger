@@ -10,7 +10,7 @@ public:
 
     ModeWarning();
     virtual ~ModeWarning();
-    virtual UnkStruct_0201e8d0B *func_v118();
+    virtual FactoryBase *func_v118();
     virtual void func_v119();
 
     /* 34 */ UnkStruct_020fb6cc *mUnk_34;
