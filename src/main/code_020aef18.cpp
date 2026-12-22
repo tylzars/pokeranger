@@ -97,7 +97,7 @@ void func_020af51c(Unk020a9b4cA *a, u32 b, Unk020a9b4cG c) {
     if (b > 0x3fffffff) {
         func_020af4c8();
     }
-    d = (Unk020a9b4cB **) func_020b2118(b * 4);
+    d = (Unk020a9b4cB **) ::operator new(b * 4);
     if (d == 0) {
         func_020d35ac(data_020ef56c, data_020ef530);
         func_020d2c84();
@@ -110,10 +110,10 @@ Unk020a9b4cA *func_020af4f4(Unk020a9b4cA *a) {
     u32 b;
     u8 e;
     b = a->mUnk_04;
-    func_020d93b4(&e, 1);
+    __clear(&e, 1);
     a->mUnk_04 = a->mUnk_04 - b;
     if (a->mUnk_00 != 0) {
-        func_020b20cc(a->mUnk_00);
+        ::operator delete(a->mUnk_00);
     }
     return a;
 }
@@ -134,7 +134,7 @@ void func_020af48c(Unk020a9b4cA *a, u32 b, Unk020a9b4cG c) {
     if (b > 0x3fffffff) {
         func_020af4c8();
     }
-    d = (Unk020a9b4cB **) func_020b2118(b * 4);
+    d = (Unk020a9b4cB **) ::operator new(b * 4);
     if (d == 0) {
         func_020d35ac(data_020ef56c, data_020ef530);
         func_020d2c84();
@@ -189,10 +189,10 @@ void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c) {
     z.f = &a->mUnk_08;
     z.g = 0;
     h = func_020af418(a, a->mUnk_04 + b - a->mUnk_08);
-    t = *(Unk020a9b4cG *) func_020d93b4(&m0, 1);
+    t = *(Unk020a9b4cG *) __clear(&m0, 1);
     func_020af51c(&z.e, h, t);
     z.g = a->mUnk_04;
-    func_020d93b4(&m1, 1);
+    __clear(&m1, 1);
     i = b;
     d = z.e.mUnk_00 + z.g + z.e.mUnk_04;
     for (; i != 0; i--) {
@@ -201,12 +201,12 @@ void func_020af32c(Unk020a9b4cA *a, u32 b, Unk020a9b4cB **c) {
     z.e.mUnk_04 += b;
     k = a->mUnk_00;
     l = k + a->mUnk_04;
-    func_020d93b4(&m2, 1);
+    __clear(&m2, 1);
     j = l - k;
     z.g -= j;
     func_020d3440(z.e.mUnk_00 + z.g, k, j * 4);
     z.e.mUnk_04 += j;
-    func_020d93b4(&m3, 1);
+    __clear(&m3, 1);
     a->mUnk_04 = 0;
     {
         u32 *q = &z.e.mUnk_08;
@@ -231,10 +231,10 @@ Unk020a9b4cA *func_020af304(Unk020a9b4cA *a) {
     u32 b;
     u8 e;
     b = a->mUnk_04;
-    func_020d93b4(&e, 1);
+    __clear(&e, 1);
     a->mUnk_04 = a->mUnk_04 - b;
     if (a->mUnk_00 != 0) {
-        func_020b20cc(a->mUnk_00);
+        ::operator delete(a->mUnk_00);
     }
     return a;
 }
@@ -248,14 +248,14 @@ void func_020af26c(Unk020a9b4cA *a, u32 b) {
     c.mUnk_00 = 0;
     c.mUnk_04 = 0;
     c.mUnk_08 = 0;
-    func_020af48c(&c, b, *(Unk020a9b4cG *) func_020d93b4(&g[0], 1));
+    func_020af48c(&c, b, *(Unk020a9b4cG *) __clear(&g[0], 1));
     d = a->mUnk_00;
     e = d + a->mUnk_04;
-    func_020d93b4(&g[1], 1);
+    __clear(&g[1], 1);
     f = e - d;
     func_020d3440(c.mUnk_00 + c.mUnk_04, d, f * 4);
     c.mUnk_04 += f;
-    func_020d93b4(&g[2], 1);
+    __clear(&g[2], 1);
     a->mUnk_04 = 0;
     {
         u32 *q = &c.mUnk_08;
@@ -278,7 +278,7 @@ void func_020af26c(Unk020a9b4cA *a, u32 b) {
 
 void func_020af244(Unk020a9b4cA *a, Unk020a9b4cB **b, Unk020a9b4cG c) {
     u8 e;
-    func_020d93b4(&e, 1);
+    __clear(&e, 1);
     func_020af418(a, 1);
     func_020af32c(a, 1, b);
 }
@@ -287,10 +287,10 @@ Unk020a9b4cA *func_020af21c(Unk020a9b4cA *a) {
     u32 b;
     u8 e;
     b = a->mUnk_04;
-    func_020d93b4(&e, 1);
+    __clear(&e, 1);
     a->mUnk_04 = a->mUnk_04 - b;
     if (a->mUnk_00 != 0) {
-        func_020b20cc(a->mUnk_00);
+        ::operator delete(a->mUnk_00);
     }
     return a;
 }
@@ -367,17 +367,17 @@ static inline Unk020aef18D func_020aed14_inline(Unk020a9b4cA *a) {
 
 static inline void func_020aef80_inline(Unk020aef18D a, Unk020aef18D b) {
     for (; a.mUnk_00 != b.mUnk_00; a.mUnk_00++) {
-        func_020b20cc(*a.mUnk_00);
+        ::operator delete(*a.mUnk_00);
     }
 }
 
 void func_020aef80(Unk020aef18B *a, s32 b) {
     u8 e[2];
     u32 i;
-    func_020d93b4(&e[0], 1);
+    __clear(&e[0], 1);
     func_020aef80_inline(func_020aed20_inline(&a->mUnk_a0), func_020aed14_inline(&a->mUnk_a0));
     i = a->mUnk_a0.mUnk_04;
-    func_020d93b4(&e[1], 1);
+    __clear(&e[1], 1);
     a->mUnk_a0.mUnk_04 = a->mUnk_a0.mUnk_04 - i;
     Unk020aef18E g(OFFSET_PTR(u8, a, 0x68));
     a->mUnk_58 = 0;

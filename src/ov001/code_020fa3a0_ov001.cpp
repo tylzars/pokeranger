@@ -77,7 +77,7 @@ void func_ov001_020facc4(s32 a, s16 b) {
     s32 *p;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
-    c = (s32) ((func_020d8bb4(b, 31) + 0x800) >> 12);
+    c = (s32) ((_ll_mul(b, 31) + 0x800) >> 12);
     p = &data_ov001_020feef4;
     if (*p >= c) {
         p = &c;
@@ -119,7 +119,7 @@ void func_ov001_020fac00(UnkStruct_020fb6cc *a) {
 }
 
 void func_ov001_020fabd4(Unk020fab80 *a, s32 b, Unk020fab80B c) {
-    void *p = func_020b2118(b);
+    void *p = ::operator new(b);
     if (p == 0) {
         func_020d35ac(data_020ef56c, data_ov001_020feed8);
         func_020d2c84();
@@ -132,8 +132,8 @@ void func_ov001_020fab80(Unk020fab80 *a, s32 b) {
     if (b != 0) {
         Unk020fab80B v;
         Unk020fab80B w;
-        func_ov001_020fabd4(a, b, *(Unk020fab80B *) func_020d93b4(&v, 1));
-        func_020d93b4(&w, 1);
+        func_ov001_020fabd4(a, b, *(Unk020fab80B *) __clear(&v, 1));
+        __clear(&w, 1);
         func_020d342c((u8 *) a->mUnk_00 + a->mUnk_04, 0, b);
         a->mUnk_04 += b;
     }
@@ -142,10 +142,10 @@ void func_ov001_020fab80(Unk020fab80 *a, s32 b) {
 Unk020fab80 *func_ov001_020fab58(Unk020fab80 *a) {
     s32 b = a->mUnk_04;
     s32 c;
-    func_020d93b4(&c, 1);
+    __clear(&c, 1);
     a->mUnk_04 -= b;
     if (a->mUnk_00 != 0) {
-        func_020b20cc(a->mUnk_00);
+        ::operator delete(a->mUnk_00);
     }
     return a;
 }

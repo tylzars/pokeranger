@@ -114,7 +114,7 @@ Unk020fb90c::~Unk020fb90c() {
         delete mUnk_620;
     }
     if (mUnk_5e8 != 0) {
-        func_020b20cc(mUnk_5e8);
+        ::operator delete(mUnk_5e8);
     }
 }
 

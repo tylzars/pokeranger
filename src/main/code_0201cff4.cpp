@@ -25,7 +25,7 @@ Unk0201cf54::Unk0201cf54() {
     mUnk_020.mUnk_04 = 0;
     mUnk_020.mUnk_08 = 0;
     mUnk_020.mUnk_0c = 0;
-    func_020dab14((u8 *) mUnk_2b0, 32, 4, (void (*)(void *)) func_0201d0d4, (void (*)(void *)) func_0201d028);
+    __cxa_vec_ctor((u8 *) mUnk_2b0, 32, 4, (void (*)(void *)) func_0201d0d4, (void (*)(void *)) func_0201d028);
     data_020f18c0 = this;
     if (mUnk_020.mUnk_08 != 0) {
         func_020b51f8((Unk020b51f8 *) &mUnk_020);
@@ -41,7 +41,7 @@ Unk0201cf54::Unk0201cf54() {
 
 Unk0201cf54::~Unk0201cf54() {
     data_020f18c0 = 0;
-    func_020daa10((u8 *) mUnk_2b0, 32, 4, (void (*)(void *)) func_0201d028);
+    __cxa_vec_cleanup((u8 *) mUnk_2b0, 32, 4, (void (*)(void *)) func_0201d028);
 }
 
 void func_0201d028() {}

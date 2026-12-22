@@ -51,7 +51,7 @@ s32 func_020a410c(UnkStruct_020a2fb4 *a) {
     if (o != 0) {
         s32 c = func_020a5304(x);
         Vec3 v;
-        func_020d93b4(&v, 12);
+        __clear(&v, 12);
         s32 d;
         if (c >= 0) {
             d = data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -259,7 +259,7 @@ s32 func_020a4744(UnkStruct_020a2fb4 *a, s32 b) {
         if (p != 0) {
             if (p != 0) {
                 p->~MessageWindow();
-                func_020b20cc(p);
+                ::operator delete(p);
             }
         }
         a->mUnk_190 = func_0209ac60(2, 0, x);
@@ -317,7 +317,7 @@ s32 func_020a485c(UnkStruct_020a2fb4 *a, s32 b) {
             if (p != 0) {
                 if (p != 0) {
                     p->~MessageWindow();
-                    func_020b20cc(p);
+                    ::operator delete(p);
                 }
             }
             a->mUnk_190 = func_0209ac60(1, y, x);

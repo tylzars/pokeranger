@@ -41,7 +41,7 @@ struct Unk0209b244B {
     }
 
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
 
     /* 000 */ Unk0209b244B *mUnk_00;

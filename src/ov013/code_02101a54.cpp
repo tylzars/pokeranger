@@ -14,7 +14,7 @@ void ModeCommu::func_ov013_02101b18() {
         if (p != 0) {
             if (p != 0) {
                 func_0208e19c(p);
-                func_020b20cc(p);
+                ::operator delete(p);
             }
             mUnk_b5d8[i] = 0;
         }
@@ -29,7 +29,7 @@ void ModeCommu::func_ov013_02101adc() {
         if (p != 0) {
             if (p != 0) {
                 func_0208e19c(p);
-                func_020b20cc(p);
+                ::operator delete(p);
             }
             mUnk_b5e4[i] = 0;
         }
@@ -41,7 +41,7 @@ void ModeCommu::func_ov013_02101a98() {
     if (p != 0) {
         if (p != 0) {
             func_0208e19c(p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
         mUnk_b5f8 = 0;
     }
@@ -56,7 +56,7 @@ void ModeCommu::func_ov013_02101a54() {
     if (p != 0) {
         if (p != 0) {
             func_0208e19c(p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
         mUnk_b5fc = 0;
     }

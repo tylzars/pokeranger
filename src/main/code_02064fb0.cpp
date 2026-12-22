@@ -18,7 +18,7 @@ CollCommon *func_02064fb0(CollCommon *a) {
             a->mUnk_3c->mUnk_38 = a->mUnk_38;
         }
     }
-    func_020b20cc(a);
+    ::operator delete(a);
     return a;
 }
 

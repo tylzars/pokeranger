@@ -20,7 +20,7 @@ void func_ov013_020fa440(ModeCommu *a) {
     s32 j;
     Unk020194b0 *g = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]];
     u16 *p = &g->mUnk_002;
-    func_020d93b4(b, 20);
+    __clear(b, 20);
     func_020016e0(data_020f18ac->mUnk_0010, &c, &d);
     for (i = 3; i >= 0; i--) {
         b[i] = c % 10 + 48;

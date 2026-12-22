@@ -56,8 +56,8 @@ void func_ov000_02100a5c(Unk02101820B *a, s32 b, s32 c, s32 d, s16 e, s32 f, s32
 void func_ov000_02100910(Unk02101820B *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32 g, s32 h, s32 i) {
     f = (f - 0x80000) / 0x80;
     g = -(g - 0x60000) / 0x60;
-    s32 m = Abs((s32) ((func_020d8bb4(((d - b) << 12) / 0x100, i) + 0x800) >> 12));
-    s32 n = Abs((s32) ((func_020d8bb4((((s32) e - c) << 12) / 0xc0, i) + 0x800) >> 12));
+    s32 m = Abs((s32) ((_ll_mul(((d - b) << 12) / 0x100, i) + 0x800) >> 12));
+    s32 n = Abs((s32) ((_ll_mul((((s32) e - c) << 12) / 0xc0, i) + 0x800) >> 12));
     u32 o = (u16) (s16) (c << 4) << 16;
     u32 p = (u16) (s16) (b << 4);
     reg_G3_TEXCOORD = p | o;
@@ -110,7 +110,7 @@ void func_ov000_021005d0(Unk020fdb7cB *a, s32 b) {
     for (; i <= z; i++) {
         r.mUnk_00 = i * 130 + 0x10e1;
         r.mUnk_04 = i * 130 + 0x10e1;
-        func_020d93b4(&p, 12);
+        __clear(&p, 12);
         n = func_ov000_021005d0_inline(&r, 0x10000);
         u.x = func_ov000_02100f84(n);
         u.y = func_ov000_02100f6c(n);
@@ -123,8 +123,8 @@ void func_ov000_021005d0(Unk020fdb7cB *a, s32 b) {
         VEC_Normalize(&v, &v);
         q = (u32) (x - i * 50 << 12) / 300;
         n = 0x1000 - q << 8;
-        VEC_MultAdd(func_020d8bb4(func_ov000_02100f84(q = q * 5), n) + 0x800 >> 12, &u, &p, &p);
-        VEC_MultAdd(func_020d8bb4(func_ov000_02100f6c(q), n) + 0x800 >> 12, &v, &p, &p);
+        VEC_MultAdd(_ll_mul(func_ov000_02100f84(q = q * 5), n) + 0x800 >> 12, &u, &p, &p);
+        VEC_MultAdd(_ll_mul(func_ov000_02100f6c(q), n) + 0x800 >> 12, &v, &p, &p);
         if (n < 100000) {
             n = func_ov000_02100f6c((n << 14) / 100000);
         } else {
@@ -138,7 +138,7 @@ void func_ov000_021005d0(Unk020fdb7cB *a, s32 b) {
     w = (u32) (b << 12) / 300;
     w = 0x1000 - w;
     z = FX_Sqrt(FX_Sqrt(FX_Sqrt(FX_Sqrt(w))));
-    w = func_020d8bb4(FX_Sqrt(FX_Sqrt(w)), z) + 0x800 >> 12;
+    w = _ll_mul(FX_Sqrt(FX_Sqrt(w)), z) + 0x800 >> 12;
     if (w > 0) {
         w = func_020c1718(w);
     }
@@ -259,7 +259,7 @@ void func_ov000_020fff9c(UnkStruct_021017fc *a, u32 b) {
     g = func_ov000_02100f84(d);
     h = func_ov000_02100f6c(d);
     j = func_ov000_02100f84(d);
-    func_ov000_020ffbf4(a, e, (func_020d8bb4(g, 0x1770) + 0x800) >> 12, h - 0xfa0, -2, (0x1000 - j) / 2, 0x4000);
+    func_ov000_020ffbf4(a, e, (_ll_mul(g, 0x1770) + 0x800) >> 12, h - 0xfa0, -2, (0x1000 - j) / 2, 0x4000);
 }
 
 void func_ov000_020ffee4(void *a, Unk02101820B *b, s32 c, s32 d, s16 e) {

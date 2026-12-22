@@ -107,7 +107,7 @@ UnkStruct_0201e8d0B *ModeField::func_v118() {
         if (p != 0) {
             if (p != 0) {
                 func_0201c760(p);
-                func_020b20cc(p);
+                ::operator delete(p);
             }
         }
         func_0201b8c0((Unk0201b174 *) data_020f18b4);
@@ -138,7 +138,7 @@ UnkStruct_0201e8d0B *ModeField::func_v118() {
                     *OFFSET_PTR(u8, &l, 12) = 1;
                 }
             }
-            p = (Unk0201c78c *) func_020b2118(0x40);
+            p = (Unk0201c78c *) ::operator new(0x40);
             if (p != 0) {
                 p = func_0201c78c(p, (Unk0201c78c *) &l, r4);
             }
@@ -201,7 +201,7 @@ UnkStruct_0201e8d0B *ModeField::func_v118() {
         if (p != 0) {
             if (p != 0) {
                 func_0201c760(p);
-                func_020b20cc(p);
+                ::operator delete(p);
             }
         }
         func_0201afe4((Unk0201b174 *) data_020f18b4, mUnk_b978, mUnk_b97c);
@@ -214,7 +214,7 @@ UnkStruct_0201e8d0B *ModeField::func_v118() {
             }
             *OFFSET_PTR(u8, &l, 12) = !z;
         }
-        p = (Unk0201c78c *) func_020b2118(0x40);
+        p = (Unk0201c78c *) ::operator new(0x40);
         if (p != 0) {
             p = func_0201c78c(p, (Unk0201c78c *) &l, 0);
         }
@@ -276,13 +276,13 @@ UnkStruct_0201e8d0B *ModeField::func_v118() {
             mUnk_b9a7 = s + 1;
         } else if (s == 100) {
             func_0201b854((Unk0201b174 *) data_020f18b4);
-            mUnk_b9ac = func_020b2118(0x260c);
+            mUnk_b9ac = ::operator new(0x260c);
             func_0201579c(data_020f18ac, (Unk020f18ac *) mUnk_b9ac);
             DC_FlushRange(mUnk_b9ac, 0x260c);
             if (func_02001dd8(data_020f187c, mUnk_b9ac, 0x260c, 0, 0) == 0) {
                 mUnk_b9a7 = 160;
             } else {
-                func_020b20cc(mUnk_b9ac);
+                ::operator delete(mUnk_b9ac);
                 mUnk_b9ac = 0;
                 mUnk_b9a7 = 250;
             }
@@ -294,18 +294,18 @@ UnkStruct_0201e8d0B *ModeField::func_v118() {
                 } else {
                     mUnk_b9a7 = 250;
                 }
-                func_020b20cc(mUnk_b9ac);
+                ::operator delete(mUnk_b9ac);
                 mUnk_b9ac = 0;
             }
         } else if (s == 161) {
-            mUnk_b9b0 = func_020b2118(0x30d4);
+            mUnk_b9b0 = ::operator new(0x30d4);
             if (func_02001f94(data_020f187c, mUnk_b9b0, 0x30d4, 1) == 0) {
                 func_02019d14(data_020f18ac, (Unk02014c24 *) mUnk_b9b0);
                 mUnk_b9a7 = 162;
             } else {
                 mUnk_b9a7 = 240;
             }
-            func_020b20cc(mUnk_b9b0);
+            ::operator delete(mUnk_b9b0);
             mUnk_b9b0 = 0;
         } else if (s == 162) {
             func_0201cf54(data_020f18c0, mUnk_b9a8);

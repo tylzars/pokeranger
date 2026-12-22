@@ -134,10 +134,10 @@ void func_02066aa8(EffectBase *a, char *b) {
         Unk0206450cB *t = a->mUnk_2b0;
         if (t != 0) {
             func_02064440(t);
-            func_020b20cc(t);
+            ::operator delete(t);
         }
     }
-    Unk0206450cB *n = (Unk0206450cB *) func_020b2118(4);
+    Unk0206450cB *n = (Unk0206450cB *) ::operator new(4);
     if (n != 0) {
         n = func_02064478(n, b);
     }
@@ -161,7 +161,7 @@ EffectBase::~EffectBase() {
     if (p != 0) {
         if (p != 0) {
             func_02064440(p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
 }
@@ -172,7 +172,7 @@ EffectBase::EffectBase() {
 
 EffectBase::EffectBase(const void *b, s32 c) {
     func_020669a4(this);
-    Unk0206450cB *n = (Unk0206450cB *) func_020b2118(4);
+    Unk0206450cB *n = (Unk0206450cB *) ::operator new(4);
     if (n != 0) {
         n = func_0206445c(n, b, c);
     }

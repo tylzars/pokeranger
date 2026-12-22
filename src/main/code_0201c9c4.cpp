@@ -30,7 +30,7 @@ Unk0201c9c4B *func_0201c9c4(Unk0201c9c4 *a, s32 b, u32 c, u32 d) {
     if (s < w) {
         if (y != 0) {
             func_020b54bc((Unk020b54bc *) y);
-            func_020b20cc(y);
+            ::operator delete(y);
         }
         return 0;
     }

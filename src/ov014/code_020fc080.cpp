@@ -173,7 +173,7 @@ ModeDictionary::~ModeDictionary() {
         if (p != 0) {
             if (p != 0) {
                 func_0208e19c(p);
-                func_020b20cc(p);
+                ::operator delete(p);
             }
             mUnk_9bb8[i] = 0;
         }
@@ -188,7 +188,7 @@ ModeDictionary::~ModeDictionary() {
     if (p != 0) {
         if (p != 0) {
             func_0208e19c(p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     if (mUnk_9bec != 0) {

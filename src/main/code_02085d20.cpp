@@ -140,7 +140,7 @@ void MenuRangerTest::func_v29() {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s32 s = e->mUnk_08;
@@ -300,7 +300,7 @@ s32 MenuMission::func_v26() {
                     p = mUnk_54f8;
                     if (p != 0) {
                         p->MessageWindow::~MessageWindow();
-                        func_020b20cc(p);
+                        ::operator delete(p);
                     }
                 }
                 func_0208ee58(&t->mUnk_4798, 10, mUnk_0014.mUnk_04, mUnk_0014.mUnk_06, 0, 0);
@@ -381,7 +381,7 @@ s32 MenuMission::func_v26() {
                 p = mUnk_54f8;
                 if (p != 0) {
                     p->MessageWindow::~MessageWindow();
-                    func_020b20cc(p);
+                    ::operator delete(p);
                 }
             }
             break;
@@ -400,7 +400,7 @@ MenuMission::~MenuMission() {
         p = mUnk_54f8;
         if (p != 0) {
             p->MessageWindow::~MessageWindow();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
 }

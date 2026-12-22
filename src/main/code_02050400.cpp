@@ -42,14 +42,14 @@ Map::~Map() {
     if (p != 0) {
         if (p != 0) {
             func_020599e4(p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     Unk0205e7f4 *q = mUnk_0364;
     if (q != 0) {
         if (q != 0) {
             func_0205ed34(q);
-            func_020b20cc(q);
+            ::operator delete(q);
         }
     }
     if (mUnk_1ae0 != 0) {

@@ -508,7 +508,7 @@ UnkStruct_0201e8d0B *func_ov013_020fd7b0(ModeCommu *a, s32 b, s32 c) {
                                       func_020b0b3c(&t, a->mUnk_bd9c));
                     a->mUnk_bd9c += 1;
                 } else {
-                    a->mUnk_bd98 = (Unk020f18ac *) func_020b2118(0x260c);
+                    a->mUnk_bd98 = (Unk020f18ac *) ::operator new(0x260c);
                     func_0201579c(data_020f18ac, a->mUnk_bd98);
                     s = func_02001dd8(data_020f187c, a->mUnk_bd98, 0x260c, 0, 0);
                     a->mUnk_bd6e = 14;
@@ -531,7 +531,7 @@ UnkStruct_0201e8d0B *func_ov013_020fd7b0(ModeCommu *a, s32 b, s32 c) {
                         delete a->mUnk_627c;
                     }
                     if (a->mUnk_bd98 != 0) {
-                        func_020b20cc(a->mUnk_bd98);
+                        ::operator delete(a->mUnk_bd98);
                         a->mUnk_bd98 = 0;
                     }
                     a->func_ov013_02102ee8(data_ov013_021072a8, 0, 7);

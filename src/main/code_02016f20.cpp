@@ -96,7 +96,7 @@ s32 func_02017364(Unk02017a30 *a, Unk02003260A *b, s32 c) {
         r = b->mUnk_2f8->mUnk_19e4;
         t.mUnk_04 = 2;
         t.mUnk_08 = 0;
-        func_020d93b4(v, 12);
+        __clear(v, 12);
         t.mUnk_0c.mUnk_00[0] = v[0];
         t.mUnk_0c.mUnk_00[1] = v[1];
         t.mUnk_0c.mUnk_00[2] = v[2];

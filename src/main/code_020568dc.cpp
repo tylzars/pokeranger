@@ -16,7 +16,7 @@ MapData::~MapData() {
         func_020b20b0((void *) mUnk_0318);
     }
     if (mUnk_0314 != 0) {
-        func_020b20cc(mUnk_0314);
+        ::operator delete(mUnk_0314);
     }
     func_020b20b0(mUnk_0310);
 }

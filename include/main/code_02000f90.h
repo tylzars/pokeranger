@@ -27,7 +27,7 @@ public:
     UnkStruct_02000f90();
     UnkStruct_02000f90(Unk02000b88B *a);
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     virtual ~UnkStruct_02000f90();
     virtual void func_02000fe0();

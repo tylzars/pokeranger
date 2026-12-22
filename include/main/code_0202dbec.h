@@ -6,7 +6,7 @@
 class UnkStruct_0202dbec {
 public:
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     virtual ~UnkStruct_0202dbec();
     virtual s32 func_0202dc30();

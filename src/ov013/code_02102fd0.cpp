@@ -212,7 +212,7 @@ ModeCommu::~ModeCommu() {
     func_ov013_02101a1c();
     func_ov013_021019e4();
     if (mUnk_bd98 != 0) {
-        func_020b20cc(mUnk_bd98);
+        ::operator delete(mUnk_bd98);
     }
     if (mUnk_bc48 != 0) {
         func_020b20b0(mUnk_bc48);
@@ -224,10 +224,10 @@ ModeCommu::~ModeCommu() {
         func_020b20b0(mUnk_bc54);
     }
     if (mUnk_bc58 != 0) {
-        func_020b20cc(mUnk_bc58);
+        ::operator delete(mUnk_bc58);
     }
     if (mUnk_bc5c != 0) {
-        func_020b20cc(mUnk_bc5c);
+        ::operator delete(mUnk_bc5c);
     }
     if (mUnk_bd30 != 0) {
         func_020b20b0(mUnk_bd30);
@@ -239,7 +239,7 @@ ModeCommu::~ModeCommu() {
     if (p != 0) {
         if (p != 0) {
             func_0208e19c(p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     q = mUnk_b61c;
@@ -320,7 +320,7 @@ ModeCommu::~ModeCommu() {
         func_020b20b0(mUnk_b418);
     }
     if (mUnk_bc30 != 0) {
-        func_020b20cc(mUnk_bc30);
+        ::operator delete(mUnk_bc30);
     }
     r = data_ov013_021083e4;
     if (r != 0) {

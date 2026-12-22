@@ -22,8 +22,8 @@ s32 func_020021e8(void *a, u32 b, s32 c) {
     }
     x->mUnk_01 = c;
     if (x->mUnk_04 >= 0) {
-        func_020d93b4(d, 8);
-        func_020d93b4(e, 8);
+        __clear(d, 8);
+        __clear(e, 8);
         g = x->mUnk_02;
         func_01ff811c(x, y, d, e);
         x->mUnk_02 = g;

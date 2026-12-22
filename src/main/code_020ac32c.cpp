@@ -7,12 +7,12 @@
 void func_020ac358(Unk020a9b4cA *a, Unk020a9b4cB **b) {
     u8 e[1];
     u8 f[1];
-    func_020d93b4(&e[0], 1);
+    __clear(&e[0], 1);
     if (a->mUnk_04 < a->mUnk_08) {
         a->mUnk_04++;
         a->mUnk_00[a->mUnk_04 - 1] = *b;
     } else {
-        func_020af244(a, b, *(Unk020a9b4cG *) func_020d93b4(&f[0], 1));
+        func_020af244(a, b, *(Unk020a9b4cG *) __clear(&f[0], 1));
     }
 }
 

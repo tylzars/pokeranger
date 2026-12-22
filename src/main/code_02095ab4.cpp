@@ -10,12 +10,12 @@ void func_02095ab4(void *a) {}
 
 u8 *func_02095ab8(u8 *a) {
     data_020f4738 = 0;
-    func_020daa10(a, 128, 16, func_02095ab4);
+    __cxa_vec_cleanup(a, 128, 16, func_02095ab4);
     return a;
 }
 
 u8 *func_02095ad8(u8 *a) {
-    func_020dab14(a, 128, 16, func_02095b04, func_02095ab4);
+    __cxa_vec_ctor(a, 128, 16, func_02095b04, func_02095ab4);
     data_020f4738 = (Unk020f4738 *) a;
     return a;
 }

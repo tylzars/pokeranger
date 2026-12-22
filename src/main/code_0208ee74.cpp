@@ -23,7 +23,7 @@ UnkStruct_0208eebc::~UnkStruct_0208eebc() {
         if (p != 0) {
             if (p != 0) {
                 p->~UnkStruct_0208fbf8();
-                func_020b20cc(p);
+                ::operator delete(p);
             }
         }
     }

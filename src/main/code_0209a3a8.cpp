@@ -91,7 +91,7 @@ void func_0209a3a8(MessageWindow *a, Unk0209a3a8 *b) {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 d = e->mUnk_0d;
             s = e->mUnk_08;

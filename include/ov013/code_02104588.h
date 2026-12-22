@@ -10,7 +10,7 @@ class Unk020519ccH;
 class UnkStruct_021048e0 : public Obj {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     UnkStruct_021048e0(u8 *a);
     virtual ~UnkStruct_021048e0();
@@ -19,7 +19,7 @@ public:
 class UnkStruct_02104a6c : public Billboard {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     UnkStruct_02104a6c(Unk02007048B *a);
     virtual ~UnkStruct_02104a6c();

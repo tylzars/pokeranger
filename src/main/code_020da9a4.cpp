@@ -15,7 +15,7 @@ void func_020da9c4(void) {
     func_020d2c84();
 }
 
-void func_020da9d0(void *a, u32 b, u32 c, void (*d)(void *)) {
+extern "C" void __cxa_vec_delete(void *a, u32 b, u32 c, void (*d)(void *)) {
     if (a == 0) {
         return;
     }

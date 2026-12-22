@@ -44,8 +44,8 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
         return;
     }
     k = 0;
-    func_020d93b4(v1, 16);
-    func_020d93b4(v2, 16);
+    __clear(v1, 16);
+    __clear(v2, 16);
     if (c < 0) {
         v2[0] = -c;
         if ((u32) (f - v2[0]) <= 32) {
@@ -128,7 +128,7 @@ void func_0202bdc4(Unk0202ba08 *a, u32 b, s32 c, s32 d, u16 *e, s32 f, s32 g) {
             k++;
         }
         if (i >= v1[0]) {
-            func_020d93b4(z, 8);
+            __clear(z, 8);
             if (v2[1] != 0) {
                 *(s32 *) z = v2[1] * 2;
                 func_0202bc5c(a, b, r + v2[0], s, *(s32 *) z);

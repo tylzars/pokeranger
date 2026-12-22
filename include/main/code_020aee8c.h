@@ -17,7 +17,7 @@ inline UnkStruct_020aee8cB::UnkStruct_020aee8cB(u32 a) {
 }
 
 inline UnkStruct_020aee8cB::~UnkStruct_020aee8cB() {
-    func_020b20cc(mUnk_00);
+    ::operator delete(mUnk_00);
 }
 
 class UnkStruct_020636ac : public UnkStruct_020aee8cB, public UnkStruct_02000dd8 {

@@ -7,7 +7,7 @@
 s32 func_020901d4(s32 a, u16 *b, s32 c, s32 d, u8 e, u8 f) {
     u16 g[10];
     int i;
-    func_020d93b4(g, 20);
+    __clear(g, 20);
     if (d < 1) {
         d = 1;
     }

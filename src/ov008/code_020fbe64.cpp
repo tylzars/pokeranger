@@ -118,12 +118,12 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
     sprintf((char *) v1, (const char *) data_ov008_020fd228, b);
     func_020b46d8(&f1, v1);
     r6 = func_ov008_020fc4fc(func_020b4554(&f1));
-    m[3] = *(Unk020fc4f4G *) func_020d93b4(&m[0], 1);
+    m[3] = *(Unk020fc4f4G *) __clear(&m[0], 1);
     r7 = a->mUnk_00.mUnk_04;
     if (r6 > r7) {
         func_ov008_020fc588(&a->mUnk_00, r6 - r7, m[3]);
     } else if (r6 < r7) {
-        func_020d93b4(&m[6], 1);
+        __clear(&m[6], 1);
         a->mUnk_00.mUnk_04 = a->mUnk_00.mUnk_04 - (r7 - r6);
     }
     func_020b44a0(&f1, a->mUnk_00.mUnk_00, 0);
@@ -131,12 +131,12 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
     sprintf((char *) v1, (const char *) data_ov008_020fd248, b);
     func_020b46d8(&f2, v1);
     r6 = func_ov008_020fc4fc(func_020b4554(&f2));
-    m[4] = *(Unk020fc4f4G *) func_020d93b4(&m[1], 1);
+    m[4] = *(Unk020fc4f4G *) __clear(&m[1], 1);
     r7 = a->mUnk_18.mUnk_04;
     if (r6 > r7) {
         func_ov008_020fc588(&a->mUnk_18, r6 - r7, m[4]);
     } else if (r6 < r7) {
-        func_020d93b4(&m[7], 1);
+        __clear(&m[7], 1);
         a->mUnk_18.mUnk_04 = a->mUnk_18.mUnk_04 - (r7 - r6);
     }
     func_020b44a0(&f2, a->mUnk_18.mUnk_00, 0);
@@ -144,12 +144,12 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
     sprintf((char *) v1, (const char *) data_ov008_020fd268, b);
     func_020b46d8(&f3, v1);
     b = func_ov008_020fc4fc(func_020b4554(&f3));
-    m[5] = *(Unk020fc4f4G *) func_020d93b4(&m[2], 1);
+    m[5] = *(Unk020fc4f4G *) __clear(&m[2], 1);
     r6 = a->mUnk_0c.mUnk_04;
     if (b > r6) {
         func_ov008_020fc588(&a->mUnk_0c, b - r6, m[5]);
     } else if (b < r6) {
-        func_020d93b4(&m[8], 1);
+        __clear(&m[8], 1);
         a->mUnk_0c.mUnk_04 = a->mUnk_0c.mUnk_04 - (r6 - b);
     }
     func_020b44a0(&f3, a->mUnk_0c.mUnk_00, 0);

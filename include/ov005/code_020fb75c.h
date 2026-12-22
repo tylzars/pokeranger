@@ -22,7 +22,7 @@ void func_ov005_020fc8d8();
 class MenuNameselectBase : public MenuBase {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     MenuNameselectBase(const Unk020737c8D &a);
     virtual ~MenuNameselectBase();
@@ -68,10 +68,10 @@ public:
 class UnkStruct_020fca30 : public Billboard {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     UnkStruct_020fca30(Unk02007048B *b);
     virtual ~UnkStruct_020fca30();

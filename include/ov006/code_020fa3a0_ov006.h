@@ -16,7 +16,7 @@ void func_ov006_020fa3a0();
 class ModeLetter : public Mode {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     ModeLetter();
     virtual ~ModeLetter();

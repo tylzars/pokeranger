@@ -16,7 +16,7 @@
 
 struct Unk02048accH : public Unk020b2bfc {
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     Unk02048accH();
 };

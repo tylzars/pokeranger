@@ -29,8 +29,8 @@ MessageWindow *func_0209accc(u8 a) {
     data_020f4758 = &data_020df1d8[a];
     e = (MessageWindow *) func_02098a8c((Unk02098a8c *) data_020f4754, a);
     if (e == 0) {
-        e = ::new ((void *) func_020b2118(0x10c)) MessageWindow(1, data_020f4758->mUnk_00, data_020f4758->mUnk_01,
-                                                                data_020f4758->mUnk_02, data_020f4758->mUnk_03);
+        e = ::new ((void *) ::operator new(0x10c)) MessageWindow(1, data_020f4758->mUnk_00, data_020f4758->mUnk_01,
+                                                                 data_020f4758->mUnk_02, data_020f4758->mUnk_03);
         func_02099c90(e, data_020f4758->mUnk_04, data_020f4758->mUnk_05);
         p = data_020f4758;
         h = p->mUnk_06;

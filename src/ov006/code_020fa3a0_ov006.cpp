@@ -48,7 +48,7 @@ struct Unk020fa800B {
 struct Unk020fa800A {
     Unk020fa800A(u8 *a) : mUnk_00(a) {}
     ~Unk020fa800A() {
-        func_020b20cc(mUnk_00);
+        ::operator delete(mUnk_00);
     }
     Unk020fa800B func_release() {
         u8 *p = mUnk_00;
@@ -65,7 +65,7 @@ static inline void func_020fa800_inline(ModeLetter *t, Unk020fa800B a) {
     u8 *b = a.mUnk_00;
     u8 *o = t->mUnk_40;
     if (o != a.mUnk_00) {
-        func_020b20cc(o);
+        ::operator delete(o);
         t->mUnk_40 = b;
     }
 }
@@ -123,7 +123,7 @@ ModeLetter::ModeLetter() {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             FSFile f3;
             u32 k;
@@ -196,7 +196,7 @@ ModeLetter::ModeLetter() {
     GX_BeginLoadTex();
     GX_LoadTex(buf, 0, func_020b4554(&f1));
     GX_EndLoadTex();
-    func_020b20cc(buf);
+    ::operator delete(buf);
     func_020b46d8(&f2, data_ov006_020faeb4);
     buf = (u8 *) func_020b20e8(((func_020b4554(&f2) >> 2) + 1) << 2);
     func_020b44a0(&f2, buf, 0);
@@ -204,7 +204,7 @@ ModeLetter::ModeLetter() {
     GX_BeginLoadTexPltt();
     func_020c5548(buf, 0, func_020b4554(&f2));
     func_020c54f0();
-    func_020b20cc(buf);
+    ::operator delete(buf);
     if (func_ov006_020fa800_inline(&f2) != 0) {
         FS_CloseFile(&f2);
     }
@@ -227,7 +227,7 @@ ModeLetter::~ModeLetter() {
     func_020b1074(1, 0);
     func_020b1074(1, 0);
     data_ov006_020faee0 = 0;
-    func_020b20cc(mUnk_40);
+    ::operator delete(mUnk_40);
 }
 
 UnkStruct_0201e8d0B *ModeLetter::func_v118() {

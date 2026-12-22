@@ -29,7 +29,7 @@ int func_0208f0e8(UnkStruct_0208fbf8 *a) {
         } else {
             a->mUnk_0cac += e;
         }
-        func_020d93b4(v, 16);
+        __clear(v, 16);
         v[0] = a->mUnk_0cac;
         v[3] = a->mUnk_0cac;
         func_02029640(&a->mUnk_0c24);

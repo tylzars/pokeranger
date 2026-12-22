@@ -40,7 +40,7 @@ static inline Unk02096248B *func_0207932c_inline3(UnkStruct_020e89dc *e) {
     u32 n;
     const u8 *u;
     s32 s;
-    Unk02096248B *r = func_020b2118(12);
+    Unk02096248B *r = (Unk02096248B *) ::operator new(12);
     if (r != 0) {
         u8 a = e->mUnk_0d;
         s = e->mUnk_08;

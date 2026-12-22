@@ -28,7 +28,7 @@ struct Unk020655e0F {
 
 typedef struct Unk020655e0B {
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     Unk020655e0B(Unk020519ccH *a);
     ~Unk020655e0B();

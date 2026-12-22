@@ -29,6 +29,6 @@ Unk0207e554D *func_0208e3bc(Unk0207e554D *a) {
         a->mUnk_84 = 0;
     }
     ((Unk0208e19cA *) ((u8 *) a + 4))->Unk0208e19cA::~Unk0208e19cA();
-    func_020b20cc(a);
+    ::operator delete(a);
     return a;
 }

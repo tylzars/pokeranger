@@ -358,7 +358,7 @@ Unk020519ccH::~Unk020519ccH() {
     Unk020655e0B *n;
     Unk020655e0B *next;
     if (data_020f44bc == 0) {
-        func_020b20cc(mUnk_0020);
+        ::operator delete(mUnk_0020);
     }
     func_02066e70(data_020f46b0);
     func_020b20b0(mUnk_0004);

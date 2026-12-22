@@ -71,7 +71,7 @@ Unk0206a318B *func_0206a390(void *a, u32 b, UnkStruct_020346f0 *c, Vec3 *d, Vec3
         m->mUnk_2a = t;
         m->mUnk_3d_4 = (u8) j;
         w = e;
-        func_020d93b4(&o, 12);
+        __clear(&o, 12);
         if (d == 0) {
             d = &o;
         }

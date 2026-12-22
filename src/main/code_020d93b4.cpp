@@ -3,7 +3,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-u8 *func_020d93b4(void *a, u32 b) {
+extern "C" u8 *__clear(void *a, u32 b) {
     u8 *p;
 
     p = (u8 *) a;

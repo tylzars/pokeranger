@@ -27,7 +27,7 @@ ModeStaffroll::~ModeStaffroll() {
             func_ov008_020fc560(&e->mUnk_18);
             func_ov008_020fc560(&e->mUnk_0c);
             func_ov008_020fc560(&e->mUnk_00);
-            func_020b20cc(e);
+            ::operator delete(e);
         }
     }
     func_020b20b0(mUnk_54);
@@ -43,7 +43,7 @@ ModeStaffroll::~ModeStaffroll() {
     data_ov008_020fd320 = 0;
     func_020af21c(&mUnk_48);
     if (mUnk_44 != 0) {
-        func_020b20cc(mUnk_44);
+        ::operator delete(mUnk_44);
     }
 }
 

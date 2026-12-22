@@ -29,7 +29,7 @@ void func_020186dc(Unk02017a30 *a, s32 b) {
     a->mUnk_24[0].mUnk_00 = 2;
     a->mUnk_24[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_04 = 1;
     a->mUnk_24[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = 0;
-    func_020d93b4(t, 12);
+    __clear(t, 12);
     a->mUnk_24[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[0] = t[0];
     a->mUnk_24[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[1] = t[1];
     a->mUnk_24[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[2] = t[2];

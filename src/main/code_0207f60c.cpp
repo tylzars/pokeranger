@@ -89,7 +89,7 @@ static inline Unk020f4fd0 *func_0207f60c_inline2() {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s = e->mUnk_08;
@@ -268,10 +268,10 @@ void MenuPokemonNewEntry::func_v31() {
         DC_FlushRange(mUnk_5fc0, func_020b4554(&f));
         func_020b5148(&u, mUnk_5fc0, func_020b4554(&f));
         q = func_020b4f84(&u, 0);
-        mUnk_5fc4[0] = new (func_020b2118(0x4c)) Obj(32);
+        mUnk_5fc4[0] = new ((Unk02096248B *) ::operator new(0x4c)) Obj(32);
         func_0202a088(mUnk_5fc4[0], (s32) q, 4, 1);
         for (j = 1; j < 3; j++) {
-            mUnk_5fc4[j] = new (func_020b2118(0x4c)) Obj(*mUnk_5fc4[0]);
+            mUnk_5fc4[j] = new ((Unk02096248B *) ::operator new(0x4c)) Obj(*mUnk_5fc4[0]);
         }
     }
     Unk020806b0A k = (Unk020806b0A) *OFFSET_PTR(s32, this, 0x24);

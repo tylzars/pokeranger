@@ -15,10 +15,10 @@ Bg *func_0202c190(Bg *a) {
         func_020b20b0(a->mUnk_10);
     }
     if (a->mUnk_0c != 0) {
-        func_0201cf54((Unk0201cf54 *) data_020f18c0, a->mUnk_0c);
+        func_0201cf54(data_020f18c0, a->mUnk_0c);
     }
     if (a->mUnk_08 != 0) {
-        func_0201c970((Unk0201c9c4 *) data_020f18bc, a->mUnk_08);
+        func_0201c970(data_020f18bc, a->mUnk_08);
     }
     if (a->mUnk_20 != 0) {
         a->mUnk_20->mUnk_24 = a->mUnk_24;
@@ -28,6 +28,6 @@ Bg *func_0202c190(Bg *a) {
     } else {
         *func_0202c35c(a) = a->mUnk_20;
     }
-    func_020b20cc(a);
+    ::operator delete(a);
     return a;
 }

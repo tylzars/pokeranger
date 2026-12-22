@@ -24,7 +24,7 @@ void func_ov000_020fc9cc();
 class ModeTitleInit : public Mode {
 public:
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     ModeTitleInit();
     virtual ~ModeTitleInit();

@@ -69,7 +69,7 @@ void MenuNoteBase::func_0208802c() {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s = e->mUnk_08;

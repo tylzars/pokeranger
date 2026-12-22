@@ -35,7 +35,7 @@ void func_020011fc() {
     u32 v12 = 0;
     Unk020011fc *p;
     while (1) {
-        p = ::new ((void *) func_020b2118(0x146ec)) Unk020011fc();
+        p = ::new ((void *) ::operator new(0x146ec)) Unk020011fc();
         while (1) {
             G3X_Reset();
             if (data_020f5004 != 0) {
@@ -85,7 +85,7 @@ void func_020011fc() {
         }
         if (p != 0) {
             p->~Unk020011fc();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
 }

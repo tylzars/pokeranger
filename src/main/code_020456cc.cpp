@@ -23,6 +23,6 @@ Unk02044bd4 *func_020456cc(Unk02044bd4 *a) {
     for (i = 0; i < a->mUnk_00->mUnk_00; i++) {
         func_02006dbc(data_020f1888, a->mUnk_08[i]);
     }
-    func_020daa10((u8 *) a->mUnk_214, 10, 40, (void (*)(void *)) func_020138e8);
+    __cxa_vec_cleanup((u8 *) a->mUnk_214, 10, 40, (void (*)(void *)) func_020138e8);
     return a;
 }

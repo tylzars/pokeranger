@@ -138,7 +138,7 @@ public:
 };
 
 // callees without a header yet
-Unk02096248B *func_020b2118(u32 a);
+void *operator new(unsigned long a);
 
 u32 func_0201cf50();
 extern "C" void DC_FlushRange(const void *a, u32 b);

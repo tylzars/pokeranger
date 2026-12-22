@@ -8,7 +8,7 @@
 class UnkStruct_021073c4 : public UnkStruct_0206fe3c {
 public:
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     UnkStruct_021073c4(u16 a) : UnkStruct_0206fe3c(a) {
         mUnk_70 = 0;
@@ -26,7 +26,7 @@ public:
 class CommuAntennaObj : public Obj {
 public:
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     CommuAntennaObj(u16 a) : Obj(a) {
         mUnk_4c = 0;

@@ -8,7 +8,7 @@
 #pragma thumb on
 
 Unk0206450c *func_02064580(UnkStruct_02064648 *a, u32 b, s32 c) {
-    Unk0206450c *p = (Unk0206450c *) func_020b2118(0x54);
+    Unk0206450c *p = (Unk0206450c *) ::operator new(0x54);
     if (p != 0) {
         p = func_0206473c(p, b, c);
     }
@@ -27,7 +27,7 @@ Unk0206450c *func_020645c8(UnkStruct_02064648 *a, const u8 *b) {
             return p;
         }
     }
-    p = (Unk0206450c *) func_020b2118(0x54);
+    p = (Unk0206450c *) ::operator new(0x54);
     if (p != 0) {
         p = func_0206477c(p, b);
     }

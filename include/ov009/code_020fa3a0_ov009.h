@@ -20,10 +20,10 @@ struct Unk020fa3a0E {
 
 struct Unk020fa3a0 {
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     Unk020fa3a0() {}
     Unk020fa3a0(s32 a);
@@ -33,7 +33,7 @@ struct Unk020fa3a0 {
         if (o != a.mUnk_00) {
             if (o != 0) {
                 o->~MessageWindow();
-                func_020b20cc(o);
+                ::operator delete(o);
             }
             mUnk_00 = b;
         }
@@ -43,7 +43,7 @@ struct Unk020fa3a0 {
         MessageWindow *p = mUnk_00;
         if (p != 0) {
             p->~MessageWindow();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
 
@@ -56,7 +56,7 @@ struct Unk020fa3a0D {
         MessageWindow *p = mUnk_00;
         if (p != 0) {
             p->~MessageWindow();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     Unk020fa3a0E func_release() {
@@ -96,10 +96,10 @@ struct Unk020fa3a0B {
 class State {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     virtual ~State() {}
     virtual s32 func_v2();

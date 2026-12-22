@@ -129,7 +129,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     s.mUnk_20 = u;
     s.mUnk_2c = 0;
     s.mUnk_30 = 0;
-    mUnk_109c = ::new (func_020b2118(0x10c)) MessageWindow(&s);
+    mUnk_109c = ::new (::operator new(0x10c)) MessageWindow(&s);
     func_02099c90(mUnk_109c, 1, 0);
     MessageWindow *p = mUnk_109c;
     p->mUnk_57 = 1;
@@ -171,7 +171,7 @@ MenuNameselectInput::~MenuNameselectInput() {
         MessageWindow *p = mUnk_109c;
         if (p != 0) {
             p->MessageWindow::~MessageWindow();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     if (mUnk_1128 != 0) {
@@ -375,7 +375,7 @@ MenuNameselectConfirm::~MenuNameselectConfirm() {
         MessageWindow *p = mUnk_109c;
         if (p != 0) {
             p->MessageWindow::~MessageWindow();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     if (mUnk_1170 != 0) {
@@ -433,7 +433,7 @@ s32 MenuNameselectConfirm::func_v2() {
                 MessageWindow *p = mUnk_109c;
                 if (p != 0) {
                     p->MessageWindow::~MessageWindow();
-                    func_020b20cc(p);
+                    ::operator delete(p);
                 }
             }
             if (func_v5() != 0) {

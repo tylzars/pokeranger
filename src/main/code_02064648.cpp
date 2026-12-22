@@ -11,7 +11,7 @@ UnkStruct_02064648::~UnkStruct_02064648() {
         Unk0206450c *q = p->mUnk_04;
         if (p != 0) {
             func_020646a0((Unk020646a0 *) p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
         p = q;
     }

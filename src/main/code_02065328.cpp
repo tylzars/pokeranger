@@ -19,7 +19,7 @@ s32 func_02065328(Unk0206549cB *a, void *b, Vec3 *c, Vec3 *d, s32 e, s32 f, s32 
             n->mUnk_08 = c->z;
         } else {
             Vec3 v;
-            func_020d93b4(&v, 12);
+            __clear(&v, 12);
             n->mUnk_00 = v.x;
             n->mUnk_04 = v.y;
             n->mUnk_08 = v.z;
@@ -30,7 +30,7 @@ s32 func_02065328(Unk0206549cB *a, void *b, Vec3 *c, Vec3 *d, s32 e, s32 f, s32 
             n->mUnk_14 = d->z;
         } else {
             Vec3 v;
-            func_020d93b4(&v, 12);
+            __clear(&v, 12);
             n->mUnk_0c = v.x;
             n->mUnk_10 = v.y;
             n->mUnk_14 = v.z;

@@ -118,8 +118,8 @@ void func_ov001_020fe7d4(Unk020fb59cC *a, s32 b, s32 c, s32 d) {
 void func_ov001_020fe6b8(Unk020fb59cC *a, s32 b, s32 c, s32 d, s32 e) {
     s32 t1 = (b - 0x80000) / 128;
     s32 t2 = -(c - 0x60000) / 96;
-    s32 r4 = (func_020d8bb4((s32) ((u32) (a->mUnk_04 << 12) >> 8), e) + 0x800) >> 12;
-    s32 r2 = (func_020d8bb4((s32) ((u32) (a->mUnk_08 << 12) / 192), e) + 0x800) >> 12;
+    s32 r4 = (_ll_mul((s32) ((u32) (a->mUnk_04 << 12) >> 8), e) + 0x800) >> 12;
+    s32 r2 = (_ll_mul((s32) ((u32) (a->mUnk_08 << 12) / 192), e) + 0x800) >> 12;
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = (u16) (s16) (t1 - r4) | ((u16) (s16) (t2 + r2) << 16);
     reg_G3_VTX_16 = (u16) (s16) d;

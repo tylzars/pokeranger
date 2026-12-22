@@ -529,12 +529,12 @@ void func_0202803c(Unk02028004 *a) {
 
 Unk02022808N *func_02028020(Unk02022808N *a) {
     a->Unk02022808N::~Unk02022808N();
-    func_020b20cc(a);
+    ::operator delete(a);
     return a;
 }
 
 Unk02022808M *func_02028004(Unk02022808M *a) {
     a->Unk02022808M::~Unk02022808M();
-    func_020b20cc(a);
+    ::operator delete(a);
     return a;
 }

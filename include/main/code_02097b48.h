@@ -8,10 +8,10 @@ class MessageWindow;
 class UnkStruct_02097b48 {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     UnkStruct_02097b48(s32 a);
     ~UnkStruct_02097b48();

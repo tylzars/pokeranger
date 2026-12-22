@@ -50,5 +50,5 @@ extern Unk020dadacB data_020f1608;
 extern Unk020dadacB data_020f1618;
 extern Unk020dadacB data_020f1628;
 
-u8 *func_020dadac(u8 **a, UnkStruct_020db2ac *b, UnkStruct_020db2ac *c);
+extern "C" u8 *__dynamic_cast(u8 **a, UnkStruct_020db2ac *b, UnkStruct_020db2ac *c);
 void func_020dae88(u8 *a, Unk020dadacC *b, Unk020dadacE *c);

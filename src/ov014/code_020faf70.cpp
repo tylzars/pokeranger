@@ -65,7 +65,7 @@ static inline Unk020f4fd0 *func_ov014_020fb038_inline() {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 b = e->mUnk_0d;
             s = e->mUnk_08;
@@ -220,7 +220,7 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
                         break;
                     }
                 }
-                r = func_020b2118(12);
+                r = (Unk02096248B *) ::operator new(12);
                 if (r != 0) {
                     u8 d = e->mUnk_0d;
                     s = e->mUnk_08;
@@ -278,7 +278,7 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
                     break;
                 }
             }
-            r2 = func_020b2118(12);
+            r2 = (Unk02096248B *) ::operator new(12);
             if (r2 != 0) {
                 u8 d2 = e2->mUnk_0d;
                 s2 = e2->mUnk_08;
@@ -406,7 +406,7 @@ void ModeDictionary::func_ov014_020fbb28() {
         mUnk_9ba4 = func_020b4fb0(&u, data_ov014_020fd1e4);
     }
     if (mUnk_9bb8[0] == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -421,7 +421,7 @@ void ModeDictionary::func_ov014_020fbb28() {
     }
     for (i = 1; i < 6; i++) {
         if (mUnk_9bb8[i] == 0) {
-            p = (CursorObjBase *) func_020b2118(0xa4);
+            p = (CursorObjBase *) ::operator new(0xa4);
             if (p != 0) {
                 func_0208e5cc(p, mUnk_9bb8[0]);
                 p->mUnk_80 = 0;
@@ -465,7 +465,7 @@ void ModeDictionary::func_ov014_020fbb28() {
         mUnk_9bac = func_020b4fb0(&u, data_ov014_020fd1e4);
     }
     if (mUnk_9be8 == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;

@@ -23,7 +23,7 @@ void func_0206450c(UnkStruct_02064648 *a, Unk0206450c *b) {
                         }
                         if (p != 0) {
                             func_020646a0((Unk020646a0 *) p);
-                            func_020b20cc(p);
+                            ::operator delete(p);
                         }
                     }
                     break;

@@ -13,7 +13,7 @@ struct Unk020fb0c0B {
     Unk020fb0c0B(void *a) : mUnk_00(a) {}
     ~Unk020fb0c0B() {
         if (mUnk_00 != 0) {
-            func_020b20cc(mUnk_00);
+            ::operator delete(mUnk_00);
         }
     }
     Unk020fb0c0A func_release() {

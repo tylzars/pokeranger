@@ -15,7 +15,7 @@ public:
     void func_ov013_02106b00(s32 a);
     void func_ov013_02106bc0(s8 a);
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     void func_ov013_02106be8();
     void func_ov013_02106c2c();

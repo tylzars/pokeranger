@@ -34,7 +34,7 @@ Unk02045748 *func_02045748(Unk02045748 *a, UnkStruct_020346f0 *b, int c) {
     a->mUnk_66 = 0;
     a->mUnk_67 = 1;
     a->mUnk_68 = 0;
-    func_020dab14((u8 *) a->mUnk_214, 10, 40, (void (*)(void *)) func_02045960, (void (*)(void *)) func_020138e8);
+    __cxa_vec_ctor((u8 *) a->mUnk_214, 10, 40, (void (*)(void *)) func_02045960, (void (*)(void *)) func_020138e8);
     if (c == 0) {
         c = b->vfunc_4();
     }

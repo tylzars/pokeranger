@@ -97,7 +97,7 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
     GX_BeginLoadTex();
     GX_LoadTex(p, data_ov011_020fb6e0->mUnk_00, n);
     GX_EndLoadTex();
-    func_020b20cc(p);
+    ::operator delete(p);
     if (e != 0) {
         FSFile h;
         func_020b46d8(&h, (const u8 *) e);
@@ -108,7 +108,7 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
         func_020c5548(p, data_ov011_020fb6e0->mUnk_04, f);
         func_020c54f0();
         data_ov011_020fb6e0->mUnk_04 += f;
-        func_020b20cc(p);
+        ::operator delete(p);
         if (func_ov011_020fae20_inline(&h) != 0) {
             FS_CloseFile(&h);
         }

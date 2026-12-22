@@ -92,7 +92,7 @@ s32 func_020b4780(Unk020b4780 *a) {
         case 0:
             return 0;
         case 1:
-            b = _ll_udiv(func_020d8bb4(OS_GetTick() - a->mUnk_30, 64), 0x82ea);
+            b = _ll_udiv(_ll_mul(OS_GetTick() - a->mUnk_30, 64), 0x82ea);
             if (b > 0x12c) {
                 a->mUnk_20 = 2;
                 a->mUnk_24 = 2;

@@ -5,7 +5,7 @@
 #pragma optimize_for_size off
 #pragma exceptions on
 
-void func_020dab14(u8 *a, u32 b, u32 c, void (*d)(void *), void (*e)(void *)) {
+extern "C" void __cxa_vec_ctor(u8 *a, u32 b, u32 c, void (*d)(void *), void (*e)(void *)) {
     if (d == 0) {
         return;
     }

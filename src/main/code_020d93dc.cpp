@@ -3,7 +3,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-void func_020d93dc(Unk020d93dc *p) {
+extern "C" void __end__catch(Unk020d93dc *p) {
     void *a;
     void (*b)(void *, s32);
 

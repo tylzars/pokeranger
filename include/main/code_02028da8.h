@@ -49,7 +49,7 @@ public:
 class UnkStruct_02028da8 {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     UnkStruct_02028da8();
     ~UnkStruct_02028da8();

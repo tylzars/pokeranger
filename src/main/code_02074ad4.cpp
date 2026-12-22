@@ -200,7 +200,7 @@ MenuClearChecker::~MenuClearChecker() {
     if (p != 0) {
         if (p != 0) {
             func_0208e19c(p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     for (i = 0; i < 4; i++) {
@@ -208,7 +208,7 @@ MenuClearChecker::~MenuClearChecker() {
         if (p != 0) {
             if (p != 0) {
                 func_0208e19c(p);
-                func_020b20cc(p);
+                ::operator delete(p);
             }
         }
     }

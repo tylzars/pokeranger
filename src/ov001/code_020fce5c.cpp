@@ -8,7 +8,7 @@
 
 void func_ov001_020fd128(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s32 e) {
     s32 f;
-    f = (s32) ((func_020d8bb4(func_020c1718(d * 8 + 0x1000), e) + 0x800) >> 12);
+    f = (s32) ((_ll_mul(func_020c1718(d * 8 + 0x1000), e) + 0x800) >> 12);
     reg_G3_TEXIMAGE_PARAM =
         func_ov001_020fd744_inline2((Unk020fd744) a->mUnk_a4.mUnk_00, func_ov001_020feaf0(a->mUnk_a4.mUnk_04 - 1) - 2,
                                     func_ov001_020feaf0(a->mUnk_a4.mUnk_08 - 1) - 2, a->mUnk_a4.mUnk_0c, 0x200f0000);
@@ -16,8 +16,8 @@ void func_ov001_020fd128(UnkStruct_020fb6ccC *a, s32 b, s32 c, s32 d, s32 e) {
         reg_G3_TEXPLTT_BASE = (u32) a->mUnk_a4.mUnk_10 >> (4 - (a->mUnk_a4.mUnk_00 == 2 ? 1 : 0));
     }
     reg_G3_BEGIN_VTXS = 1;
-    func_ov001_020fe6b8(&a->mUnk_a4, (s32) ((func_020d8bb4(b, f) + 0x800) >> 12) + 0x28000,
-                        (s32) ((func_020d8bb4(c, f) + 0x800) >> 12) + 0x28000, -3, f);
+    func_ov001_020fe6b8(&a->mUnk_a4, (s32) ((_ll_mul(b, f) + 0x800) >> 12) + 0x28000,
+                        (s32) ((_ll_mul(c, f) + 0x800) >> 12) + 0x28000, -3, f);
     reg_G3_END_VTXS = 0;
 }
 
@@ -72,9 +72,9 @@ void func_ov001_020fce5c(s32 a, s32 b, s32 c, s32 d, u32 e, s32 *f, s32 *g, s32 
     t = func_020c1734((e & 0xfff) - 0x200, 0xc00);
     e = (e & 0xfffff000) |
         func_ov001_020fce5c_inline2(func_ov001_020fce5c_inline(data_ov001_020fef10, t), data_ov001_020fef08);
-    *f = a + (s32) ((func_020d8bb4(c - a, s) + 0x800) >> 12);
-    r = (s32) ((func_020d8bb4((s & 0xfff) << 2, (s & 0xfff) - 0x1000) + 0x800) >> 12) / 0x100;
-    *g = b + (r + (s32) ((func_020d8bb4(d - b, s) + 0x800) >> 12));
+    *f = a + (s32) ((_ll_mul(c - a, s) + 0x800) >> 12);
+    r = (s32) ((_ll_mul((s & 0xfff) << 2, (s & 0xfff) - 0x1000) + 0x800) >> 12) / 0x100;
+    *g = b + (r + (s32) ((_ll_mul(d - b, s) + 0x800) >> 12));
     e = e & 0xfff;
     if (e < 0x55) {
         *h = 0;

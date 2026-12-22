@@ -129,7 +129,7 @@ UnkStruct_020fdb7c::~UnkStruct_020fdb7c() {
     Unk020fdb7cB *a = mUnk_00;
     if (a != 0) {
         data_ov000_02101ec4 = 0;
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     func_020b6750(data_020f5008, 30);
     func_020b6750(data_020f5008, 31);

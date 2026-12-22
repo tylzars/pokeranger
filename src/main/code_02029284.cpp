@@ -30,7 +30,7 @@ Unk020f1984B *func_020295e4(Obj *a) {
 ObjBase::ObjBase(u16 a, const void *b) : Obj(a) {
     mUnk_4c = 0;
     if (b != 0) {
-        Unk0206450cB *p = (Unk0206450cB *) func_020b2118(4);
+        Unk0206450cB *p = (Unk0206450cB *) ::operator new(4);
         if (p != 0) {
             p = func_0206445c(p, b, 1);
         }
@@ -43,7 +43,7 @@ ObjBase::~ObjBase() {
     if (p != 0) {
         if (p != 0) {
             func_02064440(p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
 }
@@ -64,10 +64,10 @@ void ObjBase::func_02029390(const void *a) {
         Unk0206450cB *t = mUnk_4c;
         if (t != 0) {
             func_02064440(t);
-            func_020b20cc(t);
+            ::operator delete(t);
         }
     }
-    Unk0206450cB *n = (Unk0206450cB *) func_020b2118(4);
+    Unk0206450cB *n = (Unk0206450cB *) ::operator new(4);
     if (n != 0) {
         n = func_02064478(n, a);
     }

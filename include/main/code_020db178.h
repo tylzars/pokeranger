@@ -6,7 +6,7 @@
 class UnkStruct_020db2ac {
 public:
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     UnkStruct_020db2ac();
     virtual ~UnkStruct_020db2ac();

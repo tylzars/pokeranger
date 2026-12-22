@@ -81,7 +81,7 @@ s32 func_ov002_0210c2a8(ModeField *a, s32 b, s32 c, s32 d, s32 e);
 class ModeFieldInit : public Mode {
 public:
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     ModeFieldInit();
     virtual ~ModeFieldInit() {}

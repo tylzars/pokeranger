@@ -46,7 +46,7 @@ void func_02063a3c(InfoHpGaugePointObj *a) {
                         func_0202a148(a, a->mUnk_50);
                     }
                 }
-                func_020d93b4(b, 16);
+                __clear(b, 16);
                 b[0] = a->mUnk_4c;
                 b[3] = a->mUnk_4c;
                 func_02029640(a);

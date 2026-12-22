@@ -331,7 +331,7 @@ s32 func_0209c18c(UnkStruct_020a2fb4 *a) {
                 }
             }
             a->mUnk_34[++a->mUnk_28] = n;
-            func_020b20cc(t2);
+            ::operator delete(t2);
             break;
         }
         case 4:

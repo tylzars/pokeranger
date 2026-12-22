@@ -20,7 +20,7 @@
 void func_ov013_021023dc(ModeCommu *a) {
     CursorObjBase *p;
     if (a->mUnk_b5d8[0] == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -37,7 +37,7 @@ void func_ov013_021023dc(ModeCommu *a) {
     }
     if (a->mUnk_bda2 != 0 && func_02015280(data_020f18ac) != 0 && func_02015244(data_020f18ac) == 0) {
         if (a->mUnk_b5d8[1] == 0) {
-            p = (CursorObjBase *) func_020b2118(0xa4);
+            p = (CursorObjBase *) ::operator new(0xa4);
             if (p != 0) {
                 func_0208e5cc(p, a->mUnk_b5d8[0]);
                 p->mUnk_80 = 0;
@@ -60,7 +60,7 @@ void func_ov013_021023dc(ModeCommu *a) {
 void func_ov013_02102278(ModeCommu *a) {
     CursorObjBase *p;
     if (a->mUnk_b5d8[0] == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -76,7 +76,7 @@ void func_ov013_02102278(ModeCommu *a) {
         a->func_ov013_021016b4(0, func_02097f74(data_020f474c, 17, 0x00d50002), 0);
     }
     if (a->mUnk_b5d8[1] == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e5cc(p, a->mUnk_b5d8[0]);
             p->mUnk_80 = 0;
@@ -97,7 +97,7 @@ void ModeCommu::func_ov013_0210214c() {
     s32 i;
     CursorObjBase *p;
     if (mUnk_b5e4[0] == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -113,7 +113,7 @@ void ModeCommu::func_ov013_0210214c() {
     }
     for (i = 1; i < 5; i++) {
         if (mUnk_b5e4[i] == 0) {
-            p = (CursorObjBase *) func_020b2118(0xa4);
+            p = (CursorObjBase *) ::operator new(0xa4);
             if (p != 0) {
                 func_0208e5cc(p, mUnk_b5e4[0]);
                 p->mUnk_80 = 0;
@@ -147,7 +147,7 @@ void func_ov013_02101ff8(ModeCommu *a, u32 b, s32 c, s32 d, u32 e) {
         }
     }
     if (a->mUnk_b5f8 == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -183,7 +183,7 @@ void func_ov013_02101e78(ModeCommu *a) {
         }
     }
     if (a->mUnk_b5fc == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;

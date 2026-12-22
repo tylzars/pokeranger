@@ -24,7 +24,7 @@ public:
 
 struct Unk020fdb7cB {
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

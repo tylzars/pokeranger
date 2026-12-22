@@ -104,7 +104,7 @@ void func_020721ec(MenuDictionary *a, s32 b, u16 *c) {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 d = e->mUnk_0d;
             s = e->mUnk_08;
@@ -169,7 +169,7 @@ void func_02072390(MenuDictionary *a) {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 d = e->mUnk_0d;
             s = e->mUnk_08;
@@ -225,7 +225,7 @@ void func_02072500(MenuDictionary *a, u16 *b) {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 d = e->mUnk_0d;
             s = e->mUnk_08;
@@ -304,7 +304,7 @@ void func_02072650(MenuDictionary *a, u16 *b) {
                         break;
                     }
                 }
-                r = func_020b2118(12);
+                r = (Unk02096248B *) ::operator new(12);
                 if (r != 0) {
                     u8 d = e->mUnk_0d;
                     s = e->mUnk_08;
@@ -362,7 +362,7 @@ void func_02072650(MenuDictionary *a, u16 *b) {
                     break;
                 }
             }
-            r2 = func_020b2118(12);
+            r2 = (Unk02096248B *) ::operator new(12);
             if (r2 != 0) {
                 u8 d = e2->mUnk_0d;
                 s2 = e2->mUnk_08;
@@ -426,7 +426,7 @@ void func_020729b8(MenuDictionary *a, u16 *b) {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 d = e->mUnk_0d;
             s = e->mUnk_08;
@@ -469,7 +469,7 @@ void func_02072b10(MenuDictionary *a) {
         if (p != 0) {
             if (p != 0) {
                 func_0208e19c(p);
-                func_020b20cc(p);
+                ::operator delete(p);
             }
             a->mUnk_75a4[i] = 0;
         }
@@ -484,7 +484,7 @@ void func_02072b4c(MenuDictionary *a) {
             CursorObjBase *p = a->mUnk_7570[i];
             if (p != 0) {
                 func_0208e19c(p);
-                func_020b20cc(p);
+                ::operator delete(p);
             }
             a->mUnk_7570[i] = 0;
         }
@@ -504,7 +504,7 @@ void func_02072bb8(MenuDictionary *a) {
     func_020b5124(&g);
     func_020cbe2c(&f);
     if (a->mUnk_75a4[0] == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -519,7 +519,7 @@ void func_02072bb8(MenuDictionary *a) {
         a->mUnk_75a4[0]->mUnk_69 = 1;
     }
     if (a->mUnk_75a4[1] == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e5cc(p, a->mUnk_75a4[0]);
             p->mUnk_80 = 0;

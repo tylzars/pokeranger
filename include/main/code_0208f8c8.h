@@ -19,7 +19,7 @@ public:
     virtual void vfunc_00();
 
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
 
     /* 4c */ UnkStruct_0208fffc *mUnk_4c;

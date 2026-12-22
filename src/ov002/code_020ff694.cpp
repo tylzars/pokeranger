@@ -90,7 +90,7 @@ void Unk020fb90c::func_ov002_020ff938() {
     UnkStruct_020fae10 *r4 = mUnk_1e8;
     if (r4 != 0) {
         r4->func_ov002_020fad98();
-        func_020b20cc(r4);
+        ::operator delete(r4);
     }
     mUnk_1e8 = 0;
     s32 i = 0;

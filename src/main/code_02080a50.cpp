@@ -76,7 +76,7 @@ static inline Unk020f4fd0 *func_02080a50_inline2() {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s = e->mUnk_08;
@@ -120,7 +120,7 @@ static inline void func_02080a50_inline3(Unk020f4fd0 *g) {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 b = e->mUnk_0d;
             s = e->mUnk_08;

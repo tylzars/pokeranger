@@ -132,10 +132,10 @@ void func_02019e10(Unk02014c24 *a) {
 }
 
 void func_02019de8(Unk020f18ac *a) {
-    Unk02014c24 *t = (Unk02014c24 *) func_020b2118(0x30d4);
+    Unk02014c24 *t = (Unk02014c24 *) ::operator new(0x30d4);
     func_02019e10(t);
     func_02019d14(a, t);
-    func_020b20cc(t);
+    ::operator delete(t);
 }
 
 void func_02019d14(Unk020f18ac *a, Unk02014c24 *b) {

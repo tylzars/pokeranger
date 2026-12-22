@@ -114,7 +114,7 @@ void MenuMissionQuestBase::func_v29() {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 t = h->mUnk_0d;
             s32 u = h->mUnk_08;

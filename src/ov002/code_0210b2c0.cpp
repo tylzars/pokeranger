@@ -222,7 +222,7 @@ ModeField::ModeField()
     MenuMgr *p;
     q[0] = q[6];
     q[1] = q[7];
-    p = (MenuMgr *) ::new (func_020b2118(0x2e0)) MenuMgr();
+    p = (MenuMgr *) ::new (::operator new(0x2e0)) MenuMgr();
     mUnk_bfa8 = p;
     func_02015834(&data_020f18ac->mUnk_60dc[0]);
     mUnk_bf98 = 0;
@@ -242,7 +242,7 @@ ModeField::~ModeField() {
     if (p != 0) {
         if (p != 0) {
             func_0201c760(p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     func_0201b8c0((Unk0201b174 *) data_020f18b4);

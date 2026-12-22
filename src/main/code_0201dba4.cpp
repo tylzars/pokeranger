@@ -78,7 +78,7 @@ void func_0201f8ac(ModeMgr *a) {
 }
 
 Mode *func_0201f878() {
-    Mode *p = (Mode *) func_020b2118(0x1a0);
+    Mode *p = (Mode *) ::operator new(0x1a0);
     if (p != NULL) {
         p = func_ov000_020fc6bc(p);
     }
@@ -86,7 +86,7 @@ Mode *func_0201f878() {
 }
 
 Mode *func_0201f850() {
-    Mode *p = (Mode *) func_020b2118(0xbfd4);
+    Mode *p = (Mode *) ::operator new(0xbfd4);
     if (p != NULL) {
         p = func_ov002_0210bc28(p);
     }
@@ -94,7 +94,7 @@ Mode *func_0201f850() {
 }
 
 Mode *func_0201f828() {
-    Mode *p = (Mode *) func_020b2118(0x11fc);
+    Mode *p = (Mode *) ::operator new(0x11fc);
     if (p != NULL) {
         p = func_ov005_020fc250(p);
     }
@@ -102,7 +102,7 @@ Mode *func_0201f828() {
 }
 
 Mode *func_0201f800() {
-    Mode *p = (Mode *) func_020b2118(0x972c);
+    Mode *p = (Mode *) ::operator new(0x972c);
     if (p != NULL) {
         p = func_ov007_020fab94(p);
     }
@@ -114,7 +114,7 @@ Mode *func_0201f7dc() {
 }
 
 Mode *func_0201f7b8() {
-    Mode *p = (Mode *) func_020b2118(0x3c);
+    Mode *p = (Mode *) ::operator new(0x3c);
     if (p != NULL) {
         p = func_ov001_020fa684(p);
     }
@@ -126,7 +126,7 @@ Mode *func_0201f794() {
 }
 
 Mode *func_0201f770() {
-    Mode *p = (Mode *) func_020b2118(0x174);
+    Mode *p = (Mode *) ::operator new(0x174);
     if (p != NULL) {
         p = func_ov011_020fa9b0(p);
     }
@@ -134,7 +134,7 @@ Mode *func_0201f770() {
 }
 
 Mode *func_0201f74c() {
-    Mode *p = (Mode *) func_020b2118(0x5c);
+    Mode *p = (Mode *) ::operator new(0x5c);
     if (p != NULL) {
         p = func_ov008_020fb0c0(p);
     }
@@ -146,7 +146,7 @@ Mode *func_0201f728() {
 }
 
 Mode *func_0201f700() {
-    Mode *p = (Mode *) func_020b2118(0x6048);
+    Mode *p = (Mode *) ::operator new(0x6048);
     if (p != NULL) {
         p = func_ov012_020faca4(p);
     }
@@ -158,7 +158,7 @@ Mode *func_0201f6d8() {
 }
 
 Mode *func_0201f6b0() {
-    Mode *p = (Mode *) func_020b2118(0x9c94);
+    Mode *p = (Mode *) ::operator new(0x9c94);
     if (p != NULL) {
         p = func_ov014_020fc8e0(p);
     }
@@ -317,91 +317,91 @@ Mode::~Mode() {}
 
 void func_0201f15c(Unk0201f158 *a) {
     void **p;
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e6028;
         data_020f18fc = (UnkStruct_0201e8d0B *) p;
         *p = data_020e5ff8;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5fb4;
         data_020f18f8 = (Unk020f18f8 *) p;
         *p = data_020e5f84;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5f34;
         data_020f18f4 = (Unk020f18f4 *) p;
         *p = data_020e5f00;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5eb0;
         data_020f18f0 = (s32) p;
         *p = data_020e5e7c;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5e34;
         data_020f18ec = (Unk020f18ec *) p;
         *p = data_020e5e04;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5dbc;
         data_020f18e8 = (Unk020f18e8 *) p;
         *p = data_020e5d88;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5d3c;
         data_020f18e4 = (UnkStruct_0201e8d0B *) p;
         *p = data_020e5d08;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5cc0;
         data_020f18e0 = (Unk020f18e0 *) p;
         *p = data_020e5c90;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5c44;
         data_020f18dc = (Unk020f18dc *) p;
         *p = data_020e5c10;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5bbc;
         data_020f18d8 = (Unk020f18d8 *) p;
         *p = data_020e5b84;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5b34;
         data_020f18d4 = (Unk020f18d4 *) p;
         *p = data_020e5afc;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5ab8;
         data_020f18d0 = (s32) p;
         *p = data_020e5a88;
     }
-    p = (void **) func_020b2118(4);
+    p = (void **) ::operator new(4);
     if (p != NULL) {
         *p = data_020e606c;
         *p = data_020e5a38;

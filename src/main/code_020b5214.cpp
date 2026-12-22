@@ -63,7 +63,7 @@ Unk020b5214B *func_020b5354(Unk020b5214 *a, Unk020b5214B *b, u32 c, u32 d) {
         }
     }
     if (b == 0) {
-        b = (Unk020b5214B *) func_020b2118(20);
+        b = (Unk020b5214B *) ::operator new(20);
     } else {
         b = new (b) Unk020b5214B;
     }
@@ -127,7 +127,7 @@ Unk020b5214B *func_020b5214(Unk020b5214 *a, Unk020b5214B *b, u32 c, u32 d) {
         }
     }
     if (b == 0) {
-        b = (Unk020b5214B *) func_020b2118(20);
+        b = (Unk020b5214B *) ::operator new(20);
     } else {
         b = new (b) Unk020b5214B;
     }

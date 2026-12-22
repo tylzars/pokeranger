@@ -93,7 +93,7 @@ static inline Unk020f4fd0 *func_0207e270_inline3() {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s = e->mUnk_08;
@@ -226,7 +226,7 @@ MenuFile::~MenuFile() {
         if (p != 0) {
             if (p != 0) {
                 func_0208e19c(p);
-                func_020b20cc(p);
+                ::operator delete(p);
             }
             mUnk_707c[i] = 0;
         }
@@ -267,7 +267,7 @@ MenuFile::~MenuFile() {
     if (q != 0) {
         if (q != 0) {
             q->~UnkStruct_0208fbf8();
-            func_020b20cc(q);
+            ::operator delete(q);
         }
         mUnk_7fc0 = 0;
     }
@@ -382,11 +382,11 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     DC_FlushRange(mUnk_7078, func_020b4554(&f));
     func_020b5148(&u, mUnk_7078, func_020b4554(&f));
     q = func_020b4f84(&u, 0);
-    mUnk_7144[0] = new (func_020b2118(0x4c)) Obj(32);
+    mUnk_7144[0] = new (::operator new(0x4c)) Obj(32);
     func_0202a088(mUnk_7144[0], (s32) q, 4, 1);
     func_02029f5c(mUnk_7144[0], 1);
     for (i = 1; i < 3; i++) {
-        mUnk_7144[i] = new (func_020b2118(0x4c)) Obj(*mUnk_7144[0]);
+        mUnk_7144[i] = new (::operator new(0x4c)) Obj(*mUnk_7144[0]);
         func_02029f5c(mUnk_7144[i], 1);
     }
     func_02078ac0();
@@ -453,7 +453,7 @@ void MenuYakumono::func_v31() {
     func_020b5124(&u);
     func_020cbe2c(&f);
     v = *(Unk0207e270B *) data_020de488;
-    func_020d93b4(w, 4);
+    __clear(w, 4);
     i = 0;
     for (; i < 4; i++) {
         for (j = 0; j < 4; j++) {
@@ -482,11 +482,11 @@ void MenuYakumono::func_v31() {
         DC_FlushRange(mUnk_5fc0, func_020b4554(&f));
         func_020b5148(&u, mUnk_5fc0, func_020b4554(&f));
         q = func_020b4f84(&u, 0);
-        mUnk_5fc4[0] = new (func_020b2118(0x4c)) Obj(32);
+        mUnk_5fc4[0] = new (::operator new(0x4c)) Obj(32);
         func_0202a088(mUnk_5fc4[0], (s32) q, 4, 1);
         func_02029eb4(mUnk_5fc4[0]);
         for (i = 1; i < 12; i++) {
-            mUnk_5fc4[i] = new (func_020b2118(0x4c)) Obj(*mUnk_5fc4[0]);
+            mUnk_5fc4[i] = new (::operator new(0x4c)) Obj(*mUnk_5fc4[0]);
         }
     }
     for (i = 0; i < 4; i++) {

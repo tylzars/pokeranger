@@ -1041,12 +1041,12 @@ s32 func_02003e48(Unk02003260A *a);
 s32 func_02007818(void *a);
 Vec3 *func_020077c8(Unk02003260G *a);
 Vec3 *func_020b141c(Vec3 *a, Vec3 *b);
-void func_020b20b0(void *a);
-void func_020b20cc(void *a);
-void *func_020b20e8(u32 a);
+void operator delete(void *a);
 void func_02007590(void *a, u32 b, u32 c);
 
 #include "main/code_020077e0.h"
 #include "main/code_02053e88.h"
 
 #include "main/code_02048acc.h"
+#include "main/code_020b20b0.h"
+#include "main/code_020b20e8.h"

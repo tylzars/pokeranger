@@ -150,7 +150,7 @@ struct Unk02022808O : Vec3 {
 
 struct CaptureLine {
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     CaptureLine();
     ~CaptureLine();

@@ -85,9 +85,9 @@ void func_ov000_020ff30c(s32 a, s32 b, s32 c, s32 d, u32 e, s32 *f, s32 *g, s32 
     t = func_020c1734((e & 0xfff) - 0x200, 0xc00);
     e = (e & 0xfffff000) |
         func_ov000_020ff30c_inline2(func_ov000_020ff30c_inline(data_ov000_021017a4, t), data_ov000_02101788);
-    *f = a + (s32) ((func_020d8bb4(c - a, s) + 0x800) >> 12);
-    r = (s32) ((func_020d8bb4((s & 0xfff) << 2, (s & 0xfff) - 0x1000) + 0x800) >> 12) / 0x100;
-    *g = b + (r + (s32) ((func_020d8bb4(d - b, s) + 0x800) >> 12));
+    *f = a + (s32) ((_ll_mul(c - a, s) + 0x800) >> 12);
+    r = (s32) ((_ll_mul((s & 0xfff) << 2, (s & 0xfff) - 0x1000) + 0x800) >> 12) / 0x100;
+    *g = b + (r + (s32) ((_ll_mul(d - b, s) + 0x800) >> 12));
     e &= 0xfff;
     if (e < 0x55) {
         *h = 0;

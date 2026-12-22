@@ -159,7 +159,7 @@ s32 func_0209cfd4(UnkStruct_020a2fb4 *a, s32 b) {
             v = func_0209b054(data_020f475c, a->mUnk_34[a->mUnk_28--]);
             d.mUnk_04 = 2;
             d.mUnk_08 = 2;
-            func_020d93b4(&e, 12);
+            __clear(&e, 12);
             d.mUnk_0c = e;
             d.mUnk_00 = -1;
             d.mUnk_28 = a->mUnk_34[a->mUnk_28--];

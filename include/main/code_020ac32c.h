@@ -8,7 +8,7 @@ public:
     ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
     virtual s32 func_v0(u32 a, Vec3 *b);
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
 
     /* 08 */ s32 mUnk_08;

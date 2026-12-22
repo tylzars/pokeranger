@@ -184,14 +184,14 @@ Unk0209b1a4 *func_0209b3c8(Unk0209b1a4 *a) {
         p = (Unk0209b244B *) func_0209b0fc(a, a);
         if (p != 0) {
             p->mUnk_170.UnkStruct_020e71a0::~UnkStruct_020e71a0();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     while (a->mUnk_0c.mUnk_00 != 0) {
         p = (Unk0209b244B *) func_0209b0fc(a, &a->mUnk_0c);
         if (p != 0) {
             p->mUnk_170.UnkStruct_020e71a0::~UnkStruct_020e71a0();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     data_020f475c = 0;

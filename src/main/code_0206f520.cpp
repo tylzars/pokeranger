@@ -28,7 +28,7 @@ Unk02048accF::Unk02048accF() {
     func_020b46d8(&f, data_020e84bc);
     mUnk_e4 = func_020b20e8(func_0206f56c_inline(&f, 1));
     func_020b44a0(&f, mUnk_e4, 0);
-    p = (Unk020b4f84 *) func_020b2118(60);
+    p = (Unk020b4f84 *) ::operator new(60);
     if (p != 0) {
         u32 s = func_020b4554(&f);
         void *t = mUnk_e4;
@@ -43,7 +43,7 @@ Unk02048accF::Unk02048accF() {
 
 Unk02048accF::~Unk02048accF() {
     if (mUnk_e0 != 0) {
-        func_020b20cc(mUnk_e0);
+        ::operator delete(mUnk_e0);
     }
     func_020b20b0(mUnk_e4);
     data_020f471c = 0;

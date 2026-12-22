@@ -81,7 +81,7 @@ struct Unk020f4fd0B {
                 if (p->mUnk_00 != 0) {
                     func_020b20b0(p->mUnk_00);
                 }
-                func_020b20cc(p);
+                ::operator delete(p);
             }
         }
         data_020f4fd0 = 0;
@@ -99,7 +99,7 @@ public:
 class ModeCommu : public ModeCommuInit {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     ModeCommu();
     virtual ~ModeCommu();

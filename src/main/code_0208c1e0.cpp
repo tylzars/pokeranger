@@ -97,7 +97,7 @@ MenuMiniMapBase::~MenuMiniMapBase() {
         MessageWindow *p = mUnk_59a4;
         if (p != 0) {
             p->~MessageWindow();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
 }

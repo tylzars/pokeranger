@@ -131,7 +131,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
                     break;
                 }
             }
-            q = func_020b2118(12);
+            q = (Unk02096248B *) ::operator new(12);
             if (q != 0) {
                 u8 d = e->mUnk_0d;
                 v = e->mUnk_08;
@@ -261,7 +261,7 @@ void MenuMiniMapNormal::func_v28() {
                 break;
             }
         }
-        q = func_020b2118(12);
+        q = (Unk02096248B *) ::operator new(12);
         if (q != 0) {
             u8 d = e->mUnk_0d;
             v = e->mUnk_08;
@@ -322,7 +322,7 @@ void MenuMiniMapNormal::func_v28() {
                 break;
             }
         }
-        q1 = func_020b2118(12);
+        q1 = (Unk02096248B *) ::operator new(12);
         if (q1 != 0) {
             u8 d = e1->mUnk_0d;
             v2 = e1->mUnk_08;
@@ -684,7 +684,7 @@ s32 MenuMiniMapBase::func_v2() {
                         MessageWindow *p = mUnk_59a4;
                         if (p != 0) {
                             p->~MessageWindow();
-                            func_020b20cc(p);
+                            ::operator delete(p);
                         }
                     }
                 }
@@ -735,7 +735,7 @@ s32 MenuMiniMapBase::func_v2() {
                     MessageWindow *p = mUnk_59a4;
                     if (p != 0) {
                         p->~MessageWindow();
-                        func_020b20cc(p);
+                        ::operator delete(p);
                     }
                 }
                 if (func_0208e8e8(&mUnk_592c) == 0) {

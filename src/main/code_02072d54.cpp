@@ -61,7 +61,7 @@ void func_02072d54(MenuDictionary *a) {
     func_020b5124(&u);
     func_020cbe2c(&f);
     if (a->mUnk_7570[0] == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -76,7 +76,7 @@ void func_02072d54(MenuDictionary *a) {
     }
     for (i = 1; i < 6; i++) {
         if (a->mUnk_7570[i] == 0) {
-            p = (CursorObjBase *) func_020b2118(0xa4);
+            p = (CursorObjBase *) ::operator new(0xa4);
             if (p != 0) {
                 func_0208e5cc(p, a->mUnk_7570[0]);
                 p->mUnk_80 = 0;
@@ -137,7 +137,7 @@ void func_02072f14(MenuDictionary *a) {
         a->mUnk_7560 = func_020b4fb0(&u, data_020ead1c);
     }
     if (a->mUnk_75a0 == 0) {
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -340,7 +340,7 @@ MenuDictionary::~MenuDictionary() {
     if (p != 0) {
         if (p != 0) {
             func_0208e19c(p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     if (mUnk_75ac != 0) {

@@ -67,7 +67,7 @@ static inline Unk020f4fd0 *func_02073eb8_inline2() {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 a = e->mUnk_0d;
             s = e->mUnk_08;
@@ -266,7 +266,7 @@ void func_020746f8(MenuClearChecker *a) {
         DC_FlushRange(a->mUnk_a2c0, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_a2c0, func_020b4554(&f));
         t = func_020b4f84(&u, 0);
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -285,7 +285,7 @@ void func_020746f8(MenuClearChecker *a) {
         DC_FlushRange(a->mUnk_a2c4, func_020b4554(&f));
         func_020b5148(&u, a->mUnk_a2c4, func_020b4554(&f));
         t = func_020b4f84(&u, 0);
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, 0x800);
             p->mUnk_80 = 0;
@@ -297,7 +297,7 @@ void func_020746f8(MenuClearChecker *a) {
         func_0208e114(a->mUnk_a2cc[0], 1, 1);
         func_02073eb8(a, 0, 0);
         for (i = 1; i < 4; i++) {
-            q = (CursorObjBase *) func_020b2118(0xa4);
+            q = (CursorObjBase *) ::operator new(0xa4);
             if (q != 0) {
                 func_0208e5cc(q, a->mUnk_a2cc[0]);
                 q->mUnk_80 = 0;

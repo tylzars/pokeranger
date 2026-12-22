@@ -18,7 +18,7 @@ public:
     Unk020b5504();
     ~Unk020b5504();
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
 
     /* 0000 */ u32 mUnk_0000;

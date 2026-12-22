@@ -270,80 +270,80 @@ void func_02070c74(MenuMgr *a, s32 b) {
 void func_02070c90(MenuMgr *a, s32 b, s32 *c) {
     switch (b) {
         case 1:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x8e8)) MenuMiniMapFirst(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x8e8)) MenuMiniMapFirst(c);
             break;
         case 2:
             if (data_020f18c8->vfunc_21(0)) {
-                a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x59b4)) MenuMiniMapCapture(c);
+                a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x59b4)) MenuMiniMapCapture(c);
             } else {
-                a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x59c0)) MenuMiniMapNormal(c);
+                a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x59c0)) MenuMiniMapNormal(c);
             }
             break;
         case 3:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x4dc0)) MenuPlayer(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x4dc0)) MenuPlayer(c);
             break;
         case 4:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x4d48)) MenuPlayerNoMenu(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x4d48)) MenuPlayerNoMenu(c);
             break;
         case 5:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x40a4)) MenuNote(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x40a4)) MenuNote(c);
             break;
         case 6:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x3368)) MenuNoteTap(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x3368)) MenuNoteTap(c);
             break;
         case 7:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x5500)) MenuMission(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x5500)) MenuMission(c);
             break;
         case 10:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x81b4)) MenuFile(*(Unk020737c8D *) c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x81b4)) MenuFile(*(Unk020737c8D *) c);
             break;
         case 13:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x60f0)) MenuPokemon(*(Unk020737c8D *) c, 13, 3);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x60f0)) MenuPokemon(*(Unk020737c8D *) c, 13, 3);
             break;
         case 14:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x5fe8)) MenuPokemonTap(*(Unk020737c8D *) c, 14);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x5fe8)) MenuPokemonTap(*(Unk020737c8D *) c, 14);
             break;
         case 15:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x60f0)) MenuPokemon(*(Unk020737c8D *) c, 15, 2);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x60f0)) MenuPokemon(*(Unk020737c8D *) c, 15, 2);
             break;
         case 16:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x60f0)) MenuPokemon(*(Unk020737c8D *) c, 16, 20);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x60f0)) MenuPokemon(*(Unk020737c8D *) c, 16, 20);
             break;
         case 17:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x5fe8)) MenuPokemonTap(*(Unk020737c8D *) c, 17);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x5fe8)) MenuPokemonTap(*(Unk020737c8D *) c, 17);
             break;
         case 18:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x5fd0)) MenuPokemonNewEntry(*(Unk020737c8D *) c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x5fd0)) MenuPokemonNewEntry(*(Unk020737c8D *) c);
             break;
         case 19:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x5ff4)) MenuYakumono(*(Unk020737c8D *) c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x5ff4)) MenuYakumono(*(Unk020737c8D *) c);
             break;
         case 20:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x3dc8)) MenuCapture(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x3dc8)) MenuCapture(c);
             break;
         case 21:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x7d38)) MenuSetUp(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x7d38)) MenuSetUp(c);
             break;
         case 27:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0xa318)) MenuClearChecker(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0xa318)) MenuClearChecker(c);
             break;
         case 28:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x14a4)) MenuContest(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x14a4)) MenuContest(c);
             break;
         case 22:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x54f8)) MenuRangerTest(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x54f8)) MenuRangerTest(c);
             break;
         case 23:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x54f8)) MenuCaptureCompe(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x54f8)) MenuCaptureCompe(c);
             break;
         case 24:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x4814)) MenuRangerTestRanking(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x4814)) MenuRangerTestRanking(c);
             break;
         case 25:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x4814)) MenuCaptureCompeRanking(c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x4814)) MenuCaptureCompeRanking(c);
             break;
         case 29:
-            a->mUnk_09c = (Unk020f4724B *) new (func_020b2118(0x7650)) MenuDictionary(*(Unk020737c8D *) c);
+            a->mUnk_09c = (Unk020f4724B *) new (::operator new(0x7650)) MenuDictionary(*(Unk020737c8D *) c);
             break;
     }
     a->mUnk_0a0 = b;

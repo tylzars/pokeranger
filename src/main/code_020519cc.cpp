@@ -254,7 +254,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     mUnk_1a10.z = 0xc000;
     VEC_Add(&mUnk_19ec, &mUnk_1a10, &mUnk_1a04);
     if (mUnk_1a68->mUnk_0d == 0) {
-        Unk0205e7f4 *t = (Unk0205e7f4 *) func_020b2118(0x20);
+        Unk0205e7f4 *t = (Unk0205e7f4 *) ::operator new(0x20);
         if (t != 0) {
             t = func_0205ed54(t, this);
         }
@@ -333,7 +333,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     if (func_02057210(a->mUnk_00) != 0) {
         x = func_02057210(a->mUnk_00);
     }
-    Unk02059db8E *y = (Unk02059db8E *) func_020b2118(0x27c);
+    Unk02059db8E *y = (Unk02059db8E *) ::operator new(0x27c);
     if (y != 0) {
         y = func_02059a24(y, this, (Unk02059db8J *) x, b);
     }

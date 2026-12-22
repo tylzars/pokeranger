@@ -35,7 +35,7 @@ struct Unk0208fbf8B {
 class UnkStruct_0208fbf8 {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     UnkStruct_0208fbf8() : mUnk_0c24(0) {
         mUnk_0c90 = 0;

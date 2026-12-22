@@ -95,7 +95,7 @@ ModeCommu::ModeCommu()
     s = OS_GetTickLo();
     OS_GetMacAddress(m);
     s *= m[3] * (m[2] * (m[0] * m[1]));
-    p = (Unk020b2bfc *) func_020b2118(8);
+    p = (Unk020b2bfc *) ::operator new(8);
     if (p != 0) {
         s |= 1;
         p->mUnk_00 = s;
@@ -170,8 +170,8 @@ ModeCommu::ModeCommu()
         mUnk_bd6d = 5;
     } else {
         mUnk_bc54 = func_020b20e8(func_ov015_02109360());
-        mUnk_bc58 = func_020b2118(0x30);
-        mUnk_bc5c = func_020b2118(0x30);
+        mUnk_bc58 = ::operator new(0x30);
+        mUnk_bc5c = ::operator new(0x30);
         mUnk_bc44 = func_020b20e8(func_ov013_02103cf8_inline2(1));
         mUnk_bc48 = (u8 *) func_020b20e8(0xf000);
         if (func_02015270(data_020f18ac) != 0) {

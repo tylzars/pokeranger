@@ -33,7 +33,7 @@ static inline Vec3 func_02027124_inline(UnkStruct_020f44bc_2 *p) {
 
 CaptureLine::~CaptureLine() {
     if (mUnk_48) {
-        func_020b20cc(mUnk_48);
+        ::operator delete(mUnk_48);
     }
     func_02020550(this);
 }

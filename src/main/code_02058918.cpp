@@ -389,7 +389,7 @@ Unk02003260A *func_020590e0(Unk02059db8E *a, Unk020519ccB *b, u32 c, Map *d, s32
         Unk02003260D s;
         s.mUnk_04 = 2;
         s.mUnk_08 = 0;
-        func_020d93b4(&s.mUnk_30, 12);
+        __clear(&s.mUnk_30, 12);
         s.mUnk_0c = s.mUnk_30;
         s.mUnk_00 = -1;
         s.mUnk_24 = b->mUnk_1e60[c].mUnk_14;
@@ -683,10 +683,10 @@ s32 Yakumono::func_020022e4() {
 
 Unk02059db8E *func_020599e4(Unk02059db8E *a) {
     if (a->mUnk_254 != 0) {
-        func_020da9d0(a->mUnk_254, 36, 8, (void (*)(void *)) func_0205b154);
+        __cxa_vec_delete(a->mUnk_254, 36, 8, (void (*)(void *)) func_0205b154);
     }
     if (a->mUnk_264 != 0) {
-        func_020da9d0(a->mUnk_264, 36, 8, (void (*)(void *)) func_0205b154);
+        __cxa_vec_delete(a->mUnk_264, 36, 8, (void (*)(void *)) func_0205b154);
     }
     func_02056588(&a->mUnk_08);
     return a;

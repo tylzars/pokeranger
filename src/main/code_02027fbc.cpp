@@ -12,6 +12,6 @@ Billboard *func_02027fbc(Billboard *a) {
     func_020b6480(&a->mUnk_8c);
     func_020b6480((Unk02007558 *) &a->mUnk_3c);
     ((UnkStruct_020074ec *) a)->UnkStruct_020074ec::~UnkStruct_020074ec();
-    func_020b20cc(a);
+    ::operator delete(a);
     return a;
 }

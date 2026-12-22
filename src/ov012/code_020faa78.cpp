@@ -100,7 +100,7 @@ ModeCheckSystem::~ModeCheckSystem() {
         MessageWindow *p = mUnk_5808;
         if (p != 0) {
             p->MessageWindow::~MessageWindow();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     if (mUnk_603c != 0) {

@@ -98,7 +98,7 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
                 mUnk_004 = func_020b20e8(mUnk_008);
                 func_020b44a0(&f, mUnk_004, 0);
                 DC_FlushRange(mUnk_004, mUnk_008);
-                Unk020b4f84 *p = (Unk020b4f84 *) func_020b2118(0x3c);
+                Unk020b4f84 *p = (Unk020b4f84 *) ::operator new(0x3c);
                 if (p != 0) {
                     void *q;
                     u32 n;
@@ -242,7 +242,7 @@ void UnkStruct_02063c04::func_020641a4() {
     }
     if (mUnk_000 != 0) {
         if (mUnk_000 != 0) {
-            func_020b20cc(mUnk_000);
+            ::operator delete(mUnk_000);
         }
         mUnk_000 = 0;
     }

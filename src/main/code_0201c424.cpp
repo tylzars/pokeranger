@@ -58,7 +58,7 @@ Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c) {
     }
     a->mUnk_10 = (s32) data_020f18b4->mUnk_134;
     if (a->mUnk_10 != 0) {
-        Unk0209b1a4 *t = (Unk0209b1a4 *) func_020b2118(0x46c);
+        Unk0209b1a4 *t = (Unk0209b1a4 *) ::operator new(0x46c);
         if (t != 0) {
             s16 v = data_020f18b4->mUnk_000;
             if (v == -1) {
@@ -134,7 +134,7 @@ Unk0201c78c *func_0201c760(Unk0201c78c *a) {
     if (p != 0) {
         if (p != 0) {
             func_0209b3c8(p);
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     return a;

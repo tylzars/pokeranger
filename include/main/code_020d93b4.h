@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-u8 *func_020d93b4(void *a, u32 b);
+extern "C" u8 *__clear(void *a, u32 b);

@@ -92,7 +92,7 @@ static inline Unk020f4fd0 *func_02084888_inline2(s32 m, s32 n, s32 o, s32 z) {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 b = e->mUnk_0d;
             s = e->mUnk_08;
@@ -138,7 +138,7 @@ static inline Unk020f4fd0 *func_02084af8_inline2() {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 b = e->mUnk_0d;
             s = e->mUnk_08;
@@ -369,7 +369,7 @@ MenuSetUpBase::~MenuSetUpBase() {
         if (p != 0) {
             if (p != 0) {
                 func_0208e19c(p);
-                func_020b20cc(p);
+                ::operator delete(p);
             }
             mUnk_7044[i] = 0;
         }

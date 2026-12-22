@@ -255,7 +255,7 @@ s32 func_0209e674(UnkStruct_020a2fb4 *a, s32 b) {
                 if (p != 0) {
                     if (p != 0) {
                         p->~MessageWindow();
-                        func_020b20cc(p);
+                        ::operator delete(p);
                     }
                 }
                 a->mUnk_190 = func_0209ac60(2, 0, x);

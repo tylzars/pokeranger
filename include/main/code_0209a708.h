@@ -24,7 +24,7 @@ public:
     virtual ~MessageWindowObject();
 
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
 
     /* 4c */ MessageWindowObject *mUnk_4c;
@@ -53,7 +53,7 @@ public:
     MessageWindow(Unk0209a3a8 *b);
 
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     virtual void func_v0();
     virtual s32 func_v1();

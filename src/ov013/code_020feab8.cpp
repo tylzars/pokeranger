@@ -201,7 +201,7 @@ UnkStruct_0201e8d0B *func_ov013_020feab8(ModeCommu *a, s32 b, s32 c) {
                     UnkStruct_0208e818 *p = a->mUnk_b5b0;
                     if (p != 0) {
                         p->mUnk_0e00.Obj::~Obj();
-                        func_020b20cc(p);
+                        ::operator delete(p);
                     }
                     a->mUnk_b5b0 = 0;
                 }

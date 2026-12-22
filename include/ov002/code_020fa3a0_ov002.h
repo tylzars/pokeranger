@@ -93,7 +93,7 @@ struct Unk020fae10B {
 class UnkStruct_020fae10 : public Unk020fae10B {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     UnkStruct_020fae10(Unk020fae10B *a);
     void func_ov002_020fa95c();

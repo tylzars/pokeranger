@@ -67,7 +67,7 @@ public:
 class ModeSaveComplete : public ModeSaveCompleteInit {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     ModeSaveComplete();
     virtual ~ModeSaveComplete();

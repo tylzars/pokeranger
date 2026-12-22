@@ -94,7 +94,7 @@ u8 *func_020b090c(UnkStruct_020b0a74 *a, s32 b, s32 c) {
             }
         }
     }
-    func_020d93b4(d, 0x40);
+    __clear(d, 0x40);
     if (c >= 1 && c <= 20) {
         sprintf((char *) d, (const char *) data_020f001c, c);
     } else if (c >= 0x385 && c < 0x3d3) {

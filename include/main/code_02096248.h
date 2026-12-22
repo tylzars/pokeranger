@@ -84,12 +84,12 @@ struct Unk02096248B {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-Unk02096248B *func_020b2118(u32 a);
+void *operator new(unsigned long a);
 
 class MapBg : public BgHandle {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     MapBg(Unk02096248C *b);
     virtual ~MapBg();

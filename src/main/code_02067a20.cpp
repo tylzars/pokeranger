@@ -24,12 +24,12 @@ Unk020f46b0::~Unk020f46b0() {
     func_020b20b0(mUnk_0f64);
     func_020b20b0(mUnk_0f60);
     data_020f46b0 = 0;
-    func_020daa10(mUnk_0f70, 2, 12, (void (*)(void *)) func_020b6480);
+    __cxa_vec_cleanup(mUnk_0f70, 2, 12, (void (*)(void *)) func_020b6480);
 }
 
 Unk020f46b0::Unk020f46b0() {
     s32 i;
-    func_020dab14(mUnk_0f70, 2, 12, (void (*)(void *)) func_020b6494, (void (*)(void *)) func_020b6480);
+    __cxa_vec_ctor(mUnk_0f70, 2, 12, (void (*)(void *)) func_020b6494, (void (*)(void *)) func_020b6480);
     data_020f46b0 = this;
     mUnk_0f60 = func_020b20e8(32);
     mUnk_0f64 = func_020b20e8(32);

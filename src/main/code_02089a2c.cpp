@@ -297,7 +297,7 @@ s32 MenuMiniMapCapture::func_v29(s32 b) {
                         break;
                     }
                 }
-                q = func_020b2118(12);
+                q = (Unk02096248B *) ::operator new(12);
                 if (q != 0) {
                     u8 d = e->mUnk_0d;
                     v = e->mUnk_08;
@@ -398,7 +398,7 @@ void MenuMiniMapCapture::func_v28() {
             }
         }
 
-        q = func_020b2118(12);
+        q = (Unk02096248B *) ::operator new(12);
         if (q != 0) {
             u8 d = e->mUnk_0d;
             v = e->mUnk_08;
@@ -460,7 +460,7 @@ void MenuMiniMapCapture::func_v28() {
             }
         }
 
-        q1 = func_020b2118(12);
+        q1 = (Unk02096248B *) ::operator new(12);
         if (q1 != 0) {
             u8 d = e1->mUnk_0d;
             v2 = e1->mUnk_08;

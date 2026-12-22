@@ -37,7 +37,7 @@ void func_0208eb20(UnkStruct_0208eebc *a, s32 b) {
     s32 e;
     u8 m;
     u8 o;
-    func_020d93b4(c, 3);
+    __clear(c, 3);
     for (i = 0; i < 4; i++) {
         if (b != data_020e85c0[i * 2]) {
             c[d++] = *(data_020e85c0 + i * 2 + 1);

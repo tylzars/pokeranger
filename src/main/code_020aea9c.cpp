@@ -56,11 +56,11 @@ Unk020aef18C *func_020aed28(Unk020aef18C *a) {
     u8 e;
     b = a->mUnk_00;
     if (b != 0) {
-        func_020aecec(func_020aed20(&b->mUnk_a0), func_020aed14(&b->mUnk_a0), *(Unk020aef18G *) func_020d93b4(&e, 1));
+        func_020aecec(func_020aed20(&b->mUnk_a0), func_020aed14(&b->mUnk_a0), *(Unk020aef18G *) __clear(&e, 1));
         func_020aece0(&b->mUnk_a0);
         b->mUnk_68.UnkStruct_020636ac::~UnkStruct_020636ac();
         b->mUnk_00.DemoPen::~DemoPen();
-        func_020b20cc(b);
+        ::operator delete(b);
     }
     return a;
 }
@@ -83,7 +83,7 @@ Unk020aef18G func_020aecec(Unk020aef18D a, Unk020aef18D b, Unk020aef18G c) {
     e = b.mUnk_00;
     d = a.mUnk_00;
     for (; d != e; d++) {
-        func_020b20cc(*d);
+        ::operator delete(*d);
     }
     return c;
 }

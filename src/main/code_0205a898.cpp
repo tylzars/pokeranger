@@ -118,7 +118,7 @@ Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c) {
             }
             s.mUnk_04 = 2;
             s.mUnk_08 = 0;
-            func_020d93b4(&s.mUnk_30, 12);
+            __clear(&s.mUnk_30, 12);
             s.mUnk_0c = s.mUnk_30;
             s.mUnk_00 = -1;
             s.mUnk_2a = -1;
@@ -919,13 +919,13 @@ void MapSpecialScroll::func_v2(Unk0205dbd4A *a) {
 }
 
 MapSpecialScroll::~MapSpecialScroll() {
-    func_020b20cc(mUnk_98);
+    ::operator delete(mUnk_98);
 }
 
 MapSpecialScroll::MapSpecialScroll(Unk02040018E *a, s32 b, s32 c) : MapSpecial(a) {
     Unk02096248B *p;
     mUnk_80 = 0;
-    p = func_020b2118(0x44);
+    p = (Unk02096248B *) ::operator new(0x44);
     if (p != 0) {
         p = (Unk02096248B *) func_0205efb0((Unk0205ed84 *) p, (Map *) a);
     }

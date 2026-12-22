@@ -73,7 +73,7 @@ MapData::MapData(s32 a) {
     mUnk_0310 = func_020b20e8((func_020b4554(&f) + 4) >> 2 << 2);
     func_020b44a0(&f, mUnk_0310, 0);
     DC_FlushRange(mUnk_0310, func_020b4554(&f));
-    t = (Unk020b4f84 *) func_020b2118(0x3c);
+    t = (Unk020b4f84 *) ::operator new(0x3c);
     if (t != 0) {
         n = func_020b4554(&f);
         void *v = mUnk_0310;

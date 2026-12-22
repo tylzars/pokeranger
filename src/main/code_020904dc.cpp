@@ -27,7 +27,7 @@ Unk02090a0c *func_020909fc(Unk02090a0c *a) {
 }
 
 Unk02048accB::Unk02048accB() {
-    func_020dab14((u8 *) mUnk_04, 4, 12, (void (*)(void *)) func_020b6494, (void (*)(void *)) func_020b6480);
+    __cxa_vec_ctor((u8 *) mUnk_04, 4, 12, (void (*)(void *)) func_020b6494, (void (*)(void *)) func_020b6480);
     data_020f4730 = this;
     mUnk_00 = 0;
     func_0209053c(this);
@@ -42,7 +42,7 @@ Unk02048accB::~Unk02048accB() {
     func_020b20b0(mUnk_84[1]);
     func_020b20b0(mUnk_84[0]);
     data_020f4730 = 0;
-    func_020daa10((u8 *) mUnk_04, 4, 12, (void (*)(void *)) func_020b6480);
+    __cxa_vec_cleanup((u8 *) mUnk_04, 4, 12, (void (*)(void *)) func_020b6480);
 }
 
 void func_020908d0(Unk020f4730 *a) {

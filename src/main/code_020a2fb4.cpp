@@ -25,7 +25,7 @@ s32 func_020a2fb4(UnkStruct_020a2fb4 *p) {
     if (o != 0) {
         s32 a = o->vfunc_138() + 0x3244;
         Vec3 v;
-        func_020d93b4(&v, 12);
+        __clear(&v, 12);
         s32 c;
         if (a >= 0) {
             c = data_020df688[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -53,7 +53,7 @@ s32 func_020a30e8(UnkStruct_020a2fb4 *p) {
     if (o != 0) {
         s32 a = func_020a5304(x);
         Vec3 v;
-        func_020d93b4(&v, 12);
+        __clear(&v, 12);
         s32 c;
         if (a >= 0) {
             c = data_020df688[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];

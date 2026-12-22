@@ -8,7 +8,7 @@ void *func_0202c3cc(void *a) {
     *(const void **) a = data_020e64dc;
     data_020f3988 = 0;
     *(const void **) a = data_020e6500;
-    func_020b20cc(a);
+    ::operator delete(a);
     return a;
 }
 
@@ -20,7 +20,7 @@ void func_0202c3a0(void *a) {
 
 void *func_0202c380(void *a) {
     *(const void **) a = data_020e6500;
-    func_020b20cc(a);
+    ::operator delete(a);
     return a;
 }
 

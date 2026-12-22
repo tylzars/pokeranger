@@ -285,7 +285,7 @@ ModeCommuInit::ModeCommuInit() {
     func_0201e584(&data_020f18c8->mUnk_08, 2);
     func_0201e584(&data_020f18c8->mUnk_08, 0x46);
     func_020b1074(1, func_ov013_02104878);
-    p = func_ov013_02104588_inline(func_020b2118(0x2c));
+    p = func_ov013_02104588_inline(::operator new(0x2c));
     data_ov013_021083e4 = p;
     func_020648bc(p->mUnk_0024.mUnk_04, data_ov013_021080ac);
 }

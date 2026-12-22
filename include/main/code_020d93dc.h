@@ -8,4 +8,4 @@ typedef struct Unk020d93dc {
     /* 08 */ void (*mUnk_08)(void *a, s32 b);
 } Unk020d93dc;
 
-void func_020d93dc(Unk020d93dc *p);
+extern "C" void __end__catch(Unk020d93dc *p);

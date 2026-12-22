@@ -64,7 +64,7 @@ void func_020972dc(UnkStruct_02096d18 *a);
 class MsgWindow {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     MsgWindow();
     virtual ~MsgWindow();
@@ -131,7 +131,7 @@ void func_020978d4(MsgWindow *a);
 class KeyWaitObj : public ObjBase {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     KeyWaitObj();
     virtual ~KeyWaitObj();
@@ -157,7 +157,7 @@ inline Unk020f4fd0::~Unk020f4fd0() {
             if (p->mUnk_00 != 0) {
                 func_020b20b0(p->mUnk_00);
             }
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     data_020f4fd0 = 0;

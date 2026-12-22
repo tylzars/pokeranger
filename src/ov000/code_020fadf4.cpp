@@ -117,7 +117,7 @@ s32 MenuFileSelect::func_v2() {
                 MessageWindow *p = mUnk_185c;
                 if (p != 0) {
                     p->MessageWindow::~MessageWindow();
-                    func_020b20cc(p);
+                    ::operator delete(p);
                 }
             }
             func_020201f0(this, 30);
@@ -344,7 +344,7 @@ s32 MenuFileSelect::func_v2() {
                         MessageWindow *p = mUnk_185c;
                         if (p != 0) {
                             p->MessageWindow::~MessageWindow();
-                            func_020b20cc(p);
+                            ::operator delete(p);
                         }
                     }
                     break;
@@ -357,7 +357,7 @@ s32 MenuFileSelect::func_v2() {
                         MessageWindow *p = mUnk_185c;
                         if (p != 0) {
                             p->MessageWindow::~MessageWindow();
-                            func_020b20cc(p);
+                            ::operator delete(p);
                         }
                     }
             }
@@ -411,7 +411,7 @@ s32 MenuFileSelect::func_v2() {
                         MessageWindow *p = mUnk_185c;
                         if (p != 0) {
                             p->MessageWindow::~MessageWindow();
-                            func_020b20cc(p);
+                            ::operator delete(p);
                         }
                     }
                     break;
@@ -424,7 +424,7 @@ s32 MenuFileSelect::func_v2() {
                         MessageWindow *p = mUnk_185c;
                         if (p != 0) {
                             p->MessageWindow::~MessageWindow();
-                            func_020b20cc(p);
+                            ::operator delete(p);
                         }
                     }
             }

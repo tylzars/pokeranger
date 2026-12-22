@@ -68,7 +68,7 @@ public:
 class MapSnatch : public Map {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     MapSnatch(Unk0204efa8A *a);
     virtual ~MapSnatch();

@@ -15,13 +15,13 @@ Unk020011fc::Unk020011fc() : mUnk_04(data_020f10d8), mUnk_08(0), mUnk_0c(), mUnk
     mUnk_146dc = 0;
     u32 b = (u32) func_020b20e8(0x6df60);
     b = b + (0x40 - (b & 0x3f));
-    Unk020f500c *c = (Unk020f500c *) func_020b2118(0xa8);
+    Unk020f500c *c = (Unk020f500c *) ::operator new(0xa8);
     if (c != 0) {
         c = func_020b7ee4(c, (void *) b, 0x6df40);
     }
     mUnk_00 = c;
     func_020b7e90(mUnk_00, (s32) data_020e41e0);
-    Unk020f4fb4 *d = (Unk020f4fb4 *) func_020b2118(0x18);
+    Unk020f4fb4 *d = (Unk020f4fb4 *) ::operator new(0x18);
     if (d != 0) {
         d = func_020a6084(d);
     }

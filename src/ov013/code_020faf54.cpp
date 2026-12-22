@@ -11,7 +11,7 @@ void ModeCommu::func_ov013_020faf98(u8 a) {
 
 void ModeCommu::func_ov013_020faf54() {
     if (mUnk_bd98 != 0) {
-        func_020b20cc(mUnk_bd98);
+        ::operator delete(mUnk_bd98);
         mUnk_bd98 = 0;
     }
     func_02020214(this, 60);

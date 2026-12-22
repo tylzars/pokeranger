@@ -462,7 +462,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
                     break;
                 }
             }
-            r = func_020b2118(12);
+            r = (Unk02096248B *) ::operator new(12);
             if (r != 0) {
                 u8 b = e->mUnk_0d;
                 s = e->mUnk_08;
@@ -510,7 +510,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
                 break;
             }
         }
-        r2 = func_020b2118(12);
+        r2 = (Unk02096248B *) ::operator new(12);
         if (r2 != 0) {
             u8 b = e2->mUnk_0d;
             s2 = e2->mUnk_08;

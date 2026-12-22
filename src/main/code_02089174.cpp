@@ -69,7 +69,7 @@ MenuPlayer::~MenuPlayer() {
         MessageWindow *p = mUnk_4d48;
         if (p != 0) {
             p->MessageWindow::~MessageWindow();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
 }

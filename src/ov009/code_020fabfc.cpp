@@ -83,7 +83,7 @@ ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
     Unk020f18ac *e;
     func_02098fac(&mUnk_78);
     mUnk_e4 = 0;
-    mUnk_3c = func_020b2118(0x56e0);
+    mUnk_3c = ::operator new(0x56e0);
     d = mUnk_3c;
     e = data_020f18ac;
     *(Unk020fb044B *) d = *(Unk020fb044B *) e;
@@ -97,7 +97,7 @@ ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
 
 ModeSaveComplete::~ModeSaveComplete() {
     func_020b1074(1, 0);
-    func_020b20cc(mUnk_3c);
+    ::operator delete(mUnk_3c);
     func_02098f18(&mUnk_78);
 }
 

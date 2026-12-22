@@ -439,7 +439,7 @@ public:
     virtual void vfunc_83();
 
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e);
     void func_02050888();

@@ -455,7 +455,7 @@ void MenuSetUpBase::func_020845f4() {
         DC_FlushRange(mUnk_7038, func_020b4554(&d));
         func_020b5148(&c, mUnk_7038, func_020b4554(&d));
         r = func_020b4f84(&c, 0);
-        p = (CursorObjBase *) func_020b2118(0xa4);
+        p = (CursorObjBase *) ::operator new(0xa4);
         if (p != 0) {
             func_0208e698(p, mUnk_705a | 0x800);
             *OFFSET_PTR(s32, p, 0x80) = 0;
@@ -471,7 +471,7 @@ void MenuSetUpBase::func_020845f4() {
         i = 1;
         *OFFSET_PTR(u8, *q, 0x69) = i;
         for (; i < 5; i++) {
-            p = (CursorObjBase *) func_020b2118(0xa4);
+            p = (CursorObjBase *) ::operator new(0xa4);
             if (p != 0) {
                 func_0208e5cc(p, mUnk_7044[0]);
                 *OFFSET_PTR(s32, p, 0x80) = 0;
@@ -501,7 +501,7 @@ void MenuSetUpBase::func_020845f4() {
             }
         }
         for (i = 0; i < 2; i++) {
-            mUnk_703c[i] = new ((void *) func_020b2118(0x4c)) Obj(*(Obj *) mUnk_7044[0]);
+            mUnk_703c[i] = new ((void *) ::operator new(0x4c)) Obj(*(Obj *) mUnk_7044[0]);
             func_02029f5c((Obj *) mUnk_703c[i], k);
             func_0202a148(mUnk_703c[i], i * 2);
             func_02029f10((Obj *) mUnk_703c[i], 21, i * 34 + 59);

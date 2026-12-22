@@ -2294,7 +2294,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     break;
                 }
                 k = func_0201a62c(data_020f18b0, 0x11000013);
-                a->mUnk_5e8B = (Unk020f18ac *) func_020b2118(0x56e0);
+                a->mUnk_5e8B = (Unk020f18ac *) ::operator new(0x56e0);
                 l = func_02001f94(data_020f187c, a->mUnk_5e8B, 0x260c, 0);
                 if (l == 0) {
                     DC_FlushRange(a->mUnk_5e8B, 0x260c);
@@ -2303,10 +2303,10 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 } else if ((u32) (l - 1) <= 1) {
                     func_02019fcc(a->mUnk_5e8B);
                     func_02015730(data_020f18ac, a->mUnk_5e8B);
-                    func_020b20cc(a->mUnk_5e8B);
+                    ::operator delete(a->mUnk_5e8B);
                     a->mUnk_5e8B = 0;
                 } else if ((u32) (l - 3) <= 2) {
-                    func_020b20cc(a->mUnk_5e8B);
+                    ::operator delete(a->mUnk_5e8B);
                     a->mUnk_5e8B = 0;
                     a->mUnk_08 = 0;
                     a->mUnk_04 = 86;
@@ -2317,14 +2317,14 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     if (l == 0) {
                         DC_FlushRange(OFFSET_PTR(Unk02014c24, a->mUnk_5e8B, 0x260c), 0x30d4);
                         func_02019d14(data_020f18ac, OFFSET_PTR(Unk02014c24, a->mUnk_5e8B, 0x260c));
-                        func_020b20cc(a->mUnk_5e8B);
+                        ::operator delete(a->mUnk_5e8B);
                     } else if ((u32) (l - 1) <= 1) {
                         func_02019e10(OFFSET_PTR(Unk02014c24, a->mUnk_5e8B, 0x260c));
                         func_02019d14(data_020f18ac, OFFSET_PTR(Unk02014c24, a->mUnk_5e8B, 0x260c));
-                        func_020b20cc(a->mUnk_5e8B);
+                        ::operator delete(a->mUnk_5e8B);
                         a->mUnk_5e8B = 0;
                     } else if ((u32) (l - 3) <= 2) {
-                        func_020b20cc(a->mUnk_5e8B);
+                        ::operator delete(a->mUnk_5e8B);
                         a->mUnk_5e8B = 0;
                         a->mUnk_08 = 0;
                         a->mUnk_04 = 86;
@@ -2517,7 +2517,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 p = a->mUnk_1e8;
                 if (p != 0) {
                     p->func_ov002_020fad98();
-                    func_020b20cc(p);
+                    ::operator delete(p);
                 }
                 a->mUnk_1e8 = 0;
                 a->mUnk_1d4 = 0;
@@ -3062,8 +3062,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_08 = a->mUnk_08 - 1;
                 break;
             }
-            a->mUnk_650 = (Unk020f18ac *) func_020b2118(0x260c);
-            a->mUnk_654 = (Unk02014c24 *) func_020b2118(0x30d4);
+            a->mUnk_650 = (Unk020f18ac *) ::operator new(0x260c);
+            a->mUnk_654 = (Unk02014c24 *) ::operator new(0x30d4);
             func_0201579c(data_020f18ac, a->mUnk_650);
             func_020157b4(data_020f18ac, a->mUnk_654);
             func_02014c18(data_020f18ac);
@@ -3112,9 +3112,9 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (func_0201e4b4(OFFSET_PTR(Unk0201e754, data_020f18c8, 8)) != 0) {
                 break;
             }
-            func_020b20cc(a->mUnk_650);
+            ::operator delete(a->mUnk_650);
             a->mUnk_650 = 0;
-            func_020b20cc(a->mUnk_654);
+            ::operator delete(a->mUnk_654);
             a->mUnk_654 = 0;
             if (a->mUnk_644 == 0) {
                 func_0201e6e4(OFFSET_PTR(Unk0201e754, data_020f18c8, 8));
@@ -3224,16 +3224,16 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (func_0201c21c(m, 0x10006a) == 0) {
                     func_0201c324(m, 0x10006a, 1);
                 }
-                a->mUnk_650 = (Unk020f18ac *) func_020b2118(0x260c);
-                a->mUnk_654 = (Unk02014c24 *) func_020b2118(0x30d4);
+                a->mUnk_650 = (Unk020f18ac *) ::operator new(0x260c);
+                a->mUnk_654 = (Unk02014c24 *) ::operator new(0x30d4);
                 func_0201579c(data_020f18ac, a->mUnk_650);
                 func_020157b4(data_020f18ac, a->mUnk_654);
                 func_02014c18(data_020f18ac);
                 func_ov002_0210b130(a->mUnk_654B, 0x101f);
                 func_02019d14(data_020f18ac, a->mUnk_654);
-                func_020b20cc(a->mUnk_650);
+                ::operator delete(a->mUnk_650);
                 a->mUnk_650 = 0;
-                func_020b20cc(a->mUnk_654);
+                ::operator delete(a->mUnk_654);
                 a->mUnk_654 = 0;
                 a->mUnk_08 = 4;
                 break;
@@ -3259,14 +3259,14 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_08 = a->mUnk_08 - 1;
                 break;
             }
-            k = (Unk020f18ac *) func_020b2118(0x260c);
-            l = (Unk02014c24 *) func_020b2118(0x30d4);
+            k = (Unk020f18ac *) ::operator new(0x260c);
+            l = (Unk02014c24 *) ::operator new(0x30d4);
             func_0201579c(data_020f18ac, k);
             func_020157b4(data_020f18ac, l);
             func_02015730(data_020f18ac, k);
             func_02019d14(data_020f18ac, l);
-            func_020b20cc(k);
-            func_020b20cc(l);
+            ::operator delete(k);
+            ::operator delete(l);
             a->mUnk_08 = 1;
             func_02020214(a->mUnk_00, 30);
             func_020201f0(a->mUnk_00, 30);
@@ -3322,8 +3322,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 func_0209abe0(3);
                 a->mUnk_08 = 2;
             } else if (j == 2) {
-                a->mUnk_650 = (Unk020f18ac *) func_020b2118(0x260c);
-                a->mUnk_654 = (Unk02014c24 *) func_020b2118(0x30d4);
+                a->mUnk_650 = (Unk020f18ac *) ::operator new(0x260c);
+                a->mUnk_654 = (Unk02014c24 *) ::operator new(0x30d4);
                 func_0209ac38(3, 0x12e0003, 0, 0, 0, 0);
                 data_ov002_0210caa0 = 0;
                 a->mUnk_00->ModeBase::func_v84(0x31104f, 0);
@@ -3332,9 +3332,9 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 func_02014c18(data_020f18ac);
                 func_0201579c(data_020f18ac, a->mUnk_650);
                 if (func_02001f94(data_020f187c, a->mUnk_654, 0x30d4, 1) != 0) {
-                    func_020b20cc(a->mUnk_650);
+                    ::operator delete(a->mUnk_650);
                     a->mUnk_650 = 0;
-                    func_020b20cc(a->mUnk_654);
+                    ::operator delete(a->mUnk_654);
                     a->mUnk_654 = 0;
                     a->mUnk_08 = 0;
                     a->mUnk_04 = 85;
@@ -3360,9 +3360,9 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             } else if (j == 3) {
                 f = func_02001d0c(data_020f187c);
                 if (f != 6) {
-                    func_020b20cc(a->mUnk_650);
+                    ::operator delete(a->mUnk_650);
                     a->mUnk_650 = 0;
-                    func_020b20cc(a->mUnk_654);
+                    ::operator delete(a->mUnk_654);
                     a->mUnk_654 = 0;
                     if (f == 0) {
                         a->mUnk_08 = 4;

@@ -160,14 +160,14 @@ MapSnatch::~MapSnatch() {
     if (p != 0) {
         if (p != 0) {
             p->~CaptureLine();
-            func_020b20cc(p);
+            ::operator delete(p);
         }
     }
     UnkStruct_02028da8 *q = mUnk_1b48;
     if (q != 0) {
         if (q != 0) {
             q->~UnkStruct_02028da8();
-            func_020b20cc(q);
+            ::operator delete(q);
         }
     }
     if (mUnk_1b0b != 0) {

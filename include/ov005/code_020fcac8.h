@@ -33,10 +33,10 @@ s32 func_ov005_020fcac8(UnkStruct_020fcf18 *a, u16 *b);
 class UnkStruct_020fd1fc : public Billboard {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     UnkStruct_020fd1fc(Unk02007048B *a);
     virtual ~UnkStruct_020fd1fc();
@@ -48,10 +48,10 @@ class NameselectPlayerS : public Billboard {
 public:
     NameselectPlayerS(u8 a);
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     virtual ~NameselectPlayerS();
 
@@ -73,10 +73,10 @@ class NameselectPlayer : public Billboard {
 public:
     NameselectPlayer(u8 a);
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     virtual ~NameselectPlayer();
 
@@ -89,7 +89,7 @@ void func_ov005_020fd4a0(NameselectPlayer *a);
 class ModeNameselectInit : public Mode {
 public:
     static void operator delete(void *a) {
-        func_020b20cc(a);
+        ::operator delete(a);
     }
     ModeNameselectInit();
     virtual ~ModeNameselectInit();

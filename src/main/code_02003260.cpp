@@ -131,8 +131,8 @@ CharacterMgr::CharacterMgr(u32 b) {
     mUnk_20 = 0;
     mUnk_24 = 0;
     mUnk_28 = -1;
-    func_020dab14((u8 *) mUnk_30, 5, 20, (void (*)(void *)) func_020075fc, func_02003a78);
-    func_020dab14((u8 *) mUnk_94, 5, 12, (void (*)(void *)) func_020b6494, (void (*)(void *)) func_020b6480);
+    __cxa_vec_ctor((u8 *) mUnk_30, 5, 20, (void (*)(void *)) func_020075fc, func_02003a78);
+    __cxa_vec_ctor((u8 *) mUnk_94, 5, 12, (void (*)(void *)) func_020b6494, (void (*)(void *)) func_020b6480);
     data_020f1884 = this;
     mUnk_08 = (Unk02003260A *) func_020b20e8(mUnk_04 * 0x920);
     q = mUnk_08;
@@ -172,8 +172,8 @@ CharacterMgr::~CharacterMgr() {
     func_020b20b0(mUnk_14);
     func_020b20b0(mUnk_10);
     func_020b20b0(mUnk_0c);
-    func_020daa10((u8 *) mUnk_94, 5, 12, (void (*)(void *)) func_020b6480);
-    func_020daa10((u8 *) mUnk_30, 5, 20, func_02003a78);
+    __cxa_vec_cleanup((u8 *) mUnk_94, 5, 12, (void (*)(void *)) func_020b6480);
+    __cxa_vec_cleanup((u8 *) mUnk_30, 5, 20, func_02003a78);
 }
 
 CharacterMgr *func_02003a7c(CharacterMgr *a) {
@@ -183,9 +183,9 @@ CharacterMgr *func_02003a7c(CharacterMgr *a) {
     func_020b20b0(a->mUnk_14);
     func_020b20b0(a->mUnk_10);
     func_020b20b0(a->mUnk_0c);
-    func_020daa10((u8 *) a->mUnk_94, 5, 12, (void (*)(void *)) func_020b6480);
-    func_020daa10((u8 *) a->mUnk_30, 5, 20, func_02003a78);
-    func_020b20cc(a);
+    __cxa_vec_cleanup((u8 *) a->mUnk_94, 5, 12, (void (*)(void *)) func_020b6480);
+    __cxa_vec_cleanup((u8 *) a->mUnk_30, 5, 20, func_02003a78);
+    ::operator delete(a);
     return a;
 }
 
@@ -430,7 +430,7 @@ s32 func_02003674(CharacterMgr *a, u32 b, Vec3 *c) {
         if (b != 0) {
             s.mUnk_04 = 2;
             s.mUnk_08 = 0;
-            func_020d93b4(&s.mUnk_30, 12);
+            __clear(&s.mUnk_30, 12);
             s.mUnk_0c = s.mUnk_30;
             s.mUnk_00 = -1;
             s.mUnk_28 = b;

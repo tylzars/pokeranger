@@ -9,7 +9,7 @@ public:
     TouchObj(TouchObj &a);
     TouchObj(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g);
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     virtual ~TouchObj() {}
     virtual void vfunc_10();

@@ -104,7 +104,7 @@ UnkStruct_0201e8d0B *func_ov013_020fb840(ModeCommu *a, s32 b, s32 c) {
             }
             break;
         case 12:
-            a->mUnk_bd98 = (Unk020f18ac *) func_020b2118(0x260c);
+            a->mUnk_bd98 = (Unk020f18ac *) ::operator new(0x260c);
             func_0201579c(data_020f18ac, a->mUnk_bd98);
             i = func_02001dd8(data_020f187c, a->mUnk_bd98, 0x260c, 0, 1);
             switch (i) {
@@ -153,7 +153,7 @@ UnkStruct_0201e8d0B *func_ov013_020fb840(ModeCommu *a, s32 b, s32 c) {
                         break;
                     default:
                         if (a->mUnk_bd98 != 0) {
-                            func_020b20cc(a->mUnk_bd98);
+                            ::operator delete(a->mUnk_bd98);
                             a->mUnk_bd98 = 0;
                         }
                         a->mUnk_bd60 = 30;
@@ -166,11 +166,11 @@ UnkStruct_0201e8d0B *func_ov013_020fb840(ModeCommu *a, s32 b, s32 c) {
                     if (a->mUnk_bc64 != 0) {
                         func_ov015_02108c9c();
                     }
-                    q = (Unk020f18ac *) func_020b2118(0x56e0);
+                    q = (Unk020f18ac *) ::operator new(0x56e0);
                     if (func_02001f94(data_020f187c, q, 0x260c, 0) == 0) {
                         func_02015730(data_020f18ac, q);
                     }
-                    func_020b20cc(q);
+                    ::operator delete(q);
                     a->mUnk_bd6e = 18;
                     a->mUnk_bd68 = 1;
                 }

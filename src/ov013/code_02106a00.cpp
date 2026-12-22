@@ -11,5 +11,5 @@ UnkStruct_02106a30::~UnkStruct_02106a30() {
             delete mUnk_04[i];
         }
     }
-    func_020b20cc(mUnk_00);
+    ::operator delete(mUnk_00);
 }

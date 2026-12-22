@@ -5,7 +5,7 @@
 
 #pragma thumb off
 
-void func_020b20cc(void *a) {
+void operator delete(void *a) {
     func_020b2658(data_020f1864, (u32) a);
 }
 

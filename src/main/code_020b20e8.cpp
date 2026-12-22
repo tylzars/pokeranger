@@ -13,7 +13,7 @@ void *func_020b20e8(u32 a) {
     return b;
 }
 
-Unk02096248B *func_020b2118(u32 a) {
+void *operator new(unsigned long a) {
     Unk02096248B *b = (Unk02096248B *) func_020b2690(data_020f1864, a);
     if (b == 0) {
         *(s32 *) 0 = 0;

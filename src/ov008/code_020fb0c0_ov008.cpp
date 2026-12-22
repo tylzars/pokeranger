@@ -73,7 +73,7 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
                 break;
             }
         }
-        r = func_020b2118(12);
+        r = (Unk02096248B *) ::operator new(12);
         if (r != 0) {
             u8 b = e->mUnk_0d;
             s = e->mUnk_08;
@@ -112,7 +112,7 @@ static inline void func_ov008_020fb0c0_inline5(void **a, Unk020fb0c0A b) {
     void *o = *a;
     if (o != b.mUnk_00) {
         if (o != 0) {
-            func_020b20cc(o);
+            ::operator delete(o);
         }
         *a = p;
     }
@@ -366,16 +366,16 @@ ModeStaffroll::ModeStaffroll() {
     if (func_ov008_020fb0c0_inline(&f3) != 0) {
         FS_CloseFile(&f3);
     }
-    m[1] = *(Unk020fc4f4G *) func_020d93b4(&m[0], 1);
+    m[1] = *(Unk020fc4f4G *) __clear(&m[0], 1);
     n = mUnk_48.mUnk_04;
     if (n < 12) {
         func_ov008_020fc510(&mUnk_48, 12 - n, m[1]);
     } else if (n > 12) {
-        func_020d93b4(&m[2], 1);
+        __clear(&m[2], 1);
         mUnk_48.mUnk_04 = mUnk_48.mUnk_04 - (n - 12);
     }
     for (i = 0; i < 12; i++) {
-        Unk020fc4f4B *q = (Unk020fc4f4B *) func_020b2118(0x24);
+        Unk020fc4f4B *q = (Unk020fc4f4B *) ::operator new(0x24);
         if (q != 0) {
             q = func_ov008_020fbf0c(q, i);
         }
@@ -390,7 +390,7 @@ ModeStaffroll::ModeStaffroll() {
     G3X_SetClearColor(0, 0, 0x7fff, 0, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     {
-        void *q = func_020b2118(1);
+        void *q = ::operator new(1);
         if (q != 0) {
             q = func_ov008_020fcb78(q);
         }

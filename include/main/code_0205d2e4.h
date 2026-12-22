@@ -32,7 +32,7 @@ struct Unk0205dbd4E {
 class MapSpecial {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     MapSpecial();
     MapSpecial(Unk02040018E *a);
@@ -111,7 +111,7 @@ struct Unk0205e2d0B {
 class MapSpecialFgmPoint {
 public:
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
     MapSpecialFgmPoint(Unk02040018E *a, Unk0205e2d0B *b, s32 c);
     virtual ~MapSpecialFgmPoint();

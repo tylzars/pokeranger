@@ -115,7 +115,7 @@ UnkStruct_020f1878::~UnkStruct_020f1878() {
 void func_0200188c(UnkStruct_020f1878 *a, s32 b) {
     u16 c[3];
     a->mUnk_b0 = b;
-    func_020d93b4(c, 6);
+    __clear(c, 6);
     a->mUnk_b2[0] = c[0];
     a->mUnk_b2[1] = c[1];
     a->mUnk_b2[2] = c[2];
@@ -159,7 +159,7 @@ void func_0200182c(UnkStruct_020f1878 *a) {
 void func_02001724(UnkStruct_020f1878 *a, u32 b, u16 *c, u16 *d) {
     if (b & 1) {
         u16 e[3];
-        func_020d93b4(e, 6);
+        __clear(e, 6);
         e[2] |= d[2] & ~0x4000;
         if ((d[2] & 0x4000) != 0) {
             e[0] = d[0];

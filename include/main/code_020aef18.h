@@ -27,7 +27,7 @@ public:
     ComWait(s32 a, s32 b) : Unk020a9b4cB(a), mUnk_08(b) {}
     virtual s32 func_v0(u32 a, Vec3 *b);
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
 
     /* 08 */ s32 mUnk_08;
@@ -38,7 +38,7 @@ public:
     ComDebug(s32 a, u32 *b) : Unk020a9b4cB(a), mUnk_08(b) {}
     virtual s32 func_v0(u32 a, Vec3 *b);
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
 
     /* 08 */ u32 *mUnk_08;
@@ -64,7 +64,7 @@ class Unk020aef18B {
 public:
     inline Unk020aef18B();
     static void *operator new(unsigned long a) {
-        return func_020b2118(a);
+        return ::operator new(a);
     }
 
     /* 00 */ DemoPen mUnk_00;
