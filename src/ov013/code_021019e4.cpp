@@ -15,7 +15,7 @@
 #include "ov013/code_02102fd0.h"
 #include "ov013/code_020fa3a0_ov013.h"
 #include "ov013/code_02101000.h"
-#include "main/code_020b6714.h"
+#include "main/code_020b6508.h"
 #include "main/code_0202b678.h"
 #include "main/code_02029ee4.h"
 #include "main/code_02029f5c.h"
@@ -23,7 +23,6 @@
 #include "main/code_02073eb8.h"
 #include "main/code_0208de18.h"
 #include "main/code_0208e140.h"
-#include "main/code_0208fcd0.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "ov013/code_02106228.h"
@@ -31,7 +30,7 @@
 #include "main/code_020295fc.h"
 #include "main/code_0208fc40.h"
 #include "main/code_02096248.h"
-#include "main/code_02097f74.h"
+#include "main/code_02097f4c.h"
 #include "main/code_0208e160.h"
 
 void ModeCommu::func_ov013_02102c84(s32 a) {

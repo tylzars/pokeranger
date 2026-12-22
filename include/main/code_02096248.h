@@ -174,3 +174,28 @@ void func_02096468(Unk02096248 *a, Unk02096248B *b);
 void func_020965e8(Unk02096248 *a, u8 b, u8 c);
 void func_020965f8(Unk02096248 *a, u8 b, u8 c);
 void func_02096608(Unk02096248 *a, u8 b, u8 c, u8 d);
+
+extern u32 data_020de548[];
+
+void func_020962e4(Unk02096248 *a, s32 b);
+
+void func_02096418(Unk02096248 *a, s32 b);
+
+u16 func_02096478(Unk02096248 *a, u16 *b);
+void func_020964d4(Unk02096248 *a);
+
+void func_020964f8(Unk02096248 *a);
+
+void func_02096524(Unk02096248 *a);
+
+void func_0209654c(Unk02096248 *a, s32 b);
+
+void func_02096568(Unk02096248 *a, u16 *b);
+
+void func_02096594(Unk02096248 *a, u16 *b);
+
+void func_020965c8(Unk02096248 *a, u16 *b);
+
+void func_020965f0(Unk02096248 *a, u8 b, u8 c);
+
+void func_02096610(Unk02096248 *a, u8 b, u8 c, u32 *d);

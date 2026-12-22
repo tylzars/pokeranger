@@ -4,7 +4,7 @@
 #include "main/code_02001af4.h"
 #include "main/code_02001afc.h"
 #include "main/code_02073eb8.h"
-#include "main/code_020a5ce0.h"
+#include "main/code_020a5c54.h"
 
 #pragma thumb on
 

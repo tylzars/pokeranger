@@ -5,7 +5,7 @@
 #include "main/code_02003260.h"
 #include "main/code_02058450.h"
 #include "main/code_02048acc.h"
-#include "main/code_02053e88.h"
+#include "main/code_02053a20.h"
 
 struct Unk02057214B {
     /* 00 */ u8 pad_00[0x3c];

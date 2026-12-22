@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020b63a0.h"
+#include "main/code_020b62ac.h"
 
 struct Unk02061324 {
     /* 00 */ u8 pad_00[0x11];

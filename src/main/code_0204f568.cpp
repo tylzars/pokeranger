@@ -7,11 +7,11 @@
 #include "main/code_020346f0.h"
 #include "main/code_020194b0.h"
 #include "main/code_020147d4.h"
-#include "main/code_0204efa8.h"
+#include "main/code_02047210.h"
 #include "main/code_02059db8.h"
 #include "main/code_02092d04.h"
 #include "main/code_02096248.h"
-#include "main/code_0209b1a4.h"
+#include "main/code_0209b0fc.h"
 #include "main/code_02007bc4.h"
 #include "main/code_020a2fb4.h"
 

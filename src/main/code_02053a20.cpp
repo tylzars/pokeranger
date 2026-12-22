@@ -1,11 +1,92 @@
 #include "main/code_02053a20.h"
-#include "main/code_02007818.h"
-#include "main/code_02053dd0.h"
+#include "main/code_02007340.h"
 #include "main/code_020b132c.h"
+#include "main/code_02003260.h"
+#include "fixed_vector_math_4.h"
+#include "main/code_02007818.h"
 #include "main/code_02017a30.h"
 #include "main/code_020147d4.h"
 #include "main/code_02001afc.h"
 #include "main/code_020b494c.h"
+
+#pragma thumb on
+
+ZSortCamera::ZSortCamera() {
+    func_02007340(&mUnk_44);
+    mUnk_60 = 0;
+    mUnk_b4.mUnk_00 = 0;
+    func_02053ea8();
+}
+
+// non-matching: size: ldr, str, bx lr, nop and 2 pool words vs bx lr; 0xa bytes larger; 3 words differ (first +0x0)
+ZSortCamera::~ZSortCamera() {}
+
+void ZSortCamera::func_02053ea8() {
+    mUnk_7c = 0;
+    mUnk_80 = 0;
+    mUnk_84 = 0;
+    mUnk_88 = 0x1000;
+    mUnk_a4 = 0;
+    mUnk_8c = 0;
+    mUnk_90 = 0;
+    mUnk_94 = 0;
+    mUnk_98 = 0;
+    mUnk_9c = 0;
+    mUnk_a0 = 0;
+    Vec3 v;
+    func_020b1468(&v, 0, 0, 0);
+    Vec3 w;
+    func_020b1468(&w, 0, 0xb50, -0xb50);
+    Vec3 u;
+    u.x = w.x;
+    u.y = w.y;
+    u.z = w.z;
+    func_020b144c(&mUnk_1c, &u);
+    mUnk_64 = v.x;
+    mUnk_68 = v.y;
+    mUnk_6c = v.z;
+    func_02053c00();
+}
+
+Unk02053e88A func_02053e88(void *a) {
+    Vec3 r;
+    VEC_Add((Vec3 *) ((u8 *) a + 0x64), (Vec3 *) ((u8 *) a + 0x7c), &r);
+    return (Unk02053e88A &) r;
+}
+
+#pragma thumb on
+
+static inline void func_02053dd0_inline(Vec3 *d, Vec3 p) {
+    d->x = p.x;
+    d->y = p.y;
+    d->z = p.z;
+}
+
+Unk02053e88A func_02053dd0(u8 *a, Unk02003260C *b) {
+    Vec3 v = func_02053e88(a);
+    Vec3 q;
+    Vec3 t;
+    if (b) {
+        func_02053dd0_inline(&q, b->mUnk_19ec);
+        func_02053dd0_inline(&t, b->mUnk_19f8);
+        func_020b1434(&t, &q);
+        q.x += 0x10000;
+        q.z += 0xc000;
+        t.x -= 0x10000;
+        t.z -= 0xc000;
+        if (v.x < q.x) {
+            v.x = q.x;
+        } else if (v.x > t.x) {
+            v.x = t.x;
+        }
+        if (v.z < q.z) {
+            v.z = q.z;
+        } else if (v.z > t.z) {
+            v.z = t.z;
+        }
+    }
+    return (Unk02053e88A &) v;
+}
 
 #pragma thumb on
 

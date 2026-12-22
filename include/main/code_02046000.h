@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_020346f0.h"
-#include "main/code_02046518.h"
+#include "main/code_02045bc0.h"
 
 class TPTargetMgr;
 struct Unk02003260A;

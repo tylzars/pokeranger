@@ -8,8 +8,7 @@
 #include "main/code_02029f5c.h"
 #include "main/code_0202a140.h"
 #include "main/code_0202a088.h"
-#include "main/code_0208fcd0.h"
-#include "main/code_0208fdcc.h"
+#include "main/code_0208fc40.h"
 #include "main/code_020b20b0.h"
 
 #pragma thumb on

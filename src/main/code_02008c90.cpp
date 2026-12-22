@@ -16,7 +16,7 @@
 #include "main/code_020346f0.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_02002e6c.h"
-#include "main/code_0204efa8.h"
+#include "main/code_02047210.h"
 #include "main/code_020651f8.h"
 #include "main/code_020147d4.h"
 #include "main/code_02002398.h"

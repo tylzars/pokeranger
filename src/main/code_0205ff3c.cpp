@@ -2,12 +2,11 @@
 #include "main/code_020613cc.h"
 #include "main/code_020519cc.h"
 #include "main/code_02003260.h"
-#include "main/code_02053dd0.h"
+#include "main/code_02053a20.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b2bb8.h"
 #include "main/code_020b2bd4.h"
-#include "main/code_020b6480.h"
-#include "main/code_020b6494.h"
+#include "main/code_020b62ac.h"
 #include "main/code_02007558.h"
 #include "main/code_020346f0.h"
 #include "code_020c3de4.h"
@@ -15,7 +14,7 @@
 #include "code_020c1734.h"
 #include "fixed_vector_math_4.h"
 #include "registers.h"
-#include "main/code_0204efa8.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 

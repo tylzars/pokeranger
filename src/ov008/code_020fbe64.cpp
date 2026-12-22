@@ -9,7 +9,7 @@
 #include "vram_load_3d_graphics.h"
 #include "file_archive_access_7.h"
 #include "main/code_020aef18.h"
-#include "main/code_020b6714.h"
+#include "main/code_020b6508.h"
 #include "main/code_020b1064.h"
 #include "main/code_0209b7a8.h"
 #include "main/code_020d93b4.h"

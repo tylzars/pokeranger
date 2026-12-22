@@ -4,11 +4,9 @@
 #include "main/code_02003260G.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_020b2bfc.h"
-#include "main/code_020b6494.h"
-#include "main/code_020b63a0.h"
+#include "main/code_020b62ac.h"
 #include "main/code_020dab14.h"
 #include "main/code_020dac8c.h"
-#include "main/code_020b6480.h"
 #include "main/code_020075cc.h"
 #include "main/code_02046e8c.h"
 #include "main/code_020079b0.h"
@@ -1045,7 +1043,7 @@ void operator delete(void *a);
 void func_02007590(void *a, u32 b, u32 c);
 
 #include "main/code_020077e0.h"
-#include "main/code_02053e88.h"
+#include "main/code_02053a20.h"
 
 #include "main/code_02048acc.h"
 #include "main/code_020b20b0.h"

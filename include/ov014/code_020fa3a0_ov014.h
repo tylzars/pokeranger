@@ -26,7 +26,7 @@ extern const char *data_ov014_020fce8c[];
 #include "main/code_0202c330.h"
 #include "main/code_02064648.h"
 #include "main/code_02096af4.h"
-#include "main/code_02097f74.h"
+#include "main/code_02097f4c.h"
 #include "main/code_0201f150.h"
 #include "main/code_0202ad04.h"
 

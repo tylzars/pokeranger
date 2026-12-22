@@ -63,3 +63,25 @@ u8 func_02054d94(MapBg *a);
 struct Unk020f458c;
 
 extern Unk020f44cc *data_020f44cc;
+
+#include "main/code_02096248.h"
+
+s32 func_02054d9c(MapBg *a);
+void func_02054ddc(MapBg *a);
+void func_02054e6c(MapBg *a);
+void func_02054efc(MapBg *a);
+s32 func_02054f8c(MapBg *a);
+s32 func_02054fd0(MapBg *a);
+void func_02055020(s32 a, s32 b, s32 c);
+void func_02055050(s32 a, s32 b, s32 c);
+s32 func_02055080(MapBg *a, s32 b);
+s32 func_020552dc(MapBg *a);
+void func_0205539c(MapBg *a, s32 b, s32 c, s32 d, s32 e);
+
+#include "main/code_02055b20.h"
+
+extern "C" void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
+
+extern u8 data_020e6fe4[];
+
+// Declared here until the code that defines them is added.

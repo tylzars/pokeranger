@@ -3,7 +3,7 @@
 #include "code_020c2078.h"
 #include "code_020c5b4c.h"
 #include "interrupt_control_9.h"
-#include "main/code_020b6714.h"
+#include "main/code_020b6508.h"
 
 #pragma thumb off
 

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_020878ac.h"
 #include "main/code_0208c1e0.h"
+#include "main/code_020b6508.h"
 
 struct Unk020b6714;
 
@@ -37,7 +38,6 @@ void func_0208a028(MenuPlayerSub *a);
 void func_0208a04c(MenuPlayerSub *a);
 
 // callees without a header yet
-void func_020b66c8(Unk020b6714 *a, s32 b, s32 c, s32 d);
 extern char data_020eb2d8[];
 extern char data_020eb2f0[];
 extern u16 data_020e8548[];

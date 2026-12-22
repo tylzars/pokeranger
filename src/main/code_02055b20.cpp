@@ -1,7 +1,7 @@
 #include "main/code_02055b20.h"
-#include "main/code_020b6714.h"
+#include "main/code_020b6508.h"
 #include "main/code_020878ac.h"
-#include "main/code_020555a8.h"
+#include "main/code_02053f70.h"
 #include "cpu_copy_fill_2.h"
 #include "code_020c833c.h"
 

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_02062244.h"
-#include "main/code_020b6714.h"
+#include "main/code_020b6508.h"
 
 extern Unk020b6714 *data_020f5008;
 extern signed char data_020e7d60[];

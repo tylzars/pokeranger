@@ -2,7 +2,7 @@
 #include "main/code_0204fef8.h"
 #include "main/code_02017b9c.h"
 #include "main/code_02015cb4.h"
-#include "main/code_02047c6c.h"
+#include "main/code_02047210.h"
 #include "main/code_02017a30.h"
 #include "main/code_02017b34.h"
 #include "main/code_0200e164.h"
@@ -10,7 +10,6 @@
 #include "main/code_0205f51c.h"
 #include "main/code_020147d4.h"
 #include "ov002/code_02108820.h"
-#include "main/code_0204efa8.h"
 #include "main/code_02001afc.h"
 
 #pragma thumb on

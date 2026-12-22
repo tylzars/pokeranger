@@ -13,10 +13,10 @@
 #include "main/code_020346f0.h"
 #include "main/code_020519cc.h"
 #include "main/code_02040018.h"
-#include "main/code_0204efa8.h"
+#include "main/code_02047210.h"
 #include "main/code_02092d04.h"
 #include "main/code_020147d4.h"
-#include "main/code_0205d2e4.h"
+#include "main/code_0205a898.h"
 #include "main/code_02001afc.h"
 #include "main/code_020a410c.h"
 

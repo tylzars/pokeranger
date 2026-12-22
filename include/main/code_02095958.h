@@ -1,7 +1,14 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02095a88.h"
+
+typedef struct Unk02095a88 {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
+    /* 04 */ u8 mUnk_04[12];
+} Unk02095a88;
+
+u8 *func_02095a88(Unk02095a88 *p, s32 q, s32 r);
 
 struct Unk02095958A {
     /* 00 */ s16 mUnk_00;
@@ -33,3 +40,8 @@ void func_020959b4(Unk02095958A *a);
 void func_020959c8(Unk02095958A *a, Unk02095958 *b);
 void func_02095a20(Unk02095a88 *a, void *b);
 u8 *func_02095a44(Unk02095a88 *a, s32 b, s32 c);
+
+void func_02095ab4(void *a);
+u8 *func_02095ab8(u8 *a);
+u8 *func_02095ad8(u8 *a);
+void func_02095b04(void *a);

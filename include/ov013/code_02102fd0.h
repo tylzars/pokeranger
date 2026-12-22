@@ -19,7 +19,7 @@ void func_ov013_02105680(UnkStruct_02105784 *a);
 #include "main/code_02014158.h"
 #include "main/code_0202c330.h"
 #include "main/code_02064648.h"
-#include "main/code_02097f74.h"
+#include "main/code_02097f4c.h"
 #include "ov013/code_02106eb8.h"
 #include "ov013/code_02104588.h"
 #include "ov013/code_02105664.h"

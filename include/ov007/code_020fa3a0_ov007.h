@@ -5,7 +5,6 @@
 #include "main/code_020147d4.h"
 #include "main/code_02064648.h"
 #include "main/code_02007340.h"
-#include "main/code_0209892c.h"
 #include "main/code_02098a3c.h"
 #include "main/code_0202c330.h"
 #include "main/code_02048acc.h"
@@ -16,7 +15,6 @@
 #include "main/code_0202ad04.h"
 #include "main/code_02066774.h"
 #include "main/code_0208eebc.h"
-#include "main/code_02097f74.h"
 #include "main/code_020b7ac8.h"
 
 extern Vec3 *data_ov007_020fb500[];

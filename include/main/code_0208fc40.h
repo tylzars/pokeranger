@@ -36,3 +36,15 @@ public:
 };
 
 void func_0208fc40(TouchObj *p);
+
+void func_0208fc84(TouchObj *p);
+void func_0208fc8c(TouchObj *p, u8 q);
+void func_0208fc94(TouchObj *p, s32 q, s32 r, s32 s, signed char t, signed char u, signed char v, u8 w);
+
+void func_0208fcd0(TouchObj *p, s32 q, s32 r, s32 s, signed char t, signed char u);
+BOOL func_0208fd3c(TouchObj *p, s32 q, s32 r);
+void func_0208fdb4(TouchObj *p, u8 q, s32 r, s32 s, s32 t, s32 u);
+
+#include "types.h"
+
+void func_0208fdcc(TouchObj *a, s32 b);

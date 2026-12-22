@@ -6,9 +6,9 @@
 #include "main/code_02017a30.h"
 #include "main/code_0202004c.h"
 #include "main/code_02040018.h"
-#include "main/code_020b6714.h"
+#include "main/code_020b6508.h"
 #include "main/code_020147d4.h"
-#include "main/code_020a5df4.h"
+#include "main/code_020a5c54.h"
 #include "main/code_02007bc4.h"
 #include "main/code_020a2fb4.h"
 #include "main/code_02001afc.h"
@@ -16,8 +16,7 @@
 #include "main/code_02062280.h"
 #include "main/code_02017b34.h"
 #include "main/code_020a410c.h"
-#include "main/code_020b5f7c.h"
-#include "main/code_020b5fcc.h"
+#include "main/code_020b5bec.h"
 #include "code_020c1734.h"
 
 #pragma thumb on

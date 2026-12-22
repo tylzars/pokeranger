@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_0205f2c4.h"
-#include "main/code_020b63a0.h"
+#include "main/code_020b62ac.h"
 
 class Unk020519ccC;
 

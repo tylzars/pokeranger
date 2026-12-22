@@ -1,9 +1,67 @@
 #include "main/code_02090068.h"
-#include "main/code_020901d4.h"
-#include "main/code_0209026c.h"
+#include "fixed_vector_math.h"
+#include "main/code_020878ac.h"
+#include "main/code_02097f4c.h"
+#include "main/code_020147d4.h"
+#include "main/code_020d93b4.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "cpu_copy_fill_2.h"
+
+#pragma thumb on
+
+s32 func_0209026c(s32 p, u16 *q, u16 *r, s32 s) {
+    s32 i;
+    for (i = 0; p < 100; p++, i++) {
+        u16 v = r[i];
+        if (v != 0) {
+            q[p] = v;
+        } else {
+            if (s == 1) {
+                q[p] = v;
+            }
+            return p;
+        }
+    }
+    return 100;
+}
+
+s16 func_02090298(s32 p, s32 q, s32 r) {
+    if (r != 0) {
+        p += FX_DivS32(q - p, r);
+    }
+    return p;
+}
+
+#pragma thumb on
+
+s32 func_02090248(s32 a, u16 *b, u32 c, s32 d) {
+    return func_0209026c(a, b, func_02097f74(data_020f474c, 22, c), d);
+}
+
+#pragma thumb on
+
+s32 func_020901d4(s32 a, u16 *b, s32 c, s32 d, u8 e, u8 f) {
+    u16 g[10];
+    int i;
+    __clear(g, 20);
+    if (d < 1) {
+        d = 1;
+    }
+    for (i = d - 1; i >= 0; i--) {
+        g[i] = c % 10 + 0x30;
+        c = c / 10;
+    }
+    if (e == 0) {
+        for (i = 0; i < d - 1; i++) {
+            if (g[i] != 0x30) {
+                break;
+            }
+            g[i] = 0x20;
+        }
+    }
+    return func_0209026c(a, b, g, f);
+}
 
 #pragma thumb on
 

@@ -10,15 +10,12 @@
 #include "main/code_02096af4.h"
 #include "ov002/code_020fa3a0_ov002.h"
 #include "main/code_020147d4.h"
-#include "main/code_02095ab4.h"
-#include "main/code_0209892c.h"
 #include "main/code_02098a3c.h"
 #include "main/code_02097f4c.h"
 #include "main/code_020697bc.h"
 #include "main/code_02088c34.h"
 #include "main/code_0201f150.h"
 #include "main/code_02064648.h"
-#include "main/code_02097f74.h"
 
 struct Unk0201c78c;
 struct Unk02092d04E;

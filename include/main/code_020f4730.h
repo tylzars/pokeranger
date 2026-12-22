@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020b63a0.h"
+#include "main/code_020b62ac.h"
 
 typedef struct Unk020f4730B {
     /* 00 */ signed char mUnk_00;

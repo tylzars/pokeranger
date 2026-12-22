@@ -1,15 +1,14 @@
 #include "main/code_0208ee74.h"
 #include "main/code_020878ac.h"
 #include "main/code_02006e80.h"
-#include "main/code_02095df8.h"
+#include "main/code_02095d48.h"
 #include "main/code_0208f878.h"
 #include "code_020c5034.h"
 #include "code_020c4fd4.h"
-#include "main/code_020b6714.h"
+#include "main/code_020b6508.h"
 #include "main/code_0201dba4.h"
 #include "main/code_0208e8bc.h"
 #include "main/code_0208fbf8.h"
-#include "main/code_020961bc.h"
 #include "main/code_02003260.h"
 
 #pragma thumb on

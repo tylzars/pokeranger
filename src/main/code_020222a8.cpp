@@ -10,7 +10,7 @@
 #include "main/code_02028000.h"
 #include "main/code_02007010.h"
 #include "main/code_020b2bfc.h"
-#include "main/code_020b6714.h"
+#include "main/code_020b6508.h"
 #include "main/code_02070000.h"
 #include "fixed_vector_math.h"
 #include "main/code_02026444.h"

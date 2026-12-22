@@ -33,7 +33,7 @@
 #include "main/code_020567c4.h"
 #include "main/code_0205f738.h"
 #include "main/code_0206be10.h"
-#include "main/code_020a5d28.h"
+#include "main/code_020a5c54.h"
 #include "main/code_020020d4.h"
 #include "main/code_02004058.h"
 #include "main/code_020378d0.h"

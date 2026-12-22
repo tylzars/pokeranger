@@ -1,7 +1,7 @@
 #include "main/code_0202aab8.h"
 #include "main/code_0201dba4.h"
-#include "main/code_02095c48.h"
-#include "main/code_02096064.h"
+#include "main/code_02095b14.h"
+#include "main/code_02095d48.h"
 #include "main/code_0202ac88.h"
 #include "main/code_020a2fb4.h"
 

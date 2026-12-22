@@ -6,7 +6,7 @@
 #include "main/code_0200405c.h"
 #include "main/code_020519cc.h"
 #include "main/code_020346f0.h"
-#include "main/code_020925bc.h"
+#include "main/code_020921a4.h"
 
 struct Unk02090d04B {
     /* 0x00 */ u8 pad_00[0x48];

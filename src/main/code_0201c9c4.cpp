@@ -1,5 +1,5 @@
 #include "main/code_0201c9c4.h"
-#include "main/code_020b54bc.h"
+#include "main/code_020b51f8.h"
 #include "main/code_020b20b0.h"
 
 #pragma thumb on

@@ -19,7 +19,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_02040018.h"
 #include "main/code_02044bd4.h"
-#include "main/code_0204efa8.h"
+#include "main/code_02047210.h"
 #include "main/code_02059db8.h"
 #include "main/code_020701e4.h"
 #include "main/code_02003e88.h"

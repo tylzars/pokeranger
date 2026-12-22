@@ -4,7 +4,7 @@
 #include "main/code_020a2fb4.h"
 #include "main/code_0201b854.h"
 #include "main/code_020b132c.h"
-#include "main/code_0204efa8.h"
+#include "main/code_02047210.h"
 #include "main/code_0204fef8.h"
 #include "main/code_02056854.h"
 

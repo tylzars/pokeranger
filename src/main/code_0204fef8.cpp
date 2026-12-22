@@ -6,7 +6,7 @@
 #include "main/code_02007bc4.h"
 #include "fixed_vector_math.h"
 #include "main/code_02040018.h"
-#include "main/code_0204efa8.h"
+#include "main/code_02047210.h"
 #include "main/code_02059db8.h"
 #include "main/code_02096248.h"
 #include "main/code_02002970.h"

@@ -113,7 +113,7 @@ public:
     /* a0 */ u8 mUnk_a0;
 };
 
-#include "main/code_0209b244.h"
+#include "main/code_0209b0fc.h"
 #include "main/code_020a7828.h"
 #include "main/code_0201f150.h"
 #include "main/code_02092d04.h"

@@ -13,10 +13,10 @@
 #include "main/code_02002770.h"
 #include "main/code_0206576c.h"
 #include "main/code_02065784.h"
-#include "main/code_02053dd0.h"
+#include "main/code_02053a20.h"
 #include "main/code_02092d04.h"
 #include "main/code_02007818.h"
-#include "main/code_020a5df4.h"
+#include "main/code_020a5c54.h"
 
 s32 func_020a0a80(UnkStruct_020a2fb4 *p);
 s32 func_020a0b14(UnkStruct_020a2fb4 *p);

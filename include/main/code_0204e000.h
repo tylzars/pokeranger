@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0204e954.h"
+#include "main/code_02047210.h"
 
 class MapSnatch;
 class UnkStruct_020346f0;

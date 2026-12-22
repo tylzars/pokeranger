@@ -12,7 +12,7 @@
 #include "code_020c1504.h"
 #include "code_020c1734.h"
 #include "main/unk_020e6000.h"
-#include "main/code_020b6714.h"
+#include "main/code_020b6508.h"
 #include "main/code_02001afc.h"
 #include "code_020c4fd4.h"
 #include "code_020c5034.h"

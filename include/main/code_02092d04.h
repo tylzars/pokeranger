@@ -7,7 +7,7 @@
 #include "main/code_02003260G.h"
 #include "main/code_02058450.h"
 #include "main/code_02002398.h"
-#include "main/code_0209b244.h"
+#include "main/code_0209b0fc.h"
 
 struct Unk02005450B;
 struct Billboard;

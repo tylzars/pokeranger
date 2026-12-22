@@ -12,7 +12,7 @@
 #include "main/code_020b44a0.h"
 #include "main/code_020b46d8.h"
 #include "main/code_020b46fc.h"
-#include "main/code_020b6714.h"
+#include "main/code_020b6508.h"
 #include "code_020c1f28.h"
 #include "vram_bank_display_setup.h"
 #include "vram_load_2d_graphics.h"

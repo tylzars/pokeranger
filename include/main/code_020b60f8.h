@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020b6494.h"
+#include "main/code_020b62ac.h"
 
 struct Unk020b60f8B {
     /* 00 */ u32 mUnk_00;

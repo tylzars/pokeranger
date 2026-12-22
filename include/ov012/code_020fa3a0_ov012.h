@@ -10,7 +10,7 @@ void func_ov012_020fa3a0();
 #include "main/code_0207208c.h"
 #include "main/code_0201f150.h"
 #include "main/code_0202ad04.h"
-#include "main/code_02097f74.h"
+#include "main/code_02097f4c.h"
 #include "main/code_02098a3c.h"
 
 struct Unk020f4754B : public Unk020f4754 {
