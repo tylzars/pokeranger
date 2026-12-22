@@ -4,22 +4,7 @@
 
 #pragma thumb off
 
-// non-matching: regs: ldrsh r0 and ldrsh r5 at +0xc8 and +0xcc vs ldrsh r3 and ldrsh r0; the subs and muls from +0xd8
-// to +0x118 use r3, r5, fp and r0 vs r4, r0, r5 and fp; 14 words differ (first +0xc8)
 s32 func_01ff9ddc(s32 a, s32 b, s32 c, Unk02022808B *d, s32 e) {
-    s32 i;
-    s32 m;
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 p;
-    s32 q;
-    s32 r;
-    s32 k;
-    Unk02022808B *f;
-    Unk02022808B *g;
-    s32 h;
-    s32 j;
     if (a < -c) {
         return 0;
     }
@@ -33,50 +18,45 @@ s32 func_01ff9ddc(s32 a, s32 b, s32 c, Unk02022808B *d, s32 e) {
         return 0;
     }
     if (e == 0) {
-        y = d->mUnk_00_s - a;
-        x = d->mUnk_02_s - b;
+        s32 y = d->mUnk_00_s - a;
+        s32 x = d->mUnk_02_s - b;
         if (FX_Sqrt(y * y + x * x << 12) >> 12 <= c) {
             return 1;
         }
     } else {
-        m = 0x7fffffff;
-        i = 0;
-        while (i <= e - 1) {
-            f = &d[i];
-            g = &d[i + 1];
-            x = a - g->mUnk_00_s;
-            y = d[i].mUnk_00_s - g->mUnk_00_s;
-            z = b - d[i + 1].mUnk_02_s;
-            h = d[i].mUnk_02_s - g->mUnk_02_s;
+        s32 m = 0x7fffffff;
+        for (s32 i = 0; i <= e - 1; i++) {
+            s32 x1 = d[i].mUnk_00_s;
+            s32 y1 = d[i].mUnk_02_s;
+            s32 x2 = d[i + 1].mUnk_00_s;
+            s32 y2 = d[i + 1].mUnk_02_s;
+            s32 k;
+            s32 x = a - x2;
+            s32 z = b - y2;
+            s32 y = x1 - x2;
+            s32 h = y1 - y2;
             if (y * x + h * z < 0) {
                 k = FX_Sqrt(x * x + z * z << 12) >> 12;
             } else {
-                r = g->mUnk_02_s - f->mUnk_02_s;
-                p = a - f->mUnk_00_s;
-                p = (u32) p;
-                q = g->mUnk_00_s - d[i].mUnk_00_s;
-                y = b - f->mUnk_02_s;
-                j = r * y + q * p;
-                if (j < 0) {
-                    k = FX_Sqrt(y * y + p * p << 12) >> 12;
+                x = a - x1;
+                z = b - y1;
+                y = x2 - x1;
+                h = y2 - y1;
+                if (y * x + h * z < 0) {
+                    k = FX_Sqrt(x * x + z * z << 12) >> 12;
                 } else {
-                    k = FX_Sqrt(r * r + q * q << 12);
-                    k >>= 12;
+                    k = FX_Sqrt(y * y + h * h << 12) >> 12;
                     if (k == 0) {
                         k = m;
                     } else {
-                        x = r * p - y * q;
-                        if (x < 0) {
-                            x = -x;
-                        }
-                        k = FX_DivS32(x, k);
+                        s32 n = h * x - y * z;
+                        k = FX_DivS32(n < 0 ? -n : n, k);
                     }
                 }
             }
             if (k <= c) {
                 return 1;
             }
-            i++;
         }
     }
     return 0;

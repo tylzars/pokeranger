@@ -11,20 +11,17 @@ static inline u8 func_020da1f4_inline(u8 *p) {
     return *p & 0x1f;
 }
 
-// non-matching: regs: ldrb r1 at +0x1c, ands r0, r1 at +0x20 and the and of r1 at +0x68 vs ldrb r0, ands r1, r0 and the
-// and of r0; 3 words differ (first +0x1c)
 u8 func_020da1f4(Unk020da588E *a) {
     Unk020da588D *d;
     u8 r;
     u8 *q;
-    u8 c;
     Unk020da1f4B w;
     Unk020da588B *b;
 
     d = &a->mUnk_18;
     for (;;) {
         q = a->mUnk_00.mUnk_08;
-        if (q == 0 || (c = *q, (c & 0x80) != 0)) {
+        if (q == 0 || (*q & 0x80) != 0) {
             func_020da5a4(func_020d9150(d, &a->mUnk_00), &a->mUnk_00);
             if (a->mUnk_00.mUnk_04 == 0) {
                 func_020da9a4();
@@ -35,7 +32,7 @@ u8 func_020da1f4(Unk020da588E *a) {
             }
             break;
         }
-        switch (c & 0x1f) {
+        switch (((Unk020da1f4C *) q)->mUnk_00 & 0x1f) {
             case 2:
                 q = func_020d931c(q + 1, &w.mUnk_00);
                 a->mUnk_00.mUnk_08 = q + 4;

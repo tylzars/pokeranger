@@ -272,9 +272,6 @@ s32 func_01ff8cf0(Unk01ff8cf0 *a, Unk02007048B *b) {
     return 1;
 }
 
-// non-matching: frame, regs, order: the two ldr of t and n at +0x60 vs the ldr of w first; the and and sub of the three
-// parts of w at +0x78 into r0, r3, r2 vs r1, r0, r3; the last two add at +0xb4 into r1, r2 vs r2, r1; 20 words
-// differ (first +0x60)
 s32 func_01ff90a0(Unk020075cc *a) {
     s32 e;
     s32 r;
@@ -303,10 +300,13 @@ s32 func_01ff90a0(Unk020075cc *a) {
         h = (c & 0x7c00) >> 10;
         w = a->mUnk_04;
         q = (t - n) * func_020b11c4();
-        r = e + ((((w & 0x1f) - e) * q) >> 14);
-        g = f + (((((w & 0x3e0) >> 5) - f) * q) >> 14);
+        s32 x = (w & 0x1f) - e;
+        s32 y = ((w & 0x3e0) >> 5) - f;
+        s32 z = ((w & 0x7c00) >> 10) - h;
+        r = e + ((x * q) >> 14);
+        g = f + ((y * q) >> 14);
+        l = h + ((z * q) >> 14);
         k = u + ((d * q) >> 14);
-        l = h + (((((w & 0x7c00) >> 10) - h) * q) >> 14);
         if (r > 31) {
             r = 31;
         } else if (r < 0) {

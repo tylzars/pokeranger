@@ -43,39 +43,32 @@ s32 func_020b8470(u8 *a, s32 b, u8 *c, s32 d, u8 *e, s32 f, u32 g) {
     return m;
 }
 
-static inline u32 func_020b839c_inline(u32 i) {
-    return i - 1;
-}
-
-// non-matching: regs, order: the pointer after the first byte is lr and the length is r5 vs r5 and lr; 17 words differ
-// (first +0x10)
 s32 func_020b839c(u8 **a, u32 *b, s32 c, u32 *d) {
     u8 *e = *a;
     u32 f = 0;
     u32 g = 0;
-    u8 h = *e;
+    u8 h = *e++;
     u32 i;
     u8 j;
-    e++;
     i = *b;
     if (h != c) {
-        return f;
+        return 0;
     }
     if (i < 1) {
-        return f;
+        return 0;
     }
+    i = *b - 1;
     j = *e;
-    i = func_020b839c_inline(i);
     if ((j & 0x80) != 0) {
         j = j & 0x7f;
         if (i < j + 1) {
-            return f;
+            return 0;
         }
         f = i - j;
         if (d != 0) {
+            e++;
             do {
-                g = (e[1] & 0x7f) + (g << 7);
-                e++;
+                g = (g << 7) + (*e & 0x7f);
                 j--;
             } while (j != 0);
         } else {
@@ -85,7 +78,7 @@ s32 func_020b839c(u8 **a, u32 *b, s32 c, u32 *d) {
         e++;
         g = j;
         if (i < 1) {
-            return f;
+            return 0;
         }
         f = i - 1;
     }

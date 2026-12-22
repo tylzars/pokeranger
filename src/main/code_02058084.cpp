@@ -43,16 +43,21 @@ s32 func_02058108(Unk02058450E *a, Vec3 *b) {
     return func_02058108_inline(a, r);
 }
 
-// non-matching: regs: e in r4 and d in r8 (movs at +0x30, +0x4c, +0x5c, +0x6c, add at +0x7c, cmp at +0xb0, +0xcc) vs e
-// in r8 and d in r4; 8 words differ (first +0x30)
 s32 func_02058154(void *p, Vec3 *b) {
     Unk02058450E *a = (Unk02058450E *) p;
-    s32 d;
+    s32 e;
     s32 c = 0;
     u32 r = func_020583fc(a, b);
-    s32 e = func_02058108_inline(a, r);
-    Vec3 v = *b;
     s32 i;
+    s32 d;
+    if (a->mUnk_44 != 0) {
+        e = func_0205017c(a->mUnk_44, r);
+    } else if (data_020f44bc->mUnk_6f2c == 0) {
+        e = 0;
+    } else {
+        e = func_0205017c(data_020f44bc->mUnk_6f2c, r);
+    }
+    Vec3 v = *b;
     i = 0;
     d = e / 8 + 1;
     while (i < d) {
@@ -73,21 +78,22 @@ s32 func_02058154(void *p, Vec3 *b) {
     return c;
 }
 
-// non-matching: regs, order: stmfd sp!, {lr} and sub sp, sp, #4 at +0x0 vs push {r4, lr}; the first ldr at +0x8 into lr
-// vs r4; mla at +0x38 vs mul at +0x2c and add at +0x3c; ldrh at +0x34 vs ldrh at +0x38; 21 words differ (first +0x0)
+enum Unk02058298A { Unk02058298A_0 };
+
 s32 func_02058244(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
     Unk02058450M *m = b->mUnk_354;
-    s32 r = 0;
     if (m != 0) {
         if ((((const Unk0204fc00B *) d)->mUnk_10 & 0x8000) <= 0) {
-            m->mUnk_00[m->mUnk_04 * c->mUnk_04 + c->mUnk_00] = d->mUnk_10;
-            r = 1;
+            Unk02058298A k = (Unk02058298A) (m->mUnk_04 * c->mUnk_04);
+            Unk02058298A w = (Unk02058298A) (u32) m->mUnk_00;
+            u32 p = c->mUnk_00 * 2;
+            p += (u32) ((u16 *) (u32) w + (s32) k);
+            *(u16 *) p = d->mUnk_10;
+            return 1;
         }
     }
-    return r;
+    return 0;
 }
-
-enum Unk02058298A { Unk02058298A_0 };
 
 void func_02058298(void *a, Unk02003260C *b, Unk02058450D *c, Unk0204fc00B *d) {
     Unk02058450M *m = b->mUnk_354;

@@ -20,8 +20,6 @@ extern u8 OSi_Initialized[];
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
 
-// non-matching: pool, regs, order: the stack-size pool word before the data_020f6a84 pool word vs after it; the state
-// store before the priority store vs after it; 18 words differ (first +0x48)
 void func_020c65fc(void) {
     s32 i;
     u8 *a;
@@ -35,6 +33,7 @@ void func_020c65fc(void) {
     for (i = 0; i < 16; i++) {
         data_020f699c.mUnk_14[i] = 0;
     }
+    data_020f6994 = (Unk020f6994 *) &data_020f699c.mUnk_08;
     data_020f6a84.mPriority = 16;
     data_020f6a84.mId = 0;
     data_020f6a84.mState = 1;
@@ -43,7 +42,6 @@ void func_020c65fc(void) {
     data_020f699c.mUnk_14[0] = &data_020f6a84;
     data_020f699c.mUnk_0c = &data_020f6a84;
     data_020f699c.mUnk_08 = &data_020f6a84;
-    data_020f6994 = (Unk020f6994 *) &data_020f699c.mUnk_08;
     c = (s32) SDK_SYS_STACKSIZE;
     if (c <= 0) {
         a = (u8 *) (0x027c0060 - c);

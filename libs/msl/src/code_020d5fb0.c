@@ -132,52 +132,43 @@ void func_020d67d8(Unk020d5ef4 *out, u64 v) {
     out->mUnk_02 = out->mUnk_04 - 1;
 }
 
-// non-matching: regs, sched: the length in r3 and the skip count in r4 from +0x40 to +0x60 vs r4 and r3; 9 words differ
-// (first +0x40)
 void func_020d6640(Unk020d5ef4 *out, Unk020d5ef4 *a, Unk020d5ef4 *b) {
     u8 buf[0x44];
     u32 acc;
     s32 n;
     u8 *q;
     u8 *end;
+    s32 i;
     s32 lo;
+    s32 k;
+    s32 l;
     u8 *pa;
     u8 *pb;
-    s32 i;
-    s32 k;
     acc = 0;
     n = a->mUnk_04 + b->mUnk_04 - 1;
     q = buf + n + 1;
     end = q;
     out->mUnk_00[0] = 0;
-    if (n > 0) {
-        do {
-            lo = b->mUnk_04 - 1;
-            i = a->mUnk_04;
-            pa = a->mUnk_05;
-            k = n - lo - 1;
-            if (k < 0) {
-                k = 0;
-                lo = n - 1;
-            }
-            pa += k;
-            i -= k;
-            pb = b->mUnk_05 + lo;
-            lo++;
-            if (lo > i) {
-                lo = i;
-            }
-            while (lo > 0) {
-                acc += *pa * *pb;
-                lo--;
-                pa++;
-                pb--;
-            }
+    for (; n > 0; n--) {
+        lo = b->mUnk_04 - 1;
+        k = n - lo - 1;
+        if (k < 0) {
+            k = 0;
+            lo = n - 1;
+        }
+        pa = a->mUnk_05 + k;
+        pb = b->mUnk_05 + lo;
+        l = lo + 1;
+        i = a->mUnk_04 - k;
+        if (l > i) {
+            l = i;
+        }
+        for (; l > 0; l--, pa++, pb--) {
+            acc += *pa * *pb;
+        }
 
-            *--q = acc % 10;
-            acc /= 10;
-            n--;
-        } while (n > 0);
+        *--q = acc % 10;
+        acc /= 10;
     }
     out->mUnk_02 = a->mUnk_02 + b->mUnk_02;
     if (acc != 0) {

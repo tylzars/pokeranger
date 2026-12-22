@@ -46,4 +46,8 @@ struct Unk020da1f4B {
     /* 9c */ s32 mUnk_9c;
 };
 
+struct Unk020da1f4C {
+    /* 00 */ u8 mUnk_00;
+};
+
 extern "C" u8 func_020da1f4(Unk020da588E *a);
