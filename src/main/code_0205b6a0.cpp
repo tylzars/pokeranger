@@ -1487,7 +1487,7 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
     r->mUnk_2fc = 1;
     r->mUnk_418 |= 0x80000;
     r->mUnk_470 = 0x12e0025;
-    func_02002770(data_020f1884, (Unk02002708 *) r, 0x8001);
+    func_02002770(data_020f1884, (Unk02003260A *) r, 0x8001);
     return r;
 }
 
@@ -1513,7 +1513,7 @@ UnkStruct_020346f0 *func_0205bea8(Unk02040018E *a, Vec3 *b) {
     o->mUnk_418 |= 0x80000;
     o->mUnk_418 |= 0x200000;
     o->mUnk_470 = 0x12e002b;
-    func_02002770(data_020f1884, (Unk02002708 *) o, 0x8001);
+    func_02002770(data_020f1884, (Unk02003260A *) o, 0x8001);
     return o;
 }
 

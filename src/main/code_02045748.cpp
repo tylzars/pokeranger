@@ -41,7 +41,7 @@ static inline void func_02045748_inline4(Unk02045748B *a) {
         a->mUnk_10 = -1;
         a->mUnk_0e = 0;
         a->mUnk_18 = 0;
-        func_02007960((Unk02007960 *) a);
+        func_02007960((Unk020079b0 *) a);
     }
 }
 
@@ -76,7 +76,7 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *b, s32 c)
         func_02045748_inline2(mUnk_214[i].mUnk_00, mUnk_00->mUnk_08[i].mUnk_08);
         func_02045748_inline4(&mUnk_214[i]);
         n = func_020459a4();
-        func_02007960((Unk02007960 *) &mUnk_214[i]);
+        func_02007960((Unk020079b0 *) &mUnk_214[i]);
         for (k = 0; k < n; k++) {
             func_0200783c((Unk0200783c *) &mUnk_214[i]);
         }

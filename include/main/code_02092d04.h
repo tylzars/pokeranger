@@ -11,7 +11,7 @@
 #include "main/code_0209b0fc.h"
 #include "main/code_020452a0.h"
 
-struct Unk02005450B;
+struct Unk02007048B;
 struct Billboard;
 struct Unk02007048B;
 class Unk02040018E;
@@ -246,7 +246,7 @@ struct Yakumono : public Character {
     virtual Vec3 func_02002398();
     virtual void func_020023b8();
     virtual void func_020023f4(s32 a);
-    virtual Unk02005450B **func_020023fc();
+    virtual Unk02007048B **func_020023fc();
     virtual s32 func_02003d78();
     virtual s32 func_0200240c();
     virtual void func_02002430();

@@ -19,7 +19,7 @@ static u32 data_020e4210 = 1;
 
 inline Billboard::Billboard() {
     func_020b6494(&mUnk_3c);
-    func_02007574((Unk020b6494 *) &mUnk_8c);
+    func_02007574(&mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
 }

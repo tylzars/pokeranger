@@ -83,7 +83,7 @@ s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
     mUnk_65c = 0;
     func_0200dc84();
     s32 q;
-    if (mUnk_6a8 > 0) {
+    if (mUnk_68c.mAngle > 0) {
         q = 0x25b3;
     } else {
         q = -0x25b3;

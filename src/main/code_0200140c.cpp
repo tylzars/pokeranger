@@ -1,7 +1,7 @@
 #include "main/code_0200140c.h"
 
-u32 func_0200140c(u32 *word, u32 *value) {
-    u32 previous = *word;
-    *word = *value;
+UnkStruct_020b2690 *func_0200140c(UnkStruct_020b2690 **current, UnkStruct_020b2690 **heap) {
+    UnkStruct_020b2690 *previous = *current;
+    *current = *heap;
     return previous;
 }

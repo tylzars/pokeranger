@@ -98,7 +98,7 @@ static inline u32 func_020fcac8_inline2(FSFile *f, s32 n) {
 
 inline Billboard::Billboard() {
     func_020b6494(&mUnk_3c);
-    func_02007574((Unk020b6494 *) &mUnk_8c);
+    func_02007574(&mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
 }
@@ -110,7 +110,7 @@ inline Billboard::~Billboard() {
 
 inline Billboard::Billboard(Unk02007048B *b) {
     func_020b6494(&mUnk_3c);
-    func_02007574((Unk020b6494 *) &mUnk_8c);
+    func_02007574(&mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
     func_020070c8(this, b);
@@ -641,16 +641,16 @@ ModeNameselect::~ModeNameselect() {
 }
 
 FactoryBase *ModeNameselect::func_v118() {
-    volatile u32 a;
-    u32 b;
-    u32 c;
+    UnkStruct_020b2690 *volatile a;
+    UnkStruct_020b2690 *b;
+    UnkStruct_020b2690 *c;
     s32 d;
     func_02098b48(&mUnk_ec);
-    b = (u32) &mUnk_158;
-    a = func_0200140c((u32 *) data_020f1864, &b);
+    b = (UnkStruct_020b2690 *) &mUnk_158;
+    a = func_0200140c(&data_020f1864->mUnk_00, &b);
     d = mUnk_190->func_v2();
     c = a;
-    func_0200140c((u32 *) data_020f1864, &c);
+    func_0200140c(&data_020f1864->mUnk_00, &c);
     if (d != mUnk_190->func_v6()) {
         if (d == 26) {
             func_02018058(data_020f18ac);

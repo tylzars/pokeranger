@@ -22,7 +22,7 @@ void SetSegmentAnimation(SegmentChainView *chain, s32 animSet, s32 index, s32 ad
         stepCount = func_020459a4();
         animator = chain->mUnk_214;
         animator += index;
-        func_02007960((Unk02007960 *) animator);
+        func_02007960((Unk020079b0 *) animator);
         for (i = 0; i < stepCount; i++) {
             func_0200783c((Unk0200783c *) animator);
         }

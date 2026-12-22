@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void func_02007960(Unk02007960 *anim) {
+void func_02007960(Unk020079b0 *anim) {
     u8 current;
     s32 wanted;
     Billboard *billboard = anim->mBillboard;

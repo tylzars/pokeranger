@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-Unk020b6494 *func_02007574(Unk020b6494 *handle) {
+Unk02007558 *func_02007574(Unk02007558 *handle) {
     func_020b6494(handle);
     func_02007558(handle);
     return handle;

@@ -91,7 +91,7 @@ s32 Control::func_v7() {
 
 s32 func_02003ce0(Unk02003260A *a) {
     if (a->mUnk_468 != 0) {
-        return a->mUnk_468->vfunc_1c();
+        return a->mUnk_468->func_v7();
     }
     return 0;
 }

@@ -79,15 +79,15 @@ public:
 class Unk020aef18E {
 public:
     Unk020aef18E(void *a) {
-        u32 *l = (u32 *) a;
-        mUnk_00 = func_0200140c((u32 *) data_020f1864, (u32 *) &l);
+        UnkStruct_020b2690 *l = (UnkStruct_020b2690 *) a;
+        mUnk_00 = func_0200140c(&data_020f1864->mUnk_00, &l);
     }
     ~Unk020aef18E() {
-        u32 k = mUnk_00;
-        func_0200140c((u32 *) data_020f1864, &k);
+        UnkStruct_020b2690 *k = mUnk_00;
+        func_0200140c(&data_020f1864->mUnk_00, &k);
     }
 
-    /* 00 */ u32 mUnk_00;
+    /* 00 */ UnkStruct_020b2690 *mUnk_00;
 };
 
 struct Unk020af558B {

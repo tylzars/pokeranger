@@ -5,7 +5,7 @@
 #include "main/code_020b132c.h"
 
 struct Unk0206549c;
-struct Unk02005450B;
+struct Unk02007048B;
 
 class UnkStruct_02007bc4;
 
@@ -81,7 +81,7 @@ public:
     s32 func_02007a24();
     void func_02007a30(s32 a);
     s32 func_02007a44(s32 a, s32 b, s32 c);
-    Unk02005450B **func_02007a70();
+    Unk02007048B **func_02007a70();
     s32 func_0200889c();
     s32 func_020088b0();
     s32 func_020088c0(Unk02003260A *a);
@@ -236,4 +236,3 @@ extern UnkStruct_T data_020dcd60[];
 extern UnkStruct_T data_020dcd61[];
 extern UnkStruct_T data_020dcd62[];
 extern UnkStruct_T data_020dcd63[];
-

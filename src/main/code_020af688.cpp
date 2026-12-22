@@ -70,7 +70,7 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
     const char *s;
     FSFile f;
     Vec3 v;
-    Unk02005450B **q;
+    Unk02007048B **q;
     s32 i;
     s32 k;
     mUnk_480 = 0;
@@ -121,8 +121,8 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
     }
     if (s != 0) {
         if (func_020054e0((Unk0206450cB *) &mUnk_45c, s, (Unk020054e0B *) data_020df250, 2,
-                          (Unk02005450B **) func_020023fc()) != 0) {
-            q = (Unk02005450B **) func_020023fc();
+                          (Unk02007048B **) func_020023fc()) != 0) {
+            q = (Unk02007048B **) func_020023fc();
             func_02005450((Unk02005450 *) (Billboard *) this, q, 2, 1);
         } else {
             goto l1;
@@ -147,7 +147,7 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
     mUnk_394 = b->mUnk_08;
     mUnk_398 = b->mUnk_0c;
     mUnk_404 = 0;
-    func_020053c8((UnkStruct_020053c8 *) this, 0);
+    func_020053c8(this, 0);
     mUnk_418 |= 0x10;
     if (func_020b024c(this) > 0) {
         mUnk_3e4 = 0x1000;
@@ -553,7 +553,7 @@ void func_020afa7c(Unk020519ccG *a) {
     a->mUnk_0008 = 2;
 }
 
-Unk02005450B **Item::func_020023fc() {
+Unk02007048B **Item::func_020023fc() {
     return mUnk_4b4;
 }
 

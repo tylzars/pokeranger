@@ -207,7 +207,7 @@ s32 UnkStruct_020a2fb4::func_0209cfd4(s32 b) {
         case 22: {
             s32 x = mUnk_34[mUnk_28--];
             if (x != -1) {
-                UnkStruct_020a2fb4B *o = (UnkStruct_020a2fb4B *) func_02003758(data_020f1884, x);
+                Unk02003260A *o = func_02003758(data_020f1884, x);
                 if (o != 0) {
                     if (mUnk_34[mUnk_28--] != 0) {
                         o->mUnk_2bf = o->mUnk_2bf | 0x20;

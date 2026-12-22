@@ -1,6 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020b62ac.h"
+#include "main/code_02007558.h"
 
-Unk020b6494 *func_02007574(Unk020b6494 *handle);
+Unk02007558 *func_02007574(Unk02007558 *handle);

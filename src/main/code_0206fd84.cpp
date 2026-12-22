@@ -2201,11 +2201,11 @@ void MenuCompeTimer::func_v2() {
 }
 
 void func_0208ce24(MenuCompeTimer *a) {
-    u32 v[3];
+    UnkStruct_020b2690 *v[3];
     Unk020b4f84 f;
     FSFile g;
-    v[1] = (u32) OFFSET_PTR(u8, a, 4);
-    v[0] = func_0200140c((u32 *) data_020f1864, &v[1]);
+    v[1] = OFFSET_PTR(UnkStruct_020b2690, a, 4);
+    v[0] = func_0200140c(&data_020f1864->mUnk_00, &v[1]);
     if (a->mUnk_3c == 0) {
         func_020b5124(&f);
         InitFile(&g);
@@ -2220,15 +2220,15 @@ void func_0208ce24(MenuCompeTimer *a) {
         }
     }
     v[2] = v[0];
-    func_0200140c((u32 *) data_020f1864, &v[2]);
+    func_0200140c(&data_020f1864->mUnk_00, &v[2]);
 }
 
 void func_0208cd80(MenuCompeTimer *a, s32 b) {
-    u32 v[3];
+    UnkStruct_020b2690 *v[3];
     s32 i;
     a->mUnk_60 = b;
-    v[1] = (u32) OFFSET_PTR(u8, a, 4);
-    v[0] = func_0200140c((u32 *) data_020f1864, &v[1]);
+    v[1] = OFFSET_PTR(UnkStruct_020b2690, a, 4);
+    v[0] = func_0200140c(&data_020f1864->mUnk_00, &v[1]);
     if (a->mUnk_44[0] == 0) {
         a->mUnk_44[0] = new Obj(0);
         func_0202a088(a->mUnk_44[0], (s32) a->mUnk_40, 1, 1);
@@ -2241,7 +2241,7 @@ void func_0208cd80(MenuCompeTimer *a, s32 b) {
     func_0208cf98(a, data_020f18c8->vfunc_23(0));
     func_0208cd18(a);
     v[2] = v[0];
-    func_0200140c((u32 *) data_020f1864, &v[2]);
+    func_0200140c(&data_020f1864->mUnk_00, &v[2]);
 }
 
 void func_0208cd44(MenuCompeTimer *a) {
@@ -15202,9 +15202,9 @@ void func_020714f8(MenuDictionary *a, s32 b) {
 
 MenuMgr::MenuMgr()
     : mUnk_004(0x22500), mUnk_09c(0), mUnk_0a0(0), mUnk_0a4(0), mUnk_0a8(0), mUnk_0ac(0), mUnk_0b0(0), mUnk_204(0) {
-    volatile u32 f;
-    u32 e;
-    u32 g;
+    UnkStruct_020b2690 *volatile f;
+    UnkStruct_020b2690 *e;
+    UnkStruct_020b2690 *g;
     mUnk_2d0 = 0;
     mUnk_2d4 = 1;
     mUnk_2d8 = 46;
@@ -15219,13 +15219,13 @@ MenuMgr::MenuMgr()
     func_02070750(this);
     func_0208ccec(OFFSET_PTR(Unk0208ccecB, this, 0x2ac));
     mUnk_2cb = 1;
-    e = (u32) &mUnk_004;
-    f = func_0200140c((u32 *) data_020f1864, &e);
+    e = (UnkStruct_020b2690 *) &mUnk_004;
+    f = func_0200140c(&data_020f1864->mUnk_00, &e);
     if (mUnk_0a8 == 0) {
         mUnk_0a8 = new SubTextureObj();
     }
     g = f;
-    func_0200140c((u32 *) data_020f1864, &g);
+    func_0200140c(&data_020f1864->mUnk_00, &g);
     reg_GXS_DB_DISPCNT |= 0x10000;
 }
 
@@ -15249,13 +15249,13 @@ MenuMgr::~MenuMgr() {
 }
 
 void func_02071104(MenuMgr *a) {
-    volatile u32 c;
-    u32 b;
-    u32 d;
+    UnkStruct_020b2690 *volatile c;
+    UnkStruct_020b2690 *b;
+    UnkStruct_020b2690 *d;
     func_020629d0(OFFSET_PTR(Unk02063384, a, 0xb4));
     OFFSET_PTR(Unk020f4724C, a, 0x208)->vfunc_2();
-    b = (u32) OFFSET_PTR(u8, a, 4);
-    c = func_0200140c((u32 *) data_020f1864, &b);
+    b = OFFSET_PTR(UnkStruct_020b2690, a, 4);
+    c = func_0200140c(&data_020f1864->mUnk_00, &b);
     if (a->mUnk_09c != 0) {
         s32 e = a->mUnk_09c->vfunc_2();
         if (e != a->mUnk_0a0) {
@@ -15273,7 +15273,7 @@ void func_02071104(MenuMgr *a) {
         }
     }
     d = c;
-    func_0200140c((u32 *) data_020f1864, &d);
+    func_0200140c(&data_020f1864->mUnk_00, &d);
 }
 
 void func_020710ec(MenuMgr *a) {

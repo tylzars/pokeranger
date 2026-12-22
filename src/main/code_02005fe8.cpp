@@ -104,7 +104,7 @@ void func_02006c08(Character *a) {
                 break;
 
             case 5: {
-                Unk020b60f8 *o = func_02006fb8((Unk02006fb8 *) ((u8 *) a + 8));
+                Unk020b60f8 *o = func_02006fb8((Billboard *) ((u8 *) a + 8));
                 Unk02007048B *g = a->mUnk_30;
                 u16 *d = (u16 *) (*((u32 *) (&g->mUnk_0c->mUnk_00)) + r->mUnk_01 * 32);
                 u32 j;

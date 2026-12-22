@@ -825,8 +825,7 @@ public:
     /* 1bc4 */ s32 mUnk_1bc4;
     /* 1bc8 */ Unk02049e1cC mUnk_1bc8[8];
     /* 1c48 */ Unk02049e1cD mUnk_1c48[8];
-    /* 1ca8 */ s32 mUnk_1ca8;
-    /* 1cac */ u8 pad_1cac[0x4];
+    /* 1ca8 */ Unk02003260G mUnk_1ca8;
     /* 1cb0 */ s16 mUnk_1cb0;
     /* 1cb2 */ u8 pad_1cb2[0x2];
     /* 1cb4 */ s32 mUnk_1cb4;

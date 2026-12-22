@@ -7,7 +7,7 @@
 struct Unk02003260A;
 struct Unk02003260C;
 struct Unk02040018R;
-struct Unk02005450B;
+struct Unk02007048B;
 class Unk02040018E;
 struct Unk020519ccB;
 class Unk020519ccG;
@@ -62,7 +62,7 @@ public:
     virtual s32 func_020022f0();
     virtual s32 func_02003e88(s32 a);
     virtual void func_020023b8();
-    virtual Unk02005450B **func_020023fc();
+    virtual Unk02007048B **func_020023fc();
     virtual void func_02002430();
     virtual void func_020045d4();
     virtual void func_0200455c();
@@ -85,5 +85,5 @@ public:
     /* 4a4 */ Unk02003260G mUnk_4a4;
     /* 4ac */ s32 mUnk_4ac;
     /* 4b0 */ s32 mUnk_4b0;
-    /* 4b4 */ Unk02005450B *mUnk_4b4[2];
+    /* 4b4 */ Unk02007048B *mUnk_4b4[2];
 };

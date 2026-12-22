@@ -257,33 +257,33 @@ void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
             if (c <= 0) {
                 if (a->mUnk_623 != 0 && a->vfunc_76()->y > 0) {
                     if (a->GetAnimation() != 12) {
-                        func_020053c8((UnkStruct_020053c8 *) a, 12);
+                        func_020053c8((Character *) a, 12);
                     }
                 } else {
                     if (a->GetAnimation() != 0) {
-                        func_020053c8((UnkStruct_020053c8 *) a, 0);
+                        func_020053c8((Character *) a, 0);
                     }
                 }
             } else if (c < 0x1000) {
                 if (a->mUnk_623 != 0) {
                     if (a->GetAnimation() != 13) {
-                        func_020053c8((UnkStruct_020053c8 *) a, 13);
+                        func_020053c8((Character *) a, 13);
                     }
                 } else {
                     if (a->GetAnimation() != 1) {
-                        func_020053c8((UnkStruct_020053c8 *) a, 1);
+                        func_020053c8((Character *) a, 1);
                     }
                 }
             } else {
                 if (a->GetAnimation() != 2) {
-                    if (func_020053c8((UnkStruct_020053c8 *) a, 2) == 0) {
+                    if (func_020053c8((Character *) a, 2) == 0) {
                         if (a->mUnk_623 != 0) {
                             if (a->GetAnimation() != 13) {
-                                func_020053c8((UnkStruct_020053c8 *) a, 13);
+                                func_020053c8((Character *) a, 13);
                             }
                         } else {
                             if (a->GetAnimation() != 1) {
-                                func_020053c8((UnkStruct_020053c8 *) a, 1);
+                                func_020053c8((Character *) a, 1);
                             }
                         }
                     }
@@ -340,12 +340,12 @@ void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
                 case 14:
                 case 15:
                     if (a->mUnk_4ec != 0) {
-                        func_020053c8((UnkStruct_020053c8 *) a, 12);
+                        func_020053c8((Character *) a, 12);
                     }
                     break;
                 default:
                     if (a->mUnk_4bc != 0) {
-                        func_020053c8((UnkStruct_020053c8 *) a, 0);
+                        func_020053c8((Character *) a, 0);
                     }
                     break;
             }

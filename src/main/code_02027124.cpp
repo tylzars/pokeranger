@@ -72,7 +72,7 @@ static inline void func_02027860_inline2(Vec3 *a, Vec3 *b) {
 inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
     Vec3 v0;
     Unk02027124B *p;
-    func_020b62ac((Unk020b62ac *) func_02006fb8((Unk02006fb8 *) this), 0x2800, 0x200);
+    func_020b62ac((Unk020b62ac *) func_02006fb8(this), 0x2800, 0x200);
     func_020669d8(this, 0x15);
     func_020669d0(this, 0x1e);
     func_02027860_inline(this);
@@ -89,7 +89,7 @@ inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
 
 inline LineFlash::LineFlash() : EffectBase("flash.dat") {
     Vec3 v1;
-    func_02006fb8((Unk02006fb8 *) this)->mUnk_00 |= 0x20;
+    func_02006fb8(this)->mUnk_00 |= 0x20;
     func_020669d8(this, 0x15);
     func_020669d0(this, 0x1e);
     mUnk_2b8 = func_02066a98(this, "standObjDesc");

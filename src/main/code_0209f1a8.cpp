@@ -267,21 +267,21 @@ s32 UnkStruct_020a2fb4::func_0209f1a8(s32) {
         case 3: {
             Unk02003260A *p = func_02003758(data_020f1884, r1);
             if (p != 0) {
-                func_02002708(data_020f1884, (Unk02002708 *) p);
+                func_02002708(data_020f1884, p);
             }
             break;
         }
         case 4: {
             Unk02003260A *p = func_02003758(data_020f1884, r1);
             if (p != 0) {
-                func_02002770(data_020f1884, (Unk02002708 *) p, 0x8000);
+                func_02002770(data_020f1884, p, 0x8000);
             }
             break;
         }
         case 5: {
             Unk02003260A *p = func_02003758(data_020f1884, r1);
             if (p != 0) {
-                func_02002770(data_020f1884, (Unk02002708 *) p, r4);
+                func_02002770(data_020f1884, p, r4);
             }
             break;
         }

@@ -183,9 +183,9 @@ void func_02004768(UnkStruct_02007bc4 *a) {
             a->mUnk_3fc = a->mUnk_474->mUnk_168;
             a->mUnk_400 = a->mUnk_474->mUnk_16c;
         } else if (a->mUnk_468 != 0) {
-            ((Control *) a->mUnk_468)->func_v2(a);
-            a->mUnk_3fc = ((Control *) a->mUnk_468)->func_v3();
-            a->mUnk_400 = ((Control *) a->mUnk_468)->func_v4();
+            a->mUnk_468->func_v2(a);
+            a->mUnk_3fc = a->mUnk_468->func_v3();
+            a->mUnk_400 = a->mUnk_468->func_v4();
         } else {
             a->mUnk_3fc = a->mUnk_400 = 0;
         }

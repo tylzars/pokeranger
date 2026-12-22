@@ -3,4 +3,6 @@
 #include "types.h"
 #include "main/code_02002708.h"
 
-void func_02002770(void *a, Unk02002708 *b, s32 c);
+struct CharacterMgr;
+
+void func_02002770(CharacterMgr *a, Unk02003260A *b, s32 c);

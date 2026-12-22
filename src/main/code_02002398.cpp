@@ -241,7 +241,7 @@ void Character::func_02002404() {}
 
 void Character::func_02002400() {}
 
-Unk02005450B **Character::func_020023fc() {
+Unk02007048B **Character::func_020023fc() {
     return 0;
 }
 

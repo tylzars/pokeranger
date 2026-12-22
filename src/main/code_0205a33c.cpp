@@ -129,7 +129,7 @@ void func_0205a33c(Unk02059db8 *slot, Unk02059db8E *manager, Unk02059db8D *spawn
         }
         value = func_0201ad40(data_020f18b4, object);
         if (value > 0) {
-            func_02002770(data_020f1884, (Unk02002708 *) object, value);
+            func_02002770(data_020f1884, object, value);
         }
         slot->mUnk_16 = object->mUnk_478;
         slot->mUnk_18 = value;

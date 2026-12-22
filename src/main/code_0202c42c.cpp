@@ -63,8 +63,8 @@ s32 Pokemon::func_020024a0() {
     return mUnk_6bc;
 }
 
-Unk02005450B **Pokemon::func_020023fc() {
-    return (Unk02005450B **) mUnk_4bc;
+Unk02007048B **Pokemon::func_020023fc() {
+    return (Unk02007048B **) mUnk_4bc;
 }
 
 s32 Pokemon::func_020022ec() {

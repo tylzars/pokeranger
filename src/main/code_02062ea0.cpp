@@ -11,15 +11,15 @@
 #pragma thumb on
 
 struct Unk02062ea0A {
-    u32 v;
+    UnkStruct_020b2690 *v;
     Unk02062ea0A() {}
     ~Unk02062ea0A() {}
 };
 void func_02062ea0(Unk02063384 *a) {
     Unk02062ea0A c;
-    u32 b = (u32) a;
-    c.v = func_0200140c((u32 *) data_020f1864, &b);
-    u32 d;
+    UnkStruct_020b2690 *b = (UnkStruct_020b2690 *) a;
+    c.v = func_0200140c(&data_020f1864->mUnk_00, &b);
+    UnkStruct_020b2690 *d;
     u32 i;
     if (a->mUnk_0b0[0] == 0) {
         a->mUnk_0b0[0] = new InfoHpGaugeObj(0);
@@ -97,5 +97,5 @@ void func_02062ea0(Unk02063384 *a) {
         func_02029f5c(a->mUnk_070, 1);
     }
     d = c.v;
-    func_0200140c((u32 *) data_020f1864, &d);
+    func_0200140c(&data_020f1864->mUnk_00, &d);
 }

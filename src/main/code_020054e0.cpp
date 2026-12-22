@@ -59,7 +59,7 @@ void func_02005530(Unk02003260A *a, s32 b) {
     }
 }
 
-s32 func_020054e0(Unk0206450cB *a, const void *b, Unk020054e0B *c, s32 d, Unk02005450B **e) {
+s32 func_020054e0(Unk0206450cB *a, const void *b, Unk020054e0B *c, s32 d, Unk02007048B **e) {
     s32 i;
     if (a != 0) {
         func_02064440(a);
@@ -68,7 +68,7 @@ s32 func_020054e0(Unk0206450cB *a, const void *b, Unk020054e0B *c, s32 d, Unk020
         }
         if (a != 0) {
             for (i = 0; i < d; i++) {
-                e[i] = (Unk02005450B *) func_02064420((Unk02064420 *) a, c[i].mUnk_04);
+                e[i] = (Unk02007048B *) func_02064420((Unk02064420 *) a, c[i].mUnk_04);
             }
             return 1;
         }

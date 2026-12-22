@@ -252,10 +252,10 @@ void func_02091a84(Yakumono *a, s32 b, s32 c) {
 
 s32 func_02091a38(Yakumono *a, s32 b) {
     s32 i;
-    if (func_020053c8((UnkStruct_020053c8 *) a, b) == 0) {
+    if (func_020053c8(a, b) == 0) {
         for (i = 0; i < 19; i++) {
             if (a->mUnk_650[i] != 0) {
-                func_020053c8((UnkStruct_020053c8 *) a, i);
+                func_020053c8(a, i);
                 break;
             }
         }

@@ -39,7 +39,7 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             row = (Unk0206a944C *) GetEffectCsvRow(gEffectCsvTables, emitter->mUnk_00);
             func_020b11e8(row->mHitExtentPercent << 12, 100);
             if (emitter->mUnk_00 == 0x12a || emitter->mUnk_00 == 300) {
-                *(u32 *) func_02006fb8((Unk02006fb8 *) effect) |= 0x20;
+                func_02006fb8((Billboard *) effect)->mUnk_00 |= 0x20;
             }
             SetBillboardData((Billboard *) effect, chars);
             func_02007048((Billboard *) effect);

@@ -5,7 +5,7 @@
 
 struct Unk02003260A;
 struct Unk02003260C;
-struct Unk02005450B;
+struct Unk02007048B;
 struct Unk020054e0B;
 struct Unk02040018R;
 class Unk020519ccG;

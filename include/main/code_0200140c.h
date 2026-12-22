@@ -1,5 +1,6 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020b2690.h"
 
-u32 func_0200140c(u32 *word, u32 *value);
+UnkStruct_020b2690 *func_0200140c(UnkStruct_020b2690 **current, UnkStruct_020b2690 **heap);

@@ -109,7 +109,7 @@ static Unk020519ccH *data_ov013_021083e4;
 
 inline Billboard::Billboard() {
     func_020b6494(&mUnk_3c);
-    func_02007574((Unk020b6494 *) &mUnk_8c);
+    func_02007574(&mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
 }
@@ -339,7 +339,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 a) {
     for (i = 0; i < 9; i++) {
         mUnk_2b4[i] = (Unk02007048B *) func_020b4fb0(&u, data_ov013_02107460[i]);
     }
-    *(u32 *) func_02006fb8((Unk02006fb8 *) this) |= 0x20;
+    func_02006fb8(this)->mUnk_00 |= 0x20;
     func_ov013_02106bc0(mUnk_2e8);
     if (func_ov013_02100398_inline2(&f) != 0) {
         FS_CloseFile(&f);
@@ -832,7 +832,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
             mUnk_2b4[i] = (Unk02007048B *) func_020b4fb0(&u, data_ov013_0210706c[i]);
         }
     }
-    *(u32 *) func_02006fb8((Unk02006fb8 *) this) |= 0x20;
+    func_02006fb8(this)->mUnk_00 |= 0x20;
     func_ov013_02105f08(mUnk_2c4);
     if (func_ov013_02100398_inline2(&f) != 0) {
         FS_CloseFile(&f);
@@ -969,7 +969,7 @@ CommuEggCtrl::CommuEgg::CommuEgg(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2b8(0) {
     mUnk_302 = 0;
     mUnk_304 = a;
     mUnk_305 = 0;
-    *(u32 *) func_02006fb8((Unk02006fb8 *) this) |= 0x20;
+    func_02006fb8(this)->mUnk_00 |= 0x20;
 }
 
 void CommuEggCtrl::CommuEgg::func_ov013_02105b1c() {

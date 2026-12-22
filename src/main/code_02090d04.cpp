@@ -193,8 +193,8 @@ Vec3 Yakumono::func_02002434() {
     return v;
 }
 
-Unk02005450B **Yakumono::func_020023fc() {
-    return (Unk02005450B **) mUnk_650;
+Unk02007048B **Yakumono::func_020023fc() {
+    return (Unk02007048B **) mUnk_650;
 }
 
 s32 Yakumono::func_020022f0() {

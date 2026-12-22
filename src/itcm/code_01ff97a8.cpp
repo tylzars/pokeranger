@@ -172,7 +172,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
             func_0206e858(&a->mUnk_7e8);
         }
     }
-    if (a->mUnk_750 != 0 && a->mUnk_6b8.mUnk_00 != 0) {
+    if (a->mUnk_750 != 0 && a->mUnk_6b8.mBillboard != 0) {
         k = w.y >> 9;
         l = i - k;
         if (l > 0) {

@@ -1525,7 +1525,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
         q2->mUnk_00.mUnk_00 = 0;
         q2++;
     } while (q2 != &mUnk_1c48[8]);
-    mUnk_1ca8 = 0;
+    mUnk_1ca8.mUnk_00 = 0;
     mUnk_1cb0 = -1;
     mUnk_1cb4 = 0;
     mUnk_1fbc = 0;
@@ -2785,7 +2785,7 @@ s32 MapSnatch::vfunc_2() {
         case 7:
             mUnk_1b01 = 0;
             if (func_02007818(&mUnk_1ca8) != 0) {
-                p = (UnkStruct_020346f0 *) ((Unk02003260G *) &mUnk_1ca8)->mUnk_00;
+                p = (UnkStruct_020346f0 *) mUnk_1ca8.mUnk_00;
             } else {
                 p = 0;
             }
@@ -2834,7 +2834,7 @@ s32 MapSnatch::vfunc_2() {
             if (func_020708b0(data_020f4724) == 0) {
                 q = mUnk_1cbc[mUnk_1cb0].mUnk_00;
                 data_020f4fb8->mUnk_150 = 1;
-                func_02007830((Unk02003260G *) &mUnk_1ca8, (Unk02003260A *) q);
+                func_02007830(&mUnk_1ca8, (Unk02003260A *) q);
                 q->mUnk_418 &= ~0x200;
                 data_020f18c8->vfunc_77(mUnk_1af0, q, mUnk_1cbc[mUnk_1cb0].mUnk_10 != -1 ? 1 : 2);
                 q->func_02042eb8();
@@ -4344,7 +4344,7 @@ MapMgr::MapMgr() : mUnk_56b8(0x5c) {
 
 Billboard::Billboard() {
     func_020b6494(&mUnk_3c);
-    func_02007574((Unk020b6494 *) &mUnk_8c);
+    func_02007574(&mUnk_8c);
     func_02002274(&mUnk_2a0);
     func_02006f38(this);
 }

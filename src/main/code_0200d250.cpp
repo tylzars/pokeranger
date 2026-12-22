@@ -90,15 +90,15 @@ void UnkStruct_02007bc4::func_0200d250() {
         return;
     }
     s32 ground = func_020583fc(&mUnk_2fc, vfunc_130());
-    if (mUnk_750 == 0 || mUnk_6b8.mUnk_00 == 0) {
+    if (mUnk_750 == 0 || mUnk_6b8.mBillboard == 0) {
         s32 soundId;
         s32 playStep;
         soundId = playStep = 0;
         if (mUnk_5f0 != 62) {
-            s32 prevFrame = mUnk_69c << 12;
-            s32 frame = mUnk_69a << 12;
+            s32 prevFrame = mUnk_68c.mUnk_10 << 12;
+            s32 frame = mUnk_68c.mUnk_0e << 12;
             s32 motion = mUnk_67c;
-            s32 playRate = mUnk_6a0;
+            s32 playRate = mUnk_68c.mUnk_14;
             if (motion == 3) {
                 if (PassesFrame(prevFrame, frame, playRate, 0x9000) != 0 ||
                     PassesFrame(prevFrame, frame, playRate, 0x1d000) != 0) {

@@ -48,9 +48,9 @@ inline GameMainLoop::GameMainLoop() {
 }
 
 void main() {
-    u32 c;
-    u32 b;
-    u32 d2;
+    UnkStruct_020b2690 *c;
+    UnkStruct_020b2690 *b;
+    UnkStruct_020b2690 *d2;
     Unk02000b88B a;
     a.mUnk_00 = 2;
     a.mUnk_04 = 3;
@@ -61,13 +61,13 @@ void main() {
     u32 *e = func_020b0ef0(data_020f1870, 0);
     static UnkStruct_02000e10 f;
     static HSN::HeapExp g(e, GetAllocSize(0, e));
-    b = (u32) &g;
-    c = func_0200140c((u32 *) data_020f1864, &b);
+    b = (UnkStruct_020b2690 *) &g;
+    c = func_0200140c(&data_020f1864->mUnk_00, &b);
     static Unk020f187c h;
     static GameMainLoop *i = new GameMainLoop;
     i->func_v2();
-    d2 = *(u32 *) &c;
-    func_0200140c((u32 *) data_020f1864, &d2);
+    d2 = *(UnkStruct_020b2690 **) &c;
+    func_0200140c(&data_020f1864->mUnk_00, &d2);
 }
 
 #pragma thumb off

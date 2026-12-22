@@ -16,11 +16,11 @@ void UnkStruct_020346f0::SetFacing(int facing) {
                     break;
                 case 1:
                     func_02003d04((Unk02003260A *) this, 0, 1);
-                    func_020053c8((UnkStruct_020053c8 *) this, 4);
+                    func_020053c8((Character *) this, 4);
                     break;
                 case 2:
                     func_02003d04((Unk02003260A *) this, 1, 1);
-                    func_020053c8((UnkStruct_020053c8 *) this, 4);
+                    func_020053c8((Character *) this, 4);
                     break;
                 case 3:
                     if (oldFacing != 1) {
@@ -32,7 +32,7 @@ void UnkStruct_020346f0::SetFacing(int facing) {
             switch (facing) {
                 case 0:
                     func_02003d04((Unk02003260A *) this, 0, 1);
-                    func_020053c8((UnkStruct_020053c8 *) this, 3);
+                    func_020053c8((Character *) this, 3);
                     break;
                 case 1:
                     if (oldFacing != 0) {
@@ -46,7 +46,7 @@ void UnkStruct_020346f0::SetFacing(int facing) {
                     break;
                 case 3:
                     func_02003d04((Unk02003260A *) this, 1, 1);
-                    func_020053c8((UnkStruct_020053c8 *) this, 3);
+                    func_020053c8((Character *) this, 3);
                     break;
             }
         } else if (facing != oldFacing) {

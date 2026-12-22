@@ -179,7 +179,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     }
     l = mUnk_3cc;
     func_020140ac(this, l);
-    if (mUnk_750 != 0 && mUnk_6b8.mUnk_00 != 0) {
+    if (mUnk_750 != 0 && mUnk_6b8.mBillboard != 0) {
         func_02014094(l);
     }
     if (mUnk_464 != 0 && f < 0x2aa) {
@@ -192,7 +192,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     }
     j = 0x1000;
     c = j;
-    if (mUnk_750 == 0 || mUnk_6b8.mUnk_00 == 0) {
+    if (mUnk_750 == 0 || mUnk_6b8.mBillboard == 0) {
         if (func_020111fc() == 0 && func_020110f0() == 0 && func_02011080() == 0 && func_02010d84() == 0) {
             func_02010d18();
         }
@@ -556,7 +556,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_600 = 1;
             mUnk_65c = 0;
             func_0200dc84();
-            if (func_020020d4(mUnk_2a8, mUnk_38) == 0 && mUnk_696 != 1) {
+            if (func_020020d4(mUnk_2a8, mUnk_38) == 0 && mUnk_68c.mAnimId != 1) {
                 break;
             }
             func_02005530(this, 1);
@@ -1129,8 +1129,8 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     } else {
         mUnk_66c = g;
     }
-    mUnk_6a0 = j;
-    if (mUnk_750 != 0 && mUnk_6b8.mUnk_00 != 0) {
+    mUnk_68c.mUnk_14 = j;
+    if (mUnk_750 != 0 && mUnk_6b8.mBillboard != 0) {
         mUnk_6b8.mUnk_14 = c;
     }
     func_0200d250();

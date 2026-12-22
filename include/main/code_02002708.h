@@ -23,18 +23,10 @@ public:
     /* 04 */ u8 mUnk_04;
 };
 
-struct Unk0209b118;
 struct Unk020f475c;
 
 class Control;
 
-struct Unk02002708 {
-    /* 0x000 */ u8 pad_000[0x468];
-    /* 0x468 */ Control *mUnk_468;
-    /* 0x46c */ u8 pad_46c[0x8];
-    /* 0x474 */ Unk0209b118 *mUnk_474;
-};
-
-void func_02002708(void *a, Unk02002708 *b);
+void func_02002708(void *a, Unk02003260A *b);
 
 extern Unk020f475c *data_020f475c;

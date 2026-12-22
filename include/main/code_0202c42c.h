@@ -77,7 +77,7 @@ public:
     virtual void func_020024b0();
     virtual s32 func_020024b4(s32 a);
     virtual s32 func_02003e88(s32 a);
-    virtual Unk02005450B **func_020023fc();
+    virtual Unk02007048B **func_020023fc();
     virtual void func_02002494(s32 a);
     virtual s32 func_020024a0();
     virtual void func_0200465c();

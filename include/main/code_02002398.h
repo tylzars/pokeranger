@@ -13,7 +13,7 @@ struct Unk020065d0A;
 struct Unk02003260A;
 class Control;
 struct Unk0209b244B;
-struct Unk02005450B;
+struct Unk02007048B;
 struct Unk0206549c;
 class Unk02040018E;
 struct CharacterMgr;
@@ -119,7 +119,7 @@ public:
     virtual void func_020023c8(s32 a);
     virtual void func_020023f4(s32 a);
     virtual s32 func_020023f8(s32 a, s32 b, s32 c);
-    virtual Unk02005450B **func_020023fc();
+    virtual Unk02007048B **func_020023fc();
     virtual void func_02002400();
     virtual void func_02002404();
     virtual s32 func_02002408();

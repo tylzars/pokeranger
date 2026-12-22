@@ -164,7 +164,7 @@ void Yakumono::func_0200455c() {
     s32 alpha;
     u32 i;
     if (((UnkStruct_020346f0 *) this)->func_020043d8() == 0) {
-        func_0200702c((Billboard *) ((u8 *) this + 8), vfunc_08());
+        func_0200702c((u8 *) this + 8, vfunc_08());
         return;
     }
     if ((mUnk_418 & 0xe000) == 0) {
@@ -211,7 +211,7 @@ void Yakumono::func_0200455c() {
             pos.z += mUnk_5bc;
             pos.x += mUnk_520.mUnk_48 << 9;
             pos.y += (mUnk_520.mUnk_4a - clipHeight) << 9;
-            func_0200702c((Billboard *) ((u8 *) this + 8), &pos);
+            func_0200702c((u8 *) this + 8, &pos);
             if (mUnk_5c0 != NULL) {
                 func_0200702c(mUnk_5c0, &pos);
             }

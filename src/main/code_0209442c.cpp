@@ -166,7 +166,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         mUnk_498 = 0;
     }
     if (mUnk_498 != 0 && mUnk_498->mUnk_1e != 0) {
-        *(u32 *) func_02006fb8((Unk02006fb8 *) (Billboard *) ((u8 *) this + 8)) |= 0x20;
+        func_02006fb8((Billboard *) ((u8 *) this + 8))->mUnk_00 |= 0x20;
     }
     Unk02092d04I *i2 = ((Unk02092d04N *) data_020f4734->mUnk_08)[mUnk_48c].mUnk_00;
     const void *d;
@@ -185,7 +185,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
             func_020054e0((Unk0206450cB *) &mUnk_45c, "kanban.dat", (Unk020054e0B *) data_020de4b0, 19,
                           func_020023fc());
         }
-        Unk02005450B **q = func_020023fc();
+        Unk02007048B **q = func_020023fc();
         func_02005450((Unk02005450 *) (Billboard *) this, q, 19, 1);
     } else {
         for (int i = 0; i < 19; i++) {

@@ -149,7 +149,7 @@ void func_02059db8(Unk02059db8 *slot, Unk02059db8E *manager, Unk02040018E *map, 
             scriptId = slot->mUnk_04->mUnk_28;
         }
         if (scriptId > 0) {
-            func_02002770(data_020f1884, (Unk02002708 *) object, scriptId);
+            func_02002770(data_020f1884, object, scriptId);
         }
         slot->mUnk_16 = object->mUnk_478;
         slot->mUnk_18 = scriptId;

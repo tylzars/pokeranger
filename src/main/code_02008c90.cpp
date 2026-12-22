@@ -143,9 +143,9 @@ static inline Unk02017a30B *func_02009b68_inline8(Unk02017a30 *g, s32 n) {
 enum Unk02009b68E { Unk02009b68E_0 };
 
 void UnkStruct_02007bc4::func_0200a03c() {
-    func_02007960((Unk02007960 *) ((u8 *) this + 0x68c));
-    if (mUnk_6b8.mUnk_00 != 0) {
-        func_02007960((Unk02007960 *) &mUnk_6b8);
+    func_02007960(&mUnk_68c);
+    if (mUnk_6b8.mBillboard != 0) {
+        func_02007960(&mUnk_6b8);
     }
     if (mUnk_60e != 0) {
         return;
@@ -154,7 +154,7 @@ void UnkStruct_02007bc4::func_0200a03c() {
         return;
     }
     func_0200783c((Unk0200783c *) ((u8 *) this + 0x68c));
-    if (mUnk_6b8.mUnk_00 != 0) {
+    if (mUnk_6b8.mBillboard != 0) {
         func_0200783c((Unk0200783c *) &mUnk_6b8);
     }
     mUnk_680 = mUnk_67c;

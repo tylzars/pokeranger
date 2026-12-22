@@ -360,7 +360,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
         }
     }
     a->vfunc_74(&v);
-    func_0200702c((Unk02007010 *) &a->mUnk_08, &v);
+    func_0200702c(&a->mUnk_08, &v);
     a->mUnk_5f4 = b->mUnk_18;
     a->mHomePosition.x = v.x;
     a->mHomePosition.y = v.y;
@@ -409,7 +409,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_3d8 = 204;
     a->mUnk_3dc = 0x860;
     a->vfunc_77(b->mUnk_18);
-    func_020053c8((UnkStruct_020053c8 *) a, 0);
+    func_020053c8((Character *) a, 0);
     func_02046d9c((Unk02045a44B *) &a->mUnk_344, 1);
     a->mUnk_358 = 4;
     ((Unk0202d20cB *) &a->mUnk_344)->vfunc_2(a);
@@ -504,7 +504,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
         a->mUnk_49c = 19;
     }
     const void *t = (const void *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_04;
-    Unk02005450B **f = (Unk02005450B **) a->vfunc_50();
+    Unk02007048B **f = (Unk02007048B **) a->vfunc_50();
     Billboard *g = (Billboard *) a;
     if (a != 0) {
         g = (Billboard *) ((u8 *) a + 8);
@@ -582,7 +582,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
             }
         }
     }
-    func_020053c8((UnkStruct_020053c8 *) a, a->mAnimation);
+    func_020053c8((Character *) a, a->mAnimation);
     func_02007048((Billboard *) ((u8 *) a + 8));
     a->mFacing = 0;
     a->FaceHeading();
@@ -645,9 +645,9 @@ void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {
     }
     Vec3 v = a->mPositionHistory[i];
     Vec3 w = *a->vfunc_76();
-    func_0200702c((Unk02007010 *) ((u8 *) a + 8), &v);
+    func_0200702c((u8 *) a + 8, &v);
     func_01ff838c((Billboard *) ((u8 *) a + 8));
-    func_0200702c((Unk02007010 *) ((u8 *) a + 8), &w);
+    func_0200702c((u8 *) a + 8, &w);
 }
 
 #pragma thumb off
