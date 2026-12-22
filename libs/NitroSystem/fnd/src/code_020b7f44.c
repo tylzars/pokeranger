@@ -4,6 +4,9 @@
 #include "code_020b9328.h"
 #include "hash_digest_and_scan_match.h"
 
+void (*data_020f5014)(void *);
+void *(*data_020f5010)(u32);
+
 s32 func_020b8470(u8 *a, s32 b, u8 *c, s32 d, u8 *e, s32 f, u32 g) {
     Unk020ba6f4 h;
     Unk020ba6f4 i;

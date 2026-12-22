@@ -24536,7 +24536,7 @@ from:0x020bd340 kind:arm_call to:0x020be7a0 module:main
 from:0x020bd370 kind:arm_call to:0x020bc2a4 module:main
 from:0x020bd384 kind:load to:0x020bca80 module:main
 from:0x020bd388 kind:load to:0x020f54b0 module:main
-from:0x020bd3a0 kind:load to:0x020f54cc module:main
+from:0x020bd3a0 kind:load to:0x020f54b0 add:0x1c module:main
 from:0x020bd3c0 kind:load to:0x020f54c8 module:main
 from:0x020bd3f0 kind:arm_call to:0x020c8070 module:main
 from:0x020bd400 kind:arm_call to:0x020bd490 module:main

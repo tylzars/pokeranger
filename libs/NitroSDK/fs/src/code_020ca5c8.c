@@ -3,8 +3,6 @@
 #include "archive_load_and_table_reading.h"
 #include "callees_020ca000.h"
 
-extern u8 data_020f11d8[];
-
 void func_020cadf0(Unk020ca5c8 *a, void *b, u32 c) {
     FSArchive *d;
     s32 e;
@@ -303,7 +301,7 @@ s32 func_020ca5c8(FSFile *a) {
     }
     MI_CpuCopy8(c, p, n);
     o += n;
-    MI_CpuCopy8(data_020f11d8, p + o, 2);
+    MI_CpuCopy8(":/", p + o, 2);
     func_020cadbc((FSFile *) &g, h);
     if (e != 0x10000) {
         g.mArg.e.mEntry = &b;

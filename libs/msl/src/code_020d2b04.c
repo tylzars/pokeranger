@@ -6,11 +6,104 @@
 #include "code_020c615c.h"
 #include "code_020c6258.h"
 
-static void (*data_020f9e40)(void);
+static s32 data_020f9e48;
 static s32 data_020f9e4c;
 static void (*data_020f9e44)(void);
-static s32 data_020f9e48;
+static void (*data_020f9e40)(void);
 static void (*data_020f9e50[64])(void);
+
+extern u8 data_020fa070[];
+extern u8 data_020fa170[];
+extern u8 data_020fa270[];
+
+int _Z13func_020d9224iPhPj(s32 fileHandle, u8 *buffer, u32 *countPtr);
+int _Z13func_020d91f0iPhPj(s32 fileHandle, u8 *buffer, u32 *countPtr);
+int _Z13func_020d91e8v(void);
+
+FILE data_020f1288 = {
+    2,
+    0,
+    FILE_MODE_WRITE,
+    FILE_BUFFER_MODE_NONE,
+    FILE_KIND_WITH_WRITE_HOOK,
+    0,
+    0,
+    0,
+    FILE_STATE_IDLE,
+    0,
+    0,
+    0,
+    {0},
+    0,
+    data_020fa070,
+    0x100,
+    data_020fa070,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (FileReadFunc) _Z13func_020d9224iPhPj,
+    (FileWriteFunc) _Z13func_020d91f0iPhPj,
+    (FileCloseFunc) _Z13func_020d91e8v,
+    0,
+};
+FILE data_020f123c = {
+    1,
+    0,
+    FILE_MODE_WRITE,
+    FILE_BUFFER_MODE_LINE,
+    FILE_KIND_WITH_WRITE_HOOK,
+    0,
+    0,
+    0,
+    FILE_STATE_IDLE,
+    0,
+    0,
+    0,
+    {0},
+    0,
+    data_020fa170,
+    0x100,
+    data_020fa170,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (FileReadFunc) _Z13func_020d9224iPhPj,
+    (FileWriteFunc) _Z13func_020d91f0iPhPj,
+    (FileCloseFunc) _Z13func_020d91e8v,
+    0,
+};
+FILE data_020f11f0[1] = {{
+    0,
+    0,
+    FILE_MODE_READ,
+    FILE_BUFFER_MODE_LINE,
+    FILE_KIND_WITH_WRITE_HOOK,
+    0,
+    0,
+    0,
+    FILE_STATE_IDLE,
+    0,
+    0,
+    0,
+    {0},
+    0,
+    data_020fa270,
+    0x100,
+    data_020fa270,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (FileReadFunc) _Z13func_020d9224iPhPj,
+    (FileWriteFunc) _Z13func_020d91f0iPhPj,
+    (FileCloseFunc) _Z13func_020d91e8v,
+    0,
+}};
 
 void func_020d8fd8(void);
 void func_020da718(void);

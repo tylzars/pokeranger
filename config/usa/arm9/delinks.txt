@@ -3742,7 +3742,9 @@ src/main/code_020b7ce0.cpp:
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_020b7f44.c:
+    complete
     .text       start:0x020b7f44 end:0x020b85d4
+    .bss        start:0x020f5010 end:0x020f5018
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_020b85d4.c:
@@ -3892,6 +3894,7 @@ libs/NitroSystem/snd/src/code_020bd298.c:
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_020bd38c.c:
+    complete
     .text       start:0x020bd38c end:0x020bd3a4
 
 // provisional: file name and boundaries
@@ -4701,7 +4704,9 @@ libs/NitroSDK/fs/src/code_020ca51c.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_020ca5c8.c:
+    complete
     .text       start:0x020ca5c8 end:0x020cae94
+    .data       start:0x020f11d8 end:0x020f11dc
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/archive_load_and_table_reading.c:
@@ -4986,7 +4991,9 @@ libs/NitroSDK/spi/src/code_020ce970.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/spi/src/code_020cea5c.c:
+    complete
     .text       start:0x020cea5c end:0x020ceb20
+    .bss        start:0x020f89a0 end:0x020f89dc
 
 // provisional: file name and boundaries
 libs/NitroSDK/pm/src/code_020ceb20.c:
@@ -5077,6 +5084,7 @@ libs/NitroSDK/card/src/card_backup_identify_and_requests.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_020cfc70.c:
+    complete
     .text       start:0x020cfc70 end:0x020cff94
 
 // provisional: file name and boundaries
@@ -5205,7 +5213,9 @@ libs/NitroSDK/ctrdg/src/hash_digest_and_scan_match.c:
 
 // provisional: file name and boundaries
 libs/msl/src/code_020d2b04.c:
+    complete
     .text       start:0x020d2b04 end:0x020d2d1c
+    .data       start:0x020f11f0 end:0x020f12d4
     .bss        start:0x020f9e40 end:0x020f9f50
 
 // provisional: file name and boundaries
