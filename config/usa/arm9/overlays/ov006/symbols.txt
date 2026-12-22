@@ -12,7 +12,7 @@ gLetterPtblDatName kind:data(any) addr:0x020fac94 local
 gLetterFontTable kind:data(any) addr:0x020faca4 local
 _ZTV10ModeLetter kind:data(any) addr:0x020facb4
 data_ov006_020facbc kind:data(any) addr:0x020facbc
-@4642 kind:data(any) addr:0x020fae9c local
-@4643 kind:data(any) addr:0x020faeb4 local
+@4753 kind:data(any) addr:0x020fae9c local
+@4754 kind:data(any) addr:0x020faeb4 local
 gModeLetter kind:bss addr:0x020faee0 local
 gLetterScrollY kind:bss addr:0x020faee4 local

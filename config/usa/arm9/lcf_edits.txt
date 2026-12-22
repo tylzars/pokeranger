@@ -6016,6 +6016,7 @@ alias data_ov001_020fec04 _ZTV11ModeWarning 8
 alias func_02067eb8 _ZN13PolygonEffect8vfunc_0cEv 0
 alias func_02066e28 _ZN13PolygonEffectD1Ev 0
 alias func_020671e4 _ZN13PolygonEffect8vfunc_08Ev 0
+alias data_020e7d94 _ZTV19InfoHpGaugePointObj 8
 alias data_020e7e10 _ZTV14InfoHpGaugeObj 8
 alias data_020e7e2c _ZTVN3HSN10HeapExpBufE 8
 alias data_020e83dc _ZTV13PolygonEffect 8

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02062280.h"
+#include "main/code_020621d8.h"
 
 void func_02096f20(s32 a, s32 b, s32 c);
 void func_02096f50(s32 a, s32 b, s32 c);

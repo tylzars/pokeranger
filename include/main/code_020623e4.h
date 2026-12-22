@@ -1,8 +1,0 @@
-#pragma once
-
-#include "types.h"
-#include "main/code_02062244.h"
-#include "main/code_020b6508.h"
-
-void func_020623e4(Unk02062244 *a, s32 b, s32 c);
-void func_020625b0(Unk02062244 *a, u32 b, u32 c, s32 d);

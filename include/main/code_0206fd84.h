@@ -2129,7 +2129,7 @@ void func_0201d5a8(BgHandle &a);
 void func_0202a148(void *a, int b);
 
 #include "main/code_0202ad04.h"
-#include "main/code_02063384.h"
+#include "main/code_020621d8.h"
 
 struct Unk0207018c {
     /* 0x00 */ u8 pad_00[0xa8];

@@ -2345,78 +2345,9 @@ src/main/code_020621c0.cpp:
 
 // provisional: file name and boundaries
 src/main/code_020621d8.cpp:
-    .text       start:0x020621d8 end:0x02062244
-
-// provisional: file name and boundaries
-src/main/code_02062244.cpp:
     complete
-    .text       start:0x02062244 end:0x02062280
-
-// provisional: file name and boundaries
-src/main/code_02062280.cpp:
-    complete
-    .text       start:0x02062280 end:0x0206239c
-    .data       start:0x020e7d60 end:0x020e7d74
-
-// provisional: file name and boundaries
-src/main/code_0206239c.cpp:
-    complete
-    .text       start:0x0206239c end:0x020623e4
-
-// provisional: file name and boundaries
-src/main/code_020623e4.cpp:
-    complete
-    .text       start:0x020623e4 end:0x02062700
-    .data       start:0x020e7da8 end:0x020e7dc8
-
-// provisional: file name and boundaries
-src/main/code_02062700.cpp:
-    complete
-    .text       start:0x02062700 end:0x02062718
-
-// provisional: file name and boundaries
-src/main/code_02062718.cpp:
-    complete
-    .text       start:0x02062718 end:0x020627e0
-
-// provisional: file name and boundaries
-src/main/code_020627e0.cpp:
-    complete
-    .text       start:0x020627e0 end:0x02062958
-
-// provisional: file name and boundaries
-src/main/code_02062958.cpp:
-    complete
-    .text       start:0x02062958 end:0x02062970
-
-// provisional: file name and boundaries
-src/main/code_02062970.cpp:
-    .text       start:0x02062970 end:0x02062ea0
-
-// provisional: file name and boundaries
-src/main/code_02062ea0.cpp:
-    .text       start:0x02062ea0 end:0x02063218
-
-// provisional: file name and boundaries
-src/main/code_02063218.cpp:
-    complete
-    .text       start:0x02063218 end:0x02063260
-
-// provisional: file name and boundaries
-src/main/code_02063260.cpp:
-    complete
-    .text       start:0x02063260 end:0x02063384
-
-// provisional: file name and boundaries
-src/main/code_02063384.cpp:
-    complete
-    .text       start:0x02063384 end:0x02063534
-
-// provisional: file name and boundaries
-src/main/code_02063534.cpp:
-    complete
-    .text       start:0x02063534 end:0x02063c64
-    .data       start:0x020e7dc8 end:0x020e7ec8
+    .text       start:0x020621d8 end:0x02063c64
+    .data       start:0x020e7d24 end:0x020e7ec8
 
 // provisional: file name and boundaries
 src/main/code_02063c04.cpp:
