@@ -295,9 +295,9 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
             EffectEmitter *cleared = 0;
             mOrbitEffects[offset].mEmitter = cleared;
             if (cleared != 0) {
-                mOrbitEffects[offset].mUnk_04 = cleared->mSerial;
+                mOrbitEffects[offset].mSerial = cleared->mSerial;
             } else {
-                mOrbitEffects[offset].mUnk_04 = 0;
+                mOrbitEffects[offset].mSerial = 0;
             }
             PlayWazaSound(gWazaSound, 0x201b);
             SpawnPlainEffect(&newEffect, this, 0x129, &position, 0, 0, 0xffff);

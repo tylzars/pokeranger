@@ -36,9 +36,9 @@ void Pokemon::StopEffects() {
         noEmitter = NULL;
         mStateEffect.mEmitter = noEmitter;
         if (noEmitter != NULL) {
-            mStateEffect.mUnk_04 = noEmitter->mSerial;
+            mStateEffect.mSerial = noEmitter->mSerial;
         } else {
-            mStateEffect.mUnk_04 = 0;
+            mStateEffect.mSerial = 0;
         }
     }
     SetSizedEffect14e(0);

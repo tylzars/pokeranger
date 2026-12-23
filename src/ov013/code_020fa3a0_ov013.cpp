@@ -1065,7 +1065,7 @@ void CommuEggCtrl::CommuEgg::ExecScript() {
                         SetEffectHandle(&effect,
                                         SpawnEffect(gCommuEffects, command->mSecondArg, 0, 0, 0, 0, 0xffff, 0, 0, 6));
                         mEffectEmitter = effect.mEmitter;
-                        mEffectSerial = effect.mUnk_04;
+                        mEffectSerial = effect.mSerial;
                     }
                     mScriptPos++;
                     break;

@@ -365,7 +365,7 @@ MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
     }
     // Only the mode's first menu reads the save; the result picks the next state.
     if (isFirstMenu != 0) {
-        mSaveResult = ReadSaveFile(gSaveFileMgr, &mUnk_3edc, 0x30d4, 2);
+        mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveData, 0x30d4, 2);
         switch (mSaveResult) {
             case 0:
             case 6:
@@ -499,10 +499,10 @@ s32 MenuFileSelect::UpdateMenu() {
             switch (mSaveResult) {
                 case 0: {
                     u16 *argText;
-                    if (mUnk_3edc.mScenarioNameId != 0) {
-                        argText = GetKindText(gMessageTextMgr, 7, mUnk_3edc.mScenarioNameId);
+                    if (mSaveData.mScenarioNameId != 0) {
+                        argText = GetKindText(gMessageTextMgr, 7, mSaveData.mScenarioNameId);
                     } else {
-                        argText = GetKindText(gMessageTextMgr, 5, mUnk_3edc.mMapNameId);
+                        argText = GetKindText(gMessageTextMgr, 5, mSaveData.mMapNameId);
                     }
                     if (mMessageArgText == NULL) {
                         mMessageArgText = (u16 *) AllocBlock(0x50);
@@ -841,7 +841,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 break;
             }
             // Resume: apply the suspend data and erase it, so it can be used only once.
-            ApplySaveData(gGameData, &mUnk_3edc);
+            ApplySaveData(gGameData, &mSaveData);
             EraseHazelSaveFile(gSaveFileMgr);
             mChoice = FILE_CHOICE_CONTINUE;
             mState = FILE_SELECT_STATE_LEAVE;

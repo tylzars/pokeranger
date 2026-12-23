@@ -39,9 +39,9 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
         emitter = NULL;
         effect->mEffectHandle.mEmitter = emitter;
         if (emitter != NULL) {
-            effect->mEffectHandle.mUnk_04 = emitter->mSerial;
+            effect->mEffectHandle.mSerial = emitter->mSerial;
         } else {
-            effect->mEffectHandle.mUnk_04 = 0;
+            effect->mEffectHandle.mSerial = 0;
         }
         SetCharacterHandle(&effect->mCharacter, NULL);
         effect->mCurveBeamParams.mStart.x = start->x;
@@ -90,7 +90,7 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
                                              &effect->mCurveBeamParams.mAttachedEffectPosition, 0, 0, 0, hitMask, 0,
                                              EFFECT_END_ANIM_LOOPS));
         effect->mEffectHandle.mEmitter = handle.mEmitter;
-        effect->mEffectHandle.mUnk_04 = handle.mUnk_04;
+        effect->mEffectHandle.mSerial = handle.mSerial;
         UpdatePolygonEffect(effect);
     }
     SetPolygonEffectRef(ref, effect);

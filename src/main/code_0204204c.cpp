@@ -37,57 +37,57 @@ EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
     position.y = source->y;
     position.z = source->z;
     result.mEmitter = 0;
-    result.mUnk_04 = 0;
+    result.mSerial = 0;
     if (IsLargeSize() != FALSE) {
         if (part == 0) {
             EffectHandle handle;
             SpawnPlainEffect(&handle, this, 0xf7, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
-            result.mUnk_04 = handle.mUnk_04;
+            result.mSerial = handle.mSerial;
         } else if (part == 1) {
             EffectHandle handle;
             SpawnPlainEffect(&handle, this, 0xf8, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
-            result.mUnk_04 = handle.mUnk_04;
+            result.mSerial = handle.mSerial;
         } else {
             EffectHandle handle;
             SpawnPlainEffect(&handle, this, 0xf9, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
-            result.mUnk_04 = handle.mUnk_04;
+            result.mSerial = handle.mSerial;
         }
     } else if (IsSmallSize() != FALSE) {
         if (part == 0) {
             EffectHandle handle;
             SpawnPlainEffect(&handle, this, 0xf1, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
-            result.mUnk_04 = handle.mUnk_04;
+            result.mSerial = handle.mSerial;
         } else if (part == 1) {
             EffectHandle handle;
             SpawnPlainEffect(&handle, this, 0xf2, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
-            result.mUnk_04 = handle.mUnk_04;
+            result.mSerial = handle.mSerial;
         } else {
             EffectHandle handle;
             SpawnPlainEffect(&handle, this, 0xf3, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
-            result.mUnk_04 = handle.mUnk_04;
+            result.mSerial = handle.mSerial;
         }
     } else {
         if (part == 0) {
             EffectHandle handle;
             SpawnPlainEffect(&handle, this, 0xf4, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
-            result.mUnk_04 = handle.mUnk_04;
+            result.mSerial = handle.mSerial;
         } else if (part == 1) {
             EffectHandle handle;
             SpawnPlainEffect(&handle, this, 0xf5, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
-            result.mUnk_04 = handle.mUnk_04;
+            result.mSerial = handle.mSerial;
         } else {
             EffectHandle handle;
             SpawnPlainEffect(&handle, this, 0xf6, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
-            result.mUnk_04 = handle.mUnk_04;
+            result.mSerial = handle.mSerial;
         }
     }
     return result;

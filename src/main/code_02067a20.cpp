@@ -39,7 +39,7 @@ PolygonEffect::PolygonEffect() {
     mPresent = FALSE;
     mKind = POLYGON_EFFECT_NONE;
     mEffectHandle.mEmitter = NULL;
-    mEffectHandle.mUnk_04 = 0;
+    mEffectHandle.mSerial = 0;
     mCharacter.mCharacter = NULL;
 }
 

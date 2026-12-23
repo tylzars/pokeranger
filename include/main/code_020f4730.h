@@ -20,10 +20,10 @@ struct ShadowMgr {
 
     /* 00 */ u8 mHidden;
     /* 01 */ u8 pad_01[0x3];
-    /* 04 */ TextureVram mUnk_04[4];
+    /* 04 */ TextureVram mTextures[4];
     /* 34 */ ShadowSizeClass mSizeClasses[4];
-    /* 84 */ void *mUnk_84[4];
-    /* 94 */ struct Shadow *mUnk_94;
-    /* 98 */ u8 mUnk_98[0xc];
+    /* 84 */ void *mTextureFiles[4];
+    /* 94 */ struct Shadow *mShadows;
+    /* 98 */ u8 mShadowQueued[0xc];
 };
 extern ShadowMgr *gShadowMgr;

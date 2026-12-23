@@ -5,8 +5,8 @@
 void SetEffectHandle(EffectHandle *handle, EffectEmitter *emitter) {
     handle->mEmitter = emitter;
     if (emitter != NULL) {
-        handle->mUnk_04 = emitter->mSerial;
+        handle->mSerial = emitter->mSerial;
     } else {
-        handle->mUnk_04 = 0;
+        handle->mSerial = 0;
     }
 }

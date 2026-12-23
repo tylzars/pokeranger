@@ -1175,7 +1175,7 @@ void UpdateMizuLine(CaptureLine *line) {
             SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x156, NULL, &effectPos, NULL,
                                                   NULL, 0xffff, 0x44, 0, 6));
             line->mMizuEffect.mEmitter = spawned.mEmitter;
-            line->mMizuEffect.mUnk_04 = spawned.mUnk_04;
+            line->mMizuEffect.mSerial = spawned.mSerial;
             if (IsEffectAlive(&line->mMizuEffect)) {
                 SetEffectHitCallbackBySerial(&gMapMgr->mCurrentMap->mEffectMgr, &line->mMizuEffect, BounceMizuEffect);
                 SetEffectUniformScale(&line->mMizuEffect, 0x4cc);
@@ -1274,7 +1274,7 @@ void UpdateIwaLine(CaptureLine *line) {
                         SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x86, NULL, &spawnPos,
                                                               &line->mIwaVelocity, NULL, 0xffff, 4, 0, 6));
                         line->mIwaEffects[i].mEmitter = spawned.mEmitter;
-                        line->mIwaEffects[i].mUnk_04 = spawned.mUnk_04;
+                        line->mIwaEffects[i].mSerial = spawned.mSerial;
                         break;
                     }
                 }
@@ -1336,7 +1336,7 @@ void UpdateMusiLine(CaptureLine *line) {
                         SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x85, NULL, &spawnPos,
                                                               &line->mMusiVelocity, NULL, 0xffff, 4, 0, 6));
                         line->mMusiEffects[i].mEmitter = spawned.mEmitter;
-                        line->mMusiEffects[i].mUnk_04 = spawned.mUnk_04;
+                        line->mMusiEffects[i].mSerial = spawned.mSerial;
                         break;
                     }
                 }
@@ -1363,7 +1363,7 @@ void SpawnGhostEffect(CaptureLine *line, Vec3 *pos) {
             SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x87, NULL, &spawnPos, NULL, NULL,
                                                   0xffff, 4, 0, 6));
             line->mGhostEffects[i].mEffect.mEmitter = spawned.mEmitter;
-            line->mGhostEffects[i].mEffect.mUnk_04 = spawned.mUnk_04;
+            line->mGhostEffects[i].mEffect.mSerial = spawned.mSerial;
             if (IsEffectAlive(&line->mGhostEffects[i].mEffect)) {
                 CopyVec(&line->mGhostEffects[i].mWanderPos, &spawnPos);
                 line->mGhostEffects[i].mTimer = 600;
@@ -1454,9 +1454,9 @@ void SpawnAgedEffect(EffectHandle *handle, CaptureLine *line, s32 effectId, Vec3
         SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, effectId, NULL, pos, direction, NULL,
                                               0xffff, targetMask, 0, 6));
         handle->mEmitter = spawned.mEmitter;
-        handle->mUnk_04 = spawned.mUnk_04;
+        handle->mSerial = spawned.mSerial;
         effects[i].mEffect.mEmitter = handle->mEmitter;
-        effects[i].mEffect.mUnk_04 = handle->mUnk_04;
+        effects[i].mEffect.mSerial = handle->mSerial;
         effects[i].mFrames = 0;
     }
 }
@@ -1591,7 +1591,7 @@ void UpdateHikouLine(CaptureLine *line) {
                             SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x84, NULL,
                                                                   &spawnPos, &direction, NULL, 0xffff, 4, 0, 6));
                             line->mHikouEffects[i].mEmitter = spawned.mEmitter;
-                            line->mHikouEffects[i].mUnk_04 = spawned.mUnk_04;
+                            line->mHikouEffects[i].mSerial = spawned.mSerial;
                             break;
                         }
                     }
@@ -1904,7 +1904,7 @@ void SpawnLineTypeEffect(CaptureLine *line, Character *character, s32 effectId, 
                                                  NULL, 0xffff, 0, 0, 6));
             if (IsEffectAlive(&effect) != FALSE) {
                 line->mTypeEffects[i].mEffect.mEmitter = effect.mEmitter;
-                line->mTypeEffects[i].mEffect.mUnk_04 = effect.mUnk_04;
+                line->mTypeEffects[i].mEffect.mSerial = effect.mSerial;
                 line->mTypeEffects[i].mState = LINE_TYPE_EFFECT_STATE_LAUNCH;
                 line->mTypeEffects[i].mType = lineType;
                 line->mTypeEffects[i].mDuration = duration;

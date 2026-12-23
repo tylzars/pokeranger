@@ -6,7 +6,7 @@
 void RequestEffectFinishBySerial(EffectMgr *manager, EffectHandle *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mSerial) {
+        if (handle->mSerial == effect->mSerial) {
             effect->mFinishRequested = EFFECT_FINISH_REQUESTED;
         }
         effect = effect->mNextEffect;

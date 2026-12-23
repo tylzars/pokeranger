@@ -31,30 +31,30 @@ Shadow *InitDefaultShadow(Shadow *shadow) {
 }
 
 ShadowMgr::ShadowMgr() {
-    __cxa_vec_ctor(mUnk_04, 4, 12, (void (*)(void *)) ConstructTextureVram, (void (*)(void *)) DestructTextureVram);
+    __cxa_vec_ctor(mTextures, 4, 12, (void (*)(void *)) ConstructTextureVram, (void (*)(void *)) DestructTextureVram);
     gShadowMgr = this;
     mHidden = 0;
     LoadShadowTextures(this);
-    MI_CpuFill8(mUnk_98, 0, SHADOW_COUNT);
-    mUnk_94 = (Shadow *) __cxa_vec_new(SHADOW_COUNT, sizeof(Shadow), 0, (void (*)(void *)) InitDefaultShadow, 0);
+    MI_CpuFill8(mShadowQueued, 0, SHADOW_COUNT);
+    mShadows = (Shadow *) __cxa_vec_new(SHADOW_COUNT, sizeof(Shadow), 0, (void (*)(void *)) InitDefaultShadow, 0);
 }
 
 ShadowMgr::~ShadowMgr() {
-    FreeBlock(mUnk_94);
-    FreeBlock(mUnk_84[3]);
-    FreeBlock(mUnk_84[2]);
-    FreeBlock(mUnk_84[1]);
-    FreeBlock(mUnk_84[0]);
+    FreeBlock(mShadows);
+    FreeBlock(mTextureFiles[3]);
+    FreeBlock(mTextureFiles[2]);
+    FreeBlock(mTextureFiles[1]);
+    FreeBlock(mTextureFiles[0]);
     gShadowMgr = NULL;
-    __cxa_vec_cleanup(mUnk_04, 4, 12, (void (*)(void *)) DestructTextureVram);
+    __cxa_vec_cleanup(mTextures, 4, 12, (void (*)(void *)) DestructTextureVram);
 }
 
 void DrawQueuedShadows(ShadowMgr *mgr) {
     u32 i;
     for (i = 0; i < SHADOW_COUNT; i++) {
-        if (mgr->mUnk_98[i] == 1) {
-            DrawShadowQuad(&mgr->mUnk_94[i]);
-            mgr->mUnk_98[i] = 0;
+        if (mgr->mShadowQueued[i] == 1) {
+            DrawShadowQuad(&mgr->mShadows[i]);
+            mgr->mShadowQueued[i] = 0;
         }
     }
 }
@@ -63,7 +63,7 @@ void SetupShadowTexture(ShadowMgr *mgr, ShadowFile *file, s32 sizeClass) {
     ShadowHeader *header;
     TextureVram *texture;
     header = file->mHeader->mRef->mHeader;
-    texture = &mgr->mUnk_04[sizeClass];
+    texture = &mgr->mTextures[sizeClass];
     UploadVramTexture(texture, 3, file->mImage->mData->mData, file->mImage->mByteCount, file->mImage->mData, 0);
     UploadVramPalette(texture, file->mPalette->mData, file->mPalette->mByteCount);
     mgr->mSizeClasses[sizeClass].mOffsetX = header->mOffsetX;
@@ -92,29 +92,29 @@ void LoadShadowTextures(ShadowMgr *mgr) {
     void *data;
     ClearDataFile(&table);
     InitAndOpenFile(&file, "shadow_ss.dat");
-    mgr->mUnk_84[0] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
-    data = mgr->mUnk_84[0];
+    mgr->mTextureFiles[0] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    data = mgr->mTextureFiles[0];
     ReadFileData(&file, data, 0);
     DC_FlushRange(data, GetFileDataSize(&file));
     LoadDataFileData(&table, data, GetFileDataSize(&file));
     SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_SS);
     OpenCompressibleFile(&file, "shadow_s.dat");
-    mgr->mUnk_84[1] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
-    data = mgr->mUnk_84[1];
+    mgr->mTextureFiles[1] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    data = mgr->mTextureFiles[1];
     ReadFileData(&file, data, 0);
     DC_FlushRange(data, GetFileDataSize(&file));
     LoadDataFileData(&table, data, GetFileDataSize(&file));
     SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_S);
     OpenCompressibleFile(&file, "shadow_m.dat");
-    mgr->mUnk_84[2] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
-    data = mgr->mUnk_84[2];
+    mgr->mTextureFiles[2] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    data = mgr->mTextureFiles[2];
     ReadFileData(&file, data, 0);
     DC_FlushRange(data, GetFileDataSize(&file));
     LoadDataFileData(&table, data, GetFileDataSize(&file));
     SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_M);
     OpenCompressibleFile(&file, "shadow_l.dat");
-    mgr->mUnk_84[3] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
-    data = mgr->mUnk_84[3];
+    mgr->mTextureFiles[3] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    data = mgr->mTextureFiles[3];
     ReadFileData(&file, data, 0);
     DC_FlushRange(data, GetFileDataSize(&file));
     LoadDataFileData(&table, data, GetFileDataSize(&file));

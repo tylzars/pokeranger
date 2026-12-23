@@ -503,8 +503,8 @@ struct StoredParty {
             /* 0x024 */ u32 mFirstPlayerKind;
             /* 0x028 */ u32 mFirstRideKind;
             /* 0x02c */ u16 mFirstSleepStatus;
-            /* 0x02e */ u16 mUnk_02e;
-            /* 0x030 */ u16 mUnk_030;
+            /* 0x02e */ u16 mFirstConditionFlag20Status;
+            /* 0x030 */ u16 mFirstConditionFlag80Status;
             /* 0x032 */ u16 mFirstCondition4Timer;
             /* 0x034 */ u16 mFirstSlowTimer;
             /* 0x036 */ u16 mFirstStatusFlags;

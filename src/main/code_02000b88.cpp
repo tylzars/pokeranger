@@ -67,8 +67,8 @@ template <class T> void MainLoop<T>::RunGameMainLoop() {
                 break;
             }
             DrawGameSystem(system);
-            EnumInt swapHighBit = (EnumInt) system->mUnk_146e8;
-            reg_G3_SWAP_BUFFERS = system->mUnk_146e4 | (swapHighBit << 1);
+            EnumInt swapHighBit = (EnumInt) system->mSwapBuffersBit1;
+            reg_G3_SWAP_BUFFERS = system->mSwapBuffersBit0 | (swapHighBit << 1);
             if (gSound != NULL) {
                 UpdateSound();
             }

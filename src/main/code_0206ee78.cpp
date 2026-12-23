@@ -14,7 +14,7 @@ void SetEmitterOffset(EffectHandle *handle, const Vec3 *offset) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mSerial == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mSerial) {
             isSame = TRUE;
         }
     }

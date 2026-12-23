@@ -21,7 +21,7 @@ class Item;
 struct EffectOrbitSlot {
     EffectOrbitSlot() {
         mEffect.mEmitter = 0;
-        mEffect.mUnk_04 = 0;
+        mEffect.mSerial = 0;
     }
 
     /* 00 */ EffectHandle mEffect;

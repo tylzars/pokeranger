@@ -17,7 +17,7 @@
 
 FlyingEffect::FlyingEffect() {
     mEffect.mEmitter = NULL;
-    mEffect.mUnk_04 = 0;
+    mEffect.mSerial = 0;
     mFlying = FALSE;
 }
 
@@ -87,7 +87,7 @@ void FlyingEffect::StartFlight(void *mgr, Vec3 *startPos, Vec3 *targetPos) {
     mArcY = 0;
     SetEffectHandle(&effect, SpawnEffect(mEffectMgr, 0x145, NULL, NULL, NULL, NULL, 0xffff, 0, 0, 6));
     mEffect.mEmitter = effect.mEmitter;
-    mEffect.mUnk_04 = effect.mUnk_04;
+    mEffect.mSerial = effect.mSerial;
     if (IsEffectAlive(&mEffect)) {
         SetEffectPos(&mEffect, &mStartPos);
     }

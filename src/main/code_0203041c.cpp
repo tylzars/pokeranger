@@ -295,7 +295,7 @@ void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
             if ((mUpdateFrames & 0x3f) == 0) {
                 EffectHandle effect;
                 effect.mEmitter = 0;
-                effect.mUnk_04 = 0;
+                effect.mSerial = 0;
                 SpawnRecordEffect(&effect, GetFacing(), 0, 0);
             }
             AdvanceMove(velocity, GetRunSpeed());

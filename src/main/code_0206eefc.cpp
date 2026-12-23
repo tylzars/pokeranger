@@ -14,7 +14,7 @@ void SetEmitterPos(EffectHandle *handle, Vec3 *position) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mSerial == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mSerial) {
             isSame = TRUE;
         }
     }

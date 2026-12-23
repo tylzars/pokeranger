@@ -57,7 +57,7 @@ typedef struct Unk0206a318 {
 
 typedef struct EffectHandle {
     /* 00 */ EffectEmitter *mEmitter;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mSerial;
 } EffectHandle;
 
 EffectEmitter *AllocEffectEmitter(Unk0206a318 *manager);
@@ -67,8 +67,8 @@ void SetEffectHandle(EffectHandle *handle, EffectEmitter *emitter);
 static inline void StoreEffectHandle(EffectHandle *handle, EffectEmitter *emitter) {
     handle->mEmitter = emitter;
     if (emitter != NULL) {
-        handle->mUnk_04 = emitter->mSerial;
+        handle->mSerial = emitter->mSerial;
     } else {
-        handle->mUnk_04 = 0;
+        handle->mSerial = 0;
     }
 }

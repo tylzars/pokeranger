@@ -37,7 +37,7 @@ void Pokemon::SpawnOrbitEffects() {
             EffectHandle effect;
             SpawnKindFlagEffect(&effect, this, 0x127, &position, 0, 0xffff);
             mOrbitEffects[slot].mEmitter = effect.mEmitter;
-            mOrbitEffects[slot].mUnk_04 = effect.mUnk_04;
+            mOrbitEffects[slot].mSerial = effect.mSerial;
         }
     }
 }
@@ -326,9 +326,9 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
         EffectEmitter *cleared = NULL;
         mClipEffect.mEmitter = cleared;
         if (cleared != 0) {
-            mClipEffect.mUnk_04 = cleared->mSerial;
+            mClipEffect.mSerial = cleared->mSerial;
         } else {
-            mClipEffect.mUnk_04 = (s32) cleared;
+            mClipEffect.mSerial = (s32) cleared;
         }
     }
 }

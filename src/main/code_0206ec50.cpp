@@ -14,7 +14,7 @@ void AimEffectAtPoint(EffectHandle *handle, Vec3 *point) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mSerial == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mSerial) {
             isSame = TRUE;
         }
     }

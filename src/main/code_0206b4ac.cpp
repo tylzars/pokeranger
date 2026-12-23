@@ -8,14 +8,14 @@ void StopEffectBySerial(EffectMgr *manager, EffectHandle *handle) {
     EffectControl *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
-        if (handle->mUnk_04 == effect->mSerial) {
+        if (handle->mSerial == effect->mSerial) {
             StopActiveEffect(effect);
         }
     }
     for (i = 0; i < manager->mEmitterCount; i++) {
         Unk0206e77c *emitter = &manager->mEmitters[i];
         if (emitter->mEffectId != 0) {
-            if (handle->mUnk_04 == emitter->mSerial) {
+            if (handle->mSerial == emitter->mSerial) {
                 emitter->mEffectId = 0;
             }
         }

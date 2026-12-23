@@ -6,7 +6,7 @@
 u16 GetEffectLifeBySerial(EffectMgr *manager, EffectHandle *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mSerial) {
+        if (handle->mSerial == effect->mSerial) {
             return effect->mLifeTimer;
         }
         effect = effect->mNextEffect;

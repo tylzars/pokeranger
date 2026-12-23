@@ -41,7 +41,7 @@ void Pokemon::SpawnEffectBelow(EffectHandle *outHandle) {
     SetVec(&direction, 0, 0, 1);
     SpawnPlainEffect(&handle, this, 0xc3, &position, NULL, &direction, 0xffff);
     outHandle->mEmitter = handle.mEmitter;
-    outHandle->mUnk_04 = handle.mUnk_04;
+    outHandle->mSerial = handle.mSerial;
 }
 
 void Pokemon::SpawnFacingRecordEffect() {

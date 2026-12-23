@@ -13,7 +13,7 @@ void SetEmitterScale(EffectHandle *handle, Vec3 *scale) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mSerial == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mSerial) {
             isSame = TRUE;
         }
     }
@@ -38,7 +38,7 @@ void SetEmitterAlphaMax(EffectHandle *handle, s32 alpha) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mSerial == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mSerial) {
             isSame = TRUE;
         }
     }

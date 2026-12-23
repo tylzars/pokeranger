@@ -6,7 +6,7 @@
 void SetEffectScaleBySerial(EffectMgr *manager, EffectHandle *handle, Vec3 *scale) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mSerial) {
+        if (handle->mSerial == effect->mSerial) {
             effect->mEffectScaleX = scale->x;
             effect->mEffectScaleY = scale->y;
             effect->mEffectScaleZ = scale->z;
@@ -19,7 +19,7 @@ void SetEffectScaleBySerial(EffectMgr *manager, EffectHandle *handle, Vec3 *scal
 s32 GetEffectScaleXBySerial(EffectMgr *manager, EffectHandle *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mSerial) {
+        if (handle->mSerial == effect->mSerial) {
             if (effect->mState != EFFECT_STATE_FREE) {
                 return effect->mEffectScaleX;
             }
@@ -50,7 +50,7 @@ void SetEffectAlphaMaxBySerial(EffectMgr *manager, EffectHandle *handle, s32 alp
     u8 alphaByte = alpha;
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mSerial) {
+        if (handle->mSerial == effect->mSerial) {
             effect->mAlphaMax = alphaByte;
         }
         effect = effect->mNextEffect;
@@ -61,7 +61,7 @@ void SetEffectHiddenBySerial(EffectMgr *manager, EffectHandle *handle, BOOL hidd
     EffectControl *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
-        if (handle->mUnk_04 == effect->mSerial) {
+        if (handle->mSerial == effect->mSerial) {
             if (hidden != 0) {
                 effect->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
             } else {
@@ -72,7 +72,7 @@ void SetEffectHiddenBySerial(EffectMgr *manager, EffectHandle *handle, BOOL hidd
     for (i = 0; i < manager->mEmitterCount; i++) {
         Unk0206e77c *emitter = &manager->mEmitters[i];
         if (emitter->mEffectId != 0) {
-            if (handle->mUnk_04 == emitter->mSerial) {
+            if (handle->mSerial == emitter->mSerial) {
                 emitter->mHidden = TRUE;
             }
         }

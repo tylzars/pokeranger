@@ -418,7 +418,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
     self->mRideHandle.mCharacter = NULL;
     self->mRideDataFile = NULL;
     self->mSurfaceEffect.mEmitter = 0;
-    self->mSurfaceEffect.mUnk_04 = 0;
+    self->mSurfaceEffect.mSerial = 0;
     self->mCameraLookAtSet = 0;
     if (map != NULL) {
         CharacterList *characterList = &map->mCharacterList;

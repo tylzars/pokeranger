@@ -12,7 +12,7 @@ void SetEmitterUniformScale(EffectHandle *handle, s32 scale) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        serial = handle->mUnk_04;
+        serial = handle->mSerial;
         if (emitter->mSerial == serial) {
             isSame = TRUE;
         }

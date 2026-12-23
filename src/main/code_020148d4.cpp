@@ -3372,8 +3372,8 @@ void GameData::SetupForMission(s32 missionId) {
     save->mParty.mFirstRideKind = 0;
     __clear(blank.mStatusValues, 12);
     save->mParty.mFirstSleepStatus = blank.mStatusValues[0];
-    save->mParty.mUnk_02e = blank.mStatusValues[1];
-    save->mParty.mUnk_030 = blank.mStatusValues[2];
+    save->mParty.mFirstConditionFlag20Status = blank.mStatusValues[1];
+    save->mParty.mFirstConditionFlag80Status = blank.mStatusValues[2];
     save->mParty.mFirstCondition4Timer = blank.mStatusValues[3];
     save->mParty.mFirstSlowTimer = blank.mStatusValues[4];
     save->mParty.mFirstStatusFlags = blank.mStatusValues[5];

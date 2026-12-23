@@ -171,7 +171,7 @@ void Player::DrawCharacter() {
         if (IsEffectAlive(&player->mSurfaceEffect) == FALSE) {
             SpawnSurfaceEffect(&terrainEffect, player, i, player->mRideKind != 0);
             player->mSurfaceEffect.mEmitter = terrainEffect.mEmitter;
-            player->mSurfaceEffect.mUnk_04 = terrainEffect.mUnk_04;
+            player->mSurfaceEffect.mSerial = terrainEffect.mSerial;
         }
     } else {
         if (IsEffectAlive(&player->mSurfaceEffect) != FALSE) {

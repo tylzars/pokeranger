@@ -226,12 +226,12 @@ void AdvanceEffectMotion(EffectControl *effect) {
         pos.y = 0;
         shadows = gShadowMgr;
         for (i = 0; i < 12; i++) {
-            if (shadows->mUnk_98[i] == 0) {
-                shadows->mUnk_98[i] = 1;
-                shadows->mUnk_94[i].mHidden = 0;
-                SetShadowSize(&shadows->mUnk_94[i], size);
-                SetShadowAlphaRate(&shadows->mUnk_94[i], 0x20);
-                shadow = &shadows->mUnk_94[i];
+            if (shadows->mShadowQueued[i] == 0) {
+                shadows->mShadowQueued[i] = 1;
+                shadows->mShadows[i].mHidden = 0;
+                SetShadowSize(&shadows->mShadows[i], size);
+                SetShadowAlphaRate(&shadows->mShadows[i], 0x20);
+                shadow = &shadows->mShadows[i];
                 shadow->mPosition.x = pos.x;
                 shadow->mPosition.y = pos.y;
                 shadow->mPosition.z = pos.z;

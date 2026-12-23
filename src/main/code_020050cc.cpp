@@ -24,7 +24,7 @@ void SetCondition8EffectHold(Character *character, int enabled) {
             SetEffectHandle(&effectHandle, SpawnEffect(&character->mAccessMap->mEffectMgr, 0x7d, character, &position,
                                                        0, 0, 0xffff, 0, 0, 6));
             character->mCondition8Effect.mEmitter = effectHandle.mEmitter;
-            character->mCondition8Effect.mUnk_04 = effectHandle.mUnk_04;
+            character->mCondition8Effect.mSerial = effectHandle.mSerial;
         }
     } else {
         character->mConditionFlags &= ~CONDITION_FLAGS_CONDITION8;

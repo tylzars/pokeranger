@@ -66,7 +66,7 @@ public:
     /* 185c */ MessageWindow *mMessageWindow;
     /* 1860 */ MenuIconGroup mPromptButtons;
     /* 18d0 */ u8 pad_18d0[0x260c];
-    /* 3edc */ SaveData mUnk_3edc;
+    /* 3edc */ SaveData mSaveData;
     /* 6fb0 */ s32 mSaveResult;
     /* 6fb4 */ u16 *mMessageArgText;
     /* 6fb8 */ void *mRankIconFile;

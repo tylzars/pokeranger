@@ -118,7 +118,7 @@ struct YakumonoReactionSpawn {
 struct YakumonoEffect : EffectHandle {
     YakumonoEffect() {
         mEmitter = NULL;
-        mUnk_04 = 0;
+        mSerial = 0;
     }
 
     /* 08 */ s32 mEffectId;

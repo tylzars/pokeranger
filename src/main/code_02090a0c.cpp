@@ -54,9 +54,9 @@ void SetShadowSize(Shadow *shadow, s32 size) {
     }
     SetShadowScale(shadow, size);
     EnumInt sizeClass = (EnumInt) shadow->mSizeClass;
-    shadow->mTextureAddress = GetVramTextureOffset(&gShadowMgr->mUnk_04[sizeClass]);
+    shadow->mTextureAddress = GetVramTextureOffset(&gShadowMgr->mTextures[sizeClass]);
     sizeClass = (EnumInt) shadow->mSizeClass;
-    shadow->mPaletteAddress = GetVramPaletteOffset(&gShadowMgr->mUnk_04[sizeClass]);
+    shadow->mPaletteAddress = GetVramPaletteOffset(&gShadowMgr->mTextures[sizeClass]);
     sizeClass = (EnumInt) shadow->mSizeClass;
     s32 x = gShadowMgr->mSizeClasses[sizeClass].mOffsetX << 5;
     shadow->mOffsetX = MUL_FIXED12_ROUNDED(x, shadow->mScaleX);

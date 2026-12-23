@@ -6,7 +6,7 @@
 BOOL IsEffectAliveBySerial(EffectMgr *manager, EffectHandle *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mSerial && effect->mState != EFFECT_STATE_FREE) {
+        if (handle->mSerial == effect->mSerial && effect->mState != EFFECT_STATE_FREE) {
             return TRUE;
         }
         effect = effect->mNextEffect;

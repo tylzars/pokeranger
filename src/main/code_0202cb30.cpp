@@ -175,17 +175,17 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     PokemonList *list;
     s32 species;
     self->mClipEffect.mEmitter = 0;
-    self->mClipEffect.mUnk_04 = 0;
+    self->mClipEffect.mSerial = 0;
     self->mGroundEffect.mEmitter = 0;
-    self->mGroundEffect.mUnk_04 = 0;
+    self->mGroundEffect.mSerial = 0;
     self->mRecordEffect.mEmitter = 0;
-    self->mRecordEffect.mUnk_04 = 0;
+    self->mRecordEffect.mSerial = 0;
     self->mStateEffect.mEmitter = 0;
-    self->mStateEffect.mUnk_04 = 0;
+    self->mStateEffect.mSerial = 0;
     EffectHandle *slot = self->mOrbitEffects;
     do {
         slot->mEmitter = 0;
-        slot->mUnk_04 = 0;
+        slot->mSerial = 0;
         slot++;
     } while (slot != self->mOrbitEffects + 15);
     self->mOrbitAngle = 0;

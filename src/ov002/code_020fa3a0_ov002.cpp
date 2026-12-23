@@ -426,9 +426,9 @@ BOOL ModeField::RequestMenu(s32 request, s32 requestArg1, s32 requestArg2, s32 f
             break;
         case 10:
         case 11:
-            mUnk_bf9cB[0] = requestArg1;
-            mUnk_bf9cB[1] = requestArg2;
-            mUnk_bfa0B = flag != 0 ? 1 : 0;
+            mMenuRequestPos[0] = requestArg1;
+            mMenuRequestPos[1] = requestArg2;
+            mMenuRequestPokeIconOnly = flag != 0 ? 1 : 0;
             break;
     }
     return TRUE;
@@ -472,14 +472,14 @@ void ModeField::UpdateMenuRequest() {
             pauseOrIconOnly = 1;
             break;
         case 10:
-            if (mUnk_bfa0B != 0) {
+            if (mMenuRequestPokeIconOnly != 0) {
                 pauseOrIconOnly = 1;
             }
-            RequestMenuByKind(gMenuMgr, 1, mUnk_bf9cB[0], mUnk_bf9cB[1], pauseOrIconOnly);
+            RequestMenuByKind(gMenuMgr, 1, mMenuRequestPos[0], mMenuRequestPos[1], pauseOrIconOnly);
             pauseOrIconOnly = 1;
             break;
         case 11:
-            RequestMenuByKind(gMenuMgr, 10, mUnk_bf9cB[0], mUnk_bf9cB[1], 0);
+            RequestMenuByKind(gMenuMgr, 10, mMenuRequestPos[0], mMenuRequestPos[1], 0);
             pauseOrIconOnly = 1;
             break;
         case 2: {
@@ -3675,8 +3675,8 @@ inline MapFgmHandle::~MapFgmHandle() {
 }
 
 s32 FieldPlayer::ResetCameraToPlayer(s32 frames) {
-    if (mUnk_1cC != 0) {
-        s32 isMapFollowing = mUnk_1cC->TryMapFollowWithCamera(mCamera, frames);
+    if (mMapSnatch != 0) {
+        s32 isMapFollowing = mMapSnatch->TryMapFollowWithCamera(mCamera, frames);
         if (isMapFollowing != 0) {
             return isMapFollowing;
         }
@@ -3735,7 +3735,7 @@ FieldPlayer::~FieldPlayer() {
     if (mSoloActionObject != NULL) {
         delete mSoloActionObject;
     }
-    if (mUnk_1cC != NULL) {
+    if (mMapSnatch != NULL) {
         ReleaseLoadedMap(gMapMgr, mMap);
     }
     if (mCaptureMap != NULL) {
@@ -3755,8 +3755,8 @@ FieldPlayer::~FieldPlayer() {
 CharacterJump::~CharacterJump() {}
 
 void FieldPlayer::StoreScriptFields(SaveData *saveData) {
-    if (mUnk_1cC != NULL) {
-        mUnk_1cC->SaveMapState(saveData);
+    if (mMapSnatch != NULL) {
+        mMapSnatch->SaveMapState(saveData);
     }
     saveData->mScriptFields.mIsWritten = 1;
     saveData->mScriptFields.mIdleScriptTimer = mIdleScriptTimer;
@@ -3820,12 +3820,12 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData) {
         fieldPlayer->mMap = LoadFieldMap(gMapMgr, &mapParams, saveData);
     } else {
         fieldPlayer->mMap = CreateMissionMap(gMissionState);
-        AddStatEntry(gPlayStats, 0x41000000, fieldPlayer->mUnk_1cC->mParams->mStatIndex, 1);
+        AddStatEntry(gPlayStats, 0x41000000, fieldPlayer->mMapSnatch->mParams->mStatIndex, 1);
     }
     if (fieldPlayer->mModeField->mMissionState->mMissionId != 0x1012) {
-        LoadMapSoundGroup(fieldPlayer->mUnk_1cC);
+        LoadMapSoundGroup(fieldPlayer->mMapSnatch);
     }
-    MapSnatch *map = fieldPlayer->mUnk_1cC;
+    MapSnatch *map = fieldPlayer->mMapSnatch;
     map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
     map->mFgmFadeTimer = 60;
     fieldPlayer->ResetCameraToPlayer(0);
@@ -3842,7 +3842,7 @@ void FieldPlayer::ReleaseMap() {
     ResetTrail(&gGameData->mParties[mPlayerIndex]);
     ReleaseMapPartyCharacters(gMapMgr, mPlayerIndex);
     ReleaseLoadedMap(gMapMgr, mMap);
-    mUnk_1cC = NULL;
+    mMapSnatch = NULL;
     RemoveUnusedDataFiles(GetDataFileCache());
     FreeAllReleasedVramRefs(gTextureVramMgr);
     if (mKeepsCaptureEndScript == 0) {
@@ -3870,7 +3870,7 @@ void FieldPlayer::UpdateTelop() {
         MapSnatch *map;
         mTelopStep = step + 1;
         gModeMgr->StopCurrentSoundSeq(30);
-        map = mUnk_1cC;
+        map = mMapSnatch;
         map->mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
         map->mFgmFadeTimer = 30;
     } else if (step < FIELD_TELOP_SHOW) {
@@ -3899,7 +3899,7 @@ void FieldPlayer::UpdateTelop() {
     } else {
         MapSnatch *map;
         mModeField->StartScreenTelop(TELOP_ID_NONE, 0);
-        StartMapExtraTint(mUnk_1cC, 0x7fff, 10);
+        StartMapExtraTint(mMapSnatch, 0x7fff, 10);
         mModeField->SetFreezeFlag8(0, 0);
         mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[mPlayerIndex], 1);
         SetEnabledFlag16(1);
@@ -3907,9 +3907,9 @@ void FieldPlayer::UpdateTelop() {
         gModeMgr->LoadKind0SoundGroup(3);
         gModeMgr->LoadKind0SoundGroup(2);
         gModeMgr->LoadKind1SoundGroup(6);
-        LoadMapSoundGroup(mUnk_1cC);
+        LoadMapSoundGroup(mMapSnatch);
         mModeField->SetBaseSoundSeq(mModeField->GetBaseSoundSeqId(), 120);
-        map = mUnk_1cC;
+        map = mMapSnatch;
         map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
         map->mFgmFadeTimer = 120;
         mTelopStep = FIELD_TELOP_IDLE;
@@ -4353,7 +4353,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
         fieldPlayer->SetEnabledFlag16(0);
         fieldPlayer->mCaptureForced = 0;
         fieldPlayer->mCaptureRequested = fieldPlayer->mCaptureForced;
-        StartMapExtraTint(fieldPlayer->mUnk_1cC, 0x5294, 10);
+        StartMapExtraTint(fieldPlayer->mMapSnatch, 0x5294, 10);
         fieldPlayer->mTelopStep = FIELD_TELOP_START;
     }
     if (fieldPlayer->UpdateCompeTimer() != FALSE && fieldPlayer->mMap != NULL) {
@@ -4531,7 +4531,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 break;
             }
             if (fieldPlayer->mNextMapId != 0 && IsCharacterHandleValid(&fieldPlayer->mCarriedCharacter) != FALSE &&
-                fieldPlayer->mUnk_7f != 0) {
+                fieldPlayer->mCarryAwayRequested != 0) {
                 fieldPlayer->mTalkMessageId = 0;
                 SetCharacterHandle(&fieldPlayer->mTalkCharacter, NULL);
                 SetMapArrowsHidden(fieldPlayer->mMap->mArrows, 1);
@@ -4835,7 +4835,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     fieldPlayer->mModeField->SetFreezeFlag16(1);
                     fieldPlayer->mModeField->SetPlayerDragVisible(
                         gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex], 0);
-                    StartMapExtraTint(fieldPlayer->mUnk_1cC, 0x5294, 10);
+                    StartMapExtraTint(fieldPlayer->mMapSnatch, 0x5294, 10);
                     SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 10);
                     fieldPlayer->ClearSelectionsIfIdle(0);
                     fieldPlayer->mCaptureForced = 0;
@@ -5585,7 +5585,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mModeField->SetFreezeFlag4(1);
             }
             fieldPlayer->mStep = fieldPlayer->mArrivalDelay + 2;
-            if (fieldPlayer->SpawnCarriedPokemon(record, fieldPlayer->mUnk_1cC) == FALSE) {
+            if (fieldPlayer->SpawnCarriedPokemon(record, fieldPlayer->mMapSnatch) == FALSE) {
                 fieldPlayer->mModeField->SetFreezeFlag8(1, 0);
             }
             fieldPlayer->mState = FIELD_PLAYER_STATE_MAP_ARRIVE;
@@ -6160,7 +6160,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (GetMemberCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex], 0)->IsStateHoldOver() == FALSE) {
                 break;
             }
-            fieldPlayer->mUnk_7f = 0;
+            fieldPlayer->mCarryAwayRequested = 0;
             fieldPlayer->mState = FIELD_PLAYER_STATE_RESUME;
             break;
         case FIELD_PLAYER_STATE_MENU: {
@@ -6184,7 +6184,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             }
             if (fieldPlayer->mModeField->IsPlayerMenuOpen(fieldPlayer->mPlayerIndex) == FALSE) {
                 fieldPlayer->mMenuOpenRequested = 0;
-                StartMapExtraTint(fieldPlayer->mUnk_1cC, 0x7fff, 10);
+                StartMapExtraTint(fieldPlayer->mMapSnatch, 0x7fff, 10);
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 10);
                 fieldPlayer->mModeField->SetFreezeFlag16(0);
                 fieldPlayer->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex],
@@ -6208,7 +6208,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mMenuOpenRequested != 0) {
                 break;
             }
-            StartMapExtraTint(fieldPlayer->mUnk_1cC, 0x7fff, 10);
+            StartMapExtraTint(fieldPlayer->mMapSnatch, 0x7fff, 10);
             SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 10);
             fieldPlayer->mModeField->ClosePlayerMenu(fieldPlayer->mPlayerIndex);
             fieldPlayer->mModeField->SetFreezeFlag16(0);
@@ -6468,7 +6468,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     } else {
                         FadeInMainScreen(fieldPlayer->mModeField, 1);
                         fieldPlayer->mMap->mDrawHidden = 1;
-                        StartMapExtraTint(fieldPlayer->mUnk_1cC, 0, 0);
+                        StartMapExtraTint(fieldPlayer->mMapSnatch, 0, 0);
                         window = ShowMessageWithArgs(3, 0x12e0013, 0, 0, 0, 0);
                         window->mKeyWaitFgmNumber = 0;
                         window->mEndFgmNumber = 0;
@@ -6514,7 +6514,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         fieldPlayer->mLoadedSave = NULL;
                         FadeInMainScreen(fieldPlayer->mModeField, 1);
                         fieldPlayer->mMap->mDrawHidden = 1;
-                        StartMapExtraTint(fieldPlayer->mUnk_1cC, 0, 0);
+                        StartMapExtraTint(fieldPlayer->mMapSnatch, 0, 0);
                         window = ShowMessageWithArgs(3, 0x12e0008, 0, 0, 0, 0);
                         window->mKeyWaitFgmNumber = 0;
                         window->mEndFgmNumber = 0;
@@ -6930,7 +6930,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     break;
                 }
                 CloseMessageWindow(3);
-                StartMapExtraTint(fieldPlayer->mUnk_1cC, 0x7fff, 10);
+                StartMapExtraTint(fieldPlayer->mMapSnatch, 0x7fff, 10);
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_IN, 10);
                 fieldPlayer->mModeField->SetFreezeFlag16(0);
                 fieldPlayer->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex],
@@ -7170,7 +7170,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mSaveKind == FIELD_SAVE_RESUME) {
                 fieldPlayer->mSaveData->mUnk_0003 = 0;
                 if (fieldPlayer->mNextMissionId > 0x1000) {
-                    fieldPlayer->mUnk_654B->ResetForNextMission(fieldPlayer->mNextMissionId);
+                    fieldPlayer->mSaveDataView->ResetForNextMission(fieldPlayer->mNextMissionId);
                 }
                 fileNumber = 1;
             } else if (fieldPlayer->mSaveKind == FIELD_SAVE_END) {
@@ -7253,7 +7253,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             }
             FadeInMainScreen(fieldPlayer->mModeField, 1);
             fieldPlayer->mMap->mDrawHidden = 1;
-            StartMapExtraTint(fieldPlayer->mUnk_1cC, 0, 0);
+            StartMapExtraTint(fieldPlayer->mMapSnatch, 0, 0);
             window = ShowMessageWithArgs(3, 0x12e002d, 0, 0, 0, 0);
             window->mKeyWaitFgmNumber = 0;
             window->mEndFgmNumber = 0;
@@ -7289,7 +7289,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mStep == 0) {
                 FadeInMainScreen(fieldPlayer->mModeField, 1);
                 fieldPlayer->mMap->mDrawHidden = 1;
-                StartMapExtraTint(fieldPlayer->mUnk_1cC, 0, 0);
+                StartMapExtraTint(fieldPlayer->mMapSnatch, 0, 0);
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 40);
                 SetMapBlackCover(fieldPlayer->mMap, 1, 60);
                 StartSubFadeToBlack(fieldPlayer->mModeField, 60);
@@ -7328,7 +7328,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 BuildCommonData(gGameData, fieldPlayer->mSaveCommonData);
                 BuildSaveData(gGameData, fieldPlayer->mSaveData);
                 ResetPendingCount(gGameData);
-                fieldPlayer->mUnk_654B->ResetForNextMission(0x101f);
+                fieldPlayer->mSaveDataView->ResetForNextMission(0x101f);
                 ApplySaveData(gGameData, fieldPlayer->mSaveData);
                 ::operator delete(fieldPlayer->mSaveCommonData);
                 fieldPlayer->mSaveCommonData = NULL;
@@ -8221,7 +8221,7 @@ static inline void CopyOffsetVec(Vec3 *vec, const Vec3 *src) {
 Map *FieldPlayer::CreateCaptureMap() {
     Vec3 *k = &mCaptureOwner.mPosX;
     SetMenuStatus(&gGameData->mParties[mPlayerIndex]);
-    MapCreateParams mapParams = MakeCaptureMapParams(mPlayerIndex, mUnk_1cC, k);
+    MapCreateParams mapParams = MakeCaptureMapParams(mPlayerIndex, mMapSnatch, k);
     mapParams.mUsesSmallEffectStore = IsCompeRunning();
     mapParams.mTime = mCaptureOwner.mTimeLimit;
     mapParams.mClearMessageId = mCaptureOwner.mClearMessageId;
@@ -8416,7 +8416,7 @@ BOOL FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 
     if (mNextMapId == 0) {
         u8 waitsScript;
         u32 scriptId;
-        EnumInt currentMapId = (EnumInt) mUnk_1cC->mMapId;
+        EnumInt currentMapId = (EnumInt) mMapSnatch->mMapId;
         if (FindMapExitScript(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
@@ -8461,7 +8461,7 @@ BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Character *character,
         }
         u8 waitsScript;
         u32 scriptId;
-        EnumInt currentMapId = (EnumInt) mUnk_1cC->mMapId;
+        EnumInt currentMapId = (EnumInt) mMapSnatch->mMapId;
         if (FindMapExitScript(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
@@ -8476,7 +8476,7 @@ BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Character *character,
             }
         }
         if (setsFlag != 0) {
-            SetMapDim(mUnk_1cC, 1, 0);
+            SetMapDim(mMapSnatch, 1, 0);
             SetOtherCharactersHidden(1, NULL, character, 0, 0);
         }
         mNextMapId = mapId;
@@ -8487,7 +8487,7 @@ BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Character *character,
         mExitBgAnim = NULL;
         mNextArrivalKind = 0;
         SetCharacterHandle(&mCarriedCharacter, character);
-        mUnk_7f = fades;
+        mCarryAwayRequested = fades;
         mFadesOnExit = fades;
     }
     return TRUE;
@@ -8559,7 +8559,7 @@ BOOL FieldPlayer::CancelCompe() {
 }
 
 BOOL FieldPlayer::IsCompeRunning() {
-    MapSnatch *map = mUnk_1cC;
+    MapSnatch *map = mMapSnatch;
     if (map != NULL) {
         if (map->mIsCompe != 0 && mCompeScriptId != 0) {
             return TRUE;
@@ -8626,8 +8626,8 @@ void FieldPlayer::SetMenuBlocked(bool blocked) {
 
 BOOL FieldPlayer::StopMenuTint() {
     if (mMenuOpenRequested != 0) {
-        StartMapExtraTint(mUnk_1cC, 0x7fff, 10);
-        MapSnatch *map = mUnk_1cC;
+        StartMapExtraTint(mMapSnatch, 0x7fff, 10);
+        MapSnatch *map = mMapSnatch;
         map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
         map->mFgmFadeTimer = 10;
     }
@@ -8832,11 +8832,11 @@ BOOL FieldPlayer::UpdateSoloAction() {
     GetCharacterLineType(&mSoloMember);
     if (actionCode == 17) {
         if (mStep == 0) {
-            StartMapExtraTint(mUnk_1cC, 0x7c1f, 30);
+            StartMapExtraTint(mMapSnatch, 0x7c1f, 30);
         } else if (mStep == 60) {
-            mUnk_1cC->NopTintEffectPokemon();
+            mMapSnatch->NopTintEffectPokemon();
         } else if (mStep == 90) {
-            SetMapDim(mUnk_1cC, 1, 0);
+            SetMapDim(mMapSnatch, 1, 0);
         } else if (mStep > 120) {
             return FALSE;
         }
@@ -8845,7 +8845,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
         if (mStep == 0) {
             StartLineScrollWave(gLineScrollMgr, 8, 32, 2, 2, 120, 127);
         } else if (mStep == 60) {
-            mUnk_1cC->NopWaveEffectPokemon();
+            mMapSnatch->NopWaveEffectPokemon();
         } else if (mStep == 120) {
             StopLineScrollWaves(gLineScrollMgr, 255);
         } else if (mStep > 120) {
@@ -8857,17 +8857,17 @@ BOOL FieldPlayer::UpdateSoloAction() {
     } else if (actionCode == FIELD_ACTION_CARRY) {
         return FALSE;
     } else if (actionCode == FIELD_ACTION_WHITE_CIRCLE) {
-        MapWeatherSet *weather = &mUnk_1cC->mWeather;
+        MapWeatherSet *weather = &mMapSnatch->mWeather;
         if (mStep == 0) {
             Vec3 *characterPos = GetCharacterHandlePosition(&mSoloMember);
-            MapSnatch *map = mUnk_1cC;
+            MapSnatch *map = mMapSnatch;
             ScreenPoint screenPos = GetScreenPointOfPos(characterPos, map);
             StartMapWeatherWCircleAt(weather, &screenPos);
             mStep++;
         } else if (mStep == 1 && IsMapWeatherWCircleWhite(&weather->mWCircle)) {
             PlayWazaSound(gWazaSound, 0x202e);
-            SetMapDarkTint(mUnk_1cC, 0, 0, 0xffff);
-            s32 mapId = mUnk_1cC->mMapId;
+            SetMapDarkTint(mMapSnatch, 0, 0, 0xffff);
+            s32 mapId = mMapSnatch->mMapId;
             if (mapId == 36) {
                 SetVariable(gMissionState, 0x100006, 0);
             } else if (mapId == 51) {
@@ -8888,7 +8888,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
             Vec3 playerPos = *GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->GetPosition();
             EffectHandle effect;
             SetEffectHandle(&effect,
-                            SpawnEffect(&mUnk_1cC->mEffectMgr, 0x10c, NULL, &playerPos, NULL, NULL, 0xffff, 0, 0, 6));
+                            SpawnEffect(&mMapSnatch->mEffectMgr, 0x10c, NULL, &playerPos, NULL, NULL, 0xffff, 0, 0, 6));
         } else if (mStep == 90) {
             GameData *gameData = gGameData;
             PlayerRecord *record = &gameData->mPlayerRecords[gameData->mPlayerRecordIndices[mPlayerIndex]];
@@ -8914,8 +8914,8 @@ BOOL FieldPlayer::UpdateSoloAction() {
         if (value == 0) {
             value = 1;
         }
-        if (mUnk_1cC->mSpecial != NULL) {
-            mUnk_1cC->mSpecial->SpeedUpScroll(value);
+        if (mMapSnatch->mSpecial != NULL) {
+            mMapSnatch->mSpecial->SpeedUpScroll(value);
         }
         return FALSE;
     }

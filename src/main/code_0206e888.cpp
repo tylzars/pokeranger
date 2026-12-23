@@ -26,7 +26,7 @@ s32 GetEffectScaleX(EffectHandle *handle) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mSerial == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mSerial) {
             isSame = TRUE;
         }
     }
@@ -56,7 +56,7 @@ s32 GetEffectScaleY(EffectHandle *handle) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mSerial == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mSerial) {
             isSame = TRUE;
         }
     }
@@ -86,7 +86,7 @@ s32 GetEffectScaleZ(EffectHandle *handle) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mSerial == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mSerial) {
             isSame = TRUE;
         }
     }

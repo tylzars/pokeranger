@@ -122,7 +122,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
         SetEffectHandle(&handle, SpawnEffect(&character->mAccessMap->mEffectMgr, 0x7d, character, &pos, NULL, NULL,
                                              0xffff, 0, 0, 6));
         character->mCondition8Effect.mEmitter = handle.mEmitter;
-        character->mCondition8Effect.mUnk_04 = handle.mUnk_04;
+        character->mCondition8Effect.mSerial = handle.mSerial;
     }
     flags = character->mConditionFlags;
     if ((flags & CONDITION_FLAG_CONDITION4_HOLD) != 0) {
@@ -142,7 +142,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
                 SetEffectHandle(&handle2, SpawnEffect(&character->mAccessMap->mEffectMgr, 0x7e, character, &emitPos,
                                                       NULL, &emitOffset, 0xffff, 0, 0, 6));
                 character->mCondition4Effect.mEmitter = handle2.mEmitter;
-                character->mCondition4Effect.mUnk_04 = handle2.mUnk_04;
+                character->mCondition4Effect.mSerial = handle2.mSerial;
             }
         } else {
             SetEffectOffset(&character->mCondition4Effect, character->GetEffectOffset());

@@ -25,14 +25,14 @@ struct Game {
     ~Game();
 
     /* 00000 */ SoundMgr *mSound;
-    /* 00004 */ HSN::Controller mUnk_04;
+    /* 00004 */ HSN::Controller mController;
     /* 0000c */ InputMgr mInputMgr;
     /* 000cc */ ModeMgr mModeMgr;
-    /* 146d8 */ void *mUnk_146d8;
+    /* 146d8 */ void *mStreamSound;
     /* 146dc */ void (*mResetCallback)();
     /* 146e0 */ void *mUnk_146e0;
-    /* 146e4 */ u32 mUnk_146e4;
-    /* 146e8 */ u32 mUnk_146e8;
+    /* 146e4 */ u32 mSwapBuffersBit0;
+    /* 146e8 */ u32 mSwapBuffersBit1;
 };
 
 extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);

@@ -7,7 +7,7 @@
 void SetEffectUniformScaleBySerial(EffectMgr *manager, EffectHandle *handle, s32 scale) {
     EffectControl *effect;
     for (effect = manager->mActiveList; effect; effect = effect->mNextEffect) {
-        if (handle->mUnk_04 == effect->mSerial) {
+        if (handle->mSerial == effect->mSerial) {
             effect->mEffectScaleX = scale;
             effect->mEffectScaleY = scale;
             effect->mEffectScaleZ = scale;

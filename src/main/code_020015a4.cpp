@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-Game::Game() : mUnk_04(), mInputMgr(), mModeMgr() {
+Game::Game() : mController(), mInputMgr(), mModeMgr() {
     mResetCallback = NULL;
     u32 heapStart = (u32) AllocBlock(0x6df60);
     heapStart = heapStart + (0x40 - (heapStart & 0x3f));
@@ -25,9 +25,9 @@ Game::Game() : mUnk_04(), mInputMgr(), mModeMgr() {
     if (streamSound != NULL) {
         streamSound = InitStreamSound(streamSound);
     }
-    mUnk_146d8 = streamSound;
+    mStreamSound = streamSound;
     gModeMgr->ResetSoundGroups();
     CreateModeFactories(gModeMgr);
-    mUnk_146e4 = 1;
-    mUnk_146e8 = 0;
+    mSwapBuffersBit0 = 1;
+    mSwapBuffersBit1 = 0;
 }

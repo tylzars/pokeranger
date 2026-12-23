@@ -353,7 +353,7 @@ struct FieldPlayer {
     /* 018 */ s32 mUnk_18;
     union {
         /* 01c */ Map *mMap;
-        /* 01c */ MapSnatch *mUnk_1cC;
+        /* 01c */ MapSnatch *mMapSnatch;
     };
     /* 020 */ MapCamera *mCamera;
     /* 024 */ HSN::FgmHandle mFgmHandles[4];
@@ -363,7 +363,7 @@ struct FieldPlayer {
     /* 07c */ u8 mFadesOnExit;
     /* 07d */ u8 mMapExitKind;
     /* 07e */ u8 mExitFgmSequenceId;
-    /* 07f */ u8 mUnk_7f;
+    /* 07f */ u8 mCarryAwayRequested;
     /* 080 */ BgAnimCommand *mExitBgAnim;
     /* 084 */ s16 mExitKind;
     /* 086 */ s16 mNextArrivalKind;
@@ -484,7 +484,7 @@ struct FieldPlayer {
     /* 650 */ GameData *mSaveCommonData;
     union {
         /* 654 */ SaveData *mSaveData;
-        /* 654 */ SaveDataView *mUnk_654B;
+        /* 654 */ SaveDataView *mSaveDataView;
     };
     /* 658 */ u8 pad_658[0x4];
 };
@@ -832,11 +832,11 @@ public:
     /* bf98 */ s32 mMenuRequest;
     /* bf9c */ union {
         s32 mMenuRequestSpecies;
-        u16 mUnk_bf9cB[2];
+        u16 mMenuRequestPos[2];
     };
     /* bfa0 */ union {
         s32 mMenuRequestNoInKind;
-        u8 mUnk_bfa0B;
+        u8 mMenuRequestPokeIconOnly;
     };
     /* bfa4 */ FieldPlayer *mPlayers[1];
     /* bfa8 */ MenuMgr *mMenuMgr;

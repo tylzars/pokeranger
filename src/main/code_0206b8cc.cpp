@@ -6,7 +6,7 @@
 void SetEffectPosBySerial(EffectMgr *manager, EffectHandle *handle, Vec3 *pos) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mSerial) {
+        if (handle->mSerial == effect->mSerial) {
             SetBillboardPosition(*effect, *pos);
         }
         effect = effect->mNextEffect;

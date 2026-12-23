@@ -94,11 +94,11 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, int value, Vec3 *offset, V
     if (offset != NULL) {
         SpawnKindFlagOffsetEffect(&offsetHandle, this, value, &position, &velocity, offset, 0xffff);
         handle->mEmitter = offsetHandle.mEmitter;
-        handle->mUnk_04 = offsetHandle.mUnk_04;
+        handle->mSerial = offsetHandle.mSerial;
     } else {
         SpawnKindFlagEffect(&plainHandle, this, value, &position, &velocity, 0xffff);
         handle->mEmitter = plainHandle.mEmitter;
-        handle->mUnk_04 = plainHandle.mUnk_04;
+        handle->mSerial = plainHandle.mSerial;
     }
     mEffectStrength = 0;
     if (GetNoInKind() == 209) {

@@ -510,7 +510,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
                 PlaySpeciesStreamSound();
                 facing = GetFacing();
                 effect.mEmitter = 0;
-                effect.mUnk_04 = 0;
+                effect.mSerial = 0;
                 SpawnRecordEffect(&effect, facing, 0, 0);
                 facing++;
                 if (facing >= 4) {
@@ -694,7 +694,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
         case 3:
             if (mStateTimer == 0) {
                 recordEffect.mEmitter = 0;
-                recordEffect.mUnk_04 = 0;
+                recordEffect.mSerial = 0;
                 SpawnRecordEffect(&recordEffect, GetFacing(), 0, 0);
                 mStep = 10;
             }
@@ -864,7 +864,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
             }
             SpawnKindFlagEffect(&effect, this, effectId, &facingPos, &direction, 0xffff);
             mRecordEffect.mEmitter = effect.mEmitter;
-            mRecordEffect.mUnk_04 = effect.mUnk_04;
+            mRecordEffect.mSerial = effect.mSerial;
             mStep = 1;
             break;
         case 1:
