@@ -457,7 +457,7 @@ struct PlayStatBytes {
 
 struct StoredPlayStats {
     union {
-        u32 mUnk_raw[0x13f];
+        u32 mWords[0x13f];
         struct {
             /* 0x000 */ u8 mIsWritten;
             /* 0x001 */ u8 pad_001[0x3];
@@ -529,20 +529,20 @@ struct StoredPartyMember {
 
 struct StoredParty {
     union {
-        u32 mUnk_raw[0x187];
+        u32 mWords[0x187];
         struct {
             /* 0x000 */ u8 mIsWritten;
             /* 0x001 */ u8 pad_001[0x1];
             /* 0x002 */ u16 mMemberCount;
             /* 0x004 */ u32 mPositionAndCameraGoal[6];
-            /* 0x01c */ StoredPartyMember mUnk_rows[24];
+            /* 0x01c */ StoredPartyMember mMembers[24];
         };
     };
 };
 
 struct StoredScriptFields {
     union {
-        u32 mUnk_raw[0xb];
+        u32 mWords[0xb];
         struct {
             /* 0x00 */ u8 mIsWritten;
             /* 0x01 */ u8 pad_01[0x3];
@@ -564,7 +564,7 @@ struct StoredScriptFields {
 
 struct StoredSoundSeqs {
     union {
-        u32 mUnk_raw[4];
+        u32 mWords[4];
         struct {
             /* 0x00 */ u8 mIsWritten;
             /* 0x01 */ u8 mMenuSaveEnabled;
@@ -578,7 +578,7 @@ struct StoredSoundSeqs {
 
 struct StoredMissionState {
     union {
-        u32 mUnk_raw[0x4a];
+        u32 mWords[0x4a];
         struct {
             /* 0x00 */ u8 mIsWritten;
             /* 0x01 */ u8 pad_01[0x3];
@@ -601,7 +601,7 @@ struct StoredMissionState {
 
 struct StoredMapObjectRecords {
     union {
-        u32 mUnk_raw[0x201];
+        u32 mWords[0x201];
         struct {
             /* 0x000 */ u8 mHasRecords;
             /* 0x001 */ u8 pad_001[0x3];
@@ -627,7 +627,7 @@ struct StoredMapCharacter {
 
 struct StoredMapState {
     union {
-        u32 mUnk_raw[0x4a3];
+        u32 mWords[0x4a3];
         struct {
             /* 0x0000 */ u8 mIsWritten;
             /* 0x0001 */ u8 mGrayTintOn;

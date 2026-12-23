@@ -1112,39 +1112,39 @@ void SaveParty(Party *party, SaveData *save) {
     for (i = 0; i < party->mMemberCount; i++) {
         SaveMemberState(&party->mMembers[i]);
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
-            save->mParty.mUnk_rows[i].mIsPlayer = 1;
-            save->mParty.mUnk_rows[i].mPlayerIndex = party->mMembers[i].mData.mRecord.mPlayer.mPlayerIndex;
-            save->mParty.mUnk_rows[i].mKind = party->mMembers[i].mData.mRecord.mPlayer.mPlayerKind;
-            save->mParty.mUnk_rows[i].mRideKind = party->mMembers[i].mData.mRecord.mPlayer.mRideKind;
-            save->mParty.mUnk_rows[i].mStatusValues = party->mMembers[i].mData.mRecord.mPlayer.mStatusValues;
-            save->mParty.mUnk_rows[i].mPlayerPosition = party->mMembers[i].mData.mRecord.mPlayer.mPosition;
-            save->mParty.mUnk_rows[i].mPlayerHeading = party->mMembers[i].mData.mRecord.mPlayer.mHeading;
+            save->mParty.mMembers[i].mIsPlayer = 1;
+            save->mParty.mMembers[i].mPlayerIndex = party->mMembers[i].mData.mRecord.mPlayer.mPlayerIndex;
+            save->mParty.mMembers[i].mKind = party->mMembers[i].mData.mRecord.mPlayer.mPlayerKind;
+            save->mParty.mMembers[i].mRideKind = party->mMembers[i].mData.mRecord.mPlayer.mRideKind;
+            save->mParty.mMembers[i].mStatusValues = party->mMembers[i].mData.mRecord.mPlayer.mStatusValues;
+            save->mParty.mMembers[i].mPlayerPosition = party->mMembers[i].mData.mRecord.mPlayer.mPosition;
+            save->mParty.mMembers[i].mPlayerHeading = party->mMembers[i].mData.mRecord.mPlayer.mHeading;
             EnumInt x = (EnumInt) party->mMembers[i].mData.mRecord.mPlayer.mIds.mPlayerType;
             u32 y = party->mMembers[i].mData.mRecord.mPlayer.mIds.mSpawnId;
-            save->mParty.mUnk_rows[i].mPlayerType = x;
-            save->mParty.mUnk_rows[i].mPlayerSpawnId = y;
+            save->mParty.mMembers[i].mPlayerType = x;
+            save->mParty.mMembers[i].mPlayerSpawnId = y;
         } else if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
-            save->mParty.mUnk_rows[i].mIsPlayer = 0;
-            save->mParty.mUnk_rows[i].mSpecies = party->mMembers[i].mData.mRecord.mPokemon.mSpecies;
-            save->mParty.mUnk_rows[i].mKind = party->mMembers[i].mData.mRecord.mPokemon.mKind;
-            save->mParty.mUnk_rows[i].mPokemonFlags = party->mMembers[i].mData.mRecord.mPokemon.mPokemonFlags;
-            save->mParty.mUnk_rows[i].mPokemonPosition = party->mMembers[i].mData.mRecord.mPokemon.mPosition;
-            save->mParty.mUnk_rows[i].mPokemonHeading = party->mMembers[i].mData.mRecord.mPokemon.mHeading;
-            save->mParty.mUnk_rows[i].mUnk_20 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_1c;
-            save->mParty.mUnk_rows[i].mUnk_24 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_20;
-            save->mParty.mUnk_rows[i].mSpawnIds.mSpawnMapId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnMapId;
-            save->mParty.mUnk_rows[i].mSpawnIds.mSpawnId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnId;
-            save->mParty.mUnk_rows[i].mPokemonPlayerIndex.mPlayerIndex =
+            save->mParty.mMembers[i].mIsPlayer = 0;
+            save->mParty.mMembers[i].mSpecies = party->mMembers[i].mData.mRecord.mPokemon.mSpecies;
+            save->mParty.mMembers[i].mKind = party->mMembers[i].mData.mRecord.mPokemon.mKind;
+            save->mParty.mMembers[i].mPokemonFlags = party->mMembers[i].mData.mRecord.mPokemon.mPokemonFlags;
+            save->mParty.mMembers[i].mPokemonPosition = party->mMembers[i].mData.mRecord.mPokemon.mPosition;
+            save->mParty.mMembers[i].mPokemonHeading = party->mMembers[i].mData.mRecord.mPokemon.mHeading;
+            save->mParty.mMembers[i].mUnk_20 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_1c;
+            save->mParty.mMembers[i].mUnk_24 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_20;
+            save->mParty.mMembers[i].mSpawnIds.mSpawnMapId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnMapId;
+            save->mParty.mMembers[i].mSpawnIds.mSpawnId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnId;
+            save->mParty.mMembers[i].mPokemonPlayerIndex.mPlayerIndex =
                 party->mMembers[i].mData.mRecord.mPokemon.mPlayerIndex;
-            save->mParty.mUnk_rows[i].mPokemonPlayerIndex.mUnk_02 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a;
-            save->mParty.mUnk_rows[i].mUnk_30 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2c;
-            save->mParty.mUnk_rows[i].mRidden = party->mMembers[i].mData.mRidden;
-            save->mParty.mUnk_rows[i].mNotRemovable = party->mMembers[i].mData.mNotRemovable;
+            save->mParty.mMembers[i].mPokemonPlayerIndex.mUnk_02 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a;
+            save->mParty.mMembers[i].mUnk_30 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2c;
+            save->mParty.mMembers[i].mRidden = party->mMembers[i].mData.mRidden;
+            save->mParty.mMembers[i].mNotRemovable = party->mMembers[i].mData.mNotRemovable;
         }
-        save->mParty.mUnk_rows[i].mTalkScriptId = party->mMembers[i].mTalkScriptId;
-        save->mParty.mUnk_rows[i].mSpawnCharacterId = party->mMembers[i].mSpawnCharacterId;
-        save->mParty.mUnk_rows[i].mUnk_3c = party->mMembers[i].mUnk_10;
-        save->mParty.mUnk_rows[i].mRecalled = party->mMembers[i].mRecalled;
+        save->mParty.mMembers[i].mTalkScriptId = party->mMembers[i].mTalkScriptId;
+        save->mParty.mMembers[i].mSpawnCharacterId = party->mMembers[i].mSpawnCharacterId;
+        save->mParty.mMembers[i].mUnk_3c = party->mMembers[i].mUnk_10;
+        save->mParty.mMembers[i].mRecalled = party->mMembers[i].mRecalled;
     }
 }
 
@@ -1161,40 +1161,40 @@ void CopyPartyFromSaveData(Party *party, SaveData *save) {
     party->mCameraGoal.y = save->mParty.mPositionAndCameraGoal[4];
     party->mCameraGoal.z = save->mParty.mPositionAndCameraGoal[5];
     for (i = 0; i < party->mMemberCount; i++) {
-        if (save->mParty.mUnk_rows[i].mIsPlayer != 0) {
+        if (save->mParty.mMembers[i].mIsPlayer != 0) {
             party->mMembers[i].mKind = PARTY_MEMBER_PLAYER;
-            party->mMembers[i].mData.mRecord.mPlayer.mPlayerIndex = save->mParty.mUnk_rows[i].mPlayerIndex;
-            party->mMembers[i].mData.mRecord.mPlayer.mPlayerKind = save->mParty.mUnk_rows[i].mKind;
-            party->mMembers[i].mData.mRecord.mPlayer.mRideKind = save->mParty.mUnk_rows[i].mRideKind;
-            party->mMembers[i].mData.mRecord.mPlayer.mStatusValues = save->mParty.mUnk_rows[i].mStatusValues;
-            party->mMembers[i].mData.mRecord.mPlayer.mPosition = save->mParty.mUnk_rows[i].mPlayerPosition;
-            party->mMembers[i].mData.mRecord.mPlayer.mHeading = save->mParty.mUnk_rows[i].mPlayerHeading;
-            EnumInt x = (EnumInt) save->mParty.mUnk_rows[i].mPlayerType;
-            EnumInt y = (EnumInt) save->mParty.mUnk_rows[i].mPlayerSpawnId;
+            party->mMembers[i].mData.mRecord.mPlayer.mPlayerIndex = save->mParty.mMembers[i].mPlayerIndex;
+            party->mMembers[i].mData.mRecord.mPlayer.mPlayerKind = save->mParty.mMembers[i].mKind;
+            party->mMembers[i].mData.mRecord.mPlayer.mRideKind = save->mParty.mMembers[i].mRideKind;
+            party->mMembers[i].mData.mRecord.mPlayer.mStatusValues = save->mParty.mMembers[i].mStatusValues;
+            party->mMembers[i].mData.mRecord.mPlayer.mPosition = save->mParty.mMembers[i].mPlayerPosition;
+            party->mMembers[i].mData.mRecord.mPlayer.mHeading = save->mParty.mMembers[i].mPlayerHeading;
+            EnumInt x = (EnumInt) save->mParty.mMembers[i].mPlayerType;
+            EnumInt y = (EnumInt) save->mParty.mMembers[i].mPlayerSpawnId;
             party->mMembers[i].mData.mRecord.mPlayer.mIds.mPlayerType = x;
             party->mMembers[i].mData.mRecord.mPlayer.mIds.mSpawnId = y;
         } else {
             party->mMembers[i].mKind = PARTY_MEMBER_POKEMON;
-            party->mMembers[i].mData.mRecord.mPokemon.mSpecies = save->mParty.mUnk_rows[i].mSpecies;
-            party->mMembers[i].mData.mRecord.mPokemon.mKind = save->mParty.mUnk_rows[i].mKind;
-            party->mMembers[i].mData.mRecord.mPokemon.mPokemonFlags = save->mParty.mUnk_rows[i].mPokemonFlags;
-            party->mMembers[i].mData.mRecord.mPokemon.mPosition = save->mParty.mUnk_rows[i].mPokemonPosition;
-            party->mMembers[i].mData.mRecord.mPokemon.mHeading = save->mParty.mUnk_rows[i].mPokemonHeading;
-            party->mMembers[i].mData.mRecord.mPokemon.mUnk_1c = save->mParty.mUnk_rows[i].mUnk_20;
-            party->mMembers[i].mData.mRecord.mPokemon.mUnk_20 = save->mParty.mUnk_rows[i].mUnk_24;
-            party->mMembers[i].mData.mRecord.mPokemon.mSpawnMapId = save->mParty.mUnk_rows[i].mSpawnIds.mSpawnMapId;
-            party->mMembers[i].mData.mRecord.mPokemon.mSpawnId = save->mParty.mUnk_rows[i].mSpawnIds.mSpawnId;
+            party->mMembers[i].mData.mRecord.mPokemon.mSpecies = save->mParty.mMembers[i].mSpecies;
+            party->mMembers[i].mData.mRecord.mPokemon.mKind = save->mParty.mMembers[i].mKind;
+            party->mMembers[i].mData.mRecord.mPokemon.mPokemonFlags = save->mParty.mMembers[i].mPokemonFlags;
+            party->mMembers[i].mData.mRecord.mPokemon.mPosition = save->mParty.mMembers[i].mPokemonPosition;
+            party->mMembers[i].mData.mRecord.mPokemon.mHeading = save->mParty.mMembers[i].mPokemonHeading;
+            party->mMembers[i].mData.mRecord.mPokemon.mUnk_1c = save->mParty.mMembers[i].mUnk_20;
+            party->mMembers[i].mData.mRecord.mPokemon.mUnk_20 = save->mParty.mMembers[i].mUnk_24;
+            party->mMembers[i].mData.mRecord.mPokemon.mSpawnMapId = save->mParty.mMembers[i].mSpawnIds.mSpawnMapId;
+            party->mMembers[i].mData.mRecord.mPokemon.mSpawnId = save->mParty.mMembers[i].mSpawnIds.mSpawnId;
             party->mMembers[i].mData.mRecord.mPokemon.mPlayerIndex =
-                save->mParty.mUnk_rows[i].mPokemonPlayerIndex.mPlayerIndex;
-            party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a = save->mParty.mUnk_rows[i].mPokemonPlayerIndex.mUnk_02;
-            party->mMembers[i].mData.mRecord.mPokemon.mUnk_2c = save->mParty.mUnk_rows[i].mUnk_30;
-            party->mMembers[i].mData.mRidden = save->mParty.mUnk_rows[i].mRidden;
-            party->mMembers[i].mData.mNotRemovable = save->mParty.mUnk_rows[i].mNotRemovable;
+                save->mParty.mMembers[i].mPokemonPlayerIndex.mPlayerIndex;
+            party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a = save->mParty.mMembers[i].mPokemonPlayerIndex.mUnk_02;
+            party->mMembers[i].mData.mRecord.mPokemon.mUnk_2c = save->mParty.mMembers[i].mUnk_30;
+            party->mMembers[i].mData.mRidden = save->mParty.mMembers[i].mRidden;
+            party->mMembers[i].mData.mNotRemovable = save->mParty.mMembers[i].mNotRemovable;
         }
-        party->mMembers[i].mTalkScriptId = save->mParty.mUnk_rows[i].mTalkScriptId;
-        party->mMembers[i].mSpawnCharacterId = save->mParty.mUnk_rows[i].mSpawnCharacterId;
-        party->mMembers[i].mUnk_10 = save->mParty.mUnk_rows[i].mUnk_3c;
-        party->mMembers[i].mRecalled = save->mParty.mUnk_rows[i].mRecalled;
+        party->mMembers[i].mTalkScriptId = save->mParty.mMembers[i].mTalkScriptId;
+        party->mMembers[i].mSpawnCharacterId = save->mParty.mMembers[i].mSpawnCharacterId;
+        party->mMembers[i].mUnk_10 = save->mParty.mMembers[i].mUnk_3c;
+        party->mMembers[i].mRecalled = save->mParty.mMembers[i].mRecalled;
     }
 }
 
@@ -3341,34 +3341,34 @@ void GameData::SetupForMission(s32 missionId) {
     // The party is just the player and a partner; which partner depends on the chosen character.
     save->mParty.mIsWritten = 1;
     save->mParty.mMemberCount = 1;
-    save->mParty.mUnk_rows[0].mIsPlayer = 1;
-    save->mParty.mUnk_rows[0].mRecalled = 0;
-    save->mParty.mUnk_rows[0].mTalkScriptId = 0;
-    save->mParty.mUnk_rows[0].mSpawnCharacterId = 0;
-    save->mParty.mUnk_rows[0].mUnk_3c = 0;
-    save->mParty.mUnk_rows[0].mKind = 1;
-    save->mParty.mUnk_rows[0].mRideKind = 0;
+    save->mParty.mMembers[0].mIsPlayer = 1;
+    save->mParty.mMembers[0].mRecalled = 0;
+    save->mParty.mMembers[0].mTalkScriptId = 0;
+    save->mParty.mMembers[0].mSpawnCharacterId = 0;
+    save->mParty.mMembers[0].mUnk_3c = 0;
+    save->mParty.mMembers[0].mKind = 1;
+    save->mParty.mMembers[0].mRideKind = 0;
     __clear(blank.mStatusValues, 12);
-    save->mParty.mUnk_rows[0].mStatusValues.mValues[0] = blank.mStatusValues[0];
-    save->mParty.mUnk_rows[0].mStatusValues.mValues[1] = blank.mStatusValues[1];
-    save->mParty.mUnk_rows[0].mStatusValues.mValues[2] = blank.mStatusValues[2];
-    save->mParty.mUnk_rows[0].mStatusValues.mValues[3] = blank.mStatusValues[3];
-    save->mParty.mUnk_rows[0].mStatusValues.mValues[4] = blank.mStatusValues[4];
-    save->mParty.mUnk_rows[0].mStatusValues.mValues[5] = blank.mStatusValues[5];
-    save->mParty.mUnk_rows[0].mPlayerIndex = 0;
-    save->mParty.mUnk_rows[0].mPlayerPosition.mVec.x = blank.mPositionX;
-    save->mParty.mUnk_rows[0].mPlayerPosition.mVec.y = blank.mPositionY;
-    save->mParty.mUnk_rows[0].mPlayerPosition.mVec.z = blank.mPositionZ;
-    save->mParty.mUnk_rows[0].mPlayerHeading = 0;
-    save->mParty.mUnk_rows[0].mPlayerType = save->mPlayerKind == 0 ? 1 : 2;
+    save->mParty.mMembers[0].mStatusValues.mValues[0] = blank.mStatusValues[0];
+    save->mParty.mMembers[0].mStatusValues.mValues[1] = blank.mStatusValues[1];
+    save->mParty.mMembers[0].mStatusValues.mValues[2] = blank.mStatusValues[2];
+    save->mParty.mMembers[0].mStatusValues.mValues[3] = blank.mStatusValues[3];
+    save->mParty.mMembers[0].mStatusValues.mValues[4] = blank.mStatusValues[4];
+    save->mParty.mMembers[0].mStatusValues.mValues[5] = blank.mStatusValues[5];
+    save->mParty.mMembers[0].mPlayerIndex = 0;
+    save->mParty.mMembers[0].mPlayerPosition.mVec.x = blank.mPositionX;
+    save->mParty.mMembers[0].mPlayerPosition.mVec.y = blank.mPositionY;
+    save->mParty.mMembers[0].mPlayerPosition.mVec.z = blank.mPositionZ;
+    save->mParty.mMembers[0].mPlayerHeading = 0;
+    save->mParty.mMembers[0].mPlayerType = save->mPlayerKind == 0 ? 1 : 2;
     save->mParty.mMemberCount++;
-    save->mParty.mUnk_rows[1].mIsPlayer = 0;
-    save->mParty.mUnk_rows[1].mRecalled = 0;
-    save->mParty.mUnk_rows[1].mTalkScriptId = 0;
-    save->mParty.mUnk_rows[1].mSpawnCharacterId = SPAWN_CHARACTER_ID_PARTNER;
-    save->mParty.mUnk_rows[1].mUnk_3c = 0;
-    save->mParty.mUnk_rows[1].mRidden = 0;
-    save->mParty.mUnk_rows[1].mNotRemovable = 0;
+    save->mParty.mMembers[1].mIsPlayer = 0;
+    save->mParty.mMembers[1].mRecalled = 0;
+    save->mParty.mMembers[1].mTalkScriptId = 0;
+    save->mParty.mMembers[1].mSpawnCharacterId = SPAWN_CHARACTER_ID_PARTNER;
+    save->mParty.mMembers[1].mUnk_3c = 0;
+    save->mParty.mMembers[1].mRidden = 0;
+    save->mParty.mMembers[1].mNotRemovable = 0;
     {
         s32 species = 0;
         if (save->mPlayerKind == 0) {
@@ -3376,20 +3376,20 @@ void GameData::SetupForMission(s32 missionId) {
         } else if (save->mPlayerKind == 1) {
             species = SPECIES_PLUSLE_PARTNER;
         }
-        save->mParty.mUnk_rows[1].mSpecies = species;
+        save->mParty.mMembers[1].mSpecies = species;
     }
-    save->mParty.mUnk_rows[1].mKind = 1;
-    save->mParty.mUnk_rows[1].mPokemonFlags = 0;
-    save->mParty.mUnk_rows[1].mPokemonPosition.mVec.x = blank.mPositionX;
-    save->mParty.mUnk_rows[1].mPokemonPosition.mVec.y = blank.mPositionY;
-    save->mParty.mUnk_rows[1].mPokemonPosition.mVec.z = blank.mPositionZ;
-    save->mParty.mUnk_rows[1].mPokemonHeading = 0;
-    save->mParty.mUnk_rows[1].mUnk_20 = 0;
-    save->mParty.mUnk_rows[1].mUnk_24 = 0;
-    save->mParty.mUnk_rows[1].mSpawnIds.mSpawnMapId = -1;
-    save->mParty.mUnk_rows[1].mSpawnIds.mSpawnId = -1;
-    save->mParty.mUnk_rows[1].mPokemonPlayerIndex.mPlayerIndex = 0;
-    save->mParty.mUnk_rows[1].mUnk_30 = 0;
+    save->mParty.mMembers[1].mKind = 1;
+    save->mParty.mMembers[1].mPokemonFlags = 0;
+    save->mParty.mMembers[1].mPokemonPosition.mVec.x = blank.mPositionX;
+    save->mParty.mMembers[1].mPokemonPosition.mVec.y = blank.mPositionY;
+    save->mParty.mMembers[1].mPokemonPosition.mVec.z = blank.mPositionZ;
+    save->mParty.mMembers[1].mPokemonHeading = 0;
+    save->mParty.mMembers[1].mUnk_20 = 0;
+    save->mParty.mMembers[1].mUnk_24 = 0;
+    save->mParty.mMembers[1].mSpawnIds.mSpawnMapId = -1;
+    save->mParty.mMembers[1].mSpawnIds.mSpawnId = -1;
+    save->mParty.mMembers[1].mPokemonPlayerIndex.mPlayerIndex = 0;
+    save->mParty.mMembers[1].mUnk_30 = 0;
     save->mMissionState.mIsWritten = 1;
     save->mMissionState.mMissionId = missionId;
     save->mMissionState.mMissionInfoIndex = 0;

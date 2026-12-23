@@ -24,7 +24,7 @@ BOOL IsPlayerControlDone(s32 playerIndex);
 void RunPlayerInCurve(s32 playerIndex, Vec3 *unusedPos);
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
 void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos);
-void WalkPlayerForward(s32 playerIndex);
+void WalkPlayerBack(s32 playerIndex);
 void SetPlayerProbeDisabled(s32 playerIndex, u8 disabled);
 void RunPlayerTo(s32 playerIndex, Vec3 *pos);
 void TurnPlayerTo(s32 playerIndex, Character *character);
@@ -497,7 +497,7 @@ s32 GetPokemonCountOverLimit(s32 playerIndex);
 void SetPartnerState107(s32 playerIndex);
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
 void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos);
-void WalkPlayerForward(s32 playerIndex);
+void WalkPlayerBack(s32 playerIndex);
 
 class MapMgr;
 struct Party;

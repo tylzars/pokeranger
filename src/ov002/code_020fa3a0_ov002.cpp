@@ -2318,7 +2318,7 @@ void SetPlayerProbeDisabled(s32 playerIndex, u8 disabled) {
     GetPlayerCharacter(&gGameData->mParties[playerIndex])->mDisabled = disabled;
 }
 
-void WalkPlayerForward(s32 playerIndex) {
+void WalkPlayerBack(s32 playerIndex) {
     Vec3 goal;
     Vec3 playerPos;
     s32 heading;
@@ -6317,7 +6317,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (IsMenuMgrChoiceOpen(gMenuMgr) != FALSE) {
                 break;
             }
-            WalkPlayerForward(fieldPlayer->mPlayerIndex);
+            WalkPlayerBack(fieldPlayer->mPlayerIndex);
             fieldPlayer->mState = FIELD_PLAYER_STATE_MAP_CHANGE_DECLINED;
             fieldPlayer->mStep = 60;
             break;
