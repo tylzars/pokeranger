@@ -4,183 +4,183 @@
 
 #pragma thumb off
 
-static inline Vec3 func_0200e164_inline(UnkStruct_02007bc4 *a) {
-    s32 c = a->vfunc_138();
-    s32 d;
-    if (c >= 0) {
-        d = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+static inline Vec3 GetPushHeadingVector(UnkStruct_02007bc4 *character) {
+    s32 heading = character->vfunc_138();
+    s32 sine;
+    if (heading >= 0) {
+        sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        d = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
-    Vec3 e;
-    e.x = -d;
-    e.y = 0;
-    if (c < 0) {
-        c = -c;
+    Vec3 direction;
+    direction.x = -sine;
+    direction.y = 0;
+    if (heading < 0) {
+        heading = -heading;
     }
-    e.z = -gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-    return e;
+    direction.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    return direction;
 }
 
-s32 UnkStruct_02007bc4::func_0200e164(s32 b) {
-    s32 r = 0;
-    switch (b) {
+s32 UnkStruct_02007bc4::func_0200e164(s32 state) {
+    s32 accepted = 0;
+    switch (state) {
         case 1:
             func_02010114();
-            r = 1;
+            accepted = 1;
             break;
         case 2:
             func_020100d8();
-            r = 1;
+            accepted = 1;
             break;
         case 41:
         case 42: {
-            Vec3 c = *vfunc_130();
+            Vec3 position = *vfunc_130();
             func_02011fb8();
-            if (b == 41) {
+            if (state == 41) {
                 func_0200fc48();
-            } else if (b == 42) {
+            } else if (state == 42) {
                 func_0200fc10();
             }
-            mUnk_384 = c.x;
-            mUnk_388 = c.y;
-            mUnk_38c = c.z;
-            c.y = 0;
-            mUnk_724 = c.x;
-            mUnk_728 = c.y;
-            mUnk_72c = c.z;
-            r = 1;
+            mUnk_384 = position.x;
+            mUnk_388 = position.y;
+            mUnk_38c = position.z;
+            position.y = 0;
+            mUnk_724 = position.x;
+            mUnk_728 = position.y;
+            mUnk_72c = position.z;
+            accepted = 1;
             break;
         }
         case 43:
         case 44:
         case 45: {
-            Vec3 c = *vfunc_130();
+            Vec3 position = *vfunc_130();
             func_0201194c();
             func_020140ac(this, 0x3244);
-            if (b == 43) {
+            if (state == 43) {
                 func_0200fbd8();
-            } else if (b == 44) {
+            } else if (state == 44) {
                 func_0200fba8();
-            } else if (b == 45) {
+            } else if (state == 45) {
                 func_0200fb60();
             }
-            mUnk_384 = c.x;
-            mUnk_388 = c.y;
-            mUnk_38c = c.z;
-            c.y = 0;
-            mUnk_724 = c.x;
-            mUnk_728 = c.y;
-            mUnk_72c = c.z;
-            r = 1;
+            mUnk_384 = position.x;
+            mUnk_388 = position.y;
+            mUnk_38c = position.z;
+            position.y = 0;
+            mUnk_724 = position.x;
+            mUnk_728 = position.y;
+            mUnk_72c = position.z;
+            accepted = 1;
             break;
         }
         case 46: {
-            Vec3 g1;
-            g1 = func_0200e164_inline(this);
-            ScaleVec(&g1, -((mUnk_62c->mUnk_a8 << 12) / 100));
-            g1.y = (mUnk_62c->mUnk_aa << 9) / 60;
-            func_0200f9dc(&g1, (mUnk_62c->mUnk_ac << 9) / 3600);
+            Vec3 push;
+            push = GetPushHeadingVector(this);
+            ScaleVec(&push, -((mUnk_62c->mUnk_a8 << 12) / 100));
+            push.y = (mUnk_62c->mUnk_aa << 9) / 60;
+            func_0200f9dc(&push, (mUnk_62c->mUnk_ac << 9) / 3600);
             mUnk_610 = 0;
-            r = 1;
+            accepted = 1;
             break;
         }
         case 49: {
-            Vec3 g2;
-            g2 = func_0200e164_inline(this);
-            ScaleVec(&g2, -((mUnk_62c->mUnk_9c << 12) / 100));
-            g2.y = (mUnk_62c->mUnk_9e << 9) / 60;
-            func_0200f6fc(&g2);
+            Vec3 push;
+            push = GetPushHeadingVector(this);
+            ScaleVec(&push, -((mUnk_62c->mUnk_9c << 12) / 100));
+            push.y = (mUnk_62c->mUnk_9e << 9) / 60;
+            func_0200f6fc(&push);
             mUnk_610 = 0;
-            r = 1;
+            accepted = 1;
             break;
         }
         case 48: {
-            Vec3 g3;
-            g3 = func_0200e164_inline(this);
-            ScaleVec(&g3, -((mUnk_62c->mUnk_90 << 12) / 100));
-            g3.y = (mUnk_62c->mUnk_92 << 9) / 60;
-            func_0200f7e0(&g3);
+            Vec3 push;
+            push = GetPushHeadingVector(this);
+            ScaleVec(&push, -((mUnk_62c->mUnk_90 << 12) / 100));
+            push.y = (mUnk_62c->mUnk_92 << 9) / 60;
+            func_0200f7e0(&push);
             mUnk_610 = 0;
-            r = 1;
+            accepted = 1;
             break;
         }
         case 50: {
-            Vec3 g4;
-            g4 = func_0200e164_inline(this);
-            ScaleVec(&g4, -409);
-            g4.y = 0x300;
-            func_0200f628(&g4);
+            Vec3 push;
+            push = GetPushHeadingVector(this);
+            ScaleVec(&push, -409);
+            push.y = 0x300;
+            func_0200f628(&push);
             mUnk_610 = 0;
-            r = 1;
+            accepted = 1;
             break;
         }
         case 52:
             EnterState52();
-            r = 1;
+            accepted = 1;
             break;
         case 53:
             EnterState53();
-            r = 1;
+            accepted = 1;
             break;
         case 54:
             EnterState54();
-            r = 1;
+            accepted = 1;
             break;
         case 55:
             EnterState55();
-            r = 1;
+            accepted = 1;
             break;
         case 56:
             EnterState56();
-            r = 1;
+            accepted = 1;
             break;
         case 57:
             EnterState57();
-            r = 1;
+            accepted = 1;
             break;
         case 58:
             EnterState58();
-            r = 1;
+            accepted = 1;
             break;
         case 61:
             EnterState61(this, 0, 0);
-            r = 1;
+            accepted = 1;
             break;
         case 60:
             EnterState60(this, vfunc_130(), 0, 0, 0);
-            r = 1;
+            accepted = 1;
             break;
         case 59:
             EnterState59();
-            r = 1;
+            accepted = 1;
             break;
         case 62:
             if (mUnk_5f0 != 13) {
                 EnterState62();
             }
-            r = 1;
+            accepted = 1;
             break;
         case 9:
             EnterState9();
-            r = 1;
+            accepted = 1;
             break;
         case 10:
             EnterState10();
-            r = 1;
+            accepted = 1;
             break;
         case 27:
             EnterState27();
-            r = 1;
+            accepted = 1;
             break;
         case 28:
             EnterState28();
-            r = 1;
+            accepted = 1;
             break;
         case 29:
             EnterState29();
-            r = 1;
+            accepted = 1;
             break;
     }
-    return r;
+    return accepted;
 }

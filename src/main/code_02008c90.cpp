@@ -467,7 +467,7 @@ void UnkStruct_02007bc4::func_020090d8() {
     s32 o;
     Vec3 *p;
     if (mUnk_48c == 2) {
-        func_0200cd7c(this);
+        UpdateNpcWallPass(this);
     }
     mUnk_612 = 0;
     if (func_02012ac0(this) != 0) {

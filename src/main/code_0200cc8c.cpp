@@ -15,32 +15,34 @@ void ModeMgr::func_v104(u8 a) {
     }
 }
 
-void func_0200cd34(Vec3 *a, Vec3 *b) {
-    *a = *b;
+void CopyPlayerVelocity(Vec3 *dest, Vec3 *source) {
+    *dest = *source;
 }
 
-s32 func_0200cd28(Vec3 *a, Vec3 *b) {
-    return VEC_DotProduct(a, b);
+s32 GetPlayerVecDotProduct(Vec3 *left, Vec3 *right) {
+    return VEC_DotProduct(left, right);
 }
 
-void func_0200cd0c(Vec3 *a, Vec3 *b) {
-    *a = *b;
+void CopyPlayerMoveVec(Vec3 *dest, Vec3 *source) {
+    *dest = *source;
 }
 
-void func_0200ccdc(Vec3 *a, Vec3 *b, s32 c) {
-    *a = *ScaleVec(b, c);
+void SetScaledPlayerVec(Vec3 *dest, Vec3 *source, s32 scale) {
+    *dest = *ScaleVec(source, scale);
 }
 
-void func_0200ccac(Vec3 *a, Vec3 *b, Vec3 *c) {
-    *a = *SubtractFromVec(b, c);
+// dest = from - amount; from is changed as well.
+void SetPlayerVecDifference(Vec3 *dest, Vec3 *from, Vec3 *amount) {
+    *dest = *SubtractFromVec(from, amount);
 }
 
-s32 func_0200cca0(Vec3 *a) {
-    return VEC_Mag(a);
+s32 GetPlayerVecLength(Vec3 *vector) {
+    return VEC_Mag(vector);
 }
 
-void func_0200cc9c() {}
+void NopMapSpecialSlowDownScroll() {}
 
-Vec3 func_0200cc8c(void *a, Vec3 *b) {
-    return *b;
+// Tide point of a map that does not move it: the position itself.
+Vec3 GetUnchangedTidePoint(void *mapSpecial, Vec3 *position) {
+    return *position;
 }

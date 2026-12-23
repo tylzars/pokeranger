@@ -748,7 +748,7 @@ s32 Map::vfunc_3() {
     if (mUnk_1a31 != 0) {
         return r;
     }
-    func_02007b4c((Unk02003260G *) &mUnk_1920);
+    UpdateMapCharacters((Unk02003260G *) &mUnk_1920);
     func_02054598(mUnk_19dc);
     if (mUnk_19e0 != 0) {
         func_02054598(mUnk_19e0);
@@ -760,15 +760,15 @@ s32 Map::vfunc_3() {
     UpdateHitAreas(&mUnk_0798);
     UpdateCollisions(&gCollisionList);
     func_020657c4(&mUnk_1948);
-    func_02007b20((Unk02003260G *) &mUnk_1920);
+    MoveMapCharacters((Unk02003260G *) &mUnk_1920);
     UpdatePokemonMovement((PokemonList *) &mUnk_1924);
-    func_02007afc((Unk02003260G *) &mUnk_1920);
+    UpdateMapCharactersAfterMove((Unk02003260G *) &mUnk_1920);
     PlacePokemonSprites((PokemonList *) &mUnk_1924);
     return r;
 }
 
 void Map::vfunc_6() {
-    func_02007ad0((Unk02003260G *) &mUnk_1920);
+    AnimateMapCharacters((Unk02003260G *) &mUnk_1920);
     AnimatePokemonList((PokemonList *) &mUnk_1924);
     func_02090dc8(&mUnk_19a0);
     func_020afacc(&mUnk_19a4);
@@ -879,7 +879,7 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
         if (mUnk_1a2d == 0) {
             if (a->func_02053b5c(this) != 0) {
                 SetupShadowDraw(gShadowMgr);
-                func_02007a80((Unk02003260G *) &mUnk_1920);
+                DrawMapCharacterShadows((Unk02003260G *) &mUnk_1920);
                 DrawPokemonShadows((PokemonList *) &mUnk_1924);
                 func_02090d78(&mUnk_19a0);
                 DrawQueuedShadows(gShadowMgr);
@@ -887,7 +887,7 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
             }
         }
         if (a->func_02053b5c(this) != 0) {
-            func_02007aa4((Unk02003260G *) &mUnk_1920);
+            DrawMapCharacters((Unk02003260G *) &mUnk_1920);
             DrawPokemonList((PokemonList *) &mUnk_1924);
             func_02090d9c(&mUnk_19a0);
             func_020afaa8(&mUnk_19a4);
@@ -1242,15 +1242,15 @@ s32 func_0204fd08(Map *a, s32 b) {
     return 2;
 }
 
-Unk0200db4cA func_0204fcc8(Unk02040018E *a, s32 b) {
-    Unk0200db4cA v;
+TerrainStepEffects func_0204fcc8(Unk02040018E *a, s32 b) {
+    TerrainStepEffects v;
     Unk0204fc68A *r = func_0204fd28(a, b);
     if (r != 0) {
-        v.mUnk_00 = r->mUnk_02;
-        v.mUnk_02 = r->mUnk_04;
+        v.mFirstEffectId = r->mUnk_02;
+        v.mSecondEffectId = r->mUnk_04;
     } else {
-        v.mUnk_02 = 0;
-        v.mUnk_00 = 0;
+        v.mSecondEffectId = 0;
+        v.mFirstEffectId = 0;
     }
     return v;
 }

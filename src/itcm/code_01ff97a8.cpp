@@ -162,7 +162,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
     }
     if (f != 0) {
         if (IsEffectAlive(&a->mUnk_7e8) == 0) {
-            func_0200de44(&s, a, i, a->mUnk_750 != 0);
+            SpawnSurfaceEffect(&s, a, i, a->mUnk_750 != 0);
             a->mUnk_7e8.mUnk_00 = s.mUnk_00;
             a->mUnk_7e8.mUnk_04 = s.mUnk_04;
         }

@@ -4,11 +4,11 @@
 #include "main/code_02003e88.h"
 #include "main/code_020b132c.h"
 
-Vec3 func_0200cc8c(void *a, Vec3 *b);
-void func_0200cc9c();
-s32 func_0200cca0(Vec3 *a);
-void func_0200ccac(Vec3 *a, Vec3 *b, Vec3 *c);
-void func_0200ccdc(Vec3 *a, Vec3 *b, s32 c);
-void func_0200cd0c(Vec3 *a, Vec3 *b);
-s32 func_0200cd28(Vec3 *a, Vec3 *b);
-void func_0200cd34(Vec3 *a, Vec3 *b);
+Vec3 GetUnchangedTidePoint(void *mapSpecial, Vec3 *position);
+void NopMapSpecialSlowDownScroll();
+s32 GetPlayerVecLength(Vec3 *vector);
+void SetPlayerVecDifference(Vec3 *dest, Vec3 *from, Vec3 *amount);
+void SetScaledPlayerVec(Vec3 *dest, Vec3 *source, s32 scale);
+void CopyPlayerMoveVec(Vec3 *dest, Vec3 *source);
+s32 GetPlayerVecDotProduct(Vec3 *left, Vec3 *right);
+void CopyPlayerVelocity(Vec3 *dest, Vec3 *source);

@@ -17,12 +17,12 @@
 #include "code_020c1b28.h"
 #include "main/code_02057214.h"
 
-struct Unk0200db4cA {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
+struct TerrainStepEffects {
+    /* 0x00 */ u16 mFirstEffectId;
+    /* 0x02 */ u16 mSecondEffectId;
 };
 
-s32 func_0200db4c(Unk02003260A *a, s32 b);
-void func_0200de44(Unk0206a318C *a, UnkStruct_02007bc4 *b, s32 c, s32 d);
-void func_0200ded4(Unk02040018E *a, Vec3 *b);
-void func_0200ded8(Unk02040018E *a, Vec3 *b, s32 c);
+s32 IsNotPlayingNumber(Unk02003260A *handle, s32 number);
+void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32 height, s32 isRiding);
+void NopSpawnLandingEffects(Unk02040018E *map, Vec3 *position);
+void SpawnStepEffects(Unk02040018E *map, Vec3 *position, s32 heading);

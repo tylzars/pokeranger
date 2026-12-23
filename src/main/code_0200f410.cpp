@@ -597,7 +597,7 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
         }
         a->mUnk_61c = 0;
         a->mUnk_65c = 0;
-        a->func_0200dc84();
+        a->ClearVelocity();
         a->mUnk_620 = a->mUnk_624 = a->mUnk_628 = 0;
         a->mUnk_670 = a->mUnk_674 = a->mUnk_678 = 0;
         func_020140ac(a, b->mUnk_24);
@@ -1131,7 +1131,7 @@ s32 UnkStruct_02007bc4::func_02011c64() {
         return 0;
     }
     mUnk_65c = 0;
-    func_0200dc84();
+    ClearVelocity();
     mUnk_384 = mUnk_724;
     mUnk_388 = mUnk_728;
     mUnk_38c = mUnk_72c;

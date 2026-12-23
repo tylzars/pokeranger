@@ -4,12 +4,13 @@
 
 #pragma thumb off
 
-void UnkStruct_02007bc4::func_0200d140() {
-    u8 e;
-    s32 c;
+// Picks what an NPC can hit; its collision is on only while it is nearly still and in no party.
+void UnkStruct_02007bc4::UpdateNpcCollision() {
+    u8 wasEnabled;
+    s32 enable;
     s32 d;
-    Vec3 v;
-    Vec3 w;
+    Vec3 movement;
+    Vec3 current;
     if (mUnk_48c == 2) {
         if (mUnk_418 & 0x80000) {
             mUnk_2bc[1] = 1;
@@ -17,26 +18,26 @@ void UnkStruct_02007bc4::func_0200d140() {
             mUnk_2bc[1] = 32;
         }
         if (mUnk_2bf & 1) {
-            e = 1;
+            wasEnabled = 1;
         } else {
-            e = 0;
+            wasEnabled = 0;
         }
         if (mUnk_418 & 0x40000000) {
-            c = 0;
+            enable = 0;
         } else if (vfunc_18c() != 255) {
-            c = 0;
+            enable = 0;
         } else {
-            Vec3 *q = &mUnk_390;
-            v = *q;
-            w = *vfunc_130();
-            SubtractFromVec(&v, &w);
-            c = GetVecLengthXZ(&v) < 512;
+            Vec3 *lastPosition = &mUnk_390;
+            movement = *lastPosition;
+            current = *vfunc_130();
+            SubtractFromVec(&movement, &current);
+            enable = GetVecLengthXZ(&movement) < 512;
         }
-        if (c != 0) {
-            if (e == 0 && mUnk_464 == 0) {
+        if (enable != 0) {
+            if (wasEnabled == 0 && mUnk_464 == 0) {
                 mUnk_2bf = mUnk_2bf | 1;
             }
-        } else if (e != 0) {
+        } else if (wasEnabled != 0) {
             mUnk_2bf = mUnk_2bf & ~1;
         }
     }
@@ -54,11 +55,11 @@ void UnkStruct_02007bc4::func_0200cedc() {
     s32 x;
     s32 y;
     if (mUnk_750 == 4) {
-        func_02005530(this, 0);
+        func_02005530(this, FALSE);
     }
     if (mUnk_48c == 1) {
-        s32 r = vfunc_18c();
-        if (r == 0) {
+        s32 memberIndex = vfunc_18c();
+        if (memberIndex == 0) {
             if (mUnk_750 == 4) {
                 y = 0;
                 x = 0;
@@ -81,24 +82,24 @@ void UnkStruct_02007bc4::func_0200cedc() {
             }
             mUnk_3fc = x;
             mUnk_400 = y;
-        } else if (r == -1) {
+        } else if (memberIndex == -1) {
             mUnk_3fc = 0;
             mUnk_400 = 0;
         } else {
-            func_0201417c(((PlayerPad *) &mUnk_490), this, mUnk_558, r);
+            func_0201417c(((PlayerPad *) &mUnk_490), this, mUnk_558, memberIndex);
             mUnk_3fc = ((PlayerPad *) &mUnk_490)->func_v3();
             mUnk_400 = ((PlayerPad *) &mUnk_490)->func_v4();
         }
     } else if (mUnk_48c == 2 && mUnk_558 != -1) {
-        s32 r = vfunc_18c();
-        if (r == 0) {
+        s32 memberIndex = vfunc_18c();
+        if (memberIndex == 0) {
             mUnk_3fc = 0;
             mUnk_400 = 0;
-        } else if (r == -1) {
+        } else if (memberIndex == -1) {
             mUnk_3fc = 0;
             mUnk_400 = 0;
         } else {
-            func_0201417c(((PlayerPad *) &mUnk_490), this, mUnk_558, r);
+            func_0201417c(((PlayerPad *) &mUnk_490), this, mUnk_558, memberIndex);
             mUnk_3fc = ((PlayerPad *) &mUnk_490)->func_v3();
             mUnk_400 = ((PlayerPad *) &mUnk_490)->func_v4();
         }
@@ -109,45 +110,46 @@ void UnkStruct_02007bc4::func_0200cedc() {
     }
 }
 
-void func_0200cd7c(UnkStruct_02007bc4 *a) {
-    Vec3 v;
-    Vec3 w;
-    if (a->vfunc_18c() != 255 && a->mUnk_48c == 2) {
-        if (a->mUnk_564 == 0) {
-            u8 c = a->mUnk_612;
-            v = *a->vfunc_130();
-            Vec3 *q = &a->mUnk_390;
-            w = *q;
-            SubtractFromVec(&v, &w);
-            if (GetVecLengthXZ(&v) > 1024) {
-                c = 0;
+// An NPC in the party that stays blocked for over 60 frames passes walls until the spot is free.
+void UpdateNpcWallPass(UnkStruct_02007bc4 *npc) {
+    Vec3 movement;
+    Vec3 last;
+    if (npc->vfunc_18c() != 255 && npc->mUnk_48c == 2) {
+        if (npc->mUnk_564 == 0) {
+            u8 blocked = npc->mUnk_612;
+            movement = *npc->vfunc_130();
+            Vec3 *lastPosition = &npc->mUnk_390;
+            last = *lastPosition;
+            SubtractFromVec(&movement, &last);
+            if (GetVecLengthXZ(&movement) > 1024) {
+                blocked = 0;
             }
-            if (c != 0) {
-                if (a->mUnk_566 != 0) {
-                    a->mUnk_565 = a->mUnk_565 + 1;
+            if (blocked != 0) {
+                if (npc->mUnk_566 != 0) {
+                    npc->mUnk_565 = npc->mUnk_565 + 1;
                 }
-                a->mUnk_566 = 5;
-                if (a->mUnk_565 > 60) {
-                    a->mUnk_564 = 1;
-                    a->mUnk_566 = 10;
+                npc->mUnk_566 = 5;
+                if (npc->mUnk_565 > 60) {
+                    npc->mUnk_564 = TRUE;
+                    npc->mUnk_566 = 10;
                 }
-            } else if (a->mUnk_566 != 0) {
-                a->mUnk_566 = a->mUnk_566 - 1;
-                if (a->mUnk_566 == 0) {
-                    a->mUnk_565 = 0;
+            } else if (npc->mUnk_566 != 0) {
+                npc->mUnk_566 = npc->mUnk_566 - 1;
+                if (npc->mUnk_566 == 0) {
+                    npc->mUnk_565 = 0;
                 }
             }
         } else {
-            if (a->mUnk_566 != 0) {
-                a->mUnk_566 = a->mUnk_566 - 1;
+            if (npc->mUnk_566 != 0) {
+                npc->mUnk_566 = npc->mUnk_566 - 1;
             }
-            if (a->mUnk_566 == 0) {
-                if (IsProbeAreaFree(&a->mUnk_2fc, a->vfunc_130()) != 0) {
-                    a->mUnk_564 = 0;
-                    a->mUnk_565 = 0;
-                    a->mUnk_566 = 0;
+            if (npc->mUnk_566 == 0) {
+                if (IsProbeAreaFree(&npc->mUnk_2fc, npc->vfunc_130()) != 0) {
+                    npc->mUnk_564 = FALSE;
+                    npc->mUnk_565 = 0;
+                    npc->mUnk_566 = 0;
                 } else {
-                    a->mUnk_566 = 10;
+                    npc->mUnk_566 = 10;
                 }
             }
         }

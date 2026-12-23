@@ -13,5 +13,5 @@
 #include "main/code_0205a898.h"
 #include "main/code_02058084.h"
 
-void EnterState61(UnkStruct_02007bc4 *self, s32 b, s32 c);
-void EnterState60(UnkStruct_02007bc4 *self, Vec3 *goal, s32 c, s32 d, s32 e);
+void EnterState61(UnkStruct_02007bc4 *self, s32 startDelay, s32 endDelay);
+void EnterState60(UnkStruct_02007bc4 *self, Vec3 *goal, s32 riseHeight, s32 startDelay, s32 hideDelay);

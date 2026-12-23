@@ -4335,7 +4335,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 {
                     UnkStruct_02007bc4 *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), 0);
                     UnkStruct_02007bc4 *q;
-                    p->func_02008940();
+                    p->HoldInState12();
                     if (IsCharacterHandleValid(&a->mUnk_88B) != 0) {
                         q = (UnkStruct_02007bc4 *) a->mUnk_88B.mUnk_00;
                     } else {
@@ -5943,7 +5943,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 Vec3 *v = p->vfunc_130();
                 func_ov002_02108994(a->mUnk_0c, *v, 1, 0);
             }
-            p->func_02008940();
+            p->HoldInState12();
             if (IsCharacterHandleValid(&a->mUnk_5f8B) != 0) {
                 q = (UnkStruct_02007bc4 *) a->mUnk_5f8B.mUnk_00;
             } else {
@@ -5964,7 +5964,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         }
         case 53:
         case 68:
-            if (GetMemberCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex], 0)->func_0200889c() == 0) {
+            if (GetMemberCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex], 0)->IsStateHoldOver() == 0) {
                 break;
             }
             a->mUnk_7f = 0;

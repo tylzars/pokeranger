@@ -18,14 +18,14 @@
 
 s32 UnkStruct_02007bc4::func_02008878() {
     mUnk_65c = 0;
-    func_0200dc84();
+    ClearVelocity();
     EnterState17();
     return 1;
 }
 
 s32 UnkStruct_02007bc4::func_02008744(Vec3 *param_1) {
     mUnk_65c = 0;
-    func_0200dc84();
+    ClearVelocity();
     Vec3 a;
     a.x = param_1->x;
     a.y = param_1->y;
@@ -80,7 +80,7 @@ s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
         param_1->mUnk_2bf &= ~0x20;
     }
     mUnk_65c = 0;
-    func_0200dc84();
+    ClearVelocity();
     s32 q;
     if (mUnk_68c.mAngle > 0) {
         q = 0x25b3;

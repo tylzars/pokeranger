@@ -7,6 +7,20 @@
 struct HitArea;
 struct Unk02007048B;
 
+// Motion numbers of the player.
+#define PLAYER_MOTION_STAND 1
+#define PLAYER_MOTION_WALK 3
+#define PLAYER_MOTION_RUN 4
+#define PLAYER_MOTION_DAMAGE 5
+#define PLAYER_MOTION_FALL 6
+#define PLAYER_MOTION_FLY 7
+#define PLAYER_MOTION_LADDER 8
+#define PLAYER_MOTION_LANDING 11
+#define PLAYER_MOTION_RIDE_WALK 15
+#define PLAYER_MOTION_SLEEP 17
+#define PLAYER_MOTION_POSE 18
+#define PLAYER_MOTION_CATCH 22
+#define PLAYER_MOTION_HOVER 23
 class UnkStruct_02007bc4;
 
 class UnkStruct_B {
@@ -72,37 +86,37 @@ public:
     s32 func_02008618(Unk02003260A *param_1);
     s32 func_02008744(Vec3 *param_1);
     s32 func_02008878();
-    s32 func_0200889c();
+    BOOL IsStateHoldOver();
     s32 func_020088c0(Unk02003260A *a);
     s32 func_020088f4();
     s32 func_02008918();
-    s32 func_02008940();
+    s32 HoldInState12();
     s32 func_02008968(s32 a);
-    s32 func_02008a48(s32 a, s32 b, s32 c, u8 d);
-    s32 func_02008a7c();
-    s32 func_02008a84(s32 a, s32 b, s32 c, s32 d);
-    s32 func_02008ab8();
+    s32 RequestIndexedMapChange(s32 a, s32 b, s32 c, u8 d);
+    s32 NopModeBaseIndexedMapChange();
+    s32 RequestMapChangeWithArrival(s32 a, s32 b, s32 c, s32 d);
+    s32 NopModeBaseMapChangeWithArrival();
     s32 func_02008ac0();
-    void func_02008ae4();
+    void CollideWithHitAreas();
     void func_02004204(s32 b);
     void func_02004ed4(s32 b);
     void func_02004fb0(s32 b);
     void func_02004fdc(s32 b);
     s32 func_020051a8();
     void func_0200cedc();
-    void func_0200d140();
+    void UpdateNpcCollision();
     void UpdateSounds();
-    void func_0200db74();
-    void func_0200dbf4();
-    void func_0200dc0c();
-    s32 func_0200dc54(s32 b);
-    void func_0200dc84();
-    s32 func_0200dd00();
-    void func_0200dd6c();
-    s32 func_0200dd70(s32 *b);
-    void func_0200e0d8();
-    void func_0200e108();
-    void func_0200e114();
+    void UpdateStatusTimers();
+    void StopSlowTimer();
+    void StopCondition4Timer();
+    s32 GetStepFgm(s32 b);
+    void ClearVelocity();
+    s32 IsAtScreenEdgeOrHit();
+    void NopPlayerRide();
+    BOOL TryGetCameraMoveHeading(s32 *b);
+    void UpdateHoldTimer();
+    void ClearToonShaded();
+    void UpdateNoHitTimers();
     s32 func_0200e164(s32 b);
     s32 EnterState32();
     void EnterState29();

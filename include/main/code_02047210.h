@@ -999,7 +999,7 @@ void func_0204fad4(Map *a, s32 b, s32 c, s32 d);
 void func_0204fb34(Map *a, s32 b, s32 c, s32 d);
 void func_0204fbb4(Map *a, Unk020519ccI *b);
 
-struct Unk0200db4cA;
+struct TerrainStepEffects;
 
 struct Unk0204fc68A {
     /* 00 */ u16 mUnk_00;
@@ -1011,7 +1011,7 @@ struct Unk0204fc68A {
 
 s32 func_0204fc68(Unk02040018E *a, s32 b);
 u16 func_0204fca8(void *a, u32 b);
-Unk0200db4cA func_0204fcc8(Unk02040018E *a, s32 b);
+TerrainStepEffects func_0204fcc8(Unk02040018E *a, s32 b);
 s32 func_0204fd08(Map *a, s32 b);
 Unk0204fc68A *func_0204fd28(void *a, u32 b);
 Vec3 func_0204fd64(Unk02040018E *a);

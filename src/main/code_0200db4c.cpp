@@ -7,108 +7,115 @@
 
 #pragma thumb off
 
-inline void func_0200dd70_inline(Vec3 *q, UnkStruct_02007bc4 *a) {
-    Vec3 w;
-    w.x = a->mUnk_7f0;
-    w.y = a->mUnk_7f4;
-    w.z = a->mUnk_7f8;
-    SubtractFromVec(q, &w);
+inline void SubtractStoredLookAt(Vec3 *vector, UnkStruct_02007bc4 *character) {
+    Vec3 lookAt;
+    lookAt.x = character->mUnk_7f0;
+    lookAt.y = character->mUnk_7f4;
+    lookAt.z = character->mUnk_7f8;
+    SubtractFromVec(vector, &lookAt);
 }
 
-static inline Vec3 func_0200ded8_inline(s32 c) {
-    s32 d;
-    if (c >= 0) {
-        d = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+static inline Vec3 GetStepHeadingVector(s32 heading) {
+    s32 sine;
+    if (heading >= 0) {
+        sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        d = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
-    Vec3 e;
-    e.x = -d;
-    e.y = 0;
-    if (c < 0) {
-        c = -c;
+    Vec3 direction;
+    direction.x = -sine;
+    direction.y = 0;
+    if (heading < 0) {
+        heading = -heading;
     }
-    e.z = -gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-    return e;
+    direction.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    return direction;
 }
 
-void UnkStruct_02007bc4::func_0200e114() {
+void UnkStruct_02007bc4::UpdateNoHitTimers() {
     if (mUnk_618 != 0) {
-        mUnk_615 = 1;
+        mUnk_615 = TRUE;
         if (mUnk_616 == 0) {
             mUnk_618 = mUnk_618 - 1;
         }
     } else {
-        mUnk_615 = 0;
+        mUnk_615 = FALSE;
     }
     if (mUnk_61a != 0) {
         mUnk_61a = mUnk_61a - 1;
     }
 }
 
-void UnkStruct_02007bc4::func_0200e108() {
+void UnkStruct_02007bc4::ClearToonShaded() {
     mUnk_614 = 0;
 }
 
-void UnkStruct_02007bc4::func_0200e0d8() {
+// Counts down the hold timer; the rest of the character's update is skipped while it runs.
+void UnkStruct_02007bc4::UpdateHoldTimer() {
     if (mUnk_610 != 0) {
-        mUnk_60e = 1;
+        mUnk_60e = TRUE;
         mUnk_610 = mUnk_610 - 1;
     } else {
-        mUnk_60e = 0;
+        mUnk_60e = FALSE;
     }
 }
 
-void func_0200ded8(Unk02040018E *a, Vec3 *b, s32 c) {
-    Unk0200db4cA u = func_0204fcc8(a, GetMapTerrainAt(b));
-    if (u.mUnk_00 != 0 || u.mUnk_02 != 0) {
-        Vec3 p = *b;
-        Vec3 q;
-        Vec3 v = func_0200ded8_inline(c);
-        q = v;
-        Unk0206a318C r;
-        Unk0206a318C s;
-        ScaleVec(&q, -256);
-        if (u.mUnk_00 != 0) {
-            SetEffectHandle(&r, SpawnEffect(&a->mUnk_19b0, u.mUnk_00, 0, &p, &q, 0, 0xffff, 0, 0, 6));
+// Spawns the two step effects of the terrain, thrown back from the heading.
+void SpawnStepEffects(Unk02040018E *map, Vec3 *position, s32 heading) {
+    TerrainStepEffects effects = func_0204fcc8(map, GetMapTerrainAt(position));
+    if (effects.mFirstEffectId != 0 || effects.mSecondEffectId != 0) {
+        Vec3 start = *position;
+        Vec3 velocity;
+        Vec3 forward = GetStepHeadingVector(heading);
+        velocity = forward;
+        Unk0206a318C first;
+        Unk0206a318C second;
+        ScaleVec(&velocity, -256);
+        if (effects.mFirstEffectId != 0) {
+            SetEffectHandle(
+                &first, SpawnEffect(&map->mUnk_19b0, effects.mFirstEffectId, 0, &start, &velocity, 0, 0xffff, 0, 0, 6));
         }
-        if (u.mUnk_02 != 0) {
-            SetEffectHandle(&s, SpawnEffect(&a->mUnk_19b0, u.mUnk_02, 0, &p, &q, 0, 0xffff, 0, 0, 6));
+        if (effects.mSecondEffectId != 0) {
+            SetEffectHandle(&second, SpawnEffect(&map->mUnk_19b0, effects.mSecondEffectId, 0, &start, &velocity, 0,
+                                                 0xffff, 0, 0, 6));
         }
     }
 }
 
-void func_0200ded4(Unk02040018E *a, Vec3 *b) {}
+void NopSpawnLandingEffects(Unk02040018E *map, Vec3 *position) {}
 
-void func_0200de44(Unk0206a318C *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
-    Unk02040018E *e = b->mUnk_2f8;
-    Vec3 v;
-    SetVec(&v, 0, c << 9, 1);
-    SetEffectHandle(
-        a, SpawnEffect(&e->mUnk_19b0, func_0204fc68(e, d), (UnkStruct_020346f0 *) b, 0, 0, &v, 0xffff, 0, 0, 6));
+// Spawns the surface effect of the terrain under a character.
+void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32 height, s32 isRiding) {
+    Unk02040018E *map = character->mUnk_2f8;
+    Vec3 offset;
+    SetVec(&offset, 0, height << 9, 1);
+    SetEffectHandle(handle, SpawnEffect(&map->mUnk_19b0, func_0204fc68(map, isRiding), (UnkStruct_020346f0 *) character,
+                                        0, 0, &offset, 0xffff, 0, 0, 6));
 }
 
-s32 UnkStruct_02007bc4::func_0200dd70(s32 *b) {
+// Heading of the camera movement since the stored look-at position; FALSE when there is none.
+BOOL UnkStruct_02007bc4::TryGetCameraMoveHeading(s32 *heading) {
     if (mUnk_7fc != 0) {
-        Vec3 q;
-        const Vec3 &r = func_02053dd0(data_020f18c8->vfunc_94(mUnk_558), (Unk02003260C *) mUnk_2f8);
-        q = r;
-        func_0200dd70_inline(&q, this);
-        if (GetVecLengthXZ(&q) > 0) {
-            q.y = 0;
-            NormalizeVec(&q);
-            *b = FX_Atan2(-q.x, -q.z);
-            return 1;
+        Vec3 movement;
+        const Vec3 &lookAt = func_02053dd0(data_020f18c8->vfunc_94(mUnk_558), (Unk02003260C *) mUnk_2f8);
+        movement = lookAt;
+        SubtractStoredLookAt(&movement, this);
+        if (GetVecLengthXZ(&movement) > 0) {
+            movement.y = 0;
+            NormalizeVec(&movement);
+            *heading = FX_Atan2(-movement.x, -movement.z);
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void UnkStruct_02007bc4::func_0200dd6c() {}
+void UnkStruct_02007bc4::NopPlayerRide() {}
 
-s32 UnkStruct_02007bc4::func_0200dd00() {
-    Unk02040018F u = GetMapScreenPosition(&mUnk_2f8, vfunc_130());
-    if (u.mUnk_00 < 8 || u.mUnk_04 < 8 || u.mUnk_00 > 248 || u.mUnk_04 > 184) {
+// TRUE near the screen edge or outside it, else whether the last move hit a wall.
+s32 UnkStruct_02007bc4::IsAtScreenEdgeOrHit() {
+    Unk02040018F screenPos = GetMapScreenPosition(&mUnk_2f8, vfunc_130());
+    if (screenPos.mUnk_00 < 8 || screenPos.mUnk_04 < 8 || screenPos.mUnk_00 > 248 || screenPos.mUnk_04 > 184) {
         return 1;
     }
     return mUnk_612;
@@ -123,22 +130,22 @@ s32 Player::func_02002524() {
     return 0;
 }
 
-void UnkStruct_02007bc4::func_0200dc84() {
+void UnkStruct_02007bc4::ClearVelocity() {
     mUnk_650.z = 0;
     mUnk_650.y = mUnk_650.z;
     mUnk_650.x = mUnk_650.y;
 }
 
-s32 UnkStruct_02007bc4::func_0200dc54(s32 b) {
-    s32 r = func_02056750(&mUnk_2f8, b);
+s32 UnkStruct_02007bc4::GetStepFgm(s32 terrain) {
+    s32 fgm = func_02056750(&mUnk_2f8, terrain);
     switch (mUnk_750) {
         case 1:
         case 2:
-            if (r != 0x40) {
-                r = 0x51;
+            if (fgm != 0x40) {
+                fgm = 0x51;
             }
     }
-    return r;
+    return fgm;
 }
 
 s32 Player::func_02005668() {
@@ -151,21 +158,21 @@ s32 Player::func_02005668() {
     return Character::func_02005668();
 }
 
-void UnkStruct_02007bc4::func_0200dc0c() {
+void UnkStruct_02007bc4::StopCondition4Timer() {
     mUnk_5fa = 0;
-    func_02004f14(this, 0);
+    func_02004f14(this, FALSE);
 }
 
-void UnkStruct_02007bc4::func_0200dbf4() {
+void UnkStruct_02007bc4::StopSlowTimer() {
     mUnk_5fc = 0;
-    func_02005008(this, 0);
+    func_02005008(this, FALSE);
 }
 
-void UnkStruct_02007bc4::func_0200db74() {
+void UnkStruct_02007bc4::UpdateStatusTimers() {
     if (mUnk_5fa != 0) {
         mUnk_5fa = mUnk_5fa - 1;
         if (mUnk_5fa == 0) {
-            func_0200dc0c();
+            StopCondition4Timer();
         } else if (mUnk_6e4 != 0) {
             mUnk_6e4 = mUnk_6e4 - 1;
         } else {
@@ -175,11 +182,11 @@ void UnkStruct_02007bc4::func_0200db74() {
     if (mUnk_5fc != 0) {
         mUnk_5fc = mUnk_5fc - 1;
         if (mUnk_5fc == 0) {
-            func_0200dbf4();
+            StopSlowTimer();
         }
     }
 }
 
-s32 func_0200db4c(Unk02003260A *a, s32 b) {
-    return a->vfunc_14(b) == 0;
+s32 IsNotPlayingNumber(Unk02003260A *handle, s32 number) {
+    return handle->vfunc_14(number) == 0;
 }

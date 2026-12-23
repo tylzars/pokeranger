@@ -99,27 +99,27 @@ void UnkStruct_02007bc4::UpdateSounds() {
             s32 frame = mUnk_68c.mFrameIndex << 12;
             s32 motion = mUnk_67c;
             s32 playRate = mUnk_68c.mPlayRate;
-            if (motion == 3) {
+            if (motion == PLAYER_MOTION_WALK) {
                 if (PassesFrame(prevFrame, frame, playRate, 0x9000) != 0 ||
                     PassesFrame(prevFrame, frame, playRate, 0x1d000) != 0) {
                     playStep = 1;
                 }
-            } else if (motion == 4) {
+            } else if (motion == PLAYER_MOTION_RUN) {
                 if (PassesFrame(prevFrame, frame, playRate, 0xc000) != 0 ||
                     PassesFrame(prevFrame, frame, playRate, 0x20000) != 0) {
                     playStep = 1;
                 }
-            } else if (motion == 15) {
+            } else if (motion == PLAYER_MOTION_RIDE_WALK) {
                 switch (*(s32 *) &mUnk_750) {
                     case 1:
                     case 2:
                         if (PassesFrame(prevFrame, frame, playRate, 0xa000) != 0 ||
                             PassesFrame(prevFrame, frame, playRate, 0x18000) != 0) {
                             playStep = 1;
-                            soundId = func_0200dc54(ground);
+                            soundId = GetStepFgm(ground);
                         }
                 }
-            } else if (motion == 8) {
+            } else if (motion == PLAYER_MOTION_LADDER) {
                 if (PassesFrame(prevFrame, frame, playRate, 0x8000) != 0 ||
                     PassesFrame(prevFrame, frame, playRate, 0x19000) != 0) {
                     soundId = func_02010fdc(ground);
@@ -131,7 +131,7 @@ void UnkStruct_02007bc4::UpdateSounds() {
         }
         if (playStep != 0) {
             if (soundId == 0) {
-                soundId = func_0200dc54(ground);
+                soundId = GetStepFgm(ground);
             }
             if (soundId != 0) {
                 mUnk_508.vfunc_2(soundId);
