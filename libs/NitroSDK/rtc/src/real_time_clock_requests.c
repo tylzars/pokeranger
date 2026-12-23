@@ -41,7 +41,7 @@ void RTC_Init(void) {
     InitFifoLink();
     while (PXI_IsCallbackReady(5, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(5, (void (*)(u32 a, u32 b)) RtcCommonCallback);
+    PXI_SetFifoRecvCallback(5, RtcCommonCallback);
 }
 
 // Reads the date into date; callback is called with the result and arg when the reply is in.
@@ -71,12 +71,12 @@ s32 GetDate(void *date) {
     return rtcWork.mCommonResult;
 }
 
-s32 RTC_GetTimeAsync(void *time, RTCCallback callback, void *arg) {
+RTCResult RTC_GetTimeAsync(RTCTime *time, RTCCallback callback, void *arg) {
     u32 enabled = OS_DisableInterrupts();
 
     if (rtcWork.mLock != 0) {
         OS_RestoreInterrupts(enabled);
-        return 1;
+        return RTC_RESULT_BUSY;
     }
     rtcWork.mLock = 1;
     OS_RestoreInterrupts(enabled);
@@ -86,9 +86,9 @@ s32 RTC_GetTimeAsync(void *time, RTCCallback callback, void *arg) {
     rtcWork.mCallback = callback;
     rtcWork.mCallbackArg = arg;
     if (RTCi_ReadRawTimeAsync() != 0) {
-        return 0;
+        return RTC_RESULT_SUCCESS;
     }
-    return 3;
+    return RTC_RESULT_SEND_ERROR;
 }
 
 s32 GetTime(void *time) {

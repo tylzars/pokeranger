@@ -13,7 +13,7 @@ extern "C" {
 void LockSoundMutex(void);
 void UnlockSoundMutex(void);
 void SND_Init(void);
-u32 IsCommandAvailable(void);
+BOOL IsCommandAvailable(void);
 SNDCommand *AllocCommand(void);
 void RequestCommandProc(void);
 void InitPXI(void);

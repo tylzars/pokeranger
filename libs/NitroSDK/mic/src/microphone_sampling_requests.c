@@ -20,7 +20,7 @@ void MIC_Init(void) {
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
     SYSTEM_WORK_PTR->mMicLastAddress = 0;
-    PXI_SetFifoRecvCallback(9, (void (*)(u32 a, u32 b))MicCommonCallback);
+    PXI_SetFifoRecvCallback(9, MicCommonCallback);
 }
 
 s32 StartMicSample(s32 samplingType, void *dstBuf, void (*callback)(u32, u32), u32 callbackArg) {
@@ -70,7 +70,7 @@ s32 ReadMicSample(s32 samplingType, void *dstBuf) {
     return micWork.mCommonResult;
 }
 
-void MicCommonCallback(u32 tag, u32 data, u32 err) {
+void MicCommonCallback(u32 tag, u32 data, BOOL err) {
     u32 command;
     u32 status;
     u32 result;

@@ -3,7 +3,7 @@
 #include "interrupt_and_copy_declarations.h"
 #include "arm_fifo_messaging.h"
 
-void TP_SetCalibrateParam(TPCalibrateParam *param) {
+void TP_SetCalibrateParam(const TPCalibrateParam *param) {
     OSIntrMode enabled;
     u32 xDotSize;
     u32 yDotSize;
@@ -162,7 +162,7 @@ u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
     return 0;
 }
 
-void TP_GetCalibratedPoint(TPData *disp, TPData *raw) {
+void TP_GetCalibratedPoint(TPData *disp, const TPData *raw) {
     TouchCalibration *calibration;
 
     if (gTouchPanelState.mCalibrationSet == 0) {

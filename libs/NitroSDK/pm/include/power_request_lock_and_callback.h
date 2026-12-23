@@ -10,7 +10,7 @@ extern "C" {
 void PMi_CallCallbackAndUnlock(u32 result);
 void PMi_DummyCallback(u32 result, void *arg);
 void PMi_WaitBusy(void);
-s32 PMi_Lock(void);
+BOOL PMi_Lock(void);
 
 #ifdef __cplusplus
 }

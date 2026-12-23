@@ -31,7 +31,7 @@ u32 WideCharToBytes(char *dest, u16 wide) {
     return sLocale.mEncoding->mFromWide(dest, wide);
 }
 
-s32 wcstombs(char *dest, const u16 *source, u32 limit) {
+s32 wcstombs(char *dest, const u16 *source, size_t limit) {
     u32 length;
     u32 bytes;
     char temp[4];

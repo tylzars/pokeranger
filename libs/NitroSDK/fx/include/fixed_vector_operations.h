@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "registers.h"
+#include "fixed_divide_and_square_root.h"
 
 #define DOT3_Q12_ROUNDED(leftFirst, rightFirst, leftSecond, rightSecond, leftThird, rightThird)                        \
     (((s64) (leftFirst) * (rightFirst) + (s64) (leftSecond) * (rightSecond) + (s64) (leftThird) * (rightThird) +       \
@@ -26,7 +27,7 @@ void VEC_MultAdd(s32 scale, const Vec3 *vector, const Vec3 *base, Vec3 *result);
 void VEC_Normalize(const Vec3 *src, Vec3 *dst);
 s32 VEC_Mag(const Vec3 *vec);
 void VEC_CrossProduct(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *result);
-s32 VEC_DotProduct(const Vec3 *firstVec, const Vec3 *secondVec);
+fx32 VEC_DotProduct(const Vec3 *firstVec, const Vec3 *secondVec);
 void VEC_Subtract(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *difference);
 void VEC_Add(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *sum);
 

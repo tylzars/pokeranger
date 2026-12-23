@@ -6,11 +6,15 @@ typedef struct FSFile FSFile;
 
 typedef struct FSArchive FSArchive;
 
-typedef s32 (*FS_ARCHIVE_READ_FUNC)(FSArchive *archive, void *dst, u32 src, u32 len);
+typedef int FSResult;
 
-typedef s32 (*FS_ARCHIVE_WRITE_FUNC)(FSArchive *archive, const void *src, u32 dst, u32 len);
+typedef int FSCommandType;
 
-typedef s32 (*FS_ARCHIVE_PROC_FUNC)(FSFile *file, u32 command);
+typedef FSResult (*FS_ARCHIVE_READ_FUNC)(FSArchive *archive, void *dst, u32 src, u32 len);
+
+typedef FSResult (*FS_ARCHIVE_WRITE_FUNC)(FSArchive *archive, const void *src, u32 dst, u32 len);
+
+typedef FSResult (*FS_ARCHIVE_PROC_FUNC)(FSFile *file, FSCommandType command);
 
 struct FSDirEntry;
 
@@ -68,7 +72,7 @@ struct FSFile {
     /* 08 */ FSArchive *mArc;
     /* 0c */ volatile u32 mStat;
     /* 10 */ u32 mCommand;
-    /* 14 */ s32 mError;
+    /* 14 */ FSResult mError;
     /* 18 */ u16 mQueue;
     /* 1a */ u16 mUnk_1a;
     /* 1c */ FileCommandData mProp;

@@ -33,7 +33,7 @@ void OS_InitLock(void) {
     LockByWord(0x7f, &SYSTEM_WORK->mLockInit, 0);
 }
 
-s32 OSi_DoLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
+s32 OSi_DoLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), BOOL disableFiq) {
     s32 previousFlag;
 
     previousFlag = OSi_DoTryLockByWord(lockID, lockp, ctrlFuncp, disableFiq);
@@ -48,7 +48,7 @@ s32 LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void)) {
     return OSi_DoLockByWord(lockID, lockp, ctrlFuncp, 0);
 }
 
-s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
+s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), BOOL disableFiq) {
     u32 savedIrqState;
 
     if (lockID != lockp->mOwnerID) {
@@ -76,7 +76,7 @@ s32 UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void)) {
     return OSi_DoUnlockByWord(lockID, lockp, ctrlFuncp, 0);
 }
 
-s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
+s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), BOOL disableFiq) {
     u32 enabled;
     s32 prevValue;
 

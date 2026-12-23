@@ -114,13 +114,13 @@ extern "C" {
 
 s32 CountFreeCommand(void);
 s32 CountReservedCommand(void);
-u32 SND_IsFinishedCommandTag(u32 tag);
+BOOL SND_IsFinishedCommandTag(u32 tag);
 s32 SND_GetCurrentCommandTag(void);
 void SND_WaitForCommandProc(u32 tag);
-u32 SND_FlushCommand(u32 flags);
+BOOL SND_FlushCommand(u32 flags);
 void SND_PushCommand(SNDCommand *command);
 SNDCommand *SND_AllocCommand(u32 flags);
-SNDCommand *SND_RecvCommandReply(u32 flags);
+const SNDCommand *SND_RecvCommandReply(u32 flags);
 void SND_CommandInit(void);
 void SNDi_CallAlarmHandler(int alarmNo);
 u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg);

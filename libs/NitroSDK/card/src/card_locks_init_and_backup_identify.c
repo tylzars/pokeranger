@@ -213,7 +213,7 @@ void InitCommon(void) {
     CreateThread(&common->mThread, (void (*)(void *)) TaskThread, 0, &gCardThreadStack[0x80], sizeof(gCardThreadStack),
                  common->mPriority);
     OS_WakeupThreadDirect(&common->mThread);
-    PXI_SetFifoRecvCallback(11, (void (*)(u32 zero, u32 b)) OnFifoRecv);
+    PXI_SetFifoRecvCallback(11, OnFifoRecv);
     if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType != 2) {
         EnableCard(1);
     }

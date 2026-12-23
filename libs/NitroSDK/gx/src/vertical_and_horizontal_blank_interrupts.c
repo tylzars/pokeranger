@@ -12,7 +12,7 @@ u32 GX_HBlankIntr(s32 enable) {
     return prevEnable;
 }
 
-u32 GX_VBlankIntr(s32 enable) {
+u32 GX_VBlankIntr(BOOL enable) {
     u32 previous;
 
     previous = reg_GX_DISPSTAT & 0x8;

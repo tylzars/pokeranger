@@ -9,7 +9,7 @@ static u16 gTouchPanelInitialized;
 
 TouchPanelSamplingState gTouchPanelState;
 
-void TPi_TpCallback(u32 tag, u32 data, u32 err) {
+void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
     u32 command;
     u32 result;
     u16 halfData;
@@ -106,5 +106,5 @@ void TP_Init(void) {
     gTouchPanelState.mErrorFlags = 0;
     while (PXI_IsCallbackReady(6, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(6, (void (*)(u32 a, u32 b))TPi_TpCallback);
+    PXI_SetFifoRecvCallback(6, TPi_TpCallback);
 }

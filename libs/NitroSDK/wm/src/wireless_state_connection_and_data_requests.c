@@ -14,7 +14,7 @@ s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, 
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(30, (void (*)(void *)) callback);
+    WMi_SetCallbackTable(30, callback);
     request = work->mRequestArea;
     request[0] = 30;
     request[1] = b;
@@ -61,7 +61,7 @@ s32 StartMPEx(WirelessMessageCallback callback, void *recvBuffer, s32 recvSize, 
     if ((sendSize & 0x1f) != 0) {
         return 6;
     }
-    WMi_SetCallbackTable(14, (void (*)(void *)) callback);
+    WMi_SetCallbackTable(14, callback);
     result =
         SendWirelessCommand(14, 10, recvBuffer, (u32) recvSize >> 1, sendBuffer, (u16) sendSize, csOff, g, h, i, j, k);
     if (result == 0) {
@@ -127,7 +127,7 @@ s32 WM_Enable(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_ACTIVATE, (void (*)(void *))callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_ACTIVATE, callback);
     work = GetSystemWork();
     result = SendWirelessCommand(WIRELESS_REQUEST_ID_ACTIVATE, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
     if (result == 0) {
@@ -144,7 +144,7 @@ s32 WM_Disable(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_DEACTIVATE, (void (*)(void *))callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_DEACTIVATE, callback);
     result = SendWirelessCommand(WIRELESS_REQUEST_ID_DEACTIVATE, 0);
     if (result == 0) {
         return 2;
@@ -158,7 +158,7 @@ s32 WM_PowerOn(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_RADIO_ON, (void (*)(void *)) callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_RADIO_ON, callback);
     result = SendWirelessCommand(WIRELESS_REQUEST_ID_RADIO_ON, 0);
     if (result == 0) {
         return 2;
@@ -172,7 +172,7 @@ s32 WM_PowerOff(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_RADIO_OFF, (void (*)(void *)) callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_RADIO_OFF, callback);
     result = SendWirelessCommand(WIRELESS_REQUEST_ID_RADIO_OFF, 0);
     if (result == 0) {
         return 2;
@@ -189,7 +189,7 @@ s32 WM_Initialize(void *wmSysBuf, WirelessMessageCallback callback, u16 dmaNo) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_POWER_UP_STACK, (void (*)(void *))callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_POWER_UP_STACK, callback);
     work = GetSystemWork();
     result =
         SendWirelessCommand(WIRELESS_REQUEST_ID_POWER_UP_STACK, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
@@ -207,7 +207,7 @@ s32 WM_Reset(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_RESTART, (void (*)(void *))callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_RESTART, callback);
     result = SendWirelessCommand(WIRELESS_REQUEST_ID_RESTART, 0);
     if (result == 0) {
         return 2;
@@ -223,7 +223,7 @@ s32 WM_End(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_CLOSE_STACK, (void (*)(void *))callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_CLOSE_STACK, callback);
     result = SendWirelessCommand(WIRELESS_REQUEST_ID_CLOSE_STACK, 0);
     if (result == 0) {
         return 2;
@@ -252,7 +252,7 @@ s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *ppa
         return 6;
     }
     WmCheckParentParameter(pparaBuf);
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_CONFIGURE_HOST, (void (*)(void *))callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_CONFIGURE_HOST, callback);
     DC_StoreRange(pparaBuf, 0x40);
     if (pparaBuf->mUserGameInfoLength != 0) {
         DC_StoreRange(pparaBuf->mUserGameInfo, pparaBuf->mUserGameInfoLength);
@@ -283,7 +283,7 @@ s32 StartParentEx(WirelessMessageCallback callback, s32 powerSave) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_OPEN_HOST, (void (*)(void *)) callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_OPEN_HOST, callback);
     result = SendWirelessCommand(WIRELESS_REQUEST_ID_OPEN_HOST, 1, powerSave);
     if (result == 0) {
         return 2;
@@ -313,7 +313,7 @@ s32 StartScan(WirelessMessageCallback callback, void *param) {
     if (scanParam->mChannel < 1 || scanParam->mChannel > 14) {
         return 6;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_BEGIN_SEARCH, (void (*)(void *)) callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_BEGIN_SEARCH, callback);
     request = GetSystemWork()->mRequestArea;
     request->mRequestId = WIRELESS_REQUEST_ID_BEGIN_SEARCH;
     request->mChannel = scanParam->mChannel;
@@ -339,7 +339,7 @@ s32 WM_EndScan(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_STOP_SEARCH, (void (*)(void *))callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_STOP_SEARCH, callback);
     result = SendWirelessCommand(WIRELESS_REQUEST_ID_STOP_SEARCH, 0);
     if (result == 0) {
         return 2;
@@ -359,7 +359,7 @@ s32 StartConnectEx(WirelessMessageCallback callback, void *info, void *ssid, s32
         return 6;
     }
     DC_StoreRange(infoWords, *infoWords << 1);
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_ENTER_HOST, (void (*)(void *)) callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_ENTER_HOST, callback);
     request = GetSystemWork()->mRequestArea;
     request->mRequestId = WIRELESS_REQUEST_ID_ENTER_HOST;
     request->mInfo = infoWords;
@@ -388,7 +388,7 @@ s32 DisconnectWirelessChildren(WirelessMessageCallback callback, u16 aidBitmap) 
     if ((work->mStatusArea->mConnectedChildren & aidBitmap & 0xfffe) == 0) {
         return 7;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_LEAVE, (void (*)(void *)) callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_LEAVE, callback);
     result = SendWirelessCommand(WIRELESS_REQUEST_ID_LEAVE, 1, aidBitmap);
     if (result == 0) {
         return 2;

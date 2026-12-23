@@ -13,7 +13,7 @@ void OnRomReadDone(void *arc) {
 }
 
 // Archive read callback that reads from the card in the background.
-s32 FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len) {
+FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len) {
     ReadRom(fsi_default_dma_no, src, dst, len, OnRomReadDone, archive, 1);
     return ARCHIVE_RESULT_RUNNING_IN_BACKGROUND;
 }
@@ -22,7 +22,7 @@ s32 WriteDummyCallback(FSArchive *arc, const void *src, u32 dst, u32 len) {
     return 1;
 }
 
-s32 FSi_RomArchiveProc(FSFile *file, u32 command) {
+FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command) {
     switch (command) {
         case 9:
             CARD_LockRom(fsi_card_lock_id);
@@ -42,7 +42,7 @@ s32 ReadDummyCallback(FSArchive *arc, void *dst, u32 src, u32 len) {
 }
 
 // Archive callback that rejects every command.
-s32 FSi_EmptyArchiveProc(FSFile *file, u32 command) {
+FSResult FSi_EmptyArchiveProc(FSFile *file, FSCommandType command) {
     return ARCHIVE_RESULT_UNSUPPORTED;
 }
 

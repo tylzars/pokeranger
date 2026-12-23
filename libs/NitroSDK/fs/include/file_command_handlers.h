@@ -32,7 +32,7 @@ struct FSDirEntry {
 extern "C" {
 #endif
 
-void FSi_ReleaseCommand(FSFile *file, s32 result);
+void FSi_ReleaseCommand(FSFile *file, FSResult result);
 s32 OpenFileFastCommand(FSFile *file);
 s32 OpenFileDirectCommand(FSFile *file);
 s32 CloseFileCommand(FSFile *file);

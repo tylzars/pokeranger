@@ -32,23 +32,23 @@ _Z16InitStaffrollEndPv kind:function(thumb,size=0x1e8) addr:0x020fcb78
 OV008_RODATA_START kind:data(any) addr:0x020fcd60
 gStaffrollKomaTable kind:data(any) addr:0x020fcd68 local
 OV008_DATA_START kind:data(any) addr:0x020fcf80
-@8754 kind:data(any) addr:0x020fcf8c local
-@8755 kind:data(any) addr:0x020fcf9c local
+@8755 kind:data(any) addr:0x020fcf8c local
+@8756 kind:data(any) addr:0x020fcf9c local
 gMenuFontTable kind:data(any) addr:0x020fcfac local
 _ZTS13ModeStaffroll kind:data(any) addr:0x020fcfbc weak
 _ZTV13ModeStaffroll kind:data(any) addr:0x020fcfcc
 data_ov008_020fcfd4 kind:data(any) addr:0x020fcfd4
-@10441 kind:data(any) addr:0x020fd1b4 local
-@10442 kind:data(any) addr:0x020fd1d4 local
-@10443 kind:data(any) addr:0x020fd1f4 local
-@10444 kind:data(any) addr:0x020fd210 local
-@10445 kind:data(any) addr:0x020fd21c local
-@11112 kind:data(any) addr:0x020fd228 local
-@11114 kind:data(any) addr:0x020fd248 local
-@11116 kind:data(any) addr:0x020fd268 local
-@11341 kind:data(any) addr:0x020fd288 local
-@11464 kind:data(any) addr:0x020fd2a4 local
-@11465 kind:data(any) addr:0x020fd2c0 local
-@11466 kind:data(any) addr:0x020fd2dc local
-@11467 kind:data(any) addr:0x020fd2f8 local
+@10442 kind:data(any) addr:0x020fd1b4 local
+@10443 kind:data(any) addr:0x020fd1d4 local
+@10444 kind:data(any) addr:0x020fd1f4 local
+@10445 kind:data(any) addr:0x020fd210 local
+@10446 kind:data(any) addr:0x020fd21c local
+@11113 kind:data(any) addr:0x020fd228 local
+@11115 kind:data(any) addr:0x020fd248 local
+@11117 kind:data(any) addr:0x020fd268 local
+@11342 kind:data(any) addr:0x020fd288 local
+@11465 kind:data(any) addr:0x020fd2a4 local
+@11466 kind:data(any) addr:0x020fd2c0 local
+@11467 kind:data(any) addr:0x020fd2dc local
+@11468 kind:data(any) addr:0x020fd2f8 local
 gModeStaffroll kind:bss addr:0x020fd320 local

@@ -125,7 +125,7 @@ extern "C" {
 void RtcCommonCallback(u32 tag, u32 data, BOOL err);
 void RtcGetResultCallback(RTCResult result, void *arg);
 u32 RtcBCD2HEX(u32 bcd);
-s32 RTC_GetTimeAsync(void *time, RTCCallback callback, void *arg);
+RTCResult RTC_GetTimeAsync(RTCTime *time, RTCCallback callback, void *arg);
 s32 GetDateAndTime(void *date, void *time);
 s32 GetDateAndTimeAsync(void *date, void *time, RTCCallback callback, void *callbackArg);
 s32 GetTime(void *time);

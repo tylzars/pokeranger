@@ -47,11 +47,11 @@ void PXI_InitFifo(void) {
     OS_RestoreInterrupts(enabled);
 }
 
-void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 callback)) {
+void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback) {
     u32 enabled = OS_DisableInterrupts();
     OSSystemWork *systemWork = SYSTEM_WORK_PTR;
 
-    FifoRecvCallbackTable[fifotag] = (void (*)(u32, u32, u32)) callback;
+    FifoRecvCallbackTable[fifotag] = callback;
     if (callback != 0) {
         systemWork->mPxiHandleChecker[0] |= 1 << fifotag;
     } else {
@@ -60,7 +60,7 @@ void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 call
     OS_RestoreInterrupts(enabled);
 }
 
-s32 PXI_IsCallbackReady(s32 fifotag, s32 proc) {
+BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc) {
     OSSystemWork *systemWork;
 
     systemWork = SYSTEM_WORK_PTR;
@@ -69,7 +69,7 @@ s32 PXI_IsCallbackReady(s32 fifotag, s32 proc) {
 
 // Packs fifotag (5 bits), err (1 bit) and data (26 bits) into one word and writes it to the send FIFO.
 // Returns -1 when the FIFO error flag is set (cleared here), -2 when the send FIFO is full, 0 on success.
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err) {
+s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err) {
     PxiWord message;
     u32 enabled;
 

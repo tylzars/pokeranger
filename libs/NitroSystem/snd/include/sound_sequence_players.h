@@ -80,7 +80,7 @@ typedef void (*NNSSndHeapDisposeCallback)(void *mem, u32 size, void *data1, u32 
 extern "C" {
 #endif
 
-void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, void *data, u32 offset, SNDBankData *bank);
+void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, SNDBankData *bank);
 void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seq, int fadeSteps);
 NNSSndHeap *NNSi_SndPlayerAllocHeap(int index, NNSSndSeqPlayer *seq);
 void InitPlayer(NNSSndSeqPlayer *seq);

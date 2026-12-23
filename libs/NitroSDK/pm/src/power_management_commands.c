@@ -233,7 +233,7 @@ void PMi_SendPxiData(u32 data) {
 void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     u32 irq;
     u32 mask;
-    u32 lcd;
+    BOOL lcd;
     u32 top;
     u32 bottom;
     u32 forceOff = 0;
@@ -309,12 +309,12 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     PMi_ExecuteList(PMi_PostSleepCallbackList);
 }
 
-u32 PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync) {
+BOOL PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync) {
     switch (sw) {
         case 1:
             if (skip == 0) {
                 if (SYSTEM_WORK_PTR->mVblankCount - PMi_LCDCount <= 7) {
-                    return 0;
+                    return FALSE;
                 }
             }
             if (led != 0) {
@@ -338,7 +338,7 @@ u32 PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync) {
             }
             break;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL PM_SetLCDPower(u32 sw) {
@@ -349,8 +349,8 @@ BOOL PM_SetLCDPower(u32 sw) {
 }
 
 // Returns bit 0 of reg_GX_POWCNT: 1 while the screens are powered.
-int PM_GetLCDPower(void) {
-    return (reg_GX_POWCNT & 1) != 0 ? 1 : 0;
+BOOL PM_GetLCDPower(void) {
+    return (reg_GX_POWCNT & 1) != 0 ? TRUE : FALSE;
 }
 
 // Puts info first in *listp.

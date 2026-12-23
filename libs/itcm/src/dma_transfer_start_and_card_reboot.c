@@ -5,7 +5,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "console_type_detection.h"
 
-void StartDmaTransfer(u32 channelIndex, u8 *source, u32 destination, u32 control) {
+void StartDmaTransfer(u32 channelIndex, const void *source, u32 destination, u32 control) {
     u32 enabled;
 
     enabled = OS_DisableInterrupts();

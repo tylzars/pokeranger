@@ -387,7 +387,7 @@ void SND_CommandInit(void) {
     SND_FlushCommand(1);
 }
 
-SNDCommand *SND_RecvCommandReply(u32 flags) {
+const SNDCommand *SND_RecvCommandReply(u32 flags) {
     u32 enabled = OS_DisableInterrupts();
     SNDCommand *head;
     SNDCommand *tail;
@@ -477,16 +477,16 @@ void SND_PushCommand(SNDCommand *command) {
     OS_RestoreInterrupts(enabled);
 }
 
-u32 SND_FlushCommand(u32 flags) {
+BOOL SND_FlushCommand(u32 flags) {
     u32 enabled = OS_DisableInterrupts();
     if (sReserveList == 0) {
         OS_RestoreInterrupts(enabled);
-        return 1;
+        return TRUE;
     }
     if (sWaitingCommandListCount >= 8) {
         if (!(flags & 1)) {
             OS_RestoreInterrupts(enabled);
-            return 0;
+            return FALSE;
         }
         do {
             SND_RecvCommandReply(1);
@@ -496,7 +496,7 @@ u32 SND_FlushCommand(u32 flags) {
     if (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0) {
         if (!(flags & 1)) {
             OS_RestoreInterrupts(enabled);
-            return 0;
+            return FALSE;
         }
         if (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0) {
             do {
@@ -519,7 +519,7 @@ u32 SND_FlushCommand(u32 flags) {
     sWaitingCommandListCount++;
     sCurrentTag++;
     OS_RestoreInterrupts(enabled);
-    return 1;
+    return TRUE;
 }
 
 // Returns once the other processor has finished the commands up to tag.
@@ -554,16 +554,16 @@ s32 SND_GetCurrentCommandTag(void) {
     return tag;
 }
 
-u32 SND_IsFinishedCommandTag(u32 tag) {
-    u32 isFinished;
+BOOL SND_IsFinishedCommandTag(u32 tag) {
+    BOOL isFinished;
     u32 enabled = OS_DisableInterrupts();
     u32 finishedTag = sFinishedTag;
 
     if (tag > finishedTag) {
         if ((tag - finishedTag) < 0x80000000) {
-            isFinished = 0;
+            isFinished = FALSE;
         } else {
-            isFinished = 1;
+            isFinished = TRUE;
         }
     } else {
         isFinished = (finishedTag - tag) < 0x80000000;

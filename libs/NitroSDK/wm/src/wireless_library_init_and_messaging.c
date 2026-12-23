@@ -118,7 +118,7 @@ s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size) {
         SendMessage(&gWirelessRequestQueue, buffer, 1);
         buffer += 0x100;
     }
-    PXI_SetFifoRecvCallback(10, (void (*)(u32 wmSysBuf, u32 dmaNo)) ReceiveWirelessFifo);
+    PXI_SetFifoRecvCallback(10, ReceiveWirelessFifo);
     return 0;
 }
 
@@ -133,13 +133,13 @@ s32 WM_Finish(void) {
         return result;
     }
     WmClearFifoRecvFlag();
-    PXI_SetFifoRecvCallback(10, (void (*)(u32 a, u32 b)) NULL);
+    PXI_SetFifoRecvCallback(10, NULL);
     wm9buf = NULL;
     wmInitialized = 0;
     return 0;
 }
 
-void WMi_SetCallbackTable(u32 id, void (*callback)(void *)) {
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback) {
     wm9buf->mCommandCallbacks[id] = callback;
 }
 
@@ -233,7 +233,7 @@ done:
 }
 
 void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error) {
-    void (*callback)(void *tag);
+    WirelessMessageCallback callback;
     u32 state;
     u32 aid;
     u32 i;

@@ -123,34 +123,34 @@ u32 OpenFileFast(FSFile *file, FSFileID fileId) {
     return 1;
 }
 
-u32 FS_OpenFile(FSFile *file, const u8 *path) {
+BOOL FS_OpenFile(FSFile *file, const u8 *path) {
     FSFileID fileID;
 
     if (ConvertPathToFileID(&fileID, path) != 0) {
         if (OpenFileFast(file, fileID) != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-u32 FS_CloseFile(FSFile *file) {
+BOOL FS_CloseFile(FSFile *file) {
     if (SendArchiveCommand(file, 8) == 0) {
-        return 0;
+        return FALSE;
     }
     file->mArc = 0;
     file->mCommand = ARCHIVE_COMMAND_INDEX_UNSET;
     file->mStat &= ~(FILE_STATUS_BIT_IS_FILE | FILE_STATUS_BIT_IS_DIRECTORY);
-    return 1;
+    return TRUE;
 }
 
 // Waits until the file has no command pending; runs the command itself if it has neither started nor been marked to
 // wait. Returns 1 when the command finished without error.
-u32 FS_WaitAsync(FSFile *file) {
-    u32 needsRun;
+BOOL FS_WaitAsync(FSFile *file) {
+    BOOL needsRun;
     u32 savedInterrupts;
 
-    needsRun = 0;
+    needsRun = FALSE;
     savedInterrupts = OS_DisableInterrupts();
     if (((file->mStat & FILE_STATUS_BIT_BUSY) ? 1 : 0) != 0) {
         needsRun = (file->mStat & (FILE_STATUS_BIT_SYNC | FILE_STATUS_BIT_STARTED)) == 0;

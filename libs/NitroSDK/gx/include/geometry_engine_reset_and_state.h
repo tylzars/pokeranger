@@ -39,7 +39,7 @@ void G3X_Reset(void);
 void G3X_InitMtxStack(void);
 void G3X_ResetMtxStack(void);
 void G3X_SetToonTable(const u16 *toonTable);
-void G3X_SetClearColor(u32 rgb, u32 alpha, u16 depth, u32 polygonID, s32 fog);
+void G3X_SetClearColor(u32 rgb, u32 alpha, u16 depth, u32 polygonID, BOOL fog);
 s32 G3X_GetMtxStackLevelPV(s32 *level);
 s32 G3X_GetMtxStackLevelPJ(s32 *level);
 

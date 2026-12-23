@@ -4,7 +4,7 @@ void ClearThreadWakeBits(void) {
     *OFFSET_PTR(u16, &OSi_IrqThreadQueue, 0) = 0;
 }
 
-void OS_SetIrqFunction(u32 intrBit, void (*function)(u32)) {
+void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(u32)) {
     s32 i;
     OSIrqCallbackInfo *info;
 

@@ -256,7 +256,7 @@ NNSSndPlayer sPlayer[32];
 
 // Prepares the sequence at offset of data on the sequence player, restricts its tracks to the channels
 // of the player when it has any, and marks it as playing.
-void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, void *data, u32 offset, SNDBankData *bank) {
+void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, SNDBankData *bank) {
     NNSSndPlayer *playerSlot = seq->mPlayer;
 
     SND_PrepareSeq(seq->mPlayerNo, data, offset, bank);

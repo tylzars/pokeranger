@@ -64,9 +64,9 @@ extern "C" {
 u32 SeekFile(FSFile *file, s32 offset, s32 mode);
 s32 ReadFile(FSFile *file, void *buffer, s32 length);
 void CancelFile(FSFile *file);
-u32 FS_WaitAsync(FSFile *file);
-u32 FS_CloseFile(FSFile *file);
-u32 FS_OpenFile(FSFile *file, const u8 *path);
+BOOL FS_WaitAsync(FSFile *file);
+BOOL FS_CloseFile(FSFile *file);
+BOOL FS_OpenFile(FSFile *file, const u8 *path);
 u32 OpenFileFast(FSFile *file, FSFileID fileId);
 u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
 u32 ConvertPathToFileID(FSFileID *fileId, const u8 *path);

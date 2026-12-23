@@ -21,11 +21,11 @@ void FS_Init(u32 dmaNo);
 u32 FS_TryLoadTable(u32 mem, u32 size);
 u32 SetDefaultFsDma(u32 dmaNo);
 void FSi_InitRom(u32 dmaNo);
-s32 FSi_EmptyArchiveProc(FSFile *file, u32 command);
+FSResult FSi_EmptyArchiveProc(FSFile *file, FSCommandType command);
 s32 ReadDummyCallback(FSArchive *arc, void *dst, u32 src, u32 len);
-s32 FSi_RomArchiveProc(FSFile *file, u32 command);
+FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
 s32 WriteDummyCallback(FSArchive *arc, const void *src, u32 dst, u32 len);
-s32 FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
+FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
 void OnRomReadDone(void *arc);
 
 static inline const CARDRomRegion *GetNameTableRegion(void) {

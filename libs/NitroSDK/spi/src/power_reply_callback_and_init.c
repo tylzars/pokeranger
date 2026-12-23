@@ -27,7 +27,7 @@ void InitPower(void) {
     InitFifoLink();
     while (PXI_IsCallbackReady(8, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(8, (void (*)(u32 a, u32 b)) PMi_CommonCallback);
+    PXI_SetFifoRecvCallback(8, PMi_CommonCallback);
     for (i = 0; i < 4; i++) {
         PMi_RegisterBuffer[i].mFlag = 0;
     }

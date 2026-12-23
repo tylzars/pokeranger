@@ -398,7 +398,7 @@ s32 CloseFileCommand(FSFile *file) {
     return 0;
 }
 
-void FSi_ReleaseCommand(FSFile *file, s32 result) {
+void FSi_ReleaseCommand(FSFile *file, FSResult result) {
     u32 enabled;
     FSFile *prev;
     FSFile *next;

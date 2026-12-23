@@ -65,7 +65,7 @@ void G3X_SetToonTable(const u16 *toonTable) {
     MIi_CpuCopy16(toonTable, (void *) 0x4000380, 0x40);
 }
 
-void G3X_SetClearColor(u32 rgb, u32 alpha, u16 depth, u32 polygonID, s32 fog) {
+void G3X_SetClearColor(u32 rgb, u32 alpha, u16 depth, u32 polygonID, BOOL fog) {
     u32 value;
 
     value = rgb | (alpha << 16) | (polygonID << 24);

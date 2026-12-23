@@ -137,7 +137,7 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
 
 // Runs one command to completion, then runs the commands queued behind it; returns 1 when the command finished without
 // error.
-u32 FSi_ExecuteSyncCommand(FSFile *file) {
+BOOL FSi_ExecuteSyncCommand(FSFile *file) {
     FSFile *next;
 
     FSi_ReleaseCommand(file, TranslateCommand(file, file->mCommand));
@@ -378,7 +378,7 @@ void SetArchiveProc(FSArchive *arc, FS_ARCHIVE_PROC_FUNC proc, u32 flags) {
     arc->mProcFlag = flags;
 }
 
-void NotifyArchiveAsyncEnd(FSArchive *arc, s32 result) {
+void NotifyArchiveAsyncEnd(FSArchive *arc, FSResult result) {
     FSFile *file;
     u32 enabled;
 

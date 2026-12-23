@@ -3,16 +3,16 @@
 
 extern PMiWork PMi_Work;
 
-s32 PMi_Lock(void) {
+BOOL PMi_Lock(void) {
     u32 enabled = OS_DisableInterrupts();
 
     if (PMi_Work.mLock != 0) {
         OS_RestoreInterrupts(enabled);
-        return 0;
+        return FALSE;
     }
     PMi_Work.mLock = 1;
     OS_RestoreInterrupts(enabled);
-    return 1;
+    return TRUE;
 }
 
 void PMi_WaitBusy(void) {

@@ -26,11 +26,11 @@ typedef void (*PXIFifoCallback)();
 extern "C" {
 #endif
 
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
+s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 void PXIi_HandlerRecvFifoNotEmpty(void);
 extern void (*FifoRecvCallbackTable[32])(u32 a, u32 b, u32 c);
-s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
-void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 callback));
+BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
+void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
 void PXI_InitFifo(void);
 
 #ifdef __cplusplus

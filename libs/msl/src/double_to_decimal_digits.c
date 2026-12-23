@@ -24,9 +24,9 @@ u32 CountLowZeroBits(u32 x, ...) {
     return 32;
 }
 
-s32 DigitsRoundCompare(DecimalDigits *out, s32 digitCount) {
-    u8 *digit;
-    u8 *end;
+s32 DigitsRoundCompare(const DecimalDigits *out, s32 digitCount) {
+    const u8 *digit;
+    const u8 *end;
     digit = out->mDigits + digitCount;
     if (*digit > 5) {
         return 1;
@@ -110,7 +110,7 @@ void DigitsFromU64(DecimalDigits *out, u64 value) {
     out->mExponent = out->mDigitCount - 1;
 }
 
-void DigitsMultiply(DecimalDigits *out, DecimalDigits *firstFactor, DecimalDigits *secondFactor) {
+void DigitsMultiply(DecimalDigits *out, const DecimalDigits *firstFactor, const DecimalDigits *secondFactor) {
     u8 buf[0x44];
     u32 acc;
     s32 column;
@@ -120,8 +120,8 @@ void DigitsMultiply(DecimalDigits *out, DecimalDigits *firstFactor, DecimalDigit
     s32 lo;
     s32 k;
     s32 termCount;
-    u8 *pa;
-    u8 *pb;
+    const u8 *pa;
+    const u8 *pb;
     acc = 0;
     column = firstFactor->mDigitCount + secondFactor->mDigitCount - 1;
     digit = buf + column + 1;

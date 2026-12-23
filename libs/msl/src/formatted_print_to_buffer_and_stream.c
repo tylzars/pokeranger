@@ -50,7 +50,7 @@ int printf(const char *format, ...) {
     return result;
 }
 
-int vsnprintf(char *buffer, u32 size, const char *format, u8 *args) {
+int vsnprintf(char *buffer, size_t size, const char *format, u8 *args) {
     FormatPutTarget target;
     int length;
     target.mBuffer = buffer;

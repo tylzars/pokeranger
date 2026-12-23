@@ -6,6 +6,8 @@
 
 typedef struct WirelessMessage WirelessMessage;
 
+typedef void (*WirelessMessageCallback)(WirelessMessage *);
+
 typedef struct WMStatus {
     /* 00 */ u16 mState;
     /* 02 */ u8 mUnk_02[10];
@@ -65,7 +67,7 @@ typedef struct WMArm9Buf {
     /* 010 */ WirelessMessage *mMessageArea;
     /* 014 */ u16 mDmaNo;
     /* 016 */ u16 mScanOnlyFlag;
-    /* 018 */ void (*mCommandCallbacks[0x29])(void *a);
+    /* 018 */ WirelessMessageCallback mCommandCallbacks[0x29];
     /* 0bc */ void (*mIndicationCallback)(void *a);
     /* 0c0 */ WirelessPortCallback mPortCallbacks[16];
     /* 100 */ void *mPortCallbackArgs[16];
@@ -222,7 +224,7 @@ s32 WMi_CheckInitialized(void);
 void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error);
 WMArm9Buf *GetSystemWork(void);
 s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
-void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 s32 WM_Finish(void);
 s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size);
 s32 WM_Init(void *wmSysBuf, u16 dmaNo);

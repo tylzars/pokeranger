@@ -19,7 +19,7 @@ extern "C" {
 #endif
 
 void TP_Init(void);
-void TPi_TpCallback(u32 tag, u32 data, u32 err);
+void TPi_TpCallback(u32 tag, u32 data, BOOL err);
 
 #ifdef __cplusplus
 }

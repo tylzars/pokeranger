@@ -41,8 +41,6 @@ typedef enum WirelessRequest {
     WIRELESS_REQUEST_ID_PORT_DATA = 0x82
 } WirelessRequest;
 
-typedef void (*WirelessMessageCallback)(WirelessMessage *);
-
 enum {
     WIRELESS_UNIT_PHASE_DISABLED = 0,
     WIRELESS_UNIT_PHASE_ENABLED = 1,

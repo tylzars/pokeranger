@@ -37,7 +37,7 @@ OSIrqMask OS_SetIrqMask(OSIrqMask intr);
 void OSi_EnterTimerCallback(s32 timerNo, void (*callback)(u32), s32 arg);
 void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg);
 extern void (*OS_IRQTable[22])(void);
-void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));
+void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(u32));
 void ClearThreadWakeBits(void);
 
 #ifdef __cplusplus

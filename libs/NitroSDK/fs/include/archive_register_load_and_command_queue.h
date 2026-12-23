@@ -23,7 +23,7 @@ enum {
 extern "C" {
 #endif
 
-void NotifyArchiveAsyncEnd(FSArchive *arc, s32 result);
+void NotifyArchiveAsyncEnd(FSArchive *arc, FSResult result);
 void SetArchiveProc(FSArchive *arc, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
 u32 ResumeArchive(FSArchive *arc);
 u32 SuspendArchive(FSArchive *arc);
@@ -34,7 +34,7 @@ u32 RegisterArchiveName(FSArchive *arc, const u8 *name, s32 nameLen);
 FSArchive *FS_FindArchive(const u8 *name, s32 nameLen);
 void InitArchive(FSArchive *arc);
 u32 SendArchiveCommand(FSFile *file, u32 command);
-u32 FSi_ExecuteSyncCommand(FSFile *file);
+BOOL FSi_ExecuteSyncCommand(FSFile *file);
 void FSi_ExecuteAsyncCommand(FSFile *file);
 FSFile *NextCommand(FSArchive *arc);
 s32 FSi_ReadMemoryCore(FSArchive *arc, void *dst, u32 src, u32 len);
