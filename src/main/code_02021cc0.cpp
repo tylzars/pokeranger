@@ -2131,7 +2131,7 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                     s32 newestY = line->mPoints[line->mHeadIndex].mSignedY;
                     s32 oldX = line->mPoints[i].mSignedX;
                     s32 oldY = line->mPoints[i].mSignedY;
-                    s32 crossCoord = (s16) crossX;
+                    s16 crossCoord = crossX;
                     s32 oldToEnd =
                         FX_Sqrt(((oldX - newestX) * (oldX - newestX) + (oldY - newestY) * (oldY - newestY)) << 12);
                     s32 crossToEnd = FX_Sqrt(((crossCoord - newestX) * (crossCoord - newestX) +

@@ -559,8 +559,8 @@ void Map::SaveMapState(SaveData *saveData) {
     saveData->mMapState.mMapId = mMapId;
     saveData->mMapState.mShakePatternId = 0;
     if (mScreenShake.mRandomShakeEnabled != 0 || mScreenShake.mPatternId != 0) {
-        s32 shakePatternId = mScreenShake.mPatternId;
-        if ((u32) (shakePatternId - 5) <= 3) {
+        u32 shakePatternId = mScreenShake.mPatternId;
+        if (shakePatternId - 5 <= 3) {
             saveData->mMapState.mShakePatternId = shakePatternId;
         }
     }

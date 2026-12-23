@@ -570,7 +570,7 @@ void LoadMenuTitleIcon(MenuTitleIcon *icon, const char *path);
 void UpdateMenuTitleIcon(MenuTitleIcon *icon);
 BOOL IsAnyMenuIconOpen(MenuIconGroup *group);
 BOOL IsAnyMenuIconUsed(MenuIconGroup *group);
-s32 FindMenuIcon(MenuIconGroup *group, s32 kind);
+s32 FindMenuIcon(MenuIconGroup *group, signed char kind);
 s32 FindFreeMenuIcon(MenuIconGroup *group);
 
 class MenuIconGroup {
@@ -2094,7 +2094,7 @@ typedef struct MenuMgr : public ModeFade {
     /* 03c */ BgMgr mBgMgr;
     /* 08c */ HSN::FgmHandle mFgm;
     /* 09c */ MenuBase *mMenu;
-    /* 0a0 */ s32 mMenuId;
+    /* 0a0 */ u32 mMenuId;
     /* 0a4 */ s32 mNextMenuId;
     /* 0a8 */ SubTextureObj *mPicture;
     /* 0ac */ s32 mPokemonPictureId;
