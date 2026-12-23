@@ -19,7 +19,7 @@ void GetMainBg0Offset(u32 *outX, u32 *outY);
 class EffectBase : public Billboard {
 public:
     EffectBase();
-    EffectBase(const void *b, s32 c);
+    EffectBase(u32 b, s32 c);
     EffectBase(char *b);
     virtual ~EffectBase();
 

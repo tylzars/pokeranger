@@ -575,19 +575,19 @@ Player::Player(Unk02003260D *spawn, Map *map)
         ((Unk02012ef4B *) &a->mUnk_344)->vfunc_08(a);
         a->mUnk_358 = 4;
         if (a->mUnk_48c == 1) {
-            SetTouchListed((Unk02045a44B *) &a->mUnk_344, 0);
+            SetTouchListed((TPTarget *) &a->mUnk_344, 0);
             a->mUnk_350 &= ~2;
         } else if (a->mUnk_550->mUnk_08 == 0) {
-            SetTouchListed((Unk02045a44B *) &a->mUnk_344, 0);
+            SetTouchListed((TPTarget *) &a->mUnk_344, 0);
             a->mUnk_350 &= ~2;
         } else if (a->mUnk_550->mUnk_08 == 1) {
-            SetTouchListed((Unk02045a44B *) &a->mUnk_344, 1);
+            SetTouchListed((TPTarget *) &a->mUnk_344, 1);
             a->mUnk_350 |= 2;
             d = (u32) a->mUnk_550->mUnk_0a >> 1;
             a->mUnk_354 = 0;
             a->mUnk_368 = d;
         } else if (a->mUnk_550->mUnk_08 == 2) {
-            SetTouchListed((Unk02045a44B *) &a->mUnk_344, 1);
+            SetTouchListed((TPTarget *) &a->mUnk_344, 1);
             a->mUnk_350 |= 2;
             k = (u32) a->mUnk_550->mUnk_0b >> 1;
             d = (u32) a->mUnk_550->mUnk_0a >> 1;

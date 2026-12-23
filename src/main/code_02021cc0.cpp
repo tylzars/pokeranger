@@ -113,7 +113,7 @@ static inline void func_02027860_inline2(Vec3 *a, Vec3 *b) {
     CopyVec(a, &t);
 }
 
-inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
+inline Anchor::Anchor() : EffectBase(0x898, 0) {
     Vec3 v0;
     AllocTextureVram(GetBillboardTexture(this), 0x2800, 0x200);
     SetEffectBasePolygonId(this, 0x15);

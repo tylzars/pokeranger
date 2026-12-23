@@ -26,12 +26,12 @@ ObjEntry *TakeObjOamEntry(Obj *obj) {
     return TakeOamEntry(GetObjMgr(obj));
 }
 
-ObjBase::ObjBase(u16 flags, const void *path) : Obj(flags) {
+ObjBase::ObjBase(u16 flags, u32 size) : Obj(flags) {
     mDataFile = NULL;
-    if (path != NULL) {
+    if (size != 0) {
         CachedDataFileRef *file = (CachedDataFileRef *) ::operator new(4);
         if (file != NULL) {
-            file = CreateEmptyDataFileRef(file, path, 1);
+            file = CreateEmptyDataFileRef(file, size, 1);
         }
         mDataFile = file;
     }

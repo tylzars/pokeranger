@@ -18,14 +18,14 @@
 
 #pragma thumb off
 
-static Unk02045a44A *gTPTargetList;
+static TPTargetMgr *gTPTargetList;
 
 TPTarget::~TPTarget() {
-    SetTouchListed((Unk02045a44B *) this, 0);
+    SetTouchListed(this, 0);
 }
 
-void SetTouchListed(Unk02045a44B *object, int listed) {
-    if ((object->mFlags & 1) > 0) {
+void SetTouchListed(TPTarget *object, int listed) {
+    if ((object->mUnk_0c & 1) > 0) {
         if (listed == 0) {
             UnlinkTPTarget(gTPTargetList, object);
         }
@@ -33,9 +33,9 @@ void SetTouchListed(Unk02045a44B *object, int listed) {
         LinkTPTarget(gTPTargetList, object);
     }
     if (listed != 0) {
-        object->mFlags |= 1;
+        object->mUnk_0c |= 1;
     } else {
-        object->mFlags &= ~1;
+        object->mUnk_0c &= ~1;
     }
 }
 
@@ -47,7 +47,7 @@ inline PlayerTouchState::~PlayerTouchState() {}
 
 TPTargetMgr::TPTargetMgr() : mHead(NULL) {
     s32 i;
-    gTPTargetList = (Unk02045a44A *) this;
+    gTPTargetList = this;
     mPlayerStates[0].mKeyTouchLatch = FALSE;
     mPlayerStates[0].mDragStarted = TRUE;
     mPlayerStates[0].mDragVisible = TRUE;
@@ -113,7 +113,7 @@ found:
                 if (object->mUnk_10 == 0) {
                     if ((object->mUnk_18 - point->mUnk_00) * (object->mUnk_18 - point->mUnk_00) +
                             (object->mUnk_1c - point->mUnk_04) * (object->mUnk_1c - point->mUnk_04) >
-                        *(s32 *) &object->mUnk_24 * *(s32 *) &object->mUnk_24) {
+                        object->mUnk_24_w * object->mUnk_24_w) {
                         continue;
                     }
                     goto add;

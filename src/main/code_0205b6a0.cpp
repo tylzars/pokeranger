@@ -937,7 +937,7 @@ void MapSpecialForestSunlight::Update() {
 
 void MapSpecialForestSunlight::UpdateWeather() {
     if (mSunlightPaused == 0) {
-        void *camera = gMapMgr->mUnk_6f18;
+        UnkStruct_02053f40 *camera = gMapMgr->mUnk_6f18;
         MapWeatherLayers *weather = &mMap->mUnk_0374;
         if (camera != NULL && weather != NULL) {
             Vec3 lookAt = func_02053e88(camera);

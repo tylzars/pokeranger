@@ -220,7 +220,7 @@ s32 FindNearestPlayerIndex(Vec3 *position, s32 range) {
     s32 nearestIndex = 1;
     s32 i;
     for (i = 0; i < playerCount; i++) {
-        PartyPositionView *party = (PartyPositionView *) ((u8 *) gGameData + 0x60dc + i * 0x1340);
+        Party *party = &gGameData->mParties[i];
         Vec3 *partyPosition = &party->mPosition;
         Vec3 delta;
         Vec3 point;
@@ -280,8 +280,7 @@ void ScriptControlLookPlayer::func_v2(Unk02003260A *ownerAddress) {
     } else {
         s32 i = FindNearestPlayerIndex(character->vfunc_130(), 0x8000);
         if (i != 1) {
-            SetCharacterHandle(&mUnk_20,
-                               (Unk02003260A *) GetPlayerCharacter((Party *) ((u8 *) gGameData + 0x60dc + i * 0x1340)));
+            SetCharacterHandle(&mUnk_20, (Unk02003260A *) GetPlayerCharacter(&gGameData->mParties[i]));
             ControlTurnChar::func_v2(ownerAddress);
             mUnk_29 = 1;
         } else {

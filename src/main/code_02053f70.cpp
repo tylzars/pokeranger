@@ -125,7 +125,7 @@ MapBg::MapBg(Unk02096248C *b) {
             mUnk_e4.mUnk_02 = t.mUnk_02;
             g = (mUnk_e4.mUnk_02 - mUnk_e4.mUnk_00 + 1) * 2;
             mUnk_64 = AllocBlock(g * 2);
-            MI_CpuCopy8((u8 *) mUnk_10.mUnk_14 + mUnk_e4.mUnk_00, mUnk_64, g);
+            MI_CpuCopy8(mUnk_10.mUnk_14 + mUnk_e4.mUnk_00, mUnk_64, g);
             DC_FlushRange(mUnk_64, g);
         } else {
             mUnk_64 = 0;
@@ -159,7 +159,7 @@ MapBg::MapBg(Unk02096248C *b) {
             mUnk_70 = mUnk_68;
         } else {
             mUnk_6c = (void *) mUnk_10.mUnk_08;
-            mUnk_88 = (void *) mUnk_10.mUnk_14;
+            mUnk_88 = mUnk_10.mUnk_14;
             mUnk_70 = (s16 *) mUnk_10.mUnk_1c;
         }
     } else {
@@ -180,7 +180,7 @@ MapBg::MapBg(Unk02096248C *b) {
         }
         c = c * mUnk_10.mUnk_28;
         mUnk_74 = AllocBlock(mUnk_10.mUnk_28 * c * 2);
-        mUnk_88 = (void *) mUnk_10.mUnk_14;
+        mUnk_88 = mUnk_10.mUnk_14;
     }
     k = 0;
     if (mUnk_10.mUnk_01 == 0) {
@@ -190,10 +190,10 @@ MapBg::MapBg(Unk02096248C *b) {
             s32 u;
             s32 r;
             s32 w;
-            u16 *q;
+            const u16 *q;
             s32 n;
             m = 31;
-            q = (u16 *) (mUnk_10.mUnk_14 + 2);
+            q = (const u16 *) (mUnk_10.mUnk_14 + 2);
             n = mUnk_10.mUnk_18 >> 1;
             s32 x = 31;
             s32 y = 31;
@@ -226,7 +226,7 @@ MapBg::MapBg(Unk02096248C *b) {
         o++;
     }
     mUnk_dc = AllocBlock(mUnk_10.mUnk_18 & ~1);
-    MIi_CpuCopy16((u8 *) mUnk_10.mUnk_14, mUnk_dc, mUnk_10.mUnk_18);
+    MIi_CpuCopy16(mUnk_10.mUnk_14, mUnk_dc, mUnk_10.mUnk_18);
 }
 
 #pragma thumb off
@@ -770,7 +770,7 @@ void func_020542f8(MapBg *a, s32 b, s32 c) {
 
 void func_020541e0(MapBg *a) {
     s32 n = a->mUnk_10.mUnk_18 >> 1;
-    u16 *s = (u16 *) a->mUnk_88;
+    const u16 *s = (const u16 *) a->mUnk_88;
     u16 *d = (u16 *) a->mUnk_dc;
     s32 i;
     u32 j;

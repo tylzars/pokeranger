@@ -60,7 +60,7 @@ struct BgAnimBoundsData {
 };
 
 struct BgAnimSlotSetup {
-    /* 00 */ u32 mUnk_00;
+    /* 00 */ const void *mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
     union {
@@ -364,7 +364,7 @@ extern "C" void AdvanceMapBgAnims(MapBg *mapBg) {
                 setup.mUnk_20.mUnk_0c = mapBg->mUnk_10.mUnk_20;
                 setup.mUnk_20.mUnk_0e = mapBg->mUnk_10.mUnk_10;
             } else {
-                setup.mUnk_00 = (u32) mapBg->mUnk_64;
+                setup.mUnk_00 = mapBg->mUnk_64;
                 setup.mUnk_04 = (u32) mapBg->mUnk_68;
                 setup.mUnk_08 = (u32) mapBg->mUnk_60;
                 setup.mUnk_0c = mapBg->mUnk_e4;

@@ -274,11 +274,11 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
         switch (mDrawDesc->mTouchShape) {
             case YAKUMONO_TOUCH_NONE:
             default:
-                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 0);
+                SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 0);
                 TPTarget::mUnk_0c = TPTarget::mUnk_0c & ~2;
                 break;
             case YAKUMONO_TOUCH_CIRCLE: {
-                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 1);
+                SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 1);
                 TPTarget::mUnk_0c = TPTarget::mUnk_0c | 2;
                 u32 e = mDrawDesc->mTouchWidth;
                 TPTarget::mUnk_10 = 0;
@@ -286,7 +286,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
                 break;
             }
             case YAKUMONO_TOUCH_RECT: {
-                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 1);
+                SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 1);
                 TPTarget::mUnk_0c = TPTarget::mUnk_0c | 2;
                 u32 e = (u32) mDrawDesc->mTouchHeight >> 1;
                 u32 f = (u32) mDrawDesc->mTouchWidth >> 1;
@@ -297,7 +297,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
             }
         }
     } else {
-        SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 0);
+        SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 0);
         TPTarget::mUnk_0c = TPTarget::mUnk_0c & ~2;
     }
     ClearYakumonoTotals(this);

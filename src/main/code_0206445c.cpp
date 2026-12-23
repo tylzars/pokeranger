@@ -9,8 +9,8 @@ CachedDataFileRef *LoadDataFileRef(CachedDataFileRef *ref, const void *path) {
     return ref;
 }
 
-CachedDataFileRef *CreateEmptyDataFileRef(CachedDataFileRef *ref, const void *size, s32 flags) {
-    ref->mFile = CreateEmptyDataFile(GetDataFileCache(), (u32) size, flags);
+CachedDataFileRef *CreateEmptyDataFileRef(CachedDataFileRef *ref, u32 size, s32 flags) {
+    ref->mFile = CreateEmptyDataFile(GetDataFileCache(), size, flags);
     return ref;
 }
 

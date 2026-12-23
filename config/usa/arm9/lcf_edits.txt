@@ -222,11 +222,11 @@ alias FillTrail _Z9FillTrailP12SegmentChainP4Vec3 0
 alias GetSegmentAnimSet _Z17GetSegmentAnimSeti 0
 alias HasSegmentChain _Z15HasSegmentChaini 0
 alias GetKind119ChainData _Z19GetKind119ChainDatav 0
-alias UnlinkTPTarget _Z14UnlinkTPTargetP12Unk02045a44AP12Unk02045a44B 0
-alias LinkTPTarget _Z12LinkTPTargetP12Unk02045a44AP12Unk02045a44B 0
+alias UnlinkTPTarget _Z14UnlinkTPTargetP11TPTargetMgrP8TPTarget 0
+alias LinkTPTarget _Z12LinkTPTargetP11TPTargetMgrP8TPTarget 0
 alias func_0204fc00 _Z13func_0204fc00P3Mapi 0
 alias func_0204fe90 _Z13func_0204fe90P3MapP4Vec3ii 0
-alias func_02053e88 _Z13func_02053e88Pv 0
+alias func_02053e88 _Z13func_02053e88P18UnkStruct_02053f40 0
 alias GetMapScreenPosition _Z20GetMapScreenPositionPP3MapP4Vec3 0
 alias GetMapOrigin _Z12GetMapOriginPP3Map 0
 alias GetCellTerrain _Z14GetCellTerrainP7MapCollP11MapCellAttr 0
@@ -632,7 +632,7 @@ alias ExtendTrailTo _Z13ExtendTrailToP12SegmentChainP4Vec3 0
 alias RecordTrailPoint _Z16RecordTrailPointP12SegmentChainP4Vec3 0
 alias GetSegmentChainData _Z19GetSegmentChainDatai 0
 alias BuildSegmentDescName _Z20BuildSegmentDescNameii 0
-alias SetTouchListed _Z14SetTouchListedP12Unk02045a44Bi 0
+alias SetTouchListed _Z14SetTouchListedP8TPTargeti 0
 alias func_02047acc _Z13func_02047accP6MapMgrj 0
 alias func_0204fe18 _Z13func_0204fe18P3MapP4Vec3S2_ 0
 alias func_02053dd0 _Z13func_02053dd0P18UnkStruct_02053f40P3Map 0
@@ -2958,7 +2958,7 @@ alias IsDone _ZN5Telop6IsDoneEv 0
 alias ReleaseVram _ZN5Telop11ReleaseVramEv 0
 alias ReleaseData _ZN5Telop11ReleaseDataEv 0
 alias GetDataFileRefEntryByIndex _Z26GetDataFileRefEntryByIndexP17CachedDataFileRefj 0
-alias CreateEmptyDataFileRef _Z22CreateEmptyDataFileRefP17CachedDataFileRefPKvi 0
+alias CreateEmptyDataFileRef _Z22CreateEmptyDataFileRefP17CachedDataFileRefji 0
 alias LoadDataFileRef _Z15LoadDataFileRefP17CachedDataFileRefPKv 0
 alias SetDeleteOnRelease _Z18SetDeleteOnReleaseP13DataFileCachei 0
 alias RemoveUnusedDataFiles _Z21RemoveUnusedDataFilesP13DataFileCache 0
@@ -3416,7 +3416,7 @@ alias func_02066bb8 _ZN10EffectBaseD0Ev 0
 alias func_02066c2c _ZN10EffectBaseD1Ev 0
 alias func_02066c98 _ZN10EffectBaseC1Ev 0
 alias func_02066cec _ZN10EffectBaseC2Ev 0
-alias func_02066d40 _ZN10EffectBaseC2EPKvi 0
+alias func_02066d40 _ZN10EffectBaseC2Eji 0
 alias func_02066dbc _ZN10EffectBaseC2EPc 0
 alias func_02066e48 _ZN13PolygonEffectD0Ev 0
 alias RemoveAllPolygonEffects _Z23RemoveAllPolygonEffectsP16PolygonEffectMgr 0

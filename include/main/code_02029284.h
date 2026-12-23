@@ -27,7 +27,7 @@ ObjEntry *TakeObjOamEntry(Obj *obj);
 
 class ObjBase : public Obj {
 public:
-    ObjBase(u16 a, const void *b);
+    ObjBase(u16 a, u32 b);
     virtual ~ObjBase();
     u8 *FindDesc(const char *a);
     void LoadDataFile(const char *a);

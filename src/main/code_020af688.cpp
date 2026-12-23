@@ -153,17 +153,17 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
     } else {
         mFlags &= ~COLLISION_FLAG_ENABLED;
     }
-    ((Unk02045a44B *) ((u8 *) this + 0x344))->vfunc_2(this);
+    ((TPTarget *) ((u8 *) this + 0x344))->func_v2((s32) this);
     TPTarget::mUnk_14 = 4;
     if (mDesc != NULL) {
         switch (mDesc->mTouchShape) {
             case 0:
             default:
-                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 0);
+                SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 0);
                 TPTarget::mUnk_0c &= ~2;
                 break;
             case 1:
-                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 1);
+                SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 1);
                 TPTarget::mUnk_0c |= 2;
                 {
                     s32 x = (u32) mDesc->mTouchWidth >> 1;
@@ -172,7 +172,7 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
                 }
                 break;
             case 2:
-                SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 1);
+                SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 1);
                 TPTarget::mUnk_0c |= 2;
                 {
                     s32 y = (u32) mDesc->mTouchHeight >> 1;
@@ -184,7 +184,7 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
                 break;
         }
     } else {
-        SetTouchListed((Unk02045a44B *) ((u8 *) this + 0x344), 0);
+        SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 0);
         TPTarget::mUnk_0c &= ~2;
     }
     if (collector != NULL) {

@@ -212,7 +212,7 @@ struct Unk020519ccM {
 struct Unk020569d0A {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ const u8 *mUnk_08;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u16 mUnk_0e;
     /* 10 */ s32 mUnk_10;

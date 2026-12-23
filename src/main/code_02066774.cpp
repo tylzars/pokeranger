@@ -37,7 +37,7 @@ EffectBase::EffectBase(char *b) {
     LoadEffectBaseFile(this, b);
 }
 
-EffectBase::EffectBase(const void *b, s32 c) {
+EffectBase::EffectBase(u32 b, s32 c) {
     InitEffectBase(this);
     CachedDataFileRef *n = (CachedDataFileRef *) ::operator new(4);
     if (n != NULL) {

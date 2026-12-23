@@ -20,9 +20,9 @@ UnkStruct_02053f40::UnkStruct_02053f40() {
 UnkStruct_02053f40::~UnkStruct_02053f40() {}
 
 void UnkStruct_02053f40::func_02053ea8() {
-    mUnk_7c = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
+    mUnk_7c.x = 0;
+    mUnk_7c.y = 0;
+    mUnk_7c.z = 0;
     mUnk_88 = 0x1000;
     mUnk_a4 = 0;
     mUnk_8c = 0;
@@ -40,15 +40,15 @@ void UnkStruct_02053f40::func_02053ea8() {
     u.y = w.y;
     u.z = w.z;
     CopyVec(&mUnk_00.mUnk_1c, &u);
-    mUnk_64 = v.x;
-    mUnk_68 = v.y;
-    mUnk_6c = v.z;
+    mUnk_64.x = v.x;
+    mUnk_64.y = v.y;
+    mUnk_64.z = v.z;
     func_02053c00();
 }
 
-Unk02053e88A func_02053e88(void *a) {
+Unk02053e88A func_02053e88(UnkStruct_02053f40 *a) {
     Vec3 r;
-    VEC_Add((Vec3 *) ((u8 *) a + 0x64), (Vec3 *) ((u8 *) a + 0x7c), &r);
+    VEC_Add(&a->mUnk_64, &a->mUnk_7c, &r);
     return (Unk02053e88A &) r;
 }
 
@@ -150,9 +150,9 @@ void UnkStruct_02053f40::func_02053c00() {
                 y = p->y;
                 z = p->z;
             } else {
-                x = mUnk_64;
-                y = mUnk_68;
-                z = mUnk_6c;
+                x = mUnk_64.x;
+                y = mUnk_64.y;
+                z = mUnk_64.z;
             }
             break;
     }
@@ -164,15 +164,15 @@ void UnkStruct_02053f40::func_02053c00() {
         mUnk_8c = mUnk_8c + 1;
         s32 t = (mUnk_8c << 12) / mUnk_90;
         Vec3 b;
-        b.x = mUnk_70;
-        b.y = mUnk_74;
-        b.z = mUnk_78;
+        b.x = mUnk_70.x;
+        b.y = mUnk_70.y;
+        b.z = mUnk_70.z;
         SubtractFromVec(&a, &b);
         ScaleVec(&a, t);
         Vec3 c;
-        c.x = mUnk_70;
-        c.y = mUnk_74;
-        c.z = mUnk_78;
+        c.x = mUnk_70.x;
+        c.y = mUnk_70.y;
+        c.z = mUnk_70.z;
         AddToVec(&a, &c);
         x = a.x;
         y = a.y;
@@ -181,9 +181,9 @@ void UnkStruct_02053f40::func_02053c00() {
         mUnk_90 = 0;
         mUnk_8c = mUnk_90;
     }
-    mUnk_64 = x;
-    mUnk_68 = y;
-    mUnk_6c = z;
+    mUnk_64.x = x;
+    mUnk_64.y = y;
+    mUnk_64.z = z;
 }
 
 enum Unk02053b5cA { Unk02053b5cA_0 };
@@ -227,9 +227,9 @@ void UnkStruct_02053f40::func_02053adc(Vec3 *a, s32 b) {
     mUnk_a8 = a->x;
     mUnk_ac = a->y;
     mUnk_b0 = a->z;
-    mUnk_70 = mUnk_64;
-    mUnk_74 = mUnk_68;
-    mUnk_78 = mUnk_6c;
+    mUnk_70.x = mUnk_64.x;
+    mUnk_70.y = mUnk_64.y;
+    mUnk_70.z = mUnk_64.z;
     mUnk_8c = 0;
     mUnk_90 = b;
     if (mUnk_90 == 0) {
@@ -240,9 +240,9 @@ void UnkStruct_02053f40::func_02053adc(Vec3 *a, s32 b) {
 void UnkStruct_02053f40::func_02053aa0(s32 a, s32 b) {
     mUnk_a4 = 3;
     mUnk_a8 = a;
-    mUnk_70 = mUnk_64;
-    mUnk_74 = mUnk_68;
-    mUnk_78 = mUnk_6c;
+    mUnk_70.x = mUnk_64.x;
+    mUnk_70.y = mUnk_64.y;
+    mUnk_70.z = mUnk_64.z;
     mUnk_8c = 0;
     mUnk_90 = b;
     if (mUnk_90 == 0) {
@@ -253,9 +253,9 @@ void UnkStruct_02053f40::func_02053aa0(s32 a, s32 b) {
 void UnkStruct_02053f40::func_02053a64(s32 a, s32 b) {
     mUnk_a4 = 1;
     mUnk_a8 = a;
-    mUnk_70 = mUnk_64;
-    mUnk_74 = mUnk_68;
-    mUnk_78 = mUnk_6c;
+    mUnk_70.x = mUnk_64.x;
+    mUnk_70.y = mUnk_64.y;
+    mUnk_70.z = mUnk_64.z;
     mUnk_8c = 0;
     mUnk_90 = b;
     if (mUnk_90 == 0) {
@@ -266,9 +266,9 @@ void UnkStruct_02053f40::func_02053a64(s32 a, s32 b) {
 void UnkStruct_02053f40::func_02053a20(Unk02003260A *a, s32 b) {
     mUnk_a4 = 4;
     SetCharacterHandle(&mUnk_b4, a);
-    mUnk_70 = mUnk_64;
-    mUnk_74 = mUnk_68;
-    mUnk_78 = mUnk_6c;
+    mUnk_70.x = mUnk_64.x;
+    mUnk_70.y = mUnk_64.y;
+    mUnk_70.z = mUnk_64.z;
     mUnk_8c = 0;
     mUnk_90 = b;
     if (mUnk_90 == 0) {

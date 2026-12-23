@@ -5,7 +5,9 @@
 #include "main/code_02003260G.h"
 #include "main/code_02053f40.h"
 
-void SetTouchListed(Unk02045a44B *object, int listed);
+class TPTarget;
+
+void SetTouchListed(TPTarget *object, int listed);
 
 class TPTarget {
 public:
@@ -18,7 +20,7 @@ public:
     virtual s32 func_v70(s32 a, s32 b);
 
     /* 04 */ TPTarget *mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ TPTarget *mUnk_08;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 pad_0d[0x3];
     /* 10 */ s32 mUnk_10;
@@ -47,7 +49,6 @@ public:
 
 struct Unk020346f0D;
 struct Unk02003260A;
-struct Unk02045a44A;
 
 class PlayerTouchState {
 public:

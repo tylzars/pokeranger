@@ -11,5 +11,5 @@ struct MapBmpData {
     /* 04 */ u16 mColorCount;
     /* 06 */ u16 mBlockTiles;
     /* 08 */ s32 mChars;
-    /* 0c */ s32 mPalette;
+    /* 0c */ const u8 *mPalette;
 };

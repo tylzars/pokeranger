@@ -62,11 +62,6 @@ public:
 struct WazaSound;
 struct Unk020f4fb0;
 
-struct PartyPositionView {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ Vec3 mPosition;
-};
-
 s32 FindNearestPlayerIndex(Vec3 *position, s32 range);
 u8 GetMicrophoneHistoryValue(Unk020f4fb0 *history, u8 *values, s32 offset);
 void RefreshMicrophoneStats(Unk020f4fb0 *history);

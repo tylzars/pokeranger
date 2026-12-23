@@ -37,7 +37,7 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
     s32 chunkCount;
     s32 charData;
     s32 charSize;
-    s32 paletteData;
+    const u8 *paletteData;
     s32 paletteSize;
     s32 screenWidth;
     s32 screenHeight;
@@ -73,7 +73,7 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
         for (k = 0; k < chunkCount; k++) {
             if (func_020d57d8(chunk, "PALT", 4) == 0) {
                 u32 paletteCount = (chunk[12] + ((chunk[13] << 8) + ((chunk[15] << 24) + (chunk[14] << 16))));
-                paletteData = (s32) (chunk + 16);
+                paletteData = chunk + 16;
                 if ((chunk[8] + ((chunk[9] << 8) + ((chunk[11] << 24) + (chunk[10] << 16)))) == 0x100 &&
                     paletteCount == 16) {
                     paletteSize = 0x2000;
@@ -157,7 +157,7 @@ MapData::MapData(s32 mapId) {
     mUnk_0310 = AllocBlock((GetFileDataSize(&mapFile) + 4) >> 2 << 2);
     ReadFileData(&mapFile, mUnk_0310, 0);
     DC_FlushRange(mUnk_0310, GetFileDataSize(&mapFile));
-    dataFile = (DataFile *) ::operator new(0x3c);
+    dataFile = new DataFile;
     if (dataFile != NULL) {
         fileSize = GetFileDataSize(&mapFile);
         void *dataBuffer = mUnk_0310;
@@ -221,7 +221,7 @@ MapData::MapData(s32 mapId) {
         mUnk_0318[0].mUnk_10 = sizes[0];
         mUnk_0318[0].mUnk_14 = sizes[1];
         mUnk_0318[0].mUnk_04 = (s32) FindDataFileEntry(mUnk_0314, "map_cgx");
-        mUnk_0318[0].mUnk_08 = (s32) FindDataFileEntry(mUnk_0314, "map_pal");
+        mUnk_0318[0].mUnk_08 = FindDataFileEntry(mUnk_0314, "map_pal");
         u16 *screenHeader = (u16 *) FindDataFileEntry(mUnk_0314, "map_scr");
         mUnk_0318[0].mUnk_0c = screenHeader[0];
         mUnk_0318[0].mUnk_0e = screenHeader[1];
@@ -231,7 +231,7 @@ MapData::MapData(s32 mapId) {
             mUnk_0318[1].mUnk_10 = sizes[0];
             mUnk_0318[1].mUnk_14 = sizes[1];
             mUnk_0318[1].mUnk_04 = (s32) FindDataFileEntry(mUnk_0314, "map2_cgx");
-            mUnk_0318[1].mUnk_08 = (s32) FindDataFileEntry(mUnk_0314, "map2_pal");
+            mUnk_0318[1].mUnk_08 = FindDataFileEntry(mUnk_0314, "map2_pal");
             screenHeader = (u16 *) FindDataFileEntry(mUnk_0314, "map2_scr");
             mUnk_0318[1].mUnk_0c = screenHeader[0];
             mUnk_0318[1].mUnk_0e = screenHeader[1];

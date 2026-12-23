@@ -10821,7 +10821,7 @@ void EncountWipe::Draw() {
 }
 
 ModeField::TPTargetHpgauge::TPTargetHpgauge() {
-    SetTouchListed((Unk02045a44B *) this, 1);
+    SetTouchListed(this, 1);
     mUnk_0c |= 2;
     mUnk_14 = 1;
     mUnk_0c |= 4;

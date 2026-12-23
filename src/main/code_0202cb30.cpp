@@ -416,9 +416,9 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mUnk_3dc = 0x860;
     self->func_02002494(spawn->mUnk_18);
     func_020053c8(self, 0);
-    SetTouchListed((Unk02045a44B *) &(TPTarget &) *self, 1);
+    SetTouchListed(&(TPTarget &) *self, 1);
     self->mUnk_14 = 4;
-    ((Unk02045a44B *) &(TPTarget &) *self)->vfunc_2(self);
+    ((TPTarget &) *self).func_v2((s32) self);
     self->SetTouchable(1);
     switch (self->mKind) {
         case 1:

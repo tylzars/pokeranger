@@ -1,24 +1,25 @@
 #include "main/code_02045a44.h"
+#include "main/code_02045bc0.h"
 
 #pragma thumb off
 
-void LinkTPTarget(Unk02045a44A *list, Unk02045a44B *node) {
-    node->mNext = list->mHead;
-    if (node->mNext != NULL) {
-        node->mNext->mPrev = node;
+void LinkTPTarget(TPTargetMgr *list, TPTarget *node) {
+    node->mUnk_04 = list->mHead;
+    if (node->mUnk_04 != NULL) {
+        node->mUnk_04->mUnk_08 = node;
     }
-    node->mPrev = NULL;
+    node->mUnk_08 = NULL;
     list->mHead = node;
 }
 
-void UnlinkTPTarget(Unk02045a44A *list, Unk02045a44B *node) {
-    if (node->mNext != NULL) {
-        node->mNext->mPrev = node->mPrev;
+void UnlinkTPTarget(TPTargetMgr *list, TPTarget *node) {
+    if (node->mUnk_04 != NULL) {
+        node->mUnk_04->mUnk_08 = node->mUnk_08;
     }
-    if (node->mPrev != NULL) {
-        node->mPrev->mNext = node->mNext;
+    if (node->mUnk_08 != NULL) {
+        node->mUnk_08->mUnk_04 = node->mUnk_04;
     }
     if (list->mHead == node) {
-        list->mHead = node->mNext;
+        list->mHead = node->mUnk_04;
     }
 }

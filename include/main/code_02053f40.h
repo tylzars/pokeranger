@@ -26,15 +26,9 @@ public:
     /* 00 */ ZSortCamera mUnk_00;
     /* 60 */ u8 mUnk_60;
     /* 61 */ u8 pad_61[0x3];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
+    /* 64 */ Vec3 mUnk_64;
+    /* 70 */ Vec3 mUnk_70;
+    /* 7c */ Vec3 mUnk_7c;
     /* 88 */ s32 mUnk_88;
     /* 8c */ s32 mUnk_8c;
     /* 90 */ s32 mUnk_90;
