@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-HeapBlock **func_0201cf80(Unk0201cf54 *allocator, u32 size, s32 useFirst) {
+HeapBlock **AllocInRange(RangeAllocator *allocator, u32 size, s32 useFirst) {
     HeapBlock *node = allocator->mFreeNodes.mHead;
     HeapBlock *block;
     HeapBlock **slot;
@@ -32,7 +32,7 @@ HeapBlock **func_0201cf80(Unk0201cf54 *allocator, u32 size, s32 useFirst) {
     return NULL;
 }
 
-void func_0201cf54(Unk0201cf54 *allocator, HeapBlock **block) {
+void FreeRangeBlock(RangeAllocator *allocator, HeapBlock **block) {
     if (block != NULL) {
         if (*block != NULL) {
             RemoveHeapBlock(*block);

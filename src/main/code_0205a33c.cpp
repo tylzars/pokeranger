@@ -127,7 +127,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         if (spawn->mUnk_04 != 0) {
             object->mUnk_478 = spawn->mUnk_04;
         }
-        value = func_0201ad40(data_020f18b4, object);
+        value = func_0201ad40(gMissionData, object);
         if (value > 0) {
             func_02002770(data_020f1884, object, value);
         }

@@ -22,7 +22,7 @@ static inline u32 func_0201b174_inline2(FSFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-s32 func_0201b174(Unk0201b174 *missionData) {
+s32 LoadMissionFile(MissionData *missionData) {
     FSFile file;
     FSFile deliveryFile;
     char name[48];
@@ -49,7 +49,7 @@ s32 func_0201b174(Unk0201b174 *missionData) {
     s32 m;
     s32 i;
 
-    if (missionData->mUnk_000 < 0x1039 || missionData->mUnk_000 > 0x103f) {
+    if (missionData->mMissionId < DELIVERY_MISSION_FIRST_ID || missionData->mMissionId > DELIVERY_MISSION_LAST_ID) {
         InitFile(&file);
         if (OpenCompressibleFile(&file, missionData->mUnk_164)) {
             loaded = 1;

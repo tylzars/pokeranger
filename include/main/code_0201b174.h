@@ -70,10 +70,10 @@ struct Unk0201b174E {
     /* 24 */ u32 mUnk_24[4][3];
 };
 
-struct Unk0201b174 {
-    /* 000 */ s16 mUnk_000;
+struct MissionData {
+    /* 000 */ s16 mMissionId;
     /* 002 */ s16 mUnk_002;
-    /* 004 */ u32 mUnk_004[32];
+    /* 004 */ u32 mVariables[32];
     /* 084 */ u32 mUnk_084[32];
     /* 104 */ u8 *mMissionInfo;
     /* 108 */ u8 *mMapEvents;
@@ -109,4 +109,4 @@ struct Unk0201b174 {
     /* 1e4 */ char mUnk_1e4[1];
 };
 
-s32 func_0201b174(Unk0201b174 *missionData);
+s32 LoadMissionFile(MissionData *missionData);

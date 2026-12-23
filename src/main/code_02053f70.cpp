@@ -257,7 +257,7 @@ MapBg::~MapBg() {
         func_020b20b0(mUnk_dc);
     }
     if (mUnk_0c != 0) {
-        func_0201c970(data_020f18bc, &mUnk_0c->mUnk_00);
+        func_0201c970(gRegionAllocator, &mUnk_0c->mNode);
         mUnk_0c = 0;
     }
     LineScrollMgr *d = gLineScrollMgr;
@@ -279,13 +279,13 @@ s32 func_020552dc(MapBg *a) {
         c = b;
     }
     if (a->mUnk_0c == 0) {
-        a->mUnk_0c = func_0201c9b8(data_020f18bc, a->mUnk_46, b, 64);
+        a->mUnk_0c = func_0201c9b8(gRegionAllocator, a->mUnk_46, b, 64);
     }
     if (a->mUnk_0c != 0) {
         if (a->mUnk_46 == 2) {
-            QueueCallThreeArgs(gCallQueue, 64, (s32) a->mUnk_6c, func_0201cf50(a->mUnk_0c), c);
+            QueueCallThreeArgs(gCallQueue, 64, (s32) a->mUnk_6c, GetBlockOffset(a->mUnk_0c), c);
         } else if (a->mUnk_46 == 3) {
-            QueueCallThreeArgs(gCallQueue, 65, (s32) a->mUnk_6c, func_0201cf50(a->mUnk_0c), c);
+            QueueCallThreeArgs(gCallQueue, 65, (s32) a->mUnk_6c, GetBlockOffset(a->mUnk_0c), c);
         }
         return 1;
     }
@@ -319,12 +319,12 @@ s32 func_02055080(MapBg *a, s32 b) {
         n = p / o;
     }
     if (a->mUnk_0c == 0) {
-        a->mUnk_0c = func_0201c9b8(data_020f18bc, m, p, 64);
+        a->mUnk_0c = func_0201c9b8(gRegionAllocator, m, p, 64);
     }
     if (a->mUnk_0c == 0) {
         return 0;
     }
-    r = func_0201cf50(a->mUnk_0c);
+    r = GetBlockOffset(a->mUnk_0c);
     f((s32) a->mUnk_98, 0, 64);
     if (b != 0) {
         for (i = 0; i < n; i++) {
@@ -756,7 +756,7 @@ void MapBg::vfunc_2() {
 
 void MapBg::ReleaseBg() {
     mUnk_41 = 1;
-    func_0201c970(data_020f18bc, &mUnk_0c->mUnk_00);
+    func_0201c970(gRegionAllocator, &mUnk_0c->mNode);
     mUnk_0c = 0;
     LineScrollMgr *p = gLineScrollMgr;
     StopLineScrollWaves(p, GetBgBit(mUnk_46));

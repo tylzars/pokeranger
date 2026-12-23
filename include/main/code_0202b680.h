@@ -3,6 +3,6 @@
 #include "types.h"
 #include "main/code_0202c330.h"
 
-struct Unk0201c9c4B;
+struct RegionBlock;
 
-Unk0201c9c4B *GetBgCharsBlock(Bg *background);
+RegionBlock *GetBgCharsBlock(Bg *background);

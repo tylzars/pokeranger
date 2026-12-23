@@ -62,9 +62,9 @@ MsgWindow::MsgWindow()
 MsgWindow::~MsgWindow() {
     if (mUnk_624 != 0) {
         if (mUnk_010 < 4) {
-            func_0201c970(data_020f18bc, &mUnk_624->mUnk_00);
+            func_0201c970(gRegionAllocator, &mUnk_624->mNode);
         } else {
-            func_0201c968(data_020f18bc, &mUnk_624->mUnk_00);
+            func_0201c968(gRegionAllocator, &mUnk_624->mNode);
         }
     }
 }
@@ -136,9 +136,9 @@ void func_020977d0(MsgWindow *a) {
     func_020977b0(a);
     if (a->mUnk_624 != 0) {
         if (a->mUnk_010 < 4) {
-            func_0201c970(data_020f18bc, &a->mUnk_624->mUnk_00);
+            func_0201c970(gRegionAllocator, &a->mUnk_624->mNode);
         } else {
-            func_0201c968(data_020f18bc, &a->mUnk_624->mUnk_00);
+            func_0201c968(gRegionAllocator, &a->mUnk_624->mNode);
         }
         a->mUnk_624 = 0;
     }
@@ -232,11 +232,11 @@ u32 func_02097614(MsgWindow *a) {
 }
 
 u32 func_02097604(MsgWindow *a) {
-    return func_0201cf50(a->mUnk_624);
+    return GetBlockOffset(a->mUnk_624);
 }
 
 u32 func_020975ec(MsgWindow *a) {
-    return (func_0201cf50(a->mUnk_624) << 11) >> 16;
+    return (GetBlockOffset(a->mUnk_624) << 11) >> 16;
 }
 
 void func_02097598(MsgWindow *a) {
@@ -487,14 +487,14 @@ void func_02096f20(s32 a, s32 b, s32 c) {
 void func_02096ec8(UnkStruct_02096d18 *a) {
     if (a->mUnk_10bc != 0) {
         if (a->mUnk_10c4 < 4) {
-            func_0201c970(data_020f18bc, a->mUnk_10bc);
+            func_0201c970(gRegionAllocator, a->mUnk_10bc);
         } else {
-            func_0201c968(data_020f18bc, a->mUnk_10bc);
+            func_0201c968(gRegionAllocator, a->mUnk_10bc);
         }
         a->mUnk_10bc = 0;
     }
     if (a->mUnk_1108 != 0) {
-        func_0201cf54(data_020f18c0, a->mUnk_1108);
+        FreeRangeBlock(gRangeAllocator, a->mUnk_1108);
         a->mUnk_1108 = 0;
     }
 }

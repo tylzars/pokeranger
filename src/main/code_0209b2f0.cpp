@@ -276,17 +276,17 @@ s32 ScriptThread::func_0209c824(s32 b) {
 s32 ScriptThread::func_0209c508(s32) {
     switch (mUnk_34[mStackTop--]) {
         case 0:
-            mUnk_34[++mStackTop] = func_020190bc(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex]);
+            mUnk_34[++mStackTop] = func_020190bc(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex]);
             break;
         case 1: {
             s32 k = mStackTop;
             mStackTop--;
             mUnk_34[++mStackTop] =
-                data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mPartyIndex]].mUnk_610[mUnk_34[k]] != 0 ? 1 : 0;
+                gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mUnk_610[mUnk_34[k]] != 0 ? 1 : 0;
             break;
         }
         case 2:
-            mUnk_34[++mStackTop] = func_020190ac(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex]);
+            mUnk_34[++mStackTop] = func_020190ac(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex]);
             break;
         case 4:
             mUnk_34[++mStackTop] = data_020f18c8->vfunc_65(mPartyIndex);
@@ -392,7 +392,7 @@ s32 ScriptThread::func_0209c41c(s32) {
 }
 
 s32 ScriptThread::func_0209c18c(s32) {
-    Unk02040018E *r6 = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->mUnk_2f8;
+    Unk02040018E *r6 = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
     s32 k = mUnk_34[mStackTop--];
     s32 n = 0;
     s32 i;
@@ -509,16 +509,16 @@ s32 ScriptThread::func_0209c094(s32) {
     switch (k) {
         case 0:
             for (i = 0x200015; n == 0 && i < 0x200033; i++) {
-                if (func_0201c21c(data_020f18b8, i) == 1) {
+                if (GetVariable(gMissionState, i) == 1) {
                     n = i;
                 }
             }
             mUnk_34[++mStackTop] = i;
             break;
         case 1: {
-            s32 r4 = func_0201936c(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], 3);
+            s32 r4 = func_0201936c(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], 3);
             for (i = 0x200015; i < 0x200033; i++) {
-                if (func_0201c21c(data_020f18b8, i) == 2) {
+                if (GetVariable(gMissionState, i) == 2) {
                     r4++;
                 }
             }
@@ -527,8 +527,8 @@ s32 ScriptThread::func_0209c094(s32) {
         }
         case 2:
             for (i = 0x200015; i < 0x200033; i++) {
-                if (func_0201c21c(data_020f18b8, i) == 1) {
-                    func_0201c324(data_020f18b8, i, 2);
+                if (GetVariable(gMissionState, i) == 1) {
+                    SetVariable(gMissionState, i, 2);
                     n++;
                 }
             }
@@ -546,7 +546,7 @@ s32 ScriptThread::func_0209bc7c(s32) {
     Unk02040018S v1;
     s32 x = mUnk_34[mStackTop--];
     if (x == 5) {
-        UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+        UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
         v1.mUnk_00 = mUnk_34[mStackTop--];
         v1.mUnk_08 = 0;
         v1.mUnk_0c = *p->vfunc_130();
@@ -597,7 +597,7 @@ s32 ScriptThread::func_0209bc7c(s32) {
                 mUnk_34[++mStackTop] = ((UnkStruct_020346f0 *) o)->func_020440b8();
                 break;
             case 6: {
-                UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+                UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
                 v1.mUnk_00 = o->vfunc_10();
                 v1.mUnk_08 = 0;
                 v1.mUnk_0c = *o->vfunc_130();
@@ -632,22 +632,22 @@ s32 ScriptThread::func_0209bc7c(s32) {
                 mUnk_34[++mStackTop] = ((UnkStruct_020346f0 *) o)->func_02044090();
                 break;
             case 9:
-                func_02015a90(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+                StartFollowerRunsToPosition(&gGameData->mParties[mPartyIndex], 0);
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 10:
-                func_02015a0c(&data_020f18ac->mUnk_60dc[mPartyIndex]);
+                ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 11:
-                if (func_02015c08(&data_020f18ac->mUnk_60dc[mPartyIndex]) == 0) {
+                if (func_02015c08(&gGameData->mParties[mPartyIndex]) == 0) {
                     return 1;
                 }
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 12: {
                 s32 t = mUnk_34[mStackTop--];
-                func_02015b70(&data_020f18ac->mUnk_60dc[mPartyIndex], t != 0 ? 1 : 0);
+                RecallFollowers(&gGameData->mParties[mPartyIndex], t != 0 ? 1 : 0);
                 mUnk_34[++mStackTop] = 0;
                 break;
             }
@@ -663,7 +663,7 @@ s32 ScriptThread::func_0209bb10(s32) {
     s32 q;
     s32 k;
     k = mUnk_34[mStackTop--];
-    q = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->mUnk_2f8->mUnk_08;
+    q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_08;
     switch (k) {
         case 0: {
             Vec3 *t = func_02003758(data_020f1884, mUnk_34[mStackTop--])->vfunc_130();
@@ -744,7 +744,7 @@ void func_0209b7a8(ScriptMgr *a, s32 b, s32 c, s32 d) {
     if (n == 0) {
         return;
     }
-    UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[b], 0);
+    UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[b], 0);
     UnkStruct_02053f40 *t = data_020f18c8->vfunc_94(b);
     UnkStruct_020f18c8 *g = data_020f18c8;
     Unk02053e88A v = func_02053dd0(t, (Unk02003260C *) p->mUnk_2f8);
@@ -882,7 +882,7 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
     func_0209af58(a);
     v = c;
     if (c > 0) {
-        if (c < 0x1039 || c > 0x103f) {
+        if (c < DELIVERY_MISSION_FIRST_ID || c > DELIVERY_MISSION_LAST_ID) {
             if (c < 0x1000) {
                 if (c == 100) {
                     v = 0;
@@ -902,8 +902,8 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
                 r4 = data_020eef24[v].mUnk_00;
                 r6 = data_020eef24[v].mUnk_04;
             } else {
-                r4 = OFFSET_PTR(const char, data_020f18b4, 0x1a4);
-                r6 = OFFSET_PTR(const char, data_020f18b4, 0x1e4);
+                r4 = OFFSET_PTR(const char, gMissionData, 0x1a4);
+                r6 = OFFSET_PTR(const char, gMissionData, 0x1e4);
             }
             InitFile(&f);
             if (OpenCompressibleFile(&f, r4)) {
@@ -931,14 +931,14 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
                 FS_CloseFile(&f);
             }
         } else {
-            const void *data = data_020f18b4->mUnk_14c;
-            u32 size = data_020f18b4->mUnk_158;
+            const void *data = gMissionData->mUnk_14c;
+            u32 size = gMissionData->mUnk_158;
             ClearDataFile(&k);
             LoadDataFileData(&k, data, size);
             a->mScripts = (ScriptRecord **) FindDataFileEntry(&k, "table");
             a->mScriptCount = *(s32 *) a->mScripts;
-            data = data_020f18b4->mUnk_150;
-            size = data_020f18b4->mUnk_15c;
+            data = gMissionData->mUnk_150;
+            size = gMissionData->mUnk_15c;
             ClearDataFile(&l);
             LoadDataFileData(&l, data, size);
             a->mParams = (s32 *) FindDataFileEntry(&l, "paramlist");

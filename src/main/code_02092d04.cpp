@@ -283,8 +283,8 @@ void Yakumono::func_020023b8() {
                 data_020f18c8->vfunc_32(mUnk_51a, mUnk_51c->mUnk_04, this, r8, v1);
                 if (mUnk_504 != 0) {
                     data_020f18c8->vfunc_33(mUnk_51a, mUnk_504);
-                } else if (data_020f18b8 != 0) {
-                    s32 r2 = func_0201a92c(data_020f18b4, this);
+                } else if (gMissionState != 0) {
+                    s32 r2 = func_0201a92c(gMissionData, this);
                     if (r2 != 0) {
                         data_020f18c8->vfunc_33(mUnk_51a, r2);
                     }

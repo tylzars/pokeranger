@@ -24,83 +24,83 @@ enum Unk020182c8A { Unk020182c8A_0 };
 
 enum Unk020182c8B { Unk020182c8B_0 };
 
-void func_020182c8(Unk02017a30 *party, Unk02014c24 *save) {
+void CopyPartyFromSaveData(Party *party, SaveData *save) {
     u32 i;
     Unk0201800cE *view = (Unk0201800cE *) save;
     if (view->mUnk_ec4 == 0) {
         return;
     }
-    party->mUnk_20 = view->mUnk_ec6;
-    party->mUnk_04.x = view->mUnk_ec8.x;
-    party->mUnk_04.y = view->mUnk_ec8.y;
-    party->mUnk_04.z = view->mUnk_ec8.z;
+    party->mMemberCount = view->mUnk_ec6;
+    party->mPosition.x = view->mUnk_ec8.x;
+    party->mPosition.y = view->mUnk_ec8.y;
+    party->mPosition.z = view->mUnk_ec8.z;
     party->mUnk_10.x = view->mUnk_ed4.x;
     party->mUnk_10.y = view->mUnk_ed4.y;
     party->mUnk_10.z = view->mUnk_ed4.z;
-    for (i = 0; i < party->mUnk_20; i++) {
+    for (i = 0; i < party->mMemberCount; i++) {
         if (view->mUnk_ee0[i].mUnk_00 != 0) {
-            party->mUnk_24[i].mUnk_00 = 2;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_00 = view->mUnk_ee0B[i].mUnk_04;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_04 = view->mUnk_ee0B[i].mUnk_08;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = view->mUnk_ee0B[i].mUnk_0c;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c = view->mUnk_ee0B[i].mUnk_10;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18 = view->mUnk_ee0B[i].mUnk_1c;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = view->mUnk_ee0B[i].mUnk_28;
+            party->mMembers[i].mKind = PARTY_MEMBER_PLAYER;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_00 = view->mUnk_ee0B[i].mUnk_04;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_04 = view->mUnk_ee0B[i].mUnk_08;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = view->mUnk_ee0B[i].mUnk_0c;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c = view->mUnk_ee0B[i].mUnk_10;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18 = view->mUnk_ee0B[i].mUnk_1c;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = view->mUnk_ee0B[i].mUnk_28;
             Unk020182c8A x = (Unk020182c8A) view->mUnk_ee0B[i].mUnk_2c.mUnk_00;
             Unk020182c8B y = (Unk020182c8B) view->mUnk_ee0B[i].mUnk_2c.mUnk_04;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00 = (s32) x;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 = (s32) y;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00 = (s32) x;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 = (s32) y;
         } else {
-            party->mUnk_24[i].mUnk_00 = 1;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_00 = view->mUnk_ee0[i].mUnk_04;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_04 = view->mUnk_ee0[i].mUnk_08;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_08 = view->mUnk_ee0[i].mUnk_0c;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c = view->mUnk_ee0[i].mUnk_10;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_18 = view->mUnk_ee0[i].mUnk_1c;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_1c = view->mUnk_ee0[i].mUnk_20;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_20 = view->mUnk_ee0[i].mUnk_24;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_24 = view->mUnk_ee0[i].mUnk_28;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_26 = view->mUnk_ee0[i].mUnk_2a;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_28 = view->mUnk_ee0[i].mUnk_2c;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_2a = view->mUnk_ee0[i].mUnk_2e;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_2c = view->mUnk_ee0[i].mUnk_30;
-            party->mUnk_24[i].mUnk_34.mUnk_30 = view->mUnk_ee0[i].mUnk_34;
-            party->mUnk_24[i].mUnk_34.mUnk_31 = view->mUnk_ee0[i].mUnk_35;
+            party->mMembers[i].mKind = PARTY_MEMBER_POKEMON;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_00 = view->mUnk_ee0[i].mUnk_04;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_04 = view->mUnk_ee0[i].mUnk_08;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_08 = view->mUnk_ee0[i].mUnk_0c;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c = view->mUnk_ee0[i].mUnk_10;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_18 = view->mUnk_ee0[i].mUnk_1c;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_1c = view->mUnk_ee0[i].mUnk_20;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_20 = view->mUnk_ee0[i].mUnk_24;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_24 = view->mUnk_ee0[i].mUnk_28;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_26 = view->mUnk_ee0[i].mUnk_2a;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_28 = view->mUnk_ee0[i].mUnk_2c;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_2a = view->mUnk_ee0[i].mUnk_2e;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_2c = view->mUnk_ee0[i].mUnk_30;
+            party->mMembers[i].mUnk_34.mUnk_30 = view->mUnk_ee0[i].mUnk_34;
+            party->mMembers[i].mUnk_34.mUnk_31 = view->mUnk_ee0[i].mUnk_35;
         }
-        party->mUnk_24[i].mUnk_0c = view->mUnk_ee0[i].mUnk_38;
-        party->mUnk_24[i].mUnk_0e = view->mUnk_ee0[i].mUnk_3a;
-        party->mUnk_24[i].mUnk_10 = view->mUnk_ee0[i].mUnk_3c;
-        party->mUnk_24[i].mUnk_31 = view->mUnk_ee0[i].mUnk_01;
+        party->mMembers[i].mUnk_0c = view->mUnk_ee0[i].mUnk_38;
+        party->mMembers[i].mUnk_0e = view->mUnk_ee0[i].mUnk_3a;
+        party->mMembers[i].mUnk_10 = view->mUnk_ee0[i].mUnk_3c;
+        party->mMembers[i].mRecalled = view->mUnk_ee0[i].mUnk_01;
     }
 }
 
-void func_02018280(Unk02017a30 *party) {
+void func_02018280(Party *party) {
     u32 i;
-    for (i = 0; i < party->mUnk_20; i++) {
-        if (party->mUnk_24[i].mUnk_00 == 2) {
-            if (party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_04 == 2) {
-                func_020172b4(party, i);
+    for (i = 0; i < party->mMemberCount; i++) {
+        if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
+            if (party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_04 == 2) {
+                RemoveMemberAt(party, i);
                 func_02018280(party);
                 return;
             }
-        } else if (party->mUnk_24[i].mUnk_00 == 1) {
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_24 = 0;
-            party->mUnk_24[i].mUnk_34.mUnk_00.mUnk_00.mUnk_26 = -1;
+        } else if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_24 = 0;
+            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_26 = -1;
         }
     }
 }
 
-void func_02018260(Unk02017a30 *party) {
-    AddStat64(data_020f18b0, 0x13000000, 1);
-    func_0201592c(party);
+void func_02018260(Party *party) {
+    AddStat64(gPlayStats, 0x13000000, 1);
+    UpdateParty(party);
 }
 
-void func_02018188(Unk020f18ac *a) {
+void func_02018188(GameData *a) {
     Unk0201800cD v;
-    func_0201947c(a->mUnk_56ec + a->mUnk_56e4, 12);
-    func_02018830(&a->mUnk_60dc[0], 0);
-    func_020186dc(&a->mUnk_60dc[a->mUnk_56e4], 0);
-    data_020f18b4->mUnk_002 = 0x1010;
+    func_0201947c(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
+    InitParty(&a->mParties[0], 0);
+    SetupStartMembers(&a->mParties[a->mLocalPlayerIndex], 0);
+    gMissionData->mUnk_002 = 0x1010;
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e590(3);
     data_020f18c8->mUnk_08.func_0201e590(2);
@@ -116,12 +116,12 @@ void func_02018188(Unk020f18ac *a) {
     a->mUnk_7429 = v.mUnk_0d;
 }
 
-void func_020180f0(Unk020f18ac *a) {
+void func_020180f0(GameData *a) {
     Unk0201800cD v;
-    func_0201947c(a->mUnk_56ec + a->mUnk_56e4, 12);
-    func_02018830(&a->mUnk_60dc[0], 0);
-    func_020186dc(&a->mUnk_60dc[a->mUnk_56e4], 1);
-    data_020f18b4->mUnk_002 = 0x1011;
+    func_0201947c(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
+    InitParty(&a->mParties[0], 0);
+    SetupStartMembers(&a->mParties[a->mLocalPlayerIndex], 1);
+    gMissionData->mUnk_002 = 0x1011;
     v.mUnk_08 = 0;
     v.mUnk_0d = 0;
     v.mUnk_0c = 0;
@@ -132,12 +132,12 @@ void func_020180f0(Unk020f18ac *a) {
     a->mUnk_7429 = v.mUnk_0d;
 }
 
-void func_02018058(Unk020f18ac *a) {
+void func_02018058(GameData *a) {
     Unk0201800cD v;
-    func_0201947c(a->mUnk_56ec + a->mUnk_56e4, 12);
-    func_02018830(&a->mUnk_60dc[0], 0);
-    func_020186dc(&a->mUnk_60dc[a->mUnk_56e4], 1);
-    data_020f18b4->mUnk_002 = 0x1012;
+    func_0201947c(a->mPlayerRecords + a->mLocalPlayerIndex, 12);
+    InitParty(&a->mParties[0], 0);
+    SetupStartMembers(&a->mParties[a->mLocalPlayerIndex], 1);
+    gMissionData->mUnk_002 = 0x1012;
     v.mUnk_08 = 0;
     v.mUnk_0d = 0;
     v.mUnk_0c = 0;
@@ -163,8 +163,8 @@ void func_0201802c(u8 *a) {
     p->mUnk_28 = 4096;
 }
 
-void SetLocalRecordIndex(Unk020f18ac *game) {
-    if (game->mUnk_56e4 == 0) {
+void SetLocalRecordIndex(GameData *game) {
+    if (game->mLocalPlayerIndex == 0) {
         game->mUnk_56e6[0] = 0;
     } else {
         game->mUnk_56e6[0] = 1;

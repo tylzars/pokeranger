@@ -10,7 +10,7 @@ void ConstructBlockSlot(u32 *slot) {
     *slot = 0;
 }
 
-Unk0201cf54::Unk0201cf54() {
+RangeAllocator::RangeAllocator() {
     s32 i;
     HeapBlock *p;
     mFirstRange.mStart = 0;
@@ -27,7 +27,7 @@ Unk0201cf54::Unk0201cf54() {
     mFreeNodes.mTail = 0;
     __cxa_vec_ctor((u8 *) mBlocks, 32, 4, (void (*)(void *)) ConstructBlockSlot,
                    (void (*)(void *)) NopBlockSlotDestructor);
-    data_020f18c0 = this;
+    gRangeAllocator = this;
     if (mFreeNodes.mHead != NULL) {
         NopBlockHeap(&mFreeNodes);
     }
@@ -40,14 +40,14 @@ Unk0201cf54::Unk0201cf54() {
     }
 }
 
-Unk0201cf54::~Unk0201cf54() {
-    data_020f18c0 = NULL;
+RangeAllocator::~RangeAllocator() {
+    gRangeAllocator = NULL;
     __cxa_vec_cleanup((u8 *) mBlocks, 32, 4, (void (*)(void *)) NopBlockSlotDestructor);
 }
 
 void NopBlockSlotDestructor() {}
 
-void func_0201cff4(Unk0201cf54 *allocator) {
+void ResetRanges(RangeAllocator *allocator) {
     if (allocator->mFirstRange.mHead != NULL) {
         NopBlockHeap(&allocator->mFirstRange);
     }

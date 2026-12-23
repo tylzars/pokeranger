@@ -80,7 +80,7 @@ void RemoveMapObjectData(MapObjectRecord *record, Unk02092d04K *data) {
     }
 }
 
-void CopyOutMapObjectRecords(MapObjectRecordView *records, Unk02014c24 *copy) {
+void CopyOutMapObjectRecords(MapObjectRecordView *records, SaveData *copy) {
     copy->mUnk_1644.mUnk_000 = TRUE;
     for (s32 i = 0; i < 128; i++) {
         copy->mUnk_1644.mUnk_004[i].mYakumonoStatus = records->mYakumonoStatus;
@@ -100,7 +100,7 @@ void ResetMapObjectRecords(MapObjectRecordView *record) {
     }
 }
 
-void CopyInMapObjectRecords(MapObjectRecordView *records, Unk02014c24 *copy) {
+void CopyInMapObjectRecords(MapObjectRecordView *records, SaveData *copy) {
     if (copy->mUnk_1644.mUnk_000 != 0) {
         for (s32 i = 0; i < 128; i++) {
             s16 spawnIndex = copy->mUnk_1644.mUnk_004[i].mUnk_0c;

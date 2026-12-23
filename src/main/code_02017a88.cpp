@@ -6,11 +6,11 @@
 
 #pragma thumb on
 
-void Unk02017a30::AssignMemberIndices() {
+void Party::AssignMemberIndices() {
     u32 i;
     s32 changed = 0;
-    for (i = 0; i < mUnk_20; i++) {
-        UnkStruct_02007bc4 *o = func_02017b74(this, i);
+    for (i = 0; i < mMemberCount; i++) {
+        UnkStruct_02007bc4 *o = GetMemberCharacter(this, i);
         if (o != 0) {
             if (i != o->vfunc_18c()) {
                 o->vfunc_190(i);

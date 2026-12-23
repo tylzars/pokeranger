@@ -30,7 +30,7 @@ struct Unk020f18b4B;
 class Control;
 struct CachedDataFileRef;
 struct ScriptThread;
-struct Unk0201c78c;
+struct MissionState;
 
 class Unk02003260I {
 public:
@@ -978,7 +978,7 @@ struct Unk02003260D {
 extern CharacterMgr *data_020f1884;
 extern u16 data_020f1880;
 extern MapMgr *data_020f44bc;
-extern Unk0201c78c *data_020f18b8;
+extern MissionState *gMissionState;
 extern u8 data_020e4554[];
 extern u8 data_020e45c4[];
 extern u8 data_020e4768[];

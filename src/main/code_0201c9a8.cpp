@@ -2,10 +2,10 @@
 
 #pragma thumb on
 
-Unk0201c9c4B *func_0201c9b8(Unk0201c9c4 *a, s32 b, u32 c, u32 d) {
+RegionBlock *func_0201c9b8(RegionAllocator *a, s32 b, u32 c, u32 d) {
     return AllocInRegion(a, b, c, d);
 }
 
-Unk0201c9c4B *func_0201c9a8(Unk0201c9c4 *a, s32 b, u32 c, u32 d) {
+RegionBlock *func_0201c9a8(RegionAllocator *a, s32 b, u32 c, u32 d) {
     return AllocInRegion(a, b + 4, c, d);
 }

@@ -8,10 +8,12 @@
 #define CONDITION_GREATER 3
 #define CONDITION_LESS_EQUAL 4
 #define CONDITION_GREATER_EQUAL 5
-struct Unk0201c184 {
+// mOperator values of a condition
+#define CONDITION_EQUAL 0
+struct Condition {
     /* 0x00 */ u32 mVariableId;
     /* 0x04 */ u32 mOperator;
     /* 0x08 */ u32 mValue;
 };
 
-BOOL func_0201c184(void *a, Unk0201c184 *condition);
+BOOL CheckCondition(void *a, Condition *condition);

@@ -452,7 +452,7 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
 }
 
 void UnkStruct_020346f0::func_0203639c(Vec3 *b) {
-    s32 d = (data_020f18ac->mUnk_7478 * 1000) >> 12;
+    s32 d = (gGameData->mUnk_7478 * 1000) >> 12;
     switch (mStep) {
         case 0:
         case 1:
@@ -639,7 +639,7 @@ void UnkStruct_020346f0::func_02036220(Vec3 *b) {
 }
 
 void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
-    s32 d = (data_020f18ac->mUnk_7478 * 1000) >> 12;
+    s32 d = (gGameData->mUnk_7478 * 1000) >> 12;
     s32 f;
     switch (mStep) {
         case 0:

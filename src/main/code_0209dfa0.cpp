@@ -19,7 +19,7 @@ s32 ScriptThread::func_0209dfa0(s32 b) {
         case 0: {
             s32 x = mUnk_34[mStackTop--];
             s32 y = mUnk_34[mStackTop--];
-            Unk0201c78c *d = data_020f18b8;
+            MissionState *d = gMissionState;
             d->mUnk_18 = x;
             d->mUnk_1c = y;
             mUnk_34[++mStackTop] = 0;
@@ -27,125 +27,125 @@ s32 ScriptThread::func_0209dfa0(s32 b) {
         }
         case 1: {
             s32 x = mUnk_34[mStackTop--];
-            data_020f18b8->mUnk_20 = x;
+            gMissionState->mUnk_20 = x;
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 2: {
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             s32 x = mUnk_34[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mUnk_7cc[x - 0x1000].mUnk_00 == 0 ? 1 : 0) : 0;
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 0 ? 1 : 0) : 0;
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 3: {
             s32 x = mUnk_34[mStackTop--];
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             if (x > 0x1000) {
-                r->mUnk_7cc[x - 0x1000].mUnk_00 = 0;
-                func_0201950c(r);
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 0;
+                SetProgressVariable(r);
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 4: {
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             s32 x = mUnk_34[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mUnk_7cc[x - 0x1000].mUnk_00 == 1 ? 1 : 0) : 0;
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 1 ? 1 : 0) : 0;
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 5: {
             s32 x = mUnk_34[mStackTop--];
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             if (x > 0x1000) {
-                r->mUnk_7cc[x - 0x1000].mUnk_00 = 1;
-                func_0201950c(r);
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 1;
+                SetProgressVariable(r);
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 6: {
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             s32 x = mUnk_34[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mUnk_7cc[x - 0x1000].mUnk_00 == 2 ? 1 : 0) : 0;
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 2 ? 1 : 0) : 0;
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 7: {
             s32 x = mUnk_34[mStackTop--];
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             if (x > 0x1000) {
-                r->mUnk_7cc[x - 0x1000].mUnk_00 = 2;
-                func_0201950c(r);
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 2;
+                SetProgressVariable(r);
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 8: {
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             s32 x = mUnk_34[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mUnk_7cc[x - 0x1000].mUnk_00 == 3 ? 1 : 0) : 0;
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 3 ? 1 : 0) : 0;
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 9: {
             s32 x = mUnk_34[mStackTop--];
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             if (x > 0x1000) {
-                r->mUnk_7cc[x - 0x1000].mUnk_00 = 3;
-                func_0201950c(r);
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 3;
+                SetProgressVariable(r);
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 10: {
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             s32 x = mUnk_34[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mUnk_7cc[x - 0x1000].mUnk_00 == 4 ? 1 : 0) : 0;
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 4 ? 1 : 0) : 0;
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 11: {
             s32 x = mUnk_34[mStackTop--];
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             if (x > 0x1000) {
-                r->mUnk_7cc[x - 0x1000].mUnk_00 = 4;
-                func_0201950c(r);
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 4;
+                SetProgressVariable(r);
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 12: {
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             s32 x = mUnk_34[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mUnk_7cc[x - 0x1000].mUnk_00 == 5 ? 1 : 0) : 0;
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 5 ? 1 : 0) : 0;
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 13: {
             s32 x = mUnk_34[mStackTop--];
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             if (x > 0x1000) {
-                r->mUnk_7cc[x - 0x1000].mUnk_00 = 5;
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 5;
                 if (x > 0x1000) {
-                    r->mUnk_7cc[x - 0x1000].mUnk_01 = 1;
-                    func_0201950c(r);
+                    r->mMissionRecords[x - 0x1000].mUnk_01 = 1;
+                    SetProgressVariable(r);
                 }
-                func_0201950c(r);
+                SetProgressVariable(r);
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 14: {
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             s32 x = mUnk_34[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mUnk_7cc[x - 0x1000].mUnk_01 != 0 ? 1 : 0) : 0;
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_01 != 0 ? 1 : 0) : 0;
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 15: {
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
             mUnk_34[++mStackTop] = func_02018fcc(r) != 0x1000 ? 1 : 0;
             break;
         }
@@ -183,7 +183,7 @@ s32 ScriptThread::func_0209dfa0(s32 b) {
         case 21: {
             s32 x = mUnk_34[mStackTop--];
             s32 j = mStackTop--;
-            Unk0201c78c *d = data_020f18b8;
+            MissionState *d = gMissionState;
             d->mUnk_24 = mUnk_34[j];
             d->mUnk_28 = x;
             mUnk_34[++mStackTop] = 0;

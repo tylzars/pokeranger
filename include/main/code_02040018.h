@@ -28,7 +28,7 @@ struct Unk02003260A;
 class MapBg;
 struct Unk02096248F;
 struct Unk02003260R;
-struct Unk0201b854D;
+struct AreaTrigger;
 struct Unk0201b854G;
 struct CharacterMgr;
 
@@ -176,7 +176,7 @@ public:
         /* 1a68 */ struct Unk02003260P *mUnk_1a68B;
     };
     /* 1a6c */ s32 mUnk_1a6c;
-    /* 1a70 */ Unk0201b854D *mUnk_1a70;
+    /* 1a70 */ AreaTrigger *mUnk_1a70;
     /* 1a74 */ s32 mUnk_1a74;
     /* 1a78 */ Unk02003260R *mUnk_1a78;
     /* 1a7c */ ColorFade mUnk_1a7c[5];

@@ -92,8 +92,8 @@ TPTarget *func_020468f0(TPTargetMgr *a, Unk020346f0D *b, s32 c, s32 d, u8 e, u8 
     s32 v2;
     s32 k;
     s32 t;
-    for (i = 0; i < data_020f18ac->mUnk_56e2; i++) {
-        if (d == (data_020f18ac->mUnk_56e6 + 1)[i]) {
+    for (i = 0; i < gGameData->mPlayerCount; i++) {
+        if (d == (gGameData->mUnk_56e6 + 1)[i]) {
             goto found;
         }
     }
@@ -193,7 +193,7 @@ static inline Unk020346f0D func_02046638_inline2(s32 x, Unk02046638A y) {
 int func_02046638(s32 a, Unk020346f0D *b, s32 c) {
     s32 d;
     s32 r;
-    UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[a], 0);
+    UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[a], 0);
     Unk02040018E *q;
     s32 s;
     if (p == 0) {
@@ -248,17 +248,17 @@ int func_02046638(s32 a, Unk020346f0D *b, s32 c) {
 }
 
 int func_020465b4(TPTargetMgr *a, s32 b) {
-    Unk020f18ac *g = data_020f18ac;
+    GameData *g = gGameData;
     UnkStruct_02007bc4 *p;
     s32 i;
-    for (i = 0; i < g->mUnk_56e2; i++) {
+    for (i = 0; i < g->mPlayerCount; i++) {
         if (b == (g->mUnk_56e6 + 1)[i]) {
             goto found;
         }
     }
     i = 1;
 found:
-    p = func_02017b34(&g->mUnk_60dc[i]);
+    p = GetPlayerCharacter(&g->mParties[i]);
     if (p != 0) {
         if (func_02014038(p) != 0) {
             return 1;
@@ -268,21 +268,21 @@ found:
 }
 
 int func_02046518(TPTargetMgr *a, s32 b) {
-    Unk020f18ac *g;
+    GameData *g;
     UnkStruct_02007bc4 *p;
     s32 i;
     if (a->mUnk_08[b].mUnk_02 != 0) {
         return 0;
     }
-    g = data_020f18ac;
-    for (i = 0; i < g->mUnk_56e2; i++) {
+    g = gGameData;
+    for (i = 0; i < g->mPlayerCount; i++) {
         if (b == (g->mUnk_56e6 + 1)[i]) {
             goto found;
         }
     }
     i = 1;
 found:
-    p = func_02017b34(&g->mUnk_60dc[i]);
+    p = GetPlayerCharacter(&g->mParties[i]);
     if (p != 0) {
         if (func_02013fdc(p) != 0) {
             return 1;
@@ -301,9 +301,9 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
     Unk020460e4W t2;
     Unk020460e4W s1;
     Unk020460e4W t1;
-    Unk020f18ac *p = data_020f18ac;
+    GameData *p = gGameData;
     s32 i = 0;
-    s32 n = p->mUnk_56e2;
+    s32 n = p->mPlayerCount;
     for (; i < n; i++) {
         if (b == (p->mUnk_56e6 + 1)[i]) {
             break;
@@ -385,18 +385,18 @@ void TPTargetMgr::func_02045bc0(s32 a) {
     u32 r7;
     u32 r6;
     s32 i;
-    for (i = 0; i < (*(Unk020f18ac **) &data_020f18ac)->mUnk_56e2; i++) {
-        if (a == ((*(Unk020f18ac **) &data_020f18ac)->mUnk_56e6 + 1)[i]) {
+    for (i = 0; i < (*(GameData **) &gGameData)->mPlayerCount; i++) {
+        if (a == ((*(GameData **) &gGameData)->mUnk_56e6 + 1)[i]) {
             goto found;
         }
     }
     i = 1;
 found:
     if (i < 1) {
-        r8 = func_02001af4(&data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]]) & 0x4000;
-        r7 = func_02001af0(&data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]]) & 0x4000;
-        r6 = func_02001af8(&data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]]) & 0x4000;
-        Unk020346f0D v = data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]].mUnk_14;
+        r8 = func_02001af4(&data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
+        r7 = func_02001af0(&data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
+        r6 = func_02001af8(&data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
+        Unk020346f0D v = data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]].mUnk_14;
         Unk020346f0D w;
         u32 f = func_02046518(this, a) == 0;
         s32 v1 = a * 0x8c;
@@ -420,12 +420,12 @@ found:
             r6 = r8;
         }
         if (mUnk_08[a].mUnk_00 != 0) {
-            Unk02001af4 *o = &data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]];
+            Unk02001af4 *o = &data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
             u32 t = func_02001af8(o);
             if (t & func_02001ba4(o)) {
                 r6 |= 0x4000;
             } else {
-                Unk02001af4 *o = &data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]];
+                Unk02001af4 *o = &data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
                 if (func_02001af0(o) & func_02001ba4(o)) {
                     mUnk_08[a].mUnk_00 = 0;
                     r7 |= 0x4000;
@@ -437,14 +437,14 @@ found:
         } else if (func_02045a9c(*this, a, 4)) {
             if ((r8 | r7 | r6) & 0x4000) {
                 func_020460e4(this, a, &v, r8, r6, r7, 0, 0);
-            } else if (func_02001a04(&data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]])) {
-                if (func_020193c8(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[i], 12)) {
+            } else if (func_02001a04(&data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]])) {
+                if (func_020193c8(gGameData->mPlayerRecords + gGameData->mUnk_56e6[i], 12)) {
                     if (func_020465b4(this, i)) {
                         func_020460e4(this, a, &v, r8 | 0x4000, r6, r7, 1, 0);
                     }
                 }
             } else {
-                Unk02001af4 *o = &data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]];
+                Unk02001af4 *o = &data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
                 u32 t = func_02001af4(o);
                 if ((t & func_02001ba4(o)) && f == 0) {
                     u32 k;
@@ -463,7 +463,7 @@ found:
             }
         } else {
             func_020460e4(this, a, &v, 0, 0,
-                          func_02001af0(&data_020f1878->mUnk_70[(data_020f18ac->mUnk_56e6 + 1)[i]]) & 0x4000, 0, 0);
+                          func_02001af0(&data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000, 0, 0);
         }
     }
     vfunc_10(a);

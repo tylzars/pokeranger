@@ -25,7 +25,7 @@
 #include "main/code_020b132c.h"
 #include "main/code_020027b8.h"
 
-struct Unk02014c24;
+struct SaveData;
 struct CaptureLine;
 struct Unk0203f27cB;
 
@@ -299,7 +299,7 @@ public:
     virtual void vfunc_95(s32 a, s32 b);
     virtual void vfunc_96(s32 a, s32 b);
     virtual s32 vfunc_97();
-    virtual void vfunc_98(struct Unk02014c24 *a);
+    virtual void vfunc_98(struct SaveData *a);
     virtual void vfunc_99(s32 a);
     virtual void vfunc_100(s32 a);
     virtual void vfunc_101(s32 a);

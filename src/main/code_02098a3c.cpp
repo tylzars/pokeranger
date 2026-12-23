@@ -250,7 +250,7 @@ MessageWindow::MessageWindow(s32 b, s32 c, s32 d, s32 e, s32 f) {
     Unk0209a610B u = data_020df16c;
     s.mUnk_20 = u;
     s.mUnk_2c = 0;
-    s.mUnk_30 = data_020f18ac->mUnk_0002;
+    s.mUnk_30 = gGameData->mUnk_0002;
     func_0209a3a8(&s);
 }
 
@@ -276,7 +276,7 @@ MessageWindow::~MessageWindow() {
 }
 void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
     FSFile f;
-    Unk0201c78c *c;
+    MissionState *c;
     s32 i;
     Unk020f4fd0 *g;
     s32 h;
@@ -288,9 +288,9 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
 
     mUnk_4e = b->mUnk_00;
     func_02098e70(data_020f4754, this, 0);
-    c = data_020f18b8;
+    c = gMissionState;
     if (c != 0) {
-        func_0201c324(c, 0x001000d4, func_020b2bd4(&data_020f44bc->mUnk_04, 12));
+        SetVariable(c, 0x001000d4, func_020b2bd4(&data_020f44bc->mUnk_04, 12));
     }
     mUnk_51 = b->mUnk_04;
     mUnk_52 = b->mUnk_08;
@@ -310,7 +310,7 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
     mUnk_e8 = 0;
     mUnk_88 = 0;
     mUnk_8c = 0;
-    mUnk_8e = 3 - data_020f18ac->mUnk_0000;
+    mUnk_8e = 3 - gGameData->mUnk_0000;
     mUnk_90 = 7;
     mUnk_92 = 0;
     mUnk_94.mUnk_00 = b->mUnk_14.mUnk_00;
@@ -399,16 +399,16 @@ void MessageWindow::func_0209a314(s32 b, s32 c) {
 void MessageWindow::func_0209a2b0(s32 b) {
     if (b != 0) {
         if (mUnk_68 != 0) {
-            FreeBgCharsBlock(mUnk_4e, &mUnk_68->mUnk_00);
+            FreeBgCharsBlock(mUnk_4e, &mUnk_68->mNode);
         }
         if (mUnk_64 != 0) {
-            FreeBgCharsBlock(mUnk_4e, &mUnk_64->mUnk_00);
+            FreeBgCharsBlock(mUnk_4e, &mUnk_64->mNode);
         }
         if (mUnk_80 != 0) {
-            FreeBgCharsBlock(mUnk_4e, &mUnk_80->mUnk_00);
+            FreeBgCharsBlock(mUnk_4e, &mUnk_80->mNode);
         }
         if (mUnk_84 != 0) {
-            func_0201cf54(data_020f18c0, mUnk_84);
+            FreeRangeBlock(gRangeAllocator, mUnk_84);
         }
     }
     mUnk_68 = 0;
@@ -441,7 +441,7 @@ void MessageWindow::func_0209a0ac() {
             mUnk_80 = AllocBgCharsBlock(mUnk_4e, r);
         }
         c = mUnk_4e;
-        data_020eda40[c][1]((s32) mUnk_74, func_0201cf50(mUnk_80), r);
+        data_020eda40[c][1]((s32) mUnk_74, GetBlockOffset(mUnk_80), r);
     }
     if (OpenCompressibleFile(&f, data_020eda80[mUnk_70].mUnk_04)) {
         if (mUnk_78 != 0) {
@@ -451,8 +451,8 @@ void MessageWindow::func_0209a0ac() {
         SeekFileFromStart(&f, data_020eda80[mUnk_70].mUnk_0c << 5);
         ReadFileData(&f, mUnk_78, 0x20);
         if (mUnk_84 == 0) {
-            Unk0201cf54 *h = data_020f18c0;
-            mUnk_84 = func_0201cf80(h, 0x20, IsMainScreenBg(mUnk_4e));
+            RangeAllocator *h = gRangeAllocator;
+            mUnk_84 = AllocInRange(h, 0x20, IsMainScreenBg(mUnk_4e));
         }
     }
     if (OpenCompressibleFile(&f, data_020eda80[mUnk_70].mUnk_08)) {
@@ -463,8 +463,8 @@ void MessageWindow::func_0209a0ac() {
         SeekFileFromStart(&f, data_020eda80[mUnk_70].mUnk_0c << 5);
         ReadFileData(&f, mUnk_7c, 0x20);
         if (mUnk_84 == 0) {
-            Unk0201cf54 *h = data_020f18c0;
-            mUnk_84 = func_0201cf80(h, 0x20, IsMainScreenBg(mUnk_4e));
+            RangeAllocator *h = gRangeAllocator;
+            mUnk_84 = AllocInRange(h, 0x20, IsMainScreenBg(mUnk_4e));
         }
     }
     func_0209a054(this, 1);
@@ -765,12 +765,12 @@ void MessageWindow::func_02099404() {
     s32 b;
     s32 h;
     Unk02001af4 *p;
-    if (mUnk_8e == (u16) (3 - data_020f18ac->mUnk_0000) &&
+    if (mUnk_8e == (u16) (3 - gGameData->mUnk_0000) &&
         (p = &data_020f1878->mUnk_38, (func_02001af8(p) & func_02001b84(p)) != 0)) {
         if (mUnk_5b != 0 && mUnk_5a < 250) {
             mUnk_5a++;
             if (mUnk_5a == 1) {
-                func_0201a3d8(data_020f18b0, 0x11000010, 1);
+                AddStat(gPlayStats, 0x11000010, 1);
             }
         }
     } else {
@@ -861,7 +861,7 @@ void MessageWindow::func_02099404() {
                 mUnk_8c = 1;
                 break;
             case 0xff0b:
-                mUnk_8e = 3 - data_020f18ac->mUnk_0000;
+                mUnk_8e = 3 - gGameData->mUnk_0000;
                 break;
             case 0xff0c:
                 mUnk_88 = mUnk_88 + 1;
@@ -948,14 +948,14 @@ void MessageWindow::func_02099404() {
                 break;
             case 0xfff4:
                 mUnk_88 = mUnk_88 + 1;
-                func_02019144(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0], *mUnk_88);
+                func_02019144(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], *mUnk_88);
                 break;
             case 0xfff5: {
                 u32 h;
                 mUnk_88 = mUnk_88 + 1;
                 h = *mUnk_88 | 0x100000;
                 mUnk_88 = mUnk_88 + 1;
-                func_0201c324(data_020f18b8, h, *mUnk_88);
+                SetVariable(gMissionState, h, *mUnk_88);
                 break;
             }
             case 2:
@@ -1082,10 +1082,10 @@ void func_020991c4(MessageWindow *a) {
     u8 d;
     DC_FlushRange(a->mUnk_6c, 32);
     d = a->mUnk_4e;
-    data_020eda40[d][1]((s32) a->mUnk_6c, func_0201cf50(a->mUnk_68), 32);
+    data_020eda40[d][1]((s32) a->mUnk_6c, GetBlockOffset(a->mUnk_68), 32);
     DC_FlushRange(b, c);
     d = a->mUnk_4e;
-    data_020eda40[d][1]((s32) b, func_0201cf50(a->mUnk_64), c);
+    data_020eda40[d][1]((s32) b, GetBlockOffset(a->mUnk_64), c);
 }
 
 void func_02099128(MessageWindow *a, u16 *b) {
@@ -1094,7 +1094,7 @@ void func_02099128(MessageWindow *a, u16 *b) {
         s32 g;
         s32 f;
         Unk020f4754 *d = data_020f4754;
-        u32 h = (func_0201cf50(a->mUnk_64) << 11) >> 16;
+        u32 h = (GetBlockOffset(a->mUnk_64) << 11) >> 16;
         u16 e = h + (func_02098ad4(d, c, a->mUnk_59) << 12);
         for (f = a->mUnk_52; f < a->mUnk_52 + a->mUnk_54; f++) {
             for (g = a->mUnk_51; g < a->mUnk_51 + a->mUnk_53; g++) {
@@ -1125,7 +1125,7 @@ void func_02098ffc(MessageWindow *a, u16 *b) {
     s32 m;
     if (a->mUnk_70 != 0 && ((a->mUnk_4d & 2) <= 0 || (a->mUnk_4d & 0x40) > 0)) {
         c = (*a->mUnk_84)->mStart >> 5;
-        l = (func_0201cf50(a->mUnk_80) << 11) >> 16;
+        l = (GetBlockOffset(a->mUnk_80) << 11) >> 16;
         d = l + (c << 12);
         e = a->mUnk_51 - 1;
         f = a->mUnk_52 - 1;
@@ -1177,16 +1177,16 @@ Unk020f4754 *func_02098f18(Unk020f4754 *a) {
     }
     func_020b20b0(a->mUnk_2c);
     if (a->mUnk_54 != 0) {
-        func_0201cf54(data_020f18c0, a->mUnk_54);
+        FreeRangeBlock(gRangeAllocator, a->mUnk_54);
     }
     if (a->mUnk_5c != 0) {
-        func_0201cf54(data_020f18c0, a->mUnk_5c);
+        FreeRangeBlock(gRangeAllocator, a->mUnk_5c);
     }
     if (a->mUnk_58 != 0) {
-        func_0201cf54(data_020f18c0, a->mUnk_58);
+        FreeRangeBlock(gRangeAllocator, a->mUnk_58);
     }
     if (a->mUnk_60 != 0) {
-        func_0201cf54(data_020f18c0, a->mUnk_60);
+        FreeRangeBlock(gRangeAllocator, a->mUnk_60);
     }
     if (a->mUnk_64 != 0) {
         func_020b20b0(a->mUnk_64);
@@ -1202,11 +1202,11 @@ void func_02098e70(Unk020f4754 *a, MessageWindow *b, s32 c) {
     s32 i;
     if (IsMainScreenBg(b->mUnk_4e) != 0) {
         if (a->mUnk_54 == 0) {
-            a->mUnk_54 = func_0201cf80(data_020f18c0, 32, 1);
+            a->mUnk_54 = AllocInRange(gRangeAllocator, 32, 1);
             QueueCallThreeArgs(gCallQueue, 54, (s32) func_02098da8(a, 1), (*a->mUnk_54)->mStart, 32);
         }
     } else if (a->mUnk_5c == 0) {
-        a->mUnk_5c = func_0201cf80(data_020f18c0, 32, 0);
+        a->mUnk_5c = AllocInRange(gRangeAllocator, 32, 0);
         QueueCallThreeArgs(gCallQueue, 103, (s32) func_02098da8(a, 1), (*a->mUnk_5c)->mStart, 32);
     }
     if (c == 0) {
@@ -1255,9 +1255,9 @@ void *func_02098da8(Unk020f4754 *a, s32 b) {
 
 HeapBlock **func_02098d78(Unk020f4754 *a, u32 b) {
     if (IsMainScreenBg(b) != 0) {
-        return func_0201cf80(data_020f18c0, 32, 1);
+        return AllocInRange(gRangeAllocator, 32, 1);
     }
-    return func_0201cf80(data_020f18c0, 32, 0);
+    return AllocInRange(gRangeAllocator, 32, 0);
 }
 
 void func_02098d1c(Unk020f4754 *a, s32 b, u32 c) {
@@ -1310,7 +1310,7 @@ void func_02098b48(Unk020f4754 *a) {
     }
     if (d != -1) {
         MessageWindow **h = &a->mUnk_34[c];
-        *(u16 *) r = func_0201cf50((*h)->mUnk_68) >> 5;
+        *(u16 *) r = GetBlockOffset((*h)->mUnk_68) >> 5;
         MIi_CpuClear16(r[0], a->mUnk_2c, 0x800);
         for (f = 0; f < 8; f++) {
             MessageWindow *g = a->mUnk_34[f];
@@ -1325,7 +1325,7 @@ void func_02098b48(Unk020f4754 *a) {
         if (a->mUnk_30 == 0) {
             data_020eda40[d][0]((s32) a->mUnk_2c, 0, 0x800);
         } else {
-            k = (func_0201cf50((*h)->mUnk_68) << 11) >> 16;
+            k = (GetBlockOffset((*h)->mUnk_68) << 11) >> 16;
             func_02098d1c(a, d, k);
         }
         if (a->mUnk_54 != 0) {

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02014c24;
+struct SaveData;
 
 struct Unk02092d04K {
     /* 00 */ s32 mUnk_00;
@@ -36,9 +36,9 @@ struct CopiedMapObjectRecord {
     /* 0e */ u8 pad_0e[2];
 };
 
-void CopyInMapObjectRecords(MapObjectRecordView *records, Unk02014c24 *copy);
+void CopyInMapObjectRecords(MapObjectRecordView *records, SaveData *copy);
 void ResetMapObjectRecords(MapObjectRecordView *record);
-void CopyOutMapObjectRecords(MapObjectRecordView *records, Unk02014c24 *copy);
+void CopyOutMapObjectRecords(MapObjectRecordView *records, SaveData *copy);
 void RemoveMapObjectData(MapObjectRecord *record, Unk02092d04K *data);
 Unk02092d04K *FindOrAddMapObjectData(MapObjectRecord *record, s32 mapId, s32 index);
 

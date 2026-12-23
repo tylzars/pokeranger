@@ -106,8 +106,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 trial->mUseHp = 1;
                 value = command->mArg1;
                 if (value <= 0) {
-                    value = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 +
-                                       0x60d8));
+                    value = *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d8));
                 }
                 func_02070884(data_020f4724, value);
                 func_02070878(data_020f4724, value);
@@ -116,13 +115,13 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             } else if (command->mVariant == 91) {
                 value = command->mArg1;
                 if (value == 0) {
-                    value = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x60d8));
+                    value = *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[0] * 0x9f0 + 0x60d8));
                 }
                 func_02070878(data_020f4724, value);
             } else if (command->mVariant == 76) {
                 value = command->mArg1;
                 if (value == 0) {
-                    value = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x60d0));
+                    value = *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[0] * 0x9f0 + 0x60d0));
                 }
                 func_02070884(data_020f4724, value);
             }

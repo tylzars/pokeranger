@@ -1,6 +1,6 @@
 #include "main/code_0201a5c8.h"
 
-u32 func_0201a62c(Unk0201a5c8 *stats, u32 statId) {
+u32 GetStat(PlayStats *stats, u32 statId) {
     u32 index = statId & STAT_INDEX_MASK;
     if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {
         return stats->mUnk_08[index];
@@ -8,7 +8,7 @@ u32 func_0201a62c(Unk0201a5c8 *stats, u32 statId) {
     return 0;
 }
 
-u32 func_0201a5c8(Unk0201a5c8 *stats, u32 statId, u32 entry) {
+u32 GetStatEntry(PlayStats *stats, u32 statId, u32 entry) {
     u32 index = statId & STAT_INDEX_MASK;
     u32 type = statId & STAT_TYPE_MASK;
     if (type == 0x20000000) {

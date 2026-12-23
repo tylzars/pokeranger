@@ -4,10 +4,10 @@
 #include "main/code_0201c184.h"
 
 struct Unk02003260A;
-struct Unk02014c24;
+struct SaveData;
 struct Unk02014c24M;
-struct Unk0201a5c8;
-struct Unk0201b174;
+struct PlayStats;
+struct MissionData;
 struct Yakumono;
 struct Unk020f18b4B;
 class Character;
@@ -40,10 +40,10 @@ struct Unk0201a654B {
     /* 0x0a */ u16 mUnk_0a;
     /* 0x0c */ u16 mUnk_0c;
     /* 0x0e */ u16 mUnk_0e;
-    /* 0x10 */ Unk0201c184 mUnk_10;
-    /* 0x1c */ Unk0201c184 mUnk_1c;
-    /* 0x28 */ Unk0201c184 mUnk_28;
-    /* 0x34 */ Unk0201c184 mUnk_34;
+    /* 0x10 */ Condition mUnk_10;
+    /* 0x1c */ Condition mUnk_1c;
+    /* 0x28 */ Condition mUnk_28;
+    /* 0x34 */ Condition mUnk_34;
 };
 
 struct Unk0201a654C {
@@ -53,14 +53,14 @@ struct Unk0201a654C {
     /* 0x06 */ s16 mUnk_06;
     /* 0x08 */ u16 mUnk_08;
     /* 0x0a */ u8 pad_0a[0x2];
-    /* 0x0c */ Unk0201c184 mUnk_0c;
-    /* 0x18 */ Unk0201c184 mUnk_18;
-    /* 0x24 */ Unk0201c184 mUnk_24;
-    /* 0x30 */ Unk0201c184 mUnk_30;
+    /* 0x0c */ Condition mUnk_0c;
+    /* 0x18 */ Condition mUnk_18;
+    /* 0x24 */ Condition mUnk_24;
+    /* 0x30 */ Condition mUnk_30;
 };
 
-void func_0201a654(Unk0201a5c8 *a, Unk02014c24 *b);
-void func_0201a6cc(Unk0201a5c8 *a, Unk02014c24 *b);
+void func_0201a654(PlayStats *a, SaveData *b);
+void func_0201a6cc(PlayStats *a, SaveData *b);
 void func_0201a74c(Unk02014c24M *a);
 s32 func_0201a764(s64 a);
 s32 func_0201a788(s64 a);
@@ -96,5 +96,5 @@ s32 func_0201abe4(Unk020f18b4 *a, Character *b);
 s32 func_0201ad40(Unk020f18b4 *a, Unk02003260A *b);
 s32 func_0201ae9c(Unk020f18b4 *a, s32 b, s32 c, u32 *d, u8 *e);
 s32 func_0201af48(Unk020f18b4 *a, s32 b, s32 c, u32 *d);
-void func_0201afe4(Unk0201b174 *a, s32 b, s32 c);
-s32 func_0201b088(Unk0201b174 *a);
+void func_0201afe4(MissionData *a, s32 b, s32 c);
+s32 func_0201b088(MissionData *a);

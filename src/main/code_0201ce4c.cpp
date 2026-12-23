@@ -9,7 +9,7 @@
 
 #pragma thumb on
 
-Unk0201c9c4::Unk0201c9c4() {
+RegionAllocator::RegionAllocator() {
     s32 i;
     HeapBlock *p;
     __cxa_vec_ctor((u8 *) mRanges, 8, 16, (void (*)(void *)) ConstructRange, (void (*)(void *)) NopRangeDestructor);
@@ -19,7 +19,7 @@ Unk0201c9c4::Unk0201c9c4() {
     mFreeNodes.mTail = 0;
     __cxa_vec_ctor((u8 *) mBlocks, 128, 8, (void (*)(void *)) ConstructRegionBlock,
                    (void (*)(void *)) NopRegionBlockDestructor);
-    data_020f18bc = this;
+    gRegionAllocator = this;
     if (mFreeNodes.mHead != NULL) {
         NopBlockHeap(&mFreeNodes);
     }
@@ -32,8 +32,8 @@ Unk0201c9c4::Unk0201c9c4() {
     }
 }
 
-Unk0201c9c4::~Unk0201c9c4() {
-    data_020f18bc = NULL;
+RegionAllocator::~RegionAllocator() {
+    gRegionAllocator = NULL;
     __cxa_vec_cleanup((u8 *) mBlocks, 128, 8, (void (*)(void *)) NopRegionBlockDestructor);
     __cxa_vec_cleanup((u8 *) mRanges, 8, 16, (void (*)(void *)) NopRangeDestructor);
 }

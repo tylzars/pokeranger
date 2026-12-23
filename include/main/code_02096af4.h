@@ -21,7 +21,7 @@ void func_02097130(s32 a, s32 b, s32 c);
 #include "main/code_02029284.h"
 #include "main/code_02003260.h"
 
-struct Unk0201c9c4B;
+struct RegionBlock;
 class UnkStruct_02096d18;
 
 extern UnkStruct_02096d18 *data_020f4744;
@@ -64,7 +64,7 @@ public:
     /* 019 */ u8 pad_019[0x7];
     /* 020 */ s32 mUnk_020;
     /* 024 */ u16 mUnk_024[0x300];
-    /* 624 */ Unk0201c9c4B *mUnk_624;
+    /* 624 */ RegionBlock *mUnk_624;
     /* 628 */ TextPrinter mUnk_628;
     /* 64c */ u8 mUnk_64c;
     /* 64d */ u8 mUnk_64d;

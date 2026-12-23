@@ -152,7 +152,7 @@ static inline s32 func_020519cc_inline_b(Unk02003260P *a) {
 }
 
 static inline s32 func_0201c21c_inline(u32 a) {
-    if (func_0201c21c(data_020f18b8, a) > 0) {
+    if (GetVariable(gMissionState, a) > 0) {
         return 1;
     }
     return 0;
@@ -186,7 +186,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     vfunc_82();
     if (a->mUnk_0e == 0) {
         if (mUnk_04 == 264) {
-            if (func_0201c21c(data_020f18b8, 0x100069) > 0) {
+            if (GetVariable(gMissionState, 0x100069) > 0) {
                 func_0204fb34(this, 1, 0, 0xffff);
             }
         }
@@ -199,7 +199,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
             case 115:
             case 118:
             case 119:
-                if (func_0201c21c(data_020f18b8, 0x100072) > 0) {
+                if (GetVariable(gMissionState, 0x100072) > 0) {
                     func_0204fad4(this, 1, 0, 0xffff);
                 }
                 break;
@@ -210,14 +210,14 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
             case 113:
             case 116:
             case 120:
-                if (func_0201c21c(data_020f18b8, 0x100071) > 0) {
+                if (GetVariable(gMissionState, 0x100071) > 0) {
                     func_0204fad4(this, 1, 0, 0xffff);
                 }
                 break;
             case 117:
             case 124:
             case 125:
-                if (func_0201c21c(data_020f18b8, 0x100079) > 0) {
+                if (GetVariable(gMissionState, 0x100079) > 0) {
                     func_0204fad4(this, 1, 0, 0xffff);
                 }
                 break;
@@ -254,7 +254,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     s.mUnk_26 = mUnk_034a;
     s.mUnk_28 = mUnk_034c;
     s.mUnk_2c = mUnk_035c;
-    s32 v = data_020f18ac->mUnk_56e2;
+    s32 v = gGameData->mPlayerCount;
     s.mUnk_00 = v > 1 && a->mUnk_0c == 0;
     mUnk_19dc = new MapBg(&s);
     if (mUnk_1a68->mUnk_17 != 0 && mUnk_0318[1].mUnk_04 != 0) {
@@ -344,23 +344,23 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         }
     }
     if (mUnk_04 == 199) {
-        if (func_0201c21c(data_020f18b8, 0x10006e) > 0) {
+        if (GetVariable(gMissionState, 0x10006e) > 0) {
             func_0204f90c(this, 3);
         }
     } else if (mUnk_04 == 108) {
-        if (func_0201c21c(data_020f18b8, 0x10006f) > 0) {
+        if (GetVariable(gMissionState, 0x10006f) > 0) {
             func_0204f90c(this, 7);
         }
     } else if (mUnk_04 == 124) {
-        if (func_0201c21c(data_020f18b8, 0x100070) > 0) {
+        if (GetVariable(gMissionState, 0x100070) > 0) {
             func_0204f90c(this, 3);
         }
     } else if (mUnk_04 == 156) {
-        if (func_0201c21c(data_020f18b8, 0x100074) > 0) {
+        if (GetVariable(gMissionState, 0x100074) > 0) {
             func_0204f90c(this, 3);
         }
     } else if (mUnk_04 == 70) {
-        if (func_0201c21c(data_020f18b8, 0x100075) > 0) {
+        if (GetVariable(gMissionState, 0x100075) > 0) {
             func_0204f90c(this, 5);
         }
     }
@@ -1032,7 +1032,7 @@ void func_02050318(Unk02040018E *a, s32 b, s32 c) {
 
 s32 func_020502bc(Unk02040018E *a, s32 b) {
     s32 r;
-    if (data_020f18b8 == 0 || func_0201c21c(data_020f18b8, 0x1000d6) != 1) {
+    if (gMissionState == 0 || GetVariable(gMissionState, 0x1000d6) != 1) {
         if (a->mUnk_1a34 != 0) {
             r = a->mUnk_1a34[b];
         } else {
@@ -1494,9 +1494,9 @@ void func_0204f5b4(Map *a) {
 }
 
 s32 func_0204f568(s32 a) {
-    Unk020f18ac *g = data_020f18ac;
-    u16 t = g->mUnk_56ec[g->mUnk_56e6[a]].mUnk_9ee;
-    return func_020178c4(&g->mUnk_60dc[a]) - t;
+    GameData *g = gGameData;
+    u16 t = g->mPlayerRecords[g->mUnk_56e6[a]].mUnk_9ee;
+    return func_020178c4(&g->mParties[a]) - t;
 }
 
 MapSnatch::MapSnatch(Unk0204efa8A *a)
@@ -1544,7 +1544,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
         func_0204fad4(this, 1, 0, 0xffff);
     }
     if (a->mUnk_2c == 0) {
-        s32 h = data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[a->mUnk_14]].mUnk_9e8;
+        s32 h = gGameData->mPlayerRecords[gGameData->mUnk_56e6[a->mUnk_14]].mUnk_9e8;
         mUnk_19e8 = func_0204ea54(this);
         mUnk_19e8->mUnk_1010 = h;
         mUnk_19e8->mUnk_4da8 = a->mUnk_24;
@@ -1629,7 +1629,7 @@ MapSnatch::~MapSnatch() {
     if (mUnk_1b0b != 0) {
         UnkStruct_020346f0 *r = vfunc_10()->mFirst;
         while (r != 0) {
-            func_0201a3d8(data_020f18b0, 0x11000006, r->mUnk_71c);
+            AddStat(gPlayStats, 0x11000006, r->mUnk_71c);
             r = r->mUnk_490;
         }
     }
@@ -2610,8 +2610,8 @@ s32 func_0204ccf4() {
     return -1;
 }
 
-static inline Unk020194b0 *func_0204ac68_inline(s16 a) {
-    return data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a];
+static inline PlayerRecord *func_0204ac68_inline(s16 a) {
+    return gGameData->mPlayerRecords + gGameData->mUnk_56e6[a];
 }
 
 s32 MapSnatch::vfunc_2() {
@@ -2629,8 +2629,8 @@ s32 MapSnatch::vfunc_2() {
     UnkStruct_020346f0 *q;
     UnkStruct_020346f0 *r;
     MenuBase *o;
-    Unk020f18acB *g;
-    Unk020194b0 *x;
+    LevelRow *g;
+    PlayerRecord *x;
     Map::vfunc_2();
     o = data_020f4724->mUnk_09c;
     if (o == 0) {
@@ -2843,7 +2843,7 @@ s32 MapSnatch::vfunc_2() {
                 vfunc_52(1);
                 mUnk_1cb4 = q->vfunc_33();
                 if (mUnk_1cb4 != 0) {
-                    func_0201a2f0(data_020f18b0, 0x21000000, mUnk_1cb4, 1);
+                    AddStatEntry(gPlayStats, 0x21000000, mUnk_1cb4, 1);
                 }
                 if (mUnk_1cbc[mUnk_1cb0].mUnk_12 != 0) {
                     mUnk_1b74 = 1;
@@ -3009,7 +3009,7 @@ s32 MapSnatch::vfunc_2() {
                     if (mUnk_1a2b == 0) {
                         if (mUnk_1b9c != 0) {
                             func_0204eb14(this, mUnk_1b9c, 0, mUnk_1b98, 0);
-                        } else if (mUnk_1b98 == 0 || func_0201979c(func_0204ac68_inline(mUnk_1af0)) == 0) {
+                        } else if (mUnk_1b98 == 0 || GetNextLevelExperience(func_0204ac68_inline(mUnk_1af0)) == 0) {
                             func_0204eb14(this, 0x12e0014, 0, mUnk_1b98, 0);
                         } else {
                             func_0204eb14(this, 0x12e000a, 0, mUnk_1b98, 0);
@@ -3057,16 +3057,16 @@ s32 MapSnatch::vfunc_2() {
         case 10:
             mUnk_1b01 = 0;
             if (mUnk_1ba2 == 0) {
-                Unk020f18acB *h;
-                e = func_0204ac68_inline(mUnk_1af0)->mUnk_9da;
+                LevelRow *h;
+                e = func_0204ac68_inline(mUnk_1af0)->mLevel;
                 if (e < 1) {
                     e = 1;
-                } else if (e > data_020f18ac->mUnk_743c) {
-                    e = data_020f18ac->mUnk_743c;
+                } else if (e > gGameData->mLevelMax) {
+                    e = gGameData->mLevelMax;
                 }
-                h = data_020f18ac->mUnk_7438 + e - 1;
-                g = func_02019664(func_0204ac68_inline(mUnk_1af0));
-                j = g->mUnk_02 - h->mUnk_02;
+                h = gGameData->mLevelTable + e - 1;
+                g = GetLevelRowForExperience(func_0204ac68_inline(mUnk_1af0));
+                j = g->mHpMax - h->mHpMax;
                 k = g->mUnk_08 - h->mUnk_08;
                 mUnk_1b94 = data_020f18c8->vfunc_86();
                 data_020f18c8->vfunc_84(0x38103d, 0);
@@ -3089,7 +3089,7 @@ s32 MapSnatch::vfunc_2() {
                 data_020f18c8->vfunc_84(0x2c102c, 600);
             }
             if (mUnk_1ba2 == 0) {
-                func_02070878(data_020f4724, func_02019664(func_0204ac68_inline(mUnk_1af0))->mUnk_02);
+                func_02070878(data_020f4724, GetLevelRowForExperience(func_0204ac68_inline(mUnk_1af0))->mHpMax);
                 mUnk_1ba2 = 1;
             } else if (mUnk_1ba2 < 60) {
                 mUnk_1ba2 = mUnk_1ba2 + 1;
@@ -3105,12 +3105,12 @@ s32 MapSnatch::vfunc_2() {
             break;
         case 14:
             mUnk_1b01 = 0;
-            g = func_02019664(func_0204ac68_inline(mUnk_1af0));
+            g = GetLevelRowForExperience(func_0204ac68_inline(mUnk_1af0));
             x = func_0204ac68_inline(mUnk_1af0);
-            x->mUnk_9da = g->mUnk_00;
-            func_02019550(x);
-            func_02019520(x);
-            func_02019920(func_0204ac68_inline(mUnk_1af0), data_020f4724->mUnk_204);
+            x->mLevel = g->mUnk_00;
+            RefreshLevelStats(x);
+            SyncStatusVariables(x);
+            SetHp(func_0204ac68_inline(mUnk_1af0), data_020f4724->mUnk_204);
             if (vfunc_24() != 0) {
                 mUnk_1ba2 = 0;
                 mUnk_1aec = 29;
@@ -3156,7 +3156,7 @@ s32 MapSnatch::vfunc_2() {
                 s32 i = mUnk_1cb8 - 1;
                 while (n > 0) {
                     if (mUnk_1cbc[i].mUnk_00 != 0) {
-                        if (func_020177fc(&data_020f18ac->mUnk_60dc[mUnk_1af0], mUnk_1cbc[i].mUnk_10) != 0) {
+                        if (func_020177fc(&gGameData->mParties[mUnk_1af0], mUnk_1cbc[i].mUnk_10) != 0) {
                             n = n - 1;
                             mUnk_1cbc[i].mUnk_00->mUnk_418 |= 0x200;
                         }
@@ -3303,13 +3303,13 @@ s32 MapSnatch::vfunc_2() {
                         if (mUnk_1cbc[i].mUnk_14 == 0) {
                             UnkStruct_02007bc4 *t;
                             j = mUnk_1cbc[i].mUnk_10;
-                            t = func_02017b74(&data_020f18ac->mUnk_60dc[mUnk_1af0], j);
+                            t = GetMemberCharacter(&gGameData->mParties[mUnk_1af0], j);
                             if (t != 0) {
                                 if (t != 0) {
                                     t->vfunc_04();
                                 }
                             }
-                            func_020172b4(&data_020f18ac->mUnk_60dc[mUnk_1af0], j);
+                            RemoveMemberAt(&gGameData->mParties[mUnk_1af0], j);
                             delete mUnk_1cbc[i].mUnk_00;
                             mUnk_1cbc[i].mUnk_00 = 0;
                             mUnk_1cbc[i].mUnk_10 = -1;
@@ -3323,7 +3323,7 @@ s32 MapSnatch::vfunc_2() {
                     }
                 }
                 func_0204eb6c(this);
-                if (func_020176e4(&data_020f18ac->mUnk_60dc[mUnk_1af0]) == 0) {
+                if (func_020176e4(&gGameData->mParties[mUnk_1af0]) == 0) {
                     mUnk_1aec = 29;
                 } else if (mUnk_1afb != 0 && func_0204f568(mUnk_1af0) < 1) {
                     mUnk_1aec = 29;
@@ -3759,7 +3759,7 @@ s32 MapSnatch::vfunc_21(UnkStruct_020346f0 *a) {
             if (j != -1) {
                 k = mUnk_1cb0;
                 mUnk_1cb0 = j;
-                if (func_020177fc(&data_020f18ac->mUnk_60dc[mUnk_1af0], j) == 0) {
+                if (func_020177fc(&gGameData->mParties[mUnk_1af0], j) == 0) {
                     a->mUnk_418 &= ~0x200;
                     mUnk_1af8 = 200;
                     mUnk_1af4 = a->vfunc_12();
@@ -3975,7 +3975,7 @@ void MapSnatch::vfunc_61() {
         }
     } else if (data_020f4724->mUnk_204 > 0) {
         func_0207085c(data_020f4724);
-        func_0201a3d8(data_020f18b0, 0x11000009, 1);
+        AddStat(gPlayStats, 0x11000009, 1);
     }
 }
 
@@ -4129,22 +4129,22 @@ s32 MapSnatch::vfunc_81(UnkStruct_020346f0 *a) {
     }
     if (mUnk_1b09 == 0) {
         s32 t = a->func_02043c60();
-        Unk020194b0 *q;
+        PlayerRecord *q;
         u32 c;
-        func_020196dc(&data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mUnk_1af0]], t);
+        AddExperience(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_1af0]], t);
         mUnk_1b98 += t;
-        q = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mUnk_1af0]];
+        q = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_1af0]];
         {
-            u16 h = q->mUnk_9da;
-            if (h == func_020197e8(q)) {
+            u16 h = q->mLevel;
+            if (h == GetLevelCap(q)) {
                 return 0;
             }
         }
-        c = func_0201979c(&data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mUnk_1af0]]);
+        c = GetNextLevelExperience(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_1af0]]);
         if (c == 0) {
             return 0;
         }
-        if (data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mUnk_1af0]].mUnk_9d4 >= c) {
+        if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_1af0]].mExperience >= c) {
             r = 1;
         }
     }
@@ -4609,7 +4609,7 @@ Vec3 MapMgr::func_02047d24(Vec3 *a) {
 }
 
 void func_02047ce8(void *a, s32 b, s32 c, Unk02040018E *d) {
-    func_02017bac(&data_020f18ac->mUnk_60dc[b], c, d);
+    func_02017bac(&gGameData->mParties[b], c, d);
 }
 
 void func_02047c6c(void *a, s32 b, Unk02040018E *c, s32 d) {
@@ -4618,20 +4618,20 @@ void func_02047c6c(void *a, s32 b, Unk02040018E *c, s32 d) {
         func_02047ce8(a, b, 0, c);
     } else {
         s32 o = b * 0x1340;
-        for (i = 0; i < ((Unk02017a30 *) ((u8 *) data_020f18ac->mUnk_60dc + o))->mUnk_20; i++) {
+        for (i = 0; i < ((Party *) ((u8 *) gGameData->mParties + o))->mMemberCount; i++) {
             func_02047ce8(a, b, i, c);
         }
     }
 }
 
 void func_02047c34(void *a, s32 b, u32 c) {
-    func_02017b9c(&data_020f18ac->mUnk_60dc[b], c);
+    func_02017b9c(&gGameData->mParties[b], c);
 }
 
 void func_02047be0(void *a, s32 b) {
     u32 i;
     s32 o = b * 0x1340;
-    for (i = 0; i < ((Unk02017a30 *) ((u8 *) data_020f18ac->mUnk_60dc + o))->mUnk_20; i++) {
+    for (i = 0; i < ((Party *) ((u8 *) gGameData->mParties + o))->mMemberCount; i++) {
         func_02047c34(a, b, i);
     }
 }
@@ -4639,7 +4639,7 @@ void func_02047be0(void *a, s32 b) {
 Vec3 func_02047acc(MapMgr *a, u32 b) {
     Vec3 v;
     func_020b1468(&v, 0, 0, 0);
-    Unk020f18b4B *p = data_020f18b4->mUnk_134;
+    Unk020f18b4B *p = gMissionData->mUnk_134;
     Unk020f18b4C *t = p ? p->mUnk_14 : 0;
     if (t) {
         Unk02003260C *c;
@@ -4728,13 +4728,13 @@ void func_02047960(MapMgr *a) {
 }
 
 s32 func_0204790c(MapMgr *a, s32 b, s32 c) {
-    if ((u32) (data_020f18b8->mUnk_00 - 0x101f) <= 7) {
+    if ((u32) (gMissionState->mMissionId - 0x101f) <= 7) {
         return 1;
     }
     return a->mUnk_6f38[b].mUnk_1e == a->mUnk_6f38[c].mUnk_1e;
 }
 
-void func_02047900(MapMgr *a, Unk02014c24 *b) {
+void func_02047900(MapMgr *a, SaveData *b) {
     b->mUnk_0cb8 = a->mUnk_04.mUnk_04;
 }
 

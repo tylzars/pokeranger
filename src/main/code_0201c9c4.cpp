@@ -4,12 +4,12 @@
 
 #pragma thumb on
 
-Unk0201c9c4B *AllocInRegion(Unk0201c9c4 *allocator, s32 region, u32 size, u32 alignment) {
+RegionBlock *AllocInRegion(RegionAllocator *allocator, s32 region, u32 size, u32 alignment) {
     HeapBlock *node = allocator->mFreeNodes.mHead;
     HeapBlock *block;
     u32 start;
     u32 position;
-    Unk0201c9c4B *record;
+    RegionBlock *record;
     s32 i;
 
     if (node == NULL) {
@@ -36,12 +36,12 @@ Unk0201c9c4B *AllocInRegion(Unk0201c9c4 *allocator, s32 region, u32 size, u32 al
     }
     record = NULL;
     for (i = 0; i < 128; i++) {
-        if (allocator->mBlocks[i].mUnk_00 == NULL) {
+        if (allocator->mBlocks[i].mNode == NULL) {
             record = &allocator->mBlocks[i];
             break;
         }
     }
     record->mOffset = position - start;
-    record->mUnk_00 = block;
+    record->mNode = block;
     return record;
 }

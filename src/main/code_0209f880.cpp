@@ -57,11 +57,11 @@ s32 ScriptThread::func_0209f880(s32) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 4:
-            func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->vfunc_bc(1);
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(1);
             mUnk_34[++mStackTop] = 0;
             break;
         case 5:
-            func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->vfunc_bc(0);
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(0);
             mUnk_34[++mStackTop] = 0;
             break;
         case 6:
@@ -86,7 +86,7 @@ s32 ScriptThread::func_0209f880(s32) {
             break;
         case 11:
             if (o->vfunc_08() == 3) {
-                UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+                UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
                 s.mUnk_00 = o->vfunc_10();
                 s.mUnk_08 = 0;
                 s.mUnk_0c.mUnk_00 = *o->vfunc_130();
@@ -100,13 +100,13 @@ s32 ScriptThread::func_0209f880(s32) {
                 if (o != 0) {
                     o->vfunc_04();
                 }
-                o = func_02017bac(&data_020f18ac->mUnk_60dc[mPartyIndex],
-                                  func_02017450(&data_020f18ac->mUnk_60dc[mPartyIndex], &s, w, -1), p->mUnk_2f8);
+                o = func_02017bac(&gGameData->mParties[mPartyIndex],
+                                  InsertPokemonMember(&gGameData->mParties[mPartyIndex], &s, w, -1), p->mUnk_2f8);
                 func_02002e00(data_020f1884, o);
                 mUnk_34[++mStackTop] = func_02003810(data_020f1884, o);
                 break;
             }
-            AddPlayerCharacter(&data_020f18ac->mUnk_60dc[mPartyIndex], o, -1);
+            AddPlayerCharacter(&gGameData->mParties[mPartyIndex], o, -1);
             mUnk_34[++mStackTop] = func_02003810(data_020f1884, o);
             break;
         case 12:
@@ -121,11 +121,11 @@ s32 ScriptThread::func_0209f880(s32) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 15:
-            func_02017708(&data_020f18ac->mUnk_60dc[mPartyIndex], o, 1);
+            func_02017708(&gGameData->mParties[mPartyIndex], o, 1);
             mUnk_34[++mStackTop] = 0;
             break;
         case 16:
-            func_02017708(&data_020f18ac->mUnk_60dc[mPartyIndex], o, 0);
+            func_02017708(&gGameData->mParties[mPartyIndex], o, 0);
             mUnk_34[++mStackTop] = 0;
             break;
         case 17: {
@@ -202,13 +202,13 @@ s32 ScriptThread::func_0209f880(s32) {
             break;
         case 27: {
             s32 n = 0;
-            s32 i = data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20 - 1;
+            s32 i = gGameData->mParties[mPartyIndex].mMemberCount - 1;
             for (; i > 0; i--) {
-                UnkStruct_02007bc4 *p = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], i);
+                UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
                 if (p != 0 && p->vfunc_08() == 4) {
                     s32 v6 = p->vfunc_10();
                     if (v6 != 0xbf && v6 != 0xc1 && v6 == y) {
-                        func_02017244(&data_020f18ac->mUnk_60dc[mPartyIndex], p);
+                        RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], p);
                         n++;
                         if (p != 0) {
                             p->vfunc_04();

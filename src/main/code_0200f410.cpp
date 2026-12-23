@@ -433,7 +433,7 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
         a->mUnk_480 = g;
     }
     if (b != 0) {
-        a->mUnk_62c = data_020f1898->mUnk_0c;
+        a->mUnk_62c = gPlayerData->mPlayerParams;
         a->mUnk_48c = b->mUnk_04;
         a->mUnk_5f4 = b->mUnk_0c.mUnk_00;
         a->mUnk_5f6 = b->mUnk_0c.mUnk_02;
@@ -471,7 +471,7 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
             } else {
             else_h:
                 if (b->mUnk_08 == 4) {
-                    func_02016ea4(&data_020f18ac->mUnk_60dc[a->mUnk_558]);
+                    func_02016ea4(&gGameData->mParties[a->mUnk_558]);
                 }
                 for (i = 0; i < 3; i++) {
                     if ((s32) a->mUnk_554 == data_020dc730[i].mUnk_00) {
@@ -484,13 +484,13 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
             a->mUnk_418 |= 0x10000;
             a->mUnk_418 |= 0x20000;
         } else if (a->mUnk_48c == 2) {
-            if (data_020f18b4 != 0) {
+            if (gMissionData != 0) {
                 a->mUnk_55a = b->mUnk_28;
                 a->mUnk_55c = b->mUnk_2a;
                 a->mUnk_558 = b->mUnk_00;
                 Unk02003260M *m = 0;
                 if (b->mUnk_28 != -1) {
-                    Unk020f18b4B *t = data_020f18b4->mUnk_134;
+                    Unk020f18b4B *t = gMissionData->mUnk_134;
                     if (t != 0) {
                         m = &t->mUnk_20[b->mUnk_28];
                     }
@@ -507,7 +507,7 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
                 if (b->mUnk_2c >= 0x1000) {
                     s32 k = b->mUnk_2c - 0x1000;
                     s32 n = 0;
-                    Unk020f18b4B *t = data_020f18b4->mUnk_134;
+                    Unk020f18b4B *t = gMissionData->mUnk_134;
                     CharacterSpawn *q = (t != 0) ? t->mUnk_1c : 0;
                     if (q != 0) {
                         if (q->mX != 0 && q->mZ != 0) {
@@ -533,7 +533,7 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
                 a->mUnk_554 = 0;
             }
         }
-        a->mUnk_550 = (Unk02003260O *) data_020f1898->mUnk_08 + e;
+        a->mUnk_550 = (Unk02003260O *) gPlayerData->mCharacterTable + e;
         if (a->mUnk_550->mUnk_05 != 0) {
             a->mUnk_8c |= 4;
         } else {
@@ -691,14 +691,14 @@ s32 Player::func_020022e0() {
     s32 b;
     Unk02003260M *c;
     if (mUnk_48c == 1) {
-        return data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mUnk_558]].mUnk_000;
+        return gGameData->mPlayerRecords[gGameData->mUnk_56e6[mUnk_558]].mPlayerKind;
     } else if (mUnk_48c == 2) {
         b = func_020022a4();
         if (b < 0) {
             return 2;
         }
-        if (data_020f18b4->mUnk_134 != 0) {
-            c = &data_020f18b4->mUnk_134->mUnk_20[b];
+        if (gMissionData->mUnk_134 != 0) {
+            c = &gMissionData->mUnk_134->mUnk_20[b];
         } else {
             c = 0;
         }
@@ -2297,7 +2297,7 @@ void UnkStruct_02007bc4::func_0200f410() {
         if (mUnk_75c != 0) {
             b->vfunc_70();
         } else {
-            func_02017244(&data_020f18ac->mUnk_60dc[mUnk_558], b);
+            RemoveMemberCharacter(&gGameData->mParties[mUnk_558], b);
         }
     }
     func_02011f04(vfunc_130());

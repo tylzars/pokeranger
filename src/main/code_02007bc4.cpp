@@ -107,10 +107,10 @@ Unk02003260A *UnkStruct_02007bc4::func_02008488() {
         a = 0;
     }
     if (a) {
-        s32 i = func_02017af0(&data_020f18ac->mUnk_60dc[mUnk_558], a);
-        Unk02017a30 *p = &data_020f18ac->mUnk_60dc[mUnk_558];
-        if (p->mUnk_24[i].mUnk_00 == 1) {
-            p->mUnk_24[i].mUnk_34.mUnk_30 = 0;
+        s32 i = FindMemberIndex(&gGameData->mParties[mUnk_558], a);
+        Party *p = &gGameData->mParties[mUnk_558];
+        if (p->mMembers[i].mKind == 1) {
+            p->mMembers[i].mUnk_34.mUnk_30 = 0;
         }
         a->vfunc_d0();
         a->vfunc_128(vfunc_130());
@@ -141,9 +141,9 @@ Unk02003260A *UnkStruct_02007bc4::func_02008488() {
 
 enum Unk02008364A { Unk02008364A_0, Unk02008364A_1 };
 
-static inline Unk02008364A func_02008364_inline(Unk02017a30 *p, s32 i) {
+static inline Unk02008364A func_02008364_inline(Party *p, s32 i) {
     Unk02008364A z = Unk02008364A_0;
-    if (p->mUnk_24[i].mUnk_00 == 1 && p->mUnk_24[i].mUnk_34.mUnk_30 != 0) {
+    if (p->mMembers[i].mKind == 1 && p->mMembers[i].mUnk_34.mUnk_30 != 0) {
         z = Unk02008364A_1;
     }
     return z;
@@ -153,12 +153,12 @@ s32 UnkStruct_02007bc4::func_02008364(Vec3 *param_1, s32 param_2, s32 param_3) {
     mUnk_75c = param_3;
     SetCharacterHandle(&mUnk_754, 0);
     if (mUnk_48c == 1) {
-        Unk02017a30 *p = &data_020f18ac->mUnk_60dc[mUnk_558];
-        s32 v1 = p->mUnk_20;
+        Party *p = &gGameData->mParties[mUnk_558];
+        s32 v1 = p->mMemberCount;
         s32 i;
         for (i = 0; i < v1; i++) {
-            if (func_02008364_inline(&data_020f18ac->mUnk_60dc[mUnk_558], i)) {
-                SetCharacterHandle(&mUnk_754, func_02017b74(p, i));
+            if (func_02008364_inline(&gGameData->mParties[mUnk_558], i)) {
+                SetCharacterHandle(&mUnk_754, GetMemberCharacter(p, i));
                 break;
             }
         }
@@ -329,7 +329,7 @@ void Player::func_v2(CollCommon *b) {
             if (v2->mUnk_418 & 0x80000) {
                 return;
             }
-            Unk02017a30 *y = &data_020f18ac->mUnk_60dc[self->mUnk_558];
+            Party *y = &gGameData->mParties[self->mUnk_558];
             data_020f18c8->vfunc_51(self->mUnk_558, &y->mUnk_10, v2);
             self->mUnk_61a = 60;
         } else if (v1 == 2) {

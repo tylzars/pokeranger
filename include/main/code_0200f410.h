@@ -10,25 +10,25 @@ struct Unk02003260D;
 struct Unk0201a654B;
 struct Unk0201a654C;
 struct CharacterSpawn;
-struct Unk020f1898;
-struct Unk0201b854D;
+struct PlayerData;
+struct AreaTrigger;
 struct Unk020f18b4C;
-struct Unk020f18b4E;
+struct MissionInfo;
 
 struct Unk02012ef4E {
     Unk02012ef4E();
     /* 0x00 */ u8 mUnk_00[0x34];
 };
 
-extern Unk020f1898 *data_020f1898;
+extern PlayerData *gPlayerData;
 
 typedef struct Unk020f18b4B {
-    /* 00 */ Unk020f18b4E *mUnk_00;
+    /* 00 */ MissionInfo *mUnk_00;
     /* 04 */ Unk0201a654C *mUnk_04;
     /* 08 */ Unk0201a654B *mUnk_08;
     /* 0c */ u8 pad_0c[0x8];
     /* 14 */ Unk020f18b4C *mUnk_14;
-    /* 18 */ Unk0201b854D *mEventList;
+    /* 18 */ AreaTrigger *mEventList;
     /* 1c */ CharacterSpawn *mUnk_1c;
     /* 20 */ Unk02003260M *mUnk_20;
     /* 24 */ u8 mUnk_24[0x4];

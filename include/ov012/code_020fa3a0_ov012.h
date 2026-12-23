@@ -26,7 +26,7 @@ public:
     virtual void func_v119();
 
     /* 0034 */ u8 mSaveData0[0x260c];
-    /* 2640 */ Unk02014c24 mSaveData1;
+    /* 2640 */ SaveData mSaveData1;
     /* 5714 */ s32 mSaveResult;
     /* 5718 */ BgMgr mBgMgr;
     /* 5768 */ Unk020f4fd0 mFont;

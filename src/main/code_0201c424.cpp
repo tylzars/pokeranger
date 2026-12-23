@@ -22,60 +22,60 @@
 
 #pragma thumb on
 
-Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c) {
-    a->mUnk_14 = 0;
-    a->mUnk_18 = 0;
-    a->mUnk_1c = 0;
-    a->mUnk_20 = 0;
-    a->mUnk_24 = 0;
-    a->mUnk_28 = 0;
-    data_020f18b8 = a;
-    a->mUnk_10 = 0;
-    a->mUnk_08 = 0;
-    a->mUnk_18 = 0x29;
-    a->mUnk_1c = 1;
-    a->mUnk_20 = 0;
-    a->mUnk_2c = 0;
-    a->mUnk_00 = b->mUnk_00;
-    a->mUnk_04 = b->mUnk_04;
-    a->mUnk_08 = b->mUnk_08;
-    a->mUnk_0c = b->mUnk_0c;
-    a->mUnk_0d = b->mUnk_0d;
-    if (b->mUnk_00 >= 0x1000) {
-        Unk020f18b4 *d = data_020f18b4;
-        s32 t = b->mUnk_00 - 0x1000;
+MissionState *InitMissionState(MissionState *state, MissionState *request, SaveData *save) {
+    state->mUnk_14 = NULL;
+    state->mUnk_18 = 0;
+    state->mUnk_1c = 0;
+    state->mUnk_20 = 0;
+    state->mUnk_24 = 0;
+    state->mUnk_28 = 0;
+    gMissionState = state;
+    state->mUnk_10 = 0;
+    state->mUnk_08 = 0;
+    state->mUnk_18 = 0x29;
+    state->mUnk_1c = 1;
+    state->mUnk_20 = 0;
+    state->mUnk_2c = 0;
+    state->mMissionId = request->mMissionId;
+    state->mUnk_04 = request->mUnk_04;
+    state->mUnk_08 = request->mUnk_08;
+    state->mUnk_0c = request->mUnk_0c;
+    state->mUnk_0d = request->mUnk_0d;
+    if (request->mMissionId >= 0x1000) {
+        Unk020f18b4 *d = gMissionData;
+        s32 t = request->mMissionId - 0x1000;
         Unk0201a654A *e;
         if (t < 0) {
             t = 0;
         }
         e = d->mUnk_144 + t;
-        a->mUnk_04 = e->mUnk_4c;
-        a->mUnk_0c = e->mUnk_20 == 0 && e->mUnk_21 == 0;
+        state->mUnk_04 = e->mUnk_4c;
+        state->mUnk_0c = e->mUnk_20 == 0 && e->mUnk_21 == 0;
     }
-    a->mUnk_10 = data_020f18b4->mUnk_134;
-    if (a->mUnk_10 != 0) {
+    state->mUnk_10 = gMissionData->mUnk_134;
+    if (state->mUnk_10 != 0) {
         ScriptMgr *t = (ScriptMgr *) ::operator new(0x46c);
         if (t != 0) {
-            s16 v = data_020f18b4->mUnk_000;
+            s16 v = gMissionData->mUnk_000;
             if (v == -1) {
                 v = 0;
             }
             t = func_0209b45c(t, 5, v);
         }
-        a->mUnk_14 = t;
+        state->mUnk_14 = t;
     }
-    if (c != 0 && c->mUnk_151c.mUnk_00 != 0) {
-        a->mUnk_18 = c->mUnk_151c.mUnk_14;
-        a->mUnk_1c = c->mUnk_151c.mUnk_18;
-        a->mUnk_20 = c->mUnk_151c.mUnk_1c;
-        a->mUnk_24 = c->mUnk_151c.mUnk_20;
-        a->mUnk_28 = c->mUnk_151c.mUnk_24;
-        func_0201ba6c((Unk0201b174 *) data_020f18b4, (Unk0201b854A *) c);
-    } else if (a->mUnk_0c == 0) {
-        func_0201baa4((Unk0201b174 *) data_020f18b4);
+    if (save != 0 && save->mUnk_151c.mUnk_00 != 0) {
+        state->mUnk_18 = save->mUnk_151c.mUnk_14;
+        state->mUnk_1c = save->mUnk_151c.mUnk_18;
+        state->mUnk_20 = save->mUnk_151c.mUnk_1c;
+        state->mUnk_24 = save->mUnk_151c.mUnk_20;
+        state->mUnk_28 = save->mUnk_151c.mUnk_24;
+        CopyMissionVariablesFromSaveData((MissionData *) gMissionData, (Unk0201b854A *) save);
+    } else if (state->mUnk_0c == 0) {
+        ClearMissionVariables((MissionData *) gMissionData);
     }
-    u32 t = b->mUnk_00;
-    switch (b->mUnk_00) {
+    u32 t = request->mMissionId;
+    switch (request->mMissionId) {
         case 0x1027:
             t = 0x1011;
             break;
@@ -119,53 +119,53 @@ Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c) {
             t = 0x101e;
             break;
     }
-    func_0201c324(a, 0x1000d5, t);
-    return a;
+    SetVariable(state, 0x1000d5, t);
+    return state;
 }
 
-Unk0201c78c *func_0201c760(Unk0201c78c *a) {
+MissionState *ReleaseMissionState(MissionState *state) {
     ScriptMgr *p;
-    data_020f18b8 = 0;
-    p = a->mUnk_14;
-    if (p != 0) {
-        if (p != 0) {
+    gMissionState = NULL;
+    p = state->mUnk_14;
+    if (p != NULL) {
+        if (p != NULL) {
             func_0209b3c8(p);
             ::operator delete(p);
         }
     }
-    return a;
+    return state;
 }
 
-void func_0201c69c(Unk0201c78c *a, Unk02014c24 *b) {
+void SaveMissionState(MissionState *state, SaveData *save) {
     s32 i;
-    b->mUnk_151c.mUnk_00 = 1;
-    b->mUnk_151c.mUnk_04 = a->mUnk_00;
-    b->mUnk_151c.mUnk_08 = a->mUnk_04;
-    b->mUnk_151c.mUnk_0c = a->mUnk_08;
-    b->mUnk_151c.mUnk_10 = a->mUnk_0c;
-    b->mUnk_151c.mUnk_11 = a->mUnk_0d;
-    b->mUnk_151c.mUnk_14 = a->mUnk_18;
-    b->mUnk_151c.mUnk_18 = a->mUnk_1c;
-    b->mUnk_151c.mUnk_1c = a->mUnk_20;
-    b->mUnk_151c.mUnk_20 = a->mUnk_24;
-    b->mUnk_151c.mUnk_24 = a->mUnk_28;
+    save->mUnk_151c.mUnk_00 = 1;
+    save->mUnk_151c.mUnk_04 = state->mMissionId;
+    save->mUnk_151c.mUnk_08 = state->mUnk_04;
+    save->mUnk_151c.mUnk_0c = state->mUnk_08;
+    save->mUnk_151c.mUnk_10 = state->mUnk_0c;
+    save->mUnk_151c.mUnk_11 = state->mUnk_0d;
+    save->mUnk_151c.mUnk_14 = state->mUnk_18;
+    save->mUnk_151c.mUnk_18 = state->mUnk_1c;
+    save->mUnk_151c.mUnk_1c = state->mUnk_20;
+    save->mUnk_151c.mUnk_20 = state->mUnk_24;
+    save->mUnk_151c.mUnk_24 = state->mUnk_28;
     for (i = 0; i < 32; i++) {
-        b->mUnk_151c.mUnk_28[i] = data_020f18b4->mUnk_004[i & 0xffff];
+        save->mUnk_151c.mUnk_28[i] = gMissionData->mUnk_004[i & 0xffff];
     }
     for (i = 0; i < 32; i++) {
-        b->mUnk_151c.mUnk_a8[i] = data_020f18b4->mUnk_084[0][i & 0xffff];
+        save->mUnk_151c.mUnk_a8[i] = gMissionData->mUnk_084[0][i & 0xffff];
     }
 }
 
-s32 func_0201c66c(s32 a) {
-    a = -a * 3217;
-    if (a < -12868) {
-        return a + 25736;
+s32 DirectionToAngle(s32 direction) {
+    direction = -direction * 3217;
+    if (direction < -12868) {
+        return direction + 25736;
     }
-    if (a > 12868) {
-        a -= 25736;
+    if (direction > 12868) {
+        direction -= 25736;
     }
-    return a;
+    return direction;
 }
 
 void ModeBase::func_v111(s32 b, s32 c, Unk02003260A *d) {}
@@ -176,61 +176,61 @@ void ModeMgr::func_v111(s32 b, s32 c, Unk02003260A *d) {
     }
 }
 
-Unk02040018E *func_0201c46c(Unk0201c78c *a) {
-    Unk02017a30 *g;
+Unk02040018E *CreateMissionMap(MissionState *state) {
+    Party *g;
     Vec3 z;
-    Unk0201c46cA l;
+    Unk0201c46cA params;
     Unk02040018E *r;
-    Unk020f18b4E *e;
-    s32 i;
-    s32 k = a->mUnk_04;
-    Unk020f18b4 *d = data_020f18b4;
+    MissionInfo *info;
+    s32 player;
+    s32 entry = state->mUnk_04;
+    Unk020f18b4 *d = gMissionData;
     s32 f = 0;
-    if (d->mUnk_134 != 0) {
+    if (d->mUnk_134 != NULL) {
         f = d->mUnk_134->mUnk_00 != 0;
     }
     if (f != 0) {
-        e = &d->mUnk_134->mUnk_00[k];
+        info = &d->mUnk_134->mUnk_00[entry];
     } else {
-        e = 0;
+        info = NULL;
     }
-    if (a->mUnk_08 != 0) {
-        l.mUnk_00 = a->mUnk_08;
-    } else if (e != 0) {
-        l.mUnk_00 = e->mUnk_00;
+    if (state->mUnk_08 != 0) {
+        params.mUnk_00 = state->mUnk_08;
+    } else if (info != 0) {
+        params.mUnk_00 = info->mMapId;
     } else {
-        l.mUnk_00 = 0x1d;
+        params.mUnk_00 = 0x1d;
     }
-    l.mUnk_08 = 2;
-    l.mUnk_0c = 1;
-    l.mUnk_0d = a->mUnk_0c;
-    l.mUnk_0f = 0;
-    if (a->mUnk_0d != 0) {
-        l.mUnk_0e = 1;
-        l.mUnk_04 = a->mUnk_00;
-        l.mUnk_10 = a->mUnk_00 == 0;
+    params.mUnk_08 = 2;
+    params.mUnk_0c = 1;
+    params.mUnk_0d = state->mUnk_0c;
+    params.mUnk_0f = 0;
+    if (state->mUnk_0d != 0) {
+        params.mUnk_0e = 1;
+        params.mUnk_04 = state->mMissionId;
+        params.mUnk_10 = state->mMissionId == 0;
     } else {
         s32 y;
-        l.mUnk_0e = 0;
+        params.mUnk_0e = 0;
         y = d->mUnk_000;
         if (y >= 0x1000) {
             y = (s32) (y - 0x1000);
             if (y < 0) {
                 y = 0;
             }
-            y = data_020f18b4->mUnk_144[y].mUnk_2a;
+            y = gMissionData->mUnk_144[y].mUnk_2a;
         }
-        l.mUnk_04 = y;
-        l.mUnk_10 = 0;
+        params.mUnk_04 = y;
+        params.mUnk_10 = 0;
     }
-    r = (Unk02040018E *) func_02047814(data_020f44bc, (Unk0204efa8A *) &l, (Unk020519ccB *) 0);
+    r = (Unk02040018E *) func_02047814(data_020f44bc, (Unk0204efa8A *) &params, (Unk020519ccB *) 0);
     z.x = 0;
     z.y = 0;
     z.z = 0;
-    if (e != 0) {
-        for (i = 0; i < data_020f18ac->mUnk_56e2; i++) {
+    if (info != NULL) {
+        for (player = 0; player < gGameData->mPlayerCount; player++) {
             Unk02056854B *q = NULL;
-            s32 v = e->mUnk_0c[i];
+            s32 v = info->mStartPointIds[player];
             if (v != ~z.z) {
                 if (v == 0) {
                     v = 1;
@@ -239,29 +239,29 @@ Unk02040018E *func_0201c46c(Unk0201c78c *a) {
             }
             if (q != 0) {
                 Vec3 u = func_02050244(r, q);
-                g = &data_020f18ac->mUnk_60dc[i];
-                func_02017bdc(g, &u, func_0201c66c(q->mUnk_0a));
+                g = &gGameData->mParties[player];
+                func_02017bdc(g, &u, DirectionToAngle(q->mUnk_0a));
             } else {
-                Vec3 w = func_0201bac8(r);
-                func_02017bdc(&data_020f18ac->mUnk_60dc[i], &w, z.y);
+                Vec3 w = FindStartPosition(r);
+                func_02017bdc(&gGameData->mParties[player], &w, z.y);
             }
         }
-        if (e->mUnk_08 != 0) {
-            data_020f18c8->vfunc_111(data_020f18ac->mUnk_56e4, e->mUnk_08, 0);
+        if (info->mStartEventId != 0) {
+            data_020f18c8->vfunc_111(gGameData->mLocalPlayerIndex, info->mStartEventId, 0);
         }
     } else {
-        Vec3 x = func_0201bac8(r);
-        for (i = 0; i < data_020f18ac->mUnk_56e2; i++) {
-            func_02017bdc(&(*(Unk020f18ac **) &data_020f18ac)->mUnk_60dc[i], &x, 0);
+        Vec3 x = FindStartPosition(r);
+        for (player = 0; player < gGameData->mPlayerCount; player++) {
+            func_02017bdc(&(*(GameData **) &gGameData)->mParties[player], &x, 0);
         }
     }
     return r;
 }
 
-s32 func_0201c43c(Unk0201c78c *a) {
-    Unk020f18b4E *t;
+s32 func_0201c43c(MissionState *a) {
+    MissionInfo *t;
     s32 i = a->mUnk_04;
-    Unk020f18b4B *u = data_020f18b4->mUnk_134;
+    Unk020f18b4B *u = gMissionData->mUnk_134;
     if (u != 0 && u->mUnk_00 != 0) {
         t = &u->mUnk_00[i];
     } else {
@@ -273,7 +273,7 @@ s32 func_0201c43c(Unk0201c78c *a) {
     return 0;
 }
 
-void func_0201c424(Unk0201c78c *a) {
+void func_0201c424(MissionState *a) {
     if (a->mUnk_10 != 0 && a->mUnk_14 != 0) {
         func_0209b390(a->mUnk_14);
     }

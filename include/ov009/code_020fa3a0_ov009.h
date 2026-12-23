@@ -10,7 +10,7 @@
 #include "main/code_02097f4c.h"
 #include "main/code_0201f150.h"
 
-struct Unk020f18ac;
+struct GameData;
 class State;
 
 class ModeSaveCompleteInit : public Mode {
@@ -30,7 +30,7 @@ public:
 
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ Unk020f18ac *mUnk_3c;
+    /* 3c */ GameData *mUnk_3c;
     /* 40 */ u8 pad_40[0x4];
     /* 44 */ Unk020f4fd0 mUnk_44;
     /* 48 */ MessageTextMgr mUnk_48;
@@ -158,7 +158,7 @@ public:
 
 class Saving : public State {
 public:
-    Saving(Unk020f18ac *a);
+    Saving(GameData *a);
     virtual ~Saving();
     virtual s32 func_v2();
 
@@ -167,7 +167,7 @@ public:
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ u32 mUnk_08;
     /* 0c */ Unk020fa3a0 mUnk_0c;
-    /* 10 */ Unk020f18ac *mUnk_10;
+    /* 10 */ GameData *mUnk_10;
 };
 
 s32 func_ov009_020facec();

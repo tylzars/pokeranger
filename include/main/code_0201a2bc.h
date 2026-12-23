@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk0201a5c8;
+struct PlayStats;
 
-u64 GetStat64(Unk0201a5c8 *stats, u32 statId);
+u64 GetStat64(PlayStats *stats, u32 statId);

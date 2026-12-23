@@ -527,7 +527,7 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
     inTag = 0;
     char format[12];
     u16 code;
-    Unk020194b0 *entry;
+    PlayerRecord *entry;
     s32 i;
     for (; (code = *source) != 0; source++) {
         if (inTag == 0) {
@@ -547,8 +547,8 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                     inTag = 0;
                     break;
                 case MESSAGE_TAG_NAME:
-                    entry = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0];
-                    dest = ExpandMessageTags(args, &entry->mUnk_002, dest);
+                    entry = gGameData->mPlayerRecords + gGameData->mUnk_56e6[0];
+                    dest = ExpandMessageTags(args, &entry->mName, dest);
                     break;
                 case MESSAGE_TAG_POKEMON_1:
                     ReadMessageText(args, args->mPokemonId1 | TEXT_ID_POKEMON_NAME, part);
@@ -622,17 +622,17 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                     }
                     break;
                 case 0xff2c:
-                    sprintf(numberText, "%d", func_0201c21c(data_020f18b8, 0x10007e));
+                    sprintf(numberText, "%d", GetVariable(gMissionState, 0x10007e));
                     CopyAsciiText(part, numberText);
                     dest = AppendText(args, dest, part);
                     break;
                 case 0xff2d:
-                    sprintf(numberText, "%d", func_0201c21c(data_020f18b8, 0x1000cf));
+                    sprintf(numberText, "%d", GetVariable(gMissionState, 0x1000cf));
                     CopyAsciiText(part, numberText);
                     dest = AppendText(args, dest, part);
                     break;
                 case 0xff2e:
-                    sprintf(numberText, "%d", func_0201c21c(data_020f18b8, 0x1000cd));
+                    sprintf(numberText, "%d", GetVariable(gMissionState, 0x1000cd));
                     CopyAsciiText(part, numberText);
                     dest = AppendText(args, dest, part);
                     break;
@@ -682,7 +682,7 @@ u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
         u32 index = textId & 0xffff;
         u16 offset;
         u16 *offsets;
-        loaded = (TextFile *) data_020f18b4->mUnk_154;
+        loaded = (TextFile *) gMissionData->mUnk_154;
         offsets = loaded->mOffsets;
         offset = offsets[index];
         size = (offsets[index + 1] - offset) << 2;
@@ -726,7 +726,7 @@ u16 *ResolveMessageConditions(void *args, u16 *dest, u16 *source, ...) {
             case MESSAGE_IF_VARIABLE:
                 codePos = source;
                 source += 2;
-                value = func_0201c21c(data_020f18b8, codePos[1] | 0x100000);
+                value = GetVariable(gMissionState, codePos[1] | 0x100000);
                 break;
             case MESSAGE_IF_END:
                 source++;

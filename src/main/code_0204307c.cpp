@@ -145,9 +145,9 @@ s32 func_02044678(Vec3 *a, s32 b) {
 
 void UnkStruct_020346f0::func_0204462c(s32 b, s32 c, Vec3 *d) {
     if (mUnk_623 != 0) {
-        func_02016284(&data_020f18ac->mUnk_60dc[b], c, d);
+        func_02016284(&gGameData->mParties[b], c, d);
     } else {
-        func_02016298(&data_020f18ac->mUnk_60dc[b], c, d);
+        func_02016298(&gGameData->mParties[b], c, d);
     }
 }
 

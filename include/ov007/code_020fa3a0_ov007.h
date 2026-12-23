@@ -74,7 +74,7 @@ public:
     /* 003c */ UnkStruct_020b4d5cB mUnk_003c;
     /* 0080 */ Unk02007340B mUnk_0080;
     /* 009c */ UnkStruct_020b7ac8 mUnk_009c;
-    /* 00ac */ Unk02014c24 mUnk_00ac;
+    /* 00ac */ SaveData mUnk_00ac;
     /* 3180 */ BgMgr mUnk_3180;
     /* 31d0 */ Unk020f4fd0 mUnk_31d0;
     /* 31d4 */ ModeMessageArgs mUnk_31d4;

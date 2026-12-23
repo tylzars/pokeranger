@@ -209,10 +209,10 @@ void func_0203cf30(UnkStruct_020346f0 *a) {
         a->func_0204462c(b, c, d);
         return;
     }
-    if (data_020f18ac->mUnk_60dc[b].func_020161f4(c) == 0) {
+    if (gGameData->mParties[b].func_020161f4(c) == 0) {
         return;
     }
-    if (data_020f18ac->mUnk_60dc[b].func_02016144(c) != 0) {
+    if (gGameData->mParties[b].func_02016144(c) != 0) {
         return;
     }
     a->mUnk_662 = 0;
@@ -273,8 +273,8 @@ int func_0203ce74(UnkStruct_020346f0 *a) {
     if (a->func_020043d8() == 0) {
         int b = a->vfunc_13();
         s32 c = a->vfunc_99();
-        if (data_020f18ac->mUnk_60dc[b].func_02016144(c) != 0) {
-            Vec3 d = data_020f18ac->mUnk_60dc[b].func_020160c0(c);
+        if (gGameData->mParties[b].func_02016144(c) != 0) {
+            Vec3 d = gGameData->mParties[b].func_020160c0(c);
             s32 e = a->mUnk_4b8->mUnk_08;
             s32 g = e / 2;
             f = 0;
@@ -283,7 +283,7 @@ int func_0203ce74(UnkStruct_020346f0 *a) {
             if (func_02044678(&d, f) == 0) {
                 a->vfunc_74(d);
                 SetBillboardPosition(&a->mUnk_08, &d);
-                data_020f18ac->mUnk_60dc[b].func_02016048(c);
+                gGameData->mParties[b].func_02016048(c);
                 return 1;
             }
         }

@@ -11,7 +11,7 @@
 #pragma thumb on
 
 s32 func_02044920() {
-    return data_020f18ac->mUnk_60dc[0].mUnk_9e8;
+    return gGameData->mParties[0].mStillFrames;
 }
 
 void func_020448fc(s32 a) {
@@ -19,9 +19,9 @@ void func_020448fc(s32 a) {
 }
 
 void func_020448d8(s32 a, UnkStruct_020346f0 *b) {
-    func_02017244(&data_020f18ac->mUnk_60dc[a], (Unk02003260A *) b);
+    RemoveMemberCharacter(&gGameData->mParties[a], (Unk02003260A *) b);
 }
 
 s32 func_020448bc(s32 a) {
-    return data_020f18ac->mUnk_60dc[a].mUnk_20;
+    return gGameData->mParties[a].mMemberCount;
 }

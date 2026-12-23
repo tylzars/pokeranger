@@ -523,7 +523,7 @@ void RemoveInactiveCharacters(Trial *trial) {
                 AddRemovedRecord(trial, character, 0);
             }
             if (trial->mKeepsStats != 0) {
-                func_0201a3d8(data_020f18b0, 0x11000006, character->mUnk_71c);
+                AddStat(gPlayStats, 0x11000006, character->mUnk_71c);
             }
             trial->mMap->func_v81(character);
             if (character != NULL) {

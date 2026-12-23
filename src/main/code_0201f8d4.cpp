@@ -269,7 +269,7 @@ void func_0201fb7c(void *a, s32 b) {
             reg_G3_TEXPLTT_BASE = r >> 4;
             p.mUnk_00[0] = 0x80;
             p.mUnk_00[1] = 0x60;
-            n = func_02017b34(&data_020f18ac->mUnk_60dc[data_020f1900]);
+            n = GetPlayerCharacter(&gGameData->mParties[data_020f1900]);
             if (n != NULL) {
                 o = (u8 *) n->mUnk_2f8;
                 if (o != NULL) {

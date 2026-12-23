@@ -166,7 +166,7 @@ u8 *func_020b090c(UnkStruct_020b0a74 *a, s32 b, s32 c) {
     if (c == -1) {
         c = b >> 16;
         if (c == 0) {
-            Unk020f18b4 *const r = data_020f18b4;
+            Unk020f18b4 *const r = gMissionData;
             q = r;
             c = q->mUnk_000;
             if (c >= 0x1000) {

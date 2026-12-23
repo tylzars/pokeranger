@@ -98,9 +98,9 @@ ModeCheckSystemInit::ModeCheckSystemInit() {
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    func_0201ca90(data_020f18bc, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0x4000, 0x8000,
-                  0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
-    func_0201cff4(data_020f18c0);
+    SetRegionRangesEx(gRegionAllocator, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0x4000,
+                      0x8000, 0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
+    ResetRanges(gRangeAllocator);
     func_020b1074(1, ModeCheckSystemVBlank);
     EnableIntrWithVBlank(1);
     GX_VBlankIntr(1);
@@ -165,10 +165,10 @@ FactoryBase *ModeCheckSystem::func_v118() {
                     func_020202dc(this, 30);
                     break;
                 default:
-                    func_02019fcc((Unk020f18ac *) mSaveData0);
-                    func_02019e10(&mSaveData1);
-                    func_02015730(data_020f18ac, (Unk020f18ac *) mSaveData0);
-                    func_02019d14(data_020f18ac, &mSaveData1);
+                    InitCommonData((GameData *) mSaveData0);
+                    InitSaveData(&mSaveData1);
+                    SetCommonData(gGameData, (GameData *) mSaveData0);
+                    ApplySaveData(gGameData, &mSaveData1);
                     mState = CHECK_STATE_LEAVE;
                     break;
             }
@@ -177,7 +177,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
             mSaveResult = func_02001d0c(data_020f187c);
             switch (mSaveResult) {
                 case 0:
-                    func_02015730(data_020f18ac, (Unk020f18ac *) mSaveData0);
+                    SetCommonData(gGameData, (GameData *) mSaveData0);
                     mState = CHECK_STATE_READ_DATA1;
                     break;
                 case 3:
@@ -222,8 +222,8 @@ FactoryBase *ModeCheckSystem::func_v118() {
                 }
             } else {
                 s32 r;
-                func_02019fcc((Unk020f18ac *) mSaveData0);
-                func_02015730(data_020f18ac, (Unk020f18ac *) mSaveData0);
+                InitCommonData((GameData *) mSaveData0);
+                SetCommonData(gGameData, (GameData *) mSaveData0);
                 r = func_02001dd8(data_020f187c, mSaveData0, 0x260c, 0, 0);
                 switch (r) {
                     case 3:
@@ -240,8 +240,8 @@ FactoryBase *ModeCheckSystem::func_v118() {
         case CHECK_STATE_WAIT_WRITE0: {
             s32 r = func_02001d0c(data_020f187c);
             if (r == 0) {
-                func_02019e10(&mSaveData1);
-                func_02019d14(data_020f18ac, &mSaveData1);
+                InitSaveData(&mSaveData1);
+                ApplySaveData(gGameData, &mSaveData1);
                 r = func_02001dd8(data_020f187c, &mSaveData1, 0x30d4, 1, 0);
                 mState = CHECK_STATE_WAIT_WRITE1;
             }
@@ -255,7 +255,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
             break;
         }
         case CHECK_STATE_READ_DATA1:
-            data_020f18ac->mUnk_7440 = 0;
+            gGameData->mUnk_7440 = 0;
             mSaveResult = func_02001f94(data_020f187c, &mSaveData1, 0x30d4, 1);
             switch (mSaveResult) {
                 case 0:
@@ -269,8 +269,8 @@ FactoryBase *ModeCheckSystem::func_v118() {
                     func_020202dc(this, 30);
                     break;
                 default:
-                    func_02019e10(&mSaveData1);
-                    func_02019d14(data_020f18ac, &mSaveData1);
+                    InitSaveData(&mSaveData1);
+                    ApplySaveData(gGameData, &mSaveData1);
                     mState = CHECK_STATE_LEAVE;
                     break;
             }
@@ -279,8 +279,8 @@ FactoryBase *ModeCheckSystem::func_v118() {
             mSaveResult = func_02001d0c(data_020f187c);
             switch (mSaveResult) {
                 case 0:
-                    func_02019d14(data_020f18ac, &mSaveData1);
-                    data_020f18ac->mUnk_7440 = 1;
+                    ApplySaveData(gGameData, &mSaveData1);
+                    gGameData->mUnk_7440 = 1;
                     mState = CHECK_STATE_LEAVE;
                     break;
                 case 3:
@@ -325,8 +325,8 @@ FactoryBase *ModeCheckSystem::func_v118() {
                 }
             } else {
                 s32 r;
-                func_02019e10(&mSaveData1);
-                func_02019d14(data_020f18ac, &mSaveData1);
+                InitSaveData(&mSaveData1);
+                ApplySaveData(gGameData, &mSaveData1);
                 r = func_02001dd8(data_020f187c, &mSaveData1, 0x30d4, 1, 0);
                 switch (r) {
                     case 3:
@@ -374,7 +374,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
         case 16:
             if (mDelayTimer != 0) {
                 if (mUnk_6038 == 2) {
-                    data_020f18ac->mUnk_56e0 = 1;
+                    gGameData->mUnk_56e0 = 1;
                     StopBeaconDownload();
                     mState = 17;
                 }

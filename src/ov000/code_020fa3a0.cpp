@@ -145,9 +145,9 @@ ModeTitleInit::ModeTitleInit() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     QueueCallOneArg(gCallQueue, 0x7c, 0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    func_0201ca90(data_020f18bc, 0, 0, 0, 0, 0, 0, 0, 0, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x1c000, 0x1c000,
-                  0x20000);
-    func_0201cff4(data_020f18c0);
+    SetRegionRangesEx(gRegionAllocator, 0, 0, 0, 0, 0, 0, 0, 0, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x1c000,
+                      0x1c000, 0x20000);
+    ResetRanges(gRangeAllocator);
     func_020b1074(1, func_ov000_020fc9cc);
 }
 
@@ -294,7 +294,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
       mUnk_6fc8(0), mUnk_6ff4(0), mUnk_6ff8(0), mUnk_6ffc(0), mUnk_7000(0), mUnk_7004(0), mUnk_7006(1200), mUnk_7008(0),
       mUnk_7009(60), mUnk_700a(2), mUnk_700b(0), mUnk_700c(5), mUnk_7050(1) {
     vu16 z;
-    Unk02014c24 *g;
+    SaveData *g;
     s32 i;
     Unk0209a3a8 t;
     Unk020fa3a0C *p;
@@ -308,12 +308,12 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
     mUnk_1840 = func_020b20e8(32);
     z = 0;
     MIi_CpuClear16(z, mUnk_1840, 32);
-    mUnk_1848 = func_0201cf80(data_020f18c0, 32, 0);
+    mUnk_1848 = AllocInRange(gRangeAllocator, 32, 0);
     QueueCallThreeArgs(gCallQueue, 103, (s32) mUnk_1840, (s32) (*mUnk_1848)->mStart, 32);
     for (i = 0; i < 10; i++) {
         mUnk_6fcc[i] = 0;
     }
-    g = func_02019d08(data_020f18ac);
+    g = GetSaveData(gGameData);
     mUnk_700d = g->mUnk_0641;
     mUnk_7010 = *(u64 *) &g->mUnk_07bc.mUnk_004 / 60;
     MI_CpuFill8(&mUnk_7018, 0, 0x38);
@@ -329,7 +329,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
             mUnk_7018[i] = 32;
         }
     }
-    if (func_02015338(data_020f18ac) == 0) {
+    if (func_02015338(gGameData) == 0) {
         if (g->mUnk_07bc.mUnk_000 != 0) {
             mUnk_700a = 3;
         } else {
@@ -366,7 +366,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
     Unk0209a610B t2 = data_ov000_02100fb8;
     t.mUnk_20 = t2;
     t.mUnk_2c = 0;
-    t.mUnk_30 = data_020f18ac->mUnk_0002;
+    t.mUnk_30 = gGameData->mUnk_0002;
     p = data_ov000_02101104[mUnk_700a];
     for (i = 0; i < 4; i++) {
         row = &p[i];
@@ -405,11 +405,11 @@ MenuFileSelect::~MenuFileSelect() {
         func_020b20b0(mUnk_6fb4);
     }
     if (mUnk_1844 != 0) {
-        func_0201c970(data_020f18bc, mUnk_1844);
+        func_0201c970(gRegionAllocator, mUnk_1844);
         mUnk_1844 = 0;
     }
     if (mUnk_1848 != 0) {
-        func_0201cf54(data_020f18c0, mUnk_1848);
+        FreeRangeBlock(gRangeAllocator, mUnk_1848);
         mUnk_1848 = 0;
     }
     for (i = 0; i < 4; i++) {
@@ -805,7 +805,7 @@ s32 MenuFileSelect::func_v2() {
             if (func_0202025c(this) == 0) {
                 break;
             }
-            func_02019d14(data_020f18ac, OFFSET_PTR(Unk02014c24, this, 0x3edc));
+            ApplySaveData(gGameData, OFFSET_PTR(SaveData, this, 0x3edc));
             func_02001d70(data_020f187c);
             mUnk_700b = 1;
             mUnk_700c = 10;
@@ -878,7 +878,7 @@ s32 MenuFileSelect::func_v2() {
             func_020202dc(this, 30);
             func_02020294(this, 30);
             func_020200cc(this, 1);
-            if (func_02015338(data_020f18ac) != 0) {
+            if (func_02015338(gGameData) != 0) {
                 mUnk_185c = ShowMessageWithArgs(6, 0x00d4008d, 0, 0, 0, 0);
             } else {
                 mUnk_185c = ShowMessageWithArgs(6, 0x00d4008b, 0, 0, 0, 0);
@@ -1141,8 +1141,8 @@ void MenuFileSelect::func_ov000_020fa5ac() {
             func_02029f5c(mUnk_6ffc, 1);
         }
         for (i = 0; i < 7; i++) {
-            k = i + 0x1039;
-            if (func_02015550(data_020f18ac, k) != 0 && func_02015500(data_020f18ac, k) != 0) {
+            k = i + DELIVERY_MISSION_FIRST_ID;
+            if (IsDeliveryMissionUnlocked(gGameData, k) != 0 && IsDeliveryMissionNew(gGameData, k) != 0) {
                 if (mUnk_6fc8 == 0) {
                     OpenCompressibleFile(&f, "mainmenu/icon_rnet_obj.dat");
                     mUnk_6fc8 = func_020b20e8(func_020fa5ac_inline2(&f, 1));
@@ -1213,7 +1213,7 @@ void MenuFileSelect::func_ov000_020fa448() {
     PrintTextCentered(&mUnk_07c4, GetKindText(gMessageTextMgr, 22, 0xd40084));
     DC_FlushRange(mUnk_07c4.mPixels, mUnk_07c4.mPixelsSize);
     q = mUnk_07c4.mPixels;
-    LoadBG1CharSub(q, func_0201cf50(GetBgCharsBlock(&mUnk_17f0)) + 0x60, mUnk_07c4.mPixelsSize);
+    LoadBG1CharSub(q, GetBlockOffset(GetBgCharsBlock(&mUnk_17f0)) + 0x60, mUnk_07c4.mPixelsSize);
 }
 
 void MenuFileSelect::func_ov000_020fa414(s32 b) {

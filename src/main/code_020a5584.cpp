@@ -215,11 +215,11 @@ u8 func_020a59ac(Unk020f4fb0 *a, u8 *b, s32 c) {
 }
 
 s32 func_020a5938(Vec3 *a, s32 b) {
-    s32 n = data_020f18ac->mUnk_56e2;
+    s32 n = gGameData->mPlayerCount;
     s32 r = 1;
     s32 i;
     for (i = 0; i < n; i++) {
-        Unk020a5938 *q = (Unk020a5938 *) ((u8 *) data_020f18ac + 0x60dc + i * 0x1340);
+        Unk020a5938 *q = (Unk020a5938 *) ((u8 *) gGameData + 0x60dc + i * 0x1340);
         Vec3 *t = &q->mUnk_04;
         Vec3 v;
         Vec3 w;
@@ -279,8 +279,8 @@ void ScriptControlLookPlayer::func_v2(Unk02003260A *a) {
     } else {
         s32 i = func_020a5938(p->vfunc_130(), 0x8000);
         if (i != 1) {
-            SetCharacterHandle(
-                &mUnk_20, (Unk02003260A *) func_02017b34((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + i * 0x1340)));
+            SetCharacterHandle(&mUnk_20,
+                               (Unk02003260A *) GetPlayerCharacter((Party *) ((u8 *) gGameData + 0x60dc + i * 0x1340)));
             ControlTurnChar::func_v2(a);
             mUnk_29 = 1;
         } else {
@@ -315,7 +315,7 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *a) {
         n = 0x4000;
         if (p->vfunc_08() == 2) {
             s32 i = p->vfunc_10();
-            Unk020f18b4B *q = data_020f18b4->mUnk_134;
+            Unk020f18b4B *q = gMissionData->mUnk_134;
             Unk02003260M *e;
             if (q != 0) {
                 e = &q->mUnk_20[i];

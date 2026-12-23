@@ -13,7 +13,7 @@
 // BG numbers from this one on are on the sub screen
 #define BG_SUB_BASE 4
 struct HeapBlock;
-struct Unk0201c9c4B;
+struct RegionBlock;
 struct BgDesc;
 
 struct Bg {
@@ -23,7 +23,7 @@ struct Bg {
     virtual void func_v3();
 
     /* 0x04 */ BgDesc *mDesc;
-    /* 0x08 */ Unk0201c9c4B *mCharsBlock;
+    /* 0x08 */ RegionBlock *mCharsBlock;
     /* 0x0c */ HeapBlock **mPaletteBlock;
     /* 0x10 */ void *mScreenMap;
     /* 0x14 */ u16 mFlags;

@@ -328,42 +328,42 @@ SaveRequest *Unk020f187c::FindSaveRequest() {
 }
 
 u32 func_02001ba4(Unk02001af4 *a) {
-    if (data_020f18ac->mUnk_0001 == 1) {
+    if (gGameData->mUnk_0001 == 1) {
         return 1;
     }
     return 0;
 }
 
 s32 func_02001b84(Unk02001af4 *a) {
-    if (data_020f18ac->mUnk_0001 == 1) {
+    if (gGameData->mUnk_0001 == 1) {
         return 0x4001;
     }
     return 0x4000;
 }
 
 s32 func_02001b68(Unk02001af4 *a) {
-    if (data_020f18ac->mUnk_0001 == 1) {
+    if (gGameData->mUnk_0001 == 1) {
         return 0x40;
     }
     return 0x400;
 }
 
 s32 func_02001b50(Unk02001af4 *a) {
-    if (data_020f18ac->mUnk_0001 == 1) {
+    if (gGameData->mUnk_0001 == 1) {
         return 0x80;
     }
     return 2;
 }
 
 s32 func_02001b34(Unk02001af4 *a) {
-    if (data_020f18ac->mUnk_0001 == 1) {
+    if (gGameData->mUnk_0001 == 1) {
         return 0x20;
     }
     return 0x800;
 }
 
 s32 func_02001b1c(Unk02001af4 *a) {
-    if (data_020f18ac->mUnk_0001 == 1) {
+    if (gGameData->mUnk_0001 == 1) {
         return 0x10;
     }
     return 1;
@@ -374,7 +374,7 @@ u32 GetBit3KeyMask(Unk02001af4 *a) {
 }
 
 s32 func_02001afc(Unk02001af4 *a) {
-    if (data_020f18ac->mUnk_0001 == 1) {
+    if (gGameData->mUnk_0001 == 1) {
         return 0xc00;
     }
     return 0x50;

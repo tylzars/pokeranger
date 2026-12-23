@@ -49,7 +49,7 @@ extern "C" char SDK_OVERLAY_OV002_ID[];
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
 struct Unk02003260A;
-struct Unk02014c24;
+struct SaveData;
 struct Unk02092d04E;
 struct Unk020fb90cC;
 class Unk0210b404B;
@@ -196,7 +196,7 @@ public:
     virtual void func_v95(s32 a, s32 b);
     virtual s32 func_v96(s32 b, s32 c);
     virtual s32 func_v97();
-    virtual void func_v98(Unk02014c24 *b);
+    virtual void func_v98(SaveData *b);
     virtual void func_v99(s32 a);
     virtual void func_v100(s32 a);
     virtual void func_v101(u8 a);
@@ -579,7 +579,7 @@ public:
     virtual void func_v95(s32 a, s32 b);
     virtual s32 func_v96(s32 b, s32 c);
     virtual s32 func_v97();
-    virtual void func_v98(Unk02014c24 *b);
+    virtual void func_v98(SaveData *b);
     virtual void func_v99(s32 a);
     virtual void func_v100(s32 a);
     virtual void func_v101(u8 a);
@@ -607,11 +607,11 @@ public:
     /* 00068 */ FactoryBase *mUnk_00068;
     /* 0006c */ FactoryBase *mUnk_0006c;
     /* 00070 */ BgHandleTable mUnk_00070;
-    /* 00170 */ Unk0201c9c4 mUnk_00170;
-    /* 01030 */ Unk0201cf54 mUnk_01030;
+    /* 00170 */ RegionAllocator mUnk_00170;
+    /* 01030 */ RangeAllocator mUnk_01030;
     /* 01360 */ Unk0201ecd4A mUnk_01360;
     /* 0c850 */ WazaSound mUnk_0c850;
-    /* 0c9a4 */ Unk0201a5c8 mUnk_0c9a4;
+    /* 0c9a4 */ PlayStats mUnk_0c9a4;
     /* 0ce6c */ u8 pad_0ce6c[0x30];
     /* 0ce9c */ Unk020f398c mUnk_0ce9c;
     /* 0ceac */ YakumonoCsv mUnk_0ceac;
@@ -619,8 +619,8 @@ public:
     /* 0ced4 */ Unk020f4fbc mUnk_0ced4;
     /* 0ceec */ LineScrollMgr mUnk_0ceec;
     /* 0cf14 */ Unk020f4fb0 mUnk_0cf14;
-    /* 0cf64 */ Unk020f18ac mUnk_0cf64;
-    /* 143e0 */ Unk0201b174 mUnk_143e0;
+    /* 0cf64 */ GameData mUnk_0cf64;
+    /* 143e0 */ MissionData mUnk_143e0;
     /* 145c8 */ u8 pad_145c8[0x3c];
     /* 14604 */ u8 mUnk_14604;
     /* 14605 */ u8 mUnk_14605;

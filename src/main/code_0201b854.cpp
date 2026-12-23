@@ -27,22 +27,22 @@
 #include "main/code_02057214.h"
 #include "main/code_020b44a0.h"
 
-BOOL AreTriggerConditionsMet(void *a, Unk0201b854D *trigger) {
-    if (func_0201c184(a, &trigger->mUnk_28) && func_0201c184(a, &trigger->mUnk_34) &&
-        func_0201c184(a, &trigger->mUnk_40) && func_0201c184(a, &trigger->mUnk_4c)) {
+BOOL AreTriggerConditionsMet(void *a, AreaTrigger *trigger) {
+    if (CheckCondition(a, &trigger->mUnk_28) && CheckCondition(a, &trigger->mUnk_34) &&
+        CheckCondition(a, &trigger->mUnk_40) && CheckCondition(a, &trigger->mUnk_4c)) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 func_0201bd74(Unk0201c78c *a, s32 playerIndex, Unk02040018E *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
+s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
     s32 mapId;
     s32 i;
     Vec3 *origin;
     Vec3 g;
     Vec3 j;
     Vec3 h;
-    Unk0201b854D *trigger;
+    AreaTrigger *trigger;
 
     if (a->mUnk_2c > 0) {
         g = a->mUnk_34;
@@ -69,7 +69,7 @@ s32 func_0201bd74(Unk0201c78c *a, s32 playerIndex, Unk02040018E *map, Vec3 *oldP
         trigger = a->mUnk_10->mEventList;
         for (i = 0; i < a->mUnk_10->mEventCount; i++, trigger++) {
             if (trigger->mEventId != 0 && trigger->mMapId == mapId && AreTriggerConditionsMet(a, trigger)) {
-                if (trigger->mKind == 0) {
+                if (trigger->mKind == AREA_TRIGGER_ENTER) {
                     if (IsPointInTrigger(a, trigger, origin, oldPos) == 0 &&
                         IsPointInTrigger(a, trigger, origin, newPos) != 0) {
                         if (fire != 0) {
@@ -100,12 +100,12 @@ s32 func_0201bd74(Unk0201c78c *a, s32 playerIndex, Unk02040018E *map, Vec3 *oldP
     return FALSE;
 }
 
-s32 func_0201bc7c(Unk0201c78c *a, s32 playerIndex, Unk02040018E *map, Vec3 *position) {
+s32 func_0201bc7c(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 *position) {
     s32 mapId;
     s32 i;
     s32 count;
     Vec3 *k;
-    Unk0201b854D *trigger;
+    AreaTrigger *trigger;
 
     mapId = map->mUnk_08;
     Vec3 g = map->mUnk_19ec;
@@ -134,7 +134,7 @@ s32 func_0201bc7c(Unk0201c78c *a, s32 playerIndex, Unk02040018E *map, Vec3 *posi
     return FALSE;
 }
 
-Vec3 func_0201bac8(Unk02040018E *map) {
+Vec3 FindStartPosition(Unk02040018E *map) {
     Vec3 result;
     s32 o1;
     s32 o2;
@@ -213,20 +213,20 @@ Vec3 func_0201bac8(Unk02040018E *map) {
     return result;
 }
 
-void func_0201baa4(Unk0201b174 *missionData) {
+void ClearMissionVariables(MissionData *missionData) {
     s32 i;
     for (i = 0; i < 32; i++) {
-        missionData->mUnk_004[i] = 0;
+        missionData->mVariables[i] = 0;
     }
     for (i = 0; i < 32; i++) {
         missionData->mUnk_084[i] = 0;
     }
 }
 
-void func_0201ba6c(Unk0201b174 *missionData, Unk0201b854A *save) {
+void CopyMissionVariablesFromSaveData(MissionData *missionData, Unk0201b854A *save) {
     s32 i;
     for (i = 0; i < 32; i++) {
-        missionData->mUnk_004[i] = save->mUnk_1544[i];
+        missionData->mVariables[i] = save->mUnk_1544[i];
     }
     for (i = 0; i < 32; i++) {
         missionData->mUnk_084[i] = save->mUnk_15c4[i];
@@ -241,14 +241,14 @@ static inline u32 func_0201b944_inline2(FSFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-Unk0201b174 *func_0201b944(Unk0201b174 *missionData) {
+MissionData *InitMissionData(MissionData *missionData) {
     FSFile f;
     DataFile g;
     u32 size;
     u8 *bytes;
     u32 *maximum;
 
-    missionData->mUnk_000 = -1;
+    missionData->mMissionId = -1;
     missionData->mMissionFile = NULL;
     missionData->mConvertedNpcList = NULL;
     missionData->mScenarioFile = NULL;
@@ -260,7 +260,7 @@ Unk0201b174 *func_0201b944(Unk0201b174 *missionData) {
     missionData->mUnk_158 = 0;
     missionData->mUnk_15c = 0;
     missionData->mUnk_160 = 0;
-    data_020f18b4 = (Unk020f18b4 *) missionData;
+    gMissionData = (Unk020f18b4 *) missionData;
     InitFile(&f);
     if (OpenCompressibleFile(&f, "scenario/scenario_csv.dat") != 0) {
         missionData->mScenarioFile = (u8 *) func_020b20e8(func_0201b944_inline2(&f, 1));
@@ -276,15 +276,15 @@ Unk0201b174 *func_0201b944(Unk0201b174 *missionData) {
             missionData->mMissionMax = *maximum - 0x1000;
         }
     }
-    func_0201b8c0(missionData);
-    func_0201baa4(missionData);
+    UnloadMissionFile(missionData);
+    ClearMissionVariables(missionData);
     if (func_0201b944_inline(&f)) {
         FS_CloseFile(&f);
     }
     return missionData;
 }
 
-Unk0201b174 *func_0201b900(Unk0201b174 *missionData) {
+MissionData *ReleaseMissionData(MissionData *missionData) {
     if (missionData->mMissionFile != NULL) {
         func_020b20b0(missionData->mMissionFile);
     }
@@ -294,11 +294,11 @@ Unk0201b174 *func_0201b900(Unk0201b174 *missionData) {
     if (missionData->mScenarioFile != NULL) {
         func_020b20b0(missionData->mScenarioFile);
     }
-    data_020f18b4 = NULL;
+    gMissionData = NULL;
     return missionData;
 }
 
-void func_0201b8c0(Unk0201b174 *missionData) {
+void UnloadMissionFile(MissionData *missionData) {
     if (missionData->mMissionFile != NULL) {
         func_020b20b0(missionData->mMissionFile);
         missionData->mMissionFile = NULL;
@@ -307,19 +307,19 @@ void func_0201b8c0(Unk0201b174 *missionData) {
             missionData->mConvertedNpcList = NULL;
         }
     }
-    missionData->mUnk_000 = -1;
+    missionData->mMissionId = -1;
     missionData->mUnk_134 = NULL;
 }
 
-void func_0201b854(Unk0201b174 *missionData) {
+void DeleteDeliveryMission(MissionData *missionData) {
     char name[48];
     char *slash;
 
-    if (missionData->mUnk_000 >= 0x1039 && missionData->mUnk_000 <= 0x103f) {
+    if (missionData->mMissionId >= DELIVERY_MISSION_FIRST_ID && missionData->mMissionId <= DELIVERY_MISSION_LAST_ID) {
         slash = func_020d579c(missionData->mUnk_164, 0x2f);
         func_020d59ac(name, slash != 0 ? slash + 1 : missionData->mUnk_164);
         EraseSaveFile(data_020f187c, (const char *) name);
-        data_020f18ac->func_02015588(missionData->mUnk_000);
-        func_020154bc(data_020f18ac, missionData->mUnk_000, 0);
+        gGameData->ClearDeliveryMission(missionData->mMissionId);
+        SetDeliveryMissionNew(gGameData, missionData->mMissionId, 0);
     }
 }

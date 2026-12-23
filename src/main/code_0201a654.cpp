@@ -26,18 +26,18 @@ static char data_020e5220[] = "";
 #pragma explicit_zero_data reset
 static char data_020e5224[] = "mission/";
 
-s32 func_0201b088(Unk0201b174 *a) {
+s32 func_0201b088(MissionData *a) {
     Unk020f18b4 *g;
     s32 c;
     Unk0201a654A *p;
 
-    func_0201b8c0(a);
-    a->mUnk_000 = a->mUnk_002;
-    if (a->mUnk_000 != -1) {
-        if (a->mUnk_000 >= 0x1000) {
-            if (a->mUnk_000 < 0x1039 || a->mUnk_000 > 0x103f) {
-                g = data_020f18b4;
-                c = a->mUnk_000 - 0x1000;
+    UnloadMissionFile(a);
+    a->mMissionId = a->mUnk_002;
+    if (a->mMissionId != -1) {
+        if (a->mMissionId >= 0x1000) {
+            if (a->mMissionId < DELIVERY_MISSION_FIRST_ID || a->mMissionId > DELIVERY_MISSION_LAST_ID) {
+                g = gMissionData;
+                c = a->mMissionId - 0x1000;
                 if (c < 0) {
                     c = 0;
                 }
@@ -49,8 +49,8 @@ s32 func_0201b088(Unk0201b174 *a) {
                 func_020d59ac(a->mUnk_1e4, "mission/param_");
                 func_020d5918(a->mUnk_1e4, p->mUnk_2c);
             } else {
-                g = data_020f18b4;
-                c = a->mUnk_000 - 0x1000;
+                g = gMissionData;
+                c = a->mMissionId - 0x1000;
                 if (c < 0) {
                     c = 0;
                 }
@@ -59,19 +59,19 @@ s32 func_0201b088(Unk0201b174 *a) {
                 func_020d5918(a->mUnk_164, p->mUnk_2c);
             }
         }
-        return func_0201b174(a);
+        return LoadMissionFile(a);
     }
     return 0;
 }
 
-void func_0201afe4(Unk0201b174 *a, s32 b, s32 c) {
+void func_0201afe4(MissionData *a, s32 b, s32 c) {
     char d[64];
     char e[64];
     char f[64];
 
-    func_0201b8c0(a);
-    a->mUnk_000 = 0x1000;
-    func_0201a904(data_020f18b4, b, c, d, e, f);
+    UnloadMissionFile(a);
+    a->mMissionId = 0x1000;
+    func_0201a904(gMissionData, b, c, d, e, f);
     if (strlen((const u8 *) d) != 0) {
         func_020d59ac(a->mUnk_164, data_020e5224);
         func_020d5918(a->mUnk_164, d);
@@ -84,7 +84,7 @@ void func_0201afe4(Unk0201b174 *a, s32 b, s32 c) {
         func_020d59ac(a->mUnk_1e4, data_020e5224);
         func_020d5918(a->mUnk_1e4, f);
     }
-    func_0201b174(a);
+    LoadMissionFile(a);
 }
 
 s32 func_0201af48(Unk020f18b4 *a, s32 b, s32 c, u32 *d) {
@@ -94,9 +94,9 @@ s32 func_0201af48(Unk020f18b4 *a, s32 b, s32 c, u32 *d) {
     if (a->mUnk_134 != 0 && a->mUnk_134->mUnk_2a != 0) {
         p = a->mUnk_134->mUnk_04;
         for (i = 0; i < a->mUnk_134->mUnk_2a; i++, p++) {
-            if (p->mUnk_00 == b && (p->mUnk_04 == -2 || p->mUnk_04 == c) && func_0201c184(data_020f18b8, &p->mUnk_0c) &&
-                func_0201c184(data_020f18b8, &p->mUnk_18) && func_0201c184(data_020f18b8, &p->mUnk_24) &&
-                func_0201c184(data_020f18b8, &p->mUnk_30)) {
+            if (p->mUnk_00 == b && (p->mUnk_04 == -2 || p->mUnk_04 == c) &&
+                CheckCondition(gMissionState, &p->mUnk_0c) && CheckCondition(gMissionState, &p->mUnk_18) &&
+                CheckCondition(gMissionState, &p->mUnk_24) && CheckCondition(gMissionState, &p->mUnk_30)) {
                 *d = p->mUnk_02;
                 return 1;
             }
@@ -112,9 +112,9 @@ s32 func_0201ae9c(Unk020f18b4 *a, s32 b, s32 c, u32 *d, u8 *e) {
     if (a->mUnk_134 != 0 && a->mUnk_134->mUnk_2a != 0) {
         p = a->mUnk_134->mUnk_04;
         for (i = 0; i < a->mUnk_134->mUnk_2a; i++, p++) {
-            if (p->mUnk_00 == b && (p->mUnk_06 == -2 || p->mUnk_06 == c) && func_0201c184(data_020f18b8, &p->mUnk_0c) &&
-                func_0201c184(data_020f18b8, &p->mUnk_18) && func_0201c184(data_020f18b8, &p->mUnk_24) &&
-                func_0201c184(data_020f18b8, &p->mUnk_30)) {
+            if (p->mUnk_00 == b && (p->mUnk_06 == -2 || p->mUnk_06 == c) &&
+                CheckCondition(gMissionState, &p->mUnk_0c) && CheckCondition(gMissionState, &p->mUnk_18) &&
+                CheckCondition(gMissionState, &p->mUnk_24) && CheckCondition(gMissionState, &p->mUnk_30)) {
                 *d = p->mUnk_02;
                 *e = p->mUnk_08 != 0 ? 1 : 0;
                 return 1;
@@ -169,8 +169,8 @@ s32 func_0201ad40(Unk020f18b4 *a, Unk02003260A *b) {
                 continue;
             }
         L_match:
-            if (func_0201c184(data_020f18b8, &e->mUnk_10) && func_0201c184(data_020f18b8, &e->mUnk_1c) &&
-                func_0201c184(data_020f18b8, &e->mUnk_28) && func_0201c184(data_020f18b8, &e->mUnk_34)) {
+            if (CheckCondition(gMissionState, &e->mUnk_10) && CheckCondition(gMissionState, &e->mUnk_1c) &&
+                CheckCondition(gMissionState, &e->mUnk_28) && CheckCondition(gMissionState, &e->mUnk_34)) {
                 return e->mUnk_08;
             }
         }
@@ -223,8 +223,8 @@ s32 func_0201abe4(Unk020f18b4 *a, Character *b) {
                 continue;
             }
         L_match:
-            if (func_0201c184(data_020f18b8, &e->mUnk_10) && func_0201c184(data_020f18b8, &e->mUnk_1c) &&
-                func_0201c184(data_020f18b8, &e->mUnk_28) && func_0201c184(data_020f18b8, &e->mUnk_34)) {
+            if (CheckCondition(gMissionState, &e->mUnk_10) && CheckCondition(gMissionState, &e->mUnk_1c) &&
+                CheckCondition(gMissionState, &e->mUnk_28) && CheckCondition(gMissionState, &e->mUnk_34)) {
                 return e->mUnk_06;
             }
         }
@@ -277,8 +277,8 @@ s32 func_0201aa88(Unk020f18b4 *a, Character *b) {
                 continue;
             }
         L_match:
-            if (func_0201c184(data_020f18b8, &e->mUnk_10) && func_0201c184(data_020f18b8, &e->mUnk_1c) &&
-                func_0201c184(data_020f18b8, &e->mUnk_28) && func_0201c184(data_020f18b8, &e->mUnk_34)) {
+            if (CheckCondition(gMissionState, &e->mUnk_10) && CheckCondition(gMissionState, &e->mUnk_1c) &&
+                CheckCondition(gMissionState, &e->mUnk_28) && CheckCondition(gMissionState, &e->mUnk_34)) {
                 return e->mUnk_0a;
             }
         }
@@ -331,8 +331,8 @@ s32 func_0201a92c(Unk020f18b4 *a, Yakumono *b) {
                 continue;
             }
         L_match:
-            if (func_0201c184(data_020f18b8, &e->mUnk_10) && func_0201c184(data_020f18b8, &e->mUnk_1c) &&
-                func_0201c184(data_020f18b8, &e->mUnk_28) && func_0201c184(data_020f18b8, &e->mUnk_34)) {
+            if (CheckCondition(gMissionState, &e->mUnk_10) && CheckCondition(gMissionState, &e->mUnk_1c) &&
+                CheckCondition(gMissionState, &e->mUnk_28) && CheckCondition(gMissionState, &e->mUnk_34)) {
                 return e->mUnk_0c;
             }
         }
@@ -361,7 +361,7 @@ s32 func_0201a8a8(Unk020f18b4 *a, s32 b, s32 c, s32 d) {
 }
 
 void func_0201a7d8(Unk020f18b4 *a) {
-    Unk020f18acC *p = data_020f18ac->mUnk_0018.mUnk_00;
+    DeliveryMission *p = gGameData->mDeliveryMissions.mUnk_00;
     s32 i;
     for (i = 0; i < 7; i++) {
         a->mUnk_144[i + 57] = *(Unk0201a654A *) &p[i];
@@ -393,8 +393,8 @@ void func_0201a74c(Unk02014c24M *a) {
     a->mUnk_000 = 0;
 }
 
-void func_0201a6cc(Unk0201a5c8 *a, Unk02014c24 *b) {
-    func_0201a08c(a);
+void func_0201a6cc(PlayStats *a, SaveData *b) {
+    RefreshAllTotalStats(a);
     b->mUnk_07bc.mUnk_000 = 1;
     MI_CpuCopy8(a, &b->mUnk_07bc.mUnk_004, 0xac);
     MI_CpuCopy8(a->mUnk_ac, &b->mUnk_07bc.mUnk_0b0, 0x4c);
@@ -403,11 +403,11 @@ void func_0201a6cc(Unk0201a5c8 *a, Unk02014c24 *b) {
     MI_CpuCopy8(a->mUnk_4c4, &b->mUnk_07bc.mUnk_4c8, 0x31);
 }
 
-void func_0201a654(Unk0201a5c8 *a, Unk02014c24 *b) {
+void func_0201a654(PlayStats *a, SaveData *b) {
     MI_CpuCopy8(&b->mUnk_07bc.mUnk_004, a, 0xac);
     MI_CpuCopy8(&b->mUnk_07bc.mUnk_0b0, a->mUnk_ac, 0x4c);
     MI_CpuCopy8(&b->mUnk_07bc.mUnk_0fc, a->mUnk_f8, 0x358);
     MI_CpuCopy8(&b->mUnk_07bc.mUnk_454, a->mUnk_450, 0x74);
     MI_CpuCopy8(&b->mUnk_07bc.mUnk_4c8, a->mUnk_4c4, 0x31);
-    func_0201a08c(a);
+    RefreshAllTotalStats(a);
 }

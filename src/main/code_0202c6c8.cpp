@@ -158,7 +158,7 @@ void UpdateDiscLatch(PokemonList *list) {
 
 void ResetFollowersOnPartyChange(PokemonList *list) {
     UnkStruct_020346f0 *object;
-    u32 memberCount = data_020f18ac->mUnk_60dc[0].mUnk_20;
+    u32 memberCount = gGameData->mParties[0].mMemberCount;
     if (list->mPrevMemberCount == memberCount) {
         return;
     }

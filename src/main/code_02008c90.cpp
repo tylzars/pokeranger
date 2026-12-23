@@ -97,10 +97,10 @@ static inline s32 func_02008c90_inline(u8 t, s32 i, s32 j, s32 k) {
     return 0;
 }
 
-static inline void func_02009b68_inline(Unk02017a30 *g, const Vec3 &v) {
-    g->mUnk_04.x = v.x;
-    g->mUnk_04.y = v.y;
-    g->mUnk_04.z = v.z;
+static inline void func_02009b68_inline(Party *g, const Vec3 &v) {
+    g->mPosition.x = v.x;
+    g->mPosition.y = v.y;
+    g->mPosition.z = v.z;
 }
 
 static inline Vec3 func_02009b68_inline2(const Vec3 &a) {
@@ -111,14 +111,14 @@ static inline Vec3 func_02009b68_inline2(const Vec3 &a) {
     return r;
 }
 
-static inline void func_02009b68_inline3(Unk02017a30 *g, const Vec3 &v) {
+static inline void func_02009b68_inline3(Party *g, const Vec3 &v) {
     g->mUnk_10.x = v.x;
     g->mUnk_10.y = v.y;
     g->mUnk_10.z = v.z;
 }
 
-static inline Unk02017a30 *func_02009b68_inline4(s32 n) {
-    return &data_020f18ac->mUnk_60dc[n];
+static inline Party *func_02009b68_inline4(s32 n) {
+    return &gGameData->mParties[n];
 }
 
 static inline void func_02009b68_inline5(Vec3 *a, const Vec3 &b) {
@@ -134,11 +134,11 @@ static inline void func_02009b68_inline6(Vec3 *a, const Vec3 &b) {
 }
 
 static inline void func_02009b68_inline7(Unk02003260A *a, const Vec3 &v) {
-    func_02009b68_inline3(&data_020f18ac->mUnk_60dc[a->mUnk_558], func_02009b68_inline2(v));
+    func_02009b68_inline3(&gGameData->mParties[a->mUnk_558], func_02009b68_inline2(v));
 }
 
-static inline Unk02017a30B *func_02009b68_inline8(Unk02017a30 *g, s32 n) {
-    return &g->mUnk_24[n];
+static inline PartyMember *func_02009b68_inline8(Party *g, s32 n) {
+    return &g->mMembers[n];
 }
 
 enum Unk02009b68E { Unk02009b68E_0 };
@@ -174,7 +174,7 @@ void func_02009b68(Unk02003260A *a) {
     }
     if (a->mUnk_48c == 1) {
         v = *a->vfunc_130();
-        func_02009b68_inline(&data_020f18ac->mUnk_60dc[a->mUnk_558], v);
+        func_02009b68_inline(&gGameData->mParties[a->mUnk_558], v);
         s32 c = a->mUnk_5f0;
         if (c != 11 && c != 13 && c != 62) {
             if (c == 41 || c == 43 || c == 45 || c == 47 || c == 46 || c == 37) {
@@ -222,13 +222,13 @@ void func_02009b68(Unk02003260A *a) {
         switch (j) {
             case 1:
             case 2:
-                func_0201a104(data_020f18b0, 0x14000002, (s64) i);
+                AddSignedStat64(gPlayStats, 0x14000002, (s64) i);
                 break;
             case 0: {
                 u8 k = a->mUnk_4a8;
-                func_0201a104(data_020f18b0, 0x14000000, (s64) i);
+                AddSignedStat64(gPlayStats, 0x14000000, (s64) i);
                 if (k != 0) {
-                    func_0201a104(data_020f18b0, 0x14000001, (s64) i);
+                    AddSignedStat64(gPlayStats, 0x14000001, (s64) i);
                 }
                 break;
             }
@@ -248,7 +248,7 @@ void func_02009b68(Unk02003260A *a) {
         if (data_020dcd54[n].mUnk_04[14] == 0) {
             return;
         }
-        UnkStruct_02007bc4 *g = func_02017b34(&data_020f18ac->mUnk_60dc[a->mUnk_558]);
+        UnkStruct_02007bc4 *g = GetPlayerCharacter(&gGameData->mParties[a->mUnk_558]);
         if (g == 0) {
             return;
         }
@@ -256,7 +256,7 @@ void func_02009b68(Unk02003260A *a) {
             return;
         }
         s32 n1 = b->vfunc_18c();
-        func_02017ce8(&func_02009b68_inline4(a->mUnk_558)->mUnk_24[n1]);
+        func_02017ce8(&func_02009b68_inline4(a->mUnk_558)->mMembers[n1]);
         s32 n2 = b->vfunc_18c();
         func_02017c34(func_02009b68_inline8(func_02009b68_inline4(a->mUnk_558), n2), g->vfunc_130());
         a->mUnk_55e = 120;
@@ -606,7 +606,7 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
     e = data_020dcd54[a->mUnk_5f0].mUnk_04[4];
     f = data_020dcd54[a->mUnk_5f0].mUnk_04[5];
     g = data_020dcd54[a->mUnk_5f0].mUnk_04[3];
-    if (func_0201bd74(data_020f18b8, a->mUnk_558, d, b, c, g) != 0) {
+    if (CheckMoveTriggers(gMissionState, a->mUnk_558, d, b, c, g) != 0) {
         return 0;
     }
     if (d != 0) {
@@ -633,7 +633,7 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
             if (h != 0) {
                 m = ((MapData *) ((u8 *) d + 4))->GetMapCollEntry(h);
                 if (m->mUnk_08 == 0x69 || m->mUnk_0b == 0x69) {
-                    if (func_0201c21c(data_020f18b8, 0x100000) > 0) {
+                    if (GetVariable(gMissionState, 0x100000) > 0) {
                         if (e != 0) {
                             data_020f18c8->vfunc_13(a->mUnk_558, d->mUnk_08, h);
                         }

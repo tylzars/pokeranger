@@ -31,8 +31,8 @@
 #pragma thumb on
 
 void func_02059d7c(MapSpawnMgr *a) {
-    Unk020f18ac *d = data_020f18ac;
-    a->mMissionProgress = func_0201984c(&d->mUnk_56ec[d->mUnk_56e6[d->mUnk_56e4]]);
+    GameData *d = gGameData;
+    a->mMissionProgress = GetMissionProgress(&d->mPlayerRecords[d->mUnk_56e6[d->mLocalPlayerIndex]]);
 }
 
 MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020519ccB *d) {
@@ -60,7 +60,7 @@ MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020
     a->mUnk_25c = a->mObjectSpawnCount;
     a->mObjectSlotCount = a->mObjectSpawnCount + 32;
     if (b != 0 && b->mUnk_04 == 29) {
-        Unk020f18b4 *e = data_020f18b4;
+        Unk020f18b4 *e = gMissionData;
         if (e != 0) {
             s32 x = e->mUnk_000;
             if (x >= 0x1000) {
@@ -103,11 +103,11 @@ MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020
         }
     }
     {
-        Unk020f18b4B *t = data_020f18b4->mUnk_134;
+        Unk020f18b4B *t = gMissionData->mUnk_134;
         a->mCharacterSpawns = t != 0 ? t->mUnk_1c : 0;
     }
     {
-        Unk020f18b4B *t = data_020f18b4->mUnk_134;
+        Unk020f18b4B *t = gMissionData->mUnk_134;
         a->mCharacterSpawnCount = t != 0 ? t->mUnk_2e : 0;
     }
     if (a->mCharacterSpawns != 0 && a->mCharacterSpawns->mX != 0 && a->mCharacterSpawns->mZ != 0) {
@@ -690,7 +690,7 @@ s32 func_02058af4(MapSpawnMgr *a, s32 b) {
     s32 i;
     CharacterSpawn *p;
     s32 r = 0;
-    Unk020f18ac *d;
+    GameData *d;
     if (b == -1) {
         return r;
     }
@@ -703,8 +703,9 @@ s32 func_02058af4(MapSpawnMgr *a, s32 b) {
     }
     p = a->mCharacterSpawns;
     if (p != 0) {
-        d = data_020f18ac;
-        if (d->mUnk_56ec[d->mUnk_56e6[d->mUnk_56e4]].mUnk_000 == 0 && p[i].mUnk_14 != 0 || p[i].mUnk_18 == 0) {
+        d = gGameData;
+        if (d->mPlayerRecords[d->mUnk_56e6[d->mLocalPlayerIndex]].mPlayerKind == 0 && p[i].mUnk_14 != 0 ||
+            p[i].mUnk_18 == 0) {
             return p[i].mUnk_14;
         }
         return p[i].mUnk_18;

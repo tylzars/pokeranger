@@ -26,10 +26,10 @@ Bg::~Bg() {
         func_020b20b0(mScreenMap);
     }
     if (mPaletteBlock != NULL) {
-        func_0201cf54(data_020f18c0, mPaletteBlock);
+        FreeRangeBlock(gRangeAllocator, mPaletteBlock);
     }
     if (mCharsBlock != NULL) {
-        func_0201c970(data_020f18bc, &mCharsBlock->mUnk_00);
+        func_0201c970(gRegionAllocator, &mCharsBlock->mNode);
     }
     if (mNext != NULL) {
         mNext->mPrev = mPrev;

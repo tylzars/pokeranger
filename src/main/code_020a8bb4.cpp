@@ -326,7 +326,7 @@ void func_020a8bf0(Trial *a) {
 
 u32 func_020a8bb4(Trial *a, s32 b) {
     if (b == 236) {
-        return func_020194f4(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[a->mPlayerIndex]);
+        return func_020194f4(gGameData->mPlayerRecords + gGameData->mUnk_56e6[a->mPlayerIndex]);
     }
     return b;
 }

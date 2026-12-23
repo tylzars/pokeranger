@@ -32,7 +32,7 @@ void SetupTrialMap(Trial *trial) {
     u32 extraGroupId;
     Unk02001af4 *otherInput;
     trial->mHasMap = TRUE;
-    lineParam = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d4));
+    lineParam = *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d4));
     for (i = 0; i < 8; i++) {
         trial->mCharacters[i].mPinned = FALSE;
     }
@@ -65,9 +65,9 @@ void SetupTrialMap(Trial *trial) {
         params.mUnk_020[10] = 1;
     }
     func_02070884(data_020f4724,
-                  *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d0)));
+                  *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d0)));
     func_02070878(data_020f4724,
-                  *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d0)));
+                  *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d0)));
     func_0207082c(data_020f4724, 0);
     func_02070820(data_020f4724, 0);
     func_02070814(data_020f4724, 0);
@@ -140,8 +140,7 @@ void SetupTrialMap(Trial *trial) {
                     trial->mUseHp = TRUE;
                     k = command->mArg1;
                     if (k <= 0) {
-                        k = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 +
-                                       0x60d8));
+                        k = *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d8));
                     }
                     func_0207089c(data_020f4724, k, k);
                 } else if (command->mVariant == 17) {
@@ -149,13 +148,13 @@ void SetupTrialMap(Trial *trial) {
                 } else if (command->mVariant == 91) {
                     k = command->mArg1;
                     if (k == 0) {
-                        k = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x60d8));
+                        k = *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[0] * 0x9f0 + 0x60d8));
                     }
                     func_02070878(data_020f4724, k);
                 } else if (command->mVariant == 76) {
                     k = command->mArg1;
                     if (k == 0) {
-                        k = *((u16 *) ((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[0] * 0x9f0 + 0x60d0));
+                        k = *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[0] * 0x9f0 + 0x60d0));
                     }
                     func_02070884(data_020f4724, k);
                 }

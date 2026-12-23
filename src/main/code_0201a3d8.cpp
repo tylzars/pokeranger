@@ -1,7 +1,7 @@
 #include "main/code_0201a3d8.h"
 #include "main/code_0201a0ac.h"
 
-void func_0201a3d8(Unk0201a5c8 *stats, u32 statId, u32 value) {
+void AddStat(PlayStats *stats, u32 statId, u32 value) {
     u32 index;
     u32 mode;
     u32 type;

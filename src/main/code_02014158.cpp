@@ -17,7 +17,7 @@ inline Control::~Control() {
 Unk020147b4A *func_020147b4(Unk020147b4A *a) {
     func_020b20b0(a->mUnk_00);
     func_020b20b0(a->mUnk_04);
-    data_020f1898 = 0;
+    gPlayerData = 0;
     return a;
 }
 
@@ -26,7 +26,7 @@ s32 func_020147b0() {
 }
 
 static inline Unk02001af4 *func_02014378_inline(PlayerPad *a) {
-    return &data_020f1878->mUnk_8c[0] + *(u16 *) ((u8 *) data_020f18ac + a->mUnk_10 * 2 + 0x56e8);
+    return &data_020f1878->mUnk_8c[0] + *(u16 *) ((u8 *) gGameData + a->mUnk_10 * 2 + 0x56e8);
 }
 
 void PlayerPad::func_v2(Unk02003260A *a) {
@@ -171,14 +171,14 @@ void func_0201417c(PlayerPad *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
     Vec3 w;
     Vec3 x;
     f = b->vfunc_18c();
-    if (data_020f18ac->mUnk_60dc[c].func_020161f4(f) == 0) {
+    if (gGameData->mParties[c].func_020161f4(f) == 0) {
         e = 1;
     } else {
         e = 0;
     }
-    data_020f18ac->mUnk_60dc[c].func_0201625c(f, &a->mUnk_30);
+    gGameData->mParties[c].func_0201625c(f, &a->mUnk_30);
     if (e != 0 || IsProbePointFree(&b->mUnk_2fc, &a->mUnk_30) == 0) {
-        data_020f18ac->mUnk_60dc[b->vfunc_34()].func_0201625c(f, &a->mUnk_30);
+        gGameData->mParties[b->vfunc_34()].func_0201625c(f, &a->mUnk_30);
     }
     a->mUnk_3c = h;
     a->mUnk_2c = 0;

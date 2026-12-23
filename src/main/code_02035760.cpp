@@ -91,7 +91,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                     mStep = 2;
                 }
             } else {
-                int h = (data_020f18ac->mUnk_7478 * 500) >> 12;
+                int h = (gGameData->mUnk_7478 * 500) >> 12;
                 Vec3 k = GetFocusPosition(this);
                 c = func_02035760_inline2(this, k);
                 if (func_02035760_inline(this, k) > 0x2000) {

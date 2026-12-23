@@ -38,94 +38,94 @@
 s32 ScriptThread::func_0209e674(s32 b) {
     switch (mUnk_34[mStackTop--]) {
         case 0: {
-            s32 v = data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20;
+            s32 v = gGameData->mParties[mPartyIndex].mMemberCount;
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 30: {
             u32 x = mUnk_34[mStackTop--];
             mStackTop--;
-            Unk02017a30 *p = &data_020f18ac->mUnk_60dc[mPartyIndex];
-            if (x > p->mUnk_20) {
+            Party *p = &gGameData->mParties[mPartyIndex];
+            if (x > p->mMemberCount) {
                 mUnk_34[++mStackTop] = -1;
                 break;
             }
-            mUnk_34[++mStackTop] = func_02003810(data_020f1884, func_02017b74(p, x));
+            mUnk_34[++mStackTop] = func_02003810(data_020f1884, GetMemberCharacter(p, x));
             break;
         }
         case 1: {
             s32 x = mUnk_34[mStackTop--];
             s32 y = func_020a5570(x);
-            func_020192c0(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], y);
+            func_020192c0(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], y);
             func_020709e4(data_020f4724, 6, x, y, 0);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 38: {
             s32 v = func_020a5570(mUnk_34[mStackTop--]);
-            func_020192c0(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], v);
+            func_020192c0(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], v);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 2: {
             s32 v = func_020a5570(mUnk_34[mStackTop--]);
-            func_02019288(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], v);
+            func_02019288(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], v);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 36: {
             s32 v = func_020a5570(mUnk_34[mStackTop--]);
-            func_020192f4(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], v);
+            func_020192f4(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], v);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 3: {
             s32 v = func_020a555c(mUnk_34[mStackTop--]);
-            func_02019214(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], v);
+            func_02019214(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], v);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 4: {
             s32 v = func_020a555c(mUnk_34[mStackTop--]);
-            func_02019210(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], v);
+            func_02019210(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], v);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 5: {
-            s32 v = 24 - data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20;
+            s32 v = 24 - gGameData->mParties[mPartyIndex].mMemberCount;
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 6: {
-            s32 v = data_020f18b4->mUnk_000;
+            s32 v = gMissionData->mUnk_000;
             if (v >= 0x1000) {
                 s32 t = v - 0x1000;
                 if (t < 0) {
                     t = 0;
                 }
-                v = data_020f18b4->mUnk_144[t].mUnk_2a;
+                v = gMissionData->mUnk_144[t].mUnk_2a;
             }
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 7: {
             s32 v = func_020a5570(mUnk_34[mStackTop--]);
-            mUnk_34[++mStackTop] = func_02019250(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], v);
+            mUnk_34[++mStackTop] = func_02019250(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], v);
             break;
         }
         case 8: {
             s32 v = func_020a5570(mUnk_34[mStackTop--]);
-            mUnk_34[++mStackTop] = func_02019218(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], v);
+            mUnk_34[++mStackTop] = func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], v);
             break;
         }
         case 9: {
             s32 v = func_020a555c(mUnk_34[mStackTop--]);
-            mUnk_34[++mStackTop] = func_0201920c(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], v);
+            mUnk_34[++mStackTop] = func_0201920c(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], v);
             break;
         }
         case 10: {
             s32 v = func_020a555c(mUnk_34[mStackTop--]);
-            mUnk_34[++mStackTop] = func_02019208(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], v);
+            mUnk_34[++mStackTop] = func_02019208(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], v);
             break;
         }
         case 11:
@@ -147,7 +147,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             s32 n = 0;
             s32 i = 0;
             for (; i < 214; i++) {
-                if (func_02019218(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], i) != 0) {
+                if (func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], i) != 0) {
                     n++;
                 }
             }
@@ -158,7 +158,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             s32 n = 0;
             s32 i = 0;
             for (; i < 214; i++) {
-                if (func_02019208(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex], i) != 0) {
+                if (func_02019208(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex], i) != 0) {
                     n++;
                 }
             }
@@ -268,7 +268,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 32: {
-            Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+            Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
             MenuMgr *t = data_020f4724;
             func_02070c4c(t, o->vfunc_2c());
             mUnk_34[++mStackTop] = 0;
@@ -295,8 +295,8 @@ s32 ScriptThread::func_0209e674(s32 b) {
             return 3;
         }
         case 37: {
-            func_02015834(&data_020f18ac->mUnk_60dc[mPartyIndex]);
-            s32 v = *((u8 *) data_020f18ac + data_020f18ac->mUnk_56e6[mPartyIndex] * 0x9f0 + 0x60cd) - 1;
+            SetMenuStatus(&gGameData->mParties[mPartyIndex]);
+            s32 v = *((u8 *) gGameData + gGameData->mUnk_56e6[mPartyIndex] * 0x9f0 + 0x60cd) - 1;
             MenuMgr *t = data_020f4724;
             if (v >= 0) {
                 func_020628b8(OFFSET_PTR(Unk02063384, t, 0xb4), v);
@@ -317,25 +317,25 @@ s32 ScriptThread::func_0209e674(s32 b) {
         case 40: {
             s32 x = mUnk_34[mStackTop--];
             if (x == 0) {
-                func_020152d4(data_020f18ac);
+                func_020152d4(gGameData);
             } else if (x == 1) {
-                func_0201529c(data_020f18ac);
+                func_0201529c(gGameData);
             } else if (x == 2) {
-                func_02015294(data_020f18ac);
+                func_02015294(gGameData);
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 41:
-            if (func_02015280(data_020f18ac) != 0) {
+            if (func_02015280(gGameData) != 0) {
                 mUnk_34[++mStackTop] = 0;
                 break;
             }
-            if (func_02015270(data_020f18ac) != 0) {
+            if (func_02015270(gGameData) != 0) {
                 mUnk_34[++mStackTop] = 1;
                 break;
             }
-            if (func_02015260(data_020f18ac) != 0) {
+            if (func_02015260(gGameData) != 0) {
                 mUnk_34[++mStackTop] = 2;
                 break;
             }

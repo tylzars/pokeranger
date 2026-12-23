@@ -2,6 +2,6 @@
 
 #pragma thumb on
 
-void func_02019214(Unk020194b0 *a, s32 b) {}
+void func_02019214(PlayerRecord *a, s32 b) {}
 
-void func_02019210(Unk020194b0 *a, s32 b) {}
+void func_02019210(PlayerRecord *a, s32 b) {}

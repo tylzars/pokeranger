@@ -19,11 +19,11 @@ s32 ScriptThread::func_020a1ed4(s32) {
     s32 n;
     s32 x = mUnk_34[mStackTop--];
     s32 i;
-    n = data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20;
+    n = gGameData->mParties[mPartyIndex].mMemberCount;
     for (i = 0; i < n; i++) {
-        Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], i);
+        Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
         if (o != 0 && o->vfunc_08() == 2 && x == o->vfunc_10()) {
-            func_02017244(&data_020f18ac->mUnk_60dc[mPartyIndex], o);
+            RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], o);
             break;
         }
     }
@@ -35,10 +35,10 @@ s32 ScriptThread::func_020a1e40(s32) {
     s32 f;
     s32 i;
     s32 x = mUnk_34[mStackTop--];
-    n = data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20;
+    n = gGameData->mParties[mPartyIndex].mMemberCount;
     f = 0;
     for (i = 0; i < n; i++) {
-        Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], i);
+        Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
         if (o != 0 && o->vfunc_08() == 4 && x == o->vfunc_10()) {
             f = 1;
             break;
@@ -60,7 +60,7 @@ s32 ScriptThread::func_020a1dd4(s32) {
 
 s32 ScriptThread::func_020a1d78(s32) {
     s32 a = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[0], 0);
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[0], 0);
     Vec3 v = GetMapPointPosition(data_020f475c, a);
     o->vfunc_128(&v);
     return 3;
@@ -71,10 +71,10 @@ s32 ScriptThread::func_020a1ce4(s32) {
     s32 f;
     s32 i;
     s32 x = mUnk_34[mStackTop--];
-    n = data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20;
+    n = gGameData->mParties[mPartyIndex].mMemberCount;
     f = 0;
     for (i = 0; i < n; i++) {
-        Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], i);
+        Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
         if (o != 0 && o->vfunc_08() == 2 && x == o->vfunc_10()) {
             f = 1;
             break;
@@ -103,16 +103,16 @@ s32 ScriptThread::func_020a1c54(s32) {
 s32 ScriptThread::func_020a1bc4(s32) {
     s32 i = 0;
     do {
-        Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], i);
+        Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
         if (o != 0 && o->vfunc_08() == 4 && o->vfunc_10() == 0x3a) {
-            func_02017244(&data_020f18ac->mUnk_60dc[mPartyIndex], o);
+            RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], o);
             if (o != 0) {
                 o->vfunc_04();
             }
         } else {
             i++;
         }
-    } while (i < (s32) data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20);
+    } while (i < (s32) gGameData->mParties[mPartyIndex].mMemberCount);
     return 3;
 }
 
@@ -168,7 +168,7 @@ s32 ScriptThread::func_020a1a1c(s32) {
 
 s32 ScriptThread::func_020a19a4(s32) {
     s32 a = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     Unk02003260A *u = func_02003758(data_020f1884, a);
     if (o != 0 && u != 0) {
         func_02002cd8(data_020f1884, o, u, 0x6488);
@@ -185,7 +185,7 @@ s32 ScriptThread::func_020a195c(s32) {
 }
 
 s32 ScriptThread::func_020a1910(s32) {
-    Unk02040018E *k = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->mUnk_2f8;
+    Unk02040018E *k = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
     if (k != 0) {
         StartShakePattern2(&k->mUnk_1948);
     }
@@ -193,7 +193,7 @@ s32 ScriptThread::func_020a1910(s32) {
 }
 
 s32 ScriptThread::func_020a18b8(s32) {
-    Unk02040018E *k = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->mUnk_2f8;
+    Unk02040018E *k = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
     if (k != 0) {
         ScreenShake *q = &k->mUnk_1948;
         if (q->mRandomShakeEnabled != 0 || q->mPatternId != 0) {
@@ -205,7 +205,7 @@ s32 ScriptThread::func_020a18b8(s32) {
 
 s32 ScriptThread::func_020a1828(s32) {
     s32 a = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     Unk02003260A *u = func_02003758(data_020f1884, a);
     if (o != 0 && u != 0) {
         Vec3 w = *o->vfunc_130();
@@ -225,10 +225,10 @@ s32 ScriptThread::func_020a1790(s32) {
     s32 f = 0;
     Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[x]);
     if (o != 0) {
-        s32 n = data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20;
+        s32 n = gGameData->mParties[mPartyIndex].mMemberCount;
         s32 i;
         for (i = 0; i < n; i++) {
-            if (func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], i) == o) {
+            if (GetMemberCharacter(&gGameData->mParties[mPartyIndex], i) == o) {
                 f = 1;
                 break;
             }
@@ -244,11 +244,11 @@ s32 ScriptThread::func_020a16ec(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = func_02003758(data_020f1884, x);
     if (o != 0) {
-        n = data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20;
+        n = gGameData->mParties[mPartyIndex].mMemberCount;
         for (i = 0; i < n; i++) {
-            Unk02003260A *r = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], i);
+            Unk02003260A *r = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
             if (r == o) {
-                func_02017244(&data_020f18ac->mUnk_60dc[mPartyIndex], r);
+                RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], r);
                 break;
             }
         }
@@ -262,11 +262,11 @@ s32 ScriptThread::func_020a1650(s32) {
     s32 i;
     Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
     if (o != 0) {
-        n = data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20;
+        n = gGameData->mParties[mPartyIndex].mMemberCount;
         for (i = 0; i < n; i++) {
-            Unk02003260A *r = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], i);
+            Unk02003260A *r = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
             if (r == o) {
-                func_02017244(&data_020f18ac->mUnk_60dc[mPartyIndex], r);
+                RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], r);
                 break;
             }
         }
@@ -297,12 +297,12 @@ s32 ScriptThread::func_020a15bc(s32) {
 
 s32 ScriptThread::func_020a1528(s32) {
     s32 i;
-    for (i = data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20 - 1; i > 0; i--) {
-        Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], i);
+    for (i = gGameData->mParties[mPartyIndex].mMemberCount - 1; i > 0; i--) {
+        Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
         if (o != 0 && o->vfunc_08() == 4) {
             s32 r = o->vfunc_10();
             if (r != 0xbf && r != 0xc1) {
-                func_02017244(&data_020f18ac->mUnk_60dc[mPartyIndex], o);
+                RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], o);
                 if (o != 0) {
                     o->vfunc_04();
                 }
@@ -321,7 +321,7 @@ s32 ScriptThread::func_020a13f0(s32) {
         x = func_02003758(data_020f1884, c);
     }
     if (x != 0) {
-        Unk02040018E *k = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->mUnk_2f8;
+        Unk02040018E *k = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
         UnkStruct_02053f40 *m = data_020f18c8->vfunc_94(mPartyIndex);
         UnkStruct_020f18c8 *g = data_020f18c8;
         const Vec3 &v = func_02053dd0(m, (Unk02003260C *) k);
@@ -366,7 +366,7 @@ s32 ScriptThread::func_020a123c(s32) {
         x = y;
         y = 0;
     }
-    Unk02040018E *k = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->mUnk_2f8;
+    Unk02040018E *k = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
     UnkStruct_02053f40 *m = data_020f18c8->vfunc_94(mPartyIndex);
     UnkStruct_020f18c8 *g = data_020f18c8;
     const Vec3 &v = func_02053dd0(m, (Unk02003260C *) k);
@@ -407,7 +407,7 @@ s32 ScriptThread::func_020a11d0(s32) {
 }
 
 s32 ScriptThread::func_020a1188(s32) {
-    Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     s32 a = o->mUnk_2f8->mUnk_08;
     mUnk_34[++mStackTop] = a;
     return 3;
@@ -415,14 +415,14 @@ s32 ScriptThread::func_020a1188(s32) {
 
 s32 ScriptThread::func_020a1134(s32) {
     s32 a = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     SetMapWeatherKiri3(&o->mUnk_2f8->mUnk_374, 1, a);
     return 3;
 }
 
 s32 ScriptThread::func_020a10e0(s32) {
     s32 a = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     SetMapWeatherKiri3(&o->mUnk_2f8->mUnk_374, 0, a);
     return 3;
 }
@@ -445,7 +445,7 @@ s32 ScriptThread::func_020a1058(s32) {
 s32 ScriptThread::func_020a0f7c(s32) {
     Unk02017450A s;
     s32 a = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     s.mUnk_00 = a;
     s.mUnk_08 = 0;
     s.mUnk_0c.mUnk_00 = *o->vfunc_130();
@@ -455,8 +455,8 @@ s32 ScriptThread::func_020a0f7c(s32) {
     s.mUnk_04 = 1;
     s.mUnk_28 = mPartyIndex;
     s.mUnk_2a = 0;
-    Unk02003260A *q = func_02017bac(&data_020f18ac->mUnk_60dc[mPartyIndex],
-                                    func_02017450(&data_020f18ac->mUnk_60dc[mPartyIndex], &s, 0, -1), o->mUnk_2f8);
+    Unk02003260A *q = func_02017bac(&gGameData->mParties[mPartyIndex],
+                                    InsertPokemonMember(&gGameData->mParties[mPartyIndex], &s, 0, -1), o->mUnk_2f8);
     func_02002e00(data_020f1884, q);
     mUnk_34[++mStackTop] = func_02003810(data_020f1884, q);
     return 3;
@@ -475,11 +475,11 @@ s32 ScriptThread::func_020a0f08(s32) {
 
 s32 ScriptThread::func_020a0e74(s32) {
     s32 a = mUnk_34[mStackTop--];
-    s32 n = data_020f18ac->mUnk_60dc[mPartyIndex].mUnk_20;
+    s32 n = gGameData->mParties[mPartyIndex].mMemberCount;
     s32 c = 0;
     s32 i;
     for (i = 0; i < n; i++) {
-        Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], i);
+        Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
         if (o != 0 && o->vfunc_08() == 4 && a == o->vfunc_10()) {
             c++;
         }
@@ -501,7 +501,7 @@ s32 ScriptThread::func_020a0d8c(s32) {
     s32 a = mUnk_34[mStackTop--];
     s32 b = mUnk_34[mStackTop--];
     s32 c = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
         Unk02040018E *r = o->mUnk_2f8;
         if (r != 0) {
@@ -517,7 +517,7 @@ s32 ScriptThread::func_020a0cdc(s32) {
     s32 a = mUnk_34[mStackTop--];
     s32 b = mUnk_34[mStackTop--];
     s32 c = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
         Unk02040018E *r = o->mUnk_2f8;
         if (r != 0) {

@@ -303,13 +303,13 @@ s32 func_02093c1c(Yakumono *a) {
     s32 j;
     for (i = 0; i < 4; i++) {
         if (a->mUnk_5d4[i].mUnk_14 > 0 && a->mUnk_5d4[i].mUnk_10 != 0) {
-            s32 n = data_020f18ac->mUnk_56e2;
+            s32 n = gGameData->mPlayerCount;
             for (j = 0; j < n; j++) {
                 Vec3 u;
                 Vec3 v;
                 Vec3 *c;
-                Unk02017a30 *e = &data_020f18ac->mUnk_60dc[j];
-                Vec3 *d = &e->mUnk_04;
+                Party *e = &gGameData->mParties[j];
+                Vec3 *d = &e->mPosition;
                 u.x = d->x;
                 u.y = d->y;
                 u.z = d->z;
@@ -407,17 +407,17 @@ void func_020937bc(Yakumono *a) {
 }
 
 void func_02093704(Yakumono *a, s32 b) {
-    Unk020194b0 *p;
+    PlayerRecord *p;
     if (b == -1) {
         return;
     }
     if (a->func_020022cc() == 0) {
         return;
     }
-    p = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[b]];
+    p = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[b]];
     func_02019210(p, a->func_020022cc());
     if (a->mUnk_490 != 0 && a->mUnk_490->mUnk_00 != 0) {
-        func_02019210(&data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[b]], a->mUnk_490->mUnk_00);
+        func_02019210(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[b]], a->mUnk_490->mUnk_00);
     }
 }
 

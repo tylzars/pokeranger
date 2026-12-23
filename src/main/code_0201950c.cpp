@@ -57,12 +57,12 @@ static inline u32 func_02019ff8_inline2(FSFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-void func_0201a08c(Unk0201a5c8 *stats) {
+void RefreshAllTotalStats(PlayStats *stats) {
     UpdateTotalStats(stats, 0x21000000, 0);
     UpdateTotalStats(stats, 0x13000000, 0);
 }
 
-void func_02019ff8() {
+void LoadDeliveryMissions() {
     Unk020dd264 paths = gDeliveryMissionPaths;
     s32 i;
     for (i = 0; i < 8; i++) {
@@ -72,7 +72,7 @@ void func_02019ff8() {
             u8 *data = (u8 *) func_020b20e8(func_02019ff8_inline2(&f, 1));
             ReadFileData(&f, data, 0);
             DC_FlushRange(data, GetFileDataSize(&f));
-            func_020155c8(data_020f18ac, (Unk020155c8 *) data);
+            RegisterDeliveryMission(gGameData, (Unk020155c8 *) data);
             func_020b20b0(data);
         }
         if (func_02019ff8_inline(&f)) {
@@ -81,18 +81,18 @@ void func_02019ff8() {
     }
 }
 
-void func_02019fcc(Unk020f18ac *game) {
+void InitCommonData(GameData *game) {
     MI_CpuFill8(game, 0, 0x260c);
     game->mUnk_0000 = 1;
     game->mUnk_0001 = 1;
     game->mUnk_0002 = 1;
     game->mUnk_0003 = 2;
     game->mUnk_0008 = 0;
-    game->mUnk_000a = 0;
+    game->mDeliveryFlags = 0;
     game->mUnk_0010 = ComputeRandomFromMacAndTime();
 }
 
-void func_02019e10(Unk02014c24 *save) {
+void InitSaveData(SaveData *save) {
     s32 i;
     s32 j;
     s32 k;
@@ -149,57 +149,57 @@ void func_02019e10(Unk02014c24 *save) {
     save->mUnk_1e48.mUnk_0000 = 0;
 }
 
-void Unk020f18ac::func_02019de8() {
-    Unk02014c24 *t = (Unk02014c24 *) ::operator new(0x30d4);
-    func_02019e10(t);
-    func_02019d14(this, t);
+void GameData::SetupNewGame() {
+    SaveData *t = (SaveData *) ::operator new(0x30d4);
+    InitSaveData(t);
+    ApplySaveData(this, t);
     ::operator delete(t);
 }
 
-void func_02019d14(Unk020f18ac *game, Unk02014c24 *save) {
-    func_0201a654(data_020f18b0, save);
+void ApplySaveData(GameData *game, SaveData *save) {
+    func_0201a654(gPlayStats, save);
     MI_CpuCopy8(save, &game->mUnk_260c, 0x30d4);
-    game->mUnk_56e4 = 0;
+    game->mLocalPlayerIndex = 0;
     SetLocalRecordIndex(game);
     game->mUnk_56e8 = 0;
-    game->mUnk_56e2 = 1;
-    LoadPlayerRecord(game->mUnk_56ec, save);
+    game->mPlayerCount = 1;
+    LoadPlayerRecord(game->mPlayerRecords, save);
     if (save->mUnk_151c.mUnk_00 != 0) {
-        data_020f18b4->mUnk_002 = save->mUnk_151c.mUnk_04;
+        gMissionData->mUnk_002 = save->mUnk_151c.mUnk_04;
         game->mUnk_741c = save->mUnk_151c.mUnk_04;
         game->mUnk_7420 = save->mUnk_151c.mUnk_08;
         game->mUnk_7424 = save->mUnk_151c.mUnk_0c;
         game->mUnk_7428 = save->mUnk_151c.mUnk_10;
         game->mUnk_7429 = save->mUnk_151c.mUnk_11;
     }
-    data_020f18ac->func_02014be4();
+    gGameData->AddPendingCountToStat();
 }
 
-Unk02014c24 *func_02019d08(Unk020f18ac *game) {
-    return (Unk02014c24 *) &game->mUnk_260c;
+SaveData *GetSaveData(GameData *game) {
+    return (SaveData *) &game->mUnk_260c;
 }
 
-void func_02019cf8(Unk020f18ac *game) {
-    func_02019e10((Unk02014c24 *) &game->mUnk_260c);
+void ResetSaveData(GameData *game) {
+    InitSaveData((SaveData *) &game->mUnk_260c);
 }
 
-u32 GetPlayerType(Unk020194b0 *record) {
-    if (record->mUnk_000 == 0) {
+u32 GetPlayerType(PlayerRecord *record) {
+    if (record->mPlayerKind == 0) {
         return 1;
     }
     return 2;
 }
 
-void LoadPlayerRecord(Unk020194b0 *record, Unk02014c24 *save) {
+void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
     u16 *name = save->mUnk_000e.mUnk_00;
     s32 i;
     for (i = 0; i < 16; i++) {
-        (&record->mUnk_002)[i] = *name++;
+        (&record->mName)[i] = *name++;
     }
     record->mUnk_004[14] = 0;
-    record->mUnk_000 = save->mUnk_000c;
+    record->mPlayerKind = save->mUnk_000c;
     for (i = 0; i < 0x100; i++) {
-        record->mUnk_024[i] = save->mUnk_0030.mUnk_00[i];
+        record->mVariables[i] = save->mUnk_0030.mUnk_00[i];
     }
     for (i = 0; i < 0x7b; i++) {
         record->mUnk_424[i] = save->mUnk_0430.mUnk_00[i];
@@ -217,45 +217,45 @@ void LoadPlayerRecord(Unk020194b0 *record, Unk02014c24 *save) {
         record->mUnk_73c[i] = save->mUnk_072a.mUnk_00[i];
     }
     for (i = 0; i < 0x41; i++) {
-        record->mUnk_7cc[i].mUnk_00 = save->mUnk_0cbc.mUnk_000[i].mUnk_00;
-        record->mUnk_7cc[i].mUnk_01 = save->mUnk_0cbc.mUnk_000[i].mUnk_01;
-        record->mUnk_7cc[i].mUnk_04 = save->mUnk_0cbc.mUnk_000[i].mUnk_04;
+        record->mMissionRecords[i].mUnk_00 = save->mUnk_0cbc.mUnk_000[i].mUnk_00;
+        record->mMissionRecords[i].mUnk_01 = save->mUnk_0cbc.mUnk_000[i].mUnk_01;
+        record->mMissionRecords[i].mUnk_04 = save->mUnk_0cbc.mUnk_000[i].mUnk_04;
     }
-    record->mUnk_9d8 = save->mUnk_0641;
-    record->mUnk_9da = save->mUnk_0642;
-    record->mUnk_9d4 = save->mUnk_0650;
+    record->mRank = save->mUnk_0641;
+    record->mLevel = save->mUnk_0642;
+    record->mExperience = save->mUnk_0650;
     record->mUnk_9e2 = save->mUnk_0644;
-    record->mUnk_9e4 = save->mUnk_0646;
-    record->mUnk_9dc = save->mUnk_0648;
-    record->mUnk_9dd = save->mUnk_0649;
+    record->mHp = save->mUnk_0646;
+    record->mPartnerGauge = save->mUnk_0648;
+    record->mPartnerGaugeFraction = save->mUnk_0649;
     record->mUnk_9de = save->mUnk_064a;
     record->mUnk_9df = save->mUnk_064b;
     record->mUnk_9e0 = save->mUnk_064c;
-    func_02019550(record);
-    func_02019520(record);
-    func_0201950c(record);
-    if (data_020f18ac->func_020148d4() != 0) {
-        record->mUnk_024[0xd7] = 1;
+    RefreshLevelStats(record);
+    SyncStatusVariables(record);
+    SetProgressVariable(record);
+    if (gGameData->func_020148d4() != 0) {
+        record->mVariables[0xd7] = 1;
     } else {
-        record->mUnk_024[0xd7] = 0;
+        record->mVariables[0xd7] = 0;
     }
-    if (record->mUnk_7cc[0x3a].mUnk_00 == 5) {
-        func_0201544c(data_020f18ac, 0x103b);
+    if (record->mMissionRecords[0x3a].mUnk_00 == 5) {
+        UnlockDeliveryMission(gGameData, 0x103b);
     }
-    if (record->mUnk_7cc[0x3b].mUnk_00 == 5) {
-        func_0201544c(data_020f18ac, 0x103c);
+    if (record->mMissionRecords[0x3b].mUnk_00 == 5) {
+        UnlockDeliveryMission(gGameData, 0x103c);
     }
 }
 
-void func_02019960(Unk020194b0 *record, Unk02014c24 *save) {
-    u16 *name = &record->mUnk_002;
+void SavePlayerRecord(PlayerRecord *record, SaveData *save) {
+    u16 *name = &record->mName;
     s32 i;
     for (i = 0; i < 16; i++) {
         save->mUnk_000e.mUnk_00[i] = name[i];
     }
-    save->mUnk_000c = record->mUnk_000;
+    save->mUnk_000c = record->mPlayerKind;
     for (i = 0; i < 0x100; i++) {
-        save->mUnk_0030.mUnk_00[i] = record->mUnk_024[i];
+        save->mUnk_0030.mUnk_00[i] = record->mVariables[i];
     }
     for (i = 0; i < 0x7b; i++) {
         save->mUnk_0430.mUnk_00[i] = record->mUnk_424[i];
@@ -273,23 +273,23 @@ void func_02019960(Unk020194b0 *record, Unk02014c24 *save) {
         save->mUnk_072a.mUnk_00[i] = record->mUnk_73c[i];
     }
     for (i = 0; i < 0x41; i++) {
-        save->mUnk_0cbc.mUnk_000[i].mUnk_00 = record->mUnk_7cc[i].mUnk_00;
-        save->mUnk_0cbc.mUnk_000[i].mUnk_01 = record->mUnk_7cc[i].mUnk_01;
-        save->mUnk_0cbc.mUnk_000[i].mUnk_04 = record->mUnk_7cc[i].mUnk_04;
+        save->mUnk_0cbc.mUnk_000[i].mUnk_00 = record->mMissionRecords[i].mUnk_00;
+        save->mUnk_0cbc.mUnk_000[i].mUnk_01 = record->mMissionRecords[i].mUnk_01;
+        save->mUnk_0cbc.mUnk_000[i].mUnk_04 = record->mMissionRecords[i].mUnk_04;
     }
-    save->mUnk_0641 = record->mUnk_9d8;
-    save->mUnk_0642 = record->mUnk_9da;
-    save->mUnk_0650 = record->mUnk_9d4;
+    save->mUnk_0641 = record->mRank;
+    save->mUnk_0642 = record->mLevel;
+    save->mUnk_0650 = record->mExperience;
     save->mUnk_0644 = record->mUnk_9e2;
-    save->mUnk_0646 = record->mUnk_9e4;
-    save->mUnk_0648 = record->mUnk_9dc;
-    save->mUnk_0649 = record->mUnk_9dd;
+    save->mUnk_0646 = record->mHp;
+    save->mUnk_0648 = record->mPartnerGauge;
+    save->mUnk_0649 = record->mPartnerGaugeFraction;
     save->mUnk_064a = record->mUnk_9de;
     save->mUnk_064b = record->mUnk_9df;
     save->mUnk_064c = record->mUnk_9e0;
 }
 
-void func_02019940(Unk020194b0 *record, s32 value) {
+void func_02019940(PlayerRecord *record, s32 value) {
     if (value < 0) {
         value = 0;
     } else if (value > record->mUnk_9ea) {
@@ -298,45 +298,45 @@ void func_02019940(Unk020194b0 *record, s32 value) {
     record->mUnk_9e2 = value;
 }
 
-void func_02019920(Unk020194b0 *record, s32 value) {
+void SetHp(PlayerRecord *record, s32 value) {
     if (value < 0) {
         value = 0;
-    } else if (value > record->mUnk_9ec) {
-        value = record->mUnk_9ec;
+    } else if (value > record->mHpMax) {
+        value = record->mHpMax;
     }
-    record->mUnk_9e4 = value;
+    record->mHp = value;
 }
 
-void func_020198ec(Unk020194b0 *record, s32 value) {
+void SetPartnerGauge(PlayerRecord *record, s32 value) {
     if (value <= 0) {
-        record->mUnk_9dc = 0;
+        record->mPartnerGauge = 0;
         return;
     }
-    record->mUnk_9dc = value;
-    if (record->mUnk_9dc >= record->mUnk_9e1) {
-        record->mUnk_9dc = record->mUnk_9e1;
-        record->mUnk_9dd = 0;
+    record->mPartnerGauge = value;
+    if (record->mPartnerGauge >= record->mPartnerGaugeMax) {
+        record->mPartnerGauge = record->mPartnerGaugeMax;
+        record->mPartnerGaugeFraction = 0;
     }
 }
 
-void func_020198a0(Unk020194b0 *record, s32 hundredths) {
+void SetPartnerGaugeFraction(PlayerRecord *record, s32 hundredths) {
     if (hundredths >= 100) {
         s32 q = hundredths / 100;
-        record->mUnk_9dc += q;
+        record->mPartnerGauge += q;
         hundredths -= q * 100;
     }
-    if (record->mUnk_9dc >= record->mUnk_9e1) {
-        record->mUnk_9dc = record->mUnk_9e1;
+    if (record->mPartnerGauge >= record->mPartnerGaugeMax) {
+        record->mPartnerGauge = record->mPartnerGaugeMax;
         hundredths = 0;
     }
-    record->mUnk_9dd = hundredths;
+    record->mPartnerGaugeFraction = hundredths;
 }
 
-static inline s32 func_0201984c_inline2(Unk020194b0 *a, s32 i, const Unk020dd284 *const p) {
-    return (p[i].mUnk_04 > 0x1000) ? (a->mUnk_7cc[p[i].mUnk_04 - 0x1000].mUnk_01 != 0) : 0;
+static inline s32 func_0201984c_inline2(PlayerRecord *a, s32 i, const Unk020dd284 *const p) {
+    return (p[i].mUnk_04 > 0x1000) ? (a->mMissionRecords[p[i].mUnk_04 - 0x1000].mUnk_01 != 0) : 0;
 }
 
-u32 func_0201984c(Unk020194b0 *record) {
+u32 GetMissionProgress(PlayerRecord *record) {
     u32 progress = 0;
     s32 i;
     for (i = 0; i < 13; i++) {
@@ -348,108 +348,108 @@ u32 func_0201984c(Unk020194b0 *record) {
     return progress;
 }
 
-u32 func_02019824(Unk020194b0 *record) {
-    u32 value = record->mUnk_024[0x67];
-    if (value != func_0201a62c(data_020f18b0, 0x1100001c)) {
+u32 func_02019824(PlayerRecord *record) {
+    u32 value = record->mVariables[0x67];
+    if (value != GetStat(gPlayStats, 0x1100001c)) {
         value = 0;
     }
     return value;
 }
 
-u8 func_020197e8(Unk020194b0 *record) {
-    Unk020f18ac *game = data_020f18ac;
-    s32 rank = record->mUnk_9d8;
+u8 GetLevelCap(PlayerRecord *record) {
+    GameData *game = gGameData;
+    s32 rank = record->mRank;
     if (rank < 1) {
         rank = 1;
-    } else if (rank > game->mUnk_7434) {
-        rank = game->mUnk_7434;
+    } else if (rank > game->mRankMax) {
+        rank = game->mRankMax;
     }
-    return (game->mUnk_7430 + rank * 12 - 12)[5];
+    return (game->mRankTable + rank * 12 - 12)[5];
 }
 
-u32 func_0201979c(Unk020194b0 *record) {
-    s32 level = record->mUnk_9da;
+u32 GetNextLevelExperience(PlayerRecord *record) {
+    s32 level = record->mLevel;
     if (level <= 0) {
         return 0;
     }
-    Unk020f18ac *const game = data_020f18ac;
-    if (level < game->mUnk_743c) {
+    GameData *const game = gGameData;
+    if (level < game->mLevelMax) {
         s32 nextLevel = level + 1;
         if (nextLevel < 1) {
             nextLevel = 1;
-        } else if (nextLevel > game->mUnk_743c) {
-            nextLevel = game->mUnk_743c;
+        } else if (nextLevel > game->mLevelMax) {
+            nextLevel = game->mLevelMax;
         }
-        return (game->mUnk_7438 + nextLevel)[-1].mUnk_0c;
+        return (game->mLevelTable + nextLevel)[-1].mExperience;
     }
     return 0;
 }
 
-u32 func_02019754(Unk020194b0 *record) {
-    s32 level = record->mUnk_9da;
-    Unk020f18ac *game;
+u32 GetLevelExperience(PlayerRecord *record) {
+    s32 level = record->mLevel;
+    GameData *game;
     if (level <= 0) {
         return 0;
     }
-    game = data_020f18ac;
-    if (level < game->mUnk_743c) {
+    game = gGameData;
+    if (level < game->mLevelMax) {
         if (level < 1) {
             level = 1;
-        } else if (level > game->mUnk_743c) {
-            level = game->mUnk_743c;
+        } else if (level > game->mLevelMax) {
+            level = game->mLevelMax;
         }
-        return (game->mUnk_7438 + level)[-1].mUnk_0c;
+        return (game->mLevelTable + level)[-1].mExperience;
     }
     return 0;
 }
 
-void func_020196dc(Unk020194b0 *record, u32 points) {
-    u64 total = (u64) ((u32) record->mUnk_9d4) + points;
+void AddExperience(PlayerRecord *record, u32 points) {
+    u64 total = (u64) ((u32) record->mExperience) + points;
     s32 cap;
-    Unk020f18ac *game;
+    GameData *game;
     if (total > 0x7fffffff) {
-        record->mUnk_9d4 = 0x7fffffff;
+        record->mExperience = 0x7fffffff;
     } else {
-        record->mUnk_9d4 = total;
+        record->mExperience = total;
     }
-    cap = func_020197e8(record);
-    game = data_020f18ac;
-    if (cap < game->mUnk_743c) {
+    cap = GetLevelCap(record);
+    game = gGameData;
+    if (cap < game->mLevelMax) {
         s32 e = cap + 1;
         u32 limit;
         if (e < 1) {
             e = 1;
         } else {
-            game = data_020f18ac;
-            if (e > game->mUnk_743c) {
-                e = game->mUnk_743c;
+            game = gGameData;
+            if (e > game->mLevelMax) {
+                e = game->mLevelMax;
             }
         }
-        limit = (game->mUnk_7438 + e)[-1].mUnk_0c;
-        if (record->mUnk_9d4 >= limit) {
-            record->mUnk_9d4 = limit - 1;
+        limit = (game->mLevelTable + e)[-1].mExperience;
+        if (record->mExperience >= limit) {
+            record->mExperience = limit - 1;
         }
     }
 }
 
-Unk020f18acB *func_02019664(Unk020194b0 *record) {
-    Unk020f18ac *game = data_020f18ac;
+LevelRow *GetLevelRowForExperience(PlayerRecord *record) {
+    GameData *game = gGameData;
     s32 e = 1;
-    Unk020f18acB *row;
+    LevelRow *row;
     s32 cap;
     u32 experience;
     s32 level;
     if (e < 1) {
         e = 1;
-    } else if (e > game->mUnk_743c) {
-        e = game->mUnk_743c;
+    } else if (e > game->mLevelMax) {
+        e = game->mLevelMax;
     }
-    row = game->mUnk_7438 + e - 1;
-    cap = func_020197e8(record);
-    experience = record->mUnk_9d4;
+    row = game->mLevelTable + e - 1;
+    cap = GetLevelCap(record);
+    experience = record->mExperience;
     level = 0;
     while (level <= cap) {
-        if (experience < row->mUnk_0c) {
+        if (experience < row->mExperience) {
             break;
         }
         level++;
@@ -458,52 +458,52 @@ Unk020f18acB *func_02019664(Unk020194b0 *record) {
     if (level > cap) {
         level = cap;
     }
-    game = data_020f18ac;
+    game = gGameData;
     if (level < 1) {
         level = 1;
-    } else if (level > game->mUnk_743c) {
-        level = game->mUnk_743c;
+    } else if (level > game->mLevelMax) {
+        level = game->mLevelMax;
     }
-    return game->mUnk_7438 + level - 1;
+    return game->mLevelTable + level - 1;
 }
 
-void func_02019550(Unk020194b0 *record) {
+void RefreshLevelStats(PlayerRecord *record) {
     u8 *rankRow;
-    Unk020f18acB *levelRow;
+    LevelRow *levelRow;
     s32 level;
     s32 rank;
-    Unk020f18ac *game = data_020f18ac;
-    rank = record->mUnk_9d8;
+    GameData *game = gGameData;
+    rank = record->mRank;
     if (rank < 1) {
         rank = 1;
-    } else if (rank > game->mUnk_7434) {
-        rank = game->mUnk_7434;
+    } else if (rank > game->mRankMax) {
+        rank = game->mRankMax;
     }
-    rankRow = game->mUnk_7430 + rank * 12 - 12;
-    level = record->mUnk_9da;
+    rankRow = game->mRankTable + rank * 12 - 12;
+    level = record->mLevel;
     if (level < 1) {
         level = 1;
-    } else if (level > game->mUnk_743c) {
-        level = game->mUnk_743c;
+    } else if (level > game->mLevelMax) {
+        level = game->mLevelMax;
     }
-    levelRow = game->mUnk_7438 + level - 1;
+    levelRow = game->mLevelTable + level - 1;
     record->mUnk_9ea = data_020f18a4 + (rankRow[2] + record->mUnk_9de);
     record->mUnk_9ee = data_020f18a0 + (rankRow[3] + record->mUnk_9e0);
-    record->mUnk_9e1 = rankRow[4];
-    record->mUnk_9ec = data_020f189c + (levelRow->mUnk_02 + record->mUnk_9df);
+    record->mPartnerGaugeMax = rankRow[4];
+    record->mHpMax = data_020f189c + (levelRow->mHpMax + record->mUnk_9df);
     record->mUnk_9e8 = func_02014908(levelRow);
     record->mUnk_9e6 = levelRow->mUnk_08;
     func_02019940(record, record->mUnk_9e2);
-    func_02019920(record, record->mUnk_9e4);
-    func_020198a0(record, record->mUnk_9dd);
+    SetHp(record, record->mHp);
+    SetPartnerGaugeFraction(record, record->mPartnerGaugeFraction);
 }
 
-void func_02019520(Unk020194b0 *record) {
-    record->mUnk_024[4] = record->mUnk_9d8;
-    record->mUnk_024[0x68] = record->mUnk_9da;
-    record->mUnk_024[0xc8] = record->mUnk_000 == 0 ? 1 : 0;
+void SyncStatusVariables(PlayerRecord *record) {
+    record->mVariables[4] = record->mRank;
+    record->mVariables[0x68] = record->mLevel;
+    record->mVariables[0xc8] = record->mPlayerKind == 0 ? 1 : 0;
 }
 
-void func_0201950c(Unk020194b0 *record) {
-    record->mUnk_024[0xc9] = func_0201984c(record);
+void SetProgressVariable(PlayerRecord *record) {
+    record->mVariables[0xc9] = GetMissionProgress(record);
 }

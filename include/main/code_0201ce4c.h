@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk0201c9c4;
+struct RegionAllocator;
 
 void NopRegionBlockDestructor();
 
-extern Unk0201c9c4 *data_020f18bc;
+extern RegionAllocator *gRegionAllocator;

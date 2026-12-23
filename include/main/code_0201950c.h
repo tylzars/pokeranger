@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-struct Unk020194b0;
-struct Unk0201a5c8;
-struct Unk020f18ac;
-struct Unk020f18acB;
+struct PlayerRecord;
+struct PlayStats;
+struct GameData;
+struct LevelRow;
 
-struct Unk02014c24;
+struct SaveData;
 
 struct Unk020dd284 {
     /* 0x0 */ u32 mUnk_00;
@@ -20,27 +20,27 @@ struct Unk020dd264 {
 
 extern const Unk020dd264 gDeliveryMissionPaths;
 
-void func_0201950c(Unk020194b0 *record);
-void func_02019520(Unk020194b0 *record);
-void func_02019550(Unk020194b0 *record);
-Unk020f18acB *func_02019664(Unk020194b0 *record);
-void func_020196dc(Unk020194b0 *record, u32 points);
-u32 func_02019754(Unk020194b0 *record);
-u32 func_0201979c(Unk020194b0 *record);
-u8 func_020197e8(Unk020194b0 *record);
-u32 func_02019824(Unk020194b0 *record);
-u32 func_0201984c(Unk020194b0 *record);
-void func_020198a0(Unk020194b0 *record, s32 hundredths);
-void func_020198ec(Unk020194b0 *record, s32 value);
-void func_02019920(Unk020194b0 *record, s32 value);
-void func_02019940(Unk020194b0 *record, s32 value);
-void func_02019960(Unk020194b0 *record, Unk02014c24 *save);
-void LoadPlayerRecord(Unk020194b0 *record, Unk02014c24 *save);
-u32 GetPlayerType(Unk020194b0 *record);
-void func_02019cf8(Unk020f18ac *game);
-Unk02014c24 *func_02019d08(Unk020f18ac *game);
-void func_02019d14(Unk020f18ac *game, Unk02014c24 *save);
-void func_02019e10(Unk02014c24 *save);
-void func_02019fcc(Unk020f18ac *game);
-void func_02019ff8();
-void func_0201a08c(Unk0201a5c8 *stats);
+void SetProgressVariable(PlayerRecord *record);
+void SyncStatusVariables(PlayerRecord *record);
+void RefreshLevelStats(PlayerRecord *record);
+LevelRow *GetLevelRowForExperience(PlayerRecord *record);
+void AddExperience(PlayerRecord *record, u32 points);
+u32 GetLevelExperience(PlayerRecord *record);
+u32 GetNextLevelExperience(PlayerRecord *record);
+u8 GetLevelCap(PlayerRecord *record);
+u32 func_02019824(PlayerRecord *record);
+u32 GetMissionProgress(PlayerRecord *record);
+void SetPartnerGaugeFraction(PlayerRecord *record, s32 hundredths);
+void SetPartnerGauge(PlayerRecord *record, s32 value);
+void SetHp(PlayerRecord *record, s32 value);
+void func_02019940(PlayerRecord *record, s32 value);
+void SavePlayerRecord(PlayerRecord *record, SaveData *save);
+void LoadPlayerRecord(PlayerRecord *record, SaveData *save);
+u32 GetPlayerType(PlayerRecord *record);
+void ResetSaveData(GameData *game);
+SaveData *GetSaveData(GameData *game);
+void ApplySaveData(GameData *game, SaveData *save);
+void InitSaveData(SaveData *save);
+void InitCommonData(GameData *game);
+void LoadDeliveryMissions();
+void RefreshAllTotalStats(PlayStats *stats);

@@ -216,7 +216,7 @@ void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
     s32 d = 0;
     s32 e;
     s32 i;
-    if (data_020f18ac->mUnk_7468 == 0 && a->mUnk_464 == 0 && a->mUnk_474 == 0 && a->mUnk_468 == 0) {
+    if (gGameData->mUnk_7468 == 0 && a->mUnk_464 == 0 && a->mUnk_474 == 0 && a->mUnk_468 == 0) {
         a->SetState(2);
         return;
     }
@@ -472,7 +472,7 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
     if (func_0203bfa4(a) != 0) {
         return;
     }
-    if (data_020f18ac->mUnk_7468 != 0 || a->mUnk_464 != 0 || a->mUnk_474 != 0 || a->mUnk_468 != 0) {
+    if (gGameData->mUnk_7468 != 0 || a->mUnk_464 != 0 || a->mUnk_474 != 0 || a->mUnk_468 != 0) {
         if (a->mState != 1) {
             a->SetState(1);
         }

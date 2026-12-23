@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-struct Unk02014c24;
+struct SaveData;
 struct ScriptMgr;
 struct Unk020f18b4B;
 
-struct Unk0201c78c {
-    /* 00 */ s32 mUnk_00;
+struct MissionState {
+    /* 00 */ s32 mMissionId;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 mUnk_0c;
@@ -39,17 +39,17 @@ struct Unk0201c46cA {
 
 struct Unk02040018E;
 
-Unk0201c78c *func_0201c78c(Unk0201c78c *a, Unk0201c78c *b, Unk02014c24 *c);
-Unk0201c78c *func_0201c760(Unk0201c78c *a);
-void func_0201c69c(Unk0201c78c *a, Unk02014c24 *b);
-s32 func_0201c66c(s32 a);
-Unk02040018E *func_0201c46c(Unk0201c78c *a);
-s32 func_0201c43c(Unk0201c78c *a);
-void func_0201c424(Unk0201c78c *a);
+MissionState *InitMissionState(MissionState *state, MissionState *request, SaveData *save);
+MissionState *ReleaseMissionState(MissionState *state);
+void SaveMissionState(MissionState *state, SaveData *save);
+s32 DirectionToAngle(s32 direction);
+Unk02040018E *CreateMissionMap(MissionState *state);
+s32 func_0201c43c(MissionState *a);
+void func_0201c424(MissionState *a);
 
-struct Unk020f18b4E {
-    /* 00 */ s32 mUnk_00;
+struct MissionInfo {
+    /* 00 */ s32 mMapId;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c[5];
+    /* 08 */ s32 mStartEventId;
+    /* 0c */ s32 mStartPointIds[5];
 };

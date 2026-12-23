@@ -326,15 +326,15 @@ inline ModeSoundLoad::~ModeSoundLoad() {}
 
 ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
     InitWazaSound(&mUnk_0c850);
-    data_020f18b0 = &mUnk_0c9a4;
+    gPlayStats = &mUnk_0c9a4;
     func_0202c47c(&mUnk_0ce9c);
     LoadYakumonoCsv(&mUnk_0ceac);
     func_020b0838(&mUnk_0cec0);
     func_020a92d8(&mUnk_0ced4);
     InitLineScroll(&mUnk_0ceec);
     func_020a5b44(&mUnk_0cf14);
-    mUnk_0cf64.func_02014974();
-    func_0201b944(&mUnk_143e0);
+    mUnk_0cf64.Init();
+    InitMissionData(&mUnk_143e0);
     mUnk_14604 = 1;
     mUnk_14605 = 1;
     mUnk_14606 = 0;
@@ -354,15 +354,15 @@ ModeMgr::~ModeMgr() {
         delete mUnk_00064;
     }
     data_020f18c8 = NULL;
-    func_0201b900(&mUnk_143e0);
-    mUnk_0cf64.func_0201493c();
+    ReleaseMissionData(&mUnk_143e0);
+    mUnk_0cf64.Release();
     func_020a5b24(&mUnk_0cf14);
     gLineScrollMgr = NULL;
     func_020a92b4(&mUnk_0ced4);
     func_020b0820(&mUnk_0cec0);
     ReleaseYakumonoCsv(&mUnk_0ceac);
     func_0202c454(&mUnk_0ce9c);
-    data_020f18b0 = NULL;
+    gPlayStats = NULL;
     ReleaseWazaSound(&mUnk_0c850);
 }
 
@@ -419,7 +419,7 @@ void ModeMgr::func_0201e8d0() {
 
 s32 ModeMgr::func_v0(s32 a, u8 b) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v0((&data_020f18ac->mUnk_56e8)[a], b);
+        mUnk_00064->func_v0((&gGameData->mUnk_56e8)[a], b);
         return b;
     }
     return 0;
@@ -427,7 +427,7 @@ s32 ModeMgr::func_v0(s32 a, u8 b) {
 
 s32 ModeMgr::func_0201e868(s32 a, s32 b) {
     if (mUnk_00064 != NULL) {
-        s32 t = (&data_020f18ac->mUnk_56e8)[a];
+        s32 t = (&gGameData->mUnk_56e8)[a];
         if (b != 0) {
             mUnk_00064->func_v1(t, 7);
         } else {
@@ -439,7 +439,7 @@ s32 ModeMgr::func_0201e868(s32 a, s32 b) {
 }
 
 s32 ModeMgr::func_0201e834(s32 a) {
-    s32 n = data_020f18ac->mUnk_56e2;
+    s32 n = gGameData->mPlayerCount;
     s32 i = 0;
     for (; i < n; i++) {
         func_0201e868(i, a);
@@ -449,7 +449,7 @@ s32 ModeMgr::func_0201e834(s32 a) {
 
 s32 ModeMgr::func_0201e7f8(s32 a, s32 b) {
     if (mUnk_00064 != NULL) {
-        s32 t = (&data_020f18ac->mUnk_56e8)[a];
+        s32 t = (&gGameData->mUnk_56e8)[a];
         if (b != 0) {
             mUnk_00064->func_v1(t, 7);
         } else {
@@ -660,28 +660,28 @@ void ModeBase::func_v85(s32 a) {
 
 void ModeBase::func_v2(s32 a, s32 b) {
     volatile Unk0201e330 t;
-    Unk020f18ac *q;
-    Unk020194b0 *p;
+    GameData *q;
+    PlayerRecord *p;
     s32 i;
-    data_020f18ac->func_02019de8();
-    func_02018830(data_020f18ac->mUnk_60dc, 0);
-    p = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0];
+    gGameData->SetupNewGame();
+    InitParty(gGameData->mParties, 0);
+    p = gGameData->mPlayerRecords + gGameData->mUnk_56e6[0];
     if (a > 0x1000) {
-        p->mUnk_7cc[a - 0x1000].mUnk_00 = 2;
-        func_0201950c(p);
+        p->mMissionRecords[a - 0x1000].mUnk_00 = 2;
+        SetProgressVariable(p);
     }
-    for (i = 0; i < data_020f18ac->mUnk_56e2; i++) {
-        func_020186dc((*(Unk020f18ac **) &data_020f18ac)->mUnk_60dc + i, 1);
+    for (i = 0; i < gGameData->mPlayerCount; i++) {
+        SetupStartMembers((*(GameData **) &gGameData)->mParties + i, 1);
     }
-    func_02018864(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0], a);
-    if (a >= 0x1039 && a <= 0x103f) {
-        data_020f18ac->func_02014de0(a);
+    func_02018864(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], a);
+    if (a >= DELIVERY_MISSION_FIRST_ID && a <= DELIVERY_MISSION_LAST_ID) {
+        gGameData->SetupForMission(a);
     }
-    data_020f18b4->mUnk_002 = a;
+    gMissionData->mUnk_002 = a;
     t.mUnk_08 = 0;
     t.mUnk_0d = 0;
     t.mUnk_0c = 0;
-    q = data_020f18ac;
+    q = gGameData;
     q->mUnk_741c = a;
     q->mUnk_7420 = b;
     q->mUnk_7424 = t.mUnk_08;
@@ -690,7 +690,7 @@ void ModeBase::func_v2(s32 a, s32 b) {
 }
 
 void func_0201e320(void *a, s32 b) {
-    data_020f18ac->func_02014de0(b);
+    gGameData->SetupForMission(b);
 }
 
 s32 ModeBase::func_v1(s32 a, s32 b) {

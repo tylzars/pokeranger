@@ -434,7 +434,7 @@ s32 Item::func_02003e88(s32 a) {
     if (Character::func_02003e88(a) != 0) {
         return 1;
     }
-    if (mUnk_494->mUnk_18 != 0 && func_0200405c(this) != 0 && data_020f18b8 != 0) {
+    if (mUnk_494->mUnk_18 != 0 && func_0200405c(this) != 0 && gMissionState != 0) {
         data_020f18c8->vfunc_30(a, mUnk_494->mUnk_18, this);
         return 1;
     }
@@ -453,19 +453,19 @@ void Item::vfunc_14() {
 void func_020afc34(Item *a, UnkStruct_02007bc4 *b) {
     s32 i;
     s32 e;
-    Unk020194b0 *m;
-    Unk020194b0 *n;
+    PlayerRecord *m;
+    PlayerRecord *n;
     i = b->vfunc_34();
-    m = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[i]];
+    m = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[i]];
     func_02019448(m, a->func_020022a4());
     if (a->mUnk_494->mUnk_22 == 1) {
         e = a->mUnk_494->mUnk_24;
-        func_02017b34(&data_020f18ac->mUnk_60dc[i])->vfunc_130();
+        GetPlayerCharacter(&gGameData->mParties[i])->vfunc_130();
         UnkStruct_020b7ac8 o;
         o.UnkStruct_020b7ac8::func_v2(0x38);
-        n = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[i]];
-        func_02019920(n, n->mUnk_9e4 + e);
-        func_02070884(data_020f4724, data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[i]].mUnk_9e4);
+        n = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[i]];
+        SetHp(n, n->mHp + e);
+        func_02070884(data_020f4724, gGameData->mPlayerRecords[gGameData->mUnk_56e6[i]].mHp);
     }
 }
 

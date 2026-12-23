@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void func_0201a234(Unk0201a5c8 *stats, u32 statId, u64 value) {
+void SetStat64(PlayStats *stats, u32 statId, u64 value) {
     u32 index = statId & STAT_INDEX_MASK;
     u32 mode = statId & STAT_KEEP_MASK;
     if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {
@@ -15,7 +15,7 @@ void func_0201a234(Unk0201a5c8 *stats, u32 statId, u64 value) {
     }
 }
 
-void AddStat64(Unk0201a5c8 *stats, u32 statId, s32 delta) {
+void AddStat64(PlayStats *stats, u32 statId, s32 delta) {
     u32 index = statId & STAT_INDEX_MASK;
     u32 mode = statId & STAT_KEEP_MASK;
     if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {
@@ -28,7 +28,7 @@ void AddStat64(Unk0201a5c8 *stats, u32 statId, s32 delta) {
     }
 }
 
-s64 func_0201a180(Unk0201a5c8 *stats, u32 statId) {
+s64 GetSignedStat64(PlayStats *stats, u32 statId) {
     u32 index = statId & STAT_INDEX_MASK;
     if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {
         return stats->mUnk_8c[index];
@@ -36,7 +36,7 @@ s64 func_0201a180(Unk0201a5c8 *stats, u32 statId) {
     return 0;
 }
 
-void func_0201a104(Unk0201a5c8 *stats, u32 statId, s64 delta) {
+void AddSignedStat64(PlayStats *stats, u32 statId, s64 delta) {
     u32 index = statId & STAT_INDEX_MASK;
     u32 mode = statId & STAT_KEEP_MASK;
     if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {

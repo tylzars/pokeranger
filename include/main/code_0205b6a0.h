@@ -18,8 +18,8 @@ struct Unk0205e2d0A {
     /* 11 */ u8 mUnk_11;
     /* 12 */ u8 pad_12[0x2];
     /* 14 */ s32 mUnk_14;
-    /* 18 */ Unk0201c184 mUnk_18;
-    /* 24 */ Unk0201c184 mUnk_24;
+    /* 18 */ Condition mUnk_18;
+    /* 24 */ Condition mUnk_24;
 };
 
 struct Unk0205dbd4E {

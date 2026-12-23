@@ -5,21 +5,24 @@
 #include "main/code_020194b0.h"
 #include "main/code_02095958.h"
 
-struct Unk020f18ac;
+struct GameData;
 struct MenuMgr;
 class MessageTextMgr;
 
-extern char data_020e5098[];
-extern char data_020e50ac[];
-extern char data_020e50b8[];
-extern char data_020e50cc[];
-extern char data_020e51c4[];
-extern char data_020e51dc[];
-extern char data_020e51e8[];
-extern char data_020e51f4[];
-extern char data_020e5200[];
-extern char data_020e5210[];
-extern u32 data_020dd254[];
+// mission ids of the delivery missions
+#define DELIVERY_MISSION_FIRST_ID 0x1039
+#define DELIVERY_MISSION_LAST_ID 0x103f
+extern char gPlayerCsvName[];
+extern char gCharacterSectionName[];
+extern char gMyCharCsvName[];
+extern char gPlayerParamSectionName[];
+extern char gGlobalCsvName[];
+extern char gRankSectionName[];
+extern char gRankMaxSectionName[];
+extern char gLevelSectionName[];
+extern char gLevelMaxSectionName[];
+extern char gScenarioSectionName[];
+extern u32 gExcludedVariableIds[];
 
 struct Unk02014c24B {
     /* 0x00 */ u16 mUnk_00[16];
@@ -252,7 +255,7 @@ struct Unk02014c24V {
     };
 };
 
-struct Unk02014c24 {
+struct SaveData {
     /* 0x0000 */ u8 mUnk_0000;
     /* 0x0001 */ u8 mUnk_0001;
     /* 0x0002 */ u8 mUnk_0002;
@@ -313,68 +316,68 @@ struct Unk020155c8 {
 
 struct Unk02003260L;
 
-typedef struct Unk020f1898 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ Unk02003260L *mUnk_0c;
-} Unk020f1898;
+typedef struct PlayerData {
+    /* 00 */ void *mPlayerFile;
+    /* 04 */ void *mMyCharFile;
+    /* 08 */ void *mCharacterTable;
+    /* 0c */ Unk02003260L *mPlayerParams;
+} PlayerData;
 
-Unk020f1898 *func_020147d4(Unk020f1898 *a);
+PlayerData *LoadPlayerData(PlayerData *a);
 
-typedef struct Unk020f18acB {
+typedef struct LevelRow {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mHpMax;
     /* 04 */ u8 pad_04[0x2];
     /* 06 */ u16 mUnk_06;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u32 mUnk_0c;
-} Unk020f18acB;
+    /* 0c */ u32 mExperience;
+} LevelRow;
 
-s32 func_02014908(Unk020f18acB *a);
-Unk02017a30 *func_02014918(Unk02017a30 *a);
-void func_02014938(void *a);
-Unk02017a30 *func_02014b78(Unk02017a30 *a);
-void func_02014bd0(void *a);
-void func_02014bd4(Unk020f18ac *a);
-void func_02014c18(Unk020f18ac *a);
-void func_02014c24(Unk020f18ac *a, Unk02014c24 *b);
-s32 func_02014dc0(u32 a);
-s32 func_02015244(Unk020f18ac *a);
-void func_02015254(Unk020f18ac *a);
-s32 func_02015260(Unk020f18ac *a);
-s32 func_02015270(Unk020f18ac *a);
-s32 func_02015280(Unk020f18ac *a);
-void func_02015294(Unk020f18ac *a);
-void func_0201529c(Unk020f18ac *a);
-void func_020152d4(Unk020f18ac *a);
-void func_020152dc(Unk020f18ac *a, u32 *b, s32 *c, u32 *d, s32 *e);
-void func_020152f4(Unk020f18ac *a, s32 b);
-s32 func_0201530c(Unk020f18ac *a);
-void func_02015320(Unk020f18ac *a, s32 b);
-s32 func_02015338(Unk020f18ac *a);
-u32 func_02015348(Unk020f18ac *a, s32 b);
-u16 *func_02015380(Unk020f18ac *a, s32 b);
-u16 *func_020153c4(Unk020f18ac *a, s32 b);
-u16 *func_02015408(Unk020f18ac *a, s32 b);
-void func_0201544c(Unk020f18ac *a, s32 b);
-s32 func_02015480(Unk020f18ac *a, s32 b);
-void func_020154bc(Unk020f18ac *a, s32 b, s32 c);
-s32 func_02015500(Unk020f18ac *a, s32 b);
-s32 func_02015550(Unk020f18ac *a, s32 b);
-s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b);
-void func_02015730(Unk020f18ac *a, Unk020f18ac *b);
-void func_0201579c(Unk020f18ac *a, Unk020f18ac *b);
-void func_020157b4(Unk020f18ac *a, Unk02014c24 *b);
-void func_02015834(Unk02017a30 *a);
-void func_0201592c(Unk02017a30 *a);
-void func_02015a0c(Unk02017a30 *a);
-void func_02015a90(Unk02017a30 *a, s32 b);
-void func_02015b70(Unk02017a30 *a, s32 b);
-s32 func_02015c08(Unk02017a30 *a);
+s32 func_02014908(LevelRow *a);
+Party *DestructParty(Party *party);
+void NopTrailPointDestructor(void *a);
+Party *ConstructParty(Party *party);
+void NopTrailPointConstructor(void *a);
+void IncrementPendingCount(GameData *a);
+void ResetPendingCount(GameData *a);
+void CopyProgressToSaveData(GameData *game, SaveData *save);
+s32 IsExcludedVariable(u32 variableId);
+s32 func_02015244(GameData *a);
+void func_02015254(GameData *a);
+s32 func_02015260(GameData *a);
+s32 func_02015270(GameData *a);
+s32 func_02015280(GameData *a);
+void func_02015294(GameData *a);
+void func_0201529c(GameData *a);
+void func_020152d4(GameData *a);
+void func_020152dc(GameData *a, u32 *b, s32 *c, u32 *d, s32 *e);
+void func_020152f4(GameData *a, s32 b);
+s32 func_0201530c(GameData *a);
+void func_02015320(GameData *a, s32 b);
+s32 func_02015338(GameData *a);
+u32 func_02015348(GameData *a, s32 b);
+u16 *func_02015380(GameData *a, s32 b);
+u16 *func_020153c4(GameData *a, s32 b);
+u16 *func_02015408(GameData *a, s32 b);
+void UnlockDeliveryMission(GameData *game, s32 missionId);
+s32 HasDeliveryUnlockBit(GameData *game, s32 missionId);
+void SetDeliveryMissionNew(GameData *game, s32 missionId, s32 isNew);
+s32 IsDeliveryMissionNew(GameData *game, s32 missionId);
+s32 IsDeliveryMissionUnlocked(GameData *game, s32 missionId);
+s32 RegisterDeliveryMission(GameData *game, Unk020155c8 *file);
+void SetCommonData(GameData *game, GameData *source);
+void func_0201579c(GameData *game, GameData *destination);
+void BuildSaveData(GameData *game, SaveData *save);
+void SetMenuStatus(Party *party);
+void UpdateParty(Party *party);
+void ReturnRecalledFollowers(Party *party);
+void StartFollowerRunsToPosition(Party *party, s32 paceByDistance);
+void RecallFollowers(Party *party, s32 plainOnly);
+s32 func_02015c08(Party *party);
 
-typedef struct Unk020f18acC {
+typedef struct DeliveryMission {
     /* 000 */ s8 mUnk_000;
     /* 001 */ u8 pad_001[0x4f];
     /* 050 */ u32 mUnk_050;
@@ -388,20 +391,20 @@ typedef struct Unk020f18acC {
     /* 068 */ u16 mUnk_068;
     /* 06a */ u8 pad_06a[0x2];
     /* 06c */ u16 mUnk_06c[0x280];
-} Unk020f18acC;
+} DeliveryMission;
 
-typedef struct Unk020f18acD {
-    /* 0000 */ Unk020f18acC mUnk_00[7];
-} Unk020f18acD;
+typedef struct DeliveryMissions {
+    /* 0000 */ DeliveryMission mUnk_00[7];
+} DeliveryMissions;
 
-typedef struct Unk020f18ac {
+typedef struct GameData {
     s32 func_020148d4();
-    Unk020f18ac *func_0201493c();
-    Unk020f18ac *func_02014974();
-    void func_02014be4();
-    void func_02014de0(s32 b);
-    void func_02015588(s32 b);
-    void func_02019de8();
+    GameData *Release();
+    GameData *Init();
+    void AddPendingCountToStat();
+    void SetupForMission(s32 b);
+    void ClearDeliveryMission(s32 b);
+    void SetupNewGame();
     /* 0000 */ u8 mUnk_0000;
     /* 0001 */ u8 mUnk_0001;
     /* 0002 */ s8 mUnk_0002;
@@ -409,38 +412,38 @@ typedef struct Unk020f18ac {
     /* 0004 */ s32 mUnk_0004;
     /* 0008 */ u8 mUnk_0008;
     /* 0009 */ u8 mUnk_0009;
-    /* 000a */ u16 mUnk_000a;
+    /* 000a */ u16 mDeliveryFlags;
     /* 000c */ u8 mUnk_000c;
     /* 000d */ u8 mUnk_000d;
     /* 000e */ u8 mUnk_000e;
     /* 000f */ u8 mUnk_000f;
     /* 0010 */ u32 mUnk_0010;
     /* 0014 */ s32 mUnk_0014;
-    /* 0018 */ Unk020f18acD mUnk_0018;
-    /* 260c */ Unk02014c24 mUnk_260c;
+    /* 0018 */ DeliveryMissions mDeliveryMissions;
+    /* 260c */ SaveData mUnk_260c;
     /* 56e0 */ u8 mUnk_56e0;
     /* 56e1 */ u8 mUnk_56e1;
-    /* 56e2 */ u16 mUnk_56e2;
-    /* 56e4 */ u16 mUnk_56e4;
+    /* 56e2 */ u16 mPlayerCount;
+    /* 56e4 */ u16 mLocalPlayerIndex;
     /* 56e6 */ u16 mUnk_56e6[1];
     /* 56e8 */ u16 mUnk_56e8;
     /* 56ea */ u8 pad_56ea[0x2];
-    /* 56ec */ Unk020194b0 mUnk_56ec[1];
-    /* 60dc */ Unk02017a30 mUnk_60dc[1];
+    /* 56ec */ PlayerRecord mPlayerRecords[1];
+    /* 60dc */ Party mParties[1];
     /* 741c */ s32 mUnk_741c;
     /* 7420 */ s32 mUnk_7420;
     /* 7424 */ s32 mUnk_7424;
     /* 7428 */ u8 mUnk_7428;
     /* 7429 */ u8 mUnk_7429;
     /* 742a */ u8 pad_742a[0x2];
-    /* 742c */ void *mUnk_742c;
-    /* 7430 */ u8 *mUnk_7430;
-    /* 7434 */ s32 mUnk_7434;
-    /* 7438 */ Unk020f18acB *mUnk_7438;
-    /* 743c */ s32 mUnk_743c;
+    /* 742c */ void *mGlobalFile;
+    /* 7430 */ u8 *mRankTable;
+    /* 7434 */ s32 mRankMax;
+    /* 7438 */ LevelRow *mLevelTable;
+    /* 743c */ s32 mLevelMax;
     /* 7440 */ u8 mUnk_7440;
     /* 7441 */ u8 pad_7441[0x3];
-    /* 7444 */ u32 mUnk_7444;
+    /* 7444 */ u32 mPendingCount;
     /* 7448 */ s32 mUnk_7448;
     /* 744c */ s32 mUnk_744c;
     /* 7450 */ u8 mUnk_7450[0x10];
@@ -451,6 +454,6 @@ typedef struct Unk020f18ac {
     /* 7470 */ s32 mUnk_7470;
     /* 7474 */ u8 pad_7474[0x4];
     /* 7478 */ s32 mUnk_7478;
-} Unk020f18ac;
+} GameData;
 
 extern MessageTextMgr *gMessageTextMgr;

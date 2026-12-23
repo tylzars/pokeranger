@@ -3,8 +3,8 @@
 #include "types.h"
 #include "main/code_02017a30.h"
 
-struct Unk02014c24;
-struct Unk020f18ac;
+struct SaveData;
+struct GameData;
 
 struct Unk0201802cA {
     /* 0x00 */ s32 mUnk_00;
@@ -81,11 +81,11 @@ struct Unk0201800cD {
     /* 0x0d */ u8 mUnk_0d;
 };
 
-void SetLocalRecordIndex(Unk020f18ac *game);
+void SetLocalRecordIndex(GameData *game);
 void func_0201802c(u8 *a);
-void func_02018058(Unk020f18ac *a);
-void func_020180f0(Unk020f18ac *a);
-void func_02018188(Unk020f18ac *a);
-void func_02018260(Unk02017a30 *party);
-void func_02018280(Unk02017a30 *party);
-void func_020182c8(Unk02017a30 *party, Unk02014c24 *view);
+void func_02018058(GameData *a);
+void func_020180f0(GameData *a);
+void func_02018188(GameData *a);
+void func_02018260(Party *party);
+void func_02018280(Party *party);
+void CopyPartyFromSaveData(Party *party, SaveData *view);

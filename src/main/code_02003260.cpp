@@ -24,8 +24,8 @@ const Unk020dc6ac data_020dc6ac[5] = {
 };
 
 s32 func_02003e48(Unk02003260A *a) {
-    if (data_020f18b8 != 0) {
-        if (func_0201c21c(data_020f18b8, 0x1000d6) == 1) {
+    if (gMissionState != 0) {
+        if (GetVariable(gMissionState, 0x1000d6) == 1) {
             return 0;
         }
     }

@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk02017a30;
+struct Party;
 
-void ClampStillFrames(Unk02017a30 *party);
+void ClampStillFrames(Party *party);

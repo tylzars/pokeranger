@@ -9,7 +9,7 @@ struct Unk02019218 {
     /* 0x635 */ u8 mUnk_635[1];
 };
 
-extern Unk0201a5c8 *data_020f18b0;
+extern PlayStats *gPlayStats;
 
-s32 func_02019218(Unk020194b0 *a, u32 b);
-s32 func_02019250(Unk020194b0 *a, u32 b);
+s32 func_02019218(PlayerRecord *a, u32 b);
+s32 func_02019250(PlayerRecord *a, u32 b);

@@ -10,17 +10,17 @@ static inline Unk020f4fc8B *func_020193c8_inline(s32 b) {
     return b > 0 && b < d->mUnk_00 ? &d->mUnk_10[b - 1] : 0;
 }
 
-void func_0201947c(Unk020194b0 *a, s32 b) {
+void func_0201947c(PlayerRecord *a, s32 b) {
     Unk020f4fc8B *e = func_020193c8_inline(b);
     a->SetItemFlag(e != 0 ? e->mUnk_14 : 0, 0);
 }
 
-void func_02019448(Unk020194b0 *a, s32 b) {
+void func_02019448(PlayerRecord *a, s32 b) {
     Unk020f4fc8B *e = func_020193c8_inline(b);
     a->SetItemFlag(e != 0 ? e->mUnk_14 : 0, 1);
 }
 
-int func_02019408(Unk020194b0 *a, s32 b) {
+int func_02019408(PlayerRecord *a, s32 b) {
     Unk020f4fc8B *e = func_020193c8_inline(b);
     if (a->GetItemFlag(e != 0 ? e->mUnk_14 : 0) == 0) {
         return TRUE;
@@ -28,7 +28,7 @@ int func_02019408(Unk020194b0 *a, s32 b) {
     return FALSE;
 }
 
-int func_020193c8(Unk020194b0 *a, s32 b) {
+int func_020193c8(PlayerRecord *a, s32 b) {
     Unk020f4fc8B *e = func_020193c8_inline(b);
     if (a->GetItemFlag(e != 0 ? e->mUnk_14 : 0) == 1) {
         return TRUE;
@@ -50,7 +50,7 @@ static inline Unk020f4fc8B *func_0201936c_inline2(Unk020f4fc8 *a, s32 b) {
     return func_0201936c_inline(a, b) ? &a->mUnk_10[b - 1] : 0;
 }
 
-s32 func_0201936c(Unk020194b0 *a, s32 b) {
+s32 func_0201936c(PlayerRecord *a, s32 b) {
     s32 c = 0;
     for (s32 i = 0; i < 0x7e; i++) {
         Unk020f4fc8B *d = func_0201936c_inline2(data_020f4fc8, i);
@@ -63,7 +63,7 @@ s32 func_0201936c(Unk020194b0 *a, s32 b) {
     return c;
 }
 
-void Unk020194b0::func_0201931c() {
+void PlayerRecord::func_0201931c() {
     s32 i;
     for (i = 1; i < 0xd6; i++) {
         s32 f = i == 0x5b ? 1 : i == 0xd5 ? 1 : i == 0x87 ? 1 : 0;
@@ -73,25 +73,25 @@ void Unk020194b0::func_0201931c() {
             }
         }
     }
-    mUnk_024[0x65] = 1;
+    mVariables[0x65] = 1;
 }
 
-void func_020192f4(Unk020194b0 *a, s32 b) {
+void func_020192f4(PlayerRecord *a, s32 b) {
     a->mUnk_635[b] = 0;
-    SetStatEntry(data_020f18b0, 0x31000000, b, 0);
+    SetStatEntry(gPlayStats, 0x31000000, b, 0);
 }
 
-void func_020192c0(Unk020194b0 *a, s32 b) {
+void func_020192c0(PlayerRecord *a, s32 b) {
     if (a->mUnk_635[b] < 1) {
         a->mUnk_635[b] = 1;
     }
-    SetStatEntry(data_020f18b0, 0x31000000, b, 1);
+    SetStatEntry(gPlayStats, 0x31000000, b, 1);
 }
 
-void func_02019288(Unk020194b0 *a, s32 b) {
+void func_02019288(PlayerRecord *a, s32 b) {
     if (a->mUnk_635[b] < 2) {
         a->mUnk_635[b] = 2;
     }
-    SetStatEntry(data_020f18b0, 0x31000000, b, 1);
+    SetStatEntry(gPlayStats, 0x31000000, b, 1);
     a->func_0201931c();
 }

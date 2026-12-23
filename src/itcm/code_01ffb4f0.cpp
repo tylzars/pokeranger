@@ -380,7 +380,7 @@ extern "C" void func_01ffb8b4(MapBg *mapBg) {
             mapBg->mUnk_f8[i].mUnk_20 = setup.mUnk_20;
             if (!IsBgAnimAbsentOrHeld(mapBg->mUnk_f8[i].mUnk_34)) {
                 changed =
-                    AdvanceBgAnim((BgAnim *) &mapBg->mUnk_f8[(u32) i], mapBg->mUnk_46, func_0201cf50(mapBg->mUnk_0c));
+                    AdvanceBgAnim((BgAnim *) &mapBg->mUnk_f8[(u32) i], mapBg->mUnk_46, GetBlockOffset(mapBg->mUnk_0c));
                 if (changed & BG_ANIM_PALETTE_CHANGED) {
                     func_020541e0(mapBg);
                     mapBg->mUnk_42 = TRUE;

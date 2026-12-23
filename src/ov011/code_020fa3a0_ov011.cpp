@@ -195,7 +195,7 @@ ModeTravel::ModeTravel()
       mUnk_0a0(4, "/title/pokemonA_t.dat", 256, 0xc0, "/title/pokemonA_p.dat", 0x200), mUnk_0bc(0, 0), mUnk_10c(0, 0),
       mUnk_15c(0) {
     ResetVramHeap((BlockHeap *) ((u8 *) data_020f197c + 0x418), 0x8000);
-    if (data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000 == 0) {
+    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
         mUnk_0bc.func_02029390("/travel/hero.dat");
     } else {
         mUnk_0bc.func_02029390("/travel/heroine.dat");
@@ -239,7 +239,7 @@ FactoryBase *ModeTravel::func_v118() {
     }
     mUnk_15c++;
     if (mUnk_15c >= 0x5be) {
-        func_020180f0(data_020f18ac);
+        func_020180f0(gGameData);
         return data_020f18f8;
     }
     return 0;

@@ -5,16 +5,16 @@
 
 #pragma thumb on
 
-static inline UnkStruct_02007bc4 *func_02017b74_inline(Unk02017a30 *a, u32 b) {
-    if (IsCharacterHandleValid((u8 *) &a->mUnk_24[b] + 4)) {
-        return a->mUnk_24[b].mUnk_04.mUnk_00;
+static inline UnkStruct_02007bc4 *func_02017b74_inline(Party *a, u32 b) {
+    if (IsCharacterHandleValid((u8 *) &a->mMembers[b] + 4)) {
+        return a->mMembers[b].mCharacter.mUnk_00;
     }
     return NULL;
 }
 
-s32 func_02017af0(Unk02017a30 *party, Unk02003260A *character) {
+s32 FindMemberIndex(Party *party, Unk02003260A *character) {
     u32 i;
-    for (i = 0; i < party->mUnk_20; i++) {
+    for (i = 0; i < party->mMemberCount; i++) {
         if (func_02017b74_inline(party, i) == character) {
             return i;
         }

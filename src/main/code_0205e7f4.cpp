@@ -123,7 +123,7 @@ void BuildMapArrows(MapArrows *arrows) {
 }
 
 void UpdateMapArrowFacing(MapArrows *arrows) {
-    UnkStruct_02007bc4 *actor = func_02017b34(&data_020f18ac->mUnk_60dc[data_020f18ac->mUnk_56e4]);
+    UnkStruct_02007bc4 *actor = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
     Vec3 actorPos = *actor->vfunc_130();
     s32 i = 0;
     s32 angleZero = 0;

@@ -272,8 +272,8 @@ ModeDistselectInit::ModeDistselectInit() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     ResetVramHeaps(gTextureVramMgr, 0x20000, 0x10000);
-    SetRegionRanges(data_020f18bc, 0, 0, 0x4000, 0x8000, 0x8000, 0xc000, 0xc000, 0x10000);
-    func_0201cff4(data_020f18c0);
+    SetRegionRanges(gRegionAllocator, 0, 0, 0x4000, 0x8000, 0x8000, 0xc000, 0xc000, 0x10000);
+    ResetRanges(gRangeAllocator);
     func_020b1074(1, func_ov007_020fafb4);
 }
 
@@ -295,7 +295,7 @@ ModeDistselect::ModeDistselect()
     BgDesc *q;
     mUnk_9724 = 0;
     mUnk_9728 = 0;
-    func_02019e10(&mUnk_00ac);
+    InitSaveData(&mUnk_00ac);
     mUnk_003c.mUnk_40 = 2;
     mUnk_003c.mUnk_30 = data_ov007_020fb4d8.x;
     mUnk_003c.mUnk_34 = data_ov007_020fb4d8.y;
@@ -456,8 +456,8 @@ FactoryBase *ModeDistselect::func_v118() {
             break;
         case 8:
             if (func_02020278(this) != 0) {
-                func_02019d14(data_020f18ac, &mUnk_00ac);
-                func_02018188(data_020f18ac);
+                ApplySaveData(gGameData, &mUnk_00ac);
+                func_02018188(gGameData);
                 return data_020f18f8;
             }
             break;

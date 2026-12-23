@@ -53,8 +53,8 @@ s32 Character::func_02003e88(s32 a) {
         data_020f18c8->vfunc_112(a, mUnk_46c, this, 1);
         return 1;
     }
-    if (data_020f18b8 != 0) {
-        b = func_0201aa88(data_020f18b4, this);
+    if (gMissionState != 0) {
+        b = func_0201aa88(gMissionData, this);
         if (b != 0) {
             data_020f18c8->vfunc_112(a, b, this, 1);
             return 1;
@@ -64,8 +64,8 @@ s32 Character::func_02003e88(s32 a) {
         data_020f18c8->vfunc_30(a, mUnk_470, this);
         return 1;
     }
-    if (data_020f18b8 != 0) {
-        b = func_0201abe4(data_020f18b4, this);
+    if (gMissionState != 0) {
+        b = func_0201abe4(gMissionData, this);
         if (b != 0) {
             data_020f18c8->vfunc_30(a, b, this);
             return 1;

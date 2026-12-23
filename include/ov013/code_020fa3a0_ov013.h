@@ -377,9 +377,9 @@ struct Unk020f46b4C : public EffectCsvTables {
     /* 08 */ u8 pad_08[0x24];
 };
 
-struct Unk020f1898B : public Unk020f1898 {
+struct Unk020f1898B : public PlayerData {
     Unk020f1898B() {
-        func_020147d4(this);
+        LoadPlayerData(this);
     }
     ~Unk020f1898B() {
         func_020147b4((Unk020147b4A *) this);
@@ -610,7 +610,7 @@ public:
     /* bd90 */ s32 mUnk_bd90;
     /* bd94 */ u8 mUnk_bd94;
     /* bd95 */ u8 pad_bd95[0x3];
-    /* bd98 */ Unk020f18ac *mUnk_bd98;
+    /* bd98 */ GameData *mUnk_bd98;
     /* bd9c */ s32 mUnk_bd9c;
     /* bda0 */ u8 mUnk_bda0;
     /* bda1 */ u8 mUnk_bda1;

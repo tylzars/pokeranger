@@ -3,18 +3,18 @@
 #include "types.h"
 #include "main/code_020b0820.h"
 
-struct Unk020194b0;
+struct PlayerRecord;
 struct Unk020f4fc8C;
 struct Unk020f4fc8D;
 
-void func_02019288(Unk020194b0 *a, s32 b);
-void func_020192c0(Unk020194b0 *a, s32 b);
-void func_020192f4(Unk020194b0 *a, s32 b);
-s32 func_0201936c(Unk020194b0 *a, s32 b);
-int func_020193c8(Unk020194b0 *a, s32 b);
-int func_02019408(Unk020194b0 *a, s32 b);
-void func_02019448(Unk020194b0 *a, s32 b);
-void func_0201947c(Unk020194b0 *a, s32 b);
+void func_02019288(PlayerRecord *a, s32 b);
+void func_020192c0(PlayerRecord *a, s32 b);
+void func_020192f4(PlayerRecord *a, s32 b);
+s32 func_0201936c(PlayerRecord *a, s32 b);
+int func_020193c8(PlayerRecord *a, s32 b);
+int func_02019408(PlayerRecord *a, s32 b);
+void func_02019448(PlayerRecord *a, s32 b);
+void func_0201947c(PlayerRecord *a, s32 b);
 
 typedef struct Unk020f4fc8B {
     /* 00 */ u8 pad_00[0x4];

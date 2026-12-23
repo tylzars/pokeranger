@@ -144,10 +144,10 @@ Unk02059db8I *func_0205658c(Unk02059db8I *geneState) {
         geneState->mUnk_08[i].mUnk_0c = 0;
         geneState->mUnk_08[i].mUnk_0e = 0;
     }
-    geneState->mUnk_05 = func_0201a62c(data_020f18b0, 0x11200018) > 0x1388 ? 1 : 0;
-    geneState->mUnk_04 = func_0201a62c(data_020f18b0, 0x11200016) > 0xdac ? 1 : 0;
-    geneState->mUnk_06 = func_0201a62c(data_020f18b0, 0x11200014) > 0xc350 ? 1 : 0;
-    geneState->mUnk_07 = func_0201a62c(data_020f18b0, 0x1100001c) != 0 ? 1 : 0;
+    geneState->mUnk_05 = GetStat(gPlayStats, 0x11200018) > 0x1388 ? 1 : 0;
+    geneState->mUnk_04 = GetStat(gPlayStats, 0x11200016) > 0xdac ? 1 : 0;
+    geneState->mUnk_06 = GetStat(gPlayStats, 0x11200014) > 0xc350 ? 1 : 0;
+    geneState->mUnk_07 = GetStat(gPlayStats, 0x1100001c) != 0 ? 1 : 0;
     return geneState;
 }
 

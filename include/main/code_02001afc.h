@@ -4,7 +4,7 @@
 #include "main/code_020b2c1c.h"
 
 struct Unk02001af4;
-struct Unk020f18ac;
+struct GameData;
 
 extern "C" void DC_FlushRange(const void *a, u32 b);
 s32 func_02001afc(Unk02001af4 *a);
@@ -53,4 +53,4 @@ s32 EraseSaveFile(Unk020f187c *manager, const char *name);
 s32 ReadSaveFileByName(Unk020f187c *manager, void *buffer, u32 size, const char *name);
 const char *GetSaveFileName(u32 fileNumber);
 
-extern Unk020f18ac *data_020f18ac;
+extern GameData *gGameData;

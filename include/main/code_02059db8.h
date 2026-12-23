@@ -25,10 +25,10 @@ struct PlayerSpawn {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mScriptId;
-    /* 20 */ Unk0201c184 mFirstCondition;
-    /* 2c */ Unk0201c184 mSecondCondition;
-    /* 38 */ Unk0201c184 mThirdCondition;
-    /* 44 */ Unk0201c184 mFourthCondition;
+    /* 20 */ Condition mFirstCondition;
+    /* 2c */ Condition mSecondCondition;
+    /* 38 */ Condition mThirdCondition;
+    /* 44 */ Condition mFourthCondition;
 };
 
 struct Unk02059db8K {
@@ -69,10 +69,10 @@ struct CharacterSpawn {
     /* 1c */ u8 pad_1c[0x8];
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mScriptId;
-    /* 2c */ Unk0201c184 mFirstCondition;
-    /* 38 */ Unk0201c184 mSecondCondition;
-    /* 44 */ Unk0201c184 mThirdCondition;
-    /* 50 */ Unk0201c184 mFourthCondition;
+    /* 2c */ Condition mFirstCondition;
+    /* 38 */ Condition mSecondCondition;
+    /* 44 */ Condition mThirdCondition;
+    /* 50 */ Condition mFourthCondition;
 };
 
 struct MapSpawnSlot {
@@ -156,7 +156,7 @@ static inline void SubtractVec(Vec3 *vec, const Vec3 *subtracted) {
 
 static inline s32 IsNearAnyPlayer(const Vec3 *pos) {
     s32 i;
-    s32 playerCount = data_020f18ac->mUnk_56e2;
+    s32 playerCount = gGameData->mPlayerCount;
     for (i = 0; i < playerCount; i++) {
         Vec3 offset;
         offset = func_0205b12c(i);

@@ -30,18 +30,18 @@ BOOL IsMainScreenBg(u32 bgIndex) {
 
 #pragma thumb on
 
-Unk0201c9c4B *AllocBgCharsBlock(u32 bgIndex, u32 size) {
+RegionBlock *AllocBgCharsBlock(u32 bgIndex, u32 size) {
     switch (bgIndex) {
         case 0:
         case 1:
         case 2:
         case 3:
-            return func_0201c9b8(data_020f18bc, bgIndex, size, 0x20);
+            return func_0201c9b8(gRegionAllocator, bgIndex, size, 0x20);
         case 4:
         case 5:
         case 6:
         case 7:
-            return func_0201c9a8(data_020f18bc, bgIndex - 4, size, 0x20);
+            return func_0201c9a8(gRegionAllocator, bgIndex - 4, size, 0x20);
         case 8:
         case 9:
         default:
@@ -60,13 +60,13 @@ void FreeBgCharsBlock(u32 bgIndex, HeapBlock **block) {
         case 1:
         case 2:
         case 3:
-            func_0201c970(data_020f18bc, block);
+            func_0201c970(gRegionAllocator, block);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
-            func_0201c968(data_020f18bc, block);
+            func_0201c968(gRegionAllocator, block);
             break;
         case 8:
         case 9:

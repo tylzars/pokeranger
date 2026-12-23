@@ -210,7 +210,7 @@ void MapSpecialFgmPoint::func_0205e2bc(s32 a) {
 
 void MapSpecialFgmPoint::func_0205e140() {
     s32 i;
-    s32 f = func_0201c21c(data_020f18b8, 0x100078) > 0 ? 1 : 0;
+    s32 f = GetVariable(gMissionState, 0x100078) > 0 ? 1 : 0;
     s32 v1 = mUnk_04->vfunc_15()->x;
     s32 v2 = mUnk_04->vfunc_15()->z;
     Vec3 w;
@@ -227,10 +227,10 @@ void MapSpecialFgmPoint::func_0205e140() {
             mUnk_08[i].func_v4(t);
             continue;
         }
-        if (func_0201c184(data_020f18b8, &mUnk_0c[i].mUnk_18) == 0) {
+        if (CheckCondition(gMissionState, &mUnk_0c[i].mUnk_18) == 0) {
             continue;
         }
-        if (func_0201c184(data_020f18b8, &mUnk_0c[i].mUnk_24) == 0) {
+        if (CheckCondition(gMissionState, &mUnk_0c[i].mUnk_24) == 0) {
             continue;
         }
         if (mUnk_08[i].func_v6() == 0) {
@@ -684,7 +684,7 @@ MapSpecialDragonFire::MapSpecialDragonFire(Unk02040018E *a, const Unk0205d34cA *
     s32 t;
     s32 v;
     func_v6(1);
-    Unk020f18b4 *const r = data_020f18b4;
+    Unk020f18b4 *const r = gMissionData;
     q = r;
     v = q->mUnk_000;
     if (v >= 0x1000) {
@@ -929,7 +929,7 @@ void MapSpecialForestSunlight::func_v5() {
 }
 
 MapSpecialMountain::MapSpecialMountain(Unk02040018E *a) : MapSpecial(a) {
-    if (func_0201c21c(data_020f18b8, 0x100064) > 0) {
+    if (GetVariable(gMissionState, 0x100064) > 0) {
         SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_374, 1);
         mUnk_80 = 2;
     } else {
@@ -950,7 +950,7 @@ void MapSpecialMountain::func_v29(s32 a) {
             mUnk_84 = 0;
         }
         SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_374, 1);
-        func_0201c324(data_020f18b8, 0x100064, 1);
+        SetVariable(gMissionState, 0x100064, 1);
     }
 }
 
@@ -964,7 +964,7 @@ void MapSpecialMountain::func_v30(s32 a) {
             mUnk_86 = a;
             mUnk_84 = 0;
         }
-        func_0201c324(data_020f18b8, 0x100064, 0);
+        SetVariable(gMissionState, 0x100064, 0);
     }
 }
 
@@ -1007,7 +1007,7 @@ void MapSpecialMountain::func_v5() {
 }
 
 MapSpecialForest2::MapSpecialForest2(Unk02040018E *a) : MapSpecial(a) {
-    if (func_0201c21c(data_020f18b8, 0x100073) > 0) {
+    if (GetVariable(gMissionState, 0x100073) > 0) {
         SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_374, 1);
         mUnk_80 = 2;
     } else {
@@ -1028,7 +1028,7 @@ void MapSpecialForest2::func_v31(s32 a) {
             mUnk_84 = 0;
         }
         SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_374, 1);
-        func_0201c324(data_020f18b8, 0x100073, 1);
+        SetVariable(gMissionState, 0x100073, 1);
     }
 }
 
@@ -1042,7 +1042,7 @@ void MapSpecialForest2::func_v32(s32 a) {
             mUnk_86 = a;
             mUnk_84 = 0;
         }
-        func_0201c324(data_020f18b8, 0x100073, 0);
+        SetVariable(gMissionState, 0x100073, 0);
     }
 }
 
@@ -1087,7 +1087,7 @@ void MapSpecialForest2::func_v5() {
 MapSpecialEnemybaseSensor::MapSpecialEnemybaseSensor(Unk02040018E *a) : MapSpecial(a) {
     s32 i;
     mUnk_80 = -1;
-    if (func_0201c21c(data_020f18b8, 0x1000f) == 2) {
+    if (GetVariable(gMissionState, 0x1000f) == 2) {
         mUnk_84 = 1;
     } else {
         mUnk_84 = 0;
@@ -1212,7 +1212,7 @@ void MapSpecialEnemybaseSensor::func_v4() {
         r6 = (UnkStruct_020346f0 *) func_02058c70(k, mUnk_80);
     }
     if (r6 != 0) {
-        if (func_0201c21c(data_020f18b8, 0x1000f) == 0) {
+        if (GetVariable(gMissionState, 0x1000f) == 0) {
             if (r6->vfunc_4() == 80) {
                 r6 = func_0205c7c8(r6, 79);
             }
@@ -1245,10 +1245,10 @@ void MapSpecialEnemybaseSensor::func_v4() {
                 func_0205c70c(i, mUnk_88[i].mUnk_00);
             }
         }
-        if (func_0201c21c(data_020f18b8, 0x1000f) == 0) {
+        if (GetVariable(gMissionState, 0x1000f) == 0) {
             f0 = 0;
             f1 = 0;
-            Vec3 v = data_020f18ac->mUnk_60dc[data_020f18ac->mUnk_56e4].mUnk_04;
+            Vec3 v = gGameData->mParties[gGameData->mLocalPlayerIndex].mPosition;
             UnkStruct_020346f0 **lp = &mUnk_08->mUnk_19a0;
             s32 j = f0;
             s32 c = v.z;
@@ -1305,7 +1305,7 @@ void MapSpecialEnemybaseSensor::func_v4() {
                 }
             }
             if (f0 != 0 && f1 == 0) {
-                func_0201c324(data_020f18b8, 0x1000f, 1);
+                SetVariable(gMissionState, 0x1000f, 1);
             }
         }
     }
@@ -1340,7 +1340,7 @@ Vec3 MapSpecialSeaTide::func_v22(Vec3 *a) {
 }
 
 MapSpecialSeaTide::MapSpecialSeaTide(Unk02040018E *a) {
-    s32 f = data_020f18b8->mUnk_0c;
+    s32 f = gMissionState->mUnk_0c;
     s32 n = 0;
     enum Unk0205c24cA { Unk0205c24cA_0 } i;
     enum Unk0205c24cA j;
@@ -1392,11 +1392,11 @@ void MapSpecialSeaTide::func_v4() {
     s32 i;
     MapSpecial::func_v4();
     if (mUnk_05 == 0 && mUnk_04 == 0) {
-        s32 n = data_020f18ac->mUnk_56e2;
+        s32 n = gGameData->mPlayerCount;
         i = 0;
         for (; i < n; i++) {
-            Unk02017a30 *party = &data_020f18ac->mUnk_60dc[i];
-            s32 k = func_0205c3f4(&party->mUnk_04);
+            Party *party = &gGameData->mParties[i];
+            s32 k = func_0205c3f4(&party->mPosition);
             if (k != -1) {
                 enum Unk0205c1fcA { Unk0205c1fcA_0 };
                 Unk0205c1fcA t = (Unk0205c1fcA) mUnk_08->mUnk_08;
@@ -1478,7 +1478,7 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
 }
 
 MapSpecialLaplace::MapSpecialLaplace(Unk02040018E *a, s32 b) {
-    if (func_02016ed4(&(*(Unk020f18ac **) &data_020f18ac)->mUnk_60dc[data_020f18ac->mUnk_56e4]) != 3) {
+    if (func_02016ed4(&(*(GameData **) &gGameData)->mParties[gGameData->mLocalPlayerIndex]) != 3) {
         Vec3 w = func_0205032c(a, b);
         w.x += 0x6000;
         func_0205bfa4(a, &w);
@@ -1511,7 +1511,7 @@ MapSpecialZero1::MapSpecialZero1(Unk02040018E *a) : MapSpecial(a) {
 }
 
 static inline BOOL func_0205bd74_inline() {
-    return func_0201c21c(data_020f18b8, 0x100002) > 0;
+    return GetVariable(gMissionState, 0x100002) > 0;
 }
 
 Unk02003260A *MapSpecialZero1::func_v26() {
@@ -1634,15 +1634,15 @@ void MapSpecialScroll::func_0205ba44() {
     Vec3 b = *ComputeScrollPathPosition(mUnk_98);
     Vec3 c;
     Vec3 e;
-    Unk02017a30 *p;
+    Party *p;
     a.x += b.x;
     a.z += b.y;
     mUnk_8c = a.x;
     mUnk_90 = a.y;
     mUnk_94 = a.z;
-    p = &data_020f18ac->mUnk_60dc[data_020f18ac->mUnk_56e4];
-    Vec3 *q = &p->mUnk_04;
-    c.x = p->mUnk_04.x;
+    p = &gGameData->mParties[gGameData->mLocalPlayerIndex];
+    Vec3 *q = &p->mPosition;
+    c.x = p->mPosition.x;
     c.y = q->y;
     c.z = q->z;
     Vec3 d = mUnk_08->mUnk_19ec;

@@ -4,5 +4,5 @@
 #include "main/code_02001afc.h"
 
 Vec3 *func_02044934() {
-    return &data_020f18ac->mUnk_60dc[0].mUnk_04;
+    return &gGameData->mParties[0].mPosition;
 }

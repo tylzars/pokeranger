@@ -1,7 +1,7 @@
 #include "main/code_020194b0.h"
 
-u32 func_020194f4(Unk020194b0 *a) {
-    u32 v = a->mUnk_000;
+u32 func_020194f4(PlayerRecord *a) {
+    u32 v = a->mPlayerKind;
     if (v == 0) {
         return 0xc1;
     }
@@ -11,7 +11,7 @@ u32 func_020194f4(Unk020194b0 *a) {
     return 0;
 }
 
-void Unk020194b0::SetItemFlag(u32 b, u32 c) {
+void PlayerRecord::SetItemFlag(u32 b, u32 c) {
     if (b != 0) {
         b &= 0xffff;
         if (b != 0) {
@@ -20,7 +20,7 @@ void Unk020194b0::SetItemFlag(u32 b, u32 c) {
     }
 }
 
-u32 Unk020194b0::GetItemFlag(u32 b) {
+u32 PlayerRecord::GetItemFlag(u32 b) {
     if (b != 0) {
         b &= 0xffff;
         if (b != 0) {

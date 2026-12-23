@@ -123,7 +123,7 @@ void UnkStruct_02053f40::func_02053c00() {
     s32 z;
     switch (mUnk_a4) {
         case 1: {
-            Unk02017a30 *p = &data_020f18ac->mUnk_60dc[mUnk_a8];
+            Party *p = &gGameData->mParties[mUnk_a8];
             Vec3 *q = &p->mUnk_10;
             x = q->x;
             y = q->y;
@@ -218,7 +218,7 @@ void UnkStruct_02053f40::func_02053b44() {
 }
 
 void UnkStruct_02053f40::func_02053b28(s32 a) {
-    func_02053a64(data_020f18ac->mUnk_56e4, a);
+    func_02053a64(gGameData->mLocalPlayerIndex, a);
 }
 
 void UnkStruct_02053f40::func_02053adc(Vec3 *a, s32 b) {

@@ -62,20 +62,20 @@ ModeSaveCompleteInit::ModeSaveCompleteInit() {
 }
 
 ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
-    Unk020f18ac *d;
-    Unk020f18ac *e;
+    GameData *d;
+    GameData *e;
     func_02098fac(&mUnk_78);
     mUnk_e4 = 0;
-    mUnk_3c = (Unk020f18ac *) ::operator new(0x56e0);
+    mUnk_3c = (GameData *) ::operator new(0x56e0);
     d = mUnk_3c;
-    e = data_020f18ac;
+    e = gGameData;
     *(Unk020fb044B *) d = *(Unk020fb044B *) e;
     *(Unk020fb044C *) &d->mUnk_260c = *(Unk020fb044C *) &e->mUnk_260c;
     DC_FlushRange(&mUnk_3c, 0x56e0);
     func_020202dc(this, 1);
     func_02020294(this, 1);
-    SetRegionRanges(data_020f18bc, 0x4000, 0x8000, 0xc000, 0x10000, 0, 0, 0, 0);
-    func_0201cff4(data_020f18c0);
+    SetRegionRanges(gRegionAllocator, 0x4000, 0x8000, 0xc000, 0x10000, 0, 0, 0, 0);
+    ResetRanges(gRangeAllocator);
 }
 
 ModeSaveComplete::~ModeSaveComplete() {
@@ -170,10 +170,10 @@ s32 Saving::func_v2() {
 }
 
 s32 func_ov009_020facec() {
-    if (data_020f18ac->mUnk_7440 == 0) {
+    if (gGameData->mUnk_7440 == 0) {
         return 0;
     }
-    if (func_0201a62c(data_020f18b0, 0x11000013) <= 1) {
+    if (GetStat(gPlayStats, 0x11000013) <= 1) {
         return 1;
     }
     return 0;
@@ -196,7 +196,7 @@ static inline void func_ov009_020fa558_inline(Unk020fa3a0 *t, s32 a) {
     t->mUnk_00->mUnk_4d = t->mUnk_00->mUnk_4d & ~8;
 }
 
-inline Saving::Saving(Unk020f18ac *a) : mUnk_04(0), mUnk_05(0), mUnk_08(0) {
+inline Saving::Saving(GameData *a) : mUnk_04(0), mUnk_05(0), mUnk_08(0) {
     Unk020fa3a0 *t = &mUnk_0c;
     func_ov009_020fa558_inline(t, 0x012e0003);
     mUnk_10 = a;
@@ -219,12 +219,12 @@ inline SaveDialog0::SaveDialog0(s32 a) : SaveDialog(a) {}
 FactoryBase *ModeSaveComplete::func_v118() {
     func_02098b48(data_020f4754);
     if (mUnk_e4B == 0) {
-        if (func_02015338(data_020f18ac) == 0) {
+        if (func_02015338(gGameData) == 0) {
             mUnk_e4B = new RengerNet();
-            func_0201544c(data_020f18ac, 0x103a);
-            func_02015320(data_020f18ac, 1);
-            Unk020f18ac *s = data_020f18ac;
-            Unk020f18ac *d = mUnk_3c;
+            UnlockDeliveryMission(gGameData, 0x103a);
+            func_02015320(gGameData, 1);
+            GameData *s = gGameData;
+            GameData *d = mUnk_3c;
             *(Unk020fb044B *) d = *(Unk020fb044B *) s;
             *(Unk020fb044C *) &d->mUnk_260c = *(Unk020fb044C *) &s->mUnk_260c;
         } else if (func_ov009_020facec() != 0) {

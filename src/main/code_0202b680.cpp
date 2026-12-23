@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-Unk0201c9c4B *GetBgCharsBlock(Bg *background) {
+RegionBlock *GetBgCharsBlock(Bg *background) {
     return background->mCharsBlock;
 }

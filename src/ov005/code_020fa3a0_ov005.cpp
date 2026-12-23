@@ -378,7 +378,7 @@ s32 func_ov005_020fcac8(NameselectSetString *a, u16 *b) {
                 }
             }
             p = GetKindText(gMessageTextMgr, 21, data_ov005_020fd6c0[a->mUnk_22]);
-            if (data_020f18ac->mUnk_0003 == 1 && a->mUnk_22 == 2) {
+            if (gGameData->mUnk_0003 == 1 && a->mUnk_22 == 2) {
                 for (k = 0; k < data_ov005_020fd760[k]; k++) {
                     p[k + 57] = data_ov005_020fd760[k];
                 }
@@ -522,9 +522,9 @@ ModeNameselectInit::ModeNameselectInit() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     ResetVramHeaps(gTextureVramMgr, 0x20000, 0x10000);
-    func_0201ca90(data_020f18bc, 0, 0, 0x4000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0, 0, 0x4000, 0x8000,
-                  0x8000, 0x10000, 0x10000, 0x18000);
-    func_0201cff4(data_020f18c0);
+    SetRegionRangesEx(gRegionAllocator, 0, 0, 0x4000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0, 0, 0x4000, 0x8000,
+                      0x8000, 0x10000, 0x10000, 0x18000);
+    ResetRanges(gRangeAllocator);
     func_020b1074(1, func_ov005_020fc8d8);
 }
 
@@ -580,7 +580,7 @@ ModeNameselect::ModeNameselect()
     SetBgScreenMap(&mUnk_11c4, mUnk_194 + 0x800);
     InitBg(&mUnk_11c4, 7, 0x8000, 0xc0, 0x400);
     SetupBg(&mUnk_11c4, x, 7, 0, 0);
-    if (data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000 == 0) {
+    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_hero2.dat");
     } else {
         OpenCompressibleFile(&f, "mainmenu/icon_heroine2.dat");
@@ -653,7 +653,7 @@ FactoryBase *ModeNameselect::func_v118() {
     func_0200140c(&data_020f1864->mUnk_00, &c);
     if (d != mUnk_190->func_v6()) {
         if (d == 26) {
-            func_02018058(data_020f18ac);
+            func_02018058(gGameData);
             return data_020f18f8;
         }
         func_ov005_020fbdbc(d);
@@ -816,7 +816,7 @@ void MenuNameselectBase::func_ov005_020fb75c() {
         PrintText(&mUnk_05c4, x);
         DC_FlushRange(mUnk_05c4.mPixels, mUnk_05c4.mPixelsSize);
         u32 *w = mUnk_05c4.mPixels;
-        LoadBG2Char(w, m * 32 + func_0201cf50(GetBgCharsBlock(&mUnk_15f0)), mUnk_05c4.mPixelsSize);
+        LoadBG2Char(w, m * 32 + GetBlockOffset(GetBgCharsBlock(&mUnk_15f0)), mUnk_05c4.mPixelsSize);
         m += 44;
     }
     SetTextBuffer(&mUnk_05c4, 9, 2, mUnk_0044);
@@ -857,11 +857,11 @@ void MenuNameselectBase::func_ov005_020fb75c() {
     SetTextStart(&mUnk_05c4, 2, 0);
     SetTextSpacing(&mUnk_05c4, 0, 3);
     ClearTextBuffer(&mUnk_05c4);
-    PrintText(&mUnk_05c4, (u16 *) &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]] + 1);
+    PrintText(&mUnk_05c4, (u16 *) &gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]] + 1);
     DC_FlushRange(mUnk_05c4.mPixels, mUnk_05c4.mPixelsSize);
     {
         u32 *w = mUnk_05c4.mPixels;
-        LoadBG2Char(w, m * 32 + func_0201cf50(GetBgCharsBlock(&mUnk_15f0)), mUnk_05c4.mPixelsSize);
+        LoadBG2Char(w, m * 32 + GetBlockOffset(GetBgCharsBlock(&mUnk_15f0)), mUnk_05c4.mPixelsSize);
     }
 }
 
@@ -938,7 +938,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     x.z = w.z;
     func_020b144c(&mUnk_10c8.mUnk_10, &x);
     func_020b1468(&y, -0x800, 0x400, 0x400);
-    mUnk_1128 = new NameselectPlayerS(data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000);
+    mUnk_1128 = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind);
     mUnk_1128->mUnk_84 &= ~1;
     SetBillboardPosition(mUnk_1128, &y);
     mUnk_1128->mUnk_2a0.mUnk_0f &= ~1;
@@ -1005,7 +1005,7 @@ s32 MenuNameselectInput::func_v2() {
                 if (mUnk_112e[0] == 0) {
                     u16 *p;
                     s32 i;
-                    if (data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000 == 0) {
+                    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
                         p = GetKindText(gMessageTextMgr, 21, 0xce0011);
                     } else {
                         p = GetKindText(gMessageTextMgr, 21, 0xce0012);
@@ -1017,9 +1017,9 @@ s32 MenuNameselectInput::func_v2() {
                 }
                 s32 j;
                 u16 *q = mUnk_112e;
-                Unk020194b0 *e = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]];
+                PlayerRecord *e = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]];
                 for (j = 0; j < 16; j++) {
-                    (&e->mUnk_002)[j] = *q++;
+                    (&e->mName)[j] = *q++;
                 }
                 e->mUnk_004[14] = 0;
                 func_ov005_020fd08c(mUnk_1128, 2);
@@ -1109,7 +1109,7 @@ void MenuNameselectInput::func_ov005_020fadd4(s32 a) {
     SetBgScreenMap(&mUnk_1074, pad_0042 + 0x800);
     InitBg(&mUnk_1074, 3, 0x8000, 128, 0x400);
     SetupBg(&mUnk_1074, q, 3, 0, 0);
-    if (data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000 == 1) {
+    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 1) {
         s32 t = (s32) q->mPalette->mData;
         QueueCallThreeArgs(gCallQueue, 54, t + 32, (*GetBgPaletteBlock(&mUnk_1074))->mStart, 32);
     }
@@ -1140,7 +1140,7 @@ MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
     x.y = w.y;
     x.z = w.z;
     func_020b144c(&mUnk_1110.mUnk_10, &x);
-    mUnk_1170 = new NameselectPlayer(data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000);
+    mUnk_1170 = new NameselectPlayer(gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind);
     func_020b1468(&y, 0, -0x3e0, 0x400);
     SetBillboardPosition(mUnk_1170, &y);
     func_020202dc(this, 10);

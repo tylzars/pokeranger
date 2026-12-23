@@ -10,7 +10,7 @@ class ModeField;
 struct Unk02003260A;
 struct Unk020fb90c;
 struct Unk02056854B;
-struct Unk0201c78c;
+struct MissionState;
 class UnkStruct_02007bc4;
 class UnkStruct_020346f0;
 
@@ -197,10 +197,10 @@ public:
 #include "main/code_0201f150.h"
 #include "main/code_02092d04.h"
 
-struct Unk02014c24;
+struct SaveData;
 struct Unk0210b130A;
 class Unk02040018E;
-struct Unk020f18ac;
+struct GameData;
 class MapSnatch;
 
 struct Unk020af558A;
@@ -574,7 +574,7 @@ struct Unk020fb90c {
     /* 5e4 */ s32 mUnk_5e4;
     union {
         /* 5e8 */ void *mUnk_5e8;
-        /* 5e8 */ Unk020f18ac *mUnk_5e8B;
+        /* 5e8 */ GameData *mUnk_5e8B;
     };
     /* 5ec */ s32 mUnk_5ec;
     /* 5f0 */ u8 mUnk_5f0;
@@ -618,9 +618,9 @@ struct Unk020fb90c {
     /* 644 */ s32 mUnk_644;
     /* 648 */ u32 mUnk_648;
     /* 64c */ s32 mUnk_64c;
-    /* 650 */ Unk020f18ac *mUnk_650;
+    /* 650 */ GameData *mUnk_650;
     union {
-        /* 654 */ Unk02014c24 *mUnk_654;
+        /* 654 */ SaveData *mUnk_654;
         /* 654 */ Unk0210b130A *mUnk_654B;
     };
     /* 658 */ u8 pad_658[0x4];
@@ -758,9 +758,9 @@ void func_ov002_02108b70(s32 a, Vec3 *b);
 void func_ov002_02108bc0(s32 a);
 
 class MapMgr;
-struct Unk02017a30;
-struct Unk020194b0;
-struct Unk0201a5c8;
+struct Party;
+struct PlayerRecord;
+struct PlayStats;
 class Unk020519ccF;
 class Unk020519ccG;
 class Unk020519ccH;
@@ -780,16 +780,16 @@ void func_ov002_02106038(Unk02003260C *a, u8 b);
 MenuMgr *func_ov002_02106044();
 MapMgr *func_ov002_02106050();
 Unk020f18b4 *func_ov002_02106114();
-Unk0201c78c *func_ov002_02106120();
-Unk0201a5c8 *func_ov002_0210614c();
+MissionState *func_ov002_02106120();
+PlayStats *func_ov002_0210614c();
 Unk020f4fbc *func_ov002_02106158();
 void func_ov002_021061d0(Unk02003260A *a, u8 b);
-Unk02017a30 *func_ov002_021061dc(Unk02017a30 *a, s32 b);
-Unk02017a30 *func_ov002_021061e8(Unk020f18ac *a);
-u16 func_ov002_021061f4(Unk020f18ac *a, s32 b);
+Party *func_ov002_021061dc(Party *a, s32 b);
+Party *func_ov002_021061e8(GameData *a);
+u16 func_ov002_021061f4(GameData *a, s32 b);
 UnkStruct_020f1878 *func_ov002_02106204();
-Unk020194b0 *func_ov002_02106210(Unk020f18ac *a, s32 b);
-Unk020f18ac *func_ov002_02106230();
+PlayerRecord *func_ov002_02106210(GameData *a, s32 b);
+GameData *func_ov002_02106230();
 void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b);
 
 s32 func_ov002_0210a5e8(s32 a, Unk020346f0D *b, Unk02003260A *c);
@@ -807,7 +807,7 @@ s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a);
 #include "main/code_020697bc.h"
 #include "main/code_02064648.h"
 
-struct Unk0201c78c;
+struct MissionState;
 struct Unk020fb90cC;
 struct Unk02056854B;
 
@@ -859,9 +859,9 @@ struct Unk0210b9d8I : public Unk02003260G {
     }
 };
 
-struct Unk0210b9d8G : public Unk020f1898 {
+struct Unk0210b9d8G : public PlayerData {
     Unk0210b9d8G() {
-        func_020147d4(this);
+        LoadPlayerData(this);
     }
     ~Unk0210b9d8G() {
         func_020147b4((Unk020147b4A *) this);
@@ -987,7 +987,7 @@ public:
     virtual void func_v95(s32 a, s32 b);
     virtual s32 func_v96(s32 b, s32 c);
     virtual s32 func_v97();
-    virtual void func_v98(Unk02014c24 *b);
+    virtual void func_v98(SaveData *b);
     virtual void func_v99(s32 a);
     virtual void func_v100(s32 a);
     virtual void func_v101(u8 a);
@@ -1040,7 +1040,7 @@ public:
     void func_ov002_0210b4c0();
     void func_ov002_0210b4f8();
     void func_ov002_0210b530();
-    void func_ov002_0210b55c(Unk02014c24 *b);
+    void func_ov002_0210b55c(SaveData *b);
     void func_ov002_0210b598();
     void func_ov002_0210b7a8(s32 b);
     void func_ov002_0210b854(s32 b, s32 c);
@@ -1061,7 +1061,7 @@ public:
     s32 func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d);
 
     /* 00c8 */ DataFileCache mUnk_00c8;
-    /* 00d0 */ Unk0201c78c *mUnk_00d0;
+    /* 00d0 */ MissionState *mUnk_00d0;
     /* 00d4 */ Unk0210b9d8G mUnk_00d4;
     /* 00e4 */ Unk0210b9d8H mUnk_00e4;
     /* 00f4 */ u8 pad_00f4[0x7f0];
@@ -1099,7 +1099,7 @@ public:
     /* b9a7 */ u8 mUnk_b9a7;
     /* b9a8 */ HeapBlock **mUnk_b9a8;
     /* b9ac */ void *mUnk_b9ac;
-    /* b9b0 */ Unk02014c24 *mUnk_b9b0;
+    /* b9b0 */ SaveData *mUnk_b9b0;
     /* b9b4 */ s32 mUnk_b9b4;
     /* b9b8 */ UnkStruct_02047104 mUnk_b9b8[1];
     /* bf90 */ s32 mUnk_bf90;

@@ -161,7 +161,7 @@ int UnkStruct_020346f0::func_0203b740(int e) {
     s32 c;
     Vec3 *p;
     Vec3 *q;
-    if (data_020f18ac->mUnk_7468 != 0 || mUnk_464 != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
+    if (gGameData->mUnk_7468 != 0 || mUnk_464 != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
         if (mUnk_623 != 0 || vfunc_76()->y <= 0) {
             if (mState != 1) {
                 func_0203fe8c();

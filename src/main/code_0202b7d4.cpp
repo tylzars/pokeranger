@@ -15,14 +15,14 @@ void SetupBgPalette(Bg *background) {
             size = background->mDesc->mPalette->mSize;
         }
         if ((flags & BG_FLAG_PALETTE_SIZE_SET) == 0 && background->mPaletteBlock != NULL && setSize != size) {
-            func_0201cf54(data_020f18c0, background->mPaletteBlock);
+            FreeRangeBlock(gRangeAllocator, background->mPaletteBlock);
             background->mPaletteBlock = NULL;
         }
         if (background->mPaletteBlock == NULL) {
             if ((background->mFlags & BG_FLAG_SUB_SCREEN) != 0 || background->mBgNumber >= BG_SUB_BASE) {
-                background->mPaletteBlock = func_0201cf80(data_020f18c0, size, 0);
+                background->mPaletteBlock = AllocInRange(gRangeAllocator, size, 0);
             } else {
-                background->mPaletteBlock = func_0201cf80(data_020f18c0, size, 1);
+                background->mPaletteBlock = AllocInRange(gRangeAllocator, size, 1);
             }
         }
         background->mPaletteSize = size;

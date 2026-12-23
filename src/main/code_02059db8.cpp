@@ -59,23 +59,23 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Unk02040
     thirdMet = FALSE;
     secondMet = FALSE;
     firstMet = FALSE;
-    if (data_020f18b8 != NULL) {
-        if (func_0201c184(data_020f18b8, &spawn->mFirstCondition) != 0) {
+    if (gMissionState != NULL) {
+        if (CheckCondition(gMissionState, &spawn->mFirstCondition) != 0) {
             firstMet = TRUE;
         }
     }
     if (firstMet != 0) {
-        if (func_0201c184(data_020f18b8, &slot->mCharacterSpawn->mSecondCondition) != 0) {
+        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mSecondCondition) != 0) {
             secondMet = TRUE;
         }
     }
     if (secondMet != 0) {
-        if (func_0201c184(data_020f18b8, &slot->mCharacterSpawn->mThirdCondition) != 0) {
+        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mThirdCondition) != 0) {
             thirdMet = TRUE;
         }
     }
     if (thirdMet != 0) {
-        if (func_0201c184(data_020f18b8, &slot->mCharacterSpawn->mFourthCondition) != 0) {
+        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFourthCondition) != 0) {
             fourthMet = TRUE;
         }
     }
@@ -144,7 +144,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Unk02040
         if (slot->mCharacterSpawn->mUnk_08 != 0) {
             object->mUnk_478 = slot->mCharacterSpawn->mUnk_08;
         }
-        scriptId = func_0201ad40(data_020f18b4, object);
+        scriptId = func_0201ad40(gMissionData, object);
         if (scriptId == 0) {
             scriptId = slot->mCharacterSpawn->mScriptId;
         }

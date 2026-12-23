@@ -57,17 +57,17 @@ static inline s32 func_020147d4_inline2(FSFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-s32 func_02015c08(Unk02017a30 *a) {
+s32 func_02015c08(Party *party) {
     enum Unk02015c08A { Unk02015c08A_0 };
-    Vec3 v = a->mUnk_04;
-    s32 n = a->mUnk_20;
+    Vec3 origin = party->mPosition;
+    s32 count = party->mMemberCount;
     s32 i = 1;
-    Unk02015c08A v1 = (Unk02015c08A) v.x;
-    Unk02015c08A v2 = (Unk02015c08A) v.y;
-    Unk02015c08A v3 = (Unk02015c08A) v.z;
-    for (; i < n; i++) {
-        if (a->mUnk_24[i].mUnk_31 == 0) {
-            UnkStruct_02007bc4 *o = func_02017b74(a, i);
+    Unk02015c08A v1 = (Unk02015c08A) origin.x;
+    Unk02015c08A v2 = (Unk02015c08A) origin.y;
+    Unk02015c08A v3 = (Unk02015c08A) origin.z;
+    for (; i < count; i++) {
+        if (party->mMembers[i].mRecalled == 0) {
+            UnkStruct_02007bc4 *o = GetMemberCharacter(party, i);
             if (o != 0) {
                 Vec3 w;
                 Vec3 q;
@@ -82,25 +82,25 @@ s32 func_02015c08(Unk02017a30 *a) {
                 func_020b141c(&w, &q);
                 if (func_020b126c(&w) >= 0x1000) {
                     if (o->mUnk_464 == 0) {
-                        return 1;
+                        return TRUE;
                     }
                     if (o->vfunc_b0() == 0) {
-                        return 0;
+                        return FALSE;
                     }
                 }
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
-void func_02015b70(Unk02017a30 *a, s32 b) {
+void RecallFollowers(Party *party, s32 plainOnly) {
     u32 i;
-    if (b != 0) {
-        for (i = 1; i < a->mUnk_20; i++) {
+    if (plainOnly != 0) {
+        for (i = 1; i < party->mMemberCount; i++) {
             s32 r = 0;
             u32 k = i * 0x68;
-            u8 *e = (u8 *) a + k;
+            u8 *e = (u8 *) party + k;
             s32 s = *(s32 *) (e + 0x24);
             if (s == 1 && *(u16 *) (e + 0x32) == 0xff00) {
                 r = 1;
@@ -115,31 +115,31 @@ void func_02015b70(Unk02017a30 *a, s32 b) {
                 s = 0;
             }
             if (s != 0) {
-                func_02017ce8((Unk02017a30B *) ((u8 *) a + 0x24 + k));
+                func_02017ce8((PartyMember *) ((u8 *) party + 0x24 + k));
             }
         }
     } else {
-        for (i = 1; i < a->mUnk_20; i++) {
-            func_02017ce8(&a->mUnk_24[i]);
+        for (i = 1; i < party->mMemberCount; i++) {
+            func_02017ce8(&party->mMembers[i]);
         }
     }
 }
 
-void func_02015a90(Unk02017a30 *a, s32 b) {
-    Vec3 v = a->mUnk_04;
+void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
+    Vec3 target = party->mPosition;
     u32 i;
-    if (b != 0) {
-        for (i = 1; i < a->mUnk_20; i++) {
-            if (a->mUnk_24[i].mUnk_31 == 0) {
-                UnkStruct_02007bc4 *o = func_02017b74(a, i);
+    if (paceByDistance != 0) {
+        for (i = 1; i < party->mMemberCount; i++) {
+            if (party->mMembers[i].mRecalled == 0) {
+                UnkStruct_02007bc4 *o = GetMemberCharacter(party, i);
                 if (o != 0) {
                     Vec3 w;
                     Vec3 q;
                     Vec3 *p;
                     s32 t;
-                    w.x = v.x;
-                    w.y = v.y;
-                    w.z = v.z;
+                    w.x = target.x;
+                    w.y = target.y;
+                    w.z = target.z;
                     p = o->vfunc_130();
                     q.x = p->x;
                     q.y = p->y;
@@ -151,116 +151,117 @@ void func_02015a90(Unk02017a30 *a, s32 b) {
                     } else {
                         t = func_020b126c(&w) / 30;
                     }
-                    func_02002a50(data_020f1884, o, &v, t);
+                    func_02002a50(data_020f1884, o, &target, t);
                 }
             }
         }
     } else {
-        for (i = 1; i < a->mUnk_20; i++) {
-            if (a->mUnk_24[i].mUnk_31 == 0) {
-                UnkStruct_02007bc4 *o = func_02017b74(a, i);
+        for (i = 1; i < party->mMemberCount; i++) {
+            if (party->mMembers[i].mRecalled == 0) {
+                UnkStruct_02007bc4 *o = GetMemberCharacter(party, i);
                 if (o != 0) {
-                    func_02002af4(data_020f1884, o, &v);
+                    func_02002af4(data_020f1884, o, &target);
                 }
             }
         }
     }
 }
 
-void func_02015a0c(Unk02017a30 *a) {
-    s32 f = 0;
-    Vec3 v;
+void ReturnRecalledFollowers(Party *party) {
+    s32 anyReturned = 0;
+    Vec3 leaderPos;
     u32 i;
-    UnkStruct_02007bc4 *o = func_02017b74(a, 0);
+    UnkStruct_02007bc4 *leader = GetMemberCharacter(party, 0);
     Vec3 *p;
-    if (o != 0) {
-        p = o->vfunc_130();
-        v.x = p->x;
-        v.y = p->y;
-        v.z = p->z;
+    if (leader != 0) {
+        p = leader->vfunc_130();
+        leaderPos.x = p->x;
+        leaderPos.y = p->y;
+        leaderPos.z = p->z;
     } else {
-        p = &a->mUnk_04;
-        v.x = p->x;
-        v.y = p->y;
-        v.z = p->z;
+        p = &party->mPosition;
+        leaderPos.x = p->x;
+        leaderPos.y = p->y;
+        leaderPos.z = p->z;
     }
-    for (i = 1; i < a->mUnk_20; i++) {
-        if (a->mUnk_24[i].mUnk_31 != 0) {
-            func_02017c34(&a->mUnk_24[i], &v);
-            f = 1;
+    for (i = 1; i < party->mMemberCount; i++) {
+        if (party->mMembers[i].mRecalled != 0) {
+            func_02017c34(&party->mMembers[i], &leaderPos);
+            anyReturned = 1;
         }
     }
-    if (f != 0) {
-        func_0201665c(a);
-        a->mUnk_9e8 = 600;
+    if (anyReturned != 0) {
+        ResetTrail(party);
+        party->mStillFrames = 600;
     }
 }
 
-void func_0201592c(Unk02017a30 *a) {
-    s32 n = a->mUnk_20;
-    if (n > 0) {
+void UpdateParty(Party *party) {
+    s32 count = party->mMemberCount;
+    if (count > 0) {
         s32 i;
         s32 x;
         s32 y;
         s32 z;
-        s32 u;
-        s32 v;
-        s32 w;
+        s32 cellX;
+        s32 cellY;
+        s32 cellZ;
         Vec3 *p;
-        Unk02017a30C *e;
-        func_02015cb4(a);
-        for (i = 0; i < n; i++) {
-            func_02017e9c(&a->mUnk_24[i]);
+        TrailPoint *e;
+        UpdateFollowSpacing(party);
+        for (i = 0; i < count; i++) {
+            func_02017e9c(&party->mMembers[i]);
         }
-        if (func_02016740(a) < 1) {
-            p = &a->mUnk_04;
+        if (GetTrailLength(party) < 1) {
+            p = &party->mPosition;
             x = p->x;
             y = p->y;
             z = p->z;
         } else {
             s32 k;
             i = 0;
-            if (func_02016740(a) <= 0) {
-                i = func_02016740(a) - 1;
+            if (GetTrailLength(party) <= 0) {
+                i = GetTrailLength(party) - 1;
             }
-            k = a->mUnk_9f8 - i;
+            k = party->mTrailHeadIndex - i;
             if (k < 0) {
                 k += 64;
             }
-            e = &a->mUnk_a00[k];
-            p = &e->mUnk_0c;
+            e = &party->mTrail[k];
+            p = &e->mPosition;
             x = p->x;
             y = p->y;
             z = p->z;
         }
-        u = x >> 9;
-        v = y >> 9;
-        w = z >> 9;
-        if (u != a->mUnk_9ec || v != a->mUnk_9f0 || w != a->mUnk_9f4) {
-            a->mUnk_9ec = u;
-            a->mUnk_9f0 = v;
-            a->mUnk_9f4 = w;
-            a->mUnk_9e8 = 0;
+        cellX = x >> 9;
+        cellY = y >> 9;
+        cellZ = z >> 9;
+        if (cellX != party->mUnk_9ec || cellY != party->mUnk_9f0 || cellZ != party->mUnk_9f4) {
+            party->mUnk_9ec = cellX;
+            party->mUnk_9f0 = cellY;
+            party->mUnk_9f4 = cellZ;
+            party->mStillFrames = 0;
         } else {
-            a->mUnk_9e8++;
+            party->mStillFrames++;
         }
-        a->mUnk_9e4++;
-        func_02015d6c(a);
+        party->mUnk_9e4++;
+        UpdateTrailTargets(party);
     }
 }
 
-void func_02015834(Unk02017a30 *a) {
-    Unk020f18ac *g = data_020f18ac;
-    func_02070884(data_020f4724, (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9e4);
-    g = data_020f18ac;
-    func_02070878(data_020f4724, (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9ec);
-    if (func_02017a04(a) != -1) {
-        g = data_020f18ac;
-        func_0207082c(data_020f4724, (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9dc);
-        g = data_020f18ac;
-        func_02070820(data_020f4724, (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9dd);
-        g = data_020f18ac;
-        func_02070814(data_020f4724, (g->mUnk_56ec + g->mUnk_56e6[a->mUnk_00])->mUnk_9e1);
+void SetMenuStatus(Party *party) {
+    GameData *game = gGameData;
+    func_02070884(data_020f4724, (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mHp);
+    game = gGameData;
+    func_02070878(data_020f4724, (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mHpMax);
+    if (FindPartnerIndex(party) != -1) {
+        game = gGameData;
+        func_0207082c(data_020f4724, (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mPartnerGauge);
+        game = gGameData;
+        func_02070820(data_020f4724,
+                      (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mPartnerGaugeFraction);
+        game = gGameData;
+        func_02070814(data_020f4724, (game->mPlayerRecords + game->mUnk_56e6[party->mPlayerIndex])->mPartnerGaugeMax);
     } else {
         func_0207082c(data_020f4724, 0);
         func_02070820(data_020f4724, 0);
@@ -268,84 +269,84 @@ void func_02015834(Unk02017a30 *a) {
     }
 }
 
-void ModeBase::func_v98(Unk02014c24 *b) {}
+void ModeBase::func_v98(SaveData *b) {}
 
-void ModeMgr::func_v98(Unk02014c24 *b) {
+void ModeMgr::func_v98(SaveData *b) {
     if (mUnk_00064 != 0) {
         mUnk_00064->func_v98(b);
     }
 }
 
-void func_020157b4(Unk020f18ac *a, Unk02014c24 *b) {
-    MI_CpuFill8(b, 0, 0x30d4);
-    func_02019e10(b);
-    data_020f18c8->vfunc_98(b);
-    func_020184c8(a->mUnk_60dc, b);
-    func_02019960(a->mUnk_56ec, b);
-    func_0201a6cc(data_020f18b0, b);
+void BuildSaveData(GameData *game, SaveData *save) {
+    MI_CpuFill8(save, 0, 0x30d4);
+    InitSaveData(save);
+    data_020f18c8->vfunc_98(save);
+    SaveParty(game->mParties, save);
+    SavePlayerRecord(game->mPlayerRecords, save);
+    func_0201a6cc(gPlayStats, save);
 }
 
-void func_0201579c(Unk020f18ac *a, Unk020f18ac *b) {
-    MI_CpuCopy8(a, b, 0x260c);
-    b->mUnk_0004 = func_02000ec0();
+void func_0201579c(GameData *game, GameData *destination) {
+    MI_CpuCopy8(game, destination, 0x260c);
+    destination->mUnk_0004 = func_02000ec0();
 }
 
-void func_02015730(Unk020f18ac *a, Unk020f18ac *b) {
-    a->mUnk_0000 = b->mUnk_0000;
-    a->mUnk_0001 = b->mUnk_0001;
-    a->mUnk_0002 = b->mUnk_0002;
-    a->mUnk_0003 = b->mUnk_0003;
-    a->mUnk_0004 = b->mUnk_0004;
-    a->mUnk_0008 = b->mUnk_0008;
-    a->mUnk_0009 = b->mUnk_0009;
-    a->mUnk_000a = b->mUnk_000a;
-    a->mUnk_000c = b->mUnk_000c;
-    a->mUnk_000d = b->mUnk_000d;
-    a->mUnk_000e = b->mUnk_000e;
-    a->mUnk_000f = b->mUnk_000f;
-    a->mUnk_0010 = b->mUnk_0010;
-    a->mUnk_0014 = b->mUnk_0014;
-    a->mUnk_0018 = b->mUnk_0018;
-    func_02019ff8();
-    func_0201a7d8(data_020f18b4);
+void SetCommonData(GameData *game, GameData *source) {
+    game->mUnk_0000 = source->mUnk_0000;
+    game->mUnk_0001 = source->mUnk_0001;
+    game->mUnk_0002 = source->mUnk_0002;
+    game->mUnk_0003 = source->mUnk_0003;
+    game->mUnk_0004 = source->mUnk_0004;
+    game->mUnk_0008 = source->mUnk_0008;
+    game->mUnk_0009 = source->mUnk_0009;
+    game->mDeliveryFlags = source->mDeliveryFlags;
+    game->mUnk_000c = source->mUnk_000c;
+    game->mUnk_000d = source->mUnk_000d;
+    game->mUnk_000e = source->mUnk_000e;
+    game->mUnk_000f = source->mUnk_000f;
+    game->mUnk_0010 = source->mUnk_0010;
+    game->mUnk_0014 = source->mUnk_0014;
+    game->mDeliveryMissions = source->mDeliveryMissions;
+    LoadDeliveryMissions();
+    func_0201a7d8(gMissionData);
 }
 
-s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
-    u8 *p = (u8 *) b + b->mUnk_10;
-    u32 n = b->mUnk_14;
-    TextFile *q = (TextFile *) ((u8 *) b + b->mUnk_18);
+s32 RegisterDeliveryMission(GameData *game, Unk020155c8 *file) {
+    u8 *p = (u8 *) file + file->mUnk_10;
+    u32 n = file->mUnk_14;
+    TextFile *q = (TextFile *) ((u8 *) file + file->mUnk_18);
     DataFile d;
-    Unk020f18acC *v1;
-    Unk020f18acC *e;
+    DeliveryMission *v1;
+    DeliveryMission *entry;
     char v2[12];
     u16 *r;
     u16 *s;
-    s32 k;
+    s32 number;
     u32 i;
-    s32 f;
+    s32 wasUsed;
     ClearDataFile(&d);
     LoadDataFileData(&d, p, n);
-    v1 = (Unk020f18acC *) FindDataFileEntry(&d, data_020e5210);
+    v1 = (DeliveryMission *) FindDataFileEntry(&d, gScenarioSectionName);
     func_020d59ac(v2, func_020d579c((char *) v1, 0x30));
-    k = 0;
+    number = 0;
     for (i = 0; i < 10; i++) {
         s32 c = (s8) v2[i];
         if (c < 48 || c > 57) {
             break;
         }
-        k = k * 10 + (c - 48);
+        number = number * 10 + (c - 48);
     }
-    if (k - 1 >= 0 && k - 1 < 7) {
-        e = &a->mUnk_0018.mUnk_00[k - 1];
-        if (e->mUnk_000 != 0) {
-            f = 1;
+    if (number - 1 >= 0 && number - 1 < 7) {
+        entry = &game->mDeliveryMissions.mUnk_00[number - 1];
+        if (entry->mUnk_000 != 0) {
+            wasUsed = 1;
         } else {
-            f = 0;
+            wasUsed = 0;
         }
-        MI_CpuCopy8(v1, e, 100);
-        r = e->mUnk_06c;
+        MI_CpuCopy8(v1, entry, 100);
+        r = entry->mUnk_06c;
         if (v1->mUnk_050 != 0) {
-            e->mUnk_064 = r - e->mUnk_06c;
+            entry->mUnk_064 = r - entry->mUnk_06c;
             s = GetTextFileEntry(gMessageTextMgr, q, v1->mUnk_050);
             while (1) {
                 *r = *s;
@@ -357,10 +358,10 @@ s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
             }
             r++;
         } else {
-            e->mUnk_064 = 0;
+            entry->mUnk_064 = 0;
         }
         if (v1->mUnk_054 != 0) {
-            e->mUnk_066 = r - e->mUnk_06c;
+            entry->mUnk_066 = r - entry->mUnk_06c;
             s = GetTextFileEntry(gMessageTextMgr, q, v1->mUnk_054);
             while (1) {
                 *r = *s;
@@ -372,10 +373,10 @@ s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
             }
             r++;
         } else {
-            e->mUnk_066 = 0;
+            entry->mUnk_066 = 0;
         }
         if (v1->mUnk_060 != 0) {
-            e->mUnk_068 = r - e->mUnk_06c;
+            entry->mUnk_068 = r - entry->mUnk_06c;
             s = GetTextFileEntry(gMessageTextMgr, q, v1->mUnk_060);
             while (1) {
                 *r = *s;
@@ -387,168 +388,168 @@ s32 func_020155c8(Unk020f18ac *a, Unk020155c8 *b) {
             }
             r++;
         } else {
-            e->mUnk_068 = 0;
+            entry->mUnk_068 = 0;
         }
-        if (f == 0) {
-            func_020154bc(a, k + 0x1038, 1);
+        if (wasUsed == 0) {
+            SetDeliveryMissionNew(game, number + 0x1038, 1);
         }
     }
-    return k - 1;
+    return number - 1;
 }
 
-void Unk020f18ac::func_02015588(s32 b) {
-    s32 r = 0;
-    if (b < 0x1039) {
-    } else if (b <= 0x103f) {
-        r = 1;
+void GameData::ClearDeliveryMission(s32 missionId) {
+    s32 isDelivery = 0;
+    if (missionId < DELIVERY_MISSION_FIRST_ID) {
+    } else if (missionId <= DELIVERY_MISSION_LAST_ID) {
+        isDelivery = 1;
     }
-    if (r != 0) {
-        s32 d = b - 0x1039;
-        if (d < 7) {
-            MI_CpuFill8(&mUnk_0018.mUnk_00[d], 0, 0x56c);
+    if (isDelivery != 0) {
+        s32 slot = missionId - DELIVERY_MISSION_FIRST_ID;
+        if (slot < 7) {
+            MI_CpuFill8(&mDeliveryMissions.mUnk_00[slot], 0, 0x56c);
         }
     }
 }
 
-s32 func_02015550(Unk020f18ac *a, s32 b) {
-    s32 r = 0;
-    if (b < 0x1039) {
-    } else if (b <= 0x103f) {
-        r = 1;
+s32 IsDeliveryMissionUnlocked(GameData *game, s32 missionId) {
+    s32 isDelivery = 0;
+    if (missionId < DELIVERY_MISSION_FIRST_ID) {
+    } else if (missionId <= DELIVERY_MISSION_LAST_ID) {
+        isDelivery = 1;
     }
-    if (r != 0) {
-        if (b == 0x1039) {
-            return func_02015244(a);
+    if (isDelivery != 0) {
+        if (missionId == DELIVERY_MISSION_FIRST_ID) {
+            return func_02015244(game);
         }
-        return func_02015480(a, b);
+        return HasDeliveryUnlockBit(game, missionId);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02015500(Unk020f18ac *a, s32 b) {
-    if (func_02015550(a, b) == 0) {
-        return 0;
+s32 IsDeliveryMissionNew(GameData *game, s32 missionId) {
+    if (IsDeliveryMissionUnlocked(game, missionId) == 0) {
+        return FALSE;
     }
-    s32 r = 0;
-    if (b < 0x1039) {
-    } else if (b <= 0x103f) {
-        r = 1;
+    s32 isDelivery = 0;
+    if (missionId < DELIVERY_MISSION_FIRST_ID) {
+    } else if (missionId <= DELIVERY_MISSION_LAST_ID) {
+        isDelivery = 1;
     }
-    if (r != 0) {
-        s32 d = b - 0x1039;
-        if (d < 7) {
-            if ((a->mUnk_000a & (1 << d)) > 0) {
-                return 1;
+    if (isDelivery != 0) {
+        s32 slot = missionId - DELIVERY_MISSION_FIRST_ID;
+        if (slot < 7) {
+            if ((game->mDeliveryFlags & (1 << slot)) > 0) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020154bc(Unk020f18ac *a, s32 b, s32 c) {
-    s32 r = 0;
-    if (b < 0x1039) {
-    } else if (b <= 0x103f) {
-        r = 1;
+void SetDeliveryMissionNew(GameData *game, s32 missionId, s32 isNew) {
+    s32 isDelivery = 0;
+    if (missionId < DELIVERY_MISSION_FIRST_ID) {
+    } else if (missionId <= DELIVERY_MISSION_LAST_ID) {
+        isDelivery = 1;
     }
-    if (r != 0) {
-        s32 d = b - 0x1039;
-        if (d < 7) {
-            if (c != 0) {
-                a->mUnk_000a |= 1 << d;
+    if (isDelivery != 0) {
+        s32 slot = missionId - DELIVERY_MISSION_FIRST_ID;
+        if (slot < 7) {
+            if (isNew != 0) {
+                game->mDeliveryFlags |= 1 << slot;
             } else {
-                a->mUnk_000a &= ~(1 << d);
+                game->mDeliveryFlags &= ~(1 << slot);
             }
         }
     }
 }
 
-s32 func_02015480(Unk020f18ac *a, s32 b) {
-    s32 r = 0;
-    if (b < 0x1039) {
-    } else if (b <= 0x103f) {
-        r = 1;
+s32 HasDeliveryUnlockBit(GameData *game, s32 missionId) {
+    s32 isDelivery = 0;
+    if (missionId < DELIVERY_MISSION_FIRST_ID) {
+    } else if (missionId <= DELIVERY_MISSION_LAST_ID) {
+        isDelivery = 1;
     }
-    if (r != 0) {
-        s32 d = b - 0x1039;
-        if (d < 7) {
-            if ((a->mUnk_000a & (1 << (d + 8))) > 0) {
-                return 1;
+    if (isDelivery != 0) {
+        s32 slot = missionId - DELIVERY_MISSION_FIRST_ID;
+        if (slot < 7) {
+            if ((game->mDeliveryFlags & (1 << (slot + 8))) > 0) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0201544c(Unk020f18ac *a, s32 b) {
-    s32 r = 0;
-    if (b < 0x1039) {
-    } else if (b <= 0x103f) {
-        r = 1;
+void UnlockDeliveryMission(GameData *game, s32 missionId) {
+    s32 isDelivery = 0;
+    if (missionId < DELIVERY_MISSION_FIRST_ID) {
+    } else if (missionId <= DELIVERY_MISSION_LAST_ID) {
+        isDelivery = 1;
     }
-    if (r != 0) {
-        s32 d = b - 0x1039;
-        if (d < 7) {
-            a->mUnk_000a |= 1 << (d + 8);
+    if (isDelivery != 0) {
+        s32 slot = missionId - DELIVERY_MISSION_FIRST_ID;
+        if (slot < 7) {
+            game->mDeliveryFlags |= 1 << (slot + 8);
         }
     }
 }
 
-u16 *func_02015408(Unk020f18ac *a, s32 b) {
+u16 *func_02015408(GameData *a, s32 b) {
     s32 d;
-    if (func_02015550(a, b) == 0) {
+    if (IsDeliveryMissionUnlocked(a, b) == 0) {
+        return NULL;
+    }
+    d = b - DELIVERY_MISSION_FIRST_ID;
+    if (d < 0 || d >= 7) {
+        return NULL;
+    }
+    return &a->mDeliveryMissions.mUnk_00[d].mUnk_06c[a->mDeliveryMissions.mUnk_00[d].mUnk_064];
+}
+
+u16 *func_020153c4(GameData *a, s32 b) {
+    s32 d;
+    if (IsDeliveryMissionUnlocked(a, b) == 0) {
+        return NULL;
+    }
+    d = b - DELIVERY_MISSION_FIRST_ID;
+    if (d < 0 || d >= 7) {
+        return NULL;
+    }
+    return &a->mDeliveryMissions.mUnk_00[d].mUnk_06c[a->mDeliveryMissions.mUnk_00[d].mUnk_066];
+}
+
+u16 *func_02015380(GameData *a, s32 b) {
+    s32 d;
+    if (IsDeliveryMissionUnlocked(a, b) == 0) {
+        return NULL;
+    }
+    d = b - DELIVERY_MISSION_FIRST_ID;
+    if (d < 0 || d >= 7) {
+        return NULL;
+    }
+    return &a->mDeliveryMissions.mUnk_00[d].mUnk_06c[a->mDeliveryMissions.mUnk_00[d].mUnk_068];
+}
+
+u32 func_02015348(GameData *a, s32 b) {
+    s32 d;
+    if (IsDeliveryMissionUnlocked(a, b) == 0) {
         return 0;
     }
-    d = b - 0x1039;
+    d = b - DELIVERY_MISSION_FIRST_ID;
     if (d < 0 || d >= 7) {
         return 0;
     }
-    return &a->mUnk_0018.mUnk_00[d].mUnk_06c[a->mUnk_0018.mUnk_00[d].mUnk_064];
+    return a->mDeliveryMissions.mUnk_00[d].mUnk_058;
 }
 
-u16 *func_020153c4(Unk020f18ac *a, s32 b) {
-    s32 d;
-    if (func_02015550(a, b) == 0) {
-        return 0;
-    }
-    d = b - 0x1039;
-    if (d < 0 || d >= 7) {
-        return 0;
-    }
-    return &a->mUnk_0018.mUnk_00[d].mUnk_06c[a->mUnk_0018.mUnk_00[d].mUnk_066];
+s32 func_02015338(GameData *a) {
+    return (a->mUnk_0009 & 1) > 0 ? TRUE : FALSE;
 }
 
-u16 *func_02015380(Unk020f18ac *a, s32 b) {
-    s32 d;
-    if (func_02015550(a, b) == 0) {
-        return 0;
-    }
-    d = b - 0x1039;
-    if (d < 0 || d >= 7) {
-        return 0;
-    }
-    return &a->mUnk_0018.mUnk_00[d].mUnk_06c[a->mUnk_0018.mUnk_00[d].mUnk_068];
-}
-
-u32 func_02015348(Unk020f18ac *a, s32 b) {
-    s32 d;
-    if (func_02015550(a, b) == 0) {
-        return 0;
-    }
-    d = b - 0x1039;
-    if (d < 0 || d >= 7) {
-        return 0;
-    }
-    return a->mUnk_0018.mUnk_00[d].mUnk_058;
-}
-
-s32 func_02015338(Unk020f18ac *a) {
-    return (a->mUnk_0009 & 1) > 0 ? 1 : 0;
-}
-
-void func_02015320(Unk020f18ac *a, s32 b) {
+void func_02015320(GameData *a, s32 b) {
     if (b != 0) {
         a->mUnk_0009 |= 1;
     } else {
@@ -556,14 +557,14 @@ void func_02015320(Unk020f18ac *a, s32 b) {
     }
 }
 
-s32 func_0201530c(Unk020f18ac *a) {
+s32 func_0201530c(GameData *a) {
     if ((a->mUnk_0009 & 2) > 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020152f4(Unk020f18ac *a, s32 b) {
+void func_020152f4(GameData *a, s32 b) {
     if (b != 0) {
         a->mUnk_0009 |= 2;
     } else {
@@ -571,18 +572,18 @@ void func_020152f4(Unk020f18ac *a, s32 b) {
     }
 }
 
-void func_020152dc(Unk020f18ac *a, u32 *b, s32 *c, u32 *d, s32 *e) {
+void func_020152dc(GameData *a, u32 *b, s32 *c, u32 *d, s32 *e) {
     *b = a->mUnk_000c;
     *c = a->mUnk_000d;
     *d = a->mUnk_000e;
     *e = a->mUnk_000f;
 }
 
-void func_020152d4(Unk020f18ac *a) {
+void func_020152d4(GameData *a) {
     a->mUnk_0008 = 0;
 }
 
-void func_0201529c(Unk020f18ac *a) {
+void func_0201529c(GameData *a) {
     s32 v[4];
     a->mUnk_0008 = 1;
     if (GetDate(v) == 0) {
@@ -598,11 +599,11 @@ void func_0201529c(Unk020f18ac *a) {
     }
 }
 
-void func_02015294(Unk020f18ac *a) {
+void func_02015294(GameData *a) {
     a->mUnk_0008 = 2;
 }
 
-s32 func_02015280(Unk020f18ac *a) {
+s32 func_02015280(GameData *a) {
     s32 r = 1;
     u8 s = a->mUnk_0008;
     if (s != 0 && s != 3) {
@@ -611,264 +612,264 @@ s32 func_02015280(Unk020f18ac *a) {
     return r;
 }
 
-s32 func_02015270(Unk020f18ac *a) {
+s32 func_02015270(GameData *a) {
     if (a->mUnk_0008 == 1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02015260(Unk020f18ac *a) {
+s32 func_02015260(GameData *a) {
     if (a->mUnk_0008 == 2) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02015254(Unk020f18ac *a) {
+void func_02015254(GameData *a) {
     if (a->mUnk_0008 == 0) {
         a->mUnk_0008 = 3;
     }
 }
 
-s32 func_02015244(Unk020f18ac *a) {
+s32 func_02015244(GameData *a) {
     if (a->mUnk_0008 != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void Unk020f18ac::func_02014de0(s32 b) {
-    Unk02014de0A l;
-    Unk02014c24 *t = new Unk02014c24;
-    Unk02014c24 *s = func_02019d08(data_020f18ac);
+void GameData::SetupForMission(s32 missionId) {
+    Unk02014de0A blank;
+    SaveData *save = new SaveData;
+    SaveData *current = GetSaveData(gGameData);
     s32 i;
     s32 j;
-    t->mUnk_0000 = s->mUnk_0000;
-    t->mUnk_0001 = s->mUnk_0001;
-    t->mUnk_0002 = s->mUnk_0002;
-    t->mUnk_0003 = s->mUnk_0003;
-    t->mUnk_0004 = s->mUnk_0004;
-    t->mUnk_0008 = s->mUnk_0008;
-    t->mUnk_000c = s->mUnk_000c;
-    t->mUnk_000e = s->mUnk_000e;
-    t->mUnk_0030 = s->mUnk_0030;
-    t->mUnk_0430 = s->mUnk_0430;
-    t->mUnk_061c = s->mUnk_061c;
-    t->mUnk_0641 = s->mUnk_0641;
-    t->mUnk_0642 = s->mUnk_0642;
-    t->mUnk_0644 = s->mUnk_0644;
-    t->mUnk_0646 = s->mUnk_0646;
-    t->mUnk_0648 = s->mUnk_0648;
-    t->mUnk_0649 = s->mUnk_0649;
-    t->mUnk_064a = s->mUnk_064a;
-    t->mUnk_064b = s->mUnk_064b;
-    t->mUnk_064c = s->mUnk_064c;
-    t->mUnk_0650 = s->mUnk_0650;
-    t->mUnk_0654 = s->mUnk_0654;
-    t->mUnk_072a = s->mUnk_072a;
-    t->mUnk_07bc = s->mUnk_07bc;
-    t->mUnk_0cb8 = s->mUnk_0cb8;
-    t->mUnk_0cbc = s->mUnk_0cbc;
-    t->mUnk_0ec4 = s->mUnk_0ec4;
-    t->mUnk_14e0 = s->mUnk_14e0;
-    t->mUnk_150c = s->mUnk_150c;
-    t->mUnk_151c = s->mUnk_151c;
-    t->mUnk_1644 = s->mUnk_1644;
-    t->mUnk_1e48 = s->mUnk_1e48;
-    t->mUnk_14e0.mUnk_00 = 0;
-    t->mUnk_150c.mUnk_00 = 0;
-    t->mUnk_1644.mUnk_000 = 0;
-    t->mUnk_1e48.mUnk_0000 = 0;
-    t->mUnk_0646 = 999;
-    t->mUnk_0648 = 0;
-    t->mUnk_0649 = 0;
-    __clear(&l, 12);
-    t->mUnk_0ec4.mUnk_000 = 1;
-    t->mUnk_0ec4.mUnk_002 = 1;
-    t->mUnk_0ec4.mUnk_01c = 1;
-    t->mUnk_0ec4.mUnk_01d = 0;
-    t->mUnk_0ec4.mUnk_054 = 0;
-    t->mUnk_0ec4.mUnk_056 = 0;
-    t->mUnk_0ec4.mUnk_058 = 0;
-    t->mUnk_0ec4.mUnk_024 = 1;
-    t->mUnk_0ec4.mUnk_028 = 0;
-    __clear(l.mUnk_0c, 12);
-    t->mUnk_0ec4.mUnk_02c = l.mUnk_0c[0];
-    t->mUnk_0ec4.mUnk_02e = l.mUnk_0c[1];
-    t->mUnk_0ec4.mUnk_030 = l.mUnk_0c[2];
-    t->mUnk_0ec4.mUnk_032 = l.mUnk_0c[3];
-    t->mUnk_0ec4.mUnk_034 = l.mUnk_0c[4];
-    t->mUnk_0ec4.mUnk_036 = l.mUnk_0c[5];
-    t->mUnk_0ec4.mUnk_020 = 0;
-    t->mUnk_0ec4.mUnk_038 = l.mUnk_00;
-    t->mUnk_0ec4.mUnk_03c = l.mUnk_04;
-    t->mUnk_0ec4.mUnk_040 = l.mUnk_08;
-    t->mUnk_0ec4.mUnk_044 = 0;
-    t->mUnk_0ec4.mUnk_048 = t->mUnk_000c == 0 ? 1 : 2;
-    t->mUnk_0ec4.mUnk_002++;
-    t->mUnk_0ec4.mUnk_05c = 0;
-    t->mUnk_0ec4.mUnk_05d = 0;
-    t->mUnk_0ec4.mUnk_094 = 0;
-    t->mUnk_0ec4.mUnk_096 = 0xff00;
-    t->mUnk_0ec4.mUnk_098 = 0;
-    t->mUnk_0ec4.mUnk_090 = 0;
-    t->mUnk_0ec4.mUnk_091 = 0;
+    save->mUnk_0000 = current->mUnk_0000;
+    save->mUnk_0001 = current->mUnk_0001;
+    save->mUnk_0002 = current->mUnk_0002;
+    save->mUnk_0003 = current->mUnk_0003;
+    save->mUnk_0004 = current->mUnk_0004;
+    save->mUnk_0008 = current->mUnk_0008;
+    save->mUnk_000c = current->mUnk_000c;
+    save->mUnk_000e = current->mUnk_000e;
+    save->mUnk_0030 = current->mUnk_0030;
+    save->mUnk_0430 = current->mUnk_0430;
+    save->mUnk_061c = current->mUnk_061c;
+    save->mUnk_0641 = current->mUnk_0641;
+    save->mUnk_0642 = current->mUnk_0642;
+    save->mUnk_0644 = current->mUnk_0644;
+    save->mUnk_0646 = current->mUnk_0646;
+    save->mUnk_0648 = current->mUnk_0648;
+    save->mUnk_0649 = current->mUnk_0649;
+    save->mUnk_064a = current->mUnk_064a;
+    save->mUnk_064b = current->mUnk_064b;
+    save->mUnk_064c = current->mUnk_064c;
+    save->mUnk_0650 = current->mUnk_0650;
+    save->mUnk_0654 = current->mUnk_0654;
+    save->mUnk_072a = current->mUnk_072a;
+    save->mUnk_07bc = current->mUnk_07bc;
+    save->mUnk_0cb8 = current->mUnk_0cb8;
+    save->mUnk_0cbc = current->mUnk_0cbc;
+    save->mUnk_0ec4 = current->mUnk_0ec4;
+    save->mUnk_14e0 = current->mUnk_14e0;
+    save->mUnk_150c = current->mUnk_150c;
+    save->mUnk_151c = current->mUnk_151c;
+    save->mUnk_1644 = current->mUnk_1644;
+    save->mUnk_1e48 = current->mUnk_1e48;
+    save->mUnk_14e0.mUnk_00 = 0;
+    save->mUnk_150c.mUnk_00 = 0;
+    save->mUnk_1644.mUnk_000 = 0;
+    save->mUnk_1e48.mUnk_0000 = 0;
+    save->mUnk_0646 = 999;
+    save->mUnk_0648 = 0;
+    save->mUnk_0649 = 0;
+    __clear(&blank, 12);
+    save->mUnk_0ec4.mUnk_000 = 1;
+    save->mUnk_0ec4.mUnk_002 = 1;
+    save->mUnk_0ec4.mUnk_01c = 1;
+    save->mUnk_0ec4.mUnk_01d = 0;
+    save->mUnk_0ec4.mUnk_054 = 0;
+    save->mUnk_0ec4.mUnk_056 = 0;
+    save->mUnk_0ec4.mUnk_058 = 0;
+    save->mUnk_0ec4.mUnk_024 = 1;
+    save->mUnk_0ec4.mUnk_028 = 0;
+    __clear(blank.mUnk_0c, 12);
+    save->mUnk_0ec4.mUnk_02c = blank.mUnk_0c[0];
+    save->mUnk_0ec4.mUnk_02e = blank.mUnk_0c[1];
+    save->mUnk_0ec4.mUnk_030 = blank.mUnk_0c[2];
+    save->mUnk_0ec4.mUnk_032 = blank.mUnk_0c[3];
+    save->mUnk_0ec4.mUnk_034 = blank.mUnk_0c[4];
+    save->mUnk_0ec4.mUnk_036 = blank.mUnk_0c[5];
+    save->mUnk_0ec4.mUnk_020 = 0;
+    save->mUnk_0ec4.mUnk_038 = blank.mUnk_00;
+    save->mUnk_0ec4.mUnk_03c = blank.mUnk_04;
+    save->mUnk_0ec4.mUnk_040 = blank.mUnk_08;
+    save->mUnk_0ec4.mUnk_044 = 0;
+    save->mUnk_0ec4.mUnk_048 = save->mUnk_000c == 0 ? 1 : 2;
+    save->mUnk_0ec4.mUnk_002++;
+    save->mUnk_0ec4.mUnk_05c = 0;
+    save->mUnk_0ec4.mUnk_05d = 0;
+    save->mUnk_0ec4.mUnk_094 = 0;
+    save->mUnk_0ec4.mUnk_096 = 0xff00;
+    save->mUnk_0ec4.mUnk_098 = 0;
+    save->mUnk_0ec4.mUnk_090 = 0;
+    save->mUnk_0ec4.mUnk_091 = 0;
     {
         s32 v = 0;
-        if (t->mUnk_000c == 0) {
+        if (save->mUnk_000c == 0) {
             v = 0xc1;
-        } else if (t->mUnk_000c == 1) {
+        } else if (save->mUnk_000c == 1) {
             v = 0xbf;
         }
-        t->mUnk_0ec4.mUnk_060 = v;
+        save->mUnk_0ec4.mUnk_060 = v;
     }
-    t->mUnk_0ec4.mUnk_064 = 1;
-    t->mUnk_0ec4.mUnk_068 = 0;
-    t->mUnk_0ec4.mUnk_06c = l.mUnk_00;
-    t->mUnk_0ec4.mUnk_070 = l.mUnk_04;
-    t->mUnk_0ec4.mUnk_074 = l.mUnk_08;
-    t->mUnk_0ec4.mUnk_078 = 0;
-    t->mUnk_0ec4.mUnk_07c = 0;
-    t->mUnk_0ec4.mUnk_080 = 0;
-    t->mUnk_0ec4.mUnk_084 = -1;
-    t->mUnk_0ec4.mUnk_086 = -1;
-    t->mUnk_0ec4.mUnk_088 = 0;
-    t->mUnk_0ec4.mUnk_08c = 0;
-    t->mUnk_151c.mUnk_00 = 1;
-    t->mUnk_151c.mUnk_04 = b;
-    t->mUnk_151c.mUnk_08 = 0;
-    t->mUnk_151c.mUnk_10 = 0;
-    t->mUnk_151c.mUnk_11 = 0;
-    t->mUnk_151c.mUnk_0c = 0;
-    t->mUnk_151c.mUnk_14 = 0;
-    t->mUnk_151c.mUnk_18 = 0;
-    t->mUnk_151c.mUnk_1c = 0;
-    t->mUnk_151c.mUnk_20 = 0;
-    t->mUnk_151c.mUnk_24 = 0;
+    save->mUnk_0ec4.mUnk_064 = 1;
+    save->mUnk_0ec4.mUnk_068 = 0;
+    save->mUnk_0ec4.mUnk_06c = blank.mUnk_00;
+    save->mUnk_0ec4.mUnk_070 = blank.mUnk_04;
+    save->mUnk_0ec4.mUnk_074 = blank.mUnk_08;
+    save->mUnk_0ec4.mUnk_078 = 0;
+    save->mUnk_0ec4.mUnk_07c = 0;
+    save->mUnk_0ec4.mUnk_080 = 0;
+    save->mUnk_0ec4.mUnk_084 = -1;
+    save->mUnk_0ec4.mUnk_086 = -1;
+    save->mUnk_0ec4.mUnk_088 = 0;
+    save->mUnk_0ec4.mUnk_08c = 0;
+    save->mUnk_151c.mUnk_00 = 1;
+    save->mUnk_151c.mUnk_04 = missionId;
+    save->mUnk_151c.mUnk_08 = 0;
+    save->mUnk_151c.mUnk_10 = 0;
+    save->mUnk_151c.mUnk_11 = 0;
+    save->mUnk_151c.mUnk_0c = 0;
+    save->mUnk_151c.mUnk_14 = 0;
+    save->mUnk_151c.mUnk_18 = 0;
+    save->mUnk_151c.mUnk_1c = 0;
+    save->mUnk_151c.mUnk_20 = 0;
+    save->mUnk_151c.mUnk_24 = 0;
     j = 0;
     for (i = 0; i < 32; i++) {
-        t->mUnk_151c.mUnk_28[i] = j;
+        save->mUnk_151c.mUnk_28[i] = j;
     }
     for (j = 0; j < 32; j++) {
-        t->mUnk_151c.mUnk_a8[j] = 0;
+        save->mUnk_151c.mUnk_a8[j] = 0;
     }
-    func_02019d14(this, t);
-    ::operator delete(t);
+    ApplySaveData(this, save);
+    ::operator delete(save);
 }
 
-s32 func_02014dc0(u32 a) {
+s32 IsExcludedVariable(u32 variableId) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        if (a == data_020dd254[i]) {
-            return 1;
+        if (variableId == gExcludedVariableIds[i]) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02014c24(Unk020f18ac *a, Unk02014c24 *b) {
-    Unk02014c24 *t = new Unk02014c24;
+void CopyProgressToSaveData(GameData *game, SaveData *save) {
+    SaveData *built = new SaveData;
     s32 i;
     s32 j;
-    func_020157b4(a, t);
+    BuildSaveData(game, built);
     for (i = 0; i < 0x100; i++) {
-        if (func_02014dc0(i) == 0) {
-            b->mUnk_0030.mUnk_00[i] = t->mUnk_0030.mUnk_00[i];
+        if (IsExcludedVariable(i) == 0) {
+            save->mUnk_0030.mUnk_00[i] = built->mUnk_0030.mUnk_00[i];
         }
     }
     for (i = 0; i < 0x7b; i++) {
-        b->mUnk_0430.mUnk_00[i] = t->mUnk_0430.mUnk_00[i];
+        save->mUnk_0430.mUnk_00[i] = built->mUnk_0430.mUnk_00[i];
     }
     for (j = 0; j < 0x25; j++) {
-        b->mUnk_061c.mUnk_00[j] = t->mUnk_061c.mUnk_00[j];
+        save->mUnk_061c.mUnk_00[j] = built->mUnk_061c.mUnk_00[j];
     }
-    b->mUnk_0641 = t->mUnk_0641;
-    b->mUnk_0642 = t->mUnk_0642;
-    b->mUnk_0644 = t->mUnk_0644;
-    b->mUnk_064a = t->mUnk_064a;
-    b->mUnk_064b = t->mUnk_064b;
-    b->mUnk_064c = t->mUnk_064c;
-    b->mUnk_0650 = t->mUnk_0650;
+    save->mUnk_0641 = built->mUnk_0641;
+    save->mUnk_0642 = built->mUnk_0642;
+    save->mUnk_0644 = built->mUnk_0644;
+    save->mUnk_064a = built->mUnk_064a;
+    save->mUnk_064b = built->mUnk_064b;
+    save->mUnk_064c = built->mUnk_064c;
+    save->mUnk_0650 = built->mUnk_0650;
     for (j = 0; j < 0xd6; j++) {
-        b->mUnk_0654.mUnk_00[j] = t->mUnk_0654.mUnk_00[j];
+        save->mUnk_0654.mUnk_00[j] = built->mUnk_0654.mUnk_00[j];
     }
     for (j = 0; j < 0x90; j++) {
-        b->mUnk_072a.mUnk_00[j] = t->mUnk_072a.mUnk_00[j];
+        save->mUnk_072a.mUnk_00[j] = built->mUnk_072a.mUnk_00[j];
     }
-    b->mUnk_07bc.mUnk_000 = t->mUnk_07bc.mUnk_000;
-    b->mUnk_07bc.mUnk_004 = t->mUnk_07bc.mUnk_004;
-    b->mUnk_07bc.mUnk_0b0 = t->mUnk_07bc.mUnk_0b0;
-    b->mUnk_07bc.mUnk_0fc = t->mUnk_07bc.mUnk_0fc;
-    b->mUnk_07bc.mUnk_454 = t->mUnk_07bc.mUnk_454;
-    b->mUnk_07bc.mUnk_4c8 = t->mUnk_07bc.mUnk_4c8;
+    save->mUnk_07bc.mUnk_000 = built->mUnk_07bc.mUnk_000;
+    save->mUnk_07bc.mUnk_004 = built->mUnk_07bc.mUnk_004;
+    save->mUnk_07bc.mUnk_0b0 = built->mUnk_07bc.mUnk_0b0;
+    save->mUnk_07bc.mUnk_0fc = built->mUnk_07bc.mUnk_0fc;
+    save->mUnk_07bc.mUnk_454 = built->mUnk_07bc.mUnk_454;
+    save->mUnk_07bc.mUnk_4c8 = built->mUnk_07bc.mUnk_4c8;
     for (i = 0; i < 65; i++) {
-        b->mUnk_0cbc.mUnk_000[i].mUnk_00 = t->mUnk_0cbc.mUnk_000[i].mUnk_00;
-        b->mUnk_0cbc.mUnk_000[i].mUnk_01 = t->mUnk_0cbc.mUnk_000[i].mUnk_01;
-        b->mUnk_0cbc.mUnk_000[i].mUnk_04 = t->mUnk_0cbc.mUnk_000[i].mUnk_04;
+        save->mUnk_0cbc.mUnk_000[i].mUnk_00 = built->mUnk_0cbc.mUnk_000[i].mUnk_00;
+        save->mUnk_0cbc.mUnk_000[i].mUnk_01 = built->mUnk_0cbc.mUnk_000[i].mUnk_01;
+        save->mUnk_0cbc.mUnk_000[i].mUnk_04 = built->mUnk_0cbc.mUnk_000[i].mUnk_04;
     }
-    ::operator delete(t);
+    ::operator delete(built);
 }
 
-void func_02014c18(Unk020f18ac *a) {
-    a->mUnk_7444 = 0;
+void ResetPendingCount(GameData *a) {
+    a->mPendingCount = 0;
 }
 
-void Unk020f18ac::func_02014be4() {
-    if (func_0201a62c(data_020f18b0, 0x11000013) != 0) {
-        func_0201a3d8(data_020f18b0, 0x11000007, mUnk_7444);
+void GameData::AddPendingCountToStat() {
+    if (GetStat(gPlayStats, 0x11000013) != 0) {
+        AddStat(gPlayStats, 0x11000007, mPendingCount);
     }
 }
 
-void func_02014bd4(Unk020f18ac *a) {
-    a->mUnk_7444++;
+void IncrementPendingCount(GameData *a) {
+    a->mPendingCount++;
 }
 
-void func_02014bd0(void *a) {}
+void NopTrailPointConstructor(void *a) {}
 
-Unk02017a30 *func_02014b78(Unk02017a30 *a) {
-    Unk02017a30B *p = a->mUnk_24;
+Party *ConstructParty(Party *party) {
+    PartyMember *member = party->mMembers;
     do {
-        p->mUnk_04.mUnk_00 = 0;
-        p->mUnk_14.mUnk_00 = 0;
-        p->mUnk_14.mUnk_08 = 0;
-        p->mUnk_14.mUnk_0c = 0;
-        p->mUnk_14.mUnk_10.z = 0;
-        p->mUnk_14.mUnk_10.y = p->mUnk_14.mUnk_10.z;
-        p->mUnk_14.mUnk_10.x = p->mUnk_14.mUnk_10.y;
-        func_02017fd0((Unk02017fd0 *) p);
-        p++;
-    } while (p != &a->mUnk_24[24]);
-    __cxa_vec_ctor((u8 *) a->mUnk_a00, 0x40, 0x24, func_02014bd0, func_02014938);
-    return a;
+        member->mCharacter.mUnk_00 = 0;
+        member->mTrailTarget.mPoint = 0;
+        member->mTrailTarget.mHasPosition = 0;
+        member->mTrailTarget.mHeadDistance = 0;
+        member->mTrailTarget.mPosition.z = 0;
+        member->mTrailTarget.mPosition.y = member->mTrailTarget.mPosition.z;
+        member->mTrailTarget.mPosition.x = member->mTrailTarget.mPosition.y;
+        ResetPartyMember((Unk02017fd0 *) member);
+        member++;
+    } while (member != &party->mMembers[24]);
+    __cxa_vec_ctor((u8 *) party->mTrail, 0x40, 0x24, NopTrailPointConstructor, NopTrailPointDestructor);
+    return party;
 }
 
-Unk020f18ac *Unk020f18ac::func_02014974() {
+GameData *GameData::Init() {
     FSFile f;
     DataFile d;
-    Unk020194b0 *p;
-    Unk02017a30 *q;
+    PlayerRecord *p;
+    Party *q;
     s32 i;
     s32 j;
     s32 k;
     u32 s;
     void *t;
     mUnk_56e0 = 0;
-    p = mUnk_56ec;
-    p->mUnk_000 = 0;
-    p->mUnk_9d4 = 0;
-    p->mUnk_9d8 = 1;
-    p->mUnk_9da = 1;
+    p = mPlayerRecords;
+    p->mPlayerKind = 0;
+    p->mExperience = 0;
+    p->mRank = 1;
+    p->mLevel = 1;
     p->mUnk_9e2 = 1;
-    p->mUnk_9e4 = 1;
+    p->mHp = 1;
     p->mUnk_9e6 = 100;
     p->mUnk_9e8 = 100;
     p->mUnk_9ea = 1;
-    p->mUnk_9ec = 1;
+    p->mHpMax = 1;
     p->mUnk_9ee = 2;
-    p->mUnk_002 = 0;
+    p->mName = 0;
     for (i = 0; i < 0x100; i++) {
-        p->mUnk_024[i] = 0;
+        p->mVariables[i] = 0;
     }
     for (j = 0; j < 0x7b; j++) {
         p->mUnk_424[j] = 0;
@@ -882,93 +883,93 @@ Unk020f18ac *Unk020f18ac::func_02014974() {
     for (k = 0; k < 0x31; k++) {
         p->mUnk_70b[k] = 0;
     }
-    q = mUnk_60dc;
-    __cxa_vec_ctor((u8 *) q, 1, 0x1340, (void (*)(void *)) func_02014b78, (void (*)(void *)) func_02014918);
-    func_02018830(q, 0);
+    q = mParties;
+    __cxa_vec_ctor((u8 *) q, 1, 0x1340, (void (*)(void *)) ConstructParty, (void (*)(void *)) DestructParty);
+    InitParty(q, 0);
     func_0201802c(mUnk_7450);
-    data_020f18ac = this;
+    gGameData = this;
     mUnk_7440 = 0;
     mUnk_56e1 = 2;
-    InitAndOpenFile(&f, data_020e51c4);
-    mUnk_742c = func_020b20e8(func_020147d4_inline(&f, 1));
-    ReadFileData(&f, mUnk_742c, 0);
-    DC_FlushRange(mUnk_742c, GetFileDataSize(&f));
+    InitAndOpenFile(&f, gGlobalCsvName);
+    mGlobalFile = func_020b20e8(func_020147d4_inline(&f, 1));
+    ReadFileData(&f, mGlobalFile, 0);
+    DC_FlushRange(mGlobalFile, GetFileDataSize(&f));
     s = GetFileDataSize(&f);
-    t = mUnk_742c;
+    t = mGlobalFile;
     ClearDataFile(&d);
     LoadDataFileData(&d, t, s);
-    mUnk_7430 = FindDataFileEntry(&d, data_020e51dc);
-    mUnk_7434 = *(u16 *) FindDataFileEntry(&d, data_020e51e8);
-    mUnk_7438 = (Unk020f18acB *) FindDataFileEntry(&d, data_020e51f4);
-    mUnk_743c = *(u16 *) FindDataFileEntry(&d, data_020e5200);
+    mRankTable = FindDataFileEntry(&d, gRankSectionName);
+    mRankMax = *(u16 *) FindDataFileEntry(&d, gRankMaxSectionName);
+    mLevelTable = (LevelRow *) FindDataFileEntry(&d, gLevelSectionName);
+    mLevelMax = *(u16 *) FindDataFileEntry(&d, gLevelMaxSectionName);
     if (func_020147d4_inline2(&f)) {
         FS_CloseFile(&f);
     }
-    func_02014c18(this);
-    func_02019fcc(this);
-    func_02019de8();
+    ResetPendingCount(this);
+    InitCommonData(this);
+    SetupNewGame();
     return this;
 }
 
-Unk020f18ac *Unk020f18ac::func_0201493c() {
-    data_020f18ac = 0;
-    ::operator delete(mUnk_742c);
-    __cxa_vec_cleanup((u8 *) mUnk_60dc, 1, 0x1340, (void (*)(void *)) func_02014918);
+GameData *GameData::Release() {
+    gGameData = NULL;
+    ::operator delete(mGlobalFile);
+    __cxa_vec_cleanup((u8 *) mParties, 1, 0x1340, (void (*)(void *)) DestructParty);
     return this;
 }
 
-void func_02014938(void *a) {}
+void NopTrailPointDestructor(void *a) {}
 
-Unk02017a30 *func_02014918(Unk02017a30 *a) {
-    __cxa_vec_cleanup((u8 *) a->mUnk_a00, 0x40, 0x24, func_02014938);
-    return a;
+Party *DestructParty(Party *party) {
+    __cxa_vec_cleanup((u8 *) party->mTrail, 0x40, 0x24, NopTrailPointDestructor);
+    return party;
 }
 
-s32 func_02014908(Unk020f18acB *a) {
+s32 func_02014908(LevelRow *a) {
     return a->mUnk_06 * 43 / 100;
 }
 
-s32 Unk020f18ac::func_020148d4() {
+s32 GameData::func_020148d4() {
     if (mUnk_7440 == 0) {
-        return 0;
+        return FALSE;
     }
-    if (func_0201a62c(data_020f18b0, 0x11000013) == 0) {
-        return 1;
+    if (GetStat(gPlayStats, 0x11000013) == 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-Unk020f1898 *func_020147d4(Unk020f1898 *a) {
+PlayerData *LoadPlayerData(PlayerData *a) {
     FSFile f;
     DataFile d;
     FSFile h;
     DataFile g;
-    data_020f1898 = a;
-    InitAndOpenFile(&f, data_020e5098);
-    a->mUnk_00 = func_020b20e8(func_020147d4_inline(&f, 1));
-    ReadFileData(&f, a->mUnk_00, 0);
-    DC_FlushRange(a->mUnk_00, GetFileDataSize(&f));
+    gPlayerData = a;
+    InitAndOpenFile(&f, gPlayerCsvName);
+    a->mPlayerFile = func_020b20e8(func_020147d4_inline(&f, 1));
+    ReadFileData(&f, a->mPlayerFile, 0);
+    DC_FlushRange(a->mPlayerFile, GetFileDataSize(&f));
     {
         u32 s = GetFileDataSize(&f);
-        void *p = a->mUnk_00;
+        void *p = a->mPlayerFile;
         ClearDataFile(&d);
         LoadDataFileData(&d, p, s);
     }
-    a->mUnk_08 = FindDataFileEntry(&d, data_020e50ac);
+    a->mCharacterTable = FindDataFileEntry(&d, gCharacterSectionName);
     if (func_020147d4_inline2(&f)) {
         FS_CloseFile(&f);
     }
-    InitAndOpenFile(&h, data_020e50b8);
-    a->mUnk_04 = func_020b20e8(func_020147d4_inline(&h, 1));
-    ReadFileData(&h, a->mUnk_04, 0);
-    DC_FlushRange(a->mUnk_04, GetFileDataSize(&h));
+    InitAndOpenFile(&h, gMyCharCsvName);
+    a->mMyCharFile = func_020b20e8(func_020147d4_inline(&h, 1));
+    ReadFileData(&h, a->mMyCharFile, 0);
+    DC_FlushRange(a->mMyCharFile, GetFileDataSize(&h));
     {
         u32 s = GetFileDataSize(&h);
-        void *p = a->mUnk_04;
+        void *p = a->mMyCharFile;
         ClearDataFile(&g);
         LoadDataFileData(&g, p, s);
     }
-    a->mUnk_0c = (Unk02003260L *) FindDataFileEntry(&g, data_020e50cc);
+    a->mPlayerParams = (Unk02003260L *) FindDataFileEntry(&g, gPlayerParamSectionName);
     if (func_020147d4_inline2(&h)) {
         FS_CloseFile(&h);
     }

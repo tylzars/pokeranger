@@ -5,20 +5,20 @@
 
 #pragma thumb on
 
-UnkStruct_02007bc4 *func_02017b74(Unk02017a30 *party, u32 index) {
-    if (IsCharacterHandleValid((u8 *) &party->mUnk_24[index] + 4)) {
-        return party->mUnk_24[index].mUnk_04.mUnk_00;
+UnkStruct_02007bc4 *GetMemberCharacter(Party *party, u32 index) {
+    if (IsCharacterHandleValid((u8 *) &party->mMembers[index] + 4)) {
+        return party->mMembers[index].mCharacter.mUnk_00;
     }
     return NULL;
 }
 
-UnkStruct_02007bc4 *func_02017b34(Unk02017a30 *party) {
+UnkStruct_02007bc4 *GetPlayerCharacter(Party *party) {
     u32 i = 0;
-    u32 count = party->mUnk_20;
+    u32 count = party->mMemberCount;
     for (; i < count; i++) {
-        if (party->mUnk_24[i].mUnk_00 == 2) {
-            if (IsCharacterHandleValid((u8 *) &party->mUnk_24[i] + 4)) {
-                return party->mUnk_24[i].mUnk_04.mUnk_00;
+        if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
+            if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
+                return party->mMembers[i].mCharacter.mUnk_00;
             }
             return NULL;
         }

@@ -41,7 +41,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
         }
         case 1: {
             s32 x = mUnk_34[mStackTop--];
-            UnkStruct_02007bc4 *q = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0);
+            UnkStruct_02007bc4 *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
             v = GetMapPointPosition(data_020f475c, x);
             q->vfunc_128(&v);
             mUnk_34[++mStackTop] = func_02003810(data_020f1884, q);
@@ -63,46 +63,46 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             break;
         }
         case 3: {
-            s32 t = data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mPartyIndex]].mUnk_9d8;
+            s32 t = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mRank;
             mUnk_34[++mStackTop] = t;
             break;
         }
         case 4: {
-            s32 v = data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mPartyIndex]].mUnk_9d8;
+            s32 v = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mRank;
             s32 x = mUnk_34[mStackTop--];
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
-            r->mUnk_9d8 = x;
-            func_02019550(r);
-            func_02019520(r);
-            func_02070878(data_020f4724, data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mPartyIndex]].mUnk_9ec);
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
+            r->mRank = x;
+            RefreshLevelStats(r);
+            SyncStatusVariables(r);
+            func_02070878(data_020f4724, gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mHpMax);
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 5: {
-            s32 v = data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mPartyIndex]].mUnk_9d8;
+            s32 v = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mRank;
             s32 n = v + mUnk_34[mStackTop--];
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
-            r->mUnk_9d8 = n;
-            func_02019550(r);
-            func_02019520(r);
-            func_02070878(data_020f4724, data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mPartyIndex]].mUnk_9ec);
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
+            r->mRank = n;
+            RefreshLevelStats(r);
+            SyncStatusVariables(r);
+            func_02070878(data_020f4724, gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mHpMax);
             mUnk_34[++mStackTop] = n;
             break;
         }
         case 6:
-            func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->vfunc_3c(46);
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_3c(46);
             mUnk_34[++mStackTop] = 0;
             break;
         case 7:
-            func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->vfunc_3c(49);
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_3c(49);
             mUnk_34[++mStackTop] = 0;
             break;
         case 8:
-            func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->vfunc_3c(48);
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_3c(48);
             mUnk_34[++mStackTop] = 0;
             break;
         case 9:
-            func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->vfunc_3c(50);
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_3c(50);
             mUnk_34[++mStackTop] = 0;
             break;
         case 10: {
@@ -119,9 +119,9 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
         }
         case 11: {
             s32 x = mUnk_34[mStackTop--];
-            v = *func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->vfunc_130();
+            v = *GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_130();
             s32 y = mUnk_34[mStackTop--];
-            Unk0201c78c *s = data_020f18b8;
+            MissionState *s = gMissionState;
             s->mUnk_2c = x;
             s->mUnk_34.x = v.x;
             s->mUnk_34.y = v.y;
@@ -131,13 +131,13 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             break;
         }
         case 12:
-            data_020f18b8->mUnk_2c = 0;
+            gMissionState->mUnk_2c = 0;
             mUnk_34[++mStackTop] = 0;
             break;
         case 13: {
             Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
             if (o != 0) {
-                MoveMemberToIndex(&data_020f18ac->mUnk_60dc[mPartyIndex], o, mUnk_34[mStackTop--]);
+                MoveMemberToIndex(&gGameData->mParties[mPartyIndex], o, mUnk_34[mStackTop--]);
             }
             mUnk_34[++mStackTop] = 0;
             break;
@@ -162,7 +162,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             d.mUnk_24 = 0;
             Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884))
                 Player((Unk02003260D *) &d,
-                       (Unk02003260C *) func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->mUnk_2f8);
+                       (Unk02003260C *) GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8);
             mUnk_34[++mStackTop] = func_02003810(data_020f1884, o);
             break;
         }
@@ -183,26 +183,27 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             break;
         }
         case 18: {
-            s32 t = data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mPartyIndex]].mUnk_9da;
+            s32 t = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mLevel;
             mUnk_34[++mStackTop] = t;
             break;
         }
         case 19: {
             s32 x = mStackTop--;
-            Unk020194b0 *r = data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex];
-            r->mUnk_9da = mUnk_34[x];
-            func_02019550(r);
-            func_02019520(r);
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex];
+            r->mLevel = mUnk_34[x];
+            RefreshLevelStats(r);
+            SyncStatusVariables(r);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 20: {
-            s32 t = data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mPartyIndex]].mUnk_9d4;
+            s32 t = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mExperience;
             mUnk_34[++mStackTop] = t;
             break;
         }
         case 21:
-            mUnk_34[++mStackTop] = func_0201979c(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[mPartyIndex]);
+            mUnk_34[++mStackTop] =
+                GetNextLevelExperience(gGameData->mPlayerRecords + gGameData->mUnk_56e6[mPartyIndex]);
             break;
         case 22: {
             s32 x = mUnk_34[mStackTop--];
@@ -235,7 +236,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             s32 x = mUnk_34[mStackTop--];
             s32 y = mUnk_34[mStackTop--];
             if (y == -1) {
-                y = data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[mPartyIndex]].mUnk_9ec;
+                y = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mHpMax;
             }
             data_020f18c8->vfunc_108(mPartyIndex, y, x != 0 ? 1 : 0);
             mUnk_34[++mStackTop] = 0;

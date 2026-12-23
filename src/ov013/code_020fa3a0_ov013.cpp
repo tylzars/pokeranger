@@ -1761,9 +1761,9 @@ ModeCommuInit::ModeCommuInit() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     ResetVramHeaps(gTextureVramMgr, 0x20000, 0x10000);
-    func_0201ca90(data_020f18bc, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0x4000, 0x8000,
-                  0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
-    func_0201cff4(data_020f18c0);
+    SetRegionRangesEx(gRegionAllocator, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0x4000,
+                      0x8000, 0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
+    ResetRanges(gRangeAllocator);
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e584(3);
     data_020f18c8->mUnk_08.func_0201e584(2);
@@ -1841,7 +1841,7 @@ ModeCommu::ModeCommu()
     mUnk_bd9c = 0;
     mUnk_bda0 = 0;
     mUnk_bda1 = 0;
-    mUnk_bda2 = func_0201530c(data_020f18ac);
+    mUnk_bda2 = func_0201530c(gGameData);
     s = OS_GetTickLo();
     OS_GetMacAddress(m);
     s *= m[3] * (m[2] * (m[0] * m[1]));
@@ -1918,7 +1918,7 @@ ModeCommu::ModeCommu()
         mUnk_bc5c = new Unk020fa440B;
         mUnk_bc44 = func_020b20e8(func_ov013_02103cf8_inline2(1));
         mUnk_bc48 = (u8 *) func_020b20e8(0xf000);
-        if (func_02015270(data_020f18ac) != 0) {
+        if (func_02015270(gGameData) != 0) {
             mUnk_bd90 = func_ov013_020fa61c();
             if (mUnk_bd90 < 22) {
                 if (func_020b2bd4(mUnk_bc30, 2) != 0) {
@@ -1955,7 +1955,7 @@ ModeCommu::ModeCommu()
             }
         }
         for (i = 0; i < 7; i++) {
-            if (func_02015550(data_020f18ac, i + 0x1039) != 0) {
+            if (IsDeliveryMissionUnlocked(gGameData, i + DELIVERY_MISSION_FIRST_ID) != 0) {
                 mUnk_bda1 = 1;
                 break;
             }
@@ -2498,7 +2498,7 @@ void ModeCommu::func_ov013_021023dc() {
         func_0208e020(mUnk_b5d8[0], 1);
         func_ov013_021016b4(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
     }
-    if (mUnk_bda2 != 0 && func_02015280(data_020f18ac) != 0 && func_02015244(data_020f18ac) == 0) {
+    if (mUnk_bda2 != 0 && func_02015280(gGameData) != 0 && func_02015244(gGameData) == 0) {
         if (mUnk_b5d8[1] == 0) {
             p = &(new Unk0208e19c(*mUnk_b5d8[0]))->mUnk_00;
             mUnk_b5d8[1] = p;
@@ -3011,7 +3011,7 @@ void ModeCommu::func_ov013_021009ac(u16 *a) {
     PrintText(&mUnk_61b8, a);
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     q = mUnk_61b8.mPixels;
-    LoadBG1Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b41c)) + 0xe0, mUnk_61b8.mPixelsSize);
+    LoadBG1Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b41c)) + 0xe0, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_02100858(u16 *b) {
@@ -3026,7 +3026,7 @@ void ModeCommu::func_ov013_02100858(u16 *b) {
     PrintText(&mUnk_61b8, b);
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     q = mUnk_61b8.mPixels;
-    LoadBG1Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b41c)) + 0xc0, mUnk_61b8.mPixelsSize);
+    LoadBG1Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b41c)) + 0xc0, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_02100648(s32 b) {
@@ -3043,7 +3043,7 @@ void ModeCommu::func_ov013_02100648(s32 b) {
     PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd5003a));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     q = mUnk_61b8.mPixels;
-    LoadBG1Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b41c)) + 0x40, mUnk_61b8.mPixelsSize);
+    LoadBG1Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b41c)) + 0x40, mUnk_61b8.mPixelsSize);
     SetTextBuffer(&mUnk_61b8, 24, 2, mUnk_1238);
     SetTextStart(&mUnk_61b8, 0, 0);
     SetTextSpacing(&mUnk_61b8, 0, 0);
@@ -3052,7 +3052,7 @@ void ModeCommu::func_ov013_02100648(s32 b) {
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd5003d));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     q = mUnk_61b8.mPixels;
-    LoadBG1Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b41c)) + 0x15e0, mUnk_61b8.mPixelsSize);
+    LoadBG1Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b41c)) + 0x15e0, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_021004f0(u16 *b) {
@@ -3067,7 +3067,7 @@ void ModeCommu::func_ov013_021004f0(u16 *b) {
     PrintTextCentered(&mUnk_61b8, b);
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     q = mUnk_61b8.mPixels;
-    LoadBG2Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b444)) + 0x600, mUnk_61b8.mPixelsSize);
+    LoadBG2Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b444)) + 0x600, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_02100398(u16 *a) {
@@ -3082,13 +3082,13 @@ void ModeCommu::func_ov013_02100398(u16 *a) {
     PrintText(&mUnk_61b8, a);
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     q = mUnk_61b8.mPixels;
-    LoadBG2Char(q, func_0201cf50(GetBgCharsBlock(&mUnk_b444)) + 0x900, mUnk_61b8.mPixelsSize);
+    LoadBG2Char(q, GetBlockOffset(GetBgCharsBlock(&mUnk_b444)) + 0x900, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_021000f4(s32 b) {
     s32 n;
     if (b >= 0 && b < 7) {
-        n = b + 0x1039;
+        n = b + DELIVERY_MISSION_FIRST_ID;
         SetTextBuffer(&mUnk_61b8, 23, 2, mUnk_1238);
         SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
         SetTextColors(&mUnk_61b8, 2, 3, 0);
@@ -3096,13 +3096,13 @@ void ModeCommu::func_ov013_021000f4(s32 b) {
         SetTextStart(&mUnk_61b8, 0, 0);
         SetTextSpacing(&mUnk_61b8, 0, 2);
         ClearTextBuffer(&mUnk_61b8);
-        PrintText(&mUnk_61b8, func_02015408(data_020f18ac, n));
+        PrintText(&mUnk_61b8, func_02015408(gGameData, n));
         DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
         LoadBG0CharSub(mUnk_61b8.mPixels, 32, mUnk_61b8.mPixelsSize);
         SetTextBuffer(&mUnk_61b8, 15, 2, mUnk_1238);
         SetTextColors(&mUnk_61b8, 2, 4, 0);
         ClearTextBuffer(&mUnk_61b8);
-        PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 5, func_02015348(data_020f18ac, n)));
+        PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 5, func_02015348(gGameData, n)));
         DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
         LoadBG0CharSub(mUnk_61b8.mPixels, 0x5e0, mUnk_61b8.mPixelsSize);
         SetTextBuffer(&mUnk_61b8, 15, 2, mUnk_1238);
@@ -3110,13 +3110,13 @@ void ModeCommu::func_ov013_021000f4(s32 b) {
         ClearTextBuffer(&mUnk_61b8);
         PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd50003));
         mUnk_61b8.mPenX = 40;
-        PrintText(&mUnk_61b8, func_02015380(data_020f18ac, n));
+        PrintText(&mUnk_61b8, func_02015380(gGameData, n));
         DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
         LoadBG0CharSub(mUnk_61b8.mPixels, 0x9a0, mUnk_61b8.mPixelsSize);
         SetTextBuffer(&mUnk_61b8, 26, 10, mUnk_1238);
         SetTextColors(&mUnk_61b8, 1, 5, 0);
         ClearTextBuffer(&mUnk_61b8);
-        PrintText(&mUnk_61b8, func_020153c4(data_020f18ac, n));
+        PrintText(&mUnk_61b8, func_020153c4(gGameData, n));
         DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
         LoadBG0CharSub(mUnk_61b8.mPixels, 0xd60, mUnk_61b8.mPixelsSize);
     }
@@ -3177,7 +3177,7 @@ void ModeCommu::func_ov013_020ffc40(s32 b) {
     ClearTextBuffer(&mUnk_61b8);
     PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd50041));
     mUnk_61b8.mPenX = 100;
-    PrintText(&mUnk_61b8, (u16 *) &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]] + 1);
+    PrintText(&mUnk_61b8, (u16 *) &gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]] + 1);
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     LoadBG0CharSub(mUnk_61b8.mPixels, 0x1ee0, mUnk_61b8.mPixelsSize);
 }
@@ -3354,10 +3354,10 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
                 mUnk_bd60 -= 1;
             }
             if (mUnk_bda2 == 0) {
-                if (func_02015280(data_020f18ac)) {
-                    if (func_02015244(data_020f18ac) == 0) {
+                if (func_02015280(gGameData)) {
+                    if (func_02015244(gGameData) == 0) {
                         if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x520) == 0x520) {
-                            func_020152f4(data_020f18ac, 1);
+                            func_020152f4(gGameData, 1);
                             mUnk_bda2 = 1;
                             mUnk_009c.func_v2(0x86);
                             func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50028));
@@ -3487,8 +3487,8 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
                 }
             }
             if (mUnk_bda0 == 0) {
-                mUnk_bd98 = (Unk020f18ac *) ::operator new(0x260c);
-                func_0201579c(data_020f18ac, mUnk_bd98);
+                mUnk_bd98 = (GameData *) ::operator new(0x260c);
+                func_0201579c(gGameData, mUnk_bd98);
                 s = func_02001dd8(data_020f187c, mUnk_bd98, 0x260c, 0, 0);
                 mUnk_bd6e = 14;
             }
@@ -3584,22 +3584,22 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
             }
             mUnk_bd78 = 0;
             for (i = 0; i < 7; i++) {
-                s32 h = i + 0x1039;
-                if (func_02015550(data_020f18ac, h)) {
-                    mUnk_bd30[mUnk_bd78] = func_02015408(data_020f18ac, h);
+                s32 h = i + DELIVERY_MISSION_FIRST_ID;
+                if (IsDeliveryMissionUnlocked(gGameData, h)) {
+                    mUnk_bd30[mUnk_bd78] = func_02015408(gGameData, h);
                     mUnk_bd34[mUnk_bd78] = i;
                     mUnk_bd78 += 1;
                 }
             }
             func_ov013_020fabac(mUnk_bd78, mUnk_bd30);
             for (i = 0; i < 5; i++) {
-                if (func_02015500(data_020f18ac, mUnk_bd34[i] + 0x1039)) {
+                if (IsDeliveryMissionNew(gGameData, mUnk_bd34[i] + DELIVERY_MISSION_FIRST_ID)) {
                     func_02029f5c(mUnk_b604[i], e);
                 } else {
                     func_02029f5c(mUnk_b604[i], 1);
                 }
                 func_0208e448(mUnk_b5e4[i], mUnk_b604[i], f, g);
-                if (!func_02019824(&data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]])) {
+                if (!func_02019824(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]])) {
                     func_0208df34(mUnk_b5e4[i], 1);
                 }
             }
@@ -3639,7 +3639,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
             }
             func_ov013_020fa848(b, c, mUnk_bd30);
             if (mUnk_bd5c != -1) {
-                if (func_02019824(&data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]])) {
+                if (func_02019824(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]])) {
                     UnkStruct_0208e818 *p;
                     s32 r = (mUnk_bd7c + mUnk_bd5c) % 5;
                     func_0208df44(mUnk_b5e4[r], 0, 2, 2, 0, 0);
@@ -3735,7 +3735,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
         case 21:
             if (func_02020278(this)) {
                 if (func_0202025c(this)) {
-                    func_0201e320(data_020f18c8, mUnk_bd34[mUnk_bd7c + mUnk_bd5c] + 0x1039);
+                    func_0201e320(data_020f18c8, mUnk_bd34[mUnk_bd7c + mUnk_bd5c] + DELIVERY_MISSION_FIRST_ID);
                     return data_020f18f8;
                 }
             }
@@ -3870,7 +3870,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
         case 5:
             if (mUnk_b5f8->mUnk_64 == 0) {
                 func_0208e020(mUnk_b5f8, 1);
-                if (func_02015550(data_020f18ac, func_ov013_020fa55c(p->mUnk_04) + 0x1039)) {
+                if (IsDeliveryMissionUnlocked(gGameData, func_ov013_020fa55c(p->mUnk_04) + DELIVERY_MISSION_FIRST_ID)) {
                     func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
                     func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d50013));
                     func_ov013_020fade4(1, 24, 49, 232, 134);
@@ -4049,8 +4049,8 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
                 s32 i;
                 ClearDataFile(&t);
                 LoadDataFileData(&t, q, r);
-                mUnk_bd54 =
-                    func_02015550(data_020f18ac, func_ov013_020fa55c(FindDataFileEntry(&t, "scenariolist")) + 0x1039);
+                mUnk_bd54 = IsDeliveryMissionUnlocked(
+                    gGameData, func_ov013_020fa55c(FindDataFileEntry(&t, "scenariolist")) + DELIVERY_MISSION_FIRST_ID);
                 u = func_020b0b28(&s);
                 for (i = 0;; i++) {
                     mUnk_bc66[i] = u[i];
@@ -4289,16 +4289,16 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
                 Unk020b0aa8A t;
                 func_020b0bdc(&t, mUnk_bc48, mUnk_bc4c);
                 if (mUnk_bd9c != func_020b0bb0(&t)) {
-                    Unk020f18ac *g = data_020f18ac;
+                    GameData *g = gGameData;
                     Unk020f187c *h;
-                    func_020155c8(g, (Unk020155c8 *) func_020b0b58(&t, mUnk_bd9c));
+                    RegisterDeliveryMission(g, (Unk020155c8 *) func_020b0b58(&t, mUnk_bd9c));
                     h = data_020f187c;
                     s = func_02001d80(h, func_020b0b58(&t, mUnk_bd9c), func_020b0b78(&t, mUnk_bd9c),
                                       func_020b0b3c(&t, mUnk_bd9c));
                     mUnk_bd9c += 1;
                 } else {
-                    mUnk_bd98 = (Unk020f18ac *) ::operator new(0x260c);
-                    func_0201579c(data_020f18ac, mUnk_bd98);
+                    mUnk_bd98 = (GameData *) ::operator new(0x260c);
+                    func_0201579c(gGameData, mUnk_bd98);
                     s = func_02001dd8(data_020f187c, mUnk_bd98, 0x260c, 0, 0);
                     mUnk_bd6e = 14;
                 }
@@ -5187,8 +5187,8 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
     vu16 z;
     s32 i;
     u16 *p;
-    Unk020194b0 *g;
-    Unk020f18ac *q;
+    PlayerRecord *g;
+    GameData *q;
     u32 n;
     func_ov013_02101bc8();
     func_ov013_02101b94();
@@ -5219,9 +5219,9 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                     mUnk_009c.func_v2(0x85);
                     z = 0;
                     MIi_CpuClear16(z, mUnk_bc5c, 4);
-                    n = data_020f18ac->mUnk_0010;
-                    g = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]];
-                    p = &g->mUnk_002;
+                    n = gGameData->mUnk_0010;
+                    g = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]];
+                    p = &g->mName;
                     for (i = 0; p[i] != 0; i++) {
                         mUnk_bc5c->mUnk_00[i] = p[i];
                     }
@@ -5240,7 +5240,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                 mUnk_009c.func_v4(0);
                 mUnk_bc18.func_ov013_021055fc(7);
                 func_ov013_02101878(0xd50015);
-                func_02015294(data_020f18ac);
+                func_02015294(gGameData);
                 mUnk_bd6e = 12;
             } else {
                 if (--mUnk_bd60 == 0 || !HasReadyPeer()) {
@@ -5255,8 +5255,8 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
             }
             break;
         case 12:
-            mUnk_bd98 = (Unk020f18ac *) ::operator new(0x260c);
-            func_0201579c(data_020f18ac, mUnk_bd98);
+            mUnk_bd98 = (GameData *) ::operator new(0x260c);
+            func_0201579c(gGameData, mUnk_bd98);
             i = func_02001dd8(data_020f187c, mUnk_bd98, 0x260c, 0, 1);
             switch (i) {
                 case 3:
@@ -5317,9 +5317,9 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                     if (mUnk_bc64 != 0) {
                         RequestWirelessEnd();
                     }
-                    q = (Unk020f18ac *) ::operator new(0x56e0);
+                    q = (GameData *) ::operator new(0x56e0);
                     if (func_02001f94(data_020f187c, q, 0x260c, 0) == 0) {
-                        func_02015730(data_020f18ac, q);
+                        SetCommonData(gGameData, q);
                     }
                     ::operator delete(q);
                     mUnk_bd6e = 18;
@@ -5591,7 +5591,7 @@ FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
             mUnk_b688.func_ov013_02105de4(0);
             mUnk_b688.mUnk_00.func_ov013_02105d88(1, 0);
             func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d5000b));
-            func_02015254(data_020f18ac);
+            func_02015254(gGameData);
             mUnk_bd60 = 120;
             mUnk_bd6e = 12;
             break;
@@ -5616,8 +5616,8 @@ FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
                 }
             }
             if (mUnk_bda0 == 0) {
-                mUnk_bd98 = (Unk020f18ac *) ::operator new(0x260c);
-                func_0201579c(data_020f18ac, mUnk_bd98);
+                mUnk_bd98 = (GameData *) ::operator new(0x260c);
+                func_0201579c(gGameData, mUnk_bd98);
                 s = func_02001dd8(data_020f187c, mUnk_bd98, 0x260c, 0, 0);
                 mUnk_bd6e = 14;
             }
@@ -5890,10 +5890,10 @@ void ModeCommu::func_ov013_020fa788(s32 b) {
         func_02029f5c(mUnk_b62c, 1);
         return;
     }
-    func_0208dea0(
-        mUnk_b62c,
-        (const char *) *OFFSET_PTR(u32, data_020f1898->mUnk_08, data_020f18ac->mUnk_0018.mUnk_00[b].mUnk_05c * 20),
-        data_ov013_0210711c, 1);
+    func_0208dea0(mUnk_b62c,
+                  (const char *) *OFFSET_PTR(u32, gPlayerData->mCharacterTable,
+                                             gGameData->mDeliveryMissions.mUnk_00[b].mUnk_05c * 20),
+                  data_ov013_0210711c, 1);
     func_02029eb4(mUnk_b62c);
     func_02029f5c(mUnk_b62c, 0);
     func_02029ee4(mUnk_b62c, 1);
@@ -5944,7 +5944,7 @@ s32 ModeCommu::func_ov013_020fa61c() {
     u32 t[4];
     s64 f;
     s64 g;
-    func_020152dc(data_020f18ac, &b, &c, &d, &e);
+    func_020152dc(gGameData, &b, &c, &d, &e);
     if (GetDate(t) == 0) {
         f = d;
         g = t[2];
@@ -6040,10 +6040,10 @@ void ModeCommu::func_ov013_020fa440() {
     u32 d;
     s32 i;
     s32 j;
-    Unk020194b0 *g = &data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]];
-    u16 *p = &g->mUnk_002;
+    PlayerRecord *g = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]];
+    u16 *p = &g->mName;
     __clear(b, 20);
-    func_020016e0(data_020f18ac->mUnk_0010, &c, &d);
+    func_020016e0(gGameData->mUnk_0010, &c, &d);
     for (i = 3; i >= 0; i--) {
         b[i] = c % 10 + 48;
         c = c / 10;

@@ -1,7 +1,7 @@
 #include "main/code_0201a444.h"
 #include "main/code_0201a0ac.h"
 
-void SetStatEntry(Unk0201a5c8 *stats, u32 statId, u32 entry, u32 value) {
+void SetStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value) {
     u32 index;
     u32 type;
     u32 mode;

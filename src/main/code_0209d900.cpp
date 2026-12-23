@@ -21,7 +21,7 @@
 
 s32 ScriptThread::func_0209d900(s32) {
     s32 v = mUnk_34[mStackTop--];
-    Unk02040018E *r = func_02017b74(&data_020f18ac->mUnk_60dc[mPartyIndex], 0)->mUnk_2f8;
+    Unk02040018E *r = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
     switch (v) {
         case 0:
             func_0204f90c((Map *) r, mUnk_34[mStackTop--]);

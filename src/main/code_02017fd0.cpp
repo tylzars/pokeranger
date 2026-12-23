@@ -1,7 +1,7 @@
 #include "main/code_02017fd0.h"
 #include "main/code_02007818.h"
 
-void func_02017fd0(Unk02017fd0 *member) {
+void ResetPartyMember(Unk02017fd0 *member) {
     member->mUnk_00 = 0;
     SetCharacterHandle(&member->mUnk_04, 0);
     member->mUnk_0c = 0;

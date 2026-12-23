@@ -98,7 +98,7 @@ struct Unk02048accF : public Unk0206f4cc {
 };
 
 struct Unk02048accO {
-    /* 00 */ Unk0201c184 mUnk_00[2];
+    /* 00 */ Condition mUnk_00[2];
 };
 
 struct Unk02048accN {

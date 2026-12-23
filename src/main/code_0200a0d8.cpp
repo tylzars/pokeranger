@@ -353,7 +353,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                     func_020140ac(this, 0);
                 }
                 if (mUnk_48c == 1) {
-                    func_02015a0c(&data_020f18ac->mUnk_60dc[mUnk_558]);
+                    ReturnRecalledFollowers(&gGameData->mParties[mUnk_558]);
                 }
                 func_02010114();
                 break;
@@ -381,7 +381,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 mUnk_388 = mUnk_738.y;
                 mUnk_38c = mUnk_738.z;
                 if (mUnk_48c == 1) {
-                    func_02015a0c(&data_020f18ac->mUnk_60dc[mUnk_558]);
+                    ReturnRecalledFollowers(&gGameData->mParties[mUnk_558]);
                 }
                 func_02010114();
             }
@@ -462,7 +462,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_388 = mUnk_728;
             mUnk_38c = mUnk_72c;
             if (mUnk_5f0 == 47 && mUnk_48c == 1) {
-                func_02015a0c(&data_020f18ac->mUnk_60dc[mUnk_558]);
+                ReturnRecalledFollowers(&gGameData->mParties[mUnk_558]);
             }
             func_0200fb18(mUnk_62c->mUnk_68[1].mUnk_0a);
             break;
@@ -1139,7 +1139,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     if (z == -1) {
         return;
     }
-    if (func_02017b74(&data_020f18ac->mUnk_60dc[z], 0) != this) {
+    if (GetMemberCharacter(&gGameData->mParties[z], 0) != this) {
         return;
     }
     s32 n = 1;
@@ -1157,5 +1157,5 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         }
     }
     p.y = 0;
-    func_0201676c(&data_020f18ac->mUnk_60dc[z], &p, n, o, 0);
+    AddTrailPoint(&gGameData->mParties[z], &p, n, o, 0);
 }
