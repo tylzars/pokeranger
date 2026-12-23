@@ -18,9 +18,6 @@ static u32 gNextCharacterSerial = 1;
 #pragma thumb on
 
 inline Billboard::Billboard() {
-    ConstructTextureVram(&mTexture);
-    InitPaletteBlend(&mPaletteBlend);
-    InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 

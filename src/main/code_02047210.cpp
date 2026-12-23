@@ -4335,9 +4335,6 @@ MapMgr::MapMgr() : mCharacterMgr(0x5c) {
 }
 
 Billboard::Billboard() {
-    ConstructTextureVram(&mTexture);
-    InitPaletteBlend(&mPaletteBlend);
-    InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 

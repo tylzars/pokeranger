@@ -4,10 +4,7 @@
 
 #pragma thumb on
 
-inline Billboard::~Billboard() {
-    DestructTextureVram(&mPaletteBlend);
-    DestructTextureVram(&mTexture);
-}
+inline Billboard::~Billboard() {}
 
 static void DestructBillboard(Billboard *billboard) {
     billboard->~Billboard();

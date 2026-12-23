@@ -13,23 +13,19 @@ struct VramRef;
 
 // Texture and palette VRAM held by one user.
 struct TextureVram {
+    TextureVram();
+    ~TextureVram();
+
     /* 0x00 */ u32 mFlags;
     /* 0x04 */ VramRef *mTexture;
     /* 0x08 */ VramRef *mPalette;
 };
 
-void ConstructTextureVram(TextureVram *handle);
-TextureVram *DestructTextureVram(TextureVram *handle);
 u32 RemoveVramRefUse(VramRef *ref);
 u32 AddVramRefUse(VramRef *ref);
 void InitVramRef(VramRef *ref, HeapBlock *block);
 
 BOOL AllocTextureVram(TextureVram *handle, u32 textureSize, u32 paletteSize);
-
-struct FadeTexture : TextureVram {
-    FadeTexture();
-    ~FadeTexture();
-};
 
 u32 GetVramPaletteOffset(TextureVram *handle);
 u32 GetVramTextureOffset(TextureVram *handle);

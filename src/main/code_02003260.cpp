@@ -135,8 +135,6 @@ CharacterMgr::CharacterMgr(u32 characterCount)
     s32 k;
     Map *map;
 
-    __cxa_vec_ctor(mOutlinePaletteVram, 5, 12, (void (*)(void *)) ConstructTextureVram,
-                   (void (*)(void *)) DestructTextureVram);
     gCharacterMgr = this;
     mCharacters = (Player *) AllocBlock(mCharacterCount * 0x920);
     characters = mCharacters;
@@ -169,7 +167,6 @@ CharacterMgr::~CharacterMgr() {
     FreeBlock(mIdCacheHandles);
     FreeBlock(mCharacterHandles);
     FreeBlock(mControls);
-    __cxa_vec_cleanup(mOutlinePaletteVram, 5, 12, (void (*)(void *)) DestructTextureVram);
 }
 
 void AddActiveCharacter(CharacterMgr *mgr, Character *character) {

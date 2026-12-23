@@ -3,8 +3,6 @@
 
 #pragma thumb off
 
-PaletteBlend *InitPaletteBlend(PaletteBlend *handle) {
-    ConstructTextureVram(handle);
-    ResetPaletteBlend(handle);
-    return handle;
+PaletteBlend::PaletteBlend() {
+    ResetPaletteBlend(this);
 }

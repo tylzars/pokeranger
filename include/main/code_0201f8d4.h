@@ -17,11 +17,11 @@ s32 GetMainScreenFadeRemaining(void *fade);
 
 void FadeInSubScreen(void *fade, s32 frames);
 
-struct FadeTexture;
 class ModeBase;
 
-extern FadeTexture gFadeIrisTexture;
-extern FadeTexture gFadeWipeTexture;
+struct TextureVram;
+extern TextureVram gFadeIrisTexture;
+extern TextureVram gFadeWipeTexture;
 
 void FadeInMainScreenEx(void *fade, s32 frames, s32 delay);
 void SetSubScreenFadeDelay(void *fade, s16 delay);
@@ -59,7 +59,6 @@ struct ScreenFade {
 
 void UpdateScreenFades(void *fade);
 
-struct FadeTexture;
 struct StreamSound;
 class ModeMgr;
 
@@ -69,7 +68,6 @@ struct FadeCenter {
 };
 
 extern const s32 gFadeModeFrameCounts[5];
-extern FadeTexture gFadeIrisTexture;
 
 void DrawScreenFades(void *fade);
 void DrawWipeFade(void *fade, s32 screen);
@@ -88,8 +86,6 @@ void SetMainVisiblePlanes(void *fade, s32 planes);
 void StartMainScreenWipeFadeOut(void *fade, s32 unused);
 void StartMainScreenIrisFadeIn(void *fade, s32 playerIndex, s32 frames);
 void StartMainScreenIrisFadeOut(void *fade, s32 playerIndex, s32 frames);
-
-extern FadeTexture gFadeWipeTexture;
 
 extern ScreenFade gScreenFades[2];
 extern StreamSound *gStreamSound;

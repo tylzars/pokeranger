@@ -8,7 +8,7 @@
 
 void QueueBillboardCellLoad(Billboard *billboard, u32 cell);
 void AdvanceBillboardAnim(Billboard *billboard);
-BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data);
+BOOL BlendBillboardPalette(PaletteBlend *palette, ObjDescEntry *data);
 BOOL AdvanceColorFade(ColorFade *fade);
 Vec3 ComputeCharacterNextPos(Player *character);
 void DrawCharacterShadow(Player *character);

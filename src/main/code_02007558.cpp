@@ -6,5 +6,5 @@ void ResetPaletteBlend(PaletteBlend *blend) {
     blend->mWhiteWeights = 0;
     blend->mTintColor = 0;
     blend->mTintWeight = 0;
-    ReleaseTextureVram(blend);
+    ReleaseTextureVram(&blend->mVram);
 }

@@ -43,13 +43,10 @@ PolygonEffect::PolygonEffect() {
     mCharacter.mCharacter = NULL;
 }
 
-EffectTextureSlot::EffectTextureSlot() {
-    ConstructTextureVram(&mVram);
-}
+EffectTextureSlot::EffectTextureSlot() {}
 
 PolygonEffectMgr::PolygonEffectMgr() {
     s32 i;
-    __cxa_vec_ctor(mFlashVram, 2, 12, (void (*)(void *)) ConstructTextureVram, (void (*)(void *)) DestructTextureVram);
     gPolygonEffectMgr = this;
     mWhitePaletteData = AllocBlock(32);
     mRedPaletteData = AllocBlock(32);
@@ -70,9 +67,6 @@ PolygonEffectMgr::~PolygonEffectMgr() {
     FreeBlock(mRedPaletteData);
     FreeBlock(mWhitePaletteData);
     gPolygonEffectMgr = NULL;
-    __cxa_vec_cleanup(mFlashVram, 2, 12, (void (*)(void *)) DestructTextureVram);
 }
 
-EffectTextureSlot::~EffectTextureSlot() {
-    DestructTextureVram(&mVram);
-}
+EffectTextureSlot::~EffectTextureSlot() {}

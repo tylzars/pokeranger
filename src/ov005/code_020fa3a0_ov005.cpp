@@ -102,21 +102,12 @@ static u16 gNameselectKeyOverrides[] = {0x184, 0x196, 0x19c, 0x1a4, 0x1b6, 0x1bc
 static const OrthoBounds gNameselectOrthoBounds = {0xc00, -0xc00, -0x1000, 0x1000};
 
 inline Billboard::Billboard() {
-    ConstructTextureVram(&mTexture);
-    InitPaletteBlend(&mPaletteBlend);
-    InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
-inline Billboard::~Billboard() {
-    DestructTextureVram(&mPaletteBlend);
-    DestructTextureVram(&mTexture);
-}
+inline Billboard::~Billboard() {}
 
 inline Billboard::Billboard(ObjDescEntry *b) {
-    ConstructTextureVram(&mTexture);
-    InitPaletteBlend(&mPaletteBlend);
-    InitAnimPlayer(&mAnim);
     InitBillboard(this);
     SetBillboardDataAndRestart(*this, b);
 }

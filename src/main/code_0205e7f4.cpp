@@ -39,12 +39,7 @@ static const u8 gMapArrowPalette[8] = {
 };
 
 // Arrows drawn at the edges of map zones; each shows while the current actor stands in its zone facing its way.
-MapArrows::MapArrows(Map *map) {
-    mMap = map;
-    mHidden = FALSE;
-    mScrollFrames = 0;
-    mScrollOffset = 0;
-    ConstructTextureVram(&mTexture);
+MapArrows::MapArrows(Map *map) : mMap(map), mHidden(FALSE), mScrollFrames(0), mScrollOffset(0) {
     mArrows = NULL;
     mArrowCount = mMap->mArrowCount;
     BuildMapArrows(this);
@@ -55,7 +50,6 @@ MapArrows::~MapArrows() {
     if (mArrows != NULL) {
         FreeBlock(mArrows);
     }
-    DestructTextureVram(&mTexture);
 }
 
 // Sets up each arrow of the map from its collision record: the area it covers and where it shows.

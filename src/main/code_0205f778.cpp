@@ -156,11 +156,9 @@ void LoadWipeTexture(MapWeatherSet *set, TextureVram *texture, const char *path,
     }
 }
 
-MapWeatherKomorebi::MapWeatherKomorebi(Map *map) {
+MapWeatherKomorebi::MapWeatherKomorebi(Map *map) : mMap(map) {
     s32 i;
 
-    mMap = map;
-    ConstructTextureVram(&mKomorebiDat);
     mRandom.mSeed = 7;
     mRandom.mValue = 7;
     mLoaded = FALSE;
@@ -179,7 +177,6 @@ MapWeatherKomorebi::~MapWeatherKomorebi() {
     if (mBeamStates != NULL) {
         FreeBlock(mBeamStates);
     }
-    DestructTextureVram(&mKomorebiDat);
 }
 
 void NopMapWeatherKomorebi(MapWeatherKomorebi *komorebi) {}
@@ -281,10 +278,7 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
     reg_G3_MTX_POP = 1;
 }
 
-MapWeatherKiri::MapWeatherKiri(Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha) {
-    mMap = map;
-    ConstructTextureVram(&mKiri3Dat);
-    ConstructTextureVram(&mKiriZentaiDat);
+MapWeatherKiri::MapWeatherKiri(Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha) : mMap(map) {
     mVisible = FALSE;
     mLevel = 0;
     mTexOffsetX = 0;
@@ -303,10 +297,7 @@ MapWeatherKiri::MapWeatherKiri(Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlp
     }
 }
 
-MapWeatherKiri::~MapWeatherKiri() {
-    DestructTextureVram(&mKiriZentaiDat);
-    DestructTextureVram(&mKiri3Dat);
-}
+MapWeatherKiri::~MapWeatherKiri() {}
 
 void ScrollMapWeatherKiri(MapWeatherKiri *kiri) {
     if (kiri->mVisible != 0) {
@@ -488,9 +479,7 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
 
 MapWeatherKiriBlack::MapWeatherKiriBlack(Map *map) : MapWeatherKiri(map, 0, 12, 0) {}
 
-MapWeatherKiri3::MapWeatherKiri3(Map *map) {
-    mMap = map;
-    ConstructTextureVram(&mKiri3Dat);
+MapWeatherKiri3::MapWeatherKiri3(Map *map) : mMap(map) {
     mFadeLevel = 0;
     mFadeTargetLevel = 0;
     mTexOffsetX = 0;
@@ -498,9 +487,7 @@ MapWeatherKiri3::MapWeatherKiri3(Map *map) {
     mLoaded = FALSE;
 }
 
-MapWeatherKiri3::~MapWeatherKiri3() {
-    DestructTextureVram(&mKiri3Dat);
-}
+MapWeatherKiri3::~MapWeatherKiri3() {}
 
 void FadeInMapWeatherKiri3(MapWeatherKiri3 *kiri, s32 frames) {
     if (frames == 0) {
@@ -641,9 +628,7 @@ void DrawMapWeatherKiri3(MapWeatherKiri3 *kiri) {
     }
 }
 
-MapWeatherPulseKiri::MapWeatherPulseKiri(Map *map) {
-    mMap = map;
-    ConstructTextureVram(&mKiri3Dat);
+MapWeatherPulseKiri::MapWeatherPulseKiri(Map *map) : mMap(map) {
     mFadeLevel = 0;
     mFadeTargetLevel = 0;
     mTexOffsetX = 0;
@@ -654,9 +639,7 @@ MapWeatherPulseKiri::MapWeatherPulseKiri(Map *map) {
     mFastScroll = FALSE;
 }
 
-MapWeatherPulseKiri::~MapWeatherPulseKiri() {
-    DestructTextureVram(&mKiri3Dat);
-}
+MapWeatherPulseKiri::~MapWeatherPulseKiri() {}
 
 void FadeInMapWeatherPulseKiri(MapWeatherPulseKiri *view, s32 frames) {
     if (frames == 0) {
@@ -824,9 +807,7 @@ void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     }
 }
 
-MapWeatherSmoke::MapWeatherSmoke(Map *map) {
-    ConstructTextureVram(&mKiri3Dat);
-    mMap = map;
+MapWeatherSmoke::MapWeatherSmoke(Map *map) : mMap(map) {
     mFadeLevel = 0;
     mFadeTargetLevel = 0;
     mProximityLevel = 0x1000;
@@ -848,9 +829,7 @@ MapWeatherSmoke::MapWeatherSmoke(Map *map) {
     mDrawsTint = TRUE;
 }
 
-MapWeatherSmoke::~MapWeatherSmoke() {
-    DestructTextureVram(&mKiri3Dat);
-}
+MapWeatherSmoke::~MapWeatherSmoke() {}
 
 void MapWeatherSmoke::StartFadeIn(s32 frames) {
     if (frames == 0) {
@@ -1069,15 +1048,10 @@ void MapWeatherSmokeWhite::Update() {
     MapWeatherSmoke::Update();
 }
 
-MapWeatherKaze::MapWeatherKaze(Map *map) {
+MapWeatherKaze::MapWeatherKaze(Map *map) : mMap(map), mRandom(7) {
     s32 i;
     MapWeatherKaze *slot;
 
-    mMap = map;
-    mRandom.mSeed = 7;
-    mRandom.mValue = 7;
-    ConstructTextureVram(&mKaze4Dat);
-    ConstructTextureVram(&mKazeBgDat);
     mState = MAP_WEATHER_FADE_OFF;
     mBackScroll = 0;
     mFadeFrames = 0;
@@ -1104,10 +1078,7 @@ MapWeatherKaze::MapWeatherKaze(Map *map) {
     }
 }
 
-MapWeatherKaze::~MapWeatherKaze() {
-    DestructTextureVram(&mKazeBgDat);
-    DestructTextureVram(&mKaze4Dat);
-}
+MapWeatherKaze::~MapWeatherKaze() {}
 
 void StartMapWeatherKaze(MapWeatherKaze *kaze, s32 frames) {
     if (kaze->mState != MAP_WEATHER_FADE_ON) {
@@ -1311,11 +1282,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     reg_G3_END_VTXS = 0;
 }
 
-MapWeatherSandstorm::MapWeatherSandstorm(Map *map) {
-    mMap = map;
-    mRandom.mSeed = 7;
-    mRandom.mValue = 7;
-    ConstructTextureVram(&mSandstormDat);
+MapWeatherSandstorm::MapWeatherSandstorm(Map *map) : mMap(map), mRandom(7) {
     mState = MAP_WEATHER_FADE_OFF;
     mScroll = 0;
     mFadeFrames = 0;
@@ -1328,9 +1295,7 @@ MapWeatherSandstorm::MapWeatherSandstorm(Map *map) {
     mScrollScale = 0x1000;
 }
 
-MapWeatherSandstorm::~MapWeatherSandstorm() {
-    DestructTextureVram(&mSandstormDat);
-}
+MapWeatherSandstorm::~MapWeatherSandstorm() {}
 
 // Nothing here starts this layer: mState stays 0 after init.
 void UpdateMapWeatherSandstorm(MapWeatherSandstorm *layer) {
@@ -1463,9 +1428,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     reg_G3_END_VTXS = 0;
 }
 
-MapWeatherWCircle::MapWeatherWCircle(Map *map) {
-    mMap = map;
-    ConstructTextureVram(&mWCircleDat);
+MapWeatherWCircle::MapWeatherWCircle(Map *map) : mMap(map) {
     mRunning = FALSE;
     mFadeToBlack = FALSE;
     mLoaded = FALSE;
@@ -1473,9 +1436,7 @@ MapWeatherWCircle::MapWeatherWCircle(Map *map) {
     mCenter.y = 0x60;
 }
 
-MapWeatherWCircle::~MapWeatherWCircle() {
-    DestructTextureVram(&mWCircleDat);
-}
+MapWeatherWCircle::~MapWeatherWCircle() {}
 
 // The circle texture plays, then white holds and fades. mFadeToBlack is never set, so no black follows.
 void UpdateMapWeatherWCircle(MapWeatherWCircle *circle) {
@@ -1622,18 +1583,14 @@ BOOL IsMapWeatherWCircleWhite(MapWeatherWCircle *circle) {
     return FALSE;
 }
 
-MapWeatherKiriZentai::MapWeatherKiriZentai(Map *map) {
-    mMap = map;
-    ConstructTextureVram(&mKiriZentaiDat);
+MapWeatherKiriZentai::MapWeatherKiriZentai(Map *map) : mMap(map) {
     mVisible = FALSE;
     mLoaded = FALSE;
     mCornerTexOffset = KIRI_ZENTAI_REST_CORNER;
     mZoomTimer = 0;
 }
 
-MapWeatherKiriZentai::~MapWeatherKiriZentai() {
-    DestructTextureVram(&mKiriZentaiDat);
-}
+MapWeatherKiriZentai::~MapWeatherKiriZentai() {}
 
 void UpdateMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     if (kiri->mVisible != 0) {
@@ -1763,9 +1720,7 @@ void StartMapWeatherKiriZentaiZoom(MapWeatherKiriZentai *kiri) {
     kiri->mZoomTimer = KIRI_ZENTAI_ZOOM_FRAME_COUNT;
 }
 
-MapWeatherNoise::MapWeatherNoise(Map *map) {
-    mMap = map;
-    ConstructTextureVram(&mNoiseDat);
+MapWeatherNoise::MapWeatherNoise(Map *map) : mMap(map) {
     mRandom.mSeed = 7;
     mRandom.mValue = 7;
     mVisible = FALSE;
@@ -1775,9 +1730,7 @@ MapWeatherNoise::MapWeatherNoise(Map *map) {
     mJitterTimer = 0;
 }
 
-MapWeatherNoise::~MapWeatherNoise() {
-    DestructTextureVram(&mNoiseDat);
-}
+MapWeatherNoise::~MapWeatherNoise() {}
 
 // Nothing here shows this layer: mVisible is only ever set to FALSE.
 void UpdateMapWeatherNoise(MapWeatherNoise *noise) {

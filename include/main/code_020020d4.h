@@ -5,6 +5,7 @@
 // AnimPlayer flag bit: playback does not advance while it is set.
 #define ANIM_FLAG_PAUSED 1
 struct AnimPlayer {
+    AnimPlayer();
     void Rewind();
     void ResetPlayback();
     void ResetToDefaults();

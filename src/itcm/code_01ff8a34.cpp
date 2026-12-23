@@ -287,7 +287,7 @@ BOOL AdvanceColorFade(ColorFade *fade) {
 }
 
 // Builds a whitened or tinted copy of a sprite's palette and uploads it; FALSE when neither is on.
-BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data) {
+BOOL BlendBillboardPalette(PaletteBlend *palette, ObjDescEntry *data) {
     BOOL hasWhite;
     BOOL hasTint;
     s32 whiteRed;
@@ -309,7 +309,7 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data) {
     hasWhite = palette->mWhiteWeights != 0;
     hasTint = palette->mTintWeight != 0;
     if (hasWhite == 0 && hasTint == 0) {
-        ReleaseTextureVram(palette);
+        ReleaseTextureVram(&palette->mVram);
         return FALSE;
     }
     if (hasWhite != 0) {
@@ -415,10 +415,10 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data) {
         }
     }
     DC_FlushRange(palette->mColors, data->mPalette->mSize);
-    if (GetVramPaletteOffset(palette) == 0) {
-        AllocTextureVram(palette, 0, data->mPalette->mSize);
+    if (GetVramPaletteOffset(&palette->mVram) == 0) {
+        AllocTextureVram(&palette->mVram, 0, data->mPalette->mSize);
     }
-    UploadVramPalette(palette, palette->mColors, data->mPalette->mSize);
+    UploadVramPalette(&palette->mVram, palette->mColors, data->mPalette->mSize);
     return TRUE;
 }
 

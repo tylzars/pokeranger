@@ -62,7 +62,7 @@ struct Billboard : public ZSort {
     /* 0x087 */ u8 mPaletteRow;
     /* 0x088 */ u16 mColor;
     /* 0x08a */ u8 pad_08a[0x2];
-    /* 0x08c */ PaletteBlendBuffer mPaletteBlend;
+    /* 0x08c */ PaletteBlend mPaletteBlend;
     /* 0x2a0 */ AnimPlayer mAnim;
 };
 

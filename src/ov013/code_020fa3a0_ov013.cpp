@@ -218,16 +218,10 @@ static char *gCharDescNames[] = {
 static char *gEggDescNames[] = {gCommuStandObjDescName, gActionObjDescName};
 
 inline Billboard::Billboard() {
-    ConstructTextureVram(&mTexture);
-    InitPaletteBlend(&mPaletteBlend);
-    InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
-inline Billboard::~Billboard() {
-    DestructTextureVram(&mPaletteBlend);
-    DestructTextureVram(&mTexture);
-}
+inline Billboard::~Billboard() {}
 
 void ReceiveBeaconEvent(u32 event) {
     gModeCommu->SetBeaconStatus(event);

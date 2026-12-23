@@ -39,7 +39,7 @@ void Billboard::Draw() {
     texAddress = GetVramTextureOffset(&mTexture);
     paletteAddress = mPaletteOverride;
     if (paletteAddress == 0) {
-        paletteAddress = GetVramPaletteOffset(&mPaletteBlend);
+        paletteAddress = GetVramPaletteOffset(&mPaletteBlend.mVram);
     }
     if (paletteAddress == 0) {
         paletteAddress = GetVramPaletteOffset(&mTexture);

@@ -21,16 +21,10 @@
 #pragma thumb off
 
 inline Billboard::Billboard() {
-    ConstructTextureVram(&mTexture);
-    InitPaletteBlend(&mPaletteBlend);
-    InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
-inline Billboard::~Billboard() {
-    DestructTextureVram(&mPaletteBlend);
-    DestructTextureVram(&mTexture);
-}
+inline Billboard::~Billboard() {}
 
 EffectBase::EffectBase(char *path) {
     InitEffectBase(this);

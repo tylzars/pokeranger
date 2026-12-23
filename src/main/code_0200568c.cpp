@@ -18,10 +18,7 @@ inline CharacterHandleKey::~CharacterHandleKey() {
 
 inline TPTargetCharacter::~TPTargetCharacter() {}
 
-inline Billboard::~Billboard() {
-    DestructTextureVram(&mPaletteBlend);
-    DestructTextureVram(&mTexture);
-}
+inline Billboard::~Billboard() {}
 
 Character::~Character() {
     if (MapAccess::mAccessMap) {

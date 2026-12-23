@@ -26,19 +26,18 @@ u32 RemoveVramRefUse(VramRef *ref) {
     return ref->mRefCount;
 }
 
-void ConstructTextureVram(TextureVram *handle) {
-    handle->mFlags = 0;
-    handle->mTexture = NULL;
-    handle->mPalette = NULL;
-    handle->mFlags = handle->mFlags | TEXTURE_VRAM_FROM_START;
+TextureVram::TextureVram() {
+    mFlags = 0;
+    mTexture = NULL;
+    mPalette = NULL;
+    mFlags = mFlags | TEXTURE_VRAM_FROM_START;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-TextureVram *DestructTextureVram(TextureVram *handle) {
-    ReleaseTextureVram(handle);
-    return handle;
+TextureVram::~TextureVram() {
+    ReleaseTextureVram(this);
 }
 #pragma thumb on
 

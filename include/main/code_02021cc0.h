@@ -199,7 +199,7 @@ struct CaptureLine {
     /* 0x0004 */ HSN::CameraStd mCamera;
     /* 0x0048 */ void *mLineDat;
     /* 0x004c */ ObjDescEntry *mTypeDescs[18];
-    /* 0x0094 */ FadeTexture mTextures[19];
+    /* 0x0094 */ TextureVram mTextures[19];
     /* 0x0178 */ MapFgmHandle mFgmHandles[4];
     /* 0x01f8 */ FlyingEffectSet mFlyingEffects;
     /* 0x0400 */ LinePoint mPoints[128];

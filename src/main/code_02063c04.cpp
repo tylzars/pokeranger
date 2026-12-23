@@ -82,16 +82,10 @@ static const TelopRow gTelopTable[TELOP_COUNT] = {
 };
 
 inline Billboard::Billboard() {
-    ConstructTextureVram(&mTexture);
-    InitPaletteBlend(&mPaletteBlend);
-    InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
-inline Billboard::~Billboard() {
-    DestructTextureVram(&mPaletteBlend);
-    DestructTextureVram(&mTexture);
-}
+inline Billboard::~Billboard() {}
 
 u8 *GetDataFileRefEntryByIndex(CachedDataFileRef *ref, u32 index) {
     CachedDataFile *file = ref->mFile;

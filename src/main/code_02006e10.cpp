@@ -7,9 +7,6 @@
 #pragma thumb off
 
 inline Billboard::Billboard(ObjDescEntry *data) {
-    ConstructTextureVram(&mTexture);
-    InitPaletteBlend(&mPaletteBlend);
-    InitAnimPlayer(&mAnim);
     InitBillboard(this);
     SetBillboardDataAndRestart(*this, data);
 }

@@ -42,12 +42,10 @@ void UnlinkObj(Obj *obj) {
     }
 }
 
-Obj::Obj(u32 flags) {
+Obj::Obj(u32 flags) : mPaletteOffset(0) {
     Obj **head;
     Obj **tail;
 
-    mPaletteOffset = 0;
-    InitAnimPlayer(&mAnim);
     ResetObj(this);
     mFlags = flags;
     head = GetParkedObjHead(this);
@@ -60,14 +58,12 @@ Obj::Obj(u32 flags) {
 }
 
 // Copies an object, sharing its video memory, and links the copy into the object lists.
-Obj::Obj(Obj &source) {
+Obj::Obj(Obj &source) : mPaletteOffset(0) {
     s32 matrix[4];
     BOOL isActive;
     Obj **head;
     Obj **tail;
 
-    mPaletteOffset = 0;
-    InitAnimPlayer(&mAnim);
     mX = source.mX;
     mY = source.mY;
     mVelocityX = source.mVelocityX;

@@ -31,7 +31,6 @@ Shadow *InitDefaultShadow(Shadow *shadow) {
 }
 
 ShadowMgr::ShadowMgr() {
-    __cxa_vec_ctor(mTextures, 4, 12, (void (*)(void *)) ConstructTextureVram, (void (*)(void *)) DestructTextureVram);
     gShadowMgr = this;
     mHidden = 0;
     LoadShadowTextures(this);
@@ -46,7 +45,6 @@ ShadowMgr::~ShadowMgr() {
     FreeBlock(mTextureFiles[1]);
     FreeBlock(mTextureFiles[0]);
     gShadowMgr = NULL;
-    __cxa_vec_cleanup(mTextures, 4, 12, (void (*)(void *)) DestructTextureVram);
 }
 
 void DrawQueuedShadows(ShadowMgr *mgr) {

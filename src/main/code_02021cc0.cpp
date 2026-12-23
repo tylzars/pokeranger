@@ -229,10 +229,7 @@ CaptureLine::~CaptureLine() {
     StopLineDrawFgm(this);
 }
 
-inline Billboard::~Billboard() {
-    DestructTextureVram(&mPaletteBlend);
-    DestructTextureVram(&mTexture);
-}
+inline Billboard::~Billboard() {}
 inline CaptureNumberMgr::~CaptureNumberMgr() {
     FreeBlock(mMarkFile);
     FreeBlock(mOkFile);
