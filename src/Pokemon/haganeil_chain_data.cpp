@@ -1,4 +1,4 @@
-#include "Pokemon/segment_chain_data_119.h"
+#include "Pokemon/haganeil_chain_data.h"
 #include "types.h"
 #include "Sprite/billboard.h"
 #include "Sprite/billboard_animator.h"

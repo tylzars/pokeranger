@@ -17,7 +17,7 @@
 #include "Runtime/string_compare_n_and_find_char.h"
 #include "Runtime/string_copy.h"
 #include "file_open_read_and_seek.h"
-#include "Effect/plain_effect_spawn.h"
+#include "Character/spawns_from_character.h"
 #include "Map/map.h"
 #include "Mission/mission_load_and_play_stats.h"
 #include "Player/player.h"

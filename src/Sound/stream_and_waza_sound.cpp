@@ -12,7 +12,7 @@
 #include "sound_archive_stream_player.h"
 #include "Sound/current_sound_archive_wrapper.h"
 #include "Trial/trial.h"
-#include "Pokemon/waza_icon_count.h"
+#include "Pokemon/pokemon_data_table.h"
 #include "Yakumono/yakumono.h"
 #include "Mode/sound_mgr_and_game.h"
 #include "Sound/sound_mgr.h"

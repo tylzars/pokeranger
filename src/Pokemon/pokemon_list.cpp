@@ -1,5 +1,5 @@
-#include "Pokemon/stagger_number.h"
-#include "Pokemon/waza_icon_count.h"
+#include "Pokemon/pokemon_list.h"
+#include "Pokemon/pokemon_data_table.h"
 #include "Pokemon/segment_chain.h"
 #include "Character/character_mgr.h"
 #include "Player/player.h"
@@ -10,7 +10,7 @@
 #include "Character/character.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Sprite/capture_and_obj_draw.h"
-#include "Pokemon/pokemon_hit_and_talk.h"
+#include "Pokemon/pokemon_contact.h"
 #include "Pokemon/pokemon.h"
 
 #pragma thumb off

@@ -12,7 +12,7 @@
 #include "sound_channel_alarm_and_capture_locks.h"
 #include "sound_sequence_players.h"
 #include "Save/game_data.h"
-#include "Effect/plain_effect_spawn.h"
+#include "Character/spawns_from_character.h"
 #include "Player/player_data.h"
 #include "Sound/stream_and_waza_sound.h"
 #include "Player/player_states_and_movement.h"

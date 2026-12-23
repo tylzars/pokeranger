@@ -1,7 +1,7 @@
-#include "Pokemon/pick_other_target.h"
-#include "Effect/plain_effect_spawn.h"
-#include "Pokemon/rest_time_and_home_extent.h"
-#include "Pokemon/hop_hit_start.h"
+#include "Pokemon/yakumono_target_pick.h"
+#include "Character/spawns_from_character.h"
+#include "Pokemon/pokemon_speeds_and_rest_times.h"
+#include "Pokemon/carry_and_condition_starts.h"
 #include "Map/map.h"
 #include "Yakumono/yakumono.h"
 

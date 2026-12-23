@@ -786,7 +786,7 @@ void SetMapCollEntryEnabled(Map *map, s32 entryIndex, BOOL enabled);
 Vec3 GetMapCollEntryCenter(Map *map, s32 entryIndex);
 void SetMapFgmPointVolumeScale(Map *map, s32 volume);
 
-#include "Effect/plain_effect_spawn.h"
+#include "Character/spawns_from_character.h"
 
 struct MapFgmSequenceParams {
     /* 00 */ u16 mId;

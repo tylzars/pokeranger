@@ -1,12 +1,12 @@
 #include "Pokemon/state_dispatch.h"
-#include "Pokemon/states_grow_and_attack.h"
+#include "Pokemon/states_attack_and_spawn.h"
 #include "Character/character_talk.h"
 #include "Character/character.h"
 #include "Player/player_states_and_movement.h"
 #include "Pokemon/pokemon.h"
-#include "Pokemon/pokemon_state_choice_and_reactions.h"
-#include "Pokemon/pre_state_update_part.h"
-#include "Pokemon/pokemon_movement_part.h"
+#include "Pokemon/pokemon_reactions.h"
+#include "Pokemon/pre_state_update.h"
+#include "Pokemon/pokemon_movement.h"
 
 #pragma thumb on
 // Runs a Pokemon's current state once a frame, then the effects that go with its movement.

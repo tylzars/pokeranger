@@ -1,11 +1,11 @@
-#include "Pokemon/growth_position_vanish_and_hop.h"
-#include "Pokemon/hop_hit_start.h"
+#include "Pokemon/pokemon_position_and_distance.h"
+#include "Pokemon/carry_and_condition_starts.h"
 #include "Player/player_position.h"
-#include "Pokemon/rest_time_and_home_extent.h"
+#include "Pokemon/pokemon_speeds_and_rest_times.h"
 #include "Math/vector_arithmetic.h"
 #include "Pokemon/hit_rate.h"
-#include "Pokemon/pokemon_turn.h"
-#include "Pokemon/ground_and_fade_effects.h"
+#include "Pokemon/pokemon_facing_and_animation.h"
+#include "Pokemon/pokemon_effect_spawns.h"
 #include "Collision/map_collision.h"
 
 s32 Pokemon::GetPlayerDistance() {

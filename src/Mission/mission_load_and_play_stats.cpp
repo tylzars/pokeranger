@@ -11,7 +11,7 @@
 #include "Save/game_data.h"
 #include "Save/play_stats.h"
 #include "Mission/mission_file_load.h"
-#include "Effect/plain_effect_spawn.h"
+#include "Character/spawns_from_character.h"
 #include "Map/spawn_slot.h"
 #include "Yakumono/yakumono.h"
 #include "Player/player.h"

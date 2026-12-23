@@ -1,6 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Effect/plain_effect_spawn.h"
+#include "Character/spawns_from_character.h"
 
 ScreenPoint GetMapScreenPosition(Map **map, Vec3 *position);

@@ -1,4 +1,4 @@
-#include "Pokemon/rest_time_and_home_extent.h"
+#include "Pokemon/pokemon_speeds_and_rest_times.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"
 #include "Save/save_file_mgr_and_key_masks.h"

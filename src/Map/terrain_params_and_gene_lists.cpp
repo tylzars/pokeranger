@@ -14,7 +14,7 @@
 #include "Character/character_mgr.h"
 #include "types.h"
 #include "Character/character.h"
-#include "Effect/plain_effect_spawn.h"
+#include "Character/spawns_from_character.h"
 #include "Map/map.h"
 #include "Map/spawn_slot.h"
 #include "Player/player_states_and_movement.h"

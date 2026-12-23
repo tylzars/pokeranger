@@ -12,7 +12,7 @@
 #include "Effect/effect_handle.h"
 #include "Effect/effect_emitter.h"
 #include "Character/character_handle.h"
-#include "Effect/plain_effect_spawn.h"
+#include "Character/spawns_from_character.h"
 #include "program_exit_and_flush_all.h"
 #include "memory_copy_fill_and_search.h"
 #include "formatted_print_to_buffer_and_stream.h"

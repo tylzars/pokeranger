@@ -1,4 +1,4 @@
-#include "Pokemon/waza_icon_count.h"
+#include "Pokemon/pokemon_data_table.h"
 #include "Memory/new_and_delete.h"
 #include "File/compressible_file.h"
 #include "File/data_file_entry_get.h"
