@@ -13,9 +13,9 @@
 #include "Math/vector_arithmetic.h"
 #include "Collision/map_collision.h"
 #include "Memory/startup_memory_and_devices.h"
-#include "matrix_2x2_identity.h"
-#include "fixed_vector_math.h"
-#include "code_020c1750.h"
+#include "identity_and_scale_matrices.h"
+#include "fixed_divide_and_square_root.h"
+#include "fixed_vector_operations.h"
 #include "registers.h"
 
 #pragma thumb off

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d2128.h"
-#include "cartridge_slot_access.h"
+#include "cartridge_access_and_detection.h"
+#include "cartridge_init_and_removal_handling.h"
 
 extern u32 gSupportedGameCodes[11];
 

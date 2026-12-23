@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d2b04.h"
-#include "code_020c6d00.h"
+#include "program_exit_and_flush_all.h"
+#include "reentrant_thread_mutex.h"
 
 typedef void (*SignalHandler)(s32 signalNo);
 

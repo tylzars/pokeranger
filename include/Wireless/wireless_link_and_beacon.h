@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "wireless_system_commands.h"
+#include "wireless_library_init_and_messaging.h"
 // mParentState
 #define PARENT_STATE_OPENING 1
 #define PARENT_STATE_OPEN 2

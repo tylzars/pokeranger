@@ -8,9 +8,9 @@
 #include "Graphics/call_queue.h"
 #include "Menu/hp_gauge.h"
 #include "registers.h"
-#include "code_020c3d30.h"
-#include "sound_main_init_and_channel_locks.h"
-#include "code_020bca1c.h"
+#include "geometry_rotation_and_camera_matrices.h"
+#include "sound_channel_alarm_and_capture_locks.h"
+#include "sound_sequence_players.h"
 #include "Save/game_data.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Player/player_data.h"
@@ -20,7 +20,7 @@
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Character/script_control_and_microphone.h"
 #include "Graphics/vram_upload.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 
 ModeFade::ModeFade() {}
 

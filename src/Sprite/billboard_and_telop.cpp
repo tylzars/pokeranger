@@ -27,7 +27,7 @@
 #include "Runtime/string_copy.h"
 #include "Sprite/anim_command_runner.h"
 #include "Sprite/character_and_billboard.h"
-#include "code_020cb8fc.h"
+#include "file_open_read_and_seek.h"
 #include "registers.h"
 #include "File/compressible_file.h"
 #include "Camera/camera.h"

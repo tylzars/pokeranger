@@ -255,7 +255,7 @@ struct TitleBodyIds {
 #include "File/compressible_file.h"
 #include "File/compressible_file_open.h"
 #include "File/file_init_and_open.h"
-#include "code_020cb8fc.h"
+#include "file_open_read_and_seek.h"
 #include "Character/character_mgr.h"
 
 

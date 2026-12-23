@@ -1,12 +1,12 @@
 #include "Runtime/printf_formatting.h"
 #include "Runtime/number_formatting.h"
 #include "Runtime/string_copy.h"
-#include "s_copysign.h"
-#include "code_020d5044.h"
+#include "double_sign_and_exponent_functions.h"
+#include "print_format_specifier_parsing.h"
 #include "Runtime/string_compare_n_and_find_char.h"
-#include "code_020d2d28.h"
-#include "code_020d339c.h"
-#include "flush_memcmp_raise_and_string_copy.h"
+#include "stream_write_and_wide_string_conversion.h"
+#include "memory_copy_fill_and_search.h"
+#include "string_length_count.h"
 
 #pragma thumb off
 

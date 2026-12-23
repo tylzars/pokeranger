@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d14e0.h"
+#include "wireless_state_connection_and_data_requests.h"
 
 u16 *BuildPeerIdText(u32 peerId);
 void SplitPeerId(u32 peerId, u32 *lowPart, u32 *highPart);

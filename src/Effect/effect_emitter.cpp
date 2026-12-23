@@ -36,9 +36,9 @@
 #include "Effect/polygon_effect_spawn_and_list.h"
 #include "Effect/polygon_effect_mgr.h"
 #include "Math/random.h"
-#include "code_020c1b28.h"
-#include "fixed_vector_math.h"
-#include "code_020c1750.h"
+#include "fixed_arctangent.h"
+#include "fixed_divide_and_square_root.h"
+#include "fixed_vector_operations.h"
 
 #pragma thumb off
 

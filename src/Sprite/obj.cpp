@@ -24,7 +24,7 @@
 #include "Sprite/obj_vram_free.h"
 #include "Sprite/obj_size_bits.h"
 #include "Sprite/obj_vram_queue.h"
-#include "code_020c4468.h"
+#include "background_sprite_and_palette_loading.h"
 #include "Graphics/call_queue.h"
 #include "Sprite/obj_draw.h"
 #include "types.h"

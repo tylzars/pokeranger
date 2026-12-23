@@ -30,7 +30,8 @@
 - `-str reuse` for all code: 156 strings that one game file uses several times are in the ROM once; the 4 that one file
   has twice (`capture_line.cpp`, `map_data.cpp`) belong to inline functions, which give the same data with
   either setting.
-  Library code: code_020d5ef4 in `libs/msl/` only builds to its bytes with it, and no other library file changes.
+  Library code: `libs/msl/src/double_to_decimal_digits.c` only builds to its bytes with it, and no
+  other library file changes.
 - Game code is C++: Thumb static initializers in main construct global objects and register their destructors.
 
 ## Not Separated

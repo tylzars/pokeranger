@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "matrix_2x2_identity.h"
+#include "identity_and_scale_matrices.h"
 #include "Message/text_printer.h"
 #include "Map/map_bg_anim.h"
 

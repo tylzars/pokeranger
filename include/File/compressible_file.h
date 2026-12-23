@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "decompression_context_and_init.h"
+#include "memory_init_and_decompression_context.h"
 #include "File/compressible_file_open.h"
 
 extern "C" {

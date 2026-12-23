@@ -7,7 +7,7 @@
 #include "Math/random_below.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "Character/character_mgr.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "Memory/new_and_delete.h"
 #include "Sprite/obj_attr_bits_and_parked.h"
 #include "Sprite/obj_anim_finished.h"

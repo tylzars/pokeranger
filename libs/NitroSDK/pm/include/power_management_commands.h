@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "registers.h"
-#include "interrupt_control_7.h"
-#include "code_020c6950.h"
+#include "interrupt_callbacks_and_enable_mask.h"
+#include "console_type_detection.h"
 
 typedef void (*PMSleepCallback)(void *arg);
 

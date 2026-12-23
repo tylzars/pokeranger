@@ -1,6 +1,6 @@
 #include "Script/script_threads.h"
 #include "Character/character_mgr.h"
-#include "code_020c80ec.h"
+#include "terminate_by_endless_halt.h"
 #include "Character/character_handle_set.h"
 #include "Script/script_commands.h"
 

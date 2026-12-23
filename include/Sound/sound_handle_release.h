@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020bca1c.h"
+#include "sound_sequence_players.h"
 
 struct SoundMgr;
 

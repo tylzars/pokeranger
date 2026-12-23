@@ -6,7 +6,7 @@
 #include "File/data_file_load.h"
 #include "Runtime/string_copy_limited.h"
 #include "Map/map_bmp_data.h"
-#include "code_020cb8fc.h"
+#include "file_open_read_and_seek.h"
 #include "File/compressible_file.h"
 
 #pragma thumb on

@@ -1,7 +1,7 @@
 #include "Graphics/vblank_interrupt.h"
 #include "registers.h"
-#include "code_020c2078.h"
-#include "interrupt_control_7.h"
+#include "vertical_and_horizontal_blank_interrupts.h"
+#include "interrupt_callbacks_and_enable_mask.h"
 #include "Graphics/call_queue.h"
 
 #pragma thumb off

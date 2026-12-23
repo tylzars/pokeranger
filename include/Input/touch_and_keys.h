@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "touch_panel_sampling.h"
+#include "touch_panel_calibration_and_sampling.h"
 #include "Mode/game.h"
 #include "Runtime/hsn_templates.h"
 

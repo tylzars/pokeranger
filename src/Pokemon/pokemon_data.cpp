@@ -7,7 +7,7 @@
 #include "File/data_file_entry_find.h"
 #include "File/data_file_load.h"
 #include "Menu/menu_screens.h"
-#include "code_020cb8fc.h"
+#include "file_open_read_and_seek.h"
 #include "Pokemon/pokemon.h"
 #include "Pokemon/hit_rate.h"
 #include "Save/game_data.h"

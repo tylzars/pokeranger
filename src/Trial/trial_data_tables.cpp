@@ -11,8 +11,8 @@
 #include "File/compressible_file.h"
 #include "Save/game_data.h"
 #include "Mode/mode_mgr_classes.h"
-#include "code_020c7d94.h"
-#include "code_020cb8fc.h"
+#include "tick_counter_and_alarm_init.h"
+#include "file_open_read_and_seek.h"
 
 #pragma thumb on
 

@@ -31,7 +31,7 @@
 #include "Math/map_random_below.h"
 #include "Pokemon/state_record_effect.h"
 #include "Math/vector_arithmetic.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "Pokemon/record_effect_stop.h"
 #include "Pokemon/action_fields_reset.h"
 #include "Pokemon/states_grow_and_attack.h"

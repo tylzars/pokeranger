@@ -14,7 +14,7 @@
 #include "Runtime/hsn_templates.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Memory/new_and_delete.h"
-#include "touch_panel_sampling.h"
+#include "touch_panel_calibration_and_sampling.h"
 #include "Map/map.h"
 #include "Yakumono/yakumono_state_update.h"
 #include "Script/script_threads.h"

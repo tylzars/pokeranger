@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "sound_archive_load.h"
-#include "code_020be83c.h"
-#include "code_020bca1c.h"
-#include "sound_main_init_and_channel_locks.h"
+#include "sound_archive_open_and_lookup.h"
+#include "sound_archive_data_loading.h"
+#include "sound_sequence_players.h"
+#include "sound_channel_alarm_and_capture_locks.h"
 
 // plays the sounds of the waza sound archive files on two players in turn
 struct WazaSound {

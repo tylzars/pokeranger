@@ -7,7 +7,7 @@
 #include "Collision/probe_map_and_free_tests.h"
 #include "Math/vector_length_xz.h"
 #include "Math/vector_arithmetic.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "Collision/wall_overlap_sides.h"
 // direction of the sweep
 #define MOVE_DIR_NONE 0

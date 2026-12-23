@@ -1,6 +1,6 @@
 #include "Math/vector_resize.h"
 #include "Math/vector_arithmetic.h"
-#include "code_020c1750.h"
+#include "fixed_vector_operations.h"
 
 #pragma thumb off
 

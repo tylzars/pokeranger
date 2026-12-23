@@ -25,7 +25,7 @@
 #include "Pokemon/pokemon_capture_and_state_sets.h"
 #include "Math/wrap_radians.h"
 #include "Pokemon/fall_accel_and_speed_rate.h"
-#include "code_020c1b28.h"
+#include "fixed_arctangent.h"
 #include "Pokemon/collision_size_and_idle.h"
 #include "Math/map_random.h"
 #include "Pokemon/pre_state_update.h"

@@ -3,7 +3,7 @@
 #include "Runtime/string_copy.h"
 #include "Menu/menu_screens.h"
 #include "file_command_handlers.h"
-#include "code_020cb8fc.h"
+#include "file_open_read_and_seek.h"
 #include "Effect/polygon_effect_kind_updates.h"
 #include "File/compressible_file.h"
 #include "File/compressible_file_open.h"

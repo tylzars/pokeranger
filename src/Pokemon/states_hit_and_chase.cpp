@@ -39,7 +39,7 @@
 #include "Pokemon/state_set.h"
 #include "Player/player_position.h"
 #include "Math/vector_arithmetic.h"
-#include "code_020c1b28.h"
+#include "fixed_arctangent.h"
 #include "Map/map.h"
 #include "Sound/sound_mgr.h"
 

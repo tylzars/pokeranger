@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "sound_sequence_archive_entry_lookup.h"
 #include "sound_fader.h"
-#include "code_020c1348.h"
-#include "code_020c6ad0.h"
+#include "blocking_message_queue.h"
 
 typedef void (*NNSSndCaptureCallback)(void *bufferL, void *bufferR, u32 len, u32 format, void *arg);
 

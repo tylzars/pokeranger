@@ -3,7 +3,7 @@
 #include "Wireless/packet_header_size.h"
 #include "Wireless/wireless_state.h"
 #include "Save/save_file_refs.h"
-#include "callees_020ca000.h"
+#include "interrupt_and_copy_declarations.h"
 #include "Wireless/wireless_link_and_beacon.h"
 
 // XORs the words with a linear congruential stream; the same call scrambles and unscrambles.

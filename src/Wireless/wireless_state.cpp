@@ -1,6 +1,6 @@
 #include "Wireless/wireless_state.h"
 #include "Wireless/wireless_link_and_beacon.h"
-#include "cpu_copy_fill_2.h"
+#include "processor_copy_and_fill_loops.h"
 
 static u16 gPeerIdText[10];
 static WirelessControl gWirelessControlMemory;

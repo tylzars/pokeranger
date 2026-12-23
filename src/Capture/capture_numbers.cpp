@@ -18,7 +18,7 @@
 #include "File/data_file_entry_get.h"
 #include "File/data_file_load.h"
 #include "Menu/menu_screens.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "registers.h"
 #include "Sprite/billboard_set_data_restart.h"
 #include "File/compressible_file.h"

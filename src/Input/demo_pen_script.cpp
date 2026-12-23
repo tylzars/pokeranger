@@ -18,9 +18,9 @@
 #include "Character/character_handle_queries.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Character/character_handle_set.h"
-#include "code_020d2b04.h"
-#include "code_020d339c.h"
-#include "code_020d3510.h"
+#include "program_exit_and_flush_all.h"
+#include "memory_copy_fill_and_search.h"
+#include "formatted_print_to_buffer_and_stream.h"
 #include "Map/map.h"
 #include "Memory/heap_exp_and_heap_mgr.h"
 #include "Menu/hp_gauge.h"
@@ -30,8 +30,8 @@
 #include "Character/character_handle_struct.h"
 #include "Script/script_threads.h"
 #include "Math/sin_cos.h"
-#include "fixed_vector_math.h"
-#include "code_020c1b28.h"
+#include "fixed_divide_and_square_root.h"
+#include "fixed_arctangent.h"
 #include "Input/input_mgr_and_random_player_id.h"
 
 static s32 gDemoPenDebugFrames;

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "swi_runtime_support_4.h"
+#include "unwind_action_code_read.h"
 // Exception action codes, the low five bits of an action byte
 #define EXCEPTION_ACTION_BRANCH 1
 #define EXCEPTION_ACTION_DESTROY_LOCAL 2

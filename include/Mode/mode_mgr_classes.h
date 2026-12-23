@@ -18,7 +18,7 @@
 #include "Player/player_data.h"
 #include "Sound/mode_sound_load.h"
 #include "Mission/mission_file_load.h"
-#include "code_020c22f0.h"
+#include "vram_bank_assign_reset_and_disable.h"
 #include "registers.h"
 
 extern "C" char SDK_OVERLAY_OV014_ID[];

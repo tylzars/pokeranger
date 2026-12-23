@@ -11,7 +11,7 @@ typedef struct MissionPoint {
     /* 08 */ s32 mZ;
 } MissionPoint;
 
-#include "code_020c7d94.h"
+#include "tick_counter_and_alarm_init.h"
 #include "Sprite/billboard_pool_alloc.h"
 #include "Map/map_base_and_mgr_parts.h"
 #include "Player/player_state_update.h"

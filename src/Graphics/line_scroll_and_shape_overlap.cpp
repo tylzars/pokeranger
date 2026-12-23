@@ -5,7 +5,7 @@
 #include "Graphics/line_scroll_layer_state.h"
 #include "Collision/shape_init.h"
 #include "Math/normalize_length_and_rotate.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "registers.h"
 
 #pragma thumb off

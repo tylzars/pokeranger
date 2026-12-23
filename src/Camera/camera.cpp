@@ -1,9 +1,9 @@
 #include "Camera/camera.h"
 #include "Math/vector_arithmetic.h"
-#include "fixed_vector_math.h"
-#include "code_020c3d30.h"
+#include "fixed_divide_and_square_root.h"
+#include "geometry_rotation_and_camera_matrices.h"
 #include "Camera/map_camera_class.h"
-#include "code_020c7ce8.h"
+#include "exception_handler_setup.h"
 
 #pragma thumb off
 #pragma optimize_for_size off

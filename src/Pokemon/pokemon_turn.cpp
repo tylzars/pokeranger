@@ -4,7 +4,7 @@
 #include "Math/wrap_radians.h"
 #include "Pokemon/face_heading.h"
 #include "Pokemon/pokemon_headings.h"
-#include "code_020c1b28.h"
+#include "fixed_arctangent.h"
 
 #pragma thumb on
 

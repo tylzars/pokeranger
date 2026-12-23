@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Message/text_printer.h"
 #include "Collision/cell_terrain.h"
-#include "matrix_2x2_identity.h"
+#include "identity_and_scale_matrices.h"
 
 struct HitNormal : Vec3 {
     HitNormal() {}

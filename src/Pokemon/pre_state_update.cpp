@@ -20,7 +20,7 @@
 #include "Pokemon/pokemon_capture_and_state_sets.h"
 #include "Party/party_and_map_shake_calls.h"
 #include "Effect/effect_stop_by_id_owner.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "Player/player_data.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Map/map.h"

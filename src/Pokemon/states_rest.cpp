@@ -20,7 +20,7 @@
 #include "Math/wrap_radians.h"
 #include "Sound/stream_and_waza_sound.h"
 #include "Character/character_in_view.h"
-#include "code_020c1b28.h"
+#include "fixed_arctangent.h"
 #include "Math/sin_cos.h"
 #include "Sound/sound_mgr.h"
 

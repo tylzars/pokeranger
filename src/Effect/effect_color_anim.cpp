@@ -9,8 +9,8 @@
 #include "File/data_file_entry_get.h"
 #include "Memory/new_and_delete.h"
 #include "Memory/new_and_block_alloc.h"
-#include "fixed_vector_math.h"
-#include "code_020cb8fc.h"
+#include "fixed_divide_and_square_root.h"
+#include "file_open_read_and_seek.h"
 #include "File/compressible_file.h"
 
 void PushEffectColorAnim(EffectColorAnim *anim, EffectColorAnimList *list) {

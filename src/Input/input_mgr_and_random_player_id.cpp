@@ -9,9 +9,9 @@
 #include "Runtime/array_cleanup.h"
 #include "Runtime/array_construct.h"
 #include "Effect/polygon_effect_kind_updates.h"
-#include "code_020c8100.h"
-#include "code_020c7d94.h"
-#include "cpu_copy_fill_2.h"
+#include "reset_request_and_mac_address.h"
+#include "tick_counter_and_alarm_init.h"
+#include "processor_copy_and_fill_loops.h"
 
 u16 GetHeldKeys(InputState *state) {
     return state->mHeldKeys;

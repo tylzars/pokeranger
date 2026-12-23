@@ -8,7 +8,7 @@
 #include "Runtime/array_element_destroy.h"
 #include "Runtime/array_cleanup.h"
 #include "Input/demo_pen_script.h"
-#include "code_020d2b04.h"
+#include "program_exit_and_flush_all.h"
 
 #pragma thumb off
 

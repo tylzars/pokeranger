@@ -35,7 +35,7 @@
 #include "Pokemon/hit_rate.h"
 #include "Math/map_random.h"
 #include "Math/map_random_below.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "Pokemon/height_change_chance.h"
 #include "Pokemon/bob_offset.h"
 #include "Pokemon/rest_time_and_home_extent.h"

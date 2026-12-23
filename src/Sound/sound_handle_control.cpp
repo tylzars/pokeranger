@@ -1,8 +1,8 @@
 #include "Sound/sound_handle_control.h"
 #include "Sound/current_sound_archive.h"
-#include "code_020bca1c.h"
-#include "code_020be83c.h"
-#include "code_020bf498.h"
+#include "sound_sequence_players.h"
+#include "sound_archive_data_loading.h"
+#include "sound_archive_sequence_start.h"
 #include "Mode/sound_mgr_and_game.h"
 #define SOUND_PAN_MIN -128
 #define SOUND_PAN_MAX 127

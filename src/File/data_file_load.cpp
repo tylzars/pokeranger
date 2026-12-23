@@ -1,5 +1,5 @@
 #include "File/data_file_load.h"
-#include "code_020c80ec.h"
+#include "terminate_by_endless_halt.h"
 
 #pragma thumb on
 #pragma optimization_level 0

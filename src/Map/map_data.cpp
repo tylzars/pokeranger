@@ -6,7 +6,7 @@
 #include "File/compressible_file_open.h"
 #include "Menu/menu_screens.h"
 #include "Character/character_mgr.h"
-#include "code_020cb8fc.h"
+#include "file_open_read_and_seek.h"
 #include "File/compressible_file.h"
 #include "Memory/new_and_delete.h"
 #include "Mission/mission_data_and_triggers.h"

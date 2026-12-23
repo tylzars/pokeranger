@@ -11,11 +11,11 @@
 #include "Memory/new_and_delete.h"
 #include "Memory/new_and_block_alloc.h"
 #include "Camera/camera.h"
-#include "display_blend_affine_setup.h"
-#include "code_020c3aac.h"
-#include "code_020c3d30.h"
-#include "code_020c2078.h"
-#include "code_020cc1b8.h"
+#include "color_blend_and_background_affine.h"
+#include "geometry_engine_reset_and_state.h"
+#include "geometry_rotation_and_camera_matrices.h"
+#include "vertical_and_horizontal_blank_interrupts.h"
+#include "overlay_load_start_and_unload.h"
 #include "registers.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"
@@ -46,7 +46,7 @@
 #include "Graphics/bg_sizes_set.h"
 #include "Graphics/bg_setup.h"
 #include "Sound/sound_mgr.h"
-#include "code_020cb8fc.h"
+#include "file_open_read_and_seek.h"
 
 extern "C" char SDK_OVERLAY_OV015_ID[];
 #define CHECK_STATE_STOPPED 0

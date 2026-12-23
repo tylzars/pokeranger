@@ -6,7 +6,7 @@
 #include "File/data_file_load.h"
 #include "Runtime/string_compare_n_and_find_char.h"
 #include "Runtime/string_copy.h"
-#include "code_020cb8fc.h"
+#include "file_open_read_and_seek.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Mode/game.h"
 #include "File/compressible_file.h"

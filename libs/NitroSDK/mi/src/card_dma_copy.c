@@ -1,6 +1,6 @@
 #include "card_dma_copy.h"
-#include "code_020c833c.h"
-#include "code_01fff3e0.h"
+#include "dma_and_halfword_copy_and_fill.h"
+#include "dma_transfer_start_and_card_reboot.h"
 
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     vu32 *channel;

@@ -9,10 +9,10 @@
 #include "File/file_init_and_open.h"
 #include "File/file_system_and_microphone.h"
 #include "Graphics/call_queue.h"
-#include "code_020c1f28.h"
-#include "code_020c4468.h"
-#include "code_020d3510.h"
-#include "code_020cb8fc.h"
+#include "display_mode_and_brightness.h"
+#include "background_sprite_and_palette_loading.h"
+#include "formatted_print_to_buffer_and_stream.h"
+#include "file_open_read_and_seek.h"
 #include "registers.h"
 #define TITLE_KIND_CHARS 0
 #define TITLE_KIND_PALETTE 1

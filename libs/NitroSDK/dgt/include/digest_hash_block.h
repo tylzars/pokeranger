@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "digest_hmac_overlay_hash.h"
+#include "keyed_message_digest.h"
 
 #ifdef __cplusplus
 extern "C" {

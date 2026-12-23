@@ -15,7 +15,7 @@
 #include "Effect/emitter_release.h"
 #include "Effect/emitter_alloc.h"
 #include "Sound/stream_and_waza_sound.h"
-#include "code_020c1b28.h"
+#include "fixed_arctangent.h"
 #include "Capture/line_end_map_positions.h"
 #include "Camera/shake_pattern_start.h"
 #include "Sprite/anim_player.h"

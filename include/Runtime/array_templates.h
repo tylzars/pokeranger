@@ -2,9 +2,9 @@
 
 #include "types.h"
 #include "Runtime/memory_clear.h"
-#include "code_020d2b04.h"
-#include "code_020d339c.h"
-#include "code_020d3510.h"
+#include "program_exit_and_flush_all.h"
+#include "memory_copy_fill_and_search.h"
+#include "formatted_print_to_buffer_and_stream.h"
 
 struct ArrayTag {
     /* 00 */ u8 mUnk_00;

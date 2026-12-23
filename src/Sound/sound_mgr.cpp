@@ -1,12 +1,12 @@
 #include "Sound/sound_mgr.h"
 #include "Sound/current_sound_archive.h"
-#include "code_020bca1c.h"
-#include "code_020be44c.h"
-#include "code_020be83c.h"
-#include "code_020bf498.h"
-#include "code_020bc7c0.h"
+#include "sound_sequence_players.h"
+#include "sound_heap_allocation_and_levels.h"
+#include "sound_archive_data_loading.h"
+#include "sound_archive_sequence_start.h"
+#include "sound_system_init_update_and_sleep.h"
 #include "Mode/sound_mgr_and_game.h"
-#include "sound_archive_load.h"
+#include "sound_archive_open_and_lookup.h"
 #include "Sound/sound_handle_control.h"
 
 SoundMgr *gSound;

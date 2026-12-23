@@ -7,7 +7,7 @@
 #include "Graphics/obj_palette_vram_mgr.h"
 #include "Sprite/obj_staging_words.h"
 #include "Graphics/call_queue.h"
-#include "code_020c22f0.h"
+#include "vram_bank_assign_reset_and_disable.h"
 #include "registers.h"
 
 class ObjPlttVramSubMgr;

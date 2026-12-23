@@ -2,6 +2,6 @@
     .bss        start:0x027c0060 end:0x027c0060 kind:bss align:32
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/data_027c0000.c:
+libs/NitroSDK/os/src/interrupt_handler_table.c:
     complete
     .data       start:0x027c0000 end:0x027c0060

@@ -5,7 +5,7 @@
 #include "Character/character_mgr.h"
 #include "Runtime/hsn_templates.h"
 #include "Camera/camera.h"
-#include "code_020c6950.h"
+#include "console_type_detection.h"
 
 #pragma push
 #pragma thumb off

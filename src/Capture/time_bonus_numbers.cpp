@@ -16,7 +16,7 @@
 #include "Math/random_below.h"
 #include "Runtime/array_cleanup.h"
 #include "Runtime/array_construct.h"
-#include "code_020cb8fc.h"
+#include "file_open_read_and_seek.h"
 #include "types.h"
 #include "Sprite/anim_command_runner.h"
 #include "Sprite/character_and_billboard.h"

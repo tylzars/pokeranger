@@ -1,8 +1,8 @@
 #include "Commu/text_digest_check.h"
 #include "Memory/new_and_block_alloc.h"
 #include "Memory/new_and_delete.h"
-#include "hash_digest_and_scan_match.h"
-#include "cpu_copy_fill_2.h"
+#include "one_call_message_digest.h"
+#include "processor_copy_and_fill_loops.h"
 
 static u8 gTextDigests[][20] = {
     {0x01, 0x8e, 0xba, 0x1f, 0x6c, 0x71, 0x73, 0x3c, 0x99, 0x10,

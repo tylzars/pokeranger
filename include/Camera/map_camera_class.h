@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020c1750.h"
+#include "fixed_vector_operations.h"
 #include "Character/character_handle_struct.h"
 #include "Graphics/zsort_and_polygon_attr.h"
 

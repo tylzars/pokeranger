@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "Memory/initialize_class_and_arena_heap.h"
-#include "code_020c6950.h"
-#include "clock_chip_access_2.h"
+#include "console_type_detection.h"
+#include "real_time_clock_requests.h"
 
 #pragma push
 #pragma thumb off

@@ -15,9 +15,9 @@
 #include "Effect/effect_alive_test.h"
 #include "Graphics/shadow_settings.h"
 #include "Pokemon/states_fly_away_and_circle.h"
-#include "display_blend_affine_setup.h"
-#include "code_020c3aac.h"
-#include "code_020c3d30.h"
+#include "color_blend_and_background_affine.h"
+#include "geometry_engine_reset_and_state.h"
+#include "geometry_rotation_and_camera_matrices.h"
 
 #pragma thumb off
 

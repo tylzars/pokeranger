@@ -14,7 +14,7 @@
 #include "Math/vector_length_xz.h"
 #include "Math/vector_arithmetic.h"
 #include "Map/map_screen_position.h"
-#include "code_020c1b28.h"
+#include "fixed_arctangent.h"
 #include "Collision/map_collision.h"
 
 struct TerrainStepEffects {

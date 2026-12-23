@@ -5,7 +5,7 @@
 struct ObjDescEntry;
 #include "Character/character_handle_struct.h"
 #include "Character/script_control_create.h"
-#include "code_020c1750.h"
+#include "fixed_vector_operations.h"
 #include "Math/random_next.h"
 #include "Graphics/palette_blend.h"
 #include "Graphics/texture_vram.h"

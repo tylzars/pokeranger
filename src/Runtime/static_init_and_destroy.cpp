@@ -1,5 +1,5 @@
 #include "Runtime/static_init_and_destroy.h"
-#include "type_string_match_and_global_object_register.h"
+#include "global_object_destructor_registration.h"
 
 #pragma thumb off
 #pragma optimize_for_size off

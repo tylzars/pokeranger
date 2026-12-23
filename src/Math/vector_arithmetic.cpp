@@ -1,6 +1,6 @@
 #include "Math/vector_arithmetic.h"
-#include "fixed_vector_math.h"
-#include "code_020c1750.h"
+#include "fixed_divide_and_square_root.h"
+#include "fixed_vector_operations.h"
 
 #pragma thumb off
 

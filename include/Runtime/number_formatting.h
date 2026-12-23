@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d5044.h"
-#include "code_020d5ef4.h"
+#include "print_format_specifier_parsing.h"
+#include "double_to_decimal_digits.h"
 
 void RoundDecimal(DecimalDigits *number, s32 keep);
 

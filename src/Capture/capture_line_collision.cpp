@@ -6,8 +6,8 @@
 #include "Player/player_hits_holds_map_change.h"
 #include "Effect/emitter_alloc.h"
 #include "Effect/effect_spawn.h"
-#include "fixed_vector_math.h"
-#include "code_020c1b28.h"
+#include "fixed_divide_and_square_root.h"
+#include "fixed_arctangent.h"
 #include "Map/map.h"
 
 #pragma thumb off

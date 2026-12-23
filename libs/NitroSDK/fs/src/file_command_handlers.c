@@ -1,8 +1,8 @@
 #include "file_command_handlers.h"
-#include "code_020cb8fc.h"
-#include "callees_020ca000.h"
-#include "code_020ca33c.h"
-#include "code_020c615c.h"
+#include "file_open_read_and_seek.h"
+#include "interrupt_and_copy_declarations.h"
+#include "file_command_dispatch.h"
+#include "thread_creation_and_scheduling.h"
 
 // Compares two names for len characters, ignoring case; returns the difference of the first pair that differs.
 s32 FSi_StrNICmp(const u8 *str1, const u8 *str2, u32 len) {

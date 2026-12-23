@@ -1,5 +1,5 @@
 #include "Wireless/packet_scramble_seed.h"
-#include "code_020c7d94.h"
+#include "tick_counter_and_alarm_init.h"
 #include "registers.h"
 
 u32 MakeScrambleSeed() {

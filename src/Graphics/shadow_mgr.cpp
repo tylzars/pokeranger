@@ -13,7 +13,7 @@
 #include "Runtime/array_construct.h"
 #include "Runtime/array_new.h"
 #include "Graphics/texture_vram.h"
-#include "cpu_copy_fill_2.h"
+#include "processor_copy_and_fill_loops.h"
 #include "registers.h"
 #include "Map/map_base_and_mgr_parts.h"
 #include "File/compressible_file.h"

@@ -3,7 +3,7 @@
 #include "Input/touch_and_keys.h"
 #include "types.h"
 #include "Runtime/hsn_templates.h"
-#include "sound_archive_load.h"
+#include "sound_archive_open_and_lookup.h"
 #include "Menu/menu_screens.h"
 #include "Mode/mode_mgr_classes.h"
 #include "Graphics/vblank_interrupt.h"

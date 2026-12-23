@@ -7,7 +7,7 @@
 #include "Math/random_below.h"
 #include "Character/character_mgr.h"
 #include "Map/map_base_and_mgr_parts.h"
-#include "code_020c1750.h"
+#include "fixed_vector_operations.h"
 #include "Menu/menu_screens.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"

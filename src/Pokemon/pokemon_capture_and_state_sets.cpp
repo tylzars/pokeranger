@@ -1,6 +1,6 @@
 #include "Pokemon/pokemon_capture_and_state_sets.h"
 #include "Math/vector_arithmetic.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Character/character_mgr.h"

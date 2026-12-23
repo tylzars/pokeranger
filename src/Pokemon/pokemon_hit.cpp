@@ -1,7 +1,7 @@
 #include "Pokemon/pokemon_hit.h"
 #include "Pokemon/hit_rate.h"
 #include "Pokemon/hit_time.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "Save/game_data.h"
 #include "Pokemon/pokemon_apply_hit.h"
 #include "Pokemon/state_set.h"

@@ -8,7 +8,7 @@
 #include "Script/map_point.h"
 #include "Yakumono/yakumono_state_update.h"
 #include "Message/message_window.h"
-#include "code_020d339c.h"
+#include "memory_copy_fill_and_search.h"
 
 class Character;
 struct ScriptMgr;

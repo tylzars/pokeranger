@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020b7f44.h"
+#include "signature_verification.h"
 
 // Bytes of signature in front of the entry table
 #define SIGNATURE_SIZE 0x80

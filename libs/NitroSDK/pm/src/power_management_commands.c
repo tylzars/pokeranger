@@ -1,10 +1,10 @@
 #include "power_management_commands.h"
-#include "code_020ceb20.h"
-#include "code_020ce970.h"
-#include "interrupt_control_7.h"
-#include "code_020c9fc4.h"
-#include "code_020d2128.h"
-#include "callees_020ca000.h"
+#include "power_request_lock_and_callback.h"
+#include "power_reply_callback_and_init.h"
+#include "interrupt_callbacks_and_enable_mask.h"
+#include "arm_fifo_messaging.h"
+#include "cartridge_access_and_detection.h"
+#include "interrupt_and_copy_declarations.h"
 
 extern volatile s32 PMi_SleepEndFlag;
 extern volatile s32 PMi_SyncFlag;

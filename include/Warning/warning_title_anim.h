@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Sound/fgm_handle_class.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "Math/sin_cos.h"
 
 // mSceneryKind

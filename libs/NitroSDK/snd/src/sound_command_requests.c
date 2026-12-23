@@ -1,5 +1,5 @@
 #include "sound_command_requests.h"
-#include "code_020c929c.h"
+#include "sound_command_alarm_and_bank_data.h"
 
 // Stops the sequence on the player.
 void SND_StopSeq(int playerNo) {

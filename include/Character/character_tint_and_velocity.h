@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Player/player_states_and_movement.h"
 #include "Math/hardware_divide.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 
 void UpdateCharacterTintAndEffects(Character *character);
 

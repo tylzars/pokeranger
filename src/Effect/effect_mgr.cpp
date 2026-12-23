@@ -3,7 +3,7 @@
 #include "Map/map_base_and_mgr_parts.h"
 #include "Effect/effect_sequence_mgr.h"
 #include "Effect/effect_sound_queue_step.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "Collision/hit_area_effect_bonus.h"
 #include "Effect/effect_base.h"
 #include "Effect/polygon_effect_spawn_and_list.h"

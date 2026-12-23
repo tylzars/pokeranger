@@ -1,6 +1,6 @@
 #include "Runtime/signal_raise.h"
-#include "code_020c615c.h"
-#include "code_020d2b04.h"
+#include "thread_creation_and_scheduling.h"
+#include "program_exit_and_flush_all.h"
 
 #pragma thumb off
 #pragma optimize_for_size off

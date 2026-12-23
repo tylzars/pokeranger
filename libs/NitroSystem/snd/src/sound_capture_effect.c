@@ -1,12 +1,12 @@
 #include "sound_capture_effect.h"
 #include "sound_command_requests.h"
-#include "code_020c929c.h"
+#include "sound_command_alarm_and_bank_data.h"
+#include "sound_sequence_archive_entry_lookup.h"
 #include "sound_fader.h"
-#include "code_020c1348.h"
-#include "sound_main_init_and_channel_locks.h"
-#include "code_020c6ad0.h"
-#include "code_020bca1c.h"
-#include "code_020c6fb0.h"
+#include "sound_channel_alarm_and_capture_locks.h"
+#include "blocking_message_queue.h"
+#include "sound_sequence_players.h"
+#include "cache_flush_and_invalidate.h"
 
 static s32 sCaptureClearedWord;
 static OSMessageQueue sMesgQ;

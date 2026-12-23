@@ -8,7 +8,7 @@
 #include "Effect/effect_stop_follow_by_owner.h"
 #include "Effect/effect_finish_by_owner.h"
 #include "Effect/effect_finish_find_by_id_owner.h"
-#include "fixed_vector_math.h"
+#include "fixed_divide_and_square_root.h"
 #include "Collision/hit_area_find.h"
 #include "Collision/hit_area_effect_bonus.h"
 #include "Effect/effect_csv_tables.h"

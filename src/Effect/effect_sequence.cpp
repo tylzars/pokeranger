@@ -1,7 +1,7 @@
 #include "Effect/effect_sequence.h"
 #include "Effect/effect_sequence_ctor.h"
 #include "Effect/effect_sequence_reset.h"
-#include "cpu_copy_fill_2.h"
+#include "processor_copy_and_fill_loops.h"
 #include "Effect/effect_sequence_commands.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "Pokemon/move_target_view_and_spawn.h"
@@ -22,7 +22,7 @@
 #include "File/data_file_entry_get.h"
 #include "Memory/new_and_delete.h"
 #include "Memory/new_and_block_alloc.h"
-#include "code_020cb8fc.h"
+#include "file_open_read_and_seek.h"
 #include "File/compressible_file.h"
 #include "Character/character_handle_set.h"
 
