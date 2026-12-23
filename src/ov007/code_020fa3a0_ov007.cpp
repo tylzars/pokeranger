@@ -52,7 +52,7 @@
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    data_020f3988 = 0;
+    gBgMgr = 0;
 }
 
 #pragma thumb on
@@ -345,12 +345,12 @@ FactoryBase *ModeDistselect::func_v118() {
     switch (mUnk_9728) {
         case 0:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
-            func_020202dc(this, 0x3c);
+            FadeInMainScreen(this, 0x3c);
             mUnk_9728 = 1;
             break;
         case 1:
-            if (func_0202025c(this) != 0) {
-                if (func_02020278(this) != 0) {
+            if (IsSubScreenFadeDone(this) != 0) {
+                if (IsMainScreenFadeDone(this) != 0) {
                     MessageWindow *p;
                     mUnk_329c = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
                     p = mUnk_329c;
@@ -446,13 +446,13 @@ FactoryBase *ModeDistselect::func_v118() {
                 mUnk_9724 -= 0x222;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 30, mUnk_9724 >> 12);
             } else if (mUnk_90d4.mUnk_2ec == 0 && mUnk_93c4.mUnk_2ec == 0) {
-                func_02020214(this, 0x3c);
+                StartMainFadeToBlack(this, 0x3c);
                 func_v85(0x3c);
                 mUnk_9728 = 8;
             }
             break;
         case 8:
-            if (func_02020278(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
                 ApplySaveData(gGameData, &mUnk_00ac);
                 func_02018188(gGameData);
                 return data_020f18f8;

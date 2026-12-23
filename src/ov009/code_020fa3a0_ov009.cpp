@@ -71,8 +71,8 @@ ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
     *(Unk020fb044B *) d = *(Unk020fb044B *) e;
     *(Unk020fb044C *) &d->mUnk_260c = *(Unk020fb044C *) &e->mUnk_260c;
     DC_FlushRange(&mUnk_3c, 0x56e0);
-    func_020202dc(this, 1);
-    func_02020294(this, 1);
+    FadeInMainScreen(this, 1);
+    FadeInSubScreen(this, 1);
     SetRegionRanges(gRegionAllocator, 0x4000, 0x8000, 0xc000, 0x10000, 0, 0, 0, 0);
     ResetRanges(gRangeAllocator);
 }

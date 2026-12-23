@@ -5,14 +5,14 @@
 #include "main/code_0202ac88.h"
 #include "main/code_020a2fb4.h"
 
-ObjMainMgr *data_020f197c;
+ObjMainMgr *gObjMainMgr;
 
 #pragma thumb off
 
 ObjMainMgr::ObjMainMgr(s32 b) : ObjMgrBase(b) {
-    data_020f197c = this;
+    gObjMainMgr = this;
 }
 
 ObjSubMgr::ObjSubMgr(s32 b) : ObjMgrBase(b) {
-    data_020f1984 = this;
+    gObjSubMgr = this;
 }

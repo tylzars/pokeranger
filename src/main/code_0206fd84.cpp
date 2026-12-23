@@ -376,9 +376,9 @@ UnkStruct_0208fbf8::~UnkStruct_0208fbf8() {
 }
 
 void func_0208fbcc(UnkStruct_0208fbf8 *p, s32 q, s32 r) {
-    func_02029f10(&p->mUnk_0c24, q, r);
+    SetObjPosition(&p->mUnk_0c24, q, r);
     if (p->mUnk_0c90 != 0) {
-        func_02029f10(p->mUnk_0c90, q, r);
+        SetObjPosition(p->mUnk_0c90, q, r);
     }
 }
 
@@ -387,11 +387,11 @@ void UnkStruct_0208fbf8::func_0208fb60() {
         delete mUnk_0c94;
         mUnk_0c94 = 0;
     }
-    func_02029de4(&mUnk_0c24);
-    func_02029d60(&mUnk_0c24);
+    FreeObjCharsVram(&mUnk_0c24);
+    FreeObjPaletteVram(&mUnk_0c24);
     if (mUnk_0c90 != 0) {
-        func_02029de4(mUnk_0c90);
-        func_02029d60(mUnk_0c90);
+        FreeObjCharsVram(mUnk_0c90);
+        FreeObjPaletteVram(mUnk_0c90);
         delete mUnk_0c90;
         mUnk_0c90 = 0;
     }
@@ -414,19 +414,19 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
     DC_FlushRange(&mUnk_0004, GetFileDataSize(&f));
     LoadDataFileData(&g, &mUnk_0004, GetFileDataSize(&f));
     mUnk_0000 = (Unk0208fbf8B *) FindDataFileEntry(&g, "standObjDesc");
-    func_0202a088(&mUnk_0c24, (s32) mUnk_0000, 1, 0);
+    SetObjDesc(&mUnk_0c24, (s32) mUnk_0000, 1, 0);
     if ((mUnk_0cc4 & 0x20) != 0) {
-        func_02029b74(&mUnk_0c24, mUnk_0000->mUnk_08->mUnk_00, mUnk_0000->mUnk_08->mUnk_04);
+        QueueSubObjChars(&mUnk_0c24, mUnk_0000->mUnk_08->mUnk_00, mUnk_0000->mUnk_08->mUnk_04);
     } else {
-        func_02029be8(&mUnk_0c24, mUnk_0000->mUnk_08->mUnk_00, mUnk_0000->mUnk_08->mUnk_04);
+        QueueMainObjChars(&mUnk_0c24, mUnk_0000->mUnk_08->mUnk_00, mUnk_0000->mUnk_08->mUnk_04);
     }
-    func_0202a148(&mUnk_0c24, 0);
-    func_02029640(&mUnk_0c24);
-    func_02029eb4(&mUnk_0c24);
-    func_02029f3c(&mUnk_0c24, 0);
+    SetObjAnim(&mUnk_0c24, 0);
+    FreeObjMatrix(&mUnk_0c24);
+    RewindObjAnim(&mUnk_0c24);
+    SetObjAnimPaused(&mUnk_0c24, 0);
     k = e;
     func_02029ee4(&mUnk_0c24, k);
-    func_02029f1c(&mUnk_0c24, 1);
+    SetObjReverseParts(&mUnk_0c24, 1);
     MIi_CpuCopy16(mUnk_0000->mUnk_0c->mUnk_00, &mUnk_0c04, 0x20);
     for (i = 0; i < 16; i++) {
         u16 w = mUnk_0c04[i];
@@ -438,27 +438,27 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
         if (mUnk_0c90 == 0) {
             mUnk_0c90 = new Obj(mUnk_0c24);
         }
-        func_02029640(mUnk_0c90);
-        func_02029eb4(mUnk_0c90);
+        FreeObjMatrix(mUnk_0c90);
+        RewindObjAnim(mUnk_0c90);
         func_02029ee4(mUnk_0c90, k);
         if (mUnk_0cc0 == 1) {
-            func_02029f3c(mUnk_0c90, 0);
-            func_0202a148(mUnk_0c90, 1);
+            SetObjAnimPaused(mUnk_0c90, 0);
+            SetObjAnim(mUnk_0c90, 1);
         } else {
-            func_0202a148(mUnk_0c90, 0);
-            func_02029f3c(mUnk_0c90, 1);
+            SetObjAnim(mUnk_0c90, 0);
+            SetObjAnimPaused(mUnk_0c90, 1);
             func_0208f848(this, 1);
         }
         if (c != 0) {
             if (mUnk_0c94 == 0) {
                 mUnk_0c94 = new TouchShadowObj(mUnk_0c24);
             }
-            func_0202a148(mUnk_0c94, data_020ea990[a].mUnk_14);
-            func_02029640(mUnk_0c94);
-            func_02029eb4(mUnk_0c94);
+            SetObjAnim(mUnk_0c94, data_020ea990[a].mUnk_14);
+            FreeObjMatrix(mUnk_0c94);
+            RewindObjAnim(mUnk_0c94);
             func_02029ee4(mUnk_0c94, k);
             if (data_020ea990[a].mUnk_14 == 0) {
-                mUnk_0c94->mUnk_2d = b - (signed char) (mUnk_0c94->mUnk_24->mEntry->mBlock->mStart >> 5);
+                mUnk_0c94->mPaletteOffset = b - (signed char) (mUnk_0c94->mPaletteVram->mEntry->mBlock->mStart >> 5);
             }
         }
         mUnk_0cc1 = 1;
@@ -471,14 +471,14 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
 
 void func_0208f878(UnkStruct_0208fbf8 *a, s32 b) {
     if (a->mUnk_0c94 != 0) {
-        func_02029f5c(a->mUnk_0c94, b);
+        SetObjParked(a->mUnk_0c94, b);
     }
     func_0208fdcc(&a->mUnk_0c24, b);
     if (a->mUnk_0c90 != 0) {
         if (a->mUnk_0cc0 != 0) {
-            func_02029f5c(a->mUnk_0c90, b);
+            SetObjParked(a->mUnk_0c90, b);
         } else {
-            func_02029f5c(a->mUnk_0c90, 1);
+            SetObjParked(a->mUnk_0c90, 1);
         }
     }
 }
@@ -487,16 +487,16 @@ void func_0208f848(UnkStruct_0208fbf8 *a, s32 b) {
     Obj *p = a->mUnk_0c90;
     if (p != 0) {
         if (a->mUnk_0cc0 != 0) {
-            func_02029f5c(p, b);
+            SetObjParked(p, b);
         } else {
-            func_02029f5c(p, 1);
+            SetObjParked(p, 1);
         }
     }
 }
 
 void func_0208f830(UnkStruct_0208fbf8 *a, s32 b) {
     if (a->mUnk_0c94 != 0) {
-        func_02029f5c(a->mUnk_0c94, b);
+        SetObjParked(a->mUnk_0c94, b);
     }
 }
 
@@ -518,11 +518,11 @@ void func_0208f75c(UnkStruct_0208fbf8 *a, s32 b, s32 c, s32 d) {
         __clear(e, 16);
         e[0] = a->mUnk_0cac;
         e[3] = a->mUnk_0cac;
-        func_02029640(&a->mUnk_0c24);
-        func_0202967c(&a->mUnk_0c24, e);
+        FreeObjMatrix(&a->mUnk_0c24);
+        SetObjMatrix(&a->mUnk_0c24, e);
         if (a->mUnk_0c94 != 0) {
-            func_02029640(a->mUnk_0c94);
-            func_0202967c(a->mUnk_0c94, e);
+            FreeObjMatrix(a->mUnk_0c94);
+            SetObjMatrix(a->mUnk_0c94, e);
         }
         a->mUnk_0cb4 = d;
         a->mUnk_0cb0 = c;
@@ -531,16 +531,16 @@ void func_0208f75c(UnkStruct_0208fbf8 *a, s32 b, s32 c, s32 d) {
 
 void func_0208f724(UnkStruct_0208fbf8 *p, s32 q) {
     if (p->mUnk_0cc1 == 1) {
-        func_02029e7c(&p->mUnk_0c24, q);
+        SetObjAttrBits(&p->mUnk_0c24, q);
         if (p->mUnk_0c94 != 0) {
-            func_02029e7c(p->mUnk_0c94, q);
+            SetObjAttrBits(p->mUnk_0c94, q);
         }
     }
 }
 
 void func_0208f6ec(UnkStruct_0208fbf8 *a, s32 b, signed char c, s32 d, signed char e) {
     func_0208fcd0(&a->mUnk_0c24, b, b, d, e,
-                  (signed char) (c - (signed char) (a->mUnk_0c24.mUnk_24->mEntry->mBlock->mStart >> 5)));
+                  (signed char) (c - (signed char) (a->mUnk_0c24.mPaletteVram->mEntry->mBlock->mStart >> 5)));
 }
 
 void func_0208f674(UnkStruct_0208fbf8 *a, u8 b) {
@@ -548,15 +548,15 @@ void func_0208f674(UnkStruct_0208fbf8 *a, u8 b) {
         a->mUnk_0c24.mUnk_69 = b;
         if ((a->mUnk_0cc4 & 0x20) != 0) {
             if (b == 0) {
-                func_02029ab4(&a->mUnk_0c24, a->mUnk_0c04, 0x20);
+                QueueSubObjPalette(&a->mUnk_0c24, a->mUnk_0c04, 0x20);
             } else {
-                func_02029ab4(&a->mUnk_0c24, a->mUnk_0000->mUnk_0c->mUnk_00, 0x20);
+                QueueSubObjPalette(&a->mUnk_0c24, a->mUnk_0000->mUnk_0c->mUnk_00, 0x20);
             }
         } else {
             if (b == 0) {
-                func_02029b14(&a->mUnk_0c24, a->mUnk_0c04, 0x20);
+                QueueMainObjPalette(&a->mUnk_0c24, a->mUnk_0c04, 0x20);
             } else {
-                func_02029b14(&a->mUnk_0c24, a->mUnk_0000->mUnk_0c->mUnk_00, 0x20);
+                QueueMainObjPalette(&a->mUnk_0c24, a->mUnk_0000->mUnk_0c->mUnk_00, 0x20);
             }
         }
     }
@@ -567,9 +567,9 @@ BOOL func_0208f614(UnkStruct_0208fbf8 *p) {
         return 0;
     }
     if (p->mUnk_0c90 != 0) {
-        s16 a = func_02029eec(&p->mUnk_0c24);
-        s16 b = func_02029ef4(&p->mUnk_0c24);
-        func_02029f10(p->mUnk_0c90, b, a);
+        s16 a = GetObjY(&p->mUnk_0c24);
+        s16 b = GetObjX(&p->mUnk_0c24);
+        SetObjPosition(p->mUnk_0c90, b, a);
     }
     if (p->mUnk_0c24.mUnk_64 != 0) {
         return 1;
@@ -605,26 +605,26 @@ int func_0208f0e8(UnkStruct_0208fbf8 *a) {
         __clear(v, 16);
         v[0] = a->mUnk_0cac;
         v[3] = a->mUnk_0cac;
-        func_02029640(&a->mUnk_0c24);
-        func_0202967c(&a->mUnk_0c24, v);
+        FreeObjMatrix(&a->mUnk_0c24);
+        SetObjMatrix(&a->mUnk_0c24, v);
         if (a->mUnk_0c94 != 0) {
-            func_02029640(a->mUnk_0c94);
-            func_0202967c(a->mUnk_0c94, v);
+            FreeObjMatrix(a->mUnk_0c94);
+            SetObjMatrix(a->mUnk_0c94, v);
         }
     }
     switch (a->mUnk_0ca0) {
         case 1:
             if (&data_020ea804[a->mUnk_0c98] != 0) {
-                c = func_02090298((s16) func_02029ef4(&a->mUnk_0c24), a->mUnk_0cbc, a->mUnk_0ca8);
-                d = func_02090298((s16) func_02029eec(&a->mUnk_0c24), a->mUnk_0cbe, a->mUnk_0ca8);
+                c = func_02090298((s16) GetObjX(&a->mUnk_0c24), a->mUnk_0cbc, a->mUnk_0ca8);
+                d = func_02090298((s16) GetObjY(&a->mUnk_0c24), a->mUnk_0cbe, a->mUnk_0ca8);
                 func_0208fbcc(a, c, d);
                 if (a->mUnk_0ca8 == 0) {
                     if (a->mUnk_0cc1 == 1) {
                         a->mUnk_0ca0 = 2;
                     }
                     func_0208f724(a, 0);
-                    if (a->mUnk_0c98 == 16 && func_02029e68(&a->mUnk_0c24) == 1) {
-                    } else if (func_02029e68(&a->mUnk_0c24) == 0) {
+                    if (a->mUnk_0c98 == 16 && IsObjParked(&a->mUnk_0c24) == 1) {
+                    } else if (IsObjParked(&a->mUnk_0c24) == 0) {
                         func_0208f848(a, 0);
                     }
                     return 1;
@@ -633,8 +633,8 @@ int func_0208f0e8(UnkStruct_0208fbf8 *a) {
             }
             break;
         case 3:
-            c = func_02090298((s16) func_02029ef4(&a->mUnk_0c24), 24, a->mUnk_0ca8);
-            d = func_02090298((s16) func_02029eec(&a->mUnk_0c24), -205, a->mUnk_0ca8);
+            c = func_02090298((s16) GetObjX(&a->mUnk_0c24), 24, a->mUnk_0ca8);
+            d = func_02090298((s16) GetObjY(&a->mUnk_0c24), -205, a->mUnk_0ca8);
             if (a->mUnk_0ca8 == 0) {
                 func_0208fbcc(a, c, d);
                 if (a->mUnk_0cc1 == 1) {
@@ -660,8 +660,8 @@ int func_0208f0e8(UnkStruct_0208fbf8 *a) {
             break;
         case 4:
             if (&data_020ea804[a->mUnk_0c98] != 0) {
-                c = func_02090298((s16) func_02029ef4(&a->mUnk_0c24), a->mUnk_0cb8, a->mUnk_0ca8);
-                d = func_02090298((s16) func_02029eec(&a->mUnk_0c24), a->mUnk_0cba, a->mUnk_0ca8);
+                c = func_02090298((s16) GetObjX(&a->mUnk_0c24), a->mUnk_0cb8, a->mUnk_0ca8);
+                d = func_02090298((s16) GetObjY(&a->mUnk_0c24), a->mUnk_0cba, a->mUnk_0ca8);
                 if (a->mUnk_0ca8 == 0) {
                     func_0208fbcc(a, c, d);
                     if (a->mUnk_0cc1 == 1) {
@@ -688,8 +688,8 @@ int func_0208f0e8(UnkStruct_0208fbf8 *a) {
             break;
         case 5:
             if (&data_020ea804[a->mUnk_0c98] != 0) {
-                c = func_02090298((s16) func_02029ef4(&a->mUnk_0c24), a->mUnk_0cb8, a->mUnk_0ca8);
-                d = func_02090298((s16) func_02029eec(&a->mUnk_0c24), a->mUnk_0cba, a->mUnk_0ca8);
+                c = func_02090298((s16) GetObjX(&a->mUnk_0c24), a->mUnk_0cb8, a->mUnk_0ca8);
+                d = func_02090298((s16) GetObjY(&a->mUnk_0c24), a->mUnk_0cba, a->mUnk_0ca8);
                 if (a->mUnk_0ca8 == 0) {
                     func_0208fbcc(a, c, d);
                     if (a->mUnk_0cc1 == 1) {
@@ -713,8 +713,8 @@ int func_0208f0e8(UnkStruct_0208fbf8 *a) {
             break;
         case 6:
             if (&data_020ea804[a->mUnk_0c98] != 0) {
-                c = func_02090298((s16) func_02029ef4(&a->mUnk_0c24), a->mUnk_0cb8, a->mUnk_0ca8);
-                d = func_02090298((s16) func_02029eec(&a->mUnk_0c24), a->mUnk_0cba, a->mUnk_0ca8);
+                c = func_02090298((s16) GetObjX(&a->mUnk_0c24), a->mUnk_0cb8, a->mUnk_0ca8);
+                d = func_02090298((s16) GetObjY(&a->mUnk_0c24), a->mUnk_0cba, a->mUnk_0ca8);
                 if (a->mUnk_0ca8 == 0) {
                     func_0208fbcc(a, c, d);
                     if (a->mUnk_0cc1 == 1) {
@@ -780,11 +780,11 @@ UnkStruct_0208eebc::UnkStruct_0208eebc(u16 a, s32 b) {
             mUnk_00[i] = 0x2529;
         }
         if ((a & 0x20) != 0) {
-            mUnk_40 = AllocPaletteVram(&data_020f1984->mUnk_3c3c, (signed char *) this, 16, 32);
+            mUnk_40 = AllocPaletteVram(&gObjSubMgr->mUnk_3c3c, (signed char *) this, 16, 32);
             DC_FlushRange(this, 32);
             QueueCallThreeArgs(gCallQueue, 0x68, (s32) this, mUnk_40->mEntry->mBlock->mStart, 32);
         } else {
-            mUnk_40 = AllocPaletteVram(&data_020f197c->mUnk_3c3c, (signed char *) this, 16, 32);
+            mUnk_40 = AllocPaletteVram(&gObjMainMgr->mUnk_3c3c, (signed char *) this, 16, 32);
             DC_FlushRange(this, 32);
             QueueCallThreeArgs(gCallQueue, 0x37, (s32) this, mUnk_40->mEntry->mBlock->mStart, 32);
         }
@@ -794,11 +794,11 @@ UnkStruct_0208eebc::UnkStruct_0208eebc(u16 a, s32 b) {
             mUnk_20[i] = 0x7fff;
         }
         if ((a & 0x20) != 0) {
-            mUnk_44 = AllocPaletteVram(&data_020f1984->mUnk_3c3c, (signed char *) mUnk_20, 16, 32);
+            mUnk_44 = AllocPaletteVram(&gObjSubMgr->mUnk_3c3c, (signed char *) mUnk_20, 16, 32);
             DC_FlushRange(mUnk_20, 32);
             QueueCallThreeArgs(gCallQueue, 0x68, (s32) mUnk_20, mUnk_44->mEntry->mBlock->mStart, 32);
         } else {
-            mUnk_44 = AllocPaletteVram(&data_020f197c->mUnk_3c3c, (signed char *) mUnk_20, 16, 32);
+            mUnk_44 = AllocPaletteVram(&gObjMainMgr->mUnk_3c3c, (signed char *) mUnk_20, 16, 32);
             DC_FlushRange(mUnk_20, 32);
             QueueCallThreeArgs(gCallQueue, 0x37, (s32) mUnk_20, mUnk_44->mEntry->mBlock->mStart, 32);
         }
@@ -1179,11 +1179,11 @@ void func_0208e818(UnkStruct_0208e818 *a, const char *b) {
     ReadFileData(&d, a, 0);
     DC_FlushRange(a, GetFileDataSize(&d));
     LoadDataFileData(&c, a, GetFileDataSize(&d));
-    func_0202a088(&a->mUnk_0e00, (s32) FindDataFileEntry(&c, "standObjDesc"), 1, 1);
-    func_0202a148(&a->mUnk_0e00, 0);
-    func_02029640(&a->mUnk_0e00);
-    func_02029eb4(&a->mUnk_0e00);
-    func_02029f3c(&a->mUnk_0e00, 0);
+    SetObjDesc(&a->mUnk_0e00, (s32) FindDataFileEntry(&c, "standObjDesc"), 1, 1);
+    SetObjAnim(&a->mUnk_0e00, 0);
+    FreeObjMatrix(&a->mUnk_0e00);
+    RewindObjAnim(&a->mUnk_0e00);
+    SetObjAnimPaused(&a->mUnk_0e00, 0);
     if (func_0208e818_inline(&d)) {
         FS_CloseFile(&d);
     }
@@ -1200,28 +1200,28 @@ void func_0208e6f4(UnkStruct_0208e818 *a) {
     switch (a->mUnk_0e4c) {
         case 3:
             if (a->mUnk_0e50 == 0) {
-                func_02029f10(&a->mUnk_0e00, a->mUnk_0e54, a->mUnk_0e56);
+                SetObjPosition(&a->mUnk_0e00, a->mUnk_0e54, a->mUnk_0e56);
                 func_02029ee4(&a->mUnk_0e00, 1);
                 a->mUnk_0e4c = 2;
                 return;
             }
-            b = func_02090298((s16) func_02029ef4(&a->mUnk_0e00), a->mUnk_0e54, *OFFSET_PTR(u16, a, 0xe50));
-            c = func_02090298((s16) func_02029eec(&a->mUnk_0e00), a->mUnk_0e56, *OFFSET_PTR(u16, a, 0xe50));
-            func_02029f10(&a->mUnk_0e00, b, c);
+            b = func_02090298((s16) GetObjX(&a->mUnk_0e00), a->mUnk_0e54, *OFFSET_PTR(u16, a, 0xe50));
+            c = func_02090298((s16) GetObjY(&a->mUnk_0e00), a->mUnk_0e56, *OFFSET_PTR(u16, a, 0xe50));
+            SetObjPosition(&a->mUnk_0e00, b, c);
             if (c < 192) {
-                func_02029f5c(&a->mUnk_0e00, 0);
+                SetObjParked(&a->mUnk_0e00, 0);
             }
             a->mUnk_0e50 = a->mUnk_0e50 - 1;
             break;
         case 4:
             if (a->mUnk_0e50 == 0) {
-                func_02029f10(&a->mUnk_0e00, 24, -32);
+                SetObjPosition(&a->mUnk_0e00, 24, -32);
                 a->mUnk_0e4c = 0;
                 return;
             }
-            b = func_02090298((s16) func_02029ef4(&a->mUnk_0e00), 24, *OFFSET_PTR(u16, a, 0xe50));
-            c = func_02090298((s16) func_02029eec(&a->mUnk_0e00), -32, a->mUnk_0e50);
-            func_02029f10(&a->mUnk_0e00, b, c);
+            b = func_02090298((s16) GetObjX(&a->mUnk_0e00), 24, *OFFSET_PTR(u16, a, 0xe50));
+            c = func_02090298((s16) GetObjY(&a->mUnk_0e00), -32, a->mUnk_0e50);
+            SetObjPosition(&a->mUnk_0e00, b, c);
             a->mUnk_0e50 = a->mUnk_0e50 - 1;
             break;
     }
@@ -1284,8 +1284,8 @@ void CursorObjBase::vfunc_08() {
             mUnk_7c = 0;
         }
     } else if (mUnk_7b == 1) {
-        b = func_02029ef4(this);
-        c = func_02029eec(this);
+        b = GetObjX(this);
+        c = GetObjY(this);
         if (mUnk_74 != b || mUnk_76 != c) {
             if (mUnk_74 > b) {
                 b = b + mUnk_78;
@@ -1309,7 +1309,7 @@ void CursorObjBase::vfunc_08() {
                     c = mUnk_76;
                 }
             }
-            func_02029f10(this, b, c);
+            SetObjPosition(this, b, c);
             if (mUnk_74 == b && mUnk_76 == c) {
                 mUnk_7b = 0;
             }
@@ -1318,9 +1318,9 @@ void CursorObjBase::vfunc_08() {
         }
     }
     if (mUnk_6c != 0) {
-        d = func_02029ef4(this);
-        e = func_02029eec(this);
-        func_02029f10(mUnk_6c, mUnk_70 + d, mUnk_72 + e);
+        d = GetObjX(this);
+        e = GetObjY(this);
+        SetObjPosition(mUnk_6c, mUnk_70 + d, mUnk_72 + e);
     }
 }
 
@@ -1359,8 +1359,8 @@ ZukanIcon::~ZukanIcon() {
 void func_0208e350(ZukanIcon *a, s32 b) {
     s32 c;
     TouchShadowObj *p;
-    func_0202a148(&a->mUnk_04, b);
-    func_0202a148(a->mUnk_04.mUnk_80, b);
+    SetObjAnim(&a->mUnk_04, b);
+    SetObjAnim(a->mUnk_04.mUnk_80, b);
     switch (b) {
         case 0:
             c = 5;
@@ -1384,7 +1384,7 @@ void func_0208e350(ZukanIcon *a, s32 b) {
             c = 0;
             break;
     }
-    a->mUnk_04.mUnk_80->mUnk_2d = c;
+    a->mUnk_04.mUnk_80->mPaletteOffset = c;
     p = a->mUnk_04.mUnk_80;
     p->mUnk_50 = 2;
     p->mUnk_52 = 2;
@@ -1392,14 +1392,14 @@ void func_0208e350(ZukanIcon *a, s32 b) {
 
 void func_0208e334(ZukanIcon *a, s32 b) {
     func_0208fdcc(&a->mUnk_04, b);
-    func_02029f5c(a->mUnk_04.mUnk_80, b);
+    SetObjParked(a->mUnk_04.mUnk_80, b);
 }
 
 void func_0208e2fc(ZukanIcon *a, s32 b, s32 c) {
     TouchShadowObj *p;
-    func_02029f10(&a->mUnk_04, b, c);
-    func_0202a140(a->mUnk_04.mUnk_80);
-    func_02029f10(a->mUnk_04.mUnk_80, b + 2, c + 2);
+    SetObjPosition(&a->mUnk_04, b, c);
+    GetObjAnim(a->mUnk_04.mUnk_80);
+    SetObjPosition(a->mUnk_04.mUnk_80, b + 2, c + 2);
     p = a->mUnk_04.mUnk_80;
     p->mUnk_50 = 2;
     p->mUnk_52 = 2;
@@ -1420,7 +1420,7 @@ void func_0208e2c4(ZukanIcon *a, u8 b) {
 }
 
 void func_0208e2a8(ZukanIcon *a, s32 b, s32 c) {
-    func_0202a088(&a->mUnk_04, b, c, 1);
+    SetObjDesc(&a->mUnk_04, b, c, 1);
     func_0208e238(a);
     func_0208e2c4(a, 1);
 }
@@ -1432,16 +1432,16 @@ void func_0208e238(ZukanIcon *a) {
     if (a->mUnk_04.mUnk_80 == 0) {
         p = new TouchShadowObj(a->mUnk_04);
         a->mUnk_04.mUnk_80 = p;
-        b = func_02029eec(&a->mUnk_04);
-        c = func_02029ef4(&a->mUnk_04);
-        func_02029f10(a->mUnk_04.mUnk_80, c + 2, b + 2);
+        b = GetObjY(&a->mUnk_04);
+        c = GetObjX(&a->mUnk_04);
+        SetObjPosition(a->mUnk_04.mUnk_80, c + 2, b + 2);
         func_02029ee4(a->mUnk_04.mUnk_80, 2);
     }
 }
 
 void func_0208e1d4(ZukanIcon *a, s32 b, s32 c, s32 d, signed char e) {
     signed char f;
-    switch (func_0202a140(&a->mUnk_04)) {
+    switch (GetObjAnim(&a->mUnk_04)) {
         case 0:
             f = 6;
             break;
@@ -1482,16 +1482,16 @@ CursorObjBase *func_0208e19c(CursorObjBase *a) {
 TouchShadowObj::~TouchShadowObj() {}
 
 void func_0208e160(CursorObjBase *a, s32 b) {
-    func_0202a148(a, b);
+    SetObjAnim(a, b);
     if (a->mUnk_80 != 0) {
-        func_0202a148(a->mUnk_80, b + 1);
+        SetObjAnim(a->mUnk_80, b + 1);
     }
 }
 
 void func_0208e140(CursorObjBase *p, s32 q, s32 r) {
-    func_02029f10(p, q, r);
+    SetObjPosition(p, q, r);
     if (p->mUnk_80 != 0) {
-        func_02029f10(p->mUnk_80, q + 2, r + 2);
+        SetObjPosition(p->mUnk_80, q + 2, r + 2);
     }
 }
 
@@ -1517,18 +1517,18 @@ void func_0208e074(CursorObjBase *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
         OFFSET_PTR(u16, a, 0x84)[i] = 0x7fff;
     }
     DC_FlushRange(OFFSET_PTR(u16, a, 0x84), 32);
-    if ((a->mUnk_1c != 0 && (a->mUnk_28 & 0x20) != 0 ? 1 : 0) == 0) {
+    if ((a->mDesc != 0 && (a->mFlags & OBJ_FLAG_SUB_SCREEN) != 0 ? 1 : 0) == 0) {
         QueueCallThreeArgs(gCallQueue, 0x37, (s32) OFFSET_PTR(u16, a, 0x84),
-                           ((e - 1) << 5) + a->mUnk_24->mEntry->mBlock->mStart, 32);
+                           ((e - 1) << 5) + a->mPaletteVram->mEntry->mBlock->mStart, 32);
     } else {
         QueueCallThreeArgs(gCallQueue, 0x68, (s32) OFFSET_PTR(u16, a, 0x84),
-                           ((e - 1) << 5) + a->mUnk_24->mEntry->mBlock->mStart, 32);
+                           ((e - 1) << 5) + a->mPaletteVram->mEntry->mBlock->mStart, 32);
     }
 }
 
 void func_0208e040(CursorObjBase *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
-    func_0202a088(a, b, e, f);
-    func_02029f1c(a, 1);
+    SetObjDesc(a, b, e, f);
+    SetObjReverseParts(a, 1);
     if (g != 0) {
         func_0208df64(a, c, d, -1);
     }
@@ -1537,7 +1537,7 @@ void func_0208e040(CursorObjBase *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
 void func_0208e020(CursorObjBase *a, s32 b) {
     func_0208fdcc(a, b);
     if (a->mUnk_80 != 0) {
-        func_02029f5c(a->mUnk_80, b);
+        SetObjParked(a->mUnk_80, b);
     }
 }
 
@@ -1549,19 +1549,19 @@ void func_0208df64(CursorObjBase *a, s32 b, s32 c, s32 d) {
     if (a->mUnk_80 == 0) {
         p = new TouchShadowObj(*a);
         a->mUnk_80 = p;
-        e = func_02029eec(a);
-        f = func_02029ef4(a);
-        func_02029f10(a->mUnk_80, f + 2, e + 2);
+        e = GetObjY(a);
+        f = GetObjX(a);
+        SetObjPosition(a->mUnk_80, f + 2, e + 2);
         func_02029ee4(a->mUnk_80, 1);
         if (d == -1) {
-            func_0202a148(a->mUnk_80, func_0202a140(a) + 1);
+            SetObjAnim(a->mUnk_80, GetObjAnim(a) + 1);
         } else {
-            func_0202a148(a->mUnk_80, d);
+            SetObjAnim(a->mUnk_80, d);
         }
         q = a->mUnk_80;
         q->mUnk_50 = b;
         q->mUnk_52 = c;
-        a->mUnk_80->mUnk_2d = 0;
+        a->mUnk_80->mPaletteOffset = 0;
     }
 }
 
@@ -1574,7 +1574,7 @@ void func_0208df3c(CursorObjBase *a, u8 b) {
 }
 
 void func_0208df34(CursorObjBase *a, s32 b) {
-    a->mUnk_2d = b;
+    a->mPaletteOffset = b;
 }
 
 void func_0208df2c(CursorObjBase *a) {
@@ -1593,7 +1593,7 @@ void func_0208dea0(SubTextureObj *a, const char *b, const char *c, s32 d) {
         LoadDataFileData(&e, a->mUnk_4c, GetFileDataSize(&f));
         a->mUnk_50 = (s32) FindDataFileEntry(&e, c);
     }
-    func_0202a088(a, a->mUnk_50, d, 1);
+    SetObjDesc(a, a->mUnk_50, d, 1);
     if (func_0208de18_inline(&f)) {
         FS_CloseFile(&f);
     }
@@ -1611,7 +1611,7 @@ void func_0208de18(SubTextureObj *a, const char *b, s32 c) {
         LoadDataFileData(&d, a->mUnk_4c, GetFileDataSize(&e));
         a->mUnk_50 = (s32) GetDataFileEntry(&d, 0);
     }
-    func_0202a088(a, a->mUnk_50, c, 1);
+    SetObjDesc(a, a->mUnk_50, c, 1);
     if (func_0208de18_inline(&e)) {
         FS_CloseFile(&e);
     }
@@ -1619,18 +1619,18 @@ void func_0208de18(SubTextureObj *a, const char *b, s32 c) {
 
 void func_0208de00(SubTextureObj *a, s32 b) {
     a->mUnk_54 = 1;
-    func_0202a088(a, a->mUnk_50, b, 1);
+    SetObjDesc(a, a->mUnk_50, b, 1);
 }
 
 void SubTextureObj::vfunc_0c() {
-    if (func_02029e68(this) == 0) {
-        func_0202971c(this);
+    if (IsObjParked(this) == 0) {
+        AdvanceObjAnim(this);
     }
 }
 
 void func_0208ddd4(SubTextureObj *a) {
-    func_02029de4(a);
-    func_02029d60(a);
+    FreeObjCharsVram(a);
+    FreeObjPaletteVram(a);
     a->mUnk_54 = 0;
 }
 
@@ -1768,17 +1768,17 @@ u8 func_0208db44(ScrollBarBase *a, u32 b, s32 c, s32 d) {
 void ScrollBarBase::ArrowObj::vfunc_08() {
     TouchObj::vfunc_08();
     if (mUnk_64 == 0) {
-        func_0202a148(this, mUnk_6c);
+        SetObjAnim(this, mUnk_6c);
     }
 }
 
 void func_0208db1c(ScrollBarBase::ArrowObj *a, s32 b) {
     a->mUnk_6c = b;
-    func_0202a148(a, a->mUnk_6c);
+    SetObjAnim(a, a->mUnk_6c);
 }
 
 void func_0208daf4(ScrollBarBase::ArrowObj *a, s32 b, s32 c, s32 d) {
-    func_0202a148(a, b);
+    SetObjAnim(a, b);
     func_0208fcd0(a, c, d, 10, 5, 0);
 }
 
@@ -1813,11 +1813,11 @@ void ScrollBarCtrl::func_v2(s32 a, s32 b) {
                 mUnk_15 = func_0208db44(this, b, 73, 150);
                 if (mUnk_14 != 0) {
                     if ((u32) b < 73) {
-                        func_02029f10(mUnk_24[0], mUnk_30, 73);
+                        SetObjPosition(mUnk_24[0], mUnk_30, 73);
                     } else if ((u32) b > 150) {
-                        func_02029f10(mUnk_24[0], mUnk_30, 150);
+                        SetObjPosition(mUnk_24[0], mUnk_30, 150);
                     } else {
-                        func_02029f10(mUnk_24[0], mUnk_30, b);
+                        SetObjPosition(mUnk_24[0], mUnk_30, b);
                     }
                 }
                 func_0208db1c(mUnk_24[0], 5);
@@ -1849,9 +1849,9 @@ void ScrollBarCtrl::func_v0() {
     if (mUnk_24[0] == 0) {
         p = new ScrollBarBase::ArrowObj(0);
         mUnk_24[0] = p;
-        func_0202a088(mUnk_24[0], (s32) mUnk_20, 3, 1);
+        SetObjDesc(mUnk_24[0], (s32) mUnk_20, 3, 1);
         func_0208db1c(mUnk_24[0], 4);
-        func_02029f10(mUnk_24[0], mUnk_30, 73);
+        SetObjPosition(mUnk_24[0], mUnk_30, 73);
         func_0208fdb4(mUnk_24[0], 1, -12, -8, 12, 8);
         mUnk_24[0]->mUnk_69 = 1;
         func_0208fdcc(mUnk_24[0], 1);
@@ -1861,14 +1861,14 @@ void ScrollBarCtrl::func_v0() {
         p = new ScrollBarBase::ArrowObj(*mUnk_24[0]);
         mUnk_24[1] = p;
         func_0208db1c(mUnk_24[1], 0);
-        func_02029f10(mUnk_24[1], mUnk_30, 53);
+        SetObjPosition(mUnk_24[1], mUnk_30, 53);
         func_0208fdb4(mUnk_24[1], 1, -12, -8, 12, 8);
     }
     if (mUnk_24[2] == 0) {
         p = new ScrollBarBase::ArrowObj(*mUnk_24[0]);
         mUnk_24[2] = p;
         func_0208db1c(mUnk_24[2], 2);
-        func_02029f10(mUnk_24[2], mUnk_30, 171);
+        SetObjPosition(mUnk_24[2], mUnk_30, 171);
         func_0208fdb4(mUnk_24[2], 1, -12, -8, 12, 8);
     }
     if (func_0208d814_inline2(&d)) {
@@ -1884,7 +1884,7 @@ void ScrollBarCtrl::func_v1(s32 a) {
 }
 
 void ScrollBarCtrl::func_v3() {
-    func_02029f10(mUnk_24[0], mUnk_30, mUnk_15 * 77 / mUnk_14 + 73);
+    SetObjPosition(mUnk_24[0], mUnk_30, mUnk_15 * 77 / mUnk_14 + 73);
 }
 
 s32 ScrollBarCtrl::func_v4(s32 a, s32 b) {
@@ -1973,11 +1973,11 @@ void DictionaryScrollBarCtrl::func_v2(s32 a, s32 b) {
             mUnk_15 = func_0208db44(this, b, 65, 152);
             if (mUnk_14 != 0) {
                 if ((u32) b < 65) {
-                    func_02029f10(mUnk_24[0], mUnk_30, 65);
+                    SetObjPosition(mUnk_24[0], mUnk_30, 65);
                 } else if ((u32) b > 152) {
-                    func_02029f10(mUnk_24[0], mUnk_30, 152);
+                    SetObjPosition(mUnk_24[0], mUnk_30, 152);
                 } else {
-                    func_02029f10(mUnk_24[0], mUnk_30, b);
+                    SetObjPosition(mUnk_24[0], mUnk_30, b);
                 }
             }
             break;
@@ -2007,9 +2007,9 @@ void DictionaryScrollBarCtrl::func_v0() {
     if (mUnk_24[0] == 0) {
         p = new ScrollBarBase::ArrowObj(0);
         mUnk_24[0] = p;
-        func_0202a088(mUnk_24[0], (s32) mUnk_20, 2, 1);
+        SetObjDesc(mUnk_24[0], (s32) mUnk_20, 2, 1);
         func_0208db1c(mUnk_24[0], 0);
-        func_02029f10(mUnk_24[0], mUnk_30, 65);
+        SetObjPosition(mUnk_24[0], mUnk_30, 65);
         func_0208fdb4(mUnk_24[0], 1, -12, -8, 12, 8);
         mUnk_24[0]->mUnk_69 = 1;
         func_0208fdcc(mUnk_24[0], 1);
@@ -2019,14 +2019,14 @@ void DictionaryScrollBarCtrl::func_v0() {
         p = new ScrollBarBase::ArrowObj(*mUnk_24[0]);
         mUnk_24[1] = p;
         func_0208db1c(mUnk_24[1], 1);
-        func_02029f10(mUnk_24[1], mUnk_30, 46);
+        SetObjPosition(mUnk_24[1], mUnk_30, 46);
         func_0208fdb4(mUnk_24[1], 1, -12, -8, 12, 8);
     }
     if (mUnk_24[2] == 0) {
         p = new ScrollBarBase::ArrowObj(*mUnk_24[0]);
         mUnk_24[2] = p;
         func_0208db1c(mUnk_24[2], 2);
-        func_02029f10(mUnk_24[2], mUnk_30, 171);
+        SetObjPosition(mUnk_24[2], mUnk_30, 171);
         func_0208fdb4(mUnk_24[2], 1, -12, -8, 12, 8);
     }
     if (func_0208cca4_inline2(&d)) {
@@ -2042,7 +2042,7 @@ void DictionaryScrollBarCtrl::func_v1(s32 a) {
 }
 
 void DictionaryScrollBarCtrl::func_v3() {
-    func_02029f10(mUnk_24[0], mUnk_30, mUnk_15 * 87 / mUnk_14 + 65);
+    SetObjPosition(mUnk_24[0], mUnk_30, mUnk_15 * 87 / mUnk_14 + 65);
 }
 
 s32 DictionaryScrollBarCtrl::func_v4(s32 a, s32 b) {
@@ -2124,13 +2124,13 @@ void func_0208cf98(MenuCompeTimer *a, s32 b) {
         d = c * 100 / 60;
         b = b - c;
         e = b % 3600 / 60;
-        func_0202a148(p, b / 3600);
-        func_0202a148(a->mUnk_44[1], 11);
-        func_0202a148(a->mUnk_44[2], e / 10);
-        func_0202a148(a->mUnk_44[3], e % 10);
-        func_0202a148(a->mUnk_44[4], 10);
-        func_0202a148(a->mUnk_44[5], d / 10);
-        func_0202a148(a->mUnk_44[6], d % 10);
+        SetObjAnim(p, b / 3600);
+        SetObjAnim(a->mUnk_44[1], 11);
+        SetObjAnim(a->mUnk_44[2], e / 10);
+        SetObjAnim(a->mUnk_44[3], e % 10);
+        SetObjAnim(a->mUnk_44[4], 10);
+        SetObjAnim(a->mUnk_44[5], d / 10);
+        SetObjAnim(a->mUnk_44[6], d % 10);
     }
 }
 
@@ -2200,9 +2200,9 @@ void func_0208cd80(MenuCompeTimer *a, s32 b) {
     v[0] = ExchangeWord(&data_020f1864->mCurrentHeap, &v[1]);
     if (a->mUnk_44[0] == 0) {
         a->mUnk_44[0] = new Obj(0);
-        func_0202a088(a->mUnk_44[0], (s32) a->mUnk_40, 1, 1);
+        SetObjDesc(a->mUnk_44[0], (s32) a->mUnk_40, 1, 1);
         func_02029ee4(a->mUnk_44[0], 2);
-        func_02029f5c(a->mUnk_44[0], 0);
+        SetObjParked(a->mUnk_44[0], 0);
         for (i = 1; i < 7; i++) {
             a->mUnk_44[i] = new Obj(*a->mUnk_44[0]);
         }
@@ -2217,7 +2217,7 @@ void func_0208cd44(MenuCompeTimer *a) {
     s32 i;
     for (i = 0; i < 7; i++) {
         if (a->mUnk_44[i] != 0) {
-            func_02029f5c(a->mUnk_44[i], 1);
+            SetObjParked(a->mUnk_44[i], 1);
             delete a->mUnk_44[i];
             a->mUnk_44[i] = 0;
         }
@@ -2228,7 +2228,7 @@ void func_0208cd44(MenuCompeTimer *a) {
 void func_0208cd18(MenuCompeTimer *a) {
     s32 i;
     for (i = 0; i < 7; i++) {
-        func_02029f10(a->mUnk_44[i], a->mUnk_62 + (i * 16 + 140), a->mUnk_64 + 164);
+        SetObjPosition(a->mUnk_44[i], a->mUnk_62 + (i * 16 + 140), a->mUnk_64 + 164);
     }
 }
 
@@ -2257,20 +2257,20 @@ void func_0208cca4(MenuBase *a, int b, int c, int d, int e) {
     a->mUnk_003c = d;
     if (a->mUnk_0038 == 0) {
         if (a->mUnk_0014.mUnk_1e != 0) {
-            func_02020214(a, d);
+            StartMainFadeToBlack(a, d);
         }
         if (a->mUnk_0014.mUnk_1f != 0) {
-            func_020201f0(a, d);
+            StartSubFadeToBlack(a, d);
         }
     }
 }
 
 void func_0208cc78(MenuBase *a, int b) {
     if (a->mUnk_0014.mUnk_1e != 0) {
-        func_020202dc(a, b);
+        FadeInMainScreen(a, b);
     }
     if (a->mUnk_0014.mUnk_1f != 0) {
-        func_02020294(a, b);
+        FadeInSubScreen(a, b);
     }
 }
 
@@ -2728,7 +2728,7 @@ void MenuMiniMapBase::func_v4() {
 }
 
 s32 MenuMiniMapBase::func_v5() {
-    return func_02020430(this);
+    return IsSubScreenFadedOut(this);
 }
 
 void func_0208b920(MenuMiniMapBase *a) {
@@ -2759,9 +2759,8 @@ void func_0208b920(MenuMiniMapBase *a) {
     v3 = (u32) v.z << 7 >> 16;
     QueueCallTwoArgs(gCallQueue, 129, (u16) (v2 >> 2 & 255), (u16) (v3 >> 2 & 255));
     if (a->mUnk_585c != 0) {
-        func_0202a148(a->mUnk_58b4[0],
-                      ((0x388c - GetPlayerCharacter(gGameData->mParties)->vfunc_138()) / 0xc91 & 7) + 5);
-        func_02029f5c(a->mUnk_58b4[0], func_02003e48(GetPlayerCharacter(gGameData->mParties)) == 0);
+        SetObjAnim(a->mUnk_58b4[0], ((0x388c - GetPlayerCharacter(gGameData->mParties)->vfunc_138()) / 0xc91 & 7) + 5);
+        SetObjParked(a->mUnk_58b4[0], func_02003e48(GetPlayerCharacter(gGameData->mParties)) == 0);
         n = 0;
         o = GetPlayerCharacter(gGameData->mParties)->mUnk_2f8;
         m = o->mUnk_364;
@@ -2825,7 +2824,7 @@ void func_0208b920(MenuMiniMapBase *a) {
                 v2 = (u32) v.x << 7 >> 16;
                 v3 = (u32) v.z << 7 >> 16;
                 w = (Obj **) ((u8 *) a + k * 4 + 0x58b4);
-                func_02029f10(*w, (s16) ((x - v2 >> 2) + 62), (s16) ((y - v3 >> 2) + 88));
+                SetObjPosition(*w, (s16) ((x - v2 >> 2) + 62), (s16) ((y - v3 >> 2) + 88));
                 d = 0;
                 switch (t[i].mUnk_00) {
                     case 2:
@@ -2848,16 +2847,16 @@ void func_0208b920(MenuMiniMapBase *a) {
                         break;
                 }
 
-                if (d != func_0202a140(*w)) {
-                    func_02029e84(*w);
-                    func_0202a148(*w, d);
+                if (d != GetObjAnim(*w)) {
+                    ResetObjAnim(*w);
+                    SetObjAnim(*w, d);
                 }
                 k++;
             }
         }
 
         for (; k < 30; k++) {
-            func_02029f10(a->mUnk_58b4[k], -32, -32);
+            SetObjPosition(a->mUnk_58b4[k], -32, -32);
         }
     }
 }
@@ -2878,15 +2877,15 @@ void func_0208b800(MenuMiniMapBase *a) {
     LoadDataFileData(&g, a->mUnk_5858, GetFileDataSize(&f));
     p = GetDataFileEntry(&g, 0);
     a->mUnk_5860[0] = new Obj(32);
-    func_0202a088(a->mUnk_5860[0], (s32) p, 4, 1);
-    func_02029f5c(a->mUnk_5860[0], 1);
+    SetObjDesc(a->mUnk_5860[0], (s32) p, 4, 1);
+    SetObjParked(a->mUnk_5860[0], 1);
     for (i = 1; i < 21; i++) {
         a->mUnk_5860[i] = new Obj(*a->mUnk_5860[0]);
-        func_02029f5c(a->mUnk_5860[i], 1);
+        SetObjParked(a->mUnk_5860[i], 1);
     }
     for (i = 0; i < 7; i++) {
         for (j = 0; j < 3; j++) {
-            func_02029f10(a->mUnk_5860[i * 3 + j], j * 16 + 192, i * 16 + 32);
+            SetObjPosition(a->mUnk_5860[i * 3 + j], j * 16 + 192, i * 16 + 32);
         }
     }
     if (func_0208acc4_inline(&f) != 0) {
@@ -2909,9 +2908,9 @@ void func_0208b708(MenuMiniMapBase *a) {
     LoadDataFileData(&g, a->mUnk_585c, GetFileDataSize(&f));
     p = GetDataFileEntry(&g, 0);
     a->mUnk_58b4[0] = new Obj(32);
-    func_0202a088(a->mUnk_58b4[0], (s32) p, 2, 1);
-    func_02029f10(a->mUnk_58b4[0], 62, 88);
-    func_0202a148(a->mUnk_58b4[0], 5);
+    SetObjDesc(a->mUnk_58b4[0], (s32) p, 2, 1);
+    SetObjPosition(a->mUnk_58b4[0], 62, 88);
+    SetObjAnim(a->mUnk_58b4[0], 5);
     for (i = 1; i < 30; i++) {
         a->mUnk_58b4[i] = new Obj(*a->mUnk_58b4[0]);
         func_02029ee4(a->mUnk_58b4[i], 2);
@@ -2989,7 +2988,7 @@ MenuMiniMapNormal::~MenuMiniMapNormal() {
 
 void MenuMiniMapNormal::func_v26() {
     if (mUnk_59bc != 0) {
-        if (func_0202a074(mUnk_59b8) != 0) {
+        if (IsObjAnimFinished(mUnk_59b8) != 0) {
             func_0208ab90();
             mUnk_59bc = 0;
         }
@@ -3246,15 +3245,15 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
                         a1 = 0;
                     }
                     if (j < (s32) GetWazaIconCount(gPokemonDataTable, a1)) {
-                        func_0202a148(mUnk_5860[j + i * 3], p);
-                        func_02029f5c(mUnk_5860[j + i * 3], 0);
+                        SetObjAnim(mUnk_5860[j + i * 3], p);
+                        SetObjParked(mUnk_5860[j + i * 3], 0);
                     } else {
-                        func_02029f5c(mUnk_5860[j + i * 3], 1);
+                        SetObjParked(mUnk_5860[j + i * 3], 1);
                     }
                 }
             } else {
                 for (j = 0; j < 3; j++) {
-                    func_02029f5c(mUnk_5860[j + i * 3], 1);
+                    SetObjParked(mUnk_5860[j + i * 3], 1);
                 }
             }
             if (CountPokemonMembers(gGameData->mParties) != 0) {
@@ -3266,7 +3265,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
             func_0208c9d4(this, 1);
         } else {
             for (j = 0; j < 3; j++) {
-                func_02029f5c(mUnk_5860[j + i * 3], 1);
+                SetObjParked(mUnk_5860[j + i * 3], 1);
             }
             w = data_020e8548;
         }
@@ -3312,11 +3311,11 @@ void MenuMiniMapNormal::func_0208abc8(s32 a) {
         LoadDataFileData(&g, mUnk_59b4, GetFileDataSize(&f));
         p = FindDataFileEntry(&g, "standObjDesc");
         mUnk_59b8 = new Obj(0x1020);
-        func_0202a088(mUnk_59b8, (s32) p, 1, 1);
-        func_0202a148(mUnk_59b8, 0);
+        SetObjDesc(mUnk_59b8, (s32) p, 1, 1);
+        SetObjAnim(mUnk_59b8, 0);
         func_02029ee4(mUnk_59b8, 1);
-        func_02029f5c(mUnk_59b8, 0);
-        func_02029f10(mUnk_59b8, 188, a * 16 + 40);
+        SetObjParked(mUnk_59b8, 0);
+        SetObjPosition(mUnk_59b8, 188, a * 16 + 40);
         mUnk_59bc = 1;
         if (func_02089abc_inline(&f) != 0) {
             FS_CloseFile(&f);
@@ -3640,7 +3639,7 @@ void func_0208a04c(MenuPlayerSub *a) {
     if (a->mUnk_4514 != 0) {
         if (a->mUnk_4515 == 0) {
             if (func_02019164(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0]) != 0) {
-                func_02029f5c(a->mUnk_36b8, 0);
+                SetObjParked(a->mUnk_36b8, 0);
                 a->mUnk_4515 = 1;
             }
         }
@@ -3709,24 +3708,24 @@ void func_02089abc(MenuPlayerSub *a) {
     LoadDataFileData(&g, a->mUnk_3680, GetFileDataSize(&f));
     p = FindDataFileEntry(&g, "standObjDesc");
     a->mUnk_368c[0] = new Obj(32);
-    func_0202a088(a->mUnk_368c[0], (s32) p, 1, 1);
-    func_0202a148(a->mUnk_368c[0], 0);
+    SetObjDesc(a->mUnk_368c[0], (s32) p, 1, 1);
+    SetObjAnim(a->mUnk_368c[0], 0);
     func_02029ee4(a->mUnk_368c[0], 1);
-    func_02029f5c(a->mUnk_368c[0], 1);
-    func_02029f10(a->mUnk_368c[0], 15, 173);
+    SetObjParked(a->mUnk_368c[0], 1);
+    SetObjPosition(a->mUnk_368c[0], 15, 173);
     for (i = 1; i < 10; i++) {
         a->mUnk_368c[i] = new Obj(*a->mUnk_368c[0]);
-        func_0202a148(a->mUnk_368c[i], i);
+        SetObjAnim(a->mUnk_368c[i], i);
         if ((i & 1) == 0) {
-            func_02029f10(a->mUnk_368c[i], i * 25 + 15, 173);
+            SetObjPosition(a->mUnk_368c[i], i * 25 + 15, 173);
         } else {
-            func_02029f10(a->mUnk_368c[i], i * 25 + 15, 180);
+            SetObjPosition(a->mUnk_368c[i], i * 25 + 15, 180);
         }
     }
     Unk02089abcA g2 = (Unk02089abcA) gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mRank;
     n = (u16) g2;
     for (i = 0; i < n; i++) {
-        func_02029f5c(a->mUnk_368c[i], 0);
+        SetObjParked(a->mUnk_368c[i], 0);
     }
     if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
         OpenCompressibleFile(&f, "menu/icon_hero.dat");
@@ -3739,15 +3738,15 @@ void func_02089abc(MenuPlayerSub *a) {
     LoadDataFileData(&g, a->mUnk_3684, GetFileDataSize(&f));
     p = FindDataFileEntry(&g, "standObjDesc");
     a->mUnk_36b4 = new Obj(32);
-    func_0202a088(a->mUnk_36b4, (s32) p, 1, 1);
+    SetObjDesc(a->mUnk_36b4, (s32) p, 1, 1);
     func_02029ee4(a->mUnk_36b4, 0);
-    func_02029f5c(a->mUnk_36b4, 0);
+    SetObjParked(a->mUnk_36b4, 0);
     if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
-        func_02029f10(a->mUnk_36b4, 188, 52);
+        SetObjPosition(a->mUnk_36b4, 188, 52);
     } else {
-        func_02029f10(a->mUnk_36b4, 185, 52);
+        SetObjPosition(a->mUnk_36b4, 185, 52);
     }
-    func_02029f1c(a->mUnk_36b4, 1);
+    SetObjReverseParts(a->mUnk_36b4, 1);
     if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
         OpenCompressibleFile(&f, "menu/icon_complete.dat");
     } else {
@@ -3759,15 +3758,15 @@ void func_02089abc(MenuPlayerSub *a) {
     LoadDataFileData(&g, a->mUnk_3688, GetFileDataSize(&f));
     p = FindDataFileEntry(&g, "standObjDesc");
     a->mUnk_36b8 = new Obj(32);
-    func_0202a088(a->mUnk_36b8, (s32) p, 2, 1);
+    SetObjDesc(a->mUnk_36b8, (s32) p, 2, 1);
     func_02029ee4(a->mUnk_36b8, 1);
-    func_02029f10(a->mUnk_36b8, 234, 46);
-    func_02029f1c(a->mUnk_36b8, 1);
+    SetObjPosition(a->mUnk_36b8, 234, 46);
+    SetObjReverseParts(a->mUnk_36b8, 1);
     if (func_02019164(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0]) != 0) {
-        func_02029f5c(a->mUnk_36b8, 0);
+        SetObjParked(a->mUnk_36b8, 0);
         a->mUnk_4515 = 1;
     } else {
-        func_02029f5c(a->mUnk_36b8, 1);
+        SetObjParked(a->mUnk_36b8, 1);
         a->mUnk_4515 = 0;
     }
     if (func_02089abc_inline(&f) != 0) {
@@ -3781,9 +3780,9 @@ void func_02089a2c(MenuPlayerSub *a, s32 b, s32 c, u16 d) {
     } else {
         func_0208e818(&a->mUnk_36bc, data_020ea990[4].mUnk_00);
     }
-    func_02029f10(&a->mUnk_36bc.mUnk_0e00, b, c);
+    SetObjPosition(&a->mUnk_36bc.mUnk_0e00, b, c);
     func_0208e6e0(&a->mUnk_36bc, 25, 19);
-    func_02029f5c(&a->mUnk_36bc.mUnk_0e00, 0);
+    SetObjParked(&a->mUnk_36bc.mUnk_0e00, 0);
     a->mUnk_36bc.mUnk_0e4c = 3;
     a->mUnk_36bc.mUnk_0e50 = d;
     a->mUnk_36bc.mUnk_0e52 = 0;
@@ -4033,8 +4032,8 @@ s32 MenuPlayer::func_v2() {
         func_0208ea0c(&mUnk_4d4c);
         switch (mUnk_4dbc) {
             case 3:
-                if (func_02020278(this) != 0) {
-                    if (func_0202025c(this) != 0) {
+                if (IsMainScreenFadeDone(this) != 0) {
+                    if (IsSubScreenFadeDone(this) != 0) {
                         if (func_0208e8bc(&mUnk_4d4c) != 0) {
                             mUnk_4dbc = 4;
                             mUnk_4dbd = 0;
@@ -4222,8 +4221,8 @@ void MenuPlayer::func_v4() {
 }
 
 s32 MenuPlayer::func_v5() {
-    if (func_02020278(this) != 0) {
-        if (func_0202025c(this) != 0) {
+    if (IsMainScreenFadeDone(this) != 0) {
+        if (IsSubScreenFadeDone(this) != 0) {
             if (func_0208e8e8(&mUnk_4d4c) == 0) {
                 return 1;
             }
@@ -4342,8 +4341,8 @@ void MenuPlayerNoMenu::func_v4() {
 }
 
 s32 MenuPlayerNoMenu::func_v5() {
-    if (func_02020278(this) != 0) {
-        if (func_0202025c(this) != 0) {
+    if (IsMainScreenFadeDone(this) != 0) {
+        if (IsSubScreenFadeDone(this) != 0) {
             return 1;
         }
     }
@@ -4390,33 +4389,33 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mUnk_0404(), mU
     LoadDataFileData(&c, mUnk_1c84, GetFileDataSize(&d));
     q = GetDataFileEntry(&c, 0);
     mUnk_1c88[0] = new Obj(0x820);
-    func_0202a088(mUnk_1c88[0], (s32) q, 5, 1);
-    func_02029f10(mUnk_1c88[0], data_020e95ac[0].mUnk_00, data_020e95ac[0].mUnk_02);
-    func_0202a148(mUnk_1c88[0], 0);
+    SetObjDesc(mUnk_1c88[0], (s32) q, 5, 1);
+    SetObjPosition(mUnk_1c88[0], data_020e95ac[0].mUnk_00, data_020e95ac[0].mUnk_02);
+    SetObjAnim(mUnk_1c88[0], 0);
     func_02029ee4(mUnk_1c88[0], 1);
-    func_02029f5c(mUnk_1c88[0], 1);
+    SetObjParked(mUnk_1c88[0], 1);
     for (i = 1; i < 22; i++) {
         mUnk_1c88[i] = new Obj(*mUnk_1c88[0]);
         if (i == 21) {
             GameData *g = gGameData;
             if (g->mPlayerRecords[g->mUnk_56e6[0]].mPlayerKind == 0) {
-                func_0202a148(mUnk_1c88[i], 21);
+                SetObjAnim(mUnk_1c88[i], 21);
             } else {
-                func_0202a148(mUnk_1c88[i], 22);
+                SetObjAnim(mUnk_1c88[i], 22);
             }
             s32 k = data_020e9074[data_020f44bc->mUnk_6f38[mUnk_0014.mUnk_00].mUnk_1c];
-            func_02029f10(mUnk_1c88[i], data_020e95ac[k].mUnk_00, data_020e95ac[k].mUnk_02);
-            func_02029f5c(mUnk_1c88[i], 0);
+            SetObjPosition(mUnk_1c88[i], data_020e95ac[k].mUnk_00, data_020e95ac[k].mUnk_02);
+            SetObjParked(mUnk_1c88[i], 0);
         } else {
-            func_0202a148(mUnk_1c88[i], i);
-            func_02029f10(mUnk_1c88[i], data_020e95ac[i].mUnk_00, data_020e95ac[i].mUnk_02);
+            SetObjAnim(mUnk_1c88[i], i);
+            SetObjPosition(mUnk_1c88[i], data_020e95ac[i].mUnk_00, data_020e95ac[i].mUnk_02);
         }
     }
     for (i = 0; i < 29; i++) {
         s32 k = data_020e9074[i];
-        if (func_02029e68(mUnk_1c88[k]) == 1) {
+        if (IsObjParked(mUnk_1c88[k]) == 1) {
             if (GetStatEntry(gPlayStats, 0x41000000, i) != 0) {
-                func_02029f5c(mUnk_1c88[k], 0);
+                SetObjParked(mUnk_1c88[k], 0);
             }
         }
     }
@@ -4535,8 +4534,8 @@ MenuNote::MenuNote(const Unk020737c8D &param_1) : MenuNoteBase(param_1), mUnk_24
         FS_CloseFile(&f);
     }
     func_0208e818(&mUnk_2580, data_020ea990[1].mUnk_00);
-    func_02029f10(&mUnk_2580.mUnk_0e00, 24, -32);
-    func_02029f5c(&mUnk_2580.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_2580.mUnk_0e00, 24, -32);
+    SetObjParked(&mUnk_2580.mUnk_0e00, 0);
     mUnk_2580.mUnk_0e4c = 3;
     mUnk_2580.mUnk_0e50 = 8;
     mUnk_2580.mUnk_0e52 = 0;
@@ -4558,7 +4557,7 @@ s32 MenuNote::func_v2() {
     func_0208ea0c(&mUnk_2510);
     switch (mUnk_40a2) {
         case 0:
-            if (func_0202025c(this) != 0) {
+            if (IsSubScreenFadeDone(this) != 0) {
                 if (func_0208e8bc(&mUnk_2510) != 0) {
                     mUnk_40a2 = 2;
                     mUnk_40a1 = 0;
@@ -4583,12 +4582,12 @@ s32 MenuNote::func_v2() {
                         func_0208cca4(this, 1, 1, 10, 0);
                         r6 = &mUnk_2510.mUnk_48[r5];
                         if (*r6 != 0) {
-                            r5 = (s16) func_02029eec(&(*r6)->mUnk_0c24);
+                            r5 = (s16) GetObjY(&(*r6)->mUnk_0c24);
                         } else {
                             r5 = 0;
                         }
                         if (*r6 != 0) {
-                            t = (s16) func_02029ef4(&(*r6)->mUnk_0c24);
+                            t = (s16) GetObjX(&(*r6)->mUnk_0c24);
                         } else {
                             t = 0;
                         }
@@ -4602,12 +4601,12 @@ s32 MenuNote::func_v2() {
                         mUnk_0004.func_v2(31);
                         r6 = &mUnk_2510.mUnk_48[r5];
                         if (*r6 != 0) {
-                            r5 = (s16) func_02029eec(&(*r6)->mUnk_0c24);
+                            r5 = (s16) GetObjY(&(*r6)->mUnk_0c24);
                         } else {
                             r5 = 0;
                         }
                         if (*r6 != 0) {
-                            t = (s16) func_02029ef4(&(*r6)->mUnk_0c24);
+                            t = (s16) GetObjX(&(*r6)->mUnk_0c24);
                         } else {
                             t = 0;
                         }
@@ -4650,8 +4649,8 @@ void MenuNote::func_v4() {
 }
 
 s32 MenuNote::func_v5() {
-    if (func_02020278(this) != 0) {
-        if (func_0202025c(this) != 0) {
+    if (IsMainScreenFadeDone(this) != 0) {
+        if (IsSubScreenFadeDone(this) != 0) {
             if (func_0208e8e8(&mUnk_2510) == 0) {
                 return 1;
             }
@@ -4662,8 +4661,8 @@ s32 MenuNote::func_v5() {
 
 MenuNoteTap::MenuNoteTap(const Unk020737c8D &a) : MenuNoteBase(a), mUnk_24e4(0) {
     func_0208e818(&mUnk_2510, data_020ea990[1].mUnk_00);
-    func_02029f10(&mUnk_2510.mUnk_0e00, 24, -32);
-    func_02029f5c(&mUnk_2510.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_2510.mUnk_0e00, 24, -32);
+    SetObjParked(&mUnk_2510.mUnk_0e00, 0);
     mUnk_2510.mUnk_0e4c = 3;
     mUnk_2510.mUnk_0e50 = 8;
     mUnk_2510.mUnk_0e52 = 0;
@@ -4685,8 +4684,8 @@ void MenuNoteTap::func_v4() {
 }
 
 s32 MenuNoteTap::func_v5() {
-    if (func_02020278(this) != 0) {
-        if (func_0202025c(this) != 0) {
+    if (IsMainScreenFadeDone(this) != 0) {
+        if (IsSubScreenFadeDone(this) != 0) {
             return 1;
         }
     }
@@ -4758,8 +4757,8 @@ void MenuMissionQuestBase::func_v4() {
 }
 
 s32 MenuMissionQuestBase::func_v5() {
-    if (func_02020278(this) != 0) {
-        if (func_0202025c(this) != 0) {
+    if (IsMainScreenFadeDone(this) != 0) {
+        if (IsSubScreenFadeDone(this) != 0) {
             if (func_0208e8e8(&mUnk_4798) == 0) {
                 return 1;
             }
@@ -5025,27 +5024,27 @@ void MenuMissionQuestBase::func_02086bd4() {
         if (h != 0) {
             func_0208dea0(mUnk_54ec, (const char *) *OFFSET_PTR(u32, gPlayerData->mCharacterTable, h * 20),
                           "standObjDesc", 1);
-            func_02029eb4(mUnk_54ec);
-            func_02029f5c(mUnk_54ec, 0);
+            RewindObjAnim(mUnk_54ec);
+            SetObjParked(mUnk_54ec, 0);
             func_02029ee4(mUnk_54ec, 1);
         } else {
-            func_02029f5c(mUnk_54ec, 1);
+            SetObjParked(mUnk_54ec, 1);
         }
     } else {
-        func_02029f5c(mUnk_54ec, 1);
+        SetObjParked(mUnk_54ec, 1);
     }
 }
 
 void MenuMissionQuestBase::func_02086ba4() {
     if (mUnk_54ec != 0) {
-        func_02029f10(mUnk_54ec, (0xcb - mUnk_54f0) & 0x1ff, 0x4f);
+        SetObjPosition(mUnk_54ec, (0xcb - mUnk_54f0) & 0x1ff, 0x4f);
     }
 }
 
 void MenuMissionQuestBase::func_02086b78(s32 a) {
     for (s32 i = 0; i < 2; i++) {
         if (mUnk_54e4[i] != 0) {
-            func_02029f5c(mUnk_54e4[i], a);
+            SetObjParked(mUnk_54e4[i], a);
         }
     }
 }
@@ -5109,8 +5108,8 @@ MenuMission::MenuMission(const Unk020737c8D &param_1) : MenuMissionQuestBase(par
     }
     func_020200cc(this, 22);
     func_0208e818(&mUnk_3940, data_020ea990[7].mUnk_00);
-    func_02029f10(&mUnk_3940.mUnk_0e00, 24, -32);
-    func_02029f5c(&mUnk_3940.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_3940.mUnk_0e00, 24, -32);
+    SetObjParked(&mUnk_3940.mUnk_0e00, 0);
     func_0208e6e0(&mUnk_3940, 22, 21);
     mUnk_3940.mUnk_0e4c = 3;
     mUnk_3940.mUnk_0e50 = 8;
@@ -5157,7 +5156,7 @@ s32 MenuMission::func_v26() {
                     }
                 }
             }
-            if (func_0202025c(this) != 0) {
+            if (IsSubScreenFadeDone(this) != 0) {
                 if (func_0208e8bc(&mUnk_4798) != 0) {
                     mUnk_54fc = 2;
                 }
@@ -5279,8 +5278,8 @@ MenuRangerTest::MenuRangerTest(const Unk020737c8D &param_1) : MenuMissionQuestBa
     SetupBg(&mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
     func_0208e818(&mUnk_3940, data_020ea990[26].mUnk_00);
-    func_02029f10(&mUnk_3940.mUnk_0e00, 24, -32);
-    func_02029f5c(&mUnk_3940.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_3940.mUnk_0e00, 24, -32);
+    SetObjParked(&mUnk_3940.mUnk_0e00, 0);
     mUnk_3940.mUnk_0e4c = 3;
     mUnk_3940.mUnk_0e50 = 30;
     z = 0;
@@ -5293,7 +5292,7 @@ MenuRangerTest::MenuRangerTest(const Unk020737c8D &param_1) : MenuMissionQuestBa
 s32 MenuRangerTest::func_v26() {
     s32 r;
     if (mUnk_54dc == 0) {
-        if (func_0202025c(this) != 0) {
+        if (IsSubScreenFadeDone(this) != 0) {
             if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
                 r = func_v9(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                 switch (r) {
@@ -5432,8 +5431,8 @@ MenuCaptureCompe::MenuCaptureCompe(const Unk020737c8D &param_1) : MenuMissionQue
     SetupBg(&mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
     func_0208e818(&mUnk_3940, data_020ea990[27].mUnk_00);
-    func_02029f10(&mUnk_3940.mUnk_0e00, 24, -32);
-    func_02029f5c(&mUnk_3940.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_3940.mUnk_0e00, 24, -32);
+    SetObjParked(&mUnk_3940.mUnk_0e00, 0);
     mUnk_3940.mUnk_0e4c = 3;
     mUnk_3940.mUnk_0e50 = 30;
     z = 0;
@@ -5554,7 +5553,7 @@ static inline Unk020f4fd0 *func_02084af8_inline2() {
 s32 MenuCaptureCompe::func_v26() {
     s32 r;
     if (mUnk_54dc == 0) {
-        if (func_0202025c(this) != 0) {
+        if (IsSubScreenFadeDone(this) != 0) {
             r = func_02086aec(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
             switch (r) {
                 case 14:
@@ -5599,7 +5598,7 @@ s32 MenuRankingBase::func_v2() {
     func_0208e6f4(&mUnk_3940);
     func_0208ea0c(&mUnk_4798);
     if (mUnk_4810 == 0) {
-        if (::func_0202025c(this) != 0) {
+        if (::IsSubScreenFadeDone(this) != 0) {
             r = func_020858b8(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
             switch (r) {
                 case 14:
@@ -5626,7 +5625,7 @@ void MenuRankingBase::func_v4() {
 }
 
 s32 MenuRankingBase::func_v5() {
-    if (::func_02020278(this) != 0 && ::func_0202025c(this) != 0 && func_0208e8e8(&mUnk_4798) == 0) {
+    if (::IsMainScreenFadeDone(this) != 0 && ::IsSubScreenFadeDone(this) != 0 && func_0208e8e8(&mUnk_4798) == 0) {
         return 1;
     }
     return 0;
@@ -5693,8 +5692,8 @@ MenuRangerTestRanking::MenuRangerTestRanking(const Unk020737c8D &a) : MenuRankin
     SetupBg(&mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
     func_0208e818(&mUnk_3940, data_020ea990[7].mUnk_00);
-    func_02029f10(&mUnk_3940.mUnk_0e00, 24, -32);
-    func_02029f5c(&mUnk_3940.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_3940.mUnk_0e00, 24, -32);
+    SetObjParked(&mUnk_3940.mUnk_0e00, 0);
     mUnk_3940.mUnk_0e4c = 3;
     mUnk_3940.mUnk_0e50 = 30;
     mUnk_3940.mUnk_0e52 = 0;
@@ -5734,8 +5733,8 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(const Unk020737c8D &a) : MenuRa
     SetupBg(&mUnk_3918, e, 6, 0, 0);
     func_020200cc(this, 22);
     func_0208e818(&mUnk_3940, data_020ea990[7].mUnk_00);
-    func_02029f10(&mUnk_3940.mUnk_0e00, 24, -32);
-    func_02029f5c(&mUnk_3940.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_3940.mUnk_0e00, 24, -32);
+    SetObjParked(&mUnk_3940.mUnk_0e00, 0);
     mUnk_3940.mUnk_0e4c = 3;
     mUnk_3940.mUnk_0e50 = 30;
     mUnk_3940.mUnk_0e52 = 0;
@@ -5793,7 +5792,7 @@ s32 MenuSetUpBase::func_02084ec4() {
     s32 c;
     switch (mUnk_705c) {
         case 0:
-            if (func_02020278(this) != 0 && func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadeDone(this) != 0) {
                 a = gGameData->mUnk_0000;
                 b = gGameData->mUnk_0002;
                 c = 5;
@@ -5861,7 +5860,7 @@ void MenuSetUpBase::func_v4() {
 }
 
 s32 MenuSetUpBase::func_v5() {
-    if (func_02020278(this) != 0 && func_0202025c(this) != 0) {
+    if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadeDone(this) != 0) {
         return 1;
     }
     return 0;
@@ -5954,7 +5953,7 @@ void MenuSetUpBase::func_02084888() {
         ClearTextBuffer(&mUnk_1e04);
         PrintTextCentered(&mUnk_1e04, e);
         DC_FlushRange(mUnk_1e04.mPixels, mUnk_1e04.mPixelsSize);
-        w = ((k + 20) << 5) + mUnk_7044[0]->mUnk_20->mBlock->mStart;
+        w = ((k + 20) << 5) + mUnk_7044[0]->mCharsVram->mBlock->mStart;
         if (mUnk_7059 == 2) {
             QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_1e04.mPixels, w, mUnk_1e04.mPixelsSize);
         } else if (mUnk_7059 == 7) {
@@ -6043,9 +6042,9 @@ void MenuSetUpBase::func_020845f4() {
         }
         for (i = 0; i < 2; i++) {
             mUnk_703c[i] = new (::operator new(0x4c)) Obj(*mUnk_7044[0]);
-            func_02029f5c(mUnk_703c[i], k);
-            func_0202a148(mUnk_703c[i], i * 2);
-            func_02029f10(mUnk_703c[i], 21, i * 34 + 59);
+            SetObjParked(mUnk_703c[i], k);
+            SetObjAnim(mUnk_703c[i], i * 2);
+            SetObjPosition(mUnk_703c[i], 21, i * 34 + 59);
         }
         func_02084888();
         if (func_020834ec_inline(&d) != 0) {
@@ -6366,7 +6365,7 @@ void MenuPokemonBase::func_v4() {
 }
 
 s32 MenuPokemonBase::func_v5() {
-    if (func_02020278(this) != 0 && func_02020430(this) != 0) {
+    if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadedOut(this) != 0) {
         return 1;
     }
     return 0;
@@ -6413,8 +6412,8 @@ MenuPokemon::MenuPokemon(const Unk020737c8D &a, s32 b, s32 c)
     func_v31();
     func_v32();
     func_0208e818(&mUnk_5164, data_020ea990[3].mUnk_00);
-    func_02029f10(&mUnk_5164.mUnk_0e00, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a);
-    func_02029f5c(&mUnk_5164.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_5164.mUnk_0e00, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a);
+    SetObjParked(&mUnk_5164.mUnk_0e00, 0);
     if (mUnk_5fe8 == 13) {
         data_020f18c8->vfunc_88(0, 0);
     }
@@ -6507,7 +6506,7 @@ void MenuPokemon::func_v4() {
 }
 
 s32 MenuPokemon::func_v5() {
-    return func_02020430(this);
+    return IsSubScreenFadedOut(this);
 }
 
 void MenuPokemon::func_v10(s32 a) {
@@ -6623,7 +6622,7 @@ s32 MenuPokemon::func_v26() {
     }
     switch (mUnk_60ed) {
         case 0:
-            if (func_0202025c(this) != 0) {
+            if (IsSubScreenFadeDone(this) != 0) {
                 mUnk_60ed = 1;
             }
             break;
@@ -6901,7 +6900,7 @@ void MenuPokemon::func_v30() {
     u8 j;
     for (j = 0; j < 3; j++) {
         if (mUnk_5fdc[j] != 0) {
-            func_02029f10(mUnk_5fdc[j], (j * 16 + 194) - mUnk_60e8, 88);
+            SetObjPosition(mUnk_5fdc[j], (j * 16 + 194) - mUnk_60e8, 88);
         }
     }
     if (mUnk_60d8 != 0) {
@@ -6940,7 +6939,7 @@ void MenuPokemon::func_v31() {
         LoadDataFileData(&u, mUnk_5fc4, GetFileDataSize(&f));
         t = (s32) GetDataFileEntry(&u, 0);
         mUnk_5fdc[0] = new Obj(32);
-        func_0202a088(mUnk_5fdc[0], t, 4, 1);
+        SetObjDesc(mUnk_5fdc[0], t, 4, 1);
         for (i = 1; i < 3; i++) {
             mUnk_5fdc[i] = new Obj(*mUnk_5fdc[0]);
         }
@@ -6955,17 +6954,17 @@ void MenuPokemon::func_v31() {
         k = 0;
         for (j = 0; j < 3; j++) {
             if (j < n) {
-                func_02029f10(mUnk_5fdc[j], (j * 16 + 194) - mUnk_60e8, 88);
-                func_0202a148(mUnk_5fdc[j], r);
-                func_02029eb4(mUnk_5fdc[j]);
-                func_02029f5c(mUnk_5fdc[j], k);
+                SetObjPosition(mUnk_5fdc[j], (j * 16 + 194) - mUnk_60e8, 88);
+                SetObjAnim(mUnk_5fdc[j], r);
+                RewindObjAnim(mUnk_5fdc[j]);
+                SetObjParked(mUnk_5fdc[j], k);
             } else {
-                func_02029f5c(mUnk_5fdc[j], 1);
+                SetObjParked(mUnk_5fdc[j], 1);
             }
         }
     } else {
         for (j = 0; j < 3; j++) {
-            func_02029f5c(mUnk_5fdc[j], 1);
+            SetObjParked(mUnk_5fdc[j], 1);
         }
     }
     if (func_02081f78_inline(&f) != 0) {
@@ -7084,17 +7083,17 @@ void func_02081e50(MenuPokemon *a) {
         LoadDataFileData(&u, a->mUnk_5fc0, GetFileDataSize(&f));
         t = (s32) GetDataFileEntry(&u, 0);
         a->mUnk_5fc8[0] = new Obj(0);
-        func_0202a088(a->mUnk_5fc8[0], t, 2, 1);
-        func_02029f5c(a->mUnk_5fc8[0], 0);
+        SetObjDesc(a->mUnk_5fc8[0], t, 2, 1);
+        SetObjParked(a->mUnk_5fc8[0], 0);
         for (i = 1; i < 5; i++) {
             a->mUnk_5fc8[i] = new Obj(*a->mUnk_5fc8[0]);
         }
     }
     func_02081d50(a);
-    func_02029f10(a->mUnk_5fc8[3], 29, 23);
-    func_0202a148(a->mUnk_5fc8[3], 10);
-    func_02029f10(a->mUnk_5fc8[4], 59, 37);
-    func_0202a148(a->mUnk_5fc8[4], 11);
+    SetObjPosition(a->mUnk_5fc8[3], 29, 23);
+    SetObjAnim(a->mUnk_5fc8[3], 10);
+    SetObjPosition(a->mUnk_5fc8[4], 59, 37);
+    SetObjAnim(a->mUnk_5fc8[4], 11);
     if (func_02080a50_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -7117,26 +7116,26 @@ void func_02081d50(MenuPokemon *a) {
             d = r / 10;
             m = r % 10;
             if (d != 0) {
-                func_02029f10(a->mUnk_5fc8[0], 7, 12);
-                func_0202a148(a->mUnk_5fc8[0], d);
-                func_02029f5c(a->mUnk_5fc8[0], 0);
+                SetObjPosition(a->mUnk_5fc8[0], 7, 12);
+                SetObjAnim(a->mUnk_5fc8[0], d);
+                SetObjParked(a->mUnk_5fc8[0], 0);
             } else {
-                func_02029f5c(a->mUnk_5fc8[0], 1);
+                SetObjParked(a->mUnk_5fc8[0], 1);
             }
-            func_02029f10(a->mUnk_5fc8[1], 19, 12);
-            func_0202a148(a->mUnk_5fc8[1], m);
+            SetObjPosition(a->mUnk_5fc8[1], 19, 12);
+            SetObjAnim(a->mUnk_5fc8[1], m);
             if (r > z) {
-                a->mUnk_5fc8[0]->mUnk_2d = 1;
-                a->mUnk_5fc8[1]->mUnk_2d = 1;
+                a->mUnk_5fc8[0]->mPaletteOffset = 1;
+                a->mUnk_5fc8[1]->mPaletteOffset = 1;
             } else {
-                a->mUnk_5fc8[0]->mUnk_2d = 0;
-                a->mUnk_5fc8[1]->mUnk_2d = 0;
+                a->mUnk_5fc8[0]->mPaletteOffset = 0;
+                a->mUnk_5fc8[1]->mPaletteOffset = 0;
             }
         }
         if (a->mUnk_60d4 != z) {
             a->mUnk_60d4 = z;
-            func_02029f10(a->mUnk_5fc8[2], 39, 32);
-            func_0202a148(a->mUnk_5fc8[2], z);
+            SetObjPosition(a->mUnk_5fc8[2], 39, 32);
+            SetObjAnim(a->mUnk_5fc8[2], z);
         }
     }
 }
@@ -7243,8 +7242,8 @@ MenuPokemonTap::MenuPokemonTap(const Unk020737c8D &a, s32 b) : MenuPokemonBase(a
     func_v31();
     func_v32();
     func_0208e818(&mUnk_5164, data_020ea990[3].mUnk_00);
-    func_02029f10(&mUnk_5164.mUnk_0e00, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a);
-    func_02029f5c(&mUnk_5164.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_5164.mUnk_0e00, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a);
+    SetObjParked(&mUnk_5164.mUnk_0e00, 0);
     mUnk_5164.mUnk_0e4c = 3;
     mUnk_5164.mUnk_0e50 = 8;
     mUnk_5164.mUnk_0e52 = 0;
@@ -7277,7 +7276,7 @@ void MenuPokemonTap::func_v4() {
 }
 
 s32 MenuPokemonTap::func_v5() {
-    if (func_02020278(this) != 0 && func_02020430(this) != 0 && func_0208e8e8(&mUnk_50d8) == 0) {
+    if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadedOut(this) != 0 && func_0208e8e8(&mUnk_50d8) == 0) {
         return 1;
     }
     return 0;
@@ -7306,7 +7305,7 @@ s32 MenuPokemonTap::func_v26() {
             }
             break;
         case 1:
-            if (func_0202025c(this) != 0) {
+            if (IsSubScreenFadeDone(this) != 0) {
                 if (func_0208e8e8(&mUnk_50d8) == 0) {
                     func_0208ee58(&mUnk_50d8, 15, mUnk_0014.mUnk_04, mUnk_0014.mUnk_06, 30, 0);
                 } else {
@@ -7522,10 +7521,10 @@ void MenuPokemonTap::func_v29() {
 void MenuPokemonTap::func_v32() {
     if (mUnk_0014.mUnk_20 != 0) {
         func_0207018c(data_020f4724, 1);
-        func_02029f5c(mUnk_5fc8, 0);
+        SetObjParked(mUnk_5fc8, 0);
     } else {
         func_02070578(data_020f4724, mUnk_5fdc, 0);
-        func_02029f5c(mUnk_5fc8, 1);
+        SetObjParked(mUnk_5fc8, 1);
     }
 }
 
@@ -7549,7 +7548,7 @@ void MenuPokemonTap::func_v31() {
         LoadDataFileData(&u, mUnk_5fc4, GetFileDataSize(&f));
         q = GetDataFileEntry(&u, 0);
         mUnk_5fcc[0] = new Obj(32);
-        func_0202a088(mUnk_5fcc[0], (s32) q, 4, 1);
+        SetObjDesc(mUnk_5fcc[0], (s32) q, 4, 1);
         for (j = 1; j < 3; j++) {
             mUnk_5fcc[j] = new Obj(*mUnk_5fcc[0]);
         }
@@ -7561,17 +7560,17 @@ void MenuPokemonTap::func_v31() {
         n = GetWazaIconCount(gPokemonDataTable, mUnk_5fe0);
         for (i = 0; i < 3; i++) {
             if (i < n) {
-                func_02029f10(mUnk_5fcc[i], i * 16 + 194, 88);
-                func_0202a148(mUnk_5fcc[i], e);
-                func_02029eb4(mUnk_5fcc[i]);
-                func_02029f5c(mUnk_5fcc[i], k);
+                SetObjPosition(mUnk_5fcc[i], i * 16 + 194, 88);
+                SetObjAnim(mUnk_5fcc[i], e);
+                RewindObjAnim(mUnk_5fcc[i]);
+                SetObjParked(mUnk_5fcc[i], k);
             } else {
-                func_02029f5c(mUnk_5fcc[i], 1);
+                SetObjParked(mUnk_5fcc[i], 1);
             }
         }
     } else {
         for (i = 0; i < 3; i++) {
-            func_02029f5c(mUnk_5fcc[i], 1);
+            SetObjParked(mUnk_5fcc[i], 1);
         }
     }
     if (mUnk_5fc0 == 0) {
@@ -7582,11 +7581,11 @@ void MenuPokemonTap::func_v31() {
         LoadDataFileData(&u, mUnk_5fc0, GetFileDataSize(&f));
         q = GetDataFileEntry(&u, 0);
         mUnk_5fc8 = new Obj(32);
-        func_0202a088(mUnk_5fc8, (s32) q, 1, 1);
-        func_02029eb4(mUnk_5fc8);
+        SetObjDesc(mUnk_5fc8, (s32) q, 1, 1);
+        RewindObjAnim(mUnk_5fc8);
         func_02029ee4(mUnk_5fc8, 1);
-        func_02029f10(mUnk_5fc8, 0, 210);
-        func_02029f5c(mUnk_5fc8, 1);
+        SetObjPosition(mUnk_5fc8, 0, 210);
+        SetObjParked(mUnk_5fc8, 1);
     }
     if (func_02080a50_inline(&f) != 0) {
         FS_CloseFile(&f);
@@ -7657,7 +7656,7 @@ void MenuPokemonTap::func_v30() {
     Unk0207fe9cA v;
     for (i = 0; i < 3; i++) {
         if (mUnk_5fcc[i] != 0) {
-            func_02029f10(mUnk_5fcc[i], i * 16 + 194, 88);
+            SetObjPosition(mUnk_5fcc[i], i * 16 + 194, 88);
         }
     }
     e = func_02083be0(&mUnk_514c, mUnk_0014.mUnk_0c);
@@ -7668,7 +7667,7 @@ void MenuPokemonTap::func_v30() {
         func_020701d0(data_020f4724, 67, 114);
     }
     if (mUnk_5fc8 != 0) {
-        func_02029f10(mUnk_5fc8, 65, 80);
+        SetObjPosition(mUnk_5fc8, 65, 80);
     }
 }
 
@@ -7747,8 +7746,8 @@ MenuPokemonNewEntry::MenuPokemonNewEntry(const Unk020737c8D &a) : MenuPokemonBas
     func_v31();
     func_v32();
     func_0208e818(&mUnk_5164, data_020ea990[3].mUnk_00);
-    func_02029f10(&mUnk_5164.mUnk_0e00, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a);
-    func_02029f5c(&mUnk_5164.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_5164.mUnk_0e00, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a);
+    SetObjParked(&mUnk_5164.mUnk_0e00, 0);
     mUnk_5164.mUnk_0e4c = 3;
     mUnk_5164.mUnk_0e50 = 8;
     mUnk_5164.mUnk_0e52 = 0;
@@ -7907,7 +7906,7 @@ void MenuPokemonNewEntry::func_v30() {
     Unk0207fe9cA v;
     for (i = 0; i < 3; i++) {
         if (mUnk_5fc4[i] != 0) {
-            func_02029f10(mUnk_5fc4[i], i * 16 + 194, 88);
+            SetObjPosition(mUnk_5fc4[i], i * 16 + 194, 88);
         }
     }
     e = func_02083be0(&mUnk_514c, mUnk_0014.mUnk_0c);
@@ -7942,7 +7941,7 @@ void MenuPokemonNewEntry::func_v31() {
         LoadDataFileData(&u, mUnk_5fc0, GetFileDataSize(&f));
         q = GetDataFileEntry(&u, 0);
         mUnk_5fc4[0] = new Obj(32);
-        func_0202a088(mUnk_5fc4[0], (s32) q, 4, 1);
+        SetObjDesc(mUnk_5fc4[0], (s32) q, 4, 1);
         for (j = 1; j < 3; j++) {
             mUnk_5fc4[j] = new Obj(*mUnk_5fc4[0]);
         }
@@ -7954,17 +7953,17 @@ void MenuPokemonNewEntry::func_v31() {
         n = GetWazaIconCount(gPokemonDataTable, mUnk_0014.mUnk_10);
         for (i = 0; i < 3; i++) {
             if (i < n) {
-                func_02029f10(mUnk_5fc4[i], i * 16 + 194, 88);
-                func_0202a148(mUnk_5fc4[i], e);
-                func_02029eb4(mUnk_5fc4[i]);
-                func_02029f5c(mUnk_5fc4[i], 0);
+                SetObjPosition(mUnk_5fc4[i], i * 16 + 194, 88);
+                SetObjAnim(mUnk_5fc4[i], e);
+                RewindObjAnim(mUnk_5fc4[i]);
+                SetObjParked(mUnk_5fc4[i], 0);
             } else {
-                func_02029f5c(mUnk_5fc4[i], 1);
+                SetObjParked(mUnk_5fc4[i], 1);
             }
         }
     } else {
         for (i = 0; i < 3; i++) {
-            func_02029f5c(mUnk_5fc4[i], 1);
+            SetObjParked(mUnk_5fc4[i], 1);
         }
     }
     if (func_0207f60c_inline(&f) != 0) {
@@ -7983,8 +7982,8 @@ MenuYakumono::MenuYakumono(const Unk020737c8D &a) : MenuPokemonBase(a) {
     func_v31();
     func_v32();
     func_0208e818(&mUnk_5164, data_020ea990[3].mUnk_00);
-    func_02029f10(&mUnk_5164.mUnk_0e00, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a);
-    func_02029f5c(&mUnk_5164.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_5164.mUnk_0e00, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a);
+    SetObjParked(&mUnk_5164.mUnk_0e00, 0);
     mUnk_5164.mUnk_0e4c = 3;
     mUnk_5164.mUnk_0e50 = 8;
     mUnk_5164.mUnk_0e52 = 0;
@@ -8200,7 +8199,7 @@ void MenuYakumono::func_v30() {
     Unk0207e270A v;
     for (i = 0; i < 3; i++) {
         if (mUnk_5fc4[i] != 0) {
-            func_02029f10(mUnk_5fc4[i], i * 30 + 154, 95);
+            SetObjPosition(mUnk_5fc4[i], i * 30 + 154, 95);
         }
     }
     e = func_02083bac(&mUnk_514c, mUnk_0014.mUnk_0c);
@@ -8261,8 +8260,8 @@ void MenuYakumono::func_v31() {
         LoadDataFileData(&u, mUnk_5fc0, GetFileDataSize(&f));
         q = GetDataFileEntry(&u, 0);
         mUnk_5fc4[0] = new (::operator new(0x4c)) Obj(32);
-        func_0202a088(mUnk_5fc4[0], (s32) q, 4, 1);
-        func_02029eb4(mUnk_5fc4[0]);
+        SetObjDesc(mUnk_5fc4[0], (s32) q, 4, 1);
+        RewindObjAnim(mUnk_5fc4[0]);
         for (i = 1; i < 12; i++) {
             mUnk_5fc4[i] = new (::operator new(0x4c)) Obj(*mUnk_5fc4[0]);
         }
@@ -8271,11 +8270,11 @@ void MenuYakumono::func_v31() {
         e = func_0208cc4c(this, v.mUnk_00[i]);
         for (j = 0; j < 3; j++) {
             if (e != -1 && v.mUnk_00[i] != 50 && j < w[i]) {
-                func_02029f10(mUnk_5fc4[j + i * 3], j * 30 + 154, 95);
-                func_0202a148(mUnk_5fc4[j + i * 3], e);
-                func_02029f5c(mUnk_5fc4[j + i * 3], 0);
+                SetObjPosition(mUnk_5fc4[j + i * 3], j * 30 + 154, 95);
+                SetObjAnim(mUnk_5fc4[j + i * 3], e);
+                SetObjParked(mUnk_5fc4[j + i * 3], 0);
             } else {
-                func_02029f5c(mUnk_5fc4[j + i * 3], 1);
+                SetObjParked(mUnk_5fc4[j + i * 3], 1);
             }
         }
     }
@@ -8370,21 +8369,21 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     LoadDataFileData(&u, mUnk_7078, GetFileDataSize(&f));
     q = GetDataFileEntry(&u, 0);
     mUnk_7144[0] = new (::operator new(0x4c)) Obj(32);
-    func_0202a088(mUnk_7144[0], (s32) q, 4, 1);
-    func_02029f5c(mUnk_7144[0], 1);
+    SetObjDesc(mUnk_7144[0], (s32) q, 4, 1);
+    SetObjParked(mUnk_7144[0], 1);
     for (i = 1; i < 3; i++) {
         mUnk_7144[i] = new (::operator new(0x4c)) Obj(*mUnk_7144[0]);
-        func_02029f5c(mUnk_7144[i], 1);
+        SetObjParked(mUnk_7144[i], 1);
     }
     func_02078ac0();
     func_020789b4();
     func_02078b74();
     SetBgHandleBg(*this, 2);
     func_0208e818(&mUnk_7168, data_020ea990[10].mUnk_00);
-    func_02029f10(&mUnk_7168.mUnk_0e00, 24, -32);
+    SetObjPosition(&mUnk_7168.mUnk_0e00, 24, -32);
     mUnk_7168.mUnk_0e50 = 4;
     mUnk_7168.mUnk_0e52 = 0;
-    func_02029f5c(&mUnk_7168.mUnk_0e00, 0);
+    SetObjParked(&mUnk_7168.mUnk_0e00, 0);
     mUnk_7168.mUnk_0e4c = 3;
     func_0207dae0();
     ((ModeMgr *) data_020f18c8)->func_0201e7f8(0, 0);
@@ -8529,7 +8528,7 @@ static inline Unk020f4734B *func_0207e270_inline6(Unk0207e270E n) {
 }
 
 s32 MenuFile::func_v5() {
-    return func_0202025c(this);
+    return IsSubScreenFadeDone(this);
 }
 
 s32 MenuFile::func_v9(s32 a, s32 b) {
@@ -8702,8 +8701,8 @@ void MenuFile::func_0207dae0() {
     LoadDataFileData(&u, mUnk_706c, GetFileDataSize(&f));
     t = (s32) GetDataFileEntry(&u, 0);
     mUnk_70c8[0] = new Obj(0x2800);
-    func_0202a088(mUnk_70c8[0], t, 1, 1);
-    func_02029f10(mUnk_70c8[0], 0, 200);
+    SetObjDesc(mUnk_70c8[0], t, 1, 1);
+    SetObjPosition(mUnk_70c8[0], 0, 200);
     func_02029ee4(mUnk_70c8[0], 1);
     OpenCompressibleFile(&f, "menu/icon_zukanwaza.dat");
     mUnk_7070 = AllocBlock(func_0207dae0_inline2(&f, 1));
@@ -8712,10 +8711,10 @@ void MenuFile::func_0207dae0() {
     LoadDataFileData(&u, mUnk_7070, GetFileDataSize(&f));
     t = (s32) GetDataFileEntry(&u, 0);
     mUnk_7100[0] = new Obj(0x2800);
-    func_0202a088(mUnk_7100[0], t, 4, 1);
-    func_02029f10(mUnk_7100[0], 0, 200);
+    SetObjDesc(mUnk_7100[0], t, 4, 1);
+    SetObjPosition(mUnk_7100[0], 0, 200);
     func_02029ee4(mUnk_7100[0], 1);
-    func_02029f5c(mUnk_7100[0], 0);
+    SetObjParked(mUnk_7100[0], 0);
     OpenCompressibleFile(&f, "menu/icon_zukanbase.dat");
     mUnk_7068 = AllocBlock(func_0207dae0_inline2(&f, 1));
     ReadFileData(&f, mUnk_7068, 0);
@@ -8731,13 +8730,13 @@ void MenuFile::func_0207dae0() {
     for (; i < 16; i++) {
         if (i < 14) {
             mUnk_70c8[i] = new Obj(*mUnk_70c8[0]);
-            func_02029f10(mUnk_70c8[i], 0, 200);
-            func_0202a148(mUnk_70c8[i], i);
+            SetObjPosition(mUnk_70c8[i], 0, 200);
+            SetObjAnim(mUnk_70c8[i], i);
         }
         if (i < 11 && i > 1) {
             mUnk_7100[i - 1] = new Obj(*mUnk_7100[0]);
-            func_02029f10(mUnk_7100[i - 1], 0, 200);
-            func_0202a148(mUnk_7100[i - 1], i - 1);
+            SetObjPosition(mUnk_7100[i - 1], 0, 200);
+            SetObjAnim(mUnk_7100[i - 1], i - 1);
         }
         q = new ZukanIcon(*mUnk_7088[0]);
         mUnk_7088[i] = q;
@@ -8750,8 +8749,8 @@ void MenuFile::func_0207dae0() {
     LoadDataFileData(&u, mUnk_7074, GetFileDataSize(&f));
     t = (s32) GetDataFileEntry(&u, 0);
     mUnk_7128[0] = new Obj(0);
-    func_0202a088(mUnk_7128[0], t, 1, 1);
-    func_02029f5c(mUnk_7128[0], 1);
+    SetObjDesc(mUnk_7128[0], t, 1, 1);
+    SetObjParked(mUnk_7128[0], 1);
     for (i = 1; i < 7; i++) {
         mUnk_7128[i] = new Obj(*mUnk_7128[0]);
     }
@@ -8842,7 +8841,7 @@ void MenuFile::func_0207d860() {
     s32 d;
     s32 e;
     s32 f;
-    if (func_02020278(this) != 0 && func_0202025c(this) != 0) {
+    if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadeDone(this) != 0) {
         p = &data_020ea5c4[mUnk_818c];
         if (p != 0) {
             d = 0;
@@ -9567,18 +9566,18 @@ void MenuFile::func_0207c450() {
                 func_0208e350(mUnk_7088[n], 3);
                 func_0208fdb4(&mUnk_7088[mUnk_8198]->mUnk_04, 1, 0, 0, 64, 28);
             } else {
-                x = func_02029ef4(&mUnk_7088[n]->mUnk_04);
-                y = func_02029eec(&mUnk_7088[mUnk_8198]->mUnk_04);
-                a = func_02029ef4(&mUnk_7088[1]->mUnk_04);
-                b = func_02029eec(&mUnk_7088[1]->mUnk_04);
-                c = func_0202a140(mUnk_7088[mUnk_8198]->mUnk_04.mUnk_6c);
-                d = func_0202a140(mUnk_7088[1]->mUnk_04.mUnk_6c);
+                x = GetObjX(&mUnk_7088[n]->mUnk_04);
+                y = GetObjY(&mUnk_7088[mUnk_8198]->mUnk_04);
+                a = GetObjX(&mUnk_7088[1]->mUnk_04);
+                b = GetObjY(&mUnk_7088[1]->mUnk_04);
+                c = GetObjAnim(mUnk_7088[mUnk_8198]->mUnk_04.mUnk_6c);
+                d = GetObjAnim(mUnk_7088[1]->mUnk_04.mUnk_6c);
                 func_0208e2fc(mUnk_7088[mUnk_8198], (s16) a, (s16) b);
-                func_0202a148(mUnk_7088[mUnk_8198]->mUnk_04.mUnk_6c, d);
+                SetObjAnim(mUnk_7088[mUnk_8198]->mUnk_04.mUnk_6c, d);
                 func_0208e2fc(mUnk_7088[1], (s16) x, (s16) y);
                 func_0208e350(mUnk_7088[1], 3);
                 func_0208fdb4(&mUnk_7088[1]->mUnk_04, 1, 0, 0, 64, 28);
-                func_0202a148(mUnk_7088[1]->mUnk_04.mUnk_6c, c);
+                SetObjAnim(mUnk_7088[1]->mUnk_04.mUnk_6c, c);
                 n = 1;
             }
         } else if (n == 1) {
@@ -9592,14 +9591,14 @@ void MenuFile::func_0207c450() {
                 func_0208fdb4(&mUnk_7088[mUnk_8198]->mUnk_04, 1, 0, 0, 64, 28);
             }
         } else {
-            x = func_02029ef4(&mUnk_7088[n]->mUnk_04);
-            y = func_02029eec(&mUnk_7088[mUnk_8198]->mUnk_04);
-            a = func_02029ef4(&mUnk_7088[2]->mUnk_04);
-            b = func_02029eec(&mUnk_7088[2]->mUnk_04);
-            c = func_0202a140(mUnk_7088[mUnk_8198]->mUnk_04.mUnk_6c);
-            d = func_0202a140(mUnk_7088[2]->mUnk_04.mUnk_6c);
+            x = GetObjX(&mUnk_7088[n]->mUnk_04);
+            y = GetObjY(&mUnk_7088[mUnk_8198]->mUnk_04);
+            a = GetObjX(&mUnk_7088[2]->mUnk_04);
+            b = GetObjY(&mUnk_7088[2]->mUnk_04);
+            c = GetObjAnim(mUnk_7088[mUnk_8198]->mUnk_04.mUnk_6c);
+            d = GetObjAnim(mUnk_7088[2]->mUnk_04.mUnk_6c);
             func_0208e2fc(mUnk_7088[mUnk_8198], (s16) a, (s16) b);
-            func_0202a148(mUnk_7088[mUnk_8198]->mUnk_04.mUnk_6c, d);
+            SetObjAnim(mUnk_7088[mUnk_8198]->mUnk_04.mUnk_6c, d);
             func_0208e2fc(mUnk_7088[2], (s16) x, (s16) y);
             if (mUnk_8188 == 2) {
                 func_0208e350(mUnk_7088[2], 6);
@@ -9608,7 +9607,7 @@ void MenuFile::func_0207c450() {
                 func_0208e350(mUnk_7088[2], 3);
                 func_0208fdb4(&mUnk_7088[2]->mUnk_04, 1, 0, 0, 64, 28);
             }
-            func_0202a148(mUnk_7088[2]->mUnk_04.mUnk_6c, c);
+            SetObjAnim(mUnk_7088[2]->mUnk_04.mUnk_6c, c);
             n = 2;
         }
     }
@@ -9683,11 +9682,11 @@ void MenuFile::func_0207c338() {
     s16 y;
     e = &data_020ea5c4[mUnk_8188];
     if (e != 0) {
-        a = func_02029ef4(&mUnk_7088[1]->mUnk_04);
-        b = func_02029eec(&mUnk_7088[1]->mUnk_04);
+        a = GetObjX(&mUnk_7088[1]->mUnk_04);
+        b = GetObjY(&mUnk_7088[1]->mUnk_04);
         for (i = 2; i < e->mUnk_04; i++) {
-            x = func_02029ef4(&mUnk_7088[i]->mUnk_04);
-            y = func_02029eec(&mUnk_7088[i]->mUnk_04);
+            x = GetObjX(&mUnk_7088[i]->mUnk_04);
+            y = GetObjY(&mUnk_7088[i]->mUnk_04);
             if (b < y) {
                 y -= 18;
                 if (b > y) {
@@ -9754,7 +9753,7 @@ void MenuFile::func_0207c108() {
                 func_0208e334(mUnk_7088[i], 1);
             }
             if (i < 14) {
-                func_0202a148(mUnk_70c8[i], i);
+                SetObjAnim(mUnk_70c8[i], i);
             }
         }
     }
@@ -9813,8 +9812,8 @@ void MenuFile::func_0207be3c() {
     if (e != 0) {
         for (i = 0; i < e->mUnk_04; i++) {
             if (i < 1) {
-                y = func_02029eec(&mUnk_7088[i]->mUnk_04);
-                func_0208e468(&mUnk_7088[i]->mUnk_04, (u16) func_02029ef4(&mUnk_7088[i]->mUnk_04), (u16) y, 0, 18);
+                y = GetObjY(&mUnk_7088[i]->mUnk_04);
+                func_0208e468(&mUnk_7088[i]->mUnk_04, (u16) GetObjX(&mUnk_7088[i]->mUnk_04), (u16) y, 0, 18);
             } else {
                 d = 0;
                 if (mUnk_8198 > 0 && i == 2 && mUnk_8188 != 1 && mUnk_8188 != 11) {
@@ -9827,8 +9826,8 @@ void MenuFile::func_0207be3c() {
                 } else if (i == 1) {
                     func_0208e468(&mUnk_7088[i]->mUnk_04, e->mUnk_08[1].mUnk_00, e->mUnk_08[1].mUnk_02, d, 18);
                 } else {
-                    s32 r = func_02029eec(&mUnk_7088[2]->mUnk_04);
-                    s32 t = func_02029ef4(&mUnk_7088[2]->mUnk_04);
+                    s32 r = GetObjY(&mUnk_7088[2]->mUnk_04);
+                    s32 t = GetObjX(&mUnk_7088[2]->mUnk_04);
                     func_0208e468(&mUnk_7088[i]->mUnk_04, t, r, d, 18);
                 }
             }
@@ -9881,16 +9880,16 @@ void MenuFile::func_0207bc10() {
         l = data_020ea5c4[mUnk_818c].mUnk_08[1].mUnk_00;
         for (i = 0; i < n; i++) {
             if (mUnk_7088[i]->mUnk_04.mUnk_7c == 0 && mUnk_7088[i]->mUnk_04.mUnk_7b == 0) {
-                t = func_02029ef4(&mUnk_7088[i]->mUnk_04);
+                t = GetObjX(&mUnk_7088[i]->mUnk_04);
                 x = t;
-                y = func_02029eec(&mUnk_7088[i]->mUnk_04);
+                y = GetObjY(&mUnk_7088[i]->mUnk_04);
                 if ((s16) t > l) {
                     x -= 18;
                     if (x < l) {
                         x = l;
                     }
                     func_0208e2fc(mUnk_7088[i], x, y);
-                } else if (l == func_02029ef4(&mUnk_7088[0]->mUnk_04)) {
+                } else if (l == GetObjX(&mUnk_7088[0]->mUnk_04)) {
                     mUnk_8180 = 7;
                 }
             }
@@ -9898,16 +9897,16 @@ void MenuFile::func_0207bc10() {
     } else {
         for (i = 0; i < n; i++) {
             if (mUnk_7088[i]->mUnk_04.mUnk_7c == 0 && mUnk_7088[i]->mUnk_04.mUnk_7b == 0) {
-                t = func_02029ef4(&mUnk_7088[i]->mUnk_04);
+                t = GetObjX(&mUnk_7088[i]->mUnk_04);
                 x = t;
-                y = func_02029eec(&mUnk_7088[i]->mUnk_04);
+                y = GetObjY(&mUnk_7088[i]->mUnk_04);
                 if ((s16) t < 176) {
                     x += 18;
                     if (x > 176) {
                         x = 176;
                     }
                     func_0208e2fc(mUnk_7088[i], x, y);
-                } else if (func_02029ef4(&mUnk_7088[0]->mUnk_04) == 176) {
+                } else if (GetObjX(&mUnk_7088[0]->mUnk_04) == 176) {
                     mUnk_8180 = 7;
                 }
             }
@@ -9922,12 +9921,11 @@ void MenuFile::func_0207bb48() {
     if (e != 0) {
         for (i = 0; i < e->mUnk_04; i++) {
             if (i < 0) {
-                func_0208e468(&mUnk_7088[i]->mUnk_04, -82, func_02029eec(&mUnk_7088[i]->mUnk_04), (u8) (i << 2), 18);
+                func_0208e468(&mUnk_7088[i]->mUnk_04, -82, GetObjY(&mUnk_7088[i]->mUnk_04), (u8) (i << 2), 18);
             } else if (i == 0) {
-                func_0208e468(&mUnk_7088[i]->mUnk_04, 0x102, func_02029eec(&mUnk_7088[i]->mUnk_04), 0, 18);
+                func_0208e468(&mUnk_7088[i]->mUnk_04, 0x102, GetObjY(&mUnk_7088[i]->mUnk_04), 0, 18);
             } else {
-                func_0208e468(&mUnk_7088[i]->mUnk_04, 0x102, func_02029eec(&mUnk_7088[i]->mUnk_04), (u8) ((5 - i) << 2),
-                              18);
+                func_0208e468(&mUnk_7088[i]->mUnk_04, 0x102, GetObjY(&mUnk_7088[i]->mUnk_04), (u8) ((5 - i) << 2), 18);
             }
         }
     }
@@ -9963,8 +9961,8 @@ void MenuFile::func_0207ba68(s32 a) {
             func_0207b7c0(a, i);
         }
         for (; i < 14; i++) {
-            func_02029f10(mUnk_70c8[i], 0, 200);
-            func_02029f5c(mUnk_70c8[i], 1);
+            SetObjPosition(mUnk_70c8[i], 0, 200);
+            SetObjParked(mUnk_70c8[i], 1);
         }
     }
 }
@@ -9979,7 +9977,7 @@ void MenuFile::func_0207b7c0(s32 a, s32 b) {
     u16 h;
     if (b < 14) {
         i = b;
-        if (func_0202a140(&mUnk_7088[b]->mUnk_04) == 6 || func_0202a140(&mUnk_7088[b]->mUnk_04) == 7) {
+        if (GetObjAnim(&mUnk_7088[b]->mUnk_04) == 6 || GetObjAnim(&mUnk_7088[b]->mUnk_04) == 7) {
             if (b == 1) {
                 i = b + 10;
             } else {
@@ -9994,7 +9992,7 @@ void MenuFile::func_0207b7c0(s32 a, s32 b) {
         }
         g = func_0207b7c0_inline2();
         SetTextFont(&mUnk_3f90, g->mUnk_00);
-        switch (func_0202a140(&mUnk_7088[b]->mUnk_04)) {
+        switch (GetObjAnim(&mUnk_7088[b]->mUnk_04)) {
             case 0:
                 SetTextColors(&mUnk_3f90, 1, 9, 0);
                 break;
@@ -10021,20 +10019,20 @@ void MenuFile::func_0207b7c0(s32 a, s32 b) {
         PrintTextCentered(&mUnk_3f90, w);
         DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
         q = mUnk_3f90.mPixels;
-        m = mUnk_70c8[0]->mUnk_20->mBlock->mStart;
+        m = mUnk_70c8[0]->mCharsVram->mBlock->mStart;
         h = mUnk_3f90.mPixelsSize;
         if (i < 11) {
             GX_LoadOBJ(q, m + (b << 9), h);
         } else {
             GX_LoadOBJ(q, m + (((i - 11) * 20 + 176) << 5), h);
         }
-        func_02029f10(mUnk_70c8[b], 0, 200);
-        func_0202a148(mUnk_70c8[b], i);
+        SetObjPosition(mUnk_70c8[b], 0, 200);
+        SetObjAnim(mUnk_70c8[b], i);
         func_0208e448(&mUnk_7088[b]->mUnk_04, mUnk_70c8[b], 0, 4);
         if (e->mUnk_0c[b] != 0xd40001) {
-            func_02029f5c(mUnk_70c8[b], 0);
+            SetObjParked(mUnk_70c8[b], 0);
         } else {
-            func_02029f5c(mUnk_70c8[b], 1);
+            SetObjParked(mUnk_70c8[b], 1);
         }
     }
 }
@@ -10045,19 +10043,19 @@ void MenuFile::func_0207b724(s32 a) {
     switch (a) {
         case 7:
             for (i = 1; i < 10; i++) {
-                func_0202a148(mUnk_7100[i], data_020e8600[i]);
+                SetObjAnim(mUnk_7100[i], data_020e8600[i]);
                 func_0208e448(&mUnk_7088[i + 1]->mUnk_04, mUnk_7100[i], 24, 8);
             }
             break;
         case 14:
             for (i = 1; i < 10; i++) {
-                func_0202a148(mUnk_7100[i], data_020e8600[i]);
+                SetObjAnim(mUnk_7100[i], data_020e8600[i]);
                 func_0208e448(&mUnk_7088[i + 1]->mUnk_04, mUnk_7100[i], 24, 8);
             }
             break;
         default:
             for (i = 1, k = 0; i < 10; i++) {
-                func_02029f10(mUnk_7100[i], k, 200);
+                SetObjPosition(mUnk_7100[i], k, 200);
             }
             break;
     }
@@ -10101,24 +10099,24 @@ void MenuFile::func_0207b554() {
         }
     }
     for (i = 0, j = 0; i < 7; i++) {
-        func_02029f10(mUnk_7128[i], 16 - mUnk_8190, i * 16 + 32);
+        SetObjPosition(mUnk_7128[i], 16 - mUnk_8190, i * 16 + 32);
         if (16 - mUnk_8190 >= 0) {
             h = mUnk_7fca[mUnk_81a0 + i];
             if (mUnk_8178 < 11) {
                 if (h != 0 && func_02079fbc(h) != 0) {
-                    func_02029f5c(mUnk_7128[i], j);
+                    SetObjParked(mUnk_7128[i], j);
                 } else {
-                    func_02029f5c(mUnk_7128[i], 1);
+                    SetObjParked(mUnk_7128[i], 1);
                 }
             } else {
                 if (h != 0 && func_02079f04(h) != 0) {
-                    func_02029f5c(mUnk_7128[i], j);
+                    SetObjParked(mUnk_7128[i], j);
                 } else {
-                    func_02029f5c(mUnk_7128[i], 1);
+                    SetObjParked(mUnk_7128[i], 1);
                 }
             }
         } else {
-            func_02029f5c(mUnk_7128[i], 1);
+            SetObjParked(mUnk_7128[i], 1);
         }
     }
 }
@@ -10180,7 +10178,7 @@ void MenuFile::func_0207b038() {
     u16 h;
     u32 q;
     Unk020f4fd0 *g;
-    func_02029f10(mUnk_7100[0], 0, 200);
+    SetObjPosition(mUnk_7100[0], 0, 200);
     SetTextBuffer(&mUnk_3f90, 12, 2, &mUnk_11d0);
     g = func_0207b038_inline2();
     SetTextFont(&mUnk_3f90, g->mUnk_00);
@@ -10223,8 +10221,8 @@ void MenuFile::func_0207b038() {
         case 7:
         case 15:
             func_02090248(func_02090248(0, r, 0xd40038, 0), r, 0xd40071, 1);
-            func_02029f10(mUnk_7100[0], 220, 4);
-            func_0202a148(mUnk_7100[0], mUnk_817c - 28);
+            SetObjPosition(mUnk_7100[0], 220, 4);
+            SetObjAnim(mUnk_7100[0], mUnk_817c - 28);
             break;
         case 8:
         case 16:
@@ -11577,12 +11575,12 @@ void MenuFile::func_02078b74() {
     if (mUnk_81af != 0) {
         if (mUnk_81a5 == 0) {
             for (i = 0; i < 3; i++) {
-                func_02029f10(mUnk_7144[i], i * 16 + 194 - mUnk_8194, 88);
+                SetObjPosition(mUnk_7144[i], i * 16 + 194 - mUnk_8194, 88);
             }
         }
     } else {
         for (i = 0; i < 3; i++) {
-            func_02029f10(mUnk_7144[i], i * 40 + 144 - mUnk_8194, 72);
+            SetObjPosition(mUnk_7144[i], i * 40 + 144 - mUnk_8194, 72);
         }
     }
     a = mUnk_7fca[mUnk_81a0 + mUnk_81a4];
@@ -11627,7 +11625,7 @@ void MenuFile::func_020789b4() {
         u32 b = v.mUnk_00;
         s32 i;
         for (i = 0; i < 3; i++) {
-            func_02029f5c(mUnk_7144[i], 1);
+            SetObjParked(mUnk_7144[i], 1);
         }
         if (mUnk_81a5 == 0 && b != 0) {
             c = func_0208cc4c(this, gPokemonDataTable->mEntries[b].mRecord->mUnk_2c->mWazaKind);
@@ -11636,9 +11634,9 @@ void MenuFile::func_020789b4() {
                 if (func_02079fbc(a) == 1) {
                     e = 0;
                     for (i = 0; i < d; i++) {
-                        func_02029f10(mUnk_7144[i], i * 16 + 194 - mUnk_8194, 88);
-                        func_0202a148(mUnk_7144[i], c);
-                        func_02029f5c(mUnk_7144[i], e);
+                        SetObjPosition(mUnk_7144[i], i * 16 + 194 - mUnk_8194, 88);
+                        SetObjAnim(mUnk_7144[i], c);
+                        SetObjParked(mUnk_7144[i], e);
                     }
                 }
             }
@@ -11679,8 +11677,8 @@ void CaptureWinObj::func_02078718() {
                     mUnk_1a = mUnk_1a - 1;
                 } else {
                     mUnk_0c = 2;
-                    func_02029e84(mUnk_04);
-                    func_0202a148(mUnk_04, 0);
+                    ResetObjAnim(mUnk_04);
+                    SetObjAnim(mUnk_04, 0);
                     mUnk_1a = 8;
                 }
                 break;
@@ -11711,13 +11709,13 @@ void CaptureWinObj::func_02078718() {
                     mUnk_1a = mUnk_1a - 1;
                     if (mUnk_1a == 0) {
                         mUnk_0c = 3;
-                        func_02029e84(mUnk_04);
-                        func_0202a148(mUnk_04, 1);
+                        ResetObjAnim(mUnk_04);
+                        SetObjAnim(mUnk_04, 1);
                     }
                 }
                 break;
             case 3:
-                if (func_0202a074(p) != 0) {
+                if (IsObjAnimFinished(p) != 0) {
                     func_020786c4(mUnk_0e, mUnk_10);
                 }
                 break;
@@ -11726,15 +11724,15 @@ void CaptureWinObj::func_02078718() {
                 break;
             case 5:
                 mUnk_0c = 6;
-                func_02029e84(mUnk_04);
-                func_0202a148(mUnk_04, 3);
+                ResetObjAnim(mUnk_04);
+                SetObjAnim(mUnk_04, 3);
                 func_v3();
                 break;
             case 6:
-                if (func_0202a074(p) != 0) {
+                if (IsObjAnimFinished(p) != 0) {
                     mUnk_0c = 7;
-                    func_02029e84(mUnk_04);
-                    func_0202a148(mUnk_04, 0);
+                    ResetObjAnim(mUnk_04);
+                    SetObjAnim(mUnk_04, 0);
                     mUnk_1a = 8;
                 }
                 break;
@@ -11770,7 +11768,7 @@ void CaptureWinObj::func_02078718() {
                 }
                 break;
         }
-        func_02029f10(mUnk_04, mUnk_0e + mUnk_16, mUnk_10 + mUnk_18);
+        SetObjPosition(mUnk_04, mUnk_0e + mUnk_16, mUnk_10 + mUnk_18);
     }
 }
 
@@ -11785,8 +11783,8 @@ void CaptureWinObj::func_020786ec(s32 a, s32 b, s32 c, u8 d) {
 
 void CaptureWinObj::func_020786c4(s32 a, s32 b) {
     mUnk_0c = 4;
-    func_02029e84(mUnk_04);
-    func_0202a148(mUnk_04, 2);
+    ResetObjAnim(mUnk_04);
+    SetObjAnim(mUnk_04, 2);
     func_v2();
     mUnk_0e = a;
     mUnk_10 = b;
@@ -11806,10 +11804,10 @@ void CaptureWinObj::func_020785fc(const char *a) {
         LoadDataFileData(&c, mUnk_08, GetFileDataSize(&d));
         e = (s32) GetDataFileEntry(&c, 0);
         mUnk_04 = new Obj(0x1020);
-        func_0202a088(mUnk_04, e, 2, 1);
+        SetObjDesc(mUnk_04, e, 2, 1);
         func_02029ee4(mUnk_04, 0);
-        func_02029f10(mUnk_04, mUnk_0e, mUnk_10);
-        func_02029f1c(mUnk_04, 1);
+        SetObjPosition(mUnk_04, mUnk_0e, mUnk_10);
+        SetObjReverseParts(mUnk_04, 1);
     }
     if (func_02077398_inline2(&d)) {
         FS_CloseFile(&d);
@@ -11859,21 +11857,21 @@ void CaptureNameWinObj::func_020784ec() {
 
 void CaptureNameWinObj::func_v4() {
     if (mUnk_24 == 0) {
-        func_02029ab4(mUnk_04, *mUnk_20, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_20, 32);
     } else if (mUnk_24 == 60) {
-        func_02029ab4(mUnk_04, *mUnk_20 + 32, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_20 + 32, 32);
     } else if (mUnk_24 == 62) {
-        func_02029ab4(mUnk_04, *mUnk_20 + 64, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_20 + 64, 32);
     } else if (mUnk_24 == 64) {
-        func_02029ab4(mUnk_04, *mUnk_20 + 32, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_20 + 32, 32);
     } else if (mUnk_24 == 66) {
-        func_02029ab4(mUnk_04, *mUnk_20, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_20, 32);
     } else if (mUnk_24 == 68) {
-        func_02029ab4(mUnk_04, *mUnk_20 + 32, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_20 + 32, 32);
     } else if (mUnk_24 == 70) {
-        func_02029ab4(mUnk_04, *mUnk_20 + 64, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_20 + 64, 32);
     } else if (mUnk_24 == 72) {
-        func_02029ab4(mUnk_04, *mUnk_20 + 32, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_20 + 32, 32);
     } else if (mUnk_24 == 74) {
         mUnk_24 = -1;
     }
@@ -11920,9 +11918,9 @@ void CaptureTimeWinObj::func_020782a0() {
         LoadDataFileData(&c, mUnk_1c, GetFileDataSize(&d));
         e = (s32) GetDataFileEntry(&c, 0);
         mUnk_20[0] = new Obj(0x20);
-        func_0202a088(mUnk_20[0], e, 1, 1);
+        SetObjDesc(mUnk_20[0], e, 1, 1);
         func_02029ee4(mUnk_20[0], 0);
-        func_02029f5c(mUnk_20[0], 1);
+        SetObjParked(mUnk_20[0], 1);
         for (s32 i = 1; i < 5; i++) {
             mUnk_20[i] = new Obj(*mUnk_20[0]);
         }
@@ -11935,7 +11933,7 @@ void CaptureTimeWinObj::func_020782a0() {
 void CaptureTimeWinObj::func_v2() {
     func_02078154();
     for (s32 i = 0; i < 5; i++) {
-        func_02029f5c(mUnk_20[i], 0);
+        SetObjParked(mUnk_20[i], 0);
     }
 }
 
@@ -11957,7 +11955,7 @@ void CaptureTimeWinObj::func_02078238(s32 a, s32 b, s32 c, u32 d, u8 e) {
 
 void CaptureTimeWinObj::func_v3() {
     for (s32 i = 0; i < 5; i++) {
-        func_02029f5c(mUnk_20[i], 1);
+        SetObjParked(mUnk_20[i], 1);
     }
 }
 
@@ -11970,17 +11968,17 @@ void CaptureTimeWinObj::func_02078154() {
     s32 a;
     a = mUnk_16;
     b = (Unk02078154A) mUnk_18;
-    func_0202a148(mUnk_20[0], mUnk_34 / 600 % 10);
+    SetObjAnim(mUnk_20[0], mUnk_34 / 600 % 10);
     b = (Unk02078154A) (b + 125);
-    func_02029f10(mUnk_20[0], a + 166, b);
-    func_0202a148(mUnk_20[1], mUnk_34 / 60 % 10);
-    func_02029f10(mUnk_20[1], a + 182, b);
-    func_0202a148(mUnk_20[2], 10);
-    func_02029f10(mUnk_20[2], a + 197, b);
-    func_0202a148(mUnk_20[3], mUnk_34 % 60 * 100 / 600 + 11);
-    func_02029f10(mUnk_20[3], a + 205, b);
-    func_0202a148(mUnk_20[4], mUnk_34 % 60 * 100 / 60 % 10 + 11);
-    func_02029f10(mUnk_20[4], a + 219, b);
+    SetObjPosition(mUnk_20[0], a + 166, b);
+    SetObjAnim(mUnk_20[1], mUnk_34 / 60 % 10);
+    SetObjPosition(mUnk_20[1], a + 182, b);
+    SetObjAnim(mUnk_20[2], 10);
+    SetObjPosition(mUnk_20[2], a + 197, b);
+    SetObjAnim(mUnk_20[3], mUnk_34 % 60 * 100 / 600 + 11);
+    SetObjPosition(mUnk_20[3], a + 205, b);
+    SetObjAnim(mUnk_20[4], mUnk_34 % 60 * 100 / 60 % 10 + 11);
+    SetObjPosition(mUnk_20[4], a + 219, b);
 }
 
 void CaptureTimeWinObj::func_02078150(u32 a) {
@@ -12023,11 +12021,11 @@ void CaptureExpWinObj::func_02077f80() {
         LoadDataFileData(&c, mUnk_1c, GetFileDataSize(&d));
         e = (s32) GetDataFileEntry(&c, 0);
         mUnk_20 = new Obj(0x60);
-        func_0202a088(mUnk_20, e, 3, 1);
+        SetObjDesc(mUnk_20, e, 3, 1);
         func_02029ee4(mUnk_20, 0);
-        func_02029f10(mUnk_20, -64, -200);
-        func_02029f5c(mUnk_20, 0);
-        func_02029f1c(mUnk_20, 1);
+        SetObjPosition(mUnk_20, -64, -200);
+        SetObjParked(mUnk_20, 0);
+        SetObjReverseParts(mUnk_20, 1);
     }
     if (mUnk_24 == 0) {
         OpenCompressibleFile(&d, "menubg/menu_capwin2_paPalt.dat");
@@ -12056,50 +12054,50 @@ void CaptureExpWinObj::func_02077f08(s32 a, s32 b, s32 c, s32 d, u8 e) {
         case 5:
         case 6:
         case 10:
-            func_0202a148(mUnk_20, 4);
+            SetObjAnim(mUnk_20, 4);
             break;
         case 2:
         case 3:
         case 4:
         case 12:
-            func_0202a148(mUnk_20, 0);
+            SetObjAnim(mUnk_20, 0);
             break;
         case 1:
         case 7:
         case 9:
         case 13:
-            func_0202a148(mUnk_20, 1);
+            SetObjAnim(mUnk_20, 1);
             break;
     }
     func_020786ec(a, b, c, e);
 }
 
 void CaptureExpWinObj::func_v2() {
-    func_02029f10(mUnk_20, 200, 47);
+    SetObjPosition(mUnk_20, 200, 47);
     mUnk_2c = 0;
 }
 
 void CaptureExpWinObj::func_v3() {
-    func_02029f10(mUnk_20, -64, -200);
+    SetObjPosition(mUnk_20, -64, -200);
 }
 
 void CaptureExpWinObj::func_v4() {
     if (mUnk_2c == 0) {
-        func_02029ab4(mUnk_04, *mUnk_28, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_28, 32);
     } else if (mUnk_2c == 60) {
-        func_02029ab4(mUnk_04, *mUnk_28 + 32, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_28 + 32, 32);
     } else if (mUnk_2c == 62) {
-        func_02029ab4(mUnk_04, *mUnk_28 + 64, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_28 + 64, 32);
     } else if (mUnk_2c == 64) {
-        func_02029ab4(mUnk_04, *mUnk_28 + 32, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_28 + 32, 32);
     } else if (mUnk_2c == 66) {
-        func_02029ab4(mUnk_04, *mUnk_28, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_28, 32);
     } else if (mUnk_2c == 68) {
-        func_02029ab4(mUnk_04, *mUnk_28 + 32, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_28 + 32, 32);
     } else if (mUnk_2c == 70) {
-        func_02029ab4(mUnk_04, *mUnk_28 + 64, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_28 + 64, 32);
     } else if (mUnk_2c == 72) {
-        func_02029ab4(mUnk_04, *mUnk_28 + 32, 32);
+        QueueSubObjPalette(mUnk_04, *mUnk_28 + 32, 32);
     } else if (mUnk_2c == 74) {
         mUnk_2c = -1;
     }
@@ -12357,7 +12355,7 @@ void MenuCapture::func_v4() {
 }
 
 s32 MenuCapture::func_v5() {
-    return func_0202025c(this);
+    return IsSubScreenFadeDone(this);
 }
 
 s32 MenuCapture::func_v9(s32 a, s32 b) {
@@ -12719,7 +12717,7 @@ void func_0207675c(MenuCapture *a) {
     PrintTextCentered(&t->mUnk_1344, e);
     DC_FlushRange(t->mUnk_1344.mPixels, t->mUnk_1344.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) t->mUnk_1344.mPixels,
-                      t->mUnk_3c5c.mUnk_04->mUnk_20->mBlock->mStart + 0x1a0, t->mUnk_1344.mPixelsSize);
+                      t->mUnk_3c5c.mUnk_04->mCharsVram->mBlock->mStart + 0x1a0, t->mUnk_1344.mPixelsSize);
     SetTextBuffer(&t->mUnk_1344, 10, 2, t->mUnk_0044 + 0x420);
     SetTextColors(&t->mUnk_1344, 2, 3, 1);
     t->mUnk_1344.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -12732,7 +12730,7 @@ void func_0207675c(MenuCapture *a) {
     PrintTextCentered(&t->mUnk_1344, e);
     DC_FlushRange(t->mUnk_1344.mPixels, t->mUnk_1344.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) t->mUnk_1344.mPixels,
-                      t->mUnk_3c34.mUnk_04->mUnk_20->mBlock->mStart + 0xc0, t->mUnk_1344.mPixelsSize);
+                      t->mUnk_3c34.mUnk_04->mCharsVram->mBlock->mStart + 0xc0, t->mUnk_1344.mPixelsSize);
 }
 
 void MenuCapture::func_v23(s32 *a) {
@@ -12994,8 +12992,8 @@ void MenuContest::func_v4() {
 }
 
 s32 MenuContest::func_v5() {
-    if (func_02020278(this)) {
-        if (func_0202025c(this)) {
+    if (IsMainScreenFadeDone(this)) {
+        if (IsSubScreenFadeDone(this)) {
             return 1;
         }
     }
@@ -13162,14 +13160,14 @@ void func_020759fc(MenuContest *a) {
     }
     if (a->mUnk_1440 == 0) {
         a->mUnk_1440 = new Obj(32);
-        func_0202a088(a->mUnk_1440, a->mUnk_1438, 4, 1);
-        func_0202a148(a->mUnk_1440, 30);
-        func_02029f10(a->mUnk_1440, 128, 96);
+        SetObjDesc(a->mUnk_1440, a->mUnk_1438, 4, 1);
+        SetObjAnim(a->mUnk_1440, 30);
+        SetObjPosition(a->mUnk_1440, 128, 96);
     }
     x = 40;
     for (i = 0; i < 5; i++) {
         a->mUnk_1444[i] = new Obj(*a->mUnk_1440);
-        func_02029f10(a->mUnk_1444[i], x, 60);
+        SetObjPosition(a->mUnk_1444[i], x, 60);
         if ((i & 1) == 0) {
             x += 48;
         } else {
@@ -13179,8 +13177,8 @@ void func_020759fc(MenuContest *a) {
     x = 60;
     for (i = 0; i < 3; i++) {
         a->mUnk_1458[i] = new Obj(*a->mUnk_1440);
-        func_0202a148(a->mUnk_1458[i], 31);
-        func_02029f10(a->mUnk_1458[i], x, 32);
+        SetObjAnim(a->mUnk_1458[i], 31);
+        SetObjPosition(a->mUnk_1458[i], x, 32);
         if ((i & 1) == 0) {
             x += 84;
         } else {
@@ -13189,11 +13187,11 @@ void func_020759fc(MenuContest *a) {
     }
     for (i = 0; i < 7; i++) {
         a->mUnk_1464[i] = new Obj(*a->mUnk_1440);
-        func_02029f10(a->mUnk_1464[i], i * 15 + 89, 122);
+        SetObjPosition(a->mUnk_1464[i], i * 15 + 89, 122);
     }
     for (i = 0; i < 4; i++) {
         a->mUnk_1480[i] = new Obj(*a->mUnk_1440);
-        func_02029f10(a->mUnk_1480[i], i * 12 + 150, 166);
+        SetObjPosition(a->mUnk_1480[i], i * 12 + 150, 166);
     }
     a->func_02075528();
     a->func_0207548c();
@@ -13213,31 +13211,31 @@ void func_020756c4(MenuContest *a) {
     ClearTextBuffer(&a->mUnk_0b04);
     PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd40028));
     DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
-    e = a->mUnk_1440->mUnk_20->mBlock->mStart + 0x1280;
+    e = a->mUnk_1440->mCharsVram->mBlock->mStart + 0x1280;
     QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
     SetTextBuffer(&a->mUnk_0b04, 8, 2, OFFSET_PTR(u32, a, 0x44) + 0xc0);
     ClearTextBuffer(&a->mUnk_0b04);
     PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd40029));
     DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
-    e = a->mUnk_1440->mUnk_20->mBlock->mStart + 0x1580;
+    e = a->mUnk_1440->mCharsVram->mBlock->mStart + 0x1580;
     QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
     SetTextBuffer(&a->mUnk_0b04, 5, 2, OFFSET_PTR(u32, a, 0x44) + 0x140);
     ClearTextBuffer(&a->mUnk_0b04);
     PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd4002a));
     DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
-    e = a->mUnk_1440->mUnk_20->mBlock->mStart + 0x1780;
+    e = a->mUnk_1440->mCharsVram->mBlock->mStart + 0x1780;
     QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
     SetTextBuffer(&a->mUnk_0b04, 13, 2, OFFSET_PTR(u32, a, 0x44) + 0x190);
     ClearTextBuffer(&a->mUnk_0b04);
     PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd4002b));
     DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
-    e = a->mUnk_1440->mUnk_20->mBlock->mStart + 0x18c0;
+    e = a->mUnk_1440->mCharsVram->mBlock->mStart + 0x18c0;
     QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
     SetTextBuffer(&a->mUnk_0b04, 5, 2, OFFSET_PTR(u32, a, 0x44) + 0x260);
     ClearTextBuffer(&a->mUnk_0b04);
     PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd4002c));
     DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
-    e = a->mUnk_1440->mUnk_20->mBlock->mStart + 0x1c00;
+    e = a->mUnk_1440->mCharsVram->mBlock->mStart + 0x1c00;
     QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
 }
 
@@ -13268,17 +13266,17 @@ void MenuContest::func_02075528() {
     }
     if (mUnk_1490 > 0x258 && v <= 0x258) {
         for (i = 0; i < 5; i++) {
-            mUnk_1444[i]->mUnk_2d = 1;
+            mUnk_1444[i]->mPaletteOffset = 1;
         }
         for (i = 0; i < 3; i++) {
-            mUnk_1458[i]->mUnk_2d = 1;
+            mUnk_1458[i]->mPaletteOffset = 1;
         }
     } else if (mUnk_1490 <= 0x258 && v > 0x258) {
         for (i = 0; i < 5; i++) {
-            mUnk_1444[i]->mUnk_2d = 0;
+            mUnk_1444[i]->mPaletteOffset = 0;
         }
         for (i = 0; i < 3; i++) {
-            mUnk_1458[i]->mUnk_2d = 0;
+            mUnk_1458[i]->mPaletteOffset = 0;
         }
     }
     mUnk_1490 = v;
@@ -13291,11 +13289,11 @@ void MenuContest::func_02075528() {
         m = 59;
         s = 99;
     }
-    func_0202a148(mUnk_1444[0], h + 20);
-    func_0202a148(mUnk_1444[1], m / 10 + 20);
-    func_0202a148(mUnk_1444[2], m % 10 + 20);
-    func_0202a148(mUnk_1444[3], s / 10 + 20);
-    func_0202a148(mUnk_1444[4], s % 10 + 20);
+    SetObjAnim(mUnk_1444[0], h + 20);
+    SetObjAnim(mUnk_1444[1], m / 10 + 20);
+    SetObjAnim(mUnk_1444[2], m % 10 + 20);
+    SetObjAnim(mUnk_1444[3], s / 10 + 20);
+    SetObjAnim(mUnk_1444[4], s % 10 + 20);
 }
 
 void MenuContest::func_0207548c() {
@@ -13312,14 +13310,14 @@ void MenuContest::func_0207548c() {
         f = 1;
         for (i = 0; i < 7; i++) {
             if (f) {
-                func_02029f5c(mUnk_1464[6 - i], 0);
-                func_0202a148(mUnk_1464[6 - i], v % 10 + 10);
+                SetObjParked(mUnk_1464[6 - i], 0);
+                SetObjAnim(mUnk_1464[6 - i], v % 10 + 10);
                 v = v / 10;
                 if (v == 0) {
                     f = 0;
                 }
             } else {
-                func_02029f5c(mUnk_1464[6 - i], 1);
+                SetObjParked(mUnk_1464[6 - i], 1);
             }
         }
     }
@@ -13339,14 +13337,14 @@ void MenuContest::func_020753f0() {
         f = 1;
         for (i = 0; i < 4; i++) {
             if (f) {
-                func_02029f5c(mUnk_1480[3 - i], 0);
-                func_0202a148(mUnk_1480[3 - i], v % 10);
+                SetObjParked(mUnk_1480[3 - i], 0);
+                SetObjAnim(mUnk_1480[3 - i], v % 10);
                 v = v / 10;
                 if (v == 0) {
                     f = 0;
                 }
             } else {
-                func_02029f5c(mUnk_1480[3 - i], 1);
+                SetObjParked(mUnk_1480[3 - i], 1);
             }
         }
     }
@@ -13364,8 +13362,8 @@ MenuClearChecker::MenuClearChecker(const Unk020737c8D &a)
     func_0208a028(this);
     func_020899f4(this);
     func_0208e818(&mUnk_87a0, data_020ea990[9].mUnk_00);
-    func_02029f10(&mUnk_87a0.mUnk_0e00, 24, -32);
-    func_02029f5c(&mUnk_87a0.mUnk_0e00, 0);
+    SetObjPosition(&mUnk_87a0.mUnk_0e00, 24, -32);
+    SetObjParked(&mUnk_87a0.mUnk_0e00, 0);
     mUnk_87a0.mUnk_0e4c = 3;
     mUnk_87a0.mUnk_0e50 = 8;
     mUnk_87a0.mUnk_0e52 = 0;
@@ -13442,7 +13440,7 @@ s32 MenuClearChecker::func_v2() {
             func_0208cc78(this, 10);
             break;
         case 2:
-            if (func_02020278(this) == 0) {
+            if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
             a = gInputMgr->mUnk_1c.mTouchX;
@@ -13476,19 +13474,19 @@ s32 MenuClearChecker::func_v2() {
                                 v1 = mUnk_a314 + i;
                                 func_02073eb8(this, v1 % 4, (signed char) v1);
                                 func_0208e020(mUnk_a2cc[(mUnk_a314 + i) % 4], f1);
-                                t1 = func_02029ef4(mUnk_a2cc[0]);
+                                t1 = GetObjX(mUnk_a2cc[0]);
                                 func_0208e140(mUnk_a2cc[(mUnk_a314 + i) % 4], t1, i * 48 + 64);
-                                u1 = func_02029ef4(mUnk_a2cc[i]);
+                                u1 = GetObjX(mUnk_a2cc[i]);
                                 func_0208e468(mUnk_a2cc[(mUnk_a314 + i) % 4], u1, (i - 1) * 48 + 64, h1, 16);
                             }
                         } else {
                             func_02073eb8(this, r, (signed char) e);
-                            t2 = func_02029ef4(mUnk_a2cc[0]);
+                            t2 = GetObjX(mUnk_a2cc[0]);
                             func_0208e140(mUnk_a2cc[r], (s16) t2, 0xd0);
                             f2 = 0;
                             h2 = 0;
                             for (i = 0; i < 4; i++) {
-                                t2 = func_02029ef4(mUnk_a2cc[i]);
+                                t2 = GetObjX(mUnk_a2cc[i]);
                                 func_0208e468(mUnk_a2cc[(mUnk_a314 + i) % 4], t2, (i - 1) * 48 + 64, f2, 16);
                                 func_0208e020(mUnk_a2cc[(mUnk_a314 + i) % 4], h2);
                             }
@@ -13504,19 +13502,19 @@ s32 MenuClearChecker::func_v2() {
                                 v2 = mUnk_a314 + i;
                                 func_02073eb8(this, v2 % 4, (signed char) v2);
                                 func_0208e020(mUnk_a2cc[(mUnk_a314 + i) % 4], f3);
-                                t3 = func_02029ef4(mUnk_a2cc[0]);
+                                t3 = GetObjX(mUnk_a2cc[0]);
                                 func_0208e140(mUnk_a2cc[(mUnk_a314 + i) % 4], t3, (i - 1) * 48 + 64);
-                                u3 = func_02029ef4(mUnk_a2cc[i]);
+                                u3 = GetObjX(mUnk_a2cc[i]);
                                 func_0208e468(mUnk_a2cc[(mUnk_a314 + i) % 4], u3, i * 48 + 64, h3, 16);
                             }
                         } else {
                             func_02073eb8(this, r, (signed char) (d - 1));
-                            t4 = func_02029ef4(mUnk_a2cc[0]);
+                            t4 = GetObjX(mUnk_a2cc[0]);
                             func_0208e140(mUnk_a2cc[r], (s16) t4, 16);
                             f4 = 0;
                             h4 = 0;
                             for (i = 0; i < 4; i++) {
-                                t4 = func_02029ef4(mUnk_a2cc[i]);
+                                t4 = GetObjX(mUnk_a2cc[i]);
                                 func_0208e468(mUnk_a2cc[(mUnk_a314 + i) % 4], t4, ((i + 1) % 4) * 48 + 64, f4, 16);
                                 func_0208e020(mUnk_a2cc[(mUnk_a314 + i) % 4], h4);
                             }
@@ -13562,8 +13560,8 @@ void MenuClearChecker::func_v4() {
 }
 
 s32 MenuClearChecker::func_v5() {
-    if (func_02020278(this)) {
-        if (func_0202025c(this)) {
+    if (IsMainScreenFadeDone(this)) {
+        if (IsSubScreenFadeDone(this)) {
             return 1;
         }
     }
@@ -13795,7 +13793,7 @@ void func_02074308(MenuClearChecker *a) {
     PrintTextCentered(&a->mUnk_6f24, GetKindText(gMessageTextMgr, 22, 0xd40013));
     DC_FlushRange(a->mUnk_6f24.mPixels, a->mUnk_6f24.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
-                      a->mUnk_a2c8->mUnk_20->mBlock->mStart + 0x480, a->mUnk_6f24.mPixelsSize);
+                      a->mUnk_a2c8->mCharsVram->mBlock->mStart + 0x480, a->mUnk_6f24.mPixelsSize);
 }
 
 void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
@@ -13865,7 +13863,7 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
     PrintTextCentered(&a->mUnk_6f24, GetKindText(gMessageTextMgr, 19, data_020ea6d4[c].mUnk_00));
     DC_FlushRange(a->mUnk_6f24.mPixels, a->mUnk_6f24.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
-                      n + a->mUnk_a2cc[0]->mUnk_20->mBlock->mStart, a->mUnk_6f24.mPixelsSize);
+                      n + a->mUnk_a2cc[0]->mCharsVram->mBlock->mStart, a->mUnk_6f24.mPixelsSize);
     b = b * 0x4c + 0x30;
     n2 = b;
     n2 <<= 5;
@@ -13878,7 +13876,7 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
     PrintTextRightAligned(&a->mUnk_6f24, GetKindText(gMessageTextMgr, 19, data_020ea6d4[c].mUnk_04));
     DC_FlushRange(a->mUnk_6f24.mPixels, a->mUnk_6f24.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
-                      n2 + a->mUnk_a2cc[0]->mUnk_20->mBlock->mStart, a->mUnk_6f24.mPixelsSize);
+                      n2 + a->mUnk_a2cc[0]->mCharsVram->mBlock->mStart, a->mUnk_6f24.mPixelsSize);
 }
 
 static inline s32 func_02072d54_inline(CompressibleFile *f) {
@@ -14058,8 +14056,8 @@ void MenuDictionary::func_v4() {
 }
 
 s32 MenuDictionary::func_v5() {
-    if (func_02020278(this)) {
-        if (func_0202025c(this)) {
+    if (IsMainScreenFadeDone(this)) {
+        if (IsSubScreenFadeDone(this)) {
             return 1;
         }
     }
@@ -14273,10 +14271,10 @@ void func_02072d54(MenuDictionary *a) {
     }
     if (a->mUnk_7588[0] == 0) {
         a->mUnk_7588[0] = new Obj(0);
-        func_0202a088(a->mUnk_7588[0], a->mUnk_755c, 1, 1);
-        func_0202a148(a->mUnk_7588[0], 0);
+        SetObjDesc(a->mUnk_7588[0], a->mUnk_755c, 1, 1);
+        SetObjAnim(a->mUnk_7588[0], 0);
         func_02029ee4(a->mUnk_7588[0], 2);
-        func_02029f5c(a->mUnk_7588[0], 1);
+        SetObjParked(a->mUnk_7588[0], 1);
     }
     for (i = 1; i < 6; i++) {
         if (a->mUnk_7588[i] == 0) {
@@ -14671,7 +14669,7 @@ void func_02072390(MenuDictionary *a) {
     PrintText((&a->mUnk_4460), GetKindText(gMessageTextMgr, 18, 0x00d80002));
     DC_FlushRange((&a->mUnk_4460)->mPixels, (&a->mUnk_4460)->mPixelsSize);
     QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) (&a->mUnk_4460)->mPixels,
-                      a->mUnk_75a0->mUnk_20->mBlock->mStart + 0x400, (&a->mUnk_4460)->mPixelsSize);
+                      a->mUnk_75a0->mCharsVram->mBlock->mStart + 0x400, (&a->mUnk_4460)->mPixelsSize);
 }
 
 void func_020721ec(MenuDictionary *a, s32 b, u16 *c) {
@@ -14733,9 +14731,9 @@ void func_020721ec(MenuDictionary *a, s32 b, u16 *c) {
     if (b != 0) {
         b = b * 46 + 88;
         s32 t = b * 32;
-        e2 = t + a->mUnk_7570[0]->mUnk_20->mBlock->mStart;
+        e2 = t + a->mUnk_7570[0]->mCharsVram->mBlock->mStart;
     } else {
-        e2 = a->mUnk_7570[0]->mUnk_20->mBlock->mStart + 0x580;
+        e2 = a->mUnk_7570[0]->mCharsVram->mBlock->mStart + 0x580;
     }
     QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) (&a->mUnk_4460)->mPixels, e2,
                       (&a->mUnk_4460)->mPixelsSize);
@@ -14791,7 +14789,7 @@ s32 func_0207208c(MenuDictionary *a, u16 b, u16 c) {
 }
 
 static inline s32 func_020717f8_inline(void *a) {
-    return func_02029ef4(a);
+    return GetObjX(a);
 }
 
 s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
@@ -14810,9 +14808,9 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                 m = (k + i) % 6;
                 func_020721ec(this, m, GetKindText(gMessageTextMgr, 18, mUnk_75ec[mUnk_75f0[mUnk_764d + i]].mUnk_02));
                 func_0208e020(mUnk_7570[m], 0);
-                func_0208e140(mUnk_7570[m], func_02029ef4(mUnk_7570[0]), i * 30 + 49);
-                func_02029f5c(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                          mUnk_75f0[mUnk_764d + i]) == 0);
+                func_0208e140(mUnk_7570[m], GetObjX(mUnk_7570[0]), i * 30 + 49);
+                SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                         mUnk_75f0[mUnk_764d + i]) == 0);
                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
             }
             if (mUnk_7640 > 5) {
@@ -14824,13 +14822,13 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
             func_020731a0(this, mUnk_75ec->mUnk_01);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x600;
-            func_020202dc(this, 10);
-            func_02020294(this, 10);
+            FadeInMainScreen(this, 10);
+            FadeInSubScreen(this, 10);
             mUnk_764a = 1;
             break;
         case 1:
-            if (func_02020278(this) != 0) {
-                if (func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
                     mUnk_764a = 2;
                 }
             }
@@ -14864,29 +14862,29 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                                     this, m,
                                     GetKindText(gMessageTextMgr, 18, mUnk_75ec[mUnk_75f0[mUnk_764d + i]].mUnk_02));
                                 func_0208e020(mUnk_7570[m], 0);
-                                func_0208e140(mUnk_7570[m], func_02029ef4(mUnk_7570[0]), i * 30 + 49);
-                                func_0208e468(mUnk_7570[m], func_02029ef4(mUnk_7570[i]), (i - 1) * 30 + 49, 0, 10);
-                                func_02029f5c(mUnk_7588[m],
-                                              func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                            mUnk_75f0[mUnk_764d + i]) == 0);
+                                func_0208e140(mUnk_7570[m], GetObjX(mUnk_7570[0]), i * 30 + 49);
+                                func_0208e468(mUnk_7570[m], GetObjX(mUnk_7570[i]), (i - 1) * 30 + 49, 0, 10);
+                                SetObjParked(mUnk_7588[m],
+                                             func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                           mUnk_75f0[mUnk_764d + i]) == 0);
                                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                             }
                         } else {
                             func_020721ec(this, n,
                                           GetKindText(gMessageTextMgr, 18, mUnk_75ec[mUnk_75f0[v6 + 5]].mUnk_02));
-                            func_02029f5c(mUnk_7588[n],
-                                          func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                        mUnk_75f0[mUnk_764d + 5]) == 0);
-                            func_0208e140(mUnk_7570[n], (s16) func_02029ef4(mUnk_7570[0]), 199);
+                            SetObjParked(mUnk_7588[n],
+                                         func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                       mUnk_75f0[mUnk_764d + 5]) == 0);
+                            func_0208e140(mUnk_7570[n], (s16) GetObjX(mUnk_7570[0]), 199);
                             for (i = 0; i < 6; i++) {
                                 m = (mUnk_764d + i) % 6;
                                 func_0208e468(mUnk_7570[m], func_020717f8_inline(mUnk_7570[i]), (i - 1) * 30 + 49, 0,
                                               10);
                                 func_0208e020(mUnk_7570[m], 0);
                                 if (n != m) {
-                                    func_02029f5c(mUnk_7588[m],
-                                                  func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                                mUnk_75f0[mUnk_764d + i]) == 0);
+                                    SetObjParked(mUnk_7588[m],
+                                                 func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                               mUnk_75f0[mUnk_764d + i]) == 0);
                                     func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                                 }
                             }
@@ -14901,31 +14899,31 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                                     this, m,
                                     GetKindText(gMessageTextMgr, 18, mUnk_75ec[mUnk_75f0[mUnk_764d + i]].mUnk_02));
                                 func_0208e020(mUnk_7570[m], 0);
-                                func_0208e140(mUnk_7570[m], func_02029ef4(mUnk_7570[0]), (i - 1) * 30 + 49);
-                                func_0208e468(mUnk_7570[m], func_02029ef4(mUnk_7570[i]), i * 30 + 49, 0, 10);
-                                func_02029f5c(mUnk_7588[m],
-                                              func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                            mUnk_75f0[mUnk_764d + i]) == 0);
+                                func_0208e140(mUnk_7570[m], GetObjX(mUnk_7570[0]), (i - 1) * 30 + 49);
+                                func_0208e468(mUnk_7570[m], GetObjX(mUnk_7570[i]), i * 30 + 49, 0, 10);
+                                SetObjParked(mUnk_7588[m],
+                                             func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                           mUnk_75f0[mUnk_764d + i]) == 0);
                                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                             }
                         } else {
                             func_020721ec(this, n,
                                           GetKindText(gMessageTextMgr, 18, mUnk_75ec[mUnk_75f0[v6 - 1]].mUnk_02));
                             func_0208e140(mUnk_7570[n], (s16) func_020717f8_inline(mUnk_7570[0]), 19);
-                            func_02029f5c(mUnk_7588[n],
-                                          func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                        mUnk_75f0[mUnk_764d - 1]) == 0
-                                              ? 1
-                                              : 0);
+                            SetObjParked(mUnk_7588[n],
+                                         func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                       mUnk_75f0[mUnk_764d - 1]) == 0
+                                             ? 1
+                                             : 0);
                             for (i = 0; i < 6; i++) {
                                 m = (mUnk_764d + i) % 6;
                                 func_0208e468(mUnk_7570[m], func_020717f8_inline(mUnk_7570[i]), ((i + 1) % 6) * 30 + 49,
                                               0, 10);
                                 func_0208e020(mUnk_7570[m], 0);
                                 if (n != m) {
-                                    func_02029f5c(mUnk_7588[m],
-                                                  func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                                mUnk_75f0[mUnk_764d + i]) == 0);
+                                    SetObjParked(mUnk_7588[m],
+                                                 func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                               mUnk_75f0[mUnk_764d + i]) == 0);
                                     func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                                 }
                             }
@@ -14957,14 +14955,14 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
             break;
         case 3:
             if (mUnk_7570[(mUnk_764d + mUnk_7644) % 6]->mUnk_64 == 0) {
-                func_02020214(this, 10);
-                func_020201f0(this, 10);
+                StartMainFadeToBlack(this, 10);
+                StartSubFadeToBlack(this, 10);
                 mUnk_764a = 4;
             }
             break;
         case 4:
-            if (func_02020278(this) != 0) {
-                if (func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
                     func_02072b4c(this);
                     mUnk_75b4.func_v1(1);
                     func_020714f8(this, mUnk_75ec[mUnk_764b].mUnk_00);
@@ -15006,7 +15004,7 @@ inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    data_020f3988 = 0;
+    gBgMgr = 0;
 }
 
 s32 func_0207152c(MenuDictionary *a, u16 b, u16 c) {
@@ -15017,13 +15015,13 @@ s32 func_0207152c(MenuDictionary *a, u16 b, u16 c) {
             func_020731a0(a, a->mUnk_75ec[a->mUnk_764b].mUnk_01);
             func_02072bb8(a);
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x400;
-            func_020202dc(a, 10);
-            func_02020294(a, 10);
+            FadeInMainScreen(a, 10);
+            FadeInSubScreen(a, 10);
             a->mUnk_764a = 1;
             break;
         case 1:
-            if (func_02020278(a) != 0) {
-                if (func_0202025c(a) != 0) {
+            if (IsMainScreenFadeDone(a) != 0) {
+                if (IsSubScreenFadeDone(a) != 0) {
                     a->mUnk_764a = 2;
                 }
             }
@@ -15063,15 +15061,15 @@ s32 func_0207152c(MenuDictionary *a, u16 b, u16 c) {
         case 3:
             if (a->mUnk_75a4[0]->mUnk_64 == 0) {
                 if (a->mUnk_75a4[1]->mUnk_64 == 0) {
-                    func_02020214(a, 10);
-                    func_020201f0(a, 10);
+                    StartMainFadeToBlack(a, 10);
+                    StartSubFadeToBlack(a, 10);
                     a->mUnk_764a = 4;
                 }
             }
             break;
         case 4:
-            if (func_02020278(a) != 0) {
-                if (func_0202025c(a) != 0) {
+            if (IsMainScreenFadeDone(a) != 0) {
+                if (IsSubScreenFadeDone(a) != 0) {
                     func_02019124(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], a->mUnk_764b);
                     func_02072b10(a);
                     func_020714f8(a, a->mUnk_75ec[a->mUnk_764b].mUnk_00);
@@ -15080,14 +15078,14 @@ s32 func_0207152c(MenuDictionary *a, u16 b, u16 c) {
             break;
         case 5:
             if (a->mUnk_75a0->mUnk_64 == 0) {
-                func_02020214(a, 10);
-                func_020201f0(a, 10);
+                StartMainFadeToBlack(a, 10);
+                StartSubFadeToBlack(a, 10);
                 a->mUnk_764a = 6;
             }
             break;
         case 6:
-            if (func_02020278(a) != 0) {
-                if (func_0202025c(a) != 0) {
+            if (IsMainScreenFadeDone(a) != 0) {
+                if (IsSubScreenFadeDone(a) != 0) {
                     func_02072b10(a);
                     func_020714f8(a, 0);
                 }
@@ -15620,7 +15618,7 @@ void func_02070578(MenuMgr *a, s32 b, s32 c) {
         if (a->mUnk_0a8->mUnk_54 != 0) {
             func_0208ddd4(a->mUnk_0a8);
         }
-        func_02029f5c(a->mUnk_0a8, 1);
+        SetObjParked(a->mUnk_0a8, 1);
     } else {
         if (a->mUnk_0ac == b && c == 0) {
             if (a->mUnk_0a8->mUnk_54 != 0) {
@@ -15650,11 +15648,11 @@ void func_02070578(MenuMgr *a, s32 b, s32 c) {
                 FS_CloseFile(&e);
             }
         }
-        func_02029f10(a->mUnk_0a8, -40, 220);
-        func_02029eb4(a->mUnk_0a8);
-        func_02029f5c(a->mUnk_0a8, 0);
+        SetObjPosition(a->mUnk_0a8, -40, 220);
+        RewindObjAnim(a->mUnk_0a8);
+        SetObjParked(a->mUnk_0a8, 0);
         func_02029ee4(a->mUnk_0a8, 1);
-        func_02029f1c(a->mUnk_0a8, 1);
+        SetObjReverseParts(a->mUnk_0a8, 1);
     }
     a->mUnk_0ac = b;
     a->mUnk_0b0 = 0;
@@ -15668,7 +15666,7 @@ void func_02070418(MenuMgr *a, s32 b, const char *c, s32 d) {
         if (a->mUnk_0a8->mUnk_54 != 0) {
             func_0208ddd4(a->mUnk_0a8);
         }
-        func_02029f5c(a->mUnk_0a8, 1);
+        SetObjParked(a->mUnk_0a8, 1);
     } else {
         if (a->mUnk_0ac == b && d == 0) {
             if (a->mUnk_0a8->mUnk_54 != 0) {
@@ -15693,11 +15691,11 @@ void func_02070418(MenuMgr *a, s32 b, const char *c, s32 d) {
                 FS_CloseFile(&f);
             }
         }
-        func_02029f10(a->mUnk_0a8, -40, 220);
-        func_02029eb4(a->mUnk_0a8);
-        func_02029f5c(a->mUnk_0a8, 0);
+        SetObjPosition(a->mUnk_0a8, -40, 220);
+        RewindObjAnim(a->mUnk_0a8);
+        SetObjParked(a->mUnk_0a8, 0);
         func_02029ee4(a->mUnk_0a8, 1);
-        func_02029f1c(a->mUnk_0a8, 1);
+        SetObjReverseParts(a->mUnk_0a8, 1);
     }
     a->mUnk_0ac = b;
     a->mUnk_0b0 = 0;
@@ -15722,11 +15720,11 @@ void func_02070318(MenuMgr *a, s32 b) {
     if (func_02070318_inline2(&d)) {
         FS_CloseFile(&d);
     }
-    func_02029f10(a->mUnk_0a8, -40, 220);
-    func_02029eb4(a->mUnk_0a8);
-    func_02029f5c(a->mUnk_0a8, 0);
+    SetObjPosition(a->mUnk_0a8, -40, 220);
+    RewindObjAnim(a->mUnk_0a8);
+    SetObjParked(a->mUnk_0a8, 0);
     func_02029ee4(a->mUnk_0a8, 1);
-    func_02029f1c(a->mUnk_0a8, 1);
+    SetObjReverseParts(a->mUnk_0a8, 1);
     a->mUnk_0ac = 213;
     a->mUnk_0b0 = 0;
 }
@@ -15736,7 +15734,7 @@ void func_02070208(MenuMgr *a, s32 b, s32 c) {
         if (a->mUnk_0a8->mUnk_54 != 0) {
             func_0208ddd4(a->mUnk_0a8);
         }
-        func_02029f5c(a->mUnk_0a8, 1);
+        SetObjParked(a->mUnk_0a8, 1);
     } else {
         if (a->mUnk_0b0 == b && c == 0) {
             if (a->mUnk_0a8->mUnk_54 != 0) {
@@ -15750,11 +15748,11 @@ void func_02070208(MenuMgr *a, s32 b, s32 c) {
             void *f = func_02070208_inline(gYakumonoCsv, b);
             func_0208dea0(a->mUnk_0a8, (const char *) f, "standObjDesc", 3);
         }
-        func_02029f10(a->mUnk_0a8, -40, 220);
-        func_02029eb4(a->mUnk_0a8);
-        func_02029f5c(a->mUnk_0a8, 0);
+        SetObjPosition(a->mUnk_0a8, -40, 220);
+        RewindObjAnim(a->mUnk_0a8);
+        SetObjParked(a->mUnk_0a8, 0);
         func_02029ee4(a->mUnk_0a8, 1);
-        func_02029f1c(a->mUnk_0a8, 1);
+        SetObjReverseParts(a->mUnk_0a8, 1);
     }
     a->mUnk_0b0 = b;
     a->mUnk_0ac = 0;
@@ -15762,7 +15760,7 @@ void func_02070208(MenuMgr *a, s32 b, s32 c) {
 
 void func_020701e4(MenuMgr *a) {
     if (a->mUnk_0a8 != 0) {
-        func_02029eb4(a->mUnk_0a8);
+        RewindObjAnim(a->mUnk_0a8);
         if (a->mUnk_0a8->mUnk_54 != 0) {
             func_0208ddd4(a->mUnk_0a8);
         }
@@ -15771,33 +15769,33 @@ void func_020701e4(MenuMgr *a) {
 
 void func_020701d0(MenuMgr *p, s32 q, s32 r) {
     if (p->mUnk_0a8 != 0) {
-        func_02029f10(p->mUnk_0a8, q, r);
+        SetObjPosition(p->mUnk_0a8, q, r);
     }
 }
 
 s32 func_020701b8(MenuMgr *a) {
     if (a->mUnk_0a8 != 0) {
-        return func_02029ef4(a->mUnk_0a8);
+        return GetObjX(a->mUnk_0a8);
     }
     return 0;
 }
 
 s32 func_020701a0(MenuMgr *a) {
     if (a->mUnk_0a8 != 0) {
-        return func_02029eec(a->mUnk_0a8);
+        return GetObjY(a->mUnk_0a8);
     }
     return 0;
 }
 
 void func_0207018c(MenuMgr *a, s32 b) {
     if (a->mUnk_0a8 != 0) {
-        func_02029f5c(a->mUnk_0a8, b);
+        SetObjParked(a->mUnk_0a8, b);
     }
 }
 
 s32 func_02070174(MenuMgr *a) {
     if (a->mUnk_0a8 != 0) {
-        return func_0202a074(a->mUnk_0a8);
+        return IsObjAnimFinished(a->mUnk_0a8);
     }
     return 1;
 }
@@ -16035,14 +16033,14 @@ s32 MenuMiniMapFirst::func_v6() {
 
 void MenuMiniMapFirst::func_v3() {}
 
-void TouchObj::vfunc_10() {
-    if (func_02029e68(this) == 0) {
-        Obj::vfunc_10();
+void TouchObj::DrawObj() {
+    if (IsObjParked(this) == 0) {
+        Obj::DrawObj();
     }
 }
 
-void SubTextureObj::vfunc_10() {
-    Obj::vfunc_10();
+void SubTextureObj::DrawObj() {
+    Obj::DrawObj();
 }
 
 SubTextureObj::~SubTextureObj() {

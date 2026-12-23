@@ -5,8 +5,8 @@
 class ObjSubMgr;
 
 extern u32 gStagingWordCount;
-extern ObjSubMgr *data_020f1984;
-extern u32 data_020f1988[0x800];
+extern ObjSubMgr *gObjSubMgr;
+extern u32 gStagingWords[0x800];
 
-void func_0202ac88(u32 *usedMask);
-u32 *func_0202ac94(u32 count);
+void ClearBitMask(u32 *usedMask);
+u32 *TakeStagingWords(u32 count);

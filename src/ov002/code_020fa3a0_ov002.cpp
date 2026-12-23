@@ -812,9 +812,9 @@ FactoryBase *ModeField::func_v118() {
                     func_v49(1);
                 }
             }
-            func_0202036c(this, 30);
-            func_02020360(this, 30);
-            func_020202dc(this, 10);
+            SetMainScreenFadeDelay(this, 30);
+            SetSubScreenFadeDelay(this, 30);
+            FadeInMainScreen(this, 10);
             mUnk_bf90 = 3;
         }
     }
@@ -869,13 +869,13 @@ FactoryBase *ModeField::func_v118() {
         func_0201c424(mUnk_00d0);
         if (mUnk_b98f != 0) {
             if (mUnk_bf90 != 4) {
-                func_02020214(this, 30);
+                StartMainFadeToBlack(this, 30);
                 mUnk_bf90 = 4;
             }
         }
     }
     if (mUnk_bf90 == 4) {
-        if (func_02020278(this) != 0) {
+        if (IsMainScreenFadeDone(this) != 0) {
             mUnk_bf90 = 0;
         }
     }
@@ -888,7 +888,7 @@ FactoryBase *ModeField::func_v118() {
             ResetSaveData(gGameData);
             mUnk_b9a8 = AllocInRange(gRangeAllocator, 2, 1);
             QueueCallThreeArgs(gCallQueue, 54, (s32) data_ov002_0210c4e0, (**mUnk_b9a8).mStart, 2);
-            func_020202dc(this, 1);
+            FadeInMainScreen(this, 1);
             if (mUnk_b9b4 == 3) {
                 ShowMessageWithArgs(3, 0x012e0065, 0, 0, 0, 0);
                 data_020f18c8->mUnk_14604 = 0;
@@ -944,10 +944,10 @@ FactoryBase *ModeField::func_v118() {
         } else if (s == 162) {
             FreeRangeBlock(gRangeAllocator, mUnk_b9a8);
             CloseMessageWindow(3);
-            func_02020214(this, 30);
+            StartMainFadeToBlack(this, 30);
             mUnk_b9a7 = 163;
         } else if (s == 163) {
-            if (func_02020278(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
                 func_0201f158(data_020f18c8, data_020f18fc);
             }
         } else if (s == 240) {
@@ -4119,7 +4119,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
 
     if (a->mUnk_10 != 0 && a->mUnk_11 == 0) {
         a->func_ov002_02100084();
-        func_02020278(a->mUnk_00);
+        IsMainScreenFadeDone(a->mUnk_00);
     }
     if (a->mUnk_0f != a->mUnk_0e) {
         a->mUnk_0f = a->mUnk_0e;
@@ -4182,7 +4182,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mUnk_1cD->vfunc_4();
             a->func_ov002_020fbdac();
             f = 0;
-            if (a->mUnk_00->mUnk_b9a6 == 0 && func_02020414(a->mUnk_00) != 0) {
+            if (a->mUnk_00->mUnk_b9a6 == 0 && IsMainScreenFadedIn(a->mUnk_00) != 0) {
                 f = 1;
             }
             if (a->mUnk_00->mUnk_b9a6 == 0) {
@@ -4241,7 +4241,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             if (g != 0 && func_ov002_02108898(a->mUnk_0c) > 0) {
-                func_020202dc(a->mUnk_00, 30);
+                FadeInMainScreen(a->mUnk_00, 30);
                 a->mUnk_00->func_ov002_02107f2c(1);
                 a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 0);
                 a->func_ov002_020fe4a4(0);
@@ -4252,8 +4252,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_ac = 0;
                 SetCharacterHandle(&a->mUnk_b0B, 0);
                 a->mUnk_08 = 0;
-                func_020201f0(a->mUnk_00, 20);
-                func_02020214(a->mUnk_00, 20);
+                StartSubFadeToBlack(a->mUnk_00, 20);
+                StartMainFadeToBlack(a->mUnk_00, 20);
                 func_ov002_021001a4_inline22(a->mUnk_1cD, 2, 20);
                 a->mUnk_04 = 7;
                 break;
@@ -4736,10 +4736,10 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->func_ov002_02108e14(0);
             break;
         case 13:
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
-            if (func_02020414(a->mUnk_00) != 0) {
+            if (IsMainScreenFadedIn(a->mUnk_00) != 0) {
                 UnkStruct_02007bc4 *p;
                 if (a->func_ov002_020ffbe8() != 0) {
                     a->func_ov002_020ff9c8();
@@ -4758,7 +4758,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_04 = 2;
                 break;
             }
-            if (func_02020450(a->mUnk_00) == 0) {
+            if (IsMainScreenFadedOut(a->mUnk_00) == 0) {
                 break;
             }
             {
@@ -4776,11 +4776,11 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             a->func_ov002_020ff938();
-            func_020202dc(a->mUnk_00, 10);
+            FadeInMainScreen(a->mUnk_00, 10);
             a->mUnk_04 = 15;
             break;
         case 15:
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             AddStat(func_ov002_0210614c(), 0x11000000, 1);
@@ -4985,8 +4985,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_08 = a->mUnk_08 - 1;
                 break;
             }
-            func_020201f0(a->mUnk_00, 30);
-            func_02020214(a->mUnk_00, 30);
+            StartSubFadeToBlack(a->mUnk_00, 30);
+            StartMainFadeToBlack(a->mUnk_00, 30);
             func_ov002_021001a4_inline22(a->mUnk_1d8D, 2, 30);
             a->mUnk_04 = 30;
             a->mUnk_08 = 0;
@@ -4999,7 +4999,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             AddStat(func_ov002_0210614c(), 0x11000004, 1);
             a->mUnk_00->func_v41(a->mUnk_0c);
-            func_02020214(a->mUnk_00, 0);
+            StartMainFadeToBlack(a->mUnk_00, 0);
             func_ov002_021001a4_inline22(a->mUnk_1d8D, 2, 0);
             a->mUnk_04 = 30;
             a->mUnk_08 = 0;
@@ -5009,8 +5009,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_08 = a->mUnk_08 - 1;
                 break;
             }
-            func_020201f0(a->mUnk_00, 30);
-            func_02020214(a->mUnk_00, 30);
+            StartSubFadeToBlack(a->mUnk_00, 30);
+            StartMainFadeToBlack(a->mUnk_00, 30);
             func_ov002_021001a4_inline22(a->mUnk_1d8D, 2, 30);
             a->mUnk_04 = 30;
             a->mUnk_08 = 0;
@@ -5021,8 +5021,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_08 = a->mUnk_08 - 1;
                 break;
             }
-            func_020201f0(a->mUnk_00, 180);
-            func_02020214(a->mUnk_00, 180);
+            StartSubFadeToBlack(a->mUnk_00, 180);
+            StartMainFadeToBlack(a->mUnk_00, 180);
             func_ov002_021001a4_inline22(a->mUnk_1d8D, 2, 0);
             a->mUnk_04 = 30;
             a->mUnk_08 = 0;
@@ -5030,7 +5030,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         case 30: {
             s32 h;
             InputMgr *p;
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             if (func_ov002_021001a4_inline3(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)) == 0) {
@@ -5068,7 +5068,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     break;
                 }
                 a->mUnk_00->func_ov002_021080ac(1, 1);
-                func_020202dc(a->mUnk_00, 240);
+                FadeInMainScreen(a->mUnk_00, 240);
                 a->mUnk_08 = 0;
                 {
                     UnkStruct_02007bc4 *q = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c));
@@ -5102,8 +5102,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
             }
             if (func_ov002_02108898(a->mUnk_0c) > 0) {
-                func_02020360(a->mUnk_00, 10);
-                func_0202036c(a->mUnk_00, 10);
+                SetSubScreenFadeDelay(a->mUnk_00, 10);
+                SetMainScreenFadeDelay(a->mUnk_00, 10);
                 a->mUnk_1cD->mUnk_1a22 = 3;
             }
             a->mUnk_04 = 31;
@@ -5114,7 +5114,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_1d0 != 0) {
                 data_020f18c8->vfunc_111(a->mUnk_0c, a->mUnk_1d0, 0);
             } else {
-                func_020202dc(a->mUnk_00, 30);
+                FadeInMainScreen(a->mUnk_00, 30);
             }
             if (a->mUnk_1cD->mUnk_1ae0 != 0) {
                 a->mUnk_1cD->mUnk_1ae0->func_v7(0);
@@ -5218,11 +5218,11 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     if (IsCharacterHandleValid(&a->mUnk_88B) != 0) {
                         StartMainScreenFadeToWhite(a->mUnk_00, 45);
                     } else if (a->mUnk_84 == 104) {
-                        func_02020214(a->mUnk_00, 45);
+                        StartMainFadeToBlack(a->mUnk_00, 45);
                     } else if (a->mUnk_84 == 1) {
-                        func_02020214(a->mUnk_00, 45);
+                        StartMainFadeToBlack(a->mUnk_00, 45);
                     } else if (a->mUnk_84 == 2) {
-                        func_02020214(a->mUnk_00, 45);
+                        StartMainFadeToBlack(a->mUnk_00, 45);
                     } else {
                         s32 j = data_020f44bc->mUnk_6f38[h].mUnk_14 != 0 ? 1 : 0;
                         s32 k = data_020f44bc->mUnk_6f38[g].mUnk_13 != 0 ? 1 : 0;
@@ -5235,25 +5235,25 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                             }
                         } else if (j != 0) {
                             if (l != 0) {
-                                func_02020214(a->mUnk_00, 45);
+                                StartMainFadeToBlack(a->mUnk_00, 45);
                             } else {
                                 func_0202017c(a->mUnk_00, a->mUnk_0c, 45);
                             }
                         } else if (k != 0) {
-                            func_02020214(a->mUnk_00, 45);
+                            StartMainFadeToBlack(a->mUnk_00, 45);
                         } else if (l != 0) {
                             func_0202017c(a->mUnk_00, a->mUnk_0c, 45);
                         } else {
-                            func_02020214(a->mUnk_00, 45);
+                            StartMainFadeToBlack(a->mUnk_00, 45);
                         }
                     }
                 }
-                func_020201f0(a->mUnk_00, 30);
+                StartSubFadeToBlack(a->mUnk_00, 30);
                 if (i != 0) {
                     a->mUnk_00->func_v85(30);
                 }
                 func_ov002_021001a4_inline22(a->mUnk_1cD, 2, 30);
-            } else if (a->mUnk_7c == 0 || func_02020278(a->mUnk_00) != 0) {
+            } else if (a->mUnk_7c == 0 || IsMainScreenFadeDone(a->mUnk_00) != 0) {
                 a->mUnk_a4 = IsCharacterHandleValid(&a->mUnk_88B) != 0 ? func_020077ec(&a->mUnk_88B) : 0;
                 ResetTrail(func_ov002_021001a4_inline(gGameData, a->mUnk_0c));
                 func_02047be0(data_020f44bc, a->mUnk_0c);
@@ -5377,7 +5377,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     break;
                 }
                 if (a->mUnk_a4 != 0) {
-                    func_020202dc(a->mUnk_00, 45);
+                    FadeInMainScreen(a->mUnk_00, 45);
                 } else {
                     if (func_ov002_021001a4_inline5(func_ov002_02106050(), a->mUnk_64)->mUnk_14 != 0 &&
                         func_ov002_021001a4_inline6(a->mUnk_1cD->mUnk_1a68B)) {
@@ -5388,7 +5388,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     } else if (func_ov002_021001a4_inline8(a->mUnk_1cD->mUnk_1a68B)) {
                         func_02020150(a->mUnk_00, a->mUnk_0c, -1);
                     } else {
-                        func_020202dc(a->mUnk_00, 45);
+                        FadeInMainScreen(a->mUnk_00, 45);
                     }
                 }
                 func_ov002_021001a4_inline22(a->mUnk_1cD, 1, 40);
@@ -5459,13 +5459,13 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         }
         case 48: {
             UnkStruct_02007bc4 *p;
-            if (a->mUnk_00->mUnk_b98c != 0 && func_02020238(a->mUnk_00) < 15) {
+            if (a->mUnk_00->mUnk_b98c != 0 && GetMainScreenFadeRemaining(a->mUnk_00) < 15) {
                 a->mUnk_00->mUnk_b98c = 0;
                 if (a->func_ov002_020fe5a0() != 0) {
                     a->mUnk_00->func_v83(a->mUnk_00->func_v87(), 0);
                 }
             }
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), 0);
@@ -5533,7 +5533,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             break;
         case 56: {
             s32 j;
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             j = a->mUnk_08;
@@ -6181,7 +6181,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             break;
         case 39: {
             s32 j;
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             j = a->mUnk_08;
@@ -6209,8 +6209,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         }
                     }
                     func_ov002_021001a4_inline22(a->mUnk_1cD, 2, 60);
-                    func_02020214(a->mUnk_00, 60);
-                    func_020201f0(a->mUnk_00, 60);
+                    StartMainFadeToBlack(a->mUnk_00, 60);
+                    StartSubFadeToBlack(a->mUnk_00, 60);
                     a->mUnk_08 = 901;
                 }
             } else if (j >= 901 && j < 970) {
@@ -6273,7 +6273,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     if (a->mUnk_5e8B == 0) {
                         a->mUnk_08 = 3000;
                     } else {
-                        func_020202dc(a->mUnk_00, 1);
+                        FadeInMainScreen(a->mUnk_00, 1);
                         a->mUnk_1cD->mUnk_1a28 = 1;
                         func_0204ff28(a->mUnk_1cC, 0, 0);
                         k = ShowMessageWithArgs(3, 0x12e0013, 0, 0, 0, 0);
@@ -6301,8 +6301,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             } else if (j >= 3000 && j < 3060) {
                 a->mUnk_08 = a->mUnk_08 + 1;
                 if (a->mUnk_08 == 3050) {
-                    func_02020214(a->mUnk_00, 1);
-                    func_020201f0(a->mUnk_00, 1);
+                    StartMainFadeToBlack(a->mUnk_00, 1);
+                    StartSubFadeToBlack(a->mUnk_00, 1);
                 }
             } else if (j == 3060) {
                 if (a->mUnk_5e8B != 0) {
@@ -6319,7 +6319,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         func_0201f158(data_020f18c8, data_020f18d4);
                     } else {
                         a->mUnk_5e8B = 0;
-                        func_020202dc(a->mUnk_00, 1);
+                        FadeInMainScreen(a->mUnk_00, 1);
                         a->mUnk_1cD->mUnk_1a28 = 1;
                         func_0204ff28(a->mUnk_1cC, 0, 0);
                         k = ShowMessageWithArgs(3, 0x12e0008, 0, 0, 0, 0);
@@ -6346,16 +6346,16 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             } else if (j >= 5000 && j < 6000) {
                 a->mUnk_08 = a->mUnk_08 + 1;
                 if (a->mUnk_08 == 5050) {
-                    func_02020214(a->mUnk_00, 1);
-                    func_020201f0(a->mUnk_00, 1);
+                    StartMainFadeToBlack(a->mUnk_00, 1);
+                    StartSubFadeToBlack(a->mUnk_00, 1);
                     func_0201e320(data_020f18c8, gMissionState->mMissionId);
                     func_0201f158(data_020f18c8, data_020f18f8);
                 }
             } else if (j >= 6000 && j < 7000) {
                 a->mUnk_08 = a->mUnk_08 + 1;
                 if (a->mUnk_08 == 6050) {
-                    func_02020214(a->mUnk_00, 1);
-                    func_020201f0(a->mUnk_00, 1);
+                    StartMainFadeToBlack(a->mUnk_00, 1);
+                    StartSubFadeToBlack(a->mUnk_00, 1);
                     func_0201f158(data_020f18c8, data_020f18fc);
                 }
             }
@@ -6410,7 +6410,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     func_ov002_02105ff8((Unk02003260A *) q, 0);
                 }
                 func_0204f930(a->mUnk_1cD, 1, 120);
-                func_020201f0(a->mUnk_00, 120);
+                StartSubFadeToBlack(a->mUnk_00, 120);
                 break;
             }
             if (IsMessageWindowBusy(3) == 0) {
@@ -6422,8 +6422,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (IsMessageWindowClosed(3) == 0) {
                 break;
             }
-            func_02020214(a->mUnk_00, 1);
-            func_020201f0(a->mUnk_00, 1);
+            StartMainFadeToBlack(a->mUnk_00, 1);
+            StartSubFadeToBlack(a->mUnk_00, 1);
             SetupStartMembers(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), 1);
             a->mUnk_00->func_v106(1);
             data_020f18c8->vfunc_111(a->mUnk_0c, a->mUnk_5ec, 0);
@@ -6442,13 +6442,13 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_430 = func_02045ad8(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]));
                 a->mUnk_04 = 71;
             } else {
-                if (func_02020430(a->mUnk_00) != 0) {
+                if (IsSubScreenFadedOut(a->mUnk_00) != 0) {
                     a->mUnk_418 = a->mUnk_428->mScore;
                     a->mUnk_41c = a->mUnk_428->mUnk_308;
                     a->mUnk_420 = a->mUnk_428->mPlayFrames;
                     a->mUnk_424 = GetTrialTime(a->mUnk_428);
                 }
-                if (func_02020278(a->mUnk_00) != 0) {
+                if (IsMainScreenFadeDone(a->mUnk_00) != 0) {
                     if (a->mUnk_42c != 0xffff0000) {
                         a->mUnk_00->func_v84(a->mUnk_42c, 0);
                     }
@@ -6460,7 +6460,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         func_ov002_021001a4_inline19(&m, p->mUnk_19ec);
                         q->func_02053adc(&m, 0);
                     }
-                    func_020202dc(a->mUnk_00, 30);
+                    FadeInMainScreen(a->mUnk_00, 30);
                     a->mUnk_1d4 = 0;
                     a->mUnk_04 = 70;
                 } else {
@@ -6469,13 +6469,13 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
             }
         case 70:
-            if (func_02020414(a->mUnk_00) == 0 || func_020203f8(a->mUnk_00) == 0) {
+            if (IsMainScreenFadedIn(a->mUnk_00) == 0 || IsSubScreenFadedIn(a->mUnk_00) == 0) {
                 b = 1;
                 break;
             }
             a->mUnk_04 = 71;
         case 71:
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 b = 1;
                 break;
             }
@@ -6495,10 +6495,10 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     a->mUnk_414 = 0;
                     a->mUnk_415 = 1;
                     a->mUnk_00->func_v41(a->mUnk_0c);
-                    func_02020214(a->mUnk_00, 10);
+                    StartMainFadeToBlack(a->mUnk_00, 10);
                     a->mUnk_04 = 73;
                 } else {
-                    func_02020214(a->mUnk_00, 1);
+                    StartMainFadeToBlack(a->mUnk_00, 1);
                     a->mUnk_04 = 72;
                 }
                 b = 1;
@@ -6508,7 +6508,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_414 = 1;
                 a->mUnk_415 = 0;
                 a->mUnk_00->func_v41(a->mUnk_0c);
-                func_02020214(a->mUnk_00, 30);
+                StartMainFadeToBlack(a->mUnk_00, 30);
                 a->mUnk_04 = 73;
                 break;
             }
@@ -6516,7 +6516,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_414 = 0;
                 a->mUnk_415 = 0;
                 a->mUnk_00->func_v41(a->mUnk_0c);
-                func_02020214(a->mUnk_00, 30);
+                StartMainFadeToBlack(a->mUnk_00, 30);
                 a->mUnk_04 = 73;
                 break;
             }
@@ -6533,7 +6533,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             UnkStruct_0204774c *q;
             a->func_ov002_020fc1e4(0);
             a->func_ov002_020fc164(0);
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             a->mUnk_3f4.mUnk_04 = a->mUnk_428->mNextTrialId;
@@ -6563,7 +6563,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         case 73: {
             a->func_ov002_020fc1e4(0);
             a->func_ov002_020fc164(0);
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 b = 1;
                 break;
             }
@@ -6614,13 +6614,13 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_1c != 0) {
                 func_ov002_021001a4_inline22(a->mUnk_1cD, 1, 30);
             }
-            func_020202dc(a->mUnk_00, 30);
+            FadeInMainScreen(a->mUnk_00, 30);
             a->mUnk_04 = 2;
             break;
         }
         case 74: {
             UnkStruct_02007bc4 *p;
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             a->func_ov002_020fe4ec(1);
@@ -6651,11 +6651,11 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (a->mUnk_00->func_v93() != 0) {
                     break;
                 }
-                func_02020214(a->mUnk_00, 60);
+                StartMainFadeToBlack(a->mUnk_00, 60);
                 a->mUnk_08 = 1;
                 break;
             }
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             SetHp(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c),
@@ -6690,10 +6690,10 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             s32 l;
             if (a->mUnk_08 == 0) {
                 MessageWindow *m;
-                if (func_02020414(a->mUnk_00) == 0) {
+                if (IsMainScreenFadedIn(a->mUnk_00) == 0) {
                     break;
                 }
-                if (func_020203f8(a->mUnk_00) == 0) {
+                if (IsSubScreenFadedIn(a->mUnk_00) == 0) {
                     break;
                 }
                 if (a->mUnk_00->func_ov002_0210c0d4() == 0) {
@@ -6724,7 +6724,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 if (k == 0) {
                     CloseMessageWindow(3);
-                    func_02020214(a->mUnk_00, 60);
+                    StartMainFadeToBlack(a->mUnk_00, 60);
                     a->mUnk_00->func_v85(60);
                     a->mUnk_08 = 2;
                     break;
@@ -6742,7 +6742,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_04 = 2;
                 break;
             }
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             func_02070788(a->mUnk_00->mUnk_bfa8);
@@ -7034,7 +7034,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             func_0204f930(a->mUnk_1cD, 1, 60);
-            func_020201f0(a->mUnk_00, 60);
+            StartSubFadeToBlack(a->mUnk_00, 60);
             a->mUnk_08 = 0;
             a->mUnk_04 = 87;
             break;
@@ -7044,13 +7044,13 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_08 != 0) {
                 break;
             }
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             if (IsMessageWindowClosed(3) == 0) {
                 break;
             }
-            func_020202dc(a->mUnk_00, 1);
+            FadeInMainScreen(a->mUnk_00, 1);
             a->mUnk_1cD->mUnk_1a28 = 1;
             func_0204ff28(a->mUnk_1cC, 0, 0);
             k = ShowMessageWithArgs(3, 0x12e002d, 0, 0, 0, 0);
@@ -7064,7 +7064,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_08 == 0) {
                 func_ov002_021001a4_inline22(a->mUnk_1cD, 2, 40);
                 func_0204f930(a->mUnk_1cD, 1, 60);
-                func_020201f0(a->mUnk_00, 60);
+                StartSubFadeToBlack(a->mUnk_00, 60);
                 a->mUnk_00->func_ov002_02106e98(1);
                 a->mUnk_00->func_v85(40);
                 a->mUnk_08 = 1;
@@ -7073,7 +7073,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_08 != 1) {
                 break;
             }
-            if (func_0202025c(a->mUnk_00) == 0) {
+            if (IsSubScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             k = ShowMessageWithArgs(3, 0x12e0069, 0, 0, 0, 0);
@@ -7086,12 +7086,12 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         case 86: {
             MessageWindow *k;
             if (a->mUnk_08 == 0) {
-                func_020202dc(a->mUnk_00, 1);
+                FadeInMainScreen(a->mUnk_00, 1);
                 a->mUnk_1cD->mUnk_1a28 = 1;
                 func_0204ff28(a->mUnk_1cC, 0, 0);
                 func_ov002_021001a4_inline22(a->mUnk_1cD, 2, 40);
                 func_0204f930(a->mUnk_1cD, 1, 60);
-                func_020201f0(a->mUnk_00, 60);
+                StartSubFadeToBlack(a->mUnk_00, 60);
                 a->mUnk_00->func_ov002_02106e98(1);
                 a->mUnk_00->func_v85(40);
                 a->mUnk_08 = 1;
@@ -7100,7 +7100,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_08 != 1) {
                 break;
             }
-            if (func_0202025c(a->mUnk_00) == 0) {
+            if (IsSubScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             k = ShowMessageWithArgs(3, 0x12e0066, 0, 0, 0, 0);
@@ -7166,16 +7166,16 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             ::operator delete(k);
             delete l;
             a->mUnk_08 = 1;
-            func_02020214(a->mUnk_00, 30);
-            func_020201f0(a->mUnk_00, 30);
+            StartMainFadeToBlack(a->mUnk_00, 30);
+            StartSubFadeToBlack(a->mUnk_00, 30);
             a->mUnk_04 = 90;
             break;
         }
         case 90:
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
-            if (func_0202025c(a->mUnk_00) == 0) {
+            if (IsSubScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             func_0201f158(data_020f18c8, data_020f18cc);
@@ -7188,14 +7188,14 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_00->func_v85(40);
                 a->mUnk_00->func_ov002_02106ea4(1);
                 func_0204f930(a->mUnk_1cD, 1, 60);
-                func_02020214(a->mUnk_00, 60);
-                func_020201f0(a->mUnk_00, 60);
+                StartMainFadeToBlack(a->mUnk_00, 60);
+                StartSubFadeToBlack(a->mUnk_00, 60);
                 a->mUnk_08 = 1;
             } else if (j == 1) {
-                if (func_02020278(a->mUnk_00) == 0) {
+                if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                     break;
                 }
-                func_020202dc(a->mUnk_00, 0);
+                FadeInMainScreen(a->mUnk_00, 0);
                 a->mUnk_08 = 2;
                 e = 0;
                 if (func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)->mMissionRecords[58].mUnk_00 == 5 &&
@@ -7283,11 +7283,11 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 CloseMessageWindow(3);
                 a->mUnk_08 = 5;
             } else if (j == 5) {
-                func_02020214(a->mUnk_00, 30);
-                func_020201f0(a->mUnk_00, 30);
+                StartMainFadeToBlack(a->mUnk_00, 30);
+                StartSubFadeToBlack(a->mUnk_00, 30);
                 a->mUnk_08 = 6;
             } else if (j == 6) {
-                if (func_02020278(a->mUnk_00) == 0) {
+                if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                     break;
                 }
                 func_0201f158(data_020f18c8, data_020f18fc);
@@ -7297,7 +7297,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         }
         case 7:
             if (a->mUnk_08 == 0) {
-                if (func_02020278(a->mUnk_00) == 0) {
+                if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                     break;
                 }
                 a->func_ov002_020fb14c();
@@ -7311,7 +7311,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_00->func_ov002_0210c0d4() == 0) {
                 break;
             }
-            func_020202dc(a->mUnk_00, 20);
+            FadeInMainScreen(a->mUnk_00, 20);
             a->mUnk_04 = 8;
             break;
         case 8:
@@ -7321,7 +7321,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_5dc->vfunc_128() == 0) {
                 break;
             }
-            func_02020214(a->mUnk_00, 20);
+            StartMainFadeToBlack(a->mUnk_00, 20);
             a->mUnk_04 = 10;
             if (a->mUnk_5e0 != 0) {
                 a->mUnk_00->func_v113(9, 0, 0, 0);
@@ -7331,7 +7331,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mUnk_12 = 1;
             break;
         case 10:
-            if (func_02020278(a->mUnk_00) == 0) {
+            if (IsMainScreenFadeDone(a->mUnk_00) == 0) {
                 break;
             }
             func_ov002_02105fb4();
@@ -7345,7 +7345,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->func_ov002_02106d04(0);
             if (a->mUnk_5e0 != 0) {
                 func_ov002_021001a4_inline22(a->mUnk_1cD, 1, 20);
-                func_020202dc(a->mUnk_00, 20);
+                FadeInMainScreen(a->mUnk_00, 20);
                 a->mUnk_00->func_ov002_02107f2c(0);
                 a->mUnk_00->func_v0(((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
                 a->func_ov002_020fe4a4(1);
@@ -7353,7 +7353,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_04 = 2;
                 break;
             }
-            func_020202dc(a->mUnk_00, 20);
+            FadeInMainScreen(a->mUnk_00, 20);
             a->mUnk_08 = 0;
             a->mUnk_04 = 57;
             break;
@@ -9642,8 +9642,8 @@ s32 Unk020fb90c::func_ov002_020fc5dc(u32 b) {
     if (mUnk_588 == -1) {
         if (b == 0) {
             mUnk_588 = b;
-            func_0202036c(mUnk_00, 3);
-            func_02020360(mUnk_00, 3);
+            SetMainScreenFadeDelay(mUnk_00, 3);
+            SetSubScreenFadeDelay(mUnk_00, 3);
             mUnk_1c->mUnk_1a22 = 3;
         }
         g = &gGameData->mParties[mUnk_0c];
@@ -10467,8 +10467,8 @@ void Unk020fb90c::func_ov002_020fb350() {
         mUnk_1e8 = q;
     } else {
         mUnk_42c = r4;
-        if (func_02020450(mUnk_00) == 0) {
-            func_02020214(mUnk_00, 60);
+        if (IsMainScreenFadedOut(mUnk_00) == 0) {
+            StartMainFadeToBlack(mUnk_00, 60);
         }
         if (r4 != -65536 && r7 != r4) {
             mUnk_00->func_v85(40);
@@ -10653,12 +10653,12 @@ void UnkStruct_020fae10::func_ov002_020faa4c() {
     if (mUnk_9c == 0) {
         StartMainScreenFadeToWhite(data_020f18c8, 5);
     } else if (mUnk_9c == 6) {
-        func_020202dc(data_020f18c8, 5);
+        FadeInMainScreen(data_020f18c8, 5);
     }
     if (mUnk_9c == 12) {
         StartMainScreenFadeToWhite(data_020f18c8, 5);
     } else if (mUnk_9c == 18) {
-        func_020202dc(data_020f18c8, 5);
+        FadeInMainScreen(data_020f18c8, 5);
     }
     if (mUnk_9c == 30) {
         Map *p = mUnk_04;

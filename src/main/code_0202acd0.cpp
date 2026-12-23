@@ -2,9 +2,9 @@
 
 #pragma thumb off
 
-void ReadObjMatrix(Unk020f1984C *matrix, s32 *values) {
-    values[0] = matrix->mUnk_00[0].mUnk_06 << 4;
-    values[1] = matrix->mUnk_00[1].mUnk_06 << 4;
-    values[2] = matrix->mUnk_00[2].mUnk_06 << 4;
-    values[3] = matrix->mUnk_00[3].mUnk_06 << 4;
+void ReadObjMatrix(ObjMatrix *matrix, s32 *values) {
+    values[0] = matrix->mEntries[0].mMatrixElement << 4;
+    values[1] = matrix->mEntries[1].mMatrixElement << 4;
+    values[2] = matrix->mEntries[2].mMatrixElement << 4;
+    values[3] = matrix->mEntries[3].mMatrixElement << 4;
 }

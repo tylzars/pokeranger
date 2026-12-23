@@ -108,7 +108,7 @@ s32 UnkStruct_02007bc4::func_02008968(s32 a) {
         r = data_020f18c8->vfunc_16(mUnk_558, q->mUnk_08, 1, 0);
     }
     if (r != 0) {
-        func_02020214(data_020f18c8, 10);
+        StartMainFadeToBlack(data_020f18c8, 10);
     }
     return r;
 }

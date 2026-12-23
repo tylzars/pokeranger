@@ -225,12 +225,12 @@ s32 ScriptThread::func_0209d900(s32) {
                 func_0204f930(r, 1, x);
                 r->mUnk_1a1c = 2;
                 r->mUnk_1a20 = x;
-                func_020201f0(data_020f18c8, x);
+                StartSubFadeToBlack(data_020f18c8, x);
             } else {
                 func_0204f930(r, 0, x);
                 r->mUnk_1a1c = 1;
                 r->mUnk_1a20 = x;
-                func_02020294(data_020f18c8, x);
+                FadeInSubScreen(data_020f18c8, x);
             }
             mUnk_34[++mStackTop] = 0;
             break;

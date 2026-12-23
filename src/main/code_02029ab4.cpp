@@ -7,30 +7,30 @@
 
 #pragma thumb off
 
-void func_02029be8(Obj *obj, void *data, u32 size) {
-    if (obj->mUnk_20 != NULL && (obj->mUnk_28 & 0x40) == 0) {
+void QueueMainObjChars(Obj *obj, void *data, u32 size) {
+    if (obj->mCharsVram != NULL && (obj->mFlags & OBJ_FLAG_STREAM_CHARS) == 0) {
         DC_FlushRange(data, size);
-        QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) data, obj->mUnk_20->mBlock->mStart, size);
+        QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) data, obj->mCharsVram->mBlock->mStart, size);
     }
 }
 
-void func_02029b74(Obj *obj, void *data, u32 size) {
-    if (obj->mUnk_20 != NULL && (obj->mUnk_28 & 0x40) == 0) {
+void QueueSubObjChars(Obj *obj, void *data, u32 size) {
+    if (obj->mCharsVram != NULL && (obj->mFlags & OBJ_FLAG_STREAM_CHARS) == 0) {
         DC_FlushRange(data, size);
-        QueueCallFourArgs(gCallQueue, 0x96, (s32) GXS_LoadOBJ, (s32) data, obj->mUnk_20->mBlock->mStart, size);
+        QueueCallFourArgs(gCallQueue, 0x96, (s32) GXS_LoadOBJ, (s32) data, obj->mCharsVram->mBlock->mStart, size);
     }
 }
 
-void func_02029b14(Obj *obj, void *data, u32 size) {
-    if (obj->mUnk_24 != NULL) {
+void QueueMainObjPalette(Obj *obj, void *data, u32 size) {
+    if (obj->mPaletteVram != NULL) {
         DC_FlushRange(data, size);
-        QueueCallThreeArgs(gCallQueue, 0x37, (s32) data, obj->mUnk_24->mEntry->mBlock->mStart, size);
+        QueueCallThreeArgs(gCallQueue, 0x37, (s32) data, obj->mPaletteVram->mEntry->mBlock->mStart, size);
     }
 }
 
-void func_02029ab4(Obj *obj, void *data, u32 size) {
-    if (obj->mUnk_24 != NULL) {
+void QueueSubObjPalette(Obj *obj, void *data, u32 size) {
+    if (obj->mPaletteVram != NULL) {
         DC_FlushRange(data, size);
-        QueueCallThreeArgs(gCallQueue, 0x68, (s32) data, obj->mUnk_24->mEntry->mBlock->mStart, size);
+        QueueCallThreeArgs(gCallQueue, 0x68, (s32) data, obj->mPaletteVram->mEntry->mBlock->mStart, size);
     }
 }

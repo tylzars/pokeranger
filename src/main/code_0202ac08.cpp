@@ -21,9 +21,9 @@ void FreeBit(u32 *usedMask, s32 bit) {
     *usedMask = *usedMask & ~(1 << bit);
 }
 
-ObjMgrBase *func_0202ac08(Obj *obj) {
-    if (obj->mUnk_28 & 0x20) {
-        return data_020f1984;
+ObjMgrBase *GetObjMgr(Obj *obj) {
+    if (obj->mFlags & OBJ_FLAG_SUB_SCREEN) {
+        return gObjSubMgr;
     }
-    return data_020f197c;
+    return gObjMainMgr;
 }

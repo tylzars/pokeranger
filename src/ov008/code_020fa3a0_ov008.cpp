@@ -396,8 +396,8 @@ ModeStaffroll::ModeStaffroll() {
         Unk020fb0c0B h(q);
         func_ov008_020fb0c0_inline5(&mUnk_44, h.func_release());
     }
-    func_020202dc(this, 60);
-    func_02020294(this, 60);
+    FadeInMainScreen(this, 60);
+    FadeInSubScreen(this, 60);
     SetIntrHandler(1, func_ov008_020fa3a0);
     UpdateInputStateEmpty(&gInputMgr->mUnk_1c);
     func_ov008_020fb0c0_inline6(&gInputMgr->mUnk_1c);
@@ -471,8 +471,8 @@ FactoryBase *ModeStaffroll::func_v118() {
         }
     }
     if (mUnk_40 == 0x1a4e) {
-        func_02020214(this, 60);
-        func_020201f0(this, 60);
+        StartMainFadeToBlack(this, 60);
+        StartSubFadeToBlack(this, 60);
     }
     return mUnk_40 >= 0x1a8a ? data_020f18d8 : 0;
 }

@@ -151,7 +151,7 @@ ModeTitleInit::ModeTitleInit() {
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    data_020f3988 = 0;
+    gBgMgr = 0;
 }
 
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
@@ -178,7 +178,7 @@ ModeTitle::ModeTitle() : mUnk_15c(0x20000), mUnk_194(0), mUnk_198(-1), mUnk_19c(
     data_020f18c8->mUnk_08.func_0201e590(2);
     data_020f18c8->mUnk_08.func_0201e584(6);
     data_020f18c8->mUnk_08.func_0201e54c(4);
-    func_020202dc(this, 60);
+    FadeInMainScreen(this, 60);
     data_ov000_02101ec0 = this;
 }
 
@@ -493,7 +493,7 @@ s32 MenuFileSelect::func_v2() {
             }
             break;
         case 2:
-            if (func_0202025c(this) == 0) {
+            if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
             data_ov000_02101ec0->func_ov000_020fc26c(0, 0x2d);
@@ -504,14 +504,14 @@ s32 MenuFileSelect::func_v2() {
             mUnk_7004 = 30;
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
             mUnk_700c = 3;
-            func_020202dc(this, 30);
-            func_02020294(this, 30);
+            FadeInMainScreen(this, 30);
+            FadeInSubScreen(this, 30);
             break;
         case 3:
-            if (func_02020278(this) == 0) {
+            if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
-            if (func_0202025c(this) == 0) {
+            if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
             if (mUnk_6fb0 == 4) {
@@ -543,7 +543,7 @@ s32 MenuFileSelect::func_v2() {
                     ::operator delete(p);
                 }
             }
-            func_020201f0(this, 30);
+            StartSubFadeToBlack(this, 30);
             EraseHazelSaveFile(gSaveFileMgr);
             mUnk_6fb0 = 7;
             mUnk_700c = 7;
@@ -553,19 +553,19 @@ s32 MenuFileSelect::func_v2() {
         }
         case 5:
             if (mUnk_7050 != 0) {
-                if (func_0202025c(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
                     func_ov000_020fab38(0);
                     func_ov000_020fa3cc(0);
                     func_ov000_020fa3b4(0);
                     mUnk_700c = 6;
-                    func_02020294(this, 30);
+                    FadeInSubScreen(this, 30);
                 }
             } else {
                 func_ov000_020fab38(1);
                 func_ov000_020fa448();
                 func_ov000_020fa414(0);
                 func_ov000_020fa3e4(0);
-                func_02020294(this, 30);
+                FadeInSubScreen(this, 30);
                 mUnk_700c = 8;
             }
             func_020200cc(this, 30);
@@ -575,7 +575,7 @@ s32 MenuFileSelect::func_v2() {
                 mUnk_7009--;
                 if (mUnk_7009 == 0) {
                     if (mUnk_6ff4 != 0) {
-                        if (func_02029e68(mUnk_6ff4) == 1) {
+                        if (IsObjParked(mUnk_6ff4) == 1) {
                             func_ov000_020fa3cc(0);
                             mUnk_7009 = 60;
                         } else {
@@ -596,21 +596,21 @@ s32 MenuFileSelect::func_v2() {
             if (mUnk_6fb0 == 0) {
                 mUnk_700c = 11;
                 mUnk_0004.func_v2(33);
-                func_02020214(this, 30);
-                func_020201f0(this, 30);
+                StartMainFadeToBlack(this, 30);
+                StartSubFadeToBlack(this, 30);
                 data_ov000_02101ec0->func_ov000_020fc26c(0, 0x2d);
             } else {
                 mUnk_700c = 7;
                 mUnk_0004.func_v2(33);
-                func_02020214(this, 30);
-                func_020201f0(this, 30);
+                StartMainFadeToBlack(this, 30);
+                StartSubFadeToBlack(this, 30);
             }
             break;
         case 7:
-            if (func_02020278(this) == 0) {
+            if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
-            if (func_0202025c(this) == 0) {
+            if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
             func_ov000_020fab38(1);
@@ -622,16 +622,16 @@ s32 MenuFileSelect::func_v2() {
             mUnk_7004 = 30;
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
             mUnk_700c = 8;
-            func_020202dc(this, 30);
-            func_02020294(this, 30);
+            FadeInMainScreen(this, 30);
+            FadeInSubScreen(this, 30);
             mUnk_7006 = 0x4b0;
             func_020200cc(this, 30);
             break;
         case 8: {
-            if (func_02020278(this) == 0) {
+            if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
-            if (func_0202025c(this) == 0) {
+            if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
             if (mUnk_7004 != 0) {
@@ -641,8 +641,8 @@ s32 MenuFileSelect::func_v2() {
             mUnk_7006--;
             if (mUnk_7006 == 0) {
                 mUnk_700c = 9;
-                func_02020214(this, 30);
-                func_020201f0(this, 30);
+                StartMainFadeToBlack(this, 30);
+                StartSubFadeToBlack(this, 30);
             }
             r5 &= 0x4000;
             if ((u16) r5 == 0) {
@@ -682,8 +682,8 @@ s32 MenuFileSelect::func_v2() {
                 case 1:
                 case 4:
                     data_ov000_02101ec0->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
-                    func_02020214(this, 60);
-                    func_020201f0(this, 60);
+                    StartMainFadeToBlack(this, 60);
+                    StartSubFadeToBlack(this, 60);
                     break;
                 case 3:
                     func_0208cca4(this, 0, 1, 30, 0);
@@ -692,10 +692,10 @@ s32 MenuFileSelect::func_v2() {
             break;
         }
         case 9:
-            if (func_02020278(this) == 0) {
+            if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
-            if (func_0202025c(this) == 0) {
+            if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
             func_ov000_020fab38(0);
@@ -705,13 +705,13 @@ s32 MenuFileSelect::func_v2() {
             func_ov000_020fa3e4(1);
             reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
             mUnk_700c = 6;
-            func_020202dc(this, 30);
-            func_02020294(this, 30);
+            FadeInMainScreen(this, 30);
+            FadeInSubScreen(this, 30);
             mUnk_7009 = 60;
             mUnk_7004 = 30;
             break;
         case 10:
-            if (func_0202025c(this) == 0) {
+            if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
             if (mUnk_700b == 3) {
@@ -719,10 +719,10 @@ s32 MenuFileSelect::func_v2() {
             }
             return 26;
         case 11:
-            if (func_02020278(this) == 0) {
+            if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
-            if (func_0202025c(this) == 0) {
+            if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
             func_020200cc(this, 19);
@@ -731,14 +731,14 @@ s32 MenuFileSelect::func_v2() {
             mUnk_7004 = 30;
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
             mUnk_700c = 12;
-            func_020202dc(this, 30);
-            func_02020294(this, 30);
+            FadeInMainScreen(this, 30);
+            FadeInSubScreen(this, 30);
             break;
         case 12:
-            if (func_02020278(this) == 0) {
+            if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
-            if (func_0202025c(this) == 0) {
+            if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
             if (func_0208e8e8(&mUnk_1860) != 0) {
@@ -791,15 +791,15 @@ s32 MenuFileSelect::func_v2() {
                 break;
             }
             data_ov000_02101ec0->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
-            func_02020214(this, 60);
-            func_020201f0(this, 60);
+            StartMainFadeToBlack(this, 60);
+            StartSubFadeToBlack(this, 60);
             mUnk_700c = 16;
             break;
         case 16:
-            if (func_02020278(this) == 0) {
+            if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
-            if (func_0202025c(this) == 0) {
+            if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
             ApplySaveData(gGameData, OFFSET_PTR(SaveData, this, 0x3edc));
@@ -858,22 +858,22 @@ s32 MenuFileSelect::func_v2() {
                 break;
             }
             mUnk_700c = 7;
-            func_020201f0(this, 30);
+            StartSubFadeToBlack(this, 30);
             EraseHazelSaveFile(gSaveFileMgr);
             mUnk_6fb0 = 7;
             data_ov000_02101ec0->func_ov000_020fc26c(TITLE_STREAM_VOLUME_MAX, 0);
             data_ov000_02101ec0->mAnimation.RequestStream();
             break;
         case 21:
-            if (func_02020278(this) == 0) {
+            if (IsMainScreenFadeDone(this) == 0) {
                 break;
             }
-            if (func_0202025c(this) == 0) {
+            if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
             mUnk_700c = 22;
-            func_020202dc(this, 30);
-            func_02020294(this, 30);
+            FadeInMainScreen(this, 30);
+            FadeInSubScreen(this, 30);
             func_020200cc(this, 1);
             if (func_02015338(gGameData) != 0) {
                 mUnk_185c = ShowMessageWithArgs(6, 0x00d4008d, 0, 0, 0, 0);
@@ -883,7 +883,7 @@ s32 MenuFileSelect::func_v2() {
             func_02099b40(mUnk_185c, 4);
             break;
         case 22:
-            if (func_02020278(this) != 0 && func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadeDone(this) != 0) {
                 mUnk_700c = 23;
             }
         case 23:
@@ -897,8 +897,8 @@ s32 MenuFileSelect::func_v2() {
             mUnk_700c = 10;
             mUnk_700b = 2;
             data_ov000_02101ec0->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
-            func_02020214(this, 60);
-            func_020201f0(this, 60);
+            StartMainFadeToBlack(this, 60);
+            StartSubFadeToBlack(this, 60);
             break;
     }
     return 30;
@@ -959,11 +959,11 @@ static inline Unk020f4fd0 *func_020fa448_inline() {
 }
 
 s32 MenuFileSelect::func_v5() {
-    return func_0202025c(this);
+    return IsSubScreenFadeDone(this);
 }
 
 void MenuFileSelect::func_v4() {
-    func_020201f0(this, 10);
+    StartSubFadeToBlack(this, 10);
 }
 
 s32 MenuFileSelect::func_v9(s32 a, s32 b) {
@@ -1105,15 +1105,15 @@ void MenuFileSelect::func_ov000_020fa5ac() {
                 LoadDataFileData(&u, mUnk_6fb8, GetFileDataSize(&f));
                 p = FindDataFileEntry(&u, v1 = "standObjDesc");
                 mUnk_6fcc[0] = new Obj(32);
-                func_0202a088(mUnk_6fcc[0], (s32) p, 0, 1);
-                func_0202a148(mUnk_6fcc[0], 0);
+                SetObjDesc(mUnk_6fcc[0], (s32) p, 0, 1);
+                SetObjAnim(mUnk_6fcc[0], 0);
                 func_02029ee4(mUnk_6fcc[0], 2);
-                func_02029f10(mUnk_6fcc[0], 0x44, 0x2e);
-                func_02029f5c(mUnk_6fcc[0], 1);
+                SetObjPosition(mUnk_6fcc[0], 0x44, 0x2e);
+                SetObjParked(mUnk_6fcc[0], 1);
                 for (i = 1; i < mUnk_700d; i++) {
                     mUnk_6fcc[i] = new Obj(*mUnk_6fcc[0]);
-                    func_0202a148(mUnk_6fcc[i], i);
-                    func_02029f10(mUnk_6fcc[i], i * 18 + 0x44, 0x2e);
+                    SetObjAnim(mUnk_6fcc[i], i);
+                    SetObjPosition(mUnk_6fcc[i], i * 18 + 0x44, 0x2e);
                 }
             }
         }
@@ -1127,15 +1127,15 @@ void MenuFileSelect::func_ov000_020fa5ac() {
             LoadDataFileData(&u, mUnk_6fc4, GetFileDataSize(&f));
             p = GetDataFileEntry(&u, 0);
             mUnk_6ffc = new Obj(32);
-            func_0202a088(mUnk_6ffc, (s32) p, 1, 1);
-            func_0202a148(mUnk_6ffc, 0);
+            SetObjDesc(mUnk_6ffc, (s32) p, 1, 1);
+            SetObjAnim(mUnk_6ffc, 0);
             func_02029ee4(mUnk_6ffc, 2);
             if (mUnk_700a == 0) {
-                func_02029f10(mUnk_6ffc, 0xe0, 0x30);
+                SetObjPosition(mUnk_6ffc, 0xe0, 0x30);
             } else if (mUnk_700a == 1) {
-                func_02029f10(mUnk_6ffc, 0xe0, 0x70);
+                SetObjPosition(mUnk_6ffc, 0xe0, 0x70);
             }
-            func_02029f5c(mUnk_6ffc, 1);
+            SetObjParked(mUnk_6ffc, 1);
         }
         for (i = 0; i < 7; i++) {
             k = i + DELIVERY_MISSION_FIRST_ID;
@@ -1148,15 +1148,15 @@ void MenuFileSelect::func_ov000_020fa5ac() {
                     LoadDataFileData(&u, mUnk_6fc8, GetFileDataSize(&f));
                     p = GetDataFileEntry(&u, 0);
                     mUnk_7000 = new Obj(32);
-                    func_0202a088(mUnk_7000, (s32) p, 2, 1);
-                    func_0202a148(mUnk_7000, 2);
+                    SetObjDesc(mUnk_7000, (s32) p, 2, 1);
+                    SetObjAnim(mUnk_7000, 2);
                     func_02029ee4(mUnk_7000, 2);
                     if (mUnk_700a == 0) {
-                        func_02029f10(mUnk_7000, 0xc0, 0x30);
+                        SetObjPosition(mUnk_7000, 0xc0, 0x30);
                     } else if (mUnk_700a == 1) {
-                        func_02029f10(mUnk_7000, 0xc0, 0x70);
+                        SetObjPosition(mUnk_7000, 0xc0, 0x70);
                     }
-                    func_02029f5c(mUnk_7000, 1);
+                    SetObjParked(mUnk_7000, 1);
                 }
                 break;
             }
@@ -1170,11 +1170,11 @@ void MenuFileSelect::func_ov000_020fa5ac() {
         LoadDataFileData(&u, mUnk_6fbc, GetFileDataSize(&f));
         p = FindDataFileEntry(&u, v1);
         mUnk_6ff4 = new Obj(32);
-        func_0202a088(mUnk_6ff4, (s32) p, 0, 1);
-        func_0202a148(mUnk_6ff4, 0);
+        SetObjDesc(mUnk_6ff4, (s32) p, 0, 1);
+        SetObjAnim(mUnk_6ff4, 0);
         func_02029ee4(mUnk_6ff4, 1);
-        func_02029f5c(mUnk_6ff4, 1);
-        func_02029f10(mUnk_6ff4, 0x80, 0x57);
+        SetObjParked(mUnk_6ff4, 1);
+        SetObjPosition(mUnk_6ff4, 0x80, 0x57);
     }
     if (mUnk_6fc0 == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_save_select.dat");
@@ -1184,12 +1184,12 @@ void MenuFileSelect::func_ov000_020fa5ac() {
         LoadDataFileData(&u, mUnk_6fc0, GetFileDataSize(&f));
         p = FindDataFileEntry(&u, v1);
         mUnk_6ff8 = new Obj(32);
-        func_0202a088(mUnk_6ff8, (s32) p, 0, 1);
-        func_0202a148(mUnk_6ff8, 0);
+        SetObjDesc(mUnk_6ff8, (s32) p, 0, 1);
+        SetObjAnim(mUnk_6ff8, 0);
         func_02029ee4(mUnk_6ff8, 1);
-        func_02029f5c(mUnk_6ff8, 1);
-        func_02029f10(mUnk_6ff8, 0x80, 0x90);
-        func_02029eb4(mUnk_6ff8);
+        SetObjParked(mUnk_6ff8, 1);
+        SetObjPosition(mUnk_6ff8, 0x80, 0x90);
+        RewindObjAnim(mUnk_6ff8);
     }
     if (func_020fa5ac_inline(&f) != 0) {
         FS_CloseFile(&f);
@@ -1217,29 +1217,29 @@ void MenuFileSelect::func_ov000_020fa414(s32 b) {
     s32 i;
     for (i = 0; i < mUnk_700d; i++) {
         if (mUnk_6fcc[i] != 0) {
-            func_02029f5c(mUnk_6fcc[i], b);
+            SetObjParked(mUnk_6fcc[i], b);
         }
     }
 }
 
 void MenuFileSelect::func_ov000_020fa3e4(s32 b) {
     if (mUnk_6ffc != 0) {
-        func_02029f5c(mUnk_6ffc, b);
+        SetObjParked(mUnk_6ffc, b);
     }
     if (mUnk_7000 != 0) {
-        func_02029f5c(mUnk_7000, b);
+        SetObjParked(mUnk_7000, b);
     }
 }
 
 void MenuFileSelect::func_ov000_020fa3cc(s32 b) {
     if (mUnk_6ff4 != 0) {
-        func_02029f5c(mUnk_6ff4, b);
+        SetObjParked(mUnk_6ff4, b);
     }
 }
 
 void MenuFileSelect::func_ov000_020fa3b4(s32 b) {
     if (mUnk_6ff8 != 0) {
-        func_02029f5c(mUnk_6ff8, b);
+        SetObjParked(mUnk_6ff8, b);
     }
 }
 

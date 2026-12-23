@@ -22,8 +22,8 @@ static inline BOOL CanReuseDataFile(CachedDataFile *file) {
     return FALSE;
 }
 
-Unk020f1984B *func_020295e4(Obj *obj) {
-    return TakeOamEntry(func_0202ac08(obj));
+ObjEntry *TakeObjOamEntry(Obj *obj) {
+    return TakeOamEntry(GetObjMgr(obj));
 }
 
 ObjBase::ObjBase(u16 flags, const void *path) : Obj(flags) {
@@ -47,7 +47,7 @@ ObjBase::~ObjBase() {
     }
 }
 
-void ObjBase::func_02029390(const char *path) {
+void ObjBase::LoadDataFile(const char *path) {
     CachedDataFileRef *file = mDataFile;
     if (file != NULL) {
         CachedDataFile *opened = file->mFile;
@@ -73,11 +73,11 @@ void ObjBase::func_02029390(const char *path) {
     mDataFile = created;
 }
 
-u8 *ObjBase::func_02029380(u8 *name) {
+u8 *ObjBase::FindDesc(u8 *name) {
     return FindDataFileRefEntry((Unk02064420 *) mDataFile, (const char *) name);
 }
 
-void func_02029354(ObjMgrBase *mgr) {
+void UpdateAllObjs(ObjMgrBase *mgr) {
     Obj *obj = mgr->mUnk_0408;
     while (obj != NULL) {
         obj->vfunc_08();
@@ -85,7 +85,7 @@ void func_02029354(ObjMgrBase *mgr) {
     }
 }
 
-void func_02029328(ObjMgrBase *mgr) {
+void AnimateAllObjs(ObjMgrBase *mgr) {
     Obj *obj = mgr->mUnk_0408;
     while (obj != NULL) {
         obj->vfunc_0c();
@@ -94,26 +94,26 @@ void func_02029328(ObjMgrBase *mgr) {
 }
 
 // Draws every listed sprite, pushes the unused entries off screen and loads the table.
-void func_020292a0(ObjMgrBase *mgr) {
+void DrawAllObjs(ObjMgrBase *mgr) {
     Obj *obj = mgr->mUnk_0408;
     u32 prevCount = mgr->mUnk_0004;
     mgr->mUnk_0004 = 0;
     while (obj != NULL) {
-        obj->vfunc_10();
+        obj->DrawObj();
         obj = obj->mNext;
     }
     u32 i = mgr->mUnk_0004;
     if (prevCount != i) {
         for (; i < 128; i++) {
-            mgr->mUnk_0008[0].mUnk_00[i].mUnk_00 = 0xc0;
+            mgr->mUnk_0008[0].mEntries[i].mY = 0xc0;
         }
     }
     DC_FlushRange(&mgr->mUnk_0008, 0x400);
     mgr->func_v3((s32) mgr->mUnk_0008, 0x400);
 }
 
-Unk020f1984B *TakeOamEntry(ObjMgrBase *mgr) {
-    Unk020f1984B *entry = &mgr->mUnk_0008[0].mUnk_00[mgr->mUnk_0004];
+ObjEntry *TakeOamEntry(ObjMgrBase *mgr) {
+    ObjEntry *entry = &mgr->mUnk_0008[0].mEntries[mgr->mUnk_0004];
     mgr->mUnk_0004 = mgr->mUnk_0004 + 1;
     return entry;
 }

@@ -1308,7 +1308,7 @@ public:
     SubTextureObj();
     virtual ~SubTextureObj();
     virtual void vfunc_0c();
-    virtual void vfunc_10();
+    virtual void DrawObj();
 
     /* 4c */ void *mUnk_4c;
     /* 50 */ s32 mUnk_50;
@@ -1950,12 +1950,12 @@ public:
 
 extern InputMgr *gInputMgr;
 
-int func_02020278(void *a);
-int func_0202025c(void *a);
+int IsMainScreenFadeDone(void *fade);
+int IsSubScreenFadeDone(void *fade);
 void func_0208cc78(MenuBase *a, int b);
 void operator delete(void *a);
 void DeactivateBgHandle(BgHandle &handle);
-void func_0202a148(void *a, int b);
+void SetObjAnim(void *self, int anim);
 
 #include "main/code_0202ad04.h"
 #include "main/code_020621d8.h"

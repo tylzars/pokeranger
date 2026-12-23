@@ -137,13 +137,13 @@ void CommuAntennaObj::vfunc_08() {
     if (a < 0) {
         a = 0;
     }
-    func_0202a148(this, a);
+    SetObjAnim(this, a);
 }
 
 void CommuAntennaObj::func_ov013_02106eb8(u8 a) {
     mUnk_4d = a;
     if (a == 0) {
-        func_02029f10(this, 0, 0xe0);
+        SetObjPosition(this, 0, 0xe0);
     }
 }
 
@@ -1344,11 +1344,11 @@ void CommuScrollBarCtrl::func_v2(s32 a, s32 b) {
             mUnk_15 = func_0208db44(this, b, 42, 115);
             if (mUnk_14 != 0) {
                 if ((u32) b < 50) {
-                    func_02029f10(mUnk_20[0], 240, 50);
+                    SetObjPosition(mUnk_20[0], 240, 50);
                 } else if ((u32) b > 123) {
-                    func_02029f10(mUnk_20[0], 240, 123);
+                    SetObjPosition(mUnk_20[0], 240, 123);
                 } else {
-                    func_02029f10(mUnk_20[0], 240, b);
+                    SetObjPosition(mUnk_20[0], 240, b);
                 }
             }
             break;
@@ -1379,8 +1379,8 @@ void CommuScrollBarCtrl::func_v0() {
     if (mUnk_20[0] == 0) {
         p = new CommuArrowObj(0);
         mUnk_20[0] = p;
-        func_0202a088(mUnk_20[0], (s32) r, 2, 1);
-        func_02029f10(mUnk_20[0], 240, 50);
+        SetObjDesc(mUnk_20[0], (s32) r, 2, 1);
+        SetObjPosition(mUnk_20[0], 240, 50);
         func_0208db1c(mUnk_20[0], 1);
         func_0208fdb4(mUnk_20[0], 1, -12, -8, 6, 8);
         mUnk_20[0]->mUnk_69 = 1;
@@ -1391,21 +1391,21 @@ void CommuScrollBarCtrl::func_v0() {
         p = new CommuArrowObj(*mUnk_20[0]);
         mUnk_20[1] = p;
         func_0208db1c(mUnk_20[1], 3);
-        func_02029f10(mUnk_20[1], 240, 36);
+        SetObjPosition(mUnk_20[1], 240, 36);
         func_0208fdb4(mUnk_20[1], 1, -12, -8, 6, 8);
     }
     if (mUnk_20[2] == 0) {
         p = new CommuArrowObj(*mUnk_20[0]);
         mUnk_20[2] = p;
         func_0208db1c(mUnk_20[2], 4);
-        func_02029f10(mUnk_20[2], 240, 138);
+        SetObjPosition(mUnk_20[2], 240, 138);
         func_0208fdb4(mUnk_20[2], 1, -12, -8, 6, 8);
     }
     if (mUnk_20[3] == 0) {
         p = new CommuArrowObj(*mUnk_20[0]);
         mUnk_20[3] = p;
         func_0208db1c(mUnk_20[3], 0);
-        func_02029f10(mUnk_20[3], 231, 29);
+        SetObjPosition(mUnk_20[3], 231, 29);
         func_0208fdb4(mUnk_20[3], 2, 227, 42, 243, 131);
         func_02029ee4(mUnk_20[3], 3);
     }
@@ -1425,7 +1425,7 @@ void CommuScrollBarCtrl::func_v1(s32 a) {
 }
 
 void CommuScrollBarCtrl::func_v3() {
-    func_02029f10(mUnk_20[0], 240, mUnk_15 * 73 / mUnk_14 + 50);
+    SetObjPosition(mUnk_20[0], 240, mUnk_15 * 73 / mUnk_14 + 50);
 }
 
 s32 CommuScrollBarCtrl::func_v4(s32 a, s32 b) {
@@ -1697,17 +1697,17 @@ void CommuSetString::CommuCursor::func_ov013_02104918(u8 a, s32 b, s32 c, s32 d,
 }
 
 CommuSetString::CommuCursorSub::CommuCursorSub(u8 *a) : Obj(32) {
-    func_0202a088(this, (s32) a, 0, 1);
-    func_0202a148(this, 0);
-    func_02029f5c(this, 1);
+    SetObjDesc(this, (s32) a, 0, 1);
+    SetObjAnim(this, 0);
+    SetObjParked(this, 1);
 }
 
 CommuSetString::CommuCursorSub::~CommuCursorSub() {}
 
 void func_ov013_02104890(Obj *a, s8 b, s32 c, s32 d) {
-    func_0202a148(a, b);
-    func_02029f5c(a, 0);
-    func_02029f10(a, c, d);
+    SetObjAnim(a, b);
+    SetObjParked(a, 0);
+    SetObjPosition(a, c, d);
 }
 
 void func_ov013_02104878() {
@@ -1959,8 +1959,8 @@ ModeCommu::ModeCommu()
         }
     }
     func_ov013_020fa420(0x001d101a, 0);
-    func_020202dc(this, 0x3c);
-    func_02020294(this, 0x3c);
+    FadeInMainScreen(this, 0x3c);
+    FadeInSubScreen(this, 0x3c);
     data_ov013_021083e0 = this;
 }
 
@@ -2442,9 +2442,9 @@ void ModeCommu::func_ov013_02102570() {
     for (i = 0; i < 5; i++) {
         q = new Obj(*mUnk_b648.mUnk_20[0]);
         mUnk_b604[i] = q;
-        func_0202a148(mUnk_b604[i], 2);
+        SetObjAnim(mUnk_b604[i], 2);
         func_02029ee4(mUnk_b604[i], 2);
-        func_02029f5c(mUnk_b604[i], 1);
+        SetObjParked(mUnk_b604[i], 1);
     }
     OpenCompressibleFile(&f, "mainmenu/wireless_on.dat");
     mUnk_b5cc = AllocBlock(func_ov013_02102570_inline(&f, 1));
@@ -2453,10 +2453,10 @@ void ModeCommu::func_ov013_02102570() {
     LoadDataFileData(&u, mUnk_b5cc, GetFileDataSize(&f));
     t = (s32) GetDataFileEntry(&u, 0);
     mUnk_b620 = new Obj(0);
-    func_0202a088(mUnk_b620, t, 1, 1);
-    func_0202a148(mUnk_b620, 0);
+    SetObjDesc(mUnk_b620, t, 1, 1);
+    SetObjAnim(mUnk_b620, 0);
     func_02029ee4(mUnk_b620, 2);
-    func_02029f5c(mUnk_b620, 1);
+    SetObjParked(mUnk_b620, 1);
     OpenCompressibleFile(&f, "mainmenu/wireless_strength.dat");
     mUnk_b5c8 = AllocBlock(func_ov013_02102570_inline(&f, 1));
     ReadFileData(&f, mUnk_b5c8, 0);
@@ -2465,16 +2465,16 @@ void ModeCommu::func_ov013_02102570() {
     t = (s32) GetDataFileEntry(&u, 0);
     r = new CommuAntennaObj(32);
     mUnk_b618 = r;
-    func_0202a088(mUnk_b618, t, 1, 1);
-    func_0202a148(mUnk_b618, 0);
+    SetObjDesc(mUnk_b618, t, 1, 1);
+    SetObjAnim(mUnk_b618, 0);
     func_02029ee4(mUnk_b618, 0);
-    func_02029f10(mUnk_b618, 0, 0xe0);
+    SetObjPosition(mUnk_b618, 0, 0xe0);
     r = new CommuAntennaObj(0);
     mUnk_b61c = r;
-    func_0202a088(mUnk_b61c, t, 1, 1);
-    func_0202a148(mUnk_b61c, 0);
+    SetObjDesc(mUnk_b61c, t, 1, 1);
+    SetObjAnim(mUnk_b61c, 0);
     func_02029ee4(mUnk_b61c, 0);
-    func_02029f10(mUnk_b61c, 0, 0xe0);
+    SetObjPosition(mUnk_b61c, 0, 0xe0);
     mUnk_b678.func_ov013_02106840(1);
     if (func_ov013_02100398_inline2(&f) != 0) {
         FS_CloseFile(&f);
@@ -2632,7 +2632,7 @@ void ModeCommu::func_ov013_02101e78() {
     }
     func_ov013_02101260();
     if (mUnk_b620 != 0) {
-        func_02029f5c(mUnk_b620, 0);
+        SetObjParked(mUnk_b620, 0);
         func_02029ee4(mUnk_b620, 1);
         func_0208e448(mUnk_b5fc, mUnk_b620, 31, 7);
     }
@@ -2658,11 +2658,11 @@ void ModeCommu::func_ov013_02101d70() {
     if (mUnk_b624 == 0) {
         p = new Obj(0);
         mUnk_b624 = p;
-        func_0202a088(mUnk_b624, mUnk_b640, 0, 1);
-        func_02029f10(mUnk_b624, 0xa1, 0x84 - mUnk_bd64);
-        func_0202a148(mUnk_b624, 0);
+        SetObjDesc(mUnk_b624, mUnk_b640, 0, 1);
+        SetObjPosition(mUnk_b624, 0xa1, 0x84 - mUnk_bd64);
+        SetObjAnim(mUnk_b624, 0);
         func_02029ee4(mUnk_b624, 1);
-        func_02029f5c(mUnk_b624, 0);
+        SetObjParked(mUnk_b624, 0);
     }
     func_ov013_02100f94();
 }
@@ -2687,11 +2687,11 @@ void ModeCommu::func_ov013_02101c6c() {
     if (mUnk_b628 == 0) {
         p = new Obj(32);
         mUnk_b628 = p;
-        func_0202a088(mUnk_b628, mUnk_b644, 0, 1);
-        func_02029f10(mUnk_b628, 0x80 - mUnk_bd66, 0x7c);
-        func_0202a148(mUnk_b628, 0);
+        SetObjDesc(mUnk_b628, mUnk_b644, 0, 1);
+        SetObjPosition(mUnk_b628, 0x80 - mUnk_bd66, 0x7c);
+        SetObjAnim(mUnk_b628, 0);
         func_02029ee4(mUnk_b628, 0);
-        func_02029f5c(mUnk_b628, 0);
+        SetObjParked(mUnk_b628, 0);
     }
 }
 
@@ -2732,7 +2732,7 @@ void ModeCommu::func_ov013_02101bc8() {
         if (c > 0xc0) {
             c = 0xc0;
         }
-        func_02029f10(p, 0xa1, c);
+        SetObjPosition(p, 0xa1, c);
     }
 }
 
@@ -2744,7 +2744,7 @@ void ModeCommu::func_ov013_02101b94() {
         if (c < 0) {
             c += 0x200;
         }
-        func_02029f10(p, c, 0x7c);
+        SetObjPosition(p, c, 0x7c);
     }
 }
 
@@ -2756,7 +2756,7 @@ void ModeCommu::func_ov013_02101b54() {
         if (c < 0) {
             c += 0x200;
         }
-        func_02029f10(p, c, 0x14);
+        SetObjPosition(p, c, 0x14);
     }
 }
 
@@ -2852,7 +2852,7 @@ void ModeCommu::func_ov013_02101878(u32 a) {
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, a));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b600->mUnk_20->mBlock->mStart + 0x3c0, mUnk_61b8.mPixelsSize);
+                      mUnk_b600->mCharsVram->mBlock->mStart + 0x3c0, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
@@ -2869,8 +2869,8 @@ void ModeCommu::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
     PrintText(&mUnk_61b8, b);
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      a != 2 ? a * 0xe60 + mUnk_b5d8[a]->mUnk_20->mBlock->mStart
-                             : mUnk_b5d8[a]->mUnk_20->mBlock->mStart + 0x14a0,
+                      a != 2 ? a * 0xe60 + mUnk_b5d8[a]->mCharsVram->mBlock->mStart
+                             : mUnk_b5d8[a]->mCharsVram->mBlock->mStart + 0x14a0,
                       mUnk_61b8.mPixelsSize);
 }
 
@@ -2884,7 +2884,7 @@ void ModeCommu::func_ov013_0210153c(u32 a, u16 *b) {
     PrintText(&mUnk_61b8, b);
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      ((a * 0x26 + 0x40) << 5) + mUnk_b5e4[a]->mUnk_20->mBlock->mStart, mUnk_61b8.mPixelsSize);
+                      ((a * 0x26 + 0x40) << 5) + mUnk_b5e4[a]->mCharsVram->mBlock->mStart, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_021013d0(u32 a) {
@@ -2897,7 +2897,7 @@ void ModeCommu::func_ov013_021013d0(u32 a) {
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, a));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b5f8->mUnk_20->mBlock->mStart + 0x600, mUnk_61b8.mPixelsSize);
+                      mUnk_b5f8->mCharsVram->mBlock->mStart + 0x600, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_02101260() {
@@ -2910,7 +2910,7 @@ void ModeCommu::func_ov013_02101260() {
     PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d5002b));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b5fc->mUnk_20->mBlock->mStart + 0x900, mUnk_61b8.mPixelsSize);
+                      mUnk_b5fc->mCharsVram->mBlock->mStart + 0x900, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_02100f94() {
@@ -2922,7 +2922,7 @@ void ModeCommu::func_ov013_02100f94() {
     ClearTextBuffer(&mUnk_61b8);
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50026));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels, mUnk_b624->mUnk_20->mBlock->mStart,
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels, mUnk_b624->mCharsVram->mBlock->mStart,
                       mUnk_61b8.mPixelsSize);
     gMessageTextMgr->mNumber1 = mUnk_bd90;
     SetTextBuffer(&mUnk_61b8, 7, 2, mUnk_1238 + 0xe80);
@@ -2938,7 +2938,7 @@ void ModeCommu::func_ov013_02100f94() {
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50027));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b624->mUnk_20->mBlock->mStart + 0x380, mUnk_61b8.mPixelsSize);
+                      mUnk_b624->mCharsVram->mBlock->mStart + 0x380, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_02100cc0() {
@@ -2951,7 +2951,7 @@ void ModeCommu::func_ov013_02100cc0() {
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50045));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x23)]->mUnk_0c24.mUnk_20->mBlock->mStart + 0x380,
+                      mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x23)]->mUnk_0c24.mCharsVram->mBlock->mStart + 0x380,
                       mUnk_61b8.mPixelsSize);
     SetTextBuffer(&mUnk_61b8, 5, 2, mUnk_1238 + 0xdf0);
     SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
@@ -2962,7 +2962,7 @@ void ModeCommu::func_ov013_02100cc0() {
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50046));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x24)]->mUnk_0c24.mUnk_20->mBlock->mStart + 0x380,
+                      mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x24)]->mUnk_0c24.mCharsVram->mBlock->mStart + 0x380,
                       mUnk_61b8.mPixelsSize);
 }
 
@@ -2992,7 +2992,7 @@ void ModeCommu::func_ov013_02100b00(u16 *b) {
         }
         DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
         QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                          mUnk_bc34->mUnk_1c->mUnk_20->mBlock->mStart + 0x900, mUnk_61b8.mPixelsSize);
+                          mUnk_bc34->mUnk_1c->mCharsVram->mBlock->mStart + 0x900, mUnk_61b8.mPixelsSize);
     }
 }
 
@@ -3294,8 +3294,8 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
     s32 i;
     switch (mUnk_bd6e) {
         case 0:
-            if (func_02020278(this)) {
-                if (func_0202025c(this)) {
+            if (IsMainScreenFadeDone(this)) {
+                if (IsSubScreenFadeDone(this)) {
                     data_020f18c8->mUnk_14605 = 0;
                     data_020f18c8->mUnk_14604 = 0;
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 16, 16);
@@ -3448,15 +3448,15 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
         }
         case 10:
             if (mUnk_b600->mUnk_64 == 0) {
-                func_02020214(this, 60);
-                func_020201f0(this, 60);
+                StartMainFadeToBlack(this, 60);
+                StartSubFadeToBlack(this, 60);
                 func_v85(60);
                 mUnk_bd6e = 11;
             }
             break;
         case 11:
-            if (func_02020278(this)) {
-                if (func_0202025c(this)) {
+            if (IsMainScreenFadeDone(this)) {
+                if (IsSubScreenFadeDone(this)) {
                     return data_020f18fc;
                 }
             }
@@ -3570,8 +3570,8 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
             if (mUnk_b5b0 == 0) {
                 mUnk_b5b0 = new UnkStruct_0208e818B;
                 func_0208e818(mUnk_b5b0, "mainmenu/icon_haishin.dat");
-                func_02029f10(&mUnk_b5b0->mUnk_0e00, 24, -0x20);
-                func_02029f5c(&mUnk_b5b0->mUnk_0e00, 0);
+                SetObjPosition(&mUnk_b5b0->mUnk_0e00, 24, -0x20);
+                SetObjParked(&mUnk_b5b0->mUnk_0e00, 0);
                 func_0208e6e0(mUnk_b5b0, 22, 21);
             }
             func_ov013_02102c84(1);
@@ -3591,9 +3591,9 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
             func_ov013_020fabac(mUnk_bd78, mUnk_bd30);
             for (i = 0; i < 5; i++) {
                 if (IsDeliveryMissionNew(gGameData, mUnk_bd34[i] + DELIVERY_MISSION_FIRST_ID)) {
-                    func_02029f5c(mUnk_b604[i], e);
+                    SetObjParked(mUnk_b604[i], e);
                 } else {
-                    func_02029f5c(mUnk_b604[i], 1);
+                    SetObjParked(mUnk_b604[i], 1);
                 }
                 func_0208e448(mUnk_b5e4[i], mUnk_b604[i], f, g);
                 if (!func_02019824(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]])) {
@@ -3673,8 +3673,8 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
         case 9:
             if (func_ov013_020fac8c()) {
                 if (mUnk_bd80 == 0) {
-                    func_02020214(this, 60);
-                    func_020201f0(this, 60);
+                    StartMainFadeToBlack(this, 60);
+                    StartSubFadeToBlack(this, 60);
                     func_v85(60);
                     mUnk_bd6e = 21;
                 } else {
@@ -3691,7 +3691,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
                     h = mUnk_bd78;
                 }
                 for (i = 0; i < h; i++) {
-                    s32 v = func_02029ef4(mUnk_b5e4[i]);
+                    s32 v = GetObjX(mUnk_b5e4[i]);
                     func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], v, i * 28 + 156, z, 8);
                 }
                 func_0208e020(mUnk_b5e4[(mUnk_bd7c + 4) % 5], 1);
@@ -3713,7 +3713,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
                 for (i = 0; i < 5; i++) {
                     func_0208e448(mUnk_b5e4[i], 0, 0, 0);
                     func_0208e020(mUnk_b5e4[i], 1);
-                    func_02029f5c(mUnk_b604[i], 1);
+                    SetObjParked(mUnk_b604[i], 1);
                 }
                 func_ov013_02101adc();
                 func_ov013_020fa788(-1);
@@ -3730,8 +3730,8 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
             break;
         }
         case 21:
-            if (func_02020278(this)) {
-                if (func_0202025c(this)) {
+            if (IsMainScreenFadeDone(this)) {
+                if (IsSubScreenFadeDone(this)) {
                     func_0201e320(data_020f18c8, mUnk_bd34[mUnk_bd7c + mUnk_bd5c] + DELIVERY_MISSION_FIRST_ID);
                     return data_020f18f8;
                 }
@@ -3754,7 +3754,7 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
                 mUnk_009c.func_v2(0x85);
                 func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd50006));
                 func_ov013_02101878(0xd50016);
-                func_02029f10(mUnk_b618, 0xf0, 0xb4);
+                SetObjPosition(mUnk_b618, 0xf0, 0xb4);
                 mUnk_b618->mUnk_4c = 0;
                 mUnk_b618->func_ov013_02106eb8(1);
                 mUnk_b678.func_ov013_02106840(4);
@@ -3805,8 +3805,8 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
         case 11:
             if (func_ov013_020fac8c()) {
                 if (mUnk_bd80 == 0) {
-                    func_02020214(this, 60);
-                    func_020201f0(this, 60);
+                    StartMainFadeToBlack(this, 60);
+                    StartSubFadeToBlack(this, 60);
                     func_v85(60);
                     mUnk_009c.func_v4(0);
                     mUnk_bd6e = 21;
@@ -3818,8 +3818,8 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
             }
             break;
         case 21:
-            if (func_02020278(this)) {
-                if (func_0202025c(this)) {
+            if (IsMainScreenFadeDone(this)) {
+                if (IsSubScreenFadeDone(this)) {
                     return data_020f18fc;
                 }
             }
@@ -3880,8 +3880,8 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
         case 6:
             if (func_ov013_020fac8c()) {
                 if (mUnk_bd80 == 1) {
-                    func_02020214(this, 60);
-                    func_020201f0(this, 60);
+                    StartMainFadeToBlack(this, 60);
+                    StartSubFadeToBlack(this, 60);
                     func_v85(60);
                     mUnk_bd6e = 21;
                     mUnk_b618->func_ov013_02106eb8(0);
@@ -3912,8 +3912,8 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
         case 11:
             if (func_ov013_020fac8c()) {
                 if (mUnk_bd80 == 0) {
-                    func_02020214(this, 60);
-                    func_020201f0(this, 60);
+                    StartMainFadeToBlack(this, 60);
+                    StartSubFadeToBlack(this, 60);
                     func_v85(60);
                     mUnk_bd6e = 21;
                     mUnk_b618->func_ov013_02106eb8(0);
@@ -3924,8 +3924,8 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
             }
             break;
         case 21:
-            if (func_02020278(this)) {
-                if (func_0202025c(this)) {
+            if (IsMainScreenFadeDone(this)) {
+                if (IsSubScreenFadeDone(this)) {
                     return data_020f18fc;
                 }
             }
@@ -4004,8 +4004,8 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
         case 11:
             if (func_ov013_020fac8c()) {
                 if (mUnk_bd80 == 0) {
-                    func_02020214(this, 60);
-                    func_020201f0(this, 60);
+                    StartMainFadeToBlack(this, 60);
+                    StartSubFadeToBlack(this, 60);
                     mUnk_009c.func_v4(0);
                     func_v85(60);
                     mUnk_bd6e = 21;
@@ -4017,8 +4017,8 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
             }
             break;
         case 21:
-            if (func_02020278(this)) {
-                if (func_0202025c(this)) {
+            if (IsMainScreenFadeDone(this)) {
+                if (IsSubScreenFadeDone(this)) {
                     return data_020f18fc;
                 }
             }
@@ -4070,8 +4070,8 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
             break;
         }
         case 1:
-            if (func_02020278(this)) {
-                if (func_0202025c(this)) {
+            if (IsMainScreenFadeDone(this)) {
+                if (IsSubScreenFadeDone(this)) {
                     data_020f18c8->mUnk_14605 = 0;
                     data_020f18c8->mUnk_14604 = 0;
                     mUnk_bd6e = 4;
@@ -4116,8 +4116,8 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
         case 6:
             if (func_ov013_020fac8c()) {
                 if (mUnk_bd80 == 1) {
-                    func_02020214(this, 60);
-                    func_020201f0(this, 60);
+                    StartMainFadeToBlack(this, 60);
+                    StartSubFadeToBlack(this, 60);
                     func_v85(60);
                     mUnk_bd6e = 21;
                 } else {
@@ -4150,8 +4150,8 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
         case 11:
             if (func_ov013_020fac8c()) {
                 if (mUnk_bd80 == 0) {
-                    func_02020214(this, 60);
-                    func_020201f0(this, 60);
+                    StartMainFadeToBlack(this, 60);
+                    StartSubFadeToBlack(this, 60);
                     func_v85(60);
                     mUnk_bd6e = 21;
                 } else {
@@ -4160,8 +4160,8 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
             }
             break;
         case 21:
-            if (func_02020278(this)) {
-                if (func_0202025c(this)) {
+            if (IsMainScreenFadeDone(this)) {
+                if (IsSubScreenFadeDone(this)) {
                     return data_020f18fc;
                 }
             }
@@ -4215,8 +4215,8 @@ FactoryBase *ModeCommu::func_ov013_020fdb10(s32 b, s32 c) {
         case 11:
             if (func_ov013_020fac8c()) {
                 if (mUnk_bd80 == 0) {
-                    func_02020214(this, 60);
-                    func_020201f0(this, 60);
+                    StartMainFadeToBlack(this, 60);
+                    StartSubFadeToBlack(this, 60);
                     func_v85(60);
                     mUnk_bd6e = 21;
                 } else {
@@ -4225,8 +4225,8 @@ FactoryBase *ModeCommu::func_ov013_020fdb10(s32 b, s32 c) {
             }
             break;
         case 21:
-            if (func_02020278(this)) {
-                if (func_0202025c(this)) {
+            if (IsMainScreenFadeDone(this)) {
+                if (IsSubScreenFadeDone(this)) {
                     return data_020f18fc;
                 }
             }
@@ -4355,7 +4355,7 @@ FactoryBase *ModeCommu::func_ov013_020fd61c(s32 b, s32 c) {
             func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
             func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000f));
             func_ov013_020fade4(0, 24, 49, 232, 134);
-            func_02029f10(mUnk_b61c, 200, 104);
+            SetObjPosition(mUnk_b61c, 200, 104);
             mUnk_b61c->func_ov013_02106eb8(1);
             break;
         case 4:
@@ -4418,15 +4418,15 @@ FactoryBase *ModeCommu::func_ov013_020fd4c4(s32 b, s32 c) {
             break;
         case 10:
             if (mUnk_b600->mUnk_64 == 0) {
-                func_02020214(this, 60);
-                func_020201f0(this, 60);
+                StartMainFadeToBlack(this, 60);
+                StartSubFadeToBlack(this, 60);
                 func_v85(60);
                 mUnk_bd6e = 21;
             }
             break;
         case 21:
-            if (func_02020278(this)) {
-                if (func_0202025c(this)) {
+            if (IsMainScreenFadeDone(this)) {
+                if (IsSubScreenFadeDone(this)) {
                     return data_020f18fc;
                 }
             }
@@ -4438,8 +4438,8 @@ FactoryBase *ModeCommu::func_ov013_020fd4c4(s32 b, s32 c) {
 FactoryBase *ModeCommu::func_ov013_020fd3dc(s32 b, s32 c) {
     switch (mUnk_bd6e) {
         case 0:
-            if (func_02020278(this)) {
-                if (func_0202025c(this)) {
+            if (IsMainScreenFadeDone(this)) {
+                if (IsSubScreenFadeDone(this)) {
                     if (func_02098a3c(data_020f4754, mUnk_627c)) {
                         delete mUnk_627c;
                         mUnk_627c = 0;
@@ -4448,12 +4448,12 @@ FactoryBase *ModeCommu::func_ov013_020fd3dc(s32 b, s32 c) {
                     func_ov013_02102ee8("mainmenu/menu_saveblack.dat", 0, 0);
                     func_ov013_02102e28("mainmenu/menu_saveblack.dat");
                     mUnk_bd6e = 1;
-                    func_020202dc(this, 1);
+                    FadeInMainScreen(this, 1);
                 }
             }
             break;
         case 1:
-            if (func_02020278(this)) {
+            if (IsMainScreenFadeDone(this)) {
                 data_020f4754->mUnk_30 = 0x20;
                 mUnk_627c = SetupMessageWindow(6);
                 func_02099b40(mUnk_627c, 1);
@@ -4604,7 +4604,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
             if (mUnk_b5fc->mUnk_64 == 0) {
                 if (mUnk_bd69 == 0) {
                     func_ov013_02101a54();
-                    func_02029f5c(mUnk_b620, 1);
+                    SetObjParked(mUnk_b620, 1);
                     mUnk_bd60 = 10;
                     mUnk_bd6e = 6;
                 }
@@ -4624,7 +4624,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                 mUnk_bd6f = 1;
                 func_ov013_020fa440();
                 StartWirelessParent();
-                func_02029f10(mUnk_b618, 0, 0xe0);
+                SetObjPosition(mUnk_b618, 0, 0xe0);
                 mUnk_b618->mUnk_4c = 1;
                 mUnk_b618->func_ov013_02106eb8(1);
                 mUnk_bc64 = 1;
@@ -4755,7 +4755,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
             if (mUnk_b600->mUnk_64 == 0) {
                 if (mUnk_bd69 == 0) {
                     func_ov013_02101a54();
-                    func_02029f5c(mUnk_b620, 1);
+                    SetObjParked(mUnk_b620, 1);
                     func_ov013_020faeec();
                 }
             }
@@ -4848,7 +4848,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
                 }
                 z2 = 0;
                 for (i = 0; i < n; i++) {
-                    j = func_02029ef4(mUnk_b5e4[i]);
+                    j = GetObjX(mUnk_b5e4[i]);
                     func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], j, i * 28 + 156, z2, 8);
                 }
                 func_0208e020(mUnk_b5e4[(mUnk_bd7c + 4) % 5], 1);
@@ -4892,7 +4892,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
                 }
                 z2 = 0;
                 for (i = 0; i < n; i++) {
-                    j = func_02029ef4(mUnk_b5e4[i]);
+                    j = GetObjX(mUnk_b5e4[i]);
                     func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], j, i * 28 + 156, z2, 8);
                 }
                 func_0208e020(mUnk_b5e4[(mUnk_bd7c + 4) % 5], 1);
@@ -5375,14 +5375,14 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                     if (func_ov013_020ff9e4(b, c)) {
                         mUnk_008c.func_v2(0x20);
                         func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
-                        func_02020214(this, 60);
-                        func_020201f0(this, 60);
+                        StartMainFadeToBlack(this, 60);
+                        StartSubFadeToBlack(this, 60);
                         func_v85(60);
                         mUnk_bd6e = 21;
                     } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                         mUnk_008c.func_v2(0x20);
-                        func_02020214(this, 60);
-                        func_020201f0(this, 60);
+                        StartMainFadeToBlack(this, 60);
+                        StartSubFadeToBlack(this, 60);
                         func_v85(60);
                         mUnk_bd6e = 21;
                     }
@@ -5398,8 +5398,8 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
             break;
         case 21:
             if (mUnk_b600->mUnk_64 == 0) {
-                if (func_02020278(this)) {
-                    if (func_0202025c(this)) {
+                if (IsMainScreenFadeDone(this)) {
+                    if (IsSubScreenFadeDone(this)) {
                         return data_020f18fc;
                     }
                 }
@@ -5683,8 +5683,8 @@ void ModeCommu::func_ov013_020faf54() {
         ::operator delete(mUnk_bd98);
         mUnk_bd98 = 0;
     }
-    func_02020214(this, 60);
-    func_020201f0(this, 60);
+    StartMainFadeToBlack(this, 60);
+    StartSubFadeToBlack(this, 60);
     func_v85(60);
     func_ov013_020fafb4(10);
 }
@@ -5822,19 +5822,19 @@ void ModeCommu::func_ov013_020fa848(s32 b, s32 c, u16 **d) {
                 for (i = 0; i < 5; i++) {
                     func_ov013_0210153c((mUnk_bd7c + i) % 5, d[mUnk_bd7c + i]);
                     func_0208e020(mUnk_b5e4[(mUnk_bd7c + i) % 5], z);
-                    g = func_02029ef4(mUnk_b5e4[0]);
+                    g = GetObjX(mUnk_b5e4[0]);
                     func_0208e140(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, i * 28 + 44);
-                    g = func_02029ef4(mUnk_b5e4[i]);
+                    g = GetObjX(mUnk_b5e4[i]);
                     func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, (i - 1) * 28 + 44, y, 8);
                 }
             } else {
-                g = func_02029ef4(mUnk_b5e4[0]);
+                g = GetObjX(mUnk_b5e4[0]);
                 func_0208e140(mUnk_b5e4[h], (s16) g, 156);
                 func_ov013_0210153c(h, d[mUnk_bd7c + 4]);
                 z = 0;
                 y = 0;
                 for (i = 0; i < 5; i++) {
-                    g = func_02029ef4(mUnk_b5e4[i]);
+                    g = GetObjX(mUnk_b5e4[i]);
                     func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, (i - 1) * 28 + 44, z, 8);
                     func_0208e020(mUnk_b5e4[(mUnk_bd7c + i) % 5], y);
                 }
@@ -5848,19 +5848,19 @@ void ModeCommu::func_ov013_020fa848(s32 b, s32 c, u16 **d) {
                 for (i = 0; i < 5; i++) {
                     func_ov013_0210153c((mUnk_bd7c + i) % 5, d[mUnk_bd7c + i]);
                     func_0208e020(mUnk_b5e4[(mUnk_bd7c + i) % 5], z);
-                    g = func_02029ef4(mUnk_b5e4[0]);
+                    g = GetObjX(mUnk_b5e4[0]);
                     func_0208e140(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, (i - 1) * 28 + 44);
-                    g = func_02029ef4(mUnk_b5e4[i]);
+                    g = GetObjX(mUnk_b5e4[i]);
                     func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, i * 28 + 44, y, 8);
                 }
             } else {
-                g = func_02029ef4(mUnk_b5e4[0]);
+                g = GetObjX(mUnk_b5e4[0]);
                 func_0208e140(mUnk_b5e4[h], (s16) g, 16);
                 func_ov013_0210153c(h, d[mUnk_bd7c - 1]);
                 z = 0;
                 y = 0;
                 for (i = 0; i < 5; i++) {
-                    g = func_02029ef4(mUnk_b5e4[i]);
+                    g = GetObjX(mUnk_b5e4[i]);
                     func_0208e468(mUnk_b5e4[(mUnk_bd7c + i) % 5], g, ((i + 1) % 5) * 28 + 44, z, 8);
                     func_0208e020(mUnk_b5e4[(mUnk_bd7c + i) % 5], y);
                 }
@@ -5884,21 +5884,21 @@ void ModeCommu::func_ov013_020fa788(s32 b) {
         func_0208ddd4(mUnk_b62c);
     }
     if (b < 0 || b >= 7) {
-        func_02029f5c(mUnk_b62c, 1);
+        SetObjParked(mUnk_b62c, 1);
         return;
     }
     func_0208dea0(mUnk_b62c,
                   (const char *) *OFFSET_PTR(u32, gPlayerData->mCharacterTable,
                                              gGameData->mDeliveryMissions.mUnk_00[b].mUnk_05c * 20),
                   data_ov013_0210711c, 1);
-    func_02029eb4(mUnk_b62c);
-    func_02029f5c(mUnk_b62c, 0);
+    RewindObjAnim(mUnk_b62c);
+    SetObjParked(mUnk_b62c, 0);
     func_02029ee4(mUnk_b62c, 1);
 }
 
 void ModeCommu::func_ov013_020fa758() {
     if (mUnk_b62c != 0) {
-        func_02029f10(mUnk_b62c, (0xcb - mUnk_bd66) & 0x1ff, 0x4f);
+        SetObjPosition(mUnk_b62c, (0xcb - mUnk_bd66) & 0x1ff, 0x4f);
     }
 }
 

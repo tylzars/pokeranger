@@ -527,7 +527,7 @@ ModeNameselectInit::ModeNameselectInit() {
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    data_020f3988 = 0;
+    gBgMgr = 0;
 }
 
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
@@ -587,11 +587,11 @@ ModeNameselect::ModeNameselect()
     LoadDataFileData(&u, mUnk_11ec, GetFileDataSize(&f));
     x = (BgDesc *) FindDataFileEntry(&u, "standObjDesc");
     mUnk_11f0 = new Obj(32);
-    func_0202a088(mUnk_11f0, (s32) x, 2, 1);
-    func_0202a148(mUnk_11f0, 0);
+    SetObjDesc(mUnk_11f0, (s32) x, 2, 1);
+    SetObjAnim(mUnk_11f0, 0);
     func_02029ee4(mUnk_11f0, 1);
-    func_02029f10(mUnk_11f0, 204, 115);
-    func_02029f1c(mUnk_11f0, 1);
+    SetObjPosition(mUnk_11f0, 204, 115);
+    SetObjReverseParts(mUnk_11f0, 1);
     OpenCompressibleFile(&f, "mainmenu/icon_clip.dat");
     mUnk_11f4 = (u8 *) AllocBlock(func_020fcac8_inline2(&f, 1));
     ReadFileData(&f, mUnk_11f4, 0);
@@ -599,11 +599,11 @@ ModeNameselect::ModeNameselect()
     LoadDataFileData(&u, mUnk_11f4, GetFileDataSize(&f));
     x = (BgDesc *) FindDataFileEntry(&u, "standObjDesc");
     mUnk_11f8 = new Obj(32);
-    func_0202a088(mUnk_11f8, (s32) x, 1, 1);
-    func_0202a148(mUnk_11f8, 0);
+    SetObjDesc(mUnk_11f8, (s32) x, 1, 1);
+    SetObjAnim(mUnk_11f8, 0);
     func_02029ee4(mUnk_11f8, 0);
-    func_02029f10(mUnk_11f8, 223, 18);
-    func_02029f1c(mUnk_11f8, 1);
+    SetObjPosition(mUnk_11f8, 223, 18);
+    SetObjReverseParts(mUnk_11f8, 1);
     func_ov005_020fbdbc(31);
     if (func_020fcac8_inline(&f) != 0) {
         FS_CloseFile(&f);
@@ -718,8 +718,8 @@ MenuNameselectBase::MenuNameselectBase(const Unk020737c8D &a)
     InitBg(&mUnk_1618, 3, 0x8000, 0xc0, 0x400);
     SetupBg(&mUnk_1618, q, 3, 0, 0);
     func_ov005_020fb75c();
-    func_020202dc(this, 30);
-    func_02020294(this, 30);
+    FadeInMainScreen(this, 30);
+    FadeInSubScreen(this, 30);
     if (func_020fcac8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -877,11 +877,11 @@ s32 MenuNameselectFirst::func_v26() {
 }
 
 s32 MenuNameselectFirst::func_v5() {
-    return func_02020278(this);
+    return IsMainScreenFadeDone(this);
 }
 
 void MenuNameselectFirst::func_v4() {
-    func_02020214(this, 10);
+    StartMainFadeToBlack(this, 10);
     mUnk_1644 = 1;
 }
 
@@ -939,7 +939,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     SetBillboardPosition(mUnk_1128, &y);
     mUnk_1128->mUnk_2a0.mFlags &= ~1;
     func_ov005_020fd08c(mUnk_1128, 0);
-    func_020202dc(this, 10);
+    FadeInMainScreen(this, 10);
 }
 
 static Unk020fd6c4 data_ov005_020fd6c4[] = {{"mainmenu/charmake_eisuu.dat", "charmake_eisuuDesc"}};
@@ -991,7 +991,7 @@ s32 MenuNameselectInput::func_v2() {
     s32 r = func_ov005_020fcac8(&mUnk_10a0, mUnk_112e);
     switch (mUnk_114e) {
         case 0:
-            if (func_02020278(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
                 mUnk_10a0.mUnk_23 = 1;
                 mUnk_114e = 1;
             }
@@ -1058,11 +1058,11 @@ void MenuNameselectInput::func_v3() {
 }
 
 s32 MenuNameselectInput::func_v5() {
-    return func_02020278(this);
+    return IsMainScreenFadeDone(this);
 }
 
 void MenuNameselectInput::func_v4() {
-    func_02020214(this, 10);
+    StartMainFadeToBlack(this, 10);
     mUnk_114f = 1;
 }
 
@@ -1139,7 +1139,7 @@ MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
     mUnk_1170 = new NameselectPlayer(gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind);
     SetVec(&y, 0, -0x3e0, 0x400);
     SetBillboardPosition(mUnk_1170, &y);
-    func_020202dc(this, 10);
+    FadeInMainScreen(this, 10);
 }
 
 MenuNameselectConfirm::~MenuNameselectConfirm() {
@@ -1167,7 +1167,7 @@ s32 MenuNameselectConfirm::func_v2() {
     func_0208ea0c(&mUnk_10a0);
     switch (mUnk_1178) {
         case 0:
-            if (func_02020278(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
                 mUnk_109c = ShowMessageWithArgs(6, 0xce0003, 0, 0, 0, 0);
                 func_02099b40(mUnk_109c, 2);
                 MessageWindow *q = mUnk_109c;
@@ -1232,11 +1232,11 @@ void MenuNameselectConfirm::func_v3() {
 }
 
 s32 MenuNameselectConfirm::func_v5() {
-    return func_02020278(this);
+    return IsMainScreenFadeDone(this);
 }
 
 void MenuNameselectConfirm::func_v4() {
-    func_02020214(this, 10);
+    StartMainFadeToBlack(this, 10);
     mUnk_1178 = 4;
 }
 
@@ -1311,12 +1311,12 @@ MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &a) : MenuNamesele
     LoadDataFileData(&u, mUnk_1640, GetFileDataSize(&f));
     x = (s32) FindDataFileEntry(&u, "standObjDesc");
     mUnk_1644 = new Obj(64);
-    func_0202a088(mUnk_1644, x, 1, 1);
-    func_0202a148(mUnk_1644, 0);
+    SetObjDesc(mUnk_1644, x, 1, 1);
+    SetObjAnim(mUnk_1644, 0);
     func_02029ee4(mUnk_1644, 3);
-    func_02029f10(mUnk_1644, 210, 148);
-    func_02029f5c(mUnk_1644, 1);
-    func_020202dc(this, 10);
+    SetObjPosition(mUnk_1644, 210, 148);
+    SetObjParked(mUnk_1644, 1);
+    FadeInMainScreen(this, 10);
     if (func_020fcac8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -1339,7 +1339,7 @@ s32 MenuNameselectFinish::func_v26() {
                 if (mUnk_1658 == 0) {
                     mUnk_165c = 1;
                     mUnk_1658 = 120;
-                    func_02029f5c(mUnk_1644, 0);
+                    SetObjParked(mUnk_1644, 0);
                     mUnk_1648.func_v2(107);
                 }
                 break;
@@ -1357,8 +1357,8 @@ s32 MenuNameselectFinish::func_v26() {
 }
 
 s32 MenuNameselectFinish::func_v5() {
-    if (func_02020278(this) != 0) {
-        if (func_0202025c(this) != 0) {
+    if (IsMainScreenFadeDone(this) != 0) {
+        if (IsSubScreenFadeDone(this) != 0) {
             return 1;
         }
     }
@@ -1366,8 +1366,8 @@ s32 MenuNameselectFinish::func_v5() {
 }
 
 void MenuNameselectFinish::func_v4() {
-    func_02020214(this, 30);
-    func_020201f0(this, 30);
+    StartMainFadeToBlack(this, 30);
+    StartSubFadeToBlack(this, 30);
     mUnk_1660 = 1;
 }
 

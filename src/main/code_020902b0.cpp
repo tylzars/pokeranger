@@ -8,9 +8,9 @@ void TouchShadowObj::vfunc_08() {
     TouchObj *p = mUnk_4c;
     signed char a = p->mUnk_61;
     signed char b = p->mUnk_60;
-    s32 c = func_02029ef4(p);
-    s32 d = func_02029eec(p);
-    func_02029f10(this, mUnk_50 + (c - b), mUnk_52 + (d - a));
+    s32 c = GetObjX(p);
+    s32 d = GetObjY(p);
+    SetObjPosition(this, mUnk_50 + (c - b), mUnk_52 + (d - a));
 }
 
 TouchShadowObj::~TouchShadowObj() {}

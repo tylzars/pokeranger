@@ -71,7 +71,7 @@ ModeCheckSystem *gModeCheckSystem;
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    data_020f3988 = NULL;
+    gBgMgr = NULL;
 }
 
 void ModeCheckSystemVBlank() {
@@ -161,7 +161,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
                 case 4:
                 case 5:
                     mState = CHECK_STATE_SHOW_ERROR0;
-                    func_020202dc(this, 30);
+                    FadeInMainScreen(this, 30);
                     break;
                 default:
                     InitCommonData((GameData *) mSaveData0);
@@ -183,12 +183,12 @@ FactoryBase *ModeCheckSystem::func_v118() {
                 case 4:
                 case 5:
                     mState = CHECK_STATE_SHOW_ERROR0;
-                    func_020202dc(this, 30);
+                    FadeInMainScreen(this, 30);
                     break;
             }
             break;
         case CHECK_STATE_SHOW_ERROR0:
-            if (func_02020278(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
                 switch (mSaveResult) {
                     case 3:
                     case 5:
@@ -265,7 +265,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
                 case 4:
                 case 5:
                     mState = CHECK_STATE_SHOW_ERROR1;
-                    func_020202dc(this, 30);
+                    FadeInMainScreen(this, 30);
                     break;
                 default:
                     InitSaveData(&mSaveData1);
@@ -286,12 +286,12 @@ FactoryBase *ModeCheckSystem::func_v118() {
                 case 4:
                 case 5:
                     mState = CHECK_STATE_SHOW_ERROR1;
-                    func_020202dc(this, 30);
+                    FadeInMainScreen(this, 30);
                     break;
             }
             break;
         case CHECK_STATE_SHOW_ERROR1:
-            if (func_02020278(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
                 switch (mSaveResult) {
                     case 3:
                     case 5:
@@ -363,7 +363,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
             mState = CHECK_STATE_STOPPED;
             break;
         case CHECK_STATE_LEAVE:
-            if (func_02020278(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
                 if (GetCartridgeDataSize() != 0) {
                     return data_020f18d0;
                 }

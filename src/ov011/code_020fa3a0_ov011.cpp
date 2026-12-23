@@ -192,17 +192,17 @@ ModeTravel::ModeTravel()
       mUnk_08c(6, data_ov011_020fb0a4, 16, 8, data_ov011_020fb060, 16),
       mUnk_0a0(4, "/title/pokemonA_t.dat", 256, 0xc0, "/title/pokemonA_p.dat", 0x200), mUnk_0bc(0, 0), mUnk_10c(0, 0),
       mUnk_15c(0) {
-    ResetVramHeap((BlockHeap *) ((u8 *) data_020f197c + 0x418), 0x8000);
+    ResetVramHeap((BlockHeap *) ((u8 *) gObjMainMgr + 0x418), 0x8000);
     if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind == 0) {
-        mUnk_0bc.func_02029390("/travel/hero.dat");
+        mUnk_0bc.LoadDataFile("/travel/hero.dat");
     } else {
-        mUnk_0bc.func_02029390("/travel/heroine.dat");
+        mUnk_0bc.LoadDataFile("/travel/heroine.dat");
     }
-    func_0202a088(&mUnk_0bc, (s32) mUnk_0bc.func_02029380((u8 *) "standObjDesc"), 8, 1);
-    func_02029f5c(&mUnk_0bc, 1);
-    mUnk_10c.func_02029390("/travel/spark.dat");
-    func_0202a088(&mUnk_10c, (s32) mUnk_10c.func_02029380((u8 *) "standObjDesc"), 2, 1);
-    func_02029f5c(&mUnk_10c, 1);
+    SetObjDesc(&mUnk_0bc, (s32) mUnk_0bc.FindDesc((u8 *) "standObjDesc"), 8, 1);
+    SetObjParked(&mUnk_0bc, 1);
+    mUnk_10c.LoadDataFile("/travel/spark.dat");
+    SetObjDesc(&mUnk_10c, (s32) mUnk_10c.FindDesc((u8 *) "standObjDesc"), 2, 1);
+    SetObjParked(&mUnk_10c, 1);
     reg_G3_SWAP_BUFFERS = 2;
     G3X_SetClearColor(0, 31, 0x7fff, 63, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -219,7 +219,7 @@ ModeTravel::~ModeTravel() {
 
 FactoryBase *ModeTravel::func_v118() {
     if (mUnk_15c == 90) {
-        func_020202dc(this, 60);
+        FadeInMainScreen(this, 60);
     } else if (mUnk_15c == 0x582) {
         StartMainScreenFadeToWhite(this, 60);
     }
@@ -261,37 +261,37 @@ void ModeTravel::func_v119() {
         reg_G3_END_VTXS = 0;
         c = mUnk_15c;
         if (c > 0x3a2 && c < 0x492) {
-            func_02029f5c(&mUnk_0bc, 0);
+            SetObjParked(&mUnk_0bc, 0);
             q = (s32) ((240 - (c - 0x3a2)) << 9) / 240;
-            func_02029f10(&mUnk_0bc, q - 128,
-                          gSinCosTable[((((s32) (mUnk_15c * 100) & 0xffff) >> 4) * 2)] / 0x400 + 100);
+            SetObjPosition(&mUnk_0bc, q - 128,
+                           gSinCosTable[((((s32) (mUnk_15c * 100) & 0xffff) >> 4) * 2)] / 0x400 + 100);
         } else {
-            func_02029f5c(&mUnk_0bc, 1);
+            SetObjParked(&mUnk_0bc, 1);
         }
         c = mUnk_15c;
         if (c > 150 && c < 0x10e) {
             if (c > 210) {
                 s32 u;
                 if (c == 211) {
-                    func_02029eb4(&mUnk_10c);
+                    RewindObjAnim(&mUnk_10c);
                 }
                 u = ((mUnk_15c - 210) << 12) / 60;
-                func_02029f5c(&mUnk_10c, 0);
+                SetObjParked(&mUnk_10c, 0);
                 r6 = (u << 7) / 0x1000;
-                func_02029f10(&mUnk_10c, r6 + 200, 120 - MUL_FIXED12_ROUNDED(u, u) / 100);
+                SetObjPosition(&mUnk_10c, r6 + 200, 120 - MUL_FIXED12_ROUNDED(u, u) / 100);
             } else if (c > 174) {
-                func_02029f5c(&mUnk_10c, 1);
+                SetObjParked(&mUnk_10c, 1);
             } else if (c == 151) {
-                func_02029eb4(&mUnk_10c);
+                RewindObjAnim(&mUnk_10c);
             } else {
-                func_02029f10(&mUnk_10c, 200, 120);
-                func_02029f5c(&mUnk_10c, 0);
+                SetObjPosition(&mUnk_10c, 200, 120);
+                SetObjParked(&mUnk_10c, 0);
             }
         } else if (c > 0x492 && c < 0x582) {
             s32 i;
             s32 j;
             r7 = 0x1000 - (s32) ((c - 0x492) << 12) / 240;
-            func_02029f5c(&mUnk_10c, 0);
+            SetObjParked(&mUnk_10c, 0);
             r4 = 54;
             r6 = 144;
             i = (r7 >> 4) * 2;
@@ -300,9 +300,9 @@ void ModeTravel::func_v119() {
             j = (((r7 * 36) & 0xffff) >> 4) * 2;
             r4 += MUL_FIXED12_ROUNDED_S64(-gSinCosTable[j], (r7 * 10 / 0x200));
             r6 += MUL_FIXED12_ROUNDED_S64(gSinCosTable[j + 1], (r7 * 10 / 0x200));
-            func_02029f10(&mUnk_10c, r4, r6);
+            SetObjPosition(&mUnk_10c, r4, r6);
         } else {
-            func_02029f5c(&mUnk_10c, 1);
+            SetObjParked(&mUnk_10c, 1);
         }
         c = mUnk_15c;
         if (c > 0x10e && c < 0x3a2) {

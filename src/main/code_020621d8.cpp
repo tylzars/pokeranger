@@ -42,31 +42,31 @@ void InfoHpGaugePointObj::vfunc_08() {
     switch (mUnk_51) {
         case 0:
         case 1:
-            func_0202a148(this, mUnk_50);
+            SetObjAnim(this, mUnk_50);
             break;
         case 2:
         case 3:
         case 4:
             mUnk_52 = mUnk_52 - 1;
             if (mUnk_52 == 0) {
-                func_02029e7c(this, 0);
+                SetObjAttrBits(this, 0);
                 func_02029ee4(this, 1);
                 if (mUnk_51 == 4) {
                     mUnk_51 = 5;
                     mUnk_52 = 60;
                 } else if (mUnk_51 == 3) {
                     mUnk_51 = 1;
-                    func_0202a148(this, mUnk_50);
+                    SetObjAnim(this, mUnk_50);
                 } else {
                     mUnk_51 = 0;
-                    func_0202a148(this, mUnk_50);
+                    SetObjAnim(this, mUnk_50);
                 }
             } else {
                 if (mUnk_52 >= 10) {
                     mUnk_4c = mUnk_4c - 0x200;
                     if (mUnk_4c < 0x800) {
                         mUnk_4c = 0x800;
-                        func_0202a148(this, 2);
+                        SetObjAnim(this, 2);
                     }
                 } else {
                     mUnk_4c = mUnk_4c + 0x200;
@@ -74,23 +74,23 @@ void InfoHpGaugePointObj::vfunc_08() {
                         mUnk_4c = 0x1000;
                     }
                     if (mUnk_51 == 4) {
-                        func_0202a148(this, 4);
+                        SetObjAnim(this, 4);
                     } else {
-                        func_0202a148(this, mUnk_50);
+                        SetObjAnim(this, mUnk_50);
                     }
                 }
                 __clear(b, 16);
                 b[0] = mUnk_4c;
                 b[3] = mUnk_4c;
-                func_02029640(this);
-                func_0202967c(this, b);
+                FreeObjMatrix(this);
+                SetObjMatrix(this, b);
             }
             break;
         case 5:
             mUnk_52 = mUnk_52 - 1;
             if (mUnk_52 == 0) {
                 mUnk_51 = 0;
-                func_0202a148(this, mUnk_50);
+                SetObjAnim(this, mUnk_50);
             }
             break;
     }
@@ -98,8 +98,8 @@ void InfoHpGaugePointObj::vfunc_08() {
 
 void func_020639a0(InfoHpGaugePointObj *a, int b, int c) {
     if (a->mUnk_51 == 3) {
-        if (func_0202a140(a) != 2) {
-            func_0202a148(a, 1);
+        if (GetObjAnim(a) != 2) {
+            SetObjAnim(a, 1);
         }
         if (b != 0) {
             a->mUnk_51 = 4;
@@ -118,9 +118,9 @@ void func_020639a0(InfoHpGaugePointObj *a, int b, int c) {
                 a->mUnk_51 = 2;
             }
             a->mUnk_4c = 0x1000;
-            func_02029e7c(a, 0x100);
+            SetObjAttrBits(a, 0x100);
             func_02029ee4(a, 0);
-            func_0202a148(a, 4);
+            SetObjAnim(a, 4);
         }
     }
     a->mUnk_50 = 1;
@@ -129,8 +129,8 @@ void func_020639a0(InfoHpGaugePointObj *a, int b, int c) {
 void func_02063924(InfoHpGaugePointObj *a, int b, int c) {
     u8 s = a->mUnk_51;
     if (s == 2 || s == 4) {
-        if (func_0202a140(a) != 2) {
-            func_0202a148(a, b);
+        if (GetObjAnim(a) != 2) {
+            SetObjAnim(a, b);
         }
         a->mUnk_51 = 3;
     } else if (s == 0 || s == 5) {
@@ -140,7 +140,7 @@ void func_02063924(InfoHpGaugePointObj *a, int b, int c) {
             a->mUnk_52 = 20;
             a->mUnk_51 = 3;
             a->mUnk_4c = 0x1000;
-            func_02029e7c(a, 0x100);
+            SetObjAttrBits(a, 0x100);
             func_02029ee4(a, 0);
         }
     }
@@ -251,40 +251,40 @@ void func_02063384(Unk02063384 *a) {
     if (a->mUnk_058 == 0) {
         return;
     }
-    func_02029f10(a->mUnk_058, x + 26, y + 19);
+    SetObjPosition(a->mUnk_058, x + 26, y + 19);
     y2 = y + 21;
     x2 = (Unk02063384A) x;
     x2 = (Unk02063384A) (x2 + 20);
-    func_02029f10(a->mUnk_05c, x2, y2);
-    func_02029f10(a->mUnk_070, x2, y2);
-    if (func_0202a140(a->mUnk_060[0]) != 1) {
+    SetObjPosition(a->mUnk_05c, x2, y2);
+    SetObjPosition(a->mUnk_070, x2, y2);
+    if (GetObjAnim(a->mUnk_060[0]) != 1) {
         i = 0;
         y3 = (Unk02063384A) y;
         y3 = (Unk02063384A) (y3 + 17);
         for (; i < 2; i++) {
-            func_02029f10(a->mUnk_060[i], x + (i * 10 + 15), y3);
+            SetObjPosition(a->mUnk_060[i], x + (i * 10 + 15), y3);
         }
     } else {
         i = 0;
         w3 = (Unk02063384A) y;
         w3 = (Unk02063384A) (w3 + 17);
         for (; i < 2; i++) {
-            func_02029f10(a->mUnk_060[i], x + (i * 36 - 16), w3);
+            SetObjPosition(a->mUnk_060[i], x + (i * 36 - 16), w3);
         }
     }
-    if (func_0202a140(a->mUnk_068[0]) != 11) {
+    if (GetObjAnim(a->mUnk_068[0]) != 11) {
         i = 0;
         y4 = (Unk02063384A) y;
         y4 = (Unk02063384A) (y4 + 31);
         for (; i < 2; i++) {
-            func_02029f10(a->mUnk_068[i], x + (i * 6 + 20), y4);
+            SetObjPosition(a->mUnk_068[i], x + (i * 6 + 20), y4);
         }
     } else {
         i = 0;
         w4 = (Unk02063384A) y;
         w4 = (Unk02063384A) (w4 + 31);
         for (; i < 2; i++) {
-            func_02029f10(a->mUnk_068[i], x + (i * 40 - 16), w4);
+            SetObjPosition(a->mUnk_068[i], x + (i * 40 - 16), w4);
         }
     }
     i = 0;
@@ -292,17 +292,17 @@ void func_02063384(Unk02063384 *a) {
     y5 = (Unk02063384A) (y5 + 10);
     for (; i < 15; i++) {
         x5 = (Unk02063384A) (x + (i * 12 + 50));
-        func_02029f10(a->mUnk_074[i], x5, y5);
-        func_02029f10(a->mUnk_0b0[i], x5, y5);
+        SetObjPosition(a->mUnk_074[i], x5, y5);
+        SetObjPosition(a->mUnk_0b0[i], x5, y5);
     }
     i = 0;
     y6 = (Unk02063384A) y;
     y6 = (Unk02063384A) (y6 + 28);
     for (; i < 5; i++) {
         if (a->mUnk_109 & (1 << i)) {
-            func_02029f10(a->mUnk_0ec[i], x + (i * 36 + 57), y + 28 + a->mUnk_12c);
+            SetObjPosition(a->mUnk_0ec[i], x + (i * 36 + 57), y + 28 + a->mUnk_12c);
         } else {
-            func_02029f10(a->mUnk_0ec[i], x + (i * 36 + 57), y6);
+            SetObjPosition(a->mUnk_0ec[i], x + (i * 36 + 57), y6);
         }
     }
 }
@@ -312,33 +312,33 @@ void func_02063260(Unk02063384 *a) {
     if (a->mUnk_058 == 0) {
         return;
     }
-    func_02029f10(a->mUnk_058, -10, -17);
-    func_02029f10(a->mUnk_05c, -16, -15);
-    func_02029f10(a->mUnk_070, -16, -16);
-    if (func_0202a140(a->mUnk_060[0]) != 1) {
+    SetObjPosition(a->mUnk_058, -10, -17);
+    SetObjPosition(a->mUnk_05c, -16, -15);
+    SetObjPosition(a->mUnk_070, -16, -16);
+    if (GetObjAnim(a->mUnk_060[0]) != 1) {
         for (i = 0; i < 2; i++) {
-            func_02029f10(a->mUnk_060[i], i * 10 - 21, -19);
+            SetObjPosition(a->mUnk_060[i], i * 10 - 21, -19);
         }
     } else {
         for (i = 0; i < 2; i++) {
-            func_02029f10(a->mUnk_060[i], i * 36 - 52, -19);
+            SetObjPosition(a->mUnk_060[i], i * 36 - 52, -19);
         }
     }
-    if (func_0202a140(a->mUnk_068[0]) != 11) {
+    if (GetObjAnim(a->mUnk_068[0]) != 11) {
         for (i = 0; i < 2; i++) {
-            func_02029f10(a->mUnk_068[i], i * 6 - 16, -5);
+            SetObjPosition(a->mUnk_068[i], i * 6 - 16, -5);
         }
     } else {
         for (i = 0; i < 2; i++) {
-            func_02029f10(a->mUnk_068[i], i * 40 - 52, -5);
+            SetObjPosition(a->mUnk_068[i], i * 40 - 52, -5);
         }
     }
     for (i = 0; i < 15; i++) {
-        func_02029f10(a->mUnk_074[i], i * 12 + 14, -26);
-        func_02029f10(a->mUnk_0b0[i], i * 12 + 14, -26);
+        SetObjPosition(a->mUnk_074[i], i * 12 + 14, -26);
+        SetObjPosition(a->mUnk_0b0[i], i * 12 + 14, -26);
     }
     for (i = 0; i < 5; i++) {
-        func_02029f10(a->mUnk_0ec[i], i * 36 + 21, -8);
+        SetObjPosition(a->mUnk_0ec[i], i * 36 + 21, -8);
     }
 }
 
@@ -375,78 +375,78 @@ void func_02062ea0(Unk02063384 *a) {
     u32 i;
     if (a->mUnk_0b0[0] == 0) {
         a->mUnk_0b0[0] = new InfoHpGaugeObj(0);
-        func_0202a088(a->mUnk_0b0[0], a->mUnk_038, 1, 1);
-        func_02029f10(a->mUnk_0b0[0], 50, 10);
-        func_0202a148(a->mUnk_0b0[0], data_020e7d3c[0]);
+        SetObjDesc(a->mUnk_0b0[0], a->mUnk_038, 1, 1);
+        SetObjPosition(a->mUnk_0b0[0], 50, 10);
+        SetObjAnim(a->mUnk_0b0[0], data_020e7d3c[0]);
         func_02029ee4(a->mUnk_0b0[0], 1);
         for (i = 1; i < 15; i++) {
             a->mUnk_0b0[i] = new InfoHpGaugeObj(*a->mUnk_0b0[0]);
-            func_02029f10(a->mUnk_0b0[i], i * 12 + 50, 10);
-            func_0202a148(a->mUnk_0b0[i], data_020e7d3c[i]);
+            SetObjPosition(a->mUnk_0b0[i], i * 12 + 50, 10);
+            SetObjAnim(a->mUnk_0b0[i], data_020e7d3c[i]);
             func_02029ee4(a->mUnk_0b0[i], 1);
         }
         if (a->mUnk_058 == 0) {
             a->mUnk_058 = new InfoHpGaugeObj(*a->mUnk_0b0[0]);
-            func_02029f10(a->mUnk_058, 26, 19);
-            func_0202a148(a->mUnk_058, 0);
+            SetObjPosition(a->mUnk_058, 26, 19);
+            SetObjAnim(a->mUnk_058, 0);
             func_02029ee4(a->mUnk_058, 1);
         }
     }
     if (a->mUnk_05c == 0) {
         a->mUnk_05c = new InfoHpGaugeObj(0);
-        func_0202a088(a->mUnk_05c, a->mUnk_03c, 1, 1);
-        func_02029f10(a->mUnk_05c, 20, 21);
-        func_0202a148(a->mUnk_05c, 0);
+        SetObjDesc(a->mUnk_05c, a->mUnk_03c, 1, 1);
+        SetObjPosition(a->mUnk_05c, 20, 21);
+        SetObjAnim(a->mUnk_05c, 0);
         func_02029ee4(a->mUnk_05c, 1);
     }
     if (a->mUnk_060[0] == 0) {
         for (i = 0; i < 2; i++) {
             a->mUnk_060[i] = new InfoHpGaugeObj(*a->mUnk_05c);
-            func_02029f10(a->mUnk_060[i], i * 10 + 15, 17);
-            func_0202a148(a->mUnk_060[i], 1);
+            SetObjPosition(a->mUnk_060[i], i * 10 + 15, 17);
+            SetObjAnim(a->mUnk_060[i], 1);
             func_02029ee4(a->mUnk_060[i], 1);
         }
         for (i = 0; i < 2; i++) {
             a->mUnk_068[i] = new InfoHpGaugeObj(*a->mUnk_05c);
-            func_02029f10(a->mUnk_068[i], i * 6 + 20, 31);
-            func_0202a148(a->mUnk_068[i], 11);
+            SetObjPosition(a->mUnk_068[i], i * 6 + 20, 31);
+            SetObjAnim(a->mUnk_068[i], 11);
             func_02029ee4(a->mUnk_068[i], 1);
         }
     }
     if (a->mUnk_074[0] == 0) {
         a->mUnk_074[0] = new InfoHpGaugePointObj(0);
-        func_0202a088(a->mUnk_074[0], (s32) a->mUnk_040, 3, 1);
-        func_02029f10(a->mUnk_074[0], 50, 10);
+        SetObjDesc(a->mUnk_074[0], (s32) a->mUnk_040, 3, 1);
+        SetObjPosition(a->mUnk_074[0], 50, 10);
         func_02029ee4(a->mUnk_074[0], 1);
         for (i = 1; i < 15; i++) {
             if (a->mUnk_074[i] == 0) {
                 a->mUnk_074[i] = new InfoHpGaugePointObj(*a->mUnk_074[0]);
             }
-            func_02029f10(a->mUnk_074[i], i * 12 + 50, 10);
-            func_0202a148(a->mUnk_074[i], 1);
+            SetObjPosition(a->mUnk_074[i], i * 12 + 50, 10);
+            SetObjAnim(a->mUnk_074[i], 1);
             func_02029ee4(a->mUnk_074[i], 1);
         }
     }
     if (a->mUnk_0ec[0] == 0) {
         a->mUnk_0ec[0] = new InfoHpGaugeObj(0x800);
-        func_0202a088(a->mUnk_0ec[0], (s32) a->mUnk_044, 4, 1);
-        func_02029f10(a->mUnk_0ec[0], 57, 28);
+        SetObjDesc(a->mUnk_0ec[0], (s32) a->mUnk_044, 4, 1);
+        SetObjPosition(a->mUnk_0ec[0], 57, 28);
         func_02029ee4(a->mUnk_0ec[0], 1);
-        func_02029f5c(a->mUnk_0ec[0], 1);
+        SetObjParked(a->mUnk_0ec[0], 1);
     }
     for (i = 1; i < 5; i++) {
         if (a->mUnk_0ec[i] == 0) {
             a->mUnk_0ec[i] = new InfoHpGaugeObj(*a->mUnk_0ec[0]);
         }
-        func_02029f10(a->mUnk_0ec[i], i * 36 + 57, 28);
-        func_0202a148(a->mUnk_0ec[i], i);
+        SetObjPosition(a->mUnk_0ec[i], i * 36 + 57, 28);
+        SetObjAnim(a->mUnk_0ec[i], i);
         func_02029ee4(a->mUnk_0ec[i], 1);
     }
     if (a->mUnk_070 == 0) {
         a->mUnk_070 = new InfoHpGaugeObj(*a->mUnk_0b0[0]);
-        func_02029f10(a->mUnk_070, 20, 21);
-        func_0202a148(a->mUnk_070, 5);
-        func_02029f5c(a->mUnk_070, 1);
+        SetObjPosition(a->mUnk_070, 20, 21);
+        SetObjAnim(a->mUnk_070, 5);
+        SetObjParked(a->mUnk_070, 1);
     }
     d = c.v;
     ExchangeWord(&data_020f1864->mCurrentHeap, &d);
@@ -499,8 +499,8 @@ void func_02062d9c(Unk02063384 *a) {
 
 void func_02062d74(Unk02063384 *a, s32 *b, s32 *c) {
     if (a->mUnk_05c != 0) {
-        *b = func_02029ef4(a->mUnk_05c);
-        *c = func_02029eec(a->mUnk_05c);
+        *b = GetObjX(a->mUnk_05c);
+        *c = GetObjY(a->mUnk_05c);
     } else {
         *b = 20;
         *c = 21;
@@ -529,7 +529,7 @@ void func_020629d0(Unk02063384 *a) {
     s32 k;
 
     if (a->mUnk_058 != 0) {
-        e = func_02029e68(a->mUnk_058);
+        e = IsObjParked(a->mUnk_058);
     }
     for (i = 0; i < 5; i++) {
         if (a->mUnk_112[i] != 0) {
@@ -671,7 +671,7 @@ void func_02062970(Unk02063384 *a, s32 b, s32 c) {
     s32 d = 1;
 
     if (a->mUnk_058 != 0) {
-        d = func_02029e68(a->mUnk_058);
+        d = IsObjParked(a->mUnk_058);
     }
     func_02062958(a, b);
     func_02062940(a, c);
@@ -737,7 +737,7 @@ void func_020628b8(Unk02063384 *a, s32 b) {
     a->mUnk_112[b] = 120;
     for (i = 0; i < 5; i++) {
         if (a->mUnk_0ec[i] != 0) {
-            func_02029f5c(a->mUnk_0ec[i], 1);
+            SetObjParked(a->mUnk_0ec[i], 1);
         }
     }
 }
@@ -776,23 +776,23 @@ void func_020627e0(Unk02063384 *a, s32 b) {
 void func_02062718(Unk02063384 *a, s32 b) {
     u32 c;
     if (a->mUnk_058 != 0) {
-        func_02029f5c(a->mUnk_058, b);
-        func_02029f5c(a->mUnk_05c, b);
+        SetObjParked(a->mUnk_058, b);
+        SetObjParked(a->mUnk_05c, b);
         if (b != 0) {
             for (c = 0; c < 2; c++) {
-                func_02029f5c(a->mUnk_060[c], 1);
+                SetObjParked(a->mUnk_060[c], 1);
             }
             for (c = 0; c < 2; c++) {
-                func_02029f5c(a->mUnk_068[c], 1);
+                SetObjParked(a->mUnk_068[c], 1);
             }
             for (c = 0; c < 15; c++) {
-                func_02029f5c(a->mUnk_0b0[c], 1);
-                func_02029f5c(a->mUnk_074[c], 1);
+                SetObjParked(a->mUnk_0b0[c], 1);
+                SetObjParked(a->mUnk_074[c], 1);
             }
             for (c = 0; c < 5; c++) {
-                func_02029f5c(a->mUnk_0ec[c], 1);
+                SetObjParked(a->mUnk_0ec[c], 1);
             }
-            func_02029f5c(a->mUnk_070, 1);
+            SetObjParked(a->mUnk_070, 1);
         } else {
             func_020625b0(a, (u16) a->mUnk_100, (u16) a->mUnk_100, 0);
             func_020623e4(a, (u16) a->mUnk_100, 1);
@@ -804,7 +804,7 @@ void func_02062718(Unk02063384 *a, s32 b) {
 
 s32 func_02062700(Unk02063384 *a) {
     if (a->mUnk_058 != 0) {
-        return func_02029e68(a->mUnk_058);
+        return IsObjParked(a->mUnk_058);
     }
     return 1;
 }
@@ -845,8 +845,8 @@ void func_020625b0(Unk02063384 *a, u32 b, u32 c, s32 d) {
     i = 0;
     g = f - 1;
     for (; i < n; i++) {
-        func_02029f5c(a->mUnk_0b0[i], z0);
-        func_02029f5c(a->mUnk_074[i], z1);
+        SetObjParked(a->mUnk_0b0[i], z0);
+        SetObjParked(a->mUnk_074[i], z1);
         if (i >= f) {
             func_020639a0(a->mUnk_074[i], a->mUnk_14f, d);
         } else if (i == g) {
@@ -856,11 +856,11 @@ void func_020625b0(Unk02063384 *a, u32 b, u32 c, s32 d) {
         }
     }
     for (; i < 15; i++) {
-        func_02029f5c(a->mUnk_0b0[i], 1);
-        func_02029f5c(a->mUnk_074[i], 1);
+        SetObjParked(a->mUnk_0b0[i], 1);
+        SetObjParked(a->mUnk_074[i], 1);
     }
-    func_0202a148(a->mUnk_060[0], (s32) c / 10 + 1);
-    func_0202a148(a->mUnk_060[1], (s32) c % 10 + 1);
+    SetObjAnim(a->mUnk_060[0], (s32) c / 10 + 1);
+    SetObjAnim(a->mUnk_060[1], (s32) c % 10 + 1);
 }
 
 void func_020623e4(Unk02063384 *a, s32 b, s32 c) {
@@ -902,12 +902,12 @@ void func_020623e4(Unk02063384 *a, s32 b, s32 c) {
         e = f + 18;
     }
     if (c != 0) {
-        QueueCallThreeArgs(gCallQueue, 55, d, a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 50, 14);
-        QueueCallThreeArgs(gCallQueue, 55, e, a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 18, 14);
+        QueueCallThreeArgs(gCallQueue, 55, d, a->mUnk_074[0]->mPaletteVram->mEntry->mBlock->mStart + 50, 14);
+        QueueCallThreeArgs(gCallQueue, 55, e, a->mUnk_074[0]->mPaletteVram->mEntry->mBlock->mStart + 18, 14);
         QueueCallThreeArgs(gCallQueue, 55, a->mUnk_040->mUnk_0c->mUnk_00 + 162,
-                           a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 34, 14);
+                           a->mUnk_074[0]->mPaletteVram->mEntry->mBlock->mStart + 34, 14);
         QueueCallThreeArgs(gCallQueue, 55, a->mUnk_040->mUnk_0c->mUnk_00 + 242,
-                           a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 66, 14);
+                           a->mUnk_074[0]->mPaletteVram->mEntry->mBlock->mStart + 66, 14);
     }
     if (a->mUnk_14f != 0) {
         a->mUnk_14b = 0;
@@ -943,7 +943,7 @@ void func_020623e4(Unk02063384 *a, s32 b, s32 c) {
         a->mUnk_14b++;
     }
     if (c != 0) {
-        QueueCallThreeArgs(gCallQueue, 55, d, a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 2, 14);
+        QueueCallThreeArgs(gCallQueue, 55, d, a->mUnk_074[0]->mPaletteVram->mEntry->mBlock->mStart + 2, 14);
     }
 }
 
@@ -980,7 +980,7 @@ void func_02062280(Unk02063384 *a, u16 b) {
     Unk02062280A n;
     s32 c = a->mUnk_110 / 10 + 1;
     s32 d = a->mUnk_044->mUnk_0c->mUnk_00;
-    e = (Unk02062280A) a->mUnk_0ec[0]->mUnk_24->mEntry->mBlock->mStart;
+    e = (Unk02062280A) a->mUnk_0ec[0]->mPaletteVram->mEntry->mBlock->mStart;
     s32 i = a->mUnk_10c - 1;
     g = (Unk02062280A) (c * 2);
     h = (Unk02062280A) d;
@@ -992,28 +992,28 @@ void func_02062280(Unk02063384 *a, u16 b) {
 
     for (; i >= 0; i--) {
         j = i * 4;
-        func_02029f5c(a->mUnk_0ec[i], 0);
+        SetObjParked(a->mUnk_0ec[i], 0);
         if ((a->mUnk_108 & (1 << i)) != 0) {
-            func_0202a148(a->mUnk_0ec[i], (data_020e7d60 + j)[3]);
+            SetObjAnim(a->mUnk_0ec[i], (data_020e7d60 + j)[3]);
         } else if (i < b) {
-            func_0202a148(a->mUnk_0ec[i], (data_020e7d60 + j)[1]);
+            SetObjAnim(a->mUnk_0ec[i], (data_020e7d60 + j)[1]);
         } else if (i == b) {
             QueueCallThreeArgs(gCallQueue, 55, h, e, g);
             QueueCallThreeArgs(gCallQueue, 55, n, m, k);
-            func_0202a148(a->mUnk_0ec[i], data_020e7d60[j]);
+            SetObjAnim(a->mUnk_0ec[i], data_020e7d60[j]);
         } else {
-            func_0202a148(a->mUnk_0ec[i], (data_020e7d60 + j)[2]);
+            SetObjAnim(a->mUnk_0ec[i], (data_020e7d60 + j)[2]);
         }
     }
     for (; i >= 0; i--) {
-        func_02029f5c(a->mUnk_0ec[i], 0);
+        SetObjParked(a->mUnk_0ec[i], 0);
     }
 }
 
 void func_02062244(Unk02063384 *a) {
     a->mUnk_106 = a->mUnk_104;
-    func_0202a148(a->mUnk_068[0], a->mUnk_104 / 10 + 11);
-    func_0202a148(a->mUnk_068[1], a->mUnk_104 % 10 + 11);
+    SetObjAnim(a->mUnk_068[0], a->mUnk_104 / 10 + 11);
+    SetObjAnim(a->mUnk_068[1], a->mUnk_104 % 10 + 11);
 }
 
 inline InfoHpGaugeObj::~InfoHpGaugeObj() {}
@@ -1022,9 +1022,9 @@ void func_02062218(Unk02063384 *a, s32 b) {
     a->mUnk_14c = b;
     if (a->mUnk_070 != 0) {
         if (a->mUnk_14c != 0) {
-            func_02029f5c(a->mUnk_070, 0);
+            SetObjParked(a->mUnk_070, 0);
         } else {
-            func_02029f5c(a->mUnk_070, 1);
+            SetObjParked(a->mUnk_070, 1);
         }
     }
 }

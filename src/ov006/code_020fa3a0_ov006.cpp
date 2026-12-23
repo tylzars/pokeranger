@@ -216,8 +216,8 @@ ModeLetter::ModeLetter() {
     if (IsLetterFileOpen(&textureFile) != 0) {
         FS_CloseFile(&textureFile);
     }
-    func_020202dc(this, LETTER_FADE_FRAMES);
-    func_02020294(this, LETTER_FADE_FRAMES);
+    FadeInMainScreen(this, LETTER_FADE_FRAMES);
+    FadeInSubScreen(this, LETTER_FADE_FRAMES);
     SetIntrHandler(1, ModeLetterVBlank);
     VBlankIntrWait();
     GX_DispOn();
@@ -258,12 +258,12 @@ FactoryBase *ModeLetter::func_v118() {
     }
     if ((oldFrames == 0 && mLetterFrames != 0) ||
         (oldFrames <= LETTER_PICTURE_FRAME && mLetterFrames > LETTER_PICTURE_FRAME)) {
-        func_020202dc(this, LETTER_FADE_FRAMES);
-        func_02020294(this, LETTER_FADE_FRAMES);
+        FadeInMainScreen(this, LETTER_FADE_FRAMES);
+        FadeInSubScreen(this, LETTER_FADE_FRAMES);
     } else if ((oldFrames <= LETTER_FADE_OUT_FRAME && mLetterFrames > LETTER_FADE_OUT_FRAME) ||
                (oldFrames <= LETTER_INTRO_FADE_FRAME && mLetterFrames > LETTER_INTRO_FADE_FRAME)) {
-        func_02020214(this, LETTER_FADE_FRAMES);
-        func_020201f0(this, LETTER_FADE_FRAMES);
+        StartMainFadeToBlack(this, LETTER_FADE_FRAMES);
+        StartSubFadeToBlack(this, LETTER_FADE_FRAMES);
     }
     if (mLetterFrames >= LETTER_SCROLL_FRAME) {
         u32 textHeight = mLineCount * 24 + 0xc0;

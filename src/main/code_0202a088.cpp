@@ -6,12 +6,12 @@
 
 #pragma thumb off
 
-void func_0202a088(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
+void SetObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
     Obj **head;
 
-    if (obj->mUnk_1c == 0) {
-        func_0202a938(obj);
-        if (obj->mUnk_28 & 0x800) {
+    if (obj->mDesc == 0) {
+        UnlinkObj(obj);
+        if (obj->mFlags & OBJ_FLAG_LINK_AT_TAIL) {
             head = GetObjHead(obj);
             LinkObjAtTail(obj, head, GetObjTail(obj));
         } else {
@@ -19,7 +19,7 @@ void func_0202a088(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
             LinkObjAtHead(obj, head, GetObjTail(obj));
         }
     }
-    if (obj->mUnk_28 & 0x20) {
+    if (obj->mFlags & OBJ_FLAG_SUB_SCREEN) {
         SetSubObjDesc(obj, desc, paletteCount, upload);
     } else {
         SetMainObjDesc(obj, desc, paletteCount, upload);

@@ -68,7 +68,7 @@
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    data_020f3988 = NULL;
+    gBgMgr = NULL;
 }
 
 static Unk020fce18 gDictionaryFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
@@ -497,16 +497,16 @@ void ModeDictionary::LoadListObjs() {
     }
     if (mUnreadMarks[0] == NULL) {
         mUnreadMarks[0] = new Obj(0);
-        func_0202a088(mUnreadMarks[0], (s32) mUnreadMarkDesc, 1, 1);
-        func_02029f10(mUnreadMarks[0], markX, 49);
-        func_0202a148(mUnreadMarks[0], 0);
+        SetObjDesc(mUnreadMarks[0], (s32) mUnreadMarkDesc, 1, 1);
+        SetObjPosition(mUnreadMarks[0], markX, 49);
+        SetObjAnim(mUnreadMarks[0], 0);
         func_02029ee4(mUnreadMarks[0], 2);
-        func_02029f5c(mUnreadMarks[0], TRUE);
+        SetObjParked(mUnreadMarks[0], TRUE);
     }
     for (i = 1; i < DICTIONARY_ROW_COUNT; i++) {
         if (mUnreadMarks[i] == NULL) {
             mUnreadMarks[i] = new Obj(*mUnreadMarks[0]);
-            func_02029f10(mUnreadMarks[i], markX, i * 30 + 49);
+            SetObjPosition(mUnreadMarks[i], markX, i * 30 + 49);
         }
     }
     if (mBackButtonFile == NULL) {
@@ -549,11 +549,11 @@ void ModeDictionary::LoadZitenObjs() {
     }
     if (mZitenFrameObj == NULL) {
         mZitenFrameObj = new Obj(32);
-        func_0202a088(mZitenFrameObj, (s32) mZitenFrameDesc, 1, 1);
-        func_02029f10(mZitenFrameObj, 0x80, 0x60);
-        func_0202a148(mZitenFrameObj, 0);
+        SetObjDesc(mZitenFrameObj, (s32) mZitenFrameDesc, 1, 1);
+        SetObjPosition(mZitenFrameObj, 0x80, 0x60);
+        SetObjAnim(mZitenFrameObj, 0);
         func_02029ee4(mZitenFrameObj, 0);
-        func_02029f5c(mZitenFrameObj, TRUE);
+        SetObjParked(mZitenFrameObj, TRUE);
     }
     if (mZitenICNFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/ziten_ICN.dat");
@@ -565,11 +565,11 @@ void ModeDictionary::LoadZitenObjs() {
     }
     if (mZitenICNObj == NULL) {
         mZitenICNObj = new Obj(96);
-        func_0202a088(mZitenICNObj, (s32) mZitenICNDesc, 1, 1);
-        func_02029f10(mZitenICNObj, 0x80, 0x60);
-        func_0202a148(mZitenICNObj, 0);
+        SetObjDesc(mZitenICNObj, (s32) mZitenICNDesc, 1, 1);
+        SetObjPosition(mZitenICNObj, 0x80, 0x60);
+        SetObjAnim(mZitenICNObj, 0);
         func_02029ee4(mZitenICNObj, 0);
-        func_02029f5c(mZitenICNObj, TRUE);
+        SetObjParked(mZitenICNObj, TRUE);
     }
     if (IsFontOrIconFileOpen(&file) != 0) {
         FS_CloseFile(&file);
@@ -764,7 +764,7 @@ void ModeDictionary::PrintBackLabel() {
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 18, 0xd80002));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
-                      mBackButton->mUnk_20->mBlock->mStart + 0x400, mTextPrinter.mPixelsSize);
+                      mBackButton->mCharsVram->mBlock->mStart + 0x400, mTextPrinter.mPixelsSize);
 }
 
 void ModeDictionary::PrintRowName(s32 row, u16 *name) {
@@ -786,9 +786,9 @@ void ModeDictionary::PrintRowName(s32 row, u16 *name) {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     if (row != 0) {
         offset = (row * 46 + 88) * 32;
-        dest = offset + mRowButtons[0]->mUnk_20->mBlock->mStart;
+        dest = offset + mRowButtons[0]->mCharsVram->mBlock->mStart;
     } else {
-        dest = mRowButtons[0]->mUnk_20->mBlock->mStart + 0x580;
+        dest = mRowButtons[0]->mCharsVram->mBlock->mStart + 0x580;
     }
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels, dest, mTextPrinter.mPixelsSize);
 }
@@ -832,11 +832,11 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                 button = (rowButton + i) % DICTIONARY_ROW_COUNT;
                 PrintRowName(button, GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIds[mScroll + i]].mNameId));
                 func_0208e020(mRowButtons[button], FALSE);
-                func_0208e140(mRowButtons[button], func_02029ef4(mRowButtons[0]), i * 30 + 49);
-                func_02029f5c(mUnreadMarks[button], func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                                  mEntryIds[mScroll + i]) == 0
-                                                        ? TRUE
-                                                        : FALSE);
+                func_0208e140(mRowButtons[button], GetObjX(mRowButtons[0]), i * 30 + 49);
+                SetObjParked(mUnreadMarks[button], func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                                 mEntryIds[mScroll + i]) == 0
+                                                       ? TRUE
+                                                       : FALSE);
             }
             if (mEntryCount > DICTIONARY_ROW_COUNT) {
                 func_0208dc04(&mScrollBar, mEntryCount - DICTIONARY_ROW_COUNT, mScroll);
@@ -847,13 +847,13 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             SetupListPage();
             LoadSubBgByIndex(mParamTable->mSubBgIndex);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
-            func_020202dc(this, 10);
-            func_02020294(this, 10);
+            FadeInMainScreen(this, 10);
+            FadeInSubScreen(this, 10);
             mStep = DICTIONARY_STEP_FADE_IN;
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (func_02020278(this) != 0) {
-                if (func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -886,34 +886,34 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 PrintRowName(rowButton, GetKindText(gMessageTextMgr, 18,
                                                                     mParamTable[mEntryIds[mScroll + i]].mNameId));
                                 func_0208e020(mRowButtons[rowButton], FALSE);
-                                func_0208e140(mRowButtons[rowButton], func_02029ef4(mRowButtons[0]), i * 30 + 49);
-                                func_0208e468(mRowButtons[rowButton], func_02029ef4(mRowButtons[i]), (i - 1) * 30 + 49,
-                                              0, 10);
-                                func_02029f5c(mUnreadMarks[rowButton],
-                                              func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                            mEntryIds[mScroll + i]) == 0
-                                                  ? TRUE
-                                                  : FALSE);
+                                func_0208e140(mRowButtons[rowButton], GetObjX(mRowButtons[0]), i * 30 + 49);
+                                func_0208e468(mRowButtons[rowButton], GetObjX(mRowButtons[i]), (i - 1) * 30 + 49, 0,
+                                              10);
+                                SetObjParked(mUnreadMarks[rowButton],
+                                             func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                           mEntryIds[mScroll + i]) == 0
+                                                 ? TRUE
+                                                 : FALSE);
                             }
                         } else {
                             PrintRowName(button, GetKindText(gMessageTextMgr, 18,
                                                              mParamTable[mEntryIds[oldScroll + 5]].mNameId));
-                            func_02029f5c(mUnreadMarks[button],
-                                          func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                        mEntryIds[mScroll + 5]) == 0);
-                            coord = func_02029ef4(mRowButtons[0]);
+                            SetObjParked(mUnreadMarks[button],
+                                         func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                       mEntryIds[mScroll + 5]) == 0);
+                            coord = GetObjX(mRowButtons[0]);
                             func_0208e140(mRowButtons[button], (s16) coord, 199);
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
-                                coord = func_02029ef4(mRowButtons[i]);
+                                coord = GetObjX(mRowButtons[i]);
                                 func_0208e468(mRowButtons[rowButton], coord, (i - 1) * 30 + 49, 0, 10);
                                 func_0208e020(mRowButtons[rowButton], FALSE);
                                 if (button != rowButton) {
-                                    func_02029f5c(mUnreadMarks[rowButton],
-                                                  func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                                mEntryIds[mScroll + i]) == 0
-                                                      ? TRUE
-                                                      : FALSE);
+                                    SetObjParked(mUnreadMarks[rowButton],
+                                                 func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                               mEntryIds[mScroll + i]) == 0
+                                                     ? TRUE
+                                                     : FALSE);
                                 }
                             }
                         }
@@ -926,37 +926,36 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 PrintRowName(rowButton, GetKindText(gMessageTextMgr, 18,
                                                                     mParamTable[mEntryIds[mScroll + i]].mNameId));
                                 func_0208e020(mRowButtons[rowButton], FALSE);
-                                func_0208e140(mRowButtons[rowButton], func_02029ef4(mRowButtons[0]), (i - 1) * 30 + 49);
-                                func_0208e468(mRowButtons[rowButton], func_02029ef4(mRowButtons[i]), i * 30 + 49, 0,
-                                              10);
-                                func_02029f5c(mUnreadMarks[rowButton],
-                                              func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                            mEntryIds[mScroll + i]) == 0
-                                                  ? TRUE
-                                                  : FALSE);
+                                func_0208e140(mRowButtons[rowButton], GetObjX(mRowButtons[0]), (i - 1) * 30 + 49);
+                                func_0208e468(mRowButtons[rowButton], GetObjX(mRowButtons[i]), i * 30 + 49, 0, 10);
+                                SetObjParked(mUnreadMarks[rowButton],
+                                             func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                           mEntryIds[mScroll + i]) == 0
+                                                 ? TRUE
+                                                 : FALSE);
                             }
                         } else {
                             PrintRowName(button, GetKindText(gMessageTextMgr, 18,
                                                              mParamTable[mEntryIds[oldScroll - 1]].mNameId));
-                            coord = func_02029ef4(mRowButtons[0]);
+                            coord = GetObjX(mRowButtons[0]);
                             func_0208e140(mRowButtons[button], (s16) coord, 19);
-                            func_02029f5c(mUnreadMarks[button],
-                                          func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                        mEntryIds[mScroll - 1]) == 0
-                                              ? TRUE
-                                              : FALSE);
+                            SetObjParked(mUnreadMarks[button],
+                                         func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                       mEntryIds[mScroll - 1]) == 0
+                                             ? TRUE
+                                             : FALSE);
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
-                                coord = func_02029ef4(mRowButtons[i]);
+                                coord = GetObjX(mRowButtons[i]);
                                 func_0208e468(mRowButtons[rowButton], coord, ((i + 1) % DICTIONARY_ROW_COUNT) * 30 + 49,
                                               0, 10);
                                 func_0208e020(mRowButtons[rowButton], FALSE);
                                 if (button != rowButton) {
-                                    func_02029f5c(mUnreadMarks[rowButton],
-                                                  func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
-                                                                mEntryIds[mScroll + i]) == 0
-                                                      ? TRUE
-                                                      : FALSE);
+                                    SetObjParked(mUnreadMarks[rowButton],
+                                                 func_02019100(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0],
+                                                               mEntryIds[mScroll + i]) == 0
+                                                     ? TRUE
+                                                     : FALSE);
                                 }
                             }
                             mScroll--;
@@ -992,11 +991,11 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             }
             break;
         case DICTIONARY_STEP_TO_DETAIL:
-            if (func_02020278(this) != 0) {
-                if (func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
                     for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                         func_0208e020(mRowButtons[i], TRUE);
-                        func_02029f5c(mUnreadMarks[i], TRUE);
+                        SetObjParked(mUnreadMarks[i], TRUE);
                     }
                     mScrollBar.func_v1(TRUE);
                     SetState(mParamTable[mEntryIndex].mDetailState);
@@ -1012,16 +1011,16 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (func_02020278(this) != 0) {
-                if (func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
                     return data_020f18f8;
                 }
             }
             break;
     }
     for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
-        coord = func_02029eec(mRowButtons[i]);
-        func_02029f10(mUnreadMarks[i], func_02029ef4(mUnreadMarks[i]), coord);
+        coord = GetObjY(mRowButtons[i]);
+        SetObjPosition(mUnreadMarks[i], GetObjX(mUnreadMarks[i]), coord);
     }
     return NULL;
 }
@@ -1034,13 +1033,13 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
             PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
             SetupDetailPage();
             LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
-            func_020202dc(this, 10);
-            func_02020294(this, 10);
+            FadeInMainScreen(this, 10);
+            FadeInSubScreen(this, 10);
             mStep = DICTIONARY_STEP_FADE_IN;
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (func_02020278(this) != 0) {
-                if (func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -1060,8 +1059,8 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (func_02020278(this) != 0) {
-                if (func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
                     SetState(DICTIONARY_STATE_LIST);
                 }
             }
@@ -1078,13 +1077,13 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
             PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
             SetupDetailPage();
             LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
-            func_020202dc(this, 10);
-            func_02020294(this, 10);
+            FadeInMainScreen(this, 10);
+            FadeInSubScreen(this, 10);
             mStep = DICTIONARY_STEP_FADE_IN;
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (func_02020278(this) != 0) {
-                if (func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -1104,8 +1103,8 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (func_02020278(this) != 0) {
-                if (func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
                     SetState(DICTIONARY_STATE_LIST);
                 }
             }
@@ -1122,15 +1121,15 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
             PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
             SetupDetailPage();
             LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
-            func_020202dc(this, 10);
-            func_02020294(this, 10);
+            FadeInMainScreen(this, 10);
+            FadeInSubScreen(this, 10);
             mStep = DICTIONARY_STEP_FADE_IN;
-            func_02029f5c(mZitenFrameObj, FALSE);
-            func_02029f5c(mZitenICNObj, FALSE);
+            SetObjParked(mZitenFrameObj, FALSE);
+            SetObjParked(mZitenICNObj, FALSE);
             break;
         case DICTIONARY_STEP_FADE_IN:
-            if (func_02020278(this) != 0) {
-                if (func_0202025c(this) != 0) {
+            if (IsMainScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
                     mStep = DICTIONARY_STEP_INPUT;
                 }
             }
@@ -1150,10 +1149,10 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
-            if (func_02020278(this) != 0) {
-                if (func_0202025c(this) != 0) {
-                    func_02029f5c(mZitenFrameObj, TRUE);
-                    func_02029f5c(mZitenICNObj, TRUE);
+            if (IsMainScreenFadeDone(this) != 0) {
+                if (IsSubScreenFadeDone(this) != 0) {
+                    SetObjParked(mZitenFrameObj, TRUE);
+                    SetObjParked(mZitenICNObj, TRUE);
                     SetState(DICTIONARY_STATE_LIST);
                 }
             }

@@ -4,11 +4,11 @@
 
 #pragma thumb off
 
-void func_0202a148(void *a, int b) {
-    Obj *x = (Obj *) a;
-    SetAnim(&x->mUnk_34, (u32) x->mUnk_1c, b);
+void SetObjAnim(void *self, int anim) {
+    Obj *obj = (Obj *) self;
+    SetAnim(&obj->mAnim, (u32) obj->mDesc, anim);
 }
 
-u8 func_0202a140(Obj *obj) {
-    return obj->mUnk_34.mAnimIndex;
+u8 GetObjAnim(Obj *obj) {
+    return obj->mAnim.mAnimIndex;
 }

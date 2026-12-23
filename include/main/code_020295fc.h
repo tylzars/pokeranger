@@ -18,48 +18,72 @@ struct Unk020295fcE {
     /* 0c */ ObjDataBlock *mPalette;
 };
 
-struct Unk020295fcJ {
-    /* 00 */ u16 mUnk_00;
+struct ObjStreamPart {
+    /* 00 */ u16 mTileIndex;
     /* 02 */ u8 mUnk_02;
     /* 03 */ u8 mUnk_03;
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mPaletteByteOffset;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
+    /* 08 */ s16 mX;
+    /* 0a */ s16 mY;
 };
 
-struct Unk020295fcL {
-    /* 00 */ Unk020295fcJ *mUnk_00;
-    /* 04 */ u16 mUnk_04;
+struct ObjStreamFrame {
+    /* 00 */ ObjStreamPart *mParts;
+    /* 04 */ u16 mCount;
     /* 06 */ u8 pad_06[0x2];
 };
 
-struct Unk020295fcM {
-    /* 00 */ u32 *mUnk_00;
+struct ObjStreamTiles {
+    /* 00 */ u32 *mWords;
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unk020295fcI {
+struct ObjDescStreamView {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk020295fcL **mUnk_04;
-    /* 08 */ Unk020295fcM **mUnk_08;
+    /* 04 */ ObjStreamFrame **mFrameTable;
+// on the parked list, not updated or drawn
+#define OBJ_FLAG_PARKED 1
+// the animation does not step
+#define OBJ_FLAG_ANIM_PAUSED 8
+// tile and palette blocks may be shared with a copy
+#define OBJ_FLAG_SHARES_VRAM 0x10
+// belongs to the sub screen manager
+#define OBJ_FLAG_SUB_SCREEN 0x20
+// tiles are loaded frame by frame
+#define OBJ_FLAG_STREAM_CHARS 0x40
+// reload the current frame's tiles
+#define OBJ_FLAG_CHARS_DIRTY 0x80
+// keep the tile block when the description changes
+#define OBJ_FLAG_KEEP_CHARS_VRAM 0x100
+// keep the palette block when the description changes
+#define OBJ_FLAG_KEEP_PALETTE_VRAM 0x200
+// write a frame's parts from the last
+#define OBJ_FLAG_REVERSE_PARTS 0x400
+// join lists at the tail
+#define OBJ_FLAG_LINK_AT_TAIL 0x800
+// do not restart the animation at its end
+#define OBJ_FLAG_ANIM_ONCE 0x1000
+// parking and unparking change only the parked flag
+#define OBJ_FLAG_STAY_LINKED 0x2000
+    /* 08 */ ObjStreamTiles **mTiles;
 };
 
-struct Unk020295fcP {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+struct ObjPartAttr {
+    /* 00 */ u16 mAttr0;
+    /* 02 */ u16 mAttr1;
+    /* 04 */ u16 mAttr2;
 };
 
 struct ObjFrame {
-    /* 00 */ Unk020295fcP *mUnk_00;
-    /* 04 */ u16 mUnk_04;
+    /* 00 */ ObjPartAttr *mParts;
+    /* 04 */ u16 mCount;
     /* 06 */ u8 pad_06[0x2];
 };
 
-struct Unk020295fcN {
+struct ObjDescFrameView {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ ObjFrame **mUnk_04;
+    /* 04 */ ObjFrame **mFrameTable;
 };
 
 struct Obj {
@@ -68,28 +92,28 @@ struct Obj {
     virtual ~Obj();
     virtual void vfunc_08();
     virtual void vfunc_0c();
-    virtual void vfunc_10();
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
+    virtual void DrawObj();
+    /* 0x04 */ s32 mX;
+    /* 0x08 */ s32 mY;
     /* 0x0c */ u32 mVelocityX;
     /* 0x10 */ u32 mVelocityY;
     /* 0x14 */ u32 mAccelerationX;
     /* 0x18 */ u32 mAccelerationY;
-    /* 0x1c */ Unk020295fcE *mUnk_1c;
-    /* 0x20 */ CharsVramRef *mUnk_20;
-    /* 0x24 */ PaletteVramRef *mUnk_24;
-    /* 0x28 */ u16 mUnk_28;
+    /* 0x1c */ Unk020295fcE *mDesc;
+    /* 0x20 */ CharsVramRef *mCharsVram;
+    /* 0x24 */ PaletteVramRef *mPaletteVram;
+    /* 0x28 */ u16 mFlags;
     /* 0x2a */ signed char mUploadedCellIndex;
-    /* 0x2b */ signed char mUnk_2b;
+    /* 0x2b */ signed char mMatrixIndex;
     /* 0x2c */ signed char mUnk_2c;
-    /* 0x2d */ signed char mUnk_2d;
+    /* 0x2d */ signed char mPaletteOffset;
     /* 0x2e */ u8 mUnk_2e;
     /* 0x2f */ u8 pad_2f;
-    /* 0x30 */ s32 mUnk_30;
-    /* 0x34 */ AnimPlayer mUnk_34;
+    /* 0x30 */ s32 mAttrBits;
+    /* 0x34 */ AnimPlayer mAnim;
     /* 0x44 */ Obj *mNext;
     /* 0x48 */ Obj *mPrev;
 };
 
-void func_02029eb4(Obj *obj);
+void RewindObjAnim(Obj *obj);
 void ResetObj(Obj *obj);

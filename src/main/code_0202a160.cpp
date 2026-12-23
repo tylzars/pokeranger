@@ -8,31 +8,31 @@
 #pragma thumb off
 
 Obj::~Obj() {
-    func_02029640(this);
-    if ((mUnk_28 & 0x10) != 0) {
-        if (func_0202a3a8(this) == 0) {
-            if (mUnk_20 != 0) {
-                FreeCharsVramRef(mUnk_20);
+    FreeObjMatrix(this);
+    if ((mFlags & OBJ_FLAG_SHARES_VRAM) != 0) {
+        if (IsObjCharsShared(this) == 0) {
+            if (mCharsVram != 0) {
+                FreeCharsVramRef(mCharsVram);
             }
         }
-        if (func_0202a360(this) == 0) {
-            if (mUnk_24 != 0) {
-                FreePaletteVramRef(mUnk_24);
+        if (IsObjPaletteShared(this) == 0) {
+            if (mPaletteVram != 0) {
+                FreePaletteVramRef(mPaletteVram);
             }
         }
     } else {
-        if (mUnk_24 != 0) {
-            if (mUnk_24 != 0) {
-                FreePaletteVramRef(mUnk_24);
+        if (mPaletteVram != 0) {
+            if (mPaletteVram != 0) {
+                FreePaletteVramRef(mPaletteVram);
             }
         }
-        if (mUnk_20 != 0) {
-            if (mUnk_20 != 0) {
-                FreeCharsVramRef(mUnk_20);
+        if (mCharsVram != 0) {
+            if (mCharsVram != 0) {
+                FreeCharsVramRef(mCharsVram);
             }
         }
     }
-    func_0202a938(this);
+    UnlinkObj(this);
 }
 
 #pragma thumb on

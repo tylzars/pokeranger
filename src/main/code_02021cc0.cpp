@@ -47,8 +47,8 @@ void func_02022078(CaptureLine *a) {
         a->mUnk_dd50.x = a->mUnk_dd50.y;
     }
     a->mUnk_4c94 = 0;
-    r = func_020209b0(a);
-    t = func_020207ac(a);
+    r = CollideLineWithCharacters(a);
+    t = CollideLineWithHitAreas(a);
     if (r != 0 || t != 0) {
         func_020261d0(a);
     }

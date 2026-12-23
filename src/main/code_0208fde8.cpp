@@ -69,13 +69,13 @@ void TouchObj::vfunc_08() {
                     mUnk_61 = mUnk_61 - 1;
                 }
             }
-            func_02029f10(this, mUnk_5c + mUnk_60, mUnk_5e + mUnk_61);
+            SetObjPosition(this, mUnk_5c + mUnk_60, mUnk_5e + mUnk_61);
         }
     }
     if (mUnk_66 != 0) {
         mUnk_66 = mUnk_66 - 1;
         if (mUnk_66 == 0) {
-            mUnk_2d = mUnk_67;
+            mPaletteOffset = mUnk_67;
         }
     }
 }

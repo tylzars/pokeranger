@@ -5,6 +5,6 @@
 struct Obj;
 class ObjMgrBase;
 
-ObjMgrBase *func_0202ac08(Obj *obj);
+ObjMgrBase *GetObjMgr(Obj *obj);
 void FreeBit(u32 *usedMask, s32 bit);
 s32 AllocBit(u32 *usedMask);

@@ -2,13 +2,13 @@
 
 #pragma thumb off
 
-ObjSubMgr *data_020f1984;
+ObjSubMgr *gObjSubMgr;
 u32 gStagingWordCount;
-u32 data_020f1988[0x800];
+u32 gStagingWords[0x800];
 
 // Words for a queued load come from a ring buffer that wraps to the start when full.
-u32 *func_0202ac94(u32 count) {
-    u32 *words = data_020f1988;
+u32 *TakeStagingWords(u32 count) {
+    u32 *words = gStagingWords;
     if (gStagingWordCount + count > 0x800) {
         gStagingWordCount = 0;
     }
@@ -19,6 +19,6 @@ u32 *func_0202ac94(u32 count) {
     return start;
 }
 
-void func_0202ac88(u32 *usedMask) {
+void ClearBitMask(u32 *usedMask) {
     *usedMask = 0;
 }

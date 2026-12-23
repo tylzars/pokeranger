@@ -55,7 +55,7 @@ inline State1::State1() : mUnk_04(0), mUnk_08(0) {
     reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 1;
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xa0b4;
-    func_02020294(data_020f18c8, 30);
+    FadeInSubScreen(data_020f18c8, 30);
 }
 
 inline State2::State2() : mUnk_04(0) {
@@ -67,7 +67,7 @@ inline State2::State2() : mUnk_04(0) {
     reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x20;
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0x3c82;
-    func_02020294(data_020f18c8, 30);
+    FadeInSubScreen(data_020f18c8, 30);
 }
 
 struct Unk020fa684B {
@@ -157,8 +157,8 @@ ModeWarning::ModeWarning() {
         Unk020fa684A m(new UnkStruct_020fb6cc);
         func_ov001_020fa684_inline2(this, m.func_ov001_020fa684_inline3());
     }
-    func_020202dc(data_020f18c8, 30);
-    func_02020294(data_020f18c8, 30);
+    FadeInMainScreen(data_020f18c8, 30);
+    FadeInSubScreen(data_020f18c8, 30);
 }
 
 ModeWarning::~ModeWarning() {

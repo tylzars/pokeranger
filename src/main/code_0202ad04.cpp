@@ -2,7 +2,7 @@
 #include "main/code_0202c330.h"
 #include "registers.h"
 
-BgMgr *data_020f3988;
+BgMgr *gBgMgr;
 
 #pragma thumb off
 
@@ -11,7 +11,7 @@ BgMgrBase::BgMgrBase() {
 }
 
 BgMgr::BgMgr() {
-    data_020f3988 = this;
+    gBgMgr = this;
     RefreshBgSizes();
 }
 

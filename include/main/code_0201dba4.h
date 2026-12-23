@@ -236,7 +236,7 @@ class ObjPlttVramMainMgr;
 class ObjMainMgr;
 class ObjSubMgr;
 
-extern ObjMainMgr *data_020f197c;
+extern ObjMainMgr *gObjMainMgr;
 
 class ObjPlttVramMainMgr : public ObjPlttVramMgrBase {
 public:
@@ -273,14 +273,14 @@ public:
         mUnk_0410 = 0;
         mUnk_0414 = 0;
         InitObjCharsVramMgr(&mUnk_0418, b);
-        func_0202ac88(&mUnk_3c38);
+        ClearBitMask(&mUnk_3c38);
     }
     virtual ~ObjMgrBase() {}
     virtual void func_v2(s32 a, s32 b) = 0;
     virtual void func_v3(s32 a, s32 b) = 0;
 
     /* 0004 */ u32 mUnk_0004;
-    /* 0008 */ Unk020f1984C mUnk_0008[32];
+    /* 0008 */ ObjMatrix mUnk_0008[32];
     /* 0408 */ Obj *mUnk_0408;
     /* 040c */ Obj *mUnk_040c;
     /* 0410 */ Obj *mUnk_0410;
@@ -293,7 +293,7 @@ class ObjMainMgr : public ObjMgrBase {
 public:
     ObjMainMgr(s32 b);
     virtual ~ObjMainMgr() {
-        data_020f197c = NULL;
+        gObjMainMgr = NULL;
     }
     virtual void func_v2(s32 a, s32 b) {
         ((u8 *) &reg_G2_MOSAIC)[1] = a | (b << 4);
@@ -309,7 +309,7 @@ class ObjSubMgr : public ObjMgrBase {
 public:
     ObjSubMgr(s32 b);
     virtual ~ObjSubMgr() {
-        data_020f1984 = NULL;
+        gObjSubMgr = NULL;
     }
     virtual void func_v2(s32 a, s32 b) {
         ((u8 *) &reg_G2S_DB_MOSAIC)[1] = a | (b << 4);

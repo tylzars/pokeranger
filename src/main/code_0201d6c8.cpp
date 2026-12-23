@@ -398,12 +398,12 @@ void ModeMgr::func_0201e8d0() {
             mUnk_14608 = 0;
         }
     }
-    func_02029354(&mUnk_01360.mUnk_0000);
-    func_02029354(&mUnk_01360.mUnk_5a78);
-    func_02029328(&mUnk_01360.mUnk_0000);
-    func_02029328(&mUnk_01360.mUnk_5a78);
-    func_020292a0(&mUnk_01360.mUnk_0000);
-    func_020292a0(&mUnk_01360.mUnk_5a78);
+    UpdateAllObjs(&mUnk_01360.mUnk_0000);
+    UpdateAllObjs(&mUnk_01360.mUnk_5a78);
+    AnimateAllObjs(&mUnk_01360.mUnk_0000);
+    AnimateAllObjs(&mUnk_01360.mUnk_5a78);
+    DrawAllObjs(&mUnk_01360.mUnk_0000);
+    DrawAllObjs(&mUnk_01360.mUnk_5a78);
     func_0201ffac(this);
     func_020a5a50(&mUnk_0cf14);
     UpdateLineScrolls(&mUnk_0ceec);
@@ -1675,7 +1675,7 @@ s32 ModeBase::func_v0(s32 b, u8 c) {
 }
 
 void Obj::vfunc_0c() {
-    func_0202971c(this);
+    AdvanceObjAnim(this);
 }
 
 void Obj::vfunc_08() {}

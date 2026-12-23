@@ -72,4 +72,4 @@ public:
     /* 4c */ DispCntWord mSubDispCnt;
 };
 
-extern BgMgr *data_020f3988;
+extern BgMgr *gBgMgr;

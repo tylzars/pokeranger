@@ -8,7 +8,7 @@
 
 #pragma thumb off
 
-void func_0202a938(Obj *obj) {
+void UnlinkObj(Obj *obj) {
     Obj *other;
     Obj **list;
 
@@ -46,13 +46,13 @@ Obj::Obj(u32 a) {
     Obj **p;
     Obj **q;
 
-    mUnk_2d = 0;
-    InitAnimPlayer(&mUnk_34);
+    mPaletteOffset = 0;
+    InitAnimPlayer(&mAnim);
     ResetObj(this);
-    mUnk_28 = a;
+    mFlags = a;
     p = GetParkedObjHead(this);
     q = GetParkedObjTail(this);
-    if (mUnk_28 & 0x800) {
+    if (mFlags & OBJ_FLAG_LINK_AT_TAIL) {
         LinkObjAtTail(this, p, q);
     } else {
         LinkObjAtHead(this, p, q);
@@ -65,34 +65,34 @@ Obj::Obj(Obj &a) {
     Obj **p;
     Obj **q;
 
-    mUnk_2d = 0;
-    InitAnimPlayer(&mUnk_34);
-    mUnk_04 = a.mUnk_04;
-    mUnk_08 = a.mUnk_08;
+    mPaletteOffset = 0;
+    InitAnimPlayer(&mAnim);
+    mX = a.mX;
+    mY = a.mY;
     mVelocityX = a.mVelocityX;
     mVelocityY = a.mVelocityY;
     mAccelerationX = a.mAccelerationX;
     mAccelerationY = a.mAccelerationY;
-    mUnk_1c = a.mUnk_1c;
-    mUnk_20 = a.mUnk_20;
-    mUnk_24 = a.mUnk_24;
-    if (a.mUnk_24 != NULL || a.mUnk_20 != NULL) {
-        mUnk_28 |= 0x10;
-        a.mUnk_28 |= 0x10;
+    mDesc = a.mDesc;
+    mCharsVram = a.mCharsVram;
+    mPaletteVram = a.mPaletteVram;
+    if (a.mPaletteVram != NULL || a.mCharsVram != NULL) {
+        mFlags |= OBJ_FLAG_SHARES_VRAM;
+        a.mFlags |= OBJ_FLAG_SHARES_VRAM;
     }
-    mUnk_28 = a.mUnk_28;
+    mFlags = a.mFlags;
     mUploadedCellIndex = a.mUploadedCellIndex;
-    if (a.mUnk_2b == -1) {
-        mUnk_2b = -1;
+    if (a.mMatrixIndex == -1) {
+        mMatrixIndex = -1;
     } else {
-        ReadObjMatrix(&func_0202ac08(this)->mUnk_0008[a.mUnk_2b], t);
-        func_0202967c(this, t);
+        ReadObjMatrix(&GetObjMgr(this)->mUnk_0008[a.mMatrixIndex], t);
+        SetObjMatrix(this, t);
     }
     mUnk_2c = a.mUnk_2c;
     mUnk_2e = a.mUnk_2e;
-    mUnk_30 = a.mUnk_30;
-    mUnk_34 = a.mUnk_34;
-    c = mUnk_1c != 0 && (mUnk_28 & 1) == 0;
+    mAttrBits = a.mAttrBits;
+    mAnim = a.mAnim;
+    c = mDesc != 0 && (mFlags & OBJ_FLAG_PARKED) == 0;
     if (c) {
         p = GetObjHead(this);
         q = GetObjTail(this);
@@ -100,7 +100,7 @@ Obj::Obj(Obj &a) {
         p = GetParkedObjHead(this);
         q = GetParkedObjTail(this);
     }
-    if (mUnk_28 & 0x800) {
+    if (mFlags & OBJ_FLAG_LINK_AT_TAIL) {
         LinkObjAtTail(this, p, q);
     } else {
         LinkObjAtHead(this, p, q);

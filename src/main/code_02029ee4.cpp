@@ -2,39 +2,39 @@
 
 #pragma thumb off
 
-void func_02029f3c(Obj *obj, s32 paused) {
+void SetObjAnimPaused(Obj *obj, s32 paused) {
     if (paused != 0) {
-        obj->mUnk_28 |= 8;
+        obj->mFlags |= OBJ_FLAG_ANIM_PAUSED;
     } else {
-        obj->mUnk_28 &= ~8;
+        obj->mFlags &= ~OBJ_FLAG_ANIM_PAUSED;
     }
 }
 
-void func_02029f1c(Obj *obj, s32 reverse) {
+void SetObjReverseParts(Obj *obj, s32 reverse) {
     if (reverse != 0) {
-        obj->mUnk_28 |= 0x400;
+        obj->mFlags |= OBJ_FLAG_REVERSE_PARTS;
     } else {
-        obj->mUnk_28 &= ~0x400;
+        obj->mFlags &= ~OBJ_FLAG_REVERSE_PARTS;
     }
 }
 
-void func_02029f10(void *self, int posX, int posY) {
+void SetObjPosition(void *self, int posX, int posY) {
     Obj *obj = (Obj *) self;
-    obj->mUnk_04 = posX;
-    obj->mUnk_08 = posY;
+    obj->mX = posX;
+    obj->mY = posY;
 }
 
-void func_02029efc(Obj *obj, Vec3 *pos) {
-    obj->mUnk_04 = pos->x;
-    obj->mUnk_08 = pos->y;
+void SetObjPositionVec(Obj *obj, Vec3 *pos) {
+    obj->mX = pos->x;
+    obj->mY = pos->y;
 }
 
-s32 func_02029ef4(void *self) {
-    return ((Obj *) self)->mUnk_04;
+s32 GetObjX(void *self) {
+    return ((Obj *) self)->mX;
 }
 
-s32 func_02029eec(Obj *obj) {
-    return obj->mUnk_08;
+s32 GetObjY(Obj *obj) {
+    return obj->mY;
 }
 
 void func_02029ee4(Obj *obj, s32 value) {

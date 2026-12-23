@@ -82,7 +82,7 @@ public:
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    data_020f3988 = 0;
+    gBgMgr = 0;
 }
 
 class CommuCharCtrl::CommuChar : public Billboard {

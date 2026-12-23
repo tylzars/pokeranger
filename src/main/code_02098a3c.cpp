@@ -162,8 +162,8 @@ MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
             LoadDataFileData(&g, mUnk_54, GetFileDataSize(&f));
             mUnk_5c = GetDataFileEntry(&g, 0);
             func_0209a830(this, c, d);
-            func_02029f5c(this, 0);
-            func_0202a088(this, (s32) mUnk_5c, mUnk_58, 1);
+            SetObjParked(this, 0);
+            SetObjDesc(this, (s32) mUnk_5c, mUnk_58, 1);
             break;
         case 2:
             mUnk_58 = 1;
@@ -174,14 +174,14 @@ MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
             LoadDataFileData(&g, mUnk_54, GetFileDataSize(&f));
             mUnk_5c = GetDataFileEntry(&g, 0);
             func_0209a830(this, c - 10, d - 11);
-            func_02029f5c(this, 0);
-            func_0202a088(this, (s32) mUnk_5c, mUnk_58, 1);
+            SetObjParked(this, 0);
+            SetObjDesc(this, (s32) mUnk_5c, mUnk_58, 1);
             break;
         default:
             mUnk_58 = 4;
-            func_0202a088(this, (s32) e, mUnk_58, 1);
+            SetObjDesc(this, (s32) e, mUnk_58, 1);
             mUnk_5c = e;
-            func_0202a148(this, b - 3);
+            SetObjAnim(this, b - 3);
             func_0209a830(this, c - 10, d - 11);
             break;
     }
@@ -195,8 +195,8 @@ MessageWindowObject::MessageWindowObject(Obj &a, s32 b, s32 c, s32 d) : Obj(a) {
     mUnk_59 = 0;
     mUnk_54 = 0;
     func_0209a830(this, c - 10, d - 11);
-    func_02029f5c(this, 0);
-    func_0202a148(this, b - 3);
+    SetObjParked(this, 0);
+    SetObjAnim(this, b - 3);
     mUnk_50 = b;
 }
 
@@ -206,15 +206,15 @@ MessageWindowObject::~MessageWindowObject() {
     }
     mUnk_54 = 0;
     if (mUnk_59 != 0) {
-        func_02029de4(this);
-        func_02029d60(this);
+        FreeObjCharsVram(this);
+        FreeObjPaletteVram(this);
     }
 }
 
 void func_0209a830(Obj *a, s32 b, s32 c) {
     Vec3 v;
     SetVec(&v, b, c, 0x800);
-    func_02029efc(a, &v);
+    SetObjPositionVec(a, &v);
 }
 
 MessageWindowObject *func_0209a818(MessageWindowObject *a, s32 b) {

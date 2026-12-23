@@ -117,25 +117,25 @@ extern "C" void func_01ffb1d4(UnkStruct_020346f0 *a) {
 }
 
 extern "C" void func_01ffaf24(Obj *a, s32 b) {
-    Unk020295fcI *p;
-    Unk020295fcL *q;
-    Unk020295fcM *r;
+    ObjDescStreamView *p;
+    ObjStreamFrame *q;
+    ObjStreamTiles *r;
     u32 *buf;
     s32 n, off, i, d;
-    Unk020295fcJ *e;
+    ObjStreamPart *e;
     s32 x, y, j, k, idx;
     u32 *w;
     s32 t, m;
 
-    p = (Unk020295fcI *) a->mUnk_1c;
+    p = (ObjDescStreamView *) a->mDesc;
     buf = 0;
     n = 0;
     off = 0;
-    q = *p->mUnk_04 + b;
-    r = *p->mUnk_08;
-    d = q->mUnk_04;
+    q = *p->mFrameTable + b;
+    r = *p->mTiles;
+    d = q->mCount;
     for (i = 0; i < d; i++) {
-        e = &q->mUnk_00[i];
+        e = &q->mParts[i];
         if (e->mUnk_03 == 3) {
             x = 8;
         } else if (e->mUnk_03 != 0) {
@@ -155,19 +155,19 @@ extern "C" void func_01ffaf24(Obj *a, s32 b) {
             t = y * (j * 8);
             for (; k < y; k++) {
                 idx = k + t;
-                w = func_0202ac94(8);
+                w = TakeStagingWords(8);
                 if (buf == 0) {
                     buf = w;
                 }
-                if (w == data_020f1988 && n != 0) {
+                if (w == gStagingWords && n != 0) {
                     n <<= 2;
                     DC_FlushRange(buf, n);
-                    if ((a->mUnk_28 & 0x20) != 0) {
+                    if ((a->mFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
                         QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) buf,
-                                          off + a->mUnk_20->mBlock->mStart, n);
+                                          off + a->mCharsVram->mBlock->mStart, n);
                     } else {
                         QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) buf,
-                                          off + a->mUnk_20->mBlock->mStart, n);
+                                          off + a->mCharsVram->mBlock->mStart, n);
                     }
                     off += n;
                     n = 0;
@@ -175,7 +175,7 @@ extern "C" void func_01ffaf24(Obj *a, s32 b) {
                 }
                 for (m = 0; m < 8; m++) {
                     n++;
-                    w[m] = r[e->mUnk_00].mUnk_00[idx];
+                    w[m] = r[e->mTileIndex].mWords[idx];
                     idx += y;
                 }
             }
@@ -183,31 +183,31 @@ extern "C" void func_01ffaf24(Obj *a, s32 b) {
     }
     n <<= 2;
     DC_FlushRange(buf, n);
-    if ((a->mUnk_28 & 0x20) != 0) {
-        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mStart, n);
+    if ((a->mFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
+        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) buf, off + a->mCharsVram->mBlock->mStart, n);
     } else {
-        QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mStart, n);
+        QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) buf, off + a->mCharsVram->mBlock->mStart, n);
     }
 }
 
-static inline void func_01ffabfc_inline(Unk020f1984B *o, u32 x, u32 y, u32 p, u32 m, u32 z, u32 s, u32 w, u32 u, u32 t,
+static inline void func_01ffabfc_inline(ObjEntry *o, u32 x, u32 y, u32 p, u32 m, u32 z, u32 s, u32 w, u32 u, u32 t,
                                         u32 f) {
     if (s == 0x100 || s == 0x300) {
         o->mUnk_00_w = s | (w | ((f << 25) | (y & 0xff) | (m << 10) | (z << 12)) | ((x & 0x1ff) << 16));
     } else {
         o->mUnk_00_w = s | (w | ((y & 0xff) | (m << 10) | (z << 12)) | ((x & 0x1ff) << 16));
     }
-    o->mUnk_04 = u | (p << 10) | (t << 12);
+    o->mAttr2 = u | (p << 10) | (t << 12);
 }
 
 extern "C" void func_01ffabfc(Obj *a) {
     s32 u;
     s32 t;
     u32 g;
-    Unk020295fcJ *e;
+    ObjStreamPart *e;
     s32 f2;
     s32 cnt;
-    Unk020295fcL *q;
+    ObjStreamFrame *q;
     s32 w;
     s32 f1;
     s32 y;
@@ -216,11 +216,11 @@ extern "C" void func_01ffabfc(Obj *a) {
     s32 i;
     s32 idx;
     s32 x;
-    Unk020f1984B *o;
+    ObjEntry *o;
 
-    idx = a->mUnk_34.mCellIndex;
-    cnt = (*((Unk020295fcI *) a->mUnk_1c)->mUnk_04)[idx].mUnk_04;
-    switch (a->mUnk_28 & 2) {
+    idx = a->mAnim.mCellIndex;
+    cnt = (*((ObjDescStreamView *) a->mDesc)->mFrameTable)[idx].mCount;
+    switch (a->mFlags & 2) {
         default:
             f1 = 1;
             break;
@@ -228,15 +228,15 @@ extern "C" void func_01ffabfc(Obj *a) {
             f1 = 0;
             break;
     }
-    f2 = a->mUnk_2b;
+    f2 = a->mMatrixIndex;
     if (f2 == -1) {
         f2 = 0;
     }
-    q = &(*((Unk020295fcI *) a->mUnk_1c)->mUnk_04)[idx];
+    q = &(*((ObjDescStreamView *) a->mDesc)->mFrameTable)[idx];
     k = 0;
-    if ((a->mUnk_28 & 0x400) != 0) {
+    if ((a->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
         for (i = 0; i < cnt; i++) {
-            e = &q->mUnk_00[i];
+            e = &q->mParts[i];
             if (e->mUnk_03 == 3) {
                 x = 8;
             } else if (e->mUnk_03 != 0) {
@@ -255,16 +255,16 @@ extern "C" void func_01ffabfc(Obj *a) {
         }
     }
     for (i = 0; i < cnt; i++) {
-        if (a->mUnk_24 == 0) {
+        if (a->mPaletteVram == 0) {
             g = 0;
         } else {
-            g = (u32) a->mUnk_24->mEntry->mBlock->mStart / (a->mUnk_24->mEntry->mColorCount << 1);
+            g = (u32) a->mPaletteVram->mEntry->mBlock->mStart / (a->mPaletteVram->mEntry->mColorCount << 1);
         }
-        o = func_020295e4(a);
-        if ((a->mUnk_28 & 0x400) != 0) {
-            e = &q->mUnk_00[cnt - 1 - i];
+        o = TakeObjOamEntry(a);
+        if ((a->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
+            e = &q->mParts[cnt - 1 - i];
         } else {
-            e = &q->mUnk_00[i];
+            e = &q->mParts[i];
         }
         if (e->mUnk_03 == 3) {
             x = 8;
@@ -280,7 +280,7 @@ extern "C" void func_01ffabfc(Obj *a) {
         } else {
             y = 1;
         }
-        s = *(u32 *) &a->mUnk_30;
+        s = *(u32 *) &a->mAttrBits;
         if (s != 0x100 && s != 0x300) {
             switch (e->mUnk_06 & 3) {
                 case 1:
@@ -293,35 +293,35 @@ extern "C" void func_01ffabfc(Obj *a) {
                     s = 0x30000000;
                     break;
                 default:
-                    s = *(u32 *) &a->mUnk_30;
+                    s = *(u32 *) &a->mAttrBits;
                     break;
             }
         } else {
-            s = a->mUnk_30;
+            s = a->mAttrBits;
         }
-        if ((a->mUnk_28 & 0x400) != 0) {
+        if ((a->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
             k -= x * y;
         }
-        t = a->mUnk_2d + (g + ((u32) e->mUnk_04 >> 5));
-        u = k + ((u32) a->mUnk_20->mBlock->mStart >> 5);
-        w = func_02029c5c(e->mUnk_02, e->mUnk_03);
-        s32 n = e->mUnk_0a + a->mUnk_08;
-        s32 p = e->mUnk_08 + a->mUnk_04;
-        func_01ffabfc_inline(o, p + (a->mUnk_34.mOffsetX >> 8), n + (a->mUnk_34.mOffsetY >> 8), a->mUnk_2c, a->mUnk_2e,
-                             f1, s, w, u, t, f2);
-        if ((a->mUnk_28 & 0x400) == 0) {
+        t = a->mPaletteOffset + (g + ((u32) e->mPaletteByteOffset >> 5));
+        u = k + ((u32) a->mCharsVram->mBlock->mStart >> 5);
+        w = GetObjSizeBits(e->mUnk_02, e->mUnk_03);
+        s32 n = e->mY + a->mY;
+        s32 p = e->mX + a->mX;
+        func_01ffabfc_inline(o, p + (a->mAnim.mOffsetX >> 8), n + (a->mAnim.mOffsetY >> 8), a->mUnk_2c, a->mUnk_2e, f1,
+                             s, w, u, t, f2);
+        if ((a->mFlags & OBJ_FLAG_REVERSE_PARTS) == 0) {
             k += x * y;
         }
     }
 }
 
 extern "C" void func_01ffa804(Obj *a) {
-    Unk020295fcP *e;
+    ObjPartAttr *e;
     s32 n1;
-    Unk020f1984B *o;
+    ObjEntry *o;
     s16 x, y;
     s32 f1, g, i, v, r, y2, x2;
-    Unk020f1984C *c;
+    ObjMatrix *c;
     s32 k;
     s32 f2;
     u32 q1;
@@ -330,9 +330,9 @@ extern "C" void func_01ffa804(Obj *a) {
     float f3, f4, z1, z2;
     u8 b1, b2, b3;
 
-    q1 = a->mUnk_28;
-    k = a->mUnk_34.mCellIndex;
-    n1 = (*((Unk020295fcN *) a->mUnk_1c)->mUnk_04)[k].mUnk_04;
+    q1 = a->mFlags;
+    k = a->mAnim.mCellIndex;
+    n1 = (*((ObjDescFrameView *) a->mDesc)->mFrameTable)[k].mCount;
     switch (q1 & 2) {
         default:
             f1 = 1;
@@ -341,46 +341,46 @@ extern "C" void func_01ffa804(Obj *a) {
             f1 = 0;
             break;
     }
-    f2 = a->mUnk_2b;
+    f2 = a->mMatrixIndex;
     if (f2 == -1) {
         f2 = 0;
     }
-    e = (*((Unk020295fcN *) a->mUnk_1c)->mUnk_04)[k].mUnk_00;
-    if (a->mUnk_20 != 0) {
-        w = a->mUnk_20->mBlock->mStart;
+    e = (*((ObjDescFrameView *) a->mDesc)->mFrameTable)[k].mParts;
+    if (a->mCharsVram != 0) {
+        w = a->mCharsVram->mBlock->mStart;
     } else {
         w = 0;
     }
-    if (a->mUnk_24 == 0) {
+    if (a->mPaletteVram == 0) {
         g = 0;
     } else {
-        g = (u32) a->mUnk_24->mEntry->mBlock->mStart / (a->mUnk_24->mEntry->mColorCount << 1);
+        g = (u32) a->mPaletteVram->mEntry->mBlock->mStart / (a->mPaletteVram->mEntry->mColorCount << 1);
     }
-    if ((q1 & 0x400) != 0) {
-        e = (Unk020295fcP *) ((u16 *) e + (n1 - 1) * 3);
+    if ((q1 & OBJ_FLAG_REVERSE_PARTS) != 0) {
+        e = (ObjPartAttr *) ((u16 *) e + (n1 - 1) * 3);
     }
     z1 = 0;
     z2 = 0;
     for (i = 0; i < n1; i++) {
-        o = func_020295e4(a);
+        o = TakeObjOamEntry(a);
         x = 0;
         y = x;
-        if (a->mUnk_2b != -1) {
-            c = &func_0202ac08(a)->mUnk_0008[a->mUnk_2b];
-            v = c->mUnk_00[0].mUnk_06 << 4;
-            r = c->mUnk_00[3].mUnk_06 << 4;
-            if ((e->mUnk_00 & 0x80) != 0) {
-                y2 = (e->mUnk_00 & 0xff) - 0x100;
+        if (a->mMatrixIndex != -1) {
+            c = &GetObjMgr(a)->mUnk_0008[a->mMatrixIndex];
+            v = c->mEntries[0].mMatrixElement << 4;
+            r = c->mEntries[3].mMatrixElement << 4;
+            if ((e->mAttr0 & 0x80) != 0) {
+                y2 = (e->mAttr0 & 0xff) - 0x100;
             } else {
-                y2 = e->mUnk_00 & 0xff;
+                y2 = e->mAttr0 & 0xff;
             }
-            if ((e->mUnk_02 & 0x100) != 0) {
-                x2 = (e->mUnk_02 & 0x1ff) - 0x200;
+            if ((e->mAttr1 & 0x100) != 0) {
+                x2 = (e->mAttr1 & 0x1ff) - 0x200;
             } else {
-                x2 = e->mUnk_02 & 0x1ff;
+                x2 = e->mAttr1 & 0x1ff;
             }
-            b1 = (e->mUnk_00 & 0xc000) >> 14;
-            b2 = (e->mUnk_02 & 0xc000) >> 14;
+            b1 = (e->mAttr0 & 0xc000) >> 14;
+            b2 = (e->mAttr1 & 0xc000) >> 14;
             x2 = x2 + (data_020e646c[b1][b2] >> 1);
             y2 = y2 + (data_020e6460[b1][b2] >> 1);
             if (x2 != 0) {
@@ -400,13 +400,13 @@ extern "C" void func_01ffa804(Obj *a) {
                 }
             }
         }
-        s32 n = a->mUnk_08 + ((e->mUnk_00 & 0xff) - y);
-        o->mUnk_00_0 = (e->mUnk_00 & 0xff00) | ((n + (a->mUnk_34.mOffsetY >> 8)) & 0xff);
-        s32 p = a->mUnk_04 + ((e->mUnk_02 & 0x1ff) - x);
-        o->mUnk_00_2 = (e->mUnk_02 & 0xfe00) | ((p + (a->mUnk_34.mOffsetX >> 8)) & 0x1ff);
-        o->mUnk_04 = e->mUnk_04 & 0xf3ff;
-        o->mUnk_04 += (w >> 5) | ((g + a->mUnk_2d) << 12);
-        if ((a->mUnk_28 & 0x400) != 0) {
+        s32 n = a->mY + ((e->mAttr0 & 0xff) - y);
+        o->mAttr0 = (e->mAttr0 & 0xff00) | ((n + (a->mAnim.mOffsetY >> 8)) & 0xff);
+        s32 p = a->mX + ((e->mAttr1 & 0x1ff) - x);
+        o->mAttr1 = (e->mAttr1 & 0xfe00) | ((p + (a->mAnim.mOffsetX >> 8)) & 0x1ff);
+        o->mAttr2 = e->mAttr2 & 0xf3ff;
+        o->mAttr2 += (w >> 5) | ((g + a->mPaletteOffset) << 12);
+        if ((a->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
             e--;
         } else {
             e++;
@@ -416,13 +416,13 @@ extern "C" void func_01ffa804(Obj *a) {
         } else {
             o->mUnk_00_w &= ~0x1000;
         }
-        o->mUnk_04 = (o->mUnk_04 & ~0xc00) | (a->mUnk_2c << 10);
+        o->mAttr2 = (o->mAttr2 & ~0xc00) | (a->mUnk_2c << 10);
         b3 = a->mUnk_2e;
         if (b3 != 0) {
             o->mUnk_00_w = (o->mUnk_00_w & ~0xc00) | (b3 << 10);
         }
-        if (*(u32 *) &a->mUnk_30 == 0x100 || *(u32 *) &a->mUnk_30 == 0x300) {
-            s = a->mUnk_30;
+        if (*(u32 *) &a->mAttrBits == 0x100 || *(u32 *) &a->mAttrBits == 0x300) {
+            s = a->mAttrBits;
             if (s != 0x100 && s != 0x300) {
                 o->mUnk_00_w = (o->mUnk_00_w & 0xc1fffcff) | s;
             } else {

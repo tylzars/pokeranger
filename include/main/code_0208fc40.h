@@ -13,7 +13,7 @@ public:
         return ::operator new(a);
     }
     virtual ~TouchObj() {}
-    virtual void vfunc_10();
+    virtual void DrawObj();
     virtual void vfunc_08();
 
     /* 4c */ s32 mUnk_4c;

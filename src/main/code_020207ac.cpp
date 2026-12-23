@@ -31,96 +31,98 @@ static inline void CopyPosition(Vec3 *dst, Vec3 *src) {
 }
 
 // Tests the drawn line against the characters and records where it is hit.
-s32 func_020209b0(CaptureLine *a) {
-    BOOL f;
+s32 CollideLineWithCharacters(CaptureLine *line) {
+    BOOL hit;
     BOOL g;
-    s32 n = a->mUnk_1000;
-    Vec3 p;
-    Vec3 q;
-    Vec3 r;
-    Vec3 t;
-    Vec3 w;
-    Vec3 v;
-    Unk0206a318C m;
-    UnkStruct_020346f0 *c;
-    s32 h;
-    if (n < 0) {
-        return 0;
+    s32 lastPoint = line->mUnk_1000;
+    Vec3 endPos;
+    Vec3 startPos;
+    Vec3 charPos;
+    Vec3 push;
+    Vec3 effectPos;
+    Vec3 viewOrigin;
+    Unk0206a318C effect;
+    UnkStruct_020346f0 *character;
+    s32 strength;
+    if (lastPoint < 0) {
+        return FALSE;
     }
-    f = FALSE;
+    hit = FALSE;
     g = FALSE;
-    v = GetViewOrigin();
-    SetVec(&p, (s16) a->mUnk_0400[n].mUnk_00, 0, (s16) a->mUnk_0400[n].mUnk_02);
-    SetVec(&q, (s16) a->mUnk_0400[0].mUnk_00, 0, (s16) a->mUnk_0400[0].mUnk_02);
-    for (c = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst; c != NULL; c = c->mUnk_490) {
-        Vec3 *s;
-        s32 e;
-        s32 i;
-        s32 j;
-        s32 k;
-        s32 l;
-        if ((c->mUnk_418 & 16) != 0 && (c->mUnk_2bf & 1) != 0 && c->mUnk_636 == 0 && c->func_020444cc() != 0) {
-            s = c->vfunc_80();
-            SetVec(&r, (s->x - v.x - 0x1000) >> 9, 0, (s->z - s->y - v.z - 0x600) >> 9);
-            e = c->vfunc_79() >> 9;
-            if (a->mUnk_4c9c == 0 && g == 0 && c->mUnk_65e != 0) {
-                h = c->mUnk_6a0 / 10;
-                if (a->mUnk_4c94 < h) {
-                    CopyVec(&a->mUnk_4ca0, &p);
-                    a->mUnk_4cac.x = v.x + (p.x << 9);
-                    a->mUnk_4cac.z = v.z + (p.z << 9);
-                    a->mUnk_4cac.y = 0;
-                    a->mUnk_4c94 = h;
+    viewOrigin = GetViewOrigin();
+    SetVec(&endPos, (s16) line->mUnk_0400[lastPoint].mUnk_00, 0, (s16) line->mUnk_0400[lastPoint].mUnk_02);
+    SetVec(&startPos, (s16) line->mUnk_0400[0].mUnk_00, 0, (s16) line->mUnk_0400[0].mUnk_02);
+    for (character = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst; character != NULL; character = character->mUnk_490) {
+        Vec3 *worldPos;
+        s32 radius;
+        s32 deltaX;
+        s32 deltaZ;
+        s32 angle;
+        s32 sine;
+        if ((character->mUnk_418 & 16) != 0 && (character->mUnk_2bf & 1) != 0 && character->mUnk_636 == 0 &&
+            character->func_020444cc() != 0) {
+            worldPos = character->vfunc_80();
+            SetVec(&charPos, (worldPos->x - viewOrigin.x - 0x1000) >> 9, 0,
+                   (worldPos->z - worldPos->y - viewOrigin.z - 0x600) >> 9);
+            radius = character->vfunc_79() >> 9;
+            if (line->mUnk_4c9c == 0 && g == 0 && character->mUnk_65e != 0) {
+                strength = character->mUnk_6a0 / 10;
+                if (line->mUnk_4c94 < strength) {
+                    CopyVec(&line->mUnk_4ca0, &endPos);
+                    line->mUnk_4cac.x = viewOrigin.x + (endPos.x << 9);
+                    line->mUnk_4cac.z = viewOrigin.z + (endPos.z << 9);
+                    line->mUnk_4cac.y = 0;
+                    line->mUnk_4c94 = strength;
                 }
                 g = TRUE;
-                f = g;
+                hit = g;
             } else {
-                i = q.x - r.x;
-                j = q.z - r.z;
-                if (DoesCircleTouchLine(r.x, r.z, e, a->mUnk_0400, a->mUnk_1000) != 0) {
-                    if (a->mUnk_e1f8 == 15) {
-                        k = FX_Atan2(i << 12, j << 12);
-                        if (k >= 0) {
-                            l = gSinCosTable[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                deltaX = startPos.x - charPos.x;
+                deltaZ = startPos.z - charPos.z;
+                if (DoesCircleTouchLine(charPos.x, charPos.z, radius, line->mUnk_0400, line->mUnk_1000) != 0) {
+                    if (line->mUnk_e1f8 == 15) {
+                        angle = FX_Atan2(deltaX << 12, deltaZ << 12);
+                        if (angle >= 0) {
+                            sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
                         } else {
-                            l = -gSinCosTable[(((-k << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                            sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
                         }
-                        l = (s16) - (l << 2 >> 2);
-                        if (k < 0) {
-                            k = -k;
+                        sine = (s16) - (sine << 2 >> 2);
+                        if (angle < 0) {
+                            angle = -angle;
                         }
-                        k = gSinCosTable[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-                        SetVec(&t, l, 0, (s16) - (k << 2 >> 2));
-                        c->StartState70WithVelocity(&t);
-                        s = c->vfunc_80();
-                        w.x = s->x;
-                        w.y = s->y;
-                        w.z = s->z;
-                        SetEffectHandle(
-                            &m, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xbc, 0, &w, 0, 0, 0xffff, 0, 0, 6));
+                        angle = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+                        SetVec(&push, sine, 0, (s16) - (angle << 2 >> 2));
+                        character->StartState70WithVelocity(&push);
+                        worldPos = character->vfunc_80();
+                        effectPos.x = worldPos->x;
+                        effectPos.y = worldPos->y;
+                        effectPos.z = worldPos->z;
+                        SetEffectHandle(&effect, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xbc, 0, &effectPos,
+                                                             0, 0, 0xffff, 0, 0, 6));
                     } else {
-                        c->func_02043e5c();
+                        character->func_02043e5c();
                     }
-                    if (a->mUnk_4c9c == 0 && c->mUnk_668 == 0) {
-                        if (a->mUnk_4c94 == 0) {
-                            CopyVec(&a->mUnk_4ca0, &r);
-                            CopyPosition(&a->mUnk_4cac, c->vfunc_80());
+                    if (line->mUnk_4c9c == 0 && character->mUnk_668 == 0) {
+                        if (line->mUnk_4c94 == 0) {
+                            CopyVec(&line->mUnk_4ca0, &charPos);
+                            CopyPosition(&line->mUnk_4cac, character->vfunc_80());
                         }
-                        if (c->mUnk_2be == 2) {
-                            h = c->mUnk_6a0 / 10;
-                            if (a->mUnk_4c94 < h) {
-                                CopyVec(&a->mUnk_4ca0, &r);
-                                CopyPosition(&a->mUnk_4cac, c->vfunc_80());
-                                a->mUnk_4c94 = h;
+                        if (character->mUnk_2be == 2) {
+                            strength = character->mUnk_6a0 / 10;
+                            if (line->mUnk_4c94 < strength) {
+                                CopyVec(&line->mUnk_4ca0, &charPos);
+                                CopyPosition(&line->mUnk_4cac, character->vfunc_80());
+                                line->mUnk_4c94 = strength;
                             }
                         }
-                        f = TRUE;
+                        hit = TRUE;
                     }
                 }
             }
         }
     }
-    return f;
+    return hit;
 }
 
 static inline Vec3 GetViewOriginOf(MapMgr *mapMgr) {
@@ -135,51 +137,52 @@ static inline Vec3 GetViewOriginOf(MapMgr *mapMgr) {
 }
 
 // The same test against the circles placed on the map.
-s32 func_020207ac(CaptureLine *a) {
-    BOOL f;
-    MapMgr *d;
-    Vec3 v;
-    Vec3 t;
-    Vec3 u;
-    HitAreaList *l;
-    HitArea *e;
+s32 CollideLineWithHitAreas(CaptureLine *line) {
+    BOOL hit;
+    MapMgr *mapMgr;
+    Vec3 viewOrigin;
+    Vec3 worldPos;
+    Vec3 screenPos;
+    HitAreaList *areas;
+    HitArea *area;
     s32 x;
     s32 z;
-    if (a->mUnk_1000 < 0) {
-        return 0;
+    if (line->mUnk_1000 < 0) {
+        return FALSE;
     }
-    f = FALSE;
-    d = data_020f44bc;
-    v = GetViewOriginOf(d);
-    x = v.x;
-    z = v.z;
-    l = &d->mUnk_6f2c->mUnk_798;
-    for (e = l->mHead; e != NULL; e = GetNextHitArea(e)) {
-        if ((e->mFlags & 1) != 0 && (e->mTargetMask & 1) != 0) {
-            s32 k;
-            t.x = e->mPosX;
-            t.y = e->mPosY;
-            t.z = e->mPosZ;
-            SetVec(&u, (t.x - x - 0x1000) >> 9, 0, (t.z - t.y - z - 0x600) >> 9);
-            if (DoesCircleTouchLine(u.x, u.z, e->mScaledExtent >> 9, a->mUnk_0400, a->mUnk_1000) != 0) {
-                if (a->mUnk_4c9c == 0) {
-                    if (a->mUnk_4c94 == 0) {
-                        CopyVec(&a->mUnk_4ca0, &u);
-                        CopyVec(&a->mUnk_4cac, &t);
+    hit = FALSE;
+    mapMgr = data_020f44bc;
+    viewOrigin = GetViewOriginOf(mapMgr);
+    x = viewOrigin.x;
+    z = viewOrigin.z;
+    areas = &mapMgr->mUnk_6f2c->mUnk_798;
+    for (area = areas->mHead; area != NULL; area = GetNextHitArea(area)) {
+        if ((area->mFlags & 1) != 0 && (area->mTargetMask & 1) != 0) {
+            s32 strength;
+            worldPos.x = area->mPosX;
+            worldPos.y = area->mPosY;
+            worldPos.z = area->mPosZ;
+            SetVec(&screenPos, (worldPos.x - x - 0x1000) >> 9, 0, (worldPos.z - worldPos.y - z - 0x600) >> 9);
+            if (DoesCircleTouchLine(screenPos.x, screenPos.z, area->mScaledExtent >> 9, line->mUnk_0400,
+                                    line->mUnk_1000) != 0) {
+                if (line->mUnk_4c9c == 0) {
+                    if (line->mUnk_4c94 == 0) {
+                        CopyVec(&line->mUnk_4ca0, &screenPos);
+                        CopyVec(&line->mUnk_4cac, &worldPos);
                     }
-                    k = FX_DivS32(e->mStrength, 10);
-                    if (a->mUnk_4c94 < k) {
-                        CopyVec(&a->mUnk_4ca0, &u);
-                        CopyVec(&a->mUnk_4cac, &t);
-                        a->mUnk_4c94 = k;
+                    strength = FX_DivS32(area->mStrength, 10);
+                    if (line->mUnk_4c94 < strength) {
+                        CopyVec(&line->mUnk_4ca0, &screenPos);
+                        CopyVec(&line->mUnk_4cac, &worldPos);
+                        line->mUnk_4c94 = strength;
                     }
-                    f = TRUE;
+                    hit = TRUE;
                 }
-                if (IsHitEffectKept((Unk020655e0 *) e) == 0) {
-                    RequestHitAreaRemoval(l, e);
+                if (IsHitEffectKept((Unk020655e0 *) area) == 0) {
+                    RequestHitAreaRemoval(areas, area);
                 }
             }
         }
     }
-    return f;
+    return hit;
 }

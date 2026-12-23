@@ -8,79 +8,79 @@
 #pragma thumb off
 
 void SetMainObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
-    obj->mUnk_28 |= 0x80;
-    obj->mUnk_1c = (Unk020295fcE *) desc;
-    if (obj->mUnk_20 != NULL) {
-        if ((obj->mUnk_28 & 0x100) == 0) {
-            if (func_0202a3a8(obj) == 0) {
-                if (obj->mUnk_20 != NULL) {
-                    FreeCharsVramRef(obj->mUnk_20);
+    obj->mFlags |= OBJ_FLAG_CHARS_DIRTY;
+    obj->mDesc = (Unk020295fcE *) desc;
+    if (obj->mCharsVram != NULL) {
+        if ((obj->mFlags & OBJ_FLAG_KEEP_CHARS_VRAM) == 0) {
+            if (IsObjCharsShared(obj) == 0) {
+                if (obj->mCharsVram != NULL) {
+                    FreeCharsVramRef(obj->mCharsVram);
                 }
             }
-            obj->mUnk_20 = NULL;
+            obj->mCharsVram = NULL;
         }
     }
-    if (obj->mUnk_20 == NULL) {
-        if ((obj->mUnk_28 & 0x40) == 0) {
-            obj->mUnk_20 = AllocCharsVram(&data_020f197c->mUnk_0418, obj->mUnk_1c->mChars->mSize, 0x20);
+    if (obj->mCharsVram == NULL) {
+        if ((obj->mFlags & OBJ_FLAG_STREAM_CHARS) == 0) {
+            obj->mCharsVram = AllocCharsVram(&gObjMainMgr->mUnk_0418, obj->mDesc->mChars->mSize, 0x20);
         } else {
-            obj->mUnk_20 = AllocCharsVram(&data_020f197c->mUnk_0418, obj->mUnk_1c->mFrames->mSize << 5, 0x20);
+            obj->mCharsVram = AllocCharsVram(&gObjMainMgr->mUnk_0418, obj->mDesc->mFrames->mSize << 5, 0x20);
         }
     }
     if (upload != 0) {
-        func_02029be8(obj, obj->mUnk_1c->mChars->mData, obj->mUnk_1c->mChars->mSize);
+        QueueMainObjChars(obj, obj->mDesc->mChars->mData, obj->mDesc->mChars->mSize);
     }
-    if (obj->mUnk_24 != NULL) {
-        if ((obj->mUnk_28 & 0x200) == 0) {
-            if (func_0202a360(obj) == 0) {
-                if (obj->mUnk_24 != NULL) {
-                    FreePaletteVramRef(obj->mUnk_24);
+    if (obj->mPaletteVram != NULL) {
+        if ((obj->mFlags & OBJ_FLAG_KEEP_PALETTE_VRAM) == 0) {
+            if (IsObjPaletteShared(obj) == 0) {
+                if (obj->mPaletteVram != NULL) {
+                    FreePaletteVramRef(obj->mPaletteVram);
                 }
             }
-            obj->mUnk_24 = NULL;
+            obj->mPaletteVram = NULL;
         }
     }
-    if (obj->mUnk_24 == NULL) {
+    if (obj->mPaletteVram == NULL) {
         if (paletteCount == 0) {
-            paletteCount = obj->mUnk_1c->mPalette->mSize;
+            paletteCount = obj->mDesc->mPalette->mSize;
         } else {
             paletteCount <<= 5;
         }
-        obj->mUnk_24 = AllocPaletteVram(&data_020f197c->mUnk_3c3c, obj->mUnk_1c->mPalette->mData, 0x10, paletteCount);
+        obj->mPaletteVram = AllocPaletteVram(&gObjMainMgr->mUnk_3c3c, obj->mDesc->mPalette->mData, 0x10, paletteCount);
     }
     if (upload != 0) {
-        func_02029b14(obj, obj->mUnk_1c->mPalette->mData, (u16) paletteCount);
+        QueueMainObjPalette(obj, obj->mDesc->mPalette->mData, (u16) paletteCount);
     }
 }
 
 void SetSubObjDesc(Obj *obj, s32 desc, u32 paletteCount, s32 upload) {
-    obj->mUnk_28 |= 0x80;
-    obj->mUnk_1c = (Unk020295fcE *) desc;
-    if (obj->mUnk_20 != NULL) {
-        if (obj->mUnk_20 != NULL) {
-            FreeCharsVramRef(obj->mUnk_20);
+    obj->mFlags |= OBJ_FLAG_CHARS_DIRTY;
+    obj->mDesc = (Unk020295fcE *) desc;
+    if (obj->mCharsVram != NULL) {
+        if (obj->mCharsVram != NULL) {
+            FreeCharsVramRef(obj->mCharsVram);
         }
     }
-    if ((obj->mUnk_28 & 0x40) == 0) {
-        obj->mUnk_20 = AllocCharsVram(&data_020f1984->mUnk_0418, obj->mUnk_1c->mChars->mSize, 0x20);
+    if ((obj->mFlags & OBJ_FLAG_STREAM_CHARS) == 0) {
+        obj->mCharsVram = AllocCharsVram(&gObjSubMgr->mUnk_0418, obj->mDesc->mChars->mSize, 0x20);
     } else {
-        obj->mUnk_20 = AllocCharsVram(&data_020f1984->mUnk_0418, obj->mUnk_1c->mFrames->mSize << 5, 0x20);
+        obj->mCharsVram = AllocCharsVram(&gObjSubMgr->mUnk_0418, obj->mDesc->mFrames->mSize << 5, 0x20);
     }
     if (upload != 0) {
-        func_02029b74(obj, obj->mUnk_1c->mChars->mData, obj->mUnk_1c->mChars->mSize);
+        QueueSubObjChars(obj, obj->mDesc->mChars->mData, obj->mDesc->mChars->mSize);
     }
-    if (obj->mUnk_24 != NULL) {
-        if (obj->mUnk_24 != NULL) {
-            FreePaletteVramRef(obj->mUnk_24);
+    if (obj->mPaletteVram != NULL) {
+        if (obj->mPaletteVram != NULL) {
+            FreePaletteVramRef(obj->mPaletteVram);
         }
     }
     if (paletteCount == 0) {
-        paletteCount = obj->mUnk_1c->mPalette->mSize;
+        paletteCount = obj->mDesc->mPalette->mSize;
     } else {
         paletteCount <<= 5;
     }
-    obj->mUnk_24 = AllocPaletteVram(&data_020f1984->mUnk_3c3c, obj->mUnk_1c->mPalette->mData, 0x10, paletteCount);
+    obj->mPaletteVram = AllocPaletteVram(&gObjSubMgr->mUnk_3c3c, obj->mDesc->mPalette->mData, 0x10, paletteCount);
     if (upload != 0) {
-        func_02029ab4(obj, obj->mUnk_1c->mPalette->mData, (u16) paletteCount);
+        QueueSubObjPalette(obj, obj->mDesc->mPalette->mData, (u16) paletteCount);
     }
 }

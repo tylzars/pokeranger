@@ -3,20 +3,20 @@
 
 #pragma thumb off
 
-int func_0202a3a8(Obj *obj) {
+int IsObjCharsShared(Obj *obj) {
     if (ListHasSameChars(obj, *GetParkedObjHead(obj)) == 0) {
         if (ListHasSameChars(obj, *GetObjHead(obj)) == 0) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-int func_0202a360(Obj *obj) {
+int IsObjPaletteShared(Obj *obj) {
     if (ListHasSamePalette(obj, *GetParkedObjHead(obj)) == 0) {
         if (ListHasSamePalette(obj, *GetObjHead(obj)) == 0) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }

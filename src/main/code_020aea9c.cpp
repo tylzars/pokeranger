@@ -42,7 +42,7 @@ inline Unk020aef18B::Unk020aef18B() : mUnk_54(0), mUnk_58(0), mUnk_68(0x800) {
     func_020aee7c(&mUnk_ac);
     func_020aee68(&mUnk_a0, 0x80);
     func_020aee58(&mUnk_ac, func_020aee60(func_020aed14(&mUnk_a0), 0));
-    func_02029f5c(&mUnk_00, 1);
+    SetObjParked(&mUnk_00, 1);
 }
 
 Unk020aef18C *func_020aed98(Unk020aef18C *a) {

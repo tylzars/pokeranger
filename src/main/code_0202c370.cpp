@@ -6,7 +6,7 @@
 
 void *DeleteBgMgr(void *mgr) {
     *(const void **) mgr = gBgMgrVtable;
-    data_020f3988 = NULL;
+    gBgMgr = NULL;
     *(const void **) mgr = gBgMgrBaseVtable;
     ::operator delete(mgr);
     return mgr;
@@ -14,7 +14,7 @@ void *DeleteBgMgr(void *mgr) {
 
 void DestructBgMgr(void *mgr) {
     *(const void **) mgr = gBgMgrVtable;
-    data_020f3988 = NULL;
+    gBgMgr = NULL;
     *(const void **) mgr = gBgMgrBaseVtable;
 }
 

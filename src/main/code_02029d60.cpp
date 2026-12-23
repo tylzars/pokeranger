@@ -5,50 +5,50 @@
 
 #pragma thumb off
 
-void func_02029de4(Obj *obj) {
-    if (obj->mUnk_20 == NULL) {
+void FreeObjCharsVram(Obj *obj) {
+    if (obj->mCharsVram == NULL) {
         return;
     }
-    if ((obj->mUnk_28 & 0x10) != 0) {
-        if (func_0202a3a8(obj) == 0) {
-            if (obj->mUnk_20 != NULL) {
-                FreeCharsVramRef(obj->mUnk_20);
+    if ((obj->mFlags & OBJ_FLAG_SHARES_VRAM) != 0) {
+        if (IsObjCharsShared(obj) == 0) {
+            if (obj->mCharsVram != NULL) {
+                FreeCharsVramRef(obj->mCharsVram);
             }
         }
-        obj->mUnk_20 = NULL;
-        if (obj->mUnk_20 == NULL) {
-            if (obj->mUnk_24 == NULL) {
-                obj->mUnk_28 &= ~0x10;
+        obj->mCharsVram = NULL;
+        if (obj->mCharsVram == NULL) {
+            if (obj->mPaletteVram == NULL) {
+                obj->mFlags &= ~OBJ_FLAG_SHARES_VRAM;
             }
         }
     } else {
-        if (obj->mUnk_20 != NULL) {
-            FreeCharsVramRef(obj->mUnk_20);
+        if (obj->mCharsVram != NULL) {
+            FreeCharsVramRef(obj->mCharsVram);
         }
-        obj->mUnk_20 = NULL;
+        obj->mCharsVram = NULL;
     }
 }
 
-void func_02029d60(Obj *obj) {
-    if (obj->mUnk_24 == NULL) {
+void FreeObjPaletteVram(Obj *obj) {
+    if (obj->mPaletteVram == NULL) {
         return;
     }
-    if ((obj->mUnk_28 & 0x10) != 0) {
-        if (func_0202a360(obj) == 0) {
-            if (obj->mUnk_24 != NULL) {
-                FreePaletteVramRef(obj->mUnk_24);
+    if ((obj->mFlags & OBJ_FLAG_SHARES_VRAM) != 0) {
+        if (IsObjPaletteShared(obj) == 0) {
+            if (obj->mPaletteVram != NULL) {
+                FreePaletteVramRef(obj->mPaletteVram);
             }
         }
-        obj->mUnk_24 = NULL;
-        if (obj->mUnk_20 == NULL) {
-            if (obj->mUnk_24 == NULL) {
-                obj->mUnk_28 &= ~0x10;
+        obj->mPaletteVram = NULL;
+        if (obj->mCharsVram == NULL) {
+            if (obj->mPaletteVram == NULL) {
+                obj->mFlags &= ~OBJ_FLAG_SHARES_VRAM;
             }
         }
     } else {
-        if (obj->mUnk_24 != NULL) {
-            FreePaletteVramRef(obj->mUnk_24);
+        if (obj->mPaletteVram != NULL) {
+            FreePaletteVramRef(obj->mPaletteVram);
         }
-        obj->mUnk_24 = NULL;
+        obj->mPaletteVram = NULL;
     }
 }

@@ -152,10 +152,10 @@ void func_020af0d0(Unk020aef18B *a) {
     q->mDemoPenInput[0] = a->mUnk_5c.x;
     q->mDemoPenInput[1] = f;
     q->mDemoPenInput[2] = c;
-    func_02029f10(&a->mUnk_00, gInputMgr->mUnk_54.mTouchX, gInputMgr->mUnk_54.mTouchY);
+    SetObjPosition(&a->mUnk_00, gInputMgr->mUnk_54.mTouchX, gInputMgr->mUnk_54.mTouchY);
     d = (GetHeldKeys(&gInputMgr->mUnk_54) & 0x4000) != 0 ? 1 : 0;
-    func_0202a148(&a->mUnk_00, d);
-    func_02029f5c(&a->mUnk_00, a->mUnk_5c.z == DEMO_PEN_HIDDEN ? 1 : 0);
+    SetObjAnim(&a->mUnk_00, d);
+    SetObjParked(&a->mUnk_00, a->mUnk_5c.z == DEMO_PEN_HIDDEN ? 1 : 0);
 }
 
 static inline Unk020aef18D func_020aed20_inline(Unk020a9b4cA *a) {
@@ -221,11 +221,11 @@ void func_020aef80(Unk020aef18B *a, s32 b) {
 
 DemoPen::DemoPen() : ObjBase(0, 0) {
     Vec3 v;
-    func_02029390(data_020ef55c);
-    mUnk_50 = func_02029380(data_020ef54c);
-    func_0202a088(this, (s32) mUnk_50, 0, 1);
+    LoadDataFile(data_020ef55c);
+    mUnk_50 = FindDesc(data_020ef54c);
+    SetObjDesc(this, (s32) mUnk_50, 0, 1);
     SetVec(&v, 64, 64, 0x800);
-    func_02029efc(this, &v);
+    SetObjPositionVec(this, &v);
 }
 
 void func_020aef18(Vec3 *a) {

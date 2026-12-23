@@ -151,7 +151,7 @@ public:
     ObjOpenWin();
     virtual ~ObjOpenWin();
     virtual void vfunc_08();
-    virtual void vfunc_10();
+    virtual void DrawObj();
 
     /* 50 */ s32 mUnk_50;
     /* 54 */ u8 mUnk_54;

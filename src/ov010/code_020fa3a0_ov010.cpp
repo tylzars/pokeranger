@@ -138,17 +138,17 @@ FactoryBase *ModeCopyright::func_v118() {
     mShownFrames = mShownFrames + 1;
     frames = mShownFrames;
     if (frames >= COPYRIGHT_END_FRAMES) {
-        func_020202dc(this, 0);
-        func_020201f0(this, 0);
+        FadeInMainScreen(this, 0);
+        StartSubFadeToBlack(this, 0);
         return data_020f18fc;
     }
     if (frames % COPYRIGHT_PAGE_FRAMES < COPYRIGHT_FADE_FRAMES && (phase == 0 || phase > COPYRIGHT_FADE_OUT_FRAME)) {
-        func_020202dc(this, COPYRIGHT_FADE_FRAMES);
-        func_02020294(this, COPYRIGHT_FADE_FRAMES);
+        FadeInMainScreen(this, COPYRIGHT_FADE_FRAMES);
+        FadeInSubScreen(this, COPYRIGHT_FADE_FRAMES);
     } else if (frames % COPYRIGHT_PAGE_FRAMES >= COPYRIGHT_FADE_OUT_FRAME && phase < COPYRIGHT_FADE_OUT_FRAME) {
         if ((frames / COPYRIGHT_PAGE_FRAMES) & 1) {
-            func_02020214(this, COPYRIGHT_FADE_FRAMES);
-            func_020201f0(this, COPYRIGHT_FADE_FRAMES);
+            StartMainFadeToBlack(this, COPYRIGHT_FADE_FRAMES);
+            StartSubFadeToBlack(this, COPYRIGHT_FADE_FRAMES);
         } else {
             StartMainScreenFadeToWhite(this, COPYRIGHT_FADE_FRAMES);
             StartSubScreenFadeToWhite(this, COPYRIGHT_FADE_FRAMES);

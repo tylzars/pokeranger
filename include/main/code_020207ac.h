@@ -5,5 +5,5 @@
 #include "main/code_020346f0.h"
 #include "itcm/code_01ff9ddc.h"
 
-s32 func_020207ac(CaptureLine *a);
-s32 func_020209b0(CaptureLine *a);
+s32 CollideLineWithHitAreas(CaptureLine *line);
+s32 CollideLineWithCharacters(CaptureLine *line);

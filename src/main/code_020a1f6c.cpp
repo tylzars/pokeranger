@@ -159,26 +159,26 @@ s32 ScriptThread::func_020a2b8c(s32) {
 }
 
 s32 ScriptThread::func_020a2b68(s32) {
-    func_020202dc(data_020f18c8, mUnk_34[mStackTop--]);
+    FadeInMainScreen(data_020f18c8, mUnk_34[mStackTop--]);
     return 3;
 }
 
 s32 ScriptThread::func_020a2b3c(s32) {
-    func_020202dc(data_020f18c8, GetScriptParam(mScriptMgr, mUnk_34[mStackTop--]));
+    FadeInMainScreen(data_020f18c8, GetScriptParam(mScriptMgr, mUnk_34[mStackTop--]));
     return 3;
 }
 
 s32 ScriptThread::func_020a2b1c(s32) {
-    return func_02020278(data_020f18c8) ? 3 : 1;
+    return IsMainScreenFadeDone(data_020f18c8) ? 3 : 1;
 }
 
 s32 ScriptThread::func_020a2af8(s32) {
-    func_02020214(data_020f18c8, mUnk_34[mStackTop--]);
+    StartMainFadeToBlack(data_020f18c8, mUnk_34[mStackTop--]);
     return 3;
 }
 
 s32 ScriptThread::func_020a2acc(s32) {
-    func_02020214(data_020f18c8, GetScriptParam(mScriptMgr, mUnk_34[mStackTop--]));
+    StartMainFadeToBlack(data_020f18c8, GetScriptParam(mScriptMgr, mUnk_34[mStackTop--]));
     return 3;
 }
 

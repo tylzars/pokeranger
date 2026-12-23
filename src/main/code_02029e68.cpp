@@ -2,13 +2,13 @@
 
 #pragma thumb off
 
-void func_02029e7c(Obj *obj, s32 bits) {
-    obj->mUnk_30 = bits;
+void SetObjAttrBits(Obj *obj, s32 bits) {
+    obj->mAttrBits = bits;
 }
 
-s32 func_02029e68(Obj *obj) {
-    if (obj->mUnk_28 & 1) {
-        return 1;
+s32 IsObjParked(Obj *obj) {
+    if (obj->mFlags & OBJ_FLAG_PARKED) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

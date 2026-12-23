@@ -2537,14 +2537,14 @@ void func_0204ce38(MapSnatch *a) {
         a->mUnk_1b30 = 2;
         a->mUnk_1b32 = 0;
     } else if (a->mUnk_1b30 == 2) {
-        if (func_02020278(data_020f18c8) != 0) {
+        if (IsMainScreenFadeDone(data_020f18c8) != 0) {
             if (a->mUnk_1b32 > 70) {
-                func_020202dc(data_020f18c8, 20);
+                FadeInMainScreen(data_020f18c8, 20);
                 a->mUnk_1b30 = 3;
             }
         }
     } else if (a->mUnk_1b30 == 3) {
-        if (func_02020278(data_020f18c8) != 0) {
+        if (IsMainScreenFadeDone(data_020f18c8) != 0) {
             data_020f1908 = 1;
             data_020f1904 = 1;
             a->mUnk_1b30 = 0;
@@ -2639,7 +2639,7 @@ s32 MapSnatch::vfunc_2() {
     }
     a = 0;
     if (mUnk_1a31 == 0) {
-        if (func_02020414(data_020f18c8) != 0) {
+        if (IsMainScreenFadedIn(data_020f18c8) != 0) {
             if (mUnk_1b04 != 0) {
                 if (vfunc_39() > 0) {
                     a = 1;
@@ -2657,10 +2657,10 @@ s32 MapSnatch::vfunc_2() {
         case 1:
             a = 0;
             mUnk_1b01 = 0;
-            if (func_02020278(data_020f18c8) != 0) {
+            if (IsMainScreenFadeDone(data_020f18c8) != 0) {
                 data_020f1908 = 1;
                 data_020f1904 = 1;
-                func_020202dc(data_020f18c8, 10);
+                FadeInMainScreen(data_020f18c8, 10);
                 func_0204d010(this);
                 mUnk_1ba4 = 0;
                 a = 1;
@@ -2712,7 +2712,7 @@ s32 MapSnatch::vfunc_2() {
                 mUnk_1ba8 = 0;
                 mUnk_1ba2 = 10;
                 func_020707c8(data_020f4724);
-                func_02020214(data_020f18c8, 10);
+                StartMainFadeToBlack(data_020f18c8, 10);
                 func_0204cff8(this);
                 mUnk_1a1c = 2;
                 mUnk_1a20 = 10;
@@ -2732,7 +2732,7 @@ s32 MapSnatch::vfunc_2() {
             break;
         case 3:
             mUnk_1b01 = 0;
-            if (func_02020278(data_020f18c8) != 0) {
+            if (IsMainScreenFadeDone(data_020f18c8) != 0) {
                 StopStream(gStreamSound, 0);
                 data_020f1908 = 1;
                 data_020f1904 = 0;
@@ -2742,7 +2742,7 @@ s32 MapSnatch::vfunc_2() {
                 vfunc_56(0);
                 func_02049bf4(this);
                 func_0204d8e0(this);
-                func_020202dc(data_020f18c8, 10);
+                FadeInMainScreen(data_020f18c8, 10);
                 func_0204d010(this);
                 mUnk_1b2f = 1;
                 func_0204ea7c(this);
@@ -2759,7 +2759,7 @@ s32 MapSnatch::vfunc_2() {
             if (a != 0) {
                 mUnk_1ba8 = 0;
                 mUnk_1ba2 = 10;
-                func_02020214(data_020f18c8, 10);
+                StartMainFadeToBlack(data_020f18c8, 10);
                 func_0204cff8(this);
                 mUnk_1a1c = 1;
                 mUnk_1a20 = 10;
@@ -2786,7 +2786,7 @@ s32 MapSnatch::vfunc_2() {
                     gWazaSound->mUseFullVolume = 0;
                     mUnk_1ba8 = 0;
                     mUnk_1ba2 = 10;
-                    func_02020214(data_020f18c8, 10);
+                    StartMainFadeToBlack(data_020f18c8, 10);
                     func_0204cff8(this);
                     mUnk_1a1c = 1;
                     mUnk_1a20 = 10;
@@ -3123,7 +3123,7 @@ s32 MapSnatch::vfunc_2() {
             mUnk_1ba4 = 0x60000;
             if (mUnk_1b22 != 0) {
                 mUnk_1b22 = mUnk_1b22 - 1;
-            } else if (func_02020414(data_020f18c8) != 0) {
+            } else if (IsMainScreenFadedIn(data_020f18c8) != 0) {
                 func_02048d0c(this);
                 func_02070aac(data_020f4724, 7, 128, 96, 0);
                 func_0204eb6c(this);
@@ -3165,7 +3165,7 @@ s32 MapSnatch::vfunc_2() {
             mUnk_1ba4 = 0x60000;
             if (mUnk_1b22 != 0) {
                 mUnk_1b22 = mUnk_1b22 - 1;
-            } else if (func_02020414(data_020f18c8) != 0) {
+            } else if (IsMainScreenFadedIn(data_020f18c8) != 0) {
                 if (func_020708b0(data_020f4724) == 0) {
                     func_02048ca8(this);
                     func_0204eb6c(this);
@@ -3661,7 +3661,7 @@ s32 MapSnatch::vfunc_21(UnkStruct_020346f0 *a) {
     s32 f;
     s32 x;
     s32 y;
-    if (func_02020414(data_020f18c8) == 0) {
+    if (IsMainScreenFadedIn(data_020f18c8) == 0) {
         return 0;
     }
     if (mUnk_1afe == 0 && mUnk_1b04 == 0 && mUnk_1b05 == 0 && mUnk_1b06 == 0) {

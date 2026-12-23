@@ -37,21 +37,21 @@ static inline s32 func_02097160_inline(CompressibleFile *f) {
 }
 
 KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
-    func_02029390("obj_next_msg.dat");
-    mUnk_50 = (s32) func_02029380((u8 *) "standObjDesc");
+    LoadDataFile("obj_next_msg.dat");
+    mUnk_50 = (s32) FindDesc((u8 *) "standObjDesc");
     func_02097aa8(this, 1);
     Vec3 v;
     SetVec(&v, 0x100, 0x100, 0x800);
-    func_02029efc(this, &v);
+    SetObjPositionVec(this, &v);
 }
 
 void func_02097aa8(KeyWaitObj *a, s32 b) {
-    func_02029f5c(a, b);
+    SetObjParked(a, b);
     if (b == 0) {
-        func_0202a088(a, a->mUnk_50, 1, 1);
+        SetObjDesc(a, a->mUnk_50, 1, 1);
     } else {
-        func_02029de4(a);
-        func_02029d60(a);
+        FreeObjCharsVram(a);
+        FreeObjPaletteVram(a);
     }
 }
 
@@ -575,7 +575,7 @@ void func_02096d34(UnkStruct_02096d18 *a, s32 b, s32 c) {
         a->mUnk_35e0 = new KeyWaitObj;
     }
     SetVec(&v, b, c, 0x800);
-    func_02029efc(a->mUnk_35e0, &v);
+    SetObjPositionVec(a->mUnk_35e0, &v);
     func_02097aa8(a->mUnk_35e0, 0);
 }
 
@@ -594,8 +594,8 @@ ObjOpenWin::ObjOpenWin() : ObjBase(0, 0) {
     mUnk_64.y = mUnk_64.z;
     mUnk_64.x = mUnk_64.y;
     mUnk_84 = 0;
-    func_02029390("window/msg_anime.dat");
-    mUnk_50 = (s32) func_02029380((u8 *) "standObjDesc");
+    LoadDataFile("window/msg_anime.dat");
+    mUnk_50 = (s32) FindDesc((u8 *) "standObjDesc");
 }
 
 ObjOpenWin::~ObjOpenWin() {
@@ -605,7 +605,7 @@ ObjOpenWin::~ObjOpenWin() {
 }
 
 void func_02096c60(ObjOpenWin *a) {
-    func_02029f5c(a, 1);
+    SetObjParked(a, 1);
     func_02096ba8(a);
 }
 
@@ -618,7 +618,7 @@ void ObjOpenWin::vfunc_08() {
         mUnk_84 = mUnk_84 - 1;
         if (mUnk_84 > 10) {
             AddToVec(&mUnk_58, &mUnk_64);
-            func_02029efc(this, &mUnk_58);
+            SetObjPositionVec(this, &mUnk_58);
             mUnk_70 = mUnk_80;
             mUnk_74 = 0;
             mUnk_78 = 0;
@@ -630,20 +630,20 @@ void ObjOpenWin::vfunc_08() {
             }
         } else if (mUnk_84 <= 0) {
             mUnk_54 = 0;
-            func_02029f3c(this, 1);
+            SetObjAnimPaused(this, 1);
         }
     }
 }
 
-void ObjOpenWin::vfunc_10() {
-    if (func_02029e68(this) == 0) {
-        Obj::vfunc_10();
+void ObjOpenWin::DrawObj() {
+    if (IsObjParked(this) == 0) {
+        Obj::DrawObj();
     }
 }
 
 void func_02096ba8(ObjOpenWin *a) {
-    func_02029de4(a);
-    func_02029d60(a);
+    FreeObjCharsVram(a);
+    FreeObjPaletteVram(a);
 }
 
 UnkStruct_02096674::UnkStruct_02096674()
