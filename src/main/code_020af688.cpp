@@ -246,8 +246,8 @@ void Item::func_020023b8() {
             }
         }
     }
-    func_02004a24((UnkStruct_02007bc4 *) this);
-    func_02004768((UnkStruct_02007bc4 *) this);
+    UpdateCharacterTintAndEffects((UnkStruct_02007bc4 *) this);
+    UpdateCharacterVelocity((UnkStruct_02007bc4 *) this);
     switch (mState) {
         case 1: {
             if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != 0) {

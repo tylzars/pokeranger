@@ -138,7 +138,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
     if (ShouldSkipUpdate(this) != 0) {
         return;
     }
-    func_02004a24(this);
+    UpdateCharacterTintAndEffects(this);
     mUpdateFrames = mUpdateFrames + 1;
     UpdateNpcCollision();
     UpdateNoHitTimers();
@@ -153,7 +153,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
     mUnk_370 = mUnk_374;
     vfunc_138();
     mCollisionBits = GetProbeNonFlowCollisionAt(&mProbe, vfunc_130());
-    func_02004768(this);
+    UpdateCharacterVelocity(this);
     s32 moveX = GetCharacterMoveX(this);
     SetVec(&input, moveX, 0, -GetCharacterMoveY(this));
     inputLength = GetVecLengthXZ(&input);
@@ -725,7 +725,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             mVerticalVelocity = 0;
             ClearVelocity();
             if (IsAnimEnding(mAnim, mData) != 0) {
-                func_020082d4();
+                StopPose();
             }
             break;
         case 10:

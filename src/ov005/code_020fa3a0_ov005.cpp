@@ -71,25 +71,41 @@
 #include "main/code_02097e5c.h"
 #include "main/code_02097e70.h"
 #include "code_020c833c.h"
+#define NAMESELECT_PLAYER_DESC_STAND2 1
+#define NAMESELECT_PLAYER_DESC_POSE 2
+#define NAMESELECT_PLAYER_DESC_POSE_KO 3
+#define NAMESELECT_CHAR_SPACE 32
+#define NAMESELECT_INPUT_STATE_FADE_IN 0
+#define NAMESELECT_INPUT_STATE_TYPE 1
+#define NAMESELECT_INPUT_STATE_POSE 2
+#define NAMESELECT_CONFIRM_STATE_FADE_IN 0
+#define NAMESELECT_CONFIRM_STATE_MESSAGE 1
+#define NAMESELECT_CONFIRM_STATE_CHOOSE 2
+#define NAMESELECT_CONFIRM_STATE_CHOSEN 3
+#define NAMESELECT_CONFIRM_STATE_FADE_OUT 4
+#define NAMESELECT_FINISH_STATE_WAIT 0
+#define NAMESELECT_FINISH_STATE_SHOW 1
+#define NAMESELECT_PLAYER_DESC_STAND 0
 
 #pragma thumb on
 
-static u32 data_ov005_020fd8d4[] = {0xce0006, 0xce0007, 0xce0008, 0xce0009, 0xce000a, 0xce000b, 0xce000c, 0xce000d};
-static Unk020fd6e4 data_ov005_020fd8f4[] = {
+static u32 gNameselectLineTextIds[] = {0xce0006, 0xce0007, 0xce0008, 0xce0009, 0xce000a, 0xce000b, 0xce000c, 0xce000d};
+static CharVariantRange gFirstVariantRanges[] = {
     {139, 162, 2}, {164, 169, 2}, {175, 189, 3}, {235, 258, 2}, {260, 265, 2}, {271, 285, 3},
 };
-static UnkStruct_020e89dc data_ov005_020fd780[] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
-static u32 data_ov005_020fd6c0[] = {0xce0010};
-static Unk020fd6e4 data_ov005_020fd6e4[] = {{175, 189, 3}, {271, 285, 3}};
-static u16 data_ov005_020fd760[] = {0x184, 0x196, 0x19c, 0x1a4, 0x1b6, 0x1bc, 0};
-static const Unk020fd690 data_ov005_020fd690 = {0xc00, -0xc00, -0x1000, 0x1000};
+static UnkStruct_020e89dc gNameselectFontTable[] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
+static u32 gNameselectKeyTextIds[] = {0xce0010};
+static CharVariantRange gSecondVariantRanges[] = {{175, 189, 3}, {271, 285, 3}};
+// Not copied, as NameselectSetString.mPage stays 0.
+static u16 gNameselectKeyOverrides[] = {0x184, 0x196, 0x19c, 0x1a4, 0x1b6, 0x1bc, 0};
+static const OrthoBounds gNameselectOrthoBounds = {0xc00, -0xc00, -0x1000, 0x1000};
 
-static inline s32 func_020fcac8_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsNameselectFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline u32 func_020fcac8_inline2(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 GetNameselectBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 inline Billboard::Billboard() {
@@ -114,7 +130,7 @@ inline Billboard::Billboard(ObjDescEntry *b) {
 
 inline NameselectPlayerS::SubEffect::SubEffect(ObjDescEntry *a) : Billboard(a) {}
 
-NameselectPlayer::NameselectPlayer(u8 a) : mUnk_2b0(0) {
+NameselectPlayer::NameselectPlayer(u8 a) : mFile(NULL) {
     DataFile u;
     CompressibleFile f;
     ClearDataFile(&u);
@@ -124,295 +140,296 @@ NameselectPlayer::NameselectPlayer(u8 a) : mUnk_2b0(0) {
     } else {
         OpenCompressibleFile(&f, "mainmenu/icon_heroine.dat");
     }
-    mUnk_2b0 = AllocBlock(func_020fcac8_inline2(&f, 1));
-    ReadFileData(&f, mUnk_2b0, 0);
-    DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
+    mFile = AllocBlock(GetNameselectBufferSize(&f, 1));
+    ReadFileData(&f, mFile, 0);
+    DC_FlushRange(mFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mFile, GetFileDataSize(&f));
     SetBillboardDataAndRestart(this, (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc"));
-    if (func_020fcac8_inline(&f) != 0) {
+    if (IsNameselectFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
 NameselectPlayer::~NameselectPlayer() {
-    if (mUnk_2b0 != 0) {
-        FreeBlock(mUnk_2b0);
+    if (mFile != NULL) {
+        FreeBlock(mFile);
     }
 }
 
-void func_ov005_020fd4a0(NameselectPlayer *a) {
-    AdvanceBillboardAnim(a);
+void UpdateNameselectPlayer(NameselectPlayer *player) {
+    AdvanceBillboardAnim(player);
 }
 
-void func_ov005_020fd468(NameselectPlayer *a) {
+void DrawNameselectPlayer(NameselectPlayer *player) {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
-    a->Draw();
+    player->Draw();
 }
 
-NameselectPlayerS::NameselectPlayerS(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2c8(a), mUnk_2cc(0), mUnk_2cd(0) {
+NameselectPlayerS::NameselectPlayerS(u8 a)
+    : mFile(NULL), mEffect(NULL), mPlayerKind(a), mDescIndex(NAMESELECT_PLAYER_DESC_STAND), mFgmTimer(0) {
     DataFile u;
     CompressibleFile f;
     ClearDataFile(&u);
     InitFile(&f);
-    if (mUnk_2c8 == 0) {
+    if (mPlayerKind == 0) {
         OpenCompressibleFile(&f, "player/hero");
     } else {
         OpenCompressibleFile(&f, "player/heroine");
     }
-    mUnk_2b0 = AllocBlock(func_020fcac8_inline2(&f, 1));
-    ReadFileData(&f, mUnk_2b0, 0);
-    DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
-    mUnk_2d0[0] = (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc");
-    mUnk_2d0[1] = (ObjDescEntry *) FindDataFileEntry(&u, "stand2ObjDesc");
-    mUnk_2d0[2] = (ObjDescEntry *) FindDataFileEntry(&u, "poseObjDesc");
-    mUnk_2d0[3] = (ObjDescEntry *) FindDataFileEntry(&u, "pose_koObjDesc");
-    func_ov005_020fd08c(this, 0);
-    if (func_020fcac8_inline(&f) != 0) {
+    mFile = AllocBlock(GetNameselectBufferSize(&f, 1));
+    ReadFileData(&f, mFile, 0);
+    DC_FlushRange(mFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mFile, GetFileDataSize(&f));
+    mDescs[NAMESELECT_PLAYER_DESC_STAND] = (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc");
+    mDescs[NAMESELECT_PLAYER_DESC_STAND2] = (ObjDescEntry *) FindDataFileEntry(&u, "stand2ObjDesc");
+    mDescs[NAMESELECT_PLAYER_DESC_POSE] = (ObjDescEntry *) FindDataFileEntry(&u, "poseObjDesc");
+    mDescs[NAMESELECT_PLAYER_DESC_POSE_KO] = (ObjDescEntry *) FindDataFileEntry(&u, "pose_koObjDesc");
+    SetNameselectPlayerSDesc(this, NAMESELECT_PLAYER_DESC_STAND);
+    if (IsNameselectFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
 NameselectPlayerS::~NameselectPlayerS() {
-    if (mUnk_2b4 != 0) {
-        delete mUnk_2b4;
-        mUnk_2b4 = 0;
+    if (mEffect != NULL) {
+        delete mEffect;
+        mEffect = NULL;
     }
-    if (mUnk_2b0 != 0) {
-        FreeBlock(mUnk_2b0);
-    }
-}
-
-void func_ov005_020fd190(NameselectPlayerS *a) {
-    AdvanceBillboardAnim(a);
-    if (a->mUnk_2cd != 0) {
-        a->mUnk_2cd--;
-        if (a->mUnk_2cd == 0) {
-            a->mUnk_2b8.Play(18);
-        }
-    }
-    if (a->mUnk_2b4 != 0) {
-        AdvanceBillboardAnim(a->mUnk_2b4);
-        if (IsAnimEnding(&a->mUnk_2b4->mAnim, a->mUnk_2b4->mData) != 0) {
-            delete a->mUnk_2b4;
-            a->mUnk_2b4 = 0;
-        }
+    if (mFile != NULL) {
+        FreeBlock(mFile);
     }
 }
 
-void func_ov005_020fd148(NameselectPlayerS *a) {
+void UpdateNameselectPlayerS(NameselectPlayerS *player) {
+    AdvanceBillboardAnim(player);
+    if (player->mFgmTimer != 0) {
+        player->mFgmTimer--;
+        if (player->mFgmTimer == 0) {
+            player->mFgm.Play(18);
+        }
+    }
+    if (player->mEffect != NULL) {
+        AdvanceBillboardAnim(player->mEffect);
+        if (IsAnimEnding(&player->mEffect->mAnim, player->mEffect->mData) != 0) {
+            delete player->mEffect;
+            player->mEffect = NULL;
+        }
+    }
+}
+
+void DrawNameselectPlayerS(NameselectPlayerS *player) {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
-    a->Draw();
-    if (a->mUnk_2b4 != 0) {
-        func_ov005_020fd03c(a->mUnk_2b4);
+    player->Draw();
+    if (player->mEffect != NULL) {
+        DrawNameselectPlayerSEffect(player->mEffect);
     }
 }
 
-void func_ov005_020fd08c(NameselectPlayerS *a, s32 b) {
-    NameselectPlayerS::SubEffect *p;
-    a->mUnk_2cc = b;
-    SetBillboardDataAndRestart(a, a->mUnk_2d0[a->mUnk_2cc]);
-    if (b == 2) {
-        if (a->mUnk_2c8 == 0) {
-            a->mUnk_2cd = 150;
+void SetNameselectPlayerSDesc(NameselectPlayerS *player, s32 descIndex) {
+    NameselectPlayerS::SubEffect *effect;
+    player->mDescIndex = descIndex;
+    SetBillboardDataAndRestart(player, player->mDescs[player->mDescIndex]);
+    if (descIndex == NAMESELECT_PLAYER_DESC_POSE) {
+        if (player->mPlayerKind == 0) {
+            player->mFgmTimer = 150;
         } else {
-            a->mUnk_2cd = 135;
+            player->mFgmTimer = 135;
         }
-        if (a->mUnk_2d0[3] != 0) {
-            p = new NameselectPlayerS::SubEffect(a->mUnk_2d0[3]);
-            a->mUnk_2b4 = p;
-            SetBillboardPosition(a->mUnk_2b4, a->vfunc_08());
+        if (player->mDescs[NAMESELECT_PLAYER_DESC_POSE_KO] != NULL) {
+            effect = new NameselectPlayerS::SubEffect(player->mDescs[NAMESELECT_PLAYER_DESC_POSE_KO]);
+            player->mEffect = effect;
+            SetBillboardPosition(player->mEffect, player->vfunc_08());
         }
     }
 }
 
-void func_ov005_020fd03c(NameselectPlayerS::SubEffect *a) {
+void DrawNameselectPlayerSEffect(NameselectPlayerS::SubEffect *effect) {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    a->Draw();
+    effect->Draw();
 }
 
 NameselectSetString::NameselectSetString(s32 a) {
     DataFile u;
     CompressibleFile f;
     ObjDescEntry *t;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
+    mKeyCursor = NULL;
+    mPosCursor = NULL;
+    mPosBillboard = NULL;
+    mCursorFile = NULL;
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/charmake_cursor.dat");
-    mUnk_1c = AllocBlock(func_020fcac8_inline2(&f, 1));
-    ReadFileData(&f, mUnk_1c, 0);
-    DC_FlushRange(mUnk_1c, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_1c, GetFileDataSize(&f));
+    mCursorFile = AllocBlock(GetNameselectBufferSize(&f, 1));
+    ReadFileData(&f, mCursorFile, 0);
+    DC_FlushRange(mCursorFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mCursorFile, GetFileDataSize(&f));
     t = (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc");
-    mUnk_10 = new NameselectSetString::NameselectCursor(t);
-    mUnk_14 = new NameselectSetString::NameselectCursor(t);
-    mUnk_18 = new NameselectSetString::NameselectCursor(t);
-    func_ov005_020fcea0(a);
-    if (func_020fcac8_inline(&f) != 0) {
+    mKeyCursor = new NameselectSetString::NameselectCursor(t);
+    mPosCursor = new NameselectSetString::NameselectCursor(t);
+    mPosBillboard = new NameselectSetString::NameselectCursor(t);
+    Reset(a);
+    if (IsNameselectFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
 NameselectSetString::~NameselectSetString() {
-    if (mUnk_10 != 0) {
-        delete mUnk_10;
+    if (mKeyCursor != NULL) {
+        delete mKeyCursor;
     }
-    if (mUnk_14 != 0) {
-        delete mUnk_14;
+    if (mPosCursor != NULL) {
+        delete mPosCursor;
     }
-    if (mUnk_18 != 0) {
-        delete mUnk_18;
+    if (mPosBillboard != NULL) {
+        delete mPosBillboard;
     }
-    if (mUnk_1c != 0) {
-        FreeBlock(mUnk_1c);
+    if (mCursorFile != NULL) {
+        FreeBlock(mCursorFile);
     }
 }
 
-void NameselectSetString::func_ov005_020fcea0(s32 a) {
-    mUnk_20 = a;
-    mUnk_21 = 0;
-    mUnk_22 = 0;
-    mUnk_24 = 0;
-    mUnk_25 = 0;
-    mUnk_10->func_ov005_020fc8f0(8, 0, 0, 0x400, 0);
-    mUnk_14->func_ov005_020fc8f0(8, 0, 0, 0x400, 0);
-    mUnk_18->func_ov005_020fc8f0(1, 0, 0, 0x800, 0);
-    mUnk_18->mUnk_2b2 = 31;
-    mUnk_23 = 0;
+void NameselectSetString::Reset(s32 maxLength) {
+    mMaxLength = maxLength;
+    mPos = 0;
+    mPage = 0;
+    mTextChanged = FALSE;
+    mPageChanged = FALSE;
+    mKeyCursor->Place(8, 0, 0, 0x400, 0);
+    mPosCursor->Place(8, 0, 0, 0x400, 0);
+    mPosBillboard->Place(1, 0, 0, 0x800, 0);
+    mPosBillboard->mAlpha = 31;
+    mEnabled = FALSE;
 }
 
-s32 func_ov005_020fcac8(NameselectSetString *a, u16 *b) {
+BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
     s32 x;
     s32 y;
     s32 i;
     s32 j;
     s32 k;
-    u16 w;
-    u16 *p;
-    u16 *q;
-    u16 *r;
-    InputMgr *s;
-    a->mUnk_10->func_ov005_020fc9a4();
-    a->mUnk_14->func_ov005_020fc9a4();
-    a->mUnk_18->func_ov005_020fc9a4();
-    a->mUnk_24 = 0;
-    a->mUnk_25 = 0;
-    a->mUnk_14->func_ov005_020fc8f0(8, 97 + a->mUnk_21 * 11, 150, 0x400, -1);
-    i = a->mUnk_21;
-    if (i == a->mUnk_20 - 1 && b[i] != 0) {
-        a->mUnk_18->func_ov005_020fc8f0(7, 96, 150, 0x800, -1);
+    u16 keyCode;
+    u16 *keyText;
+    u16 *keyChar;
+    u16 *textChar;
+    InputMgr *input;
+    keys->mKeyCursor->Update();
+    keys->mPosCursor->Update();
+    keys->mPosBillboard->Update();
+    keys->mTextChanged = FALSE;
+    keys->mPageChanged = FALSE;
+    keys->mPosCursor->Place(8, 97 + keys->mPos * 11, 150, 0x400, -1);
+    i = keys->mPos;
+    if (i == keys->mMaxLength - 1 && text[i] != 0) {
+        keys->mPosBillboard->Place(7, 96, 150, 0x800, -1);
     } else {
-        a->mUnk_18->func_ov005_020fc8f0(i, 96, 150, 0x800, -1);
+        keys->mPosBillboard->Place(i, 96, 150, 0x800, -1);
     }
-    if (a->mUnk_23 == 0) {
-        return 0;
+    if (keys->mEnabled == 0) {
+        return FALSE;
     }
     if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-        s = gInputMgr;
-        x = (u32) (s->mUnk_1c.mTouchX - 12) / 13;
-        y = (u32) (s->mUnk_1c.mTouchY - 99) / 15;
+        input = gInputMgr;
+        x = (u32) (input->mUnk_1c.mTouchX - 12) / 13;
+        y = (u32) (input->mUnk_1c.mTouchY - 99) / 15;
         if (x >= 0 && x < 18 && y >= 0 && y < 5) {
             if (x >= 14 && x <= 17) {
                 if (y == 4) {
-                    a->mUnk_10->func_ov005_020fc8f0(9, 195, 106 - (y + 1) * 15, 0x400, 15);
-                    i = a->mUnk_21;
+                    keys->mKeyCursor->Place(9, 195, 106 - (y + 1) * 15, 0x400, 15);
+                    i = keys->mPos;
                     if (i != 0) {
                         for (j = i; j >= 0; j--) {
-                            if (b[j] != 0 && b[j] != 32) {
+                            if (text[j] != 0 && text[j] != NAMESELECT_CHAR_SPACE) {
                                 break;
                             }
                         }
                         if (j < 0) {
                             for (; i >= 0; i--) {
-                                b[i] = 0;
+                                text[i] = 0;
                             }
-                            a->mUnk_21 = 0;
-                            a->mUnk_24 = 1;
+                            keys->mPos = 0;
+                            keys->mTextChanged = TRUE;
                         }
                     } else {
-                        a->mUnk_24 = 1;
+                        keys->mTextChanged = TRUE;
                     }
-                    a->mUnk_00.Play(34);
-                    return 1;
+                    keys->mFgm.Play(34);
+                    return TRUE;
                 }
                 if (y == 3) {
-                    a->mUnk_10->func_ov005_020fc8f0(9, 195, 106 - (y + 1) * 15, 0x400, 15);
-                    a->mUnk_24 = 1;
-                    i = a->mUnk_21;
-                    if (i == a->mUnk_20 - 1 && b[i] != 0) {
-                        b[i] = 0;
+                    keys->mKeyCursor->Place(9, 195, 106 - (y + 1) * 15, 0x400, 15);
+                    keys->mTextChanged = TRUE;
+                    i = keys->mPos;
+                    if (i == keys->mMaxLength - 1 && text[i] != 0) {
+                        text[i] = 0;
                     } else {
                         if (i != 0) {
-                            a->mUnk_21--;
+                            keys->mPos--;
                         }
-                        b[a->mUnk_21] = 0;
+                        text[keys->mPos] = 0;
                     }
-                    a->mUnk_00.Play(32);
-                    return 0;
+                    keys->mFgm.Play(32);
+                    return FALSE;
                 }
             }
             if (x >= 6 && x <= 9) {
-                a->mUnk_10->func_ov005_020fc8f0(9, 90, 106 - (y + 1) * 15, 0x400, 15);
+                keys->mKeyCursor->Place(9, 90, 106 - (y + 1) * 15, 0x400, 15);
                 if (y == 4) {
-                    b[a->mUnk_21] = 32;
-                    if (a->mUnk_21 < a->mUnk_20 - 1) {
-                        a->mUnk_21 = a->mUnk_21 + 1;
+                    text[keys->mPos] = NAMESELECT_CHAR_SPACE;
+                    if (keys->mPos < keys->mMaxLength - 1) {
+                        keys->mPos = keys->mPos + 1;
                     }
-                    a->mUnk_00.Play(34);
-                    a->mUnk_24 = 1;
-                    return 0;
+                    keys->mFgm.Play(34);
+                    keys->mTextChanged = TRUE;
+                    return FALSE;
                 }
             }
-            p = GetKindText(gMessageTextMgr, 21, data_ov005_020fd6c0[a->mUnk_22]);
-            if (gGameData->mUnk_0003 == 1 && a->mUnk_22 == 2) {
-                for (k = 0; k < data_ov005_020fd760[k]; k++) {
-                    p[k + 57] = data_ov005_020fd760[k];
+            keyText = GetKindText(gMessageTextMgr, 21, gNameselectKeyTextIds[keys->mPage]);
+            if (gGameData->mUnk_0003 == 1 && keys->mPage == 2) {
+                for (k = 0; k < gNameselectKeyOverrides[k]; k++) {
+                    keyText[k + 57] = gNameselectKeyOverrides[k];
                 }
             }
-            q = &p[x + y * 18];
-            w = *q;
-            a->mUnk_10->func_ov005_020fc8f0(8, x * 13 + 14, 105 - (y + 1) * 15, 0x400, 15);
-            if ((u16) (w + 0xfebc) <= 1) {
-                i = a->mUnk_21;
+            keyChar = &keyText[x + y * 18];
+            keyCode = *keyChar;
+            keys->mKeyCursor->Place(8, x * 13 + 14, 105 - (y + 1) * 15, 0x400, 15);
+            if ((u16) (keyCode + 0xfebc) <= 1) {
+                i = keys->mPos;
                 if (i != 0) {
-                    if (i != a->mUnk_20 - 1 || b[i] == 0) {
+                    if (i != keys->mMaxLength - 1 || text[i] == 0) {
                         i--;
                     }
-                    if (w == 0x144) {
+                    if (keyCode == 0x144) {
                         j = 0;
-                        r = &b[i];
+                        textChar = &text[i];
                         for (; j < 6; j++) {
-                            u16 v = *r;
-                            if (data_ov005_020fd8f4[j].mUnk_00 <= v && v <= data_ov005_020fd8f4[j].mUnk_02) {
-                                s32 m = (v - data_ov005_020fd8f4[j].mUnk_00) % data_ov005_020fd8f4[j].mUnk_04;
-                                if (m < data_ov005_020fd8f4[j].mUnk_04) {
-                                    *r += 1 - m;
+                            u16 v = *textChar;
+                            if (gFirstVariantRanges[j].mFirst <= v && v <= gFirstVariantRanges[j].mLast) {
+                                s32 m = (v - gFirstVariantRanges[j].mFirst) % gFirstVariantRanges[j].mGroupSize;
+                                if (m < gFirstVariantRanges[j].mGroupSize) {
+                                    *textChar += 1 - m;
                                 }
                                 break;
                             }
                         }
-                        if (*r == 230) {
-                            *r = 0x134;
+                        if (*textChar == 230) {
+                            *textChar = 0x134;
                         }
                     } else {
                         j = 0;
-                        r = &b[i];
+                        textChar = &text[i];
                         for (; j < 2; j++) {
-                            u16 v = *r;
-                            if (data_ov005_020fd6e4[j].mUnk_00 <= v && v <= data_ov005_020fd6e4[j].mUnk_02) {
-                                s32 m = (v - data_ov005_020fd6e4[j].mUnk_00) % data_ov005_020fd6e4[j].mUnk_04;
-                                if (m < data_ov005_020fd6e4[j].mUnk_04) {
-                                    *r += 2 - m;
+                            u16 v = *textChar;
+                            if (gSecondVariantRanges[j].mFirst <= v && v <= gSecondVariantRanges[j].mLast) {
+                                s32 m = (v - gSecondVariantRanges[j].mFirst) % gSecondVariantRanges[j].mGroupSize;
+                                if (m < gSecondVariantRanges[j].mGroupSize) {
+                                    *textChar += 2 - m;
                                 }
                                 break;
                             }
@@ -420,65 +437,65 @@ s32 func_ov005_020fcac8(NameselectSetString *a, u16 *b) {
                     }
                 }
             } else {
-                b[a->mUnk_21] = *q;
-                if (a->mUnk_21 < a->mUnk_20 - 1) {
-                    a->mUnk_21 = a->mUnk_21 + 1;
+                text[keys->mPos] = *keyChar;
+                if (keys->mPos < keys->mMaxLength - 1) {
+                    keys->mPos = keys->mPos + 1;
                 }
             }
-            a->mUnk_00.Play(34);
-            a->mUnk_24 = 1;
+            keys->mFgm.Play(34);
+            keys->mTextChanged = TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_ov005_020fcab0(NameselectSetString *a) {
-    a->mUnk_10->func_ov005_020fc968();
-    a->mUnk_14->func_ov005_020fc968();
-    a->mUnk_18->func_ov005_020fc968();
+void DrawNameselectSetString(NameselectSetString *keys) {
+    keys->mKeyCursor->DrawWithAlpha();
+    keys->mPosCursor->DrawWithAlpha();
+    keys->mPosBillboard->DrawWithAlpha();
 }
 
 NameselectSetString::NameselectCursor::NameselectCursor(ObjDescEntry *b) {
-    mUnk_2b0 = 0;
-    mUnk_2b2 = 15;
+    mAnimId = 0;
+    mAlpha = 15;
     SetBillboardDataAndRestart(this, b);
-    SetAnim(&mAnim, mData, mUnk_2b0);
+    SetAnim(&mAnim, mData, mAnimId);
     mDrawFlags |= 1;
 }
 
 NameselectSetString::NameselectCursor::~NameselectCursor() {}
 
-void NameselectSetString::NameselectCursor::func_ov005_020fc9a4() {
-    if (mUnk_2b1 > 0) {
-        mUnk_2b1--;
-        if (mUnk_2b1 == 0) {
+void NameselectSetString::NameselectCursor::Update() {
+    if (mTimer > 0) {
+        mTimer--;
+        if (mTimer == 0) {
             mDrawFlags |= 1;
         }
     }
 }
 
-void NameselectSetString::NameselectCursor::func_ov005_020fc968() {
-    if (mUnk_2b2 != 0) {
-        SetZSortPolygonAttr(this, 0, 0, 3, 21, mUnk_2b2, 0);
+void NameselectSetString::NameselectCursor::DrawWithAlpha() {
+    if (mAlpha != 0) {
+        SetZSortPolygonAttr(this, 0, 0, 3, 21, mAlpha, 0);
         DrawOrAddZSort(this, vfunc_08()->z, 3);
     }
 }
 
-void NameselectSetString::NameselectCursor::func_ov005_020fc8f0(s8 a, s32 b, s32 c, s32 d, s8 e) {
-    Vec3 v;
-    mUnk_2b0 = a;
-    mUnk_2b1 = e;
-    SetAnim(&mAnim, mData, mUnk_2b0);
-    if (mUnk_2b1 == 0) {
+void NameselectSetString::NameselectCursor::Place(s8 animId, s32 x, s32 y, s32 z, s8 frames) {
+    Vec3 position;
+    mAnimId = animId;
+    mTimer = frames;
+    SetAnim(&mAnim, mData, mAnimId);
+    if (mTimer == 0) {
         mDrawFlags |= 1;
     } else {
         mDrawFlags &= ~1;
     }
-    SetVec(&v, (b - 128) << 5, (c - 96) << 5, d);
-    SetBillboardPosition(this, &v);
+    SetVec(&position, (x - 128) << 5, (y - 96) << 5, z);
+    SetBillboardPosition(this, &position);
 }
 
-void func_ov005_020fc8d8() {
+void ModeNameselectVBlank() {
     *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
 }
 
@@ -521,13 +538,13 @@ ModeNameselectInit::ModeNameselectInit() {
     SetRegionRangesEx(gRegionAllocator, 0, 0, 0x4000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0, 0, 0x4000, 0x8000,
                       0x8000, 0x10000, 0x10000, 0x18000);
     ResetRanges(gRangeAllocator);
-    SetIntrHandler(1, func_ov005_020fc8d8);
+    SetIntrHandler(1, ModeNameselectVBlank);
 }
 
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    gBgMgr = 0;
+    gBgMgr = NULL;
 }
 
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
@@ -536,148 +553,148 @@ inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
 ModeNameselect::ModeNameselect()
-    : mUnk_158(0x3d000), mUnk_190(0), mUnk_1194(0), mUnk_1198(0), mUnk_119c(0), mUnk_11c4(0) {
+    : mHeap(0x3d000), mMenu(NULL), mSyoumei2File(NULL), mSyoumei1File(NULL), mSyoumei2Bg(0), mSyoumei1Bg(0) {
     DataFile u;
     CompressibleFile f;
     BgDesc *x;
     u8 *y;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1a00;
-    Unk020aef18E l(&mUnk_158);
+    Unk020aef18E l(&mHeap);
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/menu_syoumei2.dat");
-    mUnk_1194 = (u8 *) AllocBlock(func_020fcac8_inline2(&f, 1));
-    ReadFileData(&f, mUnk_1194, 0);
-    DC_FlushRange(mUnk_1194, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_1194, GetFileDataSize(&f));
+    mSyoumei2File = AllocBlock(GetNameselectBufferSize(&f, 1));
+    ReadFileData(&f, mSyoumei2File, 0);
+    DC_FlushRange(mSyoumei2File, GetFileDataSize(&f));
+    LoadDataFileData(&u, mSyoumei2File, GetFileDataSize(&f));
     x = (BgDesc *) FindDataFileEntry(&u, "menu_syoumei2Desc");
-    SetBgScreenEntryCount(&mUnk_119c, 0x400);
-    SetBgScreenMap(&mUnk_119c, mUnk_194);
-    InitBg(&mUnk_119c, 5, 0x4000, 0x100, 0x400);
-    SetupBg(&mUnk_119c, x, 5, 0, 0);
+    SetBgScreenEntryCount(&mSyoumei2Bg, 0x400);
+    SetBgScreenMap(&mSyoumei2Bg, mScreenMaps);
+    InitBg(&mSyoumei2Bg, 5, 0x4000, 0x100, 0x400);
+    SetupBg(&mSyoumei2Bg, x, 5, 0, 0);
     OpenCompressibleFile(&f, "mainmenu/menu_syoumei1.dat");
-    mUnk_1198 = (u8 *) AllocBlock(func_020fcac8_inline2(&f, 1));
-    ReadFileData(&f, mUnk_1198, 0);
-    DC_FlushRange(mUnk_1198, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_1198, GetFileDataSize(&f));
+    mSyoumei1File = AllocBlock(GetNameselectBufferSize(&f, 1));
+    ReadFileData(&f, mSyoumei1File, 0);
+    DC_FlushRange(mSyoumei1File, GetFileDataSize(&f));
+    LoadDataFileData(&u, mSyoumei1File, GetFileDataSize(&f));
     x = (BgDesc *) FindDataFileEntry(&u, "menu_syoumei1Desc");
-    SetBgScreenEntryCount(&mUnk_11c4, 0x400);
-    SetBgScreenMap(&mUnk_11c4, mUnk_194 + 0x800);
-    InitBg(&mUnk_11c4, 7, 0x8000, 0xc0, 0x400);
-    SetupBg(&mUnk_11c4, x, 7, 0, 0);
+    SetBgScreenEntryCount(&mSyoumei1Bg, 0x400);
+    SetBgScreenMap(&mSyoumei1Bg, mScreenMaps + 0x800);
+    InitBg(&mSyoumei1Bg, 7, 0x8000, 0xc0, 0x400);
+    SetupBg(&mSyoumei1Bg, x, 7, 0, 0);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_hero2.dat");
     } else {
         OpenCompressibleFile(&f, "mainmenu/icon_heroine2.dat");
     }
-    mUnk_11ec = (u8 *) AllocBlock(func_020fcac8_inline2(&f, 1));
-    ReadFileData(&f, mUnk_11ec, 0);
-    DC_FlushRange(mUnk_11ec, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_11ec, GetFileDataSize(&f));
+    mIconFile = AllocBlock(GetNameselectBufferSize(&f, 1));
+    ReadFileData(&f, mIconFile, 0);
+    DC_FlushRange(mIconFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mIconFile, GetFileDataSize(&f));
     y = FindDataFileEntry(&u, "standObjDesc");
-    mUnk_11f0 = new Obj(32);
-    SetObjDesc(mUnk_11f0, y, 2, 1);
-    SetObjAnim(mUnk_11f0, 0);
-    func_02029ee4(mUnk_11f0, 1);
-    SetObjPosition(mUnk_11f0, 204, 115);
-    SetObjReverseParts(mUnk_11f0, 1);
+    mIconObj = new Obj(32);
+    SetObjDesc(mIconObj, y, 2, 1);
+    SetObjAnim(mIconObj, 0);
+    func_02029ee4(mIconObj, 1);
+    SetObjPosition(mIconObj, 204, 115);
+    SetObjReverseParts(mIconObj, TRUE);
     OpenCompressibleFile(&f, "mainmenu/icon_clip.dat");
-    mUnk_11f4 = (u8 *) AllocBlock(func_020fcac8_inline2(&f, 1));
-    ReadFileData(&f, mUnk_11f4, 0);
-    DC_FlushRange(mUnk_11f4, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_11f4, GetFileDataSize(&f));
+    mClipFile = AllocBlock(GetNameselectBufferSize(&f, 1));
+    ReadFileData(&f, mClipFile, 0);
+    DC_FlushRange(mClipFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mClipFile, GetFileDataSize(&f));
     y = FindDataFileEntry(&u, "standObjDesc");
-    mUnk_11f8 = new Obj(32);
-    SetObjDesc(mUnk_11f8, y, 1, 1);
-    SetObjAnim(mUnk_11f8, 0);
-    func_02029ee4(mUnk_11f8, 0);
-    SetObjPosition(mUnk_11f8, 223, 18);
-    SetObjReverseParts(mUnk_11f8, 1);
-    func_ov005_020fbdbc(31);
-    if (func_020fcac8_inline(&f) != 0) {
+    mClipObj = new Obj(32);
+    SetObjDesc(mClipObj, y, 1, 1);
+    SetObjAnim(mClipObj, 0);
+    func_02029ee4(mClipObj, 0);
+    SetObjPosition(mClipObj, 223, 18);
+    SetObjReverseParts(mClipObj, TRUE);
+    ChangeMenu(31);
+    if (IsNameselectFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
 ModeNameselect::~ModeNameselect() {
-    SetIntrHandler(1, 0);
-    if (mUnk_1194 != 0) {
-        FreeBlock(mUnk_1194);
+    SetIntrHandler(1, NULL);
+    if (mSyoumei2File != NULL) {
+        FreeBlock(mSyoumei2File);
     }
-    if (mUnk_1198 != 0) {
-        FreeBlock(mUnk_1198);
+    if (mSyoumei1File != NULL) {
+        FreeBlock(mSyoumei1File);
     }
-    if (mUnk_11ec != 0) {
-        FreeBlock(mUnk_11ec);
+    if (mIconFile != NULL) {
+        FreeBlock(mIconFile);
     }
-    if (mUnk_11f4 != 0) {
-        FreeBlock(mUnk_11f4);
+    if (mClipFile != NULL) {
+        FreeBlock(mClipFile);
     }
-    if (mUnk_11f0 != 0) {
-        delete mUnk_11f0;
+    if (mIconObj != NULL) {
+        delete mIconObj;
     }
-    if (mUnk_11f8 != 0) {
-        delete mUnk_11f8;
+    if (mClipObj != NULL) {
+        delete mClipObj;
     }
-    if (mUnk_190 != 0) {
-        delete mUnk_190;
+    if (mMenu != NULL) {
+        delete mMenu;
     }
     RemoveUnusedDataFiles(GetDataFileCache());
 }
 
 FactoryBase *ModeNameselect::UpdateMode() {
-    HeapView *volatile a;
-    HeapView *b;
-    HeapView *c;
-    s32 d;
-    UpdateMessageWindows(&mUnk_ec);
-    b = (HeapView *) &mUnk_158;
-    a = ExchangeWord(&gHeapMgr->mCurrentHeap, &b);
-    d = mUnk_190->func_v2();
-    c = a;
-    ExchangeWord(&gHeapMgr->mCurrentHeap, &c);
-    if (d != mUnk_190->func_v6()) {
-        if (d == 26) {
+    HeapView *volatile previousHeap;
+    HeapView *heap;
+    HeapView *restoredHeap;
+    s32 menuId;
+    UpdateMessageWindows(&mMessageWindowMgr);
+    heap = (HeapView *) &mHeap;
+    previousHeap = ExchangeWord(&gHeapMgr->mCurrentHeap, &heap);
+    menuId = mMenu->func_v2();
+    restoredHeap = previousHeap;
+    ExchangeWord(&gHeapMgr->mCurrentHeap, &restoredHeap);
+    if (menuId != mMenu->func_v6()) {
+        if (menuId == 26) {
             SetupStartAtMission1012(gGameData);
             return gFactoryModeField;
         }
-        func_ov005_020fbdbc(d);
+        ChangeMenu(menuId);
     }
     return 0;
 }
 
 void ModeNameselect::DrawMode() {
-    mUnk_190->func_v3();
+    mMenu->func_v3();
 }
 
-void ModeNameselect::func_ov005_020fbdbc(s32 a) {
-    Unk020737c8D u;
-    func_0208ccec(&u);
-    if (mUnk_190 != 0) {
-        mUnk_190->func_v8(&u);
-        delete mUnk_190;
+void ModeNameselect::ChangeMenu(s32 menuId) {
+    Unk020737c8D params;
+    func_0208ccec(&params);
+    if (mMenu != NULL) {
+        mMenu->func_v8(&params);
+        delete mMenu;
     }
     {
-        Unk020aef18E l(&mUnk_158);
-        switch (a) {
+        Unk020aef18E heapScope(&mHeap);
+        switch (menuId) {
             case 31:
-                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectFirst(u);
+                mMenu = (UnkStruct_020fbf4cC *) new MenuNameselectFirst(params);
                 break;
             case 32:
-                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectInput(u);
+                mMenu = (UnkStruct_020fbf4cC *) new MenuNameselectInput(params);
                 break;
             case 33:
-                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectConfirm(u);
+                mMenu = (UnkStruct_020fbf4cC *) new MenuNameselectConfirm(params);
                 break;
             case 34:
-                mUnk_190 = (UnkStruct_020fbf4cC *) new MenuNameselectFinish(u);
+                mMenu = (UnkStruct_020fbf4cC *) new MenuNameselectFinish(params);
                 break;
         }
     }
 }
 
 MenuNameselectBase::MenuNameselectBase(const Unk020737c8D &a)
-    : MenuBase(a), mUnk_15e8(0), mUnk_15ec(0), mUnk_15f0(0), mUnk_1618(0) {
+    : MenuBase(a), mSyoumei4File(NULL), mSyoumei3File(NULL), mSyoumei4Bg(0), mSyoumei3Bg(0) {
     DataFile u;
     CompressibleFile f;
     BgDesc *q;
@@ -686,48 +703,48 @@ MenuNameselectBase::MenuNameselectBase(const Unk020737c8D &a)
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/menu_syoumei4.dat");
-    mUnk_15e8 = AllocBlock(func_020fcac8_inline2(&f, 1));
-    ReadFileData(&f, mUnk_15e8, 0);
-    DC_FlushRange(mUnk_15e8, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_15e8, GetFileDataSize(&f));
+    mSyoumei4File = AllocBlock(GetNameselectBufferSize(&f, 1));
+    ReadFileData(&f, mSyoumei4File, 0);
+    DC_FlushRange(mSyoumei4File, GetFileDataSize(&f));
+    LoadDataFileData(&u, mSyoumei4File, GetFileDataSize(&f));
     q = (BgDesc *) FindDataFileEntry(&u, "menu_syoumei4Desc");
     q->mChars->mSize = 0x20;
-    SetBgScreenEntryCount(&mUnk_15f0, 0x400);
-    SetBgScreenMap(&mUnk_15f0, mUnk_05e8);
-    InitBg(&mUnk_15f0, 2, 0x8000, 0x20, 0x400);
-    SetupBg(&mUnk_15f0, q, 2, 0, 0);
+    SetBgScreenEntryCount(&mSyoumei4Bg, 0x400);
+    SetBgScreenMap(&mSyoumei4Bg, mSyoumei4ScreenMap);
+    InitBg(&mSyoumei4Bg, 2, 0x8000, 0x20, 0x400);
+    SetupBg(&mSyoumei4Bg, q, 2, 0, 0);
     OpenCompressibleFile(&f, "mainmenu/menu_syoumei3.dat");
-    mUnk_15ec = AllocBlock(func_020fcac8_inline2(&f, 1));
-    ReadFileData(&f, mUnk_15ec, 0);
-    DC_FlushRange(mUnk_15ec, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_15ec, GetFileDataSize(&f));
+    mSyoumei3File = AllocBlock(GetNameselectBufferSize(&f, 1));
+    ReadFileData(&f, mSyoumei3File, 0);
+    DC_FlushRange(mSyoumei3File, GetFileDataSize(&f));
+    LoadDataFileData(&u, mSyoumei3File, GetFileDataSize(&f));
     q = (BgDesc *) FindDataFileEntry(&u, "menu_syoumei3Desc");
-    SetBgScreenEntryCount(&mUnk_1618, 0x400);
-    SetBgScreenMap(&mUnk_1618, mUnk_0de8);
-    InitBg(&mUnk_1618, 3, 0x8000, 0xc0, 0x400);
-    SetupBg(&mUnk_1618, q, 3, 0, 0);
-    func_ov005_020fb75c();
+    SetBgScreenEntryCount(&mSyoumei3Bg, 0x400);
+    SetBgScreenMap(&mSyoumei3Bg, mSyoumei3ScreenMap);
+    InitBg(&mSyoumei3Bg, 3, 0x8000, 0xc0, 0x400);
+    SetupBg(&mSyoumei3Bg, q, 3, 0, 0);
+    PrintLines();
     FadeInMainScreen(this, 30);
     FadeInSubScreen(this, 30);
-    if (func_020fcac8_inline(&f) != 0) {
+    if (IsNameselectFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
 MenuNameselectBase::~MenuNameselectBase() {
-    if (mUnk_15e8 != 0) {
-        FreeBlock(mUnk_15e8);
+    if (mSyoumei4File != NULL) {
+        FreeBlock(mSyoumei4File);
     }
-    if (mUnk_15ec != 0) {
-        FreeBlock(mUnk_15ec);
+    if (mSyoumei3File != NULL) {
+        FreeBlock(mSyoumei3File);
     }
 }
 
 s32 MenuNameselectBase::func_v2() {
-    return func_v26();
+    return UpdateNameselectMenu();
 }
 
-void MenuNameselectBase::func_ov005_020fb75c() {
+void MenuNameselectBase::PrintLines() {
     s32 i = 0;
     s32 a24 = 0;
     s32 a32 = 0;
@@ -741,119 +758,119 @@ void MenuNameselectBase::func_ov005_020fb75c() {
     u16 m = 1;
     CompressibleFile f;
     CompressibleFile f2;
-    Unk020f4fd0 *g;
-    Unk020f4fd0 *g2;
-    UnkStruct_020e89dc *e;
-    UnkStruct_020e89dc *h;
-    UnkStruct_020e89dc *e2;
-    UnkStruct_020e89dc *h2;
-    FontData *r;
-    FontData *r2;
-    const char *s;
-    const char *s2;
+    Unk020f4fd0 *fontSlot;
+    Unk020f4fd0 *nameFontSlot;
+    UnkStruct_020e89dc *fontRow;
+    UnkStruct_020e89dc *row;
+    UnkStruct_020e89dc *nameFontRow;
+    UnkStruct_020e89dc *nameRow;
+    FontData *fontData;
+    FontData *nameFontData;
+    const char *widthPath;
+    const char *nameWidthPath;
     s32 j;
-    s32 n;
-    u32 n2;
-    const char *u;
-    u16 *x;
+    s32 glyphSize;
+    u32 widthSize;
+    const char *glyphPath;
+    u16 *lineText;
     for (i = 0; i < 8; i++) {
-        SetTextBuffer(&mUnk_05c4, 22, 2, mUnk_0044);
-        g = data_020f4fd0;
-        if (g->mUnk_00 == 0) {
-            e = data_ov005_020fd780;
+        SetTextBuffer(&mTextPrinter, 22, 2, mTextPixels);
+        fontSlot = data_020f4fd0;
+        if (fontSlot->mUnk_00 == NULL) {
+            fontRow = gNameselectFontTable;
             for (j = a24; j < 1; j++) {
-                h = &data_ov005_020fd780[j];
-                if (h->mUnk_00 == 0) {
-                    e = h;
+                row = &gNameselectFontTable[j];
+                if (row->mUnk_00 == 0) {
+                    fontRow = row;
                     break;
                 }
             }
-            r = new FontData;
-            if (r != 0) {
-                u8 b = e->mUnk_0d;
-                s = e->mUnk_08;
-                u = e->mUnk_04;
-                r->mCellWidth = e->mUnk_0c;
-                r->mGlyphHeight = b;
-                InitAndOpenFile(&f, u);
-                n = GetFileDataSize(&f);
-                r->mGlyphs = (u8 *) AllocBlock(n);
-                ReadFileData(&f, r->mGlyphs, a32);
-                DC_FlushRange(r->mGlyphs, n);
-                OpenCompressibleFile(&f, s);
-                n2 = GetFileDataSize(&f);
-                r->mWidths = (u8 *) AllocBlock(n2);
-                ReadFileData(&f, r->mWidths, a40);
-                DC_FlushRange(r->mWidths, n2);
+            fontData = new FontData;
+            if (fontData != NULL) {
+                u8 b = fontRow->mUnk_0d;
+                widthPath = fontRow->mUnk_08;
+                glyphPath = fontRow->mUnk_04;
+                fontData->mCellWidth = fontRow->mUnk_0c;
+                fontData->mGlyphHeight = b;
+                InitAndOpenFile(&f, glyphPath);
+                glyphSize = GetFileDataSize(&f);
+                fontData->mGlyphs = (u8 *) AllocBlock(glyphSize);
+                ReadFileData(&f, fontData->mGlyphs, a32);
+                DC_FlushRange(fontData->mGlyphs, glyphSize);
+                OpenCompressibleFile(&f, widthPath);
+                widthSize = GetFileDataSize(&f);
+                fontData->mWidths = (u8 *) AllocBlock(widthSize);
+                ReadFileData(&f, fontData->mWidths, a40);
+                DC_FlushRange(fontData->mWidths, widthSize);
                 if ((f.mStat & 0x10) != 0 ? a44 : a48) {
                     FS_CloseFile(&f);
                 }
             }
-            g->mUnk_00 = r;
+            fontSlot->mUnk_00 = fontData;
         }
-        SetTextFont(&mUnk_05c4, g->mUnk_00);
-        SetTextColors(&mUnk_05c4, a52, 2, a56);
-        mUnk_05c4.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-        x = GetKindText(gMessageTextMgr, 21, data_ov005_020fd8d4[i]);
-        SetTextStart(&mUnk_05c4, 2, a60);
-        SetTextSpacing(&mUnk_05c4, a64, 3);
-        ClearTextBuffer(&mUnk_05c4);
-        PrintText(&mUnk_05c4, x);
-        DC_FlushRange(mUnk_05c4.mPixels, mUnk_05c4.mPixelsSize);
-        u32 *w = mUnk_05c4.mPixels;
-        LoadBG2Char(w, m * 32 + GetBlockOffset(GetBgCharsBlock(&mUnk_15f0)), mUnk_05c4.mPixelsSize);
+        SetTextFont(&mTextPrinter, fontSlot->mUnk_00);
+        SetTextColors(&mTextPrinter, a52, 2, a56);
+        mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
+        lineText = GetKindText(gMessageTextMgr, 21, gNameselectLineTextIds[i]);
+        SetTextStart(&mTextPrinter, 2, a60);
+        SetTextSpacing(&mTextPrinter, a64, 3);
+        ClearTextBuffer(&mTextPrinter);
+        PrintText(&mTextPrinter, lineText);
+        DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
+        u32 *w = mTextPrinter.mPixels;
+        LoadBG2Char(w, m * 32 + GetBlockOffset(GetBgCharsBlock(&mSyoumei4Bg)), mTextPrinter.mPixelsSize);
         m += 44;
     }
-    SetTextBuffer(&mUnk_05c4, 9, 2, mUnk_0044);
-    g2 = data_020f4fd0;
-    if (g2->mUnk_00 == 0) {
-        e2 = data_ov005_020fd780;
+    SetTextBuffer(&mTextPrinter, 9, 2, mTextPixels);
+    nameFontSlot = data_020f4fd0;
+    if (nameFontSlot->mUnk_00 == NULL) {
+        nameFontRow = gNameselectFontTable;
         for (j = 0; j < 1; j++) {
-            h2 = &data_ov005_020fd780[j];
-            if (h2->mUnk_00 == 0) {
-                e2 = h2;
+            nameRow = &gNameselectFontTable[j];
+            if (nameRow->mUnk_00 == 0) {
+                nameFontRow = nameRow;
                 break;
             }
         }
-        r2 = new FontData;
-        if (r2 != 0) {
-            u8 b = e2->mUnk_0d;
-            s2 = e2->mUnk_08;
-            u = e2->mUnk_04;
-            r2->mCellWidth = e2->mUnk_0c;
-            r2->mGlyphHeight = b;
-            InitAndOpenFile(&f2, u);
-            n = GetFileDataSize(&f2);
-            r2->mGlyphs = (u8 *) AllocBlock(n);
-            ReadFileData(&f2, r2->mGlyphs, 0);
-            DC_FlushRange(r2->mGlyphs, n);
-            OpenCompressibleFile(&f2, s2);
-            n2 = GetFileDataSize(&f2);
-            r2->mWidths = (u8 *) AllocBlock(n2);
-            ReadFileData(&f2, r2->mWidths, 0);
-            DC_FlushRange(r2->mWidths, n2);
-            if (func_020fcac8_inline(&f2) != 0) {
+        nameFontData = new FontData;
+        if (nameFontData != NULL) {
+            u8 b = nameFontRow->mUnk_0d;
+            nameWidthPath = nameFontRow->mUnk_08;
+            glyphPath = nameFontRow->mUnk_04;
+            nameFontData->mCellWidth = nameFontRow->mUnk_0c;
+            nameFontData->mGlyphHeight = b;
+            InitAndOpenFile(&f2, glyphPath);
+            glyphSize = GetFileDataSize(&f2);
+            nameFontData->mGlyphs = (u8 *) AllocBlock(glyphSize);
+            ReadFileData(&f2, nameFontData->mGlyphs, 0);
+            DC_FlushRange(nameFontData->mGlyphs, glyphSize);
+            OpenCompressibleFile(&f2, nameWidthPath);
+            widthSize = GetFileDataSize(&f2);
+            nameFontData->mWidths = (u8 *) AllocBlock(widthSize);
+            ReadFileData(&f2, nameFontData->mWidths, 0);
+            DC_FlushRange(nameFontData->mWidths, widthSize);
+            if (IsNameselectFileOpen(&f2) != 0) {
                 FS_CloseFile(&f2);
             }
         }
-        g2->mUnk_00 = r2;
+        nameFontSlot->mUnk_00 = nameFontData;
     }
-    SetTextFont(&mUnk_05c4, g2->mUnk_00);
-    SetTextStart(&mUnk_05c4, 2, 0);
-    SetTextSpacing(&mUnk_05c4, 0, 3);
-    ClearTextBuffer(&mUnk_05c4);
-    PrintText(&mUnk_05c4, (u16 *) &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]] + 1);
-    DC_FlushRange(mUnk_05c4.mPixels, mUnk_05c4.mPixelsSize);
+    SetTextFont(&mTextPrinter, nameFontSlot->mUnk_00);
+    SetTextStart(&mTextPrinter, 2, 0);
+    SetTextSpacing(&mTextPrinter, 0, 3);
+    ClearTextBuffer(&mTextPrinter);
+    PrintText(&mTextPrinter, (u16 *) &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]] + 1);
+    DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     {
-        u32 *w = mUnk_05c4.mPixels;
-        LoadBG2Char(w, m * 32 + GetBlockOffset(GetBgCharsBlock(&mUnk_15f0)), mUnk_05c4.mPixelsSize);
+        u32 *w = mTextPrinter.mPixels;
+        LoadBG2Char(w, m * 32 + GetBlockOffset(GetBgCharsBlock(&mSyoumei4Bg)), mTextPrinter.mPixelsSize);
     }
 }
 
-s32 MenuNameselectFirst::func_v26() {
-    if (mUnk_1644 == 0) {
-        if (mUnk_1640 != 0) {
-            mUnk_1640--;
+s32 MenuNameselectFirst::UpdateNameselectMenu() {
+    if (mFadingOut == 0) {
+        if (mTimer != 0) {
+            mTimer--;
         } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0 ||
                    (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
             mUnk_0004.Play(33);
@@ -871,17 +888,17 @@ s32 MenuNameselectFirst::func_v5() {
 
 void MenuNameselectFirst::func_v4() {
     StartMainFadeToBlack(this, 10);
-    mUnk_1644 = 1;
+    mFadingOut = TRUE;
 }
 
 MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
-    : MenuBase(a), mUnk_1044(0), mUnk_1048(0), mUnk_104c(0), mUnk_1074(0), mUnk_109c(0), mUnk_10a0(7), mUnk_1128(0),
-      mUnk_112c(600), mUnk_114e(0), mUnk_114f(0) {
+    : MenuBase(a), mToumeiFile(NULL), mKeyBgFile(NULL), mToumeiBg(0), mKeyBg(0), mNameWindow(NULL), mKeys(7),
+      mPlayer(NULL), mStandTimer(600), mState(NAMESELECT_INPUT_STATE_FADE_IN), mFadingOut(FALSE) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     QueueCallOneArg(gCallQueue, 87, 0);
     vu16 z = 0;
-    MIi_CpuClear16(z, mUnk_112e, 32);
-    func_ov005_020fadd4(0);
+    MIi_CpuClear16(z, mName, 32);
+    LoadBgs(0);
     MessageWindowParams s;
     s.mBgNumber = 2;
     s.mCol = 12;
@@ -894,100 +911,100 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     s.mHighlightColors = u;
     s.mFontId = 0;
     s.mStyle = 0;
-    mUnk_109c = ::new (::operator new(0x10c)) MessageWindow(&s);
-    SetMessageTextOrigin(mUnk_109c, 1, 0);
-    MessageWindow *p = mUnk_109c;
+    mNameWindow = ::new (::operator new(0x10c)) MessageWindow(&s);
+    SetMessageTextOrigin(mNameWindow, 1, 0);
+    MessageWindow *p = mNameWindow;
     p->mCharSpacing = 1;
     p->mLineSpacing = 0;
-    mUnk_109c->mCharDelay = 0;
-    MessageWindow *q = mUnk_109c;
+    mNameWindow->mCharDelay = 0;
+    MessageWindow *q = mNameWindow;
     q->mKeyWaitFgmNumber = 0;
     q->mEndFgmNumber = 0;
-    SetMessageColors(mUnk_109c, (MessageColors){1, 7, 0});
-    mUnk_109c->Reset();
-    SetMessageProportional(mUnk_109c, 0);
-    mUnk_10c8.mProjectionMode = CAMERA_PROJECTION_ORTHO;
-    mUnk_10c8.mAspectOrTop = data_ov005_020fd690.mUnk_00;
-    mUnk_10c8.mBottom = data_ov005_020fd690.mUnk_04;
-    mUnk_10c8.mFovSinOrLeft = data_ov005_020fd690.mUnk_08;
-    mUnk_10c8.mFovCosOrRight = data_ov005_020fd690.mUnk_0c;
+    SetMessageColors(mNameWindow, (MessageColors){1, 7, 0});
+    mNameWindow->Reset();
+    SetMessageProportional(mNameWindow, 0);
+    mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mCamera.mAspectOrTop = gNameselectOrthoBounds.mTop;
+    mCamera.mBottom = gNameselectOrthoBounds.mBottom;
+    mCamera.mFovSinOrLeft = gNameselectOrthoBounds.mLeft;
+    mCamera.mFovCosOrRight = gNameselectOrthoBounds.mRight;
     Vec3 v;
     Vec3 w;
     Vec3 y;
     Vec3 x;
     SetVec(&v, 0, 0, 0x1000);
-    SetCameraPosition(&mUnk_10c8, &v);
+    SetCameraPosition(&mCamera, &v);
     SetVec(&w, 0, 0, 0);
     x.x = w.x;
     x.y = w.y;
     x.z = w.z;
-    CopyVec(&mUnk_10c8.mLookAt, &x);
+    CopyVec(&mCamera.mLookAt, &x);
     SetVec(&y, -0x800, 0x400, 0x400);
-    mUnk_1128 = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
-    mUnk_1128->mDrawFlags &= ~1;
-    SetBillboardPosition(mUnk_1128, &y);
-    mUnk_1128->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
-    func_ov005_020fd08c(mUnk_1128, 0);
+    mPlayer = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
+    mPlayer->mDrawFlags &= ~1;
+    SetBillboardPosition(mPlayer, &y);
+    mPlayer->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
+    SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_STAND);
     FadeInMainScreen(this, 10);
 }
 
-static Unk020fd6c4 data_ov005_020fd6c4[] = {{"mainmenu/charmake_eisuu.dat", "charmake_eisuuDesc"}};
+static KeyBgFile gNameselectKeyBgFiles[] = {{"mainmenu/charmake_eisuu.dat", "charmake_eisuuDesc"}};
 
 MenuNameselectInput::~MenuNameselectInput() {
-    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_109c) != 0) {
-        MessageWindow *p = mUnk_109c;
-        if (p != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mNameWindow) != 0) {
+        MessageWindow *p = mNameWindow;
+        if (p != NULL) {
             p->MessageWindow::~MessageWindow();
             ::operator delete(p);
         }
     }
-    if (mUnk_1128 != 0) {
-        delete mUnk_1128;
+    if (mPlayer != NULL) {
+        delete mPlayer;
     }
-    if (mUnk_1044 != 0) {
-        FreeBlock(mUnk_1044);
+    if (mToumeiFile != NULL) {
+        FreeBlock(mToumeiFile);
     }
-    if (mUnk_1048 != 0) {
-        FreeBlock(mUnk_1048);
+    if (mKeyBgFile != NULL) {
+        FreeBlock(mKeyBgFile);
     }
     QueueCallOneArg(gCallQueue, 87, 2);
 }
 
 s32 MenuNameselectInput::func_v2() {
-    if (mUnk_114f != 0) {
+    if (mFadingOut != 0) {
         if (func_v5() != 0) {
             return 33;
         }
         return 32;
     }
-    if (mUnk_1128 != 0) {
-        switch (mUnk_1128->mUnk_2cc) {
-            case 0:
-                mUnk_112c--;
-                if (mUnk_112c == 0) {
-                    mUnk_112c = 600;
-                    func_ov005_020fd08c(mUnk_1128, 1);
+    if (mPlayer != NULL) {
+        switch (mPlayer->mDescIndex) {
+            case NAMESELECT_PLAYER_DESC_STAND:
+                mStandTimer--;
+                if (mStandTimer == 0) {
+                    mStandTimer = 600;
+                    SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_STAND2);
                 }
                 break;
-            case 1:
-                if (IsAnimEnding(&mUnk_1128->mAnim, mUnk_1128->mData) != 0) {
-                    func_ov005_020fd08c(mUnk_1128, 0);
+            case NAMESELECT_PLAYER_DESC_STAND2:
+                if (IsAnimEnding(&mPlayer->mAnim, mPlayer->mData) != 0) {
+                    SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_STAND);
                 }
                 break;
         }
-        func_ov005_020fd190(mUnk_1128);
+        UpdateNameselectPlayerS(mPlayer);
     }
-    s32 r = func_ov005_020fcac8(&mUnk_10a0, mUnk_112e);
-    switch (mUnk_114e) {
-        case 0:
+    s32 isDecided = UpdateNameselectSetString(&mKeys, mName);
+    switch (mState) {
+        case NAMESELECT_INPUT_STATE_FADE_IN:
             if (IsMainScreenFadeDone(this) != 0) {
-                mUnk_10a0.mUnk_23 = 1;
-                mUnk_114e = 1;
+                mKeys.mEnabled = TRUE;
+                mState = NAMESELECT_INPUT_STATE_TYPE;
             }
             break;
-        case 1:
-            if (r != 0) {
-                if (mUnk_112e[0] == 0) {
+        case NAMESELECT_INPUT_STATE_TYPE:
+            if (isDecided != 0) {
+                if (mName[0] == 0) {
                     u16 *p;
                     s32 i;
                     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
@@ -996,37 +1013,37 @@ s32 MenuNameselectInput::func_v2() {
                         p = GetKindText(gMessageTextMgr, 21, 0xce0012);
                     }
                     for (i = 0; p[i] != 0; i++) {
-                        mUnk_112e[i] = p[i];
+                        mName[i] = p[i];
                     }
-                    mUnk_10a0.mUnk_21 = 6;
+                    mKeys.mPos = 6;
                 }
                 s32 j;
-                u16 *q = mUnk_112e;
-                PlayerRecord *e = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
+                u16 *name = mName;
+                PlayerRecord *record = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
                 for (j = 0; j < 16; j++) {
-                    (&e->mName)[j] = *q++;
+                    (&record->mName)[j] = *name++;
                 }
-                e->mUnk_004[14] = 0;
-                func_ov005_020fd08c(mUnk_1128, 2);
-                mUnk_10a0.mUnk_23 = 0;
-                mUnk_114e = 2;
+                record->mUnk_004[14] = 0;
+                SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_POSE);
+                mKeys.mEnabled = FALSE;
+                mState = NAMESELECT_INPUT_STATE_POSE;
             }
-            if (mUnk_10a0.mUnk_25 != 0) {
-                func_ov005_020fadd4(mUnk_10a0.mUnk_22);
-                mUnk_112c = 600;
+            if (mKeys.mPageChanged != 0) {
+                LoadBgs(mKeys.mPage);
+                mStandTimer = 600;
             }
-            if (mUnk_10a0.mUnk_24 != 0) {
-                mUnk_109c->Reset();
-                if (mUnk_112e[0] != 0) {
-                    RestartMessageWithText(mUnk_109c, mUnk_112e);
-                    SetMessageColors(mUnk_109c, (MessageColors){1, 7, 0});
+            if (mKeys.mTextChanged != 0) {
+                mNameWindow->Reset();
+                if (mName[0] != 0) {
+                    RestartMessageWithText(mNameWindow, mName);
+                    SetMessageColors(mNameWindow, (MessageColors){1, 7, 0});
                 }
-                mUnk_112c = 600;
+                mStandTimer = 600;
             }
             break;
-        case 2:
-            if (IsAnimEnding(&mUnk_1128->mAnim, mUnk_1128->mData) != 0) {
-                mUnk_1128->mAnim.mFlags |= ANIM_FLAG_PAUSED;
+        case NAMESELECT_INPUT_STATE_POSE:
+            if (IsAnimEnding(&mPlayer->mAnim, mPlayer->mData) != 0) {
+                mPlayer->mAnim.mFlags |= ANIM_FLAG_PAUSED;
                 func_v4();
             }
             break;
@@ -1037,12 +1054,12 @@ s32 MenuNameselectInput::func_v2() {
 }
 
 void MenuNameselectInput::func_v3() {
-    if (mUnk_10c8.SetupView() != 0) {
-        if (mUnk_1128 != 0) {
-            func_ov005_020fd148(mUnk_1128);
+    if (mCamera.SetupView() != 0) {
+        if (mPlayer != 0) {
+            DrawNameselectPlayerS(mPlayer);
         }
-        func_ov005_020fcab0(&mUnk_10a0);
-        mUnk_10c8.ReleaseView();
+        DrawNameselectSetString(&mKeys);
+        mCamera.ReleaseView();
     }
 }
 
@@ -1052,159 +1069,159 @@ s32 MenuNameselectInput::func_v5() {
 
 void MenuNameselectInput::func_v4() {
     StartMainFadeToBlack(this, 10);
-    mUnk_114f = 1;
+    mFadingOut = TRUE;
 }
 
-void MenuNameselectInput::func_ov005_020fadd4(s32 a) {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *p;
-    u32 n;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (mUnk_1044 == 0) {
-        OpenCompressibleFile(&f, "menubg/menu_toumei.dat");
-        mUnk_1044 = AllocBlock(func_020fcac8_inline2(&f, 1));
-        ReadFileData(&f, mUnk_1044, 0);
-        DC_FlushRange(mUnk_1044, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_1044, GetFileDataSize(&f));
-        p = (BgDesc *) FindDataFileEntry(&u, "menu_toumeiDesc");
-        SetBgScreenEntryCount(&mUnk_104c, 0x800);
-        SetBgScreenMap(&mUnk_104c, pad_0042);
-        InitBg(&mUnk_104c, 2, 0x2c00, 32, 0x800);
-        SetupBg(&mUnk_104c, p, 2, 0, 0);
+void MenuNameselectInput::LoadBgs(s32 page) {
+    DataFile data;
+    CompressibleFile file;
+    BgDesc *desc;
+    u32 maxSize;
+    ClearDataFile(&data);
+    InitFile(&file);
+    if (mToumeiFile == NULL) {
+        OpenCompressibleFile(&file, "menubg/menu_toumei.dat");
+        mToumeiFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+        ReadFileData(&file, mToumeiFile, 0);
+        DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
+        LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
+        desc = (BgDesc *) FindDataFileEntry(&data, "menu_toumeiDesc");
+        SetBgScreenEntryCount(&mToumeiBg, 0x800);
+        SetBgScreenMap(&mToumeiBg, pad_0042);
+        InitBg(&mToumeiBg, 2, 0x2c00, 32, 0x800);
+        SetupBg(&mToumeiBg, desc, 2, 0, 0);
     }
-    if (mUnk_1048 == 0) {
-        n = 0;
-        if (OpenCompressibleFile(&f, data_ov005_020fd6c4[0].mUnk_00) != 0) {
+    if (mKeyBgFile == NULL) {
+        maxSize = 0;
+        if (OpenCompressibleFile(&file, gNameselectKeyBgFiles[0].mPath) != 0) {
             u32 z = 0;
-            if (GetFileDataSize(&f) > z) {
-                n = GetFileDataSize(&f);
+            if (GetFileDataSize(&file) > z) {
+                maxSize = GetFileDataSize(&file);
             }
         }
-        mUnk_1048 = AllocBlock(((n >> 2) + 1) << 2);
+        mKeyBgFile = AllocBlock(((maxSize >> 2) + 1) << 2);
     }
-    OpenCompressibleFile(&f, data_ov005_020fd6c4[a].mUnk_00);
-    ReadFileData(&f, mUnk_1048, 0);
-    DC_FlushRange(mUnk_1048, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_1048, GetFileDataSize(&f));
-    BgDesc *q = (BgDesc *) FindDataFileEntry(&u, data_ov005_020fd6c4[a].mUnk_04);
-    q->mPalette->mSize = 32;
-    SetBgScreenEntryCount(&mUnk_1074, 0x400);
-    SetBgScreenMap(&mUnk_1074, pad_0042 + 0x800);
-    InitBg(&mUnk_1074, 3, 0x8000, 128, 0x400);
-    SetupBg(&mUnk_1074, q, 3, 0, 0);
+    OpenCompressibleFile(&file, gNameselectKeyBgFiles[page].mPath);
+    ReadFileData(&file, mKeyBgFile, 0);
+    DC_FlushRange(mKeyBgFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mKeyBgFile, GetFileDataSize(&file));
+    BgDesc *keyDesc = (BgDesc *) FindDataFileEntry(&data, gNameselectKeyBgFiles[page].mDescName);
+    keyDesc->mPalette->mSize = 32;
+    SetBgScreenEntryCount(&mKeyBg, 0x400);
+    SetBgScreenMap(&mKeyBg, pad_0042 + 0x800);
+    InitBg(&mKeyBg, 3, 0x8000, 128, 0x400);
+    SetupBg(&mKeyBg, keyDesc, 3, 0, 0);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 1) {
-        s32 t = (s32) q->mPalette->mData;
-        QueueCallThreeArgs(gCallQueue, 54, t + 32, (*GetBgPaletteBlock(&mUnk_1074))->mStart, 32);
+        s32 t = (s32) keyDesc->mPalette->mData;
+        QueueCallThreeArgs(gCallQueue, 54, t + 32, (*GetBgPaletteBlock(&mKeyBg))->mStart, 32);
     }
-    if (func_020fcac8_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsNameselectFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
 MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
-    : MenuBase(a), mUnk_1044(0), mUnk_1048(0), mUnk_104c(0), mUnk_1074(0), mUnk_109c(0), mUnk_10a0(0, 2), mUnk_1174(0),
-      mUnk_1178(0) {
+    : MenuBase(a), mToumeiFile(NULL), mCharmakeBackFile(NULL), mToumeiBg(0), mCharmakeBackBg(0), mMessageWindow(NULL),
+      mPromptButtons(0, 2), mNextMenuId(0), mState(NAMESELECT_CONFIRM_STATE_FADE_IN) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     QueueCallOneArg(gCallQueue, 87, 0);
-    func_ov005_020fa6fc();
-    mUnk_1110.mProjectionMode = CAMERA_PROJECTION_ORTHO;
-    mUnk_1110.mAspectOrTop = data_ov005_020fd690.mUnk_00;
-    mUnk_1110.mBottom = data_ov005_020fd690.mUnk_04;
-    mUnk_1110.mFovSinOrLeft = data_ov005_020fd690.mUnk_08;
-    mUnk_1110.mFovCosOrRight = data_ov005_020fd690.mUnk_0c;
+    LoadBgs();
+    mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mCamera.mAspectOrTop = gNameselectOrthoBounds.mTop;
+    mCamera.mBottom = gNameselectOrthoBounds.mBottom;
+    mCamera.mFovSinOrLeft = gNameselectOrthoBounds.mLeft;
+    mCamera.mFovCosOrRight = gNameselectOrthoBounds.mRight;
     Vec3 v;
     Vec3 w;
     Vec3 y;
     Vec3 x;
     SetVec(&v, 0, 0, 0x1000);
-    SetCameraPosition(&mUnk_1110, &v);
+    SetCameraPosition(&mCamera, &v);
     SetVec(&w, 0, 0, 0);
     x.x = w.x;
     x.y = w.y;
     x.z = w.z;
-    CopyVec(&mUnk_1110.mLookAt, &x);
-    mUnk_1170 = new NameselectPlayer(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
+    CopyVec(&mCamera.mLookAt, &x);
+    mPlayer = new NameselectPlayer(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
     SetVec(&y, 0, -0x3e0, 0x400);
-    SetBillboardPosition(mUnk_1170, &y);
+    SetBillboardPosition(mPlayer, &y);
     FadeInMainScreen(this, 10);
 }
 
 MenuNameselectConfirm::~MenuNameselectConfirm() {
-    if (mUnk_1044 != 0) {
-        FreeBlock(mUnk_1044);
+    if (mToumeiFile != NULL) {
+        FreeBlock(mToumeiFile);
     }
-    if (mUnk_1048 != 0) {
-        FreeBlock(mUnk_1048);
+    if (mCharmakeBackFile != NULL) {
+        FreeBlock(mCharmakeBackFile);
     }
-    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_109c) != 0) {
-        MessageWindow *p = mUnk_109c;
-        if (p != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+        MessageWindow *p = mMessageWindow;
+        if (p != NULL) {
             p->MessageWindow::~MessageWindow();
             ::operator delete(p);
         }
     }
-    if (mUnk_1170 != 0) {
-        delete mUnk_1170;
+    if (mPlayer != NULL) {
+        delete mPlayer;
     }
     QueueCallOneArg(gCallQueue, 87, 2);
 }
 
 s32 MenuNameselectConfirm::func_v2() {
-    func_ov005_020fd4a0(mUnk_1170);
-    func_0208ea0c(&mUnk_10a0);
-    switch (mUnk_1178) {
-        case 0:
+    UpdateNameselectPlayer(mPlayer);
+    func_0208ea0c(&mPromptButtons);
+    switch (mState) {
+        case NAMESELECT_CONFIRM_STATE_FADE_IN:
             if (IsMainScreenFadeDone(this) != 0) {
-                mUnk_109c = ShowMessageWithArgs(6, 0xce0003, 0, 0, 0, 0);
-                SetupMessageWindowBg(mUnk_109c, 2);
-                MessageWindow *q = mUnk_109c;
+                mMessageWindow = ShowMessageWithArgs(6, 0xce0003, 0, 0, 0, 0);
+                SetupMessageWindowBg(mMessageWindow, 2);
+                MessageWindow *q = mMessageWindow;
                 q->mKeyWaitFgmNumber = 0;
                 q->mEndFgmNumber = 0;
-                mUnk_1178 = 1;
+                mState = NAMESELECT_CONFIRM_STATE_MESSAGE;
             }
             break;
-        case 1:
+        case NAMESELECT_CONFIRM_STATE_MESSAGE:
             if (IsMessageWindowBusy(6) == 0) {
-                func_0208ee58(&mUnk_10a0, 28, 128, 96, 30, 0);
-                mUnk_1178 = 2;
+                func_0208ee58(&mPromptButtons, 28, 128, 96, 30, 0);
+                mState = NAMESELECT_CONFIRM_STATE_CHOOSE;
             }
             break;
-        case 2: {
-            s32 r = func_ov005_020fa66c(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
-            switch (r) {
+        case NAMESELECT_CONFIRM_STATE_CHOOSE: {
+            s32 button = GetPromptButton(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+            switch (button) {
                 case 14:
                     mUnk_0004.Play(33);
-                    mUnk_1178 = 3;
-                    func_0208e938(&mUnk_10a0, (u8) r, 6, 6, 2, 10, 5);
-                    mUnk_1174 = 34;
+                    mState = NAMESELECT_CONFIRM_STATE_CHOSEN;
+                    func_0208e938(&mPromptButtons, (u8) button, 6, 6, 2, 10, 5);
+                    mNextMenuId = 34;
                     break;
                 case 15:
                     mUnk_0004.Play(32);
-                    mUnk_1178 = 3;
-                    func_0208e938(&mUnk_10a0, (u8) r, 6, 6, 2, 10, 5);
-                    mUnk_1174 = 32;
+                    mState = NAMESELECT_CONFIRM_STATE_CHOSEN;
+                    func_0208e938(&mPromptButtons, (u8) button, 6, 6, 2, 10, 5);
+                    mNextMenuId = 32;
                     break;
             }
             break;
         }
-        case 3:
-            if (func_0208e8e8(&mUnk_10a0) == 0) {
+        case NAMESELECT_CONFIRM_STATE_CHOSEN:
+            if (func_0208e8e8(&mPromptButtons) == 0) {
                 CloseMessageWindow(6);
                 func_v4();
             }
             break;
-        case 4:
-            if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_109c) != 0) {
-                MessageWindow *p = mUnk_109c;
-                if (p != 0) {
+        case NAMESELECT_CONFIRM_STATE_FADE_OUT:
+            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+                MessageWindow *p = mMessageWindow;
+                if (p != NULL) {
                     p->MessageWindow::~MessageWindow();
                     ::operator delete(p);
                 }
             }
             if (func_v5() != 0) {
-                return mUnk_1174;
+                return mNextMenuId;
             }
             break;
     }
@@ -1212,11 +1229,11 @@ s32 MenuNameselectConfirm::func_v2() {
 }
 
 void MenuNameselectConfirm::func_v3() {
-    if (mUnk_1110.SetupView() != 0) {
-        if (mUnk_1170 != 0) {
-            func_ov005_020fd468(mUnk_1170);
+    if (mCamera.SetupView() != 0) {
+        if (mPlayer != NULL) {
+            DrawNameselectPlayer(mPlayer);
         }
-        mUnk_1110.ReleaseView();
+        mCamera.ReleaseView();
     }
 }
 
@@ -1226,53 +1243,53 @@ s32 MenuNameselectConfirm::func_v5() {
 
 void MenuNameselectConfirm::func_v4() {
     StartMainFadeToBlack(this, 10);
-    mUnk_1178 = 4;
+    mState = NAMESELECT_CONFIRM_STATE_FADE_OUT;
 }
 
-void MenuNameselectConfirm::func_ov005_020fa6fc() {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *p;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (mUnk_1044 == 0) {
-        OpenCompressibleFile(&f, "menubg/menu_toumei.dat");
-        mUnk_1044 = AllocBlock(func_020fcac8_inline2(&f, 1));
-        ReadFileData(&f, mUnk_1044, 0);
-        DC_FlushRange(mUnk_1044, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_1044, GetFileDataSize(&f));
-        p = (BgDesc *) FindDataFileEntry(&u, "menu_toumeiDesc");
-        SetBgScreenEntryCount(&mUnk_104c, 0x800);
-        SetBgScreenMap(&mUnk_104c, pad_0042);
-        InitBg(&mUnk_104c, 2, 0x2c00, 32, 0x800);
-        SetupBg(&mUnk_104c, p, 2, 0, 0);
+void MenuNameselectConfirm::LoadBgs() {
+    DataFile data;
+    CompressibleFile file;
+    BgDesc *desc;
+    ClearDataFile(&data);
+    InitFile(&file);
+    if (mToumeiFile == NULL) {
+        OpenCompressibleFile(&file, "menubg/menu_toumei.dat");
+        mToumeiFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+        ReadFileData(&file, mToumeiFile, 0);
+        DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
+        LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
+        desc = (BgDesc *) FindDataFileEntry(&data, "menu_toumeiDesc");
+        SetBgScreenEntryCount(&mToumeiBg, 0x800);
+        SetBgScreenMap(&mToumeiBg, pad_0042);
+        InitBg(&mToumeiBg, 2, 0x2c00, 32, 0x800);
+        SetupBg(&mToumeiBg, desc, 2, 0, 0);
     }
-    if (mUnk_1048 == 0) {
-        OpenCompressibleFile(&f, "mainmenu/charmake_back.dat");
-        mUnk_1048 = AllocBlock(func_020fcac8_inline2(&f, 1));
-        ReadFileData(&f, mUnk_1048, 0);
-        DC_FlushRange(mUnk_1048, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_1048, GetFileDataSize(&f));
-        p = (BgDesc *) FindDataFileEntry(&u, "charmake_backDesc");
-        SetBgScreenEntryCount(&mUnk_1074, 0x400);
-        SetBgScreenMap(&mUnk_1074, pad_0042 + 0x800);
-        InitBg(&mUnk_1074, 3, 0x8000, 128, 0x400);
-        SetupBg(&mUnk_1074, p, 3, 0, 0);
+    if (mCharmakeBackFile == NULL) {
+        OpenCompressibleFile(&file, "mainmenu/charmake_back.dat");
+        mCharmakeBackFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+        ReadFileData(&file, mCharmakeBackFile, 0);
+        DC_FlushRange(mCharmakeBackFile, GetFileDataSize(&file));
+        LoadDataFileData(&data, mCharmakeBackFile, GetFileDataSize(&file));
+        desc = (BgDesc *) FindDataFileEntry(&data, "charmake_backDesc");
+        SetBgScreenEntryCount(&mCharmakeBackBg, 0x400);
+        SetBgScreenMap(&mCharmakeBackBg, pad_0042 + 0x800);
+        InitBg(&mCharmakeBackBg, 3, 0x8000, 128, 0x400);
+        SetupBg(&mCharmakeBackBg, desc, 3, 0, 0);
     }
-    if (func_020fcac8_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsNameselectFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
-s32 MenuNameselectConfirm::func_ov005_020fa66c(s32 a, s32 b) {
-    if (func_0208e8bc(&mUnk_10a0) != 0) {
+s32 MenuNameselectConfirm::GetPromptButton(s32 x, s32 y) {
+    if (func_0208e8bc(&mPromptButtons) != 0) {
         if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-            s32 r = func_0208ea70(&mUnk_10a0, a, b);
-            if (r != -1) {
-                return r;
+            s32 button = func_0208ea70(&mPromptButtons, x, y);
+            if (button != -1) {
+                return button;
             }
         }
-        if (gMenuKeysEnabled == 1 && mUnk_10a0.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {
             if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                 return 14;
             }
@@ -1288,53 +1305,53 @@ MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &a) : MenuNamesele
     DataFile u;
     CompressibleFile f;
     u8 *x;
-    mUnk_1658 = 120;
-    mUnk_165c = 0;
-    mUnk_1660 = 0;
+    mTimer = 120;
+    mState = NAMESELECT_FINISH_STATE_WAIT;
+    mFadingOut = FALSE;
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/icon_syoumei.dat");
-    mUnk_1640 = AllocBlock(func_020fcac8_inline2(&f, 1));
-    ReadFileData(&f, mUnk_1640, 0);
-    DC_FlushRange(mUnk_1640, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_1640, GetFileDataSize(&f));
+    mIconFile = AllocBlock(GetNameselectBufferSize(&f, 1));
+    ReadFileData(&f, mIconFile, 0);
+    DC_FlushRange(mIconFile, GetFileDataSize(&f));
+    LoadDataFileData(&u, mIconFile, GetFileDataSize(&f));
     x = FindDataFileEntry(&u, "standObjDesc");
-    mUnk_1644 = new Obj(64);
-    SetObjDesc(mUnk_1644, x, 1, 1);
-    SetObjAnim(mUnk_1644, 0);
-    func_02029ee4(mUnk_1644, 3);
-    SetObjPosition(mUnk_1644, 210, 148);
-    SetObjParked(mUnk_1644, 1);
+    mIconObj = new Obj(64);
+    SetObjDesc(mIconObj, x, 1, 1);
+    SetObjAnim(mIconObj, 0);
+    func_02029ee4(mIconObj, 3);
+    SetObjPosition(mIconObj, 210, 148);
+    SetObjParked(mIconObj, TRUE);
     FadeInMainScreen(this, 10);
-    if (func_020fcac8_inline(&f) != 0) {
+    if (IsNameselectFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
 MenuNameselectFinish::~MenuNameselectFinish() {
-    if (mUnk_1640 != 0) {
-        FreeBlock(mUnk_1640);
+    if (mIconFile != NULL) {
+        FreeBlock(mIconFile);
     }
-    if (mUnk_1644 != 0) {
-        delete mUnk_1644;
+    if (mIconObj != NULL) {
+        delete mIconObj;
     }
 }
 
-s32 MenuNameselectFinish::func_v26() {
-    if (mUnk_1660 == 0) {
-        switch (mUnk_165c) {
-            case 0:
-                mUnk_1658--;
-                if (mUnk_1658 == 0) {
-                    mUnk_165c = 1;
-                    mUnk_1658 = 120;
-                    SetObjParked(mUnk_1644, 0);
-                    mUnk_1648.Play(107);
+s32 MenuNameselectFinish::UpdateNameselectMenu() {
+    if (mFadingOut == 0) {
+        switch (mState) {
+            case NAMESELECT_FINISH_STATE_WAIT:
+                mTimer--;
+                if (mTimer == 0) {
+                    mState = NAMESELECT_FINISH_STATE_SHOW;
+                    mTimer = 120;
+                    SetObjParked(mIconObj, FALSE);
+                    mFgm.Play(107);
                 }
                 break;
-            case 1:
-                mUnk_1658--;
-                if (mUnk_1658 == 0) {
+            case NAMESELECT_FINISH_STATE_SHOW:
+                mTimer--;
+                if (mTimer == 0) {
                     func_v4();
                 }
                 break;
@@ -1357,7 +1374,7 @@ s32 MenuNameselectFinish::func_v5() {
 void MenuNameselectFinish::func_v4() {
     StartMainFadeToBlack(this, 30);
     StartSubFadeToBlack(this, 30);
-    mUnk_1660 = 1;
+    mFadingOut = TRUE;
 }
 
 void MenuNameselectBase::func_v3() {}

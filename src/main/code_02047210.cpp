@@ -1552,7 +1552,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
                 s.mUnk_2c = 0;
                 s.mUnk_2a = 0;
                 p = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, this);
-                func_02004a24((UnkStruct_02007bc4 *) p);
+                UpdateCharacterTintAndEffects((UnkStruct_02007bc4 *) p);
                 SetCharacterHandle(&mUnk_1bc8[e].mUnk_00, p);
                 mUnk_1bc8[e].mUnk_08 = a->mUnk_34[e].mUnk_18;
                 mUnk_1bc8[e].mUnk_0a = a->mUnk_34[e].mUnk_1a;

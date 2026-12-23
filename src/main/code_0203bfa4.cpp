@@ -225,7 +225,7 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
         return;
     }
     if (pokemon->mControl != 0 || pokemon->mUnk_474 != 0 || pokemon->mUnk_468 != 0) {
-        func_02004768((UnkStruct_02007bc4 *) pokemon);
+        UpdateCharacterVelocity((UnkStruct_02007bc4 *) pokemon);
         inputX = GetCharacterMoveX((UnkStruct_02007bc4 *) pokemon);
         inputY = GetCharacterMoveY((UnkStruct_02007bc4 *) pokemon);
         if (inputX >= 227) {

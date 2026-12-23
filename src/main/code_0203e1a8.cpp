@@ -18,7 +18,7 @@ void Pokemon::UpdateCurrentState() {
             UpdateCharacterInView((Character *) this);
             return;
         }
-        func_02004a24((UnkStruct_02007bc4 *) this);
+        UpdateCharacterTintAndEffects((UnkStruct_02007bc4 *) this);
         if (mOrbitEffectCount != 0) {
             SpawnOrbitEffects();
         }

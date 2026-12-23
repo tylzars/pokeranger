@@ -671,7 +671,7 @@ Unk02003260A *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
                 character->mCharacterFlags |= 0x200000;
             }
             if ((firstMetOrFlags & 0x40) != 0) {
-                ((UnkStruct_02007bc4 *) character)->func_0200820c(0);
+                ((UnkStruct_02007bc4 *) character)->StartHover(0);
             }
             slot->mCharacterId = character->mUnk_478;
             slot->mScriptId = value;

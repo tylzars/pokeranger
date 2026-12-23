@@ -22,8 +22,8 @@
 
 #pragma thumb on
 
-void UnkStruct_02007bc4::func_02004ed4(s32 b) {
-    if (b) {
+void UnkStruct_02007bc4::SetDamageFlash(s32 isOn) {
+    if (isOn) {
         if ((mUnk_41c & 0x1000) == 0) {
             mUnk_41c |= 0x1000;
             mUnk_44a = 0;
@@ -35,190 +35,192 @@ void UnkStruct_02007bc4::func_02004ed4(s32 b) {
 
 enum Unk02004a24A { Unk02004a24A_0 };
 
-static inline u16 func_02004a24_inline(s32 a, s32 b) {
-    StartDivide((a & 31) * (b & 31), 31);
-    Unk02004a24A g = (Unk02004a24A) (((a & 0x3e0) >> 5) * ((b & 0x3e0) >> 5));
-    s32 j = GetDivideQuotient();
-    StartDivide(g, 31);
-    Unk02004a24A h = (Unk02004a24A) (((a & 0x7c00) >> 10) * ((b & 0x7c00) >> 10));
-    s32 l = GetDivideQuotient();
-    s32 k = FX_DivS32(h, 31);
-    return (k << 10) | (j | l << 5);
+static inline u16 MultiplyColors(s32 first, s32 second) {
+    StartDivide((first & 31) * (second & 31), 31);
+    Unk02004a24A greenProduct = (Unk02004a24A) (((first & 0x3e0) >> 5) * ((second & 0x3e0) >> 5));
+    s32 red = GetDivideQuotient();
+    StartDivide(greenProduct, 31);
+    Unk02004a24A blueProduct = (Unk02004a24A) (((first & 0x7c00) >> 10) * ((second & 0x7c00) >> 10));
+    s32 green = GetDivideQuotient();
+    s32 blue = FX_DivS32(blueProduct, 31);
+    return (blue << 10) | (red | green << 5);
 }
 
-void func_02004a24(UnkStruct_02007bc4 *a) {
-    u16 t;
-    u16 w;
-    Vec3 c;
-    Vec3 d;
-    Vec3 e;
-    Vec3 f;
-    Unk0206a318C g;
-    Unk0206a318C h;
+void UpdateCharacterTintAndEffects(UnkStruct_02007bc4 *character) {
+    u16 frame;
+    u16 elapsed;
+    Vec3 offset;
+    Vec3 pos;
+    Vec3 emitOffset;
+    Vec3 emitPos;
+    Unk0206a318C handle;
+    Unk0206a318C handle2;
     s32 p;
-    s32 n;
+    s32 color;
     s32 m;
-    u8 o;
-    u8 q;
-    UpdateCharacterInView((Character *) a);
-    a->mUnk_40c = 0;
-    a->mUnk_40e = 0x7fff;
-    if ((a->mCharacterFlags & 0x10000) == 0) {
-        n = GetMapTintColor0(&a->mMap);
-        a->mUnk_40e = func_02004a24_inline(a->mUnk_40e, n);
+    u8 alpha;
+    u8 isHidden;
+    UpdateCharacterInView((Character *) character);
+    character->mUnk_40c = 0;
+    character->mUnk_40e = 0x7fff;
+    if ((character->mCharacterFlags & 0x10000) == 0) {
+        color = GetMapTintColor0(&character->mMap);
+        character->mUnk_40e = MultiplyColors(character->mUnk_40e, color);
     }
-    if ((a->mCharacterFlags & 0x20000) == 0) {
-        n = GetMapTintColor3(&a->mMap);
-        a->mUnk_40e = func_02004a24_inline(a->mUnk_40e, n);
+    if ((character->mCharacterFlags & 0x20000) == 0) {
+        color = GetMapTintColor3(&character->mMap);
+        character->mUnk_40e = MultiplyColors(character->mUnk_40e, color);
     }
-    a->mUnk_410 = 0;
-    a->mUnk_412 = 0;
-    o = 0;
-    m = a->mUnk_41c;
+    character->mUnk_410 = 0;
+    character->mUnk_412 = 0;
+    alpha = 0;
+    m = character->mUnk_41c;
     if ((m & 8) != 0) {
-        a->mUnk_448++;
-        a->mUnk_410 = 0x5014;
-        t = data_020f1880;
-        if (t > 30) {
-            w = t - 30;
-            if (w <= 60) {
-                o = (w * 30) / 60;
+        character->mUnk_448++;
+        character->mUnk_410 = 0x5014;
+        frame = data_020f1880;
+        if (frame > 30) {
+            elapsed = frame - 30;
+            if (elapsed <= 60) {
+                alpha = (elapsed * 30) / 60;
             } else {
-                w = t - 90;
-                if (w <= 5) {
-                    o = 30;
+                elapsed = frame - 90;
+                if (elapsed <= 5) {
+                    alpha = 30;
                 } else {
-                    w = t - 95;
-                    if (w <= 60) {
-                        o = 30 - (w * 30) / 60;
+                    elapsed = frame - 95;
+                    if (elapsed <= 60) {
+                        alpha = 30 - (elapsed * 30) / 60;
                     }
                 }
             }
         }
-        a->mUnk_412 = o;
+        character->mUnk_412 = alpha;
     } else if ((m & 4) != 0) {
-        if (a->mUnk_448 == 120) {
-            SetCondition8EffectHold(a, 1);
+        if (character->mUnk_448 == 120) {
+            SetCondition8EffectHold(character, 1);
         } else {
-            p = a->mUnk_448 % 120;
+            p = character->mUnk_448 % 120;
             if (p == 0) {
-                StartColorFade(&a->mUnk_420, 0x5014, 31, 60);
+                StartColorFade(&character->mUnk_420, 0x5014, 31, 60);
             } else if (p == 60) {
-                StartColorFade(&a->mUnk_420, 0x5014, 0, 60);
+                StartColorFade(&character->mUnk_420, 0x5014, 0, 60);
             }
-            AdvanceColorFade(&a->mUnk_420);
-            a->mUnk_448++;
-            a->mUnk_410 = a->mUnk_420.mEndColor;
-            a->mUnk_412 = a->mUnk_420.mAlpha;
+            AdvanceColorFade(&character->mUnk_420);
+            character->mUnk_448++;
+            character->mUnk_410 = character->mUnk_420.mEndColor;
+            character->mUnk_412 = character->mUnk_420.mAlpha;
         }
     }
-    if ((a->mUnk_41c & 0xc) > 0 && (a->mUnk_448 & 31) == 0 && a->mUnk_44b == 0) {
-        c = a->vfunc_124();
-        d = *a->vfunc_130();
-        AddToVec(&d, &c);
-        SetEffectHandle(&g, SpawnEffect(&a->mMap->mUnk_19b0, 0x7d, (Pokemon *) a, &d, 0, 0, 0xffff, 0, 0, 6));
-        a->mUnk_44c.mUnk_00 = g.mUnk_00;
-        a->mUnk_44c.mUnk_04 = g.mUnk_04;
+    if ((character->mUnk_41c & 0xc) > 0 && (character->mUnk_448 & 31) == 0 && character->mUnk_44b == 0) {
+        offset = character->vfunc_124();
+        pos = *character->vfunc_130();
+        AddToVec(&pos, &offset);
+        SetEffectHandle(&handle, SpawnEffect(&character->mMap->mUnk_19b0, 0x7d, (Pokemon *) character, &pos, NULL, NULL,
+                                             0xffff, 0, 0, 6));
+        character->mUnk_44c.mUnk_00 = handle.mUnk_00;
+        character->mUnk_44c.mUnk_04 = handle.mUnk_04;
     }
-    m = a->mUnk_41c;
+    m = character->mUnk_41c;
     if ((m & 0x200) != 0) {
-        a->mUnk_449++;
+        character->mUnk_449++;
     } else if ((m & 0x100) != 0) {
-        a->mUnk_449++;
-        if (a->mUnk_449 == 120) {
-            SetCondition4EffectHold(a, 1);
+        character->mUnk_449++;
+        if (character->mUnk_449 == 120) {
+            SetCondition4EffectHold(character, 1);
         }
     }
-    if ((a->mUnk_41c & 0x300) > 0) {
-        if (IsEffectAlive(&a->mUnk_454) == 0) {
-            if (a->mUnk_44b == 0) {
-                e = a->vfunc_124();
-                f = *a->vfunc_130();
-                SetEffectHandle(&h, SpawnEffect(&a->mMap->mUnk_19b0, 0x7e, (Pokemon *) a, &f, 0, &e, 0xffff, 0, 0, 6));
-                a->mUnk_454.mUnk_00 = h.mUnk_00;
-                a->mUnk_454.mUnk_04 = h.mUnk_04;
+    if ((character->mUnk_41c & 0x300) > 0) {
+        if (IsEffectAlive(&character->mUnk_454) == 0) {
+            if (character->mUnk_44b == 0) {
+                emitOffset = character->vfunc_124();
+                emitPos = *character->vfunc_130();
+                SetEffectHandle(&handle2, SpawnEffect(&character->mMap->mUnk_19b0, 0x7e, (Pokemon *) character,
+                                                      &emitPos, NULL, &emitOffset, 0xffff, 0, 0, 6));
+                character->mUnk_454.mUnk_00 = handle2.mUnk_00;
+                character->mUnk_454.mUnk_04 = handle2.mUnk_04;
             }
         } else {
-            SetEffectOffset(&a->mUnk_454, &(const Vec3 &) a->vfunc_124());
+            SetEffectOffset(&character->mUnk_454, &(const Vec3 &) character->vfunc_124());
         }
     }
-    if ((a->mUnk_41c & 0x1000) != 0) {
-        if (a->mUnk_44a == 0x20) {
-            a->func_02004ed4(0);
+    if ((character->mUnk_41c & 0x1000) != 0) {
+        if (character->mUnk_44a == 0x20) {
+            character->SetDamageFlash(FALSE);
         } else {
-            p = a->mUnk_44a % 16;
+            p = character->mUnk_44a % 16;
             if (p == 0) {
-                StartColorFade(&a->mUnk_434, 31, 31, 8);
+                StartColorFade(&character->mUnk_434, 31, 31, 8);
             } else if (p == 8) {
-                StartColorFade(&a->mUnk_434, 31, 0, 8);
+                StartColorFade(&character->mUnk_434, 31, 0, 8);
             }
-            AdvanceColorFade(&a->mUnk_434);
-            a->mUnk_44a++;
-            a->mUnk_410 = a->mUnk_434.mEndColor;
-            a->mUnk_412 = a->mUnk_434.mAlpha;
+            AdvanceColorFade(&character->mUnk_434);
+            character->mUnk_44a++;
+            character->mUnk_410 = character->mUnk_434.mEndColor;
+            character->mUnk_412 = character->mUnk_434.mAlpha;
         }
     }
-    if (a->mUnk_44b != ((a->mCharacterFlags & 0xe000) != 0)) {
-        a->mUnk_44b = (a->mCharacterFlags & 0xe000) != 0;
-        q = a->mUnk_44b;
-        SetEffectHidden(&a->mUnk_44c, q);
-        SetEffectHidden(&a->mUnk_454, q);
+    if (character->mUnk_44b != ((character->mCharacterFlags & 0xe000) != 0)) {
+        character->mUnk_44b = (character->mCharacterFlags & 0xe000) != 0;
+        isHidden = character->mUnk_44b;
+        SetEffectHidden(&character->mUnk_44c, isHidden);
+        SetEffectHidden(&character->mUnk_454, isHidden);
     }
 }
 
-void func_02004768(UnkStruct_02007bc4 *a) {
-    s32 b;
-    s32 c;
-    s32 d;
-    a->mUnk_3b4.x = a->mUnk_3b4.y = a->mUnk_3b4.z = 0;
-    if (*(s32 *) &a->mControl != 0) {
-        a->mControl->func_v2(a);
-        a->mUnk_3fc = a->mControl->func_v3();
-        a->mUnk_400 = a->mControl->func_v4();
-    } else if (a->vfunc_18c() == 0xff && (*(s32 *) &a->mUnk_474 != 0 || a->mUnk_468 != 0)) {
-        if (a->mUnk_474 != 0) {
-            SetThreadOwnerAndExec(a->mUnk_474, a);
-            a->mUnk_3fc = a->mUnk_474->mUnk_168;
-            a->mUnk_400 = a->mUnk_474->mUnk_16c;
-        } else if (a->mUnk_468 != 0) {
-            a->mUnk_468->func_v2(a);
-            a->mUnk_3fc = a->mUnk_468->func_v3();
-            a->mUnk_400 = a->mUnk_468->func_v4();
+void UpdateCharacterVelocity(UnkStruct_02007bc4 *character) {
+    s32 speed;
+    s32 value;
+    s32 heading;
+    character->mUnk_3b4.x = character->mUnk_3b4.y = character->mUnk_3b4.z = 0;
+    if (*(s32 *) &character->mControl != 0) {
+        character->mControl->func_v2(character);
+        character->mUnk_3fc = character->mControl->func_v3();
+        character->mUnk_400 = character->mControl->func_v4();
+    } else if (character->vfunc_18c() == 0xff && (*(s32 *) &character->mUnk_474 != 0 || character->mUnk_468 != 0)) {
+        if (character->mUnk_474 != NULL) {
+            SetThreadOwnerAndExec(character->mUnk_474, character);
+            character->mUnk_3fc = character->mUnk_474->mUnk_168;
+            character->mUnk_400 = character->mUnk_474->mUnk_16c;
+        } else if (character->mUnk_468 != NULL) {
+            character->mUnk_468->func_v2(character);
+            character->mUnk_3fc = character->mUnk_468->func_v3();
+            character->mUnk_400 = character->mUnk_468->func_v4();
         } else {
-            a->mUnk_3fc = a->mUnk_400 = 0;
+            character->mUnk_3fc = character->mUnk_400 = 0;
         }
     } else {
-        a->vfunc_100();
+        character->vfunc_100();
     }
-    if (a->mUnk_3fc != 0 || a->mUnk_400 != 0) {
-        if ((a->mCharacterFlags & 0x1000) != 0) {
-            TurnCharacterTowardHeading(a, a->func_020051a8());
+    if (character->mUnk_3fc != 0 || character->mUnk_400 != 0) {
+        if ((character->mCharacterFlags & 0x1000) != 0) {
+            TurnCharacterTowardHeading(character, character->func_020051a8());
         }
-        b = (s32) (((s64) a->mUnk_3d0 * a->mUnk_3e0 + 0x800) >> 12);
-        d = a->mCharacterHeading;
-        if (d >= 0) {
-            c = gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        speed = (s32) (((s64) character->mUnk_3d0 * character->mUnk_3e0 + 0x800) >> 12);
+        heading = character->mCharacterHeading;
+        if (heading >= 0) {
+            value = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            c = -gSinCosTable[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            value = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        a->mUnk_3b4.x = -(c * b) >> 12;
-        a->mUnk_3b4.y = 0;
-        b = (s32) (((s64) a->mUnk_3d0 * a->mUnk_3e0 + 0x800) >> 12);
-        d = a->mCharacterHeading;
-        if (d < 0) {
-            d = -d;
+        character->mUnk_3b4.x = -(value * speed) >> 12;
+        character->mUnk_3b4.y = 0;
+        speed = (s32) (((s64) character->mUnk_3d0 * character->mUnk_3e0 + 0x800) >> 12);
+        heading = character->mCharacterHeading;
+        if (heading < 0) {
+            heading = -heading;
         }
-        c = gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        a->mUnk_3b4.z = -(c * b) >> 12;
+        value = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        character->mUnk_3b4.z = -(value * speed) >> 12;
     }
-    c = VEC_Mag(&a->mUnk_3b4);
-    if (c > a->mUnk_3d4) {
-        VEC_Normalize(&a->mUnk_3b4, &a->mUnk_3b4);
-        a->mUnk_3b4.x = (s32) (((s64) a->mUnk_3b4.x * a->mUnk_3d4 + 0x800) >> 12);
-        a->mUnk_3b4.y = (s32) (((s64) a->mUnk_3b4.y * a->mUnk_3d4 + 0x800) >> 12);
-        a->mUnk_3b4.z = (s32) (((s64) a->mUnk_3b4.z * a->mUnk_3d4 + 0x800) >> 12);
-    } else if (c < a->mUnk_3d8) {
-        a->mUnk_3b4.x = a->mUnk_3b4.y = a->mUnk_3b4.z = 0;
+    value = VEC_Mag(&character->mUnk_3b4);
+    if (value > character->mUnk_3d4) {
+        VEC_Normalize(&character->mUnk_3b4, &character->mUnk_3b4);
+        character->mUnk_3b4.x = (s32) (((s64) character->mUnk_3b4.x * character->mUnk_3d4 + 0x800) >> 12);
+        character->mUnk_3b4.y = (s32) (((s64) character->mUnk_3b4.y * character->mUnk_3d4 + 0x800) >> 12);
+        character->mUnk_3b4.z = (s32) (((s64) character->mUnk_3b4.z * character->mUnk_3d4 + 0x800) >> 12);
+    } else if (value < character->mUnk_3d8) {
+        character->mUnk_3b4.x = character->mUnk_3b4.y = character->mUnk_3b4.z = 0;
     }
-    a->mUnk_3f0 = 0;
+    character->mUnk_3f0 = 0;
 }

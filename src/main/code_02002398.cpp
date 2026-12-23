@@ -268,7 +268,7 @@ s32 Character::func_020023c0() {
 }
 
 void Character::func_020023b8() {
-    func_02004a24((UnkStruct_02007bc4 *) this);
+    UpdateCharacterTintAndEffects((UnkStruct_02007bc4 *) this);
 }
 
 Vec3 Character::func_02002398() {

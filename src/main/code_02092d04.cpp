@@ -80,8 +80,8 @@ void Yakumono::func_020023b8() {
             return;
         }
     }
-    func_02004a24((UnkStruct_02007bc4 *) this);
-    func_02004768((UnkStruct_02007bc4 *) this);
+    UpdateCharacterTintAndEffects((UnkStruct_02007bc4 *) this);
+    UpdateCharacterVelocity((UnkStruct_02007bc4 *) this);
     if ((mCharacterFlags & 0xe000) == 0) {
         AdvanceYakumonoCommands(&mCommandRunner, this, isControlled);
     }

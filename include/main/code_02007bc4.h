@@ -67,19 +67,19 @@ public:
     virtual void vfunc_194();
     virtual s32 IsBusy();
 
-    void func_02008194();
-    s32 func_0200820c(s32 param_1);
-    void func_0200827c();
-    s32 func_0200828c();
-    void func_02008298(s32 param_1);
-    void func_020082d4();
+    void StartPendingLadderClimb();
+    BOOL StartHover(s32 param_1);
+    void StopCharacterJump();
+    s32 StartCharacterJump();
+    void SetSecondPose(s32 param_1);
+    void StopPose();
     void UpdateCurrentState();
     void func_020090d8();
     void func_0200a03c();
-    void func_02008308(s32 param_1);
-    s32 func_02008364(Vec3 *param_1, s32 param_2, s32 param_3);
-    Unk02003260A *func_02008488();
-    s32 func_02008618(Unk02003260A *param_1);
+    void StartPose(s32 param_1);
+    BOOL StopRide(Vec3 *param_1, s32 param_2, s32 param_3);
+    Unk02003260A *PlaceRidePokemon();
+    BOOL StartRide(Unk02003260A *param_1);
     s32 func_02008744(Vec3 *param_1);
     s32 func_02008878();
     BOOL IsStateHoldOver();
@@ -91,7 +91,7 @@ public:
     s32 StopAndEnterState11();
     void CollideWithHitAreas();
     void func_02004204(s32 b);
-    void func_02004ed4(s32 b);
+    void SetDamageFlash(s32 b);
     void func_02004fb0(s32 b);
     void func_02004fdc(s32 b);
     s32 func_020051a8();

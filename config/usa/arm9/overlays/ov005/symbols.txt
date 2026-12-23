@@ -7,12 +7,12 @@ _ZN20MenuNameselectFinish7func_v6Ev kind:function(thumb,size=0x4) addr:0x020fa3d
 _ZN18MenuNameselectBase7func_v3Ev kind:function(thumb,size=0x2) addr:0x020fa3e0
 _ZN20MenuNameselectFinish7func_v4Ev kind:function(thumb,size=0x20) addr:0x020fa3e4
 _ZN20MenuNameselectFinish7func_v5Ev kind:function(thumb,size=0x1e) addr:0x020fa404
-_ZN20MenuNameselectFinish8func_v26Ev kind:function(thumb,size=0x8c) addr:0x020fa424
+_ZN20MenuNameselectFinish20UpdateNameselectMenuEv kind:function(thumb,size=0x8c) addr:0x020fa424
 _ZN20MenuNameselectFinishD0Ev kind:function(thumb,size=0x50) addr:0x020fa4b0
 _ZN20MenuNameselectFinishD1Ev kind:function(thumb,size=0x48) addr:0x020fa500
 _ZN20MenuNameselectFinishC1ERK12Unk020737c8D kind:function(thumb,size=0x124) addr:0x020fa548
-_ZN21MenuNameselectConfirm19func_ov005_020fa66cEii kind:function(thumb,size=0x90) addr:0x020fa66c
-_ZN21MenuNameselectConfirm19func_ov005_020fa6fcEv kind:function(thumb,size=0x194) addr:0x020fa6fc
+_ZN21MenuNameselectConfirm15GetPromptButtonEii kind:function(thumb,size=0x90) addr:0x020fa66c
+_ZN21MenuNameselectConfirm7LoadBgsEv kind:function(thumb,size=0x194) addr:0x020fa6fc
 _ZN21MenuNameselectConfirm7func_v4Ev kind:function(thumb,size=0x18) addr:0x020fa890
 _ZN21MenuNameselectConfirm7func_v5Ev kind:function(thumb,size=0x8) addr:0x020fa8a8
 _ZN21MenuNameselectConfirm7func_v3Ev kind:function(thumb,size=0x34) addr:0x020fa8b0
@@ -20,7 +20,7 @@ _ZN21MenuNameselectConfirm7func_v2Ev kind:function(thumb,size=0x1a4) addr:0x020f
 _ZN21MenuNameselectConfirmD0Ev kind:function(thumb,size=0xc4) addr:0x020faa88
 _ZN21MenuNameselectConfirmD1Ev kind:function(thumb,size=0xc0) addr:0x020fab4c
 _ZN21MenuNameselectConfirmC1ERK12Unk020737c8D kind:function(thumb,size=0x1c8) addr:0x020fac0c
-_ZN19MenuNameselectInput19func_ov005_020fadd4Ei kind:function(thumb,size=0x208) addr:0x020fadd4
+_ZN19MenuNameselectInput7LoadBgsEi kind:function(thumb,size=0x208) addr:0x020fadd4
 _ZN19MenuNameselectInput7func_v4Ev kind:function(thumb,size=0x18) addr:0x020fafdc
 _ZN19MenuNameselectInput7func_v5Ev kind:function(thumb,size=0x8) addr:0x020faff4
 _ZN19MenuNameselectInput7func_v3Ev kind:function(thumb,size=0x40) addr:0x020faffc
@@ -30,42 +30,42 @@ _ZN19MenuNameselectInputD1Ev kind:function(thumb,size=0xc0) addr:0x020fb328
 _ZN19MenuNameselectInputC1ERK12Unk020737c8D kind:function(thumb,size=0x2dc) addr:0x020fb3e8
 _ZN19MenuNameselectFirst7func_v4Ev kind:function(thumb,size=0x18) addr:0x020fb6c4
 _ZN19MenuNameselectFirst7func_v5Ev kind:function(thumb,size=0x8) addr:0x020fb6dc
-_ZN19MenuNameselectFirst8func_v26Ev kind:function(thumb,size=0x78) addr:0x020fb6e4
-_ZN18MenuNameselectBase19func_ov005_020fb75cEv kind:function(thumb,size=0x2e0) addr:0x020fb75c
+_ZN19MenuNameselectFirst20UpdateNameselectMenuEv kind:function(thumb,size=0x78) addr:0x020fb6e4
+_ZN18MenuNameselectBase10PrintLinesEv kind:function(thumb,size=0x2e0) addr:0x020fb75c
 _ZN18MenuNameselectBase7func_v2Ev kind:function(thumb,size=0xe) addr:0x020fba3c
 _ZN18MenuNameselectBaseD2Ev kind:function(thumb,size=0x68) addr:0x020fba4c
 _ZN18MenuNameselectBaseD0Ev kind:function(thumb,size=0x70) addr:0x020fbab4
 _ZN18MenuNameselectBaseD1Ev kind:function(thumb,size=0x68) addr:0x020fbb24
 _ZN18MenuNameselectBaseC2ERK12Unk020737c8D kind:function(thumb,size=0x230) addr:0x020fbb8c
-_ZN14ModeNameselect19func_ov005_020fbdbcEi kind:function(thumb,size=0xfc) addr:0x020fbdbc
+_ZN14ModeNameselect10ChangeMenuEi kind:function(thumb,size=0xfc) addr:0x020fbdbc
 _ZN14ModeNameselect8DrawModeEv kind:function(thumb,size=0x18) addr:0x020fbeb8
 _ZN14ModeNameselect10UpdateModeEv kind:function(thumb,size=0x7c) addr:0x020fbed0
 _ZN14ModeNameselectD0Ev kind:function(thumb,size=0x184) addr:0x020fbf4c
 _ZN14ModeNameselectD1Ev kind:function(thumb,size=0x180) addr:0x020fc0d0
 _ZN14ModeNameselectC1Ev kind:function(thumb,size=0x448) addr:0x020fc250
 _ZN18ModeNameselectInitC2Ev kind:function(thumb,size=0x240) addr:0x020fc698
-_Z19func_ov005_020fc8d8v kind:function(thumb,size=0x18) addr:0x020fc8d8
-_ZN19NameselectSetString16NameselectCursor19func_ov005_020fc8f0Eaiiia kind:function(thumb,size=0x78) addr:0x020fc8f0
-_ZN19NameselectSetString16NameselectCursor19func_ov005_020fc968Ev kind:function(thumb,size=0x3c) addr:0x020fc968
-_ZN19NameselectSetString16NameselectCursor19func_ov005_020fc9a4Ev kind:function(thumb,size=0x28) addr:0x020fc9a4
+_Z20ModeNameselectVBlankv kind:function(thumb,size=0x18) addr:0x020fc8d8
+_ZN19NameselectSetString16NameselectCursor5PlaceEaiiia kind:function(thumb,size=0x78) addr:0x020fc8f0
+_ZN19NameselectSetString16NameselectCursor13DrawWithAlphaEv kind:function(thumb,size=0x3c) addr:0x020fc968
+_ZN19NameselectSetString16NameselectCursor6UpdateEv kind:function(thumb,size=0x28) addr:0x020fc9a4
 _ZN19NameselectSetString16NameselectCursorD0Ev kind:function(thumb,size=0x34) addr:0x020fc9cc
 _ZN19NameselectSetString16NameselectCursorD1Ev kind:function(thumb,size=0x30) addr:0x020fca00
 _ZN19NameselectSetString16NameselectCursorC1EP12ObjDescEntry kind:function(thumb,size=0x80) addr:0x020fca30
-_Z19func_ov005_020fcab0P19NameselectSetString kind:function(thumb,size=0x18) addr:0x020fcab0
-_Z19func_ov005_020fcac8P19NameselectSetStringPt kind:function(thumb,size=0x3d6) addr:0x020fcac8
-_ZN19NameselectSetString19func_ov005_020fcea0Ei kind:function(thumb,size=0x78) addr:0x020fcea0
+_Z23DrawNameselectSetStringP19NameselectSetString kind:function(thumb,size=0x18) addr:0x020fcab0
+_Z25UpdateNameselectSetStringP19NameselectSetStringPt kind:function(thumb,size=0x3d6) addr:0x020fcac8
+_ZN19NameselectSetString5ResetEi kind:function(thumb,size=0x78) addr:0x020fcea0
 _ZN19NameselectSetStringD1Ev kind:function(thumb,size=0x48) addr:0x020fcf18
 _ZN19NameselectSetStringC1Ei kind:function(thumb,size=0xdc) addr:0x020fcf60
-_Z19func_ov005_020fd03cPN17NameselectPlayerS9SubEffectE kind:function(thumb,size=0x50) addr:0x020fd03c
-_Z19func_ov005_020fd08cP17NameselectPlayerSi kind:function(thumb,size=0xbc) addr:0x020fd08c
-_Z19func_ov005_020fd148P17NameselectPlayerS kind:function(thumb,size=0x48) addr:0x020fd148
-_Z19func_ov005_020fd190P17NameselectPlayerS kind:function(thumb,size=0x6c) addr:0x020fd190
+_Z27DrawNameselectPlayerSEffectPN17NameselectPlayerS9SubEffectE kind:function(thumb,size=0x50) addr:0x020fd03c
+_Z24SetNameselectPlayerSDescP17NameselectPlayerSi kind:function(thumb,size=0xbc) addr:0x020fd08c
+_Z21DrawNameselectPlayerSP17NameselectPlayerS kind:function(thumb,size=0x48) addr:0x020fd148
+_Z23UpdateNameselectPlayerSP17NameselectPlayerS kind:function(thumb,size=0x6c) addr:0x020fd190
 _ZN17NameselectPlayerS9SubEffectD0Ev kind:function(thumb,size=0x34) addr:0x020fd1fc weak
 _ZN17NameselectPlayerSD0Ev kind:function(thumb,size=0x6c) addr:0x020fd230
 _ZN17NameselectPlayerSD1Ev kind:function(thumb,size=0x68) addr:0x020fd29c
 _ZN17NameselectPlayerSC1Eh kind:function(thumb,size=0x164) addr:0x020fd304
-_Z19func_ov005_020fd468P16NameselectPlayer kind:function(thumb,size=0x38) addr:0x020fd468
-_Z19func_ov005_020fd4a0P16NameselectPlayer kind:function(thumb,size=0x8) addr:0x020fd4a0
+_Z20DrawNameselectPlayerP16NameselectPlayer kind:function(thumb,size=0x38) addr:0x020fd468
+_Z22UpdateNameselectPlayerP16NameselectPlayer kind:function(thumb,size=0x8) addr:0x020fd4a0
 _ZN16NameselectPlayerD0Ev kind:function(thumb,size=0x44) addr:0x020fd4a8
 _ZN16NameselectPlayerD1Ev kind:function(thumb,size=0x40) addr:0x020fd4ec
 _ZN16NameselectPlayerC1Eh kind:function(thumb,size=0xec) addr:0x020fd52c
@@ -74,14 +74,14 @@ _ZN18ModeNameselectInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fd62c weak
 _ZN17NameselectPlayerS9SubEffectD1Ev kind:function(thumb,size=0x30) addr:0x020fd648 weak
 OV005_RODATA_START kind:data(any) addr:0x020fd678
 @7211 kind:data(any) addr:0x020fd684 local
-data_ov005_020fd690 kind:data(any) addr:0x020fd690 local
+gNameselectOrthoBounds kind:data(any) addr:0x020fd690 local
 @8046 kind:data(any) addr:0x020fd6a0 local
 @8188 kind:data(any) addr:0x020fd6ac local
-data_ov005_020fd6c0 kind:data(any) addr:0x020fd6c0 local
-data_ov005_020fd6c4 kind:data(any) addr:0x020fd6c4 local
+gNameselectKeyTextIds kind:data(any) addr:0x020fd6c0 local
+gNameselectKeyBgFiles kind:data(any) addr:0x020fd6c4 local
 _ZTI16NameselectPlayer kind:data(any) addr:0x020fd6cc weak
 _ZTI18MenuNameselectBase kind:data(any) addr:0x020fd6d8 weak
-data_ov005_020fd6e4 kind:data(any) addr:0x020fd6e4 local
+gSecondVariantRanges kind:data(any) addr:0x020fd6e4 local
 _ZTI18ModeNameselectInit kind:data(any) addr:0x020fd6f0 weak
 _ZTI14ModeNameselect kind:data(any) addr:0x020fd6fc weak
 _ZTIN19NameselectSetString16NameselectCursorE kind:data(any) addr:0x020fd708 weak
@@ -91,9 +91,9 @@ _ZTI21MenuNameselectConfirm kind:data(any) addr:0x020fd72c weak
 _ZTI19MenuNameselectInput kind:data(any) addr:0x020fd738 weak
 _ZTI19MenuNameselectFirst kind:data(any) addr:0x020fd744 weak
 @6510 kind:data(any) addr:0x020fd750 local
-data_ov005_020fd760 kind:data(any) addr:0x020fd760 local
+gNameselectKeyOverrides kind:data(any) addr:0x020fd760 local
 @6509 kind:data(any) addr:0x020fd770 local
-data_ov005_020fd780 kind:data(any) addr:0x020fd780 local
+gNameselectFontTable kind:data(any) addr:0x020fd780 local
 _ZTS14ModeNameselect kind:data(any) addr:0x020fd790 weak
 @7231 kind:data(any) addr:0x020fd7a4 local
 _ZTS16NameselectPlayer kind:data(any) addr:0x020fd7b8 weak
@@ -111,8 +111,8 @@ _ZTS21MenuNameselectConfirm kind:data(any) addr:0x020fd888 weak
 _ZTV16NameselectPlayer kind:data(any) addr:0x020fd8a0
 data_ov005_020fd8a8 kind:data(any) addr:0x020fd8a8
 @7230 kind:data(any) addr:0x020fd8b8 local
-data_ov005_020fd8d4 kind:data(any) addr:0x020fd8d4 local
-data_ov005_020fd8f4 kind:data(any) addr:0x020fd8f4 local
+gNameselectLineTextIds kind:data(any) addr:0x020fd8d4 local
+gFirstVariantRanges kind:data(any) addr:0x020fd8f4 local
 _ZTSN19NameselectSetString16NameselectCursorE kind:data(any) addr:0x020fd918 weak
 _ZTV21MenuNameselectConfirm kind:data(any) addr:0x020fd944
 data_ov005_020fd94c kind:data(any) addr:0x020fd94c

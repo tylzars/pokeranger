@@ -4356,7 +4356,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
                 if (character->GetCharacterKind() == 1 || character->GetCharacterKind() == 2) {
-                    ((UnkStruct_02007bc4 *) character)->func_02008308(0);
+                    ((UnkStruct_02007bc4 *) character)->StartPose(0);
                 }
             }
             mStack[++mStackTop] = 0;
@@ -4493,7 +4493,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
         case 16: {
             Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
-                ((UnkStruct_02007bc4 *) character)->func_02008364(character->vfunc_130(), 0, 0);
+                ((UnkStruct_02007bc4 *) character)->StopRide(character->vfunc_130(), 0, 0);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4501,7 +4501,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
         case 17: {
             Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
-                ((UnkStruct_02007bc4 *) character)->func_02008618(FindCharacter(gCharacterMgr, mStack[mStackTop--]));
+                ((UnkStruct_02007bc4 *) character)->StartRide(FindCharacter(gCharacterMgr, mStack[mStackTop--]));
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4549,7 +4549,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
         case 23: {
             Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
-                ((UnkStruct_02007bc4 *) character)->func_02008298(mStack[mStackTop--] != 0 ? 1 : 0);
+                ((UnkStruct_02007bc4 *) character)->SetSecondPose(mStack[mStackTop--] != 0 ? 1 : 0);
             } else {
                 mStackTop = mStackTop - 1;
             }

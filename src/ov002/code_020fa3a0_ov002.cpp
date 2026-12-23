@@ -2285,7 +2285,7 @@ void func_ov002_021089dc(s32 playerIndex, Unk02003260A *character) {
     for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
         UnkStruct_02007bc4 *o = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
         if (o->GetCharacterKind() == 1) {
-            o->func_02008618(character);
+            o->StartRide(character);
         }
     }
     p = &gGameData->mParties[playerIndex];
@@ -2310,7 +2310,7 @@ void func_ov002_021089dc(s32 playerIndex, Unk02003260A *character) {
 }
 
 void func_ov002_02108994(s32 playerIndex, Vec3 pos, u8 c, u8 d) {
-    GetPlayerCharacter(&gGameData->mParties[playerIndex])->func_02008364(&pos, c, d);
+    GetPlayerCharacter(&gGameData->mParties[playerIndex])->StopRide(&pos, c, d);
     ClearPartyRide(&gGameData->mParties[playerIndex]);
 }
 
@@ -6858,7 +6858,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 if (p != 0) {
                     a->mPrevHeading = p->vfunc_138();
                     SetTurnControl(gCharacterMgr, p, 0x3244, 0x3244);
-                    p->func_02008308(1);
+                    p->StartPose(1);
                 }
                 a->mModeField->StartScreenTelop(6, 0);
                 a->mModeField->StopCurrentSoundSeq(30);
@@ -6878,7 +6878,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     break;
                 }
                 if (p != 0) {
-                    p->func_020082d4();
+                    p->StopPose();
                     SetTurnControl(gCharacterMgr, p, a->mPrevHeading, 0x1ac);
                 }
                 a->mStep = 0x200;
@@ -6911,7 +6911,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 if (IsEffectOrbitPast60Frames(a->mEffects) == 0) {
                     break;
                 }
-                p->func_02008308(1);
+                p->StartPose(1);
                 a->mStep = 2;
                 break;
             }
@@ -6935,7 +6935,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     break;
                 }
                 a->mModeField->StartScreenTelop(0, 0);
-                p->func_020082d4();
+                p->StopPose();
                 a->mStep = 4;
                 break;
             }
@@ -6953,7 +6953,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             s32 j = a->mStep;
             if (j == 0) {
                 if (p != 0) {
-                    p->func_02008308(0);
+                    p->StartPose(0);
                     a->mPrevHeading = p->vfunc_138();
                     SetTurnControl(gCharacterMgr, p, 0x3244, 0x3244);
                     Vec3 v = *p->vfunc_130();
@@ -7446,7 +7446,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             RecallFollowers(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 0);
-            GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex))->func_02008194();
+            GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex))->StartPendingLadderClimb();
             a->mRecallRequested = 0;
             SetCharacterHandle(&a->mUnk_5f8B, 0);
             a->mState = 2;
@@ -10491,7 +10491,7 @@ void CharacterJump::Update() {
         angle = 0;
     }
     if (mJumpFrames == 1 && character->GetCharacterKind() == 1) {
-        character->func_0200828c();
+        character->StartCharacterJump();
     }
     character->vfunc_128(&pos);
     character->vfunc_134(angle);
@@ -10500,7 +10500,7 @@ void CharacterJump::Update() {
         character->mProbe.mDisabled = 0;
         mDone = 1;
         if (character->GetCharacterKind() == 1) {
-            character->func_0200827c();
+            character->StopCharacterJump();
         }
     }
 }

@@ -646,7 +646,7 @@ Player::Player(Unk02003260D *spawn, Map *map)
             a->func_02010b58();
         }
         if ((a->mStatusFlags & 1) > 0) {
-            a->func_0200820c(0);
+            a->StartHover(0);
         }
         if (a->mKind == 2) {
             a->mCharacterFlags |= 0x80000;
@@ -1573,7 +1573,7 @@ void UnkStruct_02007bc4::SetStatusValues(Unk02003260E status) {
     mSlowTimer = status.mUnk_08;
     mStatusFlags = status.mUnk_0a;
     if ((prevFlags & 1) == 0 && (mStatusFlags & 1) != 0) {
-        func_0200820c(0);
+        StartHover(0);
     }
 }
 
@@ -1648,7 +1648,7 @@ void UnkStruct_02007bc4::vfunc_14c(HitArea *area) {
         } else {
             EnterDamageState(&v, (mPlayerParams->mUnk_ac << 9) / 3600);
         }
-        func_02004ed4(1);
+        SetDamageFlash(1);
         mUpdateHoldTimer = mPlayerParams->mUnk_a4;
         s32 g = mPlayerParams->mUnk_ae;
         mInvincibleTimer = g;
@@ -2208,7 +2208,7 @@ void UnkStruct_02007bc4::EnterState49(Vec3 *push) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
     SetCharacterTurnEnabled(this, 0);
-    func_02004ed4(1);
+    SetDamageFlash(1);
     mUpdateHoldTimer = mPlayerParams->mUnk_98;
     s32 c = mPlayerParams->mUnk_a2;
     mInvincibleTimer = c;
@@ -2233,7 +2233,7 @@ void UnkStruct_02007bc4::EnterState50(Vec3 *push) {
         SetCharacterHeading(this, FX_Atan2(push->x, push->z));
     }
     SetCharacterTurnEnabled(this, 0);
-    func_02004ed4(1);
+    SetDamageFlash(1);
     mUpdateHoldTimer = 0;
     mInvincibleTimer = 60;
     mInvincible = 1;
@@ -2248,7 +2248,7 @@ void UnkStruct_02007bc4::EnterState51() {
     mHitAreaEnabled = 0;
     mTerrainEnabled = 1;
     SetCharacterTurnEnabled(this, 0);
-    func_02004ed4(1);
+    SetDamageFlash(1);
 }
 
 void UnkStruct_02007bc4::EnterState20() {
@@ -2296,7 +2296,7 @@ void UnkStruct_02007bc4::EnterState22() {
     ResetStateFields();
     mHitAreaEnabled = 0;
     mTerrainEnabled = 1;
-    Unk02003260A *b = func_02008488();
+    Unk02003260A *b = PlaceRidePokemon();
     if (b != NULL) {
         if (mUnk_75c != 0) {
             b->vfunc_70();
