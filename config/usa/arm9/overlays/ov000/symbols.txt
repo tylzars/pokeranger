@@ -33,39 +33,39 @@ _ZN18ModeTitleMsgWindow19func_ov000_020fc9e4Eii kind:function(thumb,size=0x4c) a
 _ZN13ModeTitleInitD1Ev kind:function(thumb,size=0x14) addr:0x020fca30 weak
 _ZN13ModeTitleInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fca44 weak
 _ZN18ModeTitleMsgWindowD1Ev kind:function(thumb,size=0x14) addr:0x020fca60 weak
-_ZN18UnkStruct_020fdb7c19func_ov000_020fca74Ei kind:function(thumb,size=0x4) addr:0x020fca74
-_ZN18UnkStruct_020fdb7c19func_ov000_020fca78Ev kind:function(thumb,size=0x4) addr:0x020fca78
-_ZN18UnkStruct_020fdb7c19func_ov000_020fca7cEi kind:function(thumb,size=0x8) addr:0x020fca7c
-_ZN18UnkStruct_020fdb7c19func_ov000_020fca84Ev kind:function(thumb,size=0x6) addr:0x020fca84
-_ZN18UnkStruct_020fdb7c19func_ov000_020fca8cEv kind:function(thumb,size=0xc4) addr:0x020fca8c
-_Z19func_ov000_020fcb50is kind:function(thumb,size=0xd8) addr:0x020fcb50
-_ZN18UnkStruct_020fdb7c19func_ov000_020fcc28Ev kind:function(thumb,size=0xe2c) addr:0x020fcc28
+_ZN14TitleAnimation17StoreStreamVolumeEi kind:function(thumb,size=0x4) addr:0x020fca74
+_ZN14TitleAnimation15GetStreamVolumeEv kind:function(thumb,size=0x4) addr:0x020fca78
+_ZN14TitleAnimation13FadeOutStreamEi kind:function(thumb,size=0x8) addr:0x020fca7c
+_ZN14TitleAnimation13RequestStreamEv kind:function(thumb,size=0x6) addr:0x020fca84
+_ZN14TitleAnimation4DrawEv kind:function(thumb,size=0xc4) addr:0x020fca8c
+_Z13DrawTitleFadeis kind:function(thumb,size=0xd8) addr:0x020fcb50
+_ZN14TitleAnimation6UpdateEv kind:function(thumb,size=0xe2c) addr:0x020fcc28
 _ZN4BackC2Ev kind:function(thumb,size=0xe4) addr:0x020fda54 weak
-_ZN18UnkStruct_020fdb7cD1Ev kind:function(thumb,size=0x44) addr:0x020fdb38
-_ZN18UnkStruct_020fdb7cC1Ev kind:function(thumb,size=0x298) addr:0x020fdb7c
-_ZN6Forest19func_ov000_020fde14Essisih kind:function(thumb,size=0x128) addr:0x020fde14
-_ZN6Forest19func_ov000_020fdf3cEssii kind:function(thumb,size=0x11c) addr:0x020fdf3c
-_ZN6Forest7func_v0Ej kind:function(thumb,size=0x12b4) addr:0x020fe058
-_Z19func_ov000_020ff30ciiiijPiS_S_ kind:function(thumb,size=0x13c) addr:0x020ff30c
-_ZN3Sea19func_ov000_020ff448Eiiiiii kind:function(thumb,size=0x190) addr:0x020ff448
-_ZN3Sea19func_ov000_020ff5d8Eiiii kind:function(thumb,size=0x118) addr:0x020ff5d8
-_ZN3Sea7func_v0Ej kind:function(thumb,size=0x488) addr:0x020ff6f0
-_Z19func_ov000_020ffb78iss kind:function(thumb,size=0x7c) addr:0x020ffb78
-_ZN4Land19func_ov000_020ffbf4Eiiiiii kind:function(thumb,size=0x108) addr:0x020ffbf4
-_ZN4Land19func_ov000_020ffcfcEiss kind:function(thumb,size=0x1e8) addr:0x020ffcfc
-_Z19func_ov000_020ffee4PvP12Unk02101820Biis kind:function(thumb,size=0xb8) addr:0x020ffee4
-_ZN4Land7func_v0Ej kind:function(thumb,size=0x280) addr:0x020fff9c
-_ZN4Back19func_ov000_0210021cEi kind:function(thumb,size=0x2e4) addr:0x0210021c
-_ZN12Unk020fdb7cB19func_ov000_02100500Eiiiii kind:function(thumb,size=0xd0) addr:0x02100500
-_ZN12Unk020fdb7cB19func_ov000_021005d0Ei kind:function(thumb,size=0x340) addr:0x021005d0
-_Z19func_ov000_02100910P12Unk02101820Bisisiiii kind:function(thumb,size=0x14c) addr:0x02100910
-_Z19func_ov000_02100a5cP12Unk02101820Biiisiii kind:function(thumb,size=0x10c) addr:0x02100a5c
-_ZN12Unk02101820B19func_ov000_02100b68Eiiii kind:function(thumb,size=0x11c) addr:0x02100b68
-_ZN12Unk02101820B19func_ov000_02100c84Eiii kind:function(thumb,size=0xe4) addr:0x02100c84
-_ZN12Unk02101820B19func_ov000_02100d68EiPKciiS1_i kind:function(thumb,size=0x154) addr:0x02100d68
-_ZN12Unk02101820B19func_ov000_02100ebcEiPviiS0_i kind:function(thumb,size=0xb0) addr:0x02100ebc
-_Z19func_ov000_02100f6ci kind:function(thumb,size=0x18) addr:0x02100f6c
-_Z19func_ov000_02100f84i kind:function(thumb,size=0x1c) addr:0x02100f84
+_ZN14TitleAnimationD1Ev kind:function(thumb,size=0x44) addr:0x020fdb38
+_ZN14TitleAnimationC1Ev kind:function(thumb,size=0x298) addr:0x020fdb7c
+_ZN6Forest9DrawMankyEssisih kind:function(thumb,size=0x128) addr:0x020fde14
+_ZN6Forest8DrawLeafEssii kind:function(thumb,size=0x11c) addr:0x020fdf3c
+_ZN6Forest11DrawSceneryEj kind:function(thumb,size=0x12b4) addr:0x020fe058
+_Z15ComputeMankyHopiiiijPiS_S_ kind:function(thumb,size=0x13c) addr:0x020ff30c
+_ZN3Sea21DrawMantainOrLovecassEiiiiii kind:function(thumb,size=0x190) addr:0x020ff448
+_ZN3Sea10DrawBubbleEiiii kind:function(thumb,size=0x118) addr:0x020ff5d8
+_ZN3Sea11DrawSceneryEj kind:function(thumb,size=0x488) addr:0x020ff6f0
+_Z15SetWaveTexCoordiss kind:function(thumb,size=0x7c) addr:0x020ffb78
+_ZN4Land12DrawOnidrillEiiiiii kind:function(thumb,size=0x108) addr:0x020ffbf4
+_ZN4Land9DrawCloudEiss kind:function(thumb,size=0x1e8) addr:0x020ffcfc
+_Z23DrawTitleBillboardAlphaPvP14TitleBillboardiis kind:function(thumb,size=0xb8) addr:0x020ffee4
+_ZN4Land11DrawSceneryEj kind:function(thumb,size=0x280) addr:0x020fff9c
+_ZN4Back4DrawEi kind:function(thumb,size=0x2e4) addr:0x0210021c
+_ZN10TitleIntro8DrawStarEiiiii kind:function(thumb,size=0xd0) addr:0x02100500
+_ZN10TitleIntro4DrawEi kind:function(thumb,size=0x340) addr:0x021005d0
+_Z28DrawTitleBillboardPartScaledP14TitleBillboardisisiiii kind:function(thumb,size=0x14c) addr:0x02100910
+_Z22DrawTitleBillboardPartP14TitleBillboardiiisiii kind:function(thumb,size=0x10c) addr:0x02100a5c
+_ZN14TitleBillboard10DrawScaledEiiii kind:function(thumb,size=0x11c) addr:0x02100b68
+_ZN14TitleBillboard4DrawEiii kind:function(thumb,size=0xe4) addr:0x02100c84
+_ZN14TitleBillboard4LoadEiPKciiS1_i kind:function(thumb,size=0x154) addr:0x02100d68
+_ZN14TitleBillboard6UploadEiPviiS0_i kind:function(thumb,size=0xb0) addr:0x02100ebc
+_Z8TitleSini kind:function(thumb,size=0x18) addr:0x02100f6c
+_Z8TitleCosi kind:function(thumb,size=0x1c) addr:0x02100f84
 _Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x02100fa0 local
 data_ov000_02100fac kind:data(any) addr:0x02100fac local
 data_ov000_02100fb8 kind:data(any) addr:0x02100fb8 local
@@ -198,9 +198,9 @@ _ZZN4BackC2EvEs_2 kind:data(any) addr:0x02101dcc weak
 _ZZN4BackC2EvEs_1 kind:data(any) addr:0x02101df0 weak
 _ZZN4BackC2EvEs_0 kind:data(any) addr:0x02101e14 weak
 _ZZN4BackC2EvEs kind:data(any) addr:0x02101e34 weak
-_ZZN12Unk020fdb7cBC1EvEs_2 kind:data(any) addr:0x02101e54 weak
-_ZZN12Unk020fdb7cBC1EvEs_1 kind:data(any) addr:0x02101e68 weak
-_ZZN12Unk020fdb7cBC1EvEs_0 kind:data(any) addr:0x02101e7c weak
-_ZZN12Unk020fdb7cBC1EvEs kind:data(any) addr:0x02101e94 weak
+_ZZN10TitleIntroC1EvEs_2 kind:data(any) addr:0x02101e54 weak
+_ZZN10TitleIntroC1EvEs_1 kind:data(any) addr:0x02101e68 weak
+_ZZN10TitleIntroC1EvEs_0 kind:data(any) addr:0x02101e7c weak
+_ZZN10TitleIntroC1EvEs kind:data(any) addr:0x02101e94 weak
 data_ov000_02101ec0 kind:bss addr:0x02101ec0 local
 gTitleIntro kind:bss addr:0x02101ec4 local

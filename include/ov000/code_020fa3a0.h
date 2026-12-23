@@ -132,7 +132,7 @@ public:
     /* 08c */ Unk020f4fd0 mUnk_8c;
     /* 090 */ MessageTextMgr mUnk_90;
     /* 0c0 */ Unk020f4754B mUnk_c0;
-    /* 12c */ UnkStruct_020fdb7c mUnk_12c;
+    /* 12c */ TitleAnimation mAnimation;
     /* 15c */ HSN::HeapExpBuf mUnk_15c;
     /* 194 */ MenuBase *mUnk_194;
     /* 198 */ s32 mUnk_198;

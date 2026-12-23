@@ -200,7 +200,7 @@ ModeTitle::~ModeTitle() {
 FactoryBase *ModeTitle::func_v118() {
     s32 r;
     s32 t;
-    mUnk_12c.func_ov000_020fcc28();
+    mAnimation.Update();
     func_02098b48(&mUnk_c0);
     {
         Unk020aef18E l(&mUnk_15c);
@@ -229,7 +229,7 @@ FactoryBase *ModeTitle::func_v118() {
 }
 
 void ModeTitle::func_v119() {
-    mUnk_12c.func_ov000_020fca8c();
+    mAnimation.Draw();
 }
 
 void ModeTitle::func_ov000_020fc298(s32 a, s32 b) {
@@ -257,7 +257,7 @@ void ModeTitle::func_ov000_020fc26c(s32 a, s32 b) {
         mUnk_198 = a;
         mUnk_19c = b;
     } else {
-        mUnk_12c.func_ov000_020fca74(a);
+        mAnimation.StoreStreamVolume(a);
     }
 }
 
@@ -266,7 +266,7 @@ void ModeTitle::func_ov000_020fc20c() {
     s32 b;
     s32 c;
     if (mUnk_19c != 0) {
-        a = mUnk_12c.func_ov000_020fca78();
+        a = mAnimation.GetStreamVolume();
         b = mUnk_198;
         c = (b - a) / mUnk_19c;
         if (b > a) {
@@ -281,7 +281,7 @@ void ModeTitle::func_ov000_020fc20c() {
             }
         }
         mUnk_19c--;
-        mUnk_12c.func_ov000_020fca74(a);
+        mAnimation.StoreStreamVolume(a);
     }
 }
 
@@ -547,8 +547,8 @@ s32 MenuFileSelect::func_v2() {
             EraseHazelSaveFile(gSaveFileMgr);
             mUnk_6fb0 = 7;
             mUnk_700c = 7;
-            data_ov000_02101ec0->func_ov000_020fc26c(127, 0);
-            data_ov000_02101ec0->mUnk_12c.func_ov000_020fca84();
+            data_ov000_02101ec0->func_ov000_020fc26c(TITLE_STREAM_VOLUME_MAX, 0);
+            data_ov000_02101ec0->mAnimation.RequestStream();
             break;
         }
         case 5:
@@ -681,7 +681,7 @@ s32 MenuFileSelect::func_v2() {
                     }
                 case 1:
                 case 4:
-                    data_ov000_02101ec0->mUnk_12c.func_ov000_020fca7c(60);
+                    data_ov000_02101ec0->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
                     func_02020214(this, 60);
                     func_020201f0(this, 60);
                     break;
@@ -790,7 +790,7 @@ s32 MenuFileSelect::func_v2() {
             if (func_0208e8e8(&mUnk_1860) != 0) {
                 break;
             }
-            data_ov000_02101ec0->mUnk_12c.func_ov000_020fca7c(60);
+            data_ov000_02101ec0->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
             func_02020214(this, 60);
             func_020201f0(this, 60);
             mUnk_700c = 16;
@@ -861,8 +861,8 @@ s32 MenuFileSelect::func_v2() {
             func_020201f0(this, 30);
             EraseHazelSaveFile(gSaveFileMgr);
             mUnk_6fb0 = 7;
-            data_ov000_02101ec0->func_ov000_020fc26c(127, 0);
-            data_ov000_02101ec0->mUnk_12c.func_ov000_020fca84();
+            data_ov000_02101ec0->func_ov000_020fc26c(TITLE_STREAM_VOLUME_MAX, 0);
+            data_ov000_02101ec0->mAnimation.RequestStream();
             break;
         case 21:
             if (func_02020278(this) == 0) {
@@ -896,7 +896,7 @@ s32 MenuFileSelect::func_v2() {
             }
             mUnk_700c = 10;
             mUnk_700b = 2;
-            data_ov000_02101ec0->mUnk_12c.func_ov000_020fca7c(60);
+            data_ov000_02101ec0->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
             func_02020214(this, 60);
             func_020201f0(this, 60);
             break;

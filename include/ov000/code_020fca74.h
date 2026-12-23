@@ -4,142 +4,171 @@
 #include "main/code_02096248.h"
 #include "main/code_020b7ac8.h"
 
-struct Unk02101820B {
-    Unk02101820B *func_ov000_02100ebc(s32 a, void *b, s32 c, s32 d, void *e, s32 f);
-    Unk02101820B *func_ov000_02100d68(s32 a, const char *b, s32 c, s32 d, const char *e, s32 f);
-    void func_ov000_02100c84(s32 b, s32 c, s32 d);
-    void func_ov000_02100b68(s32 b, s32 c, s32 d, s32 e);
+// Frames of one scenery, its intro included; the next scenery follows.
+#define TITLE_CYCLE_FRAMES 3180
+#define TITLE_INTRO_FRAMES 300
+// Frame the scenery takes over from the white screen.
+#define TITLE_SCENERY_START_FRAME 360
+#define TITLE_FADE_FRAMES 0x5a
+#define TITLE_STREAM_FADE_FRAMES 60
+#define TITLE_STREAM_VOLUME_MAX 127
+// Screen centre in fx32 pixels.
+#define TITLE_CENTER_X 0x80000
+#define TITLE_CENTER_Y 0x60000
+// Values of TitleAnimation::mSceneryKind.
+#define TITLE_SCENERY_LAND 0
+#define TITLE_SCENERY_SEA 1
+#define TITLE_SCENERY_FOREST 2
+#define TITLE_SCENERY_COUNT 3
+// One title texture in VRAM, drawn as a textured quad.
+struct TitleBillboard {
+    TitleBillboard *Upload(s32 format, void *texels, s32 width, s32 height, void *palette, s32 paletteSize);
+    TitleBillboard *Load(s32 format, const char *texPath, s32 width, s32 height, const char *plttPath, s32 plttSize);
+    void Draw(s32 x, s32 y, s32 z);
+    void DrawScaled(s32 x, s32 y, s32 z, s32 scale);
 
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
+    /* 00 */ u32 mFormat;
+    /* 04 */ u32 mWidth;
+    /* 08 */ u32 mHeight;
+    /* 0c */ u32 mTexOffset;
+// mPlttOffset is -1 when the texture has no palette.
+    /* 10 */ u32 mPlttOffset;
 };
 
-struct Unk020fdb7cB {
-    Unk020fdb7cB();
-    ~Unk020fdb7cB();
-    void func_ov000_021005d0(s32 b);
-    void func_ov000_02100500(s32 b, s32 c, s32 d, s32 e, s32 f);
+// The star burst and picture that open each cycle; also tracks the next free texture and palette VRAM.
+struct TitleIntro {
+    TitleIntro();
+    ~TitleIntro();
+    void Draw(s32 frame);
+    void DrawStar(s32 kind, s32 x, s32 y, s32 depth, s32 scale);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ Unk02101820B mUnk_08;
-    /* 1c */ Unk02101820B mUnk_1c;
+    /* 00 */ s32 mNextTexOffset;
+    /* 04 */ s32 mNextPlttOffset;
+    /* 08 */ TitleBillboard mPokemonD;
+    /* 1c */ TitleBillboard mStarC;
 };
 
 #include "registers.h"
 #include "main/code_02003260.h"
 
-enum Unk020ffee4 { Unk020ffee4_0, Unk020ffee4_1, Unk020ffee4_2 };
+enum TitleTexFormat { TITLE_TEX_FORMAT_0, TITLE_TEX_FORMAT_1, TITLE_TEX_FORMAT_2 };
 
-static inline void func_ov000_020fdf3c_inline(Unk020ffee4 d, s32 c, s32 b, u32 a, u32 e) {
-    reg_G3_TEXIMAGE_PARAM = ((b << 23) | ((c << 20) | ((a >> 3) | (d << 26) | 0x40000000))) | (e << 16) | 0x20000000;
+static inline void SetTitleTexParamWrap(TitleTexFormat format, s32 sizeS, s32 sizeT, u32 texOffset, u32 wrapBits) {
+    reg_G3_TEXIMAGE_PARAM = ((sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | 0x40000000))) |
+                            (wrapBits << 16) | 0x20000000;
 }
 
+// Scenery base: logo, copyright and shine over the layers of DrawScenery.
 class Back {
 public:
     Back();
-    virtual void func_v0(u32 a) = 0;
-    void func_ov000_0210021c(s32 b);
+    virtual void DrawScenery(u32 frame) = 0;
+    void Draw(s32 frame);
 
-    /* 04 */ Unk02101820B mUnk_04;
-    /* 18 */ Unk02101820B mUnk_18;
-    /* 2c */ Unk02101820B mUnk_2c;
-    /* 40 */ Unk02101820B mUnk_40;
-    /* 54 */ Unk02101820B mUnk_54;
-    /* 68 */ Unk02101820B mUnk_68;
+    /* 04 */ TitleBillboard mRangerLogo;
+    /* 18 */ TitleBillboard mRangerLogoBack;
+// mTitleMainBack and mTitleMainStar are loaded and not drawn.
+    /* 2c */ TitleBillboard mTitleMainBack;
+    /* 40 */ TitleBillboard mTitleMainStar;
+    /* 54 */ TitleBillboard mShine;
+    /* 68 */ TitleBillboard mCopyright;
 };
 
+// Scenery with clouds, stars and onidrill1, a figure that circles with changing frames.
 class Land : public Back {
 public:
     Land();
-    virtual void func_v0(u32 b);
-    void func_ov000_020ffcfc(s32 b, s16 c, s16 d);
-    void func_ov000_020ffbf4(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+    virtual void DrawScenery(u32 frame);
+    void DrawCloud(s32 kind, s16 offsetX, s16 phase);
+    void DrawOnidrill(s32 frame, s32 x, s32 y, s32 z, s32 scale, s32 angle);
 
-    /* 7c */ Unk02101820B mUnk_7c;
-    /* 90 */ Unk02101820B mUnk_90;
-    /* a4 */ Unk02101820B mUnk_a4;
-    /* b8 */ Unk02101820B mUnk_b8;
-    /* cc */ Unk02101820B mUnk_cc;
-    /* e0 */ Unk02101820B mUnk_e0;
-    /* f4 */ Unk02101820B mUnk_f4;
+    /* 7c */ TitleBillboard mPokemonA;
+    /* 90 */ TitleBillboard mCloudA;
+    /* a4 */ TitleBillboard mCloudB;
+    /* b8 */ TitleBillboard mCloudC;
+    /* cc */ TitleBillboard mStarA;
+    /* e0 */ TitleBillboard mStarB;
+    /* f4 */ TitleBillboard mOnidrill1;
 };
 
+// Scenery with a rippling background, mantain (one swimming figure), lovecass (eight more) and bubbles.
 class Sea : public Back {
 public:
     Sea();
-    virtual void func_v0(u32 b);
-    void func_ov000_020ff448(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-    void func_ov000_020ff5d8(s32 a, s32 b, s32 c, s32 d);
+    virtual void DrawScenery(u32 frame);
+    void DrawMantainOrLovecass(s32 kind, s32 x, s32 y, s32 depth, s32 scale, s32 angle);
+    void DrawBubble(s32 x, s32 y, s32 phase, s32 size);
 
-    /* 7c */ Unk02101820B mUnk_7c;
-    /* 90 */ Unk02101820B mUnk_90;
-    /* a4 */ Unk02101820B mUnk_a4;
-    /* b8 */ Unk02101820B mUnk_b8;
-    /* cc */ Unk02101820B mUnk_cc;
-    /* e0 */ Unk02101820B mUnk_e0;
+    /* 7c */ TitleBillboard mPokemonB;
+    /* 90 */ TitleBillboard mLight;
+    /* a4 */ TitleBillboard mBubble;
+// mFish is loaded and not drawn.
+    /* b8 */ TitleBillboard mFish;
+    /* cc */ TitleBillboard mLovecass;
+    /* e0 */ TitleBillboard mMantain;
 };
 
+// Scenery with swaying trees, a leaf, sun light, onidrill2 and manky, a hopping figure.
 class Forest : public Back {
 public:
     Forest();
-    virtual void func_v0(u32 a);
-    void func_ov000_020fde14(s16 a, s16 b, s32 c, s16 d, s32 e, u8 f);
-    void func_ov000_020fdf3c(s16 a, s16 b, s32 c, s32 d);
+    virtual void DrawScenery(u32 frame);
+    void DrawManky(s16 x, s16 y, s32 depth, s16 scale, s32 hopFrame, u8 isFlipped);
+    void DrawLeaf(s16 x, s16 y, s32 scale, s32 angle);
 
-    /* 7c */ Unk02101820B mUnk_7c;
-    /* 90 */ Unk02101820B mUnk_90;
-    /* a4 */ Unk02101820B mUnk_a4;
-    /* b8 */ Unk02101820B mUnk_b8;
-    /* cc */ Unk02101820B mUnk_cc;
-    /* e0 */ Unk02101820B mUnk_e0;
-    /* f4 */ Unk02101820B mUnk_f4;
-    /* 108 */ Unk02101820B mUnk_108;
-    /* 11c */ Unk02101820B mUnk_11c;
-    /* 130 */ Unk02101820B mUnk_130;
-    /* 144 */ Unk02101820B mUnk_144;
-    /* 158 */ Unk02101820B mUnk_158;
-    /* 16c */ Unk02101820B mUnk_16c;
-    /* 180 */ Unk02101820B mUnk_180;
-    /* 194 */ Unk02101820B mUnk_194;
+    /* 7c */ TitleBillboard mPokemonC;
+    /* 90 */ TitleBillboard mSunLight;
+    /* a4 */ TitleBillboard mTreeA00;
+    /* b8 */ TitleBillboard mTreeA01;
+    /* cc */ TitleBillboard mTreeB00;
+    /* e0 */ TitleBillboard mTreeC00;
+    /* f4 */ TitleBillboard mTreeC01;
+    /* 108 */ TitleBillboard mTreeD00;
+    /* 11c */ TitleBillboard mTreeE00;
+    /* 130 */ TitleBillboard mTreeE01;
+    /* 144 */ TitleBillboard mTreeE02;
+    /* 158 */ TitleBillboard mTreeE03;
+    /* 16c */ TitleBillboard mLeaf00;
+    /* 180 */ TitleBillboard mOnidrill2;
+    /* 194 */ TitleBillboard mManky;
 };
 
-void func_ov000_020ff30c(s32 a, s32 b, s32 c, s32 d, u32 e, s32 *f, s32 *g, s32 *h);
-void func_ov000_02100910(Unk02101820B *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32 g, s32 h, s32 i);
-void func_ov000_02100a5c(Unk02101820B *a, s32 b, s32 c, s32 d, s16 e, s32 f, s32 g, s32 h);
-void func_ov000_020ffee4(void *a, Unk02101820B *b, s32 c, s32 d, s16 e);
-void func_ov000_020ffb78(s32 a, s16 b, s16 c);
+void ComputeMankyHop(s32 startX, s32 startY, s32 endX, s32 endY, u32 time, s32 *outX, s32 *outY, s32 *outFrame);
+void DrawTitleBillboardPartScaled(TitleBillboard *sprite, s32 left, s16 top, s32 right, s16 bottom, s32 x, s32 y, s32 z,
+                                  s32 scale);
+void DrawTitleBillboardPart(TitleBillboard *sprite, s32 left, s32 top, s32 right, s16 bottom, s32 x, s32 y, s32 z);
+void DrawTitleBillboardAlpha(void *owner, TitleBillboard *sprite, s32 x, s32 y, s16 alpha);
+void SetWaveTexCoord(s32 frame, s16 column, s16 row);
 
 extern "C" s32 _s32_div_f(s32 a, s32 b);
-s16 func_ov000_02100f84(s32 a);
-s16 func_ov000_02100f6c(s32 a);
+s16 TitleCos(s32 angle);
+s16 TitleSin(s32 angle);
 
-class UnkStruct_020fdb7c {
+// The title screen animation: an intro, then Land, Sea or Forest scenery, in turn, with a sound stream.
+class TitleAnimation {
 public:
-    UnkStruct_020fdb7c();
-    ~UnkStruct_020fdb7c();
-    void func_ov000_020fcc28();
-    void func_ov000_020fca74(s32 a);
-    s32 func_ov000_020fca78();
-    void func_ov000_020fca7c(s32 a);
-    void func_ov000_020fca84();
-    void func_ov000_020fca8c();
+    TitleAnimation();
+    ~TitleAnimation();
+    void Update();
+    void StoreStreamVolume(s32 volume);
+    s32 GetStreamVolume();
+    void FadeOutStream(s32 frames);
+    void RequestStream();
+    void Draw();
 
-    /* 00 */ Unk020fdb7cB *mUnk_00;
-    /* 04 */ Back *mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10[0x4];
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
+    /* 00 */ TitleIntro *mIntro;
+    /* 04 */ Back *mScenery;
+    /* 08 */ u32 mElapsedFrames;
+    /* 0c */ u16 mSceneryKind;
+// TRUE: the cycle runs, with intro, fades and a change of scenery; FALSE: only the current scenery is drawn.
+    /* 0e */ u8 mPlaysFullCycle;
+    /* 0f */ u8 mStreamRestartBlocked;
+    /* 10 */ u8 mStream[0x4];
+    /* 14 */ u32 mStreamVolume;
+    /* 18 */ u32 mStreamFadeTimer;
+    /* 1c */ u8 mStreamRequested;
     /* 1d */ u8 pad_1d[0x3];
-    /* 20 */ UnkStruct_020b7ac8 mUnk_20;
+    /* 20 */ UnkStruct_020b7ac8 mSoundPlayer;
 };
 
-void func_ov000_020fcb50(s32 a, s16 b);
+void DrawTitleFade(BOOL isBlack, s16 strength);
