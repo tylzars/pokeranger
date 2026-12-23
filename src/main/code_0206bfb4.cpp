@@ -67,8 +67,8 @@ void DrawEffect(EffectControl *effect, s32 tint) {
         return;
     }
     ownerRefPtr = &ownerRef;
-    ownerRef.mCharacter = effect->mOwner;
-    ownerRef.mSerial = effect->mOwnerSerial;
+    ownerRef.mCharacter = effect->mOwner.mCharacter;
+    ownerRef.mSerial = effect->mOwner.mSerial;
     owner = IsCharacterHandleValid(ownerRefPtr) != 0 ? ownerRefPtr->mCharacter : 0;
     if (owner != 0) {
         s32 kind = owner->GetCharacterKind();
@@ -332,7 +332,7 @@ void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 dir
 }
 
 Unk0206e77c::Unk0206e77c() {
-    mOwner = 0;
+    mOwner.mCharacter = 0;
 }
 
 EffectMgr::EffectMgr(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAreaPool *hitAreas)

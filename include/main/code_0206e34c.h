@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02003260G.h"
 #include "main/code_020655e0.h"
 #include "main/code_0206549c.h"
 #include "main/code_020b20b0.h"
@@ -84,8 +85,7 @@ public:
     /* 340 */ s32 mUnk_340;
     /* 344 */ s32 mUnk_344;
     /* 348 */ s32 mUnk_348;
-    /* 34c */ Character *mOwner;
-    /* 350 */ s32 mOwnerSerial;
+    /* 34c */ CharacterHandle mOwner;
     /* 354 */ s32 mSerial;
     /* 358 */ EffectColorAnim *mColorAnim;
     /* 35c */ EffectControl *mPrevEffect;

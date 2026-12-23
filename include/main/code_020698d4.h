@@ -8,6 +8,8 @@
 #include "main/code_0206e29c.h"
 #include "main/code_0206e77c.h"
 
+class Character;
+
 typedef struct Unk020698d4_R : public PolygonEffectRef {
     /* 08 */ Vec3 mUnk_08;
 } Unk020698d4_R;

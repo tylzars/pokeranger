@@ -5,4 +5,6 @@
 #include "main/code_020698d4.h"
 #include "main/code_0206e29c.h"
 
-void StopFollowEffectsByOwner(EffectMgr *manager, Pokemon *owner);
+class Character;
+
+void StopFollowEffectsByOwner(EffectMgr *manager, Character *owner);

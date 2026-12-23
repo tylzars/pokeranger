@@ -177,7 +177,7 @@ void AdvanceEffectSlowing(EffectControl *effect) {
     }
 }
 
-void AddEffectAnimOffset(EffectControl *effect, Pokemon *owner, Vec3 *pos) {
+void AddEffectAnimOffset(EffectControl *effect, Character *owner, Vec3 *pos) {
     if (effect->mUseAnimOffset == 0) {
         return;
     }
@@ -189,7 +189,7 @@ void AddEffectAnimOffset(EffectControl *effect, Pokemon *owner, Vec3 *pos) {
 }
 
 void AdvanceEffectFollowOwner(EffectControl *effect) {
-    Pokemon *owner = (Pokemon *) (IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0);
+    Character *owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
     if (owner != NULL) {
         Vec3 pos = *owner->vfunc_08();
         pos.x += effect->mOffset.x;
@@ -202,7 +202,7 @@ void AdvanceEffectFollowOwner(EffectControl *effect) {
 }
 
 void AdvanceEffectFollowOwnerXz(EffectControl *effect) {
-    Pokemon *owner = (Pokemon *) (IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0);
+    Character *owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
     if (owner != NULL) {
         Vec3 pos = *effect->vfunc_08();
         Vec3 target = *owner->vfunc_08();

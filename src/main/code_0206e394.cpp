@@ -113,7 +113,7 @@ EffectControl::EffectControl(EffectMgr *system) {
     mEffectId = 0;
     mLifeTimer = 0;
     mState = EFFECT_STATE_FREE;
-    mOwner = 0;
+    mOwner.mCharacter = 0;
     mSerial = 0;
     mColorAnim = NULL;
     mPrevEffect = NULL;

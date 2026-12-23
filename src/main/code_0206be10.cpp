@@ -11,7 +11,7 @@ void StopAllEffectsByOwner(EffectMgr *manager, Character *owner) {
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         Character *ownerRef;
         if (IsCharacterHandleValid(&effect->mOwner) != 0) {
-            ownerRef = effect->mOwner;
+            ownerRef = effect->mOwner.mCharacter;
         } else {
             ownerRef = 0;
         }

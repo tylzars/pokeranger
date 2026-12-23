@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02003260G.h"
 #include "main/code_0206f064.h"
 
 struct HitArea;
@@ -23,8 +24,8 @@ struct Unk0206e77c {
     /* 0x3f */ u8 pad_3f[9];
     /* 0x48 */ s32 mPlayingSoundId;
     /* 0x4c */ s32 mSerial;
-    /* 0x50 */ Character *mOwner;
-    /* 0x54 */ u8 mUnk_54[0x8];
+    /* 0x50 */ CharacterHandle mOwner;
+    /* 0x58 */ u8 mUnk_58[0x4];
     /* 0x5c */ void (*mHitCallback)(HitArea *, HitArea *);
 };
 

@@ -6,10 +6,10 @@
 void RemoveEffectEmittersByIdOwner(EffectMgr *manager, u32 effectId, Character *owner) {
     u32 i;
     for (i = 0; i < manager->mEmitterCount; i++) {
-        Character **ownerWord = &manager->mEmitters[i].mOwner;
+        CharacterHandle *ownerWord = &manager->mEmitters[i].mOwner;
         Character *ownerRef;
         if (IsCharacterHandleValid(ownerWord) != 0) {
-            ownerRef = *ownerWord;
+            ownerRef = ownerWord->mCharacter;
         } else {
             ownerRef = 0;
         }

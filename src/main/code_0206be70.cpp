@@ -23,10 +23,10 @@ void StopEffectFamilyByOwner(EffectMgr *manager, u16 effectId, Character *owner)
 void RemoveEffectEmittersByOwner(EffectMgr *manager, Character *owner) {
     s32 i;
     for (i = 0; i < manager->mEmitterCount; i++) {
-        Character **ownerWord = &manager->mEmitters[i].mOwner;
+        CharacterHandle *ownerWord = &manager->mEmitters[i].mOwner;
         Character *ownerRef;
         if (IsCharacterHandleValid(ownerWord) != 0) {
-            ownerRef = *ownerWord;
+            ownerRef = ownerWord->mCharacter;
         } else {
             ownerRef = 0;
         }

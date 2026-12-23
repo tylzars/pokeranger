@@ -163,8 +163,8 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             manager->mFreeCount--;
             effect->mMgr = manager;
             CharacterHandle ownerRef = emitter->mOwner;
-            effect->mOwner = ownerRef.mCharacter;
-            effect->mOwnerSerial = ownerRef.mSerial;
+            effect->mOwner.mCharacter = ownerRef.mCharacter;
+            effect->mOwner.mSerial = ownerRef.mSerial;
             if (emitter != NULL) {
                 effect->mSerial = emitter->mSerial;
             } else {

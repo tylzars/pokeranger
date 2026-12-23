@@ -139,13 +139,13 @@ void AdvanceEffectAlpha(EffectControl *effect) {
 }
 
 void SpawnTrailEffect(EffectControl *effect) {
-    Pokemon *owner;
+    Character *owner;
     if (effect->mTrailEffectId != 0) {
         if (RandomBelow(effect->mMgr->mRandom, 6) == 0) {
             Vec3 pos = *effect->vfunc_08();
             pos.x += RandomSigned(effect->mMgr->mRandom, 0x1000);
             pos.z += RandomSigned(effect->mMgr->mRandom, 0x1000);
-            owner = (Pokemon *) (IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0);
+            owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
             SpawnEffect(effect->mMgr, effect->mTrailEffectId, owner, &pos, NULL, NULL, 0x14, 0, 0, 6);
         }
     }
@@ -153,11 +153,11 @@ void SpawnTrailEffect(EffectControl *effect) {
 
 void SpawnEffectAtObject(EffectControl *effect, u32 effectId, u16 targetMask) {
     EffectEmitter *child;
-    Pokemon *owner;
+    Character *owner;
     Vec3 pos = *effect->vfunc_08();
     Vec3 direction;
     GetQuadrantDirection(&direction, effect->mAnimId);
-    owner = (Pokemon *) (IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0);
+    owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
     child = SpawnEffect(effect->mMgr, effectId, owner, &pos, &direction, NULL, 0xffff, targetMask, 0, 6);
     if (child != NULL) {
         if (effect->mEndEffectsScaled == 1) {
