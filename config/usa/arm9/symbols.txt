@@ -6880,7 +6880,7 @@ gAbilityTailName kind:data(any) addr:0x020e69e4 local
 gStandSebireName kind:data(any) addr:0x020e69f4 local
 gAbilitySebireName kind:data(any) addr:0x020e6a04 local
 gSegmentAnimNames kind:data(any) addr:0x020e6a14 local
-@16 kind:data(any) addr:0x020e6a34 local
+@6999 kind:data(any) addr:0x020e6a34 local
 gHaganeilHitAreaDefs kind:data(any) addr:0x020e6a3c local
 _ZTI11TPTargetMgr kind:data(any) addr:0x020e6a74 weak
 _ZTS11TPTargetMgr kind:data(any) addr:0x020e6a7c weak
