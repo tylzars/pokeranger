@@ -438,9 +438,9 @@ BOOL Item::TryStartTalkOrScript(s32 playerIndex) {
 
 void Item::UpdateTouchArea() {
     if (MapAccess::mAccessMap != 0) {
-        ScreenPoint t = GetMapScreenPosition(&this->MapAccess::mAccessMap, GetPosition());
-        TPTarget::mScreenX = t.mX;
-        TPTarget::mScreenY = t.mY;
+        ScreenPoint screenPosition = GetMapScreenPosition(&this->MapAccess::mAccessMap, GetPosition());
+        TPTarget::mScreenX = screenPosition.mX;
+        TPTarget::mScreenY = screenPosition.mY;
         TPTarget::mTouchDepth = GetPosition()->z;
     }
 }

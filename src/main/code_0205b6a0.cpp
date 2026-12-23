@@ -462,8 +462,8 @@ void MapSpecial::StopScriptFgm(s32 fgmId, s32 fadeFrames) {
 
 void MapSpecial::UpdateScriptFgm() {
     if (mMap != NULL) {
-        Map *g = gMapMgr->mCurrentMap;
-        if (g == NULL) {
+        Map *currentMap = gMapMgr->mCurrentMap;
+        if (currentMap == NULL) {
             mMap->BindFgmList();
         }
         if (mScriptFgms[0].mFgmId != 0) {
@@ -472,7 +472,7 @@ void MapSpecial::UpdateScriptFgm() {
                 handle->Play(mScriptFgms[0].mFgmId);
             }
         }
-        if (g == NULL) {
+        if (currentMap == NULL) {
             mMap->UnbindFgmList();
         }
     }
@@ -1483,11 +1483,11 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
     return laplace;
 }
 
-MapSpecialLaplace::MapSpecialLaplace(Map *a, s32 b) {
+MapSpecialLaplace::MapSpecialLaplace(Map *map, s32 entryIndex) {
     if (GetPartyRideKind(&(*(GameData **) &gGameData)->mParties[gGameData->mLocalPlayerIndex]) != 3) {
-        Vec3 w = GetMapCollEntryCenter(a, b);
-        w.x += 0x6000;
-        SpawnOrMoveLaplace(a, &w);
+        Vec3 position = GetMapCollEntryCenter(map, entryIndex);
+        position.x += 0x6000;
+        SpawnOrMoveLaplace(map, &position);
     }
 }
 

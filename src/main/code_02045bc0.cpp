@@ -62,16 +62,16 @@ TPTargetMgr::TPTargetMgr() : mHead(NULL) {
 }
 
 PlayerTouchState::PlayerTouchState() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
-    Vec3 v = {0, 0, 0};
-    mUnk_68 = v;
-    Vec3 *t = &mUnk_68;
-    mUnk_5c = *t;
-    Vec4 w = gTouchStateOrthoBounds;
+    Vec3 zeroVec = {0, 0, 0};
+    mUnk_68 = zeroVec;
+    Vec3 *source = &mUnk_68;
+    mUnk_5c = *source;
+    Vec4 bounds = gTouchStateOrthoBounds;
     mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
-    mCamera.mAspectOrTop = w.x;
-    mCamera.mBottom = w.y;
-    mCamera.mFovSinOrLeft = w.z;
-    mCamera.mFovCosOrRight = w.wComponent;
+    mCamera.mAspectOrTop = bounds.x;
+    mCamera.mBottom = bounds.y;
+    mCamera.mFovSinOrLeft = bounds.z;
+    mCamera.mFovCosOrRight = bounds.wComponent;
     mPressedHandle.mCharacter = 0;
 }
 
@@ -295,8 +295,8 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
     Unk020460e4W objectPoint;
     GameData *gameData = gGameData;
     s32 i = 0;
-    s32 n = gameData->mPlayerCount;
-    for (; i < n; i++) {
+    s32 playerCount = gameData->mPlayerCount;
+    for (; i < playerCount; i++) {
         if (player == (gameData->mPlayerRecordIndices + 1)[i]) {
             break;
         }

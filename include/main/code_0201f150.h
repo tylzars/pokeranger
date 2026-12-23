@@ -43,7 +43,7 @@ struct CapturePokemonArray {
 class CaptureRequest {
 public:
     CaptureRequest();
-    CaptureRequest(const CaptureRequest &a);
+    CaptureRequest(const CaptureRequest &source);
 
     /* 00 */ s16 mPartyIndex;
     /* 02 */ s16 mCaptureMapId;

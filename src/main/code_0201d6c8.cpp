@@ -100,44 +100,44 @@ CaptureRequest *ConstructCaptureRequest(CaptureRequest *request) {
 enum Unk0201f3d0C { Unk0201f3d0C_0 };
 enum Unk0201f3d0D { Unk0201f3d0D_0 };
 
-CaptureRequest::CaptureRequest(const CaptureRequest &a) {
+CaptureRequest::CaptureRequest(const CaptureRequest &source) {
     s32 i;
-    CaptureRequestEntry *p = mPokemon.mEntries;
+    CaptureRequestEntry *entry = mPokemon.mEntries;
     do {
-        p->mHandle.mCharacter = 0;
-        p++;
-    } while (p != &mPokemon.mEntries[8]);
-    mPartyIndex = a.mPartyIndex;
-    mCaptureMapId = a.mCaptureMapId;
-    mTimeLimit = a.mTimeLimit;
-    mPokemonCount = a.mPokemonCount;
-    mPosX.x = a.mPosX.x;
-    mPosX.y = a.mPosX.y;
-    mPosX.z = a.mPosX.z;
-    mEncountTextId = a.mEncountTextId;
-    mEncountPokemonId = a.mEncountPokemonId;
-    mClearMessageId = a.mClearMessageId;
-    mCaptureSeqId = a.mCaptureSeqId;
-    mEncountKind = a.mEncountKind;
-    mIcon18Forbidden = a.mIcon18Forbidden;
-    mNoPartners = a.mNoPartners;
-    mSkipsJoinParty = a.mSkipsJoinParty;
-    mExperienceDisabled = a.mExperienceDisabled;
-    mUsesRevive = a.mUsesRevive;
-    mForcedCapture = a.mForcedCapture;
-    mDeletesCaptured = a.mDeletesCaptured;
-    mRecordsNewPokemon = a.mRecordsNewPokemon;
-    mShowsNewPokemon = a.mShowsNewPokemon;
-    mUnk_2f = a.mUnk_2f;
+        entry->mHandle.mCharacter = 0;
+        entry++;
+    } while (entry != &mPokemon.mEntries[8]);
+    mPartyIndex = source.mPartyIndex;
+    mCaptureMapId = source.mCaptureMapId;
+    mTimeLimit = source.mTimeLimit;
+    mPokemonCount = source.mPokemonCount;
+    mPosX.x = source.mPosX.x;
+    mPosX.y = source.mPosX.y;
+    mPosX.z = source.mPosX.z;
+    mEncountTextId = source.mEncountTextId;
+    mEncountPokemonId = source.mEncountPokemonId;
+    mClearMessageId = source.mClearMessageId;
+    mCaptureSeqId = source.mCaptureSeqId;
+    mEncountKind = source.mEncountKind;
+    mIcon18Forbidden = source.mIcon18Forbidden;
+    mNoPartners = source.mNoPartners;
+    mSkipsJoinParty = source.mSkipsJoinParty;
+    mExperienceDisabled = source.mExperienceDisabled;
+    mUsesRevive = source.mUsesRevive;
+    mForcedCapture = source.mForcedCapture;
+    mDeletesCaptured = source.mDeletesCaptured;
+    mRecordsNewPokemon = source.mRecordsNewPokemon;
+    mShowsNewPokemon = source.mShowsNewPokemon;
+    mUnk_2f = source.mUnk_2f;
     for (i = 0; i < 8; i++) {
-        mPokemon.mEntries[i].mSpecies = a.mPokemon.mEntries[i].mSpecies;
-        mPokemon.mEntries[i].mHeading = a.mPokemon.mEntries[i].mHeading;
-        mPokemon.mEntries[i].mNotRemovable = a.mPokemon.mEntries[i].mNotRemovable;
-        mPokemon.mEntries[i].mHasCharacter = a.mPokemon.mEntries[i].mHasCharacter;
-        Unk0201f3d0C t = (Unk0201f3d0C) a.mPokemon.mEntries[i].mHandle.mCharacter;
-        Unk0201f3d0D u = (Unk0201f3d0D) a.mPokemon.mEntries[i].mHandle.mSerial;
-        mPokemon.mEntries[i].mHandle.mCharacter = (Character *) t;
-        mPokemon.mEntries[i].mHandle.mSerial = u;
+        mPokemon.mEntries[i].mSpecies = source.mPokemon.mEntries[i].mSpecies;
+        mPokemon.mEntries[i].mHeading = source.mPokemon.mEntries[i].mHeading;
+        mPokemon.mEntries[i].mNotRemovable = source.mPokemon.mEntries[i].mNotRemovable;
+        mPokemon.mEntries[i].mHasCharacter = source.mPokemon.mEntries[i].mHasCharacter;
+        Unk0201f3d0C character = (Unk0201f3d0C) source.mPokemon.mEntries[i].mHandle.mCharacter;
+        Unk0201f3d0D serial = (Unk0201f3d0D) source.mPokemon.mEntries[i].mHandle.mSerial;
+        mPokemon.mEntries[i].mHandle.mCharacter = (Character *) character;
+        mPokemon.mEntries[i].mHandle.mSerial = serial;
     }
 }
 
@@ -641,7 +641,7 @@ void ModeBase::StopCurrentSoundSeq(s32 fadeFrames) {
     gModeMgr->StopModeSoundSeq(fadeFrames);
 }
 
-void ModeBase::RequestMission(s32 missionId, s32 arg) {
+void ModeBase::RequestMission(s32 missionId, s32 missionInfoIndex) {
     volatile Unk0201e330 request;
     GameData *game;
     PlayerRecord *record;
@@ -666,7 +666,7 @@ void ModeBase::RequestMission(s32 missionId, s32 arg) {
     request.mIsFreeMode = 0;
     game = gGameData;
     game->mNextMissionId = missionId;
-    game->mNextMissionInfoIndex = arg;
+    game->mNextMissionInfoIndex = missionInfoIndex;
     game->mNextMapId = request.mMapId;
     game->mNextIsFreeMode = request.mIsFreeMode;
     game->mUnk_7429 = request.mUnk_0d;
@@ -1323,9 +1323,9 @@ void ModeMgr::FinishDeliveryMission() {
     }
 }
 
-void ModeMgr::FinishAndStartMission(s32 missionId, s32 arg) {
+void ModeMgr::FinishAndStartMission(s32 missionId, s32 missionInfoIndex) {
     if (mCurrentMode != NULL) {
-        mCurrentMode->FinishAndStartMission(missionId, arg);
+        mCurrentMode->FinishAndStartMission(missionId, missionInfoIndex);
     }
 }
 
@@ -1659,7 +1659,7 @@ void ModeBase::FreezeMap() {}
 
 void ModeBase::FinishDeliveryMission() {}
 
-void ModeBase::FinishAndStartMission(s32 missionId, s32 arg) {}
+void ModeBase::FinishAndStartMission(s32 missionId, s32 missionInfoIndex) {}
 
 void ModeBase::FinishMission() {}
 

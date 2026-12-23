@@ -344,7 +344,8 @@ void ControlRun::func_v2(Character *owner) {
     }
 }
 
-ControlWalkPoints::ControlWalkPoints(s32 a, s32 b, s32 c) : ControlMove(0, c), mPointIndex(a), mEndPointIndex(b) {
+ControlWalkPoints::ControlWalkPoints(s32 pointIndex, s32 endPointIndex, s32 arriveDistance)
+    : ControlMove(0, arriveDistance), mPointIndex(pointIndex), mEndPointIndex(endPointIndex) {
     mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
 }
 
@@ -369,8 +370,8 @@ void ControlWalkPoints::func_v2(Character *owner) {
     mMoveY = MUL_FIXED12_ROUNDED(mMoveY, 0x955);
 }
 
-ControlRunPoints::ControlRunPoints(s32 a, s32 b, s32 c, s32 d)
-    : ControlMove(0, d), mRunSpeed(c), mPointIndex(a), mEndPointIndex(b) {
+ControlRunPoints::ControlRunPoints(s32 pointIndex, s32 endPointIndex, s32 runSpeed, s32 arriveDistance)
+    : ControlMove(0, arriveDistance), mRunSpeed(runSpeed), mPointIndex(pointIndex), mEndPointIndex(endPointIndex) {
     mTargetPosition = GetMapMgrPointPosition(gMapMgr, mPointIndex);
 }
 

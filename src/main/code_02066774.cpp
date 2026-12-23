@@ -32,18 +32,18 @@ inline Billboard::~Billboard() {
     DestructTextureVram(&mTexture);
 }
 
-EffectBase::EffectBase(char *b) {
+EffectBase::EffectBase(char *path) {
     InitEffectBase(this);
-    LoadEffectBaseFile(this, b);
+    LoadEffectBaseFile(this, path);
 }
 
-EffectBase::EffectBase(u32 b, s32 c) {
+EffectBase::EffectBase(u32 size, s32 flags) {
     InitEffectBase(this);
-    CachedDataFileRef *n = (CachedDataFileRef *) ::operator new(4);
-    if (n != NULL) {
-        n = CreateEmptyDataFileRef(n, b, c);
+    CachedDataFileRef *dataFileRef = (CachedDataFileRef *) ::operator new(4);
+    if (dataFileRef != NULL) {
+        dataFileRef = CreateEmptyDataFileRef(dataFileRef, size, flags);
     }
-    mDataFileRef = n;
+    mDataFileRef = dataFileRef;
 }
 
 EffectBase::EffectBase() {

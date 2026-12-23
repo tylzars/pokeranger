@@ -204,10 +204,10 @@ BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpaw
         needsSave = TRUE;
         saved->mMapState.mCharacters[entryIndex].mKindValue = GetStatusValues((Player *) character);
     } else if (kind == 3) {
-        Pokemon *p = (Pokemon *) character;
-        if ((p->mPokemonFlags & 0x20) == 0) {
+        Pokemon *pokemon = (Pokemon *) character;
+        if ((pokemon->mPokemonFlags & 0x20) == 0) {
             needsSave = TRUE;
-            *(u32 *) &saved->mMapState.mCharacters[entryIndex].mKindValue = p->mPokemonFlags;
+            *(u32 *) &saved->mMapState.mCharacters[entryIndex].mKindValue = pokemon->mPokemonFlags;
         }
     } else if (kind == 4) {
         needsSave = TRUE;

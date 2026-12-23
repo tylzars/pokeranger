@@ -92,16 +92,16 @@ TrialData::TrialData() {
     }
     mGroups = (TrialGroup *) AllocBlock((mGroupIdLimit - FIRST_SPAWN_GROUP_ID) << 3);
     for (j = 0; groupData->mGroupId != mGroupIdLimit; j++) {
-        u16 x = 0;
-        u16 y = 0;
+        u16 totalWeight = 0;
+        u16 entryCount = 0;
         mGroups[j].mEntries = groupData;
         do {
-            x += groupData->mWeight;
+            totalWeight += groupData->mWeight;
             groupData++;
-            y++;
+            entryCount++;
         } while (groupData->mGroupId == 0);
-        mGroups[j].mTotalWeight = x;
-        mGroups[j].mEntryCount = y;
+        mGroups[j].mTotalWeight = totalWeight;
+        mGroups[j].mEntryCount = entryCount;
     }
     if (IsTrialFileOpen(&file)) {
         FS_CloseFile(&file);

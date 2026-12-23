@@ -11,12 +11,12 @@
 
 #pragma thumb on
 
-static inline BOOL IsItemTableFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsItemTableFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline u32 GetItemTableFileSize(CompressibleFile *f, s32 n) {
-    return GetFileDataSize(f) * n;
+static inline u32 GetItemTableFileSize(CompressibleFile *file, s32 count) {
+    return GetFileDataSize(file) * count;
 }
 
 ItemTable::ItemTable() {

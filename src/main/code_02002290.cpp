@@ -37,7 +37,7 @@ s32 Character::GetReactionValue(s32 a) {
     return 0;
 }
 
-s32 Character::func_02002338(Character *a) {
+s32 Character::func_02002338(Character *target) {
     return 1;
 }
 
@@ -85,7 +85,7 @@ BOOL Character::func_0200230c() {
     return TRUE;
 }
 
-s32 Character::func_02002308(Character *a, s32 b) {
+s32 Character::func_02002308(Character *target, s32 slotIndex) {
     return 0;
 }
 
@@ -97,7 +97,7 @@ u32 Character::GetWazaKind() {
     return 0;
 }
 
-s32 Character::TryEnterState(s32 a) {
+s32 Character::TryEnterState(s32 state) {
     return 0;
 }
 

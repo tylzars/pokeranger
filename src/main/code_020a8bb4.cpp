@@ -125,12 +125,12 @@ Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mSound() {
     Unk020a8f84D statsIndex = (Unk020a8f84D) params->mTrialId;
     mKeepsStats = gTrialData->mTable[statsIndex].mKeepsStats != 0 ? 1 : 0;
     mSavedMapSeed = gMapMgr->mRandom.mValue;
-    Unk020a8f84E i3 = (Unk020a8f84E) params->mTrialId;
-    if (gTrialData->mTable[i3].mUseFixedSeed != 0) {
-        MapMgr *g = gMapMgr;
-        RandomState *t = &g->mRandom;
-        t->mValue = 15;
-        t->mSeed = t->mValue;
+    Unk020a8f84E fixedSeedIndex = (Unk020a8f84E) params->mTrialId;
+    if (gTrialData->mTable[fixedSeedIndex].mUseFixedSeed != 0) {
+        MapMgr *mapMgr = gMapMgr;
+        RandomState *random = &mapMgr->mRandom;
+        random->mValue = 15;
+        random->mSeed = random->mValue;
     }
     ResetTrial(this);
 }

@@ -166,11 +166,11 @@ Pokemon *Pokemon::FindNearestFollower() {
         if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 1) {
             void *table = gPokemonDataTable;
             if (IsExcludedSpecies(table, other->GetCharacterId()) == 0) {
-                Vec3 *v1 = GetPosition();
-                Vec3 *v2 = other->GetPosition();
-                Vec3 *v3 = GetPosition();
-                Vec3 *v4 = other->GetPosition();
-                s32 distance = ComputeLength2D(v1->x - v2->x, v3->z - v4->z);
+                Vec3 *positionForX = GetPosition();
+                Vec3 *otherForX = other->GetPosition();
+                Vec3 *positionForZ = GetPosition();
+                Vec3 *otherForZ = other->GetPosition();
+                s32 distance = ComputeLength2D(positionForX->x - otherForX->x, positionForZ->z - otherForZ->z);
                 if (distance < bestDistance) {
                     nearest = other;
                     bestDistance = distance;
@@ -185,9 +185,9 @@ Pokemon *Pokemon::FindNearestFollower() {
     return nearest;
 }
 
-void Pokemon::HideInObject(Pokemon *b) {
+void Pokemon::HideInObject(Pokemon *object) {
     mHiddenInObject = 1;
-    SetCharacterHandle((CharacterHandle *) &mOtherObject, b);
+    SetCharacterHandle((CharacterHandle *) &mOtherObject, object);
     if (GetNoInKind() == 0x83) {
         mHiddenInObjectTimer = 0x1770;
     } else {
@@ -197,7 +197,7 @@ void Pokemon::HideInObject(Pokemon *b) {
     SetCollisionEnabled(0);
     mDrawFlags |= 1;
     mShadow.mHidden = 1;
-    if ((b->mCharacterFlags & 0x20000) != 0) {
+    if ((object->mCharacterFlags & 0x20000) != 0) {
         mCharacterFlags |= 0x20000;
     } else {
         mCharacterFlags &= 0xfffdffff;

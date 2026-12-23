@@ -259,7 +259,7 @@ void Telop::StartEx(s32 rowId, s32 variant) {
             InitAndOpenFile(&file, gTelopTable[rowId].mPath);
             mFileDataSize = GetFileDataSize(&file);
             {
-                HeapSettingsScope g;
+                HeapSettingsScope heapScope;
                 mFileData = AllocBlock(mFileDataSize);
                 ReadFileData(&file, mFileData, 0);
                 DC_FlushRange(mFileData, mFileDataSize);

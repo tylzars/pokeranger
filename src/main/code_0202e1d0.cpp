@@ -882,11 +882,11 @@ BOOL Pokemon::TryTouch(s32 a, s32 b) {
 
 void Pokemon::UpdateTouchArea() {
     s32 x;
-    Vec3 v;
-    Vec3 w;
+    Vec3 touchPoint;
+    Vec3 position;
     s32 y;
     s32 z;
-    s32 t;
+    s32 extent;
     if (MapAccess::mAccessMap == NULL) {
         return;
     }
@@ -895,36 +895,36 @@ void Pokemon::UpdateTouchArea() {
         y = 0;
         z = 0;
         if (IsLargeSize() != 0) {
-            t = 24;
+            extent = 24;
         } else if (IsSmallSize() != 0) {
-            t = 10;
+            extent = 10;
         } else {
-            t = 16;
+            extent = 16;
         }
         TPTarget::mTouchShape = 0;
-        TPTarget::mUnk_24_w = t;
+        TPTarget::mUnk_24_w = extent;
     } else {
-        s32 p = mRecord->mTouchOffsetX;
-        s32 q = mRecord->mTouchOffsetY;
-        s32 k = mRecord->mTouchOffsetZ;
-        z = k;
+        s32 offsetX = mRecord->mTouchOffsetX;
+        s32 offsetY = mRecord->mTouchOffsetY;
+        s32 offsetZ = mRecord->mTouchOffsetZ;
+        z = offsetZ;
         if (GetFacing() >= 2) {
-            p = -p;
+            offsetX = -offsetX;
         }
-        x = p + (Billboard::mAnim.mOffsetX >> 8) << 9;
-        y = q - (Billboard::mAnim.mOffsetY >> 8) << 9;
+        x = offsetX + (Billboard::mAnim.mOffsetX >> 8) << 9;
+        y = offsetY - (Billboard::mAnim.mOffsetY >> 8) << 9;
         z <<= 9;
-        t = mRecord->mSize;
+        extent = mRecord->mSize;
         TPTarget::mTouchShape = 0;
-        TPTarget::mUnk_24_w = t;
+        TPTarget::mUnk_24_w = extent;
     }
-    SetVec(&v, x, y, z);
-    w = *GetPosition();
-    AddToVec(&v, w);
-    ScreenPoint r = GetMapScreenPosition(&this->MapAccess::mAccessMap, &v);
-    TPTarget::mScreenX = r.mX;
-    TPTarget::mScreenY = r.mY;
-    TPTarget::mTouchDepth = v.z;
+    SetVec(&touchPoint, x, y, z);
+    position = *GetPosition();
+    AddToVec(&touchPoint, position);
+    ScreenPoint screenPosition = GetMapScreenPosition(&this->MapAccess::mAccessMap, &touchPoint);
+    TPTarget::mScreenX = screenPosition.mX;
+    TPTarget::mScreenY = screenPosition.mY;
+    TPTarget::mTouchDepth = touchPoint.z;
 }
 
 #pragma thumb off

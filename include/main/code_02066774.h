@@ -19,8 +19,8 @@ void GetMainBg0Offset(u32 *outX, u32 *outY);
 class EffectBase : public Billboard {
 public:
     EffectBase();
-    EffectBase(u32 b, s32 c);
-    EffectBase(char *b);
+    EffectBase(u32 size, s32 flags);
+    EffectBase(char *path);
     virtual ~EffectBase();
 
     /* 2b0 */ CachedDataFileRef *mDataFileRef;

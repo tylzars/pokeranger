@@ -225,7 +225,7 @@ public:
     virtual s32 HoldInState13();
     virtual s32 StopAndEnterState14();
     virtual s32 EndStateHoldAndRemove(Character *a);
-    virtual s32 EndStateHold(Character *a);
+    virtual s32 EndStateHold(Character *character);
     virtual s32 StopAndEnterState17();
     virtual s32 StartLaunchToward(Vec3 *a);
     virtual void StartCaptureReaction();
@@ -245,7 +245,7 @@ public:
     void SetSecondPose(s32 param_1);
     void StopPose();
     void StartPose(s32 param_1);
-    BOOL StopRide(Vec3 *param_1, s32 param_2, s32 param_3);
+    BOOL StopRide(Vec3 *goal, s32 isAnimated, s32 ridePokemonLeaves);
     Character *PlaceRidePokemon();
     BOOL StartRide(Character *param_1);
     BOOL IsStateHoldOver();
@@ -505,7 +505,7 @@ struct Unk02003260B {
 };
 
 struct CharacterMgr {
-    CharacterMgr(u32 b);
+    CharacterMgr(u32 characterCount);
     virtual ~CharacterMgr();
 
     /* 0x0004 */ u32 mCharacterCount;

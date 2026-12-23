@@ -9,16 +9,16 @@
 void Pokemon::StopRecordEffect() {
     GetNoInKind();
     if (IsEffectAlive(&mRecordEffect)) {
-        u16 r = mRecord->mAttackParams->mEffectId;
-        RemoveEffectEmittersByIdOwner(&mAccessMap->mEffectMgr, r, this);
-        if (r == 0x18e) {
+        u16 effectId = mRecord->mAttackParams->mEffectId;
+        RemoveEffectEmittersByIdOwner(&mAccessMap->mEffectMgr, effectId, this);
+        if (effectId == 0x18e) {
             RemoveEffectEmittersByIdOwner(&mAccessMap->mEffectMgr, 0x18f, this);
         }
     }
-    EffectEmitter *p = NULL;
-    mRecordEffect.mEmitter = p;
-    if (p != NULL) {
-        mRecordEffect.mUnk_04 = p->mSerial;
+    EffectEmitter *noEmitter = NULL;
+    mRecordEffect.mEmitter = noEmitter;
+    if (noEmitter != NULL) {
+        mRecordEffect.mUnk_04 = noEmitter->mSerial;
     } else {
         mRecordEffect.mUnk_04 = 0;
     }

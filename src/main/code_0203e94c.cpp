@@ -13,30 +13,30 @@
 #include "main/code_0206b4ac.h"
 
 void Pokemon::StopEffects() {
-    PolygonEffect *p;
-    PolygonEffect *q;
-    EffectEmitter *r;
+    PolygonEffect *effect;
+    PolygonEffect *noEffect;
+    EffectEmitter *noEmitter;
     StopRecordEffect();
-    p = mPolygonEffect.mEffect;
-    if (!(p != NULL && mPolygonEffect.mId == p->mId && p->mPresent != 0)) {
-        p = NULL;
+    effect = mPolygonEffect.mEffect;
+    if (!(effect != NULL && mPolygonEffect.mId == effect->mId && effect->mPresent != 0)) {
+        effect = NULL;
     }
-    if (p != NULL) {
+    if (effect != NULL) {
         RemovePolygonEffectByRef(&mPolygonEffect);
-        q = NULL;
-        mPolygonEffect.mEffect = q;
-        if (q != NULL) {
-            mPolygonEffect.mId = q->mId;
+        noEffect = NULL;
+        mPolygonEffect.mEffect = noEffect;
+        if (noEffect != NULL) {
+            mPolygonEffect.mId = noEffect->mId;
         } else {
             mPolygonEffect.mId = 0;
         }
     }
     if (IsEffectAlive(&mStateEffect) != 0) {
         StopEffect(&mStateEffect);
-        r = NULL;
-        mStateEffect.mEmitter = r;
-        if (r != NULL) {
-            mStateEffect.mUnk_04 = r->mSerial;
+        noEmitter = NULL;
+        mStateEffect.mEmitter = noEmitter;
+        if (noEmitter != NULL) {
+            mStateEffect.mUnk_04 = noEmitter->mSerial;
         } else {
             mStateEffect.mUnk_04 = 0;
         }

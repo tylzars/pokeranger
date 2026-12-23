@@ -26,7 +26,8 @@ inline void *ScriptControlRandomWalk::operator new(unsigned long a) {
     return FindFreeControl(gCharacterMgr);
 }
 
-inline ScriptControlRandomWalk::ScriptControlRandomWalk(Vec3 *a) : ControlWalk(a, CONTROL_WALK_ARRIVE_DISTANCE) {
+inline ScriptControlRandomWalk::ScriptControlRandomWalk(Vec3 *targetPosition)
+    : ControlWalk(targetPosition, CONTROL_WALK_ARRIVE_DISTANCE) {
     mHomePending = 1;
     mDone = 1;
 }

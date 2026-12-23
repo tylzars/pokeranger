@@ -46,7 +46,7 @@ class Character : public CharacterHandleKey,
                   public TPTargetCharacter {
 public:
     static void operator delete(void *a) {}
-    Character(Map *b);
+    Character(Map *map);
     virtual ~Character();
     virtual s32 GetCharacterKind();
     virtual s32 GetShownKind();
@@ -61,11 +61,11 @@ public:
     virtual s32 GetSpeciesNo();
     virtual s32 GetCharacterPartyIndex();
     virtual void SetCharacterPartyIndex(s32 a);
-    virtual s32 TryEnterState(s32 a);
+    virtual s32 TryEnterState(s32 state);
     virtual BOOL TryStartTalkOrScript(s32 a);
     virtual u32 GetWazaKind();
     virtual s32 GetWazaLevel();
-    virtual s32 func_02002308(Character *a, s32 b);
+    virtual s32 func_02002308(Character *target, s32 slotIndex);
     virtual BOOL func_0200230c();
     virtual BOOL func_02002310();
     virtual BOOL func_02002314();
@@ -77,7 +77,7 @@ public:
     virtual BOOL func_0200232c();
     virtual BOOL func_02002330();
     virtual BOOL func_02002334();
-    virtual s32 func_02002338(Character *a);
+    virtual s32 func_02002338(Character *target);
     virtual s32 GetReactionValue(s32 a);
     virtual u32 GetLineType();
     virtual s32 GetLineTypeValue();
@@ -132,14 +132,14 @@ public:
     virtual void func_v2(CollCommon *a);
     virtual void ApplyHitArea(HitArea *a);
     virtual void func_020024b0(HitArea *a, Character *b);
-    virtual s32 func_020024b4(Character *a);
+    virtual s32 func_020024b4(Character *target);
     virtual s32 StopAndEnterState11();
     virtual s32 RequestSpawnMapChange(s32 a);
     virtual s32 HoldInState13();
     virtual s32 StopAndEnterState14();
     virtual s32 EndStateHoldAndRemove(Character *a);
-    virtual s32 EndStateHold(Character *a);
-    virtual s32 func_020024d0(Character *a);
+    virtual s32 EndStateHold(Character *character);
+    virtual s32 func_020024d0(Character *target);
     virtual s32 StopAndEnterState17();
     virtual s32 StartLaunchToward(Vec3 *a);
     virtual s32 func_020024dc();

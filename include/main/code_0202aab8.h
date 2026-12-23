@@ -65,7 +65,7 @@ public:
 
 class ObjMainMgr : public ObjMgrBase {
 public:
-    ObjMainMgr(s32 b);
+    ObjMainMgr(s32 vramSize);
     virtual ~ObjMainMgr() {
         gObjMainMgr = NULL;
     }
@@ -81,7 +81,7 @@ public:
 
 class ObjSubMgr : public ObjMgrBase {
 public:
-    ObjSubMgr(s32 b);
+    ObjSubMgr(s32 vramSize);
     virtual ~ObjSubMgr() {
         gObjSubMgr = NULL;
     }

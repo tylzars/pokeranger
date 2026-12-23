@@ -491,16 +491,16 @@ u16 GetCharacterEffectFlags(Pokemon *pokemon) {
 
 void SpawnCharacterEffect(Unk0206a318C *handle, Pokemon *character, u32 effectId, Vec3 *position, Vec3 *direction,
                           Vec3 *offset, u16 duration) {
-    u16 u = GetCharacterEffectFlags(character);
+    u16 flags = GetCharacterEffectFlags(character);
     if (effectId == 0x123) {
-        u = u | 6;
+        flags = flags | 6;
     }
     if (effectId - 0x19c <= 1) {
-        u = 4;
+        flags = 4;
     }
-    EffectEmitter *r = SpawnEffect(&character->mAccessMap->mEffectMgr, effectId, character, position, direction, offset,
-                                   duration, u, character->mEffectStrength, EFFECT_END_ANIM_LOOPS);
-    SetEffectHandle(handle, r);
+    EffectEmitter *emitter = SpawnEffect(&character->mAccessMap->mEffectMgr, effectId, character, position, direction,
+                                         offset, duration, flags, character->mEffectStrength, EFFECT_END_ANIM_LOOPS);
+    SetEffectHandle(handle, emitter);
     SetEffectViewCull(handle, FALSE);
 }
 

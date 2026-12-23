@@ -2510,8 +2510,8 @@ void StartPartyRide(s32 playerIndex, Character *character) {
     }
 }
 
-void StopPartyRide(s32 playerIndex, Vec3 pos, u8 isAnimated, u8 keepsPokemon) {
-    GetPlayerCharacter(&gGameData->mParties[playerIndex])->StopRide(&pos, isAnimated, keepsPokemon);
+void StopPartyRide(s32 playerIndex, Vec3 pos, u8 isAnimated, u8 ridePokemonLeaves) {
+    GetPlayerCharacter(&gGameData->mParties[playerIndex])->StopRide(&pos, isAnimated, ridePokemonLeaves);
     ClearPartyRide(&gGameData->mParties[playerIndex]);
 }
 

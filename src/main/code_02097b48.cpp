@@ -8,9 +8,9 @@
 
 #pragma thumb off
 
-SaveMessageTask::SaveMessageTask(s32 a) {
+SaveMessageTask::SaveMessageTask(s32 saveKind) {
     mState = SAVE_MESSAGE_STATE_START;
-    mSaveKind = a;
+    mSaveKind = saveKind;
 }
 
 SaveMessageTask::~SaveMessageTask() {}

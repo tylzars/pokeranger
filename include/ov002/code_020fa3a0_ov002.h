@@ -18,7 +18,7 @@ s32 RemapMapId(s32 mapId);
 s32 GetPokemonCountOverLimit(s32 playerIndex);
 void SetPartnerState107(s32 playerIndex);
 Pokemon *FindRidePokemon(Map *map);
-void StopPartyRide(s32 playerIndex, Vec3 pos, u8 isAnimated, u8 keepsPokemon);
+void StopPartyRide(s32 playerIndex, Vec3 pos, u8 isAnimated, u8 ridePokemonLeaves);
 void StartPartyRide(s32 playerIndex, Character *character);
 s32 IsPlayerControlDone(s32 playerIndex);
 void RunPlayerInCurve(s32 playerIndex, Vec3 *unusedPos);

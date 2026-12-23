@@ -2,15 +2,15 @@
 
 #pragma thumb off
 
-s32 TPTargetMgr::OnTouchDown(s32 a, TPTarget *b) {
+s32 TPTargetMgr::OnTouchDown(s32 player, TPTarget *target) {
     return 1;
 }
 
-s32 TPTargetMgr::OnTouchReleased(s32 a, TPTarget *b) {
+s32 TPTargetMgr::OnTouchReleased(s32 player, TPTarget *target) {
     return 1;
 }
 
-s32 TPTargetMgr::OnTouchPressed(s32 a, Unk020346f0D *b, TPTarget *c) {
+s32 TPTargetMgr::OnTouchPressed(s32 player, Unk020346f0D *point, TPTarget *target) {
     return 1;
 }
 

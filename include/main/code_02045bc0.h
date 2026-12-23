@@ -93,9 +93,9 @@ public:
     virtual void DrawDrag(s32 a);
     virtual void NopAfterPlayerTouch(s32 a);
     virtual void SetDragHidden(s32 a, u8 b);
-    virtual s32 OnTouchPressed(s32 a, Unk020346f0D *b, TPTarget *c);
-    virtual s32 OnTouchReleased(s32 a, TPTarget *b);
-    virtual s32 OnTouchDown(s32 a, TPTarget *b);
+    virtual s32 OnTouchPressed(s32 player, Unk020346f0D *point, TPTarget *target);
+    virtual s32 OnTouchReleased(s32 player, TPTarget *target);
+    virtual s32 OnTouchDown(s32 player, TPTarget *target);
 
     void UpdatePlayerTouch(s32 a);
 

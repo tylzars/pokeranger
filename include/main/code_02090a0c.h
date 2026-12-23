@@ -9,7 +9,7 @@
 #define SHADOW_SIZE_M 2
 #define SHADOW_SIZE_L 3
 struct Shadow {
-    Shadow(s32 a);
+    Shadow(s32 size);
 
     /* 00 */ s32 mSize;
     /* 04 */ Vec3 mPosition;

@@ -583,15 +583,15 @@ void Player::UpdateMovement() {
     mPos.z = resultPos.z;
 }
 
-BOOL ModeBase::RequestMapChangeByEntry(s32 a, s32 b, s32 c) {
+BOOL ModeBase::RequestMapChangeByEntry(s32 playerIndex, s32 mapId, s32 recordIndex) {
     return FALSE;
 }
 
-BOOL ModeMgr::RequestMapChangeByEntry(s32 a, s32 b, s32 c) {
+BOOL ModeMgr::RequestMapChangeByEntry(s32 playerIndex, s32 mapId, s32 recordIndex) {
     if (mCurrentMode == NULL) {
         return FALSE;
     }
-    return mCurrentMode->RequestMapChangeByEntry(a, b, c);
+    return mCurrentMode->RequestMapChangeByEntry(playerIndex, mapId, recordIndex);
 }
 
 // Runs move triggers and map entries for a player's move; FALSE when one of them stops the move.

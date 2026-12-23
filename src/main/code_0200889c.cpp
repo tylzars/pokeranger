@@ -147,7 +147,7 @@ s32 Player::EndStateHoldAndRemove(Character *character) {
     return 1;
 }
 
-s32 Player::EndStateHold(Character *a) {
+s32 Player::EndStateHold(Character *character) {
     mStateHeld = FALSE;
     return 1;
 }

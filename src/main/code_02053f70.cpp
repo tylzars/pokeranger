@@ -713,52 +713,53 @@ BOOL QueueMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
 void NopMapBg(MapBg *mapBg) {}
 
 void MapBg::vfunc_2() {
-    DispCntBgWord b;
-    volatile DispCntBgWord c;
-    c.mRaw = reg_GX_DISPCNT;
-    b.mRaw = c.mRaw;
-    s32 t = mBgNumber;
-    if (t == 2) {
-        if (b.mBits.mBgMode != 5 || b.mBits.mBg0Is3d != 1) {
+    DispCntBgWord dispCnt;
+    volatile DispCntBgWord dispCntRead;
+    dispCntRead.mRaw = reg_GX_DISPCNT;
+    dispCnt.mRaw = dispCntRead.mRaw;
+    s32 bgNumber = mBgNumber;
+    if (bgNumber == 2) {
+        if (dispCnt.mBits.mBgMode != 5 || dispCnt.mBits.mBg0Is3d != 1) {
             QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
         }
-        u32 f = b.mBits.mVisibleLayers;
-        if ((f & 4) == 0) {
-            QueueCallOneArg(gCallQueue, 40, f | 4);
+        u32 visibleLayers = dispCnt.mBits.mVisibleLayers;
+        if ((visibleLayers & 4) == 0) {
+            QueueCallOneArg(gCallQueue, 40, visibleLayers | 4);
         }
         QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
         QueueCallOneArg(gCallQueue, 87, mParams.mPriority);
-    } else if (t == 3) {
-        if (b.mBits.mBgMode != 5 || b.mBits.mBg0Is3d != 1) {
+    } else if (bgNumber == 3) {
+        if (dispCnt.mBits.mBgMode != 5 || dispCnt.mBits.mBg0Is3d != 1) {
             QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
         }
-        u32 f = b.mBits.mVisibleLayers;
-        if ((f & 8) == 0) {
-            QueueCallOneArg(gCallQueue, 40, f | 8);
+        u32 visibleLayers = dispCnt.mBits.mVisibleLayers;
+        if ((visibleLayers & 8) == 0) {
+            QueueCallOneArg(gCallQueue, 40, visibleLayers | 8);
         }
         QueueCallFourArgs(gCallQueue, 82, 2, 0, 5, 8);
         QueueCallOneArg(gCallQueue, 88, mParams.mPriority);
     }
-    s32 r = TRUE;
+    s32 queuedOrAmplitude = TRUE;
     if (QueueMapBgScreenMap(this, mScrollX, mScrollY) == 0) {
-        r = FALSE;
+        queuedOrAmplitude = FALSE;
     }
     if (QueueMapBgChars(this) == 0) {
-        r = FALSE;
+        queuedOrAmplitude = FALSE;
     }
     if (QueueMapBgPalette(this) == 0) {
-        r = FALSE;
+        queuedOrAmplitude = FALSE;
     }
-    if (r != 0) {
+    if (queuedOrAmplitude != 0) {
         ClearMapBgFullUploadPending(this);
     }
-    r = mWaveAmplitude;
-    if (r != 0) {
-        LineScrollMgr *p = gLineScrollMgr;
-        StartLineScrollWave(p, GetBgBit(mBgNumber), r, mWaveFrequencyShift, mWaveSpeed, 0, 127);
+    queuedOrAmplitude = mWaveAmplitude;
+    if (queuedOrAmplitude != 0) {
+        LineScrollMgr *lineScrollMgr = gLineScrollMgr;
+        StartLineScrollWave(lineScrollMgr, GetBgBit(mBgNumber), queuedOrAmplitude, mWaveFrequencyShift, mWaveSpeed, 0,
+                            127);
     } else {
-        LineScrollMgr *p = gLineScrollMgr;
-        StopLineScrollWaves(p, GetBgBit(mBgNumber));
+        LineScrollMgr *lineScrollMgr = gLineScrollMgr;
+        StopLineScrollWaves(lineScrollMgr, GetBgBit(mBgNumber));
     }
 }
 

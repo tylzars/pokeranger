@@ -147,11 +147,11 @@ s32 Character::StopAndEnterState17() {
     return 0;
 }
 
-s32 Character::func_020024d0(Character *a) {
+s32 Character::func_020024d0(Character *target) {
     return 0;
 }
 
-s32 Character::EndStateHold(Character *a) {
+s32 Character::EndStateHold(Character *character) {
     return 0;
 }
 
@@ -175,7 +175,7 @@ s32 Character::StopAndEnterState11() {
     return 0;
 }
 
-s32 Character::func_020024b4(Character *a) {
+s32 Character::func_020024b4(Character *target) {
     return 0;
 }
 

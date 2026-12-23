@@ -5,17 +5,17 @@
 
 #pragma thumb off
 
-CollCommon::CollCommon(u8 b, Character *c) {
-    mKindBits = b;
+CollCommon::CollCommon(u8 kindBits, Character *owner) {
+    mKindBits = kindBits;
     mTargetMask = 0xff;
     mHitKind = 0;
     mFlags = (COLLISION_FLAG_ENABLED | COLLISION_FLAG_SOLID);
     InitCollisionShape(&mShape);
-    mOwner = c;
-    CollCommon *d = gCollisionListPointer->mHead;
-    if (d) {
-        d->mPrev = this;
-        mNext = d;
+    mOwner = owner;
+    CollCommon *head = gCollisionListPointer->mHead;
+    if (head) {
+        head->mPrev = this;
+        mNext = head;
     } else {
         mNext = NULL;
     }

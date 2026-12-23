@@ -47,7 +47,7 @@ class ControllerStd;
 class InitializeStd : public Initialize {
 public:
     InitializeStd();
-    InitializeStd(InitializeParams *a);
+    InitializeStd(InitializeParams *params);
     virtual ~InitializeStd();
     virtual void CreateTextureVramMgr();
     void CreateSystemObjects();

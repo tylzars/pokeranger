@@ -5,7 +5,7 @@
 #pragma thumb on
 
 Vec3 Pokemon::GetEffectOffset() {
-    Vec3 b;
-    SetVec(&b, 0, GetEffectHeight(), 1);
-    return b;
+    Vec3 offset;
+    SetVec(&offset, 0, GetEffectHeight(), 1);
+    return offset;
 }

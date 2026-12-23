@@ -102,59 +102,59 @@ static inline u32 GetPaddedFileSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
-    DataFile g;
-    CompressibleFile f;
-    InitFile(&f);
-    ClearDataFile(&g);
+MessageWindowObject::MessageWindowObject(s32 kind, s32 x, s32 y, u8 *desc) : Obj(0) {
+    DataFile dataFile;
+    CompressibleFile file;
+    InitFile(&file);
+    ClearDataFile(&dataFile);
     mFileData = NULL;
     mOwnsVram = TRUE;
-    switch (b) {
+    switch (kind) {
         case MESSAGE_OBJECT_NEXT_MSG:
             mPaletteCount = 1;
-            OpenCompressibleFile(&f, "obj_next_msg.dat");
-            mFileData = AllocBlock(GetPaddedFileSize(&f, 1));
-            ReadFileData(&f, mFileData, 0);
-            DC_FlushRange(mFileData, GetFileDataSize(&f));
-            LoadDataFileData(&g, mFileData, GetFileDataSize(&f));
-            mDesc = GetDataFileEntry(&g, 0);
-            SetMessageObjectPosition(this, c, d);
+            OpenCompressibleFile(&file, "obj_next_msg.dat");
+            mFileData = AllocBlock(GetPaddedFileSize(&file, 1));
+            ReadFileData(&file, mFileData, 0);
+            DC_FlushRange(mFileData, GetFileDataSize(&file));
+            LoadDataFileData(&dataFile, mFileData, GetFileDataSize(&file));
+            mDesc = GetDataFileEntry(&dataFile, 0);
+            SetMessageObjectPosition(this, x, y);
             SetObjParked(this, FALSE);
             SetObjDesc(this, mDesc, mPaletteCount, TRUE);
             break;
         case MESSAGE_OBJECT_MSG_ICON:
             mPaletteCount = 1;
-            OpenCompressibleFile(&f, "obj_msg_icon.dat");
-            mFileData = AllocBlock(GetPaddedFileSize(&f, 1));
-            ReadFileData(&f, mFileData, 0);
-            DC_FlushRange(mFileData, GetFileDataSize(&f));
-            LoadDataFileData(&g, mFileData, GetFileDataSize(&f));
-            mDesc = GetDataFileEntry(&g, 0);
-            SetMessageObjectPosition(this, c - 10, d - 11);
+            OpenCompressibleFile(&file, "obj_msg_icon.dat");
+            mFileData = AllocBlock(GetPaddedFileSize(&file, 1));
+            ReadFileData(&file, mFileData, 0);
+            DC_FlushRange(mFileData, GetFileDataSize(&file));
+            LoadDataFileData(&dataFile, mFileData, GetFileDataSize(&file));
+            mDesc = GetDataFileEntry(&dataFile, 0);
+            SetMessageObjectPosition(this, x - 10, y - 11);
             SetObjParked(this, FALSE);
             SetObjDesc(this, mDesc, mPaletteCount, TRUE);
             break;
         default:
             mPaletteCount = 4;
-            SetObjDesc(this, e, mPaletteCount, TRUE);
-            mDesc = e;
-            SetObjAnim(this, b - 3);
-            SetMessageObjectPosition(this, c - 10, d - 11);
+            SetObjDesc(this, desc, mPaletteCount, TRUE);
+            mDesc = desc;
+            SetObjAnim(this, kind - 3);
+            SetMessageObjectPosition(this, x - 10, y - 11);
             break;
     }
-    mKind = b;
-    if (IsMessageFileOpen(&f) != FALSE) {
-        FS_CloseFile(&f);
+    mKind = kind;
+    if (IsMessageFileOpen(&file) != FALSE) {
+        FS_CloseFile(&file);
     }
 }
 
-MessageWindowObject::MessageWindowObject(Obj &a, s32 b, s32 c, s32 d) : Obj(a) {
+MessageWindowObject::MessageWindowObject(Obj &source, s32 kind, s32 x, s32 y) : Obj(source) {
     mOwnsVram = FALSE;
     mFileData = NULL;
-    SetMessageObjectPosition(this, c - 10, d - 11);
+    SetMessageObjectPosition(this, x - 10, y - 11);
     SetObjParked(this, FALSE);
-    SetObjAnim(this, b - 3);
-    mKind = b;
+    SetObjAnim(this, kind - 3);
+    mKind = kind;
 }
 
 MessageWindowObject::~MessageWindowObject() {
@@ -187,26 +187,26 @@ MessageWindowObject *FindMessageObjectByKind(MessageWindowObject *object, s32 ki
     return NULL;
 }
 
-MessageWindow::MessageWindow(MessageWindowParams *b) {
+MessageWindow::MessageWindow(MessageWindowParams *params) {
     gMessageWindow = this;
-    InitWindow(b);
+    InitWindow(params);
 }
 
-MessageWindow::MessageWindow(s32 b, s32 c, s32 d, s32 e, s32 f) {
-    MessageWindowParams s;
+MessageWindow::MessageWindow(s32 bgNumber, s32 col, s32 row, s32 width, s32 height) {
+    MessageWindowParams params;
     gMessageWindow = this;
-    s.mBgNumber = b;
-    s.mCol = c;
-    s.mRow = d;
-    s.mWidth = e;
-    s.mHeight = f;
-    MessageColors t = {1, 5, 15};
-    s.mTextColors = t;
-    MessageColors u = {3, 5, 15};
-    s.mHighlightColors = u;
-    s.mFontId = 0;
-    s.mStyle = gGameData->mMessageWindowStyle;
-    InitWindow(&s);
+    params.mBgNumber = bgNumber;
+    params.mCol = col;
+    params.mRow = row;
+    params.mWidth = width;
+    params.mHeight = height;
+    MessageColors textColors = {1, 5, 15};
+    params.mTextColors = textColors;
+    MessageColors highlightColors = {3, 5, 15};
+    params.mHighlightColors = highlightColors;
+    params.mFontId = 0;
+    params.mStyle = gGameData->mMessageWindowStyle;
+    InitWindow(&params);
 }
 
 MessageWindow::~MessageWindow() {
@@ -230,7 +230,7 @@ MessageWindow::~MessageWindow() {
     RemoveMessageWindow(gMessageWindowMgr, this);
 }
 void MessageWindow::InitWindow(MessageWindowParams *params) {
-    CompressibleFile f;
+    CompressibleFile file;
     MissionState *missionState;
     s32 i;
     FontHolder *fonts;
@@ -297,18 +297,18 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
             glyphFileName = entry->mGlyphFileName;
             font->mCellWidth = entry->mCellWidth;
             font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&f, glyphFileName);
-            size = GetFileDataSize(&f);
+            InitAndOpenFile(&file, glyphFileName);
+            size = GetFileDataSize(&file);
             font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&f, font->mGlyphs, 0);
+            ReadFileData(&file, font->mGlyphs, 0);
             DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&f, widthFileName);
-            size = GetFileDataSize(&f);
+            OpenCompressibleFile(&file, widthFileName);
+            size = GetFileDataSize(&file);
             font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&f, font->mWidths, 0);
+            ReadFileData(&file, font->mWidths, 0);
             DC_FlushRange(font->mWidths, size);
-            if (IsMessageFileOpen(&f) != FALSE) {
-                FS_CloseFile(&f);
+            if (IsMessageFileOpen(&file) != FALSE) {
+                FS_CloseFile(&file);
             }
         }
         fonts[fontId].mFont = font;
@@ -504,10 +504,10 @@ void MessageWindow::ShowObject(s32 kind, s32 x, s32 y, s32 shouldReuse) {
     }
 }
 
-void MessageWindow::DeleteObjects(MessageWindowObject *b) {
-    if (b != NULL) {
-        DeleteObjects(b->mNext);
-        delete b;
+void MessageWindow::DeleteObjects(MessageWindowObject *object) {
+    if (object != NULL) {
+        DeleteObjects(object->mNext);
+        delete object;
     }
 }
 

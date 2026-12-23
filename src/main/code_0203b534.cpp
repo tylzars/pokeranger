@@ -62,12 +62,12 @@ int Pokemon::PickKind0IdleState() {
             case 11:
                 return 32;
             case 10: {
-                s32 d = GetPlayerDistance();
-                if (d < GetFarDistance()) {
+                s32 distance = GetPlayerDistance();
+                if (distance < GetFarDistance()) {
                     if ((s32) mSpawnsRemaining > 0) {
-                        d = GetHomeDistance();
-                        if (d > 0x2000) {
-                            if (d < GetFarDistance()) {
+                        distance = GetHomeDistance();
+                        if (distance > 0x2000) {
+                            if (distance < GetFarDistance()) {
                                 return 40;
                             }
                         }
@@ -81,8 +81,8 @@ int Pokemon::PickKind0IdleState() {
             case 13:
                 return 38;
             case 4: {
-                s32 d = GetHomeDistance();
-                if (d > GetNearDistance()) {
+                s32 distance = GetHomeDistance();
+                if (distance > GetNearDistance()) {
                     Vec3 *home = &mHomePosition;
                     mTarget.x = home->x;
                     mTarget.y = home->y;
@@ -117,8 +117,8 @@ int Pokemon::PickKind0IdleState() {
     if (targetChance != 0 && MapRandomBelow(100) < targetChance) {
         Vec3 *playerForX = GetPlayerPosition();
         Vec3 *playerForZ = GetPlayerPosition();
-        s32 d = ComputeLength2D(playerForX->x - mHomePosition.x, playerForZ->z - mHomePosition.z);
-        if (d < GetHomeAreaExtent()) {
+        s32 distance = ComputeLength2D(playerForX->x - mHomePosition.x, playerForZ->z - mHomePosition.z);
+        if (distance < GetHomeAreaExtent()) {
             int state = TryPickRandomTarget();
             if (state != 0) {
                 return state;

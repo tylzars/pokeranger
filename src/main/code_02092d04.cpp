@@ -117,21 +117,21 @@ void Yakumono::func_020023b8() {
         case YAKUMONO_STATE_REACTION_1:
         case YAKUMONO_STATE_REACTION_2:
         case YAKUMONO_STATE_REACTION_3: {
-            int c;
-            AnimChannelCommand *p = mCommandRunner.mChannels[1].mCommand;
-            if (p == NULL) {
-                c = 1;
+            int isCommandDone;
+            AnimChannelCommand *command = mCommandRunner.mChannels[1].mCommand;
+            if (command == NULL) {
+                isCommandDone = 1;
             } else if (mCommandRunner.mChannels[1].mWaitTimer == -1) {
-                c = 1;
-                if (p->mOp != 2) {
-                    if (p->mOp != 24) {
-                        c = 0;
+                isCommandDone = 1;
+                if (command->mOp != 2) {
+                    if (command->mOp != 24) {
+                        isCommandDone = 0;
                     }
                 }
             } else {
-                c = 0;
+                isCommandDone = 0;
             }
-            if (c == 0) {
+            if (isCommandDone == 0) {
                 break;
             }
             if (mReaction->mActionId != 0) {
@@ -153,30 +153,30 @@ void Yakumono::func_020023b8() {
                 }
                 mCharacterFlags = mCharacterFlags | 4;
                 if (RestoreYakumonoCells(this) != 0) {
-                    Yakumono *q = *mListHead;
-                    while (q != 0) {
-                        OverrideYakumonoCells(q);
-                        q = q->mNext;
+                    Yakumono *other = *mListHead;
+                    while (other != 0) {
+                        OverrideYakumonoCells(other);
+                        other = other->mNext;
                     }
                 }
             } else if (mReaction->mAfterKind == YAKUMONO_AFTER_REPLACE) {
-                MapObjectSpawnParams s;
+                MapObjectSpawnParams spawnParams;
                 if (mObjectData != 0) {
                     mObjectData->mYakumonoStatus = 6;
                     mObjectData->mYakumonoId = mReaction->mReplacementYakumonoId;
                 }
                 mCharacterFlags = mCharacterFlags | 4;
-                s.mObjectId = mReaction->mReplacementYakumonoId;
-                Vec3 *v = GetPosition();
-                s.mPosition.x = v->x;
-                s.mPosition.y = v->y;
-                s.mPosition.z = v->z;
-                s.mPosition.x = s.mPosition.x + (mCommandRunner.mOffsetX << 9);
-                s.mPosition.y = s.mPosition.y + (mCommandRunner.mOffsetY << 9);
-                s.mPosition.z = s.mPosition.z + (mCommandRunner.mOffsetZ << 9);
-                s.mSpawnMapId = mSpawnMapId;
-                s.mSpawnId = mSpawnId;
-                newYakumono = ::new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&s, MapAccess::mAccessMap);
+                spawnParams.mObjectId = mReaction->mReplacementYakumonoId;
+                Vec3 *position = GetPosition();
+                spawnParams.mPosition.x = position->x;
+                spawnParams.mPosition.y = position->y;
+                spawnParams.mPosition.z = position->z;
+                spawnParams.mPosition.x = spawnParams.mPosition.x + (mCommandRunner.mOffsetX << 9);
+                spawnParams.mPosition.y = spawnParams.mPosition.y + (mCommandRunner.mOffsetY << 9);
+                spawnParams.mPosition.z = spawnParams.mPosition.z + (mCommandRunner.mOffsetZ << 9);
+                spawnParams.mSpawnMapId = mSpawnMapId;
+                spawnParams.mSpawnId = mSpawnId;
+                newYakumono = ::new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&spawnParams, MapAccess::mAccessMap);
                 if (mCommandRunner.mCarriedCommands != 0) {
                     TryStartYakumonoCommands(newYakumono, 1, mCommandRunner.mCarriedCommands);
                 }
@@ -215,22 +215,22 @@ void Yakumono::func_020023b8() {
                 if (!(mObjectData != 0 && mObjectData->mSpawnSlotId != -1 &&
                       GetSpawnedCharacter(spawnManager, mObjectData->mSpawnSlotId) != 0) &&
                     pokemonId != 0) {
-                    Vec3 w = *GetPosition();
-                    w.x = w.x + (mReaction->mSpawnOffsetX << 9);
-                    w.y = w.y + (mReaction->mSpawnOffsetY << 9);
-                    w.z = w.z + (mReaction->mSpawnOffsetZ << 9);
-                    PokemonSpawnParams v3;
-                    v3.mSpecies = pokemonId;
-                    v3.mKind = 0;
-                    v3.mPokemonFlags = 0;
-                    v3.mPosition = w;
-                    v3.mHeading = 0x3244;
-                    v3.mSpawnMapId = mSpawnMapId;
-                    v3.mSpawnId = spawnId;
-                    v3.mPartyIndex = 1;
-                    v3.mSourcePokemon = 0;
-                    v3.mUnk_2a = 0;
-                    newPokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&v3, MapAccess::mAccessMap);
+                    Vec3 spawnPosition = *GetPosition();
+                    spawnPosition.x = spawnPosition.x + (mReaction->mSpawnOffsetX << 9);
+                    spawnPosition.y = spawnPosition.y + (mReaction->mSpawnOffsetY << 9);
+                    spawnPosition.z = spawnPosition.z + (mReaction->mSpawnOffsetZ << 9);
+                    PokemonSpawnParams pokemonParams;
+                    pokemonParams.mSpecies = pokemonId;
+                    pokemonParams.mKind = 0;
+                    pokemonParams.mPokemonFlags = 0;
+                    pokemonParams.mPosition = spawnPosition;
+                    pokemonParams.mHeading = 0x3244;
+                    pokemonParams.mSpawnMapId = mSpawnMapId;
+                    pokemonParams.mSpawnId = spawnId;
+                    pokemonParams.mPartyIndex = 1;
+                    pokemonParams.mSourcePokemon = 0;
+                    pokemonParams.mUnk_2a = 0;
+                    newPokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&pokemonParams, MapAccess::mAccessMap);
                     if (IsSelfSpawning(this)) {
                         newPokemon->SetState42();
                     } else if (mUnk_5d4[i].mUnk_1a == 1) {
@@ -240,22 +240,23 @@ void Yakumono::func_020023b8() {
                     }
                     if (IsTriggeredByPlayer() != 0) {
                         if (mReaction->mStartsCapture != 0) {
-                            ModeMgr *g = gModeMgr;
-                            CaptureRequest e = g->MakeCaptureRequest(GetPosition(), newPokemon);
-                            e.mPartyIndex = mPlayerIndex;
-                            if (e.mPokemonCount < 7) {
-                                e.mPokemon.mEntries[e.mPokemonCount].mSpecies = pokemonId;
-                                SetCharacterHandle(&e.mPokemon.mEntries[e.mPokemonCount].mHandle, newPokemon);
-                                e.mPokemon.mEntries[e.mPokemonCount].mHeading = newPokemon->GetHeading();
-                                e.mPokemon.mEntries[e.mPokemonCount].mNotRemovable = 0;
-                                e.mPokemonCount = e.mPokemonCount + 1;
+                            ModeMgr *modeMgr = gModeMgr;
+                            CaptureRequest request = modeMgr->MakeCaptureRequest(GetPosition(), newPokemon);
+                            request.mPartyIndex = mPlayerIndex;
+                            if (request.mPokemonCount < 7) {
+                                request.mPokemon.mEntries[request.mPokemonCount].mSpecies = pokemonId;
+                                SetCharacterHandle(&request.mPokemon.mEntries[request.mPokemonCount].mHandle,
+                                                   newPokemon);
+                                request.mPokemon.mEntries[request.mPokemonCount].mHeading = newPokemon->GetHeading();
+                                request.mPokemon.mEntries[request.mPokemonCount].mNotRemovable = 0;
+                                request.mPokemonCount = request.mPokemonCount + 1;
                             } else {
-                                e.mPokemon.mEntries[0].mSpecies = pokemonId;
-                                SetCharacterHandle(&e.mPokemon.mEntries[0].mHandle, newPokemon);
-                                e.mPokemon.mEntries[0].mHeading = newPokemon->GetHeading();
-                                e.mPokemon.mEntries[0].mNotRemovable = 0;
+                                request.mPokemon.mEntries[0].mSpecies = pokemonId;
+                                SetCharacterHandle(&request.mPokemon.mEntries[0].mHandle, newPokemon);
+                                request.mPokemon.mEntries[0].mHeading = newPokemon->GetHeading();
+                                request.mPokemon.mEntries[0].mNotRemovable = 0;
                             }
-                            gModeMgr->RequestCapture(&e);
+                            gModeMgr->RequestCapture(&request);
                         }
                     }
                 }
@@ -263,20 +264,20 @@ void Yakumono::func_020023b8() {
                 if (spawned != 0) {
                     if (spawnManager != 0) {
                         if ((mCharacterFlags & 4) != 0) {
-                            int r2 = FindSpawnId(spawnManager, this);
-                            if (r2 != -1) {
-                                SetSpawnSlotCharacter(spawnManager, spawned, r2);
+                            int slotIndex = FindSpawnId(spawnManager, this);
+                            if (slotIndex != -1) {
+                                SetSpawnSlotCharacter(spawnManager, spawned, slotIndex);
                             }
                             if (mSpawnCharacterId != 0) {
                                 spawned->mSpawnCharacterId = mSpawnCharacterId;
                             }
                         } else {
-                            int r2 = -1;
+                            int slotIndex = -1;
                             if (mObjectData != 0) {
-                                r2 = mObjectData->mSpawnSlotId;
+                                slotIndex = mObjectData->mSpawnSlotId;
                             }
-                            if (r2 != -1) {
-                                SetSpawnSlotCharacter(spawnManager, spawned, r2);
+                            if (slotIndex != -1) {
+                                SetSpawnSlotCharacter(spawnManager, spawned, slotIndex);
                             }
                         }
                     }
@@ -287,9 +288,9 @@ void Yakumono::func_020023b8() {
                 if (mHelpDoneScriptId != 0) {
                     gModeMgr->SetHelpDoneScript(mPlayerIndex, mHelpDoneScriptId);
                 } else if (gMissionState != 0) {
-                    s32 r2 = FindYakuHelpDoneScriptId(gMissionData, this);
-                    if (r2 != 0) {
-                        gModeMgr->SetHelpDoneScript(mPlayerIndex, r2);
+                    s32 scriptId = FindYakuHelpDoneScriptId(gMissionData, this);
+                    if (scriptId != 0) {
+                        gModeMgr->SetHelpDoneScript(mPlayerIndex, scriptId);
                     }
                 }
             }

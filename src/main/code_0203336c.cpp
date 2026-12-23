@@ -230,10 +230,10 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             if (gMapMgr->mCurrentMap != NULL) {
                 gMapMgr->mCurrentMap->StartHoldOthers(this);
             }
-            const Vec3 &v = GetFocusPosition(this);
-            mTarget.x = v.x;
-            mTarget.y = v.y;
-            mTarget.z = v.z;
+            const Vec3 &targetPoint = GetFocusPosition(this);
+            mTarget.x = targetPoint.x;
+            mTarget.y = targetPoint.y;
+            mTarget.z = targetPoint.z;
             mTargetSet = 1;
             mHeading = GetTargetHeading();
             FaceHeading();
@@ -294,10 +294,10 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             break;
         case 20: {
             mAnim.mStepsPerCall = 2;
-            const Vec3 &v = GetViewSidePoint(this, 1);
-            mTarget.x = v.x;
-            mTarget.y = v.y;
-            mTarget.z = v.z;
+            const Vec3 &targetPoint = GetViewSidePoint(this, 1);
+            mTarget.x = targetPoint.x;
+            mTarget.y = targetPoint.y;
+            mTarget.z = targetPoint.z;
             mTargetSet = 1;
             mHeading = GetTargetHeading();
             FaceHeading();
@@ -334,10 +334,10 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
     switch (mStep) {
         case 0: {
             mAnim.mStepsPerCall = 2;
-            const Vec3 &v = GetFocusPosition(this);
-            mTarget.x = v.x;
-            mTarget.y = v.y;
-            mTarget.z = v.z;
+            const Vec3 &targetPoint = GetFocusPosition(this);
+            mTarget.x = targetPoint.x;
+            mTarget.y = targetPoint.y;
+            mTarget.z = targetPoint.z;
             mHeading = GetTargetHeading();
             FaceHeading();
             if (mMoveKind == 10) {
@@ -396,10 +396,10 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
                 mStep = 23;
             } else {
                 mAnim.mStepsPerCall = 2;
-                const Vec3 &v = GetViewSidePoint(this, 1);
-                mTarget.x = v.x;
-                mTarget.y = v.y;
-                mTarget.z = v.z;
+                const Vec3 &targetPoint = GetViewSidePoint(this, 1);
+                mTarget.x = targetPoint.x;
+                mTarget.y = targetPoint.y;
+                mTarget.z = targetPoint.z;
                 mTargetSet = 1;
                 mHeading = GetTargetHeading();
                 FaceHeading();

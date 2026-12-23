@@ -119,27 +119,27 @@ BOOL Pokemon::TryStartActionState() {
             case 0x3f:
                 if (mState != 0xe) {
                     state = mHeading;
-                    Vec3 *p = GetPosition();
-                    s32 x = p->x;
-                    s32 y = p->y;
-                    s32 z = p->z;
-                    s32 m = GetIdleActionValue() << 9;
-                    s32 t;
-                    s32 u;
+                    Vec3 *position = GetPosition();
+                    s32 x = position->x;
+                    s32 y = position->y;
+                    s32 z = position->z;
+                    s32 distance = GetIdleActionValue() << 9;
+                    s32 angleIndex;
+                    s32 sine;
                     if (state >= 0) {
-                        t = ((state << 16) / 0x6488) & 0xffff;
-                        u = gSinCosTable[(t >> 4) * 2];
+                        angleIndex = ((state << 16) / 0x6488) & 0xffff;
+                        sine = gSinCosTable[(angleIndex >> 4) * 2];
                     } else {
-                        t = ((-state << 16) / 0x6488) & 0xffff;
-                        u = -gSinCosTable[(t >> 4) * 2];
+                        angleIndex = ((-state << 16) / 0x6488) & 0xffff;
+                        sine = -gSinCosTable[(angleIndex >> 4) * 2];
                     }
-                    x += -(m * u) >> 12;
+                    x += -(distance * sine) >> 12;
                     if (state < 0) {
                         state = -state;
                     }
-                    t = ((state << 16) / 0x6488) & 0xffff;
-                    m *= gSinCosTable[(t >> 4) * 2 + 1];
-                    z += -m >> 12;
+                    angleIndex = ((state << 16) / 0x6488) & 0xffff;
+                    distance *= gSinCosTable[(angleIndex >> 4) * 2 + 1];
+                    z += -distance >> 12;
                     mTarget.x = x;
                     mTarget.y = y;
                     mTarget.z = z;

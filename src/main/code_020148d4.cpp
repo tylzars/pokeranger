@@ -200,10 +200,10 @@ void InitSaveData(SaveData *save) {
 }
 
 void GameData::SetupNewGame() {
-    SaveData *t = (SaveData *) ::operator new(0x30d4);
-    InitSaveData(t);
-    ApplySaveData(this, t);
-    ::operator delete(t);
+    SaveData *saveData = (SaveData *) ::operator new(0x30d4);
+    InitSaveData(saveData);
+    ApplySaveData(this, saveData);
+    ::operator delete(saveData);
 }
 
 void ApplySaveData(GameData *game, SaveData *save) {
@@ -1808,13 +1808,13 @@ s32 Party::InsertPlayerMember(PlayerMemberRecord *source, u16 tag, s32 index) {
     mMembers[index].mData.mRecord.mUnk_00B.mStatusValues = source->mStatusValues;
     mMembers[index].mData.mRecord.mUnk_00B.mPosition = source->mPosition;
     {
-        Unk020175a8E e;
-        s32 y;
+        Unk020175a8E playerType;
+        s32 spawnId;
         mMembers[index].mData.mRecord.mUnk_00B.mHeading = source->mHeading;
-        e = (Unk020175a8E) source->mIds.mPlayerType;
-        y = source->mIds.mSpawnId;
-        mMembers[index].mData.mRecord.mUnk_00B.mIds.mPlayerType = e;
-        mMembers[index].mData.mRecord.mUnk_00B.mIds.mSpawnId = y;
+        playerType = (Unk020175a8E) source->mIds.mPlayerType;
+        spawnId = source->mIds.mSpawnId;
+        mMembers[index].mData.mRecord.mUnk_00B.mIds.mPlayerType = playerType;
+        mMembers[index].mData.mRecord.mUnk_00B.mIds.mSpawnId = spawnId;
     }
     mMembers[index].mCharacterId = tag;
     mMemberCount++;
@@ -3432,13 +3432,13 @@ void GameData::SetupForMission(s32 missionId) {
     save->mParty.mSecondRidden = 0;
     save->mParty.mSecondNotRemovable = 0;
     {
-        s32 v = 0;
+        s32 species = 0;
         if (save->mPlayerKind == 0) {
-            v = 0xc1;
+            species = 0xc1;
         } else if (save->mPlayerKind == 1) {
-            v = 0xbf;
+            species = 0xbf;
         }
-        save->mParty.mSecondSpecies = v;
+        save->mParty.mSecondSpecies = species;
     }
     save->mParty.mSecondKind = 1;
     save->mParty.mSecondPokemonFlags = 0;
@@ -3563,45 +3563,45 @@ Party *ConstructParty(Party *party) {
 GameData::GameData() {
     CompressibleFile compressibleFile;
     DataFile dataFile;
-    PlayerRecord *p;
-    Party *q;
+    PlayerRecord *record;
+    Party *parties;
     s32 i;
     s32 j;
     s32 k;
     u32 fileDataSize;
-    void *t;
+    void *fileData;
     mUnk_56e0 = 0;
-    p = mPlayerRecords;
-    p->mPlayerKind = 0;
-    p->mExperience = 0;
-    p->mRank = 1;
-    p->mLevel = 1;
-    p->mReviveCount = 1;
-    p->mHp = 1;
-    p->mUnk_9e6 = 100;
-    p->mLineLengthLimit = 100;
-    p->mReviveMax = 1;
-    p->mHpMax = 1;
-    p->mPokemonMax = 2;
-    p->mName[0] = 0;
+    record = mPlayerRecords;
+    record->mPlayerKind = 0;
+    record->mExperience = 0;
+    record->mRank = 1;
+    record->mLevel = 1;
+    record->mReviveCount = 1;
+    record->mHp = 1;
+    record->mUnk_9e6 = 100;
+    record->mLineLengthLimit = 100;
+    record->mReviveMax = 1;
+    record->mHpMax = 1;
+    record->mPokemonMax = 2;
+    record->mName[0] = 0;
     for (i = 0; i < 0x100; i++) {
-        p->mVariables[i] = 0;
+        record->mVariables[i] = 0;
     }
     for (j = 0; j < 0x7b; j++) {
-        p->mSecondaryVariables[j] = 0;
+        record->mSecondaryVariables[j] = 0;
     }
     for (k = 0; k < 0x25; k++) {
-        p->mTrialClearFlags[k] = 0;
+        record->mTrialClearFlags[k] = 0;
     }
     for (j = 0; j < 0xd6; j++) {
-        p->mZukanStates[j] = ZUKAN_STATE_NONE;
+        record->mZukanStates[j] = ZUKAN_STATE_NONE;
     }
     for (k = 0; k < 0x31; k++) {
-        p->mUnk_70b[k] = 0;
+        record->mUnk_70b[k] = 0;
     }
-    q = mParties;
-    __cxa_vec_ctor(q, 1, 0x1340, (void (*)(void *)) ConstructParty, (void (*)(void *)) DestructParty);
-    InitParty(q, 0);
+    parties = mParties;
+    __cxa_vec_ctor(parties, 1, 0x1340, (void (*)(void *)) ConstructParty, (void (*)(void *)) DestructParty);
+    InitParty(parties, 0);
     InitTuningValues(&mTuningValues);
     gGameData = this;
     mSaveDataLoaded = 0;
@@ -3611,9 +3611,9 @@ GameData::GameData() {
     ReadFileData(&compressibleFile, mGlobalFile, 0);
     DC_FlushRange(mGlobalFile, GetFileDataSize(&compressibleFile));
     fileDataSize = GetFileDataSize(&compressibleFile);
-    t = mGlobalFile;
+    fileData = mGlobalFile;
     ClearDataFile(&dataFile);
-    LoadDataFileData(&dataFile, t, fileDataSize);
+    LoadDataFileData(&dataFile, fileData, fileDataSize);
     mRankTable = FindDataFileEntry(&dataFile, "rankdata");
     mRankMax = *(u16 *) FindDataFileEntry(&dataFile, "rankdatamax");
     mLevelTable = (LevelRow *) FindDataFileEntry(&dataFile, "leveldata");

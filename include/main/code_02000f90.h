@@ -40,7 +40,7 @@ public:
 class Initialize : public Singleton<Initialize> {
 public:
     Initialize();
-    Initialize(InitializeParams *a);
+    Initialize(InitializeParams *params);
     static void operator delete(void *a) {
         ::operator delete(a);
     }

@@ -382,17 +382,17 @@ inline PlayerPad::~PlayerPad() {}
 
 #pragma thumb on
 
-inline Shadow::Shadow(s32 a) {
-    InitShadow(this, a);
+inline Shadow::Shadow(s32 size) {
+    InitShadow(this, size);
 }
 
 static inline s32 func_02012ef4_inline(Map *map) {
-    s32 h = 0;
-    MapParams *n = map->mParams;
-    if (n != NULL && n->mUseRide4 != 0) {
-        h = 1;
+    s32 usesRide4 = 0;
+    MapParams *params = map->mParams;
+    if (params != NULL && params->mUseRide4 != 0) {
+        usesRide4 = 1;
     }
-    return h;
+    return usesRide4;
 }
 
 Player::Player(PlayerMemberRecord *spawn, Map *map)
@@ -401,155 +401,155 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
       mSpawnedOnLadder(0), mUpdateHeld(0), mUpdateHoldTimer(0), mHit(0), mPushedByCharacter(0), mToonShaded(0),
       mInvincible(0), mInvincibleTimerPaused(0), mHitDisabled(0), mInvincibleTimer(0), mNoHitTimer(0), mMotion(0),
       mPrevMotion(0), mOccasionalMotion(0), mOccasionalMotionTimer(0) {
-    Player *a = this;
-    Vec3 v;
+    Player *self = this;
+    Vec3 scale;
     s32 characterIndex;
     s32 rideKind;
     s32 i;
-    u32 d;
-    u32 k;
-    a->mExtraBillboard = NULL;
-    a->mColorBlend = 0;
-    a->mStateHeld = 0;
-    a->mLadderEndPos.x = a->mLadderEndPos.y = a->mLadderEndPos.z = 0;
-    a->mLadderCameraOffset.x = a->mLadderCameraOffset.y = a->mLadderCameraOffset.z = 0;
-    a->mRideKind = 0;
-    a->mRideHandle.mCharacter = NULL;
-    a->mRideDataFile = NULL;
-    a->mSurfaceEffect.mEmitter = 0;
-    a->mSurfaceEffect.mUnk_04 = 0;
-    a->mCameraLookAtSet = 0;
+    u32 halfWidth;
+    u32 halfHeight;
+    self->mExtraBillboard = NULL;
+    self->mColorBlend = 0;
+    self->mStateHeld = 0;
+    self->mLadderEndPos.x = self->mLadderEndPos.y = self->mLadderEndPos.z = 0;
+    self->mLadderCameraOffset.x = self->mLadderCameraOffset.y = self->mLadderCameraOffset.z = 0;
+    self->mRideKind = 0;
+    self->mRideHandle.mCharacter = NULL;
+    self->mRideDataFile = NULL;
+    self->mSurfaceEffect.mEmitter = 0;
+    self->mSurfaceEffect.mUnk_04 = 0;
+    self->mCameraLookAtSet = 0;
     if (map != NULL) {
-        CharacterList *g = &map->mCharacterList;
-        if (a->mListHead != NULL) {
-            if (a->mPrevCharacter != NULL) {
-                a->mPrevCharacter->mNextCharacter = a->mNextCharacter;
+        CharacterList *characterList = &map->mCharacterList;
+        if (self->mListHead != NULL) {
+            if (self->mPrevCharacter != NULL) {
+                self->mPrevCharacter->mNextCharacter = self->mNextCharacter;
             }
-            if (a->mNextCharacter != NULL) {
-                a->mNextCharacter->mPrevCharacter = a->mPrevCharacter;
+            if (self->mNextCharacter != NULL) {
+                self->mNextCharacter->mPrevCharacter = self->mPrevCharacter;
             }
-            if (a->mListHead->mFirst == a) {
-                a->mListHead->mFirst = a->mNextCharacter;
+            if (self->mListHead->mFirst == self) {
+                self->mListHead->mFirst = self->mNextCharacter;
             }
-            a->mListHead = NULL;
+            self->mListHead = NULL;
         }
-        a->mNextCharacter = g->mFirst;
-        a->mPrevCharacter = NULL;
-        if (g->mFirst != NULL) {
-            g->mFirst->mPrevCharacter = a;
+        self->mNextCharacter = characterList->mFirst;
+        self->mPrevCharacter = NULL;
+        if (characterList->mFirst != NULL) {
+            characterList->mFirst->mPrevCharacter = self;
         }
-        g->mFirst = a;
-        a->mListHead = g;
+        characterList->mFirst = self;
+        self->mListHead = characterList;
     }
     if (spawn != NULL) {
-        a->mPlayerParams = gPlayerData->mPlayerParams;
-        a->mKind = spawn->mPlayerKind;
-        a->mStatusValues.mSleepStatus = spawn->mStatusValues.mValues[0];
-        a->mStatusValues.mConditionFlag20Status = spawn->mStatusValues.mValues[1];
-        a->mStatusValues.mConditionFlag80Status = spawn->mStatusValues.mValues[2];
-        a->mStatusValues.mCondition4Timer = spawn->mStatusValues.mValues[3];
-        a->mStatusValues.mSlowTimer = spawn->mStatusValues.mValues[4];
-        a->mStatusValues.mStatusFlags = spawn->mStatusValues.mValues[5];
+        self->mPlayerParams = gPlayerData->mPlayerParams;
+        self->mKind = spawn->mPlayerKind;
+        self->mStatusValues.mSleepStatus = spawn->mStatusValues.mValues[0];
+        self->mStatusValues.mConditionFlag20Status = spawn->mStatusValues.mValues[1];
+        self->mStatusValues.mConditionFlag80Status = spawn->mStatusValues.mValues[2];
+        self->mStatusValues.mCondition4Timer = spawn->mStatusValues.mValues[3];
+        self->mStatusValues.mSlowTimer = spawn->mStatusValues.mValues[4];
+        self->mStatusValues.mStatusFlags = spawn->mStatusValues.mValues[5];
         characterIndex = 0;
         rideKind = spawn->mRideKind;
         if (rideKind == 4) {
             rideKind = characterIndex;
         }
-        if (a->mKind == 1) {
-            a->mPlayerIdOrData = *(NpcParams **) &spawn->mIds;
-            a->mPartyIndex = (signed char) spawn->mPlayerIndex;
-            a->mUnk_55aB = 0;
+        if (self->mKind == 1) {
+            self->mPlayerIdOrData = *(NpcParams **) &spawn->mIds;
+            self->mPartyIndex = (signed char) spawn->mPlayerIndex;
+            self->mUnk_55aB = 0;
             if (map != NULL && func_02012ef4_inline(map)) {
-                a->SetupRide(4, FALSE);
-                if (a->GetPlayerKind() == 0) {
+                self->SetupRide(4, FALSE);
+                if (self->GetPlayerKind() == 0) {
                     characterIndex = 45;
-                } else if (a->GetPlayerKind() == 1) {
+                } else if (self->GetPlayerKind() == 1) {
                     characterIndex = 46;
                 } else {
                     characterIndex = 45;
                 }
             } else {
                 if (spawn->mRideKind == 4) {
-                    ClearPartyRide(&gGameData->mParties[a->mPartyIndex]);
+                    ClearPartyRide(&gGameData->mParties[self->mPartyIndex]);
                 }
                 for (i = 0; i < 3; i++) {
-                    if ((s32) a->mPlayerIdOrData == gPlayerIdCharacters[i].mPlayerId) {
+                    if ((s32) self->mPlayerIdOrData == gPlayerIdCharacters[i].mPlayerId) {
                         characterIndex = gPlayerIdCharacters[i].mCharacterIndex;
                         break;
                     }
                 }
             }
-            a->mPlayerPad.mPlayerIndex = spawn->mPlayerIndex;
-            a->mCharacterFlags |= 0x10000;
-            a->mCharacterFlags |= 0x20000;
-        } else if (a->mKind == 2) {
+            self->mPlayerPad.mPlayerIndex = spawn->mPlayerIndex;
+            self->mCharacterFlags |= 0x10000;
+            self->mCharacterFlags |= 0x20000;
+        } else if (self->mKind == 2) {
             if (gMissionData != NULL) {
-                a->mCharacterId = spawn->mIds.mPlayerIdOrDataIndex;
-                a->mCharacterIndex = spawn->mIds.mCharacterIndex;
-                a->mPartyIndex = spawn->mPlayerIndex;
-                NpcParams *m = NULL;
+                self->mCharacterId = spawn->mIds.mPlayerIdOrDataIndex;
+                self->mCharacterIndex = spawn->mIds.mCharacterIndex;
+                self->mPartyIndex = spawn->mPlayerIndex;
+                NpcParams *npcParams = NULL;
                 if (spawn->mIds.mPlayerIdOrDataIndex != -1) {
-                    MissionDataView *t = gMissionData->mLoadedData;
-                    if (t != NULL) {
-                        m = &t->mNpcParams[spawn->mIds.mPlayerIdOrDataIndex];
+                    MissionDataView *loadedData = gMissionData->mLoadedData;
+                    if (loadedData != NULL) {
+                        npcParams = &loadedData->mNpcParams[spawn->mIds.mPlayerIdOrDataIndex];
                     }
                 }
-                a->mPlayerIdOrData = m;
-                a->mRecallTimer = MEMBER_RECALL_DELAY_FRAMES;
-                a->mPassingWalls = 0;
-                a->mBlockedFrames = 0;
-                a->mWallPassTimer = 0;
-                if (a->mPlayerIdOrData != NULL) {
-                    a->mPaletteRow = a->mPlayerIdOrData->mPaletteRow;
+                self->mPlayerIdOrData = npcParams;
+                self->mRecallTimer = MEMBER_RECALL_DELAY_FRAMES;
+                self->mPassingWalls = 0;
+                self->mBlockedFrames = 0;
+                self->mWallPassTimer = 0;
+                if (self->mPlayerIdOrData != NULL) {
+                    self->mPaletteRow = self->mPlayerIdOrData->mPaletteRow;
                 }
-                a->mSpawnId = spawn->mIds.mSpawnId;
+                self->mSpawnId = spawn->mIds.mSpawnId;
                 if (spawn->mIds.mSpawnId >= 0x1000) {
-                    s32 k = spawn->mIds.mSpawnId - 0x1000;
-                    s32 n = 0;
-                    MissionDataView *t = gMissionData->mLoadedData;
-                    CharacterSpawn *q = (t != 0) ? t->mNpcList : NULL;
-                    if (q != NULL) {
-                        if (q->mX != 0 && q->mZ != 0) {
-                            n = q[k].mScriptId;
+                    s32 npcIndex = spawn->mIds.mSpawnId - 0x1000;
+                    s32 scriptId = 0;
+                    MissionDataView *loadedData = gMissionData->mLoadedData;
+                    CharacterSpawn *npcList = (loadedData != 0) ? loadedData->mNpcList : NULL;
+                    if (npcList != NULL) {
+                        if (npcList->mX != 0 && npcList->mZ != 0) {
+                            scriptId = npcList[npcIndex].mScriptId;
                         } else {
-                            n = ((PlayerSpawn *) q)[k].mScriptId;
+                            scriptId = ((PlayerSpawn *) npcList)[npcIndex].mScriptId;
                         }
                     }
-                    if (n != 0) {
-                        SetCharacterScript(gCharacterMgr, a, n);
+                    if (scriptId != 0) {
+                        SetCharacterScript(gCharacterMgr, self, scriptId);
                     }
                 }
-                a->mWalkDecel = 0x58e;
-                a->mRunDecel = 0x58e;
-                if (a->mPlayerIdOrData != NULL) {
-                    characterIndex = a->mPlayerIdOrData->mCharacterIndex;
+                self->mWalkDecel = 0x58e;
+                self->mRunDecel = 0x58e;
+                if (self->mPlayerIdOrData != NULL) {
+                    characterIndex = self->mPlayerIdOrData->mCharacterIndex;
                 } else {
-                    characterIndex = a->mCharacterIndex;
+                    characterIndex = self->mCharacterIndex;
                 }
             } else {
                 characterIndex = 0;
-                a->mCharacterId = -1;
-                a->mPlayerIdOrData = NULL;
+                self->mCharacterId = -1;
+                self->mPlayerIdOrData = NULL;
             }
         }
-        a->mCharacterData = gPlayerData->mCharacterTable + characterIndex;
-        if (a->mCharacterData->mDrawsPartsReversed != 0) {
-            a->mDrawFlags |= 4;
+        self->mCharacterData = gPlayerData->mCharacterTable + characterIndex;
+        if (self->mCharacterData->mDrawsPartsReversed != 0) {
+            self->mDrawFlags |= 4;
         } else {
-            a->mDrawFlags &= ~4;
+            self->mDrawFlags &= ~4;
         }
-        if (a->mCharacterData->mDirectionModeIndex == 0) {
-            a->mFacingMode = 1;
-        } else if (a->mCharacterData->mDirectionModeIndex == 1) {
-            a->mFacingMode = 3;
-        } else if (a->mCharacterData->mDirectionModeIndex == 2) {
-            a->mFacingMode = 4;
-        } else if (a->mCharacterData->mDirectionModeIndex == 3) {
-            a->mFacingMode = 2;
-        } else if (a->mCharacterData->mDirectionModeIndex == 4) {
-            a->mFacingMode = 2;
+        if (self->mCharacterData->mDirectionModeIndex == 0) {
+            self->mFacingMode = 1;
+        } else if (self->mCharacterData->mDirectionModeIndex == 1) {
+            self->mFacingMode = 3;
+        } else if (self->mCharacterData->mDirectionModeIndex == 2) {
+            self->mFacingMode = 4;
+        } else if (self->mCharacterData->mDirectionModeIndex == 3) {
+            self->mFacingMode = 2;
+        } else if (self->mCharacterData->mDirectionModeIndex == 4) {
+            self->mFacingMode = 2;
         }
-        const char *path = a->mCharacterData->mPath;
+        const char *path = self->mCharacterData->mPath;
         if (map != NULL && map->mMapId != 45 && map->mMapId != 100 && map->mMapId != 127 && map->mMapId != 0x102 &&
             map->mMapId != 0x103 && map->mMapId != 0x109 && map->mMapId != 37 && map->mMapId != 203) {
             if (characterIndex == 0) {
@@ -558,103 +558,103 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
                 path = "player/heroine_noride";
             }
         }
-        LoadBillboardObjDescs((CachedDataFileRef *) &a->mDataFileRef, this, path, gPlayerObjDescNames, 31, a->mObjDescs,
-                              1);
-        Billboard *z = this;
-        ResetBillboardAnimator(&a->mAnimator);
-        a->mAnimator.mBillboard = z;
-        a->mAnimator.mDataTable = a->mObjDescs;
-        SetVec(&v, 0x10000, 0x10000, 0x1000);
-        a->mScale.x = v.x;
-        a->mScale.y = v.y;
-        a->mScale.z = v.z;
-        SetZSortPolygonAttr(*a, 0, 0, 3, 21, 30, 0);
+        LoadBillboardObjDescs((CachedDataFileRef *) &self->mDataFileRef, this, path, gPlayerObjDescNames, 31,
+                              self->mObjDescs, 1);
+        Billboard *billboard = this;
+        ResetBillboardAnimator(&self->mAnimator);
+        self->mAnimator.mBillboard = billboard;
+        self->mAnimator.mDataTable = self->mObjDescs;
+        SetVec(&scale, 0x10000, 0x10000, 0x1000);
+        self->mScale.x = scale.x;
+        self->mScale.y = scale.y;
+        self->mScale.z = scale.z;
+        SetZSortPolygonAttr(*self, 0, 0, 3, 21, 30, 0);
         if (rideKind != 0) {
-            a->SetupRide(rideKind, FALSE);
+            self->SetupRide(rideKind, FALSE);
         }
-        a->mCharacterFlags |= 0x10;
-        TPTarget &base = *a;
-        base.func_v2(a);
-        a->mTouchPriority = 4;
-        if (a->mKind == 1) {
-            SetTouchListed(*a, 0);
-            a->mTouchFlags &= ~2;
-        } else if (a->mCharacterData->mTouchShapeKind == 0) {
-            SetTouchListed(*a, 0);
-            a->mTouchFlags &= ~2;
-        } else if (a->mCharacterData->mTouchShapeKind == 1) {
-            SetTouchListed(*a, 1);
-            a->mTouchFlags |= 2;
-            d = (u32) a->mCharacterData->mTouchWidth >> 1;
-            a->mTouchShape = 0;
-            a->mUnk_24_w = d;
-        } else if (a->mCharacterData->mTouchShapeKind == 2) {
-            SetTouchListed(*a, 1);
-            a->mTouchFlags |= 2;
-            k = (u32) a->mCharacterData->mTouchHeight >> 1;
-            d = (u32) a->mCharacterData->mTouchWidth >> 1;
-            a->mTouchShape = 1;
-            a->mTouchExtentX = d;
-            a->mTouchExtentY = k;
+        self->mCharacterFlags |= 0x10;
+        TPTarget &base = *self;
+        base.func_v2(self);
+        self->mTouchPriority = 4;
+        if (self->mKind == 1) {
+            SetTouchListed(*self, 0);
+            self->mTouchFlags &= ~2;
+        } else if (self->mCharacterData->mTouchShapeKind == 0) {
+            SetTouchListed(*self, 0);
+            self->mTouchFlags &= ~2;
+        } else if (self->mCharacterData->mTouchShapeKind == 1) {
+            SetTouchListed(*self, 1);
+            self->mTouchFlags |= 2;
+            halfWidth = (u32) self->mCharacterData->mTouchWidth >> 1;
+            self->mTouchShape = 0;
+            self->mUnk_24_w = halfWidth;
+        } else if (self->mCharacterData->mTouchShapeKind == 2) {
+            SetTouchListed(*self, 1);
+            self->mTouchFlags |= 2;
+            halfHeight = (u32) self->mCharacterData->mTouchHeight >> 1;
+            halfWidth = (u32) self->mCharacterData->mTouchWidth >> 1;
+            self->mTouchShape = 1;
+            self->mTouchExtentX = halfWidth;
+            self->mTouchExtentY = halfHeight;
         }
-        a->mPushGravity = 0;
-        a->mVerticalVelocity = 0;
-        a->ClearVelocity();
-        a->mPushVelocityX = a->mPushVelocityY = a->mPushVelocityZ = 0;
-        a->mDrawOffsetX = a->mDrawOffsetY = a->mDrawOffsetZ = 0;
-        SetCharacterHeading(a, spawn->mHeading);
-        Vec3 w = spawn->mPosition.mVec;
-        a->SetPosition(&w);
-        a->mPrevPos.x = w.x;
-        a->mPrevPos.y = w.y;
-        a->mPrevPos.z = w.z;
-        SetBillboardPosition(*a, w);
-        a->mCharacterSpeed = 0;
-        a->mTurnPerFrame = a->mBaseTurnPerFrame;
-        Vec3 x;
-        SetVec(&x, 0, 0, -(a->mCharacterData->mBodyOffsetZ << 9));
-        a->mBodyOffsetX = x.x;
-        a->mBodyOffsetY = x.y;
-        a->mBodyOffsetZ = x.z;
-        a->SetupBodyRadius();
-        if (a->mKind == 1) {
-            a->mKindBits = 1;
-            a->mFlags |= COLLISION_FLAG_ENABLED;
+        self->mPushGravity = 0;
+        self->mVerticalVelocity = 0;
+        self->ClearVelocity();
+        self->mPushVelocityX = self->mPushVelocityY = self->mPushVelocityZ = 0;
+        self->mDrawOffsetX = self->mDrawOffsetY = self->mDrawOffsetZ = 0;
+        SetCharacterHeading(self, spawn->mHeading);
+        Vec3 position = spawn->mPosition.mVec;
+        self->SetPosition(&position);
+        self->mPrevPos.x = position.x;
+        self->mPrevPos.y = position.y;
+        self->mPrevPos.z = position.z;
+        SetBillboardPosition(*self, position);
+        self->mCharacterSpeed = 0;
+        self->mTurnPerFrame = self->mBaseTurnPerFrame;
+        Vec3 bodyOffset;
+        SetVec(&bodyOffset, 0, 0, -(self->mCharacterData->mBodyOffsetZ << 9));
+        self->mBodyOffsetX = bodyOffset.x;
+        self->mBodyOffsetY = bodyOffset.y;
+        self->mBodyOffsetZ = bodyOffset.z;
+        self->SetupBodyRadius();
+        if (self->mKind == 1) {
+            self->mKindBits = 1;
+            self->mFlags |= COLLISION_FLAG_ENABLED;
         } else {
-            a->mKindBits = 2;
-            a->mFlags &= ~COLLISION_FLAG_ENABLED;
+            self->mKindBits = 2;
+            self->mFlags &= ~COLLISION_FLAG_ENABLED;
         }
-        a->mCollisionPush.x = a->mCollisionPush.y = a->mCollisionPush.z = 0;
-        a->SetupProbeRadius();
-        a->mMoveSpeed = 0;
-        a->mMoveSpeedEasing = 0;
-        if (a->mKind == 2) {
-            a->mCollisionMask.mCollision |= 0x40;
+        self->mCollisionPush.x = self->mCollisionPush.y = self->mCollisionPush.z = 0;
+        self->SetupProbeRadius();
+        self->mMoveSpeed = 0;
+        self->mMoveSpeedEasing = 0;
+        if (self->mKind == 2) {
+            self->mCollisionMask.mCollision |= 0x40;
         }
-        SetShadowSize(&a->mShadow, a->mCharacterData->mShadowSize << 9);
-        a->SetupMoveParams();
-        a->EnterRestState();
-        if (a->mStatusValues.mSlowTimer != 0) {
-            SetCondition8EffectHold(a, 1);
+        SetShadowSize(&self->mShadow, self->mCharacterData->mShadowSize << 9);
+        self->SetupMoveParams();
+        self->EnterRestState();
+        if (self->mStatusValues.mSlowTimer != 0) {
+            SetCondition8EffectHold(self, 1);
         }
-        if (a->mStatusValues.mConditionFlag20Status != 0) {
-            a->SetConditionFlag20(1);
+        if (self->mStatusValues.mConditionFlag20Status != 0) {
+            self->SetConditionFlag20(1);
         }
-        if (a->mStatusValues.mConditionFlag80Status != 0) {
-            a->SetConditionFlag80(1);
+        if (self->mStatusValues.mConditionFlag80Status != 0) {
+            self->SetConditionFlag80(1);
         }
-        if (a->mStatusValues.mCondition4Timer != 0) {
-            SetCondition4Effect(a, 1);
-            a->SetRandomInputRotation();
+        if (self->mStatusValues.mCondition4Timer != 0) {
+            SetCondition4Effect(self, 1);
+            self->SetRandomInputRotation();
         }
-        if ((a->mStatusValues.mStatusFlags & 1) > 0) {
-            a->StartHover(0);
+        if ((self->mStatusValues.mStatusFlags & 1) > 0) {
+            self->StartHover(0);
         }
-        if (a->mKind == 2) {
-            a->mCharacterFlags |= 0x80000;
+        if (self->mKind == 2) {
+            self->mCharacterFlags |= 0x80000;
         }
-        a->mSpawnedOnLadder = (GetProbeNonFlowCollisionAt(*a, a->GetPosition()) & 0x90) ? 1 : 0;
-        a->UpdateAnim();
+        self->mSpawnedOnLadder = (GetProbeNonFlowCollisionAt(*self, self->GetPosition()) & 0x90) ? 1 : 0;
+        self->UpdateAnim();
     }
 }
 
@@ -870,7 +870,7 @@ void Player::ResetOccasionalMotionTimer(s32 motion) {
 }
 
 void Player::UpdateOccasionalMotion() {
-    s32 b;
+    s32 occasionalMotion;
     if (mOccasionalMotion != 0) {
         if (IsAnimEnding(&mAnim, mData) != 0) {
             ApplyMotion(mMotion);
@@ -880,9 +880,9 @@ void Player::UpdateOccasionalMotion() {
         if (IsOccasionalMotionAllowed() != 0) {
             mOccasionalMotionTimer = mOccasionalMotionTimer - 1;
             if (mOccasionalMotionTimer == 0) {
-                b = GetOccasionalMotion(mMotion);
-                if (ApplyMotion(b) != 0) {
-                    mOccasionalMotion = b;
+                occasionalMotion = GetOccasionalMotion(mMotion);
+                if (ApplyMotion(occasionalMotion) != 0) {
+                    mOccasionalMotion = occasionalMotion;
                 }
             }
         }
@@ -927,60 +927,60 @@ void Player::SetupRiseOffset() {
 }
 
 BOOL Player::SetupFallPastCells() {
-    Vec3 v = *GetPosition();
-    Vec3 w;
-    Vec3 q;
-    Vec3 r;
-    MapColl s;
+    Vec3 startPosition = *GetPosition();
+    Vec3 unusedOffset;
+    Vec3 landingSpot;
+    Vec3 probeSpot;
+    MapColl probe;
     s32 i;
     s32 j;
-    SetVec(&w, 0, 0, 0x400);
-    Vec3 *p = GetPosition();
-    q.x = p->x;
-    q.y = p->y;
-    q.z = p->z;
-    r.z = q.z;
-    r.x = q.x;
-    r.y = q.y;
-    r.z = q.z + 0x1000;
+    SetVec(&unusedOffset, 0, 0, 0x400);
+    Vec3 *position = GetPosition();
+    landingSpot.x = position->x;
+    landingSpot.y = position->y;
+    landingSpot.z = position->z;
+    probeSpot.z = landingSpot.z;
+    probeSpot.x = landingSpot.x;
+    probeSpot.y = landingSpot.y;
+    probeSpot.z = landingSpot.z + 0x1000;
     for (i = 0; i < 72; i++) {
-        if (GetProbeNonFlowCollisionBitsAt(*this, &r, 246) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &probeSpot, 246) == 0) {
             break;
         }
-        CopyVec(&q, &r);
-        r.z = r.z + 0x1000;
+        CopyVec(&landingSpot, &probeSpot);
+        probeSpot.z = probeSpot.z + 0x1000;
     }
     if (i == 72) {
-        mLandingPos.x = v.x;
-        mLandingPos.y = v.y;
-        mLandingPos.z = v.z;
+        mLandingPos.x = startPosition.x;
+        mLandingPos.y = startPosition.y;
+        mLandingPos.z = startPosition.z;
         return FALSE;
     }
-    s = *this;
-    s.mUnroundedRadius = s.mUnroundedRadius + 0x400;
-    s.mRadius = AdjustProbeRadius(s, s.mUnroundedRadius);
-    s.mCollisionMask.mCollision = 246;
+    probe = *this;
+    probe.mUnroundedRadius = probe.mUnroundedRadius + 0x400;
+    probe.mRadius = AdjustProbeRadius(probe, probe.mUnroundedRadius);
+    probe.mCollisionMask.mCollision = 246;
     for (j = 0; j < 20; j++) {
-        if (IsProbeAreaFree(s, &q) != 0) {
+        if (IsProbeAreaFree(probe, &landingSpot) != 0) {
             break;
         }
-        q.z = q.z + 0x200;
+        landingSpot.z = landingSpot.z + 0x200;
     }
-    mLandingPos.x = q.x;
-    mLandingPos.y = q.y;
-    mLandingPos.z = q.z;
-    q.y = v.y + (mLandingPos.z - v.z);
-    mPos.x = q.x;
-    mPos.y = q.y;
-    mPos.z = q.z;
+    mLandingPos.x = landingSpot.x;
+    mLandingPos.y = landingSpot.y;
+    mLandingPos.z = landingSpot.z;
+    landingSpot.y = startPosition.y + (mLandingPos.z - startPosition.z);
+    mPos.x = landingSpot.x;
+    mPos.y = landingSpot.y;
+    mPos.z = landingSpot.z;
     mJumpGravity = (mPlayerParams->mKnockbackGravity << 9) / 3600;
     return TRUE;
 }
 
 BOOL Player::StartFallPastCells() {
-    s32 r = SetupFallPastCells();
+    s32 isSetUp = SetupFallPastCells();
     SetCharacterTurnEnabled(this, 0);
-    return r;
+    return isSetUp;
 }
 
 BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
@@ -989,10 +989,10 @@ BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     s32 stepZ = (cellsZ << 12) / 2;
     Vec3 step;
     SetVec(&step, stepX, 0, stepZ);
-    Vec3 *p = GetPosition();
-    mJumpStartX = p->x;
-    mJumpStartY = p->y;
-    mJumpStartZ = p->z;
+    Vec3 *position = GetPosition();
+    mJumpStartX = position->x;
+    mJumpStartY = position->y;
+    mJumpStartZ = position->z;
     Vec3 target;
     Vec3 spot;
     target.x = mJumpStartX;
@@ -1032,32 +1032,32 @@ BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
 }
 
 BOOL Player::SetupJumpDown() {
-    Vec3 v0;
-    SetVec(&v0, 0, 0, 0x800);
-    Vec3 v1 = *GetPosition();
-    Vec3 v2;
-    Vec3 v3;
-    v2 = v1;
-    v2.z += 0x1000;
-    v3.x = v3.y = v3.z = 0;
+    Vec3 step;
+    SetVec(&step, 0, 0, 0x800);
+    Vec3 startPosition = *GetPosition();
+    Vec3 target;
+    Vec3 spot;
+    target = startPosition;
+    target.z += 0x1000;
+    spot.x = spot.y = spot.z = 0;
     s32 i;
     for (i = 0; i < 72; i++) {
-        CopyVec(&v3, &v2);
-        if (IsProbeAreaFree(*this, &v3) != 0) {
+        CopyVec(&spot, &target);
+        if (IsProbeAreaFree(*this, &spot) != 0) {
             break;
         }
-        AddToVec(&v2, v0);
+        AddToVec(&target, step);
     }
     if (i == 72) {
         return FALSE;
     }
-    mLandingPos.x = v3.x;
-    mLandingPos.y = v3.y;
-    mLandingPos.z = v3.z;
-    v3.y = mLandingPos.z - v1.z;
-    mPos.x = v3.x;
-    mPos.y = v3.y;
-    mPos.z = v3.z;
+    mLandingPos.x = spot.x;
+    mLandingPos.y = spot.y;
+    mLandingPos.z = spot.z;
+    spot.y = mLandingPos.z - startPosition.z;
+    mPos.x = spot.x;
+    mPos.y = spot.y;
+    mPos.z = spot.z;
     mJumpRiseSpeed = 0;
     mJumpGravity = (mPlayerParams->mGravity << 9) / 3600;
     mJumpHeight = 0;
@@ -1066,10 +1066,10 @@ BOOL Player::SetupJumpDown() {
 }
 
 BOOL Player::SetupJumpTo(Vec3 *goal) {
-    Vec3 *p = GetPosition();
-    mJumpStartX = p->x;
-    mJumpStartY = p->y;
-    mJumpStartZ = p->z;
+    Vec3 *position = GetPosition();
+    mJumpStartX = position->x;
+    mJumpStartY = position->y;
+    mJumpStartZ = position->z;
     mLandingPos.x = goal->x;
     mLandingPos.y = goal->y;
     mLandingPos.z = goal->z;
@@ -1090,11 +1090,11 @@ BOOL Player::UpdateJump() {
         Vec3 flatPosition;
         Vec3 remaining;
         Vec3 start;
-        Vec3 v10;
-        Vec3 v11;
-        Vec3 v14;
-        Vec3 v13;
-        Vec3 v12;
+        Vec3 goalCopy;
+        Vec3 positionCopy;
+        Vec3 velocityCopy;
+        Vec3 directionCopy;
+        Vec3 direction;
         toGoal.x = mLandingPos.x;
         toGoal.y = mLandingPos.y;
         toGoal.z = mLandingPos.z;
@@ -1108,12 +1108,12 @@ BOOL Player::UpdateJump() {
         *(Unk02040480A *) &flatPosition = *(Unk02040480A *) GetPosition();
         flatPosition.y = 0;
         remaining.x = remaining.y = remaining.z = 0;
-        v10.x = mLandingPos.x;
-        v10.y = mLandingPos.y;
-        v10.z = mLandingPos.z;
-        CopyVec(&remaining, &v10);
-        v11 = flatPosition;
-        SubtractFromVec(&remaining, v11);
+        goalCopy.x = mLandingPos.x;
+        goalCopy.y = mLandingPos.y;
+        goalCopy.z = mLandingPos.z;
+        CopyVec(&remaining, &goalCopy);
+        positionCopy = flatPosition;
+        SubtractFromVec(&remaining, positionCopy);
         speed = DivideFixed(VEC_Mag(&remaining), mJumpFrameCount - (mStateFrames << 12));
         angle = GetHeading();
         s32 sine;
@@ -1122,15 +1122,15 @@ BOOL Player::UpdateJump() {
         } else {
             sine = -gSinCosTable[(((-angle << 16) / 0x6488) & 0xffff) >> 4 << 1];
         }
-        v12.x = -sine;
-        v12.y = 0;
+        direction.x = -sine;
+        direction.y = 0;
         if (angle < 0) {
             angle = -angle;
         }
-        v12.z = -gSinCosTable[((((angle << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
-        *(Unk02040480A *) &v13 = *(Unk02040480A *) &v12;
-        v14 = v13;
-        CopyVec(&mVelocity, &v14);
+        direction.z = -gSinCosTable[((((angle << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
+        *(Unk02040480A *) &directionCopy = *(Unk02040480A *) &direction;
+        velocityCopy = directionCopy;
+        CopyVec(&mVelocity, &velocityCopy);
         ScaleVec(&mVelocity, speed);
         mJumpRiseSpeed = mJumpRiseSpeed - mJumpGravity;
         mJumpHeight = mJumpHeight + mJumpRiseSpeed;
@@ -1146,96 +1146,96 @@ BOOL Player::UpdateJump() {
 }
 
 BOOL Player::SetupFall() {
-    Vec3 v0;
-    Vec3 v1;
-    Vec3 v2;
-    Vec3 v3;
-    Vec3 *p = GetPosition();
-    Vec3 *b;
-    v0.x = p->x;
-    v0.y = p->y;
-    v0.z = p->z;
-    v1.x = v0.x;
-    v1.y = v0.y;
-    v1.z = v0.z;
+    Vec3 position;
+    Vec3 leftEdge;
+    Vec3 rightEdge;
+    Vec3 checkSpot;
+    Vec3 *current = GetPosition();
+    Vec3 *top;
+    position.x = current->x;
+    position.y = current->y;
+    position.z = current->z;
+    leftEdge.x = position.x;
+    leftEdge.y = position.y;
+    leftEdge.z = position.z;
     s32 i;
     for (i = 1; i < 8; i++) {
-        v1.x -= 0x600;
-        if (GetProbeNonFlowCollisionBitsAt(*this, &v1, 64) == 0) {
-            v1.x += 0x600;
+        leftEdge.x -= 0x600;
+        if (GetProbeNonFlowCollisionBitsAt(*this, &leftEdge, 64) == 0) {
+            leftEdge.x += 0x600;
             break;
         }
     }
 
-    v2.x = v0.x;
-    v2.y = v0.y;
-    v2.z = v0.z;
+    rightEdge.x = position.x;
+    rightEdge.y = position.y;
+    rightEdge.z = position.z;
     for (i = 1; i < 8; i++) {
-        v2.x += 0x600;
-        if (GetProbeNonFlowCollisionBitsAt(*this, &v2, 64) == 0) {
-            v2.x -= 0x600;
+        rightEdge.x += 0x600;
+        if (GetProbeNonFlowCollisionBitsAt(*this, &rightEdge, 64) == 0) {
+            rightEdge.x -= 0x600;
             break;
         }
     }
 
-    v0.x = v1.x + v2.x >> 1;
-    v3.x = v0.x;
-    v3.y = v0.y;
-    v3.z = v0.z;
-    s32 f = 1;
+    position.x = leftEdge.x + rightEdge.x >> 1;
+    checkSpot.x = position.x;
+    checkSpot.y = position.y;
+    checkSpot.z = position.z;
+    s32 continuesDown = 1;
     for (i = 1; i < 3; i++) {
-        v3.z += 0x1000;
-        if (GetProbeNonFlowCollisionBitsAt(*this, &v3, 64) == 0) {
-            f = 0;
+        checkSpot.z += 0x1000;
+        if (GetProbeNonFlowCollisionBitsAt(*this, &checkSpot, 64) == 0) {
+            continuesDown = 0;
             break;
         }
     }
 
-    s32 g = v0.z & -0x1000;
-    v0.z = g;
-    Vec3 v4 = v0;
-    if (f != 0) {
-        Vec3 v5;
-        Vec3 v6;
-        Vec3 v7;
-        v5.x = v0.x;
-        v5.y = v0.y;
-        v5.z = g;
+    s32 alignedZ = position.z & -0x1000;
+    position.z = alignedZ;
+    Vec3 topSpot = position;
+    if (continuesDown != 0) {
+        Vec3 endSpot;
+        Vec3 rightSpot;
+        Vec3 leftSpot;
+        endSpot.x = position.x;
+        endSpot.y = position.y;
+        endSpot.z = alignedZ;
         for (i = 0; i < 24; i++) {
-            v5.z += 0x1000;
-            v6.x = v5.x;
-            v6.y = v5.y;
-            v6.z = v5.z;
-            v6.x += 0x1000;
-            v7.x = v5.x;
-            v7.y = v5.y;
-            v7.z = v5.z;
-            v7.x -= 0x1000;
-            if (GetProbeNonFlowCollisionBitsAt(*this, &v5, 64) == 0 ||
-                GetProbeNonFlowCollisionBitsAt(*this, &v6, 64) == 0 ||
-                GetProbeNonFlowCollisionBitsAt(*this, &v7, 64) == 0) {
-                v5.z -= 0x1000;
+            endSpot.z += 0x1000;
+            rightSpot.x = endSpot.x;
+            rightSpot.y = endSpot.y;
+            rightSpot.z = endSpot.z;
+            rightSpot.x += 0x1000;
+            leftSpot.x = endSpot.x;
+            leftSpot.y = endSpot.y;
+            leftSpot.z = endSpot.z;
+            leftSpot.x -= 0x1000;
+            if (GetProbeNonFlowCollisionBitsAt(*this, &endSpot, 64) == 0 ||
+                GetProbeNonFlowCollisionBitsAt(*this, &rightSpot, 64) == 0 ||
+                GetProbeNonFlowCollisionBitsAt(*this, &leftSpot, 64) == 0) {
+                endSpot.z -= 0x1000;
             }
         }
 
-        v5.z -= 0x1000;
-        if (v5.z < v4.z) {
-            v5.z = v4.z;
+        endSpot.z -= 0x1000;
+        if (endSpot.z < topSpot.z) {
+            endSpot.z = topSpot.z;
         }
-        Vec3 *r = CopyVec(&v0, &v5);
-        mLandingPos.x = r->x;
-        mLandingPos.y = r->y;
-        mLandingPos.z = r->z;
+        Vec3 *result = CopyVec(&position, &endSpot);
+        mLandingPos.x = result->x;
+        mLandingPos.y = result->y;
+        mLandingPos.z = result->z;
     } else {
-        b = (Vec3 *) (&v4);
-        mLandingPos.x = b->x;
-        mLandingPos.y = v4.y;
-        mLandingPos.z = v4.z;
+        top = (Vec3 *) (&topSpot);
+        mLandingPos.x = top->x;
+        mLandingPos.y = topSpot.y;
+        mLandingPos.z = topSpot.z;
     }
-    v0.y = mLandingPos.z - v4.z;
-    mPos.x = v0.x;
-    mPos.y = v0.y;
-    mPos.z = v0.z;
+    position.y = mLandingPos.z - topSpot.z;
+    mPos.x = position.x;
+    mPos.y = position.y;
+    mPos.z = position.z;
     mJumpRiseSpeed = 0;
     mJumpGravity = (mPlayerParams->mGravity << 9) / 3600;
     mJumpHeight = 0;
@@ -1248,11 +1248,11 @@ BOOL Player::FindFreeSpotBelow(Vec3 *spot) {
     s32 mask = mCollisionMask.mCollision | 0x10000010;
     Vec3 step;
     SetVec(&step, 0, 0, 0x400);
-    Vec3 *p = GetPosition();
+    Vec3 *position = GetPosition();
     Vec3 clearSpot;
-    clearSpot.x = p->x;
-    clearSpot.y = p->y;
-    clearSpot.z = p->z;
+    clearSpot.x = position->x;
+    clearSpot.y = position->y;
+    clearSpot.z = position->z;
     Vec3 probeSpot;
     probeSpot.x = clearSpot.x;
     probeSpot.y = clearSpot.y;
@@ -1402,22 +1402,22 @@ BOOL Player::TryStartJump() {
 
 BOOL Player::TryJumpDown() {
     if (mTerrainEnabled != 0 && mState != 40 && (mCollisionBits & 0x20)) {
-        s32 b = 0x3244 - GetHeading();
-        if (b > 0x3244) {
-            b -= ((b + 0x3244) / 0x6488) * 0x6488;
-        } else if (b < -0x3244) {
-            s32 c;
-            if (b < 0) {
-                c = -b;
+        s32 angleDiff = 0x3244 - GetHeading();
+        if (angleDiff > 0x3244) {
+            angleDiff -= ((angleDiff + 0x3244) / 0x6488) * 0x6488;
+        } else if (angleDiff < -0x3244) {
+            s32 magnitude;
+            if (angleDiff < 0) {
+                magnitude = -angleDiff;
             } else {
-                c = b;
+                magnitude = angleDiff;
             }
-            b += ((c + 0x3244) / 0x6488) * 0x6488;
+            angleDiff += ((magnitude + 0x3244) / 0x6488) * 0x6488;
         }
-        if (b < 0) {
-            b = -b;
+        if (angleDiff < 0) {
+            angleDiff = -angleDiff;
         }
-        if (b < 210 && GetCharacterMoveY(this) < -682 && SetupJumpDown() != 0) {
+        if (angleDiff < 210 && GetCharacterMoveY(this) < -682 && SetupJumpDown() != 0) {
             SetHeading(0x3244);
             EnterState41();
             return TRUE;
@@ -1441,10 +1441,10 @@ BOOL Player::TryStartFall() {
 }
 
 BOOL Player::IsAtLadderTop() {
-    Vec3 v = *GetPosition();
-    v.z -= 0x4000;
-    if ((GetProbeNonFlowCollisionAt(*this, &v) & 0x90) == 0) {
-        if (IsProbeAreaFree(*this, &v) != 0) {
+    Vec3 topSpot = *GetPosition();
+    topSpot.z -= 0x4000;
+    if ((GetProbeNonFlowCollisionAt(*this, &topSpot) & 0x90) == 0) {
+        if (IsProbeAreaFree(*this, &topSpot) != 0) {
             return TRUE;
         }
     }
@@ -1498,20 +1498,20 @@ BOOL Player::TryUseLadder() {
                 EnterLadderState();
                 return TRUE;
             }
-            Vec3 v;
-            Vec3 w;
-            Vec3 *p = GetPosition();
-            v.x = p->x;
-            v.y = p->y;
-            v.z = p->z;
-            Vec3 *q = &mPrevPos;
-            w.x = q->x;
-            w.y = q->y;
-            w.z = q->z;
-            SubtractFromVec(&v, w);
-            v.y = 0;
+            Vec3 movement;
+            Vec3 lastPositionCopy;
+            Vec3 *position = GetPosition();
+            movement.x = position->x;
+            movement.y = position->y;
+            movement.z = position->z;
+            Vec3 *lastPosition = &mPrevPos;
+            lastPositionCopy.x = lastPosition->x;
+            lastPositionCopy.y = lastPosition->y;
+            lastPositionCopy.z = lastPosition->z;
+            SubtractFromVec(&movement, lastPositionCopy);
+            movement.y = 0;
             if (mKind == 1 && (mCollisionBits & 0x80)) {
-                if (v.z > 0) {
+                if (movement.z > 0) {
                     gModeMgr->RequestRecall(mPartyIndex);
                     EnterState31();
                 } else {
@@ -1523,14 +1523,14 @@ BOOL Player::TryUseLadder() {
                 }
                 return TRUE;
             }
-            if (v.z > 0) {
+            if (movement.z > 0) {
                 FaceDownAndDisableTurn();
                 EnterLadderDownState();
             } else {
                 FaceDownAndDisableTurn();
                 EnterLadderState();
-                s32 r = GetProbeTerrainAt(*this, GetPosition());
-                mFgmHandles[0].Play(GetLadderStepFgm(r));
+                s32 terrain = GetProbeTerrainAt(*this, GetPosition());
+                mFgmHandles[0].Play(GetLadderStepFgm(terrain));
             }
             return TRUE;
         }
@@ -1601,9 +1601,9 @@ void Player::SetRandomInputRotation() {
 }
 
 void Player::StartSlowTimer() {
-    u16 b = RandomBelow(&gMapMgr->mRandom, 1200) + 1200;
-    if (mStatusValues.mSlowTimer < b) {
-        mStatusValues.mSlowTimer = b;
+    u16 frameCount = RandomBelow(&gMapMgr->mRandom, 1200) + 1200;
+    if (mStatusValues.mSlowTimer < frameCount) {
+        mStatusValues.mSlowTimer = frameCount;
     }
 }
 
@@ -1638,59 +1638,59 @@ void Player::ApplyHitArea(HitArea *area) {
     if (typeBits & 0x80000) {
         pushedBack = 1;
     }
-    Vec3 v;
-    Vec3 w;
-    Vec3 *p = GetPosition();
-    v.x = p->x;
-    v.y = p->y;
-    v.z = p->z;
-    w.x = area->mPos.x;
-    w.y = area->mPos.y;
-    w.z = area->mPos.z;
-    SubtractFromVec(&v, w);
+    Vec3 push;
+    Vec3 areaPosition;
+    Vec3 *position = GetPosition();
+    push.x = position->x;
+    push.y = position->y;
+    push.z = position->z;
+    areaPosition.x = area->mPos.x;
+    areaPosition.y = area->mPos.y;
+    areaPosition.z = area->mPos.z;
+    SubtractFromVec(&push, areaPosition);
     if (knockedBack != 0) {
-        if (IsZeroVec(&v) == 0) {
-            ResizeVec(&v, (mPlayerParams->mKnockbackSpeed << 12) / 100);
+        if (IsZeroVec(&push) == 0) {
+            ResizeVec(&push, (mPlayerParams->mKnockbackSpeed << 12) / 100);
         }
-        v.y = (mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
+        push.y = (mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
         if (mRideKind != 0) {
-            EnterRideDamageState(&v, (mPlayerParams->mKnockbackGravity << 9) / 3600);
+            EnterRideDamageState(&push, (mPlayerParams->mKnockbackGravity << 9) / 3600);
         } else {
-            EnterDamageState(&v, (mPlayerParams->mKnockbackGravity << 9) / 3600);
+            EnterDamageState(&push, (mPlayerParams->mKnockbackGravity << 9) / 3600);
         }
         SetDamageFlash(1);
         mUpdateHoldTimer = mPlayerParams->mKnockbackHoldFrameCount;
-        s32 g = mPlayerParams->mKnockbackInvincibleFrameCount;
-        mInvincibleTimer = g;
-        if (g > 0) {
+        s32 invincibleFrameCount = mPlayerParams->mKnockbackInvincibleFrameCount;
+        mInvincibleTimer = invincibleFrameCount;
+        if (invincibleFrameCount > 0) {
             mInvincible = 1;
         } else {
             mInvincible = 0;
         }
     } else if (statused != 0) {
-        if (IsZeroVec(&v) == 0) {
-            ResizeVec(&v, (mPlayerParams->mStatusHitSpeed << 12) / 100);
+        if (IsZeroVec(&push) == 0) {
+            ResizeVec(&push, (mPlayerParams->mStatusHitSpeed << 12) / 100);
         }
-        v.y = (mPlayerParams->mStatusHitRiseSpeed << 9) / 60;
+        push.y = (mPlayerParams->mStatusHitRiseSpeed << 9) / 60;
         if (mRideKind != 0) {
-            EnterRideDamageState(&v, (mPlayerParams->mStatusHitGravity << 9) / 3600);
+            EnterRideDamageState(&push, (mPlayerParams->mStatusHitGravity << 9) / 3600);
         } else {
-            EnterDamageState(&v, (mPlayerParams->mStatusHitGravity << 9) / 3600);
+            EnterDamageState(&push, (mPlayerParams->mStatusHitGravity << 9) / 3600);
         }
         mUpdateHoldTimer = mPlayerParams->mStatusHitHoldFrameCount;
-        s32 g = mPlayerParams->mStatusHitInvincibleFrameCount;
-        mInvincibleTimer = g;
-        if (g > 0) {
+        s32 invincibleFrameCount = mPlayerParams->mStatusHitInvincibleFrameCount;
+        mInvincibleTimer = invincibleFrameCount;
+        if (invincibleFrameCount > 0) {
             mInvincible = 1;
         } else {
             mInvincible = 0;
         }
     } else if (pushedBack != 0) {
-        if (IsZeroVec(&v) == 0) {
-            ResizeVec(&v, 0x199);
+        if (IsZeroVec(&push) == 0) {
+            ResizeVec(&push, 0x199);
         }
-        v.y = 0x300;
-        EnterState50(&v);
+        push.y = 0x300;
+        EnterState50(&push);
     }
 }
 
@@ -1773,20 +1773,20 @@ BOOL Player::TryStartTalkOrScript(s32 playerIndex) {
 }
 
 void Player::UpdateTouchArea() {
-    Player *a = this;
-    if (a->mAccessMap != NULL) {
-        ScreenPoint q = GetMapScreenPosition(&a->mAccessMap, a->GetPosition());
-        s32 x = q.mX;
-        s32 y = q.mY;
-        if (a->mKind == 1) {
-            a->mScreenX = x;
-            a->mScreenY = *(s32 *) &q.mY - 20;
+    Player *player = this;
+    if (player->mAccessMap != NULL) {
+        ScreenPoint screenPosition = GetMapScreenPosition(&player->mAccessMap, player->GetPosition());
+        s32 x = screenPosition.mX;
+        s32 y = screenPosition.mY;
+        if (player->mKind == 1) {
+            player->mScreenX = x;
+            player->mScreenY = *(s32 *) &screenPosition.mY - 20;
         } else {
-            s32 t = a->mCharacterData->mTouchOffsetY;
-            a->mScreenX = x;
-            a->mScreenY = y - t;
+            s32 touchOffsetY = player->mCharacterData->mTouchOffsetY;
+            player->mScreenX = x;
+            player->mScreenY = y - touchOffsetY;
         }
-        a->mTouchDepth = a->GetPosition()->z;
+        player->mTouchDepth = player->GetPosition()->z;
     }
 }
 
@@ -1831,7 +1831,7 @@ void Player::ReleaseRide() {
 }
 
 void Player::SetupRide(s32 rideKind, s32 loadFile) {
-    Vec3 v;
+    Vec3 scale;
     if (loadFile != 0) {
         if (mRideKind != 0) {
             ReleaseRide();
@@ -1839,21 +1839,21 @@ void Player::SetupRide(s32 rideKind, s32 loadFile) {
         if (rideKind != 0) {
             mExtraBillboard = AllocBillboard(gBillboardPool);
             if (mExtraBillboard != NULL) {
-                const RideData *e = &gRideData[rideKind];
-                const char *d = e->mPath;
+                const RideData *rideData = &gRideData[rideKind];
+                const char *path = rideData->mPath;
                 if (mRideDataFile == NULL) {
                     mRideDataFile = new (&mRideDataFileStorage) CachedDataFileRef;
                 }
-                LoadBillboardObjDescs(mRideDataFile, mExtraBillboard, d, gPlayerObjDescNames, 31, mRideObjDescs, 1);
-                SetVec(&v, 0x10000, 0x10000, 0x1000);
-                Billboard *q = mExtraBillboard;
-                q->mScale.x = v.x;
-                q->mScale.y = v.y;
-                q->mScale.z = v.z;
+                LoadBillboardObjDescs(mRideDataFile, mExtraBillboard, path, gPlayerObjDescNames, 31, mRideObjDescs, 1);
+                SetVec(&scale, 0x10000, 0x10000, 0x1000);
+                Billboard *billboard = mExtraBillboard;
+                billboard->mScale.x = scale.x;
+                billboard->mScale.y = scale.y;
+                billboard->mScale.z = scale.z;
                 SetZSortPolygonAttr(*mExtraBillboard, 0, 0, 3, 21, 30, 0);
-                Billboard *p = mExtraBillboard;
+                Billboard *rideBillboard = mExtraBillboard;
                 ResetBillboardAnimator(&mRideAnimator);
-                mRideAnimator.mBillboard = p;
+                mRideAnimator.mBillboard = rideBillboard;
                 mRideAnimator.mDataTable = mRideObjDescs;
             }
         }
@@ -1872,7 +1872,7 @@ void Player::ReleaseExtraBillboard() {
 }
 
 void Player::CreatePoseKoBillboard() {
-    Vec3 v;
+    Vec3 scale;
     if (mExtraBillboard != NULL) {
         ReleaseExtraBillboard();
     }
@@ -1880,20 +1880,20 @@ void Player::CreatePoseKoBillboard() {
         mExtraBillboard = AllocBillboard(gBillboardPool);
         if (mExtraBillboard != NULL) {
             AllocBillboardDescTexture(mExtraBillboard, mObjDescs, 31, 1);
-            SetVec(&v, 0x10000, 0x10000, 0x1000);
-            Billboard *q = mExtraBillboard;
-            q->mScale.x = v.x;
-            q->mScale.y = v.y;
-            q->mScale.z = v.z;
+            SetVec(&scale, 0x10000, 0x10000, 0x1000);
+            Billboard *billboard = mExtraBillboard;
+            billboard->mScale.x = scale.x;
+            billboard->mScale.y = scale.y;
+            billboard->mScale.z = scale.z;
             SetZSortPolygonAttr(*mExtraBillboard, 0, 0, 3, 21, 30, 0);
-            Billboard *p = mExtraBillboard;
+            Billboard *animatorBillboard = mExtraBillboard;
             ResetBillboardAnimator(&mRideAnimator);
-            mRideAnimator.mBillboard = p;
+            mRideAnimator.mBillboard = animatorBillboard;
             mRideAnimator.mDataTable = mObjDescs;
             if (mRideAnimator.mBillboard != 0) {
-                ObjDescEntry *r = mRideAnimator.mDataTable[19];
-                if (r != NULL) {
-                    SetBillboardDataAndRestart(*mRideAnimator.mBillboard, r);
+                ObjDescEntry *objDesc = mRideAnimator.mDataTable[19];
+                if (objDesc != NULL) {
+                    SetBillboardDataAndRestart(*mRideAnimator.mBillboard, objDesc);
                     mRideAnimator.mAnimId = 19;
                     mRideAnimator.mPrevFrameIndex = -1;
                     mRideAnimator.mFrameIndex = 0;
@@ -1980,42 +1980,42 @@ void Player::EnterLadderState() {
 }
 
 void Player::EnterLadderUpState() {
-    Unk0200fe80A v;
-    Vec3 w;
-    Vec3 x;
+    Unk0200fe80A newPosition;
+    Vec3 ladderEnd;
+    Vec3 startPosition;
     mState = 34;
     mStateFrames = 0;
     SetMotion(9);
     ResetStateFields();
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
-    w = *GetPosition();
-    CopyVec(&mLadderEndPos, &w);
+    ladderEnd = *GetPosition();
+    CopyVec(&mLadderEndPos, &ladderEnd);
     mLadderEndPos.z = mLadderEndPos.z - 0x4000;
-    x = *GetPosition();
-    CopyVec(&mLadderCameraOffset, &x);
+    startPosition = *GetPosition();
+    CopyVec(&mLadderCameraOffset, &startPosition);
     SubtractFromVec(&mLadderCameraOffset, mLadderEndPos);
-    v = *(Unk0200fe80A *) GetPosition();
-    v.m.z = v.m.z - 0x3000;
-    mPos.x = v.m.x;
-    mPos.y = v.m.y;
-    mPos.z = v.m.z;
+    newPosition = *(Unk0200fe80A *) GetPosition();
+    newPosition.m.z = newPosition.m.z - 0x3000;
+    mPos.x = newPosition.m.x;
+    mPos.y = newPosition.m.y;
+    mPos.z = newPosition.m.z;
 }
 
 void Player::EnterLadderDownState() {
-    Vec3 v;
-    Vec3 w;
+    Vec3 ladderEnd;
+    Vec3 startPosition;
     mState = 35;
     mStateFrames = 0;
     SetMotion(10);
     ResetStateFields();
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
-    v = *GetPosition();
-    CopyVec(&mLadderEndPos, &v);
+    ladderEnd = *GetPosition();
+    CopyVec(&mLadderEndPos, &ladderEnd);
     mLadderEndPos.z = mLadderEndPos.z + 0x4000;
-    w = *GetPosition();
-    CopyVec(&mLadderCameraOffset, &w);
+    startPosition = *GetPosition();
+    CopyVec(&mLadderCameraOffset, &startPosition);
     SubtractFromVec(&mLadderCameraOffset, mLadderEndPos);
 }
 
@@ -2196,9 +2196,9 @@ void Player::EnterState48(Vec3 *push) {
     }
     SetCharacterTurnEnabled(this, 0);
     mUpdateHoldTimer = mPlayerParams->mState48HoldFrameCount;
-    s32 c = mPlayerParams->mState48InvincibleFrameCount;
-    mInvincibleTimer = c;
-    if (c > 0) {
+    s32 invincibleFrameCount = mPlayerParams->mState48InvincibleFrameCount;
+    mInvincibleTimer = invincibleFrameCount;
+    if (invincibleFrameCount > 0) {
         mInvincible = 1;
     } else {
         mInvincible = 0;
@@ -2221,9 +2221,9 @@ void Player::EnterState49(Vec3 *push) {
     SetCharacterTurnEnabled(this, 0);
     SetDamageFlash(1);
     mUpdateHoldTimer = mPlayerParams->mState49HoldFrameCount;
-    s32 c = mPlayerParams->mState49InvincibleFrameCount;
-    mInvincibleTimer = c;
-    if (c > 0) {
+    s32 invincibleFrameCount = mPlayerParams->mState49InvincibleFrameCount;
+    mInvincibleTimer = invincibleFrameCount;
+    if (invincibleFrameCount > 0) {
         mInvincible = 1;
     } else {
         mInvincible = 0;
@@ -2307,12 +2307,12 @@ void Player::EnterState22() {
     ResetStateFields();
     mHitAreaEnabled = 0;
     mTerrainEnabled = 1;
-    Character *b = PlaceRidePokemon();
-    if (b != NULL) {
+    Character *ridePokemon = PlaceRidePokemon();
+    if (ridePokemon != NULL) {
         if (mRidePokemonLeaves != 0) {
-            b->func_0200232c();
+            ridePokemon->func_0200232c();
         } else {
-            RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], b);
+            RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], ridePokemon);
         }
     }
     SetupJumpTo(GetPosition());

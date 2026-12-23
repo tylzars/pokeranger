@@ -138,18 +138,18 @@ void ClearVideoMemory() {
     MIi_CpuClearFast(paletteFill, (void *) HW_BG_PLTT, 0x400);
 }
 
-HSN::Initialize::Initialize(InitializeParams *a) {
+HSN::Initialize::Initialize(InitializeParams *params) {
     gArenaHeaps = mArenaHeaps;
     SetExceptionHandlerPointer(&mExceptionHandler);
     data_020f186c = &mUnk_20;
     InitCardBackup(&mCardBackup);
     InitDevices();
-    if (a->mGxDmaNo != -1) {
-        SetGxDmaChannel(a->mGxDmaNo);
+    if (params->mGxDmaNo != -1) {
+        SetGxDmaChannel(params->mGxDmaNo);
     } else {
         SetGxDmaChannel(-1);
     }
-    InitArenaHeaps(mArenaHeaps, a->mExtraHeapCount);
+    InitArenaHeaps(mArenaHeaps, params->mExtraHeapCount);
 }
 
 void HSN::Initialize::InitDevices() {
@@ -166,13 +166,13 @@ static inline s32 GetFsDmaNo(const InitializeParams *params) {
     return params->mFsDmaNo;
 }
 
-HSN::InitializeStd::InitializeStd(InitializeParams *a) : Initialize(a) {
+HSN::InitializeStd::InitializeStd(InitializeParams *params) : Initialize(params) {
     CreateSystemObjects();
-    if (a->mLoadsFileTable != 0) {
+    if (params->mLoadsFileTable != 0) {
         LoadFileSystemTable(mFileSystem);
     }
-    if (a->mFsDmaNo != -1) {
-        SetDefaultFsDma(GetFsDmaNo(a));
+    if (params->mFsDmaNo != -1) {
+        SetDefaultFsDma(GetFsDmaNo(params));
     }
 }
 

@@ -109,10 +109,10 @@ public:
     s32 NopModeBaseIndexedMapChange();
     virtual s32 SetPlayerDragVisible(s32 b, u8 c);
     virtual s32 SetPlayerPriorityLimit(s32 b, s32 c);
-    virtual void RequestMission(s32 b, s32 c);
+    virtual void RequestMission(s32 missionId, s32 missionInfoIndex);
     virtual void FinishMission();
     virtual void FinishMissionAndChangeMap(s32 b, s32 c);
-    virtual void FinishAndStartMission(s32 b, s32 c);
+    virtual void FinishAndStartMission(s32 missionId, s32 missionInfoIndex);
     virtual void FinishDeliveryMission();
     virtual void FreezeMap();
     virtual void FreezeMapUpdate();
@@ -120,7 +120,7 @@ public:
     virtual void RequestExit();
     virtual BOOL RequestMemberAsk(s32 a, u32 b, s32 c);
     virtual BOOL StartSoloAction(s32 a, s32 b);
-    virtual BOOL RequestMapChangeByEntry(s32 a, s32 b, s32 c);
+    virtual BOOL RequestMapChangeByEntry(s32 playerIndex, s32 mapId, s32 recordIndex);
     virtual BOOL RequestMapChangeByName(s32 a, s32 b, const char *c, s32 d);
     virtual BOOL RequestMapChangeWithCharacter(s32 a, s32 b, Character *c, bool d, u8 e);
     virtual BOOL RequestIndexedMapChange(s32 a, s32 b, s32 c, bool d);
@@ -137,7 +137,7 @@ public:
     virtual s32 GetTrialRemovedCount(s32 a);
     virtual s32 GetPlayerTrialTime(s32 a);
     virtual void NopModeBase(s32 a, s32 b);
-    virtual BOOL StartTalk(s32 a, s32 b, Character *c);
+    virtual BOOL StartTalk(s32 playerIndex, s32 messageId, Character *character);
     virtual BOOL AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
     virtual BOOL SetHelpMessage(s32 a, s32 b, Character *c, Character *d, Character *e);
     virtual BOOL SetHelpDoneScript(s32 a, s32 b);
@@ -406,10 +406,10 @@ class ModeMgr : public ModeBase, public ModeFade, public ModeSoundLoad {
 public:
     ModeMgr();
     virtual s32 SetPlayerDragVisible(s32 b, u8 c);
-    virtual void RequestMission(s32 b, s32 c);
+    virtual void RequestMission(s32 missionId, s32 missionInfoIndex);
     virtual void FinishMission();
     virtual void FinishMissionAndChangeMap(s32 b, s32 c);
-    virtual void FinishAndStartMission(s32 b, s32 c);
+    virtual void FinishAndStartMission(s32 missionId, s32 missionInfoIndex);
     virtual void FinishDeliveryMission();
     virtual void FreezeMap();
     virtual void FreezeMapUpdate();
@@ -417,7 +417,7 @@ public:
     virtual void RequestExit();
     virtual BOOL RequestMemberAsk(s32 a, u32 b, s32 c);
     virtual BOOL StartSoloAction(s32 a, s32 b);
-    virtual BOOL RequestMapChangeByEntry(s32 a, s32 b, s32 c);
+    virtual BOOL RequestMapChangeByEntry(s32 playerIndex, s32 mapId, s32 recordIndex);
     virtual BOOL RequestMapChangeByName(s32 a, s32 b, const char *c, s32 d);
     virtual BOOL RequestMapChangeWithCharacter(s32 a, s32 b, Character *c, bool d, u8 e);
     virtual BOOL RequestIndexedMapChange(s32 a, s32 b, s32 c, bool d);
@@ -434,7 +434,7 @@ public:
     virtual s32 GetTrialRemovedCount(s32 a);
     virtual s32 GetPlayerTrialTime(s32 a);
     virtual void NopModeBase(s32 a, s32 b);
-    virtual BOOL StartTalk(s32 a, s32 b, Character *c);
+    virtual BOOL StartTalk(s32 playerIndex, s32 messageId, Character *character);
     virtual BOOL AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
     virtual BOOL SetHelpMessage(s32 a, s32 b, Character *c, Character *d, Character *e);
     virtual BOOL SetHelpDoneScript(s32 a, s32 b);

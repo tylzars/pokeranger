@@ -47,8 +47,8 @@ void Player::DrawCharacter() {
     u8 blendStrength;
     u16 blendColor;
     u16 paletteWord, billboardColor;
-    s32 b;
-    s32 mixWeight, g, mixedRed, i, j, k, l, m;
+    s32 level;
+    s32 mixWeight, g, mixedRed, i, j, k, clipHeightOrState, depthClipHeight;
 
     if (ShouldSkipUpdate(player) != 0) {
         return;
@@ -69,20 +69,20 @@ void Player::DrawCharacter() {
     if (player->mExtraBillboard != NULL) {
         SetBillboardColor(*player->mExtraBillboard, billboardColor);
     }
-    b = player->mColorBlend;
+    level = player->mColorBlend;
     blendColor = player->mTintColor;
     blendStrength = player->mTintAlpha;
-    if (b != 0) {
-        mixWeight = (b << 14) / (b + blendStrength);
+    if (level != 0) {
+        mixWeight = (level << 14) / (level + blendStrength);
         i = blendColor & 0x1f;
         k = (31 - i) * mixWeight;
         g = (blendColor & 0x3e0) >> 5;
-        l = (31 - g) * mixWeight;
+        clipHeightOrState = (31 - g) * mixWeight;
         j = (blendColor & 0x7c00) >> 10;
-        m = (31 - j) * mixWeight;
+        depthClipHeight = (31 - j) * mixWeight;
         mixedRed = i + (k >> 14);
-        i = g + (l >> 14);
-        g = j + (m >> 14);
+        i = g + (clipHeightOrState >> 14);
+        g = j + (depthClipHeight >> 14);
         if (mixedRed > 31) {
             mixedRed = 31;
         } else if (mixedRed < 0) {
@@ -99,10 +99,10 @@ void Player::DrawCharacter() {
             g = 0;
         }
         blendColor = mixedRed | (i << 5) | (g << 10);
-        if (blendStrength > b) {
+        if (blendStrength > level) {
             blendStrength = blendStrength & 0xff;
         } else {
-            blendStrength = b & 0xff;
+            blendStrength = level & 0xff;
         }
     }
     player->mPaletteBlend.mTintColor = blendColor;
@@ -131,27 +131,27 @@ void Player::DrawCharacter() {
     i = GetRampedTerrainHeight(*player, &drawPos);
     j = GetProbeTerrainDepth(*player, &drawPos);
     k = drawPos.y >> 9;
-    l = i - k;
-    if (l > 0) {
+    clipHeightOrState = i - k;
+    if (clipHeightOrState > 0) {
         player->mDrawFlags |= 2;
-        player->mClipHeight = l;
+        player->mClipHeight = clipHeightOrState;
         player->mShadow.mHidden = 1;
         if (IsAtFullTerrainHeight(*player, &drawPos) != 0) {
             atFullHeight = 1;
         }
-    } else if (useDepth != 0 && (m = j - k) > 0) {
+    } else if (useDepth != 0 && (depthClipHeight = j - k) > 0) {
         player->mDrawFlags |= 2;
-        player->mClipHeight = m;
-        drawPos.y = -(m << 9);
+        player->mClipHeight = depthClipHeight;
+        drawPos.y = -(depthClipHeight << 9);
         player->mShadow.mHidden = 1;
     } else {
         player->mDrawFlags &= ~2;
-        l = player->mState;
-        if (l == 7) {
+        clipHeightOrState = player->mState;
+        if (clipHeightOrState == 7) {
             player->mShadow.mHidden = 1;
-        } else if (l == 45) {
+        } else if (clipHeightOrState == 45) {
             player->mShadow.mHidden = 1;
-        } else if (l == 29) {
+        } else if (clipHeightOrState == 29) {
             if ((player->mCollisionBits & 6) != 0) {
                 player->mShadow.mHidden = 1;
             } else {
@@ -174,10 +174,10 @@ void Player::DrawCharacter() {
     }
     if (player->mRideKind != 0 && player->mRideAnimator.mBillboard != NULL) {
         k = secondPos.y >> 9;
-        l = i - k;
-        if (l > 0) {
+        clipHeightOrState = i - k;
+        if (clipHeightOrState > 0) {
             player->mExtraBillboard->mDrawFlags |= 2;
-            player->mExtraBillboard->mClipHeight = l;
+            player->mExtraBillboard->mClipHeight = clipHeightOrState;
             player->mShadow.mHidden = 1;
         } else if (useDepth != 0 && (j -= k) > 0) {
             player->mExtraBillboard->mDrawFlags |= 2;
@@ -188,13 +188,13 @@ void Player::DrawCharacter() {
             player->mExtraBillboard->mDrawFlags &= ~2;
         }
     }
-    b = GetShadowFullAlpha(&player->mShadow) * drawAlpha >> 5;
-    if (b > 31) {
-        b = 31;
-    } else if (b < 0) {
-        b = 0;
+    level = GetShadowFullAlpha(&player->mShadow) * drawAlpha >> 5;
+    if (level > 31) {
+        level = 31;
+    } else if (level < 0) {
+        level = 0;
     }
-    player->mShadow.mAlpha = b;
+    player->mShadow.mAlpha = level;
     SetBillboardPosition(*player, FloorVecToPixel(&drawPos));
     if (player->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;

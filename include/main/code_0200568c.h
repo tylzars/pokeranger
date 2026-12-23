@@ -21,7 +21,7 @@ class Character;
 class CollCommon {
 public:
     CollCommon();
-    CollCommon(u8 b, Character *c);
+    CollCommon(u8 kindBits, Character *owner);
     virtual ~CollCommon();
     virtual void func_v2(CollCommon *a);
     virtual s32 CanCollideWithPlayer();

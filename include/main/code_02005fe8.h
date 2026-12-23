@@ -126,7 +126,7 @@ public:
 
 class ControlWalkPoints : public ControlMove {
 public:
-    ControlWalkPoints(s32 a, s32 b, s32 c);
+    ControlWalkPoints(s32 pointIndex, s32 endPointIndex, s32 arriveDistance);
     virtual ~ControlWalkPoints() {}
     virtual void func_v2(Character *a);
 
@@ -145,7 +145,7 @@ public:
 
 class ControlRunPoints : public ControlMove {
 public:
-    ControlRunPoints(s32 a, s32 b, s32 c, s32 d);
+    ControlRunPoints(s32 pointIndex, s32 endPointIndex, s32 runSpeed, s32 arriveDistance);
     virtual ~ControlRunPoints() {}
     virtual void func_v2(Character *a);
 

@@ -13,19 +13,19 @@
 
 Game::Game() : mUnk_04(), mInputMgr(), mModeMgr() {
     mResetCallback = NULL;
-    u32 b = (u32) AllocBlock(0x6df60);
-    b = b + (0x40 - (b & 0x3f));
-    SoundMgr *c = (SoundMgr *) ::operator new(0xa8);
-    if (c != NULL) {
-        c = InitSound(c, (void *) b, 0x6df40);
+    u32 heapStart = (u32) AllocBlock(0x6df60);
+    heapStart = heapStart + (0x40 - (heapStart & 0x3f));
+    SoundMgr *sound = (SoundMgr *) ::operator new(0xa8);
+    if (sound != NULL) {
+        sound = InitSound(sound, (void *) heapStart, 0x6df40);
     }
-    mSound = c;
+    mSound = sound;
     LoadSoundArchive(mSound, (const u8 *) "tycho.sad");
-    StreamSound *d = (StreamSound *) ::operator new(0x18);
-    if (d != NULL) {
-        d = InitStreamSound(d);
+    StreamSound *streamSound = (StreamSound *) ::operator new(0x18);
+    if (streamSound != NULL) {
+        streamSound = InitStreamSound(streamSound);
     }
-    mUnk_146d8 = d;
+    mUnk_146d8 = streamSound;
     gModeMgr->ResetSoundGroups();
     CreateModeFactories(gModeMgr);
     mUnk_146e4 = 1;

@@ -40,9 +40,9 @@ KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
     LoadDataFile("obj_next_msg.dat");
     mStandDesc = FindDesc("standObjDesc");
     SetKeyWaitObjParked(this, TRUE);
-    Vec3 v;
-    SetVec(&v, 0x100, 0x100, 0x800);
-    SetObjPositionVec(this, &v);
+    Vec3 position;
+    SetVec(&position, 0x100, 0x100, 0x800);
+    SetObjPositionVec(this, &position);
 }
 
 void SetKeyWaitObjParked(KeyWaitObj *obj, s32 parked) {

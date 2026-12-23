@@ -80,7 +80,7 @@ void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 d
         s32 leftY;
         s32 rightX;
         s32 rightY;
-        s32 temp;
+        s32 textureCoord;
         s32 startCoord;
         reg_G3_POLYGON_ATTR = 0x1f00c0 | (polygonId << 24);
         if (texturePosition > 0x20000) {
@@ -92,17 +92,17 @@ void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 d
         leftY = points[point].mEdge.mUnk_00[1] - 0x60000 << 9 >> 16;
         rightX = (s16) (points[point].mEdge.mUnk_00[2] - 0x80000 >> 7);
         rightY = points[point].mEdge.mUnk_00[3] - 0x60000 << 9 >> 16;
-        temp = texturePosition;
+        textureCoord = texturePosition;
         texturePosition += points[point].mLength;
-        startCoord = (u16) ((temp << 8) >> 16);
+        startCoord = (u16) ((textureCoord << 8) >> 16);
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = 0xfff8 | (startCoord << 16);
         reg_G3_VTX_16 = PACK_HALFWORDS(previousLeftX, previousLeftY);
         reg_G3_VTX_16 = (u16) depth;
-        temp = (u16) ((texturePosition << 8) >> 16);
-        reg_G3_TEXCOORD = 0xfff8 | (temp << 16);
+        textureCoord = (u16) ((texturePosition << 8) >> 16);
+        reg_G3_TEXCOORD = 0xfff8 | (textureCoord << 16);
         reg_G3_VTX_XY = PACK_HALFWORDS(leftX, leftY);
-        reg_G3_TEXCOORD = (temp << 16) | 0xf8;
+        reg_G3_TEXCOORD = (textureCoord << 16) | 0xf8;
         reg_G3_VTX_XY = PACK_HALFWORDS(rightX, rightY);
         reg_G3_TEXCOORD = (startCoord << 16) | 0xf8;
         reg_G3_VTX_XY = PACK_HALFWORDS(previousRightX, previousRightY);

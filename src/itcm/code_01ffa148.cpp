@@ -312,9 +312,9 @@ extern "C" void DrawObjTileParts(Obj *obj) {
         palette = obj->mPaletteOffset + (paletteBase + ((u32) part->mPaletteByteOffset >> 5));
         tile = tileOffset + (obj->mCharsVram->mBlock->mStart >> 5);
         sizeBits = GetObjSizeBits(part->mSizeShiftS, part->mSizeShiftT);
-        s32 n = part->mY + obj->mY;
-        s32 p = part->mX + obj->mX;
-        WriteObjTileEntry(entry, p + (obj->mAnim.mOffsetX >> 8), n + (obj->mAnim.mOffsetY >> 8), obj->mPriority,
+        s32 partY = part->mY + obj->mY;
+        s32 partX = part->mX + obj->mX;
+        WriteObjTileEntry(entry, partX + (obj->mAnim.mOffsetX >> 8), partY + (obj->mAnim.mOffsetY >> 8), obj->mPriority,
                           obj->mUnk_2e, flag2Set, attrBits, sizeBits, tile, palette, matrixIndex);
         if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) == 0) {
             tileOffset += height * width;
@@ -334,7 +334,7 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
     u32 flags;
     s32 attrBits;
     u32 charsAddr;
-    float adjustX, adjustY, z1, z2;
+    float adjustX, adjustY, zeroX, zeroY;
     u8 shape, size, attr0Bits;
 
     flags = obj->mFlags;
@@ -366,8 +366,8 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
     if ((flags & OBJ_FLAG_REVERSE_PARTS) != 0) {
         part = (ObjPartAttr *) ((u16 *) part + (partCount - 1) * 3);
     }
-    z1 = 0;
-    z2 = 0;
+    zeroX = 0;
+    zeroY = 0;
     for (i = 0; i < partCount; i++) {
         entry = TakeObjOamEntry(obj);
         x = 0;
@@ -392,7 +392,7 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
             centerY = centerY + (gObjHeights[shape][size] >> 1);
             if (centerX != 0) {
                 adjustX = (float) (centerX * (elementX - 0x1000)) / (float) elementX;
-                if (adjustX >= z1) {
+                if (adjustX >= zeroX) {
                     x = 1.0f + adjustX;
                 } else {
                     x = adjustX - 1.0f;
@@ -400,17 +400,17 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
             }
             if (centerY != 0) {
                 adjustY = (float) (centerY * (elementY - 0x1000)) / (float) elementY;
-                if (adjustY >= z2) {
+                if (adjustY >= zeroY) {
                     y = 1.0f + adjustY;
                 } else {
                     y = adjustY - 1.0f;
                 }
             }
         }
-        s32 n = obj->mY + ((part->mAttr0 & 0xff) - y);
-        entry->mAttr0 = (part->mAttr0 & 0xff00) | ((n + (obj->mAnim.mOffsetY >> 8)) & 0xff);
-        s32 p = obj->mX + ((part->mAttr1 & 0x1ff) - x);
-        entry->mAttr1 = (part->mAttr1 & 0xfe00) | ((p + (obj->mAnim.mOffsetX >> 8)) & 0x1ff);
+        s32 partY = obj->mY + ((part->mAttr0 & 0xff) - y);
+        entry->mAttr0 = (part->mAttr0 & 0xff00) | ((partY + (obj->mAnim.mOffsetY >> 8)) & 0xff);
+        s32 partX = obj->mX + ((part->mAttr1 & 0x1ff) - x);
+        entry->mAttr1 = (part->mAttr1 & 0xfe00) | ((partX + (obj->mAnim.mOffsetX >> 8)) & 0x1ff);
         entry->mAttr2 = part->mAttr2 & 0xf3ff;
         entry->mAttr2 += (charsAddr >> 5) | ((paletteBase + obj->mPaletteOffset) << 12);
         if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
@@ -442,66 +442,66 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
 // Whether two segments cross; on one level or upright line, also when the second has an end inside the first.
 extern "C" BOOL DoesSegmentCross(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY,
                                  s32 otherEndX, s32 otherEndY) {
-    s32 i;
-    s32 j;
-    s32 l;
-    s32 k;
-    s32 m;
-    s32 n;
-    s32 o;
-    s32 p;
-    s32 q;
+    s32 deltaX;
+    s32 deltaY;
+    s32 toStartX;
+    s32 toStartY;
+    s32 toEndX;
+    s32 toEndY;
+    s32 sideOrMin;
+    s32 sideOrMax;
+    s32 otherStartSide;
 
-    i = endX - startX;
-    j = endY - startY;
-    if (i == 0 && j == 0) {
+    deltaX = endX - startX;
+    deltaY = endY - startY;
+    if (deltaX == 0 && deltaY == 0) {
         return FALSE;
     }
-    k = otherStartY - startY;
-    l = otherStartX - startX;
-    m = otherEndX - endX;
-    n = otherEndY - endY;
-    o = i * k - j * l;
-    p = i * n - j * m;
-    p = p < 0 ? -1 : 1;
-    q = o < 0 ? -1 : 1;
-    if (q != p) {
-        s32 r, t, u, v;
+    toStartY = otherStartY - startY;
+    toStartX = otherStartX - startX;
+    toEndX = otherEndX - endX;
+    toEndY = otherEndY - endY;
+    sideOrMin = deltaX * toStartY - deltaY * toStartX;
+    sideOrMax = deltaX * toEndY - deltaY * toEndX;
+    sideOrMax = sideOrMax < 0 ? -1 : 1;
+    otherStartSide = sideOrMin < 0 ? -1 : 1;
+    if (otherStartSide != sideOrMax) {
+        s32 endToStartX, endToStartY, otherDeltaX, otherDeltaY;
 
-        r = otherStartX - endX;
-        t = otherStartY - endY;
-        u = otherEndX - otherStartX;
-        v = otherEndY - otherStartY;
-        if (u == 0 && v == 0) {
+        endToStartX = otherStartX - endX;
+        endToStartY = otherStartY - endY;
+        otherDeltaX = otherEndX - otherStartX;
+        otherDeltaY = otherEndY - otherStartY;
+        if (otherDeltaX == 0 && otherDeltaY == 0) {
             return FALSE;
         }
-        o = u * k - v * l;
-        p = u * t - v * r;
-        p = p < 0 ? -1 : 1;
-        o = o < 0 ? -1 : 1;
-        if (o != p) {
+        sideOrMin = otherDeltaX * toStartY - otherDeltaY * toStartX;
+        sideOrMax = otherDeltaX * endToStartY - otherDeltaY * endToStartX;
+        sideOrMax = sideOrMax < 0 ? -1 : 1;
+        sideOrMin = sideOrMin < 0 ? -1 : 1;
+        if (sideOrMin != sideOrMax) {
             return TRUE;
         }
-    } else if (j == 0 && k == 0 && n == 0) {
+    } else if (deltaY == 0 && toStartY == 0 && toEndY == 0) {
         if (startX < endX) {
-            o = startX;
-            p = endX;
+            sideOrMin = startX;
+            sideOrMax = endX;
         } else {
-            o = endX;
-            p = startX;
+            sideOrMin = endX;
+            sideOrMax = startX;
         }
-        if ((otherStartX > o && otherStartX < p) || (otherEndX > o && otherEndX < p)) {
+        if ((otherStartX > sideOrMin && otherStartX < sideOrMax) || (otherEndX > sideOrMin && otherEndX < sideOrMax)) {
             return TRUE;
         }
-    } else if (i == 0 && l == 0 && m == 0) {
+    } else if (deltaX == 0 && toStartX == 0 && toEndX == 0) {
         if (startY < endY) {
-            o = startY;
-            p = endY;
+            sideOrMin = startY;
+            sideOrMax = endY;
         } else {
-            o = endY;
-            p = startY;
+            sideOrMin = endY;
+            sideOrMax = startY;
         }
-        if ((otherStartY > o && otherStartY < p) || (otherEndY > o && otherEndY < p)) {
+        if ((otherStartY > sideOrMin && otherStartY < sideOrMax) || (otherEndY > sideOrMin && otherEndY < sideOrMax)) {
             return TRUE;
         }
     }
@@ -510,29 +510,30 @@ extern "C" BOOL DoesSegmentCross(s32 startX, s32 startY, s32 endX, s32 endY, s32
 
 extern "C" BOOL ComputeLineCrossPoint(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY,
                                       s32 otherEndX, s32 otherEndY, s32 *outX, s32 *outY) {
-    s32 k, l, m, n, o, p, q, r, t;
+    s32 deltaX, deltaY, otherDeltaX, otherDeltaY, toStartX, toStartY, unitY, unitX, distance;
 
-    k = endX - startX;
-    l = endY - startY;
-    m = otherEndX - otherStartX;
-    n = otherEndY - otherStartY;
-    o = otherStartX - startX;
-    p = otherStartY - startY;
-    if (k == 0 && l == 0) {
+    deltaX = endX - startX;
+    deltaY = endY - startY;
+    otherDeltaX = otherEndX - otherStartX;
+    otherDeltaY = otherEndY - otherStartY;
+    toStartX = otherStartX - startX;
+    toStartY = otherStartY - startY;
+    if (deltaX == 0 && deltaY == 0) {
         return FALSE;
     }
-    if (m == 0 && n == 0) {
+    if (otherDeltaX == 0 && otherDeltaY == 0) {
         return FALSE;
     }
-    q = n << 12;
-    r = m << 12;
-    t = FX_Sqrt(MUL_FIXED12_ROUNDED(r, r) + MUL_FIXED12_ROUNDED(q, q));
-    r = DivideFixed(r, t);
-    q = DivideFixed(q, t);
-    t = DivideFixed(MUL_FIXED12_ROUNDED(l << 12, o << 12) - MUL_FIXED12_ROUNDED(k << 12, p << 12),
-                    MUL_FIXED12_ROUNDED(k << 12, q) - MUL_FIXED12_ROUNDED(l << 12, r));
-    *outX = otherStartX + (MUL_FIXED12_ROUNDED(r, t) >> 12);
-    *outY = otherStartY + (MUL_FIXED12_ROUNDED(q, t) >> 12);
+    unitY = otherDeltaY << 12;
+    unitX = otherDeltaX << 12;
+    distance = FX_Sqrt(MUL_FIXED12_ROUNDED(unitX, unitX) + MUL_FIXED12_ROUNDED(unitY, unitY));
+    unitX = DivideFixed(unitX, distance);
+    unitY = DivideFixed(unitY, distance);
+    distance = DivideFixed(MUL_FIXED12_ROUNDED(deltaY << 12, toStartX << 12) -
+                               MUL_FIXED12_ROUNDED(deltaX << 12, toStartY << 12),
+                           MUL_FIXED12_ROUNDED(deltaX << 12, unitY) - MUL_FIXED12_ROUNDED(deltaY << 12, unitX));
+    *outX = otherStartX + (MUL_FIXED12_ROUNDED(unitX, distance) >> 12);
+    *outY = otherStartY + (MUL_FIXED12_ROUNDED(unitY, distance) >> 12);
     return TRUE;
 }
 
@@ -551,67 +552,69 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
     Vec3 pokemonPos, destPos;
     Vec3 *worldPos;
     u8 particleKind;
-    s32 u2, u3;
-    s16 cx, cy;
-    s32 sx, sy;
-    s32 aa;
-    s32 c, d, g, j, k, l, m, n, o, r, s, t, ab;
+    s32 stepX, stepY;
+    s16 particleX, particleY;
+    s32 offsetX, offsetY;
+    s32 distance;
+    s32 loopIndex, viewX, viewY, walkedLength, k, startSpawnLength, segmentEnd, currentLength, nextSpawnLength,
+        currentX, currentY, segmentAngle, offsetAngle;
     s16 pokemonX, pokemonY, x, y;
     s32 deltaX, deltaY;
     s32 originX, originZ;
     s32 destX, destY;
 
-    c = line->mLoopIndex;
+    loopIndex = line->mLoopIndex;
     particleKind = pokemon->IgnoresLoops() == 1 ? 8 : 7;
-    const Vec3 &v = GetParticleViewOrigin();
-    originX = v.x;
-    originZ = v.z;
+    const Vec3 &viewOrigin = GetParticleViewOrigin();
+    originX = viewOrigin.x;
+    originZ = viewOrigin.z;
     worldPos = pokemon->GetShapePosition();
     pokemonPos.x = worldPos->x;
     pokemonPos.y = worldPos->y;
     pokemonPos.z = worldPos->z;
-    d = ((pokemonPos.x - originX - 0x1000) >> 9) - 0x80;
-    g = ((pokemonPos.z - pokemonPos.y - originZ - 0x600) >> 9) - 0x60;
-    pokemonX = d << 5;
-    pokemonY = g << 5;
-    j = 0;
-    l = 0x10000;
-    for (k = 1; k <= line->mLoops[c].mPointCount; k++) {
-        m = j + line->mLoopPoints[c][k].mLength;
-        if (m >= 0x10000) {
-            x = (line->mLoopPoints[c][k - 1].mSignedX - 0x80) << 5;
-            y = (line->mLoopPoints[c][k - 1].mSignedY - 0x60) << 5;
-            deltaX = x - (s16) ((line->mLoopPoints[c][k].mSignedX - 0x80) << 5);
-            deltaY = y - (s16) ((line->mLoopPoints[c][k].mSignedY - 0x60) << 5);
-            n = j;
-            j = m;
-            o = l;
-            r = x << 12;
-            s = y << 12;
-            t = FX_Atan2Idx(deltaX, deltaY) >> 4;
-            u2 = -(gSinCosTable[t * 2] << 5);
-            u3 = -(gSinCosTable[t * 2 + 1] << 5);
-            while (n <= m) {
-                n += 0x1000;
-                r += u2;
-                s += u3;
-                if (n >= o) {
-                    cx = r >> 12;
-                    cy = s >> 12;
-                    j -= 0x10000;
-                    sx = cx - pokemonX;
-                    sy = cy - pokemonY;
-                    o += 0x10000;
-                    aa = (u16) (FX_Sqrt((sx * sx + sy * sy) << 2) << 4 >> 16);
-                    ab = FX_Atan2Idx(sx, sy) >> 4;
-                    if (SpawnLineParticle(line, particleKind, cx, cy, -(gSinCosTable[ab * 2] >> 5),
-                                          -(gSinCosTable[ab * 2 + 1] >> 5), aa >> 2) == -1) {
+    viewX = ((pokemonPos.x - originX - 0x1000) >> 9) - 0x80;
+    viewY = ((pokemonPos.z - pokemonPos.y - originZ - 0x600) >> 9) - 0x60;
+    pokemonX = viewX << 5;
+    pokemonY = viewY << 5;
+    walkedLength = 0;
+    startSpawnLength = 0x10000;
+    for (k = 1; k <= line->mLoops[loopIndex].mPointCount; k++) {
+        segmentEnd = walkedLength + line->mLoopPoints[loopIndex][k].mLength;
+        if (segmentEnd >= 0x10000) {
+            x = (line->mLoopPoints[loopIndex][k - 1].mSignedX - 0x80) << 5;
+            y = (line->mLoopPoints[loopIndex][k - 1].mSignedY - 0x60) << 5;
+            deltaX = x - (s16) ((line->mLoopPoints[loopIndex][k].mSignedX - 0x80) << 5);
+            deltaY = y - (s16) ((line->mLoopPoints[loopIndex][k].mSignedY - 0x60) << 5);
+            currentLength = walkedLength;
+            walkedLength = segmentEnd;
+            nextSpawnLength = startSpawnLength;
+            currentX = x << 12;
+            currentY = y << 12;
+            segmentAngle = FX_Atan2Idx(deltaX, deltaY) >> 4;
+            stepX = -(gSinCosTable[segmentAngle * 2] << 5);
+            stepY = -(gSinCosTable[segmentAngle * 2 + 1] << 5);
+            while (currentLength <= segmentEnd) {
+                currentLength += 0x1000;
+                currentX += stepX;
+                currentY += stepY;
+                if (currentLength >= nextSpawnLength) {
+                    particleX = currentX >> 12;
+                    particleY = currentY >> 12;
+                    walkedLength -= 0x10000;
+                    offsetX = particleX - pokemonX;
+                    offsetY = particleY - pokemonY;
+                    nextSpawnLength += 0x10000;
+                    distance = (u16) (FX_Sqrt((offsetX * offsetX + offsetY * offsetY) << 2) << 4 >> 16);
+                    offsetAngle = FX_Atan2Idx(offsetX, offsetY) >> 4;
+                    if (SpawnLineParticle(line, particleKind, particleX, particleY,
+                                          -(gSinCosTable[offsetAngle * 2] >> 5),
+                                          -(gSinCosTable[offsetAngle * 2 + 1] >> 5), distance >> 2) == -1) {
                         break;
                     }
                 }
             }
         } else {
-            j = m;
+            walkedLength = segmentEnd;
         }
     }
     if (pokemon->IgnoresLoops() == 0) {

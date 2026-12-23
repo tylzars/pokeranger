@@ -23,18 +23,18 @@
 #include "main/code_02029e68.h"
 #include "main/code_0202a140.h"
 
-InfoHpGaugePointObj::InfoHpGaugePointObj(u16 a) : InfoHpGaugeObj(a) {
+InfoHpGaugePointObj::InfoHpGaugePointObj(u16 flags) : InfoHpGaugeObj(flags) {
     mScale = 0x1000;
     mRestAnimId = 0;
     mState = HP_POINT_EMPTY;
     mTimer = 0;
 }
 
-InfoHpGaugePointObj::InfoHpGaugePointObj(InfoHpGaugePointObj &a) : InfoHpGaugeObj(a) {
-    mScale = a.mScale;
-    mRestAnimId = a.mRestAnimId;
-    mState = a.mState;
-    mTimer = a.mTimer;
+InfoHpGaugePointObj::InfoHpGaugePointObj(InfoHpGaugePointObj &source) : InfoHpGaugeObj(source) {
+    mScale = source.mScale;
+    mRestAnimId = source.mRestAnimId;
+    mState = source.mState;
+    mTimer = source.mTimer;
 }
 
 void InfoHpGaugePointObj::UpdateObj() {

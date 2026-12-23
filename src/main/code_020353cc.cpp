@@ -26,9 +26,9 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
             mShrinkRingVisible = 1;
             mRingScale = 0x1000;
             mAngle = 0;
-            s32 d = mBodyOffsetZ;
+            s32 pivotY = mBodyOffsetZ;
             mPivotX = mBodyOffsetX;
-            mPivotY = d;
+            mPivotY = pivotY;
             mStateValue = 2;
             mStateExtraValue = 0;
             mStateTimer = 90;
@@ -45,17 +45,18 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
             break;
         case 10:
             if (mStateTimer == 0) {
-                Vec3 v;
-                Vec3 *w = GetShapePosition();
-                s32 e;
-                s32 f;
-                v.x = w->x;
-                v.y = w->y;
-                v.z = w->z;
-                e = GetLineTypeValue();
-                f = GetLineType();
+                Vec3 shapePosition;
+                Vec3 *position = GetShapePosition();
+                s32 lineTypeValue;
+                s32 lineType;
+                shapePosition.x = position->x;
+                shapePosition.y = position->y;
+                shapePosition.z = position->z;
+                lineTypeValue = GetLineTypeValue();
+                lineType = GetLineType();
                 if (gMapMgr->mCurrentMap != 0 && gMapMgr->mCurrentMap->mCaptureLine != 0) {
-                    SpawnCaptureLineTypeEffect(gMapMgr->mCurrentMap->mCaptureLine, this, &v, f, e);
+                    SpawnCaptureLineTypeEffect(gMapMgr->mCurrentMap->mCaptureLine, this, &shapePosition, lineType,
+                                               lineTypeValue);
                 }
                 mStep = 20;
             } else {

@@ -54,8 +54,8 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             }
             break;
         case 10: {
-            ModeMgr *o = gModeMgr;
-            o->func_v78(GetCharacterPartyIndex(), this);
+            ModeMgr *modeMgr = gModeMgr;
+            modeMgr->func_v78(GetCharacterPartyIndex(), this);
             mHidden = 1;
             mDrawFlags = mDrawFlags | 1;
             mShadow.mHidden = 1;
@@ -69,11 +69,11 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
 
 void Pokemon::UpdateFadeOutState(Vec3 *velocity) {
     if ((mUpdateFrames & 3) == 0) {
-        u8 c = mAlpha;
-        u8 *q = &mAlpha;
-        if (c > 1) {
-            *q = c - 1;
-            SetShadowAlphaRate(&mShadow, c - 1);
+        u8 alpha = mAlpha;
+        u8 *alphaPointer = &mAlpha;
+        if (alpha > 1) {
+            *alphaPointer = alpha - 1;
+            SetShadowAlphaRate(&mShadow, alpha - 1);
         } else {
             RemoveFromPlay();
         }
@@ -92,14 +92,14 @@ void Pokemon::UpdateWarpState(Vec3 *velocity) {
                 if (mKind == 0 || mKind == 2) {
                     PlayWazaSound(gWazaSound, 0x2053);
                 }
-                Vec3 v;
-                Vec3 *r = GetPosition();
-                v.x = r->x;
-                v.y = r->y;
-                v.z = r->z;
-                v.x = mTarget.x;
-                v.z = mTarget.z;
-                SetPosition(&v);
+                Vec3 destination;
+                Vec3 *position = GetPosition();
+                destination.x = position->x;
+                destination.y = position->y;
+                destination.z = position->z;
+                destination.x = mTarget.x;
+                destination.z = mTarget.z;
+                SetPosition(&destination);
                 SetAnimation(11);
                 mStep = 2;
             }
@@ -115,24 +115,24 @@ void Pokemon::UpdateWarpState(Vec3 *velocity) {
 
 // Fly in to the player, pick up the other object there and carry it off
 void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
-    Vec3 v;
+    Vec3 position;
     switch (mStep) {
         case 0:
             SetAnimation(13);
             if (IsInView()) {
                 velocity->y = velocity->y + 0x600;
             } else {
-                Vec3 *r = GetPlayerPosition();
-                v.x = r->x;
-                v.y = r->y;
-                v.z = r->z;
-                v.y = v.y + 0x4000;
-                v.x = v.x - 0x20000;
-                SetPosition(&v);
-                r = GetPlayerPosition();
-                mTarget.x = r->x;
-                mTarget.y = r->y;
-                mTarget.z = r->z;
+                Vec3 *playerPosition = GetPlayerPosition();
+                position.x = playerPosition->x;
+                position.y = playerPosition->y;
+                position.z = playerPosition->z;
+                position.y = position.y + 0x4000;
+                position.x = position.x - 0x20000;
+                SetPosition(&position);
+                playerPosition = GetPlayerPosition();
+                mTarget.x = playerPosition->x;
+                mTarget.y = playerPosition->y;
+                mTarget.z = playerPosition->z;
                 mTargetHeight = mTarget.y;
                 ResetMoveState();
                 mHeading = GetTargetHeading();
@@ -143,14 +143,14 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
         case 1:
             if (AdvanceMove(velocity, 0x600)) {
                 (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->HoldInState13();
-                Vec3 *r = GetPlayerPosition();
-                v.x = r->x;
-                v.y = r->y;
-                v.z = r->z;
-                v.x = v.x + 0x20000;
-                mTarget.x = v.x;
-                mTarget.y = v.y;
-                mTarget.z = v.z;
+                Vec3 *playerPosition = GetPlayerPosition();
+                position.x = playerPosition->x;
+                position.y = playerPosition->y;
+                position.z = playerPosition->z;
+                position.x = position.x + 0x20000;
+                mTarget.x = position.x;
+                mTarget.y = position.y;
+                mTarget.z = position.z;
                 mTargetHeight = mTarget.y + 0x4000;
                 ResetMoveState();
                 mStep = 2;
@@ -162,10 +162,10 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
                 mCharacterFlags &= ~0x10;
                 SetState(115);
             } else {
-                v.x = GetPosition()->x;
-                v.y = GetPosition()->y - 0x2000;
-                v.z = GetPosition()->z + 1;
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->SetPosition(&v);
+                position.x = GetPosition()->x;
+                position.y = GetPosition()->y - 0x2000;
+                position.z = GetPosition()->z + 1;
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->SetPosition(&position);
             }
             break;
     }
@@ -173,7 +173,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
 
 // Carry the other object to the target point, drop it and leave
 void Pokemon::UpdateDeliverState(Vec3 *velocity) {
-    Vec3 v;
+    Vec3 position;
     switch (mStep) {
         case 0:
             SetAnimation(13);
@@ -186,22 +186,22 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
         case 1:
             if (AdvanceMove(velocity, 0x600)) {
                 (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->StopAndEnterState14();
-                Vec3 *r = GetPlayerPosition();
-                v.x = r->x;
-                v.y = r->y;
-                v.z = r->z;
-                v.x = v.x + 0x20000;
-                mTarget.x = v.x;
-                mTarget.y = v.y;
-                mTarget.z = v.z;
+                Vec3 *playerPosition = GetPlayerPosition();
+                position.x = playerPosition->x;
+                position.y = playerPosition->y;
+                position.z = playerPosition->z;
+                position.x = position.x + 0x20000;
+                mTarget.x = position.x;
+                mTarget.y = position.y;
+                mTarget.z = position.z;
                 mTargetHeight = mTarget.y + 0x4000;
                 ResetMoveState();
                 mStep = 2;
             } else {
-                v.x = GetPosition()->x;
-                v.y = GetPosition()->y - 0x2000;
-                v.z = GetPosition()->z + 1;
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->SetPosition(&v);
+                position.x = GetPosition()->x;
+                position.y = GetPosition()->y - 0x2000;
+                position.z = GetPosition()->z + 1;
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->SetPosition(&position);
             }
             break;
         case 2:
@@ -223,21 +223,21 @@ void Pokemon::UpdateChaseLineTailState(Vec3 *velocity) {
             mSteersToTarget = 0;
             mStep = 1;
         case 1: {
-            Vec3 v;
-            if (GetLineTailMapPos(&v)) {
-                mTarget.x = v.x;
-                mTarget.y = v.y;
-                mTarget.z = v.z;
-                Vec3 *q = GetPosition();
-                Vec3 *r = GetPosition();
-                int t;
-                if (ComputeLength2D(q->x - v.x, r->z - v.z) > 0) {
-                    t = GetCirclingHeading();
+            Vec3 tailPosition;
+            if (GetLineTailMapPos(&tailPosition)) {
+                mTarget.x = tailPosition.x;
+                mTarget.y = tailPosition.y;
+                mTarget.z = tailPosition.z;
+                Vec3 *positionForX = GetPosition();
+                Vec3 *positionForZ = GetPosition();
+                int heading;
+                if (ComputeLength2D(positionForX->x - tailPosition.x, positionForZ->z - tailPosition.z) > 0) {
+                    heading = GetCirclingHeading();
                 } else {
-                    int a = GetPosition()->z - v.z;
-                    t = WrapRadians(FX_Atan2(GetPosition()->x - v.x, a));
+                    int deltaZ = GetPosition()->z - tailPosition.z;
+                    heading = WrapRadians(FX_Atan2(GetPosition()->x - tailPosition.x, deltaZ));
                 }
-                mHeading = t;
+                mHeading = heading;
                 mTargetHeading = mHeading;
                 AdvanceMove(velocity, GetRunSpeed());
                 FaceHeading();
@@ -266,10 +266,10 @@ void Pokemon::UpdateCirclePointState(Vec3 *velocity) {
             mMoveStarting = 0;
             mRetargetTimer = 0;
             mSteersToTarget = 0;
-            const Vec3 &v = PickWanderPoint(this);
-            mTarget.x = v.x;
-            mTarget.y = v.y;
-            mTarget.z = v.z;
+            const Vec3 &wanderPoint = PickWanderPoint(this);
+            mTarget.x = wanderPoint.x;
+            mTarget.y = wanderPoint.y;
+            mTarget.z = wanderPoint.z;
             mStateTimer = 0x1e0;
             mStep = 1;
         }
@@ -292,42 +292,42 @@ void Pokemon::UpdateCirclePointState(Vec3 *velocity) {
 
 // Aim beside the target so that the character circles it
 int Pokemon::GetCirclingHeading() {
-    s32 a = WrapRadians(GetTargetHeading() + 0x3ebf);
-    s32 b = a < 0 ? -a : a;
-    s16 s = gSinCosTable[(((b << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-    s32 c;
-    if (a >= 0) {
-        c = gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    s32 angle = WrapRadians(GetTargetHeading() + 0x3ebf);
+    s32 absAngle = angle < 0 ? -angle : angle;
+    s16 cosine = gSinCosTable[(((absAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    s32 sine;
+    if (angle >= 0) {
+        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        c = -gSinCosTable[(((-a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
-    Vec3 v;
-    SetVec(&v, -c, 0, -s);
-    ScaleVec(&v, GetCircleRadius() << 9);
-    Vec3 w;
-    w.x = mTarget.x;
-    w.y = mTarget.y;
-    w.z = mTarget.z;
-    Vec3 *r = AddToVec(&w, v);
-    s32 x = r->x;
-    s32 y = r->y;
-    s32 z = r->z;
+    Vec3 offset;
+    SetVec(&offset, -sine, 0, -cosine);
+    ScaleVec(&offset, GetCircleRadius() << 9);
+    Vec3 offsetTarget;
+    offsetTarget.x = mTarget.x;
+    offsetTarget.y = mTarget.y;
+    offsetTarget.z = mTarget.z;
+    Vec3 *result = AddToVec(&offsetTarget, offset);
+    s32 x = result->x;
+    s32 y = result->y;
+    s32 z = result->z;
     mTarget.x = x;
     mTarget.y = y;
     mTarget.z = z;
-    int t = GetTargetHeading();
-    Vec3 u;
-    u.x = mTarget.x;
-    u.y = mTarget.y;
-    u.z = mTarget.z;
-    r = SubtractFromVec(&u, v);
-    s32 x2 = r->x;
-    s32 y2 = r->y;
-    s32 z2 = r->z;
-    mTarget.x = x2;
-    mTarget.y = y2;
-    mTarget.z = z2;
-    return t;
+    int heading = GetTargetHeading();
+    Vec3 restoredTarget;
+    restoredTarget.x = mTarget.x;
+    restoredTarget.y = mTarget.y;
+    restoredTarget.z = mTarget.z;
+    result = SubtractFromVec(&restoredTarget, offset);
+    s32 restoredX = result->x;
+    s32 restoredY = result->y;
+    s32 restoredZ = result->z;
+    mTarget.x = restoredX;
+    mTarget.y = restoredY;
+    mTarget.z = restoredZ;
+    return heading;
 }
 
 int Pokemon::GetCircleRadius() {
@@ -389,17 +389,17 @@ void Pokemon::UpdateState108(Vec3 *velocity) {
 
 // Move to the middle of the view, set off the effect for mStateValue and leave
 void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
-    Unk0206a318C q;
-    Vec3 m;
-    Vec3 w;
-    int a = GetRunSpeed() * 2;
+    Unk0206a318C effect;
+    Vec3 centerPosition;
+    Vec3 effectPosition;
+    int speed = GetRunSpeed() * 2;
     switch (mStep) {
         case 0: {
             mAnim.mStepsPerCall = 2;
-            const Vec3 &o1 = GetFocusPosition(this);
-            mTarget.x = o1.x;
-            mTarget.y = o1.y;
-            mTarget.z = o1.z;
+            const Vec3 &focusPosition = GetFocusPosition(this);
+            mTarget.x = focusPosition.x;
+            mTarget.y = focusPosition.y;
+            mTarget.z = focusPosition.z;
             mTargetSet = 1;
             mHeading = GetTargetHeading();
             FaceHeading();
@@ -408,7 +408,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             break;
         }
         case 1:
-            AdvanceMove(velocity, a);
+            AdvanceMove(velocity, speed);
             if (GetPosition()->y > 0) {
                 ApplyFall(velocity);
             } else {
@@ -416,46 +416,46 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (AdvanceMove(velocity, a)) {
+            if (AdvanceMove(velocity, speed)) {
                 mHeading = -0x1922;
                 FaceHeading();
                 mStep = 10;
             }
             break;
         case 10: {
-            int k;
+            int effectId;
             mAnim.mStepsPerCall = 1;
-            const Vec3 &o2 = GetFocusPosition(this);
-            s32 x = o2.x;
+            const Vec3 &focusPosition = GetFocusPosition(this);
+            s32 x = focusPosition.x;
             x = (s64) x;
-            SetVec(&m, x, GetPosition()->y, o2.z);
-            SetPosition(&m);
+            SetVec(&centerPosition, x, GetPosition()->y, focusPosition.z);
+            SetPosition(&centerPosition);
             switch (mStateValue) {
                 case 0:
                 case 1:
-                    k = 0x19c;
+                    effectId = 0x19c;
                     break;
                 case 2:
-                    k = 0x19d;
+                    effectId = 0x19d;
                     break;
                 case 3:
-                    k = 0x19e;
+                    effectId = 0x19e;
                     break;
                 case 4:
-                    k = 0x19f;
+                    effectId = 0x19f;
                     break;
                 case 5:
-                    k = 0x1a0;
+                    effectId = 0x1a0;
                     break;
                 default:
-                    k = 0x1a1;
+                    effectId = 0x1a1;
                     break;
             }
-            Vec3 *r = GetPosition();
-            w.x = r->x;
-            w.y = r->y;
-            w.z = r->z;
-            SpawnKindFlagEffect(&q, this, k, &w, 0, 0xffff);
+            Vec3 *position = GetPosition();
+            effectPosition.x = position->x;
+            effectPosition.y = position->y;
+            effectPosition.z = position->z;
+            SpawnKindFlagEffect(&effect, this, effectId, &effectPosition, 0, 0xffff);
             SetAnimation(3);
             mStep = 11;
             break;
@@ -468,30 +468,30 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             break;
         case 20: {
             mAnim.mStepsPerCall = 2;
-            const Vec3 &o3 = GetViewSidePoint(this, 1);
-            mTarget.x = o3.x;
-            mTarget.y = o3.y;
-            mTarget.z = o3.z;
+            const Vec3 &sidePoint = GetViewSidePoint(this, 1);
+            mTarget.x = sidePoint.x;
+            mTarget.y = sidePoint.y;
+            mTarget.z = sidePoint.z;
             ResetMoveState();
             mStep = 21;
             break;
         }
         case 21:
-            AdvanceMove(velocity, a);
+            AdvanceMove(velocity, speed);
             if (IsNearViewSide(this)) {
                 mStep = 22;
             }
             break;
         case 22:
             velocity->y = velocity->y + 0x800;
-            AddHeadingStep(velocity, a, mHeading);
+            AddHeadingStep(velocity, speed, mHeading);
             if (HasRisenOutOfView(this)) {
                 if (mState == 109) {
                     gModeMgr->func_v79(0);
-                    Map *b = gMapMgr->mCurrentMap;
-                    if (b) {
-                        if (b->mCaptureLine) {
-                            SetLineType(b->mCaptureLine, 0, 0, 0);
+                    Map *map = gMapMgr->mCurrentMap;
+                    if (map) {
+                        if (map->mCaptureLine) {
+                            SetLineType(map->mCaptureLine, 0, 0, 0);
                         }
                     }
                 }

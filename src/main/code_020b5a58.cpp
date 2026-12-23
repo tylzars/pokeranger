@@ -26,8 +26,8 @@ VramRef *DestructVramRef(VramRef *ref) {
 
 TextureVramMgr::TextureVramMgr()
     : mTextureRefs(0), mPaletteRefs(0), mFreeRefs(NULL), mReleasedRefs(NULL), mFreePendingRefs(NULL) {
-    VramRef *q;
-    HeapBlock *p;
+    VramRef *ref;
+    HeapBlock *node;
     s32 i;
     gTextureVramMgr = this;
     if (mFreeNodeHeap.mHead != NULL) {
@@ -35,21 +35,21 @@ TextureVramMgr::TextureVramMgr()
     }
     mFreeNodeHeap.mStart = 0;
     mFreeNodeHeap.mEnd = TEXTURE_VRAM_REF_COUNT;
-    p = mFreeNodeBlocks;
+    node = mFreeNodeBlocks;
     for (i = 0; i < TEXTURE_VRAM_REF_COUNT; i++) {
-        AllocHeapBlockFromStart(&mFreeNodeHeap, p, 1, 1);
-        p++;
+        AllocHeapBlockFromStart(&mFreeNodeHeap, node, 1, 1);
+        node++;
     }
-    q = (VramRef *) ConstructArrayInBuffer((u8 *) AllocFromIndexedHeap(0x2808, 0), TEXTURE_VRAM_REF_COUNT, 0x14, 8,
-                                           (void (*)(void *)) ConstructVramRef, (void (*)(void *)) DestructVramRef);
+    ref = (VramRef *) ConstructArrayInBuffer((u8 *) AllocFromIndexedHeap(0x2808, 0), TEXTURE_VRAM_REF_COUNT, 0x14, 8,
+                                             (void (*)(void *)) ConstructVramRef, (void (*)(void *)) DestructVramRef);
     for (i = 0; i < TEXTURE_VRAM_REF_COUNT; i++) {
-        q->mNext = mFreeRefs;
-        if (q->mNext != NULL) {
-            q->mNext->mPrev = q;
+        ref->mNext = mFreeRefs;
+        if (ref->mNext != NULL) {
+            ref->mNext->mPrev = ref;
         }
-        q->mPrev = NULL;
-        mFreeRefs = q;
-        q++;
+        ref->mPrev = NULL;
+        mFreeRefs = ref;
+        ref++;
     }
     ResetVramHeaps(this, 0x40000, 0x10000);
 }

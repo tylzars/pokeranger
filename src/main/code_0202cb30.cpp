@@ -162,8 +162,8 @@ static const ObjDescName gPokemonObjDescNames[16] = {
     {15, gStandFlyObjDescName},
 };
 
-inline Shadow::Shadow(s32 a) {
-    InitShadow(this, a);
+inline Shadow::Shadow(s32 size) {
+    InitShadow(this, size);
 }
 
 Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)

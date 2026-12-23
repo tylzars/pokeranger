@@ -37,23 +37,23 @@ BOOL IsCharacterShownOnMap(Character *character) {
 }
 
 s32 Character::GetMapIconKind() {
-    u32 f;
+    u32 flags;
     if (IsCharacterShownOnMap(this) != 0) {
         if ((mCharacterFlags & 0x400000) != 0) {
             return 7;
         }
         if (HasMapIcon() != 0) {
-            f = mCharacterFlags;
-            if ((f & 0x4000000) != 0) {
+            flags = mCharacterFlags;
+            if ((flags & 0x4000000) != 0) {
                 return 2;
             }
-            if ((f & 0x8000000) != 0) {
+            if ((flags & 0x8000000) != 0) {
                 return 4;
             }
-            if ((f & 0x10000000) != 0) {
+            if ((flags & 0x10000000) != 0) {
                 return 3;
             }
-            if ((f & 0x20000000) != 0) {
+            if ((flags & 0x20000000) != 0) {
                 return 5;
             }
             if (GetCharacterKind() == 1) {
@@ -123,37 +123,38 @@ void DeleteControlClear(Unk02003260B *control) {
     control->mInUse = 0;
 }
 
-CharacterMgr::CharacterMgr(u32 b) : mCharacterCount(b), mUsedHead(0), mFreeHead(0), mUnk_24(0), mUnk_28(-1) {
+CharacterMgr::CharacterMgr(u32 characterCount)
+    : mCharacterCount(characterCount), mUsedHead(0), mFreeHead(0), mUnk_24(0), mUnk_28(-1) {
     u32 i;
     u32 j;
-    Player *p;
-    Player *q;
-    Unk02003260B *r;
-    Unk02003260B *s;
+    Player *character;
+    Player *characters;
+    Unk02003260B *control;
+    Unk02003260B *controls;
     s32 k;
-    Map *e;
+    Map *map;
 
     __cxa_vec_ctor(mOutlinePaletteVram, 5, 12, (void (*)(void *)) ConstructTextureVram,
                    (void (*)(void *)) DestructTextureVram);
     gCharacterMgr = this;
     mCharacters = (Player *) AllocBlock(mCharacterCount * 0x920);
-    q = mCharacters;
-    e = NULL;
+    characters = mCharacters;
+    map = NULL;
     for (i = 0; i < mCharacterCount; i++) {
-        p = q + i;
-        new (p) UnkStruct_02003ca8(e);
-        delete p;
+        character = characters + i;
+        new (character) UnkStruct_02003ca8(map);
+        delete character;
     }
     mCharacterHandles = new ClearedCharacterHandle[mCharacterCount];
     mIdCacheHandles = new ClearedCharacterHandle[8];
     mIdCacheIndex = 0;
     mControls = (Unk02003260B *) AllocBlock(mCharacterCount * 0x74);
-    s = mControls;
+    controls = mControls;
     for (j = 0; j < mCharacterCount; j++) {
-        r = s + j;
-        new (r) ControlClear;
-        if (r != NULL) {
-            r->vfunc_04();
+        control = controls + j;
+        new (control) ControlClear;
+        if (control != NULL) {
+            control->vfunc_04();
         }
     }
     for (k = 0; k < 5; k++) {

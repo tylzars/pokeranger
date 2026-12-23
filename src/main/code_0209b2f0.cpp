@@ -3394,15 +3394,15 @@ s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
         case 0: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
-            bool v = x != 0;
-            gModeMgr->SetIdleScript(mPartyIndex, mStack[mStackTop--], y, v);
+            bool cancelsOnMove = x != 0;
+            gModeMgr->SetIdleScript(mPartyIndex, mStack[mStackTop--], y, cancelsOnMove);
             mStack[++mStackTop] = 0;
             break;
         }
 
         case 1: {
-            s32 v = gModeMgr->GetIdleScript(mPartyIndex) != 0 ? 1 : 0;
-            mStack[++mStackTop] = v;
+            s32 hasIdleScript = gModeMgr->GetIdleScript(mPartyIndex) != 0 ? 1 : 0;
+            mStack[++mStackTop] = hasIdleScript;
             break;
         }
 
@@ -3415,8 +3415,8 @@ s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
         }
 
         case 3: {
-            s32 v = gModeMgr->GetDelayedScript(mPartyIndex) != 0 ? 1 : 0;
-            mStack[++mStackTop] = v;
+            s32 hasDelayedScript = gModeMgr->GetDelayedScript(mPartyIndex) != 0 ? 1 : 0;
+            mStack[++mStackTop] = hasDelayedScript;
             break;
         }
     }
@@ -3441,8 +3441,8 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
         case 3: {
             s32 x = mStack[mStackTop--];
             s32 i = 0;
-            s32 n = record->mResultPokemonCount;
-            for (; i < n; i++) {
+            s32 resultCount = record->mResultPokemonCount;
+            for (; i < resultCount; i++) {
                 if (x == record->mResults[i].mPokemonId) {
                     result++;
                 }
@@ -3450,10 +3450,10 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
             break;
         }
         case 4: {
-            s32 n;
+            s32 resultCount;
             s32 i = 0;
-            n = record->mResultPokemonCount;
-            for (; i < n; i++) {
+            resultCount = record->mResultPokemonCount;
+            for (; i < resultCount; i++) {
                 if (record->mResults[i].mCaptured != 0) {
                     result++;
                 }
@@ -3461,11 +3461,11 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
             break;
         }
         case 5: {
-            s32 n;
+            s32 resultCount;
             s32 x = mStack[mStackTop--];
             s32 i = 0;
-            n = record->mResultPokemonCount;
-            for (; i < n; i++) {
+            resultCount = record->mResultPokemonCount;
+            for (; i < resultCount; i++) {
                 if (record->mResults[i].mCaptured != 0) {
                     if (x == record->mResults[i].mPokemonId) {
                         result++;
@@ -3486,8 +3486,8 @@ s32 ScriptThread::ScriptExecCapture(s32) {
     s32 operation = mStack[mStackTop--];
     switch (operation) {
         case 0: {
-            s32 v = AddPokemonEntryOrReset(gScriptMgr, mStack[mStackTop--]);
-            mStack[++mStackTop] = v;
+            s32 result = AddPokemonEntryOrReset(gScriptMgr, mStack[mStackTop--]);
+            mStack[++mStackTop] = result;
             break;
         }
         case 1: {
@@ -3503,8 +3503,8 @@ s32 ScriptThread::ScriptExecCapture(s32) {
             mStack[mStackTop] = 0;
             break;
         case 3: {
-            s32 v = AddSpeciesEntry(gScriptMgr, mStack[mStackTop--]);
-            mStack[++mStackTop] = v;
+            s32 result = AddSpeciesEntry(gScriptMgr, mStack[mStackTop--]);
+            mStack[++mStackTop] = result;
             break;
         }
         case 4: {
@@ -3515,9 +3515,9 @@ s32 ScriptThread::ScriptExecCapture(s32) {
             break;
         }
         case 5: {
-            Character *p = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-            if (p != NULL) {
-                gScriptMgr->mEncountPokemonId = p->GetSpeciesNo();
+            Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+            if (character != NULL) {
+                gScriptMgr->mEncountPokemonId = character->GetSpeciesNo();
             }
             mStack[++mStackTop] = 0;
             break;
@@ -3566,47 +3566,47 @@ s32 ScriptThread::ScriptExecCharacterScript(s32) {
         case 0: {
             s32 x = FindYakumono(gCharacterMgr, lookupId);
             if (x != -1) {
-                Character *p = FindCharacter(gCharacterMgr, x);
-                if (p != NULL) {
-                    p->SetHelpDoneScriptId(value);
+                Character *character = FindCharacter(gCharacterMgr, x);
+                if (character != NULL) {
+                    character->SetHelpDoneScriptId(value);
                 }
             }
             break;
         }
         case 1: {
-            Character *p = FindCharacter(gCharacterMgr, lookupId);
-            if (p != NULL) {
-                if (p->GetCharacterKind() == 5) {
-                    p->SetHelpDoneScriptId(value);
+            Character *character = FindCharacter(gCharacterMgr, lookupId);
+            if (character != NULL) {
+                if (character->GetCharacterKind() == 5) {
+                    character->SetHelpDoneScriptId(value);
                 }
             }
             break;
         }
         case 2: {
-            Character *p = FindCharacter(gCharacterMgr, lookupId);
-            if (p != NULL) {
-                p->mTalkScriptId = value;
+            Character *character = FindCharacter(gCharacterMgr, lookupId);
+            if (character != NULL) {
+                character->mTalkScriptId = value;
             }
             break;
         }
         case 3: {
-            Character *p = FindCharacter(gCharacterMgr, lookupId);
-            if (p != NULL) {
-                RemoveCharacterScript(gCharacterMgr, p);
+            Character *character = FindCharacter(gCharacterMgr, lookupId);
+            if (character != NULL) {
+                RemoveCharacterScript(gCharacterMgr, character);
             }
             break;
         }
         case 4: {
-            Character *p = FindCharacter(gCharacterMgr, lookupId);
-            if (p != NULL) {
-                SetCharacterScript(gCharacterMgr, p, CHARACTER_SCRIPT_WAIT);
+            Character *character = FindCharacter(gCharacterMgr, lookupId);
+            if (character != NULL) {
+                SetCharacterScript(gCharacterMgr, character, CHARACTER_SCRIPT_WAIT);
             }
             break;
         }
         case 5: {
-            Character *p = FindCharacter(gCharacterMgr, lookupId);
-            if (p != NULL) {
-                SetCharacterScript(gCharacterMgr, p, value);
+            Character *character = FindCharacter(gCharacterMgr, lookupId);
+            if (character != NULL) {
+                SetCharacterScript(gCharacterMgr, character, value);
             }
             break;
         }
@@ -3617,19 +3617,19 @@ s32 ScriptThread::ScriptExecCharacterScript(s32) {
 s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
     switch (mStack[mStackTop--]) {
         case 0: {
-            s32 v = gGameData->mParties[mPartyIndex].mMemberCount;
-            mStack[++mStackTop] = v;
+            s32 memberCount = gGameData->mParties[mPartyIndex].mMemberCount;
+            mStack[++mStackTop] = memberCount;
             break;
         }
         case 30: {
             u32 x = mStack[mStackTop--];
             mStackTop--;
-            Party *p = &gGameData->mParties[mPartyIndex];
-            if (x > p->mMemberCount) {
+            Party *party = &gGameData->mParties[mPartyIndex];
+            if (x > party->mMemberCount) {
                 mStack[++mStackTop] = -1;
                 break;
             }
-            mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, GetMemberCharacter(p, x));
+            mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, GetMemberCharacter(party, x));
             break;
         }
         case 1: {
@@ -3641,74 +3641,76 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             break;
         }
         case 38: {
-            s32 v = GetSpeciesNo(mStack[mStackTop--]);
-            SetZukanEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            s32 speciesNo = GetSpeciesNo(mStack[mStackTop--]);
+            SetZukanEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], speciesNo);
             mStack[++mStackTop] = 0;
             break;
         }
         case 2: {
-            s32 v = GetSpeciesNo(mStack[mStackTop--]);
-            SetZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            s32 speciesNo = GetSpeciesNo(mStack[mStackTop--]);
+            SetZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], speciesNo);
             mStack[++mStackTop] = 0;
             break;
         }
         case 36: {
-            s32 v = GetSpeciesNo(mStack[mStackTop--]);
-            ClearZukanEntry(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            s32 speciesNo = GetSpeciesNo(mStack[mStackTop--]);
+            ClearZukanEntry(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], speciesNo);
             mStack[++mStackTop] = 0;
             break;
         }
         case 3: {
-            s32 v = GetListYakumonoIndex(mStack[mStackTop--]);
-            NopRecordYakumonoSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            s32 yakumonoIndex = GetListYakumonoIndex(mStack[mStackTop--]);
+            NopRecordYakumonoSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex],
+                                  yakumonoIndex);
             mStack[++mStackTop] = 0;
             break;
         }
         case 4: {
-            s32 v = GetListYakumonoIndex(mStack[mStackTop--]);
-            NopRecordYakumonoReaction(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            s32 yakumonoIndex = GetListYakumonoIndex(mStack[mStackTop--]);
+            NopRecordYakumonoReaction(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex],
+                                      yakumonoIndex);
             mStack[++mStackTop] = 0;
             break;
         }
         case 5: {
-            s32 v = 24 - gGameData->mParties[mPartyIndex].mMemberCount;
-            mStack[++mStackTop] = v;
+            s32 freeSlotCount = 24 - gGameData->mParties[mPartyIndex].mMemberCount;
+            mStack[++mStackTop] = freeSlotCount;
             break;
         }
         case 6: {
-            s32 v = gMissionData->mMissionId;
-            if (v >= 0x1000) {
-                s32 t = v - 0x1000;
-                if (t < 0) {
-                    t = 0;
+            s32 missionId = gMissionData->mMissionId;
+            if (missionId >= 0x1000) {
+                s32 scenarioIndex = missionId - 0x1000;
+                if (scenarioIndex < 0) {
+                    scenarioIndex = 0;
                 }
-                v = gMissionData->mScenarioList[t].mMapMissionId;
+                missionId = gMissionData->mScenarioList[scenarioIndex].mMapMissionId;
             }
-            mStack[++mStackTop] = v;
+            mStack[++mStackTop] = missionId;
             break;
         }
         case 7: {
-            s32 v = GetSpeciesNo(mStack[mStackTop--]);
-            mStack[++mStackTop] =
-                IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            s32 speciesNo = GetSpeciesNo(mStack[mStackTop--]);
+            mStack[++mStackTop] = IsZukanEntrySeenOnly(
+                gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], speciesNo);
             break;
         }
         case 8: {
-            s32 v = GetSpeciesNo(mStack[mStackTop--]);
-            mStack[++mStackTop] =
-                IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            s32 speciesNo = GetSpeciesNo(mStack[mStackTop--]);
+            mStack[++mStackTop] = IsZukanEntryCaptured(
+                gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], speciesNo);
             break;
         }
         case 9: {
-            s32 v = GetListYakumonoIndex(mStack[mStackTop--]);
-            mStack[++mStackTop] =
-                IsYakumonoEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            s32 yakumonoIndex = GetListYakumonoIndex(mStack[mStackTop--]);
+            mStack[++mStackTop] = IsYakumonoEntrySeen(
+                gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], yakumonoIndex);
             break;
         }
         case 10: {
-            s32 v = GetListYakumonoIndex(mStack[mStackTop--]);
-            mStack[++mStackTop] =
-                IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            s32 yakumonoIndex = GetListYakumonoIndex(mStack[mStackTop--]);
+            mStack[++mStackTop] = IsYakumonoReactionSeen(
+                gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], yakumonoIndex);
             break;
         }
         case 11:
@@ -3719,35 +3721,35 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
                 gScriptMgr->mRandomValue = RandomBelow(&gMapMgr->mRandom, 0x00010000);
             }
             {
-                s32 v = gScriptMgr->mRandomValue;
-                mStack[++mStackTop] = v;
+                s32 randomValue = gScriptMgr->mRandomValue;
+                mStack[++mStackTop] = randomValue;
             }
             break;
         case 13:
             mStack[++mStackTop] = 19;
             break;
         case 14: {
-            s32 n = 0;
+            s32 capturedCount = 0;
             s32 i = 0;
             for (; i < 214; i++) {
                 if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], i) !=
                     0) {
-                    n++;
+                    capturedCount++;
                 }
             }
-            mStack[++mStackTop] = n;
+            mStack[++mStackTop] = capturedCount;
             break;
         }
         case 15: {
-            s32 n = 0;
+            s32 reactionCount = 0;
             s32 i = 0;
             for (; i < 214; i++) {
                 if (IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex],
                                            i) != 0) {
-                    n++;
+                    reactionCount++;
                 }
             }
-            mStack[++mStackTop] = n;
+            mStack[++mStackTop] = reactionCount;
             break;
         }
         case 16:
@@ -3758,8 +3760,8 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             mStack[++mStackTop] = 0;
             break;
         case 18: {
-            s32 v = GetScriptParam(mScriptMgr, mParamBase + mStack[mStackTop--]);
-            mStack[++mStackTop] = v;
+            s32 scriptParam = GetScriptParam(mScriptMgr, mParamBase + mStack[mStackTop--]);
+            mStack[++mStackTop] = scriptParam;
             break;
         }
         case 19:
@@ -3780,10 +3782,10 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             mStack[++mStackTop] = 0;
             break;
         case 22: {
-            Character *o = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-            if (o != NULL) {
-                PolygonEffectRef r;
-                SpawnRepeatingParticleEffect(&r, gPolygonEffectMgr, o, mStack[mStackTop--]);
+            Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+            if (character != NULL) {
+                PolygonEffectRef effectRef;
+                SpawnRepeatingParticleEffect(&effectRef, gPolygonEffectMgr, character, mStack[mStackTop--]);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -3825,18 +3827,18 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             s32 x = mStack[mStackTop--];
             mStack[++mStackTop] = 0;
             if (isResumed == 0) {
-                MessageWindow *p = mMessageWindow;
-                if (p != NULL) {
-                    if (p != NULL) {
-                        p->~MessageWindow();
-                        ::operator delete(p);
+                MessageWindow *window = mMessageWindow;
+                if (window != NULL) {
+                    if (window != NULL) {
+                        window->~MessageWindow();
+                        ::operator delete(window);
                     }
                 }
                 mMessageWindow = ShowCharacterMessage(2, 0, x);
-                s32 c = mMessageLines;
-                s32 d = mMessageWidth;
-                if ((d | c) != 0) {
-                    mMessageWindow->SetSize(c, d);
+                s32 lineCount = mMessageLines;
+                s32 width = mMessageWidth;
+                if ((width | lineCount) != 0) {
+                    mMessageWindow->SetSize(lineCount, width);
                     mMessageWidth = 0;
                     mMessageLines = 0;
                 }
@@ -3853,9 +3855,9 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             mStack[++mStackTop] = 0;
             break;
         case 32: {
-            Character *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-            MenuMgr *t = data_020f4724;
-            func_02070c4c(t, o->GetSpawnMapId());
+            Character *character = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+            MenuMgr *menuMgr = data_020f4724;
+            func_02070c4c(menuMgr, character->GetSpawnMapId());
             mStack[++mStackTop] = 0;
             break;
         }
@@ -3872,19 +3874,19 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
                 func_02070aac(data_020f4724, 17, 128, 96, 0);
                 return 1;
             }
-            s32 v = data_020f4724->mUnk_09c != NULL ? data_020f4724->mUnk_09c->GetMenuChoice() : -1;
-            if (v == -1) {
+            s32 menuChoice = data_020f4724->mUnk_09c != NULL ? data_020f4724->mUnk_09c->GetMenuChoice() : -1;
+            if (menuChoice == -1) {
                 return 1;
             }
-            mStack[++mStackTop] = v;
+            mStack[++mStackTop] = menuChoice;
             return 3;
         }
         case 37: {
             SetMenuStatus(&gGameData->mParties[mPartyIndex]);
-            s32 v = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mPartnerGaugeMax - 1;
-            MenuMgr *t = data_020f4724;
-            if (v >= 0) {
-                StartHpGaugePartnerHop(&t->mUnk_0b4, v);
+            s32 segment = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mPartnerGaugeMax - 1;
+            MenuMgr *menuMgr = data_020f4724;
+            if (segment >= 0) {
+                StartHpGaugePartnerHop(&menuMgr->mUnk_0b4, segment);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4899,18 +4901,18 @@ s32 ScriptThread::ScriptExecTrial(s32) {
                     }
                     break;
                 case 1: {
-                    s32 t = result->mScore;
-                    mStack[++mStackTop] = t;
+                    s32 score = result->mScore;
+                    mStack[++mStackTop] = score;
                     break;
                 }
                 case 2: {
-                    s32 t = result->mCaptureCount;
-                    mStack[++mStackTop] = t;
+                    s32 captureCount = result->mCaptureCount;
+                    mStack[++mStackTop] = captureCount;
                     break;
                 }
                 case 3: {
-                    s32 t = result->mPlayFrames;
-                    mStack[++mStackTop] = t;
+                    s32 playFrames = result->mPlayFrames;
+                    mStack[++mStackTop] = playFrames;
                     break;
                 }
             }
@@ -4956,11 +4958,11 @@ s32 ScriptThread::ScriptExecCompe(s32) {
     s32 i;
     switch (command) {
         case 0: {
-            CompeResult *q = gModeMgr->GetCompeResult(mPartyIndex);
-            if (q != NULL) {
+            CompeResult *compeResult = gModeMgr->GetCompeResult(mPartyIndex);
+            if (compeResult != NULL) {
                 {
-                    s32 t = q->mCompeTimeUp;
-                    mStack[++mStackTop] = t;
+                    s32 timeUp = compeResult->mCompeTimeUp;
+                    mStack[++mStackTop] = timeUp;
                 }
             } else {
                 mStack[++mStackTop] = count;
@@ -4968,11 +4970,11 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 1: {
-            CompeResult *q = gModeMgr->GetCompeResult(mPartyIndex);
-            if (q != NULL) {
+            CompeResult *compeResult = gModeMgr->GetCompeResult(mPartyIndex);
+            if (compeResult != NULL) {
                 {
-                    s32 t = q->mCompeScore;
-                    mStack[++mStackTop] = t;
+                    s32 score = compeResult->mCompeScore;
+                    mStack[++mStackTop] = score;
                 }
             } else {
                 mStack[++mStackTop] = count;
@@ -4987,34 +4989,35 @@ s32 ScriptThread::ScriptExecCompe(s32) {
                 }
             }
             for (i = 0; i < 214; i++) {
-                u8 *t = map->mSpeciesCaptureCounts;
-                s32 f = t != NULL ? ((t[i] & 1) > 0 ? 1 : 0) : 0;
-                if (f != 0) {
+                u8 *speciesCounts = map->mSpeciesCaptureCounts;
+                s32 isCaptured = speciesCounts != NULL ? ((speciesCounts[i] & 1) > 0 ? 1 : 0) : 0;
+                if (isCaptured != 0) {
                     count++;
                 }
             }
             mStack[++mStackTop] = count;
             break;
         case 3: {
-            u8 *t2 = (u8 *) AllocBlock(214);
-            func_020d342c(t2, count, 214);
+            u8 *capturedSpecies = (u8 *) AllocBlock(214);
+            func_020d342c(capturedSpecies, count, 214);
             for (i = 0; i < 214; i++) {
-                s32 f = map->mSpeciesCaptureCounts != NULL ? ((map->mSpeciesCaptureCounts[i] & 1) > 0 ? 1 : 0) : 0;
-                if (f != 0) {
-                    t2[i] = 1;
+                s32 isCaptured =
+                    map->mSpeciesCaptureCounts != NULL ? ((map->mSpeciesCaptureCounts[i] & 1) > 0 ? 1 : 0) : 0;
+                if (isCaptured != 0) {
+                    capturedSpecies[i] = 1;
                     count++;
                 }
             }
             for (i = 0; i < 214; i++) {
-                if (t2[i] != 0) {
-                    s32 f = map->mSpeciesCaptureCounts != NULL ? (map->mSpeciesCaptureCounts[i] >> 1) : 0;
-                    if (f != 0) {
+                if (capturedSpecies[i] != 0) {
+                    s32 mapCaptureCount = map->mSpeciesCaptureCounts != NULL ? (map->mSpeciesCaptureCounts[i] >> 1) : 0;
+                    if (mapCaptureCount != 0) {
                         count--;
                     }
                 }
             }
             mStack[++mStackTop] = count;
-            ::operator delete(t2);
+            ::operator delete(capturedSpecies);
             break;
         }
         case 4:
@@ -5022,11 +5025,11 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             mStack[++mStackTop] = count;
             break;
         case 5: {
-            CompeResult *q = gModeMgr->GetCompeResult(mPartyIndex);
-            if (q != NULL) {
+            CompeResult *compeResult = gModeMgr->GetCompeResult(mPartyIndex);
+            if (compeResult != NULL) {
                 {
-                    s32 t = q->mCompeCancelled;
-                    mStack[++mStackTop] = t;
+                    s32 cancelled = compeResult->mCompeCancelled;
+                    mStack[++mStackTop] = cancelled;
                 }
             } else {
                 mStack[++mStackTop] = count;
@@ -5034,11 +5037,11 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 6: {
-            CompeResult *q = gModeMgr->GetCompeResult(mPartyIndex);
-            if (q != NULL) {
+            CompeResult *compeResult = gModeMgr->GetCompeResult(mPartyIndex);
+            if (compeResult != NULL) {
                 {
-                    s32 t = q->mCompeKnockedOut;
-                    mStack[++mStackTop] = t;
+                    s32 knockedOut = compeResult->mCompeKnockedOut;
+                    mStack[++mStackTop] = knockedOut;
                 }
             } else {
                 mStack[++mStackTop] = count;
@@ -5046,11 +5049,11 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 7: {
-            CompeResult *q = gModeMgr->GetCompeResult(mPartyIndex);
-            if (q != NULL) {
+            CompeResult *compeResult = gModeMgr->GetCompeResult(mPartyIndex);
+            if (compeResult != NULL) {
                 {
-                    s32 t = q->mCompeCaptureCount;
-                    mStack[++mStackTop] = t;
+                    s32 captureCount = compeResult->mCompeCaptureCount;
+                    mStack[++mStackTop] = captureCount;
                 }
             } else {
                 mStack[++mStackTop] = count;

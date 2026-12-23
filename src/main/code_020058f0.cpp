@@ -36,7 +36,7 @@ inline TPTargetCharacter::TPTargetCharacter() {
     mTouchOwner = 0;
 }
 
-Character::Character(Map *b) : CollCommon(0, this), MapAccess(b), MapColl(0x1000) {
+Character::Character(Map *map) : CollCommon(0, this), MapAccess(map), MapColl(0x1000) {
     mMgrNext = 0;
     mMgrPrev = 0;
     mCharacterHeading = 0;

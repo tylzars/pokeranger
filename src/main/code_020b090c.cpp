@@ -41,8 +41,8 @@
 
 #pragma thumb on
 
-static inline BOOL IsReaderFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsReaderFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 static MessageTextReader *gMessageTextReader;

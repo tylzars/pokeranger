@@ -9,10 +9,10 @@ ObjMainMgr *gObjMainMgr;
 
 #pragma thumb off
 
-ObjMainMgr::ObjMainMgr(s32 b) : ObjMgrBase(b) {
+ObjMainMgr::ObjMainMgr(s32 vramSize) : ObjMgrBase(vramSize) {
     gObjMainMgr = this;
 }
 
-ObjSubMgr::ObjSubMgr(s32 b) : ObjMgrBase(b) {
+ObjSubMgr::ObjSubMgr(s32 vramSize) : ObjMgrBase(vramSize) {
     gObjSubMgr = this;
 }

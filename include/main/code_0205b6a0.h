@@ -307,7 +307,7 @@ public:
 
 class MapSpecialLaplace {
 public:
-    MapSpecialLaplace(Map *a, s32 b);
+    MapSpecialLaplace(Map *map, s32 entryIndex);
     virtual ~MapSpecialLaplace();
 };
 

@@ -149,16 +149,16 @@ static inline Unk02008364A IsMemberRidden(Party *party, s32 index) {
     return found;
 }
 
-BOOL Player::StopRide(Vec3 *goal, s32 isAnimated, s32 param_3) {
-    mRidePokemonLeaves = param_3;
+BOOL Player::StopRide(Vec3 *goal, s32 isAnimated, s32 ridePokemonLeaves) {
+    mRidePokemonLeaves = ridePokemonLeaves;
     SetCharacterHandle(&mRideHandle, NULL);
     if (mKind == 1) {
-        Party *p = &gGameData->mParties[mPartyIndex];
-        s32 count = p->mMemberCount;
+        Party *party = &gGameData->mParties[mPartyIndex];
+        s32 count = party->mMemberCount;
         s32 i;
         for (i = 0; i < count; i++) {
             if (IsMemberRidden(&gGameData->mParties[mPartyIndex], i)) {
-                SetCharacterHandle(&mRideHandle, GetMemberCharacter(p, i));
+                SetCharacterHandle(&mRideHandle, GetMemberCharacter(party, i));
                 break;
             }
         }
@@ -318,8 +318,8 @@ void Player::func_v2(CollCommon *other) {
         u8 hitKind = other->mHitKind;
         Character *source = other->mOwner;
         if (hitKind == 1) {
-            Unk02007bc4A i = (Unk02007bc4A) self->mState;
-            if (gPlayerStateFlags[i].mFlags[7] == 0) {
+            Unk02007bc4A state = (Unk02007bc4A) self->mState;
+            if (gPlayerStateFlags[state].mFlags[7] == 0) {
                 return;
             }
             if (self->mCharacterFlags & 0x80000) {
@@ -332,8 +332,8 @@ void Player::func_v2(CollCommon *other) {
             gModeMgr->TryRequestCaptureAt(self->mPartyIndex, &party->mCameraGoal, source);
             self->mNoHitTimer = 60;
         } else if (hitKind == 2) {
-            Unk02007bc4A i1 = (Unk02007bc4A) self->mState;
-            if (gPlayerStateFlags[i1].mFlags[8] == 0) {
+            Unk02007bc4A state = (Unk02007bc4A) self->mState;
+            if (gPlayerStateFlags[state].mFlags[8] == 0) {
                 return;
             }
             push.z = 0;
@@ -381,8 +381,8 @@ void Player::func_v2(CollCommon *other) {
                 self->mInvincible = FALSE;
             }
         } else if (hitKind == 3) {
-            Unk02007bc4A i2 = (Unk02007bc4A) self->mState;
-            if (gPlayerStateFlags[i2].mFlags[9] == 0) {
+            Unk02007bc4A state = (Unk02007bc4A) self->mState;
+            if (gPlayerStateFlags[state].mFlags[9] == 0) {
                 return;
             }
             if (source == NULL) {
@@ -401,8 +401,8 @@ void Player::func_v2(CollCommon *other) {
             gModeMgr->ForceCaptureAt(self->mPartyIndex, &midpoint, source);
             self->mNoHitTimer = 3;
         } else if (hitKind == 4) {
-            Unk02007bc4A i3 = (Unk02007bc4A) self->mState;
-            if (gPlayerStateFlags[i3].mFlags[10] == 0) {
+            Unk02007bc4A state = (Unk02007bc4A) self->mState;
+            if (gPlayerStateFlags[state].mFlags[10] == 0) {
                 return;
             }
             if (source == NULL) {
@@ -439,8 +439,8 @@ void Player::func_v2(CollCommon *other) {
             }
         }
         {
-            Unk02007bc4A i4 = (Unk02007bc4A) self->mState;
-            if (gPlayerStateFlags[i4].mFlags[7] != 0) {
+            Unk02007bc4A state = (Unk02007bc4A) self->mState;
+            if (gPlayerStateFlags[state].mFlags[7] != 0) {
                 ModeMgr *g = gModeMgr;
                 g->TryRequestCaptureAt(self->mPartyIndex, self->GetPosition(), source);
             }

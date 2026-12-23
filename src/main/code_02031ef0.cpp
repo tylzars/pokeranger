@@ -708,7 +708,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
     Vec3 goalCopy;
     s32 value;
     s32 deltaZ;
-    s32 temp;
+    s32 sineOrAngle;
     Vec3 *goalPtr;
     targetPos.z = 0;
     targetPos.y = 0;
@@ -726,16 +726,16 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 playerPos = *GetPlayerPosition();
                 CopyVec(&goal, &playerPos);
                 if (heading >= 0) {
-                    temp = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    sineOrAngle = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 } else {
-                    temp = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    sineOrAngle = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 }
-                goal.x = goal.x - temp * 4;
-                temp = heading;
-                if (temp < 0) {
-                    temp = -temp;
+                goal.x = goal.x - sineOrAngle * 4;
+                sineOrAngle = heading;
+                if (sineOrAngle < 0) {
+                    sineOrAngle = -sineOrAngle;
                 }
-                goal.z = goal.z - gSinCosTable[(((temp << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
+                goal.z = goal.z - gSinCosTable[(((sineOrAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
                 mTarget.x = goal.x;
                 mTarget.y = goal.y;
                 mTarget.z = goal.z;
@@ -808,16 +808,16 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 }
                 CopyVec(&goal, &targetPos);
                 if (heading >= 0) {
-                    temp = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    sineOrAngle = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 } else {
-                    temp = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    sineOrAngle = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 }
-                goal.x = goal.x - temp * 4;
-                temp = heading;
-                if (temp < 0) {
-                    temp = -temp;
+                goal.x = goal.x - sineOrAngle * 4;
+                sineOrAngle = heading;
+                if (sineOrAngle < 0) {
+                    sineOrAngle = -sineOrAngle;
                 }
-                goal.z = goal.z - gSinCosTable[(((temp << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
+                goal.z = goal.z - gSinCosTable[(((sineOrAngle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
                 mTarget.x = goal.x;
                 mTarget.y = goal.y;
                 mTarget.z = goal.z;

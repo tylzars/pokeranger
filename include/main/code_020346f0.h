@@ -439,7 +439,7 @@ public:
     void UpdateSpinState(Vec3 *b);
     void UpdateHopState(Vec3 *b);
     void UpdateForcedLeaveState(Vec3 *b);
-    BOOL FindSidePointNearPlayer(Vec3 *b, s32 c);
+    BOOL FindSidePointNearPlayer(Vec3 *point, s32 flags);
     void PickApproachPoint();
     void UpdateApproachState(Vec3 *b);
     void UpdateHiddenWaitState(Vec3 *b);
@@ -616,7 +616,7 @@ public:
     u32 GetHitRate(u32 b);
     BOOL TryStartActionState();
     int TryPickRandomTarget();
-    void HideInObject(Pokemon *b);
+    void HideInObject(Pokemon *object);
     Pokemon *FindNearestFollower();
     int PickFollowerTargetState();
     int StartRunToViewEdge();

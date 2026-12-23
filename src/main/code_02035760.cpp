@@ -25,11 +25,11 @@
 
 // Held by a closed capture line: either vanish or break free
 void Pokemon::UpdateCapturedState(Vec3 *velocity) {
-    int c;
-    int d;
-    int e;
+    int timerOrHeading;
+    int value;
+    int pivotY;
     int i;
-    Vec3 *q;
+    Vec3 *position;
     switch (mStep) {
         case 0:
             SetGroundEffect(0);
@@ -54,36 +54,36 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             mRingScale = 0x1000;
             mCaptureSucceeded = 0;
             mAngle = 0;
-            e = mBodyOffsetZ;
+            pivotY = mBodyOffsetZ;
             i = mBodyOffsetX;
             mPivotX = i;
-            mPivotY = e;
+            mPivotY = pivotY;
             mStateValue = 2;
             mStateExtraValue = 0;
-            d = GetCapturePercent();
-            if (d < 10) {
-                c = 60;
-            } else if (d <= 39) {
-                c = 70;
-            } else if (d <= 59) {
-                c = 80;
-            } else if (d <= 69) {
-                c = 90;
-            } else if (d <= 79) {
-                c = 100;
-            } else if (d <= 89) {
-                c = 110;
+            value = GetCapturePercent();
+            if (value < 10) {
+                timerOrHeading = 60;
+            } else if (value <= 39) {
+                timerOrHeading = 70;
+            } else if (value <= 59) {
+                timerOrHeading = 80;
+            } else if (value <= 69) {
+                timerOrHeading = 90;
+            } else if (value <= 79) {
+                timerOrHeading = 100;
+            } else if (value <= 89) {
+                timerOrHeading = 110;
             } else {
-                c = 120;
+                timerOrHeading = 120;
             }
             if (IsCaptureRollWon() != 0) {
                 mCaptureSucceeded = 1;
-                c = 120;
+                timerOrHeading = 120;
                 if (GetCharacterId() == 139) {
                     RequestOtherKind2Leave();
                 }
             }
-            mStateTimer = c + (mCaptureOrder - 1) * 8;
+            mStateTimer = timerOrHeading + (mCaptureOrder - 1) * 8;
             mStep = 1;
             break;
         case 1:
@@ -93,14 +93,14 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                     mStep = 2;
                 }
             } else {
-                int h = (gGameData->mTuningValues.mSpeedRate * 500) >> 12;
-                Vec3 k = GetFocusPosition(this);
-                c = GetPokemonPointHeading(this, k);
-                if (GetPokemonPointDistance(this, k) > 0x2000) {
-                    AddHeadingStep(velocity, 1000, c);
+                int fallSpeed = (gGameData->mTuningValues.mSpeedRate * 500) >> 12;
+                Vec3 focusPosition = GetFocusPosition(this);
+                timerOrHeading = GetPokemonPointHeading(this, focusPosition);
+                if (GetPokemonPointDistance(this, focusPosition) > 0x2000) {
+                    AddHeadingStep(velocity, 1000, timerOrHeading);
                 }
                 if (GetPosition()->y > 0x2000) {
-                    velocity->y = -h;
+                    velocity->y = -fallSpeed;
                 }
             }
             break;
@@ -114,25 +114,25 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             if (GetNoInKind() != 82) {
                 mAfterimageSpacing = 4;
             }
-            d = 0x64000 / mCaptureCountNeeded;
-            d = (d * mCaptureCount) >> 12;
-            if (d < 10) {
+            value = 0x64000 / mCaptureCountNeeded;
+            value = (value * mCaptureCount) >> 12;
+            if (value < 10) {
                 mStateTimer = 0;
-            } else if (d <= 39) {
+            } else if (value <= 39) {
                 mStateTimer = 5;
-            } else if (d <= 59) {
+            } else if (value <= 59) {
                 mStateTimer = 10;
-            } else if (d <= 69) {
+            } else if (value <= 69) {
                 mStateTimer = 15;
-            } else if (d <= 79) {
+            } else if (value <= 79) {
                 mStateTimer = 20;
-            } else if (d <= 89) {
+            } else if (value <= 89) {
                 mStateTimer = 25;
             } else {
                 mStateTimer = 30;
             }
-            d = GetNoInKind();
-            switch (d) {
+            value = GetNoInKind();
+            switch (value) {
                 case 28:
                 case 29:
                     mStateTimer = 0;
@@ -149,13 +149,13 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             }
             break;
         case 20: {
-            Vec3 k2 = *GetPosition();
+            Vec3 liftPosition = *GetPosition();
             if (mStateTimer == 0) {
                 mVelocityY = mVelocityY - 0x199;
             }
-            k2.y = k2.y + mVelocityY;
-            if (k2.y <= 0) {
-                k2.y = 0;
+            liftPosition.y = liftPosition.y + mVelocityY;
+            if (liftPosition.y <= 0) {
+                liftPosition.y = 0;
                 mVelocityY = 0x1000;
                 mFgmHandle[0].Play(60);
                 mHidden = 0;
@@ -166,35 +166,35 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 } else {
                     mHidden = 1;
                     if (IsSpecies230To235() != 0 && GetCapturePercent() >= 100 && GetAnimation() != 6) {
-                        d = GetFacing();
-                        if (d == 1) {
-                            d = 0;
+                        value = GetFacing();
+                        if (value == 1) {
+                            value = 0;
                         }
-                        if (d == 2) {
-                            d = 3;
+                        if (value == 2) {
+                            value = 3;
                         }
-                        mHeading = GetFacingHeading(d);
+                        mHeading = GetFacingHeading(value);
                         FaceHeading();
                         SetAnimation(6);
                     }
                 }
             }
-            SetPosition(&k2);
+            SetPosition(&liftPosition);
             break;
         }
         case 30: {
-            Vec3 k3 = *GetPosition();
+            Vec3 hopPosition = *GetPosition();
             mVelocityY = mVelocityY - 0x199;
-            k3.y = k3.y + mVelocityY;
-            if (k3.y <= 0) {
-                k3.y = 0;
+            hopPosition.y = hopPosition.y + mVelocityY;
+            if (hopPosition.y <= 0) {
+                hopPosition.y = 0;
                 mStep = 35;
                 if (IsSpecies230To235() != 0 && GetCapturePercent() >= 100) {
                     SetAnimation(1);
                     mStep = 31;
                 }
             }
-            SetPosition(&k3);
+            SetPosition(&hopPosition);
             break;
         }
         case 31:
@@ -205,11 +205,11 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             break;
         case 35:
             if (mAccessMap->IsCaptureActive() != 0) {
-                q = GetShapePosition();
-                Map *m = gMapMgr->mCurrentMap;
-                if (m != 0) {
-                    if (m->mCaptureLine != 0) {
-                        SpawnYellowLineParticles(m->mCaptureLine, q);
+                position = GetShapePosition();
+                Map *map = gMapMgr->mCurrentMap;
+                if (map != 0) {
+                    if (map->mCaptureLine != 0) {
+                        SpawnYellowLineParticles(map->mCaptureLine, position);
                     }
                 }
             }
@@ -229,9 +229,9 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             EndCapturedState();
             break;
         case 50: {
-            MapWeatherLayers *p = &mAccessMap->mWeather;
-            if (p->mPulseKiriOn != 0) {
-                SetMapWeatherPulseKiri(p, 0, 30);
+            MapWeatherLayers *weather = &mAccessMap->mWeather;
+            if (weather->mPulseKiriOn != 0) {
+                SetMapWeatherPulseKiri(weather, 0, 30);
             }
             SpawnCaptureFullEffect();
             mCaptured = 1;
@@ -248,8 +248,8 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 }
                 PlayFgmByKind();
                 mCaptureFinished = 1;
-                d = GetNoInKind();
-                switch (d) {
+                value = GetNoInKind();
+                switch (value) {
                     case 28:
                     case 29:
                         mStep = 53;
@@ -261,21 +261,21 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             }
             break;
         case 52:
-            q = GetPosition();
-            if (q->y > 0x1a000 && HasRisenOutOfView(this) != 0) {
+            position = GetPosition();
+            if (position->y > 0x1a000 && HasRisenOutOfView(this) != 0) {
                 if (mSegmentChain != 0) {
                     for (i = 0; (u32) i < ((const SegmentChain *) mSegmentChain)->mData->mSegmentCount; i++) {
-                        SegmentChain *m = mSegmentChain;
-                        if (m->mData != 0 && (u32) i <= m->mData->mSegmentCount) {
-                            m->mSegments[i].mBillboard->mDrawFlags |= 1;
+                        SegmentChain *chain = mSegmentChain;
+                        if (chain->mData != 0 && (u32) i <= chain->mData->mSegmentCount) {
+                            chain->mSegments[i].mBillboard->mDrawFlags |= 1;
                         }
                     }
                 }
                 mStep = 60;
             } else {
-                Vec3 k4 = *GetPosition();
-                k4.y = k4.y + mVelocityY;
-                SetPosition(&k4);
+                Vec3 risePosition = *GetPosition();
+                risePosition.y = risePosition.y + mVelocityY;
+                SetPosition(&risePosition);
                 if (GetNoInKind() != 82) {
                     mHidden = IsInView() == 0 ? 1 : 0;
                 }
@@ -286,19 +286,19 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 mStep = 60;
                 break;
             }
-            Vec3 l = *GetPosition();
-            l.z = l.z - mVelocityY;
+            Vec3 flyPosition = *GetPosition();
+            flyPosition.z = flyPosition.z - mVelocityY;
             velocity->z = velocity->z - mVelocityY;
             SpawnMoveKind9Effect(velocity, mUpdateFrames & 1);
             velocity->z = velocity->z + mVelocityY;
-            SetPosition(&l);
+            SetPosition(&flyPosition);
             break;
         }
         case 60:
             SetAnimation(0);
-            d = GetCharacterId();
-            if (d != 8) {
-                if (d == 207) {
+            value = GetCharacterId();
+            if (value != 8) {
+                if (value == 207) {
                     SetPokemonSpecies(this, 206);
                 }
             } else {
