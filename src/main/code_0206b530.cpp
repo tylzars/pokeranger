@@ -7,7 +7,7 @@ void RequestEffectFinishBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {
-            effect->mUnk_339_3 = 2;
+            effect->mUnk_339_3 = EFFECT_FINISH_REQUESTED;
         }
         effect = effect->mUnk_360;
     }

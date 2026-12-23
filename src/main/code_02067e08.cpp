@@ -29,7 +29,7 @@ void AddPolygonEffectToZSort(PolygonEffect *effect) {
     s32 depth;
     if (effect->mKind == 2 || effect->mKind == 5) {
         if (effect->mDepthLayer != 1) {
-            depth = func_0206ca98(effect->mDepthLayer);
+            depth = GetLayerSortDepth(effect->mDepthLayer);
         } else {
             depth = effect->vfunc_08()->z;
         }

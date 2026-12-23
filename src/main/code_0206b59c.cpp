@@ -20,7 +20,7 @@ s32 GetEffectScaleXBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {
-            if (effect->mUnk_339_0 != 0) {
+            if (effect->mUnk_339_0 != EFFECT_STATE_FREE) {
                 return effect->mUnk_2e8;
             }
         }

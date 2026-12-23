@@ -19,8 +19,8 @@
 
 #pragma thumb off
 
-void AdvanceEffectEmitters(void *b) {
-    Unk0206a944 *a = (Unk0206a944 *) b;
+void AdvanceEffectEmitters(void *mgrPtr) {
+    Unk0206a944 *mgr = (Unk0206a944 *) mgrPtr;
     s32 i;
     s32 z0 = 0;
     s32 z1 = 0;
@@ -28,52 +28,52 @@ void AdvanceEffectEmitters(void *b) {
     s32 z3 = 0;
     s32 z4 = 0;
     s32 z5 = 0;
-    s32 f;
-    EffectEmitter *p;
-    PolygonEffect *o;
+    s32 hasScript;
+    EffectEmitter *emitter;
+    PolygonEffect *polygon;
 
-    for (i = 0; i < a->mEmitterCount; i++) {
-        p = &a->mEmitters[i];
-        if (p->mEffectId == 0) {
+    for (i = 0; i < mgr->mEmitterCount; i++) {
+        emitter = &mgr->mEmitters[i];
+        if (emitter->mEffectId == 0) {
             continue;
         }
-        p->mAliveFrames++;
-        if (IsSequenceEffectId(p->mEffectId)) {
-            if (p->mPos.x != 0) {
-                f = *(s32 *) p->mPos.x != 0 ? 1 : z0;
-                if (f == 0) {
-                    p->mPos.x = z5;
-                    p->mEffectId = z5;
+        emitter->mAliveFrames++;
+        if (IsSequenceEffectId(emitter->mEffectId)) {
+            if (emitter->mPos.x != 0) {
+                hasScript = *(s32 *) emitter->mPos.x != 0 ? 1 : z0;
+                if (hasScript == 0) {
+                    emitter->mPos.x = z5;
+                    emitter->mEffectId = z5;
                 }
             } else {
-                p->mEffectId = z2;
+                emitter->mEffectId = z2;
             }
-        } else if (IsPolygonEffectId(p->mEffectId)) {
-            o = func_02066ea4(data_020f46b0->mUnk_0000, p->mPolygonEffectId);
-            if (o == NULL) {
-                p->mEffectId = z1;
-                if (p->mPlayingSoundId != 0) {
-                    StopEffectSound(gEffectSoundQueue, p->mPlayingSoundId, z1);
+        } else if (IsPolygonEffectId(emitter->mEffectId)) {
+            polygon = func_02066ea4(data_020f46b0->mUnk_0000, emitter->mPolygonEffectId);
+            if (polygon == NULL) {
+                emitter->mEffectId = z1;
+                if (emitter->mPlayingSoundId != 0) {
+                    StopEffectSound(gEffectSoundQueue, emitter->mPlayingSoundId, z1);
                 }
-            } else if (o->mKind == 5) {
-                o->mUnk_3c = p->mPos.x;
-                o->mUnk_40 = p->mPos.y;
-                o->mUnk_44 = p->mPos.z;
+            } else if (polygon->mKind == 5) {
+                polygon->mUnk_3c = emitter->mPos.x;
+                polygon->mUnk_40 = emitter->mPos.y;
+                polygon->mUnk_44 = emitter->mPos.z;
             }
         } else {
-            if (p->mUnk_3b != 0) {
-                p->mUnk_3b--;
+            if (emitter->mUnk_3b != 0) {
+                emitter->mUnk_3b--;
             } else {
-                EmitEffects(a, p);
-                p->mUnk_3b = p->mUnk_3c;
-                if (p->mUnk_3b == 0) {
-                    p->mEffectId = z3;
+                EmitEffects(mgr, emitter);
+                emitter->mUnk_3b = emitter->mUnk_3c;
+                if (emitter->mUnk_3b == 0) {
+                    emitter->mEffectId = z3;
                 }
             }
-            if (p->mUnk_28 != 0) {
-                p->mUnk_28--;
-                if (p->mUnk_28 == 0) {
-                    p->mEffectId = z4;
+            if (emitter->mUnk_28 != 0) {
+                emitter->mUnk_28--;
+                if (emitter->mUnk_28 == 0) {
+                    emitter->mEffectId = z4;
                 }
             }
         }
@@ -124,7 +124,7 @@ void EmitEffectRing(Unk0206a944 *manager, EffectEmitter *emitter) {
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
             if (velocity.x != 0 || velocity.z != 0) {
-                func_0206c440(effect, FX_Atan2(-velocity.x, -velocity.z));
+                SetEffectAnimByHeading(effect, FX_Atan2(-velocity.x, -velocity.z));
             }
             effect->mUnk_2c0.x = velocity.x;
             effect->mUnk_2c0.y = velocity.y;

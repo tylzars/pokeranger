@@ -20,19 +20,19 @@ typedef struct EffectReqCsvRow {
     /* 0a */ s16 mHitOffsetZ;
     /* 0c */ char mUnk_0c[0x20];
     /* 2c */ u8 mStrength;
-    /* 2d */ u8 mUnk_2d;
-    /* 2e */ u8 mUnk_2e;
+    /* 2d */ u8 mEmitCount;
+    /* 2e */ u8 mInterval;
     /* 2f */ u8 mEmitPattern;
     /* 30 */ s16 mSpeed;
-    /* 32 */ u16 mUnk_32;
+    /* 32 */ u16 mDurationFrameCount;
     /* 34 */ u16 mTrailEffectId;
     /* 36 */ u16 mEndEffectId;
     /* 38 */ u32 mEndHitEffectId : 11;
     /* 38 */ u32 mChildEffectId : 11;
-    /* 38 */ u32 mUnk_38_22 : 7;
+    /* 38 */ u32 mHitBonus : 7;
     /* 38 */ u32 mUseSoundQueue : 1;
     /* 38 */ u32 mUnk_38_30 : 2;
-    /* 3c */ u16 mUnk_3c;
+    /* 3c */ u16 mStartSoundId;
     /* 3e */ u16 mEndSoundId;
 } EffectReqCsvRow;
 

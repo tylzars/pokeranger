@@ -11,7 +11,7 @@
 #define EFFECT_RESIZE_Y 2
 #define EFFECT_RESIZE_X 3
 
-void func_0206c598(EffectControl *a);
+void SetupEffectWave(EffectControl *effect);
 
 s32 IsEffectInViewOrCull(EffectControl *effect);
 void AdvanceEffectAnimAndEnd(EffectControl *effect);

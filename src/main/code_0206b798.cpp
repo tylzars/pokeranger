@@ -6,7 +6,7 @@
 Vec3 *GetEffectPosBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_339_0 != 0) {
+        if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_339_0 != EFFECT_STATE_FREE) {
             return effect->vfunc_08();
         }
         effect = effect->mUnk_360;
@@ -17,7 +17,7 @@ Vec3 *GetEffectPosBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
 void PlaceFollowEffectBySerial(Unk020519ccH *manager, Unk0206a318C *handle, Vec3 *anchor) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_337_4 == 9) {
+        if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_337_4 == EFFECT_MOVE_FOLLOW_OWNER) {
             Vec3 pos = effect->mUnk_2d8;
             pos.x += anchor->x;
             pos.y += anchor->y;

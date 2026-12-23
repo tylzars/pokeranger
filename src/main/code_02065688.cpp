@@ -5,6 +5,6 @@
 
 void RequestHitEffectFinish(Unk020655e0 *area) {
     if (area->mUnk_34 != NULL) {
-        area->mUnk_34->mUnk_339_3 = 2;
+        area->mUnk_34->mUnk_339_3 = EFFECT_FINISH_REQUESTED;
     }
 }

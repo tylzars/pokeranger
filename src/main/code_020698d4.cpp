@@ -80,21 +80,21 @@ BOOL CreateJaggedBeamEffect(Unk020519ccH *manager, s32 effectId, Unk02003260A *o
             break;
     }
     extent = GetDivideQuotient();
-    Vec3 v = *position;
-    func_02067214(&ref, data_020f46b0, &v, direction, textureKind, widthScale, owner, request->mHitTypeBits, hitTargets,
-                  row->mDepthLayer, extent, lifetime, emitter->mStrength);
-    s32 refId = ref.mId;
-    if (refId != 0) {
-        emitter->mPos.x = v.x;
-        emitter->mPos.y = v.y;
-        emitter->mPos.z = v.z;
-        emitter->mPolygonEffectId = refId;
+    Vec3 beamPosition = *position;
+    func_02067214(&ref, data_020f46b0, &beamPosition, direction, textureKind, widthScale, owner, request->mHitTypeBits,
+                  hitTargets, row->mDepthLayer, extent, lifetime, emitter->mStrength);
+    s32 polygonEffectId = ref.mId;
+    if (polygonEffectId != 0) {
+        emitter->mPos.x = beamPosition.x;
+        emitter->mPos.y = beamPosition.y;
+        emitter->mPos.z = beamPosition.z;
+        emitter->mPolygonEffectId = polygonEffectId;
         emitter->mManager = manager;
         SetCharacterHandle(&emitter->mOwner, owner);
         emitter->mStrength = request->mStrength;
         emitter->mEndSoundId = request->mEndSoundId;
         emitter->mPlayingSoundId = 0;
-        if (request->mUnk_3c != 0xffff) {
+        if (request->mStartSoundId != 0xffff) {
             PlayEmitterSound(emitter, request);
         }
         return TRUE;
@@ -106,7 +106,7 @@ void StopOwnerEffectsByIds(Unk020519ccH *manager, s32 id0, s32 id1, s32 id2, s32
     EffectControl *node = manager->mActiveList;
 
     while (node != NULL) {
-        if (node->mUnk_339_0 == 1) {
+        if (node->mUnk_339_0 == EFFECT_STATE_ACTIVE) {
             s32 nodeOwner = IsCharacterHandleValid(&node->mUnk_34c) ? node->mUnk_34c : 0;
             if (nodeOwner == owner) {
                 s32 nodeId = node->mUnk_2b6;
@@ -123,7 +123,7 @@ BOOL StopLowPriorityEffect(Unk020519ccH *manager, u32 priority) {
     EffectControl *node = manager->mActiveList;
 
     while (node != NULL) {
-        if (node->mUnk_339_0 == 1 && node->mUnk_33d >= priority) {
+        if (node->mUnk_339_0 == EFFECT_STATE_ACTIVE && node->mPriority >= priority) {
             StopActiveEffect(node);
             return TRUE;
         }

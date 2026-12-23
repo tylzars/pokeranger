@@ -24,8 +24,8 @@ inline Unk02048accH::Unk02048accH() {
     mValue = 7;
 }
 
-s32 func_0206ca98(s32 a) {
-    switch (a) {
+s32 GetLayerSortDepth(s32 layer) {
+    switch (layer) {
         case 2:
             return 0x4000;
         case 4:
@@ -44,379 +44,379 @@ s32 func_0206ca98(s32 a) {
 
 enum Unk0206c838A { Unk0206c838A_0 };
 
-void func_0206c838(EffectControl *a, s32 b) {
-    CharacterHandle g;
-    CharacterHandle *p;
-    Unk02003260A *x;
-    s32 h;
-    s32 s;
-    s32 r;
-    u16 c;
-    s32 m;
-    s32 d;
-    s32 e;
-    Unk0206c838A f;
-    if (a->mUnk_339_0 == 0) {
+void DrawEffect(EffectControl *effect, s32 tint) {
+    CharacterHandle ownerRef;
+    CharacterHandle *ownerRefPtr;
+    Unk02003260A *owner;
+    s32 alpha;
+    s32 depth;
+    s32 ownerNumber;
+    u16 color;
+    s32 green;
+    s32 red;
+    s32 blue;
+    Unk0206c838A greenProduct;
+    if (effect->mUnk_339_0 == EFFECT_STATE_FREE) {
         return;
     }
-    if (IsEffectInViewOrCull(a) == 0) {
+    if (IsEffectInViewOrCull(effect) == 0) {
         return;
     }
-    h = func_020669bc(a);
-    if (h == 0) {
+    alpha = func_020669bc(effect);
+    if (alpha == 0) {
         return;
     }
-    p = &g;
-    g.mCharacter = (Unk02003260A *) a->mUnk_34c;
-    g.mSerial = a->mUnk_350;
-    x = IsCharacterHandleValid(p) != 0 ? p->mCharacter : 0;
-    if (x != 0) {
-        if ((u32) (x->vfunc_08() - 3) <= 1) {
-            r = x->vfunc_10();
-            if (r == 30 || r == 31 || r == 178) {
-                if (a->mUnk_2b6 == 101 && (x->mUnk_8c & 0x200) != 0) {
+    ownerRefPtr = &ownerRef;
+    ownerRef.mCharacter = (Unk02003260A *) effect->mUnk_34c;
+    ownerRef.mSerial = effect->mUnk_350;
+    owner = IsCharacterHandleValid(ownerRefPtr) != 0 ? ownerRefPtr->mCharacter : 0;
+    if (owner != 0) {
+        if ((u32) (owner->vfunc_08() - 3) <= 1) {
+            ownerNumber = owner->vfunc_10();
+            if (ownerNumber == 30 || ownerNumber == 31 || ownerNumber == 178) {
+                if (effect->mUnk_2b6 == 101 && (owner->mUnk_8c & 0x200) != 0) {
                     return;
                 }
             }
-            if (r == 58) {
-                if (a->mUnk_2b6 == 100 && (x->mUnk_8c & 0x200) != 0) {
+            if (ownerNumber == 58) {
+                if (effect->mUnk_2b6 == 100 && (owner->mUnk_8c & 0x200) != 0) {
                     return;
                 }
             }
-            if (r == 59) {
-                if (a->mUnk_2b6 == 0x176 && (x->mUnk_8c & 0x200) != 0) {
+            if (ownerNumber == 59) {
+                if (effect->mUnk_2b6 == 0x176 && (owner->mUnk_8c & 0x200) != 0) {
                     return;
                 }
             }
-            if (r == 124) {
-                if (a->mUnk_2b6 == 0x13f && (x->mUnk_8c & 0x200) != 0) {
+            if (ownerNumber == 124) {
+                if (effect->mUnk_2b6 == 0x13f && (owner->mUnk_8c & 0x200) != 0) {
                     return;
                 }
             }
-            if (r == 125) {
-                if (a->mUnk_2b6 == 0x179 && (x->mUnk_8c & 0x200) != 0) {
+            if (ownerNumber == 125) {
+                if (effect->mUnk_2b6 == 0x179 && (owner->mUnk_8c & 0x200) != 0) {
                     return;
                 }
             }
         }
     }
-    if (a->mUnk_336 != 1) {
-        s = func_0206ca98(a->mUnk_336);
+    if (effect->mUnk_336 != 1) {
+        depth = GetLayerSortDepth(effect->mUnk_336);
     } else {
-        s = a->vfunc_08()->z;
+        depth = effect->vfunc_08()->z;
     }
-    c = a->mUnk_332;
-    StartDivide((b & 31) * (c & 31), 31);
-    f = (Unk0206c838A) (((b & 0x3e0) >> 5) * ((c & 0x3e0) >> 5));
-    d = GetDivideQuotient();
-    StartDivide((s32) f, 31);
-    e = ((b & 0x7c00) >> 10) * ((c & 0x7c00) >> 10);
-    m = GetDivideQuotient();
-    e = FX_DivS32(e, 31);
-    SetBillboardColor(a, (u16) (d | (m << 5) | (e << 10)));
-    SetZSortPolygonAttr(a, 0, 0, 3, 0, (u8) h, 0);
-    DrawOrAddZSort(a, s, 3);
+    color = effect->mUnk_332;
+    StartDivide((tint & 31) * (color & 31), 31);
+    greenProduct = (Unk0206c838A) (((tint & 0x3e0) >> 5) * ((color & 0x3e0) >> 5));
+    red = GetDivideQuotient();
+    StartDivide((s32) greenProduct, 31);
+    blue = ((tint & 0x7c00) >> 10) * ((color & 0x7c00) >> 10);
+    green = GetDivideQuotient();
+    blue = FX_DivS32(blue, 31);
+    SetBillboardColor(effect, (u16) (red | (green << 5) | (blue << 10)));
+    SetZSortPolygonAttr(effect, 0, 0, 3, 0, (u8) alpha, 0);
+    DrawOrAddZSort(effect, depth, 3);
 }
 
-void func_0206c7d0(EffectControl *a) {
-    s16 *p;
-    if (a->mUnk_339_0 == 0) {
+void AdvanceEffectAtPlayRate(EffectControl *effect) {
+    s16 *playRateSum;
+    if (effect->mUnk_339_0 == EFFECT_STATE_FREE) {
         return;
     }
-    a->mUnk_32a = a->mUnk_32a + a->mUnk_328;
-    p = &a->mUnk_32a;
-    while (a->mUnk_32a >= 0x1000) {
-        AdvanceEffectAnimAndEnd(a);
-        func_02066a68(a);
-        *p = *p - 0x1000;
+    effect->mPlayRateSum = effect->mPlayRateSum + effect->mUnk_328;
+    playRateSum = &effect->mPlayRateSum;
+    while (effect->mPlayRateSum >= 0x1000) {
+        AdvanceEffectAnimAndEnd(effect);
+        func_02066a68(effect);
+        *playRateSum = *playRateSum - 0x1000;
     }
 }
 
-void func_0206c6ec(EffectControl *a) {
-    switch (a->mUnk_33c) {
+void InitEffectArc(EffectControl *effect) {
+    switch (effect->mVariant) {
         case 4:
-            a->mUnk_340 = 0x199;
-            a->mUnk_344 = 30;
-            a->mUnk_348 = 0;
+            effect->mUnk_340 = 0x199;
+            effect->mUnk_344 = 30;
+            effect->mUnk_348 = 0;
             break;
         case 5:
-            a->mUnk_340 = 0x332;
-            a->mUnk_344 = 60;
-            a->mUnk_348 = 0;
+            effect->mUnk_340 = 0x332;
+            effect->mUnk_344 = 60;
+            effect->mUnk_348 = 0;
             break;
         case 6:
-            a->mUnk_340 = 0x597;
-            a->mUnk_344 = 80;
-            a->mUnk_348 = 0;
+            effect->mUnk_340 = 0x597;
+            effect->mUnk_344 = 80;
+            effect->mUnk_348 = 0;
             break;
         case 7:
-            a->mUnk_340 = 0x7fd;
-            a->mUnk_344 = 100;
-            a->mUnk_348 = 0;
+            effect->mUnk_340 = 0x7fd;
+            effect->mUnk_344 = 100;
+            effect->mUnk_348 = 0;
             break;
         case 8:
-            a->mUnk_340 = 0xffa;
-            a->mUnk_344 = 200;
-            a->mUnk_348 = 0;
+            effect->mUnk_340 = 0xffa;
+            effect->mUnk_344 = 200;
+            effect->mUnk_348 = 0;
             break;
         default:
-            a->mUnk_340 = 0x7fd;
-            a->mUnk_344 = 100;
-            a->mUnk_348 = 0;
+            effect->mUnk_340 = 0x7fd;
+            effect->mUnk_344 = 100;
+            effect->mUnk_348 = 0;
             break;
     }
 }
 
-void func_0206c66c(EffectControl *a) {
-    a->mUnk_340 = 0;
-    a->mUnk_348 = 0x1000;
-    switch (a->mUnk_33c) {
+void InitEffectArcToGround(EffectControl *effect) {
+    effect->mUnk_340 = 0;
+    effect->mUnk_348 = 0x1000;
+    switch (effect->mVariant) {
         case 4:
-            a->mUnk_344 = 12;
+            effect->mUnk_344 = 12;
             break;
         case 5:
-            a->mUnk_344 = 32;
+            effect->mUnk_344 = 32;
             break;
         case 6:
-            a->mUnk_344 = 60;
+            effect->mUnk_344 = 60;
             break;
         case 7:
-            a->mUnk_344 = 100;
+            effect->mUnk_344 = 100;
             break;
         case 8:
-            a->mUnk_344 = 140;
+            effect->mUnk_344 = 140;
             break;
         default:
-            a->mUnk_344 = 61;
+            effect->mUnk_344 = 61;
             break;
     }
 }
 
-void func_0206c650(EffectControl *a) {
-    a->mUnk_340 = a->mUnk_344 = a->mUnk_348 = 0;
+void InitEffectOutAndBack(EffectControl *effect) {
+    effect->mUnk_340 = effect->mUnk_344 = effect->mUnk_348 = 0;
 }
 
-void func_0206c598(EffectControl *a) {
-    s32 m;
-    a->mUnk_340 = RandomBelow(a->mUnk_364->mRandom, 0x100) + 0x200;
-    a->mUnk_344 = RandomBelow(a->mUnk_364->mRandom, 0xd6) + 0x8e;
-    a->mUnk_348 = 0;
-    switch (a->mUnk_33c) {
+void SetupEffectWave(EffectControl *effect) {
+    s32 amplitudeScale;
+    effect->mUnk_340 = RandomBelow(effect->mUnk_364->mRandom, 0x100) + 0x200;
+    effect->mUnk_344 = RandomBelow(effect->mUnk_364->mRandom, 0xd6) + 0x8e;
+    effect->mUnk_348 = 0;
+    switch (effect->mVariant) {
         case 4:
-            m = 0x400;
+            amplitudeScale = 0x400;
             break;
         case 5:
-            m = 0x800;
+            amplitudeScale = 0x800;
             break;
         case 6:
-            m = 0x1000;
+            amplitudeScale = 0x1000;
             break;
         case 7:
-            m = 0x2000;
+            amplitudeScale = 0x2000;
             break;
         case 8:
-            m = 0x4000;
+            amplitudeScale = 0x4000;
             break;
     }
-    a->mUnk_340 = MUL_FIXED12_ROUNDED(a->mUnk_340, m);
+    effect->mUnk_340 = MUL_FIXED12_ROUNDED(effect->mUnk_340, amplitudeScale);
 }
 
-void func_0206c58c(EffectControl *a) {
-    a->mUnk_340 = a->mUnk_33c;
+void InitEffectSlowing(EffectControl *effect) {
+    effect->mUnk_340 = effect->mVariant;
 }
 
-void func_0206c508(EffectControl *a) {
-    switch (a->mUnk_337_4) {
-        case 2:
-        case 3:
-            func_0206c6ec(a);
+void InitEffectMotion(EffectControl *effect) {
+    switch (effect->mUnk_337_4) {
+        case EFFECT_MOVE_ARC_UP:
+        case EFFECT_MOVE_ARC_DOWN:
+            InitEffectArc(effect);
             break;
-        case 5:
-            func_0206c650(a);
+        case EFFECT_MOVE_OUT_AND_BACK:
+            InitEffectOutAndBack(effect);
             break;
-        case 6:
-            func_0206c598(a);
+        case EFFECT_MOVE_WAVE:
+            SetupEffectWave(effect);
             break;
-        case 8:
-            func_0206c58c(a);
+        case EFFECT_MOVE_SLOWING:
+            InitEffectSlowing(effect);
             break;
-        case 7:
-            func_0206c66c(a);
+        case EFFECT_MOVE_ARC_TO_GROUND:
+            InitEffectArcToGround(effect);
             break;
         default:
-            a->mUnk_340 = 0;
-            a->mUnk_344 = 0;
-            a->mUnk_348 = 0;
+            effect->mUnk_340 = 0;
+            effect->mUnk_344 = 0;
+            effect->mUnk_348 = 0;
             break;
     }
 }
 
-void func_0206c440(EffectControl *a, s32 b) {
-    if (a->mUnk_33c == 1) {
-        if ((u32) (GetHeadingQuadrant(b) - 2) <= 1) {
-            a->mUnk_2f6_0 = 1;
-            SetAnim(&a->mAnim, a->mUnk_30, a->mUnk_2f6_0);
+void SetEffectAnimByHeading(EffectControl *effect, s32 heading) {
+    if (effect->mVariant == 1) {
+        if ((u32) (GetHeadingQuadrant(heading) - 2) <= 1) {
+            effect->mAnimId = 1;
+            SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
             return;
         }
-        a->mUnk_2f6_0 = 0;
-        SetAnim(&a->mAnim, a->mUnk_30, a->mUnk_2f6_0);
+        effect->mAnimId = 0;
+        SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
         return;
     }
-    if (a->mUnk_33c == 2) {
-        a->mUnk_2f6_0 = GetHeadingQuadrant(b);
-        SetAnim(&a->mAnim, a->mUnk_30, a->mUnk_2f6_0);
+    if (effect->mVariant == 2) {
+        effect->mAnimId = GetHeadingQuadrant(heading);
+        SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
     }
 }
 
-void func_0206c2fc(EffectControl *a, s32 b, s32 c) {
-    s32 d = 0;
-    if (a->mUnk_33c == 1) {
-        switch (c) {
+void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 directionMode) {
+    s32 animId = 0;
+    if (effect->mVariant == 1) {
+        switch (directionMode) {
             case 0:
             case 1:
             case 2:
             case 3:
                 break;
             case 4:
-                if (b > 1) {
-                    d = 1;
+                if (ownerAnimIndex > 1) {
+                    animId = 1;
                 }
                 break;
             case 5:
                 break;
         }
-        a->mUnk_2f6_0 = (u8) d;
-        SetAnim(&a->mAnim, a->mUnk_30, a->mUnk_2f6_0);
-    } else if (a->mUnk_33c == 2) {
-        switch (c) {
+        effect->mAnimId = (u8) animId;
+        SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
+    } else if (effect->mVariant == 2) {
+        switch (directionMode) {
             case 0:
                 break;
             case 1:
-                d = b >> 1;
+                animId = ownerAnimIndex >> 1;
                 break;
             case 2:
-                switch (b) {
+                switch (ownerAnimIndex) {
                     case 0:
                     case 1:
-                        d = 0;
+                        animId = 0;
                         break;
                     case 2:
                     case 3:
-                        d = 1;
+                        animId = 1;
                         break;
                     case 4:
-                        d = 2;
+                        animId = 2;
                         break;
                     case 5:
-                        d = 3;
+                        animId = 3;
                         break;
                 }
                 break;
             case 3:
-                d = b;
+                animId = ownerAnimIndex;
                 break;
             case 4:
-                d = b;
+                animId = ownerAnimIndex;
                 break;
             case 5:
-                if (b != 0) {
-                    d = 3;
+                if (ownerAnimIndex != 0) {
+                    animId = 3;
                 }
                 break;
         }
-        a->mUnk_2f6_0 = (u8) d;
-        SetAnim(&a->mAnim, a->mUnk_30, a->mUnk_2f6_0);
+        effect->mAnimId = (u8) animId;
+        SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
     }
 }
 
-void func_0206c2f0(Unk0206e77c *a) {
-    a->mUnk_50 = 0;
+void ConstructEffectEmitter(Unk0206e77c *emitter) {
+    emitter->mUnk_50 = 0;
 }
 
-Unk020519ccH::Unk020519ccH(s32 a, s32 b, s32 c, HitAreaPool *d)
-    : mUnk_0000(d), mUnk_0008(0), mActiveList(0), mUnk_0010(0), mUnk_0014(0), mUnk_0018(a), mEmitterCount(b),
-      mSpawnRequestCount(0), mFreeCount(mUnk_0018), mUnk_0024(c) {
+Unk020519ccH::Unk020519ccH(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAreaPool *hitAreas)
+    : mHitAreas(hitAreas), mUnk_0008(0), mActiveList(0), mLastActive(0), mFindMatchIndex(0), mEffectCount(effectCount),
+      mEmitterCount(emitterCount), mSpawnRequestCount(0), mFreeCount(mEffectCount), mFileCache(fileCacheSize) {
     u32 i;
     u32 j;
-    for (i = 0; i < mUnk_0018; i++) {
+    for (i = 0; i < mEffectCount; i++) {
         new EffectControl(this);
     }
-    mEmitters = (Unk0206e77c *) __cxa_vec_new(mEmitterCount, 0x60, 0, (void (*)(void *)) func_0206c2f0, 0);
+    mEmitters = (Unk0206e77c *) __cxa_vec_new(mEmitterCount, 0x60, 0, (void (*)(void *)) ConstructEffectEmitter, 0);
     for (j = 0; j < mEmitterCount; j++) {
-        u32 o = j * 96;
-        ((Unk0206e77c *) ((u8 *) mEmitters + o))->mEffectId = 0;
+        u32 byteOffset = j * 96;
+        ((Unk0206e77c *) ((u8 *) mEmitters + byteOffset))->mEffectId = 0;
     }
     if (data_020f44bc != 0) {
-        mUnk_0020 = &data_020f44bc->mUnk_04;
+        mRandom = &data_020f44bc->mUnk_04;
     } else {
-        mUnk_0020 = new Unk02048accH();
+        mRandom = new Unk02048accH();
     }
     data_020f46b8.mUnk_00 = 0;
 }
 
 Unk020519ccH::~Unk020519ccH() {
-    EffectControl *n;
+    EffectControl *effect;
     EffectControl *next;
     if (data_020f44bc == 0) {
-        ::operator delete(mUnk_0020);
+        ::operator delete(mRandom);
     }
     func_02066e70(data_020f46b0);
     FreeBlock(mEmitters);
-    for (n = mActiveList; n != 0; n = next) {
-        next = n->mUnk_360;
-        delete n;
+    for (effect = mActiveList; effect != 0; effect = next) {
+        next = effect->mUnk_360;
+        delete effect;
     }
-    for (n = mUnk_0008; n != 0; n = next) {
-        next = n->mUnk_360;
-        delete n;
+    for (effect = mUnk_0008; effect != 0; effect = next) {
+        next = effect->mUnk_360;
+        delete effect;
     }
 }
 
-void func_0206c054(Unk020519ccH *a) {
-    EffectControl *n;
-    EffectControl *v1;
+void UpdateEffectMgr(Unk020519ccH *mgr) {
+    EffectControl *effect;
+    EffectControl *nextEffect;
     if (gEffectSequencePool != 0) {
-        AdvanceEffectSequences(gEffectSequencePool, a);
+        AdvanceEffectSequences(gEffectSequencePool, mgr);
     }
     if (data_020f46b0 != 0) {
         func_020671b0(data_020f46b0);
     }
-    AdvanceEffectEmitters(a);
-    for (n = a->mActiveList; n != 0; n = v1) {
-        v1 = n->mUnk_360;
-        AdvanceActiveEffect(n);
-        if (n->mUnk_339_0 == 2) {
-            n->mUnk_339_0 = 0;
-            RemoveEffectFromList(n, &a->mActiveList);
-            AddEffectToList(n, &a->mUnk_0008);
-            a->mFreeCount++;
+    AdvanceEffectEmitters(mgr);
+    for (effect = mgr->mActiveList; effect != 0; effect = nextEffect) {
+        nextEffect = effect->mUnk_360;
+        AdvanceActiveEffect(effect);
+        if (effect->mUnk_339_0 == EFFECT_STATE_ENDED) {
+            effect->mUnk_339_0 = EFFECT_STATE_FREE;
+            RemoveEffectFromList(effect, &mgr->mActiveList);
+            AddEffectToList(effect, &mgr->mUnk_0008);
+            mgr->mFreeCount++;
         }
     }
     AdvanceEffectSoundQueue(gEffectSoundQueue);
-    a->mSpawnRequestCount = 0;
+    mgr->mSpawnRequestCount = 0;
 }
 
-void func_0206c018(Unk020519ccH *a) {
-    EffectControl *n;
-    EffectControl *v1 = 0;
-    for (n = a->mActiveList; n != 0; n = n->mUnk_360) {
-        func_0206c7d0(n);
-        v1 = n;
+void AdvanceAllEffectsAtPlayRate(Unk020519ccH *mgr) {
+    EffectControl *effect;
+    EffectControl *lastEffect = 0;
+    for (effect = mgr->mActiveList; effect != 0; effect = effect->mUnk_360) {
+        AdvanceEffectAtPlayRate(effect);
+        lastEffect = effect;
     }
-    a->mUnk_0010 = v1;
+    mgr->mLastActive = lastEffect;
 }
 
-void func_0206bfcc(Unk020519ccH *a, s32 b) {
-    EffectControl *n;
-    for (n = a->mUnk_0010; n != 0; n = n->mUnk_35c) {
-        func_0206c838(n, b);
+void DrawAllEffects(Unk020519ccH *mgr, s32 tint) {
+    EffectControl *effect;
+    for (effect = mgr->mLastActive; effect != 0; effect = effect->mUnk_35c) {
+        DrawEffect(effect, tint);
     }
     if (data_020f46b0 != 0) {
         func_02067164(data_020f46b0);
     }
 }
 
-void func_0206bfb4(Unk020519ccH *a, s32 b) {
+void DrawParticleEffects(Unk020519ccH *mgr, s32 tint) {
     func_02067118(data_020f46b0);
 }
 

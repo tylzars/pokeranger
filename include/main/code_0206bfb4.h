@@ -6,21 +6,21 @@ class Unk020519ccH;
 class EffectControl;
 struct Unk0206e77c;
 
-s32 func_0206ca98(s32 a);
-void func_0206c838(EffectControl *a, s32 b);
-void func_0206c7d0(EffectControl *a);
-void func_0206c6ec(EffectControl *a);
-void func_0206c66c(EffectControl *a);
-void func_0206c650(EffectControl *a);
-void func_0206c58c(EffectControl *a);
-void func_0206c508(EffectControl *a);
-void func_0206c440(EffectControl *a, s32 b);
-void func_0206c2fc(EffectControl *a, s32 b, s32 c);
-void func_0206c2f0(Unk0206e77c *a);
-void func_0206c054(Unk020519ccH *a);
-void func_0206c018(Unk020519ccH *a);
-void func_0206bfcc(Unk020519ccH *a, s32 b);
-void func_0206bfb4(Unk020519ccH *a, s32 b);
+s32 GetLayerSortDepth(s32 layer);
+void DrawEffect(EffectControl *effect, s32 tint);
+void AdvanceEffectAtPlayRate(EffectControl *effect);
+void InitEffectArc(EffectControl *effect);
+void InitEffectArcToGround(EffectControl *effect);
+void InitEffectOutAndBack(EffectControl *effect);
+void InitEffectSlowing(EffectControl *effect);
+void InitEffectMotion(EffectControl *effect);
+void SetEffectAnimByHeading(EffectControl *effect, s32 heading);
+void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 directionMode);
+void ConstructEffectEmitter(Unk0206e77c *emitter);
+void UpdateEffectMgr(Unk020519ccH *mgr);
+void AdvanceAllEffectsAtPlayRate(Unk020519ccH *mgr);
+void DrawAllEffects(Unk020519ccH *mgr, s32 tint);
+void DrawParticleEffects(Unk020519ccH *mgr, s32 tint);
 
 typedef struct Unk020f46b8 {
     Unk020f46b8() {

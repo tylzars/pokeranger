@@ -18,7 +18,7 @@
 s32 AdvanceEffectEndCondition(EffectControl *effect, s32 animEnding) {
     BOOL isOver = FALSE;
     switch (effect->mUnk_33a_3) {
-        case 0:
+        case EFFECT_END_LIFE:
             if (effect->mUnk_2b8 != 0) {
                 effect->mUnk_2b8 = effect->mUnk_2b8 - 1;
                 if (effect->mUnk_2b8 == 0) {
@@ -26,7 +26,7 @@ s32 AdvanceEffectEndCondition(EffectControl *effect, s32 animEnding) {
                 }
             }
             break;
-        case 1:
+        case EFFECT_END_ANIM_LOOPS:
             if (animEnding != 0) {
                 if (effect->mUnk_2b8 != 0) {
                     effect->mUnk_2b8 = effect->mUnk_2b8 - 1;
@@ -36,14 +36,14 @@ s32 AdvanceEffectEndCondition(EffectControl *effect, s32 animEnding) {
                 }
             }
             break;
-        case 2:
+        case EFFECT_END_RESIZED:
             if (effect->mUnk_33a_0 != 0) {
                 if (effect->mUnk_2f4_5 == 0) {
                     isOver = TRUE;
                 }
             }
             break;
-        case 3:
+        case EFFECT_END_FADED:
             if (effect->mUnk_2f0_0 == effect->mUnk_2f2_0) {
                 isOver = TRUE;
             }
@@ -159,7 +159,7 @@ void SpawnEffectAtObject(EffectControl *effect, u32 effectId, u16 targetMask) {
     Pokemon *owner;
     Vec3 pos = *effect->vfunc_08();
     Vec3 direction;
-    GetQuadrantDirection(&direction, effect->mUnk_2f6_0);
+    GetQuadrantDirection(&direction, effect->mAnimId);
     owner = (Pokemon *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
     child = SpawnEffect(effect->mUnk_364, effectId, owner, &pos, &direction, NULL, 0xffff, targetMask, 0, 6);
     if (child != NULL) {
@@ -188,16 +188,16 @@ void FinishEffect(EffectControl *effect) {
 }
 
 void ShiftEffectHitArea(EffectControl *effect) {
-    Unk0206e45c *area;
+    HitAreaView *area;
     if (effect->mUnk_302 != 0 && effect->mUnk_33a_6 != 0) {
         area = GetEffectHitArea(effect);
         if (area != NULL) {
-            Vec3 pos = area->mUnk_00;
+            Vec3 pos = area->mPos;
             pos.x += effect->mAnim.mOffsetY >> 8;
             pos.z += effect->mAnim.mOffsetY >> 8;
-            area->mUnk_00.x = pos.x;
-            area->mUnk_00.y = pos.y;
-            area->mUnk_00.z = pos.z;
+            area->mPos.x = pos.x;
+            area->mPos.y = pos.y;
+            area->mPos.z = pos.z;
         }
     }
 }
@@ -215,7 +215,7 @@ void AdvanceEffectAnimAndEnd(EffectControl *effect) {
     }
     s32 animEnding = IsAnimEnding(&effect->mAnim, effect->mUnk_30);
     if (animEnding != 0) {
-        if (effect->mUnk_338_4 == 1) {
+        if (effect->mStopAnimAtEnd == 1) {
             effect->mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
     }

@@ -44,7 +44,7 @@ EffectControl *FindFirstEffectBySerial(Unk020519ccH *manager, Unk0206a318C *hand
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (handle->mUnk_04 == effect->mUnk_354) {
-            manager->mUnk_0014 = 1;
+            manager->mFindMatchIndex = 1;
             return effect;
         }
     }
@@ -63,7 +63,7 @@ void AddEffectHitArea(Unk0206a944 *manager, EffectEmitter *emitter, EffectContro
             AddHitArea(manager->mHitAreas, character, &emitter->mPos, 0, 0x1000, 0x1000, emitter->mStrength);
         area = FindHitArea(manager->mHitAreas, effect->mUnk_304);
         if (area != NULL) {
-            area->mKindBits = effect->mUnk_2f8;
+            area->mKindBits = effect->mHitKindBits;
             area->mTargetMask = emitter->mTargetMask;
             area->mPosX = emitter->mPos.x;
             area->mPosY = emitter->mPos.y;

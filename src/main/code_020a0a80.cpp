@@ -526,8 +526,8 @@ s32 ScriptThread::ScriptSpawnAnimLoopEffect(s32) {
         if (map != NULL) {
             Vec3 position = GetMapPointPosition(data_020f475c, pointId);
             Unk0206a318C effect;
-            SetEffectHandle(&effect,
-                            SpawnEffect(&map->mUnk_19b0, effectId, NULL, &position, NULL, NULL, (u16) loops, 0, 0, 1));
+            SetEffectHandle(&effect, SpawnEffect(&map->mUnk_19b0, effectId, NULL, &position, NULL, NULL, (u16) loops, 0,
+                                                 0, EFFECT_END_ANIM_LOOPS));
         }
     }
     return 3;

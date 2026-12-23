@@ -498,7 +498,7 @@ void SpawnCharacterEffect(Unk0206a318C *handle, Pokemon *character, u32 effectId
         u = 4;
     }
     EffectEmitter *r = SpawnEffect(&character->mUnk_00->mUnk_19b0, effectId, character, position, direction, offset,
-                                   duration, u, character->mEffectStrength, 1);
+                                   duration, u, character->mEffectStrength, EFFECT_END_ANIM_LOOPS);
     SetEffectHandle(handle, r);
     SetEffectViewCull(handle, 0);
 }

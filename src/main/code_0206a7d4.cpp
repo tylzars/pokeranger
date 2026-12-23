@@ -28,15 +28,15 @@ void InitEffectEmitter(Unk020519ccH *manager, u32 effectId, Unk02003260A *owner,
         }
         emitter->mEmitPattern = request->mEmitPattern;
         emitter->mEndSoundId = request->mEndSoundId;
-        emitter->mUnk_41_0 = request->mUnk_38_22;
+        emitter->mHitBonus = request->mHitBonus;
         emitter->mUseSoundQueue = request->mUseSoundQueue;
-        emitter->mUnk_40 = request->mUnk_00_19;
+        emitter->mKeptOnHit = request->mUnk_00_19;
     } else {
         emitter->mStrength = strength;
         emitter->mEmitPattern = EFFECT_EMIT_NONE;
         emitter->mEndSoundId = 0xffff;
-        emitter->mUnk_41_0 = 0;
+        emitter->mHitBonus = 0;
         emitter->mUseSoundQueue = FALSE;
-        emitter->mUnk_40 = 0;
+        emitter->mKeptOnHit = 0;
     }
 }

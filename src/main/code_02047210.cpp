@@ -755,7 +755,7 @@ s32 Map::vfunc_3() {
     UpdatePokemonList((PokemonList *) &mUnk_1924);
     AdvanceAllYakumono(&mUnk_19a0);
     func_020afaf4(&mUnk_19a4);
-    func_0206c054(&mUnk_19b0);
+    UpdateEffectMgr(&mUnk_19b0);
     UpdateHitAreas(&mUnk_0798);
     UpdateCollisions(&gCollisionList);
     func_020657c4(&mUnk_1948);
@@ -771,7 +771,7 @@ void Map::vfunc_6() {
     AnimatePokemonList((PokemonList *) &mUnk_1924);
     AnimateAllYakumono(&mUnk_19a0);
     func_020afacc(&mUnk_19a4);
-    func_0206c018(&mUnk_19b0);
+    AdvanceAllEffectsAtPlayRate(&mUnk_19b0);
     AnimateMapWeather(&mUnk_0374);
     if (mUnk_0364 != 0) {
         AnimateMapArrows(mUnk_0364);
@@ -890,12 +890,12 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
             DrawPokemonList((PokemonList *) &mUnk_1924);
             DrawAllYakumono(&mUnk_19a0);
             func_020afaa8(&mUnk_19a4);
-            func_0206bfcc(&mUnk_19b0, 0x7fff);
+            DrawAllEffects(&mUnk_19b0, 0x7fff);
             a->func_02053b44();
         }
         if (a->func_02053b5c(this) != 0) {
             DrawPokemonDiscs((PokemonList *) &mUnk_1924);
-            func_0206bfb4(&mUnk_19b0, 0x7fff);
+            DrawParticleEffects(&mUnk_19b0, 0x7fff);
             a->func_02053b44();
         }
         func_02050970();
@@ -1575,7 +1575,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
                 mUnk_1bc8[e].mUnk_0e = 0;
             }
         }
-        FindOrLoadEffectFile(mUnk_19b0.mUnk_0024.mCache, "ef/dekai_kira_l.dat");
+        FindOrLoadEffectFile(mUnk_19b0.mFileCache.mCache, "ef/dekai_kira_l.dat");
     }
     {
         Vec3 w;
@@ -3407,7 +3407,7 @@ s32 MapSnatch::vfunc_3() {
         return r;
     }
     if (mUnk_1a31 != 0) {
-        func_0206c054(&mUnk_19b0);
+        UpdateEffectMgr(&mUnk_19b0);
     } else {
         func_02054598(mUnk_19dc);
         if (mUnk_19e0 != 0) {
@@ -3428,7 +3428,7 @@ s32 MapSnatch::vfunc_3() {
             if (b != 0) {
                 UpdatePokemonList(&mUnk_1b4c);
             }
-            func_0206c054(&mUnk_19b0);
+            UpdateEffectMgr(&mUnk_19b0);
             UpdateCollisions(&gCollisionList);
             UpdateHitAreas(&mUnk_0798);
             func_020657c4(&mUnk_1948);
@@ -3474,7 +3474,7 @@ void MapSnatch::vfunc_6() {
         AnimatePokemonList(&mUnk_1b4c);
     } else {
         AnimatePokemonList((PokemonList *) &mUnk_1924);
-        func_0206c018(&mUnk_19b0);
+        AdvanceAllEffectsAtPlayRate(&mUnk_19b0);
     }
     AnimateMapWeather(&mUnk_0374);
     if (mUnk_1b48 != 0) {
@@ -3541,7 +3541,7 @@ void MapSnatch::vfunc_7(UnkStruct_02053f40 *a) {
         if (a->func_02053b5c(this) != 0) {
             DrawPokemonList((PokemonList *) &mUnk_1924);
             DrawPokemonList(&mUnk_1b4c);
-            func_0206bfcc(&mUnk_19b0, 0x7fff);
+            DrawAllEffects(&mUnk_19b0, 0x7fff);
             a->func_02053b44();
         }
         if (a->func_02053b5c(this) != 0) {

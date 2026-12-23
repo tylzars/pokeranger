@@ -11,4 +11,4 @@ void EmitEffectsUpward(Unk0206a944 *manager, EffectEmitter *emitter);
 void EmitEffectsAllAround(Unk0206a944 *manager, EffectEmitter *emitter);
 void EmitEffectRing(Unk0206a944 *manager, EffectEmitter *emitter);
 void EmitEffectFan(Unk0206a944 *manager, EffectEmitter *emitter, s32 angle);
-void AdvanceEffectEmitters(void *a);
+void AdvanceEffectEmitters(void *mgrPtr);

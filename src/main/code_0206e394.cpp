@@ -78,11 +78,11 @@ void AimEmitterAtPoint(EffectEmitter *emitter, Vec3 *point) {
     }
 }
 
-Unk0206e45c *GetEffectHitArea(EffectControl *effect) {
+HitAreaView *GetEffectHitArea(EffectControl *effect) {
     if (effect->mUnk_364->mHitAreas == NULL) {
         return NULL;
     }
-    return (Unk0206e45c *) FindHitArea(effect->mUnk_364->mHitAreas, effect->mUnk_304);
+    return (HitAreaView *) FindHitArea(effect->mUnk_364->mHitAreas, effect->mUnk_304);
 }
 
 void AddEffectToList(EffectControl *effect, EffectControl **head) {
@@ -112,7 +112,7 @@ void RemoveEffectFromList(EffectControl *effect, EffectControl **head) {
 EffectControl::EffectControl(Unk020519ccH *system) {
     mUnk_2b6 = 0;
     mUnk_2b8 = 0;
-    mUnk_339_0 = 0;
+    mUnk_339_0 = EFFECT_STATE_FREE;
     mUnk_34c = 0;
     mUnk_354 = 0;
     mUnk_358 = NULL;

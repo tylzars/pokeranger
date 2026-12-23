@@ -23,7 +23,7 @@
 
 EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) {
     EffectReqCsvRow *request;
-    Unk02007048B *chars;
+    Unk02007048B *data;
     EffectCsvRow *row;
     EffectControl *effect;
     u32 endKind;
@@ -32,14 +32,14 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
     effect = manager->mFreeList;
     if (effect != NULL) {
         request = GetEffectReqCsvRow(gEffectCsvTables, emitter->mEffectId);
-        chars = FindOrLoadEffectFile(manager->mFileCache, BuildEffectReqFilePath(gEffectCsvTables, request)->mText);
-        if (chars != NULL) {
+        data = FindOrLoadEffectFile(manager->mFileCache, BuildEffectReqFilePath(gEffectCsvTables, request)->mText);
+        if (data != NULL) {
             row = GetEffectCsvRow(gEffectCsvTables, emitter->mEffectId);
             StartDivide(row->mHitExtentPercent << 12, 100);
             if (emitter->mEffectId == 0x12a || emitter->mEffectId == 300) {
                 GetBillboardTexture(effect)->mFlags |= 0x20;
             }
-            SetBillboardData(effect, chars);
+            SetBillboardData(effect, data);
             ResetBillboardAnim(effect);
             effect->mUnk_84 &= ~1;
             SetBillboardPosition(effect, &emitter->mPos);
@@ -75,19 +75,19 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             } else {
                 func_020669d0(effect, effect->mUnk_2f0_0);
             }
-            effect->mUnk_2f6_0 = 0;
-            SetAnim(&effect->mAnim, effect->mUnk_30, effect->mUnk_2f6_0);
+            effect->mAnimId = 0;
+            SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
             effect->mUnk_310 = GetDivideQuotient();
             StartDivide(row->mStartSizePercent << 16, 100);
             effect->mUnk_2f6_4 = row->mColorAnimId;
-            effect->mUnk_338_4 = row->mUnk_0c_31;
+            effect->mStopAnimAtEnd = row->mUnk_0c_31;
             if (effect->mUnk_2f6_4 == 0) {
                 effect->mUnk_358 = NULL;
             } else {
                 effect->mUnk_358 = StartEffectColorAnim(gEffectColorAnimPool, row->mColorAnimId - 1);
             }
-            effect->mUnk_2f6_10 = request->mUnk_2d;
-            effect->mUnk_2f8 = request->mHitTypeBits;
+            effect->mEmitCount = request->mEmitCount;
+            effect->mHitKindBits = request->mHitTypeBits;
             effect->mUnk_2fc = request->mTrailEffectId;
             effect->mUnk_2fe = request->mEndEffectId;
             effect->mUnk_300 = request->mEndHitEffectId;
@@ -103,7 +103,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             RefreshEffectScale(effect);
             ClearEffectSteering(effect);
             effect->mUnk_328 = emitter->mPlayRate;
-            effect->mUnk_32a = 0;
+            effect->mPlayRateSum = 0;
             effect->mUnk_32c = emitter->mPlayingSoundId;
             emitter->mPlayingSoundId = 0;
             effect->mUnk_330 = emitter->mEndSoundId;
@@ -112,10 +112,10 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             effect->mUnk_336 = row->mDepthLayer;
             effect->mUnk_337_0 = request->mUnk_00_11;
             effect->mUnk_337_4 = request->mMoveKind;
-            effect->mUnk_338_0 = request->mEmitPattern;
+            effect->mEmitPattern = request->mEmitPattern;
             effect->mUnk_308 = request->mHitOffsetX << 9;
             effect->mUnk_30a = -(request->mHitOffsetZ << 9);
-            effect->mUnk_339_0 = 1;
+            effect->mUnk_339_0 = EFFECT_STATE_ACTIVE;
             effect->mUnk_339_3 = 0;
             effect->mUnk_33a_0 = row->mResizeKind;
             effect->mUnk_2e4 = GetDivideQuotient();
@@ -127,7 +127,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
                 effect->mUnk_33a_3 = (u8) endKind;
             }
             effect->mUnk_33b_0 = row->mSpinKind;
-            effect->mUnk_33c = row->mBeamWidthKind;
+            effect->mVariant = row->mBeamWidthKind;
             if ((row->mOptionBits & 1) != 0) {
                 effect->mUnk_33a_7 = TRUE;
             } else {
@@ -155,9 +155,9 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             } else {
                 effect->mUnk_33b_6 = FALSE;
             }
-            effect->mUnk_33f_0 = emitter->mUnk_41_0;
-            effect->mUnk_33f_7 = emitter->mUseSoundQueue;
-            effect->mUnk_33e = emitter->mUnk_40;
+            effect->mHitBonus = emitter->mHitBonus;
+            effect->mUseSoundQueue = emitter->mUseSoundQueue;
+            effect->mKeptOnHit = emitter->mKeptOnHit;
             RemoveEffectFromList(effect, &manager->mFreeList);
             AddEffectToList(effect, &manager->mActiveList);
             manager->mFreeCount--;
@@ -170,14 +170,14 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             } else {
                 effect->mUnk_354 = 0;
             }
-            func_0206c508(effect);
+            InitEffectMotion(effect);
             AddEffectHitArea(manager, emitter, effect);
             if (emitter->mUseAngle != 0) {
-                func_0206c440(effect, emitter->mAngle);
+                SetEffectAnimByHeading(effect, emitter->mAngle);
             } else if (IsCharacterHandleValid(&emitter->mOwner) != 0) {
                 Unk02003260A *character =
                     IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mCharacter : 0;
-                func_0206c2fc(effect, character->mUnk_2a8[1], character->mUnk_404);
+                SetEffectAnimByOwnerAnim(effect, character->mUnk_2a8[1], character->mUnk_404);
             }
             if (emitter->mHidden != 0) {
                 effect->mUnk_84 |= 1;

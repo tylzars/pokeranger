@@ -8,7 +8,7 @@
 #pragma thumb off
 
 void StopActiveEffect(EffectControl *effect) {
-    if (effect->mUnk_339_0 != 1) {
+    if (effect->mUnk_339_0 != EFFECT_STATE_ACTIVE) {
         return;
     }
     MarkEffectFinished(effect);

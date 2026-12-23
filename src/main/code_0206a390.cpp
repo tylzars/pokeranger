@@ -59,9 +59,9 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Pokemon *owner, Vec3 
         }
         if (duration == 0xffff) {
             endKind = 6;
-            emitFrames = request->mUnk_32;
+            emitFrames = request->mDurationFrameCount;
             lifeFrames = 0xffff;
-        } else if (request->mUnk_32 == 1) {
+        } else if (request->mDurationFrameCount == 1) {
             emitFrames = 1;
             lifeFrames = duration;
         } else {
@@ -111,15 +111,15 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Pokemon *owner, Vec3 
         emitter->mPos = *pos;
         emitter->mOffset = *offset;
         emitter->mVelocity = *direction;
-        emitter->mUnk_2c = request->mUnk_2d;
-        emitter->mUnk_3c = request->mUnk_2e;
+        emitter->mUnk_2c = request->mEmitCount;
+        emitter->mUnk_3c = request->mInterval;
         emitter->mUnk_3b = 0;
         if (request->mChildEffectId != 0) {
             SetEffectHandle(&childHandle2, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos, rawDirection,
                                                        NULL, 0xffff, 0, 0, 6));
         }
         emitter->mPlayingSoundId = 0;
-        if (request->mUnk_3c != 0xffff) {
+        if (request->mStartSoundId != 0xffff) {
             if (IsPointInCurrentView(pos) != 0) {
                 PlayEmitterSound(emitter, request);
             }

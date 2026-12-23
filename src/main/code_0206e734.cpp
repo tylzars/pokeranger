@@ -4,8 +4,8 @@
 
 void PlayEmitterSound(EffectEmitter *emitter, EffectReqCsvRow *requestRow) {
     if (emitter->mUseSoundQueue == 0) {
-        emitter->mPlayingSoundId = PlayEffectSound((void *) gEffectSoundQueue, requestRow->mUnk_3c);
+        emitter->mPlayingSoundId = PlayEffectSound((void *) gEffectSoundQueue, requestRow->mStartSoundId);
     } else {
-        QueueEffectSound((EffectSoundRequest *) gEffectSoundQueue, requestRow->mUnk_3c);
+        QueueEffectSound((EffectSoundRequest *) gEffectSoundQueue, requestRow->mStartSoundId);
     }
 }

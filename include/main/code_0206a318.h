@@ -35,8 +35,8 @@ typedef struct EffectEmitter {
     /* 3e */ u8 mHitAreaDisabled : 1;
     /* 3e */ u8 mCullDisabled : 1;
     /* 3f */ u8 mUnk_3f;
-    /* 40 */ u8 mUnk_40;
-    /* 41 */ u8 mUnk_41_0 : 7;
+    /* 40 */ u8 mKeptOnHit;
+    /* 41 */ u8 mHitBonus : 7;
     /* 41 */ u8 mUseSoundQueue : 1;
     /* 42 */ s16 mPlayRate;
     /* 44 */ u16 mEndSoundId;

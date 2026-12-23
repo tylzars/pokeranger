@@ -1767,7 +1767,7 @@ ModeCommuInit::ModeCommuInit() {
     SetIntrHandler(1, func_ov013_02104878);
     p = func_ov013_02104588_inline(::operator new(0x2c));
     data_ov013_021083e4 = p;
-    FindOrLoadEffectFile(p->mUnk_0024.mCache, "ef/koori_pika_m.dat");
+    FindOrLoadEffectFile(p->mFileCache.mCache, "ef/koori_pika_m.dat");
 }
 
 static inline void func_ov013_02103cf8_inline(Vec3 *a, Vec3 *b) {
@@ -2103,8 +2103,8 @@ FactoryBase *ModeCommu::func_v118() {
     FactoryBase *r = 0;
     u16 c;
     u16 b;
-    func_0206c054(data_ov013_021083e4);
-    func_0206c018(data_ov013_021083e4);
+    UpdateEffectMgr(data_ov013_021083e4);
+    AdvanceAllEffectsAtPlayRate(data_ov013_021083e4);
     c = gInputMgr->mUnk_1c.mTouchY;
     b = gInputMgr->mUnk_1c.mTouchX;
     mUnk_b678.func_ov013_02106878(b, c);
@@ -2204,7 +2204,7 @@ void ModeCommu::func_v119() {
         mUnk_00ac.func_v1();
     }
     if (mUnk_010c.func_v0() != 0) {
-        func_0206bfcc(data_ov013_021083e4, 0x7fff);
+        DrawAllEffects(data_ov013_021083e4, 0x7fff);
         mUnk_010c.func_v1();
     }
 }

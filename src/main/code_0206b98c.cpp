@@ -11,10 +11,10 @@
 void RequestEffectFinishByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
-        if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
+        if (effect->mUnk_339_0 != EFFECT_STATE_FREE && effect->mUnk_2b6 == effectId) {
             s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
             if (ownerRef == owner) {
-                effect->mUnk_339_3 = 2;
+                effect->mUnk_339_3 = EFFECT_FINISH_REQUESTED;
             }
         }
         effect = effect->mUnk_360;
@@ -39,7 +39,7 @@ void SetEffectAlphaMaxByIdOwner(Unk020519ccH *manager, s32 effectId, Pokemon *ow
         }
     }
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
-        if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
+        if (effect->mUnk_339_0 != EFFECT_STATE_FREE && effect->mUnk_2b6 == effectId) {
             ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
             if (ownerRef == (s32) owner) {
                 effect->mUnk_2f4_0 = (u8) alpha;
@@ -51,10 +51,10 @@ void SetEffectAlphaMaxByIdOwner(Unk020519ccH *manager, s32 effectId, Pokemon *ow
 EffectControl *FindFirstEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
-        if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
+        if (effect->mUnk_339_0 != EFFECT_STATE_FREE && effect->mUnk_2b6 == effectId) {
             s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
             if (ownerRef == owner) {
-                manager->mUnk_0014 = 1;
+                manager->mFindMatchIndex = 1;
                 return effect;
             }
         }
@@ -66,17 +66,17 @@ EffectControl *FindNextEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 
     s32 matches = 0;
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
-        if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
+        if (effect->mUnk_339_0 != EFFECT_STATE_FREE && effect->mUnk_2b6 == effectId) {
             s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
             if (ownerRef == owner) {
-                if (matches++ == manager->mUnk_0014) {
-                    manager->mUnk_0014 = manager->mUnk_0014 + 1;
+                if (matches++ == manager->mFindMatchIndex) {
+                    manager->mFindMatchIndex = manager->mFindMatchIndex + 1;
                     return effect;
                 }
             }
         }
     }
-    manager->mUnk_0014 = 0;
+    manager->mFindMatchIndex = 0;
     return NULL;
 }
 

@@ -11,7 +11,7 @@
 #pragma thumb off
 
 void UpdateEffectHitArea(EffectControl *effect) {
-    Unk0206e45c *area;
+    HitAreaView *area;
     s32 extent;
     s32 holeExtent;
     s32 scale;
@@ -19,13 +19,13 @@ void UpdateEffectHitArea(EffectControl *effect) {
         Vec3 pos = *effect->vfunc_08();
         area = GetEffectHitArea(effect);
         if (area != NULL) {
-            area->mUnk_48 = effect->mUnk_2f8;
-            area->mUnk_45 = effect->mUnk_302;
+            area->mKindBits = effect->mHitKindBits;
+            area->mTargetMask = effect->mUnk_302;
             pos.x += effect->mUnk_308;
             pos.z += effect->mUnk_30a;
-            area->mUnk_00.x = pos.x;
-            area->mUnk_00.y = pos.y;
-            area->mUnk_00.z = pos.z;
+            area->mPos.x = pos.x;
+            area->mPos.y = pos.y;
+            area->mPos.z = pos.z;
             holeExtent = effect->mUnk_2cc >> 4;
             extent = holeExtent;
             if (effect->mUnk_30c != 0x1000) {
@@ -41,29 +41,29 @@ void UpdateEffectHitArea(EffectControl *effect) {
             if (scale != 0x1000) {
                 holeExtent = MUL_FIXED12_ROUNDED(holeExtent, scale);
             }
-            area->mUnk_18 = extent;
-            area->mUnk_1c = holeExtent;
-            area->mUnk_24 = MUL_FIXED12_ROUNDED(area->mUnk_20, area->mUnk_18);
-            area->mUnk_28 = MUL_FIXED12_ROUNDED(area->mUnk_20, area->mUnk_1c);
+            area->mExtent = extent;
+            area->mHoleExtent = holeExtent;
+            area->mScaledExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mExtent);
+            area->mScaledHoleExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mHoleExtent);
             s32 *velocity = &effect->mUnk_2c0.x;
-            area->mUnk_0c.x = velocity[0];
-            area->mUnk_0c.y = velocity[1];
-            area->mUnk_0c.z = velocity[2];
-            area->mUnk_34 = effect;
+            area->mVelocity.x = velocity[0];
+            area->mVelocity.y = velocity[1];
+            area->mVelocity.z = velocity[2];
+            area->mEffect = effect;
         }
     }
 }
 
 void AdvanceActiveEffect(EffectControl *effect) {
     switch (effect->mUnk_339_0) {
-        case 0:
+        case EFFECT_STATE_FREE:
             return;
-        case 1:
+        case EFFECT_STATE_ACTIVE:
             AdvanceEffectMotion(effect);
             UpdateEffectHitArea(effect);
             effect->mUnk_334++;
             break;
-        case 2:
+        case EFFECT_STATE_ENDED:
             break;
     }
 }
@@ -73,7 +73,7 @@ void AdvanceEffectArcSpeed(EffectControl *effect) {
     if (effect->mUnk_348 > 0) {
         effect->mUnk_340 -= effect->mUnk_344;
     } else {
-        effect->mUnk_339_3 = 2;
+        effect->mUnk_339_3 = EFFECT_FINISH_REQUESTED;
     }
 }
 
@@ -150,7 +150,7 @@ void AdvanceEffectWave(EffectControl *effect) {
     effect->mUnk_348 = effect->mUnk_348 + effect->mUnk_344;
     phase = effect->mUnk_348;
     if (phase > 0x6488) {
-        func_0206c598(effect);
+        SetupEffectWave(effect);
         effect->mUnk_348 = phase - 0x6488;
     }
     AdvanceEffectStraight(effect);
@@ -163,7 +163,7 @@ void AdvanceEffectArcToGround(EffectControl *effect) {
     if (effect->mUnk_348 > 0 || effect->mUnk_4c.y > 0) {
         effect->mUnk_340 -= effect->mUnk_344;
     } else {
-        effect->mUnk_339_3 = 2;
+        effect->mUnk_339_3 = EFFECT_FINISH_REQUESTED;
     }
 }
 
@@ -197,7 +197,7 @@ void AdvanceEffectFollowOwner(EffectControl *effect) {
         pos.z += effect->mUnk_2d8.z;
         AddEffectAnimOffset(effect, owner, &pos);
         SetBillboardPosition(effect, &pos);
-        func_0206c2fc(effect, owner->mAnim.mAnimIndex, owner->mUnk_404);
+        SetEffectAnimByOwnerAnim(effect, owner->mAnim.mAnimIndex, owner->mUnk_404);
     }
 }
 
@@ -211,7 +211,7 @@ void AdvanceEffectFollowOwnerXz(EffectControl *effect) {
         target.z += effect->mUnk_2d8.z;
         AddEffectAnimOffset(effect, NULL, &target);
         SetBillboardPosition(effect, &target);
-        func_0206c2fc(effect, owner->mAnim.mAnimIndex, owner->mUnk_404);
+        SetEffectAnimByOwnerAnim(effect, owner->mAnim.mAnimIndex, owner->mUnk_404);
     }
 }
 
@@ -244,31 +244,31 @@ void AdvanceEffectMotion(EffectControl *effect) {
         }
     }
     switch (effect->mUnk_337_4) {
-        case 1:
+        case EFFECT_MOVE_STRAIGHT:
             AdvanceEffectStraight(effect);
             break;
-        case 2:
+        case EFFECT_MOVE_ARC_UP:
             AdvanceEffectArcUp(effect);
             break;
-        case 3:
+        case EFFECT_MOVE_ARC_DOWN:
             AdvanceEffectArcDown(effect);
             break;
-        case 5:
+        case EFFECT_MOVE_OUT_AND_BACK:
             AdvanceEffectOutAndBack(effect);
             break;
-        case 6:
+        case EFFECT_MOVE_WAVE:
             AdvanceEffectWave(effect);
             break;
-        case 7:
+        case EFFECT_MOVE_ARC_TO_GROUND:
             AdvanceEffectArcToGround(effect);
             break;
-        case 8:
+        case EFFECT_MOVE_SLOWING:
             AdvanceEffectSlowing(effect);
             break;
-        case 9:
+        case EFFECT_MOVE_FOLLOW_OWNER:
             AdvanceEffectFollowOwner(effect);
             break;
-        case 10:
+        case EFFECT_MOVE_FOLLOW_OWNER_XZ:
             AdvanceEffectFollowOwnerXz(effect);
             break;
     }

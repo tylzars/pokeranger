@@ -34,18 +34,18 @@ public:
     Unk020519ccH(s32 a, s32 b, s32 c, HitAreaPool *d);
     ~Unk020519ccH();
 
-    /* 0000 */ HitAreaPool *mUnk_0000;
+    /* 0000 */ HitAreaPool *mHitAreas;
     /* 0004 */ Unk0206e77c *mEmitters;
     /* 0008 */ EffectControl *mUnk_0008;
     /* 000c */ EffectControl *mActiveList;
-    /* 0010 */ EffectControl *mUnk_0010;
-    /* 0014 */ s32 mUnk_0014;
-    /* 0018 */ u16 mUnk_0018;
+    /* 0010 */ EffectControl *mLastActive;
+    /* 0014 */ s32 mFindMatchIndex;
+    /* 0018 */ u16 mEffectCount;
     /* 001a */ u16 mEmitterCount;
     /* 001c */ u16 mSpawnRequestCount;
     /* 001e */ u16 mFreeCount;
-    /* 0020 */ Unk02048accH *mUnk_0020;
-    /* 0024 */ EffectFileStore mUnk_0024;
+    /* 0020 */ Unk02048accH *mRandom;
+    /* 0024 */ EffectFileStore mFileCache;
 };
 
 void ReleaseEffectEmitter(Unk0206e77c *emitter);

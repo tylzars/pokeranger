@@ -7,22 +7,22 @@
 #include "main/code_02066774.h"
 #include "main/code_02066e28.h"
 
-struct Unk0206e45c {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+struct HitAreaView {
+    /* 00 */ Vec3 mPos;
+    /* 0c */ Vec3 mVelocity;
+    /* 18 */ s32 mExtent;
+    /* 1c */ s32 mHoleExtent;
+    /* 20 */ s32 mScale;
+    /* 24 */ s32 mScaledExtent;
+    /* 28 */ s32 mScaledHoleExtent;
     /* 2c */ u8 pad_2c[0x8];
-    /* 34 */ EffectControl *mUnk_34;
+    /* 34 */ EffectControl *mEffect;
     /* 38 */ u8 pad_38[0x8];
-    /* 40 */ void (*mUnk_40)(struct Unk02024a4c *, struct Unk020655e0 *);
+    /* 40 */ void (*mHitCallback)(struct Unk02024a4c *, struct Unk020655e0 *);
     /* 44 */ u8 pad_44;
-    /* 45 */ u8 mUnk_45;
+    /* 45 */ u8 mTargetMask;
     /* 46 */ u8 pad_46[0x2];
-    /* 48 */ s32 mUnk_48;
+    /* 48 */ s32 mKindBits;
 };
 
 class EffectControl : public EffectBase {
@@ -54,10 +54,10 @@ public:
     /* 2f2 */ u16 mUnk_2f2_5 : 11;
     /* 2f4 */ u16 mUnk_2f4_0 : 5;
     /* 2f4 */ u16 mUnk_2f4_5 : 11;
-    /* 2f6 */ u16 mUnk_2f6_0 : 4;
+    /* 2f6 */ u16 mAnimId : 4;
     /* 2f6 */ u16 mUnk_2f6_4 : 6;
-    /* 2f6 */ u16 mUnk_2f6_10 : 6;
-    /* 2f8 */ s32 mUnk_2f8;
+    /* 2f6 */ u16 mEmitCount : 6;
+    /* 2f8 */ s32 mHitKindBits;
     /* 2fc */ u16 mUnk_2fc;
     /* 2fe */ u16 mUnk_2fe;
     /* 300 */ u16 mUnk_300;
@@ -71,7 +71,7 @@ public:
     /* 318 */ Vec3 mUnk_318;
     /* 324 */ s32 mUnk_324;
     /* 328 */ s16 mUnk_328;
-    /* 32a */ s16 mUnk_32a;
+    /* 32a */ s16 mPlayRateSum;
     /* 32c */ s32 mUnk_32c;
     /* 330 */ u16 mUnk_330;
     /* 332 */ u16 mUnk_332;
@@ -79,8 +79,8 @@ public:
     /* 336 */ u8 mUnk_336;
     /* 337 */ u8 mUnk_337_0 : 4;
     /* 337 */ u8 mUnk_337_4 : 4;
-    /* 338 */ u8 mUnk_338_0 : 4;
-    /* 338 */ u8 mUnk_338_4 : 4;
+    /* 338 */ u8 mEmitPattern : 4;
+    /* 338 */ u8 mStopAnimAtEnd : 4;
     /* 339 */ u8 mUnk_339_0 : 3;
     /* 339 */ u8 mUnk_339_3 : 3;
     /* 339 */ u8 mUnk_339_6 : 2;
@@ -94,11 +94,11 @@ public:
     /* 33b */ u8 mUnk_33b_5 : 1;
     /* 33b */ u8 mUnk_33b_6 : 1;
     /* 33b */ u8 mUnk_33b_7 : 1;
-    /* 33c */ u8 mUnk_33c;
-    /* 33d */ u8 mUnk_33d;
-    /* 33e */ u8 mUnk_33e;
-    /* 33f */ u8 mUnk_33f_0 : 7;
-    /* 33f */ u8 mUnk_33f_7 : 1;
+    /* 33c */ u8 mVariant;
+    /* 33d */ u8 mPriority;
+    /* 33e */ u8 mKeptOnHit;
+    /* 33f */ u8 mHitBonus : 7;
+    /* 33f */ u8 mUseSoundQueue : 1;
     /* 340 */ s32 mUnk_340;
     /* 344 */ s32 mUnk_344;
     /* 348 */ s32 mUnk_348;
@@ -113,7 +113,7 @@ public:
 
 void RemoveEffectFromList(EffectControl *effect, EffectControl **head);
 void AddEffectToList(EffectControl *effect, EffectControl **head);
-Unk0206e45c *GetEffectHitArea(EffectControl *effect);
+HitAreaView *GetEffectHitArea(EffectControl *effect);
 void AimEmitterAtPoint(EffectEmitter *emitter, Vec3 *point);
 void GetQuadrantDirection(Vec3 *direction, s32 quadrant);
 u8 GetHeadingQuadrant(s32 heading);

@@ -13,12 +13,12 @@
 
 EffectCsvTables *gEffectCsvTables;
 
-static inline void *func_02069824_inline(CompressibleFile *f, s32 n) {
-    return AllocBlock(GetFileDataSize(f) * n);
+static inline void *AllocEffectCsvBuffer(CompressibleFile *file, s32 count) {
+    return AllocBlock(GetFileDataSize(file) * count);
 }
 
-static inline BOOL func_02069824_inline2(CompressibleFile *f) {
-    return (f->mStat & FILE_STATUS_BIT_IS_FILE) ? 1 : 0;
+static inline BOOL IsEffectCsvFileOpen(CompressibleFile *file) {
+    return (file->mStat & FILE_STATUS_BIT_IS_FILE) ? 1 : 0;
 }
 
 EffectCsvTables *LoadEffectCsvTables(EffectCsvTables *tables) {
@@ -30,16 +30,16 @@ EffectCsvTables *LoadEffectCsvTables(EffectCsvTables *tables) {
     InitFile(&reqFile);
     OpenCompressibleFile(&csvFile, "ef/effect_csv.dat");
     OpenCompressibleFile(&reqFile, "ef/effect_req_csv.dat");
-    tables->mEffectReqCsv = (EffectReqCsvRow *) func_02069824_inline(&reqFile, 1);
+    tables->mEffectReqCsv = (EffectReqCsvRow *) AllocEffectCsvBuffer(&reqFile, 1);
     ReadFileData(&reqFile, tables->mEffectReqCsv, 0);
     DC_FlushRange(tables->mEffectReqCsv, 4);
-    tables->mEffectCsv = (EffectCsvRow *) func_02069824_inline(&csvFile, 1);
+    tables->mEffectCsv = (EffectCsvRow *) AllocEffectCsvBuffer(&csvFile, 1);
     ReadFileData(&csvFile, tables->mEffectCsv, 0);
     DC_FlushRange(tables->mEffectCsv, 4);
-    if (func_02069824_inline2(&reqFile)) {
+    if (IsEffectCsvFileOpen(&reqFile)) {
         FS_CloseFile(&reqFile);
     }
-    if (func_02069824_inline2(&csvFile)) {
+    if (IsEffectCsvFileOpen(&csvFile)) {
         FS_CloseFile(&csvFile);
     }
     return tables;

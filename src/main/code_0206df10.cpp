@@ -12,23 +12,23 @@
 #pragma thumb off
 
 void SetEffectHitCallback(EffectControl *effect, void (*callback)(Unk02024a4c *, Unk020655e0 *)) {
-    Unk0206e45c *area;
+    HitAreaView *area;
     if (effect->mUnk_302 == 0) {
         return;
     }
     area = GetEffectHitArea(effect);
     if (area != NULL) {
-        area->mUnk_40 = callback;
+        area->mHitCallback = callback;
     }
 }
 
 void ClearEffectSteering(EffectControl *effect) {
-    effect->mUnk_339_6 = 0;
+    effect->mUnk_339_6 = EFFECT_STEER_NONE;
     effect->mUnk_324 = 0;
 }
 
 void SetEffectSteerDirection(EffectControl *effect, Vec3 *direction, s32 turns) {
-    effect->mUnk_339_6 = 1;
+    effect->mUnk_339_6 = EFFECT_STEER_DIRECTION;
     effect->mUnk_318.x = direction->x;
     effect->mUnk_318.y = direction->y;
     effect->mUnk_318.z = direction->z;
@@ -47,9 +47,9 @@ void AdvanceEffectSteering(EffectControl *effect) {
     s32 dot;
     s32 turnOrRatio;
     switch (effect->mUnk_339_6) {
-        case 0:
+        case EFFECT_STEER_NONE:
             break;
-        case 1:
+        case EFFECT_STEER_DIRECTION:
             if (effect->mUnk_2c0.x == 0 && effect->mUnk_2c0.z == 0) {
                 return;
             }
@@ -86,7 +86,7 @@ void AdvanceEffectSteering(EffectControl *effect) {
                 RotateVecY(&effect->mUnk_2c0, turnOrRatio);
             }
             break;
-        case 2:
+        case EFFECT_STEER_POINT:
             if (effect->mUnk_2c0.x == 0 && effect->mUnk_2c0.z == 0) {
                 return;
             }
