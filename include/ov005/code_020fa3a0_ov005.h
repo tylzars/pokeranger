@@ -202,7 +202,7 @@ public:
     MenuNameselectFirst(const MenuParams &a) : MenuNameselectBase(a), mTimer(120), mFadingOut(FALSE) {}
     virtual ~MenuNameselectFirst();
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId();
     virtual s32 UpdateNameselectMenu();
 
@@ -217,7 +217,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu();
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId();
 
     void LoadBgs(s32 a);
@@ -244,7 +244,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu();
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId();
 
     s32 GetPromptButton(s32 a, s32 b);
@@ -268,7 +268,7 @@ public:
     MenuNameselectFinish(const MenuParams &a);
     virtual ~MenuNameselectFinish();
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId();
     virtual s32 UpdateNameselectMenu();
 

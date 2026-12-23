@@ -391,7 +391,7 @@ public:
     void SetFirstMapBgScroll(s32 scrollX, s32 scrollY);
     BOOL DrawCoverPolygon();
     void DrawWhiteDimPolygon();
-    s32 UsesBlackDim();
+    BOOL UsesBlackDim();
     s32 GetFgmVolume();
     void UpdateMosaicShake();
     void SaveMapState(SaveData *saveData);

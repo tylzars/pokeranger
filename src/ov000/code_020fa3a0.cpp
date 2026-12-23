@@ -930,7 +930,7 @@ static inline FontHolder *LoadFileSelectFont() {
     return holder;
 }
 
-s32 MenuFileSelect::IsMenuCloseDone() {
+BOOL MenuFileSelect::IsMenuCloseDone() {
     return IsSubScreenFadeDone(this);
 }
 

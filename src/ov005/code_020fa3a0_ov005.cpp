@@ -840,7 +840,7 @@ s32 MenuNameselectFirst::UpdateNameselectMenu() {
     return 31;
 }
 
-s32 MenuNameselectFirst::IsMenuCloseDone() {
+BOOL MenuNameselectFirst::IsMenuCloseDone() {
     return IsMainScreenFadeDone(this);
 }
 
@@ -1021,7 +1021,7 @@ void MenuNameselectInput::DrawMenu() {
     }
 }
 
-s32 MenuNameselectInput::IsMenuCloseDone() {
+BOOL MenuNameselectInput::IsMenuCloseDone() {
     return IsMainScreenFadeDone(this);
 }
 
@@ -1195,7 +1195,7 @@ void MenuNameselectConfirm::DrawMenu() {
     }
 }
 
-s32 MenuNameselectConfirm::IsMenuCloseDone() {
+BOOL MenuNameselectConfirm::IsMenuCloseDone() {
     return IsMainScreenFadeDone(this);
 }
 
@@ -1320,13 +1320,13 @@ s32 MenuNameselectFinish::UpdateNameselectMenu() {
     return 34;
 }
 
-s32 MenuNameselectFinish::IsMenuCloseDone() {
+BOOL MenuNameselectFinish::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this) != 0) {
         if (IsSubScreenFadeDone(this) != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void MenuNameselectFinish::StartMenuClose() {

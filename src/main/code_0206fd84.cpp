@@ -868,7 +868,7 @@ void SetMenuIconOrigin(MenuIcon *icon, s16 x, s16 y) {
     icon->mOriginY = y;
 }
 
-int UpdateMenuIcon(MenuIcon *icon) {
+BOOL UpdateMenuIcon(MenuIcon *icon) {
     s32 scalePerFrame = icon->mScalePerFrame;
     s32 matrix[4];
     s32 targetScale;
@@ -909,7 +909,7 @@ int UpdateMenuIcon(MenuIcon *icon) {
                     } else if (IsObjParked(&icon->mObj) == 0) {
                         SetMenuIconCopyParked(icon, 0);
                     }
-                    return 1;
+                    return TRUE;
                 }
                 icon->mMoveTimer -= 1;
             }
@@ -923,7 +923,7 @@ int UpdateMenuIcon(MenuIcon *icon) {
                     icon->mState = 0;
                 }
                 icon->ReleaseIcon();
-                return 1;
+                return TRUE;
             }
             if (icon->mDelayTimer != 0) {
                 icon->mDelayTimer -= 1;
@@ -937,7 +937,7 @@ int UpdateMenuIcon(MenuIcon *icon) {
                 }
                 SetMenuIconParked(icon, 1);
                 icon->ReleaseIcon();
-                return 1;
+                return TRUE;
             }
             break;
         case 4:
@@ -949,7 +949,7 @@ int UpdateMenuIcon(MenuIcon *icon) {
                     if (icon->mLoaded == 1) {
                         icon->mState = 0;
                     }
-                    return 1;
+                    return TRUE;
                 }
                 if (icon->mDelayTimer != 0) {
                     icon->mDelayTimer -= 1;
@@ -977,7 +977,7 @@ int UpdateMenuIcon(MenuIcon *icon) {
                     if (icon->mLoaded == 1) {
                         icon->mState = 0;
                     }
-                    return 1;
+                    return TRUE;
                 }
                 if (icon->mDelayTimer != 0) {
                     icon->mDelayTimer -= 1;
@@ -1005,7 +1005,7 @@ int UpdateMenuIcon(MenuIcon *icon) {
                     icon->mSetIndex = 0;
                     SetMenuIconKind(icon, 0);
                     icon->ReleaseIcon();
-                    return 1;
+                    return TRUE;
                 }
                 if (icon->mDelayTimer != 0) {
                     icon->mDelayTimer -= 1;
@@ -1030,7 +1030,7 @@ int UpdateMenuIcon(MenuIcon *icon) {
                     icon->mState = 0;
                 }
                 icon->ReleaseIcon();
-                return 1;
+                return TRUE;
             }
             if (icon->mMoveTimer != 0) {
                 icon->mMoveTimer -= 1;
@@ -1041,7 +1041,7 @@ int UpdateMenuIcon(MenuIcon *icon) {
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
 MenuIconGroup::MenuIconGroup(u16 objFlags, s32 iconCount) {
@@ -1416,16 +1416,16 @@ void CloseMenuIcons(MenuIconGroup *group, signed char kind, s32 chosenState, s32
     }
 }
 
-s32 IsAnyMenuIconPressing(MenuIconGroup *group) {
+BOOL IsAnyMenuIconPressing(MenuIconGroup *group) {
     s32 i;
     MenuIcon *icon;
     for (i = 0; i < 9; i++) {
         icon = group->mIcons[i];
         if (icon != 0 && icon->mObj.mPressTimer != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL IsAnyMenuIconUsed(MenuIconGroup *group) {
@@ -1990,28 +1990,28 @@ void SetupScrollBar(ScrollBarBase *scrollBar, u8 scrollMax, u8 scroll) {
     scrollBar->SetParked(0);
 }
 
-s32 MoveScrollBarDown(ScrollBarBase *scrollBar, s32 rows) {
+BOOL MoveScrollBarDown(ScrollBarBase *scrollBar, s32 rows) {
     if (scrollBar->mScroll < scrollBar->mScrollMax) {
         scrollBar->mScroll = scrollBar->mScroll + rows;
         if (scrollBar->mScroll > scrollBar->mScrollMax) {
             scrollBar->mScroll = scrollBar->mScrollMax;
         }
         scrollBar->RefreshKnob();
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 MoveScrollBarUp(ScrollBarBase *scrollBar, s32 rows) {
+BOOL MoveScrollBarUp(ScrollBarBase *scrollBar, s32 rows) {
     if (scrollBar->mScroll > 0) {
         scrollBar->mScroll = scrollBar->mScroll - rows;
         if (scrollBar->mScroll < 0) {
             scrollBar->mScroll = 0;
         }
         scrollBar->RefreshKnob();
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 u8 ComputeScrollFromTouch(ScrollBarBase *scrollBar, u32 touchY, s32 top, s32 bottom) {
@@ -2703,7 +2703,7 @@ void MenuMiniMapFirst::StartMenuClose() {
     mCloseRequested = 1;
 }
 
-s32 MenuMiniMapFirst::IsMenuCloseDone() {
+BOOL MenuMiniMapFirst::IsMenuCloseDone() {
     return mCloseRequested;
 }
 
@@ -2972,7 +2972,7 @@ void MenuMiniMapBase::StartMenuClose() {
     NopMiniMapClose();
 }
 
-s32 MenuMiniMapBase::IsMenuCloseDone() {
+BOOL MenuMiniMapBase::IsMenuCloseDone() {
     return IsSubScreenFadedOut(this);
 }
 
@@ -4362,15 +4362,15 @@ void MenuPlayer::StartMenuClose() {
     CloseMenuIcons(&mMenuIcons, 0, 6, 6, 2, 10, 5);
 }
 
-s32 MenuPlayer::IsMenuCloseDone() {
+BOOL MenuPlayer::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this) != 0) {
         if (IsSubScreenFadeDone(this) != 0) {
             if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void OpenPlayerMenuIcons(MenuPlayer *menu) {
@@ -4491,13 +4491,13 @@ void MenuPlayerNoMenu::StartMenuClose() {
     ClosePlayerTitleIcon(this);
 }
 
-s32 MenuPlayerNoMenu::IsMenuCloseDone() {
+BOOL MenuPlayerNoMenu::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this) != 0) {
         if (IsSubScreenFadeDone(this) != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 MenuNoteBase::MenuNoteBase(const MenuParams &params)
@@ -4792,15 +4792,15 @@ void MenuNote::StartMenuClose() {
     FadeOutMenuScreens(this, 0, 1, 10, 0);
 }
 
-s32 MenuNote::IsMenuCloseDone() {
+BOOL MenuNote::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this) != 0) {
         if (IsSubScreenFadeDone(this) != 0) {
             if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 MenuNoteTap::MenuNoteTap(const MenuParams &params) : MenuNoteBase(params), mUnk_24e4(0), mUnk_24e8(0) {
@@ -4827,13 +4827,13 @@ void MenuNoteTap::StartMenuClose() {
     FadeOutMenuScreens(this, 0, 1, 10, 0);
 }
 
-s32 MenuNoteTap::IsMenuCloseDone() {
+BOOL MenuNoteTap::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this) != 0) {
         if (IsSubScreenFadeDone(this) != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 MenuMissionQuestBase::MenuMissionQuestBase(const MenuParams &params)
@@ -4896,15 +4896,15 @@ void MenuMissionQuestBase::StartMenuClose() {
     FadeOutMenuScreens(this, 0, 1, 10, 0);
 }
 
-s32 MenuMissionQuestBase::IsMenuCloseDone() {
+BOOL MenuMissionQuestBase::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this) != 0) {
         if (IsSubScreenFadeDone(this) != 0) {
             if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s32 MenuMissionQuestBase::GetMenuPick(s32 x, s32 y) {
@@ -5348,7 +5348,7 @@ void MenuMission::SetMissionId(s32 scrollDirection) {
     }
 }
 
-s32 MenuMission::HasMission() {
+BOOL MenuMission::HasMission() {
     return FindFlaggedMissionByStatus(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0x1000;
 }
 
@@ -5422,8 +5422,8 @@ void MenuRangerTest::SetMissionId(s32 scrollDirection) {
     mMissionId = 0x1000;
 }
 
-s32 MenuRangerTest::HasMission() {
-    return 1;
+BOOL MenuRangerTest::HasMission() {
+    return TRUE;
 }
 
 void MenuRangerTest::PrintDetail() {
@@ -5585,8 +5585,8 @@ void MenuCaptureCompe::SetMissionId(s32 scrollDirection) {
     mMissionId = 0x1000;
 }
 
-s32 MenuCaptureCompe::HasMission() {
-    return 1;
+BOOL MenuCaptureCompe::HasMission() {
+    return TRUE;
 }
 
 MenuRankingBase::~MenuRankingBase() {
@@ -5633,11 +5633,11 @@ void MenuRankingBase::StartMenuClose() {
     }
 }
 
-s32 MenuRankingBase::IsMenuCloseDone() {
+BOOL MenuRankingBase::IsMenuCloseDone() {
     if (::IsMainScreenFadeDone(this) != 0 && ::IsSubScreenFadeDone(this) != 0 && IsAnyMenuIconUsed(&mMenuIcons) == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 MenuRankingBase::GetMenuPick(s32 x, s32 y) {
@@ -5865,11 +5865,11 @@ void MenuSetUpBase::StartMenuClose() {
     }
 }
 
-s32 MenuSetUpBase::IsMenuCloseDone() {
+BOOL MenuSetUpBase::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadeDone(this) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void MenuSetUpBase::QueueMessageWindowStyleSample() {
@@ -6368,11 +6368,11 @@ void MenuPokemonBase::StartMenuClose() {
     OpenLineScrollSplit(gLineScrollMgr, 16);
 }
 
-s32 MenuPokemonBase::IsMenuCloseDone() {
+BOOL MenuPokemonBase::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadedOut(this) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 MenuPokemonBase::GetMenuPick(s32 x, s32 y) {
@@ -6458,7 +6458,7 @@ void MenuPokemon::StartMenuClose() {
     }
 }
 
-s32 MenuPokemon::IsMenuCloseDone() {
+BOOL MenuPokemon::IsMenuCloseDone() {
     return IsSubScreenFadedOut(this);
 }
 
@@ -7136,11 +7136,11 @@ void MenuPokemonTap::StartMenuClose() {
     }
 }
 
-s32 MenuPokemonTap::IsMenuCloseDone() {
+BOOL MenuPokemonTap::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadedOut(this) != 0 && IsAnyMenuIconUsed(&mMenuIcons) == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void MenuPokemonTap::OpenMenuIconSet(s32 setIndex) {
@@ -8286,7 +8286,7 @@ static inline YakumonoRow *GetMenuYakumonoRow(EnumInt yakumonoIndex) {
     return &gYakumonoCsv->mYakumono[yakumonoIndex];
 }
 
-s32 MenuFile::IsMenuCloseDone() {
+BOOL MenuFile::IsMenuCloseDone() {
     return IsSubScreenFadeDone(this);
 }
 
@@ -10684,40 +10684,40 @@ void MenuFile::UpdateListSlide() {
     QueueCallTwoArgs(gCallQueue, 97, mListScrollX & 0x1ff, 0);
 }
 
-s32 MenuFile::IsFilePokemonSeenOnly(s32 entry) {
+BOOL MenuFile::IsFilePokemonSeenOnly(s32 entry) {
     PokemonZukanEntry zukanEntry = mListData.mPokemonEntries[entry];
     if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], zukanEntry.mSpeciesNo) ==
         1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 MenuFile::IsFilePokemonCaptured(s32 entry) {
+BOOL MenuFile::IsFilePokemonCaptured(s32 entry) {
     PokemonZukanEntry zukanEntry = mListData.mPokemonEntries[entry];
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], zukanEntry.mSpeciesNo) ==
         1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 MenuFile::IsFileYakumonoSeen(s32 entry) {
+BOOL MenuFile::IsFileYakumonoSeen(s32 entry) {
     YakumonoZukanEntry zukanEntry = mListData.mYakumonoEntries[entry];
     if (IsYakumonoEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], zukanEntry.mYakumonoId) ==
         1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 MenuFile::IsFileYakumonoReactionSeen(s32 entry) {
+BOOL MenuFile::IsFileYakumonoReactionSeen(s32 entry) {
     YakumonoZukanEntry zukanEntry = mListData.mYakumonoEntries[entry];
     if (IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                zukanEntry.mYakumonoId) == 1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void MenuFile::LoadFileDetailBg() {
@@ -11815,7 +11815,7 @@ void MenuCapture::StartMenuClose() {
     mNextMenuId = 0;
 }
 
-s32 MenuCapture::IsMenuCloseDone() {
+BOOL MenuCapture::IsMenuCloseDone() {
     return IsSubScreenFadeDone(this);
 }
 
@@ -12395,13 +12395,13 @@ void MenuContest::StartMenuClose() {
     mInputDisabled = 1;
 }
 
-s32 MenuContest::IsMenuCloseDone() {
+BOOL MenuContest::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this)) {
         if (IsSubScreenFadeDone(this)) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s32 MenuContest::GetMenuPick(s32 x, s32 y) {
@@ -12968,30 +12968,30 @@ void MenuClearChecker::StartMenuClose() {
     mState = 4;
 }
 
-s32 MenuClearChecker::IsMenuCloseDone() {
+BOOL MenuClearChecker::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this)) {
         if (IsSubScreenFadeDone(this)) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-int MenuClearChecker::IsClearCheckerCloseChosen(int touchX, int touchY) {
+BOOL MenuClearChecker::IsClearCheckerCloseChosen(int touchX, int touchY) {
     if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
         if (IsPointInTouchArea(&mCloseButton->mCursorObj, touchX, touchY)) {
-            return 1;
+            return TRUE;
         }
     } else {
         if (GetPressedKeys(&gInputMgr->mInput) & 2) {
-            return 1;
+            return TRUE;
         }
         if (GetPressedKeys(&gInputMgr->mInput) & 8) {
             mParams.mCloseRequested = 1;
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline u32 GetClearCheckerRowOffset(u32 row) {
@@ -13403,13 +13403,13 @@ void MenuDictionary::StartMenuClose() {
     mParams.mTitleIconY = -32;
 }
 
-s32 MenuDictionary::IsMenuCloseDone() {
+BOOL MenuDictionary::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this)) {
         if (IsSubScreenFadeDone(this)) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void LoadDictionaryData(MenuDictionary *menu) {
@@ -13853,21 +13853,21 @@ s32 GetTouchedDictionaryRow(MenuDictionary *menu, u16 x, u16 y) {
     return touchedRow;
 }
 
-s32 IsDictionaryCloseChosen(MenuDictionary *menu, u16 x, u16 y) {
+BOOL IsDictionaryCloseChosen(MenuDictionary *menu, u16 x, u16 y) {
     if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
         if (IsPointInTouchArea(&menu->mCloseButton->mCursorObj, x, y)) {
-            return 1;
+            return TRUE;
         }
     } else {
         if (GetPressedKeys(&gInputMgr->mInput) & 2) {
-            return 1;
+            return TRUE;
         }
         if (GetPressedKeys(&gInputMgr->mInput) & 8) {
             menu->mParams.mCloseRequested = 1;
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s32 GetDictionaryArrowInput(MenuDictionary *menu, u16 x, u16 y) {
@@ -14546,7 +14546,7 @@ void RequestRangerTestMenu(MenuMgr *mgr, s32 trialIndex) {
     RequestMenuByKind(mgr, 11, 128, 96, 0);
 }
 
-int IsMenuClosable(MenuMgr *mgr) {
+BOOL IsMenuClosable(MenuMgr *mgr) {
     s32 menuId = mgr->mMenuId;
     if (mgr->mNextMenuId == menuId) {
         switch (menuId) {
@@ -14564,10 +14564,10 @@ int IsMenuClosable(MenuMgr *mgr) {
             case 23:
             case 24:
             case 25:
-                return 1;
+                return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void CloseMenuToMap(MenuMgr *mgr) {
@@ -14576,34 +14576,34 @@ void CloseMenuToMap(MenuMgr *mgr) {
     }
 }
 
-int IsNonDetailMenuOpen(MenuMgr *mgr) {
+BOOL IsNonDetailMenuOpen(MenuMgr *mgr) {
     if (mgr->mMenuId == mgr->mNextMenuId) {
         if (IsDetailMenuOpen(mgr)) {
-            return 0;
+            return FALSE;
         }
         if ((u32) mgr->mMenuId <= 2) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-int IsDetailMenuOpen(MenuMgr *mgr) {
+BOOL IsDetailMenuOpen(MenuMgr *mgr) {
     if (mgr->mMenuId == 17 || mgr->mMenuId == 14 || mgr->mMenuId == 19) {
-        return 1;
+        return TRUE;
     }
     if (mgr->mNextMenuId == 17 || mgr->mNextMenuId == 14 || mgr->mNextMenuId == 19) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int IsPointOnMenu(MenuMgr *mgr, s32 x, s32 y) {
+BOOL IsPointOnMenu(MenuMgr *mgr, s32 x, s32 y) {
     MenuBase *menu = mgr->mMenu;
     if (menu != 0 && menu->GetMenuPick(x, y) != -1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 int IsMenuMgrChoiceOpen(MenuMgr *mgr) {

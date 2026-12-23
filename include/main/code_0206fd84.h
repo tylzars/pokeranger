@@ -212,11 +212,11 @@ void SetMenuHpGaugeHpMax(MenuMgr *mgr, s32 hpMax);
 void SetMenuHpGaugeHp(MenuMgr *mgr, s32 hitPoints);
 void SetMenuHpGaugeHpNow(MenuMgr *mgr, s32 hitPoints, s32 hpMax);
 int IsMenuMgrChoiceOpen(MenuMgr *mgr);
-int IsPointOnMenu(MenuMgr *mgr, s32 x, s32 y);
-int IsDetailMenuOpen(MenuMgr *mgr);
-int IsNonDetailMenuOpen(MenuMgr *mgr);
+BOOL IsPointOnMenu(MenuMgr *mgr, s32 x, s32 y);
+BOOL IsDetailMenuOpen(MenuMgr *mgr);
+BOOL IsNonDetailMenuOpen(MenuMgr *mgr);
 void CloseMenuToMap(MenuMgr *mgr);
-int IsMenuClosable(MenuMgr *mgr);
+BOOL IsMenuClosable(MenuMgr *mgr);
 void RequestRangerTestMenu(MenuMgr *mgr, s32 trialIndex);
 void RequestDetailMenu(MenuMgr *mgr, s32 kind, s32 species, s32 noInKind, u8 detailsHidden);
 void RequestDetailMenuIfAllowed(MenuMgr *mgr, s32 kind, s32 species, s32 noInKind, u8 detailsHidden);
@@ -256,7 +256,7 @@ void PrintDictionaryTitle(MenuDictionary *menu, u16 *text);
 void PrintDictionaryRow(MenuDictionary *menu, s32 row, u16 *text);
 void PrintDictionaryListText(MenuDictionary *menu, u16 *text);
 s32 GetTouchedDictionaryRow(MenuDictionary *menu, u16 x, u16 y);
-s32 IsDictionaryCloseChosen(MenuDictionary *menu, u16 x, u16 y);
+BOOL IsDictionaryCloseChosen(MenuDictionary *menu, u16 x, u16 y);
 void DeleteDictionaryRowButtons(MenuDictionary *menu);
 s32 GetDictionaryArrowInput(MenuDictionary *menu, u16 x, u16 y);
 void PrintDictionaryButtonLabel(MenuDictionary *menu);
@@ -539,8 +539,8 @@ public:
 void PressScrollArrow(ScrollBarBase::ArrowObj *arrow, s32 animId, s32 targetOffsetX, s32 targetOffsetY);
 void SetScrollArrowRestAnim(ScrollBarBase::ArrowObj *arrow, s32 animId);
 u8 ComputeScrollFromTouch(ScrollBarBase *scrollBar, u32 touchY, s32 top, s32 bottom);
-s32 MoveScrollBarUp(ScrollBarBase *scrollBar, s32 rows);
-s32 MoveScrollBarDown(ScrollBarBase *scrollBar, s32 rows);
+BOOL MoveScrollBarUp(ScrollBarBase *scrollBar, s32 rows);
+BOOL MoveScrollBarDown(ScrollBarBase *scrollBar, s32 rows);
 void SetupScrollBar(ScrollBarBase *scrollBar, u8 scrollMax, u8 scroll);
 void UpdateScrollBar(ScrollBarBase *scrollBar, s32 touchX, s32 touchY);
 
@@ -617,7 +617,7 @@ public:
     virtual s32 UpdateMenu() = 0;
     virtual void DrawMenu() = 0;
     virtual void StartMenuClose() = 0;
-    virtual s32 IsMenuCloseDone() = 0;
+    virtual BOOL IsMenuCloseDone() = 0;
     virtual s32 GetMenuId() {
         return 0;
     }
@@ -680,7 +680,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 1;
     }
@@ -708,7 +708,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 2;
     }
@@ -819,7 +819,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 3;
     }
@@ -834,7 +834,7 @@ public:
     /* 4dbd */ u8 mPickedIcon;
 };
 
-s32 IsAnyMenuIconPressing(MenuIconGroup *group);
+BOOL IsAnyMenuIconPressing(MenuIconGroup *group);
 
 struct MenuIconSet {
     /* 00 */ u8 *mPositions;
@@ -943,7 +943,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 4;
     }
@@ -994,7 +994,7 @@ public:
     virtual ~MenuNote();
     virtual s32 UpdateMenu();
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 5;
     }
@@ -1015,7 +1015,7 @@ public:
     virtual ~MenuNoteTap();
     virtual s32 UpdateMenu();
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 6;
     }
@@ -1032,7 +1032,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuPick(s32 x, s32 y);
     virtual void OpenMenuIconSet(s32 setIndex);
     virtual s32 GetMenuChoice() {
@@ -1040,7 +1040,7 @@ public:
     }
     virtual s32 UpdateScreen() = 0;
     virtual void SetMissionId(s32 scrollDirection) = 0;
-    virtual s32 HasMission() = 0;
+    virtual BOOL HasMission() = 0;
     virtual void PrintDetail();
     s32 GetMissionBaseIconInput(u16 a, u16 b);
     void SetMissionBaseObjsParked(s32 parked);
@@ -1088,7 +1088,7 @@ public:
     }
     virtual s32 UpdateScreen();
     virtual void SetMissionId(s32 scrollDirection);
-    virtual s32 HasMission();
+    virtual BOOL HasMission();
 
     /* 54f5 */ u8 pad_54f5[0x3];
     /* 54f8 */ MessageWindow *mMessageWindow;
@@ -1110,7 +1110,7 @@ public:
     }
     virtual s32 UpdateScreen();
     virtual void SetMissionId(s32 scrollDirection);
-    virtual s32 HasMission();
+    virtual BOOL HasMission();
     virtual void PrintDetail();
 };
 
@@ -1133,7 +1133,7 @@ public:
     }
     virtual s32 UpdateScreen();
     virtual void SetMissionId(s32 scrollDirection);
-    virtual s32 HasMission();
+    virtual BOOL HasMission();
 };
 
 class MenuRankingBase : public MenuBase {
@@ -1146,7 +1146,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuPick(s32 x, s32 y);
     virtual void OpenMenuIconSet(s32 setIndex);
     virtual s32 GetMenuChoice() {
@@ -1220,7 +1220,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 21;
     }
@@ -1290,7 +1290,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuPick(s32 x, s32 y);
     virtual void OpenMenuIconSet(s32 setIndex);
     virtual void CloseMenuIconSet(s32 setIndex);
@@ -1338,7 +1338,7 @@ public:
     MenuPokemon(const MenuParams &params, s32 menuId, s32 returnMenuId);
     virtual ~MenuPokemon();
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return mMenuId;
     }
@@ -1379,7 +1379,7 @@ public:
     MenuPokemonTap(const MenuParams &params, s32 menuId);
     virtual ~MenuPokemonTap();
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return mMenuId;
     }
@@ -1482,10 +1482,10 @@ public:
     void UpdateDetailSlide();
     void PrintSelectedDetail();
     void LoadFileDetailBg();
-    s32 IsFileYakumonoReactionSeen(s32 entry);
-    s32 IsFileYakumonoSeen(s32 entry);
-    s32 IsFilePokemonCaptured(s32 entry);
-    s32 IsFilePokemonSeenOnly(s32 entry);
+    BOOL IsFileYakumonoReactionSeen(s32 entry);
+    BOOL IsFileYakumonoSeen(s32 entry);
+    BOOL IsFilePokemonCaptured(s32 entry);
+    BOOL IsFilePokemonSeenOnly(s32 entry);
     void UpdateListSlide();
     void BuildListKind17(ZukanSortRow *sortRows);
     void BuildListKind16(ZukanSortRow *sortRows);
@@ -1553,7 +1553,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 3;
     }
@@ -1750,7 +1750,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 20;
     }
@@ -1828,7 +1828,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 28;
     }
@@ -1967,11 +1967,11 @@ public:
     virtual void vfunc_2();
     virtual void ReleaseBg();
 
-    int IsClearCheckerCloseChosen(int touchX, int touchY);
+    BOOL IsClearCheckerCloseChosen(int touchX, int touchY);
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 27;
     }
@@ -2018,7 +2018,7 @@ public:
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
-    virtual s32 IsMenuCloseDone();
+    virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
         return 29;
     }
@@ -2084,7 +2084,7 @@ void CloseMenuIcons(MenuIconGroup *group, signed char kind, s32 chosenState, s32
                     signed char pressFrames, signed char returnFrames);
 s32 UpdateMenuIcons(MenuIconGroup *group);
 u8 GetTouchedMenuIcon(MenuIconGroup *group, s32 x, s32 y);
-int UpdateMenuIcon(MenuIcon *icon);
+BOOL UpdateMenuIcon(MenuIcon *icon);
 
 typedef struct MenuMgr : public ModeFade {
     MenuMgr();

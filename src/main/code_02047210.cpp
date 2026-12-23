@@ -755,8 +755,8 @@ void Map::Animate() {
     }
 }
 
-s32 Map::UsesBlackDim() {
-    return 1;
+BOOL Map::UsesBlackDim() {
+    return TRUE;
 }
 
 void Map::DrawWhiteDimPolygon() {
