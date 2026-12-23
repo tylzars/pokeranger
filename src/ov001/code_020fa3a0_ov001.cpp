@@ -208,8 +208,8 @@ ModeWarning::ModeWarning() {
     gModeMgr->LoadKind1SoundGroup(6);
     gModeMgr->LoadKind3SoundGroup(4);
     {
-        WarningTitleAnimPointer m(new WarningTitleAnim);
-        SetWarningTitleAnim(this, m.Detach());
+        WarningTitleAnimPointer titleAnim(new WarningTitleAnim);
+        SetWarningTitleAnim(this, titleAnim.Detach());
     }
     FadeInMainScreen(gModeMgr, 30);
     FadeInSubScreen(gModeMgr, 30);

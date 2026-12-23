@@ -111,7 +111,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
     s32 value;
     s32 angle;
     s32 *heading;
-    u16 *q;
+    u16 *unused;
     Vec3 *offsetPtr;
     switch (mStep) {
         case 0:
@@ -195,7 +195,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
 
 void Pokemon::UpdateHiddenRunState(Vec3 *velocity) {
     s32 time;
-    u16 *p;
+    u16 *unused;
     switch (mStep) {
         case 0:
             PlayWazaSound(gWazaSound, 0x2057);
@@ -238,7 +238,7 @@ void Pokemon::UpdateHiddenRunState(Vec3 *velocity) {
 
 void Pokemon::UpdateTransformState(Vec3 *velocity) {
     s32 time;
-    u16 *p;
+    u16 *unused;
     switch (mStep) {
         case 0:
             SetAnimation(3);
@@ -311,7 +311,7 @@ void Pokemon::UpdateOutAndBackState(Vec3 *velocity) {
 
 void Pokemon::UpdateShakeState(Vec3 *velocity) {
     s32 time;
-    u16 *p;
+    u16 *unused;
     switch (mStep) {
         case 0:
             SpawnOverheadEffect();
@@ -361,7 +361,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
 void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
     s32 time;
     s32 *velocityY;
-    u16 *q;
+    u16 *unused;
     switch (mStep) {
         case 0:
             mAttackStrength = mRecord->mAttackParams->mAttackStrength;
@@ -443,7 +443,7 @@ void Pokemon::UpdatePulseKiriOnState(Vec3 *velocity) {
     EffectHandle effect;
     Vec3 position;
     MapWeatherLayers *weather;
-    u16 *p;
+    u16 *unused;
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -472,7 +472,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
     Vec3 origin;
     EffectHandle effect;
     u32 facing;
-    u16 *p;
+    u16 *unused;
     s32 time;
     switch (mStep) {
         case 0:

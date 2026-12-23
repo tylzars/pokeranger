@@ -310,13 +310,13 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
     s32 cornerIndex;
     s32 edgeX;
     Character *noCharacter = 0;
-    s32 m;
+    s32 unusedCornerOffset;
     Character *noCharacterMaxZ = 0;
     s32 maxZCornerIndex = 0;
     Character *noCharacterMinX = 0;
     Character *noCharacterMinZ = 0;
     Character *noCharacterMaxX = 0;
-    s32 m2;
+    s32 unusedPointOffset;
     s32 notBlocked = 0;
     s32 j;
     s32 blocked = -1;
@@ -337,7 +337,7 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
             corner = mApproachTarget.GetCharacter()->GetCellRectCorner(i & 3);
             cornerIndex = i & 3;
             cornerCopy = corner;
-            m = i * 12;
+            unusedCornerOffset = i * 12;
             CopyVec(&candidates[i], &cornerCopy);
             facingOffset = GetFacingPointOffset((i + 2) & 3);
             edgeX = facingOffset.x + candidates[i].x;
@@ -375,7 +375,7 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
                     break;
             }
         } else {
-            m = i * 12;
+            unusedCornerOffset = i * 12;
             CopyVec(&candidates[i], point);
             switch (i & 3) {
                 case 0:
@@ -408,7 +408,7 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
                     break;
             }
         }
-        m2 = i * 12;
+        unusedPointOffset = i * 12;
         distances[i] =
             ComputeLength2D(GetPlayerPosition()->x - candidates[i].x, GetPlayerPosition()->z - candidates[i].z);
         blockedFlags[i] = notBlocked;

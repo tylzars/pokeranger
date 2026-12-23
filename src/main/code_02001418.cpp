@@ -29,10 +29,10 @@ HSN::ControllerStd *gController;
 #pragma thumb on
 
 Game::~Game() {
-    SoundMgr *b = mSound;
-    if (b != NULL) {
-        ReleaseSound(b);
-        ::operator delete(b);
+    SoundMgr *sound = mSound;
+    if (sound != NULL) {
+        ReleaseSound(sound);
+        ::operator delete(sound);
     }
     FreeBlock(mUnk_146e0);
 }

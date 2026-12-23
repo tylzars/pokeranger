@@ -337,7 +337,7 @@ BOOL ComArc::AdvancePen(u32 step, Vec3 *point) {
 }
 
 void AddHayateDemo(void *pen, PtrTable *list) {
-    HeapSettingsScope s;
+    HeapSettingsScope heapScope;
     list->AddCom(new ComWait(60, DEMO_PEN_HIDDEN));
     list->AddCom(new ComDebug(0, "HAYATE_30"));
     list->AddCom(new ComLinear(60, DEMO_PEN_HIDDEN, 40, 112));

@@ -1978,9 +1978,9 @@ static inline u32 GetCommuMainBgBufferSize(CompressibleFile *file, s32 count) {
 }
 
 ModeCommu::~ModeCommu() {
-    CursorObjBase *p;
-    Obj *q;
-    EffectMgr *r;
+    CursorObjBase *backButton;
+    Obj *obj;
+    EffectMgr *effectMgr;
     s32 i;
     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
         delete mMessageWindow;
@@ -2015,33 +2015,33 @@ ModeCommu::~ModeCommu() {
     if (mPeerIds != 0) {
         FreeBlock(mPeerIds);
     }
-    p = mBackButton;
-    if (p != 0) {
-        if (p != 0) {
-            func_0208e19c(p);
-            ::operator delete(p);
+    backButton = mBackButton;
+    if (backButton != 0) {
+        if (backButton != 0) {
+            func_0208e19c(backButton);
+            ::operator delete(backButton);
         }
     }
-    q = mWeakLinkIcon;
-    if (q != 0) {
-        delete q;
+    obj = mWeakLinkIcon;
+    if (obj != 0) {
+        delete obj;
     }
-    q = mAntennaIcon;
-    if (q != 0) {
-        delete q;
+    obj = mAntennaIcon;
+    if (obj != 0) {
+        delete obj;
     }
-    q = mWirelessOnIcon;
-    if (q != 0) {
-        delete q;
+    obj = mWirelessOnIcon;
+    if (obj != 0) {
+        delete obj;
     }
-    q = mCharacterObj;
-    if (q != 0) {
-        delete q;
+    obj = mCharacterObj;
+    if (obj != 0) {
+        delete obj;
     }
     for (i = 0; i < 5; i++) {
-        q = mNewMarks[i];
-        if (q != 0) {
-            delete q;
+        obj = mNewMarks[i];
+        if (obj != 0) {
+            delete obj;
         }
     }
     if (mHaishinIcon != 0) {
@@ -2092,9 +2092,9 @@ ModeCommu::~ModeCommu() {
     if (mRandom != 0) {
         delete mRandom;
     }
-    r = gCommuEffects;
-    if (r != 0) {
-        delete r;
+    effectMgr = gCommuEffects;
+    if (effectMgr != 0) {
+        delete effectMgr;
         gCommuEffects = 0;
     }
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
@@ -2110,7 +2110,7 @@ ModeCommu::~ModeCommu() {
 }
 
 FactoryBase *ModeCommu::UpdateMode() {
-    FactoryBase *r = 0;
+    FactoryBase *nextFactory = 0;
     u16 touchY;
     u16 touchX;
     UpdateEffectMgr(gCommuEffects);
@@ -2142,65 +2142,65 @@ FactoryBase *ModeCommu::UpdateMode() {
     }
     switch (mState) {
         case COMMU_STATE_TOP_MENU:
-            r = UpdateTopMenuState(touchX, touchY);
+            nextFactory = UpdateTopMenuState(touchX, touchY);
             break;
         case COMMU_STATE_DELIVERY_LIST:
-            r = UpdateDeliveryListState(touchX, touchY);
+            nextFactory = UpdateDeliveryListState(touchX, touchY);
             break;
         case COMMU_STATE_BEACON_SEARCH:
-            r = UpdateBeaconSearchState(touchX, touchY);
+            nextFactory = UpdateBeaconSearchState(touchX, touchY);
             break;
         case COMMU_STATE_BEACON_INFO:
-            r = UpdateBeaconInfoState(touchX, touchY);
+            nextFactory = UpdateBeaconInfoState(touchX, touchY);
             break;
         case COMMU_STATE_DOWNLOAD:
-            r = UpdateDownloadState(touchX, touchY);
+            nextFactory = UpdateDownloadState(touchX, touchY);
             break;
         case COMMU_STATE_CARTRIDGE_READ:
-            r = UpdateCartridgeReadState(touchX, touchY);
+            nextFactory = UpdateCartridgeReadState(touchX, touchY);
             break;
         case COMMU_STATE_CARTRIDGE_GAUGE:
-            r = UpdateCartridgeGaugeState(touchX, touchY);
+            nextFactory = UpdateCartridgeGaugeState(touchX, touchY);
             break;
         case COMMU_STATE_DELIVERY_SAVE:
-            r = UpdateDeliverySaveState(touchX, touchY);
+            nextFactory = UpdateDeliverySaveState(touchX, touchY);
             break;
         case COMMU_STATE_WEAK_LINK:
-            r = UpdateWeakLinkState(touchX, touchY);
+            nextFactory = UpdateWeakLinkState(touchX, touchY);
             break;
         case COMMU_STATE_ERROR:
-            r = UpdateErrorState(touchX, touchY);
+            nextFactory = UpdateErrorState(touchX, touchY);
             break;
         case COMMU_STATE_SAVE_ERROR:
-            r = UpdateSaveErrorState(touchX, touchY);
+            nextFactory = UpdateSaveErrorState(touchX, touchY);
             break;
         case COMMU_STATE_EGG_REPORT:
-            r = UpdateEggReportState(touchX, touchY);
+            nextFactory = UpdateEggReportState(touchX, touchY);
             break;
         case COMMU_STATE_PEER_SEARCH:
-            r = UpdatePeerSearchState(touchX, touchY);
+            nextFactory = UpdatePeerSearchState(touchX, touchY);
             break;
         case COMMU_STATE_PEER_LIST:
-            r = UpdatePeerListState(touchX, touchY);
+            nextFactory = UpdatePeerListState(touchX, touchY);
             break;
         case COMMU_STATE_PEER_CONFIRM:
-            r = UpdatePeerConfirmState(touchX, touchY);
+            nextFactory = UpdatePeerConfirmState(touchX, touchY);
             break;
         case COMMU_STATE_PEER_SEND:
-            r = UpdatePeerSendState(touchX, touchY);
+            nextFactory = UpdatePeerSendState(touchX, touchY);
             break;
         case COMMU_STATE_PASSWORD_ENTRY:
-            r = UpdatePasswordEntryState(touchX, touchY);
+            nextFactory = UpdatePasswordEntryState(touchX, touchY);
             break;
         case COMMU_STATE_PASSWORD_ACCEPT:
-            r = UpdatePasswordAcceptState(touchX, touchY);
+            nextFactory = UpdatePasswordAcceptState(touchX, touchY);
             break;
         case COMMU_STATE_PASSWORD_SAVE:
-            r = UpdatePasswordSaveState(touchX, touchY);
+            nextFactory = UpdatePasswordSaveState(touchX, touchY);
             break;
     }
     mEggs.Update();
-    return r;
+    return nextFactory;
 }
 
 void ModeCommu::DrawMode() {

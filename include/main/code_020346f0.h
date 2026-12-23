@@ -152,7 +152,7 @@ public:
     virtual s32 IsActionPending();
     virtual BOOL StartForcedLeaveWithEffect();
     virtual BOOL HasFinishedForcedLeave();
-    virtual BOOL ShouldDoFieldAction(Character *object);
+    virtual BOOL ShouldDoFieldAction(Character *target);
     virtual s32 GetLineTypeValue();
     virtual s32 GetLineTypeExtraValue();
     virtual s32 IsCaptured();
@@ -170,7 +170,7 @@ public:
     virtual BOOL TryTouch(s32 a, s32 b);
     virtual void RunTowardHitSource(HitArea *area, Character *source);
     virtual BOOL StartRiseAwayState(Character *target);
-    virtual BOOL TryStartTalkOrScript(s32 a);
+    virtual BOOL TryStartTalkOrScript(s32 playerIndex);
     virtual ObjDescEntry **GetObjDescs();
     virtual void SetHeading(s32 a);
     virtual s32 GetHeading();

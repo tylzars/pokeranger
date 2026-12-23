@@ -158,8 +158,8 @@ ModeLetter::ModeLetter() {
         }
     }
     {
-        LetterBuffer m((u8 *) AllocBlock(mLineCount * 0xc00));
-        SetLetterTextPixels(this, m.Detach());
+        LetterBuffer textPixels((u8 *) AllocBlock(mLineCount * 0xc00));
+        SetLetterTextPixels(this, textPixels.Detach());
     }
     s32 zero = 0;
     for (s32 line = 0; (u32) line < (u32) mLineCount; line++) {

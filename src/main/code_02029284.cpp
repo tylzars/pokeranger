@@ -38,11 +38,11 @@ ObjBase::ObjBase(u16 flags, u32 size) : Obj(flags) {
 }
 
 ObjBase::~ObjBase() {
-    CachedDataFileRef *p = mDataFile;
-    if (p != NULL) {
-        if (p != NULL) {
-            ReleaseDataFileRef(p);
-            ::operator delete(p);
+    CachedDataFileRef *dataFileRef = mDataFile;
+    if (dataFileRef != NULL) {
+        if (dataFileRef != NULL) {
+            ReleaseDataFileRef(dataFileRef);
+            ::operator delete(dataFileRef);
         }
     }
 }

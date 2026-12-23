@@ -49,7 +49,7 @@ void TouchLine::Draw() {
     s32 startY;
     s32 phase;
     s32 length;
-    s32 m;
+    s32 unusedValue;
     s32 lengthSquaredOrDirX;
     s32 dotX;
     s32 dotY;
@@ -97,7 +97,7 @@ void TouchLine::Draw() {
     if (lengthSquaredOrDirX > 140) {
         length = FX_Sqrt(lengthSquaredOrDirX);
         s32 distance;
-        s32 s;
+        s32 unusedBodyValue;
         lengthSquaredOrDirX = DivideFixed(deltaX, length);
         dirY = DivideFixed(deltaY, length);
         if (mHoldAfterDrag != 0) {

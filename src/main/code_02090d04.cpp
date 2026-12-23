@@ -143,9 +143,9 @@ MapYakumonoList::MapYakumonoList() {
 }
 
 MapYakumonoList::~MapYakumonoList() {
-    Yakumono *p;
-    while ((p = mHead) != NULL) {
-        delete p;
+    Yakumono *yakumono;
+    while ((yakumono = mHead) != NULL) {
+        delete yakumono;
     }
 }
 

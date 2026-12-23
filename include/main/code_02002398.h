@@ -60,7 +60,7 @@ public:
     virtual s32 GetCharacterPartyIndex();
     virtual void SetCharacterPartyIndex(s32 a);
     virtual s32 TryEnterState(s32 state);
-    virtual BOOL TryStartTalkOrScript(s32 a);
+    virtual BOOL TryStartTalkOrScript(s32 playerIndex);
     virtual u32 GetWazaKind();
     virtual s32 GetWazaLevel();
     virtual BOOL StartApproach(Character *target, s32 slotIndex);
@@ -82,7 +82,7 @@ public:
     virtual s32 GetLineTypeExtraValue();
     virtual s32 IsCaptured();
     BOOL IsInView();
-    virtual BOOL IsPointInView(Vec3 *a, s32 b);
+    virtual BOOL IsPointInView(Vec3 *position, s32 radius);
     virtual void GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale);
     virtual Vec3 GetReactionPoint(s32 a);
     virtual Vec3 GetReactionPointOffset(s32 a);

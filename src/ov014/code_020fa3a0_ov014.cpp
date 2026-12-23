@@ -225,15 +225,15 @@ ModeDictionary::ModeDictionary()
 
 ModeDictionary::~ModeDictionary() {
     s32 i;
-    CursorObjBase *p;
+    CursorObjBase *button;
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2_BG2OFS = 0;
     for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
-        p = mRowButtons[i];
-        if (p != NULL) {
-            if (p != NULL) {
-                func_0208e19c(p);
-                ::operator delete(p);
+        button = mRowButtons[i];
+        if (button != NULL) {
+            if (button != NULL) {
+                func_0208e19c(button);
+                ::operator delete(button);
             }
             mRowButtons[i] = NULL;
         }
@@ -242,11 +242,11 @@ ModeDictionary::~ModeDictionary() {
             mUnreadMarks[i] = NULL;
         }
     }
-    p = mBackButton;
-    if (p != NULL) {
-        if (p != NULL) {
-            func_0208e19c(p);
-            ::operator delete(p);
+    button = mBackButton;
+    if (button != NULL) {
+        if (button != NULL) {
+            func_0208e19c(button);
+            ::operator delete(button);
         }
     }
     if (mZitenFrameObj != NULL) {

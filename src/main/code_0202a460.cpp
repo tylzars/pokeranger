@@ -59,50 +59,50 @@ Obj::Obj(u32 flags) {
     }
 }
 
-Obj::Obj(Obj &a) {
+Obj::Obj(Obj &source) {
     s32 matrix[4];
     BOOL isActive;
-    Obj **p;
-    Obj **q;
+    Obj **head;
+    Obj **tail;
 
     mPaletteOffset = 0;
     InitAnimPlayer(&mAnim);
-    mX = a.mX;
-    mY = a.mY;
-    mVelocityX = a.mVelocityX;
-    mVelocityY = a.mVelocityY;
-    mAccelerationX = a.mAccelerationX;
-    mAccelerationY = a.mAccelerationY;
-    mDesc = a.mDesc;
-    mCharsVram = a.mCharsVram;
-    mPaletteVram = a.mPaletteVram;
-    if (a.mPaletteVram != NULL || a.mCharsVram != NULL) {
+    mX = source.mX;
+    mY = source.mY;
+    mVelocityX = source.mVelocityX;
+    mVelocityY = source.mVelocityY;
+    mAccelerationX = source.mAccelerationX;
+    mAccelerationY = source.mAccelerationY;
+    mDesc = source.mDesc;
+    mCharsVram = source.mCharsVram;
+    mPaletteVram = source.mPaletteVram;
+    if (source.mPaletteVram != NULL || source.mCharsVram != NULL) {
         mFlags |= OBJ_FLAG_SHARES_VRAM;
-        a.mFlags |= OBJ_FLAG_SHARES_VRAM;
+        source.mFlags |= OBJ_FLAG_SHARES_VRAM;
     }
-    mFlags = a.mFlags;
-    mUploadedCellIndex = a.mUploadedCellIndex;
-    if (a.mMatrixIndex == -1) {
+    mFlags = source.mFlags;
+    mUploadedCellIndex = source.mUploadedCellIndex;
+    if (source.mMatrixIndex == -1) {
         mMatrixIndex = -1;
     } else {
-        ReadObjMatrix(&GetObjMgr(this)->mOamBuffer[a.mMatrixIndex], matrix);
+        ReadObjMatrix(&GetObjMgr(this)->mOamBuffer[source.mMatrixIndex], matrix);
         SetObjMatrix(this, matrix);
     }
-    mPriority = a.mPriority;
-    mUnk_2e = a.mUnk_2e;
-    mAttrBits = a.mAttrBits;
-    mAnim = a.mAnim;
+    mPriority = source.mPriority;
+    mUnk_2e = source.mUnk_2e;
+    mAttrBits = source.mAttrBits;
+    mAnim = source.mAnim;
     isActive = mDesc != 0 && (mFlags & OBJ_FLAG_PARKED) == 0;
     if (isActive) {
-        p = GetObjHead(this);
-        q = GetObjTail(this);
+        head = GetObjHead(this);
+        tail = GetObjTail(this);
     } else {
-        p = GetParkedObjHead(this);
-        q = GetParkedObjTail(this);
+        head = GetParkedObjHead(this);
+        tail = GetParkedObjTail(this);
     }
     if (mFlags & OBJ_FLAG_LINK_AT_TAIL) {
-        LinkObjAtTail(this, p, q);
+        LinkObjAtTail(this, head, tail);
     } else {
-        LinkObjAtHead(this, p, q);
+        LinkObjAtHead(this, head, tail);
     }
 }

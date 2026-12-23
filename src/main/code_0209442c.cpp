@@ -314,30 +314,30 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
 }
 
 Yakumono::~Yakumono() {
-    Yakumono **r4;
-    s32 r;
-    YakumonoObjectData *k = mObjectData;
-    r4 = mListHead;
-    if (k != 0 && k->mYakumonoStatus == 0) {
-        s32 t = k->mYakumonoId;
-        if (t == GetCharacterId() && mObjectData->mSpawnSlotId == -1) {
+    Yakumono **listHead;
+    s32 hasRestoredCells;
+    YakumonoObjectData *objectData = mObjectData;
+    listHead = mListHead;
+    if (objectData != 0 && objectData->mYakumonoStatus == 0) {
+        s32 yakumonoId = objectData->mYakumonoId;
+        if (yakumonoId == GetCharacterId() && mObjectData->mSpawnSlotId == -1) {
             RemoveMapObjectData(gMapObjectRecords, mObjectData);
         }
     }
     if (mSecondBillboard != 0) {
         FreeBillboard(gBillboardPool, mSecondBillboard);
     }
-    SegmentChain *p = mSegmentChain;
-    if (p != NULL) {
-        delete p;
+    SegmentChain *segmentChain = mSegmentChain;
+    if (segmentChain != NULL) {
+        delete segmentChain;
     }
     for (s32 i = 0; i < 3; i++) {
         if (mScatterBillboards[i] != 0) {
             FreeBillboard(gBillboardPool, mScatterBillboards[i]);
         }
     }
-    r = RestoreYakumonoCells(this);
-    if (r4 != 0) {
+    hasRestoredCells = RestoreYakumonoCells(this);
+    if (listHead != 0) {
         if (mPrev != 0) {
             mPrev->mNext = mNext;
         }
@@ -349,21 +349,21 @@ Yakumono::~Yakumono() {
         }
         mListHead = 0;
     }
-    if (r != 0 && r4 != 0) {
-        for (Yakumono *q = *r4; q != 0; q = q->mNext) {
-            OverrideYakumonoCells(q);
+    if (hasRestoredCells != 0 && listHead != 0) {
+        for (Yakumono *other = *listHead; other != 0; other = other->mNext) {
+            OverrideYakumonoCells(other);
         }
     }
     ResetYakumonoCommands(&mCommandRunner);
 }
 
-BOOL Yakumono::IsPointInView(Vec3 *position, s32 b) {
+BOOL Yakumono::IsPointInView(Vec3 *position, s32 radius) {
     if (MapAccess::mAccessMap != 0) {
         if (mDrawDesc != 0) {
-            Vec3 v = *position;
-            v.x += mDrawDesc->mViewOffsetX << 9;
-            v.z -= mDrawDesc->mViewOffsetZ << 9;
-            return IsBoxInMapView(MapAccess::mAccessMap, &v, mDrawDesc->mViewExtentX, mDrawDesc->mViewExtentY);
+            Vec3 boxCenter = *position;
+            boxCenter.x += mDrawDesc->mViewOffsetX << 9;
+            boxCenter.z -= mDrawDesc->mViewOffsetZ << 9;
+            return IsBoxInMapView(MapAccess::mAccessMap, &boxCenter, mDrawDesc->mViewExtentX, mDrawDesc->mViewExtentY);
         }
         return Character::IsPointInView(position, 0x9470);
     }

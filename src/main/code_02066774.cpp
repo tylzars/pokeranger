@@ -51,11 +51,11 @@ EffectBase::EffectBase() {
 }
 
 EffectBase::~EffectBase() {
-    CachedDataFileRef *p = mDataFileRef;
-    if (p != NULL) {
-        if (p != NULL) {
-            ReleaseDataFileRef(p);
-            ::operator delete(p);
+    CachedDataFileRef *dataFileRef = mDataFileRef;
+    if (dataFileRef != NULL) {
+        if (dataFileRef != NULL) {
+            ReleaseDataFileRef(dataFileRef);
+            ::operator delete(dataFileRef);
         }
     }
 }

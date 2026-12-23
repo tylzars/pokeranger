@@ -136,13 +136,13 @@ Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mSound() {
 }
 
 Trial::~Trial() {
-    MapMgr *g = gMapMgr;
-    RandomState *t;
-    RandomState *a;
-    t = &g->mRandom;
-    a = t;
-    t->mValue = mSavedMapSeed;
-    a->mSeed = t->mValue;
+    MapMgr *mapMgr = gMapMgr;
+    RandomState *random;
+    RandomState *sameRandom;
+    random = &mapMgr->mRandom;
+    sameRandom = random;
+    random->mValue = mSavedMapSeed;
+    sameRandom->mSeed = random->mValue;
     if (mMap != NULL) {
         ReleaseLoadedMap(gMapMgr, mMap);
     }

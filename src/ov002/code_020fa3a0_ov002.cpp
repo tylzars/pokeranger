@@ -595,13 +595,13 @@ ModeField::ModeField()
 }
 
 ModeField::~ModeField() {
-    MissionState *p;
+    MissionState *missionState;
     delete mMenuMgr;
-    p = mMissionState;
-    if (p != 0) {
-        if (p != 0) {
-            ReleaseMissionState(p);
-            ::operator delete(p);
+    missionState = mMissionState;
+    if (missionState != 0) {
+        if (missionState != 0) {
+            ReleaseMissionState(missionState);
+            ::operator delete(missionState);
         }
     }
     UnloadMissionFile(gMissionData);
@@ -1005,16 +1005,16 @@ FactoryBase *ModeField::UpdateMode() {
     }
     if (mState == MODE_FIELD_STATE_LOAD) {
         GameData *gameData = gGameData;
-        Unk0210a8c0B l;
-        MissionState *p;
+        Unk0210a8c0B request;
+        MissionState *fieldMissionState;
         saveData = GetSaveData(gGameData);
         gameData = gGameData;
         gameData->mPlayerRecords[gameData->mPlayerRecordIndices[gameData->mLocalPlayerIndex]].mVariables[202] = 0;
-        p = mMissionState;
-        if (p != 0) {
-            if (p != 0) {
-                ReleaseMissionState(p);
-                ::operator delete(p);
+        fieldMissionState = mMissionState;
+        if (fieldMissionState != 0) {
+            if (fieldMissionState != 0) {
+                ReleaseMissionState(fieldMissionState);
+                ::operator delete(fieldMissionState);
             }
         }
         UnloadMissionFile(gMissionData);
@@ -1038,24 +1038,24 @@ FactoryBase *ModeField::UpdateMode() {
             mState = MODE_FIELD_STATE_LOAD_ERROR;
             goto L5;
         } else {
-            l = *OFFSET_PTR(Unk0210a8c0B, gGameData, 0x741c);
+            request = *OFFSET_PTR(Unk0210a8c0B, gGameData, 0x741c);
             {
-                MissionData *h = gMissionData;
-                if (!IsNonFreeModeMission(h)) {
-                    *OFFSET_PTR(u8, &l, 12) = 1;
+                MissionData *missionData = gMissionData;
+                if (!IsNonFreeModeMission(missionData)) {
+                    *OFFSET_PTR(u8, &request, 12) = 1;
                 }
             }
-            p = new MissionState;
-            if (p != 0) {
-                p = InitMissionState(p, (MissionState *) &l, saveData);
+            fieldMissionState = new MissionState;
+            if (fieldMissionState != 0) {
+                fieldMissionState = InitMissionState(fieldMissionState, (MissionState *) &request, saveData);
             }
-            mMissionState = p;
+            mMissionState = fieldMissionState;
             CopyInMapObjectRecords(&mMapObjectRecords, saveData);
             ApplyPlayerSaveData(saveData);
             if (saveData->mSoundSeqs.mIsWritten != 0) {
-                Player *q = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
-                if (q != 0) {
-                    IgnorePlayerHeldInput(q);
+                Player *player = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
+                if (player != 0) {
+                    IgnorePlayerHeldInput(player);
                 }
             }
             SetMenuStatus(gGameData->mParties);
@@ -1063,25 +1063,25 @@ FactoryBase *ModeField::UpdateMode() {
             if (hasSavedSoundSeqs != 0) {
                 StartSoundSeqById(mCurrentSoundSeqId, 0);
             } else {
-                Map *c = mPlayers[gGameData->mLocalPlayerIndex]->mMap;
-                Unk0210a8c0C m = (Unk0210a8c0C) c->mMapId;
-                s32 t = GetMapSoundSeqId(gMapMgr, m, c);
+                Map *map = mPlayers[gGameData->mLocalPlayerIndex]->mMap;
+                Unk0210a8c0C mapId = (Unk0210a8c0C) map->mMapId;
+                s32 soundSeqId = GetMapSoundSeqId(gMapMgr, mapId, map);
                 if (mMissionState != 0) {
                     s32 missionSoundSeqId = GetMissionSoundSeqId(mMissionState);
                     if (missionSoundSeqId == 0x270f) {
-                        t = 0x11000;
+                        soundSeqId = 0x11000;
                     } else if (missionSoundSeqId != 0) {
-                        t = missionSoundSeqId;
+                        soundSeqId = missionSoundSeqId;
                     }
                 }
-                if (l.mWords[0] != 0x1012) {
-                    SetBaseSoundSeq(t, 0);
+                if (request.mWords[0] != 0x1012) {
+                    SetBaseSoundSeq(soundSeqId, 0);
                 }
             }
             {
-                s32 w = (mFreezeFlags & 4) > 0 ? 1 : 0;
+                s32 hadFreezeFlag4 = (mFreezeFlags & 4) > 0 ? 1 : 0;
                 ClearFreezeFlags();
-                if (w != 0) {
+                if (hadFreezeFlag4 != 0) {
                     SetFreezeFlag4(1);
                 }
             }
@@ -1092,48 +1092,48 @@ FactoryBase *ModeField::UpdateMode() {
         }
     }
     if (mState == MODE_FIELD_STATE_RELOAD) {
-        MissionState *x = gMissionState;
-        Unk0210a8c0B l;
-        MissionState *p;
-        s32 a = x->mUnk_18;
-        s32 b = x->mUnk_1c;
-        s32 c = x->mUnk_20;
-        s32 d = x->mRestartScriptId;
-        s32 k = x->mRestartMessageId;
+        MissionState *missionState = gMissionState;
+        Unk0210a8c0B request;
+        MissionState *fieldMissionState;
+        s32 keptFirstValue = missionState->mUnk_18;
+        s32 keptSecondValue = missionState->mUnk_1c;
+        s32 keptThirdValue = missionState->mUnk_20;
+        s32 restartScriptId = missionState->mRestartScriptId;
+        s32 restartMessageId = missionState->mRestartMessageId;
         GameData *gameData;
         ResetPlayerValues(gGameData->mLocalPlayerIndex);
         gameData = gGameData;
         gameData->mPlayerRecords[gameData->mPlayerRecordIndices[gameData->mLocalPlayerIndex]].mVariables[202] = 1;
-        p = mMissionState;
-        if (p != 0) {
-            if (p != 0) {
-                ReleaseMissionState(p);
-                ::operator delete(p);
+        fieldMissionState = mMissionState;
+        if (fieldMissionState != 0) {
+            if (fieldMissionState != 0) {
+                ReleaseMissionState(fieldMissionState);
+                ::operator delete(fieldMissionState);
             }
         }
         LoadMapMission(gMissionData, mReloadPlayer, mReloadMapId);
-        l = *OFFSET_PTR(Unk0210a8c0B, gGameData, 0x741c);
+        request = *OFFSET_PTR(Unk0210a8c0B, gGameData, 0x741c);
         {
-            const MissionData *h = gMissionData;
-            s32 z = IsNonFreeByIdOrFirstFlag(gMissionData);
-            if (!z) {
-                z = IsNonFreeBySecondFlag(h);
+            const MissionData *missionData = gMissionData;
+            s32 isNonFree = IsNonFreeByIdOrFirstFlag(gMissionData);
+            if (!isNonFree) {
+                isNonFree = IsNonFreeBySecondFlag(missionData);
             }
-            *OFFSET_PTR(u8, &l, 12) = !z;
+            *OFFSET_PTR(u8, &request, 12) = !isNonFree;
         }
-        p = new MissionState;
-        if (p != 0) {
-            p = InitMissionState(p, (MissionState *) &l, 0);
+        fieldMissionState = new MissionState;
+        if (fieldMissionState != 0) {
+            fieldMissionState = InitMissionState(fieldMissionState, (MissionState *) &request, 0);
         }
-        mMissionState = p;
-        x = gMissionState;
-        x->mUnk_18 = a;
-        x->mUnk_1c = b;
-        x = gMissionState;
-        x->mUnk_20 = c;
-        x = gMissionState;
-        x->mRestartScriptId = d;
-        x->mRestartMessageId = k;
+        mMissionState = fieldMissionState;
+        missionState = gMissionState;
+        missionState->mUnk_18 = keptFirstValue;
+        missionState->mUnk_1c = keptSecondValue;
+        missionState = gMissionState;
+        missionState->mUnk_20 = keptThirdValue;
+        missionState = gMissionState;
+        missionState->mRestartScriptId = restartScriptId;
+        missionState->mRestartMessageId = restartMessageId;
         RequestPlayerMapLoads();
         SetMenuStatus(gGameData->mParties);
         mState = MODE_FIELD_STATE_PLAY;
@@ -1154,8 +1154,8 @@ FactoryBase *ModeField::UpdateMode() {
     }
     if (mState == MODE_FIELD_STATE_LOAD_ERROR) {
     L5:
-        u8 s = mSaveStep;
-        if (s == 0) {
+        u8 saveStep = mSaveStep;
+        if (saveStep == 0) {
             SetMainVisiblePlanes(this, 18);
             ReleasePlayers();
             ResetSaveData(gGameData);
@@ -1169,19 +1169,19 @@ FactoryBase *ModeField::UpdateMode() {
             } else {
                 mSaveStep = MODE_FIELD_SAVE_STEP_READ_ERROR;
             }
-        } else if (s == 1) {
+        } else if (saveStep == 1) {
             if (IsMessageWindowBusy(3) == 0) {
-                MessageWindow *r;
+                MessageWindow *messageWindow;
                 CloseMessageWindow(3);
-                r = ShowMessageWithArgs(3, 0x012e0067, 0, 0, 0, 0);
-                r->mKeyWaitFgmNumber = 0;
-                r->mEndFgmNumber = 0;
+                messageWindow = ShowMessageWithArgs(3, 0x012e0067, 0, 0, 0, 0);
+                messageWindow->mKeyWaitFgmNumber = 0;
+                messageWindow->mEndFgmNumber = 0;
                 gModeMgr->mResetEnabled = 0;
                 mSaveStep = 2;
             }
-        } else if (s >= 2 && s < MODE_FIELD_SAVE_STEP_WRITE) {
-            mSaveStep = s + 1;
-        } else if (s == MODE_FIELD_SAVE_STEP_WRITE) {
+        } else if (saveStep >= 2 && saveStep < MODE_FIELD_SAVE_STEP_WRITE) {
+            mSaveStep = saveStep + 1;
+        } else if (saveStep == MODE_FIELD_SAVE_STEP_WRITE) {
             DeleteDeliveryMission(gMissionData);
             mSaveBuffer = ::operator new(0x260c);
             BuildCommonData(gGameData, (GameData *) mSaveBuffer);
@@ -1193,10 +1193,10 @@ FactoryBase *ModeField::UpdateMode() {
                 mSaveBuffer = 0;
                 mSaveStep = MODE_FIELD_SAVE_STEP_WRITE_ERROR;
             }
-        } else if (s == MODE_FIELD_SAVE_STEP_WAIT_WRITE) {
-            s32 t = AdvanceSaveRequests(gSaveFileMgr);
-            if (t != 6) {
-                if (t == 0) {
+        } else if (saveStep == MODE_FIELD_SAVE_STEP_WAIT_WRITE) {
+            s32 saveResult = AdvanceSaveRequests(gSaveFileMgr);
+            if (saveResult != 6) {
+                if (saveResult == 0) {
                     mSaveStep = MODE_FIELD_SAVE_STEP_READ_BACK;
                 } else {
                     mSaveStep = MODE_FIELD_SAVE_STEP_WRITE_ERROR;
@@ -1204,7 +1204,7 @@ FactoryBase *ModeField::UpdateMode() {
                 ::operator delete(mSaveBuffer);
                 mSaveBuffer = 0;
             }
-        } else if (s == MODE_FIELD_SAVE_STEP_READ_BACK) {
+        } else if (saveStep == MODE_FIELD_SAVE_STEP_READ_BACK) {
             mSaveData = new SaveData;
             if (ReadSaveFile(gSaveFileMgr, mSaveData, sizeof(SaveData), 1) == 0) {
                 ApplySaveData(gGameData, mSaveData);
@@ -1214,38 +1214,38 @@ FactoryBase *ModeField::UpdateMode() {
             }
             delete mSaveData;
             mSaveData = 0;
-        } else if (s == MODE_FIELD_SAVE_STEP_CLOSE) {
+        } else if (saveStep == MODE_FIELD_SAVE_STEP_CLOSE) {
             FreeRangeBlock(gRangeAllocator, mPaletteBlock);
             CloseMessageWindow(3);
             StartMainFadeToBlack(this, 30);
             mSaveStep = MODE_FIELD_SAVE_STEP_WAIT_FADE;
-        } else if (s == MODE_FIELD_SAVE_STEP_WAIT_FADE) {
+        } else if (saveStep == MODE_FIELD_SAVE_STEP_WAIT_FADE) {
             if (IsMainScreenFadeDone(this) != 0) {
                 RequestNextFactory(gModeMgr, gFactoryModeTitle);
             }
-        } else if (s == MODE_FIELD_SAVE_STEP_READ_ERROR) {
-            MessageWindow *r;
+        } else if (saveStep == MODE_FIELD_SAVE_STEP_READ_ERROR) {
+            MessageWindow *messageWindow;
             CloseMessageWindow(3);
-            r = ShowMessageWithArgs(3, 0x012e0066, 0, 0, 0, 0);
-            r->mKeyWaitFgmNumber = 0;
-            r->mEndFgmNumber = 0;
+            messageWindow = ShowMessageWithArgs(3, 0x012e0066, 0, 0, 0, 0);
+            messageWindow->mKeyWaitFgmNumber = 0;
+            messageWindow->mEndFgmNumber = 0;
             gModeMgr->mResetEnabled = 0;
             mSaveStep = MODE_FIELD_SAVE_STEP_END;
-        } else if (s == MODE_FIELD_SAVE_STEP_WRITE_ERROR) {
-            MessageWindow *r;
+        } else if (saveStep == MODE_FIELD_SAVE_STEP_WRITE_ERROR) {
+            MessageWindow *messageWindow;
             CloseMessageWindow(3);
-            r = ShowMessageWithArgs(3, 0x012e0069, 0, 0, 0, 0);
-            r->mKeyWaitFgmNumber = 0;
-            r->mEndFgmNumber = 0;
+            messageWindow = ShowMessageWithArgs(3, 0x012e0069, 0, 0, 0, 0);
+            messageWindow->mKeyWaitFgmNumber = 0;
+            messageWindow->mEndFgmNumber = 0;
             gModeMgr->mResetEnabled = 0;
             mSaveStep = MODE_FIELD_SAVE_STEP_END;
         }
     }
     if (mPlayers[0] != 0) {
-        s32 t = UpdateFieldPlayer(mPlayers[0]);
-        if (t == 1) {
+        s32 playerResult = UpdateFieldPlayer(mPlayers[0]);
+        if (playerResult == 1) {
             mapFrozen = 1;
-        } else if (t == 2) {
+        } else if (playerResult == 2) {
             mapUpdateFrozen = 1;
         }
     }
@@ -1322,7 +1322,7 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *char
     s32 distance;
     s32 isTargetBlocked;
     s32 wasBlocked;
-    s32 k;
+    s32 sampleDistance;
     if (mapMgr->mMainCamera != 0) {
         Vec3Result viewPoint = GetCameraLookAt(mapMgr->mMainCamera);
         Unk020ffd24A targetWords;
@@ -1361,12 +1361,12 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *char
                 isTargetBlocked = GetMapNonFlowCollisionBitsAt(&targetPos, 2) != 0 ? 1 : 0;
                 wasBlocked = 0;
                 NormalizeVec(&toTarget);
-                k = 0x800;
+                sampleDistance = 0x800;
                 for (;;) {
                     CopyWordsToVec(&samplePos, playerPos);
-                    if (k < distance) {
+                    if (sampleDistance < distance) {
                         scaledToTarget = toTarget;
-                        sampleOffset = *ScaleVec(&scaledToTarget, k);
+                        sampleOffset = *ScaleVec(&scaledToTarget, sampleDistance);
                         AddToVec(&samplePos, sampleOffset);
                     } else {
                         targetCopy = targetPos;
@@ -1380,10 +1380,10 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *char
                     } else if (wasBlocked != 0 && isTargetBlocked != 0) {
                         return 1;
                     }
-                    if (k > distance) {
+                    if (sampleDistance > distance) {
                         break;
                     }
-                    k += 0x800;
+                    sampleDistance += 0x800;
                 }
             }
         }
@@ -6544,11 +6544,12 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 for (q = p->GetPokemonList()->GetFirstMapPokemon(); q != NULL; q = q->GetNextMapPokemon()) {
                     SetMapTint0Disabled(q, 0);
                 }
-                for (Yakumono *s = p->GetYakumonoList()->GetFirstYakumono(); s != NULL; s = s->GetNextYakumono()) {
-                    SetMapTint0Disabled(s, 0);
+                for (Yakumono *yakumono = p->GetYakumonoList()->GetFirstYakumono(); yakumono != NULL;
+                     yakumono = yakumono->GetNextYakumono()) {
+                    SetMapTint0Disabled(yakumono, 0);
                 }
-                for (Item *t = p->GetItemList()->GetFirstItem(); t != NULL; t = t->GetNextItem()) {
-                    SetMapTint0Disabled(t, 0);
+                for (Item *item = p->GetItemList()->GetFirstItem(); item != NULL; item = item->GetNextItem()) {
+                    SetMapTint0Disabled(item, 0);
                 }
                 SetMapBlackCover(a->mMap, 1, 120);
                 StartSubFadeToBlack(a->mModeField, 120);

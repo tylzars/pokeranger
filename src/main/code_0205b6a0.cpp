@@ -561,26 +561,26 @@ void MapSpecialDragonWind::Update() {
                     }
                     switch (turn) {
                         case 0: {
-                            Vec3 v;
-                            SetVec(&v, 0, 0, 0x1000);
+                            Vec3 direction;
+                            SetVec(&direction, 0, 0, 0x1000);
                             if (mMap->mSpecial != NULL) {
-                                mMap->mSpecial->SetBaseFlowDirection(&v);
+                                mMap->mSpecial->SetBaseFlowDirection(&direction);
                             }
                             break;
                         }
                         case 1: {
-                            Vec3 v;
-                            SetVec(&v, -0x1000, 0, 0);
+                            Vec3 direction;
+                            SetVec(&direction, -0x1000, 0, 0);
                             if (mMap->mSpecial != NULL) {
-                                mMap->mSpecial->SetBaseFlowDirection(&v);
+                                mMap->mSpecial->SetBaseFlowDirection(&direction);
                             }
                             break;
                         }
                         case 2: {
-                            Vec3 v;
-                            SetVec(&v, 0, 0, -0x1000);
+                            Vec3 direction;
+                            SetVec(&direction, 0, 0, -0x1000);
                             if (mMap->mSpecial != NULL) {
-                                mMap->mSpecial->SetBaseFlowDirection(&v);
+                                mMap->mSpecial->SetBaseFlowDirection(&direction);
                             }
                             break;
                         }

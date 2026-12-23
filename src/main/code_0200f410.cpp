@@ -661,20 +661,20 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
 #pragma thumb off
 
 Player::~Player() {
-    Player *a = this;
+    Player *player = this;
     s32 i;
-    if (a->mListHead != NULL) {
-        RemoveCharacterFromList(a);
+    if (player->mListHead != NULL) {
+        RemoveCharacterFromList(player);
     }
     for (i = 0; i < 2; i++) {
-        a->mFgmHandles[i].Stop(0);
+        player->mFgmHandles[i].Stop(0);
     }
-    if (a->mRideDataFile != NULL) {
-        ReleaseDataFileRef(a->mRideDataFile);
-        a->mRideDataFile = NULL;
+    if (player->mRideDataFile != NULL) {
+        ReleaseDataFileRef(player->mRideDataFile);
+        player->mRideDataFile = NULL;
     }
-    if (a->mExtraBillboard != NULL) {
-        FreeBillboard(gBillboardPool, a->mExtraBillboard);
+    if (player->mExtraBillboard != NULL) {
+        FreeBillboard(gBillboardPool, player->mExtraBillboard);
     }
 }
 

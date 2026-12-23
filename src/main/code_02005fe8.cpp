@@ -226,9 +226,9 @@ void ControlTurnChar::func_v2(Character *owner) {
 
 ControlMove::~ControlMove() {
     if (mProbeFrames == 0x5b && mSavedProbeDisabled == 0) {
-        Character *p = mOwnerHandle.GetCharacter();
-        if (p != NULL) {
-            p->mDisabled = 0;
+        Character *owner = mOwnerHandle.GetCharacter();
+        if (owner != NULL) {
+            owner->mDisabled = 0;
         }
     }
 }

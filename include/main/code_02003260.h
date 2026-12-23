@@ -205,7 +205,7 @@ public:
     virtual s32 GetCharacterPartyIndex();
     virtual void SetCharacterPartyIndex(s32 a);
     virtual s32 TryEnterState(s32 a);
-    virtual BOOL TryStartTalkOrScript(s32 a);
+    virtual BOOL TryStartTalkOrScript(s32 playerIndex);
     virtual void UpdateCurrentState();
     virtual s32 IsControlDone();
     virtual void SetAnimUpdatesEnabled(s32 a);
@@ -236,7 +236,7 @@ public:
     virtual void UpdateTouchArea();
     virtual BOOL TryTouch(s32 a, s32 b);
 
-    Player(PlayerMemberRecord *b, Map *c);
+    Player(PlayerMemberRecord *spawn, Map *map);
     Player *GetNextCharacter();
     void StartPendingLadderClimb();
     BOOL StartHover(s32 param_1);

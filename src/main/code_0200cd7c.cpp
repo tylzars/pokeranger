@@ -9,7 +9,7 @@
 void Player::UpdateNpcCollision() {
     u8 wasEnabled;
     s32 enable;
-    s32 d;
+    s32 unused;
     Vec3 movement;
     Vec3 current;
     if (mKind == 2) {

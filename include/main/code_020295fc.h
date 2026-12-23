@@ -88,7 +88,7 @@ struct ObjDescFrameView {
 
 struct Obj {
     Obj(u32 a);
-    Obj(Obj &a);
+    Obj(Obj &source);
     virtual ~Obj();
     virtual void UpdateObj();
     virtual void AnimateObj();

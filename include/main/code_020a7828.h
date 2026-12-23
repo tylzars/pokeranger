@@ -75,7 +75,7 @@ struct TrialRemovedRecord {
 };
 
 struct Trial {
-    Trial(TrialParams *a);
+    Trial(TrialParams *params);
     ~Trial();
 
     /* 000 */ s32 mPlayerIndex;

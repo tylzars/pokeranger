@@ -10,7 +10,7 @@ void ComputeMapCellPos(MapCellAttr *cell, Map *map, Vec3 *pos) {
         s32 relativeZ;
         W() {}
         ~W() {}
-    } w;
+    } relativeCell;
     Vec3 relative;
     Vec3 originCopy;
 
@@ -21,8 +21,8 @@ void ComputeMapCellPos(MapCellAttr *cell, Map *map, Vec3 *pos) {
     SubtractFromVec(&relative, originCopy);
     s32 relativeX = relative.x >> 12;
     s32 relativeZ = relative.z >> 12;
-    w.relativeX = relativeX;
-    w.relativeZ = relativeZ;
+    relativeCell.relativeX = relativeX;
+    relativeCell.relativeZ = relativeZ;
     cell->mCollision = relativeX;
     cell->mTerrain = relativeZ;
 }

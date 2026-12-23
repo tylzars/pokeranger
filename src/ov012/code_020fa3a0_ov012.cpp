@@ -124,10 +124,10 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
 
 ModeCheckSystem::~ModeCheckSystem() {
     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
-        MessageWindow *p = mMessageWindow;
-        if (p != NULL) {
-            p->MessageWindow::~MessageWindow();
-            ::operator delete(p);
+        MessageWindow *messageWindow = mMessageWindow;
+        if (messageWindow != NULL) {
+            messageWindow->MessageWindow::~MessageWindow();
+            ::operator delete(messageWindow);
         }
     }
     if (mBeaconDownloadWork != NULL) {

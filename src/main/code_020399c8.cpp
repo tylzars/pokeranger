@@ -20,7 +20,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 frames;
-    s32 f;
+    s32 unused;
     mTargetHeading = GetTargetHeading();
     if (DecrementRetargetTimer()) {
         if (mMoveStarting) {

@@ -2785,24 +2785,24 @@ BOOL AreFollowerControlsDone(Party *party) {
     Unk02015c08A originZ = (Unk02015c08A) origin.z;
     for (; i < count; i++) {
         if (party->mMembers[i].mRecalled == 0) {
-            Player *o = GetMemberCharacter(party, i);
-            if (o != 0) {
-                Vec3 w;
-                Vec3 q;
-                Vec3 *p;
-                w.x = (s32) originX;
-                w.y = (s32) originY;
-                w.z = (s32) originZ;
-                p = o->GetPosition();
-                q.x = p->x;
-                q.y = p->y;
-                q.z = p->z;
-                SubtractFromVec(&w, q);
-                if (GetVecLengthXZ(&w) >= 0x1000) {
-                    if (o->mControl == 0) {
+            Player *follower = GetMemberCharacter(party, i);
+            if (follower != 0) {
+                Vec3 offset;
+                Vec3 followerPos;
+                Vec3 *followerPosPtr;
+                offset.x = (s32) originX;
+                offset.y = (s32) originY;
+                offset.z = (s32) originZ;
+                followerPosPtr = follower->GetPosition();
+                followerPos.x = followerPosPtr->x;
+                followerPos.y = followerPosPtr->y;
+                followerPos.z = followerPosPtr->z;
+                SubtractFromVec(&offset, followerPos);
+                if (GetVecLengthXZ(&offset) >= 0x1000) {
+                    if (follower->mControl == 0) {
                         return TRUE;
                     }
-                    if (o->IsControlDone() == 0) {
+                    if (follower->IsControlDone() == 0) {
                         return FALSE;
                     }
                 }
@@ -3212,52 +3212,55 @@ void UnlockDeliveryMission(GameData *game, s32 missionId) {
     }
 }
 
-u16 *GetDeliveryMissionTitle(GameData *a, s32 b) {
-    s32 d;
-    if (IsDeliveryMissionUnlocked(a, b) == 0) {
+u16 *GetDeliveryMissionTitle(GameData *game, s32 missionId) {
+    s32 entryIndex;
+    if (IsDeliveryMissionUnlocked(game, missionId) == 0) {
         return NULL;
     }
-    d = b - DELIVERY_MISSION_FIRST_ID;
-    if (d < 0 || d >= 7) {
+    entryIndex = missionId - DELIVERY_MISSION_FIRST_ID;
+    if (entryIndex < 0 || entryIndex >= 7) {
         return NULL;
     }
-    return &a->mDeliveryMissions.mEntries[d].mTextBuffer[a->mDeliveryMissions.mEntries[d].mTitleOffset];
+    return &game->mDeliveryMissions.mEntries[entryIndex]
+                .mTextBuffer[game->mDeliveryMissions.mEntries[entryIndex].mTitleOffset];
 }
 
-u16 *GetDeliveryMissionText(GameData *a, s32 b) {
-    s32 d;
-    if (IsDeliveryMissionUnlocked(a, b) == 0) {
+u16 *GetDeliveryMissionText(GameData *game, s32 missionId) {
+    s32 entryIndex;
+    if (IsDeliveryMissionUnlocked(game, missionId) == 0) {
         return NULL;
     }
-    d = b - DELIVERY_MISSION_FIRST_ID;
-    if (d < 0 || d >= 7) {
+    entryIndex = missionId - DELIVERY_MISSION_FIRST_ID;
+    if (entryIndex < 0 || entryIndex >= 7) {
         return NULL;
     }
-    return &a->mDeliveryMissions.mEntries[d].mTextBuffer[a->mDeliveryMissions.mEntries[d].mTextOffset];
+    return &game->mDeliveryMissions.mEntries[entryIndex]
+                .mTextBuffer[game->mDeliveryMissions.mEntries[entryIndex].mTextOffset];
 }
 
-u16 *GetDeliveryMissionClient(GameData *a, s32 b) {
-    s32 d;
-    if (IsDeliveryMissionUnlocked(a, b) == 0) {
+u16 *GetDeliveryMissionClient(GameData *game, s32 missionId) {
+    s32 entryIndex;
+    if (IsDeliveryMissionUnlocked(game, missionId) == 0) {
         return NULL;
     }
-    d = b - DELIVERY_MISSION_FIRST_ID;
-    if (d < 0 || d >= 7) {
+    entryIndex = missionId - DELIVERY_MISSION_FIRST_ID;
+    if (entryIndex < 0 || entryIndex >= 7) {
         return NULL;
     }
-    return &a->mDeliveryMissions.mEntries[d].mTextBuffer[a->mDeliveryMissions.mEntries[d].mClientOffset];
+    return &game->mDeliveryMissions.mEntries[entryIndex]
+                .mTextBuffer[game->mDeliveryMissions.mEntries[entryIndex].mClientOffset];
 }
 
-u32 GetDeliveryMissionPlaceId(GameData *a, s32 b) {
-    s32 d;
-    if (IsDeliveryMissionUnlocked(a, b) == 0) {
+u32 GetDeliveryMissionPlaceId(GameData *game, s32 missionId) {
+    s32 entryIndex;
+    if (IsDeliveryMissionUnlocked(game, missionId) == 0) {
         return 0;
     }
-    d = b - DELIVERY_MISSION_FIRST_ID;
-    if (d < 0 || d >= 7) {
+    entryIndex = missionId - DELIVERY_MISSION_FIRST_ID;
+    if (entryIndex < 0 || entryIndex >= 7) {
         return 0;
     }
-    return a->mDeliveryMissions.mEntries[d].mPlaceId;
+    return game->mDeliveryMissions.mEntries[entryIndex].mPlaceId;
 }
 
 BOOL IsRengerNetUnlocked(GameData *a) {
@@ -3298,19 +3301,19 @@ void ClearStampState(GameData *a) {
     a->mStampState = STAMP_STATE_NONE;
 }
 
-void SetStampDate(GameData *a) {
-    s32 v[4];
-    a->mStampState = STAMP_STATE_DATED;
-    if (GetDate(v) == 0) {
-        a->mStampYear = v[0];
-        a->mStampMonth = v[1];
-        a->mStampDay = v[2];
-        a->mStampWeekday = v[3];
+void SetStampDate(GameData *gameData) {
+    s32 date[4];
+    gameData->mStampState = STAMP_STATE_DATED;
+    if (GetDate(date) == 0) {
+        gameData->mStampYear = date[0];
+        gameData->mStampMonth = date[1];
+        gameData->mStampDay = date[2];
+        gameData->mStampWeekday = date[3];
     } else {
-        a->mStampYear = 0;
-        a->mStampMonth = 1;
-        a->mStampDay = 1;
-        a->mStampWeekday = 0;
+        gameData->mStampYear = 0;
+        gameData->mStampMonth = 1;
+        gameData->mStampDay = 1;
+        gameData->mStampWeekday = 0;
     }
 }
 
@@ -3319,13 +3322,13 @@ void SetStampSent(GameData *a) {
 }
 
 // TRUE with no stamp yet, or with the state the password save set.
-BOOL IsStampUndated(GameData *a) {
-    BOOL r = TRUE;
-    u8 s = a->mStampState;
-    if (s != STAMP_STATE_NONE && s != STAMP_STATE_PASSWORD) {
-        r = FALSE;
+BOOL IsStampUndated(GameData *gameData) {
+    BOOL isUndated = TRUE;
+    u8 state = gameData->mStampState;
+    if (state != STAMP_STATE_NONE && state != STAMP_STATE_PASSWORD) {
+        isUndated = FALSE;
     }
-    return r;
+    return isUndated;
 }
 
 BOOL IsStampDated(GameData *a) {

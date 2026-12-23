@@ -311,7 +311,7 @@ void NameselectSetString::Reset(s32 maxLength) {
 BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
     s32 x;
     s32 y;
-    s32 i;
+    s32 textPos;
     s32 j;
     s32 k;
     u16 keyCode;
@@ -325,11 +325,11 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
     keys->mTextChanged = FALSE;
     keys->mPageChanged = FALSE;
     keys->mPosCursor->Place(8, 97 + keys->mPos * 11, 150, 0x400, -1);
-    i = keys->mPos;
-    if (i == keys->mMaxLength - 1 && text[i] != 0) {
+    textPos = keys->mPos;
+    if (textPos == keys->mMaxLength - 1 && text[textPos] != 0) {
         keys->mPosBillboard->Place(7, 96, 150, 0x800, -1);
     } else {
-        keys->mPosBillboard->Place(i, 96, 150, 0x800, -1);
+        keys->mPosBillboard->Place(textPos, 96, 150, 0x800, -1);
     }
     if (keys->mEnabled == 0) {
         return FALSE;
@@ -342,16 +342,16 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
             if (x >= 14 && x <= 17) {
                 if (y == 4) {
                     keys->mKeyCursor->Place(9, 195, 106 - (y + 1) * 15, 0x400, 15);
-                    i = keys->mPos;
-                    if (i != 0) {
-                        for (j = i; j >= 0; j--) {
+                    textPos = keys->mPos;
+                    if (textPos != 0) {
+                        for (j = textPos; j >= 0; j--) {
                             if (text[j] != 0 && text[j] != NAMESELECT_CHAR_SPACE) {
                                 break;
                             }
                         }
                         if (j < 0) {
-                            for (; i >= 0; i--) {
-                                text[i] = 0;
+                            for (; textPos >= 0; textPos--) {
+                                text[textPos] = 0;
                             }
                             keys->mPos = 0;
                             keys->mTextChanged = TRUE;
@@ -365,11 +365,11 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
                 if (y == 3) {
                     keys->mKeyCursor->Place(9, 195, 106 - (y + 1) * 15, 0x400, 15);
                     keys->mTextChanged = TRUE;
-                    i = keys->mPos;
-                    if (i == keys->mMaxLength - 1 && text[i] != 0) {
-                        text[i] = 0;
+                    textPos = keys->mPos;
+                    if (textPos == keys->mMaxLength - 1 && text[textPos] != 0) {
+                        text[textPos] = 0;
                     } else {
-                        if (i != 0) {
+                        if (textPos != 0) {
                             keys->mPos--;
                         }
                         text[keys->mPos] = 0;
@@ -400,14 +400,14 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
             keyCode = *keyChar;
             keys->mKeyCursor->Place(8, x * 13 + 14, 105 - (y + 1) * 15, 0x400, 15);
             if ((u16) (keyCode + 0xfebc) <= 1) {
-                i = keys->mPos;
-                if (i != 0) {
-                    if (i != keys->mMaxLength - 1 || text[i] == 0) {
-                        i--;
+                textPos = keys->mPos;
+                if (textPos != 0) {
+                    if (textPos != keys->mMaxLength - 1 || text[textPos] == 0) {
+                        textPos--;
                     }
                     if (keyCode == 0x144) {
                         j = 0;
-                        textChar = &text[i];
+                        textChar = &text[textPos];
                         for (; j < 6; j++) {
                             u16 charCode = *textChar;
                             if (gFirstVariantRanges[j].mFirst <= charCode && charCode <= gFirstVariantRanges[j].mLast) {
@@ -424,7 +424,7 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
                         }
                     } else {
                         j = 0;
-                        textChar = &text[i];
+                        textChar = &text[textPos];
                         for (; j < 2; j++) {
                             u16 charCode = *textChar;
                             if (gSecondVariantRanges[j].mFirst <= charCode &&
@@ -955,10 +955,10 @@ static KeyBgFile gNameselectKeyBgFiles[] = {{"mainmenu/charmake_eisuu.dat", "cha
 
 MenuNameselectInput::~MenuNameselectInput() {
     if (IsMessageWindowAdded(gMessageWindowMgr, mNameWindow) != 0) {
-        MessageWindow *p = mNameWindow;
-        if (p != NULL) {
-            p->MessageWindow::~MessageWindow();
-            ::operator delete(p);
+        MessageWindow *messageWindow = mNameWindow;
+        if (messageWindow != NULL) {
+            messageWindow->MessageWindow::~MessageWindow();
+            ::operator delete(messageWindow);
         }
     }
     if (mPlayer != NULL) {
@@ -1159,10 +1159,10 @@ MenuNameselectConfirm::~MenuNameselectConfirm() {
         FreeBlock(mCharmakeBackFile);
     }
     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
-        MessageWindow *p = mMessageWindow;
-        if (p != NULL) {
-            p->MessageWindow::~MessageWindow();
-            ::operator delete(p);
+        MessageWindow *messageWindow = mMessageWindow;
+        if (messageWindow != NULL) {
+            messageWindow->MessageWindow::~MessageWindow();
+            ::operator delete(messageWindow);
         }
     }
     if (mPlayer != NULL) {

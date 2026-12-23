@@ -28,10 +28,10 @@ struct TelopRow {
 // Telop: a title or icon shown over play, loaded from telop/ and menu/icon_ files
 class Telop {
 public:
-    Telop(s32 a);
+    Telop(s32 rowId);
     ~Telop();
     void Start(s32 a);
-    void StartEx(s32 a, s32 b);
+    void StartEx(s32 rowId, s32 variant);
     void Draw();
     void Update();
     BOOL IsDone();

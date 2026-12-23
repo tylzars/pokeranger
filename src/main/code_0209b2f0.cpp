@@ -5044,14 +5044,14 @@ s32 ScriptThread::ScriptExecObtainedItems(s32) {
             mStack[++mStackTop] = i;
             break;
         case 1: {
-            s32 r4 =
+            s32 obtainedCount =
                 CountObtainedItemsOfKind(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], 3);
             for (i = 0x200015; i < 0x200033; i++) {
                 if (GetVariable(gMissionState, i) == 2) {
-                    r4++;
+                    obtainedCount++;
                 }
             }
-            mStack[++mStackTop] = r4;
+            mStack[++mStackTop] = obtainedCount;
             break;
         }
         case 2:
@@ -5386,114 +5386,114 @@ static inline BOOL IsScriptFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-ScriptMgr *InitScriptMgr(ScriptMgr *a, s32 b, s32 c) {
-    CompressibleFile f;
-    DataFile g;
-    DataFile h;
-    DataFile k;
-    DataFile l;
-    const char *r4;
-    const char *r6;
-    s32 v;
-    u32 n;
-    void *q;
+ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId) {
+    CompressibleFile file;
+    DataFile scriptPack;
+    DataFile paramPack;
+    DataFile missionScriptPack;
+    DataFile missionParamPack;
+    const char *scriptPath;
+    const char *paramPath;
+    s32 fileNameIndex;
+    u32 fileSize;
+    void *fileData;
     s32 i;
     s32 j;
-    s32 m;
-    ScriptThread *e;
-    a->mScriptData = NULL;
-    a->mScripts = NULL;
-    a->mParamData = NULL;
-    a->mParams = NULL;
-    a->mScriptCount = 0;
-    a->mRandomValue = 0;
-    gScriptMgr = a;
-    ClearMapPoints(a);
-    v = c;
-    if (c > 0) {
-        if (c < DELIVERY_MISSION_FIRST_ID || c > DELIVERY_MISSION_LAST_ID) {
-            if (c < 0x1000) {
-                if (c == 100) {
-                    v = 0;
+    s32 threadNo;
+    ScriptThread *thread;
+    mgr->mScriptData = NULL;
+    mgr->mScripts = NULL;
+    mgr->mParamData = NULL;
+    mgr->mParams = NULL;
+    mgr->mScriptCount = 0;
+    mgr->mRandomValue = 0;
+    gScriptMgr = mgr;
+    ClearMapPoints(mgr);
+    fileNameIndex = missionId;
+    if (missionId > 0) {
+        if (missionId < DELIVERY_MISSION_FIRST_ID || missionId > DELIVERY_MISSION_LAST_ID) {
+            if (missionId < 0x1000) {
+                if (missionId == 100) {
+                    fileNameIndex = 0;
                 }
-                if (c == 200) {
-                    v = 25;
+                if (missionId == 200) {
+                    fileNameIndex = 25;
                 }
-                if (c == 201) {
-                    v = 26;
+                if (missionId == 201) {
+                    fileNameIndex = 26;
                 }
-                if (c == 202) {
-                    v = 27;
+                if (missionId == 202) {
+                    fileNameIndex = 27;
                 }
-                if (c >= 50 && c < 100) {
-                    v = c - 22;
+                if (missionId >= 50 && missionId < 100) {
+                    fileNameIndex = missionId - 22;
                 }
-                r4 = gScriptFileNames[v].mScriptName;
-                r6 = gScriptFileNames[v].mParamName;
+                scriptPath = gScriptFileNames[fileNameIndex].mScriptName;
+                paramPath = gScriptFileNames[fileNameIndex].mParamName;
             } else {
-                r4 = gMissionData->mScriptFilePath;
-                r6 = gMissionData->mParamFilePath;
+                scriptPath = gMissionData->mScriptFilePath;
+                paramPath = gMissionData->mParamFilePath;
             }
-            InitFile(&f);
-            if (OpenCompressibleFile(&f, r4)) {
-                a->mScriptData = AllocBlock((GetFileDataSize(&f) + 4) >> 2 << 2);
-                ReadFileData(&f, a->mScriptData, 0);
-                DC_FlushRange(a->mScriptData, GetFileDataSize(&f));
-                n = GetFileDataSize(&f);
-                q = a->mScriptData;
-                ClearDataFile(&g);
-                LoadDataFileData(&g, q, n);
-                a->mScripts = (ScriptRecord **) FindDataFileEntry(&g, "table");
-                a->mScriptCount = *(s32 *) a->mScripts;
+            InitFile(&file);
+            if (OpenCompressibleFile(&file, scriptPath)) {
+                mgr->mScriptData = AllocBlock((GetFileDataSize(&file) + 4) >> 2 << 2);
+                ReadFileData(&file, mgr->mScriptData, 0);
+                DC_FlushRange(mgr->mScriptData, GetFileDataSize(&file));
+                fileSize = GetFileDataSize(&file);
+                fileData = mgr->mScriptData;
+                ClearDataFile(&scriptPack);
+                LoadDataFileData(&scriptPack, fileData, fileSize);
+                mgr->mScripts = (ScriptRecord **) FindDataFileEntry(&scriptPack, "table");
+                mgr->mScriptCount = *(s32 *) mgr->mScripts;
             }
-            if (OpenCompressibleFile(&f, r6)) {
-                a->mParamData = AllocBlock((GetFileDataSize(&f) + 4) >> 2 << 2);
-                ReadFileData(&f, a->mParamData, 0);
-                DC_FlushRange(a->mParamData, GetFileDataSize(&f));
-                n = GetFileDataSize(&f);
-                q = a->mParamData;
-                ClearDataFile(&h);
-                LoadDataFileData(&h, q, n);
-                a->mParams = (s32 *) FindDataFileEntry(&h, "paramlist");
+            if (OpenCompressibleFile(&file, paramPath)) {
+                mgr->mParamData = AllocBlock((GetFileDataSize(&file) + 4) >> 2 << 2);
+                ReadFileData(&file, mgr->mParamData, 0);
+                DC_FlushRange(mgr->mParamData, GetFileDataSize(&file));
+                fileSize = GetFileDataSize(&file);
+                fileData = mgr->mParamData;
+                ClearDataFile(&paramPack);
+                LoadDataFileData(&paramPack, fileData, fileSize);
+                mgr->mParams = (s32 *) FindDataFileEntry(&paramPack, "paramlist");
             }
-            if (IsScriptFileOpen(&f) != 0) {
-                FS_CloseFile(&f);
+            if (IsScriptFileOpen(&file) != 0) {
+                FS_CloseFile(&file);
             }
         } else {
             const void *data = gMissionData->mScriptData;
             u32 size = gMissionData->mScriptDataSize;
-            ClearDataFile(&k);
-            LoadDataFileData(&k, data, size);
-            a->mScripts = (ScriptRecord **) FindDataFileEntry(&k, "table");
-            a->mScriptCount = *(s32 *) a->mScripts;
+            ClearDataFile(&missionScriptPack);
+            LoadDataFileData(&missionScriptPack, data, size);
+            mgr->mScripts = (ScriptRecord **) FindDataFileEntry(&missionScriptPack, "table");
+            mgr->mScriptCount = *(s32 *) mgr->mScripts;
             data = gMissionData->mParamData;
             size = gMissionData->mParamDataSize;
-            ClearDataFile(&l);
-            LoadDataFileData(&l, data, size);
-            a->mParams = (s32 *) FindDataFileEntry(&l, "paramlist");
+            ClearDataFile(&missionParamPack);
+            LoadDataFileData(&missionParamPack, data, size);
+            mgr->mParams = (s32 *) FindDataFileEntry(&missionParamPack, "paramlist");
         }
     }
-    a->mFirst = NULL;
-    a->mLast = NULL;
-    a->mCount = 0;
-    a->mFreeThreads.mFirst = NULL;
-    a->mFreeThreads.mLast = NULL;
-    a->mFreeThreads.mCount = 0;
-    m = 1;
-    for (i = 0; i < b; i++) {
-        e = new ScriptThread(a, m++);
-        AppendListNode(a, &a->mFreeThreads, e);
+    mgr->mFirst = NULL;
+    mgr->mLast = NULL;
+    mgr->mCount = 0;
+    mgr->mFreeThreads.mFirst = NULL;
+    mgr->mFreeThreads.mLast = NULL;
+    mgr->mFreeThreads.mCount = 0;
+    threadNo = 1;
+    for (i = 0; i < threadCount; i++) {
+        thread = new ScriptThread(mgr, threadNo++);
+        AppendListNode(mgr, &mgr->mFreeThreads, thread);
     }
     for (j = 0; j < 8; j++) {
-        a->mPokemonEntries[j] = -1;
+        mgr->mPokemonEntries[j] = -1;
     }
-    a->mCaptureFlags = 0;
-    a->mEncountTextId = 0;
-    a->mClearMessageId = 0;
-    a->mEncountPokemonId = 0;
-    a->mCaptureSeqId = 0;
-    a->mEncountKind = -1;
-    return a;
+    mgr->mCaptureFlags = 0;
+    mgr->mEncountTextId = 0;
+    mgr->mClearMessageId = 0;
+    mgr->mEncountPokemonId = 0;
+    mgr->mCaptureSeqId = 0;
+    mgr->mEncountKind = -1;
+    return mgr;
 }
 
 ScriptMgr *ReleaseScriptMgr(ScriptMgr *mgr) {

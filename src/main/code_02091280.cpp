@@ -81,7 +81,7 @@ YakumonoReaction *AddAndFindYakumonoReaction(Yakumono *yakumono, s32 listId, s32
 }
 
 BOOL Yakumono::TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
-    s32 r;
+    s32 unused;
     YakumonoReaction *reaction;
     if (mState != YAKUMONO_STATE_REST) {
         return FALSE;

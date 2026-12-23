@@ -18,14 +18,14 @@ DataFileCache::DataFileCache() {
 }
 
 DataFileCache::~DataFileCache() {
-    CachedDataFile *p = mHead;
-    while (p != NULL) {
-        CachedDataFile *q = p->mNext;
-        if (p != NULL) {
-            DestroyDataFile(p);
-            ::operator delete(p);
+    CachedDataFile *file = mHead;
+    while (file != NULL) {
+        CachedDataFile *next = file->mNext;
+        if (file != NULL) {
+            DestroyDataFile(file);
+            ::operator delete(file);
         }
-        p = q;
+        file = next;
     }
     gDataFileCache = NULL;
 }

@@ -479,7 +479,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
 }
 
 Pokemon::~Pokemon() {
-    SegmentChain *p;
+    SegmentChain *segmentChain;
     if (mList != NULL) {
         FreeStaggerNumber(mList, mStaggerNumber);
         if (mList != NULL) {
@@ -495,9 +495,9 @@ Pokemon::~Pokemon() {
             mList = NULL;
         }
     }
-    p = mSegmentChain;
-    if (p != NULL) {
-        delete p;
+    segmentChain = mSegmentChain;
+    if (segmentChain != NULL) {
+        delete segmentChain;
     }
 }
 

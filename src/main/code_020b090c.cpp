@@ -220,7 +220,7 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     TextFileBuffer header;
     u8 *text;
     s32 scenarioIndex;
-    s32 j;
+    s32 indexOrSize;
     s32 isOpened;
     if (fileId == -1) {
         fileId = textId >> 16;
@@ -243,9 +243,9 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     } else if (fileId >= 0x385 && fileId < 0x3d3) {
         sprintf(path, "mission/message_quest%03d.dat", fileId - 0x384);
     } else {
-        for (j = 0; gReaderTextFileTable[j].mFileId != 0; j++) {
-            if (fileId == gReaderTextFileTable[j].mFileId) {
-                func_020d59ac(path, gReaderTextFileTable[j].mPath);
+        for (indexOrSize = 0; gReaderTextFileTable[indexOrSize].mFileId != 0; indexOrSize++) {
+            if (fileId == gReaderTextFileTable[indexOrSize].mFileId) {
+                func_020d59ac(path, gReaderTextFileTable[indexOrSize].mPath);
                 break;
             }
         }
@@ -264,9 +264,9 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     if (isOpened != 0) {
         text = reader->mTextBuffer;
         textId &= 0xffff;
-        j = (header.mOffsets[textId + 1] - header.mOffsets[textId]) << 2;
+        indexOrSize = (header.mOffsets[textId + 1] - header.mOffsets[textId]) << 2;
         SeekFileFromStart(&file, header.mTableSize + (header.mOffsets[textId] << 2) + 4);
-        ReadFileData(&file, text, j);
+        ReadFileData(&file, text, indexOrSize);
     }
     text = reader->mTextBuffer;
     header.mTableSize = 0;

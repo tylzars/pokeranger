@@ -343,41 +343,41 @@ void func_ov008_020fc6bc(Unk020fc4f4A *vector, u32 count) {
 }
 
 void func_ov008_020fc5d8(PtrTable *list, u32 count) {
-    Unk020af4e4<Com *> e(&list->mUnk_08);
+    Unk020af4e4<Com *> buffer(&list->mUnk_08);
     u32 newCapacity;
-    u32 j;
-    Com **k;
+    u32 size;
+    Com **data;
     Com **end;
     newCapacity = list->func_t4(list->mUnk_04 + count - list->mUnk_08);
-    e.func_t7_inline(newCapacity, Unk020a9b4cG());
-    e.mUnk_10 = list->mUnk_04;
+    buffer.func_t7_inline(newCapacity, Unk020a9b4cG());
+    buffer.mUnk_10 = list->mUnk_04;
     Unk020a9b4cG();
-    func_020d342c(e.mUnk_00 + e.mUnk_10 + e.mUnk_04, 0, count * 4);
-    e.mUnk_04 += count;
-    k = list->mUnk_00;
-    end = k + list->mUnk_04;
+    func_020d342c(buffer.mUnk_00 + buffer.mUnk_10 + buffer.mUnk_04, 0, count * 4);
+    buffer.mUnk_04 += count;
+    data = list->mUnk_00;
+    end = data + list->mUnk_04;
     Unk020a9b4cG();
-    j = end - k;
-    e.mUnk_10 -= j;
-    func_020d3440(e.mUnk_00 + e.mUnk_10, k, j * 4);
-    e.mUnk_04 += j;
+    size = end - data;
+    buffer.mUnk_10 -= size;
+    func_020d3440(buffer.mUnk_00 + buffer.mUnk_10, data, size * 4);
+    buffer.mUnk_04 += size;
     Unk020a9b4cG();
     list->mUnk_04 = 0;
     {
-        u32 *capacityPtr = &e.mUnk_08;
+        u32 *capacityPtr = &buffer.mUnk_08;
         u32 savedCapacity = list->mUnk_08;
         list->mUnk_08 = *capacityPtr;
         *capacityPtr = savedCapacity;
     }
     {
         Com **savedData = list->mUnk_00;
-        list->mUnk_00 = e.mUnk_00;
-        e.mUnk_00 = savedData;
+        list->mUnk_00 = buffer.mUnk_00;
+        buffer.mUnk_00 = savedData;
     }
     {
         u32 savedSize = list->mUnk_04;
-        list->mUnk_04 = e.mUnk_04;
-        e.mUnk_04 = savedSize;
+        list->mUnk_04 = buffer.mUnk_04;
+        buffer.mUnk_04 = savedSize;
     }
 }
 
@@ -454,28 +454,29 @@ void StaffrollGlyph::UpdateStaffrollGlyph(s32 touchX, s32 touchY, u32 isPressed,
     s32 scaledDistance;
     s32 pushStrength;
     s32 workDistance;
-    s32 i;
-    s32 j;
+    s32 deltaYAngleOrCos;
+    s32 cosine;
     if (isHeld != 0) {
         work = 5;
         work += mX;
         workDistance = mOffsetX + (work << 12) - (touchX << 12);
-        i = (mY + 5 << 12) + mOffsetY - (touchY << 12);
-        if (GetAbsoluteValue(workDistance) < 0x40000 && GetAbsoluteValue(i) < 0x40000) {
-            work = FX_Sqrt(MUL_FIXED12_ROUNDED(workDistance, workDistance) + MUL_FIXED12_ROUNDED(i, i));
+        deltaYAngleOrCos = (mY + 5 << 12) + mOffsetY - (touchY << 12);
+        if (GetAbsoluteValue(workDistance) < 0x40000 && GetAbsoluteValue(deltaYAngleOrCos) < 0x40000) {
+            work = FX_Sqrt(MUL_FIXED12_ROUNDED(workDistance, workDistance) +
+                           MUL_FIXED12_ROUNDED(deltaYAngleOrCos, deltaYAngleOrCos));
             if (work > 0) {
-                i = FX_Atan2Idx(i, workDistance) >> 4 << 1;
+                deltaYAngleOrCos = FX_Atan2Idx(deltaYAngleOrCos, workDistance) >> 4 << 1;
                 scaledDistance = work;
-                j = gSinCosTable[i + 1];
-                work = gSinCosTable[i];
-                i = j;
+                cosine = gSinCosTable[deltaYAngleOrCos + 1];
+                work = gSinCosTable[deltaYAngleOrCos];
+                deltaYAngleOrCos = cosine;
                 scaledDistance >>= isPressed + 5;
                 if (scaledDistance < 0x1000) {
                     pushStrength = DivideFixed(0x1000 - scaledDistance, 0x1000 + scaledDistance) >> 2;
                     if (isPressed != 0) {
                         pushStrength <<= 1;
                     }
-                    mVelocityX += MUL_FIXED12_ROUNDED(i, pushStrength) << 8;
+                    mVelocityX += MUL_FIXED12_ROUNDED(deltaYAngleOrCos, pushStrength) << 8;
                     mVelocityY += MUL_FIXED12_ROUNDED(work, pushStrength) << 8;
                 }
             }
@@ -974,14 +975,14 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
 
 ModeStaffroll::~ModeStaffroll() {
     u32 i;
-    StaffrollBack *e;
+    StaffrollBack *back;
     for (i = 0; i < STAFFROLL_BACK_COUNT; i++) {
-        e = (StaffrollBack *) mBacks.mUnk_00[i];
-        if (e != 0) {
-            func_ov008_020fc560(&e->mPalette);
-            func_ov008_020fc560(&e->mScreenMap);
-            func_ov008_020fc560(&e->mChars);
-            ::operator delete(e);
+        back = (StaffrollBack *) mBacks.mUnk_00[i];
+        if (back != 0) {
+            func_ov008_020fc560(&back->mPalette);
+            func_ov008_020fc560(&back->mScreenMap);
+            func_ov008_020fc560(&back->mChars);
+            ::operator delete(back);
         }
     }
     FreeBlock(mBottomOam);
