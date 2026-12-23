@@ -22,7 +22,7 @@
 #define TITLE_SCENERY_COUNT 3
 // One title texture in VRAM, drawn as a textured quad.
 struct TitleBillboard {
-    TitleBillboard *Upload(s32 format, void *texels, s32 width, s32 height, void *palette, s32 paletteSize);
+    TitleBillboard *Upload(s32 format, const void *texels, s32 width, s32 height, const void *palette, s32 paletteSize);
     TitleBillboard *Load(s32 format, const char *texPath, s32 width, s32 height, const char *plttPath, s32 plttSize);
     void Draw(s32 x, s32 y, s32 z);
     void DrawScaled(s32 x, s32 y, s32 z, s32 scale);

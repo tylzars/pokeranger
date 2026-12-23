@@ -360,7 +360,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
         }
     }
     if (b != 0) {
-        mSaveResult = ReadSaveFile(gSaveFileMgr, OFFSET_PTR(void, this, 0x3edc), 0x30d4, 2);
+        mSaveResult = ReadSaveFile(gSaveFileMgr, &mUnk_3edc, 0x30d4, 2);
         switch (mSaveResult) {
             case 0:
             case 6:
@@ -492,10 +492,10 @@ s32 MenuFileSelect::UpdateMenu() {
             switch (mSaveResult) {
                 case 0: {
                     u16 *p;
-                    if (mUnk_3ee0 != 0) {
-                        p = GetKindText(gMessageTextMgr, 7, mUnk_3ee0);
+                    if (mUnk_3edc.mScenarioNameId != 0) {
+                        p = GetKindText(gMessageTextMgr, 7, mUnk_3edc.mScenarioNameId);
                     } else {
-                        p = GetKindText(gMessageTextMgr, 5, mUnk_3ee4);
+                        p = GetKindText(gMessageTextMgr, 5, mUnk_3edc.mMapNameId);
                     }
                     if (mMessageArgText == NULL) {
                         mMessageArgText = (u16 *) AllocBlock(0x50);
@@ -822,7 +822,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            ApplySaveData(gGameData, OFFSET_PTR(SaveData, this, 0x3edc));
+            ApplySaveData(gGameData, &mUnk_3edc);
             EraseHazelSaveFile(gSaveFileMgr);
             mChoice = FILE_CHOICE_CONTINUE;
             mState = FILE_SELECT_STATE_LEAVE;

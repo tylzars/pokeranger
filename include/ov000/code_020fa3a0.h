@@ -15,6 +15,7 @@ struct FileMenuItem {
 #include "main/code_02098a3c.h"
 #include "main/code_02096248.h"
 #include "main/code_0206fd84.h"
+#include "main/code_020148d4.h"
 
 class ModeTitleMsgWindow : public MessageWindow {
 public:
@@ -64,10 +65,8 @@ public:
     /* 184c */ ModeTitleMsgWindow *mItemWindows[4];
     /* 185c */ MessageWindow *mMessageWindow;
     /* 1860 */ UnkStruct_0208eebc mPromptButtons;
-    /* 18d0 */ u8 pad_18d0[0x2610];
-    /* 3ee0 */ u32 mUnk_3ee0;
-    /* 3ee4 */ u32 mUnk_3ee4;
-    /* 3ee8 */ u8 pad_3ee8[0x30c8];
+    /* 18d0 */ u8 pad_18d0[0x260c];
+    /* 3edc */ SaveData mUnk_3edc;
     /* 6fb0 */ s32 mSaveResult;
     /* 6fb4 */ u16 *mMessageArgText;
     /* 6fb8 */ void *mRankIconFile;

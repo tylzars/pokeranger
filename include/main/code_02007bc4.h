@@ -21,17 +21,3 @@ struct ObjDescEntry;
 #define PLAYER_MOTION_POSE 18
 #define PLAYER_MOTION_CATCH 22
 #define PLAYER_MOTION_HOVER 23
-class UnkStruct_B {
-public:
-    virtual void vfunc_0();
-    virtual void vfunc_1();
-    virtual void vfunc_2();
-    virtual s32 vfunc_3();
-    virtual Vec3 *vfunc_4();
-
-    /* 0x04 */ u8 mKindBits;
-    /* 0x05 */ u8 mTargetMask;
-    /* 0x06 */ u8 mHitKind;
-    /* 0x07 */ u8 mUnk_07[0x2d];
-    /* 0x34 */ Player *mOwner;
-};

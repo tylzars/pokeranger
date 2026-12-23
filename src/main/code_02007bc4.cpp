@@ -274,8 +274,7 @@ enum Unk02007bc4A { Unk02007bc4A_0 };
 
 void Player::func_v2(CollCommon *other) {
     Player *self = this;
-    UnkStruct_B *hit = (UnkStruct_B *) other;
-    u8 type = hit->mKindBits;
+    u8 type = other->mKindBits;
     s32 a;
     Vec3 push;
     Vec3 midpoint;
@@ -293,14 +292,14 @@ void Player::func_v2(CollCommon *other) {
             return;
         }
         if (type == 2) {
-            if (hit->vfunc_3() != 0) {
+            if (other->vfunc_3() != 0) {
                 return;
             }
         }
         if (type != 32) {
             return;
         }
-        if (hit->vfunc_3() == 0) {
+        if (other->vfunc_3() == 0) {
             return;
         }
         if (self->mUnk_00 == NULL) {
@@ -316,8 +315,8 @@ void Player::func_v2(CollCommon *other) {
         if (isHitIgnored) {
             return;
         }
-        u8 hitKind = hit->mHitKind;
-        Player *source = hit->mOwner;
+        u8 hitKind = other->mHitKind;
+        Character *source = other->mOwner;
         if (hitKind == 1) {
             Unk02007bc4A i = (Unk02007bc4A) self->mState;
             if (gPlayerStateFlags[i].mFlags[7] == 0) {
@@ -349,7 +348,7 @@ void Player::func_v2(CollCommon *other) {
                 selfPos.y = w->y;
                 selfPos.z = w->z;
                 CopyVec(&push, &selfPos);
-                Vec3 *u = hit->vfunc_4();
+                Vec3 *u = other->GetShapePosition();
                 hitPos.x = u->x;
                 hitPos.y = u->y;
                 hitPos.z = u->z;
@@ -393,7 +392,7 @@ void Player::func_v2(CollCommon *other) {
             midpoint.x = w->x;
             midpoint.y = w->y;
             midpoint.z = w->z;
-            Vec3 *u = hit->vfunc_4();
+            Vec3 *u = other->GetShapePosition();
             hitPos2.x = u->x;
             hitPos2.y = u->y;
             hitPos2.z = u->z;
@@ -429,11 +428,11 @@ void Player::func_v2(CollCommon *other) {
         if (type != 32) {
             return;
         }
-        if (hit->vfunc_3() == 0) {
+        if (other->vfunc_3() == 0) {
             return;
         }
-        u8 hitKind = hit->mHitKind;
-        Player *source = hit->mOwner;
+        u8 hitKind = other->mHitKind;
+        Character *source = other->mOwner;
         if (hitKind != 1) {
             if (hitKind != 2) {
                 return;

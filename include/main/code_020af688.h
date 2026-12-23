@@ -17,7 +17,6 @@ class MapItemList;
 struct ItemTable;
 class Player;
 class Item;
-class UnkStruct_B;
 
 struct EffectOrbitSlot {
     EffectOrbitSlot() {

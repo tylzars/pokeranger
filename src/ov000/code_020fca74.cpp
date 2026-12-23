@@ -63,7 +63,7 @@ inline Back::Back() {
                          0x200);
     mTitleMainBack.Load(1, "/title/title_main_back_t.dat", 0x82, 0x5a, "/title/title_main_back_p.dat", 0x40);
     mTitleMainStar.Load(6, "/title/title_main_star_t.dat", 0xfd, 0x32, "/title/title_main_star_p.dat", 0x40);
-    mShine.Upload(6, (void *) gShineTexels, 0x10, 8, (void *) gShinePalette, 0x10);
+    mShine.Upload(6, gShineTexels, 0x10, 8, gShinePalette, 0x10);
     mCopyright.Load(3, "/title/copyright_t.dat", 0x100, 0x20, "/title/copyright_p.dat", 0x20);
 }
 
@@ -116,7 +116,7 @@ s16 TitleSin(s32 angle) {
 }
 
 // Copies texels and an optional palette in memory to the next free texture and palette VRAM.
-TitleBillboard *TitleBillboard::Upload(s32 format, void *texels, s32 width, s32 height, void *palette,
+TitleBillboard *TitleBillboard::Upload(s32 format, const void *texels, s32 width, s32 height, const void *palette,
                                        s32 paletteSize) {
     u32 texSize;
     mFormat = format;
