@@ -567,11 +567,7 @@ s32 MenuFileSelect::UpdateMenu() {
             }
             CloseMessageWindow(6);
             if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
-                MessageWindow *window = mMessageWindow;
-                if (window != NULL) {
-                    window->MessageWindow::~MessageWindow();
-                    ::operator delete(window);
-                }
+                delete mMessageWindow;
             }
             // Otherwise the suspend data is erased once the message is closed, and the menu opens.
             StartSubFadeToBlack(this, 30);
@@ -802,11 +798,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     mState = FILE_SELECT_STATE_RESUME_YES_FADE;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
-                        MessageWindow *window = mMessageWindow;
-                        if (window != NULL) {
-                            window->MessageWindow::~MessageWindow();
-                            ::operator delete(window);
-                        }
+                        delete mMessageWindow;
                     }
                     break;
                 case 15:
@@ -816,11 +808,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     mState = FILE_SELECT_STATE_DISCARD_ASK;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
-                        MessageWindow *window = mMessageWindow;
-                        if (window != NULL) {
-                            window->MessageWindow::~MessageWindow();
-                            ::operator delete(window);
-                        }
+                        delete mMessageWindow;
                     }
             }
             break;
@@ -873,11 +861,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     mState = FILE_SELECT_STATE_DISCARD;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
-                        MessageWindow *window = mMessageWindow;
-                        if (window != NULL) {
-                            window->MessageWindow::~MessageWindow();
-                            ::operator delete(window);
-                        }
+                        delete mMessageWindow;
                     }
                     break;
                 case 15:
@@ -887,11 +871,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     mState = FILE_SELECT_STATE_RESUME_ASK;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
-                        MessageWindow *window = mMessageWindow;
-                        if (window != NULL) {
-                            window->MessageWindow::~MessageWindow();
-                            ::operator delete(window);
-                        }
+                        delete mMessageWindow;
                     }
             }
             break;

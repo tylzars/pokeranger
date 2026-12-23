@@ -63,20 +63,13 @@ struct SaveMessage {
         MessageWindow *window = ref.mWindow;
         MessageWindow *held = mWindow;
         if (held != ref.mWindow) {
-            if (held != NULL) {
-                held->~MessageWindow();
-                ::operator delete(held);
-            }
+            delete held;
             mWindow = window;
         }
     }
     ~SaveMessage() {
         RemoveMessageWindow(gMessageWindowMgr, mWindow);
-        MessageWindow *window = mWindow;
-        if (window != NULL) {
-            window->~MessageWindow();
-            ::operator delete(window);
-        }
+        delete mWindow;
     }
 
     /* 00 */ MessageWindow *mWindow;
@@ -85,11 +78,7 @@ struct SaveMessage {
 struct SaveMessageWindowPointer {
     SaveMessageWindowPointer(MessageWindow *window) : mWindow(window) {}
     ~SaveMessageWindowPointer() {
-        MessageWindow *window = mWindow;
-        if (window != NULL) {
-            window->~MessageWindow();
-            ::operator delete(window);
-        }
+        delete mWindow;
     }
     SaveMessageWindowCarrier Detach() {
         MessageWindow *window = mWindow;

@@ -126,11 +126,7 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
 
 ModeCheckSystem::~ModeCheckSystem() {
     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
-        MessageWindow *messageWindow = mMessageWindow;
-        if (messageWindow != NULL) {
-            messageWindow->MessageWindow::~MessageWindow();
-            ::operator delete(messageWindow);
-        }
+        delete mMessageWindow;
     }
     if (mBeaconDownloadWork != NULL) {
         FreeBlock(mBeaconDownloadWork);

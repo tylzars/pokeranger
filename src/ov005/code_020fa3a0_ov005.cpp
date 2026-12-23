@@ -875,7 +875,7 @@ MenuNameselectInput::MenuNameselectInput(const MenuParams &params)
     windowParams.mHighlightColors = highlightColors;
     windowParams.mFontId = 0;
     windowParams.mStyle = 0;
-    mNameWindow = ::new (::operator new(0x10c)) MessageWindow(&windowParams);
+    mNameWindow = new MessageWindow(&windowParams);
     SetMessageTextOrigin(mNameWindow, 1, 0);
     MessageWindow *spacingWindow = mNameWindow;
     spacingWindow->mCharSpacing = 1;
@@ -912,11 +912,7 @@ static KeyBgFile gNameselectKeyBgFiles[] = {{"mainmenu/charmake_eisuu.dat", "cha
 
 MenuNameselectInput::~MenuNameselectInput() {
     if (IsMessageWindowAdded(gMessageWindowMgr, mNameWindow) != FALSE) {
-        MessageWindow *messageWindow = mNameWindow;
-        if (messageWindow != NULL) {
-            messageWindow->MessageWindow::~MessageWindow();
-            ::operator delete(messageWindow);
-        }
+        delete mNameWindow;
     }
     if (mPlayer != NULL) {
         delete mPlayer;
@@ -1117,11 +1113,7 @@ MenuNameselectConfirm::~MenuNameselectConfirm() {
         FreeBlock(mCharmakeBackFile);
     }
     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
-        MessageWindow *messageWindow = mMessageWindow;
-        if (messageWindow != NULL) {
-            messageWindow->MessageWindow::~MessageWindow();
-            ::operator delete(messageWindow);
-        }
+        delete mMessageWindow;
     }
     if (mPlayer != NULL) {
         delete mPlayer;
@@ -1178,11 +1170,7 @@ s32 MenuNameselectConfirm::UpdateMenu() {
             break;
         case NAMESELECT_CONFIRM_STATE_FADE_OUT:
             if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
-                MessageWindow *window = mMessageWindow;
-                if (window != NULL) {
-                    window->MessageWindow::~MessageWindow();
-                    ::operator delete(window);
-                }
+                delete mMessageWindow;
             }
             if (IsMenuCloseDone() != FALSE) {
                 return mNextMenuId;

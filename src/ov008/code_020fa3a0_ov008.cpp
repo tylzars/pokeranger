@@ -513,7 +513,7 @@ void StaffrollGlyph::UpdateStaffrollGlyph(s32 touchX, s32 touchY, u32 isPressed,
 }
 
 // Loads the tiles, palette and screen map of one staff roll background.
-StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
+StaffrollBack::StaffrollBack(u32 numberOrSize) {
     ByteTableTag tags[9];
     char path[67];
     ByteTable *screenBuffer;
@@ -523,56 +523,56 @@ StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
     CompressibleFile screenFile;
     u32 size;
     u32 oldSize;
-    back->mChars.mItems = NULL;
-    back->mChars.mCount = 0;
-    back->mChars.mCapacity = 0;
-    back->mScreenMap.mItems = NULL;
-    screenBuffer = &back->mScreenMap;
+    mChars.mItems = NULL;
+    mChars.mCount = 0;
+    mChars.mCapacity = 0;
+    mScreenMap.mItems = NULL;
+    screenBuffer = &mScreenMap;
     screenBuffer->mCount = 0;
     screenBuffer->mCapacity = 0;
-    back->mPalette.mItems = NULL;
-    paletteBuffer = &back->mPalette;
+    mPalette.mItems = NULL;
+    paletteBuffer = &mPalette;
     paletteBuffer->mCount = 0;
     paletteBuffer->mCapacity = 0;
     sprintf(path, "/staffroll/staffroll_back%02d_c", numberOrSize);
     InitAndOpenFile(&charFile, path);
     size = RoundUpToWord(GetFileDataSize(&charFile));
     tags[3] = *(ByteTableTag *) __clear(&tags[0], 1);
-    oldSize = back->mChars.mCount;
+    oldSize = mChars.mCount;
     if (size > oldSize) {
-        AppendZeroBytes(&back->mChars, size - oldSize, tags[3]);
+        AppendZeroBytes(&mChars, size - oldSize, tags[3]);
     } else if (size < oldSize) {
         __clear(&tags[6], 1);
-        back->mChars.mCount = back->mChars.mCount - (oldSize - size);
+        mChars.mCount = mChars.mCount - (oldSize - size);
     }
-    ReadFileData(&charFile, back->mChars.mItems, 0);
-    DC_FlushRange(back->mChars.mItems, back->mChars.mCount);
+    ReadFileData(&charFile, mChars.mItems, 0);
+    DC_FlushRange(mChars.mItems, mChars.mCount);
     sprintf(path, "/staffroll/staffroll_back%02d_p", numberOrSize);
     InitAndOpenFile(&paletteFile, path);
     size = RoundUpToWord(GetFileDataSize(&paletteFile));
     tags[4] = *(ByteTableTag *) __clear(&tags[1], 1);
-    oldSize = back->mPalette.mCount;
+    oldSize = mPalette.mCount;
     if (size > oldSize) {
-        AppendZeroBytes(&back->mPalette, size - oldSize, tags[4]);
+        AppendZeroBytes(&mPalette, size - oldSize, tags[4]);
     } else if (size < oldSize) {
         __clear(&tags[7], 1);
-        back->mPalette.mCount = back->mPalette.mCount - (oldSize - size);
+        mPalette.mCount = mPalette.mCount - (oldSize - size);
     }
-    ReadFileData(&paletteFile, back->mPalette.mItems, 0);
-    DC_FlushRange(back->mPalette.mItems, back->mPalette.mCount);
+    ReadFileData(&paletteFile, mPalette.mItems, 0);
+    DC_FlushRange(mPalette.mItems, mPalette.mCount);
     sprintf(path, "/staffroll/staffroll_back%02d_s", numberOrSize);
     InitAndOpenFile(&screenFile, path);
     numberOrSize = RoundUpToWord(GetFileDataSize(&screenFile));
     tags[5] = *(ByteTableTag *) __clear(&tags[2], 1);
-    size = back->mScreenMap.mCount;
+    size = mScreenMap.mCount;
     if (numberOrSize > size) {
-        AppendZeroBytes(&back->mScreenMap, numberOrSize - size, tags[5]);
+        AppendZeroBytes(&mScreenMap, numberOrSize - size, tags[5]);
     } else if (numberOrSize < size) {
         __clear(&tags[8], 1);
-        back->mScreenMap.mCount = back->mScreenMap.mCount - (size - numberOrSize);
+        mScreenMap.mCount = mScreenMap.mCount - (size - numberOrSize);
     }
-    ReadFileData(&screenFile, back->mScreenMap.mItems, 0);
-    DC_FlushRange(back->mScreenMap.mItems, back->mScreenMap.mCount);
+    ReadFileData(&screenFile, mScreenMap.mItems, 0);
+    DC_FlushRange(mScreenMap.mItems, mScreenMap.mCount);
     if (IsFileOpen(&screenFile) != FALSE) {
         FS_CloseFile(&screenFile);
     }
@@ -582,7 +582,6 @@ StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
     if (IsFileOpen(&charFile) != FALSE) {
         FS_CloseFile(&charFile);
     }
-    return back;
 }
 
 void StaffrollBack::QueueStaffrollBack() {
@@ -592,17 +591,17 @@ void StaffrollBack::QueueStaffrollBack() {
                        mScreenMap.mCount);
 }
 
-void ConstructStaffrollGlyph(StaffrollGlyph *glyph) {
-    glyph->mX = 0;
-    glyph->mY = 0;
-    glyph->mOffsetX = 0;
-    glyph->mOffsetY = 0;
-    glyph->mVelocityX = 0;
-    glyph->mVelocityY = 0;
-    glyph->mAngle = 0;
-    glyph->mAngleSpeed = 0;
-    glyph->mCharCode = 0;
-    glyph->mIsPinned = 0;
+StaffrollGlyph::StaffrollGlyph() {
+    mX = 0;
+    mY = 0;
+    mOffsetX = 0;
+    mOffsetY = 0;
+    mVelocityX = 0;
+    mVelocityY = 0;
+    mAngle = 0;
+    mAngleSpeed = 0;
+    mCharCode = 0;
+    mIsPinned = 0;
 }
 
 #pragma thumb on
@@ -816,7 +815,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
         i++;
     }
     mGlyphCount = glyphCount;
-    mGlyphs = (StaffrollGlyph *) __cxa_vec_new(glyphCount, 0x24, 0, (void (*)(void *)) ConstructStaffrollGlyph, 0);
+    mGlyphs = new StaffrollGlyph[glyphCount];
     k = 0;
     y = 0;
     i = 0;
@@ -903,11 +902,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
         mBacks.mCount = mBacks.mCount - (length - STAFFROLL_BACK_COUNT);
     }
     for (i = 0; i < STAFFROLL_BACK_COUNT; i++) {
-        StaffrollBack *back = new StaffrollBack;
-        if (back != NULL) {
-            back = InitStaffrollBack(back, i);
-        }
-        mBacks.mItems[i] = (Com *) back;
+        mBacks.mItems[i] = (Com *) new StaffrollBack(i);
     }
     VBlankIntrWait();
     GX_DispOn();

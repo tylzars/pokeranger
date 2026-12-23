@@ -6,9 +6,6 @@
 struct StaffrollGlyph;
 struct StaffrollBack;
 
-void ConstructStaffrollGlyph(StaffrollGlyph *glyph);
-StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize);
-
 struct ByteTable {
     /* 00 */ u8 *mItems;
     /* 04 */ u32 mCount;
@@ -71,6 +68,7 @@ struct StaffrollGlyph {
                               s32 micStrength);
     s32 GetDrawY();
     s32 GetDrawX();
+    StaffrollGlyph();
     StaffrollGlyph(s32 a, s32 b, u16 c, u8 d) {
         mX = a;
         mY = b;
@@ -96,6 +94,7 @@ struct StaffrollGlyph {
 };
 
 struct StaffrollBack {
+    StaffrollBack(u32 numberOrSize);
     void QueueStaffrollBack();
 
     /* 00 */ ByteTable mChars;

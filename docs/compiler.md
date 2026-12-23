@@ -13,8 +13,8 @@
   - `-O4,s`, `-O3,s`, `-O2`, and `-O4,s -inline auto`: 1.2 sp3 and sp4 7/7; 1.2 base, b56, sp2, sp2p3 0/7; every 2.0
     and DSi build 0/7.
   - `-O4,p`: 1.2 sp3 and sp4 2/7; every other build 0/7.
-- ARM game code, 6 functions in main and overlay 8 (ConstructStaffrollGlyph, QueueStaffrollBack, SetObjReverseParts,
-  GetMapTerrainCaptureMapId, func_0201f700, func_0202dc30), `-inline on,noauto`:
+- ARM game code, 6 functions in main and overlay 8 (StaffrollGlyph::StaffrollGlyph, QueueStaffrollBack,
+  SetObjReverseParts, GetMapTerrainCaptureMapId, func_0201f700, func_0202dc30), `-inline on,noauto`:
   - `-O4,s` and `-O2`: 1.2 sp3 and sp4 6/6; 1.2 base, sp2, sp2p3 3/6; 1.2 b56 2/6; every 2.0 and DSi build 1/6.
   - `-O4,p`: 1.2 sp3 and sp4 5/6 (func_0201f700 differs).
   - An ARM game file is built without `-thumb` (an empty `PATH_ADD_FLAGS` entry, or `#pragma thumb off`).
