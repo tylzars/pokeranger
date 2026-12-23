@@ -67,11 +67,12 @@ void DrawEffect(EffectControl *effect, s32 tint) {
         return;
     }
     ownerRefPtr = &ownerRef;
-    ownerRef.mCharacter = (Character *) effect->mOwner;
+    ownerRef.mCharacter = effect->mOwner;
     ownerRef.mSerial = effect->mOwnerSerial;
     owner = IsCharacterHandleValid(ownerRefPtr) != 0 ? ownerRefPtr->mCharacter : 0;
     if (owner != 0) {
-        if ((u32) (owner->GetCharacterKind() - 3) <= 1) {
+        s32 kind = owner->GetCharacterKind();
+        if (kind == 3 || kind == 4) {
             ownerNumber = owner->GetCharacterId();
             if (ownerNumber == 30 || ownerNumber == 31 || ownerNumber == 178) {
                 if (effect->mEffectId == 101 && (owner->mDrawFlags & 0x200) != 0) {
@@ -109,7 +110,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     StartDivide((tint & 31) * (color & 31), 31);
     greenProduct = (Unk0206c838A) (((tint & 0x3e0) >> 5) * ((color & 0x3e0) >> 5));
     red = GetDivideQuotient();
-    StartDivide((s32) greenProduct, 31);
+    StartDivide(greenProduct, 31);
     blue = ((tint & 0x7c00) >> 10) * ((color & 0x7c00) >> 10);
     green = GetDivideQuotient();
     blue = FX_DivS32(blue, 31);
@@ -253,7 +254,8 @@ void InitEffectMotion(EffectControl *effect) {
 
 void SetEffectAnimByHeading(EffectControl *effect, s32 heading) {
     if (effect->mVariant == 1) {
-        if ((u32) (GetHeadingQuadrant(heading) - 2) <= 1) {
+        s32 quadrant = GetHeadingQuadrant(heading);
+        if (quadrant == 2 || quadrant == 3) {
             effect->mAnimId = 1;
             SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
             return;

@@ -73,10 +73,10 @@ void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
         position = &sequence->mPosition;
     }
     if ((sequence->mFlags & EFFECT_SEQ_HAS_VELOCITY) != 0) {
-        emitter = SpawnEffect(system, sequence->mEffectId, (Pokemon *) owner, position, &sequence->mVelocity, 0, 0xffff,
+        emitter = SpawnEffect(system, sequence->mEffectId, owner, position, &sequence->mVelocity, 0, 0xffff,
                               sequence->mHitTargetMask, sequence->mHitStrength, 6);
     } else {
-        emitter = SpawnEffect(system, sequence->mEffectId, (Pokemon *) owner, position, 0, 0, 0xffff,
+        emitter = SpawnEffect(system, sequence->mEffectId, owner, position, 0, 0, 0xffff,
                               sequence->mHitTargetMask, sequence->mHitStrength, 6);
     }
     if (emitter != NULL) {

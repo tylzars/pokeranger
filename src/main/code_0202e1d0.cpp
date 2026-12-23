@@ -830,7 +830,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
                         effectId = 405;
                         break;
                 }
-                StopAllEffectsByOwner(&mUnk_00->mEffectMgr, (s32) this);
+                StopAllEffectsByOwner(&mUnk_00->mEffectMgr, this);
             } else {
                 switch (MapRandomBelow(3)) {
                     case 0:

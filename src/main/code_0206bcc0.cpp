@@ -6,8 +6,8 @@
 void StopFollowEffectsByOwner(EffectMgr *manager, Pokemon *owner) {
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
-        s32 ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
-        if (ownerRef == (s32) owner) {
+        Character *ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
+        if (ownerRef == owner) {
             if ((u32) (effect->mMoveKind - EFFECT_MOVE_FOLLOW_OWNER) <= 1) {
                 StopActiveEffect(effect);
             }

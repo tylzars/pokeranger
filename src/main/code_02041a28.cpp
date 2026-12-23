@@ -17,6 +17,6 @@ void Pokemon::SetEffectd7(int enable) {
         spawnPos.z = spawnPos.z + 0x200;
         SpawnPlainEffect(&effect, this, 215, &spawnPos, 0, 0, 0xffff);
     } else {
-        StopEffectByIdOwner(&mUnk_00->mEffectMgr, 215, (s32) this);
+        StopEffectByIdOwner(&mUnk_00->mEffectMgr, 215, this);
     }
 }

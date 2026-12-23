@@ -3,11 +3,11 @@
 
 #pragma thumb off
 
-void RemoveEffectEmittersByIdOwner(EffectMgr *manager, u32 effectId, s32 owner) {
+void RemoveEffectEmittersByIdOwner(EffectMgr *manager, u32 effectId, Character *owner) {
     u32 i;
     for (i = 0; i < manager->mEmitterCount; i++) {
-        s32 *ownerWord = &manager->mEmitters[i].mOwner;
-        s32 ownerRef;
+        Character **ownerWord = &manager->mEmitters[i].mOwner;
+        Character *ownerRef;
         if (IsCharacterHandleValid(ownerWord) != 0) {
             ownerRef = *ownerWord;
         } else {

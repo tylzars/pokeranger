@@ -102,12 +102,12 @@ BOOL CreateJaggedBeamEffect(EffectMgr *manager, s32 effectId, Character *owner, 
     return FALSE;
 }
 
-void StopOwnerEffectsByIds(EffectMgr *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, s32 owner) {
+void StopOwnerEffectsByIds(EffectMgr *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, Character *owner) {
     EffectControl *node = manager->mActiveList;
 
     while (node != NULL) {
         if (node->mState == EFFECT_STATE_ACTIVE) {
-            s32 nodeOwner = IsCharacterHandleValid(&node->mOwner) ? node->mOwner : 0;
+            Character *nodeOwner = IsCharacterHandleValid(&node->mOwner) ? node->mOwner : 0;
             if (nodeOwner == owner) {
                 s32 nodeId = node->mEffectId;
                 if (nodeId == id0 || nodeId == id1 || nodeId == id2 || nodeId == id3 || nodeId == id4) {

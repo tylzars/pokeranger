@@ -3,11 +3,11 @@
 
 #pragma thumb off
 
-void RequestEffectFinishByOwner(EffectMgr *manager, s32 owner) {
+void RequestEffectFinishByOwner(EffectMgr *manager, Character *owner) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (effect->mState != EFFECT_STATE_FREE) {
-            s32 ownerRef = IsCharacterHandleValid(&effect->mOwner) ? effect->mOwner : 0;
+            Character *ownerRef = IsCharacterHandleValid(&effect->mOwner) ? effect->mOwner : 0;
             if (ownerRef == owner) {
                 effect->mFinishRequested = EFFECT_FINISH_REQUESTED;
             }

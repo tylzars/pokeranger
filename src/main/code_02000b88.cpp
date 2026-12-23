@@ -99,7 +99,7 @@ template <class T> void MainLoop<T>::RunGameMainLoop() {
                 UpdateSound();
             }
             if (resetArmed != 0) {
-                if (((u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff) &
+                if (((u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff) &
                      SOFT_RESET_KEYS) == SOFT_RESET_KEYS &&
                     IsResetAllowed(system) != 0) {
                     if (system->mResetCallback != NULL) {
@@ -110,12 +110,12 @@ template <class T> void MainLoop<T>::RunGameMainLoop() {
                     resetArmed = zeroArmed;
                 }
             } else {
-                if (((u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff) &
+                if (((u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff) &
                      SOFT_RESET_KEYS) != SOFT_RESET_KEYS) {
                     resetArmed = TRUE;
                 }
             }
-            if (((((OSSystemWork *) 0x027ffc00)->mButtonXY & PAD_DETECT_FOLD_MASK) >> 15) != 0) {
+            if (((SYSTEM_WORK_PTR->mButtonXY & PAD_DETECT_FOLD_MASK) >> 15) != 0) {
                 if (IsSleepAllowed(system) != 0) {
                     PM_GoSleepMode(12, zeroSleepArg, zeroSleepArg);
                 } else {

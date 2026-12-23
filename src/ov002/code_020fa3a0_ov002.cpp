@@ -4477,7 +4477,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         Vec3 v1 = *p->vfunc_08();
                         Vec3 v2 = p->func_02002434();
                         func_ov002_021001a4_inline18(
-                            SpawnEffect(a->mMap->GetEffectMgr(), 119, (Pokemon *) p, &v1, 0, &v2, 0xffff, 0, 0, 6));
+                            SpawnEffect(a->mMap->GetEffectMgr(), 119, p, &v1, 0, &v2, 0xffff, 0, 0, 6));
                     }
                     a->mState = 49;
                     a->mCaptureForced = 0;

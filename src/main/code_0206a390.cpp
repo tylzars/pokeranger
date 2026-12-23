@@ -10,7 +10,7 @@
 
 #pragma thumb off
 
-EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Pokemon *owner, Vec3 *pos, Vec3 *direction, Vec3 *offset,
+EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Character *owner, Vec3 *pos, Vec3 *direction, Vec3 *offset,
                            u16 duration, u16 targetMask, u16 strength, int endKind) {
     EffectMgr *manager = (EffectMgr *) managerPtr;
     EffectReqCsvRow *request;
@@ -70,7 +70,7 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Pokemon *owner, Vec3 
         }
         emitter->mDurationTimer = emitFrames;
         emitter->mLifeFrameCount = lifeFrames;
-        emitter->mEndKind = (u8) endKind;
+        emitter->mEndKind = endKind;
         rawDirection = direction;
         __clear(&zeroVec, 12);
         if (pos == NULL) {

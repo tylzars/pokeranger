@@ -116,7 +116,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
         offset = character->func_02002434();
         pos = *character->vfunc_08();
         AddToVec(&pos, offset);
-        SetEffectHandle(&handle, SpawnEffect(&character->mUnk_00->mEffectMgr, 0x7d, (Pokemon *) character, &pos, NULL,
+        SetEffectHandle(&handle, SpawnEffect(&character->mUnk_00->mEffectMgr, 0x7d, character, &pos, NULL,
                                              NULL, 0xffff, 0, 0, 6));
         character->mUnk_44c.mUnk_00 = handle.mUnk_00;
         character->mUnk_44c.mUnk_04 = handle.mUnk_04;
@@ -135,7 +135,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
             if (character->mEffectsHidden == 0) {
                 emitOffset = character->func_02002434();
                 emitPos = *character->vfunc_08();
-                SetEffectHandle(&handle2, SpawnEffect(&character->mUnk_00->mEffectMgr, 0x7e, (Pokemon *) character,
+                SetEffectHandle(&handle2, SpawnEffect(&character->mUnk_00->mEffectMgr, 0x7e, character,
                                                       &emitPos, NULL, &emitOffset, 0xffff, 0, 0, 6));
                 character->mUnk_454.mUnk_00 = handle2.mUnk_00;
                 character->mUnk_454.mUnk_04 = handle2.mUnk_04;

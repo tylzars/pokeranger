@@ -1432,17 +1432,17 @@ s32 ScriptThread::ScriptSetCharacterEffect(s32) {
                 if (pointId != -1) {
                     Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
                     Unk0206a318C pointEffect;
-                    SetEffectHandle(&pointEffect, SpawnEffect(effects, effectId, (Pokemon *) character, NULL, NULL,
+                    SetEffectHandle(&pointEffect, SpawnEffect(effects, effectId, character, NULL, NULL,
                                                               &point, duration, 0, 0, 6));
                 } else {
                     Vec3 position = *character->vfunc_08();
                     Vec3 offset = character->func_02002434();
                     Unk0206a318C positionEffect;
-                    SetEffectHandle(&positionEffect, SpawnEffect(effects, effectId, (Pokemon *) character, &position,
+                    SetEffectHandle(&positionEffect, SpawnEffect(effects, effectId, character, &position,
                                                                  NULL, &offset, duration, 0, 0, 6));
                 }
             } else {
-                StopAllEffectsByOwner(effects, (s32) character);
+                StopAllEffectsByOwner(effects, character);
             }
         }
     }

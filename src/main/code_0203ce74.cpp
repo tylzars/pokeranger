@@ -37,7 +37,7 @@ void DecrementActionEffectTimer(Pokemon *object) {
 
 void StopActionEffect(Pokemon *object) {
     if (object->GetIdleAction() == 9) {
-        StopEffectByIdOwner(&object->mUnk_00->mEffectMgr, object->GetIdleActionValue(), (s32) object);
+        StopEffectByIdOwner(&object->mUnk_00->mEffectMgr, object->GetIdleActionValue(), object);
     }
     object->mActionEffectTimer = 0;
 }

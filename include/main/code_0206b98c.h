@@ -5,9 +5,10 @@
 class EffectControl;
 class EffectMgr;
 class Pokemon;
+class Character;
 
-void RequestEffectFinishByIdOwner(EffectMgr *manager, s32 effectId, s32 owner);
+void RequestEffectFinishByIdOwner(EffectMgr *manager, s32 effectId, Character *owner);
 void SetEffectAlphaMaxByIdOwner(EffectMgr *manager, s32 effectId, Pokemon *owner, s32 alpha);
-EffectControl *FindFirstEffectByIdOwner(EffectMgr *manager, s32 effectId, s32 owner);
-EffectControl *FindNextEffectByIdOwner(EffectMgr *manager, s32 effectId, s32 owner);
+EffectControl *FindFirstEffectByIdOwner(EffectMgr *manager, s32 effectId, Character *owner);
+EffectControl *FindNextEffectByIdOwner(EffectMgr *manager, s32 effectId, Character *owner);
 s32 GetEffectBaseHitExtent(EffectMgr *manager, s32 effectId);

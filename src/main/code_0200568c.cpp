@@ -25,7 +25,7 @@ inline Billboard::~Billboard() {
 
 Character::~Character() {
     if (MapAccess::mUnk_00) {
-        StopAllEffectsByOwner(&(MapAccess::mUnk_00)->mEffectMgr, (s32) this);
+        StopAllEffectsByOwner(&(MapAccess::mUnk_00)->mEffectMgr, this);
     }
     RemoveActionControl(gCharacterMgr, this);
     RemoveCharacterScript(gCharacterMgr, this);

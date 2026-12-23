@@ -8,11 +8,11 @@
 
 #pragma thumb off
 
-void RequestEffectFinishByIdOwner(EffectMgr *manager, s32 effectId, s32 owner) {
+void RequestEffectFinishByIdOwner(EffectMgr *manager, s32 effectId, Character *owner) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
-            s32 ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
+            Character *ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
             if (ownerRef == owner) {
                 effect->mFinishRequested = EFFECT_FINISH_REQUESTED;
             }
@@ -23,14 +23,14 @@ void RequestEffectFinishByIdOwner(EffectMgr *manager, s32 effectId, s32 owner) {
 
 void SetEffectAlphaMaxByIdOwner(EffectMgr *manager, s32 effectId, Pokemon *owner, s32 alpha) {
     EffectControl *effect;
-    s32 *ownerWord;
+    Character **ownerWord;
     u32 i;
-    s32 ownerRef;
-    s32 zero = 0;
+    Character *ownerRef;
+    Character *zero = 0;
     for (i = 0; i < manager->mEmitterCount; i++) {
         ownerWord = &manager->mEmitters[i].mOwner;
         ownerRef = IsCharacterHandleValid(ownerWord) != 0 ? *ownerWord : zero;
-        if (ownerRef == (s32) owner) {
+        if (ownerRef == owner) {
             Unk0206e77c *emitter = &manager->mEmitters[i];
             if (effectId == emitter->mEffectId) {
                 emitter->mAlphaMax = alpha;
@@ -40,18 +40,18 @@ void SetEffectAlphaMaxByIdOwner(EffectMgr *manager, s32 effectId, Pokemon *owner
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
             ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
-            if (ownerRef == (s32) owner) {
+            if (ownerRef == owner) {
                 effect->mAlphaMax = (u8) alpha;
             }
         }
     }
 }
 
-EffectControl *FindFirstEffectByIdOwner(EffectMgr *manager, s32 effectId, s32 owner) {
+EffectControl *FindFirstEffectByIdOwner(EffectMgr *manager, s32 effectId, Character *owner) {
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
-            s32 ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
+            Character *ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
             if (ownerRef == owner) {
                 manager->mFindMatchIndex = 1;
                 return effect;
@@ -61,12 +61,12 @@ EffectControl *FindFirstEffectByIdOwner(EffectMgr *manager, s32 effectId, s32 ow
     return NULL;
 }
 
-EffectControl *FindNextEffectByIdOwner(EffectMgr *manager, s32 effectId, s32 owner) {
+EffectControl *FindNextEffectByIdOwner(EffectMgr *manager, s32 effectId, Character *owner) {
     s32 matches = 0;
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
-            s32 ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
+            Character *ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner : 0;
             if (ownerRef == owner) {
                 if (matches++ == manager->mFindMatchIndex) {
                     manager->mFindMatchIndex = manager->mFindMatchIndex + 1;

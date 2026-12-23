@@ -5,6 +5,7 @@
 
 struct HitArea;
 class EffectControl;
+class Character;
 
 struct Unk0206e77c {
     Unk0206e77c();
@@ -22,7 +23,7 @@ struct Unk0206e77c {
     /* 0x3f */ u8 pad_3f[9];
     /* 0x48 */ s32 mPlayingSoundId;
     /* 0x4c */ s32 mSerial;
-    /* 0x50 */ s32 mOwner;
+    /* 0x50 */ Character *mOwner;
     /* 0x54 */ u8 mUnk_54[0x8];
     /* 0x5c */ void (*mHitCallback)(HitArea *, HitArea *);
 };

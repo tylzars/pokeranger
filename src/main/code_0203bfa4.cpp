@@ -520,7 +520,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
         pokemon->mSpeciesTimerExpired = FALSE;
         switch (pokemon->GetCharacterId()) {
             case 6:
-                RequestEffectFinishByOwner(&pokemon->mUnk_00->mEffectMgr, (s32) pokemon);
+                RequestEffectFinishByOwner(&pokemon->mUnk_00->mEffectMgr, pokemon);
                 SetPokemonSpecies(pokemon, 8);
                 pokemon->mSpeciesTimer = MapRandomBelow(60) + 0xe10;
                 return FALSE;

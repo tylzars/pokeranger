@@ -75,7 +75,7 @@ void OverrideMapCell(void *probe, Map *map, MapCellAttr *cell, MapCellOverride *
     row = (Unk02058298A) cell->mTerrain;
     {
         Unk02058298A column = (Unk02058298A) cell->mCollision;
-        cellPtr = header->mCells + header->mWidth * (s32) row + (s32) column;
+        cellPtr = header->mCells + header->mWidth * row + column;
     }
     if (header != NULL) {
         u16 value = *cellPtr;

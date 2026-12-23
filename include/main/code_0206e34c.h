@@ -84,7 +84,7 @@ public:
     /* 340 */ s32 mUnk_340;
     /* 344 */ s32 mUnk_344;
     /* 348 */ s32 mUnk_348;
-    /* 34c */ s32 mOwner;
+    /* 34c */ Character *mOwner;
     /* 350 */ s32 mOwnerSerial;
     /* 354 */ s32 mSerial;
     /* 358 */ EffectColorAnim *mColorAnim;

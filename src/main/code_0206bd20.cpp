@@ -5,10 +5,10 @@
 
 #pragma thumb off
 
-void StopEffectByIdOwner(EffectMgr *manager, s16 effectId, s32 owner) {
+void StopEffectByIdOwner(EffectMgr *manager, s16 effectId, Character *owner) {
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
-        s32 ownerRef;
+        Character *ownerRef;
         if (IsCharacterHandleValid(&effect->mOwner) != 0) {
             ownerRef = effect->mOwner;
         } else {

@@ -4,7 +4,7 @@
 #pragma thumb off
 
 // The owner filters only the objects: emitters of these ids are freed for every owner
-void StopEffectFamilyByOwner(EffectMgr *manager, u16 effectId, s32 owner) {
+void StopEffectFamilyByOwner(EffectMgr *manager, u16 effectId, Character *owner) {
     EffectReqCsvRow *request = GetEffectReqCsvRow(gEffectCsvTables, effectId);
     u32 i;
     StopOwnerEffectsByIds(manager, effectId, request->mTrailEffectId, request->mEndEffectId, request->mEndHitEffectId,
@@ -20,11 +20,11 @@ void StopEffectFamilyByOwner(EffectMgr *manager, u16 effectId, s32 owner) {
     }
 }
 
-void RemoveEffectEmittersByOwner(EffectMgr *manager, s32 owner) {
+void RemoveEffectEmittersByOwner(EffectMgr *manager, Character *owner) {
     s32 i;
     for (i = 0; i < manager->mEmitterCount; i++) {
-        s32 *ownerWord = &manager->mEmitters[i].mOwner;
-        s32 ownerRef;
+        Character **ownerWord = &manager->mEmitters[i].mOwner;
+        Character *ownerRef;
         if (IsCharacterHandleValid(ownerWord) != 0) {
             ownerRef = *ownerWord;
         } else {

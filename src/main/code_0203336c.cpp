@@ -139,7 +139,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
         case 14:
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 StopEffects();
-                StopAllEffectsByOwner(&mUnk_00->mEffectMgr, (s32) this);
+                StopAllEffectsByOwner(&mUnk_00->mEffectMgr, this);
                 if (mAnimData11 != 0) {
                     SetAnimation(11);
                     mStep = 15;
