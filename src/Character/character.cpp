@@ -1046,7 +1046,7 @@ BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
 
 BOOL IsCharacterShownOnMap(Character *character) {
     if (gMissionState != NULL) {
-        if (GetVariable(gMissionState, 0x1000d6) == 1) {
+        if (GetVariable(gMissionState, VARIABLE_MAP_ICONS_HIDDEN) == 1) {
             return FALSE;
         }
     }

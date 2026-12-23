@@ -34,8 +34,19 @@ const DeliveryMissionPaths gDeliveryMissionPaths = {
     {gSetDelivery001DatName, gSetDelivery002DatName, gSetDelivery003DatName, gSetDelivery004DatName,
      gSetDelivery005DatName, gSetDelivery006DatName, gSetDelivery007DatName, gSetDelivery008DatName}};
 static const MissionProgressRow gMissionProgressTable[13] = {
-    {13, 0x100e}, {12, 0x100d}, {11, 0x100c}, {10, 0x100b}, {9, 0x100a}, {8, 0x1007}, {7, 0x1006},
-    {6, 0x1005},  {5, 0x1004},  {4, 0x1003},  {3, 0x1002},  {1, 0x1001}, {0, 0},
+    {13, MISSION_ID_THE_FIORE_TEMPLE},
+    {12, MISSION_ID_HIDEOUT_INFILTRATION},
+    {11, MISSION_ID_AQUAMOLE_TO_THE_NORTH},
+    {10, MISSION_ID_FIND_THE_AQUAMOLE_PARTS},
+    {9, MISSION_ID_INVESTIGATE_THE_FACTORY},
+    {8, MISSION_ID_THE_WAYWARD_WANDERER},
+    {7, MISSION_ID_CLEAR_THE_ROCKFALLS},
+    {6, MISSION_ID_WHERES_POLITOED},
+    {5, MISSION_ID_GRIMER_OUTBREAK},
+    {4, MISSION_ID_FALL_CITY_CASE_LOG},
+    {3, MISSION_ID_ESCORT_THE_PROFESSOR},
+    {1, MISSION_ID_DONT_FEAR_FAILURE},
+    {0, 0},
 };
 
 void RefreshAllTotalStats(PlayStats *stats) {
@@ -224,10 +235,10 @@ void CopyPlayerRecordFromSaveData(PlayerRecord *record, SaveData *save) {
         record->mVariables[0xd7] = 0;
     }
     if (record->mMissionRecords[0x3a].mStatus == MISSION_STATUS_COMPLETED) {
-        UnlockDeliveryMission(gGameData, 0x103b);
+        UnlockDeliveryMission(gGameData, MISSION_ID_RESCUE_CELEBI);
     }
     if (record->mMissionRecords[0x3b].mStatus == MISSION_STATUS_COMPLETED) {
-        UnlockDeliveryMission(gGameData, 0x103c);
+        UnlockDeliveryMission(gGameData, MISSION_ID_FIND_MEW_THE_MIRAGE);
     }
 }
 
@@ -726,7 +737,7 @@ s32 GetLeadingClearedTrialCount(PlayerRecord *record) {
 
 s32 FindFlaggedMissionByStatus(PlayerRecord *record) {
     s32 i;
-    if (gMissionState != NULL && GetVariable(gMissionState, 0x1000d1) == MISSION_ID_NONE) {
+    if (gMissionState != NULL && GetVariable(gMissionState, VARIABLE_MENU_MISSION_ID) == MISSION_ID_NONE) {
         return MISSION_ID_NONE;
     }
     for (i = 0; i < 0x41; i++) {
@@ -768,140 +779,140 @@ void CompleteEarlierMissions(PlayerRecord *record, s32 missionId) {
             record->mMissionRecords[14].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0xd:
-        case 0x100e:
+        case MAP_MISSION_ID_THE_FIORE_TEMPLE:
+        case MISSION_ID_THE_FIORE_TEMPLE:
             record->mMissionRecords[30].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[30].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x101e:
+        case MISSION_ID_AFTER_MISSION_012:
             record->mMissionRecords[13].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[13].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0xc:
-        case 0x100d:
+        case MAP_MISSION_ID_HIDEOUT_INFILTRATION:
+        case MISSION_ID_HIDEOUT_INFILTRATION:
             record->mMissionRecords[29].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[29].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x101d:
+        case MISSION_ID_AFTER_MISSION_011:
             record->mMissionRecords[12].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[12].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0xb:
-        case 0x100c:
+        case MAP_MISSION_ID_AQUAMOLE_TO_THE_NORTH:
+        case MISSION_ID_AQUAMOLE_TO_THE_NORTH:
             record->mMissionRecords[28].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[28].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x101c:
+        case MISSION_ID_AFTER_MISSION_010:
             record->mMissionRecords[11].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[11].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0xa:
-        case 0x100b:
+        case MAP_MISSION_ID_FIND_THE_AQUAMOLE_PARTS:
+        case MISSION_ID_FIND_THE_AQUAMOLE_PARTS:
             record->mMissionRecords[27].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[27].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x101b:
+        case MISSION_ID_AFTER_MISSION_009:
             record->mMissionRecords[10].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[10].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x9:
-        case 0x100a:
-        case 0x101a:
+        case MAP_MISSION_ID_INVESTIGATE_THE_FACTORY:
+        case MISSION_ID_INVESTIGATE_THE_FACTORY:
+        case MISSION_ID_AFTER_MISSION_EX1:
             record->mMissionRecords[9].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[9].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x1009:
+        case MISSION_ID_SAVE_THE_JUNGLE_RELIC:
             record->mMissionRecords[8].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[8].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x1008:
+        case MISSION_ID_THREE_CHALLENGES:
             record->mMissionRecords[25].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[25].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x1019:
+        case MISSION_ID_AFTER_MISSION_008:
             record->mMissionRecords[7].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[7].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x8:
-        case 0x1007:
+        case MAP_MISSION_ID_THE_WAYWARD_WANDERER:
+        case MISSION_ID_THE_WAYWARD_WANDERER:
             record->mMissionRecords[24].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[24].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x1018:
+        case MISSION_ID_AFTER_MISSION_007:
             record->mMissionRecords[6].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[6].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x7:
-        case 0x1006:
+        case MAP_MISSION_ID_CLEAR_THE_ROCKFALLS:
+        case MISSION_ID_CLEAR_THE_ROCKFALLS:
             record->mMissionRecords[23].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[23].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x1017:
+        case MISSION_ID_AFTER_MISSION_006:
             record->mMissionRecords[5].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[5].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x6:
-        case 0x1005:
+        case MAP_MISSION_ID_WHERES_POLITOED:
+        case MISSION_ID_WHERES_POLITOED:
             record->mMissionRecords[22].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[22].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x1016:
+        case MISSION_ID_AFTER_MISSION_005:
             record->mMissionRecords[4].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[4].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x5:
-        case 0x1004:
+        case MAP_MISSION_ID_GRIMER_OUTBREAK:
+        case MISSION_ID_GRIMER_OUTBREAK:
             record->mMissionRecords[21].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[21].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x1015:
+        case MISSION_ID_AFTER_MISSION_004:
             record->mMissionRecords[3].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[3].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x4:
-        case 0x1003:
+        case MAP_MISSION_ID_FALL_CITY_CASE_LOG:
+        case MISSION_ID_FALL_CITY_CASE_LOG:
             record->mMissionRecords[20].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[20].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x1014:
+        case MISSION_ID_AFTER_MISSION_003:
             record->mMissionRecords[2].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[2].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x3:
-        case 0x1002:
+        case MAP_MISSION_ID_ESCORT_THE_PROFESSOR:
+        case MISSION_ID_ESCORT_THE_PROFESSOR:
             record->mMissionRecords[19].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[19].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x1013:
+        case MISSION_ID_AFTER_MISSION_001:
             record->mMissionRecords[1].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[1].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x1:
-        case 0x1001:
+        case MAP_MISSION_ID_DONT_FEAR_FAILURE:
+        case MISSION_ID_DONT_FEAR_FAILURE:
             record->mMissionRecords[16].mStatus = MISSION_STATUS_COMPLETED;
             record->mMissionRecords[16].mIsCompleted = 1;
             SetProgressVariable(record);
@@ -914,10 +925,10 @@ void CompleteEarlierMissions(PlayerRecord *record, s32 missionId) {
             record->mMissionRecords[18].mIsCompleted = 1;
             SetProgressVariable(record);
             SetProgressVariable(record);
-        case 0x1010:
-        case 0x1011:
-        case 0x1012:
-        case 0x1040:
+        case MISSION_ID_PROLOGUE:
+        case MISSION_ID_PROLOGUE2:
+        case MISSION_ID_PROLOGUE3:
+        case MISSION_ID_SHOPTRIAL:
             break;
     }
     // The same fall-through for the progress variables.
@@ -925,59 +936,59 @@ void CompleteEarlierMissions(PlayerRecord *record, s32 missionId) {
         default:
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[103] = 1;
             SetStat(gPlayStats, 0x1100001c, 1);
-            SetVariable(gMissionState, 0x10006a, 2);
-        case 0xd:
-        case 0x100e:
-        case 0x101e:
+            SetVariable(gMissionState, VARIABLE_ENDING_STATE, 2);
+        case MAP_MISSION_ID_THE_FIORE_TEMPLE:
+        case MISSION_ID_THE_FIORE_TEMPLE:
+        case MISSION_ID_AFTER_MISSION_012:
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[118] = 1;
-        case 0xb:
-        case 0xc:
-        case 0x100c:
-        case 0x100d:
-        case 0x101d:
+        case MAP_MISSION_ID_AQUAMOLE_TO_THE_NORTH:
+        case MAP_MISSION_ID_HIDEOUT_INFILTRATION:
+        case MISSION_ID_AQUAMOLE_TO_THE_NORTH:
+        case MISSION_ID_HIDEOUT_INFILTRATION:
+        case MISSION_ID_AFTER_MISSION_011:
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[2] = 1;
-        case 0xa:
-        case 0x100b:
-        case 0x101b:
-        case 0x101c:
+        case MAP_MISSION_ID_FIND_THE_AQUAMOLE_PARTS:
+        case MISSION_ID_FIND_THE_AQUAMOLE_PARTS:
+        case MISSION_ID_AFTER_MISSION_009:
+        case MISSION_ID_AFTER_MISSION_010:
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[111] = 1;
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[113] = 1;
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[114] = 1;
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[121] = 1;
-        case 0x9:
-        case 0x1009:
-        case 0x100a:
-        case 0x101a:
+        case MAP_MISSION_ID_INVESTIGATE_THE_FACTORY:
+        case MISSION_ID_SAVE_THE_JUNGLE_RELIC:
+        case MISSION_ID_INVESTIGATE_THE_FACTORY:
+        case MISSION_ID_AFTER_MISSION_EX1:
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[1] = 1;
-        case 0x1008:
+        case MISSION_ID_THREE_CHALLENGES:
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[119] = 1;
-        case 0x6:
-        case 0x7:
-        case 0x8:
-        case 0x1005:
-        case 0x1006:
-        case 0x1007:
-        case 0x1017:
-        case 0x1018:
-        case 0x1019:
+        case MAP_MISSION_ID_WHERES_POLITOED:
+        case MAP_MISSION_ID_CLEAR_THE_ROCKFALLS:
+        case MAP_MISSION_ID_THE_WAYWARD_WANDERER:
+        case MISSION_ID_WHERES_POLITOED:
+        case MISSION_ID_CLEAR_THE_ROCKFALLS:
+        case MISSION_ID_THE_WAYWARD_WANDERER:
+        case MISSION_ID_AFTER_MISSION_006:
+        case MISSION_ID_AFTER_MISSION_007:
+        case MISSION_ID_AFTER_MISSION_008:
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[0] = 1;
-        case 0x5:
-        case 0x1004:
-        case 0x1015:
-        case 0x1016:
+        case MAP_MISSION_ID_GRIMER_OUTBREAK:
+        case MISSION_ID_GRIMER_OUTBREAK:
+        case MISSION_ID_AFTER_MISSION_004:
+        case MISSION_ID_AFTER_MISSION_005:
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[105] = 1;
-        case 0x1:
-        case 0x3:
-        case 0x4:
-        case 0x1001:
-        case 0x1002:
-        case 0x1003:
-        case 0x1010:
-        case 0x1011:
-        case 0x1012:
-        case 0x1013:
-        case 0x1014:
-        case 0x1040:
+        case MAP_MISSION_ID_DONT_FEAR_FAILURE:
+        case MAP_MISSION_ID_ESCORT_THE_PROFESSOR:
+        case MAP_MISSION_ID_FALL_CITY_CASE_LOG:
+        case MISSION_ID_DONT_FEAR_FAILURE:
+        case MISSION_ID_ESCORT_THE_PROFESSOR:
+        case MISSION_ID_FALL_CITY_CASE_LOG:
+        case MISSION_ID_PROLOGUE:
+        case MISSION_ID_PROLOGUE2:
+        case MISSION_ID_PROLOGUE3:
+        case MISSION_ID_AFTER_MISSION_001:
+        case MISSION_ID_AFTER_MISSION_003:
+        case MISSION_ID_SHOPTRIAL:
             break;
     }
 }
@@ -1166,7 +1177,7 @@ void SetupStartAtMission1010(GameData *game) {
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     ResetParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], FALSE);
-    gMissionData->mRequestedId = 0x1010;
+    gMissionData->mRequestedId = MISSION_ID_PROLOGUE;
     gModeMgr->ResetSoundGroups();
     gModeMgr->LoadKind0SoundGroup(GROUP_COMMON);
     gModeMgr->LoadKind0SoundGroup(GROUP_SYSTEM);
@@ -1175,7 +1186,7 @@ void SetupStartAtMission1010(GameData *game) {
     nextMission.mMapId = 0;
     nextMission.mUnk_0d = 0;
     nextMission.mIsFreeMode = 0;
-    game->mNextMissionId = 0x1010;
+    game->mNextMissionId = MISSION_ID_PROLOGUE;
     game->mNextMissionInfoIndex = 0;
     game->mNextMapId = nextMission.mMapId;
     game->mNextIsFreeMode = nextMission.mIsFreeMode;
@@ -1187,11 +1198,11 @@ void SetupStartAtMission1011(GameData *game) {
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     ResetParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], TRUE);
-    gMissionData->mRequestedId = 0x1011;
+    gMissionData->mRequestedId = MISSION_ID_PROLOGUE2;
     nextMission.mMapId = 0;
     nextMission.mUnk_0d = 0;
     nextMission.mIsFreeMode = 0;
-    game->mNextMissionId = 0x1011;
+    game->mNextMissionId = MISSION_ID_PROLOGUE2;
     game->mNextMissionInfoIndex = 0;
     game->mNextMapId = nextMission.mMapId;
     game->mNextIsFreeMode = nextMission.mIsFreeMode;
@@ -1203,11 +1214,11 @@ void SetupStartAtMission1012(GameData *game) {
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     ResetParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], TRUE);
-    gMissionData->mRequestedId = 0x1012;
+    gMissionData->mRequestedId = MISSION_ID_PROLOGUE3;
     nextMission.mMapId = 0;
     nextMission.mUnk_0d = 0;
     nextMission.mIsFreeMode = 0;
-    game->mNextMissionId = 0x1012;
+    game->mNextMissionId = MISSION_ID_PROLOGUE3;
     game->mNextMissionInfoIndex = 0;
     game->mNextMapId = nextMission.mMapId;
     game->mNextIsFreeMode = nextMission.mIsFreeMode;

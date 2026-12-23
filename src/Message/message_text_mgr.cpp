@@ -619,17 +619,17 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                     }
                     break;
                 case 0xff2c:
-                    sprintf(numberText, "%d", GetVariable(gMissionState, 0x10007e));
+                    sprintf(numberText, "%d", GetVariable(gMissionState, VARIABLE_ARENA_HIGH_SCORE));
                     CopyAsciiText(part, numberText);
                     dest = args->AppendText(dest, part);
                     break;
                 case 0xff2d:
-                    sprintf(numberText, "%d", GetVariable(gMissionState, 0x1000cf));
+                    sprintf(numberText, "%d", GetVariable(gMissionState, VARIABLE_GRASSLAND_HIGH_SCORE));
                     CopyAsciiText(part, numberText);
                     dest = args->AppendText(dest, part);
                     break;
                 case 0xff2e:
-                    sprintf(numberText, "%d", GetVariable(gMissionState, 0x1000cd));
+                    sprintf(numberText, "%d", GetVariable(gMissionState, VARIABLE_MARINE_HIGH_SCORE));
                     CopyAsciiText(part, numberText);
                     dest = args->AppendText(dest, part);
                     break;

@@ -97,7 +97,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
     BindFgmList();
     if (loadParams->mUnk_0e == 0) {
         if (mMapId == MAP_CITY_O2) {
-            if (GetVariable(gMissionState, 0x100069) > 0) {
+            if (GetVariable(gMissionState, VARIABLE_CITY_O2_DARK) > 0) {
                 SetMapDarkTint(this, TRUE, 0, 0xffff);
             }
         }
@@ -110,7 +110,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
             case MAP_FACTORY_L:
             case MAP_FACTORY_O:
             case MAP_FACTORY_P:
-                if (GetVariable(gMissionState, 0x100072) > 0) {
+                if (GetVariable(gMissionState, VARIABLE_FACTORY_I_GRAY) > 0) {
                     SetMapGrayTint(this, TRUE, 0, 0xffff);
                 }
                 break;
@@ -121,14 +121,14 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
             case MAP_FACTORY_H:
             case MAP_FACTORY_M:
             case MAP_FACTORY_Q:
-                if (GetVariable(gMissionState, 0x100071) > 0) {
+                if (GetVariable(gMissionState, VARIABLE_FACTORY_B_GRAY) > 0) {
                     SetMapGrayTint(this, TRUE, 0, 0xffff);
                 }
                 break;
             case MAP_FACTORY_N:
             case MAP_FACTORY_V:
             case MAP_FACTORY_W:
-                if (GetVariable(gMissionState, 0x100079) > 0) {
+                if (GetVariable(gMissionState, VARIABLE_FACTORY_N_GRAY) > 0) {
                     SetMapGrayTint(this, TRUE, 0, 0xffff);
                 }
                 break;
@@ -194,13 +194,13 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
     // On two maps the background animations and the flows stay still once a mission variable is set.
     s32 isMap112Still = 0;
     if (mMapId == MAP_FACTORY_F) {
-        if (IsMapMissionVariableSet(0x100071)) {
+        if (IsMapMissionVariableSet(VARIABLE_FACTORY_B_GRAY)) {
             isMap112Still = 1;
         }
     }
     s32 isMap115Still = 0;
     if (mMapId == MAP_FACTORY_L) {
-        if (IsMapMissionVariableSet(0x100072)) {
+        if (IsMapMissionVariableSet(VARIABLE_FACTORY_I_GRAY)) {
             isMap115Still = 1;
         }
     }
@@ -257,23 +257,23 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
         }
     }
     if (mMapId == MAP_SHRINE_A) {
-        if (GetVariable(gMissionState, 0x10006e) > 0) {
+        if (GetVariable(gMissionState, VARIABLE_SHRINE_A_ANIM_STARTED) > 0) {
             StartMapAnimByIndex(this, 3);
         }
     } else if (mMapId == MAP_FACTORY_A) {
-        if (GetVariable(gMissionState, 0x10006f) > 0) {
+        if (GetVariable(gMissionState, VARIABLE_FACTORY_A_ANIM_STARTED) > 0) {
             StartMapAnimByIndex(this, 7);
         }
     } else if (mMapId == MAP_FACTORY_V) {
-        if (GetVariable(gMissionState, 0x100070) > 0) {
+        if (GetVariable(gMissionState, VARIABLE_FACTORY_V_ANIM_STARTED) > 0) {
             StartMapAnimByIndex(this, 3);
         }
     } else if (mMapId == MAP_ENEMYBASE_A) {
-        if (GetVariable(gMissionState, 0x100074) > 0) {
+        if (GetVariable(gMissionState, VARIABLE_ENEMYBASE_A_ANIM_STARTED) > 0) {
             StartMapAnimByIndex(this, 3);
         }
     } else if (mMapId == MAP_VOLCANO_K) {
-        if (GetVariable(gMissionState, 0x100075) > 0) {
+        if (GetVariable(gMissionState, VARIABLE_VOLCANO_K_ANIM_STARTED) > 0) {
             StartMapAnimByIndex(this, 5);
         }
     }
@@ -930,7 +930,7 @@ void SetMapCollEntryEnabled(Map *map, s32 entryIndex, BOOL enabled) {
 
 BOOL IsMapCollEntryEnabled(Map *map, s32 entryIndex) {
     s32 isEnabled;
-    if (gMissionState == NULL || GetVariable(gMissionState, 0x1000d6) != 1) {
+    if (gMissionState == NULL || GetVariable(gMissionState, VARIABLE_MAP_ICONS_HIDDEN) != 1) {
         if (map->mCollEntryEnabled != NULL) {
             isEnabled = map->mCollEntryEnabled[entryIndex];
         } else {
@@ -4654,7 +4654,7 @@ void ForceMapSpawns(MapMgr *mapMgr) {
 }
 
 BOOL AreMapsInSameGroup(MapMgr *mapMgr, s32 firstMapId, s32 secondMapId) {
-    if ((u32) (gMissionState->mMissionId - 0x101f) <= 7) {
+    if ((u32) (gMissionState->mMissionId - MISSION_ID_AFTER_ENDING) <= 7) {
         return TRUE;
     }
     return mapMgr->mMapParams[firstMapId].mMapGroup == mapMgr->mMapParams[secondMapId].mMapGroup;

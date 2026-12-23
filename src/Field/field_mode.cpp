@@ -938,7 +938,7 @@ FactoryBase *ModeField::UpdateMode() {
                         soundSeqId = missionSoundSeqId;
                     }
                 }
-                if (request.mMissionId != 0x1012) {
+                if (request.mMissionId != MISSION_ID_PROLOGUE3) {
                     SetBaseSoundSeq(soundSeqId, 0);
                 }
             }
@@ -1460,7 +1460,8 @@ s32 ModeField::StartTouchWhileIdle(s32 playerIndex, ScreenPoint *touchPos, TPTar
                     wazaKind = touchedCharacter->GetWazaKind();
                     // Some of the party's Pokemon ask a question or act on their own as soon as they are touched.
                     if (wazaKind > 32 && wazaKind < 36 && playerIndex == touchedCharacter->GetCharacterPartyIndex() &&
-                        (IsAllowedCharacter(touchedCharacter) != FALSE || GetVariable(gMissionState, 0x10007b) != 0) &&
+                        (IsAllowedCharacter(touchedCharacter) != FALSE ||
+                         GetVariable(gMissionState, VARIABLE_ALL_CHARACTERS_ALLOWED) != 0) &&
                         RequestCharacterMemberAsk(touchedCharacter) != 0) {
                         nextPressedCharacter = NULL;
                         nextActionObject = NULL;
@@ -1468,7 +1469,7 @@ s32 ModeField::StartTouchWhileIdle(s32 playerIndex, ScreenPoint *touchPos, TPTar
                         if (IsSoloWazaKind(touchedCharacter->GetWazaKind()) != FALSE &&
                             playerIndex == touchedCharacter->GetCharacterPartyIndex() &&
                             (IsAllowedCharacter(touchedCharacter) != FALSE ||
-                             GetVariable(gMissionState, 0x10007b) != 0) &&
+                             GetVariable(gMissionState, VARIABLE_ALL_CHARACTERS_ALLOWED) != 0) &&
                             StartCharacterSoloAction(touchedCharacter) != 0) {
                             nextPressedCharacter = NULL;
                             nextActionObject = NULL;
@@ -1648,7 +1649,8 @@ BOOL ModeField::UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
                     nextCharacter = NULL;
                     nextSelectedMember = NULL;
                     nextActionObject = NULL;
-                } else if (IsAllowedCharacter(heldCharacter) != FALSE || GetVariable(gMissionState, 0x10007b) != 0) {
+                } else if (IsAllowedCharacter(heldCharacter) != FALSE ||
+                           GetVariable(gMissionState, VARIABLE_ALL_CHARACTERS_ALLOWED) != 0) {
                     if (touchedCharacter == NULL) {
                         if (IsSoloWazaKind(heldCharacter->GetWazaKind()) != FALSE) {
                             nextActionObject = touchedCharacter;
@@ -1708,7 +1710,8 @@ BOOL ModeField::UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
                        heldCharacter->GetCharacterKind() == CHARACTER_KIND_NPC) {
                 result = FALSE;
             } else if (heldCharacter->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
-                if (IsAllowedCharacter(heldCharacter) == FALSE && GetVariable(gMissionState, 0x10007b) == 0) {
+                if (IsAllowedCharacter(heldCharacter) == FALSE &&
+                    GetVariable(gMissionState, VARIABLE_ALL_CHARACTERS_ALLOWED) == 0) {
                     result = FALSE;
                 } else {
                     wazaKind = heldCharacter->GetWazaKind();
@@ -2319,22 +2322,22 @@ s32 GetPokemonCountOverLimit(s32 playerIndex) {
 // Some maps are replaced by another map once a progress variable is set.
 s32 RemapMapId(s32 mapId) {
     if (mapId == MAP_VOLCANO_B) {
-        if (GetVariable(gMissionState, 0x100001) > 0) {
+        if (GetVariable(gMissionState, VARIABLE_VOLCANO_B_REPLACED) > 0) {
             return MAP_VOLCANO_N;
         }
     }
     if (mapId == MAP_ENEMYBASE_B) {
-        if (GetVariable(gMissionState, 0x100076) > 0) {
+        if (GetVariable(gMissionState, VARIABLE_ENEMYBASE_MAPS_REPLACED) > 0) {
             return MAP_ENEMYBASE_B2;
         }
     }
     if (mapId == MAP_ENEMYBASE_C) {
-        if (GetVariable(gMissionState, 0x100076) > 0) {
+        if (GetVariable(gMissionState, VARIABLE_ENEMYBASE_MAPS_REPLACED) > 0) {
             return MAP_ENEMYBASE_C2;
         }
     }
     if (mapId == MAP_ENEMYBASE_G) {
-        if (GetVariable(gMissionState, 0x100076) > 0) {
+        if (GetVariable(gMissionState, VARIABLE_ENEMYBASE_MAPS_REPLACED) > 0) {
             return MAP_ENEMYBASE_G2;
         }
     }
@@ -3661,7 +3664,7 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData) {
         fieldPlayer->mMap = CreateMissionMap(gMissionState);
         AddStatEntry(gPlayStats, 0x41000000, fieldPlayer->mMapSnatch->mParams->mStatIndex, 1);
     }
-    if (fieldPlayer->mModeField->mMissionState->mMissionId != 0x1012) {
+    if (fieldPlayer->mModeField->mMissionState->mMissionId != MISSION_ID_PROLOGUE3) {
         LoadMapSoundGroup(fieldPlayer->mMapSnatch);
     }
     MapSnatch *map = fieldPlayer->mMapSnatch;
@@ -6741,8 +6744,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     SetStat(gPlayStats, 0x11200019, captureCount);
                     break;
             }
-            SetVariable(gMissionState, 0x1000cb, score);
-            SetVariable(gMissionState, 0x1000cc, captureCount);
+            SetVariable(gMissionState, VARIABLE_COMPE_SCORE, score);
+            SetVariable(gMissionState, VARIABLE_COMPE_CAPTURE_COUNT, captureCount);
             if (fieldPlayer->mCompeScriptId != 0) {
                 gModeMgr->StartScriptThread(fieldPlayer->mPlayerIndex, fieldPlayer->mCompeScriptId, 0);
             }
@@ -6828,8 +6831,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     SetStat(gPlayStats, 0x11200019, choiceOrCaptureCount);
                     break;
             }
-            SetVariable(gMissionState, 0x1000cb, messageIdOrScore);
-            SetVariable(gMissionState, 0x1000cc, choiceOrCaptureCount);
+            SetVariable(gMissionState, VARIABLE_COMPE_SCORE, messageIdOrScore);
+            SetVariable(gMissionState, VARIABLE_COMPE_CAPTURE_COUNT, choiceOrCaptureCount);
             gModeMgr->StartScriptThread(fieldPlayer->mPlayerIndex, fieldPlayer->mCompeScriptId, 0);
             fieldPlayer->mCompeScriptId = 0;
             fieldPlayer->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[fieldPlayer->mPlayerIndex],
@@ -7196,15 +7199,15 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 AddStat(GetPlayStats(), 0x11000013, 1);
                 SetVariable(gMissionState, 0x1000d7, 0);
                 missionState = GetMissionState();
-                if (GetVariable(missionState, 0x10006a) == 0) {
-                    SetVariable(missionState, 0x10006a, 1);
+                if (GetVariable(missionState, VARIABLE_ENDING_STATE) == 0) {
+                    SetVariable(missionState, VARIABLE_ENDING_STATE, 1);
                 }
                 fieldPlayer->mSaveCommonData = new CommonData;
                 fieldPlayer->mSaveData = new SaveData;
                 BuildCommonData(gGameData, fieldPlayer->mSaveCommonData);
                 BuildSaveData(gGameData, fieldPlayer->mSaveData);
                 ResetPendingCount(gGameData);
-                fieldPlayer->mSaveDataView->ResetForNextMission(0x101f);
+                fieldPlayer->mSaveDataView->ResetForNextMission(MISSION_ID_AFTER_ENDING);
                 ApplySaveData(gGameData, fieldPlayer->mSaveData);
                 delete fieldPlayer->mSaveCommonData;
                 fieldPlayer->mSaveCommonData = NULL;
@@ -7278,14 +7281,14 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 unlockedDelivery = 0;
                 if (GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mMissionRecords[58].mStatus ==
                         MISSION_STATUS_COMPLETED &&
-                    HasDeliveryUnlockBit(gGameData, 0x103b) == FALSE) {
-                    UnlockDeliveryMission(gGameData, 0x103b);
+                    HasDeliveryUnlockBit(gGameData, MISSION_ID_RESCUE_CELEBI) == FALSE) {
+                    UnlockDeliveryMission(gGameData, MISSION_ID_RESCUE_CELEBI);
                     unlockedDelivery = 1;
                 }
                 if (GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mMissionRecords[59].mStatus ==
                         MISSION_STATUS_COMPLETED &&
-                    HasDeliveryUnlockBit(gGameData, 0x103c) == FALSE) {
-                    UnlockDeliveryMission(gGameData, 0x103c);
+                    HasDeliveryUnlockBit(gGameData, MISSION_ID_FIND_MEW_THE_MIRAGE) == FALSE) {
+                    UnlockDeliveryMission(gGameData, MISSION_ID_FIND_MEW_THE_MIRAGE);
                     unlockedDelivery = 1;
                 }
                 if (unlockedDelivery == 0) {
@@ -8702,13 +8705,13 @@ BOOL FieldPlayer::UpdateSoloAction() {
             SetMapDarkTint(mMapSnatch, FALSE, 0, 0xffff);
             s32 mapId = mMapSnatch->mMapId;
             if (mapId == MAP_CAVE_G) {
-                SetVariable(gMissionState, 0x100006, 0);
+                SetVariable(gMissionState, VARIABLE_CAVE_G_DARK, 0);
             } else if (mapId == MAP_CAVE2_F) {
-                SetVariable(gMissionState, 0x100007, 0);
+                SetVariable(gMissionState, VARIABLE_CAVE2_F_DARK, 0);
             } else if (mapId == MAP_ENEMYBASE_F) {
-                SetVariable(gMissionState, 0x100009, 0);
+                SetVariable(gMissionState, VARIABLE_ENEMYBASE_F_DARK, 0);
             } else if (mapId == MAP_CITY_O2) {
-                SetVariable(gMissionState, 0x100069, 0);
+                SetVariable(gMissionState, VARIABLE_CITY_O2_DARK, 0);
             }
             mStep = 2;
         } else if (mStep == 2) {

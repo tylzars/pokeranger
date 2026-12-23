@@ -3399,7 +3399,7 @@ void MenuMiniMapNormal::PrintSummary() {
     SetTextFont(&mTextPrinter, secondHolder->mFont);
     secondTextIndex = mapParams->mSecondTextIndex;
     // One of these texts is swapped for another once a mission variable is set.
-    if ((secondTextIndex & 0xffff) == 13 && GetVariable(gMissionState, 0x100001) == 1) {
+    if ((secondTextIndex & 0xffff) == 13 && GetVariable(gMissionState, VARIABLE_VOLCANO_B_REPLACED) == 1) {
         secondTextIndex = 14;
     }
     secondText = GetKindText(gMessageTextMgr, 6, secondTextIndex);
@@ -4427,7 +4427,7 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
     if (menu->mParams.mPokeIconOnly != 0) {
         enabledKind = MENU_ICON_KIND_POKE;
     }
-    if (GetVariable(gMissionState, 0x10006a) != 2) {
+    if (GetVariable(gMissionState, VARIABLE_ENDING_STATE) != 2) {
         if (gModeMgr->IsMenuSaveEnabled() == FALSE) {
             gameData = gGameData;
             if (FindFlaggedMissionByStatus(gameData->mPlayerRecords + gameData->mPlayerRecordIndices[0]) ==
@@ -5390,7 +5390,7 @@ s32 MenuMission::UpdateScreen() {
 }
 
 void MenuMission::SetMissionId(s32 scrollDirection) {
-    mMissionId = GetVariable(gMissionState, 0x1000d1);
+    mMissionId = GetVariable(gMissionState, VARIABLE_MENU_MISSION_ID);
     if (mMissionId == 0) {
         mMissionId = MISSION_ID_NONE;
     }

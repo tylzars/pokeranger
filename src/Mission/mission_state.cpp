@@ -57,50 +57,50 @@ MissionState::MissionState(MissionRequest *request, SaveData *save) {
     // Some missions report another mission's number to the script.
     u32 variableMissionId = request->mMissionId;
     switch (request->mMissionId) {
-        case 0x1027:
-            variableMissionId = 0x1011;
+        case MISSION_ID_RETIRE_M_001:
+            variableMissionId = MISSION_ID_PROLOGUE2;
             break;
-        case 0x1028:
-            variableMissionId = 0x1013;
+        case MISSION_ID_RETIRE_M_003:
+            variableMissionId = MISSION_ID_AFTER_MISSION_001;
             break;
-        case 0x1029:
-            variableMissionId = 0x1014;
+        case MISSION_ID_RETIRE_M_004:
+            variableMissionId = MISSION_ID_AFTER_MISSION_003;
             break;
-        case 0x102a:
-            variableMissionId = 0x1015;
+        case MISSION_ID_RETIRE_M_005:
+            variableMissionId = MISSION_ID_AFTER_MISSION_004;
             break;
-        case 0x102b:
-            variableMissionId = 0x1016;
+        case MISSION_ID_RETIRE_M_006:
+            variableMissionId = MISSION_ID_AFTER_MISSION_005;
             break;
-        case 0x102c:
-            variableMissionId = 0x1017;
+        case MISSION_ID_RETIRE_M_007:
+            variableMissionId = MISSION_ID_AFTER_MISSION_006;
             break;
-        case 0x102d:
-            variableMissionId = 0x1018;
+        case MISSION_ID_RETIRE_M_008:
+            variableMissionId = MISSION_ID_AFTER_MISSION_007;
             break;
-        case 0x102e:
-            variableMissionId = 0x1019;
+        case MISSION_ID_RETIRE_M_EX1A:
+            variableMissionId = MISSION_ID_AFTER_MISSION_008;
             break;
-        case 0x102f:
-            variableMissionId = 0x101a;
+        case MISSION_ID_RETIRE_M_EX1B:
+            variableMissionId = MISSION_ID_AFTER_MISSION_EX1;
             break;
-        case 0x1030:
-            variableMissionId = 0x101a;
+        case MISSION_ID_RETIRE_M_009:
+            variableMissionId = MISSION_ID_AFTER_MISSION_EX1;
             break;
-        case 0x1031:
-            variableMissionId = 0x101b;
+        case MISSION_ID_RETIRE_M_010:
+            variableMissionId = MISSION_ID_AFTER_MISSION_009;
             break;
-        case 0x1032:
-            variableMissionId = 0x101c;
+        case MISSION_ID_RETIRE_M_011:
+            variableMissionId = MISSION_ID_AFTER_MISSION_010;
             break;
-        case 0x1033:
-            variableMissionId = 0x101d;
+        case MISSION_ID_RETIRE_M_012:
+            variableMissionId = MISSION_ID_AFTER_MISSION_011;
             break;
-        case 0x1034:
-            variableMissionId = 0x101e;
+        case MISSION_ID_RETIRE_M_013:
+            variableMissionId = MISSION_ID_AFTER_MISSION_012;
             break;
     }
-    SetVariable(this, 0x1000d5, variableMissionId);
+    SetVariable(this, VARIABLE_SCRIPT_MISSION_ID, variableMissionId);
 }
 
 MissionState::~MissionState() {

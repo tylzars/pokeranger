@@ -1468,7 +1468,7 @@ MapSpecialZero1::MapSpecialZero1(Map *map) : MapSpecial(map) {
 }
 
 static inline BOOL ShouldSpawnZero1Yakumono() {
-    return GetVariable(gMissionState, 0x100002) > 0;
+    return GetVariable(gMissionState, VARIABLE_BGMOGU_PUKA_SHOWN) > 0;
 }
 
 Character *MapSpecialZero1::FindOrSpawnYakumono() {

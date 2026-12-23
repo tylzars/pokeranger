@@ -202,7 +202,7 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
     if (mCurrentState == NULL) {
         if (IsRengerNetUnlocked(gGameData) == FALSE) {
             mCurrentState = new RengerNet();
-            UnlockDeliveryMission(gGameData, 0x103a);
+            UnlockDeliveryMission(gGameData, MISSION_ID_GAIN_DEOXYS_TRUST);
             SetRengerNetUnlocked(gGameData, TRUE);
             GameData *game = gGameData;
             GameData *buffer = mSaveBuffer;

@@ -210,7 +210,7 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
     AddMessageWindow(gMessageWindowMgr, this, FALSE);
     missionState = gMissionState;
     if (missionState != NULL) {
-        SetVariable(missionState, 0x001000d4, RandomBelow(&gMapMgr->mRandom, 12));
+        SetVariable(missionState, VARIABLE_MESSAGE_RANDOM, RandomBelow(&gMapMgr->mRandom, 12));
     }
     mCol = params->mCol;
     mRow = params->mRow;
