@@ -94,7 +94,7 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
     VBlankIntrWait();
     u32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
     n = (t[a] * (d * (2 << GetHighestBit(c - 1)))) >> 2;
-    InitAndOpenFile(&g, (const char *) b);
+    InitAndOpenFile(&g, b);
     p = AllocBlock(((GetFileDataSize(&g) >> 2) + 1) << 2);
     ReadFileData(&g, p, 0);
     DC_FlushRange(p, GetFileDataSize(&g));
@@ -104,7 +104,7 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
     ::operator delete(p);
     if (e != 0) {
         CompressibleFile h;
-        InitAndOpenFile(&h, (const char *) e);
+        InitAndOpenFile(&h, e);
         p = AllocBlock(((GetFileDataSize(&h) >> 2) + 1) << 2);
         ReadFileData(&h, p, 0);
         DC_FlushRange(p, GetFileDataSize(&h));
@@ -198,10 +198,10 @@ ModeTravel::ModeTravel()
     } else {
         mUnk_0bc.LoadDataFile("/travel/heroine.dat");
     }
-    SetObjDesc(&mUnk_0bc, (s32) mUnk_0bc.FindDesc((u8 *) "standObjDesc"), 8, 1);
+    SetObjDesc(&mUnk_0bc, (s32) mUnk_0bc.FindDesc("standObjDesc"), 8, 1);
     SetObjParked(&mUnk_0bc, 1);
     mUnk_10c.LoadDataFile("/travel/spark.dat");
-    SetObjDesc(&mUnk_10c, (s32) mUnk_10c.FindDesc((u8 *) "standObjDesc"), 2, 1);
+    SetObjDesc(&mUnk_10c, (s32) mUnk_10c.FindDesc("standObjDesc"), 2, 1);
     SetObjParked(&mUnk_10c, 1);
     reg_G3_SWAP_BUFFERS = 2;
     G3X_SetClearColor(0, 31, 0x7fff, 63, 0);

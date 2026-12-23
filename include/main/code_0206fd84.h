@@ -1956,7 +1956,7 @@ int IsSubScreenFadeDone(void *fade);
 void func_0208cc78(MenuBase *a, int b);
 void operator delete(void *a);
 void DeactivateBgHandle(BgHandle &handle);
-void SetObjAnim(void *self, int anim);
+void SetObjAnim(Obj *obj, int anim);
 
 #include "main/code_0202ad04.h"
 #include "main/code_020621d8.h"

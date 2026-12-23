@@ -22,7 +22,7 @@ static inline void InitBlockHeap(BlockHeap *heap, u32 size) {
 }
 
 ObjCharsVramMgr *InitObjCharsVramMgr(ObjCharsVramMgr *mgr, u32 vramSize) {
-    *(s32 *) &mgr->mVramHeap.mStart = 0;
+    mgr->mVramHeap.mStart = 0;
     mgr->mVramHeap.mEnd = 0;
     mgr->mVramHeap.mHead = NULL;
     mgr->mVramHeap.mTail = NULL;

@@ -1856,9 +1856,9 @@ void UnkStruct_02007bc4::SetupRide(s32 rideKind, s32 loadFile) {
                 func_02005420(mUnk_760, mUnk_6e0, d, gPlayerObjDescNames, 31, mUnk_76c, 1);
                 SetVec(&v, 0x10000, 0x10000, 0x1000);
                 Billboard *q = mUnk_6e0;
-                q->mUnk_70 = v.x;
-                q->mUnk_74 = v.y;
-                q->mUnk_78 = v.z;
+                q->mUnk_70.x = v.x;
+                q->mUnk_70.y = v.y;
+                q->mUnk_70.z = v.z;
                 SetZSortPolygonAttr(mUnk_6e0, 0, 0, 3, 21, 30, 0);
                 Billboard *p = mUnk_6e0;
                 ResetBillboardAnimator(&mUnk_6b8);
@@ -1891,9 +1891,9 @@ void UnkStruct_02007bc4::CreatePoseKoBillboard() {
             func_02005450(mUnk_6e0, mUnk_574, 31, 1);
             SetVec(&v, 0x10000, 0x10000, 0x1000);
             Billboard *q = mUnk_6e0;
-            q->mUnk_70 = v.x;
-            q->mUnk_74 = v.y;
-            q->mUnk_78 = v.z;
+            q->mUnk_70.x = v.x;
+            q->mUnk_70.y = v.y;
+            q->mUnk_70.z = v.z;
             SetZSortPolygonAttr(mUnk_6e0, 0, 0, 3, 21, 30, 0);
             Billboard *p = mUnk_6e0;
             ResetBillboardAnimator(&mUnk_6b8);

@@ -68,7 +68,7 @@ s32 func_020054e0(CachedDataFileRef *a, const void *b, const Unk020054e0B *c, s3
         }
         if (a != 0) {
             for (i = 0; i < d; i++) {
-                e[i] = (Unk02007048B *) FindDataFileRefEntry((Unk02064420 *) a, c[i].mUnk_04);
+                e[i] = (Unk02007048B *) FindDataFileRefEntry(a, c[i].mUnk_04);
             }
             return 1;
         }

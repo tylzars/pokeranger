@@ -4,7 +4,7 @@
 #pragma thumb off
 
 Bg **GetBgListHead(Bg *background) {
-    return (Bg **) ((u8 *) gBgMgr + 4);
+    return &gBgMgr->mUnk_04;
 }
 
 void AddBgToList(Bg *background, Bg **head) {

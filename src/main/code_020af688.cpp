@@ -134,9 +134,9 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
     }
     mUnk_3dc = 0x3244;
     SetVec(&v, 0x10000, 0x10000, 0x1000);
-    mUnk_70 = v.x;
-    mUnk_74 = v.y;
-    mUnk_78 = v.z;
+    mUnk_70.x = v.x;
+    mUnk_70.y = v.y;
+    mUnk_70.z = v.z;
     func_02002474(&b->mUnk_04);
     mUnk_390 = b->mUnk_04.x;
     mUnk_394 = b->mUnk_04.y;

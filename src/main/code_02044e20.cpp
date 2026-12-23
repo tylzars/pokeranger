@@ -4,7 +4,7 @@
 #pragma thumb on
 
 void SampleTrail(SegmentChain *chain, s32 *distance, Vec3 *outPosition, s32 *outOctant) {
-    s32 behind = *distance - *(s32 *) ((u8 *) chain + 0x60);
+    s32 behind = *distance - chain->mHeadDistance;
     s32 index = behind >> 11;
     s32 fraction = behind & 0x7ff;
     Vec3 *newer = GetTrailPoint(chain, index);

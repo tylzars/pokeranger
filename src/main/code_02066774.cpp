@@ -89,11 +89,11 @@ void func_02066aa8(EffectBase *a, char *b) {
 }
 
 Unk02007048B *func_02066a98(EffectBase *a, char *b) {
-    return (Unk02007048B *) FindDataFileRefEntry((Unk02064420 *) a->mUnk_2b0, b);
+    return (Unk02007048B *) FindDataFileRefEntry(a->mUnk_2b0, b);
 }
 
 Unk02007048B *func_02066a88(EffectBase *a, s32 b) {
-    return (Unk02007048B *) func_02064400((Unk02064420 *) a->mUnk_2b0, b);
+    return (Unk02007048B *) func_02064400(a->mUnk_2b0, b);
 }
 
 void func_02066a68(EffectBase *a) {

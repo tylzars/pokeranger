@@ -356,9 +356,9 @@ void func_02093a2c(Yakumono *a) {
                         e = (d << 12) / 100;
                     }
                     SetVec(&f, e << 4, e << 4, 0x1000);
-                    p->mUnk_70 = f.x;
-                    p->mUnk_74 = f.y;
-                    p->mUnk_78 = f.z;
+                    p->mUnk_70.x = f.x;
+                    p->mUnk_70.y = f.y;
+                    p->mUnk_70.z = f.z;
                     Vec3 w = *a->vfunc_08();
                     w.x += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x7fff) - 0x3fff;
                     w.z += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x7fff) - 0x3fff;

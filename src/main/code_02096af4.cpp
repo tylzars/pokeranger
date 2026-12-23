@@ -38,7 +38,7 @@ static inline s32 func_02097160_inline(CompressibleFile *f) {
 
 KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
     LoadDataFile("obj_next_msg.dat");
-    mUnk_50 = (s32) FindDesc((u8 *) "standObjDesc");
+    mUnk_50 = (s32) FindDesc("standObjDesc");
     func_02097aa8(this, 1);
     Vec3 v;
     SetVec(&v, 0x100, 0x100, 0x800);
@@ -595,7 +595,7 @@ ObjOpenWin::ObjOpenWin() : ObjBase(0, 0) {
     mUnk_64.x = mUnk_64.y;
     mUnk_84 = 0;
     LoadDataFile("window/msg_anime.dat");
-    mUnk_50 = (s32) FindDesc((u8 *) "standObjDesc");
+    mUnk_50 = (s32) FindDesc("standObjDesc");
 }
 
 ObjOpenWin::~ObjOpenWin() {

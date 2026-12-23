@@ -9,4 +9,4 @@ void SetObjPositionVec(Obj *obj, Vec3 *pos);
 void SetObjReverseParts(Obj *obj, s32 reverse);
 void SetObjAnimPaused(Obj *obj, s32 paused);
 s32 GetObjX(void *self);
-void SetObjPosition(void *self, int posX, int posY);
+void SetObjPosition(Obj *obj, int posX, int posY);

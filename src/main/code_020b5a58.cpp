@@ -51,7 +51,7 @@ TextureVramMgr::TextureVramMgr() {
     }
     mFreeNodeHeap.mStart = 0;
     mFreeNodeHeap.mEnd = TEXTURE_VRAM_REF_COUNT;
-    p = (HeapBlock *) ((u8 *) this + 0x14);
+    p = mUnk_0014;
     for (i = 0; i < TEXTURE_VRAM_REF_COUNT; i++) {
         AllocHeapBlockFromStart(&mFreeNodeHeap, p, 1, 1);
         p++;

@@ -211,9 +211,9 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     }
     Vec3 v;
     SetVec(&v, k << 4, k << 4, 0x1000);
-    mUnk_70 = v.x;
-    mUnk_74 = v.y;
-    Billboard::mUnk_78 = v.z;
+    mUnk_70.x = v.x;
+    mUnk_70.y = v.y;
+    Billboard::mUnk_70.z = v.z;
     Vec3 w = b->mUnk_04;
     func_02002474(&w);
     mUnk_390 = w.x;

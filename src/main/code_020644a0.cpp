@@ -18,7 +18,7 @@ void RemoveUnusedDataFiles(DataFileCache *cache) {
                 node->mNext->mPrev = node->mPrev;
             }
             if (node != NULL) {
-                DestroyDataFile((Unk020646a0 *) node);
+                DestroyDataFile(node);
                 ::operator delete(node);
             }
         }

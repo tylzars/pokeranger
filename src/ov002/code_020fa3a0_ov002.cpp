@@ -10685,16 +10685,16 @@ void UnkStruct_020fae10::func_ov002_020faa4c() {
         mUnk_28->mUnk_4c.x = 0x1000;
         mUnk_28->mUnk_4c.y = -0x1000;
         p = mUnk_28;
-        p->mUnk_70 = 0x1000;
-        p->mUnk_74 = c;
-        p->mUnk_78 = 0x1000;
+        p->mUnk_70.x = 0x1000;
+        p->mUnk_70.y = c;
+        p->mUnk_70.z = 0x1000;
         mUnk_28->mUnk_84 &= ~1;
         mUnk_2c->mUnk_4c.x = 0x1000;
         mUnk_2c->mUnk_4c.y = -0x1000;
         p = mUnk_2c;
-        p->mUnk_70 = 0x1000;
-        p->mUnk_74 = -c;
-        p->mUnk_78 = 0x1000;
+        p->mUnk_70.x = 0x1000;
+        p->mUnk_70.y = -c;
+        p->mUnk_70.z = 0x1000;
         mUnk_2c->mUnk_84 &= ~1;
     }
     if (mUnk_9c >= 138 && mUnk_9c <= 153) {

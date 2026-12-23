@@ -83,8 +83,8 @@ void func_02066480(s32 a, s32 b) {
             r = &reg_G2S_DB_BG3X;
             break;
     }
-    v = ((Unk020c1404 *) data_020f44cc)[a];
-    x = v.mUnk_00[0] * -128 + v.mUnk_00[1] * -96 + (((s32 *) data_020f44cc->mUnk_40.mUnk_00)[a] << 12);
+    v = data_020f44cc->mUnk_00.mUnk_00[a];
+    x = v.mUnk_00[0] * -128 + v.mUnk_00[1] * -96 + (data_020f44cc->mUnk_40.mUnk_00[a] << 12);
     *r = (x >> 4) + (b << 7);
 }
 

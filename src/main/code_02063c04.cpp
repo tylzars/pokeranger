@@ -107,8 +107,8 @@ static inline s32 func_02063c70_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-u8 *func_02064400(Unk02064420 *a, u32 b) {
-    Unk02064694 *p = a->mFile;
+u8 *func_02064400(CachedDataFileRef *a, u32 b) {
+    CachedDataFile *p = a->mFile;
     GetDataFileCache();
     if (p != 0) {
         return GetDataEntryByIndex(p, b);
@@ -213,13 +213,13 @@ void UnkStruct_02063c04::func_02063fbc() {
                 }
             }
             s32 e = mUnk_5b0 << 4;
-            mUnk_00c.mUnk_70 = e;
-            mUnk_00c.mUnk_74 = e;
-            mUnk_00c.mUnk_78 = 0x1000;
+            mUnk_00c.mUnk_70.x = e;
+            mUnk_00c.mUnk_70.y = e;
+            mUnk_00c.mUnk_70.z = 0x1000;
             s32 g = mUnk_5b0 << 4;
-            mUnk_2bc.mUnk_70 = g;
-            mUnk_2bc.mUnk_74 = g;
-            mUnk_2bc.mUnk_78 = 0x1000;
+            mUnk_2bc.mUnk_70.x = g;
+            mUnk_2bc.mUnk_70.y = g;
+            mUnk_2bc.mUnk_70.z = 0x1000;
             if (mUnk_5d1 == 0 && mUnk_5b4 == 0x1e000 && mUnk_5b0 == 0x1000) {
                 if (data_020dde0c[mUnk_5d4].mUnk_0c != 0) {
                     mUnk_5d8.func_v2(data_020dde0c[mUnk_5d4].mUnk_0c);

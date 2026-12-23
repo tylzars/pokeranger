@@ -167,7 +167,7 @@ static inline s32 func_020b0ce0_inline(const Unk02000b88B *a) {
 HSN::InitializeStd::InitializeStd(Unk02000b88B *a) : Initialize(a) {
     func_020b0c68();
     if (a->mUnk_0c != 0) {
-        LoadFileSystemTable((FileSystemTable *) mUnk_40);
+        LoadFileSystemTable(mUnk_40);
     }
     if (a->mUnk_08 != -1) {
         SetDefaultFsDma(func_020b0ce0_inline(a));

@@ -172,9 +172,9 @@ void StartCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number, UnkStruct_
     }
     SetBillboardDataAndRestart(&number->mOkBillboard, mgr->mOkData);
     number->mOkBillboard.mUnk_80 = -0x8000;
-    number->mOkBillboard.mUnk_70 = -0x1000;
-    number->mOkBillboard.mUnk_74 = 0x1000;
-    number->mOkBillboard.mUnk_78 = 0x1000;
+    number->mOkBillboard.mUnk_70.x = -0x1000;
+    number->mOkBillboard.mUnk_70.y = 0x1000;
+    number->mOkBillboard.mUnk_70.z = 0x1000;
     SetBillboardDataAndRestart(&number->mMark, mgr->mMarkData);
     number->mMark.mUnk_80 = -0x8000;
     number->mShowTimer = frames;
@@ -271,9 +271,9 @@ void AdvanceCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, s32 last
             AdvanceBillboardAnim(billboard);
         }
         number->mDigits[i].mUnk_80 = -0x8000;
-        number->mDigits[i].mUnk_70 = -scale;
-        number->mDigits[i].mUnk_74 = scale;
-        number->mDigits[i].mUnk_78 = 0x1000;
+        number->mDigits[i].mUnk_70.x = -scale;
+        number->mDigits[i].mUnk_70.y = scale;
+        number->mDigits[i].mUnk_70.z = 0x1000;
     }
 }
 
@@ -333,9 +333,9 @@ void AdvanceCaptureOk(CaptureNumberMgr *mgr, CaptureNumber *number) {
     pos.z = posZ;
     SetBillboardPosition(&number->mOkBillboard, &pos);
     scale = AdvanceOkScale(mgr, number);
-    number->mOkBillboard.mUnk_70 = -scale;
-    number->mOkBillboard.mUnk_74 = scale;
-    number->mOkBillboard.mUnk_78 = 0x1000;
+    number->mOkBillboard.mUnk_70.x = -scale;
+    number->mOkBillboard.mUnk_70.y = scale;
+    number->mOkBillboard.mUnk_70.z = 0x1000;
     if (number->mShowTimer != 0) {
         number->mShowTimer = number->mShowTimer - 1;
     } else {
@@ -504,9 +504,9 @@ void StartNumberBounce(CaptureNumberMgr *mgr, CaptureNumber *number) {
 void SetCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number, u16 color) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        SetBillboardColor((Unk02006fc8 *) &number->mDigits[i], color);
+        SetBillboardColor(&number->mDigits[i], color);
     }
-    SetBillboardColor((Unk02006fc8 *) &number->mMark, color);
+    SetBillboardColor(&number->mMark, color);
 }
 
 void ResetCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {

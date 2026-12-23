@@ -28,7 +28,7 @@ inline void *ScriptControlRandomWalk::operator new(unsigned long a) {
 
 inline ScriptControlRandomWalk::ScriptControlRandomWalk(Unk020067acB *a)
     : ControlWalk(a, CONTROL_WALK_ARRIVE_DISTANCE) {
-    *((u8 *) this + 0x5c) = 1;
+    mUnk_5c = 1;
     mUnk_50 = 1;
 }
 
@@ -36,7 +36,7 @@ inline ControlWalk::ControlWalk(Unk020067acB *a, s32 b) : ControlMove(a, b) {}
 
 Control *func_020027b8(void *a, s32 b) {
     ScriptControlRandomWalk *q;
-    Unk0200298c c;
+    Unk020067acB c;
     if (b == CHARACTER_SCRIPT_WAIT) {
         return new (data_020f1884) ScriptControlWait;
     } else if (b == CHARACTER_SCRIPT_RANDOM_DIR) {
@@ -44,7 +44,7 @@ Control *func_020027b8(void *a, s32 b) {
     } else if (b == CHARACTER_SCRIPT_LOOK_PLAYER) {
         return new (data_020f1884) ScriptControlLookPlayer;
     } else if (b == CHARACTER_SCRIPT_RANDOM_WALK) {
-        q = new ScriptControlRandomWalk((ClearVec3Words(&c), (Unk020067acB *) &c));
+        q = new ScriptControlRandomWalk((ClearVec3Words(&c), &c));
         return q;
     }
     return 0;

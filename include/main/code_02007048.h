@@ -43,9 +43,7 @@ struct Billboard : public ZSort {
     /* 0x064 */ u32 mUnk_64;
     /* 0x068 */ u32 mUnk_68;
     /* 0x06c */ u32 mUnk_6c;
-    /* 0x070 */ s32 mUnk_70;
-    /* 0x074 */ s32 mUnk_74;
-    /* 0x078 */ s32 mUnk_78;
+    /* 0x070 */ Vec3 mUnk_70;
     /* 0x07c */ s16 mUnk_7c;
     /* 0x07e */ s16 mUnk_7e;
     /* 0x080 */ s16 mUnk_80;
@@ -55,8 +53,7 @@ struct Billboard : public ZSort {
     /* 0x087 */ u8 mUnk_87;
     /* 0x088 */ u16 mUnk_88;
     /* 0x08a */ u8 pad_08a[0x2];
-    /* 0x08c */ Unk02007558 mUnk_8c;
-    /* 0x0a0 */ u8 pad_0a0[0x200];
+    /* 0x08c */ PaletteBlendBuffer mUnk_8c;
     /* 0x2a0 */ AnimPlayer mUnk_2a0;
 };
 

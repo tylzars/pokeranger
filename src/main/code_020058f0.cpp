@@ -85,9 +85,9 @@ Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(
     mUnk_3a8 = mUnk_3ac = mUnk_3b0 = 0;
     mUnk_3b4.x = mUnk_3b4.y = mUnk_3b4.z = 0;
     mUnk_3c0 = mUnk_3c4 = mUnk_3c8 = 0;
-    mUnk_70 = 0x1000;
-    mUnk_74 = 0x1000;
-    mUnk_78 = 0x1000;
+    mUnk_70.x = 0x1000;
+    mUnk_70.y = 0x1000;
+    mUnk_70.z = 0x1000;
     mUnk_418 = 0x1c00;
     ClearPaletteAnim();
 }

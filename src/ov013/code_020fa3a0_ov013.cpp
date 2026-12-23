@@ -421,13 +421,13 @@ void CommuCharCtrl::CommuChar::func_ov013_02106b24(s32 b, s32 c, s32 d) {
 
 void CommuCharCtrl::CommuChar::func_ov013_02106b00(s32 a) {
     if (a != 0) {
-        mUnk_70 = -0x1000;
-        mUnk_74 = 0x1000;
-        mUnk_78 = 0x1000;
+        mUnk_70.x = -0x1000;
+        mUnk_70.y = 0x1000;
+        mUnk_70.z = 0x1000;
     } else {
-        mUnk_70 = 0x1000;
-        mUnk_74 = 0x1000;
-        mUnk_78 = 0x1000;
+        mUnk_70.x = 0x1000;
+        mUnk_70.y = 0x1000;
+        mUnk_70.z = 0x1000;
     }
 }
 
@@ -997,9 +997,9 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105b1c() {
         mUnk_2d8 += q;
         mUnk_2e4--;
         s32 t = mUnk_2d8;
-        mUnk_70 = mUnk_2d4;
-        mUnk_74 = t;
-        mUnk_78 = 0x1000;
+        mUnk_70.x = mUnk_2d4;
+        mUnk_70.y = t;
+        mUnk_70.z = 0x1000;
     }
     if (mUnk_2f0 != 0) {
         mUnk_2e8 += (mUnk_2ec - mUnk_2e8) / mUnk_2f0;
@@ -1049,9 +1049,9 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105a24(s32 a, s32 b, s32 c) {
         mUnk_2d4 = a;
         mUnk_2d8 = b;
         s32 d = mUnk_2d8;
-        mUnk_70 = mUnk_2d4;
-        mUnk_74 = d;
-        mUnk_78 = 0x1000;
+        mUnk_70.x = mUnk_2d4;
+        mUnk_70.y = d;
+        mUnk_70.z = 0x1000;
     }
 }
 

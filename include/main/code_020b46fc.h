@@ -6,15 +6,11 @@
 #define MIC_STATE_READY 2
 #define MIC_BUFFER_SIZE 0x100
 
-struct FileSystemTable {
-    /* 00 */ u32 mBuffer;
-};
-
 class FileSystem {
 public:
     FileSystem(u32 b, ...);
 
-    /* 00 */ u32 mUnk_00;
+    /* 00 */ u32 mBuffer;
 };
 
 // Powers the microphone amplifier and reads single samples once it has warmed up.
@@ -48,7 +44,7 @@ s32 _ll_udiv(u64 a, u64 b);
 u64 _ll_mul(u64 a, u64 b);
 }
 
-u32 LoadFileSystemTable(FileSystemTable *table);
+u32 LoadFileSystemTable(FileSystem *table);
 u32 FileSystemAllocFromIndexedHeap(u32 size, u32 heapIndex);
 BOOL PollMicReady(Microphone *mic);
 u32 SampleMicrophone(Microphone *mic);

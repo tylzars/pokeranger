@@ -11,4 +11,9 @@ struct Unk02007558 : TextureVram {
 };
 
 void ReleaseTextureVram(TextureVram *handle);
-void ResetPaletteBlend(void *self);
+struct PaletteBlendBuffer : Unk02007558 {
+    /* 0x12 */ u8 pad_12[0x2];
+    /* 0x14 */ u16 mColors[0x100];
+};
+
+void ResetPaletteBlend(Unk02007558 *blend);

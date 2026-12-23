@@ -4,8 +4,8 @@
 
 #pragma thumb on
 
-u8 *FindDataFileRefEntry(Unk02064420 *ref, const char *name) {
-    Unk02064694 *file = ref->mFile;
+u8 *FindDataFileRefEntry(CachedDataFileRef *ref, const char *name) {
+    CachedDataFile *file = ref->mFile;
     GetDataFileCache();
     if (file != NULL) {
         return FindDataEntryByName(file, name);

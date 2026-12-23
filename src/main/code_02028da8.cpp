@@ -84,9 +84,9 @@ void BillboardRef::SetRefAngle(s16 angle) {
 void BillboardRef::SetRefScale(s32 scaleX, s32 scaleY, s32 scaleZ) {
     Billboard *billboard = mBillboard;
     if (billboard != NULL) {
-        billboard->mUnk_70 = scaleX;
-        billboard->mUnk_74 = scaleY;
-        billboard->mUnk_78 = scaleZ;
+        billboard->mUnk_70.x = scaleX;
+        billboard->mUnk_70.y = scaleY;
+        billboard->mUnk_70.z = scaleZ;
     }
 }
 

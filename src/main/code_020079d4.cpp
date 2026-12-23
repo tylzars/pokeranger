@@ -53,7 +53,7 @@ void DrawMapCharacterShadows(Unk02003260G *list) {
 }
 
 Unk02007048B **Player::func_020023fc() {
-    return (Unk02007048B **) &mUnk_574;
+    return mUnk_574;
 }
 
 void Player::func_02002458(s32 a, s32 b, s32 c) {

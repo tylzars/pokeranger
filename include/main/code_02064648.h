@@ -14,4 +14,4 @@ public:
     /* 04 */ u32 mFlags;
 };
 
-u8 *GetDataEntryByIndex(Unk02064694 *file, u32 index);
+u8 *GetDataEntryByIndex(CachedDataFile *file, u32 index);

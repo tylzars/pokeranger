@@ -116,14 +116,14 @@ u32 FileSystemAllocFromIndexedHeap(u32 size, u32 heapIndex) {
 }
 
 FileSystem::FileSystem(u32 b, ...) {
-    mUnk_00 = 0;
+    mBuffer = 0;
     gFileSystem = this;
     if (IsAvailable() == 0) {
         FS_Init(b);
     }
 }
 
-u32 LoadFileSystemTable(FileSystemTable *table) {
+u32 LoadFileSystemTable(FileSystem *table) {
     u32 size;
     size = FS_TryLoadTable(0, 0);
     table->mBuffer = FileSystemAllocFromIndexedHeap(_u32_div_f(size, 4) << 2, 0);

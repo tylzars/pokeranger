@@ -2,9 +2,6 @@
 
 #include "types.h"
 
-struct Unk020646a0 {
-    /* 0x00 */ u8 pad_00[0x44];
-    /* 0x44 */ void *mData;
-};
+struct CachedDataFile;
 
-Unk020646a0 *DestroyDataFile(Unk020646a0 *node);
+CachedDataFile *DestroyDataFile(CachedDataFile *node);

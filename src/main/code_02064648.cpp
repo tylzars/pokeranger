@@ -7,7 +7,7 @@
 
 DataFileCache *gDataFileCache;
 
-u8 *GetDataEntryByIndex(Unk02064694 *file, u32 index) {
+u8 *GetDataEntryByIndex(CachedDataFile *file, u32 index) {
     return GetDataFileEntry(&file->mFile, index);
 }
 
@@ -22,7 +22,7 @@ DataFileCache::~DataFileCache() {
     while (p != NULL) {
         CachedDataFile *q = p->mNext;
         if (p != NULL) {
-            DestroyDataFile((Unk020646a0 *) p);
+            DestroyDataFile(p);
             ::operator delete(p);
         }
         p = q;

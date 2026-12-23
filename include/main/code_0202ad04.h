@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct Bg;
+
 struct BgCntBits {
     /* 00 */ u16 mUnk_00_0 : 14;
     /* 00 */ u16 mScreenSize : 2;
@@ -34,7 +36,7 @@ public:
     BgMgrBase();
     virtual ~BgMgrBase();
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ Bg *mUnk_04;
 };
 
 struct DispCntBits {

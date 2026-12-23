@@ -853,7 +853,7 @@ BOOL IsCharacterHandleValid(void *self);
 Vec3 *GetCharacterHandlePosition(Unk02003260G *handle);
 Vec3 *SubtractFromVec(Vec3 *vec, Vec3 *other);
 void operator delete(void *a);
-void SetColorFadeValue(void *self, u32 color, u32 alpha);
+void SetColorFadeValue(struct ColorFade *fade, u32 color, u32 alpha);
 
 #include "main/code_020077e0.h"
 #include "main/code_02053a20.h"

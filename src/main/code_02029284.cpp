@@ -73,8 +73,8 @@ void ObjBase::LoadDataFile(const char *path) {
     mDataFile = created;
 }
 
-u8 *ObjBase::FindDesc(u8 *name) {
-    return FindDataFileRefEntry((Unk02064420 *) mDataFile, (const char *) name);
+u8 *ObjBase::FindDesc(const char *name) {
+    return FindDataFileRefEntry(mDataFile, name);
 }
 
 void UpdateAllObjs(ObjMgrBase *mgr) {

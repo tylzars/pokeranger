@@ -17,15 +17,15 @@
 #pragma thumb on
 
 static inline void SetScaleFromVec(Billboard *billboard, Vec3 *scale) {
-    billboard->mUnk_70 = scale->x;
-    billboard->mUnk_74 = scale->y;
-    billboard->mUnk_78 = scale->z;
+    billboard->mUnk_70.x = scale->x;
+    billboard->mUnk_70.y = scale->y;
+    billboard->mUnk_70.z = scale->z;
 }
 
 static inline void SetScaleXy(Billboard *billboard, s32 scale) {
-    billboard->mUnk_70 = scale;
-    billboard->mUnk_74 = scale;
-    billboard->mUnk_78 = 0x1000;
+    billboard->mUnk_70.x = scale;
+    billboard->mUnk_70.y = scale;
+    billboard->mUnk_70.z = 0x1000;
 }
 
 static inline void InitSegmentAnimator(Unk02045748B *animator, Billboard *billboard, Unk02007048B **dataTable) {

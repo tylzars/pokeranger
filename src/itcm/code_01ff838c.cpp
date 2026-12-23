@@ -136,8 +136,8 @@ void Billboard::Draw() {
         }
         reg_G3_MTX_PUSH = 0;
         reg_G3_MTX_MODE = 2;
-        s32 shiftX = MUL_FIXED12_ROUNDED(partX, mUnk_70);
-        s32 shiftY = MUL_FIXED12_ROUNDED(partY, mUnk_74);
+        s32 shiftX = MUL_FIXED12_ROUNDED(partX, mUnk_70.x);
+        s32 shiftY = MUL_FIXED12_ROUNDED(partY, mUnk_70.y);
         if (mUnk_80 == 0) {
             WriteBillboardTranslation(position.x + shiftX, position.y - shiftY, position.z);
         } else {
@@ -152,7 +152,7 @@ void Billboard::Draw() {
         s32 farS = ((texFarS - 0x1000) << 8) >> 16;
         reg_G3_MTX_MODE = 1;
         WriteBillboardTranslation(-16, 16, 0);
-        WriteBillboardScale(mUnk_70, mUnk_74, mUnk_78);
+        WriteBillboardScale(mUnk_70.x, mUnk_70.y, mUnk_70.z);
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = (u16) nearS | ((u16) topT << 16);
         reg_G3_VTX_10 = 0;

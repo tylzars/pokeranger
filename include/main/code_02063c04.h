@@ -5,7 +5,7 @@
 #include "main/code_02053f40.h"
 #include "main/code_020b7ac8.h"
 
-struct Unk02064420;
+struct CachedDataFileRef;
 struct DataFile;
 
 struct Unk02063c04B {
@@ -56,4 +56,4 @@ public:
     /* 5d8 */ HSN::FgmHandle mUnk_5d8;
 };
 
-u8 *func_02064400(Unk02064420 *a, u32 b);
+u8 *func_02064400(CachedDataFileRef *a, u32 b);

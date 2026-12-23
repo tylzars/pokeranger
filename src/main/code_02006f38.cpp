@@ -18,9 +18,9 @@ void InitBillboard(Billboard *billboard) {
     billboard->mUnk_84 = 4;
     billboard->mUnk_86 = 0xff;
     billboard->mUnk_82 = 0;
-    billboard->mUnk_78 = 0x1000;
-    billboard->mUnk_74 = billboard->mUnk_78;
-    billboard->mUnk_70 = billboard->mUnk_74;
+    billboard->mUnk_70.z = 0x1000;
+    billboard->mUnk_70.y = billboard->mUnk_70.z;
+    billboard->mUnk_70.x = billboard->mUnk_70.y;
     RestartBillboardAnim(billboard);
     ResetBillboardColors(billboard);
 }

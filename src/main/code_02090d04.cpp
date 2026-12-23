@@ -90,9 +90,9 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, UnkStruct_020346f0 *pokemon) {
     SetBillboardColor(yakumono->mUnk_5c0, 0x7fff);
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
     billboard = yakumono->mUnk_5c0;
-    billboard->mUnk_70 = scale.x;
-    billboard->mUnk_74 = scale.y;
-    billboard->mUnk_78 = scale.z;
+    billboard->mUnk_70.x = scale.x;
+    billboard->mUnk_70.y = scale.y;
+    billboard->mUnk_70.z = scale.z;
     SetBillboardPosition(yakumono->mUnk_5c0, yakumono->vfunc_08());
     yakumono->mUnk_5c0->mUnk_87 = pokemon->mUnk_8e[1];
     Vec3 userPosition = *yakumono->vfunc_08();

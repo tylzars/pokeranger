@@ -7,7 +7,7 @@ s32 UpdateBillboardPalette(Billboard *billboard) {
     s32 result;
     if ((*(const u16 *) &billboard->mUnk_84 & 0x100) > 0) {
         billboard->mUnk_84 &= ~0x100;
-        result = BlendBillboardPalette((PaletteBlendBuffer *) &billboard->mUnk_8c, billboard->mUnk_30);
+        result = BlendBillboardPalette(&billboard->mUnk_8c, billboard->mUnk_30);
     } else {
         result = 0;
     }

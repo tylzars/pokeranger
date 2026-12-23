@@ -144,9 +144,9 @@ void func_020a9110(Trial *a) {
     a->mUsedDemoPen = 0;
     a->mArrow.mUnk_84 |= 1;
     SetVec(&v, 0x10000, 0x10000, 0x1000);
-    a->mArrow.mUnk_70 = v.x;
-    a->mArrow.mUnk_74 = v.y;
-    a->mArrow.mUnk_78 = v.z;
+    a->mArrow.mUnk_70.x = v.x;
+    a->mArrow.mUnk_70.y = v.y;
+    a->mArrow.mUnk_70.z = v.z;
     for (i = 0; i < 16; i++) {
         a->mConditions[i].mUsed = 0;
     }

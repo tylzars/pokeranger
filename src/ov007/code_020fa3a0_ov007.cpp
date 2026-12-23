@@ -201,14 +201,14 @@ void DistselectPlayer::func_020fb0c0(s32 b) {
 
 void DistselectPlayer::func_020fb038() {
     if (mUnk_2ec != 0) {
-        Vec3 v = *(Vec3 *) &mUnk_70;
+        Vec3 v = mUnk_70;
         if (mUnk_2ed != 0) {
             v.x -= mUnk_2e8;
             v.y -= mUnk_2e8;
             v.z -= mUnk_2e8;
-            mUnk_70 = v.x;
-            mUnk_74 = v.y;
-            mUnk_78 = v.z;
+            mUnk_70.x = v.x;
+            mUnk_70.y = v.y;
+            mUnk_70.z = v.z;
             mUnk_2ed--;
             if (mUnk_2ed == 0) {
                 mUnk_2ec = 0;
@@ -224,9 +224,9 @@ void DistselectPlayer::func_020fb00c() {
     mUnk_2ec = 1;
     mUnk_2ed = 150;
     mUnk_2e8 = 16;
-    mUnk_70 = 0x1000;
-    mUnk_74 = 0x1000;
-    mUnk_78 = 0x1000;
+    mUnk_70.x = 0x1000;
+    mUnk_70.y = 0x1000;
+    mUnk_70.z = 0x1000;
 }
 
 void DistselectPlayer::func_020fafcc() {

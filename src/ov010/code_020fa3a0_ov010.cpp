@@ -99,7 +99,7 @@ ModeCopyright::ModeCopyright() {
         for (kind = firstKind; kind < 3; kind++) {
             TitleSuffixes suffixes = gTitleSuffixes;
             sprintf(path, "/title/%s_%s.dat", stems.mUnk_00[i], GetTitleSuffix(suffixes, kind));
-            InitAndOpenFile(&file, (const char *) path);
+            InitAndOpenFile(&file, path);
             size = ((GetFileDataSize(&file) >> 2) + 1) << 2;
             data = AllocBlock(size);
             ReadFileData(&file, data, readOffset);

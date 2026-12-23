@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-void ClearVec3Words(Unk0200298c *words) {
-    words->mUnk_00 = words->mUnk_04 = words->mUnk_08 = 0;
+void ClearVec3Words(Vec3 *words) {
+    words->x = words->y = words->z = 0;
 }

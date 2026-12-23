@@ -22,7 +22,7 @@ void ReleaseCachedDataFile(DataFileCache *cache, CachedDataFile *node) {
                             entry->mNext->mPrev = entry->mPrev;
                         }
                         if (entry != NULL) {
-                            DestroyDataFile((Unk020646a0 *) entry);
+                            DestroyDataFile(entry);
                             ::operator delete(entry);
                         }
                     }

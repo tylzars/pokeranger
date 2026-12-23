@@ -29,7 +29,7 @@ class ObjBase : public Obj {
 public:
     ObjBase(u16 a, const void *b);
     virtual ~ObjBase();
-    u8 *FindDesc(u8 *a);
+    u8 *FindDesc(const char *a);
     void LoadDataFile(const char *a);
 
     /* 4c */ CachedDataFileRef *mDataFile;
