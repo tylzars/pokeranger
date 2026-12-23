@@ -96,7 +96,7 @@ inline MapFgmHandle::~MapFgmHandle() {
 
 inline MapSpecialLaplace::~MapSpecialLaplace() {}
 
-static inline s32 func_0205e488_inline(Unk02040018E *a) {
+static inline s32 func_0205e488_inline(Map *a) {
     if (a->mUnk_1a68 != 0) {
         if (a->mUnk_1a68->mUnk_0d != 0) {
             return 1;
@@ -106,9 +106,9 @@ static inline s32 func_0205e488_inline(Unk02040018E *a) {
     return 0;
 }
 
-MapSpecial *func_0205e488(Unk02040018E *a, Unk020519ccB *b) {
+MapSpecial *func_0205e488(Map *a, Unk020519ccB *b) {
     MapSpecial *r = 0;
-    switch (a->mUnk_08) {
+    switch (a->mUnk_04) {
         case 80:
             r = new MapSpecialDragonWind(a);
             break;
@@ -155,13 +155,13 @@ MapSpecial *func_0205e488(Unk02040018E *a, Unk020519ccB *b) {
             }
             break;
     }
-    if (r != 0 && b != 0 && b->mUnk_1e48 != 0 && b->mUnk_1e4c == a->mUnk_08) {
+    if (r != 0 && b != 0 && b->mUnk_1e48 != 0 && b->mUnk_1e4c == a->mUnk_04) {
         r->func_v3(&b->mUnk_3060);
     }
     return r;
 }
 
-MapSpecialFgmPoint::MapSpecialFgmPoint(Unk02040018E *a, Unk0205e2d0B *b, s32 c) {
+MapSpecialFgmPoint::MapSpecialFgmPoint(Map *a, Unk0205e2d0B *b, s32 c) {
     s32 i;
     mUnk_04 = a;
     mUnk_10 = c;
@@ -269,12 +269,11 @@ void MapSpecialFgmPoint::func_0205e140() {
     }
 }
 
-MapSpecial::MapSpecial(Unk02040018E *a)
-    : mUnk_04(0), mUnk_05(0), mUnk_06(0), mUnk_08(a), mUnk_0c(7), mUnk_10(7), mUnk_14(0) {
+MapSpecial::MapSpecial(Map *a) : mUnk_04(0), mUnk_05(0), mUnk_06(0), mUnk_08(a), mUnk_0c(7), mUnk_10(7), mUnk_14(0) {
     s32 i;
     Unk02003260P *p;
     Unk0205dbd4F k;
-    k = (Unk0205dbd4F) mUnk_08->mUnk_08;
+    k = (Unk0205dbd4F) mUnk_08->mUnk_04;
     p = &data_020f44bc->mUnk_6f38[k];
     mUnk_3c.x = mUnk_3c.y = mUnk_3c.z = 0;
     mUnk_48 = 0;
@@ -324,7 +323,7 @@ MapSpecial::MapSpecial(Unk02040018E *a)
     if (q != 0) {
         Unk0205e2d0B e[4];
         for (i = 0; q->mUnk_00 != 0; q++) {
-            if (q->mUnk_00 == mUnk_08->mUnk_08) {
+            if (q->mUnk_00 == mUnk_08->mUnk_04) {
                 e[i].mUnk_00 = q->mUnk_04;
                 e[i].mUnk_02 = q->mUnk_06;
                 e[i].mUnk_04 = q->mUnk_08;
@@ -360,7 +359,7 @@ void MapSpecial::func_v4() {
 }
 
 void MapSpecial::func_v18(s32 a) {
-    Unk0205dbd4F k = (Unk0205dbd4F) mUnk_08->mUnk_08;
+    Unk0205dbd4F k = (Unk0205dbd4F) mUnk_08->mUnk_04;
     Unk02003260P *p = &data_020f44bc->mUnk_6f38[k];
     if (p != 0) {
         func_v17(a, (p->mUnk_3c[a].mUnk_00 << 9) / 60);
@@ -461,7 +460,7 @@ void MapSpecialDragonWind::func_0205d9c4() {
     mUnk_88 = 0;
 }
 
-MapSpecialDragonWind::MapSpecialDragonWind(Unk02040018E *a) : MapSpecial(a) {
+MapSpecialDragonWind::MapSpecialDragonWind(Map *a) : MapSpecial(a) {
     Vec3 v;
     SetVec(&v, 0x1000, 0, 0);
     func_v11(&v);
@@ -493,7 +492,7 @@ void MapSpecialDragonWind::func_v4() {
     MapSpecial::func_v4();
     if (mUnk_05 == 0 && mUnk_04 == 0) {
         r = 0;
-        p = (MapWeatherSet *) &mUnk_08->mUnk_374;
+        p = (MapWeatherSet *) &mUnk_08->mUnk_0374;
         mUnk_86 = mUnk_86 + 1;
         switch (mUnk_80) {
             case 0:
@@ -626,7 +625,7 @@ void MapSpecialDragonWind::func_v5() {
             } else {
                 k = DivideFixed(m * 30, l) >> 12;
             }
-            mUnk_08->mUnk_4e0 = (k * mUnk_88) >> 12;
+            mUnk_08->mUnk_0374.mKaze.mStrength = (k * mUnk_88) >> 12;
         }
     }
 }
@@ -675,7 +674,7 @@ Vec3 MapSpecialDragonWind::func_v10(const Vec3 *a) {
     return p;
 }
 
-MapSpecialDragonFire::MapSpecialDragonFire(Unk02040018E *a, const Unk0205d34cA *b, s32 c) : MapSpecial(a) {
+MapSpecialDragonFire::MapSpecialDragonFire(Map *a, const Unk0205d34cA *b, s32 c) : MapSpecial(a) {
     Unk020f18b4 *q;
     s32 i;
     s32 t;
@@ -836,9 +835,9 @@ s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d) {
     return r;
 }
 
-MapSpecialForestSunlight::MapSpecialForestSunlight(Unk02040018E *a) : MapSpecial(a) {
+MapSpecialForestSunlight::MapSpecialForestSunlight(Map *a) : MapSpecial(a) {
     const Unk0205ceb0A *t = 0;
-    s32 k = mUnk_08->mUnk_08;
+    s32 k = mUnk_08->mUnk_04;
     s32 i;
     s32 l;
     s32 j;
@@ -914,7 +913,7 @@ void MapSpecialForestSunlight::func_v4() {
 void MapSpecialForestSunlight::func_v5() {
     if (mUnk_06 == 0) {
         void *g = data_020f44bc->mUnk_6f18;
-        MapWeatherSetView *p = &mUnk_08->mUnk_374;
+        MapWeatherLayers *p = &mUnk_08->mUnk_0374;
         if (g != 0 && p != 0) {
             Vec3 b = func_02053e88(g);
             Vec3 o;
@@ -925,12 +924,12 @@ void MapSpecialForestSunlight::func_v5() {
     }
 }
 
-MapSpecialMountain::MapSpecialMountain(Unk02040018E *a) : MapSpecial(a) {
+MapSpecialMountain::MapSpecialMountain(Map *a) : MapSpecial(a) {
     if (GetVariable(gMissionState, 0x100064) > 0) {
-        SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_374, 1);
+        SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 1);
         mUnk_80 = 2;
     } else {
-        SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_374, 0);
+        SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 0);
         mUnk_80 = 0;
     }
 }
@@ -946,7 +945,7 @@ void MapSpecialMountain::func_v29(s32 a) {
             mUnk_86 = a;
             mUnk_84 = 0;
         }
-        SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_374, 1);
+        SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 1);
         SetVariable(gMissionState, 0x100064, 1);
     }
 }
@@ -955,7 +954,7 @@ void MapSpecialMountain::func_v30(s32 a) {
     if (mUnk_80 == 2) {
         if (a == 0) {
             mUnk_80 = 0;
-            SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_374, 0);
+            SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 0);
         } else {
             mUnk_80 = 3;
             mUnk_86 = a;
@@ -972,7 +971,7 @@ void MapSpecialMountain::func_v4() {
             if (mUnk_84 < mUnk_86) {
                 mUnk_84++;
             } else {
-                SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_374, 0);
+                SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 0);
                 mUnk_80 = 0;
             }
             break;
@@ -999,16 +998,16 @@ void MapSpecialMountain::func_v5() {
         } else {
             r = 0x1000;
         }
-        SetMapWeatherKiriWhiteLevel(&mUnk_08->mUnk_374, ((s64) r * 0x1000 + 0x800) >> 12);
+        SetMapWeatherKiriWhiteLevel(&mUnk_08->mUnk_0374, ((s64) r * 0x1000 + 0x800) >> 12);
     }
 }
 
-MapSpecialForest2::MapSpecialForest2(Unk02040018E *a) : MapSpecial(a) {
+MapSpecialForest2::MapSpecialForest2(Map *a) : MapSpecial(a) {
     if (GetVariable(gMissionState, 0x100073) > 0) {
-        SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_374, 1);
+        SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_0374, 1);
         mUnk_80 = 2;
     } else {
-        SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_374, 0);
+        SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_0374, 0);
         mUnk_80 = 0;
     }
 }
@@ -1024,7 +1023,7 @@ void MapSpecialForest2::func_v31(s32 a) {
             mUnk_86 = a;
             mUnk_84 = 0;
         }
-        SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_374, 1);
+        SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_0374, 1);
         SetVariable(gMissionState, 0x100073, 1);
     }
 }
@@ -1033,7 +1032,7 @@ void MapSpecialForest2::func_v32(s32 a) {
     if (mUnk_80 == 2) {
         if (a == 0) {
             mUnk_80 = 0;
-            SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_374, 0);
+            SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_0374, 0);
         } else {
             mUnk_80 = 3;
             mUnk_86 = a;
@@ -1050,7 +1049,7 @@ void MapSpecialForest2::func_v4() {
             if (mUnk_84 < mUnk_86) {
                 mUnk_84++;
             } else {
-                SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_374, 0);
+                SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_0374, 0);
                 mUnk_80 = 0;
             }
             break;
@@ -1077,11 +1076,11 @@ void MapSpecialForest2::func_v5() {
         } else {
             r = 0x1000;
         }
-        SetMapWeatherKiriBlackLevel(&mUnk_08->mUnk_374, ((s64) r * 0x1000 + 0x800) >> 12);
+        SetMapWeatherKiriBlackLevel(&mUnk_08->mUnk_0374, ((s64) r * 0x1000 + 0x800) >> 12);
     }
 }
 
-MapSpecialEnemybaseSensor::MapSpecialEnemybaseSensor(Unk02040018E *a) : MapSpecial(a) {
+MapSpecialEnemybaseSensor::MapSpecialEnemybaseSensor(Map *a) : MapSpecial(a) {
     s32 i;
     mUnk_80 = -1;
     if (GetVariable(gMissionState, 0x1000f) == 2) {
@@ -1138,7 +1137,7 @@ UnkStruct_020346f0 *MapSpecialEnemybaseSensor::func_0205c7c8(UnkStruct_020346f0 
     s.mUnk_04.x = p->x;
     s.mUnk_04.y = p->y;
     s.mUnk_04.z = p->z;
-    s.mUnk_10 = mUnk_08->mUnk_08;
+    s.mUnk_10 = mUnk_08->mUnk_04;
     s.mUnk_12 = func_02058cf0(k, (Unk02003260A *) a);
     q = FindMapObjectData(gMapObjectRecords, s.mUnk_10, s.mUnk_12);
     if (q != 0 && b != q->mUnk_00) {
@@ -1161,7 +1160,7 @@ void MapSpecialEnemybaseSensor::func_0205c70c(s32 a, s32 b) {
     UnkStruct_020346f0 *r6;
     UnkStruct_020346f0 *r4;
     k = mUnk_08->mUnk_19e4;
-    v2 = &mUnk_08->mUnk_19a0;
+    v2 = (UnkStruct_020346f0 **) &mUnk_08->mUnk_19a0.mUnk_0000;
     r6 = 0;
     if (mUnk_80 != -1) {
         r6 = (UnkStruct_020346f0 *) func_02058c70(k, mUnk_80);
@@ -1246,7 +1245,7 @@ void MapSpecialEnemybaseSensor::func_v4() {
             f0 = 0;
             f1 = 0;
             Vec3 v = gGameData->mParties[gGameData->mLocalPlayerIndex].mPosition;
-            UnkStruct_020346f0 **lp = &mUnk_08->mUnk_19a0;
+            UnkStruct_020346f0 **lp = (UnkStruct_020346f0 **) &mUnk_08->mUnk_19a0.mUnk_0000;
             s32 j = f0;
             s32 c = v.z;
             for (; j < 4; j++) {
@@ -1336,7 +1335,7 @@ Vec3 MapSpecialSeaTide::func_v22(Vec3 *a) {
     return r;
 }
 
-MapSpecialSeaTide::MapSpecialSeaTide(Unk02040018E *a) {
+MapSpecialSeaTide::MapSpecialSeaTide(Map *a) {
     s32 f = gMissionState->mUnk_0c;
     s32 n = 0;
     enum Unk0205c24cA { Unk0205c24cA_0 } i;
@@ -1376,7 +1375,7 @@ MapSpecialSeaTide::MapSpecialSeaTide(Unk02040018E *a) {
     } else {
         mUnk_88 = 1;
     }
-    SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_374, 1);
+    SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 1);
 }
 
 MapSpecialSeaTide::~MapSpecialSeaTide() {
@@ -1396,7 +1395,7 @@ void MapSpecialSeaTide::func_v4() {
             s32 k = func_0205c3f4(&party->mPosition);
             if (k != -1) {
                 enum Unk0205c1fcA { Unk0205c1fcA_0 };
-                Unk0205c1fcA t = (Unk0205c1fcA) mUnk_08->mUnk_08;
+                Unk0205c1fcA t = (Unk0205c1fcA) mUnk_08->mUnk_04;
                 data_020f18c8->vfunc_14(i, t, data_020ddb4c[mUnk_80[k].mUnk_08].mUnk_08, 0x68);
                 break;
             }
@@ -1407,7 +1406,7 @@ void MapSpecialSeaTide::func_v4() {
 void MapSpecialSeaTide::func_v5() {
     if (data_020f44bc->mUnk_6f18 != 0) {
         const Vec3 &a = func_02053e88(data_020f44bc->mUnk_6f18);
-        Unk02040018E *e = mUnk_08;
+        Map *e = mUnk_08;
         Vec3 u;
         u = a;
         Vec3 b = {0xd8c00, 0, 0x9d200};
@@ -1434,11 +1433,11 @@ void MapSpecialSeaTide::func_v5() {
                 r = 0;
             }
         }
-        SetMapWeatherKiriWhiteLevel(&mUnk_08->mUnk_374, r);
+        SetMapWeatherKiriWhiteLevel(&mUnk_08->mUnk_0374, r);
     }
 }
 
-UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
+UnkStruct_020346f0 *func_0205bfa4(Map *a, Vec3 *b) {
     UnkStruct_020346f0 *r = 0;
     UnkStruct_020346f0 *p;
     for (p = a->vfunc_10()->mFirst; p != 0; p = p->mNext) {
@@ -1458,7 +1457,7 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
         s.mUnk_18 = 0x3244;
         s.mUnk_1c = 0;
         s.mUnk_20 = 1;
-        s.mUnk_24 = a->mUnk_08;
+        s.mUnk_24 = a->mUnk_04;
         s.mUnk_26 = -1;
         s.mUnk_28 = 1;
         s.mUnk_2c = 0;
@@ -1474,7 +1473,7 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
     return r;
 }
 
-MapSpecialLaplace::MapSpecialLaplace(Unk02040018E *a, s32 b) {
+MapSpecialLaplace::MapSpecialLaplace(Map *a, s32 b) {
     if (GetPartyRideKind(&(*(GameData **) &gGameData)->mParties[gGameData->mLocalPlayerIndex]) != 3) {
         Vec3 w = func_0205032c(a, b);
         w.x += 0x6000;
@@ -1482,7 +1481,7 @@ MapSpecialLaplace::MapSpecialLaplace(Unk02040018E *a, s32 b) {
     }
 }
 
-UnkStruct_020346f0 *func_0205bea8(Unk02040018E *a, Vec3 *b) {
+UnkStruct_020346f0 *func_0205bea8(Map *a, Vec3 *b) {
     Unk02040018R s;
     UnkStruct_020346f0 *o;
     s.mUnk_00 = 0x59;
@@ -1500,9 +1499,9 @@ UnkStruct_020346f0 *func_0205bea8(Unk02040018E *a, Vec3 *b) {
     return o;
 }
 
-MapSpecialZero1::MapSpecialZero1(Unk02040018E *a) : MapSpecial(a) {
+MapSpecialZero1::MapSpecialZero1(Map *a) : MapSpecial(a) {
     mUnk_80.mUnk_00 = 0;
-    if (mUnk_08->mUnk_08 == 100) {
+    if (mUnk_08->mUnk_04 == 100) {
         func_v26();
     }
 }
@@ -1525,13 +1524,13 @@ Unk02003260A *MapSpecialZero1::func_v26() {
         w.y = v.y;
         w.z = v.z;
         Unk02003260A *o;
-        if (mUnk_08->mUnk_08 == 100) {
+        if (mUnk_08->mUnk_04 == 100) {
             w.x += 0x44000;
             w.z += 0x75000;
-        } else if (mUnk_08->mUnk_08 == 48) {
+        } else if (mUnk_08->mUnk_04 == 48) {
             w.x += 0x1f000;
             w.z += 0x49800;
-        } else if (mUnk_08->mUnk_08 == 28) {
+        } else if (mUnk_08->mUnk_04 == 28) {
             w.x += 0x2e400;
             w.z += 0x12800;
         } else {
@@ -1544,15 +1543,15 @@ Unk02003260A *MapSpecialZero1::func_v26() {
     return 0;
 }
 
-MapSpecialHarbor::MapSpecialHarbor(Unk02040018E *a) : MapSpecial(a), MapSpecialLaplace(a, 5) {}
+MapSpecialHarbor::MapSpecialHarbor(Map *a) : MapSpecial(a), MapSpecialLaplace(a, 5) {}
 
 void MapSpecialHarbor::func_v4() {
     MapSpecial::func_v4();
 }
 
-MapSpecialSouth::MapSpecialSouth(Unk02040018E *a) : MapSpecialZero1(a), MapSpecialLaplace(a, 1) {}
+MapSpecialSouth::MapSpecialSouth(Map *a) : MapSpecialZero1(a), MapSpecialLaplace(a, 1) {}
 
-MapSpecialScroll::MapSpecialScroll(Unk02040018E *a, s32 b, s32 c) : MapSpecial(a) {
+MapSpecialScroll::MapSpecialScroll(Map *a, s32 b, s32 c) : MapSpecial(a) {
     ScrollPath *p;
     mUnk_80 = 0;
     p = (ScrollPath *) ::operator new(0x44);
@@ -1664,7 +1663,7 @@ void MapSpecialScroll::func_v4() {
 
 void MapSpecialScroll::func_v5() {}
 
-MapSpecialSubmarine::MapSpecialSubmarine(Unk02040018E *a, s32 b, s32 c, u8 d) : MapSpecialScroll(a, b, c) {
+MapSpecialSubmarine::MapSpecialSubmarine(Map *a, s32 b, s32 c, u8 d) : MapSpecialScroll(a, b, c) {
     MapBg *p;
     MapBg *q;
     mUnk_9c = d;
@@ -1683,7 +1682,7 @@ MapSpecialSubmarine::MapSpecialSubmarine(Unk02040018E *a, s32 b, s32 c, u8 d) : 
         q->mUnk_94 = 1;
     }
     if (d != 0) {
-        MapWeatherSetView *t = &mUnk_08->mUnk_374;
+        MapWeatherLayers *t = &mUnk_08->mUnk_0374;
         t->mKiriZentaiOn = 1;
         ShowMapWeatherKiriZentai((MapWeatherKiriZentai *) ((u8 *) t + 0x408));
     }
@@ -1700,7 +1699,7 @@ void MapSpecialSubmarine::func_v3(Unk0205dbd4A *a) {
     mUnk_9c = *((u8 *) a + 0x50);
     mUnk_a0 = a->mUnk_54[0].mUnk_00;
     u8 c = mUnk_9c;
-    MapWeatherSetView *t = &mUnk_08->mUnk_374;
+    MapWeatherLayers *t = &mUnk_08->mUnk_0374;
     t->mKiriZentaiOn = c;
     if (c != 0) {
         ShowMapWeatherKiriZentai((MapWeatherKiriZentai *) ((u8 *) t + 0x408));

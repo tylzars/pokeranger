@@ -35,9 +35,9 @@ s32 ScriptThread::func_020a3b44(s32) {
     s32 e = data_020df228[c];
     Unk02003260A *u = func_02003758(data_020f1884, d);
     if (u != 0) {
-        Unk02040018E *q = u->mUnk_2f8;
+        Map *q = u->mUnk_2f8;
         if (q != 0) {
-            Unk020698d4 *f = &q->mUnk_19b0;
+            Unk020519ccH *f = &q->mUnk_19b0;
             if (c != 0) {
                 if (b != -1) {
                     Vec3 w = GetMapPointPosition(data_020f475c, b);
@@ -175,9 +175,9 @@ s32 ScriptThread::func_020a375c(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
     if (u != 0) {
-        Unk02040018E *q = u->mUnk_2f8;
+        Map *q = u->mUnk_2f8;
         if (q != 0) {
-            MapRecord *r = GetMapRecord(q->mUnk_04, x);
+            MapRecord *r = q->GetMapRecord(x);
             Vec3 w = func_02050244(q, r);
             s32 k = func_020501e4(q, r);
             u->vfunc_128(&w);

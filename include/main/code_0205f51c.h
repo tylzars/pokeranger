@@ -14,24 +14,11 @@ public:
     /* 04 */ u8 mUnk_04[0x34];
 };
 
-struct Unk0205f51cC {
-    /* 00 */ u8 pad_00[0xd];
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11[0x4];
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
-};
-
-struct MapRecordView {
-    /* 0000 */ u8 pad_0000[0x1a68];
-    /* 1a68 */ Unk0205f51cC *mRecord;
-};
+class Map;
 
 struct MapWeatherSmokeView {
     /* 000 */ u8 pad_000[0x4c];
-    /* 04c */ MapRecordView *mMap;
+    /* 04c */ Map *mMap;
     /* 050 */ u8 pad_050[0x1f4];
     /* 244 */ SmokeVirtualView mWhiteSmoke;
     /* 27c */ u8 mWhiteSmokePulses;

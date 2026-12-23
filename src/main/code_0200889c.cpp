@@ -25,7 +25,7 @@ void UnkStruct_02007bc4::CollideWithHitAreas() {
     if (mUnk_61a != 0) {
         return;
     }
-    HitAreaList *hitAreas = &data_020f44bc->mUnk_6f2c->mUnk_798;
+    HitAreaList *hitAreas = &data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList;
     if (hitAreas == NULL) {
         return;
     }
@@ -94,7 +94,7 @@ s32 UnkStruct_02007bc4::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, s
 }
 
 s32 UnkStruct_02007bc4::func_02008968(s32 spawnId) {
-    Unk02040018E *map = mUnk_2f8;
+    Map *map = mUnk_2f8;
     s32 requested = 0;
     if (spawnId != -1) {
         MapChangeSpawnView *spawn = (MapChangeSpawnView *) func_02058e9c(map->mUnk_19e4, spawnId);
@@ -106,7 +106,7 @@ s32 UnkStruct_02007bc4::func_02008968(s32 spawnId) {
         }
     }
     if (requested == 0) {
-        requested = data_020f18c8->vfunc_16(mUnk_558, map->mUnk_08, 1, 0);
+        requested = data_020f18c8->vfunc_16(mUnk_558, map->mUnk_04, 1, 0);
     }
     if (requested != 0) {
         StartMainFadeToBlack(data_020f18c8, 10);

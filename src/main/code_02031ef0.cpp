@@ -250,7 +250,7 @@ void UnkStruct_020346f0::func_02032e50(Vec3 *b) {
 
 void UnkStruct_020346f0::func_02032d78(Vec3 *b) {
     Vec3 *c;
-    UnkStruct_020f44bc_2 *d;
+    Map *d;
     ApplyFall(b);
     switch (mStep) {
         case 0:

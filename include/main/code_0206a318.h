@@ -5,7 +5,7 @@
 
 struct HitArea;
 struct Unk020655e0;
-struct Unk020698d4;
+class Unk020519ccH;
 
 typedef struct Unk0206a318B {
     /* 00 */ u16 mUnk_00;
@@ -43,7 +43,7 @@ typedef struct Unk0206a318B {
     /* 50 */ Unk02003260G mUnk_50;
     union {
         /* 58 */ struct Unk020655e0 *mUnk_58;
-        /* 58 */ struct Unk020698d4 *mUnk_58_p;
+        /* 58 */ class Unk020519ccH *mUnk_58_p;
     };
     /* 5c */ void (*mUnk_5c)(struct HitArea *, struct HitArea *);
 } Unk0206a318B;

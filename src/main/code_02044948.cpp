@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-static inline Vec3 GetMapPosAtScreen(UnkStruct_020f44bc_2 *field, s32 *screenPos) {
+static inline Vec3 GetMapPosAtScreen(Map *field, s32 *screenPos) {
     Vec3 zero;
     Vec3 mapPos;
     if (field != NULL) {
@@ -24,7 +24,7 @@ static inline Vec3 GetMapPosAtScreen(UnkStruct_020f44bc_2 *field, s32 *screenPos
 
 BOOL GetLineHeadMapPos(Vec3 *outPos) {
     MapMgr *map = data_020f44bc;
-    UnkStruct_020f44bc_2 *field = map->mUnk_6f2c;
+    Map *field = map->mUnk_6f2c;
     s32 screenPos[2];
     Vec3 mapPos;
     if (field != NULL && field->mUnk_19e8 != NULL && func_02027668(field->mUnk_19e8, screenPos) != 0) {
@@ -39,7 +39,7 @@ BOOL GetLineHeadMapPos(Vec3 *outPos) {
 
 BOOL GetLineTailMapPos(Vec3 *outPos) {
     MapMgr *map = data_020f44bc;
-    UnkStruct_020f44bc_2 *field = map->mUnk_6f2c;
+    Map *field = map->mUnk_6f2c;
     s32 screenPos[2];
     Vec3 mapPos;
     if (field != NULL && field->mUnk_19e8 != NULL && func_020275ec(field->mUnk_19e8, screenPos) != 0) {

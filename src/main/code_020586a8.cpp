@@ -6,13 +6,13 @@
 
 #pragma thumb off
 
-s32 SetProbeMap(MapColl *probe, Unk02003260C *map) {
+s32 SetProbeMap(MapColl *probe, Map *map) {
     probe->mMap = map;
-    return probe->mMap->mUnk_354 != NULL;
+    return probe->mMap->mUnk_0350 != NULL;
 }
 
 s32 SetProbeCurrentMap(MapColl *probe) {
-    return SetProbeMap(probe, (Unk02003260C *) data_020f44bc->mUnk_6f2c);
+    return SetProbeMap(probe, data_020f44bc->mUnk_6f2c);
 }
 
 void NopMapCollProbe(MapColl *probe) {}
@@ -41,9 +41,9 @@ MapCellAttr MaskCellAttr(MapColl *probe, MapCellAttr attr) {
 
 MapCellAttr GetMaskedCellAttr(MapColl *probe, s32 column, s32 row) {
     MapCellAttr none;
-    Unk02003260C *map = probe->mMap;
+    Map *map = probe->mMap;
     if (map != NULL) {
-        MapCollHeader *header = map->mUnk_354;
+        MapCollHeader *header = map->mUnk_0350;
         MapCellAttr *attr;
         if (header != NULL && column >= 0 && (u32) column < header->mWidth && row >= 0 && (u32) row < header->mHeight) {
             u16 *cellRow = header->mCells + header->mWidth * row;
@@ -54,7 +54,7 @@ MapCellAttr GetMaskedCellAttr(MapColl *probe, s32 column, s32 row) {
                 attr = &header->mAttrs[value & 0xff];
             }
         } else {
-            attr = &map->mUnk_0c;
+            attr = &map->mUnk_0008;
         }
         if (attr != NULL) {
             return MaskCellAttr(probe, *attr);

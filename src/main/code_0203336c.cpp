@@ -139,7 +139,7 @@ void UnkStruct_020346f0::UpdateHealState(Vec3 *velocity) {
         case 14:
             if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 StopEffects();
-                StopAllEffectsByOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), (s32) this);
+                StopAllEffectsByOwner((Unk020519ccH *) ((u8 *) mUnk_2f8 + 0x19b0), (s32) this);
                 if (mAnimData11 != 0) {
                     SetAnimation(11);
                     mStep = 15;

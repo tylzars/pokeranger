@@ -15,7 +15,7 @@ class Control;
 struct ScriptThread;
 struct Unk02007048B;
 struct HitArea;
-class Unk02040018E;
+class Map;
 struct CharacterMgr;
 
 void func_020026c0(CharacterMgr *a, s32 b);
@@ -26,11 +26,11 @@ s32 func_02002538();
 
 class MapAccess {
 public:
-    MapAccess(Unk02040018E *a) {
+    MapAccess(Map *a) {
         mUnk_00 = a;
     }
 
-    /* 00 */ Unk02040018E *mUnk_00;
+    /* 00 */ Map *mUnk_00;
 };
 
 inline MapColl::MapColl(s32 a) {
@@ -54,7 +54,7 @@ class Character : public CharacterHandleKey,
                   public TPTargetCharacter {
 public:
     static void operator delete(void *a) {}
-    Character(Unk02040018E *b);
+    Character(Map *b);
     virtual ~Character();
     virtual s32 func_02002290();
     virtual s32 func_02002294();

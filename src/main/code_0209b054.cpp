@@ -11,7 +11,7 @@ enum Unk0209b054C { Unk0209b054C_0 };
 
 Vec3 GetMapPointPosition(ScriptMgr *mgr, s32 pointId) {
     Vec3 pos;
-    Unk02003260C *map;
+    Map *map;
     MapMgr *mapMgr;
     MapPoint *point;
     Unk0209b054C mapId;
@@ -27,7 +27,7 @@ Vec3 GetMapPointPosition(ScriptMgr *mgr, s32 pointId) {
     mapId = (Unk0209b054C) point->mMapId;
     for (i = 0; i < 4; i++) {
         map = mapMgr->mUnk_6f1c[i];
-        if (map && mapId == map->mUnk_08) {
+        if (map && mapId == map->mUnk_04) {
             goto found;
         }
     }

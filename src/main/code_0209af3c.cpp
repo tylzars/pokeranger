@@ -16,12 +16,12 @@ s32 func_0209b00c(ScriptMgr *a, s32 b, s32 c, s32 d, s32 e) {
     return f;
 }
 
-static inline Unk02003260C *func_0209af74_inline(s32 g, MapMgr *p) {
+static inline Map *func_0209af74_inline(s32 g, MapMgr *p) {
     s32 i;
-    Unk02003260C *t;
+    Map *t;
     for (i = 0; i < 4; i++) {
         t = p->mUnk_6f1c[i];
-        if (t != 0 && g == t->mUnk_08) {
+        if (t != 0 && g == t->mUnk_04) {
             return t;
         }
     }
@@ -35,7 +35,7 @@ static inline MapMgr *func_0209af74_inline2(void) {
 s32 func_0209af74(ScriptMgr *a, Vec3 b, s32 c, s32 d, s32 e, s32 f) {
     Vec3 v;
     Vec3 w;
-    Unk02003260C *t;
+    Map *t;
     s32 z = b.z;
     SetVec(&v, 0, 0, 0);
     t = func_0209af74_inline((s64) e, func_0209af74_inline2());

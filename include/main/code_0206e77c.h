@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0206f064.h"
 
 struct Unk02024a4c;
 struct Unk020655e0;
@@ -25,17 +26,26 @@ struct Unk0206e77c {
     /* 0x5c */ void (*mHitCallback)(Unk02024a4c *, Unk020655e0 *);
 };
 
-typedef struct Unk020655e0B Unk020698d4_N;
+class HitAreaPool;
+struct Unk02048accH;
 
-typedef struct Unk020698d4 {
-    /* 00 */ u8 mUnk_00[0x4];
-    /* 04 */ Unk0206e77c *mEmitters;
-    /* 08 */ u8 mUnk_08[0x4];
-    /* 0c */ Unk020698d4_N *mActiveList;
-    /* 10 */ u8 mUnk_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18[0x2];
-    /* 1a */ u16 mEmitterCount;
-} Unk020698d4;
+class Unk020519ccH {
+public:
+    Unk020519ccH(s32 a, s32 b, s32 c, HitAreaPool *d);
+    ~Unk020519ccH();
+
+    /* 0000 */ HitAreaPool *mUnk_0000;
+    /* 0004 */ Unk0206e77c *mEmitters;
+    /* 0008 */ Unk020655e0B *mUnk_0008;
+    /* 000c */ Unk020655e0B *mActiveList;
+    /* 0010 */ Unk020655e0B *mUnk_0010;
+    /* 0014 */ s32 mUnk_0014;
+    /* 0018 */ u16 mUnk_0018;
+    /* 001a */ u16 mEmitterCount;
+    /* 001c */ u16 mUnk_001c;
+    /* 001e */ u16 mUnk_001e;
+    /* 0020 */ Unk02048accH *mUnk_0020;
+    /* 0024 */ EffectFileStore mUnk_0024;
+};
 
 void ReleaseEffectEmitter(Unk0206e77c *emitter);

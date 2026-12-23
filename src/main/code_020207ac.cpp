@@ -155,7 +155,7 @@ s32 CollideLineWithHitAreas(CaptureLine *line) {
     viewOrigin = GetViewOriginOf(mapMgr);
     x = viewOrigin.x;
     z = viewOrigin.z;
-    areas = &mapMgr->mUnk_6f2c->mUnk_798;
+    areas = &mapMgr->mUnk_6f2c->mUnk_0798.mActiveList;
     for (area = areas->mHead; area != NULL; area = GetNextHitArea(area)) {
         if ((area->mFlags & 1) != 0 && (area->mTargetMask & 1) != 0) {
             s32 strength;

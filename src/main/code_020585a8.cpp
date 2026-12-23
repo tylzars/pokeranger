@@ -21,10 +21,10 @@ s32 AdjustProbeRadius(MapColl *probe, s32 value) {
 }
 
 s32 GetCellCollision(MapColl *probe, MapCellAttr *cell) {
-    Unk02003260C *map = probe->mMap;
+    Map *map = probe->mMap;
     s32 collision;
     if (map != NULL) {
-        MapCollHeader *header = map->mUnk_354;
+        MapCollHeader *header = map->mUnk_0350;
         s32 y = cell->mTerrain;
         s32 x = cell->mCollision;
         MapCellAttr *attr;
@@ -37,12 +37,12 @@ s32 GetCellCollision(MapColl *probe, MapCellAttr *cell) {
                 attr = &header->mAttrs[value & 0xff];
             }
         } else {
-            attr = &map->mUnk_0c;
+            attr = &map->mUnk_0008;
         }
         if (attr != NULL) {
             collision = attr->mCollision;
         } else {
-            collision = map->mUnk_0c.mCollision;
+            collision = map->mUnk_0008.mCollision;
         }
     } else {
         collision = 0;

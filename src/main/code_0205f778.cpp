@@ -416,7 +416,7 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
         return;
     }
     Vec3 focus = func_02053e88(camera);
-    Vec3 view = func_02053dd0(camera, (Unk02003260C *) kiri->mMap);
+    Vec3 view = func_02053dd0(camera, kiri->mMap);
     level = kiri->mLevel;
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = kiri->mColor;
@@ -641,7 +641,7 @@ void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxA
     if (level > 0) {
         camera = data_020f44bc->mUnk_6f18;
         if (camera != 0) {
-            Vec3 view = func_02053dd0(camera, (Unk02003260C *) map);
+            Vec3 view = func_02053dd0(camera, map);
             reg_G3_VIEWPORT = 0xbfff0000;
             reg_G3_COLOR = color;
             reg_G3_MTX_MODE = 0;
@@ -1096,7 +1096,7 @@ void MapWeatherSmokeWhite::Update() {
     if (mHasPosition != 0) {
         camera = data_020f44bc->mUnk_6f18;
         if (camera != 0) {
-            const Vec3 &view = func_02053dd0(camera, (Unk02003260C *) mMap);
+            const Vec3 &view = func_02053dd0(camera, mMap);
             fromSmoke = view;
             SubtractSmokePosition(this, &fromSmoke);
             distance = VEC_Mag(&fromSmoke);
@@ -1298,7 +1298,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     if (camera == 0) {
         return;
     }
-    view = func_02053dd0(camera, (Unk02003260C *) kaze->mMap);
+    view = func_02053dd0(camera, kaze->mMap);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = 0x7fff;
     reg_G3_MTX_MODE = 0;
@@ -1361,7 +1361,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     if (alpha <= 0) {
         return;
     }
-    view2 = func_02053dd0(camera, (Unk02003260C *) kaze->mMap);
+    view2 = func_02053dd0(camera, kaze->mMap);
     reg_G3_POLYGON_ATTR = (alpha << 16) | 0x02000080;
     texels = GetVramTextureOffset(&kaze->mKazeBgDat);
     reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
@@ -1487,7 +1487,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     if (camera == 0) {
         return;
     }
-    view = func_02053dd0(camera, (Unk02003260C *) sandstorm->mMap);
+    view = func_02053dd0(camera, sandstorm->mMap);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = 0x7fff;
     reg_G3_MTX_MODE = 0;
@@ -1512,7 +1512,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     if (alpha <= 0) {
         return;
     }
-    view2 = func_02053dd0(camera, (Unk02003260C *) sandstorm->mMap);
+    view2 = func_02053dd0(camera, sandstorm->mMap);
     reg_G3_POLYGON_ATTR = (alpha << 16) | 0x02000080;
     texels = GetVramTextureOffset(&sandstorm->mSandstormDat);
     reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
@@ -1758,7 +1758,7 @@ void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
         return;
     }
     Vec3 focus = func_02053e88(camera);
-    Vec3 view = func_02053dd0(camera, (Unk02003260C *) kiri->mMap);
+    Vec3 view = func_02053dd0(camera, kiri->mMap);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = 0;
     reg_G3_MTX_MODE = 0;
@@ -1969,16 +1969,16 @@ static inline void WriteZentaiVtx(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | (u16) y << 16;
     reg_G3_VTX_16 = z;
 }
-void SetMapWeatherKomorebiLevel(MapWeatherSetView *view, s32 level) {
+void SetMapWeatherKomorebiLevel(MapWeatherLayers *view, s32 level) {
     view->mKomorebi.mLevel = level;
 }
 
-void SetMapWeatherKomorebiOffset(MapWeatherSetView *view, s32 offsetX, s32 offsetY) {
+void SetMapWeatherKomorebiOffset(MapWeatherLayers *view, s32 offsetX, s32 offsetY) {
     view->mKomorebi.mOffsetX = offsetX;
     view->mKomorebi.mOffsetY = offsetY;
 }
 
-void SetMapWeatherKiriWhiteVisible(MapWeatherSetView *view, s32 shown) {
+void SetMapWeatherKiriWhiteVisible(MapWeatherLayers *view, s32 shown) {
     view->mKiriWhiteOn = shown;
     if (shown != 0) {
         view->mKiriWhite.mVisible = 1;
@@ -1987,11 +1987,11 @@ void SetMapWeatherKiriWhiteVisible(MapWeatherSetView *view, s32 shown) {
     }
 }
 
-void SetMapWeatherKiriWhiteLevel(MapWeatherSetView *view, s32 level) {
+void SetMapWeatherKiriWhiteLevel(MapWeatherLayers *view, s32 level) {
     view->mKiriWhite.mLevel = level;
 }
 
-void SetMapWeatherKiriBlackVisible(MapWeatherSetView *view, s32 shown) {
+void SetMapWeatherKiriBlackVisible(MapWeatherLayers *view, s32 shown) {
     view->mKiriBlackOn = shown;
     if (shown != 0) {
         view->mKiriBlack.mVisible = 1;
@@ -2000,11 +2000,11 @@ void SetMapWeatherKiriBlackVisible(MapWeatherSetView *view, s32 shown) {
     }
 }
 
-void SetMapWeatherKiriBlackLevel(MapWeatherSetView *view, s32 level) {
+void SetMapWeatherKiriBlackLevel(MapWeatherLayers *view, s32 level) {
     view->mKiriBlack.mLevel = level;
 }
 
-void SetMapWeatherKiri3(MapWeatherSetView *view, s32 shown, s32 frames) {
+void SetMapWeatherKiri3(MapWeatherLayers *view, s32 shown, s32 frames) {
     if (frames == -1) {
         frames = MAP_WEATHER_DEFAULT_FADE_FRAMES;
     }

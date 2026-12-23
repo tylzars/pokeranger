@@ -165,7 +165,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
       mUnk_1a2d(0), mUnk_1a2e(0), mUnk_1a2f(0), mUnk_1a30(0), mUnk_1a31(0), mUnk_1a32(1), mUnk_1a33(0), mUnk_1a3c(0),
       mUnk_1a64(a->mUnk_08), mUnk_1a6c(0), mUnk_1a70(0), mUnk_1a74(0), mUnk_1a78(0) {
     s32 f;
-    Unk020519ccI *p;
+    Unk0204fc00B *p;
     s32 g;
     s32 k;
     Unk02096248C s;
@@ -216,7 +216,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         }
     }
     if (mUnk_0350 != 0) {
-        mUnk_1ae8 = (Unk020519ccI *) AllocBlock(0xa000);
+        mUnk_1ae8 = (Unk0204fc00B *) AllocBlock(0xa000);
         p = mUnk_1ae8;
         for (g = 0; g < 0x800; g++) {
             p->mUnk_00 = p - 1;
@@ -446,7 +446,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         y = func_02059a24(y, this, (MapObjectSpawnList *) x, b);
     }
     mUnk_19e4 = y;
-    mUnk_1ae0 = func_0205e488((Unk02040018E *) this, b);
+    mUnk_1ae0 = func_0205e488(this, b);
     if (h != 0 || i != 0) {
         if (mUnk_1ae0 != 0) {
             mUnk_1ae0->func_v17(0, 0);
@@ -727,10 +727,10 @@ s32 Map::vfunc_2() {
 }
 
 s32 Map::vfunc_4() {
-    UnkStruct_020f44bc_2 *p = data_020f44bc->mUnk_6f2c;
-    data_020f44bc->mUnk_6f2c = (UnkStruct_020f44bc_2 *) this;
+    Map *p = data_020f44bc->mUnk_6f2c;
+    data_020f44bc->mUnk_6f2c = this;
     if (mUnk_19e4 != 0) {
-        func_02058ebc(mUnk_19e4, (Unk02040018E *) this, 0);
+        func_02058ebc(mUnk_19e4, this, 0);
     }
     data_020f44bc->mUnk_6f2c = p;
     return 0;
@@ -1008,21 +1008,21 @@ void func_020503b4(Map *a, s32 b) {
     }
 }
 
-Vec3 func_0205032c(Unk02040018E *a, s32 b) {
-    Unk020519ccM *m = ((MapData *) ((u8 *) a + 4))->GetMapCollEntry(b);
+Vec3 func_0205032c(Map *a, s32 b) {
+    Unk020519ccM *m = a->GetMapCollEntry(b);
     Vec3 v = a->mUnk_19ec;
     v.x = v.x + (((m->mUnk_14 + m->mUnk_18 + 1) << 12) >> 1);
     v.z = v.z + (((m->mUnk_16 + m->mUnk_1a + 1) << 12) >> 1);
     return v;
 }
 
-void func_02050318(Unk02040018E *a, s32 b, s32 c) {
+void func_02050318(Map *a, s32 b, s32 c) {
     if (a->mUnk_1a34 != 0) {
         a->mUnk_1a34[b] = c;
     }
 }
 
-s32 func_020502bc(Unk02040018E *a, s32 b) {
+s32 func_020502bc(Map *a, s32 b) {
     s32 r;
     if (gMissionState == 0 || GetVariable(gMissionState, 0x1000d6) != 1) {
         if (a->mUnk_1a34 != 0) {
@@ -1037,7 +1037,7 @@ s32 func_020502bc(Unk02040018E *a, s32 b) {
 }
 
 Vec3 func_02050244(void *a, MapRecord *b) {
-    Unk02040018E *p = (Unk02040018E *) a;
+    Map *p = (Map *) a;
     Vec3 v = p->mUnk_19ec;
     v.x = v.x + ((b->mUnk_08 + (b->mUnk_04 * 8 + 4)) << 9);
     v.z = v.z + ((b->mUnk_06 * 8 + 4 - b->mUnk_09) << 9);
@@ -1128,7 +1128,7 @@ s32 func_0204ff84(void *a, u32 b) {
     return 0x1000;
 }
 
-u32 func_0204ff5c(Unk02003260C *a, u32 b) {
+u32 func_0204ff5c(Map *a, u32 b) {
     if (a->mUnk_19e4 == 0) {
         return 0;
     }
@@ -1153,9 +1153,9 @@ void Map::vfunc_18(u8 a) {
     }
 }
 
-int func_0204fe90(Unk0204fe90 *a, Vec3 *b, int c, int d) {
-    s32 x = b->x - a->mUnk_1a04;
-    s32 y = (b->z + b->y) - (a->mUnk_1a0c + a->mUnk_1a08);
+int func_0204fe90(Map *a, Vec3 *b, int c, int d) {
+    s32 x = b->x - a->mUnk_1a04.x;
+    s32 y = (b->z + b->y) - (a->mUnk_1a04.z + a->mUnk_1a04.y);
     if (x < 0) {
         x = -x;
     }
@@ -1183,7 +1183,7 @@ static inline Unk0204fe18A func_0204fe18_inline(Vec3 *p) {
     return r;
 }
 
-int func_0204fe18(Unk0204fe90 *a, Vec3 *b, Vec3 *c) {
+int func_0204fe18(Map *a, Vec3 *b, Vec3 *c) {
     Unk0204fe18A p = func_0204fe18_inline(b);
     Unk0204fe18A q = func_0204fe18_inline(c);
     Vec3 v;
@@ -1201,11 +1201,11 @@ int func_0204fe18(Unk0204fe90 *a, Vec3 *b, Vec3 *c) {
     return func_0204fe90(a, &v, f >> 9, g >> 9);
 }
 
-Vec3 func_0204fd64(Unk02040018E *a) {
-    Unk0201b854G *g = a->mUnk_354;
+Vec3 func_0204fd64(Map *a) {
+    MapCollHeader *g = a->mUnk_0350;
     s32 n = g != 0 ? g->mUnk_18 : 0;
     if (n > 1) {
-        return func_02050244(a, GetMapRecord((u8 *) a + 4, 1));
+        return func_02050244(a, a->GetMapRecord(1));
     }
     Vec3 v;
     v.x = a->mUnk_19f8.x;
@@ -1242,7 +1242,7 @@ s32 func_0204fd08(Map *a, s32 b) {
     return 2;
 }
 
-TerrainStepEffects func_0204fcc8(Unk02040018E *a, s32 b) {
+TerrainStepEffects func_0204fcc8(Map *a, s32 b) {
     TerrainStepEffects v;
     Unk0204fc68A *r = func_0204fd28(a, b);
     if (r != 0) {
@@ -1263,7 +1263,7 @@ u16 func_0204fca8(void *a, u32 b) {
     return 0;
 }
 
-s32 func_0204fc68(Unk02040018E *a, s32 b) {
+s32 func_0204fc68(Map *a, s32 b) {
     Unk0204fc68A *r = func_0204fd28(a, 0x100);
     if (b == 0) {
         if (r != 0) {
@@ -1277,7 +1277,7 @@ s32 func_0204fc68(Unk02040018E *a, s32 b) {
     return 0;
 }
 
-Unk0204fc00B *func_0204fc00(Unk02040018E *a, int b) {
+Unk0204fc00B *func_0204fc00(Map *a, int b) {
     if (b > 0) {
         Unk0204fc00B *h = a->mUnk_1ae4;
         Unk0204fc00B *p = h;
@@ -1296,11 +1296,11 @@ Unk0204fc00B *func_0204fc00(Unk02040018E *a, int b) {
     return 0;
 }
 
-void func_0204fbb4(Map *a, Unk020519ccI *b) {
+void func_0204fbb4(Map *a, Unk0204fc00B *b) {
     if (b == 0) {
         return;
     }
-    Unk020519ccI *p = b;
+    Unk0204fc00B *p = b;
     while (p->mUnk_04 != 0) {
         p = p->mUnk_04;
     }
@@ -1368,7 +1368,7 @@ void func_0204f9b8(Map *a, s32 b, s32 c) {
     }
 }
 
-void func_0204f930(Unk02040018E *a, s32 b, s32 c) {
+void func_0204f930(Map *a, s32 b, s32 c) {
     if (b != 0) {
         StartColorFade(&a->mUnk_1a7c[4], 0, 0, 0);
         StartColorFade(&a->mUnk_1a7c[4], 0, 30, c);
@@ -1384,10 +1384,10 @@ void func_0204f90c(Map *a, s32 b) {
     }
 }
 
-void func_0204f8cc(Unk02040018E *a, s32 b) {
+void func_0204f8cc(Map *a, s32 b) {
     MapBg *p = a->mUnk_19dc;
     if (p != 0) {
-        Unk02096248F *c = a->mUnk_360 != 0 ? a->mUnk_360[b] : 0;
+        Unk02096248F *c = a->mUnk_035c != 0 ? ((Unk02096248F **) a->mUnk_035c)[b] : 0;
         if (c != 0) {
             func_0205407c(p, c);
         }
@@ -1406,12 +1406,12 @@ void func_0204f818(Map *a, Unk02003260A *b) {
             if (e > 100) {
                 e = 100;
             }
-            ((Unk02040018E *) a)->mUnk_1a38[c] = e * 2 + 1;
+            ((Map *) a)->mUnk_1a38[c] = e * 2 + 1;
         }
     }
 }
 
-s32 func_0204f810(Unk02040018E *a, s32 b) {
+s32 func_0204f810(Map *a, s32 b) {
     return 0;
 }
 
@@ -1455,7 +1455,7 @@ void func_0204f6b0(Map *a, s32 b) {
     }
 }
 
-s32 func_0204f5ec(Unk02040018E *a, Unk02003260A *b) {
+s32 func_0204f5ec(Map *a, Unk02003260A *b) {
     if (b->vfunc_08() != 5) {
         return 0;
     }
@@ -1567,7 +1567,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
                 s.mUnk_28 = mUnk_1af0;
                 s.mUnk_2c = 0;
                 s.mUnk_2a = 0;
-                p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) this);
+                p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, this);
                 func_02004a24((UnkStruct_02007bc4 *) p);
                 SetCharacterHandle(&mUnk_1bc8[e].mUnk_00, p);
                 mUnk_1bc8[e].mUnk_08 = a->mUnk_34[e].mUnk_18;
@@ -1738,9 +1738,9 @@ Unk02003260A *func_0204e954(MapSnatch *a, s32 b, Vec3 *c, Unk02003260A *d) {
     s.mUnk_2a = 0;
     a->mUnk_1b2e = 1;
     if (d != 0) {
-        d = (Unk02003260A *) new (d) Pokemon(&s, (Unk02040018E *) a);
+        d = (Unk02003260A *) new (d) Pokemon(&s, a);
     } else {
-        d = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) a);
+        d = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
     }
     a->mUnk_1b2e = 0;
     return d;
@@ -2113,7 +2113,7 @@ void func_0204dbd8(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) a);
+    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
     a->mUnk_1b70 = (UnkStruct_020346f0 *) p;
     a->mUnk_1b70->SetState109WithValue(data_020f4724->mUnk_0b4.mUnk_10a);
     func_0207082c(data_020f4724, 0);
@@ -2141,7 +2141,7 @@ void func_0204dab4(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) a);
+    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
     a->mUnk_1b70 = (UnkStruct_020346f0 *) p;
     a->mUnk_1b70->SetState111();
     func_020707e8(data_020f4724);
@@ -2168,7 +2168,7 @@ void func_0204d968(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) a);
+    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
     a->mUnk_1b70 = (UnkStruct_020346f0 *) p;
     a->mUnk_1b70->SetState112();
     a->mUnk_1b82 = data_020f4724->mUnk_204;
@@ -2216,7 +2216,7 @@ void func_0204d7cc(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) a);
+    p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
     a->mUnk_1b70 = (UnkStruct_020346f0 *) p;
     a->mUnk_1b70->SetState113();
     a->vfunc_52(1);
@@ -3869,7 +3869,7 @@ void MapSnatch::vfunc_43(Unk0204efa8A *a) {
             s.mUnk_28 = mUnk_1af0;
             s.mUnk_2c = 0;
             s.mUnk_2a = 0;
-            p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) this);
+            p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, this);
             ((UnkStruct_020346f0 *) p)->SetState15();
             for (j = 0; j < 8; j++) {
                 if (IsCharacterHandleValid(&mUnk_1bc8[j]) == 0) {
@@ -3979,7 +3979,7 @@ void MapSnatch::vfunc_49(u8 a) {
     mUnk_19e8->mUnk_4da8 = a;
 }
 
-void MapSnatch::vfunc_50(Unk02003260A *a) {
+void MapSnatch::vfunc_50(Unk02003260A *a, s32 b) {
     s16 x;
     s16 y;
     s32 k;
@@ -4077,7 +4077,7 @@ void MapSnatch::vfunc_51() {
     mUnk_1b06 = 1;
 }
 
-s32 MapSnatch::vfunc_80(void **a) {
+s32 MapSnatch::vfunc_80(Unk02049e1cG **a) {
     *a = mUnk_1fc0;
     return mUnk_1fbc;
 }
@@ -4398,9 +4398,7 @@ MapMgr::~MapMgr() {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mUnk_6f1c[i] != 0) {
-            if (mUnk_6f1c[i] != 0) {
-                mUnk_6f1c[i]->vfunc_04();
-            }
+            delete mUnk_6f1c[i];
         }
     }
     FreeBlock(mUnk_6f34);
@@ -4419,7 +4417,7 @@ void MapMgr::func_020480ec(s32 a) {
             for (j = 0; j < 5; j++) {
                 if (mUnk_6b6c[j].mUnk_60 != 0) {
                     Vec3 v = (const Vec3 &) func_02053e88(&mUnk_6b6c[j]);
-                    if (mUnk_6f1c[i]->vfunc_34(&v) != 0) {
+                    if (mUnk_6f1c[i]->vfunc_13(&v) != 0) {
                         f[i] = 1;
                         break;
                     }
@@ -4432,12 +4430,12 @@ void MapMgr::func_020480ec(s32 a) {
             for (b = 0; b < 4; b++) {
                 if (mUnk_6f1c[b] != 0) {
                     if (f[b] != 0) {
-                        mUnk_6f1c[b]->vfunc_38(&(const Vec3 &) func_02053dd0(mUnk_6f18, mUnk_6f1c[b]));
+                        mUnk_6f1c[b]->vfunc_14(&(const Vec3 &) func_02053dd0(mUnk_6f18, mUnk_6f1c[b]));
                     } else {
-                        mUnk_6f1c[b]->vfunc_38(&(const Vec3 &) func_02053e88(mUnk_6f18));
+                        mUnk_6f1c[b]->vfunc_14(&(const Vec3 &) func_02053e88(mUnk_6f18));
                     }
                     if (f[b] != 0 || mUnk_6f1c[b]->mUnk_1a64 != 2) {
-                        mUnk_6f2c = (UnkStruct_020f44bc_2 *) mUnk_6f1c[b];
+                        mUnk_6f2c = mUnk_6f1c[b];
                         if (mUnk_6f2c->vfunc_82() != 0) {
                             mUnk_6f2c->vfunc_3();
                             mUnk_6f2c->vfunc_83();
@@ -4456,7 +4454,7 @@ void MapMgr::func_020480ec(s32 a) {
             for (b = 0; b < 4; b++) {
                 if (mUnk_6f1c[b] != 0) {
                     if (f[b] != 0 || mUnk_6f1c[b]->mUnk_1a64 != 2) {
-                        mUnk_6f2c = (UnkStruct_020f44bc_2 *) mUnk_6f1c[b];
+                        mUnk_6f2c = mUnk_6f1c[b];
                         if (mUnk_6f2c->vfunc_82() != 0) {
                             mUnk_6f2c->vfunc_6();
                             mUnk_6f2c->vfunc_83();
@@ -4468,7 +4466,7 @@ void MapMgr::func_020480ec(s32 a) {
         }
         for (b = 0; b < 4; b++) {
             if (mUnk_6f1c[b] != 0) {
-                mUnk_6f2c = (UnkStruct_020f44bc_2 *) mUnk_6f1c[b];
+                mUnk_6f2c = mUnk_6f1c[b];
                 if (mUnk_6f2c->vfunc_82() != 0) {
                     mUnk_6f2c->vfunc_9();
                     mUnk_6f2c->vfunc_83();
@@ -4492,11 +4490,11 @@ void MapMgr::func_020480bc() {
     func_020480ec(0);
 }
 
-static inline Unk02003260C *func_02047f58_inline(MapMgr *p, Vec3 *v) {
+static inline Map *func_02047f58_inline(MapMgr *p, Vec3 *v) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (p->mUnk_6f1c[i] != 0) {
-            if (p->mUnk_6f1c[i]->vfunc_34(v) != 0) {
+            if (p->mUnk_6f1c[i]->vfunc_13(v) != 0) {
                 return p->mUnk_6f1c[i];
             }
         }
@@ -4510,17 +4508,17 @@ void MapMgr::func_02047f58() {
         Vec3 v = func_02053e88(mUnk_6f18);
         mUnk_6f30 = func_02047f58_inline(this, &v);
         if (mUnk_6f30 != 0) {
-            if (mUnk_6f30->vfunc_148() != 0) {
+            if (mUnk_6f30->vfunc_82() != 0) {
                 Vec3 w = func_02053dd0(mUnk_6f18, mUnk_6f30);
-                mUnk_6f30->vfunc_38(&w);
-                mUnk_6f30->vfunc_1c(mUnk_6f18);
-                mUnk_6f30->vfunc_14c();
+                mUnk_6f30->vfunc_14(&w);
+                mUnk_6f30->vfunc_7(mUnk_6f18);
+                mUnk_6f30->vfunc_83();
             }
         }
     }
     if (mUnk_6f30 != 0) {
         UnkStruct_020f18c8 *g = data_020f18c8;
-        func_0201ff7c(g, ((Map *) mUnk_6f30)->func_020510f8());
+        func_0201ff7c(g, mUnk_6f30->func_020510f8());
     } else {
         func_0201ff7c(data_020f18c8, 0x7f);
     }
@@ -4600,11 +4598,11 @@ Vec3 MapMgr::func_02047d24(Vec3 *a) {
     return r;
 }
 
-void func_02047ce8(void *a, s32 b, s32 c, Unk02040018E *d) {
+void func_02047ce8(void *a, s32 b, s32 c, Map *d) {
     SpawnPartyCharacter(&gGameData->mParties[b], c, d);
 }
 
-void func_02047c6c(void *a, s32 b, Unk02040018E *c, s32 d) {
+void func_02047c6c(void *a, s32 b, Map *c, s32 d) {
     u32 i;
     if (d != 0) {
         func_02047ce8(a, b, 0, c);
@@ -4634,13 +4632,13 @@ Vec3 func_02047acc(MapMgr *a, u32 b) {
     Unk020f18b4B *p = gMissionData->mUnk_134;
     Unk020f18b4C *t = p ? p->mUnk_14 : 0;
     if (t) {
-        Unk02003260C *c;
+        Map *c;
         MapMgr *g = data_020f44bc;
         s32 k = t[b].mUnk_00;
         int i;
         for (i = 0; i < 4; i++) {
             c = g->mUnk_6f1c[i];
-            if (c && k == c->mUnk_08) {
+            if (c && k == c->mUnk_04) {
                 goto found;
             }
         }
@@ -4712,9 +4710,9 @@ Unk0204efa8A func_020479ac(s16 a, Map *b, Vec3 *c) {
 void func_02047960(MapMgr *a) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        Map *p = (Map *) a->mUnk_6f1c[i];
+        Map *p = a->mUnk_6f1c[i];
         if (p != 0 && p->mUnk_19e4 != 0) {
-            func_02058ebc(p->mUnk_19e4, (Unk02040018E *) p, 1);
+            func_02058ebc(p->mUnk_19e4, p, 1);
         }
     }
 }
@@ -4730,14 +4728,14 @@ void func_02047900(MapMgr *a, SaveData *b) {
     b->mUnk_0cb8 = a->mUnk_04.mValue;
 }
 
-Unk02003260C *func_02047814(MapMgr *a, Unk0204efa8A *b, Unk020519ccB *c) {
+Map *func_02047814(MapMgr *a, Unk0204efa8A *b, Unk020519ccB *c) {
     s32 i;
     if (b->mUnk_0c != 0) {
         for (i = 0; i < 4; i++) {
-            Unk02003260C *p = a->mUnk_6f1c[i];
+            Map *p = a->mUnk_6f1c[i];
             if (p != 0) {
                 enum Unk02047814A { Unk02047814A_0 };
-                Unk02047814A g = (Unk02047814A) p->mUnk_08;
+                Unk02047814A g = (Unk02047814A) p->mUnk_04;
                 if (b->mUnk_00 == g) {
                     p->mUnk_1a32++;
                     return a->mUnk_6f1c[i];
@@ -4747,21 +4745,21 @@ Unk02003260C *func_02047814(MapMgr *a, Unk0204efa8A *b, Unk020519ccB *c) {
     }
     for (i = 0; i < 4; i++) {
         if (a->mUnk_6f1c[i] == 0) {
-            a->mUnk_6f1c[i] = (Unk02003260C *) new Map(b, c, 0x1c, 10, 0x7000);
+            a->mUnk_6f1c[i] = new Map(b, c, 0x1c, 10, 0x7000);
             return a->mUnk_6f1c[i];
         }
     }
     return 0;
 }
 
-Unk02003260C *func_0204774c(MapMgr *a, Unk0204efa8A *b) {
+Map *func_0204774c(MapMgr *a, Unk0204efa8A *b) {
     s32 i;
     if (b->mUnk_0c != 0) {
         for (i = 0; i < 4; i++) {
-            Unk02003260C *p = a->mUnk_6f1c[i];
+            Map *p = a->mUnk_6f1c[i];
             if (p != 0) {
                 enum Unk0204774cA { Unk0204774cA_0 };
-                Unk0204774cA g = (Unk0204774cA) p->mUnk_08;
+                Unk0204774cA g = (Unk0204774cA) p->mUnk_04;
                 if (b->mUnk_00 == g) {
                     p->mUnk_1a32++;
                     return a->mUnk_6f1c[i];
@@ -4771,24 +4769,22 @@ Unk02003260C *func_0204774c(MapMgr *a, Unk0204efa8A *b) {
     }
     for (i = 0; i < 4; i++) {
         if (a->mUnk_6f1c[i] == 0) {
-            a->mUnk_6f1c[i] = (Unk02003260C *) new MapSnatch(b);
+            a->mUnk_6f1c[i] = new MapSnatch(b);
             return a->mUnk_6f1c[i];
         }
     }
     return 0;
 }
 
-void func_020476d4(MapMgr *a, Unk02003260C *b) {
+void func_020476d4(MapMgr *a, Map *b) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (a->mUnk_6f1c[i] == b) {
-            Unk02003260C *p = a->mUnk_6f1c[i];
+            Map *p = a->mUnk_6f1c[i];
             p->mUnk_1a32--;
             if (p->mUnk_1a32 == 0) {
                 a->mUnk_6f1c[i] = 0;
-                if (b != 0) {
-                    b->vfunc_04();
-                }
+                delete b;
             }
             break;
         }
@@ -4811,7 +4807,7 @@ Vec3 *Map::vfunc_15() {
     return &mUnk_1a04;
 }
 
-void Map::vfunc_14(Vec3 *a) {
+void Map::vfunc_14(const Vec3 *a) {
     mUnk_1a04 = *a;
     VEC_Subtract(&mUnk_1a04, &mUnk_19ec, &mUnk_1a10);
 }
@@ -4900,7 +4896,7 @@ void MapSnatch::vfunc_31(s32 a) {
     mUnk_1b14 = mUnk_1b18;
 }
 
-s32 MapSnatch::vfunc_30() {
+u32 MapSnatch::vfunc_30() {
     if (vfunc_25()) {
         if (mUnk_1aff == 0) {
             return mUnk_1b18;
@@ -4939,7 +4935,7 @@ Vec3 *MapSnatch::vfunc_17() {
 s32 Map::vfunc_81(UnkStruct_020346f0 *a) {
     return 0;
 }
-s32 Map::vfunc_80(void **a) {
+s32 Map::vfunc_80(Unk02049e1cG **a) {
     return 0;
 }
 void Map::vfunc_79() {}

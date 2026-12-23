@@ -5,7 +5,7 @@
 #include "main/code_0201c184.h"
 #include "main/code_020027b8.h"
 
-class Unk02040018E;
+class Map;
 struct Unk0205d34cA;
 class MapSpecialFgmPoint;
 
@@ -35,7 +35,7 @@ public:
         return ::operator new(a);
     }
     MapSpecial();
-    MapSpecial(Unk02040018E *a);
+    MapSpecial(Map *a);
     virtual ~MapSpecial();
     virtual void func_v2(Unk0205dbd4A *a);
     virtual void func_v3(Unk0205dbd4A *a);
@@ -76,7 +76,7 @@ public:
     /* 05 */ u8 mUnk_05;
     /* 06 */ u8 mUnk_06;
     /* 07 */ u8 pad_07[0x1];
-    /* 08 */ Unk02040018E *mUnk_08;
+    /* 08 */ Map *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ MapSpecialFgmPoint *mUnk_14;
@@ -87,11 +87,11 @@ public:
     /* 50 */ Unk0205dbd4C mUnk_50[4];
 };
 
-MapSpecial *func_0205e488(Unk02040018E *a, Unk020519ccB *b);
+MapSpecial *func_0205e488(Map *a, Unk020519ccB *b);
 
 class MapSpecialLaplace {
 public:
-    MapSpecialLaplace(Unk02040018E *a, s32 b);
+    MapSpecialLaplace(Map *a, s32 b);
     virtual ~MapSpecialLaplace();
 };
 
@@ -111,12 +111,12 @@ public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    MapSpecialFgmPoint(Unk02040018E *a, Unk0205e2d0B *b, s32 c);
+    MapSpecialFgmPoint(Map *a, Unk0205e2d0B *b, s32 c);
     virtual ~MapSpecialFgmPoint();
     void func_0205e140();
     void func_0205e2bc(s32 a);
 
-    /* 04 */ Unk02040018E *mUnk_04;
+    /* 04 */ Map *mUnk_04;
     /* 08 */ MapFgmHandle *mUnk_08;
     /* 0c */ Unk0205e2d0A *mUnk_0c;
     /* 10 */ s16 mUnk_10;
@@ -125,7 +125,7 @@ public:
 
 class MapSpecialEnemybaseSensor : public MapSpecial {
 public:
-    MapSpecialEnemybaseSensor(Unk02040018E *a);
+    MapSpecialEnemybaseSensor(Map *a);
     virtual ~MapSpecialEnemybaseSensor() {}
     void func_0205c70c(s32 a, s32 b);
     UnkStruct_020346f0 *func_0205c7c8(UnkStruct_020346f0 *a, s32 b);
@@ -148,7 +148,7 @@ struct Unk0205c1fcA {
 
 class MapSpecialSeaTide : public MapSpecial {
 public:
-    MapSpecialSeaTide(Unk02040018E *a);
+    MapSpecialSeaTide(Map *a);
     virtual ~MapSpecialSeaTide();
     s32 func_0205c3f4(Vec3 *a);
     virtual void func_v4();
@@ -180,7 +180,7 @@ public:
 
 class MapSpecialZero1 : public MapSpecial {
 public:
-    MapSpecialZero1(Unk02040018E *a);
+    MapSpecialZero1(Map *a);
     virtual ~MapSpecialZero1() {}
     virtual Unk02003260A *func_v26();
 
@@ -189,7 +189,7 @@ public:
 
 class MapSpecialDragonFire : public MapSpecial {
 public:
-    MapSpecialDragonFire(Unk02040018E *a, const Unk0205d34cA *b, s32 c);
+    MapSpecialDragonFire(Map *a, const Unk0205d34cA *b, s32 c);
     virtual ~MapSpecialDragonFire();
     void func_0205d254(s32 a);
     virtual void func_v2(Unk0205dbd4A *a);
@@ -205,7 +205,7 @@ public:
 
 class MapSpecialDragonWind : public MapSpecial {
 public:
-    MapSpecialDragonWind(Unk02040018E *a);
+    MapSpecialDragonWind(Map *a);
     virtual ~MapSpecialDragonWind();
     virtual void func_v2(Unk0205dbd4A *a);
     virtual void func_v3(Unk0205dbd4A *a);
@@ -222,7 +222,7 @@ public:
 
 class MapSpecialSouth : public MapSpecialZero1, public MapSpecialLaplace {
 public:
-    MapSpecialSouth(Unk02040018E *a);
+    MapSpecialSouth(Map *a);
     virtual ~MapSpecialSouth() {}
 };
 
@@ -264,8 +264,8 @@ struct Unk0205d34cC {
     /* 08 */ u16 mUnk_08;
 };
 
-UnkStruct_020346f0 *func_0205bea8(Unk02040018E *a, Vec3 *b);
-UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b);
+UnkStruct_020346f0 *func_0205bea8(Map *a, Vec3 *b);
+UnkStruct_020346f0 *func_0205bfa4(Map *a, Vec3 *b);
 
 struct Unk0205d0d4A {
     /* 00 */ s32 mUnk_00;
@@ -279,7 +279,7 @@ s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d);
 
 class MapSpecialForest2 : public MapSpecial {
 public:
-    MapSpecialForest2(Unk02040018E *a);
+    MapSpecialForest2(Map *a);
     virtual ~MapSpecialForest2();
     virtual void func_v4();
     virtual void func_v5();
@@ -293,7 +293,7 @@ public:
 
 class MapSpecialMountain : public MapSpecial {
 public:
-    MapSpecialMountain(Unk02040018E *a);
+    MapSpecialMountain(Map *a);
     virtual ~MapSpecialMountain();
     virtual void func_v4();
     virtual void func_v5();
@@ -307,7 +307,7 @@ public:
 
 class MapSpecialForestSunlight : public MapSpecial {
 public:
-    MapSpecialForestSunlight(Unk02040018E *a);
+    MapSpecialForestSunlight(Map *a);
     virtual ~MapSpecialForestSunlight();
     virtual void func_v4();
     virtual void func_v5();
@@ -318,14 +318,14 @@ public:
 
 class MapSpecialHarbor : public MapSpecial, public MapSpecialLaplace {
 public:
-    MapSpecialHarbor(Unk02040018E *a);
+    MapSpecialHarbor(Map *a);
     virtual ~MapSpecialHarbor() {}
     virtual void func_v4();
 };
 
 class MapSpecialScroll : public MapSpecial {
 public:
-    MapSpecialScroll(Unk02040018E *a, s32 b, s32 c);
+    MapSpecialScroll(Map *a, s32 b, s32 c);
     virtual ~MapSpecialScroll();
     void func_0205ba44();
     void func_0205bafc(s32 a);
@@ -349,7 +349,7 @@ public:
 
 class MapSpecialSubmarine : public MapSpecialScroll {
 public:
-    MapSpecialSubmarine(Unk02040018E *a, s32 b, s32 c, u8 d);
+    MapSpecialSubmarine(Map *a, s32 b, s32 c, u8 d);
     virtual ~MapSpecialSubmarine() {}
     virtual void func_v2(Unk0205dbd4A *a);
     virtual void func_v3(Unk0205dbd4A *a);

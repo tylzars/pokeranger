@@ -1,5 +1,6 @@
 #include "main/code_0201f8d4.h"
 #include "main/code_02007558.h"
+#include "main/code_02047210.h"
 #include "main/code_020b62ac.h"
 #include "main/code_0206fd84.h"
 #include "main/code_02003260.h"
@@ -387,7 +388,7 @@ void func_0201fb7c(void *a, s32 b) {
     u32 l;
     Vec3 *v;
     UnkStruct_02007bc4 *n;
-    Unk02040018E *o;
+    Map *o;
     if (b == 0) {
         t = data_020f194c[b].mUnk_0c;
         if (t > 0 && t < 0x1000) {

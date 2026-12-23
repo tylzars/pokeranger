@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-static inline s32 IsObjectPointNearScreen(Unk02040018E *map, s32 offsetX, s32 offsetZ) {
+static inline s32 IsObjectPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
     if (map != NULL) {
         Vec3 point = map->mUnk_19ec;
         point.x += offsetX << 9;
@@ -17,7 +17,7 @@ static inline s32 IsObjectPointNearScreen(Unk02040018E *map, s32 offsetX, s32 of
     }
     return FALSE;
 }
-static inline s32 IsObjectNearPlayer(Unk02040018E *map, MapObjectSpawn *spawn) {
+static inline s32 IsObjectNearPlayer(Map *map, MapObjectSpawn *spawn) {
     if (map != NULL) {
         Vec3 point = map->mUnk_19ec;
         point.x += spawn->mX << 9;
@@ -27,7 +27,7 @@ static inline s32 IsObjectNearPlayer(Unk02040018E *map, MapObjectSpawn *spawn) {
     }
     return FALSE;
 }
-static inline s32 IsGeneListSpawnNearPlayer(Unk02040018E *map, MapObjectSpawn *spawn) {
+static inline s32 IsGeneListSpawnNearPlayer(Map *map, MapObjectSpawn *spawn) {
     if (map != NULL) {
         Vec3 point = map->mUnk_19ec;
         point.x += spawn->mX << 9;
@@ -37,8 +37,7 @@ static inline s32 IsGeneListSpawnNearPlayer(Unk02040018E *map, MapObjectSpawn *s
     }
     return FALSE;
 }
-void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Unk02040018E *map,
-                           s32 force) {
+void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map, s32 force) {
     Unk02003260A *object;
     Unk02003260A *character;
     s32 progress;

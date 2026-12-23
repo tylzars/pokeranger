@@ -353,7 +353,7 @@ struct Unk02023760A {
 
 enum Unk02023760B { Unk02023760B_0 };
 
-static inline Unk02023760A func_02023760_inline(UnkStruct_020f44bc_2 *a, Vec3 *b) {
+static inline Unk02023760A func_02023760_inline(Map *a, Vec3 *b) {
     Unk02023760A c;
     Unk02023760B d = (Unk02023760B) (((b->z - a->mUnk_1a10.z - a->mUnk_19ec.z) >> 9) -
                                      ((b->y - a->mUnk_1a10.y - a->mUnk_19ec.y) >> 9));
@@ -363,7 +363,7 @@ static inline Unk02023760A func_02023760_inline(UnkStruct_020f44bc_2 *a, Vec3 *b
     return c;
 }
 
-static inline Unk02023760A func_02023760_inline2(UnkStruct_020f44bc_2 *a, Vec3 *b) {
+static inline Unk02023760A func_02023760_inline2(Map *a, Vec3 *b) {
     Unk02023760A c;
     if (a != 0) {
         c = func_02023760_inline(a, b);

@@ -17,8 +17,8 @@ void func_02047c34(void *a, s32 b, u32 c);
 #include "code_020c7d94.h"
 #include "main/code_02048acc.h"
 #include "main/code_0200a0d8.h"
+#include "main/code_0206e77c.h"
 
-class Unk02040018E;
 struct Unk020737c8D;
 
 class MapSnatch;
@@ -41,8 +41,8 @@ struct Unk02048fd0A {
     /* 0x08 */ u32 mUnk_08;
 };
 
-void func_02047c6c(void *a, s32 b, Unk02040018E *c, s32 d);
-void func_02047ce8(void *a, s32 b, s32 c, Unk02040018E *d);
+void func_02047c6c(void *a, s32 b, Map *c, s32 d);
+void func_02047ce8(void *a, s32 b, s32 c, Map *d);
 void func_02048ca8(MapSnatch *a);
 void func_02048d0c(MapSnatch *a);
 void func_02048e28(MapSnatch *a);
@@ -184,12 +184,6 @@ struct Unk020519ccB {
     /* 3060 */ Unk0205dbd4A mUnk_3060;
 };
 
-struct Unk020519ccI {
-    /* 00 */ Unk020519ccI *mUnk_00;
-    /* 04 */ Unk020519ccI *mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-};
-
 struct Unk020519ccJ {
     /* 00 */ u16 mUnk_00;
     /* 02 */ s16 mUnk_02;
@@ -212,12 +206,6 @@ struct Unk020519ccM {
     /* 16 */ u16 mUnk_16;
     /* 18 */ u16 mUnk_18;
     /* 1a */ u16 mUnk_1a;
-};
-
-struct Unk020519ccS {
-    /* 00 */ Unk020519ccM *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ Unk020519ccM *mUnk_10;
 };
 
 struct Unk020569d0A {
@@ -260,16 +248,22 @@ public:
     /* 14 */ void *mUnk_14;
 };
 
+struct MapCollHeader;
+struct Unk0204fc00B;
+struct Unk02049e1cG;
+
 class MapData {
 public:
     MapData(s32 a);
     inline void LocateGraphicsBlocks(const u8 *q, const u8 *w, const u8 *r);
     virtual ~MapData();
     Unk020519ccM *GetMapCollEntry(s32 a);
+    s32 LookupMapRecordIndex();
+    s32 FindMapRecordIndex(const char *name);
+    MapRecord *GetMapRecord(s32 index);
 
     /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 mUnk_0008;
-    /* 000c */ s32 mUnk_000c;
+    /* 0008 */ MapCellAttr mUnk_0008;
     /* 0010 */ Unk02003260V mUnk_0010[32];
     /* 0310 */ void *mUnk_0310;
     /* 0314 */ DataFile *mUnk_0314;
@@ -278,7 +272,7 @@ public:
     /* 034a */ u16 mUnk_034a;
     /* 034c */ u16 mUnk_034c;
     /* 034e */ u8 pad_034e[0x2];
-    /* 0350 */ Unk020519ccS *mUnk_0350;
+    /* 0350 */ MapCollHeader *mUnk_0350;
     /* 0354 */ u8 *mUnk_0354;
     /* 0358 */ s32 mUnk_0358;
     /* 035c */ s32 mUnk_035c;
@@ -320,7 +314,8 @@ public:
     /* 0045 */ u8 mPulseKiriOn;
     /* 0046 */ u8 mKazeOn;
     /* 0047 */ u8 mUnk_0047;
-    /* 0048 */ u8 pad_0048[0x4];
+    /* 0048 */ u8 mKiriZentaiOn;
+    /* 0049 */ u8 pad_0049[0x3];
     /* 004c */ Map *mMap;
     /* 0050 */ MapWeatherKomorebi mKomorebi;
     /* 007c */ MapWeatherKiri3 mKiri3;
@@ -390,25 +385,6 @@ public:
     /* 000a */ u8 pad_000a[0x2];
 };
 
-class Unk020519ccH {
-public:
-    Unk020519ccH(s32 a, s32 b, s32 c, HitAreaPool *d);
-    ~Unk020519ccH();
-
-    /* 0000 */ HitAreaPool *mUnk_0000;
-    /* 0004 */ Unk0206e77c *mUnk_0004;
-    /* 0008 */ Unk020655e0B *mUnk_0008;
-    /* 000c */ Unk020655e0B *mUnk_000c;
-    /* 0010 */ Unk020655e0B *mUnk_0010;
-    /* 0014 */ s32 mUnk_0014;
-    /* 0018 */ u16 mUnk_0018;
-    /* 001a */ u16 mUnk_001a;
-    /* 001c */ u16 mUnk_001c;
-    /* 001e */ u16 mUnk_001e;
-    /* 0020 */ Unk02048accH *mUnk_0020;
-    /* 0024 */ EffectFileStore mUnk_0024;
-};
-
 class Map : public MapBase, public MapData {
 public:
     virtual ~Map();
@@ -424,7 +400,7 @@ public:
     virtual PokemonList *vfunc_11();
     virtual s32 vfunc_12(UnkStruct_02053f40 *a, s32 b);
     virtual s32 vfunc_13(Vec3 *a);
-    virtual void vfunc_14(Vec3 *a);
+    virtual void vfunc_14(const Vec3 *a);
     virtual Vec3 *vfunc_15();
     virtual void vfunc_16(Vec3 *a);
     virtual Vec3 *vfunc_17();
@@ -440,7 +416,7 @@ public:
     virtual void vfunc_27(u8 a);
     virtual s32 vfunc_28();
     virtual s32 vfunc_29();
-    virtual s32 vfunc_30();
+    virtual u32 vfunc_30();
     virtual void vfunc_31(s32 a);
     virtual s32 vfunc_32();
     virtual void vfunc_33();
@@ -460,7 +436,7 @@ public:
     virtual void vfunc_47(u8 a);
     virtual void vfunc_48(u8 a);
     virtual void vfunc_49(u8 a);
-    virtual void vfunc_50(Unk02003260A *a);
+    virtual void vfunc_50(Unk02003260A *a, s32 b);
     virtual void vfunc_51();
     virtual void vfunc_52(s32 a);
     virtual s32 vfunc_53();
@@ -490,7 +466,7 @@ public:
     virtual s32 vfunc_77();
     virtual s32 vfunc_78();
     virtual void vfunc_79();
-    virtual s32 vfunc_80(void **a);
+    virtual s32 vfunc_80(Unk02049e1cG **a);
     virtual s32 vfunc_81(UnkStruct_020346f0 *a);
     virtual s32 vfunc_82();
     virtual void vfunc_83();
@@ -499,6 +475,7 @@ public:
         return ::operator new(a);
     }
     Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e);
+    Vec3 func_ov002_020fdbd0(Vec3 *b);
     void func_0205088c(s32 a, s32 b);
     void func_0205094c(s32 a, s32 b);
     s32 func_02050970();
@@ -571,8 +548,8 @@ public:
     /* 1a78 */ Unk02003260R *mUnk_1a78;
     /* 1a7c */ ColorFade mUnk_1a7c[5];
     /* 1ae0 */ MapSpecial *mUnk_1ae0;
-    /* 1ae4 */ Unk020519ccI *mUnk_1ae4;
-    /* 1ae8 */ Unk020519ccI *mUnk_1ae8;
+    /* 1ae4 */ Unk0204fc00B *mUnk_1ae4;
+    /* 1ae8 */ Unk0204fc00B *mUnk_1ae8;
 };
 
 extern Unk020519ccU *data_020f44d4;
@@ -638,7 +615,7 @@ public:
     virtual void vfunc_27(u8 a);
     virtual s32 vfunc_28();
     virtual s32 vfunc_29();
-    virtual s32 vfunc_30();
+    virtual u32 vfunc_30();
     virtual void vfunc_31(s32 a);
     virtual s32 vfunc_32();
     virtual void vfunc_33();
@@ -658,7 +635,7 @@ public:
     virtual void vfunc_47(u8 a);
     virtual void vfunc_48(u8 a);
     virtual void vfunc_49(u8 a);
-    virtual void vfunc_50(Unk02003260A *a);
+    virtual void vfunc_50(Unk02003260A *a, s32 b);
     virtual void vfunc_51();
     virtual void vfunc_52(s32 a);
     virtual s32 vfunc_53();
@@ -688,7 +665,7 @@ public:
     virtual s32 vfunc_77();
     virtual s32 vfunc_78();
     virtual void vfunc_79();
-    virtual s32 vfunc_80(void **a);
+    virtual s32 vfunc_80(Unk02049e1cG **a);
     virtual s32 vfunc_81(UnkStruct_020346f0 *a);
     void func_ov002_020fe204();
     void func_ov002_020fe244();
@@ -937,9 +914,9 @@ void func_02047960(MapMgr *a);
 s32 func_0204790c(MapMgr *a, s32 b, s32 c);
 struct SaveData;
 void func_02047900(MapMgr *a, SaveData *b);
-Unk02003260C *func_02047814(MapMgr *a, Unk0204efa8A *b, Unk020519ccB *c);
-Unk02003260C *func_0204774c(MapMgr *a, Unk0204efa8A *b);
-void func_020476d4(MapMgr *a, Unk02003260C *b);
+Map *func_02047814(MapMgr *a, Unk0204efa8A *b, Unk020519ccB *c);
+Map *func_0204774c(MapMgr *a, Unk0204efa8A *b);
+void func_020476d4(MapMgr *a, Map *b);
 s32 func_0204769c(MapMgr *a, s32 b, Map *c);
 
 #include "main/code_020649b8.h"
@@ -962,7 +939,7 @@ extern Unk020f4584 gCollisionList;
 u16 func_0204ff1c(MapSnatch *a);
 void func_0204ff28(MapSnatch *a, u32 b, u32 c);
 u16 func_0204ff50(MapSnatch *a);
-u32 func_0204ff5c(Unk02003260C *a, u32 b);
+u32 func_0204ff5c(Map *a, u32 b);
 s32 func_0204ff84(void *a, u32 b);
 s32 func_02050008(void *a, u32 b);
 s32 func_0205008c(void *a, u32 b);
@@ -970,9 +947,9 @@ s32 func_02050110(void *a, u32 b);
 s32 func_0205017c(void *a, u32 b);
 s32 func_020501e4(void *a, MapRecord *b);
 Vec3 func_02050244(void *a, MapRecord *b);
-s32 func_020502bc(Unk02040018E *a, s32 b);
-void func_02050318(Unk02040018E *a, s32 b, s32 c);
-Vec3 func_0205032c(Unk02040018E *a, s32 b);
+s32 func_020502bc(Map *a, s32 b);
+void func_02050318(Map *a, s32 b, s32 c);
+Vec3 func_0205032c(Map *a, s32 b);
 void func_020503b4(Map *a, s32 b);
 
 #include "main/code_02040018.h"
@@ -985,19 +962,19 @@ struct Unk020dd9cc {
 
 s32 func_0204f568(s32 a);
 void func_0204f5b4(Map *a);
-s32 func_0204f5ec(Unk02040018E *a, Unk02003260A *b);
+s32 func_0204f5ec(Map *a, Unk02003260A *b);
 void func_0204f6b0(Map *a, s32 b);
 void func_0204f760(Map *a, s32 b);
-s32 func_0204f810(Unk02040018E *a, s32 b);
+s32 func_0204f810(Map *a, s32 b);
 void func_0204f818(Map *a, Unk02003260A *b);
-void func_0204f8cc(Unk02040018E *a, s32 b);
+void func_0204f8cc(Map *a, s32 b);
 void func_0204f90c(Map *a, s32 b);
-void func_0204f930(Unk02040018E *a, s32 b, s32 c);
+void func_0204f930(Map *a, s32 b, s32 c);
 void func_0204f9b8(Map *a, s32 b, s32 c);
 void func_0204fa44(Map *a, s32 b, s32 c);
 void func_0204fad4(Map *a, s32 b, s32 c, s32 d);
 void func_0204fb34(Map *a, s32 b, s32 c, s32 d);
-void func_0204fbb4(Map *a, Unk020519ccI *b);
+void func_0204fbb4(Map *a, Unk0204fc00B *b);
 
 struct TerrainStepEffects;
 
@@ -1009,12 +986,12 @@ struct Unk0204fc68A {
     /* 08 */ s32 mUnk_08[4];
 };
 
-s32 func_0204fc68(Unk02040018E *a, s32 b);
+s32 func_0204fc68(Map *a, s32 b);
 u16 func_0204fca8(void *a, u32 b);
-TerrainStepEffects func_0204fcc8(Unk02040018E *a, s32 b);
+TerrainStepEffects func_0204fcc8(Map *a, s32 b);
 s32 func_0204fd08(Map *a, s32 b);
 Unk0204fc68A *func_0204fd28(void *a, u32 b);
-Vec3 func_0204fd64(Unk02040018E *a);
+Vec3 func_0204fd64(Map *a);
 
 #include "main/code_02058450.h"
 
@@ -1028,18 +1005,11 @@ struct Unk0204fc00B {
     /* 12 */ u8 pad_12[2];
 };
 
-Unk0204fc00B *func_0204fc00(Unk02040018E *a, int b);
+Unk0204fc00B *func_0204fc00(Map *a, int b);
 
-struct Unk0204fe90 {
-    /* 0000 */ u8 pad_0000[0x1a04];
-    /* 1a04 */ s32 mUnk_1a04;
-    /* 1a08 */ s32 mUnk_1a08;
-    /* 1a0c */ s32 mUnk_1a0c;
-};
+int func_0204fe90(Map *a, Vec3 *b, int c, int d);
 
-int func_0204fe90(Unk0204fe90 *a, Vec3 *b, int c, int d);
-
-int func_0204fe18(Unk0204fe90 *a, Vec3 *b, Vec3 *c);
+int func_0204fe18(Map *a, Vec3 *b, Vec3 *c);
 
 class MapMgr : public MapBase {
 public:
@@ -1067,9 +1037,9 @@ public:
     /* 0x5be4 */ Unk020f46b0 mUnk_5be4;
     /* 0x6b6c */ UnkStruct_02053f40 mUnk_6b6c[5];
     /* 0x6f18 */ UnkStruct_02053f40 *mUnk_6f18;
-    /* 0x6f1c */ Unk02003260C *mUnk_6f1c[4];
-    /* 0x6f2c */ UnkStruct_020f44bc_2 *mUnk_6f2c;
-    /* 0x6f30 */ Unk02003260C *mUnk_6f30;
+    /* 0x6f1c */ Map *mUnk_6f1c[4];
+    /* 0x6f2c */ Map *mUnk_6f2c;
+    /* 0x6f30 */ Map *mUnk_6f30;
     /* 0x6f34 */ void *mUnk_6f34;
     /* 0x6f38 */ Unk02003260P *mUnk_6f38;
     /* 0x6f3c */ Unk02003260X mUnk_6f3c[32];

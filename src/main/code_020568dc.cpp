@@ -140,11 +140,11 @@ MapData::MapData(s32 mapId) {
         mUnk_04 = 29;
     }
     if (mUnk_04 == 149 || mUnk_04 == 153) {
-        mUnk_0008 = 1;
-        mUnk_000c = 16;
+        mUnk_0008.mCollision = 1;
+        mUnk_0008.mTerrain = 16;
     } else {
-        mUnk_0008 = 1;
-        mUnk_000c = 1;
+        mUnk_0008.mCollision = 1;
+        mUnk_0008.mTerrain = 1;
     }
     mapRecord = &data_020f44bc->mUnk_6f38[mUnk_04];
     for (i = 0; i < 2; i++) {
@@ -215,7 +215,7 @@ MapData::MapData(s32 mapId) {
         mUnk_0348 = k;
         mUnk_034a = blockPixelsOrRows;
         mUnk_034c = bmpData->mBlockTiles;
-        mUnk_0350 = (Unk020519ccS *) FindDataFileEntry(mUnk_0314, "header_mapcoll");
+        mUnk_0350 = (MapCollHeader *) FindDataFileEntry(mUnk_0314, "header_mapcoll");
     } else if (mapRecord->mUnk_0c == 1) {
         s32 *sizes = (s32 *) FindDataFileEntry(mUnk_0314, "binsize");
         mUnk_0318[0].mUnk_10 = sizes[0];
@@ -240,7 +240,7 @@ MapData::MapData(s32 mapId) {
         mUnk_0348 = 0;
         mUnk_034a = 0;
         mUnk_034c = 0;
-        mUnk_0350 = (Unk020519ccS *) FindDataFileEntry(mUnk_0314, "header_mapcoll");
+        mUnk_0350 = (MapCollHeader *) FindDataFileEntry(mUnk_0314, "header_mapcoll");
     } else {
         charFile = FindDataFileEntry(mUnk_0314, "char");
         screenFile = FindDataFileEntry(mUnk_0314, "scrn");
@@ -248,12 +248,12 @@ MapData::MapData(s32 mapId) {
         LocateGraphicsBlocks(charFile, screenFile, paletteFile);
     }
     Unk020519ccM *entry;
-    Unk020519ccS *header = mUnk_0350;
+    MapCollHeader *header = mUnk_0350;
     if (header == NULL || header->mUnk_10 == NULL) {
         mUnk_0360 = 0;
     } else {
         for (entry = header->mUnk_10; entry != NULL; entry++) {
-            if (entry >= header->mUnk_00) {
+            if (entry >= (Unk020519ccM *) header->mCells) {
                 mUnk_0360 = entry - header->mUnk_10;
                 break;
             }

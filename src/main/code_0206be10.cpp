@@ -5,7 +5,7 @@
 
 #pragma thumb off
 
-void StopAllEffectsByOwner(Unk020698d4 *manager, s32 owner) {
+void StopAllEffectsByOwner(Unk020519ccH *manager, s32 owner) {
     Unk020655e0B *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         s32 ownerRef;

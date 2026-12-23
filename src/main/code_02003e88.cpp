@@ -44,7 +44,7 @@ s32 ModeMgr::func_v30(s32 a, s32 b, Unk02003260A *c) {
 s32 Character::func_02003e88(s32 a) {
     s32 b;
     s32 c;
-    Unk02040018E *g;
+    Map *g;
     MapSpawnMgr *h;
     s32 d;
     if ((mUnk_418 & 0xe000) != 0 || ((func_02002290() == 3 || func_02002290() == 4) && func_02002408() != 0)) {

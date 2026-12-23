@@ -34,7 +34,7 @@ s32 GetProbeTerrainBitsAt(MapColl *probe, Vec3 *pos, s32 mask) {
     return mask & GetProbeTerrainAt(probe, pos);
 }
 
-static inline MapCellAttr func_02058360_inline(Unk02003260C *map, Vec3 *pos) {
+static inline MapCellAttr func_02058360_inline(Map *map, Vec3 *pos) {
     MapCellAttr cell;
     func_02057ffc(&cell, map, pos);
     return cell;
@@ -44,7 +44,7 @@ s32 IsProbeCellOverridden(MapColl *probe, Vec3 *pos) {
     if (probe->mMap != NULL) {
         MapCellAttr cell = func_02058360_inline(probe->mMap, pos);
         MapCollHeader *header;
-        header = probe->mMap->mUnk_354;
+        header = probe->mMap->mUnk_0350;
         if (header != NULL) {
             u16 *row = header->mCells + header->mWidth * cell.mTerrain;
             return (row[cell.mCollision] & 0x8000) > 0;
@@ -64,8 +64,8 @@ s32 GetMapCollEntryIndexAt(Vec3 *pos) {
 
 enum Unk02058298A { Unk02058298A_0 };
 
-void OverrideMapCell(void *probe, Unk02003260C *map, MapCellAttr *cell, Unk0204fc00B *override) {
-    MapCollHeader *header = map->mUnk_354;
+void OverrideMapCell(void *probe, Map *map, MapCellAttr *cell, Unk0204fc00B *override) {
+    MapCollHeader *header = map->mUnk_0350;
     u16 *cellPtr;
     u16 *savedPtr;
     Unk02058298A row;
@@ -90,8 +90,8 @@ void OverrideMapCell(void *probe, Unk02003260C *map, MapCellAttr *cell, Unk0204f
     *cellPtr = (u16) (override - map->mUnk_1ae8) | 0x8000;
 }
 
-s32 RestoreMapCell(void *probe, Unk02003260C *map, MapCellAttr *cell, Unk0204fc00B *override) {
-    MapCollHeader *header = map->mUnk_354;
+s32 RestoreMapCell(void *probe, Map *map, MapCellAttr *cell, Unk0204fc00B *override) {
+    MapCollHeader *header = map->mUnk_0350;
     if (header != NULL) {
         if ((((const Unk0204fc00B *) override)->mUnk_10 & 0x8000) <= 0) {
             Unk02058298A rowStart = (Unk02058298A) (header->mWidth * cell->mTerrain);

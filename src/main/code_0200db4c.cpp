@@ -61,7 +61,7 @@ void UnkStruct_02007bc4::UpdateHoldTimer() {
 }
 
 // Spawns the two step effects of the terrain, thrown back from the heading.
-void SpawnStepEffects(Unk02040018E *map, Vec3 *position, s32 heading) {
+void SpawnStepEffects(Map *map, Vec3 *position, s32 heading) {
     TerrainStepEffects effects = func_0204fcc8(map, GetMapTerrainAt(position));
     if (effects.mFirstEffectId != 0 || effects.mSecondEffectId != 0) {
         Vec3 start = *position;
@@ -82,11 +82,11 @@ void SpawnStepEffects(Unk02040018E *map, Vec3 *position, s32 heading) {
     }
 }
 
-void NopSpawnLandingEffects(Unk02040018E *map, Vec3 *position) {}
+void NopSpawnLandingEffects(Map *map, Vec3 *position) {}
 
 // Spawns the surface effect of the terrain under a character.
 void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32 height, s32 isRiding) {
-    Unk02040018E *map = character->mUnk_2f8;
+    Map *map = character->mUnk_2f8;
     Vec3 offset;
     SetVec(&offset, 0, height << 9, 1);
     SetEffectHandle(handle, SpawnEffect(&map->mUnk_19b0, func_0204fc68(map, isRiding), (UnkStruct_020346f0 *) character,
@@ -97,7 +97,7 @@ void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32
 BOOL UnkStruct_02007bc4::TryGetCameraMoveHeading(s32 *heading) {
     if (mUnk_7fc != 0) {
         Vec3 movement;
-        const Vec3 &lookAt = func_02053dd0(data_020f18c8->vfunc_94(mUnk_558), (Unk02003260C *) mUnk_2f8);
+        const Vec3 &lookAt = func_02053dd0(data_020f18c8->vfunc_94(mUnk_558), mUnk_2f8);
         movement = lookAt;
         SubtractStoredLookAt(&movement, this);
         if (GetVecLengthXZ(&movement) > 0) {

@@ -4,7 +4,7 @@
 #include "main/code_020b0820.h"
 
 struct Unk02003260A;
-struct Unk02003260C;
+class Map;
 struct Unk02007048B;
 struct Unk020054e0B;
 struct Unk02040018R;

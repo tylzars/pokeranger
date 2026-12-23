@@ -51,7 +51,7 @@ void StartTrial(Trial *trial) {
 
 void ResetTrial(Trial *trial) {
     if (trial->mMap != NULL) {
-        func_020476d4(data_020f44bc, (Unk02003260C *) trial->mMap);
+        func_020476d4(data_020f44bc, (Map *) trial->mMap);
         trial->mMap = NULL;
     }
     trial->mNextCommand = trial->mCommands;

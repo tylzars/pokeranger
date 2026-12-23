@@ -130,7 +130,7 @@ CharacterMgr::CharacterMgr(u32 b) {
     Unk02003260B *r;
     Unk02003260B *s;
     s32 k;
-    Unk02040018E *e;
+    Map *e;
 
     mUnk_04 = b;
     mUnk_1c = 0;
@@ -383,14 +383,14 @@ Unk02003260A *func_02003758(CharacterMgr *a, s32 b) {
     return 0;
 }
 
-static inline Unk02003260C *func_02003674_inline(Vec3 *c) {
+static inline Map *func_02003674_inline(Vec3 *c) {
     MapMgr *m;
     s32 i;
 
     m = data_020f44bc;
     for (i = 0; i < 4; i++) {
         if (m->mUnk_6f1c[i] != 0) {
-            if (m->mUnk_6f1c[i]->vfunc_34(c) != 0) {
+            if (m->mUnk_6f1c[i]->vfunc_13(c) != 0) {
                 return m->mUnk_6f1c[i];
             }
         }
@@ -399,7 +399,7 @@ static inline Unk02003260C *func_02003674_inline(Vec3 *c) {
 }
 
 s32 func_02003674(CharacterMgr *a, u32 b, Vec3 *c) {
-    Unk02003260C *o;
+    Map *o;
     Unk02003260D s;
     u16 h;
     Unk02003260A *r;

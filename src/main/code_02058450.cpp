@@ -5,10 +5,10 @@
 #pragma thumb off
 
 s32 GetCellTerrain(MapColl *probe, MapCellAttr *cell) {
-    Unk02003260C *map = probe->mMap;
+    Map *map = probe->mMap;
     s32 terrain;
     if (map != NULL) {
-        MapCollHeader *header = map->mUnk_354;
+        MapCollHeader *header = map->mUnk_0350;
         s32 y = cell->mTerrain;
         s32 x = cell->mCollision;
         MapCellAttr *attr;
@@ -21,12 +21,12 @@ s32 GetCellTerrain(MapColl *probe, MapCellAttr *cell) {
                 attr = &header->mAttrs[value & 0xff];
             }
         } else {
-            attr = &map->mUnk_0c;
+            attr = &map->mUnk_0008;
         }
         if (attr != NULL) {
             terrain = attr->mTerrain;
         } else {
-            terrain = map->mUnk_0c.mTerrain;
+            terrain = map->mUnk_0008.mTerrain;
         }
     } else {
         terrain = 0;

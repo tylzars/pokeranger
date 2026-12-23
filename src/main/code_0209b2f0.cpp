@@ -391,7 +391,7 @@ s32 ScriptThread::func_0209c41c(s32) {
 }
 
 s32 ScriptThread::func_0209c18c(s32) {
-    Unk02040018E *r6 = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+    Map *r6 = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
     s32 k = mUnk_34[mStackTop--];
     s32 n = 0;
     s32 i;
@@ -662,7 +662,7 @@ s32 ScriptThread::func_0209bb10(s32) {
     s32 q;
     s32 k;
     k = mUnk_34[mStackTop--];
-    q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_08;
+    q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04;
     switch (k) {
         case 0: {
             Vec3 *t = func_02003758(data_020f1884, mUnk_34[mStackTop--])->vfunc_130();
@@ -746,7 +746,7 @@ void func_0209b7a8(ScriptMgr *a, s32 b, s32 c, s32 d) {
     UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[b], 0);
     UnkStruct_02053f40 *t = data_020f18c8->vfunc_94(b);
     UnkStruct_020f18c8 *g = data_020f18c8;
-    Unk02053e88A v = func_02053dd0(t, (Unk02003260C *) p->mUnk_2f8);
+    Unk02053e88A v = func_02053dd0(t, p->mUnk_2f8);
     UnkStruct_0201f3d0 e = g->vfunc_50(&v, 0);
     e.mUnk_00 = b;
     e.mUnk_06 = n;

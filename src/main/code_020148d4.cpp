@@ -1313,12 +1313,12 @@ void ResetPartyMember(Unk02017fd0 *member) {
     member->mRecalled = FALSE;
 }
 
-UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Unk02040018E *map) {
+UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map) {
     UnkStruct_02007bc4 *character = NULL;
     if (member->mKind == 2) {
         MapSpawnMgr *spawns;
         character = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884))
-            Player((Unk02003260D *) &member->mData.mRecord, (Unk02003260C *) map);
+            Player((Unk02003260D *) &member->mData.mRecord, map);
         if (member->mData.mRecord.mUnk_00B.mPlayerKind == 2 && member->mData.mRecord.mUnk_00B.mIds.mSpawnId != -1) {
             spawns = map->mUnk_19e4;
             if (spawns != NULL) {
@@ -1335,7 +1335,7 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Unk02040018E *map)
         MapSpawnMgr *spawns;
         character = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884))
             Pokemon((Unk02040018S *) &member->mData.mRecord, map);
-        if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mUnk_08 &&
+        if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mUnk_04 &&
             member->mData.mRecord.mPokemon.mSpawnId != -1) {
             spawns = map->mUnk_19e4;
             if (spawns != NULL) {
@@ -1513,7 +1513,7 @@ void SetPartyPosition(Party *party, Vec3 *position, s32 angle) {
     }
 }
 
-Unk02003260A *SpawnPartyCharacter(Party *party, s32 index, Unk02040018E *map) {
+Unk02003260A *SpawnPartyCharacter(Party *party, s32 index, Map *map) {
     UnkStruct_02007bc4 *character = SpawnMemberCharacter(&party->mMembers[index], map);
     if (character != NULL) {
         character->vfunc_190(index);
@@ -2754,11 +2754,11 @@ void UpdateFollowSpacing(Party *party) {
                                           ? party->mMembers[i].mCharacter.mObject
                                           : noCharacter;
             if (character) {
-                Unk02040018E *map = character->mUnk_2f8;
+                Map *map = character->mUnk_2f8;
                 if (map) {
                     s32 radius = character->mUnk_3ec + 8;
                     s32 margin = -radius;
-                    if (func_0204fe90((Unk0204fe90 *) map, character->vfunc_130(), margin, margin) == 0) {
+                    if (func_0204fe90(map, character->vfunc_130(), margin, margin) == 0) {
                         offscreenIndex = i;
                         offscreenRadius = radius;
                     }

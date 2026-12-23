@@ -116,7 +116,7 @@ void func_020693b8(Unk02068fa4_H *p) {
     q2 = (Unk02068fa4_G *) &p->mUnk_3c;
     if (q2->mUnk_74 != 0 && data_020f44bc->mUnk_6f2c != 0) {
         for (i = 0; i < 4; i++) {
-            HitArea *e = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, q2->mUnk_78[i]);
+            HitArea *e = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList, q2->mUnk_78[i]);
             if (e != 0) {
                 e->mFlags |= 1;
                 VEC_Subtract(&v30, &q->mUnk_14, &v1);
@@ -215,7 +215,7 @@ void func_02068fa4(Unk02068fa4 *p) {
     if (q->mUnk_1b != 0 && data_020f44bc->mUnk_6f2c != 0) {
         t = (q->mUnk_0d & 7) << 12;
         for (i = 0; i < 4; i++) {
-            HitArea *e = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, q->mUnk_20[i]);
+            HitArea *e = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList, q->mUnk_20[i]);
             if (e != 0) {
                 if (t >= q->mUnk_1c) {
                     e->mFlags &= ~1;

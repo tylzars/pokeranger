@@ -447,7 +447,7 @@ BOOL IsYakumonoAnimFinished(Yakumono *yakumono) {
 
 // Overrides the map cells the object covers.
 BOOL OverrideYakumonoCells(Yakumono *yakumono) {
-    Unk02003260C *map;
+    Map *map;
     if ((yakumono->mUnk_418 & 4) != 0) {
         return FALSE;
     }
@@ -455,14 +455,14 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
         return FALSE;
     }
     if (yakumono->mUnk_494 != NULL && yakumono->mUnk_494->mUnk_23 == 1) {
-        map = (Unk02003260C *) yakumono->MapAccess::mUnk_00;
+        map = yakumono->MapAccess::mUnk_00;
         if (map == NULL) {
             MapMgr *mapMgr = data_020f44bc;
             Vec3 *position = yakumono->vfunc_08();
             s32 i;
             for (i = 0; i < 4; i++) {
                 if (mapMgr->mUnk_6f1c[i] != NULL) {
-                    if (mapMgr->mUnk_6f1c[i]->vfunc_34(position) != 0) {
+                    if (mapMgr->mUnk_6f1c[i]->vfunc_13(position) != 0) {
                         map = mapMgr->mUnk_6f1c[i];
                         goto found;
                     }

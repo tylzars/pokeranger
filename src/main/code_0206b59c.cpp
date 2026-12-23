@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void SetEffectScaleBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 *scale) {
+void SetEffectScaleBySerial(Unk020519ccH *manager, Unk0206a318C *handle, Vec3 *scale) {
     Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {
@@ -15,7 +15,7 @@ void SetEffectScaleBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 *sc
     }
 }
 
-s32 GetEffectScaleXBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
+s32 GetEffectScaleXBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
     Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {
@@ -29,7 +29,7 @@ s32 GetEffectScaleXBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
 }
 
 // Always 1.0: the walk reads no object
-s32 GetEffectAxisScaleBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 axis) {
+s32 GetEffectAxisScaleBySerial(Unk020519ccH *manager, Unk0206a318C *handle, s32 axis) {
     Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         effect = effect->mUnk_360;
@@ -37,15 +37,15 @@ s32 GetEffectAxisScaleBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 a
     return 0x1000;
 }
 
-s32 GetEffectScaleYBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
+s32 GetEffectScaleYBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
     return GetEffectAxisScaleBySerial(manager, handle, 1);
 }
 
-s32 GetEffectScaleZBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
+s32 GetEffectScaleZBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
     return GetEffectAxisScaleBySerial(manager, handle, 2);
 }
 
-void SetEffectAlphaMaxBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 alpha) {
+void SetEffectAlphaMaxBySerial(Unk020519ccH *manager, Unk0206a318C *handle, s32 alpha) {
     u8 alphaByte = alpha;
     Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
@@ -56,7 +56,7 @@ void SetEffectAlphaMaxBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 a
     }
 }
 
-void SetEffectHiddenBySerial(Unk020698d4 *manager, Unk0206a318C *handle, s32 hidden) {
+void SetEffectHiddenBySerial(Unk020519ccH *manager, Unk0206a318C *handle, s32 hidden) {
     Unk020655e0B *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {

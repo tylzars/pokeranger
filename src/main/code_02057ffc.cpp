@@ -1,9 +1,10 @@
 #include "main/code_02057ffc.h"
+#include "main/code_02047210.h"
 #include "main/code_020b132c.h"
 
 #pragma thumb off
 
-void func_02057ffc(MapCellAttr *a, Unk02003260C *b, Vec3 *c) {
+void func_02057ffc(MapCellAttr *a, Map *b, Vec3 *c) {
     struct W {
         s32 g;
         s32 h;

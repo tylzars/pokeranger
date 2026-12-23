@@ -9,4 +9,4 @@ s32 IsProbeAreaFree(MapColl *probe, Vec3 *pos);
 s32 IsProbePointFree(MapColl *probe, Vec3 *pos);
 void NopMapCollProbe(MapColl *probe);
 s32 SetProbeCurrentMap(MapColl *probe);
-s32 SetProbeMap(MapColl *probe, Unk02003260C *map);
+s32 SetProbeMap(MapColl *probe, Map *map);

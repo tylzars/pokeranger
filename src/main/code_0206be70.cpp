@@ -4,7 +4,7 @@
 #pragma thumb off
 
 // The owner filters only the objects: emitters of these ids are freed for every owner
-void StopEffectFamilyByOwner(Unk020698d4 *manager, u16 effectId, s32 owner) {
+void StopEffectFamilyByOwner(Unk020519ccH *manager, u16 effectId, s32 owner) {
     EffectReqCsvRow *request = GetEffectReqCsvRow(gEffectCsvTables, effectId);
     u32 i;
     StopOwnerEffectsByIds(manager, effectId, request->mTrailEffectId, request->mEndEffectId, request->mEndHitEffectId,
@@ -20,7 +20,7 @@ void StopEffectFamilyByOwner(Unk020698d4 *manager, u16 effectId, s32 owner) {
     }
 }
 
-void RemoveEffectEmittersByOwner(Unk020698d4 *manager, s32 owner) {
+void RemoveEffectEmittersByOwner(Unk020519ccH *manager, s32 owner) {
     s32 i;
     for (i = 0; i < manager->mEmitterCount; i++) {
         u32 byteOffset = i * 96;

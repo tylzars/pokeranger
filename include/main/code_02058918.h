@@ -5,10 +5,9 @@
 #include "main/code_02002398.h"
 
 struct Unk02003260A;
-struct Unk02003260C;
 struct Unk02040018R;
 struct Unk02007048B;
-class Unk02040018E;
+class Map;
 struct Unk020519ccB;
 class Unk020519ccG;
 struct MapSpawnSlot;
@@ -39,7 +38,7 @@ s32 func_02058dcc(MapSpawnMgr *a, u32 b);
 s32 func_02058e0c(MapSpawnMgr *a);
 s32 func_02058e4c(MapSpawnMgr *a, s32 b);
 MapObjectSpawn *func_02058e9c(MapSpawnMgr *a, s32 b);
-void func_02058ebc(MapSpawnMgr *a, Unk02040018E *b, s32 c);
+void func_02058ebc(MapSpawnMgr *a, Map *b, s32 c);
 void func_02058f48(MapSpawnMgr *a, Map *b);
 void func_02058f54(MapSpawnMgr *a, Unk020519ccB *b, Map *c);
 Unk02003260A *func_020590e0(MapSpawnMgr *a, Unk020519ccB *b, u32 c, Map *d, s32 e);
@@ -53,7 +52,7 @@ void func_02059d7c(MapSpawnMgr *a);
 
 class Item : public Character {
 public:
-    Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d);
+    Item(Unk02040018R *b, Map *c, Unk02003260A *d);
     virtual ~Item();
     virtual s32 func_02002290();
     virtual s32 func_020022a4();

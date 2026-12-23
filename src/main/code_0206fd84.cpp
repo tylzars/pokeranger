@@ -2735,7 +2735,7 @@ void func_0208b920(MenuMiniMapBase *a) {
     Unk0208b920A t[74];
     Vec3 u;
     Vec3 *v1;
-    Unk02040018E *o;
+    Map *o;
     s32 d;
     Obj **w;
     s32 e;
@@ -2763,7 +2763,7 @@ void func_0208b920(MenuMiniMapBase *a) {
         SetObjParked(a->mUnk_58b4[0], func_02003e48(GetPlayerCharacter(gGameData->mParties)) == 0);
         n = 0;
         o = GetPlayerCharacter(gGameData->mParties)->mUnk_2f8;
-        m = o->mUnk_364;
+        m = o->mUnk_0360;
         for (i = 1; i < m; i++) {
             if (func_020502bc(o, i) != 0) {
                 b = func_0205032c(o, i);
@@ -2793,7 +2793,7 @@ void func_0208b920(MenuMiniMapBase *a) {
             n++;
         }
 
-        for (l = o->mUnk_19a0; l != 0; l = l->mUnk_488) {
+        for (l = (UnkStruct_020346f0 *) o->mUnk_19a0.mUnk_0000; l != 0; l = l->mUnk_488) {
             e = l->vfunc_54();
             if (e == 3) {
                 t[n].mUnk_00 = 2;

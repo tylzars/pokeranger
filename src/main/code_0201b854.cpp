@@ -38,7 +38,7 @@ BOOL AreTriggerConditionsMet(void *a, AreaTrigger *trigger) {
     return FALSE;
 }
 
-s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
+s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
     s32 mapId;
     s32 i;
     Vec3 *origin;
@@ -66,7 +66,7 @@ s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 
         }
     }
     if (a->mUnk_10 != 0 && a->mUnk_10->mEventCount != 0) {
-        mapId = map->mUnk_08;
+        mapId = map->mUnk_04;
         *(Unk02040480A *) &j = *(Unk02040480A *) &map->mUnk_19ec;
         origin = &j;
         trigger = a->mUnk_10->mEventList;
@@ -103,14 +103,14 @@ s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 
     return FALSE;
 }
 
-s32 func_0201bc7c(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 *position) {
+s32 func_0201bc7c(MissionState *a, s32 playerIndex, Map *map, Vec3 *position) {
     s32 mapId;
     s32 i;
     s32 count;
     Vec3 *k;
     AreaTrigger *trigger;
 
-    mapId = map->mUnk_08;
+    mapId = map->mUnk_04;
     Vec3 g = map->mUnk_19ec;
     k = &g;
     if (a->mUnk_10 != 0 && a->mUnk_10->mEventCount != 0) {
@@ -125,7 +125,7 @@ s32 func_0201bc7c(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 *pos
     }
     count = map->mUnk_1a6c;
     if (count > 0) {
-        trigger = map->mUnk_1a70;
+        trigger = (AreaTrigger *) map->mUnk_1a70;
         for (i = 0; i < count; i++, trigger++) {
             if (AreTriggerConditionsMet(a, trigger) && trigger->mKind == 3 && trigger->mEventId != 0 &&
                 IsPointInTrigger(a, trigger, &g, position) != 0) {
@@ -137,7 +137,7 @@ s32 func_0201bc7c(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 *pos
     return FALSE;
 }
 
-Vec3 FindStartPosition(Unk02040018E *map) {
+Vec3 FindStartPosition(Map *map) {
     Vec3 result;
     s32 o1;
     s32 o2;
@@ -156,9 +156,9 @@ Vec3 FindStartPosition(Unk02040018E *map) {
     s32 j;
     s32 n;
 
-    n = map->mUnk_354 != 0 ? map->mUnk_354->mUnk_18 : 0;
+    n = map->mUnk_0350 != 0 ? map->mUnk_0350->mUnk_18 : 0;
     while (n > 1) {
-        result = func_02050244(map, GetMapRecord(map->mUnk_04, 1));
+        result = func_02050244(map, map->GetMapRecord(1));
         return result;
     }
     Vec3 areaOrigin = map->mUnk_19ec;
@@ -167,10 +167,10 @@ Vec3 FindStartPosition(Unk02040018E *map) {
     Vec3 w2;
     o1 = 0;
     o2 = 0;
-    if ((map->mUnk_328 & 1) == 0) {
+    if ((map->mUnk_0318[0].mUnk_0c & 1) == 0) {
         o1 = 0x800;
     }
-    if ((map->mUnk_32a & 1) == 0) {
+    if ((map->mUnk_0318[0].mUnk_0e & 1) == 0) {
         o2 = 0x800;
     }
     result.x = areaOrigin.x + (areaSize.x >> 1) + o1;

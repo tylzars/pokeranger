@@ -102,7 +102,7 @@ UnkStruct_0206facc::UnkStruct_0206facc() : mUnk_00(0), mUnk_04(0) {}
 UnkStruct_0206facc::~UnkStruct_0206facc() {}
 
 void UnkStruct_0206facc::func_0206facc(Vec3 *a, Vec3 *b) {
-    mUnk_08[mUnk_00].func_0206fb6c((u8 *) data_020f44bc->mUnk_6f2c + 0x19b0, a, b);
+    mUnk_08[mUnk_00].func_0206fb6c(&data_020f44bc->mUnk_6f2c->mUnk_19b0, a, b);
     mUnk_00 = mUnk_00 + 1;
     if (mUnk_00 >= 8) {
         mUnk_00 = 0;

@@ -158,8 +158,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             d.mUnk_18 = v;
             d.mUnk_24 = 0;
             Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884))
-                Player((Unk02003260D *) &d,
-                       (Unk02003260C *) GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8);
+                Player((Unk02003260D *) &d, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8);
             mUnk_34[++mStackTop] = func_02003810(data_020f1884, o);
             break;
         }

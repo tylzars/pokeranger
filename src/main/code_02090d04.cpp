@@ -24,7 +24,7 @@
 #pragma thumb off
 
 BOOL RestoreYakumonoCells(Yakumono *yakumono) {
-    Unk02003260C *map;
+    Map *map;
     MapCellAttr cell;
     MapMgr *mapMgr;
     Unk0204fc00B *cellOverride;
@@ -34,12 +34,12 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
         return FALSE;
     }
     if (yakumono->mUnk_494 != NULL && yakumono->mUnk_494->mUnk_23 == 1 && yakumono->mUnk_644 != NULL) {
-        map = (Unk02003260C *) yakumono->MapAccess::mUnk_00;
+        map = yakumono->MapAccess::mUnk_00;
         if (map == NULL) {
             mapMgr = data_020f44bc;
             position = yakumono->vfunc_08();
             for (i = 0; i < 4; i++) {
-                if (mapMgr->mUnk_6f1c[i] != NULL && mapMgr->mUnk_6f1c[i]->vfunc_34(position) != 0) {
+                if (mapMgr->mUnk_6f1c[i] != NULL && mapMgr->mUnk_6f1c[i]->vfunc_13(position) != 0) {
                     map = mapMgr->mUnk_6f1c[i];
                     goto found;
                 }
@@ -52,7 +52,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
             cell.mTerrain = cellOverride->mUnk_0a;
             RestoreMapCell(&yakumono->MapColl::mDisabled, map, &cell, cellOverride);
         }
-        func_0204fbb4((Map *) yakumono->MapAccess::mUnk_00, (Unk020519ccI *) yakumono->mUnk_644);
+        func_0204fbb4((Map *) yakumono->MapAccess::mUnk_00, (Unk0204fc00B *) yakumono->mUnk_644);
         yakumono->mUnk_644 = NULL;
         return TRUE;
     }

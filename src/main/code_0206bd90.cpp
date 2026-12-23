@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void RemoveEffectEmittersByIdOwner(Unk020698d4 *manager, u32 effectId, s32 owner) {
+void RemoveEffectEmittersByIdOwner(Unk020519ccH *manager, u32 effectId, s32 owner) {
     u32 i;
     for (i = 0; i < manager->mEmitterCount; i++) {
         u32 byteOffset = i * 96;

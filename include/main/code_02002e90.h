@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02003260C;
+class Map;
 struct CharacterMgr;
 
 s32 func_02002e90(CharacterMgr *a, u32 b, Vec3 *c);

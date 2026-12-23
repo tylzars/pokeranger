@@ -314,7 +314,7 @@ void UnkStruct_020346f0::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) 
 }
 
 void UnkStruct_020346f0::ResetCaptureCount() {
-    UnkStruct_020f44bc_2 *map;
+    Map *map;
 
     if (mUnk_639 != 0) {
         return;

@@ -483,7 +483,7 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
             if (func_020403d0(this)) {
                 if (mState == 109) {
                     data_020f18c8->vfunc_79(0);
-                    UnkStruct_020f44bc_2 *b = data_020f44bc->mUnk_6f2c;
+                    Map *b = data_020f44bc->mUnk_6f2c;
                     if (b) {
                         if (b->mUnk_19e8) {
                             func_020273bc(b->mUnk_19e8, 0, 0, 0);

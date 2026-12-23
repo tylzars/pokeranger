@@ -186,7 +186,7 @@ s32 ScriptThread::ScriptSetDirectionUnchecked(s32) {
 }
 
 s32 ScriptThread::ScriptStartShakePattern2(s32) {
-    Unk02040018E *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
     if (map != NULL) {
         StartShakePattern2(&map->mUnk_1948);
     }
@@ -194,7 +194,7 @@ s32 ScriptThread::ScriptStartShakePattern2(s32) {
 }
 
 s32 ScriptThread::ScriptWaitScreenShake(s32) {
-    Unk02040018E *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
     if (map != NULL) {
         ScreenShake *shake = &map->mUnk_1948;
         if (shake->mRandomShakeEnabled != 0 || shake->mPatternId != 0) {
@@ -322,10 +322,10 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
         character = func_02003758(data_020f1884, characterId);
     }
     if (character != NULL) {
-        Unk02040018E *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+        Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
         UnkStruct_02053f40 *camera = data_020f18c8->vfunc_94(mPartyIndex);
         UnkStruct_020f18c8 *modeMgr = data_020f18c8;
-        const Vec3 &lookAt = func_02053dd0(camera, (Unk02003260C *) map);
+        const Vec3 &lookAt = func_02053dd0(camera, map);
         UnkStruct_0201f3d0 request = modeMgr->vfunc_50(&lookAt, 0);
         request.mUnk_00 = mPartyIndex;
         request.mUnk_06 = 1;
@@ -367,10 +367,10 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
         first = second;
         second = NULL;
     }
-    Unk02040018E *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
     UnkStruct_02053f40 *camera = data_020f18c8->vfunc_94(mPartyIndex);
     UnkStruct_020f18c8 *modeMgr = data_020f18c8;
-    const Vec3 &lookAt = func_02053dd0(camera, (Unk02003260C *) map);
+    const Vec3 &lookAt = func_02053dd0(camera, map);
     UnkStruct_0201f3d0 request = modeMgr->vfunc_50(&lookAt, 0);
     request.mUnk_00 = mPartyIndex;
     request.mUnk_06 = 1;
@@ -409,7 +409,7 @@ s32 ScriptThread::ScriptFindNearbyYakumono(s32) {
 
 s32 ScriptThread::ScriptGetPlayerMapId(s32) {
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    s32 mapId = player->mUnk_2f8->mUnk_08;
+    s32 mapId = player->mUnk_2f8->mUnk_04;
     mUnk_34[++mStackTop] = mapId;
     return 3;
 }
@@ -417,14 +417,14 @@ s32 ScriptThread::ScriptGetPlayerMapId(s32) {
 s32 ScriptThread::ScriptShowMapWeatherKiri3(s32) {
     s32 frames = mUnk_34[mStackTop--];
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    SetMapWeatherKiri3(&player->mUnk_2f8->mUnk_374, TRUE, frames);
+    SetMapWeatherKiri3(&player->mUnk_2f8->mUnk_0374, TRUE, frames);
     return 3;
 }
 
 s32 ScriptThread::ScriptHideMapWeatherKiri3(s32) {
     s32 frames = mUnk_34[mStackTop--];
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    SetMapWeatherKiri3(&player->mUnk_2f8->mUnk_374, FALSE, frames);
+    SetMapWeatherKiri3(&player->mUnk_2f8->mUnk_0374, FALSE, frames);
     return 3;
 }
 
@@ -505,7 +505,7 @@ s32 ScriptThread::ScriptSpawnEffect(s32) {
     s32 effectId = mUnk_34[mStackTop--];
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (player != NULL) {
-        Unk02040018E *map = player->mUnk_2f8;
+        Map *map = player->mUnk_2f8;
         if (map != NULL) {
             Vec3 position = GetMapPointPosition(data_020f475c, pointId);
             Unk0206a318C effect;
@@ -522,7 +522,7 @@ s32 ScriptThread::ScriptSpawnAnimLoopEffect(s32) {
     s32 effectId = mUnk_34[mStackTop--];
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (player != NULL) {
-        Unk02040018E *map = player->mUnk_2f8;
+        Map *map = player->mUnk_2f8;
         if (map != NULL) {
             Vec3 position = GetMapPointPosition(data_020f475c, pointId);
             Unk0206a318C effect;

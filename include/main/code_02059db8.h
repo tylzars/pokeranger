@@ -145,7 +145,7 @@ struct MapSpawnMgr {
     /* 278 */ s32 mCharacterSpawnCount;
 };
 
-void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Unk02040018E *map, s32 ignoreScreen, u8 force);
+void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 ignoreScreen, u8 force);
 
 static inline void SubtractVec(Vec3 *vec, const Vec3 *subtracted) {
     Vec3 copy;
@@ -187,7 +187,7 @@ static inline s32 IsNearAnyPlayerOuterWrapper(const Vec3 *pos) {
     return IsNearAnyPlayerWrapper(pos);
 }
 
-static inline MapScreenPoint MapToScreenPoint(Unk02040018E *map, s32 x, s32 y, s32 z) {
+static inline MapScreenPoint MapToScreenPoint(Map *map, s32 x, s32 y, s32 z) {
     MapScreenPoint point;
     s32 screenY = (z - map->mUnk_1a10.z - map->mUnk_19ec.z) >> 9;
     screenY -= (y - map->mUnk_1a10.y - map->mUnk_19ec.y) >> 9;
@@ -203,14 +203,14 @@ static inline BOOL IsPointNearScreen(const MapScreenPoint &point) {
     return TRUE;
 }
 
-static inline s32 IsXyzNearScreen(Unk02040018E *map, s32 x, s32 y, s32 z) {
+static inline s32 IsXyzNearScreen(Map *map, s32 x, s32 y, s32 z) {
     if (map != NULL) {
         return IsPointNearScreen(MapToScreenPoint(map, x, y, z));
     }
     return FALSE;
 }
 
-static inline s32 IsVecNearScreen(Unk02040018E *map, const Vec3 *pos) {
+static inline s32 IsVecNearScreen(Map *map, const Vec3 *pos) {
     if (map != NULL) {
         return IsPointNearScreen(MapToScreenPoint(map, pos->x, pos->y, pos->z));
     }

@@ -94,7 +94,7 @@ static inline Vec3 *ScalePlayerVecValue(const PlayerVec3 &vector, s32 scale) {
     return ScaleVec((Vec3 *) &vector, scale);
 }
 
-static inline Vec3 GetTidePointOrSame(Unk02040018E *map, const Vec3 &position) {
+static inline Vec3 GetTidePointOrSame(Map *map, const Vec3 &position) {
     MapSpecial *special = map->mUnk_1ae0;
     return special == NULL ? position : special->func_v22((Vec3 *) &position);
 }
@@ -291,7 +291,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_600 = TRUE;
             mUnk_65c = 0;
             if ((mUnk_60a & 15) == 0 && (mUnk_418 & 0xe000) == 0) {
-                Unk02040018E *map = mUnk_2f8;
+                Map *map = mUnk_2f8;
                 Vec3 *position = vfunc_130();
                 SpawnStepEffects(map, position, vfunc_138());
             }
@@ -474,7 +474,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             ClearVelocity();
             if (mUnk_60a == 1 && (mUnk_418 & 0xe000) == 0) {
                 StartLandingFgm(&mUnk_508);
-                Unk02040018E *map = mUnk_2f8;
+                Map *map = mUnk_2f8;
                 NopSpawnLandingEffects(map, vfunc_130());
             }
             if ((u32) mUnk_60a >= mUnk_730) {
@@ -599,7 +599,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                         special->func_v28(1);
                     }
                 } else {
-                    Unk0205f51cC *link = mUnk_2f8->mUnk_1a68;
+                    Unk02003260P *link = mUnk_2f8->mUnk_1a68;
                     s32 linkActive;
                     if (link != NULL) {
                         linkActive = link->mUnk_16 != 0 ? 1 : 0;
@@ -637,7 +637,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             playRate = 0x1000;
             rideRate = 0x1000;
             if ((mUnk_60a & 15) == 0 && (mUnk_418 & 0xe000) == 0) {
-                Unk02040018E *map = mUnk_2f8;
+                Map *map = mUnk_2f8;
                 Vec3 *position = vfunc_130();
                 SpawnStepEffects(map, position, vfunc_138());
             }
@@ -647,7 +647,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (IsAtScreenEdgeOrHit() != 0) {
                     EnterState28();
                 } else {
-                    Unk0205f51cC *link = mUnk_2f8->mUnk_1a68;
+                    Unk02003260P *link = mUnk_2f8->mUnk_1a68;
                     s32 linkActive;
                     if (link != NULL) {
                         linkActive = link->mUnk_16 != 0 ? 1 : 0;
@@ -1088,7 +1088,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             ClearVelocity();
             if (mUnk_60a == 1 && (mUnk_418 & 0xe000) == 0) {
                 StartLandingFgm(&mUnk_508);
-                Unk02040018E *map = mUnk_2f8;
+                Map *map = mUnk_2f8;
                 NopSpawnLandingEffects(map, vfunc_130());
             }
             if ((u32) mUnk_60a >= mUnk_730) {

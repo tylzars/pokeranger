@@ -248,7 +248,7 @@ s32 IsEffectInViewOrCull(Unk020655e0B *effect) {
     if (effect->mUnk_33b_6 != 0) {
         return TRUE;
     }
-    Unk0204fe90 *view = (Unk0204fe90 *) data_020f44bc->mUnk_6f30;
+    Map *view = data_020f44bc->mUnk_6f30;
     if (IsPointInMapView(view, ((UnkStruct_0206cb2c *) effect)->func_v2()) != 0) {
         return TRUE;
     }

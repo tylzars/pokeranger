@@ -64,13 +64,13 @@ void func_020a54ec(s32 a, s32 b, s32 c) {
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[a], 0);
     switch (b) {
         case 0:
-            func_0204fad4((Map *) o->mUnk_2f8, 0, c, 0);
+            func_0204fad4(o->mUnk_2f8, 0, c, 0);
             break;
         case 1:
-            func_0204fad4((Map *) o->mUnk_2f8, 0, c, 0xffff);
+            func_0204fad4(o->mUnk_2f8, 0, c, 0xffff);
             break;
         case 2:
-            func_0204fad4((Map *) o->mUnk_2f8, 1, c, 0xffff);
+            func_0204fad4(o->mUnk_2f8, 1, c, 0xffff);
             break;
     }
 }

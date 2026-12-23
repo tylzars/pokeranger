@@ -78,13 +78,13 @@ static const Unk020054e0B data_020de4b0[19] = {
 };
 
 Unk020935ecB *func_02095104(void *a, s32 b) {
-    if (a != 0 && ((Unk02040018E *) a)->mUnk_19e4 != 0) {
-        return (Unk020935ecB *) func_02058e9c(((Unk02040018E *) a)->mUnk_19e4, b);
+    if (a != 0 && ((Map *) a)->mUnk_19e4 != 0) {
+        return (Unk020935ecB *) func_02058e9c(((Map *) a)->mUnk_19e4, b);
     }
     return 0;
 }
 
-s32 func_020950cc(Unk02040018E *a, s32 b) {
+s32 func_020950cc(Map *a, s32 b) {
     if (b != -1 && a->mUnk_19e4 != 0) {
         return func_02058e4c(a->mUnk_19e4, b);
     }
@@ -120,7 +120,7 @@ static inline Unk020f4734B *func_02094888_inline3(YakumonoCsv *a, Unk02094888A b
     return &a->mYakumono[b];
 }
 
-Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
+Yakumono::Yakumono(Unk02040018R *b, Map *c)
     : Character(c), mUnk_480(0), mUnk_484(0), mUnk_488(0), mUnk_49c(0), mUnk_4f1(0), mUnk_4f2(0), mUnk_4f3(0),
       mUnk_4f4(0), mUnk_4f8(0), mUnk_500(0), mUnk_504(0), mUnk_508(0), mUnk_50c(1), mUnk_518(0), mUnk_51c(0),
       mUnk_5b8(0), mUnk_5bc(0), mUnk_5c0(0), mUnk_5d0(0), mUnk_644(0), mUnk_69c(0) {
@@ -358,7 +358,7 @@ s32 Yakumono::func_020043f4(Vec3 *a, s32 b) {
             Vec3 v = *a;
             v.x += mUnk_498->mUnk_1b << 9;
             v.z -= mUnk_498->mUnk_1c << 9;
-            return func_0204fe90((Unk0204fe90 *) MapAccess::mUnk_00, &v, mUnk_498->mUnk_19, mUnk_498->mUnk_1a);
+            return func_0204fe90(MapAccess::mUnk_00, &v, mUnk_498->mUnk_19, mUnk_498->mUnk_1a);
         }
         return Character::func_020043f4(a, 0x9470);
     }

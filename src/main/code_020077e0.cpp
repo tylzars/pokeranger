@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-Unk02040018E *func_0200780c(Unk02003260G *a) {
+Map *func_0200780c(Unk02003260G *a) {
     return a->mUnk_00->mUnk_2f8;
 }
 

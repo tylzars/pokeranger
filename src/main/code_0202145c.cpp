@@ -2,6 +2,6 @@
 
 #pragma thumb on
 
-void Map::vfunc_50(Unk02003260A *a) {}
+void Map::vfunc_50(Unk02003260A *a, s32 b) {}
 
 #pragma thumb off

@@ -109,7 +109,7 @@ s32 GetNumberOffsetY(CaptureNumberMgr *mgr) {
     return -1024;
 }
 
-static inline Vec3 GetNumberMapOrigin(Unk02003260C *p) {
+static inline Vec3 GetNumberMapOrigin(Map *p) {
     return p->mUnk_19ec;
 }
 

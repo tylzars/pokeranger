@@ -415,7 +415,7 @@ Unk02003260A *func_020590e0(MapSpawnMgr *a, Unk020519ccB *b, u32 c, Map *d, s32 
         s.mUnk_2a = -1;
         s.mUnk_2c = -1;
         s.mUnk_28 = b->mUnk_1e60[c].mUnk_04;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&s, (Unk02003260C *) d);
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&s, d);
     } else if (b->mUnk_1e60[c].mUnk_18 == 3) {
         Unk02040018S s;
         s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
@@ -430,7 +430,7 @@ Unk02003260A *func_020590e0(MapSpawnMgr *a, Unk020519ccB *b, u32 c, Map *d, s32 
         s.mUnk_28 = 1;
         s.mUnk_2c = 0;
         s.mUnk_2a = 0;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) d);
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, d);
     } else if (b->mUnk_1e60[c].mUnk_18 == 4) {
         Unk02040018S s;
         s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
@@ -445,7 +445,7 @@ Unk02003260A *func_020590e0(MapSpawnMgr *a, Unk020519ccB *b, u32 c, Map *d, s32 
         s.mUnk_28 = 0;
         s.mUnk_2c = 0;
         s.mUnk_2a = 0;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, (Unk02040018E *) d);
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, d);
     } else if (b->mUnk_1e60[c].mUnk_18 == 5) {
         Unk02040018R s;
         s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
@@ -454,7 +454,7 @@ Unk02003260A *func_020590e0(MapSpawnMgr *a, Unk020519ccB *b, u32 c, Map *d, s32 
         s.mUnk_04.z = b->mUnk_1e60[c].mUnk_08.z;
         s.mUnk_10 = 0;
         s.mUnk_12 = -1;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&s, (Unk02040018E *) d);
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&s, d);
     } else if (b->mUnk_1e60[c].mUnk_18 == 6) {
         Unk02040018R s;
         s.mUnk_00 = b->mUnk_1e60[c].mUnk_04;
@@ -463,7 +463,7 @@ Unk02003260A *func_020590e0(MapSpawnMgr *a, Unk020519ccB *b, u32 c, Map *d, s32 
         s.mUnk_04.z = b->mUnk_1e60[c].mUnk_08.z;
         s.mUnk_10 = 0;
         s.mUnk_12 = -1;
-        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, (Unk02003260C *) d, 0);
+        r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, d, 0);
     }
     func_020592fc(b, c, r);
     return r;
@@ -489,7 +489,7 @@ void func_02058f54(MapSpawnMgr *a, Unk020519ccB *b, Map *c) {
                         o->vfunc_04();
                     }
                 }
-                UpdateObjectSpawnSlot(&a->mObjectSlots[k], a, &a->mObjectSpawns[k], (Unk02040018E *) c, 1);
+                UpdateObjectSpawnSlot(&a->mObjectSlots[k], a, &a->mObjectSpawns[k], c, 1);
                 func_020592d4(&a->mObjectSlots[k], b, i, c);
             } else {
                 func_02058c0c(a, func_020590e0(a, b, i, c, k), k);
@@ -504,7 +504,7 @@ void func_02058f54(MapSpawnMgr *a, Unk020519ccB *b, Map *c) {
                             o->vfunc_04();
                         }
                     }
-                    UpdateCharacterSpawnSlot(&a->mCharacterSlots[j], a, (Unk02040018E *) c, 0, 1);
+                    UpdateCharacterSpawnSlot(&a->mCharacterSlots[j], a, c, 0, 1);
                     func_020592d4(&a->mCharacterSlots[j], b, i, c);
                 }
             }
@@ -516,7 +516,7 @@ void func_02058f48(MapSpawnMgr *a, Map *b) {
     AdvanceGeneConditions(&a->mUnk_08, b);
 }
 
-void func_02058ebc(MapSpawnMgr *a, Unk02040018E *b, s32 c) {
+void func_02058ebc(MapSpawnMgr *a, Map *b, s32 c) {
     u32 i;
     s32 j;
     for (i = 0; i < a->mObjectSpawnCount; i++) {

@@ -34,7 +34,7 @@
 #pragma thumb off
 
 static inline void ClampCellToMap(MapColl *probe, s32 *x, s32 *z) {
-    MapCollHeader *header = probe->mMap->mUnk_354;
+    MapCollHeader *header = probe->mMap->mUnk_0350;
     if (header != NULL) {
         if (*x < 0) {
             *x = 0;
@@ -50,8 +50,8 @@ static inline void ClampCellToMap(MapColl *probe, s32 *x, s32 *z) {
 }
 
 static inline MapCellAttr *GetProbeCellAttr(MapColl *probe, s32 x, s32 z) {
-    Unk02003260C *map = probe->mMap;
-    MapCollHeader *header = map->mUnk_354;
+    Map *map = probe->mMap;
+    MapCollHeader *header = map->mUnk_0350;
     if (header != NULL && x >= 0 && x < header->mWidth && z >= 0 && z < header->mHeight) {
         u16 *cells = header->mCells + header->mWidth * z;
         u16 cell = cells[x];
@@ -60,7 +60,7 @@ static inline MapCellAttr *GetProbeCellAttr(MapColl *probe, s32 x, s32 z) {
         }
         return &header->mAttrs[cell & 0xff];
     }
-    return &map->mUnk_0c;
+    return &map->mUnk_0008;
 }
 
 static inline VecXz GetPushDirection(s32 sides) {

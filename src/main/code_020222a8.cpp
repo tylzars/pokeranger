@@ -171,7 +171,7 @@ void FinishLineCaptures(CaptureLine *line) {
             character = looped[index];
             if (character->IsCaptureRollWon() != 0) {
                 character->mUnk_72c = capturedCount;
-                data_020f44bc->mUnk_6f2c->vfunc_50(character, capturedCount);
+                data_020f44bc->mUnk_6f2c->vfunc_50((Unk02003260A *) character, capturedCount);
             }
         }
     }

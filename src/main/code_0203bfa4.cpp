@@ -38,6 +38,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
 #include "main/code_02001afc.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 
@@ -557,7 +558,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
                 break;
             case 0xcf:
                 SetPokemonSpecies(a, 0xce);
-                if (a->mUnk_2f8->mUnk_374.mPulseKiriOn != 0) {
+                if (a->mUnk_2f8->mUnk_0374.mPulseKiriOn != 0) {
                     a->SetState(0x30);
                     return 1;
                 }
@@ -600,14 +601,14 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
     if (a->mKind == 2) {
         switch (a->vfunc_4()) {
             case 0xce: {
-                MapWeatherSetView *q = &a->mUnk_2f8->mUnk_374;
+                MapWeatherLayers *q = &a->mUnk_2f8->mUnk_0374;
                 if (q->mPulseKiriOn != 0) {
                     SetMapWeatherPulseKiri(q, 0, 60);
                 }
                 return 0;
             }
             case 0xcf:
-                if (a->mUnk_2f8->mUnk_374.mPulseKiriOn == 0) {
+                if (a->mUnk_2f8->mUnk_0374.mPulseKiriOn == 0) {
                     SetPokemonSpecies(a, 0xce);
                 }
                 return 0;

@@ -16,6 +16,6 @@ void UnkStruct_020346f0::SetEffectd7(int enable) {
         spawnPos.z = spawnPos.z + 0x200;
         SpawnPlainEffect(&effect, this, 215, &spawnPos, 0, 0, 0xffff);
     } else {
-        StopEffectByIdOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), 215, (s32) this);
+        StopEffectByIdOwner((Unk020519ccH *) ((u8 *) mUnk_2f8 + 0x19b0), 215, (s32) this);
     }
 }

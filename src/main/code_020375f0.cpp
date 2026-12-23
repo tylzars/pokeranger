@@ -9,6 +9,7 @@
 #include "main/code_0205f51c.h"
 #include "main/code_0203ea1c.h"
 #include "main/code_020043d8.h"
+#include "main/code_02047210.h"
 
 static const EffectWeight gEffectWeights[8] = {
     {50, 15}, {52, 5}, {53, 5}, {74, 20}, {276, 20}, {75, 20}, {77, 15}, {0, 0},
@@ -110,7 +111,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
     switch (mState) {
         case 12:
         case 13: {
-            MapWeatherSmokeView *receiver = (MapWeatherSmokeView *) &mUnk_2f8->mUnk_374;
+            MapWeatherSmokeView *receiver = (MapWeatherSmokeView *) &mUnk_2f8->mUnk_0374;
             if (receiver != NULL) {
                 switch (value) {
                     case 51:

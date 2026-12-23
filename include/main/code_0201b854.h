@@ -6,7 +6,7 @@
 struct MissionState;
 struct Unk02003260A;
 struct MissionData;
-class Unk02040018E;
+class Map;
 
 struct Unk0201b854A {
     /* 0x0000 */ u8 pad_0000[0x1544];
@@ -31,19 +31,13 @@ struct AreaTrigger {
 
 struct MapRecord;
 
-struct Unk0201b854G {
-    /* 0x00 */ u8 pad_00[0x14];
-    /* 0x14 */ MapRecord *mUnk_14;
-    /* 0x18 */ s32 mUnk_18;
-};
-
 void DeleteDeliveryMission(MissionData *missionData);
 void UnloadMissionFile(MissionData *missionData);
 MissionData *ReleaseMissionData(MissionData *missionData);
 MissionData *InitMissionData(MissionData *missionData);
 void CopyMissionVariablesFromSaveData(MissionData *missionData, Unk0201b854A *save);
 void ClearMissionVariables(MissionData *missionData);
-Vec3 FindStartPosition(Unk02040018E *map);
-s32 func_0201bc7c(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 *position);
-s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 *oldPos, Vec3 *newPos, s32 fire);
+Vec3 FindStartPosition(Map *map);
+s32 func_0201bc7c(MissionState *a, s32 playerIndex, Map *map, Vec3 *position);
+s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, s32 fire);
 BOOL AreTriggerConditionsMet(void *a, AreaTrigger *trigger);

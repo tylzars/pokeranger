@@ -187,7 +187,7 @@ CaptureLine::CaptureLine()
     }
 }
 
-static inline Vec3 func_02027124_inline(UnkStruct_020f44bc_2 *p) {
+static inline Vec3 func_02027124_inline(Map *p) {
     Vec3 t;
     if (p) {
         return p->mUnk_19ec;

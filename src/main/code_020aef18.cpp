@@ -24,6 +24,7 @@
 #include "code_020d2b04.h"
 #include "code_020d339c.h"
 #include "code_020d3544.h"
+#include "main/code_02047210.h"
 
 static s32 data_020f4fc0;
 static s32 data_020f4fc4;

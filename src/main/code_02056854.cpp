@@ -1,11 +1,13 @@
 #include "main/code_02056854.h"
 #include "main/code_0201b854.h"
+#include "main/code_02058450.h"
+#include "main/code_02047210.h"
 #include "main/code_020d580c.h"
 
 #pragma thumb on
 
-s32 FindMapRecordIndex(void *object, const char *name) {
-    Unk0201b854G *table = *(Unk0201b854G **) ((u8 *) object + 0x350);
+s32 MapData::FindMapRecordIndex(const char *name) {
+    MapCollHeader *table = mUnk_0350;
     if (table != NULL) {
         MapRecord *record = table->mUnk_14;
         if (record != NULL) {
@@ -24,8 +26,8 @@ s32 FindMapRecordIndex(void *object, const char *name) {
     return 0;
 }
 
-MapRecord *GetMapRecord(void *object, s32 index) {
-    Unk0201b854G *table = *(Unk0201b854G **) ((u8 *) object + 0x350);
+MapRecord *MapData::GetMapRecord(s32 index) {
+    MapCollHeader *table = mUnk_0350;
     if (table != NULL) {
         MapRecord *records = table->mUnk_14;
         if (records != NULL) {
@@ -36,8 +38,8 @@ MapRecord *GetMapRecord(void *object, s32 index) {
 }
 
 // Fixed record index for four map values.
-s32 LookupMapRecordIndex(Unk02056854A *object) {
-    s32 value = object->mUnk_04;
+s32 MapData::LookupMapRecordIndex() {
+    s32 value = mUnk_04;
     if (value == 87) {
         return 11;
     }

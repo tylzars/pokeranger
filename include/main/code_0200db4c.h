@@ -24,5 +24,5 @@ struct TerrainStepEffects {
 
 s32 IsNotPlayingNumber(Unk02003260A *handle, s32 number);
 void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32 height, s32 isRiding);
-void NopSpawnLandingEffects(Unk02040018E *map, Vec3 *position);
-void SpawnStepEffects(Unk02040018E *map, Vec3 *position, s32 heading);
+void NopSpawnLandingEffects(Map *map, Vec3 *position);
+void SpawnStepEffects(Map *map, Vec3 *position, s32 heading);

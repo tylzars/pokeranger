@@ -192,7 +192,7 @@ int func_02046638(s32 a, Unk020346f0D *b, s32 c) {
     s32 d;
     s32 r;
     UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[a], 0);
-    Unk02040018E *q;
+    Map *q;
     s32 s;
     if (p == 0) {
         return 0;

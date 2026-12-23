@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void RequestEffectFinishBySerial(Unk020698d4 *manager, Unk0206a318C *handle) {
+void RequestEffectFinishBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
     Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {

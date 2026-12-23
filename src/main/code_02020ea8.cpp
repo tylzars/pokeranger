@@ -90,8 +90,8 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *ch
             character->mUnk_639 = slot + 1;
             ShowCaptureOk(&line->mUnk_5b48, character);
             character->mUnk_72c = 1;
-            UnkStruct_020f44bc_2 *map = data_020f44bc->mUnk_6f2c;
-            map->vfunc_50(character, 1);
+            Map *map = data_020f44bc->mUnk_6f2c;
+            map->vfunc_50((Unk02003260A *) character, 1);
             SetCharacterHandle(&line->mUnk_4cb8[slot].mCharacter, cleared);
             value = 53;
         }

@@ -1,4 +1,6 @@
 #include "main/code_0205f51c.h"
+#include "main/code_02003260.h"
+#include "main/code_02047210.h"
 
 void StartWhiteSmoke(MapWeatherSmokeView *view, Vec3 *position) {
     if (position != 0) {
@@ -15,7 +17,7 @@ void StartWhiteSmoke(MapWeatherSmokeView *view, Vec3 *position) {
     view->mWhiteSmoke.StartFadeIn(120);
 }
 
-static inline BOOL func_0205f5f4_inline(Unk0205f51cC *record) {
+static inline BOOL func_0205f5f4_inline(Unk02003260P *record) {
     if (record != 0) {
         if (record->mUnk_0d != 0) {
             return 1;
@@ -34,7 +36,7 @@ void StartDarkGraySmoke(MapWeatherSmokeView *view, Vec3 *position) {
     } else {
         view->mDarkGraySmokeHasPosition = 0;
     }
-    Unk0205f51cC *record = view->mMap->mRecord;
+    Unk02003260P *record = view->mMap->mUnk_1a68;
     if (func_0205f5f4_inline(record)) {
         view->mDarkGraySmokeDrawsTint = 0;
     }

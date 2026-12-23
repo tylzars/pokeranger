@@ -2,11 +2,6 @@
 
 #include "types.h"
 
-struct Unk02056854A {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unk02096248F;
 
 struct MapRecord {
@@ -25,7 +20,3 @@ struct MapRecord {
     /* 11 */ u8 pad_11[0x3];
     /* 14 */ Unk02096248F *mUnk_14;
 };
-
-s32 LookupMapRecordIndex(Unk02056854A *object);
-MapRecord *GetMapRecord(void *object, s32 index);
-s32 FindMapRecordIndex(void *object, const char *name);

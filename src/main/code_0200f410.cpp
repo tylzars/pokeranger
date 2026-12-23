@@ -200,7 +200,7 @@ void UnkStruct_02007bc4::SetRideHeading(s32 heading) {
 }
 
 s32 func_02014038(UnkStruct_02007bc4 *a) {
-    Unk0205f51cC *record;
+    Unk02003260P *record;
     s32 isBlocked;
     if (a->mUnk_2f8 != NULL) {
         record = a->mUnk_2f8->mUnk_1a68;
@@ -219,7 +219,7 @@ s32 func_02014038(UnkStruct_02007bc4 *a) {
 }
 
 s32 func_02013fdc(UnkStruct_02007bc4 *a) {
-    Unk0205f51cC *record;
+    Unk02003260P *record;
     s32 isBlocked;
     if (a->mUnk_2f8 != NULL) {
         record = a->mUnk_2f8->mUnk_1a68;
@@ -238,7 +238,7 @@ s32 func_02013fdc(UnkStruct_02007bc4 *a) {
 }
 
 s32 func_02013f80(UnkStruct_02007bc4 *character) {
-    Unk0205f51cC *record;
+    Unk02003260P *record;
     if (character->mUnk_2f8 != NULL) {
         record = character->mUnk_2f8->mUnk_1a68;
         if ((record != NULL ? record->mUnk_10 != 0 : 0) != 0) {
@@ -387,8 +387,7 @@ inline Unk02012ef4E::Unk02012ef4E() {
     InitShadow((Shadow *) this, 0);
 }
 
-Player::Player(Unk02003260D *spawn, Unk02003260C *map)
-    : Character((Unk02040018E *) map), mUnk_480(NULL), mUnk_484(NULL), mUnk_488(NULL) {
+Player::Player(Unk02003260D *spawn, Map *map) : Character(map), mUnk_480(NULL), mUnk_484(NULL), mUnk_488(NULL) {
     UnkStruct_02007bc4 *a = (UnkStruct_02007bc4 *) this;
     Vec3 v;
     s32 characterIndex;
@@ -433,7 +432,7 @@ Player::Player(Unk02003260D *spawn, Unk02003260C *map)
     a->mUnk_7e8.mUnk_04 = 0;
     a->mUnk_7fc = 0;
     if (map != NULL) {
-        Unk02003260G *g = &map->mUnk_1920;
+        Unk02003260G *g = (Unk02003260G *) &map->mUnk_1920;
         if (a->mUnk_480 != NULL) {
             if (a->mUnk_488 != NULL) {
                 a->mUnk_488->mUnk_484 = a->mUnk_484;
@@ -473,7 +472,7 @@ Player::Player(Unk02003260D *spawn, Unk02003260C *map)
             h = 0;
             a->mUnk_558 = (signed char) spawn->mUnk_00;
             *(u8 *) &a->mUnk_55a = 0;
-            Unk02003260N *n;
+            Unk02003260P *n;
             if (map == NULL) {
                 goto else_h;
             }
@@ -573,8 +572,8 @@ Player::Player(Unk02003260D *spawn, Unk02003260C *map)
             a->mUnk_404 = 2;
         }
         const void *path = a->mUnk_550->mUnk_00;
-        if (map != NULL && map->mUnk_08 != 45 && map->mUnk_08 != 100 && map->mUnk_08 != 127 && map->mUnk_08 != 0x102 &&
-            map->mUnk_08 != 0x103 && map->mUnk_08 != 0x109 && map->mUnk_08 != 37 && map->mUnk_08 != 203) {
+        if (map != NULL && map->mUnk_04 != 45 && map->mUnk_04 != 100 && map->mUnk_04 != 127 && map->mUnk_04 != 0x102 &&
+            map->mUnk_04 != 0x103 && map->mUnk_04 != 0x109 && map->mUnk_04 != 37 && map->mUnk_04 != 203) {
             if (characterIndex == 0) {
                 path = "player/hero_noride";
             } else if (characterIndex == 2) {
@@ -1551,7 +1550,7 @@ BOOL UnkStruct_02007bc4::TryUseLadder() {
 }
 
 BOOL UnkStruct_02007bc4::TryEnterState63() {
-    if (mUnk_2f8 != NULL && mUnk_2f8->mUnk_08 == 61 && mUnk_600 != 0 &&
+    if (mUnk_2f8 != NULL && mUnk_2f8->mUnk_04 == 61 && mUnk_600 != 0 &&
         (mUnk_5f0 == 1 || ((u32) (mUnk_5f0 - 3) <= 3)) && func_020117bc() != 0) {
         EnterState63();
         return TRUE;

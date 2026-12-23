@@ -40,7 +40,7 @@ Unk0206a318B *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *ow
         }
         if (manager->mFreeCount < manager->mSpawnRequestCount + 1) {
             manager->mSpawnRequestCount--;
-            if (StopLowPriorityEffect((Unk020698d4 *) managerPtr, request->mPriority) == 0) {
+            if (StopLowPriorityEffect((Unk020519ccH *) managerPtr, request->mPriority) == 0) {
                 return NULL;
             }
         }

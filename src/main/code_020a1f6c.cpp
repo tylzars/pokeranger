@@ -209,7 +209,7 @@ s32 ScriptThread::func_020a2a04(s32) {
 s32 ScriptThread::func_020a29b0(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    Unk02040018E *r = o->mUnk_2f8;
+    Map *r = o->mUnk_2f8;
     if (r != 0) {
         StartShakePattern(&r->mUnk_1948, x);
     }
@@ -218,7 +218,7 @@ s32 ScriptThread::func_020a29b0(s32) {
 
 s32 ScriptThread::func_020a2964(s32) {
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    Unk02040018E *r = o->mUnk_2f8;
+    Map *r = o->mUnk_2f8;
     if (r != 0) {
         StartShakePattern(&r->mUnk_1948, 0);
     }
@@ -228,7 +228,7 @@ s32 ScriptThread::func_020a2964(s32) {
 s32 ScriptThread::func_020a28fc(s32) {
     s32 f = 0;
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], f);
-    Unk02040018E *r = o->mUnk_2f8;
+    Map *r = o->mUnk_2f8;
     if (r != 0) {
         ScreenShake *t = &r->mUnk_1948;
         if (t->mRandomShakeEnabled != 0 || t->mPatternId != 0) {

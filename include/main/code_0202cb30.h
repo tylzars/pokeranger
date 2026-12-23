@@ -11,7 +11,7 @@ void DrawPokemon(UnkStruct_020346f0 *pokemon);
 void DrawPokemonTrailImage(UnkStruct_020346f0 *pokemon, s32 framesAgo, s32 alpha);
 
 struct Unk02003260A;
-class Unk02040018E;
+class Map;
 struct Unk02040018S;
 
 class Pokemon;

@@ -122,7 +122,7 @@ s32 Character::func_020043f4(Vec3 *a, s32 b) {
             q.y = v.y;
             q.z = v.z - 0x3000;
         }
-        if (func_0204fe18((Unk0204fe90 *) MapAccess::mUnk_00, &p, &q) == 0) {
+        if (func_0204fe18(MapAccess::mUnk_00, &p, &q) == 0) {
             return 0;
         }
     }

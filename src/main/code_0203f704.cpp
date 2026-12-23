@@ -2,6 +2,7 @@
 #include "main/code_02040018.h"
 #include "main/code_0204124c.h"
 #include "main/code_0204307c.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 
@@ -22,7 +23,7 @@ u16 UnkStruct_020346f0::PickOtherAsTarget() {
             maxDistance = GetHomeAreaExtent();
         }
         count = 0;
-        other = mUnk_2f8->mUnk_19a0;
+        other = (UnkStruct_020346f0 *) mUnk_2f8->mUnk_19a0.mUnk_0000;
         for (; other != NULL; other = other->mUnk_488) {
             info = other->mUnk_494;
             if (info != NULL) {

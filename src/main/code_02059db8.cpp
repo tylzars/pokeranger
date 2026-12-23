@@ -8,7 +8,7 @@
 
 #pragma thumb on
 
-static inline s32 IsCharacterPointNearScreen(Unk02040018E *map, s32 offsetX, s32 offsetZ) {
+static inline s32 IsCharacterPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
     if (map != NULL) {
         Vec3 point = map->mUnk_19ec;
         point.x += offsetX << 9;
@@ -18,7 +18,7 @@ static inline s32 IsCharacterPointNearScreen(Unk02040018E *map, s32 offsetX, s32
     }
     return FALSE;
 }
-static inline s32 IsCharacterPointNearPlayer(Unk02040018E *map, s32 offsetX, s32 offsetZ) {
+static inline s32 IsCharacterPointNearPlayer(Map *map, s32 offsetX, s32 offsetZ) {
     if (map != NULL) {
         Vec3 point = map->mUnk_19ec;
         point.x += offsetX << 9;
@@ -28,7 +28,7 @@ static inline s32 IsCharacterPointNearPlayer(Unk02040018E *map, s32 offsetX, s32
     }
     return FALSE;
 }
-void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Unk02040018E *map, s32 ignoreScreen, u8 force) {
+void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 ignoreScreen, u8 force) {
     CharacterSpawn *spawn;
     Unk02003260A *character;
     Unk02003260A *object;

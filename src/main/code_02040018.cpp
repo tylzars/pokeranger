@@ -382,7 +382,7 @@ int func_02040258(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-s32 Map::vfunc_30() {
+u32 Map::vfunc_30() {
     return 0;
 }
 

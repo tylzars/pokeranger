@@ -6,7 +6,7 @@
 #include "main/code_020b62ac.h"
 
 class HeapView;
-struct MapWeatherSetView;
+class MapWeatherLayers;
 // Fade length used when a caller passes -1.
 #define MAP_WEATHER_DEFAULT_FADE_FRAMES 0x78
 struct MapWeatherKaze;
@@ -208,7 +208,7 @@ struct MapWeatherKiriZentai {
     /* 18 */ s32 mZoomTimer;
 };
 
-void SetMapWeatherKiri3(MapWeatherSetView *view, s32 shown, s32 frames);
+void SetMapWeatherKiri3(MapWeatherLayers *view, s32 shown, s32 frames);
 void StopMapWeatherNoise(MapWeatherNoise *noise);
 void DrawMapWeatherNoise(MapWeatherNoise *layer);
 void AnimateMapWeatherNoise(MapWeatherNoise *noise);

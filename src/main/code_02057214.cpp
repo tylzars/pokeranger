@@ -18,29 +18,29 @@ static inline s32 func_02057214_inline(MapColl *probe, Vec3 *pos) {
     return collision;
 }
 
-static inline Unk02003260C *func_02057b8c_inline(Vec3 *pos) {
+static inline Map *func_02057b8c_inline(Vec3 *pos) {
     MapMgr *mapMgr = data_020f44bc;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (mapMgr->mUnk_6f1c[i] != NULL && mapMgr->mUnk_6f1c[i]->vfunc_34(pos) != 0) {
+        if (mapMgr->mUnk_6f1c[i] != NULL && mapMgr->mUnk_6f1c[i]->vfunc_13(pos) != 0) {
             return mapMgr->mUnk_6f1c[i];
         }
     }
     return NULL;
 }
 
-static inline MapCellAttr func_02057b8c_inline3(Unk02003260C *map, Vec3 *pos) {
+static inline MapCellAttr func_02057b8c_inline3(Map *map, Vec3 *pos) {
     MapCellAttr cell;
     func_02057ffc(&cell, map, pos);
     return cell;
 }
 
 u16 *FindBaseMapCell(Vec3 *pos) {
-    Unk02003260C *map = func_02057b8c_inline(pos);
+    Map *map = func_02057b8c_inline(pos);
     if (map != NULL) {
         MapCellAttr cell = func_02057b8c_inline3(map, pos);
         MapCollHeader *header;
-        header = map->mUnk_354;
+        header = map->mUnk_0350;
         if (header != NULL) {
             u16 *row = header->mCells + header->mWidth * cell.mTerrain;
             u16 value = row[cell.mCollision];
@@ -55,11 +55,11 @@ u16 *FindBaseMapCell(Vec3 *pos) {
     return NULL;
 }
 
-static inline MapCellAttr *func_02057c68_inline(Unk02003260C *map, Vec3 *pos) {
+static inline MapCellAttr *func_02057c68_inline(Map *map, Vec3 *pos) {
     MapCellAttr cell = func_02057b8c_inline3(map, pos);
     MapCollHeader *header;
     MapCellAttr *attr;
-    header = map->mUnk_354;
+    header = map->mUnk_0350;
     if (header != NULL && cell.mCollision >= 0 && (u32) cell.mCollision < header->mWidth && cell.mTerrain >= 0 &&
         (u32) cell.mTerrain < header->mHeight) {
         u16 *row = header->mCells + header->mWidth * cell.mTerrain;
@@ -70,13 +70,13 @@ static inline MapCellAttr *func_02057c68_inline(Unk02003260C *map, Vec3 *pos) {
             attr = &header->mAttrs[value & 0xff];
         }
     } else {
-        attr = &map->mUnk_0c;
+        attr = &map->mUnk_0008;
     }
     return attr;
 }
 
 s32 GetMapCollisionAt(Vec3 *pos) {
-    Unk02003260C *map = func_02057b8c_inline(pos);
+    Map *map = func_02057b8c_inline(pos);
     MapCellAttr *attr;
     if (map != NULL) {
         attr = func_02057c68_inline(map, pos);
@@ -89,10 +89,10 @@ s32 GetMapCollisionAt(Vec3 *pos) {
     return 0;
 }
 
-static inline Vec3 func_02057314_inline(Unk02003260Y *mapSpecial, Vec3 *pos) {
+static inline Vec3 func_02057314_inline(MapSpecial *mapSpecial, Vec3 *pos) {
     Vec3 zero;
     if (mapSpecial != NULL) {
-        return mapSpecial->vfunc_28(pos);
+        return mapSpecial->func_v10(pos);
     }
     zero.z = 0;
     zero.y = 0;
@@ -121,7 +121,7 @@ s32 GetMapNonFlowCollisionBitsAt(Vec3 *pos, s32 mask) {
 }
 
 s32 GetMapTerrainAt(Vec3 *pos) {
-    Unk02003260C *map = func_02057b8c_inline(pos);
+    Map *map = func_02057b8c_inline(pos);
     MapCellAttr *attr;
     if (map != NULL) {
         attr = func_02057c68_inline(map, pos);
@@ -134,8 +134,8 @@ s32 GetMapTerrainAt(Vec3 *pos) {
     return 0;
 }
 
-static inline s32 func_02057b8c_inline2(Unk02003260C *map, MapCellAttr *cell) {
-    MapCollHeader *header = map->mUnk_354;
+static inline s32 func_02057b8c_inline2(Map *map, MapCellAttr *cell) {
+    MapCollHeader *header = map->mUnk_0350;
     if (header != NULL) {
         u16 *row = header->mCells + header->mWidth * cell->mTerrain;
         return (row[cell->mCollision] & 0x8000) > 0;
@@ -144,7 +144,7 @@ static inline s32 func_02057b8c_inline2(Unk02003260C *map, MapCellAttr *cell) {
 }
 
 s32 IsMapCellOverridden(Vec3 *pos) {
-    Unk02003260C *map = func_02057b8c_inline(pos);
+    Map *map = func_02057b8c_inline(pos);
     if (map != NULL) {
         MapCellAttr cell = func_02057b8c_inline3(map, pos);
         return func_02057b8c_inline2(map, &cell);
@@ -354,7 +354,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
     Vec3 basePush;
     SetVec(&push, 0, 0, 0);
     if (probe->mMap != NULL) {
-        Unk02003260Y *mapSpecial = probe->mMap->mUnk_1ae0;
+        MapSpecial *mapSpecial = probe->mMap->mUnk_1ae0;
         s32 mode;
         s32 attr;
         s32 kind;
@@ -363,7 +363,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         if (mapSpecial == NULL) {
             mode = 0;
         } else {
-            mode = mapSpecial->vfunc_3c();
+            mode = mapSpecial->func_v15();
         }
         if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
             mapSpecial = probe->mMap->mUnk_1ae0;
@@ -380,7 +380,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         if (mapSpecial == NULL) {
             mode = 0;
         } else {
-            mode = mapSpecial->vfunc_4c(kind);
+            mode = mapSpecial->func_v19(kind);
         }
         if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
         } else {
@@ -390,7 +390,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         if (mapSpecial == NULL) {
             value = 0;
         } else {
-            value = mapSpecial->vfunc_40(kind);
+            value = mapSpecial->func_v16(kind);
         }
         if (value == 0) {
             goto end;
@@ -411,7 +411,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         if (mapSpecial == NULL) {
             value = 0;
         } else {
-            value = mapSpecial->vfunc_54(kind);
+            value = mapSpecial->func_v21(kind);
         }
         if (value != 0) {
             center = *pos;
@@ -442,7 +442,7 @@ u8 GetFlowKindLock(Unk02058450E *mapSpecial, s32 kind) {
 s32 IsFlowLockedAt(MapColl *probe, Vec3 *pos) {
     s32 kind;
     s32 locked;
-    Unk02003260C *map;
+    Map *map;
     if ((func_02057214_inline(probe, pos) & 0x80000000) != 0) {
         kind = func_02057214_inline(probe, pos) & 3;
         map = probe->mMap;
@@ -450,11 +450,11 @@ s32 IsFlowLockedAt(MapColl *probe, Vec3 *pos) {
             map = func_02057b8c_inline(pos);
         }
         if (map != NULL) {
-            Unk02003260Y *mapSpecial = map->mUnk_1ae0;
+            MapSpecial *mapSpecial = map->mUnk_1ae0;
             if (mapSpecial == NULL) {
                 locked = 0;
             } else {
-                locked = mapSpecial->vfunc_50(kind);
+                locked = mapSpecial->func_v20(kind);
             }
         } else {
             locked = 0;

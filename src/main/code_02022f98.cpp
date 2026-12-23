@@ -13,7 +13,7 @@ void func_02022ffc(CaptureLine *a) {
     if (a->mUnk_4c80 != 0) {
         if (a->mUnk_4c81 != 0) {
             func_02020788(a);
-            UnkStruct_020f44bc_2 *p = data_020f44bc->mUnk_6f2c;
+            Map *p = data_020f44bc->mUnk_6f2c;
             if (p != 0) {
                 p->vfunc_37();
             }
@@ -25,7 +25,7 @@ void func_02022ffc(CaptureLine *a) {
             func_020205ac(a, a->mUnk_4c84, a->mUnk_4c86);
         }
     } else if (a->mUnk_4c82 != 0) {
-        UnkStruct_020f44bc_2 *p = data_020f44bc->mUnk_6f2c;
+        Map *p = data_020f44bc->mUnk_6f2c;
         if (p != 0) {
             p->vfunc_38();
         }

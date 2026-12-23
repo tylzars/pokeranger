@@ -141,7 +141,7 @@ s32 func_0201ad40(Unk020f18b4 *a, Unk02003260A *b) {
             if (e->mUnk_08 == 0) {
                 continue;
             }
-            t = b->mUnk_2f8 != 0 ? b->mUnk_2f8->mUnk_08 : z0;
+            t = b->mUnk_2f8 != 0 ? b->mUnk_2f8->mUnk_04 : z0;
             if (e->mUnk_04 != 0 && e->mUnk_04 != t) {
                 continue;
             }
@@ -195,7 +195,7 @@ s32 func_0201abe4(Unk020f18b4 *a, Character *b) {
             if (e->mUnk_06 == 0) {
                 continue;
             }
-            t = b->MapAccess::mUnk_00 != 0 ? b->MapAccess::mUnk_00->mUnk_08 : z0;
+            t = b->MapAccess::mUnk_00 != 0 ? b->MapAccess::mUnk_00->mUnk_04 : z0;
             if (e->mUnk_04 != 0 && e->mUnk_04 != t) {
                 continue;
             }
@@ -249,7 +249,7 @@ s32 func_0201aa88(Unk020f18b4 *a, Character *b) {
             if (e->mUnk_0a == 0) {
                 continue;
             }
-            t = b->MapAccess::mUnk_00 != 0 ? b->MapAccess::mUnk_00->mUnk_08 : z0;
+            t = b->MapAccess::mUnk_00 != 0 ? b->MapAccess::mUnk_00->mUnk_04 : z0;
             if (e->mUnk_04 != 0 && e->mUnk_04 != t) {
                 continue;
             }
@@ -303,7 +303,7 @@ s32 func_0201a92c(Unk020f18b4 *a, Yakumono *b) {
             if (e->mUnk_0c == 0) {
                 continue;
             }
-            t = b->MapAccess::mUnk_00 != 0 ? b->MapAccess::mUnk_00->mUnk_08 : z0;
+            t = b->MapAccess::mUnk_00 != 0 ? b->MapAccess::mUnk_00->mUnk_04 : z0;
             if (e->mUnk_04 != 0 && e->mUnk_04 != t) {
                 continue;
             }

@@ -25,7 +25,7 @@ typedef struct PokemonDataEntry {
 class Pokemon : public Character, public HSN::ObjLink<Pokemon> {
 public:
     static void operator delete(void *a) {}
-    Pokemon(Unk02040018S *b, Unk02040018E *c);
+    Pokemon(Unk02040018S *b, Map *c);
     virtual ~Pokemon();
     virtual void func_v2(CollCommon *a);
     virtual s32 func_02002290();

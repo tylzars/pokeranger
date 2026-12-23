@@ -205,7 +205,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
         case 35:
             if (mUnk_2f8->vfunc_42() != 0) {
                 q = vfunc_80();
-                UnkStruct_020f44bc_2 *m = data_020f44bc->mUnk_6f2c;
+                Map *m = data_020f44bc->mUnk_6f2c;
                 if (m != 0) {
                     if (m->mUnk_19e8 != 0) {
                         func_02027274(m->mUnk_19e8, q);
@@ -228,7 +228,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             func_02035678();
             break;
         case 50: {
-            MapWeatherSetView *p = (MapWeatherSetView *) ((u8 *) mUnk_2f8 + 0x374);
+            MapWeatherLayers *p = &mUnk_2f8->mUnk_0374;
             if (p->mPulseKiriOn != 0) {
                 SetMapWeatherPulseKiri(p, 0, 30);
             }

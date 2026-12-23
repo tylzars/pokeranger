@@ -5,7 +5,7 @@
 #include "main/code_02014158.h"
 
 struct Unk02003260A;
-struct Unk02003260C;
+class Map;
 struct Unk02003260D;
 struct Unk0201a654B;
 struct Unk0201a654C;
@@ -125,7 +125,7 @@ public:
     virtual void vfunc_14();
     virtual s32 func_v70(s32 a, s32 b);
 
-    Player(Unk02003260D *b, Unk02003260C *c);
+    Player(Unk02003260D *b, Map *c);
 
     /* 480 */ s32 mUnk_480;
     /* 484 */ s32 mUnk_484;

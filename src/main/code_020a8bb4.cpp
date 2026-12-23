@@ -228,7 +228,7 @@ Trial::~Trial() {
     t->mValue = mSavedMapSeed;
     a->mSeed = t->mValue;
     if (mMap != 0) {
-        func_020476d4(data_020f44bc, (Unk02003260C *) mMap);
+        func_020476d4(data_020f44bc, (Map *) mMap);
     }
     ResetTrial(this);
     data_020f18c8->vfunc_92(0, 0);

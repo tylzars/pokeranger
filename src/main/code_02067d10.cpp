@@ -15,7 +15,7 @@ void RemovePolygonEffect(Unk02068fa4 *effect) {
             if (effect->mUnk_3c.mUnk_1b != 0) {
                 if (data_020f44bc->mUnk_6f2c != NULL) {
                     for (i = 0; i < 4; i++) {
-                        RequestHitAreaRemovalBySerial((HitAreaList *) &data_020f44bc->mUnk_6f2c->mUnk_798,
+                        RequestHitAreaRemovalBySerial(&data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList,
                                                       effect->mUnk_3c.mUnk_20[i]);
                     }
                 }
@@ -26,7 +26,7 @@ void RemovePolygonEffect(Unk02068fa4 *effect) {
             if (data_020f44bc->mUnk_6f2c != NULL) {
                 for (i = 0; i < 4; i++) {
                     if (effect->mUnk_b4[i] != 0) {
-                        RequestHitAreaRemovalBySerial((HitAreaList *) &data_020f44bc->mUnk_6f2c->mUnk_798,
+                        RequestHitAreaRemovalBySerial(&data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList,
                                                       effect->mUnk_b4[i]);
                     }
                 }

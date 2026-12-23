@@ -1,10 +1,11 @@
 #pragma once
 
+class Map;
+class UnkStruct_0204774c;
 struct MapRecord;
 
 #include "types.h"
 
-struct Unk02003260C;
 class ModeField;
 
 struct Unk02003260A;
@@ -17,7 +18,7 @@ class UnkStruct_020346f0;
 s32 func_ov002_02108820(s32 a);
 s32 func_ov002_02108898(s32 a);
 void func_ov002_021088dc(s32 a);
-UnkStruct_02007bc4 *func_ov002_0210893c(Unk02003260C *a);
+UnkStruct_02007bc4 *func_ov002_0210893c(Map *a);
 void func_ov002_02108994(s32 a, Vec3 b, u8 c, u8 d);
 void func_ov002_021089dc(s32 a, Unk02003260A *b);
 s32 func_ov002_02108aac(s32 a);
@@ -107,8 +108,6 @@ struct Billboard;
 class Item;
 class HeapView;
 
-class UnkStruct_0204774c;
-class Map;
 struct Unk020519ccB;
 
 struct Unk020fae10F {
@@ -190,7 +189,6 @@ public:
 
 struct SaveData;
 struct Unk0210b130A;
-class Unk02040018E;
 struct GameData;
 class MapSnatch;
 
@@ -311,7 +309,7 @@ struct Unk020fb90c {
     s32 func_ov002_020feac0(s32 a, s32 b);
     s32 func_ov002_020febf0(u32 a);
     s32 func_ov002_020feca0(u32 a, s32 b);
-    Unk02003260C *func_ov002_020fed34();
+    Map *func_ov002_020fed34();
     s32 func_ov002_020ff694();
     void func_ov002_020ff7ec();
     void func_ov002_020ff938();
@@ -392,10 +390,8 @@ struct Unk020fb90c {
     /* 016 */ u8 pad_016[0x2];
     /* 018 */ s32 mUnk_18;
     union {
-        /* 01c */ Unk02003260C *mUnk_1c;
-        /* 01c */ Map *mUnk_1cB;
+        /* 01c */ Map *mUnk_1c;
         /* 01c */ MapSnatch *mUnk_1cC;
-        /* 01c */ Unk02040018E *mUnk_1cD;
     };
     union {
         /* 020 */ s32 mUnk_20;
@@ -465,10 +461,9 @@ struct Unk020fb90c {
     /* 1d4 */ u8 mUnk_1d4;
     /* 1d5 */ u8 pad_1d5[0x3];
     union {
-        /* 1d8 */ Unk02003260C *mUnk_1d8;
+        /* 1d8 */ Map *mUnk_1d8;
         /* 1d8 */ UnkStruct_0204774c *mUnk_1d8B;
         /* 1d8 */ Unk020fdeb4B *mUnk_1d8C;
-        /* 1d8 */ Unk02040018E *mUnk_1d8D;
     };
     /* 1dc */ u8 pad_1dc[0xc];
     /* 1e8 */ UnkStruct_020fae10 *mUnk_1e8;
@@ -530,7 +525,7 @@ struct Unk020fb90c {
     /* 588 */ s32 mUnk_588;
     /* 58c */ Unk020fb90cF mUnk_58c[8];
     /* 5cc */ s16 mUnk_5cc[8];
-    /* 5dc */ Unk02003260C *mUnk_5dc;
+    /* 5dc */ Map *mUnk_5dc;
     /* 5e0 */ u8 mUnk_5e0;
     /* 5e1 */ u8 pad_5e1;
     /* 5e2 */ s16 mUnk_5e2;
@@ -596,7 +591,7 @@ Vec3 func_ov002_020fe478(Vec3 *a);
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
 
-Vec3 func_ov002_020fd94c(Unk02003260C *a, Vec3 *b, Vec3 *c);
+Vec3 func_ov002_020fd94c(Map *a, Vec3 *b, Vec3 *c);
 void func_ov002_020fdb80(Yakumono *a, Character *b);
 s32 func_ov002_020fdb88(Yakumono *a);
 void func_ov002_020fdb90(Yakumono *a, Character *b);
@@ -737,7 +732,7 @@ class UnkStruct_020f18c8;
 StreamSound *func_ov002_02105fa8();
 UnkStruct_020f18c8 *func_ov002_02105fb4();
 void func_ov002_02105ff8(Unk02003260A *a, s32 b);
-void func_ov002_02106038(Unk02003260C *a, u8 b);
+void func_ov002_02106038(Map *a, u8 b);
 MenuMgr *func_ov002_02106044();
 MapMgr *func_ov002_02106050();
 Unk020f18b4 *func_ov002_02106114();
@@ -988,14 +983,14 @@ public:
     s32 func_ov002_02106fc8(u8 b);
     void func_ov002_02107020(u8 b);
     void func_ov002_02107048(u8 b, s32 c);
-    s32 func_ov002_0210727c(s32 b, Unk02003260C *c);
+    s32 func_ov002_0210727c(s32 b, Map *c);
     s32 func_ov002_0210731c(s32 b);
     s32 func_ov002_02107f2c(s32 b);
     s32 func_ov002_02107fe4(s32 b);
     s32 func_ov002_02108048(s32 b);
     s32 func_ov002_021080ac(s32 b, s32 c);
     void func_ov002_02108238();
-    s32 func_ov002_02108254(s32 b, MapRecord *c, Unk02040018E *d, s32 e, s32 f);
+    s32 func_ov002_02108254(s32 b, MapRecord *c, Map *d, s32 e, s32 f);
     void func_ov002_0210b4c0();
     void func_ov002_0210b4f8();
     void func_ov002_0210b530();

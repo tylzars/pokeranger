@@ -8,5 +8,5 @@ int IsPointInCurrentView(Vec3 *point) {
     if (data_020f44bc == NULL) {
         return TRUE;
     }
-    return IsPointInMapView((Unk0204fe90 *) data_020f44bc->mUnk_6f2c, point);
+    return IsPointInMapView(data_020f44bc->mUnk_6f2c, point);
 }

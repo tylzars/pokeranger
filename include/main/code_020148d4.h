@@ -8,7 +8,7 @@ struct PlayerMemberRecord;
 struct Party;
 struct PokemonDataEntry;
 
-struct Unk02040018E;
+class Map;
 
 void MoveMemberToIndex(Party *party, Unk02003260A *character, s32 targetIndex);
 void RemoveMemberCharacter(Party *party, Unk02003260A *character);
@@ -212,14 +212,14 @@ UnkStruct_02007bc4 *GetMemberCharacter(Party *party, u32 index);
 #include "main/code_02040018.h"
 
 void ReleasePartyCharacter(Party *party, u32 index);
-Unk02003260A *SpawnPartyCharacter(Party *party, s32 index, Unk02040018E *map);
+Unk02003260A *SpawnPartyCharacter(Party *party, s32 index, Map *map);
 void SetPartyPosition(Party *party, Vec3 *position, s32 angle);
 void ReturnRecalledMember(PartyMember *member, Vec3 *position);
 void RecallMember(PartyMember *member);
 void ReleaseMemberCharacter(PartyMember *member);
 void SaveMemberState(PartyMember *member);
 void NopPartyMember(PartyMember *member);
-UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Unk02040018E *map);
+UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map);
 
 #include "main/code_02003260.h"
 

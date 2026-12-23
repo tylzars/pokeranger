@@ -58,7 +58,7 @@ static inline s32 func_020b0838_inline(CompressibleFile *f) {
 }
 
 enum Unk020b0364A { Unk020b0364A_0 };
-Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02040018E *) c) {
+Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
     Unk020519ccG *g;
     Unk020f4fc8 *t;
     Unk020f4fc8B *e;
@@ -83,7 +83,7 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
     mUnk_4ac = 0;
     mUnk_4b0 = 0;
     if (c != 0) {
-        g = &((Map *) c)->mUnk_19a4;
+        g = &(c)->mUnk_19a4;
         mUnk_484 = g->mUnk_0000;
         if (mUnk_484 != 0) {
             mUnk_484->mUnk_488 = (Unk02003260A *) this;

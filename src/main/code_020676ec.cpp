@@ -74,7 +74,7 @@ void func_020676ec(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStr
         p->mUnk_b0 = g;
         if (g != 0 && data_020f44bc->mUnk_6f2c != 0) {
             for (k = 0; k < 4; k++) {
-                r = &data_020f44bc->mUnk_6f2c->mUnk_798;
+                r = &data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList;
                 (y + 30)[k] = AddHitArea(r, e, 0, 0, 0x1000, 0x1000, i);
                 if ((y + 30)[k] != 0) {
                     q = FindHitArea(r, (y + 30)[k]);

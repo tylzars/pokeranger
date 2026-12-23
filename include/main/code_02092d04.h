@@ -14,7 +14,7 @@
 
 struct Billboard;
 struct Unk02007048B;
-class Unk02040018E;
+class Map;
 struct SegmentChain;
 struct Unk0204fc00B;
 struct HitArea;
@@ -177,7 +177,7 @@ struct Unk02092d04B {
 
 // A map object that Pokemon moves can act on; its data comes from the yakumonolist and yakumono tables.
 struct Yakumono : public Character {
-    Yakumono(Unk02040018R *b, Unk02040018E *c);
+    Yakumono(Unk02040018R *b, Map *c);
     virtual ~Yakumono();
     virtual s32 func_02002290();
     virtual s32 func_02002294();

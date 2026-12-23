@@ -44,6 +44,7 @@
 #include "main/code_0202c634.h"
 #include "main/code_02044ac8.h"
 #include "main/code_020456cc.h"
+#include "main/code_02047210.h"
 
 #pragma thumb off
 
@@ -160,7 +161,7 @@ static const Unk020054e0B gPokemonObjDescNames[16] = {
     {15, gStandFlyObjDescName},
 };
 
-Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
+Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     : Character(map), mUnk_48c(0), mUnk_490(0), mUnk_494(0), mUnk_498(0), mUnk_4a8(0), mUnk_4b0(0), mUnk_4b4(0) {
     UnkStruct_020346f0 *self = (UnkStruct_020346f0 *) this;
     s32 i;

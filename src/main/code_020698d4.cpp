@@ -101,8 +101,8 @@ BOOL CreateJaggedBeamEffect(s32 manager, s32 effectId, Unk02003260A *owner, Vec3
     return FALSE;
 }
 
-void StopOwnerEffectsByIds(Unk020698d4 *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, s32 owner) {
-    Unk020698d4_N *node = manager->mActiveList;
+void StopOwnerEffectsByIds(Unk020519ccH *manager, s32 id0, s32 id1, s32 id2, s32 id3, s32 id4, s32 owner) {
+    Unk020655e0B *node = manager->mActiveList;
 
     while (node != NULL) {
         if (node->mUnk_339_0 == 1) {
@@ -118,8 +118,8 @@ void StopOwnerEffectsByIds(Unk020698d4 *manager, s32 id0, s32 id1, s32 id2, s32 
     }
 }
 
-BOOL StopLowPriorityEffect(Unk020698d4 *manager, u32 priority) {
-    Unk020698d4_N *node = manager->mActiveList;
+BOOL StopLowPriorityEffect(Unk020519ccH *manager, u32 priority) {
+    Unk020655e0B *node = manager->mActiveList;
 
     while (node != NULL) {
         if (node->mUnk_339_0 == 1 && node->mUnk_33d >= priority) {

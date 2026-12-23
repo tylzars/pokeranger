@@ -9,7 +9,7 @@
 #define MAP_ATTR_FLOW 0x80000000
 #define MAP_ATTR_FLOW_KIND 3
 #define MAP_ATTR_FLOW_DIR 0x30
-struct Unk02003260C;
+class Map;
 struct Unk0204fc00B;
 
 struct MapCellAttr {
@@ -17,11 +17,17 @@ struct MapCellAttr {
     /* 04 */ s32 mTerrain;
 };
 
+struct Unk020519ccM;
+struct MapRecord;
+
 struct MapCollHeader {
     /* 00 */ u16 *mCells;
     /* 04 */ u32 mWidth;
     /* 08 */ u32 mHeight;
     /* 0c */ MapCellAttr *mAttrs;
+    /* 10 */ Unk020519ccM *mUnk_10;
+    /* 14 */ MapRecord *mUnk_14;
+    /* 18 */ s32 mUnk_18;
 };
 
 struct Unk02058450A {
@@ -56,7 +62,7 @@ public:
     /* 24 */ Vec3 mContactPos;
     /* 30 */ Vec3 mReflectPos;
     /* 3c */ MapCellAttr mHitCollision;
-    /* 44 */ Unk02003260C *mMap;
+    /* 44 */ Map *mMap;
 };
 
 struct Unk02058450E {

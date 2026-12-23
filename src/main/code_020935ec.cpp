@@ -175,7 +175,7 @@ static inline void *func_02093ec8_inline(Yakumono *a) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (d->mUnk_6f1c[i] != 0) {
-            if (d->mUnk_6f1c[i]->vfunc_34(v) != 0) {
+            if (d->mUnk_6f1c[i]->vfunc_13(v) != 0) {
                 return d->mUnk_6f1c[i];
             }
         }

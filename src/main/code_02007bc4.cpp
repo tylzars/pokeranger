@@ -305,7 +305,7 @@ void Player::func_v2(CollCommon *b) {
         if (self->mUnk_2f8 == 0) {
             return;
         }
-        Unk0205f51cC *k = self->mUnk_2f8->mUnk_1a68;
+        Unk02003260P *k = self->mUnk_2f8->mUnk_1a68;
         s32 f;
         if (k) {
             f = k->mUnk_10 != 0;

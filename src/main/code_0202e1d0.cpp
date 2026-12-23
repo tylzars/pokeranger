@@ -38,6 +38,7 @@
 #include "main/code_02042e7c.h"
 #include "main/code_02096248.h"
 #include "main/code_02042b8c.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 
@@ -442,7 +443,7 @@ void UnkStruct_020346f0::UpdatePulseKiriOnState(Vec3 *velocity) {
     s32 time;
     Unk0206a318C effect;
     Vec3 position;
-    MapWeatherSetView *weather;
+    MapWeatherLayers *weather;
     u16 *p;
     switch (mStep) {
         case 0:
@@ -452,7 +453,7 @@ void UnkStruct_020346f0::UpdatePulseKiriOnState(Vec3 *velocity) {
             break;
         case 1:
             if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
-                weather = &mUnk_2f8->mUnk_374;
+                weather = &mUnk_2f8->mUnk_0374;
                 if (weather->mPulseKiriOn == 0) {
                     SetMapWeatherPulseKiri(weather, 1, 60);
                 }
@@ -486,7 +487,7 @@ void UnkStruct_020346f0::UpdatePulseKiriOffState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, GetWalkSpeed()) != 0) {
-                SetMapWeatherPulseKiri(&mUnk_2f8->mUnk_374, 0, 60);
+                SetMapWeatherPulseKiri(&mUnk_2f8->mUnk_0374, 0, 60);
                 SetAnimation(3);
                 mStateTimer = 0;
                 mUnk_61e = 2;

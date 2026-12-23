@@ -178,11 +178,11 @@ void ModeMgr::func_v111(s32 b, s32 c, Unk02003260A *d) {
     }
 }
 
-Unk02040018E *CreateMissionMap(MissionState *state) {
+Map *CreateMissionMap(MissionState *state) {
     Party *g;
     Vec3 z;
     Unk0201c46cA params;
-    Unk02040018E *r;
+    Map *r;
     MissionInfo *info;
     s32 player;
     s32 entry = state->mUnk_04;
@@ -225,7 +225,7 @@ Unk02040018E *CreateMissionMap(MissionState *state) {
         params.mUnk_04 = y;
         params.mUnk_10 = 0;
     }
-    r = (Unk02040018E *) func_02047814(data_020f44bc, (Unk0204efa8A *) &params, (Unk020519ccB *) 0);
+    r = func_02047814(data_020f44bc, (Unk0204efa8A *) &params, (Unk020519ccB *) 0);
     z.x = 0;
     z.y = 0;
     z.z = 0;
@@ -237,7 +237,7 @@ Unk02040018E *CreateMissionMap(MissionState *state) {
                 if (v == 0) {
                     v = 1;
                 }
-                q = GetMapRecord((u8 *) r + 4, v);
+                q = r->GetMapRecord(v);
             }
             if (q != 0) {
                 Vec3 u = func_02050244(r, q);

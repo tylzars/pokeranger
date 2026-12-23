@@ -588,7 +588,7 @@ s32 ModeMgr::func_v13(s32 a, s32 b, s32 c) {
 s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
     s32 i;
     s32 j;
-    Unk02040018E *d;
+    Map *d;
     u8 e;
     u8 f;
     u8 g;
@@ -613,7 +613,7 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
         if (IsProbeCellOverridden(&a->mUnk_2fc, b) == 0) {
             h = GetMapCollEntryIndexAt(b);
             if (h != 0) {
-                m = ((MapData *) ((u8 *) d + 4))->GetMapCollEntry(h);
+                m = d->GetMapCollEntry(h);
                 if (m->mUnk_08 != 0x69 && m->mUnk_0b != 0x69) {
                     i = func_020051fc(a);
                     j = func_02005208(a);
@@ -623,7 +623,7 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
                         if (e == 0) {
                             return 0;
                         }
-                        return data_020f18c8->vfunc_13(a->mUnk_558, d->mUnk_08, h);
+                        return data_020f18c8->vfunc_13(a->mUnk_558, d->mUnk_04, h);
                     }
                 }
             }
@@ -631,17 +631,17 @@ s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c) {
         if (IsProbeCellOverridden(&a->mUnk_2fc, c) == 0) {
             h = GetMapCollEntryIndexAt(c);
             if (h != 0) {
-                m = ((MapData *) ((u8 *) d + 4))->GetMapCollEntry(h);
+                m = d->GetMapCollEntry(h);
                 if (m->mUnk_08 == 0x69 || m->mUnk_0b == 0x69) {
                     if (GetVariable(gMissionState, 0x100000) > 0) {
                         if (e != 0) {
-                            data_020f18c8->vfunc_13(a->mUnk_558, d->mUnk_08, h);
+                            data_020f18c8->vfunc_13(a->mUnk_558, d->mUnk_04, h);
                         }
                         return 0;
                     }
                 } else if (m->mUnk_09 == 8) {
                     if (e != 0 || (f != 0 && m->mUnk_08 == 100)) {
-                        return data_020f18c8->vfunc_13(a->mUnk_558, d->mUnk_08, h) != 0 ? 1 : 0;
+                        return data_020f18c8->vfunc_13(a->mUnk_558, d->mUnk_04, h) != 0 ? 1 : 0;
                     }
                     return 0;
                 }

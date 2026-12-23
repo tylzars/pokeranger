@@ -37,13 +37,13 @@ struct Unk0201c46cA {
     /* 10 */ u8 mUnk_10;
 };
 
-struct Unk02040018E;
+class Map;
 
 MissionState *InitMissionState(MissionState *state, MissionState *request, SaveData *save);
 MissionState *ReleaseMissionState(MissionState *state);
 void SaveMissionState(MissionState *state, SaveData *save);
 s32 DirectionToAngle(s32 direction);
-Unk02040018E *CreateMissionMap(MissionState *state);
+Map *CreateMissionMap(MissionState *state);
 s32 func_0201c43c(MissionState *a);
 void func_0201c424(MissionState *a);
 

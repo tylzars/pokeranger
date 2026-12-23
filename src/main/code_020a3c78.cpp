@@ -153,7 +153,7 @@ s32 ScriptThread::func_020a3c78(s32) {
     s32 f = 0;
     Unk02003260A *q = func_02003758(data_020f1884, x);
     if (q != 0 && (q->mUnk_418 & 0xe000) == 0) {
-        Unk02040018E *r = q->mUnk_2f8;
+        Map *r = q->mUnk_2f8;
         Vec3 *v = q->vfunc_130();
         func_020a3c78_inline2(func_020a3c78_inline((Unk020a3c78B) (((v->z - r->mUnk_1a10.z - r->mUnk_19ec.z) >> 9) -
                                                                    ((v->y - r->mUnk_1a10.y - r->mUnk_19ec.y) >> 9)),

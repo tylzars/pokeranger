@@ -25,37 +25,37 @@
 
 GeneList *gGeneList;
 
-s32 func_020567b8(Unk02040018E **a, s32 b) {
+s32 func_020567b8(Map **a, s32 b) {
     return func_0205008c(*a, b);
 }
 
-s32 func_020567ac(Unk02040018E **a, s32 b) {
+s32 func_020567ac(Map **a, s32 b) {
     return func_02050008(*a, b);
 }
 
-s32 func_020567a0(Unk02040018E **a, s32 b) {
+s32 func_020567a0(Map **a, s32 b) {
     return func_0204ff84(*a, b);
 }
 
-u32 func_02056784(Unk02040018E **a) {
+u32 func_02056784(Map **a) {
     if (*a != NULL) {
         return func_0204ff1c((MapSnatch *) *a);
     }
     return 0x7fff;
 }
 
-u32 func_02056768(Unk02040018E **a) {
+u32 func_02056768(Map **a) {
     if (*a != NULL) {
         return func_0204ff50((MapSnatch *) *a);
     }
     return 0x7fff;
 }
 
-Vec3 GetMapRecordOrCenter(Unk02040018E **map, s32 unused) {
+Vec3 GetMapRecordOrCenter(Map **map, s32 unused) {
     return func_0204fd64(*map);
 }
 
-s32 func_02056750(Unk02040018E **map, u32 mask) {
+s32 func_02056750(Map **map, u32 mask) {
     return func_0204fca8(*map, mask);
 }
 

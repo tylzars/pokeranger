@@ -45,7 +45,7 @@ void PlayerPad::func_v2(Unk02003260A *a) {
     s32 i;
     Unk02001af4 *t;
     s32 k;
-    Unk02040018E *q;
+    Map *q;
     Unk0201233cB *j;
     u16 l;
     SetVec(&v, 0, 0, 0);
@@ -94,7 +94,7 @@ void PlayerPad::func_v2(Unk02003260A *a) {
         c = 0;
     }
     if ((c & 0x4000) != 0) {
-        q = *((Unk02040018E **) ((u8 *) p + 0x2f8));
+        q = *((Map **) ((u8 *) p + 0x2f8));
         if (q != 0) {
             Vec3 *r = p->vfunc_130();
             d = r->z - q->mUnk_1a10.z - q->mUnk_19ec.z >> 9;

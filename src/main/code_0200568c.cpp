@@ -8,6 +8,7 @@
 #include "main/code_0206be10.h"
 #include "main/code_020b62ac.h"
 #include "main/code_02005c60.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 

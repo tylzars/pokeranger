@@ -7,7 +7,7 @@
 
 #pragma thumb off
 
-void RequestEffectFinishByIdOwner(Unk020698d4 *manager, s32 effectId, s32 owner) {
+void RequestEffectFinishByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
     Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
@@ -20,7 +20,7 @@ void RequestEffectFinishByIdOwner(Unk020698d4 *manager, s32 effectId, s32 owner)
     }
 }
 
-void SetEffectAlphaMaxByIdOwner(Unk020698d4 *manager, s32 effectId, UnkStruct_020346f0 *owner, s32 alpha) {
+void SetEffectAlphaMaxByIdOwner(Unk020519ccH *manager, s32 effectId, UnkStruct_020346f0 *owner, s32 alpha) {
     Unk020655e0B *effect;
     s32 *ownerWord;
     u32 i;
@@ -47,13 +47,13 @@ void SetEffectAlphaMaxByIdOwner(Unk020698d4 *manager, s32 effectId, UnkStruct_02
     }
 }
 
-Unk020655e0B *FindFirstEffectByIdOwner(Unk020698d4 *manager, s32 effectId, s32 owner) {
+Unk020655e0B *FindFirstEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
     Unk020655e0B *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
             s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
             if (ownerRef == owner) {
-                manager->mUnk_14 = 1;
+                manager->mUnk_0014 = 1;
                 return effect;
             }
         }
@@ -61,25 +61,25 @@ Unk020655e0B *FindFirstEffectByIdOwner(Unk020698d4 *manager, s32 effectId, s32 o
     return NULL;
 }
 
-Unk020655e0B *FindNextEffectByIdOwner(Unk020698d4 *manager, s32 effectId, s32 owner) {
+Unk020655e0B *FindNextEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
     s32 matches = 0;
     Unk020655e0B *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
             s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
             if (ownerRef == owner) {
-                if (matches++ == manager->mUnk_14) {
-                    manager->mUnk_14 = manager->mUnk_14 + 1;
+                if (matches++ == manager->mUnk_0014) {
+                    manager->mUnk_0014 = manager->mUnk_0014 + 1;
                     return effect;
                 }
             }
         }
     }
-    manager->mUnk_14 = 0;
+    manager->mUnk_0014 = 0;
     return NULL;
 }
 
-s32 GetEffectBaseHitExtent(Unk020698d4 *manager, s32 effectId) {
+s32 GetEffectBaseHitExtent(Unk020519ccH *manager, s32 effectId) {
     EffectCsvRow *row = GetEffectCsvRow(gEffectCsvTables, effectId);
     return FX_DivS32((row->mHitExtentPercent * row->mStartSizePercent) << 12, 10000);
 }

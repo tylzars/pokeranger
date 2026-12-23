@@ -60,7 +60,7 @@ s32 ScriptThread::ScriptPushMapPoint(s32) {
     s32 cellX = mUnk_34[mStackTop--];
     mUnk_34[++mStackTop] =
         func_0209b00c(data_020f475c, cellX, cellY,
-                      GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_08, mUnk_34[74]);
+                      GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04, mUnk_34[74]);
     return 3;
 }
 
@@ -70,7 +70,7 @@ s32 ScriptThread::ScriptPushOffsetMapPoint(s32) {
     Vec3 base = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
     mUnk_34[++mStackTop] =
         func_0209af74(data_020f475c, base, offsetX, offsetY,
-                      GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_08, mUnk_34[74]);
+                      GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04, mUnk_34[74]);
     return 3;
 }
 
@@ -82,7 +82,7 @@ s32 ScriptThread::ScriptPushCharacterOffsetPoint(s32) {
         Vec3 position = *character->vfunc_130();
         if (character->mUnk_2f8 != NULL) {
             mUnk_34[++mStackTop] =
-                func_0209af74(data_020f475c, position, offsetX, offsetY, character->mUnk_2f8->mUnk_08, mUnk_34[74]);
+                func_0209af74(data_020f475c, position, offsetX, offsetY, character->mUnk_2f8->mUnk_04, mUnk_34[74]);
         } else {
             mUnk_34[++mStackTop] = 0;
         }

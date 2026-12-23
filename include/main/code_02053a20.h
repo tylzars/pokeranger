@@ -12,4 +12,4 @@ Unk02053e88A func_02053e88(void *a);
 
 class UnkStruct_02053f40;
 
-Unk02053e88A func_02053dd0(UnkStruct_02053f40 *a, Unk02003260C *b);
+Unk02053e88A func_02053dd0(UnkStruct_02053f40 *a, Map *b);

@@ -7,6 +7,7 @@
 #include "main/code_0203e94c.h"
 #include "main/code_0203fd6c.h"
 #include "main/code_0203fcf4.h"
+#include "main/code_02047210.h"
 
 #pragma thumb on
 
@@ -147,7 +148,7 @@ int UnkStruct_020346f0::TryStartActionState() {
                 break;
         }
     }
-    if (state == 0 && vfunc_4() == 0xce && mUnk_2f8->mUnk_374.mPulseKiriOn == 0) {
+    if (state == 0 && vfunc_4() == 0xce && mUnk_2f8->mUnk_0374.mPulseKiriOn == 0) {
         SetPokemonSpecies(this, 0xcf);
         mUnk_6f0 = 0x30c;
         state = 0x2f;

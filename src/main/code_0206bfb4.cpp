@@ -334,17 +334,17 @@ void func_0206c2f0(Unk0206e77c *a) {
 }
 
 Unk020519ccH::Unk020519ccH(s32 a, s32 b, s32 c, HitAreaPool *d)
-    : mUnk_0000(d), mUnk_0008(0), mUnk_000c(0), mUnk_0010(0), mUnk_0014(0), mUnk_0018(a), mUnk_001a(b), mUnk_001c(0),
-      mUnk_001e(mUnk_0018), mUnk_0024(c) {
+    : mUnk_0000(d), mUnk_0008(0), mActiveList(0), mUnk_0010(0), mUnk_0014(0), mUnk_0018(a), mEmitterCount(b),
+      mUnk_001c(0), mUnk_001e(mUnk_0018), mUnk_0024(c) {
     u32 i;
     u32 j;
     for (i = 0; i < mUnk_0018; i++) {
         new Unk020655e0B(this);
     }
-    mUnk_0004 = (Unk0206e77c *) __cxa_vec_new(mUnk_001a, 0x60, 0, (void (*)(void *)) func_0206c2f0, 0);
-    for (j = 0; j < mUnk_001a; j++) {
+    mEmitters = (Unk0206e77c *) __cxa_vec_new(mEmitterCount, 0x60, 0, (void (*)(void *)) func_0206c2f0, 0);
+    for (j = 0; j < mEmitterCount; j++) {
         u32 o = j * 96;
-        ((Unk0206e77c *) ((u8 *) mUnk_0004 + o))->mEffectId = 0;
+        ((Unk0206e77c *) ((u8 *) mEmitters + o))->mEffectId = 0;
     }
     if (data_020f44bc != 0) {
         mUnk_0020 = &data_020f44bc->mUnk_04;
@@ -361,8 +361,8 @@ Unk020519ccH::~Unk020519ccH() {
         ::operator delete(mUnk_0020);
     }
     func_02066e70(data_020f46b0);
-    FreeBlock(mUnk_0004);
-    for (n = mUnk_000c; n != 0; n = next) {
+    FreeBlock(mEmitters);
+    for (n = mActiveList; n != 0; n = next) {
         next = n->mUnk_360;
         if (n != 0) {
             n->mUnk_00_v->mUnk_04(n);
@@ -386,12 +386,12 @@ void func_0206c054(Unk020519ccH *a) {
         func_020671b0(data_020f46b0);
     }
     AdvanceEffectEmitters(a);
-    for (n = a->mUnk_000c; n != 0; n = v1) {
+    for (n = a->mActiveList; n != 0; n = v1) {
         v1 = n->mUnk_360;
         AdvanceActiveEffect(n);
         if (n->mUnk_339_0 == 2) {
             n->mUnk_339_0 = 0;
-            RemoveEffectFromList(n, &a->mUnk_000c);
+            RemoveEffectFromList(n, &a->mActiveList);
             AddEffectToList(n, &a->mUnk_0008);
             a->mUnk_001e++;
         }
@@ -403,7 +403,7 @@ void func_0206c054(Unk020519ccH *a) {
 void func_0206c018(Unk020519ccH *a) {
     Unk020655e0B *n;
     Unk020655e0B *v1 = 0;
-    for (n = a->mUnk_000c; n != 0; n = n->mUnk_360) {
+    for (n = a->mActiveList; n != 0; n = n->mUnk_360) {
         func_0206c7d0(n);
         v1 = n;
     }

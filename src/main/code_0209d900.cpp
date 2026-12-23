@@ -19,10 +19,10 @@
 
 s32 ScriptThread::func_0209d900(s32) {
     s32 v = mUnk_34[mStackTop--];
-    Unk02040018E *r = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+    Map *r = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
     switch (v) {
         case 0:
-            func_0204f90c((Map *) r, mUnk_34[mStackTop--]);
+            func_0204f90c(r, mUnk_34[mStackTop--]);
             mUnk_34[++mStackTop] = 0;
             break;
         case 1:
@@ -141,7 +141,7 @@ s32 ScriptThread::func_0209d900(s32) {
             break;
         case 15: {
             s32 x = mUnk_34[mStackTop--];
-            func_0204fb34((Map *) r, x != 0 ? 1 : 0, 0, 0xffff);
+            func_0204fb34(r, x != 0 ? 1 : 0, 0, 0xffff);
             mUnk_34[++mStackTop] = 0;
             break;
         }
