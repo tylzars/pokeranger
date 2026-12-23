@@ -13,7 +13,7 @@ u32 GX_ResetBankForOBJExtPltt(void);
 u32 GX_ResetBankForTex(void);
 u32 GX_ResetBankForTexPltt(void);
 u32 GX_ResetBankForClearImage(void);
-u32 func_020c25b8(void);
+u32 SetArm7VramBanksToLcdc(void);
 u32 GX_ResetBankForSubBG(void);
 u32 GX_ResetBankForSubOBJ(void);
 u32 GX_ResetBankForSubBGExtPltt(void);

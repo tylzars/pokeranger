@@ -4,7 +4,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-void func_020da768(void) {
+void __call_static_initializers(void) {
     void (**entry)(void);
 
     for (entry = __sinit__; entry != NULL && *entry != NULL; entry++) {

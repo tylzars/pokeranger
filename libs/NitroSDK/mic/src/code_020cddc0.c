@@ -3,7 +3,7 @@
 #include "code_020cdee0.h"
 #include "callees_020ca000.h"
 
-void func_020cdc20(void);
+void WaitMicRequestDone(void);
 
 s32 StartMicSample(s32 a, void *b, void (*c)(u32, u32), u32 d) {
     u32 e;
@@ -47,7 +47,7 @@ s32 StartMicSample(s32 a, void *b, void (*c)(u32, u32), u32 d) {
 s32 ReadMicSample(s32 a, void *b) {
     micWork.mCommonResult = StartMicSample(a, b, MicGetResultCallback, 0);
     if (micWork.mCommonResult == 0) {
-        func_020cdc20();
+        WaitMicRequestDone();
     }
     return micWork.mCommonResult;
 }

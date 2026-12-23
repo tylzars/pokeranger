@@ -16,7 +16,7 @@ s32 MapData::FindMapRecordIndex(const char *name) {
             i = 0;
             count = table->mRecordCount;
             for (; i < count; i++, record++) {
-                if (func_020d580c(record->mName, name) == 0) {
+                if (strcmp(record->mName, name) == 0) {
                     return i;
                 }
             }

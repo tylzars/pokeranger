@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-s32 func_020d57d8(const void *first, const char *second, u32 count) {
+s32 strncmp(const void *first, const char *second, u32 count) {
     const u8 *left = (const u8 *) first;
     const u8 *right = (const u8 *) second;
     u32 rightChar;
@@ -24,7 +24,7 @@ s32 func_020d57d8(const void *first, const char *second, u32 count) {
     return 0;
 }
 
-char *func_020d579c(char *string, s32 letter) {
+char *strchr(char *string, s32 letter) {
     u8 *bytes = (u8 *) string;
     u32 current;
     u8 target;

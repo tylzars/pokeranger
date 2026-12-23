@@ -241,7 +241,7 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     } else {
         for (indexOrSize = 0; gReaderTextFileTable[indexOrSize].mFileId != 0; indexOrSize++) {
             if (fileId == gReaderTextFileTable[indexOrSize].mFileId) {
-                func_020d59ac(path, gReaderTextFileTable[indexOrSize].mPath);
+                strcpy(path, gReaderTextFileTable[indexOrSize].mPath);
                 break;
             }
         }

@@ -14,7 +14,7 @@ s32 OpenFileFastCommand(FSFile *a) {
     }
     c.mArc = d;
     c.mPos = d->mFat + f;
-    func_020cadf0(&c, b, 8);
+    CopyArchiveTableBytes(&c, b, 8);
     a->mArg.w.mUnk_00 = b[0];
     a->mArg.w.mUnk_04 = b[1];
     a->mArg.w.mUnk_08 = e;

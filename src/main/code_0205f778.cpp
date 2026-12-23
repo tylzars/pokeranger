@@ -62,7 +62,7 @@ void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
     i = 0;
     count = set->mFileCount;
     for (; i < count; i++) {
-        if (func_020d580c(set->mFiles[i].mName, name) == 0) {
+        if (strcmp(set->mFiles[i].mName, name) == 0) {
             set->mFiles[i].mTimer = WIPE_FILE_TIMER_MAX;
             return set->mFiles[i].mData;
         }

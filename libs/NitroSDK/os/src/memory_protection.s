@@ -61,7 +61,7 @@ OS_SetProtectionRegion2:
 
 // Exception handler (InitException stores its address in a word of main RAM): calls the handler in
 // gDebugExceptionVector first when one is set, saves r0-r3, sp and lr just below the start of main RAM and runs on that
-// stack, calls OSi_GetAndDisplayContext (save the context, call the user callback) when in func_020d2c84 or undefined mode,
+// stack, calls OSi_GetAndDisplayContext (save the context, call the user callback) when in abort or undefined mode,
 // then stops in an endless loop.
     .global OSi_ExceptionHandler
     .type OSi_ExceptionHandler, @function
@@ -82,7 +82,7 @@ OSi_ExceptionHandler:
     // r1 = the processor mode (cpsr bits 0..4)
     mrs r1, cpsr
     and r1, r1, #31
-    // 0x17: func_020d2c84 mode: save the context and call the user callback
+    // 0x17: abort mode: save the context and call the user callback
     teq r1, #23
     bne OSi_ExceptionHandler_check_undefined
     bl OSi_GetAndDisplayContext

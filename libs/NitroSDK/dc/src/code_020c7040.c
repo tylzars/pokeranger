@@ -19,7 +19,7 @@ void InitOs(void) {
     InitFifoLink();
     OS_InitLock();
     OS_InitArenaEx();
-    func_020c5d5c();
+    ClearThreadWakeBits();
     InitException();
     MI_Init();
     OS_InitVAlarm();
@@ -27,6 +27,6 @@ void InitOs(void) {
     InitThread();
     OS_InitReset();
     InitCartridge();
-    func_020cff10();
+    InitCardAccess();
     InitPower();
 }

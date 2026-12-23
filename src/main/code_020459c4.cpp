@@ -23,7 +23,7 @@ SegmentChainSlot gSegmentChainSlots[3];
 
 // Animation name of one body part for the stand or ability set.
 char *BuildSegmentDescName(int animSet, int part) {
-    func_020d59ac(gSegmentDescName, gSegmentAnimNames[animSet][part]);
-    func_020d5918(gSegmentDescName, "ObjDesc");
+    strcpy(gSegmentDescName, gSegmentAnimNames[animSet][part]);
+    strcat(gSegmentDescName, "ObjDesc");
     return gSegmentDescName;
 }

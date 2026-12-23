@@ -76,7 +76,7 @@ template <class T> void Unk020af21c<T>::func_t2(u32 n) {
     e = d + mUnk_04;
     Unk020a9b4cG();
     f = e - d;
-    func_020d3440(c.mUnk_00 + c.mUnk_04, d, f * sizeof(T));
+    memcpy(c.mUnk_00 + c.mUnk_04, d, f * sizeof(T));
     c.mUnk_04 += f;
     Unk020a9b4cG();
     mUnk_04 = 0;
@@ -121,7 +121,7 @@ template <class T> void Unk020af21c<T>::func_t3(u32 b, const T &c) {
     Unk020a9b4cG();
     j = l - k;
     z.mUnk_10 -= j;
-    func_020d3440(z.mUnk_00 + z.mUnk_10, k, j * sizeof(T));
+    memcpy(z.mUnk_00 + z.mUnk_10, k, j * sizeof(T));
     z.mUnk_04 += j;
     Unk020a9b4cG();
     mUnk_04 = 0;

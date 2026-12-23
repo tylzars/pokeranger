@@ -3,7 +3,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-u8 *func_020d5948(u8 *dest, const u8 *src, u32 count) {
+u8 *strncpy(u8 *dest, const u8 *src, u32 count) {
     u8 *out;
     u8 *written;
 

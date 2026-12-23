@@ -4,12 +4,12 @@
 #include "code_020cf470.h"
 #include "callees_020ca000.h"
 
-void func_020cebe4(void);
+void WaitRtcRequestDone(void);
 
 s32 GetTime(void *a) {
     rtcWork.mCommonResult = RTC_GetTimeAsync(a, RtcGetResultCallback, 0);
     if (rtcWork.mCommonResult == 0) {
-        func_020cebe4();
+        WaitRtcRequestDone();
     }
     return rtcWork.mCommonResult;
 }
@@ -39,7 +39,7 @@ s32 GetDateAndTimeAsync(void *a, void *b, RTCCallback c, void *d) {
 s32 GetDateAndTime(void *a, void *b) {
     rtcWork.mCommonResult = GetDateAndTimeAsync(a, b, RtcGetResultCallback, 0);
     if (rtcWork.mCommonResult == 0) {
-        func_020cebe4();
+        WaitRtcRequestDone();
     }
     return rtcWork.mCommonResult;
 }

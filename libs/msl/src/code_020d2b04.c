@@ -107,9 +107,9 @@ FILE data_020f11f0[1] = {{
 
 void ExitBySwi(void);
 void RunGlobalDestructors(void);
-s32 func_020d5614(s32 a);
+s32 raise(s32 a);
 
-s32 func_020d2cb0(void) {
+s32 FflushAll(void) {
     s32 r;
     s32 i;
     FILE *p;
@@ -119,7 +119,7 @@ s32 func_020d2cb0(void) {
     p = data_020f11f0;
     do {
         if (p->mKind != 0) {
-            if (func_020d31f0(p) != 0) {
+            if (fflush(p) != 0) {
                 r = -1;
             }
         }
@@ -128,13 +128,13 @@ s32 func_020d2cb0(void) {
     return r;
 }
 
-void func_020d2c84(void) {
-    func_020d5614(1);
+void abort(void) {
+    raise(1);
     data_020f9e4c = 1;
-    func_020d2c34(1);
+    exit(1);
 }
 
-void func_020d2c34(s32 a) {
+void exit(s32 a) {
     if (data_020f9e4c == 0) {
         RunGlobalDestructors();
         if (data_020f9e44 != 0) {
@@ -166,6 +166,6 @@ void func_020d2b04(s32 a) {
         data_020f9e40();
         data_020f9e40 = 0;
     }
-    func_020d31f0(0);
+    fflush(0);
     ExitBySwi();
 }

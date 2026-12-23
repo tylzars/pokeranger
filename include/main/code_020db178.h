@@ -17,7 +17,7 @@ public:
 
 } // namespace std
 
-BOOL func_020db270(std::type_info *type, std::type_info *other);
+BOOL IsSameType(std::type_info *type, std::type_info *other);
 
 namespace abi {
 

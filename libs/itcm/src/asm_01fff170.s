@@ -7,7 +7,7 @@
     .arm
 
 // Interrupt handler: acknowledges the lowest-numbered enabled pending interrupt and jumps to its table entry, which
-//   returns into func_01fff1c8.
+//   returns into WakeAndSwitchThreads.
     .global OS_IrqHandler
     .type OS_IrqHandler, @function
 OS_IrqHandler:
@@ -32,7 +32,7 @@ OS_IrqHandler_next_bit:
     // acknowledge that interrupt: write its bit to 0x04000214
     mov r1, r3, lsr r0
     str r1, [ip, #4]
-    // r0 = bit number; jump to that table entry with lr = func_01fff1c8
+    // r0 = bit number; jump to that table entry with lr = WakeAndSwitchThreads
     rsbs r0, r0, #31
     ldr r1, OS_IrqHandler_handler_table
     ldr r0, [r1, r0, lsl #2]
@@ -41,39 +41,39 @@ OS_IrqHandler_next_bit:
 OS_IrqHandler_handler_table:
     .word data_027c0004
 OS_IrqHandler_return_to:
-    .word func_01fff1c8
+    .word WakeAndSwitchThreads
     .size OS_IrqHandler, . - OS_IrqHandler
 
 // Runs after an interrupt handler returns: marks the list entries waiting on the raised flags, then, when a
 //   reschedule is asked for, saves the interrupted context and resumes the first ready list entry.
-    .global func_01fff1c8
-    .type func_01fff1c8, @function
-func_01fff1c8:
+    .global WakeAndSwitchThreads
+    .type WakeAndSwitchThreads, @function
+WakeAndSwitchThreads:
     // r3 = the flag halfword at data_027c0000; none set: go to the reschedule test
-    ldr ip, func_01fff1c8_flags
+    ldr ip, WakeAndSwitchThreads_flags
     ldrh r3, [ip]
     mov r0, #0
     cmp r3, #0
-    beq func_01fff1c8_reschedule
+    beq WakeAndSwitchThreads_reschedule
     // clear the flags, set the reschedule halfword at gThreadSystem, ip = list head (+0xc)
     strh r0, [ip]
-    ldr ip, func_01fff1c8_list
+    ldr ip, WakeAndSwitchThreads_list
     mov r1, #1
     strh r1, [ip]
     ldr ip, [ip, #12]
     mov r2, #1
-func_01fff1c8_next_waiter:
+WakeAndSwitchThreads_next_waiter:
     // each entry whose bit number (+0x6c) is set in the flags gets state (+0x64) 1; +0x68 is the next one
     cmp ip, #0
-    beq func_01fff1c8_reschedule
+    beq WakeAndSwitchThreads_reschedule
     ldr r0, [ip, #108]
     tst r3, r1, lsl r0
     strne r2, [ip, #100]
     ldr ip, [ip, #104]
-    b func_01fff1c8_next_waiter
-func_01fff1c8_reschedule:
+    b WakeAndSwitchThreads_next_waiter
+WakeAndSwitchThreads_reschedule:
     // return through the saved address unless a reschedule is asked for
-    ldr ip, func_01fff1c8_list
+    ldr ip, WakeAndSwitchThreads_list
     ldrh r1, [ip]
     cmp r1, #0
     ldreq pc, [sp], #4
@@ -86,33 +86,33 @@ func_01fff1c8_reschedule:
     // find the first entry of the list whose state is 1
     add r2, ip, #12
     ldr r1, [r2]
-func_01fff1c8_find_ready:
+WakeAndSwitchThreads_find_ready:
     cmp r1, #0
     ldrneh r0, [r1, #100]
     cmpne r0, #1
     ldrne r1, [r1, #104]
-    bne func_01fff1c8_find_ready
+    bne WakeAndSwitchThreads_find_ready
     cmp r1, #0
-    bne func_01fff1c8_switch
-func_01fff1c8_leave:
+    bne WakeAndSwitchThreads_switch
+WakeAndSwitchThreads_leave:
     // nothing to switch to: IRQ mode with IRQ disabled (0x92), return
     mov r3, #146
     msr cpsr_c, r3
     ldr pc, [sp], #4
-func_01fff1c8_switch:
+WakeAndSwitchThreads_switch:
     // r0 = the current entry (+0x8); the same one: leave
     ldr r0, [ip, #8]
     cmp r1, r0
-    beq func_01fff1c8_leave
+    beq WakeAndSwitchThreads_leave
     // call the switch callback (+0x10) with r0 = old and r1 = new entry, when one is set
     ldr r3, [ip, #16]
     cmp r3, #0
-    beq func_01fff1c8_save_context
+    beq WakeAndSwitchThreads_save_context
     stmfd sp!, {r0, r1, ip}
     mov lr, pc
     bx r3
     ldmfd sp!, {r0, r1, ip}
-func_01fff1c8_save_context:
+WakeAndSwitchThreads_save_context:
     // the new entry is current; word 0 of the old context gets the saved status register
     str r1, [ip, #8]
     mrs r2, spsr
@@ -121,7 +121,7 @@ func_01fff1c8_save_context:
     stmfd sp!, {r0, r1}
     add r0, r0, #0
     add r0, r0, #72
-    ldr r1, func_01fff1c8_save_coprocessor
+    ldr r1, WakeAndSwitchThreads_save_coprocessor
     blx r1
     ldmfd sp!, {r0, r1}
     // the interrupted r0 and r1, off the IRQ stack, to +0x4 and +0x8
@@ -140,7 +140,7 @@ func_01fff1c8_save_context:
     stmfd sp!, {r1}
     add r0, r1, #0
     add r0, r0, #72
-    ldr r1, func_01fff1c8_restore_coprocessor
+    ldr r1, WakeAndSwitchThreads_restore_coprocessor
     blx r1
     ldmfd sp!, {r1}
     // the new supervisor sp (+0x44)
@@ -158,12 +158,12 @@ func_01fff1c8_save_context:
     // write r0-r3, ip and the return address over the IRQ stack frame, then return
     stmda sp!, {r0, r1, r2, r3, ip, lr}
     ldmfd sp!, {pc}
-func_01fff1c8_flags:
+WakeAndSwitchThreads_flags:
     .word data_027c0000
-func_01fff1c8_list:
+WakeAndSwitchThreads_list:
     .word gThreadSystem
-func_01fff1c8_save_coprocessor:
+WakeAndSwitchThreads_save_coprocessor:
     .word CP_SaveContext
-func_01fff1c8_restore_coprocessor:
+WakeAndSwitchThreads_restore_coprocessor:
     .word CPi_RestoreContext
-    .size func_01fff1c8, . - func_01fff1c8
+    .size WakeAndSwitchThreads, . - WakeAndSwitchThreads

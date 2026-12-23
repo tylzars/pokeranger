@@ -2,7 +2,7 @@
     .extern MIi_UncompressBackward
     .extern OS_IrqHandler
     .extern _Z14NopGameStartupv
-    .extern _Z13func_020da768v
+    .extern _Z26__call_static_initializersv
     .extern data_027c0000
     .extern do_autoload
     .extern NopStartup
@@ -44,17 +44,17 @@ Entry:
     mov r0, #0
     ldr r1, Entry_dtcm_base
     mov r2, #16384
-    bl func_02000920
+    bl FillStartupWords
     // clear 0x400 bytes at 0x05000000 (palette memory)
     mov r0, #0
     ldr r1, Entry_palette
     mov r2, #1024
-    bl func_02000920
+    bl FillStartupWords
     // fill 0x400 bytes at 0x07000000 (object attribute memory) with 0x200
     mov r0, #512
     ldr r1, Entry_oam
     mov r2, #1024
-    bl func_02000920
+    bl FillStartupWords
     // decompress backwards from the end address in word 5 of the start-up parameters
     ldr r1, Entry_parameters
     ldr r0, [r1, #20]
@@ -94,7 +94,7 @@ Entry_flush_line:
     // three start-up calls
     bl NopStartup
     bl _Z14NopGameStartupv
-    bl _Z13func_020da768v
+    bl _Z26__call_static_initializersv
     // jump to main (Thumb) with lr = the return-address word
     ldr r1, Entry_main
     ldr lr, Entry_return_address
@@ -120,16 +120,16 @@ Entry_return_address:
     .size Entry, . - Entry
 
 // Fills r2 bytes from r1 upwards with the word in r0.
-    .global func_02000920
-    .type func_02000920, @function
-func_02000920:
+    .global FillStartupWords
+    .type FillStartupWords, @function
+FillStartupWords:
     // ip = end of the destination
     add ip, r1, r2
-func_02000920_next_word:
+FillStartupWords_next_word:
     // store words while r1 is below the end (signed compare)
     cmp r1, ip
     stmltia r1!, {r0}
-    blt func_02000920_next_word
+    blt FillStartupWords_next_word
     // done
     bx lr
-    .size func_02000920, . - func_02000920
+    .size FillStartupWords, . - FillStartupWords

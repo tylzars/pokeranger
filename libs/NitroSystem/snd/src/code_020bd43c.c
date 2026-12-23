@@ -144,7 +144,7 @@ void SetStrmChannelPan(NNSSndStrm *stream, s32 index, u32 value) {
     if (index > stream->mNumChannels - 1) {
         return;
     }
-    func_020c8db8(1 << stream->mChannelNo[index], value);
+    QueueChannelPan(1 << stream->mChannelNo[index], value);
 }
 
 // Stops the timers and the sleep callbacks of a started stream, waits for the sound commands, and shuts it down.

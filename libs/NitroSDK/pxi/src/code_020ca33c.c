@@ -5,8 +5,8 @@
 #include "code_020ca5c8.h"
 #include "callees_020ca000.h"
 
-static s32 (*const gFileCommandHandlers[9])(FSFile *) = {func_020cad84,       func_020cad4c,         func_020cacb4,
-                                                         func_020caba4,       func_020ca988,         func_020ca5c8,
+static s32 (*const gFileCommandHandlers[9])(FSFile *) = {ReadAtFilePosition,       WriteAtFilePosition,         SetFileDirectory,
+                                                         ReadNextDirectoryItem,       FindEntryByPath,         BuildFullPath,
                                                          OpenFileFastCommand, OpenFileDirectCommand, CloseFileCommand};
 
 s32 TranslateCommand(FSFile *a, u32 b) {

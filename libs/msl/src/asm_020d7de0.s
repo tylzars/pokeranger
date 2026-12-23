@@ -70,9 +70,9 @@ CompareDoublesOrderedFlags_check_low_b:
     .size CompareDoublesOrderedFlags, . - CompareDoublesOrderedFlags
 
 // Entry into CompareDoublesOrderedFlags past its NaN tests: the same compare into the flags.
-    .global func_020d7e74
-    .type func_020d7e74, @function
-func_020d7e74:
+    .global CompareDoublesOrderedNoNanCheck
+    .type CompareDoublesOrderedNoNanCheck, @function
+CompareDoublesOrderedNoNanCheck:
     // compare r1:r0 with r3:r2; the flags are the result
     b CompareDoublesOrderedFlags_compare
-    .size func_020d7e74, . - func_020d7e74
+    .size CompareDoublesOrderedNoNanCheck, . - CompareDoublesOrderedNoNanCheck

@@ -1,7 +1,7 @@
     .text
     .arm
 
-// Returns the processor mode: cpsr bits 0..4 (0x10 user, 0x12 IRQ, 0x13 supervisor, 0x17 func_020d2c84, 0x1b undefined, 0x1f
+// Returns the processor mode: cpsr bits 0..4 (0x10 user, 0x12 IRQ, 0x13 supervisor, 0x17 abort, 0x1b undefined, 0x1f
 //   system).
     .global OS_GetProcMode
     .type OS_GetProcMode, @function

@@ -313,8 +313,8 @@ void DeleteDeliveryMission(MissionData *missionData) {
     char *slash;
 
     if (missionData->mMissionId >= DELIVERY_MISSION_FIRST_ID && missionData->mMissionId <= DELIVERY_MISSION_LAST_ID) {
-        slash = func_020d579c(missionData->mFilePath, 0x2f);
-        func_020d59ac(name, slash != 0 ? slash + 1 : missionData->mFilePath);
+        slash = strchr(missionData->mFilePath, 0x2f);
+        strcpy(name, slash != 0 ? slash + 1 : missionData->mFilePath);
         EraseSaveFile(gSaveFileMgr, name);
         gGameData->ClearDeliveryMission(missionData->mMissionId);
         SetDeliveryMissionNew(gGameData, missionData->mMissionId, 0);

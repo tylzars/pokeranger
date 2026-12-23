@@ -12,7 +12,7 @@ static inline BOOL HasSameTypeName(VtablePrefix *prefix, VtablePrefix *other) {
         std::type_info *typeInfo = prefix->mTypeInfo;
         std::type_info *otherType = otherPrefix->mTypeInfo;
         if (typeInfo != NULL) {
-            return func_020d580c(typeInfo->mUnk_04, otherType->mUnk_04) == 0;
+            return strcmp(typeInfo->mUnk_04, otherType->mUnk_04) == 0;
         }
     }
     return FALSE;
@@ -24,7 +24,7 @@ void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search) {
     s32 i;
     CastPathState saved;
 
-    if (search->mSource == object && func_020db270(search->mSourceType, (std::type_info *) classType) != 0) {
+    if (search->mSource == object && IsSameType(search->mSourceType, (std::type_info *) classType) != 0) {
         if (search->mPathPublic != 0) {
             search->mSourcePublic = TRUE;
         }
@@ -44,7 +44,7 @@ void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search) {
     saved.mPathTarget = search->mPathTarget;
     saved.mPublicBelowTarget = search->mPublicBelowTarget;
     saved.mPathPublic = search->mPathPublic;
-    if (func_020db270(search->mTargetType, (std::type_info *) classType) != 0) {
+    if (IsSameType(search->mTargetType, (std::type_info *) classType) != 0) {
         if (search->mTarget == NULL) {
             search->mTarget = object;
         } else if (search->mTarget != object) {

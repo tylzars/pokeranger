@@ -82,8 +82,8 @@ s32 LoadMissionFile(MissionData *missionData) {
             FS_CloseFile(&deliveryFile);
         }
         if (loaded == 0) {
-            char *slash = func_020d579c(missionData->mFilePath, 0x2f);
-            func_020d59ac(name, slash != 0 ? slash + 1 : missionData->mFilePath);
+            char *slash = strchr(missionData->mFilePath, 0x2f);
+            strcpy(name, slash != 0 ? slash + 1 : missionData->mFilePath);
             saveSize = GetSaveFileSize(gSaveFileMgr, name);
             if (saveSize == 0) {
                 missionData->mMissionFile = (u8 *) AllocBlock(0x20);

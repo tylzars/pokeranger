@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-char *func_020d5758(char *string, s32 letter) {
+char *strrchr(char *string, s32 letter) {
     u8 *bytes = (u8 *) string;
     u8 *next;
     u32 current;

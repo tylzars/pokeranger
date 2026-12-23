@@ -231,23 +231,23 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     ComputeDoubleDigits(&request, value, &number);
     if (fabs(value) == 0.0) {
         text = bufferEnd - 6;
-        func_020d59ac((char *) text, "0x0p0");
+        strcpy((char *) text, "0x0p0");
         return text;
     }
     if (number.mDigits[0] == 'I') {
         if (number.mSign != 0) {
             text = bufferEnd - 5;
             if (conversion == 'A') {
-                func_020d59ac((char *) text, "-INF");
+                strcpy((char *) text, "-INF");
             } else {
-                func_020d59ac((char *) text, "-inf");
+                strcpy((char *) text, "-inf");
             }
         } else {
             text = bufferEnd - 4;
             if (conversion == 'A') {
-                func_020d59ac((char *) text, "INF");
+                strcpy((char *) text, "INF");
             } else {
-                func_020d59ac((char *) text, "inf");
+                strcpy((char *) text, "inf");
             }
         }
         return text;
@@ -256,16 +256,16 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
         if (number.mSign != 0) {
             text = bufferEnd - 5;
             if (conversion == 'A') {
-                func_020d59ac((char *) text, "-NAN");
+                strcpy((char *) text, "-NAN");
             } else {
-                func_020d59ac((char *) text, "-nan");
+                strcpy((char *) text, "-nan");
             }
         } else {
             text = bufferEnd - 4;
             if (conversion == 'A') {
-                func_020d59ac((char *) text, "NAN");
+                strcpy((char *) text, "NAN");
             } else {
-                func_020d59ac((char *) text, "nan");
+                strcpy((char *) text, "nan");
             }
         }
         return text;
@@ -442,16 +442,16 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             if (value < 0.0) {
                 text = bufferEnd - 5;
                 if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
-                    func_020d59ac((char *) text, "-INF");
+                    strcpy((char *) text, "-INF");
                 } else {
-                    func_020d59ac((char *) text, "-inf");
+                    strcpy((char *) text, "-inf");
                 }
             } else {
                 text = bufferEnd - 4;
                 if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
-                    func_020d59ac((char *) text, "INF");
+                    strcpy((char *) text, "INF");
                 } else {
-                    func_020d59ac((char *) text, "inf");
+                    strcpy((char *) text, "inf");
                 }
             }
             return text;
@@ -459,16 +459,16 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             if (number.mSign != 0) {
                 text = bufferEnd - 5;
                 if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
-                    func_020d59ac((char *) text, "-NAN");
+                    strcpy((char *) text, "-NAN");
                 } else {
-                    func_020d59ac((char *) text, "-nan");
+                    strcpy((char *) text, "-nan");
                 }
             } else {
                 text = bufferEnd - 4;
                 if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
-                    func_020d59ac((char *) text, "NAN");
+                    strcpy((char *) text, "NAN");
                 } else {
-                    func_020d59ac((char *) text, "nan");
+                    strcpy((char *) text, "nan");
                 }
             }
             return text;

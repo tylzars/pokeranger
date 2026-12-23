@@ -29,7 +29,7 @@ s32 FormatToWriter(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format
     total = 0;
     if (*format != 0) {
         do {
-            percent = (u8 *) func_020d579c((char *) format, '%');
+            percent = (u8 *) strchr((char *) format, '%');
             if (percent == NULL) {
                 count = strlen(format);
                 total += count;
@@ -170,7 +170,7 @@ s32 FormatToWriter(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format
                         if (wide == NULL) {
                             wide = (u16 *) L"";
                         }
-                        if (func_020d32d8(buffer, wide, 512) < 0) {
+                        if (wcstombs(buffer, wide, 512) < 0) {
                             goto L_default;
                         }
                         text = buffer;
@@ -190,7 +190,7 @@ s32 FormatToWriter(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format
                         }
                     } else if (spec.mHasPrecision != 0) {
                         length = spec.mPrec;
-                        pointer = func_020d3400(text, 0, length);
+                        pointer = memchr(text, 0, length);
                         if (pointer != NULL) {
                             length = pointer - text;
                         }

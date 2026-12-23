@@ -26,7 +26,7 @@ void FSi_InitRom(u32 dmaNo) {
     fsi_ovt9.mSize = 0;
     fsi_ovt7.mData = 0;
     fsi_ovt7.mSize = 0;
-    func_020cff10();
+    InitCardAccess();
     InitArchive(&fsi_arc_rom);
     RegisterArchiveName(&fsi_arc_rom, gRomArchiveLabel, 3);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {

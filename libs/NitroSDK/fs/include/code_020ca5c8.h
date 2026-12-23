@@ -15,7 +15,7 @@ struct FSDirEntry {
     /* 14 */ u8 mUnk_14[0x80];
 };
 
-// An FSFile up to mResult; func_020ca5c8 keeps one on its stack.
+// An FSFile up to mResult; BuildFullPath keeps one on its stack.
 typedef struct Unk020ca5c8A {
     /* 00 */ FSFileLink mLink;
     /* 08 */ FSArchive *mArc;
@@ -35,14 +35,14 @@ typedef struct Unk020ca5c8A {
 extern "C" {
 #endif
 
-s32 func_020ca5c8(FSFile *file);
-s32 func_020ca988(FSFile *file);
-s32 func_020caba4(FSFile *file);
-s32 func_020cacb4(FSFile *file);
-s32 func_020cad4c(FSFile *file);
-s32 func_020cad84(FSFile *file);
-s32 func_020cadbc(FSFile *file, u32 index);
-void func_020cadf0(SyncReadParam *ctx, void *dst, u32 len);
+s32 BuildFullPath(FSFile *file);
+s32 FindEntryByPath(FSFile *file);
+s32 ReadNextDirectoryItem(FSFile *file);
+s32 SetFileDirectory(FSFile *file);
+s32 WriteAtFilePosition(FSFile *file);
+s32 ReadAtFilePosition(FSFile *file);
+s32 SetFileDirectoryByNumber(FSFile *file, u32 index);
+void CopyArchiveTableBytes(SyncReadParam *ctx, void *dst, u32 len);
 
 #ifdef __cplusplus
 }

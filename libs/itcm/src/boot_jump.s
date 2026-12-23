@@ -1,6 +1,6 @@
     .text
     .extern data_027c0000
-    .extern func_01fff3cc
+    .extern FillBootWords
 
     .arm
 
@@ -35,12 +35,12 @@ OSi_DoBoot_wait_for_1:
     ldr r4, [r3]
     ldr r1, OSi_DoBoot_block_a
     mov r2, #128
-    bl func_01fff3cc
+    bl FillBootWords
     str r4, [r3]
     // clear 0x80 bytes at the second block
     ldr r1, OSi_DoBoot_block_b
     mov r2, #128
-    bl func_01fff3cc
+    bl FillBootWords
     // wait until the low 4 bits read are no longer 1
     ldr r1, OSi_DoBoot_reg
 OSi_DoBoot_wait_while_1:

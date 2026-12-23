@@ -5,7 +5,7 @@
 #include "code_020c80ec.h"
 
 s32 OS_GetLockID(void);
-void func_020c87c4(u32 data, void *destp, u32 size);
+void FillWords(u32 data, void *destp, u32 size);
 
 void GX_InitGXState(void) {
     gVramBankMasks.mLcdc = 0;
@@ -52,10 +52,10 @@ void GX_Init(void) {
         volatile u32 zeroFirst = 0;
         volatile u32 zeroSecond;
 
-        func_020c87c4(zeroFirst, (void *) 0x4000008, 0x60);
+        FillWords(zeroFirst, (void *) 0x4000008, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
         zeroSecond = 0;
-        func_020c87c4(zeroSecond, (void *) 0x4001000, 0x70);
+        FillWords(zeroSecond, (void *) 0x4001000, 0x70);
     }
     reg_G2_BG2PA = 0x100;
     reg_G2_BG2PD = 0x100;

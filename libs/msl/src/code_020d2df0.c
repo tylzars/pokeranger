@@ -10,7 +10,7 @@
 
 static char sTimeFormat[] = "%T";
 static char sAmPmNames[] = "AM|PM";
-static EncodingTable sEncodingTable = {func_020d339c, wctomb};
+static EncodingTable sEncodingTable = {MbtowcSingleByte, wctomb};
 static char sDateFormat[] = "%m/%d/%y";
 static char sTwelveHourFormat[] = "%I:%M:%S %p";
 static char sDateTimeFormat[] = "%a %b %e %T %Y";
@@ -27,13 +27,13 @@ static LocaleTime sLocaleTime = {
 };
 static LocaleCollate sLocaleCollate = {'A', 58, 0, sLetterSortWeights};
 static LocaleTables sLocale = {&sLocaleTime, &sLocaleCollate, &sEncodingTable};
-u8 *func_020d5948(u8 *a, const u8 *b, u32 c);
+u8 *strncpy(u8 *a, const u8 *b, u32 c);
 
 u32 WideCharToBytes(u8 *dest, u16 wide) {
     return sLocale.mEncoding->mFromWide((char *) dest, wide);
 }
 
-s32 func_020d32d8(u8 *dest, const u16 *source, u32 limit) {
+s32 wcstombs(u8 *dest, const u16 *source, u32 limit) {
     u32 length;
     u32 bytes;
     u8 temp[4];
@@ -53,7 +53,7 @@ s32 func_020d32d8(u8 *dest, const u16 *source, u32 limit) {
         if (length + bytes > limit) {
             break;
         }
-        func_020d5948(dest + length, out, bytes);
+        strncpy(dest + length, out, bytes);
         length += bytes;
         if (length > limit) {
             break;
@@ -62,9 +62,9 @@ s32 func_020d32d8(u8 *dest, const u16 *source, u32 limit) {
     return length;
 }
 
-s32 func_020d31f0(FILE *file) {
+s32 fflush(FILE *file) {
     if (file == 0) {
-        return func_020d2cb0();
+        return FflushAll();
     }
     if (file->mFailed != 0 || file->mKind == 0) {
         return -1;
@@ -93,7 +93,7 @@ s32 func_020d31f0(FILE *file) {
     return 0;
 }
 
-u32 func_020d30c0(const u8 *source, u32 size, u32 count, FILE *file) {
+u32 fwrite(const u8 *source, u32 size, u32 count, FILE *file) {
     s32 slot;
     FileLock *lock;
     u32 result;
@@ -180,7 +180,7 @@ u32 FwriteBody(const u8 *source, u32 size, u32 count, FILE *file) {
                 }
             }
             if (chunk != 0) {
-                func_020d3440(file->mBufferNext, source, chunk);
+                memcpy(file->mBufferNext, source, chunk);
                 source += chunk;
                 remaining -= chunk;
                 file->mBufferNext += chunk;

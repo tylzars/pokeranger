@@ -4,4 +4,4 @@
 
 void NopGameStartup() {}
 
-void func_02000b44() {}
+void KeepStringReferenced() {}

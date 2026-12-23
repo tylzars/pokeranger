@@ -150,7 +150,7 @@ struct ComDeleter {
     /* 00 */ s8 mUnk_00;
 };
 
-template <class T, class F> inline F func_020aecec(T first, T end, F func) {
+template <class T, class F> inline F RunCallbackOnRange(T first, T end, F func) {
     for (; first != end; ++first) {
         func(*first);
     }
@@ -161,12 +161,12 @@ template <class T, class F> inline F func_020aecec(T first, T end, F func) {
 class DemoPenScript {
 public:
     DemoPenScript() : mScriptFrames(0), mCommandFrames(0), mHeap(0x800) {
-        mCommands.func_020aee68(0x80);
-        mCurrentCommand = mCommands.func_020aed14();
+        mCommands.ReservePtrTable(0x80);
+        mCurrentCommand = mCommands.GetPtrTableEnd();
         SetObjParked(&mPen, 1);
     }
     ~DemoPenScript() {
-        func_020aecec(mCommands.func_020aed20(), mCommands.func_020aed14(), ComDeleter());
+        RunCallbackOnRange(mCommands.GetPtrTableBegin(), mCommands.GetPtrTableEnd(), ComDeleter());
     }
     void StartDemoPenScript(s32 demoId);
     void UpdateDemoPenScript();
@@ -222,7 +222,7 @@ void DemoPenScript::UpdateDemoPenScript() {
 }
 
 void DemoPenScript::StartDemoPenScript(s32 demoId) {
-    func_020aecec(mCommands.func_020aed20(), mCommands.func_020aed14(), ComDeleter());
+    RunCallbackOnRange(mCommands.GetPtrTableBegin(), mCommands.GetPtrTableEnd(), ComDeleter());
     mCommands.func_020aef80_inline();
     HeapSwap heapScope(&mHeap);
     mCommandFrames = 0;

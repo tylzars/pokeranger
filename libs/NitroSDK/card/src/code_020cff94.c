@@ -229,7 +229,7 @@ void ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *dma), vo
     }
     if (TryReadCardDma(romStat) != 0) {
         if (isAsync == 0) {
-            func_020cff04();
+            WaitRomCardAsync();
         }
         return;
     }

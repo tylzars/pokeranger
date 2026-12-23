@@ -229,7 +229,7 @@ struct FieldPlayer {
     ~FieldPlayer();
 
     void ClearNextRecordName() {
-        func_020d59ac(mNextRecordName, "");
+        strcpy(mNextRecordName, "");
     }
     void SetRestartScript();
     void NopFieldPlayer(s32 b);

@@ -12,27 +12,27 @@
 
 #pragma thumb off
 
-s32 func_020d370c(void *a, u8 *b, s32 c) {
+s32 FormatPutFwrite(void *a, u8 *b, s32 c) {
     s32 r = (s32) a;
-    if (c != (u32) func_020d30c0(b, 1, c, a)) {
+    if (c != (u32) fwrite(b, 1, c, a)) {
         r = 0;
     }
     return r;
 }
 
-s32 func_020d36c0(void *a, u8 *b, s32 c) {
+s32 FormatPutBuffer(void *a, u8 *b, s32 c) {
     Unk020d3544 *s = a;
     u32 p = s->mUnk_08;
     u32 n = c;
     if (p + n > s->mUnk_04) {
         n = s->mUnk_04 - p;
     }
-    func_020d3440(s->mUnk_00 + p, b, n);
+    memcpy(s->mUnk_00 + p, b, n);
     s->mUnk_08 = s->mUnk_08 + n;
     return 1;
 }
 
-int func_020d35ac(u8 *a, ...) {
+int printf(u8 *a, ...) {
     int r;
     if (fwide(&data_020f123c, -1) >= 0) {
         return -1;
@@ -47,7 +47,7 @@ int func_020d35ac(u8 *a, ...) {
         data_020f9f50.mUnk_0c = gThreadSystem.mUnk_04B->mId;
         data_020f9f74.mUnk_0c = 1;
     }
-    r = FormatToWriter(func_020d370c, &data_020f123c, a, (u8 *) (((int) &a & ~3) + 4));
+    r = FormatToWriter(FormatPutFwrite, &data_020f123c, a, (u8 *) (((int) &a & ~3) + 4));
     data_020f9f74.mUnk_0c = data_020f9f74.mUnk_0c - 1;
     if (data_020f9f74.mUnk_0c == 0) {
         UnlockMutex(&data_020f9f98[3].mMutex);
@@ -55,13 +55,13 @@ int func_020d35ac(u8 *a, ...) {
     return r;
 }
 
-int func_020d3544(char *a, u32 b, const char *c, u8 *d) {
+int vsnprintf(char *a, u32 b, const char *c, u8 *d) {
     Unk020d3544 s;
     int r;
     s.mUnk_00 = a;
     s.mUnk_04 = b;
     s.mUnk_08 = 0;
-    r = FormatToWriter(func_020d36c0, &s, (u8 *) c, d);
+    r = FormatToWriter(FormatPutBuffer, &s, (u8 *) c, d);
     if (a != 0) {
         if ((u32) r < b) {
             a[r] = 0;

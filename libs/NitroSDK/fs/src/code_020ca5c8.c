@@ -3,7 +3,7 @@
 #include "archive_load_and_table_reading.h"
 #include "callees_020ca000.h"
 
-void func_020cadf0(SyncReadParam *a, void *b, u32 c) {
+void CopyArchiveTableBytes(SyncReadParam *a, void *b, u32 c) {
     FSArchive *d;
     s32 e;
     u32 g;
@@ -29,7 +29,7 @@ void func_020cadf0(SyncReadParam *a, void *b, u32 c) {
     a->mPos += c;
 }
 
-s32 func_020cadbc(FSFile *a, u32 b) {
+s32 SetFileDirectoryByNumber(FSFile *a, u32 b) {
     a->mStat |= 4;
     a->mArg.h.mArc = a->mArc;
     a->mArg.h.mPos = 0;
@@ -38,7 +38,7 @@ s32 func_020cadbc(FSFile *a, u32 b) {
     return TranslateCommand(a, 2);
 }
 
-s32 func_020cad84(FSFile *a) {
+s32 ReadAtFilePosition(FSFile *a) {
     FSArchive *b;
     u32 c;
     u32 d;
@@ -51,7 +51,7 @@ s32 func_020cad84(FSFile *a) {
     return b->mRead(b, (void *) e, c, d);
 }
 
-s32 func_020cad4c(FSFile *a) {
+s32 WriteAtFilePosition(FSFile *a) {
     FSArchive *b;
     u32 c;
     u32 d;
@@ -64,7 +64,7 @@ s32 func_020cad4c(FSFile *a) {
     return b->mWrite(b, (const void *) e, c, d);
 }
 
-s32 func_020cacb4(FSFile *a) {
+s32 SetFileDirectory(FSFile *a) {
     FSArchive *c;
     FileCommandData *b;
     struct {
@@ -78,7 +78,7 @@ s32 func_020cacb4(FSFile *a) {
     b = &a->mArg;
     e.mArc = c;
     e.mPos = c->mFnt + b->h.mOwnId * 8;
-    func_020cadf0(&e, &d, 8);
+    CopyArchiveTableBytes(&e, &d, 8);
     a->mProp = *b;
     if (b->h.mIndex == 0 && b->h.mPos == 0) {
         a->mProp.h.mIndex = d.mUnk_04;
@@ -88,7 +88,7 @@ s32 func_020cacb4(FSFile *a) {
     return 0;
 }
 
-s32 func_020caba4(FSFile *a) {
+s32 ReadNextDirectoryItem(FSFile *a) {
     struct FSDirEntry *b;
     u8 c;
     u16 d;
@@ -97,7 +97,7 @@ s32 func_020caba4(FSFile *a) {
     b = a->mArg.e.mEntry;
     e.mArc = a->mArc;
     e.mPos = a->mProp.h.mPos;
-    func_020cadf0(&e, &c, 1);
+    CopyArchiveTableBytes(&e, &c, 1);
     b->mUnk_10 = c & 0x7f;
     b->mUnk_0c = (c >> 7) & 1;
     if (b->mUnk_10 == 0) {
@@ -106,11 +106,11 @@ s32 func_020caba4(FSFile *a) {
     if (a->mArg.w.mUnk_04 != 0) {
         e.mPos += b->mUnk_10;
     } else {
-        func_020cadf0(&e, b->mUnk_14, b->mUnk_10);
+        CopyArchiveTableBytes(&e, b->mUnk_14, b->mUnk_10);
         b->mUnk_14[b->mUnk_10] = 0;
     }
     if (b->mUnk_0c != 0) {
-        func_020cadf0(&e, &d, 2);
+        CopyArchiveTableBytes(&e, &d, 2);
         b->mUnk_00.h.mArc = a->mArc;
         b->mUnk_00.h.mOwnId = d & 0xfff;
         b->mUnk_00.h.mIndex = 0;
@@ -124,7 +124,7 @@ s32 func_020caba4(FSFile *a) {
     return 0;
 }
 
-s32 func_020ca988(FSFile *a) {
+s32 FindEntryByPath(FSFile *a) {
     struct FSDirEntry b;
     u32 c;
     u32 k;
@@ -155,7 +155,7 @@ s32 func_020ca988(FSFile *a) {
                 }
                 if ((h == 2) & (d[1] == 0x2e)) {
                     if (a->mProp.h.mOwnId != 0) {
-                        func_020cadbc(a, a->mPosition);
+                        SetFileDirectoryByNumber(a, a->mPosition);
                     }
                     d += 2;
                     goto next;
@@ -194,7 +194,7 @@ s32 func_020ca988(FSFile *a) {
     return 0;
 }
 
-s32 func_020ca5c8(FSFile *a) {
+s32 BuildFullPath(FSFile *a) {
     struct FSDirEntry b;
     Unk020ca5c8A g;
     FSArchive *c;
@@ -224,7 +224,7 @@ s32 func_020ca5c8(FSFile *a) {
             m = 0;
             h = 0x10000;
             do {
-                func_020cadbc((FSFile *) &g, k);
+                SetFileDirectoryByNumber((FSFile *) &g, k);
                 if (k == 0) {
                     m = g.mPosition;
                 }
@@ -264,9 +264,9 @@ s32 func_020ca5c8(FSFile *a) {
         }
         k = h;
         if (h != 0) {
-            func_020cadbc((FSFile *) &g, h);
+            SetFileDirectoryByNumber((FSFile *) &g, h);
             do {
-                func_020cadbc((FSFile *) &g, g.mPosition);
+                SetFileDirectoryByNumber((FSFile *) &g, g.mPosition);
                 g.mArg.e.mEntry = &b;
                 g.mArg.e.mSkipString = 1;
                 if (TranslateCommand((FSFile *) &g, 3) == 0) {
@@ -302,7 +302,7 @@ s32 func_020ca5c8(FSFile *a) {
     MI_CpuCopy8(c, p, n);
     o += n;
     MI_CpuCopy8(":/", p + o, 2);
-    func_020cadbc((FSFile *) &g, h);
+    SetFileDirectoryByNumber((FSFile *) &g, h);
     if (e != 0x10000) {
         g.mArg.e.mEntry = &b;
         g.mArg.e.mSkipString = 0;
@@ -322,7 +322,7 @@ s32 func_020ca5c8(FSFile *a) {
     }
     if (h != 0) {
         do {
-            func_020cadbc((FSFile *) &g, g.mPosition);
+            SetFileDirectoryByNumber((FSFile *) &g, g.mPosition);
             g.mArg.e.mEntry = &b;
             g.mArg.e.mSkipString = 0;
             *(p + q - 1) = 0x2f;

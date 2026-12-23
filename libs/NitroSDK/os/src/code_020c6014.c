@@ -4,7 +4,7 @@
 #include "code_020c5dd4.h"
 #include "code_020c6004.h"
 
-void func_020c87c4(u32 data, void *destp, u32 size);
+void FillWords(u32 data, void *destp, u32 size);
 static s32 gLockInitialized;
 
 void OS_InitLock(void) {
@@ -26,7 +26,7 @@ void OS_InitLock(void) {
     SYSTEM_WORK->mLockIdFlagMain[0] = 0xffffffff;
     SYSTEM_WORK->mLockIdFlagMain[1] = 0xffff0000;
     zero = 0;
-    func_020c87c4(zero, &SYSTEM_WORK->mLockVramC, 0x28);
+    FillWords(zero, &SYSTEM_WORK->mLockVramC, 0x28);
     reg_MI_EXMEMCNT |= 0x800;
     reg_MI_EXMEMCNT |= 0x80;
     UnlockByWord(0x7e, &SYSTEM_WORK->mLockInit, 0);

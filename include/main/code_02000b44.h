@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-void func_02000b44();
+void KeepStringReferenced();
 void NopGameStartup();

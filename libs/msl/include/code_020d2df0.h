@@ -49,9 +49,9 @@ extern "C" {
 
 void ConvertNewlinesNop(u8 *a, u32 *b);
 u32 FwriteBody(const u8 *source, u32 size, u32 count, FILE *file);
-u32 func_020d30c0(const u8 *source, u32 size, u32 count, FILE *file);
-s32 func_020d31f0(FILE *file);
-s32 func_020d32d8(u8 *dest, const u16 *source, u32 limit);
+u32 fwrite(const u8 *source, u32 size, u32 count, FILE *file);
+s32 fflush(FILE *file);
+s32 wcstombs(u8 *dest, const u16 *source, u32 limit);
 u32 WideCharToBytes(u8 *dest, u16 wide);
 
 #ifdef __cplusplus

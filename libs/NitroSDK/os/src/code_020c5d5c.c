@@ -2,6 +2,6 @@
 
 extern u16 data_027c0000;
 
-void func_020c5d5c(void) {
+void ClearThreadWakeBits(void) {
     data_027c0000 = 0;
 }

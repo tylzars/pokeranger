@@ -8328,7 +8328,7 @@ static inline Map *FindLoadedMap(MapMgr *mapMgr, s32 mapId) {
 static inline void StoreMapChange(FieldPlayer *fieldPlayer, s32 mapId, const char *recordName, const Vec3 &pos,
                                   u8 mapExitKind, u8 exitKind, BgAnimCommand *bgAnim, u8 fgmSequenceId) {
     fieldPlayer->mNextMapId = mapId;
-    func_020d59ac(fieldPlayer->mNextRecordName, recordName);
+    strcpy(fieldPlayer->mNextRecordName, recordName);
     fieldPlayer->mMapExitKind = mapExitKind;
     fieldPlayer->mExitFgmSequenceId = fgmSequenceId;
     fieldPlayer->mExitKind = exitKind;
@@ -8388,7 +8388,7 @@ BOOL FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 
             }
         }
         mNextMapId = mapId;
-        func_020d59ac(mNextRecordName, recordName);
+        strcpy(mNextRecordName, recordName);
         mMapExitKind = 0;
         mExitFgmSequenceId = 0;
         mExitKind = exitKind;
@@ -8464,7 +8464,7 @@ BOOL FieldPlayer::RequestIndexedMapChange(s32 mapIndex, s32 recordIndex, bool us
 BOOL FieldPlayer::RequestMapChangeWithArrival(s32 mapId, const char *recordName, s32 arrivalKind) {
     if (mNextMapId == 0) {
         mNextMapId = mapId;
-        func_020d59ac(mNextRecordName, recordName);
+        strcpy(mNextRecordName, recordName);
         mMapExitKind = 0;
         mExitFgmSequenceId = 0;
         mExitKind = 0;

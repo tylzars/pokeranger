@@ -2,7 +2,7 @@
 #include "digest_hash_block.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-void func_020c87c4(u32 data, void *destp, u32 size);
+void FillWords(u32 data, void *destp, u32 size);
 static void (*gHash2BlockFunc)(DGTHash2Context *ctx, const void *block, u32 size) = DGTi_hash2_arm4_small;
 
 void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
@@ -127,5 +127,5 @@ void Hash2GetDigest(DGTHash2Context *ctx, u8 *digest, ...) {
     digest[19] = v;
     ctx->mBufferLen = 0;
     zero = 0;
-    func_020c87c4(zero, &ctx, 4);
+    FillWords(zero, &ctx, 4);
 }

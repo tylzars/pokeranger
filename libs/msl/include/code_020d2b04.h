@@ -7,9 +7,9 @@ extern "C" {
 #endif
 
 void func_020d2b04(s32 a);
-void func_020d2c34(s32 a);
-void func_020d2c84(void);
-s32 func_020d2cb0(void);
+void exit(s32 a);
+void abort(void);
+s32 FflushAll(void);
 
 #ifdef __cplusplus
 }

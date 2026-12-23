@@ -19,9 +19,9 @@ MTX_Identity22_:
     .thumb
 
 // Writes a 2x2 scale matrix at r0: r1 and r2 on the diagonal, 0 elsewhere.
-    .global func_020c141c
-    .type func_020c141c, @function
-func_020c141c:
+    .global SetScaleMatrix2x2
+    .type SetScaleMatrix2x2, @function
+SetScaleMatrix2x2:
     // first value; r0 moves on to the second
     stmia r0!, {r1}
     mov r1, #0
@@ -31,4 +31,4 @@ func_020c141c:
     // the two zeros between them
     stmia r0!, {r1, r2}
     bx lr
-    .size func_020c141c, . - func_020c141c
+    .size SetScaleMatrix2x2, . - SetScaleMatrix2x2

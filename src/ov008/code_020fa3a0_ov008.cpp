@@ -243,7 +243,7 @@ void UploadStaffrollEndPalette(void *end, s32 endFrames) {
     FreeBlock(palette);
 }
 
-void func_ov008_020fc83c(Unk020fc4f4A *vector, u32 capacity, Unk020fc4f4G tag) {
+void InitByteTableStorage(Unk020fc4f4A *vector, u32 capacity, Unk020fc4f4G tag) {
     u8 *memory = (u8 *) ::operator new(capacity);
     if (memory == 0) {
         func_020af4c8_inline("Memory allocation failure");
@@ -252,7 +252,7 @@ void func_ov008_020fc83c(Unk020fc4f4A *vector, u32 capacity, Unk020fc4f4G tag) {
     vector->mUnk_08 = capacity;
 }
 
-Unk020fc4f4A *func_ov008_020fc814(Unk020fc4f4A *vector) {
+Unk020fc4f4A *DestructByteTable(Unk020fc4f4A *vector) {
     u32 size;
     u8 tag;
     size = vector->mUnk_04;
@@ -264,13 +264,13 @@ Unk020fc4f4A *func_ov008_020fc814(Unk020fc4f4A *vector) {
     return vector;
 }
 
-Unk020fc4f4A *func_ov008_020fc804(Unk020fc4f4A *vector) {
+Unk020fc4f4A *ClearAndDestructByteTable(Unk020fc4f4A *vector) {
     vector->mUnk_04 = 0;
-    func_ov008_020fc814(vector);
+    DestructByteTable(vector);
     return vector;
 }
 
-u32 func_ov008_020fc790(Unk020fc4f4A *vector, u32 extraSize) {
+u32 ComputeByteTableCapacity(Unk020fc4f4A *vector, u32 extraSize) {
     u32 capacity = vector->mUnk_08;
     u32 growth;
     u32 halfGrowth;
@@ -291,7 +291,7 @@ u32 func_ov008_020fc790(Unk020fc4f4A *vector, u32 extraSize) {
     return 0xffffffff;
 }
 
-void func_ov008_020fc6bc(Unk020fc4f4A *vector, u32 count) {
+void ReallocateAndAppendBytes(Unk020fc4f4A *vector, u32 count) {
     Unk020fc4f4G tags[5];
     Unk020fc4f4E buffer;
     u32 newCapacity;
@@ -303,19 +303,19 @@ void func_ov008_020fc6bc(Unk020fc4f4A *vector, u32 count) {
     buffer.mUnk_08 = 0;
     buffer.mUnk_0c = &vector->mUnk_08;
     buffer.mUnk_10 = 0;
-    newCapacity = func_ov008_020fc790(vector, vector->mUnk_04 + count - vector->mUnk_08);
+    newCapacity = ComputeByteTableCapacity(vector, vector->mUnk_04 + count - vector->mUnk_08);
     tags[4] = *(Unk020fc4f4G *) __clear(&tags[0], 1);
-    func_ov008_020fc83c(&buffer, newCapacity, tags[4]);
+    InitByteTableStorage(&buffer, newCapacity, tags[4]);
     buffer.mUnk_10 = vector->mUnk_04;
     __clear(&tags[1], 1);
-    func_020d342c(buffer.mUnk_00 + buffer.mUnk_10 + buffer.mUnk_04, 0, count);
+    memset(buffer.mUnk_00 + buffer.mUnk_10 + buffer.mUnk_04, 0, count);
     buffer.mUnk_04 += count;
     k = vector->mUnk_00;
     end = k + vector->mUnk_04;
     __clear(&tags[2], 1);
     j = end - k;
     buffer.mUnk_10 -= j;
-    func_020d3440(buffer.mUnk_00 + buffer.mUnk_10, k, j);
+    memcpy(buffer.mUnk_00 + buffer.mUnk_10, k, j);
     buffer.mUnk_04 += j;
     __clear(&tags[3], 1);
     vector->mUnk_04 = 0;
@@ -335,10 +335,10 @@ void func_ov008_020fc6bc(Unk020fc4f4A *vector, u32 count) {
         vector->mUnk_04 = buffer.mUnk_04;
         buffer.mUnk_04 = savedSize;
     }
-    func_ov008_020fc804(&buffer);
+    ClearAndDestructByteTable(&buffer);
 }
 
-void func_ov008_020fc5d8(PtrTable *list, u32 count) {
+void ReallocateAndAppendPointers(PtrTable *list, u32 count) {
     Unk020af4e4<Com *> buffer(&list->mUnk_08);
     u32 newCapacity;
     u32 size;
@@ -348,14 +348,14 @@ void func_ov008_020fc5d8(PtrTable *list, u32 count) {
     buffer.func_t7_inline(newCapacity, Unk020a9b4cG());
     buffer.mUnk_10 = list->mUnk_04;
     Unk020a9b4cG();
-    func_020d342c(buffer.mUnk_00 + buffer.mUnk_10 + buffer.mUnk_04, 0, count * 4);
+    memset(buffer.mUnk_00 + buffer.mUnk_10 + buffer.mUnk_04, 0, count * 4);
     buffer.mUnk_04 += count;
     data = list->mUnk_00;
     end = data + list->mUnk_04;
     Unk020a9b4cG();
     size = end - data;
     buffer.mUnk_10 -= size;
-    func_020d3440(buffer.mUnk_00 + buffer.mUnk_10, data, size * 4);
+    memcpy(buffer.mUnk_00 + buffer.mUnk_10, data, size * 4);
     buffer.mUnk_04 += size;
     Unk020a9b4cG();
     list->mUnk_04 = 0;
@@ -377,22 +377,22 @@ void func_ov008_020fc5d8(PtrTable *list, u32 count) {
     }
 }
 
-void func_ov008_020fc588(Unk020fc4f4A *vector, u32 count, Unk020fc4f4G tag) {
+void AppendZeroBytes(Unk020fc4f4A *vector, u32 count, Unk020fc4f4G tag) {
     u8 tagStorage[4];
     u32 extraCount;
     if (count > vector->mUnk_08 || vector->mUnk_04 > vector->mUnk_08 - count) {
         extraCount = vector->mUnk_04 + count - vector->mUnk_08;
         __clear(&tagStorage[0], 1);
-        func_ov008_020fc790(vector, extraCount);
+        ComputeByteTableCapacity(vector, extraCount);
     } else {
-        func_020d342c(vector->mUnk_00 + vector->mUnk_04, 0, count);
+        memset(vector->mUnk_00 + vector->mUnk_04, 0, count);
         vector->mUnk_04 += count;
         return;
     }
-    func_ov008_020fc6bc(vector, count);
+    ReallocateAndAppendBytes(vector, count);
 }
 
-Unk020fc4f4A *func_ov008_020fc560(Unk020fc4f4A *vector) {
+Unk020fc4f4A *DestructStaffrollByteTable(Unk020fc4f4A *vector) {
     u32 size;
     u8 tag;
     size = vector->mUnk_04;
@@ -404,7 +404,7 @@ Unk020fc4f4A *func_ov008_020fc560(Unk020fc4f4A *vector) {
     return vector;
 }
 
-void func_ov008_020fc510(PtrTable *list, u32 count, Unk020fc4f4G tag) {
+void AppendNullPointers(PtrTable *list, u32 count, Unk020fc4f4G tag) {
     u8 tagStorage[4];
     u32 extraCount;
     if (count > list->mUnk_08 || list->mUnk_04 > list->mUnk_08 - count) {
@@ -412,11 +412,11 @@ void func_ov008_020fc510(PtrTable *list, u32 count, Unk020fc4f4G tag) {
         __clear(&tagStorage[0], 1);
         list->func_t4(extraCount);
     } else {
-        func_020d342c(list->mUnk_00 + list->mUnk_04, 0, count * 4);
+        memset(list->mUnk_00 + list->mUnk_04, 0, count * 4);
         list->mUnk_04 += count;
         return;
     }
-    func_ov008_020fc5d8(list, count);
+    ReallocateAndAppendPointers(list, count);
 }
 
 u32 RoundDownToWord(u32 value) {
@@ -536,7 +536,7 @@ StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
     tags[3] = *(Unk020fc4f4G *) __clear(&tags[0], 1);
     oldSize = back->mChars.mUnk_04;
     if (size > oldSize) {
-        func_ov008_020fc588(&back->mChars, size - oldSize, tags[3]);
+        AppendZeroBytes(&back->mChars, size - oldSize, tags[3]);
     } else if (size < oldSize) {
         __clear(&tags[6], 1);
         back->mChars.mUnk_04 = back->mChars.mUnk_04 - (oldSize - size);
@@ -549,7 +549,7 @@ StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
     tags[4] = *(Unk020fc4f4G *) __clear(&tags[1], 1);
     oldSize = back->mPalette.mUnk_04;
     if (size > oldSize) {
-        func_ov008_020fc588(&back->mPalette, size - oldSize, tags[4]);
+        AppendZeroBytes(&back->mPalette, size - oldSize, tags[4]);
     } else if (size < oldSize) {
         __clear(&tags[7], 1);
         back->mPalette.mUnk_04 = back->mPalette.mUnk_04 - (oldSize - size);
@@ -562,7 +562,7 @@ StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
     tags[5] = *(Unk020fc4f4G *) __clear(&tags[2], 1);
     size = back->mScreenMap.mUnk_04;
     if (numberOrSize > size) {
-        func_ov008_020fc588(&back->mScreenMap, numberOrSize - size, tags[5]);
+        AppendZeroBytes(&back->mScreenMap, numberOrSize - size, tags[5]);
     } else if (numberOrSize < size) {
         __clear(&tags[8], 1);
         back->mScreenMap.mUnk_04 = back->mScreenMap.mUnk_04 - (size - numberOrSize);
@@ -884,7 +884,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     fillValues[1] = *(Unk020fc4f4G *) __clear(&fillValues[0], 1);
     length = mBacks.mUnk_04;
     if (length < STAFFROLL_BACK_COUNT) {
-        func_ov008_020fc510(&mBacks, STAFFROLL_BACK_COUNT - length, fillValues[1]);
+        AppendNullPointers(&mBacks, STAFFROLL_BACK_COUNT - length, fillValues[1]);
     } else if (length > STAFFROLL_BACK_COUNT) {
         __clear(&fillValues[2], 1);
         mBacks.mUnk_04 = mBacks.mUnk_04 - (length - STAFFROLL_BACK_COUNT);
@@ -925,9 +925,9 @@ ModeStaffroll::~ModeStaffroll() {
     for (i = 0; i < STAFFROLL_BACK_COUNT; i++) {
         back = (StaffrollBack *) mBacks.mUnk_00[i];
         if (back != 0) {
-            func_ov008_020fc560(&back->mPalette);
-            func_ov008_020fc560(&back->mScreenMap);
-            func_ov008_020fc560(&back->mChars);
+            DestructStaffrollByteTable(&back->mPalette);
+            DestructStaffrollByteTable(&back->mScreenMap);
+            DestructStaffrollByteTable(&back->mChars);
             ::operator delete(back);
         }
     }
@@ -1051,7 +1051,7 @@ s32 StaffrollGlyph::GetDrawY() {
     return mY + (mOffsetY >> 12);
 }
 
-void Unk020fa8b0A::func_ov008_020fa8b0(s16 x, s16 y, u32 attr2Bits, u32 attr0Bits, u32 flag2Set, u32 attrBits,
+void Unk020fa8b0A::SetOamEntry(s16 x, s16 y, u32 attr2Bits, u32 attr0Bits, u32 flag2Set, u32 attrBits,
                                        u32 sizeBits, u32 flag13Set, u32 tile, u32 palette, u32 matrixIndex) {
     if (attrBits == 0x100 || attrBits == 0x300) {
         if (attr0Bits == 3) {
@@ -1098,7 +1098,7 @@ void ModeStaffrollVBlank() {
                 Unk020fa8b0A *oamEntry = &gModeStaffroll->mTopOam[topCount++];
                 s32 glyphX = glyph->GetDrawX();
                 s32 glyphY = glyph->GetDrawY();
-                oamEntry->func_ov008_020fa8b0(glyphX, 384 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
+                oamEntry->SetOamEntry(glyphX, 384 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
                                               glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
             }
         } else {
@@ -1108,13 +1108,13 @@ void ModeStaffrollVBlank() {
                     Unk020fa8b0A *oamEntry = &gModeStaffroll->mTopOam[topCount++];
                     s32 glyphX = glyph->GetDrawX();
                     s32 glyphY = glyph->GetDrawY();
-                    oamEntry->func_ov008_020fa8b0(glyphX, 384 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
+                    oamEntry->SetOamEntry(glyphX, 384 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
                                                   glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
                 } else {
                     Unk020fa8b0A *oamEntry = &gModeStaffroll->mTopOam[topCount++];
                     s32 glyphX = glyph->GetDrawX();
                     s32 glyphY = glyph->GetDrawY();
-                    oamEntry->func_ov008_020fa8b0(glyphX, 66 - y + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
+                    oamEntry->SetOamEntry(glyphX, 66 - y + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
                                                   glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
                 }
             }
@@ -1124,7 +1124,7 @@ void ModeStaffrollVBlank() {
             Unk020fa8b0A *oamEntry = &gModeStaffroll->mBottomOam[bottomCount++];
             s32 glyphX = glyph->GetDrawX();
             s32 glyphY = glyph->GetDrawY();
-            oamEntry->func_ov008_020fa8b0(glyphX, 192 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
+            oamEntry->SetOamEntry(glyphX, 192 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
                                           glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
         }
     }

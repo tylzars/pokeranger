@@ -6,8 +6,8 @@
 
 std::type_info::~type_info() {}
 
-BOOL func_020db270(std::type_info *type, std::type_info *other) {
-    if (type == other || func_020d580c(type->mUnk_04, other->mUnk_04) == 0) {
+BOOL IsSameType(std::type_info *type, std::type_info *other) {
+    if (type == other || strcmp(type->mUnk_04, other->mUnk_04) == 0) {
         return TRUE;
     }
     return FALSE;

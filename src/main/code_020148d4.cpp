@@ -2977,7 +2977,7 @@ s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file) {
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, scenarioData, scenarioSize);
     dataFileEntry = (DeliveryMission *) FindDataFileEntry(&dataFile, "scenariolist");
-    func_020d59ac(numberText, func_020d579c(dataFileEntry->mName, 0x30));
+    strcpy(numberText, strchr(dataFileEntry->mName, 0x30));
     number = 0;
     for (i = 0; i < 10; i++) {
         s32 digit = numberText[i];

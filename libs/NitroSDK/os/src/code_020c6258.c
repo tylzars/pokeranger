@@ -18,7 +18,7 @@ OSThread gIdleThread;
 static u32 gIdleThreadStack[50];
 
 void ThreadInitContext(OSThread *a, void (*b)(void *), u8 *c);
-void func_020c87c4(u32 data, void *destp, u32 size);
+void FillWords(u32 data, void *destp, u32 size);
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
 
@@ -95,7 +95,7 @@ void CreateThread(OSThread *a, void (*b)(void *), void *c, void *dv, u32 e, u32 
     a->mR0 = (u32) c;
     a->mLr = ExitThread;
     z = 0;
-    func_020c87c4(z, p + 4, e - 8);
+    FillWords(z, p + 4, e - 8);
     a->mQueue = 0;
     a->mMutexQueue.mHead = 0;
     a->mMutexQueue.mTail = 0;

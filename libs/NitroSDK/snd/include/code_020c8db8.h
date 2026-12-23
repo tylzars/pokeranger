@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_020c8db8(u32 a, u32 b);
+void QueueChannelPan(u32 a, u32 b);
 
 #ifdef __cplusplus
 }

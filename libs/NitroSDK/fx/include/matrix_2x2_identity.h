@@ -12,7 +12,7 @@ extern "C" {
 #endif
 
 void MTX_Identity22_(Unk020c1404 *mtx);
-void func_020c141c(s32 *a, s32 b, s32 c);
+void SetScaleMatrix2x2(s32 *a, s32 b, s32 c);
 
 #ifdef __cplusplus
 }

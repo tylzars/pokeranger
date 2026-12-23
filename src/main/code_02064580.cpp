@@ -10,7 +10,7 @@
 CachedDataFile *FindOrLoadDataFile(DataFileCache *cache, const char *path) {
     CachedDataFile *node;
     for (node = cache->mHead; node != NULL; node = node->mNext) {
-        if (node->mPath != NULL && func_020d580c(node->mPath, path) == 0) {
+        if (node->mPath != NULL && strcmp(node->mPath, path) == 0) {
             node->mRefCount = node->mRefCount + 1;
             return node;
         }

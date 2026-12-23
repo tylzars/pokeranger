@@ -56,11 +56,11 @@ void BigNumberFree(BigNumber *number) {
         return;
     }
     if (number->mWords != 0 && (number->mFlags & BIG_NUMBER_WORDS_FIXED) == 0) {
-        func_020b7f60(number->mWords);
+        FreeSignatureMemory(number->mWords);
     }
     number->mFlags |= BIG_NUMBER_FREED;
     if (number->mFlags & BIG_NUMBER_STRUCT_ALLOCATED) {
-        func_020b7f60(number);
+        FreeSignatureMemory(number);
     }
 }
 
@@ -106,7 +106,7 @@ void BigNumberInit(BigNumber *number) {
 }
 
 BigNumber *BigNumberCreate(void) {
-    BigNumber *number = func_020b7fa8(20);
+    BigNumber *number = AllocSignatureMemory(20);
     if (number == 0) {
         return 0;
     }
@@ -119,7 +119,7 @@ BigNumber *BigNumberCreate(void) {
 }
 
 Unk020bbe90 *BigNumberPoolCreate(void) {
-    Unk020bbe90 *pool = func_020b7fa8(0x110);
+    Unk020bbe90 *pool = AllocSignatureMemory(0x110);
     if (pool == 0) {
         return 0;
     }
@@ -142,7 +142,7 @@ void BigNumberPoolFree(Unk020bbe90 *pool) {
         number++;
     }
     if (pool->mUnk_108 & BIG_NUMBER_POOL_ALLOCATED) {
-        func_020b7f60(pool);
+        FreeSignatureMemory(pool);
     }
 }
 
@@ -153,13 +153,13 @@ BigNumber *BigNumberReserve(BigNumber *number, s32 wordTotal) {
         if (number->mFlags & BIG_NUMBER_WORDS_FIXED) {
             return 0;
         }
-        words = func_020b7fa8((wordTotal + 1) << 2);
+        words = AllocSignatureMemory((wordTotal + 1) << 2);
         if (words == 0) {
             return 0;
         }
         if (number->mWords != 0) {
             MI_CpuCopy8(number->mWords, words, number->mWordCount << 2);
-            func_020b7f60(number->mWords);
+            FreeSignatureMemory(number->mWords);
         }
         number->mWords = words;
         number->mWordCapacity = wordTotal;

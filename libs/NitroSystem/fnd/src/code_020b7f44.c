@@ -7,7 +7,7 @@
 void (*data_020f5014)(void *);
 void *(*data_020f5010)(u32);
 
-s32 func_020b8470(u8 *a, s32 b, u8 *c, s32 d, const u8 *e, s32 f, u32 g) {
+s32 ComputeModPowFromBytes(u8 *a, s32 b, u8 *c, s32 d, const u8 *e, s32 f, u32 g) {
     BigNumber h;
     BigNumber i;
     BigNumber j;
@@ -46,7 +46,7 @@ s32 func_020b8470(u8 *a, s32 b, u8 *c, s32 d, const u8 *e, s32 f, u32 g) {
     return m;
 }
 
-s32 func_020b839c(u8 **a, u32 *b, s32 c, u32 *d) {
+s32 ReadTagAndLength(u8 **a, u32 *b, s32 c, u32 *d) {
     u8 *e = *a;
     u32 f = 0;
     u32 g = 0;
@@ -93,7 +93,7 @@ s32 func_020b839c(u8 **a, u32 *b, s32 c, u32 *d) {
     return 1;
 }
 
-s32 func_020b82d8(u8 *a, u32 b, u8 **c, u32 *d) {
+s32 FindSignaturePayload(u8 *a, u32 b, u8 **c, u32 *d) {
     u8 *e;
     u8 *f;
     s32 g;
@@ -129,15 +129,15 @@ s32 func_020b82d8(u8 *a, u32 b, u8 **c, u32 *d) {
     return 1;
 }
 
-s32 func_020b8134(u8 *a, u32 b, u8 **c, u32 *d, u8 **e, u32 *f) {
+s32 FindSignatureDigest(u8 *a, u32 b, u8 **c, u32 *d, u8 **e, u32 *f) {
     u32 g;
-    if (func_020b839c(&a, &b, 0x30, 0) == 0) {
+    if (ReadTagAndLength(&a, &b, 0x30, 0) == 0) {
         return 0;
     }
-    if (func_020b839c(&a, &b, 0x30, 0) == 0) {
+    if (ReadTagAndLength(&a, &b, 0x30, 0) == 0) {
         return 0;
     }
-    if (func_020b839c(&a, &b, 6, &g) == 0) {
+    if (ReadTagAndLength(&a, &b, 6, &g) == 0) {
         return 0;
     }
     if (c != 0) {
@@ -151,7 +151,7 @@ s32 func_020b8134(u8 *a, u32 b, u8 **c, u32 *d, u8 **e, u32 *f) {
         return 0;
     }
     b = b - g;
-    if (func_020b839c(&a, &b, 5, &g) == 0) {
+    if (ReadTagAndLength(&a, &b, 5, &g) == 0) {
         return 0;
     }
     a += g;
@@ -159,7 +159,7 @@ s32 func_020b8134(u8 *a, u32 b, u8 **c, u32 *d, u8 **e, u32 *f) {
         return 0;
     }
     b = b - g;
-    if (func_020b839c(&a, &b, 4, &g) == 0) {
+    if (ReadTagAndLength(&a, &b, 4, &g) == 0) {
         return 0;
     }
     if (e != 0) {
@@ -171,7 +171,7 @@ s32 func_020b8134(u8 *a, u32 b, u8 **c, u32 *d, u8 **e, u32 *f) {
     return 1;
 }
 
-s32 func_020b8034(u8 *a, u8 *b, const u8 *c) {
+s32 DoesSignatureMatchDigest(u8 *a, u8 *b, const u8 *c) {
     u8 d[256];
     u8 *e;
     u32 f = 0;
@@ -179,10 +179,10 @@ s32 func_020b8034(u8 *a, u8 *b, const u8 *c) {
     u32 h = 0;
     s32 i;
     u8 *k;
-    if (func_020b82d8(d, func_020b8470(d, 0x100, b, 0x80, c, 0x80, 0x10001), &e, &f) == 0) {
+    if (FindSignaturePayload(d, ComputeModPowFromBytes(d, 0x100, b, 0x80, c, 0x80, 0x10001), &e, &f) == 0) {
         return 0;
     }
-    if (func_020b8134(e, f, 0, 0, &g, &h) == 0) {
+    if (FindSignatureDigest(e, f, 0, 0, &g, &h) == 0) {
         return 0;
     }
     if (h != 20) {
@@ -199,20 +199,20 @@ s32 func_020b8034(u8 *a, u8 *b, const u8 *c) {
     return 1;
 }
 
-s32 func_020b7ff0(u8 *a, s32 b, u8 *c, const u8 *d) {
-    u8 e[20];
-    ComputeHashDigest(e, a, b);
-    return func_020b8034(e, c, d);
+s32 DoesSignatureMatchData(u8 *data, s32 size, u8 *signature, const u8 *key) {
+    u8 digest[20];
+    ComputeHashDigest(digest, data, size);
+    return DoesSignatureMatchDigest(digest, signature, key);
 }
 
-void *func_020b7fa8(u32 a) {
+void *AllocSignatureMemory(u32 a) {
     if (data_020f5010 != 0) {
         return data_020f5010(a);
     }
     return OS_AllocFromHeap(ARENA_SLOT_MAIN_RAM, -1, a);
 }
 
-void func_020b7f60(void *a) {
+void FreeSignatureMemory(void *a) {
     if (data_020f5014 != 0) {
         data_020f5014(a);
         return;
@@ -220,7 +220,7 @@ void func_020b7f60(void *a) {
     OS_FreeToHeap(ARENA_SLOT_MAIN_RAM, -1, a);
 }
 
-void func_020b7f44(void *(*a)(u32), void (*b)(void *)) {
-    data_020f5010 = a;
-    data_020f5014 = b;
+void SetSignatureWorkAllocator(void *(*alloc)(u32), void (*free)(void *)) {
+    data_020f5010 = alloc;
+    data_020f5014 = free;
 }

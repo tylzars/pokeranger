@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-char *func_020d5918(char *dest, const char *src) {
+char *strcat(char *dest, const char *src) {
     u8 *out = (u8 *) dest;
     const u8 *source = (const u8 *) src;
     u8 *end;
@@ -22,7 +22,7 @@ char *func_020d5918(char *dest, const char *src) {
     return dest;
 }
 
-s32 func_020d580c(const char *first, const char *second) {
+s32 strcmp(const char *first, const char *second) {
     const u8 *left = (const u8 *) first;
     const u8 *right = (const u8 *) second;
     u32 byteOne;

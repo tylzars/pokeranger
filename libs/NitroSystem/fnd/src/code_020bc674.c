@@ -1,7 +1,7 @@
 #include "code_020bc674.h"
 #include "heap_list_common_head.h"
 
-void func_020c87c4(u32 data, void *destp, u32 size);
+void FillWords(u32 data, void *destp, u32 size);
 
 // Sets up a frame heap over startAddress to endAddress with nothing allocated.
 NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag) {
@@ -38,7 +38,7 @@ void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
 
         if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
             zero = 0;
-            func_020c87c4(zero, (void *) oldHead, clearSize);
+            FillWords(zero, (void *) oldHead, clearSize);
         }
     }
     frmHeap->mHeadAllocator = (u8 *) end;
@@ -64,7 +64,7 @@ void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
 
         if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
             zero = 0;
-            func_020c87c4(zero, start, clearSize);
+            FillWords(zero, start, clearSize);
         }
     }
     frmHeap->mTailAllocator = start;

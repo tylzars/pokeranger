@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-char *func_020d5918(char *out, const char *source);
-s32 func_020d580c(const char *left, const char *right);
+char *strcat(char *out, const char *source);
+s32 strcmp(const char *left, const char *right);

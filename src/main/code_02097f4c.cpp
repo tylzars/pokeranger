@@ -583,7 +583,7 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                     if (args->mNoZeroPad == 1) {
                         sprintf(numberText, "%d", args->mNumber1);
                     } else {
-                        func_020d59ac(format, "%01d");
+                        strcpy(format, "%01d");
                         format[2] = args->mDigitCount + 48;
                         sprintf(numberText, format, args->mNumber1);
                     }
@@ -594,7 +594,7 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                     if (args->mNoZeroPad == 1) {
                         sprintf(numberText, "%d", args->mNumber2);
                     } else {
-                        func_020d59ac(format, "%01d");
+                        strcpy(format, "%01d");
                         format[2] = args->mDigitCount + 48;
                         sprintf(numberText, format, args->mNumber2);
                     }

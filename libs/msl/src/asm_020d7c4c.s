@@ -63,9 +63,9 @@ CompareDoublesEqualFlags_check_low_b:
     .size CompareDoublesEqualFlags, . - CompareDoublesEqualFlags
 
 // Entry into CompareDoublesEqualFlags past its NaN tests: the same compare into the flags.
-    .global func_020d7ccc
-    .type func_020d7ccc, @function
-func_020d7ccc:
+    .global CompareDoublesEqualNoNanCheck
+    .type CompareDoublesEqualNoNanCheck, @function
+CompareDoublesEqualNoNanCheck:
     // compare r1:r0 with r3:r2; the flags are the result
     b CompareDoublesEqualFlags_compare
-    .size func_020d7ccc, . - func_020d7ccc
+    .size CompareDoublesEqualNoNanCheck, . - CompareDoublesEqualNoNanCheck

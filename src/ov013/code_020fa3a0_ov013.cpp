@@ -5910,7 +5910,7 @@ s32 ModeCommu::ParseDeliveryIndex(u8 *text) {
     char digits[16];
     s32 number;
     u32 i;
-    func_020d59ac(digits, func_020d579c((char *) text, 48));
+    strcpy(digits, strchr((char *) text, 48));
     i = number = 0;
     for (; i < 10; i++) {
         s32 digit = digits[i];

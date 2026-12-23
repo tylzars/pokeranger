@@ -18,7 +18,7 @@ extern "C" void __cxa_vec_delete(void *array, u32 size, u32 header, void (*destr
 }
 
 void DefaultTerminateHandler(void) {
-    func_020d2c84();
+    abort();
 }
 
 void CallTerminateHandler(void) {

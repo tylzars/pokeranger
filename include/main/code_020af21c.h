@@ -11,8 +11,8 @@ struct Unk020a9b4cG {
 };
 
 inline void func_020af4c8_inline(const char *a) {
-    func_020d35ac((u8 *) "Error: %s\n", a);
-    func_020d2c84();
+    printf((u8 *) "Error: %s\n", a);
+    abort();
 }
 
 template <class T> struct Unk020af48c {
@@ -27,7 +27,7 @@ template <class T> struct Unk020af48c {
         ::operator delete(a);
     }
     static void func_t6_inline(T *a, u32 n) {
-        func_020d342c(a, 0, n * sizeof(T));
+        memset(a, 0, n * sizeof(T));
     }
 };
 

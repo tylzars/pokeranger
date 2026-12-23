@@ -412,7 +412,7 @@ end:
 
 BigNumberReducer *BigNumberReducerCreate(void) {
     BigNumberReducer *reducer;
-    reducer = func_020b7fa8(0x50);
+    reducer = AllocSignatureMemory(0x50);
     if (reducer == 0) {
         return 0;
     }
@@ -435,7 +435,7 @@ void BigNumberReducerFree(BigNumberReducer *reducer) {
     BigNumberFree(&reducer->mModulus);
     BigNumberFree(&reducer->mUnk_34);
     if ((reducer->mFlags & 1) != 0) {
-        func_020b7f60(reducer);
+        FreeSignatureMemory(reducer);
     }
 }
 
@@ -450,7 +450,7 @@ void BigNumberReciprocalFree(BigNumberReciprocal *reciprocal) {
     BigNumberFree(&reciprocal->mModulus);
     BigNumberFree(&reciprocal->mReciprocal);
     if ((reciprocal->mFlags & 1) != 0) {
-        func_020b7f60(reciprocal);
+        FreeSignatureMemory(reciprocal);
     }
 }
 

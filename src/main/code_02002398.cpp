@@ -133,7 +133,7 @@ void Character::StopCaptureReaction(s32 captureResult) {}
 
 void Character::StartCaptureReaction() {}
 
-void Character::func_020024e0(s32 a) {}
+void Character::NopCharacter(s32 a) {}
 
 s32 Character::func_020024dc() {
     return 1;
@@ -261,11 +261,11 @@ void Character::SetAnimUpdatesEnabled(s32 isSet) {
     }
 }
 
-s32 Character::func_020023c4() {
+s32 Character::ReturnCharacterOne() {
     return 1;
 }
 
-s32 Character::func_020023c0() {
+s32 Character::ReturnCharacterZero() {
     return 0;
 }
 

@@ -90,8 +90,8 @@ public:
     virtual Vec3 GetTargetPoint();
     virtual void UpdateCurrentState();
     virtual s32 IsControlDone();
-    virtual s32 func_020023c0();
-    virtual s32 func_020023c4();
+    virtual s32 ReturnCharacterZero();
+    virtual s32 ReturnCharacterOne();
     virtual void SetAnimUpdatesEnabled(s32 a);
     virtual void SetHelpDoneScriptId(s32 scriptId);
     virtual s32 GetHelpDoneScriptId();
@@ -141,7 +141,7 @@ public:
     virtual s32 StopAndEnterState17();
     virtual s32 StartLaunchToward(Vec3 *goal);
     virtual s32 func_020024dc();
-    virtual void func_020024e0(s32 a);
+    virtual void NopCharacter(s32 a);
     virtual void StartCaptureReaction();
     virtual void StopCaptureReaction(s32 captureResult);
     virtual s32 GetMemberIndex();

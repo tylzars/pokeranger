@@ -395,7 +395,7 @@ s32 MountSaveStore(SaveStore *store, SaveStoreParams *params) {
 }
 
 void ClearSaveFileEntry(void *store, SaveFileEntry *entry) {
-    func_020d342c(entry, 0, SAVE_ENTRY_SIZE);
+    memset(entry, 0, SAVE_ENTRY_SIZE);
     entry->mName[0] = 0;
 }
 
@@ -515,7 +515,7 @@ SaveFileEntry *FindSaveFileEntry(SaveStore *store, const char *name, ...) {
     SaveFileEntry *entries = GetSaveFileEntries(store);
     u32 index;
     for (index = 0; index < store->mEntryMax; index++) {
-        if (func_020d57d8(&entries[index], name, SAVE_NAME_SIZE) == 0) {
+        if (strncmp(&entries[index], name, SAVE_NAME_SIZE) == 0) {
             return &entries[index];
         }
     }
@@ -523,7 +523,7 @@ SaveFileEntry *FindSaveFileEntry(SaveStore *store, const char *name, ...) {
 }
 
 BOOL IsWrongSaveMagic(SaveStore *store, SaveDirectory *directory, ...) {
-    if (func_020d57d8(directory, store->mMagic, SAVE_MAGIC_SIZE) != 0) {
+    if (strncmp(directory, store->mMagic, SAVE_MAGIC_SIZE) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -704,7 +704,7 @@ CardBackup *InitCardBackup(CardBackup *backup) {
 void SetupCardBackup(CardBackup *backup) {
     u32 lockId;
     if (IsCardInitialized() == 0) {
-        func_020cff10();
+        InitCardAccess();
     }
     lockId = OS_GetLockID();
     backup->mLockId = lockId;
@@ -724,10 +724,10 @@ u8 ReadCardBackup(CardBackup *backup, s32 offset, void *dest, s32 size, ...) {
     switch (backup->mType) {
         case 0x901:
         case 0xd01:
-            done = func_020cfc70(offset, (u32) dest, size, 0, 0, 0, 6, 1, 0);
+            done = StartCardBackupRequest(offset, (u32) dest, size, 0, 0, 0, 6, 1, 0);
             break;
         case 0x1202:
-            done = func_020cfc70(offset, (u32) dest, size, 0, 0, 0, 6, 1, 0);
+            done = StartCardBackupRequest(offset, (u32) dest, size, 0, 0, 0, 6, 1, 0);
             break;
         default:
             done = 0;
@@ -746,10 +746,10 @@ BOOL WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...
     switch (backup->mType) {
         case 0x901:
         case 0xd01:
-            done = func_020cfc70((u32) source, offset, size, 0, 0, 0, 8, 10, 2);
+            done = StartCardBackupRequest((u32) source, offset, size, 0, 0, 0, 8, 10, 2);
             break;
         case 0x1202:
-            done = func_020cfc70((u32) source, offset, size, 0, 0, 0, 7, 10, 2);
+            done = StartCardBackupRequest((u32) source, offset, size, 0, 0, 0, 7, 10, 2);
             break;
         default:
             done = done;
@@ -772,10 +772,10 @@ void WriteCardBackupAsync(CardBackup *backup, s32 offset, void *source, s32 size
     switch (backup->mType) {
         case 0x901:
         case 0xd01:
-            func_020cfc70((u32) source, offset, size, FinishCardBackupWrite, 0, 1, 8, 10, 2);
+            StartCardBackupRequest((u32) source, offset, size, FinishCardBackupWrite, 0, 1, 8, 10, 2);
             break;
         case 0x1202:
-            func_020cfc70((u32) source, offset, size, FinishCardBackupWrite, 0, 1, 7, 10, 2);
+            StartCardBackupRequest((u32) source, offset, size, FinishCardBackupWrite, 0, 1, 7, 10, 2);
             break;
         default:
             0;

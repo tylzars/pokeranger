@@ -24,23 +24,23 @@ BOOL OpenCompressibleFile(CompressibleFile *file, const char *path, ...) {
         FS_CloseFile(file);
     }
     fullPath = (u8 *) AllocPathBuffer(strlen(*(const u8 **) (&file + 1)) + 5, 1);
-    func_020d59ac((char *) fullPath, path);
-    extension = func_020d5758((char *) fullPath, 46);
+    strcpy((char *) fullPath, path);
+    extension = strrchr((char *) fullPath, 46);
     if (extension == NULL) {
         extension = (char *) (fullPath + strlen(fullPath));
     }
     if (extension[0] == 0) {
-        func_020d59ac(extension, gCatExtension);
+        strcpy(extension, gCatExtension);
         if (*&(isOpened = FS_OpenFile(file, fullPath)) != 0) {
             file->mIsCompressed = 1;
         } else {
-            func_020d59ac(extension, ".dat");
+            strcpy(extension, ".dat");
             if (*&(isOpened = FS_OpenFile(file, fullPath)) != 0) {
                 file->mIsCompressed = 0;
             }
         }
     } else {
-        if (func_020d580c(extension, gCatExtension) == 0 || func_020d580c(extension, ".usc") == 0) {
+        if (strcmp(extension, gCatExtension) == 0 || strcmp(extension, ".usc") == 0) {
             file->mIsCompressed = 1;
         } else {
             file->mIsCompressed = 0;

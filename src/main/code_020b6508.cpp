@@ -103,7 +103,7 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
             GX_ResetBankForSubOBJExtPltt();
             return;
         case 25:
-            func_020c25b8();
+            SetArm7VramBanksToLcdc();
             return;
         case 26:
             DisableBankForBG();
@@ -139,7 +139,7 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
             DisableBankForSubOBJExtPltt();
             return;
         case 37:
-            func_020c239c();
+            DisableArm7VramBanks();
             return;
         case 38:
             DisableBankForLCDC();

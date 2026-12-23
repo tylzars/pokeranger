@@ -27,7 +27,7 @@ SwiReadByte:
     ldr pc, [sp], #4
     .size SwiReadByte, . - SwiReadByte
 
-// Semihosting call 0x18 (report func_020d2c34 to the debugger) with r1 = 0: swi 0x123456 with r0 = 24.
+// Semihosting call 0x18 (report exit to the debugger) with r1 = 0: swi 0x123456 with r0 = 24.
     .global SwiCall24
     .type SwiCall24, @function
 SwiCall24:

@@ -18,7 +18,7 @@ void InitCaptureState(void) {
     sCapParam.mActiveFlag = 0;
 }
 
-void func_020c87c4(u32 data, void *destp, u32 size);
+void FillWords(u32 data, void *destp, u32 size);
 
 // For a reverb capture steps the fader, stops the capture when the fade out has finished and otherwise sets the
 // volume of the playback channels from the fader.
@@ -107,9 +107,9 @@ void NNSi_SndCaptureEndSleep(void) {
     }
     capture->mCurBuffer = 0;
     zeroL = 0;
-    func_020c87c4(zeroL, capture->mBufferL, capture->mBufLen);
+    FillWords(zeroL, capture->mBufferL, capture->mBufLen);
     zeroR = 0;
-    func_020c87c4(zeroR, capture->mBufferR, capture->mBufLen);
+    FillWords(zeroR, capture->mBufferR, capture->mBufLen);
     DC_FlushRange(capture->mBufferL, capture->mBufLen);
     DC_FlushRange(capture->mBufferR, capture->mBufLen);
     SND_StartTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0,

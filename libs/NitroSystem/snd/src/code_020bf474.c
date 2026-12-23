@@ -32,7 +32,7 @@ BOOL NNS_SndArcPlayerSetup(NNSSndHeap *heap) {
             continue;
         }
         NNS_SndPlayerSetPlayableSeqCount(playerIndex, playerEntry->mSeqMax);
-        func_020bd38c(playerIndex, playerEntry->mAllocChBitFlag);
+        SetSoundPlayerChannelMask(playerIndex, playerEntry->mAllocChBitFlag);
         if (playerEntry->mHeapSize == 0 || heap == 0) {
             continue;
         }

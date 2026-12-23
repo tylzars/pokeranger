@@ -250,7 +250,7 @@ void Telop::StartEx(s32 rowId, s32 variant) {
         ReleaseData();
         ReleaseVram();
     } else if (rowId < TELOP_COUNT) {
-        if (mId == 0 || func_020d580c(gTelopTable[mId].mPath, gTelopTable[rowId].mPath) != 0) {
+        if (mId == 0 || strcmp(gTelopTable[mId].mPath, gTelopTable[rowId].mPath) != 0) {
             ReleaseData();
             InitAndOpenFile(&file, gTelopTable[rowId].mPath);
             mFileDataSize = GetFileDataSize(&file);
@@ -275,8 +275,8 @@ void Telop::StartEx(s32 rowId, s32 variant) {
                 FS_CloseFile(&file);
             }
         }
-        func_020d59ac(descName, gTelopTable[rowId].mDescPrefix);
-        func_020d5918(descName, "ObjDesc");
+        strcpy(descName, gTelopTable[rowId].mDescPrefix);
+        strcat(descName, "ObjDesc");
         objDesc = (ObjDescEntry *) FindDataFileEntry(mDataFile, descName);
         SetBillboardDataAndRestart(mBillboard, objDesc);
         SetVec(&position, 0, gTelopTable[rowId].mPositionY << 9, 0x800);

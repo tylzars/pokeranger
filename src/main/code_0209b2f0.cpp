@@ -4962,7 +4962,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         case 3: {
             u8 *isSpeciesNoCaptured = (u8 *) AllocBlock(214);
-            func_020d342c(isSpeciesNoCaptured, count, 214);
+            memset(isSpeciesNoCaptured, count, 214);
             for (i = 0; i < 214; i++) {
                 s32 isCaptured =
                     map->mSpeciesNoCaptureCounts != NULL ? ((map->mSpeciesNoCaptureCounts[i] & 1) > 0 ? 1 : 0) : 0;

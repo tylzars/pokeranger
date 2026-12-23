@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-char *func_020d59ac(char *dest, const char *src) {
+char *strcpy(char *dest, const char *src) {
     u8 *destBytes = (u8 *) dest;
     const u8 *srcBytes = (const u8 *) src;
     u8 *out;

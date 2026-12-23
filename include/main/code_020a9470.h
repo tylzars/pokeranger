@@ -51,13 +51,13 @@ struct PtrTable : Unk020ac358C<Com *> {
     void AddCom(Com *const &item) {
         Unk020ac358C<Com *>::AddCom(item);
     }
-    Unk020aef18H func_020aed20() {
+    Unk020aef18H GetPtrTableBegin() {
         return Unk020aef18H(mUnk_00);
     }
-    Unk020aef18H func_020aed14() {
+    Unk020aef18H GetPtrTableEnd() {
         return Unk020aef18H(mUnk_00 + mUnk_04);
     }
-    void func_020aee68(u32 a) {
+    void ReservePtrTable(u32 a) {
         if (a > mUnk_08) {
             func_t2(a);
         }

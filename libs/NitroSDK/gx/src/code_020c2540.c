@@ -33,7 +33,7 @@ u32 GX_ResetBankForClearImage(void) {
     return resetBankForX_(&gVramBankMasks.mClearImage);
 }
 
-u32 func_020c25b8(void) {
+u32 SetArm7VramBanksToLcdc(void) {
     return resetBankForX_(&gVramBankMasks.mUnk_06);
 }
 

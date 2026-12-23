@@ -35,7 +35,7 @@ u32 DisableBankForClearImage(void) {
     return disableBankForX_(&gVramBankMasks.mClearImage);
 }
 
-u32 func_020c239c(void) {
+u32 DisableArm7VramBanks(void) {
     return disableBankForX_(&gVramBankMasks.mUnk_06);
 }
 

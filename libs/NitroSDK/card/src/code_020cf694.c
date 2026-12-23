@@ -35,7 +35,7 @@ u32 IdentifyBackup(u32 a) {
     void (*d)(void *);
     void *e;
 
-    func_02000b44(BuildInfo.mBackup);
+    KeepStringReferenced(BuildInfo.mBackup);
     if (a == 0) {
         OS_Terminate();
     }

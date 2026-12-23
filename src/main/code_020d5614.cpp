@@ -9,7 +9,7 @@
 
 static SignalHandler gSignalHandlers[SIGNAL_MAX];
 
-s32 func_020d5614(s32 signalNo) {
+s32 raise(s32 signalNo) {
     SignalHandler handler;
 
     if (signalNo < 1 || signalNo > SIGNAL_MAX) {
@@ -36,7 +36,7 @@ s32 func_020d5614(s32 signalNo) {
         return 0;
     }
     if (handler == NULL) {
-        func_020d2c34(0);
+        exit(0);
     }
     handler(signalNo);
     return 0;

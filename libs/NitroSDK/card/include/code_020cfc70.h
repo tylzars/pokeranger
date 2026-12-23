@@ -6,11 +6,12 @@
 extern "C" {
 #endif
 
-u32 func_020cfc70(u32 a, u32 b, u32 c, void (*d)(void *), void *e, u32 f, u32 g, u32 h, u32 i);
-void func_020cfd64(void *a);
-void *func_020cfef8(void);
-u32 func_020cff04(void);
-void func_020cff10(void);
+u32 StartCardBackupRequest(u32 src, u32 dst, u32 size, void (*callback)(void *), void *callbackArg, u32 isAsync, u32 reqType,
+                  u32 reqRetry, u32 reqMode);
+void RunCardBackupRequest(void *a);
+void *GetCardReadFunc(void);
+u32 WaitRomCardAsync(void);
+void InitCardAccess(void);
 
 #ifdef __cplusplus
 }

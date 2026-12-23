@@ -17,7 +17,7 @@ void DC_WaitWriteBufferEmpty(void);
 s32 gCardThreadStack __attribute__((aligned(32)));
 RomStat gCardRomStat __attribute__((aligned(32)));
 
-void func_020cff10(void) {
+void InitCardAccess(void) {
     CARDiCommon *p = &gAccessState;
     if (p->mFlag != 0) {
         return;
@@ -29,19 +29,19 @@ void func_020cff10(void) {
     p->mCallbackArg = 0;
     gCardThreadStack = 0;
     InitCommon();
-    gCardRomStat.mReadFunc = (s32) func_020cfef8();
+    gCardRomStat.mReadFunc = (s32) GetCardReadFunc();
     CARD_InitPulledOutCallback();
 }
 
-u32 func_020cff04(void) {
+u32 WaitRomCardAsync(void) {
     return WaitCardAsync();
 }
 
-void *func_020cfef8(void) {
+void *GetCardReadFunc(void) {
     return (void *) ReadCard;
 }
 
-void func_020cfd64(void *v) {
+void RunCardBackupRequest(void *v) {
     CARDiCommon *a = v;
     u32 b;
     u32 c;
@@ -58,7 +58,7 @@ void func_020cfd64(void *v) {
     b = a->mReqType;
     c = a->mReqMode;
     d = a->mReqRetry;
-    func_02000b44(BuildInfo.mBackup);
+    KeepStringReferenced(BuildInfo.mBackup);
     f = (u8 *) a + 0x100;
     e = 0x100;
     g = 9;
@@ -108,30 +108,31 @@ void func_020cfd64(void *v) {
     }
 }
 
-u32 func_020cfc70(u32 a, u32 b, u32 c, void (*d)(void *), void *e, u32 f, u32 g, u32 h, u32 i) {
-    CARDiCommon *const p = &gAccessState;
-    u32 j;
+u32 StartCardBackupRequest(u32 src, u32 dst, u32 size, void (*callback)(void *), void *callbackArg, u32 isAsync, u32 reqType,
+                  u32 reqRetry, u32 reqMode) {
+    CARDiCommon *const common = &gAccessState;
+    u32 enabled;
 
-    func_02000b44(BuildInfo.mBackup);
-    j = OS_DisableInterrupts();
-    while ((p->mFlag & 4) != 0) {
-        SleepThread(&p->mBusyQ);
+    KeepStringReferenced(BuildInfo.mBackup);
+    enabled = OS_DisableInterrupts();
+    while ((common->mFlag & 4) != 0) {
+        SleepThread(&common->mBusyQ);
     }
-    p->mFlag |= 4;
-    p->mCallback = d;
-    p->mCallbackArg = e;
-    OS_RestoreInterrupts(j);
-    p->mSrc = (u8 *) a;
-    p->mDst = (u8 *) b;
-    p->mLen = c;
-    p->mReqType = g;
-    p->mReqRetry = h;
-    p->mReqMode = i;
-    if (f != 0) {
-        StartCardTask(func_020cfd64);
+    common->mFlag |= 4;
+    common->mCallback = callback;
+    common->mCallbackArg = callbackArg;
+    OS_RestoreInterrupts(enabled);
+    common->mSrc = (u8 *) src;
+    common->mDst = (u8 *) dst;
+    common->mLen = size;
+    common->mReqType = reqType;
+    common->mReqRetry = reqRetry;
+    common->mReqMode = reqMode;
+    if (isAsync != 0) {
+        StartCardTask(RunCardBackupRequest);
         return 1;
     }
     gAccessState.mCurTh = gThreadSystem.mCurrent;
-    func_020cfd64(p);
-    return p->mCmd->mResult == 0 ? 1 : 0;
+    RunCardBackupRequest(common);
+    return common->mCmd->mResult == 0 ? 1 : 0;
 }

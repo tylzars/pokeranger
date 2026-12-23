@@ -5,4 +5,4 @@
 extern void (*__sinit__[])(void);
 
 void RunGlobalDestructors(void);
-void func_020da768(void);
+void __call_static_initializers(void);

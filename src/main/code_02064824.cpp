@@ -41,7 +41,7 @@ ObjDescEntry *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
         if (last != entry) {
             last->mNext = entry;
         }
-        func_020d5948((u8 *) entry, (const u8 *) name, EFFECT_FILE_NAME_LENGTH);
+        strncpy((u8 *) entry, (const u8 *) name, EFFECT_FILE_NAME_LENGTH);
         InitAndOpenFile(&file, name);
         size = ((GetFileDataSize(&file) >> 2) + 1) << 2;
         fileData = TakeEffectFileBytes(cache, size);
@@ -100,7 +100,7 @@ EffectFileEntry *FindEffectFile(EffectFileCache *cache, const char *name) {
     u32 length = EFFECT_FILE_NAME_LENGTH;
     s32 first = 0;
     while (entry != NULL) {
-        if (entry->mName[first] != 0 && func_020d57d8(entry, name, length) == 0) {
+        if (entry->mName[first] != 0 && strncmp(entry, name, length) == 0) {
             return entry;
         }
         entry = entry->mNext;

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_020c5d5c(void);
+void ClearThreadWakeBits(void);
 
 #ifdef __cplusplus
 }

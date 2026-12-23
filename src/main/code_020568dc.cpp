@@ -38,11 +38,11 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
     s32 screenWidth;
     s32 screenHeight;
     u16 *screenData;
-    if (charFile != NULL && func_020d57d8(charFile, "NCCG", 4) == 0) {
+    if (charFile != NULL && strncmp(charFile, "NCCG", 4) == 0) {
         chunkCount = ((charFile[15] << 8) + charFile[14]);
         chunk = charFile + ((charFile[13] << 8) + charFile[12]);
         for (k = 0; k < chunkCount; k++) {
-            if (func_020d57d8(chunk, "CHAR", 4) == 0) {
+            if (strncmp(chunk, "CHAR", 4) == 0) {
                 u32 widthTiles = (chunk[8] + ((chunk[9] << 8) + ((chunk[11] << 24) + (chunk[10] << 16))));
                 u32 heightTiles = (chunk[12] + ((chunk[13] << 8) + ((chunk[15] << 24) + (chunk[14] << 16))));
                 charData = (u8 *) (chunk + 20);
@@ -52,22 +52,22 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
                     charSize = (widthTiles * heightTiles) << 6;
                 }
                 break;
-            } else if (func_020d57d8(chunk, "ATTR", 4) == 0) {
+            } else if (strncmp(chunk, "ATTR", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
-            } else if (func_020d57d8(chunk, "LINK", 4) == 0) {
+            } else if (strncmp(chunk, "LINK", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
-            } else if (func_020d57d8(chunk, "CMNT", 4) == 0) {
+            } else if (strncmp(chunk, "CMNT", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
-            } else if (func_020d57d8(chunk, "EXTR", 4) == 0) {
+            } else if (strncmp(chunk, "EXTR", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
             }
         }
     }
-    if (paletteFile != NULL && func_020d57d8(paletteFile, "NCCL", 4) == 0) {
+    if (paletteFile != NULL && strncmp(paletteFile, "NCCL", 4) == 0) {
         chunkCount = ((paletteFile[15] << 8) + paletteFile[14]);
         chunk = paletteFile + ((paletteFile[13] << 8) + paletteFile[12]);
         for (k = 0; k < chunkCount; k++) {
-            if (func_020d57d8(chunk, "PALT", 4) == 0) {
+            if (strncmp(chunk, "PALT", 4) == 0) {
                 u32 paletteCount = (chunk[12] + ((chunk[13] << 8) + ((chunk[15] << 24) + (chunk[14] << 16))));
                 paletteData = chunk + 16;
                 if ((chunk[8] + ((chunk[9] << 8) + ((chunk[11] << 24) + (chunk[10] << 16)))) == 0x100 &&
@@ -77,31 +77,31 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
                     paletteSize = 0x200;
                 }
                 break;
-            } else if (func_020d57d8(chunk, "CMNT", 4) == 0) {
+            } else if (strncmp(chunk, "CMNT", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
-            } else if (func_020d57d8(chunk, "EXTR", 4) == 0) {
+            } else if (strncmp(chunk, "EXTR", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
             }
         }
     }
-    if (screenFile != NULL && func_020d57d8(screenFile, "NCSC", 4) == 0) {
+    if (screenFile != NULL && strncmp(screenFile, "NCSC", 4) == 0) {
         chunkCount = ((screenFile[15] << 8) + screenFile[14]);
         chunk = screenFile + ((screenFile[13] << 8) + screenFile[12]);
         for (k = 0; k < chunkCount; k++) {
-            if (func_020d57d8(chunk, "SCRN", 4) == 0) {
+            if (strncmp(chunk, "SCRN", 4) == 0) {
                 screenWidth = (chunk[8] + ((chunk[9] << 8) + ((chunk[11] << 24) + (chunk[10] << 16))));
                 screenHeight = (chunk[12] + ((chunk[13] << 8) + ((chunk[15] << 24) + (chunk[14] << 16))));
                 screenData = (u16 *) (chunk + 24);
                 break;
-            } else if (func_020d57d8(chunk, "CLRF", 4) == 0) {
+            } else if (strncmp(chunk, "CLRF", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
-            } else if (func_020d57d8(chunk, "CLRC", 4) == 0) {
+            } else if (strncmp(chunk, "CLRC", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
-            } else if (func_020d57d8(chunk, "LINK", 4) == 0) {
+            } else if (strncmp(chunk, "LINK", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
-            } else if (func_020d57d8(chunk, "CMNT", 4) == 0) {
+            } else if (strncmp(chunk, "CMNT", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
-            } else if (func_020d57d8(chunk, "EXTR", 4) == 0) {
+            } else if (strncmp(chunk, "EXTR", 4) == 0) {
                 chunk += (chunk[4] + ((chunk[5] << 8) + ((chunk[7] << 24) + (chunk[6] << 16))));
             }
         }

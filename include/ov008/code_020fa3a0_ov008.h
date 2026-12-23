@@ -30,15 +30,15 @@ struct StaffrollKomaTable {
 s32 GetAbsoluteValue(s32 value);
 u32 RoundUpToWord(u32 size);
 u32 RoundDownToWord(u32 value);
-void func_ov008_020fc510(PtrTable *list, u32 count, Unk020fc4f4G tag);
-Unk020fc4f4A *func_ov008_020fc560(Unk020fc4f4A *vector);
-void func_ov008_020fc588(Unk020fc4f4A *vector, u32 count, Unk020fc4f4G tag);
-void func_ov008_020fc5d8(PtrTable *list, u32 count);
-void func_ov008_020fc6bc(Unk020fc4f4A *vector, u32 count);
-u32 func_ov008_020fc790(Unk020fc4f4A *vector, u32 extraSize);
-Unk020fc4f4A *func_ov008_020fc804(Unk020fc4f4A *vector);
-Unk020fc4f4A *func_ov008_020fc814(Unk020fc4f4A *vector);
-void func_ov008_020fc83c(Unk020fc4f4A *vector, u32 capacity, Unk020fc4f4G tag);
+void AppendNullPointers(PtrTable *list, u32 count, Unk020fc4f4G tag);
+Unk020fc4f4A *DestructStaffrollByteTable(Unk020fc4f4A *vector);
+void AppendZeroBytes(Unk020fc4f4A *vector, u32 count, Unk020fc4f4G tag);
+void ReallocateAndAppendPointers(PtrTable *list, u32 count);
+void ReallocateAndAppendBytes(Unk020fc4f4A *vector, u32 count);
+u32 ComputeByteTableCapacity(Unk020fc4f4A *vector, u32 extraSize);
+Unk020fc4f4A *ClearAndDestructByteTable(Unk020fc4f4A *vector);
+Unk020fc4f4A *DestructByteTable(Unk020fc4f4A *vector);
+void InitByteTableStorage(Unk020fc4f4A *vector, u32 capacity, Unk020fc4f4G tag);
 void UploadStaffrollEndPalette(void *end, s32 endFrames);
 void DrawStaffrollEnd(void *end, u32 endFrames);
 void DrawStaffrollKoma(s32 x, s32 y, s32 alpha, u32 frame);
@@ -60,7 +60,7 @@ class ModeStaffroll;
 void ModeStaffrollVBlank();
 
 struct Unk020fa8b0A {
-    void func_ov008_020fa8b0(s16 b, s16 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 l);
+    void SetOamEntry(s16 b, s16 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 l);
     /* 00 */ u32 mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ s16 mUnk_06;

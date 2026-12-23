@@ -59,8 +59,8 @@ EffectReqCsvRow *GetEffectReqCsvRow(EffectCsvTables *tables, s32 index) {
 }
 
 EffectFilePath *BuildEffectFilePath(EffectCsvTables *tables, const char *fileName) {
-    func_020d59ac(tables->mPath.mText, "ef/");
-    func_020d5918(tables->mPath.mText, fileName);
+    strcpy(tables->mPath.mText, "ef/");
+    strcat(tables->mPath.mText, fileName);
     return &tables->mPath;
 }
 

@@ -470,7 +470,7 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
         scrollY = mapBg->mWindowOffsetY + ((mapBg->mWindowCellHeight * cellTiles) << 2);
     }
     if (mapBg->mBgNumber == 2) {
-        func_020c141c(gBg2Matrix.mUnk_00, mapBg->mScale, mapBg->mScale);
+        SetScaleMatrix2x2(gBg2Matrix.mUnk_00, mapBg->mScale, mapBg->mScale);
         QueueCallFiveArgs(gCallQueue, 99, (s32) &gBg2Matrix, scrollX, scrollY, scrollX - 128, scrollY - 96);
         BgAffineMgr *bgStates = gBgAffineMgr;
         bgStates->mNextMatrices.mMatrices[2] = gBg2Matrix;
@@ -478,7 +478,7 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
         bgStates->mNextScrollY.mValues[2] = scrollY;
         QueueCallOneArg(gCallQueue, 87, mapBg->mParams.mPriority);
     } else if (mapBg->mBgNumber == 3) {
-        func_020c141c(gBg3Matrix.mUnk_00, mapBg->mScale, mapBg->mScale);
+        SetScaleMatrix2x2(gBg3Matrix.mUnk_00, mapBg->mScale, mapBg->mScale);
         QueueCallFiveArgs(gCallQueue, 100, (s32) &gBg3Matrix, scrollX, scrollY, scrollX - 128, scrollY - 96);
         BgAffineMgr *bgStates = gBgAffineMgr;
         bgStates->mNextMatrices.mMatrices[3] = gBg3Matrix;

@@ -15,8 +15,8 @@
 #pragma thumb off
 
 char *BuildPolygonEffectPath(char *path, const char *name) {
-    func_020d59ac(path, "/pe/pe_");
-    func_020d5918(path, name);
+    strcpy(path, "/pe/pe_");
+    strcat(path, name);
     return path;
 }
 

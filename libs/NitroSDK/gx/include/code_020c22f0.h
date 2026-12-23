@@ -14,7 +14,7 @@ u32 DisableBankForSubBGExtPltt(void);
 u32 DisableBankForSubOBJ(void);
 u32 DisableBankForSubBG(void);
 u32 DisableBankForLCDC(void);
-u32 func_020c239c(void);
+u32 DisableArm7VramBanks(void);
 u32 DisableBankForClearImage(void);
 u32 DisableBankForTexPltt(void);
 u32 DisableBankForTex(void);

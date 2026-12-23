@@ -7,14 +7,14 @@ void ComputeDoubleDigits(DigitFormat *format, double value, DecimalDigits *decim
     s32 i;
 
     digitCount = format->mDigitCount;
-    func_020d5fb0(decimal, value);
+    DoubleToDigits(decimal, value);
     if (decimal->mDigits[0] > 9) {
         return;
     }
     if (digitCount > 32) {
         digitCount = 32;
     }
-    func_020d68a4(decimal, digitCount);
+    DigitsRoundTo(decimal, digitCount);
     while (decimal->mDigitCount < digitCount) {
         decimal->mDigits[decimal->mDigitCount++] = 0;
     }
