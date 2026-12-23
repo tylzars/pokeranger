@@ -405,7 +405,7 @@ public:
     /* 3e8 */ s32 mBodyRadius;
     /* 3ec */ s32 mViewExtent;
     /* 3f0 */ u8 mAnimWritten;
-    /* 3f1 */ u8 mUnk_3f1[3];
+    /* 3f1 */ u8 pad_3f1[3];
     /* 3f4 */ u32 mFacing;
     /* 3f8 */ s32 mAnimation;
     /* 3fc */ s32 mMoveInputX;
@@ -431,7 +431,7 @@ public:
     /* 44c */ EffectHandle mCondition8Effect;
     /* 454 */ EffectHandle mCondition4Effect;
     /* 45c */ s32 mDataFileRef;
-    /* 460 */ u8 mUnk_460[0x4];
+    /* 460 */ u8 pad_460[0x4];
     /* 464 */ Control *mControl;
     /* 468 */ Control *mScriptControl;
     /* 46c */ s32 mTalkScriptId;

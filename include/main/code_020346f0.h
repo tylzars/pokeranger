@@ -413,7 +413,7 @@ public:
     /* 4ac */ s16 mSpawnId;
     /* 4ae */ s16 mSpawnMapId;
     /* 4b0 */ u8 mPartyIndex;
-    /* 4b1 */ u8 mUnk_4b1[0x3];
+    /* 4b1 */ u8 pad_4b1[0x3];
     /* 4b4 */ s32 mStaggerNumber;
     /* 4b8 */ struct PokemonRecord *mRecord;
     /* 4bc */ ObjDescEntry *mStandDesc;
@@ -433,7 +433,7 @@ public:
     /* 4f8 */ s32 mStandFlyDesc;
     /* 4fc */ MapFgmHandle mFgmHandle[1];
     /* 51c */ u8 mStreamSoundOwner;
-    /* 51d */ u8 mUnk_51d[0x3];
+    /* 51d */ u8 pad_51d[0x3];
     /* 520 */ Shadow mShadow;
     /* 554 */ EffectHandle mClipEffect;
     /* 55c */ EffectHandle mGroundEffect;
@@ -442,7 +442,7 @@ public:
     /* 574 */ EffectHandle mOrbitEffects[15];
     /* 5ec */ s32 mOrbitAngle;
     /* 5f0 */ u8 mOrbitEffectCount;
-    /* 5f1 */ u8 mUnk_5f1[0x3];
+    /* 5f1 */ u8 pad_5f1[0x3];
     /* 5f4 */ s32 mSpawnHeading;
     /* 5f8 */ Vec3 mHomePosition;
     /* 604 */ s32 mBaseFallAccel;
@@ -465,7 +465,7 @@ public:
     /* 62a */ u8 mGrown;
     /* 62b */ u8 mToonShaded;
     /* 62c */ u8 mAfterimageSpacing;
-    /* 62d */ u8 mUnk_62d;
+    /* 62d */ u8 pad_62d;
     /* 62e */ s16 mRingScale;
     /* 630 */ u16 mHiddenInObjectTimer;
     /* 632 */ u8 mHiddenInObject;
@@ -487,7 +487,7 @@ public:
     /* 643 */ u8 mApproachActionRequested;
     /* 644 */ u8 mApproachActionDone;
     /* 645 */ u8 mApproachSlotIndex;
-    /* 646 */ u8 mUnk_646[0x2];
+    /* 646 */ u8 pad_646[0x2];
     /* 648 */ CharacterHandle mApproachTarget;
     /* 650 */ u8 mForcedLeaveFinished;
     /* 651 */ u8 mRemoveAfterLeave;
@@ -532,7 +532,7 @@ public:
     /* 678 */ u8 mRestOverrideState;
     /* 679 */ u8 mRepeatRemaining;
     /* 67a */ u8 mNoticeEffectTimer;
-    /* 67b */ u8 mUnk_67b;
+    /* 67b */ u8 pad_67b;
     /* 67c */ u16 mIdleActionTimer;
     /* 67e */ u16 mConditionTimer;
     /* 680 */ u16 mActionEffectTimer;
@@ -554,7 +554,7 @@ public:
     /* 6d2 */ u8 mNearTarget;
     /* 6d3 */ u8 mSteersToTarget;
     /* 6d4 */ u8 mNeedsHeightToArrive;
-    /* 6d5 */ u8 mUnk_6d5;
+    /* 6d5 */ u8 pad_6d5;
     /* 6d6 */ s16 mRetargetTimer;
     /* 6d8 */ s16 mTurnInPlaceTimer;
     /* 6da */ s16 mMoveEffectFrames;
@@ -568,7 +568,7 @@ public:
     /* 6f4 */ u8 mUsesSpawnHeading;
     /* 6f5 */ u8 mFootstepShakeDisabled;
     /* 6f6 */ u8 mFootstepShakeFrames;
-    /* 6f7 */ u8 mUnk_6f7;
+    /* 6f7 */ u8 pad_6f7;
     /* 6f8 */ s32 mMoveToSpeed;
     /* 6fc */ s32 mBobAngle;
     /* 700 */ s32 mBobHeight;
@@ -577,7 +577,7 @@ public:
     /* 708 */ u16 mUnk_708;
     /* 70a */ u16 mTargetCountExperienceBonus;
     /* 70c */ u16 mSurplusExperienceBonus;
-    /* 70e */ u8 mUnk_70e[0x2];
+    /* 70e */ u8 pad_70e[0x2];
     /* 710 */ s32 mStateValue;
     /* 714 */ s32 mStateExtraValue;
     /* 718 */ s32 mLineLoopCount;
@@ -587,7 +587,7 @@ public:
     /* 728 */ s32 mExtraLoopCount;
     /* 72c */ s32 mJointCaptureCount;
     /* 730 */ u8 mHistoryIndex;
-    /* 731 */ u8 mUnk_731[0x3];
+    /* 731 */ u8 pad_731[0x3];
     /* 734 */ Vec3 mPositionHistory[41];
 
     void UpdateCenterEffectState(Vec3 *velocity);

@@ -10,7 +10,7 @@ typedef struct EffectFilePath {
 } EffectFilePath;
 
 typedef struct EffectReqCsvRow {
-    /* 00 */ u32 mUnk_00_0 : 11;
+    /* 00 */ u32 pad_00_0 : 11;
     /* 00 */ u32 mUnk_00_11 : 4;
     /* 00 */ u32 mMoveKind : 4;
     /* 00 */ u32 mKeptOnHit : 5;
@@ -31,7 +31,7 @@ typedef struct EffectReqCsvRow {
     /* 38 */ u32 mChildEffectId : 11;
     /* 38 */ u32 mHitBonus : 7;
     /* 38 */ u32 mUseSoundQueue : 1;
-    /* 38 */ u32 mUnk_38_30 : 2;
+    /* 38 */ u32 pad_38_30 : 2;
     /* 3c */ u16 mStartSoundId;
     /* 3e */ u16 mEndSoundId;
 } EffectReqCsvRow;
@@ -54,7 +54,7 @@ EffectReqCsvRow *GetEffectReqCsvRow(EffectCsvTables *tables, s32 index);
 #define EFFECT_OPTION_END_EFFECTS_SCALED 4
 #define EFFECT_OPTION_ANIM_OFFSET 8
 typedef struct EffectCsvRow {
-    /* 00 */ u32 mUnk_00_0 : 11;
+    /* 00 */ u32 pad_00_0 : 11;
     /* 00 */ u32 mLifeFrameCount : 12;
     /* 00 */ u32 mColorAnimId : 5;
     /* 00 */ u32 mOptionBits : 4;

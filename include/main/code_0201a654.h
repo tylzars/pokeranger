@@ -18,18 +18,18 @@ struct ScenarioListEntry {
     /* 0x00 */ u8 mName[32];
     /* 0x20 */ u8 mFirstNonFreeFlag;
     /* 0x21 */ u8 mSecondNonFreeFlag;
-    /* 0x22 */ u16 mUnk_22;
+    /* 0x22 */ u16 pad_22;
     /* 0x24 */ u32 mScenarioNameId;
     /* 0x28 */ u16 mUnk_28;
     /* 0x2a */ u16 mMapMissionId;
     /* 0x2c */ char mFileStem[32];
     /* 0x4c */ u16 mMissionInfoIndex;
-    /* 0x4e */ u16 mUnk_4e;
+    /* 0x4e */ u16 pad_4e;
     /* 0x50 */ u32 mTitleId;
     /* 0x54 */ u32 mTextId;
     /* 0x58 */ u32 mPlaceId;
     /* 0x5c */ u16 mClientCharacterIndex;
-    /* 0x5e */ u16 mUnk_5e;
+    /* 0x5e */ u16 pad_5e;
     /* 0x60 */ u32 mClientId;
 };
 

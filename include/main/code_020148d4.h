@@ -786,7 +786,7 @@ typedef struct GameData : CommonData {
     /* 7441 */ u8 pad_7441[0x3];
     /* 7444 */ u32 mPendingCount;
     /* 7448 */ s32 mUnk_7448;
-    /* 744c */ s32 mUnk_744c;
+    /* 744c */ s32 pad_744c;
     /* 7450 */ TuningValues mTuningValues;
 } GameData;
 

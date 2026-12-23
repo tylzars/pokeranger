@@ -241,14 +241,14 @@ struct ChildTable {
     /* 0x61 */ u8 mBestBusyRatio;
     /* 0x62 */ u16 mChannelsToMeasure;
     /* 0x64 */ u8 mBestChannel;
-    /* 0x65 */ u8 mUnk_65[3];
+    /* 0x65 */ u8 pad_65[3];
 };
 
 struct ParentTable {
     /* 0x000 */ FoundParent mParents[8];
     /* 0x1c0 */ u16 mScanTimer;
     /* 0x1c2 */ u8 mFoundBeaconCount;
-    /* 0x1c3 */ u8 mUnk_1c3_0 : 4;
+    /* 0x1c3 */ u8 pad_1c3_0 : 4;
     /* 0x1c3 */ u8 mSearchState : 4;
 };
 

@@ -21,7 +21,7 @@ struct StaffrollKomaPos {
 
 struct StaffrollKomaTable {
     /* 00 */ StaffrollKomaPos mPositions[0xfe];
-    /* 1fc */ s32 mUnk_1fc;
+    /* 1fc */ s32 pad_1fc;
 };
 
 s32 GetAbsoluteValue(s32 value);

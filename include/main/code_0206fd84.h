@@ -1151,7 +1151,7 @@ struct MenuIconData {
     /* 14 */ u8 mShadowAnimId;
     /* 15 */ u8 mCopyVisible;
     /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
+    /* 17 */ u8 pad_17;
 };
 
 class MenuNote : public MenuNoteBase {
@@ -1175,7 +1175,7 @@ public:
     /* 2510 */ MenuIconGroup mMenuIcons;
     /* 2580 */ MenuTitleIcon mTitleIcon;
     /* 33d8 */ MenuIcon mUnk_33d8;
-    /* 40a0 */ u8 mUnk_40a0;
+    /* 40a0 */ u8 pad_40a0;
     /* 40a1 */ u8 mPickedIcon;
     /* 40a2 */ u8 mState;
 };

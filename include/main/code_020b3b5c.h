@@ -15,7 +15,7 @@ struct PackedDate {
 struct PackedTime {
     /* 00 */ u32 mMinute : 6;
     /* 00 */ u32 mSecond : 6;
-    /* 00 */ u32 mUnk_00_12 : 4;
+    /* 00 */ u32 pad_00_12 : 4;
     /* 00 */ u32 mHour : 5;
 };
 

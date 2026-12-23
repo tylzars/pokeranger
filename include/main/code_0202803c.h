@@ -36,7 +36,7 @@ struct CaptureNumber {
     /* 0x00c */ u16 mValue;
     /* 0x00e */ s16 mBounceHeight;
     /* 0x010 */ s32 mBounceSpeed : 10;
-    u32 mUnk_010b : 22;
+    u32 pad_010b : 22;
     /* 0x014 */ s32 mOkPosY;
     /* 0x018 */ s32 mOkPosX;
     /* 0x01c */ CaptureEffect mDigits[4];

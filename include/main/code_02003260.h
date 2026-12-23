@@ -108,13 +108,13 @@ struct PlayerParams {
     /* 0x86 */ u16 mLadderAnimRatePercent;
     /* 0x88 */ u8 mUnk_88[0x4];
     /* 0x8c */ u16 mState48HoldFrameCount;
-    /* 0x8e */ u8 mUnk_8e[0x2];
+    /* 0x8e */ u8 pad_8e[0x2];
     /* 0x90 */ u16 mState48PushSpeed;
     /* 0x92 */ u16 mState48RiseSpeed;
     /* 0x94 */ u8 mUnk_94[0x2];
     /* 0x96 */ u16 mState48InvincibleFrameCount;
     /* 0x98 */ u16 mState49HoldFrameCount;
-    /* 0x9a */ u8 mUnk_9a[0x2];
+    /* 0x9a */ u8 pad_9a[0x2];
     /* 0x9c */ u16 mState49PushSpeed;
     /* 0x9e */ u16 mState49RiseSpeed;
     /* 0xa0 */ u8 mUnk_a0[0x2];
@@ -126,14 +126,14 @@ struct PlayerParams {
     /* 0xac */ u16 mKnockbackGravity;
     /* 0xae */ u16 mKnockbackInvincibleFrameCount;
     /* 0xb0 */ u16 mStatusHitHoldFrameCount;
-    /* 0xb2 */ u8 mUnk_b2[0x2];
+    /* 0xb2 */ u8 pad_b2[0x2];
     /* 0xb4 */ u16 mStatusHitSpeed;
     /* 0xb6 */ u16 mStatusHitRiseSpeed;
     /* 0xb8 */ u16 mStatusHitGravity;
     /* 0xba */ u16 mStatusHitInvincibleFrameCount;
-    /* 0xbc */ u8 mUnk_bc[0x2];
+    /* 0xbc */ u8 pad_bc[0x2];
     /* 0xbe */ u16 mJumpMoveDecel;
-    /* 0xc0 */ u8 mUnk_c0[4];
+    /* 0xc0 */ u8 pad_c0[4];
     /* 0xc4 */ u16 mJumpMoveGravityMax;
     /* 0xc6 */ u16 mJumpMoveInvincibleFrameCount;
     /* 0xc8 */ u16 mOccasionalMotionDelayMin;
@@ -460,7 +460,7 @@ public:
             /* 564 */ u8 mPassingWalls;
             /* 565 */ u8 mBlockedFrames;
             /* 566 */ u8 mWallPassTimer;
-            /* 567 */ u8 mUnk_567[0xd];
+            /* 567 */ u8 pad_567[0xd];
         };
         /* 55c */ RecentPosition mRecentPositions[3];
     };
@@ -469,14 +469,14 @@ public:
     /* 5f4 */ StatusValues mStatusValues;
     /* 600 */ u8 mTerrainEnabled;
     /* 601 */ u8 mHitAreaEnabled;
-    /* 602 */ u8 mUnk_602[0x2];
+    /* 602 */ u8 pad_602[0x2];
     /* 604 */ s32 mCollisionBits;
     /* 608 */ u16 mUpdateFrames;
     /* 60a */ s16 mStateFrames;
     /* 60c */ u8 mFallDisabled;
     /* 60d */ u8 mSpawnedOnLadder;
     /* 60e */ u8 mUpdateHeld;
-    /* 60f */ u8 mUnk_60f;
+    /* 60f */ u8 pad_60f;
     /* 610 */ u16 mUpdateHoldTimer;
     /* 612 */ u8 mHit;
     /* 613 */ u8 mPushedByCharacter;
@@ -504,17 +504,17 @@ public:
     /* 660 */ s32 mAutoRunVelocityZ;
     /* 664 */ s32 mJumpMoveSpeed;
     /* 668 */ u8 mMoveSpeedEasing;
-    /* 669 */ u8 mUnk_669[0x3];
+    /* 669 */ u8 pad_669[0x3];
     /* 66c */ s32 mMoveSpeed;
     /* 670 */ s32 mDrawOffsetX;
     /* 674 */ s32 mDrawOffsetY;
     /* 678 */ s32 mDrawOffsetZ;
     /* 67c */ s32 mMotion;
     /* 680 */ u16 mPrevMotion;
-    /* 682 */ u8 mUnk_682[0x2];
+    /* 682 */ u8 pad_682[0x2];
     /* 684 */ s32 mOccasionalMotion;
     /* 688 */ u16 mOccasionalMotionTimer;
-    /* 68a */ u8 mUnk_68a[0x2];
+    /* 68a */ u8 pad_68a[0x2];
     /* 68c */ BillboardAnimator mAnimator;
     /* 6b4 */ s32 mSavedHeading;
     /* 6b8 */ BillboardAnimator mRideAnimator;
@@ -532,7 +532,7 @@ public:
     /* 702 */ u8 mColorBlend;
     /* 703 */ u8 mStateHeld;
     /* 704 */ u8 mJumpKind;
-    /* 705 */ u8 mUnk_705[0x3];
+    /* 705 */ u8 pad_705[0x3];
     /* 708 */ s32 mJumpRiseSpeed;
     /* 70c */ s32 mJumpGravity;
     /* 710 */ s32 mJumpHeight;
@@ -546,7 +546,7 @@ public:
     /* 750 */ s32 mRideKind;
     /* 754 */ CharacterHandle mRideHandle;
     /* 75c */ u8 mRidePokemonLeaves;
-    /* 75d */ u8 mUnk_75d[0x3];
+    /* 75d */ u8 pad_75d[0x3];
     /* 760 */ CachedDataFileRef *mRideDataFile;
     /* 764 */ u8 mRideDataFileStorage[0x8];
     /* 76c */ ObjDescEntry *mRideObjDescs[31];
@@ -555,7 +555,7 @@ public:
     /* 7f4 */ s32 mCameraLookAtY;
     /* 7f8 */ s32 mCameraLookAtZ;
     /* 7fc */ u8 mCameraLookAtSet;
-    /* 7fd */ u8 mUnk_7fd[0x123];
+    /* 7fd */ u8 pad_7fd[0x123];
 };
 
 // Room for one control of any class.

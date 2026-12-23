@@ -63,7 +63,7 @@ struct JaggedBeamParams {
     /* 00 */ Vec3 mStart;
     /* 0c */ u8 mTextureKind : 4;
     /* 0c */ u8 mFlashing : 1;
-    /* 0c */ u8 mUnk_c_5 : 3;
+    /* 0c */ u8 pad_c_5 : 3;
     /* 0d */ u8 mElapsedFrames;
     /* 0e */ s16 mHeadingPerFrame;
     /* 10 */ u16 mRandomSeed;

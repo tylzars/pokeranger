@@ -26,7 +26,7 @@ struct PlayStats {
     /* 0x0f8 */ u32 mZukanStats[1];
     /* 0x0fc */ u8 pad_0fc[0x354];
     /* 0x450 */ u32 mMapStats[1];
-    /* 0x454 */ u8 mUnk_454[0x70];
+    /* 0x454 */ u8 pad_454[0x70];
     /* 0x4c4 */ u8 mUnk_4c4[1];
 };
 
