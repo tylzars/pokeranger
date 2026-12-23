@@ -18,11 +18,9 @@
 <rect class="todo gap" x="18.0" y="147.9" width="19.1" height="33.2" stroke-width="2"/>
 <rect class="linked" x="18.0" y="148.9" width="19.06" height="31.2"/>
 <rect class="todo gap" x="18.0" y="181.1" width="19.1" height="86.6" stroke-width="2"/>
-<rect class="linked" x="18.0" y="182.1" width="12.21" height="84.6"/>
-<rect class="matched" x="30.2" y="182.1" width="6.85" height="84.6"/>
+<rect class="linked" x="18.0" y="182.1" width="19.06" height="84.6"/>
 <rect class="todo gap" x="18.0" y="267.7" width="19.1" height="34.5" stroke-width="2"/>
-<rect class="linked" x="18.0" y="268.7" width="10.72" height="32.5"/>
-<rect class="matched" x="28.7" y="268.7" width="8.34" height="32.5"/>
+<rect class="linked" x="18.0" y="268.7" width="19.06" height="32.5"/>
 <rect class="todo gap" x="18.0" y="302.2" width="19.1" height="54.1" stroke-width="2"/>
 <rect class="linked" x="18.0" y="303.2" width="19.06" height="52.1"/>
 <rect class="todo gap" x="18.0" y="356.3" width="19.1" height="45.7" stroke-width="2"/>
