@@ -116,7 +116,7 @@ def mark(path):
     names = [s.name for s in elf.sections]
     # a unit's .bss / .data placed in an autoload: dsd delinks it as .autobss_<n> / .autodata_<n>; the compiled
     # object holds it in .bss / .data, and lcf_force_active.py links that line as .bss / .data
-    main_sec = {".maininit": ".init", ".mainctor": ".ctor"}
+    main_sec = {".main" + n: "." + n for n in ("init", "ctor", "rodata", "data", "bss")}   # the same for one placed in main
     ren = [(n, ".bss" if n.startswith(".autobss_") else ".data") for n in names
            if re.fullmatch(r"\.auto(bss|data)_\d+", n)] + [(n, main_sec[n]) for n in names if n in main_sec]
     if ren:

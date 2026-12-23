@@ -112,6 +112,9 @@ if extra.exists():
             entries.append(name)
 
 lcf = args.lcf_in.read_text()
+# A unit with a section in another module (`.autobss_<n>`, `.autodata_<n>`: an autoload; `.maininit`, `.mainctor`, `.mainrodata`, `.maindata`,
+# `.mainbss`: main) is linked there under that name; the object has the section under its own
+lcf = re.sub(r"(\.o)\(\.(?:auto(bss|data)_\d+|main(init|ctor|rodata|data|bss))\)", lambda m: f"{m[1]}(.{m[2] or m[3]})", lcf)
 # The runtime walks the main static initializer table from __sinit__, the start of the ARM9 .ctor section (dsd names
 # its words .p__sinit_<addr>, which no object defines: code that reads the table names __sinit__)
 lcf = lcf.replace("        ARM9_CTOR_START = .;\n", "        ARM9_CTOR_START = .;\n        __sinit__ = .;\n", 1)

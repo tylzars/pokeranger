@@ -36,9 +36,10 @@ if [ ! -d "$work/ds-decomp" ]; then
     git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-section-tail-padding.patch"
     git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-main-exception.patch"
     git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-gap-names.patch"
+    git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-main-data.patch"
 fi
 
 cargo build --release -q --manifest-path "$work/ds-decomp/Cargo.toml" -p ds-decomp-cli
-cp "$work/ds-decomp/target/release/dsd" "$out"
+cp "$work/ds-decomp/target/release/dsd" "$out.new" && mv "$out.new" "$out"   # whole or not at all: a build may be running the old one
 echo "$stamp" > "$work/.patches"
 "$out" --version

@@ -28,7 +28,10 @@ src/itcm/code_01ff9ddc.cpp:
 
 // provisional: file name and boundaries
 src/itcm/code_01ffa148.cpp:
+    complete
     .text       start:0x01ffa148 end:0x01ffb4d0
+    .mainrodata start:0x020dd7cc end:0x020dd80c
+    .maindata   start:0x020e6460 end:0x020e6478
 
 // provisional: file name and boundaries
 src/itcm/code_01ffb4f0.cpp:

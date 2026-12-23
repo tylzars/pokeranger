@@ -58,6 +58,22 @@ def parse_units(path: Path):
     return units
 
 
+MAIN_PART = re.compile(r"\.main(init|ctor|rodata|data|bss)$")
+
+
+def units_in(module: str, path: Path):
+    """The units with ranges in the module, those ranges only: its own, and for main also the `.maindata`, `.mainrodata`, .. ranges of units whose
+    code is in ITCM, DTCM or an autoload, under the plain section name."""
+    if module != "main":
+        return [{**u, "ranges": {k: r for k, r in u["ranges"].items() if not MAIN_PART.match(k)}} for u in parse_units(path)]
+    out = parse_units(path)
+    for m, p in delinks_files():
+        for u in parse_units(p) if m != "main" else ():
+            if there := {"." + x[1]: r for k, r in u["ranges"].items() if (x := MAIN_PART.match(k))}:
+                out.append({**u, "ranges": there})
+    return out
+
+
 def load_symbols(module: str) -> dict[str, int]:
     path = CFG / "symbols.txt" if module == "main" else (
         CFG / module / "symbols.txt" if module in ("itcm", "dtcm") or module.startswith("autoload_") else CFG / "overlays" / module / "symbols.txt")
@@ -241,7 +257,7 @@ def check(module: str, unit: dict, syms: dict[str, int]):
     if bad:
         kind = "ORDER"
         problems.append("out of order: " + ", ".join(bad[:8]) + (" ..." if len(bad) > 8 else ""))
-    missing = {k: v for k, v in extra.items() if k not in unit["ranges"]}
+    missing = {k: v for k, v in extra.items() if k not in unit["ranges"] and ".main" + k[1:] not in unit["ranges"]}
     if missing:
         kind = kind or "DATA"
         problems.append("no range for " + ", ".join(f"{k} ({v:#x} bytes)" for k, v in sorted(missing.items())))

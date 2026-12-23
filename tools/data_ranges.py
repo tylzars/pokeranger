@@ -13,6 +13,9 @@ link order, so a unit's later copies are left out of its ranges (weak_owners).
 
   data_ranges.py src/Main/Some/Unit.c [--write]
 
+A unit whose code is in ITCM, DTCM or an autoload can have data in main: a section placed there gets a `.mainrodata`, `.maindata` or
+`.mainbss` range in the unit's own entry (dsd links it in main).
+
 --write replaces the unit's data ranges in delinks.txt (only when every section was placed consistently).
 """
 import argparse
@@ -35,6 +38,7 @@ from elftools.elf.relocation import RelocationSection  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 KINDS = {".rodata": "rodata", ".data": "data", ".bss": "bss", ".init": "rodata", ".ctor": "rodata",
          ".sbss": "bss", ".sdata": "data"}
+MAIN = (".maininit", ".mainrodata", ".mainctor", ".maindata", ".mainbss")   # ranges in main of a unit of another module
 R_ARM_ABS32 = 2
 
 
@@ -110,10 +114,19 @@ def initializer(syms, blob, mbase, data, rels):
     return hits[0] if len(hits) == 1 else None
 
 
+def resident(module: str) -> bool:
+    """Is it a module other than main that is in memory with main: ITCM, DTCM, an autoload."""
+    return module in ("itcm", "dtcm") or module.startswith("autoload_")
+
+
 def analyse(src: str):
     module, delinks_path, unit = find_unit(src)
     syms = load_symbols(module)
-    mbase, blob = module_bytes(module)
+    images = [module_bytes(module)]
+    if resident(module):
+        syms = {**load_symbols("main"), **syms}
+        images.append(module_bytes("main"))
+    mbase, blob = images[0]
     good = matched_functions(src)
     obj = BUILD / Path(src).with_suffix(".o")
 
@@ -171,8 +184,7 @@ def analyse(src: str):
                 queue.append(idx)
 
         def word(at):
-            off = at - mbase
-            return struct.unpack_from("<I", blob, off)[0] if 0 <= off <= len(blob) - 4 else None
+            return next((struct.unpack_from("<I", b, at - lo)[0] for lo, b in images if 0 <= at - lo <= len(b) - 4), None)
 
         def scan(src_idx, src_addr, data):
             for r in relocs.get(src_idx, []):
@@ -249,7 +261,7 @@ def analyse(src: str):
                for u in users[idx]):
             del data_secs[idx]
     reloc_offsets = {idx: [r["r_offset"] for r in relocs.get(idx, [])] for idx in data_secs}
-    return module, delinks_path, unit, data_secs, names_in, base, conflicts, contents, (mbase, blob), reloc_offsets, others
+    return module, delinks_path, unit, data_secs, names_in, base, conflicts, contents, images, reloc_offsets, others
 
 
 def main():
@@ -258,7 +270,7 @@ def main():
     ap.add_argument("--write", action="store_true")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
-    (module, delinks_path, unit, data_secs, names_in, base, conflicts, contents, (mbase, blob),
+    (module, delinks_path, unit, data_secs, names_in, base, conflicts, contents, images,
      reloc_offsets, others) = analyse(args.source)
     for o in others if args.verbose else ():
         print(o)
@@ -266,9 +278,18 @@ def main():
     # The module's own section bounds (the header of its delinks.txt): a compiled .data section placed inside
     # the original's .rodata means the source disagrees about const-ness, and so on.
     bounds = module_sections(delinks_path)
+    if resident(module):
+        bounds.update({".main" + k[1:]: r for k, r in module_sections(CFG / "delinks.txt").items() if ".main" + k[1:] in MAIN})
+    named = {}   # section index -> the name of its range: `.maindata` for a .data that lies in main
+
+    def within(name, idx):
+        lo, hi = bounds.get(name, (0, 0))
+        return lo <= base[idx] and base[idx] + data_secs[idx]["sh_size"] <= hi
     for idx, sec in data_secs.items():
-        if idx in base and sec.name in bounds:
-            lo, hi = bounds[sec.name]
+        there = ".main" + sec.name[1:]
+        named[idx] = there if idx in base and there in bounds and not within(sec.name, idx) and within(there, idx) else sec.name
+        if idx in base and named[idx] in bounds:
+            lo, hi = bounds[named[idx]]
             if not (lo <= base[idx] and base[idx] + sec["sh_size"] <= hi):
                 conflicts.append(f"{sec.name}#{idx} ({', '.join(names_in.get(idx, [])[:2])}) placed at "
                                  f"{base[idx]:#x}, outside the original {sec.name} {lo:#x}-{hi:#x}")
@@ -277,7 +298,7 @@ def main():
         print("conflict:", c)
     by_kind: dict[str, list] = {}
     for idx, sec in data_secs.items():
-        by_kind.setdefault(sec.name, []).append(idx)
+        by_kind.setdefault(named[idx], []).append(idx)
     ranges = {}
     for name, idxs in by_kind.items():
         print(f"{name}:")
@@ -290,7 +311,7 @@ def main():
             label = ", ".join(names_in.get(i, [])[:3]) or "(anonymous)"
             same = ""
             if b is not None and sec["sh_type"] != "SHT_NOBITS":
-                orig = bytearray(blob[b - mbase: b - mbase + sec["sh_size"]])
+                orig = bytearray(next((im[b - lo: b - lo + sec["sh_size"]] for lo, im in images if 0 <= b - lo < len(im)), b""))
                 mine = bytearray(contents[i])
                 for off in reloc_offsets.get(i, ()):
                     orig[off:off + 4] = mine[off:off + 4] = b"\0\0\0\0"
@@ -327,8 +348,10 @@ def main():
             raise SystemExit("not writing: unresolved sections or conflicts")
         # Nothing after the unit in its section: the range runs to the section's end (the tail is alignment
         # padding, and a boundary symbol there would name nothing in the linked binary).
-        sym_addrs = sorted(load_symbols_any(module))
+        homes = {name: "main" if name in MAIN and resident(module) else module for name in ranges}
+        in_home = {m: load_symbols_any(m) for m in set(homes.values())}
         for name, (lo, hi) in list(ranges.items()):
+            sym_addrs = in_home[homes[name]]
             if name in bounds and name != ".init" and not any(hi <= a < bounds[name][1] for a in sym_addrs):
                 ranges[name] = (lo, bounds[name][1])
         # Several of these can run at once (tools/try_link.py): one writer at a time, and each file is replaced
@@ -336,11 +359,12 @@ def main():
         with open(BUILD / ".data_ranges.lock", "w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             write_ranges(delinks_path, args.source, ranges)
-            add_boundaries(module, ranges, bounds)
+            for m in in_home:
+                add_boundaries(m, {n: r for n, r in ranges.items() if homes[n] == m}, bounds)
 
 
 def write_ranges(path: Path, src: str, ranges: dict[str, tuple[int, int]]):
-    order = [".text", ".exception", ".exceptix", ".init", ".rodata", ".ctor", ".data", ".bss", ".sbss"]
+    order = [".text", ".exception", ".exceptix", ".init", ".rodata", ".ctor", ".data", ".bss", ".sbss", *MAIN]
     lines = path.read_text().splitlines()
     out, i = [], 0
     while i < len(lines):
@@ -386,7 +410,7 @@ def add_boundaries(module: str, ranges: dict[str, tuple[int, int]], bounds: dict
     have = {a for a, _ in data_lines}
     new = []
     for name, (lo, hi) in ranges.items():
-        kind = "bss" if name in (".bss", ".sbss") else "data(any)"
+        kind = "bss" if name in (".bss", ".sbss", ".mainbss") else "data(any)"
         for at in (lo, hi):
             if at in have:
                 continue

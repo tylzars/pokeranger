@@ -25,7 +25,7 @@ from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 
-from link_check import CFG, delinks_files, parse_units
+from link_check import CFG, delinks_files, units_in
 from sync_symbols import reloc_targets, retarget_relocs
 from project import VERSION  # noqa: E402  (tools/project.py)
 
@@ -114,7 +114,7 @@ def main():
     aliases = []
     for module, delinks in modules:
         mod = SECTION_OF.get(module, module.upper())
-        units = [u for u in parse_units(delinks) if u["complete"]]
+        units = [u for u in units_in(module, delinks) if u["complete"]]
         if not units:
             continue
 

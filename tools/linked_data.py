@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
-from link_check import BUILD, delinks_files, parse_units
+from link_check import BUILD, delinks_files, units_in
 from project import module_base, module_paths
 
 KINDS = (".data", ".rodata", ".bss", ".exception", ".exceptix", ".ctor")
@@ -84,7 +84,7 @@ def main():
     image, why, sizes, gained = Image(BUILD / "arm9.o") if short else None, {}, {}, 0
     for module, delinks in delinks_files() if short else ():
         files = None
-        for unit in parse_units(delinks):
+        for unit in units_in(module, delinks):
             name = str(Path(unit["file"]).with_suffix(""))
             for kind in KINDS if name in short and unit["complete"] else ():
                 if kind in unit["ranges"]:
